@@ -156,6 +156,8 @@ async function topic(id) {
   t.words.forEach(w => { if (w.tr && w.first === id && !D.lex[w.k]) D.lex[w.k] = Object.assign({ t: id }, w) });
   const add = async (kind, fld) => { if (!D.fam || !(D.extra[kind] || []).includes(id)) return; try { const x = await getJSON(`${DR}${kind}/T${pad(id)}.json`); Object.entries(x).forEach(([k, v]) => { if (D.lex[k]) D.lex[k][fld] = v }) } catch (e) { } };
   await Promise.all([add("kanal", "kn"), add("divan", "dv")]);
+  if (D.fam) { if (!D.hintIds) { try { D.hintIds = await getJSON(`${DR}hint/index.json`) } catch (e) { D.hintIds = [] } }
+    if (D.hintIds.includes(id)) try { const h = await getJSON(`${DR}hint/T${pad(id)}.json`); Object.entries(h).forEach(([k, v]) => { if (D.lex[k]) D.lex[k].hint = v }) } catch (e) { } }
   if (D.locs && !(id in D.locs)) { if (!(D.locIds || []).includes(id)) D.locs[id] = null; else try { D.locs[id] = await getJSON(`data/loc/T${pad(id)}.json`) } catch (e) { D.locs[id] = null } }
   return t;
 }
@@ -878,24 +880,45 @@ function introText(E) {
    <div class="sticky"><button class="main big" id="go">▶ ${U.startEp}</button></div>`;
   $("#go").onclick = () => { if (host) say(host.de); E.plan = plan(t, E.dk); showStep(E) };
 }
+/* Знакомство со словом: показывающий стоит перед рисунком спиной к нам, поворачивается и показывает слово;
+   чуть позже справа выходит подсказчик и объясняет, где это слово нужно (без перевода и без самого слова) */
+const clipBlobs = {};
+async function clipURL(url, fresh) {
+  if (!clipBlobs[url]) clipBlobs[url] = fetch(url).then(r => r.ok ? r.blob() : null).catch(() => null);
+  const b = await clipBlobs[url]; return b ? (fresh ? URL.createObjectURL(b) : (b.__u || (b.__u = URL.createObjectURL(b)))) : url;
+}
+const HELPERS = ["danya", "nika", "irina", "igor", "lyuda", "vitya", "dog", "cat"];
+const IV = "v=1", iClip = n => `img/fam/i/${n}.webp?${IV}`;
 async function showStep(E) {
-  const t = E.t, p = prof(t, E.dk), list = [...E.plan.nw, ...E.plan.back];
+  const t = E.t, list = [...E.plan.nw, ...E.plan.back];
   if (!list.length) return trainStep(E);
   let i = 0;
   const draw = () => {
-    const it = word(list[i]), g = famOn() && gestOf(it);
-    app().innerHTML = head() + stepsBar(1) + `<div class="card intro2"><div class="kind">${SL().newT} <small>${i + 1}/${list.length}</small></div>
-      <div class="istage">${it.img ? `<img class="pic" src="${it.img}" alt="">` : ""}
-        <div class="fig" id="fig">${g ? `<img src="${gestSrc(g.g)}" alt="">` : `<img src="${famImg("malysh", "joy")}" alt="">`}</div>
-        <div class="wbub" id="wbub"></div></div>
+    const it = word(list[i]), g = famOn() && gestOf(it), hint = famOn() && it.hint && (it.hint[L] || it.hint.uk);
+    const hp = hint ? pick(HELPERS.filter(w => !g || w !== g.who)) : null, pet = hp === "dog" || hp === "cat";
+    let stage = null; const alive = () => stage && stage.isConnected;
+    const later = (ms, fn) => setTimeout(() => { if (alive()) fn() }, reduced() ? Math.min(ms, 300) : ms);
+    app().innerHTML = head() + stepsBar(1) + `<div class="card intro3"><div class="kind">${SL().newT} <small>${i + 1}/${list.length}</small></div>
+      <div class="stage3"><div class="istage">${it.img ? `<img class="pic" src="${it.img}" alt="">` : ""}</div>
+        ${g ? `<div class="f1" id="f1"><i class="shad"></i><img id="f1i" alt=""><div class="wb b1" id="b1"></div></div>` : `<div class="wb b0" id="b1"></div>`}
+        ${hp ? `<div class="f2 ${pet ? "pet" : ""}" id="f2"><i class="shad"></i><img id="f2i" alt=""><div class="wb b2" id="b2"></div></div>` : ""}</div>
       <div class="row" style="margin-top:12px"><button class="main" id="nx">${SL().next}</button>${i > 0 ? `<button id="pv">←</button>` : ""}<span style="flex:1"></span><button class="ghost" id="sk"><small>${SL().skip}</small></button></div></div>`;
-    let taps = 0; const wb = $("#wbub");
-    const tap = () => {
-      taps++; say(it.w);
-      if (taps === 1) { wb.innerHTML = `<span class="de">${esc(it.w)}</span>`; wb.classList.add("on") }
-      else if (taps === 2) wb.insertAdjacentHTML("beforeend", `<div class="tr">${esc(it.tr[L])}</div>`);
-    };
-    $("#fig").onclick = tap; wb.onclick = tap;
+    stage = $(".stage3"); const b1 = $("#b1"); let shown = false, tr = false;
+    const sayWord = () => { if (!shown) { shown = true; b1.innerHTML = `<span class="de">${esc(it.w)}</span>`; b1.classList.add("on") } say(it.w) };
+    const tap = () => { if (!shown) return sayWord(); if (!tr) { tr = true; b1.insertAdjacentHTML("beforeend", `<div class="tr">${esc(it.tr[L])}</div>`) } say(it.w) };
+    b1.onclick = tap;
+    if (g) {
+      $("#f1").onclick = tap; clipURL(iClip(g.g));
+      if (reduced()) clipURL(iClip(g.g)).then(u => { if (alive()) $("#f1i").src = u });
+      else clipURL(iClip(g.g + "_t"), true).then(u => { if (!alive()) return; $("#f1i").src = u;
+        later(2340, () => clipURL(iClip(g.g)).then(v => { if (alive()) $("#f1i").src = v })) });
+      later(2000, sayWord);
+    } else later(400, sayWord);
+    if (hp) {
+      const h = iClip("h_" + hp); clipURL(h);
+      later(g ? 1200 : 900, () => clipURL(h).then(u => { if (!alive()) return; $("#f2i").src = u; $("#f2").classList.add("in") }));
+      later(g ? 3400 : 2200, () => { const b2 = $("#b2"); b2.textContent = hint; b2.classList.add("on") });
+    }
     $("#nx").onclick = () => { i++; i < list.length ? draw() : trainStep(E) };
     if ($("#pv")) $("#pv").onclick = () => { i--; draw() };
     $("#sk").onclick = () => trainStep(E);
