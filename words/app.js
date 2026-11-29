@@ -338,6 +338,7 @@ function feedback(c, ok, p) {
 /* Показ карточки; resolve({ok}) по первой попытке */
 function runCard(host, c, p, meta) {
   return new Promise(res => {
+    try { if (localStorage.getItem("wr_debug")) window.__card = c } catch (e) { }
     if (c.type === "show" || c.type === "lsay" || c.type === "lwrite") { const E = D.locs && D.locs[c.it.t]; return (E && E.cam && D.spr && D.dlg ? runLoc : runShow)(host, c, p, meta, res) }
     host.innerHTML = cardHTML(c, p, meta); try { if (localStorage.getItem('wr_debug')) window.__card = c } catch (e) { }
     if (c.auto) setTimeout(() => say(c.auto), 250);
@@ -766,8 +767,8 @@ const humansIn = S => Object.values(S.actors).filter(a => !isPet(a.who));
 const petIn = S => Object.values(S.actors).find(a => isPet(a.who));
 
 // режимы карточки в сцене: show — выбор из трёх, lsay — сказать слово, lwrite — написать слово
-const MODEL = { uk: { intro: "Знайомство", show: "Вибір", lsay: "Скажи", lwrite: "Напиши", pass: "Пас", mic: "🎤 Скажи", heard: "Чую:", noMic: "Мікрофон не працює — напиши" },
-                ru: { intro: "Знакомство", show: "Выбор", lsay: "Скажи", lwrite: "Напиши", pass: "Пас", mic: "🎤 Скажи", heard: "Слышу:", noMic: "Микрофон не работает — напиши" } };
+const MODEL = { uk: { intro: "Знайомство", show: "Вибір", lsay: "Скажи", lwrite: "Напиши", pass: "Пас", again: "ще раз", mic: "🎤 Скажи", heard: "Чую:", noMic: "Мікрофон не працює — напиши" },
+                ru: { intro: "Знакомство", show: "Выбор", lsay: "Скажи", lwrite: "Напиши", pass: "Пас", again: "ещё раз", mic: "🎤 Скажи", heard: "Слышу:", noMic: "Микрофон не работает — напиши" } };
 const ML = () => MODEL[L] || MODEL.uk;
 const normA = s => String(s || "").toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9а-яёіїєґ']+/g, " ").trim();
 function lev(a, b) { const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]); for (let j = 1; j <= n; j++) d[0][j] = j;
@@ -778,6 +779,11 @@ function wordMatch(ans, w, voice) {        // «ok» | «near» (опечатк�
   for (const c of [full, bare]) { if (a === c) return "ok"; const tol = voice ? (c.length > 6 ? 2 : 1) : (c.length > 5 ? 1 : 0); if (tol && lev(a, c) <= tol) return voice ? "ok" : "near" }
   if (voice && (a.includes(bare) && bare.length > 3)) return "ok";
   return false;
+}
+const trParts = t => String(t || "").toLowerCase().replace(/\(.*?\)/g, " ").split(/[;,/]| или | або /).map(x => x.replace(/[?!.«»"]/g, "").trim()).filter(Boolean);
+function synonymOf(ans, it, voice) {      // ответ — другое слово с тем же переводом (hi вместо hello)?
+  const mine = new Set(trParts(it.tr[L])); if (!mine.size) return null;
+  return Object.values(D.lex).find(x => x.k !== it.k && x.tr && trParts(x.tr[L]).some(p => mine.has(p)) && wordMatch(ans, x.w, voice) === "ok") || null;
 }
 function runLoc(host, c, p, meta, res) {
   const it = c.it, tid = it.t, mode = c.type, S0 = SCN && SCN.tid === tid && D.spr ? SCN : (SCN = newScene(tid)), S = S0, E = S.E, SLg = SL(), T = DL();
@@ -901,10 +907,12 @@ function runLoc(host, c, p, meta, res) {
   // ---------- сказать / написать ----------
   const ans = Q("#ans"); let tries = 0;
   const judge = (txt, voice, who) => {
-    if (answered) return; const m = wordMatch(txt, it.w, voice); tries++;
+    if (answered) return; const m = wordMatch(txt, it.w, voice), syn = !m && synonymOf(txt, it, voice); tries++;
+    if (syn) { answered = true; ff = true; ans.innerHTML = `<div class="heard ok"><b class="de">${esc(syn.w)}</b> ✓ <small>= <b class="de">${esc(it.w)}</b></small></div>`; outro(true, who); return }
     if (m) { answered = true; ff = true; ans.innerHTML = `<div class="heard ok">${m === "near" ? `<s>${esc(txt)}</s> → ` : ""}<b class="de">${esc(it.w)}</b> ✓</div>`; outro(true, who); return }
     if (tries >= 2) { answered = true; ff = true; ans.innerHTML = `<div class="heard bad"><s>${esc(txt)}</s> → <b class="de">${esc(it.w)}</b></div>`; outro(false, who); return }
-    const h = ans.querySelector(".heard"); if (h) { h.className = "heard bad"; h.innerHTML = `<s>${esc(txt)}</s> · ${esc(pick(SLg.bad))}` }
+    let h = ans.querySelector(".heard"); if (!h) { ans.insertAdjacentHTML("afterbegin", `<div class="heard"></div>`); h = ans.querySelector(".heard") }
+    h.className = "heard bad"; h.innerHTML = `<s>${esc(txt)}</s> · ${esc(pick(SLg.bad))} · ${esc(ML().again)}`;
     const a = S.actors[who]; if (a) { animActor(a, "oops"); setTimeout(() => { if (S.actors[who]) animActor(a, restAnim(a)) }, 900) }
   };
   const giveUp = who => { if (answered) return; answered = true; ff = true; ans.innerHTML = `<div class="heard bad"><b class="de">${esc(it.w)}</b></div>`; outro(false, who) };

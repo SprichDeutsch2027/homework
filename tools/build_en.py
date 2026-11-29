@@ -19,7 +19,7 @@ EN_NAMES = """Hello & Goodbye: greetings and farewells|My name is …: name, ori
 assert len(EN_NAMES) == 75
 
 # рисунки мелками немецкой темы 1, подходящие по смыслу
-IMG = {"hello": "hallo", "goodbye": "auf-wiedersehen", "bye": "tschuess", "good morning": "guten-morgen", "good afternoon": "guten-tag",
+IMG = { "hi": "hallo-zusammen", "to introduce": "hand-geben","hello": "hallo", "goodbye": "auf-wiedersehen", "bye": "tschuess", "good morning": "guten-morgen", "good afternoon": "guten-tag",
        "good evening": "guten-abend", "good night": "gute-nacht", "how are you?": "wie-gehts", "i'm fine": "mir-gehts-gut", "and you?": "und-dir",
        "thank you": "danke", "please": "bitte", "see you tomorrow": "bis-morgen", "see you later": "bis-spaeter", "nice to meet you": "haendedruck",
        "see you soon": "bis-bald", "have a nice day": "schoenen-tag-noch", "have a nice weekend": "schoenes-wochenende", "neighbor": "nachbar",
