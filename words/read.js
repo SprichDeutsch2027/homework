@@ -2,11 +2,11 @@
    подсветка трудных слов и фраз, слова — в «Свой вокабуляр» тренажёра. Без ИИ: словари Викисловаря + частотность (data/read/*.json).
    Тексты хранятся на этом устройстве: localStorage wr_docs_<ник>_<язык>. */
 const RD = {
-  ru: { title: "Чтиво", add: "Новый текст", paste: "Вставь текст", photo: "📷 Фото", ok: "Разобрать", save: "Сохранить", hard: "Сложное", phrases: "Тяжёлые фразы",
+  ru: { title: "Чтиво", add: "Новый текст", paste: "Вставь текст", photo: "📷 Фото", ok: "Разобрать", save: "Сохранить", hard: "Сложное", phrases: "Тяжёлые фразы", simp: "Проще",
         addAll: "Сложные → в тренажёр", added: "в тренажёре", toTrain: "＋ В тренажёр", easier: "проще", noTr: "нет в словаре", part: "часть слова",
         empty: "Пока пусто. Вставь кусок книги или статьи.", del: "Удалить текст?", reading: "Читаю фото…", prep: "Выравниваю страницу…", check: "Проверь текст и поправь, если что-то не так ✍️", own: "Свой вокабуляр", words: "слов", mine: "по силам",
         load: "Загружаю словарь…", lvl: { A1: "A1", A2: "A2", B1: "B1", B2: "B2", C1: "C1", C2: "C2+", x: "?" } },
-  uk: { title: "Чтиво", add: "Новий текст", paste: "Встав текст", photo: "📷 Фото", ok: "Розібрати", save: "Зберегти", hard: "Складне", phrases: "Важкі фрази",
+  uk: { title: "Чтиво", add: "Новий текст", paste: "Встав текст", photo: "📷 Фото", ok: "Розібрати", save: "Зберегти", hard: "Складне", phrases: "Важкі фрази", simp: "Простіше",
         addAll: "Складні → у тренажер", added: "у тренажері", toTrain: "＋ У тренажер", easier: "простіше", noTr: "немає в словнику", part: "частина слова",
         empty: "Поки порожньо. Встав шматок книжки чи статті.", del: "Видалити текст?", reading: "Читаю фото…", prep: "Вирівнюю сторінку…", check: "Перевір текст і виправ, якщо щось не так ✍️", own: "Свій вокабуляр", words: "слів", mine: "під силу",
         load: "Завантажую словник…", lvl: { A1: "A1", A2: "A2", B1: "B1", B2: "B2", C1: "C1", C2: "C2+", x: "?" } } };
@@ -21,6 +21,8 @@ async function rdDict() {
   if (!D.rd[tl]) D.rd[tl] = getJSON(`data/read/${tl}.json`).catch(() => ({ L: [], F: {} }));
   return D.rd[tl];
 }
+const SIMP = {};
+async function rdSimp() { const tl = P.tl || "de"; if (!(tl in SIMP)) { try { SIMP[tl] = await (await fetch(`data/read/simp_${tl}.json`)).json() } catch (e) { SIMP[tl] = null } } return SIMP[tl] }
 function rdLook(dict, raw) {        // форма → [лемма, уровень, ru, uk, en, проще]; немецкие сложные слова — по самой длинной знакомой части
   const w = raw.toLowerCase().replace(/’/g, "'"); let i = dict.F[w];
   if (i !== undefined) return { e: dict.L[i] };
@@ -194,16 +196,28 @@ async function viewDoc(id) {
   const thr = sents.map(s => s.a ? s.h/s.a : 0).sort((a, b) => b - a)[Math.floor(sents.length*0.25)] || 1;
   const heavy = new Set(); sents.forEach(s => { if (s.a >= 4 && s.h/s.a >= Math.max(thr, 0.25)) for (let i = s.from; i <= s.to; i++) heavy.add(i) });
   const own = new Set((P.own || []).map(o => o.lemma));
-  const html = out.map((t, i) => t.lv ? `<span class="rw lv-${t.lv}${above(t.lv, me) ? " up" : ""}${t.e && own.has(t.e[0]) ? " mine" : ""}${heavy.has(i) ? " hv" : ""}" data-i="${i}">${esc(t.s)}</span>` : `<span class="${heavy.has(i) ? "hv" : ""}">${esc(t.s).replace(/\n/g, "<br>")}</span>`).join("");
+  // «Проще»: трудные слова выше уровня ученика → более простой синоним в той же форме (таблица simp_*.json, без ИИ)
+  const sm = await rdSimp(), disp = out.map(t => t.s), rep = new Set();
+  out.forEach((t, i) => { if (!t.lv || !above(t.lv, me) || !sm) return;
+    const m = t.s.match(/^([^A-Za-zÄÖÜäöüß]*)(.*?)([^A-Za-zÄÖÜäöüß]*)$/), r = m && sm[m[2].toLowerCase()]; if (!r) return;
+    let w = r[0]; if (/^[A-ZÄÖÜ]/.test(m[2])) w = w[0].toUpperCase() + w.slice(1);
+    disp[i] = m[1] + w + m[3]; rep.add(i);
+    if ((P.tl || "de") === "en") for (let k = i - 1; k >= 0 && k > i - 3; k--) { if (!/[A-Za-z]/.test(out[k].s)) continue;     // a / an перед заменой
+      if (/^an?$/i.test(out[k].s)) { const v = /^[aeiou]/i.test(w) && !/^(uni|use|usu|eu|one|once)/i.test(w) || /^(hour|honest|honou?r)/i.test(w); disp[k] = (out[k].s[0] === "A" ? "A" : "a") + (v ? "n" : "") } break } });
+  const render = simp => out.map((t, i) => { const tx = simp ? disp[i] : t.s, sw = simp && rep.has(i);
+    return t.lv ? `<span class="rw lv-${t.lv}${above(t.lv, me) ? " up" : ""}${t.e && own.has(t.e[0]) ? " mine" : ""}${heavy.has(i) ? " hv" : ""}${sw ? " sw" : ""}" data-i="${i}"${sw ? ` title="${esc(t.s)}"` : ""}>${esc(tx)}</span>` : `<span class="${heavy.has(i) ? "hv" : ""}">${esc(tx).replace(/\n/g, "<br>")}</span>` }).join("");
+  const html = render(false);
   const bar = [...LVN, "x"].map(l => cnt[l] ? `<i class="lv-${l}" style="flex:${cnt[l]}" title="${T.lvl[l]} · ${cnt[l]}"></i>` : "").join("");
   app().innerHTML = head() + `<div class="rdhead"><a href="#/read" class="chip">←</a><b class="rdt" contenteditable="true" id="dt">${esc(d.title)}</b><button class="ghost" id="ddel">🗑</button></div>
     <div class="lvbar">${bar}</div><div class="lvleg">${[...LVN, "x"].map(l => `<span class="lv-${l}">${T.lvl[l]} ${cnt[l]}</span>`).join("")}<b>${easy}% ${T.mine}</b></div>
-    <div class="row rdtools"><button class="tog on" id="tg1">✨ ${T.hard}</button><button class="tog" id="tg2">🔥 ${T.phrases}</button><span style="flex:1"></span><button class="ghost" id="addall">${T.addAll}</button></div>
+    <div class="row rdtools"><button class="tog on" id="tg1">✨ ${T.hard}</button><button class="tog" id="tg2">🔥 ${T.phrases}</button>${rep.size ? `<button class="tog" id="tg3">🪄 ${T.simp} · ${rep.size}</button><button class="ghost" id="cpy" hidden>📋</button>` : ""}<span style="flex:1"></span><button class="ghost" id="addall">${T.addAll}</button></div>
     <div class="rdtext hard" id="rtx">${html}</div><div class="wpop" id="wpop"></div>`;
   $("#dt").onblur = () => { d.title = $("#dt").textContent.trim() || d.title; docsSave(ds) };
   $("#ddel").onclick = () => { if (confirm(T.del)) { docsSave(ds.filter(x => x.id !== id)); location.hash = "#/read" } };
   $("#tg1").onclick = () => { $("#tg1").classList.toggle("on"); $("#rtx").classList.toggle("hard") };
   $("#tg2").onclick = () => { $("#tg2").classList.toggle("on"); $("#rtx").classList.toggle("heavy") };
+  if ($("#tg3")) $("#tg3").onclick = () => { const on = $("#tg3").classList.toggle("on"); $("#rtx").innerHTML = render(on); $("#cpy").hidden = !on };
+  if ($("#cpy")) $("#cpy").onclick = () => { navigator.clipboard && navigator.clipboard.writeText(disp.join("")).then(() => toast("📋 ✓")) };
   const sentenceOf = i => { let a = i, b = i; while (a > 0 && !/[.!?…]\s*$/.test(out[a - 1].s)) a--; while (b < out.length - 1 && !/[.!?…]\s*$/.test(out[b].s)) b++; return out.slice(a, b + 1).map(x => x.s).join("").trim().slice(0, 160) };
   const addWord = (t, i) => { if (!t.e) return false; const ok = ownAdd(t.e, sentenceOf(i)); return ok };
   $("#addall").onclick = () => { let n = 0; out.forEach((t, i) => { if (t.lv && above(t.lv, me) && t.e && (t.e[2] || t.e[3]) && n < 40 && addWord(t, i)) n++ }); toast(`＋${n} · ${T.own}`); viewDoc(id) };
@@ -211,7 +225,7 @@ async function viewDoc(id) {
     const sp = e.target.closest(".rw"); if (!sp) return; const i = +sp.dataset.i, t = out[i], pop = $("#wpop");
     $$(".rw.sel").forEach(x => x.classList.remove("sel")); sp.classList.add("sel"); say(t.s);
     if (!t.e) { pop.innerHTML = `<div class="wcard"><b class="de">${esc(t.s)}</b><p class="mute">${T.noTr}</p></div>`; pop.classList.add("on"); return }
-    const [lem, lv, ru, uk, en, simp] = t.e, tr = (L === "ru" ? ru || uk : uk || ru) || en;
+    const [lem, lv, ru, uk, en, simp0] = t.e, tr = (L === "ru" ? ru || uk : uk || ru) || en, sr = sm && sm[t.s.replace(/^[^A-Za-zÄÖÜäöüß]+|[^A-Za-zÄÖÜäöüß]+$/g, "").toLowerCase()], simp = sr ? sr[1] : simp0;
     pop.innerHTML = `<div class="wcard"><button class="x" id="wx">✕</button><div><b class="de">${esc(lem)}</b> <span class="lvb lv-${lv}">${T.lvl[lv]}</span>${t.part ? ` <small class="mute">(${T.part})</small>` : ""}</div>
       <div class="wtr">${esc(tr || T.noTr)}</div>${simp ? `<div class="mute">${T.easier}: <b class="de">${esc(simp)}</b></div>` : ""}
       <div class="row" style="margin-top:8px">${sayBtn(lem)}<span style="flex:1"></span>${own.has(lem) ? `<span class="mute">✓ ${T.added}</span>` : `<button class="main" id="wadd">${T.toTrain}</button>`}</div></div>`;
