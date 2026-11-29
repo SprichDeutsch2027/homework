@@ -512,3 +512,17 @@ header.top .brand b{color:var(--acc)}
 .blkbar{display:flex;align-items:center;gap:6px;margin:0 0 8px;flex-wrap:wrap}
 .blkbar .blkn{font-weight:700;font-size:16px;padding:4px 10px;border-radius:12px;background:var(--soft);color:var(--acc)}
 .blkbar button{font-size:14px;padding:6px 10px;border-radius:12px}
+/* Чтиво · редактор */
+.rdtabs{gap:6px;margin:4px 0 10px}.rdtabs .tog{text-decoration:none}
+.edbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}.edbar .seg{border:1.5px solid #d8d1c6;background:#fff;border-radius:10px;padding:4px 10px;font-weight:700}
+.edbar .seg.on{background:var(--acc);color:#fff;border-color:var(--acc)}.edbar button[disabled]{opacity:.35}
+.edstat{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:#6b6258;margin:4px 0 8px}.edstat .good{color:#2b8a3e}.edstat .bad{color:#c92a2a}
+.edtext .ew{cursor:pointer;border-radius:4px}.edtext .ew.chg{color:#2b8a3e;background:#e6f4ea;font-weight:600}
+.edtext .ew.sug{border-bottom:2px dotted #e8590c}.edtext .ew.up{border-bottom:1.5px dashed #c8bfb2}
+.edtext .ew.spl{text-decoration:underline wavy #e03131;text-underline-offset:3px}.edtext .ew.hs{background:#fff4e0}
+.edtext .hsi{border:none;background:#ffe8cc;border-radius:8px;font-size:13px;padding:0 5px;margin-left:2px;cursor:pointer}
+.edtext.diff del{color:#c92a2a;background:#ffe3e3;text-decoration:line-through}.edtext.diff ins{color:#2b8a3e;background:#e6f4ea;text-decoration:none}
+.edta{width:100%;min-height:50vh;font-size:17px;line-height:1.6;border-radius:14px;padding:12px;border:1.5px solid #d8d1c6;box-sizing:border-box}
+.wcard .gram{background:#f6f3ee;border-radius:10px;padding:6px 10px;margin:8px 0;font-size:15px}.wcard .alts{display:flex;flex-wrap:wrap;gap:6px}
+.wcard .alt{border:1.5px solid #d8d1c6;background:#fff;border-radius:12px;padding:5px 10px;font-size:16px}.wcard .alt.best{border-color:var(--acc)}.wcard .alt.warn{opacity:.5}
+.small{font-size:13px}
