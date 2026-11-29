@@ -502,3 +502,8 @@ header.top .brand b{color:var(--acc)}
 .wpop .wtr{font-size:24px;font-weight:700;margin:6px 0}
 .lvb{font-size:13px;padding:1px 8px;border-radius:8px}
 .src{font-size:12px;margin-top:18px;text-align:center}
+.world{display:flex;flex-direction:column;align-items:center;gap:6px;margin:18px 0 0}
+.world .seg2{display:flex;gap:8px;width:100%}
+.world .seg2 button{flex:1;font-size:17px;padding:10px 8px;border-radius:16px}
+.world .seg2 button.on{background:var(--soft);border-color:var(--acc);color:var(--acc);font-weight:600}
+.world .seg2 button i{font-style:normal;font-size:12px;background:#f5a623;color:#fff;border-radius:8px;padding:1px 6px;margin-left:4px}
