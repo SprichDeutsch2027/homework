@@ -651,6 +651,7 @@ const DLG = {
     o3: { f: "Я точно вчила, що це «%»!", m: "Я точно вчив, що це «%»!" }, dog: ["Гав! «%»! Гав!", "Вуф… «%»?", "Р-р-гав! «%»!"],
     urge: ["Ну? Ну-у! 👆", "Тицяй! Тиць-тиць! 👆", "Давай-давай! 👆", "Ти! Ти! Обияй! 👆"], slow: "Не спіши", go: "Поїхали", prev: "Попереднє слово", next: "Наступне слово" } };
 const DL = () => DLG[L] || DLG.uk, GEN = { rosa: "f", amir: "m" };
+const clTr = t => String(t || "").replace(/\s*\([^)]*\)/g, "").replace(/[«»]/g, "").replace(/[?？]\s*$/, "").trim();   // перевод без скобок и кавычек
 const fillQ = (tpl, x) => tpl.split("%").map(esc).join(`<b>${esc(x)}</b>`);
 function baby(tr) {       // детский лепет: обрывки слова на родном
   const w = String(tr || "").toLowerCase().split(/[\s,(/-]+/).filter(Boolean)[0] || "ня", V = /[аеёиоуыэюяіїєaeiou]/;
@@ -809,7 +810,7 @@ function runLoc(host, c, p, meta, res) {
   const it = c.it, tid = it.t, mode = c.type, S0 = SCN && SCN.tid === tid && D.spr ? SCN : (SCN = newScene(tid)), S = S0, E = S.E, SLg = SL(), T = DL();
   const sid = String(Math.random()); host.dataset.sid = sid;
   const alive = () => host.isConnected && host.dataset.sid === sid && S.eve.isConnected;
-  const kw = it.tr[L].replace(/[?？]\s*$/, "");
+  const kw = clTr(it.tr[L]);
   const be = CURE && CURE.t.id === tid ? CURE : null;
   host.innerHTML = blockBar(be) + `<div class="card show loc3 keep"><div class="qbar"><b class="qq" id="qq">&nbsp;</b><span class="cnt">${meta || ""}</span></div>
     <div id="evehost"></div><div class="ansrow" id="ans"></div>
@@ -984,8 +985,8 @@ function runLoc(host, c, p, meta, res) {
     if (mode === "lsay" || mode === "lwrite") {
       // кто-то называет слово на родном (или, при «скажи», иногда ситуацию) — ученик говорит/пишет оригинал
       const sit = mode === "lsay" && it.hint && Math.random() < 0.4;
-      const qq = Q("#qq"); if (qq) { qq.textContent = sit ? (mode === "lsay" ? "🎤 ?" : "✍️ ?") : `«${kw}»`; qq.classList.add("on") }
-      clearB(true); if (lead) { animActor(lead, "talk"); bubble(lead.who, sit ? esc(it.hint[L] || it.hint.uk) : `«${esc(kw)}» ${mode === "lsay" ? "🎤" : "✍️"}`, "say") }
+      const qq = Q("#qq"); if (qq) { qq.textContent = sit ? (mode === "lsay" ? "🎤 ?" : "✍️ ?") : kw; qq.classList.add("on") }
+      clearB(true); if (lead) { animActor(lead, "talk"); bubble(lead.who, sit ? esc(it.hint[L] || it.hint.uk) : `${esc(kw)} ${mode === "lsay" ? "🎤" : "✍️"}`, "say") }
       if (!await wait(sit ? 2200 : 900)) return;
       if (lead && S.actors[lead.who]) animActor(lead, "idle");
       sceneBg(S, "k_hold");
@@ -993,7 +994,7 @@ function runLoc(host, c, p, meta, res) {
       return;
     }
     // выбор из трёх: слово сверху, трое предлагают по варианту — только сам вариант
-    const qq = Q("#qq"); if (qq) { qq.textContent = `«${kw}»`; qq.classList.add("on") }
+    const qq = Q("#qq"); if (qq) { qq.textContent = kw; qq.classList.add("on") }
     const pt = petIn(S), givers = shuffle([...humansIn(S).map(a => a.who), ...(pt && !pt.sleep ? [pt.who] : [])]).slice(0, 3);
     while (givers.length < 3) givers.push("@peek");
     if (Math.random() < 0.2 && givers.indexOf("@peek") < 0) givers[2] = "@peek";
@@ -1210,7 +1211,7 @@ async function showStep(E) {
   const t = E.t, list = [...E.plan.nw, ...E.plan.back];
   if (!list.length) return trainStep(E);
   let i = 0;
-  const TRL = { ru: ["«%»!", "Это «%»!", "= «%»"], uk: ["«%»!", "Це «%»!", "= «%»"] };     // перевод — коротко
+  const TRL = { ru: ["%!", "Это %!", "= %"], uk: ["%!", "Це %!", "= %"] };     // перевод — коротко
   const draw = () => {
     const it = word(list[i]), g = famOn() && gestOf(it), hint = famOn() && it.hint && (it.hint[L] || it.hint.uk);
     const hp = hint ? pick(HELPERS.filter(w => !g || w !== g.who)) : null, pet = hp === "dog" || hp === "cat";
@@ -1252,8 +1253,8 @@ async function showStep(E) {
       sayWord();
       // 3) объясняющий переводит на родной
       if (!await w(1100)) return;
-      if (hp) showL(fillQ(pick(TRL[L] || TRL.uk), it.tr[L]));
-      else br.insertAdjacentHTML("beforeend", `<div class="tr">${esc(it.tr[L])}</div>`);
+      if (hp) showL(fillQ(pick(TRL[L] || TRL.uk), clTr(it.tr[L])));
+      else br.insertAdjacentHTML("beforeend", `<div class="tr">${esc(clTr(it.tr[L]))}</div>`);
       if (await w(2100)) move(1);
     })();
   };
