@@ -494,7 +494,7 @@ function drawPic(el, src, crayon) {       // рисунок мелками по�
     if (reduced() || !svg.animate) return done();
     const items = [...svg.querySelectorAll("path,circle,rect,ellipse,text")].filter(x => !x.closest("defs") && !x.closest("clipPath")).slice(2);
     const lens = items.map(e => { try { return e.getTotalLength ? e.getTotalLength() : 0 } catch (x) { return 0 } });
-    const total = lens.reduce((a, b) => a + Math.min(b, 300) + 20, 0) || 1, T = 3000; let t = 0; const plan = [];
+    const total = lens.reduce((a, b) => a + Math.min(b, 300) + 20, 0) || 1, T = 1300; let t = 0; const plan = [];
     items.forEach((e, i) => {
       const Ln = lens[i], fl = e.getAttribute("fill"), st = e.getAttribute("stroke"), dur = Math.max(50, (Math.min(Ln, 300) + 20)/total*T);
       if (st && st !== "none" && Ln > 0) {
@@ -787,8 +787,8 @@ function pickDrawer(S) { const cur = S.drawer && S.drawer.who; return pick(["mal
 const petIn = S => Object.values(S.actors).find(a => isPet(a.who));
 
 // режимы карточки в сцене: show — выбор из трёх, lsay — сказать слово, lwrite — написать слово
-const MODEL = { uk: { intro: "Знайомство", show: "Вибір", lsay: "Скажи", lwrite: "Напиши", pass: "Пас", again: "ще раз", block: "Нові слова", topic: "Наступна тема", mic: "🎤 Скажи", heard: "Чую:", noMic: "Мікрофон не працює — напиши" },
-                ru: { intro: "Знакомство", show: "Выбор", lsay: "Скажи", lwrite: "Напиши", pass: "Пас", again: "ещё раз", block: "Новые слова", topic: "Следующая тема", mic: "🎤 Скажи", heard: "Слышу:", noMic: "Микрофон не работает — напиши" } };
+const MODEL = { uk: { intro: "Знайомство", show: "Вибір", lsay: "Скажи", lwrite: "Напиши", pass: "Пас", again: "ще раз", block: "Нові слова", topic: "Наступна тема", blockN: "Блок", topicN: "Тема", mic: "🎤 Скажи", heard: "Чую:", noMic: "Мікрофон не працює — напиши" },
+                ru: { intro: "Знакомство", show: "Выбор", lsay: "Скажи", lwrite: "Напиши", pass: "Пас", again: "ещё раз", block: "Новые слова", topic: "Следующая тема", blockN: "Блок", topicN: "Тема", mic: "🎤 Скажи", heard: "Слышу:", noMic: "Микрофон не работает — напиши" } };
 const ML = () => MODEL[L] || MODEL.uk;
 const normA = s => String(s || "").toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9а-яёіїєґ']+/g, " ").trim();
 function lev(a, b) { const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]); for (let j = 1; j <= n; j++) d[0][j] = j;
@@ -810,10 +810,11 @@ function runLoc(host, c, p, meta, res) {
   const sid = String(Math.random()); host.dataset.sid = sid;
   const alive = () => host.isConnected && host.dataset.sid === sid && S.eve.isConnected;
   const kw = it.tr[L].replace(/[?？]\s*$/, "");
-  host.innerHTML = `<div class="card show loc3 keep"><div class="qbar"><b class="qq" id="qq">&nbsp;</b><span class="cnt">${meta || ""}</span></div>
+  const be = CURE && CURE.t.id === tid ? CURE : null;
+  host.innerHTML = blockBar(be) + `<div class="card show loc3 keep"><div class="qbar"><b class="qq" id="qq">&nbsp;</b><span class="cnt">${meta || ""}</span></div>
     <div id="evehost"></div><div class="ansrow" id="ans"></div>
     <div class="navrow">${slowBtnHTML()}<span style="flex:1"></span><button class="main nxt" id="nx" title="${T.next}" aria-label="${T.next}">▶</button></div></div>`;
-  host.querySelector("#evehost").replaceWith(S.eve);
+  host.querySelector("#evehost").replaceWith(S.eve); if (be) bindBlockBar(be);
   const Q = q => host.querySelector(q), box = S.eve.querySelector(".bubbles");
   [...box.children].forEach(x => x.remove());
   let answered = false, okRes = false, ff = false, leaving = false; const FF = () => ff;
@@ -965,9 +966,9 @@ function runLoc(host, c, p, meta, res) {
     if (!alive()) return;
     sceneBg(S, "k_draw", true);
     const drawing = it.img ? drawPic(picBox, it.img) : Promise.resolve();
-    if (!await wait(250, true)) return;
+    if (!await wait(100, true)) return;
     const dw = S.drawer ? S.drawer.who : "malysh";
-    await talk("malysh", esc(dw === "malysh" ? baby(it.tr[L]) : dw === "dog" ? "Гав? 🖍" : dw === "cat" ? (L === "uk" ? "Няв… 🖍" : "Мяу… 🖍") : pick(["Хм-хм… 🖍", "Та-а-ак… 🖍", "♪ ♪ 🖍"])), 1300, "kid");
+    await talk("malysh", esc(dw === "malysh" ? baby(it.tr[L]) : dw === "dog" ? "Гав? 🖍" : dw === "cat" ? (L === "uk" ? "Няв… 🖍" : "Мяу… 🖍") : pick(["Хм-хм… 🖍", "Та-а-ак… 🖍", "♪ ♪ 🖍"])), 600, "kid");
     if (!alive()) return;
     if (Math.random() < 0.2 && !ff) await randomEvent();
     await Promise.race([drawing, new Promise(r => { const w = () => (!alive() || ff) ? r() : setTimeout(w, 100); w() })]);
@@ -978,7 +979,7 @@ function runLoc(host, c, p, meta, res) {
       if (!picBox.querySelector("svg,img") && it.img) picBox.insertAdjacentHTML("beforeend", `<img src="${it.img}" alt="">`);
       picBox.getAnimations && picBox.getAnimations({ subtree: true }).forEach(a => { try { a.finish() } catch (e) { } });
       place("held") }, 200);
-    if (!await wait(700, true)) return;
+    if (!await wait(350, true)) return;
     const hs = shuffle(humansIn(S)), lead = hs[0];
     if (mode === "lsay" || mode === "lwrite") {
       // кто-то называет слово на родном (или, при «скажи», иногда ситуацию) — ученик говорит/пишет оригинал
@@ -1002,13 +1003,13 @@ function runLoc(host, c, p, meta, res) {
       if (g === "@peek") {
         const pw = pick(HUMANS.filter(w => !S.actors[w] && !(S.drawer && S.drawer.who === w))); sfx("creak"); await doorAnim(S, true);
         const a = spawn(S, pw, "door"); a.slot = "door"; placeActor(S, a, E.door.at, 0); animActor(a, "wdown", false); await walk(S, a, [PEEK], alive); animActor(a, "talk", false);
-        x.who = pw; const b = bubble(pw, `<b>${esc(x.o.label)}</b>${mark}`); await wait(1300, true); fade(b);
+        x.who = pw; const b = bubble(pw, `<b>${esc(x.o.label)}</b>${mark}`); await wait(800, true); fade(b);
         chip(k, "@door"); a.el.classList.add("bye"); setTimeout(() => { a.el.remove(); delete S.actors[pw]; doorAnim(S, false) }, 400);
         await wait(350, true); continue;
       }
       x.who = g; const html = isPet(g) ? `🐾 <b>${esc(x.o.label)}</b>${mark}` : `<b>${esc(x.o.label)}</b>${mark}`;
-      const b = await talk(g, html, 1200); fade(b); if (!answered && alive()) chip(k, g);
-      if (!await wait(300, true)) break;
+      const b = await talk(g, html, 420); fade(b); if (!answered && alive()) chip(k, g);
+      if (!await wait(60, true)) break;
     }
     if (answered || !alive()) return;
     sceneBg(S, "k_hold");
@@ -1176,7 +1177,7 @@ function intro(E) {
       <img class="bg on" src="img/loc/T${pad(loc.asset || t.id)}/hello.webp?v=2" alt=""><span class="tnum">${t.id}</span></div>
       <button class="main big" id="go">${SL().go}</button>
       <div class="modes">${modes.map(([k, i]) => `<button data-m="${k}"><span>${i}</span>${M[k]}</button>`).join("")}</div></div>`;
-    const start = m => { E.mode = m; E.seq = m === "all" ? ["intro", "show", "lwrite", "lsay"] : [m]; E.si = 0; E.seen = E.seen || new Set(); E.plan = planLoc(t, E.seen); E.res = []; runStage(E) };
+    const start = m => { E.mode = m; E.seq = m === "all" ? ["intro", "show", "lwrite", "lsay"] : [m]; E.si = 0; E.seen = E.seen || new Set(); E.plan = planLoc(t, E.seen); E.res = []; E.blk = 1; const b = blockInfo(E); E.bi = b; E.bi0 = b.cur; runStage(E) };
     $("#go").onclick = () => start("all"); $$("[data-m]").forEach(b => b.onclick = () => start(b.dataset.m));
     return;
   }
@@ -1215,14 +1216,14 @@ async function showStep(E) {
     const hp = hint ? pick(HELPERS.filter(w => !g || w !== g.who)) : null, pet = hp === "dog" || hp === "cat";
     let stage = null; const alive = () => stage && stage.isConnected;
     // слева — тот, кто объясняет ситуацию и потом переводит; справа — тот, кто показывает и говорит слово
-    app().innerHTML = head() + stepsBar(1) + `<div class="card intro4 intro5"><div class="kind">${SL().newT} <small>${i + 1}/${list.length}</small></div>
+    app().innerHTML = head() + stepsBar(1) + blockBar(E.seq ? E : null) + `<div class="card intro4 intro5"><div class="kind">${SL().newT} <small>${i + 1}/${list.length}</small></div>
       <div class="stage4"><div class="istage">${it.img ? `<img class="pic" src="${it.img}" alt="">` : ""}</div>
         <div class="band" id="band"><div class="wb bl" id="bl"></div><div class="wb br ${g ? "" : "solo"}" id="br"></div></div>
         <div class="floor">
           ${hp ? `<div class="fl ${pet ? "pet" : ""}" id="fl"><i class="shad"></i><img id="fli" alt=""></div>` : ""}
           ${g ? `<div class="fr" id="fr"><i class="shad"></i><img id="fri" alt=""></div>` : ""}</div></div>
       <div class="navrow"><button class="ghost nxt" id="pv" title="${DL().prev}" aria-label="${DL().prev}" ${i ? "" : "disabled"}>◀</button><span style="flex:1"></span>${slowBtnHTML()}<span style="flex:1"></span><button class="main nxt" id="nx" title="${DL().next}" aria-label="${DL().next}">▶</button></div></div>`;
-    stage = $(".stage4"); const bl = $("#bl"), br = $("#br");
+    stage = $(".stage4"); const bl = $("#bl"), br = $("#br"); if (E.seq) bindBlockBar(E);
     const sayWord = () => { br.innerHTML = `<span class="de">${esc(it.w)}</span>`; br.classList.add("on"); $("#band").classList.add("two"); say(it.w) };
     br.onclick = () => say(it.w); if ($("#fr")) $("#fr").onclick = () => say(it.w);
     const showL = html => { bl.classList.remove("on"); setTimeout(() => { if (!alive()) return; bl.innerHTML = html; bl.classList.add("on") }, bl.innerHTML ? 260 : 0) };
@@ -1259,17 +1260,35 @@ async function showStep(E) {
   draw();
 }
 /* ход живой темы: знакомство → выбор → написание → произношение; между ними — экран «дальше» с выбором блока/темы */
-function runStage(E) { const st = E.seq[E.si]; st === "intro" ? showStep(E) : trainStep(E) }
-function nextBlock(E) { [...E.plan.nw, ...E.plan.rv].forEach(k => E.seen.add(k)); E.plan = planLoc(E.t, E.seen); E.si = 0; E.newOk = {}; E.blk = (E.blk || 1) + 1; runStage(E) }
-function nextTopic(E) { if (!E.t.id) { location.hash = "#/read"; return } const id = E.t.id + 1; if (P.cur <= E.t.id) P.cur = id; save(); location.hash = D.byId[id] && D.byId[id].ready ? "#/t/" + id : "#/" }
+let CURE = null;                // текущий эпизод живой темы — для панели «блок N из M · новые слова · следующая тема»
+function runStage(E) { CURE = E; const st = E.seq[E.si]; st === "intro" ? showStep(E) : trainStep(E) }
+function blockInfo(E) {
+  const t = E.t, want = LV_WANT[lvl()] || ["A1"], all = t.words.filter(w => w.first === t.id && word(w.k) && w.lvl !== "Schrift" && want.includes(w.lvl)).length || t.words.length;
+  const n = Math.max(1, Math.ceil(all/10)), left = planLoc(t).left, cur = Math.min(n, Math.max(1, Math.floor((all - left)/10) + 1));
+  return { n, cur };
+}
+function nextReady(id) { const ids = D.meta.topics.filter(x => x.ready && x.id > id).map(x => x.id); return ids.length ? ids[0] : 0 }
+function blockBar(E) {
+  if (!E || !E.seq) return "";
+  const M = ML(), b = E.bi || (E.bi = blockInfo(E)), nt = E.t.id ? nextReady(E.t.id) : 0, more = E.plan.more > 0;
+  return `<div class="blkbar"><span class="blkn">${M.blockN} ${b.cur}/${b.n}</span><span style="flex:1"></span>
+    ${more ? `<button class="ghost" data-nb>🔁 ${M.block}</button>` : ""}${nt ? `<button class="ghost" data-nt>⏭ ${M.topicN} ${nt}</button>` : ""}</div>`;
+}
+function bindBlockBar(E) {
+  $$("[data-nb]").forEach(b => b.onclick = () => { E.bi = null; nextBlock(E) });
+  $$("[data-nt]").forEach(b => b.onclick = () => nextTopic(E));
+}
+function nextBlock(E) { E.seen = E.seen || new Set(); [...E.plan.nw, ...E.plan.rv].forEach(k => E.seen.add(k)); E.plan = planLoc(E.t, E.seen); E.si = 0; E.newOk = {}; E.blk = (E.blk || 1) + 1; E.bi = null;
+  const b = blockInfo(E); E.bi = { n: b.n, cur: Math.min(b.n, (E.bi0 || b.cur) + E.blk - 1) }; runStage(E) }
+function nextTopic(E) { if (!E.t.id) { location.hash = "#/read"; return } const id = nextReady(E.t.id) || E.t.id + 1; if (P.cur <= E.t.id) P.cur = id; save(); location.hash = D.byId[id] && D.byId[id].ready ? "#/t/" + id : "#/" }
 function stageDone(E) {
   E.si++;
   if (E.si >= E.seq.length) return finish(E);
   const M = ML(), nx = E.seq[E.si], ico = { show: "👆", lwrite: "✍️", lsay: "🎤" }[nx] || "▶", more = E.plan.more > 0;
-  app().innerHTML = head() + stepsBar(2) + `<div class="card between"><div class="bigico">${ico}</div><button class="main big" id="go">${ico} ${M[nx]}</button>
+  app().innerHTML = head() + stepsBar(2) + blockBar(E) + `<div class="card between"><div class="bigico">${ico}</div><button class="main big" id="go">${ico} ${M[nx]}</button>
     <div class="row2">${more ? `<button class="ghost" id="nb">🔁 ${M.block}</button>` : `<button class="ghost" id="nt">⏭ ${M.topic}</button>`}</div><div class="bar"><i></i></div></div>`;
   let gone = false; const go = f => () => { if (gone) return; gone = true; f() };
-  $("#go").onclick = go(() => runStage(E)); if ($("#nb")) $("#nb").onclick = go(() => nextBlock(E)); if ($("#nt")) $("#nt").onclick = go(() => nextTopic(E));
+  bindBlockBar(E); $("#go").onclick = go(() => runStage(E)); if ($("#nb")) $("#nb").onclick = go(() => nextBlock(E)); if ($("#nt")) $("#nt").onclick = go(() => nextTopic(E));
   const card = $(".between"); nap(3200, () => card.isConnected).then(ok => { if (ok) go(() => runStage(E))() });
 }
 async function trainStep(E) {

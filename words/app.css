@@ -507,3 +507,7 @@ header.top .brand b{color:var(--acc)}
 .world .seg2 button{flex:1;font-size:17px;padding:10px 8px;border-radius:16px}
 .world .seg2 button.on{background:var(--soft);border-color:var(--acc);color:var(--acc);font-weight:600}
 .world .seg2 button i{font-style:normal;font-size:12px;background:#f5a623;color:#fff;border-radius:8px;padding:1px 6px;margin-left:4px}
+/* панель блоков живой темы — всегда видна */
+.blkbar{display:flex;align-items:center;gap:6px;margin:0 0 8px;flex-wrap:wrap}
+.blkbar .blkn{font-weight:700;font-size:16px;padding:4px 10px;border-radius:12px;background:var(--soft);color:var(--acc)}
+.blkbar button{font-size:14px;padding:6px 10px;border-radius:12px}
