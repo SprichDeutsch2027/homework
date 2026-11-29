@@ -1136,7 +1136,7 @@ const LV_WANT = { 1: ["A1"], 2: ["A1"], 3: ["A1", "A2"], 4: ["A2"], 5: ["A2", "B
 const liveTopic = t => famOn() && D.locs && D.locs[t.id] && D.locs[t.id].cam && D.spr && D.dlg;
 function planLoc(t, skip) {       // слова темы под уровень ученика; за один раз — не больше 10 (до 3 из повторения)
   const want = LV_WANT[lvl()] || ["A1"], known = k => (P.srs[k] && P.srs[k].b >= 1) || (skip && skip.has(k));
-  const rank = w => { const i = LV_ORDER.indexOf(w.lvl); return i < 0 ? 9 : Math.min(...want.map(x => Math.abs(LV_ORDER.indexOf(x) - i))) };
+  const rank = w => { const i = LV_ORDER.indexOf(w.lvl === "B2" || w.lvl === "C1" ? "B2-C1" : w.lvl); return i < 0 ? 9 : Math.min(...want.map(x => Math.abs(LV_ORDER.indexOf(x) - i))) };
   const fresh = t.words.filter(w => w.first === t.id && word(w.k) && w.lvl !== "Schrift" && !known(w.k)).sort((a, b) => rank(a) - rank(b) || a.n - b.n);
   const rv = dueList().filter(k => word(k)).slice(0, 3), nw = fresh.slice(0, 10 - rv.length).map(w => w.k);
   const lv0 = fresh.filter(w => rank(w) === 0).map(w => w.k);
@@ -1263,7 +1263,7 @@ async function showStep(E) {
 let CURE = null;                // текущий эпизод живой темы — для панели «блок N из M · новые слова · следующая тема»
 function runStage(E) { CURE = E; const st = E.seq[E.si]; st === "intro" ? showStep(E) : trainStep(E) }
 function blockInfo(E) {
-  const t = E.t, want = LV_WANT[lvl()] || ["A1"], all = t.words.filter(w => w.first === t.id && word(w.k) && w.lvl !== "Schrift" && want.includes(w.lvl)).length || t.words.length;
+  const t = E.t, want = LV_WANT[lvl()] || ["A1"], all = t.words.filter(w => w.first === t.id && word(w.k) && w.lvl !== "Schrift" && want.includes(w.lvl === "B2" || w.lvl === "C1" ? "B2-C1" : w.lvl)).length || t.words.length;
   const n = Math.max(1, Math.ceil(all/10)), left = planLoc(t).left, cur = Math.min(n, Math.max(1, Math.floor((all - left)/10) + 1));
   return { n, cur };
 }

@@ -19,6 +19,20 @@ EN_NAMES = """Hello & Goodbye: greetings and farewells|My name is …: name, ori
 assert len(EN_NAMES) == 75
 
 # рисунки мелками немецкой темы 1, подходящие по смыслу
+# тема 2 (и дальше): английское слово → (рисунок немецкой темы, ключ немецкого слова — для подсказок и жестов)
+EN_DE = {2: {"my name is": ("heissen", "heißen"), "name": ("name", "name"), "first name": ("vorname", "vorname"), "to be from": ("kommen-aus", "kommen aus"),
+ "to live in": ("wohnen-in", "wohnen in"), "to speak": ("sprechen", "sprechen"), "language": ("sprache", "sprache"), "german": ("deutsch", "deutsch"), "english": ("englisch", "englisch"),
+ "a little": ("ein-bisschen", "ein bisschen"), "country": ("land", "land"), "city": ("stadt", "stadt"), "to introduce yourself": ("sich-vorstellen", "vorstellen"),
+ "to learn": ("lernen", "lernen"), "to understand": ("verstehen", "verstehen"), "to be born": ("geboren-sein", "geboren sein"), "to meet": ("kennenlernen", "kennenlernen"),
+ "to be new here": ("neu-hier-sein", "neu hier sein"), "nice to meet you": ("freut-mich", "freut mich"), "what's your name?": ("wie-heisst-du", "wie heißt du?"),
+ "where are you from?": ("woher-kommst-du", "woher kommst du?"), "surname": ("nachname", "nachname"), "hometown": ("heimat", "heimat"), "capital": ("hauptstadt", "hauptstadt"),
+ "to translate": ("uebersetzen", "übersetzen"), "translation": ("uebersetzung", "übersetzung"), "vocabulary": ("wortschatz", "wortschatz"), "to practise": ("ueben", "üben"),
+ "to improve": ("verbessern", "verbessern"), "bilingual": ("zweisprachig", "zweisprachig"), "mother tongue": ("muttersprache", "muttersprache"),
+ "foreign language": ("fremdsprache", "fremdsprache"), "fluently": ("fliessend", "fließend"), "accent": ("akzent", "akzent"), "nickname": ("spitzname", "spitzname"),
+ "nationality": ("staatsangehoerigkeit", "staatsangehörigkeit"), "to grow up": ("aufwachsen", "aufwachsen"), "to come from": ("stammen-aus", "stammen aus"),
+ "dialect": ("dialekt", "dialekt"), "to make yourself understood": ("sich-verstaendigen", "verständigen"), "roots": ("wurzeln", "wurzeln"),
+ "maiden name": ("maedchenname", "mädchenname"), "without an accent": ("akzentfrei", "akzentfrei"), "to feel at home": ("sich-heimisch-fuehlen", "heimisch fühlen"),
+ "multilingual": ("mehrsprachig", "mehrsprachig"), "tongue twister": ("zungenbrecher", "zungenbrecher")}}
 IMG = { "hi": "hallo-zusammen", "to introduce": "hand-geben","hello": "hallo", "goodbye": "auf-wiedersehen", "bye": "tschuess", "good morning": "guten-morgen", "good afternoon": "guten-tag",
        "good evening": "guten-abend", "good night": "gute-nacht", "how are you?": "wie-gehts", "i'm fine": "mir-gehts-gut", "and you?": "und-dir",
        "thank you": "danke", "please": "bitte", "see you tomorrow": "bis-morgen", "see you later": "bis-spaeter", "nice to meet you": "haendedruck",
@@ -85,8 +99,8 @@ for t in DE_META:
     for i, w in enumerate(W):
         item = {"n": i, "w": w["w"], "k": w["k"], "lvl": w["lvl"], "first": tid, "pos": w["pos"], "tr": w["tr"], "ex": w["ex"], "me": w["me"]}
         if "def" in w: item["def"] = w["def"]
-        im = IMG.get(w["k"])
-        if im and os.path.exists(os.path.join(ROOT, "img", "T001", f"a_{im}.webp")): item["img"] = f"img/T001/a_{im}.webp"
+        im = (IMG if tid == 1 else EN_DE.get(tid, {})).get(w["k"]); im = im[0] if isinstance(im, tuple) else im
+        if im and os.path.exists(os.path.join(ROOT, "img", f"T{tid:03d}", f"a_{im}.webp")): item["img"] = f"img/T{tid:03d}/a_{im}.webp"
         words.append(item); index[w["k"]] = tid
     de_t = json.load(open(os.path.join(ROOT, "data", "topics", f"T{tid:03d}.json")))
     out = {"id": tid, "name": meta[-1]["name"], "stufe": t["stufe"], "niveau": t["niveau"], "level": de_t.get("level"), "line": t["line"],
