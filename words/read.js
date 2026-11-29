@@ -163,7 +163,7 @@ function viewRead(parts) {
     <a class="btn main big" href="#/read/new">＋ ${T.add}</a>
     ${(P.own || []).length ? `<a class="btn" style="margin-top:10px" href="#/own">⭐ ${T.own} (${P.own.length})</a>` : ""}
     <div class="docs">${ds.length ? ds.map(d => `<a class="doc" href="#/read/${d.id}"><b>${esc(d.title)}</b><small class="mute">${new Date(d.at).toLocaleDateString()} · ${d.n || 0} ${T.words}${d.easy != null ? ` · ${d.easy}% ${T.mine}` : ""}</small></a>`).join("") : `<p class="mute">${T.empty}</p>`}</div>
-    <p class="mute src">Wiktionary (CC BY-SA 4.0) · kaikki.org · wordfreq · CEFR-J Wordlist 1.5 (Tono Lab, TUFS) · Octanove C1/C2 (CC BY-SA 4.0)</p>`;
+    <p class="mute src">Wiktionary (CC BY-SA 4.0) · kaikki.org · wordfreq · CEFR-J Wordlist 1.5 (Tono Lab, TUFS) · Octanove C1/C2 (CC BY-SA 4.0) · WordNet 3.0 (Princeton) · OpenThesaurus (LGPL) · lemminflect</p>`;
 }
 function viewReadNew() {
   const T = RT();
