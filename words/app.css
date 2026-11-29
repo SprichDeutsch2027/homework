@@ -371,3 +371,23 @@ header.top .brand b{color:var(--acc)}
 .loc2 .qq{font-size:1.35em}
 .intro3 .b2{font-size:clamp(18px,5vw,23px)}
 .intro3 .b1{font-size:clamp(30px,8.5vw,44px)}
+/* живая сцена */
+.loc3.keep{animation:none}
+.loc3 .qbar{position:relative;display:flex;justify-content:center;align-items:center;min-height:52px;margin:0 0 8px}
+.loc3 .qq{font-family:Caveat,cursive;font-size:clamp(30px,8.6vw,42px);font-weight:700;color:var(--ink,#2b2b2b);text-align:center;line-height:1.05;opacity:.35}
+.loc3 .qq.on{opacity:1;animation:qqPop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes qqPop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.loc3 .qbar .cnt{position:absolute;right:2px;top:0;font-size:13px;color:var(--mute,#999)}
+.eve.live .door{position:absolute;z-index:3;display:block;pointer-events:none}
+.eve.live .actors{position:absolute;inset:0;pointer-events:none}
+.eve.live .act{position:absolute;transition:opacity .45s}
+.eve.live .act img{width:100%;display:block;position:relative;z-index:1}
+.eve.live .act.flip img{transform:scaleX(-1)}
+.eve.live .act.bye{opacity:0}
+.eve.live .act .shd{position:absolute;left:32%;width:36%;bottom:3.5%;height:5%;border-radius:50%;background:radial-gradient(closest-side,rgba(50,30,10,.35),rgba(50,30,10,0))}
+.eve.live .act.pet .shd{left:28%;width:44%;bottom:6%;height:9%}
+.eve.live .kidsheet{z-index:6}
+.eve.live .bubbles{z-index:900}
+.eve.live .fx{position:absolute;transform:translate(-50%,-50%);font-family:Caveat,cursive;font-weight:700;font-size:clamp(17px,4.8vw,24px);color:#c2410c;
+  text-shadow:0 0 4px #fff,0 0 8px #fff;white-space:nowrap;animation:fxUp 1.9s ease forwards;pointer-events:none}
+@keyframes fxUp{0%{opacity:0;transform:translate(-50%,-30%) scale(.7) rotate(-6deg)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.1) rotate(3deg)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-110%) scale(1)}}

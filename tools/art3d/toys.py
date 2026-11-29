@@ -63,9 +63,11 @@ def body(T, k, sleeve, pants, shoes, pose, face="smile", eyes="open", top=None, 
             T.cap(mp, (sx*0.12, 0.6, 0.4), (sx*0.12, 0.14, 0.44), 0.08)
             T.ell(msh, (sx*0.12, 0.06, 0.5), (0.1, 0.065, 0.15))
     elif legs:
+        wk = getattr(T, "walk", 0.0)           # шаг: ноги вперёд-назад (0 — стоит)
         for sx in (-1, 1):
-            T.cap(mp, (sx*0.11, 0.14, 0), (sx*0.11, 0.6, 0), 0.085)
-            T.ell(msh, (sx*0.12, 0.06, 0.05), (0.1, 0.065, 0.15))
+            fz = sx*wk*0.11; lift = max(0.0, fz)*0.25
+            T.cap(mp, (sx*0.11, 0.14 + lift, fz), (sx*0.11, 0.6, 0), 0.085)
+            T.ell(msh, (sx*0.12, 0.06 + lift, 0.05 + fz), (0.1, 0.065, 0.15))
     if top is None: T.box(ms, (0, 0.86, 0), (0.25, 0.29, 0.17), 0.08)
     hands = {}
     for sx, a in ((-1, pose[0]), (1, pose[1])):
