@@ -94,6 +94,10 @@ const UI = {
   }
 };
 let L = "uk", U = UI.uk;
+const SLANG = {   // надписи на экранах тренировки: одно-два слова, сленг
+  uk: { go: "Го!", next: "Некст", skip: "Скіп", newT: "Нове", done: "Тащиш!", de: "Шпрехаємо?", en: "Спікаємо?", ok: ["Ізі!", "Топ!", "Імба!", "Чітко!", "Вогонь!"], bad: ["Мимо 😅", "Крінж", "Не те", "Упс"], dog: ["Гав!", "Вуф!"], wuff: "Wuff! 🐾" },
+  ru: { go: "Го!", next: "Некст", skip: "Скип", newT: "Новое", done: "Тащишь!", de: "Шпрехаем?", en: "Спикаем?", ok: ["Изи!", "Топ!", "Имба!", "Чётко!", "Огонь!"], bad: ["Мимо 😅", "Кринж", "Не то", "Упс"], dog: ["Гав!", "Вуф!"], wuff: "Wuff! 🐾" } };
+const SL = () => SLANG[L] || SLANG.uk;
 let TL = "de", DR = "data/";              // изучаемый язык и папка его данных (data/ — немецкий, data_en/ — английский)
 const TLS = { de: { flag: "🇩🇪", name: "Deutsch", brand: "Wort<b>reise</b>", voice: "de-DE" }, en: { flag: "🇬🇧", name: "English", brand: "Word<b>trip</b>", voice: "en-US" } };
 
@@ -108,6 +112,7 @@ async function useLang(tl) {   // загрузить данные изучаем
   try { [fam, extra] = await Promise.all([dr + "family.json", dr + "extra.json"].map(getJSON)) } catch (e) { fam = null }
   let gest = null; try { gest = await getJSON(dr + "gesture.json") } catch (e) { }
   if (!D.ev) try { D.ev = await getJSON("data/evening.json") } catch (e) { }
+  if (!D.locs) { D.locs = {}; try { D.locIds = await getJSON("data/loc/index.json") } catch (e) { D.locIds = [] } }
   TL = tl; DR = dr; CFG.lang = TLS[tl].voice;
   Object.assign(D, { meta, st, fam, extra, gest, topics: {}, lex: {}, index: null, byId: {}, tl });
   meta.topics.forEach(t => D.byId[t.id] = t);
@@ -123,6 +128,7 @@ async function topic(id) {
   t.words.forEach(w => { if (w.tr && w.first === id && !D.lex[w.k]) D.lex[w.k] = Object.assign({ t: id }, w) });
   const add = async (kind, fld) => { if (!D.fam || !(D.extra[kind] || []).includes(id)) return; try { const x = await getJSON(`${DR}${kind}/T${pad(id)}.json`); Object.entries(x).forEach(([k, v]) => { if (D.lex[k]) D.lex[k][fld] = v }) } catch (e) { } };
   await Promise.all([add("kanal", "kn"), add("divan", "dv")]);
+  if (D.locs && !(id in D.locs)) { if (!(D.locIds || []).includes(id)) D.locs[id] = null; else try { D.locs[id] = await getJSON(`data/loc/T${pad(id)}.json`) } catch (e) { D.locs[id] = null } }
   return t;
 }
 async function lexOf(t) { // загрузить темы, где у слов этой темы есть тексты
@@ -209,6 +215,7 @@ function pickType(it, p, want, ep) {
   // want: "rec" — узнавание; "hard" — самый трудный разрешённый; "prod" — L1→DE; "me" — реплика
   const ok = t => p.types.includes(t) && canType(t, it, p);
   const hi = p.l1 === "def" || p.l1 === "dict";
+  if (famOn() && it.img && D.locs && D.locs[it.t]) return "show";
   if (want === "rec") { if (D.ev && (gestOf(it) || (famOn() && it.img))) return Math.random() < .8 ? "show" : (canType("tv", it, p) ? "tv" : "show"); if (canType("tv", it, p) && Math.random() < .6) return "tv"; if (ok("img2de") && Math.random() < .5) return "img2de"; if (hi) return ok("def2de") ? "def2de" : (ok("me") ? "me" : "de2l1"); return "de2l1" }
   if (want === "prod") { if (hi) return ok("cloze") ? "cloze" : "me"; return ok("audio") && Math.random() < .3 ? "audio" : "l12de" }
   if (want === "me") { if (ok("mecloze") && Math.random() < .6) return "mecloze"; if (ok("me")) return "me"; return "l12de" }
@@ -298,7 +305,7 @@ function feedback(c, ok, p) {
 /* Показ карточки; resolve({ok}) по первой попытке */
 function runCard(host, c, p, meta) {
   return new Promise(res => {
-    if (c.type === "show") return runShow(host, c, p, meta, res);
+    if (c.type === "show") return (D.locs && D.locs[c.it.t] ? runLoc : runShow)(host, c, p, meta, res);
     host.innerHTML = cardHTML(c, p, meta); try { if (localStorage.getItem('wr_debug')) window.__card = c } catch (e) { }
     if (c.auto) setTimeout(() => say(c.auto), 250);
     if ($("#hintg")) $("#hintg").onclick = () => { c.hinted = true; $("#gestBox").innerHTML = gestHTML(c.it) };
@@ -415,13 +422,13 @@ function famAnswer(ok, quiet) {      // маленькая реакция сем
   const M = D.fam.mini, s = { 3: "s3", 5: "s5", 10: "s10" }[streakN] || (streakN > 10 && streakN % 5 === 0 ? "s10" : null);
   if (s) { confetti(streakN >= 10 ? 70 : 40); return famPop(pick(M[s]), "joy") }
   if (quiet) return;
-  if (ok && Math.random() < 0.55) famPop(pick(M.ok), Math.random() < 0.5 ? "joy" : "wow");
-  if (!ok) famPop(pick(M.bad), Math.random() < 0.5 ? "facepalm" : "told");
+  if (ok && Math.random() < 0.55) famPop({ who: pick(FAM6), txt: pick(SL().ok) }, Math.random() < 0.5 ? "joy" : "wow");
+  if (!ok) famPop({ who: pick(FAM6), txt: pick(SL().bad) }, Math.random() < 0.5 ? "facepalm" : "told");
 }
 function famPop(item, emo) {
   document.querySelectorAll(".fpop").forEach(x => x.remove());
   const d = document.createElement("div"); d.className = "fpop";
-  d.innerHTML = `<div class="fbt"><b>${esc(nick(item.who))}</b>${esc(gform(item[L]))}</div><img src="${famImg(item.who, emo)}" alt="">`;
+  d.innerHTML = `<div class="fbt">${esc(item.txt || gform(item[L]))}</div><img src="${famImg(item.who, emo)}" alt="">`;
   document.body.appendChild(d); setTimeout(() => d.classList.add("out"), 2300); setTimeout(() => d.remove(), 2800);
 }
 function confetti(n) {
@@ -497,9 +504,9 @@ function runShow(host, c, p, meta, res) {
   const introWho = zones[Math.floor(Math.random()*3)][1];
   P.nt.show = (P.nt.show || 0) + 1;
   host.innerHTML = `<div class="card show"><div class="kind">${esc(f.tableT)}<span style="flex:1"></span>${meta || ""}</div>
-    <div class="eve" id="eve" style="aspect-ratio:${E.w}/${E.h}"><img class="bg" id="evbg" alt="">
+    <div class="eve" id="eve" style="aspect-ratio:${E.w}/${E.h}"><img class="bg on" id="evbg" alt="">
       ${it.img ? `<div class="closeup" id="draw"><i class="crayon" id="crayon"></i></div>` : ""}
-      ${g ? `<div class="gclip" id="gclip"><img src="img/fam/${L}/g_${g.g}.webp?v=1" alt=""></div>` : ""}
+      ${g ? `<div class="gclip" id="gclip"><img src="${gestSrc(g.g)}" alt=""></div>` : ""}
       <div class="bubbles" id="bubbles"></div><span class="zoomhint">🔍</span></div><div id="fb"></div></div>`;
   const setBg = async (name, fresh) => { const u = await evURL(name, fresh); const bg = Q("#evbg"); if (bg) bg.src = u };
   ["done", "still", ...props.map(x => "talk_" + x.who), "talk_" + introWho, "cheer", "tv"].forEach(n => evURL(n));
@@ -588,6 +595,106 @@ function runShow(host, c, p, meta, res) {
   setBg("draw", true);
   setTimeout(() => drawPic(Q("#draw"), it.img, Q("#crayon")).then(finished), 300);
 }
+/* ---------- Отработка в месте действия темы: Малыш рисует (лист к себе), трое вокруг предлагают версии ---------- */
+const locBlobs = {};
+async function locURL(tid, name, fresh) {
+  const key = tid + "/" + name, url = `img/loc/T${pad(tid)}/${name}.webp?v=1`;
+  if (!locBlobs[key]) locBlobs[key] = fetch(url).then(r => r.ok ? r.blob() : null).catch(() => null);
+  const b = await locBlobs[key]; return b ? (fresh ? URL.createObjectURL(b) : (b.__u || (b.__u = URL.createObjectURL(b)))) : url;
+}
+function runLoc(host, c, p, meta, res) {
+  const sid = String(Math.random()); host.dataset.sid = sid;
+  const Q = q => host.dataset.sid === sid ? host.querySelector(q) : null, alive = () => host.isConnected && host.dataset.sid === sid;
+  const it = c.it, E = D.locs[it.t], tid = it.t, S = SL();
+  const voices = shuffle(E.who.slice()), props = c.opts.slice(0, 3).map((o, i) => ({ o, who: voices[i % voices.length] }));
+  const asker = pick(E.who.filter(w => w !== "dog"));
+  P.nt.show = (P.nt.show || 0) + 1;
+  host.innerHTML = `<div class="card show"><div class="kind">${TL === "en" ? S.en : S.de}<span style="flex:1"></span>${meta || ""}</div>
+    <div class="eve" id="eve" style="aspect-ratio:${E.w}/${E.h}"><img class="bg on" id="bgA" alt=""><img class="bg" id="bgB" alt="">
+      ${it.img ? `<div class="kidsheet" id="draw"><i class="crayon" id="crayon"></i></div>` : ""}<div class="bubbles" id="bubbles"></div></div><div id="fb"></div></div>`;
+  // фон: плавная смена сцены (две картинки, перекрёстное затухание)
+  let front = "A";
+  const setBg = async (name, fresh) => {
+    const u = await locURL(tid, name, fresh); if (!alive()) return;
+    const back = front === "A" ? "B" : "A", nb = Q("#bg" + back), fb = Q("#bg" + front);
+    nb.onload = () => { nb.classList.add("on"); fb.classList.remove("on"); front = back }; nb.src = u;
+  };
+  ["done", "idle", "cheer", ...E.who.map(w => "talk_" + w), ...E.who.map(w => "oops_" + w)].forEach(n => locURL(tid, n));
+  const pct = (xy, dy) => ({ x: xy[0]/E.w*100, y: (xy[1] + (dy || 0))/E.h*100 });
+  const bubbleAt = (who, html, cls) => {
+    const h = pct(E.heads[who]), bx = Math.min(78, Math.max(22, h.x)), box = Q("#bubbles"); if (!box) return null;
+    const d = document.createElement("div"); d.className = "cb soft " + (cls || "") + (who === "dog" ? " dog" : ""); d.dataset.who = who;
+    d.style.left = bx + "%"; d.style.bottom = (100 - h.y + 2) + "%"; d.style.setProperty("--tx", ((h.x - bx)/100*(Q("#eve").clientWidth || 360)) + "px");
+    d.innerHTML = html; box.appendChild(d);
+    if (d.offsetTop < 2) { d.classList.add("below"); d.style.bottom = ""; d.style.top = (h.y + 5) + "%" }
+    return d;
+  };
+  const clearB = keep => { const box = Q("#bubbles"); if (box) [...box.children].forEach(x => { if (!keep || !keep.includes(x)) { x.classList.add("gone"); setTimeout(() => x.remove(), 500) } }) };
+  // лист: сначала на столике рисунком к Малышу, потом Малыш поворачивает его к нам
+  const sheet = Q("#draw");
+  const place = (el, mode) => {
+    if (!el) return;
+    const q = E.table, a = E.held[0], b = E.held[1], tab = mode === "table";
+    const cx = tab ? (q[0][0] + q[2][0])/2 : (a[0] + b[0])/2, cy = tab ? (q[0][1] + q[2][1])/2 : (a[1] + b[1])/2 + 22;
+    const w = tab ? (q[1][0] - q[0][0])*1.25 : (b[0] - a[0])*1.7;
+    Object.assign(el.style, { left: cx/E.w*100 + "%", top: cy/E.h*100 + "%", width: w/E.w*100 + "%" }); el.className = "kidsheet " + (tab ? "table" : "held");
+  };
+  place(sheet, "table");
+  if (sheet) sheet.onclick = () => { if (sheet.classList.contains("held")) zoomSheet(sheet) };
+  let answered = false;
+  const say3 = (who, html, txt, cls) => { setBg("talk_" + who); const b = bubbleAt(who, html, cls); if (txt) say(txt); return b };
+  const examples = ok => {
+    if (!alive()) return; clearB();
+    const qt = t => { const m = String(t || "").match(/[„"“]([^“”"]+)[“”"]/); return m ? m[1] : t };
+    const ex = [["rosa", gformG(qt(it.ex.de), "f")], ["amir", gformG(qt(it.me.de), "m")], ["dog", null]].filter(x => E.who.includes(x[0]));
+    ex.forEach(([who, de], k) => setTimeout(() => {
+      if (!alive()) return; clearB();
+      if (de) say3(who, `<span class="de">${de}</span>`, de.replace(/<[^>]+>/g, ""), "ex"); else say3(who, esc(S.wuff), null, "ex");
+      if (k === ex.length - 1) setTimeout(() => {
+        if (!alive()) return; setBg("idle");
+        const fb = Q("#fb"); fb.innerHTML = `<div class="row" style="margin-top:12px"><button class="main" id="nx">${S.next}</button><button class="ghost" id="rp">🔊</button>${it.dv ? `<button class="ghost" id="sofaB">🛋</button>` : ""}</div><div id="sofa"></div>`;
+        Q("#nx").onclick = () => res({ ok }); Q("#rp").onclick = () => say(it.w);
+        if (Q("#sofaB")) Q("#sofaB").onclick = () => { Q("#sofaB").remove(); sofa(Q("#sofa"), it) };
+      }, 2600);
+    }, k*3000));
+  };
+  const pickProp = i => {
+    if (answered) return; answered = true; const x = props[i], ok = x.o.ok, right = props.find(y => y.o.ok);
+    Q("#bubbles").querySelectorAll(".cb.prop").forEach(b => b.classList.add(+b.dataset.i === i ? (ok ? "ok" : "bad") : (props[+b.dataset.i].o.ok ? "ok" : "dim")));
+    famAnswer(ok, true); say(it.w);
+    setTimeout(() => {
+      if (!alive()) return; clearB();
+      if (ok) { setBg("cheer"); bubbleAt(x.who, esc(x.who === "dog" ? pick(S.dog) : pick(S.ok)), "say") }
+      else {
+        setBg("oops_" + x.who); bubbleAt(x.who, esc(x.who === "dog" ? "…" : pick(S.bad)), "say");
+        setTimeout(() => { if (!alive()) return; clearB(); say3(right.who, `<span class="de">${esc(it.w)}!</span>`, it.w, "say") }, 1700);
+      }
+      setTimeout(() => examples(ok), ok ? 2000 : 3600);
+    }, 700);
+  };
+  const offer = () => {
+    if (!alive()) return;
+    say3(asker, `«${esc(it.tr[L].replace(/[?？]\s*$/, ""))}»?`, null, "intro");
+    setTimeout(() => { const k = Q(".kind"); if (k) k.innerHTML = `<b class="qq">«${esc(it.tr[L].replace(/[?？]\s*$/, ""))}»?</b><span style="flex:1"></span>${meta || ""}` }, 1700);
+    props.forEach((x, i) => setTimeout(() => {
+      if (!alive()) return;
+      if (i === 0) clearB();
+      if (!answered) setBg("talk_" + x.who);
+      const b = bubbleAt(x.who, `<span class="tw"></span>`, "prop"); if (!b) return; b.dataset.i = i;
+      if (answered) { b.querySelector(".tw").textContent = x.o.label; b.classList.add(x.o.ok ? "ok" : "dim"); return }
+      typeText(b.querySelector(".tw"), x.o.label, 75); b.onclick = () => pickProp(i);
+      if (i === props.length - 1) setTimeout(() => { if (!answered && alive()) setBg("idle") }, 2000);
+    }, 1900 + i*1900));
+  };
+  const finished = () => {
+    if (!alive()) return; setBg("done", true);
+    setTimeout(() => place(Q("#draw"), "held"), 250);      // Малыш поворачивает рисунок к нам
+    setTimeout(offer, reduced() ? 100 : 1900);
+  };
+  if (reduced() || !it.img) { setBg("idle"); place(sheet, "held"); if (it.img) drawPic(sheet, it.img).then(finished); else finished(); return }
+  setBg("draw", true);
+  setTimeout(() => drawPic(sheet, it.img, Q("#crayon")).then(finished), 350);
+}
 function zoomSheet(sheet) {      // клик по столу — рисунок крупно
   if (!sheet) return; const pic = sheet.querySelector("svg,img"); if (!pic) return;
   const d = document.createElement("div"); d.className = "zoombox"; d.innerHTML = `<div class="zp">${pic.outerHTML}</div>`;
@@ -595,14 +702,12 @@ function zoomSheet(sheet) {      // клик по столу — рисунок 
   d.onclick = () => d.remove(); document.body.appendChild(d);
 }
 function gestOf(it) { return famOn() && D.gest && it && D.gest.map[it.k] ? { g: D.gest.map[it.k], who: D.gest.who[D.gest.map[it.k]] } : null }
-function gestHTML(it, intro) {
-  const x = gestOf(it); if (!x) return "";
-  return `<div class="gest"><img src="img/fam/${L}/g_${x.g}.webp?v=1" alt=""><div class="btx"><b>${esc(nick(x.who))}</b>${intro ? `<span class="de">${esc(it.w)}</span>` : esc(F().shows)}</div></div>`;
-}
+const gestSrc = g => `img/fam/g/${g}.webp?v=2`;
+function gestHTML(it) { const x = gestOf(it); return x ? `<div class="gest"><img src="${gestSrc(x.g)}" alt=""></div>` : "" }
 function famCorner() {
   if (!famOn() || !D.fam.mini) return "";
   const it = D.fam.mini.home[today() % D.fam.mini.home.length];
-  return `<div class="famcorner"><img src="${famImg(it.who, "act")}" alt=""><div class="btx"><b>${esc(nick(it.who))}</b><div>${esc(gform(it[L]))}</div></div></div>`;
+  return `<div class="famcorner"><img src="${famImg(it.who, "act")}" alt=""><div class="btx"><div>${esc(SL().go)}</div></div></div>`;
 }
 function sampleHTML(dv) { return `<div class="fb"><small class="mute">${F().sampleT}:</small><div class="de">${esc(dv.sample.de)} ${sayBtn(dv.sample.de)}</div><div class="tr">${esc(dv.sample[L])}</div></div>` }
 
@@ -727,17 +832,22 @@ async function preloadNeighbours(id) { // для неверных вариант
   await Promise.all(near.map(topic));
 }
 function intro(E) {
-  const t = E.t, h = hero(), p = prof(t, E.dk), pl = plan(t, E.dk), ent = (t.entry || {})[P.hero] || {}, host = t.host;
+  const t = E.t, pl = plan(t, E.dk), loc = D.locs && D.locs[t.id];
+  if (!famOn()) return introText(E);
+  app().innerHTML = head() + stepsBar(0) + `<div class="card start"><div class="eve" style="aspect-ratio:${loc ? loc.w + "/" + loc.h : "900/500"}">
+      <img class="bg on" src="${loc ? `img/loc/T${pad(t.id)}/hello.webp?v=1` : `img/fam/${L}/scene.webp?v=3d`}" alt=""><span class="tnum">${t.id}</span></div>
+    <button class="main big" id="go">${SL().go}</button>
+    <details class="diffbox"><summary>⚙️</summary><div class="diff">${D.st.diff.map(d => `<button data-d="${d.key}" class="${d.key === E.dk ? "on" : ""}">${d[L]}</button>`).join("")}</div></details></div>`;
+  $$("[data-d]").forEach(b => b.onclick = () => { E.dk = b.dataset.d; P.t[t.id] = Object.assign(P.t[t.id] || {}, { d: E.dk }); save(); intro(E) });
+  $("#go").onclick = () => { E.plan = plan(t, E.dk); showStep(E) };
+}
+function introText(E) {
+  const t = E.t, p = prof(t, E.dk), pl = plan(t, E.dk), ent = (t.entry || {})[P.hero] || {}, host = t.host;
   const hostC = host && chr(host.who), due = dueList().length;
   app().innerHTML = head() + stepsBar(0) + `<div class="box scene"><small class="mute">${U.topic} ${t.id} · ${U.stufe} ${t.stufe} · ${t.niveau}</small><h1>${esc(t.name)}</h1>
    <p>${esc(gform((t.scene || {})[L] || ""))}</p>${ent[L] ? `<p><b>${esc(chr(P.hero)[L])}:</b> ${esc(gform(ent[L]))}</p>` : ""}
    ${host ? `<div class="host"><b>${esc(hostC ? hostC[L] : host.who)}:</b> <span class="de">${host.de}</span> ${sayBtn(host.de)}<div class="tr">${esc(gform(host[L]))}</div></div>` : ""}</div>
-   <div class="sticky"><button class="main big" id="go">▶ ${U.startEp}</button></div>
-   <details class="box diffbox"><summary>${U.diff}: <b>${D.st.diff.find(d => d.key === E.dk)[L]}</b></summary><div class="diff" style="margin-top:10px">${D.st.diff.map(d => `<button data-d="${d.key}" class="${d.key === E.dk ? "on" : ""}">${d[L]}</button>`).join("")}</div>
-   <label class="row mute" style="margin-top:8px"><input type="checkbox" id="keep" ${P.shift === D.st.diff.find(d => d.key === E.dk).shift && P.shift !== 0 ? "checked" : ""}> ${U.keep}</label>
-   <p class="mute" style="margin:8px 0 0">${pl.nw.length + pl.back.length} ${U.newWords} · ${pl.rv.length + pl.qk.length + Math.min(due, p.review)} ${U.revWords}${pl.chest.length ? ` · ${U.chest}: ${pl.chest.length}` : ""}</p></details>`;
-  $$("[data-d]").forEach(b => b.onclick = () => { E.dk = b.dataset.d; P.t[t.id] = Object.assign(P.t[t.id] || {}, { d: E.dk }); if ($("#keep").checked) P.shift = D.st.diff.find(d => d.key === E.dk).shift; save(); intro(E); const db = $(".diffbox"); if (db) db.open = true });
-  $("#keep").onchange = e => { P.shift = e.target.checked ? D.st.diff.find(d => d.key === E.dk).shift : 0; save() };
+   <div class="sticky"><button class="main big" id="go">▶ ${U.startEp}</button></div>`;
   $("#go").onclick = () => { if (host) say(host.de); E.plan = plan(t, E.dk); showStep(E) };
 }
 async function showStep(E) {
@@ -745,15 +855,19 @@ async function showStep(E) {
   if (!list.length) return trainStep(E);
   let i = 0;
   const draw = () => {
-    const it = word(list[i]), back = E.plan.back.includes(list[i]) ? `<small class="badge">${U.returned(it.t)}</small>` : "";
-    app().innerHTML = head() + stepsBar(1) + `<div class="card"><div class="kind">${U.intro} · ${i + 1}/${list.length} ${back}<span style="flex:1"></span><small class="mute">${it.lvl}</small></div>
-    ${it.img ? `<img class="pic" src="${it.img}" alt="">` : ""}
-    <div class="q">${esc(it.w)} ${sayBtn(it.w)}</div>${gestOf(it) ? `<div id="gestBox">${gestHTML(it, true)}</div>` : ""}
-    ${p.l1 === "def" || p.l1 === "dict" ? (it.def ? `<p>${esc(it.def)}</p>` : "") + `<details><summary class="mute">${U.tap}</summary><p class="tr">${esc(it.tr[L])}</p></details>` : p.l1 === "tap" ? `<details open><summary class="mute">${U.tap}</summary><p class="tr">${esc(it.tr[L])}</p></details>` : `<p class="tr" style="font-size:20px;margin-top:-6px">${esc(it.tr[L])}</p>`}
-    <div class="fb">${exampleHTML(it, p, "ex")}<div style="margin-top:8px">${exampleHTML(it, p, "me")}</div>${it.kn && D.fam ? `<div style="margin-top:8px">${knLine(it.kn)}</div>` : ""}</div>
-    <div class="row" style="margin-top:12px"><button class="main" id="nx">${U.next}</button>${i > 0 ? `<button id="pv">${U.back}</button>` : ""}<span style="flex:1"></span><button class="ghost" id="sk"><small>${U.skipShow}</small></button></div></div>`;
-    setTimeout(() => say(it.w), 200);
-    if ($("#hintg")) $("#hintg").onclick = () => { $("#gestBox").innerHTML = gestHTML(it, true) };
+    const it = word(list[i]), g = famOn() && gestOf(it);
+    app().innerHTML = head() + stepsBar(1) + `<div class="card intro2"><div class="kind">${SL().newT} <small>${i + 1}/${list.length}</small></div>
+      <div class="istage">${it.img ? `<img class="pic" src="${it.img}" alt="">` : ""}
+        <div class="fig" id="fig">${g ? `<img src="${gestSrc(g.g)}" alt="">` : `<img src="${famImg("malysh", "joy")}" alt="">`}</div>
+        <div class="wbub" id="wbub"></div></div>
+      <div class="row" style="margin-top:12px"><button class="main" id="nx">${SL().next}</button>${i > 0 ? `<button id="pv">←</button>` : ""}<span style="flex:1"></span><button class="ghost" id="sk"><small>${SL().skip}</small></button></div></div>`;
+    let taps = 0; const wb = $("#wbub");
+    const tap = () => {
+      taps++; say(it.w);
+      if (taps === 1) { wb.innerHTML = `<span class="de">${esc(it.w)}</span>`; wb.classList.add("on") }
+      else if (taps === 2) wb.insertAdjacentHTML("beforeend", `<div class="tr">${esc(it.tr[L])}</div>`);
+    };
+    $("#fig").onclick = tap; wb.onclick = tap;
     $("#nx").onclick = () => { i++; i < list.length ? draw() : trainStep(E) };
     if ($("#pv")) $("#pv").onclick = () => { i--; draw() };
     $("#sk").onclick = () => trainStep(E);
@@ -794,6 +908,7 @@ async function reviewStep(E) {
 }
 async function sceneStep(E) {
   const t = E.t, p = prof(t, E.dk);
+  if (famOn() && D.locs && D.locs[t.id]) return finish(E);
   const own = shuffle(t.words.filter(w => w.first === t.id && word(w.k) && (P.srs[w.k] || {}).b >= 1).map(w => word(w.k)));
   let far = shuffle(Object.values(D.lex).filter(x => Math.abs(x.t - t.id) > 8 && D.byId[x.t] && D.byId[x.t].line !== t.line));
   const easyFar = far.filter(x => ["A1", "A2", "Basis", "CORE"].includes(x.lvl)); if (p.i <= 3 && easyFar.length >= 8) far = easyFar;
@@ -861,6 +976,15 @@ function finish(E) {
   const s2 = P.scores.slice(-2), sug = s2.length === 2 && s2.every(x => x < 60) && E.dk !== "easy" ? "easy" : s2.length === 2 && s2.every(x => x > 95) && E.dk !== "harder" ? "up" : null;
   const nextId = t.id + 1, nx = D.byId[nextId];
   setTimeout(() => confetti(60), 200);
+  const loc = D.locs && D.locs[t.id];
+  if (famOn() && loc) {
+    app().innerHTML = head() + stepsBar(5) + `<div class="card start"><div class="eve" style="aspect-ratio:${loc.w}/${loc.h}"><img class="bg on" src="img/loc/T${pad(t.id)}/cheer.webp?v=1" alt="">
+      <div class="bubbles"><div class="cb say big" style="left:50%;top:6%">${esc(SL().done)}</div></div></div>
+      <div class="chips"><span>${pc}%</span><span>+${xp} XP</span></div><a class="btn main big" href="${nextAction().href}">${SL().next}</a>
+      ${E.plan.chest.length ? `<button class="ghost" id="chest">🧰 ${E.plan.chest.length}</button>` : ""}</div>`;
+    if ($("#chest")) $("#chest").onclick = () => chestRun(E);
+    return;
+  }
   app().innerHTML = head() + stepsBar(5) + `${famOn() ? `<div class="famrow">${FAM6.map((w, i) => `<img src="${famImg(w, "joy")}" style="--i:${i}" alt="">`).join("")}</div>` : ""}<div class="box"><h1>🎉 ${U.done}</h1><div class="stat"><div><b>${pc}%</b>${U.score}</div><div><b>+${xp}</b>${U.xp}</div><div><b>${E.plan.nw.length + E.plan.back.length}</b>${U.newWords}</div></div>
    ${ent ? `<p style="margin-top:12px">📔 ${esc(gform(ent))}</p>` : ""}${bad.length ? `<p class="mute">${U.wrong} ${bad.map(esc).join(", ")}</p>` : ""}</div>
    ${sug ? `<div class="box hint">${sug === "easy" ? U.suggestEasy : U.suggestHard} <button id="sgY">${U.yes}</button> <button id="sgN">${U.no}</button></div>` : ""}
@@ -1043,7 +1167,7 @@ function viewHome() {
   const h = hero(), c = chr(h.key), a = nextAction(), done = Object.values(P.t).filter(r => r.st === "done").length;
   const learned = Object.values(P.srs).filter(x => x.b >= 3).length, due = dueList().length, pc = Math.round(done * 100 / 750);
   app().innerHTML = head() + `<div class="homecard"><div class="avatar">${h.emoji}</div><div><div class="hname">${esc(c[L])}</div><small class="mute">${esc(h.lineName[L])} · ${esc(h.place[L])}</small></div></div>
-   <a class="btn main huge ${a.off ? "off" : ""}" href="${a.href}"><span class="ico">${a.ico}</span><span><b>${a.label}</b>${a.sub ? `<small>${esc(a.sub)}</small>` : ""}</span></a>
+   <a class="btn main huge ${a.off ? "off" : ""}" href="${a.href}"><span class="ico">${a.ico}</span><span><b>${famOn() && !a.off ? SL().go : a.label}</b>${a.sub && !famOn() ? `<small>${esc(a.sub)}</small>` : ""}</span></a>
    <div class="progress"><div class="bar"><i style="width:${Math.max(2, pc)}%"></i></div><small class="mute">${done} ${U.ofAll} · ${learned} ${U.lvlWords}</small></div>
    ${famCorner()}<nav class="quick"><a href="#/map">🗺️<span>${U.map}</span></a><a href="#/review">🔁<span>${U.review}${due ? ` (${due})` : ""}</span></a><a href="#/diary">📔<span>${U.diary}</span></a><a href="#/me">👤<span>${U.me}</span></a></nav>`;
   if (Date.now() - (P.lastExport || 0) > 7 * 864e5 && Object.keys(P.srs).length > 30) { P.lastExport = Date.now() - 5 * 864e5; save(); toast(U.remind) }
