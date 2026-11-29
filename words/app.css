@@ -444,3 +444,24 @@ header.top .brand b{color:var(--acc)}
 .loc3 .heard.ok{color:#2e8b57;font-size:26px}.loc3 .heard.bad{color:#c0392b;font-size:22px}
 .loc3 .heard s{opacity:.6}
 .eve .bg{transition:opacity .6s ease}
+/* знакомство v5: рисунок → полоса реплик → персонажи; реплики не закрывают ни рисунок, ни фигурки */
+.intro5 .band{position:relative;height:clamp(78px,23vw,96px);margin-top:6px}
+.intro5 .wb{position:absolute;bottom:10px;top:auto;transform-origin:50% 100%}
+.intro5 .bl{left:0;right:auto;max-width:100%;font-size:clamp(17px,4.7vw,21px)}
+.intro5 .band.two .bl{max-width:50%}
+.intro5 .br{right:0;left:auto;max-width:58%;font-size:clamp(26px,7.4vw,36px)}
+.intro5 .br.solo{right:auto;left:50%;translate:-50% 0}
+.intro5 .wb::after{top:auto;bottom:-9px;margin-top:0;transform:rotate(45deg)}
+.intro5 .bl::after{left:30px;border:none;border-right:2.5px solid #2a211b;border-bottom:2.5px solid #2a211b}
+.intro5 .br::after{right:30px;left:auto;border:none;border-right:2.5px solid #2a211b;border-bottom:2.5px solid #2a211b}
+.intro5 .br.solo::after{display:none}
+.intro5 .floor{padding-bottom:40%;margin-top:0}
+.intro5 .fl,.intro5 .fr{width:40%;bottom:0}
+.intro5 .fl{left:0}.intro5 .fr{right:0}
+.intro5 .fl.pet{width:28%;left:4%}
+.intro5 .band{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding-bottom:10px;box-sizing:border-box}
+.intro5 .wb{position:relative;bottom:auto;left:auto;right:auto;translate:none;flex:0 1 auto;min-width:0;overflow-wrap:anywhere}
+.intro5 .br{margin-left:auto}.intro5 .br:not(.on){display:none}
+.intro5 .br.solo{margin:0 auto}
+.intro5 .band.two .bl,.intro5 .band.two .br{max-width:49%}
+.intro5 .wb{overflow-wrap:break-word}

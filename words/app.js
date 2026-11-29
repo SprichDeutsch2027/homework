@@ -1173,22 +1173,21 @@ async function showStep(E) {
   const t = E.t, list = [...E.plan.nw, ...E.plan.back];
   if (!list.length) return trainStep(E);
   let i = 0;
-  const TRL = { ru: ["По-нашему — «%»!", "То есть «%»!", "Это значит «%»!", "Короче, «%»!", "Проще говоря — «%»!"],
-                uk: ["По-нашому — «%»!", "Тобто «%»!", "Це означає «%»!", "Коротше, «%»!", "Простіше кажучи — «%»!"] };
+  const TRL = { ru: ["«%»!", "Это «%»!", "= «%»"], uk: ["«%»!", "Це «%»!", "= «%»"] };     // перевод — коротко
   const draw = () => {
     const it = word(list[i]), g = famOn() && gestOf(it), hint = famOn() && it.hint && (it.hint[L] || it.hint.uk);
     const hp = hint ? pick(HELPERS.filter(w => !g || w !== g.who)) : null, pet = hp === "dog" || hp === "cat";
     let stage = null; const alive = () => stage && stage.isConnected;
     // слева — тот, кто объясняет ситуацию и потом переводит; справа — тот, кто показывает и говорит слово
-    app().innerHTML = head() + stepsBar(1) + `<div class="card intro4"><div class="kind">${SL().newT} <small>${i + 1}/${list.length}</small></div>
+    app().innerHTML = head() + stepsBar(1) + `<div class="card intro4 intro5"><div class="kind">${SL().newT} <small>${i + 1}/${list.length}</small></div>
       <div class="stage4"><div class="istage">${it.img ? `<img class="pic" src="${it.img}" alt="">` : ""}</div>
+        <div class="band" id="band"><div class="wb bl" id="bl"></div><div class="wb br ${g ? "" : "solo"}" id="br"></div></div>
         <div class="floor">
           ${hp ? `<div class="fl ${pet ? "pet" : ""}" id="fl"><i class="shad"></i><img id="fli" alt=""></div>` : ""}
-          ${g ? `<div class="fr" id="fr"><i class="shad"></i><img id="fri" alt=""></div>` : ""}
-          <div class="wb bl" id="bl"></div><div class="wb br ${g ? "" : "solo"}" id="br"></div></div></div>
+          ${g ? `<div class="fr" id="fr"><i class="shad"></i><img id="fri" alt=""></div>` : ""}</div></div>
       <div class="navrow"><button class="ghost nxt" id="pv" title="${DL().prev}" aria-label="${DL().prev}" ${i ? "" : "disabled"}>◀</button><span style="flex:1"></span>${slowBtnHTML()}<span style="flex:1"></span><button class="main nxt" id="nx" title="${DL().next}" aria-label="${DL().next}">▶</button></div></div>`;
     stage = $(".stage4"); const bl = $("#bl"), br = $("#br");
-    const sayWord = () => { br.innerHTML = `<span class="de">${esc(it.w)}</span>`; br.classList.add("on"); say(it.w) };
+    const sayWord = () => { br.innerHTML = `<span class="de">${esc(it.w)}</span>`; br.classList.add("on"); $("#band").classList.add("two"); say(it.w) };
     br.onclick = () => say(it.w); if ($("#fr")) $("#fr").onclick = () => say(it.w);
     const showL = html => { bl.classList.remove("on"); setTimeout(() => { if (!alive()) return; bl.innerHTML = html; bl.classList.add("on") }, bl.innerHTML ? 260 : 0) };
     let moving = false;
@@ -1202,23 +1201,23 @@ async function showStep(E) {
       const w = ms => nap(ms, alive);
       // 1) слева выходит объясняющий и рассказывает, когда так говорят
       if (hp) {
-        if (!await w(250)) return; $("#fli").src = await clipURL(iClip("h_" + hp)); $("#fl").classList.add("in");
-        if (!await w(650)) return; showL(esc(hint));
-        if (!await w(1500 + hint.length*48)) return;
+        if (!await w(150)) return; $("#fli").src = await clipURL(iClip("h_" + hp)); $("#fl").classList.add("in");
+        if (!await w(350)) return; showL(esc(hint));
+        if (!await w(900 + hint.length*32)) return;
       }
       // 2) справа: стоял спиной к нам, смотрел на рисунок — поворачивается, показывает и говорит слово
       if (g) {
         if (reduced()) $("#fri").src = await clipURL(iClip(g.g));
         else { $("#fri").src = await clipURL(iClip(g.g + "_t"), true); setTimeout(() => { if (alive()) clipURL(iClip(g.g)).then(v => { if (alive()) $("#fri").src = v }) }, 2340) }
-        if (!await w(1700)) return;
-      } else if (!await w(300)) return;
+        if (!await w(1150)) return;
+      } else if (!await w(200)) return;
       if (hp) bl.classList.remove("on");
       sayWord();
       // 3) объясняющий переводит на родной
-      if (!await w(1700)) return;
+      if (!await w(1100)) return;
       if (hp) showL(fillQ(pick(TRL[L] || TRL.uk), it.tr[L]));
       else br.insertAdjacentHTML("beforeend", `<div class="tr">${esc(it.tr[L])}</div>`);
-      if (await w(2800)) move(1);
+      if (await w(2100)) move(1);
     })();
   };
   draw();
