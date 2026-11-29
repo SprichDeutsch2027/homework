@@ -38,7 +38,7 @@ textarea{min-height:110px}
 .scene{font-size:16px}.scene .host{margin-top:10px;padding:10px 12px;background:var(--soft);border-radius:12px}
 .de{font-weight:600}
 .tr{color:#6b5e50}
-u{text-decoration:none;background:linear-gradient(transparent 58%,#ffe3a8 58%);padding:0 1px}
+u{text-decoration:none;color:#d9480f;font-weight:700}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 18px;margin:0 0 14px;box-shadow:var(--shadow)}
 .card .kind{font-size:13px;color:var(--mute);margin:0 0 6px;display:flex;gap:8px;align-items:center}
 .card .kind .new{background:var(--gold);color:#fff;border-radius:99px;padding:1px 8px;font-size:12px}

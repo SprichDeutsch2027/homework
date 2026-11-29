@@ -155,6 +155,7 @@ async function boot() {
 async function topic(id) {
   if (D.topics[id]) return D.topics[id];
   const t = await getJSON(`${DR}topics/T${pad(id)}.json`); D.topics[id] = t;
+  if (TL === "en") t.words.forEach(w => { if (w.w) w.w = w.w.replace(/^to\s+/i, "") });   // глаголы без «to»
   t.words.forEach(w => { if (w.tr && w.first === id && !D.lex[w.k]) D.lex[w.k] = Object.assign({ t: id }, w) });
   const add = async (kind, fld) => { if (!D.fam || !(D.extra[kind] || []).includes(id)) return; try { const x = await getJSON(`${DR}${kind}/T${pad(id)}.json`); Object.entries(x).forEach(([k, v]) => { if (D.lex[k]) D.lex[k][fld] = v }) } catch (e) { } };
   await Promise.all([add("kanal", "kn"), add("divan", "dv")]);
@@ -795,7 +796,7 @@ const normA = s => String(s || "").toLowerCase().replace(/ä/g, "ae").replace(/�
 function lev(a, b) { const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]); for (let j = 1; j <= n; j++) d[0][j] = j;
   for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[m][n] }
 function wordMatch(ans, w, voice) {        // «ok» | «near» (опечатка) | false
-  const a = normA(ans); if (!a) return false;
+  const a = normA(ans).replace(/^to /, ""); if (!a) return false;
   const full = normA(w.replace(/\(.*?\)/g, "")), bare = full.replace(/^(der|die|das|the|to|a|an) /, "");
   for (const c of [full, bare]) { if (a === c) return "ok"; const tol = voice ? (c.length > 6 ? 2 : 1) : (c.length > 5 ? 1 : 0); if (tol && lev(a, c) <= tol) return voice ? "ok" : "near" }
   if (voice && (a.includes(bare) && bare.length > 3)) return "ok";
