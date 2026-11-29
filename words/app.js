@@ -260,6 +260,7 @@ function pickType(it, p, want, ep) {
   return t;
 }
 function makeCard(type, it, p) {
+  if (type === "lsay" || type === "lwrite") return { type, k: it.k, it };
   const n = Math.max(2, p.opts) - 1, c = { type, k: it.k, it, subAfter: true };
   if (type === "de2l1") { c.q = `<span class="de">${esc(it.w)}</span>`; c.say = it.w; const ds = distractors(it, n, "l1", p.i); c.opts = shuffle([it, ...ds]).map(x => ({ label: x.tr[L], sub: x.w, ok: x.k === it.k })) }
   else if (type === "l12de" || type === "img2de" || type === "audio" || type === "def2de") {
@@ -337,7 +338,7 @@ function feedback(c, ok, p) {
 /* Показ карточки; resolve({ok}) по первой попытке */
 function runCard(host, c, p, meta) {
   return new Promise(res => {
-    if (c.type === "show") { const E = D.locs && D.locs[c.it.t]; return (E && E.cam && D.spr && D.dlg ? runLoc : runShow)(host, c, p, meta, res) }
+    if (c.type === "show" || c.type === "lsay" || c.type === "lwrite") { const E = D.locs && D.locs[c.it.t]; return (E && E.cam && D.spr && D.dlg ? runLoc : runShow)(host, c, p, meta, res) }
     host.innerHTML = cardHTML(c, p, meta); try { if (localStorage.getItem('wr_debug')) window.__card = c } catch (e) { }
     if (c.auto) setTimeout(() => say(c.auto), 250);
     if ($("#hintg")) $("#hintg").onclick = () => { c.hinted = true; $("#gestBox").innerHTML = gestHTML(c.it) };
@@ -741,7 +742,7 @@ function headXY(S, a) {
   return [left + sp.head[0], top + sp.head[1]];
 }
 async function walk(S, a, pts, ok) {     // по точкам пола; анимация шага по направлению
-  const spd = isPet(a.who) ? 1.7 : 1.05;
+  const spd = isPet(a.who) ? 2.1 : 1.4;
   for (const p of pts) {
     if (!ok()) return false;
     const dx = p[0] - a.x, dz = p[1] - a.z, dist = Math.hypot(dx, dz) || 0.01, ms = dist/spd*1000;
@@ -764,20 +765,33 @@ function fxAt(S, xy, text) {
 const humansIn = S => Object.values(S.actors).filter(a => !isPet(a.who));
 const petIn = S => Object.values(S.actors).find(a => isPet(a.who));
 
+// режимы карточки в сцене: show — выбор из трёх, lsay — сказать слово, lwrite — написать слово
+const MODEL = { uk: { intro: "Знайомство", show: "Вибір", lsay: "Скажи", lwrite: "Напиши", pass: "Пас", mic: "🎤 Скажи", heard: "Чую:", noMic: "Мікрофон не працює — напиши" },
+                ru: { intro: "Знакомство", show: "Выбор", lsay: "Скажи", lwrite: "Напиши", pass: "Пас", mic: "🎤 Скажи", heard: "Слышу:", noMic: "Микрофон не работает — напиши" } };
+const ML = () => MODEL[L] || MODEL.uk;
+const normA = s => String(s || "").toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9а-яёіїєґ']+/g, " ").trim();
+function lev(a, b) { const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]); for (let j = 1; j <= n; j++) d[0][j] = j;
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[m][n] }
+function wordMatch(ans, w, voice) {        // «ok» | «near» (опечатка) | false
+  const a = normA(ans); if (!a) return false;
+  const full = normA(w.replace(/\(.*?\)/g, "")), bare = full.replace(/^(der|die|das|the|to|a|an) /, "");
+  for (const c of [full, bare]) { if (a === c) return "ok"; const tol = voice ? (c.length > 6 ? 2 : 1) : (c.length > 5 ? 1 : 0); if (tol && lev(a, c) <= tol) return voice ? "ok" : "near" }
+  if (voice && (a.includes(bare) && bare.length > 3)) return "ok";
+  return false;
+}
 function runLoc(host, c, p, meta, res) {
-  const it = c.it, tid = it.t, S0 = SCN && SCN.tid === tid && D.spr ? SCN : (SCN = newScene(tid)), S = S0, E = S.E, SLg = SL(), T = DL();
+  const it = c.it, tid = it.t, mode = c.type, S0 = SCN && SCN.tid === tid && D.spr ? SCN : (SCN = newScene(tid)), S = S0, E = S.E, SLg = SL(), T = DL();
   const sid = String(Math.random()); host.dataset.sid = sid;
   const alive = () => host.isConnected && host.dataset.sid === sid && S.eve.isConnected;
   const kw = it.tr[L].replace(/[?？]\s*$/, "");
   host.innerHTML = `<div class="card show loc3 keep"><div class="qbar"><b class="qq" id="qq">&nbsp;</b><span class="cnt">${meta || ""}</span></div>
-    <div id="evehost"></div>
+    <div id="evehost"></div><div class="ansrow" id="ans"></div>
     <div class="navrow">${slowBtnHTML()}<span style="flex:1"></span><button class="main nxt" id="nx" title="${T.next}" aria-label="${T.next}">▶</button></div></div>`;
   host.querySelector("#evehost").replaceWith(S.eve);
   const Q = q => host.querySelector(q), box = S.eve.querySelector(".bubbles");
   [...box.children].forEach(x => x.remove());
   let answered = false, okRes = false, ff = false, leaving = false; const FF = () => ff;
   const wait = (ms, skip) => nap(ms, alive, skip ? FF : null);
-  // пузыри: над головой персонажа или Малыша
   const bubble = (who, html, cls) => {
     const a = S.actors[who], xy = who === "malysh" ? E.heads.malysh : who === "@door" ? locProj(E, [PEEK[0], 1.9, PEEK[1]]) : headXY(S, a);
     const bx = Math.min(80, Math.max(20, xy[0]/E.w*100)), d = document.createElement("div");
@@ -788,15 +802,15 @@ function runLoc(host, c, p, meta, res) {
     if (d.offsetTop < 2) { d.classList.add("below"); d.style.bottom = ""; d.style.top = (xy[1]/E.h*100 + 4) + "%" }
     return d;
   };
-  const fade = x => { if (!x) return; x.classList.add("gone"); setTimeout(() => x.remove(), 500) };
+  const fade = x => { if (!x) return; x.classList.add("gone"); setTimeout(() => x.remove(), 450) };
   const clearB = all => [...box.children].forEach(x => { if (all || !x.classList.contains("chip")) fade(x) });
   const talk = async (who, html, ms, cls) => {
     if (!alive()) return null; clearB(); const a = S.actors[who];
     if (a) animActor(a, isPet(who) ? "bark" : "talk");
-    const b = bubble(who, html, cls); if (!await wait(ms || 2000, true)) return b;
+    const b = bubble(who, html, cls); if (!await wait(ms || 1500, true)) return b;
     if (a && S.actors[who]) animActor(a, restAnim(a)); return b;
   };
-  // события сцены
+  // события сцены — почти без слов: звук, движение, короткий значок
   const freeSlot = () => ["L", "R"].find(s => !humansIn(S).some(a => a.slot === s));
   const leave = async a => {
     if (!a || !alive()) return; a.leaving = true;
@@ -808,29 +822,28 @@ function runLoc(host, c, p, meta, res) {
   };
   const enter = async (who, slot, how) => {
     if (!alive()) return; const fromDoor = slot === "L";
-    if (fromDoor && how === "bell") { sfx("bell"); fxAt(S, locProj(E, [E.door.at[0] + 0.3, 2.3, E.door.at[1]]), DX().fx.bell); const h = humansIn(S)[0]; if (h) await talk(h.who, esc(pick(DX().door)), 1300); else await wait(900) }
+    if (fromDoor && how === "bell") { sfx("bell"); fxAt(S, locProj(E, [E.door.at[0] + 0.3, 2.3, E.door.at[1]]), DX().fx.bell); await wait(700) }
     const a = spawn(S, who, slot); a.toy = how === "toy";
     placeActor(S, a, slotXZ(S, fromDoor ? "door" : isPet(who) ? "offP" : "offR"), 0);
-    if (fromDoor) { sfx("creak"); fxAt(S, locProj(E, [E.door.at[0] + 0.4, 1.6, E.door.at[1]]), DX().fx.creak); await doorAnim(S, true) }
+    if (fromDoor) { sfx("creak"); await doorAnim(S, true) }
     await walk(S, a, [slotXZ(S, slot)], alive);
     if (fromDoor) doorAnim(S, false);
     if (!alive()) return; a.toy = false; animActor(a, restAnim(a), faceIn(a));
-    if (how === "toy") { sfx("squeak"); fxAt(S, headXY(S, a), DX().fx.squeak); const h = pick(humansIn(S)); if (h) await talk(h.who, esc(pick(DX().dogToy)), 1500) }
-    else if (!isPet(who)) await talk(who, line("enter", who), 1700);
+    if (how === "toy") { sfx("squeak"); fxAt(S, headXY(S, a), DX().fx.squeak) }
+    else if (!isPet(who)) { const b = bubble(who, "👋"); await wait(700); fade(b) }
   };
   const EVENTS = {
-    swap: async () => { const hs = humansIn(S); if (!hs.length) return; const a = pick(hs); await talk(a.who, line("leave", a.who), 1500); const slot = a.slot; await leave(a);
-      const nw = pick(HUMANS.filter(w => !S.actors[w] && w !== a.who)); await enter(nw, slot, Math.random() < .5 ? "bell" : "") },
-    phone: async () => { const hs = humansIn(S); if (hs.length < 2) return; const a = pick(hs); sfx("ring"); fxAt(S, headXY(S, a), DX().fx.ring); await wait(900);
-      animActor(a, "phone"); const b = bubble(a.who, line("phone", a.who)); await wait(1900); fade(b); const slot = a.slot; await leave(a);
+    swap: async () => { const hs = humansIn(S); if (!hs.length) return; const a = pick(hs), b = bubble(a.who, "👋"); await wait(500); fade(b); const slot = a.slot; await leave(a);
+      await enter(pick(HUMANS.filter(w => !S.actors[w] && w !== a.who)), slot, Math.random() < .5 ? "bell" : "") },
+    phone: async () => { const hs = humansIn(S); if (hs.length < 2) return; const a = pick(hs); sfx("ring"); fxAt(S, headXY(S, a), DX().fx.ring); await wait(700);
+      animActor(a, "phone"); const b = bubble(a.who, "📱 …"); await wait(1100); fade(b); const slot = a.slot; await leave(a);
       await enter(pick(HUMANS.filter(w => !S.actors[w] && w !== a.who)), slot, "bell") },
     swap2: async () => { await EVENTS.phone(); if (humansIn(S).length) await EVENTS.swap(); else await enter(pick(HUMANS.filter(w => !S.actors[w])), freeSlot() || "L", "bell") },
     petSwap: async () => { const pt = petIn(S); if (pt) await leave(pt); const nw = pt ? PETS.find(w => w !== pt.who) : pick(PETS); await enter(nw, "P", nw === "dog" ? "toy" : "") },
-    catNap: async () => { const pt = petIn(S); if (!pt || pt.who !== "cat" || pt.sleep) return; pt.sleep = true; animActor(pt, "sleep"); fxAt(S, headXY(S, pt), DX().fx.zzz);
-      const h = pick(humansIn(S)); if (h) await talk(h.who, esc(pick(DX().catNap)), 1500) },
-    wake: async () => { const pt = petIn(S); if (pt && pt.sleep) { pt.sleep = false; animActor(pt, "cheer"); sfx("pop"); await wait(700); animActor(pt, "sit") } },
+    catNap: async () => { const pt = petIn(S); if (!pt || pt.who !== "cat" || pt.sleep) return; pt.sleep = true; animActor(pt, "sleep"); fxAt(S, headXY(S, pt), DX().fx.zzz) },
+    wake: async () => { const pt = petIn(S); if (pt && pt.sleep) { pt.sleep = false; animActor(pt, "cheer"); sfx("pop"); await wait(600); animActor(pt, "sit") } },
   };
-  const castChange = async () => {           // новый состав; если ученик пролистал — доиграем в начале следующего слова
+  const castChange = async () => {
     await EVENTS[pick(["swap", "swap", "phone", "petSwap", "swap2"])]();
     if (!alive()) return;
     while (humansIn(S).length < 2 && alive()) await enter(pick(HUMANS.filter(w => !S.actors[w])), freeSlot() || "L", Math.random() < .5 ? "bell" : "");
@@ -842,17 +855,38 @@ function runLoc(host, c, p, meta, res) {
     if (pt && pt.sleep) opts.push("petSwap", "wake");
     await EVENTS[pick(opts)]();
   };
-  // ход карточки
-  const go = () => { if (leaving || !alive()) return; leaving = true; clearB(true); setTimeout(() => res({ ok: okRes }), 250) };
+  const go = () => { if (leaving || !alive()) return; leaving = true; clearB(true); setTimeout(() => res({ ok: okRes }), 200) };
   Q("#nx").onclick = () => { if (answered) go(); else ff = true }; bindSlow();
   const sheet = S.eve.querySelector("[data-sheet]");
-  const place = mode => {
-    const q = E.table, a = E.held[0], b = E.held[1], tab = mode === "table";
+  const place = m => {
+    const q = E.table, a = E.held[0], b = E.held[1], tab = m === "table";
     const cx = tab ? (q[0][0] + q[2][0])/2 : (a[0] + b[0])/2, cy = tab ? (q[0][1] + q[2][1])/2 : (a[1] + b[1])/2 + 22, w = tab ? (q[1][0] - q[0][0])*1.25 : (b[0] - a[0])*1.7;
     Object.assign(sheet.style, { left: cx/E.w*100 + "%", top: cy/E.h*100 + "%", width: w/E.w*100 + "%" }); sheet.className = "kidsheet " + (tab ? "table" : "held");
   };
   sheet.innerHTML = `<div class="pic"></div>`; const picBox = sheet.firstChild; place("table"); sheet.onclick = () => { if (sheet.classList.contains("held")) zoomSheet(sheet) };
-  const props = c.opts.slice(0, 3).map(o => ({ o }));
+  // общий финал: реакция → один пример по-немецки → дальше
+  const outro = async (ok, who) => {
+    okRes = ok; famAnswer(ok, true);
+    if (!await nap(500, alive)) return; clearB(true); ff = false;
+    if (ok) { sceneBg(S, "k_cheer"); Object.values(S.actors).forEach(a => { if (a.sleep) a.sleep = false; animActor(a, "cheer") }); if (who && S.actors[who]) bubble(who, esc(isPet(who) ? pick(SLg.dog) : pick(SLg.ok))) }
+    else {
+      if (who && S.actors[who]) { animActor(S.actors[who], "oops"); bubble(who, esc(pick(SLg.bad))) }
+      if (!await wait(900)) return; clearB(true);
+      const r = pick(humansIn(S)); if (r) { animActor(r, "talk"); bubble(r.who, `<span class="de">${esc(it.w)}!</span>`) } else bubble("malysh", `<span class="de">${esc(it.w)}!</span>`);
+    }
+    say(it.w);
+    if (!await wait(1500)) return; clearB(true);
+    Object.values(S.actors).forEach(a => animActor(a, restAnim(a), faceIn(a))); sceneBg(S, "k_hold");
+    const qt = t => { const m = String(t || "").match(/[„"“]([^“”"]+)[“”"]/); return m ? m[1] : t };
+    const a = pick(humansIn(S));
+    if (a && alive()) { const txt = gformG(qt(it.ex.de), gsex(a.who)); say(txt.replace(/<[^>]+>/g, "")); await talk(a.who, `<span class="de">${txt}</span>`, 2300, "ex") }
+    clearB(true);
+    S.cnt = (S.cnt === undefined ? 2 : S.cnt) - 1; if (S.cnt <= 0) S.due = true;       // каждые 2–3 слова — новый состав
+    if (alive()) { if (S.due) await castChange(); else if (Math.random() < 0.25) await randomEvent() }
+    if (await wait(300)) go();
+  };
+  // ---------- выбор из трёх ----------
+  const props = (c.opts || []).slice(0, 3).map(o => ({ o }));
   const chip = (k, at) => {
     const x = props[k], b = bubble(at, `<span>${esc(x.o.label)}</span>`, "prop chip"); b.dataset.i = k; b.onclick = () => pickProp(k);
     const others = [...box.querySelectorAll(".cb.chip")].filter(o => o !== b), hit = () => { const r = b.getBoundingClientRect(); return others.some(o => { const q = o.getBoundingClientRect(); return r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top }) };
@@ -860,81 +894,95 @@ function runLoc(host, c, p, meta, res) {
     if (answered) b.classList.add(x.o.ok ? "ok" : "dim"); x.at = at; sfx("pop");
   };
   const pickProp = async k => {
-    if (answered) return; answered = true; ff = true; const x = props[k], ok = x.o.ok, right = props.find(y => y.o.ok); okRes = ok;
+    if (answered) return; answered = true; ff = true; const x = props[k], ok = x.o.ok;
     box.querySelectorAll(".cb.chip").forEach(b => b.classList.add(+b.dataset.i === k ? (ok ? "ok" : "bad") : (props[+b.dataset.i].o.ok ? "ok" : "dim")));
-    famAnswer(ok, true); say(it.w);
-    if (!await nap(900, alive)) return; clearB(true); ff = false;
-    const who = S.actors[x.who] ? x.who : null, rw = S.actors[right.who] ? right.who : null;
-    if (ok) {
-      sceneBg(S, "k_cheer"); Object.values(S.actors).forEach(a => { if (a.sleep) a.sleep = false; animActor(a, "cheer") });
-      if (who) bubble(who, isPet(who) ? esc(pick(SLg.dog)) : line("okSelf", who)); const o = pick(humansIn(S).filter(a => a.who !== who));
-      if (!await wait(1200)) return; if (o) bubble(o.who, esc(pick(DX().okOther)));
-    } else {
-      if (who) { animActor(S.actors[who], "oops"); bubble(who, isPet(who) ? "…" : line("badSelf", who)) }
-      if (!await wait(1400)) return; clearB(true);
-      if (rw) { animActor(S.actors[rw], isPet(rw) ? "bark" : "talk"); bubble(rw, isPet(rw) ? `<span class="de">${esc(it.w)}!</span>` : line("badRight", rw, it.w)) }
-      else bubble("malysh", `<span class="de">${esc(it.w)}!</span>`); say(it.w);
-    }
-    if (!await wait(2100)) return; clearB(true);
-    Object.values(S.actors).forEach(a => animActor(a, restAnim(a), faceIn(a))); sceneBg(S, "k_hold");
-    // примеры: каждый говорит своё, без перевода
-    const qt = t => { const m = String(t || "").match(/[„"“]([^“”"]+)[“”"]/); return m ? m[1] : t };
-    const hs = shuffle(humansIn(S)), ex = [[hs[0], qt(it.ex.de)], [hs[1] || hs[0], qt(it.me.de)]].filter(e => e[0]);
-    for (const [a, de] of ex) { if (!alive() || !S.actors[a.who]) continue; const txt = gformG(de, gsex(a.who)); say(txt.replace(/<[^>]+>/g, "")); await talk(a.who, `<span class="de">${txt}</span>`, 2900, "ex") }
-    const pt = petIn(S); if (pt && !pt.sleep && alive()) { await talk(pt.who, esc(pt.who === "dog" ? SLg.wuff : "Miau! 🐾"), 1200, "ex") }
-    clearB(true);
-    S.cnt = (S.cnt === undefined ? 2 : S.cnt) - 1;            // каждые 2–3 слова — новый состав
-    if (S.cnt <= 0) S.due = true;
-    if (alive()) { if (S.due) await castChange(); else if (Math.random() < 0.3) await randomEvent() }
-    if (await wait(500)) go();
+    outro(ok, S.actors[x.who] ? x.who : null);
   };
+  // ---------- сказать / написать ----------
+  const ans = Q("#ans"); let tries = 0;
+  const judge = (txt, voice, who) => {
+    if (answered) return; const m = wordMatch(txt, it.w, voice); tries++;
+    if (m) { answered = true; ff = true; ans.innerHTML = `<div class="heard ok">${m === "near" ? `<s>${esc(txt)}</s> → ` : ""}<b class="de">${esc(it.w)}</b> ✓</div>`; outro(true, who); return }
+    if (tries >= 2) { answered = true; ff = true; ans.innerHTML = `<div class="heard bad"><s>${esc(txt)}</s> → <b class="de">${esc(it.w)}</b></div>`; outro(false, who); return }
+    const h = ans.querySelector(".heard"); if (h) { h.className = "heard bad"; h.innerHTML = `<s>${esc(txt)}</s> · ${esc(pick(SLg.bad))}` }
+    const a = S.actors[who]; if (a) { animActor(a, "oops"); setTimeout(() => { if (S.actors[who]) animActor(a, restAnim(a)) }, 900) }
+  };
+  const giveUp = who => { if (answered) return; answered = true; ff = true; ans.innerHTML = `<div class="heard bad"><b class="de">${esc(it.w)}</b></div>`; outro(false, who) };
+  const writeUI = (who, note) => {
+    ans.innerHTML = `${note ? `<div class="heard">${esc(note)}</div>` : ""}<div class="wrow"><input type="text" id="wi" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="✍️" lang="${TL === "en" ? "en" : "de"}"><button class="main" id="wk">✓</button><button class="ghost" id="wp">${ML().pass}</button></div>`;
+    const inp = Q("#wi"); inp.focus({ preventScroll: true });
+    const send = () => { const v = inp.value.trim(); if (!v) return; judge(v, false, who); if (!answered) { inp.value = ""; inp.focus({ preventScroll: true }) } };
+    Q("#wk").onclick = send; inp.onkeydown = e => { if (e.key === "Enter") send() }; Q("#wp").onclick = () => giveUp(who);
+  };
+  const sayUI = who => {
+    const SRc = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SRc) return writeUI(who, ML().noMic);
+    ans.innerHTML = `<div class="heard" id="hd">&nbsp;</div><div class="wrow"><button class="main mic" id="mc">${ML().mic}</button><button class="ghost" id="wp">${ML().pass}</button></div>`;
+    Q("#wp").onclick = () => giveUp(who);
+    Q("#mc").onclick = () => {
+      try {
+        const r = new SRc(); r.lang = CFG.lang; r.interimResults = false; r.maxAlternatives = 4; const mc = Q("#mc"); mc.classList.add("on");
+        r.onresult = e => { const alts = [...e.results[0]].map(x => x.transcript); const best = alts.find(x => wordMatch(x, it.w, true)) || alts[0];
+          const hd = Q("#hd"); if (hd) hd.innerHTML = `${ML().heard} <b>${esc(best)}</b>`; judge(best, true, who) };
+        r.onerror = () => { writeUI(who, ML().noMic) }; r.onend = () => { const m = Q("#mc"); if (m) m.classList.remove("on") };
+        r.start();
+      } catch (e) { writeUI(who, ML().noMic) }
+    };
+  };
+  // ---------- ход сцены ----------
   (async () => {
     Object.values(S.actors).forEach(a => { if (!a.leaving) { placeActor(S, a, slotXZ(S, a.slot), 0); animActor(a, restAnim(a), faceIn(a)) } });
     if (S.due || humansIn(S).length < 2) await castChange();
     if (!alive()) return;
     sceneBg(S, "k_draw", true);
     const drawing = it.img ? drawPic(picBox, it.img) : Promise.resolve();
-    if (!await wait(350, true)) return;
-    await talk("malysh", esc(pick(DX().babyPre) + baby(it.tr[L])), 1700, "kid");
+    if (!await wait(250, true)) return;
+    await talk("malysh", esc(baby(it.tr[L])), 1300, "kid");
     if (!alive()) return;
-    if (Math.random() < 0.25 && !ff) await randomEvent();
-    if (!alive()) return;
-    const asker = pick(humansIn(S)); if (asker) await talk(asker.who, line("ask", asker.who), 1700);
+    if (Math.random() < 0.2 && !ff) await randomEvent();
     await Promise.race([drawing, new Promise(r => { const w = () => (!alive() || ff) ? r() : setTimeout(w, 100); w() })]);
     if (!alive()) return;
     sceneBg(S, "k_done", true);
-    setTimeout(() => {                                     // к нам поворачивается всегда готовый рисунок
+    setTimeout(() => {
       if (!picBox.isConnected) return;
       if (!picBox.querySelector("svg,img") && it.img) picBox.insertAdjacentHTML("beforeend", `<img src="${it.img}" alt="">`);
       picBox.getAnimations && picBox.getAnimations({ subtree: true }).forEach(a => { try { a.finish() } catch (e) { } });
-      place("held") }, 250);
-    if (!await wait(900, true)) return;
-    const liker = pick(humansIn(S).filter(a => !asker || a.who !== asker.who)) || asker;
-    if (liker) await talk(liker.who, line("like", liker.who, kw), 1900);
+      place("held") }, 200);
+    if (!await wait(700, true)) return;
+    const hs = shuffle(humansIn(S)), lead = hs[0];
+    if (mode === "lsay" || mode === "lwrite") {
+      // кто-то называет слово на родном (или, при «скажи», иногда ситуацию) — ученик говорит/пишет оригинал
+      const sit = mode === "lsay" && it.hint && Math.random() < 0.4;
+      const qq = Q("#qq"); if (qq) { qq.textContent = sit ? (mode === "lsay" ? "🎤 ?" : "✍️ ?") : `«${kw}»`; qq.classList.add("on") }
+      clearB(true); if (lead) { animActor(lead, "talk"); bubble(lead.who, sit ? esc(it.hint[L] || it.hint.uk) : `«${esc(kw)}» ${mode === "lsay" ? "🎤" : "✍️"}`, "say") }
+      if (!await wait(sit ? 2200 : 900)) return;
+      if (lead && S.actors[lead.who]) animActor(lead, "idle");
+      sceneBg(S, "k_hold");
+      (mode === "lsay" ? sayUI : writeUI)(lead ? lead.who : null);
+      return;
+    }
+    // выбор из трёх: слово сверху, трое предлагают по варианту — только сам вариант
     const qq = Q("#qq"); if (qq) { qq.textContent = `«${kw}»`; qq.classList.add("on") }
-    // кто предлагает: люди в комнате, бодрый зверь; не хватает — кто-то заглядывает в дверь
     const pt = petIn(S), givers = shuffle([...humansIn(S).map(a => a.who), ...(pt && !pt.sleep ? [pt.who] : [])]).slice(0, 3);
     while (givers.length < 3) givers.push("@peek");
-    if (Math.random() < 0.25 && givers.indexOf("@peek") < 0) givers[2] = "@peek";
+    if (Math.random() < 0.2 && givers.indexOf("@peek") < 0) givers[2] = "@peek";
     for (let k = 0; k < 3; k++) {
       if (answered || !alive()) break;
-      const g = givers[k], x = props[k];
+      const g = givers[k], x = props[k], mark = ["?", "!", "!"][k];
       if (g === "@peek") {
         const pw = pick(HUMANS.filter(w => !S.actors[w])); sfx("creak"); await doorAnim(S, true);
         const a = spawn(S, pw, "door"); a.slot = "door"; placeActor(S, a, E.door.at, 0); animActor(a, "wdown", false); await walk(S, a, [PEEK], alive); animActor(a, "talk", false);
-        x.who = pw; const b = bubble(pw, line("peek", pw, x.o.label)); await wait(2200, true); fade(b);
-        chip(k, "@door"); a.el.classList.add("bye"); setTimeout(() => { a.el.remove(); delete S.actors[pw]; doorAnim(S, false) }, 450);
-        await wait(500, true); continue;
+        x.who = pw; const b = bubble(pw, `<b>${esc(x.o.label)}</b>${mark}`); await wait(1300, true); fade(b);
+        chip(k, "@door"); a.el.classList.add("bye"); setTimeout(() => { a.el.remove(); delete S.actors[pw]; doorAnim(S, false) }, 400);
+        await wait(350, true); continue;
       }
-      x.who = g; const tpl = isPet(g) ? "pet" : ["o1", "o2", "o3"][k];
-      const html = isPet(g) ? fillQ(pick(DX().pet[g]), x.o.label) : line(tpl, g, x.o.label);
-      const b = await talk(g, html, 2000); fade(b); if (!answered && alive()) chip(k, g);
-      if (!await wait(450, true)) break;
+      x.who = g; const html = isPet(g) ? `🐾 <b>${esc(x.o.label)}</b>${mark}` : `<b>${esc(x.o.label)}</b>${mark}`;
+      const b = await talk(g, html, 1200); fade(b); if (!answered && alive()) chip(k, g);
+      if (!await wait(300, true)) break;
     }
     if (answered || !alive()) return;
     sceneBg(S, "k_hold");
-    if (!await wait(500)) return;
-    const u = bubble("malysh", esc(pick(DX().urge)), "say kid urge"); if (await wait(2600)) fade(u);
+    if (!await wait(400)) return;
+    const u = bubble("malysh", "👆", "say kid urge"); if (await wait(1800)) fade(u);
   })();
 }
 function zoomSheet(sheet) {      // клик по столу — рисунок крупно
@@ -1047,6 +1095,16 @@ function plan(t, dk) {
   const back = Object.entries(P.def).filter(([k, d]) => d.due <= t.id && word(k) && !known(k) && !nw.includes(k)).sort((a, b) => a[1].due - b[1].due).slice(0, 4).map(([k]) => k);
   return { nw, rv, qk, back, chest: chest.map(i => W[i].k).filter(k => !known(k) && !nw.includes(k)) };
 }
+const LV_ORDER = ["A1", "A2", "B1", "B2-C1"];
+const LV_WANT = { 1: ["A1"], 2: ["A1"], 3: ["A1", "A2"], 4: ["A2"], 5: ["A2", "B1"], 6: ["B1"], 7: ["B1", "B2-C1"], 8: ["B2-C1"], 9: ["B2-C1"], 10: ["B2-C1"] };
+const liveTopic = t => famOn() && D.locs && D.locs[t.id] && D.locs[t.id].cam && D.spr && D.dlg;
+function planLoc(t) {             // слова темы под уровень ученика; за один раз — не больше 10 (до 3 из повторения)
+  const want = LV_WANT[lvl()] || ["A1"], known = k => P.srs[k] && P.srs[k].b >= 1;
+  const rank = w => { const i = LV_ORDER.indexOf(w.lvl); return i < 0 ? 9 : Math.min(...want.map(x => Math.abs(LV_ORDER.indexOf(x) - i))) };
+  const fresh = t.words.filter(w => w.first === t.id && word(w.k) && w.lvl !== "Schrift" && !known(w.k)).sort((a, b) => rank(a) - rank(b) || a.n - b.n);
+  const rv = dueList().filter(k => word(k)).slice(0, 3), nw = fresh.slice(0, 10 - rv.length).map(w => w.k);
+  return { nw, rv, qk: [], back: [], chest: [], left: fresh.filter(w => rank(w) === 0).length };
+}
 function reviewSet(t, p, extra, n) {
   const due = dueList().filter(k => word(k) && !extra.includes(k));
   const hw = P.hw.filter(k => due.includes(k));
@@ -1076,6 +1134,16 @@ async function preloadNeighbours(id) { // для неверных вариант
 function intro(E) {
   const t = E.t, pl = plan(t, E.dk), loc = D.locs && D.locs[t.id];
   if (!famOn()) return introText(E);
+  if (liveTopic(t)) {            // живая тема: картинка, «Го!» и режимы одним словом
+    const M = ML(), modes = [["intro", "👀"], ["show", "👆"], ["lsay", "🎤"], ["lwrite", "✍️"]];
+    app().innerHTML = head() + stepsBar(0) + `<div class="card start"><div class="eve" style="aspect-ratio:${loc.w}/${loc.h}">
+      <img class="bg on" src="img/loc/T${pad(t.id)}/hello.webp?v=2" alt=""><span class="tnum">${t.id}</span></div>
+      <button class="main big" id="go">${SL().go}</button>
+      <div class="modes">${modes.map(([k, i]) => `<button data-m="${k}"><span>${i}</span>${M[k]}</button>`).join("")}</div></div>`;
+    const start = m => { E.mode = m; E.plan = planLoc(t); E.res = []; m === "all" || m === "intro" ? showStep(E) : trainStep(E) };
+    $("#go").onclick = () => start("all"); $$("[data-m]").forEach(b => b.onclick = () => start(b.dataset.m));
+    return;
+  }
   app().innerHTML = head() + stepsBar(0) + `<div class="card start"><div class="eve" style="aspect-ratio:${loc ? loc.w + "/" + loc.h : "900/500"}">
       <img class="bg on" src="${loc ? `img/loc/T${pad(t.id)}/hello.webp?v=2` : `img/fam/${L}/scene.webp?v=3d`}" alt=""><span class="tnum">${t.id}</span></div>
     <button class="main big" id="go">${SL().go}</button>
@@ -1125,7 +1193,7 @@ async function showStep(E) {
     const showL = html => { bl.classList.remove("on"); setTimeout(() => { if (!alive()) return; bl.innerHTML = html; bl.classList.add("on") }, bl.innerHTML ? 260 : 0) };
     let moving = false;
     const move = d => { if (moving || !alive()) return; moving = true; const c = $(".intro4"); if (c) c.classList.add("leave");
-      setTimeout(() => { i += d; i < 0 ? (i = 0, draw()) : i < list.length ? draw() : trainStep(E) }, 380) };
+      setTimeout(() => { i += d; i < 0 ? (i = 0, draw()) : i < list.length ? draw() : (E.mode === "intro" ? intro(E) : trainStep(E)) }, 380) };
     $("#nx").onclick = () => move(1); $("#pv").onclick = () => { if (i > 0) move(-1) };
     bindSlow();
     if (g) { clipURL(iClip(g.g)); clipURL(iClip(g.g + "_t")); clipURL(iClip(g.g + "_b")).then(u => { if (alive()) $("#fri").src = u }) }
@@ -1157,6 +1225,17 @@ async function showStep(E) {
 }
 async function trainStep(E) {
   const t = E.t, p = prof(t, E.dk), list = [...E.plan.nw, ...E.plan.back];
+  if (liveTopic(t)) {            // живая тема: одна карточка на слово, не больше 10 слов, режим — выбранный
+    const keys = [...E.plan.nw, ...E.plan.rv].slice(0, 10), type = E.mode === "lsay" ? "lsay" : E.mode === "lwrite" ? "lwrite" : "show";
+    app().innerHTML = head() + stepsBar(2) + `<div id="host"></div>`;
+    if (keys.length) {
+      const r = await runDeck($("#host"), shuffle(keys).map(k => makeCard(type, word(k), p)), p, (c, ok) => {
+        if (!c.k) return; if (E.plan.nw.includes(c.k)) E.newOk[c.k] = (E.newOk[c.k] !== false) && ok; else grade(c.k, ok, t.id) });
+      E.res.push(Object.assign({ step: "train" }, r));
+      E.plan.nw.forEach(k => learnNew(k, E.newOk[k] !== false, t.id));
+    }
+    P.ep++; save(); return finish(E);
+  }
   app().innerHTML = head() + stepsBar(2) + `<div id="host"></div>`;
   if (list.length) {
     const a = shuffle(list).map(k => makeCard(pickType(word(k), p, "rec", E), word(k), p));
@@ -1243,8 +1322,9 @@ function finish(E) {
   const t = E.t, dd = D.st.diff.find(d => d.key === E.dk), ok = E.res.reduce((a, r) => a + r.ok, 0), all = E.res.reduce((a, r) => a + r.all, 0);
   const pc = all ? Math.round(ok * 100 / all) : 100, xp = Math.round((ok * D.st.xp.card + (E.scene ? E.scene.found * D.st.xp.first : 0) + D.st.xp.episode) * dd.xp);
   P.xp += xp; streakUpd();
-  const r = P.t[t.id] = Object.assign(P.t[t.id] || {}, { st: "done", d: E.dk, s: pc, at: Date.now(), x: (P.t[t.id] || {}).x ? P.t[t.id].x + xp : xp });
-  if (t.id >= P.cur) { P.cur = t.id + 1; while (P.t[P.cur] && P.t[P.cur].st === "done") P.cur++ }
+  const left = liveTopic(t) ? planLoc(t).left : 0;      // в живой теме остались слова твоего уровня — тема продолжается
+  const r = P.t[t.id] = Object.assign(P.t[t.id] || {}, { st: left > 0 ? "part" : "done", d: E.dk, s: pc, at: Date.now(), x: (P.t[t.id] || {}).x ? P.t[t.id].x + xp : xp });
+  if (!left && t.id >= P.cur) { P.cur = t.id + 1; while (P.t[P.cur] && P.t[P.cur].st === "done") P.cur++ }
   (t.cast || []).filter(k => k !== P.hero && chr(k)).forEach(k => P.fr[k] = (P.fr[k] || 0) + 1);
   const bad = [...new Set(E.res.flatMap(r => r.bad))];
   const ent = ((t.entry || {})[P.hero] || {})[L] || "";
