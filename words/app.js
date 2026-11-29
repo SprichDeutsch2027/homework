@@ -1578,28 +1578,14 @@ function nextAction() {
   if (due > 0) return { href: "#/review", label: U.goReview, sub: U.due(due), ico: "🔁" };
   return { href: "#/", label: U.goSoon, sub: "", ico: "⏳", off: true };
 }
-/* режим мира: «Семейный» (семья и Малыш) или «Мир Денди» (свои персонажи — в работе) */
-const WORLD = { uk: { t: "Режим", family: "Сімейний", dendy: "Світ Денді", soon: "скоро" }, ru: { t: "Режим", family: "Семейный", dendy: "Мир Денди", soon: "скоро" } };
-const DENDY_READY = false;
-function worldSwitch() {
-  const W = WORLD[L] || WORLD.uk, w = DENDY_READY && P.world === "dendy" ? "dendy" : "family";
-  return `<div class="world"><small class="mute">${W.t}</small><div class="seg2"><button data-w="family" class="${w === "family" ? "on" : ""}">👨‍👩‍👧 ${W.family}</button>
-    <button data-w="dendy" class="${w === "dendy" ? "on" : ""}">🎮 ${W.dendy}${DENDY_READY ? "" : ` <i>${W.soon}</i>`}</button></div></div>`;
-}
-function bindWorld() {
-  $$("[data-w]").forEach(b => b.onclick = () => {
-    if (b.dataset.w === "dendy" && !DENDY_READY) { toast("🎮 " + (WORLD[L] || WORLD.uk).dendy + " — " + (WORLD[L] || WORLD.uk).soon + "!"); return }
-    P.world = b.dataset.w; save(); cloudSave(); $$("[data-w]").forEach(x => x.classList.toggle("on", x === b));
-  });
-}
 function viewHome() {
   const h = hero(), c = chr(h.key), a = nextAction(), done = Object.values(P.t).filter(r => r.st === "done").length;
   const learned = Object.values(P.srs).filter(x => x.b >= 3).length, due = dueList().length, pc = Math.round(done * 100 / 750);
   app().innerHTML = head() + `<div class="homecard"><div class="avatar">${h.emoji}</div><div><div class="hname">${esc(c[L])}</div><small class="mute">${esc(h.lineName[L])} · ${esc(h.place[L])}</small></div></div>
    <a class="btn main huge ${a.off ? "off" : ""}" href="${a.href}"><span class="ico">${a.ico}</span><span><b>${famOn() && !a.off ? SL().go : a.label}</b>${a.sub && !famOn() ? `<small>${esc(a.sub)}</small>` : ""}</span></a>
    <div class="progress"><div class="bar"><i style="width:${Math.max(2, pc)}%"></i></div><small class="mute">${done} ${U.ofAll} · ${learned} ${U.lvlWords}</small></div>
-   ${famCorner()}<nav class="quick"><a href="#/map">🗺️<span>${U.map}</span></a><a href="#/review">🔁<span>${U.review}${due ? ` (${due})` : ""}</span></a><a href="#/read">📖<span>${RT().title}</span></a><a href="#/diary">📔<span>${U.diary}</span></a><a href="#/me">👤<span>${U.me}</span></a></nav>${worldSwitch()}${lvSwitch()}`;
-  bindLvSwitch(); bindWorld();
+   ${famCorner()}<nav class="quick"><a href="#/map">🗺️<span>${U.map}</span></a><a href="#/review">🔁<span>${U.review}${due ? ` (${due})` : ""}</span></a><a href="#/read">📖<span>${RT().title}</span></a><a href="#/diary">📔<span>${U.diary}</span></a><a href="#/me">👤<span>${U.me}</span></a></nav>${lvSwitch()}`;
+  bindLvSwitch();
   if (Date.now() - (P.lastExport || 0) > 7 * 864e5 && Object.keys(P.srs).length > 30) { P.lastExport = Date.now() - 5 * 864e5; save(); toast(U.remind) }
 }
 
