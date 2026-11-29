@@ -95,8 +95,8 @@ const UI = {
 };
 let L = "uk", U = UI.uk;
 const SLANG = {   // надписи на экранах тренировки: одно-два слова, сленг
-  uk: { go: "Го!", next: "Некст", skip: "Скіп", newT: "Нове", done: "Тащиш!", de: "Шпрехаємо?", en: "Спікаємо?", ok: ["Ізі!", "Топ!", "Імба!", "Чітко!", "Вогонь!"], bad: ["Мимо 😅", "Крінж", "Не те", "Упс"], dog: ["Гав!", "Вуф!"], wuff: "Wuff! 🐾" },
-  ru: { go: "Го!", next: "Некст", skip: "Скип", newT: "Новое", done: "Тащишь!", de: "Шпрехаем?", en: "Спикаем?", ok: ["Изи!", "Топ!", "Имба!", "Чётко!", "Огонь!"], bad: ["Мимо 😅", "Кринж", "Не то", "Упс"], dog: ["Гав!", "Вуф!"], wuff: "Wuff! 🐾" } };
+  uk: { go: "Го!", next: "▶", skip: "Скіп", newT: "Нове", done: "Тащиш!", de: "Шпрехаємо?", en: "Спікаємо?", ok: ["Ізі!", "Топ!", "Імба!", "Чітко!", "Вогонь!"], bad: ["Мимо 😅", "Крінж", "Не те", "Упс"], dog: ["Гав!", "Вуф!"], wuff: "Wuff! 🐾" },
+  ru: { go: "Го!", next: "▶", skip: "Скип", newT: "Новое", done: "Тащишь!", de: "Шпрехаем?", en: "Спикаем?", ok: ["Изи!", "Топ!", "Имба!", "Чётко!", "Огонь!"], bad: ["Мимо 😅", "Кринж", "Не то", "Упс"], dog: ["Гав!", "Вуф!"], wuff: "Wuff! 🐾" } };
 const SL = () => SLANG[L] || SLANG.uk;
 let TL = "de", DR = "data/";              // изучаемый язык и папка его данных (data/ — немецкий, data_en/ — английский)
 const TLS = { de: { flag: "🇩🇪", name: "Deutsch", brand: "Lern <b>Wörter!</b>", voice: "de-DE" }, en: { flag: "🇬🇧", name: "English", brand: "Learn <b>Words</b>", voice: "en-US" } };
@@ -520,8 +520,8 @@ function drawPic(el, src, crayon) {       // рисунок мелками по�
 const EV = "img/fam/ev/";
 const evBlobs = {};
 async function evURL(name, fresh) {      // разовые сцены — новый blob-адрес, чтобы ролик начинался сначала
-  if (!evBlobs[name]) evBlobs[name] = fetch(EV + name + ".webp?v=1").then(r => r.blob()).catch(() => null);
-  const b = await evBlobs[name]; return b ? (fresh ? URL.createObjectURL(b) : (b.__u || (b.__u = URL.createObjectURL(b)))) : EV + name + ".webp?v=1";
+  if (!evBlobs[name]) evBlobs[name] = fetch(EV + name + ".webp?v=2").then(r => r.blob()).catch(() => null);
+  const b = await evBlobs[name]; return b ? (fresh ? URL.createObjectURL(b) : (b.__u || (b.__u = URL.createObjectURL(b)))) : EV + name + ".webp?v=2";
 }
 function runShow(host, c, p, meta, res) {
   const sid = String(Math.random()); host.dataset.sid = sid;
@@ -632,25 +632,52 @@ async function locURL(tid, name, fresh) {
   if (!locBlobs[key]) locBlobs[key] = fetch(url).then(r => r.ok ? r.blob() : null).catch(() => null);
   const b = await locBlobs[key]; return b ? (fresh ? URL.createObjectURL(b) : (b.__u || (b.__u = URL.createObjectURL(b)))) : url;
 }
+/* Отработка в локации — диалог: Малыш рисует и лепечет, взрослые спрашивают, узнают слово и по очереди предлагают перевод.
+   Реплика уходит, у говорящего остаётся его вариант. Когда все три на экране, Малыш торопит: выбирай. Потом реакция, примеры, дальше — само. */
+let SLOW = false;                                    // «Не спеши»: всё замирает, пока не отпустишь
+const nap = (ms, ok, ff) => new Promise(r => { let left = reduced() ? Math.min(ms, 250) : ms;
+  const step = () => { if (!ok()) return r(false); if (ff && ff()) return r(true); if (SLOW) return setTimeout(step, 200); if (left <= 0) return r(true); const d = Math.min(100, left); left -= d; setTimeout(step, d) }; step() });
+const DLG = {
+  ru: { what: ["Что рисуешь, малыш?", "Ого, что это у тебя?", "Покажи, что там?"], like: ["Похоже на «%»!", "По-моему, это «%».", "Это же «%»!"],
+    o1: { de: "А по-немецки это будет «%»?", en: "А по-английски это будет «%»?" }, o2: ["Да нет, это точно «%»!", "Не-не, это «%»!"],
+    o3: { f: "Я точно учила, что это «%»!", m: "Я точно учил, что это «%»!" }, dog: ["Гав! «%»! Гав!", "Вуф… «%»?", "Р-р-гав! «%»!"],
+    urge: ["Ну? Ну-у! 👆", "Тыкни! Тык-тык! 👆", "Давай-давай! 👆", "Ты! Ты! Выбияй! 👆"], slow: "Не спеши", go: "Поехали", prev: "Предыдущее слово", next: "Следующее слово" },
+  uk: { what: ["Що малюєш, малий?", "Ого, що це в тебе?", "Покажи, що там?"], like: ["Схоже на «%»!", "По-моєму, це «%».", "Це ж «%»!"],
+    o1: { de: "А німецькою це буде «%»?", en: "А англійською це буде «%»?" }, o2: ["Та ні, це точно «%»!", "Не-не, це «%»!"],
+    o3: { f: "Я точно вчила, що це «%»!", m: "Я точно вчив, що це «%»!" }, dog: ["Гав! «%»! Гав!", "Вуф… «%»?", "Р-р-гав! «%»!"],
+    urge: ["Ну? Ну-у! 👆", "Тицяй! Тиць-тиць! 👆", "Давай-давай! 👆", "Ти! Ти! Обияй! 👆"], slow: "Не спіши", go: "Поїхали", prev: "Попереднє слово", next: "Наступне слово" } };
+const DL = () => DLG[L] || DLG.uk, GEN = { rosa: "f", amir: "m" };
+const fillQ = (tpl, x) => tpl.split("%").map(esc).join(`<b>${esc(x)}</b>`);
+function baby(tr) {       // детский лепет: обрывки слова на родном
+  const w = String(tr || "").toLowerCase().split(/[\s,(/-]+/).filter(Boolean)[0] || "ня", V = /[аеёиоуыэюяіїєaeiou]/;
+  let i = 0; while (i < w.length - 1 && !V.test(w[i])) i++;
+  const a = w.slice(0, i + 1); let j = i + 1; while (j < w.length - 1 && !V.test(w[j])) j++; const b = w.slice(i + 1, j + 1) || a;
+  const A = a[0].toUpperCase() + a.slice(1), rude = /^(ка|пи|пу|ко|сс|ср|жо)$/;
+  if (rude.test(a) || rude.test(b)) return pick([`${A}… ${A}! 🖍`, `Ата! ${a}… ня!`, `${A}-${A}! Ня!`]);
+  return pick([`${A}-${a}! ${b}-${b}…`, `${A}… ${a}${b}! 🖍`, `${A}-${A}! Ня!`, `Ата… ${a}-${a}${b}!`]);
+}
+function slowBtnHTML() { return `<button class="ghost slow ${SLOW ? "on" : ""}" id="slow">${SLOW ? "▶ " + DL().go : "⏸ " + DL().slow}</button>` }
+function bindSlow(onResume) { const b = $("#slow"); if (b) b.onclick = () => { SLOW = !SLOW; b.outerHTML = slowBtnHTML(); bindSlow(onResume); if (!SLOW && onResume) onResume() } }
 function runLoc(host, c, p, meta, res) {
   const sid = String(Math.random()); host.dataset.sid = sid;
   const Q = q => host.dataset.sid === sid ? host.querySelector(q) : null, alive = () => host.isConnected && host.dataset.sid === sid;
-  const it = c.it, E = D.locs[it.t], tid = it.t, S = SL();
-  const voices = shuffle(E.who.slice()), props = c.opts.slice(0, 3).map((o, i) => ({ o, who: voices[i % voices.length] }));
-  const asker = pick(E.who.filter(w => w !== "dog"));
+  const it = c.it, E = D.locs[it.t], tid = it.t, S = SL(), T = DL();
+  const props = c.opts.slice(0, 3).map((o, i) => ({ o })), sp = shuffle(E.who.slice()); props.forEach((x, i) => x.who = sp[i % sp.length]);
+  const humans = shuffle(E.who.filter(w => w !== "dog"));
   P.nt.show = (P.nt.show || 0) + 1;
-  host.innerHTML = `<div class="card show"><div class="kind">${TL === "en" ? S.en : S.de}<span style="flex:1"></span>${meta || ""}</div>
+  host.innerHTML = `<div class="card show loc2"><div class="kind"><span id="qq">${TL === "en" ? S.en : S.de}</span><span style="flex:1"></span>${meta || ""}</div>
     <div class="eve" id="eve" style="aspect-ratio:${E.w}/${E.h}"><img class="bg on" id="bgA" alt=""><img class="bg" id="bgB" alt="">
-      ${it.img ? `<div class="kidsheet" id="draw"><i class="crayon" id="crayon"></i></div>` : ""}<div class="bubbles" id="bubbles"></div></div><div id="fb"></div></div>`;
-  // фон: плавная смена сцены (две картинки, перекрёстное затухание)
-  let front = "A";
+      ${it.img ? `<div class="kidsheet" id="draw"></div>` : ""}<div class="bubbles" id="bubbles"></div></div>
+    <div class="navrow">${slowBtnHTML()}<span style="flex:1"></span><button class="main nxt" id="nx" title="${T.next}" aria-label="${T.next}">▶</button></div></div>`;
+  let front = "A", answered = false, okRes = false, ff = false, leaving = false;
+  const FF = () => ff;
   const setBg = async (name, fresh) => {
     const u = await locURL(tid, name, fresh); if (!alive()) return;
     const back = front === "A" ? "B" : "A", nb = Q("#bg" + back), fb = Q("#bg" + front);
     nb.onload = () => { nb.classList.add("on"); fb.classList.remove("on"); front = back }; nb.src = u;
   };
   ["done", "idle", "cheer", ...E.who.map(w => "talk_" + w), ...E.who.map(w => "oops_" + w)].forEach(n => locURL(tid, n));
-  const pct = (xy, dy) => ({ x: xy[0]/E.w*100, y: (xy[1] + (dy || 0))/E.h*100 });
+  const pct = xy => ({ x: xy[0]/E.w*100, y: xy[1]/E.h*100 });
   const bubbleAt = (who, html, cls) => {
     const h = pct(E.heads[who]), bx = Math.min(78, Math.max(22, h.x)), box = Q("#bubbles"); if (!box) return null;
     const d = document.createElement("div"); d.className = "cb soft " + (cls || "") + (who === "dog" ? " dog" : ""); d.dataset.who = who;
@@ -659,8 +686,9 @@ function runLoc(host, c, p, meta, res) {
     if (d.offsetTop < 2) { d.classList.add("below"); d.style.bottom = ""; d.style.top = (h.y + 5) + "%" }
     return d;
   };
-  const clearB = keep => { const box = Q("#bubbles"); if (box) [...box.children].forEach(x => { if (!keep || !keep.includes(x)) { x.classList.add("gone"); setTimeout(() => x.remove(), 500) } }) };
-  // лист: сначала на столике рисунком к Малышу, потом Малыш поворачивает его к нам
+  const fade = x => { if (!x) return; x.classList.add("gone"); setTimeout(() => x.remove(), 500) };
+  const clearB = all => { const box = Q("#bubbles"); if (box) [...box.children].forEach(x => { if (all || !x.classList.contains("chip")) fade(x) }) };
+  const speak = (who, html, cls) => { clearB(); if (who !== "malysh") setBg("talk_" + who); return bubbleAt(who, html, cls || "say") };
   const sheet = Q("#draw");
   const place = (el, mode) => {
     if (!el) return;
@@ -671,59 +699,66 @@ function runLoc(host, c, p, meta, res) {
   };
   place(sheet, "table");
   if (sheet) sheet.onclick = () => { if (sheet.classList.contains("held")) zoomSheet(sheet) };
-  let answered = false;
-  const say3 = (who, html, txt, cls) => { setBg("talk_" + who); const b = bubbleAt(who, html, cls); if (txt) say(txt); return b };
-  const examples = ok => {
-    if (!alive()) return; clearB();
+  const go = () => { if (leaving || !alive()) return; leaving = true; const cd = Q(".card"); if (cd) cd.classList.add("leave"); setTimeout(() => res({ ok: okRes }), 380) };
+  Q("#nx").onclick = () => { if (answered) go(); else ff = true };
+  bindSlow();
+  const examples = async () => {
     const qt = t => { const m = String(t || "").match(/[„"“]([^“”"]+)[“”"]/); return m ? m[1] : t };
     const ex = [["rosa", gformG(qt(it.ex.de), "f")], ["amir", gformG(qt(it.me.de), "m")], ["dog", null]].filter(x => E.who.includes(x[0]));
-    ex.forEach(([who, de], k) => setTimeout(() => {
-      if (!alive()) return; clearB();
-      if (de) say3(who, `<span class="de">${de}</span>`, de.replace(/<[^>]+>/g, ""), "ex"); else say3(who, esc(S.wuff), null, "ex");
-      if (k === ex.length - 1) setTimeout(() => {
-        if (!alive()) return; setBg("idle");
-        const fb = Q("#fb"); fb.innerHTML = `<div class="row" style="margin-top:12px"><button class="main" id="nx">${S.next}</button><button class="ghost" id="rp">🔊</button>${it.dv ? `<button class="ghost" id="sofaB">🛋</button>` : ""}</div><div id="sofa"></div>`;
-        Q("#nx").onclick = () => res({ ok }); Q("#rp").onclick = () => say(it.w);
-        if (Q("#sofaB")) Q("#sofaB").onclick = () => { Q("#sofaB").remove(); sofa(Q("#sofa"), it) };
-      }, 2600);
-    }, k*3000));
-  };
-  const pickProp = i => {
-    if (answered) return; answered = true; const x = props[i], ok = x.o.ok, right = props.find(y => y.o.ok);
-    Q("#bubbles").querySelectorAll(".cb.prop").forEach(b => b.classList.add(+b.dataset.i === i ? (ok ? "ok" : "bad") : (props[+b.dataset.i].o.ok ? "ok" : "dim")));
-    famAnswer(ok, true); say(it.w);
-    setTimeout(() => {
-      if (!alive()) return; clearB();
-      if (ok) { setBg("cheer"); bubbleAt(x.who, esc(x.who === "dog" ? pick(S.dog) : pick(S.ok)), "say") }
-      else {
-        setBg("oops_" + x.who); bubbleAt(x.who, esc(x.who === "dog" ? "…" : pick(S.bad)), "say");
-        setTimeout(() => { if (!alive()) return; clearB(); say3(right.who, `<span class="de">${esc(it.w)}!</span>`, it.w, "say") }, 1700);
-      }
-      setTimeout(() => examples(ok), ok ? 2000 : 3600);
-    }, 700);
-  };
-  const offer = () => {
-    if (!alive()) return;
-    say3(asker, `«${esc(it.tr[L].replace(/[?？]\s*$/, ""))}»?`, null, "intro");
-    setTimeout(() => { const k = Q(".kind"); if (k) k.innerHTML = `<b class="qq">«${esc(it.tr[L].replace(/[?？]\s*$/, ""))}»?</b><span style="flex:1"></span>${meta || ""}` }, 1700);
-    props.forEach((x, i) => setTimeout(() => {
+    for (const [who, de] of ex) {
       if (!alive()) return;
-      if (i === 0) clearB();
-      if (!answered) setBg("talk_" + x.who);
-      const b = bubbleAt(x.who, `<span class="tw"></span>`, "prop"); if (!b) return; b.dataset.i = i;
-      if (answered) { b.querySelector(".tw").textContent = x.o.label; b.classList.add(x.o.ok ? "ok" : "dim"); return }
-      typeText(b.querySelector(".tw"), x.o.label, 75); b.onclick = () => pickProp(i);
-      if (i === props.length - 1) setTimeout(() => { if (!answered && alive()) setBg("idle") }, 2000);
-    }, 1900 + i*1900));
+      if (de) { speak(who, `<span class="de">${de}</span>`, "ex"); say(de.replace(/<[^>]+>/g, "")) } else speak(who, esc(S.wuff), "ex");
+      if (!await nap(de ? 3000 : 1500, alive)) return;
+    }
+    setBg("idle"); clearB(true);
+    if (await nap(900, alive)) go();
   };
-  const finished = () => {
-    if (!alive()) return; setBg("done", true);
-    setTimeout(() => place(Q("#draw"), "held"), 250);      // Малыш поворачивает рисунок к нам
-    setTimeout(offer, reduced() ? 100 : 1900);
+  const pickProp = async i => {
+    if (answered) return; answered = true; ff = true; const x = props[i], ok = x.o.ok, right = props.find(y => y.o.ok); okRes = ok;
+    Q("#bubbles").querySelectorAll(".cb.chip").forEach(b => b.classList.add(+b.dataset.i === i ? (ok ? "ok" : "bad") : (props[+b.dataset.i].o.ok ? "ok" : "dim")));
+    famAnswer(ok, true); say(it.w);
+    if (!await nap(900, alive)) return;
+    if (ok) { clearB(true); setBg("cheer"); bubbleAt(x.who, esc(x.who === "dog" ? pick(S.dog) : pick(S.ok)), "say") }
+    else {
+      clearB(true); setBg("oops_" + x.who); bubbleAt(x.who, esc(x.who === "dog" ? "…" : pick(S.bad)), "say");
+      if (!await nap(1600, alive)) return; speak(right.who, `<span class="de">${esc(it.w)}!</span>`); say(it.w);
+    }
+    if (!await nap(1900, alive)) return; ff = false; examples();
   };
-  if (reduced() || !it.img) { setBg("idle"); place(sheet, "held"); if (it.img) drawPic(sheet, it.img).then(finished); else finished(); return }
-  setBg("draw", true);
-  setTimeout(() => drawPic(sheet, it.img, Q("#crayon")).then(finished), 350);
+  const chip = k => {
+    const x = props[k], b = bubbleAt(x.who, `<span>${esc(x.o.label)}</span>`, "prop chip"); if (!b) return;
+    b.dataset.i = k; b.onclick = () => pickProp(k); if (answered) b.classList.add(x.o.ok ? "ok" : "dim");
+  };
+  (async () => {
+    const kw = it.tr[L].replace(/[?？]\s*$/, "");
+    setBg("draw", true);
+    const drawing = it.img ? drawPic(sheet, it.img) : Promise.resolve();
+    if (!await nap(400, alive, FF)) return;
+    speak("malysh", esc(baby(it.tr[L])), "kid");
+    if (!await nap(1800, alive, FF)) return;
+    speak(humans[0], esc(pick(T.what)));
+    await Promise.race([drawing, new Promise(r => { const w = () => (!alive() || ff) ? r() : setTimeout(w, 100); w() })]);
+    if (!alive()) return;
+    setBg("done", true); setTimeout(() => place(Q("#draw"), "held"), 250);
+    if (!await nap(1200, alive, FF)) return;
+    speak(humans[1] || humans[0], fillQ(pick(T.like), kw));
+    const qq = Q("#qq"); if (qq) qq.outerHTML = `<b class="qq" id="qq">«${esc(kw)}»</b>`;
+    if (!await nap(2100, alive, FF)) return;
+    for (let k = 0; k < 3; k++) {
+      const x = props[k]; if (!x || answered) break;
+      const tpl = x.who === "dog" ? pick(T.dog) : k === 0 ? T.o1[TL] || T.o1.de : k === 1 ? pick(T.o2) : T.o3[GEN[x.who] || "m"];
+      const b = speak(x.who, fillQ(tpl, x.o.label));
+      if (!await nap(1900, alive, FF)) return;
+      fade(b); chip(k);
+      if (!await nap(500, alive, FF)) return;
+    }
+    if (answered) return;
+    [...Array(3).keys()].forEach(k => { if (!Q(`.cb.chip[data-i="${k}"]`)) chip(k) });
+    setBg("idle");
+    if (!await nap(600, alive)) return;
+    const u = bubbleAt("malysh", esc(pick(T.urge)), "say kid urge");
+    if (await nap(2600, alive)) fade(u);
+  })();
 }
 function zoomSheet(sheet) {      // клик по столу — рисунок крупно
   if (!sheet) return; const pic = sheet.querySelector("svg,img"); if (!pic) return;
@@ -902,7 +937,7 @@ async function showStep(E) {
       <div class="stage3"><div class="istage">${it.img ? `<img class="pic" src="${it.img}" alt="">` : ""}</div>
         ${g ? `<div class="f1" id="f1"><i class="shad"></i><img id="f1i" alt=""><div class="wb b1" id="b1"></div></div>` : `<div class="wb b0" id="b1"></div>`}
         ${hp ? `<div class="f2 ${pet ? "pet" : ""}" id="f2"><i class="shad"></i><img id="f2i" alt=""><div class="wb b2" id="b2"></div></div>` : ""}</div>
-      <div class="row" style="margin-top:12px"><button class="main" id="nx">${SL().next}</button>${i > 0 ? `<button id="pv">←</button>` : ""}<span style="flex:1"></span><button class="ghost" id="sk"><small>${SL().skip}</small></button></div></div>`;
+      <div class="navrow"><button class="ghost nxt" id="pv" title="${DL().prev}" aria-label="${DL().prev}" ${i ? "" : "disabled"}>◀</button><span style="flex:1"></span>${slowBtnHTML()}<span style="flex:1"></span><button class="main nxt" id="nx" title="${DL().next}" aria-label="${DL().next}">▶</button></div></div>`;
     stage = $(".stage3"); const b1 = $("#b1"); let shown = false, tr = false;
     const sayWord = () => { if (!shown) { shown = true; b1.innerHTML = `<span class="de">${esc(it.w)}</span>`; b1.classList.add("on") } say(it.w) };
     const tap = () => { if (!shown) return sayWord(); if (!tr) { tr = true; b1.insertAdjacentHTML("beforeend", `<div class="tr">${esc(it.tr[L])}</div>`) } say(it.w) };
@@ -919,9 +954,14 @@ async function showStep(E) {
       later(g ? 1200 : 900, () => clipURL(h).then(u => { if (!alive()) return; $("#f2i").src = u; $("#f2").classList.add("in") }));
       later(g ? 3400 : 2200, () => { const b2 = $("#b2"); b2.textContent = hint; b2.classList.add("on") });
     }
-    $("#nx").onclick = () => { i++; i < list.length ? draw() : trainStep(E) };
-    if ($("#pv")) $("#pv").onclick = () => { i--; draw() };
-    $("#sk").onclick = () => trainStep(E);
+    let moving = false;
+    const move = d => { if (moving || !alive()) return; moving = true; const c = $(".intro3"); if (c) c.classList.add("leave");
+      setTimeout(() => { i += d; i < 0 ? (i = 0, draw()) : i < list.length ? draw() : trainStep(E) }, 380) };
+    $("#nx").onclick = () => move(1); $("#pv").onclick = () => { if (i > 0) move(-1) };
+    bindSlow();
+    // дальше — само: дать дослушать слово и дочитать подсказку
+    const wait = (g ? 2000 : 400) + (hp ? 1400 + 2400 + hint.length*45 : 3200);
+    nap(wait, alive).then(ok => { if (ok) move(1) });
   };
   draw();
 }

@@ -352,3 +352,22 @@ header.top .brand b{color:var(--acc)}
 .intro3 .b1{bottom:80%;left:30%}
 .intro3 .b2{bottom:150%;right:22%;max-width:min(210px,115%)}
 .intro3 .f2.pet .b2{bottom:190%;right:8%;max-width:min(210px,175%)}
+/* плавные смены карточек и навигация ◀ · Не спеши · ▶ */
+.card.show,.card.intro3{animation:cardIn .45s ease both}
+.card.leave{animation:cardOut .38s ease forwards}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes cardOut{to{opacity:0;transform:translateY(-8px) scale(.985)}}
+.eve .bg{transition:opacity .8s ease}
+.navrow{display:flex;align-items:center;gap:10px;margin-top:14px}
+.navrow .nxt{min-width:64px;height:56px;font-size:26px;border-radius:18px;padding:0 14px}
+.navrow .nxt:disabled{opacity:.3}
+.navrow .slow{height:56px;font-size:21px;border-radius:18px;padding:0 18px}
+.navrow .slow.on{background:var(--soft);border-color:var(--acc);color:var(--acc)}
+.loc2 .cb{font-size:clamp(17px,4.8vw,23px)}
+.loc2 .cb.kid{background:#fff6d6}
+.loc2 .cb.chip{font-weight:700;font-size:clamp(19px,5.4vw,27px);background:#fffef8;border-color:var(--acc);pointer-events:auto;cursor:pointer}
+.loc2 .cb.chip::before{background:var(--acc)}
+.loc2 .cb.urge{font-size:clamp(16px,4.4vw,21px)}
+.loc2 .qq{font-size:1.35em}
+.intro3 .b2{font-size:clamp(18px,5vw,23px)}
+.intro3 .b1{font-size:clamp(30px,8.5vw,44px)}

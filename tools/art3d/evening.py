@@ -23,30 +23,7 @@ TV = (1.55, 1.95, -2.62)
 PLATE_TABLE = (0.48, 0.53, -0.5)
 
 # ---------- питомцы ----------
-def kitten(sc, x, z, yaw, mode="sit", t=0.0):
-    T = Toy(sc, x, z, 1.0, yaw=yaw)
-    o, wt, pk = T.m("kit", (232, 140, 60)), T.m("white", (250, 247, 240)), T.m("kpink", (240, 150, 160))
-    ey, dk = T.m("eye", (35, 28, 24), spec=1.0), T.m("dark", (58, 42, 32))
-    sw = math.sin(2*math.pi*t*2)
-    if mode == "sleep":
-        T.ell(o, (0, 0.08, 0), (0.15, 0.08, 0.13)); T.sphere(o, (0.1, 0.11, 0.08), 0.085)
-        for sx in (-1, 1): T.ell(o, (0.1 + sx*0.05, 0.19, 0.06), (0.03, 0.04, 0.015))
-        for sx in (-1, 1): T.cap(dk, (0.1 + sx*0.03 - 0.015, 0.12, 0.16), (0.1 + sx*0.03 + 0.015, 0.12, 0.16), 0.006)
-        T.cap(o, (-0.12, 0.06, -0.05), (-0.02, 0.05, 0.14), 0.03)
-        return
-    lift = 0.03*abs(sw) if mode == "jump" else 0.0
-    by = 0.15 + (0.12*abs(math.sin(math.pi*t*2)) if mode == "jump" else 0)
-    T.ell(o, (0, by, -0.02), (0.1, 0.09, 0.15)); T.ell(wt, (0, by - 0.01, 0.1), (0.07, 0.07, 0.05))
-    hz = 0.15 + (0.04 if mode == "paw" else 0)
-    T.sphere(o, (0, by + 0.15, hz), 0.1)
-    for sx in (-1, 1): T.ell(o, (sx*0.06, by + 0.24, hz - 0.01), (0.03, 0.055, 0.018)); T.ell(pk, (sx*0.06, by + 0.235, hz + 0.005), (0.015, 0.03, 0.006))
-    for sx in (-1, 1): T.sphere(ey, (sx*0.04, by + 0.17, hz + 0.085), 0.019)
-    T.ell(wt, (0, by + 0.12, hz + 0.08), (0.045, 0.03, 0.025)); T.sphere(pk, (0, by + 0.14, hz + 0.1), 0.012)
-    for sx in (-1, 1):
-        T.cap(o, (sx*0.05, by - 0.05, 0.08), (sx*0.05, 0.02 + (0.08 if mode == "paw" and sx > 0 else 0), 0.1 + (0.08 if mode == "paw" and sx > 0 else 0)), 0.028)
-        T.cap(o, (sx*0.05, by - 0.05, -0.1), (sx*0.05, 0.02, -0.1), 0.03)
-    a = 0.6*sw
-    T.cap(o, (0, by, -0.15), (0.06*math.sin(a), by + 0.12, -0.24), 0.025); T.cap(o, (0.06*math.sin(a), by + 0.12, -0.24), (0.12*math.sin(a), by + 0.24, -0.22), 0.022)
+from cat3d import kitten   # котёнок по фото — в cat3d.py
 
 def puppy(sc, x, z, yaw, mode="lie", t=0.0):
     T = Toy(sc, x, z, 1.0, yaw=yaw)
