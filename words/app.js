@@ -1089,40 +1089,53 @@ async function showStep(E) {
   const t = E.t, list = [...E.plan.nw, ...E.plan.back];
   if (!list.length) return trainStep(E);
   let i = 0;
+  const TRL = { ru: ["По-нашему — «%»!", "То есть «%»!", "Это значит «%»!", "Короче, «%»!", "Проще говоря — «%»!"],
+                uk: ["По-нашому — «%»!", "Тобто «%»!", "Це означає «%»!", "Коротше, «%»!", "Простіше кажучи — «%»!"] };
   const draw = () => {
     const it = word(list[i]), g = famOn() && gestOf(it), hint = famOn() && it.hint && (it.hint[L] || it.hint.uk);
     const hp = hint ? pick(HELPERS.filter(w => !g || w !== g.who)) : null, pet = hp === "dog" || hp === "cat";
     let stage = null; const alive = () => stage && stage.isConnected;
-    const later = (ms, fn) => setTimeout(() => { if (alive()) fn() }, reduced() ? Math.min(ms, 300) : ms);
-    app().innerHTML = head() + stepsBar(1) + `<div class="card intro3"><div class="kind">${SL().newT} <small>${i + 1}/${list.length}</small></div>
-      <div class="stage3"><div class="istage">${it.img ? `<img class="pic" src="${it.img}" alt="">` : ""}</div>
-        ${g ? `<div class="f1" id="f1"><i class="shad"></i><img id="f1i" alt=""><div class="wb b1" id="b1"></div></div>` : `<div class="wb b0" id="b1"></div>`}
-        ${hp ? `<div class="f2 ${pet ? "pet" : ""}" id="f2"><i class="shad"></i><img id="f2i" alt=""><div class="wb b2" id="b2"></div></div>` : ""}</div>
+    // слева — тот, кто объясняет ситуацию и потом переводит; справа — тот, кто показывает и говорит слово
+    app().innerHTML = head() + stepsBar(1) + `<div class="card intro4"><div class="kind">${SL().newT} <small>${i + 1}/${list.length}</small></div>
+      <div class="stage4"><div class="istage">${it.img ? `<img class="pic" src="${it.img}" alt="">` : ""}</div>
+        <div class="floor">
+          ${hp ? `<div class="fl ${pet ? "pet" : ""}" id="fl"><i class="shad"></i><img id="fli" alt=""></div>` : ""}
+          ${g ? `<div class="fr" id="fr"><i class="shad"></i><img id="fri" alt=""></div>` : ""}
+          <div class="wb bl" id="bl"></div><div class="wb br ${g ? "" : "solo"}" id="br"></div></div></div>
       <div class="navrow"><button class="ghost nxt" id="pv" title="${DL().prev}" aria-label="${DL().prev}" ${i ? "" : "disabled"}>◀</button><span style="flex:1"></span>${slowBtnHTML()}<span style="flex:1"></span><button class="main nxt" id="nx" title="${DL().next}" aria-label="${DL().next}">▶</button></div></div>`;
-    stage = $(".stage3"); const b1 = $("#b1"); let shown = false, tr = false;
-    const sayWord = () => { if (!shown) { shown = true; b1.innerHTML = `<span class="de">${esc(it.w)}</span>`; b1.classList.add("on") } say(it.w) };
-    const tap = () => { if (!shown) return sayWord(); if (!tr) { tr = true; b1.insertAdjacentHTML("beforeend", `<div class="tr">${esc(it.tr[L])}</div>`) } say(it.w) };
-    b1.onclick = tap;
-    if (g) {
-      $("#f1").onclick = tap; clipURL(iClip(g.g));
-      if (reduced()) clipURL(iClip(g.g)).then(u => { if (alive()) $("#f1i").src = u });
-      else clipURL(iClip(g.g + "_t"), true).then(u => { if (!alive()) return; $("#f1i").src = u;
-        later(2340, () => clipURL(iClip(g.g)).then(v => { if (alive()) $("#f1i").src = v })) });
-      later(2000, sayWord);
-    } else later(400, sayWord);
-    if (hp) {
-      const h = iClip("h_" + hp); clipURL(h);
-      later(g ? 1200 : 900, () => clipURL(h).then(u => { if (!alive()) return; $("#f2i").src = u; $("#f2").classList.add("in") }));
-      later(g ? 3400 : 2200, () => { const b2 = $("#b2"); b2.textContent = hint; b2.classList.add("on") });
-    }
+    stage = $(".stage4"); const bl = $("#bl"), br = $("#br");
+    const sayWord = () => { br.innerHTML = `<span class="de">${esc(it.w)}</span>`; br.classList.add("on"); say(it.w) };
+    br.onclick = () => say(it.w); if ($("#fr")) $("#fr").onclick = () => say(it.w);
+    const showL = html => { bl.classList.remove("on"); setTimeout(() => { if (!alive()) return; bl.innerHTML = html; bl.classList.add("on") }, bl.innerHTML ? 260 : 0) };
     let moving = false;
-    const move = d => { if (moving || !alive()) return; moving = true; const c = $(".intro3"); if (c) c.classList.add("leave");
+    const move = d => { if (moving || !alive()) return; moving = true; const c = $(".intro4"); if (c) c.classList.add("leave");
       setTimeout(() => { i += d; i < 0 ? (i = 0, draw()) : i < list.length ? draw() : trainStep(E) }, 380) };
     $("#nx").onclick = () => move(1); $("#pv").onclick = () => { if (i > 0) move(-1) };
     bindSlow();
-    // дальше — само: дать дослушать слово и дочитать подсказку
-    const wait = (g ? 2000 : 400) + (hp ? 1400 + 2400 + hint.length*45 : 3200);
-    nap(wait, alive).then(ok => { if (ok) move(1) });
+    if (g) { clipURL(iClip(g.g)); clipURL(iClip(g.g + "_t")); clipURL(iClip(g.g + "_b")).then(u => { if (alive()) $("#fri").src = u }) }
+    if (hp) clipURL(iClip("h_" + hp));
+    (async () => {
+      const w = ms => nap(ms, alive);
+      // 1) слева выходит объясняющий и рассказывает, когда так говорят
+      if (hp) {
+        if (!await w(250)) return; $("#fli").src = await clipURL(iClip("h_" + hp)); $("#fl").classList.add("in");
+        if (!await w(650)) return; showL(esc(hint));
+        if (!await w(1500 + hint.length*48)) return;
+      }
+      // 2) справа: стоял спиной к нам, смотрел на рисунок — поворачивается, показывает и говорит слово
+      if (g) {
+        if (reduced()) $("#fri").src = await clipURL(iClip(g.g));
+        else { $("#fri").src = await clipURL(iClip(g.g + "_t"), true); setTimeout(() => { if (alive()) clipURL(iClip(g.g)).then(v => { if (alive()) $("#fri").src = v }) }, 2340) }
+        if (!await w(1700)) return;
+      } else if (!await w(300)) return;
+      if (hp) bl.classList.remove("on");
+      sayWord();
+      // 3) объясняющий переводит на родной
+      if (!await w(1700)) return;
+      if (hp) showL(fillQ(pick(TRL[L] || TRL.uk), it.tr[L]));
+      else br.insertAdjacentHTML("beforeend", `<div class="tr">${esc(it.tr[L])}</div>`);
+      if (await w(2800)) move(1);
+    })();
   };
   draw();
 }
