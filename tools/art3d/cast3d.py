@@ -125,8 +125,9 @@ def sprites(out, only=None):
 
 # ---------- фон: комната и Малыш, без взрослых и зверей ----------
 BG = {"k_draw": (14, 230), "k_done": (8, 200), "k_hold": (6, 360), "k_cheer": (6, 170)}
+HALL = [hall]
 def bg_frame(state, i, n, door=0.0):
-    t = i/n; sc = Scene(); hall(sc, door)
+    t = i/n; sc = Scene(); HALL[0](sc, door)
     if state == "k_draw": kid(sc, "draw", t); held_sheet(sc, 0.0); paint_table(sc, i/(n - 1))
     elif state == "k_done": kid(sc, "turn", t); held_sheet(sc, min(1.0, i/5))
     elif state == "k_hold": kid(sc, "hold", t, look=0.7*math.sin(2*math.pi*t)); held_sheet(sc, 1.0)
@@ -135,7 +136,7 @@ def bg_frame(state, i, n, door=0.0):
 
 def project(p): return loc1.project(p)
 
-def background(out):
+def background(out, tid=1):
     os.makedirs(out, exist_ok=True)
     for st, (n, dur) in BG.items():
         fr = [bg_frame(st, i, n) for i in range(n)]
@@ -146,10 +147,10 @@ def background(out):
     x0, y0 = max(0, int(min(p[0] for p in pts)) - 2), max(0, int(min(p[1] for p in pts)) - 2)
     x1, y1 = min(W, int(max(p[0] for p in pts)) + 2), min(H, int(max(p[1] for p in pts)) + 2)
     for k, f in enumerate((0.0, 0.35, 0.7, 1.0)):
-        sc = Scene(); hall(sc, f); im = loc1.render(sc)
+        sc = Scene(); HALL[0](sc, f); im = loc1.render(sc)
         im.crop((x0, y0, x1, y1)).save(os.path.join(out, f"door_{k}.webp"), quality=85); print("door", k, flush=True)
-    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "words", "data", "loc", "T001.json")
-    m = json.load(open(path))
+    base = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "words", "data", "loc")
+    path = os.path.join(base, f"T{tid:03d}.json"); m = json.load(open(path if os.path.exists(path) else os.path.join(base, "T001.json")))
     m.update({"cam": dict(CAM, W=W, H=H), "door": {"box": [x0, y0, x1, y1], "n": 4, "at": [-1.9, -2.2]},
               "slots": {"L": [-1.2, -0.55], "R": [1.2, -0.5], "P": [0.95, 0.6], "PL": [-0.95, 0.7]},
               "via": {"R": [[-1.2, 0.85], [1.05, 0.85]], "P": [[-1.2, 0.85]], "PL": []},
