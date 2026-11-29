@@ -767,8 +767,8 @@ const humansIn = S => Object.values(S.actors).filter(a => !isPet(a.who));
 const petIn = S => Object.values(S.actors).find(a => isPet(a.who));
 
 // режимы карточки в сцене: show — выбор из трёх, lsay — сказать слово, lwrite — написать слово
-const MODEL = { uk: { intro: "Знайомство", show: "Вибір", lsay: "Скажи", lwrite: "Напиши", pass: "Пас", again: "ще раз", mic: "🎤 Скажи", heard: "Чую:", noMic: "Мікрофон не працює — напиши" },
-                ru: { intro: "Знакомство", show: "Выбор", lsay: "Скажи", lwrite: "Напиши", pass: "Пас", again: "ещё раз", mic: "🎤 Скажи", heard: "Слышу:", noMic: "Микрофон не работает — напиши" } };
+const MODEL = { uk: { intro: "Знайомство", show: "Вибір", lsay: "Скажи", lwrite: "Напиши", pass: "Пас", again: "ще раз", block: "Нові слова", topic: "Наступна тема", mic: "🎤 Скажи", heard: "Чую:", noMic: "Мікрофон не працює — напиши" },
+                ru: { intro: "Знакомство", show: "Выбор", lsay: "Скажи", lwrite: "Напиши", pass: "Пас", again: "ещё раз", block: "Новые слова", topic: "Следующая тема", mic: "🎤 Скажи", heard: "Слышу:", noMic: "Микрофон не работает — напиши" } };
 const ML = () => MODEL[L] || MODEL.uk;
 const normA = s => String(s || "").toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9а-яёіїєґ']+/g, " ").trim();
 function lev(a, b) { const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]); for (let j = 1; j <= n; j++) d[0][j] = j;
@@ -1107,12 +1107,13 @@ function plan(t, dk) {
 const LV_ORDER = ["A1", "A2", "B1", "B2-C1"];
 const LV_WANT = { 1: ["A1"], 2: ["A1"], 3: ["A1", "A2"], 4: ["A2"], 5: ["A2", "B1"], 6: ["B1"], 7: ["B1", "B2-C1"], 8: ["B2-C1"], 9: ["B2-C1"], 10: ["B2-C1"] };
 const liveTopic = t => famOn() && D.locs && D.locs[t.id] && D.locs[t.id].cam && D.spr && D.dlg;
-function planLoc(t) {             // слова темы под уровень ученика; за один раз — не больше 10 (до 3 из повторения)
-  const want = LV_WANT[lvl()] || ["A1"], known = k => P.srs[k] && P.srs[k].b >= 1;
+function planLoc(t, skip) {       // слова темы под уровень ученика; за один раз — не больше 10 (до 3 из повторения)
+  const want = LV_WANT[lvl()] || ["A1"], known = k => (P.srs[k] && P.srs[k].b >= 1) || (skip && skip.has(k));
   const rank = w => { const i = LV_ORDER.indexOf(w.lvl); return i < 0 ? 9 : Math.min(...want.map(x => Math.abs(LV_ORDER.indexOf(x) - i))) };
   const fresh = t.words.filter(w => w.first === t.id && word(w.k) && w.lvl !== "Schrift" && !known(w.k)).sort((a, b) => rank(a) - rank(b) || a.n - b.n);
   const rv = dueList().filter(k => word(k)).slice(0, 3), nw = fresh.slice(0, 10 - rv.length).map(w => w.k);
-  return { nw, rv, qk: [], back: [], chest: [], left: fresh.filter(w => rank(w) === 0).length };
+  const lv0 = fresh.filter(w => rank(w) === 0).map(w => w.k);
+  return { nw, rv, qk: [], back: [], chest: [], left: lv0.length, more: lv0.filter(k => !nw.includes(k)).length };
 }
 function reviewSet(t, p, extra, n) {
   const due = dueList().filter(k => word(k) && !extra.includes(k));
@@ -1149,7 +1150,7 @@ function intro(E) {
       <img class="bg on" src="img/loc/T${pad(t.id)}/hello.webp?v=2" alt=""><span class="tnum">${t.id}</span></div>
       <button class="main big" id="go">${SL().go}</button>
       <div class="modes">${modes.map(([k, i]) => `<button data-m="${k}"><span>${i}</span>${M[k]}</button>`).join("")}</div></div>`;
-    const start = m => { E.mode = m; E.plan = planLoc(t); E.res = []; m === "all" || m === "intro" ? showStep(E) : trainStep(E) };
+    const start = m => { E.mode = m; E.seq = m === "all" ? ["intro", "show", "lwrite", "lsay"] : [m]; E.si = 0; E.seen = E.seen || new Set(); E.plan = planLoc(t, E.seen); E.res = []; runStage(E) };
     $("#go").onclick = () => start("all"); $$("[data-m]").forEach(b => b.onclick = () => start(b.dataset.m));
     return;
   }
@@ -1201,7 +1202,7 @@ async function showStep(E) {
     const showL = html => { bl.classList.remove("on"); setTimeout(() => { if (!alive()) return; bl.innerHTML = html; bl.classList.add("on") }, bl.innerHTML ? 260 : 0) };
     let moving = false;
     const move = d => { if (moving || !alive()) return; moving = true; const c = $(".intro4"); if (c) c.classList.add("leave");
-      setTimeout(() => { i += d; i < 0 ? (i = 0, draw()) : i < list.length ? draw() : (E.mode === "intro" ? intro(E) : trainStep(E)) }, 380) };
+      setTimeout(() => { i += d; i < 0 ? (i = 0, draw()) : i < list.length ? draw() : (E.seq ? stageDone(E) : trainStep(E)) }, 380) };
     $("#nx").onclick = () => move(1); $("#pv").onclick = () => { if (i > 0) move(-1) };
     bindSlow();
     if (g) { clipURL(iClip(g.g)); clipURL(iClip(g.g + "_t")); clipURL(iClip(g.g + "_b")).then(u => { if (alive()) $("#fri").src = u }) }
@@ -1231,10 +1232,24 @@ async function showStep(E) {
   };
   draw();
 }
+/* ход живой темы: знакомство → выбор → написание → произношение; между ними — экран «дальше» с выбором блока/темы */
+function runStage(E) { const st = E.seq[E.si]; st === "intro" ? showStep(E) : trainStep(E) }
+function nextBlock(E) { [...E.plan.nw, ...E.plan.rv].forEach(k => E.seen.add(k)); E.plan = planLoc(E.t, E.seen); E.si = 0; E.newOk = {}; E.blk = (E.blk || 1) + 1; runStage(E) }
+function nextTopic(E) { const id = E.t.id + 1; if (P.cur <= E.t.id) P.cur = id; save(); location.hash = D.byId[id] && D.byId[id].ready ? "#/t/" + id : "#/" }
+function stageDone(E) {
+  E.si++;
+  if (E.si >= E.seq.length) return finish(E);
+  const M = ML(), nx = E.seq[E.si], ico = { show: "👆", lwrite: "✍️", lsay: "🎤" }[nx] || "▶", more = E.plan.more > 0;
+  app().innerHTML = head() + stepsBar(2) + `<div class="card between"><div class="bigico">${ico}</div><button class="main big" id="go">${ico} ${M[nx]}</button>
+    <div class="row2">${more ? `<button class="ghost" id="nb">🔁 ${M.block}</button>` : `<button class="ghost" id="nt">⏭ ${M.topic}</button>`}</div><div class="bar"><i></i></div></div>`;
+  let gone = false; const go = f => () => { if (gone) return; gone = true; f() };
+  $("#go").onclick = go(() => runStage(E)); if ($("#nb")) $("#nb").onclick = go(() => nextBlock(E)); if ($("#nt")) $("#nt").onclick = go(() => nextTopic(E));
+  const card = $(".between"); nap(3200, () => card.isConnected).then(ok => { if (ok) go(() => runStage(E))() });
+}
 async function trainStep(E) {
   const t = E.t, p = prof(t, E.dk), list = [...E.plan.nw, ...E.plan.back];
   if (liveTopic(t)) {            // живая тема: одна карточка на слово, не больше 10 слов, режим — выбранный
-    const keys = [...E.plan.nw, ...E.plan.rv].slice(0, 10), type = E.mode === "lsay" ? "lsay" : E.mode === "lwrite" ? "lwrite" : "show";
+    const keys = [...E.plan.nw, ...E.plan.rv].slice(0, 10), st = E.seq ? E.seq[E.si] : E.mode, type = st === "lsay" ? "lsay" : st === "lwrite" ? "lwrite" : "show";
     app().innerHTML = head() + stepsBar(2) + `<div id="host"></div>`;
     if (keys.length) {
       const r = await runDeck($("#host"), shuffle(keys).map(k => makeCard(type, word(k), p)), p, (c, ok) => {
@@ -1242,7 +1257,7 @@ async function trainStep(E) {
       E.res.push(Object.assign({ step: "train" }, r));
       E.plan.nw.forEach(k => learnNew(k, E.newOk[k] !== false, t.id));
     }
-    P.ep++; save(); return finish(E);
+    P.ep++; save(); return E.seq ? stageDone(E) : finish(E);
   }
   app().innerHTML = head() + stepsBar(2) + `<div id="host"></div>`;
   if (list.length) {
@@ -1351,9 +1366,10 @@ function finish(E) {
   if (famOn() && loc) {
     app().innerHTML = head() + stepsBar(5) + `<div class="card start"><div class="eve" style="aspect-ratio:${loc.w}/${loc.h}"><img class="bg on" src="img/loc/T${pad(t.id)}/cheer.webp?v=1" alt="">
       <div class="bubbles"><div class="cb say big" style="left:50%;top:6%">${esc(SL().done)}</div></div></div>
-      <div class="chips"><span>${pc}%</span><span>+${xp} XP</span>${lvUp ? `<span class="lvup">⬆ Lvl ${lvl()}</span>` : ""}</div><a class="btn main big" href="${nextAction().href}">${SL().next}</a>
-      ${E.plan.chest.length ? `<button class="ghost" id="chest">🧰 ${E.plan.chest.length}</button>` : ""}</div>`;
-    if ($("#chest")) $("#chest").onclick = () => chestRun(E);
+      <div class="chips"><span>${pc}%</span><span>+${xp} XP</span>${lvUp ? `<span class="lvup">⬆ Lvl ${lvl()}</span>` : ""}</div>${E.seq ? (() => { const M = ML(), more = (planLoc(t, new Set([...(E.seen || []), ...E.plan.nw, ...E.plan.rv])).more || 0) > 0, topicFirst = E.seq.length > 1 || !more;
+        return `<button class="main big" id="${topicFirst ? "nt" : "nb"}">${topicFirst ? "⏭ " + M.topic : "🔁 " + M.block}</button>${more ? `<div class="row2"><button class="ghost" id="${topicFirst ? "nb" : "nt"}">${topicFirst ? "🔁 " + M.block : "⏭ " + M.topic}</button></div>` : ""}` })()
+        : `<a class="btn main big" href="${nextAction().href}">${SL().next}</a>`}</div>`;
+    if ($("#nt")) $("#nt").onclick = () => nextTopic(E); if ($("#nb")) $("#nb").onclick = () => { E.seq = ["intro", "show", "lwrite", "lsay"]; nextBlock(E) };
     return;
   }
   app().innerHTML = head() + stepsBar(5) + `${famOn() ? `<div class="famrow">${FAM6.map((w, i) => `<img src="${famImg(w, "joy")}" style="--i:${i}" alt="">`).join("")}</div>` : ""}<div class="box"><h1>🎉 ${U.done}</h1><div class="stat"><div><b>${pc}%</b>${U.score}</div><div><b>+${xp}</b>${U.xp}</div>${lvUp ? `<div><b>⬆ ${lvl()}</b>Lvl</div>` : ""}<div><b>${E.plan.nw.length + E.plan.back.length}</b>${U.newWords}</div></div>

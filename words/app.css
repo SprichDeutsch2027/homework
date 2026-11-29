@@ -465,3 +465,11 @@ header.top .brand b{color:var(--acc)}
 .intro5 .br.solo{margin:0 auto}
 .intro5 .band.two .bl,.intro5 .band.two .br{max-width:49%}
 .intro5 .wb{overflow-wrap:break-word}
+/* экран между режимами */
+.card.between{text-align:center;padding:28px 18px;animation:cardIn .4s ease both}
+.card.between .bigico{font-size:72px;line-height:1;margin-bottom:14px;animation:qqPop .5s cubic-bezier(.3,1.6,.5,1)}
+.card .row2{display:flex;justify-content:center;gap:10px;margin-top:12px}
+.card .row2 button{font-size:18px;padding:10px 18px;border-radius:16px}
+.card.between .bar{height:6px;border-radius:3px;background:#e3e0da;margin-top:18px;overflow:hidden}
+.card.between .bar i{display:block;height:100%;width:100%;background:var(--acc);transform-origin:0 50%;animation:barRun 3.2s linear both}
+@keyframes barRun{from{transform:scaleX(0)}to{transform:scaleX(1)}}
