@@ -892,7 +892,8 @@ function runLoc(host, c, p, meta, res) {
     if (await wait(300)) go();
   };
   // ---------- выбор из трёх ----------
-  const props = (c.opts || []).slice(0, 3).map(o => ({ o }));
+  // ровно три варианта, и правильный среди них всегда (вариантов в карточке бывает 4–5 на высоких уровнях)
+  const okOpt = (c.opts || []).find(o => o.ok), props = okOpt ? shuffle([okOpt, ...shuffle((c.opts || []).filter(o => !o.ok)).slice(0, 2)]).map(o => ({ o })) : [];
   const chip = (k, at) => {
     const x = props[k], b = bubble(at, `<span>${esc(x.o.label)}</span>`, "prop chip"); b.dataset.i = k; b.onclick = () => pickProp(k);
     const others = [...box.querySelectorAll(".cb.chip")].filter(o => o !== b), hit = () => { const r = b.getBoundingClientRect(); return others.some(o => { const q = o.getBoundingClientRect(); return r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top }) };
