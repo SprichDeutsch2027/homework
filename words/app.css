@@ -425,3 +425,5 @@ header.top .brand b{color:var(--acc)}
 .intro4 .bl::after{top:auto;bottom:-9px;left:26px;margin-top:0;border-left:none;border-bottom:2.5px solid #2a211b;border-right:2.5px solid #2a211b}
 .intro4 .br{top:30%;right:31%;max-width:58%}
 .intro4 .br{top:37%}
+.eve.live .kidsheet .pic{position:absolute;inset:0}
+.eve.live .kidsheet .pic>img{position:absolute;inset:0;width:100%;height:100%;border-radius:5px}

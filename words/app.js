@@ -769,7 +769,7 @@ function runLoc(host, c, p, meta, res) {
   const sid = String(Math.random()); host.dataset.sid = sid;
   const alive = () => host.isConnected && host.dataset.sid === sid && S.eve.isConnected;
   const kw = it.tr[L].replace(/[?？]\s*$/, "");
-  host.innerHTML = `<div class="card show loc3 keep"><div class="qbar"><b class="qq" id="qq">🖍</b><span class="cnt">${meta || ""}</span></div>
+  host.innerHTML = `<div class="card show loc3 keep"><div class="qbar"><b class="qq" id="qq">&nbsp;</b><span class="cnt">${meta || ""}</span></div>
     <div id="evehost"></div>
     <div class="navrow">${slowBtnHTML()}<span style="flex:1"></span><button class="main nxt" id="nx" title="${T.next}" aria-label="${T.next}">▶</button></div></div>`;
   host.querySelector("#evehost").replaceWith(S.eve);
@@ -823,14 +823,21 @@ function runLoc(host, c, p, meta, res) {
       const nw = pick(HUMANS.filter(w => !S.actors[w] && w !== a.who)); await enter(nw, slot, Math.random() < .5 ? "bell" : "") },
     phone: async () => { const hs = humansIn(S); if (hs.length < 2) return; const a = pick(hs); sfx("ring"); fxAt(S, headXY(S, a), DX().fx.ring); await wait(900);
       animActor(a, "phone"); const b = bubble(a.who, line("phone", a.who)); await wait(1900); fade(b); const slot = a.slot; await leave(a);
-      if (Math.random() < .6) await enter(pick(HUMANS.filter(w => !S.actors[w] && w !== a.who)), slot, "bell") },
+      await enter(pick(HUMANS.filter(w => !S.actors[w] && w !== a.who)), slot, "bell") },
+    swap2: async () => { await EVENTS.phone(); if (humansIn(S).length) await EVENTS.swap(); else await enter(pick(HUMANS.filter(w => !S.actors[w])), freeSlot() || "L", "bell") },
     petSwap: async () => { const pt = petIn(S); if (pt) await leave(pt); const nw = pt ? PETS.find(w => w !== pt.who) : pick(PETS); await enter(nw, "P", nw === "dog" ? "toy" : "") },
     catNap: async () => { const pt = petIn(S); if (!pt || pt.who !== "cat" || pt.sleep) return; pt.sleep = true; animActor(pt, "sleep"); fxAt(S, headXY(S, pt), DX().fx.zzz);
       const h = pick(humansIn(S)); if (h) await talk(h.who, esc(pick(DX().catNap)), 1500) },
     wake: async () => { const pt = petIn(S); if (pt && pt.sleep) { pt.sleep = false; animActor(pt, "cheer"); sfx("pop"); await wait(700); animActor(pt, "sit") } },
   };
+  const castChange = async () => {           // новый состав; если ученик пролистал — доиграем в начале следующего слова
+    await EVENTS[pick(["swap", "swap", "phone", "petSwap", "swap2"])]();
+    if (!alive()) return;
+    while (humansIn(S).length < 2 && alive()) await enter(pick(HUMANS.filter(w => !S.actors[w])), freeSlot() || "L", Math.random() < .5 ? "bell" : "");
+    if (alive()) { S.due = false; S.cnt = 2 + (Math.random() < 0.5 ? 1 : 0) }
+  };
   const randomEvent = async () => {
-    const pt = petIn(S), opts = ["swap", "swap", "phone", "petSwap"];
+    const pt = petIn(S), opts = ["petSwap"];
     if (pt && pt.who === "cat" && !pt.sleep) opts.push("catNap", "catNap");
     if (pt && pt.sleep) opts.push("petSwap", "wake");
     await EVENTS[pick(opts)]();
@@ -844,7 +851,7 @@ function runLoc(host, c, p, meta, res) {
     const cx = tab ? (q[0][0] + q[2][0])/2 : (a[0] + b[0])/2, cy = tab ? (q[0][1] + q[2][1])/2 : (a[1] + b[1])/2 + 22, w = tab ? (q[1][0] - q[0][0])*1.25 : (b[0] - a[0])*1.7;
     Object.assign(sheet.style, { left: cx/E.w*100 + "%", top: cy/E.h*100 + "%", width: w/E.w*100 + "%" }); sheet.className = "kidsheet " + (tab ? "table" : "held");
   };
-  sheet.innerHTML = ""; place("table"); sheet.onclick = () => { if (sheet.classList.contains("held")) zoomSheet(sheet) };
+  sheet.innerHTML = `<div class="pic"></div>`; const picBox = sheet.firstChild; place("table"); sheet.onclick = () => { if (sheet.classList.contains("held")) zoomSheet(sheet) };
   const props = c.opts.slice(0, 3).map(o => ({ o }));
   const chip = (k, at) => {
     const x = props[k], b = bubble(at, `<span>${esc(x.o.label)}</span>`, "prop chip"); b.dataset.i = k; b.onclick = () => pickProp(k);
@@ -876,22 +883,31 @@ function runLoc(host, c, p, meta, res) {
     for (const [a, de] of ex) { if (!alive() || !S.actors[a.who]) continue; const txt = gformG(de, gsex(a.who)); say(txt.replace(/<[^>]+>/g, "")); await talk(a.who, `<span class="de">${txt}</span>`, 2900, "ex") }
     const pt = petIn(S); if (pt && !pt.sleep && alive()) { await talk(pt.who, esc(pt.who === "dog" ? SLg.wuff : "Miau! 🐾"), 1200, "ex") }
     clearB(true);
-    if (Math.random() < 0.55 && alive()) await randomEvent();     // между словами сцена живёт
+    S.cnt = (S.cnt === undefined ? 2 : S.cnt) - 1;            // каждые 2–3 слова — новый состав
+    if (S.cnt <= 0) S.due = true;
+    if (alive()) { if (S.due) await castChange(); else if (Math.random() < 0.3) await randomEvent() }
     if (await wait(500)) go();
   };
   (async () => {
     Object.values(S.actors).forEach(a => { if (!a.leaving) { placeActor(S, a, slotXZ(S, a.slot), 0); animActor(a, restAnim(a), faceIn(a)) } });
+    if (S.due || humansIn(S).length < 2) await castChange();
+    if (!alive()) return;
     sceneBg(S, "k_draw", true);
-    const drawing = it.img ? drawPic(sheet, it.img) : Promise.resolve();
+    const drawing = it.img ? drawPic(picBox, it.img) : Promise.resolve();
     if (!await wait(350, true)) return;
     await talk("malysh", esc(pick(DX().babyPre) + baby(it.tr[L])), 1700, "kid");
     if (!alive()) return;
-    if (Math.random() < 0.35 && !ff) await randomEvent();
+    if (Math.random() < 0.25 && !ff) await randomEvent();
     if (!alive()) return;
     const asker = pick(humansIn(S)); if (asker) await talk(asker.who, line("ask", asker.who), 1700);
     await Promise.race([drawing, new Promise(r => { const w = () => (!alive() || ff) ? r() : setTimeout(w, 100); w() })]);
     if (!alive()) return;
-    sceneBg(S, "k_done", true); setTimeout(() => place("held"), 250);
+    sceneBg(S, "k_done", true);
+    setTimeout(() => {                                     // к нам поворачивается всегда готовый рисунок
+      if (!picBox.isConnected) return;
+      if (!picBox.querySelector("svg,img") && it.img) picBox.insertAdjacentHTML("beforeend", `<img src="${it.img}" alt="">`);
+      picBox.getAnimations && picBox.getAnimations({ subtree: true }).forEach(a => { try { a.finish() } catch (e) { } });
+      place("held") }, 250);
     if (!await wait(900, true)) return;
     const liker = pick(humansIn(S).filter(a => !asker || a.who !== asker.who)) || asker;
     if (liker) await talk(liker.who, line("like", liker.who, kw), 1900);
