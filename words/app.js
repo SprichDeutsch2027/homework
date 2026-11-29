@@ -1,4 +1,4 @@
-/* Wortreise — тренажёр слов курса «10 Stufen». Статическая страница: данные в data/, прогресс в localStorage. */
+/* Lern Wörter! / Learn Words — тренажёр слов курса «10 Stufen». Статическая страница: данные в data/, прогресс в localStorage. */
 "use strict";
 const CFG = {
   endpoint: "https://script.google.com/macros/s/AKfycbyZrV1bz35yxbLZMEaNNCXC7BvaMmYV6dFYiTEX8qKbhrqB3rgSpaUmAg2FnjohKwxO/exec",
@@ -99,7 +99,35 @@ const SLANG = {   // надписи на экранах тренировки: о
   ru: { go: "Го!", next: "Некст", skip: "Скип", newT: "Новое", done: "Тащишь!", de: "Шпрехаем?", en: "Спикаем?", ok: ["Изи!", "Топ!", "Имба!", "Чётко!", "Огонь!"], bad: ["Мимо 😅", "Кринж", "Не то", "Упс"], dog: ["Гав!", "Вуф!"], wuff: "Wuff! 🐾" } };
 const SL = () => SLANG[L] || SLANG.uk;
 let TL = "de", DR = "data/";              // изучаемый язык и папка его данных (data/ — немецкий, data_en/ — английский)
-const TLS = { de: { flag: "🇩🇪", name: "Deutsch", brand: "Wort<b>reise</b>", voice: "de-DE" }, en: { flag: "🇬🇧", name: "English", brand: "Word<b>trip</b>", voice: "en-US" } };
+const TLS = { de: { flag: "🇩🇪", name: "Deutsch", brand: "Lern <b>Wörter!</b>", voice: "de-DE" }, en: { flag: "🇬🇧", name: "English", brand: "Learn <b>Words</b>", voice: "en-US" } };
+
+/* ---------- Уровень ученика: 10 ступеней; стартовый — по самооценке (1–6), дальше растёт ---------- */
+const LVQ = [
+  { l: 1, uk: "Повний нуль", ru: "Полный ноль" }, { l: 2, uk: "Не повний нуль", ru: "Не полный ноль" },
+  { l: 3, uk: "Трохи знаю", ru: "Немного знаю" }, { l: 4, uk: "Трохи краще, ніж «трохи»", ru: "Чуть лучше, чем немного" },
+  { l: 4, uk: "Трохи розумію, але не говорю", ru: "Немного понимаю, но не говорю" }, { l: 5, uk: "Трохи говорю", ru: "Немного говорю" },
+  { l: 6, uk: "Розумію і чудово говорю", ru: "Понимаю и отлично говорю" }];
+const LVT = { uk: { q: "Твій рівень?", up: "Вище", dn: "Нижче" }, ru: { q: "Твой уровень?", up: "Выше", dn: "Ниже" } };
+const lvl = () => Math.max(1, Math.min(10, (P && P.lvl) || 1));
+function lvlProf(k) { const n = D.st.profiles.length; return Math.round((k - 1) * (n - 1) / 9) }
+function clickSnd(up) { try { const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(), g = a.createGain(); o.type = "square"; o.frequency.value = up ? 1800 : 1200; g.gain.setValueAtTime(.12, a.currentTime); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + .05); o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + .06); setTimeout(() => a.close(), 200) } catch (e) { } }
+function lvSwitch() {
+  const k = lvl(), t = LVT[L] || LVT.uk;
+  return `<div class="lvsw"><div class="plate"><button class="rocker" id="lvR" aria-label="${t.up} / ${t.dn}" title="${t.up} / ${t.dn}"><span class="u">▲</span><span class="d">▼</span></button><i class="led"></i></div>
+    <div class="lvv"><small>Lvl</small><b id="lvN">${k}</b><span class="dots">${Array.from({ length: 10 }, (_, i) => `<i class="${i < k ? "on" : ""}"></i>`).join("")}</span></div></div>`;
+}
+function bindLvSwitch() {
+  const r = $("#lvR"); if (!r) return;
+  r.onclick = e => {
+    const b = r.getBoundingClientRect(), up = (e.clientY || b.top) < b.top + b.height / 2, sw = r.closest(".lvsw");
+    const old = lvl(), nw = Math.max(1, Math.min(10, old + (up ? 1 : -1)));
+    sw.classList.remove("u", "d", "flash"); void sw.offsetWidth; sw.classList.add(up ? "u" : "d", "flash"); clickSnd(up);
+    if (nw === old) return;
+    P.lvl = nw; P.up = 0; save(); cloudSave();
+    $("#lvN").textContent = nw; $("#lvN").classList.remove("bump"); void $("#lvN").offsetWidth; $("#lvN").classList.add("bump");
+    sw.querySelectorAll(".dots i").forEach((d, i) => d.classList.toggle("on", i < nw));
+  };
+}
 
 /* ---------- Данные ---------- */
 const D = { meta: null, heroes: null, st: null, topics: {}, lex: {}, index: null, fam: null, extra: { kanal: [], divan: [] } };
@@ -159,7 +187,7 @@ function useProfile(p) { P = p; L = P.l1 || "uk"; U = UI[L]; document.documentEl
 function profIdx(t) { const ps = D.st.profiles; let i = ps.findIndex(p => p.niveau === t.niveau); return i < 0 ? 0 : i }
 function diffOf(tid) { const r = P.t[tid]; if (r && r.d) return r.d; const k = ["easy", "course", "hard", "harder"][Math.max(0, Math.min(3, 1 + (P.shift || 0)))]; return k }
 function prof(t, dk) {
-  const ps = D.st.profiles, sh = D.st.diff.find(d => d.key === dk).shift, i = Math.max(0, Math.min(ps.length - 1, profIdx(t) + sh));
+  const ps = D.st.profiles, sh = D.st.diff.find(d => d.key === dk).shift, base = P && P.lvl ? lvlProf(P.lvl) : profIdx(t), i = Math.max(0, Math.min(ps.length - 1, base + sh));
   const types = []; for (let j = 0; j <= i; j++) types.push(...ps[j].add);
   const p = Object.assign({}, ps[i], { i, types, dk });
   if (dk === "easy") { p.l1 = "always"; p.opts = Math.max(2, ps[Math.max(0, profIdx(t))].opts - 1) }
@@ -970,28 +998,30 @@ function finish(E) {
   P.diary.unshift({ id: t.id, at: Date.now(), d: E.dk, s: pc, txt: gform(ent), nw: [...E.plan.nw, ...E.plan.back].map(k => word(k).w), bad });
   P.diary = P.diary.slice(0, 400);
   P.scores.push(pc); P.scores = P.scores.slice(-6);
+  let lvUp = false; P.up = pc >= 85 ? (P.up || 0) + 1 : 0;
+  if (P.up >= 3 && lvl() < 10) { P.lvl = lvl() + 1; P.up = 0; lvUp = true }
   P.log.push({ id: t.id, name: t.name, at: Date.now(), d: E.dk, s: pc, ok, all, nw: E.plan.nw.length + E.plan.back.length, bad, min: Math.round((Date.now() - E.t0) / 6e4), scene: E.scene });
   P.log = P.log.slice(-200);
   checkBadges(); save(); cloudSave();
-  const s2 = P.scores.slice(-2), sug = s2.length === 2 && s2.every(x => x < 60) && E.dk !== "easy" ? "easy" : s2.length === 2 && s2.every(x => x > 95) && E.dk !== "harder" ? "up" : null;
+  const s2 = P.scores.slice(-2), sug = lvUp ? null : s2.length === 2 && s2.every(x => x < 60) && lvl() > 1 ? "easy" : s2.length === 2 && s2.every(x => x > 95) && lvl() < 10 ? "up" : null;
   const nextId = t.id + 1, nx = D.byId[nextId];
   setTimeout(() => confetti(60), 200);
   const loc = D.locs && D.locs[t.id];
   if (famOn() && loc) {
     app().innerHTML = head() + stepsBar(5) + `<div class="card start"><div class="eve" style="aspect-ratio:${loc.w}/${loc.h}"><img class="bg on" src="img/loc/T${pad(t.id)}/cheer.webp?v=1" alt="">
       <div class="bubbles"><div class="cb say big" style="left:50%;top:6%">${esc(SL().done)}</div></div></div>
-      <div class="chips"><span>${pc}%</span><span>+${xp} XP</span></div><a class="btn main big" href="${nextAction().href}">${SL().next}</a>
+      <div class="chips"><span>${pc}%</span><span>+${xp} XP</span>${lvUp ? `<span class="lvup">⬆ Lvl ${lvl()}</span>` : ""}</div><a class="btn main big" href="${nextAction().href}">${SL().next}</a>
       ${E.plan.chest.length ? `<button class="ghost" id="chest">🧰 ${E.plan.chest.length}</button>` : ""}</div>`;
     if ($("#chest")) $("#chest").onclick = () => chestRun(E);
     return;
   }
-  app().innerHTML = head() + stepsBar(5) + `${famOn() ? `<div class="famrow">${FAM6.map((w, i) => `<img src="${famImg(w, "joy")}" style="--i:${i}" alt="">`).join("")}</div>` : ""}<div class="box"><h1>🎉 ${U.done}</h1><div class="stat"><div><b>${pc}%</b>${U.score}</div><div><b>+${xp}</b>${U.xp}</div><div><b>${E.plan.nw.length + E.plan.back.length}</b>${U.newWords}</div></div>
+  app().innerHTML = head() + stepsBar(5) + `${famOn() ? `<div class="famrow">${FAM6.map((w, i) => `<img src="${famImg(w, "joy")}" style="--i:${i}" alt="">`).join("")}</div>` : ""}<div class="box"><h1>🎉 ${U.done}</h1><div class="stat"><div><b>${pc}%</b>${U.score}</div><div><b>+${xp}</b>${U.xp}</div>${lvUp ? `<div><b>⬆ ${lvl()}</b>Lvl</div>` : ""}<div><b>${E.plan.nw.length + E.plan.back.length}</b>${U.newWords}</div></div>
    ${ent ? `<p style="margin-top:12px">📔 ${esc(gform(ent))}</p>` : ""}${bad.length ? `<p class="mute">${U.wrong} ${bad.map(esc).join(", ")}</p>` : ""}</div>
    ${sug ? `<div class="box hint">${sug === "easy" ? U.suggestEasy : U.suggestHard} <button id="sgY">${U.yes}</button> <button id="sgN">${U.no}</button></div>` : ""}
    <a class="btn main big" href="${nextAction().href}">${U.next} ▶</a>
    ${E.plan.chest.length ? `<div class="box" style="margin-top:16px"><h3>🧰 ${U.chest}</h3><p>${U.chestTxt(E.plan.chest.length)}</p><button id="chest">${U.openChest}</button></div>` : ""}
    <p class="links"><a href="#/">${U.home}</a></p>`;
-  if ($("#sgY")) { $("#sgY").onclick = () => { const order = ["easy", "course", "hard", "harder"], i = order.indexOf(E.dk); const nk = sug === "easy" ? order[Math.max(0, i - 1)] : order[Math.min(3, i + 1)]; P.shift = D.st.diff.find(d => d.key === nk).shift; P.scores = []; save(); $("#sgY").parentNode.remove() }; $("#sgN").onclick = () => { P.scores = []; save(); $("#sgN").parentNode.remove() } }
+  if ($("#sgY")) { $("#sgY").onclick = () => { P.lvl = Math.max(1, Math.min(10, lvl() + (sug === "easy" ? -1 : 1))); P.up = 0; P.scores = []; save(); $("#sgY").parentNode.remove() }; $("#sgN").onclick = () => { P.scores = []; save(); $("#sgN").parentNode.remove() } }
   if ($("#chest")) $("#chest").onclick = () => chestRun(E);
 
 }
@@ -1094,7 +1124,7 @@ function welcome(l1) { return `<div class="welcome"><div class="logo">${TLS.de.b
 /* ---------- Вход по имени или нику; прогресс — на устройстве и в облаке (скрипт Google v7) ---------- */
 const nickNorm = s => String(s || "").trim().replace(/\s+/g, " ").slice(0, 40);
 function viewStart() {
-  let l1 = L || "uk", tl = localStorage.getItem("wr_cur_tl") || "de"; const T = () => UI[l1];
+  let l1 = L || "uk", tl = localStorage.getItem("wr_cur_tl") || "de", lq = 0; const T = () => UI[l1];
   const ps = [...profiles("de").map(n => [n, "de"]), ...profiles("en").map(n => [n, "en"])];
   const open = async (p) => { await useLang(p.tl); useProfile(p); save(); location.hash = "#/"; route(); cloudPull() };
   const draw = () => {
@@ -1103,9 +1133,11 @@ function viewStart() {
      <label>${T().nick}<input type="text" id="nm" maxlength="40" autocomplete="nickname" autocapitalize="words"></label>
      <p class="lbl">${T().lang}</p>${langBtns(l1)}
      <p class="lbl">${T().tlang}</p><div class="seg">${["de", "en"].map(k => `<button type="button" data-tl="${k}" class="${k === tl ? "on" : ""}">${TLS[k].flag} ${TLS[k].name}</button>`).join("")}</div>
+     <p class="lbl">${(LVT[l1] || LVT.uk).q}</p><div class="lvq">${LVQ.map((o, i) => `<button type="button" data-lq="${i}" class="${i === lq ? "on" : ""}">${esc(o[l1] || o.uk)}</button>`).join("")}</div>
      <p id="msg" class="msg"></p><button class="main big" id="go">${T().create}</button></div>`;
     bindLang(k => { const v = $("#nm").value; l1 = k; draw(); $("#nm").value = v });
     $$("[data-tl]").forEach(b => b.onclick = () => { tl = b.dataset.tl; $$("[data-tl]").forEach(x => x.classList.toggle("on", x === b)) });
+    $$("[data-lq]").forEach(b => b.onclick = () => { lq = +b.dataset.lq; $$("[data-lq]").forEach(x => x.classList.toggle("on", x === b)) });
     $$("[data-p]").forEach(b => b.onclick = () => { const p = load(b.dataset.p, b.dataset.ptl); if (p) open(p) });
     $("#nm").onkeydown = e => { if (e.key === "Enter") $("#go").click() };
     $("#go").onclick = async () => {
@@ -1121,13 +1153,13 @@ function viewStart() {
         if (p && p.srs) {
           const done = Object.values(p.t || {}).filter(r => r.st === "done").length;
           msg.innerHTML = `<span class="found">${T().found2(n, done, p.xp || 0)}</span><span class="row" style="margin-top:8px;justify-content:center"><button class="main" id="yes">${T().itsMe}</button><button id="no">${T().otherNick}</button></span>`;
-          $("#yes").onclick = async () => { p.name = n; p.tl = tl; addProfile(n, tl); await useLang(tl); useProfile(p); save(); location.hash = "#/"; route() };
+          $("#yes").onclick = async () => { p.name = n; p.tl = tl; if (!p.lvl) p.lvl = LVQ[lq].l; addProfile(n, tl); await useLang(tl); useProfile(p); save(); location.hash = "#/"; route() };
           $("#no").onclick = () => { msg.textContent = ""; $("#nm").value = ""; $("#nm").focus() };
           return;
         }
       }
       await useLang(tl);
-      const p = newProfile(n, l1, tl); addProfile(n, tl); useProfile(p); save(); cloudSave(true); location.hash = "#/hero"; route();
+      const p = newProfile(n, l1, tl); p.lvl = LVQ[lq].l; addProfile(n, tl); useProfile(p); save(); cloudSave(true); location.hash = "#/hero"; route();
     };
   };
   draw();
@@ -1169,7 +1201,8 @@ function viewHome() {
   app().innerHTML = head() + `<div class="homecard"><div class="avatar">${h.emoji}</div><div><div class="hname">${esc(c[L])}</div><small class="mute">${esc(h.lineName[L])} · ${esc(h.place[L])}</small></div></div>
    <a class="btn main huge ${a.off ? "off" : ""}" href="${a.href}"><span class="ico">${a.ico}</span><span><b>${famOn() && !a.off ? SL().go : a.label}</b>${a.sub && !famOn() ? `<small>${esc(a.sub)}</small>` : ""}</span></a>
    <div class="progress"><div class="bar"><i style="width:${Math.max(2, pc)}%"></i></div><small class="mute">${done} ${U.ofAll} · ${learned} ${U.lvlWords}</small></div>
-   ${famCorner()}<nav class="quick"><a href="#/map">🗺️<span>${U.map}</span></a><a href="#/review">🔁<span>${U.review}${due ? ` (${due})` : ""}</span></a><a href="#/diary">📔<span>${U.diary}</span></a><a href="#/me">👤<span>${U.me}</span></a></nav>`;
+   ${famCorner()}<nav class="quick"><a href="#/map">🗺️<span>${U.map}</span></a><a href="#/review">🔁<span>${U.review}${due ? ` (${due})` : ""}</span></a><a href="#/diary">📔<span>${U.diary}</span></a><a href="#/me">👤<span>${U.me}</span></a></nav>${lvSwitch()}`;
+  bindLvSwitch();
   if (Date.now() - (P.lastExport || 0) > 7 * 864e5 && Object.keys(P.srs).length > 30) { P.lastExport = Date.now() - 5 * 864e5; save(); toast(U.remind) }
 }
 
