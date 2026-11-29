@@ -698,18 +698,18 @@ const sprURL = (who, anim) => clipURL(`img/loc/sp/${who}_${anim}.webp?v=1`);
 const bgURL = (tid, name, fresh) => clipURL(`img/loc/T${pad(tid)}/${name}.webp?v=1`, fresh);
 
 function newScene(tid) {
-  const E = D.locs[tid], eve = document.createElement("div");
+  const E = D.locs[tid], at = E.asset || tid, eve = document.createElement("div");
   eve.className = "eve live"; eve.style.aspectRatio = `${E.w}/${E.h}`;
   const db = E.door.box;
   const tz = 10 + Math.round(locProj(E, [0, 0, 0.55])[1]);
-  eve.innerHTML = `<img class="bg on" data-k="A" alt="" ${E.room ? `src="img/loc/T${pad(tid)}/room.webp?v=1"` : ""}><img class="bg" data-k="B" alt="">
+  eve.innerHTML = `<img class="bg on" data-k="A" alt="" ${E.room ? `src="img/loc/T${pad(at)}/room.webp?v=1"` : ""}><img class="bg" data-k="B" alt="">
     ${E.room ? `<img class="ktable" alt="" src="img/loc/sp/table.webp?v=1" style="z-index:${tz}">` : ""}
-    <img class="door" alt="" src="img/loc/T${pad(tid)}/door_0.webp?v=1" style="left:${db[0]/E.w*100}%;top:${db[1]/E.h*100}%;width:${(db[2] - db[0])/E.w*100}%">
+    <img class="door" alt="" src="img/loc/T${pad(at)}/door_0.webp?v=1" style="left:${db[0]/E.w*100}%;top:${db[1]/E.h*100}%;width:${(db[2] - db[0])/E.w*100}%">
     <div class="kidsheet" data-sheet></div><div class="actors"></div><div class="bubbles"></div>`;
-  const S = { tid, E, eve, actors: {}, front: "A", busy: 0, tz };
+  const S = { tid, at, E, eve, actors: {}, front: "A", busy: 0, tz };
   if (E.room) eve.querySelector("[data-sheet]").style.zIndex = tz + 1;
-  for (let k = 0; k < E.door.n; k++) clipURL(`img/loc/T${pad(tid)}/door_${k}.webp?v=1`);
-  if (!E.room) ["k_draw", "k_done", "k_hold", "k_cheer"].forEach(n => bgURL(tid, n));
+  for (let k = 0; k < E.door.n; k++) clipURL(`img/loc/T${pad(at)}/door_${k}.webp?v=1`);
+  if (!E.room) ["k_draw", "k_done", "k_hold", "k_cheer"].forEach(n => bgURL(at, n));
   // стартовый состав: двое людей и один зверь
   const hs = shuffle(HUMANS.slice()); spawn(S, hs[0], "L"); spawn(S, hs[1], "R"); spawn(S, pick(PETS), "P");
   return S;
@@ -720,7 +720,7 @@ function sceneBg(S, name, fresh) {
     animActor(d, name === "k_draw" ? "draw" : name === "k_cheer" ? (d.who === "malysh" || pet ? "cheer" : "hold") : (pet ? "sit" : "hold"), false);
     return Promise.resolve();
   }
-  return bgURL(S.tid, name, fresh).then(u => {
+  return bgURL(S.at, name, fresh).then(u => {
     const back = S.front === "A" ? "B" : "A", nb = S.eve.querySelector(`.bg[data-k="${back}"]`), fb = S.eve.querySelector(`.bg[data-k="${S.front}"]`);
     nb.onload = () => { nb.classList.add("on"); fb.classList.remove("on"); S.front = back }; nb.src = u;
   });
@@ -764,7 +764,7 @@ async function walk(S, a, pts, ok) {     // по точкам пола; аним
 }
 async function doorAnim(S, open) {
   const img = S.eve.querySelector(".door"), n = S.E.door.n, seq = open ? [...Array(n).keys()] : [...Array(n).keys()].reverse();
-  for (const k of seq) { img.src = await clipURL(`img/loc/T${pad(S.tid)}/door_${k}.webp?v=1`); await new Promise(r => setTimeout(r, 90)) }
+  for (const k of seq) { img.src = await clipURL(`img/loc/T${pad(S.at)}/door_${k}.webp?v=1`); await new Promise(r => setTimeout(r, 90)) }
 }
 function fxAt(S, xy, text) {
   const E = S.E, d = document.createElement("div"); d.className = "fx"; d.textContent = text;
@@ -1045,6 +1045,7 @@ function route() {
   if (!P) { const cur = localStorage.getItem("wr_cur"), ctl = localStorage.getItem("wr_cur_tl") || "de", p = cur && load(cur, ctl); if (p) useProfile(p) }
   if (parts[0] === "users" || parts[0] === "new") { P = null; try { localStorage.removeItem("wr_cur") } catch (e) { } }
   if (!P) return viewStart();
+  if (P.own && P.own.length) ownHydrate();
   if (D.tl !== (P.tl || "de")) { app().innerHTML = head() + `<p class="mute">…</p>`; return useLang(P.tl || "de").then(route) }
   if (q.get("review")) { importWords(q.get("review").split(",")); toast(U.hwLink); history.replaceState(null, "", "#/" + parts.join("/")) }
   if (!P.hero || parts[0] === "hero") return viewHero();
@@ -1053,6 +1054,8 @@ function route() {
   if (parts[0] === "diary") return viewDiary();
   if (parts[0] === "me") return viewMe();
   if (parts[0] === "map") return viewMap();
+  if (parts[0] === "read") return viewRead(parts);
+  if (parts[0] === "own") return viewOwn();
   return viewHome();
 }
 function viewProfiles() {
@@ -1089,6 +1092,7 @@ function viewMap() {
   const st = +(sessionStorage.getItem("wr_stufe") || Math.ceil(P.cur / 75)), due = dueList().length, s0 = (st - 1) * 75;
   let h = head() + `<div class="tabs">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<button data-s="${n}" class="${n === st ? "on" : ""}">${U.stufe} ${n}</button>`).join("")}</div>`;
   const cur = D.byId[P.cur];
+  if ((P.own || []).length) h += `<a class="box owntile" href="#/own">⭐ <b>${RT().own}</b> <small class="mute">${P.own.length}</small></a>`;
   if (cur) h += `<div class="box"><div class="row"><div style="flex:1"><small class="mute">${U.topic} ${cur.id} · ${cur.niveau}</small><div class="de">${esc(cur.name)}</div></div>
    ${due > 60 ? `<a class="btn main" href="#/review">${U.review} (${due})</a>` : `<a class="btn main" href="#/t/${cur.id}">▶ ${U.startEp}</a>`}</div>${due > 60 ? `<p class="hint">${U.blocked}</p>` : due ? `<p class="mute" style="margin:8px 0 0">${U.due(due)} · <a href="#/review">${U.review}</a></p>` : ""}</div>`;
   for (let ch = 0; ch < 3; ch++) {
@@ -1169,7 +1173,7 @@ function intro(E) {
   if (liveTopic(t)) {            // живая тема: картинка, «Го!» и режимы одним словом
     const M = ML(), modes = [["intro", "👀"], ["show", "👆"], ["lsay", "🎤"], ["lwrite", "✍️"]];
     app().innerHTML = head() + stepsBar(0) + `<div class="card start"><div class="eve" style="aspect-ratio:${loc.w}/${loc.h}">
-      <img class="bg on" src="img/loc/T${pad(t.id)}/hello.webp?v=2" alt=""><span class="tnum">${t.id}</span></div>
+      <img class="bg on" src="img/loc/T${pad(loc.asset || t.id)}/hello.webp?v=2" alt=""><span class="tnum">${t.id}</span></div>
       <button class="main big" id="go">${SL().go}</button>
       <div class="modes">${modes.map(([k, i]) => `<button data-m="${k}"><span>${i}</span>${M[k]}</button>`).join("")}</div></div>`;
     const start = m => { E.mode = m; E.seq = m === "all" ? ["intro", "show", "lwrite", "lsay"] : [m]; E.si = 0; E.seen = E.seen || new Set(); E.plan = planLoc(t, E.seen); E.res = []; runStage(E) };
@@ -1257,7 +1261,7 @@ async function showStep(E) {
 /* ход живой темы: знакомство → выбор → написание → произношение; между ними — экран «дальше» с выбором блока/темы */
 function runStage(E) { const st = E.seq[E.si]; st === "intro" ? showStep(E) : trainStep(E) }
 function nextBlock(E) { [...E.plan.nw, ...E.plan.rv].forEach(k => E.seen.add(k)); E.plan = planLoc(E.t, E.seen); E.si = 0; E.newOk = {}; E.blk = (E.blk || 1) + 1; runStage(E) }
-function nextTopic(E) { const id = E.t.id + 1; if (P.cur <= E.t.id) P.cur = id; save(); location.hash = D.byId[id] && D.byId[id].ready ? "#/t/" + id : "#/" }
+function nextTopic(E) { if (!E.t.id) { location.hash = "#/read"; return } const id = E.t.id + 1; if (P.cur <= E.t.id) P.cur = id; save(); location.hash = D.byId[id] && D.byId[id].ready ? "#/t/" + id : "#/" }
 function stageDone(E) {
   E.si++;
   if (E.si >= E.seq.length) return finish(E);
@@ -1386,7 +1390,7 @@ function finish(E) {
   setTimeout(() => confetti(60), 200);
   const loc = D.locs && D.locs[t.id];
   if (famOn() && loc) {
-    app().innerHTML = head() + stepsBar(5) + `<div class="card start"><div class="eve" style="aspect-ratio:${loc.w}/${loc.h}"><img class="bg on" src="img/loc/T${pad(t.id)}/cheer.webp?v=1" alt="">
+    app().innerHTML = head() + stepsBar(5) + `<div class="card start"><div class="eve" style="aspect-ratio:${loc.w}/${loc.h}"><img class="bg on" src="img/loc/T${pad(loc.asset || t.id)}/cheer.webp?v=1" alt="">
       <div class="bubbles"><div class="cb say big" style="left:50%;top:6%">${esc(SL().done)}</div></div></div>
       <div class="chips"><span>${pc}%</span><span>+${xp} XP</span>${lvUp ? `<span class="lvup">⬆ Lvl ${lvl()}</span>` : ""}</div>${E.seq ? (() => { const M = ML(), more = (planLoc(t, new Set([...(E.seen || []), ...E.plan.nw, ...E.plan.rv])).more || 0) > 0, topicFirst = E.seq.length > 1 || !more;
         return `<button class="main big" id="${topicFirst ? "nt" : "nb"}">${topicFirst ? "⏭ " + M.topic : "🔁 " + M.block}</button>${more ? `<div class="row2"><button class="ghost" id="${topicFirst ? "nb" : "nt"}">${topicFirst ? "🔁 " + M.block : "⏭ " + M.topic}</button></div>` : ""}` })()
@@ -1580,7 +1584,7 @@ function viewHome() {
   app().innerHTML = head() + `<div class="homecard"><div class="avatar">${h.emoji}</div><div><div class="hname">${esc(c[L])}</div><small class="mute">${esc(h.lineName[L])} · ${esc(h.place[L])}</small></div></div>
    <a class="btn main huge ${a.off ? "off" : ""}" href="${a.href}"><span class="ico">${a.ico}</span><span><b>${famOn() && !a.off ? SL().go : a.label}</b>${a.sub && !famOn() ? `<small>${esc(a.sub)}</small>` : ""}</span></a>
    <div class="progress"><div class="bar"><i style="width:${Math.max(2, pc)}%"></i></div><small class="mute">${done} ${U.ofAll} · ${learned} ${U.lvlWords}</small></div>
-   ${famCorner()}<nav class="quick"><a href="#/map">🗺️<span>${U.map}</span></a><a href="#/review">🔁<span>${U.review}${due ? ` (${due})` : ""}</span></a><a href="#/diary">📔<span>${U.diary}</span></a><a href="#/me">👤<span>${U.me}</span></a></nav>${lvSwitch()}`;
+   ${famCorner()}<nav class="quick"><a href="#/map">🗺️<span>${U.map}</span></a><a href="#/review">🔁<span>${U.review}${due ? ` (${due})` : ""}</span></a><a href="#/read">📖<span>${RT().title}</span></a><a href="#/diary">📔<span>${U.diary}</span></a><a href="#/me">👤<span>${U.me}</span></a></nav>${lvSwitch()}`;
   bindLvSwitch();
   if (Date.now() - (P.lastExport || 0) > 7 * 864e5 && Object.keys(P.srs).length > 30) { P.lastExport = Date.now() - 5 * 864e5; save(); toast(U.remind) }
 }
