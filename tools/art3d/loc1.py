@@ -130,12 +130,13 @@ def hall(sc, door_open=0.0):
     sc.cyly(m("pot", (200, 100, 60)), (2.6, 0.22, -1.9), 0.2, 0.22, 0.03)
     for k in range(7):
         a = k*0.9; sc.ell(m("leaf", (67, 160, 71)), (2.6 + 0.18*math.cos(a), 0.65 + 0.08*k, -1.9 + 0.18*math.sin(a)), (0.08, 0.16, 0.05))
-    # детский столик
-    sc.cyly(m("ktable", (240, 190, 90)), (TABLE[0], 0.5, TABLE[1]), 0.55, 0.03, 0.02)
-    for sx in (-1, 1):
-        for sz in (-1, 1): sc.capsule(m("kleg", (220, 160, 70)), (sx*0.32, 0.0, TABLE[1] + sz*0.32), (sx*0.32, 0.48, TABLE[1] + sz*0.32), 0.035)
-    for k, col in enumerate(((229, 57, 53), (30, 136, 229), (67, 160, 71), (253, 216, 53))):
-        sc.capsule(m(f"cr{k}", col), (0.3 + k*0.05, 0.555, -0.2), (0.33 + k*0.05, 0.555, -0.02), 0.02)
+    # детский столик (без него — для слоя «рисующий за столиком»)
+    if not getattr(__import__('loc1'), 'NO_KTABLE', False):
+        sc.cyly(m("ktable", (240, 190, 90)), (TABLE[0], 0.5, TABLE[1]), 0.55, 0.03, 0.02)
+        for sx in (-1, 1):
+            for sz in (-1, 1): sc.capsule(m("kleg", (220, 160, 70)), (sx*0.32, 0.0, TABLE[1] + sz*0.32), (sx*0.32, 0.48, TABLE[1] + sz*0.32), 0.035)
+        for k, col in enumerate(((229, 57, 53), (30, 136, 229), (67, 160, 71), (253, 216, 53))):
+            sc.capsule(m(f"cr{k}", col), (0.3 + k*0.05, 0.555, -0.2), (0.33 + k*0.05, 0.555, -0.02), 0.02)
 
 def render(sc):
     img = draw(sc, W, H, CAM["center"], CAM["half"], yaw=CAM["yaw"], pitch=CAM["pitch"], bg=((80, 70, 60), (60, 50, 40)), light=(-0.3, 0.85, 0.55))

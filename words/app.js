@@ -701,23 +701,31 @@ function newScene(tid) {
   const E = D.locs[tid], eve = document.createElement("div");
   eve.className = "eve live"; eve.style.aspectRatio = `${E.w}/${E.h}`;
   const db = E.door.box;
-  eve.innerHTML = `<img class="bg on" data-k="A" alt=""><img class="bg" data-k="B" alt="">
+  const tz = 10 + Math.round(locProj(E, [0, 0, 0.55])[1]);
+  eve.innerHTML = `<img class="bg on" data-k="A" alt="" ${E.room ? `src="img/loc/T${pad(tid)}/room.webp?v=1"` : ""}><img class="bg" data-k="B" alt="">
+    ${E.room ? `<img class="ktable" alt="" src="img/loc/sp/table.webp?v=1" style="z-index:${tz}">` : ""}
     <img class="door" alt="" src="img/loc/T${pad(tid)}/door_0.webp?v=1" style="left:${db[0]/E.w*100}%;top:${db[1]/E.h*100}%;width:${(db[2] - db[0])/E.w*100}%">
     <div class="kidsheet" data-sheet></div><div class="actors"></div><div class="bubbles"></div>`;
-  const S = { tid, E, eve, actors: {}, front: "A", busy: 0 };
+  const S = { tid, E, eve, actors: {}, front: "A", busy: 0, tz };
+  if (E.room) eve.querySelector("[data-sheet]").style.zIndex = tz + 1;
   for (let k = 0; k < E.door.n; k++) clipURL(`img/loc/T${pad(tid)}/door_${k}.webp?v=1`);
-  ["k_draw", "k_done", "k_hold", "k_cheer"].forEach(n => bgURL(tid, n));
+  if (!E.room) ["k_draw", "k_done", "k_hold", "k_cheer"].forEach(n => bgURL(tid, n));
   // стартовый состав: двое людей и один зверь
   const hs = shuffle(HUMANS.slice()); spawn(S, hs[0], "L"); spawn(S, hs[1], "R"); spawn(S, pick(PETS), "P");
   return S;
 }
 function sceneBg(S, name, fresh) {
+  if (S.E.room) {                // рисующий — спрайт: рисует / держит лист / радуется
+    const d = S.drawer; if (!d) return Promise.resolve(); const pet = isPet(d.who);
+    animActor(d, name === "k_draw" ? "draw" : name === "k_cheer" ? (d.who === "malysh" || pet ? "cheer" : "hold") : (pet ? "sit" : "hold"), false);
+    return Promise.resolve();
+  }
   return bgURL(S.tid, name, fresh).then(u => {
     const back = S.front === "A" ? "B" : "A", nb = S.eve.querySelector(`.bg[data-k="${back}"]`), fb = S.eve.querySelector(`.bg[data-k="${S.front}"]`);
     nb.onload = () => { nb.classList.add("on"); fb.classList.remove("on"); S.front = back }; nb.src = u;
   });
 }
-function slotXZ(S, slot) { const E = S.E; return slot === "door" ? E.door.at : slot === "offR" ? [3.2, -0.5] : slot === "offP" ? [3.0, 0.75] : E.slots[slot] }
+function slotXZ(S, slot) { const E = S.E; return slot === "D" ? [0, -0.75] : slot === "DP" ? [0.05, 0.66] : slot === "door" ? E.door.at : slot === "offR" ? [3.2, -0.5] : slot === "offP" ? [3.0, 0.75] : E.slots[slot] }
 function placeActor(S, a, xz, ms) {
   const E = S.E, sp = D.spr[a.who], f = locProj(E, [xz[0], 0, xz[1]]);
   a.x = xz[0]; a.z = xz[1]; a.fx = f[0]; a.fy = f[1];
@@ -764,6 +772,18 @@ function fxAt(S, xy, text) {
   setTimeout(() => d.remove(), 1900);
 }
 const humansIn = S => Object.values(S.actors).filter(a => !isPet(a.who));
+// рисующий за столиком: меняется с каждым новым блоком слов (Малыш чаще)
+function setDrawer(S, who) {
+  const old = S.drawer; if (old) { old.el.classList.add("bye"); setTimeout(() => old.el.remove(), 450) }
+  if (S.actors[who]) { const a = S.actors[who]; a.el.classList.add("bye"); setTimeout(() => a.el.remove(), 450); delete S.actors[who] }
+  const el = document.createElement("div"); el.className = "act drawer" + (isPet(who) ? " pet" : ""); el.innerHTML = `<i class="shd"></i><img alt="">`;
+  S.eve.querySelector(".actors").appendChild(el);
+  const a = { who, slot: isPet(who) ? "DP" : "D", el, img: el.querySelector("img") }; S.drawer = a;
+  placeActor(S, a, slotXZ(S, a.slot), 0); animActor(a, "draw", false);
+  const E = S.E, box = (c, hw, hh) => [locProj(E, [c[0] - hw, c[1] + hh, c[2]]), locProj(E, [c[0] + hw, c[1] - hh, c[2]])];
+  S.held = who === "malysh" ? E.held : isPet(who) ? box([0.05, 0.8, 0.02], 0.22, 0.16) : box([0, 0.9, -0.38], 0.25, 0.18);
+}
+function pickDrawer(S) { const cur = S.drawer && S.drawer.who; return pick(["malysh", "malysh", "malysh", ...HUMANS, "dog", "cat"].filter(w => w !== cur)) }
 const petIn = S => Object.values(S.actors).find(a => isPet(a.who));
 
 // режимы карточки в сцене: show — выбор из трёх, lsay — сказать слово, lwrite — написать слово
@@ -799,7 +819,7 @@ function runLoc(host, c, p, meta, res) {
   let answered = false, okRes = false, ff = false, leaving = false; const FF = () => ff;
   const wait = (ms, skip) => nap(ms, alive, skip ? FF : null);
   const bubble = (who, html, cls) => {
-    const a = S.actors[who], xy = who === "malysh" ? E.heads.malysh : who === "@door" ? locProj(E, [PEEK[0], 1.9, PEEK[1]]) : headXY(S, a);
+    const a = S.actors[who], xy = who === "malysh" ? (S.drawer ? headXY(S, S.drawer) : E.heads.malysh) : who === "@door" ? locProj(E, [PEEK[0], 1.9, PEEK[1]]) : headXY(S, a);
     const bx = Math.min(80, Math.max(20, xy[0]/E.w*100)), d = document.createElement("div");
     d.className = "cb soft " + (cls || "say") + (isPet(who) ? " dog" : ""); d.dataset.who = who;
     d.style.left = bx + "%"; d.style.bottom = (100 - xy[1]/E.h*100 + 2) + "%";
@@ -840,19 +860,19 @@ function runLoc(host, c, p, meta, res) {
   };
   const EVENTS = {
     swap: async () => { const hs = humansIn(S); if (!hs.length) return; const a = pick(hs), b = bubble(a.who, "👋"); await wait(500); fade(b); const slot = a.slot; await leave(a);
-      await enter(pick(HUMANS.filter(w => !S.actors[w] && w !== a.who)), slot, Math.random() < .5 ? "bell" : "") },
+      await enter(pick(HUMANS.filter(w => !S.actors[w] && !(S.drawer && S.drawer.who === w) && w !== a.who)), slot, Math.random() < .5 ? "bell" : "") },
     phone: async () => { const hs = humansIn(S); if (hs.length < 2) return; const a = pick(hs); sfx("ring"); fxAt(S, headXY(S, a), DX().fx.ring); await wait(700);
       animActor(a, "phone"); const b = bubble(a.who, "📱 …"); await wait(1100); fade(b); const slot = a.slot; await leave(a);
-      await enter(pick(HUMANS.filter(w => !S.actors[w] && w !== a.who)), slot, "bell") },
-    swap2: async () => { await EVENTS.phone(); if (humansIn(S).length) await EVENTS.swap(); else await enter(pick(HUMANS.filter(w => !S.actors[w])), freeSlot() || "L", "bell") },
-    petSwap: async () => { const pt = petIn(S); if (pt) await leave(pt); const nw = pt ? PETS.find(w => w !== pt.who) : pick(PETS); await enter(nw, "P", nw === "dog" ? "toy" : "") },
+      await enter(pick(HUMANS.filter(w => !S.actors[w] && !(S.drawer && S.drawer.who === w) && w !== a.who)), slot, "bell") },
+    swap2: async () => { await EVENTS.phone(); if (humansIn(S).length) await EVENTS.swap(); else await enter(pick(HUMANS.filter(w => !S.actors[w] && !(S.drawer && S.drawer.who === w))), freeSlot() || "L", "bell") },
+    petSwap: async () => { const pt = petIn(S); if (pt) await leave(pt); const nw = pt ? PETS.find(w => w !== pt.who) : pick(PETS.filter(w => !(S.drawer && S.drawer.who === w))); if (!nw || (S.drawer && S.drawer.who === nw)) return; await enter(nw, "P", nw === "dog" ? "toy" : "") },
     catNap: async () => { const pt = petIn(S); if (!pt || pt.who !== "cat" || pt.sleep) return; pt.sleep = true; animActor(pt, "sleep"); fxAt(S, headXY(S, pt), DX().fx.zzz) },
     wake: async () => { const pt = petIn(S); if (pt && pt.sleep) { pt.sleep = false; animActor(pt, "cheer"); sfx("pop"); await wait(600); animActor(pt, "sit") } },
   };
   const castChange = async () => {
     await EVENTS[pick(["swap", "swap", "phone", "petSwap", "swap2"])]();
     if (!alive()) return;
-    while (humansIn(S).length < 2 && alive()) await enter(pick(HUMANS.filter(w => !S.actors[w])), freeSlot() || "L", Math.random() < .5 ? "bell" : "");
+    while (humansIn(S).length < 2 && alive()) await enter(pick(HUMANS.filter(w => !S.actors[w] && !(S.drawer && S.drawer.who === w))), freeSlot() || "L", Math.random() < .5 ? "bell" : "");
     if (alive()) { S.due = false; S.cnt = 2 + (Math.random() < 0.5 ? 1 : 0) }
   };
   const randomEvent = async () => {
@@ -865,7 +885,7 @@ function runLoc(host, c, p, meta, res) {
   Q("#nx").onclick = () => { if (answered) go(); else ff = true }; bindSlow();
   const sheet = S.eve.querySelector("[data-sheet]");
   const place = m => {
-    const q = E.table, a = E.held[0], b = E.held[1], tab = m === "table";
+    const hr = S.held || E.held, q = E.table, a = hr[0], b = hr[1], tab = m === "table";
     const cx = tab ? (q[0][0] + q[2][0])/2 : (a[0] + b[0])/2, cy = tab ? (q[0][1] + q[2][1])/2 : (a[1] + b[1])/2 + 22, w = tab ? (q[1][0] - q[0][0])*1.25 : (b[0] - a[0])*1.7;
     Object.assign(sheet.style, { left: cx/E.w*100 + "%", top: cy/E.h*100 + "%", width: w/E.w*100 + "%" }); sheet.className = "kidsheet " + (tab ? "table" : "held");
   };
@@ -939,13 +959,15 @@ function runLoc(host, c, p, meta, res) {
   };
   // ---------- ход сцены ----------
   (async () => {
+    if (E.room && (S.blk !== (c.blk || 1) || !S.drawer)) { S.blk = c.blk || 1; setDrawer(S, S.drawer ? pickDrawer(S) : pick(["malysh", "malysh", ...HUMANS, "dog", "cat"])) }
     Object.values(S.actors).forEach(a => { if (!a.leaving) { placeActor(S, a, slotXZ(S, a.slot), 0); animActor(a, restAnim(a), faceIn(a)) } });
     if (S.due || humansIn(S).length < 2) await castChange();
     if (!alive()) return;
     sceneBg(S, "k_draw", true);
     const drawing = it.img ? drawPic(picBox, it.img) : Promise.resolve();
     if (!await wait(250, true)) return;
-    await talk("malysh", esc(baby(it.tr[L])), 1300, "kid");
+    const dw = S.drawer ? S.drawer.who : "malysh";
+    await talk("malysh", esc(dw === "malysh" ? baby(it.tr[L]) : dw === "dog" ? "Гав? 🖍" : dw === "cat" ? (L === "uk" ? "Няв… 🖍" : "Мяу… 🖍") : pick(["Хм-хм… 🖍", "Та-а-ак… 🖍", "♪ ♪ 🖍"])), 1300, "kid");
     if (!alive()) return;
     if (Math.random() < 0.2 && !ff) await randomEvent();
     await Promise.race([drawing, new Promise(r => { const w = () => (!alive() || ff) ? r() : setTimeout(w, 100); w() })]);
@@ -978,7 +1000,7 @@ function runLoc(host, c, p, meta, res) {
       if (answered || !alive()) break;
       const g = givers[k], x = props[k], mark = ["?", "!", "!"][k];
       if (g === "@peek") {
-        const pw = pick(HUMANS.filter(w => !S.actors[w])); sfx("creak"); await doorAnim(S, true);
+        const pw = pick(HUMANS.filter(w => !S.actors[w] && !(S.drawer && S.drawer.who === w))); sfx("creak"); await doorAnim(S, true);
         const a = spawn(S, pw, "door"); a.slot = "door"; placeActor(S, a, E.door.at, 0); animActor(a, "wdown", false); await walk(S, a, [PEEK], alive); animActor(a, "talk", false);
         x.who = pw; const b = bubble(pw, `<b>${esc(x.o.label)}</b>${mark}`); await wait(1300, true); fade(b);
         chip(k, "@door"); a.el.classList.add("bye"); setTimeout(() => { a.el.remove(); delete S.actors[pw]; doorAnim(S, false) }, 400);
@@ -1252,7 +1274,7 @@ async function trainStep(E) {
     const keys = [...E.plan.nw, ...E.plan.rv].slice(0, 10), st = E.seq ? E.seq[E.si] : E.mode, type = st === "lsay" ? "lsay" : st === "lwrite" ? "lwrite" : "show";
     app().innerHTML = head() + stepsBar(2) + `<div id="host"></div>`;
     if (keys.length) {
-      const r = await runDeck($("#host"), shuffle(keys).map(k => makeCard(type, word(k), p)), p, (c, ok) => {
+      const r = await runDeck($("#host"), shuffle(keys).map(k => Object.assign(makeCard(type, word(k), p), { blk: E.blk || 1 })), p, (c, ok) => {
         if (!c.k) return; if (E.plan.nw.includes(c.k)) E.newOk[c.k] = (E.newOk[c.k] !== false) && ok; else grade(c.k, ok, t.id) });
       E.res.push(Object.assign({ step: "train" }, r));
       E.plan.nw.forEach(k => learnNew(k, E.newOk[k] !== false, t.id));
