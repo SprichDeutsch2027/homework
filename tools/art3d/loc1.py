@@ -141,6 +141,25 @@ def render(sc):
     img = draw(sc, W, H, CAM["center"], CAM["half"], yaw=CAM["yaw"], pitch=CAM["pitch"], bg=((80, 70, 60), (60, 50, 40)), light=(-0.3, 0.85, 0.55))
     return Image.fromarray((img*255).clip(0, 255).astype(np.uint8))
 
+AMIR_PATH = [(-1.9, -2.15), (0.5, -1.7), (SPOT["amir"][0], SPOT["amir"][1])]
+def amir_walk(f):
+    seg = [math.dist(AMIR_PATH[k], AMIR_PATH[k + 1]) for k in range(len(AMIR_PATH) - 1)]; d = f*sum(seg); k = 0
+    while k < len(seg) - 1 and d > seg[k]: d -= seg[k]; k += 1
+    g = min(1.0, d/seg[k]); (x0, z0), (x1, z1) = AMIR_PATH[k], AMIR_PATH[k + 1]
+    yaw = 0.2 + (SPOT["amir"][2] - 0.2)*f
+    return (x0 + (x1 - x0)*g, z0 + (z1 - z0)*g, yaw)
+
+DOG_PATH = [(DOG[0], DOG[1]), (0.95, -0.35), (0.62, -1.08)]     # все точки дальше 0,8 от центра столика
+def dog_run(dp):
+    """Путь туда и обратно по ломаной; морда — по направлению бега."""
+    if dp <= 0 or dp >= 1: return DOG
+    out = dp < 0.5; u = dp*2 if out else (1 - dp)*2; u = u*u*(3 - 2*u)
+    seg = min(len(DOG_PATH) - 2, int(u*(len(DOG_PATH) - 1))); f = u*(len(DOG_PATH) - 1) - seg
+    (x0, z0), (x1, z1) = DOG_PATH[seg], DOG_PATH[seg + 1]
+    x, z = x0 + (x1 - x0)*f, z0 + (z1 - z0)*f
+    dx, dz = (x1 - x0, z1 - z0) if out else (x0 - x1, z0 - z1)
+    return x, z, math.atan2(dx, dz)
+
 # ---------- состояния ----------
 def frame(state, i, n):
     t = i/n; sc = Scene(); kind, _, who = state.partition("_")
@@ -148,11 +167,12 @@ def frame(state, i, n):
     if kind == "hello":
         f = min(1.0, i/(n - 3)); door = min(1.0, i/3) if i < n - 2 else 0.6
         hall(sc, door)
-        a0, a1 = (-1.9, -2.15, 0.2), SPOT["amir"]
-        ap = (a0[0] + (a1[0] - a0[0])*f, a0[1] + (a1[1] - a0[1])*f, a0[2] + (a1[2] - a0[2])*f)
+        ap = amir_walk(f)          # от двери за спиной Малыша — не сквозь него
         person(sc, "amir", ap, dict(pose=("down", (0.55 + 0.1*w, 1.62, 0.12)), eyes="happy"), oy=0.03*abs(math.sin(math.pi*f*5)) if f < 1 else 0)
         person(sc, "rosa", SPOT["rosa"], dict(pose=("down", (0.55 - 0.1*w, 1.62, 0.12)), face="big"), look_x=ap[0])
-        dp = min(1.0, i/(n - 2)); EV.puppy(sc, DOG[0] - 1.6*dp*(1 - dp)*2, DOG[1] - 0.8*dp*(1 - dp)*2, DOG[2] + math.pi*0.5*(1 if 0 < dp < 1 else 0), "jump" if 0 < dp < 1 else "sit", t)
+        # щенок бежит встречать Амира: обегает столик справа (не сквозь него) и возвращается на место
+        dp = min(1.0, i/(n - 4)); x, z, yaw = dog_run(dp)
+        EV.puppy(sc, x, z, yaw, "jump" if 0 < dp < 1 else "sit", t)
         kid(sc, "hold", t, look=ap[0]); held_sheet(sc, 0.0)
         return render(sc)
     hall(sc, 0.0)

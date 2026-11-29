@@ -900,7 +900,7 @@ function intro(E) {
   const t = E.t, pl = plan(t, E.dk), loc = D.locs && D.locs[t.id];
   if (!famOn()) return introText(E);
   app().innerHTML = head() + stepsBar(0) + `<div class="card start"><div class="eve" style="aspect-ratio:${loc ? loc.w + "/" + loc.h : "900/500"}">
-      <img class="bg on" src="${loc ? `img/loc/T${pad(t.id)}/hello.webp?v=1` : `img/fam/${L}/scene.webp?v=3d`}" alt=""><span class="tnum">${t.id}</span></div>
+      <img class="bg on" src="${loc ? `img/loc/T${pad(t.id)}/hello.webp?v=2` : `img/fam/${L}/scene.webp?v=3d`}" alt=""><span class="tnum">${t.id}</span></div>
     <button class="main big" id="go">${SL().go}</button>
     <details class="diffbox"><summary>⚙️</summary><div class="diff">${D.st.diff.map(d => `<button data-d="${d.key}" class="${d.key === E.dk ? "on" : ""}">${d[L]}</button>`).join("")}</div></details></div>`;
   $$("[data-d]").forEach(b => b.onclick = () => { E.dk = b.dataset.d; P.t[t.id] = Object.assign(P.t[t.id] || {}, { d: E.dk }); save(); intro(E) });
