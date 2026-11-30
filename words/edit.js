@@ -799,7 +799,7 @@ function edGloss(ctx, i) {
 /* чтение вслух по предложениям с подсветкой */
 const EDV = { run: false };
 function edSpeak(text, rate, end) {
-  if (voPlay(text, edTL(), "f", (rate || .9) < .8 ? .75 : 1, end)) return;
+  if (!edSpeak.nov && voPlay(text, edTL(), "f", (rate || .9) < .8 ? .75 : 1, end, () => { edSpeak.nov = 1; edSpeak(text, rate, end); edSpeak.nov = 0 })) return;
   if (!window.speechSynthesis) { end && end(); return }
   try { const tl = edTL(), v = speechSynthesis.getVoices().find(x => x.lang.toLowerCase().startsWith(tl === "en" ? "en-us" : "de")) || speechSynthesis.getVoices().find(x => x.lang.toLowerCase().startsWith(tl));
     const u = new SpeechSynthesisUtterance(text); u.lang = tl === "en" ? "en-US" : "de-DE"; if (v) u.voice = v; u.rate = rate || .9; u.onend = u.onerror = () => end && end(); speechSynthesis.speak(u) } catch (e) { end && end() }

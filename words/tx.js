@@ -41,7 +41,7 @@ window.txLinkInto = async (el, id, tl, small) => {
   el.querySelector("a").onclick = () => { TX.tl = tl || TX.tl };
 };
 function txSay(text, tl, rate, pitch, onend, g) {
-  if (voPlay(text, tl, g, rate > .8 ? 1 : .85, onend)) return;
+  if (g !== "-" && voPlay(text, tl, g, rate > .8 ? 1 : .85, onend, () => txSay(text, tl, rate, pitch, onend, "-"))) return;
   if (!window.speechSynthesis) { if (onend) onend(); return }
   try { const v = speechSynthesis.getVoices().find(x => x.lang.toLowerCase().startsWith(tl === "en" ? "en-us" : "de"));
     const u = new SpeechSynthesisUtterance(text); u.lang = tl === "en" ? "en-US" : "de-DE"; if (v) u.voice = v; u.rate = rate || .85; u.pitch = pitch || 1;

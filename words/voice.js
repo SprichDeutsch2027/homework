@@ -10,13 +10,15 @@ function voLoad(tl) {
 function voStop() { VO.tok++; if (VO.a) { try { VO.a.pause() } catch (e) { } VO.a = null } }
 function shush() { voStop(); try { speechSynthesis.cancel() } catch (e) { } }
 /* играет запись фразы; true — запись есть (onend будет вызван в конце), false — записи нет, пусть говорит браузер */
-function voPlay(text, tl, g, rate, onend) {
+function voPlay(text, tl, g, rate, onend, fb) {
   voLoad(tl); const ix = VO.idx[tl]; if (!ix) return false;
   const id = ix[voKey(text)]; if (!id) return false;
   shush(); const tok = VO.tok, a = new Audio(`audio/${tl}/${g === "m" ? "m" : "f"}/${id}.mp3`); VO.a = a;
   try { a.preservesPitch = true; a.playbackRate = (rate || 1) * VO.rate } catch (e) { }
   let done = false; const fin = () => { if (done) return; done = true; if (tok === VO.tok) { VO.a = null; if (onend) onend() } };
-  a.onended = fin; a.onerror = fin; const p = a.play(); if (p && p.catch) p.catch(fin);
+  a.onended = fin; a.onerror = fin; const p = a.play();
+  /* браузер не дал играть без нажатия (бывает на iPhone) — пусть говорит его собственный голос */
+  if (p && p.catch) p.catch(e => { if (fb && e && e.name === "NotAllowedError" && !done) { done = true; if (tok === VO.tok) VO.a = null; fb() } else fin() });
   return true;
 }
 /* пол говорящего по ключу героя или персонажа семьи */

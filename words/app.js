@@ -307,9 +307,11 @@ function makeOdd(t, p) {
 let canSay = !!(window.speechSynthesis && window.SpeechSynthesisUtterance) || typeof Audio !== "undefined";
 function say(t, g) {
   if (!t) return;
-  if (voPlay(strip(t), TL, g)) return;                       /* запись нейросетевого голоса (voice.js) */
-  if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
-  try { const v = speechSynthesis.getVoices().find(x => x.lang.toLowerCase().startsWith(TL === "en" ? "en-us" : "de")) || speechSynthesis.getVoices().find(x => x.lang.toLowerCase().startsWith(TL)); shush(); const u = new SpeechSynthesisUtterance(strip(t)); u.lang = CFG.lang; if (v) u.voice = v; u.rate = .9; speechSynthesis.speak(u) } catch (e) { }
+  const sp = () => {
+    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+    try { const v = speechSynthesis.getVoices().find(x => x.lang.toLowerCase().startsWith(TL === "en" ? "en-us" : "de")) || speechSynthesis.getVoices().find(x => x.lang.toLowerCase().startsWith(TL)); shush(); const u = new SpeechSynthesisUtterance(strip(t)); u.lang = CFG.lang; if (v) u.voice = v; u.rate = .9; speechSynthesis.speak(u) } catch (e) { }
+  };
+  if (!voPlay(strip(t), TL, g, 1, null, sp)) sp();             /* запись нейросетевого голоса (voice.js), иначе голос браузера */
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (b) { e.preventDefault(); e.stopPropagation(); say(b.dataset.say) } }, true);
 const sayBtn = t => canSay ? `<button class="say" data-say="${esc(strip(t))}" title="🔊">🔊</button>` : "";
