@@ -83,7 +83,7 @@
       hw: ["Я Витя. Здесь домашние тесты к урокам. Выбирай свой урок."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=1", BASE + "site.css?v=5"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l) });
+  [BASE + "fonts/fonts.css?v=1", BASE + "site.css?v=6"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l) });
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
   let tipN = 0, lastKey = null;
@@ -191,10 +191,42 @@
     if (!SS("sd_vis")) { SS("sd_vis", "1"); hit("visits") }
     if (sec && !SS("sd_s_" + sec)) { SS("sd_s_" + sec, "1"); hit(`s-${sec}-${day.slice(0, 7)}`) }
   }
-  function refresh() { drawBar(); drawGuide(); countVisit() }
+  /* ---- Рождество: гирлянда на шапке, лёгкий снег, ёлочка в углу ----
+     Включается само с 30 ноября по 7 января включительно (дата по Киеву); ?xmas=1 / ?xmas=0 в адресе — проверить вне сезона.
+     Рисунки не ловят нажатия и не закрывают кнопки; при «уменьшить движение» снег не идёт; при печати всё скрыто. */
+  function xmasOn() { const q = location.search.match(/[?&]xmas=([01])/); if (q) return q[1] === "1";
+    const md = kyivDay().slice(5); return md >= "11-30" || md <= "01-07" }
+  const XC = ["#E5484D", "#F5B83D", "#2E9E6B", "#3D7BE0", "#F07CC0"];
+  function xmasBar() {
+    if (!xmasOn()) return; const d = bar.querySelector(".sb-dock"); if (!d || d.querySelector(".sx-garland")) return;
+    let b = ""; for (let s = 0; s < 4; s++) for (const t of [.2, .5, .8]) { const i = s * 3 + [.2, .5, .8].indexOf(t);
+      b += `<i style="left:${(s + t) * 25}%;top:${1 + 10 * Math.sin(Math.PI * t)}px;--b:${XC[i % XC.length]};animation-delay:${(i * 0.37) % 2.2}s"></i>` }
+    const gl = document.createElement("div"); gl.className = "sx-garland"; gl.setAttribute("aria-hidden", "true");
+    gl.innerHTML = `<svg viewBox="0 0 100 14" preserveAspectRatio="none"><path d="M0 2Q12.5 22 25 2T50 2T75 2T100 2" fill="none" stroke="#2F4A3A" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>${b}`;
+    d.appendChild(gl) }
+  function xmas() {
+    if (!xmasOn() || document.querySelector(".sx-fir")) return;
+    document.documentElement.classList.add("sd-xmas");
+    const fir = document.createElement("div"); fir.className = "sx-fir"; fir.setAttribute("aria-hidden", "true");
+    fir.innerHTML = `<svg viewBox="0 0 60 76"><path d="M30 8 46 30H38L52 48H42L56 66H4L18 48H8L22 30H14Z" fill="#2E8B57"/><path d="M30 8 46 30H38L52 48H42L56 66H30Z" fill="#26774A"/>` +
+      `<rect x="26" y="66" width="8" height="8" rx="1.5" fill="#8C6A4A"/><path d="M30 1l2.1 4.3 4.7.7-3.4 3.3.8 4.7L30 11.8 25.8 14l.8-4.7-3.4-3.3 4.7-.7z" fill="#F5B83D"/>` +
+      [[24, 26, 0], [36, 38, 1], [20, 44, 2], [40, 56, 3], [26, 58, 4], [32, 46, 0]].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="${XC[c]}"/>`).join("") + `</svg>`;
+    document.body.appendChild(fir);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cv = document.createElement("canvas"); cv.className = "sx-snow"; cv.setAttribute("aria-hidden", "true"); document.body.appendChild(cv);
+    const cx = cv.getContext("2d"); let W, H, F = [];
+    const size = () => { const r = devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0);
+      const n = Math.round(Math.min(70, W / 16)); while (F.length < n) F.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.4, v: .3 + Math.random() * .7, w: Math.random() * 6.28 }); F.length = n };
+    size(); addEventListener("resize", size);
+    const step = () => { if (!document.hidden) { cx.clearRect(0, 0, W, H);
+      for (const f of F) { f.y += f.v; f.w += .012; f.x += Math.sin(f.w) * .35; if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W }
+        cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.283); cx.fillStyle = `rgba(150,180,206,${.35 + f.r / 7})`; cx.fill() } }
+      requestAnimationFrame(step) };
+    requestAnimationFrame(step) }
+  function refresh() { drawBar(); xmasBar(); drawGuide(); countVisit() }
   window.addEventListener("hashchange", refresh);
   window.siteRefresh = refresh;                // приложение вызывает после смены языка
   if (where().key === "test") setTimeout(testReact, 1500);   // сохранённые ответы при загрузке — не реакция
   else hwStage();
-  refresh();
+  refresh(); xmas();
 })();
