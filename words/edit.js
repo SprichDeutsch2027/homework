@@ -799,12 +799,13 @@ function edGloss(ctx, i) {
 /* чтение вслух по предложениям с подсветкой */
 const EDV = { run: false };
 function edSpeak(text, rate, end) {
+  if (voPlay(text, edTL(), "f", (rate || .9) < .8 ? .75 : 1, end)) return;
   if (!window.speechSynthesis) { end && end(); return }
   try { const tl = edTL(), v = speechSynthesis.getVoices().find(x => x.lang.toLowerCase().startsWith(tl === "en" ? "en-us" : "de")) || speechSynthesis.getVoices().find(x => x.lang.toLowerCase().startsWith(tl));
     const u = new SpeechSynthesisUtterance(text); u.lang = tl === "en" ? "en-US" : "de-DE"; if (v) u.voice = v; u.rate = rate || .9; u.onend = u.onerror = () => end && end(); speechSynthesis.speak(u) } catch (e) { end && end() }
 }
 function edAloud(ctx, root, from, btn) {
-  const E = ET(); if (EDV.run) { EDV.run = false; try { speechSynthesis.cancel() } catch (e) { } return }
+  const E = ET(); if (EDV.run) { EDV.run = false; shush(); return }
   EDV.run = true; if (btn) btn.textContent = E.stop;
   const step = k => {
     $$(".rd-now").forEach(x => x.classList.remove("rd-now"));
@@ -813,7 +814,7 @@ function edAloud(ctx, root, from, btn) {
     const el0 = root.querySelector(`[data-i="${s[0]}"]`); if (el0) el0.scrollIntoView({ block: "center", behavior: "smooth" });
     edSpeak(ctx.toks.slice(s[0], s[s.length - 1] + 1).join(""), .9, () => step(k + 1));
   };
-  try { speechSynthesis.cancel() } catch (e) { } step(from || 0);
+  shush(); step(from || 0);
 }
 /* выделенный кусок текста → фраза в тренажёр (перевод — из подстрочника, ученик может поправить) */
 function edPhraseAdd(ctx, root, pop, onDone) {
@@ -868,7 +869,7 @@ async function viewSent(id, k) {
     <p class="mute small">${E.hint}</p><div class="wpop" id="wpop"></div></div>`;
   const go = n => { location.hash = `#/read/${id}/sent/${n}` };
   $("#sp").onclick = () => go(k - 1); $("#sn").onclick = () => go(k + 1);
-  $("#s1").onclick = () => { try { speechSynthesis.cancel() } catch (e) { } edSpeak(textOf, .95) }; $("#s2").onclick = () => { try { speechSynthesis.cancel() } catch (e) { } edSpeak(textOf, .6) };
+  $("#s1").onclick = () => { shush(); edSpeak(textOf, .95) }; $("#s2").onclick = () => { shush(); edSpeak(textOf, .6) };
   const sentence = textOf.trim().slice(0, 160);
   $("#snew").onclick = () => { let n = 0; news.forEach(i => { if (ownAdd(ctx.an[i].e, sentence)) n++ }); toast(`＋${n} · ${T.own}`); viewSent(id, k) };
   document.onkeydown = e => { if (!location.hash.includes("/sent/")) { document.onkeydown = null; return } if (e.key === "ArrowRight" && k < N - 1) go(k + 1); if (e.key === "ArrowLeft" && k) go(k - 1) };

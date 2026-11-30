@@ -143,7 +143,7 @@ async function useLang(tl) {   // загрузить данные изучаем
   if (!D.locs) { D.locs = {}; try { D.locIds = await getJSON("data/loc/index.json") } catch (e) { D.locIds = [] } }
   if (!D.spr) { try { D.spr = await getJSON("data/loc/sprites.json") } catch (e) { D.spr = null } }
   if (!D.dlg) { try { D.dlg = await getJSON("data/dlg.json") } catch (e) { D.dlg = null } }
-  TL = tl; DR = dr; CFG.lang = TLS[tl].voice;
+  TL = tl; DR = dr; CFG.lang = TLS[tl].voice; voLoad(tl);
   Object.assign(D, { meta, st, fam, extra, gest, topics: {}, lex: {}, index: null, byId: {}, tl });
   meta.topics.forEach(t => D.byId[t.id] = t);
 }
@@ -304,10 +304,12 @@ function makeOdd(t, p) {
 }
 
 /* ---------- Отрисовка карточки ---------- */
-let canSay = !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
-function say(t) {
-  if (!canSay || !t) return;
-  try { const v = speechSynthesis.getVoices().find(x => x.lang.toLowerCase().startsWith(TL === "en" ? "en-us" : "de")) || speechSynthesis.getVoices().find(x => x.lang.toLowerCase().startsWith(TL)); speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(strip(t)); u.lang = CFG.lang; if (v) u.voice = v; u.rate = .9; speechSynthesis.speak(u) } catch (e) { }
+let canSay = !!(window.speechSynthesis && window.SpeechSynthesisUtterance) || typeof Audio !== "undefined";
+function say(t, g) {
+  if (!t) return;
+  if (voPlay(strip(t), TL, g)) return;                       /* запись нейросетевого голоса (voice.js) */
+  if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+  try { const v = speechSynthesis.getVoices().find(x => x.lang.toLowerCase().startsWith(TL === "en" ? "en-us" : "de")) || speechSynthesis.getVoices().find(x => x.lang.toLowerCase().startsWith(TL)); shush(); const u = new SpeechSynthesisUtterance(strip(t)); u.lang = CFG.lang; if (v) u.voice = v; u.rate = .9; speechSynthesis.speak(u) } catch (e) { }
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (b) { e.preventDefault(); e.stopPropagation(); say(b.dataset.say) } }, true);
 const sayBtn = t => canSay ? `<button class="say" data-say="${esc(strip(t))}" title="🔊">🔊</button>` : "";
@@ -593,11 +595,11 @@ function runShow(host, c, p, meta, res) {
       if (!alive()) return;
       const a = g && FAM6.includes(g.who) ? g.who : pick(ADULT6), b = pick(ADULT6.filter(w => w !== a));
       clearB(); setBg("talk_" + a);
-      bubbleAt(a, `<div class="de">${gformG(it.ex.de, FG[a])}</div><div class="tr">${esc(gformG(it.ex[L], FG[a]))}</div>`, "say"); say(it.ex.de.replace(/<[^>]+>/g, ""));
+      bubbleAt(a, `<div class="de">${gformG(it.ex.de, FG[a])}</div><div class="tr">${esc(gformG(it.ex[L], FG[a]))}</div>`, "say"); say(gformG(it.ex.de, FG[a]).replace(/<[^>]+>/g, ""), FG[a]);
       setTimeout(() => {
         if (!alive()) return; clearB(); setBg("talk_" + b);
         const me = gformG(it.me.de, FG[b]);
-        bubbleAt(b, `<div class="de">${me}</div><div class="tr">${esc(gformG(it.me[L], FG[b]))}</div>`, "say"); say(me.replace(/<[^>]+>/g, ""));
+        bubbleAt(b, `<div class="de">${me}</div><div class="tr">${esc(gformG(it.me[L], FG[b]))}</div>`, "say"); say(me.replace(/<[^>]+>/g, ""), FG[b]);
         const fb = Q("#fb"); if (!fb) return;
         fb.innerHTML = `<div class="row" style="margin-top:12px"><button class="main" id="nx">${U.next}</button>${it.dv ? `<button id="sofaB">🛋 ${f.sofa}</button>` : ""}<button class="ghost" id="rp"><small>↻ ${esc(it.w)}</small></button></div><div id="sofa"></div>`;
         Q("#nx").onclick = () => res({ ok });
@@ -913,7 +915,7 @@ function runLoc(host, c, p, meta, res) {
     Object.values(S.actors).forEach(a => animActor(a, restAnim(a), faceIn(a))); sceneBg(S, "k_hold");
     const qt = t => { const m = String(t || "").match(/[„"“]([^“”"]+)[“”"]/); return m ? m[1] : t };
     const a = pick(humansIn(S));
-    if (a && alive()) { const txt = gformG(qt(it.ex.de), gsex(a.who)); say(txt.replace(/<[^>]+>/g, "")); await talk(a.who, `<span class="de">${txt}</span>`, 2300, "ex") }
+    if (a && alive()) { const txt = gformG(qt(it.ex.de), gsex(a.who)); say(txt.replace(/<[^>]+>/g, ""), gsex(a.who)); await talk(a.who, `<span class="de">${txt}</span>`, 2300, "ex") }
     clearB(true);
     S.cnt = (S.cnt === undefined ? 2 : S.cnt) - 1; if (S.cnt <= 0) S.due = true;       // каждые 2–3 слова — новый состав
     if (alive()) { if (S.due) await castChange(); else if (Math.random() < 0.25) await randomEvent() }
@@ -1053,7 +1055,7 @@ function head() {
   return `<header class="top">${sec ? "" : `<a class="brand" href="#/">${TLS[TL].brand}</a>`}<span class="sp"></span><a class="chip" href="#/me" title="${TLS[TL].name}">${TLS[TL].flag}</a><span class="chip">⭐ ${P.xp}</span>${P.streak > 1 ? `<span class="chip">🔥 ${P.streak}</span>` : ""}<a class="chip home" href="#/" title="${U.home}">⌂</a></header>`;
 }
 function route() {
-  if (window.speechSynthesis) try { speechSynthesis.cancel() } catch (e) { }
+  shush();
   const hsh = location.hash.replace(/^#/, "") || "/", [path, qs] = hsh.split("?"), parts = path.split("/").filter(Boolean);
   const q = new URLSearchParams(qs || "");
   if (!P) { const cur = localStorage.getItem("wr_cur"), ctl = localStorage.getItem("wr_cur_tl") || "de", p = cur && load(cur, ctl); if (p) useProfile(p) }
@@ -1216,7 +1218,7 @@ function introText(E) {
    <p>${esc(gform((t.scene || {})[L] || ""))}</p>${ent[L] ? `<p><b>${esc(chr(P.hero)[L])}:</b> ${esc(gform(ent[L]))}</p>` : ""}
    ${host ? `<div class="host"><b>${esc(hostC ? hostC[L] : host.who)}:</b> <span class="de">${host.de}</span> ${sayBtn(host.de)}<div class="tr">${esc(gform(host[L]))}</div></div>` : ""}</div>
    <div class="sticky"><button class="main big" id="go">▶ ${U.startEp}</button></div>`;
-  $("#go").onclick = () => { if (host) say(host.de); E.plan = plan(t, E.dk); showStep(E) };
+  $("#go").onclick = () => { if (host) say(host.de, voSex(host.who)); E.plan = plan(t, E.dk); showStep(E) };
 }
 /* Знакомство со словом: показывающий стоит перед рисунком спиной к нам, поворачивается и показывает слово;
    чуть позже справа выходит подсказчик и объясняет, где это слово нужно (без перевода и без самого слова) */
@@ -1626,7 +1628,7 @@ function viewHome() {
   app().innerHTML = head() + `<div class="homecard"><div class="avatar">${h.emoji}</div><div><div class="hname">${esc(c[L])}</div><small class="mute">${esc(h.lineName[L])} · ${esc(h.place[L])}</small></div></div>
    <a class="btn main huge ${a.off ? "off" : ""}" href="${a.href}"><span class="ico">${a.ico}</span><span><b>${famOn() && !a.off ? SL().go : a.label}</b>${a.sub && !famOn() ? `<small>${esc(a.sub)}</small>` : ""}</span></a>
    <div class="progress"><div class="bar"><i style="width:${Math.max(2, pc)}%"></i></div><small class="mute">${done} ${U.ofAll} · ${learned} ${U.lvlWords}</small></div>
-   ${famCorner()}<nav class="quick"><a href="#/map">${qIco("map")}<span>${U.map}</span></a><a href="#/review">${qIco("rev")}<span>${U.review}${due ? ` (${due})` : ""}</span></a><a href="#/read">${qIco("read")}<span>${RT().title}</span></a><a href="#/diary">${qIco("diary")}<span>${U.diary}</span></a><a href="#/me">${qIco("me")}<span>${U.me}</span></a></nav>${lvSwitch()}`;
+   ${famCorner()}<nav class="quick"><a href="#/map">${qIco("map")}<span>${U.map}</span></a><a href="#/review">${qIco("rev")}<span>${U.review}${due ? ` (${due})` : ""}</span></a><a href="#/read">${qIco("read")}<span>${RT().title}</span></a><a href="#/diary">${qIco("diary")}<span>${U.diary}</span></a><a href="#/me">${qIco("me")}<span>${U.me}</span></a></nav>${lvSwitch()}<p class="mute src">🔊 Kyutai Pocket TTS (CC BY 4.0) · Alba MacKenna, VCTK (CC BY 4.0)</p>`;
   bindLvSwitch();
   if (Date.now() - (P.lastExport || 0) > 7 * 864e5 && Object.keys(P.srs).length > 30) { P.lastExport = Date.now() - 5 * 864e5; save(); toast(U.remind) }
 }

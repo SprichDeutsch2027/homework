@@ -40,7 +40,8 @@ window.txLinkInto = async (el, id, tl, small) => {
   el.innerHTML = `<a class="btn ghost ${small ? "" : "big"} txgo" href="#/tx/${id}">${txT().trainLink}</a>`;
   el.querySelector("a").onclick = () => { TX.tl = tl || TX.tl };
 };
-function txSay(text, tl, rate, pitch, onend) {
+function txSay(text, tl, rate, pitch, onend, g) {
+  if (voPlay(text, tl, g, rate > .8 ? 1 : .85, onend)) return;
   if (!window.speechSynthesis) { if (onend) onend(); return }
   try { const v = speechSynthesis.getVoices().find(x => x.lang.toLowerCase().startsWith(tl === "en" ? "en-us" : "de"));
     const u = new SpeechSynthesisUtterance(text); u.lang = tl === "en" ? "en-US" : "de-DE"; if (v) u.voice = v; u.rate = rate || .85; u.pitch = pitch || 1;
@@ -97,14 +98,14 @@ async function viewTxText(id, tid) {
   const body = $("#txb"), sh = $("#txsh");
   /* ---- чтение вслух ---- */
   let playing = false;
-  const stopPlay = () => { playing = false; try { speechSynthesis.cancel() } catch (e) { } $$(".txl.cur").forEach(e => e.classList.remove("cur")); $("#tplay").textContent = T.play };
+  const stopPlay = () => { playing = false; shush(); $$(".txl.cur").forEach(e => e.classList.remove("cur")); $("#tplay").textContent = T.play };
   $("#tplay").onclick = () => {
     if (playing) return stopPlay();
-    playing = true; $("#tplay").textContent = T.stop; try { speechSynthesis.cancel() } catch (e) { }
+    playing = true; $("#tplay").textContent = T.stop; shush();
     const step = i => { if (!playing || !document.body.contains(body)) return; $$(".txl.cur").forEach(e => e.classList.remove("cur"));
       if (i >= x.lines.length) return stopPlay();
       const el = body.querySelector(`.txl[data-l="${i}"]`); el.classList.add("cur"); el.scrollIntoView({ block: "nearest", behavior: "smooth" });
-      const n = Math.max(0, sp.indexOf(x.lines[i].w)); txSay(x.lines[i].s, tl, .82, dlg ? [1, 1.25, .8, 1.12][n % 4] : 1, () => setTimeout(() => step(i + 1), 250)) };
+      const n = Math.max(0, sp.indexOf(x.lines[i].w)); txSay(x.lines[i].s, tl, .82, dlg ? [1, 1.25, .8, 1.12][n % 4] : 1, () => setTimeout(() => step(i + 1), 250), dlg ? voSex(x.lines[i].w) : "f") };
     step(0);
   };
   $("#ttr").onclick = () => { $("#ttr").classList.toggle("on"); body.classList.toggle("trall") };
