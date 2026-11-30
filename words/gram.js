@@ -13,7 +13,7 @@ const grTL = () => GR.tl || (typeof P !== "undefined" && P && P.tl) || localStor
 const grSP = (who, st) => `img/loc/sp/${who}_${who === "malysh" ? ({ talk: "hold", oops: "idle", wup: "cheer" }[st] || st) : st}.webp`;
 const grMark = s => esc(s).replace(/\*([^*]+)\*/g, "<mark>$1</mark>");
 const grDone = () => { try { return JSON.parse(localStorage.getItem("gram_done_" + grTL()) || "{}") } catch (e) { return {} } };
-async function grLoad(tl) { if (!GR.data[tl]) GR.data[tl] = await fetch(`data/gram/${tl}.json`, { cache: "no-cache" }).then(r => r.json()).catch(() => []); return GR.data[tl] }
+async function grLoad(tl) { if (typeof voLoad === "function") voLoad(tl); if (!GR.data[tl]) GR.data[tl] = await fetch(`data/gram/${tl}.json`, { cache: "no-cache" }).then(r => r.json()).catch(() => []); return GR.data[tl] }
 /* озвучка: сначала запись нейросетевым голосом (voice.js, по полу персонажа), если её нет — голос браузера */
 const GR_SEX = { irina: "f", nika: "f", lyuda: "f", rosa: "f", danya: "m", igor: "m", vitya: "m", amir: "m", malysh: "m" };
 function grSpeak(text, tl, rate, who) {
@@ -22,6 +22,12 @@ function grSpeak(text, tl, rate, who) {
   if (!window.speechSynthesis) return;
   try { speechSynthesis.cancel(); const v = speechSynthesis.getVoices().find(x => x.lang.toLowerCase().startsWith(tl === "en" ? "en-us" : "de"));
     const u = new SpeechSynthesisUtterance(text.replace(/\*/g, "")); u.lang = tl === "en" ? "en-US" : "de-DE"; if (v) u.voice = v; u.rate = rate || .9; speechSynthesis.speak(u) } catch (e) { }
+}
+/* фраза задания с верным ответом: «stehe … auf» заполняет оба пропуска, подсказка «(aufstehen)» не читается (как tools/voice/collect.py full) */
+function grFull(s, ans) {
+  const parts = (s.match(/___/g) || []).length > 1 ? ans.split("…").map(x => x.trim()) : [ans];
+  parts.forEach(p => { s = s.replace("___", p === "—" ? "" : p) });
+  return s.replace(/\s*\([^)]*\)\s*$/, "").replace(/\s+/g, " ").replace(/\s+([.,!?])/g, "$1").trim();
 }
 function grHead() { return typeof head === "function" && typeof P !== "undefined" && P ? head() : "" }
 
@@ -71,7 +77,7 @@ async function viewGramTopic(id) {
       const n = +b.dataset.n, good = n === ok; $$(".gro").forEach(x => { x.disabled = true; if (+x.dataset.n === ok) x.classList.add("ok") }); if (!good) b.classList.add("no");
       pose(good ? 0 : 1, good ? "cheer" : "oops"); const pick = a => a[Math.floor(Math.random()*a.length)];
       $("#gb").className = "grbubble " + (good ? "l" : "r"); $("#gb").innerHTML = (good ? pick(T.ok) : pick(T.no));
-      $("#gw").innerHTML = `${esc(lg === "ru" ? wr : wu)}`; const full = s.replace("___", opts[ok]); grSpeak(full, tl, .9, A);
+      $("#gw").innerHTML = `${esc(lg === "ru" ? wr : wu)}`; grSpeak(grFull(s, opts[ok]), tl, .9, A);
       $("#gq").insertAdjacentHTML("beforeend", `<button class="main" id="gn">${T.next} →</button>`); $("#gn").onclick = () => quiz(q + 1, sc + (good ? 1 : 0));
     });
   };

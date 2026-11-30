@@ -1,5 +1,5 @@
 # Доводка озвучки: перезаписать неудачные фразы.
-#   THREADS=2 python3 tools/voice/fix.py de f
+#   THREADS=2 python3 tools/voice/fix.py de f          (ONLY=new.json — только перечисленные фразы)
 # Что перезаписывается: (1) фразы с многоточием, кавычками, тире или буквой ı (на них модель обрывалась) — текст для синтеза
 # чистится через build.tts_text(); (2) короткие (до 3 слов) и подозрительные по длительности — их слушает Whisper,
 # и если распознано непохоже, фраза пишется заново до 4 раз; остаётся лучшая попытка.
@@ -11,6 +11,8 @@ from scipy.signal import resample_poly
 from faster_whisper import WhisperModel
 tl, sx = sys.argv[1], sys.argv[2]
 T = json.load(open(os.path.join(build.HERE, f"texts_{tl}.json")))
+if os.environ.get("ONLY"):                      # проверить только новые фразы: ONLY=файл со списком ключей (json)
+    keep = set(json.load(open(os.environ["ONLY"]))); T = {k: v for k, v in T.items() if k in keep}
 kind, voice, lang = build.VOICES[tl][sx]; gen = build.engine(kind, voice, lang)
 wm = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=int(os.environ.get("THREADS", "2")))
 norm = lambda s: re.sub(r"\s+", " ", re.sub(r"[^\wäöüß ]", " ", s.lower().replace("ı", "i"))).strip()

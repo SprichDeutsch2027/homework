@@ -12,6 +12,12 @@ def clean(s): return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s)).strip()
 def variants(s):
     if not re.search(r"\{[^}|]*\|[^}]*\}", s): return [s]
     return [re.sub(r"\{([^}|]*)\|([^}]*)\}", lambda m: m.group(1 + k), s) for k in (0, 1)]
+def full(s, ans):
+    """фраза задания с верным ответом, как её произносит Грамматика (gram.js grFull): «stehe … auf» заполняет оба пропуска, «(aufstehen)» убирается"""
+    parts = [p.strip() for p in ans.split("…")] if s.count("___") > 1 else [ans]
+    for p in parts: s = s.replace("___", "" if p == "—" else p, 1)
+    s = re.sub(r"\s*\([^)]*\)\s*$", "", s)
+    return re.sub(r"\s+([.,!?])", r"\1", re.sub(r"\s+", " ", s)).strip()
 def des(o, out):
     if isinstance(o, dict):
         for k, v in o.items():
@@ -46,14 +52,14 @@ for tl, base in (("de", "data"), ("en", "data_en")):
                     if ln.get("s"): add(ln["s"])
                     for a, b, *_ in ln.get("m", []): add(ln["s"][a:a + b])          # слова текста, которые звучат по тапу и в тесте
                 for st in x.get("q", []): add(st[0])                                 # вопросы по тексту
-                for st in x.get("gq", []): add(st[0].replace("___", st[1][st[2]]))   # грамматика текста: фраза с верным ответом
+                for st in x.get("gq", []): add(full(st[0], st[1][st[2]]))   # грамматика текста: фраза с верным ответом
     # Грамматика (words/data/gram): примеры в репликах героев и фразы заданий с верным ответом
     g = os.path.join(R, "data", "gram", f"{tl}.json")
     if os.path.exists(g):
         for t in json.load(open(g)):
             for ln in t.get("lines", []):
                 if len(ln) > 3 and ln[3]: add(ln[3].replace("*", ""))
-            for st in t.get("quiz", []): add(st[0].replace("___", st[1][st[2]]))
+            for st in t.get("quiz", []): add(full(st[0], st[1][st[2]]))
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"texts_{tl}.json")
     json.dump(T, open(out, "w"), ensure_ascii=False, indent=0)
     print(tl, len(T), "фраз,", sum(len(v) for v in T.values()), "символов")
