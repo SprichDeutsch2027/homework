@@ -14,7 +14,15 @@ import csv, glob, gzip, json, os, re
 from collections import defaultdict
 
 LV = ["A1", "A2", "B1", "B2", "C1", "C2"]
-HARD, EASY = {"B2", "C1", "C2"}, {"A1", "A2", "B1"}
+
+
+def same(xe, ce):
+    """то же значение: переводы (ru/uk) выражения и слова пересекаются по основе, или слово есть в толковании выражения"""
+    ws = lambda t: {w[:5] for w in re.split(r"[,;/()\s]+", (t or "").lower()) if len(w) > 2}
+    a, b = ws(xe[1]) | ws(xe[2]), ws(ce[2]) | ws(ce[3])
+    if a & b: return True
+    return bool(re.search(r"\b" + re.escape(ce[0].lower()) + r"(e|s|en|ed|t)?\b", (xe[4] or "").lower()))
+HARD, EASY = {"A2", "B1", "B2", "C1", "C2"}, {"A1", "A2", "B1", "B2", "C1"}   # любое слово от A2 → на любой уровень ниже
 lvi = LV.index
 STOP = set("a an the of to in on at for with by from and or but is are be been was were it its this that as into than then which who what not no "
            "something someone somebody anything thing things way used make made".split())
@@ -39,7 +47,10 @@ def en():
     CP = {"noun": "NOUN", "verb": "VERB", "adjective": "ADJ", "adverb": "ADV"}; cefr = {}
     for row in csv.DictReader(open("tools/reader/lists/cefrj-vocabulary-profile-1.5.csv", encoding="utf-8-sig")):
         if row["CEFR"][:2] in EASY and row["pos"] in CP:
-            for h in row["headword"].split("/"): cefr[(h.strip(), CP[row["pos"]])] = row["CEFR"][:2]
+            for h in row["headword"].split("/"): cefr.setdefault((h.strip(), CP[row["pos"]]), row["CEFR"][:2])
+    for row in csv.DictReader(open("tools/reader/lists/octanove-vocabulary-profile-c1c2-1.0.csv", encoding="utf-8-sig")):
+        if row["CEFR"][:2] == "C1" and row["pos"] in CP:
+            for h in row["headword"].split("/"): cefr.setdefault((h.strip(), CP[row["pos"]]), "C1")
     WNP = {"NOUN": wn.NOUN, "VERB": wn.VERB, "ADJ": wn.ADJ, "ADV": wn.ADV}
     TAGS = {"NOUN": ["NN", "NNS"], "VERB": ["VB", "VBD", "VBG", "VBN", "VBP", "VBZ"], "ADJ": ["JJ"], "ADV": ["RB"]}
     PART = {"away", "up", "out", "back", "off", "down"}                     # только прозрачные фразы: run away, give up, find out
@@ -49,7 +60,11 @@ def en():
         ws = re.findall(r"[a-z]+", (s.definition() + " " + " ".join(s.examples())).lower())
         return " ".join(dict.fromkeys(w for w in ws if w not in STOP and len(w) > 2))[:120]
 
-    def cand(c, upos, s):
+    def cand(c, upos, s, l0):
+        r = _cand(c, upos, s)
+        return r if r and lvi(r[1]) < lvi(l0) else None             # только уровнем ниже исходного
+
+    def _cand(c, upos, s):
         if c[0].isupper(): return None
         if "_" not in c and "-" not in c:
             if (c, upos) in cefr and s in wn.synsets(c, WNP[upos])[:3]: return (c, cefr[(c, upos)])
@@ -67,7 +82,7 @@ def en():
                 cs = []
                 for l in s.lemmas():
                     if l.name() == lemma: continue
-                    c = cand(l.name(), upos, s)
+                    c = cand(l.name(), upos, s, l0)
                     if c and c[0] not in [x[0] for x in cs]: cs.append(c)
                 if not cs and upos == "ADV":
                     for l in s.lemmas():
@@ -75,7 +90,7 @@ def en():
                             for s2 in wn.synsets(p.name(), wn.ADJ)[:1]:
                                 for l2 in s2.lemmas():
                                     a = l2.name() + "ly"
-                                    if (a, "ADV") in cefr and a not in [x[0] for x in cs]: cs.append((a, cefr[(a, "ADV")]))
+                                    if (a, "ADV") in cefr and lvi(cefr[(a, "ADV")]) < lvi(l0) and a not in [x[0] for x in cs]: cs.append((a, cefr[(a, "ADV")]))
                 if cs: groups.append((sorted(cs, key=lambda x: lvi(x[1]))[:4], sig(s)))
             if not groups: continue
             infl = getAllInflections(lemma, upos)
@@ -96,8 +111,24 @@ def en():
                         m[form][upos + "#"] = len(wn.synsets(lemma, WNP[upos]))         # многозначность   # первая клетка (NN, VB) главнее
     for r in d["L"]:
         w, sp = r[0], r[5]
-        if r[1] in HARD and sp and re.fullmatch(r"[a-z]+ly", w) and (sp, "ADV") in cefr and "ADV" not in m.get(w, {}):
+        if r[1] in HARD and sp and re.fullmatch(r"[a-z]+ly", w) and (sp, "ADV") in cefr and lvi(cefr[(sp, "ADV")]) < lvi(r[1]) and "ADV" not in m.get(w, {}):
             m.setdefault(w, {})["ADV"] = [[[sp, sp, cefr[(sp, "ADV")]], {"sig": ""}]]; lem.add(w)
+    lexf = {x[0]: x for x in json.load(open("words/data/read/lex_en.json"))["X"]}; base = {r[0]: r for r in d["L"]}
+    lex = {k: v[3] for k, v in lexf.items()}
+    X = {}
+    for e, l0 in lex.items():
+        ws = e.split()
+        if len(ws) < 2 or len(ws) > 4 or not wn.synsets(ws[0], wn.VERB): continue
+        key = "_".join(ws).replace("one's", "one's")
+        out = []
+        for s_ in wn.synsets(key, wn.VERB)[:2]:
+            for l in s_.lemmas():
+                c = l.name()
+                if "_" in c or c == ws[0] or (c, "VERB") not in cefr or c in [x[0] for x in out]: continue
+                if c not in base or not same(lexf[e], base[c]): continue
+                out.append([c, cefr[(c, "VERB")]])
+        if out: X[e] = out[:5]
+    m["X"] = X; print("en: выражений с заменой одним словом", len(X))
     save("en", m, len(lem))
 
 
@@ -184,7 +215,7 @@ def de():
             for s in sets:
                 cs = []
                 for c in s:
-                    if c == w or c not in course or c not in lv: continue
+                    if c == w or c not in course or c not in lv or lvi(lv[c][0]) >= lvi(lv[w][0]): continue
                     oc = MORPH.get((c, pos))
                     if not oc: continue
                     cc = cells(oc)
@@ -221,6 +252,28 @@ def de():
                 else: m.setdefault(f.lower(), {}).update({UP[pos]: out, UP[pos] + "#": len(sets)})
                 lem.add(w)
     m["+"] = sepm
+    lexx = {x[0]: x for x in json.load(open("words/data/read/lex_de.json"))["X"]}; base = {r[0]: r for r in d["L"]}
+    X = {}
+    for line in open("/tmp/thes/openthesaurus.txt", encoding="utf-8"):
+        if line.startswith("#"): continue
+        ws = [re.sub(r"\s*\(.*?\)", "", w).strip() for w in line.strip().split(";") if not BAD.search(w)]
+        multi = [w for w in ws if " " in w and len(w.split()) <= 5]
+        single = [w for w in ws if re.fullmatch(r"[a-zäöüß]+", w) and w in lv and w in course]
+        for e in multi:
+            if re.search(r"\bjemandem\b|\bjemandes\b", e): continue              # дательный/родительный — у замены управление другое
+            xe = lexx.get(e) or lexx.get("etwas " + e) or lexx.get("jemanden " + e)
+            if not xe: continue                                                    # только выражения, которые знает словарь (есть значение)
+            v = e.split()[-1]
+            if not re.fullmatch(r"[a-zäöüß]+(en|ern|eln|n)", v): continue
+            ov = MORPH.get((v, "verb"))
+            out = []
+            for c in single:
+                oc = MORPH.get((c, "verb"))
+                if not oc or (ov and oc and sorted(x["form"] for x in (oc.get("forms") or []) if "auxiliary" in (x.get("tags") or [])) != sorted(x["form"] for x in (ov.get("forms") or []) if "auxiliary" in (x.get("tags") or []))): continue
+                if cells(oc) is None or not same(xe, base[c]): continue
+                if c not in [x[0] for x in out]: out.append([c, lv[c][0]])
+            if out: X.setdefault(e, []).extend(x for x in out if x not in X.get(e, []))
+    m["X"] = {k: v[:5] for k, v in X.items()}; print("de: выражений с заменой одним глаголом", len(m["X"]))
     save("de", m, len(lem))
 
 

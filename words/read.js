@@ -156,6 +156,7 @@ async function rdPhoto(file, onp) {
 function viewRead(parts) {
   if (parts[1] === "new") return viewReadNew();
   if (parts[1] && parts[2] === "edit") return viewEdit(parts[1]);
+  if (parts[1] && parts[2] === "words") return viewWords(parts[1], parts[3]);
   if (parts[1]) return viewDoc(parts[1]);
   const T = RT(), ds = docsLoad();
   app().innerHTML = head() + `<h1>📖 ${T.title}</h1>
@@ -184,52 +185,50 @@ function viewReadNew() {
 }
 /* ---------- разбор текста ---------- */
 async function viewDoc(id) {
-  const T = RT(), ds = docsLoad(), d = ds.find(x => x.id === id); if (!d) { location.hash = "#/read"; return }
+  const T = RT(), E = ET(), ds = docsLoad(), d = ds.find(x => x.id === id); if (!d) { location.hash = "#/read"; return }
   app().innerHTML = head() + `<p class="mute">${T.load}</p>`;
-  const dict = await rdDict(), me = userCefr(), { out, cnt } = rdAnalyse(dict, d.text);
+  const tl = P.tl || "de", dict = await rdDict(), [tag, morph, simp, lex] = await edLoad(tl), me = userCefr();
+  const ctx = edCtx(d.text, { dict, tag, morph, simp, lex }), toks = ctx.toks, an = ctx.an;
+  const cnt = { A1: 0, A2: 0, B1: 0, B2: 0, C1: 0, C2: 0, x: 0 }; an.forEach(a => { if (a && a.lv && a.lv in cnt) cnt[a.lv]++ });
   const all = Object.values(cnt).reduce((a, b) => a + b, 0) || 1, easy = Math.round(LVN.filter(l => !above(l, me)).reduce((a, l) => a + cnt[l], 0)*100/all);
   if (d.n !== all || d.easy !== easy) { d.n = all; d.easy = easy; docsSave(ds) }
   // тяжёлые фразы: предложения, где больше всего слов выше уровня
-  const sents = []; let cur = { a: 0, h: 0, from: 0 };
-  out.forEach((t, i) => { if (t.e !== undefined || t.lv) { cur.a++; if (above(t.lv, me)) cur.h++ } if (/[.!?…]\s*$/.test(t.s) || i === out.length - 1) { cur.to = i; sents.push(cur); cur = { a: 0, h: 0, from: i + 1 } } });
-  const thr = sents.map(s => s.a ? s.h/s.a : 0).sort((a, b) => b - a)[Math.floor(sents.length*0.25)] || 1;
-  const heavy = new Set(); sents.forEach(s => { if (s.a >= 4 && s.h/s.a >= Math.max(thr, 0.25)) for (let i = s.from; i <= s.to; i++) heavy.add(i) });
-  const own = new Set((P.own || []).map(o => o.lemma));
-  // «Проще»: трудные слова выше уровня ученика → более простой синоним в той же форме (таблица simp_*.json, без ИИ)
-  // «Проще»: те же безопасные замены, что в редакторе (edit.js: разбор частей речи, согласование, самопроверка)
-  const [tgM, moM, smM] = await edLoad(P.tl || "de"), disp = out.map(t => t.s), rep = new Set();
-  if (tgM && smM) { const ctx = edCtx(d.text, { dict, tag: tgM, morph: moM, simp: smM }), r = edSimplify(ctx, me), o2t = []; let k = 0; ctx.toks.forEach((t, i) => { if (t) o2t[i] = k++ });
-    for (const i in r.fix) { const j = o2t[+i]; if (j === undefined) continue; disp[j] = r.fix[i]; if (r.fix[i] === "" && j > 0) disp[j - 1] = disp[j - 1].replace(/\s+$/, ""); else if (+i % 2) rep.add(j) } }
-  const render = simp => out.map((t, i) => { const tx = simp ? disp[i] : t.s, sw = simp && rep.has(i);
-    return t.lv ? `<span class="rw lv-${t.lv}${above(t.lv, me) ? " up" : ""}${t.e && own.has(t.e[0]) ? " mine" : ""}${heavy.has(i) ? " hv" : ""}${sw ? " sw" : ""}" data-i="${i}"${sw ? ` title="${esc(t.s)}"` : ""}>${esc(tx)}</span>` : `<span class="${heavy.has(i) ? "hv" : ""}">${esc(tx).replace(/\n/g, "<br>")}</span>` }).join("");
-  const html = render(false);
+  const heavy = new Set(), rate = ctx.sents.map(s => { const w = s.filter(i => an[i] && an[i].lv); return w.length >= 4 ? w.filter(i => above(an[i].lv, me)).length/w.length : 0 });
+  const thr = rate.slice().sort((a, b) => b - a)[Math.floor(rate.length*0.25)] || 1;
+  ctx.sents.forEach((s, k) => { if (rate[k] >= Math.max(thr, 0.25) && rate[k] > 0) for (let i = s[0]; i <= s[s.length - 1]; i++) heavy.add(i) });
+  const own = new Set((P.own || []).map(o => o.lemma)), mwOf = {}; ctx.mwe.forEach((m, k) => m.idx.forEach(i => mwOf[i] = k));
+  // «Проще»: безопасные замены редактора (разбор частей речи, согласование, самопроверка)
+  const r = simp ? edSimplify(ctx, me) : { fix: {} }, rep = new Set(Object.keys(r.fix).filter(i => i % 2 && r.fix[i] !== "").map(Number));
+  const disp = toks.map((t, i) => i in r.fix ? r.fix[i] : t); Object.keys(r.fix).forEach(i => { if (r.fix[i] === "" && i > 0) disp[i - 1] = disp[i - 1].replace(/\s+$/, "") });
+  const view = d.view || "all";
+  const render = sm => toks.map((t, i) => { const tx = sm ? disp[i] : t;
+    if (i % 2 === 0) return `<span class="${heavy.has(i) ? "hv" : ""}">${esc(tx).replace(/\n/g, "<br>")}</span>`;
+    const a = an[i] || {}, cls = ["rw"]; if (a.lv) cls.push("lv-" + a.lv); if (a.lv && above(a.lv, me)) cls.push("up");
+    if (a.e && own.has(a.e[0])) cls.push("mine"); if (heavy.has(i)) cls.push("hv"); if (sm && rep.has(i)) cls.push("sw"); if (i in mwOf) cls.push("mw");
+    return `<span class="${cls.join(" ")}" data-i="${i}"${sm && rep.has(i) ? ` title="${esc(t)}"` : ""}>${esc(tx)}</span>` }).join("");
   const bar = [...LVN, "x"].map(l => cnt[l] ? `<i class="lv-${l}" style="flex:${cnt[l]}" title="${T.lvl[l]} · ${cnt[l]}"></i>` : "").join("");
+  const VW = { all: E.allLv, hard: "✨ " + T.hard, off: E.noColor };
   app().innerHTML = head() + `<div class="rdhead"><a href="#/read" class="chip">←</a><b class="rdt" contenteditable="true" id="dt">${esc(d.title)}</b><button class="ghost" id="ddel">🗑</button></div>
-    <div class="row rdtabs"><span class="tog on">${(ETX[L] || ETX.uk).tab1}</span><a class="tog" href="#/read/${id}/edit">${(ETX[L] || ETX.uk).tab2}</a></div>
-    <div class="lvbar">${bar}</div><div class="lvleg">${[...LVN, "x"].map(l => `<span class="lv-${l}">${T.lvl[l]} ${cnt[l]}</span>`).join("")}<b>${easy}% ${T.mine}</b></div>
-    <div class="row rdtools"><button class="tog on" id="tg1">✨ ${T.hard}</button><button class="tog" id="tg2">🔥 ${T.phrases}</button>${rep.size ? `<button class="tog" id="tg3">🪄 ${T.simp} · ${rep.size}</button><button class="ghost" id="cpy" hidden>📋</button>` : ""}<span style="flex:1"></span><button class="ghost" id="addall">${T.addAll}</button></div>
-    <div class="rdtext hard" id="rtx">${html}</div><div class="wpop" id="wpop"></div>`;
+    <div class="row rdtabs"><span class="tog on">${E.tab1}</span><a class="tog" href="#/read/${id}/edit">${E.tab2}</a><a class="tog" href="#/read/${id}/words">${E.words}</a></div>
+    <div class="lvbar">${bar}</div><div class="lvleg">${[...LVN, "x"].map(l => cnt[l] ? `<a class="lv-${l}" href="#/read/${id}/words/${l}">${T.lvl[l]} ${cnt[l]}</a>` : "").join("")}${ctx.mwe.length ? `<a class="mwchip" href="#/read/${id}/words/X">${E.expr} ${ctx.mwe.length}</a>` : ""}<b>${easy}% ${T.mine}</b></div>
+    <div class="row rdtools"><button class="tog on" id="tg1">${VW[view]}</button><button class="tog" id="tg2">🔥 ${T.phrases}</button>${rep.size ? `<button class="tog" id="tg3">🪄 ${T.simp} · ${rep.size}</button><button class="ghost" id="cpy" hidden>📋</button>` : ""}<span style="flex:1"></span><button class="ghost" id="addall">${T.addAll}</button></div>
+    <div class="rdtext v-${view}" id="rtx">${render(false)}</div><div class="wpop" id="wpop"></div>`;
   $("#dt").onblur = () => { d.title = $("#dt").textContent.trim() || d.title; docsSave(ds) };
   $("#ddel").onclick = () => { if (confirm(T.del)) { docsSave(ds.filter(x => x.id !== id)); location.hash = "#/read" } };
-  $("#tg1").onclick = () => { $("#tg1").classList.toggle("on"); $("#rtx").classList.toggle("hard") };
+  $("#tg1").onclick = () => { const nx = { all: "hard", hard: "off", off: "all" }[d.view || "all"]; d.view = nx; docsSave(ds); $("#rtx").className = "rdtext v-" + nx; $("#tg1").textContent = VW[nx] };
   $("#tg2").onclick = () => { $("#tg2").classList.toggle("on"); $("#rtx").classList.toggle("heavy") };
   if ($("#tg3")) $("#tg3").onclick = () => { const on = $("#tg3").classList.toggle("on"); $("#rtx").innerHTML = render(on); $("#cpy").hidden = !on };
   if ($("#cpy")) $("#cpy").onclick = () => { navigator.clipboard && navigator.clipboard.writeText(disp.join("")).then(() => toast("📋 ✓")) };
-  const sentenceOf = i => { let a = i, b = i; while (a > 0 && !/[.!?…]\s*$/.test(out[a - 1].s)) a--; while (b < out.length - 1 && !/[.!?…]\s*$/.test(out[b].s)) b++; return out.slice(a, b + 1).map(x => x.s).join("").trim().slice(0, 160) };
-  const addWord = (t, i) => { if (!t.e) return false; const ok = ownAdd(t.e, sentenceOf(i)); return ok };
-  $("#addall").onclick = () => { let n = 0; out.forEach((t, i) => { if (t.lv && above(t.lv, me) && t.e && (t.e[2] || t.e[3]) && n < 40 && addWord(t, i)) n++ }); toast(`＋${n} · ${T.own}`); viewDoc(id) };
+  const sentenceOf = i => { const s = ctx.sents.find(s => s.includes(i)) || [i]; return toks.slice(s[0], s[s.length - 1] + 2).join("").trim().slice(0, 160) };
+  const addWord = i => { const a = an[i]; return a && a.e ? ownAdd(a.e, sentenceOf(i)) : false };
+  $("#addall").onclick = () => { let n = 0; toks.forEach((t, i) => { const a = an[i]; if (i % 2 && a && a.lv && above(a.lv, me) && a.e && (a.e[2] || a.e[3]) && n < 40 && addWord(i)) n++ }); toast(`＋${n} · ${T.own}`); viewDoc(id) };
   $("#rtx").onclick = e => {
-    const sp = e.target.closest(".rw"); if (!sp) return; const i = +sp.dataset.i, t = out[i], pop = $("#wpop");
-    $$(".rw.sel").forEach(x => x.classList.remove("sel")); sp.classList.add("sel"); say(t.s);
-    if (!t.e) { pop.innerHTML = `<div class="wcard"><b class="de">${esc(t.s)}</b><p class="mute">${T.noTr}</p></div>`; pop.classList.add("on"); return }
-    const [lem, lv, ru, uk, en, simp0] = t.e, tr = (L === "ru" ? ru || uk : uk || ru) || en, simp = simp0;
-    pop.innerHTML = `<div class="wcard"><button class="x" id="wx">✕</button><div><b class="de">${esc(lem)}</b> <span class="lvb lv-${lv}">${T.lvl[lv]}</span>${t.part ? ` <small class="mute">(${T.part})</small>` : ""}</div>
-      <div class="wtr">${esc(tr || T.noTr)}</div>${simp ? `<div class="mute">${T.easier}: <b class="de">${esc(simp)}</b></div>` : ""}
-      <div class="row" style="margin-top:8px">${sayBtn(lem)}<span style="flex:1"></span>${own.has(lem) ? `<span class="mute">✓ ${T.added}</span>` : `<button class="main" id="wadd">${T.toTrain}</button>`}</div></div>`;
-    pop.classList.add("on"); $("#wx").onclick = () => pop.classList.remove("on");
-    edLoad(P.tl || "de").then(([tg, mo]) => { if (!mo || !pop.classList.contains("on")) return; const g = edGrammar(mo, dict, t.s, "");      // грамматика формы
-      if (g.length && pop.querySelector(".wtr")) pop.querySelector(".wtr").insertAdjacentHTML("afterend", `<div class="gram">${g.map(x => `<div>${esc(x)}</div>`).join("")}</div>`) });
-    if ($("#wadd")) $("#wadd").onclick = () => { if (addWord(t, i)) { own.add(lem); $$(`.rw`).forEach(x => { const o = out[+x.dataset.i]; if (o.e && o.e[0] === lem) x.classList.add("mine") }); $("#wadd").outerHTML = `<span class="mute">✓ ${T.added}</span>` } };
+    const sp = e.target.closest(".rw"); if (!sp) return; const i = +sp.dataset.i, pop = $("#wpop");
+    $$(".rw.sel").forEach(x => x.classList.remove("sel")); sp.classList.add("sel"); say(toks[i]);
+    if (i in mwOf) ctx.mwe[mwOf[i]].idx.forEach(k => { const el = $(`.rw[data-i="${k}"]`); if (el) el.classList.add("sel") });
+    pop.innerHTML = `<div class="wcard"><button class="x" id="wx">✕</button>${edWordCard(ctx, i, { own })}</div>`;
+    pop.classList.add("on"); $("#wx").onclick = () => { pop.classList.remove("on"); $$(".rw.sel").forEach(x => x.classList.remove("sel")) };
+    if ($("#wadd")) $("#wadd").onclick = () => { if (addWord(i)) { const lem = an[i].e[0]; own.add(lem); $$(".rw").forEach(x => { const o = an[+x.dataset.i]; if (o && o.e && o.e[0] === lem) x.classList.add("mine") }); $("#wadd").outerHTML = `<span class="mute">✓ ${T.added}</span>` } };
   };
 }
 /* ---------- «Свой вокабуляр» ---------- */

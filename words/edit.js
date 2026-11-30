@@ -2,10 +2,10 @@
    простые переделки предложений, орфография, читаемость, «было/стало», экспорт. Без ИИ — свои модели и словари:
    tag_*.json (перцептрон на Universal Dependencies), morph_*.json (Викисловарь / lemminflect), simp_*.json (WordNet, OpenThesaurus),
    spell/*.aff|dic (Hunspell, nspell). Сборка данных: tools/reader/{tagger,morph,simplify,levels}.py. Проверка: node tools/reader/test_edit.js */
-const ED = { tag: {}, morph: {}, simp: {}, spell: {} };
+const ED = { tag: {}, morph: {}, simp: {}, spell: {}, lex: {}, mwe: {} };
 const edGet = async (k, url) => { if (!(url in ED[k])) ED[k][url] = fetch(url).then(r => r.ok ? r.json() : null).catch(() => null); return ED[k][url] };
 const edTL = () => (typeof P !== "undefined" && P && P.tl) || "de";
-const edLoad = tl => Promise.all([edGet("tag", `data/read/tag_${tl}.json`), edGet("morph", `data/read/morph_${tl}.json`), edGet("simp", `data/read/simp_${tl}.json`)]);
+const edLoad = tl => Promise.all([edGet("tag", `data/read/tag_${tl}.json`), edGet("morph", `data/read/morph_${tl}.json`), edGet("simp", `data/read/simp_${tl}.json`), edGet("lex", `data/read/lex_${tl}.json`)]);
 const LT = "A-Za-zÄÖÜäöüßÀ-ÿ";
 const isW = s => new RegExp(`[${LT}]`).test(s);
 
@@ -88,7 +88,8 @@ function edGrammar(morph, dict, w, tag, ctx) {
     const dc = edDetCells(w);
     if (dc.length && (tag === "DET" || tag === "PRON")) lines.push(`${g.DET}: ` + [...new Set(dc.map(x => `${g[x.c]} ${x.g === 3 ? g.Pl : ["M", "F", "Nn"].map(k => g[k].split(" ·")[0])[x.g]}`))].join(" / "));
     if (ctx && ctx.sepKey && morph.s[ctx.sepKey]) { const [li, c] = morph.s[ctx.sepKey]; lines.push(`${dict.L[li][0]} — ${g.V}, ${g.sep}: ${edCell(c)}`) }
-    for (const [li, pos, code] of (morph.f[lw] || []).slice(0, 4)) {
+    const L1 = UPL[tag], rd0 = morph.f[lw] || [], rd = L1 && rd0.some(r => r[1] === L1) ? rd0.filter(r => r[1] === L1) : rd0;
+    for (const [li, pos, code] of rd.slice(0, 4)) {
       const lem = dict.L[li][0];
       if (pos === "N") {
         const cs = morph.cells.filter((c, k) => code & (1 << k)).map(c => { const [a, b] = c.split("."); return `${g[a]} ${g[b]}` });
@@ -98,7 +99,8 @@ function edGrammar(morph, dict, w, tag, ctx) {
       } else lines.push(`${lem} — ${g.A}: ${code.split("/").map(x => g[x] || x).join(", ")}`);
     }
   } else {
-    for (const [lem, pos, tags] of (morph.f[lw] || []).slice(0, 3)) lines.push(`${lem} — ${g[{ N: "NOUN", V: "VERB", A: "ADJ", X: "AUX" }[pos] || pos] || pos}: ${tags.split("|").map(t => g[t] || t).join(" · ")}`);
+    const L0 = UPL[tag], rs0 = morph.f[lw] || [], rs = L0 && rs0.some(r => r[1] === L0) ? rs0.filter(r => r[1] === L0) : rs0;      // сначала — та часть речи, что в предложении
+    for (const [lem, pos, tags] of rs.slice(0, 3)) lines.push(`${lem} — ${g[{ N: "NOUN", V: "VERB", A: "ADJ", X: "AUX" }[pos] || pos] || pos}: ${tags.split("|").map(t => g[t] || t).join(" · ")}`);
   }
   if (!lines.length && tag) lines.push(g[tag] || tag);
   return lines;
@@ -397,7 +399,9 @@ function edLev(a, b, max) {
 }
 function edSuggest(dict, sp, w) {             // свои формы словаря (по частоте) + Hunspell
   const lw = w.toLowerCase(), out = new Map();
-  for (const f in dict.F) { if (f[0] !== lw[0] && f[1] !== lw[1]) continue; const d = edLev(lw, f, 2); if (d <= 2) out.set(f, d*100000 + dict.F[f]) }
+  const srt = x => [...x].sort().join(""), sw = srt(lw);
+  for (const f in dict.F) { if (f[0] !== lw[0] && f[1] !== lw[1]) continue; const d = edLev(lw, f, 2);
+    if (d <= 2) { const e = dict.L[dict.F[f]]; out.set(f, (d - (srt(f) === sw ? 0.5 : 0))*1e6 + LVN.indexOf(e[1])*1e5 + (dict.F[f] % 1e5)) } }
   let r = [...out].sort((a, b) => a[1] - b[1]).slice(0, 5).map(x => edCap(w, x[0]));
   if (sp) try { r = r.concat(sp.suggest(w).slice(0, 4)) } catch (e) { }
   return [...new Set(r)].slice(0, 6);
@@ -467,7 +471,11 @@ function edDocx(title, text) {
 function edCtx(text, d) {
   const p = edParse(text, d.tag), out = rdAnalyse(d.dict, text).out, an = new Array(p.toks.length).fill(null); let k = 0;
   p.toks.forEach((t, i) => { if (t) an[i] = out[k++] });
-  return Object.assign(p, { an, dict: d.dict, morph: d.morph, simp: d.simp, tagModel: d.tag, sent: [] });
+  const ctx = Object.assign(p, { an, dict: d.dict, morph: d.morph, simp: d.simp, lex: d.lex, tagModel: d.tag, sent: [] });
+  // уровень и перевод — по части речи из разбора (saw: глагол → see A1, сущ. → «пила»; Essen / essen)
+  if (d.morph && d.tag) ctx.toks.forEach((t, i) => { if (i % 2 && an[i] && an[i].lv !== "") { const f = edInfo(ctx, i); if (f && f.lv) { an[i] = Object.assign({}, an[i], { lv: f.lv, e: [f.lemma, f.lv, f.ru, f.uk, f.en, (an[i].e || [])[5] || ""], pos: f.pos, info: f }) } } });
+  ctx.mwe = d.lex ? edMWE(ctx) : [];
+  return ctx;
 }
 
 /* ====================== интерфейс редактора ====================== */
@@ -478,14 +486,18 @@ const ETX = {
         sugg: "Варианты замены", hard: "Трудное место", split: "✂ Разбить на два", active: "↻ Сделать активным", noRule: "Правило не подходит — поправь вручную.", checking: "Проверяю орфографию…",
         issue: { long: "Длинное предложение", passive: "Пассив (действие без того, кто делает)", konj: "Сослагательное наклонение", sub: "Много придаточных", part: "Причастный оборот" },
         tip: { long: "Разбей на два-три коротких.", passive: "Скажи, кто делает: актив читается легче.", konj: "Если можно — скажи прямо, без «бы».", sub: "Вынеси придаточное в отдельное предложение.", part: "Замени оборот придаточным или отдельной фразой." },
-        legend: "зелёное — уже заменено · оранжевое — можно заменить (≈ — то же значение по словарю) · красное — проверь написание · ⚠ — трудная фраза", gram: "Грамматика", sure: "Заменить", check: "проверь согласование" },
+        legend: "зелёное — уже заменено · оранжевое — можно заменить (≈ — то же значение по словарю) · красное — проверь написание · ⚠ — трудная фраза", gram: "Грамматика", sure: "Заменить", check: "проверь согласование",
+        words: "📚 Слова по уровням", allLv: "🎨 Все уровни", noColor: "○ Без цвета", expr: "Выражения", syn: "Синонимы", lower: "проще", higher: "сложнее", allToTrain: "Все → в тренажёр",
+        times: "раз", parts: "в тексте", exprT: "Выражение", oneWord: "Одним словом", allL: "Все", colors: "🎨 Цвета уровней", toLv: "на уровень" },
   uk: { tab1: "📖 Читання", tab2: "✏️ Редактор", target: "Спростити до", go: "🪄 Спростити", undo: "↶", redo: "↷", edit: "✏️ Правити", done: "Готово", diff: "⇄ Було / стало",
         acceptAll: "✔ Прийняти все", rejectAll: "✖ Повернути оригінал", txt: "⬇ .txt", docx: "⬇ .docx", read: "Читабельність", asl: "слів у реченні", above: "слів вище рівня",
         none: "Простих замін не знайшлося — глянь підказки (помаранчеві) і важкі місця ⚠.", nDone: "Замінено слів", back: "↩ Повернути як було", own: "Своє слово…", spell: "Орфографія: можливо",
         sugg: "Варіанти заміни", hard: "Важке місце", split: "✂ Розбити на два", active: "↻ Зробити активним", noRule: "Правило не підходить — виправ вручну.", checking: "Перевіряю орфографію…",
         issue: { long: "Довге речення", passive: "Пасив (дія без того, хто її робить)", konj: "Умовний спосіб", sub: "Багато підрядних", part: "Дієприкметниковий зворот" },
         tip: { long: "Розбий на два-три коротких.", passive: "Скажи, хто робить: актив читається легше.", konj: "Якщо можна — скажи прямо, без «б».", sub: "Винеси підрядне в окреме речення.", part: "Заміни зворот підрядним чи окремою фразою." },
-        legend: "зелене — уже замінено · помаранчеве — можна замінити (≈ — те саме значення за словником) · червоне — перевір написання · ⚠ — важка фраза", gram: "Граматика", sure: "Замінити", check: "перевір узгодження" } };
+        legend: "зелене — уже замінено · помаранчеве — можна замінити (≈ — те саме значення за словником) · червоне — перевір написання · ⚠ — важка фраза", gram: "Граматика", sure: "Замінити", check: "перевір узгодження",
+        words: "📚 Слова за рівнями", allLv: "🎨 Усі рівні", noColor: "○ Без кольору", expr: "Вирази", syn: "Синоніми", lower: "простіше", higher: "складніше", allToTrain: "Усі → у тренажер",
+        times: "раз", parts: "у тексті", exprT: "Вираз", oneWord: "Одним словом", allL: "Усі", colors: "🎨 Кольори рівнів", toLv: "на рівень" } };
 const ET = () => ETX[L] || ETX.uk;
 const EDS = {};                                   // undo/redo по документам (в памяти вкладки)
 
@@ -494,8 +506,8 @@ async function viewEdit(id) {
   if (d.orig == null) { d.orig = d.text; docsSave(ds) }
   const st = EDS[id] = EDS[id] || { undo: [], redo: [], target: d.target || (LVN.indexOf(userCefr()) < 2 ? "A2" : "B1"), mode: "edit" };
   app().innerHTML = head() + `<p class="mute">${T.load}</p>`;
-  const tl = edTL(), [dict, [tag, morph, simp]] = await Promise.all([rdDict(), edLoad(tl)]);
-  const data = { dict, tag, morph, simp };
+  const tl = edTL(), [dict, [tag, morph, simp, lex]] = await Promise.all([rdDict(), edLoad(tl)]);
+  const data = { dict, tag, morph, simp, lex };
   const ctx = edCtx(d.text, data), ctx0 = edCtx(d.orig, data), me = st.target;
   const sp = ED.spell[tl] && await ED.spell[tl];
   // изменения относительно исходника → какие токены «зелёные» и что было
@@ -518,6 +530,7 @@ async function viewEdit(id) {
     html = ctx.toks.map((t, i) => {
       if (i % 2 === 0) return esc(t).replace(/\n/g, "<br>");
       const a = ctx.an[i] || {}, cls = ["ew"], k = sentOf[i];
+      if (a.lv) cls.push("lv-" + a.lv); if (ctx.mwe.some(m => m.idx.includes(i))) cls.push("mw");
       if (chgOf(i)) cls.push("chg");
       else if (a.lv && above(a.lv, me)) { ctx.sent = ctx.sents[k] || []; if (edOptions(ctx, i)) cls.push("sug"); else cls.push("up") }
       if (sp && !chgOf(i) && edMisspelled(ctx, sp, i)) cls.push("spl");
@@ -525,7 +538,7 @@ async function viewEdit(id) {
       return `<span class="${cls.join(" ")}" data-i="${i}">${esc(t)}</span>${lastOf.has(i) && issues[k] && issues[k].length ? `<button class="hsi" data-s="${k}" title="${esc(issues[k].map(x => E.issue[x]).join(", "))}">⚠</button>` : ""}`;
     }).join("");
   }
-  const lvBtns = ["A2", "B1", "B2"].map(l => `<button class="seg ${me === l ? "on" : ""}" data-t="${l}">${l}</button>`).join("");
+  const lvBtns = ["A1", "A2", "B1", "B2", "C1"].map(l => `<button class="seg ${me === l ? "on" : ""}" data-t="${l}">${l}</button>`).join("");
   app().innerHTML = head() + `<div class="rdhead"><a href="#/read/${id}" class="chip">←</a><b class="rdt">${esc(d.title)}</b></div>
     <div class="row rdtabs"><a class="tog" href="#/read/${id}">${E.tab1}</a><span class="tog on">${E.tab2}</span></div>
     <div class="edbar"><span class="mute">${E.target}</span>${lvBtns}<button class="main" id="eg">${E.go}</button>
@@ -536,7 +549,7 @@ async function viewEdit(id) {
     <div class="edstat"><span>${E.read}: <b>${r0.score}</b>${d.text !== d.orig ? ` → <b class="${r1.score >= r0.score ? "good" : "bad"}">${r1.score}</b>` : ""}/100</span>
       <span>Ø ${r1.asl} ${E.asl}</span><span>${Math.round(ctx0.an.filter(a => a && a.lv && above(a.lv, me)).length*100/(ctx0.an.filter(a => a && a.lv).length || 1))}%${d.text !== d.orig ? ` → <b>${Math.round(aboveN*100/allN)}%</b>` : ""} ${E.above} ${me}</span></div>
     ${st.mode === "text" ? `<textarea id="etx" class="edta">${esc(d.text)}</textarea><button class="main big" id="es">${E.done}</button>`
-      : `<div class="rdtext edtext ${st.mode}" id="erx">${html}</div><p class="mute small">${E.legend}</p>`}
+      : `<div class="rdtext edtext ${st.mode} ${st.colors === false ? "" : "colors"}" id="erx">${html}</div><p class="mute small">${E.legend} · <a href="#" id="ecol">${E.colors}</a></p>`}
     <div class="wpop" id="wpop"></div><p class="mute src">Universal Dependencies · WordNet · OpenThesaurus · Wiktionary · Hunspell (LibreOffice) · CEFR-J</p>`;
   const commit = (text, msg) => { if (text === d.text) { if (msg) toast(msg); return } st.undo.push(d.text); st.redo = []; d.text = text; d.target = st.target; docsSave(ds); if (msg) toast(msg); viewEdit(id) };
   $$(".seg[data-t]").forEach(b => b.onclick = () => { st.target = b.dataset.t; d.target = st.target; docsSave(ds); viewEdit(id) });
@@ -551,6 +564,7 @@ async function viewEdit(id) {
   $("#e1").onclick = () => edDownload((d.title || "text").slice(0, 40) + ".txt", new Blob([d.text], { type: "text/plain;charset=utf-8" }));
   $("#e2").onclick = () => edDownload((d.title || "text").slice(0, 40) + ".docx", edDocx(d.title || "", d.text));
   if (!sp && st.mode === "edit") { const n = $(".edstat"); n.insertAdjacentHTML("beforeend", `<span class="mute" id="esp">${E.checking}</span>`); edSpell(tl).then(s => { if (s && location.hash.endsWith(id + "/edit")) viewEdit(id); else if ($("#esp")) $("#esp").remove() }) }
+  if ($("#ecol")) $("#ecol").onclick = ev => { ev.preventDefault(); st.colors = st.colors === false; viewEdit(id) };
   const pop = $("#wpop"), close = () => pop.classList.remove("on");
   const box = $("#erx"); if (!box || st.mode !== "edit") return;
   box.onclick = e => {
@@ -570,21 +584,194 @@ async function viewEdit(id) {
     const i = +sp_.dataset.i, w = ctx.toks[i], a = ctx.an[i] || {}, c = chgOf(i), k = ctx.sents.findIndex(s => s.includes(i));
     ctx.sent = ctx.sents[k] || []; const o = edOptions(ctx, i);
     say(w);
-    const sk = edSepLemma(ctx, i);
-    const gram = edGrammar(morph, dict, w, ctx.tag[i], { sepKey: sk ? w.toLowerCase() + "|" + ctx.toks[sk[2]].toLowerCase() : null });
-    const e0 = a.e, tr = e0 ? ((L === "ru" ? e0[2] || e0[3] : e0[3] || e0[2]) || e0[4]) : "";
-    const alts = o ? o.alts.map((x, n) => { const f = edReplace(ctx, i, x, o); return f ? `<button class="alt ${x.tr ? "best" : ""}" data-n="${n}">${x.tr ? "≈ " : ""}${esc(f[i] || x.s)} <small class="lvb lv-${x.lv}">${x.lv}</small></button>` : `<button class="alt warn" disabled title="${E.check}">${esc(x.s === "*" ? x.lem : x.s)} <small>${x.lv}</small></button>` }).join("") : "";
+    const m = ctx.mwe.find(m => m.idx.includes(i)), mo = m ? edMWEOpts(ctx, m) : [];
+    const byLv = {}; (o ? o.alts : []).forEach((x, n) => { const f = edReplace(ctx, i, x, o); (byLv[x.lv] = byLv[x.lv] || []).push(f ? `<button class="alt ${x.tr ? "best" : ""}" data-n="${n}">${x.tr ? "≈ " : ""}${esc(f[i] || x.s)}</button>` : `<button class="alt warn" disabled title="${E.check}">${esc(x.s === "*" ? x.lem : x.s)}</button>`) });
+    const alts = LVN.filter(l => byLv[l]).map(l => `<div class="altrow"><span class="lvb lv-${l}">${E.toLv} ${l}</span>${byLv[l].join("")}</div>`).join("");
     const spl = sp && sp_.classList.contains("spl") ? edSuggest(dict, sp, w) : [];
-    pop.innerHTML = `<div class="wcard"><button class="x" id="wx">✕</button><div><b class="de">${esc(w)}</b> ${a.lv ? `<span class="lvb lv-${a.lv}">${T.lvl[a.lv]}</span>` : ""} ${tr ? `<span class="wtr">— ${esc(tr)}</span>` : ""}</div>
-      ${gram.length ? `<div class="gram"><small class="mute">${E.gram}</small>${gram.map(g => `<div>${esc(g)}</div>`).join("")}</div>` : ""}
+    pop.innerHTML = `<div class="wcard"><button class="x" id="wx">✕</button>${edWordCard(ctx, i)}
+      ${mo.length ? `<p class="mute">${E.exprT} → ${E.oneWord}:</p><div class="alts">${mo.map((x, n) => `<button class="alt best" data-m="${n}">${esc(x.s)} <small class="lvb lv-${x.lv}">${x.lv}</small></button>`).join("")}</div>` : ""}
       ${c ? `<p class="mute">«${esc(c.del.trim() || "—")}» → «${esc(c.ins.trim() || "—")}»</p><button class="ghost" id="wb">${E.back}</button>` : ""}
       ${spl.length ? `<p class="mute">${E.spell}:</p><div class="alts">${spl.map(s => `<button class="alt sp">${esc(s)}</button>`).join("")}</div>` : ""}
-      ${alts ? `<p class="mute">${E.sugg}:</p><div class="alts">${alts}</div>` : ""}
+      ${alts ? `<p class="mute">${E.sugg}:</p>${alts}` : ""}
       <div class="row" style="margin-top:8px"><input id="wo" placeholder="${E.own}" style="flex:1"><button class="ghost" id="wok">✓</button></div></div>`;
+    $$(".alt[data-m]").forEach(b => b.onclick = () => { close(); commit(edApply(ctx.toks, mo[+b.dataset.m].fix)) });
     pop.classList.add("on"); $("#wx").onclick = close;
     if ($("#wb")) $("#wb").onclick = () => { close(); commit(d.text.slice(0, c.a) + c.del + d.text.slice(c.b)) };
     $$(".alt[data-n]").forEach(b => b.onclick = () => { const x = o.alts[+b.dataset.n], f = edReplace(ctx, i, x, o); if (f) { close(); commit(edApply(ctx.toks, f)) } });
     $$(".alt.sp").forEach(b => b.onclick = () => { close(); commit(edApply(ctx.toks, { [i]: b.textContent })) });
     $("#wok").onclick = () => { const v = $("#wo").value.trim(); if (v) { close(); commit(edApply(ctx.toks, { [i]: v })) } };
   };
+}
+
+
+/* ---------- слово по части речи ---------- */
+function edLI(dict) { if (!dict.LI) { dict.LI = {}; dict.L.forEach((r, k) => { if (!(r[0] in dict.LI)) dict.LI[r[0]] = k }) } return dict.LI }
+const UPL = { NOUN: "N", PROPN: "N", VERB: "V", AUX: "V", ADJ: "A", ADV: "A" };
+function edInfo(ctx, i) {
+  const { toks, tag, morph, dict, lex } = ctx, w = toks[i], lw = w.toLowerCase(), t = tag[i], de = edTL() === "de", LI = edLI(dict);
+  const up = t === "PROPN" ? "NOUN" : t === "AUX" ? "VERB" : t, letter = UPL[t];
+  let lemma = null; const sk = edSepLemma(ctx, i); if (sk) lemma = sk[0];
+  if (!letter) {                                                  // служебные слова: лемма = форма, перевод — по части речи
+    const pe = lex && lex.P && lex.P[lw] && lex.P[lw][up]; if (!pe) return null;
+    const k = dict.F[lw], e = k === undefined ? null : dict.L[k];
+    return { lemma: w === "I" ? "I" : lw, pos: up, ru: pe[0], uk: pe[1], en: e ? e[4] : "", lv: pe[2] };
+  }
+  if (!lemma && morph && letter) {
+    const rs = (morph.f[lw] || []).filter(r => r[1] === letter || (letter === "V" && r[1] === "X"));
+    const lems = [...new Set(rs.map(r => de ? (dict.L[r[0]] || [])[0] : r[0]).filter(Boolean))];
+    const lvOf = l => { const k = LI[l] ?? dict.F[l.toLowerCase()]; return k === undefined ? 9 : LVN.indexOf(dict.L[k][1]) };
+    lemma = lems.sort((a, b) => lvOf(a) - lvOf(b))[0] || null;
+  }
+  if (!lemma) return null;
+  const pe = lex && lex.P && lex.P[lemma] && lex.P[lemma][up];
+  const k = LI[lemma] ?? dict.F[lemma.toLowerCase()], e = k === undefined ? null : dict.L[k];
+  if (!e && !pe) return null;
+  return { lemma, pos: up, ru: pe ? pe[0] : e[2], uk: pe ? pe[1] : e[3], en: e ? e[4] : "", lv: pe ? pe[2] : e[1], sep: !!sk };
+}
+
+/* ---------- устойчивые выражения, в том числе с разрывом (turn … off, nimmt … in Kauf, make up his mind) ---------- */
+const POSS = /^(my|your|his|her|its|our|their|one's|mein|dein|sein|ihr|unser|euer|ihre?)(e|en|em|er|es)?$/i;
+const REFL = /^(myself|yourself|himself|herself|itself|ourselves|yourselves|themselves|oneself|mich|dich|sich|uns|euch|mir|dir)$/i;
+const PHW = /^(someone|somebody|something|sb|sth|jemand|jemanden|jemandem|jemandes|etwas|etw\.?)$/i;
+function edMWEIndex(ctx) {
+  const tl = edTL(); if (ED.mwe[tl]) return ED.mwe[tl];
+  const { lex, morph, dict } = ctx, by = new Map(), pats = [], de = tl === "de";
+  const isV = w => (morph.f[w] || []).some(r => r[1] === "V" && (de ? (dict.L[r[0]] || [])[0] === w : r[0] === w) && (de ? /Inf/.test(r[2]) : /VB\b|VB$|VB\|/.test(r[2] + "|")));
+  lex.X.forEach((x, id) => {
+    const ws = x[0].split(" ").map(w => w.toLowerCase()); if (ws.length < 2) return;
+    if (!de && !(x[1] || x[2])) return;                                  // en: только выражения с переводом
+    let v = null, vpos = -1;
+    if (!de && isV(ws[0])) { v = ws[0]; vpos = 0 } else if (de && isV(ws[ws.length - 1])) { v = ws[ws.length - 1]; vpos = ws.length - 1 }
+    const seq = ws.map((w, k) => k === vpos ? null : PHW.test(w) ? { t: "PH" } : w === "sich" || w === "oneself" ? { t: "R" } : /^(one's|seinen|seine|seinem|seiner)$/.test(w) ? { t: "PO" } : { t: "L", w }).filter(Boolean);
+    while (seq.length && seq[0].t !== "L") seq.shift();
+    if (!seq.length || (!v && seq.filter(x => x.t === "L").length < 2)) return;
+    const p = { id, v, seq, refl: ws.includes("sich") || ws.includes("oneself") }; pats.push(p);
+    const a = seq[0].w; if (!by.has(a)) by.set(a, []); by.get(a).push(p);
+  });
+  return ED.mwe[tl] = { by, pats };
+}
+function edMWE(ctx) {
+  if (!ctx.lex || !ctx.lex.X || !ctx.morph) return [];
+  const { toks, tag, morph, dict, lex } = ctx, de = edTL() === "de", ix = edMWEIndex(ctx), res = [], used = new Set();
+  const vLem = i => (morph.f[toks[i].toLowerCase()] || []).filter(r => r[1] === "V" || r[1] === "X").map(r => de ? (dict.L[r[0]] || [])[0] : r[0]);
+  for (const s of ctx.sents) {
+    const W = s.map(i => toks[i].toLowerCase()), found = [];
+    // клауза: до запятой/точки с запятой
+    const cl = []; let c = 0; s.forEach((i, k) => { cl[k] = c; if (/[,;:]/.test(toks[i + 1] || "")) c++ });
+    for (let p = 0; p < s.length; p++) {
+      for (const pt of (ix.by.get(W[p]) || [])) {
+        let q = p, ok = true, idx = [];
+        for (let j = 0; j < pt.seq.length && ok; j++) {
+          const it = pt.seq[j];
+          if (it.t === "L") { if (W[q] === it.w) { idx.push(s[q]); q++ } else ok = false }
+          else if (it.t === "PO") { if (POSS.test(W[q] || "")) { idx.push(s[q]); q++ } else ok = false }
+          else if (it.t === "R") { if (REFL.test(W[q] || "")) { idx.push(s[q]); q++ } else if (!de) ok = false }
+          else { const nx = pt.seq[j + 1]; if (!nx) { q++; continue } let g = 1; while (g <= 4 && W[q + g] !== nx.w) g++; if (g > 4) ok = false; else q += g }
+        }
+        if (!ok) continue;
+        let vi = -1;
+        if (pt.v) {
+          if (de) { for (let k = 0; k < s.length; k++) if (cl[k] === cl[p] && !idx.includes(s[k]) && vLem(s[k]).includes(pt.v)) { vi = k; break } }
+          else for (let k = p - 1; k >= Math.max(0, p - 5); k--) { if (vLem(s[k]).includes(pt.v)) { vi = k; break } if (cl[k] !== cl[p]) break }
+          if (vi < 0) continue;
+          if (!de && p - vi > 1 && pt.seq.length === 1 && !/VPART|ADV/.test(tag[s[p]])) continue;     // частица после дополнения — не предлог
+          idx.unshift(s[vi]);
+        }
+        if (de && pt.refl && !s.some((i, k) => cl[k] === cl[p] && REFL.test(W[k]))) continue;
+        found.push({ x: lex.X[pt.id], idx, v: vi >= 0 ? s[vi] : null, gap: vi >= 0 && Math.abs(p - vi) > 1 });
+      }
+    }
+    found.sort((a, b) => b.idx.length - a.idx.length || (a.x[3] < b.x[3] ? -1 : 1));
+    for (const f of found) { if (f.idx.some(i => used.has(i))) continue; f.idx.forEach(i => used.add(i)); res.push(f) }
+  }
+  return res;
+}
+/* замена выражения одним словом: глагол — в той же форме, остальные слова выражения уходят */
+function edMWEOpts(ctx, m) {
+  const X = ctx.simp && ctx.simp.X; if (!X || !m.v) return [];
+  const e = m.x[0], de = edTL() === "de";
+  const cs = X[e] || X[e.replace(/^(etwas|jemanden) /, "")] || X[e.replace(/^(to )/, "")] || [];
+  if (de && /\bsich\b/.test(e)) return [];
+  return cs.map(([c, lv]) => { const f = edMWEFix(ctx, m, c); return f ? { s: f[m.v], lem: c, lv, fix: f } : null }).filter(Boolean);
+}
+function edMWEFix(ctx, m, cand) {
+  const { toks, morph, dict } = ctx, de = edTL() === "de", vw = toks[m.v].toLowerCase(), fix = {};
+  if (de) {
+    const LI = edLI(dict), ci = LI[cand]; if (ci === undefined) return null;
+    const vl = m.x[0].split(" ").pop(), r = (morph.f[vw] || []).find(r => r[1] === "V" && (dict.L[r[0]] || [])[0] === vl); if (!r) return null;
+    const codes = r[2].split("|"), forms = new Set(codes.map(c => edVerbForm(ctx, ci, c)));
+    if (forms.size !== 1 || forms.has(null)) return null;
+    fix[m.v] = edCap(toks[m.v], [...forms][0]);
+  } else {
+    const rs = (morph.f[vw] || []).filter(r => r[1] === "V"), tags = [...new Set(rs.flatMap(r => r[2].split("|")))];
+    let tg = tags.length === 1 ? tags[0] : null;
+    if (!tg) {                                                // put / set / cut: время — по соседям
+      const pv = (toks[m.v - 2] || "").toLowerCase(), pv2 = (toks[m.v - 4] || "").toLowerCase();
+      tg = /^(to|will|would|can|could|should|must|may|might|do|does|did|let|n't)$/.test(pv) ? "VB" : /^(has|have|had|been|be|is|are|was|were|being)$/.test(pv) || /^(has|have|had)$/.test(pv2) ? "VBN" : tags.includes("VBD") ? "VBD" : tags[0];
+    }
+    const f = edEnForm(ctx, cand, tg) || (tg === "VB" || tg === "VBP" ? cand : null); if (!f) return null;
+    fix[m.v] = edCap(toks[m.v], f);
+  }
+  m.idx.forEach(i => { if (i !== m.v) fix[i] = "" });
+  return fix;
+}
+
+
+/* ---------- карточка слова (чтение и редактор): выражение, часть речи, перевод, грамматика, синонимы всех уровней ---------- */
+function edSyn(ctx, lemma, pos) {
+  const { lex, dict } = ctx, LI = edLI(dict), out = new Map();
+  for (const [w, lv] of ((lex && lex.S && (lex.S[lemma + "|" + pos] || lex.S[lemma + "|" + (pos === "ADV" ? "ADJ" : pos)])) || [])) out.set(w, lv);
+  return [...out].map(([w, lv]) => { const k = LI[w] ?? dict.F[w.toLowerCase()], e = k === undefined ? null : dict.L[k]; return { w, lv: e ? e[1] : lv, tr: e ? ((L === "ru" ? e[2] || e[3] : e[3] || e[2]) || e[4] || "").split(",")[0] : "" } })
+    .sort((a, b) => LVN.indexOf(a.lv) - LVN.indexOf(b.lv));
+}
+function edWordCard(ctx, i, o = {}) {
+  const T = RT(), E = ET(), g = gl(), a = ctx.an[i] || {}, w = ctx.toks[i], f = a.info || {}, e = a.e;
+  let h = "";
+  const m = ctx.mwe.find(m => m.idx.includes(i));
+  if (m) { const tr = (L === "ru" ? m.x[1] || m.x[2] : m.x[2] || m.x[1]);
+    h += `<div class="mwcard"><small class="mute">${E.exprT}${m.gap ? " ↔" : ""}</small><div><b class="de">${esc(m.x[0])}</b> <span class="lvb lv-${m.x[3]}">${m.x[3]}</span></div>
+      <div class="wtr">${esc(tr || m.x[4] || "")}</div>${tr && m.x[4] && tl0() === "en" ? `<div class="mute small">${esc(m.x[4])}</div>` : ""}<div class="mute small">${E.parts}: ${m.idx.map(k => esc(ctx.toks[k])).join(" … ")}</div></div>` }
+  if (!e) return h + `<b class="de">${esc(w)}</b><p class="mute">${T.noTr}</p>`;
+  const [lem, lv, ru, uk, en, simp0] = e, tr = (L === "ru" ? ru || uk : uk || ru) || en, pos = a.pos || ctx.tag[i];
+  const sk = edSepLemma(ctx, i), gram = edGrammar(ctx.morph, ctx.dict, w, ctx.tag[i], { sepKey: sk ? w.toLowerCase() + "|" + ctx.toks[sk[2]].toLowerCase() : null });
+  const syn = edSyn(ctx, lem, pos === "PROPN" ? "NOUN" : pos === "AUX" ? "VERB" : pos), L0 = LVN.indexOf(lv);
+  h += `<div><b class="de">${esc(lem)}</b> <span class="lvb lv-${lv}">${T.lvl[lv] || lv}</span> <small class="mute">${esc(g[pos] || pos || "")}</small>${a.part ? ` <small class="mute">(${T.part})</small>` : ""}</div>
+    <div class="wtr">${esc(tr || T.noTr)}</div>
+    ${gram.length ? `<div class="gram"><small class="mute">${E.gram}</small>${gram.map(x => `<div>${esc(x)}</div>`).join("")}</div>` : ""}
+    ${syn.length ? `<div class="syn"><small class="mute">${E.syn}</small><div>${syn.map(x => `<span class="sy lv-${x.lv}" title="${esc(x.tr)}">${LVN.indexOf(x.lv) < L0 ? "↓" : LVN.indexOf(x.lv) > L0 ? "↑" : "="} ${esc(x.w)} <small>${x.lv}</small></span>`).join("")}</div></div>` : (simp0 ? `<div class="mute">${T.easier}: <b class="de">${esc(simp0)}</b></div>` : "")}
+    ${o.own ? `<div class="row" style="margin-top:8px">${sayBtn(lem)}<span style="flex:1"></span>${o.own.has(lem) ? `<span class="mute">✓ ${T.added}</span>` : `<button class="main" id="wadd">${T.toTrain}</button>`}</div>` : ""}`;
+  return h;
+}
+const tl0 = () => edTL();
+
+/* ---------- «Слова по уровням»: каждое слово текста — по уровням, с переводом и синонимами любого уровня ---------- */
+async function viewWords(id, only) {
+  const T = RT(), E = ET(), g = gl(), ds = docsLoad(), d = ds.find(x => x.id === id); if (!d) { location.hash = "#/read"; return }
+  app().innerHTML = head() + `<p class="mute">${T.load}</p>`;
+  const tl = edTL(), dict = await rdDict(), [tag, morph, simp, lex] = await edLoad(tl);
+  const ctx = edCtx(d.text, { dict, tag, morph, simp, lex }), byK = new Map();
+  ctx.toks.forEach((t, i) => { if (!(i % 2)) return; const a = ctx.an[i]; if (!a || !a.lv || !a.e) return;
+    const pos = a.pos || ctx.tag[i], k = a.e[0] + "|" + pos; if (!byK.has(k)) byK.set(k, { i, lem: a.e[0], pos, lv: a.lv, e: a.e, n: 0 }); byK.get(k).n++ });
+  const items = [...byK.values()], own = new Set((P.own || []).map(o => o.lemma));
+  const tab = only || "all", lvs = [...LVN, "x"].filter(l => items.some(x => x.lv === l));
+  const row = x => { const tr = (L === "ru" ? x.e[2] || x.e[3] : x.e[3] || x.e[2]) || x.e[4] || "", syn = edSyn(ctx, x.lem, x.pos === "PROPN" ? "NOUN" : x.pos === "AUX" ? "VERB" : x.pos), L0 = LVN.indexOf(x.lv);
+    ctx.sent = ctx.sents.find(s => s.includes(x.i)) || []; const op = edOptions(ctx, x.i); const low = op ? op.alts.map(a => ({ w: a.lem, lv: a.lv })) : [];
+    const all = new Map(); low.concat(syn).forEach(s => { if (s.w !== x.lem && !all.has(s.w)) all.set(s.w, s.lv) });
+    const chips = [...all].sort((a, b) => LVN.indexOf(a[1]) - LVN.indexOf(b[1])).map(([w, lv]) => `<span class="sy lv-${lv}">${LVN.indexOf(lv) < L0 ? "↓" : LVN.indexOf(lv) > L0 ? "↑" : "="} ${esc(w)} <small>${lv}</small></span>`).join("");
+    return `<div class="wl lv-${x.lv}"><div class="wlh"><b class="de">${esc(x.lem)}</b> <small class="mute">${esc(g[x.pos] || x.pos)}</small>${x.n > 1 ? ` <small class="mute">×${x.n}</small>` : ""}<span style="flex:1"></span>
+      ${own.has(x.lem) ? `<small class="mute">✓</small>` : `<button class="ghost wa" data-k="${esc(x.lem + "|" + x.pos)}">＋</button>`}</div><div class="wtr">${esc(tr)}</div>${chips ? `<div class="syn">${chips}</div>` : ""}</div>` };
+  let body = "";
+  if (tab === "X") body = ctx.mwe.length ? ctx.mwe.map(m => { const tr = (L === "ru" ? m.x[1] || m.x[2] : m.x[2] || m.x[1]), op = edMWEOpts(ctx, m);
+      return `<div class="wl lv-${m.x[3]}"><div class="wlh"><b class="de">${esc(m.x[0])}</b> <span class="lvb lv-${m.x[3]}">${m.x[3]}</span></div><div class="wtr">${esc(tr || m.x[4] || "")}</div>
+        <div class="mute small">${E.parts}: ${m.idx.map(k => esc(ctx.toks[k])).join(" … ")}</div>${op.length ? `<div class="syn">${op.map(o => `<span class="sy lv-${o.lv}">↓ ${esc(o.lem)} <small>${o.lv}</small></span>`).join("")}</div>` : ""}</div>` }).join("") : `<p class="mute">—</p>`;
+  else for (const l of lvs) { if (tab !== "all" && tab !== l) continue; const xs = items.filter(x => x.lv === l).sort((a, b) => a.lem.localeCompare(b.lem));
+    body += `<h3 class="wlhd lv-${l}">${T.lvl[l]} · ${xs.length} <button class="ghost wall" data-l="${l}">${E.allToTrain}</button></h3>` + xs.map(row).join("") }
+  app().innerHTML = head() + `<div class="rdhead"><a href="#/read/${id}" class="chip">←</a><b class="rdt">${esc(d.title)}</b></div>
+    <div class="row rdtabs"><a class="tog" href="#/read/${id}">${E.tab1}</a><a class="tog" href="#/read/${id}/edit">${E.tab2}</a><span class="tog on">${E.words}</span></div>
+    <div class="lvtabs"><a class="tog ${tab === "all" ? "on" : ""}" href="#/read/${id}/words">${E.allL}</a>${lvs.map(l => `<a class="tog lvt lv-${l} ${tab === l ? "on" : ""}" href="#/read/${id}/words/${l}">${T.lvl[l]} ${items.filter(x => x.lv === l).length}</a>`).join("")}
+      ${ctx.mwe.length ? `<a class="tog mwchip ${tab === "X" ? "on" : ""}" href="#/read/${id}/words/X">${E.expr} ${ctx.mwe.length}</a>` : ""}</div>
+    <p class="mute small">↓ ${E.lower} · ↑ ${E.higher}</p><div class="wlist">${body}</div>`;
+  const sentenceOf = i => { const s = ctx.sents.find(s => s.includes(i)) || [i]; return ctx.toks.slice(s[0], s[s.length - 1] + 2).join("").trim().slice(0, 160) };
+  $$(".wa").forEach(b => b.onclick = () => { const x = byK.get(b.dataset.k); if (x && ownAdd(x.e, sentenceOf(x.i))) { b.outerHTML = `<small class="mute">✓</small>`; toast("＋1 · " + T.own) } });
+  $$(".wall").forEach(b => b.onclick = () => { let n = 0; items.filter(x => x.lv === b.dataset.l).forEach(x => { if ((x.e[2] || x.e[3]) && ownAdd(x.e, sentenceOf(x.i))) n++ }); toast(`＋${n} · ${T.own}`); viewWords(id, only) });
 }

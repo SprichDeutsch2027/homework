@@ -127,6 +127,48 @@ for (const tl of ["en", "de"]) {
   yes("de docx — zip c document.xml", (() => { global.Blob = class { constructor(p) { this.p = p } }; const b = E.edDocx("T", "A\n\nB"); const buf = Buffer.concat(b.p.map(x => Buffer.from(x))); return buf.slice(0, 2).toString() === "PK" && buf.includes(Buffer.from("word/document.xml")) })());
 }
 
+// 2б. часть речи из разбора, выражения с разрывом, замены на любой уровень ниже
+{
+  const E = load("en");
+  const tr = (t, w, k = 0) => { const c = E.ctx(t); const is = c.toks.map((x, i) => i % 2 && x === w ? i : -1).filter(i => i > 0); const a = c.an[is[k]]; return a && a.e ? a.e[0] + ":" + (a.e[2] || "").split(",")[0] : null };
+  eq("en saw (глагол) → see", tr("I saw a saw in the garage.", "saw", 0), "see:видеть");
+  eq("en saw (сущ.) → пила", tr("I saw a saw in the garage.", "saw", 1), "saw:пила");
+  eq("en work (сущ.)", tr("The work is hard, but we work every day.", "work", 0), "work:работа");
+  eq("en work (глагол)", tr("The work is hard, but we work every day.", "work", 1), "work:работать");
+  eq("en a — артикль, а не «of»", tr("I have a dog.", "a"), "a:один");
+  eq("en the — артикль", tr("I see the dog.", "the"), "the:этот (артикль)");
+  const mw = t => { const c = E.ctx(t); return c.mwe.map(m => m.x[0] + "=" + m.idx.map(i => c.toks[i]).join(" ")) };
+  eq("en turn … off (разрыв)", mw("Please turn the light off before you leave."), ["turn off=turn off"]);
+  eq("en make up her mind", mw("She finally made up her mind."), ["make up one's mind=made up her mind"]);
+  eq("en look for", mw("He looked for his keys everywhere."), ["look for=looked for"]);
+  eq("en find out", mw("I found out the truth yesterday."), ["find out=found out"]);
+  eq("en предлог — не частица: put the cup on", mw("He put the cup on the table."), []);
+  const mo = (t, k = 0) => { const c = E.ctx(t); const m = c.mwe[k]; return m ? E.edMWEOpts(c, m).map(o => E.edApply(c.toks, o.fix)) : [] };
+  yes("en put … off → postpone", mo("We have to put the meeting off until Friday.", 1).includes("We have to postpone the meeting until Friday."));
+  yes("en made up her mind → decided", mo("She finally made up her mind.").includes("She finally decided."));
+  yes("en found out → discovered", mo("I found out the truth yesterday.").includes("I discovered the truth yesterday."));
+  const opt = (t, w) => { const c = E.ctx(t); const i = c.toks.findIndex((x, k) => k % 2 && x === w); c.sent = c.sents[0]; const o = E.edOptions(c, i); return o ? [...new Set(o.alts.map(a => a.lv))] : [] };
+  yes("en B2 → варианты ниже B2 (B1/A2/A1)", opt("He squandered his money.", "squandered").every(l => ["A1", "A2", "B1"].includes(l)) && opt("He squandered his money.", "squandered").length > 0);
+  yes("en A2 тоже можно упростить до A1", (() => { const c = E.ctx("We will purchase a car."); return E.edSimplify(c, "A1").text !== "We will purchase a car." || opt("We will purchase a car.", "purchase").length > 0 })());
+  yes("en уровень есть у A1-слов (для цвета)", (() => { const c = E.ctx("I like my dog."); return c.sents[0].every(i => c.an[i] && c.an[i].lv) })());
+}
+{
+  const E = load("de");
+  const tr = (t, w) => { const c = E.ctx(t); const i = c.toks.findIndex((x, k) => k % 2 && x === w); const a = c.an[i]; return a && a.e ? a.e[0] + ":" + (a.e[2] || "").split(",")[0] : null };
+  eq("de Essen (сущ.)", tr("Das Essen schmeckt gut, wir essen gern.", "Essen"), "Essen:еда");
+  eq("de essen (глагол)", tr("Das Essen schmeckt gut, wir essen gern.", "essen"), "essen:есть");
+  eq("de fing … an → anfangen", tr("Sie fing gestern mit der Arbeit an.", "fing"), "anfangen:начинать");
+  const mw = t => { const c = E.ctx(t); return c.mwe.map(m => m.x[0] + "=" + m.idx.map(i => c.toks[i]).join(" ")) };
+  eq("de nimmt … in Kauf", mw("Er nimmt das Risiko in Kauf."), ["etwas in Kauf nehmen=nimmt in Kauf"]);
+  eq("de in Kauf genommen (Perfekt)", mw("Wir haben das Risiko in Kauf genommen."), ["etwas in Kauf nehmen=genommen in Kauf"]);
+  eq("de придаточное: in Kauf nimmt", mw("Weil er das Risiko in Kauf nimmt, bleibt er."), ["etwas in Kauf nehmen=nimmt in Kauf"]);
+  eq("de auf die Nerven gehen", mw("Das geht mir auf die Nerven."), ["auf die Nerven gehen=geht auf die Nerven"]);
+  const mo = t => { const c = E.ctx(t); const m = c.mwe[0]; return m ? E.edMWEOpts(c, m).map(o => E.edApply(c.toks, o.fix)) : [] };
+  yes("de nimmt das Risiko in Kauf → akzeptiert", mo("Er nimmt das Risiko in Kauf.").includes("Er akzeptiert das Risiko."));
+  yes("de in Kauf genommen → akzeptiert (Partizip)", mo("Wir haben das Risiko in Kauf genommen.").includes("Wir haben das Risiko akzeptiert."));
+  yes("de придаточное → akzeptiert в конце", mo("Weil er das Risiko in Kauf nimmt, bleibt er.").includes("Weil er das Risiko akzeptiert, bleibt er."));
+}
+
 // 3. массовая проверка на корпусе: каждая замена — то же место в предложении, та же часть речи после повторного разбора,
 //    у немецких существительных артикль подходит к роду замены
 for (const tl of ["en", "de"]) {
