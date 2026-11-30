@@ -157,6 +157,7 @@ function viewRead(parts) {
   if (parts[1] === "new") return viewReadNew();
   if (parts[1] && parts[2] === "edit") return viewEdit(parts[1]);
   if (parts[1] && parts[2] === "words") return viewWords(parts[1], parts[3]);
+  if (parts[1] && parts[2] === "sent") return viewSent(parts[1], parts[3]);
   if (parts[1]) return viewDoc(parts[1]);
   const T = RT(), ds = docsLoad();
   app().innerHTML = head() + `<h1>📖 ${T.title}</h1>
@@ -188,9 +189,9 @@ async function viewDoc(id) {
   const T = RT(), E = ET(), ds = docsLoad(), d = ds.find(x => x.id === id); if (!d) { location.hash = "#/read"; return }
   app().innerHTML = head() + `<p class="mute">${T.load}</p>`;
   const tl = P.tl || "de", dict = await rdDict(), [tag, morph, simp, lex] = await edLoad(tl), me = userCefr();
-  const ctx = edCtx(d.text, { dict, tag, morph, simp, lex }), toks = ctx.toks, an = ctx.an;
-  const cnt = { A1: 0, A2: 0, B1: 0, B2: 0, C1: 0, C2: 0, x: 0 }; an.forEach(a => { if (a && a.lv && a.lv in cnt) cnt[a.lv]++ });
-  const all = Object.values(cnt).reduce((a, b) => a + b, 0) || 1, easy = Math.round(LVN.filter(l => !above(l, me)).reduce((a, l) => a + cnt[l], 0)*100/all);
+  const ctx = edCtx(d.text, { dict, tag, morph, simp, lex }), toks = ctx.toks, an = ctx.an, known = edKnown(), isKn = a => a && a.e && known.has(a.e[0]);
+  const cnt = { A1: 0, A2: 0, B1: 0, B2: 0, C1: 0, C2: 0, x: 0 }; let kn = 0; an.forEach(a => { if (a && a.lv && a.lv in cnt) { cnt[a.lv]++; if (isKn(a) && above(a.lv, me)) kn++ } });
+  const all = Object.values(cnt).reduce((a, b) => a + b, 0) || 1, easy = Math.round((LVN.filter(l => !above(l, me)).reduce((a, l) => a + cnt[l], 0) + kn)*100/all);
   if (d.n !== all || d.easy !== easy) { d.n = all; d.easy = easy; docsSave(ds) }
   // тяжёлые фразы: предложения, где больше всего слов выше уровня
   const heavy = new Set(), rate = ctx.sents.map(s => { const w = s.filter(i => an[i] && an[i].lv); return w.length >= 4 ? w.filter(i => above(an[i].lv, me)).length/w.length : 0 });
@@ -200,36 +201,33 @@ async function viewDoc(id) {
   // «Проще»: безопасные замены редактора (разбор частей речи, согласование, самопроверка)
   const r = simp ? edSimplify(ctx, me) : { fix: {} }, rep = new Set(Object.keys(r.fix).filter(i => i % 2 && r.fix[i] !== "").map(Number));
   const disp = toks.map((t, i) => i in r.fix ? r.fix[i] : t); Object.keys(r.fix).forEach(i => { if (r.fix[i] === "" && i > 0) disp[i - 1] = disp[i - 1].replace(/\s+$/, "") });
-  const view = d.view || "all";
+  const view = d.view || "all", gloss = !!d.gloss;
   const render = sm => toks.map((t, i) => { const tx = sm ? disp[i] : t;
     if (i % 2 === 0) return `<span class="${heavy.has(i) ? "hv" : ""}">${esc(tx).replace(/\n/g, "<br>")}</span>`;
-    const a = an[i] || {}, cls = ["rw"]; if (a.lv) cls.push("lv-" + a.lv); if (a.lv && above(a.lv, me)) cls.push("up");
+    const a = an[i] || {}, cls = ["rw"]; if (a.lv) cls.push("lv-" + a.lv); if (a.lv && above(a.lv, me)) cls.push("up"); if (isKn(a)) cls.push("kn");
     if (a.e && own.has(a.e[0])) cls.push("mine"); if (heavy.has(i)) cls.push("hv"); if (sm && rep.has(i)) cls.push("sw"); if (i in mwOf) cls.push("mw");
-    return `<span class="${cls.join(" ")}" data-i="${i}"${sm && rep.has(i) ? ` title="${esc(t)}"` : ""}>${esc(tx)}</span>` }).join("");
+    const sp = `<span class="${cls.join(" ")}" data-i="${i}"${sm && rep.has(i) ? ` title="${esc(t)}"` : ""}>${esc(tx)}</span>`;
+    return gloss && !sm ? edRuby(ctx, i, sp, me, known) : sp }).join("");
   const bar = [...LVN, "x"].map(l => cnt[l] ? `<i class="lv-${l}" style="flex:${cnt[l]}" title="${T.lvl[l]} · ${cnt[l]}"></i>` : "").join("");
   const VW = { all: E.allLv, hard: "✨ " + T.hard, off: E.noColor };
   app().innerHTML = head() + `<div class="rdhead"><a href="#/read" class="chip">←</a><b class="rdt" contenteditable="true" id="dt">${esc(d.title)}</b><button class="ghost" id="ddel">🗑</button></div>
     <div class="row rdtabs"><span class="tog on">${E.tab1}</span><a class="tog" href="#/read/${id}/edit">${E.tab2}</a><a class="tog" href="#/read/${id}/words">${E.words}</a></div>
     <div class="lvbar">${bar}</div><div class="lvleg">${[...LVN, "x"].map(l => cnt[l] ? `<a class="lv-${l}" href="#/read/${id}/words/${l}">${T.lvl[l]} ${cnt[l]}</a>` : "").join("")}${ctx.mwe.length ? `<a class="mwchip" href="#/read/${id}/words/X">${E.expr} ${ctx.mwe.length}</a>` : ""}<b>${easy}% ${T.mine}</b></div>
-    <div class="row rdtools"><button class="tog on" id="tg1">${VW[view]}</button><button class="tog" id="tg2">🔥 ${T.phrases}</button>${rep.size ? `<button class="tog" id="tg3">🪄 ${T.simp} · ${rep.size}</button><button class="ghost" id="cpy" hidden>📋</button>` : ""}<span style="flex:1"></span><button class="ghost" id="addall">${T.addAll}</button></div>
-    <div class="rdtext v-${view}" id="rtx">${render(false)}</div><div class="wpop" id="wpop"></div>`;
+    <div class="row rdtools"><button class="tog on" id="tg1">${VW[view]}</button><button class="tog ${gloss ? "on" : ""}" id="tg4">${E.gloss}</button><button class="tog" id="tg2">🔥 ${T.phrases}</button>${rep.size ? `<button class="tog" id="tg3">🪄 ${T.simp} · ${rep.size}</button><button class="ghost" id="cpy" hidden>📋</button>` : ""}</div>
+    <div class="row rdtools"><button class="ghost" id="tg5">${E.aloud}</button><a class="ghost btn" href="#/read/${id}/sent/${d.pos || 0}">${E.bySent}</a><span style="flex:1"></span><button class="ghost" id="addall">${T.addAll}</button>${(P.own || []).length ? `<a class="main btn" href="#/own">${E.learn}</a>` : ""}</div>
+    <div class="rdtext v-${view} ${gloss ? "gl" : ""}" id="rtx">${render(false)}</div><p class="mute small">${E.hint}</p><div class="wpop" id="wpop"></div>`;
   $("#dt").onblur = () => { d.title = $("#dt").textContent.trim() || d.title; docsSave(ds) };
   $("#ddel").onclick = () => { if (confirm(T.del)) { docsSave(ds.filter(x => x.id !== id)); location.hash = "#/read" } };
   $("#tg1").onclick = () => { const nx = { all: "hard", hard: "off", off: "all" }[d.view || "all"]; d.view = nx; docsSave(ds); $("#rtx").className = "rdtext v-" + nx; $("#tg1").textContent = VW[nx] };
   $("#tg2").onclick = () => { $("#tg2").classList.toggle("on"); $("#rtx").classList.toggle("heavy") };
+  $("#tg4").onclick = () => { d.gloss = !d.gloss; docsSave(ds); viewDoc(id) };
+  $("#tg5").onclick = () => edAloud(ctx, $("#rtx"), 0, $("#tg5"));
   if ($("#tg3")) $("#tg3").onclick = () => { const on = $("#tg3").classList.toggle("on"); $("#rtx").innerHTML = render(on); $("#cpy").hidden = !on };
   if ($("#cpy")) $("#cpy").onclick = () => { navigator.clipboard && navigator.clipboard.writeText(disp.join("")).then(() => toast("📋 ✓")) };
   const sentenceOf = i => { const s = ctx.sents.find(s => s.includes(i)) || [i]; return toks.slice(s[0], s[s.length - 1] + 2).join("").trim().slice(0, 160) };
   const addWord = i => { const a = an[i]; return a && a.e ? ownAdd(a.e, sentenceOf(i)) : false };
-  $("#addall").onclick = () => { let n = 0; toks.forEach((t, i) => { const a = an[i]; if (i % 2 && a && a.lv && above(a.lv, me) && a.e && (a.e[2] || a.e[3]) && n < 40 && addWord(i)) n++ }); toast(`＋${n} · ${T.own}`); viewDoc(id) };
-  $("#rtx").onclick = e => {
-    const sp = e.target.closest(".rw"); if (!sp) return; const i = +sp.dataset.i, pop = $("#wpop");
-    $$(".rw.sel").forEach(x => x.classList.remove("sel")); sp.classList.add("sel"); say(toks[i]);
-    if (i in mwOf) ctx.mwe[mwOf[i]].idx.forEach(k => { const el = $(`.rw[data-i="${k}"]`); if (el) el.classList.add("sel") });
-    pop.innerHTML = `<div class="wcard"><button class="x" id="wx">✕</button>${edWordCard(ctx, i, { own })}</div>`;
-    pop.classList.add("on"); $("#wx").onclick = () => { pop.classList.remove("on"); $$(".rw.sel").forEach(x => x.classList.remove("sel")) };
-    if ($("#wadd")) $("#wadd").onclick = () => { if (addWord(i)) { const lem = an[i].e[0]; own.add(lem); $$(".rw").forEach(x => { const o = an[+x.dataset.i]; if (o && o.e && o.e[0] === lem) x.classList.add("mine") }); $("#wadd").outerHTML = `<span class="mute">✓ ${T.added}</span>` } };
-  };
+  $("#addall").onclick = () => { let n = 0; toks.forEach((t, i) => { const a = an[i]; if (i % 2 && a && a.lv && above(a.lv, me) && !isKn(a) && a.e && (a.e[2] || a.e[3]) && n < 40 && addWord(i)) n++ }); toast(`＋${n} · ${T.own}`); viewDoc(id) };
+  edCardBind(ctx, $("#rtx"), $("#wpop"), own, () => viewDoc(id));
 }
 /* ---------- «Свой вокабуляр» ---------- */
 const CEFR2LV = { A1: "A1", A2: "A2", B1: "B1", B2: "B2-C1", C1: "B2-C1", C2: "B2-C1" };

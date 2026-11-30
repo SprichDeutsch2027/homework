@@ -488,7 +488,10 @@ const ETX = {
         tip: { long: "Разбей на два-три коротких.", passive: "Скажи, кто делает: актив читается легче.", konj: "Если можно — скажи прямо, без «бы».", sub: "Вынеси придаточное в отдельное предложение.", part: "Замени оборот придаточным или отдельной фразой." },
         legend: "зелёное — уже заменено · оранжевое — можно заменить (≈ — то же значение по словарю) · красное — проверь написание · ⚠ — трудная фраза", gram: "Грамматика", sure: "Заменить", check: "проверь согласование",
         words: "📚 Слова по уровням", allLv: "🎨 Все уровни", noColor: "○ Без цвета", expr: "Выражения", syn: "Синонимы", lower: "проще", higher: "сложнее", allToTrain: "Все → в тренажёр",
-        times: "раз", parts: "в тексте", exprT: "Выражение", oneWord: "Одним словом", allL: "Все", colors: "🎨 Цвета уровней", toLv: "на уровень" },
+        times: "раз", parts: "в тексте", exprT: "Выражение", oneWord: "Одним словом", allL: "Все", colors: "🎨 Цвета уровней", toLv: "на уровень",
+        gloss: "🔤 Подстрочник", aloud: "▶ Вслух", stop: "■ Стоп", bySent: "🧩 По предложениям", sent: "Предложение", slow: "🐢", simpler: "Проще", literal: "Дословно",
+        known: "✓ Знаю", unknown: "Не знаю", learn: "🎓 Учить", newW: "＋ Новые слова → в тренажёр", phrase: "＋ Фраза → в тренажёр", trIn: "перевод (можно поправить)", saveB: "Сохранить",
+        knownN: "знакомых", none2: "Новых слов нет 👍", hint: "Выдели мышкой или пальцем несколько слов — их можно сразу добавить в тренажёр как фразу." },
   uk: { tab1: "📖 Читання", tab2: "✏️ Редактор", target: "Спростити до", go: "🪄 Спростити", undo: "↶", redo: "↷", edit: "✏️ Правити", done: "Готово", diff: "⇄ Було / стало",
         acceptAll: "✔ Прийняти все", rejectAll: "✖ Повернути оригінал", txt: "⬇ .txt", docx: "⬇ .docx", read: "Читабельність", asl: "слів у реченні", above: "слів вище рівня",
         none: "Простих замін не знайшлося — глянь підказки (помаранчеві) і важкі місця ⚠.", nDone: "Замінено слів", back: "↩ Повернути як було", own: "Своє слово…", spell: "Орфографія: можливо",
@@ -497,7 +500,10 @@ const ETX = {
         tip: { long: "Розбий на два-три коротких.", passive: "Скажи, хто робить: актив читається легше.", konj: "Якщо можна — скажи прямо, без «б».", sub: "Винеси підрядне в окреме речення.", part: "Заміни зворот підрядним чи окремою фразою." },
         legend: "зелене — уже замінено · помаранчеве — можна замінити (≈ — те саме значення за словником) · червоне — перевір написання · ⚠ — важка фраза", gram: "Граматика", sure: "Замінити", check: "перевір узгодження",
         words: "📚 Слова за рівнями", allLv: "🎨 Усі рівні", noColor: "○ Без кольору", expr: "Вирази", syn: "Синоніми", lower: "простіше", higher: "складніше", allToTrain: "Усі → у тренажер",
-        times: "раз", parts: "у тексті", exprT: "Вираз", oneWord: "Одним словом", allL: "Усі", colors: "🎨 Кольори рівнів", toLv: "на рівень" } };
+        times: "раз", parts: "у тексті", exprT: "Вираз", oneWord: "Одним словом", allL: "Усі", colors: "🎨 Кольори рівнів", toLv: "на рівень",
+        gloss: "🔤 Підрядник", aloud: "▶ Уголос", stop: "■ Стоп", bySent: "🧩 По реченнях", sent: "Речення", slow: "🐢", simpler: "Простіше", literal: "Дослівно",
+        known: "✓ Знаю", unknown: "Не знаю", learn: "🎓 Вчити", newW: "＋ Нові слова → у тренажер", phrase: "＋ Фраза → у тренажер", trIn: "переклад (можна виправити)", saveB: "Зберегти",
+        knownN: "знайомих", none2: "Нових слів немає 👍", hint: "Виділи мишкою чи пальцем кілька слів — їх можна одразу додати в тренажер як фразу." } };
 const ET = () => ETX[L] || ETX.uk;
 const EDS = {};                                   // undo/redo по документам (в памяти вкладки)
 
@@ -730,7 +736,8 @@ function edWordCard(ctx, i, o = {}) {
   const m = ctx.mwe.find(m => m.idx.includes(i));
   if (m) { const tr = (L === "ru" ? m.x[1] || m.x[2] : m.x[2] || m.x[1]);
     h += `<div class="mwcard"><small class="mute">${E.exprT}${m.gap ? " ↔" : ""}</small><div><b class="de">${esc(m.x[0])}</b> <span class="lvb lv-${m.x[3]}">${m.x[3]}</span></div>
-      <div class="wtr">${esc(tr || m.x[4] || "")}</div>${tr && m.x[4] && tl0() === "en" ? `<div class="mute small">${esc(m.x[4])}</div>` : ""}<div class="mute small">${E.parts}: ${m.idx.map(k => esc(ctx.toks[k])).join(" … ")}</div></div>` }
+      <div class="wtr">${esc(tr || m.x[4] || "")}</div>${tr && m.x[4] && tl0() === "en" ? `<div class="mute small">${esc(m.x[4])}</div>` : ""}<div class="mute small">${E.parts}: ${m.idx.map(k => esc(ctx.toks[k])).join(" … ")}</div>
+      ${o.own ? (o.own.has(m.x[0]) ? `<small class="mute">✓ ${T.added}</small>` : `<button class="ghost" id="wxadd">＋ ${T.toTrain.replace(/^＋\s*/, "")}</button>`) : ""}</div>` }
   if (!e) return h + `<b class="de">${esc(w)}</b><p class="mute">${T.noTr}</p>`;
   const [lem, lv, ru, uk, en, simp0] = e, tr = (L === "ru" ? ru || uk : uk || ru) || en, pos = a.pos || ctx.tag[i];
   const sk = edSepLemma(ctx, i), gram = edGrammar(ctx.morph, ctx.dict, w, ctx.tag[i], { sepKey: sk ? w.toLowerCase() + "|" + ctx.toks[sk[2]].toLowerCase() : null });
@@ -739,7 +746,7 @@ function edWordCard(ctx, i, o = {}) {
     <div class="wtr">${esc(tr || T.noTr)}</div>
     ${gram.length ? `<div class="gram"><small class="mute">${E.gram}</small>${gram.map(x => `<div>${esc(x)}</div>`).join("")}</div>` : ""}
     ${syn.length ? `<div class="syn"><small class="mute">${E.syn}</small><div>${syn.map(x => `<span class="sy lv-${x.lv}" title="${esc(x.tr)}">${LVN.indexOf(x.lv) < L0 ? "↓" : LVN.indexOf(x.lv) > L0 ? "↑" : "="} ${esc(x.w)} <small>${x.lv}</small></span>`).join("")}</div></div>` : (simp0 ? `<div class="mute">${T.easier}: <b class="de">${esc(simp0)}</b></div>` : "")}
-    ${o.own ? `<div class="row" style="margin-top:8px">${sayBtn(lem)}<span style="flex:1"></span>${o.own.has(lem) ? `<span class="mute">✓ ${T.added}</span>` : `<button class="main" id="wadd">${T.toTrain}</button>`}</div>` : ""}`;
+    ${o.own ? `<div class="row" style="margin-top:8px">${sayBtn(lem)}<button class="tog ${edKnown().has(lem) ? "on" : ""}" id="wkn">${E.known}</button><span style="flex:1"></span>${o.own.has(lem) ? `<span class="mute">✓ ${T.added}</span>` : `<button class="main" id="wadd">${T.toTrain}</button>`}</div>` : ""}`;
   return h;
 }
 const tl0 = () => edTL();
@@ -752,14 +759,14 @@ async function viewWords(id, only) {
   const ctx = edCtx(d.text, { dict, tag, morph, simp, lex }), byK = new Map();
   ctx.toks.forEach((t, i) => { if (!(i % 2)) return; const a = ctx.an[i]; if (!a || !a.lv || !a.e) return;
     const pos = a.pos || ctx.tag[i], k = a.e[0] + "|" + pos; if (!byK.has(k)) byK.set(k, { i, lem: a.e[0], pos, lv: a.lv, e: a.e, n: 0 }); byK.get(k).n++ });
-  const items = [...byK.values()], own = new Set((P.own || []).map(o => o.lemma));
+  const items = [...byK.values()], own = new Set((P.own || []).map(o => o.lemma)), kn = edKnown();
   const tab = only || "all", lvs = [...LVN, "x"].filter(l => items.some(x => x.lv === l));
   const row = x => { const tr = (L === "ru" ? x.e[2] || x.e[3] : x.e[3] || x.e[2]) || x.e[4] || "", syn = edSyn(ctx, x.lem, x.pos === "PROPN" ? "NOUN" : x.pos === "AUX" ? "VERB" : x.pos), L0 = LVN.indexOf(x.lv);
     ctx.sent = ctx.sents.find(s => s.includes(x.i)) || []; const op = edOptions(ctx, x.i); const low = op ? op.alts.map(a => ({ w: a.lem, lv: a.lv })) : [];
     const all = new Map(); low.concat(syn).forEach(s => { if (s.w !== x.lem && !all.has(s.w)) all.set(s.w, s.lv) });
     const chips = [...all].sort((a, b) => LVN.indexOf(a[1]) - LVN.indexOf(b[1])).map(([w, lv]) => `<span class="sy lv-${lv}">${LVN.indexOf(lv) < L0 ? "↓" : LVN.indexOf(lv) > L0 ? "↑" : "="} ${esc(w)} <small>${lv}</small></span>`).join("");
     return `<div class="wl lv-${x.lv}"><div class="wlh"><b class="de">${esc(x.lem)}</b> <small class="mute">${esc(g[x.pos] || x.pos)}</small>${x.n > 1 ? ` <small class="mute">×${x.n}</small>` : ""}<span style="flex:1"></span>
-      ${own.has(x.lem) ? `<small class="mute">✓</small>` : `<button class="ghost wa" data-k="${esc(x.lem + "|" + x.pos)}">＋</button>`}</div><div class="wtr">${esc(tr)}</div>${chips ? `<div class="syn">${chips}</div>` : ""}</div>` };
+      <button class="tog wk ${kn.has(x.lem) ? "on" : ""}" data-l="${esc(x.lem)}">${E.known}</button>${own.has(x.lem) ? `<small class="mute">✓</small>` : `<button class="ghost wa" data-k="${esc(x.lem + "|" + x.pos)}">＋</button>`}</div><div class="wtr">${esc(tr)}</div>${chips ? `<div class="syn">${chips}</div>` : ""}</div>` };
   let body = "";
   if (tab === "X") body = ctx.mwe.length ? ctx.mwe.map(m => { const tr = (L === "ru" ? m.x[1] || m.x[2] : m.x[2] || m.x[1]), op = edMWEOpts(ctx, m);
       return `<div class="wl lv-${m.x[3]}"><div class="wlh"><b class="de">${esc(m.x[0])}</b> <span class="lvb lv-${m.x[3]}">${m.x[3]}</span></div><div class="wtr">${esc(tr || m.x[4] || "")}</div>
@@ -773,5 +780,114 @@ async function viewWords(id, only) {
     <p class="mute small">↓ ${E.lower} · ↑ ${E.higher}</p><div class="wlist">${body}</div>`;
   const sentenceOf = i => { const s = ctx.sents.find(s => s.includes(i)) || [i]; return ctx.toks.slice(s[0], s[s.length - 1] + 2).join("").trim().slice(0, 160) };
   $$(".wa").forEach(b => b.onclick = () => { const x = byK.get(b.dataset.k); if (x && ownAdd(x.e, sentenceOf(x.i))) { b.outerHTML = `<small class="mute">✓</small>`; toast("＋1 · " + T.own) } });
-  $$(".wall").forEach(b => b.onclick = () => { let n = 0; items.filter(x => x.lv === b.dataset.l).forEach(x => { if ((x.e[2] || x.e[3]) && ownAdd(x.e, sentenceOf(x.i))) n++ }); toast(`＋${n} · ${T.own}`); viewWords(id, only) });
+  $$(".wk").forEach(b => b.onclick = () => { edSetKnown(b.dataset.l, b.classList.toggle("on")) });
+  $$(".wall").forEach(b => b.onclick = () => { let n = 0; items.filter(x => x.lv === b.dataset.l && !kn.has(x.lem)).forEach(x => { if ((x.e[2] || x.e[3]) && ownAdd(x.e, sentenceOf(x.i))) n++ }); toast(`＋${n} · ${T.own}`); viewWords(id, only) });
+}
+
+
+/* ====================== учебные инструменты «Чтива» ====================== */
+/* «Знаю»: личный список знакомых слов (по языку) — их не подсвечиваем, не подписываем и не отправляем в тренажёр */
+function edKnown() { P.known = P.known || {}; const tl = edTL(); P.known[tl] = P.known[tl] || []; return new Set(P.known[tl]) }
+function edSetKnown(lem, on) { const tl = edTL(), k = edKnown(); on ? k.add(lem) : k.delete(lem); P.known[tl] = [...k]; save(); if (typeof cloudSave === "function") cloudSave() }
+/* короткий перевод слова для подстрочника и «дословно» (первый вариант, без скобок) */
+function edGloss(ctx, i) {
+  const m = ctx.mwe.find(m => m.idx.includes(i));
+  if (m) { if (m.idx[0] !== i) return "↔"; const t = (L === "ru" ? m.x[1] || m.x[2] : m.x[2] || m.x[1]) || m.x[4] || ""; return t.split(/[,;]/)[0].replace(/\s*\(.*?\)/g, "").trim() }
+  const a = ctx.an[i]; if (!a || !a.e) return "";
+  return ((L === "ru" ? a.e[2] || a.e[3] : a.e[3] || a.e[2]) || a.e[4] || "").split(/[,;]/)[0].replace(/\s*\(.*?\)/g, "").trim();
+}
+/* чтение вслух по предложениям с подсветкой */
+const EDV = { run: false };
+function edSpeak(text, rate, end) {
+  if (!window.speechSynthesis) { end && end(); return }
+  try { const tl = edTL(), v = speechSynthesis.getVoices().find(x => x.lang.toLowerCase().startsWith(tl === "en" ? "en-us" : "de")) || speechSynthesis.getVoices().find(x => x.lang.toLowerCase().startsWith(tl));
+    const u = new SpeechSynthesisUtterance(text); u.lang = tl === "en" ? "en-US" : "de-DE"; if (v) u.voice = v; u.rate = rate || .9; u.onend = u.onerror = () => end && end(); speechSynthesis.speak(u) } catch (e) { end && end() }
+}
+function edAloud(ctx, root, from, btn) {
+  const E = ET(); if (EDV.run) { EDV.run = false; try { speechSynthesis.cancel() } catch (e) { } return }
+  EDV.run = true; if (btn) btn.textContent = E.stop;
+  const step = k => {
+    $$(".rd-now").forEach(x => x.classList.remove("rd-now"));
+    if (!EDV.run || k >= ctx.sents.length) { EDV.run = false; if (btn) btn.textContent = E.aloud; return }
+    const s = ctx.sents[k]; s.forEach(i => { const el = root.querySelector(`[data-i="${i}"]`); if (el) el.classList.add("rd-now") });
+    const el0 = root.querySelector(`[data-i="${s[0]}"]`); if (el0) el0.scrollIntoView({ block: "center", behavior: "smooth" });
+    edSpeak(ctx.toks.slice(s[0], s[s.length - 1] + 1).join(""), .9, () => step(k + 1));
+  };
+  try { speechSynthesis.cancel() } catch (e) { } step(from || 0);
+}
+/* выделенный кусок текста → фраза в тренажёр (перевод — из подстрочника, ученик может поправить) */
+function edPhraseAdd(ctx, root, pop, onDone) {
+  const E = ET(), T = RT(), sel = window.getSelection(); if (!sel || sel.isCollapsed) return false;
+  const ids = [...root.querySelectorAll("[data-i]")].filter(el => sel.containsNode(el, true)).map(el => +el.dataset.i).filter(i => i % 2).sort((a, b) => a - b);
+  if (ids.length < 2 || ids.length > 12) return false;
+  const phrase = ctx.toks.slice(ids[0], ids[ids.length - 1] + 1).join("").replace(/\s+/g, " ").trim(), gl = ids.filter(i => !/DET|PUNCT/.test(ctx.tag[i])).map(i => edGloss(ctx, i)).filter(x => x && x !== "↔").join(" ");
+  const lv = ids.map(i => (ctx.an[i] || {}).lv).filter(l => LVN.includes(l)).sort((a, b) => LVN.indexOf(b) - LVN.indexOf(a))[0] || "B1";
+  const s = ctx.sents.find(s => s.includes(ids[0])) || ids, sent = ctx.toks.slice(s[0], s[s.length - 1] + 2).join("").trim().slice(0, 160);
+  pop.innerHTML = `<div class="wcard"><button class="x" id="wx">✕</button><b class="de">${esc(phrase)}</b> <span class="lvb lv-${lv}">${lv}</span>
+    <p class="mute small">${E.trIn}</p><input id="phtr" value="${esc(gl)}" style="width:100%"><div class="row" style="margin-top:8px">${sayBtn(phrase)}<span style="flex:1"></span><button class="main" id="phok">${E.saveB}</button></div></div>`;
+  pop.classList.add("on"); $("#wx").onclick = () => pop.classList.remove("on");
+  $("#phok").onclick = () => { const tr = $("#phtr").value.trim(); ownAdd([phrase, lv, tr, tr, ""], sent); pop.classList.remove("on"); toast("＋1 · " + T.own); sel.removeAllRanges(); onDone && onDone() };
+  return true;
+}
+/* подстрочник: перевод над словом (незнакомые и выше уровня — или все) */
+function edRuby(ctx, i, html, me, known) {
+  const a = ctx.an[i]; if (!a || !a.e || known.has(a.e[0]) || !(a.lv && above(a.lv, me) || ctx.mwe.some(m => m.idx[0] === i))) return html;
+  const g = edGloss(ctx, i); return g && g !== "↔" ? `<ruby>${html}<rt>${esc(g)}</rt></ruby>` : html;
+}
+
+/* ---------- «По предложениям»: одно предложение — оригинал, проще, дословно, выражения, трудные места ---------- */
+async function viewSent(id, k) {
+  const T = RT(), E = ET(), ds = docsLoad(), d = ds.find(x => x.id === id); if (!d) { location.hash = "#/read"; return }
+  if (!$(".sentv")) app().innerHTML = head() + `<p class="mute">${T.load}</p>`;
+  const tl = edTL(), dict = await rdDict(), [tag, morph, simp, lex] = await edLoad(tl), me = userCefr(), known = edKnown();
+  const ctx = edCtx(d.text, { dict, tag, morph, simp, lex }), N = ctx.sents.length; k = Math.max(0, Math.min(N - 1, +k || 0)); d.pos = k; docsSave(ds);
+  const s = ctx.sents[k], a = s[0], b = s[s.length - 1], own = new Set((P.own || []).map(o => o.lemma));
+  const words = s.map(i => { const x = ctx.an[i] || {}, cls = ["rw"]; if (x.lv && !(x.e && known.has(x.e[0]))) cls.push("lv-" + x.lv); if (ctx.mwe.some(m => m.idx.includes(i))) cls.push("mw"); return [i, `<span class="${cls.join(" ")}" data-i="${i}">${esc(ctx.toks[i])}</span>`] });
+  const orig = ctx.toks.slice(a, b + 2).map((t, n) => (a + n) % 2 ? (words.find(w => w[0] === a + n) || [0, esc(t)])[1] : esc(t)).join("");
+  // проще: замены редактора внутри предложения + переделки (разбить, актив)
+  const r = simp ? edSimplify(ctx, me) : { fix: {} }, fx = {}; Object.keys(r.fix).forEach(i => { if (+i >= a && +i <= b + 1) fx[i] = r.fix[i] });
+  const sub = [""].concat(ctx.toks.slice(a, b + 2)), inS = f => { const o = {}; for (const i in f) if (+i >= a - 1 && +i <= b + 1) o[+i - a + 1] = f[i]; return edApply(sub, o).trim() };   // только это предложение
+  const full = ctx.toks.join(""), off = ctx.toks.slice(0, a).join("").length, slen = ctx.toks.slice(a, b + 2).join("").length;
+  const simpT = inS(fx);
+  const is = edIssues(ctx, s), act = is.includes("passive") ? edActive(ctx, s) : null, spl = edSplit(ctx, s);
+  const alt = []; if (act) alt.push(act.text.slice(off, off + slen + act.text.length - full.length).trim()); if (spl) alt.push(inS(spl));
+  for (const m of ctx.mwe.filter(m => m.idx.some(i => s.includes(i)))) { const op = edMWEOpts(ctx, m).sort((x, y) => LVN.indexOf(x.lv) - LVN.indexOf(y.lv))[0];   // выражение → одним словом
+    if (op) alt.push(inS(Object.assign({}, fx, op.fix))) }
+  const lit = s.map(i => `<span class="lit"><b>${esc(ctx.toks[i])}</b><small>${esc(edGloss(ctx, i)) || "·"}</small></span>`).join("");
+  const mws = ctx.mwe.filter(m => m.idx.some(i => s.includes(i)));
+  const news = s.filter(i => { const x = ctx.an[i]; return x && x.e && x.lv && above(x.lv, me) && !known.has(x.e[0]) && !own.has(x.e[0]) && (x.e[2] || x.e[3]) });
+  const textOf = ctx.toks.slice(a, b + 1).join("");
+  app().innerHTML = head() + `<div class="sentv"><div class="rdhead"><a href="#/read/${id}" class="chip">←</a><b class="rdt">${E.sent} ${k + 1} / ${N}</b></div>
+    <div class="row navrow"><button class="ghost" id="sp" ${k ? "" : "disabled"}>◀</button><button class="ghost" id="s1">🔊</button><button class="ghost" id="s2">${E.slow}</button><button class="ghost" id="sn" ${k < N - 1 ? "" : "disabled"}>▶</button></div>
+    <div class="rdtext v-all sbig" id="rtx">${orig}</div>
+    ${simpT.trim() !== textOf.trim() || alt.length ? `<div class="sbox"><small class="mute">🪄 ${E.simpler}</small>${simpT.trim() !== textOf.trim() ? `<div>${esc(simpT)}</div>` : ""}${alt.map(x => `<div>${esc(x)}</div>`).join("")}</div>` : ""}
+    <div class="sbox"><small class="mute">${E.literal}</small><div class="lits">${lit}</div></div>
+    ${mws.length ? `<div class="sbox"><small class="mute">${E.expr}</small>${mws.map(m => `<div><b class="de">${esc(m.x[0])}</b> — ${esc((L === "ru" ? m.x[1] || m.x[2] : m.x[2] || m.x[1]) || m.x[4] || "")} <small class="mute">(${m.idx.map(i => esc(ctx.toks[i])).join(" … ")})</small></div>`).join("")}</div>` : ""}
+    ${is.length ? `<div class="sbox"><small class="mute">⚠</small>${is.map(x => `<div><b>${E.issue[x]}</b> — <span class="mute">${E.tip[x]}</span></div>`).join("")}</div>` : ""}
+    <button class="main big" id="snew" ${news.length ? "" : "disabled"}>${news.length ? E.newW + " · " + news.length : E.none2}</button>
+    <p class="mute small">${E.hint}</p><div class="wpop" id="wpop"></div></div>`;
+  const go = n => { location.hash = `#/read/${id}/sent/${n}` };
+  $("#sp").onclick = () => go(k - 1); $("#sn").onclick = () => go(k + 1);
+  $("#s1").onclick = () => { try { speechSynthesis.cancel() } catch (e) { } edSpeak(textOf, .95) }; $("#s2").onclick = () => { try { speechSynthesis.cancel() } catch (e) { } edSpeak(textOf, .6) };
+  const sentence = textOf.trim().slice(0, 160);
+  $("#snew").onclick = () => { let n = 0; news.forEach(i => { if (ownAdd(ctx.an[i].e, sentence)) n++ }); toast(`＋${n} · ${T.own}`); viewSent(id, k) };
+  document.onkeydown = e => { if (!location.hash.includes("/sent/")) { document.onkeydown = null; return } if (e.key === "ArrowRight" && k < N - 1) go(k + 1); if (e.key === "ArrowLeft" && k) go(k - 1) };
+  edCardBind(ctx, $("#rtx"), $("#wpop"), own, () => viewSent(id, k));
+}
+/* общий обработчик: тап по слову → карточка; выделение нескольких слов → фраза в тренажёр */
+function edCardBind(ctx, root, pop, own, refresh) {
+  const T = RT();
+  root.onmouseup = root.ontouchend = () => setTimeout(() => edPhraseAdd(ctx, root, pop, refresh), 30);
+  root.onclick = e => {
+    if (window.getSelection && !window.getSelection().isCollapsed) return;
+    const sp = e.target.closest(".rw"); if (!sp) return; const i = +sp.dataset.i;
+    $$(".rw.sel").forEach(x => x.classList.remove("sel")); sp.classList.add("sel"); say(ctx.toks[i]);
+    const m = ctx.mwe.find(m => m.idx.includes(i)); if (m) m.idx.forEach(k => { const el = root.querySelector(`.rw[data-i="${k}"]`); if (el) el.classList.add("sel") });
+    pop.innerHTML = `<div class="wcard"><button class="x" id="wx">✕</button>${edWordCard(ctx, i, { own })}</div>`;
+    pop.classList.add("on"); $("#wx").onclick = () => { pop.classList.remove("on"); $$(".rw.sel").forEach(x => x.classList.remove("sel")) };
+    const a = ctx.an[i], s = ctx.sents.find(s => s.includes(i)) || [i], sent = ctx.toks.slice(s[0], s[s.length - 1] + 2).join("").trim().slice(0, 160);
+    if ($("#wadd")) $("#wadd").onclick = () => { if (a && a.e && ownAdd(a.e, sent)) { own.add(a.e[0]); $("#wadd").outerHTML = `<span class="mute">✓ ${T.added}</span>` } };
+    if ($("#wxadd")) $("#wxadd").onclick = () => { const x = m.x; if (ownAdd([x[0], x[3], x[1] || x[4], x[2] || x[1] || x[4], x[4]], sent)) { own.add(x[0]); $("#wxadd").outerHTML = `<small class="mute">✓ ${T.added}</small>` } };
+    if ($("#wkn")) $("#wkn").onclick = () => { const on = $("#wkn").classList.toggle("on"); edSetKnown(a.e[0], on); sp.classList.toggle("kn", on) };
+  };
 }
