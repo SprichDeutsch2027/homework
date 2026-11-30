@@ -62,3 +62,10 @@
 - Жесты темы: 21 новый жест в `gestures.py` (значки `icon2`), ролики для знакомства — `intro3d.gest_clips`.
 - Подсказки и карта жестов: `python3 tools/hints_T002.py`.
 - Живые персонажи (спрайты) общие для всех тем: `tools/art3d/cast3d.py sprites ../../words/img/loc/sp`; реплики — `tools/dlg_build.py`.
+
+## Тема 4 (блошиный рынок: Лиза и Макс)
+- Рисунки: `tools/art/t004.py` (63 сцены; Лиза — бордовый пиджак и хвост, Макс — зелёная парка и вязаная шапка; цифры, € и % в рисунках можно —
+  это смысл темы) → `python3 render.py t004 out4` → `export.py t004 out4 ../../words/img/T004` и `export_svg.py t004 ../../words/img/T004`, `python3 tools/attach_img.py 4`.
+- Локация: `tools/art3d/loc4.py ../../words/img/loc/T004` (прилавки в полосатых скатертях, лампа, часы, тарелки, копилка, гирлянда).
+- Жесты: `tools/art3d/gest4.py` (25 новых: €, ct, %, «дорого», «дёшево», копилка, торг, весы, округление…) → `g/` без табличек и `intro4.py` → `i/`.
+- Подсказки и карта жестов: `python3 tools/hints_T004.py`, английские — `python3 tools/hints_en_T004.py`.
