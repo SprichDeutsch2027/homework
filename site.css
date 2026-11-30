@@ -11,7 +11,7 @@
   border:1px solid rgba(28,34,56,.08);box-shadow:0 1px 1px rgba(28,34,56,.04),0 10px 30px -10px rgba(28,34,56,.18)}
 .sitebar a{text-decoration:none;color:var(--sd-ink)}
 .sb-brand{display:flex;align-items:center;gap:8px;flex:none;padding-right:6px}
-.sb-brand b{font:700 15px/1 var(--sd-display);letter-spacing:-.01em}
+.sb-brand b{font:700 13px/1.05 var(--sd-display);letter-spacing:-.01em}
 .sb-logo{width:26px;height:22px;display:block}
 .sb-tabs{display:flex;gap:2px;flex:1;justify-content:flex-end;min-width:0}
 .sb-tab{--c:var(--sd-ink);display:flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:999px;white-space:nowrap;
@@ -25,7 +25,7 @@
 .sb-lang:hover{color:var(--sd-ink);border-color:var(--sd-ink)}
 .sb-tab:focus-visible,.sb-brand:focus-visible,.sb-lang:focus-visible{outline:2px solid var(--c,var(--sd-ink));outline-offset:2px}
 @media(max-width:1060px){.sb-brand b{display:none}.sb-tab{padding:0 10px}}
-@media(max-width:700px){.sitebar{padding:8px 8px 4px}.sb-dock{padding:4px;gap:0}.sb-brand{padding:0 4px 0 8px}
+@media(max-width:880px){.sitebar{padding:8px 8px 4px}.sb-dock{padding:4px;gap:0}.sb-brand{padding:0 4px 0 8px}
   .sb-tabs{justify-content:space-between}.sb-tab{padding:0 10px;height:42px}.sb-tab:not(.on) span{display:none}}
 @media(max-width:420px){.sb-brand{display:none}.sb-tab{padding:0 8px}.sb-tab.on{padding:0 11px}}
 @media(max-width:420px){.sb-lang{height:30px;padding:0 7px;font-size:11px;margin-left:2px}}

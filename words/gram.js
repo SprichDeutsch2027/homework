@@ -14,7 +14,11 @@ const grSP = (who, st) => `img/loc/sp/${who}_${who === "malysh" ? ({ talk: "hold
 const grMark = s => esc(s).replace(/\*([^*]+)\*/g, "<mark>$1</mark>");
 const grDone = () => { try { return JSON.parse(localStorage.getItem("gram_done_" + grTL()) || "{}") } catch (e) { return {} } };
 async function grLoad(tl) { if (!GR.data[tl]) GR.data[tl] = await fetch(`data/gram/${tl}.json`, { cache: "no-cache" }).then(r => r.json()).catch(() => []); return GR.data[tl] }
-function grSpeak(text, tl, rate) {
+/* озвучка: сначала запись нейросетевым голосом (voice.js, по полу персонажа), если её нет — голос браузера */
+const GR_SEX = { irina: "f", nika: "f", lyuda: "f", rosa: "f", danya: "m", igor: "m", vitya: "m", amir: "m", malysh: "m" };
+function grSpeak(text, tl, rate, who) {
+  const t = String(text || "").replace(/\*/g, "");
+  if (who !== "-" && typeof voPlay === "function" && voPlay(t, tl, GR_SEX[who] || "f", (rate || .9) < .8 ? .85 : 1, null, () => grSpeak(text, tl, rate, "-"))) return;
   if (!window.speechSynthesis) return;
   try { speechSynthesis.cancel(); const v = speechSynthesis.getVoices().find(x => x.lang.toLowerCase().startsWith(tl === "en" ? "en-us" : "de"));
     const u = new SpeechSynthesisUtterance(text.replace(/\*/g, "")); u.lang = tl === "en" ? "en-US" : "de-DE"; if (v) u.voice = v; u.rate = rate || .9; speechSynthesis.speak(u) } catch (e) { }
@@ -50,7 +54,7 @@ async function viewGramTopic(id) {
     const [n, ru, uk, ex] = t.lines[i]; pose(n, "talk");
     const gb = $("#gb"); gb.className = "grbubble " + (n ? "r" : "l"); gb.innerHTML = esc(lg === "ru" ? ru : uk); gb.style.animation = "none"; gb.offsetHeight; gb.style.animation = "";
     $("#gx").innerHTML = ex ? `<div class="grex"><span>${grMark(ex)}</span><button class="say" id="gsay">🔊</button></div>` : "";
-    if (ex) { grSpeak(ex, tl); $("#gsay").onclick = e => { e.stopPropagation(); grSpeak(ex, tl, .75) } }
+    if (ex) { grSpeak(ex, tl, .9, who(n)); $("#gsay").onclick = e => { e.stopPropagation(); grSpeak(ex, tl, .75, who(n)) } }
     i++;
   };
   const table = () => {
@@ -67,7 +71,7 @@ async function viewGramTopic(id) {
       const n = +b.dataset.n, good = n === ok; $$(".gro").forEach(x => { x.disabled = true; if (+x.dataset.n === ok) x.classList.add("ok") }); if (!good) b.classList.add("no");
       pose(good ? 0 : 1, good ? "cheer" : "oops"); const pick = a => a[Math.floor(Math.random()*a.length)];
       $("#gb").className = "grbubble " + (good ? "l" : "r"); $("#gb").innerHTML = (good ? pick(T.ok) : pick(T.no));
-      $("#gw").innerHTML = `${esc(lg === "ru" ? wr : wu)}`; const full = s.replace("___", opts[ok]); grSpeak(full, tl);
+      $("#gw").innerHTML = `${esc(lg === "ru" ? wr : wu)}`; const full = s.replace("___", opts[ok]); grSpeak(full, tl, .9, A);
       $("#gq").insertAdjacentHTML("beforeend", `<button class="main" id="gn">${T.next} →</button>`); $("#gn").onclick = () => quiz(q + 1, sc + (good ? 1 : 0));
     });
   };
