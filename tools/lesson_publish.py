@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""Выкладывает урок на сайт (GitHub Pages): две части урока + ссылка на домашний тест. Ключи на сайт не идут.
+
+Урок лежит в  lessons/<адрес>/ :  index.html (страница урока: части урока, Домашнее + «копировать ссылку»),
+part1.html, part2.html (part3.html — у уроков из трёх частей), meta.json. Подходит для любых уроков немецкого и английского. Список уроков для главной — lessons.json в корне (новые сверху).
+Адрес урока — только номер темы, уровень и дата (имя ученика не пишется никогда): de90_A2_2026-11-30.
+
+1) Новая папка урока (обычно вместе с Частью 1) — скрипт сам выберет свободный адрес и напечатает ссылки:
+   python3 tools/lesson_publish.py --repo homework_site --id de90 --level A2 --title "Fernsehen & Streaming · урок 8" \
+       --stufe "Stufe 4 · A2.1" --lang uk --part1 part1.html --push
+2) Дальше — в ту же папку. Адрес урока скрипт запоминает в site_lesson.json в текущей папке (вместе с --id),
+   поэтому достаточно того же --id (или --slug из вывода шага 1):
+   python3 tools/lesson_publish.py --repo homework_site --id de90 --part2 part2.html --push
+   python3 tools/lesson_publish.py --repo homework_site --id de90 --hw-url <адрес теста от site_publish.py> --push
+Домашний тест выкладывает навык ДЗ (site_publish.py) — отдельной страницей со своей ссылкой; здесь он только привязывается к уроку.
+Повторная выкладка той же части заменяет её. Скрипт можно запускать из любой папки: --repo — клон хранилища сайта."""
+import argparse, datetime, html, json, os, re, subprocess, sys
+
+SITE = "https://sprichdeutsch2027.github.io/homework/"
+L = {"uk": {"back": "Уроки", "part": "Частина", "parts": "Сторінка уроку",
+            "hw": "Домашнє завдання", "hws": "Тест — результат одразу йде викладачеві", "soon": "скоро", "copy": "🔗 Копіювати", "copied": "Скопійовано ✓",
+            "open": "Відкрити"},
+     "ru": {"back": "Уроки", "part": "Часть", "parts": "Страница урока",
+            "hw": "Домашнее задание", "hws": "Тест — результат сразу уходит преподавателю", "soon": "скоро", "copy": "🔗 Копировать", "copied": "Скопировано ✓",
+            "open": "Открыть"}}
+
+
+def git(repo, *a):
+    return subprocess.run(["git", "-C", repo, *a], capture_output=True, text=True)
+
+
+def site_js_tag(repo, up):
+    iv = os.path.join(repo, "index.html")
+    m = re.search(r"site\.js\?v=(\w+)", open(iv, encoding="utf-8").read()) if os.path.exists(iv) else None
+    return f'<script src="{up}site.js' + (f"?v={m.group(1)}" if m else "") + '" defer></script>'
+
+
+def prep_page(src, repo):
+    """Страница урока для учеников: без плана в комментарии, без поисковиков, с общей шапкой сайта."""
+    page = open(src, encoding="utf-8").read()
+    page = re.sub(r"<!--(?:(?!-->).)*?(ПЛАН|PLAN|plan\.md|thought_process)(?:(?!-->).)*?-->", "", page, flags=re.S)
+    if re.search(r"<!--(?:(?!-->).)*(Ключ|KEYS|keys\d?\.md)", page, re.S):
+        sys.exit(f"{src}: в странице есть комментарий с ключами — ключи на сайт не кладём; убери его")
+    if 'name="robots"' not in page:
+        page = re.sub(r"<head([^>]*)>", r'<head\1><meta name="robots" content="noindex, nofollow">', page, count=1)
+    if "site.js" not in page:
+        tag = site_js_tag(repo, "../../"); i = page.rfind("</body>")
+        page = page[:i] + tag + page[i:] if i >= 0 else page + tag
+    return page
+
+
+def lesson_index(meta, repo):
+    t = L[meta.get("lang", "uk")]; e = html.escape
+    def card(n, key, title, sub, href, cls=""):
+        if not href:
+            return f'<div class="part off {cls}"><span class="n">{n}</span><span class="tx"><b>{title}</b>{f"<small>{sub}</small>" if sub else ""}</span><em>{t["soon"]}</em></div>'
+        return (f'<div class="part {cls}"><a class="go" href="{e(href)}"><span class="n">{n}</span><span class="tx"><b>{title}</b>{f"<small>{sub}</small>" if sub else ""}</span></a>'
+                f'<button type="button" class="cp" data-href="{e(href)}">{t["copy"]}</button></div>')
+    sub = " · ".join(x for x in (meta.get("stufe"), meta.get("date_h")) if x)
+    return f"""<!DOCTYPE html>
+<html lang="{meta.get('lang', 'uk')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>{e(meta['title'])}</title>
+<link rel="stylesheet" href="../../fonts/fonts.css?v=1">
+<style>
+:root{{--ink:#1C2238;--mute:#636A82;--paper:#F4F5F9;--line:#E2E5EE;--hw:#7357F6}}
+*{{box-sizing:border-box}}body{{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.5 'Onest',system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}}
+main{{max-width:720px;margin:0 auto;padding:18px 18px 110px}}
+.crumb a{{color:var(--hw);text-decoration:none;font-weight:600}}.crumb a:hover{{text-decoration:underline}}
+h1{{font:700 clamp(28px,5.6vw,44px)/1.08 'Unbounded','Onest',sans-serif;letter-spacing:-.03em;margin:14px 0 6px;text-wrap:balance}}
+.meta{{color:var(--mute);margin:0 0 26px}}
+.part{{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:8px 10px 8px 8px;margin:0 0 12px}}
+.go{{flex:1;display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;padding:8px;border-radius:16px;min-width:0}}
+.go:hover{{background:#F5F3FF}}.go:focus-visible,.cp:focus-visible{{outline:3px solid var(--hw);outline-offset:2px}}
+.n{{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#EEEAFE;color:var(--hw);font:700 19px 'Unbounded',sans-serif}}
+.hw .n{{background:var(--hw);color:#fff}}
+.tx b{{display:block;font-size:18px;line-height:1.25}}.tx small{{display:block;color:var(--mute);font-size:14px}}
+.cp{{flex:none;border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px;font:600 13.5px 'Onest',sans-serif;color:var(--ink);cursor:pointer}}
+.cp:hover{{border-color:var(--hw);color:var(--hw)}}.cp.ok{{background:#EAF8F2;border-color:#0E9F78;color:#0E7A5C}}
+.off{{opacity:.55}}.off em{{font-style:normal;color:var(--mute);font-size:14px;margin-right:8px}}.off .n{{background:#EEF0F5;color:var(--mute)}}
+@media(max-width:520px){{.part{{flex-wrap:wrap}}.cp{{margin:0 8px 6px auto}}}}
+</style></head>
+<body><main>
+<p class="crumb"><a href="../../index.html#hw">← {t['back']}</a></p>
+<h1>{e(meta['title'])}</h1><p class="meta">{e(sub)}</p>
+{"".join(card(i, f"p{i}", f"{t['part']} {i}", "", meta.get(f'part{i}') and f'part{i}.html') for i in range(1, meta.get('nparts', 2) + 1))}
+{card('✓', "hw", t['hw'], t['hws'], meta.get('hw'), 'hw')}
+</main>
+<script>document.querySelectorAll(".cp").forEach(b=>b.onclick=async()=>{{const u=new URL(b.dataset.href,location.href).href,t=b.textContent;
+try{{await navigator.clipboard.writeText(u)}}catch(e){{const i=document.createElement("input");i.value=u;document.body.appendChild(i);i.select();document.execCommand("copy");i.remove()}}
+b.textContent={json.dumps(t['copied'])};b.classList.add("ok");setTimeout(()=>{{b.textContent=t;b.classList.remove("ok")}},1800)}})</script>
+{site_js_tag(repo, "../../")}</body></html>
+"""
+
+
+def main():
+    a = argparse.ArgumentParser()
+    a.add_argument("--repo", required=True); a.add_argument("--site", default=SITE)
+    a.add_argument("--slug"); a.add_argument("--id"); a.add_argument("--level", default=""); a.add_argument("--title", default="")
+    a.add_argument("--stufe", default=""); a.add_argument("--lang", choices=["uk", "ru"])
+    a.add_argument("--part1"); a.add_argument("--part2"); a.add_argument("--part3"); a.add_argument("--hw-url")
+    a.add_argument("--state", default="site_lesson.json", help="где запомнить адрес урока между частями (в текущей папке)")
+    a.add_argument("--push", action="store_true")
+    x = a.parse_args()
+    site = x.site.rstrip("/") + "/"
+    if not os.path.isdir(os.path.join(x.repo, ".git")): sys.exit(f"{x.repo}: это не клон хранилища сайта")
+    if x.push: git(x.repo, "pull", "--rebase", "-q")
+    base = os.path.join(x.repo, "lessons"); os.makedirs(base, exist_ok=True)
+    today = datetime.date.today()
+    st = json.load(open(x.state, encoding="utf-8")) if os.path.exists(x.state) else {}
+    if not x.slug and x.id and st.get("id") == x.id and os.path.isdir(os.path.join(base, st.get("slug", "-"))): x.slug = st["slug"]
+    if x.slug:
+        slug = x.slug
+        if not os.path.isdir(os.path.join(base, slug)): sys.exit(f"нет урока lessons/{slug} — для нового урока не пиши --slug")
+    else:
+        if not (x.id and x.title): sys.exit("для нового урока нужны --id и --title")
+        stem = re.sub(r"[^A-Za-z0-9_-]+", "-", f"{x.id}_{x.level}_{today.isoformat()}".replace("__", "_")).strip("-_")
+        slug, n = stem, 2
+        while os.path.exists(os.path.join(base, slug)): slug = f"{stem}_{n}"; n += 1
+        os.makedirs(os.path.join(base, slug))
+    d = os.path.join(base, slug); mp = os.path.join(d, "meta.json")
+    meta = json.load(open(mp, encoding="utf-8")) if os.path.exists(mp) else {"slug": slug, "date": today.isoformat(), "date_h": today.strftime("%d.%m.%Y")}
+    for k in ("id", "level", "title", "stufe", "lang"):
+        if getattr(x, k): meta[k] = getattr(x, k)
+    meta.setdefault("lang", "uk")
+    for part in ("part1", "part2", "part3"):
+        src = getattr(x, part)
+        if src:
+            open(os.path.join(d, part + ".html"), "w", encoding="utf-8").write(prep_page(src, x.repo)); meta[part] = True
+    meta["nparts"] = max([2] + [int(k[-1]) for k in ("part1", "part2", "part3") if meta.get(k)])
+    if x.hw_url:
+        if not x.hw_url.startswith(site): sys.exit(f"адрес теста {x.hw_url} не на сайте {site}")
+        meta["hw"] = x.hw_url
+    json.dump(meta, open(mp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(lesson_index(meta, x.repo))
+    # список уроков для главной
+    lp = os.path.join(x.repo, "lessons.json")
+    ls = json.load(open(lp, encoding="utf-8")) if os.path.exists(lp) else []
+    ls = [l for l in ls if l.get("slug") != slug]
+    ls.insert(0, {k: meta.get(k) for k in ("slug", "title", "stufe", "level", "date", "date_h", "lang", "part1", "part2", "part3", "hw") if meta.get(k) is not None})
+    ls.sort(key=lambda l: l.get("date", ""), reverse=True)
+    json.dump(ls, open(lp, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    if meta.get("id"): json.dump({"id": meta["id"], "slug": slug}, open(x.state, "w", encoding="utf-8"))
+    url = f"{site}lessons/{slug}/"
+    print(f"Урок: {url}")
+    if meta.get("part1"): print(f"  Часть 1: {url}part1.html")
+    if meta.get("part2"): print(f"  Часть 2: {url}part2.html")
+    if meta.get("part3"): print(f"  Часть 3: {url}part3.html")
+    if meta.get("hw"): print(f"  Домашнее: {meta['hw']}")
+    print(f"--slug {slug}")
+    if x.push:
+        git(x.repo, "add", "lessons", "lessons.json")
+        r = git(x.repo, "-c", "user.name=Claude", "-c", "user.email=noreply@anthropic.com", "commit", "-qm", f"Урок: {meta.get('title', slug)}")
+        if r.returncode and "nothing to commit" not in r.stdout + r.stderr: sys.exit(r.stderr)
+        br = git(x.repo, "rev-parse", "--abbrev-ref", "HEAD").stdout.strip() or "main"
+        git(x.repo, "fetch", "--depth=50", "origin", br)
+        r = git(x.repo, "rebase", "origin/" + br)
+        if r.returncode: git(x.repo, "rebase", "--abort"); sys.exit("rebase не удался: " + r.stderr[-400:])
+        r = git(x.repo, "push", "origin", "HEAD")
+        if r.returncode: sys.exit("push не удался: " + r.stderr[-400:])
+        print("Выложено (сайт обновится через 1–2 минуты)")
+
+
+if __name__ == "__main__":
+    main()

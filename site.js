@@ -9,11 +9,11 @@
   const BASE = me ? me.src.replace(/site\.js(\?.*)?$/, "") : "/homework/";
   const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } };
   const lang = () => { const dl = document.documentElement.lang;                      // тесты ДЗ — на своём языке страницы
-    if (!/\/words\//.test(location.pathname) && (dl === "ru" || dl === "uk") && !/\/((index|stats)\.html)?$/.test(location.pathname)) return dl;   // тест ДЗ — на языке теста
+    if (!/\/words\//.test(location.pathname) && (dl === "ru" || dl === "uk") && (/\/lessons\//.test(location.pathname) || !/\/((index|stats)\.html)?$/.test(location.pathname))) return dl;   // тест ДЗ — на языке теста
     return LS("wr_ui_l") === "ru" ? "ru" : "uk" };
   const T = {
-    uk: { langC: "УКР", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", train: "Тренажер", tx: "Тексти", read: "Чтиво", goethe: "Ґете", gram: "Граматика", hw: "Домашка", hide: "Сховати", more: "Ще підказка" },
-    ru: { langC: "РУС", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", train: "Тренажёр", tx: "Тексты", read: "Чтиво", goethe: "Гёте", gram: "Грамматика", hw: "Домашка", hide: "Скрыть", more: "Ещё подсказка" } };
+    uk: { langC: "УКР", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", train: "Тренажер", tx: "Тексти", read: "Чтиво", goethe: "Ґете", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка" },
+    ru: { langC: "РУС", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", train: "Тренажёр", tx: "Тексты", read: "Чтиво", goethe: "Гёте", gram: "Грамматика", hw: "Уроки", hide: "Скрыть", more: "Ещё подсказка" } };
   const SEC = [["train", "words/#/"], ["tx", "words/#/tx"], ["read", "words/#/read"], ["goethe", "words/#/goethe"], ["gram", "words/#/gram"], ["hw", "index.html#hw"], ["stats", "stats.html"]];
   /* цвет раздела = цвет уровня A1…C2; значки — линии 24×24 */
   const COL = { train: "#0E9F78", tx: "#0B8FD0", read: "#B87500", goethe: "#E8641B", gram: "#DC3F5B", hw: "#7357F6", stats: "#1C2238" };
@@ -23,7 +23,7 @@
     read: '<path d="M3 5.5c3-1.3 6-1.3 9 .6 3-1.9 6-1.9 9-.6V19c-3-1.3-6-1.3-9 .6-3-1.9-6-1.9-9-.6z"/><path d="M12 6.1v13.5"/>',
     goethe: '<circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4 7.2 21l4.8-2.6 4.8 2.6-1.4-7.6"/>',
     gram: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><path d="M17 13.5v7M13.5 17h7"/>',
-    hw: '<rect x="4.5" y="3.5" width="15" height="17.5" rx="2.5"/><path d="m8.5 9.6 1.8 1.8 3.6-3.7M8.5 16h7"/>',
+    hw: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="m9 9.6 1.8 1.8 3.6-3.7"/>',
     stats: '<path d="M3.5 20.5h17"/><path d="M6.5 17v-5M11 17V6.5M15.5 17v-7.5M20 17v-3"/>' };
   const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
   const LOGO = `<svg class="sb-logo" viewBox="0 0 26 22" aria-hidden="true">${["train", "tx", "read", "goethe", "gram", "hw"].map((k, i) => `<rect x="${i * 4.4}" y="${18 - i * 3.4}" width="3.6" height="${4 + i * 3.4}" rx="1.4" fill="${COL[k]}"/>`).join("")}</svg>`;
@@ -42,6 +42,7 @@
       return { sec: "train", key: "train" };
     }
     if (/\/stats\.html$/.test(p)) return { sec: "stats", key: null };          // на странице свои герои
+    if (/\/lessons\//.test(p)) return { sec: "hw", key: /\/lessons\/[^/]+\/(index\.html)?$/.test(p) ? "lesson" : "lpart" };   // уроки: страница урока и его части
     if (/\/(index\.html)?$/.test(p) || p.endsWith("/homework")) return { sec: location.hash === "#hw" ? "hw" : "", key: location.hash === "#hw" ? "hw" : "hub" };
     return { sec: "hw", key: "test" };
   }
@@ -63,7 +64,9 @@
       tx: ["Я Роза. Тут короткі тексти до тем: діалог і розповідь — читати легко навіть з нуля.", "Обери тему: спершу текст, потім розбір, питання й тести. Слова з тексту можна одразу вчити в тренажері."],
       "tx-text": ["Торкнись будь-якого слова — хтось із нас пояснить переклад і форму. 🌐 — переклад речення, ▶ — прочитаю вголос.", "Унизу — 🎭 розбір слів і граматики, потім ❓ питання, 🔤 слова і 📐 граматика."],
       gram: ["Я Ніка. Тут наші герої розбирають граматику — по-людськи, з прикладами.", "Обери тему: спершу розмова, потім 5 швидких завдань."],
-      hw: ["Я Вітя. Тут домашні тести до уроків. Обирай свій урок."],
+      hw: ["Я Вітя. Тут твої уроки: дві частини й домашнє завдання. Обирай свій — найновіші зверху."],
+      lesson: ["Це сторінка уроку: Частина 1, Частина 2 і домашнє завдання.", "Кнопка «🔗 Копіювати» — щоб надіслати сторінку собі або іншим."],
+      lpart: ["Працюй на сторінці уроку — нагорі всі розділи сайту, якщо треба повторити слова чи граматику."],
       test: ["Роби тест спокійно: відповіді перевіряються одразу.", "Нагорі — всі розділи сайту, якщо захочеш повторити слова."] },
     ru: {
       hub: ["Привет! Я Даня. Наверху — все разделы, из любого места можно перейти в любой.", "Начни с Тренажёра: слова темы — с картинками и озвучкой."],
@@ -80,17 +83,19 @@
       tx: ["Я Роза. Здесь короткие тексты к темам: диалог и рассказ — читать легко даже с нуля.", "Выбери тему: сначала текст, потом разбор, вопросы и тесты. Слова из текста можно сразу учить в тренажёре."],
       "tx-text": ["Тапни любое слово — кто-то из нас объяснит перевод и форму. 🌐 — перевод фразы, ▶ — прочитаю вслух.", "Внизу — 🎭 разбор слов и грамматики, потом ❓ вопросы, 🔤 слова и 📐 грамматика."],
       gram: ["Я Ника. Здесь наши герои разбирают грамматику — по-человечески, с примерами.", "Выбери тему: сначала разговор, потом 5 быстрых заданий."],
-      hw: ["Я Витя. Здесь домашние тесты к урокам. Выбирай свой урок."],
+      hw: ["Я Витя. Здесь твои уроки: две части и домашнее задание. Выбирай свой — новые сверху."],
+      lesson: ["Это страница урока: Часть 1, Часть 2 и домашнее задание.", "Кнопка «🔗 Копировать» — чтобы отправить страницу себе или другим."],
+      lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=1", BASE + "site.css?v=7"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l) });
+  [BASE + "fonts/fonts.css?v=1", BASE + "site.css?v=8"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l) });
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
   let tipN = 0, lastKey = null;
   function drawBar() {
     const w = where(), t = T[lang()];
     bar.innerHTML = `<div class="sb-dock"><a class="sb-brand" href="${BASE}" aria-label="Sprich Deutsch">${LOGO}<b>Sprich Deutsch</b></a><div class="sb-tabs">${SEC.map(([k, href]) =>
-      `<a class="sb-tab${w.sec === k ? " on" : ""}" data-k="${k}" style="--c:${COL[k]}" href="${BASE}${href}" title="${t[k]}"${w.sec === k ? ' aria-current="page"' : ""}>${svg(k)}<span>${t[k]}</span></a>`).join("")}</div>${w.key === "test" ? "" :
+      `<a class="sb-tab${w.sec === k ? " on" : ""}" data-k="${k}" style="--c:${COL[k]}" href="${BASE}${href}" title="${t[k]}"${w.sec === k ? ' aria-current="page"' : ""}>${svg(k)}<span>${t[k]}</span></a>`).join("")}</div>${/^(test|lesson|lpart)$/.test(w.key) ? "" :
       `<button class="sb-lang" type="button" title="${t.langT}" aria-label="${t.langT}">${t.langC}</button>`}</div>`;
     const lb = bar.querySelector(".sb-lang");
     if (lb) lb.onclick = () => { const nl = lang() === "ru" ? "uk" : "ru"; LS("wr_ui_l", nl);
@@ -100,7 +105,7 @@
     document.querySelectorAll("[data-ico]").forEach(e => { if (!e.firstChild) e.innerHTML = svg(e.dataset.ico) });
     document.querySelectorAll("[data-ru]").forEach(e => { if (e.dataset.uk === undefined) e.dataset.uk = e.innerHTML; e.innerHTML = lang() === "ru" ? e.dataset.ru : e.dataset.uk });
     document.querySelectorAll("[data-ru-aria]").forEach(e => { if (e.dataset.ukAria === undefined) e.dataset.ukAria = e.getAttribute("aria-label") || ""; e.setAttribute("aria-label", lang() === "ru" ? e.dataset.ruAria : e.dataset.ukAria) });
-    if (w.key !== "test") R.lang = lang();
+    if (!/^(test|lesson|lpart)$/.test(w.key)) R.lang = lang();
   }
   window.siteIcon = svg; window.siteColor = COL;
   function drawGuide(open) {
@@ -118,14 +123,14 @@
     const x = g.querySelector(".sg-x"); if (x) x.onclick = () => drawGuide(false);
     const m = g.querySelector(".sg-more"); if (m) m.onclick = () => { tipN++; drawGuide(true) };
   }
-  /* ---- Домашка: сцена с героями над списком тестов ---- */
+  /* ---- Уроки: сцена с героями над списком уроков ---- */
   const SP = (who, st) => BASE + `words/img/loc/sp/${who}_${st}.webp`;
   const pick = a => a[Math.floor(Math.random() * a.length)];
   const HW = {
-    uk: [["vitya", "Привіт! Я Вітя. Тут домашні тести до уроків."], ["lyuda", "Знайди свій урок — він зверху, найсвіжіші перші."],
+    uk: [["vitya", "Привіт! Я Вітя. Тут уроки: дві частини й домашнє завдання."], ["lyuda", "Знайди свій урок — він зверху, найсвіжіші перші."],
          ["vitya", "Відповіді перевіряються одразу, а результат летить викладачеві."], ["lyuda", "Помилився? Не страшно — червоне можна виправити."],
          ["vitya", "Перед тестом можна повторити слова в Тренажері 🧭"], ["lyuda", "Ми будемо поруч і підбадьорювати 💪"]],
-    ru: [["vitya", "Привет! Я Витя. Здесь домашние тесты к урокам."], ["lyuda", "Найди свой урок — он вверху, самые свежие первые."],
+    ru: [["vitya", "Привет! Я Витя. Здесь уроки: две части и домашнее задание."], ["lyuda", "Найди свой урок — он вверху, самые свежие первые."],
          ["vitya", "Ответы проверяются сразу, а результат улетает преподавателю."], ["lyuda", "Ошибся? Не страшно — красное можно исправить."],
          ["vitya", "Перед тестом можно повторить слова в Тренажёре 🧭"], ["lyuda", "Мы будем рядом и подбадривать 💪"]] };
   function hwStage() {
@@ -232,7 +237,7 @@
   function refresh() { drawBar(); xmasBar(); drawGuide(); countVisit() }
   window.addEventListener("hashchange", refresh);
   window.siteRefresh = refresh;                // приложение вызывает после смены языка
-  if (where().key === "test") setTimeout(testReact, 1500);   // сохранённые ответы при загрузке — не реакция
+  if (/^(test|lpart)$/.test(where().key)) setTimeout(testReact, 1500);   // сохранённые ответы при загрузке — не реакция
   else hwStage();
   refresh(); xmas();
 })();
