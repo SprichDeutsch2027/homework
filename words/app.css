@@ -547,3 +547,24 @@ header.top .brand b{color:var(--acc)}
 .sentv .sbig{font-size:21px;line-height:1.7}.sbox{background:#fff;border-radius:14px;padding:8px 12px;margin:8px 0}.sbox small{display:block;margin-bottom:2px}
 .lits{display:flex;flex-wrap:wrap;gap:6px}.lit{display:inline-flex;flex-direction:column;align-items:center;background:#f6f3ee;border-radius:10px;padding:3px 7px}.lit small{color:#5c7cfa;font-size:12px}
 .rdtools .btn{text-decoration:none;display:inline-flex;align-items:center}
+/* Грамматика и Гёте: персонажи объясняют */
+.gram h1{margin:4px 0 0}.grhd{display:flex;align-items:flex-start;gap:10px}.grhd>div:first-child{flex:1}.grlang{display:flex;gap:4px}
+.grlv{margin:16px 0 6px;color:#6b6258}.grlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.grcard{position:relative;display:flex;flex-direction:column;background:#fff;border:1.5px solid #e6dfd4;border-radius:16px;padding:10px 12px 12px;text-decoration:none;color:inherit;transition:transform .15s}
+.grcard:hover{transform:translateY(-2px);border-color:var(--acc)}.grcard b{font-size:17px;line-height:1.2}.grcard small{color:#888;margin-top:2px}
+.grfaces{display:flex;justify-content:center;height:74px;margin-bottom:4px}.grfaces img{height:74px;width:auto}.grfaces img+img{margin-left:-10px;transform:scaleX(-1)}
+.grok{position:absolute;top:8px;right:10px;font-style:normal;font-size:13px;color:#2b8a3e;background:#ebfbee;border-radius:8px;padding:0 6px}
+.grstage{position:relative;height:250px;background:linear-gradient(#f7f3ec 70%,#ece4d6 70%);border-radius:18px;margin:8px 0;overflow:hidden;cursor:pointer}
+.grstage.small{height:220px;cursor:default}
+.grwho{position:absolute;bottom:6px;height:180px;width:auto;transition:transform .2s}.grwho.l{left:8%}.grwho.r{right:8%;transform:scaleX(-1)}
+.grbubble{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:min(88%,460px);background:#fff;border:2px solid #3a2a20;border-radius:16px;padding:8px 12px;font-size:18px;line-height:1.35;text-align:center;animation:grIn .3s ease;z-index:2}
+.grbubble.l{border-bottom-left-radius:4px}.grbubble.r{border-bottom-right-radius:4px}
+@keyframes grIn{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
+.grex{display:flex;align-items:center;gap:8px;justify-content:center;background:#fff;border-radius:14px;padding:10px 12px;font-size:22px;animation:grIn2 .35s ease}
+.grex mark{background:#fff3bf;color:#c92a2a;border-radius:4px;padding:0 2px}@keyframes grIn2{from{opacity:0}to{opacity:1}}
+.grtap{text-align:center;cursor:pointer}.grtab{width:100%;border-collapse:collapse;background:#2f4f3f;color:#fff;border-radius:14px;overflow:hidden;font-size:17px;margin:6px 0 12px}
+.grtab td{padding:6px 10px;border-bottom:1px solid rgba(255,255,255,.12)}.grtab td:first-child{color:#ffe066;white-space:nowrap}
+.grq{font-size:24px;text-align:center;margin:10px 0}.grq u{text-decoration:none;border-bottom:3px solid var(--acc);padding:0 6px}
+.gropts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.gro{font-size:19px;padding:8px 16px;border-radius:14px;border:2px solid #d8d1c6;background:#fff}
+.gro.ok{border-color:#2b8a3e;background:#ebfbee}.gro.no{border-color:#e03131;background:#fff5f5}.grwhy{text-align:center;color:#6b6258;min-height:1.4em}
+#gn{display:block;margin:6px auto}

@@ -186,7 +186,7 @@ function newProfile(name, l1, tl) {
   return { v: CFG.v, name, l1, tl: tl || "de", hero: null, start: 1, cur: 1, shift: 0, t: {}, srs: {}, def: {}, xp: 0, ep: 0, diary: [], badges: [], fr: {}, nt: {}, hw: [],
     days: [], streak: 0, scores: [], made: Date.now(), lastExport: Date.now(), sent: 0, log: [] };
 }
-function useProfile(p) { P = p; L = P.l1 || "uk"; U = UI[L]; document.documentElement.lang = L }
+function useProfile(p) { P = p; L = P.l1 || "uk"; U = UI[L]; document.documentElement.lang = L; try { localStorage.setItem("wr_ui_l", L) } catch (e) { } if (window.siteRefresh) window.siteRefresh() }
 
 /* ---------- Профиль сложности ---------- */
 function profIdx(t) { const ps = D.st.profiles; let i = ps.findIndex(p => p.niveau === t.niveau); return i < 0 ? 0 : i }
@@ -1039,7 +1039,8 @@ function sampleHTML(dv) { return `<div class="fb"><small class="mute">${F().samp
 function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 3200) }
 function head() {
   if (!P) return `<header class="top"><a class="brand" href="#/">${TLS[TL].brand}</a><span class="sp"></span><a class="chip" href="../">Sprich Deutsch</a></header>`;
-  return `<header class="top"><a class="brand" href="#/">${TLS[TL].brand}</a><span class="sp"></span><a class="chip" href="#/me" title="${TLS[TL].name}">${TLS[TL].flag}</a><span class="chip">⭐ ${P.xp}</span>${P.streak > 1 ? `<span class="chip">🔥 ${P.streak}</span>` : ""}<a class="chip home" href="#/" title="${U.home}">⌂</a></header>`;
+  const sec = (location.hash.match(/^#\/(read|gram|goethe)/) || [])[1], SN = { read: "📖 Чтиво", gram: L === "ru" ? "📐 Грамматика" : "📐 Граматика", goethe: "🎓 Goethe" };
+  return `<header class="top"><a class="brand" href="#/${sec || ""}">${sec ? SN[sec] : TLS[TL].brand}</a><span class="sp"></span><a class="chip" href="#/me" title="${TLS[TL].name}">${TLS[TL].flag}</a><span class="chip">⭐ ${P.xp}</span>${P.streak > 1 ? `<span class="chip">🔥 ${P.streak}</span>` : ""}<a class="chip home" href="#/" title="${U.home}">⌂</a></header>`;
 }
 function route() {
   if (window.speechSynthesis) try { speechSynthesis.cancel() } catch (e) { }
@@ -1047,6 +1048,8 @@ function route() {
   const q = new URLSearchParams(qs || "");
   if (!P) { const cur = localStorage.getItem("wr_cur"), ctl = localStorage.getItem("wr_cur_tl") || "de", p = cur && load(cur, ctl); if (p) useProfile(p) }
   if (parts[0] === "users" || parts[0] === "new") { P = null; try { localStorage.removeItem("wr_cur") } catch (e) { } }
+  if (parts[0] === "gram") return viewGram(parts);              // Грамматика и Гёте открыты и без профиля
+  if (parts[0] === "goethe") return viewGoethe();
   if (!P) return viewStart();
   if (P.own && P.own.length) ownHydrate();
   if (D.tl !== (P.tl || "de")) { app().innerHTML = head() + `<p class="mute">…</p>`; return useLang(P.tl || "de").then(route) }

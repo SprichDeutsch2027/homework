@@ -1,0 +1,19 @@
+/* Sprich Deutsch · общая шапка и помощник (site.js) */
+.sitebar{position:sticky;top:0;z-index:900;display:flex;align-items:center;gap:10px;padding:6px 10px;background:rgba(255,255,255,.96);
+  border-bottom:1.5px solid #e6dfd4;box-shadow:0 2px 10px rgba(60,40,20,.05);font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;backdrop-filter:blur(6px)}
+.sitebar a{text-decoration:none;color:#3b3530}
+.sb-brand{font-weight:800;color:#46a58f!important;white-space:nowrap;font-size:15px}
+.sb-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:flex-end}.sb-tabs::-webkit-scrollbar{display:none}
+.sb-tab{display:flex;align-items:center;gap:5px;padding:7px 11px;border-radius:12px;white-space:nowrap;transition:background .2s}
+.sb-tab span{font-size:17px}.sb-tab:hover{background:#f3efe8}.sb-tab.on{background:#46a58f;color:#fff!important}
+@media(max-width:620px){.sitebar{padding:3px 6px}.sb-brand{display:none}.sb-tabs{justify-content:space-between}.sb-tab{flex-direction:column;gap:0;padding:3px 6px;font-size:11px}.sb-tab span{font-size:17px}}
+.sguide{position:fixed;right:10px;bottom:8px;z-index:880;display:flex;align-items:flex-end;gap:4px;pointer-events:none;max-width:min(380px,92vw)}
+.sguide>*{pointer-events:auto}
+.sg-who{width:64px;height:auto;cursor:pointer;filter:drop-shadow(0 3px 4px rgba(0,0,0,.15));transition:transform .25s}.sguide:not(.open) .sg-who{width:46px;opacity:.9}
+.sg-who:hover{transform:translateY(-3px)}
+.sg-bub{position:relative;background:#fff;border:2px solid #3a2a20;border-radius:16px 16px 4px 16px;padding:10px 30px 10px 12px;margin-bottom:50px;
+  font:500 15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:#2b2b2b;box-shadow:0 4px 14px rgba(0,0,0,.08);animation:sgIn .35s ease}
+.sg-x{position:absolute;top:4px;right:6px;border:none;background:none;font-size:14px;color:#999;cursor:pointer}
+.sg-more{display:block;margin-top:6px;border:none;background:#f3efe8;border-radius:10px;padding:3px 10px;font:600 13px system-ui;color:#46a58f;cursor:pointer}
+@keyframes sgIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+@media print{.sitebar,.sguide{display:none}}
