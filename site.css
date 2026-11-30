@@ -17,4 +17,13 @@
 .sg-x{position:absolute;top:4px;right:6px;border:none;background:none;font-size:14px;color:#999;cursor:pointer}
 .sg-more{display:block;margin-top:6px;border:none;background:#f3efe8;border-radius:10px;padding:3px 10px;font:600 13px system-ui;color:#46a58f;cursor:pointer}
 @keyframes sgIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
-@media print{.sitebar,.sguide{display:none}}
+.hwstage{position:relative;height:200px;margin:4px 0 14px;border-radius:18px;background:linear-gradient(#f7f3ec 68%,#ece4d6 68%);overflow:hidden;cursor:pointer}
+.hw-who{position:absolute;bottom:6px;height:150px;width:auto;transition:transform .25s}.hw-who.l{left:9%}.hw-who.r{right:9%;transform:scaleX(-1)}
+.hw-who{animation:hwBob 2.6s ease-in-out infinite}.hw-who.r{animation-delay:1.3s}
+.hw-bub{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:min(86%,430px);background:#fff;border:2px solid #3a2a20;border-radius:16px;padding:8px 12px;
+  font:500 16px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;animation:sgIn .35s ease;z-index:2}
+.hw-bub.l{border-bottom-left-radius:4px}.hw-bub.r{border-bottom-right-radius:4px}
+@keyframes hwBob{0%,100%{translate:0 0}50%{translate:0 -4px}}
+.sg-bub.react{padding-right:12px;font-weight:600}.sg-who.jump{width:76px;animation:sgJump .5s ease}
+@keyframes sgJump{0%{transform:translateY(0)}35%{transform:translateY(-16px)}70%{transform:translateY(2px)}100%{transform:none}}
+@media print{.sitebar,.sguide,.hwstage{display:none}}

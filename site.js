@@ -70,7 +70,7 @@
       hw: ["Я Витя. Здесь домашние тесты к урокам. Выбирай свой урок."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "site.css?v=2"; document.head.appendChild(css);
+  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "site.css?v=3"; document.head.appendChild(css);
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
   let tipN = 0, lastKey = null;
@@ -79,7 +79,7 @@
     bar.innerHTML = `<a class="sb-brand" href="${BASE}">Sprich Deutsch</a><div class="sb-tabs">${SEC.map(([k, ic, href]) => `<a class="sb-tab${w.sec === k ? " on" : ""}" href="${BASE}${href}"><span>${ic}</span>${t[k]}</a>`).join("")}</div>`;
   }
   function drawGuide(open) {
-    const w = where(); if (!w.key) { g.innerHTML = ""; return }
+    const w = where(); if (!w.key || (w.key === "hw" && document.querySelector(".hwstage"))) { g.innerHTML = ""; return }
     const tips = TIPS[lang()][w.key] || [], who = WHO[w.key.split("-")[0]] || WHO[w.sec] || "danya", t = T[lang()];
     if (!tips.length) { g.innerHTML = ""; return }
     if (w.key !== lastKey) { tipN = 0; lastKey = w.key }
@@ -93,8 +93,57 @@
     const x = g.querySelector(".sg-x"); if (x) x.onclick = () => drawGuide(false);
     const m = g.querySelector(".sg-more"); if (m) m.onclick = () => { tipN++; drawGuide(true) };
   }
+  /* ---- Домашка: сцена с героями над списком тестов ---- */
+  const SP = (who, st) => BASE + `words/img/loc/sp/${who}_${st}.webp`;
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const HW = {
+    uk: [["vitya", "Привіт! Я Вітя. Тут домашні тести до уроків."], ["lyuda", "Знайди свій урок — він зверху, найсвіжіші перші."],
+         ["vitya", "Відповіді перевіряються одразу, а результат летить викладачеві."], ["lyuda", "Помилився? Не страшно — червоне можна виправити."],
+         ["vitya", "Перед тестом можна повторити слова в Тренажері 🧭"], ["lyuda", "Ми будемо поруч і підбадьорювати 💪"]],
+    ru: [["vitya", "Привет! Я Витя. Здесь домашние тесты к урокам."], ["lyuda", "Найди свой урок — он вверху, самые свежие первые."],
+         ["vitya", "Ответы проверяются сразу, а результат улетает преподавателю."], ["lyuda", "Ошибся? Не страшно — красное можно исправить."],
+         ["vitya", "Перед тестом можно повторить слова в Тренажёре 🧭"], ["lyuda", "Мы будем рядом и подбадривать 💪"]] };
+  function hwStage() {
+    const h = document.getElementById("hw"); if (!h || document.querySelector(".hwstage")) return;
+    const st = document.createElement("div"); st.className = "hwstage";
+    st.innerHTML = `<div class="hw-bub" id="hwb"></div><img class="hw-who l" id="hwa" alt="" draggable="false"><img class="hw-who r" id="hwc" alt="" draggable="false">`;
+    h.after(st);
+    let i = 0, timer;
+    const show = () => { const lines = HW[lang()], [who, txt] = lines[i % lines.length], left = who === "vitya";
+      st.querySelector("#hwa").src = SP("vitya", left ? (i % 3 === 0 ? "wup" : "talk") : "idle");
+      st.querySelector("#hwc").src = SP("lyuda", left ? "idle" : (i % 3 === 1 ? "wup" : "talk"));
+      const b = st.querySelector("#hwb"); b.className = "hw-bub " + (left ? "l" : "r"); b.textContent = txt; b.style.animation = "none"; b.offsetHeight; b.style.animation = "";
+      i++; clearTimeout(timer); timer = setTimeout(show, 5200) };
+    st.onclick = show; show();
+    document.querySelectorAll("#list a.t").forEach(a => a.addEventListener("click", () => { clearTimeout(timer);
+      st.querySelector("#hwa").src = SP("vitya", "cheer"); st.querySelector("#hwc").src = SP("lyuda", "cheer");
+      st.querySelector("#hwb").textContent = lang() === "ru" ? "Вперёд! Удачи! 🍀" : "Вперед! Успіху! 🍀" }));
+  }
+  /* ---- тест ДЗ: помощник радуется верным ответам и подбадривает при ошибках ---- */
+  const RE = {
+    uk: { ok: ["Так! ✓", "Чудово!", "Є!", "Молодець!", "Супер!"], bad: ["Нічого — подивись ще раз 🙂", "Майже! Підказка поруч", "Помилка — це теж навчання"],
+          many: n => `${n} правильно — так тримати!`, mix: (o, b) => `✓ ${o} · ✗ ${b} — виправ червоне, і буде ідеально`, all: n => `Усі ${n} правильно! 🎉` },
+    ru: { ok: ["Да! ✓", "Отлично!", "Есть!", "Молодец!", "Супер!"], bad: ["Ничего — посмотри ещё раз 🙂", "Почти! Подсказка рядом", "Ошибка — это тоже учёба"],
+          many: n => `${n} правильно — так держать!`, mix: (o, b) => `✓ ${o} · ✗ ${b} — исправь красное, и будет идеально`, all: n => `Все ${n} правильно! 🎉` } };
+  function testReact() {
+    let ok = 0, bad = 0, t = null, back = null;
+    const say = () => { t = null; if (!ok && !bad) return;
+      const r = RE[lang()], who = WHO.hw, txt = bad && ok > bad && ok + bad >= 3 ? r.mix(ok, bad) : bad ? pick(r.bad) : ok >= 3 ? (ok >= 6 ? r.all(ok) : r.many(ok)) : pick(r.ok);
+      g.innerHTML = `<div class="sg-bub react">${txt}</div><img class="sg-who jump" src="${SP(who, bad && ok <= bad ? "oops" : "cheer")}" alt="" draggable="false">`;
+      g.classList.add("open"); g.querySelector(".sg-who").onclick = () => drawGuide(true);
+      ok = bad = 0; clearTimeout(back); back = setTimeout(() => drawGuide(false), 3600) };
+    const seen = new WeakSet();
+    const note = el => { if (!el.classList || g.contains(el) || bar.contains(el) || seen.has(el)) return;
+      const o = el.classList.contains("ok"), b = el.classList.contains("bad"); if (!o && !b) return; seen.add(el); o ? ok++ : bad++; if (!t) t = setTimeout(say, 250) };
+    new MutationObserver(ms => ms.forEach(m => {
+      if (m.type === "attributes") { const el = m.target; if (!(el.classList.contains("ok") || el.classList.contains("bad"))) seen.delete(el); else note(el) }
+      else m.addedNodes.forEach(n => { if (n.nodeType === 1) { note(n); n.querySelectorAll && n.querySelectorAll(".ok,.bad").forEach(note) } })
+    })).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
+  }
   function refresh() { drawBar(); drawGuide() }
   window.addEventListener("hashchange", refresh);
   window.siteRefresh = refresh;                // приложение вызывает после смены языка
+  if (where().key === "test") setTimeout(testReact, 1500);   // сохранённые ответы при загрузке — не реакция
+  else hwStage();
   refresh();
 })();
