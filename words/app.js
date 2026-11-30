@@ -1039,7 +1039,7 @@ function sampleHTML(dv) { return `<div class="fb"><small class="mute">${F().samp
 function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 3200) }
 function head() {
   if (!P) return `<header class="top"><a class="brand" href="#/">${TLS[TL].brand}</a><span class="sp"></span><a class="chip" href="../">Sprich Deutsch</a></header>`;
-  const sec = (location.hash.match(/^#\/(read|gram|goethe)/) || [])[1], SN = { read: "📖 Чтиво", gram: L === "ru" ? "📐 Грамматика" : "📐 Граматика", goethe: "🎓 Goethe" };
+  const sec = (location.hash.match(/^#\/(read|gram|goethe|tx)/) || [])[1], SN = { read: "📖 Чтиво", gram: L === "ru" ? "📐 Грамматика" : "📐 Граматика", goethe: "🎓 Goethe", tx: L === "ru" ? "📚 Тексты" : "📚 Тексти" };
   return `<header class="top"><a class="brand" href="#/${sec || ""}">${sec ? SN[sec] : TLS[TL].brand}</a><span class="sp"></span><a class="chip" href="#/me" title="${TLS[TL].name}">${TLS[TL].flag}</a><span class="chip">⭐ ${P.xp}</span>${P.streak > 1 ? `<span class="chip">🔥 ${P.streak}</span>` : ""}<a class="chip home" href="#/" title="${U.home}">⌂</a></header>`;
 }
 function route() {
@@ -1050,6 +1050,7 @@ function route() {
   if (parts[0] === "users" || parts[0] === "new") { P = null; try { localStorage.removeItem("wr_cur") } catch (e) { } }
   if (parts[0] === "gram") return viewGram(parts);              // Грамматика и Гёте открыты и без профиля
   if (parts[0] === "goethe") return viewGoethe();
+  if (parts[0] === "tx") return viewTx(parts);                  // Тексты — тоже без профиля
   if (!P) return viewStart();
   if (P.own && P.own.length) ownHydrate();
   if (D.tl !== (P.tl || "de")) { app().innerHTML = head() + `<p class="mute">…</p>`; return useLang(P.tl || "de").then(route) }
@@ -1181,7 +1182,8 @@ function intro(E) {
     app().innerHTML = head() + stepsBar(0) + `<div class="card start"><div class="eve" style="aspect-ratio:${loc.w}/${loc.h}">
       <img class="bg on" src="img/loc/T${pad(loc.asset || t.id)}/hello.webp?v=2" alt=""><span class="tnum">${t.id}</span></div>
       <button class="main big" id="go">${SL().go}</button>
-      <div class="modes">${modes.map(([k, i]) => `<button data-m="${k}"><span>${i}</span>${M[k]}</button>`).join("")}</div></div>`;
+      <div class="modes">${modes.map(([k, i]) => `<button data-m="${k}"><span>${i}</span>${M[k]}</button>`).join("")}</div><div id="txlink"></div></div>`;
+    if (window.txLinkInto) txLinkInto($("#txlink"), t.id, TL, true);
     const start = m => { E.mode = m; E.seq = m === "all" ? ["intro", "show", "lwrite", "lsay"] : [m]; E.si = 0; E.seen = E.seen || new Set(); E.plan = planLoc(t, E.seen); E.res = []; E.blk = 1; const b = blockInfo(E); E.bi = b; E.bi0 = b.cur; runStage(E) };
     $("#go").onclick = () => start("all"); $$("[data-m]").forEach(b => b.onclick = () => start(b.dataset.m));
     return;
@@ -1418,7 +1420,8 @@ function finish(E) {
       <div class="bubbles"><div class="cb say big" style="left:50%;top:6%">${esc(SL().done)}</div></div></div>
       <div class="chips"><span>${pc}%</span><span>+${xp} XP</span>${lvUp ? `<span class="lvup">⬆ Lvl ${lvl()}</span>` : ""}</div>${E.seq ? (() => { const M = ML(), more = (planLoc(t, new Set([...(E.seen || []), ...E.plan.nw, ...E.plan.rv])).more || 0) > 0, topicFirst = E.seq.length > 1 || !more;
         return `<button class="main big" id="${topicFirst ? "nt" : "nb"}">${topicFirst ? "⏭ " + M.topic : "🔁 " + M.block}</button>${more ? `<div class="row2"><button class="ghost" id="${topicFirst ? "nb" : "nt"}">${topicFirst ? "🔁 " + M.block : "⏭ " + M.topic}</button></div>` : ""}` })()
-        : `<a class="btn main big" href="${nextAction().href}">${SL().next}</a>`}</div>`;
+        : `<a class="btn main big" href="${nextAction().href}">${SL().next}</a>`}<div id="txlink"></div></div>`;
+    if (window.txLinkInto) txLinkInto($("#txlink"), t.id, TL);
     if ($("#nt")) $("#nt").onclick = () => nextTopic(E); if ($("#nb")) $("#nb").onclick = () => { E.seq = ["intro", "show", "lwrite", "lsay"]; nextBlock(E) };
     return;
   }
@@ -1427,7 +1430,8 @@ function finish(E) {
    ${sug ? `<div class="box hint">${sug === "easy" ? U.suggestEasy : U.suggestHard} <button id="sgY">${U.yes}</button> <button id="sgN">${U.no}</button></div>` : ""}
    <a class="btn main big" href="${nextAction().href}">${U.next} ▶</a>
    ${E.plan.chest.length ? `<div class="box" style="margin-top:16px"><h3>🧰 ${U.chest}</h3><p>${U.chestTxt(E.plan.chest.length)}</p><button id="chest">${U.openChest}</button></div>` : ""}
-   <p class="links"><a href="#/">${U.home}</a></p>`;
+   <div id="txlink"></div><p class="links"><a href="#/">${U.home}</a></p>`;
+  if (window.txLinkInto) txLinkInto($("#txlink"), t.id, TL);
   if ($("#sgY")) { $("#sgY").onclick = () => { P.lvl = Math.max(1, Math.min(10, lvl() + (sug === "easy" ? -1 : 1))); P.up = 0; P.scores = []; save(); $("#sgY").parentNode.remove() }; $("#sgN").onclick = () => { P.scores = []; save(); $("#sgN").parentNode.remove() } }
   if ($("#chest")) $("#chest").onclick = () => chestRun(E);
 

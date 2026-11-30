@@ -1,0 +1,112 @@
+[
+{
+"id": 1,
+"name": "Hallo & Tschüss: Begrüßung und Abschied",
+"texts": [
+{
+"id": "1a",
+"kind": "dlg",
+"t": "Guten Morgen, Amir!",
+"ru": "Доброе утро, Амир!",
+"uk": "Доброго ранку, Аміре!",
+"n": 13
+},
+{
+"id": "1b",
+"kind": "story",
+"t": "Amirs erster Tag",
+"ru": "Первый день Амира",
+"uk": "Перший день Аміра",
+"n": 11
+}
+]
+},
+{
+"id": 2,
+"name": "Ich heiße …: Name, Herkunft & Sprache",
+"texts": [
+{
+"id": "2a",
+"kind": "dlg",
+"t": "Wie heißt du?",
+"ru": "Как тебя зовут?",
+"uk": "Як тебе звати?",
+"n": 16
+},
+{
+"id": "2b",
+"kind": "story",
+"t": "Neu in der Klasse",
+"ru": "Новенькая в классе",
+"uk": "Новенька в класі",
+"n": 10
+}
+]
+},
+{
+"id": 3,
+"name": "Buchstabieren & Nummern diktieren",
+"texts": [
+{
+"id": "3a",
+"kind": "dlg",
+"t": "Wie schreibt man das?",
+"ru": "Как это пишется?",
+"uk": "Як це пишеться?",
+"n": 12
+},
+{
+"id": "3b",
+"kind": "story",
+"t": "Die E-Mail-Adresse",
+"ru": "Адрес почты",
+"uk": "Адреса пошти",
+"n": 8
+}
+]
+},
+{
+"id": 4,
+"name": "Zahlen, Alter & Preise bis 100",
+"texts": [
+{
+"id": "4a",
+"kind": "dlg",
+"t": "Was kostet die Lampe?",
+"ru": "Сколько стоит лампа?",
+"uk": "Скільки коштує лампа?",
+"n": 9
+},
+{
+"id": "4b",
+"kind": "story",
+"t": "Max spart",
+"ru": "Макс экономит",
+"uk": "Макс заощаджує",
+"n": 12
+}
+]
+},
+{
+"id": 5,
+"name": "Wochentage & Uhrzeit",
+"texts": [
+{
+"id": "5a",
+"kind": "dlg",
+"t": "Wer fährt Lilli?",
+"ru": "Кто везёт Лилли?",
+"uk": "Хто везе Ліллі?",
+"n": 9
+},
+{
+"id": "5b",
+"kind": "story",
+"t": "Bens Woche",
+"ru": "Неделя Бена",
+"uk": "Тиждень Бена",
+"n": 9
+}
+]
+}
+]

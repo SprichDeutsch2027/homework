@@ -1,0 +1,112 @@
+[
+{
+"id": 1,
+"name": "Hello & Goodbye: greetings and farewells",
+"texts": [
+{
+"id": "1a",
+"kind": "dlg",
+"t": "Good morning, Amir!",
+"ru": "Доброе утро, Амир!",
+"uk": "Доброго ранку, Аміре!",
+"n": 14
+},
+{
+"id": "1b",
+"kind": "story",
+"t": "Amir's first day",
+"ru": "Первый день Амира",
+"uk": "Перший день Аміра",
+"n": 10
+}
+]
+},
+{
+"id": 2,
+"name": "My name is …: name, origin & languages",
+"texts": [
+{
+"id": "2a",
+"kind": "dlg",
+"t": "What's your name?",
+"ru": "Как тебя зовут?",
+"uk": "Як тебе звати?",
+"n": 15
+},
+{
+"id": "2b",
+"kind": "story",
+"t": "New in class",
+"ru": "Новенькая в классе",
+"uk": "Новенька в класі",
+"n": 10
+}
+]
+},
+{
+"id": 3,
+"name": "Spelling & saying numbers",
+"texts": [
+{
+"id": "3a",
+"kind": "dlg",
+"t": "How do you spell that?",
+"ru": "Как это пишется?",
+"uk": "Як це пишеться?",
+"n": 12
+},
+{
+"id": "3b",
+"kind": "story",
+"t": "The email address",
+"ru": "Адрес почты",
+"uk": "Адреса пошти",
+"n": 8
+}
+]
+},
+{
+"id": 4,
+"name": "Numbers, age & prices up to 100",
+"texts": [
+{
+"id": "4a",
+"kind": "dlg",
+"t": "How much is the lamp?",
+"ru": "Сколько стоит лампа?",
+"uk": "Скільки коштує лампа?",
+"n": 10
+},
+{
+"id": "4b",
+"kind": "story",
+"t": "Max saves",
+"ru": "Макс экономит",
+"uk": "Макс заощаджує",
+"n": 11
+}
+]
+},
+{
+"id": 5,
+"name": "Days of the week & telling time",
+"texts": [
+{
+"id": "5a",
+"kind": "dlg",
+"t": "Who takes Lilli?",
+"ru": "Кто везёт Лилли?",
+"uk": "Хто везе Ліллі?",
+"n": 9
+},
+{
+"id": "5b",
+"kind": "story",
+"t": "Ben's week",
+"ru": "Неделя Бена",
+"uk": "Тиждень Бена",
+"n": 9
+}
+]
+}
+]
