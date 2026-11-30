@@ -14,7 +14,18 @@
   const T = {
     uk: { train: "Тренажер", tx: "Тексти", read: "Чтиво", goethe: "Ґете", gram: "Граматика", hw: "Домашка", hide: "Сховати", more: "Ще підказка" },
     ru: { train: "Тренажёр", tx: "Тексты", read: "Чтиво", goethe: "Гёте", gram: "Грамматика", hw: "Домашка", hide: "Скрыть", more: "Ещё подсказка" } };
-  const SEC = [["train", "🧭", "words/#/"], ["tx", "📚", "words/#/tx"], ["read", "📖", "words/#/read"], ["goethe", "🎓", "words/#/goethe"], ["gram", "📐", "words/#/gram"], ["hw", "📝", "index.html#hw"]];
+  const SEC = [["train", "words/#/"], ["tx", "words/#/tx"], ["read", "words/#/read"], ["goethe", "words/#/goethe"], ["gram", "words/#/gram"], ["hw", "index.html#hw"]];
+  /* цвет раздела = цвет уровня A1…C2; значки — линии 24×24 */
+  const COL = { train: "#0E9F78", tx: "#0B8FD0", read: "#B87500", goethe: "#E8641B", gram: "#DC3F5B", hw: "#7357F6" };
+  const ICO = {
+    train: '<rect x="3" y="7" width="13" height="14" rx="2.5"/><path d="M8 3.5h10.5A2.5 2.5 0 0 1 21 6v11"/><path d="M7 12.5h5M7 16h3"/>',
+    tx: '<path d="M4 6a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 6v8a2.5 2.5 0 0 1-2.5 2.5H10L5.5 20.5v-4A1.5 1.5 0 0 1 4 15z"/><path d="M8 8.5h8M8 12h5"/>',
+    read: '<path d="M3 5.5c3-1.3 6-1.3 9 .6 3-1.9 6-1.9 9-.6V19c-3-1.3-6-1.3-9 .6-3-1.9-6-1.9-9-.6z"/><path d="M12 6.1v13.5"/>',
+    goethe: '<circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4 7.2 21l4.8-2.6 4.8 2.6-1.4-7.6"/>',
+    gram: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><path d="M17 13.5v7M13.5 17h7"/>',
+    hw: '<rect x="4.5" y="3.5" width="15" height="17.5" rx="2.5"/><path d="m8.5 9.6 1.8 1.8 3.6-3.7M8.5 16h7"/>' };
+  const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
+  const LOGO = `<svg class="sb-logo" viewBox="0 0 26 22" aria-hidden="true">${["train", "tx", "read", "goethe", "gram", "hw"].map((k, i) => `<rect x="${i * 4.4}" y="${18 - i * 3.4}" width="3.6" height="${4 + i * 3.4}" rx="1.4" fill="${COL[k]}"/>`).join("")}</svg>`;
   /* где мы: раздел и «место» внутри него (для подсказки) */
   function where() {
     const p = location.pathname, h = location.hash.replace(/^#\/?/, "");
@@ -70,14 +81,20 @@
       hw: ["Я Витя. Здесь домашние тесты к урокам. Выбирай свой урок."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "site.css?v=3"; document.head.appendChild(css);
+  [BASE + "fonts/fonts.css?v=1", BASE + "site.css?v=4"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l) });
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
   let tipN = 0, lastKey = null;
   function drawBar() {
     const w = where(), t = T[lang()];
-    bar.innerHTML = `<a class="sb-brand" href="${BASE}">Sprich Deutsch</a><div class="sb-tabs">${SEC.map(([k, ic, href]) => `<a class="sb-tab${w.sec === k ? " on" : ""}" href="${BASE}${href}"><span>${ic}</span>${t[k]}</a>`).join("")}</div>`;
+    bar.innerHTML = `<div class="sb-dock"><a class="sb-brand" href="${BASE}" aria-label="Sprich Deutsch">${LOGO}<b>Sprich Deutsch</b></a><div class="sb-tabs">${SEC.map(([k, href]) =>
+      `<a class="sb-tab${w.sec === k ? " on" : ""}" style="--c:${COL[k]}" href="${BASE}${href}" title="${t[k]}"${w.sec === k ? ' aria-current="page"' : ""}>${svg(k)}<span>${t[k]}</span></a>`).join("")}</div></div>`;
+    const R = document.documentElement; R.dataset.sec = w.sec || "hub"; R.style.setProperty("--c-sec", COL[w.sec] || "#1C2238");
+    /* страницы сайта: значки [data-ico] и подписи на втором языке [data-ru] */
+    document.querySelectorAll("[data-ico]").forEach(e => { if (!e.firstChild) e.innerHTML = svg(e.dataset.ico) });
+    document.querySelectorAll("[data-ru]").forEach(e => { if (e.dataset.uk === undefined) e.dataset.uk = e.innerHTML; e.innerHTML = lang() === "ru" ? e.dataset.ru : e.dataset.uk });
   }
+  window.siteIcon = svg; window.siteColor = COL;
   function drawGuide(open) {
     const w = where(); if (!w.key || (w.key === "hw" && document.querySelector(".hwstage"))) { g.innerHTML = ""; return }
     const tips = TIPS[lang()][w.key] || [], who = WHO[w.key.split("-")[0]] || WHO[w.sec] || "danya", t = T[lang()];
@@ -87,7 +104,7 @@
     if (open === undefined) open = !seen.includes(w.key);
     if (open && !seen.includes(w.key)) LS("sg_seen", seen.concat(w.key).filter(Boolean).join(","));
     const img = BASE + `words/img/loc/sp/${who}_${open ? "talk" : "idle"}.webp`;
-    g.innerHTML = `${open ? `<div class="sg-bub"><button class="sg-x" title="${t.hide}">✕</button>${tips[tipN % tips.length]}${tips.length > 1 ? `<button class="sg-more">${t.more} →</button>` : ""}</div>` : ""}<img class="sg-who" src="${img}" alt="" draggable="false">`;
+    g.innerHTML = `${open ? `<div class="sg-bub"><button class="sg-x" title="${t.hide}">✕</button>${tips[tipN % tips.length]}${tips.length > 1 ? `<button class="sg-more">${t.more}</button>` : ""}</div>` : ""}<img class="sg-who" src="${img}" alt="" draggable="false">`;
     g.classList.toggle("open", !!open);
     g.querySelector(".sg-who").onclick = () => drawGuide(!g.classList.contains("open"));
     const x = g.querySelector(".sg-x"); if (x) x.onclick = () => drawGuide(false);

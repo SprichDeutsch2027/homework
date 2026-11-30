@@ -160,7 +160,7 @@ function viewRead(parts) {
   if (parts[1] && parts[2] === "sent") return viewSent(parts[1], parts[3]);
   if (parts[1]) return viewDoc(parts[1]);
   const T = RT(), ds = docsLoad();
-  app().innerHTML = head() + `<h1>📖 ${T.title}</h1>
+  app().innerHTML = head() + `<h1>${T.title}</h1>
     <a class="btn main big" href="#/read/new">＋ ${T.add}</a>
     ${(P.own || []).length ? `<a class="btn" style="margin-top:10px" href="#/own">⭐ ${T.own} (${P.own.length})</a>` : ""}
     <div class="docs">${ds.length ? ds.map(d => `<a class="doc" href="#/read/${d.id}"><b>${esc(d.title)}</b><small class="mute">${new Date(d.at).toLocaleDateString()} · ${d.n || 0} ${T.words}${d.easy != null ? ` · ${d.easy}% ${T.mine}` : ""}</small></a>`).join("") : `<p class="mute">${T.empty}</p>`}</div>
@@ -168,7 +168,7 @@ function viewRead(parts) {
 }
 function viewReadNew() {
   const T = RT();
-  app().innerHTML = head() + `<h1>📖 ${T.add}</h1><textarea id="rt" rows="10" placeholder="${T.paste}" lang="${P.tl || "de"}"></textarea>
+  app().innerHTML = head() + `<h1>${T.add}</h1><textarea id="rt" rows="10" placeholder="${T.paste}" lang="${P.tl || "de"}"></textarea>
     <div class="row" style="margin-top:10px"><label class="btn" for="rf">${T.photo}</label><input type="file" id="rf" accept="image/*" capture="environment" hidden>
     <span style="flex:1"></span><button class="main big" id="rok">${T.ok}</button></div><p class="mute" id="rmsg"></p>`;
   $("#rf").onchange = async e => {

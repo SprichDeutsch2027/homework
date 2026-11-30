@@ -94,9 +94,9 @@ header.top .brand b{color:var(--acc)}
 
 /* семья на диване: каналы Lindenbrück, диалоги */
 .famscene{display:block;width:min(520px,100%);margin:12px auto 0;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow)}
-.tvbox{position:relative;margin:2px auto 12px;max-width:520px;background:#e9d3b4;border:3px solid #3a2a20;border-radius:26px;padding:12px 64px 12px 12px;box-shadow:var(--shadow)}
+.tvbox{position:relative;margin:2px auto 12px;max-width:520px;background:#e9d3b4;border:3px solid var(--ink);border-radius:26px;padding:12px 64px 12px 12px;box-shadow:var(--shadow)}
 .tvbox.radio{background:#f3c9a8;border-radius:20px;padding:12px 12px 34px}
-.tvscr{background:#dfeef6;border:2.5px solid #3a2a20;border-radius:18px;padding:12px 14px 30px;min-height:118px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
+.tvscr{background:#dfeef6;border:2.5px solid var(--ink);border-radius:18px;padding:12px 14px 30px;min-height:118px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
 .radio .tvscr{background:#fbf4e6;border-radius:12px;min-height:96px}
 .tvch{font-size:14px;color:#5b4a3c;font-weight:700}
 .tvsub{font-size:21px;font-weight:700;line-height:1.3;color:#24303a}
@@ -104,8 +104,8 @@ header.top .brand b{color:var(--acc)}
 .tvtr{font-size:15px;color:#6b5e50}
 .tvwrong{position:absolute;right:10px;bottom:8px;transform:rotate(-6deg);background:#fbeaea;color:var(--bad);border:2px solid var(--bad);border-radius:8px;padding:1px 8px;font-weight:800;font-size:15px}
 .knobs{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}
-.knobs i{display:block;width:24px;height:24px;border-radius:50%;background:#b71c1c;border:2.5px solid #3a2a20}
-.dial{position:absolute;left:24px;right:24px;bottom:12px;height:10px;border-top:2.5px solid #3a2a20;background:repeating-linear-gradient(90deg,#3a2a20 0 2px,transparent 2px 14px) top/100% 6px no-repeat}
+.knobs i{display:block;width:24px;height:24px;border-radius:50%;background:#b71c1c;border:2.5px solid var(--ink)}
+.dial{position:absolute;left:24px;right:24px;bottom:12px;height:10px;border-top:2.5px solid var(--ink);background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 14px) top/100% 6px no-repeat}
 .dial i{position:absolute;left:58%;top:-9px;width:3px;height:16px;background:var(--bad)}
 .tvbox.flick .tvscr{animation:flick .45s ease}
 @keyframes flick{0%{filter:brightness(2.2) contrast(.3);background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px)}60%{filter:brightness(1.3)}100%{filter:none}}
@@ -557,7 +557,7 @@ header.top .brand b{color:var(--acc)}
 .grstage{position:relative;height:250px;background:linear-gradient(#f7f3ec 70%,#ece4d6 70%);border-radius:18px;margin:8px 0;overflow:hidden;cursor:pointer}
 .grstage.small{height:220px;cursor:default}
 .grwho{position:absolute;bottom:6px;height:180px;width:auto;transition:transform .2s}.grwho.l{left:8%}.grwho.r{right:8%;transform:scaleX(-1)}
-.grbubble{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:min(88%,460px);background:#fff;border:2px solid #3a2a20;border-radius:16px;padding:8px 12px;font-size:18px;line-height:1.35;text-align:center;animation:grIn .3s ease;z-index:2}
+.grbubble{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:min(88%,460px);background:#fff;border:2px solid var(--ink);border-radius:16px;padding:8px 12px;font-size:18px;line-height:1.35;text-align:center;animation:grIn .3s ease;z-index:2}
 .grbubble.l{border-bottom-left-radius:4px}.grbubble.r{border-bottom-right-radius:4px}
 @keyframes grIn{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
 .grex{display:flex;align-items:center;gap:8px;justify-content:center;background:#fff;border-radius:14px;padding:10px 12px;font-size:22px;animation:grIn2 .35s ease}
@@ -609,11 +609,51 @@ header.top .brand b{color:var(--acc)}
 .txqtr{text-align:center;color:#6b6258;font-size:15px;margin:-4px 0 8px}.gro small{font-size:12px;color:#8a8076;margin-left:4px}
 .grwhy small{display:block}.txqimg{display:block;margin:6px auto;height:90px;border-radius:10px}
 .txfin{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
-.txsheet{position:fixed;left:0;right:0;bottom:0;z-index:890;max-height:72vh;overflow:auto;background:#fffdf9;border-top:2px solid #3a2a20;border-radius:20px 20px 0 0;
+.txsheet{position:fixed;left:0;right:0;bottom:0;z-index:890;max-height:72vh;overflow:auto;background:#fffdf9;border-top:2px solid var(--ink);border-radius:20px 20px 0 0;
   box-shadow:0 -6px 24px rgba(0,0,0,.12);padding:10px 12px 14px;transform:translateY(105%);transition:transform .25s ease;max-width:640px;margin:0 auto}
 .txsheet.open{transform:none}.txx{position:absolute;top:6px;right:10px;border:none;background:none;font-size:18px;color:#999;cursor:pointer;z-index:2}
 .txcd{display:flex;align-items:flex-end;gap:8px;margin:4px 0 8px}.txwho{width:74px;flex:none}
-.txbb{flex:1;background:#fff;border:2px solid #3a2a20;border-radius:16px 16px 16px 4px;padding:8px 12px;animation:grIn .3s ease}
+.txbb{flex:1;background:#fff;border:2px solid var(--ink);border-radius:16px 16px 16px 4px;padding:8px 12px;animation:grIn .3s ease}
 .txw{display:flex;align-items:center;gap:8px}.txw b{font-size:22px}.txlem{color:#8a8076;font-size:15px}.txtr1{font-size:19px;margin:2px 0 4px}
 .txwpic{display:block;max-height:110px;max-width:100%;border-radius:10px;margin:4px 0}.txgx{font-size:16px;line-height:1.4;margin:4px 0 6px}
 .txgo{margin-top:10px;display:block;text-align:center}
+/* ================= Тема 2026: шрифты Onest/Unbounded, холодная бумага, цвет раздела =================
+   Цвет раздела задаёт site.js (html[data-sec]); --acc и --soft красят кнопки и выделения раздела.
+   Рукописный Caveat остаётся только внутри нарисованных сцен урока. */
+:root{--bg:#F4F5F9;--card:#fff;--ink:#1C2238;--mute:#636A82;--line:#E2E5EE;--acc:#0E9F78;--acc2:#0B8FD0;--soft:#E3F6EF;--ok:#12A36B;--bad:#E0485F;
+  --shadow:0 1px 2px rgba(28,34,56,.04),0 10px 28px -14px rgba(28,34,56,.16);--r-lg:24px;--r-md:16px;--display:'Unbounded','Onest',system-ui,sans-serif}
+html[data-sec=tx]{--acc:#0B8FD0;--soft:#E2F2FB}html[data-sec=read]{--acc:#B87500;--soft:#FBF1D9}html[data-sec=goethe]{--acc:#E8641B;--soft:#FDEBDF}
+html[data-sec=gram]{--acc:#DC3F5B;--soft:#FCE6EA}
+html,body{background:var(--bg);font:17px/1.5 'Onest',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size-adjust:none;-webkit-font-smoothing:antialiased}
+#app{max-width:760px;padding:6px 16px 96px}
+h1{font:700 clamp(24px,5.4vw,32px)/1.12 var(--display);letter-spacing:-.025em;margin:8px 0 8px}
+h2{font:650 21px/1.2 var(--display);letter-spacing:-.015em}h3{font-weight:650;font-size:16px}
+header.top{margin:4px 0 12px;min-height:34px}
+header.top .brand{font:700 18px/1 var(--display);letter-spacing:-.02em}
+header.top .chip{background:#fff;border:1px solid var(--line);font-size:14px;font-weight:600;padding:5px 11px}
+.box,.card{border-radius:var(--r-lg);border:1px solid var(--line);box-shadow:var(--shadow)}
+button,.btn{border-radius:14px;border:1px solid var(--line);font-weight:550;transition:background .15s,border-color .15s,box-shadow .15s,transform .1s}
+button:hover,.btn:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+button:active,.btn:active{transform:scale(.98)}
+button:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.main,.btn.main{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:650;box-shadow:0 8px 18px -10px var(--acc)}
+button.main:hover,.btn.main:hover{filter:none;background:color-mix(in srgb,var(--acc) 88%,#000)}
+input[type=text],input[type=email],input[type=number],textarea,select{border:1px solid var(--line);border-radius:12px;background:#fff}
+input:focus,textarea:focus,select:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
+.tabs button{border-radius:999px;font-weight:600}.tabs button.on{background:var(--ink);border-color:var(--ink)}
+.tile{border-radius:var(--r-md)}
+.tog.on{background:var(--soft);border-color:var(--acc);color:color-mix(in srgb,var(--acc) 80%,#000)}
+.chips span{border-radius:999px;font-weight:650}
+.grbubble,.txbb,.hw-bub{font-family:'Onest',system-ui,sans-serif}
+.grcard,.txtopic,.txbub,.txex,.grtab{border-color:var(--line)}
+.txcard{background:var(--bg)}.txk{color:var(--acc)}
+.txbody.hw .tw{color:color-mix(in srgb,var(--acc) 85%,#000);background:var(--soft)}
+.lvb{font-family:'Onest',sans-serif}
+@media(max-width:520px){#app{padding:4px 12px 96px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.quick{grid-template-columns:repeat(5,1fr);gap:8px}
+.quick a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 4px 12px;border-radius:18px;color:var(--ink);transition:border-color .15s,background .15s}
+.quick a:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));background:color-mix(in srgb,var(--acc) 4%,#fff)}
+.quick svg{width:24px;height:24px;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.quick a span{margin:0;font-size:12.5px;font-weight:550;color:var(--ink)}
+@media(max-width:400px){.quick{gap:6px}.quick a span{font-size:11px}}
