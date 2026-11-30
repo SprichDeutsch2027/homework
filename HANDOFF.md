@@ -85,6 +85,12 @@
 **Внимание:** исходники для пересборки словарей лежали во временной папке и в новом чате их не будет — нужно скачать заново
 (kaikki.org: de-extract + англ. Викисловарь → `/tmp/dict`, OpenThesaurus → `/tmp/thes`, UD_English-EWT / UD_German-GSD / UD_German-HDT → `/tmp/ud`,
 WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сборки тем тренажёра всё это не нужно.
+**Упрощение (1.12):** синонимов OpenThesaurus/WordNet для обычных текстов мало, поэтому есть ручной словарь простых замен — `tools/reader/easy.py`
+(≈330 пар DE и ≈200 EN: erhalten→bekommen, erheblich→groß, Bundesregierung→Regierung, purchase→buy, considerable→big, risen→gone up…).
+Скрипт дописывает их в `simp_<язык>.json` первой группой с меткой `c` (edit.js считает её уверенной заменой; форма — по соседнему haben/sein/have).
+После пересборки `simp_*.json` запускать снова: `python3 tools/reader/easy.py`. Кнопка «Упростить до …» = `edSimplifyAll`: замены слов,
+связки в начале предложения (However, → But), для A1–A2 ещё пассив → актив и деление длинных предложений; если менять нечего — пишет, сколько трудных слов осталось.
+Проверка — `node tools/reader/test_edit.js` (123 проверки; корпуса UD для массовой проверки: `git clone --depth 1 https://github.com/UniversalDependencies/UD_German-GSD` и `UD_English-EWT` в `/tmp/ud`).
 
 ## 5. Облако (прогресс по нику)
 

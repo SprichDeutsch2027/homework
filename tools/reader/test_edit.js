@@ -6,6 +6,7 @@ let ok = 0, bad = 0; const fail = [];
 const eq = (name, got, want) => { if (JSON.stringify(got) === JSON.stringify(want)) ok++; else { bad++; fail.push(`✗ ${name}\n   получили: ${JSON.stringify(got)}\n   ожидали:  ${JSON.stringify(want)}`) } };
 const yes = (name, v) => eq(name, !!v, true);
 function ud(path, n) {
+  if (!fs.existsSync(path)) { console.log("(нет корпуса UD: " + path + " — пропуск)"); return [] }
   const out = []; let cur = [];
   for (const line of fs.readFileSync(path, "utf8").split("\n")) {
     if (!line) { if (cur.length) out.push(cur); cur = []; if (out.length >= n) break; continue }
@@ -193,5 +194,24 @@ for (const tl of ["en", "de"]) {
   ex.slice(0, 8).forEach(x => console.log("   ? " + x.slice(0, 200)));
   yes(`${tl}: подозрительных замен ≤ 5%`, broken <= Math.max(2, rep*0.05));
 }
-console.log(fail.join("\n")); console.log(`\nпроверок: ${ok + bad}, прошло: ${ok}, не прошло: ${bad}`);
+console.log(fail.join("\n")); 
+// 4. ручной словарь простых замен (tools/reader/easy.py) и «Упростить» целиком
+{
+  const E = load("de"), all = (t, lv = "A1") => E.edSimplifyAll(t, E.data, lv).text;
+  eq("de easy: erhielt → bekam, benötigt → braucht", all("Er erhielt einen Brief, den er benötigt."), "Er bekam einen Brief, den er braucht.");
+  eq("de easy: Partizip nach haben", all("Die Regierung hat ein Gebäude erhalten."), "Die Regierung hat ein Haus bekommen.");
+  eq("de easy: n-Deklination", all("Für den Bürger ist das schwer."), "Für den Menschen ist das schwer.");
+  eq("de easy: Adjektivendung", all("in den vergangenen Monaten"), "in den letzten Monaten");
+  eq("de easy: Präsens trotz Modalverb davor", all("„Wir wollen mehr“, verkündet Omicevic."), "„Wir wollen mehr“, sagt Omicevic.");
+  eq("de A1: Passiv → Aktiv", all("Die Preise werden vom Staat begrenzt."), "Der Staat begrenzt die Preise.");
+}
+{
+  const E = load("en"), all = (t, lv = "A1") => E.edSimplifyAll(t, E.data, lv).text;
+  eq("en easy: has purchased → has bought", all("She has purchased a car."), "She has bought a car.");
+  eq("en easy: have risen significantly", all("Prices have risen significantly."), "Prices have gone up a lot.");
+  eq("en easy: rose rapidly", all("Prices rose rapidly."), "Prices went up fast.");
+  eq("en easy: However, → But", all("However, the building is ancient."), "But the building is old.");
+  eq("en B2: связки не трогаем", all("However, the building is ancient.", "B2"), "However, the building is ancient.");
+}
+console.log(`\nпроверок: ${ok + bad}, прошло: ${ok}, не прошло: ${bad}`);
 process.exit(bad ? 1 : 0);

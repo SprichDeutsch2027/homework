@@ -120,17 +120,27 @@ function edOptions(ctx, i) {
   if (!ent) return null;
   const up = t === "PROPN" ? "NOUN" : t === "AUX" ? "VERB" : t;
   let groups = ent[up];
-  if (!groups) { const ks = Object.keys(ent); if (ks.length === 1 && !t) groups = ent[ks[0]]; else return null }
+  if (!groups && /^(ADJ|ADV)$/.test(up)) groups = ent[up === "ADJ" ? "ADV" : "ADJ"];       // «häufig» бывает и ADJ, и ADV
+  if (!groups) { const ks = Object.keys(ent).filter(k => !k.endsWith("#")); if (ks.length === 1 && !t) groups = ent[ks[0]]; else return null }
+  // ручной словарь простых замен (tools/reader/easy.py): уверенная замена; mid — не в начале предложения (jedoch → aber)
+  const cur = groups.findIndex(gr => { const g = gr[gr.length - 1]; return g.c && !(g.mid && sent[0] === i) });
+  groups = groups.filter(gr => !gr[gr.length - 1].c || groups.indexOf(gr) === cur);
   const words = new Set(sent.map(k => toks[k].toLowerCase()));
   let best = 0, bestSc = -1, second = 0;
   groups.forEach((gr, k) => { const sig = (gr[gr.length - 1].sig || "").split(" "); const sc = sig.filter(x => x && x.length > 3 && words.has(x)).length;
     if (sc > bestSc) { second = Math.max(second, bestSc); bestSc = sc; best = k } else second = Math.max(second, sc) });
+  const ci = groups.findIndex(gr => gr[gr.length - 1].c); if (ci >= 0) best = ci;
   const nsyn = ent[up + "#"] || 1;                          // сколько значений у слова: многозначное меняем сами только по контексту
-  const sure = (groups.length === 1 && nsyn <= 2) || (bestSc >= 2 && second === 0) || (bestSc >= 1 && second === 0 && nsyn <= 3);
-  const alts = []; groups.forEach((gr, k) => gr.slice(0, -1).forEach(a => alts.push({ s: a[0], lem: a[1], lv: a[2], g: a[3], cells: a[4], best: k === best })));
+  const sure = ci >= 0 || (groups.length === 1 && nsyn <= 2) || (bestSc >= 2 && second === 0) || (bestSc >= 1 && second === 0 && nsyn <= 3);
+  // форма, которая зависит от вспомогательного глагола раньше в предложении: «hat begrenzt» → «hat …-Part2», «has purchased» → «has bought»
+  // de: Partizip, если раньше есть haben/sein/werden и слово стоит в конце части предложения; en: если прямо перед ним have/be (через наречие)
+  const AUXW = /^(hat|habe|hast|haben|habt|hatte|hatten|hattest|ist|bin|bist|sind|seid|war|waren|warst|wird|werden|wirst|werdet|wurde|wurden|worden|has|have|had|having|is|are|was|were|been|be|being|am|'s|'ve|'d)$/i;
+  const auxB = de ? sent.some(k => k < i && AUXW.test(toks[k])) && (/[.,;:!?)„“"]/.test(toks[i + 1] || ".") || /^(und|oder|aber|worden|werden|wird|wurde|wurden|sein|haben|ist|hat)$/i.test(toks[i + 2] || ""))
+    : AUXW.test(toks[i - 2] || "") || (tag[i - 2] === "ADV" && AUXW.test(toks[i - 4] || ""));
+  const alts = []; groups.forEach((gr, k) => gr.slice(0, -1).forEach(a => alts.push({ s: a[5] && a[5].aux && auxB ? a[5].aux : a[0], lem: a[1], lv: a[2], g: a[3], cells: a[4], best: k === best, cur: k === ci })));
   // то же значение? — переводы исходного слова и замены (ru/uk) пересекаются
   const e0 = (ctx.an[i] && ctx.an[i].e) || null, sk = edSepLemma(ctx, i), src = sk ? (dict.L[dict.F[sk[0].toLowerCase()]] || e0) : e0;
-  for (const a of alts) { const r = dict.F[a.lem.toLowerCase()], e1 = r !== undefined ? dict.L[r] : null; a.tr = !!(src && e1 && edSameMeaning(src, e1)) }
+  for (const a of alts) { const r = dict.F[a.lem.toLowerCase()], e1 = r !== undefined ? dict.L[r] : null; a.tr = a.cur || !!(src && e1 && edSameMeaning(src, e1)) }
   alts.sort((a, b) => (b.tr - a.tr) || (b.best - a.best) || (LVN.indexOf(a.lv) - LVN.indexOf(b.lv)));
   return { alts, sure: sure && alts.some(a => a.tr), drop, key };
 }
@@ -230,7 +240,7 @@ function edVerify(ctx, s, i, f) {
   const p = edParse(piece, ctx.tagModel), words = p.toks.map((t, k) => k % 2 ? k : -1).filter(k => k > 0);
   const kept = s.filter(k => f[k] !== ""), pos = kept.indexOf(i); if (pos < 0 || words.length !== kept.length) return true;
   const t0 = ctx.tag[i] === "AUX" ? "VERB" : ctx.tag[i], t1 = p.tag[words[pos]] === "AUX" ? "VERB" : p.tag[words[pos]];
-  return t0 === t1 || (t0 === "NOUN" && t1 === "PROPN");
+  return t0 === t1 || (t0 === "NOUN" && t1 === "PROPN") || (/^(ADJ|ADV)$/.test(t0) && /^(ADJ|ADV)$/.test(t1)) || (/CONJ$/.test(t0) && /CONJ$/.test(t1));
 }
 /* весь текст: уверенные замены слов выше целевого уровня */
 function edSimplify(ctx, target) {
@@ -251,6 +261,30 @@ function edSimplify(ctx, target) {
     }
   }
   return { text: edApply(ctx.toks, fix), n, fix };
+}
+
+/* «Упростить до …» целиком: замены слов, связки в начале предложения (However, → But), для A1–A2 — ещё пассив → актив и деление длинных предложений */
+const EASY_START = { en: { however: "But", nevertheless: "But", nonetheless: "But", moreover: "Also", furthermore: "Also", additionally: "Also", therefore: "So", consequently: "So", thus: "So", hence: "So", subsequently: "Then", afterwards: "Then" } };
+function edSimplifyAll(text, data, target) {
+  const out = { n: 0, conn: 0, act: 0, split: 0 };
+  let ctx = edCtx(text, data); const r = edSimplify(ctx, target); out.n = r.n; text = r.text;
+  const ST = EASY_START[edTL()];
+  if (ST && LVN.indexOf(target) <= 2) {
+    ctx = edCtx(text, data); const fix = {};
+    for (const s of ctx.sents) { const i = s[0], w = (ctx.toks[i] || "").toLowerCase(); if (ST[w] && /^,\s*$/.test(ctx.toks[i + 1] || "")) { fix[i] = ST[w]; fix[i + 1] = " "; out.conn++ } }
+    if (out.conn) text = edApply(ctx.toks, fix);
+  }
+  if (LVN.indexOf(target) <= 1) {
+    for (let guard = 0; guard < 30; guard++) {                  // пассив → актив, по одному предложению
+      ctx = edCtx(text, data); let done = false;
+      for (const s of ctx.sents) { if (!edIssues(ctx, s).includes("passive")) continue; const a = edActive(ctx, s); if (a && a.text !== text) { text = a.text; out.act++; done = true; break } }
+      if (!done) break;
+    }
+    ctx = edCtx(text, data); const fix = {};
+    for (const s of ctx.sents) { const f = edSplit(ctx, s); if (f) { Object.assign(fix, f); out.split++ } }
+    if (out.split) text = edApply(ctx.toks, fix);
+  }
+  out.text = text; return out;
 }
 
 /* ---------- предложения: трудные места и простые переделки ---------- */
@@ -482,7 +516,7 @@ function edCtx(text, d) {
 const ETX = {
   ru: { tab1: "📖 Чтение", tab2: "✏️ Редактор", target: "Упростить до", go: "🪄 Упростить", undo: "↶", redo: "↷", edit: "✏️ Править", done: "Готово", diff: "⇄ Было / стало",
         acceptAll: "✔ Принять всё", rejectAll: "✖ Вернуть исходник", txt: "⬇ .txt", docx: "⬇ .docx", read: "Читаемость", asl: "слов в предложении", above: "слов выше уровня",
-        none: "Простых замен не нашлось — посмотри подсказки (оранжевые) и трудные места ⚠.", nDone: "Заменено слов", back: "↩ Вернуть как было", own: "Своё слово…", spell: "Орфография: может быть",
+        none: "Надёжной простой замены нет ещё для {n} слов выше {lv} — нажми на выделенное слово: перевод и варианты. ⚠ — как упростить предложение.", noneEasy: "Текст уже на уровне {lv} — менять нечего.", nConn: "связки", nSplit: "разбито предложений", nAct: "пассив → актив", nDone: "Заменено слов", back: "↩ Вернуть как было", own: "Своё слово…", spell: "Орфография: может быть",
         sugg: "Варианты замены", hard: "Трудное место", split: "✂ Разбить на два", active: "↻ Сделать активным", noRule: "Правило не подходит — поправь вручную.", checking: "Проверяю орфографию…",
         issue: { long: "Длинное предложение", passive: "Пассив (действие без того, кто делает)", konj: "Сослагательное наклонение", sub: "Много придаточных", part: "Причастный оборот" },
         tip: { long: "Разбей на два-три коротких.", passive: "Скажи, кто делает: актив читается легче.", konj: "Если можно — скажи прямо, без «бы».", sub: "Вынеси придаточное в отдельное предложение.", part: "Замени оборот придаточным или отдельной фразой." },
@@ -494,7 +528,7 @@ const ETX = {
         knownN: "знакомых", none2: "Новых слов нет 👍", hint: "Выдели мышкой или пальцем несколько слов — их можно сразу добавить в тренажёр как фразу." },
   uk: { tab1: "📖 Читання", tab2: "✏️ Редактор", target: "Спростити до", go: "🪄 Спростити", undo: "↶", redo: "↷", edit: "✏️ Правити", done: "Готово", diff: "⇄ Було / стало",
         acceptAll: "✔ Прийняти все", rejectAll: "✖ Повернути оригінал", txt: "⬇ .txt", docx: "⬇ .docx", read: "Читабельність", asl: "слів у реченні", above: "слів вище рівня",
-        none: "Простих замін не знайшлося — глянь підказки (помаранчеві) і важкі місця ⚠.", nDone: "Замінено слів", back: "↩ Повернути як було", own: "Своє слово…", spell: "Орфографія: можливо",
+        none: "Надійної простої заміни немає ще для {n} слів вище {lv} — натисни на виділене слово: переклад і варіанти. ⚠ — як спростити речення.", noneEasy: "Текст уже на рівні {lv} — змінювати нічого.", nConn: "зв'язки", nSplit: "розбито речень", nAct: "пасив → актив", nDone: "Замінено слів", back: "↩ Повернути як було", own: "Своє слово…", spell: "Орфографія: можливо",
         sugg: "Варіанти заміни", hard: "Важке місце", split: "✂ Розбити на два", active: "↻ Зробити активним", noRule: "Правило не підходить — виправ вручну.", checking: "Перевіряю орфографію…",
         issue: { long: "Довге речення", passive: "Пасив (дія без того, хто її робить)", konj: "Умовний спосіб", sub: "Багато підрядних", part: "Дієприкметниковий зворот" },
         tip: { long: "Розбий на два-три коротких.", passive: "Скажи, хто робить: актив читається легше.", konj: "Якщо можна — скажи прямо, без «б».", sub: "Винеси підрядне в окреме речення.", part: "Заміни зворот підрядним чи окремою фразою." },
@@ -559,7 +593,12 @@ async function viewEdit(id) {
     <div class="wpop" id="wpop"></div><p class="mute src">Universal Dependencies · WordNet · OpenThesaurus · Wiktionary · Hunspell (LibreOffice) · CEFR-J</p>`;
   const commit = (text, msg) => { if (text === d.text) { if (msg) toast(msg); return } st.undo.push(d.text); st.redo = []; d.text = text; d.target = st.target; docsSave(ds); if (msg) toast(msg); viewEdit(id) };
   $$(".seg[data-t]").forEach(b => b.onclick = () => { st.target = b.dataset.t; d.target = st.target; docsSave(ds); viewEdit(id) });
-  $("#eg").onclick = () => { const r = edSimplify(ctx, st.target); r.n ? commit(r.text, `${E.nDone}: ${r.n}`) : toast(E.none) };
+  $("#eg").onclick = () => {
+    const r = edSimplifyAll(d.text, data, st.target), parts = [r.n && `${E.nDone}: ${r.n}`, r.conn && `${E.nConn}: ${r.conn}`, r.act && `${E.nAct}: ${r.act}`, r.split && `${E.nSplit}: ${r.split}`].filter(Boolean);
+    if (parts.length) { commit(r.text, parts.join(" · ")); return }
+    const left = ctx.an.filter(a => a && a.lv && above(a.lv, st.target)).length;
+    toast(left ? E.none.replace("{n}", left).replace("{lv}", st.target) : E.noneEasy.replace("{lv}", st.target));
+  };
   $("#eu").onclick = () => { if (!st.undo.length) return; st.redo.push(d.text); d.text = st.undo.pop(); docsSave(ds); viewEdit(id) };
   $("#er").onclick = () => { if (!st.redo.length) return; st.undo.push(d.text); d.text = st.redo.pop(); docsSave(ds); viewEdit(id) };
   $("#et").onclick = () => { st.mode = st.mode === "text" ? "edit" : "text"; viewEdit(id) };
