@@ -81,7 +81,7 @@
       hw: ["Я Витя. Здесь домашние тесты к урокам. Выбирай свой урок."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=1", BASE + "site.css?v=4"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l) });
+  [BASE + "fonts/fonts.css?v=1", BASE + "site.css?v=5"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l) });
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
   let tipN = 0, lastKey = null;
@@ -142,13 +142,30 @@
           many: n => `${n} правильно — так тримати!`, mix: (o, b) => `✓ ${o} · ✗ ${b} — виправ червоне, і буде ідеально`, all: n => `Усі ${n} правильно! 🎉` },
     ru: { ok: ["Да! ✓", "Отлично!", "Есть!", "Молодец!", "Супер!"], bad: ["Ничего — посмотри ещё раз 🙂", "Почти! Подсказка рядом", "Ошибка — это тоже учёба"],
           many: n => `${n} правильно — так держать!`, mix: (o, b) => `✓ ${o} · ✗ ${b} — исправь красное, и будет идеально`, all: n => `Все ${n} правильно! 🎉` } };
+  /* ---- тест ДЗ: персонаж коротко объясняет ошибку (страница теста вызывает window.siteExplain) ----
+     list: [{who: "nika"|"lyuda"|"vitya", title, why, more: {href, label}}]; объяснения идут по очереди, «Далі» — следующее */
+  let exQ = [], exOn = false;
+  const escH = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  function exShow(L) {
+    if (!exQ.length) { exOn = false; drawGuide(false); return }
+    exOn = true; const x = exQ[0], n = exQ.length - 1, who = x.who || "vitya";
+    g.innerHTML = `<div class="sg-bub exp"><button class="sg-x" title="${T[lang()].hide}">✕</button>${x.title ? `<div class="sg-eh">${escH(x.title)}</div>` : ""}<div>${escH(x.why)}</div>` +
+      (x.more ? `<a class="sg-link" href="${escH(x.more.href)}" target="_blank" rel="noopener">${escH(x.more.label)} →</a>` : "") +
+      `<button class="sg-more">${n ? `${escH(L.next)} (${n})` : escH(L.ok)}</button></div><img class="sg-who jump" src="${SP(who, "talk")}" alt="" draggable="false">`;
+    g.classList.add("open");
+    g.querySelector(".sg-more").onclick = () => { exQ.shift(); exShow(L) };
+    g.querySelector(".sg-x").onclick = () => { exQ = []; exShow(L) };
+    g.querySelector(".sg-who").onclick = () => { exQ.shift(); exShow(L) };
+  }
+  window.siteExplain = (list, L) => { list = (list || []).filter(x => x && x.why); if (!list.length) return;
+    const was = exQ.length; exQ = exQ.concat(list); if (!was) exShow(L || { next: "→", ok: "OK" }) };
   function testReact() {
     let ok = 0, bad = 0, t = null, back = null;
-    const say = () => { t = null; if (!ok && !bad) return;
+    const say = () => { t = null; if (exOn) { ok = bad = 0; return } if (!ok && !bad) return;
       const r = RE[lang()], who = WHO.hw, txt = bad && ok > bad && ok + bad >= 3 ? r.mix(ok, bad) : bad ? pick(r.bad) : ok >= 3 ? (ok >= 6 ? r.all(ok) : r.many(ok)) : pick(r.ok);
       g.innerHTML = `<div class="sg-bub react">${txt}</div><img class="sg-who jump" src="${SP(who, bad && ok <= bad ? "oops" : "cheer")}" alt="" draggable="false">`;
       g.classList.add("open"); g.querySelector(".sg-who").onclick = () => drawGuide(true);
-      ok = bad = 0; clearTimeout(back); back = setTimeout(() => drawGuide(false), 3600) };
+      ok = bad = 0; clearTimeout(back); back = setTimeout(() => { if (!exOn) drawGuide(false) }, 3600) };
     const seen = new WeakSet();
     const note = el => { if (!el.classList || g.contains(el) || bar.contains(el) || seen.has(el)) return;
       const o = el.classList.contains("ok"), b = el.classList.contains("bad"); if (!o && !b) return; seen.add(el); o ? ok++ : bad++; if (!t) t = setTimeout(say, 250) };
