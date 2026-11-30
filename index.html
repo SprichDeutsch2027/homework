@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#F4F5F9"><title>Sprich Deutsch</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=1">
+<link rel="stylesheet" href="fonts/fonts.css?v=1"><link rel="stylesheet" href="words/fonts/caveat.css">
 <style>
 :root{--ink:#1C2238;--mute:#636A82;--paper:#F4F5F9;--line:#E2E5EE;--c-train:#0E9F78;--c-tx:#0B8FD0;--c-read:#B87500;--c-goethe:#E8641B;--c-gram:#DC3F5B;--c-hw:#7357F6}
 *{box-sizing:border-box}
@@ -42,13 +42,17 @@ a.t{display:flex;justify-content:space-between;align-items:baseline;gap:16px;pad
 a.t:hover{background:#F3F0FF}a.t small{flex:none;color:var(--mute);font-size:13.5px;font-variant-numeric:tabular-nums}
 a.t:focus-visible{outline:3px solid var(--c-hw);outline-offset:-3px}
 .empty{color:var(--mute);padding:14px}
+.many{display:inline-flex;align-items:center;gap:6px;margin-top:18px;padding:8px 14px 8px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);text-decoration:none;font-size:15px;color:var(--mute)}
+.many b{font:700 24px/1 'Caveat',cursive;color:#7357F6}.many i{display:grid;color:#7357F6}.many svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.many:hover{border-color:#7357F6}.many[hidden]{display:none}
 @media(max-width:820px){.hero{grid-template-columns:1fr;gap:18px;padding-top:14px}.secs{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){main{padding:10px 14px 110px}.stair{gap:4px;height:208px}.st-face{padding-top:8px;border-radius:11px 11px 4px 4px}.st-face b{display:none}
   .secs{grid-template-columns:1fr;margin-top:24px}.sec{padding:14px}a.t{flex-direction:column;gap:2px;padding:12px}.hwhead{margin-top:40px;flex-direction:column;gap:2px}}
 </style></head>
 <body><main>
 <section class="hero"><div><h1>Sprich<br>Deutsch</h1>
-<p data-ru="Немецкий и английский — ступенька за ступенькой: слова, тексты, грамматика и домашка.">Німецька й англійська — сходинка за сходинкою: слова, тексти, граматика й домашка.</p></div>
+<p data-ru="Немецкий и английский — ступенька за ступенькой: слова, тексты, грамматика и домашка.">Німецька й англійська — сходинка за сходинкою: слова, тексти, граматика й домашка.</p>
+<a class="many" href="stats.html" hidden><i data-ico="stats"></i><span data-ru="Нас уже">Нас уже</span> <b id="manyN"></b> <span data-ru="— смотреть">— дивитися</span></a></div>
 <nav class="stair" aria-label="Розділи"><a class="step" href="words/" style="--i:0;--c:var(--c-train)" aria-label="Тренажер"><img src="words/img/loc/sp/lyuda_idle.webp" data-w="lyuda" alt="" draggable="false"><span class="st-face"><i data-ico="train"></i><b data-ru="Тренажёр">Тренажер</b></span></a><a class="step" href="words/#/tx" style="--i:1;--c:var(--c-tx)" aria-label="Тексти"><img src="words/img/loc/sp/rosa_idle.webp" data-w="rosa" alt="" draggable="false"><span class="st-face"><i data-ico="tx"></i><b data-ru="Тексты">Тексти</b></span></a><a class="step" href="words/#/read" style="--i:2;--c:var(--c-read)" aria-label="Чтиво"><img src="words/img/loc/sp/irina_idle.webp" data-w="irina" alt="" draggable="false"><span class="st-face"><i data-ico="read"></i><b data-ru="Чтиво">Чтиво</b></span></a><a class="step" href="words/#/goethe" style="--i:3;--c:var(--c-goethe)" aria-label="Ґете"><img src="words/img/loc/sp/igor_idle.webp" data-w="igor" alt="" draggable="false"><span class="st-face"><i data-ico="goethe"></i><b data-ru="Гёте">Ґете</b></span></a><a class="step" href="words/#/gram" style="--i:4;--c:var(--c-gram)" aria-label="Граматика"><img src="words/img/loc/sp/nika_idle.webp" data-w="nika" alt="" draggable="false"><span class="st-face"><i data-ico="gram"></i><b data-ru="Грамматика">Граматика</b></span></a><a class="step" href="#hw" style="--i:5;--c:var(--c-hw)" aria-label="Домашка"><img src="words/img/loc/sp/vitya_idle.webp" data-w="vitya" alt="" draggable="false"><span class="st-face"><i data-ico="hw"></i><b data-ru="Домашка">Домашка</b></span></a></nav></section>
 <nav class="secs" aria-label="Розділи сайту"><a class="sec" href="words/" style="--c:var(--c-train)"><i data-ico="train"></i><span><b data-ru="Тренажёр">Тренажер</b><small data-ru="Слова тем с картинками, жестами и озвучкой">Слова тем з малюнками, жестами й озвучкою</small></span></a><a class="sec" href="words/#/tx" style="--c:var(--c-tx)"><i data-ico="tx"></i><span><b data-ru="Тексты">Тексти</b><small data-ru="Короткие диалоги и рассказы к темам — с тестами">Короткі діалоги й розповіді до тем — з тестами</small></span></a><a class="sec" href="words/#/read" style="--c:var(--c-read)"><i data-ico="read"></i><span><b data-ru="Чтиво">Чтиво</b><small data-ru="Свой текст: уровни слов, перевод, слова попроще">Свій текст: рівні слів, переклад, простіші слова</small></span></a><a class="sec" href="words/#/goethe" style="--c:var(--c-goethe)"><i data-ico="goethe"></i><span><b data-ru="Гёте">Ґете</b><small data-ru="Подготовка к экзаменам Goethe A1–C1">Підготовка до іспитів Goethe A1–C1</small></span></a><a class="sec" href="words/#/gram" style="--c:var(--c-gram)"><i data-ico="gram"></i><span><b data-ru="Грамматика">Граматика</b><small data-ru="Герои объясняют — ты проверяешь себя">Герої пояснюють — ти перевіряєш себе</small></span></a><a class="sec" href="#hw" style="--c:var(--c-hw)"><i data-ico="hw"></i><span><b data-ru="Домашка">Домашка</b><small data-ru="Тесты к урокам — результат уходит преподавателю">Тести до уроків — результат іде викладачеві</small></span></a></nav>
 <div class="hwwrap"><div class="hwhead" id="hw"><h2>Домашка</h2><span data-ru="Тесты к урокам — новые сверху">Тести до уроків — нові зверху</span></div>
@@ -85,4 +89,5 @@ a.t:focus-visible{outline:3px solid var(--c-hw);outline-offset:-3px}
 <!--/TESTS--></ul></div>
 </main>
 <script>document.querySelectorAll(".step img").forEach(i=>{const w=i.dataset.w,s=i.src;i.closest(".step").addEventListener("mouseenter",()=>i.src=s.replace("_idle","_wup"));i.closest(".step").addEventListener("mouseleave",()=>i.src=s)})</script>
-<script src="site.js?v=4" defer></script></body></html>
+<script>fetch("https://abacus.jasoncameron.dev/get/sprichdeutsch2027/people").then(r=>r.ok?r.json():null).then(x=>{if(x&&x.value>0){document.getElementById("manyN").textContent=x.value;document.querySelector(".many").hidden=false}}).catch(()=>{})</script>
+<script src="site.js?v=5" defer></script></body></html>

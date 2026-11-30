@@ -19,11 +19,14 @@
 .sb-tab svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .sb-tab:hover{background:rgba(28,34,56,.05);color:var(--c)!important}
 .sb-tab.on{background:var(--c);color:#fff!important;box-shadow:0 6px 16px -6px var(--c)}
+.sb-tab[data-k=stats].on{background:linear-gradient(100deg,#0E9F78,#0B8FD0 22%,#B87500 42%,#E8641B 62%,#DC3F5B 80%,#7357F6);box-shadow:0 6px 16px -6px #7357F6}
+.sb-tab[data-k=stats]:hover{color:#7357F6!important}
 .sb-tab:focus-visible,.sb-brand:focus-visible{outline:2px solid var(--c,var(--sd-ink));outline-offset:2px}
-@media(max-width:860px){.sb-brand b{display:none}.sb-tab{padding:0 11px}}
+@media(max-width:1060px){.sb-brand b{display:none}.sb-tab{padding:0 10px}}
 @media(max-width:700px){.sitebar{padding:8px 8px 4px}.sb-dock{padding:4px;gap:0}.sb-brand{padding:0 4px 0 8px}
   .sb-tabs{justify-content:space-between}.sb-tab{padding:0 10px;height:42px}.sb-tab:not(.on) span{display:none}}
-@media(max-width:420px){.sb-brand{display:none}.sb-tab{padding:0 9px}.sb-tab.on{padding:0 12px}}
+@media(max-width:420px){.sb-brand{display:none}.sb-tab{padding:0 8px}.sb-tab.on{padding:0 11px}}
+@media(max-width:370px){.sb-tab{padding:0 6px}.sb-tab svg{width:19px;height:19px}}
 
 /* ---- помощник в углу ---- */
 .sguide{position:fixed;right:12px;bottom:10px;z-index:880;display:flex;align-items:flex-end;gap:6px;pointer-events:none;max-width:min(380px,92vw);font-family:var(--sd-font)}

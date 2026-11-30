@@ -12,18 +12,19 @@
     if (!/\/words\//.test(location.pathname) && (dl === "ru" || dl === "uk") && !/\/(index\.html)?$/.test(location.pathname)) return dl;
     return LS("wr_ui_l") === "ru" ? "ru" : "uk" };
   const T = {
-    uk: { train: "Тренажер", tx: "Тексти", read: "Чтиво", goethe: "Ґете", gram: "Граматика", hw: "Домашка", hide: "Сховати", more: "Ще підказка" },
-    ru: { train: "Тренажёр", tx: "Тексты", read: "Чтиво", goethe: "Гёте", gram: "Грамматика", hw: "Домашка", hide: "Скрыть", more: "Ещё подсказка" } };
-  const SEC = [["train", "words/#/"], ["tx", "words/#/tx"], ["read", "words/#/read"], ["goethe", "words/#/goethe"], ["gram", "words/#/gram"], ["hw", "index.html#hw"]];
+    uk: { stats: "Нас багато", train: "Тренажер", tx: "Тексти", read: "Чтиво", goethe: "Ґете", gram: "Граматика", hw: "Домашка", hide: "Сховати", more: "Ще підказка" },
+    ru: { stats: "Нас много", train: "Тренажёр", tx: "Тексты", read: "Чтиво", goethe: "Гёте", gram: "Грамматика", hw: "Домашка", hide: "Скрыть", more: "Ещё подсказка" } };
+  const SEC = [["train", "words/#/"], ["tx", "words/#/tx"], ["read", "words/#/read"], ["goethe", "words/#/goethe"], ["gram", "words/#/gram"], ["hw", "index.html#hw"], ["stats", "stats.html"]];
   /* цвет раздела = цвет уровня A1…C2; значки — линии 24×24 */
-  const COL = { train: "#0E9F78", tx: "#0B8FD0", read: "#B87500", goethe: "#E8641B", gram: "#DC3F5B", hw: "#7357F6" };
+  const COL = { train: "#0E9F78", tx: "#0B8FD0", read: "#B87500", goethe: "#E8641B", gram: "#DC3F5B", hw: "#7357F6", stats: "#1C2238" };
   const ICO = {
     train: '<rect x="3" y="7" width="13" height="14" rx="2.5"/><path d="M8 3.5h10.5A2.5 2.5 0 0 1 21 6v11"/><path d="M7 12.5h5M7 16h3"/>',
     tx: '<path d="M4 6a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 6v8a2.5 2.5 0 0 1-2.5 2.5H10L5.5 20.5v-4A1.5 1.5 0 0 1 4 15z"/><path d="M8 8.5h8M8 12h5"/>',
     read: '<path d="M3 5.5c3-1.3 6-1.3 9 .6 3-1.9 6-1.9 9-.6V19c-3-1.3-6-1.3-9 .6-3-1.9-6-1.9-9-.6z"/><path d="M12 6.1v13.5"/>',
     goethe: '<circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4 7.2 21l4.8-2.6 4.8 2.6-1.4-7.6"/>',
     gram: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><path d="M17 13.5v7M13.5 17h7"/>',
-    hw: '<rect x="4.5" y="3.5" width="15" height="17.5" rx="2.5"/><path d="m8.5 9.6 1.8 1.8 3.6-3.7M8.5 16h7"/>' };
+    hw: '<rect x="4.5" y="3.5" width="15" height="17.5" rx="2.5"/><path d="m8.5 9.6 1.8 1.8 3.6-3.7M8.5 16h7"/>',
+    stats: '<path d="M3.5 20.5h17"/><path d="M6.5 17v-5M11 17V6.5M15.5 17v-7.5M20 17v-3"/>' };
   const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
   const LOGO = `<svg class="sb-logo" viewBox="0 0 26 22" aria-hidden="true">${["train", "tx", "read", "goethe", "gram", "hw"].map((k, i) => `<rect x="${i * 4.4}" y="${18 - i * 3.4}" width="3.6" height="${4 + i * 3.4}" rx="1.4" fill="${COL[k]}"/>`).join("")}</svg>`;
   /* где мы: раздел и «место» внутри него (для подсказки) */
@@ -40,6 +41,7 @@
       if (a[0] === "map") return { sec: "train", key: "map" };
       return { sec: "train", key: "train" };
     }
+    if (/\/stats\.html$/.test(p)) return { sec: "stats", key: null };          // на странице свои герои
     if (/\/(index\.html)?$/.test(p) || p.endsWith("/homework")) return { sec: location.hash === "#hw" ? "hw" : "", key: location.hash === "#hw" ? "hw" : "hub" };
     return { sec: "hw", key: "test" };
   }
@@ -88,7 +90,7 @@
   function drawBar() {
     const w = where(), t = T[lang()];
     bar.innerHTML = `<div class="sb-dock"><a class="sb-brand" href="${BASE}" aria-label="Sprich Deutsch">${LOGO}<b>Sprich Deutsch</b></a><div class="sb-tabs">${SEC.map(([k, href]) =>
-      `<a class="sb-tab${w.sec === k ? " on" : ""}" style="--c:${COL[k]}" href="${BASE}${href}" title="${t[k]}"${w.sec === k ? ' aria-current="page"' : ""}>${svg(k)}<span>${t[k]}</span></a>`).join("")}</div></div>`;
+      `<a class="sb-tab${w.sec === k ? " on" : ""}" data-k="${k}" style="--c:${COL[k]}" href="${BASE}${href}" title="${t[k]}"${w.sec === k ? ' aria-current="page"' : ""}>${svg(k)}<span>${t[k]}</span></a>`).join("")}</div></div>`;
     const R = document.documentElement; R.dataset.sec = w.sec || "hub"; R.style.setProperty("--c-sec", COL[w.sec] || "#1C2238");
     /* страницы сайта: значки [data-ico] и подписи на втором языке [data-ru] */
     document.querySelectorAll("[data-ico]").forEach(e => { if (!e.firstChild) e.innerHTML = svg(e.dataset.ico) });
@@ -174,7 +176,22 @@
       else m.addedNodes.forEach(n => { if (n.nodeType === 1) { note(n); n.querySelectorAll && n.querySelectorAll(".ok,.bad").forEach(note) } })
     })).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
   }
-  function refresh() { drawBar(); drawGuide() }
+  /* ---- «Нас много»: счётчик посещений (Abacus — открытый бесплатный счётчик; уходят только числа, без имён и cookies) ----
+     people — новые браузеры за всё время; visits — заходы (сеанс); u-ГГГГ-ММ-ДД — люди за день; s-<раздел>-ГГГГ-ММ — заходы в раздел за месяц. */
+  const NS = "sprichdeutsch2027", ABA = "https://abacus.jasoncameron.dev";
+  const kyivDay = (d = new Date()) => { try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Kyiv" }).format(d) } catch (e) { return d.toISOString().slice(0, 10) } };
+  window.siteStats = { NS, ABA, kyivDay };
+  function countVisit() {
+    if (!/github\.io$/.test(location.hostname)) return;                // локальные проверки не считаем
+    const SS = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v) } catch (e) { return "1" } };
+    const hit = k => { try { fetch(`${ABA}/hit/${NS}/${k}`, { mode: "cors" }).catch(() => { }) } catch (e) { } };
+    const day = kyivDay(), sec = where().sec;
+    if (!LS("sd_seen")) { LS("sd_seen", day); hit("people") }
+    if (LS("sd_day") !== day) { LS("sd_day", day); hit("u-" + day) }
+    if (!SS("sd_vis")) { SS("sd_vis", "1"); hit("visits") }
+    if (sec && !SS("sd_s_" + sec)) { SS("sd_s_" + sec, "1"); hit(`s-${sec}-${day.slice(0, 7)}`) }
+  }
+  function refresh() { drawBar(); drawGuide(); countVisit() }
   window.addEventListener("hashchange", refresh);
   window.siteRefresh = refresh;                // приложение вызывает после смены языка
   if (where().key === "test") setTimeout(testReact, 1500);   // сохранённые ответы при загрузке — не реакция

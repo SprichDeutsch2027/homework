@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#F4F5F9"><title>Нас багато · Sprich Deutsch</title>
+<link rel="stylesheet" href="fonts/fonts.css?v=1"><link rel="stylesheet" href="words/fonts/caveat.css">
+<!-- «Нас много»: посещаемость сайта, нарисованная мелками.
+     Числа берёт у счётчика Abacus (его пополняет site.js: people, visits, u-ГГГГ-ММ-ДД, s-<раздел>-ГГГГ-ММ).
+     Прошедшие дни кэшируются в браузере (sd_cache) — у счётчика лимит 30 запросов за 10 секунд. -->
+<style>
+:root{--ink:#1C2238;--mute:#636A82;--paper:#F4F5F9;--line:#E2E5EE;--hand:'Caveat',cursive}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.5 'Onest',system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:980px;margin:0 auto;padding:14px 18px 110px}
+h1{font:700 clamp(40px,8vw,80px)/.95 'Unbounded','Onest',sans-serif;letter-spacing:-.035em;margin:26px 0 10px}
+.sub{color:var(--mute);font-size:clamp(17px,2vw,19px);margin:0 0 26px;max-width:40ch}
+.nums{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px;margin:0 0 18px}
+.num{position:relative;background:#fff;border:1px solid var(--line);border-radius:24px;padding:16px 18px 14px;overflow:hidden}
+.num b{display:block;font:700 clamp(54px,9vw,92px)/.9 var(--hand);color:var(--c);letter-spacing:-.01em}
+.num:not(:first-child) b{font-size:clamp(44px,6vw,64px)}
+.num svg{display:block;width:120px;height:12px;margin:2px 0 6px}
+.num span{color:var(--mute);font-size:15px}
+.sheet{position:relative;background:#fff;border:1px solid var(--line);border-radius:28px;padding:18px 18px 10px;margin:0 0 18px}
+.sheet h2{font:650 20px/1.2 'Unbounded','Onest',sans-serif;letter-spacing:-.015em;margin:0 0 4px}
+.sheet .hint{color:var(--mute);font-size:14px;margin:0}
+.chart{position:relative;margin-top:6px}
+.chart svg{display:block;max-width:100%;height:auto;overflow:visible}
+.hero{position:absolute;width:auto;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 4px 4px rgba(28,34,56,.15))}
+.drawer{position:absolute;right:12px;top:4px;height:112px;width:auto;pointer-events:none}
+.bub{position:absolute;right:108px;top:14px;background:#fff;border:2px solid var(--ink);border-radius:16px 16px 4px 16px;padding:4px 12px;font:700 20px/1.2 var(--hand);white-space:nowrap}
+.bub[hidden]{display:none}
+.secrow{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:10px;margin:8px 0}
+.secrow .lab{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--c)}
+.secrow .lab i{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:color-mix(in srgb,var(--c) 13%,#fff)}
+.secrow svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.secrow svg.bar{display:block;width:100%;height:34px;overflow:visible}
+.note{color:var(--mute);font-size:13.5px;margin:6px 4px}
+.err{color:#B4233E;font-weight:600}
+@media(max-width:640px){.nums{grid-template-columns:1fr 1fr}.nums .num:first-child{grid-column:1/-1}.secrow{grid-template-columns:118px 1fr}.secrow .lab{font-size:13.5px}
+  .drawer{height:74px;top:4px}.bub{right:74px;top:10px;font-size:17px}.sheet{padding:16px 12px 8px}}
+@media(prefers-reduced-motion:reduce){.drawn{animation:none!important;stroke-dashoffset:0!important}.grow{animation:none!important}}
+.drawn{animation:draw 1s ease forwards}.grow{transform-box:fill-box;transform-origin:50% 100%;animation:grow .8s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes grow{from{transform:scaleY(0)}to{transform:none}}
+.growx{transform-box:fill-box;transform-origin:0 50%;animation:growx .8s cubic-bezier(.2,.9,.3,1.1) both}@keyframes growx{from{transform:scaleX(0)}to{transform:none}}
+</style></head>
+<body><main>
+<h1 data-ru="Нас много!">Нас багато!</h1>
+<p class="sub" data-ru="Сколько людей учится на сайте — рисуем каждый день.">Скільки людей вчиться на сайті — малюємо щодня.</p>
+<div class="nums">
+  <div class="num" style="--c:#7357F6"><b id="nPeople">…</b><svg viewBox="0 0 120 12" class="sq"></svg><span data-ru="людей уже с нами">людей уже з нами</span></div>
+  <div class="num" style="--c:#0B8FD0"><b id="nVisits">…</b><svg viewBox="0 0 120 12" class="sq"></svg><span data-ru="заходов на сайт">заходів на сайт</span></div>
+  <div class="num" style="--c:#E8641B"><b id="nToday">…</b><svg viewBox="0 0 120 12" class="sq"></svg><span data-ru="сегодня">сьогодні</span></div>
+</div>
+<section class="sheet"><h2 data-ru="Люди по дням">Люди по днях</h2><p class="hint" id="range"></p>
+  <img class="drawer" src="words/img/loc/sp/malysh_draw.webp" alt="" draggable="false"><div class="bub" id="bub"></div>
+  <div class="chart" id="chart"></div></section>
+<section class="sheet"><h2 id="secTitle"></h2><div id="secs" style="margin-top:8px"></div></section>
+<p class="note" data-ru="Считаем только количество: без имён и без cookies. Счётчик — открытый сервис Abacus.">Рахуємо тільки кількість: без імен і без cookies. Лічильник — відкритий сервіс Abacus.</p>
+</main>
+<script>
+(() => {
+const LAUNCH = (window.__LAUNCH || "2026-11-30");
+const NS = "sprichdeutsch2027", ABA = "https://abacus.jasoncameron.dev";
+const COLS = ["#0E9F78", "#0B8FD0", "#E0A100", "#E8641B", "#DC3F5B", "#7357F6"];
+const SECS = [["train", "#0E9F78"], ["tx", "#0B8FD0"], ["read", "#B87500"], ["goethe", "#E8641B"], ["gram", "#DC3F5B"], ["hw", "#7357F6"]];
+const L = (() => { try { return localStorage.getItem("wr_ui_l") === "ru" ? "ru" : "uk" } catch (e) { return "uk" } })();
+const TT = { uk: { train: "Тренажер", tx: "Тексти", read: "Чтиво", goethe: "Ґете", gram: "Граматика", hw: "Домашка", where: "Куди ходимо", draw: "Малюю графік…", done: "Готово!",
+                   today: "сьогодні", rec: "рекорд!", err: "Лічильник зараз не відповідає. Зазирни трохи пізніше.", days: n => `останні ${n} дн.` },
+             ru: { train: "Тренажёр", tx: "Тексты", read: "Чтиво", goethe: "Гёте", gram: "Грамматика", hw: "Домашка", where: "Куда ходим", draw: "Рисую график…", done: "Готово!",
+                   today: "сегодня", rec: "рекорд!", err: "Счётчик сейчас не отвечает. Загляни чуть позже.", days: n => `последние ${n} дн.` } }[L];
+const kyivDay = (d = new Date()) => { try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Kyiv" }).format(d) } catch (e) { return d.toISOString().slice(0, 10) } };
+const addDays = (s, n) => { const d = new Date(s + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10) };
+const today = kyivDay(), month = today.slice(0, 7);
+/* --- мелок: дрожащие линии, штриховка, зернистость --- */
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, j = a => (rnd() - .5) * 2 * a;
+const NSV = "http://www.w3.org/2000/svg";
+const FILTER = `<defs><filter id="crayon" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="9" result="g"/>
+  <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 1.75" result="ga"/>
+  <feComposite in="d" in2="ga" operator="in"/></filter></defs>`;
+const wob = (x1, y1, x2, y2, a = 1.2) => { const n = Math.max(2, Math.round(Math.hypot(x2 - x1, y2 - y1) / 22)); let p = `M${(x1 + j(a)).toFixed(1)} ${(y1 + j(a)).toFixed(1)}`;
+  for (let i = 1; i <= n; i++) { const t = i / n; p += ` L${(x1 + (x2 - x1) * t + j(a)).toFixed(1)} ${(y1 + (y2 - y1) * t + j(a)).toFixed(1)}` } return p };
+const box = (x, y, w, h) => [wob(x, y + h, x, y), wob(x, y, x + w, y), wob(x + w, y, x + w, y + h)].join(" ");
+function hatch(x, y, w, h, gap) { let p = "";               // диагональная штриховка внутри прямоугольника
+  for (let k = -h; k < w; k += gap) { const x0 = x + Math.max(k, 0), y0 = y + h - (Math.max(k, 0) - k), x1 = x + Math.min(k + h, w), y1 = y + h - (Math.min(k + h, w) - k);
+    if (x1 - x0 > .5) p += wob(x0, y0, x1, y1, .9) + " " } return p }
+function squiggle(svg, col) { seed = col.length * 31; let p = "M2 7"; for (let x = 8; x <= 118; x += 8) p += ` Q${x - 4} ${x % 16 ? 1 : 12} ${x} 7`; svg.innerHTML = FILTER + `<path d="${p}" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round" filter="url(#crayon)"/>` }
+document.querySelectorAll(".num").forEach(n => squiggle(n.querySelector("svg"), getComputedStyle(n).getPropertyValue("--c").trim()));
+
+/* --- данные: очередь запросов с учётом лимита, кэш прошедших дней --- */
+let cache = {}; try { cache = JSON.parse(localStorage.getItem("sd_cache") || "{}") } catch (e) { }
+const keep = () => { try { localStorage.setItem("sd_cache", JSON.stringify(cache)) } catch (e) { } };
+let fails = 0;
+async function getv(k, tries = 4) {
+  try { const r = await fetch(`${ABA}/get/${NS}/${k}`, { mode: "cors" });
+    if (r.status === 404) return 0;
+    if (r.status === 429 && tries) { const w = +(r.headers.get("Retry-After") || 5); await new Promise(z => setTimeout(z, (w + .5) * 1000)); return getv(k, tries - 1) }
+    if (!r.ok) throw 0; const x = await r.json(); return +x.value || 0 } catch (e) { fails++; return null } }
+async function pool(keys, onEach) { let i = 0; const run = async () => { while (i < keys.length) { const k = keys[i++]; const v = await getv(k); if (v !== null) onEach(k, v) } };
+  await Promise.all([run(), run(), run(), run()]) }
+
+/* --- график по дням --- */
+const chart = document.getElementById("chart"), bub = document.getElementById("bub");
+let vals = {}, slots = [];
+function plan() {
+  const N = chart.clientWidth < 520 ? 14 : 30, start = [LAUNCH, addDays(today, -(N - 1))].sort()[1];
+  slots = []; for (let d = start; d <= today; d = addDays(d, 1)) slots.push({ d, fut: false });
+  while (slots.length < 7) slots.push({ d: addDays(slots[slots.length - 1].d, 1), fut: true });
+  document.getElementById("range").textContent = TT.days(slots.filter(s => !s.fut).length);
+}
+function drawChart(anim) {
+  const W = Math.max(300, chart.clientWidth || 720), H = Math.round(Math.min(330, Math.max(250, W * .42))), ml = 8, mr = 8, mt = 46, mb = 40, cw = W - ml - mr, ch = H - mt - mb, n = slots.length, step = cw / n, bw = Math.min(step * .66, 70);
+  const known = slots.filter(s => !s.fut).map(s => vals["u-" + s.d] || 0), mx = Math.max(5, ...known), rec = Math.max(...known);
+  seed = 11; let out = FILTER;
+  out += `<path d="${wob(ml - 4, mt + ch + 1, W - mr + 4, mt + ch + 1, 1.4)}" fill="none" stroke="#1C2238" stroke-width="2.6" stroke-linecap="round" filter="url(#crayon)"/>`;
+  [.5, 1].forEach(f => { const y = mt + ch - ch * f; out += `<path d="${wob(ml, y, W - mr, y, .8)}" fill="none" stroke="#C9CEDB" stroke-width="1.4" stroke-dasharray="2 7" stroke-linecap="round"/>
+    <text x="${ml + 2}" y="${y - 5}" font-family="Caveat" font-size="16" fill="#8A90A6">${Math.round(mx * f)}</text>` });
+  let hero = null; const tIdx = slots.findIndex(s => s.d === today);
+  slots.forEach((s, i) => {
+    const v = s.fut ? 0 : vals["u-" + s.d] || 0, col = COLS[i % 6], x = ml + step * i + (step - bw) / 2, h = s.fut ? ch * .18 : Math.max(v ? 6 : 0, ch * v / mx), y = mt + ch - h, isT = s.d === today;
+    const lblEvery = n > 20 ? 5 : n > 10 ? 2 : 1, dd = s.d.slice(8) + "." + s.d.slice(5, 7);
+    if (s.fut) out += `<path d="${box(x, y, bw, h)}" fill="none" stroke="#C9CEDB" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/>`;
+    else if (v) {
+      out += `<g class="${anim ? "grow" : ""}" style="animation-delay:${i * 35}ms"><path d="M${x} ${y}h${bw}v${h}h${-bw}z" fill="${col}" opacity=".16"/>
+        <path d="${hatch(x + 1, y + 1, bw - 2, h - 2, bw > 30 ? 6 : 4.5)}" fill="none" stroke="${col}" stroke-width="${bw > 30 ? 2.4 : 1.8}" stroke-linecap="round" opacity=".9" filter="url(#crayon)"/>
+        <path d="${box(x, y, bw, h)}" fill="none" stroke="${col}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#crayon)"/></g>`;
+      if (n <= 20 || v === rec || isT) out += `<text x="${x + bw / 2}" y="${y - 7}" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="${n > 20 ? 17 : 21}" fill="${col}">${v}</text>`;
+      if (v === rec && rec > 0 && !hero) hero = { x: x + bw / 2, y: y - (n > 20 ? 22 : 28), d: s.d };
+    } else out += `<path d="${wob(x, mt + ch - 2, x + bw, mt + ch - 2, .6)}" stroke="${col}" stroke-width="3" stroke-linecap="round" opacity=".5" filter="url(#crayon)"/>`;
+    if (isT || (i % lblEvery === 0 && Math.abs(i - tIdx) >= Math.max(2, lblEvery * .7))) out += `<text x="${x + bw / 2}" y="${mt + ch + 24}" text-anchor="middle" font-family="Caveat" font-size="${isT ? 19 : 17}" font-weight="${isT ? 700 : 400}" fill="${isT ? "#1C2238" : "#8A90A6"}">${isT ? TT.today : dd}</text>`;
+  });
+  const hh = W < 520 ? 60 : 84;
+  if (hero) { const lx = hero.x > W - 110 ? hero.x - hh * .45 - 8 : hero.x + hh * .45 + 6, an = hero.x > W - 110 ? "end" : "start", ly = Math.max(18, hero.y - hh * .55);
+    out += `<text x="${lx}" y="${ly}" text-anchor="${an}" font-family="Caveat" font-weight="700" font-size="21" fill="#DC3F5B" transform="rotate(-6 ${lx} ${ly})">★ ${TT.rec}</text>` }
+  chart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${document.querySelector('.sheet h2').textContent}">${out}</svg>` +
+    (hero ? `<img class="hero" src="words/img/loc/sp/${["danya", "rosa", "amir", "nika"][hero.d.charCodeAt(9) % 4]}_cheer.webp" alt="" style="height:${hh}px;left:${hero.x}px;top:${hero.y + 24}px">` : "");
+}
+/* --- разделы за месяц --- */
+const secBox = document.getElementById("secs");
+function monthName() { try { return new Intl.DateTimeFormat(L === "ru" ? "ru" : "uk", { month: "long", timeZone: "Europe/Kyiv" }).format(new Date()) } catch (e) { return month } }
+document.getElementById("secTitle").textContent = `${TT.where} — ${monthName()}`;
+function drawSecs(anim) {
+  const vs = SECS.map(([k]) => vals[`s-${k}-${month}`] || 0), mx = Math.max(3, ...vs); seed = 21;
+  const BW = Math.max(150, secBox.clientWidth - (secBox.clientWidth < 520 ? 128 : 160)), span = BW - 56;
+  secBox.innerHTML = SECS.map(([k, col], i) => { const v = vs[i], w = Math.max(v ? 18 : 0, span * v / mx);
+    return `<div class="secrow" style="--c:${col}"><span class="lab"><i>${window.siteIcon ? window.siteIcon(k).replace("<svg", '<svg class="ic"') : ""}</i>${TT[k]}</span>
+      <svg class="bar" viewBox="0 0 ${BW} 34" width="${BW}" height="34">${FILTER}${v ? `<g class="${anim ? "growx" : ""}" style="animation-delay:${i * 60}ms"><path d="M2 5h${w}v24H2z" fill="${col}" opacity=".15"/>
+        <path d="${hatch(3, 6, w - 2, 22, 7)}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linecap="round" filter="url(#crayon)"/>
+        <path d="${wob(2, 4, 2 + w, 4) + " " + wob(2 + w, 4, 2 + w, 30) + " " + wob(2 + w, 30, 2, 30)}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round" filter="url(#crayon)"/></g>
+        <text x="${w + 12}" y="25" font-family="Caveat" font-weight="700" font-size="24" fill="${col}">${v}</text>`
+        : `<path d="${wob(2, 17, 30, 17)}" stroke="${col}" stroke-width="3" stroke-linecap="round" opacity=".45"/><text x="40" y="24" font-family="Caveat" font-size="22" fill="#8A90A6">0</text>`}</svg></div>` }).join("");
+}
+/* --- загрузка --- */
+const fmt = v => v.toLocaleString(L === "ru" ? "ru" : "uk");
+async function load() {
+  plan(); slots.forEach(s => { if (!s.fut && cache["u-" + s.d] !== undefined) vals["u-" + s.d] = cache["u-" + s.d] }); drawChart(false); drawSecs(false);
+  bub.textContent = TT.draw; bub.hidden = false;
+  const dayKeys = slots.filter(s => !s.fut).map(s => "u-" + s.d), need = ["people", "visits", "u-" + today, ...SECS.map(([k]) => `s-${k}-${month}`),
+    ...dayKeys.filter(k => k !== "u-" + today && cache[k] === undefined)];
+  let got = 0;
+  await pool(need, (k, v) => { vals[k] = v; got++;
+    if (k.startsWith("u-") && k !== "u-" + today) cache[k] = v;
+    if (k === "people") document.getElementById("nPeople").textContent = fmt(v);
+    if (k === "visits") document.getElementById("nVisits").textContent = fmt(v);
+    if (k === "u-" + today) document.getElementById("nToday").textContent = fmt(v); });
+  keep();
+  if (!got && fails) { bub.textContent = "…"; document.getElementById("range").innerHTML = `<span class="err">${TT.err}</span>`; return }
+  ["nPeople", "nVisits", "nToday"].forEach(id => { const e = document.getElementById(id); if (e.textContent === "…") e.textContent = "0" });
+  drawChart(true); drawSecs(true); bub.textContent = TT.done; setTimeout(() => bub.hidden = true, 2500);
+}
+let rw = 0; addEventListener("resize", () => { clearTimeout(rw); rw = setTimeout(() => { plan(); drawChart(false); drawSecs(false) }, 200) });
+load();
+})();
+</script>
+<script src="site.js?v=5" defer></script></body></html>
