@@ -81,10 +81,11 @@ async function viewTxText(id, tid) {
   const sp = Object.keys(x.who), col = ["#e8590c", "#1971c2", "#2b8a3e", "#9c36b5"], dlg = x.kind === "dlg";
   const lines = x.lines.map((ln, li) => {
     const html = txLineHTML(x, ln, li), tr = esc(ln[lg] || ln.uk);
-    if (!dlg) return `<p class="txl" data-l="${li}"><span class="txs">${html}</span><button class="txlt" data-t="${li}" title="${T.tr}">🌐</button><span class="txtr">${tr}</span></p>`;
+    const mic = window.micBtn ? micBtn(ln.s, tl).replace('class="pmic"', 'class="pmic txmic"') : "";
+    if (!dlg) return `<p class="txl" data-l="${li}"><span class="txs">${html}</span><button class="txlt" data-t="${li}" title="${T.tr}">🌐</button>${mic}<span class="txtr">${tr}</span></p>`;
     const n = Math.max(0, sp.indexOf(ln.w));
     return `<div class="txl ${n % 2 ? "r" : "l"}" data-l="${li}"><span class="txav" style="background:${col[n % 4]}">${esc((x.who[ln.w] || "?").replace(/^(Herr|Frau|Mrs\.?|Mr\.?) /, "")[0])}</span>
-      <div class="txbub"><b class="txn" style="color:${col[n % 4]}">${esc(x.who[ln.w] || "")}</b><div class="txs">${html}</div><div class="txtr">${tr}</div></div><button class="txlt" data-t="${li}" title="${T.tr}">🌐</button></div>`;
+      <div class="txbub"><b class="txn" style="color:${col[n % 4]}">${esc(x.who[ln.w] || "")}</b><div class="txs">${html}</div><div class="txtr">${tr}</div></div><span class="txbt"><button class="txlt" data-t="${li}" title="${T.tr}">🌐</button>${mic}</span></div>`;
   }).join("");
   const done = (txDone(tl)[x.id]) || {}, badge = st => done[st + "n"] ? `<i>${done[st]}/${done[st + "n"]}</i>` : "";
   app().innerHTML = grHead() + `<div class="gram txtext"><div class="rdhead"><a href="#/tx/${id}" class="chip">←</a><b class="rdt">${esc(x.t)}</b><span class="lvb">${x.lv}</span></div>

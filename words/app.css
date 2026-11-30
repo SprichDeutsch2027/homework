@@ -662,3 +662,25 @@ input:focus,textarea:focus,select:focus{border-color:var(--acc);outline:none;box
 .loc3 .diag{text-align:center;max-width:520px;margin:4px auto 6px}
 b.dif{color:#d32f2f;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px}
 .loc3 .heard.bad .de,.loc3 .heard.bad b{font-size:inherit}
+/* 🎤 проверка произношения (pron.js) */
+.pmic{border:none;background:none;font-size:18px;padding:2px 5px;cursor:pointer;opacity:.75}.pmic:hover{opacity:1}
+.txbody.story .txl{padding-right:58px}.txbody.story .txmic{position:absolute;right:28px;top:2px}
+.txbt{display:flex;flex-direction:column;align-items:center;flex:none}.txbt .txlt,.txbt .txmic{padding:2px}
+.prs{position:fixed;inset:0;z-index:5000;background:rgba(30,25,20,.35);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .2s}
+.prs.on{opacity:1}
+.prc{position:relative;background:#fffdf8;width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:22px 18px 16px;box-shadow:0 -6px 30px rgba(0,0,0,.18);transform:translateY(30px);transition:transform .25s;text-align:center;max-height:88vh;overflow:auto}
+.prs.on .prc{transform:none}
+.prx{position:absolute;right:10px;top:8px;border:none;background:none;font-size:20px;cursor:pointer;opacity:.5}
+.prt{font-size:24px;font-weight:600;line-height:1.45;margin:6px 20px 14px}
+.pw{border-radius:7px;padding:0 3px;transition:background .3s}.pw.g{background:#d3f9d8;color:#2b8a3e}.pw.y{background:#fff3bf;color:#a86400}.pw.r{background:#ffe3e3;color:#c92a2a;text-decoration:underline wavy #e03131 1px;text-underline-offset:4px}
+.prmic{--lv:0;width:76px;height:76px;border-radius:50%;border:none;font-size:34px;background:#ffe8cc;cursor:pointer;box-shadow:0 0 0 calc(var(--lv)*18px) rgba(255,120,60,.25);transition:box-shadow .08s,background .2s}
+.prs.rec .prmic{background:#ff6b6b;animation:prpulse 1.2s infinite}
+@keyframes prpulse{50%{transform:scale(1.07)}}
+.prst{min-height:22px;margin:10px 0 4px}
+.prspin{display:inline-block;width:14px;height:14px;border:2px solid #ccc;border-top-color:#e8590c;border-radius:50%;animation:prsp 0.8s linear infinite;vertical-align:-2px}
+@keyframes prsp{to{transform:rotate(360deg)}}
+.prsc{display:flex;align-items:center;gap:10px;justify-content:center;margin:6px 0 10px;font-size:18px}
+.prbar{width:140px;height:12px;border-radius:6px;background:#eee;overflow:hidden}.prbar i{display:block;height:100%;width:var(--p);background:linear-gradient(90deg,#fab005,#40c057);border-radius:6px;animation:prgrow .7s ease-out}
+@keyframes prgrow{from{width:0}}
+.prh{background:#fff6dc;border-radius:12px;padding:8px 12px;margin:6px auto;max-width:440px;text-align:left}
+.prhd{margin:8px 0}.prbtn{justify-content:center;gap:10px;margin-top:6px}.prp{margin-top:10px}

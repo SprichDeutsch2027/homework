@@ -319,12 +319,13 @@ function say(t, g) {
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (b) { e.preventDefault(); e.stopPropagation(); say(b.dataset.say) } }, true);
 const sayBtn = t => canSay ? `<button class="say" data-say="${esc(strip(t))}" title="🔊">🔊</button>` : "";
+const micB = t => window.micBtn ? micBtn(strip(t), TL) : "";   // 🎤 проверка произношения (pron.js)
 function trShown(p) { return p.l1 === "always" || p.l1 === "after" }
 function exampleHTML(it, p, which) {
   const src = which === "me" ? it.me : it.ex, pre = which === "me" ? `<b>${U.you}:</b> ` : "";
   const tr = p.l1 === "dict" ? `<details><summary class="mute">${U.tap}</summary><div class="tr">${esc(gform(src[L]))}</div></details>`
     : (p.l1 === "tap" || p.l1 === "def") ? `<details><summary class="mute">${U.tap}</summary><div class="tr">${esc(gform(src[L]))}</div></details>` : `<div class="tr">${esc(gform(src[L]))}</div>`;
-  return `<div>${pre}${gform(src.de)} ${sayBtn(gform(src.de))}</div>${tr}`;
+  return `<div>${pre}${gform(src.de)} ${sayBtn(gform(src.de))}${micB(gform(src.de))}</div>${tr}`;
 }
 function cardHTML(c, p, meta) {
   const nm = D.st.names[c.type], nw = !!nm && (P.nt[c.type] || 0) < 5 && c.type !== "de2l1" && c.type !== "l12de";
@@ -343,7 +344,7 @@ function feedback(c, ok, p) {
   const it = c.it; if (!it) return "";
   let h = `<div class="fb"><div class="verdict ${ok ? "ok" : "bad"}">${ok ? U.right : U.wrong}</div>${c.diag && c.diag.note ? `<div class="diag">${c.diag.note}</div>` : ""}`;
   if (!ok) h += `<div>${U.correct} <b>${esc(c.input != null ? c.input : c.spell ? c.spell : it.w)}</b>${c.input != null && c.input !== it.w ? ` <small class="mute">(${esc(it.w)})</small>` : ""}</div>`;
-  h += `<div style="margin:4px 0"><span class="de">${esc(it.w)}</span> ${sayBtn(it.w)} — <span class="tr">${esc(it.tr[L])}</span></div>`;
+  h += `<div style="margin:4px 0"><span class="de">${esc(it.w)}</span> ${sayBtn(it.w)}${micB(it.w)} — <span class="tr">${esc(it.tr[L])}</span></div>`;
   if (it.def && p.i >= 8) h += `<div class="mute"><small>${U.def}:</small> ${esc(it.def)}</div>`;
   if (c.type === "tv" && it.kn) h += `<div style="margin-top:6px">${knLine(it.kn)}</div>`;
   else h += `<div style="margin-top:6px">${exampleHTML(it, Object.assign({}, p, { l1: p.l1 === "always" || p.l1 === "after" ? "always" : p.l1 }), c.ctx === "me" ? "me" : "ex")}</div>`;
@@ -1638,7 +1639,7 @@ function viewHome() {
   app().innerHTML = head() + `<div class="homecard"><div class="avatar">${h.emoji}</div><div><div class="hname">${esc(c[L])}</div><small class="mute">${esc(h.lineName[L])} · ${esc(h.place[L])}</small></div></div>
    <a class="btn main huge ${a.off ? "off" : ""}" href="${a.href}"><span class="ico">${a.ico}</span><span><b>${famOn() && !a.off ? SL().go : a.label}</b>${a.sub && !famOn() ? `<small>${esc(a.sub)}</small>` : ""}</span></a>
    <div class="progress"><div class="bar"><i style="width:${Math.max(2, pc)}%"></i></div><small class="mute">${done} ${U.ofAll} · ${learned} ${U.lvlWords}</small></div>
-   ${famCorner()}<nav class="quick"><a href="#/map">${qIco("map")}<span>${U.map}</span></a><a href="#/review">${qIco("rev")}<span>${U.review}${due ? ` (${due})` : ""}</span></a><a href="#/read">${qIco("read")}<span>${RT().title}</span></a><a href="#/diary">${qIco("diary")}<span>${U.diary}</span></a><a href="#/me">${qIco("me")}<span>${U.me}</span></a></nav>${lvSwitch()}<p class="mute src">🔊 Kyutai Pocket TTS (CC BY 4.0) · Alba MacKenna, VCTK (CC BY 4.0)</p>`;
+   ${famCorner()}<nav class="quick"><a href="#/map">${qIco("map")}<span>${U.map}</span></a><a href="#/review">${qIco("rev")}<span>${U.review}${due ? ` (${due})` : ""}</span></a><a href="#/read">${qIco("read")}<span>${RT().title}</span></a><a href="#/diary">${qIco("diary")}<span>${U.diary}</span></a><a href="#/me">${qIco("me")}<span>${U.me}</span></a></nav>${lvSwitch()}<p class="mute src">🔊 Kyutai Pocket TTS (CC BY 4.0) · Alba MacKenna, VCTK (CC BY 4.0) · 🎤 OpenAI Whisper (MIT), Transformers.js</p>`;
   bindLvSwitch();
   if (Date.now() - (P.lastExport || 0) > 7 * 864e5 && Object.keys(P.srs).length > 30) { P.lastExport = Date.now() - 5 * 864e5; save(); toast(U.remind) }
 }
