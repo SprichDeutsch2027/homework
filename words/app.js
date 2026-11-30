@@ -93,7 +93,7 @@ const UI = {
     found2: (n, d, x) => `Найден прогресс «${esc(n)}»: ${d} тем, ⭐ ${x}. Это вы?`
   }
 };
-let L = "uk", U = UI.uk;
+let L = (() => { try { return localStorage.getItem("wr_ui_l") === "ru" ? "ru" : "uk" } catch (e) { return "uk" } })(), U = UI[L];   // до входа — язык, выбранный в шапке
 const SLANG = {   // надписи на экранах тренировки: одно-два слова, сленг
   uk: { go: "Го!", next: "▶", skip: "Скіп", newT: "Нове", done: "Тащиш!", de: "Шпрехаємо?", en: "Спікаємо?", ok: ["Ізі!", "Топ!", "Імба!", "Чітко!", "Вогонь!"], bad: ["Мимо 😅", "Крінж", "Не те", "Упс"], dog: ["Гав!", "Вуф!"], wuff: "Wuff! 🐾" },
   ru: { go: "Го!", next: "▶", skip: "Скип", newT: "Новое", done: "Тащишь!", de: "Шпрехаем?", en: "Спикаем?", ok: ["Изи!", "Топ!", "Имба!", "Чётко!", "Огонь!"], bad: ["Мимо 😅", "Кринж", "Не то", "Упс"], dog: ["Гав!", "Вуф!"], wuff: "Wuff! 🐾" } };
@@ -186,6 +186,11 @@ function newProfile(name, l1, tl) {
   return { v: CFG.v, name, l1, tl: tl || "de", hero: null, start: 1, cur: 1, shift: 0, t: {}, srs: {}, def: {}, xp: 0, ep: 0, diary: [], badges: [], fr: {}, nt: {}, hw: [],
     days: [], streak: 0, scores: [], made: Date.now(), lastExport: Date.now(), sent: 0, log: [] };
 }
+/* названия языков — на языке интерфейса */
+const LNAME = { uk: { uk: "Українська", ru: "Російська" }, ru: { uk: "Украинский", ru: "Русский" } };
+/* язык интерфейса = родной язык ученика (uk или ru); его же показывает и меняет кнопка в шапке сайта */
+function setUiLang(l) { L = l === "ru" ? "ru" : "uk"; U = UI[L]; document.documentElement.lang = L; try { localStorage.setItem("wr_ui_l", L) } catch (e) { } if (window.siteRefresh) window.siteRefresh() }
+window.appSetLang = l => { if (P) { P.l1 = l === "ru" ? "ru" : "uk"; useProfile(P); save(); cloudSave() } else setUiLang(l); route() };
 function useProfile(p) { P = p; L = P.l1 || "uk"; U = UI[L]; document.documentElement.lang = L; try { localStorage.setItem("wr_ui_l", L) } catch (e) { } if (window.siteRefresh) window.siteRefresh() }
 
 /* ---------- Профиль сложности ---------- */
@@ -1072,22 +1077,26 @@ function route() {
 }
 function viewProfiles() {
   const ps = profiles();
-  app().innerHTML = head() + `<h1>${UI.uk.hello}</h1><p class="mute">${UI.ru.hello}</p>
+  app().innerHTML = head() + `<h1>${U.hello}</h1>
   ${ps.length ? `<h2>${U.profiles}</h2><div class="row">${ps.map(n => `<button data-p="${esc(n)}">👤 ${esc(n)}</button>`).join("")}</div>` : ""}
   <div class="row" style="margin-top:14px"><a class="btn" href="#/new">＋ ${U.newp}</a></div>`;
   $$("[data-p]").forEach(b => b.onclick = () => { const p = load(b.dataset.p); if (p) { useProfile(p); save(); location.hash = "#/"; route() } });
 }
 function viewNew() {
-  app().innerHTML = head() + `<div class="box"><h1>Wortreise</h1><label>${UI.uk.who} / ${UI.ru.who}<input type="text" id="nm" maxlength="40" autocomplete="off"></label>
-  <p style="margin:12px 0 4px">${UI.uk.lang} / ${UI.ru.lang}</p><div class="row"><button class="on" data-l="uk">Українська</button><button data-l="ru">Русский</button></div>
-  <p id="msg" class="mute"></p><button class="main" id="go">${UI.uk.create} / ${UI.ru.create}</button></div>`;
-  let l1 = "uk"; $$("[data-l]").forEach(b => b.onclick = () => { l1 = b.dataset.l; $$("[data-l]").forEach(x => x.classList.toggle("main", x === b)) }); $("[data-l=uk]").classList.add("main");
+  let l1 = L;
+  const draw = () => { const v = $("#nm") ? $("#nm").value : "", T = UI[l1];
+    app().innerHTML = head() + `<div class="box"><h1>Wortreise</h1><label>${T.who}<input type="text" id="nm" maxlength="40" autocomplete="off"></label>
+  <p style="margin:12px 0 4px">${T.lang}</p><div class="row"><button data-l="uk" class="${l1 === "uk" ? "main" : ""}">${LNAME[l1].uk}</button><button data-l="ru" class="${l1 === "ru" ? "main" : ""}">${LNAME[l1].ru}</button></div>
+  <p id="msg" class="mute"></p><button class="main" id="go">${T.create}</button></div>`; $("#nm").value = v;
+    $$("[data-l]").forEach(b => b.onclick = () => { l1 = b.dataset.l; setUiLang(l1); draw() }); bind() };
+  const bind = () => {
   $("#go").onclick = () => {
     const n = $("#nm").value.trim(); if (!n) { $("#msg").textContent = UI[l1].nameNeed; return }
     const ps = profiles(); let p = load(n);
     if (p) toast(UI[l1].exists); else { p = newProfile(n, l1); ps.push(n); saveProfiles(ps) }
     useProfile(p); save(); location.hash = p.hero ? "#/map" : "#/hero";
-  };
+  }; };
+  draw();
 }
 function viewHero() {
   const hs = D.heroes.heroes;
@@ -1491,8 +1500,8 @@ function viewMe() {
   ${P.badges.length ? `<h2>${U.badges}</h2><div>${P.badges.map(b => `<span class="badge">🏅 ${esc(b.txt)}</span>`).join("")}</div>` : ""}
   <h2>${U.hw}</h2><p class="mute">${U.hwTxt}</p><textarea id="hwt"></textarea><div class="row" style="margin-top:6px"><button id="hwb">${U.hwBtn}</button></div>
   <h2>${U.backup}</h2><div class="row"><button id="exp">💾 ${U.exp}</button><label class="btn">📂 ${U.imp}<input type="file" id="imp" accept=".json" hidden></label></div>
-  <h2>⚙️</h2><div class="row"><a class="btn" href="#/hero">${U.switchHero}</a><button id="lang">${L === "uk" ? "Русский" : "Українська"}</button><button id="fam">🛋 ${F().famOn || ""}: ${famOn() ? F().on : F().off}</button><button id="tl">${TL === "en" ? "🇩🇪 " + U.learnDe : "🇬🇧 " + U.learnEn}</button><button id="usr">${U.switchUser}</button><button id="del">${U.del}</button></div>
-  <p class="mute" style="margin-top:20px"><a href="../">Sprich Deutsch · домашні завдання</a></p>`;
+  <h2>⚙️</h2><div class="row"><a class="btn" href="#/hero">${U.switchHero}</a><button id="lang">${L === "uk" ? LNAME.uk.ru : LNAME.ru.uk}</button><button id="fam">🛋 ${F().famOn || ""}: ${famOn() ? F().on : F().off}</button><button id="tl">${TL === "en" ? "🇩🇪 " + U.learnDe : "🇬🇧 " + U.learnEn}</button><button id="usr">${U.switchUser}</button><button id="del">${U.del}</button></div>
+  <p class="mute" style="margin-top:20px"><a href="../#hw">${L === "ru" ? "Домашние задания" : "Домашні завдання"}</a></p>`;
   $("#hwb").onclick = async () => { const n = await importHW($("#hwt").value); toast(U.hwOk(n)) };
   $("#exp").onclick = () => { const b = new Blob([JSON.stringify(P)], { type: "application/json" }), a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `wortreise_${P.name.replace(/[^\p{L}\p{N}]+/gu, "_")}_${new Date().toISOString().slice(0, 10)}.json`; a.click(); P.lastExport = Date.now(); save() };
   $("#imp").onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const p = JSON.parse(r.result); if (!p.name || !p.srs) throw 0; const ps = profiles(); if (!ps.includes(p.name)) { ps.push(p.name); saveProfiles(ps) } useProfile(p); save(); toast("✓"); route() } catch (x) { toast("✗ JSON") } }; r.readAsText(f) };
@@ -1532,10 +1541,10 @@ function pending() { try { return JSON.parse(localStorage.getItem("wr_pending") 
 function setPending(x) { try { x ? localStorage.setItem("wr_pending", JSON.stringify(x)) : localStorage.removeItem("wr_pending") } catch (e) { } }
 const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
 function langBtns(l1) {
-  return `<div class="seg">${[["uk", "Українська"], ["ru", "Русский"]].map(([k, n]) => `<button type="button" data-l="${k}" class="${k === l1 ? "on" : ""}">${n}</button>`).join("")}</div>`;
+  return `<div class="seg">${[["uk", LNAME[l1].uk], ["ru", LNAME[l1].ru]].map(([k, n]) => `<button type="button" data-l="${k}" class="${k === l1 ? "on" : ""}">${n}</button>`).join("")}</div>`;
 }
 function bindLang(cb) { $$("[data-l]").forEach(b => b.onclick = () => { $$("[data-l]").forEach(x => x.classList.toggle("on", x === b)); cb(b.dataset.l) }) }
-function welcome(l1) { return `<div class="welcome"><div class="logo">${TLS.de.brand} · ${TLS.en.brand}</div><p class="mute">${UI.uk.hello}<br>${UI.ru.hello}</p>${D.fam ? `<img class="famscene" src="img/fam/${l1 === "ru" ? "ru" : "uk"}/scene.webp?v=3d" alt="">` : ""}</div>` }
+function welcome(l1) { return `<div class="welcome"><div class="logo">${TLS.de.brand} · ${TLS.en.brand}</div><p class="mute">${UI[l1 === "ru" ? "ru" : "uk"].hello}</p>${D.fam ? `<img class="famscene" src="img/fam/${l1 === "ru" ? "ru" : "uk"}/scene.webp?v=3d" alt="">` : ""}</div>` }
 
 /* ---------- Вход по имени или нику; прогресс — на устройстве и в облаке (скрипт Google v7) ---------- */
 const nickNorm = s => String(s || "").trim().replace(/\s+/g, " ").slice(0, 40);
@@ -1551,7 +1560,7 @@ function viewStart() {
      <p class="lbl">${T().tlang}</p><div class="seg">${["de", "en"].map(k => `<button type="button" data-tl="${k}" class="${k === tl ? "on" : ""}">${TLS[k].flag} ${TLS[k].name}</button>`).join("")}</div>
      <p class="lbl">${(LVT[l1] || LVT.uk).q}</p><div class="lvq">${LVQ.map((o, i) => `<button type="button" data-lq="${i}" class="${i === lq ? "on" : ""}">${esc(o[l1] || o.uk)}</button>`).join("")}</div>
      <p id="msg" class="msg"></p><button class="main big" id="go">${T().create}</button></div>`;
-    bindLang(k => { const v = $("#nm").value; l1 = k; draw(); $("#nm").value = v });
+    bindLang(k => { const v = $("#nm").value; l1 = k; setUiLang(k); draw(); $("#nm").value = v });
     $$("[data-tl]").forEach(b => b.onclick = () => { tl = b.dataset.tl; $$("[data-tl]").forEach(x => x.classList.toggle("on", x === b)) });
     $$("[data-lq]").forEach(b => b.onclick = () => { lq = +b.dataset.lq; $$("[data-lq]").forEach(x => x.classList.toggle("on", x === b)) });
     $$("[data-p]").forEach(b => b.onclick = () => { const p = load(b.dataset.p, b.dataset.ptl); if (p) open(p) });

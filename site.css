@@ -21,11 +21,14 @@
 .sb-tab.on{background:var(--c);color:#fff!important;box-shadow:0 6px 16px -6px var(--c)}
 .sb-tab[data-k=stats].on{background:linear-gradient(100deg,#0E9F78,#0B8FD0 22%,#B87500 42%,#E8641B 62%,#DC3F5B 80%,#7357F6);box-shadow:0 6px 16px -6px #7357F6}
 .sb-tab[data-k=stats]:hover{color:#7357F6!important}
-.sb-tab:focus-visible,.sb-brand:focus-visible{outline:2px solid var(--c,var(--sd-ink));outline-offset:2px}
+.sb-lang{flex:none;height:34px;margin-left:4px;padding:0 10px;border-radius:999px;border:1px solid var(--sd-line);background:#fff;font:700 12px/1 var(--sd-font);letter-spacing:.02em;color:var(--sd-mute);cursor:pointer}
+.sb-lang:hover{color:var(--sd-ink);border-color:var(--sd-ink)}
+.sb-tab:focus-visible,.sb-brand:focus-visible,.sb-lang:focus-visible{outline:2px solid var(--c,var(--sd-ink));outline-offset:2px}
 @media(max-width:1060px){.sb-brand b{display:none}.sb-tab{padding:0 10px}}
 @media(max-width:700px){.sitebar{padding:8px 8px 4px}.sb-dock{padding:4px;gap:0}.sb-brand{padding:0 4px 0 8px}
   .sb-tabs{justify-content:space-between}.sb-tab{padding:0 10px;height:42px}.sb-tab:not(.on) span{display:none}}
 @media(max-width:420px){.sb-brand{display:none}.sb-tab{padding:0 8px}.sb-tab.on{padding:0 11px}}
+@media(max-width:420px){.sb-lang{height:30px;padding:0 7px;font-size:11px;margin-left:2px}}
 @media(max-width:370px){.sb-tab{padding:0 6px}.sb-tab svg{width:19px;height:19px}}
 
 /* ---- помощник в углу ---- */

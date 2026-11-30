@@ -9,11 +9,11 @@
   const BASE = me ? me.src.replace(/site\.js(\?.*)?$/, "") : "/homework/";
   const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } };
   const lang = () => { const dl = document.documentElement.lang;                      // тесты ДЗ — на своём языке страницы
-    if (!/\/words\//.test(location.pathname) && (dl === "ru" || dl === "uk") && !/\/(index\.html)?$/.test(location.pathname)) return dl;
+    if (!/\/words\//.test(location.pathname) && (dl === "ru" || dl === "uk") && !/\/((index|stats)\.html)?$/.test(location.pathname)) return dl;   // тест ДЗ — на языке теста
     return LS("wr_ui_l") === "ru" ? "ru" : "uk" };
   const T = {
-    uk: { stats: "Нас багато", train: "Тренажер", tx: "Тексти", read: "Чтиво", goethe: "Ґете", gram: "Граматика", hw: "Домашка", hide: "Сховати", more: "Ще підказка" },
-    ru: { stats: "Нас много", train: "Тренажёр", tx: "Тексты", read: "Чтиво", goethe: "Гёте", gram: "Грамматика", hw: "Домашка", hide: "Скрыть", more: "Ещё подсказка" } };
+    uk: { langC: "УКР", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", train: "Тренажер", tx: "Тексти", read: "Чтиво", goethe: "Ґете", gram: "Граматика", hw: "Домашка", hide: "Сховати", more: "Ще підказка" },
+    ru: { langC: "РУС", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", train: "Тренажёр", tx: "Тексты", read: "Чтиво", goethe: "Гёте", gram: "Грамматика", hw: "Домашка", hide: "Скрыть", more: "Ещё подсказка" } };
   const SEC = [["train", "words/#/"], ["tx", "words/#/tx"], ["read", "words/#/read"], ["goethe", "words/#/goethe"], ["gram", "words/#/gram"], ["hw", "index.html#hw"], ["stats", "stats.html"]];
   /* цвет раздела = цвет уровня A1…C2; значки — линии 24×24 */
   const COL = { train: "#0E9F78", tx: "#0B8FD0", read: "#B87500", goethe: "#E8641B", gram: "#DC3F5B", hw: "#7357F6", stats: "#1C2238" };
@@ -83,18 +83,24 @@
       hw: ["Я Витя. Здесь домашние тесты к урокам. Выбирай свой урок."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=1", BASE + "site.css?v=6"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l) });
+  [BASE + "fonts/fonts.css?v=1", BASE + "site.css?v=7"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l) });
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
   let tipN = 0, lastKey = null;
   function drawBar() {
     const w = where(), t = T[lang()];
     bar.innerHTML = `<div class="sb-dock"><a class="sb-brand" href="${BASE}" aria-label="Sprich Deutsch">${LOGO}<b>Sprich Deutsch</b></a><div class="sb-tabs">${SEC.map(([k, href]) =>
-      `<a class="sb-tab${w.sec === k ? " on" : ""}" data-k="${k}" style="--c:${COL[k]}" href="${BASE}${href}" title="${t[k]}"${w.sec === k ? ' aria-current="page"' : ""}>${svg(k)}<span>${t[k]}</span></a>`).join("")}</div></div>`;
+      `<a class="sb-tab${w.sec === k ? " on" : ""}" data-k="${k}" style="--c:${COL[k]}" href="${BASE}${href}" title="${t[k]}"${w.sec === k ? ' aria-current="page"' : ""}>${svg(k)}<span>${t[k]}</span></a>`).join("")}</div>${w.key === "test" ? "" :
+      `<button class="sb-lang" type="button" title="${t.langT}" aria-label="${t.langT}">${t.langC}</button>`}</div>`;
+    const lb = bar.querySelector(".sb-lang");
+    if (lb) lb.onclick = () => { const nl = lang() === "ru" ? "uk" : "ru"; LS("wr_ui_l", nl);
+      if (window.appSetLang) window.appSetLang(nl); else location.reload() };   // язык интерфейса = родной язык ученика
     const R = document.documentElement; R.dataset.sec = w.sec || "hub"; R.style.setProperty("--c-sec", COL[w.sec] || "#1C2238");
     /* страницы сайта: значки [data-ico] и подписи на втором языке [data-ru] */
     document.querySelectorAll("[data-ico]").forEach(e => { if (!e.firstChild) e.innerHTML = svg(e.dataset.ico) });
     document.querySelectorAll("[data-ru]").forEach(e => { if (e.dataset.uk === undefined) e.dataset.uk = e.innerHTML; e.innerHTML = lang() === "ru" ? e.dataset.ru : e.dataset.uk });
+    document.querySelectorAll("[data-ru-aria]").forEach(e => { if (e.dataset.ukAria === undefined) e.dataset.ukAria = e.getAttribute("aria-label") || ""; e.setAttribute("aria-label", lang() === "ru" ? e.dataset.ruAria : e.dataset.ukAria) });
+    if (w.key !== "test") R.lang = lang();
   }
   window.siteIcon = svg; window.siteColor = COL;
   function drawGuide(open) {
