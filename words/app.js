@@ -143,7 +143,7 @@ async function useLang(tl) {   // загрузить данные изучаем
   if (!D.locs) { D.locs = {}; try { D.locIds = await getJSON("data/loc/index.json") } catch (e) { D.locIds = [] } }
   if (!D.spr) { try { D.spr = await getJSON("data/loc/sprites.json") } catch (e) { D.spr = null } }
   if (!D.dlg) { try { D.dlg = await getJSON("data/dlg.json") } catch (e) { D.dlg = null } }
-  TL = tl; DR = dr; CFG.lang = TLS[tl].voice; voLoad(tl);
+  TL = tl; DR = dr; CFG.lang = TLS[tl].voice; voLoad(tl); formsLoad(tl);
   Object.assign(D, { meta, st, fam, extra, gest, topics: {}, lex: {}, index: null, byId: {}, tl });
   meta.topics.forEach(t => D.byId[t.id] = t);
 }
@@ -304,6 +304,10 @@ function makeOdd(t, p) {
 }
 
 /* ---------- Отрисовка карточки ---------- */
+/* умная проверка ответов (smart.js): таблица форм слов тем — data/forms_<язык>.json */
+const FORMS = {};
+function formsLoad(tl) { if (FORMS[tl]) return; FORMS[tl] = { f: {} }; fetch(`data/forms_${tl}.json`, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => { if (j) FORMS[tl] = j }).catch(() => { }) }
+const smart = (ans, target, mode) => window.WRSmart ? WRSmart.diag(ans, target, { tl: TL, mode, forms: FORMS[TL], lex: D.lex, L }) : { ok: cmp(ans) === cmp(target), note: "" };
 let canSay = !!(window.speechSynthesis && window.SpeechSynthesisUtterance) || typeof Audio !== "undefined";
 function say(t, g) {
   if (!t) return;
@@ -337,7 +341,7 @@ function cardHTML(c, p, meta) {
 }
 function feedback(c, ok, p) {
   const it = c.it; if (!it) return "";
-  let h = `<div class="fb"><div class="verdict ${ok ? "ok" : "bad"}">${ok ? U.right : U.wrong}</div>`;
+  let h = `<div class="fb"><div class="verdict ${ok ? "ok" : "bad"}">${ok ? U.right : U.wrong}</div>${c.diag && c.diag.note ? `<div class="diag">${c.diag.note}</div>` : ""}`;
   if (!ok) h += `<div>${U.correct} <b>${esc(c.input != null ? c.input : c.spell ? c.spell : it.w)}</b>${c.input != null && c.input !== it.w ? ` <small class="mute">(${esc(it.w)})</small>` : ""}</div>`;
   h += `<div style="margin:4px 0"><span class="de">${esc(it.w)}</span> ${sayBtn(it.w)} — <span class="tr">${esc(it.tr[L])}</span></div>`;
   if (it.def && p.i >= 8) h += `<div class="mute"><small>${U.def}:</small> ${esc(it.def)}</div>`;
@@ -371,7 +375,7 @@ function runCard(host, c, p, meta) {
     });
     if (c.input != null) {
       const inp = $("#inp"); inp.focus();
-      const go = () => { if (host.dataset.answered || !inp.value.trim()) return; host.dataset.answered = 1; inp.disabled = true; $("#chk").disabled = true; done(cmp(inp.value) === cmp(c.input)) };
+      const go = () => { if (host.dataset.answered || !inp.value.trim()) return; host.dataset.answered = 1; inp.disabled = true; $("#chk").disabled = true; c.diag = smart(inp.value, c.input, "form"); done(c.diag.ok) };
       $("#chk").onclick = go; inp.onkeydown = e => { if (e.key === "Enter") go() };
     }
     if (c.spell) {
@@ -940,12 +944,16 @@ function runLoc(host, c, p, meta, res) {
   // ---------- сказать / написать ----------
   const ans = Q("#ans"); let tries = 0;
   const judge = (txt, voice, who) => {
-    if (answered) return; const m = wordMatch(txt, it.w, voice), syn = !m && synonymOf(txt, it, voice); tries++;
+    if (answered) return; tries++;
+    const syn = synonymOf(txt, it, voice);
     if (syn) { answered = true; ff = true; ans.innerHTML = `<div class="heard ok"><b class="de">${esc(syn.w)}</b> ✓ <small>= <b class="de">${esc(it.w)}</b></small></div>`; outro(true, who); return }
-    if (m) { answered = true; ff = true; ans.innerHTML = `<div class="heard ok">${m === "near" ? `<s>${esc(txt)}</s> → ` : ""}<b class="de">${esc(it.w)}</b> ✓</div>`; outro(true, who); return }
-    if (tries >= 2) { answered = true; ff = true; ans.innerHTML = `<div class="heard bad"><s>${esc(txt)}</s> → <b class="de">${esc(it.w)}</b></div>`; outro(false, who); return }
+    /* голос — по-старому (распознавание даёт строчные и без артиклей); письменный ответ — умная проверка: что именно не так */
+    const r = voice ? { ok: !!wordMatch(txt, it.w, true), note: "" } : smart(txt, it.w, "word");
+    const note = r.note ? `<div class="diag">${r.note}</div>` : "";
+    if (r.ok) { answered = true; ff = true; ans.innerHTML = `<div class="heard ok">${r.kind && r.kind !== "exact" && !voice ? `<s>${esc(txt)}</s> → ` : ""}<b class="de">${esc(it.w)}</b> ✓</div>${note}`; outro(true, who); return }
+    if (tries >= 2) { answered = true; ff = true; ans.innerHTML = `<div class="heard bad"><s>${esc(txt)}</s> → <b class="de">${esc(it.w)}</b></div>${note}`; outro(false, who); return }
     let h = ans.querySelector(".heard"); if (!h) { ans.insertAdjacentHTML("afterbegin", `<div class="heard"></div>`); h = ans.querySelector(".heard") }
-    h.className = "heard bad"; h.innerHTML = `<s>${esc(txt)}</s> · ${esc(pick(SLg.bad))} · ${esc(ML().again)}`;
+    h.className = "heard bad"; h.innerHTML = `<s>${esc(txt)}</s> · ${note ? r.note : esc(pick(SLg.bad))} · ${esc(ML().again)}`;
     const a = S.actors[who]; if (a) { animActor(a, "oops"); setTimeout(() => { if (S.actors[who]) animActor(a, restAnim(a)) }, 900) }
   };
   const giveUp = who => { if (answered) return; answered = true; ff = true; ans.innerHTML = `<div class="heard bad"><b class="de">${esc(it.w)}</b></div>`; outro(false, who) };

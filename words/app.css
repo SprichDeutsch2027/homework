@@ -657,3 +657,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--acc);outline:none;box
 .quick svg{width:24px;height:24px;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .quick a span{margin:0;font-size:12.5px;font-weight:550;color:var(--ink)}
 @media(max-width:400px){.quick{gap:6px}.quick a span{font-size:11px}}
+/* умная проверка ответов (smart.js): пояснение, что не так, и подсветка букв */
+.diag{margin:6px 0 2px;font-size:15px;line-height:1.4;color:#3b3f55;background:#fff6dc;border-radius:10px;padding:6px 10px}
+.loc3 .diag{text-align:center;max-width:520px;margin:4px auto 6px}
+b.dif{color:#d32f2f;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px}
+.loc3 .heard.bad .de,.loc3 .heard.bad b{font-size:inherit}
