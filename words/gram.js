@@ -95,17 +95,10 @@ async function viewGramTopic(id) {
 /* «Гёте»: раздел готовится — персонаж объясняет, что здесь будет и чем заняться сейчас */
 function viewGoethe() {
   const lg = grL(), ru = lg === "ru";
-  const lv = [["A1", "Start Deutsch 1", ru ? "Hören, Lesen, Schreiben (формуляр и e-mail), Sprechen (о себе, вопросы, просьбы)" : "Hören, Lesen, Schreiben (формуляр і e-mail), Sprechen (про себе, запитання, прохання)"],
-              ["A2", "Goethe-Zertifikat A2", ru ? "4 части Lesen и Hören, SMS и e-mail, разговор в паре" : "4 частини Lesen і Hören, SMS і e-mail, розмова в парі"],
-              ["B1", "Goethe-Zertifikat B1", ru ? "модули отдельно: блог, статьи, форум, презентация" : "модулі окремо: блог, статті, форум, презентація"],
-              ["B2", "Goethe-Zertifikat B2", ru ? "мнения, репортаж, доклад и дискуссия" : "думки, репортаж, доповідь і дискусія"],
-              ["C1", "Goethe-Zertifikat C1", ru ? "научно-популярные тексты, подкаст, доклад 5 минут" : "науково-популярні тексти, подкаст, доповідь 5 хвилин"]];
-  app().innerHTML = grHead() + `<div class="gram"><div class="grhd"><div><h1>Goethe</h1><p class="mute">${ru ? "Подготовка к экзаменам A1–C1 по темам курса" : "Підготовка до іспитів A1–C1 за темами курсу"}</p></div></div>
-    <div class="grstage small"><div class="grbubble l">${ru ? "Я Игорь. Скоро здесь будут тренировки: каждая — по пройденным темам и с их грамматикой. Пока готовим — вот что пригодится уже сейчас." : "Я Ігор. Незабаром тут будуть тренування: кожне — за пройденими темами і з їхньою граматикою. Поки готуємо — ось що знадобиться вже зараз."}</div>
+  app().innerHTML = grHead() + `<div class="gram"><div class="grhd"><div><h1>Goethe</h1><p class="mute">${ru ? "Уроки подготовки к экзаменам" : "Уроки підготовки до іспитів"}</p></div></div>
+    <div class="grstage small"><div class="grbubble l">${ru ? "Я Игорь. Здесь уроки подготовки к экзаменам — открывай свой урок." : "Я Ігор. Тут уроки підготовки до іспитів — відкривай свій урок."}</div>
       <img class="grwho l" src="img/loc/sp/igor_talk.webp" alt=""><img class="grwho r" src="img/loc/sp/nika_idle.webp" alt=""></div>
-    <div id="gdtz"></div>
-    <div class="row" style="margin:10px 0 16px"><a class="main btn" href="#/gram">📐 ${ru ? "Грамматика" : "Граматика"}</a><a class="btn ghost" href="#/read">📖 ${ru ? "Чтиво" : "Чтиво"}</a><a class="btn ghost" href="#/">🧭 ${ru ? "Тренажёр" : "Тренажер"}</a></div>
-    ${lv.map(([l, n, d]) => `<div class="wl"><div class="wlh"><span class="lvb">${l}</span> <b>${n}</b><span style="flex:1"></span><small class="mute">${ru ? "скоро" : "незабаром"}</small></div><div class="mute small">${d}</div></div>`).join("")}</div>`;
+    <div id="gdtz"></div></div>`;
   goetheLessons(ru);
 }
 
@@ -124,7 +117,7 @@ function goetheLessons(ru) {
         <div>${[1, 2, 3].filter(k => l["part" + k]).map(k => `<a style="${chip}" href="${u}part${k}.html">${T.p} ${k}</a>`).join("")}${l.hw ? `<a style="${chip};background:var(--acc);color:#fff" href="${esc(l.hw)}">${T.hw}</a>` : ""}</div></div>`;
     }).join("");
     const b = document.querySelector(".grstage .grbubble");
-    if (b) b.textContent = ru ? "Я Игорь. Здесь уроки подготовки к экзамену DTZ B1: каждый — с Lesen, Hören, Schreiben и Sprechen в формате экзамена и домашним тестом. Тренировки Goethe A1–C1 — скоро."
-                              : "Я Ігор. Тут уроки підготовки до іспиту DTZ B1: кожен — з Lesen, Hören, Schreiben і Sprechen у форматі іспиту та домашнім тестом. Тренування Goethe A1–C1 — незабаром.";
+    if (b) b.textContent = ru ? "Я Игорь. Здесь уроки подготовки к экзамену DTZ B1: каждый — с Lesen, Hören, Schreiben и Sprechen в формате экзамена и домашним тестом."
+                              : "Я Ігор. Тут уроки підготовки до іспиту DTZ B1: кожен — з Lesen, Hören, Schreiben і Sprechen у форматі іспиту та домашнім тестом.";
   }).catch(() => { });
 }
