@@ -213,7 +213,7 @@ class Wortliste:
 
     names = set()   # имена людей и мест урока — не слова (заполняет check_dtz.py)
 
-    def status(s, word):
+    def status(s, word, _depth=0):
         """✓ в списке · ≈ выводится из слов списка · ✗ нет; второе значение — пояснение"""
         raw = word.strip().rstrip("?!.")
         if raw in s.names or re.search(r"(straße|weg|platz|gasse|allee)$", raw) and raw[:1].isupper(): return "✓", "имя"
@@ -237,11 +237,14 @@ class Wortliste:
             main = [t for t in toks if s.known(t) or t in s.first]
             if len(main) == len(toks) and toks: return "✓", "оборот из слов списка"
             if main: return "≈", "в списке: " + ", ".join(main)
-        for n in s.nouns:   # сложное слово: Kalt|miete, Neben|kosten, Geburt-s-|ort
-            if w.endswith(n) and len(w) > len(n) + 2:
-                head = w[:-len(n)].rstrip("s-")
-                if s.known(head) or any(s.known(head + e) for e in ("e", "en", "n")) or (len(head) <= 4 and len(n) >= 4):
-                    return "≈", f"сложное: {w[:-len(n)]}|{n}"
+        cands = [w] if " " in w else [w] + [x for suf in ("en", "n", "e", "er", "s", "nen") if w.endswith(suf) for x in (w[:-len(suf)], un(w[:-len(suf)]))]
+        for c in cands:   # сложное слово: Kalt|miete, Neben|kosten, Geburt-s-|ort; и во мн. числе: Kurs|räume, Kinder|betreuung
+            for n in s.nouns:
+                if c.endswith(n) and len(c) > len(n) + 2:
+                    head = c[:-len(n)].rstrip("s-")
+                    if (s.known(head) or any(s.known(head + e) for e in ("e", "en", "n")) or (len(head) <= 4 and len(n) >= 4)
+                            or (not _depth and len(head) >= 3 and s.status(head, 1)[0] != "✗")):
+                        return "≈", f"сложное: {c[:-len(n)]}|{n}"
         for p in PREF:   # приставочный глагол: abholen ← holen
             if w.startswith(p) and s.known(w[len(p):]) and len(w) - len(p) >= 4:
                 return "≈", f"приставка {p}- + {w[len(p):]}"
