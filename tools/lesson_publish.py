@@ -14,8 +14,9 @@ part1.html, part2.html (part3.html — у уроков из трёх часте�
    python3 tools/lesson_publish.py --repo homework_site --id de90 --hw-url <адрес теста от site_publish.py> --push
 Домашний тест выкладывает навык ДЗ (site_publish.py) — отдельной страницей со своей ссылкой; здесь он только привязывается к уроку.
 Повторная выкладка той же части заменяет её. Скрипт можно запускать из любой папки: --repo — клон хранилища сайта.
-Внизу частей уроков английского — кнопки «← Часть N · Страница урока · Дальше: Часть N+1 / домашнее задание →»; они обновляются
-при каждом запуске (появилось домашнее — кнопка появится). Для других уроков — --nav on; убрать — --nav off.
+Внизу частей всех уроков — кнопки «← Часть N · Страница урока · Дальше: Часть N+1 / домашнее задание →»; они обновляются
+при каждом запуске (появилось домашнее — кнопка появится); убрать — --nav off. У страниц DTZ своя кнопка «Дальше» — вторую не ставим.
+Уроки DTZ (id на dtz) попадают и в раздел «Goethe» сайта (words/#/goethe, поле sec в lessons.json); другой урок туда — --sec goethe.
 Только обновить кнопки готового урока: python3 tools/lesson_publish.py --repo homework_site --slug <адрес> --push"""
 import argparse, datetime, html, json, os, re, subprocess, sys
 
@@ -59,9 +60,14 @@ NAV_CSS = (".lnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;ma
 
 
 def nav_on(meta):
-    """Кнопки перехода между страницами урока: у уроков английского — всегда (просьба преподавателя), у остальных — по --nav."""
-    if "nav" in meta: return bool(meta["nav"])
-    return str(meta.get("id") or meta.get("slug", "")).startswith("en")
+    """Кнопки перехода между страницами урока — у всех уроков немецкого и английского (просьба преподавателя); убрать — --nav off."""
+    return bool(meta.get("nav", True))
+
+
+def is_goethe(meta):
+    """Уроки курса DTZ (и другие экзаменационные) живут в разделе «Goethe» сайта: id или адрес на dtz, либо --sec goethe."""
+    if meta.get("sec"): return meta["sec"] == "goethe"
+    return str(meta.get("id") or meta.get("slug", "")).lower().startswith("dtz")
 
 
 def nav_block(meta, n):
@@ -85,7 +91,7 @@ def apply_nav(d, meta):
         if not os.path.exists(fp): continue
         page = open(fp, encoding="utf-8").read()
         page = re.sub(r"<!--lnav-->.*?<!--/lnav-->", "", page, flags=re.S)
-        if nav_on(meta):
+        if nav_on(meta) and 'class="ex nav"' not in page:   # у страниц DTZ своя кнопка «Дальше» (render_dtz.py --next-url)
             blk = nav_block(meta, k)
             i = page.rfind('<div class="foot"')
             if i < 0: i = page.rfind("</body>")
@@ -126,7 +132,7 @@ h1{{font:700 clamp(28px,5.6vw,44px)/1.08 'Unbounded','Onest',sans-serif;letter-s
 @media(max-width:520px){{.part{{flex-wrap:wrap}}.cp{{margin:0 8px 6px auto}}}}
 </style></head>
 <body><main>
-<p class="crumb"><a href="../../index.html#hw">← {t['back']}</a></p>
+<p class="crumb"><a href="{'../../words/#/goethe' if is_goethe(meta) else '../../index.html#hw'}">← {'Goethe' if is_goethe(meta) else t['back']}</a></p>
 <h1>{e(meta['title'])}</h1><p class="meta">{e(sub)}</p>
 {"".join(card(i, f"p{i}", f"{t['part']} {i}", "", meta.get(f'part{i}') and f'part{i}.html') for i in range(1, meta.get('nparts', 2) + 1))}
 {card('✓', "hw", t['hw'], t['hws'], meta.get('hw'), 'hw')}
@@ -145,7 +151,8 @@ def main():
     a.add_argument("--stufe", default=""); a.add_argument("--lang", choices=["uk", "ru"])
     a.add_argument("--part1"); a.add_argument("--part2"); a.add_argument("--part3"); a.add_argument("--hw-url")
     a.add_argument("--state", default="site_lesson.json", help="где запомнить адрес урока между частями (в текущей папке)")
-    a.add_argument("--nav", choices=["on", "off"], help="кнопки перехода между частями и к домашнему (у уроков английского — по умолчанию on)")
+    a.add_argument("--nav", choices=["on", "off"], help="кнопки перехода между частями и к домашнему (по умолчанию on у всех уроков)")
+    a.add_argument("--sec", choices=["lessons", "goethe"], help="раздел сайта: уроки DTZ (id на dtz) — сами в «Goethe»")
     a.add_argument("--push", action="store_true")
     x = a.parse_args()
     site = x.site.rstrip("/") + "/"
@@ -178,6 +185,8 @@ def main():
         if not x.hw_url.startswith(site): sys.exit(f"адрес теста {x.hw_url} не на сайте {site}")
         meta["hw"] = x.hw_url
     if x.nav: meta["nav"] = x.nav == "on"
+    if x.sec: meta["sec"] = x.sec
+    elif is_goethe(meta): meta["sec"] = "goethe"
     nav = apply_nav(d, meta)
     json.dump(meta, open(mp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(lesson_index(meta, x.repo))
@@ -185,7 +194,7 @@ def main():
     lp = os.path.join(x.repo, "lessons.json")
     ls = json.load(open(lp, encoding="utf-8")) if os.path.exists(lp) else []
     ls = [l for l in ls if l.get("slug") != slug]
-    ls.insert(0, {k: meta.get(k) for k in ("slug", "title", "stufe", "level", "date", "date_h", "lang", "part1", "part2", "part3", "hw") if meta.get(k) is not None})
+    ls.insert(0, {k: meta.get(k) for k in ("slug", "title", "stufe", "level", "date", "date_h", "lang", "part1", "part2", "part3", "hw", "sec") if meta.get(k) is not None})
     ls.sort(key=lambda l: l.get("date", ""), reverse=True)
     json.dump(ls, open(lp, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     if meta.get("id"): json.dump({"id": meta["id"], "slug": slug}, open(x.state, "w", encoding="utf-8"))
