@@ -41,6 +41,12 @@
 .sb-lang:hover{color:var(--sd-ink);border-color:#2B3550}
 .sb-tab:focus-visible,.sb-brand:focus-visible,.sb-lang:focus-visible{outline:2px dashed var(--c,var(--sd-ink));outline-offset:3px}
 @media(max-width:1560px){.sb-brand b{display:none}.sb-tab{padding:0 11px;gap:6px}}
+/* site.js: fitBar — шапка ужимается, пока вкладки не перестанут наезжать на логотип */
+.sb-dock:is([data-fit="1"],[data-fit="2"],[data-fit="3"]) .sb-brand b{display:none}
+.sb-dock:is([data-fit="2"],[data-fit="3"]) .sb-tabs{gap:2px}
+.sb-dock[data-fit="2"] .sb-tab{padding:0 9px;gap:5px}
+.sb-dock[data-fit="3"] .sb-tab:not(.on) span{display:none}
+.sb-dock[data-fit="3"] .sb-tab{padding:0 11px}
 @media(max-width:1360px){.sb-tab:not(.on) span{display:none}.sb-tab{padding:0 11px}}
 @media(max-width:480px){.sb-tab[data-k=stats],.sb-tab[data-k=notes]{display:none}.sb-tab.on span{display:none}.sb-tab.on{padding:0 10px}}
 @media(max-width:880px){.sitebar{padding:9px 9px 5px}.sb-dock{padding:4px 5px;gap:0}.sb-brand{padding:0 4px 0 8px}
@@ -86,6 +92,10 @@
   box-shadow:0 0 6px 1px var(--b);animation:sxTw 2.2s ease-in-out infinite}
 .sx-garland i::before{content:"";position:absolute;left:1.5px;top:-2px;width:4px;height:3px;border-radius:1px;background:#4A5A50}
 @keyframes sxTw{0%,100%{opacity:1}50%{opacity:.45;box-shadow:none}}
+/* лампочки висят ниже панели — даём им место, чтобы не ложились на страницу */
+html.sd-xmas .sitebar{padding-bottom:22px}
+/* веточка с шариками из оформления урока (навык ДЗ): под шапкой сайта — чуть меньше, чтобы шарики не перечёркивали линию под заголовком */
+.sitebar~.page .dc-twig{width:200px;height:80px}
 .sx-snow{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:870}
 .sx-fir{position:fixed;left:12px;bottom:8px;width:54px;z-index:870;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(28,34,56,.15))}
 .sx-fir svg{display:block;width:100%;height:auto}

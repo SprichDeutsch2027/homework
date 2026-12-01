@@ -131,9 +131,18 @@
     crDefs();
     if (!crRO && window.ResizeObserver) { crRO = new ResizeObserver(() => crBar()); }
     const dock = bar.querySelector(".sb-dock"); if (crRO && dock) { crRO.disconnect(); crRO.observe(dock); const on = dock.querySelector(".sb-tab.on"); if (on) crRO.observe(on) }
-    crBar(); crRainbow(); crDoodles() }
-  addEventListener("resize", () => { clearTimeout(crRz); crRz = setTimeout(crDoodles, 250) });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { crBar(); crDoodles() });
+    fitBar(); crBar(); crRainbow(); crDoodles() }
+  /* вкладки не должны наезжать на логотип: если не помещаются — по шагам ужимаем шапку
+     (1 — без надписи «Sprich Deutsch», 2 — уже отступы, 3 — подписи только у открытого раздела) */
+  function fitBar() {
+    const d = bar.querySelector(".sb-dock"), t = d && d.querySelector(".sb-tabs"); if (!t || !t.firstElementChild) return;
+    for (let f = 0; f <= 3; f++) { d.dataset.fit = f;
+      const a = t.firstElementChild.getBoundingClientRect().left, br = d.querySelector(".sb-brand"), lim = Math.max(t.getBoundingClientRect().left, br ? br.getBoundingClientRect().right : 0);
+      if (a >= lim - 1) break }
+  }
+  addEventListener("resize", () => { fitBar(); clearTimeout(crRz); crRz = setTimeout(crDoodles, 250) });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitBar(); crBar(); crDoodles() });
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", () => { fitBar(); crBar() });   // шрифт шапки догрузился — вкладки стали шире
   /* где мы: раздел и «место» внутри него (для подсказки) */
   function where() {
     const p = location.pathname, h = location.hash.replace(/^#\/?/, "");
@@ -203,7 +212,8 @@
       lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=17"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l) });
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=18"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
+    l.onload = () => { fitBar(); crBar() }; document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
   let tipN = 0, lastKey = null;
