@@ -90,7 +90,15 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
 Скрипт дописывает их в `simp_<язык>.json` первой группой с меткой `c` (edit.js считает её уверенной заменой; форма — по соседнему haben/sein/have).
 После пересборки `simp_*.json` запускать снова: `python3 tools/reader/easy.py`. Кнопка «Упростить до …» = `edSimplifyAll`: замены слов,
 связки в начале предложения (However, → But), для A1–A2 ещё пассив → актив и деление длинных предложений; если менять нечего — пишет, сколько трудных слов осталось.
-Проверка — `node tools/reader/test_edit.js` (123 проверки; корпуса UD для массовой проверки: `git clone --depth 1 https://github.com/UniversalDependencies/UD_German-GSD` и `UD_English-EWT` в `/tmp/ud`).
+**Свой «интеллект» замен (1.12, вечер):** `tools/reader/lsbert.py` — модель BERT (deepset/gbert-base, bert-base-uncased) читает корпуса UD
+(немецкие новости HDT+GSD, ~200 тыс. предложений; английские EWT+GUM) и для каждого трудного слова (B1+) предлагает слова, подходящие в тех же предложениях
+(метод LSBert); остаются только слова A1–B1 ниже уровнем и той же части речи. `tools/reader/meaning.py` проверяет смысл по WordNet
+(немецкий — OdeNet + связь с английским WordNet через ILI): синоним, близкое прилагательное или более общее слово (до 2 шагов); антонимы и «соседи» отбрасываются.
+Итог — `auto_<язык>_ok.tsv` (DE 2899, EN 2339 замен); `easy.py` подставляет уверенные сами (EN: оценка ≥0,05 и синоним/общее слово; DE: «сложное слово → последняя часть»
+или синоним с оценкой ≥0,15), остальные — вариантом в окне слова. Отвергнутые при просмотре — `auto_<язык>_bad.txt` (дописывать «слово>замена»).
+Пересборка: корпуса UD в /tmp/ud, OdeNet в /tmp/odenet, /tmp/ili-map-pwn30.tab, WordNet nltk; `THREADS=1 python3 tools/reader/lsbert.py de` (~40 мин, можно прерывать —
+продолжит с места), `python3 tools/reader/meaning.py de`, затем `python3 tools/reader/easy.py`. Кнопки уровней в редакторе сразу упрощают до уровня.
+Проверка — `node tools/reader/test_edit.js` (130 проверок; корпуса UD для массовой проверки: `git clone --depth 1 https://github.com/UniversalDependencies/UD_German-GSD` и `UD_English-EWT` в `/tmp/ud`).
 
 ## 5. Облако (прогресс по нику)
 

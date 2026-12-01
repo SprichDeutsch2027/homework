@@ -1,1 +1,4 @@
 __pycache__/
+tools/reader/auto_de.tsv
+tools/reader/auto_en.tsv
+tools/reader/auto_*.part.tsv

@@ -137,7 +137,9 @@ function edOptions(ctx, i) {
   const AUXW = /^(hat|habe|hast|haben|habt|hatte|hatten|hattest|ist|bin|bist|sind|seid|war|waren|warst|wird|werden|wirst|werdet|wurde|wurden|worden|has|have|had|having|is|are|was|were|been|be|being|am|'s|'ve|'d)$/i;
   const auxB = de ? sent.some(k => k < i && AUXW.test(toks[k])) && (/[.,;:!?)„“"]/.test(toks[i + 1] || ".") || /^(und|oder|aber|worden|werden|wird|wurde|wurden|sein|haben|ist|hat)$/i.test(toks[i + 2] || ""))
     : AUXW.test(toks[i - 2] || "") || (tag[i - 2] === "ADV" && AUXW.test(toks[i - 4] || ""));
-  const alts = []; groups.forEach((gr, k) => gr.slice(0, -1).forEach(a => alts.push({ s: a[5] && a[5].aux && auxB ? a[5].aux : a[0], lem: a[1], lv: a[2], g: a[3], cells: a[4], best: k === best, cur: k === ci })));
+  // «significantly improve» → не «a lot improve»: наречие из нескольких слов не ставим перед глаголом
+  const preV = up === "ADV" && !(/[.,;:!?)]/.test(toks[i + 1] || ".") || !toks[i + 2] || /(er|more|less|better|worse)$/i.test(toks[i + 2]) || tag[i - 2] === "VERB");
+  const alts = []; groups.forEach((gr, k) => gr.slice(0, -1).filter(a => !(preV && / /.test(a[0]))).forEach(a => alts.push({ s: a[5] && a[5].aux && auxB ? a[5].aux : a[0], lem: a[1], lv: a[2], g: a[3], cells: a[4], best: k === best, cur: k === ci })));
   // то же значение? — переводы исходного слова и замены (ru/uk) пересекаются
   const e0 = (ctx.an[i] && ctx.an[i].e) || null, sk = edSepLemma(ctx, i), src = sk ? (dict.L[dict.F[sk[0].toLowerCase()]] || e0) : e0;
   for (const a of alts) { const r = dict.F[a.lem.toLowerCase()], e1 = r !== undefined ? dict.L[r] : null; a.tr = a.cur || !!(src && e1 && edSameMeaning(src, e1)) }
@@ -592,13 +594,17 @@ async function viewEdit(id) {
       : `<div class="rdtext edtext ${st.mode} ${st.colors === false ? "" : "colors"}" id="erx">${html}</div><p class="mute small">${E.legend} · <a href="#" id="ecol">${E.colors}</a></p>`}
     <div class="wpop" id="wpop"></div><p class="mute src">Universal Dependencies · WordNet · OpenThesaurus · Wiktionary · Hunspell (LibreOffice) · CEFR-J</p>`;
   const commit = (text, msg) => { if (text === d.text) { if (msg) toast(msg); return } st.undo.push(d.text); st.redo = []; d.text = text; d.target = st.target; docsSave(ds); if (msg) toast(msg); viewEdit(id) };
-  $$(".seg[data-t]").forEach(b => b.onclick = () => { st.target = b.dataset.t; d.target = st.target; docsSave(ds); viewEdit(id) });
-  $("#eg").onclick = () => {
+  // уровень = сразу «упростить до него» (раньше нужно было ещё нажать «Упростить», и выбор после нажатия ничего не менял)
+  $$(".seg[data-t]").forEach(b => b.onclick = () => { st.target = b.dataset.t; d.target = st.target; docsSave(ds); simplify() });
+  const simplify = () => {
+    const ctx = edCtx(d.text, data);
     const r = edSimplifyAll(d.text, data, st.target), parts = [r.n && `${E.nDone}: ${r.n}`, r.conn && `${E.nConn}: ${r.conn}`, r.act && `${E.nAct}: ${r.act}`, r.split && `${E.nSplit}: ${r.split}`].filter(Boolean);
     if (parts.length) { commit(r.text, parts.join(" · ")); return }
     const left = ctx.an.filter(a => a && a.lv && above(a.lv, st.target)).length;
     toast(left ? E.none.replace("{n}", left).replace("{lv}", st.target) : E.noneEasy.replace("{lv}", st.target));
+    if (!parts.length) viewEdit(id);
   };
+  $("#eg").onclick = simplify;
   $("#eu").onclick = () => { if (!st.undo.length) return; st.redo.push(d.text); d.text = st.undo.pop(); docsSave(ds); viewEdit(id) };
   $("#er").onclick = () => { if (!st.redo.length) return; st.undo.push(d.text); d.text = st.redo.pop(); docsSave(ds); viewEdit(id) };
   $("#et").onclick = () => { st.mode = st.mode === "text" ? "edit" : "text"; viewEdit(id) };

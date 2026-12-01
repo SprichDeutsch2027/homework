@@ -213,5 +213,20 @@ console.log(fail.join("\n"));
   eq("en easy: However, → But", all("However, the building is ancient."), "But the building is old.");
   eq("en B2: связки не трогаем", all("However, the building is ancient.", "B2"), "However, the building is ancient.");
 }
+
+// 5. замены, найденные моделью (lsbert.py → meaning.py → easy.py)
+{
+  const E = load("de"), all = (t, lv = "A2") => E.edSimplifyAll(t, E.data, lv).text;
+  eq("de Modell: Kompositum → Kopf", all("Die Bundespolizei erhielt Informationen."), "Die Polizei bekam Informationen.");
+  eq("de Modell: erheblich (Adverb) → deutlich", all("Das kann das Gedächtnis erheblich verbessern."), "Das kann das Gedächtnis deutlich verbessern.");
+  eq("de Modell: zum Wochenbeginn (Dativ ohne -e)", all("Die Börse hat zum Wochenbeginn verloren."), "Die Börse hat zum Beginn verloren.");
+  eq("de Modell: im Bau bleibt", all("Viele Hotels sind im Bau."), "Viele Hotels sind im Bau.");
+}
+{
+  const E = load("en"), all = (t, lv = "A2") => E.edSimplifyAll(t, E.data, lv).text;
+  eq("en model: attorney → lawyer", all("She called her attorney."), "She called her lawyer.");
+  eq("en model: entire → whole", all("He ate the entire cake."), "He ate the whole cake.");
+  eq("en model: a lot не перед глаголом", all("It can significantly improve memory."), "It can significantly improve memory.");
+}
 console.log(`\nпроверок: ${ok + bad}, прошло: ${ok}, не прошло: ${bad}`);
 process.exit(bad ? 1 : 0);
