@@ -1,5 +1,17 @@
 [
 {
+"slug": "en7_U3_A1_2026-12-01",
+"title": "At the Café: Ordering Drinks · lesson 3",
+"stufe": "A1",
+"level": "A1",
+"date": "2026-12-01",
+"date_h": "01.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/en7_U3_A1_2026-12-01.html"
+},
+{
 "slug": "dtz1_B1_2026-12-01",
 "title": "Ich & mein Deutschkurs · DTZ урок 1",
 "stufe": "DTZ B1 · S1",
@@ -16,17 +28,6 @@
 "title": "Möbel & Einrichtung · урок 5",
 "stufe": "Starter",
 "level": "Starter",
-"date": "2026-12-01",
-"date_h": "01.12.2026",
-"lang": "ru",
-"part1": true,
-"part2": true
-},
-{
-"slug": "en7_U3_A1_2026-12-01",
-"title": "At the Café: Ordering Drinks · lesson 3",
-"stufe": "A1",
-"level": "A1",
 "date": "2026-12-01",
 "date_h": "01.12.2026",
 "lang": "ru",
