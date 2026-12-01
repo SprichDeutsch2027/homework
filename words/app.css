@@ -754,3 +754,6 @@ b.dif{color:#d32f2f;text-decoration:underline;text-decoration-thickness:2px;text
 .gdi.ok .gdbuilt .gdw0{background:#E6F7EF;border-color:var(--ok)}.gdi.no .gdbuilt .gdw0{background:#FDECEF;border-color:var(--bad)}
 .gdfoot .main{width:auto;flex:0 1 auto;padding-left:40px;padding-right:40px}
 .rdhead .grdlink{flex:none;background:var(--soft);color:var(--acc);border:0;border-radius:12px;padding:5px 10px;text-decoration:none;font-size:14px;font-weight:600}
+/* 🧠 пересказ ИИ (edit.js aiRun) */
+.aibar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:4000;background:#fff;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:10px 14px;display:flex;align-items:center;gap:12px;min-width:280px;max-width:92vw}
+.aibar .aibl{flex:1;font-size:15px}.aibar .aibp{position:absolute;left:14px;right:14px;bottom:5px;height:4px;border-radius:2px;background:#eee;overflow:hidden}.aibar .aibp i{display:block;height:100%;background:var(--acc,#B87500);transition:width .4s}

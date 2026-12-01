@@ -289,6 +289,84 @@ function edSimplifyAll(text, data, target) {
   out.text = text; return out;
 }
 
+/* ---------- 🧠 ИИ: пересказ трудных предложений (ai-worker.js) ----------
+   Генератор пишет простой вариант, критик в воркере проверяет смысл, числа, отрицания и имена, здесь — уровни слов по словарю:
+   в варианте должно быть меньше слов выше цели, и почти все слова — из словаря нужного языка. Не прошло — предложение остаётся. */
+const AI = { w: null, ready: false, id: 0, pend: {}, run: null, data: null, target: "A2", prog: null };
+function aiWorker() {
+  if (AI.w) return AI.w;
+  try { AI.w = new Worker("ai-worker.js?v=2", { type: "module" }) } catch (e) { return null }
+  AI.w.onmessage = ({ data: m }) => {
+    if (m.type === "progress") { AI.prog = m; aiBar() }
+    else if (m.type === "ready") { AI.ready = true; AI.device = m.device; aiBar() }
+    else if (m.type === "error") { AI.w = null; for (const k in AI.pend) { AI.pend[k](null); delete AI.pend[k] } AI.err = m.msg; console.warn("ai:", m.msg) }
+    else if (m.type === "cand") AI.w.postMessage({ type: "verdict", id: m.id, k: m.k, ok: aiLevelOk(AI.pend[m.id] && AI.pend[m.id].src, m.cand) });
+    else if (m.type === "try") console.debug("ai try", m.k, m.why.join(","), m.sim, m.cand);
+    else if (m.type === "done" && AI.pend[m.id]) { const f = AI.pend[m.id]; delete AI.pend[m.id]; f(m.text) }
+  };
+  AI.w.onerror = e => { console.warn("ai worker", e.message); AI.w = null; for (const k in AI.pend) { AI.pend[k](null); delete AI.pend[k] } };
+  AI.w.postMessage({ type: "load" });
+  return AI.w;
+}
+const aiHard = ctx => ctx.an.filter(a => a && a.lv && LVN.indexOf(a.lv) > LVN.indexOf(AI.target)).length;
+function aiLevelOk(src, cand) {
+  if (!src || !cand) return false;
+  const c0 = edCtx(src, AI.data), c1 = edCtx(cand, AI.data);
+  const n = c1.toks.filter((t, i) => i % 2 && /\p{L}/u.test(t)).length, known = c1.an.filter(a => a && a.lv).length;
+  if (n && known / n < 0.6) return false;                                   // не тот язык или выдуманные слова
+  const h0 = aiHard(c0), h1 = aiHard(c1), w0 = c0.toks.filter((t, i) => i % 2).length, w1 = c1.toks.filter((t, i) => i % 2).length;
+  return h1 < h0 || h1 === 0 || (h1 <= h0 && w1 <= w0 * 0.8);            // меньше трудных слов — или те же, но заметно короче
+}
+function aiKeep(ctx, s) {                                                     // имена: с большой буквы не в начале, а в немецком — ещё и не из словаря
+  const de = edTL() === "de";
+  return s.slice(1).filter(i => /^\p{Lu}/u.test(ctx.toks[i]) && (!de || !(ctx.an[i] && ctx.an[i].lv))).map(i => ctx.toks[i]);
+}
+function aiBar(text) {
+  let b = document.getElementById("aibar");
+  if (!AI.run) { if (b) b.remove(); return }
+  if (!b) { b = document.createElement("div"); b.id = "aibar"; b.className = "aibar"; document.body.appendChild(b) }
+  const E = AI.run.E, r = AI.run;
+  const pct = !AI.ready && AI.prog && AI.prog.total ? Math.round(100 * AI.prog.loaded / AI.prog.total) : null;
+  const line = pct !== null ? `${E.aiLoad}: ${pct}% · ${Math.round(AI.prog.total / 1048576)} МБ` : !AI.ready ? `${E.aiLoad}…` : `${E.aiWork} ${r.i}/${r.n}`;
+  const p = pct !== null ? pct : AI.ready && r.n ? Math.round(100 * r.i / r.n) : 5;
+  b.innerHTML = `<div class="aibl"><span class="prspin"></span> ${line}</div><div class="aibp"><i style="width:${p}%"></i></div><button class="ghost" id="aistop">${E.aiStop}</button>`;
+  b.querySelector("#aistop").onclick = () => { r.stop = true; b.querySelector(".aibl").textContent = "…" };
+}
+function aiStart(d, data, target, commit, E) {
+  if (AI.run) return;
+  if (!(window.Worker && window.WebAssembly)) { toast(E.aiCant); return }
+  let ok = false; try { ok = localStorage.getItem("ai_ok") === "1" } catch (e) { }
+  if (ok) return aiRun(d, data, target, commit, E);
+  const m = document.createElement("div"); m.className = "prs on";
+  m.innerHTML = `<div class="prc"><div class="prt" style="font-size:40px">🧠</div><p>${E.aiAsk}</p><div class="row prbtn"><button class="main" id="aiy">${E.aiYes}</button><button class="ghost" id="ain">${E.aiNo}</button></div></div>`;
+  document.body.appendChild(m);
+  m.querySelector("#ain").onclick = () => m.remove();
+  m.querySelector("#aiy").onclick = () => { m.remove(); try { localStorage.setItem("ai_ok", "1") } catch (e) { } aiRun(d, data, target, commit, E) };
+}
+async function aiRun(d, data, target, commit, E) {
+  AI.data = data; AI.target = target;
+  const ctx = edCtx(d.text, data);
+  const todo = ctx.sents.filter(s => s.some(i => ctx.an[i] && ctx.an[i].lv && LVN.indexOf(ctx.an[i].lv) > LVN.indexOf(target)));
+  if (!todo.length) { toast(E.aiNone.replace("{lv}", target)); return }
+  if (!aiWorker()) { toast(E.aiCant); return }
+  const run = AI.run = { E, i: 0, n: todo.length, stop: false }; aiBar();
+  let text = d.text, done = 0, kept = 0;
+  for (const s of todo) {
+    if (run.stop) break;
+    const end = (ctx.toks[s[s.length - 1] + 1] || "").match(/^[.!?…:;]+/);
+    const src = ctx.toks.slice(s[0], s[s.length - 1] + 1).join("") + (end ? end[0] : "");
+    const id = ++AI.id;
+    const out = await new Promise(res => { AI.pend[id] = res; AI.pend[id].src = src; AI.w ? AI.w.postMessage({ type: "rewrite", id, text: src, tl: edTL(), target, keep: aiKeep(ctx, s) }) : res(null) });
+    if (!AI.w && AI.err) break;
+    run.i++;
+    if (out && text.includes(src)) { text = text.replace(src, /[.!?…]$/.test(out) ? out : out + "."); done++ } else kept++;
+    aiBar();
+  }
+  const err = !AI.w && AI.err;
+  AI.run = null; aiBar();
+  commit(text, err && !done ? E.aiErr : E.aiDone.replace("{a}", done).replace("{b}", kept + (run.n - run.i)));
+}
+
 /* ---------- предложения: трудные места и простые переделки ---------- */
 const PRON_EN = { i: "me", he: "him", she: "her", we: "us", they: "them", me: "I", him: "he", her: "she", us: "we", them: "they", you: "you", it: "it" };
 const PRON_DE_AKK = { ich: "mich", du: "dich", er: "ihn", sie: "sie", es: "es", wir: "uns", ihr: "euch" };
@@ -518,7 +596,9 @@ function edCtx(text, d) {
 const ETX = {
   ru: { tab1: "📖 Чтение", tab2: "✏️ Редактор", target: "Упростить до", go: "🪄 Упростить", undo: "↶", redo: "↷", edit: "✏️ Править", done: "Готово", diff: "⇄ Было / стало",
         acceptAll: "✔ Принять всё", rejectAll: "✖ Вернуть исходник", txt: "⬇ .txt", docx: "⬇ .docx", read: "Читаемость", asl: "слов в предложении", above: "слов выше уровня",
-        none: "Надёжной простой замены нет ещё для {n} слов выше {lv} — нажми на выделенное слово: перевод и варианты. ⚠ — как упростить предложение.", noneEasy: "Текст уже на уровне {lv} — менять нечего.", nConn: "связки", nSplit: "разбито предложений", nAct: "пассив → актив", nDone: "Заменено слов", back: "↩ Вернуть как было", own: "Своё слово…", spell: "Орфография: может быть",
+        none: "Надёжной простой замены нет ещё для {n} слов выше {lv} — нажми на выделенное слово: перевод и варианты. ⚠ — как упростить предложение.", noneEasy: "Текст уже на уровне {lv} — менять нечего.", nConn: "связки", nSplit: "разбито предложений", nAct: "пассив → актив",
+        ai: "🧠 Пересказать", aiAsk: "Предложения пересказывает ИИ прямо в вашем браузере — текст никуда не отправляется. В первый раз нужно загрузить ≈1 ГБ (потом — из кэша). Лучше по Wi-Fi и на компьютере.", aiYes: "Загрузить и пересказать", aiNo: "Отмена",
+        aiLoad: "Загружаю ИИ", aiWork: "🧠 Пересказываю", aiStop: "Остановить", aiDone: "Пересказано предложений: {a} · оставлено как было: {b}", aiNone: "Трудных предложений выше {lv} нет.", aiErr: "ИИ не запустился в этом браузере — попробуйте Chrome на компьютере.", aiCant: "В этом браузере ИИ не работает.", nDone: "Заменено слов", back: "↩ Вернуть как было", own: "Своё слово…", spell: "Орфография: может быть",
         sugg: "Варианты замены", hard: "Трудное место", split: "✂ Разбить на два", active: "↻ Сделать активным", noRule: "Правило не подходит — поправь вручную.", checking: "Проверяю орфографию…",
         issue: { long: "Длинное предложение", passive: "Пассив (действие без того, кто делает)", konj: "Сослагательное наклонение", sub: "Много придаточных", part: "Причастный оборот" },
         tip: { long: "Разбей на два-три коротких.", passive: "Скажи, кто делает: актив читается легче.", konj: "Если можно — скажи прямо, без «бы».", sub: "Вынеси придаточное в отдельное предложение.", part: "Замени оборот придаточным или отдельной фразой." },
@@ -530,7 +610,9 @@ const ETX = {
         knownN: "знакомых", none2: "Новых слов нет 👍", hint: "Выдели мышкой или пальцем несколько слов — их можно сразу добавить в тренажёр как фразу." },
   uk: { tab1: "📖 Читання", tab2: "✏️ Редактор", target: "Спростити до", go: "🪄 Спростити", undo: "↶", redo: "↷", edit: "✏️ Правити", done: "Готово", diff: "⇄ Було / стало",
         acceptAll: "✔ Прийняти все", rejectAll: "✖ Повернути оригінал", txt: "⬇ .txt", docx: "⬇ .docx", read: "Читабельність", asl: "слів у реченні", above: "слів вище рівня",
-        none: "Надійної простої заміни немає ще для {n} слів вище {lv} — натисни на виділене слово: переклад і варіанти. ⚠ — як спростити речення.", noneEasy: "Текст уже на рівні {lv} — змінювати нічого.", nConn: "зв'язки", nSplit: "розбито речень", nAct: "пасив → актив", nDone: "Замінено слів", back: "↩ Повернути як було", own: "Своє слово…", spell: "Орфографія: можливо",
+        none: "Надійної простої заміни немає ще для {n} слів вище {lv} — натисни на виділене слово: переклад і варіанти. ⚠ — як спростити речення.", noneEasy: "Текст уже на рівні {lv} — змінювати нічого.", nConn: "зв'язки", nSplit: "розбито речень", nAct: "пасив → актив",
+        ai: "🧠 Переказати", aiAsk: "Речення переказує ШІ прямо у вашому браузері — текст нікуди не надсилається. Першого разу треба завантажити ≈1 ГБ (далі — з кешу). Краще через Wi-Fi і на комп'ютері.", aiYes: "Завантажити й переказати", aiNo: "Скасувати",
+        aiLoad: "Завантажую ШІ", aiWork: "🧠 Переказую", aiStop: "Зупинити", aiDone: "Переказано речень: {a} · залишено як було: {b}", aiNone: "Важких речень вище {lv} немає.", aiErr: "ШІ не запустився в цьому браузері — спробуйте Chrome на комп'ютері.", aiCant: "У цьому браузері ШІ не працює.", nDone: "Замінено слів", back: "↩ Повернути як було", own: "Своє слово…", spell: "Орфографія: можливо",
         sugg: "Варіанти заміни", hard: "Важке місце", split: "✂ Розбити на два", active: "↻ Зробити активним", noRule: "Правило не підходить — виправ вручну.", checking: "Перевіряю орфографію…",
         issue: { long: "Довге речення", passive: "Пасив (дія без того, хто її робить)", konj: "Умовний спосіб", sub: "Багато підрядних", part: "Дієприкметниковий зворот" },
         tip: { long: "Розбий на два-три коротких.", passive: "Скажи, хто робить: актив читається легше.", konj: "Якщо можна — скажи прямо, без «б».", sub: "Винеси підрядне в окреме речення.", part: "Заміни зворот підрядним чи окремою фразою." },
@@ -583,7 +665,7 @@ async function viewEdit(id) {
   const lvBtns = ["A1", "A2", "B1", "B2", "C1"].map(l => `<button class="seg ${me === l ? "on" : ""}" data-t="${l}">${l}</button>`).join("");
   app().innerHTML = head() + `<div class="rdhead"><a href="#/read/${id}" class="chip">←</a><b class="rdt">${esc(d.title)}</b></div>
     <div class="row rdtabs"><a class="tog" href="#/read/${id}">${E.tab1}</a><span class="tog on">${E.tab2}</span></div>
-    <div class="edbar"><span class="mute">${E.target}</span>${lvBtns}<button class="main" id="eg">${E.go}</button>
+    <div class="edbar"><span class="mute">${E.target}</span>${lvBtns}<button class="main" id="eg">${E.go}</button><button class="tog" id="eai">${E.ai}</button>
       <button class="ghost" id="eu" ${st.undo.length ? "" : "disabled"}>${E.undo}</button><button class="ghost" id="er" ${st.redo.length ? "" : "disabled"}>${E.redo}</button></div>
     <div class="edbar"><button class="tog ${st.mode === "text" ? "on" : ""}" id="et">${E.edit}</button><button class="tog ${st.mode === "diff" ? "on" : ""}" id="ed">${E.diff}</button>
       ${d.text !== d.orig ? `<button class="ghost" id="ea">${E.acceptAll}</button><button class="ghost" id="ex">${E.rejectAll}</button>` : ""}
@@ -605,6 +687,7 @@ async function viewEdit(id) {
     if (!parts.length) viewEdit(id);
   };
   $("#eg").onclick = simplify;
+  $("#eai").onclick = () => aiStart(d, data, st.target, (text, msg) => { if (text !== d.text) { st.undo.push(d.text); st.redo = []; d.text = text; d.target = st.target; docsSave(ds) } viewEdit(id); if (msg) toast(msg) }, E);
   $("#eu").onclick = () => { if (!st.undo.length) return; st.redo.push(d.text); d.text = st.undo.pop(); docsSave(ds); viewEdit(id) };
   $("#er").onclick = () => { if (!st.redo.length) return; st.undo.push(d.text); d.text = st.redo.pop(); docsSave(ds); viewEdit(id) };
   $("#et").onclick = () => { st.mode = st.mode === "text" ? "edit" : "text"; viewEdit(id) };
