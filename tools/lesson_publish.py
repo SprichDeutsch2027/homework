@@ -13,16 +13,19 @@ part1.html, part2.html (part3.html — у уроков из трёх часте�
    python3 tools/lesson_publish.py --repo homework_site --id de90 --part2 part2.html --push
    python3 tools/lesson_publish.py --repo homework_site --id de90 --hw-url <адрес теста от site_publish.py> --push
 Домашний тест выкладывает навык ДЗ (site_publish.py) — отдельной страницей со своей ссылкой; здесь он только привязывается к уроку.
-Повторная выкладка той же части заменяет её. Скрипт можно запускать из любой папки: --repo — клон хранилища сайта."""
+Повторная выкладка той же части заменяет её. Скрипт можно запускать из любой папки: --repo — клон хранилища сайта.
+Внизу частей уроков английского — кнопки «← Часть N · Страница урока · Дальше: Часть N+1 / домашнее задание →»; они обновляются
+при каждом запуске (появилось домашнее — кнопка появится). Для других уроков — --nav on; убрать — --nav off.
+Только обновить кнопки готового урока: python3 tools/lesson_publish.py --repo homework_site --slug <адрес> --push"""
 import argparse, datetime, html, json, os, re, subprocess, sys
 
 SITE = "https://sprichdeutsch2027.github.io/homework/"
 L = {"uk": {"back": "Уроки", "part": "Частина", "parts": "Сторінка уроку",
             "hw": "Домашнє завдання", "hws": "Тест — результат одразу йде викладачеві", "soon": "скоро", "copy": "🔗 Копіювати", "copied": "Скопійовано ✓",
-            "open": "Відкрити"},
+            "open": "Відкрити", "page": "Сторінка уроку", "next": "Далі", "hw_next": "Далі: домашнє завдання →"},
      "ru": {"back": "Уроки", "part": "Часть", "parts": "Страница урока",
             "hw": "Домашнее задание", "hws": "Тест — результат сразу уходит преподавателю", "soon": "скоро", "copy": "🔗 Копировать", "copied": "Скопировано ✓",
-            "open": "Открыть"}}
+            "open": "Открыть", "page": "Страница урока", "next": "Дальше", "hw_next": "Дальше: домашнее задание →"}}
 
 
 def git(repo, *a):
@@ -47,6 +50,49 @@ def prep_page(src, repo):
         tag = site_js_tag(repo, "../../"); i = page.rfind("</body>")
         page = page[:i] + tag + page[i:] if i >= 0 else page + tag
     return page
+
+
+NAV_CSS = (".lnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:28px 0 6px}"
+           ".lnav a{display:inline-block;padding:11px 20px;border-radius:22px;font:600 16px 'Golos Text',system-ui,sans-serif;"
+           "text-decoration:none;border:2px solid var(--acc,#7357F6);color:var(--acc,#7357F6);background:#fff}"
+           ".lnav a.next{background:var(--acc,#7357F6);color:#fff}.lnav a:hover{filter:brightness(.95)}@media print{.lnav{display:none}}")
+
+
+def nav_on(meta):
+    """Кнопки перехода между страницами урока: у уроков английского — всегда (просьба преподавателя), у остальных — по --nav."""
+    if "nav" in meta: return bool(meta["nav"])
+    return str(meta.get("id") or meta.get("slug", "")).startswith("en")
+
+
+def nav_block(meta, n):
+    """Кнопки внизу части n: ← предыдущая часть · страница урока · дальше (следующая часть или домашнее задание)."""
+    t = L[meta.get("lang", "uk")]; e = html.escape
+    parts = [k for k in (1, 2, 3) if meta.get(f"part{k}")]
+    prev = [k for k in parts if k < n]; nxt = [k for k in parts if k > n]
+    a = []
+    if prev: a.append(f'<a href="part{prev[-1]}.html">← {t["part"]} {prev[-1]}</a>')
+    a.append(f'<a href="./">{t["page"]}</a>')
+    if nxt: a.append(f'<a class="next" href="part{nxt[0]}.html">{t["next"]}: {t["part"]} {nxt[0]} →</a>')
+    elif meta.get("hw"): a.append(f'<a class="next" href="{e(meta["hw"])}">{t["hw_next"]}</a>')
+    return f'<!--lnav--><style>{NAV_CSS}</style><nav class="lnav">{"".join(a)}</nav><!--/lnav-->'
+
+
+def apply_nav(d, meta):
+    """Ставит (или обновляет) кнопки во всех выложенных частях урока: домашнее и новые части появляются в кнопках сами."""
+    done = []
+    for k in (1, 2, 3):
+        fp = os.path.join(d, f"part{k}.html")
+        if not os.path.exists(fp): continue
+        page = open(fp, encoding="utf-8").read()
+        page = re.sub(r"<!--lnav-->.*?<!--/lnav-->", "", page, flags=re.S)
+        if nav_on(meta):
+            blk = nav_block(meta, k)
+            i = page.rfind('<div class="foot"')
+            if i < 0: i = page.rfind("</body>")
+            page = page[:i] + blk + page[i:] if i >= 0 else page + blk
+            done.append(k)
+        open(fp, "w", encoding="utf-8").write(page)
+    return done
 
 
 def lesson_index(meta, repo):
@@ -99,6 +145,7 @@ def main():
     a.add_argument("--stufe", default=""); a.add_argument("--lang", choices=["uk", "ru"])
     a.add_argument("--part1"); a.add_argument("--part2"); a.add_argument("--part3"); a.add_argument("--hw-url")
     a.add_argument("--state", default="site_lesson.json", help="где запомнить адрес урока между частями (в текущей папке)")
+    a.add_argument("--nav", choices=["on", "off"], help="кнопки перехода между частями и к домашнему (у уроков английского — по умолчанию on)")
     a.add_argument("--push", action="store_true")
     x = a.parse_args()
     site = x.site.rstrip("/") + "/"
@@ -130,6 +177,8 @@ def main():
     if x.hw_url:
         if not x.hw_url.startswith(site): sys.exit(f"адрес теста {x.hw_url} не на сайте {site}")
         meta["hw"] = x.hw_url
+    if x.nav: meta["nav"] = x.nav == "on"
+    nav = apply_nav(d, meta)
     json.dump(meta, open(mp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(lesson_index(meta, x.repo))
     # список уроков для главной
@@ -146,6 +195,7 @@ def main():
     if meta.get("part2"): print(f"  Часть 2: {url}part2.html")
     if meta.get("part3"): print(f"  Часть 3: {url}part3.html")
     if meta.get("hw"): print(f"  Домашнее: {meta['hw']}")
+    if nav: print("  Кнопки перехода: части " + ", ".join(map(str, nav)))
     print(f"--slug {slug}")
     if x.push:
         git(x.repo, "add", "lessons", "lessons.json")
