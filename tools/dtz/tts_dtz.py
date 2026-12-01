@@ -151,7 +151,7 @@ def main():
         if wm is None: return 1.0
         a16 = resample_poly(w, 2, 3).astype(np.float32) if sr == 24000 else w
         heard = " ".join(x.text for x in wm.transcribe(a16, language="de", beam_size=5, condition_on_previous_text=False)[0])
-        return difflib.SequenceMatcher(None, norm(heard), norm(text)).ratio()
+        return difflib.SequenceMatcher(None, norm(heard), norm(text), autojunk=False).ratio()
 
     def trim(w, thr=0.012):   # тишина по краям куска, как silenceremove в build.py сайта
         idx = np.where(np.abs(w) > thr)[0]
@@ -187,7 +187,7 @@ def main():
             a16 = resample_poly(w, 2, 3).astype(np.float32) if sr == 24000 else w
             segs = list(wm.transcribe(a16, language="de", beam_size=5, condition_on_previous_text=False)[0])
             heard = " ".join(x.text for x in segs)
-            r["whisper"] = round(difflib.SequenceMatcher(None, norm(heard), norm(text)).ratio(), 2)
+            r["whisper"] = round(difflib.SequenceMatcher(None, norm(heard), norm(text), autojunk=False).ratio(), 2)
             r["logprob"] = round(float(np.mean([x.avg_logprob for x in segs])), 2) if segs else None
         voiced = np.abs(w) > 0.012; speech = voiced.mean() * len(w) / sr
         r["wpm"] = round(len(text.split()) / max(len(w) / sr - 0.0, 1) * 60)
