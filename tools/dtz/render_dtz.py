@@ -45,7 +45,7 @@ ICON = {"repeat": "🔁", "collage": "🖼️", "match": "🔗", "para": "🔁",
 UI = {
  "ru": {"plan": "План ответа", "rate": "Оценка преподавателя:", "notes": "заметки", "notes_ph": "ошибки, удачные фразы, что повторить", "tr_ph": "перевод на немецкий",
         "name_l": "Имя ученика или группы", "lang_t": "Sprechen · язык (Sprachliche Angemessenheit)", "save": "Сохранить результаты урока",
-        "save_hint": "Отчёт и профиль .md придут преподавателю на почту и в таблицу.", "part": "Часть", "of": "из", "hw": "Домашнее задание", "repeat": "Повторение", "collage": "Визуальный словарь", "match": "Что с чем сочетается",
+        "save_hint": "Отчёт и профиль .md придут преподавателю на почту и в таблицу.", "next_p2": "Дальше: Часть 2 →", "next_hw": "Дальше: домашнее задание →", "part": "Часть", "of": "из", "hw": "Домашнее задание", "repeat": "Повторение", "collage": "Визуальный словарь", "match": "Что с чем сочетается",
         "para": "Что значит то же самое?", "gram": "Grammatik kompakt", "schreiben": "Schreiben vorbereiten", "punkt": "Пункт", "idee": "Моя идея (по-немецки)",
         "satz": "Фраза", "woerter": "Wörter", "redemittel": "Redemittel", "ab": "Antwortbogen", "copy": "Antworten kopieren", "copied": "Скопировано ✓",
         "exam": "Режим экзамена: 1 раз", "speed": "Скорость", "stop": "■ Стоп", "text": "Text", "noaudio": "Записи нет — читает голос браузера",
@@ -62,7 +62,7 @@ UI = {
         "plan_A": "Aufgabe A — её план мы составили на уроке."},
  "uk": {"plan": "План відповіді", "rate": "Оцінка викладача:", "notes": "нотатки", "notes_ph": "помилки, вдалі фрази, що повторити", "tr_ph": "переклад німецькою",
         "name_l": "Ім'я учня або групи", "lang_t": "Sprechen · мова (Sprachliche Angemessenheit)", "save": "Зберегти результати уроку",
-        "save_hint": "Звіт і профіль .md прийдуть викладачеві на пошту й у таблицю.", "part": "Частина", "of": "з", "hw": "Домашнє завдання", "repeat": "Повторення", "collage": "Візуальний словник", "match": "Що з чим поєднується",
+        "save_hint": "Звіт і профіль .md прийдуть викладачеві на пошту й у таблицю.", "next_p2": "Далі: Частина 2 →", "next_hw": "Далі: домашнє завдання →", "part": "Частина", "of": "з", "hw": "Домашнє завдання", "repeat": "Повторення", "collage": "Візуальний словник", "match": "Що з чим поєднується",
         "para": "Що означає те саме?", "gram": "Grammatik kompakt", "schreiben": "Schreiben vorbereiten", "punkt": "Пункт", "idee": "Моя ідея (німецькою)",
         "satz": "Фраза", "woerter": "Wörter", "redemittel": "Redemittel", "ab": "Antwortbogen", "copy": "Antworten kopieren", "copied": "Скопійовано ✓",
         "exam": "Режим іспиту: 1 раз", "speed": "Швидкість", "stop": "■ Стоп", "text": "Text", "noaudio": "Запису немає — читає голос браузера",
@@ -120,7 +120,7 @@ CSS = """
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}.cards div{background:#fff;border:1px dashed var(--acc);border-radius:8px;padding:10px;text-align:center}
 table.plan{width:100%;border-collapse:collapse;margin:8px 0}table.plan td,table.plan th{border:1px solid var(--accline);padding:6px 8px;text-align:left;vertical-align:top}table.plan th{color:var(--acc)}
 .abt{width:100%;border-collapse:collapse;font-size:14px}.abt td{border:1px solid #D8D3C8;padding:3px 6px;text-align:center;min-width:34px}.abt td.l{text-align:left;font-weight:600;white-space:nowrap}
-.btn{border:0;background:var(--acc);color:#fff;border-radius:8px;padding:9px 18px;font:600 15.5px "Golos Text",sans-serif;cursor:pointer;margin:6px 0}.btn:disabled{background:#CFCAC0}
+.btn{border:0;background:var(--acc);color:#fff;border-radius:8px;padding:9px 18px;font:600 15.5px "Golos Text",sans-serif;cursor:pointer;margin:6px 0}.btn:disabled{background:#CFCAC0}.nav{text-align:center}.nav a.btn{display:inline-block;text-decoration:none;font-size:17px;padding:12px 26px}
 .why{margin:2px 0 8px 36px;padding:6px 10px;border-left:3px solid var(--acc);background:var(--accsoft);font-size:14px;line-height:1.45;border-radius:0 6px 6px 0}
 .tr{margin:6px 0;padding:8px 12px;background:#fff;border:1px dashed #CFCAC0;border-radius:6px;font-size:14.5px}.tr p{margin:0 0 3px}
 .score{font-weight:700;color:var(--hand);margin:6px 0}
@@ -440,6 +440,9 @@ class Page:
         out += (f'<div class="sec">💾</div><div class="ex"><p class="pc">{E(s.T["save_hint"])}</p><button type="button" class="btn" id="send">{E(s.T["save"])}</button> <span id="msg"></span>'
                 f'<div id="fb" class="hidden"><p>{E(s.T["fallback"])}</p><p id="err" class="pc"></p><textarea id="rep" rows="8"></textarea>'
                 f'<button type="button" class="btn" id="repcopy">{E(s.T["copyrep"])}</button></div></div>')
+        if s.a.next_url:   # переход дальше: часть 1 → часть 2 → домашнее задание
+            lab = s.T["next_hw"] if s.doc.get("part", 1) >= 2 else s.T["next_p2"]
+            out += f'<div class="ex nav"><a class="btn" href="{E(s.a.next_url)}">{E(lab)}</a></div>'
         return out
 
     def hw_body(s):
@@ -648,6 +651,7 @@ def main():
     ap.add_argument("file"); ap.add_argument("--out"); ap.add_argument("--hw", action="store_true")
     ap.add_argument("--audio", default="audio"); ap.add_argument("--endpoint", default=""); ap.add_argument("--token", default="")
     ap.add_argument("--site-url", default="")
+    ap.add_argument("--next-url", default="", help="кнопка перехода в конце страницы урока: у части 1 — адрес части 2 (part2.html), у части 2 — адрес домашнего теста")
     a = ap.parse_args()
     doc = json.load(open(a.file, encoding="utf-8"))
     if not a.endpoint: print("ВНИМАНИЕ: без --endpoint страница не сможет отправить результаты (будет только «скопировать отчёт»)")
