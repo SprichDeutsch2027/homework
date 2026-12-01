@@ -9,14 +9,14 @@
   const BASE = me ? me.src.replace(/site\.js(\?.*)?$/, "") : "/homework/";
   const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } };
   const lang = () => { const dl = document.documentElement.lang;                      // тесты ДЗ — на своём языке страницы
-    if (!/\/words\//.test(location.pathname) && (dl === "ru" || dl === "uk") && (/\/lessons\//.test(location.pathname) || !/\/((index|stats|basket)\.html)?$/.test(location.pathname))) return dl;   // тест ДЗ — на языке теста
+    if (!/\/words\//.test(location.pathname) && (dl === "ru" || dl === "uk") && (/\/lessons\//.test(location.pathname) || !/\/((index|stats|basket|notes)\.html)?$/.test(location.pathname))) return dl;   // тест ДЗ — на языке теста
     return LS("wr_ui_l") === "ru" ? "ru" : "uk" };
   const T = {
-    uk: { langC: "УКР", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", basket: "Кошик", train: "Тренажер", tx: "Тексти", read: "Чтиво", goethe: "Ґете", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка" },
-    ru: { langC: "РУС", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", basket: "Корзинка", train: "Тренажёр", tx: "Тексты", read: "Чтиво", goethe: "Гёте", gram: "Грамматика", hw: "Уроки", hide: "Скрыть", more: "Ещё подсказка" } };
-  const SEC = [["train", "words/#/"], ["tx", "words/#/tx"], ["read", "words/#/read"], ["goethe", "words/#/goethe"], ["gram", "words/#/gram"], ["hw", "index.html#hw"], ["basket", "basket.html"], ["stats", "stats.html"]];
+    uk: { langC: "УКР", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", basket: "Кошик", notes: "Нотатки", pad: "Блокнот", train: "Тренажер", tx: "Тексти", read: "Чтиво", goethe: "Ґете", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка" },
+    ru: { langC: "РУС", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", basket: "Корзинка", notes: "Заметки", pad: "Блокнот", train: "Тренажёр", tx: "Тексты", read: "Чтиво", goethe: "Гёте", gram: "Грамматика", hw: "Уроки", hide: "Скрыть", more: "Ещё подсказка" } };
+  const SEC = [["train", "words/#/"], ["tx", "words/#/tx"], ["read", "words/#/read"], ["goethe", "words/#/goethe"], ["gram", "words/#/gram"], ["hw", "index.html#hw"], ["basket", "basket.html"], ["notes", "notes.html"], ["stats", "stats.html"]];
   /* цвет раздела = цвет уровня A1…C2; значки — линии 24×24 */
-  const COL = { train: "#0E9F78", tx: "#0B8FD0", read: "#B87500", goethe: "#E8641B", gram: "#DC3F5B", hw: "#7357F6", basket: "#0F8B8D", stats: "#1C2238" };
+  const COL = { train: "#0E9F78", tx: "#0B8FD0", read: "#B87500", goethe: "#E8641B", gram: "#DC3F5B", hw: "#7357F6", basket: "#0F8B8D", notes: "#C2367F", stats: "#1C2238" };
   const ICO = {
     train: '<rect x="3" y="7" width="13" height="14" rx="2.5"/><path d="M8 3.5h10.5A2.5 2.5 0 0 1 21 6v11"/><path d="M7 12.5h5M7 16h3"/>',
     tx: '<path d="M4 6a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 6v8a2.5 2.5 0 0 1-2.5 2.5H10L5.5 20.5v-4A1.5 1.5 0 0 1 4 15z"/><path d="M8 8.5h8M8 12h5"/>',
@@ -25,6 +25,8 @@
     gram: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><path d="M17 13.5v7M13.5 17h7"/>',
     hw: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="m9 9.6 1.8 1.8 3.6-3.7"/>',
     basket: '<path d="M3.5 9.5h17l-1.6 9.2a2 2 0 0 1-2 1.8H7.1a2 2 0 0 1-2-1.8z"/><path d="m8 9.5 3-6M16 9.5l-3-6M9.5 13.5v3.5M14.5 13.5v3.5"/>',
+    notes: '<path d="M6.5 3.5h11A2.5 2.5 0 0 1 20 6v12.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18.5V6a2.5 2.5 0 0 1 2.5-2.5z"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/><path d="M8 1.8v3.4M12 1.8v3.4M16 1.8v3.4"/>',
+    pad: '<path d="M4.5 19.5 5.6 15 15.8 4.8a2.1 2.1 0 0 1 3 3L8.6 18z"/><path d="m13.8 6.8 3 3"/><path d="M4 21.5h7"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.8 4-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/>',
     stats: '<path d="M3.5 20.5h17"/><path d="M6.5 17v-5M11 17V6.5M15.5 17v-7.5M20 17v-3"/>' };
   /* значки нарисованы мелком: фильтр #sd-cri (дрожь линии + зерно воска) из crDefs() */
@@ -112,7 +114,7 @@
   function crDoodles() {
     let box = document.querySelector(".sd-doodles");
     const W = innerWidth, H = innerHeight, mx = (W - 1100) / 2;
-    if (mx < 70 || !document.documentElement.classList.contains("sd-kid") || !/^(hub|hw|train|tx|read|gram|goethe|stats|basket)$/.test(document.documentElement.dataset.sec || "")) { if (box) box.remove(); return }
+    if (mx < 70 || !document.documentElement.classList.contains("sd-kid") || !/^(hub|hw|train|tx|read|gram|goethe|stats|basket|notes)$/.test(document.documentElement.dataset.sec || "")) { if (box) box.remove(); return }
     if (!box) { box = document.createElement("div"); box.className = "sd-doodles"; box.setAttribute("aria-hidden", "true"); document.body.prepend(box);
       const R = document.documentElement, bg = getComputedStyle(document.body).backgroundColor;        // рисунки лежат под страницей: фон — у html
       if (bg && !/rgba\(0, 0, 0, 0\)|transparent/.test(bg)) { R.style.backgroundColor = bg; document.body.style.background = "transparent" } }
@@ -147,19 +149,21 @@
       return { sec: "train", key: "train" };
     }
     if (/\/stats\.html$/.test(p)) return { sec: "stats", key: null };
-    if (/\/basket\.html$/.test(p)) return { sec: "basket", key: "basket" };          // на странице свои герои
+    if (/\/basket\.html$/.test(p)) return { sec: "basket", key: "basket" };
+    if (/\/notes\.html$/.test(p)) return { sec: "notes", key: "notes" };          // на странице свои герои
     if (/\/lessons\//.test(p)) return { sec: /\/lessons\/dtz/i.test(p) ? "goethe" : "hw", key: /\/lessons\/[^/]+\/(index\.html)?$/.test(p) ? "lesson" : "lpart" };   // уроки: страница урока и его части
     if (/\/(index\.html)?$/.test(p) || p.endsWith("/homework")) return { sec: location.hash === "#hw" ? "hw" : "", key: location.hash === "#hw" ? "hw" : "hub" };
     return { sec: "hw", key: "test" };
   }
   /* персонаж раздела и его реплики (коротко, по-человечески) */
-  const WHO = { basket: "lyuda", train: "lyuda", tx: "rosa", read: "irina", goethe: "igor", gram: "nika", hw: "vitya", hub: "danya" };
+  const WHO = { notes: "irina", basket: "lyuda", train: "lyuda", tx: "rosa", read: "irina", goethe: "igor", gram: "nika", hw: "vitya", hub: "danya" };
   const TIPS = {
     uk: {
       hub: ["Привіт! Я Даня. Нагорі — усі розділи, звідки завгодно можна перейти в будь-який.", "Почни з Тренажера: слова теми — з малюнками й озвучкою.", "Двічі клацни чи торкнись будь-якого німецького слова на сайті — воно ляже в кошик унизу, а звідти — у тренажер."],
       train: ["Я Люда. Тут вчимо слова тем: знайомство, вибір з трьох, «скажи», «напиши».", "Одна велика кнопка — і йдемо далі. Рівень можна підкрутити перемикачем."],
       map: ["Це карта тем. Зелене — пройдено, далі — наступна тема."],
       own: ["Тут твої слова з Чтива й фрази з текстів — тренуються так само, як слова тем."],
+      notes: ["Тут твої нотатки з Блокнота ✏️ — він відкривається олівцем угорі на будь-якій сторінці.", "Можна писати самому або вставити скопійоване. Нотатки бачиш тільки ти — після входу, на будь-якому пристрої."],
       basket: ["Це твій Кошик: слово, переклад і приклад. Слова сюди кладе кнопка «Залишити в кошику».", "Двічі торкнись слова на будь-якій сторінці — і воно в кошику внизу. Звідси — у тренажер, PDF або копія."],
       pick: ["Тут слова, які ти зібрав подвійним дотиком на сторінках сайту.", "Немає перекладу? Впиши його сам — і слово піде в тренування."],
       read: ["Я Ірина. Встав будь-який текст або сфотографуй сторінку — розкладу слова за рівнями.", "Збережені тексти лежать тут, відкривай будь-коли."],
@@ -181,6 +185,7 @@
       train: ["Я Люда. Здесь учим слова тем: знакомство, выбор из трёх, «скажи», «напиши».", "Одна большая кнопка — и идём дальше. Уровень можно подкрутить переключателем."],
       map: ["Это карта тем. Зелёное — пройдено, дальше — следующая тема."],
       own: ["Здесь твои слова из Чтива и фразы из текстов — тренируются так же, как слова тем."],
+      notes: ["Здесь твои заметки из Блокнота ✏️ — он открывается карандашом наверху на любой странице.", "Можно писать самому или вставить скопированное. Заметки видишь только ты — после входа, на любом устройстве."],
       basket: ["Это твоя Корзинка: слово, перевод и пример. Слова сюда кладёт кнопка «Оставить в корзине».", "Дважды тапни слово на любой странице — и оно в корзинке внизу. Отсюда — в тренажёр, PDF или копия."],
       pick: ["Здесь слова, которые ты собрал двойным тапом на страницах сайта.", "Нет перевода? Впиши его сам — и слово пойдёт в тренировку."],
       read: ["Я Ирина. Вставь любой текст или сфоткай страницу — разложу слова по уровням.", "Сохранённые тексты лежат здесь, открывай когда угодно."],
@@ -198,7 +203,7 @@
       lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=16"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l) });
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=17"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l) });
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
   let tipN = 0, lastKey = null;
@@ -208,9 +213,10 @@
   function drawBar() {
     const w = where(), t = T[lang()];
     bar.innerHTML = `<div class="sb-dock"><a class="sb-brand" href="${BASE}" aria-label="Sprich Deutsch">${LOGO}<b>Sprich<br>Deutsch</b></a><div class="sb-tabs">${SEC.map(([k, href]) =>
-      `<a class="sb-tab${w.sec === k ? " on" : ""}" data-k="${k}" style="--c:${COL[k]}" href="${BASE}${href}" title="${t[k]}"${w.sec === k ? ' aria-current="page"' : ""}>${svg(k)}<span>${t[k]}</span></a>`).join("")}</div>${accBtn()}${/^(test|lesson|lpart)$/.test(w.key) ? "" :
+      `<a class="sb-tab${w.sec === k ? " on" : ""}" data-k="${k}" style="--c:${COL[k]}" href="${BASE}${href}" title="${t[k]}"${w.sec === k ? ' aria-current="page"' : ""}>${svg(k)}<span>${t[k]}</span></a>`).join("")}</div>${padBtn()}${accBtn()}${/^(test|lesson|lpart)$/.test(w.key) ? "" :
       `<button class="sb-lang" type="button" title="${t.langT}" aria-label="${t.langT}">${t.langC}</button>`}</div>`;
     const ab = bar.querySelector(".sb-acc"); if (ab) ab.onclick = () => accOpen();
+    const pb = bar.querySelector(".sb-pad"); if (pb) { pb.onpointerdown = () => { try { padGrab = String(getSelection() || "").trim() } catch (e) { } }; pb.onclick = () => padToggle() }
     const lb = bar.querySelector(".sb-lang");
     if (lb) lb.onclick = () => { const nl = lang() === "ru" ? "uk" : "ru"; LS("wr_ui_l", nl);
       if (window.appSetLang) window.appSetLang(nl); else location.reload() };   // язык интерфейса = родной язык ученика
@@ -578,7 +584,7 @@
   }
   /* двойной клик (мышь) и двойной тап (палец) */
   let lastTap = null, lastPick = 0;
-  const skip = el => !el || !el.closest || el.closest("input,textarea,select,[contenteditable=''],[contenteditable=true],.sitebar,.sguide,.sbk,.sbk-fly,.toast,svg,canvas") || el.isContentEditable;
+  const skip = el => !el || !el.closest || el.closest("input,textarea,select,[contenteditable=''],[contenteditable=true],.sitebar,.sguide,.sbk,.sbk-fly,.snp,.toast,svg,canvas") || el.isContentEditable;
   function pickAt(x, y, el) {
     if (skip(el) || Date.now() - lastPick < 600) return;
     const h = wordAt(x, y); if (!h) return;
@@ -601,6 +607,91 @@
     document.addEventListener("touchmove", () => { lastTap = null }, { passive: true });
     addEventListener("storage", e => { if (e.key === "sd_basket") bkDraw() });     // другая вкладка
   }
+  /* ---- ✏️ Блокнот и 📝 Заметки ----
+     Блокнот — небольшое поле под шапкой (кнопка-карандаш в шапке): писать самому или вставить скопированное; выделенный на странице текст — кнопкой «Вставить выделенное».
+     Черновик живёт на устройстве (localStorage sd_pad) и не пропадает при переходе между страницами; открытый блокнот остаётся открытым (sessionStorage sd_pad_open).
+     «Сохранить в Заметки» — только с входом: заметки ученика — ключ notes учётной записи (Code.gs v9), копия — localStorage sd_notes.
+     Формат: {items:[{id, t, at, ed, src, url}], del:[id…]}; при записи сначала сливаем с облаком (по id, новее — по ed; удалённые — в del), чтобы два устройства не затирали друг друга. */
+  const NT = {
+    uk: { title: "Блокнот", ph: "Пиши тут або встав скопійоване…", save: "Зберегти в Нотатки", saved: "✓ Збережено в Нотатках", all: "Усі нотатки →", clear: "Очистити", sel: "Вставити виділене",
+          close: "Згорнути", chars: n => `${n} зн.`, long: "Задовго: до 5000 знаків", empty: "Спершу щось напиши", err: "Не вдалося зберегти — спробуй ще раз", draft: "Чернетка зберігається на цьому пристрої" },
+    ru: { title: "Блокнот", ph: "Пиши здесь или вставь скопированное…", save: "Сохранить в Заметки", saved: "✓ Сохранено в Заметках", all: "Все заметки →", clear: "Очистить", sel: "Вставить выделенное",
+          close: "Свернуть", chars: n => `${n} зн.`, long: "Слишком длинно: до 5000 знаков", empty: "Сначала что-нибудь напиши", err: "Не удалось сохранить — попробуй ещё раз", draft: "Черновик хранится на этом устройстве" } };
+  const NMAX = 5000, NLIM = 1000;
+  const ntGet = () => { try { const o = JSON.parse(localStorage.getItem("sd_notes") || "null"); return o && Array.isArray(o.items) ? { items: o.items, del: o.del || [] } : { items: [], del: [] } } catch (e) { return { items: [], del: [] } } };
+  const ntSet = o => { LS("sd_notes", JSON.stringify(o)); window.dispatchEvent(new CustomEvent("sd-notes")) };
+  function ntMerge(a, b) {
+    if (!b || !Array.isArray(b.items)) return a;
+    const del = [...new Set([...(a.del || []), ...(b.del || [])])].slice(-500), m = {};
+    [...a.items, ...b.items].forEach(n => { if (n && n.id && !del.includes(n.id) && (!m[n.id] || (n.ed || n.at) > (m[n.id].ed || m[n.id].at))) m[n.id] = n });
+    return { items: Object.values(m).sort((x, y) => x.at - y.at).slice(-NLIM), del };
+  }
+  async function ntPush(change) {          // изменить список и записать в облако (сначала подтянув облако)
+    let cur = ntGet(); change(cur); ntSet(cur);
+    const d = await accData(["notes"]).catch(() => null);
+    if (d && d.notes) { cur = ntMerge(ntGet(), jparse(d.notes, null)); ntSet(cur) }
+    return accPut("notes", ntGet());
+  }
+  const ntId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const pageRef = () => ({ src: (document.querySelector("h1") ? document.querySelector("h1").textContent : document.title).replace(/\s+/g, " ").trim().slice(0, 90),
+    url: location.pathname.replace(/^.*?\/homework\//, "").replace(/^\//, "") + location.hash });
+  const ntAdd = (t, ref) => ntPush(o => { const r = ref || pageRef(); o.items.push({ id: ntId(), t, at: Date.now(), src: r.src, url: r.url }) });
+  const ntEdit = (id, t) => ntPush(o => { const n = o.items.find(x => x.id === id); if (n) { n.t = t; n.ed = Date.now() } });
+  const ntDel = id => ntPush(o => { o.items = o.items.filter(x => x.id !== id); o.del.push(id) });
+  window.siteNotes = { get: ntGet, add: ntAdd, edit: ntEdit, del: ntDel, merge: ntMerge, set: ntSet, max: NMAX,
+    pull: async () => { const d = await accData(["notes"]).catch(() => null); if (d && d.notes) ntSet(ntMerge(ntGet(), jparse(d.notes, null))); return ntGet() } };
+
+  const npad = document.createElement("div"); npad.className = "snp"; npad.hidden = true; npad.setAttribute("role", "dialog");
+  let padSel = "", padGrab = "", padMsg = null;
+  const padOpen = () => { try { return !!sessionStorage.getItem("sd_pad_open") } catch (e) { return false } };
+  const padBtn = () => { const t = T[lang()], has = !!(LS("sd_pad") || "").trim();
+    return `<button class="sb-pad${padOpen() ? " on" : ""}${has ? " has" : ""}" type="button" title="${t.pad}" aria-label="${t.pad}" aria-expanded="${padOpen()}">${svg("pad")}</button>` };
+  function padToggle(v) {
+    v = v === undefined ? !padOpen() : v;
+    try { v ? sessionStorage.setItem("sd_pad_open", "1") : sessionStorage.removeItem("sd_pad_open") } catch (e) { }
+    if (v) { let g = padGrab; padGrab = ""; try { g = g || String(getSelection() || "").trim() } catch (e) { } padSel = npad.contains(document.activeElement) ? "" : g.slice(0, NMAX) }
+    padDraw(v); const b = bar.querySelector(".sb-pad"); if (b) { b.classList.toggle("on", v); b.setAttribute("aria-expanded", v) }
+  }
+  function padSay(m, link) { padMsg = { m, link }; const e = npad.querySelector(".snp-msg"); if (e) e.innerHTML = escH(m) + (link ? ` <a href="${BASE}notes.html">${NT[lang()].all}</a>` : "") }
+  function padDraw(focus) {
+    const t = NT[lang()], open = padOpen(); npad.hidden = !open; if (!open) return;
+    const v = LS("sd_pad") || "";
+    npad.setAttribute("aria-label", t.title);
+    npad.innerHTML = `<div class="snp-top"><b>${svg("pad")} ${t.title}</b><span class="snp-sp"></span><a class="snp-all" href="${BASE}notes.html">${T[lang()].notes}</a><button class="snp-x" type="button" title="${t.close}" aria-label="${t.close}">▴</button></div>
+      <textarea class="snp-ta" rows="5" maxlength="${NMAX}" placeholder="${t.ph}" spellcheck="true">${escH(v)}</textarea>
+      <div class="snp-act"><small class="snp-n">${v.length ? t.chars(v.length) : t.draft}</small><span class="snp-sp"></span>${padSel ? `<button class="snp-sel" type="button">${t.sel}</button>` : ""}<button class="snp-clr" type="button">${t.clear}</button><button class="snp-go" type="button">${t.save}</button></div>
+      <div class="snp-msg" role="status"></div>`;
+    if (padMsg) padSay(padMsg.m, padMsg.link);
+    const ta = npad.querySelector(".snp-ta"), n = npad.querySelector(".snp-n"), q = s => npad.querySelector(s);
+    const sync = () => { LS("sd_pad", ta.value); n.textContent = ta.value.length ? t.chars(ta.value.length) : t.draft; const b = bar.querySelector(".sb-pad"); if (b) b.classList.toggle("has", !!ta.value.trim());
+      ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight + 2, innerHeight * .45) + "px" };
+    ta.oninput = () => { padMsg = null; q(".snp-msg").textContent = ""; sync() };
+    ta.onkeydown = e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); padSave() } if (e.key === "Escape") padToggle(false) };
+    q(".snp-x").onclick = () => padToggle(false);
+    q(".snp-clr").onclick = () => { ta.value = ""; sync(); ta.focus() };
+    if (q(".snp-sel")) q(".snp-sel").onclick = () => { ta.value = (ta.value.trim() ? ta.value.replace(/\s+$/, "") + "\n\n" : "") + padSel; padSel = ""; q(".snp-sel").remove(); sync(); ta.focus() };
+    q(".snp-go").onclick = padSave;
+    sync(); if (focus && matchMedia("(pointer:fine)").matches) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length) }
+  }
+  async function padSave() {
+    const t = NT[lang()], v = (LS("sd_pad") || "").trim();
+    if (!v) { padSay(t.empty); return } if (v.length > NMAX) { padSay(t.long); return }
+    if (!accGet()) { try { sessionStorage.setItem("sd_padsave", JSON.stringify(pageRef())) } catch (e) { } accOpen("login", AT[lang()].needNote); return }
+    let ref = null; try { ref = JSON.parse(sessionStorage.getItem("sd_padsave") || "null"); sessionStorage.removeItem("sd_padsave") } catch (e) { }
+    const go = npad.querySelector(".snp-go"); if (go) go.disabled = true;
+    const ok = await ntAdd(v, ref || undefined);
+    if (go) go.disabled = false;
+    if (!ok) { padSay(t.err); return }
+    LS("sd_pad", ""); padMsg = { m: t.saved, link: true }; padDraw(false);
+    const b = bar.querySelector(".sb-pad"); if (b) b.classList.remove("has");
+  }
+  function padInit() {
+    document.body.appendChild(npad); padDraw(false);
+    let w = null; try { w = sessionStorage.getItem("sd_padsave") } catch (e) { }
+    if (w && accGet() && (LS("sd_pad") || "").trim()) { padToggle(true); setTimeout(padSave, 300) }       // вошёл ради сохранения — сохраняем сами
+    addEventListener("storage", e => { if (e.key === "sd_pad" && padOpen()) { const ta = npad.querySelector(".snp-ta"); if (ta && document.activeElement !== ta) padDraw(false) } });
+  }
+
   /* ---- 👤 Учётная запись: ник + пароль (Code.gs v8). Вход по желанию: без него всё работает на этом устройстве.
      С входом в облаке хранятся прогресс тренажёра, «Корзинка», пройденные уроки и черновики домашек.
      localStorage sd_acc = {nick, tok}; window.siteAcc — API для тренажёра, корзинки и тестов. ---- */
@@ -613,7 +704,7 @@
           wait: "Зачекай…", close: "Закрити", same: "Паролі не збігаються",
           err: { nick: "Нік: 2–30 літер або цифр", pass: "Пароль: щонайменше 6 символів", taken: "Цей нік уже зайнятий — увійди або обери інший", nouser: "Такого ніка немає — зареєструйся",
                  wrong: "Неправильний пароль", soon: "Вхід запрацює зовсім скоро — сервер оновлюється. Спробуй пізніше.", locked: "Забагато спроб — зачекай 15 хвилин", session: "Вхід застарів — увійди ще раз", net: "Немає зв'язку із сервером — спробуй пізніше" },
-          needKeep: "Увійди, щоб слова залишилися у твоєму Кошику" },
+          needKeep: "Увійди, щоб слова залишилися у твоєму Кошику", needNote: "Увійди, щоб нотатка збереглася в Нотатках" },
     ru: { btn: "Войти", login: "Вход", reg: "Регистрация", nick: "Ник", pass: "Пароль", pass2: "Пароль ещё раз", go: "Войти", make: "Зарегистрироваться",
           toReg: "Нет учётной записи? Зарегистрироваться", toLogin: "Уже есть учётная запись? Войти", why: "Войди — и прогресс, слова в Корзинке и домашки сохранятся на любом устройстве.",
           note: "Пароль хранится зашифрованным. Забыл пароль — напиши преподавателю.", out: "Выйти", hi: n => `Привет, ${n}!`, me: "Мой прогресс",
@@ -621,7 +712,7 @@
           wait: "Подожди…", close: "Закрыть", same: "Пароли не совпадают",
           err: { nick: "Ник: 2–30 букв или цифр", pass: "Пароль: минимум 6 символов", taken: "Этот ник уже занят — войди или выбери другой", nouser: "Такого ника нет — зарегистрируйся",
                  wrong: "Неверный пароль", soon: "Вход заработает совсем скоро — сервер обновляется. Попробуй позже.", locked: "Слишком много попыток — подожди 15 минут", session: "Вход устарел — войди ещё раз", net: "Нет связи с сервером — попробуй позже" },
-          needKeep: "Войди, чтобы слова остались в твоей Корзинке" } };
+          needKeep: "Войди, чтобы слова остались в твоей Корзинке", needNote: "Войди, чтобы заметка сохранилась в Заметках" } };
   const accGet = () => { try { const a = JSON.parse(LS("sd_acc") || "null"); return a && a.nick && a.tok ? a : null } catch (e) { return null } };
   /* сервер с учётными записями (Code.gs v8)? Старый v7 принял бы вход за результат теста — поэтому сначала спрашиваем версию */
   let accVer = null;
@@ -653,9 +744,10 @@
     let t0 = 0; try { t0 = +sessionStorage.getItem("sd_acc_sync") || 0 } catch (e) { }
     if (Date.now() - t0 < 60000) return;
     try { sessionStorage.setItem("sd_acc_sync", String(Date.now())) } catch (e) { }
-    const d = await accData(["basket", "lessons"]).catch(() => null); if (!d) return;
+    const d = await accData(["basket", "lessons", "notes"]).catch(() => null); if (!d) return;
     const b = jparse(d.basket, null), l = jparse(d.lessons, null);
     if (b) jset("sd_saved", b);
+    if (d.notes) ntSet(ntMerge(ntGet(), jparse(d.notes, null)));
     if (l) LS("sd_lessons", JSON.stringify(l));
     window.dispatchEvent(new CustomEvent("sd-acc-data"));
   }
@@ -664,7 +756,7 @@
     const a = accGet(); if (a && !expired) accCall({ type: "logout", tok: a.tok }).catch(() => { });
     try {
       const nick = a && a.nick, hw = jget("sd_hwkeys");
-      ["sd_acc", "sd_basket", "sd_saved", "sd_lessons", "sd_hwkeys", "wr_inbox", "sd_keep"].forEach(k => localStorage.removeItem(k));
+      ["sd_acc", "sd_basket", "sd_saved", "sd_lessons", "sd_hwkeys", "wr_inbox", "sd_keep", "sd_notes", "sd_pad"].forEach(k => localStorage.removeItem(k));
       hw.forEach(k => localStorage.removeItem(k));
       if (nick) { ["wr_" + nick, "wr_en_" + nick].forEach(k => localStorage.removeItem(k));
         Object.keys(localStorage).filter(k => k.startsWith(`wr_docs_${nick}_`) || k.startsWith("sd_hwat_")).forEach(k => localStorage.removeItem(k));
@@ -683,7 +775,7 @@
       const L = lessonsDone(), ls = Object.values(L).sort((x, y) => (y.at || 0) - (x.at || 0)), sv = saved().length;
       mod.innerHTML = `<div class="sacc-card" role="dialog" aria-modal="true" aria-label="${t.me}"><button class="sacc-x" type="button" aria-label="${t.close}">✕</button>
         <div class="sacc-who"><span class="sacc-av">${escH(a.nick.slice(0, 1).toUpperCase())}</span><div><b>${escH(t.hi(a.nick))}</b><small>${t.me}</small></div></div>
-        <div class="sacc-links"><a href="${BASE}basket.html">🧺 ${t.basket} <b>${sv}</b></a><a href="${BASE}words/">${svg("train")} ${t.train}</a></div>
+        <div class="sacc-links"><a href="${BASE}basket.html">🧺 ${t.basket} <b>${sv}</b></a><a href="${BASE}notes.html">${svg("notes")} ${T[lang()].notes} <b>${ntGet().items.length}</b></a></div>
         <h3>${t.lessons}</h3>${ls.length ? `<ul class="sacc-ls">${ls.map(x => `<li><a href="${BASE}${escH(x.file || "")}">${escH(x.title || x.id)}</a><small>${escH([x.score, x.date].filter(Boolean).join(" · "))}</small></li>`).join("")}</ul>` : `<p class="sacc-mute">${t.noLessons}</p>`}
         <button class="sacc-out" type="button">${t.out}</button></div>`;
       mod.querySelector(".sacc-out").onclick = () => accDrop(false);
@@ -768,5 +860,5 @@
   window.siteRefresh = refresh;                // приложение вызывает после смены языка
   if (/^(test|lpart)$/.test(where().key)) setTimeout(testReact, 1500);   // сохранённые ответы при загрузке — не реакция
   else hwStage();
-  bkInit(); refresh(); xmas(); hwSync(); accSync().catch(() => { });
+  bkInit(); refresh(); xmas(); hwSync(); padInit(); accSync().catch(() => { });
 })();
