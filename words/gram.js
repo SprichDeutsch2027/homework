@@ -104,7 +104,7 @@ async function viewGramDrill(id) {
     ${sec(0, gHtml)}${sec(1, qHtml)}${sec(2, eHtml)}${sec(3, oHtml)}
     <div class="gdfoot"><button class="main big" id="gdgo">${D.go}</button></div><div id="gdres"></div>${gdKeys(tl)}</div>`;
   const R = { q: {}, e: {} }; let checked = false;
-  const sayBtn = d => `<button class="say gdsay" data-say="${esc(typeof d === "string" ? d : gdSay(d))}" aria-label="🔊">🔊</button>`;
+  const sayBtn = d => `<button class="say gdsay" data-gsay="${esc(typeof d === "string" ? d : gdSay(d))}" aria-label="🔊">🔊</button>`;
   const why = (box, ok, html) => { box.classList.add(ok ? "ok" : "no"); box.innerHTML = html };
   // выбор: ответ сразу, как в домашнем тесте
   $$(".gdo").forEach(b => b.onclick = () => {
@@ -127,7 +127,7 @@ async function viewGramDrill(id) {
   let last = null; const ins = $$(".gdin");
   ins.forEach((x, i) => { x.onfocus = () => { last = x; const kb = $("#gdkeys"); if (kb) kb.classList.add("on") }; x.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); (ins[i + 1] || $("#gdgo")).focus() } } });
   $$("[data-key]").forEach(b => { b.onmousedown = e => e.preventDefault(); b.onclick = () => { if (!last || last.disabled) return; const s = last.selectionStart ?? last.value.length; last.value = last.value.slice(0, s) + b.dataset.key + last.value.slice(last.selectionEnd ?? s); last.focus(); last.setSelectionRange(s + 1, s + 1) } });
-  $(".grdrill").onclick = e => { const s = e.target.closest("[data-say]"); if (s) grSpeak(s.dataset.say, tl, .9, A) };
+  $(".grdrill").onclick = e => { const s = e.target.closest("[data-gsay]"); if (s) grSpeak(s.dataset.gsay, tl, .9, A) };
   $("#gdgo").onclick = () => {
     if (checked) return; checked = true; const fs = F.map(() => [0, 0]); let sc = 0;
     const mark = (f, ok) => { if (fs[f]) { fs[f][1]++; if (ok) fs[f][0]++ } if (ok) sc++ };
