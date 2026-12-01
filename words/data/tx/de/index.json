@@ -108,5 +108,27 @@
 "n": 9
 }
 ]
+},
+{
+"id": 6,
+"name": "Meine Familie",
+"texts": [
+{
+"id": "6a",
+"kind": "dlg",
+"t": "Wer ist das Baby?",
+"ru": "Кто этот малыш?",
+"uk": "Хто це немовля?",
+"n": 8
+},
+{
+"id": "6b",
+"kind": "story",
+"t": "Lillis Plakat",
+"ru": "Плакат Лилли",
+"uk": "Плакат Ліллі",
+"n": 8
+}
+]
 }
 ]

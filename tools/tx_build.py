@@ -67,7 +67,7 @@ GL = {
   "i": ("I", "я", "я"), "you": ("you", "ты, вы", "ти, ви"), "he": ("he", "он", "він"), "she": ("she", "она", "вона"), "it": ("it", "оно; это", "воно; це"), "we": ("we", "мы", "ми"), "they": ("they", "они", "вони"),
   "am": ("be", "(я) есть", "(я) є"), "is": ("be", "есть (он, она)", "є (він, вона)"), "are": ("be", "есть (мы, вы, они)", "є (ми, ви, вони)"),
   "and": ("and", "и", "і"), "but": ("but", "но", "але"), "too": ("too", "тоже; слишком", "теж; занадто"), "only": ("only", "только", "лише"), "here": ("here", "здесь, вот", "тут, ось"),
-  "this": ("this", "это", "це"), "that": ("that", "то, это", "те, це"), "that's": ("that is", "это (= that is)", "це (= that is)"), "it's": ("it is", "это (= it is)", "це (= it is)"),
+  "this": ("this", "это", "це"), "that": ("that", "то, это", "те, це"), "that's": ("that is", "это (= that is)", "це (= that is)"), "it's": ("it is", "это (= it is)", "це (= it is)"), "she's": ("she is", "она (= she is)", "вона (= she is)"),
   "what's": ("what is", "что / какой (= what is)", "що / який (= what is)"), "i'm": ("I am", "я (= I am)", "я (= I am)"),
   "oh": ("oh", "о!", "о!"), "some": ("some", "немного", "трохи"), "coffee": ("coffee", "кофе", "кава"), "from": ("from", "из", "з"), "to": ("to", "к; в", "до; в"), "not": ("not", "не", "не"),
   "tired": ("tired", "усталый", "утомлений"), "meet": ("meet", "знакомиться", "знайомитися"), "nice": ("nice", "приятно", "приємно"), "we": ("we", "мы", "ми"), "say": ("say", "говорим (say — говорить)", "кажемо (say — казати)"),
@@ -105,7 +105,7 @@ GL = {
  },
 }
 NAMES = {"Rosa", "Amir", "Brandl", "Klaus", "Treffpunkt", "Nord", "Amirs", "Lea", "Finn", "Sofia", "Sofias", "Kyjiw", "Kyiv", "Lindenbrück", "Yılmaz", "Koch", "Schröder", "Max", "Lisa", "Jana", "Tom",
-         "Lilli", "Ben", "Bens", "Maya", "Canada", "Mrs", "Druh", "S", "C", "H", "R", "Ö", "D", "E", "G", "K", "O", "finn", "Amir's", "Sofia's", "Ben's", "Mr"}
+         "Lilli", "Ben", "Bens", "Maya", "Canada", "Mrs", "Druh", "S", "C", "H", "R", "Ö", "D", "E", "G", "K", "O", "finn", "Amir's", "Sofia's", "Ben's", "Mr", "Gisela", "Stefan", "Hamburg"}
 
 def strip(w, tl):
     w = w.lower().strip()
