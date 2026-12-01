@@ -692,3 +692,26 @@ b.dif{color:#d32f2f;text-decoration:underline;text-decoration-thickness:2px;text
 .pkchip button{padding:2px 8px;border:0;min-height:0}
 .pkexp{margin-top:14px;gap:8px}
 .accnick{font-size:18px;margin:6px 0 4px}.accgo{margin:10px 0 0;text-align:center}.accgo button{font-size:14px;white-space:normal;line-height:1.35}
+
+/* микс в темпе (1.12.2026): кнопка «нарисовать слово», «Собери пример», пять режимов на старте */
+.card.start .modes{grid-template-columns:repeat(5,1fr);gap:6px}
+.card.start .modes button{font-size:13px;padding:8px 0}
+.navrow .drawb{height:56px;border-radius:18px;padding:0 16px;font-size:17px;font-weight:700;background:#fff7e0;border:2px solid #f0b429;color:#8a5a00;animation:drawIn .5s cubic-bezier(.3,1.6,.5,1),drawPulse 1.6s ease-in-out .6s infinite}
+.loc3 .drawbig{flex:1;height:60px;font-size:22px;border-radius:18px;animation:drawPulse 1.6s ease-in-out infinite}
+@keyframes drawIn{from{transform:scale(.4);opacity:0}}
+@keyframes drawPulse{0%,100%{box-shadow:0 0 0 0 rgba(240,180,41,.55)}50%{box-shadow:0 0 0 9px rgba(240,180,41,0)}}
+.loc3 .lhint{color:#6b5e50;font-size:16px}
+.loc3 .btr{text-align:center;color:#6b5e50;font-size:17px;margin:0 0 6px}
+.loc3 .bslot{min-height:46px;border:2px dashed var(--line);border-radius:14px;padding:8px 12px;font-size:21px;font-weight:600;text-align:center;margin:0 0 8px;line-height:1.35}
+.loc3 .bslot .key{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+.loc3 .bslot.done{border-style:solid}.loc3 .bslot.ok{border-color:#2e8b57;background:#effaf3}.loc3 .bslot.bad{border-color:#c0392b;background:#fdf0ee}
+.loc3 .btiles{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:0 0 6px}
+.loc3 .btiles button{min-width:44px;padding:9px 13px;font-size:20px;font-weight:600;border-radius:14px}
+.loc3 .btiles button.key{border-color:var(--acc);color:var(--acc)}
+.loc3 .btiles button.used{visibility:hidden}
+.loc3 .btiles button.shake{animation:tileShake .35s;border-color:#c0392b}
+@keyframes tileShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.navrow .drawb,.loc3 .drawbig{animation:none}}
+.navrow .slow,.navrow .drawb{white-space:nowrap}
+.navrow:has(.drawb) .slow{padding:0 16px}.navrow:has(.drawb) .slow .lbl{display:none}
+@media (max-width:380px){.navrow .drawb{font-size:15px;padding:0 10px}}
