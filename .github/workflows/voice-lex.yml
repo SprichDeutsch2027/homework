@@ -1,0 +1,109 @@
+# Озвучка слов словаря Чтива (A1–B2) нейросетевым голосом Pocket TTS — для «Моих слов» (корзинка сайта) и Чтива.
+# Запуск: вкладка Actions → «Озвучка словаря» → Run workflow, или любое изменение tools/voice/lex_run.txt.
+# 22 машины параллельно пишут свою часть слов (tools/voice/lex.py), последняя собирает всё и делает один коммит.
+# Уже записанные слова пропускаются — повторный запуск дописывает только новое.
+name: Озвучка словаря
+on:
+  workflow_dispatch:
+    inputs:
+      levels:
+        description: "Уровни через запятую"
+        default: "A1,A2,B1,B2"
+  push:
+    branches: [main]
+    paths: [tools/voice/lex_run.txt]
+permissions:
+  contents: write
+concurrency:
+  group: voice-lex
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { tl: de, n: 16, i: 0 }
+          - { tl: de, n: 16, i: 1 }
+          - { tl: de, n: 16, i: 2 }
+          - { tl: de, n: 16, i: 3 }
+          - { tl: de, n: 16, i: 4 }
+          - { tl: de, n: 16, i: 5 }
+          - { tl: de, n: 16, i: 6 }
+          - { tl: de, n: 16, i: 7 }
+          - { tl: de, n: 16, i: 8 }
+          - { tl: de, n: 16, i: 9 }
+          - { tl: de, n: 16, i: 10 }
+          - { tl: de, n: 16, i: 11 }
+          - { tl: de, n: 16, i: 12 }
+          - { tl: de, n: 16, i: 13 }
+          - { tl: de, n: 16, i: 14 }
+          - { tl: de, n: 16, i: 15 }
+          - { tl: en, n: 6, i: 0 }
+          - { tl: en, n: 6, i: 1 }
+          - { tl: en, n: 6, i: 2 }
+          - { tl: en, n: 6, i: 3 }
+          - { tl: en, n: 6, i: 4 }
+          - { tl: en, n: 6, i: 5 }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/voice/
+            words/data/read/${{ matrix.tl }}.json
+            words/audio/${{ matrix.tl }}/index.json
+            words/audio/${{ matrix.tl }}/lex/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Зависимости
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q pocket-tts soundfile faster-whisper scipy
+      - name: Озвучка (часть ${{ matrix.i }} из ${{ matrix.n }})
+        env:
+          THREADS: "4"
+        run: |
+          mkdir -p words/audio/${{ matrix.tl }}/lex
+          ls words/audio/${{ matrix.tl }}/lex > /tmp/before.txt
+          python3 tools/voice/lex.py ${{ matrix.tl }} ${{ matrix.i }} ${{ matrix.n }} "${{ github.event.inputs.levels || 'A1,A2,B1,B2' }}"
+          mkdir -p /tmp/out && cd words/audio/${{ matrix.tl }}/lex && ls | grep -vxF -f /tmp/before.txt | xargs -r -I{} cp {} /tmp/out/ ; ls /tmp/out | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lex-${{ matrix.tl }}-${{ matrix.i }}
+          path: /tmp/out/
+          if-no-files-found: ignore
+          retention-days: 3
+  commit:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lex-de-*
+          merge-multiple: true
+          path: words/audio/de/lex
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lex-en-*
+          merge-multiple: true
+          path: words/audio/en/lex
+      - name: Коммит
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add words/audio/de/lex words/audio/en/lex
+          if git diff --cached --quiet; then echo "нового нет"; exit 0; fi
+          echo "новых записей: $(git diff --cached --name-only | wc -l)"
+          git commit -q -m "Озвучка словаря: слова A1–B2 голосом Pocket TTS (tools/voice/lex.py)"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i*10)); done
+          exit 1

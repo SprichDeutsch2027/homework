@@ -43,7 +43,7 @@ window.txLinkInto = async (el, id, tl, small) => {
 function txSay(text, tl, rate, pitch, onend, g) {
   if (g !== "-" && voPlay(text, tl, g, rate > .8 ? 1 : .85, onend, () => txSay(text, tl, rate, pitch, onend, "-"))) return;
   if (!window.speechSynthesis) { if (onend) onend(); return }
-  try { const v = speechSynthesis.getVoices().find(x => x.lang.toLowerCase().startsWith(tl === "en" ? "en-us" : "de"));
+  try { const v = voBest(tl);
     const u = new SpeechSynthesisUtterance(text); u.lang = tl === "en" ? "en-US" : "de-DE"; if (v) u.voice = v; u.rate = rate || .85; u.pitch = pitch || 1;
     if (onend) { u.onend = onend; u.onerror = onend } speechSynthesis.speak(u) } catch (e) { if (onend) onend() }
 }

@@ -214,3 +214,17 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
   `sentenceOf`, `bkDraw`, `bkSend`), стили `.sbk*` в `site.css`; раздел — `inboxImport`, `viewPick`, `PKD` в `words/read.js`, маршрут и плитки — `words/app.js`.
   В `site.css` стоит `html{touch-action:manipulation}` — иначе двойной тап на телефоне увеличивает страницу.
 - Проверено Playwright (файлы с диска на `http://site.test/homework/`): урок на компьютере (двойной клик) и iPhone 13 (двойной тап), Тексты, отправка без профиля и с профилем, ручной перевод, запуск тренировки.
+
+## 16. Озвучка «Моих слов» и Чтива — записи словаря A1–B2 (01.12)
+
+- Слова из корзинки (раздел 15) и слова Чтива — это леммы словаря `words/data/read/<язык>.json`, поэтому они озвучены заранее
+  тем же голосом, что и темы (Pocket TTS: de — alba, german_24l; en — eve), женским голосом: `words/audio/<язык>/lex/<cyrb53(ключ)>.mp3`.
+  Ключ — как `voKey()` (нижний регистр); хеш `voH()` в `voice.js` = `cyrb53()` в `tools/voice/lex.py` (проверено на словах с умлаутами). Индекса нет.
+- `voPlay` (voice.js): сначала записи тем (`index.json`), потом — файл словаря для фраз до 3 слов; нет файла (404) — голос браузера, слово запоминается в `VO.miss`.
+- Голос браузера (когда записи нет: слова C1–C2, свои примеры) — `voBest(tl)`: самый живой из установленных — Natural/Neural/Online (Edge), Premium/Enhanced (Apple),
+  Google (Chrome/Android); «роботские» (eSpeak, compact, Fred…) — в конец. Подключено в `say` (app.js), `txSay`, `grSpeak`, `edSpeak`.
+- Запись: GitHub Actions «Озвучка словаря» (`.github/workflows/voice-lex.yml`) — 16 машин на немецкий, 6 на английский, `tools/voice/lex.py <язык> <часть> <всего> [уровни]`;
+  итог — один коммит от github-actions. Запуск: вкладка Actions → Run workflow (можно выбрать уровни, например `C1`) или правка `tools/voice/lex_run.txt`.
+  Уже записанное пропускается. Локально: `python3 tools/voice/lex.py de list` — сколько осталось; `python3 tools/voice/lex.py de 0 1` — всё одним процессом (~5 с на немецкое слово).
+- Проверка каждой записи: Whisper base слушает слово (16 кГц!), при сходстве < 0,75 переспрашивает Whisper small, и только потом — новая попытка (до 3, берётся лучшая).
+  Слов на 01.12: de 9038, en 7597 (A1–B2, есть перевод, нет в записях тем).

@@ -1,6 +1,6 @@
 /* Озвучка: готовые записи нейросетевых голосов — words/audio/<de|en>/<f|m>/<id>.mp3, словарь фраз — audio/<язык>/index.json
    (собирает tools/voice/build.py). Голос выбирается по полу говорящего: f — женский, m — мужской; слова без говорящего — женским.
-   Если записи нет (например, свой текст в «Чтиве»), говорит голос браузера, как раньше. */
+   Слова словаря A1–B2 — audio/<язык>/lex/<хеш>.mp3 (tools/voice/lex.py). Если записи нет, говорит лучший из голосов браузера (voBest). */
 const VO = { idx: {}, a: null, tok: 0, rate: .92 };            /* .92 — чуть медленнее живой речи, как было у голоса браузера (.9) */
 const voKey = s => String(s || "").replace(/<[^>]+>/g, "").replace(/[„“”"«»]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
 function voLoad(tl) {
@@ -9,18 +9,54 @@ function voLoad(tl) {
 }
 function voStop() { VO.tok++; if (VO.a) { try { VO.a.pause() } catch (e) { } VO.a = null } }
 function shush() { voStop(); try { speechSynthesis.cancel() } catch (e) { } }
-/* играет запись фразы; true — запись есть (onend будет вызван в конце), false — записи нет, пусть говорит браузер */
+/* хеш ключа → имя файла записи словаря (audio/<язык>/lex/<хеш>.mp3; тот же cyrb53 — в tools/voice/lex.py) */
+function voH(str) {
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677) }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+}
+VO.miss = new Set();          // слова, для которых записи словаря нет (не спрашиваем сервер второй раз)
+/* играет запись фразы; true — запись есть (onend будет вызван в конце), false — записи нет, пусть говорит браузер.
+   Сначала записи тем (index.json, голос по полу), потом — записи слов словаря A1–B2 (audio/<язык>/lex/, женский голос):
+   так нормально звучат и «Мои слова» из корзинки, и слова Чтива. Нет файла — fb() (голос браузера). */
 function voPlay(text, tl, g, rate, onend, fb) {
   voLoad(tl); const ix = VO.idx[tl]; if (!ix) return false;
-  const id = ix[voKey(text)]; if (!id) return false;
-  shush(); const tok = VO.tok, a = new Audio(`audio/${tl}/${g === "m" ? "m" : "f"}/${id}.mp3`); VO.a = a;
+  const k = voKey(text), id = ix[k];
+  let url = id ? `audio/${tl}/${g === "m" ? "m" : "f"}/${id}.mp3` : null, lex = false;
+  if (!url) { if (!k || k.length > 40 || k.split(" ").length > 3 || /[0-9]/.test(k) || VO.miss.has(tl + k)) return false;
+    url = `audio/${tl}/lex/${voH(k)}.mp3`; lex = true }
+  shush(); const tok = VO.tok, a = new Audio(url); VO.a = a;
   try { a.preservesPitch = true; a.playbackRate = (rate || 1) * VO.rate } catch (e) { }
-  let done = false; const fin = () => { if (done) return; done = true; if (tok === VO.tok) { VO.a = null; if (onend) onend() } };
-  a.onended = fin; a.onerror = fin; const p = a.play();
+  let done = false, started = false; const fin = () => { if (done) return; done = true; if (tok === VO.tok) { VO.a = null; if (onend) onend() } };
+  a.onplaying = () => { started = true };
+  a.onended = fin;
+  a.onerror = () => { if (lex && !started) { VO.miss.add(tl + k); if (!done && tok === VO.tok) { done = true; VO.a = null; if (fb) fb(); else if (onend) onend() } } else fin() };
+  const p = a.play();
   /* браузер не дал играть без нажатия (бывает на iPhone) — пусть говорит его собственный голос */
-  if (p && p.catch) p.catch(e => { if (fb && e && e.name === "NotAllowedError" && !done) { done = true; if (tok === VO.tok) VO.a = null; fb() } else fin() });
+  if (p && p.catch) p.catch(e => { if (fb && e && e.name === "NotAllowedError" && !done) { done = true; if (tok === VO.tok) VO.a = null; fb() } else if (!lex) fin() });
   return true;
 }
+/* голос браузера, когда записи нет: самый живой из установленных (Natural/Neural/Online у Edge, Enhanced/Premium у Apple, Google у Chrome),
+   а не первый попавшийся — первым часто стоит «роботский» компактный голос */
+function voBest(tl) {
+  try {
+    const vs = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().replace("_", "-").startsWith(tl === "en" ? "en" : "de"));
+    if (!vs.length) return null;
+    const sc = v => { const n = v.name, l = v.lang.toLowerCase().replace("_", "-"); let s = 0;
+      if (/natural|neural|online/i.test(n)) s += 50;
+      if (/premium|enhanced|verbessert|erweitert|siri/i.test(n)) s += 40;
+      if (/google/i.test(n)) s += 30;
+      if (/espeak|compact|kompakt|robot|novelty|whisper|bad news|bells|boing|bubbles|cellos|zarvox|trinoids|jester|organ|superstar|albert|fred|junior|ralph/i.test(n)) s -= 60;
+      if (tl === "en" ? l === "en-us" : l === "de-de") s += 8;
+      if (/female|anna|katja|amala|seraphina|vicky|helena|petra|marlene|samantha|ava|allison|jenny|aria|emma|zira/i.test(n)) s += 3;
+      if (!v.localService) s += 2;
+      return s };
+    return vs.sort((a, b) => sc(b) - sc(a))[0];
+  } catch (e) { return null }
+}
+try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => { } } catch (e) { }   // Chrome отдаёт список голосов не сразу
 /* пол говорящего по ключу героя или персонажа семьи */
 function voSex(who) {
   try {

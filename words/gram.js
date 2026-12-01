@@ -20,7 +20,7 @@ function grSpeak(text, tl, rate, who) {
   const t = String(text || "").replace(/\*/g, "");
   if (who !== "-" && typeof voPlay === "function" && voPlay(t, tl, GR_SEX[who] || "f", (rate || .9) < .8 ? .85 : 1, null, () => grSpeak(text, tl, rate, "-"))) return;
   if (!window.speechSynthesis) return;
-  try { speechSynthesis.cancel(); const v = speechSynthesis.getVoices().find(x => x.lang.toLowerCase().startsWith(tl === "en" ? "en-us" : "de"));
+  try { speechSynthesis.cancel(); const v = voBest(tl);
     const u = new SpeechSynthesisUtterance(text.replace(/\*/g, "")); u.lang = tl === "en" ? "en-US" : "de-DE"; if (v) u.voice = v; u.rate = rate || .9; speechSynthesis.speak(u) } catch (e) { }
 }
 /* фраза задания с верным ответом: «stehe … auf» заполняет оба пропуска, подсказка «(aufstehen)» не читается (как tools/voice/collect.py full) */
