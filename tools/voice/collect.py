@@ -21,6 +21,21 @@ def full(s, ans):
     s = re.sub(r"\s*→\s*", ". ", s)
     s = re.sub(r"\s+([.,!?])", r"\1", re.sub(r"\s+", " ", s))
     return re.sub(r"([.!?])\.", r"\1", s).strip()
+PUNCT = ".,!?;:—–«»„“”\"()"
+def drill_say(d):
+    """фраза задания Тренировки с верным ответом — как gdSay() в words/gram.js"""
+    if d[0] == "g":
+        s = d[1]
+        for p in [x.strip() for x in d[2].split("/")[0].split("…")]: s = s.replace("___", p, 1)
+        return re.sub(r"\s*→\s*", ". ", s)
+    if d[0] == "e":
+        out = []
+        for w in d[1].split():
+            if w.strip(PUNCT) == d[2]:
+                if d[3]: out.append(w.replace(d[2], d[3], 1))
+            else: out.append(w)
+        return " ".join(out)
+    return d[1] + " " + d[2]
 def des(o, out):
     if isinstance(o, dict):
         for k, v in o.items():
@@ -63,6 +78,7 @@ for tl, base in (("de", "data"), ("en", "data_en")):
             for ln in t.get("lines", []):
                 if len(ln) > 3 and ln[3]: add(ln[3].replace("*", ""))
             for st in t.get("quiz", []): add(full(st[0], st[1][st[2]]))
+            for d in t.get("drill", []): add(drill_say(d))                  # Тренировка: фраза с верным ответом (как gdSay в gram.js)
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"texts_{tl}.json")
     json.dump(T, open(out, "w"), ensure_ascii=False, indent=0)
     print(tl, len(T), "фраз,", sum(len(v) for v in T.values()), "символов")

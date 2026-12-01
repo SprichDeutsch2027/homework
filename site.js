@@ -12,8 +12,8 @@
     if (!/\/words\//.test(location.pathname) && (dl === "ru" || dl === "uk") && (/\/lessons\//.test(location.pathname) || !/\/((index|stats|basket|notes)\.html)?$/.test(location.pathname))) return dl;   // тест ДЗ — на языке теста
     return LS("wr_ui_l") === "ru" ? "ru" : "uk" };
   const T = {
-    uk: { langC: "УКР", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", basket: "Кошик", notes: "Нотатки", pad: "Блокнот", train: "Тренажер", tx: "Тексти", read: "Чтиво", goethe: "Ґете", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка" },
-    ru: { langC: "РУС", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", basket: "Корзинка", notes: "Заметки", pad: "Блокнот", train: "Тренажёр", tx: "Тексты", read: "Чтиво", goethe: "Гёте", gram: "Грамматика", hw: "Уроки", hide: "Скрыть", more: "Ещё подсказка" } };
+    uk: { langC: "УКР", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", basket: "Кошик", notes: "Нотатки", pad: "Блокнот", train: "Тренажер", tx: "Тексти", read: "Чтиво", goethe: "Ґете", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка", drill: "💪 Потренуватися" },
+    ru: { langC: "РУС", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", basket: "Корзинка", notes: "Заметки", pad: "Блокнот", train: "Тренажёр", tx: "Тексты", read: "Чтиво", goethe: "Гёте", gram: "Грамматика", hw: "Уроки", hide: "Скрыть", more: "Ещё подсказка", drill: "💪 Потренироваться" } };
   const SEC = [["train", "words/#/"], ["tx", "words/#/tx"], ["read", "words/#/read"], ["goethe", "words/#/goethe"], ["gram", "words/#/gram"], ["hw", "index.html#hw"], ["basket", "basket.html"], ["notes", "notes.html"], ["stats", "stats.html"]];
   /* цвет раздела = цвет уровня A1…C2; значки — линии 24×24 */
   const COL = { train: "#0E9F78", tx: "#0B8FD0", read: "#B87500", goethe: "#E8641B", gram: "#DC3F5B", hw: "#7357F6", basket: "#0F8B8D", notes: "#C2367F", stats: "#1C2238" };
@@ -288,7 +288,8 @@
     ru: { ok: ["Да! ✓", "Отлично!", "Есть!", "Молодец!", "Супер!"], bad: ["Ничего — посмотри ещё раз 🙂", "Почти! Подсказка рядом", "Ошибка — это тоже учёба"],
           many: n => `${n} правильно — так держать!`, mix: (o, b) => `✓ ${o} · ✗ ${b} — исправь красное, и будет идеально`, all: n => `Все ${n} правильно! 🎉` } };
   /* ---- тест ДЗ: персонаж коротко объясняет ошибку (страница теста вызывает window.siteExplain) ----
-     list: [{who: "nika"|"lyuda"|"vitya", title, why, more: {href, label}}]; объяснения идут по очереди, «Далі» — следующее */
+     list: [{who: "nika"|"lyuda"|"vitya", title, why, more: {href, label}}]; объяснения идут по очереди, «Далі» — следующее;
+     если more ведёт на тему Грамматики (#/gram/<id>) — рядом вторая ссылка на её Тренировку (#/gram/<id>/test) */
   let exQ = [], exOn = false;
   const escH = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   function exShow(L) {
@@ -296,6 +297,7 @@
     exOn = true; const x = exQ[0], n = exQ.length - 1, who = x.who || "vitya";
     g.innerHTML = `<div class="sg-bub exp"><button class="sg-x" title="${T[lang()].hide}">✕</button>${x.title ? `<div class="sg-eh">${escH(x.title)}</div>` : ""}<div>${escH(x.why)}</div>` +
       (x.more ? `<a class="sg-link" href="${escH(x.more.href)}" target="_blank" rel="noopener">${escH(x.more.label)} →</a>` : "") +
+      (x.more && /#\/gram\/[\w-]+$/.test(x.more.href) ? `<a class="sg-link" href="${escH(x.more.href)}/test" target="_blank" rel="noopener">${T[lang()].drill} →</a>` : "") +
       `<button class="sg-more">${n ? `${escH(L.next)} (${n})` : escH(L.ok)}</button></div><img class="sg-who jump" src="${SP(who, "talk")}" alt="" draggable="false">`;
     g.classList.add("open");
     g.querySelector(".sg-more").onclick = () => { exQ.shift(); exShow(L) };
