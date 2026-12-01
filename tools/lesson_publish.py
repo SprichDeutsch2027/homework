@@ -23,10 +23,10 @@ import argparse, datetime, html, json, os, re, subprocess, sys
 SITE = "https://sprichdeutsch2027.github.io/homework/"
 L = {"uk": {"back": "Уроки", "part": "Частина", "parts": "Сторінка уроку",
             "hw": "Домашнє завдання", "hws": "Тест — результат одразу йде викладачеві", "soon": "скоро", "copy": "🔗 Копіювати", "copied": "Скопійовано ✓",
-            "open": "Відкрити", "page": "Сторінка уроку", "next": "Далі", "hw_next": "Далі: домашнє завдання →"},
+            "open": "Відкрити", "page": "Сторінка уроку", "next": "Далі", "hw_next": "Далі: домашнє завдання →", "extra": "Додатково"},
      "ru": {"back": "Уроки", "part": "Часть", "parts": "Страница урока",
             "hw": "Домашнее задание", "hws": "Тест — результат сразу уходит преподавателю", "soon": "скоро", "copy": "🔗 Копировать", "copied": "Скопировано ✓",
-            "open": "Открыть", "page": "Страница урока", "next": "Дальше", "hw_next": "Дальше: домашнее задание →"}}
+            "open": "Открыть", "page": "Страница урока", "next": "Дальше", "hw_next": "Дальше: домашнее задание →", "extra": "Дополнительно"}}
 
 
 def git(repo, *a):
@@ -98,6 +98,17 @@ def apply_nav(d, meta):
             page = page[:i] + blk + page[i:] if i >= 0 else page + blk
             done.append(k)
         open(fp, "w", encoding="utf-8").write(page)
+    for x in meta.get("extra", []):   # дополнительные страницы: одна кнопка «Страница урока»
+        fp = os.path.join(d, x["file"])
+        if not os.path.exists(fp): continue
+        page = re.sub(r"<!--lnav-->.*?<!--/lnav-->", "", open(fp, encoding="utf-8").read(), flags=re.S)
+        if nav_on(meta):
+            t = L[meta.get("lang", "uk")]
+            blk = f'<!--lnav--><style>{NAV_CSS}</style><nav class="lnav"><a href="./">{t["page"]}</a></nav><!--/lnav-->'
+            i = page.rfind('<div class="foot"')
+            if i < 0: i = page.rfind("</body>")
+            page = page[:i] + blk + page[i:] if i >= 0 else page + blk
+        open(fp, "w", encoding="utf-8").write(page)
     return done
 
 
@@ -135,6 +146,7 @@ h1{{font:700 clamp(28px,5.6vw,44px)/1.08 'Unbounded','Onest',sans-serif;letter-s
 <p class="crumb"><a href="{'../../words/#/goethe' if is_goethe(meta) else '../../index.html#hw'}">← {'Goethe' if is_goethe(meta) else t['back']}</a></p>
 <h1>{e(meta['title'])}</h1><p class="meta">{e(sub)}</p>
 {"".join(card(i, f"p{i}", f"{t['part']} {i}", "", meta.get(f'part{i}') and f'part{i}.html') for i in range(1, meta.get('nparts', 2) + 1))}
+{"".join(card("+", "x", e(x["title"]), t["extra"], x["file"]) for x in meta.get("extra", []))}
 {card('✓', "hw", t['hw'], t['hws'], meta.get('hw'), 'hw')}
 </main>
 <script>document.querySelectorAll(".cp").forEach(b=>b.onclick=async()=>{{const u=new URL(b.dataset.href,location.href).href,t=b.textContent;
@@ -150,6 +162,8 @@ def main():
     a.add_argument("--slug"); a.add_argument("--id"); a.add_argument("--level", default=""); a.add_argument("--title", default="")
     a.add_argument("--stufe", default=""); a.add_argument("--lang", choices=["uk", "ru"])
     a.add_argument("--part1"); a.add_argument("--part2"); a.add_argument("--part3"); a.add_argument("--hw-url")
+    a.add_argument("--extra", help="дополнительная страница к уроку (доп. упражнения): на странице урока — карточка «+» после частей")
+    a.add_argument("--extra-title", default="", help="название дополнительной страницы на карточке; та же — заменяет прежнюю")
     a.add_argument("--state", default="site_lesson.json", help="где запомнить адрес урока между частями (в текущей папке)")
     a.add_argument("--nav", choices=["on", "off"], help="кнопки перехода между частями и к домашнему (по умолчанию on у всех уроков)")
     a.add_argument("--sec", choices=["lessons", "goethe"], help="раздел сайта: уроки DTZ (id на dtz) — сами в «Goethe»")
@@ -180,6 +194,12 @@ def main():
         src = getattr(x, part)
         if src:
             open(os.path.join(d, part + ".html"), "w", encoding="utf-8").write(prep_page(src, x.repo)); meta[part] = True
+    if x.extra:
+        ex = meta.setdefault("extra", [])
+        title = x.extra_title or os.path.splitext(os.path.basename(x.extra))[0]
+        old = next((y for y in ex if y["title"] == title), None)
+        if not old: old = {"file": f"extra{len(ex) + 1}.html", "title": title}; ex.append(old)
+        open(os.path.join(d, old["file"]), "w", encoding="utf-8").write(prep_page(x.extra, x.repo))
     meta["nparts"] = max([2] + [int(k[-1]) for k in ("part1", "part2", "part3") if meta.get(k)])
     if x.hw_url:
         if not x.hw_url.startswith(site): sys.exit(f"адрес теста {x.hw_url} не на сайте {site}")
@@ -203,6 +223,7 @@ def main():
     if meta.get("part1"): print(f"  Часть 1: {url}part1.html")
     if meta.get("part2"): print(f"  Часть 2: {url}part2.html")
     if meta.get("part3"): print(f"  Часть 3: {url}part3.html")
+    for y in meta.get("extra", []): print(f"  Дополнительно: {url}{y['file']} · {y['title']}")
     if meta.get("hw"): print(f"  Домашнее: {meta['hw']}")
     if nav: print("  Кнопки перехода: части " + ", ".join(map(str, nav)))
     print(f"--slug {slug}")
