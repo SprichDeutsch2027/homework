@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#F4F5F9"><title>Sprich Deutsch</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=1"><link rel="stylesheet" href="words/fonts/caveat.css">
+<link rel="stylesheet" href="fonts/fonts.css?v=2"><link rel="stylesheet" href="words/fonts/caveat.css">
 <style>
 :root{--ink:#1C2238;--mute:#636A82;--paper:#F4F5F9;--line:#E2E5EE;--c-train:#0E9F78;--c-tx:#0B8FD0;--c-read:#B87500;--c-goethe:#E8641B;--c-gram:#DC3F5B;--c-hw:#7357F6}
 *{box-sizing:border-box}
@@ -16,6 +16,10 @@ a{color:inherit}
 .step img{width:auto;height:clamp(66px,9.5vw,112px);margin-bottom:-4px;position:relative;z-index:1;filter:drop-shadow(0 6px 6px rgba(28,34,56,.16));transition:transform .25s}
 .st-face{width:100%;height:calc(18% + var(--i)*12%);border-radius:14px 14px 6px 6px;background:var(--c);color:#fff;display:flex;flex-direction:column;align-items:center;
   justify-content:flex-start;gap:4px;padding:10px 4px 0;box-shadow:inset 0 -6px 0 rgba(0,0,0,.08)}
+.st-face{position:relative;background-image:repeating-linear-gradient(-58deg,rgba(255,255,255,0) 0 4px,rgba(255,255,255,.2) 4px 5.5px,rgba(0,0,0,0) 5.5px 8px,rgba(0,0,0,.07) 8px 9px);
+  -webkit-mask-image:var(--sd-grain);mask-image:var(--sd-grain);-webkit-mask-size:160px;mask-size:160px;border-radius:16px 11px 5px 8px/11px 15px 6px 5px}
+.step:nth-child(2n) .st-face{border-radius:10px 17px 7px 5px/15px 10px 5px 7px}.step:nth-child(3n) .st-face{border-radius:18px 13px 6px 6px/12px 18px 5px 6px}
+.st-face b{font-family:'Shantell Kid','Onest',sans-serif!important;font-weight:700!important;font-size:12.5px!important;line-height:1.05!important;overflow-wrap:normal!important;font-variation-settings:'BNCE' 30}
 .st-face svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .st-face b{font:600 12.5px/1.15 'Onest',sans-serif;text-align:center;overflow-wrap:anywhere}
 .step:hover img,.step:focus-visible img{transform:translateY(-6px)}
@@ -30,11 +34,12 @@ a{color:inherit}
 .sec:hover{background:color-mix(in srgb,var(--c) 6%,#fff)}
 .sec i{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 13%,#fff);color:var(--c)}
 .sec svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.sec b{display:block;font:600 17px/1.25 'Onest',sans-serif;margin:2px 0 3px}.sec small{display:block;color:var(--mute);font-size:14px;line-height:1.4}
+.sec b{display:block;font:740 19px/1.2 'Shantell Kid','Onest',sans-serif;font-variation-settings:'BNCE' 45;color:var(--c);margin:0 0 3px}.sec small{display:block;color:var(--mute);font-size:14px;line-height:1.4}
 .sec:focus-visible{outline:3px solid var(--c);outline-offset:-3px}
 .hwhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:56px 0 6px;scroll-margin-top:84px}
 h2{font:700 clamp(26px,3.4vw,34px)/1.1 'Unbounded','Onest',sans-serif;letter-spacing:-.02em;margin:0}
 .hwhead span{color:var(--mute);font-size:15px}
+html.sd-kid .hwhead h2{color:var(--c-hw);font-size:clamp(30px,4vw,40px)}
 .hwwrap{max-width:760px}
 ul#list{list-style:none;margin:0;padding:6px;background:#fff;border:1px solid var(--line);border-radius:24px}
 ul#list li{margin:0}ul#list li+li{border-top:1px solid var(--line)}
@@ -50,7 +55,7 @@ a.t:focus-visible{outline:3px solid var(--c-hw);outline-offset:-3px}
 .lchips a.hwc{background:var(--c-hw);color:#fff}
 .lgtabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}.lgtabs button{height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 14.5px 'Onest',sans-serif;color:var(--ink);cursor:pointer}
 .lgtabs button small{color:var(--mute);font-weight:600;margin-left:2px}.lgtabs button.on{background:var(--c-hw);border-color:var(--c-hw);color:#fff}.lgtabs button.on small{color:#fff;opacity:.8}
-.lgrp h3{font:700 17px/1.3 'Unbounded','Onest',sans-serif;margin:20px 0 10px;letter-spacing:-.01em}.lgrp h3 small{font:600 13px 'Onest',sans-serif;color:var(--mute);margin-left:4px}
+.lgrp h3{font:760 21px/1.3 'Shantell Kid','Onest',sans-serif;font-variation-settings:'BNCE' 50;margin:20px 0 10px}.lgrp h3 small{font:600 13px 'Onest',sans-serif;color:var(--mute);margin-left:4px}
 .lsn.solo{padding:11px 16px}.lsn.solo>a.lt b{font-size:16px}
 .ldone{padding:5px 10px;border-radius:999px;background:#E3F6EE;color:#0B7A5C;font-size:13px;font-weight:700;white-space:nowrap}.lsn.ok{border-color:#BFE8D6}
 
@@ -62,7 +67,7 @@ a.t:focus-visible{outline:3px solid var(--c-hw);outline-offset:-3px}
   .secs{grid-template-columns:1fr;margin-top:24px}.sec{padding:14px}a.t{flex-direction:column;gap:2px;padding:12px}.hwhead{margin-top:40px;flex-direction:column;gap:2px}}
 </style></head>
 <body><main>
-<section class="hero"><div><h1>Sprich<br>Deutsch</h1>
+<section class="hero"><div><h1 data-cr="rb">Sprich<br>Deutsch</h1>
 <p data-ru="Немецкий и английский — ступенька за ступенькой: слова, тексты, грамматика и уроки.">Німецька й англійська — сходинка за сходинкою: слова, тексти, граматика й уроки.</p>
 <a class="many" href="stats.html" hidden><i data-ico="stats"></i><span data-ru="Нас уже">Нас уже</span> <b id="manyN"></b> <span data-ru="— смотреть">— дивитися</span></a></div>
 <nav class="stair" aria-label="Розділи" data-ru-aria="Разделы"><a class="step" href="words/" style="--i:0;--c:var(--c-train)" aria-label="Тренажер" data-ru-aria="Тренажёр"><img src="words/img/loc/sp/lyuda_idle.webp" data-w="lyuda" alt="" draggable="false"><span class="st-face"><i data-ico="train"></i><b data-ru="Тренажёр">Тренажер</b></span></a><a class="step" href="words/#/tx" style="--i:1;--c:var(--c-tx)" aria-label="Тексти" data-ru-aria="Тексты"><img src="words/img/loc/sp/rosa_idle.webp" data-w="rosa" alt="" draggable="false"><span class="st-face"><i data-ico="tx"></i><b data-ru="Тексты">Тексти</b></span></a><a class="step" href="words/#/read" style="--i:2;--c:var(--c-read)" aria-label="Чтиво" data-ru-aria="Чтиво"><img src="words/img/loc/sp/irina_idle.webp" data-w="irina" alt="" draggable="false"><span class="st-face"><i data-ico="read"></i><b data-ru="Чтиво">Чтиво</b></span></a><a class="step" href="words/#/goethe" style="--i:3;--c:var(--c-goethe)" aria-label="Ґете" data-ru-aria="Гёте"><img src="words/img/loc/sp/igor_idle.webp" data-w="igor" alt="" draggable="false"><span class="st-face"><i data-ico="goethe"></i><b data-ru="Гёте">Ґете</b></span></a><a class="step" href="words/#/gram" style="--i:4;--c:var(--c-gram)" aria-label="Граматика" data-ru-aria="Грамматика"><img src="words/img/loc/sp/nika_idle.webp" data-w="nika" alt="" draggable="false"><span class="st-face"><i data-ico="gram"></i><b data-ru="Грамматика">Граматика</b></span></a><a class="step" href="#hw" style="--i:5;--c:var(--c-hw)" aria-label="Уроки" data-ru-aria="Уроки"><img src="words/img/loc/sp/vitya_idle.webp" data-w="vitya" alt="" draggable="false"><span class="st-face"><i data-ico="hw"></i><b data-ru="Уроки">Уроки</b></span></a></nav></section>
@@ -138,4 +143,4 @@ fetch("lessons.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).catch(()=>[])
 addEventListener("sd-acc-data",()=>draw())})()</script>
 <script>document.querySelectorAll(".step img").forEach(i=>{const w=i.dataset.w,s=i.src;i.closest(".step").addEventListener("mouseenter",()=>i.src=s.replace("_idle","_wup"));i.closest(".step").addEventListener("mouseleave",()=>i.src=s)})</script>
 <script>fetch("https://abacus.jasoncameron.dev/get/sprichdeutsch2027/people").then(r=>r.ok?r.json():null).then(x=>{if(x&&x.value>0){document.getElementById("manyN").textContent=x.value;document.querySelector(".many").hidden=false}}).catch(()=>{})</script>
-<script src="site.js?v=15" defer></script></body></html>
+<script src="site.js?v=16" defer></script></body></html>

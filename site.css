@@ -2,36 +2,52 @@
    Цвет раздела = цвет уровня: Тренажёр A1 · Тексты A2 · Чтиво B1 · Гёте B2 · Грамматика C1 · Домашка C2. */
 :root{--sd-ink:#1C2238;--sd-mute:#636A82;--sd-paper:#F4F5F9;--sd-line:#E2E5EE;
   --c-train:#0E9F78;--c-tx:#0B8FD0;--c-read:#B87500;--c-goethe:#E8641B;--c-gram:#DC3F5B;--c-hw:#7357F6;
-  --sd-font:'Onest',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--sd-display:'Unbounded','Onest',system-ui,sans-serif}
+  --sd-font:'Onest',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--sd-display:'Unbounded','Onest',system-ui,sans-serif;
+  --sd-kid:'Shantell Kid','Caveat','Comic Sans MS',cursive;
+  /* зерно воскового мелка (маска) и черта мелком (маска, красится цветом) */
+  --sd-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .3' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 2.15'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)'/%3E%3C/svg%3E");
+  --sd-uline:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 16' preserveAspectRatio='none'%3E%3Cpath d='M5 9C45 4 85 13 125 8S205 4 245 9S285 12 295 6' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E");
+  --sd-uline2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath d='M6 9C50 5 90 13 140 8S220 4 262 8S290 10 294 7M288 14C240 17 190 12 140 15S60 19 22 16' fill='none' stroke='%23000' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E")}
 
-/* ---- шапка: плавающая панель ---- */
-.sitebar{position:sticky;top:0;z-index:900;padding:10px 12px 6px;pointer-events:none;font-family:var(--sd-font)}
-.sb-dock{pointer-events:auto;display:flex;align-items:center;gap:8px;max-width:1180px;margin:0 auto;padding:6px 6px 6px 14px;border-radius:999px;
-  background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);
-  border:1px solid rgba(28,34,56,.08);box-shadow:0 1px 1px rgba(28,34,56,.04),0 10px 30px -10px rgba(28,34,56,.18)}
+/* ---- шапка: лист бумаги, обведённый мелком (обводку и кружок рисует site.js: crBar) ---- */
+.sitebar{position:sticky;top:0;z-index:900;padding:12px 14px 8px;pointer-events:none;font-family:var(--sd-font)}
+.sb-dock{pointer-events:auto;display:flex;align-items:center;gap:8px;max-width:1180px;margin:0 auto;padding:7px 8px 7px 14px;border-radius:999px;
+  background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
+  box-shadow:0 10px 26px -14px rgba(28,34,56,.28)}
+.cr-dock{position:absolute;left:-4px;top:-4px;pointer-events:none;overflow:visible;z-index:0}
 .sitebar a{text-decoration:none;color:var(--sd-ink)}
-.sb-brand{display:flex;align-items:center;gap:8px;flex:none;padding-right:6px}
-.sb-brand b{font:700 13px/1.05 var(--sd-display);letter-spacing:-.01em}
-.sb-logo{width:26px;height:22px;display:block}
-.sb-tabs{display:flex;gap:2px;flex:1;justify-content:flex-end;min-width:0}
-.sb-tab{--c:var(--sd-ink);display:flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:999px;white-space:nowrap;
-  font:600 14.5px/1 var(--sd-font);color:var(--sd-mute)!important;transition:background .2s,color .2s}
-.sb-tab svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.sb-tab:hover{background:rgba(28,34,56,.05);color:var(--c)!important}
-.sb-tab.on{background:var(--c);color:#fff!important;box-shadow:0 6px 16px -6px var(--c)}
-.sb-tab[data-k=stats].on{background:linear-gradient(100deg,#0E9F78,#0B8FD0 22%,#B87500 42%,#E8641B 62%,#DC3F5B 80%,#7357F6);box-shadow:0 6px 16px -6px #7357F6}
+.sb-brand{position:relative;display:flex;align-items:center;gap:8px;flex:none;padding-right:6px}
+.sb-brand b{font:720 15px/1 var(--sd-kid);font-variation-settings:"BNCE" 60;letter-spacing:0}
+.sb-logo{width:30px;height:26px;display:block;overflow:visible}
+.sb-tabs{position:relative;display:flex;gap:4px;flex:1;justify-content:flex-end;min-width:0}
+.sb-tab{--c:var(--sd-ink);position:relative;isolation:isolate;display:flex;align-items:center;gap:7px;height:40px;padding:0 13px;border-radius:999px;white-space:nowrap;
+  font:640 16px/1 var(--sd-kid);font-variation-settings:"BNCE" 35;letter-spacing:0;color:#4A5170!important;transition:color .2s}
+.sb-tab svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--c);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.sb-tab[data-k=stats] svg{stroke:url(#sd-rb)}
+.sb-tab>span{position:relative}
+.sb-tab:not(.on)>span::after{content:"";position:absolute;left:-2px;right:-2px;bottom:-7px;height:6px;background:var(--c);opacity:0;transform:scaleX(.3);transform-origin:left;
+  -webkit-mask:var(--sd-uline) center/100% 100% no-repeat;mask:var(--sd-uline) center/100% 100% no-repeat;transition:opacity .2s,transform .3s cubic-bezier(.3,1.3,.5,1)}
+.sb-tab:not(.on):hover>span::after{opacity:.85;transform:none}
+.sb-tab[data-k=stats]>span::after{background:linear-gradient(90deg,#0E9F78,#0B8FD0,#E0A100,#E8641B,#DC3F5B,#7357F6)}
+.sb-tab:hover{color:var(--c)!important}
+.sb-tab.on{color:var(--c)!important;font-weight:780;font-variation-settings:"BNCE" 55}
+.sb-tab.on svg{stroke-width:2.5}
+.cr-on{position:absolute;left:-11px;top:-8px;z-index:-1;pointer-events:none;overflow:visible}
+.sb-tab[data-k=stats].on{color:#7357F6!important}
+.sb-tab[data-k=stats].on>span{background:linear-gradient(90deg,#0E9F78,#0B8FD0 25%,#B87500 45%,#E8641B 62%,#DC3F5B 80%,#7357F6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sb-tab[data-k=stats]:hover{color:#7357F6!important}
-.sb-lang{flex:none;height:34px;margin-left:4px;padding:0 10px;border-radius:999px;border:1px solid var(--sd-line);background:#fff;font:700 12px/1 var(--sd-font);letter-spacing:.02em;color:var(--sd-mute);cursor:pointer}
-.sb-lang:hover{color:var(--sd-ink);border-color:var(--sd-ink)}
-.sb-tab:focus-visible,.sb-brand:focus-visible,.sb-lang:focus-visible{outline:2px solid var(--c,var(--sd-ink));outline-offset:2px}
+.sb-lang{position:relative;flex:none;height:34px;margin-left:4px;padding:0 10px;border-radius:999px 880px 999px 920px;border:1.6px solid #C3C8D6;background:#fff;
+  font:720 13px/1 var(--sd-kid);letter-spacing:.02em;color:#4A5170;cursor:pointer}
+.sb-lang:hover{color:var(--sd-ink);border-color:#2B3550}
+.sb-tab:focus-visible,.sb-brand:focus-visible,.sb-lang:focus-visible{outline:2px dashed var(--c,var(--sd-ink));outline-offset:3px}
 @media(max-width:1560px){.sb-brand b{display:none}.sb-tab{padding:0 11px;gap:6px}}
 @media(max-width:1200px){.sb-tab:not(.on) span{display:none}.sb-tab{padding:0 11px}}
 @media(max-width:480px){.sb-tab[data-k=stats]:not(.on){display:none}.sb-tab.on span{display:none}.sb-tab.on{padding:0 10px}}
-@media(max-width:880px){.sitebar{padding:8px 8px 4px}.sb-dock{padding:4px;gap:0}.sb-brand{padding:0 4px 0 8px}
-  .sb-tabs{justify-content:space-between}.sb-tab{padding:0 10px;height:42px}.sb-tab:not(.on) span{display:none}}
-@media(max-width:420px){.sb-brand{display:none}.sb-tab{padding:0 8px}.sb-tab.on{padding:0 11px}}
-@media(max-width:420px){.sb-lang{height:30px;padding:0 7px;font-size:11px;margin-left:2px}}
-@media(max-width:370px){.sb-tab{padding:0 6px}.sb-tab svg{width:19px;height:19px}}
+@media(max-width:880px){.sitebar{padding:9px 9px 5px}.sb-dock{padding:4px 5px;gap:0}.sb-brand{padding:0 4px 0 8px}
+  .sb-tabs{justify-content:space-between;gap:0}.sb-tab{padding:0 10px;height:42px}.sb-tab:not(.on) span{display:none}}
+@media(max-width:420px){.sb-brand{display:none}.sb-tab{padding:0 8px}.sb-tab.on{padding:0 10px}}
+@media(max-width:420px){.sb-lang{height:30px;padding:0 7px;font-size:12px;margin-left:2px}}
+@media(max-width:370px){.sb-tab{padding:0 6px}.sb-tab svg{width:20px;height:20px}}
 
 /* ---- помощник в углу ---- */
 .sguide{position:fixed;right:12px;bottom:10px;z-index:880;display:flex;align-items:flex-end;gap:6px;pointer-events:none;max-width:min(380px,92vw);font-family:var(--sd-font)}
@@ -160,3 +176,29 @@ html.sacc-on{overflow:hidden}
 @media(max-width:700px){.sbk-act .sbk-keep,.sbk-act .sbk-send{flex:1 1 calc(50% - 4px);font-size:14px}}
 @media print{.sacc,.sb-acc{display:none!important}}
 @media(min-width:1561px){.sb-dock{max-width:1360px}}
+
+/* ================= Мелки на страницах сайта (html.sd-kid ставит site.js; тесты ДЗ и части урока — без этого) =================
+   Заголовки разделов — детским почерком, цветом раздела (--c-sec), с зерном воскового мелка и чертой-каракулей под ними. */
+html.sd-kid h1{font-family:var(--sd-kid)!important;font-weight:780!important;font-size-adjust:.56;font-variation-settings:"BNCE" 75;letter-spacing:0!important;line-height:1.08!important;
+  color:var(--c-sec,var(--sd-ink));position:relative;width:fit-content;max-width:100%;padding:.06em .14em .34em;margin-left:-.14em;
+  -webkit-mask-image:var(--sd-grain);mask-image:var(--sd-grain);-webkit-mask-size:200px;mask-size:200px}
+html.sd-kid h1::after{content:"";position:absolute;left:.12em;width:min(calc(100% - .2em),7.5em);bottom:.02em;height:.28em;max-height:20px;min-height:9px;background:currentColor;opacity:.85;
+  -webkit-mask:var(--sd-uline2) center/100% 100% no-repeat;mask:var(--sd-uline2) center/100% 100% no-repeat}
+html.sd-kid h1[data-cr=rb]::after{background:linear-gradient(90deg,#0E9F78,#0B8FD0,#E0A100,#E8641B,#DC3F5B,#7357F6)}
+html.sd-kid h1 .crl{display:inline-block;transform:rotate(calc((var(--r,0)) * 1deg))}
+html.sd-kid .welcome .logo{font-family:var(--sd-kid);font-weight:780;font-variation-settings:"BNCE" 75;font-size:clamp(32px,7vw,42px);line-height:1.1;
+  -webkit-mask-image:var(--sd-grain);mask-image:var(--sd-grain);-webkit-mask-size:200px;mask-size:200px}
+html.sd-kid #app h1{font-size:clamp(30px,6.4vw,40px)!important}
+html.sd-kid :is(main,#app) h2{font-family:var(--sd-kid)!important;font-weight:740!important;font-variation-settings:"BNCE" 45;letter-spacing:0!important}
+@media(prefers-reduced-motion:no-preference){html.sd-kid h1::after{animation:sdScrib .7s .15s cubic-bezier(.3,.9,.4,1) both}}
+@keyframes sdScrib{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+/* бумага: края карточек чуть неровные, как вырезали ножницами */
+html.sd-kid :is(.card,.box,.sheet,.num,.lsn,.sacc-card){border-radius:26px 20px 28px 18px/20px 28px 18px 26px}
+html.sd-kid :is(.secs,ul#list){border-radius:28px 22px 30px 20px/22px 30px 20px 28px}
+/* каракули на полях (site.js: crDoodles) — под страницей, нажатия не ловят */
+.sd-doodles{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.62}
+.sd-doodles svg{display:block;overflow:visible}
+#sd-crdefs{position:absolute;width:0;height:0;overflow:hidden}
+@media print{.sd-doodles,.cr-dock,.cr-on{display:none}html.sd-kid h1{-webkit-mask:none;mask:none}}
+.sb-acc{font-family:var(--sd-kid)!important;font-size:14px!important;border-width:1.6px!important;border-color:#C3C8D6!important;border-radius:999px 880px 999px 920px}
+.sb-acc:hover{border-color:#2B3550!important}

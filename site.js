@@ -27,8 +27,111 @@
     basket: '<path d="M3.5 9.5h17l-1.6 9.2a2 2 0 0 1-2 1.8H7.1a2 2 0 0 1-2-1.8z"/><path d="m8 9.5 3-6M16 9.5l-3-6M9.5 13.5v3.5M14.5 13.5v3.5"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.8 4-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/>',
     stats: '<path d="M3.5 20.5h17"/><path d="M6.5 17v-5M11 17V6.5M15.5 17v-7.5M20 17v-3"/>' };
-  const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
-  const LOGO = `<svg class="sb-logo" viewBox="0 0 26 22" aria-hidden="true">${["train", "tx", "read", "goethe", "gram", "hw"].map((k, i) => `<rect x="${i * 4.4}" y="${18 - i * 3.4}" width="3.6" height="${4 + i * 3.4}" rx="1.4" fill="${COL[k]}"/>`).join("")}</svg>`;
+  /* значки нарисованы мелком: фильтр #sd-cri (дрожь линии + зерно воска) из crDefs() */
+  const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true"><g filter="url(#sd-cri)">${ICO[k]}</g></svg>`;
+  const LOGO = `<svg class="sb-logo" viewBox="-1 -1 30 26" aria-hidden="true"><g filter="url(#sd-crl)">${["train", "tx", "read", "goethe", "gram", "hw"].map((k, i) =>
+    `<path d="M${i * 4.7 + .3} ${23.6 - (4 + i * 3.6)}l${4 + (i % 2 ? .3 : -.2)} ${i % 3 ? -.4 : .3}V23.6H${i * 4.7}z" fill="${COL[k]}" stroke="${COL[k]}" stroke-width="1" stroke-linejoin="round"/>`).join("")}</g></svg>`;
+
+  /* ================= Мелки: шапка, значки, заголовки и каракули на полях — как будто рисует ребёнок =================
+     #sd-cr — для рисунков в пикселях (обводки, кружки, каракули), #sd-cri — для значков 24×24, #sd-crl — для логотипа.
+     Линия: плавная «волна» руки + мелкая дрожь; кружок не замыкается ровно — конец заходит за начало. */
+  const KID = ["#0E9F78", "#0B8FD0", "#E0A100", "#E8641B", "#DC3F5B", "#7357F6"];
+  let crS = 7; const crR = () => (crS = (crS * 16807) % 2147483647) / 2147483647, crJ = a => (crR() - .5) * 2 * a;
+  const crF = (id, f, sc, g) => `<filter id="${id}" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="${f}" numOctaves="2" seed="3" result="n"/>` +
+    `<feDisplacementMap in="SourceGraphic" in2="n" scale="${sc}" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="${g}" numOctaves="1" seed="9" result="g"/>` +
+    `<feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.9 0 0 0 1.62" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter>`;
+  function crDefs() {
+    if (document.getElementById("sd-crdefs")) return;
+    const d = document.createElement("div"); d.id = "sd-crdefs"; d.setAttribute("aria-hidden", "true");
+    d.innerHTML = `<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden"><defs>${crF("sd-cr", .45, 1.5, 1.05)}${crF("sd-cri", .4, .9, .95)}${crF("sd-crl", .5, 1, 1.1)}` +
+      `<linearGradient id="sd-rb" x1="0" x2="1" y1="0" y2="0">${KID.map((c, i) => `<stop offset="${i / 5}" stop-color="${c}"/>`).join("")}</linearGradient></defs></svg>`;
+    document.body.appendChild(d) }
+  const crP = pts => "M" + pts.map(p => p[0].toFixed(1) + " " + p[1].toFixed(1)).join("L");
+  /* точка на контуре скруглённого прямоугольника (длина s от верхнего левого края) и внешняя нормаль */
+  function rrAt(x, y, w, h, r, s) {
+    const a = w - 2 * r, b = h - 2 * r, q = Math.PI * r / 2, seg = [a, q, b, q, a, q, b, q];
+    let i = 0; s = ((s % (2 * a + 2 * b + 4 * q)) + (2 * a + 2 * b + 4 * q)) % (2 * a + 2 * b + 4 * q); while (i < 7 && s > seg[i]) { s -= seg[i]; i++ }
+    const arc = (cx, cy, a0) => { const t = a0 + (r ? s / r : 0); return [cx + r * Math.cos(t), cy + r * Math.sin(t), Math.cos(t), Math.sin(t)] };
+    switch (i) {
+      case 0: return [x + r + s, y, 0, -1]; case 1: return arc(x + w - r, y + r, -Math.PI / 2);
+      case 2: return [x + w, y + r + s, 1, 0]; case 3: return arc(x + w - r, y + h - r, 0);
+      case 4: return [x + w - r - s, y + h, 0, 1]; case 5: return arc(x + r, y + h - r, Math.PI / 2);
+      case 6: return [x, y + h - r - s, -1, 0]; default: return arc(x + r, y + r, Math.PI) } }
+  /* обвести «рукой»: a — размах волны, ov — насколько конец заходит за начало, grow — конец уходит наружу */
+  function crLoop(x, y, w, h, r, o = {}) {
+    const a = o.a ?? 1.2, ov = o.ov ?? .07, grow = o.grow ?? 2.5, st = o.st ?? crR();
+    r = Math.min(r, h / 2, w / 2); const L = 2 * (w + h - 4 * r) + 2 * Math.PI * r, n = Math.max(28, Math.round(L / 8));
+    const p1 = crR() * 6.28, p2 = crR() * 6.28, k = 2 + Math.floor(crR() * 2), pts = [];
+    for (let i = 0; i <= n * (1 + ov); i++) { const [px, py, nx, ny] = rrAt(x, y, w, h, r, (st + i / n) * L);
+      const off = a * (Math.sin(p1 + k * 6.283 * i / n) * .8 + Math.sin(p2 + 9 * 6.283 * i / n) * .3) + crJ(a * .2) + grow * Math.max(0, i / n - .85) / .15 * (i > n ? 1 : .3);
+      pts.push([px + nx * off, py + ny * off]) }
+    return crP(pts) }
+  function crLine(x1, y1, x2, y2, a = 1) { const n = Math.max(3, Math.round(Math.hypot(x2 - x1, y2 - y1) / 10)), p = crR() * 6.28, pts = [];
+    for (let i = 0; i <= n; i++) { const t = i / n, o = a * Math.sin(p + t * 5) + crJ(a * .3), dx = (y2 - y1), dy = -(x2 - x1), l = Math.hypot(dx, dy) || 1;
+      pts.push([x1 + (x2 - x1) * t + dx / l * o, y1 + (y2 - y1) * t + dy / l * o]) } return crP(pts) }
+  /* штриховка мелком (диагональ), обрезается по форме clip */
+  function crHatch(w, h, gap) { let p = ""; for (let k = -h; k < w + h; k += gap + crJ(gap * .25)) p += crLine(k, h + 2, k + h * .9, -2, .6) + " "; return p }
+  const crSvg = (w, h, body, cls) => `<svg class="${cls}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="width:${w}px;height:${h}px" aria-hidden="true">${body}</svg>`;
+  /* шапка: обводка панели и кружок вокруг открытого раздела */
+  function crBar() {
+    const dock = bar.querySelector(".sb-dock"); if (!dock) return;
+    dock.querySelectorAll(":scope>.cr-dock,.cr-on").forEach(e => e.remove());
+    const W = dock.offsetWidth, H = dock.offsetHeight; if (!W) return;
+    crS = 11; dock.insertAdjacentHTML("afterbegin", crSvg(W + 8, H + 8, `<path d="${crLoop(4, 4, W, H, H / 2, { a: 1.1, ov: .05, grow: 2, st: .62 })}" fill="none" stroke="#4A5374" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sd-cr)"/>`, "cr-dock"));
+    const on = dock.querySelector(".sb-tab.on"); if (!on) return;
+    const w = on.offsetWidth + 10, h = on.offsetHeight + 4, k = on.dataset.k, col = k === "stats" ? "url(#sd-rb)" : COL[k] || "#1C2238";
+    crS = 3 + (k || "").length * 7;
+    const id = "sd-onclip-" + k, x = 6, y = 6;
+    on.insertAdjacentHTML("afterbegin", crSvg(w + 12, h + 12,
+      `<defs><clipPath id="${id}"><rect x="${x + 3}" y="${y + 3}" width="${w - 6}" height="${h - 6}" rx="${(h - 6) / 2}"/></clipPath></defs>` +
+      `<g clip-path="url(#${id})"><path d="${crHatch(w + 12, h + 12, 4.2)}" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" opacity=".34" filter="url(#sd-cr)"/></g>` +
+      `<path d="${crLoop(x, y, w, h, h / 2, { a: 1.6, ov: .14, grow: 3.5, st: .7 + crR() * .2 })}" fill="none" stroke="${col}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#sd-cr)"/>`, "cr-on"));
+  }
+  /* заголовки-радуги: каждая буква — своим мелком ([data-cr=rb]) */
+  function crRainbow() {
+    document.querySelectorAll("[data-cr=rb]").forEach(e => {
+      if (e.querySelector(".crl")) return; e.setAttribute("aria-label", e.textContent.replace(/\s+/g, " ").trim());
+      let i = Math.floor((e.textContent.length * 7) % 6); const walk = n => { [...n.childNodes].forEach(c => {
+        if (c.nodeType === 3) { const f = document.createDocumentFragment();
+          [...c.textContent].forEach(ch => { if (/\s/.test(ch)) { f.appendChild(document.createTextNode(ch)); return }
+            const s = document.createElement("span"); s.className = "crl"; s.setAttribute("aria-hidden", "true"); s.style.color = KID[i++ % 6]; s.style.setProperty("--r", crJ(6).toFixed(1)); s.textContent = ch; f.appendChild(s) });
+          c.replaceWith(f) } else if (c.nodeType === 1 && !/^(BR|SVG|IMG)$/.test(c.tagName)) walk(c) }) };
+      walk(e) }) }
+  /* каракули на полях: звёздочки, солнышко, спираль, сердечко, цветок, облачко, «Hallo!» — только на широком экране, по бокам от страницы */
+  const DOOD = {
+    star: (s) => { const p = []; for (let i = 0; i <= 11; i++) { const r = i % 2 ? s * .2 : s * .48, t = -Math.PI / 2 + i * Math.PI / 5; p.push([s / 2 + r * Math.cos(t) + crJ(1.5), s / 2 + r * Math.sin(t) + crJ(1.5)]) } return [crP(p)] },
+    sun: (s) => { const c = s / 2, r = s * .2, out = [crLoop(c - r, c - r, 2 * r, 2 * r, r, { a: 1, ov: .12 })];
+      for (let i = 0; i < 9; i++) { const t = i * 6.283 / 9 + crJ(.12); out.push(crLine(c + Math.cos(t) * r * 1.55, c + Math.sin(t) * r * 1.55, c + Math.cos(t) * s * .47, c + Math.sin(t) * s * .47, .5)) } return out },
+    spiral: (s) => { const p = []; for (let t = 0; t < 6.283 * 2.6; t += .25) { const r = 2 + t * s * .027; p.push([s / 2 + r * Math.cos(t) + crJ(.6), s / 2 + r * Math.sin(t) + crJ(.6)]) } return [crP(p)] },
+    heart: (s) => { const p = []; for (let t = 0; t <= 6.5; t += .18) { const x = 16 * Math.sin(t) ** 3, y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)); p.push([s / 2 + x * s / 36 + crJ(.7), s / 2 + y * s / 36 + crJ(.7)]) } return [crP(p)] },
+    flower: (s) => { const c = s / 2, out = []; for (let i = 0; i < 5; i++) { const t = i * 6.283 / 5, px = c + Math.cos(t) * s * .2, py = c * .8 + Math.sin(t) * s * .2, r = s * .13; out.push(crLoop(px - r, py - r, 2 * r, 2 * r, r, { a: .7, ov: .1, grow: 1 })) }
+      out.push(crLine(c, c * .8 + s * .12, c + crJ(4), s * .98, .9)); return out },
+    cloud: (s) => { const p = []; for (let t = 0; t <= 6.6; t += .14) { const r = s * (.3 + .09 * Math.abs(Math.sin(t * 2.5))); p.push([s / 2 + r * Math.cos(t) * 1.3, s / 2 + r * Math.sin(t) * .8 + crJ(.6)]) } return [crP(p)] },
+    wave: (s) => { const p = []; for (let x = 0; x <= s; x += 4) p.push([x, s / 2 + Math.sin(x / s * 12.5) * s * .12 + crJ(.8)]); return [crP(p)] } };
+  const DTXT = ["Hallo!", "ä ö ü", "ABC", "Hi!", "1 2 3", "ß"];
+  function crDoodles() {
+    let box = document.querySelector(".sd-doodles");
+    const W = innerWidth, H = innerHeight, mx = (W - 1100) / 2;
+    if (mx < 70 || !document.documentElement.classList.contains("sd-kid") || !/^(hub|hw|train|tx|read|gram|goethe|stats|basket)$/.test(document.documentElement.dataset.sec || "")) { if (box) box.remove(); return }
+    if (!box) { box = document.createElement("div"); box.className = "sd-doodles"; box.setAttribute("aria-hidden", "true"); document.body.prepend(box);
+      const R = document.documentElement, bg = getComputedStyle(document.body).backgroundColor;        // рисунки лежат под страницей: фон — у html
+      if (bg && !/rgba\(0, 0, 0, 0\)|transparent/.test(bg)) { R.style.backgroundColor = bg; document.body.style.background = "transparent" } }
+    crS = 29; const kinds = Object.keys(DOOD); let out = "", n = 0;
+    for (const side of [0, 1]) for (let y = 110; y < H - 60; y += 150 + crR() * 70) {
+      const s = Math.min(mx - 24, 52 + crR() * 26), x = side ? W - mx + 12 + crR() * Math.max(0, mx - s - 24) : 12 + crR() * Math.max(0, mx - s - 24), col = KID[(n * 5 + side) % 6], rot = crJ(16);
+      if (s < 34) continue;
+      if (n % 4 === 3) out += `<text x="${x}" y="${y + s * .6}" transform="rotate(${rot} ${x + s / 2} ${y + s / 2})" font-family="Shantell Kid, Caveat, cursive" font-weight="700" font-size="${Math.round(s * .42)}" fill="${col}" filter="url(#sd-cr)">${DTXT[(n >> 2) % DTXT.length]}</text>`;
+      else out += `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${rot.toFixed(1)} ${s / 2} ${s / 2})">${DOOD[kinds[(n + side * 3) % kinds.length]](s).map(d => `<path d="${d}"/>`).join("")}</g>`.replace("<g ", `<g fill="none" stroke="${col}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#sd-cr)" `);
+      n++ }
+    box.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${out}</svg>` }
+  let crRO = null, crRz = 0;
+  function crInit() {
+    crDefs();
+    if (!crRO && window.ResizeObserver) { crRO = new ResizeObserver(() => crBar()); }
+    const dock = bar.querySelector(".sb-dock"); if (crRO && dock) { crRO.disconnect(); crRO.observe(dock); const on = dock.querySelector(".sb-tab.on"); if (on) crRO.observe(on) }
+    crBar(); crRainbow(); crDoodles() }
+  addEventListener("resize", () => { clearTimeout(crRz); crRz = setTimeout(crDoodles, 250) });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { crBar(); crDoodles() });
   /* где мы: раздел и «место» внутри него (для подсказки) */
   function where() {
     const p = location.pathname, h = location.hash.replace(/^#\/?/, "");
@@ -95,7 +198,7 @@
       lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=1", BASE + "site.css?v=15"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l) });
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=16"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l) });
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
   let tipN = 0, lastKey = null;
@@ -117,6 +220,8 @@
     document.querySelectorAll("[data-ru]").forEach(e => { if (e.dataset.uk === undefined) e.dataset.uk = e.innerHTML; e.innerHTML = lang() === "ru" ? e.dataset.ru : e.dataset.uk });
     document.querySelectorAll("[data-ru-aria]").forEach(e => { if (e.dataset.ukAria === undefined) e.dataset.ukAria = e.getAttribute("aria-label") || ""; e.setAttribute("aria-label", lang() === "ru" ? e.dataset.ruAria : e.dataset.ukAria) });
     if (!/^(test|lesson|lpart)$/.test(w.key)) R.lang = lang();
+    R.classList.toggle("sd-kid", !/^(test|lpart)$/.test(w.key));      // заголовки мелком — на страницах сайта; тесты и части урока оформляют навыки
+    crInit();
   }
   window.siteIcon = svg; window.siteColor = COL; window.siteLang = () => lang();
   function drawGuide(open) {
