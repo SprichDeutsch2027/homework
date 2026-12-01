@@ -1,5 +1,17 @@
 [
 {
+"slug": "de11_Starter_2026-12-01",
+"title": "Meine Wohnung: Zimmer · урок 4",
+"level": "Starter",
+"date": "2026-12-01",
+"date_h": "01.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/de11_U4_Starter_2026-11-24.html"
+},
+{
 "slug": "de82_U5_A2_2026-12-01",
 "title": "WLAN & Computer zu Hause · урок 5",
 "stufe": "A2",
