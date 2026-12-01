@@ -90,7 +90,7 @@
       lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=1", BASE + "site.css?v=12"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l) });
+  [BASE + "fonts/fonts.css?v=1", BASE + "site.css?v=13"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l) });
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
   let tipN = 0, lastKey = null;
@@ -365,12 +365,38 @@
     const c = s.replace(/^[^A-Za-zÄÖÜäöüß„“"«(¿¡]+/, "").trim();      // без «1.🏠» в начале
     return !c || /[Ѐ-ӿ]/.test(c) || c.split(" ").length < 2 ? "" : c.slice(0, 160);
   }
+  /* перевод слова для корзинки — лёгкий словарь words/data/tr (tools/tr_build.py): форма → номер леммы → [лемма, ru, uk] */
+  const trH = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0 } return h };
+  const trC = {};
+  const trGet = (tl, f) => trC[tl + f] || (trC[tl + f] = fetch(BASE + `words/data/tr/${tl}/${f}.json`).then(r => r.ok ? r.json() : {}).catch(() => { delete trC[tl + f]; return {} }));
+  const trForm = async (tl, k) => { const id = (await trGet(tl, "f" + (trH(k) % 256).toString(16).padStart(2, "0")))[k]; return id === undefined ? null : id };
+  async function trLook(w, tl) {
+    const k = w.toLowerCase().replace(/’/g, "'"); let id = await trForm(tl, k), part = false;
+    if (id === null && tl === "en") {
+      const c = k.replace(/'(s|d|ll|re|ve|m)$/, ""); if (c !== k) id = await trForm(tl, c);
+      for (const [re, to] of [[/ies$/, "y"], [/ied$/, "y"], [/(.)\1(ed|ing)$/, "$1"], [/(ed|ing)$/, "e"], [/(ed|ing|es|s)$/, ""]]) { if (id !== null) break; if (re.test(k)) id = await trForm(tl, k.replace(re, to)) }
+    }
+    if (id === null && tl === "de" && k.length > 7)                 // сложное слово — по самой длинной знакомой последней части
+      for (let i = 3; i <= k.length - 4 && id === null; i++) { id = await trForm(tl, k.slice(i)); part = id !== null }
+    if (id === null) return null;
+    const e = (await trGet(tl, "l" + (id >> 9)))[id]; if (!e) return null;
+    return { lem: part ? "" : e[0], tr: { ru: (part ? "≈ " : "") + e[1], uk: (part ? "≈ " : "") + e[2] } };   // часть сложного слова — без «(лемма)»
+  }
+  async function bkTr(it) {          // дописать перевод слову в корзинке (по ключу слова — корзинку могли поменять, пока ждали)
+    if (it.tr) return it; const r = await trLook(it.w, it.tl).catch(() => null);
+    const l = jget("sd_basket"), o = l.find(x => same(x, it));
+    const v = r ? { tr: r.tr, lem: r.lem } : { tr: { ru: "", uk: "" } };
+    Object.assign(it, v); if (o) { Object.assign(o, v); jset("sd_basket", l); bkDraw() }
+    return it;
+  }
+  const bkRow = o => { const tr = o.tr ? o.tr[lang()] || "" : "", lem = o.lem && o.lem.toLowerCase() !== o.w.toLowerCase() ? o.lem : "";
+    return { w: lem ? `${o.w} (${lem})` : o.w, tr, ex: o.ex, tl: o.tl } };
   function bkAdd(hitW, x, y) {
     const t = BK[lang()], it = { w: hitW.w, tl: pageTL(hitW.w), ex: sentenceOf(hitW.node, hitW.w), at: Date.now() };
     const list = jget("sd_basket"), was = list.findIndex(o => same(o, it));
     if (was >= 0) { bkDraw(); const c = bk.querySelector(`.sbk-chip[data-i="${was}"]`); if (c) { c.classList.remove("blink"); c.offsetWidth; c.classList.add("blink") } return }
     if (list.length >= BMAX) { bkSay(t.full); return }
-    list.push(it); jset("sd_basket", list); bkFold(false); bkDraw();
+    list.push(it); jset("sd_basket", list); bkFold(false); bkDraw(); bkTr(it);
     fly(it.w, hitW.rect);
   }
   function fly(w, r) {          // слово «перелетает» в корзинку
@@ -394,7 +420,7 @@
     bk.innerHTML = fold
       ? `<button class="sbk-pill" type="button" title="${t.open}">🧺 <b>${list.length}</b></button>`
       : `<div class="sbk-top"><b>🧺 ${t.title}</b>${list.length ? `<small>${list.length}</small>` : ""}<span class="sbk-sp"></span>${list.length ? `<button class="sbk-fold" type="button" title="${t.fold}" aria-label="${t.fold}">▾</button>` : ""}</div>` +
-        (list.length ? `<div class="sbk-chips">${list.map((o, i) => `<span class="sbk-chip" data-i="${i}" lang="${o.tl}">${escH(o.w)}${mixed ? `<i>${o.tl.toUpperCase()}</i>` : ""}<button type="button" data-x="${i}" title="${t.del}" aria-label="${t.del}: ${escH(o.w)}">✕</button></span>`).join("")}</div>
+        (list.length ? `<div class="sbk-chips">${list.map((o, i) => `<span class="sbk-chip" data-i="${i}" lang="${o.tl}"${o.tr && o.tr[lang()] ? ` title="${escH(o.tr[lang()])}"` : ""}>${escH(o.w)}${o.tr && o.tr[lang()] ? `<small>${escH(o.tr[lang()].split(/[,;]/)[0])}</small>` : ""}${mixed ? `<i>${o.tl.toUpperCase()}</i>` : ""}<button type="button" data-x="${i}" title="${t.del}" aria-label="${t.del}: ${escH(o.w)}">✕</button></span>`).join("")}</div>
         <div class="sbk-act"><button class="sbk-send" type="button">${t.send}</button><span class="sbk-tools"><button class="sbk-ico" data-a="copy" type="button" title="${EXT[lang()].copy}" aria-label="${EXT[lang()].copy}">${CPY}</button><button class="sbk-ico" data-a="pdf" type="button" title="${EXT[lang()].pdf}" aria-label="${EXT[lang()].pdf}">${DL}PDF</button><button class="sbk-ico" data-a="prn" type="button" title="${EXT[lang()].prn}" aria-label="${EXT[lang()].prn}">${PRN}</button><button class="sbk-clr" type="button">${t.clear}</button></span></div>` : "") +
         (bkMsg ? `<div class="sbk-msg">${escH(bkMsg.m)}${bkMsg.link ? ` <a href="${BASE}words/#/own/pick">${t.go}</a>` : ""}</div>` : list.length ? "" : "");
     const q = s => bk.querySelector(s);
@@ -403,11 +429,11 @@
     bk.querySelectorAll("[data-x]").forEach(b => b.onclick = () => { const l = jget("sd_basket"); l.splice(+b.dataset.x, 1); jset("sd_basket", l); bkDraw() });
     if (q(".sbk-clr")) q(".sbk-clr").onclick = () => { jset("sd_basket", []); bkMsg = null; bkDraw() };
     if (q(".sbk-send")) q(".sbk-send").onclick = bkSend;
-    const rows = () => jget("sd_basket").map(o => ({ w: o.w, ex: o.ex, tl: o.tl }));
-    if (q('[data-a="copy"]')) q('[data-a="copy"]').onclick = async () => { const e = EXT[lang()]; bkSay(await copyText(wordsText(e.title, rows())) ? e.copied : e.noCopy) };
+    const rows = async () => { const l = jget("sd_basket"); await Promise.all(l.filter(o => !o.tr).map(bkTr)); return jget("sd_basket").map(bkRow) };
+    if (q('[data-a="copy"]')) q('[data-a="copy"]').onclick = async () => { const e = EXT[lang()]; bkSay(await copyText(wordsText(e.title, await rows())) ? e.copied : e.noCopy) };
     if (q('[data-a="pdf"]')) q('[data-a="pdf"]').onclick = async () => { const e = EXT[lang()]; bkSay(e.making);
-      try { await savePdf(e.title, rows()); bkSay(e.saved) } catch (x) { bkSay(e.noPdf) } };
-    if (q('[data-a="prn"]')) q('[data-a="prn"]').onclick = () => printWords(EXT[lang()].title, rows());
+      try { await savePdf(e.title, await rows()); bkSay(e.saved) } catch (x) { bkSay(e.noPdf) } };
+    if (q('[data-a="prn"]')) q('[data-a="prn"]').onclick = async () => printWords(EXT[lang()].title, await rows());
     requestAnimationFrame(() => { pad.style.height = bk.hidden ? "0" : (bk.offsetHeight + 24) + "px" });
   }
   /* подтверждение: корзинка → входящие тренажёра (wr_inbox); в тренажёре — сразу в «Мои слова» */
@@ -433,6 +459,7 @@
   }
   function bkInit() {
     document.body.appendChild(pad); document.body.appendChild(bk); bkDraw();
+    jget("sd_basket").filter(o => !o.tr).forEach(o => bkTr(o));
     document.addEventListener("dblclick", e => pickAt(e.clientX, e.clientY, e.target));
     document.addEventListener("touchend", e => {
       if (e.touches.length || e.changedTouches.length !== 1) { lastTap = null; return }

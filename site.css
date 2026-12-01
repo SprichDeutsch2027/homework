@@ -85,9 +85,9 @@ html{touch-action:manipulation}
 .sbk-pill{height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--sd-line);background:#fff;font:700 15px/1 var(--sd-font);color:var(--sd-ink);cursor:pointer;box-shadow:0 10px 24px -10px rgba(28,34,56,.35)}
 .sbk-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}.sbk-top b{font:700 14px/1 var(--sd-display)}.sbk-top small{color:var(--sd-mute);font-weight:600}
 .sbk-sp{flex:1}.sbk-fold{display:grid;place-items:center;padding:0;width:30px;height:30px;border-radius:50%;border:1px solid var(--sd-line);background:#fff;cursor:pointer;color:var(--sd-mute);font-size:14px}
-.sbk-chips{display:flex;flex-wrap:wrap;gap:6px;max-height:96px;overflow:auto}
+.sbk-chips{display:flex;flex-wrap:wrap;gap:6px;max-height:122px;overflow:auto}
 .sbk-chip{display:inline-flex;align-items:center;gap:4px;padding:5px 4px 5px 11px;border-radius:999px;background:var(--sd-paper);border:1px solid var(--sd-line);font-weight:600}
-.sbk-chip i{font:700 10px/1 var(--sd-font);font-style:normal;color:var(--sd-mute)}
+.sbk-chip i{font:700 10px/1 var(--sd-font);font-style:normal;color:var(--sd-mute)}.sbk-chip small{font-weight:500;color:var(--sd-mute);max-width:12em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sbk-chip button{display:grid;place-items:center;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--sd-mute);cursor:pointer;font-size:12px;line-height:1}
 .sbk-chip button:hover{background:#fff;color:#DC3F5B}
 .sbk-chip.blink{animation:sbkBlink .7s ease}
