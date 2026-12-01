@@ -1,15 +1,5 @@
 [
 {
-"slug": "de47_U4_A2_2026-12-01",
-"title": "Weihnachten & Silvester · урок 4",
-"stufe": "A2",
-"level": "A2",
-"date": "2026-12-01",
-"date_h": "01.12.2026",
-"lang": "ru",
-"part1": true
-},
-{
 "slug": "de19_U3_A2_2026-12-01",
 "title": "Kleidung & Größen · урок 3",
 "stufe": "A2",
@@ -18,7 +8,18 @@
 "date_h": "01.12.2026",
 "lang": "uk",
 "part1": true,
-"part2": true
+"part2": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/de19_U3_A2_2026-12-01.html"
+},
+{
+"slug": "de47_U4_A2_2026-12-01",
+"title": "Weihnachten & Silvester · урок 4",
+"stufe": "A2",
+"level": "A2",
+"date": "2026-12-01",
+"date_h": "01.12.2026",
+"lang": "ru",
+"part1": true
 },
 {
 "slug": "de11_Starter_2026-12-01",
