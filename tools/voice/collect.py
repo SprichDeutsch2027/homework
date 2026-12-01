@@ -16,8 +16,11 @@ def full(s, ans):
     """фраза задания с верным ответом, как её произносит Грамматика (gram.js grFull): «stehe … auf» заполняет оба пропуска, «(aufstehen)» убирается"""
     parts = [p.strip() for p in ans.split("…")] if s.count("___") > 1 else [ans]
     for p in parts: s = s.replace("___", "" if p == "—" else p, 1)
-    s = re.sub(r"\s*\([^)]*\)\s*$", "", s)
-    return re.sub(r"\s+([.,!?])", r"\1", re.sub(r"\s+", " ", s)).strip()
+    s = re.sub(r"\{[^{}]*\|\|[^{}]*\}", "", s)          # подсказка {ru||uk}
+    s = re.sub(r"\([^)]*\)", "", s).replace("«", "").replace("»", "")
+    s = re.sub(r"\s*→\s*", ". ", s)
+    s = re.sub(r"\s+([.,!?])", r"\1", re.sub(r"\s+", " ", s))
+    return re.sub(r"([.!?])\.", r"\1", s).strip()
 def des(o, out):
     if isinstance(o, dict):
         for k, v in o.items():

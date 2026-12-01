@@ -1,5 +1,5 @@
 /* «Грамматика»: типичные темы обсуждают наши персонажи (спрайты из анимаций тренажёра), потом — 5 быстрых заданий.
-   Данные — data/gram/{de,en}.json (собирает tools/gram_build.py). Маршруты: #/gram, #/gram/<id>.
+   Данные — data/gram/{de,en}.json (собирает tools/gram_build.py). Маршруты: #/gram, #/gram/<id>, #/gram/<id>/test (тренировка).
    Работает и без профиля: язык темы — немецкий/английский переключателем. */
 const GRX = {
   uk: { title: "Граматика", sub: "Наші герої пояснюють — ти перевіряєш себе", next: "Далі", check: "Перевіримо? →", again: "Ще раз", back: "← До тем", nextT: "Наступна тема →",
@@ -11,6 +11,8 @@ const grL = () => (typeof P !== "undefined" && P && P.l1) || (localStorage.getIt
 const grT = () => GRX[grL()] || GRX.uk;
 const grTL = () => GR.tl || (typeof P !== "undefined" && P && P.tl) || localStorage.getItem("wr_cur_tl") || "de";
 const grSP = (who, st) => `img/loc/sp/${who}_${who === "malysh" ? ({ talk: "hold", oops: "idle", wup: "cheer" }[st] || st) : st}.webp`;
+/* {ru||uk} в таблицах и заданиях: показываем только язык ученика */
+const grX = s => String(s).replace(/\{([^{}]*)\|\|([^{}]*)\}/g, (m, r, u) => grL() === "ru" ? r : u);
 const grMark = s => esc(s).replace(/\*([^*]+)\*/g, "<mark>$1</mark>");
 const grDone = () => { try { return JSON.parse(localStorage.getItem("gram_done_" + grTL()) || "{}") } catch (e) { return {} } };
 async function grLoad(tl) { if (typeof voLoad === "function") voLoad(tl); if (!GR.data[tl]) GR.data[tl] = await fetch(`data/gram/${tl}.json`, { cache: "no-cache" }).then(r => r.json()).catch(() => []); return GR.data[tl] }
@@ -27,28 +29,138 @@ function grSpeak(text, tl, rate, who) {
 function grFull(s, ans) {
   const parts = (s.match(/___/g) || []).length > 1 ? ans.split("…").map(x => x.trim()) : [ans];
   parts.forEach(p => { s = s.replace("___", p === "—" ? "" : p) });
-  return s.replace(/\s*\([^)]*\)\s*$/, "").replace(/\s+/g, " ").replace(/\s+([.,!?])/g, "$1").trim();
+  return s.replace(/\{[^{}]*\|\|[^{}]*\}/g, "").replace(/\([^)]*\)/g, "").replace(/[«»]/g, "").replace(/\s*→\s*/g, ". ").replace(/\s+/g, " ").replace(/\s+([.,!?])/g, "$1").replace(/([.!?])\./g, "$1").trim();
 }
 function grHead() { return typeof head === "function" && typeof P !== "undefined" && P ? head() : "" }
 
 async function viewGram(parts) {
-  if (parts[1]) return viewGramTopic(parts[1]);
-  const T = grT(), tl = grTL(), data = await grLoad(tl), done = grDone();
+  if (parts[1]) return parts[2] === "test" ? viewGramDrill(parts[1]) : viewGramTopic(parts[1]);
+  const T = grT(), tl = grTL(), data = await grLoad(tl), done = grDone(), dbest = gdBest();
   const lv = [...new Set(data.map(t => t.lv))];
   app().innerHTML = grHead() + `<div class="gram">
     <div class="grhd"><div><h1>${T.title}</h1><p class="mute">${T.sub}</p></div>
       <div class="grlang"><button class="tog ${tl === "de" ? "on" : ""}" data-tl="de">🇩🇪</button><button class="tog ${tl === "en" ? "on" : ""}" data-tl="en">🇬🇧</button></div></div>
-    ${lv.map(l => `<h3 class="grlv">${l}</h3><div class="grlist">${data.filter(t => t.lv === l).map(t => `<a class="grcard" href="#/gram/${t.id}">
+    ${lv.length > 1 ? `<nav class="grjump">${lv.map(l => `<button class="tog" data-lv="${l}">${l}</button>`).join("")}</nav>` : ""}
+    ${lv.map(l => `<h3 class="grlv" id="lv-${l}">${l}</h3><div class="grlist">${data.filter(t => t.lv === l).map(t => `<a class="grcard" href="#/gram/${t.id}">
       <span class="grfaces"><img src="${grSP(t.cast[0], "idle")}" alt=""><img src="${grSP(t.cast[1], "idle")}" alt=""></span>
-      <b>${esc(t.t)}</b><small>${esc(t[grL()] || t.uk)}</small>${done[t.id] !== undefined ? `<i class="grok">${T.done} ${done[t.id]}/5</i>` : ""}</a>`).join("")}</div>`).join("")}</div>`;
+      <b>${esc(t.t)}</b><small>${esc(t[grL()] || t.uk)}</small>${done[t.id] !== undefined ? `<i class="grok">${T.done} ${done[t.id]}/5</i>` : ""}${dbest[t.id] ? `<i class="grdok">💪 ${dbest[t.id][0]}/${dbest[t.id][1]}</i>` : ""}</a>`).join("")}</div>`).join("")}</div>`;
   $$("[data-tl]").forEach(b => b.onclick = () => { GR.tl = b.dataset.tl; viewGram(["gram"]) });
+  $$("[data-lv]").forEach(b => b.onclick = () => { const h = $("#lv-" + b.dataset.lv); if (h) h.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }) });
+}
+
+/* ---------- Тренировка: большой тест темы, как домашний тест урока (впиши, выбери, найди ошибку, собери) ---------- */
+const GDX = {
+  uk: { drill: "Тренування", tasks: "завдань", s: ["Впиши правильну форму", "Обери варіант", "Знайди помилку: торкнись неправильного слова", "Склади речення: торкайся слів по порядку"],
+        go: "Перевірити", left: "без відповіді", fix: "Правильно", facets: "Грані правила", res: "Результат", quick: "Швидкий тест · 5", hint: "торкнись слова, щоб повернути його назад", nextD: "Тренування наступної теми →", toTopic: "← До теми", extra: "зайве слово", best: "найкраще" },
+  ru: { drill: "Тренировка", tasks: "заданий", s: ["Впиши правильную форму", "Выбери вариант", "Найди ошибку: тапни неправильное слово", "Составь предложение: тапай слова по порядку"],
+        go: "Проверить", left: "без ответа", fix: "Правильно", facets: "Грани правила", res: "Результат", quick: "Быстрый тест · 5", hint: "тапни слово, чтобы вернуть его обратно", nextD: "Тренировка следующей темы →", toTopic: "← К теме", extra: "лишнее слово", best: "лучший" } };
+const gdT = () => GDX[grL()] || GDX.uk;
+const gdBest = () => { try { return JSON.parse(localStorage.getItem("gram_drill_" + grTL()) || "{}") } catch (e) { return {} } };
+const gdNorm = s => String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/ß/g, "ss").replace(/\s+/g, " ").replace(/[.!?,;]+$/, "").trim();
+const gdShuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]] } return a };
+const gdTok = w => w.replace(/^[.,!?;:—–«»„“”"()]+|[.,!?;:—–«»„“”"()]+$/g, "");
+const gdBody = s => s.replace(/[.!?]+$/, "").split(/\s+/);
+const gdEnd = s => (s.match(/[.!?]+$/) || [""])[0];
+/* задание g: варианты ответа через /, части двух пропусков — через … */
+const gdAlts = a => a.split("/").map(x => x.split("…").map(y => y.trim()));
+function gdFillG(s, parts) { parts.forEach(p => { s = s.replace("___", p) }); return s }
+function gdSay(d) {
+  if (d[0] === "g") return gdFillG(d[1], gdAlts(d[2])[0]).replace(/\s*→\s*/g, ". ");
+  if (d[0] === "e") return d[1].split(/\s+/).map(w => gdTok(w) === d[2] ? (d[3] ? w.replace(d[2], d[3]) : "") : w).filter(Boolean).join(" ");
+  if (d[0] === "o") return d[1] + " " + d[2];
+  return "";
+}
+/* клавиши с умлаутами: вставляют в последнее поле ввода (на телефоне с украинской раскладкой их нет) */
+function gdKeys(tl) {
+  if (tl !== "de") return "";
+  return `<div class="gdkeys" id="gdkeys">${["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü"].map(k => `<button type="button" data-key="${k}">${k}</button>`).join("")}</div>`;
+}
+
+async function viewGramDrill(id) {
+  const T = grT(), D = gdT(), tl = grTL(), data = await grLoad(tl), k = data.findIndex(t => t.id === id), t = data[k];
+  if (!t || !t.drill) { location.hash = "#/gram"; return }
+  const lg = grL(), [A, B] = t.cast, F = t.facets || [];
+  const G = t.drill.filter(d => d[0] === "g"), E = t.drill.filter(d => d[0] === "e"), O = t.drill.filter(d => d[0] === "o");
+  const Q = t.quiz.map(q => { const o = gdShuf(q[1].map((x, n) => [x, n])); return [q[0], o.map(x => x[0]), o.findIndex(x => x[1] === q[2]), q[3], q[4]] });
+  const total = G.length + Q.length + E.length + O.length, best = gdBest()[id];
+  const rule = f => F[f] ? `<b>${esc(F[f][0])}</b> — ${esc(lg === "ru" ? F[f][1] : F[f][2])}` : "";
+  let n = 0; const num = () => `<span class="gdn">${++n}</span>`;
+  const sec = (i, html) => html ? `<section class="gdsec"><h3><span class="gdsi">${i + 1}</span>${D.s[i]}</h3>${html}</section>` : "";
+  const gHtml = G.map((d, i) => {
+    const w = Math.max(...gdAlts(d[2]).map(a => Math.max(...a.map(p => p.length))));
+    const s = esc(d[1]).split("___").map((x, j, a) => x + (j < a.length - 1 ? `<input class="gdin" data-g="${i}" data-p="${j}" style="width:${Math.max(3, w + 1.5)}ch" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${i + 1}">` : "")).join("");
+    return `<div class="gdi" id="gg${i}">${num()}<div class="gdb"><p class="gds">${s}${d[3] ? ` <span class="gdh">(${esc(d[3])})</span>` : ""}</p><div class="gdw"></div></div></div>`;
+  }).join("");
+  const qHtml = Q.map((q, i) => `<div class="gdi" id="gq${i}">${num()}<div class="gdb"><p class="gds">${grX(esc(q[0])).replace("___", '<u class="gdgap">&nbsp;?&nbsp;</u>')}</p>
+      <div class="gdopts">${q[1].map((o, j) => `<button class="gdo" data-q="${i}" data-j="${j}">${grX(esc(o))}</button>`).join("")}</div><div class="gdw"></div></div></div>`).join("");
+  const eHtml = E.map((d, i) => `<div class="gdi" id="ge${i}">${num()}<div class="gdb"><p class="gds gdtoks">${d[1].split(/\s+/).map((w, j) => `<button class="gdt" data-e="${i}" data-w="${esc(gdTok(w))}">${esc(w)}</button>`).join("")}</p><div class="gdw"></div></div></div>`).join("");
+  const oHtml = O.map((d, i) => `<div class="gdi" id="go${i}">${num()}<div class="gdb"><p class="gds gdline"><span class="gdpre">${esc(d[1])}</span><span class="gdbuilt" data-o="${i}"></span><span class="gdend">${esc(gdEnd(d[2]))}</span></p>
+      <div class="gdpool" data-o="${i}">${gdShuf(gdBody(d[2])).map(w => `<button class="gdw0">${esc(w)}</button>`).join("")}</div><div class="gdw"></div></div></div>`).join("");
+  app().innerHTML = grHead() + `<div class="gram grdrill">
+    <div class="rdhead"><a href="#/gram/${id}" class="chip">←</a><b class="rdt">${esc(t.t)}</b><span class="lvb">${t.lv}</span></div>
+    <div class="gdintro"><span class="grfaces"><img src="${grSP(A, "wup")}" alt=""><img src="${grSP(B, "idle")}" alt=""></span>
+      <div><b>💪 ${D.drill}</b><div class="mute small">${total} ${D.tasks}${best ? ` · ${D.best}: ${best[0]}/${best[1]}` : ""}</div>
+      <div class="gdfch">${F.map(f => `<span>${esc(f[0])}</span>`).join("")}</div></div></div>
+    ${sec(0, gHtml)}${sec(1, qHtml)}${sec(2, eHtml)}${sec(3, oHtml)}
+    <div class="gdfoot"><button class="main big" id="gdgo">${D.go}</button></div><div id="gdres"></div>${gdKeys(tl)}</div>`;
+  const R = { q: {}, e: {} }; let checked = false;
+  const sayBtn = d => `<button class="say gdsay" data-say="${esc(typeof d === "string" ? d : gdSay(d))}" aria-label="🔊">🔊</button>`;
+  const why = (box, ok, html) => { box.classList.add(ok ? "ok" : "no"); box.innerHTML = html };
+  // выбор: ответ сразу, как в домашнем тесте
+  $$(".gdo").forEach(b => b.onclick = () => {
+    const i = +b.dataset.q, j = +b.dataset.j, q = Q[i], ok = j === q[2]; if (R.q[i] !== undefined) return; R.q[i] = ok;
+    $$(`#gq${i} .gdo`).forEach(x => { x.disabled = true; if (+x.dataset.j === q[2]) x.classList.add("ok") }); if (!ok) b.classList.add("no");
+    $(`#gq${i}`).classList.add(ok ? "ok" : "no");
+    why($(`#gq${i} .gdw`), ok, `${esc(lg === "ru" ? q[3] : q[4])} ${sayBtn(grFull(q[0], t.quiz[i][1][t.quiz[i][2]]))}`);
+  });
+  // найди ошибку: тоже сразу
+  $$(".gdt").forEach(b => b.onclick = () => {
+    const i = +b.dataset.e, d = E[i], ok = b.dataset.w === d[2]; if (R.e[i] !== undefined) return; R.e[i] = ok;
+    $$(`#ge${i} .gdt`).forEach(x => { x.disabled = true; if (x.dataset.w === d[2]) x.classList.add("bad") }); if (!ok) b.classList.add("miss");
+    $(`#ge${i}`).classList.add(ok ? "ok" : "no");
+    why($(`#ge${i} .gdw`), ok, `<s>${esc(d[2])}</s> → <b>${d[3] ? esc(d[3]) : D.extra}</b> · ${rule(d[4])} ${sayBtn(d)}`);
+  });
+  // собери: слово из набора → в строку, из строки → обратно
+  $$(".gdpool").forEach(p => p.onclick = e => { const w = e.target.closest(".gdw0"); if (!w || checked) return; $(`.gdbuilt[data-o="${p.dataset.o}"]`).appendChild(w) });
+  $$(".gdbuilt").forEach(p => p.onclick = e => { const w = e.target.closest(".gdw0"); if (!w || checked) return; $(`.gdpool[data-o="${p.dataset.o}"]`).appendChild(w) });
+  // поля ввода: Enter — к следующему; клавиши умлаутов вставляют в последнее поле
+  let last = null; const ins = $$(".gdin");
+  ins.forEach((x, i) => { x.onfocus = () => { last = x; const kb = $("#gdkeys"); if (kb) kb.classList.add("on") }; x.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); (ins[i + 1] || $("#gdgo")).focus() } } });
+  $$("[data-key]").forEach(b => { b.onmousedown = e => e.preventDefault(); b.onclick = () => { if (!last || last.disabled) return; const s = last.selectionStart ?? last.value.length; last.value = last.value.slice(0, s) + b.dataset.key + last.value.slice(last.selectionEnd ?? s); last.focus(); last.setSelectionRange(s + 1, s + 1) } });
+  $(".grdrill").onclick = e => { const s = e.target.closest("[data-say]"); if (s) grSpeak(s.dataset.say, tl, .9, A) };
+  $("#gdgo").onclick = () => {
+    if (checked) return; checked = true; const fs = F.map(() => [0, 0]); let sc = 0;
+    const mark = (f, ok) => { if (fs[f]) { fs[f][1]++; if (ok) fs[f][0]++ } if (ok) sc++ };
+    G.forEach((d, i) => {
+      const inp = $$(`#gg${i} .gdin`), got = inp.map(x => gdNorm(x.value)), alt = gdAlts(d[2]);
+      const ok = alt.some(a => a.every((p, j) => gdNorm(p) === got[j])); mark(d[4], ok);
+      inp.forEach(x => { x.disabled = true; x.classList.add(ok ? "ok" : "no") }); $(`#gg${i}`).classList.add(ok ? "ok" : "no");
+      why($(`#gg${i} .gdw`), ok, `${ok ? "" : `${D.fix}: <b>${esc(alt[0].join(" … "))}</b>${alt.length > 1 ? ` <span class="mute">(${alt.slice(1).map(a => esc(a.join(" … "))).join(", ")})</span>` : ""} · `}${rule(d[4])} ${sayBtn(d)}`);
+    });
+    Q.forEach((q, i) => { if (R.q[i] === undefined) { $$(`#gq${i} .gdo`).forEach(x => { x.disabled = true; if (+x.dataset.j === q[2]) x.classList.add("ok") }); $(`#gq${i}`).classList.add("no"); why($(`#gq${i} .gdw`), false, `${D.left} · ${esc(lg === "ru" ? q[3] : q[4])}`); R.q[i] = false } if (R.q[i]) sc++ });
+    E.forEach((d, i) => { if (R.e[i] === undefined) { $$(`#ge${i} .gdt`).forEach(x => { x.disabled = true; if (x.dataset.w === d[2]) x.classList.add("bad") }); $(`#ge${i}`).classList.add("no"); why($(`#ge${i} .gdw`), false, `${D.left} · <s>${esc(d[2])}</s> → <b>${d[3] ? esc(d[3]) : D.extra}</b> · ${rule(d[4])} ${sayBtn(d)}`); R.e[i] = false } mark(d[4], R.e[i]) });
+    O.forEach((d, i) => {
+      const got = $$(`.gdbuilt[data-o="${i}"] .gdw0`).map(x => x.textContent).join(" "), ok = [d[2], ...(d[4] || [])].some(a => gdNorm(a.replace(/[.!?]+$/, "")) === gdNorm(got)); mark(d[3], ok);
+      $(`#go${i}`).classList.add(ok ? "ok" : "no"); $(`.gdpool[data-o="${i}"]`).remove();
+      why($(`#go${i} .gdw`), ok, `${ok ? "" : `${D.fix}: <b>${esc(d[1] + " " + d[2])}</b> · `}${rule(d[3])} ${sayBtn(d)}`);
+    });
+    const kb = $("#gdkeys"); if (kb) kb.remove();
+    const b = gdBest(); if (!b[id] || sc > b[id][0]) { b[id] = [sc, total]; try { localStorage.setItem("gram_drill_" + tl, JSON.stringify(b)) } catch (e) { } }
+    const nx = data[k + 1], pc = sc / total;
+    $("#gdgo").remove();
+    $("#gdres").innerHTML = `<div class="gdres"><div class="gdhead"><img src="${grSP(pc >= .7 ? A : B, pc >= .7 ? "cheer" : "oops")}" alt=""><div><div class="mute small">${D.res}</div><b class="gdsc">${sc} ${T.of} ${total}${sc === total ? " 🎉" : ""}</b></div></div>
+      ${F.length ? `<h3>${D.facets}</h3><div class="gdfacets">${F.map((f, i) => { const [a, c] = fs[i], cls = !c ? "" : a === c ? "ok" : a === 0 ? "no" : "mid"; return `<div class="gdf ${cls}"><span class="gdfs">${a}/${c}</span><div><b>${esc(f[0])}</b><div class="small">${esc(lg === "ru" ? f[1] : f[2])}</div></div></div>` }).join("")}</div>` : ""}
+      <div class="row"><button class="ghost" id="gdre">${T.again}</button><a class="btn ghost" href="#/gram/${id}">${D.toTopic}</a>${nx ? `<a class="main btn" href="#/gram/${nx.id}/test">${D.nextD}</a>` : ""}</div></div>`;
+    $("#gdre").onclick = () => { window.scrollTo(0, 0); viewGramDrill(id) };
+    $("#gdres").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  };
 }
 
 async function viewGramTopic(id) {
   const T = grT(), tl = grTL(), data = await grLoad(tl), k = data.findIndex(t => t.id === id), t = data[k];
   if (!t) { location.hash = "#/gram"; return }
   const lg = grL(), [A, B] = t.cast;
-  app().innerHTML = grHead() + `<div class="gram grtopic"><div class="rdhead"><a href="#/gram" class="chip">←</a><b class="rdt">${esc(t.t)}</b><span class="lvb">${t.lv}</span></div>
+  app().innerHTML = grHead() + `<div class="gram grtopic"><div class="rdhead"><a href="#/gram" class="chip">←</a><b class="rdt">${esc(t.t)}</b><span class="lvb">${t.lv}</span>${t.drill ? `<a class="chip grdlink" href="#/gram/${id}/test">💪 ${gdT().drill}</a>` : ""}</div>
     <div class="grstage"><div class="grbubble" id="gb"></div>
       <img class="grwho l" id="wa" src="${grSP(A, "idle")}" alt=""><img class="grwho r" id="wb" src="${grSP(B, "idle")}" alt=""></div>
     <div id="gx"></div><p class="mute small grtap" id="gtap">${T.tap}</p><div id="gq"></div></div>`;
@@ -65,14 +177,14 @@ async function viewGramTopic(id) {
   };
   const table = () => {
     pose(0, "wup"); $("#gb").className = "grbubble l"; $("#gb").innerHTML = "📋 " + T.table; $("#gtap").remove();
-    $("#gx").innerHTML = `<table class="grtab">${t.table.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table><button class="main big" id="gch">${T.check}</button>`;
+    $("#gx").innerHTML = `<table class="grtab">${t.table.map(r => `<tr>${r.map(c => `<td>${grX(esc(c))}</td>`).join("")}</tr>`).join("")}</table><div class="row grgo"><button class="ghost big" id="gch">${gdT().quick}</button>${t.drill ? `<a class="main btn big" href="#/gram/${id}/test">💪 ${gdT().drill} · ${t.drill.length + t.quiz.length}</a>` : ""}</div>`;
     $(".grstage").onclick = null; $("#gch").onclick = () => quiz(0, 0);
   };
   const quiz = (q, sc) => {
     if (q >= t.quiz.length) return finish(sc);
     const [s, opts, ok, wr, wu] = t.quiz[q];
     pose(1, "idle"); $("#gb").className = "grbubble r"; $("#gb").innerHTML = `${q + 1} / ${t.quiz.length}`;
-    $("#gx").innerHTML = ""; $("#gq").innerHTML = `<div class="grq">${esc(s).replace("___", "<u>&nbsp;?&nbsp;</u>")}</div><div class="gropts">${opts.map((o, n) => `<button class="gro" data-n="${n}">${esc(o)}</button>`).join("")}</div><p class="grwhy" id="gw"></p>`;
+    $("#gx").innerHTML = ""; $("#gq").innerHTML = `<div class="grq">${grX(esc(s)).replace("___", "<u>&nbsp;?&nbsp;</u>")}</div><div class="gropts">${opts.map((o, n) => `<button class="gro" data-n="${n}">${grX(esc(o))}</button>`).join("")}</div><p class="grwhy" id="gw"></p>`;
     $$(".gro").forEach(b => b.onclick = () => {
       const n = +b.dataset.n, good = n === ok; $$(".gro").forEach(x => { x.disabled = true; if (+x.dataset.n === ok) x.classList.add("ok") }); if (!good) b.classList.add("no");
       pose(good ? 0 : 1, good ? "cheer" : "oops"); const pick = a => a[Math.floor(Math.random()*a.length)];
@@ -86,7 +198,7 @@ async function viewGramTopic(id) {
     pose(0, "cheer"); im(1).src = grSP(B, sc >= 4 ? "cheer" : "idle");
     $("#gb").className = "grbubble l"; $("#gb").innerHTML = `${T.score}: ${sc} ${T.of} ${t.quiz.length}${sc === 5 ? " 🎉" : ""}`;
     const nx = data[k + 1];
-    $("#gq").innerHTML = `<div class="row"><button class="ghost" id="gr">${T.again}</button><a class="btn ghost" href="#/gram">${T.back}</a>${nx ? `<a class="main btn" href="#/gram/${nx.id}">${T.nextT}</a>` : ""}</div>`;
+    $("#gq").innerHTML = `<div class="row"><button class="ghost" id="gr">${T.again}</button><a class="btn ghost" href="#/gram">${T.back}</a>${t.drill ? `<a class="main btn" href="#/gram/${id}/test">💪 ${gdT().drill}</a>` : ""}${nx ? `<a class="btn ghost" href="#/gram/${nx.id}">${T.nextT}</a>` : ""}</div>`;
     $("#gr").onclick = () => viewGramTopic(id);
   };
   $(".grstage").onclick = show; $("#gtap").onclick = show; show();

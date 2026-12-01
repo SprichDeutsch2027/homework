@@ -3,7 +3,8 @@
 В примерах *звёздочками* выделяется то, о чём речь. Задание: [фраза с ___, варианты, номер верного, почему ru, почему uk].
 Персонажи — спрайты words/img/loc/sp/<имя>_<idle|talk|cheer|oops>.webp: irina, danya, igor, nika, lyuda, vitya, rosa, amir, malysh.
     python3 tools/gram_build.py"""
-import json, os
+import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 DE = [
  dict(id="sein", lv="A1", t="sein: ich bin, du bist …", ru="Глагол «быть»", uk="Дієслово «бути»", cast=["irina", "danya"],
@@ -32,7 +33,7 @@ DE = [
          [1, "А с «где», «что», «как»?", "А з «де», «що», «як»?"],
          [0, "Сначала вопросительное слово, сразу за ним — глагол.", "Спочатку питальне слово, одразу за ним — дієслово.", "*Wo* *wohnst* du? *Was* *machst* du?"],
          [0, "Глагол всегда второй, а в вопросе «да/нет» — первый.", "Дієслово завжди друге, а в питанні «так/ні» — перше."]],
-  table=[["wer?", "кто? / хто?"], ["was?", "что? / що?"], ["wo?", "где? / де?"], ["woher?", "откуда? / звідки?"], ["wie?", "как? / як?"], ["wann?", "когда? / коли?"]],
+  table=[["wer?", "{кто?||хто?}"], ["was?", "{что?||що?}"], ["wo?", "{где?||де?}"], ["woher?", "{откуда?||звідки?}"], ["wie?", "{как?||як?}"], ["wann?", "{когда?||коли?}"]],
   quiz=[["___ du Kaffee? — Ja, gern.", ["Trinkst", "Was trinkst", "Du trinkst"], 0, "вопрос да/нет: глагол первый", "питання так/ні: дієслово перше"],
         ["___ kommst du? — Aus Kyjiw.", ["Wo", "Woher", "Wer"], 1, "откуда → woher", "звідки → woher"], ["___ heißt du? — Lea.", ["Wie", "Was", "Wo"], 0, "как зовут → wie", "як звати → wie"],
         ["Wo ___? ", ["du wohnst", "wohnst du", "wohnen du"], 1, "после W-слова сразу глагол", "після W-слова одразу дієслово"],
@@ -53,7 +54,7 @@ DE = [
          [0, "Если предмет новый, «какой-то» — ein или eine.", "Якщо предмет новий, «якийсь» — ein або eine.", "Das ist *ein* Tisch. Das ist *eine* Lampe."],
          [1, "А как узнать род?", "А як дізнатися рід?"],
          [0, "Учи слово сразу с артиклем. Подсказки: -ung, -heit, -keit — die; -chen — das.", "Вчи слово одразу з артиклем. Підказки: -ung, -heit, -keit — die; -chen — das.", "*die* Zeitung, *das* Mädchen"]],
-  table=[["м. р.", "der", "ein"], ["ж. р.", "die", "eine"], ["ср. р.", "das", "ein"], ["мн. ч.", "die", "—"]],
+  table=[["m", "der", "ein"], ["f", "die", "eine"], ["n", "das", "ein"], ["Pl.", "die", "—"]],
   quiz=[["___ Zeitung liegt hier.", ["Der", "Die", "Das"], 1, "-ung → die", "-ung → die"], ["Das ist ___ Buch.", ["ein", "eine", "einen"], 0, "das Buch → ein", "das Buch → ein"],
         ["___ Mädchen spielt.", ["Der", "Die", "Das"], 2, "-chen → das", "-chen → das"], ["Das ist ___ Lampe.", ["ein", "eine", "der"], 1, "die Lampe → eine", "die Lampe → eine"],
         ["___ Tisch ist neu.", ["Der", "Die", "Das"], 0, "der Tisch", "der Tisch"]]),
@@ -74,7 +75,7 @@ DE = [
          [0, "ein → einen, kein → keinen, mein → meinen.", "ein → einen, kein → keinen, mein → meinen.", "Ich habe *einen* Bruder."],
          [1, "А die и das?", "А die і das?"],
          [0, "Остаются как были. Повезло!", "Лишаються як були. Пощастило!", "Ich sehe *die* Katze und *das* Haus."]],
-  table=[["м. р.", "der → den", "ein → einen"], ["ж. р.", "die", "eine"], ["ср. р.", "das", "ein"], ["мн. ч.", "die", "—"]],
+  table=[["m", "der → den", "ein → einen"], ["f", "die", "eine"], ["n", "das", "ein"], ["Pl.", "die", "—"]],
   quiz=[["Ich sehe ___ Mann.", ["der", "den", "dem"], 1, "м. р., кого? → den", "ч. р., кого? → den"], ["Wir haben ___ Hund.", ["ein", "einen", "eine"], 1, "der Hund → einen", "der Hund → einen"],
         ["Sie kauft ___ Lampe.", ["die", "den", "einen"], 0, "ж. р. не меняется", "ж. р. не змінюється"], ["Ich brauche ___ Auto.", ["einen", "ein", "eine"], 1, "ср. р. не меняется", "с. р. не змінюється"],
         ["Er trinkt ___ Kaffee.", ["der", "den", "das"], 1, "der Kaffee → den", "der Kaffee → den"]]),
@@ -95,9 +96,9 @@ DE = [
          [1, "А «наш» и «ваш»?", "А «наш» і «ваш»?"],
          [0, "unser, euer, вежливо — Ihr с большой буквы.", "unser, euer, ввічливо — Ihr з великої літери.", "*Unser* Haus. Ist das *Ihr* Koffer?"]],
   table=[["ich", "mein / meine"], ["du", "dein / deine"], ["er, es", "sein / seine"], ["sie", "ihr / ihre"], ["wir", "unser / unsere"], ["ihr", "euer / eure"], ["Sie", "Ihr / Ihre"]],
-  quiz=[["Das ist ___ Schwester (моя).", ["mein", "meine", "meinen"], 1, "die Schwester → meine", "die Schwester → meine"], ["Finn und ___ Vater.", ["ihr", "sein", "seine"], 1, "у Финна → sein", "у Фінна → sein"],
+  quiz=[["Das ist ___ Schwester {(моя)||(моя)}.", ["mein", "meine", "meinen"], 1, "die Schwester → meine", "die Schwester → meine"], ["Finn und ___ Vater.", ["ihr", "sein", "seine"], 1, "у Финна → sein", "у Фінна → sein"],
         ["Lea und ___ Bruder.", ["sein", "ihr", "ihre"], 1, "у Леи, der Bruder → ihr", "у Леї, der Bruder → ihr"], ["Ist das ___ Tasche, Frau Koch?", ["Ihre", "ihre", "deine"], 0, "вежливо → Ihre", "ввічливо → Ihre"],
-        ["Wo ist ___ Auto (наше)?", ["unser", "unsere", "euer"], 0, "das Auto → unser", "das Auto → unser"]]),
+        ["Wo ist ___ Auto {(наше)||(наше)}?", ["unser", "unsere", "euer"], 0, "das Auto → unser", "das Auto → unser"]]),
  dict(id="modal", lv="A1", t="können, müssen, möchten", ru="Модальные глаголы", uk="Модальні дієслова", cast=["igor", "nika"],
   lines=[[1, "«Я могу плавать» — ich kann schwimmen?", "«Я вмію плавати» — ich kann schwimmen?"],
          [0, "Да! Модальный глагол на втором месте, второй глагол — в конец, в инфинитиве.", "Так! Модальне дієслово на другому місці, друге — в кінець, в інфінітиві.", "Ich *kann* gut *schwimmen*."],
@@ -126,7 +127,7 @@ DE = [
          [0, "der и das → dem, die → der, во мн. ч. → den + -n.", "der і das → dem, die → der, у множині → den + -n.", "bei *der* Ärztin, mit *den* Kinder*n*"],
          [1, "А zum и zur?", "А zum і zur?"],
          [0, "Это сокращения: zu dem = zum, zu der = zur.", "Це скорочення: zu dem = zum, zu der = zur.", "Ich gehe *zum* Arzt und dann *zur* Post."]],
-  table=[["м. р.", "dem / einem"], ["ж. р.", "der / einer"], ["ср. р.", "dem / einem"], ["мн. ч.", "den … -n"]],
+  table=[["m", "dem / einem"], ["f", "der / einer"], ["n", "dem / einem"], ["Pl.", "den … -n"]],
   quiz=[["Ich fahre mit ___ Zug.", ["der", "dem", "den"], 1, "der Zug → mit dem", "der Zug → mit dem"], ["Sie wohnt bei ___ Oma.", ["der", "die", "dem"], 0, "die Oma → bei der", "die Oma → bei der"],
         ["Ich gehe ___ Bahnhof.", ["zur", "zum", "zu die"], 1, "der Bahnhof → zum", "der Bahnhof → zum"], ["Wir spielen mit den ___.", ["Kinder", "Kindern", "Kinds"], 1, "Dativ мн. ч. → -n", "Dativ мн. → -n"],
         ["Er kommt aus ___ Schweiz.", ["die", "der", "dem"], 1, "die Schweiz → aus der", "die Schweiz → aus der"]]),
@@ -136,11 +137,11 @@ DE = [
          [0, "Правильные: ge- + основа + -t. Неправильные часто -en.", "Правильні: ge- + основа + -t. Неправильні часто -en.", "machen → *gemacht*, sehen → *gesehen*"],
          [1, "А когда sein вместо haben?", "А коли sein замість haben?"],
          [0, "Когда движение из точки в точку или изменение: gehen, fahren, kommen, aufstehen.", "Коли рух з точки в точку чи зміна: gehen, fahren, kommen, aufstehen.", "Wir *sind* nach Wien *gefahren*."]],
-  table=[["haben", "gemacht, gekauft, gesehen, gegessen"], ["sein", "gegangen, gefahren, gekommen, aufgestanden"], ["без ge-", "-ieren: studiert; be-/ver-: bezahlt, verstanden"]],
+  table=[["haben", "gemacht, gekauft, gesehen, gegessen"], ["sein", "gegangen, gefahren, gekommen, aufgestanden"], ["{без ge-||без ge-}", "-ieren: studiert; be-/ver-: bezahlt, verstanden"]],
   quiz=[["Ich ___ ein Buch gelesen.", ["habe", "bin", "hat"], 0, "lesen — без движения → haben", "lesen — без руху → haben"], ["Sie ___ nach Hause gegangen.", ["hat", "ist", "haben"], 1, "движение → sein", "рух → sein"],
         ["Wir haben Pizza ___.", ["gegessen", "geessen", "essen"], 0, "essen → gegessen", "essen → gegessen"], ["Er hat Medizin ___.", ["gestudiert", "studiert", "studieren"], 1, "-ieren → без ge-", "-ieren → без ge-"],
         ["Ich bin um 7 Uhr ___.", ["aufgestanden", "geaufstanden", "aufgesteht"], 0, "отделяемая: auf-ge-standen", "відокремлюваний: auf-ge-standen"]]),
- dict(id="zeit", lv="A1", t="am, um, im — время", ru="Предлоги времени", uk="Прийменники часу", cast=["rosa", "malysh"],
+ dict(id="zeit", lv="A1", t="am, um, im: Zeit", ru="Предлоги времени", uk="Прийменники часу", cast=["rosa", "malysh"],
   lines=[[1, "Am Montag, um 8 Uhr, im Mai — почему разные?", "Am Montag, um 8 Uhr, im Mai — чому різні?"],
          [0, "um — точное время по часам.", "um — точний час за годинником.", "Der Kurs beginnt *um* 8 Uhr."],
          [0, "am — дни и части дня.", "am — дні й частини дня.", "*am* Montag, *am* Abend, *am* Wochenende"],
@@ -157,7 +158,7 @@ DE = [
          [0, "То же с dass, wenn, ob, obwohl.", "Те саме з dass, wenn, ob, obwohl.", "Ich glaube, dass er heute *kommt*."],
          [1, "А если два глагола?", "А якщо два дієслова?"],
          [0, "Спрягаемый — самый последний.", "Відмінюване — найостанніше.", "…, weil ich arbeiten *muss*."]],
-  table=[["weil", "потому что / бо"], ["dass", "что / що"], ["wenn", "если, когда / якщо, коли"], ["ob", "ли / чи"], ["obwohl", "хотя / хоча"]],
+  table=[["weil", "{потому что||бо}"], ["dass", "{что||що}"], ["wenn", "{если, когда||якщо, коли}"], ["ob", "{ли||чи}"], ["obwohl", "{хотя||хоча}"]],
   quiz=[["Ich lerne Deutsch, weil ich in Wien ___.", ["arbeite", "arbeite ich", "ich arbeite"], 0, "weil → глагол в конце", "weil → дієслово в кінці"],
         ["Er sagt, dass er keine Zeit ___.", ["hat", "haben", "hat er"], 0, "dass → глагол в конце", "dass → дієслово в кінці"],
         ["…, weil ich früh aufstehen ___.", ["muss", "müssen", "muss ich"], 0, "спрягаемый — последний", "відмінюване — останнє"],
@@ -194,7 +195,7 @@ EN = [
   lines=[[1, "Как спросить «Ты любишь кофе?»", "Як запитати «Ти любиш каву?»"], [0, "Ставим do впереди: Do you like coffee?", "Ставимо do попереду: Do you like coffee?", "*Do* you *like* coffee?"],
          [0, "С he, she, it — does, а глагол уже без -s!", "З he, she, it — does, а дієслово вже без -s!", "*Does* she *play* tennis?"],
          [1, "А «я не люблю»?", "А «я не люблю»?"], [0, "don't / doesn't + глагол без -s.", "don't / doesn't + дієслово без -s.", "I *don't* like it. He *doesn't* eat meat."]],
-  table=[["вопрос", "Do I/you/we/they …? · Does he/she/it …?"], ["нет", "I/you/we/they don't … · he/she/it doesn't …"]],
+  table=[["?", "Do I/you/we/they …? · Does he/she/it …?"], ["−", "I/you/we/they don't … · he/she/it doesn't …"]],
   quiz=[["___ you speak German?", ["Do", "Does", "Are"], 0, "you → do", "you → do"], ["___ he live here?", ["Do", "Does", "Is"], 1, "he → does", "he → does"],
         ["She doesn't ___ coffee.", ["drinks", "drink", "drinking"], 1, "после doesn't — без -s", "після doesn't — без -s"], ["We ___ work on Sundays.", ["don't", "doesn't", "aren't"], 0, "we → don't", "we → don't"],
         ["Does it ___ much?", ["cost", "costs", "costing"], 0, "после does — без -s", "після does — без -s"]]),
@@ -202,7 +203,7 @@ EN = [
   lines=[[1, "a или an?", "a чи an?"], [0, "По звуку: перед гласным звуком — an.", "За звуком: перед голосним звуком — an.", "*a* cat, *an* apple, *an* hour"],
          [0, "a/an — «один, какой-то», впервые. the — «тот самый», уже знаем.", "a/an — «один, якийсь», уперше. the — «той самий», уже знаємо.", "I have *a* dog. *The* dog is big."],
          [1, "А «I'm student»?", "А «I'm student»?"], [0, "Профессия — всегда с a/an: I'm a student.", "Професія — завжди з a/an: I'm a student.", "She's *an* engineer."]],
-  table=[["a", "a book, a university (звук ju)"], ["an", "an egg, an hour (h немая)"], ["the", "the sun, the door — известное"]],
+  table=[["a", "a book, a university {(звук ju)||(звук ju)}"], ["an", "an egg, an hour {(h не читается)||(h не читається)}"], ["the", "the sun, the door — {известное||відоме}"]],
   quiz=[["She's ___ doctor.", ["a", "an", "—"], 0, "профессия, согласный звук → a", "професія, приголосний звук → a"], ["I ate ___ orange.", ["a", "an", "the"], 1, "гласный звук → an", "голосний звук → an"],
         ["Close ___ door, please.", ["a", "an", "the"], 2, "известная дверь → the", "відомі двері → the"], ["It takes ___ hour.", ["a", "an", "the"], 1, "h не читается → an", "h не читається → an"],
         ["He goes to ___ university.", ["a", "an", "—"], 0, "звук ju → a", "звук ju → a"]]),
@@ -210,7 +211,7 @@ EN = [
   lines=[[1, "Один cat — два cats. А box?", "Один cat — два cats. А box?"], [0, "После -s, -x, -sh, -ch — -es.", "Після -s, -x, -sh, -ch — -es.", "box → box*es*, bus → bus*es*"],
          [0, "Согласная + y → -ies.", "Приголосна + y → -ies.", "city → cit*ies*, baby → bab*ies*"],
          [1, "А «два мужчины»?", "А «два чоловіки»?"], [0, "Есть особые: man → men, child → children, foot → feet.", "Є особливі: man → men, child → children, foot → feet.", "two *men*, three *children*"]],
-  table=[["-s", "cats, books"], ["-es", "boxes, buses, watches"], ["-ies", "cities, babies"], ["особые", "men, women, children, feet, teeth, mice"]],
+  table=[["-s", "cats, books"], ["-es", "boxes, buses, watches"], ["-ies", "cities, babies"], ["irregular", "men, women, children, feet, teeth, mice"]],
   quiz=[["one bus, two ___", ["buss", "buses", "busies"], 1, "-s → -es", "-s → -es"], ["one child, three ___", ["childs", "childrens", "children"], 2, "особая форма", "особлива форма"],
         ["one city, many ___", ["citys", "cities", "cityes"], 1, "согласная + y → -ies", "приголосна + y → -ies"], ["one man, two ___", ["men", "mans", "mens"], 0, "man → men", "man → men"],
         ["one book, five ___", ["books", "bookes", "book"], 0, "просто -s", "просто -s"]]),
@@ -224,7 +225,7 @@ EN = [
  dict(id="thereis", lv="A1", t="there is / there are", ru="Есть, находится", uk="Є, знаходиться", cast=["rosa", "malysh"],
   lines=[[1, "Как сказать «в комнате есть стол»?", "Як сказати «у кімнаті є стіл»?"], [0, "There is + один предмет.", "There is + один предмет.", "*There is* a table in the room."],
          [0, "There are + много.", "There are + багато.", "*There are* two chairs."], [1, "А вопрос?", "А питання?"], [0, "Is there…? Are there…?", "Is there…? Are there…?", "*Is there* a bank near here?"]],
-  table=[["один", "There is (There's) a…"], ["много", "There are some/two…"], ["?", "Is there…? Are there…?"], ["−", "There isn't… / There aren't any…"]],
+  table=[["1", "There is (There's) a…"], ["2+", "There are some/two…"], ["?", "Is there…? Are there…?"], ["−", "There isn't… / There aren't any…"]],
   quiz=[["___ a cat on the sofa.", ["There is", "There are", "It is"], 0, "один → there is", "один → there is"], ["___ three windows.", ["There is", "There are", "They are"], 1, "много → there are", "багато → there are"],
         ["___ a supermarket here?", ["Is there", "Are there", "There is"], 0, "вопрос, один → Is there", "питання, один → Is there"], ["There aren't ___ eggs.", ["some", "any", "a"], 1, "отрицание → any", "заперечення → any"],
         ["___ many people in the park?", ["Is there", "Are there", "There are"], 1, "вопрос, много → Are there", "питання, багато → Are there"]]),
@@ -240,7 +241,7 @@ EN = [
   lines=[[1, "«I work now» — так?", "«I work now» — так?"], [0, "Если прямо сейчас — am/is/are + -ing.", "Якщо просто зараз — am/is/are + -ing.", "I*'m working* now."],
          [0, "Привычка — Present Simple, сейчас — Continuous.", "Звичка — Present Simple, зараз — Continuous.", "I usually *walk*, but today I*'m taking* the bus."],
          [1, "А как -ing пишется?", "А як -ing пишеться?"], [0, "make → making, run → running, lie → lying.", "make → making, run → running, lie → lying.", "She *is running*."]],
-  table=[["I", "am working"], ["he/she/it", "is working"], ["we/you/they", "are working"], ["сейчас", "now, at the moment, look!"]],
+  table=[["I", "am working"], ["he/she/it", "is working"], ["we/you/they", "are working"], ["{сейчас||зараз}", "now, at the moment, look!"]],
   quiz=[["Look! It ___.", ["rains", "is raining", "raining"], 1, "прямо сейчас → is raining", "просто зараз → is raining"], ["They ___ football at the moment.", ["play", "are playing", "plays"], 1, "at the moment → Continuous", "at the moment → Continuous"],
         ["I usually ___ tea.", ["drink", "am drinking", "drinking"], 0, "привычка → Simple", "звичка → Simple"], ["She is ___ a letter.", ["writeing", "writing", "writting"], 1, "write → writing", "write → writing"],
         ["What ___ you doing?", ["are", "do", "is"], 0, "you → are", "you → are"]]),
@@ -248,7 +249,7 @@ EN = [
   lines=[[1, "Вчера я играл — «I play yesterday»?", "Учора я грав — «I play yesterday»?"], [0, "Правильные глаголы: + -ed.", "Правильні дієслова: + -ed.", "I *played* yesterday."],
          [0, "Неправильные — своя форма, учим: go → went, see → saw.", "Неправильні — своя форма, вчимо: go → went, see → saw.", "We *went* to the cinema."],
          [1, "А вопрос?", "А питання?"], [0, "did + глагол без -ed: Did you go? I didn't go.", "did + дієслово без -ed: Did you go? I didn't go.", "*Did* you *see* it? I *didn't see* it."]],
-  table=[["+ -ed", "worked, played, stopped, studied"], ["неправ.", "go-went, see-saw, have-had, buy-bought, eat-ate"], ["?", "Did you…?"], ["−", "didn't + глагол"]],
+  table=[["+ -ed", "worked, played, stopped, studied"], ["irregular", "go-went, see-saw, have-had, buy-bought, eat-ate"], ["?", "Did you…?"], ["−", "didn't + verb"]],
   quiz=[["I ___ TV last night.", ["watch", "watched", "watching"], 1, "прошлое → -ed", "минуле → -ed"], ["She ___ to Paris last year.", ["goed", "went", "go"], 1, "go → went", "go → went"],
         ["___ you call him?", ["Did", "Do", "Were"], 0, "вопрос в прошлом → did", "питання в минулому → did"], ["We didn't ___ anything.", ["buy", "bought", "buyed"], 0, "после didn't — начальная форма", "після didn't — початкова форма"],
         ["He ___ a new phone.", ["buyed", "bought", "buy"], 1, "buy → bought", "buy → bought"]]),
@@ -263,20 +264,82 @@ EN = [
   lines=[[1, "Как сказать «выше» и «самый высокий»?", "Як сказати «вищий» і «найвищий»?"], [0, "Короткие слова: -er и the -est.", "Короткі слова: -er і the -est.", "tall → tall*er* → the tall*est*"],
          [0, "Длинные: more и the most.", "Довгі: more і the most.", "*more* interesting, *the most* beautiful"],
          [1, "А «лучше»?", "А «краще»?"], [0, "Особые: good → better → the best, bad → worse → the worst.", "Особливі: good → better → the best, bad → worse → the worst.", "This is *the best* day!"]],
-  table=[["короткие", "cheap → cheaper → the cheapest; big → bigger → the biggest"], ["длинные", "expensive → more expensive → the most expensive"], ["особые", "good-better-best, bad-worse-worst, far-further-furthest"]],
+  table=[["short", "cheap → cheaper → the cheapest; big → bigger → the biggest"], ["long", "expensive → more expensive → the most expensive"], ["irregular", "good-better-best, bad-worse-worst, far-further-furthest"]],
   quiz=[["My bag is ___ than yours.", ["big", "bigger", "biggest"], 1, "сравнение → -er", "порівняння → -er"], ["This is ___ book in the shop.", ["the most interesting", "more interesting", "interestinger"], 0, "длинное + самый → the most", "довге + най- → the most"],
         ["Today is ___ than yesterday.", ["gooder", "better", "best"], 1, "good → better", "good → better"], ["Ann is ___ girl in class.", ["the tallest", "taller", "the most tall"], 0, "короткое → the -est", "коротке → the -est"],
         ["It's ___ than I thought.", ["more expensive", "expensiver", "most expensive"], 0, "длинное → more", "довге → more"]]),
 ]
 
 
+LV = ["A1", "A2", "B1", "B2", "C1", "C2"]
+CYR = re.compile("[А-Яа-яЁёІіЇїЄєҐґ]")
+
+
+def one_lang_ok(t):
+    """В t, таблице, заданиях и вариантах кириллица только внутри {ru||uk}."""
+    cells = [t["t"]] + [c for r in t["table"] for c in r] + [q[0] for q in t["quiz"]] + [o for q in t["quiz"] for o in q[1]]
+    bad = [c for c in cells if CYR.search(re.sub(r"\{[^{}]*\|\|[^{}]*\}", "", c))]
+    assert not bad, (t["id"], bad)
+
+
+PUNCT = ".,!?;:—–«»„“”\"()"
+
+
+def tok(w):
+    return w.strip(PUNCT)
+
+
+def parse_drill(tid, facets, src):
+    """строки g|e|o (формат — tools/gram_drill_de.py) → список заданий для words/gram.js"""
+    out = []
+    for ln in [x for x in src.strip().splitlines() if x.strip()]:
+        p = ln.split("|"); k = p[0]
+        if k == "g":
+            _, s, ans, hint, f = p
+            for alt in ans.split("/"):
+                assert s.count("___") == len(alt.split("…")), (tid, ln)
+            out.append(["g", s, ans, "" if hint == "—" else hint, int(f)])
+        elif k == "e":
+            _, s, bad, good, f = p
+            assert [tok(w) for w in s.split()].count(bad) == 1, (tid, ln)
+            out.append(["e", s, bad, "" if good == "—" else good, int(f)])
+        elif k == "o":
+            _, pre, rest, f, *alt = p
+            assert len(rest.split()) >= 2, (tid, ln)
+            alts = alt[0].split(";") if alt else []
+            body = lambda x: x.rstrip(".!?").split()
+            for a in alts: assert sorted(body(a)) == sorted(body(rest)) and a[-1] == rest[-1], (tid, ln)
+            out.append(["o", pre, rest, int(f), alts])
+        else:
+            raise AssertionError((tid, ln))
+        assert 0 <= out[-1][4 if k != "o" else 3] < len(facets), (tid, ln)
+    used = {d[4] if d[0] != "o" else d[3] for d in out}
+    assert used == set(range(len(facets))), (tid, "грани без заданий", set(range(len(facets))) - used)
+    return out
+
+
 def main():
-    for tl, data in (("de", DE), ("en", EN)):
+    from gram_more import DE_MORE, EN_MORE
+    from gram_drill_de import DRILL_DE
+    from gram_drill_en import DRILL_EN
+    for tl, data, drill in (("de", DE + DE_MORE, DRILL_DE), ("en", EN + EN_MORE, DRILL_EN)):
+        assert set(drill) == {t["id"] for t in data}, (tl, set(drill) ^ {t["id"] for t in data})
+        for t in data:
+            facets, src = drill[t["id"]]
+            t["facets"] = [list(f) for f in facets]
+            t["drill"] = parse_drill(t["id"], facets, src)
+            bad = [f[0] for f in facets if CYR.search(f[0])] + [d[1] for d in t["drill"] if CYR.search(d[1])]
+            assert not bad, (t["id"], bad)
+        ids = [t["id"] for t in data]
+        assert len(ids) == len(set(ids)), tl
         for t in data:
             assert len(t["quiz"]) == 5 and all(0 <= q[2] < len(q[1]) for q in t["quiz"]), t["id"]
+            assert t["lv"] in LV and len(t["cast"]) == 2, t["id"]
+            one_lang_ok(t)
+        data = sorted(data, key=lambda t: LV.index(t["lv"]))
         os.makedirs("words/data/gram", exist_ok=True)
         json.dump(data, open(f"words/data/gram/{tl}.json", "w"), ensure_ascii=False, separators=(",", ":"))
-        print(tl, len(data), "тем")
+        print(tl, len(data), "тем", {l: sum(t["lv"] == l for t in data) for l in LV}, "заданий в тренировках:", sum(len(t["drill"]) for t in data))
 
 
 if __name__ == "__main__":
