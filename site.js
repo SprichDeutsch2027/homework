@@ -9,14 +9,14 @@
   const BASE = me ? me.src.replace(/site\.js(\?.*)?$/, "") : "/homework/";
   const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } };
   const lang = () => { const dl = document.documentElement.lang;                      // тесты ДЗ — на своём языке страницы
-    if (!/\/words\//.test(location.pathname) && (dl === "ru" || dl === "uk") && (/\/lessons\//.test(location.pathname) || !/\/((index|stats)\.html)?$/.test(location.pathname))) return dl;   // тест ДЗ — на языке теста
+    if (!/\/words\//.test(location.pathname) && (dl === "ru" || dl === "uk") && (/\/lessons\//.test(location.pathname) || !/\/((index|stats|basket)\.html)?$/.test(location.pathname))) return dl;   // тест ДЗ — на языке теста
     return LS("wr_ui_l") === "ru" ? "ru" : "uk" };
   const T = {
-    uk: { langC: "УКР", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", train: "Тренажер", tx: "Тексти", read: "Чтиво", goethe: "Ґете", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка" },
-    ru: { langC: "РУС", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", train: "Тренажёр", tx: "Тексты", read: "Чтиво", goethe: "Гёте", gram: "Грамматика", hw: "Уроки", hide: "Скрыть", more: "Ещё подсказка" } };
-  const SEC = [["train", "words/#/"], ["tx", "words/#/tx"], ["read", "words/#/read"], ["goethe", "words/#/goethe"], ["gram", "words/#/gram"], ["hw", "index.html#hw"], ["stats", "stats.html"]];
+    uk: { langC: "УКР", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", basket: "Кошик", train: "Тренажер", tx: "Тексти", read: "Чтиво", goethe: "Ґете", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка" },
+    ru: { langC: "РУС", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", basket: "Корзинка", train: "Тренажёр", tx: "Тексты", read: "Чтиво", goethe: "Гёте", gram: "Грамматика", hw: "Уроки", hide: "Скрыть", more: "Ещё подсказка" } };
+  const SEC = [["train", "words/#/"], ["tx", "words/#/tx"], ["read", "words/#/read"], ["goethe", "words/#/goethe"], ["gram", "words/#/gram"], ["hw", "index.html#hw"], ["basket", "basket.html"], ["stats", "stats.html"]];
   /* цвет раздела = цвет уровня A1…C2; значки — линии 24×24 */
-  const COL = { train: "#0E9F78", tx: "#0B8FD0", read: "#B87500", goethe: "#E8641B", gram: "#DC3F5B", hw: "#7357F6", stats: "#1C2238" };
+  const COL = { train: "#0E9F78", tx: "#0B8FD0", read: "#B87500", goethe: "#E8641B", gram: "#DC3F5B", hw: "#7357F6", basket: "#0F8B8D", stats: "#1C2238" };
   const ICO = {
     train: '<rect x="3" y="7" width="13" height="14" rx="2.5"/><path d="M8 3.5h10.5A2.5 2.5 0 0 1 21 6v11"/><path d="M7 12.5h5M7 16h3"/>',
     tx: '<path d="M4 6a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 6v8a2.5 2.5 0 0 1-2.5 2.5H10L5.5 20.5v-4A1.5 1.5 0 0 1 4 15z"/><path d="M8 8.5h8M8 12h5"/>',
@@ -24,6 +24,8 @@
     goethe: '<circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4 7.2 21l4.8-2.6 4.8 2.6-1.4-7.6"/>',
     gram: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><path d="M17 13.5v7M13.5 17h7"/>',
     hw: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="m9 9.6 1.8 1.8 3.6-3.7"/>',
+    basket: '<path d="M3.5 9.5h17l-1.6 9.2a2 2 0 0 1-2 1.8H7.1a2 2 0 0 1-2-1.8z"/><path d="m8 9.5 3-6M16 9.5l-3-6M9.5 13.5v3.5M14.5 13.5v3.5"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.8 4-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/>',
     stats: '<path d="M3.5 20.5h17"/><path d="M6.5 17v-5M11 17V6.5M15.5 17v-7.5M20 17v-3"/>' };
   const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
   const LOGO = `<svg class="sb-logo" viewBox="0 0 26 22" aria-hidden="true">${["train", "tx", "read", "goethe", "gram", "hw"].map((k, i) => `<rect x="${i * 4.4}" y="${18 - i * 3.4}" width="3.6" height="${4 + i * 3.4}" rx="1.4" fill="${COL[k]}"/>`).join("")}</svg>`;
@@ -41,19 +43,21 @@
       if (a[0] === "map") return { sec: "train", key: "map" };
       return { sec: "train", key: "train" };
     }
-    if (/\/stats\.html$/.test(p)) return { sec: "stats", key: null };          // на странице свои герои
+    if (/\/stats\.html$/.test(p)) return { sec: "stats", key: null };
+    if (/\/basket\.html$/.test(p)) return { sec: "basket", key: "basket" };          // на странице свои герои
     if (/\/lessons\//.test(p)) return { sec: /\/lessons\/dtz/i.test(p) ? "goethe" : "hw", key: /\/lessons\/[^/]+\/(index\.html)?$/.test(p) ? "lesson" : "lpart" };   // уроки: страница урока и его части
     if (/\/(index\.html)?$/.test(p) || p.endsWith("/homework")) return { sec: location.hash === "#hw" ? "hw" : "", key: location.hash === "#hw" ? "hw" : "hub" };
     return { sec: "hw", key: "test" };
   }
   /* персонаж раздела и его реплики (коротко, по-человечески) */
-  const WHO = { train: "lyuda", tx: "rosa", read: "irina", goethe: "igor", gram: "nika", hw: "vitya", hub: "danya" };
+  const WHO = { basket: "lyuda", train: "lyuda", tx: "rosa", read: "irina", goethe: "igor", gram: "nika", hw: "vitya", hub: "danya" };
   const TIPS = {
     uk: {
       hub: ["Привіт! Я Даня. Нагорі — усі розділи, звідки завгодно можна перейти в будь-який.", "Почни з Тренажера: слова теми — з малюнками й озвучкою.", "Двічі клацни чи торкнись будь-якого німецького слова на сайті — воно ляже в кошик унизу, а звідти — у тренажер."],
       train: ["Я Люда. Тут вчимо слова тем: знайомство, вибір з трьох, «скажи», «напиши».", "Одна велика кнопка — і йдемо далі. Рівень можна підкрутити перемикачем."],
       map: ["Це карта тем. Зелене — пройдено, далі — наступна тема."],
       own: ["Тут твої слова з Чтива й фрази з текстів — тренуються так само, як слова тем."],
+      basket: ["Це твій Кошик: слово, переклад і приклад. Слова сюди кладе кнопка «Залишити в кошику».", "Двічі торкнись слова на будь-якій сторінці — і воно в кошику внизу. Звідси — у тренажер, PDF або копія."],
       pick: ["Тут слова, які ти зібрав подвійним дотиком на сторінках сайту.", "Немає перекладу? Впиши його сам — і слово піде в тренування."],
       read: ["Я Ірина. Встав будь-який текст або сфотографуй сторінку — розкладу слова за рівнями.", "Збережені тексти лежать тут, відкривай будь-коли."],
       "read-new": ["Встав текст або натисни 📷 — я вирівняю фото й прочитаю.", "Після фото перевір текст: камера іноді помиляється."],
@@ -74,6 +78,7 @@
       train: ["Я Люда. Здесь учим слова тем: знакомство, выбор из трёх, «скажи», «напиши».", "Одна большая кнопка — и идём дальше. Уровень можно подкрутить переключателем."],
       map: ["Это карта тем. Зелёное — пройдено, дальше — следующая тема."],
       own: ["Здесь твои слова из Чтива и фразы из текстов — тренируются так же, как слова тем."],
+      basket: ["Это твоя Корзинка: слово, перевод и пример. Слова сюда кладёт кнопка «Оставить в корзине».", "Дважды тапни слово на любой странице — и оно в корзинке внизу. Отсюда — в тренажёр, PDF или копия."],
       pick: ["Здесь слова, которые ты собрал двойным тапом на страницах сайта.", "Нет перевода? Впиши его сам — и слово пойдёт в тренировку."],
       read: ["Я Ирина. Вставь любой текст или сфоткай страницу — разложу слова по уровням.", "Сохранённые тексты лежат здесь, открывай когда угодно."],
       "read-new": ["Вставь текст или нажми 📷 — я выровняю фото и прочитаю.", "После фото проверь текст: камера иногда ошибается."],
@@ -90,15 +95,19 @@
       lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=1", BASE + "site.css?v=13"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l) });
+  [BASE + "fonts/fonts.css?v=1", BASE + "site.css?v=15"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l) });
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
   let tipN = 0, lastKey = null;
+  const accBtn = () => { const a = (() => { try { return JSON.parse(localStorage.getItem("sd_acc") || "null") } catch (e) { return null } })(), t = lang() === "ru" ? "Войти" : "Увійти";
+    return a && a.nick ? `<button class="sb-acc on" type="button" title="${escH(a.nick)}" aria-label="${escH(a.nick)}"><span>${escH(a.nick.slice(0, 1).toUpperCase())}</span><b>${escH(a.nick)}</b></button>`
+      : `<button class="sb-acc" type="button" title="${t}" aria-label="${t}">${svg("user")}<b>${t}</b></button>` };
   function drawBar() {
     const w = where(), t = T[lang()];
     bar.innerHTML = `<div class="sb-dock"><a class="sb-brand" href="${BASE}" aria-label="Sprich Deutsch">${LOGO}<b>Sprich<br>Deutsch</b></a><div class="sb-tabs">${SEC.map(([k, href]) =>
-      `<a class="sb-tab${w.sec === k ? " on" : ""}" data-k="${k}" style="--c:${COL[k]}" href="${BASE}${href}" title="${t[k]}"${w.sec === k ? ' aria-current="page"' : ""}>${svg(k)}<span>${t[k]}</span></a>`).join("")}</div>${/^(test|lesson|lpart)$/.test(w.key) ? "" :
+      `<a class="sb-tab${w.sec === k ? " on" : ""}" data-k="${k}" style="--c:${COL[k]}" href="${BASE}${href}" title="${t[k]}"${w.sec === k ? ' aria-current="page"' : ""}>${svg(k)}<span>${t[k]}</span></a>`).join("")}</div>${accBtn()}${/^(test|lesson|lpart)$/.test(w.key) ? "" :
       `<button class="sb-lang" type="button" title="${t.langT}" aria-label="${t.langT}">${t.langC}</button>`}</div>`;
+    const ab = bar.querySelector(".sb-acc"); if (ab) ab.onclick = () => accOpen();
     const lb = bar.querySelector(".sb-lang");
     if (lb) lb.onclick = () => { const nl = lang() === "ru" ? "uk" : "ru"; LS("wr_ui_l", nl);
       if (window.appSetLang) window.appSetLang(nl); else location.reload() };   // язык интерфейса = родной язык ученика
@@ -109,7 +118,7 @@
     document.querySelectorAll("[data-ru-aria]").forEach(e => { if (e.dataset.ukAria === undefined) e.dataset.ukAria = e.getAttribute("aria-label") || ""; e.setAttribute("aria-label", lang() === "ru" ? e.dataset.ruAria : e.dataset.ukAria) });
     if (!/^(test|lesson|lpart)$/.test(w.key)) R.lang = lang();
   }
-  window.siteIcon = svg; window.siteColor = COL;
+  window.siteIcon = svg; window.siteColor = COL; window.siteLang = () => lang();
   function drawGuide(open) {
     const w = where(); if (!w.key || (w.key === "hw" && document.querySelector(".hwstage"))) { g.innerHTML = ""; return }
     const tips = TIPS[lang()][w.key] || [], who = WHO[w.key.split("-")[0]] || WHO[w.sec] || "danya", t = T[lang()];
@@ -310,9 +319,11 @@
      и перевод (словарь Чтива) и кладёт их в раздел «Мои слова» (#/own/pick). Кириллицу и поля ввода не трогаем. */
   const BK = {
     uk: { title: "Кошик", how: "Двічі торкнись слова — і воно тут", send: "✓ У тренажер", clear: "Очистити", del: "Прибрати", fold: "Згорнути", open: "Розгорнути",
+          keep: "Залишити в кошику", kept: n => `✓ У Кошику: ${n}`, openB: "Відкрити →",
           sent: n => `✓ У тренажері: ${n}`, sentWait: "✓ Слова чекають у тренажері", login: "Увійди в тренажер під своїм ніком — слова підтягнуться самі.",
           go: "Вчити →", have: "вже в кошику", other: "англійські — у профілі з англійською", full: "Кошик повний (60)" },
     ru: { title: "Корзинка", how: "Дважды тапни слово — и оно здесь", send: "✓ В тренажёр", clear: "Очистить", del: "Убрать", fold: "Свернуть", open: "Развернуть",
+          keep: "Оставить в корзине", kept: n => `✓ В Корзинке: ${n}`, openB: "Открыть →",
           sent: n => `✓ В тренажёре: ${n}`, sentWait: "✓ Слова ждут в тренажёре", login: "Войди в тренажёр под своим ником — слова подтянутся сами.",
           go: "Учить →", have: "уже в корзинке", other: "английские — в профиле с английским", full: "Корзинка полна (60)" } };
   const CPY = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="12.5" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6.5A2.5 2.5 0 0 0 4 6v8.5A2.5 2.5 0 0 0 6.5 17h2"/></svg>';
@@ -421,14 +432,15 @@
       ? `<button class="sbk-pill" type="button" title="${t.open}">🧺 <b>${list.length}</b></button>`
       : `<div class="sbk-top"><b>🧺 ${t.title}</b>${list.length ? `<small>${list.length}</small>` : ""}<span class="sbk-sp"></span>${list.length ? `<button class="sbk-fold" type="button" title="${t.fold}" aria-label="${t.fold}">▾</button>` : ""}</div>` +
         (list.length ? `<div class="sbk-chips">${list.map((o, i) => `<span class="sbk-chip" data-i="${i}" lang="${o.tl}"${o.tr && o.tr[lang()] ? ` title="${escH(o.tr[lang()])}"` : ""}>${escH(o.w)}${o.tr && o.tr[lang()] ? `<small>${escH(o.tr[lang()].split(/[,;]/)[0])}</small>` : ""}${mixed ? `<i>${o.tl.toUpperCase()}</i>` : ""}<button type="button" data-x="${i}" title="${t.del}" aria-label="${t.del}: ${escH(o.w)}">✕</button></span>`).join("")}</div>
-        <div class="sbk-act"><button class="sbk-send" type="button">${t.send}</button><span class="sbk-tools"><button class="sbk-ico" data-a="copy" type="button" title="${EXT[lang()].copy}" aria-label="${EXT[lang()].copy}">${CPY}</button><button class="sbk-ico" data-a="pdf" type="button" title="${EXT[lang()].pdf}" aria-label="${EXT[lang()].pdf}">${DL}PDF</button><button class="sbk-ico" data-a="prn" type="button" title="${EXT[lang()].prn}" aria-label="${EXT[lang()].prn}">${PRN}</button><button class="sbk-clr" type="button">${t.clear}</button></span></div>` : "") +
-        (bkMsg ? `<div class="sbk-msg">${escH(bkMsg.m)}${bkMsg.link ? ` <a href="${BASE}words/#/own/pick">${t.go}</a>` : ""}</div>` : list.length ? "" : "");
+        <div class="sbk-act"><button class="sbk-keep" type="button">${svg("basket")}${t.keep}</button><button class="sbk-send" type="button">${t.send}</button><span class="sbk-tools"><button class="sbk-ico" data-a="copy" type="button" title="${EXT[lang()].copy}" aria-label="${EXT[lang()].copy}">${CPY}</button><button class="sbk-ico" data-a="pdf" type="button" title="${EXT[lang()].pdf}" aria-label="${EXT[lang()].pdf}">${DL}PDF</button><button class="sbk-ico" data-a="prn" type="button" title="${EXT[lang()].prn}" aria-label="${EXT[lang()].prn}">${PRN}</button><button class="sbk-clr" type="button">${t.clear}</button></span></div>` : "") +
+        (bkMsg ? `<div class="sbk-msg">${escH(bkMsg.m)}${bkMsg.link ? ` <a href="${bkMsg.link === "basket" ? BASE + "basket.html" : BASE + "words/#/own/pick"}">${bkMsg.link === "basket" ? t.openB : t.go}</a>` : ""}</div>` : list.length ? "" : "");
     const q = s => bk.querySelector(s);
     if (q(".sbk-pill")) q(".sbk-pill").onclick = () => { bkFold(false); bkDraw() };
     if (q(".sbk-fold")) q(".sbk-fold").onclick = () => { bkFold(true); bkDraw() };
     bk.querySelectorAll("[data-x]").forEach(b => b.onclick = () => { const l = jget("sd_basket"); l.splice(+b.dataset.x, 1); jset("sd_basket", l); bkDraw() });
     if (q(".sbk-clr")) q(".sbk-clr").onclick = () => { jset("sd_basket", []); bkMsg = null; bkDraw() };
     if (q(".sbk-send")) q(".sbk-send").onclick = bkSend;
+    if (q(".sbk-keep")) q(".sbk-keep").onclick = bkKeep;
     const rows = async () => { const l = jget("sd_basket"); await Promise.all(l.filter(o => !o.tr).map(bkTr)); return jget("sd_basket").map(bkRow) };
     if (q('[data-a="copy"]')) q('[data-a="copy"]').onclick = async () => { const e = EXT[lang()]; bkSay(await copyText(wordsText(e.title, await rows())) ? e.copied : e.noCopy) };
     if (q('[data-a="pdf"]')) q('[data-a="pdf"]').onclick = async () => { const e = EXT[lang()]; bkSay(e.making);
@@ -437,6 +449,18 @@
     requestAnimationFrame(() => { pad.style.height = bk.hidden ? "0" : (bk.offsetHeight + 24) + "px" });
   }
   /* подтверждение: корзинка → входящие тренажёра (wr_inbox); в тренажёре — сразу в «Мои слова» */
+  /* «Оставить в корзине»: слова — в Корзинку вошедшего ученика (облако); без входа — сначала вход, потом сохраняем сами */
+  async function bkKeep() {
+    const t = BK[lang()];
+    if (!accGet()) { try { sessionStorage.setItem("sd_keep", "1") } catch (e) { } accOpen("login", AT[lang()].needKeep); return }
+    try { sessionStorage.removeItem("sd_keep") } catch (e) { }
+    let list = jget("sd_basket"); if (!list.length) return;
+    await Promise.all(list.filter(o => !o.tr).map(bkTr)); list = jget("sd_basket");
+    const sv = saved(); let n = 0;
+    list.forEach(o => { if (!sv.some(x => same(x, o))) { sv.push({ w: o.w, lem: o.lem || "", tr: o.tr || { ru: "", uk: "" }, ex: o.ex || "", tl: o.tl, at: Date.now(), src: document.title.slice(0, 80) }); n++ } });
+    jset("sd_saved", sv); jset("sd_basket", []); accPut("basket", sv);
+    bkSay(t.kept(sv.length), "basket"); window.dispatchEvent(new CustomEvent("sd-acc-data"));
+  }
   async function bkSend() {
     const t = BK[lang()], list = jget("sd_basket"); if (!list.length) return;
     const box = jget("wr_inbox"); list.forEach(o => { if (!box.some(b => same(b, o))) box.push(o) }); jset("wr_inbox", box); jset("sd_basket", []);
@@ -460,6 +484,8 @@
   function bkInit() {
     document.body.appendChild(pad); document.body.appendChild(bk); bkDraw();
     jget("sd_basket").filter(o => !o.tr).forEach(o => bkTr(o));
+    let k = null; try { k = sessionStorage.getItem("sd_keep") } catch (e) { }
+    if (k && accGet() && jget("sd_basket").length) setTimeout(bkKeep, 300);
     document.addEventListener("dblclick", e => pickAt(e.clientX, e.clientY, e.target));
     document.addEventListener("touchend", e => {
       if (e.touches.length || e.changedTouches.length !== 1) { lastTap = null; return }
@@ -470,10 +496,172 @@
     document.addEventListener("touchmove", () => { lastTap = null }, { passive: true });
     addEventListener("storage", e => { if (e.key === "sd_basket") bkDraw() });     // другая вкладка
   }
+  /* ---- 👤 Учётная запись: ник + пароль (Code.gs v8). Вход по желанию: без него всё работает на этом устройстве.
+     С входом в облаке хранятся прогресс тренажёра, «Корзинка», пройденные уроки и черновики домашек.
+     localStorage sd_acc = {nick, tok}; window.siteAcc — API для тренажёра, корзинки и тестов. ---- */
+  const ACC_EP = "https://script.google.com/macros/s/AKfycbyZrV1bz35yxbLZMEaNNCXC7BvaMmYV6dFYiTEX8qKbhrqB3rgSpaUmAg2FnjohKwxO/exec", ACC_TK = "61319aa1a62c";
+  const AT = {
+    uk: { btn: "Увійти", login: "Вхід", reg: "Реєстрація", nick: "Нік", pass: "Пароль", pass2: "Пароль ще раз", go: "Увійти", make: "Зареєструватися",
+          toReg: "Немає облікового запису? Зареєструватися", toLogin: "Вже є обліковий запис? Увійти", why: "Увійди — і прогрес, слова в Кошику й домашки збережуться на будь-якому пристрої.",
+          note: "Пароль зберігається зашифрованим. Забув пароль — напиши викладачу.", out: "Вийти", hi: n => `Привіт, ${n}!`, me: "Мій прогрес",
+          lessons: "Пройдені уроки (надіслано домашку)", noLessons: "Поки немає — надішли домашку уроку, і він з'явиться тут.", basket: "Кошик", train: "Тренажер", words: "слів",
+          wait: "Зачекай…", close: "Закрити", same: "Паролі не збігаються",
+          err: { nick: "Нік: 2–30 літер або цифр", pass: "Пароль: щонайменше 6 символів", taken: "Цей нік уже зайнятий — увійди або обери інший", nouser: "Такого ніка немає — зареєструйся",
+                 wrong: "Неправильний пароль", soon: "Вхід запрацює зовсім скоро — сервер оновлюється. Спробуй пізніше.", locked: "Забагато спроб — зачекай 15 хвилин", session: "Вхід застарів — увійди ще раз", net: "Немає зв'язку із сервером — спробуй пізніше" },
+          needKeep: "Увійди, щоб слова залишилися у твоєму Кошику" },
+    ru: { btn: "Войти", login: "Вход", reg: "Регистрация", nick: "Ник", pass: "Пароль", pass2: "Пароль ещё раз", go: "Войти", make: "Зарегистрироваться",
+          toReg: "Нет учётной записи? Зарегистрироваться", toLogin: "Уже есть учётная запись? Войти", why: "Войди — и прогресс, слова в Корзинке и домашки сохранятся на любом устройстве.",
+          note: "Пароль хранится зашифрованным. Забыл пароль — напиши преподавателю.", out: "Выйти", hi: n => `Привет, ${n}!`, me: "Мой прогресс",
+          lessons: "Пройденные уроки (отправлена домашка)", noLessons: "Пока нет — отправь домашку урока, и он появится здесь.", basket: "Корзинка", train: "Тренажёр", words: "слов",
+          wait: "Подожди…", close: "Закрыть", same: "Пароли не совпадают",
+          err: { nick: "Ник: 2–30 букв или цифр", pass: "Пароль: минимум 6 символов", taken: "Этот ник уже занят — войди или выбери другой", nouser: "Такого ника нет — зарегистрируйся",
+                 wrong: "Неверный пароль", soon: "Вход заработает совсем скоро — сервер обновляется. Попробуй позже.", locked: "Слишком много попыток — подожди 15 минут", session: "Вход устарел — войди ещё раз", net: "Нет связи с сервером — попробуй позже" },
+          needKeep: "Войди, чтобы слова остались в твоей Корзинке" } };
+  const accGet = () => { try { const a = JSON.parse(LS("sd_acc") || "null"); return a && a.nick && a.tok ? a : null } catch (e) { return null } };
+  /* сервер с учётными записями (Code.gs v8)? Старый v7 принял бы вход за результат теста — поэтому сначала спрашиваем версию */
+  let accVer = null;
+  const accReady = () => accVer || (accVer = fetch(ACC_EP + "?v=1").then(r => r.json()).then(j => !!(j && j.v >= 8)).catch(() => { accVer = null; return false }));
+  async function accCall(o) {
+    const r = await fetch(ACC_EP, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ token: ACC_TK }, o)) });
+    const t = await r.text(); try { return JSON.parse(t) } catch (e) { throw new Error("net") }
+  }
+  /* данные учётной записи: ключи wr_de, wr_en, basket, lessons, hw_<id>; значения — строки (JSON) */
+  async function accData(keys) {
+    const a = accGet(); if (!a) return null;
+    const r = await accCall({ type: "get", tok: a.tok, keys });
+    if (!r.ok) { if (r.err === "session") accDrop(true); return null }
+    return r.data || {};
+  }
+  const putQ = {};
+  function accPut(key, val, extra) {          // запись без ожидания; подряд идущие записи одного ключа склеиваются
+    const a = accGet(); if (!a) return Promise.resolve(false);
+    const body = typeof val === "string" ? val : JSON.stringify(val);
+    clearTimeout(putQ[key]);
+    return new Promise(res => { putQ[key] = setTimeout(() => accCall(Object.assign({ type: "put", tok: a.tok, key, data: body }, extra || {}))
+      .then(r => { if (r && r.err === "session") accDrop(true); res(!!(r && r.ok)) }).catch(() => res(false)), 400) });
+  }
+  const jparse = (s, d) => { try { return s ? JSON.parse(s) : d } catch (e) { return d } };
+  const saved = () => jget("sd_saved");                 // «Корзинка» вошедшего ученика (копия облака)
+  const lessonsDone = () => jparse(LS("sd_lessons"), {}) || {};
+  async function accSync() {                             // при загрузке страницы (не чаще раза в минуту): корзинка и уроки из облака
+    const a = accGet(); if (!a) return;
+    let t0 = 0; try { t0 = +sessionStorage.getItem("sd_acc_sync") || 0 } catch (e) { }
+    if (Date.now() - t0 < 60000) return;
+    try { sessionStorage.setItem("sd_acc_sync", String(Date.now())) } catch (e) { }
+    const d = await accData(["basket", "lessons"]).catch(() => null); if (!d) return;
+    const b = jparse(d.basket, null), l = jparse(d.lessons, null);
+    if (b) jset("sd_saved", b);
+    if (l) LS("sd_lessons", JSON.stringify(l));
+    window.dispatchEvent(new CustomEvent("sd-acc-data"));
+  }
+  /* выход: на этом устройстве не остаётся ничего от ученика (общий компьютер в классе) */
+  function accDrop(expired) {
+    const a = accGet(); if (a && !expired) accCall({ type: "logout", tok: a.tok }).catch(() => { });
+    try {
+      const nick = a && a.nick, hw = jget("sd_hwkeys");
+      ["sd_acc", "sd_basket", "sd_saved", "sd_lessons", "sd_hwkeys", "wr_inbox", "sd_keep"].forEach(k => localStorage.removeItem(k));
+      hw.forEach(k => localStorage.removeItem(k));
+      if (nick) { ["wr_" + nick, "wr_en_" + nick].forEach(k => localStorage.removeItem(k));
+        Object.keys(localStorage).filter(k => k.startsWith(`wr_docs_${nick}_`) || k.startsWith("sd_hwat_")).forEach(k => localStorage.removeItem(k));
+        if (localStorage.getItem("wr_cur") === nick) localStorage.removeItem("wr_cur") }
+      sessionStorage.removeItem("sd_acc_sync");
+    } catch (e) { }
+    location.reload();
+  }
+  /* окно входа / регистрации / кабинета */
+  const mod = document.createElement("div"); mod.className = "sacc"; mod.hidden = true;
+  function accOpen(mode, why) {
+    const t = AT[lang()], a = accGet(); mode = a ? "me" : mode || "login";
+    if (!mod.parentNode) document.body.appendChild(mod);
+    mod.hidden = false; document.documentElement.classList.add("sacc-on");
+    if (mode === "me") {
+      const L = lessonsDone(), ls = Object.values(L).sort((x, y) => (y.at || 0) - (x.at || 0)), sv = saved().length;
+      mod.innerHTML = `<div class="sacc-card" role="dialog" aria-modal="true" aria-label="${t.me}"><button class="sacc-x" type="button" aria-label="${t.close}">✕</button>
+        <div class="sacc-who"><span class="sacc-av">${escH(a.nick.slice(0, 1).toUpperCase())}</span><div><b>${escH(t.hi(a.nick))}</b><small>${t.me}</small></div></div>
+        <div class="sacc-links"><a href="${BASE}basket.html">🧺 ${t.basket} <b>${sv}</b></a><a href="${BASE}words/">${svg("train")} ${t.train}</a></div>
+        <h3>${t.lessons}</h3>${ls.length ? `<ul class="sacc-ls">${ls.map(x => `<li><a href="${BASE}${escH(x.file || "")}">${escH(x.title || x.id)}</a><small>${escH([x.score, x.date].filter(Boolean).join(" · "))}</small></li>`).join("")}</ul>` : `<p class="sacc-mute">${t.noLessons}</p>`}
+        <button class="sacc-out" type="button">${t.out}</button></div>`;
+      mod.querySelector(".sacc-out").onclick = () => accDrop(false);
+    } else {
+      const reg = mode === "reg";
+      mod.innerHTML = `<div class="sacc-card" role="dialog" aria-modal="true" aria-label="${reg ? t.reg : t.login}"><button class="sacc-x" type="button" aria-label="${t.close}">✕</button>
+        <h2>${reg ? t.reg : t.login}</h2><p class="sacc-mute">${escH(why || t.why)}</p>
+        <form class="sacc-f" autocomplete="on"><label>${t.nick}<input name="username" autocomplete="username" maxlength="30" required autocapitalize="none" spellcheck="false"></label>
+        <label>${t.pass}<input name="password" type="password" autocomplete="${reg ? "new-password" : "current-password"}" minlength="6" maxlength="100" required></label>
+        ${reg ? `<label>${t.pass2}<input name="password2" type="password" autocomplete="new-password" minlength="6" maxlength="100" required></label>` : ""}
+        <p class="sacc-err" role="alert"></p><button class="sacc-go" type="submit">${reg ? t.make : t.go}</button></form>
+        <button class="sacc-sw" type="button">${reg ? t.toLogin : t.toReg}</button><p class="sacc-mute sacc-note">${t.note}</p></div>`;
+      const f = mod.querySelector("form"), err = mod.querySelector(".sacc-err"), go = mod.querySelector(".sacc-go");
+      mod.querySelector(".sacc-sw").onclick = () => accOpen(reg ? "login" : "reg", why);
+      f.onsubmit = async e => { e.preventDefault(); err.textContent = "";
+        const nick = f.username.value.trim().replace(/\s+/g, " "), pass = f.password.value;
+        if (!/^[A-Za-zÀ-ÿĀ-žА-Яа-яЁёІіЇїЄєҐґ0-9 ._-]{2,30}$/.test(nick)) { err.textContent = t.err.nick; return }
+        if (pass.length < 6) { err.textContent = t.err.pass; return }
+        if (reg && pass !== f.password2.value) { err.textContent = t.same; return }
+        go.disabled = true; go.textContent = t.wait;
+        let r = null;
+        if (!(await accReady())) r = { ok: false, err: accVer ? "soon" : "net" };
+        else try { r = await accCall({ type: reg ? "reg" : "login", nick, pass }) } catch (x) { r = { ok: false, err: "net" } }
+        if (!r || !r.ok) { go.disabled = false; go.textContent = reg ? t.make : t.go; err.textContent = t.err[r && r.err] || t.err.net; return }
+        LS("sd_acc", JSON.stringify({ nick: r.nick, tok: r.tok }));
+        try { sessionStorage.removeItem("sd_acc_sync") } catch (x) { }
+        await accSync().catch(() => { });
+        location.reload() };
+      setTimeout(() => { const i = f.username; if (i && matchMedia("(pointer:fine)").matches) i.focus() }, 50);
+    }
+    const close = () => { mod.hidden = true; document.documentElement.classList.remove("sacc-on") };
+    mod.querySelector(".sacc-x").onclick = close;
+    mod.onclick = e => { if (e.target === mod) close() };
+    mod.onkeydown = e => { if (e.key === "Escape") close() };
+  }
+  window.siteAcc = { get: accGet, nick: () => (accGet() || {}).nick || "", call: accCall, data: accData, put: accPut, open: accOpen, logout: () => accDrop(false),
+    saved, lessons: lessonsDone, sync: accSync };
+  /* ---- домашка в несколько заходов: черновик теста (localStorage C.id, C.id_*) ↔ облако hw_<id>; отправка теста → урок пройден ---- */
+  function hwSync() {
+    /* настройки теста (const C={…, "id": "de82_U5", …, "endpoint": "…"}) лежат внутри блока скрипта — читаем их из текста страницы */
+    let C0 = null;
+    for (const sc of document.scripts) { const t = sc.textContent; if (!t || t.length < 50) continue; const i = t.indexOf("const C={"); if (i < 0) continue;
+      const head = t.slice(i, i + 4000), id = (head.match(/"id":\s*"([^"]+)"/) || [])[1], ep = (t.match(/"endpoint":\s*"([^"]+)"/) || [])[1];
+      if (id && ep) { C0 = { id, endpoint: ep }; break } }
+    if (!C0 || !/^[A-Za-z0-9_-]{1,60}$/.test(C0.id)) return;
+    const a = accGet(), id = C0.id, key = "hw_" + id, file = decodeURIComponent(location.pathname.split("/").pop() || "");
+    const own = k => new RegExp(`(^|_)${id}(_|$)`).test(k);           // de82_U5, de82_U5_wp, dtz_dtz_U1…
+    const mine = () => Object.keys(localStorage).filter(own);
+    const snap = () => { const o = {}; mine().forEach(k => o[k] = localStorage.getItem(k)); return o };
+    /* отправка теста: ник учётной записи — в таблицу результатов, урок — в «пройденные» */
+    const of = window.fetch;
+    window.fetch = function (u, o) {
+      try { if (String(u) === C0.endpoint && o && typeof o.body === "string" && o.body.includes('"sid"')) {
+        const p = JSON.parse(o.body), ac = accGet();
+        if (ac) { p.acc_tok = ac.tok; o = Object.assign({}, o, { body: JSON.stringify(p) });
+          const L = lessonsDone(), sc = ["v1", "v2", "g1", "g2"].map(k => p[k]).filter(Boolean).join(" · ");
+          L[id] = { id, file, title: p.lesson || document.title, score: sc, date: new Date().toLocaleDateString(lang() === "ru" ? "ru-RU" : "uk-UA"), at: Date.now() };
+          LS("sd_lessons", JSON.stringify(L)); accPut("lessons", L) } }
+      } catch (e) { }
+      return of.apply(this, [u, o]);
+    };
+    if (!a) return;
+    const hk = jget("sd_hwkeys"); let last = JSON.stringify(snap());
+    const remember = () => { const ks = jget("sd_hwkeys"); mine().forEach(k => { if (!ks.includes(k)) ks.push(k) }); jset("sd_hwkeys", ks) };
+    accData([key]).then(d => {
+      const cl = d && jparse(d[key], null), atL = +(LS("sd_hwat_" + id) || 0);
+      if (cl && cl.at > atL && JSON.stringify(cl.v) !== last) {          // в облаке новее (другое устройство) — берём и перечитываем страницу
+        let once = false; try { once = sessionStorage.getItem("sd_hwre_" + id) === String(cl.at) } catch (e) { }
+        if (!once) { Object.entries(cl.v || {}).forEach(([k, v]) => { if (own(k)) localStorage.setItem(k, v) });
+          LS("sd_hwat_" + id, String(cl.at)); remember(); try { sessionStorage.setItem("sd_hwre_" + id, String(cl.at)) } catch (e) { } location.reload(); return }
+      }
+      if (!cl && mine().length) { const at = Date.now(); LS("sd_hwat_" + id, String(at)); accPut(key, { at, v: snap() }); remember() }
+    }).catch(() => { });
+    setInterval(() => { const s = JSON.stringify(snap()); if (s === last) return; last = s;
+      const at = Date.now(); LS("sd_hwat_" + id, String(at)); accPut(key, { at, v: JSON.parse(s) }); remember() }, 4000);
+    addEventListener("pagehide", () => { const s = JSON.stringify(snap()); if (s !== last) { const at = Date.now(); LS("sd_hwat_" + id, String(at));
+      try { navigator.sendBeacon(ACC_EP, new Blob([JSON.stringify({ token: ACC_TK, type: "put", tok: a.tok, key, data: JSON.stringify({ at, v: JSON.parse(s) }) })], { type: "text/plain;charset=utf-8" })) } catch (e) { } } });
+    void hk;
+  }
   function refresh() { drawBar(); xmasBar(); drawGuide(); countVisit(); bkDraw() }
   window.addEventListener("hashchange", refresh);
   window.siteRefresh = refresh;                // приложение вызывает после смены языка
   if (/^(test|lpart)$/.test(where().key)) setTimeout(testReact, 1500);   // сохранённые ответы при загрузке — не реакция
   else hwStage();
-  bkInit(); refresh(); xmas();
+  bkInit(); refresh(); xmas(); hwSync(); accSync().catch(() => { });
 })();

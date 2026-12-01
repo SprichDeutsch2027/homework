@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#F4F5F9"><title>Кошик · Sprich Deutsch</title>
+<link rel="stylesheet" href="fonts/fonts.css?v=1">
+<style>
+/* «Корзинка»: слова ученика (кнопка «Оставить в корзине» в панели внизу любой страницы) — слово · перевод · пример. Данные — window.siteAcc (site.js). */
+:root{--ink:#1C2238;--mute:#636A82;--paper:#F4F5F9;--line:#E2E5EE;--c:#0F8B8D}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.5 'Onest',system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:900px;margin:0 auto;padding:18px 18px 140px}
+h1{font:700 clamp(30px,5vw,44px)/1.05 'Unbounded','Onest',sans-serif;letter-spacing:-.03em;margin:22px 0 8px}
+.sub{color:var(--mute);margin:0 0 18px;max-width:60ch}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px}
+.gate{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.gate p{flex:1 1 260px;margin:0;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);
+  font:600 15px 'Onest',sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--ink)}.btn.main{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 10px 22px -12px var(--c)}.btn:disabled{opacity:.55}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}.bar .sp{flex:1}
+.tabs{display:flex;gap:6px}.tabs button{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 14px 'Onest',sans-serif;cursor:pointer;color:var(--mute)}
+.tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.list{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.6fr) auto;gap:14px;align-items:start;padding:13px 16px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.w b{font-size:17px}.w small{display:block;color:var(--mute);font-size:13px}.w i{font-style:normal;font:700 10px 'Onest';color:var(--mute);margin-left:6px;vertical-align:2px}
+.tr{font-weight:500}.tr.none{color:#B0B5C5}.ex{color:#4B5270;font-style:italic;font-size:15px}
+.act{display:flex;gap:4px}.act button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px;color:var(--mute)}
+.act button:hover{border-color:var(--ink);color:var(--ink)}.act .del:hover{color:#DC3F5B;border-color:#DC3F5B}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.6fr) 76px;gap:14px;padding:0 16px 6px;color:var(--mute);font-size:13px;font-weight:600}
+.empty{padding:28px 18px;text-align:center;color:var(--mute)}
+.pend{margin:0 0 14px;padding:12px 16px;border-radius:16px;background:#E7F6F6;color:#0B6668;font-weight:600}
+.msg{min-height:22px;color:#0B7A5C;font-weight:600;margin:8px 0}
+@media(max-width:700px){.head{display:none}.row{grid-template-columns:1fr auto;gap:4px 10px}.row .w{grid-column:1}.row .act{grid-column:2;grid-row:1/span 3}.row .tr,.row .ex{grid-column:1}}
+@media print{main>*:not(#sd-print){display:none}}
+</style></head>
+<body><main>
+<h1 id="h1">🧺 Кошик</h1><p class="sub" id="sub"></p>
+<div id="gate"></div><div id="pend"></div>
+<div class="bar" id="bar" hidden></div><div class="msg" id="msg" role="status"></div>
+<div id="out"></div>
+</main>
+<script src="site.js?v=15" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const ru = () => { try { return localStorage.getItem("wr_ui_l") === "ru" } catch (e) { return false } };
+  const T = () => ru() ? { t: "Корзинка", sub: "Твои слова: слово, перевод и пример. Слова сюда попадают из панели внизу любой страницы — кнопка «Оставить в корзине» (двойной тап по слову кладёт его в панель).",
+      gate: "Войди или зарегистрируйся — и Корзинка сохранится на любом устройстве.", in: "Войти", reg: "Регистрация", w: "Слово", tr: "Перевод", ex: "Пример",
+      empty: "Пока пусто. Дважды тапни любое немецкое или английское слово на сайте, а потом нажми «Оставить в корзине».", all: "Все", learn: "Учить в тренажёре",
+      pend: n => `Внизу в панели ещё ${n} — нажми «Оставить в корзине», чтобы они попали сюда.`, del: "Убрать", say: "Послушать", toTr: n => `✓ ${n} — в тренажёре, раздел «Мои слова»`, load: "Загружаю…" }
+    : { t: "Кошик", sub: "Твої слова: слово, переклад і приклад. Слова сюди потрапляють з панелі внизу будь-якої сторінки — кнопка «Залишити в кошику» (подвійний дотик до слова кладе його в панель).",
+      gate: "Увійди або зареєструйся — і Кошик збережеться на будь-якому пристрої.", in: "Увійти", reg: "Реєстрація", w: "Слово", tr: "Переклад", ex: "Приклад",
+      empty: "Поки порожньо. Двічі торкнись будь-якого німецького чи англійського слова на сайті, а потім натисни «Залишити в кошику».", all: "Усі", learn: "Вчити в тренажері",
+      pend: n => `Унизу в панелі ще ${n} — натисни «Залишити в кошику», щоб вони потрапили сюди.`, del: "Прибрати", say: "Послухати", toTr: n => `✓ ${n} — у тренажері, розділ «Мої слова»`, load: "Завантажую…" };
+  const $ = id => document.getElementById(id), esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const A = window.siteAcc, X = window.siteWordsExport; let tl = "", busy = false;
+  const list = () => { try { return JSON.parse(localStorage.getItem("sd_saved") || "[]") } catch (e) { return [] } };
+  const setList = l => { localStorage.setItem("sd_saved", JSON.stringify(l)); A.put("basket", l) };
+  const tr = o => (o.tr && (ru() ? o.tr.ru : o.tr.uk)) || "";
+  const label = o => o.lem && o.lem.toLowerCase() !== o.w.toLowerCase() ? `${o.w} (${o.lem})` : o.w;
+  /* озвучка: запись словаря (words/audio/<язык>/lex, тот же хеш, что voH в voice.js), иначе — голос браузера */
+  function voH(str) { let h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677) }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36) }
+  function speak(text, l) { try { speechSynthesis.cancel(); const vs = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith(l));
+      const sc = v => (/natural|neural|online/i.test(v.name) ? 50 : 0) + (/premium|enhanced/i.test(v.name) ? 40 : 0) + (/google/i.test(v.name) ? 30 : 0) - (/espeak|compact|fred|albert/i.test(v.name) ? 60 : 0);
+      const u = new SpeechSynthesisUtterance(text); u.lang = l === "en" ? "en-US" : "de-DE"; const v = vs.sort((a, b) => sc(b) - sc(a))[0]; if (v) u.voice = v; u.rate = .9; speechSynthesis.speak(u) } catch (e) { } }
+  function play(o) { const w = o.lem || o.w, k = w.toLowerCase().replace(/[„“”"«»]/g, "").replace(/\s+/g, " ").trim(), a = new Audio(`words/audio/${o.tl}/lex/${voH(k)}.mp3`);
+    let ok = false; a.onplaying = () => ok = true; a.onerror = () => { if (!ok) speak(w, o.tl) }; a.play().catch(() => { if (!ok) speak(w, o.tl) }) }
+  function draw() {
+    const t = T(), me = A.nick(), L = list(), pend = (() => { try { return JSON.parse(localStorage.getItem("sd_basket") || "[]").length } catch (e) { return 0 } })();
+    document.title = `${t.t} · Sprich Deutsch`; $("h1").textContent = "🧺 " + t.t; $("sub").textContent = t.sub;
+    $("gate").innerHTML = me ? "" : `<div class="card gate"><p>${t.gate}</p><button class="btn main" data-a="in">${t.in}</button><button class="btn" data-a="reg">${t.reg}</button></div>`;
+    $("pend").innerHTML = pend ? `<div class="pend">${t.pend(pend)}</div>` : "";
+    document.querySelectorAll("[data-a=in]").forEach(b => b.onclick = () => A.open("login"));
+    document.querySelectorAll("[data-a=reg]").forEach(b => b.onclick = () => A.open("reg"));
+    if (!me) { $("bar").hidden = true; $("out").innerHTML = ""; return }
+    const langs = [...new Set(L.map(o => o.tl))], view = L.map((o, i) => [o, i]).filter(([o]) => !tl || o.tl === tl).reverse();
+    const ex = X && X.L();
+    $("bar").hidden = !L.length;
+    $("bar").innerHTML = `${langs.length > 1 ? `<div class="tabs"><button class="${tl ? "" : "on"}" data-tl="">${t.all} ${L.length}</button>${langs.map(l => `<button class="${tl === l ? "on" : ""}" data-tl="${l}">${l === "en" ? "🇬🇧" : "🇩🇪"} ${L.filter(o => o.tl === l).length}</button>`).join("")}</div>` : `<b>${L.length}</b>`}
+      <span class="sp"></span>${ex ? `<button class="btn" data-x="copy">📋 ${ex.copy}</button><button class="btn" data-x="pdf">⬇️ ${ex.pdf}</button><button class="btn" data-x="prn">🖨 ${ex.prn}</button>` : ""}<button class="btn main" data-x="learn">🧭 ${t.learn}</button>`;
+    $("out").innerHTML = !L.length ? `<div class="card empty">${t.empty}</div>` : `<div class="head"><span>${t.w}</span><span>${t.tr}</span><span>${t.ex}</span><span></span></div><ul class="list">${view.map(([o, i]) =>
+      `<li class="row"><div class="w" lang="${o.tl}"><b>${esc(o.w)}</b>${langs.length > 1 ? `<i>${o.tl.toUpperCase()}</i>` : ""}${o.lem && o.lem.toLowerCase() !== o.w.toLowerCase() ? `<small>${esc(o.lem)}</small>` : ""}</div>
+       <div class="tr${tr(o) ? "" : " none"}">${esc(tr(o) || "—")}</div><div class="ex" lang="${o.tl}">${esc(o.ex || "")}</div>
+       <div class="act"><button data-say="${i}" title="${t.say}" aria-label="${t.say}">🔊</button><button class="del" data-del="${i}" title="${t.del}" aria-label="${t.del}">✕</button></div></li>`).join("")}</ul>`;
+    document.querySelectorAll("[data-tl]").forEach(b => b.onclick = () => { tl = b.dataset.tl; draw() });
+    document.querySelectorAll("[data-say]").forEach(b => b.onclick = () => play(L[+b.dataset.say]));
+    document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { const l = list(); l.splice(+b.dataset.del, 1); setList(l); draw() });
+    const rows = () => view.map(([o]) => ({ w: label(o), tr: tr(o), ex: o.ex || "", tl: o.tl }));
+    const say = m => { $("msg").textContent = m; clearTimeout(say.t); say.t = setTimeout(() => $("msg").textContent = "", 5000) };
+    const q = s => document.querySelector(`[data-x=${s}]`);
+    if (q("copy")) q("copy").onclick = async () => say(await X.copy(X.text("🧺 " + t.t, rows())) ? ex.copied : ex.noCopy);
+    if (q("pdf")) q("pdf").onclick = async () => { if (busy) return; busy = true; say(ex.making); try { await X.pdf(t.t, rows()); say(ex.saved) } catch (e) { say(ex.noPdf) } busy = false };
+    if (q("prn")) q("prn").onclick = () => X.print(t.t, rows());
+    if (q("learn")) q("learn").onclick = () => { let box = []; try { box = JSON.parse(localStorage.getItem("wr_inbox") || "[]") } catch (e) { }
+      view.forEach(([o]) => { const w = o.lem || o.w; if (!box.some(b => b.tl === o.tl && b.w.toLowerCase() === w.toLowerCase())) box.push({ w, tl: o.tl, ex: o.ex || "", at: Date.now() }) });
+      localStorage.setItem("wr_inbox", JSON.stringify(box)); say(t.toTr(view.length)); setTimeout(() => location.href = "words/#/own/pick", 700) };
+  }
+  draw();
+  if (A.nick()) { $("msg").textContent = list().length ? "" : T().load;
+    A.data(["basket"]).then(d => { $("msg").textContent = ""; if (d && d.basket) localStorage.setItem("sd_saved", d.basket); draw() }).catch(() => { $("msg").textContent = "" }) }
+  addEventListener("sd-acc-data", draw);
+  addEventListener("storage", e => { if (e.key === "sd_saved" || e.key === "sd_basket") draw() });
+  try { speechSynthesis.getVoices() } catch (e) { }
+});
+</script>
+</body></html>

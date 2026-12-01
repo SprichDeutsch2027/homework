@@ -691,3 +691,4 @@ b.dif{color:#d32f2f;text-decoration:underline;text-decoration-thickness:2px;text
 .pkchip{display:inline-flex;align-items:center;gap:8px;padding:6px 4px 6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line)}
 .pkchip button{padding:2px 8px;border:0;min-height:0}
 .pkexp{margin-top:14px;gap:8px}
+.accnick{font-size:18px;margin:6px 0 4px}.accgo{margin:10px 0 0;text-align:center}.accgo button{font-size:14px;white-space:normal;line-height:1.35}

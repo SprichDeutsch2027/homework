@@ -5,6 +5,18 @@ const CFG = {
   token: "61319aa1a62c", lang: "de-DE", v: 1
 };
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+/* учётная запись сайта (site.js + Code.gs v8): ник учётной записи = профиль тренажёра, прогресс — в облаке учётной записи (wr_de / wr_en).
+   Без входа всё как раньше: профиль по нику на этом устройстве + облако по нику. */
+const ACC = () => { try { const a = JSON.parse(localStorage.getItem("sd_acc") || "null"); return a && a.nick && a.tok ? a : null } catch (e) { return null } };
+async function accReq(o) {
+  const a = ACC(); if (!a) return null;
+  const r = await fetch(CFG.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ token: CFG.token, tok: a.tok }, o)) });
+  return r.json();
+}
+async function accProfile(tl) {        // прогресс языка tl из учётной записи или null
+  try { const r = await accReq({ type: "get", keys: ["wr_" + tl] }), s = r && r.ok && r.data && r.data["wr_" + tl]; if (!s) return null;
+    const p = JSON.parse(s); return p && p.srs ? p : null } catch (e) { return null }
+}
 const app = () => $("#app");
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const strip = s => String(s || "").replace(/<[^>]+>/g, "");
@@ -1069,8 +1081,10 @@ function route() {
   shush();
   const hsh = location.hash.replace(/^#/, "") || "/", [path, qs] = hsh.split("?"), parts = path.split("/").filter(Boolean);
   const q = new URLSearchParams(qs || "");
-  if (!P) { const cur = localStorage.getItem("wr_cur"), ctl = localStorage.getItem("wr_cur_tl") || "de", p = cur && load(cur, ctl); if (p) useProfile(p) }
-  if (parts[0] === "users" || parts[0] === "new") { P = null; try { localStorage.removeItem("wr_cur") } catch (e) { } }
+  const acc = ACC();
+  if (acc && P && P.name !== acc.nick) P = null;                 // вошли под другим ником
+  if (!P) { const ctl = localStorage.getItem("wr_cur_tl") || "de", cur = acc ? acc.nick : localStorage.getItem("wr_cur"), p = cur && load(cur, ctl); if (p) useProfile(p) }
+  if (!acc && (parts[0] === "users" || parts[0] === "new")) { P = null; try { localStorage.removeItem("wr_cur") } catch (e) { } }
   if (parts[0] === "gram") return viewGram(parts);              // Грамматика и Гёте открыты и без профиля
   if (parts[0] === "goethe") return viewGoethe();
   if (parts[0] === "tx") return viewTx(parts);                  // Тексты — тоже без профиля
@@ -1523,10 +1537,11 @@ function viewMe() {
   $("#exp").onclick = () => { const b = new Blob([JSON.stringify(P)], { type: "application/json" }), a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `wortreise_${P.name.replace(/[^\p{L}\p{N}]+/gu, "_")}_${new Date().toISOString().slice(0, 10)}.json`; a.click(); P.lastExport = Date.now(); save() };
   $("#imp").onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const p = JSON.parse(r.result); if (!p.name || !p.srs) throw 0; const ps = profiles(); if (!ps.includes(p.name)) { ps.push(p.name); saveProfiles(ps) } useProfile(p); save(); toast("✓"); route() } catch (x) { toast("✗ JSON") } }; r.readAsText(f) };
   $("#lang").onclick = () => { P.l1 = L === "uk" ? "ru" : "uk"; useProfile(P); save(); viewMe() };
-  $("#usr").onclick = () => { location.hash = "#/users" };
+  $("#usr").onclick = () => { if (ACC() && window.siteAcc) siteAcc.open(); else location.hash = "#/users" };
   if ($("#fam")) $("#fam").onclick = () => { P.famOff = !P.famOff; save(); viewMe() };
-  $("#tl").onclick = () => {
+  $("#tl").onclick = async () => {
     const other = TL === "en" ? "de" : "en"; let p = load(P.name, other);
+    if (!p && ACC()) { p = await accProfile(other); if (p) { p.name = P.name; p.tl = other; addProfile(P.name, other) } }
     if (!p) { p = newProfile(P.name, P.l1, other); p.hero = P.hero; const ps = profiles(other); if (!ps.includes(P.name)) { ps.push(P.name); saveProfiles(ps, other) } }
     useProfile(p); save(); cloudSave(true); location.hash = "#/"; route();
   };
@@ -1567,28 +1582,38 @@ function welcome(l1) { return `<div class="welcome"><div class="logo">${TLS.de.b
 const nickNorm = s => String(s || "").trim().replace(/\s+/g, " ").slice(0, 40);
 function viewStart() {
   let l1 = L || "uk", tl = localStorage.getItem("wr_cur_tl") || "de", lq = 0; const T = () => UI[l1];
-  const ps = [...profiles("de").map(n => [n, "de"]), ...profiles("en").map(n => [n, "en"])];
+  const acc = ACC();
+  if (acc && viewStart.tried !== acc.nick) {             // вошли: прогресс из учётной записи (сначала текущий язык, потом второй)
+    viewStart.tried = acc.nick; app().innerHTML = welcome(l1) + `<p class="mute" style="text-align:center">…</p>`;
+    (async () => { for (const t of [tl, tl === "de" ? "en" : "de"]) { const p = await accProfile(t);
+        if (p) { p.name = acc.nick; p.tl = t; addProfile(acc.nick, t); await useLang(t); useProfile(p); save(); route(); return } }
+      viewStart() })();
+    return;
+  }
+  const ps = acc ? [] : [...profiles("de").map(n => [n, "de"]), ...profiles("en").map(n => [n, "en"])];
   const open = async (p) => { await useLang(p.tl); useProfile(p); save(); location.hash = "#/"; route(); cloudPull() };
   const draw = () => {
     app().innerHTML = welcome(l1) + (ps.length ? `<div class="box form"><p class="lbl">${T().contAs}</p><div class="plist">${ps.map(([n, t]) => `<button class="main" data-p="${esc(n)}" data-ptl="${t}">▶ ${TLS[t].flag} ${esc(n)}</button>`).join("")}</div></div>` : "") +
      `<div class="box form"><h1>${ps.length ? T().newp : T().startT}</h1><p class="mute">${T().startSub}</p>
-     <label>${T().nick}<input type="text" id="nm" maxlength="40" autocomplete="nickname" autocapitalize="words"></label>
+     ${acc ? `<p class="accnick">👤 <b>${esc(acc.nick)}</b></p><input type="hidden" id="nm" value="${esc(acc.nick)}">` : `<label>${T().nick}<input type="text" id="nm" maxlength="40" autocomplete="nickname" autocapitalize="words"></label>
+     <p class="accgo"><button type="button" class="ghost" id="accgo">👤 ${l1 === "ru" ? "Войти или зарегистрироваться — прогресс сохранится на любом устройстве" : "Увійти або зареєструватися — прогрес збережеться на будь-якому пристрої"}</button></p>`}
      <p class="lbl">${T().lang}</p>${langBtns(l1)}
      <p class="lbl">${T().tlang}</p><div class="seg">${["de", "en"].map(k => `<button type="button" data-tl="${k}" class="${k === tl ? "on" : ""}">${TLS[k].flag} ${TLS[k].name}</button>`).join("")}</div>
      <p class="lbl">${(LVT[l1] || LVT.uk).q}</p><div class="lvq">${LVQ.map((o, i) => `<button type="button" data-lq="${i}" class="${i === lq ? "on" : ""}">${esc(o[l1] || o.uk)}</button>`).join("")}</div>
      <p id="msg" class="msg"></p><button class="main big" id="go">${T().create}</button></div>`;
     bindLang(k => { const v = $("#nm").value; l1 = k; setUiLang(k); draw(); $("#nm").value = v });
+    if ($("#accgo")) $("#accgo").onclick = () => window.siteAcc && siteAcc.open("login");
     $$("[data-tl]").forEach(b => b.onclick = () => { tl = b.dataset.tl; $$("[data-tl]").forEach(x => x.classList.toggle("on", x === b)) });
     $$("[data-lq]").forEach(b => b.onclick = () => { lq = +b.dataset.lq; $$("[data-lq]").forEach(x => x.classList.toggle("on", x === b)) });
     $$("[data-p]").forEach(b => b.onclick = () => { const p = load(b.dataset.p, b.dataset.ptl); if (p) open(p) });
     $("#nm").onkeydown = e => { if (e.key === "Enter") $("#go").click() };
     $("#go").onclick = async () => {
-      const n = nickNorm($("#nm").value), msg = $("#msg");
+      const n = acc ? acc.nick : nickNorm($("#nm").value), msg = $("#msg");
       if (!n) { msg.textContent = T().nameNeed; return }
       const local = load(n, tl);
       if (local) return open(local);
       $("#go").disabled = true; msg.textContent = "…";
-      let srv = null; try { srv = await api("load=" + encodeURIComponent(cnick(n, tl))) } catch (e) { }
+      let srv = null; if (!acc) try { srv = await api("load=" + encodeURIComponent(cnick(n, tl))) } catch (e) { }
       $("#go").disabled = false; msg.textContent = "";
       if (srv && srv.v === 7 && srv.found) {
         let p = null; try { p = JSON.parse(srv.data) } catch (e) { }
@@ -1614,7 +1639,9 @@ function cloudSave(now) {   // после эпизода, повторения, 
   const go = () => {
     P.upd = Date.now(); save();
     const done = Object.values(P.t).filter(r => r.st === "done").length, learned = Object.values(P.srs).filter(x => x.b >= 3).length;
-    const body = JSON.stringify({ token: CFG.token, type: "save", nick: cnick(P.name, P.tl), data: JSON.stringify(P), stat: { cur: P.cur, done, learned, xp: P.xp, hero: P.hero || "", l1: P.l1 } });
+    const stat = { cur: P.cur, done, learned, xp: P.xp, hero: P.hero || "", l1: P.l1 };
+    if (ACC()) { accReq({ type: "put", key: "wr_" + (P.tl || "de"), data: JSON.stringify(P), stat }).catch(() => { }); return }   // вошли — в учётную запись
+    const body = JSON.stringify({ token: CFG.token, type: "save", nick: cnick(P.name, P.tl), data: JSON.stringify(P), stat });
     try { fetch(CFG.endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body }).catch(() => { }) } catch (e) { }
   };
   now ? go() : (saveTimer = setTimeout(go, 1500));
@@ -1622,9 +1649,11 @@ function cloudSave(now) {   // после эпизода, повторения, 
 async function cloudPull() {   // раз за сеанс: если в облаке прогресс новее (с другого устройства) — берём его
   if (pulled || !P) return; pulled = true;
   try {
-    const x = await api("load=" + encodeURIComponent(cnick(P.name, P.tl)));
-    if (!x || x.v !== 7 || !x.found) return;
-    const p = JSON.parse(x.data);
+    let p;
+    if (ACC()) { p = await accProfile(P.tl || "de"); if (!p) return }
+    else { const x = await api("load=" + encodeURIComponent(cnick(P.name, P.tl)));
+      if (!x || x.v !== 7 || !x.found) return;
+      p = JSON.parse(x.data) }
     if (p && p.srs && (p.upd || 0) > (P.upd || 0) + 1000) { p.name = P.name; useProfile(p); save(); toast(U.synced); route() }
   } catch (e) { }
 }

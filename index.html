@@ -48,6 +48,11 @@ a.t:focus-visible{outline:3px solid var(--c-hw);outline-offset:-3px}
 .lsn>a.lt:hover b{color:var(--c-hw)}.lchips{display:flex;gap:6px;flex-wrap:wrap}
 .lchips a{padding:6px 11px;border-radius:999px;background:#F1EEFE;color:#5B41D9;text-decoration:none;font-size:13.5px;font-weight:600}.lchips a:hover{background:#E4DEFD}
 .lchips a.hwc{background:var(--c-hw);color:#fff}
+.lgtabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}.lgtabs button{height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 14.5px 'Onest',sans-serif;color:var(--ink);cursor:pointer}
+.lgtabs button small{color:var(--mute);font-weight:600;margin-left:2px}.lgtabs button.on{background:var(--c-hw);border-color:var(--c-hw);color:#fff}.lgtabs button.on small{color:#fff;opacity:.8}
+.lgrp h3{font:700 17px/1.3 'Unbounded','Onest',sans-serif;margin:20px 0 10px;letter-spacing:-.01em}.lgrp h3 small{font:600 13px 'Onest',sans-serif;color:var(--mute);margin-left:4px}
+.lsn.solo{padding:11px 16px}.lsn.solo>a.lt b{font-size:16px}
+.ldone{padding:5px 10px;border-radius:999px;background:#E3F6EE;color:#0B7A5C;font-size:13px;font-weight:700;white-space:nowrap}.lsn.ok{border-color:#BFE8D6}
 
 .many{display:inline-flex;align-items:center;gap:6px;margin-top:18px;padding:8px 14px 8px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);text-decoration:none;font-size:15px;color:var(--mute)}
 .many b{font:700 24px/1 'Caveat',cursive;color:#7357F6}.many i{display:grid;color:#7357F6}.many svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -103,13 +108,34 @@ a.t:focus-visible{outline:3px solid var(--c-hw);outline-offset:-3px}
 <li><a class="t" href="en20_U6.html">Body Parts &amp; Aches · урок 6<small>25.11.2026</small></a></li>
 <!--/TESTS--></ul></div>
 </main>
-<script>/* «Уроки»: страницы уроков из lessons.json (их кладёт tools/lesson_publish.py); ниже — отдельные домашки (список TESTS навыка ДЗ) */
-fetch("lessons.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).then(ls=>{if(!ls.length)return;const ru=(()=>{try{return localStorage.getItem("wr_ui_l")==="ru"}catch(e){return false}})(),
-T=ru?{p1:"Часть 1",p2:"Часть 2",p3:"Часть 3",hw:"Домашка"}:{p1:"Частина 1",p2:"Частина 2",p3:"Частина 3",hw:"Домашка"},e=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
-const hws=new Set(ls.map(l=>l.hw).filter(Boolean).map(u=>u.split("/").pop()));
-document.getElementById("lessons").innerHTML=ls.map(l=>{const u="lessons/"+encodeURIComponent(l.slug)+"/";return `<div class="lsn"><a class="lt" href="${u}"><b>${e(l.title)}</b><small>${e([l.stufe,l.date_h].filter(Boolean).join(" · "))}</small></a><span class="lchips">${l.part1?`<a href="${u}part1.html">${T.p1}</a>`:""}${l.part2?`<a href="${u}part2.html">${T.p2}</a>`:""}${l.part3?`<a href="${u}part3.html">${T.p3}</a>`:""}${l.hw?`<a class="hwc" href="${e(l.hw)}">${T.hw}</a>`:""}</span></div>`}).join("");
-let left=0;document.querySelectorAll("#list li").forEach(li=>{const a=li.querySelector("a");if(a&&hws.has(a.getAttribute("href")))li.hidden=true;else if(a)left++});
-document.getElementById("hwsub").hidden=!left;if(!left)document.getElementById("list").hidden=true}).catch(()=>{})</script>
+<script>/* «Уроки»: страницы уроков из lessons.json (tools/lesson_publish.py) и отдельные домашки (список TESTS навыка ДЗ) —
+   по группам Немецкий · Английский · Гёте (DTZ, sec:"goethe"), внутри — по номеру темы (de12_U5 → 12, потом урок 5). Открыты всем.
+   ✓ — урок пройден (вошедший ученик отправил домашку; site.js → localStorage sd_lessons). */
+(()=>{const ru=(()=>{try{return localStorage.getItem("wr_ui_l")==="ru"}catch(e){return false}})(),
+T=ru?{p1:"Часть 1",p2:"Часть 2",p3:"Часть 3",hw:"Домашка",all:"Все",de:"Немецкий",en:"Английский",go:"Гёте",done:"сдано",solo:"Домашнее задание"}
+    :{p1:"Частина 1",p2:"Частина 2",p3:"Частина 3",hw:"Домашка",all:"Усі",de:"Німецька",en:"Англійська",go:"Ґете",done:"здано",solo:"Домашнє завдання"},
+e=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]),
+G=[["de","🇩🇪",T.de],["en","🇬🇧",T.en],["goethe","🎓",T.go]],base=u=>decodeURIComponent(String(u||"").split("#")[0].split("?")[0].split("/").pop());
+const key=(name,sec)=>{const n=String(name||""),m=n.match(/^(de|en|dtz)(\d+)?(?:_U(\d+))?/i)||[],g=sec==="goethe"||/^dtz/i.test(n)?"goethe":/^en/i.test(n)?"en":"de",
+  t=m[2]!==undefined?+m[2]:m[3]!==undefined?+m[3]:9999,u=m[3]!==undefined?+m[3]:0,d=(n.match(/(\d{4}-\d{2}-\d{2})/)||[])[1]||"";return{g,t,u,d}};
+const cmp=(a,b)=>a.k.t-b.k.t||a.k.u-b.k.u||(a.k.d<b.k.d?-1:a.k.d>b.k.d?1:0);
+let ls=[],solo=[],cur=(()=>{try{return sessionStorage.getItem("sd_lgrp")||""}catch(e){return""}})();
+document.querySelectorAll("#list li").forEach(li=>{const a=li.querySelector("a");if(!a)return;const h=a.getAttribute("href"),sm=a.querySelector("small");
+  solo.push({href:h,title:(a.childNodes[0]&&a.childNodes[0].textContent||a.textContent).trim(),date:sm?sm.textContent:"",k:key(base(h))})});
+const done=()=>{let L={};try{L=JSON.parse(localStorage.getItem("sd_lessons")||"{}")||{}}catch(e){}const m={};Object.values(L).forEach(x=>{if(x&&x.file)m[x.file]=x});return m};
+function draw(){const D=done(),hws=new Set(ls.map(l=>base(l.hw)).filter(Boolean)),items=[...ls.map(l=>({l,k:key(l.slug,l.sec)})),...solo.filter(x=>!hws.has(base(x.href))).map(x=>({x,k:x.k}))];
+  const tick=f=>{const d=f&&D[f];return d?`<span class="ldone" title="${e(d.score||"")}">✓ ${T.done}${d.score?` · ${e(d.score)}`:""}</span>`:""};
+  const card=it=>{if(it.l){const l=it.l,u="lessons/"+encodeURIComponent(l.slug)+"/";
+      return `<div class="lsn${D[base(l.hw)]?" ok":""}"><a class="lt" href="${u}"><b>${e(l.title)}</b><small>${e([l.stufe,l.date_h].filter(Boolean).join(" · "))}</small></a>${tick(base(l.hw))}<span class="lchips">${l.part1?`<a href="${u}part1.html">${T.p1}</a>`:""}${l.part2?`<a href="${u}part2.html">${T.p2}</a>`:""}${l.part3?`<a href="${u}part3.html">${T.p3}</a>`:""}${l.hw?`<a class="hwc" href="${e(l.hw)}">${T.hw}</a>`:""}</span></div>`}
+    const x=it.x;return `<div class="lsn solo${D[base(x.href)]?" ok":""}"><a class="lt" href="${e(x.href)}"><b>${e(x.title)}</b><small>${e([T.solo,x.date].filter(Boolean).join(" · "))}</small></a>${tick(base(x.href))}<span class="lchips"><a class="hwc" href="${e(x.href)}">${T.hw}</a></span></div>`};
+  const by={};items.forEach(it=>(by[it.k.g]=by[it.k.g]||[]).push(it));Object.values(by).forEach(a=>a.sort(cmp));
+  const gs=G.filter(([g])=>by[g]&&by[g].length);if(cur&&!by[cur])cur="";
+  document.getElementById("lessons").innerHTML=(gs.length>1?`<div class="lgtabs" role="tablist"><button class="${cur?"":"on"}" data-g="">${T.all} <small>${items.length}</small></button>${gs.map(([g,f,n])=>`<button class="${cur===g?"on":""}" data-g="${g}">${f} ${n} <small>${by[g].length}</small></button>`).join("")}</div>`:"")+
+    gs.filter(([g])=>!cur||cur===g).map(([g,f,n])=>`<section class="lgrp" data-grp="${g}"><h3>${f} ${n} <small>${by[g].length}</small></h3>${by[g].map(card).join("")}</section>`).join("");
+  document.querySelectorAll(".lgtabs [data-g]").forEach(b=>b.onclick=()=>{cur=b.dataset.g;try{sessionStorage.setItem("sd_lgrp",cur)}catch(e){}draw()});
+  document.getElementById("hwsub").hidden=true;document.getElementById("list").hidden=true}
+fetch("lessons.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(x=>{ls=Array.isArray(x)?x:[];draw()});
+addEventListener("sd-acc-data",()=>draw())})()</script>
 <script>document.querySelectorAll(".step img").forEach(i=>{const w=i.dataset.w,s=i.src;i.closest(".step").addEventListener("mouseenter",()=>i.src=s.replace("_idle","_wup"));i.closest(".step").addEventListener("mouseleave",()=>i.src=s)})</script>
 <script>fetch("https://abacus.jasoncameron.dev/get/sprichdeutsch2027/people").then(r=>r.ok?r.json():null).then(x=>{if(x&&x.value>0){document.getElementById("manyN").textContent=x.value;document.querySelector(".many").hidden=false}}).catch(()=>{})</script>
-<script src="site.js?v=14" defer></script></body></html>
+<script src="site.js?v=15" defer></script></body></html>
