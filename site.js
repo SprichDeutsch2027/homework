@@ -90,7 +90,7 @@
       lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=1", BASE + "site.css?v=10"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l) });
+  [BASE + "fonts/fonts.css?v=1", BASE + "site.css?v=11"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l) });
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
   let tipN = 0, lastKey = null;
@@ -236,6 +236,35 @@
         cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.283); cx.fillStyle = `rgba(150,180,206,${.35 + f.r / 7})`; cx.fill() } }
       requestAnimationFrame(step) };
     requestAnimationFrame(step) }
+  /* ---- список слов → 📋 копировать (в любой документ) и PDF (печать → «Сохранить как PDF»). Корзинка и «Мои слова» тренажёра (window.siteWordsExport) ---- */
+  const EXT = {
+    uk: { copy: "Копіювати", copied: "✓ Скопійовано — встав у будь-який документ", noCopy: "Не вдалося скопіювати", pdf: "Зберегти як PDF",
+          title: "Мої слова", w: "Слово", tr: "Переклад", ex: "Приклад", hint: "У вікні друку обери «Зберегти як PDF»" },
+    ru: { copy: "Копировать", copied: "✓ Скопировано — вставь в любой документ", noCopy: "Не удалось скопировать", pdf: "Сохранить как PDF",
+          title: "Мои слова", w: "Слово", tr: "Перевод", ex: "Пример", hint: "В окне печати выбери «Сохранить как PDF»" } };
+  const today = () => { try { return new Date().toLocaleDateString(lang() === "ru" ? "ru-RU" : "uk-UA") } catch (e) { return kyivDay() } };
+  /* rows: [{w, tr?, ex?}] → текст: «слово — перевод», пример строкой ниже */
+  function wordsText(title, rows) {
+    return `${title} · ${today()}\n\n` + rows.map(r => `${r.w}${r.tr ? " — " + r.tr : ""}${r.ex ? "\n    " + r.ex : ""}`).join("\n") + "\n";
+  }
+  async function copyText(s) {
+    try { await navigator.clipboard.writeText(s); return true } catch (e) { }
+    try { const ta = document.createElement("textarea"); ta.value = s; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;left:-9999px;top:0";
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, s.length); const ok = document.execCommand("copy"); ta.remove(); return ok } catch (e) { return false }
+  }
+  /* печатный лист: на время печати видна только таблица слов; имя файла PDF = заголовок вкладки */
+  function printWords(title, rows) {
+    const t = EXT[lang()], hasTr = rows.some(r => r.tr), hasEx = rows.some(r => r.ex);
+    let box = document.getElementById("sd-print"); if (!box) { box = document.createElement("div"); box.id = "sd-print"; document.body.appendChild(box) }
+    box.innerHTML = `<h1>${escH(title)}</h1><p class="sdp-meta">${today()} · ${rows.length} · Sprich Deutsch</p>
+      <table><thead><tr><th>№</th><th>${t.w}</th>${hasTr ? `<th>${t.tr}</th>` : ""}${hasEx ? `<th>${t.ex}</th>` : ""}</tr></thead><tbody>${rows.map((r, i) =>
+      `<tr><td>${i + 1}</td><td class="sdp-w" lang="${r.tl || "de"}">${escH(r.w)}</td>${hasTr ? `<td>${escH(r.tr || "")}</td>` : ""}${hasEx ? `<td class="sdp-ex" lang="${r.tl || "de"}">${escH(r.ex || "")}</td>` : ""}</tr>`).join("")}</tbody></table>`;
+    const R = document.documentElement, was = document.title;
+    R.classList.add("sd-printing"); document.title = `${title} ${kyivDay()}`;
+    const done = () => { R.classList.remove("sd-printing"); document.title = was; removeEventListener("afterprint", done) };
+    addEventListener("afterprint", done); setTimeout(() => { try { print() } catch (e) { } setTimeout(() => { if (R.classList.contains("sd-printing") && !matchMedia("print").matches) done() }, 60000) }, 60);
+  }
+  window.siteWordsExport = { text: wordsText, copy: copyText, print: printWords, L: () => EXT[lang()] };
   /* ---- 🧺 Корзинка слов: двойной клик / двойной тап по немецкому или английскому слову на любой странице сайта ----
      Слово ложится в панель внизу страницы (localStorage sd_basket, видно на всех страницах и вкладках).
      «✓ В тренажёр» — подтверждение: слова уходят в wr_inbox, тренажёр при входе с профилем находит начальную форму
@@ -247,6 +276,7 @@
     ru: { title: "Корзинка", how: "Дважды тапни слово — и оно здесь", send: "✓ В тренажёр", clear: "Очистить", del: "Убрать", fold: "Свернуть", open: "Развернуть",
           sent: n => `✓ В тренажёре: ${n}`, sentWait: "✓ Слова ждут в тренажёре", login: "Войди в тренажёр под своим ником — слова подтянутся сами.",
           go: "Учить →", have: "уже в корзинке", other: "английские — в профиле с английским", full: "Корзинка полна (60)" } };
+  const CPY = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="12.5" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6.5A2.5 2.5 0 0 0 4 6v8.5A2.5 2.5 0 0 0 6.5 17h2"/></svg>';
   const BMAX = 60, LET = /[A-Za-zÄÖÜäöüßÀ-ÖØ-öø-ÿ'’-]/;
   const jget = k => { try { return JSON.parse(LS(k) || "[]") || [] } catch (e) { return [] } };
   const jset = (k, a) => LS(k, JSON.stringify(a));
@@ -324,7 +354,7 @@
       ? `<button class="sbk-pill" type="button" title="${t.open}">🧺 <b>${list.length}</b></button>`
       : `<div class="sbk-top"><b>🧺 ${t.title}</b>${list.length ? `<small>${list.length}</small>` : ""}<span class="sbk-sp"></span>${list.length ? `<button class="sbk-fold" type="button" title="${t.fold}" aria-label="${t.fold}">▾</button>` : ""}</div>` +
         (list.length ? `<div class="sbk-chips">${list.map((o, i) => `<span class="sbk-chip" data-i="${i}" lang="${o.tl}">${escH(o.w)}${mixed ? `<i>${o.tl.toUpperCase()}</i>` : ""}<button type="button" data-x="${i}" title="${t.del}" aria-label="${t.del}: ${escH(o.w)}">✕</button></span>`).join("")}</div>
-        <div class="sbk-act"><button class="sbk-send" type="button">${t.send}</button><button class="sbk-clr" type="button">${t.clear}</button></div>` : "") +
+        <div class="sbk-act"><button class="sbk-send" type="button">${t.send}</button><span class="sbk-tools"><button class="sbk-ico" data-a="copy" type="button" title="${EXT[lang()].copy}" aria-label="${EXT[lang()].copy}">${CPY}</button><button class="sbk-ico" data-a="pdf" type="button" title="${EXT[lang()].pdf}" aria-label="${EXT[lang()].pdf}">PDF</button><button class="sbk-clr" type="button">${t.clear}</button></span></div>` : "") +
         (bkMsg ? `<div class="sbk-msg">${escH(bkMsg.m)}${bkMsg.link ? ` <a href="${BASE}words/#/own/pick">${t.go}</a>` : ""}</div>` : list.length ? "" : "");
     const q = s => bk.querySelector(s);
     if (q(".sbk-pill")) q(".sbk-pill").onclick = () => { bkFold(false); bkDraw() };
@@ -332,6 +362,9 @@
     bk.querySelectorAll("[data-x]").forEach(b => b.onclick = () => { const l = jget("sd_basket"); l.splice(+b.dataset.x, 1); jset("sd_basket", l); bkDraw() });
     if (q(".sbk-clr")) q(".sbk-clr").onclick = () => { jset("sd_basket", []); bkMsg = null; bkDraw() };
     if (q(".sbk-send")) q(".sbk-send").onclick = bkSend;
+    const rows = () => jget("sd_basket").map(o => ({ w: o.w, ex: o.ex, tl: o.tl }));
+    if (q('[data-a="copy"]')) q('[data-a="copy"]').onclick = async () => { const e = EXT[lang()]; bkSay(await copyText(wordsText(e.title, rows())) ? e.copied : e.noCopy) };
+    if (q('[data-a="pdf"]')) q('[data-a="pdf"]').onclick = () => printWords(EXT[lang()].title, rows());
     requestAnimationFrame(() => { pad.style.height = bk.hidden ? "0" : (bk.offsetHeight + 24) + "px" });
   }
   /* подтверждение: корзинка → входящие тренажёра (wr_inbox); в тренажёре — сразу в «Мои слова» */

@@ -91,7 +91,7 @@ html{touch-action:manipulation}
 .sbk-chip button{display:grid;place-items:center;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--sd-mute);cursor:pointer;font-size:12px;line-height:1}
 .sbk-chip button:hover{background:#fff;color:#DC3F5B}
 .sbk-chip.blink{animation:sbkBlink .7s ease}
-.sbk-act{display:flex;gap:8px;margin-top:10px}
+.sbk-act{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.sbk-tools{display:flex;gap:8px}
 .sbk-send{flex:1;height:44px;border:0;border-radius:14px;background:#0E9F78;color:#fff;font:700 15px/1 var(--sd-font);cursor:pointer;box-shadow:0 8px 18px -8px #0E9F78}
 .sbk-send:hover{filter:brightness(1.06)}
 .sbk-clr{height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--sd-line);background:#fff;color:var(--sd-mute);font:600 14px/1 var(--sd-font);cursor:pointer}
@@ -103,3 +103,17 @@ html{touch-action:manipulation}
 @media(max-width:700px){.sbk{left:8px;right:76px;width:auto;bottom:8px;padding:9px 10px}.sbk.fold{right:auto}}
 @media print{.sbk,.sbk-pad,.sbk-fly{display:none}}
 .toast{z-index:960}
+.sbk-ico{display:grid;place-items:center;min-width:44px;height:44px;padding:0 10px;border-radius:14px;border:1px solid var(--sd-line);background:#fff;color:var(--sd-ink);font:800 12px/1 var(--sd-font);letter-spacing:.03em;cursor:pointer}
+.sbk-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
+.sbk-ico:hover,.sbk-clr:hover{border-color:var(--sd-ink)}
+@media(max-width:700px){.sbk-send{flex:1 1 100%}.sbk-tools{flex:1}.sbk-tools .sbk-clr{margin-left:auto}}
+/* печатный лист слов (PDF) */
+#sd-print{display:none}
+@media print{html.sd-printing body>*:not(#sd-print){display:none!important}
+  html.sd-printing,html.sd-printing body{background:#fff!important;padding:0!important;margin:0!important}
+  html.sd-printing #sd-print{display:block;font:12pt/1.4 var(--sd-font);color:#1C2238;padding:0 4mm}
+  #sd-print h1{font:700 20pt/1.2 var(--sd-display);margin:0 0 2mm}.sdp-meta{color:#636A82;margin:0 0 6mm;font-size:10pt}
+  #sd-print table{width:100%;border-collapse:collapse}#sd-print th{text-align:left;font-size:10pt;color:#636A82;border-bottom:1.5pt solid #1C2238;padding:2mm}
+  #sd-print td{border-bottom:.5pt solid #E2E5EE;padding:2.2mm 2mm;vertical-align:top}#sd-print td:first-child{color:#636A82;width:8mm}
+  .sdp-w{font-weight:700}.sdp-ex{color:#454B63;font-style:italic}#sd-print tr{break-inside:avoid}
+  @page{margin:14mm}}

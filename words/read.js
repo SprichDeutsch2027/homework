@@ -294,7 +294,11 @@ function viewPick() {
       <button class="main" id="pksave">${S.save}</button></div>` : ""}
    ${ready.length ? `<a class="btn main huge" href="#/own/pick/go"><span class="ico">▶</span><span><b>${S.learn}</b><small>${ready.length}</small></span></a>
       <div class="pklist">${ready.map(o => { const i = own.indexOf(o); return `<span class="pkchip"><b class="de" lang="${P.tl || "de"}">${esc(o.lemma)}</b><span class="mute">${esc(o.tr[L] || "")}</span><button class="ghost" data-del="${i}" title="${S.del}" aria-label="${S.del}">✕</button></span>` }).join("")}</div>`
-      : need.length ? "" : `<p class="mute">${S.empty}</p>`}`;
+      : need.length ? "" : `<p class="mute">${S.empty}</p>`}
+   ${(need.length || ready.length) && window.siteWordsExport ? `<div class="row pkexp"><button class="ghost" id="pkcopy">📋 ${siteWordsExport.L().copy}</button><button class="ghost" id="pkpdf">📄 ${siteWordsExport.L().pdf}</button></div>` : ""}`;
+  const rows = () => need.concat(ready).map(o => ({ w: o.lemma, tr: o.tr[L] || "", ex: o.ex || "", tl: P.tl || "de" }));
+  if ($("#pkcopy")) $("#pkcopy").onclick = async () => toast(await siteWordsExport.copy(siteWordsExport.text(S.title, rows())) ? siteWordsExport.L().copied : siteWordsExport.L().noCopy);
+  if ($("#pkpdf")) $("#pkpdf").onclick = () => siteWordsExport.print(S.title, rows());
   $$("[data-del]").forEach(b => b.onclick = () => { const o = own[+b.dataset.del]; if (!o) return;
     if (o.src === "pick") own.splice(+b.dataset.del, 1); else o.pick = 0;      // слово из Чтива остаётся в «Своём вокабуляре»
     save(); cloudSave(); ownHydrate(); viewPick() });
