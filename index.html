@@ -109,4 +109,4 @@ let left=0;document.querySelectorAll("#list li").forEach(li=>{const a=li.querySe
 document.getElementById("hwsub").hidden=!left;if(!left)document.getElementById("list").hidden=true}).catch(()=>{})</script>
 <script>document.querySelectorAll(".step img").forEach(i=>{const w=i.dataset.w,s=i.src;i.closest(".step").addEventListener("mouseenter",()=>i.src=s.replace("_idle","_wup"));i.closest(".step").addEventListener("mouseleave",()=>i.src=s)})</script>
 <script>fetch("https://abacus.jasoncameron.dev/get/sprichdeutsch2027/people").then(r=>r.ok?r.json():null).then(x=>{if(x&&x.value>0){document.getElementById("manyN").textContent=x.value;document.querySelector(".many").hidden=false}}).catch(()=>{})</script>
-<script src="site.js?v=11" defer></script></body></html>
+<script src="site.js?v=12" defer></script></body></html>

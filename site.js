@@ -90,7 +90,7 @@
       lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=1", BASE + "site.css?v=11"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l) });
+  [BASE + "fonts/fonts.css?v=1", BASE + "site.css?v=12"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l) });
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
   let tipN = 0, lastKey = null;
@@ -238,9 +238,11 @@
     requestAnimationFrame(step) }
   /* ---- список слов → 📋 копировать (в любой документ) и PDF (печать → «Сохранить как PDF»). Корзинка и «Мои слова» тренажёра (window.siteWordsExport) ---- */
   const EXT = {
-    uk: { copy: "Копіювати", copied: "✓ Скопійовано — встав у будь-який документ", noCopy: "Не вдалося скопіювати", pdf: "Зберегти як PDF",
+    uk: { copy: "Копіювати", copied: "✓ Скопійовано — встав у будь-який документ", noCopy: "Не вдалося скопіювати", pdf: "Завантажити PDF", prn: "Друк",
+          saved: "✓ PDF збережено — шукай у «Завантаженнях»", making: "Готую PDF…", noPdf: "Не вдалося зробити PDF — спробуй «Друк»", page: "с.",
           title: "Мої слова", w: "Слово", tr: "Переклад", ex: "Приклад", hint: "У вікні друку обери «Зберегти як PDF»" },
-    ru: { copy: "Копировать", copied: "✓ Скопировано — вставь в любой документ", noCopy: "Не удалось скопировать", pdf: "Сохранить как PDF",
+    ru: { copy: "Копировать", copied: "✓ Скопировано — вставь в любой документ", noCopy: "Не удалось скопировать", pdf: "Скачать PDF", prn: "Печать",
+          saved: "✓ PDF сохранён — ищи в «Загрузках»", making: "Готовлю PDF…", noPdf: "Не удалось сделать PDF — попробуй «Печать»", page: "стр.",
           title: "Мои слова", w: "Слово", tr: "Перевод", ex: "Пример", hint: "В окне печати выбери «Сохранить как PDF»" } };
   const today = () => { try { return new Date().toLocaleDateString(lang() === "ru" ? "ru-RU" : "uk-UA") } catch (e) { return kyivDay() } };
   /* rows: [{w, tr?, ex?}] → текст: «слово — перевод», пример строкой ниже */
@@ -264,7 +266,44 @@
     const done = () => { R.classList.remove("sd-printing"); document.title = was; removeEventListener("afterprint", done) };
     addEventListener("afterprint", done); setTimeout(() => { try { print() } catch (e) { } setTimeout(() => { if (R.classList.contains("sd-printing") && !matchMedia("print").matches) done() }, 60000) }, 60);
   }
-  window.siteWordsExport = { text: wordsText, copy: copyText, print: printWords, L: () => EXT[lang()] };
+  /* настоящий файл PDF → сразу в «Загрузки» (jsPDF + шрифт Onest с кириллицей и умлаутами; грузятся только по нажатию) */
+  let pdfLib = null;
+  const loadPdfLib = () => pdfLib || (pdfLib = new Promise((res, rej) => { if (window.jspdf) return res(window.jspdf);
+    const sc = document.createElement("script"); sc.src = BASE + "lib/jspdf/jspdf.umd.min.js"; sc.onload = () => res(window.jspdf); sc.onerror = () => { pdfLib = null; rej(new Error("jspdf")) }; document.head.appendChild(sc) }));
+  const b64 = buf => { const a = new Uint8Array(buf); let s = ""; for (let i = 0; i < a.length; i += 0x8000) s += String.fromCharCode.apply(null, a.subarray(i, i + 0x8000)); return btoa(s) };
+  const font = n => fetch(BASE + `fonts/pdf/Onest-${n}.ttf`).then(r => { if (!r.ok) throw new Error("font"); return r.arrayBuffer() });
+  async function savePdf(title, rows) {
+    const t = EXT[lang()], [lib, reg, bold] = await Promise.all([loadPdfLib(), font("Regular"), font("Bold")]);
+    const doc = new lib.jsPDF({ unit: "mm", format: "a4" });
+    doc.addFileToVFS("Onest-Regular.ttf", b64(reg)); doc.addFont("Onest-Regular.ttf", "Onest", "normal");
+    doc.addFileToVFS("Onest-Bold.ttf", b64(bold)); doc.addFont("Onest-Bold.ttf", "Onest", "bold");
+    doc.setProperties({ title: `${title} ${today()}`, creator: "Sprich Deutsch" });
+    const M = 16, PW = 210, PH = 297, hasTr = rows.some(r => r.tr), hasEx = rows.some(r => r.ex), INK = [28, 34, 56], MUTE = [99, 106, 130], LINE = [226, 229, 238];
+    const cols = [{ k: "n", h: "№", w: 9 }], rest = PW - 2 * M - 9;
+    if (hasTr && hasEx) cols.push({ k: "w", h: t.w, w: 44 }, { k: "tr", h: t.tr, w: 50 }, { k: "ex", h: t.ex, w: rest - 94 });
+    else if (hasTr) cols.push({ k: "w", h: t.w, w: 70 }, { k: "tr", h: t.tr, w: rest - 70 });
+    else if (hasEx) cols.push({ k: "w", h: t.w, w: 56 }, { k: "ex", h: t.ex, w: rest - 56 });
+    else cols.push({ k: "w", h: t.w, w: rest });
+    let y = M, pg = 1;
+    const head = () => { doc.setFont("Onest", "normal"); doc.setFontSize(9); doc.setTextColor(...MUTE); let x = M;
+      cols.forEach(c => { doc.text(c.h, x + 1, y + 4); x += c.w }); y += 6.5; doc.setDrawColor(...INK); doc.setLineWidth(.45); doc.line(M, y, PW - M, y); y += 1 };
+    const foot = () => { doc.setFont("Onest", "normal"); doc.setFontSize(8); doc.setTextColor(...MUTE); doc.text(`Sprich Deutsch · ${t.page} ${pg}`, PW - M, PH - 8, { align: "right" }) };
+    doc.setFont("Onest", "bold"); doc.setFontSize(20); doc.setTextColor(...INK); doc.text(title, M, y + 7); y += 12;
+    doc.setFont("Onest", "normal"); doc.setFontSize(9); doc.setTextColor(...MUTE); doc.text(`${today()} · ${rows.length}`, M, y); y += 8;
+    head();
+    rows.forEach((r, i) => {
+      doc.setFontSize(11);
+      const cell = c => { const v = c.k === "n" ? String(i + 1) : String(r[c.k] || ""); doc.setFont("Onest", c.k === "w" ? "bold" : "normal"); return doc.splitTextToSize(v, c.w - 2.5) };
+      const L = cols.map(cell), h = Math.max(...L.map(l => l.length)) * 4.9 + 3.6;
+      if (y + h > PH - M - 6) { foot(); doc.addPage(); pg++; y = M; head() }
+      let x = M;
+      cols.forEach((c, j) => { doc.setFont("Onest", c.k === "w" ? "bold" : "normal"); doc.setTextColor(...(c.k === "n" || c.k === "ex" ? MUTE : INK)); doc.text(L[j], x + 1, y + 5.4); x += c.w });
+      y += h; doc.setDrawColor(...LINE); doc.setLineWidth(.2); doc.line(M, y, PW - M, y);
+    });
+    foot();
+    doc.save(`${title} ${kyivDay()}.pdf`);
+  }
+  window.siteWordsExport = { text: wordsText, copy: copyText, print: printWords, pdf: savePdf, L: () => EXT[lang()] };
   /* ---- 🧺 Корзинка слов: двойной клик / двойной тап по немецкому или английскому слову на любой странице сайта ----
      Слово ложится в панель внизу страницы (localStorage sd_basket, видно на всех страницах и вкладках).
      «✓ В тренажёр» — подтверждение: слова уходят в wr_inbox, тренажёр при входе с профилем находит начальную форму
@@ -277,6 +316,8 @@
           sent: n => `✓ В тренажёре: ${n}`, sentWait: "✓ Слова ждут в тренажёре", login: "Войди в тренажёр под своим ником — слова подтянутся сами.",
           go: "Учить →", have: "уже в корзинке", other: "английские — в профиле с английским", full: "Корзинка полна (60)" } };
   const CPY = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="12.5" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6.5A2.5 2.5 0 0 0 4 6v8.5A2.5 2.5 0 0 0 6.5 17h2"/></svg>';
+  const DL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14"/></svg>';
+  const PRN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8.5V4h10v4.5"/><rect x="3.5" y="8.5" width="17" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg>';
   const BMAX = 60, LET = /[A-Za-zÄÖÜäöüßÀ-ÖØ-öø-ÿ'’-]/;
   const jget = k => { try { return JSON.parse(LS(k) || "[]") || [] } catch (e) { return [] } };
   const jset = (k, a) => LS(k, JSON.stringify(a));
@@ -354,7 +395,7 @@
       ? `<button class="sbk-pill" type="button" title="${t.open}">🧺 <b>${list.length}</b></button>`
       : `<div class="sbk-top"><b>🧺 ${t.title}</b>${list.length ? `<small>${list.length}</small>` : ""}<span class="sbk-sp"></span>${list.length ? `<button class="sbk-fold" type="button" title="${t.fold}" aria-label="${t.fold}">▾</button>` : ""}</div>` +
         (list.length ? `<div class="sbk-chips">${list.map((o, i) => `<span class="sbk-chip" data-i="${i}" lang="${o.tl}">${escH(o.w)}${mixed ? `<i>${o.tl.toUpperCase()}</i>` : ""}<button type="button" data-x="${i}" title="${t.del}" aria-label="${t.del}: ${escH(o.w)}">✕</button></span>`).join("")}</div>
-        <div class="sbk-act"><button class="sbk-send" type="button">${t.send}</button><span class="sbk-tools"><button class="sbk-ico" data-a="copy" type="button" title="${EXT[lang()].copy}" aria-label="${EXT[lang()].copy}">${CPY}</button><button class="sbk-ico" data-a="pdf" type="button" title="${EXT[lang()].pdf}" aria-label="${EXT[lang()].pdf}">PDF</button><button class="sbk-clr" type="button">${t.clear}</button></span></div>` : "") +
+        <div class="sbk-act"><button class="sbk-send" type="button">${t.send}</button><span class="sbk-tools"><button class="sbk-ico" data-a="copy" type="button" title="${EXT[lang()].copy}" aria-label="${EXT[lang()].copy}">${CPY}</button><button class="sbk-ico" data-a="pdf" type="button" title="${EXT[lang()].pdf}" aria-label="${EXT[lang()].pdf}">${DL}PDF</button><button class="sbk-ico" data-a="prn" type="button" title="${EXT[lang()].prn}" aria-label="${EXT[lang()].prn}">${PRN}</button><button class="sbk-clr" type="button">${t.clear}</button></span></div>` : "") +
         (bkMsg ? `<div class="sbk-msg">${escH(bkMsg.m)}${bkMsg.link ? ` <a href="${BASE}words/#/own/pick">${t.go}</a>` : ""}</div>` : list.length ? "" : "");
     const q = s => bk.querySelector(s);
     if (q(".sbk-pill")) q(".sbk-pill").onclick = () => { bkFold(false); bkDraw() };
@@ -364,7 +405,9 @@
     if (q(".sbk-send")) q(".sbk-send").onclick = bkSend;
     const rows = () => jget("sd_basket").map(o => ({ w: o.w, ex: o.ex, tl: o.tl }));
     if (q('[data-a="copy"]')) q('[data-a="copy"]').onclick = async () => { const e = EXT[lang()]; bkSay(await copyText(wordsText(e.title, rows())) ? e.copied : e.noCopy) };
-    if (q('[data-a="pdf"]')) q('[data-a="pdf"]').onclick = () => printWords(EXT[lang()].title, rows());
+    if (q('[data-a="pdf"]')) q('[data-a="pdf"]').onclick = async () => { const e = EXT[lang()]; bkSay(e.making);
+      try { await savePdf(e.title, rows()); bkSay(e.saved) } catch (x) { bkSay(e.noPdf) } };
+    if (q('[data-a="prn"]')) q('[data-a="prn"]').onclick = () => printWords(EXT[lang()].title, rows());
     requestAnimationFrame(() => { pad.style.height = bk.hidden ? "0" : (bk.offsetHeight + 24) + "px" });
   }
   /* подтверждение: корзинка → входящие тренажёра (wr_inbox); в тренажёре — сразу в «Мои слова» */

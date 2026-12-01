@@ -103,8 +103,8 @@ html{touch-action:manipulation}
 @media(max-width:700px){.sbk{left:8px;right:76px;width:auto;bottom:8px;padding:9px 10px}.sbk.fold{right:auto}}
 @media print{.sbk,.sbk-pad,.sbk-fly{display:none}}
 .toast{z-index:960}
-.sbk-ico{display:grid;place-items:center;min-width:44px;height:44px;padding:0 10px;border-radius:14px;border:1px solid var(--sd-line);background:#fff;color:var(--sd-ink);font:800 12px/1 var(--sd-font);letter-spacing:.03em;cursor:pointer}
-.sbk-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
+.sbk-ico{display:flex;align-items:center;justify-content:center;gap:3px;min-width:44px;height:44px;padding:0 10px;border-radius:14px;border:1px solid var(--sd-line);background:#fff;color:var(--sd-ink);font:800 12px/1 var(--sd-font);letter-spacing:.03em;cursor:pointer}
+.sbk-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}.sbk-ico[data-a=pdf] svg{width:17px;height:17px}
 .sbk-ico:hover,.sbk-clr:hover{border-color:var(--sd-ink)}
 @media(max-width:700px){.sbk-send{flex:1 1 100%}.sbk-tools{flex:1}.sbk-tools .sbk-clr{margin-left:auto}}
 /* печатный лист слов (PDF) */
