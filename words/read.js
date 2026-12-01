@@ -240,6 +240,7 @@ function ownHydrate() {          // свои слова → в общий сло
   if (!P || !P.own) return;
   const pool = Object.values(D.lex).filter(x => x.img && x.t > 0);
   P.own.forEach((o, n) => {
+    if (o.need) { delete o.k; return }              // ещё без перевода — ждёт в «Моих словах»
     const same = Object.values(D.lex).find(x => x.t > 0 && cmp(x.w).replace(/^(der|die|das|the|to) /, "") === cmp(o.lemma));
     const k = same ? same.k : "own:" + o.lemma; o.k = k;
     if (same) return;
@@ -247,13 +248,58 @@ function ownHydrate() {          // свои слова → в общий сло
     D.lex[k] = { k, w: o.lemma, tr: o.tr, lvl: CEFR2LV[o.lv] || "B1", t: 0, first: 0, n: n, img: pic ? pic.img : "img/own.webp", ex: { de: o.ex || "", uk: "", ru: "" }, me: { de: "", uk: "", ru: "" } };
   });
 }
-async function viewOwn() {
-  if (!(P.own || []).length) { location.hash = "#/read"; return }
+async function viewOwn(only) {        // only = "pick": только слова, собранные двойным тапом
+  const list = () => (P.own || []).filter(o => !o.need && (!only || o.pick));
+  if (!list().length) { location.hash = only ? "#/own/pick" : "#/read"; return }
   app().innerHTML = head() + `<p class="mute">…</p>`;
   await topic(1).catch(() => null); ownHydrate();
   if (D.locs && D.locs[1] && !D.locs[0]) D.locs[0] = Object.assign({}, D.locs[1], { asset: 1 });
-  const words = P.own.map((o, n) => Object.assign({}, word(o.k), { n, first: 0 }));
-  const t = { id: 0, name: RT().own, niveau: "A1.1", stufe: 1, line: 0, words, sets: { course: { core: [], chest: [] } }, cast: [] };
+  const words = list().map(o => Object.assign({}, word(o.k), { n: P.own.indexOf(o), first: 0 }));
+  const t = { id: 0, name: only ? PKT().title : RT().own, niveau: "A1.1", stufe: 1, line: 0, words, sets: { course: { core: [], chest: [] } }, cast: [] };
   const E = { t, dk: "course", res: [], xp: 0, t0: Date.now(), introUsed: false, newOk: {} };
   intro(E);
+}
+/* ---------- 🧺 «Мои слова»: собранные двойным кликом/тапом на любой странице сайта (корзинка в site.js → localStorage wr_inbox) ---------- */
+const PKD = {
+  uk: { title: "Мої слова", how: "Двічі клацни чи торкнись будь-якого слова на сайті — в уроці, тексті, тесті — воно ляже в кошик унизу сторінки. «✓ У тренажер» — і воно тут.",
+        need: "Немає в словнику — впиши переклад:", tr: "переклад", save: "Зберегти", learn: "Вчити", empty: "Поки порожньо.", del: "Прибрати", added: n => `🧺 ＋${n} у «Мої слова»` },
+  ru: { title: "Мои слова", how: "Дважды кликни или тапни любое слово на сайте — в уроке, тексте, тесте — оно ляжет в корзинку внизу страницы. «✓ В тренажёр» — и оно здесь.",
+        need: "Нет в словаре — впиши перевод:", tr: "перевод", save: "Сохранить", learn: "Учить", empty: "Пока пусто.", del: "Убрать", added: n => `🧺 ＋${n} в «Мои слова»` } };
+const PKT = () => PKD[L] || PKD.uk;
+const inboxGet = () => { try { return JSON.parse(localStorage.getItem("wr_inbox") || "[]") || [] } catch (e) { return [] } };
+const inboxHas = tl => inboxGet().some(x => (x.tl || "de") === tl);
+const pickCount = () => (P.own || []).filter(o => o.pick).length;
+async function inboxImport() {       // входящие слова своего языка → P.own (pick); начальная форма и перевод — из словаря Чтива
+  if (!P) return null;
+  const tl = P.tl || "de", box = inboxGet(), mine = box.filter(x => (x.tl || "de") === tl);
+  if (!mine.length) return null;
+  try { localStorage.setItem("wr_inbox", JSON.stringify(box.filter(x => (x.tl || "de") !== tl))) } catch (e) { }   // сразу забираем — второй раз не импортируется
+  const dict = await rdDict(); let n = 0, need = 0; P.own = P.own || [];
+  mine.forEach(x => {
+    const r = rdLook(dict, x.w), e = r.e && !r.part && (r.e[2] || r.e[3]) ? r.e : null, lem = e ? e[0] : x.w;
+    const has = P.own.find(o => o.lemma === lem || (!e && o.lemma.toLowerCase() === lem.toLowerCase()));
+    if (has) { if (!has.pick) { has.pick = 1; n++ } return }
+    if (e) { P.own.push({ lemma: lem, lv: e[1], tr: { ru: e[2] || e[3] || e[4], uk: e[3] || e[2] || e[4] }, ex: x.ex || "", at: Date.now(), pick: 1, src: "pick" }); n++ }
+    else { P.own.push({ lemma: lem, lv: "B1", tr: { ru: "", uk: "" }, ex: x.ex || "", at: Date.now(), pick: 1, src: "pick", need: 1,
+      hint: r.e ? { ru: r.e[2] || r.e[4], uk: r.e[3] || r.e[4] } : null }); need++ }
+  });
+  save(); cloudSave(); ownHydrate();
+  return { n, need };
+}
+function viewPick() {
+  const S = PKT(), own = P.own || [], need = own.filter(o => o.pick && o.need), ready = own.filter(o => o.pick && !o.need);
+  app().innerHTML = head() + `<h1>🧺 ${S.title}</h1><p class="mute">${S.how}</p>
+   ${need.length ? `<div class="box pkneed"><h3>${S.need}</h3>${need.map(o => { const i = own.indexOf(o);
+      return `<div class="row"><b class="de" lang="${P.tl || "de"}">${esc(o.lemma)}</b><input type="text" data-i="${i}" autocomplete="off" placeholder="${esc(o.hint && o.hint[L] ? "≈ " + o.hint[L] : S.tr)}"><button class="ghost" data-del="${i}" title="${S.del}">✕</button></div>` }).join("")}
+      <button class="main" id="pksave">${S.save}</button></div>` : ""}
+   ${ready.length ? `<a class="btn main huge" href="#/own/pick/go"><span class="ico">▶</span><span><b>${S.learn}</b><small>${ready.length}</small></span></a>
+      <div class="pklist">${ready.map(o => { const i = own.indexOf(o); return `<span class="pkchip"><b class="de" lang="${P.tl || "de"}">${esc(o.lemma)}</b><span class="mute">${esc(o.tr[L] || "")}</span><button class="ghost" data-del="${i}" title="${S.del}" aria-label="${S.del}">✕</button></span>` }).join("")}</div>`
+      : need.length ? "" : `<p class="mute">${S.empty}</p>`}`;
+  $$("[data-del]").forEach(b => b.onclick = () => { const o = own[+b.dataset.del]; if (!o) return;
+    if (o.src === "pick") own.splice(+b.dataset.del, 1); else o.pick = 0;      // слово из Чтива остаётся в «Своём вокабуляре»
+    save(); cloudSave(); ownHydrate(); viewPick() });
+  if ($("#pksave")) $("#pksave").onclick = () => { $$(".pkneed input").forEach(inp => { const v = inp.value.trim(), o = own[+inp.dataset.i];
+      if (v && o) { o.tr = { ru: v, uk: v }; delete o.need; delete o.hint } });
+    save(); cloudSave(); ownHydrate(); viewPick() };
+  $$(".pkneed input").forEach(inp => inp.onkeydown = e => { if (e.key === "Enter") $("#pksave").click() });
 }

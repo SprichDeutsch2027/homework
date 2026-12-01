@@ -1077,6 +1077,8 @@ function route() {
   if (!P) return viewStart();
   if (P.own && P.own.length) ownHydrate();
   if (D.tl !== (P.tl || "de")) { app().innerHTML = head() + `<p class="mute">…</p>`; return useLang(P.tl || "de").then(route) }
+  if (inboxHas(P.tl || "de")) inboxImport().then(r => { if (!r || !(r.n + r.need)) return; toast(PKT().added(r.n + r.need));   // слова из корзинки сайта
+    if (/^#?\/?(own\/pick)?$|^#\/(map)?$/.test(location.hash)) route() });
   if (q.get("review")) { importWords(q.get("review").split(",")); toast(U.hwLink); history.replaceState(null, "", "#/" + parts.join("/")) }
   if (!P.hero || parts[0] === "hero") return viewHero();
   if (parts[0] === "t") return viewTopic(+parts[1]);
@@ -1085,6 +1087,7 @@ function route() {
   if (parts[0] === "me") return viewMe();
   if (parts[0] === "map") return viewMap();
   if (parts[0] === "read") return viewRead(parts);
+  if (parts[0] === "own" && parts[1] === "pick") return parts[2] === "go" ? viewOwn("pick") : viewPick();
   if (parts[0] === "own") return viewOwn();
   return viewHome();
 }
@@ -1126,7 +1129,8 @@ function viewMap() {
   const st = +(sessionStorage.getItem("wr_stufe") || Math.ceil(P.cur / 75)), due = dueList().length, s0 = (st - 1) * 75;
   let h = head() + `<div class="tabs">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<button data-s="${n}" class="${n === st ? "on" : ""}">${U.stufe} ${n}</button>`).join("")}</div>`;
   const cur = D.byId[P.cur];
-  if ((P.own || []).length) h += `<a class="box owntile" href="#/own">⭐ <b>${RT().own}</b> <small class="mute">${P.own.length}</small></a>`;
+  if (pickCount()) h += `<a class="box owntile" href="#/own/pick">🧺 <b>${PKT().title}</b> <small class="mute">${pickCount()}</small></a>`;
+  if ((P.own || []).filter(o => !o.need).length) h += `<a class="box owntile" href="#/own">⭐ <b>${RT().own}</b> <small class="mute">${P.own.filter(o => !o.need).length}</small></a>`;
   if (cur) h += `<div class="box"><div class="row"><div style="flex:1"><small class="mute">${U.topic} ${cur.id} · ${cur.niveau}</small><div class="de">${esc(cur.name)}</div></div>
    ${due > 60 ? `<a class="btn main" href="#/review">${U.review} (${due})</a>` : `<a class="btn main" href="#/t/${cur.id}">▶ ${U.startEp}</a>`}</div>${due > 60 ? `<p class="hint">${U.blocked}</p>` : due ? `<p class="mute" style="margin:8px 0 0">${U.due(due)} · <a href="#/review">${U.review}</a></p>` : ""}</div>`;
   for (let ch = 0; ch < 3; ch++) {
@@ -1639,7 +1643,7 @@ function viewHome() {
   app().innerHTML = head() + `<div class="homecard"><div class="avatar">${h.emoji}</div><div><div class="hname">${esc(c[L])}</div><small class="mute">${esc(h.lineName[L])} · ${esc(h.place[L])}</small></div></div>
    <a class="btn main huge ${a.off ? "off" : ""}" href="${a.href}"><span class="ico">${a.ico}</span><span><b>${famOn() && !a.off ? SL().go : a.label}</b>${a.sub && !famOn() ? `<small>${esc(a.sub)}</small>` : ""}</span></a>
    <div class="progress"><div class="bar"><i style="width:${Math.max(2, pc)}%"></i></div><small class="mute">${done} ${U.ofAll} · ${learned} ${U.lvlWords}</small></div>
-   ${famCorner()}<nav class="quick"><a href="#/map">${qIco("map")}<span>${U.map}</span></a><a href="#/review">${qIco("rev")}<span>${U.review}${due ? ` (${due})` : ""}</span></a><a href="#/read">${qIco("read")}<span>${RT().title}</span></a><a href="#/diary">${qIco("diary")}<span>${U.diary}</span></a><a href="#/me">${qIco("me")}<span>${U.me}</span></a></nav>${lvSwitch()}<p class="mute src">🔊 Kyutai Pocket TTS (CC BY 4.0) · Alba MacKenna, VCTK (CC BY 4.0) · 🎤 OpenAI Whisper (MIT), Transformers.js</p>`;
+   ${pickCount() ? `<a class="box owntile" href="#/own/pick">🧺 <b>${PKT().title}</b> <small class="mute">${pickCount()}</small></a>` : ""}${famCorner()}<nav class="quick"><a href="#/map">${qIco("map")}<span>${U.map}</span></a><a href="#/review">${qIco("rev")}<span>${U.review}${due ? ` (${due})` : ""}</span></a><a href="#/read">${qIco("read")}<span>${RT().title}</span></a><a href="#/diary">${qIco("diary")}<span>${U.diary}</span></a><a href="#/me">${qIco("me")}<span>${U.me}</span></a></nav>${lvSwitch()}<p class="mute src">🔊 Kyutai Pocket TTS (CC BY 4.0) · Alba MacKenna, VCTK (CC BY 4.0) · 🎤 OpenAI Whisper (MIT), Transformers.js</p>`;
   bindLvSwitch();
   if (Date.now() - (P.lastExport || 0) > 7 * 864e5 && Object.keys(P.srs).length > 30) { P.lastExport = Date.now() - 5 * 864e5; save(); toast(U.remind) }
 }

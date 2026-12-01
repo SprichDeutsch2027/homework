@@ -684,3 +684,9 @@ b.dif{color:#d32f2f;text-decoration:underline;text-decoration-thickness:2px;text
 @keyframes prgrow{from{width:0}}
 .prh{background:#fff6dc;border-radius:12px;padding:8px 12px;margin:6px auto;max-width:440px;text-align:left}
 .prhd{margin:8px 0}.prbtn{justify-content:center;gap:10px;margin-top:6px}.prp{margin-top:10px}
+
+/* 🧺 Мои слова (собранные двойным тапом) */
+.pkneed .row{align-items:center;gap:8px;margin:6px 0}.pkneed .row b{min-width:96px}.pkneed input{flex:1;min-width:0}
+.pklist{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.pkchip{display:inline-flex;align-items:center;gap:8px;padding:6px 4px 6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.pkchip button{padding:2px 8px;border:0;min-height:0}

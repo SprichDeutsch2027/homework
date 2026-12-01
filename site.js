@@ -37,7 +37,7 @@
       if (a[0] === "gram") return { sec: "gram", key: a[1] ? null : "gram" };
       if (a[0] === "goethe") return { sec: "goethe", key: "goethe" };
       if (a[0] === "t" || a[0] === "review") return { sec: "train", key: null };          // в уроке свои персонажи
-      if (a[0] === "own") return { sec: "train", key: "own" };
+      if (a[0] === "own") return { sec: "train", key: a[1] === "pick" ? "pick" : "own" };
       if (a[0] === "map") return { sec: "train", key: "map" };
       return { sec: "train", key: "train" };
     }
@@ -50,10 +50,11 @@
   const WHO = { train: "lyuda", tx: "rosa", read: "irina", goethe: "igor", gram: "nika", hw: "vitya", hub: "danya" };
   const TIPS = {
     uk: {
-      hub: ["Привіт! Я Даня. Нагорі — усі розділи, звідки завгодно можна перейти в будь-який.", "Почни з Тренажера: слова теми — з малюнками й озвучкою."],
+      hub: ["Привіт! Я Даня. Нагорі — усі розділи, звідки завгодно можна перейти в будь-який.", "Почни з Тренажера: слова теми — з малюнками й озвучкою.", "Двічі клацни чи торкнись будь-якого німецького слова на сайті — воно ляже в кошик унизу, а звідти — у тренажер."],
       train: ["Я Люда. Тут вчимо слова тем: знайомство, вибір з трьох, «скажи», «напиши».", "Одна велика кнопка — і йдемо далі. Рівень можна підкрутити перемикачем."],
       map: ["Це карта тем. Зелене — пройдено, далі — наступна тема."],
       own: ["Тут твої слова з Чтива й фрази з текстів — тренуються так само, як слова тем."],
+      pick: ["Тут слова, які ти зібрав подвійним дотиком на сторінках сайту.", "Немає перекладу? Впиши його сам — і слово піде в тренування."],
       read: ["Я Ірина. Встав будь-який текст або сфотографуй сторінку — розкладу слова за рівнями.", "Збережені тексти лежать тут, відкривай будь-коли."],
       "read-new": ["Встав текст або натисни 📷 — я вирівняю фото й прочитаю.", "Після фото перевір текст: камера іноді помиляється."],
       "read-doc": ["Кольори — рівні слів: зелений A1 … фіолетовий C2. Торкнись слова — переклад, граматика, синоніми.", "🔤 Підрядник підпише важкі слова, ▶ прочитає вголос. Виділи кілька слів — і фраза полетить у тренажер."],
@@ -62,17 +63,18 @@
       "read-sent": ["По одному реченню: оригінал, простіше, дослівно, вирази.", "Стрілками ◀ ▶ — далі; «Нові слова → у тренажер» — все нове з речення."],
       goethe: ["Я Ігор. Тут будуть тренування до іспитів Goethe A1–C1 — за темами курсу.", "Поки готуємо — читай у Чтиві й розбирай Граматику: це саме те, що треба на іспиті."],
       tx: ["Я Роза. Тут короткі тексти до тем: діалог і розповідь — читати легко навіть з нуля.", "Обери тему: спершу текст, потім розбір, питання й тести. Слова з тексту можна одразу вчити в тренажері."],
-      "tx-text": ["Торкнись будь-якого слова — хтось із нас пояснить переклад і форму. 🌐 — переклад речення, ▶ — прочитаю вголос.", "Унизу — 🎭 розбір слів і граматики, потім ❓ питання, 🔤 слова і 📐 граматика."],
+      "tx-text": ["Торкнись будь-якого слова — хтось із нас пояснить переклад і форму. 🌐 — переклад речення, ▶ — прочитаю вголос.", "Двічі торкнись слова — і воно ляже в кошик унизу.", "Унизу — 🎭 розбір слів і граматики, потім ❓ питання, 🔤 слова і 📐 граматика."],
       gram: ["Я Ніка. Тут наші герої розбирають граматику — по-людськи, з прикладами.", "Обери тему: спершу розмова, потім 5 швидких завдань."],
       hw: ["Я Вітя. Тут твої уроки: дві частини й домашнє завдання. Обирай свій — найновіші зверху."],
-      lesson: ["Це сторінка уроку: Частина 1, Частина 2 і домашнє завдання.", "Кнопка «🔗 Копіювати» — щоб надіслати сторінку собі або іншим."],
-      lpart: ["Працюй на сторінці уроку — нагорі всі розділи сайту, якщо треба повторити слова чи граматику."],
+      lesson: ["Це сторінка уроку: Частина 1, Частина 2 і домашнє завдання.", "Кнопка «🔗 Копіювати» — щоб надіслати сторінку собі або іншим.", "Незнайоме слово? Двічі торкнись його — воно ляже в кошик унизу."],
+      lpart: ["Працюй на сторінці уроку — нагорі всі розділи сайту, якщо треба повторити слова чи граматику.", "Незнайоме слово? Двічі торкнись його — воно ляже в кошик унизу, а потім у тренажер."],
       test: ["Роби тест спокійно: відповіді перевіряються одразу.", "Нагорі — всі розділи сайту, якщо захочеш повторити слова."] },
     ru: {
-      hub: ["Привет! Я Даня. Наверху — все разделы, из любого места можно перейти в любой.", "Начни с Тренажёра: слова темы — с картинками и озвучкой."],
+      hub: ["Привет! Я Даня. Наверху — все разделы, из любого места можно перейти в любой.", "Начни с Тренажёра: слова темы — с картинками и озвучкой.", "Дважды кликни или тапни любое немецкое слово на сайте — оно ляжет в корзинку внизу, а оттуда — в тренажёр."],
       train: ["Я Люда. Здесь учим слова тем: знакомство, выбор из трёх, «скажи», «напиши».", "Одна большая кнопка — и идём дальше. Уровень можно подкрутить переключателем."],
       map: ["Это карта тем. Зелёное — пройдено, дальше — следующая тема."],
       own: ["Здесь твои слова из Чтива и фразы из текстов — тренируются так же, как слова тем."],
+      pick: ["Здесь слова, которые ты собрал двойным тапом на страницах сайта.", "Нет перевода? Впиши его сам — и слово пойдёт в тренировку."],
       read: ["Я Ирина. Вставь любой текст или сфоткай страницу — разложу слова по уровням.", "Сохранённые тексты лежат здесь, открывай когда угодно."],
       "read-new": ["Вставь текст или нажми 📷 — я выровняю фото и прочитаю.", "После фото проверь текст: камера иногда ошибается."],
       "read-doc": ["Цвета — уровни слов: зелёный A1 … фиолетовый C2. Тапни слово — перевод, грамматика, синонимы.", "🔤 Подстрочник подпишет трудные слова, ▶ прочитает вслух. Выдели несколько слов — и фраза улетит в тренажёр."],
@@ -81,14 +83,14 @@
       "read-sent": ["По одному предложению: оригинал, проще, дословно, выражения.", "Стрелками ◀ ▶ — дальше; «Новые слова → в тренажёр» — всё новое из предложения."],
       goethe: ["Я Игорь. Здесь будут тренировки к экзаменам Goethe A1–C1 — по темам курса.", "Пока готовим — читай в Чтиве и разбирай Грамматику: это как раз то, что нужно на экзамене."],
       tx: ["Я Роза. Здесь короткие тексты к темам: диалог и рассказ — читать легко даже с нуля.", "Выбери тему: сначала текст, потом разбор, вопросы и тесты. Слова из текста можно сразу учить в тренажёре."],
-      "tx-text": ["Тапни любое слово — кто-то из нас объяснит перевод и форму. 🌐 — перевод фразы, ▶ — прочитаю вслух.", "Внизу — 🎭 разбор слов и грамматики, потом ❓ вопросы, 🔤 слова и 📐 грамматика."],
+      "tx-text": ["Тапни любое слово — кто-то из нас объяснит перевод и форму. 🌐 — перевод фразы, ▶ — прочитаю вслух.", "Дважды тапни слово — и оно ляжет в корзинку внизу.", "Внизу — 🎭 разбор слов и грамматики, потом ❓ вопросы, 🔤 слова и 📐 грамматика."],
       gram: ["Я Ника. Здесь наши герои разбирают грамматику — по-человечески, с примерами.", "Выбери тему: сначала разговор, потом 5 быстрых заданий."],
       hw: ["Я Витя. Здесь твои уроки: две части и домашнее задание. Выбирай свой — новые сверху."],
-      lesson: ["Это страница урока: Часть 1, Часть 2 и домашнее задание.", "Кнопка «🔗 Копировать» — чтобы отправить страницу себе или другим."],
-      lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику."],
+      lesson: ["Это страница урока: Часть 1, Часть 2 и домашнее задание.", "Кнопка «🔗 Копировать» — чтобы отправить страницу себе или другим.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу."],
+      lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=1", BASE + "site.css?v=9"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l) });
+  [BASE + "fonts/fonts.css?v=1", BASE + "site.css?v=10"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l) });
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
   let tipN = 0, lastKey = null;
@@ -234,10 +236,141 @@
         cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.283); cx.fillStyle = `rgba(150,180,206,${.35 + f.r / 7})`; cx.fill() } }
       requestAnimationFrame(step) };
     requestAnimationFrame(step) }
-  function refresh() { drawBar(); xmasBar(); drawGuide(); countVisit() }
+  /* ---- 🧺 Корзинка слов: двойной клик / двойной тап по немецкому или английскому слову на любой странице сайта ----
+     Слово ложится в панель внизу страницы (localStorage sd_basket, видно на всех страницах и вкладках).
+     «✓ В тренажёр» — подтверждение: слова уходят в wr_inbox, тренажёр при входе с профилем находит начальную форму
+     и перевод (словарь Чтива) и кладёт их в раздел «Мои слова» (#/own/pick). Кириллицу и поля ввода не трогаем. */
+  const BK = {
+    uk: { title: "Кошик", how: "Двічі торкнись слова — і воно тут", send: "✓ У тренажер", clear: "Очистити", del: "Прибрати", fold: "Згорнути", open: "Розгорнути",
+          sent: n => `✓ У тренажері: ${n}`, sentWait: "✓ Слова чекають у тренажері", login: "Увійди в тренажер під своїм ніком — слова підтягнуться самі.",
+          go: "Вчити →", have: "вже в кошику", other: "англійські — у профілі з англійською", full: "Кошик повний (60)" },
+    ru: { title: "Корзинка", how: "Дважды тапни слово — и оно здесь", send: "✓ В тренажёр", clear: "Очистить", del: "Убрать", fold: "Свернуть", open: "Развернуть",
+          sent: n => `✓ В тренажёре: ${n}`, sentWait: "✓ Слова ждут в тренажёре", login: "Войди в тренажёр под своим ником — слова подтянутся сами.",
+          go: "Учить →", have: "уже в корзинке", other: "английские — в профиле с английским", full: "Корзинка полна (60)" } };
+  const BMAX = 60, LET = /[A-Za-zÄÖÜäöüßÀ-ÖØ-öø-ÿ'’-]/;
+  const jget = k => { try { return JSON.parse(LS(k) || "[]") || [] } catch (e) { return [] } };
+  const jset = (k, a) => LS(k, JSON.stringify(a));
+  const same = (a, b) => a.tl === b.tl && a.w.toLowerCase() === b.w.toLowerCase();
+  const bk = document.createElement("div"); bk.className = "sbk"; bk.setAttribute("role", "region");
+  const pad = document.createElement("div"); pad.className = "sbk-pad";
+  let bkMsg = null, bkMsgT = null;
+  /* язык слова: тренажёр знает сам, уроки и тесты — по имени файла (de…/en…), иначе по буквам */
+  function pageTL(w) {
+    if (/[äöüßÄÖÜ]/.test(w)) return "de";
+    try { if (/\/words\//.test(location.pathname)) {
+      if (/^#\/tx/.test(location.hash) && typeof txTL === "function") return txTL();
+      if (typeof P !== "undefined" && P && P.tl) return P.tl;
+      return LS("wr_cur_tl") || "de" } } catch (e) { }
+    const p = decodeURIComponent(location.pathname);
+    if (/\/en\d|\/en_|\/english/i.test(p)) return "en";
+    if (/\/de\d|\/de_/i.test(p)) return "de";
+    return document.documentElement.lang === "en" ? "en" : "de";
+  }
+  /* слово под точкой (x, y): позиция курсора в тексте → расширяем до границ слова → проверяем, что точка правда на нём */
+  function wordAt(x, y) {
+    let node, off;
+    if (document.caretPositionFromPoint) { const c = document.caretPositionFromPoint(x, y); if (!c) return null; node = c.offsetNode; off = c.offset }
+    else if (document.caretRangeFromPoint) { const r = document.caretRangeFromPoint(x, y); if (!r) return null; node = r.startContainer; off = r.startOffset }
+    if (!node || node.nodeType !== 3) return null;
+    const s = node.data; let a = off, b = off;
+    while (a > 0 && LET.test(s[a - 1])) a--;
+    while (b < s.length && LET.test(s[b])) b++;
+    while (a < b && /['’-]/.test(s[a])) a++;
+    while (b > a && /['’-]/.test(s[b - 1])) b--;
+    const w = s.slice(a, b);
+    if (w.length < 2 || !/[A-Za-zÄÖÜäöüß]/.test(w)) return null;
+    if (/[Ѐ-ӿ]/.test(s.slice(Math.max(0, a - 1), b + 1))) return null;
+    const rg = document.createRange(); rg.setStart(node, a); rg.setEnd(node, b);
+    const hit = [...rg.getClientRects()].some(r => x >= r.left - 4 && x <= r.right + 4 && y >= r.top - 4 && y <= r.bottom + 4);
+    if (!hit) return null;
+    return { w, node, rect: rg.getBoundingClientRect() };
+  }
+  /* предложение вокруг слова — пример для карточки (только латиница, до 160 знаков) */
+  function sentenceOf(node, w) {
+    let el = node.parentElement;
+    while (el && el !== document.body && getComputedStyle(el).display === "inline") el = el.parentElement;
+    const txt = ((el && el.innerText) || node.data || "").replace(/\s+/g, " ").trim().slice(0, 3000);
+    const s = txt.split(/(?<=[.!?…])\s+/).find(x => new RegExp(`(^|[^A-Za-zÄÖÜäöüß])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^A-Za-zÄÖÜäöüß]|$)`).test(x)) || "";
+    const c = s.replace(/^[^A-Za-zÄÖÜäöüß„“"«(¿¡]+/, "").trim();      // без «1.🏠» в начале
+    return !c || /[Ѐ-ӿ]/.test(c) || c.split(" ").length < 2 ? "" : c.slice(0, 160);
+  }
+  function bkAdd(hitW, x, y) {
+    const t = BK[lang()], it = { w: hitW.w, tl: pageTL(hitW.w), ex: sentenceOf(hitW.node, hitW.w), at: Date.now() };
+    const list = jget("sd_basket"), was = list.findIndex(o => same(o, it));
+    if (was >= 0) { bkDraw(); const c = bk.querySelector(`.sbk-chip[data-i="${was}"]`); if (c) { c.classList.remove("blink"); c.offsetWidth; c.classList.add("blink") } return }
+    if (list.length >= BMAX) { bkSay(t.full); return }
+    list.push(it); jset("sd_basket", list); bkFold(false); bkDraw();
+    fly(it.w, hitW.rect);
+  }
+  function fly(w, r) {          // слово «перелетает» в корзинку
+    const to = bk.querySelector(".sbk-chip:last-of-type") || bk;
+    const f = document.createElement("span"); f.className = "sbk-fly"; f.textContent = w; document.body.appendChild(f);
+    const tr = to.getBoundingClientRect(), dx = tr.left - r.left, dy = tr.top - r.top;
+    f.style.left = r.left + "px"; f.style.top = r.top + "px";
+    if (f.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+      f.animate([{ transform: "translate(0,0) scale(1.15)", opacity: 1 }, { transform: `translate(${dx}px,${dy}px) scale(.8)`, opacity: .2 }], { duration: 520, easing: "cubic-bezier(.4,.1,.3,1)" }).onfinish = () => f.remove();
+    else f.remove();
+  }
+  const bkFold = v => { try { v ? sessionStorage.setItem("sd_bk_fold", "1") : sessionStorage.removeItem("sd_bk_fold") } catch (e) { } };
+  const bkFolded = () => { try { return !!sessionStorage.getItem("sd_bk_fold") } catch (e) { return false } };
+  function bkSay(m, link) { bkMsg = { m, link }; clearTimeout(bkMsgT); bkMsgT = setTimeout(() => { bkMsg = null; bkDraw() }, link ? 9000 : 3500); bkDraw() }
+  function bkDraw() {
+    const t = BK[lang()], list = jget("sd_basket"), mixed = new Set(list.map(o => o.tl)).size > 1;
+    if (!list.length && !bkMsg) { bk.hidden = true; pad.style.height = "0"; return }
+    bk.hidden = false; bk.setAttribute("aria-label", t.title);
+    const fold = bkFolded() && list.length;
+    bk.classList.toggle("fold", !!fold);
+    bk.innerHTML = fold
+      ? `<button class="sbk-pill" type="button" title="${t.open}">🧺 <b>${list.length}</b></button>`
+      : `<div class="sbk-top"><b>🧺 ${t.title}</b>${list.length ? `<small>${list.length}</small>` : ""}<span class="sbk-sp"></span>${list.length ? `<button class="sbk-fold" type="button" title="${t.fold}" aria-label="${t.fold}">▾</button>` : ""}</div>` +
+        (list.length ? `<div class="sbk-chips">${list.map((o, i) => `<span class="sbk-chip" data-i="${i}" lang="${o.tl}">${escH(o.w)}${mixed ? `<i>${o.tl.toUpperCase()}</i>` : ""}<button type="button" data-x="${i}" title="${t.del}" aria-label="${t.del}: ${escH(o.w)}">✕</button></span>`).join("")}</div>
+        <div class="sbk-act"><button class="sbk-send" type="button">${t.send}</button><button class="sbk-clr" type="button">${t.clear}</button></div>` : "") +
+        (bkMsg ? `<div class="sbk-msg">${escH(bkMsg.m)}${bkMsg.link ? ` <a href="${BASE}words/#/own/pick">${t.go}</a>` : ""}</div>` : list.length ? "" : "");
+    const q = s => bk.querySelector(s);
+    if (q(".sbk-pill")) q(".sbk-pill").onclick = () => { bkFold(false); bkDraw() };
+    if (q(".sbk-fold")) q(".sbk-fold").onclick = () => { bkFold(true); bkDraw() };
+    bk.querySelectorAll("[data-x]").forEach(b => b.onclick = () => { const l = jget("sd_basket"); l.splice(+b.dataset.x, 1); jset("sd_basket", l); bkDraw() });
+    if (q(".sbk-clr")) q(".sbk-clr").onclick = () => { jset("sd_basket", []); bkMsg = null; bkDraw() };
+    if (q(".sbk-send")) q(".sbk-send").onclick = bkSend;
+    requestAnimationFrame(() => { pad.style.height = bk.hidden ? "0" : (bk.offsetHeight + 24) + "px" });
+  }
+  /* подтверждение: корзинка → входящие тренажёра (wr_inbox); в тренажёре — сразу в «Мои слова» */
+  async function bkSend() {
+    const t = BK[lang()], list = jget("sd_basket"); if (!list.length) return;
+    const box = jget("wr_inbox"); list.forEach(o => { if (!box.some(b => same(b, o))) box.push(o) }); jset("wr_inbox", box); jset("sd_basket", []);
+    let msg = t.sentWait, link = true;
+    try { if (typeof P !== "undefined" && P && typeof inboxImport === "function") {
+      const r = await inboxImport(); if (r) { msg = t.sent(r.n + r.need); if (list.some(o => o.tl !== (P.tl || "de"))) msg += " · " + t.other }
+      if (/^#\/own\/pick/.test(location.hash)) window.dispatchEvent(new HashChangeEvent("hashchange")) } } catch (e) { }
+    if (msg === t.sentWait && !LS("wr_cur")) msg += ". " + t.login;
+    bkSay(msg, link);
+  }
+  /* двойной клик (мышь) и двойной тап (палец) */
+  let lastTap = null, lastPick = 0;
+  const skip = el => !el || !el.closest || el.closest("input,textarea,select,[contenteditable=''],[contenteditable=true],.sitebar,.sguide,.sbk,.sbk-fly,.toast,svg,canvas") || el.isContentEditable;
+  function pickAt(x, y, el) {
+    if (skip(el) || Date.now() - lastPick < 600) return;
+    const h = wordAt(x, y); if (!h) return;
+    lastPick = Date.now();
+    try { const s = getSelection(); if (s && String(s).trim() === h.w) s.removeAllRanges() } catch (e) { }
+    bkAdd(h, x, y);
+  }
+  function bkInit() {
+    document.body.appendChild(pad); document.body.appendChild(bk); bkDraw();
+    document.addEventListener("dblclick", e => pickAt(e.clientX, e.clientY, e.target));
+    document.addEventListener("touchend", e => {
+      if (e.touches.length || e.changedTouches.length !== 1) { lastTap = null; return }
+      const p = e.changedTouches[0], now = Date.now();
+      if (lastTap && now - lastTap.t < 380 && Math.hypot(p.clientX - lastTap.x, p.clientY - lastTap.y) < 30) { lastTap = null; pickAt(p.clientX, p.clientY, e.target) }
+      else lastTap = { t: now, x: p.clientX, y: p.clientY };
+    }, { passive: true });
+    document.addEventListener("touchmove", () => { lastTap = null }, { passive: true });
+    addEventListener("storage", e => { if (e.key === "sd_basket") bkDraw() });     // другая вкладка
+  }
+  function refresh() { drawBar(); xmasBar(); drawGuide(); countVisit(); bkDraw() }
   window.addEventListener("hashchange", refresh);
   window.siteRefresh = refresh;                // приложение вызывает после смены языка
   if (/^(test|lpart)$/.test(where().key)) setTimeout(testReact, 1500);   // сохранённые ответы при загрузке — не реакция
   else hwStage();
-  refresh(); xmas();
+  bkInit(); refresh(); xmas();
 })();
