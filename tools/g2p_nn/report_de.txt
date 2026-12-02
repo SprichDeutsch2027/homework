@@ -1,0 +1,8 @@
+
+=== DE · модель: шаг 19337, параметров 5.69 млн, 02.12 20:06 ===
+  скрытые слова словаря (2000), модель одна: верно 84.7 %; ударение 91.8 %; PER 3.9 %; 7.7 мс на слово (пакетом)
+  разложение Г0 + модель: верно 81.7 %; разложение 1095 слов — верно 83.8 % (модель на них же 89.4 %); модель на остальных 905 — 79.0 %
+  длинные ≥ 9 букв (1098): верно 87.2 %; PER 2.6 %
+  скрытые формы (2000): верно 89.8 %; PER 2.3 %
+  dev (случайные слова Викисловаря/CMUdict, 4000): верно 89.7 %; PER 1.9 %
+  ошибки: malochen [maˈloːxn̩] → [maˈlɔxn̩]; Pärchen [ˈpɛːɐçən] → [ˈpɛʁçn̩]; Brokkoli [ˈbʁɔkoli] → [bʁɔˈkoːli]; designen [ˌdiˈzaɪ̯nən] → [dezɪɡnən]; Judoka [juˈdoːka] → [ˈjuːdoka]; Amygdala [aˈmʏkdala] → [amʏɡˈdaːla]; Kohlenmonoxid [ˌkoːlənˈmoːnɔksiːt] → [ˈkoːlənˌmoːnɔksiːt]; abgefuckt [ˈapɡəˌfakt] → [ˈapɡəˌfʊkt]; Internetplattform [ˈɪntɐnɛtˌplatfɔʁm] → [ɪntɐˈnɛtplatˌfɔʁm]; chancenlos [ˈʃɑ̃ːsn̩ˌloːs] → [ʃɑ̃ˈsɛnloːs]; proton [ˈpʁoːtɔn] → [pʁoˈtoːn]; Registrierung [ʁeɡisˈtʁiːʁʊŋ] → [ʁeɡɪsˈtʁiːʁʊŋ]; Curling [ˈkøːɐlɪŋ] → [ˈkʊʁlɪŋ]; Vibe [vaɪ̯p] → [ˈviːbə]; Sekret [zeˈkʁeːt] → [zeˈkʁeː]; Übersichtlichkeit [ˈyːbɐˌzɪçtlɪçkaɪ̯t] → [yːbɐˈzɪçtlɪçkaɪ̯t]; asozial [ˈazoˌtsi̯aːl] → [azoˈtsi̯aːl]; Folsäure [ˈfoːlˌzɔɪ̯ʁə] → [ˈfɔlˌzɔɪ̯ʁə]; Peer [piːɐ] → [peːɐ]; Grapefruit [ˈɡʁɛɪ̯ˌpfʁuːt] → [ˈɡʁaːpəfʁuˌiːt]; Engine [ˈɛndʒɪn] → [ɑ̃ˈʒiːnə]; Format [fɔʁˈmaːt] → [ˈfɔʁˌmaːt]; jobben [ˈdʒɔbn̩] → [ˈjɔbn̩]; Vierteljahr [fɪʁtl̩ˈjaːɐ] → [ˈfɪʁtl̩ˌjaːɐ]; Turmalin [tʊʁmaˈliːn] → [tʊʁˈmaːlɪn]
