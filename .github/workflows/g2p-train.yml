@@ -8,8 +8,8 @@ on:
     paths: [tools/g2p_nn/run.txt]
 permissions:
   contents: write
-concurrency:
-  group: g2p-train
+concurrency:           # каждый язык — свой запуск, языки идут параллельно
+  group: g2p-train-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   train:
