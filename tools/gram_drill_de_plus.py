@@ -88,7 +88,8 @@ g|Wir ___ seit 2020 Deutsch.|lernen|lernen|+4
 g|Er ___ seit einem Monat hier.|arbeitet|arbeiten|+4
 o|Ich|lerne seit einem Jahr Deutsch.|+4|lerne Deutsch seit einem Jahr.
 o|Seit Mai|wohnen wir in Berlin.|+4
-o|Wie lange|wohnst du schon hier?|+4|wohnst du hier schon?"""),
+o|Wie lange|wohnst du schon hier?|+4|wohnst du hier schon?
+g|Wie ___ dein Hund?|heißt|heißen|3"""),
 
 "fragen": ([
   ("mit wem · womit", "Вопрос с предлогом: о людях — предлог + wem/wen (Mit wem?), о вещах — wo(r)- + предлог (Womit? Worauf?).", "Питання з прийменником: про людей — прийменник + wem/wen (Mit wem?), про речі — wo(r)- + прийменник (Womit? Worauf?)."),
@@ -309,7 +310,10 @@ g|ein Thema — zwei ___|Themen|Thema|+5
 g|ein Visum — zwei ___|Visa/Visen|Visum|+5
 g|ein Zentrum — viele ___|Zentren|Zentrum|+5
 e|In Berlin gibt es viele Museums.|Museums|Museen|+5
-e|Wir haben heute zwei Thema.|Thema|Themen|+5"""),
+e|Wir haben heute zwei Thema.|Thema|Themen|+5
+g|eine Wohnung — zwei ___|Wohnungen|Wohnung|1
+g|ein Hotel — drei ___|Hotels|Hotel|3
+e|Das Kinder spielen im Garten.|Das|Die|4"""),
 
 "akkusativ": ([
   ("für · ohne · durch · gegen · um", "Предлоги всегда с Akk: für, ohne, durch, gegen, um: für den Vater, ohne einen Schirm, um den See.", "Прийменники завжди з Akk: für, ohne, durch, gegen, um: für den Vater, ohne einen Schirm, um den See."),
@@ -352,7 +356,8 @@ g|___ kaufst du? — Einen Tisch.|Was|—|+4
 g|___ kommt heute? — Mein Bruder.|Wer|—|+4
 g|___ siehst du? — Den Lehrer.|Wen|—|+4
 e|Wer liebst du?|Wer|Wen|+4
-e|Wen wohnt hier?|Wen|Wer|+4"""),
+e|Wen wohnt hier?|Wen|Wer|+4
+g|Ich kaufe ___ Tasche.|die|—|2"""),
 
 "negation": ([
   ("nicht mehr · kein … mehr", "«Больше не»: nicht mehr, kein … mehr: Ich rauche nicht mehr. Wir haben kein Brot mehr.", "«Більше не»: nicht mehr, kein … mehr: Ich rauche nicht mehr. Wir haben kein Brot mehr."),
@@ -408,7 +413,8 @@ g|Ich habe ___ keine Zeit.|gar|—|+6
 g|Ich verstehe das ___ nicht.|überhaupt/gar|—|+6
 g|Das Essen schmeckt mir gar ___.|nicht|—|+6
 o|Ich|habe gar keine Lust.|+6
-o|Das|ist überhaupt nicht schwer.|+6"""),
+o|Das|ist überhaupt nicht schwer.|+6
+g|Er hat ___ Bruder.|keinen|—|3"""),
 
 "possessiv": ([
   ("unser · euer · Ihr", "Все лица: mein, dein, sein, ihr, unser, euer, ihr (их), Ihr (Ваш): Unser Hund, euer Haus, Ihr Auto.", "Усі особи: mein, dein, sein, ihr, unser, euer, ihr (їхній), Ihr (Ваш): Unser Hund, euer Haus, Ihr Auto."),
@@ -457,7 +463,8 @@ g|Anna nimmt ___ Tasche und geht.|ihre|ihr|+5
 g|Wir lieben ___ Kinder.|unsere|unser|+5
 g|Du vergisst immer ___ Schlüssel.|deinen/deine|dein|+5
 o|Max|besucht seine Oma.|+5
-o|Wir|verkaufen unser Auto.|+5"""),
+o|Wir|verkaufen unser Auto.|+5
+g|Wo wohnt ___ Bruder, Anna?|dein|dein|0"""),
 
 "modal": ([
   ("wollen ↔ möchte", "wollen — твёрдо хочу (Ich will Pilot werden!); möchte — вежливо (Ich möchte einen Tee).", "wollen — твердо хочу (Ich will Pilot werden!); möchte — ввічливо (Ich möchte einen Tee)."),
@@ -499,7 +506,9 @@ g|___ du Katzen?|Magst|mögen|+4
 g|Ich ___ eine Pizza bestellen.|möchte|möchten|+4
 g|Wir ___ unsere Lehrerin.|mögen|mögen|+4
 e|Ich möchte Hunde, sie sind so lieb.|möchte|mag|+4
-e|Er mögt keinen Fisch.|mögt|mag|+4"""),
+e|Er mögt keinen Fisch.|mögt|mag|+4
+g|___ Sie einen Kaffee?|Möchten|möchten|2
+g|___ ich das Fenster öffnen?|Darf|dürfen|3"""),
 
 "trennbar": ([
   ("…, weil ich aufstehe", "В придаточном (weil, dass, wann) приставка остаётся с глаголом в конце: …, weil ich früh aufstehe.", "У підрядному (weil, dass, wann) префікс лишається з дієсловом у кінці: …, weil ich früh aufstehe."),
@@ -597,7 +606,8 @@ g|Wir essen um zwölf ___.|herum|—|+6
 g|Er kommt so ___ neun Uhr.|gegen|—|+6
 e|Ich bin gegen um acht da.|um|—|+6
 o|Ich|komme gegen sieben Uhr.|+6
-o|Wir|treffen uns gegen acht.|+6"""),
+o|Wir|treffen uns gegen acht.|+6
+e|Am Nacht ist es dunkel.|Am|In der|3"""),
 
 "imperativ": ([
   ("Fahr! Schlaf!", "⚠ a → ä в Imperativ НЕ переходит: du fährst, но Fahr! du schläfst, но Schlaf! du läufst, но Lauf!", "⚠ a → ä в Imperativ НЕ переходить: du fährst, але Fahr! du schläfst, але Schlaf! du läufst, але Lauf!"),
@@ -829,7 +839,8 @@ g|Ich habe keine Zeit ___.|gehabt|haben|+5
 g|Wir sind letztes Jahr in Rom ___.|gewesen|sein|+5
 g|Hast du Glück ___?|gehabt|haben|+5
 e|Ich habe krank gewesen.|habe|bin|+5
-e|Er ist viel Arbeit gehabt.|ist|hat|+5"""),
+e|Er ist viel Arbeit gehabt.|ist|hat|+5
+g|Wir haben gestern lange ___.|ferngesehen|fernsehen|4"""),
 
 "weil": ([
   ("Ich glaube, dass …", "dass — после глаголов мнения и знания: glauben, denken, hoffen, wissen, finden: Ich hoffe, dass du kommst.", "dass — після дієслів думки й знання: glauben, denken, hoffen, wissen, finden: Ich hoffe, dass du kommst."),
@@ -872,7 +883,8 @@ g|Er gibt ihr Geld, ___ sie ein Ticket kauft.|damit|—|+4
 g|Mach das Fenster zu, damit es nicht so kalt ___.|ist|sein|+4
 o|Ich schreibe die Adresse auf,|damit ich sie nicht vergesse.|+4
 e|Wir fahren früh los, dass wir pünktlich sind.|dass|damit|+4
-e|Ich erkläre es noch einmal, damit du es verstehen.|verstehen|verstehst|+4"""),
+e|Ich erkläre es noch einmal, damit du es verstehen.|verstehen|verstehst|+4
+g|Ich glaube, dass er heute nicht kommen ___.|kann|können|3"""),
 
 "pronomen": ([
   ("Ich gebe es dir.", "Два местоимения: сначала Akk., потом Dat.: Ich gebe es dir. Er zeigt sie mir.", "Два займенники: спершу Akk., потім Dat.: Ich gebe es dir. Er zeigt sie mir."),
@@ -1109,7 +1121,8 @@ g|Dein Deutsch wird immer ___.|besser|gut|+5
 g|Der Zug ist ___ schneller als der Bus.|viel|—|+5
 g|Heute ist es ___ kälter als gestern.|noch|—|+5
 e|Es wird immer kalter.|kalter|kälter|+5
-o|Mein Deutsch|wird immer besser.|+5"""),
+o|Mein Deutsch|wird immer besser.|+5
+g|Der Juli ist der ___ Monat.|wärmste|warm|1"""),
 
 "adj_ein": ([
   ("mein neuer · kein gutes", "После kein, mein, dein, sein … — те же окончания, что после ein: mein neuer Job, kein gutes Wetter.", "Після kein, mein, dein, sein … — ті самі закінчення, що після ein: mein neuer Job, kein gutes Wetter."),
@@ -1163,7 +1176,8 @@ g|Die Wohnung einer jung___ Frau ist frei.|en|—|+5
 g|Der Name meines neu___ Lehrers ist Kunz.|en|—|+5
 g|Das ist das Haus meiner alt___ Tante.|en|—|+5
 e|Das ist das Fahrrad eines gutes Freundes.|gutes|guten|+5
-e|Das Zimmer meiner kleine Tochter ist rosa.|kleine|kleinen|+5"""),
+e|Das Zimmer meiner kleine Tochter ist rosa.|kleine|kleinen|+5
+g|Das ist eine gut___ Idee.|e|—|2"""),
 
 "konnektoren": ([
   ("denn ↔ weil", "⚠ Одно значение — разный порядок: …, denn ich bin müde (порядок обычный) / …, weil ich müde bin (глагол в конце).", "⚠ Одне значення — різний порядок: …, denn ich bin müde (звичайний порядок) / …, weil ich müde bin (дієслово в кінці)."),
@@ -1207,7 +1221,8 @@ g|Es regnet, ___ gehen wir spazieren.|trotzdem|—|+4
 g|Ich habe Hunger, ___ esse ich ein Brot.|deshalb|—|+4
 g|Ich habe keinen Hunger, ___ esse ich ein Stück Kuchen.|trotzdem|—|+4
 e|Das Wetter ist schlecht, deshalb machen wir ein Picknick.|deshalb|trotzdem|+4
-e|Er ist sehr müde, trotzdem geht er früh ins Bett.|trotzdem|deshalb|+4"""),
+e|Er ist sehr müde, trotzdem geht er früh ins Bett.|trotzdem|deshalb|+4
+g|Wir gehen spazieren, ___ es regnet.|obwohl|—|2"""),
 })
 
 
@@ -1683,6 +1698,447 @@ g|Am Samstag ___ wir unsere Freunde.|besuchen|besuchen|1
 o|Morgen|rufe ich dich an.|1
 g|Er antwortet nicht. Er ___ wohl beschäftigt sein.|wird|werden|3
 e|Das Licht ist aus. Sie werde wohl schlafen.|werde|werden|3"""),
+})
+
+
+# ───────────────────────── B2 ─────────────────────────
+PLUS_DE.update({
+"plusquam": ([
+  ("nachdem + Perfekt → Präsens", "Пара времён с nachdem: Perfekt → в главном Präsens (Nachdem ich gegessen habe, gehe ich); Plusquamperfekt → Präteritum (Nachdem ich gegessen hatte, ging ich).", "Пара часів із nachdem: Perfekt → у головному Präsens (Nachdem ich gegessen habe, gehe ich); Plusquamperfekt → Präteritum (Nachdem ich gegessen hatte, ging ich)."),
+  ("bevor ≠ nachdem", "⚠ В придаточном с bevor время не сдвигаем: Bevor er ging, rief er an. Bevor ich schlafe, lese ich.", "⚠ У підрядному з bevor час не зсуваємо: Bevor er ging, rief er an. Bevor ich schlafe, lese ich."),
+  ("hatte … arbeiten müssen", "С модальным: hatte + инфинитив + модальный в инфинитиве: Er hatte lange warten müssen.", "З модальним: hatte + інфінітив + модальне в інфінітиві: Er hatte lange warten müssen."),
+  ("war gebaut worden", "Plusquamperfekt пассива: war + Partizip II + worden: Das Haus war schon 1900 gebaut worden.", "Plusquamperfekt пасиву: war + Partizip II + worden: Das Haus war schon 1900 gebaut worden."),
+  ("sobald · kaum dass", "sobald / kaum dass + Plusquamperfekt — «как только / едва»: Sobald er angekommen war, rief er an.", "sobald / kaum dass + Plusquamperfekt — «щойно / ледве»: Sobald er angekommen war, rief er an.")], """
+g|Er ___ das Buch schon gelesen.|hatte|haben|0
+g|Als wir ankamen, ___ die Gäste schon gegangen.|waren|sein|1
+g|Als ich nach Hause kam, ___ meine Frau schon gekocht.|hatte|haben|3
+e|Als ich ankam, ist der Zug schon abgefahren.|ist|war|3
+g|Nachdem ich gegessen ___, putze ich mir die Zähne.|habe|haben|+0
+g|Nachdem er nach Hause gekommen ___, kocht er immer.|ist|sein|+0
+g|Nachdem wir den Film gesehen haben, ___ wir darüber.|sprechen|sprechen|+0
+e|Nachdem ich gefrühstückt hatte, gehe ich zur Arbeit.|hatte|habe|+0
+e|Nachdem sie angekommen ist, rief sie an.|ist|war|+0
+o|Nachdem ich die Hausaufgaben gemacht habe,|sehe ich fern.|+0
+g|Bevor er ging, ___ er mich ___.|rief … an|anrufen|+1
+g|Bevor wir losfuhren, ___ wir noch einen Kaffee.|tranken|trinken|+1
+g|Bevor ich schlafen gehe, ___ ich noch ein bisschen.|lese|lesen|+1
+g|Ich rief ihn an, bevor ich ___.|losfuhr|losfahren|+1
+o|Bevor ich ins Bett gehe,|putze ich mir die Zähne.|+1
+o|Bevor wir abfuhren,|tankten wir das Auto voll.|+1
+g|Er hatte lange warten ___.|müssen|müssen|+2
+g|Ich ___ nicht kommen können, weil ich krank war.|hatte|haben|+2
+g|Sie hatte das nicht machen ___.|wollen|wollen|+2
+e|Wir hatten früh aufstehen gemusst.|gemusst|müssen|+2
+o|Er|hatte die Arbeit nicht beenden können.|+2
+o|Ich|hatte ihn schon lange sehen wollen.|+2
+g|Das Haus ___ schon 1900 gebaut worden.|war|sein|+3
+g|Als ich kam, war die Tür schon geöffnet ___.|worden|werden|+3
+g|Die Briefe waren schon verschickt ___.|worden|werden|+3
+e|Das Auto war schon repariert geworden.|geworden|worden|+3
+e|Die Gäste hatten schon begrüßt worden.|hatten|waren|+3
+o|Der Dieb|war schon verhaftet worden.|+3
+g|___ er angekommen war, rief er mich an.|Sobald/Kaum dass|—|+4
+g|Kaum ___ sie zu Hause war, klingelte das Telefon.|dass|—|+4
+g|Sobald wir gegessen ___, gingen wir los.|hatten|haben|+4
+g|Sobald der Regen aufgehört ___, gingen wir raus.|hatte|haben|+4
+e|Sobald er die Nachricht gelesen hat, rief er an.|hat|hatte|+4
+o|Sobald die Gäste gegangen waren,|räumten wir auf.|+4
+g|Als die Polizei kam, ___ der Dieb schon geflohen.|war|sein|3"""),
+
+"passiv2": ([
+  ("hat gemacht werden müssen", "Perfekt пассива с модальным: hat + Partizip II + werden + модальный: Das Haus hat renoviert werden müssen.", "Perfekt пасиву з модальним: hat + Partizip II + werden + модальне: Das Haus hat renoviert werden müssen."),
+  ("…, dass es gemacht werden muss", "⚠ В придаточном модальный — последним (…, dass es gemacht werden muss); hätte — перед всей группой (…, dass es hätte gemacht werden müssen).", "⚠ У підрядному модальне — останнім (…, dass es gemacht werden muss); hätte — перед усією групою (…, dass es hätte gemacht werden müssen)."),
+  ("war geschlossen", "Zustandspassiv в прошлом: war + Partizip II — состояние, а не действие: Die Tür war geschlossen.", "Zustandspassiv у минулому: war + Partizip II — стан, а не дія: Die Tür war geschlossen."),
+  ("würde gebaut · wäre gebaut worden", "Konjunktiv II пассива: würde + Partizip II (сейчас), wäre + Partizip II + worden (прошлое).", "Konjunktiv II пасиву: würde + Partizip II (зараз), wäre + Partizip II + worden (минуле)."),
+  ("ist zu machen · lässt sich machen · -bar", "Замены пассива: ist zu + инфинитив, lässt sich + инфинитив, прилагательное на -bar: Das ist zu schaffen = lässt sich schaffen = ist schaffbar.", "Замінники пасиву: ist zu + інфінітив, lässt sich + інфінітив, прикметник на -bar: Das ist zu schaffen = lässt sich schaffen = ist schaffbar."),
+  ("worden ↔ geworden", "⚠ geworden — «стал» (Er ist Arzt geworden); worden — только в пассиве (Er ist gefragt worden).", "⚠ geworden — «став» (Er ist Arzt geworden); worden — лише в пасиві (Er ist gefragt worden).")], """
+g|Der Termin muss verschoben ___.|werden|werden|0
+g|Das Problem ist schon gelöst ___.|worden|werden|1
+g|Die Fenster ___ jetzt sauber geputzt.|sind|sein|2
+g|Das Paket konnte nicht zugestellt ___.|werden|werden|3
+e|Die Arbeit musste schnell gemacht worden.|worden|werden|3
+g|Das Auto hat repariert werden ___.|müssen|müssen|+0
+g|Die Wohnung ___ gestrichen werden müssen.|hat|haben|+0
+g|Das hat nicht geändert ___ können.|werden|werden|+0
+e|Der Termin hat verschoben werden gemusst.|gemusst|müssen|+0
+e|Das Formular ist ausgefüllt werden müssen.|ist|hat|+0
+o|Der Flug|hat abgesagt werden müssen.|+0
+g|Ich weiß, dass das Formular heute ausgefüllt werden ___.|muss|müssen|+1
+g|Er sagt, dass das Haus renoviert werden ___.|soll|sollen|+1
+g|Es ist klar, dass die Regeln geändert werden ___.|müssen|müssen|+1
+o|Ich glaube,|dass das Problem schnell gelöst werden kann.|+1
+o|Er sagt,|dass der Brief morgen geschickt werden muss.|+1
+o|Es ist schade,|dass das nicht hätte verhindert werden können.|+1
+g|Gestern ___ das Museum geschlossen.|war|sein|+2
+g|Als ich kam, ___ alle Fenster geöffnet.|waren|sein|+2
+g|Das Essen war schon ___.|gekocht|kochen|+2
+g|Die Straße ___ letzte Woche wegen Bauarbeiten gesperrt.|war|sein|+2
+e|Die Tür wurde schon den ganzen Tag geschlossen.|wurde|war|+2
+o|Als wir ankamen,|war das Hotel schon ausgebucht.|+2
+g|Wenn das Haus renoviert ___, wäre es schöner.|würde|werden|+3
+g|Das Problem ___ längst gelöst worden, wenn wir Geld gehabt hätten.|wäre|sein|+3
+g|Ohne Hilfe wäre er nicht gerettet ___.|worden|werden|+3
+g|Es wäre gut, wenn mehr gebaut ___.|würde|werden|+3
+e|Das Haus würde schon letztes Jahr gebaut worden.|würde|wäre|+3
+e|Ohne den Arzt wäre sie nicht gerettet geworden.|geworden|worden|+3
+g|Die Aufgabe ist leicht ___ lösen.|zu|—|+4
+g|Das Fenster lässt ___ nicht öffnen.|sich|—|+4
+g|Das Wasser ist ___.|trinkbar|trinken|+4
+g|Das Problem lässt sich leicht ___.|lösen|lösen|+4
+e|Die Rechnung ist sofort bezahlen.|bezahlen|zu bezahlen|+4
+e|Das lässt sich nicht zu ändern.|zu|—|+4
+g|Er ist letztes Jahr Vater ___.|geworden|werden|+5
+g|Das Haus ist 1990 gebaut ___.|worden|werden|+5
+g|Es ist plötzlich kalt ___.|geworden|werden|+5
+g|Wir sind nicht gefragt ___.|worden|werden|+5
+e|Sie ist Ärztin worden.|worden|geworden|+5
+e|Der Fehler ist schnell gefunden geworden.|geworden|worden|+5
+g|Die Bank ___ heute geschlossen.|ist|sein|2
+g|Der Fehler konnte schnell gefunden ___.|werden|werden|3"""),
+
+"konj2_verg": ([
+  ("hätte … können · müssen · sollen", "hätte … können — была возможность; hätte … müssen — было нужно; hätte … sollen — упрёк или совет задним числом.", "hätte … können — була можливість; hätte … müssen — було треба; hätte … sollen — докір або порада заднім числом."),
+  ("…, dass er hätte kommen müssen", "⚠ В придаточном hätte стоит ПЕРЕД двумя инфинитивами: …, dass er hätte kommen müssen.", "⚠ У підрядному hätte стоїть ПЕРЕД двома інфінітивами: …, dass er hätte kommen müssen."),
+  ("Wenn … gestern …, wäre ich jetzt …", "Смешанное время: условие в прошлом, результат сейчас: Wenn ich gestern früher geschlafen hätte, wäre ich jetzt nicht müde.", "Змішаний час: умова в минулому, результат зараз: Wenn ich gestern früher geschlafen hätte, wäre ich jetzt nicht müde."),
+  ("Ich wäre fast gefallen.", "fast / beinahe + Konjunktiv II прошлого — «чуть не»: Ich wäre fast gefallen. Er hätte beinahe den Zug verpasst.", "fast / beinahe + Konjunktiv II минулого — «мало не»: Ich wäre fast gefallen. Er hätte beinahe den Zug verpasst."),
+  ("Hätte ich das gewusst, …", "Без wenn — hätte / wäre на первом месте: Hätte ich das gewusst, wäre ich gekommen.", "Без wenn — hätte / wäre на першому місці: Hätte ich das gewusst, wäre ich gekommen."),
+  ("als hätte er nichts gehört", "«Как будто это было»: als ob + hätte / wäre + Partizip II или als hätte er …: Er tut, als hätte er nichts gehört.", "«Ніби це було»: als ob + hätte / wäre + Partizip II або als hätte er …: Er tut, als hätte er nichts gehört.")], """
+g|Wenn ich früher aufgestanden ___, hätte ich den Bus erreicht.|wäre|sein|3
+g|Ich hätte dir gern ___.|geholfen|helfen|0
+g|Er ___ fast gestorben.|wäre|sein|1
+g|Ihr hättet früher kommen ___.|müssen/sollen|müssen|2
+g|Du ___ mich fragen können!|hättest|haben|+0
+g|Wir hätten den früheren Zug nehmen ___. Jetzt sind wir zu spät.|sollen/müssen|sollen|+0
+g|Er hätte das Problem lösen ___, aber er wollte nicht.|können|können|+0
+g|Das hätte ich wissen ___!|müssen|müssen|+0
+e|Du hättest mir helfen gekonnt.|gekonnt|können|+0
+e|Sie hätte zum Arzt gehen gemusst.|gemusst|müssen|+0
+g|Ich weiß, dass ich mehr ___ lernen sollen.|hätte|haben|+1
+g|Schade, dass wir nicht hätten bleiben ___.|können|können|+1
+o|Ich glaube,|dass er hätte anrufen sollen.|+1
+o|Es ist schade,|dass du nicht hättest kommen können.|+1
+o|Er sagt,|dass er früher hätte losfahren müssen.|+1
+g|Wenn ich gestern nicht so viel gegessen ___, ginge es mir jetzt besser.|hätte|haben|+2
+g|Wenn du Medizin studiert hättest, ___ du jetzt Ärztin.|wärst|sein|+2
+g|Wenn ich das Ticket gekauft hätte, ___ ich jetzt in Paris.|wäre|sein|+2
+e|Wenn ich gestern früh geschlafen hätte, wäre ich jetzt nicht müde gewesen.|gewesen|—|+2
+e|Wenn er den Job angenommen hätte, hätte er jetzt mehr Geld gehabt.|gehabt|—|+2
+o|Wenn ich besser aufgepasst hätte,|wüsste ich jetzt die Antwort.|+2
+g|Ich ___ fast gefallen.|wäre|sein|+3
+g|Wir hätten beinahe den Flug ___.|verpasst|verpassen|+3
+g|Er ___ fast eingeschlafen.|wäre|sein|+3
+e|Sie hätte beinahe gestorben.|hätte|wäre|+3
+e|Ich hätte fast meinen Geburtstag vergesst.|vergesst|vergessen|+3
+o|Das Kind|wäre beinahe ins Wasser gefallen.|+3
+g|___ ich das gewusst, hätte ich dich angerufen.|Hätte|haben|+4
+g|___ er pünktlich gewesen, hätten wir den Zug erreicht.|Wäre|sein|+4
+g|Hättest du gefragt, ___ ich dir geholfen.|hätte|haben|+4
+g|Wären wir zu Hause geblieben, ___ das nicht passiert.|wäre|sein|+4
+o|Wäre ich früher losgefahren,|wäre ich pünktlich gewesen.|+4
+o|Hätten wir mehr Zeit gehabt,|hätten wir das Museum besucht.|+4
+g|Er tut, als ob er nichts gehört ___.|hätte|haben|+5
+g|Sie sieht aus, als ___ sie die ganze Nacht nicht geschlafen.|hätte|haben|+5
+g|Er spricht, als ob er schon überall gewesen ___.|wäre|sein|+5
+g|Es sieht aus, als hätte es ___.|geregnet|regnen|+5
+e|Sie tut, als ob sie mich nie gesehen wäre.|wäre|hätte|+5
+e|Er tut, als ob er schon gegangen hätte.|hätte|wäre|+5
+g|Wenn du mitgekommen ___, hätten wir mehr Spaß gehabt.|wärst|sein|1
+g|Wir hätten früher losfahren ___.|sollen/müssen|sollen|2"""),
+
+"zweiteilig": ([
+  ("sowohl … als auch → Plural", "⚠ Глагол: sowohl … als auch — мн. ч. (Sowohl Anna als auch Tom sind krank); entweder … oder, weder … noch — по ближайшему подлежащему.", "⚠ Дієслово: sowohl … als auch — множина (Sowohl Anna als auch Tom sind krank); entweder … oder, weder … noch — за найближчим підметом."),
+  ("Entweder kommst du … · Weder hat er …", "Порядок: после entweder — глагол сразу или обычный порядок (Entweder kommst du / Entweder du kommst); weder … noch в начале — инверсия в обеих частях.", "Порядок: після entweder — дієслово одразу або звичайний порядок (Entweder kommst du / Entweder du kommst); weder … noch на початку — інверсія в обох частинах."),
+  ("einerseits … andererseits", "«С одной стороны … с другой» — обе части на 1-м месте, глагол сразу после: Einerseits ist es teuer, andererseits ist es schön.", "«З одного боку … з іншого» — обидві частини на 1-му місці, дієслово одразу після: Einerseits ist es teuer, andererseits ist es schön."),
+  ("mal … mal", "«То …, то …»: Mal regnet es, mal scheint die Sonne (книжн.: bald … bald).", "«То …, то …»: Mal regnet es, mal scheint die Sonne (книжн.: bald … bald)."),
+  ("Zwar …, aber · … ist zwar …", "zwar — после глагола (Das Hotel ist zwar teuer, aber …) или на 1-м месте с инверсией (Zwar ist das Hotel teuer, aber …).", "zwar — після дієслова (Das Hotel ist zwar teuer, aber …) або на 1-му місці з інверсією (Zwar ist das Hotel teuer, aber …).")], """
+g|Ich habe sowohl Zeit ___ Lust.|als auch|—|0
+g|Wir fahren entweder mit dem Zug ___ mit dem Auto.|oder|—|2
+g|Sie ist nicht nur klug, ___ auch nett.|sondern|—|3
+e|Je mehr ich lerne, je besser verstehe ich.|je|desto|4
+e|Die Wohnung ist zwar klein, sondern gemütlich.|sondern|aber|5
+o|Die Wohnung|ist zwar klein, aber gemütlich.|5
+g|Sowohl mein Bruder als auch meine Schwester ___ in Wien.|wohnen|wohnen|+0
+g|Weder er noch seine Frau ___ Deutsch.|spricht/sprechen|sprechen|+0
+g|Entweder du oder dein Bruder ___ mir helfen.|muss|müssen|+0
+g|Sowohl Anna als auch Tom ___ krank.|sind|sein|+0
+e|Sowohl der Chef als auch die Kollegen ist zufrieden.|ist|sind|+0
+e|Sowohl Paul als auch Lisa kommt heute.|kommt|kommen|+0
+g|Weder ___ sie Zeit, noch hat sie Lust.|hat|haben|+1
+g|Entweder ___ wir heute, oder wir fahren nie.|fahren|fahren|+1
+g|Weder hat er gegessen, noch ___ er getrunken.|hat|haben|+1
+o|Entweder|kommst du mit, oder du bleibst hier.|+1|du kommst mit, oder du bleibst hier.
+o|Weder|hat er angerufen, noch hat er geschrieben.|+1
+o|Ich|habe weder Zeit noch Lust.|+1
+g|___ ist die Wohnung groß, andererseits ist sie teuer.|Einerseits|—|+2
+g|Einerseits möchte ich reisen, ___ habe ich kein Geld.|andererseits|—|+2
+g|Einerseits ___ ich gern in der Stadt, andererseits liebe ich die Natur.|wohne|wohnen|+2
+g|Einerseits ist das Auto schnell, andererseits ___ es viel Benzin.|braucht|brauchen|+2
+g|Einerseits freue ich mich, ___ bin ich traurig.|andererseits|—|+2
+o|Einerseits ist das Leben hier teuer,|andererseits verdient man gut.|+2
+g|___ ist er fröhlich, mal ist er traurig.|Mal|—|+3
+g|Mal regnet es, ___ scheint die Sonne.|mal|—|+3
+g|Mal ___ er Tee, mal Kaffee.|trinkt|trinken|+3
+o|Mal arbeitet sie zu Hause,|mal im Büro.|+3
+e|Mal kommt er pünktlich, oft kommt er zu spät.|oft|mal|+3
+e|Mal ist es warm, dann mal ist es kalt.|dann|—|+3
+g|Zwar ___ er viel, aber er verdient wenig.|arbeitet|arbeiten|+4
+g|Er hat ___ wenig Zeit, aber er hilft immer.|zwar|—|+4
+g|Zwar ___ ich müde, aber ich komme mit.|bin|sein|+4
+o|Zwar|ist das Hotel teuer, aber sehr schön.|+4
+o|Das Hotel|ist zwar teuer, aber sehr schön.|+4
+e|Das ist zwar richtig, sondern nicht ganz.|sondern|aber|+4
+g|___ im Sommer als auch im Winter ist es hier schön.|Sowohl|—|0
+g|Er hat ___ angerufen noch geschrieben.|weder|—|1
+g|Du kannst entweder Tee ___ Kaffee haben.|oder|—|2
+e|Sie singt nicht nur, aber tanzt auch.|aber|sondern|3
+g|Je länger ich warte, ___ nervöser werde ich.|desto/umso|—|4
+g|Der Film war zwar lang, ___ spannend.|aber|—|5"""),
+
+"n_dekl": ([
+  ("des Namens · des Gedankens", "⚠ der Name, Gedanke, Buchstabe, Glaube, Wille, Friede: Akk. и Dat. — -n, Gen. — -ns: den Namen, des Namens.", "⚠ der Name, Gedanke, Buchstabe, Glaube, Wille, Friede: Akk. і Dat. — -n, Gen. — -ns: den Namen, des Namens."),
+  ("das Herz → des Herzens", "⚠ das Herz: des Herzens, dem Herzen, но Akk. das Herz; мн. ч. die Herzen.", "⚠ das Herz: des Herzens, dem Herzen, але Akk. das Herz; множина die Herzen."),
+  ("Herrn ↔ Herren", "⚠ Herr: в ед. ч. -n (den Herrn, Herrn Weber), во мн. ч. -en (die Herren): Sehr geehrte Damen und Herren.", "⚠ Herr: в однині -n (den Herrn, Herrn Weber), у множині -en (die Herren): Sehr geehrte Damen und Herren."),
+  ("der Franzose · ein Deutscher", "Национальности на -e — n-Deklination: den Franzosen, dem Polen, mit einem Griechen; ⚠ der Deutsche — как прилагательное: ein Deutscher.", "Національності на -e — n-Deklination: den Franzosen, dem Polen, mit einem Griechen; ⚠ der Deutsche — як прикметник: ein Deutscher."),
+  ("-oge · -at · -graf · -soph", "Тоже n-Deklination: der Psychologe, Kandidat, Soldat, Fotograf, Philosoph, Automat → den Fotografen, dem Soldaten.", "Теж n-Deklination: der Psychologe, Kandidat, Soldat, Fotograf, Philosoph, Automat → den Fotografen, dem Soldaten."),
+  ("der Bär · der Löwe · der Affe", "Животные: der Bär, Löwe, Affe, Hase → den Bären, dem Löwen, mit dem Affen.", "Тварини: der Bär, Löwe, Affe, Hase → den Bären, dem Löwen, mit dem Affen.")], """
+g|Ich spreche mit dem ___.|Polizisten|Polizist|1
+g|Der ___ hat das Wort.|Präsident|Präsident|3
+e|Ein Kunden hat angerufen.|Kunden|Kunde|3
+e|Wir helfen dem Mensch.|Mensch|Menschen|2
+g|Ich kenne die Bedeutung des ___ nicht.|Namens|Name|+0
+g|Wie schreibt man den ___ „ß“?|Buchstaben|Buchstabe|+0
+g|Ich habe deinen ___ vergessen.|Namen|Name|+0
+g|Er hatte einen guten ___.|Gedanken|Gedanke|+0
+e|Ich weiß den Name nicht.|Name|Namen|+0
+e|Das ist die Bedeutung des Namen.|Namen|Namens|+0
+g|Er hat Probleme mit dem ___.|Herzen|Herz|+1
+g|Die Arbeit des ___ ist wichtig.|Herzens|Herz|+1
+g|Ich danke dir von ganzem ___.|Herzen|Herz|+1
+g|Sie hat ein gutes ___.|Herz|Herz|+1
+e|Er hat ein schwaches Herzen.|Herzen|Herz|+1
+e|Das kommt von ganzem Herz.|Herz|Herzen|+1
+g|Sehr geehrte Damen und ___!|Herren|Herr|+2
+g|Ich habe mit ___ Kunz gesprochen.|Herrn|Herr|+2
+g|Die ___ dort sind meine Kollegen.|Herren|Herr|+2
+g|Das ist das Büro von ___ Weber.|Herrn|Herr|+2
+e|Sehr geehrter Herren Müller,|Herren|Herr|+2
+e|Ich frage den Herren am Eingang.|Herren|Herrn|+2
+g|Ich habe einen ___ kennengelernt.|Franzosen|Franzose|+3
+g|Er arbeitet mit einem ___ zusammen.|Polen|Pole|+3
+g|Sie ist mit einem ___ verheiratet.|Griechen|Grieche|+3
+g|Mein Mann ist ein ___.|Deutscher|Deutsche|+3
+e|Ich spreche mit dem Franzose.|Franzose|Franzosen|+3
+e|Er ist ein Deutschen.|Deutschen|Deutscher|+3
+g|Wir brauchen einen ___.|Fotografen|Fotograf|+4
+g|Ich wähle diesen ___.|Kandidaten|Kandidat|+4
+g|Der Brief ist für den ___.|Psychologen|Psychologe|+4
+g|Das Geld steckt im ___.|Automaten|Automat|+4
+e|Er spricht mit einem Soldat.|Soldat|Soldaten|+4
+e|Wir kennen den Fotograf gut.|Fotograf|Fotografen|+4
+g|Im Zoo sehen wir einen ___.|Löwen|Löwe|+5
+g|Die Kinder füttern den ___.|Affen|Affe|+5
+g|Er hat Angst vor dem ___.|Bären|Bär|+5
+g|Wir haben einen ___ im Garten gesehen.|Hasen|Hase|+5
+e|Das Kind spielt mit dem Affe.|Affe|Affen|+5
+e|Im Wald lebt ein Bären.|Bären|Bär|+5
+g|Wir zeigen dem ___ die Stadt.|Touristen|Tourist|1"""),
+})
+
+# ───────────────────────── C1 ─────────────────────────
+PLUS_DE.update({
+"konj1": ([
+  ("er werde kommen", "Будущее в косвенной речи: werde + инфинитив (Er sagt, er werde kommen); если совпадает с Indikativ (sie werden) — würden.", "Майбутнє в непрямій мові: werde + інфінітив (Er sagt, er werde kommen); якщо збігається з Indikativ (sie werden) — würden."),
+  ("ob er komme · wann er komme", "Косвенный вопрос: ob / W-слово + Konjunktiv I в конце: Er fragt, ob sie Zeit habe.", "Непряме питання: ob / W-слово + Konjunktiv I у кінці: Er fragt, ob sie Zeit habe."),
+  ("er solle · er möge", "Просьба и приказ в косвенной речи: solle (должен), möge (вежливо): Er sagte, ich solle warten.", "Прохання й наказ у непрямій мові: solle (має), möge (ввічливо): Er sagte, ich solle warten."),
+  ("ich sei · du seist · wir seien", "⚠ sein — свои формы во всех лицах: ich sei, du sei(e)st, er sei, wir seien, ihr seiet, sie seien (у ich и er без -e).", "⚠ sein — свої форми в усіх особах: ich sei, du sei(e)st, er sei, wir seien, ihr seiet, sie seien (у ich і er без -e)."),
+  ("Es lebe … · Man nehme …", "Застывшие формы: Es lebe die Freiheit! Man nehme 200 g Mehl (рецепт). Gott sei Dank!", "Сталі форми: Es lebe die Freiheit! Man nehme 200 g Mehl (рецепт). Gott sei Dank!")], """
+g|Er sagt, er ___ heute frei.|habe|haben|1
+g|Die Eltern sagen, sie ___ kein Geld.|hätten|haben|3
+g|Er sagt, er ___ das nicht.|wisse|wissen|2
+g|Er sagt, er ___ morgen kommen.|werde|werden|+0
+g|Die Firma erklärt, sie ___ die Preise senken.|werde|werden|+0
+g|Die Politiker sagen, sie ___ das Problem lösen.|würden|werden|+0
+g|Sie sagt, sie werde bald ___.|anrufen|anrufen|+0
+e|Der Minister sagte, er werdet nicht zurücktreten.|werdet|werde|+0
+e|Die Kunden sagen, sie werden wiederkommen.|werden|würden|+0
+g|Er fragt, ob ich Zeit ___.|habe|haben|+1
+g|Sie fragte, wann der Zug ___.|komme|kommen|+1
+g|Man fragte ihn, warum er so spät ___.|sei|sein|+1
+o|Der Journalist fragte,|ob der Minister zurücktreten werde.|+1
+o|Sie wollte wissen,|wo er gewesen sei.|+1
+e|Er fragte, ob sie verheiratet seie.|seie|sei|+1
+g|Der Arzt sagt, ich ___ mehr schlafen.|solle|sollen|+2
+g|Sie bat ihn, er ___ bitte leiser sprechen.|möge|mögen|+2
+g|Der Chef sagt, wir ___ pünktlich sein.|sollten|sollen|+2
+g|Er sagte, man ___ ihn nicht stören.|solle|sollen|+2
+e|Der Lehrer sagt, er solltet warten.|solltet|solle|+2
+o|Die Ärztin meint,|ich solle weniger arbeiten.|+2
+g|Ich sagte, ich ___ krank.|sei|sein|+3
+g|Er meint, du ___ zu jung dafür.|seist/seiest|sein|+3
+g|Sie sagen, wir ___ zu spät gekommen.|seien|sein|+3
+g|Man sagt, ihr ___ die Besten.|seiet|sein|+3
+e|Er sagt, wir sein zu laut.|sein|seien|+3
+e|Sie sagt, ich seie zu streng.|seie|sei|+3
+g|Es ___ die Freiheit!|lebe|leben|+4
+g|Man ___ 200 g Mehl und zwei Eier.|nehme|nehmen|+4
+g|Gott ___ Dank!|sei|sein|+4
+g|Man ___ nur an die Kosten!|denke|denken|+4
+e|Man nimmt 3 Eier, dann rühre man gut um.|nimmt|nehme|+4
+e|Es lebt das Geburtstagskind!|lebt|lebe|+4
+g|Er sagt, er ___ das Buch schon gelesen.|habe|haben|1
+g|Die Kinder sagen, sie ___ Hunger.|hätten|haben|3
+e|Die Nachbarn sagen, sie haben nichts gehört.|haben|hätten|3
+g|Sie sagt, sie ___ gestern im Kino gewesen.|sei|sein|4"""),
+
+"partizip": ([
+  ("die zu lösende Aufgabe", "zu + Partizip I = «который нужно / можно сделать»: die zu lösende Aufgabe = die Aufgabe, die gelöst werden muss.", "zu + Partizip I = «який треба / можна зробити»: die zu lösende Aufgabe = die Aufgabe, die gelöst werden muss."),
+  ("der angekommene Zug ↔ das reparierte Auto", "⚠ Partizip II от sein-глаголов — актив (der angekommene Zug = поезд, который прибыл); от остальных — пассив (das reparierte Auto = которое отремонтировали).", "⚠ Partizip II від sein-дієслів — актив (der angekommene Zug = потяг, що прибув); від інших — пасив (das reparierte Auto = яке відремонтували)."),
+  ("das von mir gekaufte Buch", "Определение ↔ придаточное: das Buch, das ich gekauft habe = das von mir gekaufte Buch; die Kinder, die spielen = die spielenden Kinder.", "Означення ↔ підрядне: das Buch, das ich gekauft habe = das von mir gekaufte Buch; die Kinder, die spielen = die spielenden Kinder."),
+  ("In Berlin angekommen, …", "Причастный оборот: In Berlin angekommen, rief er an (= Als er angekommen war, …); подлежащее то же, что в главном.", "Дієприкметниковий зворот: In Berlin angekommen, rief er an (= Als er angekommen war, …); підмет той самий, що в головному."),
+  ("Lachend kam sie herein.", "Причастие как наречие — без окончания: Lachend kam sie herein. Er hörte gespannt zu.", "Дієприкметник як прислівник — без закінчення: Lachend kam sie herein. Er hörte gespannt zu."),
+  ("der Reisende · die Angestellten", "Причастие как существительное — склоняется как прилагательное: der Reisende, ein Reisender, die Angestellten, eine Angestellte.", "Дієприкметник як іменник — відмінюється як прикметник: der Reisende, ein Reisender, die Angestellten, eine Angestellte.")], """
+g|Wir sahen einen ___ Mann.|lachenden|lachen|2
+g|der von allen ___ Film|geliebte|lieben|3
+g|Das ist die zu ___ Aufgabe.|lösende|lösen|+0
+g|Die bis morgen zu ___ Rechnung liegt auf dem Tisch.|bezahlende|bezahlen|+0
+g|Das ist ein nicht zu ___ Problem.|unterschätzendes|unterschätzen|+0
+g|Die zu ___ Texte sind kurz.|lesenden|lesen|+0
+e|Die zu lösene Aufgabe ist schwer.|lösene|lösende|+0
+e|Das ist ein schnell zu erledigende Aufgabe.|ein|eine|+0
+g|Der gerade ___ Zug kommt aus Wien.|angekommene|ankommen|+1
+g|Die ___ Gäste sitzen schon im Saal.|eingetroffenen|eintreffen|+1
+g|Das ___ Fenster ist wieder ganz.|reparierte|reparieren|+1
+g|Das ___ Kind schläft jetzt tief.|eingeschlafene|einschlafen|+1
+e|Der angekommende Bus ist voll.|angekommende|angekommene|+1
+e|Die gestiegende Preise ärgern alle.|gestiegende|gestiegenen|+1
+g|die Frau, die dort sitzt = die dort ___ Frau|sitzende|sitzen|+2
+g|der Brief, der gestern geschrieben wurde = der gestern ___ Brief|geschriebene|schreiben|+2
+g|das Auto, das ich gekauft habe = das von mir ___ Auto|gekaufte|kaufen|+2
+g|die Kinder, die im Garten spielen = die im Garten ___ Kinder|spielenden|spielen|+2
+o|Das ist|der von meinem Vater gebaute Tisch.|+2
+o|Wir wohnen in|einem 1900 gebauten Haus.|+2
+g|In Wien ___, suchte sie ein Hotel.|angekommen|ankommen|+3
+g|Von der Arbeit ___, legte er sich hin.|erschöpft|erschöpfen|+3
+g|Laut ___, kam sie ins Zimmer.|singend|singen|+3
+o|Zu Hause angekommen,|machte er das Licht an.|+3
+o|Vom Lärm geweckt,|stand sie auf.|+3
+e|Im Hotel angekommend, duschte ich.|angekommend|angekommen|+3
+g|___ kam sie ins Zimmer.|Lachend|lachen|+4
+g|Er hörte ___ zu.|gespannt|spannen|+4
+g|Die Kinder liefen ___ nach Hause.|singend|singen|+4
+g|Sie sah mich ___ an.|überrascht|überraschen|+4
+e|Lachende ging er nach Hause.|Lachende|Lachend|+4
+e|Sie hörte mir interessierte zu.|interessierte|interessiert|+4
+g|Alle ___ müssen aussteigen.|Reisenden|reisen|+5
+g|Er ist ein ___ bei der Bank.|Angestellter|anstellen|+5
+g|Die ___ wurden ins Krankenhaus gebracht.|Verletzten|verletzen|+5
+g|Die ___ in unserer Firma sind sehr nett.|Angestellten|anstellen|+5
+e|Sie ist eine Angestellter.|Angestellter|Angestellte|+5
+e|Die Reisende warten auf den Zug.|Reisende|Reisenden|+5
+g|Das ___ Auto ist schon verkauft.|gestohlene|stehlen|1
+g|Wir sprechen mit dem ___ Kind.|weinenden|weinen|2"""),
+
+"nominal": ([
+  ("ankommen → die Ankunft", "⚠ Существительное не всегда из инфинитива: ankommen → die Ankunft, abfahren → die Abfahrt, wachsen → das Wachstum, entscheiden → die Entscheidung.", "⚠ Іменник не завжди з інфінітива: ankommen → die Ankunft, abfahren → die Abfahrt, wachsen → das Wachstum, entscheiden → die Entscheidung."),
+  ("die Untersuchung des Patienten durch den Arzt", "Подлежащее и объект → Genitiv; кто делает (если есть объект) → durch + Akk.: Der Arzt untersucht den Patienten → die Untersuchung des Patienten durch den Arzt.", "Підмет і об'єкт → Genitiv; хто робить (якщо є об'єкт) → durch + Akk.: Der Arzt untersucht den Patienten → die Untersuchung des Patienten durch den Arzt."),
+  ("indem → durch · um … zu → zu", "indem → durch + Akk.; damit / um … zu → zu + Dat. (zur Planung); falls → im Falle + Gen.; bis → bis zu.", "indem → durch + Akk.; damit / um … zu → zu + Dat. (zur Planung); falls → im Falle + Gen.; bis → bis zu."),
+  ("bei Regen → wenn es regnet", "Обратно — из номинального стиля в глагольный: bei Regen → wenn es regnet; nach dem Essen → nachdem wir gegessen haben.", "Навпаки — з номінального стилю в дієслівний: bei Regen → wenn es regnet; nach dem Essen → nachdem wir gegessen haben."),
+  ("zur Verfügung stellen · in Frage kommen", "Функциональные глаголы — устойчивые пары: zur Verfügung stellen, in Frage kommen, eine Entscheidung treffen, Kritik üben, in Kraft treten.", "Функціональні дієслова — сталі пари: zur Verfügung stellen, in Frage kommen, eine Entscheidung treffen, Kritik üben, in Kraft treten.")], """
+g|Wenn man Fragen hat → ___ Fragen|bei|—|0
+g|Bevor der Film beginnt → ___ Beginn des Films|vor|—|1
+g|Während er studierte → während ___ Studiums|seines|sein|3
+g|Wann der Zug ankommt → die ___ des Zuges|Ankunft|ankommen|+0
+g|Wann der Bus abfährt → die ___ des Busses|Abfahrt|abfahren|+0
+g|Wie die Firma wächst → das ___ der Firma|Wachstum|wachsen|+0
+g|Was er entschieden hat → seine ___|Entscheidung|entscheiden|+0
+e|Nach der Ankommen des Zuges rief er an.|Ankommen|Ankunft|+0
+e|Die Entscheiden ist gefallen.|Entscheiden|Entscheidung|+0
+g|Der Zug kommt an → die Ankunft ___ Zuges|des|—|+1
+g|Die Stadt baut eine Schule → der Bau ___ Schule durch die Stadt|der|—|+1
+g|Der Arzt untersucht den Patienten → die Untersuchung des Patienten ___ den Arzt|durch|—|+1
+g|Die Preise steigen → der Anstieg ___ Preise|der|—|+1
+e|die Reparatur das Autos|das|des|+1
+e|die Untersuchung des Patienten von den Arzt|von|durch|+1
+g|Er lernt, indem er viel liest → durch viel ___|Lesen|lesen|+2
+g|Wir treffen uns, um das Projekt zu planen → ___ Planung des Projekts|zur|zu|+2
+g|Falls es brennt → im ___ eines Brandes|Falle/Fall|Fall|+2
+g|Bis er zurückkommt → bis ___ seiner Rückkehr|zu|—|+2
+e|Durch dem Lesen lernt man viel.|dem|das|+2
+o|Zur Vorbereitung|lesen wir den Text.|+2
+g|Bei Regen → ___ es regnet|wenn|—|+3
+g|Nach dem Essen → nachdem wir gegessen ___|haben|haben|+3
+g|Trotz der Kälte → ___ es kalt ist|obwohl|—|+3
+g|Wegen Krankheit → weil er krank ___|ist|sein|+3
+g|Vor der Abreise → ___ wir abreisen|bevor|—|+3
+e|Bei Nebel → als es neblig ist|als|wenn|+3
+g|Die Firma stellt uns einen Raum zur ___.|Verfügung|—|+4
+g|Wir müssen eine Entscheidung ___.|treffen|—|+4
+g|Das Gesetz tritt morgen in ___.|Kraft|—|+4
+g|Diese Lösung kommt nicht in ___.|Frage|—|+4
+e|Er macht eine schnelle Entscheidung.|macht|trifft|+4
+e|Sie gibt scharfe Kritik am Plan.|gibt|übt|+4
+g|Nachdem er angekommen war → ___ seiner Ankunft|nach|—|1
+g|Während sie Urlaub machten → während ___ Urlaubs|ihres|ihr|3
+g|Wenn man spricht → beim ___|Sprechen|sprechen|4
+g|Bevor er abreist → ___ seiner Abreise|vor|—|1
+g|Während der Fahrt → während wir ___|fahren|fahren|3"""),
+
+"partikeln": ([
+  ("Das ist aber schön!", "aber в восклицании — удивление: Das ist aber schön! Du bist aber groß geworden!", "aber у вигуку — здивування: Das ist aber schön! Du bist aber groß geworden!"),
+  ("eigentlich", "eigentlich в вопросе — «а вообще, кстати» (Wie heißt du eigentlich?); в утверждении — «вообще-то» (Eigentlich habe ich keine Zeit).", "eigentlich у питанні — «а взагалі, до речі» (Wie heißt du eigentlich?); у ствердженні — «взагалі-то» (Eigentlich habe ich keine Zeit)."),
+  ("schon · wohl", "schon — успокоить (Das wird schon klappen); wohl — предположение (Er ist wohl krank).", "schon — заспокоїти (Das wird schon klappen); wohl — припущення (Er ist wohl krank)."),
+  ("bloß · nur", "bloß / nur — предупреждение (Mach bloß keinen Fehler!) и сильное желание (Wenn ich nur Zeit hätte!).", "bloß / nur — застереження (Mach bloß keinen Fehler!) і сильне бажання (Wenn ich nur Zeit hätte!)."),
+  ("etwa", "etwa в вопросе — подозрение, ждём «нет»: Hast du etwa mein Handy genommen?", "etwa в питанні — підозра, чекаємо «ні»: Hast du etwa mein Handy genommen?"),
+  ("ruhig", "ruhig в просьбе — «смело, не стесняйся»: Frag ruhig! Du kannst ruhig hierbleiben.", "ruhig у проханні — «сміливо, не соромся»: Frag ruhig! Du kannst ruhig hierbleiben.")], """
+g|Zeig ___ her!|mal|—|0
+g|Du bist ___ ganz nass!|ja|—|2
+g|Der Bus ist weg. Dann nehmen wir ___ ein Taxi.|eben/halt|—|3
+g|Wie heißt du ___?|denn|—|4
+g|Das stimmt nicht! — ___, das stimmt!|Doch|—|5
+o|Setz|dich doch!|1
+g|Das ist ___ ein schönes Kleid!|aber|—|+0
+g|Du bist ___ groß geworden!|aber|—|+0
+g|Heute ist es ___ kalt!|aber|—|+0
+o|Das|ging aber schnell!|+0
+o|Du|hast aber viele Bücher!|+0
+e|Das Essen schmeckt denn gut!|denn|aber|+0
+g|Wie alt bist du ___?|eigentlich|—|+1
+g|___ wollte ich heute zu Hause bleiben.|Eigentlich|—|+1
+g|Was machst du ___ beruflich?|eigentlich|—|+1
+o|Woher|kommst du eigentlich?|+1
+o|Eigentlich|habe ich keine Lust.|+1
+e|Wer ist das ja eigentlich?|ja|—|+1
+g|Keine Sorge, das wird ___ klappen.|schon|—|+2
+g|Er ist nicht da, er ist ___ krank.|wohl|—|+2
+g|Du schaffst das ___!|schon|—|+2
+g|Sie hat ___ den Bus verpasst.|wohl|—|+2
+o|Das|wird schon gut gehen.|+2
+e|Keine Angst, das wird denn klappen.|denn|schon|+2
+g|Fass das ___ nicht an! Es ist heiß!|bloß/nur|—|+3
+g|Wenn ich ___ mehr Geld hätte!|nur/bloß|—|+3
+g|Was hast du ___ gemacht?!|bloß/nur|—|+3
+g|Komm ___ nicht zu spät!|bloß/nur|—|+3
+o|Wenn er|doch nur anrufen würde!|+3
+o|Sei|bloß vorsichtig!|+3
+g|Hast du ___ mein Handy genommen?|etwa|—|+4
+g|Bist du ___ krank?|etwa|—|+4
+g|Willst du ___ schon gehen?|etwa|—|+4
+o|Hast|du etwa alles aufgegessen?|+4
+e|Hast du mal meinen Kuchen gegessen?!|mal|etwa|+4
+e|Glaubst du ja, ich lüge?|ja|etwa|+4
+g|Frag ___, wenn du etwas nicht verstehst!|ruhig|—|+5
+g|Du kannst ___ hier schlafen.|ruhig|—|+5
+g|Nimm dir ___ noch ein Stück!|ruhig|—|+5
+o|Komm|ruhig rein!|+5
+o|Sie können|ruhig Deutsch mit mir sprechen.|+5
+e|Setz dich etwa hin!|etwa|ruhig|+5
+g|Hör ___ zu!|mal|—|0
+e|Kannst du doch mal kurz warten?|doch|—|0
+g|Du bist ___ schon da!|ja|—|2
+g|Ich kann ___ nicht besser singen. So bin ich.|eben/halt|—|3
+g|Du warst nicht da! — ___, ich war da!|Doch|—|5
+g|Das ist ___ so. Daran kann man nichts ändern.|eben/halt|—|3
+g|Kannst du mir ___ das Salz geben?|mal|—|0"""),
 })
 
 
