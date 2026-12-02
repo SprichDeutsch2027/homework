@@ -164,6 +164,8 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
   Озвучка `l`: подсказка в скобках после пропуска не звучит (gdSay и drill_say). Длинный заголовок темы и кнопки 💪/⚡ переносятся на узком экране (app.css).
   **Новые темы EN (02.12):** `tools/gram_new_en.py` — `NEW_EN`, `NEW_DRILL_EN` (подключение — в конце `gram_more.py` и `gram_drill_en.py`). 10 тем: adverbs, make_do, permission (A2),
   so_such, purpose, contrast, so_neither (B1), future_perf (B2), participle, cleft (C1); 73 граней, 379 заданий. Всего теперь DE 56 тем / 3220 заданий, EN 48 / 2136.
+  **Ещё 7 тем (02.12, вечер):** DE praep_akk (A1), indefinit (A2), damit_um (B1), passiversatz (B2) — 32 грани, 160 заданий; EN questions, too_enough (A2), ellipsis (C1) — 24 грани, 117 заданий.
+  Всего: DE 60 тем / 3380 заданий, EN 51 / 2253.
   Дальше по плану: типы `w` (шкала времени), `y` (сцена); в конце — озвучка всех новых фраз; потом новые типы заданий (gram.js + gram_build.py). id новых тем можно ставить в `gram` заданий домашнего теста (навык homework-test-builder, список GRAM).
   Озвучка (01.12): все реплики, задания и фразы Тренировок записаны нейроголосами (DE 2178, EN 1836 фраз в `audio/<язык>/index.json`), доводка Whisper сделана.
   `collect.py` собирает фразы Тренировок через `drill_say()` — она должна совпадать с `gdSay()` в gram.js. Кнопка 🔊 в Тренировке — атрибут `data-gsay`

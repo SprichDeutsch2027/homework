@@ -857,3 +857,273 @@ d|Warum geht Tom nicht ans Telefon?|Er muss noch schlafen.;Er muss schlafen gehe
 x|{Где — предположение говорящего?||Де — припущення мовця?}|Sie muss sehr müde sein.;Sie muss früh aufstehen.;Das kann nicht stimmen.;Du kannst gehen.;Er dürfte bald kommen.|0,2,4|7
 u|{Он должен прийти в восемь (так велел шеф).||Він має прийти о восьмій (так звелів шеф).}|Er soll um acht kommen.;Er soll um acht Uhr kommen.|7"""),
 })
+
+
+# --- вторая партия (02.12, вечер) ---
+NEW_DE += [
+ T("praep_akk", "A1", "für, ohne, durch, gegen, um, bis, entlang", "Предлоги с Akkusativ", "Прийменники з Akkusativ", ["malysh", "irina"],
+   [[1, "После каких предлогов всегда Akkusativ?", "Після яких прийменників завжди Akkusativ?"],
+    [0, "Запомни: durch, für, gegen, ohne, um — и ещё bis, entlang.", "Запам'ятай: durch, für, gegen, ohne, um — і ще bis, entlang.", "Das ist *für meinen* Bruder. Wir gehen *durch den* Park."],
+    [0, "um — и «вокруг», и время: um acht Uhr. gegen — «против» и «около»: gegen acht.", "um — і «навколо», і час: um acht Uhr. gegen — «проти» і «близько»: gegen acht.", "Wir sitzen *um den* Tisch. Ich komme *gegen* acht."],
+    [1, "А «без тебя»?", "А «без тебе»?"],
+    [0, "ohne + Akk.: ohne dich. И часто без артикля: ohne Zucker.", "ohne + Akk.: ohne dich. І часто без артикля: ohne Zucker.", "Kaffee *ohne* Milch, bitte. Ich gehe nicht *ohne dich*."]],
+   [["durch", "durch den Park · durch die Stadt · durchs Fenster"], ["für", "für meinen Sohn · für dich · für zwei Wochen"],
+    ["gegen", "gegen den Baum · gegen acht ({около||близько})"], ["ohne", "ohne dich · ohne Zucker"], ["um", "um den Tisch · um acht Uhr"],
+    ["bis", "bis Montag · bis morgen · bis zum Bahnhof"], ["entlang", "den Fluss entlang ({после слова||після слова})"]],
+   [["Das Geschenk ist für ___ Vater.", ["mein", "meinen", "meinem"], 1, "für + Akk. → meinen", "für + Akk. → meinen"],
+    ["Wir laufen durch ___ Wald.", ["den", "dem", "der"], 0, "durch + Akk. → den", "durch + Akk. → den"],
+    ["Ich trinke Tee ohne ___.", ["Zucker", "den Zucker", "dem Zucker"], 0, "ohne + вещество — без артикля", "ohne + речовина — без артикля"],
+    ["Der Film beginnt ___ 20 Uhr.", ["am", "um", "im"], 1, "точное время → um", "точний час → um"],
+    ["Er fährt gegen ___ Baum.", ["der", "den", "dem"], 1, "gegen + Akk. → den", "gegen + Akk. → den"]]),
+
+ T("indefinit", "A2", "jemand, niemand, man, einer, keiner, welche", "Кто-то, никто, man, один, ни одного", "Хтось, ніхто, man, один, жодного", ["lyuda", "amir"],
+   [[1, "Как сказать «кто-то звонит»?", "Як сказати «хтось дзвонить»?"],
+    [0, "jemand — кто-то, niemand — никто. Глагол — как у er.", "jemand — хтось, niemand — ніхто. Дієслово — як у er.", "*Jemand* klingelt. *Niemand* weiß es."],
+    [0, "man — «люди вообще»: в Akk. — einen, в Dat. — einem.", "man — «люди взагалі»: в Akk. — einen, в Dat. — einem.", "*Man* sagt, … Das macht *einen* müde. Das kann *einem* passieren."],
+    [1, "А «у меня есть один», «у меня нет ни одного»?", "А «у мене є один», «у мене немає жодного»?"],
+    [0, "einer / eine / eins и keiner / keine / keins — вместо существительного. Во множественном — welche.", "einer / eine / eins і keiner / keine / keins — замість іменника. У множині — welche.", "Hast du einen Stift? — Ja, ich habe *einen*. / Nein, ich habe *keinen*. Ich habe noch *welche*."]],
+   [["jemand · niemand", "Nom. jemand · Akk. jemanden · Dat. jemandem"], ["man", "Nom. man · Akk. einen · Dat. einem"],
+    ["einer · eine · eins", "Da kommt einer. · Ich habe eins."], ["keiner · keine · keins", "Ich habe keinen. · Keiner kommt."],
+    ["welche", "Ich habe noch welche. ({мн. ч.||множина})"], ["irgend-", "irgendwo · irgendwann · irgendwer · irgendwas"],
+    ["man ≠ Mann", "man ({люди вообще||люди взагалі}) · der Mann ({мужчина||чоловік})"]],
+   [["___ hat mein Fahrrad genommen.", ["Jemand", "Man", "Niemand"], 0, "кто-то → jemand", "хтось → jemand"],
+    ["Hast du einen Kuli? — Nein, ich habe ___.", ["keiner", "keinen", "kein"], 1, "der Kuli, Akk. → keinen", "der Kuli, Akk. → keinen"],
+    ["In Deutschland trinkt ___ viel Kaffee.", ["jemand", "man", "einer"], 1, "люди вообще → man", "люди взагалі → man"],
+    ["Brauchst du Eier? — Nein, ich habe noch ___.", ["welche", "eins", "keiner"], 0, "мн. ч. → welche", "множина → welche"],
+    ["Der Lärm macht ___ nervös.", ["man", "einen", "einem"], 1, "man в Akk. → einen", "man в Akk. → einen"]]),
+
+ T("damit_um", "B1", "um … zu · damit · zum Lesen · wozu?", "Цель: um … zu, damit, zum", "Мета: um … zu, damit, zum", ["vitya", "rosa"],
+   [[1, "«Чтобы» — это um … zu или damit?", "«Щоб» — це um … zu чи damit?"],
+    [0, "Если подлежащее одно — um … zu, инфинитив в конце.", "Якщо підмет один — um … zu, інфінітив у кінці.", "Ich lerne Deutsch, *um* in Wien *zu arbeiten*."],
+    [0, "Если подлежащие разные — damit, глагол в конце.", "Якщо підмети різні — damit, дієслово в кінці.", "Ich spreche langsam, *damit* du mich *verstehst*."],
+    [1, "А коротко?", "А коротко?"],
+    [0, "zum + существительное или für.", "zum + іменник або für.", "Das Messer ist *zum Schneiden*. Ich lerne *für* die Prüfung."]],
+   [["um … zu", "{одно подлежащее||один підмет}: Ich spare, um ein Auto zu kaufen."], ["damit", "{разные подлежащие||різні підмети}: Ich spare, damit meine Kinder studieren können."],
+    ["um … anzurufen", "{отделяемые||відокремлювані}: um dich anzurufen"], ["zum + Nomen", "zum Lesen · zum Einkaufen"],
+    ["für + Akk.", "für die Prüfung · für den Urlaub"], ["Wozu? · Wofür?", "Wozu brauchst du das?"],
+    ["damit = {этим||цим}", "Hier ist ein Stift. Damit schreibe ich."]],
+   [["Ich lerne viel, ___ die Prüfung zu bestehen.", ["damit", "um", "für"], 1, "одно подлежащее → um … zu", "один підмет → um … zu"],
+    ["Ich erkläre es noch einmal, ___ alle es verstehen.", ["um", "damit", "zu"], 1, "разные подлежащие → damit", "різні підмети → damit"],
+    ["Er ruft an, um einen Termin ___.", ["machen", "zu machen", "macht"], 1, "um … zu + Inf.", "um … zu + Inf."],
+    ["Ich gehe in die Stadt, um ___.", ["einzukaufen", "zu einkaufen", "einkaufen"], 0, "отделяемый: ein-zu-kaufen", "відокремлюваний: ein-zu-kaufen"],
+    ["Ich brauche eine Brille ___ Lesen.", ["zum", "zur", "für"], 0, "das Lesen → zum Lesen", "das Lesen → zum Lesen"]]),
+
+ T("passiversatz", "B2", "ist zu machen · lässt sich machen · machbar · man", "Замена пассива", "Заміна пасиву", ["igor", "danya"],
+   [[1, "«Das Formular ist auszufüllen» — что это значит?", "«Das Formular ist auszufüllen» — що це означає?"],
+    [0, "sein + zu + инфинитив = пассив с müssen или können.", "sein + zu + інфінітив = пасив з müssen або können.", "Das Formular *ist auszufüllen*. = Es *muss ausgefüllt werden*."],
+    [0, "«Можно сделать» — sich lassen или прилагательное на -bar.", "«Можна зробити» — sich lassen або прикметник на -bar.", "Das Problem *lässt sich lösen*. = Es *ist lösbar*."],
+    [1, "А «мне подарили книгу»?", "А «мені подарували книжку»?"],
+    [0, "В разговоре — bekommen + Partizip II.", "У розмові — bekommen + Partizip II.", "Ich *habe* ein Buch *geschenkt bekommen*."]],
+   [["sein + zu + Inf.", "Das ist zu erledigen. = muss / kann erledigt werden"], ["sich lassen + Inf.", "Das lässt sich ändern. = kann geändert werden"],
+    ["-bar", "machbar · lesbar · essbar · unlösbar"], ["-lich", "verständlich · erhältlich · unvermeidlich"],
+    ["man", "Man repariert das Auto. = Das Auto wird repariert."], ["bekommen + PII", "Ich bekomme das Paket geliefert."],
+    ["nicht zu + Inf.", "Das ist nicht zu glauben! = {невозможно||неможливо}"]],
+   [["Die Rechnung ist bis Freitag zu ___.", ["bezahlt", "bezahlen", "bezahlen werden"], 1, "sein + zu + Inf.", "sein + zu + Inf."],
+    ["Das Fenster lässt ___ nicht öffnen.", ["es", "sich", "man"], 1, "sich lassen", "sich lassen"],
+    ["Diesen Text kann man gut lesen. Er ist gut ___.", ["lesbar", "leslich", "gelesen"], 0, "можно прочитать → lesbar", "можна прочитати → lesbar"],
+    ["Das ist nicht zu ___!", ["glauben", "geglaubt", "glaubt"], 0, "nicht zu + Inf. = невозможно", "nicht zu + Inf. = неможливо"],
+    ["Ich habe zum Geburtstag ein Fahrrad geschenkt ___.", ["geworden", "bekommen", "gelassen"], 1, "bekommen + PII", "bekommen + PII"]]),
+]
+
+
+NEW_DRILL_DE.update({
+"praep_akk": ([
+  ("durch · für · gegen · ohne · um", "Эти пять предлогов всегда с Akkusativ: den, einen, meinen, mich.", "Ці п'ять прийменників завжди з Akkusativ: den, einen, meinen, mich."),
+  ("durchs · fürs · ums", "В разговоре сливаются: durch das → durchs, für das → fürs, um das → ums.", "У розмові зливаються: durch das → durchs, für das → fürs, um das → ums."),
+  ("um: Ort · Zeit", "um — вокруг (um den Tisch) и точное время (um acht Uhr).", "um — навколо (um den Tisch) і точний час (um acht Uhr)."),
+  ("gegen: gegen · ungefähr", "gegen — против, о (gegen die Wand) и «около» о времени (gegen acht).", "gegen — проти, об (gegen die Wand) і «близько» про час (gegen acht)."),
+  ("für + Zeit ↔ seit", "für — на срок: für zwei Wochen; seit — с прошлого до сейчас (+ Dat.).", "für — на термін: für zwei Wochen; seit — з минулого дотепер (+ Dat.)."),
+  ("ohne Zucker · ohne dich", "ohne часто без артикля: ohne Zucker, ohne Geld; местоимение — Akk.: ohne dich.", "ohne часто без артикля: ohne Zucker, ohne Geld; займенник — Akk.: ohne dich."),
+  ("bis · bis zum", "bis + время или город без артикля: bis Montag, bis Wien; с артиклем — bis zum / bis zur.", "bis + час або місто без артикля: bis Montag, bis Wien; з артиклем — bis zum / bis zur."),
+  ("den Fluss entlang", "entlang обычно после существительного: den Fluss entlang.", "entlang зазвичай після іменника: den Fluss entlang.")], """
+g|Ich kaufe Blumen für ___ Mutter.|meine|mein-|0
+g|Das Auto fährt durch ___ Tunnel.|den|—|0
+g|Wir sind gegen ___ Plan.|den|—|0
+e|Das Geschenk ist für meinem Bruder.|meinem|meinen|0
+s|Akk.;Dat.|für:0;mit:1;ohne:0;bei:1;durch:0;von:1;gegen:0;zu:1|0
+x|{Где правильно?||Де правильно?}|für dich;für dir;ohne mich;ohne mir;gegen ihn;gegen ihm|0,2,4|0
+u|{Это для тебя.||Це для тебе.}|Das ist für dich.|0
+g|Er schaut ___ Fenster.|durchs/durch das|—|1
+g|Danke ___ Geschenk!|fürs/für das|—|1
+q|durch das=durchs;für das=fürs;um das=ums|1
+m|Wir laufen ums Haus.|Wir laufen um das Haus.|12|1
+g|Der Kurs beginnt ___ neun Uhr.|um|—|2
+g|Wir sitzen ___ den Tisch.|um|—|2
+g|Die Erde dreht sich um ___ Sonne.|die|—|2
+e|Ich komme am acht Uhr.|am|um|2
+d|Wann fährt der Zug?|Um 7:15 Uhr.;Am 7:15 Uhr.;Im 7:15 Uhr.|0|2
+g|Ich komme so ___ acht, nicht genau um acht.|gegen|—|3
+g|Der Ball fliegt gegen ___ Wand.|die|—|3
+g|Bist du für oder ___ den Vorschlag?|gegen|—|3
+e|Das Auto ist gegen dem Baum gefahren.|dem|den|3
+u|{Я против этой идеи.||Я проти цієї ідеї.}|Ich bin gegen diese Idee.|3
+g|Wir fahren ___ zwei Wochen nach Spanien.|für|—|4
+g|Ich wohne ___ drei Jahren in Wien.|seit|—|4
+e|Ich bleibe seit eine Woche in Berlin.|seit|für|4
+m|Ich miete das Auto für drei Tage.|Ich miete das Auto seit drei Tage.|1|4
+x|{Где правильно?||Де правильно?}|Ich lerne seit einem Jahr Deutsch.;Ich lerne für einem Jahr Deutsch.;Wir fahren für eine Woche weg.;Wir fahren seit eine Woche weg.|0,2|4
+g|Ich trinke Kaffee ohne ___.|Milch|die Milch|5
+g|Ohne ___ gehe ich nicht!|dich|du|5
+g|Er ist ohne ___ Jacke rausgegangen.|seine/eine|—|5
+e|Ich gehe nicht ohne dir.|dir|dich|5
+u|{Чай без сахара, пожалуйста.||Чай без цукру, будь ласка.}|Tee ohne Zucker, bitte.;Einen Tee ohne Zucker, bitte.|5
+g|Ich arbeite heute ___ 18 Uhr.|bis|—|6
+g|Gehen Sie bis ___ Ampel und dann links.|zur|—|6
+g|Bis ___! Tschüss!|morgen/bald/später|—|6
+e|Wir fahren bis den Bahnhof.|den|zum|6
+d|Wie lange dauert der Kurs?|Bis Freitag.;Bis den Freitag.;Bis dem Freitag.|0|6
+g|Wir gehen den Fluss ___.|entlang|—|7
+g|Fahren Sie diese Straße ___.|entlang|—|7
+o|Wir spazieren|den Strand entlang.|7
+m|Wir gehen den Fluss entlang.|Wir gehen entlang den Fluss.|1|7"""),
+
+"indefinit": ([
+  ("jemand · niemand", "jemand — кто-то, niemand — никто; глагол как у er: Jemand ruft an.", "jemand — хтось, niemand — ніхто; дієслово як у er: Jemand ruft an."),
+  ("jemanden · niemandem", "Akk. — jemanden, niemanden; Dat. — jemandem, niemandem (в разговоре и без окончания).", "Akk. — jemanden, niemanden; Dat. — jemandem, niemandem (у розмові й без закінчення)."),
+  ("man → einen · einem", "man — только Nom.; Akk. — einen, Dat. — einem; глагол как у er.", "man — тільки Nom.; Akk. — einen, Dat. — einem; дієслово як у er."),
+  ("einer · eine · eins", "Вместо существительного: einer (m), eine (f), eins (n); Akk. m — einen.", "Замість іменника: einer (m), eine (f), eins (n); Akk. m — einen."),
+  ("keiner · keine · keins", "Отрицание: keiner, keine, keins; Akk. m — keinen.", "Заперечення: keiner, keine, keins; Akk. m — keinen."),
+  ("welche", "Мн. ч. и неисчисляемое: welche = какие-то, немного: Ich habe noch welche.", "Множина і незлічуване: welche = якісь, трохи: Ich habe noch welche."),
+  ("irgendwo · irgendwann", "irgend- = где-нибудь, когда-нибудь: irgendwo, irgendwann, irgendwer, irgendwas.", "irgend- = десь, колись: irgendwo, irgendwann, irgendwer, irgendwas."),
+  ("man ≠ Mann", "man (люди вообще) — с маленькой буквы и с одним n; der Mann — мужчина.", "man (люди взагалі) — з малої літери й з одним n; der Mann — чоловік.")], """
+g|___ hat an der Tür geklopft.|Jemand|—|0
+g|Ich habe gerufen, aber ___ hat geantwortet.|niemand/keiner|—|0
+e|Jemand haben meine Tasche genommen.|haben|hat|0
+d|Ist hier jemand?|Nein, hier ist niemand.;Nein, hier ist jemand.;Nein, hier sind niemand.|0|0
+u|{Никто не знает.||Ніхто не знає.}|Niemand weiß es.;Keiner weiß es.;Niemand weiß das.;Keiner weiß das.|0
+g|Kennst du ___ in Berlin?|jemanden/jemand|—|1
+g|Ich habe es ___ erzählt.|niemandem/niemand|—|1
+g|Er spricht mit ___.|niemandem|niemand|1
+e|Ich habe niemanden davon erzählt.|niemanden|niemandem|1
+p|jemand|Nom.=jemand;Akk.=jemanden/jemand;Dat.=jemandem/jemand|1
+g|Hier darf ___ nicht rauchen.|man|—|2
+g|So ein Wetter macht ___ müde.|einen|man|2
+g|Das kann ___ passieren.|einem|man|2
+e|Das freut man.|man|einen|2
+e|Hier sprechen man Deutsch.|sprechen|spricht|2
+t|Hier wird nicht geraucht.|{Скажи с man||Скажи з man}|Hier raucht man nicht.;Man raucht hier nicht.|2
+g|Hast du einen Regenschirm? — Ja, ich habe ___.|einen|—|3
+g|Ich brauche ein Messer. Hast du ___?|eins/eines|—|3
+g|Hier ist eine Gabel, aber ich brauche noch ___.|eine|—|3
+e|Wo ist hier ein Bus? — Dort kommt einen.|einen|einer|3
+s|einer;eine;eins|der Stift:0;die Tasse:1;das Glas:2;der Tisch:0;die Lampe:1;das Buch:2|3
+g|Hast du ein Auto? — Nein, ich habe ___.|keins/keines|—|4
+g|Hast du einen Bruder? — Nein, ich habe ___.|keinen|—|4
+g|___ von uns war schon in Japan.|Keiner|—|4
+e|Hast du eine Idee? — Nein, ich habe keinen.|keinen|keine|4
+d|Gibt es hier einen Supermarkt?|Nein, hier gibt es keinen.;Nein, hier gibt es keiner.;Nein, hier gibt es kein.|0|4
+g|Hast du Kekse? — Ja, ich habe noch ___.|welche|—|5
+g|Wir brauchen Milch. — Ich kaufe ___.|welche|—|5
+e|Möchtest du Erdbeeren? Ich habe noch eins.|eins|welche|5
+x|{Где правильно?||Де правильно?}|Ich habe noch welche.;Ich habe noch eine Äpfel.;Brauchst du welche?;Ich habe keine.|0,2,3|5
+g|Ich habe meine Brille ___ liegen lassen.|irgendwo|—|6
+g|Lass uns ___ mal zusammen essen.|irgendwann|—|6
+g|Hat ___ eine Frage? — Nein? Gut.|irgendwer/jemand|—|6
+u|{Мы где-то видели этот фильм.||Ми десь бачили цей фільм.}|Wir haben den Film irgendwo gesehen.;Wir haben diesen Film irgendwo gesehen.;Wir haben den Film schon irgendwo gesehen.;Wir haben diesen Film schon irgendwo gesehen.|6
+q|irgendwo={где-то||десь};irgendwann={когда-нибудь||колись};irgendwer={кто-нибудь||хтось};irgendwas={что-нибудь||щось}|6
+g|In Österreich isst ___ gern Schnitzel.|man|—|7
+g|Der ___ dort ist mein Chef.|Mann|—|7
+e|Hier kann Mann gut essen.|Mann|man|7
+m|Man sagt, er ist reich.|Mann sagt, er ist reich.|1|7"""),
+
+"damit_um": ([
+  ("um … zu", "Одно подлежащее: um … zu + инфинитив в конце.", "Один підмет: um … zu + інфінітив у кінці."),
+  ("damit + Verb am Ende", "Разные подлежащие: damit + глагол в конце.", "Різні підмети: damit + дієслово в кінці."),
+  ("um anzurufen", "Отделяемые: zu между приставкой и корнем — anzurufen, einzukaufen.", "Відокремлювані: zu між префіксом і коренем — anzurufen, einzukaufen."),
+  ("damit ↔ um … zu", "Подлежащее одно — лучше um … zu; разные — только damit.", "Підмет один — краще um … zu; різні — тільки damit."),
+  ("zum Lesen · für", "Коротко: zum + существительное (zum Lesen), für + Akk. (für die Prüfung).", "Коротко: zum + іменник (zum Lesen), für + Akk. (für die Prüfung)."),
+  ("Wozu? · Wofür?", "Вопрос о цели: Wozu? / Wofür? — ответ um … zu, damit или für.", "Питання про мету: Wozu? / Wofür? — відповідь um … zu, damit або für."),
+  ("damit = mit dem", "damit как наречие = «этим, с этим»: Hier ist ein Messer. Damit schneidest du Brot.", "damit як прислівник = «цим, з цим»: Hier ist ein Messer. Damit schneidest du Brot."),
+  ("Um … zu …, + Verb", "Если цель впереди — главное начинается с глагола: Um fit zu bleiben, mache ich Sport.", "Якщо мета попереду — головне починається з дієслова: Um fit zu bleiben, mache ich Sport.")], """
+g|Ich fahre nach Berlin, ___ meine Freundin zu besuchen.|um|—|0
+g|Sie spart Geld, um eine Reise zu ___.|machen|—|0
+o|Ich gehe in die Bibliothek,|um ein Buch zu leihen.|0
+e|Ich lerne Deutsch, um in Wien arbeiten.|arbeiten|zu arbeiten|0
+t|Ich lerne Deutsch. Ich will in Wien studieren.|{Соедини через um … zu||З'єднай через um … zu}|Ich lerne Deutsch, um in Wien zu studieren.|0
+u|{Я встаю рано, чтобы успеть на автобус.||Я встаю рано, щоб встигнути на автобус.}|Ich stehe früh auf, um den Bus zu erreichen.;Ich stehe früh auf, um den Bus nicht zu verpassen.;Ich stehe früh auf, um den Bus zu bekommen.;Ich stehe früh auf, damit ich den Bus erreiche.|0
+g|Ich spreche langsam, ___ du mich verstehst.|damit|—|1
+g|Mach das Fenster zu, damit das Baby nicht ___.|aufwacht|aufwachen|1
+o|Ich gebe dir meine Nummer,|damit du mich anrufen kannst.|1
+k|Ich schreibe es auf, damit du es nicht.|vergisst|8|1
+m|Wir helfen ihr, damit sie schneller fertig ist.|Wir helfen ihr, damit ist sie schneller fertig.|1|1
+u|{Говори громче, чтобы все слышали.||Говори голосніше, щоб усі чули.}|Sprich lauter, damit alle dich hören.;Sprich lauter, damit dich alle hören.;Sprich lauter, damit alle es hören.;Sprich lauter, damit es alle hören.;Sprich lauter, damit alle hören.|1
+g|Ich gehe in den Supermarkt, um ___.|einzukaufen|einkaufen|2
+g|Er nimmt das Handy, um seine Mutter ___.|anzurufen|anrufen|2
+e|Ich rufe an, um mich zuanmelden.|zuanmelden|anzumelden|2
+p|um … zu|anrufen=um anzurufen;einkaufen=um einzukaufen;aufstehen=um aufzustehen;mitkommen=um mitzukommen|2
+g|Ich arbeite viel, ___ meine Kinder studieren können.|damit|—|3
+g|Ich arbeite viel, ___ mir ein Haus zu kaufen.|um|—|3
+s|um … zu;damit|Ich lerne, … (ich) bestehe die Prüfung.:0;Ich erkläre es, … (du) verstehst es.:1;Er spart, … (er) kauft ein Auto.:0;Sie kocht, … (die Kinder) essen etwas.:1;Wir laufen, … (wir) bleiben fit.:0|3
+e|Ich mache das Licht an, um du besser siehst.|um|damit|3
+m|Er trainiert, um zu gewinnen.|Er trainiert, damit er gewinnt.|12|3
+x|{Где правильно?||Де правильно?}|Ich komme, um dir zu helfen.;Ich komme, damit ich dir helfe.;Ich komme, um du mir hilfst.;Ich komme, damit du mir hilfst.|0,1,3|3
+g|Ich brauche eine Brille ___ Lesen.|zum|—|4
+g|Wir haben keine Zeit ___ Kochen.|zum|—|4
+g|Ich lerne ___ die Prüfung.|für|—|4
+e|Das Geld ist zum den Urlaub.|zum|für|4
+t|Ich brauche das Messer, um Brot zu schneiden.|{Скажи короче: zum …||Скажи коротше: zum …}|Ich brauche das Messer zum Brotschneiden.;Ich brauche das Messer zum Schneiden.|4
+q|um zu lesen=zum Lesen;um einzukaufen=zum Einkaufen;um zu schlafen=zum Schlafen;um zu arbeiten=zum Arbeiten|4
+g|___ brauchst du so viel Geld?|Wozu/Wofür|—|5
+d|Wozu lernst du Deutsch?|Um in Wien zu arbeiten.;Für in Wien arbeiten.;Damit in Wien arbeiten.|0|5
+d|Wofür brauchst du den Laptop?|Für die Arbeit.;Für arbeiten.;Um die Arbeit.|0|5
+u|{Зачем тебе это?||Навіщо тобі це?}|Wozu brauchst du das?;Wofür brauchst du das?|5
+g|Hier ist ein Löffel. ___ kannst du die Suppe essen.|Damit|—|6
+x|{Где damit = «этим, с этим»?||Де damit = «цим, з цим»?}|Ich habe einen Schlüssel. Damit öffne ich die Tür.;Ich spreche laut, damit alle mich hören.;Was machst du damit?;Ich spare, damit wir reisen können.|0,2|6
+d|Was machst du mit dem Hammer?|Damit repariere ich den Stuhl.;Damit ich den Stuhl repariere.;Um den Stuhl reparieren.|0|6
+m|Ich habe ein Wörterbuch. Damit übersetze ich Texte.|Ich habe ein Wörterbuch. Damit ich übersetze Texte.|1|6
+o|Um fit zu bleiben,|mache ich jeden Tag Sport.|7
+t|Ich mache Sport, um fit zu bleiben.|{Начни с Um||Почни з Um}|Um fit zu bleiben, mache ich Sport.|7
+m|Damit wir pünktlich sind, fahren wir früh los.|Damit wir pünktlich sind, wir fahren früh los.|1|7
+k|Um Geld zu sparen, ich zu Fuß.|gehe|4|7"""),
+
+"passiversatz": ([
+  ("ist zu machen = muss", "sein + zu + инфинитив = должен быть сделан: Die Miete ist pünktlich zu zahlen.", "sein + zu + інфінітив = має бути зроблено: Die Miete ist pünktlich zu zahlen."),
+  ("ist zu machen = kann", "sein + zu + инфинитив = может быть сделан: Das ist leicht zu verstehen. Nicht zu glauben!", "sein + zu + інфінітив = може бути зроблено: Das ist leicht zu verstehen. Nicht zu glauben!"),
+  ("lässt sich machen", "sich lassen + инфинитив = можно сделать: Die Tür lässt sich nicht schließen.", "sich lassen + інфінітив = можна зробити: Die Tür lässt sich nicht schließen."),
+  ("-bar", "-bar = можно сделать: lösbar, essbar, machbar; un-…-bar — нельзя: unlösbar.", "-bar = можна зробити: lösbar, essbar, machbar; un-…-bar — не можна: unlösbar."),
+  ("-lich", "-lich в том же смысле: verständlich, erhältlich, unvermeidlich.", "-lich у тому самому значенні: verständlich, erhältlich, unvermeidlich."),
+  ("man", "man + актив вместо пассива: Man baut hier eine Schule.", "man + актив замість пасиву: Man baut hier eine Schule."),
+  ("bekommen + Partizip II", "Разговорный пассив получателя: Ich bekomme das Essen geliefert.", "Розмовний пасив отримувача: Ich bekomme das Essen geliefert."),
+  ("Passiv → Ersatz", "Перестрой: kann nicht repariert werden → ist nicht zu reparieren / lässt sich nicht reparieren / ist nicht reparierbar.", "Перебудуй: kann nicht repariert werden → ist nicht zu reparieren / lässt sich nicht reparieren / ist nicht reparierbar.")], """
+g|Die Miete ist bis zum Ersten zu ___.|zahlen/bezahlen|—|0
+g|Der Antrag ist schriftlich ___ stellen.|zu|—|0
+g|Die Hausaufgaben sind bis morgen zu ___.|machen|—|0
+e|Das Formular ist vollständig auszufüllt.|auszufüllt|auszufüllen|0
+t|Das Formular muss unterschrieben werden.|{Скажи с sein + zu||Скажи з sein + zu}|Das Formular ist zu unterschreiben.|0
+g|Die Aufgabe ist leicht zu ___.|lösen|—|1
+g|Das ist kaum zu ___!|glauben|glauben|1
+g|Er ist nicht ___ erreichen.|zu|—|1
+m|Die Schrift ist kaum zu lesen.|Die Schrift ist kaum zu gelesen.|1|1
+d|Ist der Weg schwer zu finden?|Nein, er ist leicht zu finden.;Nein, er ist leicht zu gefunden.;Nein, er ist leicht finden.|0|1
+u|{Это невозможно понять.||Це неможливо зрозуміти.}|Das ist nicht zu verstehen.;Das lässt sich nicht verstehen.;Das ist unverständlich.;Das ist nicht zu begreifen.|1
+g|Das Problem lässt ___ leicht lösen.|sich|—|2
+g|Der Fleck ___ sich nicht entfernen.|lässt|lassen|2
+o|Das|lässt sich nicht ändern.|2
+e|Die Tür lässt sich nicht geschlossen.|geschlossen|schließen|2
+t|Das kann man leicht erklären.|{Скажи с sich lassen||Скажи з sich lassen}|Das lässt sich leicht erklären.|2
+g|Diese Pilze kann man essen. Sie sind ___.|essbar|essen|3
+g|Das Problem kann man nicht lösen. Es ist ___.|unlösbar|lösen|3
+g|Ist das bis Montag ___?|machbar|machen|3
+e|Das Wasser ist nicht trinklich.|trinklich|trinkbar|3
+x|{Где «можно сделать»?||Де «можна зробити»?}|machbar;essbar;dankbar;waschbar;sichtbar|0,1,3,4|3
+g|Ihre Erklärung war sehr ___.|verständlich|verstehen|4
+g|Das Buch ist in jeder Buchhandlung ___.|erhältlich|erhalten|4
+g|Ein Streit war ___.|unvermeidlich|vermeiden|4
+s|-bar;-lich|ess-:0;verständ-:1;les-:0;erhält-:1;wasch-:0;unvermeid-:1|4
+m|Der Text ist verständlich.|Der Text ist verstehbar.|1|4
+g|Hier baut ___ eine neue Schule.|man|—|5
+t|Das Auto wird repariert.|{Скажи с man||Скажи з man}|Man repariert das Auto.|5
+t|Hier wird Deutsch gesprochen.|{Скажи с man||Скажи з man}|Hier spricht man Deutsch.;Man spricht hier Deutsch.|5
+e|Man haben das Fenster geöffnet.|haben|hat|5
+u|{Здесь не курят.||Тут не курять.}|Hier raucht man nicht.;Man raucht hier nicht.;Hier wird nicht geraucht.|5
+g|Ich habe zum Geburtstag ein Buch geschenkt ___.|bekommen|—|6
+g|Wir bekommen das Sofa morgen ___.|geliefert|liefern|6
+e|Er hat den Schaden ersetzt geworden.|geworden|bekommen|6
+t|Mir wurde ein Job angeboten.|{Скажи с bekommen||Скажи з bekommen}|Ich habe einen Job angeboten bekommen.;Ich bekam einen Job angeboten.|6
+x|{Где разговорный пассив с bekommen?||Де розмовний пасив з bekommen?}|Ich bekomme die Pizza geliefert.;Ich bekomme eine Pizza.;Sie hat ein Auto geschenkt bekommen.;Er bekommt Hunger.|0,2|6
+t|Das Gerät kann nicht repariert werden.|{Скажи с sein + zu||Скажи з sein + zu}|Das Gerät ist nicht zu reparieren.|7
+t|Der Fehler kann nicht korrigiert werden.|{Скажи с sich lassen||Скажи з sich lassen}|Der Fehler lässt sich nicht korrigieren.|7
+t|Der Text kann gut gelesen werden.|{Скажи с -bar||Скажи з -bar}|Der Text ist gut lesbar.|7
+q|kann gemacht werden=ist machbar;muss bezahlt werden=ist zu bezahlen;kann nicht geändert werden=lässt sich nicht ändern;kann gegessen werden=ist essbar|7
+x|{Что значит «Das ist nicht zu ändern»?||Що означає «Das ist nicht zu ändern»?}|Das kann nicht geändert werden.;Das lässt sich nicht ändern.;Das muss nicht geändert werden.;Das soll geändert werden.|0,1|7"""),
+})

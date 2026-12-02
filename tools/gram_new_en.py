@@ -634,3 +634,204 @@ e|It's my sisters who lives in Canada.|lives|live|7
 e|It's the neighbors who is always shouting.|is|are|7
 m|It was the students who were late.|It was the students who was late.|1|7"""),
 }
+
+
+# --- вторая партия (02.12, вечер) ---
+NEW_EN += [
+ T("questions", "A2", "Who called? · Who did you call? · How many …?", "Вопросы: вопросительные слова, вопрос к подлежащему", "Питання: питальні слова, питання до підмета", ["danya", "nika"],
+   [[1, "Почему «Who called you?» без did?", "Чому «Who called you?» без did?"],
+    [0, "Если who / what — подлежащее (кто сделал?), do / did не нужен.", "Якщо who / what — підмет (хто зробив?), do / did не потрібен.", "*Who called* you? *What happened*?"],
+    [0, "Если спрашиваем «кого? что?» — нужен do / did.", "Якщо питаємо «кого? що?» — потрібен do / did.", "*Who did you call*? *What did she say*?"],
+    [1, "А куда ставить предлог?", "А куди ставити прийменник?"],
+    [0, "В разговоре — в конец.", "У розмові — в кінець.", "*Who* are you talking *to*? *What* are you looking *at*?"]],
+   [["{кто сделал?||хто зробив?}", "Who lives here? · What happened?"], ["{кого? что?||кого? що?}", "Who did you see? · What do you want?"],
+    ["which ↔ what", "Which color? ({из немногих||з кількох}) · What music?"], ["How …?", "How much · How many · How long · How often · How far"],
+    ["{предлог в конце||прийменник у кінці}", "Who are you waiting for? · Where are you from?"], ["What … like?", "What's she like? · What does she like?"],
+    ["{косвенный вопрос||непряме питання}", "Can you tell me where the station is?"]],
+   [["Who ___ the window?", ["did break", "broke", "does break"], 1, "who — подлежащее → без did", "who — підмет → без did"],
+    ["What ___ you buy yesterday?", ["did", "do", "was"], 0, "что купил? → did you buy", "що купив? → did you buy"],
+    ["___ milk do you need?", ["How many", "How much", "How long"], 1, "неисчисляемое → How much", "незлічуване → How much"],
+    ["Who are you talking ___?", ["for", "to", "on"], 1, "talk to → предлог в конце", "talk to → прийменник у кінці"],
+    ["Can you tell me where the bank ___?", ["is", "is it", "does"], 0, "косвенный вопрос: прямой порядок", "непряме питання: прямий порядок"]]),
+
+ T("too_enough", "A2", "too big · not big enough · too tired to …", "too и enough: слишком, достаточно", "too і enough: занадто, достатньо", ["vitya", "rosa"],
+   [[1, "«This coat is too big» — это плохо?", "«This coat is too big» — це погано?"],
+    [0, "Да: too — «слишком», больше, чем нужно. very — просто «очень».", "Так: too — «занадто», більше, ніж треба. very — просто «дуже».", "It's *very* big — nice! It's *too* big — I can't wear it."],
+    [0, "enough — после прилагательного, но перед существительным.", "enough — після прикметника, але перед іменником.", "Are you *old enough*? We don't have *enough money*."],
+    [1, "А «слишком устал, чтобы…»?", "А «занадто втомився, щоб…»?"],
+    [0, "too + прилагательное + to + глагол; для кого — for.", "too + прикметник + to + дієслово; для кого — for.", "I'm *too tired to* go out. It's *too hot for me*."]],
+   [["too + Adj.", "too big · too late · too expensive"], ["too much · too many", "too much sugar · too many people"],
+    ["Adj. + enough", "big enough · fast enough"], ["enough + noun", "enough time · enough chairs"],
+    ["not … enough", "It isn't warm enough."], ["too … to · enough to", "too young to drive · old enough to vote"], ["… for me", "too hot for me · too heavy for me to carry"]],
+   [["I can't buy it. It's ___ expensive.", ["very", "too", "enough"], 1, "больше, чем можно → too", "більше, ніж можна → too"],
+    ["He isn't ___ to drive.", ["enough old", "old enough", "too old"], 1, "Adj. + enough", "Adj. + enough"],
+    ["We don't have ___ chairs.", ["enough", "too", "enough of"], 0, "enough + сущ.", "enough + ім."],
+    ["There are ___ people here. Let's go.", ["too much", "too many", "enough"], 1, "people — исчисл. → too many", "people — злічув. → too many"],
+    ["The box is too heavy ___ me to carry.", ["to", "for", "of"], 1, "too … for me to …", "too … for me to …"]]),
+
+ T("ellipsis", "C1", "the blue one · I think so · She can, but I can't · I'd love to", "Замены и пропуски: one, so, not, can, to", "Заміни й пропуски: one, so, not, can, to", ["irina", "igor"],
+   [[1, "Как не повторять одно и то же слово?", "Як не повторювати те саме слово?"],
+    [0, "Существительное заменяем на one / ones.", "Іменник замінюємо на one / ones.", "I don't like the red shirt. I prefer the blue *one*."],
+    [0, "Целое предложение — so (да) или not (нет).", "Ціле речення — so (так) або not (ні).", "Is it going to rain? — I *think so*. / I *hope not*."],
+    [1, "А глагол?", "А дієслово?"],
+    [0, "Оставляем только вспомогательный глагол или to.", "Залишаємо тільки допоміжне дієслово або to.", "I can't swim, but my sister *can*. — Do you want to come? — I'd love *to*."]],
+   [["one · ones", "the blue one · the new ones · this one"], ["so · not", "I think so. · I hope not. · I'm afraid not."],
+    ["{вспомогательный||допоміжне}", "She can, but I can't. · He has, but I haven't."], ["to", "I'd love to. · I don't want to."],
+    ["do · so does", "He promised to call, and he did. · So does she."], ["if so · if not", "Are you free? If so, call me."],
+    ["{без начала (разг.)||без початку (розм.)}", "Seen Tom? · Sounds good. · Don't know."]],
+   [["I don't like this bag. Can I see the black ___?", ["one", "it", "ones"], 0, "ед. ч. → one", "однина → one"],
+    ["Will it rain tomorrow? — I hope ___.", ["no", "not", "don't"], 1, "I hope not", "I hope not"],
+    ["I can't play the piano, but my brother ___.", ["can", "plays", "does"], 0, "повторяем только can", "повторюємо тільки can"],
+    ["Do you want to dance? — I'd love ___.", ["it", "to", "so"], 1, "I'd love to", "I'd love to"],
+    ["Is he coming? — I think ___.", ["so", "it", "yes"], 0, "I think so", "I think so"]]),
+]
+
+
+NEW_DRILL_EN.update({
+"questions": ([
+  ("Who called?", "Вопрос к подлежащему: who / what + глагол без do / did.", "Питання до підмета: who / what + дієслово без do / did."),
+  ("Who did you call?", "Вопрос «кого? что?»: who / what + do / did + подлежащее + глагол.", "Питання «кого? що?»: who / what + do / did + підмет + дієслово."),
+  ("which ↔ what", "which — выбор из немногих; what — вообще: Which bus, the 7 or the 9? What music?", "which — вибір із кількох; what — загалом: Which bus, the 7 or the 9? What music?"),
+  ("How much · How many · How often", "How much (неисч.), How many (исч.), How long, How often, How far, How old.", "How much (незлічув.), How many (злічув.), How long, How often, How far, How old."),
+  ("Who are you waiting for?", "Предлог — в конце вопроса: Where are you from? What is it for?", "Прийменник — у кінці питання: Where are you from? What is it for?"),
+  ("What … like?", "What is he like? — какой он; What does he like? — что любит; What does he look like? — как выглядит.", "What is he like? — який він; What does he like? — що любить; What does he look like? — як виглядає."),
+  ("whose ↔ who's", "Чей? — Whose + существительное: Whose bag is this? ≠ Who's = Who is.", "Чий? — Whose + іменник: Whose bag is this? ≠ Who's = Who is."),
+  ("Do you know where it is?", "Косвенный вопрос: прямой порядок, без do: Do you know where he lives?", "Непряме питання: прямий порядок, без do: Do you know where he lives?")], """
+g|Who ___ you? — Anna called me.|called|call|0
+g|What ___? — Nothing, everything is fine.|happened|happen|0
+g|Who ___ in this house?|lives|live|0
+e|Who did ate my sandwich?|did|—|0
+x|{Где правильно?||Де правильно?}|Who wants coffee?;Who does wants coffee?;What happened?;What did happened?;Who lives here?|0,2,4|0
+t|Tom called Anna.|{Спроси о подлежащем: Who …?||Спитай про підмет: Who …?}|Who called Anna?|0
+g|Who ___ you meet at the party?|did|—|1
+g|What ___ she say?|did|—|1
+o|What|did you buy?|1
+k|What you want for dinner?|do|1|1
+d|I saw someone in the garden.|Who did you see?;Who saw you?;Who did you saw?|0|1
+t|She bought a car.|{Спроси о том, что купила: What …?||Спитай про те, що купила: What …?}|What did she buy?|1
+g|There are three cakes. ___ one do you want?|Which|—|2
+g|___ kind of music do you like?|What/Which|—|2
+x|{Выбор из немногих: где лучше which?||Вибір із кількох: де краще which?}|Which one do you want, red or blue?;What one do you want, red or blue?;Which way is shorter, left or right?;What way is shorter, left or right?|0,2|2
+d|We have tea or coffee.|Which would you like?;Whose would you like?;Who would you like?|0|2
+g|How ___ brothers do you have?|many|—|3
+g|How ___ does it cost?|much|—|3
+g|How ___ do you go to the gym? — Twice a week.|often|—|3
+g|How ___ is it to the station? — About 2 km.|far|—|3
+e|How much people came?|much|many|3
+q|How long?=two hours;How often?=every day;How far?=five miles;How old?=thirty|3
+g|Who are you waiting ___?|for|—|4
+g|Where are you ___? — I'm from Ukraine.|from|—|4
+g|What are you looking ___?|at|—|4
+o|Who|are you talking to?|4
+u|{О чём ты думаешь?||Про що ти думаєш?}|What are you thinking about?|4
+g|What's your new boss ___? — She's very friendly.|like|—|5
+g|What does your brother ___ like? — He's tall with dark hair.|look|—|5
+d|What's the weather like?|It's sunny and warm.;I like sunny weather.;It likes the sun.|0|5
+d|What does Anna like?|She likes jazz and books.;She's very kind.;She looks like her mom.|0|5
+s|What is he like?;What does he like?;What does he look like?|He's funny and kind.:0;He likes football.:1;He's tall and slim.:2;He's a bit shy.:0;He loves pizza.:1;He has curly hair.:2|5
+g|___ phone is this? — It's mine.|Whose|—|6
+g|___ coming to the party? — Tom and Anna.|Who's|—|6
+e|Who's bag is this?|Who's|Whose|6
+m|Whose keys are these?|Who's keys are these?|1|6
+g|Do you know where she ___?|lives|live|7
+g|Can you tell me what time it ___?|is|—|7
+t|Where is the station?|{Начни: Can you tell me …||Почни: Can you tell me …}|Can you tell me where the station is?|7
+t|What time does the shop open?|{Начни: Do you know …||Почни: Do you know …}|Do you know what time the shop opens?|7
+m|I wonder where they went.|I wonder where did they go.|1|7
+o|Do you know|where the nearest bank is?|7"""),
+
+"too_enough": ([
+  ("too + adjective", "too = слишком (это проблема): too hot, too late.", "too = занадто (це проблема): too hot, too late."),
+  ("too ↔ very", "very — просто «очень» (может быть хорошо); too — больше, чем нужно.", "very — просто «дуже» (може бути добре); too — більше, ніж треба."),
+  ("too much · too many", "too much + неисчисляемое, too many + мн. ч.", "too much + незлічуване, too many + множина."),
+  ("old enough", "enough после прилагательного или наречия: old enough, fast enough.", "enough після прикметника або прислівника: old enough, fast enough."),
+  ("enough money", "enough перед существительным: enough money, enough time.", "enough перед іменником: enough money, enough time."),
+  ("too … to · enough to", "Результат: too + прил. + to + глагол; прил. + enough + to.", "Результат: too + прикм. + to + дієслово; прикм. + enough + to."),
+  ("for me · for him to", "Для кого: too hot for me; too heavy for me to carry.", "Для кого: too hot for me; too heavy for me to carry."),
+  ("not … enough = too …", "Перефраз: not big enough = too small; not warm enough = too cold.", "Перефраз: not big enough = too small; not warm enough = too cold.")], """
+g|I can't drink it, it's ___ hot.|too|—|0
+g|We can't go in. It's ___ late.|too|—|0
+e|These shoes are very small for me. I can't wear them.|very|too|0
+u|{Это слишком дорого.||Це занадто дорого.}|It's too expensive.;It is too expensive.;That's too expensive.;That is too expensive.|0
+d|Do you want this jacket?|No, it's too big.;No, it's big enough.;No, it's very big enough.|0|0
+g|Your house is ___ beautiful! I love it.|very/so|—|1
+g|This music is ___ loud. Please turn it down.|too|—|1
+m|The cake is very sweet — I love it!|The cake is too sweet — I love it!|1|1
+s|very;too|It's … nice, thank you!:0;It's … small, I can't wear it.:1;She's … kind.:0;It's … far, we can't walk.:1;The film was … good.:0|1
+g|You eat too ___ sugar.|much|—|2
+g|There are too ___ cars in the city.|many|—|2
+e|I have too much problems.|much|many|2
+x|{Где правильно?||Де правильно?}|too much money;too many money;too many mistakes;too much mistakes;too much noise|0,2,4|2
+g|Is the water warm ___ for swimming?|enough|—|3
+g|You aren't running fast ___.|enough|—|3
+o|She is|old enough to drive.|3
+k|He isn't tall to play basketball.|enough|3|3
+m|Is the room big enough?|Is the room enough big?|1|3
+k|There isn't milk for everyone.|enough|2|4
+m|I don't have enough money.|I don't have money enough.|1|4
+u|{У нас недостаточно времени.||У нас недостатньо часу.}|We don't have enough time.;We haven't got enough time.;We do not have enough time.|4
+x|{Где правильно?||Де правильно?}|enough eggs;eggs enough;enough time;good enough;enough good|0,2,3|4
+g|He's too young ___ drive.|to|—|5
+g|She's old enough ___ vote.|to|—|5
+t|He is very tired. He can't work.|{Соедини: too … to||З'єднай: too … to}|He is too tired to work.;He's too tired to work.|5
+t|She is 18. She can vote.|{Соедини: old enough to||З'єднай: old enough to}|She is old enough to vote.;She's old enough to vote.|5
+e|It's too cold for swim.|for|to|5
+g|This box is too heavy ___ me.|for|—|6
+g|The book is too difficult for him ___ read.|to|—|6
+o|The test was|too hard for me.|6
+u|{Для меня тут слишком жарко.||Для мене тут занадто спекотно.}|It's too hot for me here.;It's too hot here for me.;It is too hot for me here.|6
+t|The room isn't big enough.|{Скажи с too||Скажи з too}|The room is too small.;The room's too small.|7
+t|The coffee is too cold.|{Скажи с not … enough||Скажи з not … enough}|The coffee isn't hot enough.;The coffee is not hot enough.;The coffee isn't warm enough.|7
+q|not big enough=too small;not old enough=too young;not warm enough=too cold;not fast enough=too slow|7
+x|{Что значит «He isn't tall enough»?||Що означає «He isn't tall enough»?}|He's too short.;He's very short.;He's too tall.;He's not tall enough.|0,3|7"""),
+
+"ellipsis": ([
+  ("the blue one", "one / ones вместо исчисляемого существительного: the red one, the new ones.", "one / ones замість злічуваного іменника: the red one, the new ones."),
+  ("I think so · I hope not", "so / not вместо целого предложения после think, hope, guess, suppose, be afraid.", "so / not замість цілого речення після think, hope, guess, suppose, be afraid."),
+  ("I don't think so", "С think обычно I don't think so; но I hope not, I'm afraid not (не «I don't hope so»).", "З think зазвичай I don't think so; але I hope not, I'm afraid not (не «I don't hope so»)."),
+  ("She can, but I can't", "Повторяем только вспомогательный или модальный: He has finished, but I haven't.", "Повторюємо тільки допоміжне або модальне: He has finished, but I haven't."),
+  ("I'd love to", "Вместо инфинитива — только to: I'd like to, I don't want to, I tried to.", "Замість інфінітива — тільки to: I'd like to, I don't want to, I tried to."),
+  ("and so does he · and he did", "do / does / did заменяет глагол: She likes jazz, and so does he; I said I'd call, and I did.", "do / does / did замінює дієслово: She likes jazz, and so does he; I said I'd call, and I did."),
+  ("if so · if not", "if so — если да, if not — если нет.", "if so — якщо так, if not — якщо ні."),
+  ("Seen Tom? · Sounds good.", "Разговорный пропуск начала: (Have you) Seen Tom? (It) Sounds good. (I) Don't know.", "Розмовний пропуск початку: (Have you) Seen Tom? (It) Sounds good. (I) Don't know.")], """
+g|These shoes are too small. Do you have bigger ___?|ones|—|0
+g|Which cake do you want? — The chocolate ___.|one|—|0
+g|My phone is old. I need a new ___.|one|—|0
+e|I don't like these glasses. I prefer the other one.|one|ones|0
+x|{Где правильно?||Де правильно?}|I like the green one.;I like the green ones shirt.;Give me the small ones.;I want a big one.|0,2,3|0
+u|{Возьми красную чашку, а не синюю.||Візьми червону чашку, а не синю.}|Take the red cup, not the blue one.;Take the red one, not the blue one.|0
+g|Is the shop open on Sunday? — I think ___.|so|—|1
+g|Will it be expensive? — I hope ___.|not|—|1
+g|Can you come tomorrow? — I'm afraid ___.|not|—|1
+e|Is she at home? — I think yes.|yes|so|1
+d|Are we late?|I hope not.;I hope no.;I don't hope.|0|1
+g|Is it true? — I don't think ___.|so|—|2
+m|Will they come? — I don't think so.|Will they come? — I think not.|12|2
+m|Will it rain? — I hope not.|Will it rain? — I don't hope so.|1|2
+x|{Где правильно?||Де правильно?}|I don't think so.;I hope not.;I don't hope so.;I'm afraid not.;I'm not afraid so.|0,1,3|2
+d|Is the museum open on Monday?|I don't think so.;I don't think.;I think not so.|0|2
+g|I can't drive, but my wife ___.|can|—|3
+g|Tom has finished, but I ___.|haven't|—|3
+g|She doesn't like coffee, but I ___.|do|—|3
+e|I'm not tired, but she does.|does|is|3
+o|I wasn't at the party, but|my brother was.|3
+u|{Я не умею плавать, а он умеет.||Я не вмію плавати, а він вміє.}|I can't swim, but he can.;I can't swim but he can.|3
+g|Do you want to come with us? — I'd love ___!|to|—|4
+g|You can stay if you want ___.|to|—|4
+e|Why didn't you call? — I tried it, but you were busy.|it|to|4
+d|Would you like to join us?|Yes, I'd love to.;Yes, I'd love.;Yes, I'd love it to.|0|4
+m|I didn't want to, but I had to.|I didn't want, but I had.|1|4
+g|Anna speaks French, and so ___ her sister.|does|—|5
+g|He said he would help, and he ___.|did|—|5
+g|I love this song. — So ___ I!|do|—|5
+e|She promised to come, and she came so.|came|did|5
+t|She plays tennis, and her brother plays tennis too.|{Скажи: …, and so …||Скажи: …, and so …}|She plays tennis, and so does her brother.|5
+g|Are you free tonight? If ___, let's go out.|so|—|6
+g|Do you have a ticket? If ___, you must buy one.|not|—|6
+m|Maybe it will rain. If so, we'll stay at home.|Maybe it will rain. If yes, we'll stay at home.|1|6
+q|if so={если да||якщо так};if not={если нет||якщо ні};I'm afraid not={боюсь, что нет||боюся, що ні};I guess so={наверное, да||мабуть, так}|6
+t|Have you seen Tom?|{Скажи разговорно, без начала||Скажи розмовно, без початку}|Seen Tom?|7
+t|It sounds good.|{Скажи разговорно, без начала||Скажи розмовно, без початку}|Sounds good.|7
+x|{Что можно написать другу в чате?||Що можна написати другові в чаті?}|Sounds great!;Don't know.;Seen my keys?;Is sounds good.|0,1,2|7
+d|Want some coffee?|Yes, please.;Yes, I want please.;Yes, wants.|0|7"""),
+})
