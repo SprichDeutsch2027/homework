@@ -293,7 +293,7 @@ def parse_drill(tid, facets, src):
     """строки g|e|o (формат — tools/gram_drill_de.py) → список заданий для words/gram.js"""
     out = []
     for ln in [x for x in src.strip().splitlines() if x.strip()]:
-        p = ln.split("|"); k = p[0]
+        p = re.split(r"\|(?![^{}]*\})", ln); k = p[0]   # «|» внутри {ru||uk} не делит строку
         if k == "g":
             _, s, ans, hint, f = p
             for alt in ans.split("/"):
@@ -310,6 +310,24 @@ def parse_drill(tid, facets, src):
             body = lambda x: x.rstrip(".!?").split()
             for a in alts: assert sorted(body(a)) == sorted(body(rest)) and a[-1] == rest[-1], (tid, ln)
             out.append(["o", pre, rest, int(f), alts])
+        elif k == "x":   # отметь все верные: x|вопрос|вариант;вариант;…|номера верных через ,|грань
+            _, q, opts, good, f = p
+            opts = opts.split(";"); good = [int(i) for i in good.split(",")]
+            assert len(opts) >= 3 and good and all(0 <= i < len(opts) for i in good) and len(set(opts)) == len(opts), (tid, ln)
+            out.append(["x", q, opts, good, int(f)])
+        elif k == "m":   # что правильно: m|предложение 1|предложение 2|1, 2, 12 (оба) или 0 (ни одно)|грань
+            _, a1, a2, ans, f = p
+            assert ans in ("0", "1", "2", "12") and a1 != a2, (tid, ln)
+            out.append(["m", a1, a2, ans, int(f)])
+        elif k == "k":   # куда вставить: k|предложение без слова|слово|место (номер слова, перед которым)|грань[|другие места через ;]
+            _, s0, w, pos, f, *alt = p
+            n = len(s0.rstrip(".!?").split()); alts = [int(x) for x in alt[0].split(";")] if alt else []
+            assert 0 <= int(pos) <= n and all(0 <= x <= n and x != int(pos) for x in alts) and w.strip(), (tid, ln)
+            out.append(["k", s0, w, int(pos), int(f), alts])
+        elif k == "d":   # ответ в диалоге: d|реплика|ответ;ответ;ответ|номер верного|грань
+            _, line, opts, i, f = p
+            opts = opts.split(";"); assert len(opts) >= 2 and 0 <= int(i) < len(opts), (tid, ln)
+            out.append(["d", line, opts, int(i), int(f)])
         else:
             raise AssertionError((tid, ln))
         assert 0 <= out[-1][4 if k != "o" else 3] < len(facets), (tid, ln)
@@ -328,7 +346,9 @@ def main():
             facets, src = drill[t["id"]]
             t["facets"] = [list(f) for f in facets]
             t["drill"] = parse_drill(t["id"], facets, src)
-            bad = [f[0] for f in facets if CYR.search(f[0])] + [d[1] for d in t["drill"] if CYR.search(d[1])]
+            strip = lambda c: re.sub(r"\{[^{}]*\|\|[^{}]*\}", "", c)   # {ru||uk} в вопросах x и d допустимо
+            cells = [d[1] for d in t["drill"]] + [d[2] for d in t["drill"] if d[0] in ("m", "k")] + [o for d in t["drill"] if d[0] in ("x", "d") for o in d[2]]
+            bad = [f[0] for f in facets if CYR.search(f[0])] + [c for c in cells if CYR.search(strip(c))]
             assert not bad, (t["id"], bad)
         ids = [t["id"] for t in data]
         assert len(ids) == len(set(ids)), tl

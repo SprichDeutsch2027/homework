@@ -35,7 +35,13 @@ def drill_say(d):
                 if d[3]: out.append(w.replace(d[2], d[3], 1))
             else: out.append(w)
         return " ".join(out)
-    return d[1] + " " + d[2]
+    if d[0] == "o": return d[1] + " " + d[2]
+    if d[0] == "k":
+        b = re.sub(r"[.!?]+$", "", d[1]).split(); e = (re.search(r"[.!?]+$", d[1]) or [""])[0]
+        b.insert(d[3], d[2]); return " ".join(b) + e
+    if d[0] == "m": return {"1": d[1], "2": d[2], "12": d[1] + " " + d[2]}.get(d[3], "")
+    if d[0] == "d": return re.sub(r"\{[^{}]*\|\|[^{}]*\}", "", d[1] + " " + d[2][d[3]]).strip()
+    return ""                                    # x — без озвучки
 def des(o, out):
     if isinstance(o, dict):
         for k, v in o.items():

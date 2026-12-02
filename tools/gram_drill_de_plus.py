@@ -1,7 +1,11 @@
 # -*- coding: utf-8 -*-
 """Дополнение к Тренировке (немецкий): новые грани и исключения, задания к ним (план — claude/ПЛАН_грамматика_грани.md).
+Новые типы (TYPES_DE): k|предложение без слова|слово|место (номер слова, перед которым)|грань[|другие места через ;]
+  m|предложение 1|предложение 2|1, 2, 12 (оба) или 0 (ни одно)|грань · x|вопрос|вариант;…|номера верных через ,|грань · d|реплика|ответ;ответ;…|номер верного|грань
 PLUS_DE[id] = (новые грани, строки заданий). Формат строк — как в gram_drill_de.py; грань: число — прежняя грань темы,
 «+N» — N-я новая грань из этого файла. Подключается в конце gram_drill_de.py (merge)."""
+
+import re
 
 PLUS_DE = {
 # ───────────────────────── A1 ─────────────────────────
@@ -2142,16 +2146,268 @@ g|Kannst du mir ___ das Salz geben?|mal|—|0"""),
 })
 
 
+# ───────── новые типы заданий (02.12): k — куда вставить, m — что правильно, x — отметь все, d — ответ в диалоге ─────────
+# номера граней — общие (после PLUS_DE); «+N» — новая грань из этого блока
+TYPES_DE = {
+"sein": ([], """
+d|Ist dir kalt?|Ja, mir ist kalt.;Ja, ich bin kalt.;Ja, mich ist kalt.|0|6
+m|Das ist ein Tisch.|Das ist einen Tisch.|1|5
+k|Ich bin heute müde.|nicht|3|3
+k|Heute ist sehr kalt.|es|2|7"""),
+"praesens": ([], """
+x|{Где у du только -t, без -st?||Де в du лише -t, без -st?}|du heißt;du tanzt;du sitzt;du spielst;du liest;du kommst|0,1,2,4|3
+m|Er hält den Bus an.|Er hältet den Bus an.|1|5
+m|Ich wohne seit zwei Jahren hier.|Ich habe seit zwei Jahren hier gewohnt.|1|8
+d|Was machst du morgen?|Morgen fahre ich nach Wien.;Morgen fuhr ich nach Wien.;Morgen bin ich nach Wien gefahren.|0|7
+x|{Какие формы правильные?||Які форми правильні?}|ich sammle;ich sammel;wir sammeln;wir sammlen;ich wandere|0,2,4|4"""),
+"fragen": ([], """
+d|Kommst du nicht mit?|Doch, ich komme mit.;Ja, ich komme mit.;Nein, ich komme mit.|0|7
+d|Hast du keinen Hunger?|Doch, großen Hunger!;Ja, großen Hunger!;Nicht, ich habe Hunger.|0|7
+m|Woher kommst du?|Wo kommst du her?|12|2
+m|Mit wem sprichst du?|Mit wer sprichst du?|1|3
+x|{Какие вопросы правильные?||Які питання правильні?}|Wo wohnst du?;Wo du wohnst?;Wohnst du hier?;Du wohnst hier?;Was machst du?|0,2,3,4|1"""),
+"haben": ([], """
+d|Hast du kein Auto?|Doch, ich habe ein Auto.;Ja, ich habe ein Auto.;Doch, ich habe kein Auto.|0|5
+m|Ich habe Hunger.|Ich habe einen Hunger.|1|3
+m|Ich habe keine Zeit.|Ich habe nicht Zeit.|1|4
+x|{Что говорят с haben?||Що кажуть із haben?}|Hunger;Durst;Angst;kalt;Fieber;müde|0,1,2,4|3"""),
+"artikel": ([], """
+x|{Какие слова — die?||Які слова — die?}|Zeitung;Mädchen;Freiheit;Station;Zentrum;Musik|0,2,3,5|8
+x|{Какие слова — der?||Які слова — der?}|Montag;Frühling;Motor;Datum;Sommer;Lampe|0,1,2,4|4
+x|{Какие слова — das?||Які слова — das?}|Kino;Essen;Thema;Universität;Gold;Junge|0,1,2,4|6
+m|Die Haustür ist offen.|Das Haustür ist offen.|1|10
+d|Woher kommst du?|Aus der Ukraine.;Aus Ukraine.;Aus die Ukraine.|0|15"""),
+"plural": ([], """
+x|{Какие слова бывают только во множественном?||Які слова бувають лише в множині?}|Eltern;Leute;Ferien;Kinder;Geschwister;Bücher|0,1,2,4|5
+x|{У каких слов нет множественного?||Які слова не мають множини?}|Obst;Milch;Geld;Apfel;Gemüse;Tasche|0,1,2,4|6
+m|Im Park stehen viele Bänke.|Im Park stehen viele Banken.|1|7
+m|Ich habe zwei Lehrerinnen.|Ich habe zwei Lehrerinen.|1|8
+d|Hast du Geschwister?|Ja, einen Bruder.;Ja, eine Geschwister.;Ja, ein Geschwister.|0|5"""),
+"akkusativ": ([], """
+x|{После каких предлогов всегда Akkusativ?||Після яких прийменників завжди Akkusativ?}|für;ohne;mit;durch;gegen;bei;um|0,1,3,4,6|4
+m|Ich habe einen Bruder.|Ich habe ein Bruder.|1|1
+m|Ich frage den Kollegen.|Ich frage den Kollege.|1|7
+d|Wen besuchst du heute?|Meinen Opa.;Mein Opa.;Meinem Opa.|0|8
+k|Ich lerne Tag Deutsch.|jeden|2|5"""),
+"negation": ([], """
+k|Ich gehe heute ins Kino.|nicht|3|7
+k|Ich kenne den Mann.|nicht|4|2
+k|Das ist teuer.|nicht|2|1
+k|Er kann heute kommen.|nicht|3|7
+k|Ich rauche mehr.|nicht|2|4
+k|Sie kommt mit.|nicht|2|7
+m|Ich habe kein Geld.|Ich habe nicht Geld.|1|9
+d|Trinkst du Kaffee?|Nein, ich trinke keinen Kaffee.;Nein, ich trinke nicht Kaffee.;Nein, ich trinke kein Kaffee.|0|3"""),
+"possessiv": ([], """
+m|Frau Lang, ist das Ihr Koffer?|Frau Lang, ist das ihr Koffer?|1|6
+m|Wo sind eure Kinder?|Wo sind euere Kinder?|1|5
+d|Ist das dein Handy?|Ja, das ist meins.;Ja, das ist mein.;Ja, das ist meine.|0|8
+d|Anna, wo ist deine Tasche?|Ich habe meine Tasche zu Hause.;Ich habe ihre Tasche zu Hause.;Ich habe seine Tasche zu Hause.|0|9"""),
+"modal": ([], """
+d|Du musst nicht kommen.|{Не нужно приходить.||Не треба приходити.};{Нельзя приходить.||Не можна приходити.};{Нужно прийти.||Треба прийти.}|0|6
+d|Hier darf man nicht rauchen.|{Здесь нельзя курить.||Тут не можна курити.};{Здесь не обязательно курить.||Тут не обов'язково курити.};{Здесь можно курить.||Тут можна курити.}|0|6
+m|Ich kann Deutsch.|Ich kann Deutsch sprechen.|12|7
+m|Ich mag Pizza.|Ich möchte eine Pizza.|12|8
+x|{Какие формы правильные?||Які форми правильні?}|ich kann;ich kanne;er muss;er musst;du willst;ich will|0,2,4,5|1"""),
+"trennbar": ([], """
+k|Ich stehe um 7 Uhr.|auf|5|0
+k|Wann kommt der Zug?|an|4|0
+k|Rufst du mich morgen?|an|4|7
+x|{У каких глаголов приставка отделяется?||У яких дієслів префікс відокремлюється?}|anrufen;verstehen;aufstehen;besuchen;einkaufen;erzählen|0,2,4|2
+m|Ich habe dich angerufen.|Ich habe dich geanrufen.|1|4"""),
+"zeit": ([], """
+d|Wie spät ist es? 7:30.|Es ist halb acht.;Es ist halb sieben.;Es ist acht Uhr dreißig.|0|4
+d|Wann hast du Geburtstag?|Am dritten Mai.;Im dritten Mai.;Um dritten Mai.|0|7
+x|{Где нужен am?||Де потрібен am?}|… Montag;… Morgen;… Mai;… Wochenende;… Nacht;… 9 Uhr|0,1,3|1
+m|Ich bin 1995 geboren.|Ich bin in 1995 geboren.|1|3
+m|7:45 — Es ist Viertel vor acht.|7:45 — Es ist Viertel nach acht.|1|5"""),
+"imperativ": ([], """
+m|Fahr nicht so schnell!|Fähr nicht so schnell!|1|4
+m|Sei leise!|Bist leise!|1|6
+x|{Какие формы правильные?||Які форми правильні?}|Nimm!;Nehm!;Lies!;Les!;Gib!;Warte!|0,2,4,5|3
+d|Es ist schon spät.|Gehen wir nach Hause!;Geh wir nach Hause!;Gehst wir nach Hause!|0|7
+k|Beeil!|dich|1|10"""),
+"vokalwechsel": ([], """
+x|{Где гласная меняется у du и er?||Де голосна змінюється в du та er?}|fahren;gehen;lesen;kommen;nehmen;laufen|0,2,4,5|0
+m|Er nimmt den Bus.|Er nehmt den Bus.|1|5
+m|Ich fahre nach Hause.|Ich fähre nach Hause.|1|8
+m|Ihr fahrt zu schnell.|Ihr fährt zu schnell.|1|3"""),
+"dativ": ([], """
+x|{После каких предлогов всегда Dativ?||Після яких прийменників завжди Dativ?}|mit;für;bei;nach;ohne;von;aus|0,2,3,5,6|0
+x|{Какие глаголы требуют Dativ?||Які дієслова вимагають Dativ?}|helfen;sehen;danken;gefallen;besuchen;antworten|0,2,3,5|4
+m|Ich gehe nach Hause.|Ich gehe zu Hause.|1|7
+m|Ich gebe es ihm.|Ich gebe ihm es.|1|6
+d|Wohin fährst du?|Zu meiner Oma.;Nach meiner Oma.;Bei meiner Oma.|0|8"""),
+"perfekt": ([
+  ("ist gestanden (Süden)", "В Австрии, Швейцарии и на юге Германии stehen, sitzen, liegen — с sein: Ich bin gestanden. Оба варианта правильные.", "В Австрії, Швейцарії та на півдні Німеччини stehen, sitzen, liegen — із sein: Ich bin gestanden. Обидва варіанти правильні.")], """
+x|{Какие глаголы образуют Perfekt с sein?||Які дієслова утворюють Perfekt із sein?}|gehen;bleiben;kaufen;passieren;lesen;werden|0,1,3,5|6
+x|{Где правильно без ge-?||Де правильно без ge-?}|studiert;bezahlt;gekauft;verstanden;telefoniert;gemacht|0,1,3,4|3
+m|Ich habe das Auto gefahren.|Ich bin das Auto gefahren.|1|7
+m|Ich bin nach Wien gefahren.|Ich habe nach Wien gefahren.|1|7
+m|Ich bin gestern lange gestanden.|Ich habe gestern lange gestanden.|12|+0
+m|Er ist den ganzen Tag gelegen.|Er hat den ganzen Tag gelegen.|12|+0
+m|Wir sind im Café gesessen.|Wir haben im Café gesessen.|12|+0"""),
+"weil": ([
+  ("weil + Hauptsatz (gesprochen)", "⚠ В разговоре слышно «weil ich habe keine Zeit», но в письме и на экзамене — только «weil ich keine Zeit habe». С denn — обычный порядок.", "⚠ У розмові чути «weil ich habe keine Zeit», але в письмі й на іспиті — лише «weil ich keine Zeit habe». Із denn — звичайний порядок.")], """
+m|Ich komme nicht, weil ich keine Zeit habe.|Ich komme nicht, weil ich habe keine Zeit.|1|+0
+m|Er bleibt zu Hause, weil er krank ist.|Er bleibt zu Hause, weil er ist krank.|1|+0
+m|Ich lerne Deutsch, denn ich arbeite in Wien.|Ich lerne Deutsch, weil ich in Wien arbeite.|12|+0
+k|Ich weiß, dass er kommen.|kann|5|3
+k|Ich glaube, dass er heute.|kommt|5|0
+d|Warum lernst du Deutsch?|Weil ich in Wien arbeite.;Weil ich arbeite in Wien.;Dass ich in Wien arbeite.|0|0"""),
+"pronomen": ([], """
+m|Ich gebe es dir.|Ich gebe dir es.|1|4
+d|Hast du einen Stift?|Ja, ich habe einen.;Ja, ich habe ihn.;Ja, ich habe es.|0|7
+x|{Какие формы бывают Dativ?||Які форми бувають Dativ?}|mir;mich;ihm;ihn;ihr;uns|0,2,4,5|1
+k|Regnet heute?|es|1|5
+d|Kennst du Tom?|Ja, der ist nett.;Ja, den ist nett.;Ja, dem ist nett.|0|8"""),
+"reflexiv": ([], """
+k|Ich freue auf den Urlaub.|mich|2|2
+k|Freust du auf den Urlaub?|dich|2|6
+k|Ich bin froh, weil alle gut verstehen.|sich|4|6|5
+m|Darf ich mich vorstellen?|Darf ich mir vorstellen?|1|5
+m|Ich wasche mir die Hände.|Ich wasche mich die Hände.|1|1
+x|{Какие глаголы всегда с sich?||Які дієслова завжди з sich?}|sich beeilen;sich erholen;sich waschen;sich erkälten;sich anziehen|0,1,3|3"""),
+"wechselpraep": ([], """
+x|{Ответ на вопрос «Wo?»||Відповідь на питання «Wo?»}|im Garten;in den Garten;auf dem Tisch;auf den Tisch;an der Wand|0,2,4|0
+m|Ich lege das Buch auf den Tisch.|Ich lege das Buch auf dem Tisch.|1|1
+m|Das Bild hängt an der Wand.|Das Bild hängt auf der Wand.|1|5
+d|Wo ist mein Handy?|Es liegt auf dem Tisch.;Es legt auf dem Tisch.;Es liegt auf den Tisch.|0|2
+m|Ich komme in der Stadt an.|Ich komme in die Stadt an.|1|8"""),
+"war_hatte": ([
+  ("war ↔ bin gewesen", "В разговоре у sein, haben и модальных обычно Präteritum (Ich war krank); Perfekt (Ich bin krank gewesen) тоже правильный.", "У розмові в sein, haben і модальних зазвичай Präteritum (Ich war krank); Perfekt (Ich bin krank gewesen) теж правильний.")], """
+m|Als Kind durfte ich nicht lange fernsehen.|Als Kind dürfte ich nicht lange fernsehen.|1|5
+m|Ich war gestern krank.|Ich bin gestern krank gewesen.|12|+0
+m|Ich hatte keine Zeit.|Ich habe keine Zeit gehabt.|12|+0
+m|Ich konnte nicht kommen.|Ich habe nicht kommen können.|12|+0
+d|Wo warst du gestern?|Ich war zu Hause.;Ich wurde zu Hause.;Ich hatte zu Hause.|0|0
+x|{Какие формы от sein правильные?||Які форми від sein правильні?}|ich war;ich ware;er war;du warst;wir warten;ihr wart|0,2,3,5|4"""),
+"komparativ": ([], """
+x|{Какие слова получают умлаут?||Які слова отримують умлаут?}|alt;klar;jung;laut;kurz;froh|0,2,4|5
+m|Berlin ist größer als Hamburg.|Berlin ist größer wie Hamburg.|1|0
+m|Er ist so alt wie ich.|Er ist so alt als ich.|1|4
+d|Was trinkst du lieber, Tee oder Kaffee?|Lieber Tee.;Gerner Tee.;Mehr gern Tee.|0|3"""),
+"adj_ein": ([], """
+x|{Какие формы правильные?||Які форми правильні?}|ein lila Kleid;ein lilanes Kleid;ein hoher Berg;ein hocher Berg;ein teures Auto|0,2,4|8
+m|Wir wohnen in einem kleinen, alten Haus.|Wir wohnen in einem kleinen, altem Haus.|1|9
+m|Ich habe gute Freunde.|Ich habe guten Freunde.|1|6
+d|Was für ein Auto hast du?|Ein kleines.;Ein kleiner.;Ein klein.|0|1"""),
+"konnektoren": ([], """
+k|Es regnet, bleiben wir zu Hause.|deshalb|2|1
+m|Ich bleibe zu Hause, denn ich bin krank.|Ich bleibe zu Hause, denn ich krank bin.|1|4
+m|Er ist nicht hier, sondern in Wien.|Er ist nicht hier, aber in Wien.|1|3
+x|{После каких слов глагол стоит сразу?||Після яких слів дієслово стоїть одразу?}|deshalb;und;trotzdem;denn;dann;aber|0,2,4|1"""),
+"adj_der": ([], """
+x|{Какие формы правильные?||Які форми правильні?}|alle neuen Kollegen;alle neue Kollegen;viele neue Ideen;viele neuen Ideen;drei kleine Kinder|0,2,4|5
+m|Gibt es etwas Neues?|Gibt es etwas neues?|1|8
+m|Er ist ein Deutscher.|Er ist ein Deutsche.|1|7
+d|Gibt es etwas Neues?|Nein, nichts Besonderes.;Nein, nichts Besonderen.;Nein, nichts besonderes.|0|8"""),
+"wenn_als": ([], """
+d|Wann hast du Deutsch gelernt?|Als ich in Wien wohnte.;Wenn ich in Wien wohnte.;Wann ich in Wien wohnte.|0|0
+m|Immer wenn ich Zeit hatte, las ich.|Immer als ich Zeit hatte, las ich.|1|1
+m|Ich weiß nicht, wann er kommt.|Ich weiß nicht, wenn er kommt.|1|3
+x|{Где нужен als?||Де потрібен als?}|… ich klein war, …;… ich morgen komme, …;… wir 2010 in Rom waren, …;… es regnet, …|0,2|0"""),
+"indirekt": ([
+  ("Punkt oder Fragezeichen", "⚠ Знак — по главному предложению: Ich weiß nicht, wo er wohnt. (точка) / Wissen Sie, wo er wohnt? (вопрос).", "⚠ Знак — за головним реченням: Ich weiß nicht, wo er wohnt. (крапка) / Wissen Sie, wo er wohnt? (питання).")], """
+m|Ich weiß nicht, wo er wohnt.|Ich weiß nicht, wo er wohnt?|1|+0
+m|Wissen Sie, wann der Zug kommt?|Wissen Sie, wann der Zug kommt.|1|+0
+m|Ich frage mich, ob das stimmt.|Ich frage mich, ob das stimmt?|1|+0
+m|Kannst du mir sagen, wo die Post ist?|Kannst du mir sagen, wo ist die Post?|1|0
+k|Weißt du, wo Anna?|wohnt|4|0"""),
+"relativ": ([], """
+x|{Где нужно was?||Де потрібне was?}|Das ist alles, … ich weiß.;Das Buch, … ich lese, ist gut.;Das ist das Beste, … ich kenne.;Es gibt nichts, … ich will.|0,2,3|5
+m|Das ist die Stadt, wo ich wohne.|Das ist die Stadt, in der ich wohne.|12|6
+m|Ich habe den Mann gesehen, der hier wohnt.|Ich habe den Mann, der hier wohnt, gesehen.|12|9
+d|Wer ist das?|Der Mann, dem ich geholfen habe.;Der Mann, den ich geholfen habe.;Der Mann, der ich geholfen habe.|0|10"""),
+"passiv": ([], """
+m|Mir wurde geholfen.|Ich wurde geholfen.|1|5
+m|Das Haus wurde durch einen Sturm zerstört.|Das Haus wurde von einem Sturm zerstört.|12|6
+x|{Какие предложения — пассив?||Які речення — пасив?}|Das Haus wird gebaut.;Er wird Arzt.;Hier wird getanzt.;Es wird kalt.;Der Brief wurde geschrieben.|0,2,4|0
+k|Ich weiß, dass das Haus gebaut.|wird|6|8"""),
+"praeteritum": ([
+  ("Präteritum ↔ Perfekt", "Письменный рассказ — Präteritum, разговор — чаще Perfekt; sein, haben и модальные — и в разговоре Präteritum. Обе формы грамматически верны.", "Письмова розповідь — Präteritum, розмова — частіше Perfekt; sein, haben і модальні — і в розмові Präteritum. Обидві форми граматично правильні.")], """
+m|Gestern ging ich ins Kino.|Gestern bin ich ins Kino gegangen.|12|+0
+m|Wir kauften ein Auto.|Wir haben ein Auto gekauft.|12|+0
+d|Was hast du gestern gemacht?|Ich habe ein Buch gelesen.;Ich lese ein Buch.;Ich werde ein Buch lesen.|0|+0
+x|{Какие формы правильные?||Які форми правильні?}|ich ging;ich gingte;er kam;er kommte;wir lasen;sie dachte|0,2,4,5|1
+m|Er arbeitete viel.|Er arbeitte viel.|1|4
+k|Er stand um 6 Uhr.|auf|5|8"""),
+"konj2": ([], """
+m|Ich hätte gern einen Kaffee.|Ich würde gern einen Kaffee haben.|12|8
+d|Was würdest du an meiner Stelle machen?|Ich würde zum Arzt gehen.;Ich werde zum Arzt gehen.;Ich wurde zum Arzt gehen.|0|0
+x|{Какие формы — Konjunktiv II?||Які форми — Konjunktiv II?}|wäre;war;hätte;hatte;käme;wüsste|0,2,4,5|4
+m|Er tut, als ob er krank wäre.|Er tut, als wäre er krank.|12|6"""),
+"zu_inf": ([], """
+x|{После каких глаголов инфинитив без zu?||Після яких дієслів інфінітив без zu?}|können;versuchen;gehen;vergessen;lassen;hören|0,2,4,5|4
+m|Ich spare, damit meine Tochter studieren kann.|Ich spare, um meine Tochter studieren zu können.|1|6
+k|Ich habe keine Lust, ins Kino gehen.|zu|6|0
+m|Du brauchst nicht zu kommen.|Du brauchst nicht kommen.|1|9"""),
+"genitiv": ([], """
+m|Das ist Max' Auto.|Das ist Max's Auto.|1|6
+m|Das ist das Auto meines Bruders.|Das ist das Auto von meinem Bruder.|12|7
+x|{Какие формы правильные?||Які форми правильні?}|des Hauses;des Hauss;des Lehrers;des Lehreres;des Namens;des Kollegens|0,2,4|4
+d|Wessen Tasche ist das?|Das ist Annas Tasche.;Das ist Anna's Tasche.;Das ist Annas' Tasche.|0|3"""),
+"verb_praep": ([], """
+d|Worauf freust du dich?|Auf die Ferien.;Über die Ferien.;An die Ferien.|0|5
+m|Ich denke an dich.|Ich denke über dich.|1|7
+x|{Какие пары правильные?||Які пари правильні?}|warten auf;denken an;sich interessieren für;Angst haben von;bitten um;träumen über|0,1,2,4|7
+d|Wartest du auf Anna?|Ja, ich warte auf sie.;Ja, ich warte darauf.;Ja, ich warte auf es.|0|3"""),
+"futur": ([], """
+x|{Где werden — будущее время?||Де werden — майбутній час?}|Er wird kommen.;Er wird Arzt.;Er wird gefragt.;Es wird regnen.;Es wird dunkel.|0,3|4
+d|Wo ist Tom? Er ist nicht gekommen.|Er wird es vergessen haben.;Er wird es vergessen.;Er wurde es vergessen.|0|6
+k|Ich glaube, dass es morgen regnen.|wird|6|8
+m|Morgen fahre ich nach Wien.|Morgen werde ich nach Wien fahren.|12|1"""),
+"plusquam": ([], """
+m|Nachdem ich gegessen hatte, ging ich.|Nachdem ich gegessen habe, ging ich.|1|2
+m|Bevor er ging, rief er an.|Bevor er gegangen war, rief er an.|1|5
+d|War der Zug noch da?|Nein, er war schon abgefahren.;Nein, er hatte schon abgefahren.;Nein, er ist schon abgefahren gewesen.|0|1"""),
+"passiv2": ([], """
+m|Er ist Arzt geworden.|Er ist Arzt worden.|1|9
+m|Das Haus ist gebaut worden.|Das Haus ist gebaut geworden.|1|9
+x|{Что значит «можно / нужно сделать»?||Що означає «можна / треба зробити»?}|Das ist zu schaffen.;Das lässt sich schaffen.;Das ist schaffbar.;Das hat geschafft.|0,1,2|8
+k|Ich glaube, dass es gemacht muss.|werden|5|5"""),
+"konj2_verg": ([], """
+k|Es ist schade, dass er nicht kommen können.|hätte|6|5
+m|Ich wäre fast gefallen.|Ich hätte fast gefallen.|1|7
+d|Warum bist du so müde?|Hätte ich früher geschlafen, wäre ich jetzt fit.;Hätte ich früher geschlafen, hätte ich jetzt fit.;Wäre ich früher geschlafen, wäre ich jetzt fit.|0|6"""),
+"zweiteilig": ([], """
+m|Sowohl Anna als auch Tom sind krank.|Sowohl Anna als auch Tom ist krank.|1|6
+m|Entweder kommst du mit, oder du bleibst hier.|Entweder du kommst mit, oder du bleibst hier.|12|7
+x|{Какие пары союзов правильные?||Які пари сполучників правильні?}|weder … noch;entweder … noch;sowohl … als auch;nicht nur … sondern auch;nicht nur … aber auch|0,2,3|1"""),
+"n_dekl": ([], """
+x|{Какие слова — n-Deklination?||Які слова — n-Deklination?}|der Kollege;der Lehrer;der Student;der Löwe;der Tisch;der Fotograf|0,2,3,5|0
+m|Sehr geehrte Damen und Herren!|Sehr geehrte Damen und Herrn!|1|6
+m|Er ist ein Deutscher.|Er ist ein Deutsche.|1|7"""),
+"konj1": ([], """
+m|Er sagt, er sei krank.|Er sagt, er seie krank.|1|8
+x|{Какие формы — Konjunktiv I?||Які форми — Konjunktiv I?}|er sei;er ist;er habe;er komme;er kommt;er könne|0,2,3,5|2"""),
+"partizip": ([], """
+m|Der angekommene Zug ist voll.|Der angekommende Zug ist voll.|1|5
+m|Die zu lösende Aufgabe ist schwer.|Die zu lösene Aufgabe ist schwer.|1|4
+x|{Какие формы — Partizip I?||Які форми — Partizip I?}|lachend;gelacht;schlafend;spielend;gespielt|0,2,3|0"""),
+"nominal": ([], """
+x|{Какие существительные правильные?||Які іменники правильні?}|die Ankunft;das Ankommen;die Abfahrt;die Entscheidung;die Entscheiden|0,1,2,3|5
+m|Wir müssen eine Entscheidung treffen.|Wir müssen eine Entscheidung machen.|1|9
+m|Bei Regen bleiben wir zu Hause.|Wenn es regnet, bleiben wir zu Hause.|12|8"""),
+"partikeln": ([], """
+d|Hast du etwa mein Handy genommen?|Nein, natürlich nicht!;Ja, gern!;Doch, gern!|0|10
+d|Darf ich das Fenster aufmachen?|Ja, mach ruhig auf!;Ja, mach etwa auf!;Ja, mach eigentlich auf!|0|11
+k|Komm mal vorbei!|doch|1|1
+k|Wie heißt du?|eigentlich|3|7"""),
+}
+
+
 def merge(drill):
-    """дописывает грани и задания из PLUS_DE к DRILL_DE; «+N» → номер новой грани"""
-    for tid, (facets, src) in PLUS_DE.items():
-        old_f, old_s = drill[tid]
-        n = len(old_f)
-        lines = []
-        for ln in src.strip().splitlines():
-            p = ln.split("|")
-            k = 3 if p[0] == "o" else 4
-            if p[k].startswith("+"):
-                p[k] = str(n + int(p[k][1:]))
-            lines.append("|".join(p))
-        drill[tid] = (list(old_f) + list(facets), old_s.rstrip() + "\n" + "\n".join(lines))
+    """дописывает грани и задания из PLUS_DE, затем TYPES_DE к DRILL_DE; «+N» → номер новой грани"""
+    for plus in (PLUS_DE, TYPES_DE):
+        for tid, (facets, src) in plus.items():
+            old_f, old_s = drill[tid]
+            n = len(old_f)
+            lines = []
+            for ln in src.strip().splitlines():
+                p = re.split(r"\|(?![^{}]*\})", ln)   # «|» внутри {ru||uk} не делит строку
+                k = 3 if p[0] == "o" else 4
+                if p[k].startswith("+"):
+                    p[k] = str(n + int(p[k][1:]))
+                lines.append("|".join(p))
+            drill[tid] = (list(old_f) + list(facets), old_s.rstrip() + "\n" + "\n".join(lines))

@@ -757,3 +757,14 @@ b.dif{color:#d32f2f;text-decoration:underline;text-decoration-thickness:2px;text
 /* 🧠 пересказ ИИ (edit.js aiRun) */
 .aibar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:4000;background:#fff;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:10px 14px;display:flex;align-items:center;gap:12px;min-width:280px;max-width:92vw}
 .aibar .aibl{flex:1;font-size:15px}.aibar .aibp{position:absolute;left:14px;right:14px;bottom:5px;height:4px;border-radius:2px;background:#eee;overflow:hidden}.aibar .aibp i{display:block;height:100%;background:var(--acc,#B87500);transition:width .4s}
+/* Грамматика · новые типы заданий (02.12): почему ошибка, куда вставить, что правильно, отметь все, диалог */
+.gdzbad{color:var(--bad);text-decoration:underline wavy var(--bad);text-underline-offset:4px}
+.gdkline{display:flex;flex-wrap:wrap;align-items:center;gap:2px}.gdkw{font-weight:700;background:var(--soft);border:1.5px solid var(--acc);border-radius:8px;padding:0 8px;margin-right:2px}
+.gdk{width:16px;min-width:16px;height:32px;min-height:32px;padding:0;margin:0 1px;border:1.5px dashed var(--line);border-radius:8px;background:transparent;position:relative}
+.gdk:hover:not(:disabled){border-color:var(--acc);background:var(--soft)}.gdk:disabled{cursor:default}
+.gdk.ok{width:auto;padding:0 6px;border-style:solid;border-color:var(--ok);background:#E6F7EF;color:#0B7A50;font:inherit;font-weight:700}.gdk.no{border-style:solid;border-color:var(--bad);background:#FDECEF}
+.gdkt{padding:0 2px}.gdkend{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}.gdk:disabled{opacity:1}
+.gdmline{display:flex;gap:8px;align-items:baseline;padding:2px 8px;border-radius:10px}.gdmn{flex:none;font-weight:700;color:var(--mute)}
+.gdmline.ok{background:#E6F7EF}.gdmline.no{background:#FDECEF}
+.gdxo.on{border-color:var(--acc);background:var(--soft);font-weight:600}.gdxo.on::before{content:"✓ "}
+.gddl{font-style:italic}
