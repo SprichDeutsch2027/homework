@@ -1,0 +1,165 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de52_U6_part1_0",
+   "s": "Hast du deinen Ausweis immer im Portemonnaie dabei?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_1",
+   "s": "Rufst du lieber an, oder schreibst du eine Nachricht?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_2",
+   "s": "Ist dein Zimmer hell, oder ist es eher dunkel?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_3",
+   "s": "Ist es bei dir zu Hause laut oder ruhig?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_4",
+   "s": "Hast du zu Hause genug Platz für deine Sachen?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_5",
+   "s": "Wie oft räumst du dein Zimmer auf?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_6",
+   "s": "Was ist bei einer Wohnung am wichtigsten?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_7",
+   "s": "Bastian wartet vor einem Altbau in der Gartenstraße.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_8",
+   "s": "Herr Weber kommt pünktlich, unter dem Arm eine dicke Mappe.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_9",
+   "s": "Diese Wohnung ist ein echter Traum, — sagt Bastian.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_10",
+   "s": "Das sagt er bei jeder Besichtigung.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_11",
+   "s": "Er weiß es selbst.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_12",
+   "s": "Herr Weber drückt zweimal auf den Lichtschalter, aber nichts passiert.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_13",
+   "s": "Könnten Sie mir sagen, wann das Licht repariert wird?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_14",
+   "s": "Gleich nächste Woche! — antwortet Bastian schnell.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_15",
+   "s": "Und warum ist er ausgezogen?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_16",
+   "s": "Er hat geheiratet.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_17",
+   "s": "Dafür kann die Wohnung nichts, — lacht Bastian.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_18",
+   "s": "Dann öffnet Herr Weber seine Mappe.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_19",
+   "s": "Ich hätte gern noch das Formular für die Bewerbung, — sagt er.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_20",
+   "s": "Tja, das Formular liegt im Büro.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_21",
+   "s": "Und mein Kuli auch.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_22",
+   "s": "Sie müssen es leider zu Hause ausfüllen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_23",
+   "s": "Herr Weber lächelt und gibt ihm einen Kuli.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_24",
+   "s": "Würden Sie mir das Formular dann per E-Mail schicken?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_25",
+   "s": "Ehrlich gesagt, Sie sind besser vorbereitet als ich, — sagt Bastian.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_26",
+   "s": "Damit macht man das Licht an.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_27",
+   "s": "Wer kümmert sich in deiner Familie am zuverlässigsten um Papiere?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_28",
+   "s": "Wie stehen deine Chancen, in deiner Stadt eine eigene Wohnung zu finden?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_29",
+   "s": "Was weißt du über Massenbesichtigungen in deiner Stadt, und woher weißt du das?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_30",
+   "s": "Wie würdest du bei einem Vermieter einen guten Eindruck machen?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de52_U6_part1_31",
+   "s": "Wen informierst du zuerst, wenn du eine Zusage für eine Wohnung bekommst?",
+   "src": "part1.html"
+  }
+ ]
+}
