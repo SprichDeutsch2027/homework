@@ -239,3 +239,63 @@ html.sd-kid :is(.secs,ul#list){border-radius:28px 22px 30px 20px/22px 30px 20px 
 .snp-msg{min-height:0;margin-top:6px;font-weight:600;color:#0B7A5C;font-size:14px}.snp-msg:empty{display:none}.snp-msg a{color:#C2367F;white-space:nowrap}
 @media(max-width:880px){.snp{top:62px;right:10px}}
 @media print{.snp,.sb-pad{display:none!important}}
+
+/* ---- 🖍 слово, закрашенное красным мелком (site.js: mkDraw) — штрихи мелка поверх текста, текст не трогаем ---- */
+:root{--sd-scrib:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 32' preserveAspectRatio='none'%3E%3Cpath d='M3 6.5L97 4M5 11.5L96 9.5M3 16.5L98 15M4 21.5L97 20.5M5 26.5L95 25.5' fill='none' stroke='%23000' stroke-width='6.4' stroke-linecap='round'/%3E%3Cpath d='M2 8L98 27M4 25L96 6' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E")}
+.smk-layer{position:absolute;left:0;top:0;width:0;height:0;z-index:880;pointer-events:none}
+.smk-layer i{position:absolute;display:block;background:#F0444B;opacity:.42;mix-blend-mode:multiply;border-radius:3px;
+  -webkit-mask:var(--sd-grain) 0 0/90px 90px,var(--sd-scrib) center/100% 100% no-repeat;-webkit-mask-composite:source-in;
+  mask:var(--sd-grain) 0 0/90px 90px,var(--sd-scrib) center/100% 100% no-repeat;mask-composite:intersect;animation:smkIn .45s ease-out}
+@keyframes smkIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media(prefers-reduced-motion:reduce){.smk-layer i{animation:none}}
+
+/* перевод рядом со словом */
+.stt{position:fixed;z-index:960;max-width:min(320px,calc(100vw - 16px));box-sizing:border-box;padding:10px 34px 10px 12px;border-radius:14px;background:#fff;border:1px solid var(--sd-line);
+  box-shadow:0 16px 34px -14px rgba(28,34,56,.38);font:15px/1.35 var(--sd-font);color:var(--sd-ink);animation:sbkIn .18s ease}
+.stt[hidden]{display:none}
+.stt-w{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.stt-w b{font-weight:700}.stt-w span{color:var(--sd-mute)}
+.stt-say{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:var(--sd-paper);cursor:pointer;font-size:14px}
+.stt-n{display:block;margin-top:3px;color:var(--sd-mute);font-size:12.5px}
+.stt-tr{margin-top:5px;padding:5px 9px;border-radius:9px;background:#FFF0F0;color:#9B1C25;font-weight:600;position:relative}
+.stt-tr i{font-style:normal;font-weight:500;color:var(--sd-mute)}
+.stt-x{position:absolute;top:6px;right:6px;display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--sd-mute);cursor:pointer;font-size:12px}
+.stt-x:hover{background:var(--sd-paper);color:#DC3F5B}
+
+/* напоминалки по бокам страницы: закрашенные слова «слово — перевод» */
+.srm{position:fixed;top:132px;z-index:870;display:flex;flex-direction:column;gap:8px;box-sizing:border-box;padding:0 12px;max-height:calc(100vh - 220px);overflow:hidden;pointer-events:none}
+.srm[hidden]{display:none}.srm-l{left:0;align-items:flex-end}.srm-r{right:0;align-items:flex-start}
+.srm p{margin:0 4px 2px;font:700 11px/1 var(--sd-font);letter-spacing:.06em;text-transform:uppercase;color:#C2353C;opacity:.75}
+.srm-c{pointer-events:auto;position:relative;width:100%;max-width:200px;box-sizing:border-box;padding:7px 28px 7px 10px;border-radius:12px;background:rgba(255,255,255,.9);border:1px dashed #F1B5B8;
+  font:13px/1.3 var(--sd-font);color:var(--sd-ink);transform:rotate(-.6deg);animation:sbkIn .3s ease}
+.srm-r .srm-c{transform:rotate(.6deg)}
+.srm-c b{display:block;font-weight:700;background:linear-gradient(transparent 55%,rgba(240,68,75,.28) 55% 92%,transparent 92%);width:max-content;max-width:100%}
+.srm-c span{display:block;margin-top:2px;color:var(--sd-mute)}
+.srm-c.on{border-style:solid;border-color:#F0444B}
+.srm-c button{position:absolute;top:5px;right:4px;display:grid;place-items:center;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--sd-mute);cursor:pointer;font-size:12px;opacity:.6}
+.srm-c:hover button{opacity:1}.srm-c button:hover{background:#E3F6EE;color:#0B7A5C}
+
+/* окно «что сделать со словами» при уходе со страницы */
+.sask{position:fixed;inset:0;z-index:995;display:grid;place-items:center;padding:16px;background:rgba(28,34,56,.38);animation:saskBg .2s ease}
+.sask[hidden]{display:none}
+@keyframes saskBg{from{opacity:0}}
+.sask-box{width:min(460px,100%);max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box;padding:20px 20px 16px;border-radius:22px;background:#fff;
+  box-shadow:0 30px 60px -20px rgba(28,34,56,.5);font:15px/1.4 var(--sd-font);color:var(--sd-ink);animation:sbkIn .22s ease}
+.sask-box h3{margin:0 0 10px;font:700 18px/1.25 var(--sd-display)}
+.sask-w{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:34vh;overflow:auto}
+.sask-w li{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline;padding:7px 10px;border-radius:11px;background:var(--sd-paper)}
+.sask-w b{background:linear-gradient(transparent 50%,rgba(240,68,75,.3) 50% 92%,transparent 92%)}.sask-w small{grid-column:1;color:var(--sd-mute);font-size:12px}
+.sask-w span{grid-column:2;grid-row:1;color:var(--sd-mute)}
+.sask-q{margin:14px 0 8px;font-weight:700}
+.sask-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sask-b button{display:flex;align-items:center;gap:7px;min-height:48px;padding:8px 12px;border-radius:14px;border:1px solid var(--sd-line);background:#fff;color:var(--sd-ink);
+  font:600 14px/1.2 var(--sd-font);text-align:left;cursor:pointer}
+.sask-b button svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.sask-b button:hover{border-color:var(--sd-ink)}
+.sask-b button.main{background:#0F8B8D;border-color:#0F8B8D;color:#fff}
+.sask-b button.ok{background:#E3F6EE;border-color:#BFE8D6;color:#0B7A5C}
+.sask-msg{min-height:1.2em;margin:8px 0 0;color:#0B7A5C;font-weight:600;font-size:14px}
+.sask-end{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.sask-end button{height:44px;padding:0 16px;border-radius:14px;border:1px solid var(--sd-line);background:#fff;color:var(--sd-mute);font:600 14px/1 var(--sd-font);cursor:pointer}
+.sask-end button.go{background:var(--sd-ink);border-color:var(--sd-ink);color:#fff}
+@media(max-width:420px){.sask-b{grid-template-columns:1fr}}
+@media print{.smk-layer,.stt,.srm,.sask{display:none!important}}

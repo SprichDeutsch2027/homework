@@ -229,7 +229,7 @@
     const pb = bar.querySelector(".sb-pad"); if (pb) { pb.onpointerdown = () => { try { padGrab = String(getSelection() || "").trim() } catch (e) { } }; pb.onclick = () => padToggle() }
     const lb = bar.querySelector(".sb-lang");
     if (lb) lb.onclick = () => { const nl = lang() === "ru" ? "uk" : "ru"; LS("wr_ui_l", nl);
-      if (window.appSetLang) window.appSetLang(nl); else location.reload() };   // язык интерфейса = родной язык ученика
+      if (window.appSetLang) window.appSetLang(nl); else { window.sdLeaving = true; location.reload() } };   // язык интерфейса = родной язык ученика
     const R = document.documentElement; R.dataset.sec = w.sec || "hub"; R.style.setProperty("--c-sec", COL[w.sec] || "#1C2238");
     /* страницы сайта: значки [data-ico] и подписи на втором языке [data-ru] */
     document.querySelectorAll("[data-ico]").forEach(e => { if (!e.firstChild) e.innerHTML = svg(e.dataset.ico) });
@@ -437,28 +437,45 @@
   }
   window.siteWordsExport = { text: wordsText, copy: copyText, print: printWords, pdf: savePdf, L: () => EXT[lang()] };
   /* ---- 🧺 Корзинка слов: двойной клик / двойной тап по немецкому или английскому слову на любой странице сайта ----
-     Слово ложится в панель внизу страницы (localStorage sd_basket, видно на всех страницах и вкладках).
-     «✓ В тренажёр» — подтверждение: слова уходят в wr_inbox, тренажёр при входе с профилем находит начальную форму
-     и перевод (словарь Чтива) и кладёт их в раздел «Мои слова» (#/own/pick). Кириллицу и поля ввода не трогаем. */
+     1) рядом со словом — перевод (начальная форма, перевод на языке интерфейса, 🔊); 2) слово закрашено красным мелком —
+     и это слово дальше закрашивается на всех страницах (sd_marks); 3) слово само ложится в корзинку внизу (sd_basket);
+     4) по бокам страницы (если есть место) — напоминалки «слово — перевод» из закрашенных слов; ✓ — «знаю», убрать;
+     5) уход со страницы (ссылка сайта, другой раздел тренажёра) — окно: что сделать со словами этой страницы
+        (оставить в Корзинке, скачать PDF, скопировать, распечатать). Закрытие вкладки / перезагрузка — стандартный вопрос браузера,
+        а окно со словами покажется при следующем заходе на сайт. Кириллицу и поля ввода не трогаем. */
   const BK = {
     uk: { title: "Кошик", how: "Двічі торкнись слова — і воно тут", send: "✓ У тренажер", clear: "Очистити", del: "Прибрати", fold: "Згорнути", open: "Розгорнути",
           keep: "Залишити в кошику", kept: n => `✓ У Кошику: ${n}`, openB: "Відкрити →",
           sent: n => `✓ У тренажері: ${n}`, sentWait: "✓ Слова чекають у тренажері", login: "Увійди в тренажер під своїм ніком — слова підтягнуться самі.",
-          go: "Вчити →", have: "вже в кошику", other: "англійські — у профілі з англійською", full: "Кошик повний (60)" },
+          go: "Вчити →", have: "вже в кошику", other: "англійські — у профілі з англійською", full: "Кошик повний (60)",
+          noTr: "перекладу поки немає", name: "ім'я чи назва", part: "складне слово:", sep: "дієслово з відокремлюваною частиною",
+          say: "Послухати", unmark: "Стерти позначку", rem: "Повторюємо", know: "Знаю — прибрати",
+          askT: n => `Слова з цієї сторінки: ${n}`, askPrev: n => `Слова з минулої сторінки: ${n}`, askQ: "Що з ними зробити?",
+          keepL: "Залишити в Кошику", pdfL: "Зберегти на комп'ютер (PDF)", copyL: "Скопіювати", prnL: "Роздрукувати",
+          later: "Вирішу потім", done: "Готово", goOn: "Далі →", kept2: "✓ У Кошику", saved2: "✓ Збережено", copied2: "✓ Скопійовано", printed2: "✓ Надруковано" },
     ru: { title: "Корзинка", how: "Дважды тапни слово — и оно здесь", send: "✓ В тренажёр", clear: "Очистить", del: "Убрать", fold: "Свернуть", open: "Развернуть",
           keep: "Оставить в корзине", kept: n => `✓ В Корзинке: ${n}`, openB: "Открыть →",
           sent: n => `✓ В тренажёре: ${n}`, sentWait: "✓ Слова ждут в тренажёре", login: "Войди в тренажёр под своим ником — слова подтянутся сами.",
-          go: "Учить →", have: "уже в корзинке", other: "английские — в профиле с английским", full: "Корзинка полна (60)" } };
+          go: "Учить →", have: "уже в корзинке", other: "английские — в профиле с английским", full: "Корзинка полна (60)",
+          noTr: "перевода пока нет", name: "имя или название", part: "сложное слово:", sep: "глагол с отделяемой частью",
+          say: "Послушать", unmark: "Стереть пометку", rem: "Повторяем", know: "Знаю — убрать",
+          askT: n => `Слова с этой страницы: ${n}`, askPrev: n => `Слова с прошлой страницы: ${n}`, askQ: "Что с ними сделать?",
+          keepL: "Оставить в Корзинке", pdfL: "Сохранить на компьютер (PDF)", copyL: "Скопировать", prnL: "Распечатать",
+          later: "Решу потом", done: "Готово", goOn: "Дальше →", kept2: "✓ В Корзинке", saved2: "✓ Сохранено", copied2: "✓ Скопировано", printed2: "✓ Напечатано" } };
   const CPY = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="12.5" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6.5A2.5 2.5 0 0 0 4 6v8.5A2.5 2.5 0 0 0 6.5 17h2"/></svg>';
   const DL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14"/></svg>';
   const PRN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8.5V4h10v4.5"/><rect x="3.5" y="8.5" width="17" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg>';
-  const BMAX = 60, LET = /[A-Za-zÄÖÜäöüßÀ-ÖØ-öø-ÿ'’-]/;
+  const BMAX = 60, MMAX = 300, LET = /[A-Za-zÄÖÜäöüßÀ-ÖØ-öø-ÿ'’-]/;
   const jget = k => { try { return JSON.parse(LS(k) || "[]") || [] } catch (e) { return [] } };
   const jset = (k, a) => LS(k, JSON.stringify(a));
   const same = (a, b) => a.tl === b.tl && a.w.toLowerCase() === b.w.toLowerCase();
   const bk = document.createElement("div"); bk.className = "sbk"; bk.setAttribute("role", "region");
   const pad = document.createElement("div"); pad.className = "sbk-pad";
   let bkMsg = null, bkMsgT = null;
+  /* «страница» — адрес, а в тренажёре ещё и раздел (#/tx/3/3a) — уход из раздела тоже уход со страницы */
+  const PGID = Math.random().toString(36).slice(2, 9);
+  const pageKey = () => location.pathname + (/\/words\//.test(location.pathname) ? location.hash.split("?")[0] : "");
+  let curPage = pageKey();
   /* язык слова: тренажёр знает сам, уроки и тесты — по имени файла (de…/en…), иначе по буквам */
   function pageTL(w) {
     if (/[äöüßÄÖÜ]/.test(w)) return "de";
@@ -468,7 +485,7 @@
       return LS("wr_cur_tl") || "de" } } catch (e) { }
     const p = decodeURIComponent(location.pathname);
     if (/\/en\d|\/en_|\/english/i.test(p)) return "en";
-    if (/\/de\d|\/de_/i.test(p)) return "de";
+    if (/\/de\d|\/de_|\/dtz/i.test(p)) return "de";
     return document.documentElement.lang === "en" ? "en" : "de";
   }
   /* слово под точкой (x, y): позиция курсора в тексте → расширяем до границ слова → проверяем, что точка правда на нём */
@@ -488,9 +505,9 @@
     const rg = document.createRange(); rg.setStart(node, a); rg.setEnd(node, b);
     const hit = [...rg.getClientRects()].some(r => x >= r.left - 4 && x <= r.right + 4 && y >= r.top - 4 && y <= r.bottom + 4);
     if (!hit) return null;
-    return { w, node, rect: rg.getBoundingClientRect() };
+    return { w, node, a, rg, rect: rg.getBoundingClientRect() };
   }
-  /* предложение вокруг слова — пример для карточки (только латиница, до 160 знаков) */
+  /* предложение вокруг слова — пример для карточки (только латиница, до 160 знаков) и контекст для перевода */
   function sentenceOf(node, w) {
     let el = node.parentElement;
     while (el && el !== document.body && getComputedStyle(el).display === "inline") el = el.parentElement;
@@ -499,39 +516,212 @@
     const c = s.replace(/^[^A-Za-zÄÖÜäöüß„“"«(¿¡]+/, "").trim();      // без «1.🏠» в начале
     return !c || /[Ѐ-ӿ]/.test(c) || c.split(" ").length < 2 ? "" : c.slice(0, 160);
   }
-  /* перевод слова для корзинки — лёгкий словарь words/data/tr (tools/tr_build.py): форма → номер леммы → [лемма, ru, uk] */
+  /*TR{ перевод слова — словарь words/data/tr2 (tools/tr_build.py): форма → номер леммы → [лемма, ru, uk]; с учётом предложения:
+     Sie / sie, Essen / essen, «es gibt», отделяемые приставки (fängt … an → anfangen), сложные слова (Wohnungssuche ≈ квартира + поиск).
+     Проверка — node tools/tr_test.js. */
+  const TRB = 1024, TRD = "words/data/tr2/";
   const trH = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0 } return h };
   const trC = {};
-  const trGet = (tl, f) => trC[tl + f] || (trC[tl + f] = fetch(BASE + `words/data/tr/${tl}/${f}.json`).then(r => r.ok ? r.json() : {}).catch(() => { delete trC[tl + f]; return {} }));
-  const trForm = async (tl, k) => { const id = (await trGet(tl, "f" + (trH(k) % 256).toString(16).padStart(2, "0")))[k]; return id === undefined ? null : id };
-  async function trLook(w, tl) {
-    const k = w.toLowerCase().replace(/’/g, "'"); let id = await trForm(tl, k), part = false;
-    if (id === null && tl === "en") {
-      const c = k.replace(/'(s|d|ll|re|ve|m)$/, ""); if (c !== k) id = await trForm(tl, c);
-      for (const [re, to] of [[/ies$/, "y"], [/ied$/, "y"], [/(.)\1(ed|ing)$/, "$1"], [/(ed|ing)$/, "e"], [/(ed|ing|es|s)$/, ""]]) { if (id !== null) break; if (re.test(k)) id = await trForm(tl, k.replace(re, to)) }
+  const trGet = (tl, f) => trC[tl + f] || (trC[tl + f] = fetch(BASE + TRD + tl + "/" + f + ".json").then(r => r.ok ? r.json() : {}).catch(() => { delete trC[tl + f]; return {} }));
+  /* значение в словаре: номер леммы; [сущ., другое] — по большой букве; [сущ. или -1, прилагательное, глагол] — причастие: глагол, если рядом haben / sein / werden */
+  const AUX = /(^|[^a-zäöüß])(habe|hast|hat|haben|habt|hatte|hattest|hatten|hättest|hätte|hätten|bin|bist|ist|sind|seid|war|warst|waren|wäre|wird|wirst|werden|wurde|wurden|worden)([^a-zäöüß]|$)/i;
+  const trId = async (tl, k, noun, sent) => { const v = (await trGet(tl, "f" + (trH(k) % TRB).toString(16).padStart(3, "0")))[k];
+    if (v === undefined) return null; if (!Array.isArray(v)) return v;
+    if (noun && v[0] >= 0) return v[0]; return v.length > 2 && sent && AUX.test(sent) ? v[2] : v[1] };
+  const trEnt = async (tl, id) => id === null ? null : (await trGet(tl, "l" + (id >> 9)))[id] || null;
+  const SEPV = new Set("ab an auf aus bei dabei dar davon dazu durch ein empor entgegen entlang fest fort frei her heran herauf heraus herein herum herunter hervor heim hin hinauf hinaus hinein hinzu hoch kennen los mit nach nieder statt teil vor voran voraus vorbei vorüber weg weiter wieder zu zurecht zurück zusammen".split(" "));
+  const TOK = /[A-Za-zÄÖÜäöüßÀ-ÖØ-öø-ÿ]+(?:['’-][A-Za-zÄÖÜäöüßÀ-ÖØ-öø-ÿ]+)*|[.,;:!?…–—]/g;
+  const isP = t => /^[.,;:!?…–—]$/.test(t || "");
+  const firstM = s => String(s || "").replace(/\([^)]*\)/g, "").split(/[,;]/)[0].trim();
+  const VERB = /^[a-zäöüß]+(en|ern|eln)$/;
+  async function trLook(w, tl, sent) {
+    const k = w.toLowerCase().replace(/’/g, "'"), T = sent ? sent.match(TOK) || [] : [], at = T.indexOf(w);
+    const start = at <= 0 || /^[.!?…:–—]$/.test(T[at - 1]), prev = (T[at - 1] || "").toLowerCase(), next = (T[at + 1] || "").toLowerCase();
+    const up = /^[A-ZÄÖÜ]/.test(w), noun = up && (!start || !/^(sie|du|ihr|wir|ich|er|es|man)$/.test(next));
+    const R = (e, x) => e ? Object.assign({ lem: e[0], tr: { ru: e[1] || "", uk: e[2] || "" } }, x || {}) : null;
+    if (tl === "de" && at >= 0) {
+      if (w === "Sie" && !start) return { lem: "Sie", tr: { ru: "Вы (вежливо)", uk: "Ви (ввічливо)" } };
+      if (/^Ihr(e[nmrs]?)?$/.test(w) && !start) return { lem: "Ihr", tr: { ru: "Ваш", uk: "Ваш" } };
+      if (w === "Ihnen" && !start) return { lem: "Ihnen", tr: { ru: "Вам", uk: "Вам" } };
+      if (/^(gibt|gab|gäbe|geben)$/.test(k) && (prev === "es" || next === "es")) return { lem: "es gibt", tr: { ru: "есть, имеется", uk: "є, існує" } };
     }
-    if (id === null && tl === "de" && k.length > 7)                 // сложное слово — по самой длинной знакомой последней части
-      for (let i = 3; i <= k.length - 4 && id === null; i++) { id = await trForm(tl, k.slice(i)); part = id !== null }
-    if (id === null) return null;
-    const e = (await trGet(tl, "l" + (id >> 9)))[id]; if (!e) return null;
-    return { lem: part ? "" : e[0], tr: { ru: (part ? "≈ " : "") + e[1], uk: (part ? "≈ " : "") + e[2] } };   // часть сложного слова — без «(лемма)»
+    let id = await trId(tl, k, noun, sent);
+    if (id !== null && noun && start) { const e0 = await trEnt(tl, id); if (e0 && e0[0].toLowerCase() !== k) { const o = await trId(tl, k, false, sent); if (o !== null) id = o } }
+    if (id === null && tl === "en") {
+      const c = k.replace(/'(s|d|ll|re|ve|m)$/, ""); if (c !== k) id = await trId(tl, c);
+      for (const [re, to] of [[/ies$/, "y"], [/ied$/, "y"], [/(.)\1(ed|ing)$/, "$1"], [/(ed|ing)$/, "e"], [/(ed|ing|es|s)$/, ""]]) { if (id !== null) break; if (re.test(k)) id = await trId(tl, k.replace(re, to)) }
+    }
+    if (id === null && tl === "de") {
+      for (const v of [k.replace(/ss/g, "ß"), k.replace(/ß/g, "ss")]) if (id === null && v !== k) id = await trId(tl, v, noun);
+      for (const e of ["en", "em", "er", "es", "e"]) if (id === null && k.length > e.length + 3 && k.endsWith(e)) id = await trId(tl, k.slice(0, -e.length), noun);
+    }
+    if (id === null && tl === "de" && !up) {                       // глагол с приставкой, которой нет в словаре: weiterlernen ≈ дальше + учить
+      for (const p of [...SEPV].sort((a, b) => b.length - a.length)) { if (!k.startsWith(p) || k.length - p.length < 4) continue;
+        const v = await trEnt(tl, await trId(tl, k.slice(p.length))); if (!v || !VERB.test(v[0])) continue;
+        const pe = await trEnt(tl, await trId(tl, p));
+        return { lem: `${p} + ${v[0]}`, part: 1, tr: { ru: `≈ ${pe ? firstM(pe[1]) + " + " : ""}${firstM(v[1])}`, uk: v[2] ? `≈ ${pe && pe[2] ? firstM(pe[2]) + " + " : ""}${firstM(v[2])}` : "" } } }
+    }
+    if (id === null && tl === "de" && k.length > 6) {            // сложное слово: самая длинная знакомая последняя часть + первая часть
+      const I = []; for (let i = 3; i <= k.length - 3; i++) I.push(i);
+      const H = await Promise.all(I.map(i => trId(tl, k.slice(i), true)));
+      let head = null, best = null;
+      for (let n = 0; n < I.length; n++) { if (H[n] === null) continue;
+        const i = I[n], m = k.slice(0, i); if (head === null) head = H[n];
+        let mid = null; for (const v of [m, m.replace(/(s|es|n|en|e|er)$/, ""), m + "e", m + "en"]) if (mid === null && v.length >= 3) mid = await trId(tl, v, true);
+        if (mid === null) continue;
+        const a = await trEnt(tl, mid), b = await trEnt(tl, H[n]); if (!a || !b) continue;
+        const sc = Math.min(a[3] || 0, b[3] || 0) + (b[0].length > 3 ? 2 : 0); if (!best || sc > best.sc) best = { sc, a, b } }
+      if (best) { const { a, b } = best; return { lem: `${a[0]} + ${b[0]}`, part: 1, tr: { ru: `≈ ${firstM(a[1])} + ${firstM(b[1])}`, uk: a[2] && b[2] ? `≈ ${firstM(a[2])} + ${firstM(b[2])}` : "" } } }
+      if (head !== null) { const b = await trEnt(tl, head); if (b) return { lem: "", part: 1, tr: { ru: b[1] ? "≈ " + b[1] : "", uk: b[2] ? "≈ " + b[2] : "" } } }
+    }
+    if (id === null) return up && !start ? { lem: "", name: 1, tr: { ru: "", uk: "" } } : null;
+    const e = await trEnt(tl, id); if (!e) return null;
+    if (tl === "en" && at >= 0) {                                 // фразовый глагол: gave up, look it up
+      for (let j = at + 1; j <= at + 3 && j < T.length && !isP(T[j]); j++) { const p = T[j].toLowerCase();
+        if (!/^(up|out|off|on|in|down|back|away|over|around|through|after|into|along|about|forward|apart)$/.test(p)) continue;
+        const x = await trEnt(tl, await trId(tl, `${e[0].split(" / ").pop()} ${p}`)); if (x) return R(x, { sep: `${w} … ${T[j]}` }); break }
+    }
+    if (tl === "de" && at >= 0) {                                 // отделяемая приставка в конце части предложения
+      let j = at + 1; while (j < T.length && !isP(T[j])) j++;
+      const last = (T[j - 1] || "").toLowerCase();
+      if (j - 1 > at && SEPV.has(last) && VERB.test(e[0])) { const c = last + e[0], x = await trEnt(tl, await trId(tl, c));
+        if (x && x[0].toLowerCase() === c) return R(x, { sep: `${w} … ${T[j - 1]}` }) }
+      if (SEPV.has(k) && (at === T.length - 1 || isP(T[at + 1]))) {  // нажали саму приставку: ищем глагол раньше в этой части
+        let s = Math.max(0, at - 1); while (s > 0 && !isP(T[s - 1])) s--;
+        for (let q = s; q < at; q++) { const t = T[q]; if (!t || isP(t) || (/^[A-ZÄÖÜ]/.test(t) && q !== s)) continue;
+          const v = await trEnt(tl, await trId(tl, t.toLowerCase())); if (!v || !VERB.test(v[0])) continue;
+          const c = k + v[0], x = await trEnt(tl, await trId(tl, c)); if (x && x[0].toLowerCase() === c) return R(x, { sep: `${t} … ${w}` }) }
+      }
+    }
+    return R(e);
   }
+  /*}TR*/
+  /* озвучка слова: запись словаря (words/audio/<язык>/lex, хеш как voH в voice.js), иначе — голос браузера */
+  function voH(str) { let h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677) }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36) }
+  function speakW(w, l) { try { speechSynthesis.cancel(); const vs = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith(l));
+      const sc = v => (/natural|neural|online/i.test(v.name) ? 50 : 0) + (/premium|enhanced/i.test(v.name) ? 40 : 0) + (/google/i.test(v.name) ? 30 : 0) - (/espeak|compact|fred|albert/i.test(v.name) ? 60 : 0);
+      const u = new SpeechSynthesisUtterance(w); u.lang = l === "en" ? "en-US" : "de-DE"; const v = vs.sort((a, b) => sc(b) - sc(a))[0]; if (v) u.voice = v; u.rate = .9; speechSynthesis.speak(u) } catch (e) { } }
+  function playW(w, l) { const k = w.toLowerCase().replace(/\s+/g, " ").trim(), a = new Audio(`${BASE}words/audio/${l}/lex/${voH(k)}.mp3`);
+    let ok = false; a.onplaying = () => ok = true; a.onerror = () => { if (!ok) speakW(w, l) }; a.play().catch(() => { if (!ok) speakW(w, l) }) }
   async function bkTr(it) {          // дописать перевод слову в корзинке (по ключу слова — корзинку могли поменять, пока ждали)
-    if (it.tr) return it; const r = await trLook(it.w, it.tl).catch(() => null);
+    if (it.tr && it.v === 2) return it; const r = await trLook(it.w, it.tl, it.ex).catch(() => null);
     const l = jget("sd_basket"), o = l.find(x => same(x, it));
-    const v = r ? { tr: r.tr, lem: r.lem } : { tr: { ru: "", uk: "" } };
+    const v = r ? { tr: r.tr, lem: r.lem || "", v: 2 } : { tr: { ru: "", uk: "" }, v: 2 };
     Object.assign(it, v); if (o) { Object.assign(o, v); jset("sd_basket", l); bkDraw() }
     return it;
   }
   const bkRow = o => { const tr = o.tr ? o.tr[lang()] || "" : "", lem = o.lem && o.lem.toLowerCase() !== o.w.toLowerCase() ? o.lem : "";
     return { w: lem ? `${o.w} (${lem})` : o.w, tr, ex: o.ex, tl: o.tl } };
-  function bkAdd(hitW, x, y) {
-    const t = BK[lang()], it = { w: hitW.w, tl: pageTL(hitW.w), ex: sentenceOf(hitW.node, hitW.w), at: Date.now() };
+
+  /* ---- 🖍 пометки красным мелком (sd_marks): рисуем поверх страницы, сам текст не трогаем ---- */
+  const mkGet = () => jget("sd_marks"), mkSet = a => { jset("sd_marks", a.slice(-MMAX)); mkDirty() };
+  const mkLayer = document.createElement("div"); mkLayer.className = "smk-layer"; mkLayer.setAttribute("aria-hidden", "true");
+  const SKIPT = "script,style,noscript,textarea,input,select,option,svg,canvas,.sitebar,.sguide,.sbk,.sbk-fly,.snp,.smk-layer,.srm,.stt,.sask,.sacc,#sd-print";
+  let mkT = null, mkSig = "";
+  const mkDirty = () => { clearTimeout(mkT); mkT = setTimeout(mkDraw, 120) };
+  function mkDraw() {
+    const marks = mkGet(), set = new Map(); marks.forEach(m => set.set(m.k, m));
+    const old = mkLayer.children.length; let html = "", n = 0;
+    if (set.size && document.body) {
+      const re = new RegExp(`(^|[^A-Za-zÄÖÜäöüßÀ-ÖØ-öø-ÿ'’-])(${[...set.keys()].sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![A-Za-zÄÖÜäöüßÀ-ÖØ-öø-ÿ])`, "gi");
+      const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: t => !/[A-Za-z]/.test(t.data) || (t.parentElement && t.parentElement.closest(SKIPT)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+      const sx = scrollX, sy = scrollY; let t, nodes = 0;
+      while ((t = tw.nextNode()) && nodes++ < 6000 && n < 400) {
+        re.lastIndex = 0; let m;
+        while ((m = re.exec(t.data)) && n < 400) {
+          const a = m.index + m[1].length, rg = document.createRange(); rg.setStart(t, a); rg.setEnd(t, a + m[2].length);
+          for (const r of rg.getClientRects()) { if (r.width < 2 || r.height < 2) continue;
+            const rot = ((a * 7 + n * 13) % 5 - 2) * .6;
+            html += `<i style="left:${(r.left + sx - 3).toFixed(1)}px;top:${(r.top + sy + r.height * .08).toFixed(1)}px;width:${(r.width + 6).toFixed(1)}px;height:${(r.height * .9).toFixed(1)}px;transform:rotate(${rot}deg)"></i>`; n++ }
+        }
+      }
+    }
+    if (html !== mkSig) { mkLayer.innerHTML = html; mkSig = html }
+  }
+  function mkAdd(it, r) {
+    const k = it.w.toLowerCase(), L = mkGet(), o = L.find(m => m.k === k && m.tl === it.tl);
+    if (o) { o.n = (o.n || 1) + 1; o.at = Date.now(); if (r) Object.assign(o, { lem: r.lem || o.lem, tr: r.tr || o.tr }) }
+    else L.push({ k, w: it.w, tl: it.tl, lem: r ? r.lem || "" : "", tr: r ? r.tr : { ru: "", uk: "" }, n: 1, at: Date.now(), seen: 0 });
+    mkSet(L); rmDraw();
+  }
+  function mkDel(k, tl) { mkSet(mkGet().filter(m => !(m.k === k && m.tl === tl))); rmDraw() }
+
+  /* ---- перевод рядом со словом ---- */
+  const tip = document.createElement("div"); tip.className = "stt"; tip.hidden = true; tip.setAttribute("role", "status");
+  let tipT = null;
+  function tipShow(it, r, rect) {
+    const t = BK[lang()], L = lang(), tr = r && r.tr ? r.tr[L] : "", lem = r && r.lem && r.lem.toLowerCase() !== it.w.toLowerCase() ? r.lem : "";
+    tip.innerHTML = `<div class="stt-w" lang="${it.tl}"><b>${escH(it.w)}</b>${lem ? ` <span>→ ${escH(lem)}</span>` : ""}<button class="stt-say" type="button" title="${t.say}" aria-label="${t.say}">🔊</button></div>
+      ${r && r.sep ? `<small class="stt-n">${escH(r.sep)} · ${t.sep}</small>` : ""}${r && r.part && lem ? `<small class="stt-n">${t.part} ${escH(r.lem)}</small>` : ""}
+      <div class="stt-tr">${tr ? escH(tr) : `<i>${r && r.name ? t.name : t.noTr}</i>`}</div>
+      <button class="stt-x" type="button" title="${t.unmark}" aria-label="${t.unmark}">✕</button>`;
+    tip.hidden = false; tip.style.visibility = "hidden";
+    const W = tip.offsetWidth, H = tip.offsetHeight, x = Math.max(8, Math.min(innerWidth - W - 8, rect.left + rect.width / 2 - W / 2)),
+      y = rect.top - H - 10 > 64 ? rect.top - H - 10 : rect.bottom + 10;
+    tip.style.left = x + "px"; tip.style.top = y + "px"; tip.style.visibility = "";
+    tip.querySelector(".stt-say").onclick = () => playW(lem && !(r && r.part) ? (r.lem === "es gibt" ? "es gibt" : lem) : it.w, it.tl);
+    tip.querySelector(".stt-x").onclick = () => { mkDel(it.w.toLowerCase(), it.tl); const l = jget("sd_basket").filter(o => !same(o, it)); jset("sd_basket", l); bkDraw(); tipHide() };
+    clearTimeout(tipT); tipT = setTimeout(tipHide, 7000);
+  }
+  const tipHide = () => { tip.hidden = true; clearTimeout(tipT) };
+
+  /* ---- напоминалки по бокам ---- */
+  const rmL = document.createElement("aside"), rmR = document.createElement("aside");
+  rmL.className = "srm srm-l"; rmR.className = "srm srm-r";
+  let rmTimer = null, rmSig = "", rmOrd = [], rmOn = new Set(), rmHtml = ["", ""];
+  function rmSpace() {        // свободное место слева и справа от текста страницы
+    let lo = innerWidth, hi = 0, n = 0;
+    const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: t => t.data.trim().length < 2 || (t.parentElement && t.parentElement.closest(SKIPT + ",.sx-snow")) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    let t; while ((t = tw.nextNode()) && n < 1500) {
+      const el = t.parentElement; if (!el || el.closest("[hidden]")) continue; const cs = getComputedStyle(el); if (cs.position === "fixed" || cs.visibility === "hidden") continue;
+      const rg = document.createRange(); rg.selectNodeContents(t); const r = rg.getBoundingClientRect(); n++;
+      if (!r.width || r.bottom < 0 || r.top > innerHeight) continue;
+      lo = Math.min(lo, r.left); hi = Math.max(hi, r.right) }
+    const vis = [...document.querySelectorAll("img,video,canvas.scene,.card,main>section")].slice(0, 200);
+    for (const e of vis) { const r = e.getBoundingClientRect(); if (r.width && r.bottom > 0 && r.top < innerHeight && r.width < innerWidth * .95) { lo = Math.min(lo, r.left); hi = Math.max(hi, r.right) } }
+    return { l: lo - 24, r: innerWidth - hi - 24 };
+  }
+  function rmDraw() {
+    clearTimeout(rmTimer); rmTimer = setTimeout(() => {
+      const t = BK[lang()], L = lang(), marks = mkGet().filter(m => m.tr && m.tr[L]);
+      const sig = curPage + "|" + L + "|" + marks.map(m => m.k + m.tl).join(",");
+      if (sig !== rmSig) {                 // слова или страница поменялись: заново решаем, какие слова показать (сначала те, что есть на странице)
+        const first = !rmSig || rmSig.split("|")[0] !== curPage; rmSig = sig;
+        const txt = (document.body.innerText || "").toLowerCase(); rmOn = new Set();
+        marks.forEach(m => { if (new RegExp(`(^|[^a-zäöüß])${m.k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-zäöüß]|$)`).test(txt)) rmOn.add(m.k) });
+        rmOrd = marks.slice().sort((a, b) => (rmOn.has(b.k) - rmOn.has(a.k)) || ((a.seen || 0) - (b.seen || 0)) || (b.at - a.at));
+        if (first) { const top = new Set(rmOrd.slice(0, 14).map(m => m.k)), all = mkGet(); all.forEach(m => { if (top.has(m.k)) m.seen = Date.now() }); jset("sd_marks", all) }
+      }
+      const sp = rmOrd.length ? rmSpace() : { l: 0, r: 0 }, wl = Math.min(220, sp.l), wr = Math.min(220, sp.r);
+      const fit = Math.max(0, Math.floor((innerHeight - 230) / 66)), nl = wl >= 130 ? fit : 0, nr = wr >= 130 ? fit : 0;
+      const card = m => `<div class="srm-c${rmOn.has(m.k) ? " on" : ""}" lang="${m.tl}"><b>${escH(m.lem && !/[+/]/.test(m.lem) ? m.lem : m.w)}</b><span>${escH(firstM2(m.tr[L]))}</span><button type="button" data-k="${escH(m.k)}" data-tl="${m.tl}" title="${t.know}" aria-label="${t.know}">✓</button></div>`;
+      const A = rmOrd.slice(0, nl), B = rmOrd.slice(nl, nl + nr);
+      const hl = A.length ? `<p>${t.rem}</p>` + A.map(card).join("") : "", hr = B.length ? (A.length ? "" : `<p>${t.rem}</p>`) + B.map(card).join("") : "";
+      rmL.style.width = Math.max(130, wl) + "px"; rmR.style.width = Math.max(130, wr) + "px";
+      if (hl !== rmHtml[0]) { rmL.innerHTML = hl; rmHtml[0] = hl } if (hr !== rmHtml[1]) { rmR.innerHTML = hr; rmHtml[1] = hr }
+      rmL.hidden = !A.length; rmR.hidden = !B.length;
+      [rmL, rmR].forEach(x => x.querySelectorAll("[data-k]").forEach(y => y.onclick = () => mkDel(y.dataset.k, y.dataset.tl)));
+    }, 250);
+  }
+  const firstM2 = s => { const a = String(s || "").split(";")[0]; return a.length > 42 ? a.slice(0, 40) + "…" : a };
+
+  /* ---- добавить слово ---- */
+  async function bkAdd(h) {
+    const t = BK[lang()], ex = sentenceOf(h.node, h.w), it = { w: h.w, tl: pageTL(h.w), ex, at: Date.now(), pg: curPage, pid: PGID, ask: 1 };
+    let full = "";
+    try { const el = h.node.parentElement && h.node.parentElement.closest("p,li,td,div,section,article") ; full = el ? (el.innerText || "").replace(/\s+/g, " ") : "" } catch (e) { }
+    const ctx = (full.split(/(?<=[.!?…])\s+/).find(s => s.includes(h.w)) || ex || "").slice(0, 400);
+    const r = await trLook(h.w, it.tl, ctx).catch(() => null);
+    tipShow(it, r, h.rg.getBoundingClientRect());
+    mkAdd(it, r);
     const list = jget("sd_basket"), was = list.findIndex(o => same(o, it));
-    if (was >= 0) { bkDraw(); const c = bk.querySelector(`.sbk-chip[data-i="${was}"]`); if (c) { c.classList.remove("blink"); c.offsetWidth; c.classList.add("blink") } return }
+    if (was >= 0) { list[was].ask = 1; list[was].pg = curPage; list[was].pid = PGID; jset("sd_basket", list); bkDraw(); const c = bk.querySelector(`.sbk-chip[data-i="${was}"]`); if (c) { c.classList.remove("blink"); c.offsetWidth; c.classList.add("blink") } return }
     if (list.length >= BMAX) { bkSay(t.full); return }
-    list.push(it); jset("sd_basket", list); bkFold(false); bkDraw(); bkTr(it);
-    fly(it.w, hitW.rect);
+    Object.assign(it, r ? { tr: r.tr, lem: r.lem || "", v: 2 } : { tr: { ru: "", uk: "" }, v: 2 });
+    list.push(it); jset("sd_basket", list); bkDraw();
+    fly(it.w, h.rect);
   }
   function fly(w, r) {          // слово «перелетает» в корзинку
     const to = bk.querySelector(".sbk-chip:last-of-type") || bk;
@@ -554,35 +744,37 @@
     bk.innerHTML = fold
       ? `<button class="sbk-pill" type="button" title="${t.open}">🧺 <b>${list.length}</b></button>`
       : `<div class="sbk-top"><b>🧺 ${t.title}</b>${list.length ? `<small>${list.length}</small>` : ""}<span class="sbk-sp"></span>${list.length ? `<button class="sbk-fold" type="button" title="${t.fold}" aria-label="${t.fold}">▾</button>` : ""}</div>` +
-        (list.length ? `<div class="sbk-chips">${list.map((o, i) => `<span class="sbk-chip" data-i="${i}" lang="${o.tl}"${o.tr && o.tr[lang()] ? ` title="${escH(o.tr[lang()])}"` : ""}>${escH(o.w)}${o.tr && o.tr[lang()] ? `<small>${escH(o.tr[lang()].split(/[,;]/)[0])}</small>` : ""}${mixed ? `<i>${o.tl.toUpperCase()}</i>` : ""}<button type="button" data-x="${i}" title="${t.del}" aria-label="${t.del}: ${escH(o.w)}">✕</button></span>`).join("")}</div>
+        (list.length ? `<div class="sbk-chips">${list.map((o, i) => `<span class="sbk-chip" data-i="${i}" lang="${o.tl}"${o.tr && o.tr[lang()] ? ` title="${escH(o.tr[lang()])}"` : ""}>${escH(o.w)}${o.tr && o.tr[lang()] ? `<small>${escH(firstM(o.tr[lang()]))}</small>` : ""}${mixed ? `<i>${o.tl.toUpperCase()}</i>` : ""}<button type="button" data-x="${i}" title="${t.del}" aria-label="${t.del}: ${escH(o.w)}">✕</button></span>`).join("")}</div>
         <div class="sbk-act"><button class="sbk-keep" type="button">${svg("basket")}${t.keep}</button><button class="sbk-send" type="button">${t.send}</button><span class="sbk-tools"><button class="sbk-ico" data-a="copy" type="button" title="${EXT[lang()].copy}" aria-label="${EXT[lang()].copy}">${CPY}</button><button class="sbk-ico" data-a="pdf" type="button" title="${EXT[lang()].pdf}" aria-label="${EXT[lang()].pdf}">${DL}PDF</button><button class="sbk-ico" data-a="prn" type="button" title="${EXT[lang()].prn}" aria-label="${EXT[lang()].prn}">${PRN}</button><button class="sbk-clr" type="button">${t.clear}</button></span></div>` : "") +
-        (bkMsg ? `<div class="sbk-msg">${escH(bkMsg.m)}${bkMsg.link ? ` <a href="${bkMsg.link === "basket" ? BASE + "basket.html" : BASE + "words/#/own/pick"}">${bkMsg.link === "basket" ? t.openB : t.go}</a>` : ""}</div>` : list.length ? "" : "");
+        (bkMsg ? `<div class="sbk-msg">${escH(bkMsg.m)}${bkMsg.link ? ` <a href="${bkMsg.link === "basket" ? BASE + "basket.html" : BASE + "words/#/own/pick"}">${bkMsg.link === "basket" ? t.openB : t.go}</a>` : ""}</div>` : "");
     const q = s => bk.querySelector(s);
     if (q(".sbk-pill")) q(".sbk-pill").onclick = () => { bkFold(false); bkDraw() };
     if (q(".sbk-fold")) q(".sbk-fold").onclick = () => { bkFold(true); bkDraw() };
     bk.querySelectorAll("[data-x]").forEach(b => b.onclick = () => { const l = jget("sd_basket"); l.splice(+b.dataset.x, 1); jset("sd_basket", l); bkDraw() });
     if (q(".sbk-clr")) q(".sbk-clr").onclick = () => { jset("sd_basket", []); bkMsg = null; bkDraw() };
     if (q(".sbk-send")) q(".sbk-send").onclick = bkSend;
-    if (q(".sbk-keep")) q(".sbk-keep").onclick = bkKeep;
-    const rows = async () => { const l = jget("sd_basket"); await Promise.all(l.filter(o => !o.tr).map(bkTr)); return jget("sd_basket").map(bkRow) };
+    if (q(".sbk-keep")) q(".sbk-keep").onclick = () => bkKeep();
+    const rows = async () => { const l = jget("sd_basket"); await Promise.all(l.filter(o => !o.tr || o.v !== 2).map(bkTr)); return jget("sd_basket").map(bkRow) };
     if (q('[data-a="copy"]')) q('[data-a="copy"]').onclick = async () => { const e = EXT[lang()]; bkSay(await copyText(wordsText(e.title, await rows())) ? e.copied : e.noCopy) };
     if (q('[data-a="pdf"]')) q('[data-a="pdf"]').onclick = async () => { const e = EXT[lang()]; bkSay(e.making);
       try { await savePdf(e.title, await rows()); bkSay(e.saved) } catch (x) { bkSay(e.noPdf) } };
     if (q('[data-a="prn"]')) q('[data-a="prn"]').onclick = async () => printWords(EXT[lang()].title, await rows());
     requestAnimationFrame(() => { pad.style.height = bk.hidden ? "0" : (bk.offsetHeight + 24) + "px" });
   }
-  /* подтверждение: корзинка → входящие тренажёра (wr_inbox); в тренажёре — сразу в «Мои слова» */
-  /* «Оставить в корзине»: слова — в Корзинку вошедшего ученика (облако); без входа — сначала вход, потом сохраняем сами */
-  async function bkKeep() {
+  /* «Оставить в корзине»: слова — в Корзинку вошедшего ученика (облако); без входа — сначала вход, потом сохраняем сами.
+     only — оставить только эти слова (из окна при уходе со страницы); вернёт true, если сохранили */
+  async function bkKeep(only) {
     const t = BK[lang()];
-    if (!accGet()) { try { sessionStorage.setItem("sd_keep", "1") } catch (e) { } accOpen("login", AT[lang()].needKeep); return }
+    if (!accGet()) { try { sessionStorage.setItem("sd_keep", only ? JSON.stringify(only.map(o => o.w.toLowerCase() + "|" + o.tl)) : "1") } catch (e) { } accOpen("login", AT[lang()].needKeep); return false }
     try { sessionStorage.removeItem("sd_keep") } catch (e) { }
-    let list = jget("sd_basket"); if (!list.length) return;
+    let list = jget("sd_basket"); if (!list.length) return false;
     await Promise.all(list.filter(o => !o.tr).map(bkTr)); list = jget("sd_basket");
-    const sv = saved(); let n = 0;
-    list.forEach(o => { if (!sv.some(x => same(x, o))) { sv.push({ w: o.w, lem: o.lem || "", tr: o.tr || { ru: "", uk: "" }, ex: o.ex || "", tl: o.tl, at: Date.now(), src: document.title.slice(0, 80) }); n++ } });
-    jset("sd_saved", sv); jset("sd_basket", []); accPut("basket", sv);
-    bkSay(t.kept(sv.length), "basket"); window.dispatchEvent(new CustomEvent("sd-acc-data"));
+    const take = only ? list.filter(o => only.some(x => same(x, o))) : list;
+    const sv = saved();
+    take.forEach(o => { if (!sv.some(x => same(x, o))) sv.push({ w: o.w, lem: o.lem || "", tr: o.tr || { ru: "", uk: "" }, ex: o.ex || "", tl: o.tl, at: Date.now(), src: document.title.slice(0, 80) }) });
+    jset("sd_saved", sv); jset("sd_basket", list.filter(o => !take.includes(o))); accPut("basket", sv);
+    if (!only) bkSay(t.kept(sv.length), "basket"); else bkDraw();
+    window.dispatchEvent(new CustomEvent("sd-acc-data")); return true;
   }
   async function bkSend() {
     const t = BK[lang()], list = jget("sd_basket"); if (!list.length) return;
@@ -594,21 +786,78 @@
     if (msg === t.sentWait && !LS("wr_cur")) msg += ". " + t.login;
     bkSay(msg, link);
   }
+
+  /* ---- окно «что сделать со словами» при уходе со страницы ---- */
+  const ask = document.createElement("div"); ask.className = "sask"; ask.hidden = true; ask.setAttribute("role", "dialog"); ask.setAttribute("aria-modal", "true");
+  let askGo = null;
+  /* открытые вкладки отмечаются раз в 4 с (sd_bk_alive; в фоне браузер может реже — считаем живой 90 с): слова ещё открытой вкладки другая вкладка не трогает */
+  const alive = () => { try { return JSON.parse(LS("sd_bk_alive") || "{}") || {} } catch (e) { return {} } };
+  const beat = gone => { const a = alive(), now = Date.now(); for (const k in a) if (now - a[k] > 120000) delete a[k]; if (gone) delete a[PGID]; else a[PGID] = now; LS("sd_bk_alive", JSON.stringify(a)) };
+  const askList = mine => { const a = alive(), now = Date.now();
+    return jget("sd_basket").filter(o => o.ask && (mine ? o.pid === PGID && o.pg === curPage : !(o.pid === PGID && o.pg === curPage) && (o.pid === PGID || !(a[o.pid] && now - a[o.pid] < 90000)))) };
+  function askClear(words, drop) {      // решено: больше не спрашиваем; drop — убрать из корзинки (сохранили / скопировали / напечатали)
+    const l = jget("sd_basket"); l.forEach(o => { if (words.some(w => same(w, o))) o.ask = 0 });
+    jset("sd_basket", drop ? l.filter(o => !words.some(w => same(w, o))) : l); bkDraw();
+  }
+  function askOpen(words, prev, go) {
+    if (!words.length) { if (go) go(); return }
+    const t = BK[lang()], e = EXT[lang()], L = lang(); askGo = go || null; let did = false;
+    const rows = () => words.map(bkRow);
+    ask.innerHTML = `<div class="sask-box"><h3>${prev ? t.askPrev(words.length) : t.askT(words.length)}</h3>
+      <ul class="sask-w">${words.map(o => `<li lang="${o.tl}"><b>${escH(o.w)}</b>${o.lem && o.lem.toLowerCase() !== o.w.toLowerCase() && !o.lem.includes("+") ? `<small>${escH(o.lem)}</small>` : ""}<span>${escH((o.tr && o.tr[L]) || "—")}</span></li>`).join("")}</ul>
+      <p class="sask-q">${t.askQ}</p>
+      <div class="sask-b"><button type="button" data-k="keep" class="main">${svg("basket")}${t.keepL}</button><button type="button" data-k="pdf">${DL}${t.pdfL}</button>
+        <button type="button" data-k="copy">${CPY}${t.copyL}</button><button type="button" data-k="prn">${PRN}${t.prnL}</button></div>
+      <p class="sask-msg" aria-live="polite"></p>
+      <div class="sask-end"><button type="button" data-k="later">${t.later}</button><button type="button" data-k="done" class="go">${go ? t.goOn : t.done}</button></div></div>`;
+    ask.hidden = false; document.documentElement.classList.add("sd-asking");
+    const msg = m => ask.querySelector(".sask-msg").textContent = m, mark = (k, s) => { const b = ask.querySelector(`[data-k=${k}]`); b.classList.add("ok"); b.lastChild.textContent = s };
+    ask.querySelector("[data-k=keep]").onclick = async () => { const ok = await bkKeep(words); if (ok) { did = true; mark("keep", t.kept2) } else askHide() };
+    ask.querySelector("[data-k=pdf]").onclick = async () => { msg(e.making); try { await savePdf(e.title, rows()); did = true; mark("pdf", t.saved2); msg(e.saved) } catch (x) { msg(e.noPdf) } };
+    ask.querySelector("[data-k=copy]").onclick = async () => { if (await copyText(wordsText(e.title, rows()))) { did = true; mark("copy", t.copied2); msg(e.copied) } else msg(e.noCopy) };
+    ask.querySelector("[data-k=prn]").onclick = () => { askHide(true); printWords(e.title, rows()); askClear(words, true); const g = askGo; askGo = null; if (g) addEventListener("afterprint", () => g(), { once: true }) };
+    ask.querySelector("[data-k=later]").onclick = () => { askClear(words, false); askHide() };
+    ask.querySelector("[data-k=done]").onclick = () => { askClear(words, did); askHide() };
+    ask.onclick = ev => { if (ev.target === ask) { askClear(words, false); askHide() } };
+    setTimeout(() => { const b = ask.querySelector("[data-k=keep]"); if (b) b.focus() }, 30);
+  }
+  function askHide(keepGo) { ask.hidden = true; document.documentElement.classList.remove("sd-asking"); const g = askGo; askGo = null; if (g && !keepGo) g() }
+  /* ссылка на другую страницу сайта: сначала окно со словами этой страницы */
+  function askOnLink(ev) {
+    if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    const a = ev.target.closest && ev.target.closest("a[href]"); if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+    let u; try { u = new URL(a.href, location.href) } catch (e) { return }
+    if (u.origin !== location.origin) return;
+    if (u.pathname === location.pathname && (!/\/words\//.test(u.pathname) || u.hash.split("?")[0] === location.hash.split("?")[0])) return;
+    if (/\/words\//.test(u.pathname) && u.pathname === location.pathname) return;      // раздел тренажёра — спросим после перехода (hashchange)
+    const words = askList(true); if (!words.length) return;
+    ev.preventDefault(); askOpen(words, false, () => { leaving = true; location.href = u.href });
+  }
+  let leaving = false;
+  function onLeaveTab(ev) { if (leaving || window.sdLeaving || document.documentElement.classList.contains("sacc-on") || !askList(true).length) return; ev.preventDefault(); ev.returnValue = "" }
+  function onRoute() {        // тренажёр: смена раздела = другая страница
+    const k = pageKey(); if (k === curPage) return; const was = curPage; curPage = k;
+    const words = jget("sd_basket").filter(o => o.ask && o.pid === PGID && o.pg === was);
+    mkDirty(); rmDraw(); if (words.length) setTimeout(() => askOpen(words, true), 400);
+  }
+
   /* двойной клик (мышь) и двойной тап (палец) */
   let lastTap = null, lastPick = 0;
-  const skip = el => !el || !el.closest || el.closest("input,textarea,select,[contenteditable=''],[contenteditable=true],.sitebar,.sguide,.sbk,.sbk-fly,.snp,.toast,svg,canvas") || el.isContentEditable;
+  const skip = el => !el || !el.closest || el.closest("input,textarea,select,[contenteditable=''],[contenteditable=true],.sitebar,.sguide,.sbk,.sbk-fly,.snp,.stt,.srm,.sask,.sacc,.toast,svg,canvas") || el.isContentEditable;
   function pickAt(x, y, el) {
     if (skip(el) || Date.now() - lastPick < 600) return;
     const h = wordAt(x, y); if (!h) return;
     lastPick = Date.now();
     try { const s = getSelection(); if (s && String(s).trim() === h.w) s.removeAllRanges() } catch (e) { }
-    bkAdd(h, x, y);
+    bkAdd(h);
   }
   function bkInit() {
-    document.body.appendChild(pad); document.body.appendChild(bk); bkDraw();
-    jget("sd_basket").filter(o => !o.tr).forEach(o => bkTr(o));
+    document.body.appendChild(pad); document.body.appendChild(bk); document.body.appendChild(mkLayer); document.body.appendChild(tip);
+    document.body.appendChild(rmL); document.body.appendChild(rmR); document.body.appendChild(ask); rmL.hidden = rmR.hidden = true; bkDraw();
+    jget("sd_basket").filter(o => !o.tr || o.v !== 2).forEach(o => bkTr(o));
     let k = null; try { k = sessionStorage.getItem("sd_keep") } catch (e) { }
-    if (k && accGet() && jget("sd_basket").length) setTimeout(bkKeep, 300);
+    if (k && accGet() && jget("sd_basket").length) setTimeout(() => { let only = null; try { only = JSON.parse(k) } catch (e) { }
+      bkKeep(Array.isArray(only) ? jget("sd_basket").filter(o => only.includes(o.w.toLowerCase() + "|" + o.tl)) : undefined) }, 300);
     document.addEventListener("dblclick", e => pickAt(e.clientX, e.clientY, e.target));
     document.addEventListener("touchend", e => {
       if (e.touches.length || e.changedTouches.length !== 1) { lastTap = null; return }
@@ -617,7 +866,24 @@
       else lastTap = { t: now, x: p.clientX, y: p.clientY };
     }, { passive: true });
     document.addEventListener("touchmove", () => { lastTap = null }, { passive: true });
-    addEventListener("storage", e => { if (e.key === "sd_basket") bkDraw() });     // другая вкладка
+    document.addEventListener("pointerdown", e => { if (!tip.hidden && !tip.contains(e.target)) tipHide() }, true);
+    addEventListener("storage", e => { if (e.key === "sd_basket") bkDraw(); if (e.key === "sd_marks") { mkDirty(); rmDraw() } });     // другая вкладка
+    document.addEventListener("click", askOnLink, true);
+    addEventListener("beforeunload", onLeaveTab);
+    beat(); setInterval(() => beat(), 4000); addEventListener("pagehide", () => beat(true));
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) beat() });
+    addEventListener("hashchange", onRoute);
+    addEventListener("keydown", e => { if (e.key === "Escape") { if (!ask.hidden) ask.querySelector("[data-k=later]").click(); else tipHide() } });
+    /* пометки и напоминалки следят за страницей: перестроилась, прокрутили внутри блока, поменялся размер */
+    let mo = null; try { mo = new MutationObserver(ms => { if (ms.some(m => !(m.target.closest && m.target.closest(".smk-layer,.srm,.stt,.sbk,.sask,.sx-snow")))) { mkDirty(); rmDraw() } });
+      mo.observe(document.body, { childList: true, subtree: true, characterData: true }) } catch (e) { }
+    addEventListener("resize", () => { mkDirty(); rmDraw() });
+    document.addEventListener("scroll", e => { if (e.target !== document) mkDirty() }, true);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { mkDirty(); rmDraw() });
+    addEventListener("load", () => { mkDirty(); rmDraw() });
+    mkDirty(); rmDraw();
+    /* слова, о которых не спросили на прошлой странице (закрыли вкладку, перезагрузили, ушли «назад») */
+    setTimeout(() => { const prev = askList(false); if (prev.length && ask.hidden) askOpen(prev, true) }, 900);
   }
   /* ---- ✏️ Блокнот и 📝 Заметки ----
      Блокнот — небольшое поле под шапкой (кнопка-карандаш в шапке): писать самому или вставить скопированное; выделенный на странице текст — кнопкой «Вставить выделенное».
@@ -775,7 +1041,7 @@
         if (localStorage.getItem("wr_cur") === nick) localStorage.removeItem("wr_cur") }
       sessionStorage.removeItem("sd_acc_sync");
     } catch (e) { }
-    location.reload();
+    window.sdLeaving = true; location.reload();
   }
   /* окно входа / регистрации / кабинета */
   const mod = document.createElement("div"); mod.className = "sacc"; mod.hidden = true;
@@ -815,7 +1081,7 @@
         LS("sd_acc", JSON.stringify({ nick: r.nick, tok: r.tok }));
         try { sessionStorage.removeItem("sd_acc_sync") } catch (x) { }
         await accSync().catch(() => { });
-        location.reload() };
+        window.sdLeaving = true; location.reload() };
       setTimeout(() => { const i = f.username; if (i && matchMedia("(pointer:fine)").matches) i.focus() }, 50);
     }
     const close = () => { mod.hidden = true; document.documentElement.classList.remove("sacc-on") };
@@ -857,7 +1123,7 @@
       if (cl && cl.at > atL && JSON.stringify(cl.v) !== last) {          // в облаке новее (другое устройство) — берём и перечитываем страницу
         let once = false; try { once = sessionStorage.getItem("sd_hwre_" + id) === String(cl.at) } catch (e) { }
         if (!once) { Object.entries(cl.v || {}).forEach(([k, v]) => { if (own(k)) localStorage.setItem(k, v) });
-          LS("sd_hwat_" + id, String(cl.at)); remember(); try { sessionStorage.setItem("sd_hwre_" + id, String(cl.at)) } catch (e) { } location.reload(); return }
+          LS("sd_hwat_" + id, String(cl.at)); remember(); try { sessionStorage.setItem("sd_hwre_" + id, String(cl.at)) } catch (e) { } window.sdLeaving = true; location.reload(); return }
       }
       if (!cl && mine().length) { const at = Date.now(); LS("sd_hwat_" + id, String(at)); accPut(key, { at, v: snap() }); remember() }
     }).catch(() => { });
