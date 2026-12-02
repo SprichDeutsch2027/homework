@@ -1,0 +1,37 @@
+# Анимация к тексту урока нужна только в день урока. Каждую ночь (~03:10 по Киеву) вшитые GIF и анимированные WebP
+# на страницах прошлых дней заменяются одной статичной картинкой WebP (последний кадр) — tools/shrink_pages.py.
+# Сегодняшние уроки не трогаются. Запуск вручную: вкладка Actions → «Статичные картинки» → Run workflow.
+name: Статичные картинки
+on:
+  schedule:
+    - cron: "10 1 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: static-pics
+  cancel-in-progress: false
+jobs:
+  shrink:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pillow
+        run: pip install -q pillow
+      - name: Статичные картинки вместо анимации
+        run: python3 tools/shrink_pages.py
+      - name: Коммит
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- '*.html' 'lessons/' tools/shrink_seen.json
+          if git diff --cached --quiet; then echo "менять нечего"; exit 0; fi
+          git commit -q -m "Статичные картинки вместо анимации на уроках прошлых дней (tools/shrink_pages.py)"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; git rebase --abort 2>/dev/null; sleep $((i*10)); done
+          exit 1

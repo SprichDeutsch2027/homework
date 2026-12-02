@@ -1,61 +1,93 @@
 #!/usr/bin/env python3
-"""Облегчает страницы уроков: вшитые анимированные GIF -> анимированный WebP.
+"""Облегчает страницы уроков: анимация (GIF или анимированный WebP) нужна только в день урока.
 
-    python3 tools/shrink_pages.py            # все *.html в корне и lessons/*/*.html
-    python3 tools/shrink_pages.py файл.html  # только эти файлы
-    --dry                                    # только посчитать, ничего не менять
+Начиная со следующего дня каждая вшитая анимация заменяется одной статичной картинкой WebP:
+берётся последний кадр (на нём сцена самая полная), размер в пикселях тот же.
 
-Картинка заменяется, только если WebP вышел меньше. Кадры, их длительность и повтор сохраняются.
-Качество 80 (на глаз не отличается от GIF, вес в 3-4 раза меньше).
+    python3 tools/shrink_pages.py          # все *.html в корне и lessons/*/*.html
+    python3 tools/shrink_pages.py --all    # не ждать следующего дня (все страницы сразу)
+    python3 tools/shrink_pages.py --dry    # только посчитать, ничего не менять
+    python3 tools/shrink_pages.py f.html   # только эти файлы
+
+«День урока»: дата в имени (…_2026-12-02.html, lessons/…_2026-12-02/) или, если даты нет либо
+анимацию на старой странице заменили новой, — день, когда скрипт впервые её увидел
+(tools/shrink_seen.json). Даты — по Киеву. Каждую ночь скрипт запускает
+GitHub Actions («Статичные картинки», .github/workflows/static-pics.yml).
 """
-import base64, glob, io, re, sys
-from PIL import Image, ImageSequence
+import base64, datetime, glob, hashlib, io, json, os, re, sys
+from zoneinfo import ZoneInfo
+from PIL import Image
 
-Q = 80
-RX = re.compile(r'data:image/gif;base64,([A-Za-z0-9+/=]+)')
+Q = 82
+RX = re.compile(r'data:image/(gif|webp);base64,([A-Za-z0-9+/=]+)')
+DATE = re.compile(r'_(\d{4}-\d{2}-\d{2})(?:\.html|/)')
+SEEN = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shrink_seen.json')
+TODAY = datetime.datetime.now(ZoneInfo('Europe/Kyiv')).date().isoformat()
 
 
-def to_webp(raw):
+def is_anim(kind, raw):
+    if kind == 'gif':
+        return True                      # любой GIF -> WebP (и статичный тоже легче)
     im = Image.open(io.BytesIO(raw))
-    frames, durs = [], []
-    for fr in ImageSequence.Iterator(im):
-        frames.append(fr.convert('RGBA'))
-        durs.append(fr.info.get('duration', im.info.get('duration', 100)) or 100)
+    return getattr(im, 'n_frames', 1) > 1
+
+
+def to_static(raw):
+    im = Image.open(io.BytesIO(raw))
+    im.seek(getattr(im, 'n_frames', 1) - 1)          # последний кадр
+    fr = im.convert('RGBA')
+    if fr.getextrema()[3][0] == 255:
+        fr = fr.convert('RGB')
     out = io.BytesIO()
-    if len(frames) == 1:
-        frames[0].save(out, 'WEBP', quality=Q, method=6)
-    else:
-        frames[0].save(out, 'WEBP', save_all=True, append_images=frames[1:], duration=durs,
-                       loop=im.info.get('loop', 0), quality=Q, method=6)
+    fr.save(out, 'WEBP', quality=Q, method=6)
     return out.getvalue()
 
 
-def shrink(path, dry=False):
-    s = open(path, encoding='utf-8').read()
-    cache = {}
+def anims(s):
+    res = []
+    for m in RX.finditer(s):
+        raw = base64.b64decode(m.group(2))
+        if is_anim(m.group(1), raw):
+            res.append((m.group(0), raw))
+    return res
 
-    def rep(m):
-        b64 = m.group(1)
-        if b64 not in cache:
-            raw = base64.b64decode(b64)
-            w = to_webp(raw)
-            cache[b64] = ('data:image/webp;base64,' + base64.b64encode(w).decode()) if len(w) < len(raw) else m.group(0)
-        return cache[b64]
 
-    t = RX.sub(rep, s)
-    if t != s and not dry:
-        open(path, 'w', encoding='utf-8').write(t)
-    return len(s.encode()), len(t.encode())
+def main():
+    args = sys.argv[1:]
+    dry, force = '--dry' in args, '--all' in args
+    files = [a for a in args if not a.startswith('--')] or sorted(glob.glob('*.html') + glob.glob('lessons/*/*.html'))
+    seen = json.load(open(SEEN, encoding='utf-8')) if os.path.exists(SEEN) else {}
+    a = b = 0
+    for f in files:
+        s = open(f, encoding='utf-8').read()
+        if 'data:image/gif' not in s and 'data:image/webp' not in s:
+            seen.pop(f, None); continue
+        found = anims(s)
+        if not found:
+            seen.pop(f, None); continue
+        h = hashlib.sha1(''.join(x for x, _ in found).encode()).hexdigest()[:12]
+        st = seen.get(f)
+        if st and st['h'] == h:
+            day = st['d']
+        else:
+            m = DATE.search(f)
+            day = m.group(1) if (m and not st) else TODAY
+            seen[f] = {'h': h, 'd': day}
+        if not force and day >= TODAY:
+            print(f'   день урока ({day}), анимация остаётся  {f}')
+            continue
+        t = s
+        for uri, raw in found:
+            t = t.replace(uri, 'data:image/webp;base64,' + base64.b64encode(to_static(raw)).decode())
+        a += len(s.encode()); b += len(t.encode())
+        print(f'{len(s.encode())/1e6:6.2f} -> {len(t.encode())/1e6:6.2f} MB  {f}')
+        if not dry:
+            open(f, 'w', encoding='utf-8').write(t)
+            seen.pop(f, None)
+    if not dry:
+        json.dump(dict(sorted(seen.items())), open(SEEN, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print(f'итого: {a/1e6:.1f} -> {b/1e6:.1f} MB (−{(a-b)/1e6:.1f} MB)')
 
 
 if __name__ == '__main__':
-    dry = '--dry' in sys.argv
-    files = [a for a in sys.argv[1:] if not a.startswith('--')] or sorted(glob.glob('*.html') + glob.glob('lessons/*/*.html'))
-    a = b = 0
-    for f in files:
-        if 'image/gif' not in open(f, encoding='utf-8').read():
-            continue
-        x, y = shrink(f, dry)
-        a += x; b += y
-        print(f'{x/1e6:6.2f} -> {y/1e6:6.2f} MB  {f}')
-    print(f'итого: {a/1e6:.1f} -> {b/1e6:.1f} MB (−{(a-b)/1e6:.1f} MB)')
+    main()
