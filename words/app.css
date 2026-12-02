@@ -778,3 +778,13 @@ b.dif{color:#d32f2f;text-decoration:underline;text-decoration-thickness:2px;text
 .gdltext{line-height:2.1}.gdlfix{color:#0B7A50;font-weight:700;font-size:12px;margin-left:2px}
 .gdlisten{min-height:36px;padding:4px 14px;margin-bottom:4px}
 .gdso.ok{border-color:var(--ok);background:#E6F7EF;color:#0B7A50}.gdso.no{border-color:var(--bad);background:#FDECEF;text-decoration:line-through}
+/* Грамматика · таблица и блиц (02.12) */
+.gdptitle{margin:0 0 6px;font-weight:700}.gdptab{border-collapse:collapse}.gdptab td{padding:3px 10px 3px 0;font-size:17px;vertical-align:middle}.gdptab td:first-child{color:var(--mute);white-space:nowrap}
+.gdblink{font-size:13px;margin-left:6px;vertical-align:middle}
+.gbcard{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 16px;margin:14px 0;text-align:center;transition:border-color .15s,background .15s}
+.gbcard.ok{border-color:var(--ok);background:#E6F7EF}.gbcard.no{border-color:var(--bad);background:#FDECEF}
+.gbtime{height:6px;border-radius:3px;background:var(--bg);overflow:hidden;margin-bottom:14px}.gbtime i{display:block;height:100%;width:100%;background:var(--acc);transition:width .2s linear}
+.gbs{font-size:21px;line-height:1.5;margin:8px 0 18px;min-height:64px}
+.gbbtns{display:flex;gap:10px;justify-content:center;margin-bottom:10px}.gbb{flex:1;max-width:220px;min-height:56px;font-size:18px;border-radius:14px;border:2px solid var(--line);background:#fff}
+.gbok{border-color:var(--ok);color:#0B7A50}.gbno{border-color:var(--bad);color:#B4233A}
+@media (prefers-reduced-motion: reduce){.gbcard,.gbtime i{transition:none}}

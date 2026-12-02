@@ -349,6 +349,11 @@ def parse_drill(tid, facets, src):
             _, text, ans, f = p
             ans = ans.split(";"); assert text.count("___") == len(ans) >= 2, (tid, ln)
             out.append(["l", text, ans, 0, int(f)])
+        elif k == "p":   # таблица: p|заголовок|строка=ответ (варианты через /);…|грань
+            _, title, rows, f = p
+            rows = [x.split("=", 1) for x in rows.split(";")]
+            assert len(rows) >= 3 and all(len(x) == 2 and x[1] for x in rows), (tid, ln)
+            out.append(["p", title, rows, 0, int(f)])
         else:
             raise AssertionError((tid, ln))
         assert 0 <= out[-1][4 if k != "o" else 3] < len(facets), (tid, ln)
@@ -368,9 +373,9 @@ def main():
             t["facets"] = [list(f) for f in facets]
             t["drill"] = parse_drill(t["id"], facets, src)
             strip = lambda c: re.sub(r"\{[^{}]*\|\|[^{}]*\}", "", c)   # {ru||uk} в вопросах x и d допустимо
-            cells = [d[1] for d in t["drill"] if d[0] not in ("s", "q")] + [d[2] for d in t["drill"] if d[0] in ("m", "k", "t")] + [o for d in t["drill"] if d[0] in ("x", "d") for o in d[2]] \
+            cells = [d[1] for d in t["drill"] if d[0] not in ("s", "q", "p")] + [d[2] for d in t["drill"] if d[0] in ("m", "k", "t")] + [o for d in t["drill"] if d[0] in ("x", "d") for o in d[2]] \
                 + [w[0] for d in t["drill"] if d[0] == "s" for w in d[2]] + [c for d in t["drill"] if d[0] == "s" for c in d[1]] + [c for d in t["drill"] if d[0] == "q" for c in d[1] + d[2]] \
-                + [r for d in t["drill"] if d[0] == "t" for r in d[3]] + [r for d in t["drill"] if d[0] in ("u", "l") for r in d[2]]
+                + [r for d in t["drill"] if d[0] == "t" for r in d[3]] + [r for d in t["drill"] if d[0] in ("u", "l") for r in d[2]] + [c for d in t["drill"] if d[0] == "p" for r in d[2] for c in r] + [d[1] for d in t["drill"] if d[0] == "p"]
             bad = [f[0] for f in facets if CYR.search(f[0])] + [c for c in cells if CYR.search(strip(c))]
             assert not bad, (t["id"], bad)
         ids = [t["id"] for t in data]

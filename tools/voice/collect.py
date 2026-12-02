@@ -33,6 +33,9 @@ def drill_say(d):
         for w in d[1].split():
             if w.strip(PUNCT) == d[2]:
                 if d[3]: out.append(w.replace(d[2], d[3], 1))
+                else:                                   # лишнее слово: его знак — предыдущему слову (как gdSay)
+                    tail = w[w.index(d[2]) + len(d[2]):]
+                    if tail and out: out[-1] += tail
             else: out.append(w)
         return " ".join(out)
     if d[0] == "o": return d[1] + " " + d[2]

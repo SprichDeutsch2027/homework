@@ -2580,16 +2580,44 @@ u|{Позвони мне как-нибудь!||Зателефонуй мені �
 }
 
 
+# ───────── таблицы p (02.12): p|заголовок|строка=ответ (варианты через /);…|грань ─────────
+TYPES3_DE = {
+"sein": ([], "p|sein · Präsens|ich=bin;du=bist;er / sie / es=ist;wir=sind;ihr=seid;sie / Sie=sind|0"),
+"haben": ([], "p|haben · Präsens|ich=habe;du=hast;er / sie / es=hat;wir=haben;ihr=habt;sie / Sie=haben|0"),
+"praesens": ([], "p|arbeiten · Präsens|ich=arbeite;du=arbeitest;er / sie / es=arbeitet;wir=arbeiten;ihr=arbeitet;sie / Sie=arbeiten|2"),
+"vokalwechsel": ([], "p|fahren · Präsens|ich=fahre;du=fährst;er / sie / es=fährt;wir=fahren;ihr=fahrt;sie / Sie=fahren|0\np|nehmen · Präsens|ich=nehme;du=nimmst;er / sie / es=nimmt;wir=nehmen;ihr=nehmt|5"),
+"modal": ([], "p|können · Präsens|ich=kann;du=kannst;er / sie / es=kann;wir=können;ihr=könnt;sie / Sie=können|1\np|müssen · Präsens|ich=muss;du=musst;er / sie / es=muss;wir=müssen;ihr=müsst|1"),
+"possessiv": ([], "p|mein · Nominativ|der Bruder=mein Bruder;die Schwester=meine Schwester;das Kind=mein Kind;die Eltern=meine Eltern|1"),
+"akkusativ": ([], "p|Akkusativ|der Mann=den Mann;die Frau=die Frau;das Kind=das Kind;ein Mann=einen Mann;eine Frau=eine Frau;ein Kind=ein Kind|0"),
+"dativ": ([], "p|Dativ|der Mann=dem Mann;die Frau=der Frau;das Kind=dem Kind;die Kinder=den Kindern|1"),
+"pronomen": ([], "p|Personalpronomen|ich · Akk.=mich;ich · Dat.=mir;du · Akk.=dich;du · Dat.=dir;er · Akk.=ihn;er · Dat.=ihm;sie · Dat.=ihr|0"),
+"reflexiv": ([], "p|sich freuen|ich freue=mich;du freust=dich;er freut=sich;wir freuen=uns;ihr freut=euch|0"),
+"war_hatte": ([], "p|sein · Präteritum|ich=war;du=warst;er / sie / es=war;wir=waren;ihr=wart|0\np|können · Präteritum|ich=konnte;du=konntest;er / sie / es=konnte;wir=konnten|2"),
+"perfekt": ([], "p|Partizip II|machen=gemacht;gehen=gegangen;kaufen=gekauft;lesen=gelesen;studieren=studiert;aufstehen=aufgestanden;bringen=gebracht|2"),
+"praeteritum": ([], "p|Präteritum · er / sie / es|gehen=ging;kommen=kam;sehen=sah;finden=fand;schreiben=schrieb;denken=dachte;arbeiten=arbeitete|1"),
+"komparativ": ([], "p|Komparativ · Superlativ|gut · Komp.=besser;gut · Sup.=am besten;viel · Komp.=mehr;alt · Komp.=älter;hoch · Komp.=höher;nah · Sup.=am nächsten|3"),
+"adj_ein": ([], "p|gut nach ein / mein · Nominativ|ein … Mann=guter;eine … Frau=gute;ein … Kind=gutes;meine … Kinder=guten|0"),
+"adj_der": ([], "p|neu nach der / die / das|der … Mann · Nom.=neue;den … Mann · Akk.=neuen;der … Frau · Dat.=neuen;das … Kind · Nom.=neue;den … Kindern · Dat.=neuen|2"),
+"imperativ": ([], "p|Imperativ|kommen · du=Komm!;kommen · ihr=Kommt!;kommen · Sie=Kommen Sie!;sein · du=Sei!;nehmen · du=Nimm!|0"),
+"futur": ([], "p|werden · Präsens|ich=werde;du=wirst;er / sie / es=wird;wir=werden;ihr=werdet|0"),
+"relativ": ([], "p|Relativpronomen|m · Nom.=der;m · Akk.=den;m · Dat.=dem;f · Dat.=der;n · Gen.=dessen;Pl. · Dat.=denen|0"),
+"genitiv": ([], "p|Genitiv|der Mann=des Mannes;die Frau=der Frau;das Kind=des Kindes;der Kollege=des Kollegen;die Kinder=der Kinder|0"),
+"konj2": ([], "p|Konjunktiv II · ich|sein=wäre;haben=hätte;können=könnte;wissen=wüsste;kommen=käme/würde kommen|1"),
+"konj1": ([], "p|Konjunktiv I · er / sie / es|sein=sei;haben=habe;kommen=komme;können=könne;wissen=wisse;werden=werde|0"),
+"n_dekl": ([], "p|der Kollege|Nom.=der Kollege;Akk.=den Kollegen;Dat.=dem Kollegen;Gen.=des Kollegen|0"),
+}
+
+
 def merge(drill):
     """дописывает грани и задания из PLUS_DE, затем TYPES_DE к DRILL_DE; «+N» → номер новой грани"""
-    for plus in (PLUS_DE, TYPES_DE, TYPES2_DE):
+    for plus in (PLUS_DE, TYPES_DE, TYPES2_DE, TYPES3_DE):
         for tid, (facets, src) in plus.items():
             old_f, old_s = drill[tid]
             n = len(old_f)
             lines = []
             for ln in src.strip().splitlines():
                 p = re.split(r"\|(?![^{}]*\})", ln)   # «|» внутри {ru||uk} не делит строку
-                k = {"o": 3, "s": 3, "l": 3, "u": 3, "q": 2}.get(p[0], 4)   # где в строке номер грани
+                k = {"o": 3, "s": 3, "l": 3, "u": 3, "p": 3, "q": 2}.get(p[0], 4)   # где в строке номер грани
                 if p[k].startswith("+"):
                     p[k] = str(n + int(p[k][1:]))
                 lines.append("|".join(p))

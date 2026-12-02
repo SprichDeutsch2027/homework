@@ -34,7 +34,7 @@ function grFull(s, ans) {
 function grHead() { return typeof head === "function" && typeof P !== "undefined" && P ? head() : "" }
 
 async function viewGram(parts) {
-  if (parts[1]) return parts[2] === "test" ? viewGramDrill(parts[1]) : viewGramTopic(parts[1]);
+  if (parts[1]) return parts[2] === "test" ? viewGramDrill(parts[1]) : parts[2] === "blitz" ? viewGramBlitz(parts[1]) : viewGramTopic(parts[1]);
   const T = grT(), tl = grTL(), data = await grLoad(tl), done = grDone(), dbest = gdBest();
   const lv = [...new Set(data.map(t => t.lv))];
   app().innerHTML = grHead() + `<div class="gram">
@@ -50,9 +50,9 @@ async function viewGram(parts) {
 
 /* ---------- Тренировка: большой тест темы, как домашний тест урока (впиши, выбери, найди ошибку, собери) ---------- */
 const GDX = {
-  uk: { drill: "Тренування", tasks: "завдань", s: ["Впиши правильну форму", "Обери варіант", "Знайди помилку: торкнись неправильного слова", "Склади речення: торкайся слів по порядку", "Чому помилка? Обери правило", "Куди вставити слово? Торкнись місця", "Що правильно?", "Познач усі правильні", "Відповідь у діалозі", "Розклади по кошиках", "З'єднай пари", "Перебудуй речення", "Переклади", "Текст із пропусками", "Послухай і впиши"], m: ["Перше", "Друге", "Обидва", "Жодне"], both: "обидва правильні", pick: "обери…", type: "напиши речення", listen: "▶ Послухати", none: "обидва неправильні", ins: "вставити",
+  uk: { drill: "Тренування", tasks: "завдань", s: ["Впиши правильну форму", "Обери варіант", "Знайди помилку: торкнись неправильного слова", "Склади речення: торкайся слів по порядку", "Чому помилка? Обери правило", "Куди вставити слово? Торкнись місця", "Що правильно?", "Познач усі правильні", "Відповідь у діалозі", "Розклади по кошиках", "З'єднай пари", "Перебудуй речення", "Переклади", "Текст із пропусками", "Послухай і впиши", "Заповни таблицю"], m: ["Перше", "Друге", "Обидва", "Жодне"], both: "обидва правильні", blitz: "Бліц", bsub: "60 секунд: правильно чи з помилкою?", bok: "Правильно ✓", bno: "Помилка ✗", bstart: "Почати", bmiss: "Помилки", bnone: "Без помилок!", bwas: "було", bright: "правильне речення", bwrong: "тут помилка", pick: "обери…", type: "напиши речення", listen: "▶ Послухати", none: "обидва неправильні", ins: "вставити",
         go: "Перевірити", left: "без відповіді", fix: "Правильно", facets: "Грані правила", res: "Результат", quick: "Швидкий тест · 5", hint: "торкнись слова, щоб повернути його назад", nextD: "Тренування наступної теми →", toTopic: "← До теми", extra: "зайве слово", best: "найкраще" },
-  ru: { drill: "Тренировка", tasks: "заданий", s: ["Впиши правильную форму", "Выбери вариант", "Найди ошибку: тапни неправильное слово", "Составь предложение: тапай слова по порядку", "Почему ошибка? Выбери правило", "Куда вставить слово? Тапни место", "Что правильно?", "Отметь все верные", "Ответ в диалоге", "Разложи по корзинам", "Соедини пары", "Перестрой предложение", "Переведи", "Текст с пропусками", "Послушай и впиши"], m: ["Первое", "Второе", "Оба", "Ни одно"], both: "оба верны", pick: "выбери…", type: "напиши предложение", listen: "▶ Послушать", none: "оба неверны", ins: "вставить",
+  ru: { drill: "Тренировка", tasks: "заданий", s: ["Впиши правильную форму", "Выбери вариант", "Найди ошибку: тапни неправильное слово", "Составь предложение: тапай слова по порядку", "Почему ошибка? Выбери правило", "Куда вставить слово? Тапни место", "Что правильно?", "Отметь все верные", "Ответ в диалоге", "Разложи по корзинам", "Соедини пары", "Перестрой предложение", "Переведи", "Текст с пропусками", "Послушай и впиши", "Заполни таблицу"], m: ["Первое", "Второе", "Оба", "Ни одно"], both: "оба верны", blitz: "Блиц", bsub: "60 секунд: верно или с ошибкой?", bok: "Верно ✓", bno: "Ошибка ✗", bstart: "Начать", bmiss: "Ошибки", bnone: "Без ошибок!", bwas: "было", bright: "верное предложение", bwrong: "здесь ошибка", pick: "выбери…", type: "напиши предложение", listen: "▶ Послушать", none: "оба неверны", ins: "вставить",
         go: "Проверить", left: "без ответа", fix: "Правильно", facets: "Грани правила", res: "Результат", quick: "Быстрый тест · 5", hint: "тапни слово, чтобы вернуть его обратно", nextD: "Тренировка следующей темы →", toTopic: "← К теме", extra: "лишнее слово", best: "лучший" } };
 const gdT = () => GDX[grL()] || GDX.uk;
 const gdBest = () => { try { return JSON.parse(localStorage.getItem("gram_drill_" + grTL()) || "{}") } catch (e) { return {} } };
@@ -62,7 +62,7 @@ const gdFacs = () => { try { return JSON.parse(localStorage.getItem("gram_fac_" 
 function gdPick(t) {
   const all = t.drill, nF = (t.facets || []).length, LIM = Math.min(20, Math.max(12, nF + 5));
   if (all.length <= LIM) return all;
-  const W = { g: .34, e: .17, o: .12, k: .06, m: .06, x: .05, d: .05, s: .04, q: .04, t: .06, u: .06, l: .04 }, K = Object.keys(W).filter(k => all.some(d => d[0] === k));
+  const W = { g: .34, e: .17, o: .12, k: .06, m: .06, x: .05, d: .05, s: .04, q: .04, t: .06, u: .06, l: .04, p: .04 }, K = Object.keys(W).filter(k => all.some(d => d[0] === k));
   const sw = K.reduce((a, k) => a + W[k], 0), want = {}; K.forEach(k => { want[k] = Math.max(1, Math.round(LIM * W[k] / sw)) });
   const fac = d => d[0] === "o" ? d[3] : d[4], last = gdFacs()[t.id] || [], pool = gdShuf(all.map((d, i) => i)), pick = new Set();
   const cnt = k => [...pick].filter(i => all[i][0] === k).length;
@@ -103,7 +103,9 @@ const gdAlts = a => a.split("/").map(x => x.split("…").map(y => y.trim()));
 function gdFillG(s, parts) { parts.forEach(p => { s = s.replace("___", p) }); return s }
 function gdSay(d) {
   if (d[0] === "g") return gdFillG(d[1], gdAlts(d[2])[0]).replace(/\s*→\s*/g, ". ");
-  if (d[0] === "e") return d[1].split(/\s+/).map(w => gdTok(w) === d[2] ? (d[3] ? w.replace(d[2], d[3]) : "") : w).filter(Boolean).join(" ");
+  if (d[0] === "e") { const out = [];   // лишнее слово убираем, а его знак (точку, «!», запятую) отдаём предыдущему слову
+    d[1].split(/\s+/).forEach(w => { if (gdTok(w) !== d[2]) return out.push(w); if (d[3]) return out.push(w.replace(d[2], d[3])); const tail = w.slice(w.indexOf(d[2]) + d[2].length); if (tail && out.length) out[out.length - 1] += tail });
+    return out.join(" ") }
   if (d[0] === "o") return d[1] + " " + d[2];
   if (d[0] === "k") return gdKIns(d[1], d[2], d[3]);
   if (d[0] === "m") return d[3] === "1" ? d[1] : d[3] === "2" ? d[2] : d[3] === "12" ? d[1] + " " + d[2] : "";
@@ -125,7 +127,7 @@ async function viewGramDrill(id) {
   const lg = grL(), [A, B] = t.cast, F = t.facets || [];
   const DR = gdPick(t), by = k => DR.filter(d => d[0] === k), G = by("g"), E = by("e"), O = by("o"), KK = by("k"), M = by("m"), X = by("x"), DL = by("d"), S = by("s"), QQ = by("q"), TT = by("t"), U = by("u"), L = by("l"), Z = gdZ(t, E), H = gdH(t, G);
   const Q = t.quiz.map(q => { const o = gdShuf(q[1].map((x, n) => [x, n])); return [q[0], o.map(x => x[0]), o.findIndex(x => x[1] === q[2]), q[3], q[4]] });
-  const total = G.length + Q.length + E.length + O.length + KK.length + M.length + X.length + DL.length + Z.length + S.length + QQ.length + TT.length + U.length + L.reduce((a, d) => a + d[2].length, 0) + H.length, best = gdBest()[id];
+  const total = G.length + Q.length + E.length + O.length + KK.length + M.length + X.length + DL.length + Z.length + S.length + QQ.length + TT.length + U.length + L.reduce((a, d) => a + d[2].length, 0) + H.length + by("p").reduce((a, d) => a + d[2].length, 0), best = gdBest()[id];
   const rule = f => F[f] ? `<b>${esc(F[f][0])}</b> — ${esc(lg === "ru" ? F[f][1] : F[f][2])}` : "";
   let n = 0; const num = () => `<span class="gdn">${++n}</span>`;
   let si = 0; const sec = (i, html) => html ? `<section class="gdsec"><h3><span class="gdsi">${++si}</span>${D.s[i]}</h3>${html}</section>` : "";
@@ -157,14 +159,17 @@ async function viewGramDrill(id) {
   const uHtml = U.map((d, i) => `<div class="gdi" id="gu${i}">${num()}<div class="gdb"><p class="gds gdul">${grX(esc(d[1]))}</p>${field("ui" + i, "100%")}<div class="gdw"></div></div></div>`).join("");
   const lHtml = L.map((d, i) => { const w = Math.max(...d[2].map(a => a.length)); let j = 0;
     return `<div class="gdi" id="gL${i}">${num()}<div class="gdb"><p class="gds gdltext">${esc(d[1]).replace(/___/g, () => field(`L${i}_${j++}`, Math.max(4, w + 1.5) + "ch"))}</p><div class="gdw"></div></div></div>` }).join("");
+  const P = by("p");
+  const pHtml = P.map((d, i) => { const w = Math.max(...d[2].map(r => r[1].split("/")[0].length));
+    return `<div class="gdi" id="gP${i}">${num()}<div class="gdb"><p class="gdptitle">${grX(esc(d[1]))}</p><table class="gdptab">${d[2].map((r, j) => `<tr><td>${grX(esc(r[0]))}</td><td>${field(`P${i}_${j}`, Math.max(5, w + 2) + "ch")}</td></tr>`).join("")}</table><div class="gdw"></div></div></div>` }).join("");
   const hHtml = H.map((d, i) => { const w = Math.max(...gdAlts(d[2]).map(a => a[0].length));
     return `<div class="gdi" id="gh${i}">${num()}<div class="gdb"><button class="ghost gdlisten" data-h="${i}">${D.listen}</button><p class="gds">${esc(d[1]).replace("___", field("hi" + i, Math.max(4, w + 1.5) + "ch"))}</p><div class="gdw"></div></div></div>` }).join("");
   app().innerHTML = grHead() + `<div class="gram grdrill">
     <div class="rdhead"><a href="#/gram/${id}" class="chip">←</a><b class="rdt">${esc(t.t)}</b><span class="lvb">${t.lv}</span></div>
     <div class="gdintro"><span class="grfaces"><img src="${grSP(A, "wup")}" alt=""><img src="${grSP(B, "idle")}" alt=""></span>
-      <div><b>💪 ${D.drill}</b><div class="mute small">${total} ${D.tasks}${best ? ` · ${D.best}: ${best[0]}/${best[1]}` : ""}</div>
+      <div><b>💪 ${D.drill}</b> <a class="chip gdblink" href="#/gram/${id}/blitz">⚡ ${D.blitz}</a><div class="mute small">${total} ${D.tasks}${best ? ` · ${D.best}: ${best[0]}/${best[1]}` : ""}</div>
       <div class="gdfch">${F.map(f => `<span>${esc(f[0])}</span>`).join("")}</div></div></div>
-    ${sec(0, gHtml)}${sec(1, qHtml)}${sec(2, eHtml)}${sec(4, zHtml)}${sec(3, oHtml)}${sec(5, kHtml)}${sec(6, mHtml)}${sec(7, xHtml)}${sec(8, dHtml)}${sec(9, sHtml)}${sec(10, qHtml2)}${sec(14, hHtml)}${sec(13, lHtml)}${sec(11, tHtml)}${sec(12, uHtml)}
+    ${sec(0, gHtml)}${sec(1, qHtml)}${sec(2, eHtml)}${sec(4, zHtml)}${sec(3, oHtml)}${sec(5, kHtml)}${sec(6, mHtml)}${sec(7, xHtml)}${sec(8, dHtml)}${sec(9, sHtml)}${sec(10, qHtml2)}${sec(15, pHtml)}${sec(14, hHtml)}${sec(13, lHtml)}${sec(11, tHtml)}${sec(12, uHtml)}
     <div class="gdfoot"><button class="main big" id="gdgo">${D.go}</button></div><div id="gdres"></div>${gdKeys(tl)}</div>`;
   const R = { q: {}, e: {}, z: {}, k: {}, m: {}, l: {} }; let checked = false;
   const sayBtn = d => `<button class="say gdsay" data-gsay="${esc(typeof d === "string" ? d : gdSay(d))}" aria-label="🔊">🔊</button>`;
@@ -264,6 +269,12 @@ async function viewGramDrill(id) {
         inp.disabled = true; inp.classList.add(ok ? "ok" : "no"); if (!ok) inp.insertAdjacentHTML("afterend", `<sup class="gdlfix">${esc(a.split("/")[0])}</sup>`) });
       $(`#gL${i}`).classList.add(all ? "ok" : "no"); why($(`#gL${i} .gdw`), all, `${rule(d[4])} ${sayBtn(d)}`);
     });
+    P.forEach((d, i) => {
+      let all = true;
+      d[2].forEach((r, j) => { const inp = $(`#P${i}_${j}`), ok = r[1].split("/").some(x => gdNorm(x) === gdNorm(inp.value)); mark(d[4], ok); if (!ok) all = false;
+        inp.disabled = true; inp.classList.add(ok ? "ok" : "no"); if (!ok) inp.insertAdjacentHTML("afterend", ` <span class="gdqfix">${esc(r[1].split("/")[0])}</span>`) });
+      $(`#gP${i}`).classList.add(all ? "ok" : "no"); why($(`#gP${i} .gdw`), all, rule(d[4]));
+    });
     H.forEach((d, i) => {
       const inp = $(`#hi${i}`), alt = gdAlts(d[2]), ok = alt.some(a => gdNorm(a[0]) === gdNorm(inp.value)); mark(d[4], ok);
       inp.disabled = true; inp.classList.add(ok ? "ok" : "no"); $(`#gh${i}`).classList.add(ok ? "ok" : "no");
@@ -286,7 +297,7 @@ async function viewGramTopic(id) {
   const T = grT(), tl = grTL(), data = await grLoad(tl), k = data.findIndex(t => t.id === id), t = data[k];
   if (!t) { location.hash = "#/gram"; return }
   const lg = grL(), [A, B] = t.cast;
-  app().innerHTML = grHead() + `<div class="gram grtopic"><div class="rdhead"><a href="#/gram" class="chip">←</a><b class="rdt">${esc(t.t)}</b><span class="lvb">${t.lv}</span>${t.drill ? `<a class="chip grdlink" href="#/gram/${id}/test">💪 ${gdT().drill}</a>` : ""}</div>
+  app().innerHTML = grHead() + `<div class="gram grtopic"><div class="rdhead"><a href="#/gram" class="chip">←</a><b class="rdt">${esc(t.t)}</b><span class="lvb">${t.lv}</span>${t.drill ? `<a class="chip grdlink" href="#/gram/${id}/test">💪 ${gdT().drill}</a><a class="chip grdlink" href="#/gram/${id}/blitz">⚡ ${gdT().blitz}</a>` : ""}</div>
     <div class="grstage"><div class="grbubble" id="gb"></div>
       <img class="grwho l" id="wa" src="${grSP(A, "idle")}" alt=""><img class="grwho r" id="wb" src="${grSP(B, "idle")}" alt=""></div>
     <div id="gx"></div><p class="mute small grtap" id="gtap">${T.tap}</p><div id="gq"></div></div>`;
@@ -358,4 +369,49 @@ function goetheLessons(ru) {
     if (b) b.textContent = ru ? "Я Игорь. Здесь уроки подготовки к экзамену DTZ B1: каждый — с Lesen, Hören, Schreiben и Sprechen в формате экзамена и домашним тестом."
                               : "Я Ігор. Тут уроки підготовки до іспиту DTZ B1: кожен — з Lesen, Hören, Schreiben і Sprechen у форматі іспиту та домашнім тестом.";
   }).catch(() => { });
+}
+
+/* ---------- ⚡ Блиц: 60 секунд «верно / ошибка»; предложения — из заданий «найди ошибку» (до и после исправления), «что правильно» и быстрого теста ---------- */
+const gbBest = () => { try { return JSON.parse(localStorage.getItem("gram_blitz_" + grTL()) || "{}") } catch (e) { return {} } };
+function gbPool(t) {
+  const out = [], seen = new Set(), add = (s, ok, f, fix) => { s = grX(String(s)).replace(/\s+/g, " ").trim(); if (!s || seen.has(s) || /___|…|→/.test(s)) return; seen.add(s); out.push({ s, ok, f, fix }) };
+  t.drill.forEach(d => {
+    if (d[0] === "e") { add(d[1], false, d[4], gdSay(d)); add(gdSay(d), true, d[4]) }
+    if (d[0] === "m") { add(d[1], d[3].includes("1"), d[4], d[3] === "2" ? d[2] : ""); add(d[2], d[3].includes("2"), d[4], d[3] === "1" ? d[1] : "") }
+  });
+  t.quiz.forEach(q => { const good = q[0].replace("___", q[1][q[2]]); add(good, true, -1); const bad = q[1].filter((o, k) => k !== q[2]); if (bad.length) add(q[0].replace("___", bad[Math.floor(Math.random() * bad.length)]), false, -1, good) });
+  return gdShuf(out);
+}
+async function viewGramBlitz(id) {
+  const T = grT(), D = gdT(), tl = grTL(), data = await grLoad(tl), t = data.find(x => x.id === id);
+  if (!t || !t.drill) { location.hash = "#/gram"; return }
+  const lg = grL(), [A, B] = t.cast, F = t.facets || [], best = gbBest()[id];
+  const rule = f => F[f] ? `<b>${esc(F[f][0])}</b> — ${esc(lg === "ru" ? F[f][1] : F[f][2])}` : "";
+  app().innerHTML = grHead() + `<div class="gram gbz"><div class="rdhead"><a href="#/gram/${id}/test" class="chip">←</a><b class="rdt">${esc(t.t)}</b><span class="lvb">${t.lv}</span></div>
+    <div class="gdintro"><span class="grfaces"><img src="${grSP(A, "wup")}" alt=""><img src="${grSP(B, "idle")}" alt=""></span><div><b>⚡ ${D.blitz}</b><div class="mute small">${D.bsub}${best ? ` · ${D.best}: ${best}` : ""}</div></div></div>
+    <div id="gbx"><button class="main big" id="gbgo">${D.bstart}</button></div></div>`;
+  $("#gbgo").onclick = () => {
+    const pool = gbPool(t); let i = 0, sc = 0, n = 0, end = Date.now() + 60000, timer = null, busy = false; const miss = [];
+    const box = $("#gbx");
+    const finish = () => {
+      clearInterval(timer); document.onkeydown = null;
+      const b = gbBest(); if (!b[id] || sc > b[id]) { b[id] = sc; try { localStorage.setItem("gram_blitz_" + tl, JSON.stringify(b)) } catch (e) { } }
+      box.innerHTML = `<div class="gdres"><div class="gdhead"><img src="${grSP(sc >= n * .8 ? A : B, sc >= n * .8 ? "cheer" : "oops")}" alt=""><div><div class="mute small">${D.res}</div><b class="gdsc">${sc} ${T.of} ${n}</b></div></div>
+        <h3>${D.bmiss}</h3>${miss.length ? `<div class="gdfacets">${miss.map(m => `<div class="gdf no"><span class="gdfs">${m.ok ? "✓" : "✗"}</span><div><b>${esc(m.s)}</b><div class="small">${m.ok ? D.bright : D.bwrong}${m.fix ? ` → <b>${esc(m.fix)}</b>` : ""}${m.f >= 0 ? ` · ${rule(m.f)}` : ""}</div></div></div>`).join("")}</div>` : `<p>${D.bnone} 🎉</p>`}
+        <div class="row"><button class="ghost" id="gbre">${T.again}</button><a class="btn ghost" href="#/gram/${id}/test">💪 ${D.drill}</a><a class="btn ghost" href="#/gram/${id}">${D.toTopic}</a></div></div>`;
+      $("#gbre").onclick = () => viewGramBlitz(id);
+    };
+    const show = () => {
+      if (Date.now() >= end || i >= pool.length) return finish();
+      const it = pool[i];
+      box.innerHTML = `<div class="gbcard"><div class="gbtime"><i id="gbbar"></i></div><p class="gbs">${esc(it.s)}</p>
+        <div class="gbbtns"><button class="gbb gbok" data-a="1">${D.bok}</button><button class="gbb gbno" data-a="0">${D.bno}</button></div><div class="mute small">${sc} / ${n}</div></div>`;
+      const ans = a => { if (busy) return; busy = true; const ok = (a === "1") === it.ok; n++; if (ok) sc++; else miss.push(it);
+        const c = $(".gbcard"); if (c) c.classList.add(ok ? "ok" : "no"); setTimeout(() => { busy = false; i++; show() }, ok ? 250 : 650) };
+      $$(".gbb").forEach(b => b.onclick = () => ans(b.dataset.a));
+      document.onkeydown = e => { if (!$(".gbcard")) { document.onkeydown = null; return } if (e.key === "ArrowLeft" || e.key === "1") ans("1"); if (e.key === "ArrowRight" || e.key === "0") ans("0") };
+    };
+    timer = setInterval(() => { const bar = $("#gbbar"); if (bar) bar.style.width = Math.max(0, (end - Date.now()) / 600) + "%"; if (Date.now() >= end && !busy) finish() }, 200);
+    show();
+  };
 }

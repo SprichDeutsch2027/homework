@@ -1573,16 +1573,36 @@ t|I'm not careful. I had an accident yesterday.|{Смешанное условн
 }
 
 
+# ───────── таблицы p (02.12): p|заголовок|строка=ответ (варианты через /);…|грань ─────────
+TYPES3_EN = {
+"tobe": ([], "p|to be · Present|I=am;you=are;he / she / it=is;we=are;they=are|0"),
+"presentsimple": ([], "p|he / she / it|work=works;watch=watches;study=studies;play=plays;go=goes;have=has|1"),
+"pronouns": ([], "p|Object pronouns|I=me;he=him;she=her;we=us;they=them|0\np|Possessive pronouns|my=mine;your=yours;her=hers;our=ours;their=theirs|1\np|Reflexive pronouns|I=myself;he=himself;she=herself;we=ourselves;they=themselves|4"),
+"possess": ([], "p|Possessive adjectives|I=my;you=your;he=his;she=her;it=its;we=our;they=their|0"),
+"plurals": ([], "p|Irregular plurals|child=children;man=men;woman=women;foot=feet;tooth=teeth;mouse=mice|3"),
+"continuous": ([], "p|-ing form|make=making;run=running;lie=lying;swim=swimming;write=writing;play=playing|2"),
+"past": ([], "p|Past Simple: -ed|play=played;stop=stopped;study=studied;live=lived;plan=planned;visit=visited|1"),
+"pastirr": ([], "p|Past Simple|go=went;see=saw;buy=bought;take=took;eat=ate;write=wrote;think=thought|0"),
+"presperf": ([], "p|Past Participle (V3)|go=gone;see=seen;write=written;take=taken;eat=eaten;break=broken;be=been|5"),
+"compare": ([], "p|Comparative · Superlative|good · comp.=better;good · sup.=the best;bad · comp.=worse;bad · sup.=the worst;far · comp.=further/farther;little · comp.=less|2"),
+"pastcont": ([], "p|was / were|I=was;you=were;he / she / it=was;we=were;they=were|0"),
+"can": ([], "p|can in other tenses|Past=could;Future=will be able to;Present Perfect=have been able to|5"),
+"passive": ([], "p|Passive: write|Present Simple=is written;Past Simple=was written;Present Perfect=has been written;Future=will be written;Present Continuous=is being written|0"),
+"reported": ([], "p|Reported speech: backshift|am / is=was;will=would;can=could;have done=had done;must=had to|0"),
+"tags": ([], "p|Question tags|It's cold, …=isn't it?;She can swim, …=can't she?;They went home, …=didn't they?;You aren't busy, …=are you?;I'm late, …=aren't I?|0"),
+}
+
+
 def merge(drill):
     """дописывает грани и задания из PLUS_EN к DRILL_EN; «+N» → номер новой грани"""
-    for plus in (PLUS_EN, TYPES2_EN):
+    for plus in (PLUS_EN, TYPES2_EN, TYPES3_EN):
       for tid, (facets, src) in plus.items():
           old_f, old_s = drill[tid]
           n = len(old_f)
           lines = []
           for ln in src.strip().splitlines():
               p = re.split(r"\|(?![^{}]*\})", ln)   # «|» внутри {ru||uk} не делит строку
-              k = {"o": 3, "s": 3, "l": 3, "u": 3, "q": 2}.get(p[0], 4)   # где в строке номер грани
+              k = {"o": 3, "s": 3, "l": 3, "u": 3, "p": 3, "q": 2}.get(p[0], 4)   # где в строке номер грани
               if p[k].startswith("+"):
                   p[k] = str(n + int(p[k][1:]))
               lines.append("|".join(p))
