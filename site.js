@@ -669,7 +669,7 @@
   }
   /* ---- морфология (morph.js, words/data/mo): «Dat. мн. — das Kind, die Kinder» в подсказке и таблица всех форм ---- */
   let moP = null; const moC = {};
-  const moGet = () => moP || (moP = new Promise(res => { const sc = document.createElement("script"); sc.src = BASE + "morph.js?v=1";
+  const moGet = () => moP || (moP = new Promise(res => { const sc = document.createElement("script"); sc.src = BASE + "morph.js?v=2";
     sc.onload = async () => { try { window.sdMorph.model.de = await (await fetch(BASE + "words/data/mo/de/model.json")).json() } catch (e) { } res(window.sdMorph || null) };
     sc.onerror = () => res(null); document.head.appendChild(sc) }));
   const moLoad = (tl, b) => moC[tl + b] || (moC[tl + b] = fetch(`${BASE}words/data/mo/${tl}/${b}.json`).then(x => x.ok ? x.json() : null).catch(() => null));

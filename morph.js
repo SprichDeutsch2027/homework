@@ -1,4 +1,4 @@
-/* Sprich-Kern · морфология DE/EN (шаг 1 плана «свой языковой движок»).
+/* Sprich-Kern · морфология DE/EN (шаг 1 плана «свой языковой движок»); RU/UK — раздел «РУССКИЙ И УКРАИНСКИЙ» ниже (HANDOFF, раздел 26).
    Правила склонения и спряжения + маленькие записи для каждого слова (что неправильное).
    В браузере — window.sdMorph, в Node — require("./morph.js").
    Записи: words/data/mo/<de|en>/m<00..ff>.json, ключ — лемма в нижнем регистре (trH % 256), значение — массив записей:
@@ -203,6 +203,133 @@
     if (/ier$|iest$/.test(l)) add(l.replace(/i(er|est)$/, "y")); if (/er$/.test(l)) { add(l.slice(0, -2)); add(l.slice(0, -1)) } if (/est$/.test(l)) { add(l.slice(0, -3)); add(l.slice(0, -2)) }
     return [...c];
   };
+
+  // ================= РУССКИЙ И УКРАИНСКИЙ (этап 1: формы для согласования в переводе и объяснениях) =================
+  /* Данные words/data/mo/<ru|uk>/ (tools/mo_slav.py, словари OpenCorpora и VESUM через pymorphy3):
+       meta.json — теги OpenCorpora, приставки парадигм (по-, наи- / най-…), окончания;
+       s000..s1ff.json — основа → номер парадигмы × 20 + частотность (zipf × 2) (или [это число, основа с ё]);
+       p00..p3f.json — парадигма → клетки [окончание, тег, приставка]; клетка 0 — начальная форма; guess.json — догадка по концу слова.
+     Форма = приставка + основа + окончание. Разбор: отрезаем каждое возможное окончание и ищем основу. */
+  M.skN = s => s.toLowerCase().replace(/ё/g, "е").replace(/[’ʼ‘`´]/g, "'");
+  const skC = {};
+  M.skMeta = (tl, load) => skC[tl] || (skC[tl] = Promise.resolve(load(tl, "meta")).then(m => { if (m) { m.uk = tl === "uk"; m.sufSet = new Set(m.suf.split("|")); m.G = m.tags.map(t => new Set(t.split(/[ ,]/))) } return m }));
+  const hex = (n, w) => n.toString(16).padStart(w, "0");
+  M.skPara = async (tl, pid, load, meta) => { const sh = await load(tl, "p" + hex(pid % (meta.np || 64), 2)); return sh && sh[pid] };
+  M.skStems = async (tl, key, load, meta) => {
+    const sh = await load(tl, "s" + hex(M.trH(key) % (meta.ns || 512), 3)); if (!sh || !Object.prototype.hasOwnProperty.call(sh, key)) return [];
+    let v = sh[key];                // число · [число, основа с ё] · список из таких
+    if (!Array.isArray(v) || typeof v[1] === "string") v = [v];
+    return v.map(r => Array.isArray(r) ? { pid: Math.floor(r[0] / 20), z: r[0] % 20 / 2, stem: r[1] } : { pid: Math.floor(r / 20), z: r % 20 / 2, stem: key });
+  };
+  const skCell = (meta, para, stem, i) => { const c = para[i]; return (meta.pre[c[2] || 0] || "") + stem + c[0] };
+  // тег клетки; в украинском словаре у инфинитива бывает потерян признак infn (бути: «VERB,impf rv_datv») — клетка 0 глагола всегда инфинитив
+  //  и единственное число не пишется (рік: «masc,gent») — дописываем sing, если у формы есть падеж, лицо или род, но нет plur
+  const UKSG = /(nomn|gent|datv|accs|ablt|loct|voct|1per|2per|3per|masc|femn|neut)/;
+  const skTag = (meta, para, i) => { const t = para[i][1]; if (!meta.uk) return [meta.tags[t], meta.G[t]];
+    let tag = meta.tags[t], add = [];
+    if (i === 0 && /^VERB/.test(tag) && !meta.G[t].has("infn")) add.push("infn");
+    if (!meta.G[t].has("plur") && !meta.G[t].has("infn") && UKSG.test(tag) && !/Pltm/.test(tag)) add.push("sing");
+    return add.length ? [tag + "," + add.join(","), new Set([...meta.G[t], ...add])] : [tag, meta.G[t]] };
+  const skMk = (meta, para, rec, i, extra) => { const [tag, gr] = skTag(meta, para, i), l = skCell(meta, para, rec.stem, 0);
+    return Object.assign({ l, f: skCell(meta, para, rec.stem, i), tag, pos: tag.split(/[ ,]/)[0], gr, z: rec.z, pid: rec.pid, i, stem: rec.stem }, extra || {}) };
+  /* словарный разбор (без правил и догадки) */
+  M.skDict = async (tl, form, load) => {
+    const meta = await M.skMeta(tl, load); if (!meta) return [];
+    const f = M.skN(form), out = [];
+    for (let pi = 0; pi < meta.pre.length; pi++) { const pre = meta.pre[pi]; if (pi && !f.startsWith(pre)) continue; const body = f.slice(pre.length);
+      for (let k = 0; k <= Math.min(meta.maxs, body.length); k++) { const suf = body.slice(body.length - k); if (!meta.sufSet.has(suf)) continue;
+        for (const rec of await M.skStems(tl, body.slice(0, body.length - k), load, meta)) { const para = await M.skPara(tl, rec.pid, load, meta); if (!para) continue;
+          for (let i = 0; i < para.length; i++) if ((para[i][2] || 0) === pi && M.skN(para[i][0]) === suf) out.push(skMk(meta, para, rec, i)) } } }
+    return out;
+  };
+  /* украинские деепричастия — по правилу от глагола (в словаре они отдельными словами): читають → читаючи, продав → продавши, умився → умившись */
+  const ukGrnd = async (f, load) => {
+    const m = /^(.+?)(чи|ши)(сь)?$/.exec(f); if (!m) return [];
+    const refl = !!m[3], v = m[2] === "чи" ? m[1] + "ть" + (refl ? "ся" : "") : m[1] + (refl ? "ся" : "");
+    const need = m[2] === "чи" ? ["plur", "3per"] : ["masc", "past"];
+    return (await M.skDict("uk", v, load)).filter(a => a.pos === "VERB" && need.every(g => a.gr.has(g)) && (m[2] === "ши" || a.gr.has("pres") || a.gr.has("futr")))
+      .map(a => Object.assign({}, a, { f, tag: "GRND," + (a.gr.has("perf") ? "perf" : "impf") + (m[2] === "чи" ? " pres" : " past"), pos: "GRND", gr: new Set(["GRND", a.gr.has("perf") ? "perf" : "impf", m[2] === "чи" ? "pres" : "past"]), rule: "grnd" }));
+  };
+  M.ukGerunds = forms => {          // формы глагола → его деепричастия
+    const out = new Set();
+    for (const x of forms) { const g = x.gr;
+      if (g.has("VERB") && g.has("plur") && g.has("3per") && g.has("pres")) { const m = /^(.+)ть(ся)?$/.exec(x.f); if (m) out.add(m[1] + "чи" + (m[2] ? "сь" : "")) }
+      if (g.has("VERB") && g.has("masc") && g.has("past")) { const m = /^(.+?)(ся)?$/.exec(x.f); out.add(m[1] + "ши" + (m[2] ? "сь" : "")) } }
+    return [...out];
+  };
+  /* догадка для слова, которого нет в словаре: самый длинный известный конец формы → парадигма и клетка */
+  M.skGuess = async (tl, form, load) => {
+    const meta = await M.skMeta(tl, load), G = meta && await load(tl, "guess"); if (!G) return [];
+    const f = M.skN(form);
+    for (let L = Math.min(5, f.length - 1); L >= 2; L--) { const g = G[f.slice(-L)]; if (!g) continue;
+      const para = await M.skPara(tl, g[0], load, meta); if (!para) continue; const c = para[g[1]], suf = M.skN(c[0]), pre = meta.pre[c[2] || 0] || "";
+      if (!f.endsWith(suf) || !f.startsWith(pre) || f.length - suf.length - pre.length < 2) continue;
+      return [skMk(meta, para, { pid: g[0], z: 0, stem: f.slice(pre.length, f.length - suf.length) }, g[1], { guess: g[2] })] }
+    return [];
+  };
+  /* разбор формы: [{l начальная форма, f, tag, pos, gr (граммемы), z, guess?}] — сначала частые слова */
+  M.skAnalyze = async (tl, form, load) => {
+    const f = M.skN(form).trim(); if (!f) return [];
+    let out = await M.skDict(tl, f, load);
+    const meta = await M.skMeta(tl, load), ex = meta && meta.ext && Object.prototype.hasOwnProperty.call(meta.ext, f) ? meta.ext[f] : null;
+    if (ex) for (const t of ex.split("|")) out.push({ l: f, f, tag: t, pos: t, gr: new Set([t]), z: 5, i: 0, ext: 1 });     // неизменяемые слова, которых нет в словаре (ще, вже, теж)
+    if (tl === "uk" && /(чи|ши)(сь)?$/.test(f)) out = out.concat(await ukGrnd(f, load));
+    if (!out.length && f.includes("-")) {       // кто-нибудь, будь-що — словарь знает многие; иначе разбираем последнюю часть
+      const parts = f.split("-"), head = parts.slice(0, -1).join("-") + "-";
+      out = (await M.skAnalyze(tl, parts[parts.length - 1], load)).map(a => Object.assign({}, a, { l: head + a.l, f: head + a.f, part: 1 }));
+    }
+    if (!out.length) out = await M.skGuess(tl, f, load);
+    const yo = /ё/.test(form.toLowerCase());
+    const seen = new Set();
+    return out.filter(a => { const k = a.l + "|" + a.tag + "|" + a.f; if (seen.has(k)) return false; seen.add(k); return true })
+      .sort((a, b) => (b.z - a.z) || ((yo && /ё/.test(b.f)) - (yo && /ё/.test(a.f))) || (a.i - b.i));
+  };
+  /* все формы слова: [{l, pos, tag (лексемы), forms:[{f, tag, gr}]}] */
+  M.skLexeme = async (tl, lemma, load) => {
+    const meta = await M.skMeta(tl, load); if (!meta) return [];
+    const L = M.skN(lemma), out = [], seen = new Set();
+    for (const a of await M.skDict(tl, L, load)) { if (a.i !== 0 || M.skN(a.l) !== L) continue; const key = a.pid + "|" + a.stem; if (seen.has(key)) continue; seen.add(key);
+      const para = await M.skPara(tl, a.pid, load, meta);
+      const forms = para.map((c, i) => { const [tag, gr] = skTag(meta, para, i); return { f: skCell(meta, para, a.stem, i), tag, gr, t0: meta.tags[c[1]] } });
+      if (tl === "uk" && (a.pos === "INFN" || a.pos === "VERB")) for (const g of M.ukGerunds(forms)) forms.push({ f: g, tag: /чи(сь)?$/.test(g) ? "GRND pres" : "GRND past", gr: new Set(["GRND", /чи(сь)?$/.test(g) ? "pres" : "past"]) });
+      out.push({ l: a.l, pos: a.pos, tag: a.tag, z: a.z, forms }) }
+    return out.sort((a, b) => b.z - a.z);
+  };
+  /* обратно: начальная форма + признаки → форма. want — граммемы OpenCorpora («ablt plur», «femn past», «1per sing futr»)
+     или объект {case: "ins", num: "pl", gen: "f", per: 1, tense: "past", pos: "NOUN"}. Возвращает самую обычную форму (без «V-…», устаревших, ошибочных) или null. */
+  const SKW = { anim: { y: "anim", n: "inan", 1: "anim", 0: "inan" }, case: { nom: "nomn", gen: "gent", dat: "datv", acc: "accs", ins: "ablt", loc: "loct", voc: "voct" }, num: { sg: "sing", pl: "plur" }, gen: { m: "masc", f: "femn", n: "neut" },
+    per: { 1: "1per", 2: "2per", 3: "3per" }, tense: { past: "past", pres: "pres", fut: "futr" } };
+  M.skWant = w => typeof w === "string" ? w.split(/[ ,]+/).filter(Boolean) : Object.entries(w).filter(([k]) => k !== "pos").map(([k, v]) => (SKW[k] || {})[v] || v);
+  const SKCAT = [["anim", "inan"], ["sing", "plur"], ["masc", "femn", "neut", "ms-f"]];
+  M.skInflect = async (tl, lemma, want, load, all) => {
+    const W = M.skWant(want), pos = typeof want === "object" && want.pos, alt = { gent: ["gen1"], loct: ["loc1"], accs: ["acc1"] };
+    // признак есть у формы, или эта категория у формы вообще не различается (укр. ед. ч. не пишется; одушевлённость важна только в вин. п.)
+    const has = (gr, g) => gr.has(g) || gr.has(g.toLowerCase()) || (alt[g] || []).some(x => gr.has(x)) || SKCAT.some(c => c.includes(g) && !c.some(x => gr.has(x)));
+    const odd = t => /V-|Infr|Arch|Erro|Dist|Slng|Litr|Abbr|alt|Cmp2/.test(t);
+    for (const lx of await M.skLexeme(tl, lemma, load)) { if (pos && lx.pos !== pos && !(pos === "VERB" && lx.pos === "INFN")) continue;
+      let ok = lx.forms.filter(x => W.every(g => has(x.gr, g))); if (!ok.length) continue;
+      // вин. п. м. р. у прилагательных: неодуш. = им. п., одуш. = род. п. (в украинских тегах одушевлённость потеряна)
+      const an = W.includes("anim") ? "gent" : W.includes("inan") ? "nomn" : null;
+      if (an && W.includes("accs") && new Set(ok.map(x => x.f)).size > 1) { const same = lx.forms.filter(x => x.gr.has(an) && [...x.gr].filter(g => /^(masc|femn|neut|plur|sing)$/.test(g)).every(g => ok[0].gr.has(g))).map(x => x.f);
+        const k = ok.filter(x => same.includes(x.f)); if (k.length) ok = k }
+      const fs = new Set(ok.map(x => x.f));
+      const score = x => (odd(x.tag) ? -10 : 0) + (tl === "uk" ? (/сь$/.test(x.f) && fs.has(x.f.slice(0, -2) + "ся") ? -2 : 0)     // відбулася, не відбулась
+        + (x.gr.has("infn") && /ть(ся|сь)?$/.test(x.f) ? -2 : 0)                                       // бути, не буть
+        + (x.gr.has("loct") && /(ові|еві|єві)$/.test(x.f) ? -1 : 0)                                    // у році, не у рокові
+        + (/м(ся|сь)?$/.test(x.f) && [...fs].some(y => y !== x.f && /мо(ся|сь)?$/.test(y)) ? -1 : 0) : 0);   // будемо, не будем
+      ok.sort((a, b) => score(b) - score(a));
+      return all ? [...new Set(ok.map(x => x.f))] : ok[0].f }
+    return null;
+  };
+  /* подпись признаков на родном языке ученика: «твор. п., мн. ч.» / «оруд. в., мн.» */
+  const SKL = {
+    ru: { NOUN: "сущ.", ADJF: "прил.", ADJS: "кратк. прил.", COMP: "сравн. ст.", VERB: "глагол", INFN: "инфинитив", PRTF: "причастие", PRTS: "кратк. причастие", GRND: "деепричастие", NUMR: "числит.", ADVB: "нареч.", NPRO: "местоим.", PREP: "предлог", CONJ: "союз", PRCL: "частица",
+      nomn: "им. п.", gent: "род. п.", gen1: "род. п.", gen2: "род. п. (2)", datv: "дат. п.", accs: "вин. п.", acc2: "вин. п. (2)", ablt: "твор. п.", loct: "предл. п.", loc1: "предл. п.", loc2: "местн. п.", voct: "зват.",
+      sing: "ед. ч.", plur: "мн. ч.", masc: "м. р.", femn: "ж. р.", neut: "ср. р.", "1per": "1 л.", "2per": "2 л.", "3per": "3 л.", past: "прош.", pres: "наст.", futr: "буд.", impr: "повел.", perf: "сов. в.", impf: "несов. в.", pssv: "страд.", actv: "действ.", Supr: "превосх." },
+    uk: { NOUN: "ім.", ADJF: "прикм.", ADJS: "коротк. прикм.", COMP: "вищ. ст.", VERB: "дієслово", INFN: "інфінітив", PRTF: "дієприкм.", PRTS: "коротк. дієприкм.", GRND: "дієприсл.", NUMR: "числ.", ADVB: "присл.", NPRO: "займ.", PREP: "прийм.", CONJ: "спол.", PRCL: "част.",
+      nomn: "наз. в.", gent: "род. в.", gen1: "род. в.", gen2: "род. в. (2)", datv: "дав. в.", accs: "знах. в.", acc2: "знах. в. (2)", ablt: "оруд. в.", loct: "місц. в.", loc1: "місц. в.", loc2: "місц. в. (2)", voct: "клич. в.",
+      sing: "одн.", plur: "мн.", masc: "ч. р.", femn: "ж. р.", neut: "с. р.", "1per": "1 ос.", "2per": "2 ос.", "3per": "3 ос.", past: "мин.", pres: "теп.", futr: "майб.", impr: "наказ.", perf: "док.", impf: "недок.", pssv: "пас.", actv: "акт.", Supr: "найвищ." } };
+  M.skLabel = (tag, lang) => { const L = SKL[lang] || SKL.uk; return tag.split(/[ ,]/).map(g => L[g]).filter(Boolean).join(", ") };
 
   // ================= ПОДПИСИ ДЛЯ УЧЕНИКА =================
   const LBL = {
