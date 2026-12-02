@@ -111,7 +111,7 @@ function gdSay(d) {
   if (d[0] === "m") return d[3] === "1" ? d[1] : d[3] === "2" ? d[2] : d[3] === "12" ? d[1] + " " + d[2] : "";
   if (d[0] === "t") return d[3][0];
   if (d[0] === "u") return d[2][0];
-  if (d[0] === "l") return gdFillG(d[1], d[2].map(a => a.split("/")[0]));
+  if (d[0] === "l") return gdFillG(d[1].replace(/___\s*\([^()]*\)/g, "___"), d[2].map(a => a.split("/")[0]));   // подсказка в скобках не звучит
   if (d[0] === "d") return (d[1] + " " + d[2][d[3]]).replace(/\{[^{}]*\|\|[^{}]*\}/g, "").replace(/\s*;\s*/g, " ").trim();
   return "";
 }

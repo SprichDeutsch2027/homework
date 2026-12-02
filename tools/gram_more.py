@@ -749,3 +749,7 @@ EN_MORE = [
     ["If I spoke French, I ___ that job last year.", ["would get", "would have got", "got"], 1, "результат в прошлом → would have got", "результат у минулому → would have got"],
     ["If she ___ the train, she'd be at home now.", ["caught", "had caught", "catches"], 1, "условие в прошлом → had caught", "умова в минулому → had caught"]]),
 ]
+
+# новые темы (план, раздел 5): tools/gram_new_de.py, tools/gram_new_en.py
+from gram_new_de import NEW_DE
+DE_MORE += NEW_DE

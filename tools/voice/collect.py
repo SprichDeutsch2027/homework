@@ -47,7 +47,7 @@ def drill_say(d):
     if d[0] == "t": return d[3][0]
     if d[0] == "u": return d[2][0]
     if d[0] == "l":
-        s = d[1]
+        s = re.sub(r"___\s*\([^()]*\)", "___", d[1])      # подсказка в скобках после пропуска не звучит
         for a in d[2]: s = s.replace("___", a.split("/")[0], 1)
         return s
     return ""                                    # x, s, q — без озвучки

@@ -788,3 +788,6 @@ b.dif{color:#d32f2f;text-decoration:underline;text-decoration-thickness:2px;text
 .gbbtns{display:flex;gap:10px;justify-content:center;margin-bottom:10px}.gbb{flex:1;max-width:220px;min-height:56px;font-size:18px;border-radius:14px;border:2px solid var(--line);background:#fff}
 .gbok{border-color:var(--ok);color:#0B7A50}.gbno{border-color:var(--bad);color:#B4233A}
 @media (prefers-reduced-motion: reduce){.gbcard,.gbtime i{transition:none}}
+/* тема грамматики: длинный заголовок и кнопки Тренировка/Блиц переносятся на узком экране */
+.grtopic .rdhead{flex-wrap:wrap}.grtopic .rdhead .rdt{flex:1 1 60%;min-width:0;overflow-wrap:anywhere}
+@media (max-width:520px){.grtopic .rdhead .grdlink{margin-left:0}.grtopic .rdhead .rdt{flex-basis:calc(100% - 90px)}}
