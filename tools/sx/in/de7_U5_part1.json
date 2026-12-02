@@ -1,0 +1,65 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de7_U5_part1_0",
+   "s": "Bist du am Morgen müde?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de7_U5_part1_1",
+   "s": "Kaufst du oft Cola?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de7_U5_part1_2",
+   "s": "Wann hast du heute Pause?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de7_U5_part1_3",
+   "s": "Brauchst du im Café WLAN?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de7_U5_part1_4",
+   "s": "Frau Schmidt kommt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de7_U5_part1_5",
+   "s": "Clara arbeitet hier.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de7_U5_part1_6",
+   "s": "Was darf's sein?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de7_U5_part1_7",
+   "s": "Wer macht zu Hause Kaffee?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de7_U5_part1_8",
+   "s": "Was trinkst du am Abend?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de7_U5_part1_9",
+   "s": "Was bestellst du gern?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de7_U5_part1_10",
+   "s": "Wer zahlt im Café?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de7_U5_part1_11",
+   "s": "Du oder dein Freund?",
+   "src": "part1.html"
+  }
+ ]
+}

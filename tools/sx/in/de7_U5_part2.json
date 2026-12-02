@@ -1,0 +1,45 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de7_U5_part2_0",
+   "s": "Wir sind heute im Café.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de7_U5_part2_1",
+   "s": "Einen Kaffee, bitte!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de7_U5_part2_2",
+   "s": "Ali: Hallo Max, hier ist Ali!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de7_U5_part2_3",
+   "s": "Ich habe Kuchen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de7_U5_part2_4",
+   "s": "Ali: Nein, Kuchen!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de7_U5_part2_5",
+   "s": "Was darf's sein?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de7_U5_part2_6",
+   "s": "Ali: Mit Milch und Zucker?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de7_U5_part2_7",
+   "s": "Du bekommst den Kuchen.",
+   "src": "part2.html"
+  }
+ ]
+}
