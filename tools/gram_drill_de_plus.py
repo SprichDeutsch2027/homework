@@ -707,6 +707,510 @@ e|Gebe mir das Buch!|Gebe|Gib|+5"""),
 }
 
 
+# ───────────────────────── A2 ─────────────────────────
+PLUS_DE.update({
+"dativ": ([
+  ("antworten · gratulieren · schmecken · passen", "Ещё глаголы с Dativ: antworten, gratulieren, schmecken, passen, fehlen, glauben, folgen: Ich glaube dir.", "Ще дієслова з Dativ: antworten, gratulieren, schmecken, passen, fehlen, glauben, folgen: Ich glaube dir."),
+  ("den Kindern · den Autos", "⚠ Dativ мн. ч. — существительное тоже получает -n: den Kindern, den Freunden; кроме -s и -n: den Autos, den Frauen.", "⚠ Dativ множини — іменник теж отримує -n: den Kindern, den Freunden; крім -s і -n: den Autos, den Frauen."),
+  ("dem Kind das Buch · es ihm", "Порядок: сначала Dat., потом Akk. (Ich gebe dem Kind das Buch); местоимение Akk. — вперёд: Ich gebe es ihm.", "Порядок: спершу Dat., потім Akk. (Ich gebe dem Kind das Buch); займенник Akk. — уперед: Ich gebe es ihm."),
+  ("nach Hause ↔ zu Hause", "⚠ nach Hause — домой (куда?), zu Hause — дома (где?).", "⚠ nach Hause — додому (куди?), zu Hause — вдома (де?)."),
+  ("nach Wien · in die Schweiz · zu Anna", "⚠ Куда: nach + город / страна без артикля; in die / in den + страна с артиклем; zu + человек или учреждение.", "⚠ Куди: nach + місто / країна без артикля; in die / in den + країна з артиклем; zu + людина чи установа."),
+  ("aus ↔ von", "⚠ aus — изнутри и откуда родом (aus der Tasche, aus Polen); von — от человека, с поверхности (von meiner Mutter, vom Tisch).", "⚠ aus — зсередини й звідки родом (aus der Tasche, aus Polen); von — від людини, з поверхні (von meiner Mutter, vom Tisch)."),
+  ("gegenüber · außer · ab", "Тоже с Dativ: gegenüber (часто после слова: dem Bahnhof gegenüber), außer (кроме), ab (с: ab dem 1. Mai).", "Теж із Dativ: gegenüber (часто після слова: dem Bahnhof gegenüber), außer (крім), ab (з: ab dem 1. Mai)."),
+  ("Es tut mir leid · Wie geht es dir?", "Устойчивые с Dativ: Es tut mir leid. Wie geht es dir / Ihnen? Ist dir kalt?", "Сталі вирази з Dativ: Es tut mir leid. Wie geht es dir / Ihnen? Ist dir kalt?")], """
+g|Wir fahren ___ dem Auto.|mit|—|0
+e|Seit ein Jahr lerne ich Deutsch.|ein|einem|0
+g|Ich spreche mit ___ Kollegin.|der|die|1
+e|Sie spielt mit das Kind.|das|dem|1
+g|Ich komme gerade ___ Arzt.|vom|von|2
+g|Er ist ___ Friseur.|beim|bei|2
+e|Wir gehen zum Party.|zum|zur|2
+g|Die Tasche gehört ___ Frau dort.|der|die|3
+e|Hilf den Mann!|den|dem|3
+g|Bitte antworte ___!|mir|ich|+0
+g|Wir gratulieren ___ zum Geburtstag.|dir|du|+0
+g|Schmeckt ___ die Suppe?|dir|du|+0
+g|Die Hose passt ___ nicht.|mir|ich|+0
+e|Ich glaube dich nicht.|dich|dir|+0
+e|Du fehlst mich sehr.|mich|mir|+0
+g|Ich spiele mit den ___.|Kindern|Kinder|+1
+g|Er hilft seinen ___.|Freunden|Freunde|+1
+g|Wir fahren mit den ___.|Autos|Autos|+1
+g|Ich spreche mit den ___.|Frauen|Frauen|+1
+e|Sie spielt mit ihren Hunde.|Hunde|Hunden|+1
+e|Ich wohne bei meinen Eltern und Geschwister.|Geschwister|Geschwistern|+1
+g|Kannst du ___ das Salz geben?|mir|ich|+2
+o|Ich|gebe dem Kind das Buch.|+2
+o|Ich|gebe es dem Kind.|+2
+o|Ich|gebe es ihm.|+2
+o|Er|zeigt mir die Stadt.|+2
+o|Er|zeigt sie mir.|+2
+g|Ich gehe jetzt ___ Hause.|nach|—|+3
+g|Heute Abend bin ich ___ Hause.|zu|—|+3
+g|Kommst du heute früh ___ Hause?|nach|—|+3
+g|Ich arbeite oft ___ Hause.|zu|—|+3
+e|Ich fahre jetzt zu Hause.|zu|nach|+3
+e|Bist du heute Abend nach Hause?|nach|zu|+3
+g|Wir fliegen ___ Spanien.|nach|—|+4
+g|Ich fahre ___ Schweiz.|in die|—|+4
+g|Ich gehe heute ___ Anna.|zu|—|+4
+g|Morgen fahre ich ___ Berlin.|nach|—|+4
+e|Ich fahre nach meiner Oma.|nach|zu|+4
+e|Wir fahren nach die Türkei.|nach|in|+4
+g|Er kommt ___ Polen.|aus|—|+5
+g|Das Geschenk ist ___ meiner Mutter.|von|—|+5
+g|Nimm die Tasse ___ Tisch!|vom|von|+5
+g|Sie nimmt das Handy ___ der Tasche.|aus|—|+5
+e|Ich habe eine E-Mail aus meinem Chef.|aus|von|+5
+e|Er kommt von der Ukraine.|von|aus|+5
+g|Die Apotheke ist dem Bahnhof ___.|gegenüber|—|+6
+g|Alle kommen ___ Paul.|außer|—|+6
+g|___ dem 1. Mai ist das Café offen.|Ab|—|+6
+g|Gegenüber ___ Kino ist ein Park.|dem|das|+6
+e|Alle außer mich haben Zeit.|mich|mir|+6
+e|Gegenüber die Schule wohnt mein Freund.|die|der|+6
+g|Es tut ___ leid.|mir|ich|+7
+g|Wie geht es ___, Frau Lang?|Ihnen|Sie|+7
+g|Wie geht es ___, Tom?|dir|du|+7
+g|Ist ___ kalt, Kinder?|euch|ihr|+7
+e|Es tut mich leid.|mich|mir|+7
+e|Wie geht es du?|du|dir|+7"""),
+
+"perfekt": ([
+  ("gebracht · gedacht · gewusst", "⚠ Смешанные: ge-…-t, но корень меняется: bringen → gebracht, denken → gedacht, wissen → gewusst, kennen → gekannt.", "⚠ Змішані: ge-…-t, але корінь змінюється: bringen → gebracht, denken → gedacht, wissen → gewusst, kennen → gekannt."),
+  ("bleiben · passieren · werden → sein", "⚠ С sein и без движения: bleiben, sein, werden, passieren, begegnen: Ich bin zu Hause geblieben. Was ist passiert?", "⚠ Із sein і без руху: bleiben, sein, werden, passieren, begegnen: Ich bin zu Hause geblieben. Was ist passiert?"),
+  ("habe das Auto gefahren", "⚠ fahren с объектом (Akk.) — haben: Ich habe das Auto gefahren; без объекта — sein: Ich bin nach Wien gefahren.", "⚠ fahren з об'єктом (Akk.) — haben: Ich habe das Auto gefahren; без об'єкта — sein: Ich bin nach Wien gefahren."),
+  ("habe arbeiten müssen", "Модальный глагол с инфинитивом в Perfekt — два инфинитива: Ich habe arbeiten müssen (не «gemusst»). В речи чаще: ich musste arbeiten.", "Модальне дієслово з інфінітивом у Perfekt — два інфінітиви: Ich habe arbeiten müssen (не «gemusst»). У мові частіше: ich musste arbeiten."),
+  ("…, weil ich … gesehen habe", "В придаточном haben / sein — в самом конце: …, weil ich ihn gesehen habe; …, dass er gekommen ist.", "У підрядному haben / sein — у самому кінці: …, weil ich ihn gesehen habe; …, dass er gekommen ist."),
+  ("bin gewesen · habe gehabt", "sein → ich bin gewesen, haben → ich habe gehabt (в речи чаще ich war, ich hatte).", "sein → ich bin gewesen, haben → ich habe gehabt (у мові частіше ich war, ich hatte).")], """
+g|Wir ___ lange Deutsch gelernt.|haben|haben|0
+e|Ich bin gestern ein Buch gelesen.|bin|habe|0
+g|Der Zug ___ pünktlich angekommen.|ist|sein|1
+e|Wir haben nach Berlin geflogen.|haben|sind|1
+g|Was hast du am Wochenende ___?|gemacht|machen|2
+g|Ich habe dich lange nicht ___.|gesehen|sehen|2
+e|Ich habe Brot gekaufen.|gekaufen|gekauft|2
+g|Wir haben gestern lange ___.|telefoniert|telefonieren|3
+e|Ich habe das Wort nicht geverstanden.|geverstanden|verstanden|3
+g|Hast du schon ___?|eingekauft|einkaufen|4
+e|Er hat mich angeruft.|angeruft|angerufen|4
+g|Ich habe dir Blumen ___.|gebracht|bringen|+0
+g|Ich habe oft an dich ___.|gedacht|denken|+0
+g|Das habe ich nicht ___.|gewusst|wissen|+0
+g|Wir haben ihn gut ___.|gekannt|kennen|+0
+e|Er hat den Kuchen gebringt.|gebringt|gebracht|+0
+e|Ich habe das nicht gewisst.|gewisst|gewusst|+0
+g|Ich ___ gestern zu Hause geblieben.|bin|sein|+1
+g|Was ___ passiert?|ist|sein|+1
+g|Er ___ Lehrer geworden.|ist|sein|+1
+g|Ich ___ ihm im Park begegnet.|bin|sein|+1
+e|Was hat passiert?|hat|ist|+1
+e|Wir haben lange im Café geblieben.|haben|sind|+1
+g|Ich ___ das Auto in die Garage gefahren.|habe|haben|+2
+g|Wir ___ mit dem Auto nach Prag gefahren.|sind|sein|+2
+g|Er ___ seinen Sohn zur Schule gefahren.|hat|haben|+2
+g|Ich ___ gestern viel Rad gefahren.|bin|sein|+2
+e|Mein Vater ist früher einen Bus gefahren.|ist|hat|+2
+e|Ich habe mit dem Zug nach Köln gefahren.|habe|bin|+2
+g|Ich habe gestern lange arbeiten ___.|müssen|müssen|+3
+g|Er hat nicht kommen ___.|können|können|+3
+g|Wir haben nicht so lange bleiben ___.|wollen|wollen|+3
+e|Ich habe arbeiten gemusst.|gemusst|müssen|+3
+e|Sie hat nicht schlafen gekonnt.|gekonnt|können|+3
+o|Ich|habe gestern lange warten müssen.|+3
+g|Ich bin müde, weil ich schlecht geschlafen ___.|habe|haben|+4
+g|Ich weiß, dass er schon gekommen ___.|ist|sein|+4
+g|Sie fragt, ob ich das Buch gelesen ___.|habe|haben|+4
+o|Ich bin froh,|dass du mich angerufen hast.|+4
+o|Er ist müde,|weil er lange gearbeitet hat.|+4
+o|Ich weiß nicht,|wo ich meinen Schlüssel gelassen habe.|+4
+g|Wo ___ du gestern gewesen?|bist|sein|+5
+g|Ich habe keine Zeit ___.|gehabt|haben|+5
+g|Wir sind letztes Jahr in Rom ___.|gewesen|sein|+5
+g|Hast du Glück ___?|gehabt|haben|+5
+e|Ich habe krank gewesen.|habe|bin|+5
+e|Er ist viel Arbeit gehabt.|ist|hat|+5"""),
+
+"weil": ([
+  ("Ich glaube, dass …", "dass — после глаголов мнения и знания: glauben, denken, hoffen, wissen, finden: Ich hoffe, dass du kommst.", "dass — після дієслів думки й знання: glauben, denken, hoffen, wissen, finden: Ich hoffe, dass du kommst."),
+  ("…, weil er angerufen hat", "⚠ В конце придаточного — всё сказуемое: отделяемый глагол слитно (…, weil ich früh aufstehe), Perfekt — Partizip + haben/sein.", "⚠ У кінці підрядного — весь присудок: відокремлюване дієслово разом (…, weil ich früh aufstehe), Perfekt — Partizip + haben/sein."),
+  ("bevor · bis · seit", "Союзы времени: bevor — прежде чем, bis — пока не / до тех пор, seit — с тех пор как. Глагол — в конец.", "Сполучники часу: bevor — перш ніж, bis — поки не / доти, seit — відтоді як. Дієслово — в кінець."),
+  ("wenn ↔ ob", "⚠ «ли» — ob (Ich weiß nicht, ob er kommt); «если» — wenn (Wenn du Zeit hast, …).", "⚠ «чи» — ob (Ich weiß nicht, ob er kommt); «якщо» — wenn (Wenn du Zeit hast, …)."),
+  ("damit", "damit — «чтобы», когда у частей разные подлежащие: Ich spreche langsam, damit du mich verstehst.", "damit — «щоб», коли в частинах різні підмети: Ich spreche langsam, damit du mich verstehst.")], """
+g|Er sagt, dass er keine Zeit ___.|hat|haben|0
+g|Ich lerne viel, weil ich die Prüfung bestehen ___.|will|wollen|3
+e|Er isst viel, weil er keinen Hunger hat.|weil|obwohl|1
+o|Weil ich krank bin,|bleibe ich heute zu Hause.|2
+o|Obwohl es kalt ist,|gehen wir schwimmen.|2
+o|Ich weiß,|dass du gut Deutsch sprechen kannst.|3|dass du Deutsch gut sprechen kannst.
+g|Ich hoffe, ___ du bald kommst.|dass|—|+0
+g|Ich finde, ___ das Essen gut schmeckt.|dass|—|+0
+g|Wir wissen, ___ Deutsch nicht leicht ist.|dass|—|+0
+e|Ich denke, ob er recht hat.|ob|dass|+0
+e|Ich glaube, weil sie Ärztin ist.|weil|dass|+0
+o|Ich hoffe,|dass es morgen nicht regnet.|+0
+g|Ich bin müde, weil ich jeden Tag früh ___.|aufstehe|aufstehen|+1
+g|Er ist glücklich, weil seine Freundin ___.|angerufen hat|anrufen|+1
+g|Ich weiß nicht, wann der Zug ___.|ankommt|ankommen|+1
+g|Sag mir, wenn du ___.|zurückkommst|zurückkommen|+1
+o|Sie ist froh,|weil sie die Prüfung bestanden hat.|+1
+o|Ich rufe dich an,|wenn ich in Wien ankomme.|+1
+g|___ ich frühstücke, dusche ich.|Bevor|—|+2
+g|Warte hier, ___ ich zurückkomme.|bis|—|+2
+g|___ ich in Wien wohne, lerne ich Deutsch.|Seit|—|+2
+g|Ich putze die Zähne, ___ ich ins Bett gehe.|bevor|—|+2
+e|Wir warten, seit der Bus kommt.|seit|bis|+2
+o|Bevor ich esse,|wasche ich mir die Hände.|+2
+g|Ich weiß nicht, ___ er heute kommt.|ob|—|+3
+g|___ du Hunger hast, iss etwas!|Wenn|—|+3
+g|Kannst du mir sagen, ___ der Laden offen ist?|ob|—|+3
+g|Ich komme, ___ ich Zeit habe.|wenn|—|+3
+e|Ich frage ihn, wenn er mitkommt.|wenn|ob|+3
+e|Ob es regnet, bleibe ich zu Hause.|Ob|Wenn|+3
+g|Ich spreche langsam, ___ du mich verstehst.|damit|—|+4
+g|Er gibt ihr Geld, ___ sie ein Ticket kauft.|damit|—|+4
+g|Mach das Fenster zu, damit es nicht so kalt ___.|ist|sein|+4
+o|Ich schreibe die Adresse auf,|damit ich sie nicht vergesse.|+4
+e|Wir fahren früh los, dass wir pünktlich sind.|dass|damit|+4
+e|Ich erkläre es noch einmal, damit du es verstehen.|verstehen|verstehst|+4"""),
+
+"pronomen": ([
+  ("Ich gebe es dir.", "Два местоимения: сначала Akk., потом Dat.: Ich gebe es dir. Er zeigt sie mir.", "Два займенники: спершу Akk., потім Dat.: Ich gebe es dir. Er zeigt sie mir."),
+  ("es regnet · es gibt", "⚠ es без смысла «оно»: Es regnet. Es gibt … Wie geht es dir? Es ist spät. Без es нельзя.", "⚠ es без значення «воно»: Es regnet. Es gibt … Wie geht es dir? Es ist spät. Без es не можна."),
+  ("jemand · niemand · etwas · nichts", "Неопределённые: jemand (кто-то), niemand (никто), etwas (что-то), nichts (ничего); с niemand / nichts второго nicht нет.", "Неозначені: jemand (хтось), niemand (ніхто), etwas (щось), nichts (нічого); з niemand / nichts другого nicht немає."),
+  ("einen · keinen · welche", "Вместо существительного: Hast du einen Stift? — Ja, ich habe einen / Nein, keinen. Ein Auto? — Keins. Äpfel? — Ja, es gibt welche.", "Замість іменника: Hast du einen Stift? — Ja, ich habe einen / Nein, keinen. Ein Auto? — Keins. Äpfel? — Ja, es gibt welche."),
+  ("Der ist nett!", "В разговоре вместо er / sie / es — der / die / das, особенно в начале: Kennst du Tom? — Ja, der ist nett. Den kenne ich.", "У розмові замість er / sie / es — der / die / das, особливо на початку: Kennst du Tom? — Ja, der ist nett. Den kenne ich."),
+  ("ihn · ihm · ihr · ihnen · Ihnen", "⚠ Похожие формы: ihn — его (Akk.), ihm — ему, ihr — ей, ihnen — им, Ihnen — Вам.", "⚠ Схожі форми: ihn — його (Akk.), ihm — йому, ihr — їй, ihnen — їм, Ihnen — Вам.")], """
+g|Ich liebe ___.|dich|du|0
+e|Ich kenne er nicht.|er|ihn|0
+g|Ich schreibe ___ eine E-Mail.|ihm|er|1
+e|Gib mich bitte das Salz!|mich|mir|1
+g|Das Essen schmeckt ___ sehr gut.|mir|ich|2
+e|Gefällt dich das Kleid?|dich|dir|2
+g|Ich warte auf ___.|dich|du|3
+e|Er fährt ohne mir.|mir|mich|3
+g|Wo ist mein Buch? Gib ___ ___ bitte!|es … mir|—|+0
+g|Das Foto? Ich schicke ___ dir.|es|es|+0
+g|Die Fotos? Ich zeige ___ dir morgen.|sie|sie|+0
+o|Ich|gebe es dir morgen.|+0
+o|Kannst|du es mir zeigen?|+0
+o|Er|schenkt ihn ihr.|+0
+g|___ regnet schon den ganzen Tag.|Es|—|+1
+g|Im Park gibt ___ einen See.|es|—|+1
+g|Wie geht ___ dir?|es|—|+1
+g|Heute ist ___ sehr windig.|es|—|+1
+e|Er regnet heute.|Er|Es|+1
+e|Hier gibt sie viele Cafés.|sie|es|+1
+g|Ist ___ da? — Nein, niemand.|jemand|—|+2
+g|Ich habe ___ für dich. Ein Geschenk!|etwas|—|+2
+g|Ich weiß ___. Ich bin neu hier.|nichts|—|+2
+g|___ hat angerufen. Ich weiß nicht, wer.|Jemand|—|+2
+e|Niemand nicht weiß das.|nicht|—|+2
+o|Hast|du etwas gehört?|+2
+g|Hast du einen Stift? — Ja, ich habe ___.|einen|—|+3
+g|Hast du ein Auto? — Nein, ich habe ___.|keins/keines|—|+3
+g|Brauchst du eine Tüte? — Nein, ich habe schon ___.|eine|—|+3
+g|Gibt es noch Äpfel? — Ja, es gibt noch ___.|welche|—|+3
+e|Hast du einen Schirm? — Nein, ich habe kein.|kein|keinen|+3
+e|Haben wir noch Eier? — Ja, wir haben noch sie.|sie|welche|+3
+g|Kennst du Tom? — Ja, ___ ist sehr nett.|der|—|+4
+g|Wie findest du die Jacke? — ___ ist super!|Die|—|+4
+g|Siehst du das Haus? ___ gehört meinem Onkel.|Das|—|+4
+g|Kennst du Lisa? — Ja, ___ kenne ich gut.|die|—|+4
+e|Kennst du den Film? — Ja, das ist toll.|das|der|+4
+o|Der Kuchen?|Den habe ich selbst gemacht.|+4
+g|Ich sehe Paul und gebe ___ das Buch.|ihm|er|+5
+g|Ich sehe Paul und rufe ___.|ihn|er|+5
+g|Ich sehe Anna und helfe ___.|ihr|sie|+5
+g|Die Kinder warten. Ich bringe ___ Wasser.|ihnen|sie|+5
+e|Ich danke ihn für die Hilfe.|ihn|ihm|+5
+e|Frau Kim, ich gebe ihnen meine Nummer.|ihnen|Ihnen|+5"""),
+
+"reflexiv": ([
+  ("sich beeilen · sich erholen", "Только с sich: sich beeilen, sich erholen, sich erkälten, sich verlieben, sich bedanken — без sich нельзя.", "Лише з sich: sich beeilen, sich erholen, sich erkälten, sich verlieben, sich bedanken — без sich не можна."),
+  ("mich waschen ↔ das Auto waschen", "Если действие на другого — sich не нужен: Ich wasche mich ↔ Ich wasche das Auto. Ich ziehe mich an ↔ Ich ziehe das Kind an.", "Якщо дія на іншого — sich не треба: Ich wasche mich ↔ Ich wasche das Auto. Ich ziehe mich an ↔ Ich ziehe das Kind an."),
+  ("mich vorstellen ↔ mir vorstellen", "⚠ sich vorstellen: Ich stelle mich vor — представляюсь; Ich stelle mir das vor — представляю себе.", "⚠ sich vorstellen: Ich stelle mich vor — представляюся; Ich stelle mir das vor — уявляю собі."),
+  ("Freust du dich?", "Место sich: в вопросе — после du / Sie (Freust du dich?); в придаточном — после союза или подлежащего: …, weil sich alle freuen.", "Місце sich: у питанні — після du / Sie (Freust du dich?); у підрядному — після сполучника або підмета: …, weil sich alle freuen."),
+  ("wir treffen uns", "Друг друга: wir treffen uns, ihr kennt euch, sie lieben sich.", "Один одного: wir treffen uns, ihr kennt euch, sie lieben sich."),
+  ("für mich · bei sich", "⚠ «себя / с собой» после предлога: für mich, für dich; у er / sie / Sie — sich: Er hat kein Geld bei sich (не «bei ihm»).", "⚠ «себе / із собою» після прийменника: für mich, für dich; у er / sie / Sie — sich: Er hat kein Geld bei sich (не «bei ihm»).")], """
+g|Du ärgerst ___ zu viel.|dich|sich|0
+e|Ich setze sich neben dich.|sich|mich|0
+g|Ich putze ___ die Zähne.|mir|sich|1
+e|Wasch dich die Hände!|dich|dir|1
+g|Ich interessiere mich ___ Sport.|für|—|2
+e|Ich freue mich über die Ferien nächste Woche.|über|auf|2
+g|Wir müssen ___ beeilen.|uns|sich|+0
+g|Hast du ___ im Urlaub gut erholt?|dich|sich|+0
+g|Ich habe ___ erkältet.|mich|sich|+0
+g|Er hat ___ in Anna verliebt.|sich|—|+0
+e|Ich beeile heute.|beeile|beeile mich|+0
+e|Sie hat erkältet.|erkältet|sich erkältet|+0
+g|Ich wasche ___ jeden Morgen.|mich|sich|+1
+g|Am Samstag wasche ich ___ Auto.|das|—|+1
+e|Ich wasche mich das Auto.|mich|—|+1
+e|Sie kämmt sich ihre Tochter.|sich|—|+1
+o|Morgens|ziehe ich mich schnell an.|+1
+o|Ich|ziehe meinen Sohn an.|+1
+g|Darf ich ___ vorstellen? Ich heiße Ana.|mich|sich|+2
+g|Ich kann ___ das nicht vorstellen!|mir|sich|+2
+g|Stell ___ vor: Ich habe im Lotto gewonnen!|dir|sich|+2
+g|Bitte stellen Sie ___ kurz vor.|sich|—|+2
+e|Ich stelle mich ein Haus am Meer vor.|mich|mir|+2
+e|Darf ich mir vorstellen? Mein Name ist Kim.|mir|mich|+2
+g|Interessiert ___ dein Bruder für Musik?|sich|—|+3
+g|Warum ärgerst du ___?|dich|sich|+3
+o|Freust|du dich auf den Urlaub?|+3
+o|Ich bin froh,|weil sich alle gut verstehen.|+3|weil alle sich gut verstehen.
+o|Wann|treffen wir uns?|+3
+o|Hast|du dich schon angemeldet?|+3
+g|Wir kennen ___ seit zehn Jahren.|uns|sich|+4
+g|Tom und Lisa lieben ___.|sich|—|+4
+g|Kennt ihr ___ schon?|euch|sich|+4
+g|Wo treffen wir ___ morgen?|uns|sich|+4
+e|Wir sehen sich morgen!|sich|uns|+4
+e|Ihr versteht sich gut.|sich|euch|+4
+g|Das Geschenk ist für ___.|mich|ich|+5
+g|Er denkt nur an ___.|sich|—|+5
+g|Hast du Geld bei ___?|dir|du|+5
+g|Sie hat keinen Schirm bei ___.|sich|—|+5
+e|Er hat sein Handy nicht bei ihm.|ihm|sich|+5
+e|Ich kaufe das für sich.|sich|mich|+5"""),
+
+"wechselpraep": ([
+  ("stellen ↔ stehen · setzen ↔ sitzen · hängen", "Пары: stellen / legen / setzen / hängen (куда? + Akk.) ↔ stehen / liegen / sitzen / hängen (где? + Dat.).", "Пари: stellen / legen / setzen / hängen (куди? + Akk.) ↔ stehen / liegen / sitzen / hängen (де? + Dat.)."),
+  ("an ↔ auf", "⚠ an — у вертикали или края (an der Wand, am Fenster, an der Tür); auf — сверху на горизонтали (auf dem Tisch).", "⚠ an — біля вертикалі чи краю (an der Wand, am Fenster, an der Tür); auf — зверху на горизонталі (auf dem Tisch)."),
+  ("zum Arzt ↔ ins Kino", "⚠ Внутрь — in + Akk. (ins Kino, in die Küche); к человеку и учреждению — zu + Dat. (zum Arzt, zum Bahnhof).", "⚠ Усередину — in + Akk. (ins Kino, in die Küche); до людини й установи — zu + Dat. (zum Arzt, zum Bahnhof)."),
+  ("am Montag · vor einem Jahr", "⚠ Время — всегда Dativ: am Montag, in einer Woche, vor einem Jahr, im Mai.", "⚠ Час — завжди Dativ: am Montag, in einer Woche, vor einem Jahr, im Mai."),
+  ("ankommen in + Dat.", "⚠ ankommen, bleiben — вопрос «где?», хотя похоже на движение: Ich komme in der Stadt an. Er bleibt in der Wohnung.", "⚠ ankommen, bleiben — питання «де?», хоч схоже на рух: Ich komme in der Stadt an. Er bleibt in der Wohnung."),
+  ("über · unter · vor · hinter · neben · zwischen", "Все девять: an, auf, in, über, unter, vor, hinter, neben, zwischen — где? Dat., куда? Akk.", "Усі дев'ять: an, auf, in, über, unter, vor, hinter, neben, zwischen — де? Dat., куди? Akk.")], """
+g|Mein Handy liegt auf ___ Bett.|dem|das|0
+e|Wir wohnen in die Stadt.|die|der|0
+g|Leg das Buch auf ___ Tisch!|den|der|1
+e|Ich gehe in der Küche.|der|die|1
+g|Ich ___ das Kind ins Bett.|lege|legen|2
+e|Der Teller stellt auf dem Tisch.|stellt|steht|2
+g|Wir fahren ___ Meer.|ans|an|3
+e|Ich arbeite ins Büro.|ins|im|3
+g|Ich ___ die Lampe auf den Tisch.|stelle|stellen|+0
+g|Die Lampe ___ auf dem Tisch.|steht|stehen|+0
+g|Das Kind ___ auf dem Stuhl.|sitzt|sitzen|+0
+g|Ich ___ das Kind auf den Stuhl.|setze|setzen|+0
+g|Ich ___ den Mantel an die Tür.|hänge|hängen|+0
+e|Der Mantel hängt an die Tür.|die|der|+0
+g|Das Bild hängt ___ der Wand.|an|—|+1
+g|Die Tasse steht ___ dem Tisch.|auf|—|+1
+g|Ich warte ___ der Tür.|an|—|+1
+g|Wir sitzen ___ Fenster.|am|—|+1
+e|Der Kalender hängt auf der Wand.|auf|an|+1
+e|Ich lege den Teller an den Tisch.|an|auf|+1
+g|Ich gehe heute ___ Arzt.|zum|zu|+2
+g|Wir gehen heute Abend ___ Kino.|ins|in|+2
+g|Sie fährt ___ Bahnhof.|zum|zu|+2
+g|Ich gehe ___ Küche.|in die|—|+2
+e|Ich gehe ins Arzt.|ins|zum|+2
+e|Wir gehen zum Wohnzimmer.|zum|ins|+2
+g|Ich komme ___ Montag.|am|an|+3
+g|Wir sehen uns in ___ Woche.|einer|eine|+3
+g|Ich war vor ___ Jahr in Paris.|einem|ein|+3
+g|Er kommt in zwei ___ zurück.|Tagen|Tage|+3
+e|In eine Stunde beginnt der Film.|eine|einer|+3
+e|Vor ein Monat habe ich ihn gesehen.|ein|einem|+3
+g|Wann kommst du in ___ Stadt an?|der|die|+4
+g|Wir bleiben noch eine Woche in ___ Wohnung.|der|die|+4
+g|Wir sind gestern in ___ Hauptstadt angekommen.|der|die|+4
+e|Ich komme um 10 Uhr in die Schule an.|die|der|+4
+e|Er bleibt heute ins Bett.|ins|im|+4
+o|Wir|kommen morgen in Wien an.|+4
+g|Die Lampe hängt ___ dem Tisch.|über|—|+5
+g|Die Katze schläft ___ dem Bett.|unter|—|+5
+g|Das Auto steht ___ dem Haus.|vor/hinter/neben|—|+5
+g|Die Bank ist ___ der Post und dem Café.|zwischen|—|+5
+e|Ich stelle den Stuhl neben dem Tisch.|dem|den|+5
+e|Der Hund liegt hinter das Sofa.|das|dem|+5"""),
+
+"war_hatte": ([
+  ("es gab · wurde", "es gab — было, имелось (Präteritum от es gibt); wurde — стал(о): Früher gab es hier ein Kino. Es wurde kalt.", "es gab — було, був (Präteritum від es gibt); wurde — став (стало): Früher gab es hier ein Kino. Es wurde kalt."),
+  ("ich war = er war", "⚠ У ich и er / sie / es одна форма: ich war — er war, ich hatte — er hatte; du warst, du hattest.", "⚠ У ich та er / sie / es одна форма: ich war — er war, ich hatte — er hatte; du warst, du hattest."),
+  ("durfte · mochte · wollte · sollte", "⚠ Модальные в прошлом — без умлаута: durfte, mochte, konnte, musste; dürfte и möchte — это другие формы.", "⚠ Модальні в минулому — без умлауту: durfte, mochte, konnte, musste; dürfte і möchte — це інші форми.")], """
+g|Das Wetter ___ gestern schön.|war|sein|0
+g|___ du schon in Berlin?|Warst|sein|0
+e|Wir wart im Kino.|wart|waren|0
+g|Ihr ___ viel Glück!|hattet|haben|1
+e|Wir hatte keine Zeit.|hatte|hatten|1
+g|Ich ___ nicht kommen, ich war krank.|konnte|können|2
+e|Er kann gestern nicht kommen.|kann|konnte|2
+g|Früher ___ es hier ein Kino.|gab|geben|+0
+g|Gestern ___ es viel Schnee.|gab|geben|+0
+g|Es ___ dunkel.|wurde|werden|+0
+g|Er ___ krank und blieb zu Hause.|wurde|werden|+0
+e|Es gebte kein Brot mehr.|gebte|gab|+0
+e|Es wurdet kalt.|wurdet|wurde|+0
+g|Ich ___ gestern in der Stadt.|war|sein|+1
+g|Mein Bruder ___ gestern auch in der Stadt.|war|sein|+1
+g|Ich ___ keinen Hunger.|hatte|haben|+1
+g|Du ___ müde.|warst|sein|+1
+e|Ich ware gestern zu Hause.|ware|war|+1
+e|Er hattet Kopfschmerzen.|hattet|hatte|+1
+g|Als Kind ___ ich keine Süßigkeiten essen.|durfte|dürfen|+2
+g|Ich ___ früher keinen Fisch.|mochte|mögen|+2
+g|Wir ___ ins Kino gehen, aber es regnete.|wollten|wollen|+2
+g|Du ___ doch anrufen!|solltest|sollen|+2
+e|Als Kind dürfte ich nicht lange fernsehen.|dürfte|durfte|+2
+e|Früher möchte ich keine Tomaten.|möchte|mochte|+2"""),
+
+"komparativ": ([
+  ("klar · froh · laut — ohne Umlaut", "⚠ Умлаут только у части коротких: alt, jung, groß, kurz, lang, warm, kalt, stark, arm; без умлаута: klar, froh, laut, schlank, voll.", "⚠ Умлаут лише в частини коротких: alt, jung, groß, kurz, lang, warm, kalt, stark, arm; без умлауту: klar, froh, laut, schlank, voll."),
+  ("am ältesten · am kürzesten", "⚠ -esten после -t, -d, -s, -ß, -z, -sch: am ältesten, am kürzesten, am heißesten; но am größten.", "⚠ -esten після -t, -d, -s, -ß, -z, -sch: am ältesten, am kürzesten, am heißesten; але am größten."),
+  ("hoch → höher · nah → am nächsten", "⚠ hoch → höher, am höchsten (c пропадает); nah → näher, am nächsten (появляется c).", "⚠ hoch → höher, am höchsten (c зникає); nah → näher, am nächsten (з'являється c)."),
+  ("teuer → teurer · dunkel → dunkler", "⚠ На -er / -el e выпадает: teuer → teurer, dunkel → dunkler.", "⚠ На -er / -el e випадає: teuer → teurer, dunkel → dunkler."),
+  ("ein größeres Haus · der schnellste Zug", "Перед существительным сравнительная и превосходная получают ещё окончание: ein größeres Haus, der schnellste Zug.", "Перед іменником вищий і найвищий ступені отримують ще закінчення: ein größeres Haus, der schnellste Zug."),
+  ("immer besser · viel besser", "immer + сравн. — всё (лучше, дороже): immer besser; viel / noch + сравн. — намного / ещё: viel schneller.", "immer + вищий ступінь — дедалі (краще, дорожче): immer besser; viel / noch + вищий ступінь — набагато / ще: viel schneller.")], """
+g|Mein Auto ist kleiner ___ dein Auto.|als|—|0
+g|Dieses Buch ist ___ als das andere.|interessanter|interessant|0
+g|Wer läuft am ___?|schnellsten|schnell|1
+g|Im Sommer sind die Tage ___.|länger|lang|2
+e|Meine Schwester ist junger als ich.|junger|jünger|2
+g|Ich trinke ___ Kaffee als Tee.|mehr|viel|3
+e|Ich spiele gerner Tennis.|gerner|lieber|3
+g|Er ist nicht so alt ___ du.|wie|—|4
+e|Mein Zimmer ist so groß als deins.|als|wie|4
+g|Heute ist es ___ als gestern.|lauter|laut|+0
+g|Jetzt ist alles ___.|klarer|klar|+0
+g|Mein Sohn ist ___ als meine Tochter.|jünger|jung|+0
+g|Im Januar ist es ___ als im März.|kälter|kalt|+0
+e|Heute bin ich fröher als gestern.|fröher|froher|+0
+e|Er ist stärker und größer, aber nicht schlänker.|schlänker|schlanker|+0
+g|Paul ist am ___.|ältesten|alt|+1
+g|Dieser Weg ist am ___.|kürzesten|kurz|+1
+g|Im August ist es am ___.|heißesten|heiß|+1
+g|Berlin ist am ___.|größten|groß|+1
+e|Mein Opa ist am ältsten.|ältsten|ältesten|+1
+e|Dieser Turm ist am größesten.|größesten|größten|+1
+g|Der Berg ist ___ als der Turm.|höher|hoch|+2
+g|Der Bahnhof ist ___ als der Flughafen.|näher|nah|+2
+g|Die ___ Haltestelle ist dort.|nächste|nah|+2
+g|Die Zugspitze ist am ___.|höchsten|hoch|+2
+e|Dieses Haus ist hocher.|hocher|höher|+2
+e|Wo ist die nahste Apotheke?|nahste|nächste|+2
+g|Das Hotel ist ___ als die Pension.|teurer|teuer|+3
+g|Im Winter sind die Abende ___.|dunkler|dunkel|+3
+g|Mein Auto war ___ als deins.|teurer|teuer|+3
+g|Diese Farbe ist ___.|dunkler|dunkel|+3
+e|Die Wohnung ist teuerer als das Haus.|teuerer|teurer|+3
+e|Heute ist der Himmel dunkeler.|dunkeler|dunkler|+3
+g|Wir brauchen eine größer___ Wohnung.|e|—|+4
+g|Ich möchte ein billiger___ Zimmer.|es|—|+4
+g|Das ist der schnellst___ Zug.|e|—|+4
+g|Hast du einen besser___ Vorschlag?|en|—|+4
+e|Wir suchen ein größer Haus.|größer|größeres|+4
+e|Er ist der älteste Kind.|der|das|+4
+g|Die Preise werden immer ___.|höher|hoch|+5
+g|Dein Deutsch wird immer ___.|besser|gut|+5
+g|Der Zug ist ___ schneller als der Bus.|viel|—|+5
+g|Heute ist es ___ kälter als gestern.|noch|—|+5
+e|Es wird immer kalter.|kalter|kälter|+5
+o|Mein Deutsch|wird immer besser.|+5"""),
+
+"adj_ein": ([
+  ("mein neuer · kein gutes", "После kein, mein, dein, sein … — те же окончания, что после ein: mein neuer Job, kein gutes Wetter.", "Після kein, mein, dein, sein … — ті самі закінчення, що після ein: mein neuer Job, kein gutes Wetter."),
+  ("gute Freunde ↔ meine guten Freunde", "Мн. ч. без артикля — -e (gute Freunde); после meine, keine, deine — -en (meine guten Freunde).", "Множина без артикля — -e (gute Freunde); після meine, keine, deine — -en (meine guten Freunde)."),
+  ("ein dunkles · ein teures · ein hoher", "⚠ dunkel, teuer теряют e: ein dunkles Zimmer, ein teures Auto; hoch → hoh-: ein hoher Berg.", "⚠ dunkel, teuer втрачають e: ein dunkles Zimmer, ein teures Auto; hoch → hoh-: ein hoher Berg."),
+  ("lila · rosa · super · Berliner", "⚠ Не склоняются: lila, rosa, super, prima, а также -er от городов: ein lila Kleid, der Berliner Bahnhof.", "⚠ Не відмінюються: lila, rosa, super, prima, а також -er від міст: ein lila Kleid, der Berliner Bahnhof."),
+  ("ein kleines, altes Haus", "Несколько прилагательных подряд — одинаковые окончания: ein kleines, altes Haus; in einem kleinen, alten Haus.", "Кілька прикметників поспіль — однакові закінчення: ein kleines, altes Haus; in einem kleinen, alten Haus."),
+  ("eines guten Freundes", "Genitiv: eines guten Freundes, einer guten Freundin, meines neuen Lehrers — всегда -en.", "Genitiv: eines guten Freundes, einer guten Freundin, meines neuen Lehrers — завжди -en.")], """
+g|Da kommt ein nett___ Mann.|er|—|0
+e|Das ist ein schöne Garten.|schöne|schöner|0
+g|Sie hat ein süß___ Baby.|es|—|1
+e|Ich esse ein großer Brot.|großer|großes|1
+g|Ich brauche eine groß___ Tasche.|e|—|2
+e|Sie hat eine neuen Wohnung.|neuen|neue|2
+g|Ich habe einen klein___ Hund.|en|—|3
+e|Er sucht einen billiger Computer.|billiger|billigen|3
+g|Ich wohne mit einem nett___ Mann zusammen.|en|—|4
+e|Ich habe keine gute Noten.|gute|guten|4
+g|Das ist mein neu___ Job.|er|—|+0
+g|Heute ist kein gut___ Wetter.|es|—|+0
+g|Wo ist dein neu___ Handy?|es|—|+0
+g|Ich mag deine neu___ Brille.|e|—|+0
+e|Mein alte Freund kommt heute.|alte|alter|+0
+e|Das ist kein guten Film.|guten|guter|+0
+g|Ich habe gut___ Freunde.|e|—|+1
+g|Ich habe keine gut___ Freunde hier.|en|—|+1
+g|Hier gibt es billig___ Wohnungen.|e|—|+1
+g|Meine klein___ Kinder schlafen schon.|en|—|+1
+e|Sie hat schönen Augen.|schönen|schöne|+1
+e|Das sind meine beste Freunde.|beste|besten|+1
+g|Das ist ein ___ Zimmer.|dunkles|dunkel|+2
+g|Er fährt ein ___ Auto.|teures|teuer|+2
+g|Das ist ein ___ Berg.|hoher|hoch|+2
+g|Sie trägt eine ___ Jacke.|dunkle|dunkel|+2
+e|Das ist ein hocher Turm.|hocher|hoher|+2
+e|Wir wohnen in einer teueren Stadt.|teueren|teuren|+2
+g|Sie trägt ein ___ Kleid.|lila|lila|+3
+g|Wir besuchen den ___ Dom.|Kölner|Köln|+3
+g|Das ist eine ___ Idee!|super|super|+3
+g|Ich kaufe eine ___ Bluse.|rosa|rosa|+3
+e|Er hat ein lilanes Hemd.|lilanes|lila|+3
+e|Das ist der Wienere Kaffee.|Wienere|Wiener|+3
+g|Wir wohnen in einem klein___, alt___ Haus.|en … en|—|+4
+g|Das ist ein schön___, groß___ Garten.|er … er|—|+4
+g|Ich kaufe eine warm___, weich___ Jacke.|e … e|—|+4
+g|Er hat einen neu___, schnell___ Computer.|en … en|—|+4
+e|Sie wohnt in einer großen, helle Wohnung.|helle|hellen|+4
+e|Das ist ein kleines, altem Auto.|altem|altes|+4
+g|Das ist das Auto eines gut___ Freundes.|en|—|+5
+g|Die Wohnung einer jung___ Frau ist frei.|en|—|+5
+g|Der Name meines neu___ Lehrers ist Kunz.|en|—|+5
+g|Das ist das Haus meiner alt___ Tante.|en|—|+5
+e|Das ist das Fahrrad eines gutes Freundes.|gutes|guten|+5
+e|Das Zimmer meiner kleine Tochter ist rosa.|kleine|kleinen|+5"""),
+
+"konnektoren": ([
+  ("denn ↔ weil", "⚠ Одно значение — разный порядок: …, denn ich bin müde (порядок обычный) / …, weil ich müde bin (глагол в конце).", "⚠ Одне значення — різний порядок: …, denn ich bin müde (звичайний порядок) / …, weil ich müde bin (дієслово в кінці)."),
+  ("sonst · also", "sonst — иначе; also — значит, итак; на 1-м месте, глагол сразу после: Beeil dich, sonst kommst du zu spät.", "sonst — інакше; also — отже, тож; на 1-му місці, дієслово одразу після: Beeil dich, sonst kommst du zu spät."),
+  ("außerdem · danach", "außerdem — кроме того; danach / dann — после этого; тоже на 1-м месте: Danach gehen wir spazieren.", "außerdem — крім того; danach / dann — після цього; теж на 1-му місці: Danach gehen wir spazieren."),
+  ("Ich stehe auf und dusche.", "После und, aber, oder одно и то же подлежащее можно не повторять: Ich stehe auf und dusche.", "Після und, aber, oder той самий підмет можна не повторювати: Ich stehe auf und dusche."),
+  ("deshalb ↔ trotzdem", "⚠ deshalb — поэтому (так и ожидали); trotzdem — всё равно (вопреки): Es regnet, deshalb bleiben wir / trotzdem gehen wir.", "⚠ deshalb — тому (як і очікували); trotzdem — все одно (всупереч): Es regnet, deshalb bleiben wir / trotzdem gehen wir.")], """
+g|Möchtest du Tee ___ Kaffee?|oder|—|0
+g|Das Essen ist gut, ___ teuer.|aber|—|0
+o|Der Bus kommt nicht,|deshalb nehmen wir ein Taxi.|1
+g|Er geht zur Arbeit, ___ er krank ist.|obwohl|—|2
+o|Ich trinke Kaffee,|weil ich müde bin.|2
+g|Ich trinke keinen Kaffee, ___ Tee.|sondern|—|3
+e|Sie ist nicht meine Schwester, aber meine Cousine.|aber|sondern|3
+g|Ich gehe nach Hause, ___ ich bin müde.|denn|—|+0
+g|Ich gehe nach Hause, ___ ich müde bin.|weil|—|+0
+g|Er lernt Deutsch, ___ er will in Wien arbeiten.|denn|—|+0
+g|Er lernt Deutsch, ___ er in Wien arbeiten will.|weil|—|+0
+e|Ich bleibe zu Hause, denn ich krank bin.|denn|weil|+0
+e|Wir essen jetzt, weil wir haben Hunger.|weil|denn|+0
+g|Beeil dich, ___ kommst du zu spät!|sonst|—|+1
+g|Es ist erst 10 Uhr, ___ haben wir noch Zeit.|also|—|+1
+g|Nimm einen Schirm, ___ wirst du nass.|sonst|—|+1
+g|Du hast Fieber, ___ bleibst du heute im Bett.|also|—|+1
+e|Zieh eine Jacke an, also wird dir kalt.|also|sonst|+1
+o|Iss etwas,|sonst hast du später Hunger.|+1
+g|Die Wohnung ist schön. ___ ist sie billig.|Außerdem|—|+2
+g|Wir essen zuerst. ___ gehen wir spazieren.|Danach/Dann|—|+2
+g|Er spricht Englisch. ___ lernt er Deutsch.|Außerdem|—|+2
+g|Ich kaufe Brot, ___ gehe ich zur Post.|danach/dann|—|+2
+o|Zuerst dusche ich,|danach frühstücke ich.|+2
+o|Das Hotel ist zentral.|Außerdem ist es nicht teuer.|+2
+g|Ich stehe um 7 auf ___ frühstücke.|und|—|+3
+g|Er kocht ___ räumt danach auf.|und|—|+3
+g|Wir kaufen ein ___ kochen zusammen.|und|—|+3
+o|Ich|stehe auf und dusche.|+3
+o|Er|kommt nach Hause und kocht.|+3
+o|Wir|gehen ins Kino oder bleiben zu Hause.|+3|bleiben zu Hause oder gehen ins Kino.
+g|Es regnet, ___ bleiben wir zu Hause.|deshalb|—|+4
+g|Es regnet, ___ gehen wir spazieren.|trotzdem|—|+4
+g|Ich habe Hunger, ___ esse ich ein Brot.|deshalb|—|+4
+g|Ich habe keinen Hunger, ___ esse ich ein Stück Kuchen.|trotzdem|—|+4
+e|Das Wetter ist schlecht, deshalb machen wir ein Picknick.|deshalb|trotzdem|+4
+e|Er ist sehr müde, trotzdem geht er früh ins Bett.|trotzdem|deshalb|+4"""),
+})
+
+
 def merge(drill):
     """дописывает грани и задания из PLUS_DE к DRILL_DE; «+N» → номер новой грани"""
     for tid, (facets, src) in PLUS_DE.items():
