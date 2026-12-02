@@ -50,6 +50,8 @@ def drill_say(d):
         s = re.sub(r"___\s*\([^()]*\)", "___", d[1])      # подсказка в скобках после пропуска не звучит
         for a in d[2]: s = s.replace("___", a.split("/")[0], 1)
         return s
+    if d[0] == "w": return d[1]
+    if d[0] == "f": return d[2][-1][1][0]                  # цепочка: последний шаг
     return ""                                    # x, s, q — без озвучки
 def des(o, out):
     if isinstance(o, dict):

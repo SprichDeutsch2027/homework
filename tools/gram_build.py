@@ -354,6 +354,15 @@ def parse_drill(tid, facets, src):
             rows = [x.split("=", 1) for x in rows.split(";")]
             assert len(rows) >= 3 and all(len(x) == 2 and x[1] for x in rows), (tid, ln)
             out.append(["p", title, rows, 0, int(f)])
+        elif k == "w":   # шкала времени: w|предложение|событие;событие;… (в порядке времени)|грань
+            _, s0, ev, f = p
+            ev = ev.split(";"); assert 2 <= len(ev) <= 4 and len(set(ev)) == len(ev), (tid, ln)
+            out.append(["w", s0, ev, 0, int(f)])
+        elif k == "f":   # цепочка: f|исходное|команда=эталон / эталон;команда=эталон|грань
+            _, s0, steps, f = p
+            st = [x.split("=", 1) for x in re.split(r";(?![^{}]*\})", steps)]
+            assert len(st) >= 2 and all(len(x) == 2 and x[1].strip() for x in st), (tid, ln)
+            out.append(["f", s0, [[c, [r.strip() for r in refs.split(" / ")]] for c, refs in st], 0, int(f)])
         else:
             raise AssertionError((tid, ln))
         assert 0 <= out[-1][4 if k != "o" else 3] < len(facets), (tid, ln)
@@ -375,7 +384,8 @@ def main():
             strip = lambda c: re.sub(r"\{[^{}]*\|\|[^{}]*\}", "", c)   # {ru||uk} в вопросах x и d допустимо
             cells = [d[1] for d in t["drill"] if d[0] not in ("s", "q", "p")] + [d[2] for d in t["drill"] if d[0] in ("m", "k", "t")] + [o for d in t["drill"] if d[0] in ("x", "d") for o in d[2]] \
                 + [w[0] for d in t["drill"] if d[0] == "s" for w in d[2]] + [c for d in t["drill"] if d[0] == "s" for c in d[1]] + [c for d in t["drill"] if d[0] == "q" for c in d[1] + d[2]] \
-                + [r for d in t["drill"] if d[0] == "t" for r in d[3]] + [r for d in t["drill"] if d[0] in ("u", "l") for r in d[2]] + [c for d in t["drill"] if d[0] == "p" for r in d[2] for c in r] + [d[1] for d in t["drill"] if d[0] == "p"]
+                + [r for d in t["drill"] if d[0] == "t" for r in d[3]] + [r for d in t["drill"] if d[0] in ("u", "l") for r in d[2]] + [c for d in t["drill"] if d[0] == "p" for r in d[2] for c in r] + [d[1] for d in t["drill"] if d[0] == "p"] \
+                + [e for d in t["drill"] if d[0] == "w" for e in d[2]] + [x for d in t["drill"] if d[0] == "f" for c, refs in d[2] for x in [c] + refs]
             bad = [f[0] for f in facets if CYR.search(f[0])] + [c for c in cells if CYR.search(strip(c))]
             assert not bad, (t["id"], bad)
         ids = [t["id"] for t in data]

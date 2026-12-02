@@ -2608,16 +2608,55 @@ TYPES3_DE = {
 }
 
 
+# Шкала времени (w) и цепочки (f) — 02.12, вечер. w|предложение|события по порядку времени|грань; f|исходное|команда=эталон / эталон;…|грань
+TYPES4_DE = {
+"plusquam": ([], """w|Er ging spazieren, nachdem er gegessen hatte.|er isst;er geht spazieren|2
+w|Als ich am Bahnhof ankam, war der Zug schon abgefahren.|der Zug fährt ab;ich komme am Bahnhof an|3
+w|Bevor wir ins Kino gingen, hatten wir Pizza gegessen.|wir essen Pizza;wir gehen ins Kino|5
+w|Sobald sie die Nachricht gelesen hatte, rief sie mich an.|sie liest die Nachricht;sie ruft mich an|8
+w|Ich feiere, nachdem ich die Prüfung bestanden habe.|ich bestehe die Prüfung;ich feiere|4
+f|Ich esse. Dann gehe ich spazieren.|{Соедини: Nachdem ich gegessen habe, …||З'єднай: Nachdem ich gegessen habe, …}=Nachdem ich gegessen habe, gehe ich spazieren.;{Всё в прошлое: Nachdem ich gegessen hatte, …||Усе в минуле: Nachdem ich gegessen hatte, …}=Nachdem ich gegessen hatte, ging ich spazieren.|4"""),
+"futur": ([], """w|Wenn du kommst, werde ich schon gekocht haben.|ich koche;du kommst|5
+w|Bis Freitag wird er die Arbeit beendet haben.|er beendet die Arbeit;es ist Freitag|5
+f|Ich mache es morgen.|Futur I=Ich werde es morgen machen. / Morgen werde ich es machen.;{Добавь müssen||Додай müssen}=Ich werde es morgen machen müssen. / Morgen werde ich es machen müssen.|7"""),
+"wenn_als": ([], """w|Als ich nach Hause kam, schlief mein Sohn schon.|mein Sohn schläft ein;ich komme nach Hause|0
+w|Als das Telefon klingelte, stand ich auf.|das Telefon klingelt;ich stehe auf|0"""),
+"weil": ([], """w|Bevor du gehst, mach bitte das Licht aus.|du machst das Licht aus;du gehst|6
+w|Seit ich in Wien wohne, spreche ich jeden Tag Deutsch.|ich ziehe nach Wien;ich spreche jeden Tag Deutsch|6
+f|Ich bin krank. Ich bleibe zu Hause.|{Соедини через weil||З'єднай через weil}=Ich bleibe zu Hause, weil ich krank bin.;{Начни с Weil||Почни з Weil}=Weil ich krank bin, bleibe ich zu Hause.;{Скажи через deshalb||Скажи через deshalb}=Ich bin krank, deshalb bleibe ich zu Hause. / Ich bin krank. Deshalb bleibe ich zu Hause.|2"""),
+"nominal": ([], """w|Nach dem Essen machen wir einen Spaziergang.|wir essen;wir machen einen Spaziergang|1
+w|Vor der Abfahrt kaufen wir Wasser.|wir kaufen Wasser;der Zug fährt ab|1"""),
+"zu_inf": ([], """w|Ich bin froh, dich gesehen zu haben.|ich sehe dich;ich bin froh|7"""),
+"konj2_verg": ([], """w|Wenn ich gestern nicht so lange gefeiert hätte, wäre ich jetzt nicht so müde.|ich feiere lange (gestern);ich bin müde (jetzt)|6
+f|Wenn ich Zeit hätte, würde ich kommen.|{В прошлое||У минуле}=Wenn ich Zeit gehabt hätte, wäre ich gekommen.;{Без wenn||Без wenn}=Hätte ich Zeit gehabt, wäre ich gekommen.|8"""),
+"perfekt": ([], """w|Ich bin müde, weil ich schlecht geschlafen habe.|ich schlafe schlecht;ich bin müde|9
+f|Ich kaufe ein Buch.|Perfekt=Ich habe ein Buch gekauft.;{Начни с «Gestern»||Почни з «Gestern»}=Gestern habe ich ein Buch gekauft.;{Начни: Ich bin froh, weil …||Почни: Ich bin froh, weil …}=Ich bin froh, weil ich gestern ein Buch gekauft habe.|9
+f|Wir fahren nach Wien.|Perfekt=Wir sind nach Wien gefahren.;{Начни с «Letztes Jahr»||Почни з «Letztes Jahr»}=Letztes Jahr sind wir nach Wien gefahren.;{Добавь müssen||Додай müssen}=Letztes Jahr haben wir nach Wien fahren müssen.|8"""),
+"praeteritum": ([], """f|Ich gehe nach Hause.|Präteritum=Ich ging nach Hause.;{Скажи про er||Скажи про er}=Er ging nach Hause.;{Скажи про wir||Скажи про wir}=Wir gingen nach Hause.|1
+f|Ich denke an dich.|Präteritum=Ich dachte an dich.;{Скажи про du||Скажи про du}=Du dachtest an mich.|2"""),
+"trennbar": ([], """f|Ich stehe um sechs auf.|{Добавь muss||Додай muss}=Ich muss um sechs aufstehen.;{Начни с «Morgen»||Почни з «Morgen»}=Morgen muss ich um sechs aufstehen.;{Начни: Ich gehe früh schlafen, weil …||Почни: Ich gehe früh schlafen, weil …}=Ich gehe früh schlafen, weil ich morgen um sechs aufstehen muss.|1"""),
+"modal": ([], """f|Ich arbeite heute.|{Добавь müssen||Додай müssen}=Ich muss heute arbeiten.;{Отрицание: «не нужно»||Заперечення: «не треба»}=Ich muss heute nicht arbeiten.;{Скажи то же с brauchen … zu||Скажи те саме з brauchen … zu}=Ich brauche heute nicht zu arbeiten.|6"""),
+"passiv": ([], """f|Man baut hier ein Haus.|Passiv=Hier wird ein Haus gebaut. / Ein Haus wird hier gebaut.;Präteritum=Hier wurde ein Haus gebaut. / Ein Haus wurde hier gebaut.;{Начни: Ich weiß, dass …||Почни: Ich weiß, dass …}=Ich weiß, dass hier ein Haus gebaut wurde.|8
+f|Der Arzt untersucht den Patienten.|Passiv=Der Patient wird vom Arzt untersucht. / Der Patient wird von dem Arzt untersucht.;Präteritum=Der Patient wurde vom Arzt untersucht. / Der Patient wurde von dem Arzt untersucht.;{Без «vom Arzt»||Без «vom Arzt»}=Der Patient wurde untersucht.|2"""),
+"indirekt": ([], """f|Wo wohnt er?|{Начни: Weißt du, …||Почни: Weißt du, …}=Weißt du, wo er wohnt?;{Начни: Ich weiß nicht, …||Почни: Ich weiß nicht, …}=Ich weiß nicht, wo er wohnt.|8
+f|Kommt sie morgen?|{Начни: Weißt du, …||Почни: Weißt du, …}=Weißt du, ob sie morgen kommt?;{Добавь können||Додай können}=Weißt du, ob sie morgen kommen kann?|5"""),
+"konj2": ([], """f|Ich habe Zeit. Ich komme.|{Соедини: Wenn …, …||З'єднай: Wenn …, …}=Wenn ich Zeit habe, komme ich.;Konjunktiv II=Wenn ich Zeit hätte, würde ich kommen. / Wenn ich Zeit hätte, käme ich.;{Без wenn||Без wenn}=Hätte ich Zeit, würde ich kommen. / Hätte ich Zeit, käme ich.|7"""),
+"relativ": ([], """f|Das ist der Mann. Er wohnt hier.|{Соедини через der||З'єднай через der}=Das ist der Mann, der hier wohnt.;{Начни: Ich kenne den Mann …||Почни: Ich kenne den Mann …}=Ich kenne den Mann, der hier wohnt.;{Начни: Ich helfe dem Mann …||Почни: Ich helfe dem Mann …}=Ich helfe dem Mann, der hier wohnt.|0
+f|Das ist die Frau. Ich habe ihr geholfen.|{Соедини||З'єднай}=Das ist die Frau, der ich geholfen habe.;{Сделай вопрос: Kennst du …?||Зроби питання: Kennst du …?}=Kennst du die Frau, der ich geholfen habe?|2"""),
+"negation": ([], """f|Ich habe Zeit.|{Отрицание||Заперечення}=Ich habe keine Zeit.;{«ещё нет»||«ще немає»}=Ich habe noch keine Zeit.;{«больше нет»||«більше немає»}=Ich habe keine Zeit mehr.|5"""),
+}
+
+
 def merge(drill):
     """дописывает грани и задания из PLUS_DE, затем TYPES_DE к DRILL_DE; «+N» → номер новой грани"""
-    for plus in (PLUS_DE, TYPES_DE, TYPES2_DE, TYPES3_DE):
+    for plus in (PLUS_DE, TYPES_DE, TYPES2_DE, TYPES3_DE, TYPES4_DE):
         for tid, (facets, src) in plus.items():
             old_f, old_s = drill[tid]
             n = len(old_f)
             lines = []
             for ln in src.strip().splitlines():
                 p = re.split(r"\|(?![^{}]*\})", ln)   # «|» внутри {ru||uk} не делит строку
-                k = {"o": 3, "s": 3, "l": 3, "u": 3, "p": 3, "q": 2}.get(p[0], 4)   # где в строке номер грани
+                k = {"o": 3, "s": 3, "l": 3, "u": 3, "p": 3, "w": 3, "f": 3, "q": 2}.get(p[0], 4)   # где в строке номер грани
                 if p[k].startswith("+"):
                     p[k] = str(n + int(p[k][1:]))
                 lines.append("|".join(p))

@@ -835,3 +835,15 @@ t|It sounds good.|{Скажи разговорно, без начала||Ска�
 x|{Что можно написать другу в чате?||Що можна написати другові в чаті?}|Sounds great!;Don't know.;Seen my keys?;Is sounds good.|0,1,2|7
 d|Want some coffee?|Yes, please.;Yes, I want please.;Yes, wants.|0|7"""),
 })
+
+
+# шкала времени (w) и цепочки (f) для новых тем — 02.12, вечер
+for _tid, _src in {
+"future_perf": "w|By the time you get home, I'll have cooked dinner.|I cook dinner;you get home|3\nf|I finish the report.|{Скажи с by Friday и will have||Скажи з by Friday і will have}=I will have finished the report by Friday. / I'll have finished the report by Friday. / By Friday I'll have finished the report. / By Friday I will have finished the report.;{Отрицание||Заперечення}=I won't have finished the report by Friday. / I will not have finished the report by Friday. / By Friday I won't have finished the report. / By Friday I will not have finished the report.|6",
+"participle": "w|Having finished his homework, he went out.|he finishes his homework;he goes out|1\nw|After eating, we washed the dishes.|we eat;we wash the dishes|4",
+"contrast": "f|It was raining. We went out.|{Соедини: Although …||З'єднай: Although …}=Although it was raining, we went out. / We went out although it was raining. / We went out, although it was raining.;{Скажи с despite||Скажи з despite}=Despite the rain, we went out. / We went out despite the rain.;{Скажи с However||Скажи з However}=It was raining. However, we went out.|0",
+"questions": "f|Anna called Tom.|{Спроси о подлежащем: Who …?||Спитай про підмет: Who …?}=Who called Tom?;{Спроси о дополнении: Who did …?||Спитай про додаток: Who did …?}=Who did Anna call?;{Начни: Do you know …||Почни: Do you know …}=Do you know who Anna called?|1",
+"so_such": "f|The film was very boring.|{Скажи с so||Скажи з so}=The film was so boring.;{Скажи с such||Скажи з such}=It was such a boring film.;{Добавь: … that I fell asleep||Додай: … that I fell asleep}=It was such a boring film that I fell asleep.|5",
+"cleft": "f|Tom broke the window yesterday.|{Выдели Tom||Виділи Tom}=It was Tom who broke the window yesterday. / It was Tom that broke the window yesterday.;{Выдели yesterday||Виділи yesterday}=It was yesterday that Tom broke the window.|1",
+}.items():
+    NEW_DRILL_EN[_tid] = (NEW_DRILL_EN[_tid][0], NEW_DRILL_EN[_tid][1].rstrip() + "\n" + _src)

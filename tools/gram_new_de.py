@@ -1127,3 +1127,15 @@ t|Der Text kann gut gelesen werden.|{Скажи с -bar||Скажи з -bar}|Der
 q|kann gemacht werden=ist machbar;muss bezahlt werden=ist zu bezahlen;kann nicht geändert werden=lässt sich nicht ändern;kann gegessen werden=ist essbar|7
 x|{Что значит «Das ist nicht zu ändern»?||Що означає «Das ist nicht zu ändern»?}|Das kann nicht geändert werden.;Das lässt sich nicht ändern.;Das muss nicht geändert werden.;Das soll geändert werden.|0,1|7"""),
 })
+
+
+# цепочки (f) для новых тем — 02.12, вечер
+for _tid, _src in {
+"wortstellung": "f|Ich gehe heute ins Kino.|{Начни с «Heute»||Почни з «Heute»}=Heute gehe ich ins Kino.;{Добавь will||Додай will}=Heute will ich ins Kino gehen.;{Спроси друга: Willst du …?||Запитай друга: Willst du …?}=Willst du heute ins Kino gehen?|2",
+"lassen": "f|Ich lasse das Auto reparieren.|Perfekt=Ich habe das Auto reparieren lassen.;{Начни: Ich bin froh, dass …||Почни: Ich bin froh, dass …}=Ich bin froh, dass ich das Auto habe reparieren lassen.|5",
+"folge": "f|Es regnete. Wir blieben zu Hause.|{Соедини через deshalb||З'єднай через deshalb}=Es regnete, deshalb blieben wir zu Hause. / Es regnete. Deshalb blieben wir zu Hause.;{Скажи через sodass||Скажи через sodass}=Es regnete, sodass wir zu Hause blieben. / Es regnete, so dass wir zu Hause blieben.;{Добавь «so stark»: so …, dass||Додай «so stark»: so …, dass}=Es regnete so stark, dass wir zu Hause blieben.|4",
+"damit_um": "f|Ich lerne Deutsch. Ich will in Wien arbeiten.|{Соедини: um … zu||З'єднай: um … zu}=Ich lerne Deutsch, um in Wien zu arbeiten.;{Начни с Um||Почни з Um}=Um in Wien zu arbeiten, lerne ich Deutsch.|7",
+"modal_subj": "f|Er ist bestimmt krank.|{Скажи с muss||Скажи з muss}=Er muss krank sein.;{В прошлое||У минуле}=Er muss krank gewesen sein.|6",
+"passiversatz": "f|Das Problem kann gelöst werden.|{Скажи с sich lassen||Скажи з sich lassen}=Das Problem lässt sich lösen.;{Скажи с -bar||Скажи з -bar}=Das Problem ist lösbar.;{Скажи с sein + zu||Скажи з sein + zu}=Das Problem ist zu lösen.|7",
+}.items():
+    NEW_DRILL_DE[_tid] = (NEW_DRILL_DE[_tid][0], NEW_DRILL_DE[_tid][1].rstrip() + "\n" + _src)

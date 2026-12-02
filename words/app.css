@@ -791,3 +791,10 @@ b.dif{color:#d32f2f;text-decoration:underline;text-decoration-thickness:2px;text
 /* тема грамматики: длинный заголовок и кнопки Тренировка/Блиц переносятся на узком экране */
 .grtopic .rdhead{flex-wrap:wrap}.grtopic .rdhead .rdt{flex:1 1 60%;min-width:0;overflow-wrap:anywhere}
 @media (max-width:520px){.grtopic .rdhead .grdlink{margin-left:0}.grtopic .rdhead .rdt{flex-basis:calc(100% - 90px)}}
+/* Тренировка: шкала времени (w) и цепочка (f) */
+.gdwline{margin:8px 0 0;padding-left:26px;min-height:38px;border-left:3px solid var(--line)}.gdwline li{margin:4px 0}
+.gdwpool{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.gdwe{font-size:16px;padding:5px 11px;border-radius:10px;border:1.5px solid var(--line);background:#fff;min-height:36px;text-align:left}
+.gdwline .gdwe{background:var(--soft);border-color:var(--acc)}
+.gdi.ok .gdwline .gdwe{background:#E6F7EF;border-color:var(--ok)}.gdi.no .gdwline .gdwe{background:#FDECEF;border-color:var(--bad)}
+.gdffix{font-size:14px;color:var(--ok);margin:2px 0 6px}

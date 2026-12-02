@@ -1593,16 +1593,43 @@ TYPES3_EN = {
 }
 
 
+# Шкала времени (w) и цепочки (f) — 02.12, вечер
+TYPES4_EN = {
+"ppc": ([], """w|When I arrived, she had been waiting for an hour.|she starts waiting;I arrive|6"""),
+"pastcont": ([], """w|I was cooking when the phone rang.|I start cooking;the phone rings|1
+w|When the phone rang, I answered it.|the phone rings;I answer it|1
+w|When she came in, we were having dinner.|we start dinner;she comes in|1
+f|I cook dinner.|Past Continuous=I was cooking dinner.;{Добавь: when the phone rang||Додай: when the phone rang}=I was cooking dinner when the phone rang. / When the phone rang, I was cooking dinner.|1"""),
+"used_to": ([], """w|I used to live in Kyiv, but now I live in Berlin.|I live in Kyiv;I live in Berlin|0
+f|I play tennis every week.|{Привычка в прошлом: used to||Звичка в минулому: used to}=I used to play tennis every week.;{Отрицание||Заперечення}=I didn't use to play tennis every week.;{Вопрос: Did you …?||Питання: Did you …?}=Did you use to play tennis every week?|1"""),
+"presperf": ([], """w|I've just eaten, so I'm not hungry.|I eat;I'm not hungry|3
+f|I lose my keys.|Present Perfect=I have lost my keys. / I've lost my keys.;{Добавь just||Додай just}=I have just lost my keys. / I've just lost my keys.;{Вопрос: Have you ever …?||Питання: Have you ever …?}=Have you ever lost your keys?|3"""),
+"gerund": ([], """w|He stopped to buy a coffee.|he stops walking;he buys a coffee|4
+w|He stopped buying coffee last year.|he buys coffee every day;he stops buying coffee|4"""),
+"reported": ([], """w|She said she had lost her keys.|she loses her keys;she tells me about it|0
+f|"I can help you," he said.|{Косвенная речь: He said …||Непряма мова: He said …}=He said he could help me. / He said that he could help me.;{Начни: He told me …||Почни: He told me …}=He told me he could help me. / He told me that he could help me.|1
+f|"Where do you live?" she asked.|{Косвенный вопрос: She asked me …||Непряме питання: She asked me …}=She asked me where I lived.;{Теперь «Do you live here?»: She asked me …||Тепер «Do you live here?»: She asked me …}=She asked me if I lived there. / She asked me whether I lived there.|3"""),
+"past": ([], """f|I watch TV.|{В прошлое: yesterday||У минуле: yesterday}=I watched TV yesterday. / Yesterday I watched TV.;{Отрицание||Заперечення}=I didn't watch TV yesterday. / Yesterday I didn't watch TV.;{Вопрос: Did you …?||Питання: Did you …?}=Did you watch TV yesterday?|3
+f|She goes to work by bus.|{В прошлое||У минуле}=She went to work by bus.;{Отрицание||Заперечення}=She didn't go to work by bus.;{Вопрос||Питання}=Did she go to work by bus?|2"""),
+"passive": ([], """f|They build a new bridge.|Passive=A new bridge is built.;Past=A new bridge was built.;Present Perfect=A new bridge has been built.;Future (will)=A new bridge will be built.|2
+f|Someone stole my bike.|Passive=My bike was stolen.;{Скажи с got||Скажи з got}=My bike got stolen.|7"""),
+"cond3": ([], """f|If it rains, I will stay at home.|{2-й тип (маловероятно)||2-й тип (малоймовірно)}=If it rained, I would stay at home. / If it rained, I'd stay at home.;{3-й тип (прошлое)||3-й тип (минуле)}=If it had rained, I would have stayed at home. / If it had rained, I'd have stayed at home.;{Без if: Had …||Без if: Had …}=Had it rained, I would have stayed at home. / Had it rained, I'd have stayed at home.|4"""),
+"cond2": ([], """f|I don't have a car, so I can't drive to work.|{Скажи: If I had …||Скажи: If I had …}=If I had a car, I could drive to work. / If I had a car, I would drive to work. / If I had a car, I'd drive to work.;{Дай совет: If I were you, …||Дай пораду: If I were you, …}=If I were you, I'd buy a car. / If I were you, I would buy a car.|3"""),
+"relative": ([], """f|This is the woman. She lives next door.|{Соедини через who||З'єднай через who}=This is the woman who lives next door. / This is the woman that lives next door.;{Начни: I know …||Почни: I know …}=I know the woman who lives next door. / I know the woman that lives next door.|0
+f|This is the book. I bought it yesterday.|{Соедини без which / that||З'єднай без which / that}=This is the book I bought yesterday.;{Начни: I've lost …||Почни: I've lost …}=I've lost the book I bought yesterday. / I have lost the book I bought yesterday.|5"""),
+}
+
+
 def merge(drill):
     """дописывает грани и задания из PLUS_EN к DRILL_EN; «+N» → номер новой грани"""
-    for plus in (PLUS_EN, TYPES2_EN, TYPES3_EN):
+    for plus in (PLUS_EN, TYPES2_EN, TYPES3_EN, TYPES4_EN):
       for tid, (facets, src) in plus.items():
           old_f, old_s = drill[tid]
           n = len(old_f)
           lines = []
           for ln in src.strip().splitlines():
               p = re.split(r"\|(?![^{}]*\})", ln)   # «|» внутри {ru||uk} не делит строку
-              k = {"o": 3, "s": 3, "l": 3, "u": 3, "p": 3, "q": 2}.get(p[0], 4)   # где в строке номер грани
+              k = {"o": 3, "s": 3, "l": 3, "u": 3, "p": 3, "w": 3, "f": 3, "q": 2}.get(p[0], 4)   # где в строке номер грани
               if p[k].startswith("+"):
                   p[k] = str(n + int(p[k][1:]))
               lines.append("|".join(p))
