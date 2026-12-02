@@ -1,0 +1,37 @@
+
+=== DE ===
+  покрытие A1: 100.0 % (словарь 99.7 %, правила 3) из 1000
+  покрытие A2: 100.0 % (словарь 99.4 %, правила 8) из 1403
+  покрытие B1: 100.0 % (словарь 99.5 %, правила 16) из 2955
+  покрытие B2: 100.0 % (словарь 98.8 %, правила 66) из 5377
+  покрытие C1: 100.0 % (словарь 97.8 %, правила 138) из 6325
+  покрытие C2: 100.0 % (словарь 96.2 %, правила 614) из 16254
+  покрытие A1–B2: 100.0 %; всё: 100.0 %; формы: 96.7 %
+  скрытые слова словаря (2000): посчитано 100.0 %; верно 69.8 % из посчитанных; ударение 85.8 %; PER 7.5 %
+     способ comp: 1093 слов, верно 83.9 %
+     способ rules: 905 слов, верно 52.8 %
+     способ spell: 2 слов, верно 50.0 %
+  длинные (≥ 9 букв, почти все составные; 1098): посчитано 100.0 %; верно 76.7 %; PER 5.0 %
+  только правила чтения букв (без разложения): верно 44.0 %; ударение 80.5 %; PER 14.0 %
+  скрытые формы (2000): посчитано 100.0 %; верно 90.7 %
+  примеры ошибок: Kommandant kɔmandˈant → [ˈkɔmanˌdant] (comp); wofür vofˈyːɐ → [ˈvoːfʏɐ̯] (rules); malochen malˈoːxən → [ˈmaːˌlɔxn̩] (comp); Patient patsi̯ˈɛnt → [paˈtiːnt] (rules); Pärchen pˈɛːɐçən → [ˈpɛʁçn̩] (rules); Media mˈeːdi̯a → [ˈmeːdia] (rules); Brokkoli bʁˈɔkoli → [ˈbʁɔkolɪ] (rules); designen dizˈaɪ̯nən → [ˈdeːzɪɡnən] (rules); Wirtschaftsinformatik vˈɪʁtʃaftsɪnfɔʁmatɪk → [ˈvɪʁtʃaftzɪnfɔʁˌmaːtɪk] (comp); besucht bəzˈuːxt → [bəˈzʊxt] (comp); Judoka judˈoːka → [ˈjuːdoka] (rules); Russisch ʁˈʊsɪʃ → [ˈʁuːsɪʃ] (comp)
+  ошибки в формах: pulsar pʊlˈzaːɐ̯ → [ˈpʊlzaɐ̯]; ironman ˈaɪ̯ɐ̯nˌmɛn → [ˈiːʁɔnman]; award əˈwɔːd → [ˈaːvaʁt]; menisken meˈnɪskn̩ → [ˈmeːnɪskn̩]; manier maˈniːɐ̯ → [ˈmaːniːɐ̯]; ausarbeitend ˈaʊ̯sˌʔaʁbaɪ̯tn̩t → [ˈaʊ̯ˌzaʁbaɪ̯tn̩t]; non noːn → [ˈnoːn]; gestorben ɡəˈʃtɔʁbn̩ → [ˈɡɛˌstɔʁbn̩]
+
+=== EN ===
+  покрытие A1: 99.8 % (словарь 99.7 %, правила 1) из 1050
+  покрытие A2: 99.8 % (словарь 99.8 %, правила 0) из 1273
+  покрытие B1: 99.5 % (словарь 99.3 %, правила 3) из 2245
+  покрытие B2: 99.4 % (словарь 98.8 %, правила 19) из 3202
+  покрытие C1: 99.5 % (словарь 98.7 %, правила 34) из 3963
+  покрытие C2: 94.4 % (словарь 92.3 %, правила 276) из 12943
+  покрытие A1–B2: 99.5 %; всё: 96.8 %; формы: 91.1 %
+  скрытые слова словаря (2000): посчитано 10.4 %; верно 56.5 % из посчитанных; ударение 84.2 %; PER 8.4 %
+     способ comp: 203 слов, верно 56.7 %
+     способ spell: 6 слов, верно 50.0 %
+  длинные (≥ 9 букв, почти все составные; 744): посчитано 15.9 %; верно 60.2 %; PER 5.7 %
+  скрытые формы (2000): посчитано 51.6 %; верно 81.5 %
+  примеры ошибок: unwrap ənɹˈæp → [ˌʌnˈɹæp] (comp); unsurprising ənsɚpɹˈaɪzɪŋ → [ˌʌnsɚˈpɹaɪzɪŋ] (comp); anatomically ænətˈɑməkli → [ˌænəˈtɑmɪkli] (comp); overtone ˈoʊvɚtoʊn → [ˌoʊvɚˈtoʊn] (comp); interpreter ɪntˈɝpɹətɚ → [ˌɪntɚˈpɹitɚ] (comp); submission səbmˈɪʃən → [ˌsʌbˈmɪʃən] (comp); unwilling ənwˈɪlɪŋ → [ˌʌnˈwɪlɪŋ] (comp); preserve pɹəzˈɝv → [ˌpɹiˈsɝv] (comp); recover ɹɪkˈʌvɚ → [ˌɹiˈkʌvɚ] (comp); literally lˈɪtɚəli → [ˈlitɚli] (comp); unquote ˈʌnkwˈoʊt → [ˌʌnˈkwoʊt] (comp); unhindered ənhˈɪndɚd → [ˌʌnˈhɪndɚd] (comp)
+  ошибки в формах: figuratively fɪɡˈjʊɹətɪvli → [ˈfɪɡjɚətɪvli]; operated ˈɑpɚˌeɪtəd → [ˈɑpɚˌeɪtɪd]; reforms ɹɪˈfɔɹmz → [ɹəˈfɔɹmz]; reusing ɹiˈjuzɪŋ → [ɹiˈjusɪŋ]; unwavering ənˈweɪvɚɪŋ → [ˌʌnˈweɪvɚɪŋ]; obviated ˈɑbviˌeɪtəd → [ˈɑbviˌeɪtɪd]; renewable ɹiˈnuəbəl → [ɹɪˈnuəbəl]; glass ˈɡlæs → [ˈɡlæsɪz]
+
+контрольные случаи: 23/23
+EN: Викисловарь (амер.) = CMUdict у 79.7 % из 18618 слов словаря; расхождения: do /doʊ/ / [ˈdu]; its /ɪʔ.s/ / [ˈɪts]; any /ɛni/ / [ˈɛni]; even /ˈiːvən/ / [ˈivɪn]; Even /əˈvɛn/ / [ˈivɪn]; long /lɑŋ/ / [ˈlɔŋ]; since /sɪn(t)s/ / [ˈsɪns]; little /ˈlɪ.tl̩/ / [ˈlɪtəl]; during /ˈd(j)ʊɚ.ɪŋ/ / [ˈdʊɹɪŋ]; keep [k̟çi(ː)p] / [ˈkip]
