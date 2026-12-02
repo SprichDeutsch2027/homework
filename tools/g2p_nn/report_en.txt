@@ -1,0 +1,8 @@
+
+=== EN · модель: шаг 15739, параметров 5.61 млн, 02.12 20:15 ===
+  скрытые слова словаря (2000), модель одна: верно 62.6 %; ударение 86.3 %; PER 10.7 %; 6.1 мс на слово (пакетом)
+  разложение Г0 + модель: верно 62.8 %; разложение 209 слов — верно 56.5 % (модель на них же 54.5 %); модель на остальных 1791 — 63.5 %
+  длинные ≥ 9 букв (744): верно 54.0 %; PER 10.3 %
+  скрытые формы (2000): верно 68.0 %; PER 8.9 %
+  dev (случайные слова Викисловаря/CMUdict, 2000): верно 63.4 %; PER 11.4 %
+  ошибки: interconnect [ˌɪntɚkəˈnɛkt] → [ˌɪntɚˈkɑnɛkt]; capybara [ˌkæpiˈbɛɹə] → [kɑpiˈbɑɹə]; sadism [ˈseɪdɪzəm] → [ˈsædɪzəm]; celluloid [ˈsɛləˌlɔɪd] → [ˈsɛljəˌlɔɪd]; Spaniard [ˈspænjɚd] → [ˈspæniɑɹd]; flower [ˈflaʊɚ] → [ˈfloʊɚ]; laryngeal [ˌlɑˈɹɪnˌdʒiəl] → [lɚˈɪndʒəl]; incisor [ˌɪnˈsaɪzɚ] → [ˈɪnsɪsɚ]; nudity [ˈnudɪti] → [ˈnudəti]; subatomic [ˌsʌbəˈtɑmɪk] → [ˌsubəˈtɑmɪk]; unwrap [ənˈɹæp] → [ənwˈɹæp]; inanimate [ˌɪˈnænəmət] → [ˌɪˈnænəˌmeɪt]; collider [kəˈlaɪdɚ] → [ˈkɑlədɚ]; hullabaloo [ˌhʌləbəˈlu] → [hulɑˈbɑloʊ]; login [ˈlɔˌɡɪn] → [ˈloʊdʒɪn]; unsurprising [ənsɚˈpɹaɪzɪŋ] → [ənˈsɝpɹɪzɪŋ]; echolocation [ˌɛkoʊloʊˈkeɪʃən] → [ˌɛkəloʊˈkeɪʃən]; luggage [ˈlʌɡɪdʒ] → [ˈlʌɡədʒ]; pint [ˈpaɪnt] → [ˈpɪnt]; troth [ˈtɹoʊθ] → [ˈtɹɔθ]; gaseous [ˈɡæsiəs] → [ˈɡeɪsoʊz]; nuptials [ˈnʌptʃəlz] → [ˈnʌpʃəlz]; Anglophone [ˈænɡləˌfoʊn] → [ˈæŋɡləˌfoʊn]; anatomically [ˌænəˈtɑməkli] → [ˌænəˈtɑmɪkli]; disingenuous [dɪsɪnˈdʒɛnjuəs] → [dɪsɪnˈdʒɛnjəs]
