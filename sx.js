@@ -14,19 +14,25 @@
   const T = {
     uk: { st: "Структура", va: "Варіанти", tr: "Тренування", close: "Закрити", say: "Послухати", lv: "Рівень", gram: "Граматика тут:",
           r: { K: "зв'язка", W: "питальне слово", S: "хто / що", V: "дієслово", E: "друга частина дієслова", O: "кого / що", T: "коли", C: "чому", M: "як", L: "де / куди", N: "заперечення", B: "сполучник", X: "", P: "" },
-          simple: "Простіше", complex: "Складніше", other: "Інакше", noTr: "Переклад тут недоступний", trBy: "переклад браузера", auto: "Розбір за правилами — може бути неточним", kern: "Автоматичний розбір (Sprich-Kern) — може бути неточним",
+          simple: "Простіше", complex: "Складніше", other: "Інакше", noTr: "Переклад тут недоступний", trBy: "переклад браузера", auto: "Розбір за правилами — може бути неточним", kern: "Автоматичний розбір (Sprich-Kern) — може бути неточним", kv: "Варіанти з поясненням — Sprich-Kern (кожен перевірено повторним розбором)",
           frag: "Це речення — завдання з пропуском. Спершу виконай його 🙂", err: "Це речення з завдання «знайди помилку» — розбір не показуємо, щоб не підказати відповідь 🙂",
           build: "Склади це речення", form: "Обери правильну форму слова", build2: "Склади речення", gap: "Встав пропущене", pick: "Обери правильне", err2: "Знайди помилку — торкнись неправильного слова", ord: "Розстав по порядку",
           check: "Перевірити", next: "Далі →", ok: ["Так!", "Правильно!", "Чудово!"], bad: "Правильно:", undo: "↶", more: "Ще вправи на цю тему →", done: n => `Готово! Правильно з першої спроби: ${n}`,
+          op: { inv: "Інший порядок слів", yn: "Питання «так / ні»", wq: "Питання з питальним словом", ans: "Відповідь", neg: "Заперечення", pos: "Без заперечення", perf: "Perfekt", praet: "Präteritum",
+                praes: "Теперішній час", pres: "Present Simple", past: "Past Simple", fut: "Майбутній час", cont: "Present Continuous", modal: "З модальним дієсловом", dass: "Підрядне речення", ob: "Непряме питання",
+                wind: "Непряме питання", think: "Підрядне речення", know: "Непряме питання", denn: "Сполучник denn", deshalb: "Сполучник deshalb", pass: "Пасив", simple: "Простіше", sie: "Звертання на «Ви»", du: "Звертання на «ти»", impq: "Ввічливе прохання" },
           again: "Ще раз", noVar: "Варіантів для цього речення поки немає", pos: n => `${n}-ше місце`, sub: "підрядне речення", test: "На сторінці тесту — без перекладу",
           flag: "⚑ Тут помилка", flagQ: "Що не так? (можна коротко)", flagOk: "✓ Дякуємо! Виправимо",
           wait: "⏳ Уточнюю розбір на мовному сервері…", api: "Розбір від мовного сервера — якщо щось не так, натисни ⚑" },
     ru: { st: "Структура", va: "Варианты", tr: "Тренировка", close: "Закрыть", say: "Послушать", lv: "Уровень", gram: "Грамматика здесь:",
           r: { K: "связка", W: "вопросительное слово", S: "кто / что", V: "глагол", E: "вторая часть глагола", O: "кого / что", T: "когда", C: "почему", M: "как", L: "где / куда", N: "отрицание", B: "союз", X: "", P: "" },
-          simple: "Проще", complex: "Сложнее", other: "Иначе", noTr: "Перевод здесь недоступен", trBy: "перевод браузера", auto: "Разбор по правилам — может быть неточным", kern: "Автоматический разбор (Sprich-Kern) — может быть неточным",
+          simple: "Проще", complex: "Сложнее", other: "Иначе", noTr: "Перевод здесь недоступен", trBy: "перевод браузера", auto: "Разбор по правилам — может быть неточным", kern: "Автоматический разбор (Sprich-Kern) — может быть неточным", kv: "Варианты с пояснением — Sprich-Kern (каждый проверен повторным разбором)",
           frag: "Это предложение — задание с пропуском. Сначала выполни его 🙂", err: "Это предложение из задания «найди ошибку» — разбор не показываем, чтобы не подсказать ответ 🙂",
           build: "Собери это предложение", form: "Выбери правильную форму слова", build2: "Собери предложение", gap: "Вставь пропущенное", pick: "Выбери правильное", err2: "Найди ошибку — нажми на неправильное слово", ord: "Расставь по порядку",
           check: "Проверить", next: "Дальше →", ok: ["Да!", "Верно!", "Отлично!"], bad: "Правильно:", undo: "↶", more: "Ещё упражнения на эту тему →", done: n => `Готово! Верно с первой попытки: ${n}`,
+          op: { inv: "Другой порядок слов", yn: "Вопрос «да / нет»", wq: "Вопрос с вопросительным словом", ans: "Ответ", neg: "Отрицание", pos: "Без отрицания", perf: "Perfekt", praet: "Präteritum",
+                praes: "Настоящее время", pres: "Present Simple", past: "Past Simple", fut: "Будущее время", cont: "Present Continuous", modal: "С модальным глаголом", dass: "Придаточное предложение", ob: "Косвенный вопрос",
+                wind: "Косвенный вопрос", think: "Придаточное предложение", know: "Косвенный вопрос", denn: "Союз denn", deshalb: "Союз deshalb", pass: "Пассив", simple: "Проще", sie: "Обращение на «Вы»", du: "Обращение на «ты»", impq: "Вежливая просьба" },
           again: "Ещё раз", noVar: "Вариантов для этого предложения пока нет", pos: n => `${n}-е место`, sub: "придаточное предложение", test: "На странице теста — без перевода",
           flag: "⚑ Здесь ошибка", flagQ: "Что не так? (можно коротко)", flagOk: "✓ Спасибо! Исправим",
           wait: "⏳ Уточняю разбор на языковом сервере…", api: "Разбор от языкового сервера — если что-то не так, нажми ⚑" } };
@@ -212,11 +218,20 @@
     const sc = document.createElement("script"); sc.src = BASE + src; sc.onload = () => res(window[name] || null); sc.onerror = () => res(null); document.head.appendChild(sc) });
   const kernGet = () => kP || (kP = script("parse.js?v=2", "sdParse"));
   const gramGet = () => gP || (gP = script("kerngr.js?v=1", "sdGram"));       // темы Грамматики по разбору (шаг 4, HANDOFF 30)
+  let vP = null;
+  const varGet = () => vP || (vP = script("kernvar.js?v=1", "sdVar"));        // варианты: преобразования разбора с проверкой обратным разбором (шаг 5, HANDOFF 31)
+  /* свои варианты для предложения: a — разбор parse.js (если уже есть) */
+  async function kernVars(s, tl, a) {
+    const [P, G, Vr] = await Promise.all([kernGet(), gramGet(), varGet()]); if (!P || !Vr) return [];
+    a = a || await P.analyze(s, tl).catch(() => null); if (!a || !a.p) return [];
+    const M = X.morph ? await X.morph() : null; if (!M || !X.moLoad) return [];
+    try { return await Vr.pick(a, tl, { M, load: X.moLoad, P, G }, 5) } catch (e) { return [] }
+  }
   async function sxKern(s, tl) {
     const [P, G] = await Promise.all([kernGet(), gramGet()]); if (!P) return null;
     const a = await P.analyze(s, tl).catch(() => null); if (!a || !a.ch || !a.ch.some(c => c.r === "V")) return null;
     const { facts, gr } = kernFacts(a.ch, s, tl);
-    const out = { s, ch: a.ch, gr, facts, rule: 1, kern: 1 };
+    const out = { s, ch: a.ch, gr, facts, rule: 1, kern: 1 }; Object.defineProperty(out, "_a", { value: a });
     if (G && a.p) try {
       const M = X.morph ? await X.morph() : null, T = await G.topics(a, tl, M && X.moLoad ? { M, load: X.moLoad } : null);
       out.gr = T.gr; out.gwhy = T.why;
@@ -398,15 +413,31 @@
     let ask = false;
     if (!A) { A = (await sxKern(s, tl).catch(() => null)) || await sxRules(s, tl); A.why = whyAll(A, tl); A.var = ruleVars(A, tl); ask = !!X.api(); A.wait = ask }
     A.tl = tl; draw();
+    if (A.kern) moreVars(A, s, tl);
     if (!ask) return;
     const mine = A, R = await fromApi(s, tl);          // разбор по правилам виден сразу, ответ сервера заменяет его
     if (A !== mine) return;
     mine.wait = false;
     if (R && mine.kern) { R.ch = mine.ch; R.kern = 1; if (mine.gwhy) { R.gr = mine.gr; R.why = mine.why } }   // блоки, темы и объяснения — свои (сервер в разборе ошибается чаще), остальное — от сервера
-    if (R) { R.tl = tl; if (tab === "tr" && !pan.hidden) { nextA = R; return } A = R }
+    if (R) { R.tl = tl; R.s = R.s || s; R.kvDone = mine.kvDone; if (mine.kv) mergeVars(R, mine.kv); if (tab === "tr" && !pan.hidden) { nextA = R; return } A = R }
     if (!pan.hidden) draw();
   }
   let nextA = null;
+  /* свои варианты (kernvar.js): для разобранного Sprich-Kern — вместо вариантов по правилам; к эталону — добавляем после его вариантов */
+  function mergeVars(T, kv) {
+    T.kv = kv; const base = (T.var || []).filter(v => !v.op), add = (a, b) => a.concat(b.filter(v => !a.some(x => x.s === v.s)));
+    if (T.api) T.var = (kv.length >= 2 ? add(kv, base) : add(base, kv)).slice(0, 6);      // ответ сервера: свои варианты первыми
+    else if (T.kern || T.rule) T.var = kv.slice(0, 5);                                    // вместо вариантов по правилам
+    else T.var = add(base, kv).slice(0, 6);                                               // эталон: его варианты (с переводом), потом свои
+  }
+  function moreVars(A0, s, tl) {
+    if (A0.kvDone || isTest()) return; A0.kvDone = 1;
+    kernVars(s, tl, A0._a).then(kv => {
+      if (!kv || !kv.length) return; mergeVars(A0, kv);
+      if (A && A !== A0 && A.s === A0.s && !A.kv) { A.kvDone = 1; mergeVars(A, kv) }   // ответ сервера пришёл раньше
+      if (A && A.s === A0.s && tab === "va" && !pan.hidden) draw();
+    }).catch(() => { });
+  }
   function place() {
     const narrow = innerWidth < 640; pan.classList.toggle("sheet", narrow);
     if (narrow) { pan.style.left = pan.style.top = ""; return }
@@ -443,8 +474,10 @@
         ${A.lv ? `<span class="sxp-lv">${tt.lv} ${A.lv}</span>` : ""}${A.wait ? `<p class="sxp-note small sxp-wait">${tt.wait}</p>` : A.api ? `<p class="sxp-note small">${tt.api}</p>` : A.kern ? `<p class="sxp-note small">${tt.kern}</p>` : A.rule ? `<p class="sxp-note small">${tt.auto}</p>` : ""}`;
     }
     if (tab === "va") {
+      if (!A.kvDone && !A.x) moreVars(A, A.s || cur.s, tl);
       const V = A.var || [];
-      body = V.length ? `<ul class="sxp-var">${V.map((v, i) => `<li><span class="sxv-k ${v.k}">${tt[v.k] || tt.other}</span><button class="sxp-say" data-vs="${i}" title="${tt.say}">🔊</button><b lang="${tl}">${esc(v.s)}</b>${v[l1] ? `<small>${esc(v[l1])}</small>` : `<small class="dim" data-vtr="${i}"></small>`}</li>`).join("")}</ul>` : `<p class="sxp-note">${tt.noVar}</p>`;
+      const vl = v => v.op && tt.op[v.op] ? (v.op === "perf" && tl === "en" ? "Present Perfect" : v.op === "fut" && tl === "en" ? "Future (will)" : tt.op[v.op]) : tt[v.k] || tt.other;
+      body = V.length ? `<ul class="sxp-var">${V.map((v, i) => `<li><span class="sxv-k ${v.k}">${esc(vl(v))}</span><button class="sxp-say" data-vs="${i}" title="${tt.say}">🔊</button><b lang="${tl}">${esc(v.s)}</b>${v[l1] ? `<small>${esc(v[l1])}</small>` : `<small class="dim" data-vtr="${i}"></small>`}${v.why && v.why[l1] && v.why[l1][0] ? `<small class="sxv-w">${esc(v.why[l1][0])}</small>` : ""}</li>`).join("")}</ul>${V.some(v => v.op) ? `<p class="sxp-note small">${tt.kv}</p>` : ""}` : `<p class="sxp-note">${tt.noVar}</p>`;
     }
     if (tab === "tr") body = `<div class="sxt" id="sxt"></div>`;
     pan.innerHTML = `<div class="sxp-in">${head(A.s, tl)}${tabs}<div class="sxp-b">${body}</div>${X.api() && tab !== "tr" ? `<p class="sxp-flag"><button data-flag>${tt.flag}</button></p>` : ""}</div>`;

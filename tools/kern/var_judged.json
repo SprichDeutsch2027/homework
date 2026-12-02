@@ -1,0 +1,3232 @@
+[
+ {
+  "tl": "de",
+  "src": "Die Gäste kommen um acht.",
+  "op": "yn",
+  "s": "Kommen die Gäste um acht?",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "There are only books on the bookshelf.",
+  "op": "yn",
+  "s": "Are there only books on the bookshelf?",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Das war die einzige passende Kategorie.",
+  "op": "yn",
+  "s": "War das die einzige passende Kategorie?",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich tippe schnell auf der Tastatur.",
+  "op": "perf",
+  "s": "Ich habe schnell auf der Tastatur getippt.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Finn has a new email address.",
+  "op": "neg",
+  "s": "Finn doesn't have a new email address.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Can I use your charger?",
+  "op": "ans",
+  "s": "Yes, you can use my charger.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ihre Tochter ist drei Jahre alt.",
+  "op": "neg",
+  "s": "Ihre Tochter ist nicht drei Jahre alt.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "These boxes are made out of plastic.",
+  "op": "think",
+  "s": "I think that these boxes are made out of plastic.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Dort liegt eine graue Katze.",
+  "op": "modal",
+  "s": "Dort muss eine graue Katze liegen.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Meine Wohnung hat einen Tee.",
+  "op": "perf",
+  "s": "Meine Wohnung hat einen Tee gehabt.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "He found the box under the table.",
+  "op": "yn",
+  "s": "Did he find the box under the table?",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "There was a high turnout to the election.",
+  "op": "yn",
+  "s": "Was there a high turnout to the election?",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Die Altstadt hat kleine Straßen und alte Häuser.",
+  "op": "perf",
+  "s": "Die Altstadt hat kleine Straßen und alte Häuser gehabt.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I only have twelve euros.",
+  "op": "past",
+  "s": "I only had twelve euros.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich bleibe zu Hause.",
+  "op": "yn",
+  "s": "Bleibst du zu Hause?",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I'm not interested in modern art.",
+  "op": "pos",
+  "s": "I am interested in modern art.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Die Altstadt hat kleine Straßen und alte Häuser.",
+  "op": "neg",
+  "s": "Die Altstadt hat nicht kleine Straßen und alte Häuser.",
+  "round": 1,
+  "ok": 0,
+  "note": "nicht вместо keine при сочинённых существительных"
+ },
+ {
+  "tl": "en",
+  "src": "Initial readings indicate an influx of toxic chemicals.",
+  "op": "neg",
+  "s": "Initial readings don't indicate an influx of toxic chemicals.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Mein Sohn hat eine Schwester.",
+  "op": "yn",
+  "s": "Hat mein Sohn eine Schwester?",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Dieses Programm hat eine unintuitive Benutzerschnittstelle.",
+  "op": "neg",
+  "s": "Dieses Programm hat keine unintuitive Benutzerschnittstelle.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich werde Sie zum Flughafen fahren.",
+  "op": "inv",
+  "s": "Zum Flughafen werde ich Sie fahren.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Er wohnt in Kiel.",
+  "op": "modal",
+  "s": "Er muss in Kiel wohnen.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Amir is tired but happy.",
+  "op": "think",
+  "s": "I think that Amir is tired but happy.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich habe Tom die Situation erklärt.",
+  "op": "neg",
+  "s": "Ich habe Tom die Situation nicht erklärt.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I can't eat on this side.",
+  "op": "pos",
+  "s": "I can eat on this side.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Das Hotel ist günstig.",
+  "op": "neg",
+  "s": "Das Hotel ist nicht günstig.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Now she lives in Lindenbrück with her mom.",
+  "op": "modal",
+  "s": "Now, she should live in Lindenbrück with her mom.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Die Schlüsselübergabe ist am Freitag um 16 Uhr.",
+  "op": "perf",
+  "s": "Die Schlüsselübergabe ist am Freitag um 16 Uhr gewesen.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Many people come.",
+  "op": "think",
+  "s": "I think that many people come.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Herr Braun ist hier ein Stammgast.",
+  "op": "yn",
+  "s": "Ist Herr Braun hier ein Stammgast?",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich schenke ihm ein Hemd aus Baumwolle.",
+  "op": "modal",
+  "s": "Ich möchte ihm ein Hemd aus Baumwolle schenken.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Er holt zwei Tassen mit warmem Kinderpunsch.",
+  "op": "simple",
+  "s": "Er holt zwei Tassen.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich streame gerne Serien.",
+  "op": "simple",
+  "s": "Ich streame Serien.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich bin müde.",
+  "op": "perf",
+  "s": "Ich bin müde gewesen.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Sie wohnt in der Nähe der U-Bahn-Station.",
+  "op": "neg",
+  "s": "Sie wohnt nicht in der Nähe der U-Bahn-Station.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Er sah ihr tief in die Augen.",
+  "op": "yn",
+  "s": "Sah er ihr tief in die Augen?",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Sie werden schwarz.",
+  "op": "yn",
+  "s": "Werden Sie schwarz?",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "He works at a school.",
+  "op": "modal",
+  "s": "He should work at a school.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I understand a lot already.",
+  "op": "past",
+  "s": "I understood a lot already.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich ziehe mich am Samstag bei dir um.",
+  "op": "dass",
+  "s": "Du weißt, dass ich mich am Samstag bei dir umziehe.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Osamu Dazai killed himself at the age of thirty-nine.",
+  "op": "simple",
+  "s": "Osamu Dazai killed himself of thirty-nine.",
+  "round": 1,
+  "ok": 0,
+  "note": "упрощение оставило «of thirty-nine»"
+ },
+ {
+  "tl": "de",
+  "src": "Im Schnitt schlafen wir jede Nacht sieben Stunden.",
+  "op": "dass",
+  "s": "Du weißt, dass wir im Schnitt jede Nacht sieben Stunden schlafen.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich tippe schnell auf der Tastatur.",
+  "op": "modal",
+  "s": "Ich möchte schnell auf der Tastatur tippen.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Tom stieg in den falschen Zug ein.",
+  "op": "simple",
+  "s": "Tom stieg in den Zug ein.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Meine Familie ist groß!",
+  "op": "perf",
+  "s": "Meine Familie ist groß gewesen!",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I hate Tom, although I don't even know him.",
+  "op": "past",
+  "s": "I hated Tom, although I don't even know him.",
+  "round": 1,
+  "ok": 0,
+  "note": "время главного не согласовано с although"
+ },
+ {
+  "tl": "en",
+  "src": "His week is full.",
+  "op": "past",
+  "s": "His week was full.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Im Kino ist die Leinwand sehr groß.",
+  "op": "dass",
+  "s": "Ich glaube, dass die Leinwand im Kino sehr groß ist.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Herr Braun ist hier ein Stammgast.",
+  "op": "neg",
+  "s": "Herr Braun ist hier kein Stammgast.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Japan is famous for its scenic beauty.",
+  "op": "think",
+  "s": "I think that Japan is famous for its scenic beauty.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Sie hören jetzt mehrere Gespräche.",
+  "op": "perf",
+  "s": "Sie haben jetzt mehrere Gespräche gehört.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Japan und Südkorea sind Nachbarländer.",
+  "op": "neg",
+  "s": "Japan und Südkorea sind keine Nachbarländer.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Sie trug eine schwarze Bluse und einen roten Rock.",
+  "op": "perf",
+  "s": "Sie hat eine schwarze Bluse und einen roten Rock getragen.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Are you at the entrance?",
+  "op": "know",
+  "s": "I want to know if you are at the entrance.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Sorry, can you repeat that?",
+  "op": "ans",
+  "s": "Yes, I can repeat that.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I don't answer an unknown number.",
+  "op": "pos",
+  "s": "I answer an unknown number.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Haben Sie ein Doppelzimmer?",
+  "op": "ans",
+  "s": "Ja, ich habe ein Doppelzimmer.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ein paarmal wären wir beinahe erwischt worden.",
+  "op": "simple",
+  "s": "Ein paarmal wären wir erwischt worden.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Das Auto ist in der Garage.",
+  "op": "yn",
+  "s": "Ist das Auto in der Garage?",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "You go to the party.",
+  "op": "perf",
+  "s": "You have gone to the party.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "On average, indoor cats live fifteen years.",
+  "op": "yn",
+  "s": "Do indoor cats live fifteen years on average?",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ulrike versuchte sich das Nummernschild des Unfallgegners genau einzuprägen.",
+  "op": "neg",
+  "s": "Ulrike versuchte sich das Nummernschild des Unfallgegners nicht genau einzuprägen.",
+  "round": 1,
+  "ok": 0,
+  "note": "nicht внутри zu-инфинитива"
+ },
+ {
+  "tl": "de",
+  "src": "Ich würde gern meinen Aufenthalt in Amerika verlängern.",
+  "op": "neg",
+  "s": "Ich würde nicht gern meinen Aufenthalt in Amerika verlängern.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Der Kurs beginnt um neun Uhr.",
+  "op": "yn",
+  "s": "Beginnt der Kurs um neun Uhr?",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Die Adressänderung mache ich online.",
+  "op": "perf",
+  "s": "Die Adressänderung habe ich online gemacht.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I'm not interested in modern art.",
+  "op": "think",
+  "s": "You know that I am not interested in modern art.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Wir ergänzen uns gegenseitig.",
+  "op": "simple",
+  "s": "Wir ergänzen uns.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Kann uns irgend jemand hierbei helfen?",
+  "op": "simple",
+  "s": "Kann uns jemand helfen?",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I ate too much pizza.",
+  "op": "yn",
+  "s": "Did you eat too much pizza?",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Tom hat seine erste Wohnung bezogen.",
+  "op": "yn",
+  "s": "Hat Tom seine erste Wohnung bezogen?",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Er hat zwei Wochen im Auto übernachtet.",
+  "op": "yn",
+  "s": "Hat er zwei Wochen im Auto übernachtet?",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "The ship transports raw materials from Indonesia.",
+  "op": "modal",
+  "s": "The ship should transport raw materials from Indonesia.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Do you have a favorite cup?",
+  "op": "simple",
+  "s": "Do you have a cup?",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich tauschte die Plätze mit ihr.",
+  "op": "neg",
+  "s": "Ich tauschte die Plätze nicht mit ihr.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Wenn das Wetter mitspielt, lass uns picknicken gehen!",
+  "op": "neg",
+  "s": "Wenn das Wetter mitspielt, lass uns nicht picknicken gehen!",
+  "round": 1,
+  "ok": 0,
+  "note": "отрицание просьбы при «wenn» — странный смысл"
+ },
+ {
+  "tl": "de",
+  "src": "Sie ist zusammengebrochen.",
+  "op": "dass",
+  "s": "Ich glaube, dass sie zusammengebrochen ist.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "You're a valuable asset to me.",
+  "op": "think",
+  "s": "I think that you are a valuable asset to me.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Maya comes in the evening.",
+  "op": "modal",
+  "s": "Maya should come in the evening.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Sie schnitt den Apfel in zwei Hälften.",
+  "op": "neg",
+  "s": "Sie schnitt den Apfel in zwei Hälften nicht.",
+  "round": 1,
+  "ok": 0,
+  "note": "nicht после предложной группы (ошибка разбора)"
+ },
+ {
+  "tl": "en",
+  "src": "It is outside my area of study.",
+  "op": "yn",
+  "s": "Is it outside your area of study?",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Nein, sie hat keine Kinder.",
+  "op": "perf",
+  "s": "Nein, sie hat keine Kinder gehabt.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Er wohnt in Kiel.",
+  "op": "perf",
+  "s": "Er hat in Kiel gewohnt.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Mein Onkel hat in Spanien eine Immobilie gekauft.",
+  "op": "dass",
+  "s": "Ich glaube, dass mein Onkel in Spanien eine Immobilie gekauft hat.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Tom is going to do that eventually.",
+  "op": "think",
+  "s": "I think that Tom is going to do that eventually.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I'm an only child.",
+  "op": "think",
+  "s": "You know that I am an only child.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I only speak German.",
+  "op": "think",
+  "s": "You know that I only speak German.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "The city offers public housing for low-income individuals.",
+  "op": "neg",
+  "s": "The city doesn't offer public housing for low-income individuals.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich habe Tom zu der Feier eingeladen.",
+  "op": "dass",
+  "s": "Du weißt, dass ich Tom zu der Feier eingeladen habe.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Er gab ihr ein Getränk aus.",
+  "op": "dass",
+  "s": "Ich glaube, dass er ihr ein Getränk ausgab.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "On Monday and on Wednesday, he has soccer.",
+  "op": "neg",
+  "s": "On Monday and on Wednesday, he doesn't have soccer.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Sie kennt Dennis schon gut.",
+  "op": "simple",
+  "s": "Sie kennt Dennis.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "How are you?",
+  "op": "know",
+  "s": "I want to know how you are.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "The two sisters look alike.",
+  "op": "modal",
+  "s": "The two sisters should look alike.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Tom ist ohne Sang und Klang nach Hause abgezogen.",
+  "op": "simple",
+  "s": "Tom ist nach Hause abgezogen.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I don't want to buy this carpet.",
+  "op": "pos",
+  "s": "I want to buy this carpet.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Als Fahrschüler verwechselt man schon einmal die Pedale.",
+  "op": "modal",
+  "s": "Als Fahrschüler muss man schon einmal die Pedale verwechseln.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "It's all planned.",
+  "op": "yn",
+  "s": "Is it all planned?",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Um zehn Uhr machen wir Brotzeit.",
+  "op": "yn",
+  "s": "Macht ihr um zehn Uhr Brotzeit?",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Er ist mit dem falschen Fuß aufgestanden.",
+  "op": "dass",
+  "s": "Ich glaube, dass er mit dem falschen Fuß aufgestanden ist.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Tom showed us a few card tricks.",
+  "op": "neg",
+  "s": "Tom didn't show us a few card tricks.",
+  "round": 1,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "The fire came really close to residential buildings.",
+  "op": "perf",
+  "s": "The fire has come really close to residential buildings.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Die Erstattung des Schadens ließ lange auf sich warten.",
+  "op": "simple",
+  "s": "Die Erstattung des Schadens ließ auf sich warten.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Sachen aus Baumwolle sind immer besser als Sachen aus Polyester.",
+  "op": "simple",
+  "s": "Sachen aus Baumwolle sind besser als Sachen aus Polyester.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I don't like stories that have unhappy endings.",
+  "op": "pos",
+  "s": "I like stories that have unhappy endings.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Er hat keinen Anzug.",
+  "op": "yn",
+  "s": "Hat er keinen Anzug?",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Sie macht ein Plakat über ihre Familie.",
+  "op": "dass",
+  "s": "Ich glaube, dass sie ein Plakat über ihre Familie macht.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Man kann jetzt auch samstags kommen.",
+  "op": "simple",
+  "s": "Man kann auch kommen.",
+  "round": 2,
+  "ok": 0,
+  "note": "упрощение оставило висящее «auch»"
+ },
+ {
+  "tl": "en",
+  "src": "You have the number.",
+  "op": "neg",
+  "s": "You don't have the number.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Deine Cousine hat ihr WLAN-Passwort vergessen.",
+  "op": "yn",
+  "s": "Hat deine Cousine ihr WLAN-Passwort vergessen?",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Now I have a bruise.",
+  "op": "simple",
+  "s": "I have a bruise.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I have nothing in common with her.",
+  "op": "think",
+  "s": "You know that I have nothing in common with her.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Tom hat Halsschmerzen.",
+  "op": "yn",
+  "s": "Hat Tom Halsschmerzen?",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Im Gegensatz zu ihrer Mutter ist sie groß.",
+  "op": "perf",
+  "s": "Im Gegensatz zu ihrer Mutter ist sie groß gewesen.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "They don't have children.",
+  "op": "think",
+  "s": "I think that they don't have children.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Is this ticket still valid?",
+  "op": "know",
+  "s": "Do you know if this ticket is still valid?",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich traf sie bei meinem Aufenthalt in Mexiko-Stadt.",
+  "op": "yn",
+  "s": "Trafst du sie bei deinem Aufenthalt in Mexiko-Stadt?",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Tom thinks that he's related to me.",
+  "op": "think",
+  "s": "I think that Tom thinks that he is related to me.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Die Bevölkerung dieser Stadt wird jedes Jahr kleiner.",
+  "op": "yn",
+  "s": "Wird die Bevölkerung dieser Stadt jedes Jahr kleiner?",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ein Kleid für eine Party kann man auch bei einer Freundin leihen.",
+  "op": "dass",
+  "s": "Ich glaube, dass man ein Kleid für eine Party auch bei einer Freundin leihen kann.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "The dog barks at all strangers.",
+  "op": "neg",
+  "s": "The dog doesn't bark at all strangers.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I studied the structure of Ainu families.",
+  "op": "neg",
+  "s": "I didn't study the structure of Ainu families.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Er ist über die Hecke gesprungen.",
+  "op": "neg",
+  "s": "Er ist nicht über die Hecke gesprungen.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "He lived in central London.",
+  "op": "yn",
+  "s": "Did he live in central London?",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Sein idiotischer Vorschlag wurde einstimmig angenommen.",
+  "op": "dass",
+  "s": "Ich glaube, dass sein idiotischer Vorschlag einstimmig angenommen wurde.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "On Monday and on Wednesday, he has soccer.",
+  "op": "simple",
+  "s": "He has soccer.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Er ist noch schön warm!",
+  "op": "simple",
+  "s": "Er ist schön warm!",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich muss zu Hause bleiben.",
+  "op": "inv",
+  "s": "Zu Hause muss ich bleiben.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Sie kommt aus der Ukraine.",
+  "op": "modal",
+  "s": "Sie muss aus der Ukraine kommen.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "A playroom awaits the children.",
+  "op": "modal",
+  "s": "A playroom should await the children.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich bin heute sehr nervös.",
+  "op": "neg",
+  "s": "Ich bin nicht heute sehr nervös.",
+  "round": 2,
+  "ok": 0,
+  "note": "nicht перед heute"
+ },
+ {
+  "tl": "en",
+  "src": "His wife is quite a talented woman.",
+  "op": "neg",
+  "s": "His wife isn't quite a talented woman.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Many people come.",
+  "op": "modal",
+  "s": "Many people should cum.",
+  "round": 2,
+  "ok": 0,
+  "note": "лемма come → cum"
+ },
+ {
+  "tl": "de",
+  "src": "In der Hauptsaison ist der Platz oft voll.",
+  "op": "dass",
+  "s": "Ich glaube, dass der Platz in der Hauptsaison oft voll ist.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Die Schlüsselübergabe ist am Freitag um 16 Uhr.",
+  "op": "inv",
+  "s": "Am Freitag um 16 Uhr ist die Schlüsselübergabe.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Can I have orange juice?",
+  "op": "know",
+  "s": "Do you know if I can have orange juice?",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Mit siebzig will mein Opa noch fit bleiben.",
+  "op": "dass",
+  "s": "Ich glaube, dass mein Opa mit siebzig noch fit bleiben will.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "This table is made of good oak.",
+  "op": "neg",
+  "s": "This table isn't made of good oak.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Montag ist frei.",
+  "op": "dass",
+  "s": "Ich glaube, dass Montag frei ist.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "The lamp is old.",
+  "op": "neg",
+  "s": "The lamp isn't old.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "This is free.",
+  "op": "past",
+  "s": "This was free.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "A headline grabbed my attention this morning.",
+  "op": "wq",
+  "s": "When did a headline grab your attention?",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Er bekommt aber einen Espresso.",
+  "op": "neg",
+  "s": "Er bekommt aber keinen Espresso.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "It's merely a joke.",
+  "op": "past",
+  "s": "It was merely a joke.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich wünsche Ihnen einen guten Rutsch.",
+  "op": "simple",
+  "s": "Ich wünsche Ihnen einen Rutsch.",
+  "round": 2,
+  "ok": 0,
+  "note": "«guten Rutsch» без guten"
+ },
+ {
+  "tl": "de",
+  "src": "Tom, am Montag hat Lilli Schwimmen.",
+  "op": "praet",
+  "s": "Tom, am Montag hatte Lilli Schwimmen.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Our school is in a good neighbourhood.",
+  "op": "neg",
+  "s": "Our school isn't in a good neighbourhood.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Wir haben eine neue Schülerin.",
+  "op": "simple",
+  "s": "Wir haben eine Schülerin.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Am Montag und am Mittwoch hat er Fußball.",
+  "op": "perf",
+  "s": "Am Montag und am Mittwoch hat er Fußball gehabt.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Er gibt seinem Chef ein kleines Paket.",
+  "op": "yn",
+  "s": "Gibt er seinem Chef ein kleines Paket?",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "A man has no cash.",
+  "op": "past",
+  "s": "A man had no cash.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "You can get a free transfer to the light rail.",
+  "op": "think",
+  "s": "I think that you can get a free transfer to the light rail.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Dinner is at seven.",
+  "op": "wq",
+  "s": "When is dinner?",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Bob is specially fond of Hungarian beans.",
+  "op": "neg",
+  "s": "Bob isn't specially fond of Hungarian beans.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Sachen aus Baumwolle sind immer besser als Sachen aus Polyester.",
+  "op": "dass",
+  "s": "Ich glaube, dass Sachen aus Baumwolle immer besser als Sachen aus Polyester sind.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I don't believe in fairies.",
+  "op": "think",
+  "s": "You know that I don't believe in fairies.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I just want you to scare Tom.",
+  "op": "neg",
+  "s": "I don't just want you to scare Tom.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "There is a melon on the table.",
+  "op": "yn",
+  "s": "Is there a melon on the table?",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Finn has a new email address.",
+  "op": "simple",
+  "s": "Finn has an email address.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich bin heute sehr nervös.",
+  "op": "dass",
+  "s": "Du weißt, dass ich heute sehr nervös bin.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "She has a brilliant future.",
+  "op": "think",
+  "s": "I think that she has a brilliant future.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Deine Erklärung ist zu abstrakt für mich.",
+  "op": "perf",
+  "s": "Deine Erklärung ist zu abstrakt für mich gewesen.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I know when I've been bested.",
+  "op": "inv",
+  "s": "When I have been bested, I know.",
+  "round": 2,
+  "ok": 0,
+  "note": "inv: when-придаточное-дополнение"
+ },
+ {
+  "tl": "de",
+  "src": "Die Aufführung bot eine großartige Schau des neuen Musicals.",
+  "op": "simple",
+  "s": "Die Aufführung bot eine Schau des Musicals.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "It's twenty minutes late.",
+  "op": "yn",
+  "s": "Is it twenty minutes late?",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "They supposedly have reached a deal.",
+  "op": "yn",
+  "s": "Have they supposedly reached a deal?",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Do you meet friends in cafés?",
+  "op": "know",
+  "s": "I want to know if you meet friends in cafés.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "His life hangs in the balance.",
+  "op": "think",
+  "s": "I think that his life hangs in the balance.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Er bekommt aber einen Espresso.",
+  "op": "yn",
+  "s": "Bekommt er aber einen Espresso?",
+  "round": 2,
+  "ok": 0,
+  "note": "частица aber в вопросе"
+ },
+ {
+  "tl": "en",
+  "src": "I don't like stories that have unhappy endings.",
+  "op": "simple",
+  "s": "I don't like stories.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Do you take photos of drinks?",
+  "op": "ans",
+  "s": "No, I don't take photos of drinks.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "He has too many wild ideas.",
+  "op": "past",
+  "s": "He had too many wild ideas.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "The button is here.",
+  "op": "neg",
+  "s": "The button isn't here.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Dieser Tee ist mir nicht süß genug.",
+  "op": "pos",
+  "s": "Dieser Tee ist mir süß genug.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Tom hörte sich ein Hörbuch an.",
+  "op": "yn",
+  "s": "Hörte sich Tom ein Hörbuch an?",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich wohne in der Stadt.",
+  "op": "modal",
+  "s": "Ich möchte in der Stadt wohnen.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Mein Vater hat mir einen Computer geschenkt.",
+  "op": "praet",
+  "s": "Mein Vater schenkte mir einen Computer.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Both Tom and I need new shoes.",
+  "op": "neg",
+  "s": "Both Tom and I don't need new shoes.",
+  "round": 2,
+  "ok": 0,
+  "note": "Both … don't"
+ },
+ {
+  "tl": "de",
+  "src": "Er hat seine Fahrprüfung geschafft, obwohl er ein schlechter Fahrer war.",
+  "op": "inv",
+  "s": "Obwohl er ein schlechter Fahrer war, hat er seine Fahrprüfung geschafft.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Now everything is right.",
+  "op": "think",
+  "s": "I think that now, everything is right.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I only have twelve euros.",
+  "op": "think",
+  "s": "You know that I only have twelve euros.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "The flower died for lack of water.",
+  "op": "perf",
+  "s": "The flower has died for lack of water.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Tom thinks that he's related to me.",
+  "op": "perf",
+  "s": "Tom has thought that he is related to me.",
+  "round": 2,
+  "ok": 0,
+  "note": "Perfekt у think + that"
+ },
+ {
+  "tl": "de",
+  "src": "Der Junge hat seine Meinung nicht geändert.",
+  "op": "praet",
+  "s": "Der Junge änderte seine Meinung nicht.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Er starb im KZ.",
+  "op": "neg",
+  "s": "Er starb nicht im KZ.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich muss zu Hause bleiben.",
+  "op": "dass",
+  "s": "Du weißt, dass ich zu Hause bleiben muss.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich habe den Besitz meines Vaters geerbt.",
+  "op": "praet",
+  "s": "Ich erbte den Besitz meines Vaters.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Attack is the best form of defense.",
+  "op": "neg",
+  "s": "Attack isn't the best form of defense.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "The dog barks at all strangers.",
+  "op": "yn",
+  "s": "Does the dog bark at all strangers?",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I know when I've been bested.",
+  "op": "neg",
+  "s": "I don't know when I have been bested.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich wohne in der Stadt.",
+  "op": "neg",
+  "s": "Ich wohne nicht in der Stadt.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Die Heizung ist kalt.",
+  "op": "yn",
+  "s": "Ist die Heizung kalt?",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Auf der Reise wollen wir viele Eindrücke sammeln.",
+  "op": "simple",
+  "s": "Wir wollen viele Eindrücke sammeln.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Die Untersuchung hat zu keinen Ergebnissen geführt.",
+  "op": "inv",
+  "s": "Zu keinen Ergebnissen hat die Untersuchung geführt.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Deine Cousine hat ihr WLAN-Passwort vergessen.",
+  "op": "praet",
+  "s": "Deine Cousine vergaß ihr WLAN-Passwort.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ein Kleid für eine Party kann man auch bei einer Freundin leihen.",
+  "op": "inv",
+  "s": "Man kann ein Kleid für eine Party auch bei einer Freundin leihen.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "People were deprived of their political rights.",
+  "op": "think",
+  "s": "I think that people were deprived of their political rights.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Schreiben Sie hier Ihren Vornamen.",
+  "op": "impq",
+  "s": "Können Sie hier Ihren Vornamen schreiben?",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Die Maus von deiner Tante funktioniert nicht mehr.",
+  "op": "perf",
+  "s": "Die Maus von deiner Tante hat nicht mehr funktioniert.",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "The bridge is still under construction.",
+  "op": "yn",
+  "s": "Is the bridge still under construction?",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Finn has a new email address.",
+  "op": "yn",
+  "s": "Does Finn have a new email address?",
+  "round": 2,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "For two years he had a prosperous administration.",
+  "op": "yn",
+  "s": "Did he have a prosperous administration for two years?",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich gebe Tom die Hälfte meines Anteils ab.",
+  "op": "perf",
+  "s": "Ich habe Tom die Hälfte meines Anteils abgegeben.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich heiße Sofia.",
+  "op": "yn",
+  "s": "Heißt du Sofia?",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "First of all, it is too expensive.",
+  "op": "yn",
+  "s": "Is it too expensive first of all?",
+  "round": 3,
+  "ok": 0,
+  "note": "«first of all» в конец"
+ },
+ {
+  "tl": "en",
+  "src": "Do you read books in cafés?",
+  "op": "ans",
+  "s": "No, I don't read books in cafés.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Ben is fourteen.",
+  "op": "think",
+  "s": "I think that Ben is fourteen.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Holst du auch was aus der Reinigung ab?",
+  "op": "ans",
+  "s": "Ja, ich hole auch was aus der Reinigung ab.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Die Klimakrise spitzt sich zu.",
+  "op": "dass",
+  "s": "Ich glaube, dass die Klimakrise sich zuspitzt.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich möchte in einer Großstadt leben.",
+  "op": "yn",
+  "s": "Möchtest du in einer Großstadt leben?",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Herr Braun ist hier ein Stammgast.",
+  "op": "neg",
+  "s": "Herr Braun ist hier kein Stammgast.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Wir haben keine Angst vor Konkurrenz.",
+  "op": "dass",
+  "s": "Du weißt, dass wir keine Angst vor Konkurrenz haben.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Montag ist frei.",
+  "op": "neg",
+  "s": "Montag ist nicht frei.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Die Altstadt hat kleine Straßen und alte Häuser.",
+  "op": "yn",
+  "s": "Hat die Altstadt kleine Straßen und alte Häuser?",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "The lamp is old.",
+  "op": "neg",
+  "s": "The lamp isn't old.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Nobody is there.",
+  "op": "think",
+  "s": "I think that nobody is there.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I don't take any responsibility at all.",
+  "op": "think",
+  "s": "You know that I don't take any responsibility at all.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Wenn du Zeit hast, schreib mir später.",
+  "op": "neg",
+  "s": "Wenn du Zeit hast, schreib mir später nicht.",
+  "round": 3,
+  "ok": 0,
+  "note": "отрицание просьбы при wenn"
+ },
+ {
+  "tl": "de",
+  "src": "Er ist zweiundzwanzig Jahre alt.",
+  "op": "dass",
+  "s": "Ich glaube, dass er zweiundzwanzig Jahre alt ist.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "God works in mysterious ways.",
+  "op": "think",
+  "s": "I think that God works in mysterious ways.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Mein Vater hat den Briefkasten rot gestrichen.",
+  "op": "praes",
+  "s": "Mein Vater streicht den Briefkasten rot.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Habt ihr schon euren Anschluss für das Telefon bekommen?",
+  "op": "simple",
+  "s": "Habt ihr schon Anschluss für das Telefon bekommen?",
+  "round": 3,
+  "ok": 0,
+  "note": "упрощение убрало euren"
+ },
+ {
+  "tl": "de",
+  "src": "Das Freiluftkonzert wurde wegen eines Gewitters abgesagt.",
+  "op": "inv",
+  "s": "Wegen eines Gewitters wurde das Freiluftkonzert abgesagt.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Emily is new here.",
+  "op": "neg",
+  "s": "Emily isn't new here.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I'd like to buy a wooden spoon.",
+  "op": "yn",
+  "s": "Would you like to buy a wooden spoon?",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "In Kirschen ist ein Kern.",
+  "op": "inv",
+  "s": "Ein Kern ist in Kirschen.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Freedom of speech is restricted in some countries.",
+  "op": "past",
+  "s": "Freedom of speech was restricted in some countries.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Sami is a receptionist.",
+  "op": "think",
+  "s": "I think that Sami is a receptionist.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich gebe euch nächsten Montag Bescheid.",
+  "op": "inv",
+  "s": "Nächsten Montag gebe ich euch Bescheid.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "He is my relative.",
+  "op": "think",
+  "s": "I think that he is my relative.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Was für hübsche Welpen sind das.",
+  "op": "yn",
+  "s": "Sind das was für hübsche Welpen?",
+  "round": 3,
+  "ok": 0,
+  "note": "восклицание Was für … как утверждение"
+ },
+ {
+  "tl": "de",
+  "src": "Mein Handy zeigt zu viele Benachrichtigungen.",
+  "op": "neg",
+  "s": "Mein Handy zeigt nicht zu viele Benachrichtigungen.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I have headaches in the morning.",
+  "op": "think",
+  "s": "You know that I have headaches in the morning.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Reading is his chief amusement.",
+  "op": "past",
+  "s": "Reading was his chief amusement.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "My shoe doesn't fit.",
+  "op": "think",
+  "s": "I think that my shoe doesn't fit.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I'm working late.",
+  "op": "yn",
+  "s": "Are you working late?",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Er ist langsam.",
+  "op": "perf",
+  "s": "Er ist langsam gewesen.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich muss die Kenntnis der Vorlesung des letzten Semesters voraussetzen.",
+  "op": "neg",
+  "s": "Ich muss die Kenntnis der Vorlesung des letzten Semesters nicht voraussetzen.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Your phone has no battery.",
+  "op": "yn",
+  "s": "Does your phone have no battery?",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "My pastime is reading.",
+  "op": "think",
+  "s": "I think that my pastime is reading.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I have three beautiful granddaughters.",
+  "op": "neg",
+  "s": "I don't have three beautiful granddaughters.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich kann auch schnell einen Tee holen.",
+  "op": "simple",
+  "s": "Ich kann einen Tee holen.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Dübel sind meist aus Buchenholz.",
+  "op": "yn",
+  "s": "Sind Dübel meist aus Buchenholz?",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "This wool sweater is itchy.",
+  "op": "yn",
+  "s": "Is this wool sweater itchy?",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Gold ist viel schwerer als Wasser.",
+  "op": "dass",
+  "s": "Ich glaube, dass Gold viel schwerer als Wasser ist.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "The buses are very full at rush hour.",
+  "op": "yn",
+  "s": "Are the buses very full at rush hour?",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Life without beloved person has no sense.",
+  "op": "think",
+  "s": "I think that life without beloved person has no sense.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Do you see the portrait?",
+  "op": "modal",
+  "s": "Can you see the portrait?",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Die Altstadt hat kleine Straßen und alte Häuser.",
+  "op": "dass",
+  "s": "Ich glaube, dass die Altstadt kleine Straßen und alte Häuser hat.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Sami is a receptionist.",
+  "op": "neg",
+  "s": "Sami isn't a receptionist.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich bin keine Deutsche.",
+  "op": "dass",
+  "s": "Du weißt, dass ich keine Deutsche bin.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "At the lexicography club, we welcome all discussion of words and whatnot.",
+  "op": "simple",
+  "s": "At the club, we welcome all discussion of words and whatnot.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Bei deiner Kollegin kommt aus den Lautsprechern kein Ton.",
+  "op": "dass",
+  "s": "Ich glaube, dass kein Ton bei deiner Kollegin aus den Lautsprechern kommt.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Wie viele Fenster hast du?",
+  "op": "perf",
+  "s": "Wie viele Fenster hast du gehabt?",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Do you see the portrait?",
+  "op": "ans",
+  "s": "No, I don't see the portrait.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Er ist langsam.",
+  "op": "neg",
+  "s": "Er ist nicht langsam.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Meine Schwester und ich sind etwa gleich alt.",
+  "op": "simple",
+  "s": "Meine Schwester und ich sind gleich alt.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "You have the number.",
+  "op": "think",
+  "s": "I think that you have the number.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ist deine Schule weit von hier entfernt?",
+  "op": "ans",
+  "s": "Ja, deine Schule ist weit von hier entfernt.",
+  "round": 3,
+  "ok": 0,
+  "note": "deine не стало meine в ответе"
+ },
+ {
+  "tl": "en",
+  "src": "I'm working late.",
+  "op": "neg",
+  "s": "I am not working late.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "She finished forty-second in the race.",
+  "op": "think",
+  "s": "I think that she finished forty-second in the race.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Die Bananen sind schon reif.",
+  "op": "dass",
+  "s": "Ich glaube, dass die Bananen schon reif sind.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I write it all down.",
+  "op": "modal",
+  "s": "I can write it all down.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "It's twenty minutes late.",
+  "op": "simple",
+  "s": "It is late.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Was für hübsche Welpen sind das.",
+  "op": "neg",
+  "s": "Was für hübsche Welpen sind das nicht.",
+  "round": 3,
+  "ok": 0,
+  "note": "восклицание с nicht"
+ },
+ {
+  "tl": "de",
+  "src": "Nach der Operation bleibt sie drei Tage stationär.",
+  "op": "modal",
+  "s": "Nach der Operation muss sie drei Tage stationär bleiben.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Thomas bindet ihn um den Hals.",
+  "op": "dass",
+  "s": "Ich glaube, dass Thomas ihn um den Hals bindet.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Wir haben hinter dem Haus ein kleines Gärtchen angelegt.",
+  "op": "neg",
+  "s": "Wir haben hinter dem Haus kein kleines Gärtchen angelegt.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "He has a card.",
+  "op": "think",
+  "s": "I think that he has a card.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "He put new film into his camera.",
+  "op": "yn",
+  "s": "Did he put new film into his camera?",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I need a round-trip ticket to Boston.",
+  "op": "yn",
+  "s": "Do you need a round-trip ticket to Boston?",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Montag ist frei.",
+  "op": "yn",
+  "s": "Ist Montag frei?",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Der Bundesstaat Colorado erlaubt die Verwendung von Marihuana für medizinische Zwecke.",
+  "op": "modal",
+  "s": "Der Bundesstaat Colorado muss die Verwendung von Marihuana für medizinische Zwecke erlauben.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich kenne meinen genauen Geburtsort nicht.",
+  "op": "simple",
+  "s": "Ich kenne meinen Geburtsort nicht.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Im Flugzeug mache ich den Flugmodus an.",
+  "op": "yn",
+  "s": "Machst du im Flugzeug den Flugmodus an?",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich habe den ganzen Morgen Tee getrunken.",
+  "op": "simple",
+  "s": "Ich habe getrunken.",
+  "round": 3,
+  "ok": 0,
+  "note": "T-блок съел дополнение (ошибка разбора)"
+ },
+ {
+  "tl": "de",
+  "src": "Isst du im Café gern Kuchen?",
+  "op": "ans",
+  "s": "Ja, ich esse im Café gern Kuchen.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "People were starting to stare at us.",
+  "op": "neg",
+  "s": "People weren't starting to stare at us.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Kennt jemand außer dir deine PIN?",
+  "op": "neg",
+  "s": "Kennt jemand nicht außer dir deine PIN?",
+  "round": 3,
+  "ok": 0,
+  "note": "jemand + nicht"
+ },
+ {
+  "tl": "de",
+  "src": "Ihre Mutter Jana ist Lehrerin.",
+  "op": "perf",
+  "s": "Ihre Mutter Jana ist Lehrerin gewesen.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "He is my relative.",
+  "op": "yn",
+  "s": "Is he your relative?",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Do you have any weapons on you?",
+  "op": "know",
+  "s": "I want to know if you have any weapons on you.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I only speak German.",
+  "op": "modal",
+  "s": "I can only speak German.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Nach der Operation bleibt sie drei Tage stationär.",
+  "op": "yn",
+  "s": "Bleibt sie nach der Operation drei Tage stationär?",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Did you rent a studio apartment during your studies?",
+  "op": "simple",
+  "s": "Did you rent a studio apartment?",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Reading is his chief amusement.",
+  "op": "yn",
+  "s": "Is reading his chief amusement?",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich bekomme von meinem Vater nach jeder Dienstreise ein Mitbringsel.",
+  "op": "modal",
+  "s": "Ich möchte von meinem Vater nach jeder Dienstreise ein Mitbringsel bekommen.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "She has beautiful hips.",
+  "op": "yn",
+  "s": "Does she have beautiful hips?",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Sie hören jeden Text einmal.",
+  "op": "simple",
+  "s": "Sie hören jeden Text.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "The button is here.",
+  "op": "think",
+  "s": "I think that the button is here.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Das Problem erfordert eine sorgfältige Analyse.",
+  "op": "modal",
+  "s": "Das Problem muss eine sorgfältige Analyse erfordern.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "The barista makes my coffee.",
+  "op": "modal",
+  "s": "The barista should make my coffee.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Deine Hände sind ganz rot.",
+  "op": "yn",
+  "s": "Sind deine Hände ganz rot?",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Do you always help Tom do that?",
+  "op": "ans",
+  "s": "No, I don't always help Tom do that.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Wer eine ausdrückliche Warnung missachtet, muss sich nicht wundern, wenn ihm etwas zustößt.",
+  "op": "pos",
+  "s": "Wer eine ausdrückliche Warnung missachtet, muss sich wundern, wenn ihm etwas zustößt.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Tausende Opfer starben an dieser Krankheit.",
+  "op": "neg",
+  "s": "Tausende Opfer starben nicht an dieser Krankheit.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Isst du im Café gern Kuchen?",
+  "op": "perf",
+  "s": "Hast du im Café gern Kuchen gegessen?",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Yes, that is right.",
+  "op": "think",
+  "s": "Yes, I think that that is right.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Deine Mannschaft ist stärker als unsere.",
+  "op": "neg",
+  "s": "Deine Mannschaft ist nicht stärker als unsere.",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Für ihn ist die Saison zu Ende.",
+  "op": "simple",
+  "s": "Für ihn ist die Saison.",
+  "round": 3,
+  "ok": 0,
+  "note": "упрощение убрало «zu Ende»"
+ },
+ {
+  "tl": "de",
+  "src": "Mein Handy zeigt zu viele Benachrichtigungen.",
+  "op": "yn",
+  "s": "Zeigt mein Handy zu viele Benachrichtigungen?",
+  "round": 3,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I was born in nineteen thirty-three.",
+  "op": "pres",
+  "s": "I am born in nineteen thirty-three.",
+  "round": 4,
+  "ok": 0,
+  "note": "born → am born"
+ },
+ {
+  "tl": "en",
+  "src": "The definition in the dictionary is different.",
+  "op": "neg",
+  "s": "The definition in the dictionary isn't different.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Er will nicht nach Algerien zurückkehren.",
+  "op": "inv",
+  "s": "Nach Algerien will er nicht zurückkehren.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "The buses are very full at rush hour.",
+  "op": "simple",
+  "s": "The buses are very full.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Er möchte ins Café.",
+  "op": "yn",
+  "s": "Möchte er ins Café?",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Arbeitest du oft zu Hause?",
+  "op": "simple",
+  "s": "Arbeitest du zu Hause?",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich habe selbst schon mehrmals Bußgelder für widerrechtliches Parken bezahlt.",
+  "op": "dass",
+  "s": "Du weißt, dass ich selbst schon mehrmals Bußgelder für widerrechtliches Parken bezahlt habe.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "She works in a hospital.",
+  "op": "modal",
+  "s": "She should work in a hospital.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Sie können den Wagen natürlich unverbindlich probefahren.",
+  "op": "neg",
+  "s": "Sie können den Wagen natürlich nicht unverbindlich probefahren.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Den brauchen wir doch für das Telefon.",
+  "op": "yn",
+  "s": "Braucht ihr den für das Telefon?",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Mein Sohn hat eine Schwester.",
+  "op": "perf",
+  "s": "Mein Sohn hat eine Schwester gehabt.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Er ist auch ein Verkäufer.",
+  "op": "perf",
+  "s": "Er ist auch ein Verkäufer gewesen.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Can you speak more slowly?",
+  "op": "ans",
+  "s": "No, I can't speak more slowly.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "He has a dog.",
+  "op": "neg",
+  "s": "He doesn't have a dog.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Kaufst du Kleidung lieber im Laden oder online?",
+  "op": "ans",
+  "s": "Ja, ich kaufe Kleidung lieber im Laden oder online.",
+  "round": 4,
+  "ok": 0,
+  "note": "«Ja» на альтернативный вопрос"
+ },
+ {
+  "tl": "de",
+  "src": "Ist dein Bett bequem?",
+  "op": "ans",
+  "s": "Nein, mein Bett ist nicht bequem.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich muss mir die Nägel lackieren.",
+  "op": "yn",
+  "s": "Musst du dir die Nägel lackieren?",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ist dein Bett bequem?",
+  "op": "ob",
+  "s": "Ich möchte wissen, ob dein Bett bequem ist.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "She choked him with her bare hands.",
+  "op": "simple",
+  "s": "She choked him with her hands.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Sie hören jetzt Ansagen aus dem Radio.",
+  "op": "modal",
+  "s": "Sie müssen jetzt Ansagen aus dem Radio hören.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Was bedeutet dieser Ausdruck in diesem Zusammenhang?",
+  "op": "modal",
+  "s": "Was kann dieser Ausdruck in diesem Zusammenhang bedeuten?",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "She has a cute giggle.",
+  "op": "simple",
+  "s": "She has a giggle.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Es ist schwer Jack zu überzeugen.",
+  "op": "yn",
+  "s": "Ist es schwer Jack zu überzeugen?",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Er will nicht nach Algerien zurückkehren.",
+  "op": "pos",
+  "s": "Er will nach Algerien zurückkehren.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "He has a dog.",
+  "op": "think",
+  "s": "I think that he has a dog.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "She is from Ukraine.",
+  "op": "neg",
+  "s": "She isn't from Ukraine.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Die Eltern sollten ihre Kinder nach der Probe abholen kommen.",
+  "op": "inv",
+  "s": "Nach der Probe sollten die Eltern ihre Kinder abholen kommen.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Your order has a wrong name.",
+  "op": "neg",
+  "s": "Your order doesn't have a wrong name.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "There is a bag on a chair.",
+  "op": "past",
+  "s": "There was a bag on a chair.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I've just been bitten by a snake.",
+  "op": "neg",
+  "s": "I haven't just been bitten by a snake.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ein Vater hat sich über das Essen beschwert.",
+  "op": "praet",
+  "s": "Ein Vater beschwerte sich über das Essen.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Dann fahre ich.",
+  "op": "yn",
+  "s": "Fährst du dann?",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Kiew ist die Hauptstadt der Ukraine.",
+  "op": "dass",
+  "s": "Ich glaube, dass Kiew die Hauptstadt der Ukraine ist.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "The cat is on the poster too!",
+  "op": "past",
+  "s": "The cat was on the poster too!",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Sofia speaks three languages.",
+  "op": "modal",
+  "s": "Sofia should speak three languages.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "You can get a free transfer to the light rail.",
+  "op": "think",
+  "s": "I think that you can get a free transfer to the light rail.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Darin muss man sich auskennen.",
+  "op": "inv",
+  "s": "Man muss sich darin auskennen.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "The iron trade restored the prosperity of Assyria.",
+  "op": "yn",
+  "s": "Did the iron trade restore the prosperity of Assyria?",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich habe meine Würde verloren.",
+  "op": "yn",
+  "s": "Hast du deine Würde verloren?",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Er hat einen neuen Stern entdeckt.",
+  "op": "dass",
+  "s": "Ich glaube, dass er einen neuen Stern entdeckt hat.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Habt ihr zu Hause einen Weihnachtsbaum?",
+  "op": "neg",
+  "s": "Habt ihr zu Hause keinen Weihnachtsbaum?",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "There were middle-aged people at the meeting.",
+  "op": "yn",
+  "s": "Were there middle-aged people at the meeting?",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Her cheeks were as cold as ice.",
+  "op": "think",
+  "s": "I think that her cheeks were as cold as ice.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ben ist vierzehn.",
+  "op": "neg",
+  "s": "Ben ist nicht vierzehn.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "The announcement in the newspaper was a confirmation of my suspicions.",
+  "op": "neg",
+  "s": "The announcement in the newspaper wasn't a confirmation of my suspicions.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "His son disappeared seven years ago.",
+  "op": "yn",
+  "s": "Did his son disappear seven years ago?",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Der Bestand des Wildes in deutschen Wäldern ist hoch.",
+  "op": "perf",
+  "s": "Der Bestand des Wildes in deutschen Wäldern ist hoch gewesen.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Erfahrung ist der beste Lehrer.",
+  "op": "inv",
+  "s": "Der beste Lehrer ist Erfahrung.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Welche Sprachen sprichst du?",
+  "op": "modal",
+  "s": "Welche Sprachen kannst du sprechen?",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Sofia is new here.",
+  "op": "think",
+  "s": "I think that Sofia is new here.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "He maintained that he was innocent.",
+  "op": "neg",
+  "s": "He didn't maintain that he was innocent.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Du hast dir den Arm gebrochen.",
+  "op": "neg",
+  "s": "Du hast dir den Arm nicht gebrochen.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "The congress is in Europe.",
+  "op": "neg",
+  "s": "The congress isn't in Europe.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "An old man can't see the menu.",
+  "op": "pos",
+  "s": "An old man can see the menu.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Your favorite café is closed today.",
+  "op": "think",
+  "s": "I think that your favorite café is closed today.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich wohne in der Stadt.",
+  "op": "yn",
+  "s": "Wohnst du in der Stadt?",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Thomas setzt sie auf.",
+  "op": "dass",
+  "s": "Ich glaube, dass Thomas sie aufsetzt.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Im Tagesrhythmus wechseln sich Helligkeit und Dunkelheit ab.",
+  "op": "perf",
+  "s": "Im Tagesrhythmus haben sich Helligkeit und Dunkelheit abgewechselt.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Er wohnt in Kiel.",
+  "op": "yn",
+  "s": "Wohnt er in Kiel?",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Do you have any brothers or sisters?",
+  "op": "know",
+  "s": "I want to know if you have any brothers or sisters.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "My ankle is red and swollen.",
+  "op": "past",
+  "s": "My ankle was red and swollen.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "This wool sweater is itchy.",
+  "op": "think",
+  "s": "I think that this wool sweater is itchy.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "An awful accident happened yesterday.",
+  "op": "simple",
+  "s": "An accident happened.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Deine Nachbarin fährt in die Berge.",
+  "op": "dass",
+  "s": "Ich glaube, dass deine Nachbarin in die Berge fährt.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "The palace has a tall tower.",
+  "op": "neg",
+  "s": "The palace doesn't have a tall tower.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "You can get a free transfer to the light rail.",
+  "op": "yn",
+  "s": "Can you get a free transfer to the light rail?",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "His debt amounted to a considerable sum.",
+  "op": "perf",
+  "s": "His debt has amounted to a considerable sum.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich habe meine Würde verloren.",
+  "op": "neg",
+  "s": "Ich habe meine Würde nicht verloren.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Vor zwei Jahren wurde er auf den Rang des Oberst befördert.",
+  "op": "inv",
+  "s": "Er wurde vor zwei Jahren auf den Rang des Oberst befördert.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "In der Buchhandlung findet heute Nachmittag eine Lesung statt.",
+  "op": "neg",
+  "s": "In der Buchhandlung findet heute Nachmittag keine Lesung statt.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Dad can't talk now.",
+  "op": "pos",
+  "s": "Dad can talk now.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "My grandma still has a landline.",
+  "op": "think",
+  "s": "I think that my grandma still has a landline.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Die ersten Eindrücke täuschen oft.",
+  "op": "modal",
+  "s": "Die ersten Eindrücke müssen oft täuschen.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I'm extremely grateful to you and Tom.",
+  "op": "think",
+  "s": "You know that I am extremely grateful to you and Tom.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Man kann jetzt auch samstags kommen.",
+  "op": "inv",
+  "s": "Jetzt kann man auch samstags kommen.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Dan didn't even fill in the form.",
+  "op": "simple",
+  "s": "Dan didn't fill in the form.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I have a full-time job.",
+  "op": "neg",
+  "s": "I don't have a full-time job.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Du kannst den Lack mit einem Lappen polieren.",
+  "op": "simple",
+  "s": "Du kannst den Lack polieren.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I love Mary to bits.",
+  "op": "neg",
+  "s": "I don't love Mary to bits.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "The barista makes my coffee.",
+  "op": "perf",
+  "s": "The barista has made my coffee.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I hardly ever go out nowadays.",
+  "op": "perf",
+  "s": "I have hardly ever gone out nowadays.",
+  "round": 4,
+  "ok": 0,
+  "note": "Perfekt c nowadays / hardly ever"
+ },
+ {
+  "tl": "en",
+  "src": "That was very unfriendly.",
+  "op": "think",
+  "s": "I think that that was very unfriendly.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "He is twenty-two years old.",
+  "op": "simple",
+  "s": "He is old.",
+  "round": 4,
+  "ok": 0,
+  "note": "упрощение убрало возраст"
+ },
+ {
+  "tl": "de",
+  "src": "Er fühlte sich wie in einem Traum.",
+  "op": "yn",
+  "s": "Fühlte er sich wie in einem Traum?",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I had a stomachache this morning.",
+  "op": "inv",
+  "s": "This morning, I had a stomachache.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ich bin mit Tom einig.",
+  "op": "dass",
+  "s": "Du weißt, dass ich mit Tom einig bin.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Er fühlte sich wie in einem Traum.",
+  "op": "dass",
+  "s": "Ich glaube, dass er sich wie in einem Traum fühlte.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Soll ich sie jeden Abend herunterfahren?",
+  "op": "neg",
+  "s": "Soll ich sie jeden Abend nicht herunterfahren?",
+  "round": 4,
+  "ok": 0,
+  "note": "nicht после «jeden Abend»"
+ },
+ {
+  "tl": "en",
+  "src": "Artificial leather can't compare with the real thing.",
+  "op": "think",
+  "s": "I think that artificial leather can't compare with the real thing.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "He never has a lot of money.",
+  "op": "past",
+  "s": "He never had a lot of money.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Seine Woche ist voll.",
+  "op": "dass",
+  "s": "Ich glaube, dass seine Woche voll ist.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Sie gerät nach ihrem Vater.",
+  "op": "neg",
+  "s": "Sie gerät nach ihrem Vater nicht.",
+  "round": 4,
+  "ok": 0,
+  "note": "nicht в конце (ошибка разбора: nach … как T)"
+ },
+ {
+  "tl": "en",
+  "src": "Sofia learns English and German.",
+  "op": "neg",
+  "s": "Sofia doesn't learn English and German.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Ein Vater hat sich über das Essen beschwert.",
+  "op": "neg",
+  "s": "Ein Vater hat sich nicht über das Essen beschwert.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "She is from Ukraine.",
+  "op": "think",
+  "s": "I think that she is from Ukraine.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Lea übt mit Sofia.",
+  "op": "modal",
+  "s": "Lea muss mit Sofia üben.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "de",
+  "src": "Arbeitest du oft zu Hause?",
+  "op": "ans",
+  "s": "Ja, ich arbeite oft zu Hause.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "Her cheeks were as cold as ice.",
+  "op": "pres",
+  "s": "Her cheeks are as cold as ice.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "The relaxed rules were greatly tightened after the lawsuit.",
+  "op": "neg",
+  "s": "The relaxed rules weren't greatly tightened after the lawsuit.",
+  "round": 4,
+  "ok": 1
+ },
+ {
+  "tl": "en",
+  "src": "I understand a lot already.",
+  "op": "inv",
+  "s": "Already, I understand a lot.",
+  "round": 4,
+  "ok": 0,
+  "note": "inv: Already в начало"
+ }
+]
