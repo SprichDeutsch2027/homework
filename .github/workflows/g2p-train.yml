@@ -1,0 +1,49 @@
+# Sprich-Stimme, Г1: обучение модели чтения (буквы → звуки) на машине GitHub (4 ядра, до 6 ч). Живёт ТОЛЬКО в ветке g2p-train — сайт и main не трогает.
+# Запуск: изменить tools/g2p_nn/run.txt в ветке g2p-train (строка: язык и минуты обучения, например «de 300»).
+# Продолжает с tools/g2p_nn/ckpt/<язык>_model.pt, если он есть; в конце кладёт туда новые веса и отчёт report_<язык>.txt (коммит в ту же ветку).
+name: Модель чтения (обучение)
+on:
+  push:
+    branches: [g2p-train]
+    paths: [tools/g2p_nn/run.txt]
+permissions:
+  contents: write
+concurrency:
+  group: g2p-train
+  cancel-in-progress: false
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: g2p-train, fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Пакеты
+        run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q cmudict==1.1.3 || true
+      - name: Данные (kaikki, CMUdict) → пары слово–звуки
+        run: |
+          mkdir -p ~/dl ~/ipa ~/g2p && cd ~/dl
+          curl -sL -o dewikt.jsonl.gz    https://kaikki.org/dewiktionary/raw-wiktextract-data.jsonl.gz &
+          curl -sL -o de_enwikt.jsonl.gz https://kaikki.org/dictionary/German/kaikki.org-dictionary-German.jsonl.gz &
+          curl -sL -o en_kaikki.jsonl.gz https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz &
+          wait; ls -la
+          cd $GITHUB_WORKSPACE
+          python tools/ipa_ex.py ~/dl ~/ipa && python tools/ipa_build.py ~/ipa && python tools/g2p_nn/prep.py ~/ipa ~/g2p
+      - name: Обучение
+        run: |
+          read TL MIN < tools/g2p_nn/run.txt
+          echo "TL=$TL" >> $GITHUB_ENV
+          [ -f tools/g2p_nn/ckpt/${TL}_model.pt ] && cp tools/g2p_nn/ckpt/${TL}_model.pt ~/g2p/ || true
+          nproc
+          WARM=1000 EVAL_MIN=30 python tools/g2p_nn/train.py $TL $MIN ~/g2p
+      - name: Замер
+        run: python tools/g2p_nn/eval.py $TL ~/g2p ~/ipa
+      - name: Сохранить веса в ветку
+        if: always()
+        run: |
+          mkdir -p tools/g2p_nn/ckpt && cp ~/g2p/${TL}_model.pt tools/g2p_nn/ckpt/ || exit 0
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add tools/g2p_nn/ckpt/${TL}_model.pt tools/g2p_nn/report_${TL}.txt 2>/dev/null || git add tools/g2p_nn/ckpt/${TL}_model.pt
+          git commit -m "Модель чтения $TL: веса и замер (Actions)" && git pull --rebase && git push
