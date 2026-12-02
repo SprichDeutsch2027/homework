@@ -96,6 +96,10 @@ for tl, base in (("de", "data"), ("en", "data_en")):
                 if len(ln) > 3 and ln[3]: add(ln[3].replace("*", ""))
             for st in t.get("quiz", []): add(full(st[0], st[1][st[2]]))
             for d in t.get("drill", []): add(drill_say(d))                  # Тренировка: фраза с верным ответом (как gdSay в gram.js)
+    g = os.path.join(R, "data", "gram", f"{tl}_vs.json")                   # «Сравни» (tools/gram_vs.py)
+    if os.path.exists(g):
+        for v in json.load(open(g)):
+            for d in v.get("drill", []): add(drill_say(d))
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"texts_{tl}.json")
     json.dump(T, open(out, "w"), ensure_ascii=False, indent=0)
     print(tl, len(T), "фраз,", sum(len(v) for v in T.values()), "символов")

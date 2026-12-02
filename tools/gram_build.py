@@ -289,6 +289,19 @@ def tok(w):
     return w.strip(PUNCT)
 
 
+def drill_cells(d):
+    """тексты задания, где кириллица допустима только внутри {ru||uk}"""
+    k = d[0]; out = [] if k in ("s", "q", "p") else [d[1]]
+    if k in ("m", "k", "t"): out.append(d[2])
+    if k in ("x", "d", "w", "u", "l"): out += d[2]
+    if k == "s": out += [w[0] for w in d[2]] + d[1]
+    if k == "q": out += d[1] + d[2]
+    if k == "t": out += d[3]
+    if k == "p": out += [c for r in d[2] for c in r] + [d[1]]
+    if k == "f": out += [x for c, refs in d[2] for x in [c] + refs]
+    return out
+
+
 def parse_drill(tid, facets, src):
     """строки g|e|o (формат — tools/gram_drill_de.py) → список заданий для words/gram.js"""
     out = []
@@ -398,6 +411,20 @@ def main():
         os.makedirs("words/data/gram", exist_ok=True)
         json.dump(data, open(f"words/data/gram/{tl}.json", "w"), ensure_ascii=False, separators=(",", ":"))
         print(tl, len(data), "тем", {l: sum(t["lv"] == l for t in data) for l in LV}, "заданий в тренировках:", sum(len(t["drill"]) for t in data))
+        # «Сравни»: похожие правила рядом (tools/gram_vs.py) → words/data/gram/<язык>_vs.json
+        from gram_vs import VS
+        ids = {t["id"] for t in data}; vs = []
+        for v in VS[tl]:
+            assert v["id"].startswith("vs-") and v["lv"] in LV and len(v["cast"]) == 2 and set(v["topics"]) <= ids, v["id"]
+            facets, src = v.pop("facets"), v.pop("src")
+            v["facets"] = [list(f) for f in facets]; v["drill"] = parse_drill(v["id"], facets, src); v["quiz"] = []
+            strip = lambda c: re.sub(r"\{[^{}]*\|\|[^{}]*\}", "", c)
+            bad = [f[0] for f in facets if CYR.search(f[0])] + [c for d in v["drill"] for c in drill_cells(d) if CYR.search(strip(c))] \
+                + [c for r in v["table"] for c in r if CYR.search(strip(c))] + ([v["t"]] if CYR.search(v["t"]) else [])
+            assert not bad, (v["id"], bad)
+            vs.append(v)
+        json.dump(vs, open(f"words/data/gram/{tl}_vs.json", "w"), ensure_ascii=False, separators=(",", ":"))
+        print(tl, "сравни:", len(vs), "наборов,", sum(len(v["drill"]) for v in vs), "заданий")
 
 
 if __name__ == "__main__":

@@ -798,3 +798,10 @@ b.dif{color:#d32f2f;text-decoration:underline;text-decoration-thickness:2px;text
 .gdwline .gdwe{background:var(--soft);border-color:var(--acc)}
 .gdi.ok .gdwline .gdwe{background:#E6F7EF;border-color:var(--ok)}.gdi.no .gdwline .gdwe{background:#FDECEF;border-color:var(--bad)}
 .gdffix{font-size:14px;color:var(--ok);margin:2px 0 6px}
+/* Грамматика: экзамен уровня и «Сравни» */
+.grmore{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px}
+.grmore .chip{text-decoration:none;font-weight:600;border-radius:12px;padding:6px 12px;font-size:14px}
+.grexam{background:#FFF3D6;color:#7a4b00;border:1.5px solid #F2C46B}.grvs{background:var(--soft);color:var(--acc);border:1.5px solid transparent}
+.gdfch a{font-size:12px;background:var(--soft);color:var(--ink);border-radius:8px;padding:1px 7px;text-decoration:none}
+.gdvstab{margin:10px 0 4px;background:#fff;border-radius:14px;padding:8px 12px}.gdvstab summary{cursor:pointer;font-weight:600}.gdvstab .grtab{margin-top:8px}
+.gdflink{font-size:13px;text-decoration:none;color:var(--acc);display:inline-block;margin-top:2px}
