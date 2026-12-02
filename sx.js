@@ -14,7 +14,7 @@
           r: { K: "зв'язка", W: "питальне слово", S: "хто / що", V: "дієслово", E: "друга частина дієслова", O: "кого / що", T: "коли", C: "чому", M: "як", L: "де / куди", N: "заперечення", B: "сполучник", X: "", P: "" },
           simple: "Простіше", complex: "Складніше", other: "Інакше", noTr: "Переклад тут недоступний", trBy: "переклад браузера", auto: "Розбір за правилами — може бути неточним",
           frag: "Це речення — завдання з пропуском. Спершу виконай його 🙂", err: "Це речення з завдання «знайди помилку» — розбір не показуємо, щоб не підказати відповідь 🙂",
-          build: "Склади це речення", build2: "Склади речення", gap: "Встав пропущене", pick: "Обери правильне", err2: "Знайди помилку — торкнись неправильного слова", ord: "Розстав по порядку",
+          build: "Склади це речення", form: "Обери правильну форму слова", build2: "Склади речення", gap: "Встав пропущене", pick: "Обери правильне", err2: "Знайди помилку — торкнись неправильного слова", ord: "Розстав по порядку",
           check: "Перевірити", next: "Далі →", ok: ["Так!", "Правильно!", "Чудово!"], bad: "Правильно:", undo: "↶", more: "Ще вправи на цю тему →", done: n => `Готово! Правильно з першої спроби: ${n}`,
           again: "Ще раз", noVar: "Варіантів для цього речення поки немає", pos: n => `${n}-ше місце`, sub: "підрядне речення", test: "На сторінці тесту — без перекладу",
           flag: "⚑ Тут помилка", flagQ: "Що не так? (можна коротко)", flagOk: "✓ Дякуємо! Виправимо",
@@ -23,7 +23,7 @@
           r: { K: "связка", W: "вопросительное слово", S: "кто / что", V: "глагол", E: "вторая часть глагола", O: "кого / что", T: "когда", C: "почему", M: "как", L: "где / куда", N: "отрицание", B: "союз", X: "", P: "" },
           simple: "Проще", complex: "Сложнее", other: "Иначе", noTr: "Перевод здесь недоступен", trBy: "перевод браузера", auto: "Разбор по правилам — может быть неточным",
           frag: "Это предложение — задание с пропуском. Сначала выполни его 🙂", err: "Это предложение из задания «найди ошибку» — разбор не показываем, чтобы не подсказать ответ 🙂",
-          build: "Собери это предложение", build2: "Собери предложение", gap: "Вставь пропущенное", pick: "Выбери правильное", err2: "Найди ошибку — нажми на неправильное слово", ord: "Расставь по порядку",
+          build: "Собери это предложение", form: "Выбери правильную форму слова", build2: "Собери предложение", gap: "Вставь пропущенное", pick: "Выбери правильное", err2: "Найди ошибку — нажми на неправильное слово", ord: "Расставь по порядку",
           check: "Проверить", next: "Дальше →", ok: ["Да!", "Верно!", "Отлично!"], bad: "Правильно:", undo: "↶", more: "Ещё упражнения на эту тему →", done: n => `Готово! Верно с первой попытки: ${n}`,
           again: "Ещё раз", noVar: "Вариантов для этого предложения пока нет", pos: n => `${n}-е место`, sub: "придаточное предложение", test: "На странице теста — без перевода",
           flag: "⚑ Здесь ошибка", flagQ: "Что не так? (можно коротко)", flagOk: "✓ Спасибо! Исправим",
@@ -382,11 +382,36 @@
   const plain = s => String(s || "").replace(/\{([^|}]*)\|\|([^}]*)\}/g, (m, ru, uk) => L() === "ru" ? ru : uk);
 
   /* ---------- 💪 тренировка ---------- */
+  /* «Обери правильну форму»: слово речення → пропуск + начальная форма в скобках, неверные варианты — другие формы того же слова (morph.js) */
+  async function formQs(tl) {
+    if (!X.morph) return [];
+    const M = await X.morph(); if (!M) return [];
+    const toks = (A.s.match(/[A-Za-zÄÖÜäöüß]+/g) || []).filter((w, i) => w.length > 2 && !(tl === "de" && /^(der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines|und|oder|aber|nicht|ich|du|er|sie|es|wir|ihr|mit|von|für|auf|aus|bei|nach|zu|im|am|um)$/i.test(w)) && !(tl === "en" && /^(the|and|but|not|you|she|they|with|for|from|that|this)$/i.test(w)));
+    const out = [], used = new Set();
+    for (const w of shuf(toks)) {
+      if (out.length >= 2) break; if (used.has(w.toLowerCase())) continue;
+      const r = await X.trLook(w, tl, A.s).catch(() => null); if (r && r.name) continue;
+      const hint = r && r.lem && !r.part ? r.lem.replace(/^(der|die|das|to) /i, "") : "";
+      const an = (await M.analyze(tl, w, X.moLoad, hint).catch(() => [])).find(x => x.cells.length && x.pos !== (tl === "de" && /^[a-zäöüß]/.test(w) && !/^[A-ZÄÖÜ]/.test(w) ? "N" : "-"));
+      if (!an) continue;
+      const lw = w.toLowerCase(), sep = an.sep || "", cut = v => { v = String(v || ""); return sep && v.startsWith(sep) && !lw.startsWith(sep) ? v.slice(sep.length) : v.replace(new RegExp(" " + sep + "$"), "") };
+      const fam = an.cells[0].split(".").slice(0, an.pos === "V" ? 2 : an.pos === "A" ? 1 : 0).join(".");   // глагол — то же время, другие лица; прил. — та же степень
+      const pool = [...new Set(Object.entries(an.para.c).filter(([k, v]) => typeof v === "string" && !/^(aux|inf|zu|pt1)$/.test(k) && !/\s/.test(cut(v)) && (tl === "en" || an.pos === "N" || k.startsWith(fam) || (an.pos === "A" && (k === "pred" || k === "cmp")))).map(([, v]) => cut(v)))]
+        .filter(v => v && v.toLowerCase() !== lw);
+      if (pool.length < 2) continue;
+      const cap = x => /^[A-ZÄÖÜ]/.test(w) ? x[0].toUpperCase() + x.slice(1) : x;
+      const o = shuf([w, ...shuf(pool).slice(0, 3).map(cap)]);
+      const q = A.s.replace(new RegExp(`(^|[^A-Za-zÄÖÜäöüß])${w}(?![A-Za-zÄÖÜäöüß])`), `$1___`) + `  (${an.pos === "N" && tl === "de" ? an.para.c.nomS : an.l})`;
+      used.add(lw); out.push({ k: "pick", title: t().form, q, o, a: o.indexOf(w), tr: A.tr && A.tr[L()] });
+    }
+    return out;
+  }
   async function train() {
     const tt = t(), tl = A.tl, box = pan.querySelector("#sxt"); if (!box) return;
     const Q = [];
     const chs = (A.ch || []).filter(c => c.r !== "P"), endP = (A.s.trim().match(/[.!?]$/) || ["."])[0];
     if (chs.length >= 3 && chs.length <= 10) Q.push({ k: "order", title: tt.build, w: chs.map(c => c.t), a: chs.map(c => c.t).join(" ") + endP, tr: A.tr && A.tr[L()] });
+    for (const q of await formQs(tl).catch(() => [])) Q.push(q);
     (A.ex || []).forEach(e => Q.push(e.t === "order" ? { k: "order", title: tt.build2, w: e.w, a: e.a, tr: e[L()] } : e.t === "gap" ? { k: "gap", title: tt.gap, q: e.q, a: e.a, tr: e[L()] } : { k: "pick", title: tt.pick, q: e.q, o: e.o, a: e.a, tr: e[L()] }));
     const data = await gram(tl);
     for (const id of (A.gr || []).slice(0, 2)) {

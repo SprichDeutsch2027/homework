@@ -369,3 +369,14 @@ html.sd-kid :is(.secs,ul#list){border-radius:28px 22px 30px 20px/22px 30px 20px 
 @media(max-width:640px){.sfig img{width:64px}.sfig-b{max-width:170px;margin-top:12px}.sfig.tl,.sfig.tr{top:74px}}
 @media(prefers-reduced-motion:reduce){.sfig{transition:opacity .4s}.sfig.tl,.sfig.tr,.sfig.l,.sfig.r{transform:none;filter:none}}
 .sxp-wait{animation:sxw 1.6s ease-in-out infinite}@keyframes sxw{50%{opacity:.45}}
+/* морфология: строка грамматики в подсказке и таблица форм */
+.stt-g{margin-top:6px;font-size:13px;line-height:1.35;color:var(--sd-ink)}.stt-g span{display:block;color:var(--sd-mute);font-size:12px}
+.stt-g b{font-weight:600}.stt-f{display:block;margin-top:5px;padding:3px 10px;border:1px solid var(--sd-line,#E3E1EA);border-radius:99px;background:#fff;font:600 12px var(--sd-font);color:#4B3BC4;cursor:pointer}.stt-f:hover{background:#F3F0FF}
+.smo{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:rgba(20,18,40,.35);padding:16px}.smo[hidden]{display:none}
+.smo-in{position:relative;max-width:640px;width:100%;max-height:86vh;overflow:auto;background:#fff;border-radius:18px;padding:18px 18px 14px;box-shadow:0 20px 60px rgba(20,18,40,.3);font:15px/1.4 var(--sd-font);color:var(--sd-ink)}
+.smo-x{position:absolute;top:10px;right:10px;width:30px;height:30px;border:0;border-radius:50%;background:var(--sd-paper,#F6F4EE);cursor:pointer}
+.smo-h{margin:0 34px 10px 0;font-size:17px}.smo-n{margin:8px 0 0;font-size:13px;color:var(--sd-mute)}.smo-n b{color:var(--sd-ink)}.smo-n.dim{font-style:italic}
+.smo-t{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}.smo-t th,.smo-t td{padding:5px 8px;border-bottom:1px solid #EEECF3;text-align:left;white-space:nowrap}
+.smo-t th{color:var(--sd-mute);font-weight:600;font-size:12px}.smo-t td small{color:var(--sd-mute)}.smo-t caption{text-align:left;font-weight:700;font-size:13px;padding-top:6px}
+.smo-t .on,.smo-n b.on{background:#FFE9EC;color:#9B1C25;border-radius:6px}.smo-v td{font-size:13px}
+@media (max-width:640px){.smo-t th,.smo-t td{padding:4px 5px;font-size:12px}.smo-in{padding:14px 12px}}

@@ -212,7 +212,7 @@
       lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=20"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=21"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
     l.onload = () => { fitBar(); crBar() }; document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -449,7 +449,7 @@
           sent: n => `✓ У тренажері: ${n}`, sentWait: "✓ Слова чекають у тренажері", login: "Увійди в тренажер під своїм ніком — слова підтягнуться самі.",
           go: "Вчити →", have: "вже в кошику", other: "англійські — у профілі з англійською", full: "Кошик повний (60)",
           noTr: "перекладу поки немає", name: "ім'я чи назва", part: "складне слово:", sep: "дієслово з відокремлюваною частиною",
-          say: "Послухати", unmark: "Стерти позначку", rem: "Повторюємо", know: "Знаю — прибрати",
+          say: "Послухати", unmark: "Стерти позначку", rem: "Повторюємо", know: "Знаю — прибрати", forms: "📋 Усі форми", formsT: "Форми слова", close: "Закрити", guess: "слова немає в словнику — форми за правилами, можуть бути неточні",
           askT: n => `Слова з цієї сторінки: ${n}`, askPrev: n => `Слова з минулої сторінки: ${n}`, askQ: "Що з ними зробити?",
           keepL: "Залишити в Кошику", pdfL: "Зберегти на комп'ютер (PDF)", copyL: "Скопіювати", prnL: "Роздрукувати",
           later: "Вирішу потім", done: "Готово", goOn: "Далі →", kept2: "✓ У Кошику", saved2: "✓ Збережено", copied2: "✓ Скопійовано", printed2: "✓ Надруковано" },
@@ -458,7 +458,7 @@
           sent: n => `✓ В тренажёре: ${n}`, sentWait: "✓ Слова ждут в тренажёре", login: "Войди в тренажёр под своим ником — слова подтянутся сами.",
           go: "Учить →", have: "уже в корзинке", other: "английские — в профиле с английским", full: "Корзинка полна (60)",
           noTr: "перевода пока нет", name: "имя или название", part: "сложное слово:", sep: "глагол с отделяемой частью",
-          say: "Послушать", unmark: "Стереть пометку", rem: "Повторяем", know: "Знаю — убрать",
+          say: "Послушать", unmark: "Стереть пометку", forms: "📋 Все формы", formsT: "Формы слова", close: "Закрыть", guess: "слова нет в словаре — формы по правилам, могут быть неточны", rem: "Повторяем", know: "Знаю — убрать",
           askT: n => `Слова с этой страницы: ${n}`, askPrev: n => `Слова с прошлой страницы: ${n}`, askQ: "Что с ними сделать?",
           keepL: "Оставить в Корзинке", pdfL: "Сохранить на компьютер (PDF)", copyL: "Скопировать", prnL: "Распечатать",
           later: "Решу потом", done: "Готово", goOn: "Дальше →", kept2: "✓ В Корзинке", saved2: "✓ Сохранено", copied2: "✓ Скопировано", printed2: "✓ Напечатано" } };
@@ -656,6 +656,7 @@
     tip.innerHTML = `<div class="stt-w" lang="${it.tl}"><b>${escH(it.w)}</b>${lem ? ` <span>→ ${escH(lem)}</span>` : ""}<button class="stt-say" type="button" title="${t.say}" aria-label="${t.say}">🔊</button></div>
       ${r && r.sep ? `<small class="stt-n">${escH(r.sep)} · ${t.sep}</small>` : ""}${r && r.part && lem ? `<small class="stt-n">${t.part} ${escH(r.lem)}</small>` : ""}
       <div class="stt-tr">${tr ? escH(tr) : `<i>${r && r.name ? t.name : t.noTr}</i>`}</div>
+      <div class="stt-g" hidden></div>
       <button class="stt-x" type="button" title="${t.unmark}" aria-label="${t.unmark}">✕</button>`;
     tip.hidden = false; tip.style.visibility = "hidden";
     const W = tip.offsetWidth, H = tip.offsetHeight, x = Math.max(8, Math.min(innerWidth - W - 8, rect.left + rect.width / 2 - W / 2)),
@@ -664,6 +665,63 @@
     tip.querySelector(".stt-say").onclick = () => playW(lem && !(r && r.part) ? (r.lem === "es gibt" ? "es gibt" : lem) : it.w, it.tl);
     tip.querySelector(".stt-x").onclick = () => { mkDel(it.w.toLowerCase(), it.tl); const l = jget("sd_basket").filter(o => !same(o, it)); jset("sd_basket", l); bkDraw(); tipHide() };
     clearTimeout(tipT); tipT = setTimeout(tipHide, 7000);
+    if (!(r && r.name)) moTip(it, r);
+  }
+  /* ---- морфология (morph.js, words/data/mo): «Dat. мн. — das Kind, die Kinder» в подсказке и таблица всех форм ---- */
+  let moP = null; const moC = {};
+  const moGet = () => moP || (moP = new Promise(res => { const sc = document.createElement("script"); sc.src = BASE + "morph.js?v=1";
+    sc.onload = async () => { try { window.sdMorph.model.de = await (await fetch(BASE + "words/data/mo/de/model.json")).json() } catch (e) { } res(window.sdMorph || null) };
+    sc.onerror = () => res(null); document.head.appendChild(sc) }));
+  const moLoad = (tl, b) => moC[tl + b] || (moC[tl + b] = fetch(`${BASE}words/data/mo/${tl}/${b}.json`).then(x => x.ok ? x.json() : null).catch(() => null));
+  const moKey = (M, a, tl) => {        // коротко: главные формы слова
+    const c = a.para.c, sp = v => a.sep && v && v.startsWith(a.sep) ? v.slice(a.sep.length) + " " + a.sep : v;
+    if (tl === "en") return a.pos === "N" ? `${c.sg} · ${c.pl}` : a.pos === "V" ? `${c.inf} · ${c.past} · ${c.pp}` : a.pos === "A" ? `${c.pos} · ${c.cmp} · ${c.sup}` : a.l;
+    if (a.pos === "N") return `${M.ART[a.g]} ${c.nomS}${c.nomP ? `, die ${c.nomP}` : ""}`;
+    if (a.pos === "V") return `${c.inf} · ${sp(c["pres.indicative.ts"])} · ${sp(c["past.indicative.ts"])} · ${/s/.test(a.aux) && !/h/.test(a.aux) ? "ist" : "hat"} ${c.pt2}`;
+    if (a.pos === "A") return [c.pred, c.cmp, c.sup].filter(Boolean).join(" · ");
+    return a.l;
+  };
+  async function moTip(it, r) {
+    if (!/^(de|en)$/.test(it.tl) || /\s/.test(it.w)) return;
+    const M = await moGet(); if (!M || tip.hidden) return;
+    const A = await M.analyze(it.tl, it.w, moLoad, r && r.lem && !r.part ? r.lem.replace(/^(der|die|das|to) /i, "") : "").catch(() => []);
+    const a = A.find(x => x.cells.length); const box = tip.querySelector(".stt-g"); if (!a || !box || tip.hidden) return;
+    const L = lang(), t = BK[L], cells = a.pos === "A" ? a.cells.filter(k => !/\.strong\./.test(k)).concat(a.cells.filter(k => /\.strong\./.test(k))) : a.cells;
+    const lab = [...new Set(cells.slice(0, 3).map(k => M.label(it.tl, a.pos, k, L)))].filter(Boolean).join("; ");
+    box.innerHTML = `${lab ? `<span>${escH(lab)}</span>` : ""}<b lang="${it.tl}">${escH(moKey(M, a, it.tl))}</b><button type="button" class="stt-f">${t.forms}</button>`;
+    box.hidden = false; box.querySelector(".stt-f").onclick = () => { tipHide(); moOpen(M, a, it) };
+    clearTimeout(tipT); tipT = setTimeout(tipHide, 9000);
+  }
+  function moTable(M, a, tl, w) {
+    const c = a.para.c, L = lang(), f = w.toLowerCase(), hit = v => v && v.toLowerCase() === f ? ' class="on"' : "";
+    const sp = v => a.sep && v && v.startsWith(a.sep) ? v.slice(a.sep.length) + " " + a.sep : v;
+    const td = v => `<td${hit(v) || (a.sep && v && (v.toLowerCase() === a.sep + f || v.toLowerCase() === f + " " + a.sep) ? ' class="on"' : "")}>${escH(v || "—")}</td>`;
+    const lb = k => escH(M.label(tl, a.pos, k, L));
+    if (tl === "en") {
+      const rows = a.pos === "N" ? [["sg", c.sg], ["pl", c.pl]] : a.pos === "V" ? [["inf", c.inf], ["s", c.s], ["past", c.past], ["pp", c.pp], ["ing", c.ing]] : [["pos", c.pos], ["cmp", c.cmp], ["sup", c.sup]];
+      return `<table class="smo-t">${rows.map(([k, v]) => `<tr><th>${k === "pos" ? "" : lb(k === "pl" ? "pl" : k)}</th>${td(v)}</tr>`).join("")}</table>`;
+    }
+    if (a.pos === "N") { const AS = { m: ["der", "des", "dem", "den"], f: ["die", "der", "der", "die"], n: ["das", "des", "dem", "das"] }[a.g] || ["", "", "", ""], AP = ["die", "der", "den", "die"];
+      return `<table class="smo-t"><tr><th></th><th>${lb("nomS").split(" ")[1]}</th><th>${lb("nomP").split(" ")[1]}</th></tr>${["nom", "gen", "dat", "acc"].map((k, i) => `<tr><th>${lb(k + "S").split(" ")[0]}</th><td${hit(c[k + "S"])}><small>${AS[i]}</small> ${escH(c[k + "S"])}</td><td${hit(c[k + "P"])}>${c[k + "P"] ? `<small>${AP[i]}</small> ${escH(c[k + "P"])}` : "—"}</td></tr>`).join("")}</table>`; }
+    if (a.pos === "V") { const P = ["fs", "ss", "ts", "fp", "sp", "tp"], who = ["ich", "du", "er/sie/es", "wir", "ihr", "sie/Sie"];
+      const col = (t, m) => P.map(p => sp(c[`${t}.${m}.${p}`]));
+      const pres = col("pres", "indicative"), past = col("past", "indicative"), k2 = col("past", "subjunctive-ii"), aux = /s/.test(a.aux) && !/h/.test(a.aux) ? ["bin", "bist", "ist", "sind", "seid", "sind"] : ["habe", "hast", "hat", "haben", "habt", "haben"];
+      return `<table class="smo-t smo-v"><tr><th></th><th>Präsens</th><th>Präteritum</th><th>Perfekt</th><th>Konj. II</th></tr>${P.map((p, i) => `<tr><th>${who[i]}</th>${td(pres[i])}${td(past[i])}<td>${aux[i]} ${escH(c.pt2)}</td>${td(k2[i])}</tr>`).join("")}</table>
+        <p class="smo-n">${lb("imp.s")}: <b${hit(c["imp.s"])}>${escH(c["imp.s"])}!</b> · ${lb("imp.p")}: <b>${escH(c["imp.p"])}!</b> · Partizip I: <b>${escH(c.pt1)}</b> · Partizip II: <b${hit(c.pt2)}>${escH(c.pt2)}</b> · <b>${escH(c.zu)}</b></p>`; }
+    if (a.pos === "A") { const G = ["m", "f", "n", "pl"], AR = { weak: ["der", "die", "das", "die"], mixed: ["ein", "eine", "ein", "keine"], strong: ["", "", "", ""] };
+      const d = ["pos", "com", "sup"].find(d => a.cells.some(k => k.startsWith(d + "."))) || "pos";
+      return ["weak", "mixed", "strong"].map(dc => `<table class="smo-t smo-a"><caption>${lb(dc)}</caption><tr><th></th>${G.map(g => `<th>${escH((L === "ru" ? { m: "муж.", f: "жен.", n: "ср.", pl: "мн." } : { m: "чол.", f: "жін.", n: "сер.", pl: "мн." })[g])}</th>`).join("")}</tr>${["nom", "gen", "dat", "acc"].map(k => `<tr><th>${escH(M.label("de", "N", k + "S", L).split(" ")[0])}</th>${G.map((g, i) => td(c[`${d}.${dc}.${k}.${g}`])).join("")}</tr>`).join("")}</table>`).join(""); }
+    return "";
+  }
+  let moBox = null;
+  function moOpen(M, a, it) {
+    const t = BK[lang()];
+    if (!moBox) { moBox = document.createElement("div"); moBox.className = "smo"; moBox.setAttribute("data-nobk", ""); document.body.appendChild(moBox);
+      moBox.addEventListener("click", e => { if (e.target === moBox || e.target.closest(".smo-x")) moBox.hidden = true });
+      addEventListener("keydown", e => { if (e.key === "Escape" && moBox && !moBox.hidden) moBox.hidden = true }) }
+    moBox.innerHTML = `<div class="smo-in" role="dialog" aria-label="${t.formsT}"><button class="smo-x" type="button" aria-label="${t.close}">✕</button>
+      <p class="smo-h" lang="${it.tl}"><b>${escH(moKey(M, a, it.tl))}</b></p>${moTable(M, a, it.tl, it.w)}${a.para.guess ? `<p class="smo-n dim">${t.guess}</p>` : ""}</div>`;
+    moBox.hidden = false;
   }
   const tipHide = () => { tip.hidden = true; clearTimeout(tipT) };
 
@@ -900,11 +958,11 @@
   /* ---- 🧩 выделенное предложение → Структура · Варианты · Тренировка (sx.js грузится при первом выделении) ----
      SX_API — адрес своего языкового сервера (tools/api/worker.js); пусто — только готовые разборы и разбор по правилам. */
   const SX_API = "https://sprich-api.crwtg8whw4.workers.dev/";
-  window.siteSX = { lang: () => lang(), esc: escH, BASE, trLook: (w, tl, s) => trLook(w, tl, s), speakW, playW, pageTL, where, api: () => window.SX_API || SX_API };
+  window.siteSX = { lang: () => lang(), esc: escH, BASE, trLook: (w, tl, s) => trLook(w, tl, s), speakW, playW, pageTL, where, api: () => window.SX_API || SX_API, morph: () => moGet(), moLoad };
   let sxLoad = null;
   document.addEventListener("selectionchange", () => {
     if (sxLoad) return; const s = String(getSelection() || ""); if ((s.match(/[A-Za-zÄÖÜäöüß]{2,}/g) || []).length < 2) return;
-    sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=2"; document.head.appendChild(sxLoad);
+    sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=3"; document.head.appendChild(sxLoad);
   });
   /* ---- 👋 герой приходит со словом: раз в 4–5 минут (общий отсчёт на все страницы — localStorage sd_fig_at) из угла или сбоку;
      в облачке — слово, которое ученик только что видел (текст на экране и в блоке, где он отвечал), и перевод; вслух не говорит.
