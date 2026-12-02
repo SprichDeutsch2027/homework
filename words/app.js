@@ -727,7 +727,10 @@ function locProj(E, p) {
   const uu = q[0]*r[0] + q[1]*r[1] + q[2]*r[2], vv = q[0]*u[0] + q[1]*u[1] + q[2]*u[2];
   return [c.W/2 + uu/c.half*(c.H/2), c.H/2 - vv/c.half*(c.H/2)];
 }
-const sprURL = (who, anim) => clipURL(`img/loc/sp/${who}_${anim}.webp?v=1`);
+/* шапки Санты со 2 декабря по 7 января (как hatsOn в site.js; ?xmas=1 / 0) */
+const HAT = (() => { const q = location.search.match(/[?&]xmas=([01])/); if (q) return q[1] === "1"; let md = "";
+  try { md = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Kyiv" }).format(new Date()).slice(5) } catch (e) { md = new Date().toISOString().slice(5, 10) } return md >= "12-02" || md <= "01-07" })();
+const sprURL = (who, anim) => clipURL(`img/loc/${HAT && !/^(cat|dog|table)/.test(who) ? "sp_x" : "sp"}/${who}_${anim}.webp?v=1`);
 const bgURL = (tid, name, fresh) => clipURL(`img/loc/T${pad(tid)}/${name}.webp?v=1`, fresh);
 
 function newScene(tid) {

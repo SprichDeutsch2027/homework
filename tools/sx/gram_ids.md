@@ -1,0 +1,86 @@
+
+### de
+- `sein` (A1): sein: ich bin, du bist …
+- `praesens` (A1): Präsens: ich wohne, du wohnst
+- `fragen` (A1): W-Fragen & Ja/Nein-Fragen
+- `haben` (A1): haben: ich habe, du hast
+- `artikel` (A1): der, die, das · ein, eine
+- `plural` (A1): Plural: Bücher, Lampen, Autos
+- `akkusativ` (A1): Akkusativ: den, einen
+- `negation` (A1): nicht oder kein?
+- `possessiv` (A1): mein, dein, sein, ihr …
+- `modal` (A1): können, müssen, möchten
+- `trennbar` (A1): Trennbare Verben: aufstehen
+- `zeit` (A1): am, um, im: Zeit
+- `imperativ` (A1): Imperativ: Komm! Kommt! Kommen Sie!
+- `vokalwechsel` (A1): fahren → du fährst, essen → du isst
+- `dativ` (A2): Dativ: mit dem, bei der, zum
+- `perfekt` (A2): Perfekt: ich habe gemacht, ich bin gefahren
+- `weil` (A2): weil, dass: Verb am Ende
+- `pronomen` (A2): mich / mir, dich / dir, ihn / ihm
+- `reflexiv` (A2): sich waschen, sich freuen
+- `wechselpraep` (A2): in, an, auf: wo? oder wohin?
+- `war_hatte` (A2): war, hatte, konnte
+- `komparativ` (A2): schneller, am schnellsten
+- `adj_ein` (A2): ein guter Freund, eine gute Idee
+- `konnektoren` (A2): denn, deshalb, trotzdem
+- `adj_der` (B1): der gute Freund, kaltes Wasser
+- `wenn_als` (B1): wenn, als oder wann?
+- `indirekt` (B1): Wissen Sie, wo …? Ich weiß nicht, ob …
+- `relativ` (B1): der Mann, der … · den, dem
+- `passiv` (B1): Passiv: es wird gemacht
+- `praeteritum` (B1): Präteritum: machte, ging, kam
+- `konj2` (B1): würde, hätte, wäre, könnte
+- `zu_inf` (B1): Lust haben, … zu machen · um … zu
+- `genitiv` (B1): Genitiv: des Mannes, wegen des Regens
+- `verb_praep` (B1): warten auf · woran? daran
+- `futur` (B1): Futur I: ich werde …
+- `plusquam` (B2): Plusquamperfekt: hatte gemacht · nachdem
+- `passiv2` (B2): muss gemacht werden · ist gemacht worden
+- `konj2_verg` (B2): hätte gemacht, wäre gegangen
+- `zweiteilig` (B2): sowohl … als auch, weder … noch
+- `n_dekl` (B2): n-Deklination: den Kollegen, dem Studenten
+- `konj1` (C1): Konjunktiv I: er sagt, er sei krank
+- `partizip` (C1): der lachende Junge, das gekaufte Buch
+- `nominal` (C1): Nominalstil: bei Regen, nach dem Essen
+- `partikeln` (C1): doch, mal, ja, eben, denn
+
+### en
+- `tobe` (A1): to be: am, is, are
+- `presentsimple` (A1): Present Simple: I work, she works
+- `do` (A1): Do you…? I don't…
+- `articles` (A1): a, an, the
+- `plurals` (A1): Plurals: cats, boxes, children
+- `can` (A1): can / can't
+- `thereis` (A1): there is / there are
+- `possess` (A1): my, your, his, her · Tom's
+- `continuous` (A1): Present Continuous: I'm working
+- `time` (A1): at, on, in — time
+- `pronouns` (A1): me, him, her · mine, yours
+- `past` (A2): Past Simple: worked, went
+- `compare` (A2): bigger, the biggest
+- `pastirr` (A2): went, saw · Did you go?
+- `future` (A2): will or going to?
+- `quant` (A2): some, any, much, many
+- `freq` (A2): always, usually, never
+- `place` (A2): in, on, at · next to, under
+- `presperf` (A2): Present Perfect: ever, already, yet
+- `pp_past` (B1): Present Perfect or Past Simple?
+- `pastcont` (B1): was doing · when / while
+- `obligation` (B1): must, have to, should
+- `cond1` (B1): If it rains, I'll stay home
+- `cond2` (B1): If I had …, I would …
+- `passive` (B1): is made, was built
+- `relative` (B1): who, which, that, where, whose
+- `gerund` (B1): enjoy doing · want to do
+- `used_to` (B1): used to · be used to
+- `phrasal` (B1): turn off, look after, give up
+- `tags` (B1): isn't it? · don't you?
+- `reported` (B2): He said (that) …
+- `cond3` (B2): If I had known, I would have …
+- `ppc` (B2): have been doing · for / since
+- `deduction` (B2): must be, can't be, might have
+- `wish` (B2): I wish I had … · If only …
+- `causative` (B2): have something done
+- `inversion` (C1): Never have I … · Not only did …
+- `mixed` (C1): Mixed conditionals

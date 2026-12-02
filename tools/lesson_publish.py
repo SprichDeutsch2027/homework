@@ -219,6 +219,10 @@ def main():
     json.dump(ls, open(lp, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     if meta.get("id"): json.dump({"id": meta["id"], "slug": slug}, open(x.state, "w", encoding="utf-8"))
     url = f"{site}lessons/{slug}/"
+    # новые предложения частей урока → пакет для разбора «Структура · Варианты · Тренировка» (tools/sx_new.py; разбирает сессия урока)
+    parts = [os.path.join(d, p + ".html") for p in ("part1", "part2", "part3") if getattr(x, p)]
+    if parts and os.path.exists(os.path.join(x.repo, "tools", "sx_new.py")):
+        subprocess.run([sys.executable, os.path.join(x.repo, "tools", "sx_new.py"), "--name", re.sub(r"[^\w-]+", "_", meta.get("id") or slug) + "_" + "_".join(os.path.basename(p)[:5] for p in parts), *parts])
     print(f"Урок: {url}")
     if meta.get("part1"): print(f"  Часть 1: {url}part1.html")
     if meta.get("part2"): print(f"  Часть 2: {url}part2.html")

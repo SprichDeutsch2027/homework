@@ -212,7 +212,7 @@
       lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=18"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=19"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
     l.onload = () => { fitBar(); crBar() }; document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -538,7 +538,7 @@
     const k = w.toLowerCase().replace(/’/g, "'"), T = sent ? sent.match(TOK) || [] : [], at = T.indexOf(w);
     const start = at <= 0 || /^[.!?…:–—]$/.test(T[at - 1]), prev = (T[at - 1] || "").toLowerCase(), next = (T[at + 1] || "").toLowerCase();
     const up = /^[A-ZÄÖÜ]/.test(w), noun = up && (!start || !/^(sie|du|ihr|wir|ich|er|es|man)$/.test(next));
-    const R = (e, x) => e ? Object.assign({ lem: e[0], tr: { ru: e[1] || "", uk: e[2] || "" } }, x || {}) : null;
+    const R = (e, x) => e ? Object.assign({ lem: e[0], tr: { ru: e[1] || "", uk: e[2] || "" }, z: e[3] || 0 }, x || {}) : null;
     if (tl === "de" && at >= 0) {
       if (w === "Sie" && !start) return { lem: "Sie", tr: { ru: "Вы (вежливо)", uk: "Ви (ввічливо)" } };
       if (/^Ihr(e[nmrs]?)?$/.test(w) && !start) return { lem: "Ihr", tr: { ru: "Ваш", uk: "Ваш" } };
@@ -885,6 +885,74 @@
     /* слова, о которых не спросили на прошлой странице (закрыли вкладку, перезагрузили, ушли «назад») */
     setTimeout(() => { const prev = askList(false); if (prev.length && ask.hidden) askOpen(prev, true) }, 900);
   }
+
+  /* ---- 🎅 шапки Санты героям: со 2 декабря по 7 января (по Киеву) картинки words/img/loc/sp/<герой>_… → sp_x/ (tools/art/hats.py) ----
+     ?xmas=1 / ?xmas=0 — проверить вне сезона. Тренажёр (app.js) берёт героев через свой кэш — там та же проверка (HAT). Кошка и собака — без шапок. */
+  function hatsOn() { const q = location.search.match(/[?&]xmas=([01])/); if (q) return q[1] === "1"; const md = kyivDay().slice(5); return md >= "12-02" || md <= "01-07" }
+  const HATRE = /(\/img\/loc\/)sp(\/(?:amir|danya|igor|irina|lyuda|nika|rosa|vitya|malysh)_)/;
+  function hats() {
+    if (!hatsOn()) return; window.siteHat = true;
+    const fix = img => { const s = img.getAttribute("src"); if (s && HATRE.test(s)) img.setAttribute("src", s.replace(HATRE, "$1sp_x$2")) };
+    document.querySelectorAll("img").forEach(fix);
+    new MutationObserver(ms => ms.forEach(m => { if (m.type === "attributes") fix(m.target); else m.addedNodes.forEach(n => { if (n.nodeType !== 1) return; if (n.tagName === "IMG") fix(n); else n.querySelectorAll && n.querySelectorAll("img").forEach(fix) }) }))
+      .observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["src"] });
+  }
+  /* ---- 🧩 выделенное предложение → Структура · Варианты · Тренировка (sx.js грузится при первом выделении) ----
+     SX_API — адрес своего языкового сервера (tools/api/worker.js); пусто — только готовые разборы и разбор по правилам. */
+  const SX_API = "";
+  window.siteSX = { lang: () => lang(), esc: escH, BASE, trLook: (w, tl, s) => trLook(w, tl, s), speakW, playW, pageTL, where, api: () => window.SX_API || SX_API };
+  let sxLoad = null;
+  document.addEventListener("selectionchange", () => {
+    if (sxLoad) return; const s = String(getSelection() || ""); if ((s.match(/[A-Za-zÄÖÜäöüß]{2,}/g) || []).length < 2) return;
+    sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=1"; document.head.appendChild(sxLoad);
+  });
+  /* ---- 👋 герой приходит со словом: раз в 4–5 минут (общий отсчёт на все страницы — localStorage sd_fig_at) из угла или сбоку;
+     в облачке — слово, которое ученик только что видел (текст на экране и в блоке, где он отвечал), и перевод; вслух не говорит.
+     Слова — с переводом, не самые простые (частотность < 6,0) и не те, что он уже закрашивал. Пока открыто окно или ученик не активен — ждёт. */
+  const FIG = { who: ["danya", "lyuda", "vitya", "nika", "igor", "irina", "rosa", "amir"], spots: ["tl", "tr", "l", "r"] };
+  const STOP = /^(der|die|das|den|dem|des|ein|eine|einen|einem|einer|und|oder|aber|denn|nicht|kein|keine|ich|du|er|sie|es|wir|ihr|mich|mir|dich|dir|sich|uns|euch|ist|sind|bin|bist|war|hat|haben|habe|wird|werden|mit|von|für|auf|aus|bei|nach|zum|zur|vom|beim|im|am|in|an|zu|um|wie|was|wer|wo|wann|warum|auch|noch|schon|nur|sehr|dann|hier|dort|the|and|but|you|your|they|their|this|that|with|from|have|has|was|were|are|will|would|what|when|where|which|there|here|about|into|very|just)$/i;
+  let lastBlock = null, lastAct = Date.now(), figBusy = false;
+  const blockOf = el => el && el.closest && el.closest("section,article,li,fieldset,form,.card,.task,.q,.ex,[class*=task],[class*=item],p,div");
+  ["pointerdown", "keydown", "input", "scroll"].forEach(ev => addEventListener(ev, e => { lastAct = Date.now(); if (ev !== "scroll") { const b = blockOf(e.target); if (b && !b.closest(".sitebar,.sbk,.sguide,.sfig,.sxp,.sask")) lastBlock = b } }, { passive: true, capture: true }));
+  function seenWords() {
+    const out = new Map(), add = (txt, w8) => { for (const w of (txt.match(/[A-Za-zÄÖÜäöüß][a-zäöüß]{3,}(?:-[A-Za-zÄÖÜäöüß]+)?/g) || [])) { if (STOP.test(w)) continue; out.set(w, (out.get(w) || 0) + w8) } };
+    if (lastBlock && document.contains(lastBlock)) add((lastBlock.innerText || "").slice(0, 2000), 3);
+    const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: t => !/[A-Za-z]{4}/.test(t.data) || (t.parentElement && t.parentElement.closest("script,style,textarea,input,.sitebar,.sguide,.sbk,.sfig,.sxp,.sxb,.srm,.stt,.sask,.sacc,.snp,#sd-print")) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    let t, n = 0; while ((t = tw.nextNode()) && n++ < 3000) { const r = t.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight && r.width) add(t.data, 1) }
+    return [...out.entries()].sort((a, b) => b[1] - a[1]).map(x => x[0]);
+  }
+  async function figWord() {
+    const marked = new Set(mkGet().map(m => m.k)), cand = seenWords().filter(w => !marked.has(w.toLowerCase())).slice(0, 40);
+    for (const w of shuf(cand.slice(0, 14)).concat(cand.slice(14))) {
+      if (/[Ѐ-ӿ]/.test(w)) continue; const tl = pageTL(w), r = await trLook(w, tl, "").catch(() => null);
+      if (!r || r.name || r.part || !r.tr || !r.tr[lang()] || (r.z && r.z >= 60)) continue;
+      return { w, tl, lem: r.lem, tr: firstM2(r.tr[lang()]) };
+    }
+    return null;
+  }
+  const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a };
+  async function figVisit() {
+    if (figBusy || document.hidden || Date.now() - lastAct > 120000 || !ask.hidden || document.querySelector(".sxp:not([hidden]),.sacc:not([hidden]) .sacc-box") || document.documentElement.classList.contains("sd-printing")) return false;
+    const x = await figWord(); if (!x) return false;
+    figBusy = true; LS("sd_fig_at", String(Date.now()));
+    const who = FIG.who[Math.floor(Math.random() * FIG.who.length)], spots = innerWidth < 640 ? ["tl", "tr"] : FIG.spots, spot = spots[Math.floor(Math.random() * spots.length)], sp = hatsOn() ? "sp_x" : "sp";
+    const f = document.createElement("div"); f.className = "sfig " + spot; f.setAttribute("role", "status");
+    const lem = x.lem && x.lem.toLowerCase() !== x.w.toLowerCase() && !/[+/]/.test(x.lem) ? x.lem : "";
+    f.innerHTML = `<img src="${BASE}words/img/loc/${sp}/${who}_wup.webp" alt="" draggable="false"><div class="sfig-b"><b lang="${x.tl}">${escH(x.w)}</b>${lem ? `<small lang="${x.tl}">${escH(lem)}</small>` : ""}<span>${escH(x.tr)}</span><button type="button" aria-label="✕">✕</button></div>`;
+    document.body.appendChild(f); requestAnimationFrame(() => f.classList.add("in"));
+    const img = f.querySelector("img"); setTimeout(() => { img.src = `${BASE}words/img/loc/${sp}/${who}_talk.webp` }, 1600);
+    const bye = () => { if (!f.isConnected || f.classList.contains("out")) return; f.classList.add("out"); f.classList.remove("in"); setTimeout(() => { f.remove(); figBusy = false }, 900) };
+    f.querySelector("button").onclick = bye; f.querySelector("b").onclick = () => playW(lem || x.w, x.tl);
+    let left = 9000; const tick = setInterval(() => { if (f.matches(":hover")) return; left -= 500; if (left <= 0) { clearInterval(tick); bye() } }, 500);
+    return true;
+  }
+  function figInit() {        // проверка раз в 20 с: прошло 4–5 мин с прошлого прихода (на любой странице сайта) — приходим
+    const tick = async () => { const last = +(LS("sd_fig_at") || 0), gap = 240000 + (last % 60000);
+      if (!last) LS("sd_fig_at", String(Date.now() - 150000)); else if (Date.now() - last >= gap) await figVisit();
+      setTimeout(tick, 20000) };
+    setTimeout(tick, 20000);
+    window.siteFig = figVisit;            // для проверки: siteFig()
+  }
   /* ---- ✏️ Блокнот и 📝 Заметки ----
      Блокнот — небольшое поле под шапкой (кнопка-карандаш в шапке): писать самому или вставить скопированное; выделенный на странице текст — кнопкой «Вставить выделенное».
      Черновик живёт на устройстве (localStorage sd_pad) и не пропадает при переходе между страницами; открытый блокнот остаётся открытым (sessionStorage sd_pad_open).
@@ -1138,5 +1206,5 @@
   window.siteRefresh = refresh;                // приложение вызывает после смены языка
   if (/^(test|lpart)$/.test(where().key)) setTimeout(testReact, 1500);   // сохранённые ответы при загрузке — не реакция
   else hwStage();
-  bkInit(); refresh(); xmas(); hwSync(); padInit(); accSync().catch(() => { });
+  bkInit(); refresh(); xmas(); hats(); figInit(); hwSync(); padInit(); accSync().catch(() => { });
 })();
