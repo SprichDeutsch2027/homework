@@ -691,3 +691,7 @@ o|If I had listened to you,|I wouldn't be in trouble now.|0
 o|If he were braver,|he would have asked her out.|1
 o|If you weren't so busy,|you would have come with us.|1"""),
 }
+
+# новые грани и исключения (02.12.2026): tools/gram_drill_en_plus.py
+from gram_drill_en_plus import merge as _merge_plus
+_merge_plus(DRILL_EN)

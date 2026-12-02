@@ -149,7 +149,9 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
   Формат строк — в шапке `tools/gram_drill_de_plus.py` и в `parse_drill` (`gram_build.py`); «|» внутри `{ru||uk}` строку не делит. Немецкие задания новых типов — `TYPES_DE`
   (+5 граней, которые раньше нечем было проверить: «ist gestanden», «weil + Hauptsatz», «Punkt oder Fragezeichen», «Präteritum ↔ Perfekt», «war ↔ bin gewesen»).
   `gdPick` берёт все типы по долям (g 40 %, e 20 %, o 15 %, k/m 8 %, x/d 6 %). Озвучка: `drill_say()` в `tools/voice/collect.py` знает новые типы (x — без звука).
-  Дальше по плану: EN (A1 → C1); потом новые типы заданий (gram.js + gram_build.py). id новых тем можно ставить в `gram` заданий домашнего теста (навык homework-test-builder, список GRAM).
+  **Английский сделан (02.12):** `tools/gram_drill_en_plus.py` (`PLUS_EN`, подключение — `merge()` в конце `gram_drill_en.py`): 156 → 314 граней, 457 → 1629 заданий,
+  у каждой грани ≥ 4 заданий, новые типы k/m/x/d — сразу в тех же строках (152 задания).
+  Дальше по плану: озвучка новых фраз Тренировки (DE и EN); новые темы (раздел 5 плана); типы `s` (корзины), `q` (пары), `t` (перестрой), `u` (перевод с родного); потом новые типы заданий (gram.js + gram_build.py). id новых тем можно ставить в `gram` заданий домашнего теста (навык homework-test-builder, список GRAM).
   Озвучка (01.12): все реплики, задания и фразы Тренировок записаны нейроголосами (DE 2178, EN 1836 фраз в `audio/<язык>/index.json`), доводка Whisper сделана.
   `collect.py` собирает фразы Тренировок через `drill_say()` — она должна совпадать с `gdSay()` в gram.js. Кнопка 🔊 в Тренировке — атрибут `data-gsay`
   (не `data-say`: его перехватывает общий обработчик app.js и говорит языком профиля). Новые задания → `collect.py 5` → `build.py` по одному голосу → `fix.py` с `ONLY=`.
