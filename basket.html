@@ -3,59 +3,152 @@
 <meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#F4F5F9"><title>Кошик · Sprich Deutsch</title>
 <link rel="stylesheet" href="fonts/fonts.css?v=2">
 <style>
-/* «Корзинка»: слова ученика (кнопка «Оставить в корзине» в панели внизу любой страницы) — слово · перевод · пример. Данные — window.siteAcc (site.js). */
-:root{--ink:#1C2238;--mute:#636A82;--paper:#F4F5F9;--line:#E2E5EE;--c:#0F8B8D}
+/* «Корзинка»: слова ученика (окно при уходе со страницы / «Оставить в корзине» в панели внизу). Данные — window.siteAcc (site.js).
+   К каждому слову — уровень, тема, синонимы, антонимы, примеры с переводом (words/data/wk, tools/wk_build.py);
+   группы по темам / уровням и «Учи тут і зараз» — тренировка группы прямо здесь (прогресс — поле lp у слова, уходит в облако вместе с Корзинкой). */
+:root{--ink:#1C2238;--mute:#636A82;--paper:#F4F5F9;--line:#E2E5EE;--c:#0F8B8D;--red:#F0444B}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.5 'Onest',system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-main{max-width:900px;margin:0 auto;padding:18px 18px 140px}
+main{max-width:920px;margin:0 auto;padding:18px 18px 140px}
 h1{font:700 clamp(30px,5vw,44px)/1.05 'Unbounded','Onest',sans-serif;letter-spacing:-.03em;margin:22px 0 8px}
-.sub{color:var(--mute);margin:0 0 18px;max-width:60ch}
+.sub{color:var(--mute);margin:0 0 18px;max-width:62ch}
 .card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px}
 .gate{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.gate p{flex:1 1 260px;margin:0;font-weight:600}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);
   font:600 15px 'Onest',sans-serif;cursor:pointer;text-decoration:none}
-.btn:hover{border-color:var(--ink)}.btn.main{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 10px 22px -12px var(--c)}.btn:disabled{opacity:.55}
+.btn:hover{border-color:var(--ink)}.btn.main{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 10px 22px -12px var(--c)}.btn:disabled{opacity:.55;cursor:default}
+.btn.now{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 10px 22px -12px var(--red)}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}.bar .sp{flex:1}
-.tabs{display:flex;gap:6px}.tabs button{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 14px 'Onest',sans-serif;cursor:pointer;color:var(--mute)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs button{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 14px 'Onest',sans-serif;cursor:pointer;color:var(--mute)}
 .tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.list{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}
-.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.6fr) auto;gap:14px;align-items:start;padding:13px 16px;border-top:1px solid var(--line)}
-.row:first-child{border-top:0}
-.w b{font-size:17px}.w small{display:block;color:var(--mute);font-size:13px}.w i{font-style:normal;font:700 10px 'Onest';color:var(--mute);margin-left:6px;vertical-align:2px}
-.tr{font-weight:500}.tr.none{color:#B0B5C5}.ex{color:#4B5270;font-style:italic;font-size:15px}
-.act{display:flex;gap:4px}.act button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px;color:var(--mute)}
-.act button:hover{border-color:var(--ink);color:var(--ink)}.act .del:hover{color:#DC3F5B;border-color:#DC3F5B}
-.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.6fr) 76px;gap:14px;padding:0 16px 6px;color:var(--mute);font-size:13px;font-weight:600}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}.bar2 .lab{color:var(--mute);font-size:14px;font-weight:600}
 .empty{padding:28px 18px;text-align:center;color:var(--mute)}
 .pend{margin:0 0 14px;padding:12px 16px;border-radius:16px;background:#E7F6F6;color:#0B6668;font-weight:600}
 .msg{min-height:22px;color:#0B7A5C;font-weight:600;margin:8px 0}
-@media(max-width:700px){.head{display:none}.row{grid-template-columns:1fr auto;gap:4px 10px}.row .w{grid-column:1}.row .act{grid-column:2;grid-row:1/span 3}.row .tr,.row .ex{grid-column:1}}
+/* группы */
+.grp{margin:0 0 22px}
+.gh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px}
+.gh h3{margin:0;font:700 19px/1.2 'Unbounded','Onest',sans-serif}.gh h3 small{font:600 14px 'Onest';color:var(--mute);margin-left:6px}
+.gh .st{color:var(--mute);font-size:14px}.gh .sp{flex:1}
+.gh .few{color:var(--mute);font-size:13px}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+/* слово */
+.row{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 16px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.top b.w{font-size:19px;background:linear-gradient(transparent 55%,rgba(240,68,75,.22) 55% 92%,transparent 92%)}
+.top .lem{color:var(--mute);font-size:14px}
+.lv{display:inline-grid;place-items:center;min-width:30px;height:22px;padding:0 6px;border-radius:7px;color:#fff;font:800 11.5px/1 'Onest',sans-serif;letter-spacing:.02em}
+.lv.A1{background:#0E9F78}.lv.A2{background:#0B8FD0}.lv.B1{background:#B87500}.lv.B2{background:#E8641B}.lv.C1{background:#DC3F5B}.lv.C2{background:#7357F6}
+.th{font-size:13px;color:var(--mute);padding:2px 9px;border-radius:999px;background:var(--paper)}
+.ok{font-size:12.5px;font-weight:700;color:#0B7A5C;background:#E3F6EE;padding:2px 9px;border-radius:999px}.ok.due{color:#9A5B00;background:#FFF2D6}
+.top .sp{flex:1}
+.act{display:flex;gap:4px}.act button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px;color:var(--mute)}
+.act button:hover{border-color:var(--ink);color:var(--ink)}.act .del:hover{color:#DC3F5B;border-color:#DC3F5B}
+.tr{font-weight:600;margin:4px 0 2px;font-size:16px}.tr.none{color:#B0B5C5}
+.rel{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin-top:8px}
+.rel .lab{font-size:12.5px;font-weight:700;color:var(--mute);min-width:84px}
+.chip{display:inline-flex;align-items:baseline;gap:5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;font:500 14px/1.3 'Onest',sans-serif;cursor:pointer;color:var(--ink)}
+.chip:hover{border-color:var(--ink)}.chip small{color:var(--mute)}.chip i{font-style:normal;font:800 10px 'Onest';color:var(--mute)}
+.chip.ant{border-style:dashed}
+.more{margin:8px 0 0 90px;padding:8px 12px;border-radius:12px;background:var(--paper);font-size:14.5px}.more:empty{display:none}
+.exs{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.ex{display:flex;gap:8px;align-items:flex-start;font-size:15px}
+.ex button{flex:none;width:28px;height:28px;border-radius:50%;border:0;background:var(--paper);cursor:pointer;font-size:13px}
+.ex span{flex:1}.ex small{display:block;color:var(--mute);font-size:13.5px}
+.ex.own span{color:#4B5270;font-style:italic}
+/* Учи тут і зараз */
+.lrn{background:#fff;border:1px solid var(--line);border-radius:26px;padding:20px;max-width:640px;margin:0 auto 30px;box-shadow:0 24px 48px -30px rgba(28,34,56,.35)}
+.lrn[hidden]{display:none}
+.lhd{display:flex;align-items:center;gap:10px;margin-bottom:14px}.lhd b{font:700 17px/1.2 'Unbounded','Onest',sans-serif}.lhd .sp{flex:1}
+.lhd .x{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--mute);font-size:15px}
+.prog{height:8px;border-radius:99px;background:var(--paper);overflow:hidden;margin-bottom:18px}.prog i{display:block;height:100%;background:var(--red);border-radius:99px;transition:width .3s}
+.q{font-size:15px;color:var(--mute);font-weight:600;margin:0 0 6px}
+.big{font:700 clamp(28px,6vw,40px)/1.15 'Onest',sans-serif;margin:0 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.big .say{width:40px;height:40px;border-radius:50%;border:0;background:var(--paper);cursor:pointer;font-size:17px}
+.big2{font:600 22px/1.3 'Onest',sans-serif;margin:0 0 6px}
+.gap{font-size:19px;line-height:1.5;margin:0 0 6px}.gap u{display:inline-block;min-width:80px;border-bottom:3px solid var(--red);text-decoration:none;color:transparent}
+.hint{color:var(--mute);font-size:14.5px;margin:0 0 14px}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opts button{min-height:54px;padding:10px 16px;border-radius:16px;border:1.5px solid var(--line);background:#fff;font:600 17px/1.3 'Onest',sans-serif;color:var(--ink);cursor:pointer;text-align:left}
+.opts button:hover{border-color:var(--ink)}.opts button.good{border-color:#0E9F78;background:#E3F6EE}.opts button.bad{border-color:#DC3F5B;background:#FDECEF}
+.inp{display:flex;gap:8px;margin-top:12px}.inp input{flex:1;min-width:0;height:54px;padding:0 16px;border-radius:16px;border:1.5px solid var(--line);font:600 19px 'Onest',sans-serif;color:var(--ink)}
+.inp input:focus{outline:none;border-color:var(--ink)}.inp input.good{border-color:#0E9F78;background:#E3F6EE}.inp input.bad{border-color:#DC3F5B;background:#FDECEF}
+.uml{display:flex;gap:6px;margin-top:8px}.uml button{width:42px;height:38px;border-radius:11px;border:1px solid var(--line);background:#fff;font:600 17px 'Onest';cursor:pointer}
+.fb{min-height:26px;margin-top:12px;font-weight:600}.fb.good{color:#0B7A5C}.fb.bad{color:#B4233A}
+.nav{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}.nav[hidden]{display:none}
+.intro .tr{font-size:22px;color:#9B1C25;background:#FFF0F0;display:inline-block;padding:4px 12px;border-radius:12px}
+.cnt{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}.cnt button{height:44px;min-width:64px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font:700 16px 'Onest';cursor:pointer}
+.cnt button.on{border-color:var(--red);background:#FFF0F0;color:#9B1C25}
+.sum{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:6px}.sum li{padding:8px 12px;border-radius:12px;background:var(--paper)}.sum li.bad{background:#FDECEF}
+@media(max-width:600px){.rel .lab{min-width:0;width:100%}.more{margin-left:0}.lrn{padding:16px;border-radius:20px}}
 @media print{main>*:not(#sd-print){display:none}}
 </style></head>
 <body><main>
 <h1 id="h1">🧺 Кошик</h1><p class="sub" id="sub"></p>
 <div id="gate"></div><div id="pend"></div>
-<div class="bar" id="bar" hidden></div><div class="msg" id="msg" role="status"></div>
-<div id="out"></div>
+<section class="lrn" id="learn" hidden aria-live="polite" data-nobk></section>
+<div id="lib"><div class="bar" id="bar" hidden></div><div class="bar2" id="bar2" hidden></div><div class="msg" id="msg" role="status"></div>
+<div id="out"></div></div>
 </main>
-<script src="site.js?v=20" defer></script>
+<script src="site.js?v=21" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const ru = () => { try { return localStorage.getItem("wr_ui_l") === "ru" } catch (e) { return false } };
-  const T = () => ru() ? { t: "Корзинка", sub: "Твои слова: слово, перевод и пример. Слова сюда попадают из панели внизу любой страницы — кнопка «Оставить в корзине» (двойной тап по слову кладёт его в панель).",
-      gate: "Войди или зарегистрируйся — и Корзинка сохранится на любом устройстве.", in: "Войти", reg: "Регистрация", w: "Слово", tr: "Перевод", ex: "Пример",
-      empty: "Пока пусто. Дважды тапни любое немецкое или английское слово на сайте, а потом нажми «Оставить в корзине».", all: "Все", learn: "Учить в тренажёре",
-      pend: n => `Внизу в панели ещё ${n} — нажми «Оставить в корзине», чтобы они попали сюда.`, del: "Убрать", say: "Послушать", toTr: n => `✓ ${n} — в тренажёре, раздел «Мои слова»`, load: "Загружаю…" }
-    : { t: "Кошик", sub: "Твої слова: слово, переклад і приклад. Слова сюди потрапляють з панелі внизу будь-якої сторінки — кнопка «Залишити в кошику» (подвійний дотик до слова кладе його в панель).",
-      gate: "Увійди або зареєструйся — і Кошик збережеться на будь-якому пристрої.", in: "Увійти", reg: "Реєстрація", w: "Слово", tr: "Переклад", ex: "Приклад",
-      empty: "Поки порожньо. Двічі торкнись будь-якого німецького чи англійського слова на сайті, а потім натисни «Залишити в кошику».", all: "Усі", learn: "Вчити в тренажері",
-      pend: n => `Унизу в панелі ще ${n} — натисни «Залишити в кошику», щоб вони потрапили сюди.`, del: "Прибрати", say: "Послухати", toTr: n => `✓ ${n} — у тренажері, розділ «Мої слова»`, load: "Завантажую…" };
+  const L1 = () => ru() ? "ru" : "uk";
+  const T = () => ru() ? { t: "Корзинка", sub: "Твои слова с уровнем, синонимами, антонимами и примерами. Слова сюда попадают со всех страниц сайта: дважды тапни слово, а потом выбери «Оставить в Корзинке».",
+      gate: "Войди или зарегистрируйся — и Корзинка сохранится на любом устройстве.", in: "Войти", reg: "Регистрация",
+      empty: "Пока пусто. Дважды тапни любое немецкое или английское слово на сайте, а потом выбери «Оставить в Корзинке».", all: "Все", learn: "В тренажёр",
+      pend: n => `Внизу в панели ещё ${n} — нажми «Оставить в корзине», чтобы они попали сюда.`, del: "Убрать", say: "Послушать", toTr: n => `✓ ${n} — в тренажёре, раздел «Мои слова»`, load: "Загружаю…",
+      group: "Группы:", gList: "Список", gTheme: "По темам", gLevel: "По уровню", other: "Разное", noLv: "Уровень не известен",
+      syn: "Синонимы", ant: "Антонимы", fromText: "из текста", learned: "✓ выучено", due: "повторить", now: "🎯 Учи здесь и сейчас", few: "для тренировки нужно хотя бы 3 слова в Корзинке",
+      learnedN: n => `выучено ${n}`, dueN: n => `повторить ${n}`, noEx: "пример не найден",
+      how: "Сколько слов учим?", allW: n => `Все (${n})`, start: "Начать", close: "Закончить", next: "Дальше →", know: "Понятно →",
+      qTr: "Что значит это слово?", qRev: "Как это по-немецки?", qRevEn: "Как это по-английски?", qType: "Напиши слово", qGap: "Какое слово пропущено?",
+      check: "Проверить", good: ["Верно!", "Отлично!", "Да!", "Точно!"], bad: "Не совсем. Правильно:", typo: "Почти — опечатка:", cap: "Существительное пишется с большой буквы:",
+      newW: "Новое слово", done: "Готово!", res: (a, b) => `Выучено слов: ${a} из ${b}`, errs: "Ошибки были в словах:", again: "Ещё раз — слова с ошибками", more: "Следующие слова", back: "К Корзинке",
+      saved: "Прогресс сохранён в Корзинке", skip: "Не знаю" }
+    : { t: "Кошик", sub: "Твої слова з рівнем, синонімами, антонімами й прикладами. Слова сюди потрапляють з усіх сторінок сайту: двічі торкнись слова, а потім обери «Залишити в Кошику».",
+      gate: "Увійди або зареєструйся — і Кошик збережеться на будь-якому пристрої.", in: "Увійти", reg: "Реєстрація",
+      empty: "Поки порожньо. Двічі торкнись будь-якого німецького чи англійського слова на сайті, а потім обери «Залишити в Кошику».", all: "Усі", learn: "У тренажер",
+      pend: n => `Унизу в панелі ще ${n} — натисни «Залишити в кошику», щоб вони потрапили сюди.`, del: "Прибрати", say: "Послухати", toTr: n => `✓ ${n} — у тренажері, розділ «Мої слова»`, load: "Завантажую…",
+      group: "Групи:", gList: "Список", gTheme: "За темами", gLevel: "За рівнем", other: "Різне", noLv: "Рівень невідомий",
+      syn: "Синоніми", ant: "Антоніми", fromText: "з тексту", learned: "✓ вивчено", due: "повторити", now: "🎯 Учи тут і зараз", few: "для тренування треба хоча б 3 слова в Кошику",
+      learnedN: n => `вивчено ${n}`, dueN: n => `повторити ${n}`, noEx: "приклад не знайдено",
+      how: "Скільки слів вчимо?", allW: n => `Усі (${n})`, start: "Почати", close: "Завершити", next: "Далі →", know: "Зрозуміло →",
+      qTr: "Що означає це слово?", qRev: "Як це німецькою?", qRevEn: "Як це англійською?", qType: "Напиши слово", qGap: "Якого слова бракує?",
+      check: "Перевірити", good: ["Правильно!", "Чудово!", "Так!", "Точно!"], bad: "Не зовсім. Правильно:", typo: "Майже — помилка в букві:", cap: "Іменник пишеться з великої літери:",
+      newW: "Нове слово", done: "Готово!", res: (a, b) => `Вивчено слів: ${a} з ${b}`, errs: "Помилки були в словах:", again: "Ще раз — слова з помилками", more: "Наступні слова", back: "До Кошика",
+      saved: "Прогрес збережено в Кошику", skip: "Не знаю" };
+  /* темы — линии курса «10 ступеней» (words/data/topics: line) */
+  const TH = { "01": ["👪", "Сім'я і день", "Семья и день"], "02": ["🏠", "Дім і квартира", "Дом и квартира"], "03": ["🥖", "Їжа й продукти", "Еда и продукты"],
+    "04": ["🩺", "Здоров'я", "Здоровье"], "05": ["💭", "Почуття й характер", "Чувства и характер"], "06": ["💼", "Робота", "Работа"], "07": ["🛒", "Покупки й гроші", "Покупки и деньги"],
+    "08": ["👋", "Знайомство, мова, час", "Знакомство, язык, время"], "09": ["🔬", "Наука", "Наука"], "10": ["📱", "Телефон та інтернет", "Телефон и интернет"],
+    "11": ["🌳", "Природа й тварини", "Природа и животные"], "12": ["🌦", "Погода й довкілля", "Погода и экология"], "13": ["🚌", "Транспорт і дорога", "Транспорт и дорога"],
+    "14": ["⚽", "Спорт і хобі", "Спорт и хобби"], "15": ["✉️", "Спілкування й пошта", "Общение и почта"], "16": ["🏛", "Установи й документи", "Учреждения и документы"],
+    "17": ["🔑", "Житло: оренда й правила", "Жильё: аренда и правила"], "18": ["🎉", "Друзі й зустрічі", "Друзья и встречи"], "19": ["📜", "Історія", "История"],
+    "20": ["🎭", "Культура й подорожі", "Культура и поездки"], "21": ["📚", "Книжки й кіно", "Книги и кино"], "22": ["🕊", "Віра й сенс життя", "Вера и смысл жизни"],
+    "23": ["🎄", "Свята й традиції", "Праздники и традиции"], "24": ["🔧", "Ремонт та інструменти", "Ремонт и инструменты"], "25": ["👕", "Одяг і зовнішність", "Одежда и внешность"] };
+  const LVS = ["A1", "A2", "B1", "B2", "C1", "C2"], DAYS = [1, 3, 7, 21, 60];
   const $ = id => document.getElementById(id), esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const A = window.siteAcc, X = window.siteWordsExport; let tl = "", busy = false;
+  const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } };
+  let view = LS("sd_bk_view") || "theme";
   const list = () => { try { return JSON.parse(localStorage.getItem("sd_saved") || "[]") } catch (e) { return [] } };
   const setList = l => { localStorage.setItem("sd_saved", JSON.stringify(l)); A.put("basket", l) };
-  const tr = o => (o.tr && (ru() ? o.tr.ru : o.tr.uk)) || "";
+  const tr = o => (o.tr && o.tr[L1()]) || "";
   const label = o => o.lem && o.lem.toLowerCase() !== o.w.toLowerCase() ? `${o.w} (${o.lem})` : o.w;
+  const head = o => o.lem && !/[+/]|\s/.test(o.lem) ? o.lem : o.w;            // словарная форма — её и учим
+  const first = s => String(s || "").replace(/\([^)]*\)/g, "").split(/[,;]/)[0].trim();
+  /* данные к слову: words/data/wk/<язык>/w<fnv % 1024>.json */
+  const trH = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0 } return h };
+  const WKF = {}, INFO = new Map();
+  const wkGet = (l, k) => { const b = (trH(k) % 1024).toString(16).padStart(3, "0");
+    return (WKF[l + b] = WKF[l + b] || fetch(`words/data/wk/${l}/w${b}.json`).then(r => r.ok ? r.json() : {}).catch(() => { delete WKF[l + b]; return {} })).then(f => f[k] || null) };
+  const infoOf = async o => { const k = o.tl + "|" + head(o).toLowerCase(); if (INFO.has(k)) return INFO.get(k);
+    let r = await wkGet(o.tl, head(o).toLowerCase()); if (!r && head(o) !== o.w) r = await wkGet(o.tl, o.w.toLowerCase()); INFO.set(k, r || {}); return r || {} };
+  /* прогресс: lp = {b: ступень 1–5, at: когда выучено}; повторить через 1, 3, 7, 21, 60 дней */
+  const isDue = o => o.lp && o.lp.b && Date.now() - o.lp.at > DAYS[Math.min(o.lp.b, 5) - 1] * 864e5;
+  const badge = o => !o.lp || !o.lp.b ? "" : isDue(o) ? `<span class="ok due">↻ ${T().due}</span>` : `<span class="ok">${T().learned}</span>`;
   /* озвучка: запись словаря (words/audio/<язык>/lex, тот же хеш, что voH в voice.js), иначе — голос браузера */
   function voH(str) { let h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677) }
     h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
@@ -63,43 +156,206 @@ document.addEventListener("DOMContentLoaded", () => {
   function speak(text, l) { try { speechSynthesis.cancel(); const vs = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith(l));
       const sc = v => (/natural|neural|online/i.test(v.name) ? 50 : 0) + (/premium|enhanced/i.test(v.name) ? 40 : 0) + (/google/i.test(v.name) ? 30 : 0) - (/espeak|compact|fred|albert/i.test(v.name) ? 60 : 0);
       const u = new SpeechSynthesisUtterance(text); u.lang = l === "en" ? "en-US" : "de-DE"; const v = vs.sort((a, b) => sc(b) - sc(a))[0]; if (v) u.voice = v; u.rate = .9; speechSynthesis.speak(u) } catch (e) { } }
-  function play(o) { const w = o.lem || o.w, k = w.toLowerCase().replace(/[„“”"«»]/g, "").replace(/\s+/g, " ").trim(), a = new Audio(`words/audio/${o.tl}/lex/${voH(k)}.mp3`);
-    let ok = false; a.onplaying = () => ok = true; a.onerror = () => { if (!ok) speak(w, o.tl) }; a.play().catch(() => { if (!ok) speak(w, o.tl) }) }
-  function draw() {
-    const t = T(), me = A.nick(), L = list(), pend = (() => { try { return JSON.parse(localStorage.getItem("sd_basket") || "[]").length } catch (e) { return 0 } })();
+  function playWord(w, l) { const k = w.toLowerCase().replace(/[„“”"«»]/g, "").replace(/\s+/g, " ").trim(), a = new Audio(`words/audio/${l}/lex/${voH(k)}.mp3`);
+    let ok = false; a.onplaying = () => ok = true; a.onerror = () => { if (!ok) speak(w, l) }; a.play().catch(() => { if (!ok) speak(w, l) }) }
+  const play = o => playWord(head(o), o.tl);
+
+  /* ---------- список и группы ---------- */
+  const grpKey = (o, I) => view === "theme" ? (I.t || "") : view === "level" ? (I.v || "") : "all";
+  const grpOrder = k => view === "theme" ? (k ? +k : 99) : view === "level" ? (k ? LVS.indexOf(k) : 99) : 0;
+  const grpName = k => { const t = T(); if (view === "theme") return k ? `${TH[k][0]} ${TH[k][ru() ? 2 : 1]}` : `✳️ ${t.other}`;
+    if (view === "level") return k ? `<span class="lv ${k}">${k}</span>` : t.noLv; return t.all };
+  const chips = (arr, cls) => arr.map(s => `<button class="chip${cls}" data-rel="${esc(s[0])}" lang="${tl0}" title="${esc(s[L1() === "ru" ? 1 : 2] || s[1] || "")}">${esc(s[0])} <small>${esc(first(s[L1() === "ru" ? 1 : 2] || ""))}</small>${s[3] ? ` <i>${s[3]}</i>` : ""}</button>`).join("");
+  let tl0 = "de";
+  function rowHtml(o, i, I) {
+    const t = T(), L = L1(); tl0 = o.tl;
+    const exs = (I.e || []).map(e => `<div class="ex" lang="${o.tl}"><button data-sx="${esc(e[0])}" data-tl="${o.tl}" title="${t.say}" aria-label="${t.say}">🔊</button><span>${esc(e[0])}${e[L === "ru" ? 1 : 2] ? `<small>${esc(e[L === "ru" ? 1 : 2])}</small>` : ""}</span></div>`).join("");
+    const own = o.ex && !(I.e || []).some(e => e[0] === o.ex) ? `<div class="ex own" lang="${o.tl}"><button data-sx="${esc(o.ex)}" data-tl="${o.tl}" title="${t.say}" aria-label="${t.say}">🔊</button><span>${esc(o.ex)}<small>${t.fromText}</small></span></div>` : "";
+    return `<li class="row" data-i="${i}"><div class="top"><b class="w" lang="${o.tl}">${esc(head(o))}</b>${head(o) !== o.w ? `<span class="lem" lang="${o.tl}">${esc(o.w)}</span>` : ""}
+      ${I.v ? `<span class="lv ${I.v}">${I.v}</span>` : ""}${view !== "theme" && I.t && TH[I.t] ? `<span class="th">${TH[I.t][0]} ${TH[I.t][ru() ? 2 : 1]}</span>` : ""}${badge(o)}
+      <span class="sp"></span><span class="act"><button data-say="${i}" title="${t.say}" aria-label="${t.say}">🔊</button><button class="del" data-del="${i}" title="${t.del}" aria-label="${t.del}">✕</button></span></div>
+      <div class="tr${tr(o) ? "" : " none"}">${esc(tr(o) || "—")}</div>
+      ${I.s && I.s.length ? `<div class="rel"><span class="lab">${t.syn}</span>${chips(I.s, "")}</div>` : ""}
+      ${I.a && I.a.length ? `<div class="rel"><span class="lab">${t.ant}</span>${chips(I.a, " ant")}</div>` : ""}
+      <div class="more"></div>${exs || own ? `<div class="exs">${exs}${own}</div>` : ""}</li>`;
+  }
+  async function draw() {
+    const t = T(), me = A.nick(), Lst = list(), pend = (() => { try { return JSON.parse(localStorage.getItem("sd_basket") || "[]").length } catch (e) { return 0 } })();
     document.title = `${t.t} · Sprich Deutsch`; $("h1").textContent = "🧺 " + t.t; $("sub").textContent = t.sub;
     $("gate").innerHTML = me ? "" : `<div class="card gate"><p>${t.gate}</p><button class="btn main" data-a="in">${t.in}</button><button class="btn" data-a="reg">${t.reg}</button></div>`;
     $("pend").innerHTML = pend ? `<div class="pend">${t.pend(pend)}</div>` : "";
     document.querySelectorAll("[data-a=in]").forEach(b => b.onclick = () => A.open("login"));
     document.querySelectorAll("[data-a=reg]").forEach(b => b.onclick = () => A.open("reg"));
-    if (!me) { $("bar").hidden = true; $("out").innerHTML = ""; return }
-    const langs = [...new Set(L.map(o => o.tl))], view = L.map((o, i) => [o, i]).filter(([o]) => !tl || o.tl === tl).reverse();
+    if (!me) { $("bar").hidden = $("bar2").hidden = true; $("out").innerHTML = ""; return }
+    const langs = [...new Set(Lst.map(o => o.tl))]; if (tl && !langs.includes(tl)) tl = "";
+    const items = Lst.map((o, i) => [o, i]).filter(([o]) => !tl || o.tl === tl).reverse();
     const ex = X && X.L();
-    $("bar").hidden = !L.length;
-    $("bar").innerHTML = `${langs.length > 1 ? `<div class="tabs"><button class="${tl ? "" : "on"}" data-tl="">${t.all} ${L.length}</button>${langs.map(l => `<button class="${tl === l ? "on" : ""}" data-tl="${l}">${l === "en" ? "🇬🇧" : "🇩🇪"} ${L.filter(o => o.tl === l).length}</button>`).join("")}</div>` : `<b>${L.length}</b>`}
-      <span class="sp"></span>${ex ? `<button class="btn" data-x="copy">📋 ${ex.copy}</button><button class="btn" data-x="pdf">⬇️ ${ex.pdf}</button><button class="btn" data-x="prn">🖨 ${ex.prn}</button>` : ""}<button class="btn main" data-x="learn">🧭 ${t.learn}</button>`;
-    $("out").innerHTML = !L.length ? `<div class="card empty">${t.empty}</div>` : `<div class="head"><span>${t.w}</span><span>${t.tr}</span><span>${t.ex}</span><span></span></div><ul class="list">${view.map(([o, i]) =>
-      `<li class="row"><div class="w" lang="${o.tl}"><b>${esc(o.w)}</b>${langs.length > 1 ? `<i>${o.tl.toUpperCase()}</i>` : ""}${o.lem && o.lem.toLowerCase() !== o.w.toLowerCase() ? `<small>${esc(o.lem)}</small>` : ""}</div>
-       <div class="tr${tr(o) ? "" : " none"}">${esc(tr(o) || "—")}</div><div class="ex" lang="${o.tl}">${esc(o.ex || "")}</div>
-       <div class="act"><button data-say="${i}" title="${t.say}" aria-label="${t.say}">🔊</button><button class="del" data-del="${i}" title="${t.del}" aria-label="${t.del}">✕</button></div></li>`).join("")}</ul>`;
+    $("bar").hidden = !Lst.length; $("bar2").hidden = !Lst.length;
+    $("bar").innerHTML = `${langs.length > 1 ? `<div class="tabs"><button class="${tl ? "" : "on"}" data-tl="">${t.all} ${Lst.length}</button>${langs.map(l => `<button class="${tl === l ? "on" : ""}" data-tl="${l}">${l === "en" ? "🇬🇧" : "🇩🇪"} ${Lst.filter(o => o.tl === l).length}</button>`).join("")}</div>` : `<b>${Lst.length}</b>`}
+      <span class="sp"></span>${ex ? `<button class="btn" data-x="copy">📋 ${ex.copy}</button><button class="btn" data-x="pdf">⬇️ ${ex.pdf}</button><button class="btn" data-x="prn">🖨 ${ex.prn}</button>` : ""}<button class="btn" data-x="learn">🧭 ${t.learn}</button>`;
+    $("bar2").innerHTML = `<span class="lab">${t.group}</span><div class="tabs">${[["list", t.gList], ["theme", t.gTheme], ["level", t.gLevel]].map(([k, n]) => `<button class="${view === k ? "on" : ""}" data-v="${k}">${n}</button>`).join("")}</div>`;
     document.querySelectorAll("[data-tl]").forEach(b => b.onclick = () => { tl = b.dataset.tl; draw() });
-    document.querySelectorAll("[data-say]").forEach(b => b.onclick = () => play(L[+b.dataset.say]));
+    document.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { view = b.dataset.v; LS("sd_bk_view", view); draw() });
+    if (!Lst.length) { $("out").innerHTML = `<div class="card empty">${t.empty}</div>`; return }
+    if (!INFO.size) $("msg").textContent = t.load;
+    const infos = await Promise.all(items.map(([o]) => infoOf(o))); $("msg").textContent = "";
+    const G = new Map(); items.forEach(([o, i], n) => { const k = grpKey(o, infos[n]); if (!G.has(k)) G.set(k, []); G.get(k).push([o, i, infos[n]]) });
+    const keys = [...G.keys()].sort((a, b) => grpOrder(a) - grpOrder(b));
+    $("out").innerHTML = keys.map(k => { const g = G.get(k), lr = g.filter(([o]) => o.lp && o.lp.b && !isDue(o)).length, du = g.filter(([o]) => isDue(o)).length;
+      return `<section class="grp" data-g="${esc(k)}"><div class="gh"><h3>${grpName(k)}<small>${g.length}</small></h3><span class="st">${lr ? t.learnedN(lr) : ""}${lr && du ? " · " : ""}${du ? t.dueN(du) : ""}</span><span class="sp"></span>
+        ${Lst.filter(o => o.tl === g[0][0].tl).length >= 3 ? `<button class="btn now" data-now="${esc(k)}">${t.now}</button>` : `<span class="few">${t.few}</span>`}</div>
+        <ul class="list">${g.map(([o, i, I]) => rowHtml(o, i, I)).join("")}</ul></section>` }).join("");
+    document.querySelectorAll("[data-say]").forEach(b => b.onclick = () => play(Lst[+b.dataset.say]));
+    document.querySelectorAll("[data-sx]").forEach(b => b.onclick = () => speak(b.dataset.sx, b.dataset.tl));
     document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { const l = list(); l.splice(+b.dataset.del, 1); setList(l); draw() });
-    const rows = () => view.map(([o]) => ({ w: label(o), tr: tr(o), ex: o.ex || "", tl: o.tl }));
+    document.querySelectorAll("[data-rel]").forEach(b => b.onclick = async () => {        // синоним / антоним → его пример
+      const row = b.closest(".row"), o = Lst[+row.dataset.i], w = b.dataset.rel, I = await wkGet(o.tl, w.toLowerCase()), e = I && I.e && I.e[0], L = L1();
+      row.querySelector(".more").innerHTML = `<b lang="${o.tl}">${esc(w)}</b>${I && I.v ? ` <span class="lv ${I.v}">${I.v}</span>` : ""} — ${esc(b.title)}<br>` +
+        (e ? `<span lang="${o.tl}">${esc(e[0])}</span>${e[L === "ru" ? 1 : 2] ? ` <span style="color:var(--mute)">— ${esc(e[L === "ru" ? 1 : 2])}</span>` : ""}` : `<span style="color:var(--mute)">${T().noEx}</span>`);
+      playWord(w, o.tl) });
+    document.querySelectorAll("[data-now]").forEach(b => b.onclick = () => learnSetup(G.get(b.dataset.now), b.dataset.now));
+    const rows = () => items.map(([o]) => ({ w: label(o), tr: tr(o), ex: o.ex || "", tl: o.tl }));
     const say = m => { $("msg").textContent = m; clearTimeout(say.t); say.t = setTimeout(() => $("msg").textContent = "", 5000) };
     const q = s => document.querySelector(`[data-x=${s}]`);
     if (q("copy")) q("copy").onclick = async () => say(await X.copy(X.text("🧺 " + t.t, rows())) ? ex.copied : ex.noCopy);
     if (q("pdf")) q("pdf").onclick = async () => { if (busy) return; busy = true; say(ex.making); try { await X.pdf(t.t, rows()); say(ex.saved) } catch (e) { say(ex.noPdf) } busy = false };
     if (q("prn")) q("prn").onclick = () => X.print(t.t, rows());
     if (q("learn")) q("learn").onclick = () => { let box = []; try { box = JSON.parse(localStorage.getItem("wr_inbox") || "[]") } catch (e) { }
-      view.forEach(([o]) => { const w = o.lem || o.w; if (!box.some(b => b.tl === o.tl && b.w.toLowerCase() === w.toLowerCase())) box.push({ w, tl: o.tl, ex: o.ex || "", at: Date.now() }) });
-      localStorage.setItem("wr_inbox", JSON.stringify(box)); say(t.toTr(view.length)); setTimeout(() => location.href = "words/#/own/pick", 700) };
+      items.forEach(([o]) => { const w = head(o); if (!box.some(b => b.tl === o.tl && b.w.toLowerCase() === w.toLowerCase())) box.push({ w, tl: o.tl, ex: o.ex || "", at: Date.now() }) });
+      localStorage.setItem("wr_inbox", JSON.stringify(box)); say(t.toTr(items.length)); setTimeout(() => location.href = "words/#/own/pick", 700) };
   }
+
+  /* ---------- 🎯 Учи тут і зараз ----------
+     Слова группы по 3: знакомство (слово, перевод, пример) → 3 задания на каждое вперемешку: что значит (выбор), как это по-немецки (выбор)
+     или пропуск в примере, напиши слово. Ошибка — задание вернётся позже. Все 3 верно — слово выучено (lp.b + 1, повторить через 1/3/7/21/60 дней). */
+  const box = $("learn"); let S = null;
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a };
+  const norm = s => String(s || "").trim().replace(/^(der|die|das|the|to|a|an)\s+/i, "").toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[’']/g, "'").replace(/[.!?]+$/, "");
+  const lev = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length] };
+  function learnSetup(group, gk) {
+    const t = T(), ws = group.map(([o, i, I]) => ({ o, i, I })).filter(x => x.o.tl === group[0][0].tl);
+    const pick = ws.slice().sort((a, b) => (isDue(b.o) - isDue(a.o)) || ((!a.o.lp || !a.o.lp.b ? 0 : 1) - (!b.o.lp || !b.o.lp.b ? 0 : 1)) || ((a.o.lp ? a.o.lp.at : 0) - (b.o.lp ? b.o.lp.at : 0)));
+    const sizes = [5, 10, 15].filter(n => n < pick.length); let n = Math.min(pick.length, sizes.length ? sizes[0] : pick.length);
+    $("lib").hidden = true; box.hidden = false; scrollTo({ top: box.offsetTop - 90, behavior: "smooth" });
+    const drawS = () => { box.innerHTML = `<div class="lhd"><b>${t.now.replace(/^🎯\s*/, "🎯 ")} · ${grpName(gk)}</b><span class="sp"></span><button class="x" data-q title="${t.close}" aria-label="${t.close}">✕</button></div>
+      <p class="big2">${t.how}</p><div class="cnt">${sizes.map(k => `<button class="${k === n ? "on" : ""}" data-n="${k}">${k}</button>`).join("")}<button class="${n === pick.length ? "on" : ""}" data-n="${pick.length}">${t.allW(pick.length)}</button></div>
+      <div class="nav"><button class="btn now" data-go>${t.start}</button></div>`;
+      box.querySelectorAll("[data-n]").forEach(b => b.onclick = () => { n = +b.dataset.n; drawS() });
+      box.querySelector("[data-q]").onclick = learnClose; box.querySelector("[data-go]").onclick = () => learnStart(pick.slice(0, n), gk, ws) };
+    drawS();
+  }
+  function learnClose() { box.hidden = true; box.innerHTML = ""; S = null; $("lib").hidden = false; draw() }
+  function learnStart(words, gk, pool) {
+    const W = words.map(x => { const ex = (x.I.e || []).find(e => gapOf(e[0], x.o)) || null;
+      return { ...x, h: head(x.o), tr: tr(x.o), ex, need: ["tr", ex ? "gap" : "rev", "type"], ok: new Set(), err: 0 } }).filter(w => w.tr);
+    const Q = []; for (let i = 0; i < W.length; i += 3) { const ch = W.slice(i, i + 3); ch.forEach(w => Q.push({ k: "intro", w }));
+      const tasks = []; ch.forEach(w => w.need.forEach(k => tasks.push({ k, w }))); Q.push(...spread(tasks)) }
+    S = { W, Q, pos: 0, gk, pool: pool || W, total: Q.length };
+    step();
+  }
+  function spread(tasks) {        // вперемешку, но одно слово не два раза подряд
+    const out = [], rest = shuffle(tasks.slice());
+    while (rest.length) { const last = out[out.length - 1]; let j = rest.findIndex(t => !last || t.w !== last.w); if (j < 0) j = 0; out.push(rest.splice(j, 1)[0]) }
+    return out;
+  }
+  function gapOf(s, o) {          // где в примере само слово (любая форма)
+    const h = head(o).toLowerCase(), w = o.w.toLowerCase(), stem = h.replace(/(en|n|e)$/, "").slice(0, Math.max(3, h.length - 3));
+    const m = [...s.matchAll(/[A-Za-zÄÖÜäöüßÀ-ÖØ-öø-ÿ]+/g)].find(x => { const t = x[0].toLowerCase(); return t === h || t === w || (stem.length >= 3 && t.startsWith(stem) && t.length <= h.length + 4) });
+    return m ? { a: m.index, b: m.index + m[0].length, t: m[0] } : null;
+  }
+  function distract(w, field, n) {    // неправильные варианты: другие слова группы, потом вся Корзинка, потом синонимы/антонимы
+    const val = x => field === "tr" ? first(x.tr || tr(x.o)) : head(x.o), right = field === "tr" ? first(w.tr) : w.h, out = [];
+    const cand = shuffle(S.W.filter(x => x !== w)).concat(shuffle(S.pool.filter(x => !S.W.includes(x)))).concat(shuffle(list().filter(o => o.tl === w.o.tl).map(o => ({ o, tr: tr(o) }))));
+    for (const x of cand) { const v = val(x); if (v && norm(v) !== norm(right) && !out.some(y => norm(y) === norm(v))) out.push(v); if (out.length >= n) break }
+    if (out.length < n) for (const s of [...(w.I.a || []), ...(w.I.s || [])]) { const v = field === "tr" ? first(s[L1() === "ru" ? 1 : 2]) : s[0]; if (v && norm(v) !== norm(right) && !out.includes(v)) out.push(v); if (out.length >= n) break }
+    return out;
+  }
+  function step() {
+    const t = T(); if (!S) return;
+    if (S.pos >= S.Q.length) return finish();
+    const q = S.Q[S.pos], w = q.w, L = L1(), o = w.o;
+    const hd = `<div class="lhd"><b>${t.now.replace(/^🎯\s*/, "🎯 ")} · ${grpName(S.gk)}</b><span class="sp"></span><button class="x" data-q title="${t.close}" aria-label="${t.close}">✕</button></div>
+      <div class="prog"><i style="width:${Math.round(100 * S.pos / S.Q.length)}%"></i></div>`;
+    const exHtml = e => e ? `<div class="ex" lang="${o.tl}"><button data-sx title="${t.say}">🔊</button><span>${esc(e[0])}${e[L === "ru" ? 1 : 2] ? `<small>${esc(e[L === "ru" ? 1 : 2])}</small>` : ""}</span></div>` : "";
+    let body = "", answer = null, field = null;
+    if (q.k === "intro") {
+      const e = w.ex || (w.I.e || [])[0] || (o.ex ? [o.ex, "", ""] : null);
+      body = `<div class="intro"><p class="q">${t.newW}${w.I.v ? ` · <span class="lv ${w.I.v}">${w.I.v}</span>` : ""}</p><p class="big" lang="${o.tl}">${esc(w.h)}<button class="say" data-sw title="${t.say}">🔊</button></p>
+        <p class="tr">${esc(w.tr)}</p>${w.I.s && w.I.s.length ? `<p class="hint">${t.syn}: ${w.I.s.slice(0, 3).map(s => `<span lang="${o.tl}">${esc(s[0])}</span>`).join(", ")}</p>` : ""}
+        ${w.I.a && w.I.a.length ? `<p class="hint">${t.ant}: ${w.I.a.slice(0, 2).map(s => `<span lang="${o.tl}">${esc(s[0])}</span> (${esc(first(s[L === "ru" ? 1 : 2]))})`).join(", ")}</p>` : ""}
+        <div class="exs">${exHtml(e)}</div><div class="nav"><button class="btn now" data-next>${t.know}</button></div></div>`;
+      box.innerHTML = hd + body; bindCommon(o, e); setTimeout(() => play(o), 250);
+      box.querySelector("[data-next]").onclick = () => { S.pos++; step() }; box.querySelector("[data-next]").focus(); return;
+    }
+    if (q.k === "tr") { answer = first(w.tr); field = "tr";
+      body = `<p class="q">${t.qTr}</p><p class="big" lang="${o.tl}">${esc(w.h)}<button class="say" data-sw title="${t.say}">🔊</button></p>` }
+    if (q.k === "rev") { answer = w.h; field = "w";
+      body = `<p class="q">${o.tl === "en" ? t.qRevEn : t.qRev}</p><p class="big2">${esc(w.tr)}</p>` }
+    if (q.k === "gap") { const g = gapOf(w.ex[0], o); answer = g.t; field = "gap";
+      body = `<p class="q">${t.qGap}</p><p class="gap" lang="${o.tl}">${esc(w.ex[0].slice(0, g.a))}<u>${"\u2002".repeat(Math.max(4, g.t.length))}</u>${esc(w.ex[0].slice(g.b))}</p>${w.ex[L === "ru" ? 1 : 2] ? `<p class="hint">${esc(w.ex[L === "ru" ? 1 : 2])}</p>` : `<p class="hint">${esc(w.tr)}</p>`}` }
+    if (q.k === "type") { answer = w.h;
+      body = `<p class="q">${t.qType}</p><p class="big2">${esc(w.tr)}</p>
+        <div class="inp"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" lang="${o.tl}"><button class="btn now" data-chk>${t.check}</button></div>
+        ${o.tl === "de" ? `<div class="uml">${["ä", "ö", "ü", "ß"].map(c => `<button data-c="${c}">${c}</button>`).join("")}</div>` : ""}` }
+    let opts = null;
+    if (field) { const wrong = distract(w, field === "tr" ? "tr" : "w", 2);
+      if (wrong.length < 1) { q.orig = q.orig || q.k; q.k = "type"; return step() }
+      if (field === "gap") { opts = shuffle([answer, ...wrong.map(x => x)]) } else opts = shuffle([answer, ...wrong]);
+      body += `<div class="opts">${opts.map((v, n) => `<button data-o="${n}" lang="${field === "tr" ? "" : o.tl}">${esc(v)}</button>`).join("")}<button data-o="-1" style="min-height:42px;font-size:14px;color:var(--mute)">${t.skip}</button></div>` }
+    box.innerHTML = hd + body + `<p class="fb" aria-live="polite"></p><div class="nav" hidden><button class="btn now" data-next>${t.next}</button></div>`;
+    bindCommon(o, w.ex);
+    if (q.k === "tr") setTimeout(() => play(o), 200);
+    const fb = box.querySelector(".fb"), nav = box.querySelector(".nav");
+    const done = (ok, msg) => {
+      fb.className = "fb " + (ok ? "good" : "bad"); fb.innerHTML = msg; nav.hidden = false; box.querySelector("[data-next]").focus();
+      if (ok) { w.ok.add(q.k); if (q.orig) w.ok.add(q.orig); if (q.k !== "tr") play(o) } else { w.err++; S.Q.splice(Math.min(S.Q.length, S.pos + 3 + Math.floor(Math.random() * 2)), 0, { k: q.k, w }) }
+      box.querySelectorAll(".opts button,#ans,[data-chk],.uml button").forEach(b => b.disabled = true);
+    };
+    box.querySelector("[data-next]").onclick = () => { S.pos++; step() };
+    if (opts) box.querySelectorAll("[data-o]").forEach(b => b.onclick = () => { const n = +b.dataset.o, ok = n >= 0 && opts[n] === answer;
+      box.querySelectorAll("[data-o]").forEach(x => { if (+x.dataset.o >= 0 && opts[+x.dataset.o] === answer) x.classList.add("good") }); if (!ok && n >= 0) b.classList.add("bad");
+      done(ok, ok ? t.good[Math.floor(Math.random() * t.good.length)] : `${t.bad} <b lang="${field === "tr" ? "" : o.tl}">${esc(answer)}</b>`) });
+    if (q.k === "type") { const inp = box.querySelector("#ans"); setTimeout(() => inp.focus(), 50);
+      box.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { const p = inp.selectionStart || inp.value.length; inp.value = inp.value.slice(0, p) + b.dataset.c + inp.value.slice(inp.selectionEnd || p); inp.focus(); inp.setSelectionRange(p + 1, p + 1) });
+      const chk = () => { const v = inp.value.trim(); if (!v) return; const a = norm(v), b = norm(answer), d = lev(a, b);
+        const capBad = o.tl === "de" && /^[A-ZÄÖÜ]/.test(answer) && /^[a-zäöüß]/.test(v.replace(/^(der|die|das)\s+/i, ""));
+        if (a === b) { inp.classList.add("good"); done(true, capBad ? `${t.cap} <b lang="${o.tl}">${esc(answer)}</b>` : t.good[Math.floor(Math.random() * t.good.length)]) }
+        else if (d === 1 && b.length >= 5) { inp.classList.add("good"); done(true, `${t.typo} <b lang="${o.tl}">${esc(answer)}</b>`) }
+        else { inp.classList.add("bad"); done(false, `${t.bad} <b lang="${o.tl}">${esc(answer)}</b>`) } };
+      box.querySelector("[data-chk]").onclick = chk; inp.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); if (nav.hidden) chk(); else box.querySelector("[data-next]").click() } } }
+  }
+  function bindCommon(o, e) {
+    box.querySelector("[data-q]").onclick = () => { saveProgress(); learnClose() };
+    const sw = box.querySelector("[data-sw]"); if (sw) sw.onclick = () => play(o);
+    const sx = box.querySelector("[data-sx]"); if (sx && e) sx.onclick = () => speak(e[0], o.tl);
+  }
+  /* выучено = все задания слова верно в этой тренировке */
+  function saveProgress() {
+    if (!S) return 0; const l = list(); let n = 0;
+    S.W.forEach(w => { if (w.need.every(k => w.ok.has(k)) && !w.saved) { const o = l.find(x => x.tl === w.o.tl && x.w.toLowerCase() === w.o.w.toLowerCase());
+      if (o) { const b = o.lp && o.lp.b ? (isDue(o) || Date.now() - o.lp.at > 864e5 ? o.lp.b + 1 : o.lp.b) : 1; o.lp = { b: Math.min(5, b), at: Date.now() }; w.saved = 1; n++ } } });
+    if (n) setList(l); return n;
+  }
+  function finish() {
+    const t = T(); saveProgress();
+    const learned = S.W.filter(w => w.need.every(k => w.ok.has(k))), errs = S.W.filter(w => w.err);
+    box.innerHTML = `<div class="lhd"><b>${t.done}</b><span class="sp"></span><button class="x" data-q title="${t.close}" aria-label="${t.close}">✕</button></div>
+      <div class="prog"><i style="width:100%"></i></div><p class="big2">🎉 ${t.res(learned.length, S.W.length)}</p><p class="hint">${t.saved}</p>
+      ${errs.length ? `<p class="q">${t.errs}</p><ul class="sum">${errs.map(w => `<li class="bad"><b lang="${w.o.tl}">${esc(w.h)}</b> — ${esc(w.tr)}</li>`).join("")}</ul>` : ""}
+      <div class="nav" style="flex-wrap:wrap">${errs.length ? `<button class="btn" data-again>${t.again}</button>` : ""}<button class="btn" data-more>${t.more}</button><button class="btn now" data-back>${t.back}</button></div>`;
+    box.querySelector("[data-q]").onclick = learnClose; box.querySelector("[data-back]").onclick = learnClose;
+    const pool = S.pool, gk = S.gk;
+    if (box.querySelector("[data-again]")) box.querySelector("[data-again]").onclick = () => learnStart(errs.map(w => ({ o: w.o, i: w.i, I: w.I })), gk, pool);
+    box.querySelector("[data-more]").onclick = () => { const used = new Set(S.W.map(w => w.o)); const rest = pool.filter(x => !used.has(x.o));
+      learnSetup((rest.length >= 3 ? rest : pool).map(x => [x.o, x.i, x.I]), gk) };
+  }
+
   draw();
   if (A.nick()) { $("msg").textContent = list().length ? "" : T().load;
-    A.data(["basket"]).then(d => { $("msg").textContent = ""; if (d && d.basket) localStorage.setItem("sd_saved", d.basket); draw() }).catch(() => { $("msg").textContent = "" }) }
-  addEventListener("sd-acc-data", draw);
-  addEventListener("storage", e => { if (e.key === "sd_saved" || e.key === "sd_basket") draw() });
+    A.data(["basket"]).then(d => { $("msg").textContent = ""; if (d && d.basket) localStorage.setItem("sd_saved", d.basket); if (!S) draw() }).catch(() => { $("msg").textContent = "" }) }
+  addEventListener("sd-acc-data", () => { if (!S) draw() });
+  addEventListener("storage", e => { if ((e.key === "sd_saved" || e.key === "sd_basket") && !S) draw() });
   try { speechSynthesis.getVoices() } catch (e) { }
 });
 </script>

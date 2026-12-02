@@ -5,6 +5,8 @@
 #   ru2uk.json     — русское слово → украинское: Apertium rus-ukr (GPL, только пары слов) + совпадения значений в en.wiktionary
 #   de-ru.sqlite3, en-ru.sqlite3 — WikDict (CC BY-SA), запасной русский перевод
 #   lookups/       — таблицы лемм spaCy (spacy-lookups-data, MIT): форма → лемма
+#   synant.json    — синонимы/антонимы основного значения и короткие примеры (de.wiktionary; en.wiktionary + WordNet) — для tools/wk_build.py
+#   tatoeba/       — предложения Tatoeba (CC BY 2.0 FR) de/en с переводами ru/uk — примеры для tools/wk_build.py
 #   python3 tools/tr_sources.py [папка]      (~1,3 ГБ скачивания, ~3 мин разбора)
 import gzip, json, os, re, sys, collections, unicodedata, subprocess, zipfile, glob
 S = sys.argv[1] if len(sys.argv) > 1 else "/tmp/trsrc"; os.makedirs(S, exist_ok=True)
@@ -82,3 +84,60 @@ for m in re.finditer(r"<p>\s*<l>(.*?)</l>\s*<r>(.*?)</r>\s*</p>", dix, re.S):
 r2u = {a: c.most_common(1)[0][0] for a, c in co.items()}
 r2u.update(ap)
 json.dump(r2u, open(os.path.join(S, "ru2uk.json"), "w"), ensure_ascii=False); print("ru→uk:", len(r2u), "(Apertium", len(ap), ")")
+
+# 5. синонимы, антонимы, примеры
+out = {"de": {}, "en": {}}
+def short(t): return t and 3 <= len(t.split()) <= 14 and len(t) <= 110 and not re.search(r"[\[\]{}|<>]|\bhttp", t)
+s1 = lambda x: re.split(r"[,\-–—]", str(x.get("sense_index") or "1").replace(" ", ""))[0] in ("1", "")
+for line in gzip.open(os.path.join(S, "dewikt.jsonl.gz"), "rt"):
+    if '"de"' not in line: continue
+    try: o = json.loads(line)
+    except Exception: continue
+    if o.get("lang_code") != "de" or not o.get("word") or o.get("pos") in ("name", "abbrev", "phrase", "proverb"): continue
+    syn = [s["word"] for s in o.get("synonyms") or [] if s.get("word") and " " not in s["word"] and s1(s)][:8]
+    ant = [s["word"] for s in o.get("antonyms") or [] if s.get("word") and " " not in s["word"] and s1(s)][:6]
+    ex = [e["text"] for s in (o.get("senses") or [])[:2] for e in s.get("examples") or [] if not e.get("ref") and short(e.get("text"))][:3]
+    if syn or ant or ex:
+        r = out["de"].setdefault(o["word"], {"s": [], "a": [], "e": []})
+        for k, v in (("s", syn), ("a", ant), ("e", ex)):
+            for x in v:
+                if x not in r[k] and x != o["word"]: r[k].append(x)
+try:
+    from nltk.corpus import wordnet as wn          # WordNet: curl …/nltk_data/gh-pages/packages/corpora/wordnet.zip → ~/nltk_data/corpora
+    wn.synsets("dog")
+except Exception: wn = None
+for line in gzip.open(os.path.join(S, "en_kaikki.jsonl.gz"), "rt"):
+    o = json.loads(line); w = o.get("word")
+    if not w or " " in w or o.get("pos") in ("name", "symbol", "character"): continue
+    ex = [e["text"] for s in (o.get("senses") or [])[:2] for e in s.get("examples") or [] if e.get("type") != "quotation" and not e.get("ref") and short(e.get("text"))][:3]
+    if ex:
+        r = out["en"].setdefault(w, {"s": [], "a": [], "e": []})
+        for x in ex:
+            if x not in r["e"]: r["e"].append(x)
+for w in (set(list(out["en"].keys()) + [l for l in wn.all_lemma_names() if "_" not in l and l.isalpha()]) if wn else []):
+    ss = wn.synsets(w)
+    if not ss: continue
+    cnt = {}
+    for s in ss:
+        for l in s.lemmas():
+            if l.name().lower() == w.lower(): cnt[s.pos().replace("s", "a")] = cnt.get(s.pos().replace("s", "a"), 0) + l.count() + .1
+    mp = max(cnt, key=cnt.get) if cnt else ss[0].pos()
+    ss = [s for s in ss if s.pos().replace("s", "a") == mp]
+    syn, ant = [], []
+    for s in ss[:1]:
+        for l in s.lemmas():
+            n = l.name()
+            if "_" not in n and n.lower() != w.lower() and n not in syn: syn.append(n)
+            for a in l.antonyms():
+                if l.name().lower() == w.lower() and "_" not in a.name() and a.name() not in ant: ant.append(a.name())
+    if syn or ant:
+        r = out["en"].setdefault(w, {"s": [], "a": [], "e": []}); r["s"] = syn[:8]; r["a"] = ant[:6]
+json.dump(out, open(os.path.join(S, "synant.json"), "w"), ensure_ascii=False)
+print("синонимы/антонимы:", {k: len(v) for k, v in out.items()})
+
+# 6. Tatoeba
+T = os.path.join(S, "tatoeba"); os.makedirs(T, exist_ok=True)
+for f in ("deu/deu_sentences", "eng/eng_sentences", "rus/rus_sentences", "ukr/ukr_sentences", "deu/deu-rus_links", "deu/deu-ukr_links", "eng/eng-rus_links", "eng/eng-ukr_links"):
+    p = os.path.join(T, os.path.basename(f) + ".tsv.bz2")
+    if not os.path.exists(p): subprocess.run(["curl", "-sL", "-m", "1200", "-o", p, f"https://downloads.tatoeba.org/exports/per_language/{f}.tsv.bz2"], check=True)
+print("Tatoeba: готово")
