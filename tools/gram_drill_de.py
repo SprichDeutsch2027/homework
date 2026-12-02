@@ -817,3 +817,7 @@ o|Ruf|mich doch mal an!|1
 o|Was|machst du denn hier?|4
 o|Das|ist ja eine Überraschung!|2"""),
 }
+
+# новые грани и исключения (A1 — с 02.12.2026): tools/gram_drill_de_plus.py
+from gram_drill_de_plus import merge as _merge_plus
+_merge_plus(DRILL_DE)

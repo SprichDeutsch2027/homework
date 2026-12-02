@@ -56,6 +56,25 @@ const GDX = {
         go: "Проверить", left: "без ответа", fix: "Правильно", facets: "Грани правила", res: "Результат", quick: "Быстрый тест · 5", hint: "тапни слово, чтобы вернуть его обратно", nextD: "Тренировка следующей темы →", toTopic: "← К теме", extra: "лишнее слово", best: "лучший" } };
 const gdT = () => GDX[grL()] || GDX.uk;
 const gdBest = () => { try { return JSON.parse(localStorage.getItem("gram_drill_" + grTL()) || "{}") } catch (e) { return {} } };
+/* Тренировка на один раз: если заданий много — каждая грань хотя бы раз, грани с ошибками прошлого раза — ещё раз,
+   всего 12–20 заданий (около половины «впиши», по четверти «найди ошибку» и «собери»); «Ещё раз» даёт новый набор */
+const gdFacs = () => { try { return JSON.parse(localStorage.getItem("gram_fac_" + grTL()) || "{}") } catch (e) { return {} } };
+function gdPick(t) {
+  const all = t.drill, nF = (t.facets || []).length, LIM = Math.min(20, Math.max(12, nF + 5));
+  if (all.length <= LIM) return all;
+  const fac = d => d[0] === "o" ? d[3] : d[4], last = gdFacs()[t.id] || [], pool = gdShuf(all.map((d, i) => i)), pick = new Set();
+  const want = { g: Math.round(LIM * .5), e: Math.round(LIM * .25) }; want.o = LIM - want.g - want.e;
+  const cnt = k => [...pick].filter(i => all[i][0] === k).length;
+  const take = ok => { for (const i of pool) { if (pick.size >= LIM) return false; if (!pick.has(i) && ok(all[i])) { pick.add(i); return true } } return false };
+  for (let f = 0; f < nF && pick.size < LIM; f++) {
+    const ks = ["g", "e", "o"].sort((a, b) => cnt(a) / want[a] - cnt(b) / want[b]);
+    for (const k of ks) if (take(d => fac(d) === f && d[0] === k)) break;
+  }
+  last.forEach((r, f) => { if (r && r[1] && r[0] < r[1]) take(d => fac(d) === f) });
+  for (const k of ["g", "e", "o"]) while (pick.size < LIM && cnt(k) < want[k] && take(d => d[0] === k));
+  while (pick.size < LIM && take(() => true));
+  return gdShuf([...pick]).map(i => all[i]);
+}
 const gdNorm = s => String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/ß/g, "ss").replace(/\s+/g, " ").replace(/[.!?,;]+$/, "").trim();
 const gdShuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]] } return a };
 const gdTok = w => w.replace(/^[.,!?;:—–«»„“”"()]+|[.,!?;:—–«»„“”"()]+$/g, "");
@@ -80,7 +99,7 @@ async function viewGramDrill(id) {
   const T = grT(), D = gdT(), tl = grTL(), data = await grLoad(tl), k = data.findIndex(t => t.id === id), t = data[k];
   if (!t || !t.drill) { location.hash = "#/gram"; return }
   const lg = grL(), [A, B] = t.cast, F = t.facets || [];
-  const G = t.drill.filter(d => d[0] === "g"), E = t.drill.filter(d => d[0] === "e"), O = t.drill.filter(d => d[0] === "o");
+  const DR = gdPick(t), G = DR.filter(d => d[0] === "g"), E = DR.filter(d => d[0] === "e"), O = DR.filter(d => d[0] === "o");
   const Q = t.quiz.map(q => { const o = gdShuf(q[1].map((x, n) => [x, n])); return [q[0], o.map(x => x[0]), o.findIndex(x => x[1] === q[2]), q[3], q[4]] });
   const total = G.length + Q.length + E.length + O.length, best = gdBest()[id];
   const rule = f => F[f] ? `<b>${esc(F[f][0])}</b> — ${esc(lg === "ru" ? F[f][1] : F[f][2])}` : "";
@@ -145,6 +164,7 @@ async function viewGramDrill(id) {
       why($(`#go${i} .gdw`), ok, `${ok ? "" : `${D.fix}: <b>${esc(d[1] + " " + d[2])}</b> · `}${rule(d[3])} ${sayBtn(d)}`);
     });
     const kb = $("#gdkeys"); if (kb) kb.remove();
+    const fa = gdFacs(); fa[id] = fs; try { localStorage.setItem("gram_fac_" + tl, JSON.stringify(fa)) } catch (e) { }
     const b = gdBest(); if (!b[id] || sc > b[id][0]) { b[id] = [sc, total]; try { localStorage.setItem("gram_drill_" + tl, JSON.stringify(b)) } catch (e) { } }
     const nx = data[k + 1], pc = sc / total;
     $("#gdgo").remove();
