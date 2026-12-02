@@ -3,7 +3,9 @@
    Источники разбора по очереди:
      1) готовый разбор предложений сайта — words/data/sx/<язык>/sXX.json (tools/sx_build.py; разборы делает навык урока / tools/sx/INSTRUCTIONS.md);
      2) свой языковой сервер (SX_API в site.js, tools/api/worker.js) — если адрес задан;
-     3) разбор по правилам здесь же (sxRules): спрягаемый глагол и его место, рамка, придаточное, вопрос, повелительное, инверсия, nicht, TeKaMoLo;
+     3) свой разборщик Sprich-Kern (parse.js + words/data/kern, HANDOFF 28): нейросеть, обученная на UD, + правила полей → блоки; признаки и темы — kernFacts;
+        если отвечает языковой сервер — от него перевод, варианты и упражнения, а блоки остаются наши;
+     4) разбор по правилам здесь же (sxRules), если parse.js не загрузился: спрягаемый глагол и его место, рамка, придаточное, вопрос, повелительное, инверсия, nicht, TeKaMoLo;
         темы Грамматики по признакам; варианты — перестановка (инверсия) и вопрос; перевод — встроенный переводчик Chrome, если он есть.
    Тренировка: собрать это предложение из блоков → упражнения разбора → задания банка Грамматики (words/data/gram) по найденным темам. */
 (() => {
@@ -12,7 +14,7 @@
   const T = {
     uk: { st: "Структура", va: "Варіанти", tr: "Тренування", close: "Закрити", say: "Послухати", lv: "Рівень", gram: "Граматика тут:",
           r: { K: "зв'язка", W: "питальне слово", S: "хто / що", V: "дієслово", E: "друга частина дієслова", O: "кого / що", T: "коли", C: "чому", M: "як", L: "де / куди", N: "заперечення", B: "сполучник", X: "", P: "" },
-          simple: "Простіше", complex: "Складніше", other: "Інакше", noTr: "Переклад тут недоступний", trBy: "переклад браузера", auto: "Розбір за правилами — може бути неточним",
+          simple: "Простіше", complex: "Складніше", other: "Інакше", noTr: "Переклад тут недоступний", trBy: "переклад браузера", auto: "Розбір за правилами — може бути неточним", kern: "Автоматичний розбір (Sprich-Kern) — може бути неточним",
           frag: "Це речення — завдання з пропуском. Спершу виконай його 🙂", err: "Це речення з завдання «знайди помилку» — розбір не показуємо, щоб не підказати відповідь 🙂",
           build: "Склади це речення", form: "Обери правильну форму слова", build2: "Склади речення", gap: "Встав пропущене", pick: "Обери правильне", err2: "Знайди помилку — торкнись неправильного слова", ord: "Розстав по порядку",
           check: "Перевірити", next: "Далі →", ok: ["Так!", "Правильно!", "Чудово!"], bad: "Правильно:", undo: "↶", more: "Ще вправи на цю тему →", done: n => `Готово! Правильно з першої спроби: ${n}`,
@@ -21,7 +23,7 @@
           wait: "⏳ Уточнюю розбір на мовному сервері…", api: "Розбір від мовного сервера — якщо щось не так, натисни ⚑" },
     ru: { st: "Структура", va: "Варианты", tr: "Тренировка", close: "Закрыть", say: "Послушать", lv: "Уровень", gram: "Грамматика здесь:",
           r: { K: "связка", W: "вопросительное слово", S: "кто / что", V: "глагол", E: "вторая часть глагола", O: "кого / что", T: "когда", C: "почему", M: "как", L: "где / куда", N: "отрицание", B: "союз", X: "", P: "" },
-          simple: "Проще", complex: "Сложнее", other: "Иначе", noTr: "Перевод здесь недоступен", trBy: "перевод браузера", auto: "Разбор по правилам — может быть неточным",
+          simple: "Проще", complex: "Сложнее", other: "Иначе", noTr: "Перевод здесь недоступен", trBy: "перевод браузера", auto: "Разбор по правилам — может быть неточным", kern: "Автоматический разбор (Sprich-Kern) — может быть неточным",
           frag: "Это предложение — задание с пропуском. Сначала выполни его 🙂", err: "Это предложение из задания «найди ошибку» — разбор не показываем, чтобы не подсказать ответ 🙂",
           build: "Собери это предложение", form: "Выбери правильную форму слова", build2: "Собери предложение", gap: "Вставь пропущенное", pick: "Выбери правильное", err2: "Найди ошибку — нажми на неправильное слово", ord: "Расставь по порядку",
           check: "Проверить", next: "Дальше →", ok: ["Да!", "Верно!", "Отлично!"], bad: "Правильно:", undo: "↶", more: "Ещё упражнения на эту тему →", done: n => `Готово! Верно с первой попытки: ${n}`,
@@ -204,6 +206,73 @@
     if (!gr.size) gr.add(tl === "de" ? "praesens" : "presentsimple");
     return { s, ch, gr: [...gr].slice(0, 4), facts, rule: 1 };
   }
+  /* ---------- свой разборщик (parse.js): блоки → признаки для объяснений и темы Грамматики ---------- */
+  let kP = null;
+  const kernGet = () => kP || (kP = new Promise(res => { if (window.sdParse) return res(window.sdParse);
+    const sc = document.createElement("script"); sc.src = BASE + "parse.js?v=1"; sc.onload = () => res(window.sdParse || null); sc.onerror = () => res(null); document.head.appendChild(sc) }));
+  async function sxKern(s, tl) {
+    const P = await kernGet(); if (!P) return null;
+    const a = await P.analyze(s, tl).catch(() => null); if (!a || !a.ch || !a.ch.some(c => c.r === "V")) return null;
+    const { facts, gr } = kernFacts(a.ch, s, tl);
+    return { s, ch: a.ch, gr, facts, rule: 1, kern: 1 };
+  }
+  function kernFacts(CH, s, tl) {
+    const R = W[tl], facts = [], gr = new Set(), st = s.trim();
+    // части: связка K, смена «придаточное / главное», запятая между двумя глаголами
+    const parts = []; let cur = [];
+    const push = () => { if (cur.length) parts.push(cur); cur = [] };
+    CH.forEach((c, i) => {
+      if (c.r === "K") { push(); return }
+      if (cur.length && !!cur[cur.length - 1].c !== !!c.c) push();
+      if (c.r === "P") { if (/^[,;:–—]$/.test(c.t) && cur.some(x => x.r === "V") && CH.slice(i + 1).some(x => x.r === "V" && !!x.c === !!c.c)) push(); return }
+      cur.push(c) });
+    push();
+    for (const cl of parts) {
+      const sub = !!cl[0].c, vi = cl.findIndex(x => x.r === "V"), vt = vi >= 0 ? cl[vi].t : "", e = cl.filter(x => x.r === "E").map(x => x.t), b = cl.find(x => x.r === "B");
+      const txt = cl.map(x => x.t).join(" ");
+      if (tl === "de") {
+        if (sub) { facts.push(["sub", b ? b.t : cl[0].t, vt]); const bw = (b ? b.t : "").split(" ").pop();
+          gr.add(/^(der|die|das|den|dem|deren|dessen|denen|welche[rsnm]?)$/i.test(bw) ? "relativ" : /^(wenn|als)$/i.test(bw) ? "wenn_als" : /^(ob|wo|was|wer|wie|wann|warum|welche[rsnm]?)$/i.test(bw) ? "indirekt" : "weil") }
+        else if (vi >= 0) {
+          if (vi === 0) { const q = /\?$/.test(st); facts.push([q ? "q1" : "imp", vt]); gr.add(q ? "fragen" : "imperativ") }
+          else { facts.push(["v2", vt, cl[0].t, cl[0].r]); if (cl[0].r === "W") gr.add("fragen") }
+        }
+        if (vi >= 0 && e.length) {
+          const et = e.join(" "), first = !sub && vi === 0;
+          if (R.modal.test(vt)) { facts.push(["modal", vt, et, first]); gr.add(/^(könnte|könntest|könnten)$/i.test(vt) ? "konj2" : "modal") }
+          else if (R.aux_h.test(vt) || R.aux_s.test(vt)) { facts.push(["perf", vt, et, first]); gr.add(/^(hatte|hattest|hatten|war|warst|waren)$/i.test(vt) ? "plusquam" : /^(hätte|wäre)/i.test(vt) ? "konj2_verg" : "perfekt") }
+          else if (R.aux_w.test(vt)) { const part = e.some(x => /(^ge\S*(t|en)$)|(\S+(iert)$)/.test(x.split(" ").pop()) && !/en$/.test(x) || /^ge.+en$/.test(x.split(" ").pop()));
+            facts.push([part ? "pass" : /^würd/i.test(vt) ? "konj2" : "fut", vt, et, first]); gr.add(part ? "passiv" : /^würd/i.test(vt) ? "konj2" : "futur") }
+          else if (e.length === 1 && W.de.sep.test(e[0])) { facts.push(["sep", vt, e[0]]); gr.add("trennbar") }
+          else if (e.some(x => /(^|\s)zu\s/i.test(x))) { facts.push(["zu", vt, et]); gr.add("zu_inf") }
+        }
+        if (/(^|\s)nicht(\s|$)/i.test(txt)) { facts.push(["nicht"]); gr.add("negation") }
+        if (/(^|\s)kein(e|en|em|er)?(\s|$)/i.test(txt)) gr.add("negation");
+      } else {
+        if (sub) { const bw = b ? b.t : cl[0].t; facts.push(["esub", bw]); gr.add(/^(who|which|that|where|whose)$/i.test(bw) ? "relative" : /^if$/i.test(bw) ? "cond1" : "presentsimple") }
+        else if (vi >= 0) {
+          if (vi === 0 || (cl[0].r === "W" && vi === 1 && R.aux.test(vt.split(/['’]/)[0] || vt))) facts.push(["eq", vt, e.join(" ")]); else facts.push(["svo", vt, cl[0].t]);
+          const v0 = vt.toLowerCase(), es = e.join(" ");
+          if (/^(do|does|did)(n['’]t)?$/.test(v0)) gr.add("do");
+          else if (/^(can|can['’]t|could|cannot)$/.test(v0)) gr.add("can");
+          else if (/^(must|should)$/.test(v0)) gr.add("obligation");
+          else if (/^(will|won['’]t)$/.test(v0) || /['’]ll$/.test(v0)) gr.add("future");
+          else if (/^(have|has|haven['’]t|hasn['’]t)$/.test(v0) && /(ed|en|wn|ne)$/.test(es)) gr.add("presperf");
+          else if (/^(am|is|are|was|were)$|['’](m|s|re)$/.test(v0) && /ing$/.test(es)) gr.add(/^(was|were)$/.test(v0) ? "pastcont" : "continuous");
+          else if (/^(am|is|are|was|were)$/.test(v0) && /(ed|en)$/.test(es)) gr.add("passive");
+          else if (/^(am|is|are|was|were|isn['’]t|aren['’]t)$|['’](m|s|re)$/.test(v0)) gr.add("tobe");
+          else if (/ed$/.test(v0)) gr.add("past"); else gr.add("presentsimple");
+        }
+      }
+    }
+    if (tl === "de" && /\b(dem|der|einem|einer|mit|bei|von|zu|zum|zur|aus|nach|seit)\b/i.test(s) && gr.size < 3) gr.add("dativ");
+    if (tl === "de" && /\b(den|einen|keinen|meinen|deinen|für|durch|ohne|gegen)\b/i.test(s) && gr.size < 3) gr.add("akkusativ");
+    if (tl === "de" && /\b\w+er\s+als\b/i.test(s)) gr.add("komparativ");
+    if (tl === "en" && /\b\w+er\s+than\b/i.test(s)) gr.add("compare");
+    if (tl === "en" && /^there(\s+(is|are)|['’]s)/i.test(s)) gr.add("thereis");
+    if (!gr.size) gr.add(tl === "de" ? "praesens" : "presentsimple");
+    return { facts, gr: [...gr].slice(0, 4) };
+  }
   /* объяснения по найденным признакам (ru / uk) */
   const q = x => `«${x}»`;
   function why(a, tl) {
@@ -217,12 +286,13 @@
       }
       if (k === "q1") add(`Вопрос без вопросительного слова: глагол ${q(x)} — на 1-м месте.`, `Питання без питального слова: дієслово ${q(x)} — на 1-му місці.`);
       if (k === "imp") add(`Повелительное наклонение (просьба, указание): глагол ${q(x)} — первый.`, `Наказовий спосіб (прохання, вказівка): дієслово ${q(x)} — перше.`);
-      if (k === "modal") add(`Модальный глагол ${q(x)} — на 2-м месте, а инфинитив ${q(y)} — в самом конце. Это «рамка».`, `Модальне дієслово ${q(x)} — на 2-му місці, а інфінітив ${q(y)} — у самому кінці. Це «рамка».`);
-      if (k === "perf") add(`Прошедшее время: ${q(x)} — на 2-м месте, причастие ${q(y)} — в конце (рамка).`, `Минулий час: ${q(x)} — на 2-му місці, дієприкметник ${q(y)} — у кінці (рамка).`);
+      const p2 = z ? ["первым", "першим"] : ["на 2-м месте", "на 2-му місці"];
+      if (k === "modal") add(`Модальный глагол ${q(x)} — ${p2[0]}, а инфинитив ${q(y)} — в самом конце. Это «рамка».`, `Модальне дієслово ${q(x)} — ${p2[1]}, а інфінітив ${q(y)} — у самому кінці. Це «рамка».`);
+      if (k === "perf") add(`Прошедшее время: ${q(x)} — ${p2[0]}, причастие ${q(y)} — в конце (рамка).`, `Минулий час: ${q(x)} — ${p2[1]}, дієприкметник ${q(y)} — у кінці (рамка).`);
       if (k === "sep") add(`Отделяемая приставка ${q(y)} уходит в самый конец: ${q(x + " … " + y)}.`, `Відокремлюваний префікс ${q(y)} іде в самий кінець: ${q(x + " … " + y)}.`);
-      if (k === "fut") add(`Будущее время: ${q(x)} — на 2-м месте, инфинитив ${q(y)} — в конце.`, `Майбутній час: ${q(x)} — на 2-му місці, інфінітив ${q(y)} — у кінці.`);
-      if (k === "konj2") add(`«Бы»: ${q(x)} — на 2-м месте, инфинитив ${q(y)} — в конце.`, `«Би»: ${q(x)} — на 2-му місці, інфінітив ${q(y)} — у кінці.`);
-      if (k === "pass") add(`Пассив: ${q(x)} — на 2-м месте, причастие ${q(y)} — в конце.`, `Пасив: ${q(x)} — на 2-му місці, дієприкметник ${q(y)} — у кінці.`);
+      if (k === "fut") add(`Будущее время: ${q(x)} — ${p2[0]}, инфинитив ${q(y)} — в конце.`, `Майбутній час: ${q(x)} — ${p2[1]}, інфінітив ${q(y)} — у кінці.`);
+      if (k === "konj2") add(`«Бы»: ${q(x)} — ${p2[0]}, инфинитив ${q(y)} — в конце.`, `«Би»: ${q(x)} — ${p2[1]}, інфінітив ${q(y)} — у кінці.`);
+      if (k === "pass") add(`Пассив: ${q(x)} — ${p2[0]}, причастие ${q(y)} — в конце.`, `Пасив: ${q(x)} — ${p2[1]}, дієприкметник ${q(y)} — у кінці.`);
       if (k === "zu") add(`Конструкция с «zu»: ${q(y)} стоит в конце.`, `Конструкція з «zu»: ${q(y)} стоїть у кінці.`);
       if (k === "sub") add(`После ${q(x)} начинается придаточное: глагол ${q(y)} уходит в его конец.`, `Після ${q(x)} починається підрядне речення: дієслово ${q(y)} іде в його кінець.`);
       if (k === "nicht") add(`«nicht» стоит перед тем, что отрицает, или в конце — перед второй частью глагола.`, `«nicht» стоїть перед тим, що заперечує, або в кінці — перед другою частиною дієслова.`);
@@ -312,12 +382,13 @@
     A = await ready(s, tl);
     if (A && A.x) { pan.innerHTML = `<div class="sxp-in">${head(s, tl)}<p class="sxp-note">${A.x === "err" ? tt.err : tt.frag}</p></div>`; bindHead(); return }
     let ask = false;
-    if (!A) { A = await sxRules(s, tl); A.why = why(A, tl); A.var = ruleVars(A, tl); ask = !!X.api(); A.wait = ask }
+    if (!A) { A = (await sxKern(s, tl).catch(() => null)) || await sxRules(s, tl); A.why = why(A, tl); A.var = ruleVars(A, tl); ask = !!X.api(); A.wait = ask }
     A.tl = tl; draw();
     if (!ask) return;
     const mine = A, R = await fromApi(s, tl);          // разбор по правилам виден сразу, ответ сервера заменяет его
     if (A !== mine) return;
     mine.wait = false;
+    if (R && mine.kern) { R.ch = mine.ch; R.kern = 1 }                // блоки — свои (сервер в разборе ошибается чаще), остальное — от сервера
     if (R) { R.tl = tl; if (tab === "tr" && !pan.hidden) { nextA = R; return } A = R }
     if (!pan.hidden) draw();
   }
@@ -355,7 +426,7 @@
         ${test ? `<p class="sxp-note small">${tt.test}</p>` : tr ? `<p class="sxp-tr">${esc(tr)}</p>` : `<p class="sxp-tr dim" data-btr></p>`}
         <ul class="sxp-why">${((A.why && A.why[l1]) || []).map(w => `<li>${esc(w)}</li>`).join("")}</ul>
         ${A.gr && A.gr.length ? `<p class="sxp-gr">${tt.gram} ${A.gr.map(g => `<a href="${BASE}words/#/gram/${g}" target="_blank" rel="noopener">${esc(gramTitle(g, tl))}</a>`).join("")}</p>` : ""}
-        ${A.lv ? `<span class="sxp-lv">${tt.lv} ${A.lv}</span>` : ""}${A.wait ? `<p class="sxp-note small sxp-wait">${tt.wait}</p>` : A.api ? `<p class="sxp-note small">${tt.api}</p>` : A.rule ? `<p class="sxp-note small">${tt.auto}</p>` : ""}`;
+        ${A.lv ? `<span class="sxp-lv">${tt.lv} ${A.lv}</span>` : ""}${A.wait ? `<p class="sxp-note small sxp-wait">${tt.wait}</p>` : A.api ? `<p class="sxp-note small">${tt.api}</p>` : A.kern ? `<p class="sxp-note small">${tt.kern}</p>` : A.rule ? `<p class="sxp-note small">${tt.auto}</p>` : ""}`;
     }
     if (tab === "va") {
       const V = A.var || [];
