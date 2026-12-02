@@ -4,7 +4,8 @@
    Веса — words/data/kern/<de|en>/model.bin (8 бит, tools/kern/export.py) + meta.json (словарь, метки). Считается в браузере, без библиотек.
    В браузере — window.sdParse, в Node — require("./parse.js").
      sdParse.tokenize(s, tl)          → токены [{t, a, b, w: [слова UD]}] (zum → zu dem, don't → do n't)
-     await sdParse.parse(s, tl, load) → {tl, toks, w: [{i, f, tok, up, xp, h, rel, p}]}   i с 1; h — номер главного слова (0 — корень); p — уверенность в h
+     await sdParse.parse(s, tl, load) → {tl, toks, w: [{i, f, tok, up, xp, h, rel, p, ft}]}   i с 1; h — номер главного слова (0 — корень); p — уверенность в h;
+                                        ft — признаки слова (шаг 4): {Case, Number, Gender, Person, Tense, Mood, VerbForm, Degree} как в UD
      sdParse.fields(разбор)           → блоки курса [{t, r, c}] — роли как в words/data/sx (K W S V E O T C M L N B X P), c: 1 — придаточное
      await sdParse.analyze(s, tl, load) → {s, ch, p} — разбор + блоки («Lena: …» — имя говорящего отдельно)
      load(tl, имя) → Promise<ArrayBuffer | object> — загрузчик файлов (в браузере по умолчанию fetch от BASE).
@@ -120,9 +121,10 @@
     const H2 = 2 * HID, row = t => O2.subarray(t * H2, t * H2 + H2), relu = a => { for (let i = 0; i < a.length; i++) if (a[i] < 0) a[i] = 0; return a };
     const L = k => ({ w: W[k + ".weight"], b: W[k + ".bias"] });
     const nu = W["upos.weight"].s[0], nx = W["xpos.weight"].s[0], up = [], xp = [];
-    const dep = [], hd = [], ld = [], lh = [];
+    const dep = [], hd = [], ld = [], lh = [], fe = [], nf = W["feat.weight"] ? W["feat.weight"].s[0] : 0;
     for (let t = 0; t < n; t++) {
       const o = row(t);
+      if (nf) { const f = new Float32Array(nf); lin(L("feat"), o, f, 0); fe.push(f) }
       const u = new Float32Array(nu); lin(L("upos"), o, u, 0); up.push(u);
       const x = new Float32Array(nx); lin(L("xpos"), o, x, 0); xp.push(x);
       const a = new Float32Array(ARC); lin(L("ad"), o, a, 0); dep.push(relu(a));
@@ -134,7 +136,7 @@
     const hW = hd.map(h => { const v = new Float32Array(ARC); for (let d = 0; d < ARC; d++) { let s = 0; for (let e = 0; e < ARC; e++) s += Wa[d * ARC + e] * h[e]; v[d] = s } return v });
     const hb = hd.map(h => { let s = 0; for (let e = 0; e < ARC; e++) s += h[e] * ba[e]; return s });
     for (let i = 0; i < n; i++) { const r = new Float64Array(n); for (let j = 0; j < n; j++) { let s = hb[j]; const v = hW[j]; for (let d = 0; d < ARC; d++) s += dep[i][d] * v[d]; r[j] = s } S.push(r) }
-    return { up, xp, S, ld, lh, n };
+    return { up, xp, S, ld, lh, fe, n };
   }
   /* ---------- дерево: лучшее остовное дерево (Чу — Лю — Эдмондс), у корня одно слово ---------- */
   function logsm(r, skip) { let m = -Infinity; for (let j = 0; j < r.length; j++) if (j !== skip && r[j] > m) m = r[j]; let z = 0; for (let j = 0; j < r.length; j++) if (j !== skip) z += Math.exp(r[j] - m); const lz = m + Math.log(z); return Array.from(r, (x, j) => j === skip ? -Infinity : x - lz) }
@@ -200,7 +202,11 @@
         for (let a = 0; a < LAB; a++) { if (!d[a]) continue; let t = 0; const oa = o + a * LAB; for (let b = 0; b < LAB; b++) t += Wl[oa + b] * e[b]; s2 += d[a] * t }
         const ou = l * 2 * LAB; for (let k = 0; k < 2 * LAB; k++) s2 += Ul[ou + k] * cat[k];
         if (s2 > bv) { bv = s2; best = l } }
-      out.push({ i, f: words[i - 1], tok: tokOf[i - 1], up: meta.upos[am(r.up[i])], xp: meta.xpos[am(r.xp[i])], h: h[i], rel: meta.labels[best], p: +Math.exp(sc[i][h[i]]).toFixed(3) });
+      const o = { i, f: words[i - 1], tok: tokOf[i - 1], up: meta.upos[am(r.up[i])], xp: meta.xpos[am(r.xp[i])], h: h[i], rel: meta.labels[best], p: +Math.exp(sc[i][h[i]]).toFixed(3) };
+      if (r.fe.length && meta.feats) { const ft = {}, z = r.fe[i]; let off = 0;          // признаки слова: падеж, число, род, лицо, время, наклонение…
+        for (const [k, vs] of meta.feats) { let b = 0; for (let j = 1; j < vs.length; j++) if (z[off + j] > z[off + b]) b = j; if (b) ft[k] = vs[b]; off += vs.length }
+        o.ft = ft }
+      out.push(o);
     }
     return { tl, toks, w: out };
   };
@@ -482,8 +488,8 @@
     let prev = -2;
     p.toks.forEach((t, k) => {
       const id = tokCh[k], ch = CH[id] || { r: "X", c: 0 };
-      if (ch.r === "P" || id !== prev || !out.length) out.push(Object.assign({ t: t.t, r: ch.r }, ch.c ? { c: 1 } : {}));
-      else out[out.length - 1].t += (t.a > p.toks[k - 1].b ? " " : "") + t.t;
+      if (ch.r === "P" || id !== prev || !out.length) { const o = Object.assign({ t: t.t, r: ch.r }, ch.c ? { c: 1 } : {}); Object.defineProperty(o, "k", { value: [k], writable: true }); out.push(o) }
+      else { const o = out[out.length - 1]; o.t += (t.a > p.toks[k - 1].b ? " " : "") + t.t; o.k.push(k) }
       prev = ch.r === "P" ? -3 : id;
     });
     return out;
@@ -493,7 +499,7 @@
     const m = /^([A-ZÄÖÜ][\wäöüß]+(?: [A-ZÄÖÜ][\wäöüß]+)?)\s*:\s+(.+)$/u.exec(s);
     if (m && !/^(Achtung|Hinweis|Note|Tipp|Beispiel|Example)$/.test(m[1])) {
       const r = await P.analyze(m[2], tl, load); if (!r) return null;
-      return { s, ch: [{ t: m[1], r: "X" }, { t: ":", r: "P" }, ...r.ch], p: r.p };
+      return { s, ch: [{ t: m[1], r: "X" }, { t: ":", r: "P" }, ...r.ch], p: r.p, off: m[0].length - m[2].length };
     }
     const p = await P.parse(s, tl, load); if (!p) return null;
     return { s, ch: P.fields(p), p };

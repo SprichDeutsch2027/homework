@@ -207,14 +207,21 @@
     return { s, ch, gr: [...gr].slice(0, 4), facts, rule: 1 };
   }
   /* ---------- свой разборщик (parse.js): блоки → признаки для объяснений и темы Грамматики ---------- */
-  let kP = null;
-  const kernGet = () => kP || (kP = new Promise(res => { if (window.sdParse) return res(window.sdParse);
-    const sc = document.createElement("script"); sc.src = BASE + "parse.js?v=1"; sc.onload = () => res(window.sdParse || null); sc.onerror = () => res(null); document.head.appendChild(sc) }));
+  let kP = null, gP = null;
+  const script = (src, name) => new Promise(res => { if (window[name]) return res(window[name]);
+    const sc = document.createElement("script"); sc.src = BASE + src; sc.onload = () => res(window[name] || null); sc.onerror = () => res(null); document.head.appendChild(sc) });
+  const kernGet = () => kP || (kP = script("parse.js?v=2", "sdParse"));
+  const gramGet = () => gP || (gP = script("kerngr.js?v=1", "sdGram"));       // темы Грамматики по разбору (шаг 4, HANDOFF 30)
   async function sxKern(s, tl) {
-    const P = await kernGet(); if (!P) return null;
+    const [P, G] = await Promise.all([kernGet(), gramGet()]); if (!P) return null;
     const a = await P.analyze(s, tl).catch(() => null); if (!a || !a.ch || !a.ch.some(c => c.r === "V")) return null;
     const { facts, gr } = kernFacts(a.ch, s, tl);
-    return { s, ch: a.ch, gr, facts, rule: 1, kern: 1 };
+    const out = { s, ch: a.ch, gr, facts, rule: 1, kern: 1 };
+    if (G && a.p) try {
+      const M = X.morph ? await X.morph() : null, T = await G.topics(a, tl, M && X.moLoad ? { M, load: X.moLoad } : null);
+      out.gr = T.gr; out.gwhy = T.why;
+    } catch (e) { }
+    return out;
   }
   function kernFacts(CH, s, tl) {
     const R = W[tl], facts = [], gr = new Set(), st = s.trim();
@@ -304,6 +311,13 @@
     if (tl === "de" && new Set(mf.map(c => c.r)).size >= 2) add("Обстоятельства идут по правилу «когда — почему — как — где» (TeKaMoLo).", "Обставини йдуть за правилом «коли — чому — як — де» (TeKaMoLo).");
     return R;
   }
+  /* порядок слов (why) + объяснения по темам Грамматики (kerngr.js): 2–3 строки о порядке, дальше — темы; всего до 6 */
+  function whyAll(a, tl) {
+    const R = why(a, tl), G = a.gwhy; if (!G) return R;
+    const out = { ru: [], uk: [] }, nW = Math.max(2, 6 - G.ru.length);
+    for (const l of ["ru", "uk"]) { const seen = new Set(); out[l] = [...R[l].slice(0, Math.min(nW, 3)), ...G[l]].filter(x => !seen.has(x) && seen.add(x)).slice(0, 6) }
+    return out;
+  }
   /* варианты по правилам: перестановка (инверсия) и вопрос «да/нет» */
   function ruleVars(a, tl) {
     const ch = a.ch.filter(c => c.r !== "P"), end = (a.s.trim().match(/[.!?]$/) || ["."])[0];
@@ -382,13 +396,13 @@
     A = await ready(s, tl);
     if (A && A.x) { pan.innerHTML = `<div class="sxp-in">${head(s, tl)}<p class="sxp-note">${A.x === "err" ? tt.err : tt.frag}</p></div>`; bindHead(); return }
     let ask = false;
-    if (!A) { A = (await sxKern(s, tl).catch(() => null)) || await sxRules(s, tl); A.why = why(A, tl); A.var = ruleVars(A, tl); ask = !!X.api(); A.wait = ask }
+    if (!A) { A = (await sxKern(s, tl).catch(() => null)) || await sxRules(s, tl); A.why = whyAll(A, tl); A.var = ruleVars(A, tl); ask = !!X.api(); A.wait = ask }
     A.tl = tl; draw();
     if (!ask) return;
     const mine = A, R = await fromApi(s, tl);          // разбор по правилам виден сразу, ответ сервера заменяет его
     if (A !== mine) return;
     mine.wait = false;
-    if (R && mine.kern) { R.ch = mine.ch; R.kern = 1 }                // блоки — свои (сервер в разборе ошибается чаще), остальное — от сервера
+    if (R && mine.kern) { R.ch = mine.ch; R.kern = 1; if (mine.gwhy) { R.gr = mine.gr; R.why = mine.why } }   // блоки, темы и объяснения — свои (сервер в разборе ошибается чаще), остальное — от сервера
     if (R) { R.tl = tl; if (tab === "tr" && !pan.hidden) { nextA = R; return } A = R }
     if (!pan.hidden) draw();
   }

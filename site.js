@@ -962,7 +962,7 @@
   let sxLoad = null;
   document.addEventListener("selectionchange", () => {
     if (sxLoad) return; const s = String(getSelection() || ""); if ((s.match(/[A-Za-zÄÖÜäöüß]{2,}/g) || []).length < 2) return;
-    sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=4"; document.head.appendChild(sxLoad);
+    sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=5"; document.head.appendChild(sxLoad);
   });
   /* ---- 👋 герой приходит со словом: раз в 4–5 минут (общий отсчёт на все страницы — localStorage sd_fig_at) из угла или сбоку;
      в облачке — слово, которое ученик только что видел (текст на экране и в блоке, где он отвечал), и перевод; вслух не говорит.

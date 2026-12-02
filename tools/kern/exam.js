@@ -1,6 +1,6 @@
 // Sprich-Kern · экзамен разборщика: сравнивает разбор предложения с 995 эталонами (tools/sx/sx_<de|en>.json, поле ch).
 //   node tools/kern/exam.js rules        — нынешний разбор по правилам из sx.js (sxRules)
-//   node tools/kern/exam.js kern         — свой разборщик (tools/kern/run.js → parse.js + fields.js)
+//   node tools/kern/exam.js kern         — свой разборщик (tools/kern/run.js → parse.js) + темы Грамматики (kerngr.js)
 //   ключи: --tl de|en  --part dev|test|all (по умолчанию all; эталоны делятся пополам по хешу предложения:
 //          dev — на нём настраиваем правила, test — отложенная половина, на неё не смотрим)  --bad N — показать N ошибок  --json файл
 // Сравнение — по буквам (без пробелов), поэтому не зависит от токенизации:
@@ -32,8 +32,8 @@ const roleAt = (sp, a) => { for (const x of sp) if (a >= x.a && a < x.b) return 
 async function main() {
   let parse;
   if (WHO === "rules") parse = await rulesParser();
-  else { const kp = require(path.join(__dirname, "run.js")).parser(), kf = sxCode("kernFacts");
-    parse = async (s, tl) => { const a = await kp(s, tl); if (a) a.gr = kf(a.ch, s, tl).gr; return a } }
+  else { const kp = require(path.join(__dirname, "run.js")).parser(), G = require(path.join(R, "kerngr.js")), env = require(path.join(__dirname, "gr_cands.js")).env();
+    parse = async (s, tl) => { const a = await kp(s, tl); if (a && a.p) a.gr = (await G.topics(a, tl, env)).gr; return a } }
   const tot = {};
   for (const tl of TLS) {
     const S = load(tl), st = { g1: 0, gp: 0, gg: 0, gm: 0, n: 0, w: 0, wr: 0, wrc: 0, gb: 0, pb: 0, mb: 0, full: 0, err: 0, lv: {}, conf: {}, bad: [] };
