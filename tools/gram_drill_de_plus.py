@@ -2397,16 +2397,199 @@ k|Wie heißt du?|eigentlich|3|7"""),
 }
 
 
+# ───────── типы 02.12 (вторая волна): s — корзины, q — пары, t — перестрой, u — перевод с родного, l — текст с пропусками ─────────
+TYPES2_DE = {
+"sein": ([], """
+u|{Мне холодно.||Мені холодно.}|Mir ist kalt.|6
+u|{Я учительница.||Я вчителька.}|Ich bin Lehrerin.|4
+q|ich=bin;du=bist;er=ist;wir=sind;ihr=seid|0
+l|Hallo! Ich ___ Ana. Das ___ mein Bruder Tom. Wir ___ aus Kyjiw. ___ ihr auch aus der Ukraine?|bin;ist;sind;Seid|1"""),
+"praesens": ([], """
+l|Ich ___ (heißen) Olha und ___ (wohnen) in Wien. Mein Mann ___ (arbeiten) bei einer Bank. Wir ___ (lernen) seit einem Jahr Deutsch.|heiße;wohne;arbeitet;lernen|2
+u|{Я живу здесь уже два года.||Я живу тут уже два роки.}|Ich wohne seit zwei Jahren hier.;Ich wohne schon seit zwei Jahren hier.;Ich wohne hier seit zwei Jahren.;Ich wohne hier schon seit zwei Jahren.|8
+u|{Завтра я еду в Вену.||Завтра я їду до Відня.}|Morgen fahre ich nach Wien.;Ich fahre morgen nach Wien.|7"""),
+"fragen": ([], """
+t|Du wohnst in Berlin.|{Задай вопрос «да/нет»||Постав питання «так/ні»}|Wohnst du in Berlin?|1
+t|Er kommt aus Polen.|{Спроси, откуда он||Запитай, звідки він}|Woher kommt er?|2
+q|Wo?=In Berlin.;Woher?=Aus Polen.;Wohin?=Nach Wien.;Wann?=Um acht.|2
+u|{С кем ты идёшь в кино?||З ким ти йдеш у кіно?}|Mit wem gehst du ins Kino?|3"""),
+"haben": ([], """
+u|{У меня нет времени.||У мене немає часу.}|Ich habe keine Zeit.|4
+u|{Я голоден.||Я голодний.}|Ich habe Hunger.|3
+q|ich=habe;du=hast;er=hat;ihr=habt|0
+l|___ du Kinder? — Ja, ich ___ zwei Söhne. Und ihr? ___ ihr Kinder? — Nein, wir ___ keine Kinder.|Hast;habe;Habt;haben|5"""),
+"artikel": ([], """
+s|der;die;das|Zeitung:1;Mädchen:2;Frühling:0;Zentrum:2;Freiheit:1;Motor:0;Musik:1;Thema:2|0
+s|der;die;das|Montag:0;Rose:1;Essen:2;Sommer:0;Eins:1;Gold:2|4
+u|{Я из Украины.||Я з України.}|Ich komme aus der Ukraine.;Ich bin aus der Ukraine.|15"""),
+"plural": ([], """
+s|-e / ¨e;-(e)n;-er / ¨er;-s|Tisch:0;Lampe:1;Kind:2;Auto:3;Stuhl:0;Frau:1;Buch:2;Hotel:3|0
+q|das Museum=die Museen;das Thema=die Themen;die Lehrerin=die Lehrerinnen;der Lehrer=die Lehrer;das Handy=die Handys|10
+u|{Мои родители живут в Киеве.||Мої батьки живуть у Києві.}|Meine Eltern wohnen in Kyjiw.;Meine Eltern leben in Kyjiw.;Meine Eltern wohnen in Kiew.;Meine Eltern leben in Kiew.|5"""),
+"akkusativ": ([], """
+s|den;der|Ich sehe … Mann.:0;… Mann ist hier.:1;Das ist … Mann.:1;Ich frage … Mann.:0;Wer ist … Mann?:1|6
+u|{У меня есть брат.||У мене є брат.}|Ich habe einen Bruder.|1
+u|{Каждый день я учу немецкий.||Щодня я вчу німецьку.}|Ich lerne jeden Tag Deutsch.;Jeden Tag lerne ich Deutsch.|5"""),
+"negation": ([], """
+s|nicht;kein|… Geld:1;… teuer:0;… Auto:1;… heute:0;… Zeit:1;… mein Buch:0|0
+u|{Я больше не курю.||Я більше не палю.}|Ich rauche nicht mehr.|4
+u|{У меня ещё нет билета.||У мене ще немає квитка.}|Ich habe noch kein Ticket.;Ich habe noch keine Fahrkarte.|5
+t|Ich habe Zeit.|{Сделай отрицание||Зроби заперечення}|Ich habe keine Zeit.|0
+t|Ich gehe heute ins Kino.|{Сделай отрицание||Зроби заперечення}|Ich gehe heute nicht ins Kino.|7"""),
+"possessiv": ([], """
+q|ich=mein;du=dein;er=sein;{sie (она)||sie (вона)}=ihr;wir=unser;ihr=euer|0
+u|{Анна берёт свою сумку.||Анна бере свою сумку.}|Anna nimmt ihre Tasche.|9
+u|{Это не моя куртка, моя — синяя.||Це не моя куртка, моя — синя.}|Das ist nicht meine Jacke, meine ist blau.|8"""),
+"modal": ([], """
+q|können=kann;müssen=muss;dürfen=darf;wollen=will;sollen=soll;mögen=mag|1
+u|{Тебе не нужно приходить.||Тобі не треба приходити.}|Du musst nicht kommen.;Du brauchst nicht zu kommen.|6
+u|{Здесь нельзя курить.||Тут не можна курити.}|Hier darf man nicht rauchen.;Man darf hier nicht rauchen.|6
+t|Ich schwimme gut.|{Добавь können||Додай können}|Ich kann gut schwimmen.|0"""),
+"trennbar": ([], """
+t|aufstehen: ich, um 7 Uhr|{Составь предложение||Склади речення}|Ich stehe um 7 Uhr auf.;Um 7 Uhr stehe ich auf.|0
+t|Ich rufe dich an.|{Добавь muss||Додай muss}|Ich muss dich anrufen.|1
+t|Ich rufe dich an.|{Поставь в Perfekt||Постав у Perfekt}|Ich habe dich angerufen.|4
+s|{отделяется||відокремлюється};{не отделяется||не відокремлюється}|anrufen:0;verstehen:1;einkaufen:0;besuchen:1;aufstehen:0;erklären:1|2"""),
+"zeit": ([], """
+q|7:30=halb acht;7:15=Viertel nach sieben;7:45=Viertel vor acht;8:10=zehn nach acht;8:50=zehn vor neun|4
+s|um;am;im|… 9 Uhr:0;… Montag:1;… Mai:2;… Abend:1;… Sommer:2;… halb acht:0|0
+u|{Я работаю с понедельника по пятницу.||Я працюю з понеділка по п'ятницю.}|Ich arbeite von Montag bis Freitag.|9"""),
+"imperativ": ([], """
+q|du (nehmen)=Nimm!;du (fahren)=Fahr!;ihr (kommen)=Kommt!;Sie (warten)=Warten Sie!;du (sein)=Sei!|3
+t|Du machst die Tür zu.|{Сделай просьбу (du)||Зроби прохання (du)}|Mach die Tür zu!;Mach bitte die Tür zu!;Mach die Tür bitte zu!;Bitte mach die Tür zu!|0
+u|{Давай пойдём домой!||Ходімо додому!}|Gehen wir nach Hause!;Lass uns nach Hause gehen!|7"""),
+"vokalwechsel": ([], """
+q|fahren=er fährt;sehen=er sieht;nehmen=er nimmt;laufen=er läuft;essen=er isst;gehen=er geht|0
+s|{меняется||змінюється};{не меняется||не змінюється}|fahren:0;kommen:1;lesen:0;gehen:1;helfen:0;machen:1|0"""),
+"dativ": ([], """
+s|Dativ;Akkusativ|mit:0;für:1;bei:0;ohne:1;von:0;durch:1;aus:0;gegen:1|0
+u|{Я иду домой.||Я йду додому.}|Ich gehe nach Hause.|7
+u|{Мне не нравится этот фильм.||Мені не подобається цей фільм.}|Der Film gefällt mir nicht.;Mir gefällt der Film nicht.;Dieser Film gefällt mir nicht.|3
+l|Ich fahre ___ dem Bus ___ Arbeit. Nach der Arbeit gehe ich ___ Hause. Am Wochenende bin ich ___ Hause.|mit;zur;nach;zu|0"""),
+"perfekt": ([], """
+s|haben;sein|kaufen:0;gehen:1;lesen:0;bleiben:1;fahren (nach Wien):1;arbeiten:0;passieren:1;essen:0|1
+t|Ich kaufe Brot.|{Поставь в Perfekt||Постав у Perfekt}|Ich habe Brot gekauft.|0
+t|Wir fahren nach Wien.|{Поставь в Perfekt||Постав у Perfekt}|Wir sind nach Wien gefahren.|1
+t|Er steht um 6 Uhr auf.|{Поставь в Perfekt||Постав у Perfekt}|Er ist um 6 Uhr aufgestanden.|4
+l|Gestern ___ ich früh aufgestanden. Dann ___ ich gefrühstückt und ___ zur Arbeit gefahren. Am Abend ___ ich ein Buch gelesen.|bin;habe;bin;habe|1"""),
+"weil": ([], """
+t|Ich bleibe zu Hause. Ich bin krank.|{Соедини через weil||З'єднай через weil}|Ich bleibe zu Hause, weil ich krank bin.|0
+t|Ich lerne Deutsch. Ich will in Wien arbeiten.|{Соедини через weil||З'єднай через weil}|Ich lerne Deutsch, weil ich in Wien arbeiten will.|3
+t|Er kommt heute. Ich glaube es.|Ich glaube, dass …|Ich glaube, dass er heute kommt.|4
+u|{Я не знаю, придёт ли он.||Я не знаю, чи прийде він.}|Ich weiß nicht, ob er kommt.|7"""),
+"pronomen": ([], """
+q|ich=mir;du=dir;er=ihm;sie=ihr;wir=uns;Sie=Ihnen|1
+u|{Я дам это тебе завтра.||Я дам це тобі завтра.}|Ich gebe es dir morgen.|4
+t|Ich gebe dem Kind das Buch.|{Замени оба слова местоимениями||Заміни обидва слова займенниками}|Ich gebe es ihm.|4"""),
+"reflexiv": ([], """
+q|ich=mich;du=dich;er=sich;wir=uns;ihr=euch|0
+u|{Я мою руки.||Я мию руки.}|Ich wasche mir die Hände.|1
+u|{Мы встречаемся в восемь.||Ми зустрічаємося о восьмій.}|Wir treffen uns um acht.;Wir treffen uns um acht Uhr.;Um acht treffen wir uns.|7"""),
+"wechselpraep": ([], """
+s|Wo? (Dat.);Wohin? (Akk.)|im Garten:0;in den Garten:1;auf dem Tisch:0;an die Wand:1;am Fenster:0;ins Kino:1|0
+q|stellen=stehen;legen=liegen;setzen=sitzen;hängen (Akk.)=hängen (Dat.)|4
+u|{Книга лежит на столе.||Книжка лежить на столі.}|Das Buch liegt auf dem Tisch.|2"""),
+"war_hatte": ([], """
+q|ich bin=ich war;ich habe=ich hatte;ich kann=ich konnte;ich muss=ich musste;es gibt=es gab|0
+u|{Вчера я был болен.||Вчора я був хворий.}|Gestern war ich krank.;Ich war gestern krank.|0
+t|Ich habe keine Zeit.|{Поставь в Präteritum||Постав у Präteritum}|Ich hatte keine Zeit.|1"""),
+"komparativ": ([], """
+q|gut=besser;viel=mehr;gern=lieber;hoch=höher;nah=näher|3
+u|{Берлин больше Гамбурга.||Берлін більший за Гамбург.}|Berlin ist größer als Hamburg.|0
+u|{Он такой же высокий, как я.||Він такий самий високий, як я.}|Er ist so groß wie ich.|4"""),
+"adj_ein": ([], """
+l|Ich habe ein___ neu___ Wohnung. Sie hat einen groß___ Balkon und ein schön___ Bad.|e;e;en;es|2
+u|{У меня есть маленькая собака.||У мене є маленький собака.}|Ich habe einen kleinen Hund.|3"""),
+"konnektoren": ([], """
+t|Es regnet. Wir bleiben zu Hause.|{Соедини через deshalb||З'єднай через deshalb}|Es regnet, deshalb bleiben wir zu Hause.;Es regnet. Deshalb bleiben wir zu Hause.|1
+t|Ich gehe ins Bett. Ich bin müde.|{Соедини через denn||З'єднай через denn}|Ich gehe ins Bett, denn ich bin müde.|4
+s|{позиция 0||позиція 0};{позиция 1: глагол сразу||позиція 1: дієслово одразу};{глагол в конец||дієслово в кінець}|und:0;deshalb:1;weil:2;denn:0;trotzdem:1;obwohl:2;aber:0;dann:1|0"""),
+"adj_der": ([], """
+l|Der neu___ Kollege kommt aus Graz. Ich habe den neu___ Kollegen gestern getroffen. Mit dem neu___ Kollegen gehe ich essen. Die neu___ Kollegen sind nett.|e;en;en;en|2
+u|{Есть что-нибудь новое?||Є щось нове?}|Gibt es etwas Neues?|8"""),
+"wenn_als": ([], """
+s|als;wenn|… ich ein Kind war, …:0;… ich morgen komme, …:1;… es regnet, …:1;… wir 2010 heirateten, …:0;Immer … ich Zeit hatte, …:1|0
+u|{Когда я был маленьким, я жил в Одессе.||Коли я був малим, я жив в Одесі.}|Als ich klein war, wohnte ich in Odesa.;Als ich klein war, habe ich in Odesa gewohnt.;Als ich ein Kind war, wohnte ich in Odesa.;Als ich klein war, lebte ich in Odesa.|0"""),
+"indirekt": ([], """
+t|Wo wohnt er?|Ich weiß nicht, …|Ich weiß nicht, wo er wohnt.|0
+t|Kommt sie morgen?|Weißt du, …|Weißt du, ob sie morgen kommt?|1
+t|Wann fährt der Zug ab?|Können Sie mir sagen, …|Können Sie mir sagen, wann der Zug abfährt?|3"""),
+"relativ": ([], """
+t|Das ist der Mann. Ich habe ihn gestern gesehen.|{Соедини через относительное местоимение||З'єднай через відносний займенник}|Das ist der Mann, den ich gestern gesehen habe.|1
+t|Das ist die Frau. Ich helfe ihr.|{Соедини через относительное местоимение||З'єднай через відносний займенник}|Das ist die Frau, der ich helfe.|10
+q|der Mann (Nom.)=der;der Mann (Akk.)=den;der Mann (Dat.)=dem;die Leute (Dat.)=denen;der Mann (Gen.)=dessen|0"""),
+"passiv": ([], """
+t|Man repariert das Auto.|{Перестрой в пассив||Перебудуй у пасив}|Das Auto wird repariert.|0
+t|Man baute das Haus 1900.|{Перестрой в пассив||Перебудуй у пасив}|Das Haus wurde 1900 gebaut.;Das Haus wurde im Jahr 1900 gebaut.|1
+t|Man hilft mir.|{Перестрой в пассив||Перебудуй у пасив}|Mir wird geholfen.|5
+u|{Здесь не курят.||Тут не палять.}|Hier wird nicht geraucht.;Hier raucht man nicht.;Man raucht hier nicht.|4"""),
+"praeteritum": ([], """
+q|gehen=ging;kommen=kam;lesen=las;denken=dachte;wissen=wusste;arbeiten=arbeitete|1
+l|Es ___ (sein) einmal ein König. Er ___ (haben) drei Töchter. Eines Tages ___ (kommen) ein Prinz und ___ (fragen) nach der jüngsten Tochter.|war;hatte;kam;fragte|1"""),
+"konj2": ([], """
+t|Ich habe keine Zeit. Ich komme nicht.|{Нереальное условие: Wenn …||Нереальна умова: Wenn …}|Wenn ich Zeit hätte, würde ich kommen.;Wenn ich Zeit hätte, käme ich.|3
+u|{Не могли бы вы мне помочь?||Чи не могли б ви мені допомогти?}|Könnten Sie mir helfen?;Könnten Sie mir bitte helfen?;Würden Sie mir helfen?;Würden Sie mir bitte helfen?|2
+u|{На твоём месте я бы пошёл к врачу.||На твоєму місці я б пішов до лікаря.}|An deiner Stelle würde ich zum Arzt gehen.;Ich würde an deiner Stelle zum Arzt gehen.|0"""),
+"zu_inf": ([], """
+t|Ich spare Geld. Ich will ein Auto kaufen.|{Соедини через um … zu||З'єднай через um … zu}|Ich spare Geld, um ein Auto zu kaufen.|3
+t|Ich gehe ins Kino.|Ich habe keine Lust, …|Ich habe keine Lust, ins Kino zu gehen.|0
+u|{Тебе не нужно приходить.||Тобі не треба приходити.}|Du brauchst nicht zu kommen.;Du musst nicht kommen.|9"""),
+"genitiv": ([], """
+t|das Auto von meinem Bruder|Genitiv|das Auto meines Bruders|7
+t|die Tasche von der Frau|Genitiv|die Tasche der Frau|1
+q|der Mann=des Mannes;der Lehrer=des Lehrers;der Kollege=des Kollegen;der Name=des Namens;das Haus=des Hauses|4"""),
+"verb_praep": ([], """
+q|warten=auf;denken=an;sich interessieren=für;Angst haben=vor;bitten=um;träumen=von|7
+u|{Я думаю о тебе.||Я думаю про тебе.}|Ich denke an dich.|7
+u|{Я жду выходных с радостью.||Я з радістю чекаю на вихідні.}|Ich freue mich auf das Wochenende.;Ich freue mich aufs Wochenende.|5"""),
+"futur": ([], """
+t|Ich rufe dich morgen an.|Futur I|Ich werde dich morgen anrufen.|0
+t|Er hat den Termin vergessen.|{Предположение, Futur II||Припущення, Futur II}|Er wird den Termin vergessen haben.;Er wird den Termin wohl vergessen haben.|6"""),
+"plusquam": ([], """
+t|Ich esse. Dann gehe ich.|{Nachdem …, Präteritum||Nachdem …, Präteritum}|Nachdem ich gegessen hatte, ging ich.|2
+l|Als ich am Bahnhof ankam, ___ der Zug schon abgefahren. Ich ___ meine Uhr zu Hause vergessen und ___ nicht auf die Zeit geachtet.|war;hatte;hatte|1"""),
+"passiv2": ([], """
+t|Man muss das Formular ausfüllen.|{Перестрой в пассив||Перебудуй у пасив}|Das Formular muss ausgefüllt werden.|0
+t|Man hat das Auto repariert.|{Пассив в Perfekt||Пасив у Perfekt}|Das Auto ist repariert worden.|1
+u|{Это легко понять.||Це легко зрозуміти.}|Das ist leicht zu verstehen.;Das lässt sich leicht verstehen.|8"""),
+"konj2_verg": ([], """
+t|Ich wusste es nicht. Ich habe nicht geholfen.|{Нереальное прошлое: Wenn …||Нереальне минуле: Wenn …}|Wenn ich es gewusst hätte, hätte ich geholfen.;Hätte ich es gewusst, hätte ich geholfen.|3
+u|{Ты должен был позвонить!||Ти мав зателефонувати!}|Du hättest anrufen sollen!|2
+u|{Я чуть не упал.||Я мало не впав.}|Ich wäre fast gefallen.;Ich wäre beinahe gefallen.|7"""),
+"zweiteilig": ([], """
+q|sowohl=als auch;weder=noch;entweder=oder;nicht nur=sondern auch;je=desto;zwar=aber|0
+t|Ich habe keine Zeit. Ich habe kein Geld.|weder … noch|Ich habe weder Zeit noch Geld.|1"""),
+"n_dekl": ([], """
+s|n-Deklination;{обычное склонение||звичайна відміна}|der Kollege:0;der Tisch:1;der Student:0;der Lehrer:1;der Junge:0;der Hund:1;der Polizist:0|0
+u|{Я знаю господина Мюллера.||Я знаю пана Мюллера.}|Ich kenne Herrn Müller.|6"""),
+"konj1": ([], """
+t|Er sagt: „Ich bin krank.“|{Косвенная речь||Непряма мова}|Er sagt, er sei krank.|0
+t|Sie sagt: „Ich habe keine Zeit.“|{Косвенная речь||Непряма мова}|Sie sagt, sie habe keine Zeit.|1
+t|Er sagt: „Ich komme morgen.“|{Косвенная речь||Непряма мова}|Er sagt, er komme morgen.|2"""),
+"partizip": ([], """
+t|das Kind, das schläft|Partizip I|das schlafende Kind|0
+t|das Buch, das ich gekauft habe|Partizip II|das von mir gekaufte Buch;das gekaufte Buch|6"""),
+"nominal": ([], """
+t|Wenn es regnet, …|Nominalstil|Bei Regen …|0
+t|Nachdem wir gegessen hatten, …|Nominalstil|Nach dem Essen …|1
+t|Weil er krank war, …|Nominalstil|Wegen seiner Krankheit …|2
+q|ankommen=die Ankunft;abfahren=die Abfahrt;entscheiden=die Entscheidung;wachsen=das Wachstum;beginnen=der Beginn|5"""),
+"partikeln": ([], """
+q|mal={смягчает просьбу||пом'якшує прохання};doch={«ну же»||«ну ж бо»};etwa={подозрение||підозра};ruhig={«смело»||«сміливо»};eigentlich={«а вообще»||«а взагалі»}|0
+u|{Позвони мне как-нибудь!||Зателефонуй мені якось!}|Ruf mich mal an!;Ruf mich doch mal an!|0"""),
+}
+
+
 def merge(drill):
     """дописывает грани и задания из PLUS_DE, затем TYPES_DE к DRILL_DE; «+N» → номер новой грани"""
-    for plus in (PLUS_DE, TYPES_DE):
+    for plus in (PLUS_DE, TYPES_DE, TYPES2_DE):
         for tid, (facets, src) in plus.items():
             old_f, old_s = drill[tid]
             n = len(old_f)
             lines = []
             for ln in src.strip().splitlines():
                 p = re.split(r"\|(?![^{}]*\})", ln)   # «|» внутри {ru||uk} не делит строку
-                k = 3 if p[0] == "o" else 4
+                k = {"o": 3, "s": 3, "l": 3, "u": 3, "q": 2}.get(p[0], 4)   # где в строке номер грани
                 if p[k].startswith("+"):
                     p[k] = str(n + int(p[k][1:]))
                 lines.append("|".join(p))

@@ -768,3 +768,13 @@ b.dif{color:#d32f2f;text-decoration:underline;text-decoration-thickness:2px;text
 .gdmline.ok{background:#E6F7EF}.gdmline.no{background:#FDECEF}
 .gdxo.on{border-color:var(--acc);background:var(--soft);font-weight:600}.gdxo.on::before{content:"✓ "}
 .gddl{font-style:italic}
+/* Грамматика · корзины, пары, перестрой, перевод, текст с пропусками, послушай (02.12) */
+.gdsrows{display:grid;gap:6px}.gdsrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.gdsw{min-width:96px;font-size:17px}
+.gdsb{display:flex;flex-wrap:wrap;gap:4px}.gdso{min-height:34px;padding:4px 12px;font-size:15px}.gdso.on{border-color:var(--acc);background:var(--soft);font-weight:600}
+.gdqrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:4px 0}.gdql{min-width:110px;font-size:17px}
+.gdqs{font:inherit;font-size:16px;min-height:38px;padding:4px 8px;border:1.5px solid var(--line);border-radius:10px;background:#fff;max-width:100%}
+.gdqs.ok{border-color:var(--ok);background:#E6F7EF}.gdqs.no{border-color:var(--bad);background:#FDECEF}.gdqfix{font-size:14px;color:#0B7A50;font-weight:600}
+.gdtask{margin:2px 0 6px;color:var(--mute);font-size:15px}.gdul{font-style:italic}
+.gdltext{line-height:2.1}.gdlfix{color:#0B7A50;font-weight:700;font-size:12px;margin-left:2px}
+.gdlisten{min-height:36px;padding:4px 14px;margin-bottom:4px}
+.gdso.ok{border-color:var(--ok);background:#E6F7EF;color:#0B7A50}.gdso.no{border-color:var(--bad);background:#FDECEF;text-decoration:line-through}

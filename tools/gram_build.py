@@ -328,6 +328,27 @@ def parse_drill(tid, facets, src):
             _, line, opts, i, f = p
             opts = opts.split(";"); assert len(opts) >= 2 and 0 <= int(i) < len(opts), (tid, ln)
             out.append(["d", line, opts, int(i), int(f)])
+        elif k == "s":   # корзины: s|корзина;корзина;…|слово:номер;слово:номер;…|грань
+            _, bs, items, f = p
+            bs = bs.split(";"); items = [[w.rsplit(":", 1)[0], int(w.rsplit(":", 1)[1])] for w in items.split(";")]
+            assert len(bs) >= 2 and len(items) >= 3 and all(0 <= b < len(bs) for _, b in items) and len({b for _, b in items}) >= 2, (tid, ln)
+            out.append(["s", bs, items, 0, int(f)])
+        elif k == "q":   # пары: q|левое=правое;левое=правое;…|грань
+            _, pairs, f = p
+            lr = [x.split("=", 1) for x in pairs.split(";")]
+            assert len(lr) >= 3 and all(len(x) == 2 for x in lr) and len({x[1] for x in lr}) == len(lr), (tid, ln)
+            out.append(["q", [x[0] for x in lr], [x[1] for x in lr], 0, int(f)])
+        elif k == "t":   # перестрой: t|исходное предложение|команда|эталон;эталон|грань
+            _, src0, task, refs, f = p
+            out.append(["t", src0, task, refs.split(";"), int(f)])
+        elif k == "u":   # перевод с родного: u|{ru||uk}|эталон;эталон|грань
+            _, l1, refs, f = p
+            assert "{" in l1 and "||" in l1, (tid, ln)
+            out.append(["u", l1, refs.split(";"), 0, int(f)])
+        elif k == "l":   # текст с пропусками: l|текст с ___|ответ;ответ;… (варианты через /)|грань
+            _, text, ans, f = p
+            ans = ans.split(";"); assert text.count("___") == len(ans) >= 2, (tid, ln)
+            out.append(["l", text, ans, 0, int(f)])
         else:
             raise AssertionError((tid, ln))
         assert 0 <= out[-1][4 if k != "o" else 3] < len(facets), (tid, ln)
@@ -347,7 +368,9 @@ def main():
             t["facets"] = [list(f) for f in facets]
             t["drill"] = parse_drill(t["id"], facets, src)
             strip = lambda c: re.sub(r"\{[^{}]*\|\|[^{}]*\}", "", c)   # {ru||uk} в вопросах x и d допустимо
-            cells = [d[1] for d in t["drill"]] + [d[2] for d in t["drill"] if d[0] in ("m", "k")] + [o for d in t["drill"] if d[0] in ("x", "d") for o in d[2]]
+            cells = [d[1] for d in t["drill"] if d[0] not in ("s", "q")] + [d[2] for d in t["drill"] if d[0] in ("m", "k", "t")] + [o for d in t["drill"] if d[0] in ("x", "d") for o in d[2]] \
+                + [w[0] for d in t["drill"] if d[0] == "s" for w in d[2]] + [c for d in t["drill"] if d[0] == "s" for c in d[1]] + [c for d in t["drill"] if d[0] == "q" for c in d[1] + d[2]] \
+                + [r for d in t["drill"] if d[0] == "t" for r in d[3]] + [r for d in t["drill"] if d[0] in ("u", "l") for r in d[2]]
             bad = [f[0] for f in facets if CYR.search(f[0])] + [c for c in cells if CYR.search(strip(c))]
             assert not bad, (t["id"], bad)
         ids = [t["id"] for t in data]

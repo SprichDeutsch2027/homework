@@ -1419,16 +1419,171 @@ o|I wish I had learned to drive,|then I could drive you now.|+2"""),
 }
 
 
+# ───────── типы 02.12 (вторая волна): s — корзины, q — пары, t — перестрой, u — перевод с родного, l — текст с пропусками ─────────
+TYPES2_EN = {
+"tobe": ([], """
+u|{Мне 30 лет.||Мені 30 років.}|I'm 30.;I am 30.;I'm 30 years old.;I am 30 years old.|6
+u|{Откуда ты?||Звідки ти?}|Where are you from?|7
+q|I=am;he=is;they=are|0
+l|Hi! I ___ Olha. This ___ my husband Taras. We ___ from Lviv. ___ you from Ukraine too?|am;is;are;Are|2"""),
+"presentsimple": ([], """
+s|-s;-es;-ies|play:0;watch:1;study:2;go:1;work:0;try:2;buy:0;fix:1|1
+u|{Поезд уходит в шесть.||Потяг відходить о шостій.}|The train leaves at six.;The train leaves at 6.|5
+l|My sister ___ (live) in Kyiv. She ___ (work) in a bank and ___ (study) English. She ___ (have) two cats.|lives;works;studies;has|1"""),
+"do": ([], """
+t|She speaks French.|{Задай вопрос||Постав питання}|Does she speak French?|1
+t|They live here.|{Сделай отрицание||Зроби заперечення}|They don't live here.;They do not live here.|2
+t|Tom lives here.|{Спроси «кто?»||Запитай «хто?»}|Who lives here?|5
+u|{Кем ты работаешь?||Ким ти працюєш?}|What do you do?;What's your job?;What is your job?|6"""),
+"articles": ([], """
+s|a;an;—|hour:1;university:0;apple:1;home (at …):2;European city:0;honest man:1;breakfast (for …):2|4
+u|{Она врач.||Вона лікарка.}|She's a doctor.;She is a doctor.|9
+u|{Я дома.||Я вдома.}|I'm at home.;I am at home.|6"""),
+"plurals": ([], """
+q|knife=knives;sheep=sheep;child=children;tomato=tomatoes;photo=photos;foot=feet|4
+s|{исчисляемое||злічуване};{неисчисляемое||незлічуване}|advice:1;chair:0;information:1;news:1;apple:0;furniture:1;suggestion:0|8
+u|{Он дал мне хороший совет.||Він дав мені гарну пораду.}|He gave me good advice.;He gave me some good advice.;He gave me a good piece of advice.|8"""),
+"can": ([], """
+t|I swim well.|{Добавь can||Додай can}|I can swim well.|0
+t|I can come.|{Поставь в будущее: tomorrow||Постав у майбутнє: tomorrow}|I will be able to come tomorrow.;I'll be able to come tomorrow.|5
+u|{Не могли бы вы открыть окно?||Чи не могли б ви відчинити вікно?}|Could you open the window?;Could you open the window, please?;Could you please open the window?|6"""),
+"thereis": ([], """
+u|{В комнате есть телевизор.||У кімнаті є телевізор.}|There is a TV in the room.;There's a TV in the room.|7
+u|{Сколько человек в твоей семье?||Скільки людей у твоїй родині?}|How many people are there in your family?|6
+l|In my flat there ___ a big kitchen. There ___ two bedrooms. There ___ a balcony, but there ___ any garden.|is;are;is;isn't/is not|0"""),
+"possess": ([], """
+t|the house — the roof|of|the roof of the house|4
+u|{Это мой друг (один из моих друзей).||Це мій друг (один із моїх друзів).}|He's a friend of mine.;He is a friend of mine.;This is a friend of mine.|5
+q|I=my;you=your;he=his;she=her;we=our;they=their|0"""),
+"continuous": ([], """
+t|I read a book.|{Сейчас: now||Зараз: now}|I'm reading a book now.;I am reading a book now.;I'm reading a book.;I am reading a book.|0
+u|{Посмотри! Идёт дождь.||Подивись! Іде дощ.}|Look! It's raining.;Look! It is raining.|1
+s|{бывает с -ing||буває з -ing};{обычно без -ing||зазвичай без -ing}|run:0;know:1;cook:0;like:1;want:1;swim:0|3"""),
+"time": ([], """
+s|at;on;in|… 6 pm:0;… Monday:1;… May:2;… night:0;… my birthday:1;… 2020:2;… the morning:2|0
+u|{Я вернусь через два дня.||Я повернуся через два дні.}|I'll be back in two days.;I will be back in two days.|6
+u|{Я видел его на прошлой неделе.||Я бачив його минулого тижня.}|I saw him last week.|3"""),
+"pronouns": ([], """
+q|I=me;he=him;she=her;we=us;they=them|0
+q|my=mine;your=yours;her=hers;our=ours;their=theirs|1
+u|{Это между нами.||Це між нами.}|It's between you and me.;This is between you and me.;It is between you and me.|3"""),
+"past": ([], """
+s|-ed;{удвоение + -ed||подвоєння + -ed};-ied|play:0;stop:1;study:2;visit:0;plan:1;try:2;open:0|4
+u|{Я встретил его два года назад.||Я зустрів його два роки тому.}|I met him two years ago.|5
+t|She called you.|{Спроси «кто?»||Запитай «хто?»}|Who called you?|6"""),
+"compare": ([], """
+q|good=better;bad=worse;far=further;little=less;many=more|2
+u|{Чем скорее, тем лучше.||Чим швидше, тим краще.}|The sooner, the better.|8
+u|{Эта машина намного больше моей.||Ця машина набагато більша за мою.}|This car is much bigger than mine.;This car is a lot bigger than mine.;This car is far bigger than mine.|9"""),
+"pastirr": ([], """
+q|buy=bought;think=thought;sing=sang;cut=cut;read=read;catch=caught|0
+s|-ought / -aught;i → a;{не меняется||не змінюється}|buy:0;sing:1;cut:2;teach:0;drink:1;put:2;bring:0;swim:1|4
+l|Yesterday I ___ (go) to town. I ___ (buy) a new jacket and ___ (meet) an old friend. We ___ (drink) coffee together.|went;bought;met;drank|0"""),
+"future": ([], """
+s|will;going to;Present Simple|{решаю прямо сейчас||вирішую просто зараз}:0;{решил заранее||вирішив заздалегідь}:1;{расписание||розклад}:2;{видно по признакам||видно з ознак}:1;{обещание||обіцянка}:0|0
+u|{Я позвоню тебе, когда приду домой.||Я подзвоню тобі, коли прийду додому.}|I'll call you when I get home.;I will call you when I get home.|6
+u|{Мне открыть окно?||Мені відчинити вікно?}|Shall I open the window?|8"""),
+"quant": ([], """
+s|many;much|people:0;money:1;time:1;friends:0;water:1;books:0|0
+u|{У меня здесь мало друзей.||У мене тут мало друзів.}|I have few friends here.;I don't have many friends here.;I do not have many friends here.|5
+u|{Ни один из них не пришёл.||Жоден із них не прийшов.}|None of them came.|7"""),
+"freq": ([], """
+t|I drink coffee.|{Добавь never||Додай never}|I never drink coffee.|3
+t|I have been to Spain.|{Добавь never||Додай never}|I have never been to Spain.;I've never been to Spain.|4
+u|{Я хожу в спортзал два раза в неделю.||Я ходжу в спортзал двічі на тиждень.}|I go to the gym twice a week.|7"""),
+"place": ([], """
+s|in;on;at|… the car:0;… the bus:1;… the airport:2;… the picture:0;… page 5:1;… the top of the page:2|4
+u|{Мы приехали в Лондон в шесть.||Ми приїхали до Лондона о шостій.}|We arrived in London at six.;We arrived in London at 6.|8
+u|{Я в автобусе.||Я в автобусі.}|I'm on the bus.;I am on the bus.|4"""),
+"presperf": ([], """
+q|see=seen;write=written;take=taken;go=gone;break=broken;be=been|5
+t|I lose my keys.|{Новость: Present Perfect||Новина: Present Perfect}|I've lost my keys.;I have lost my keys.|8
+u|{Ты когда-нибудь был в Лондоне?||Ти колись був у Лондоні?}|Have you ever been to London?|1"""),
+"pp_past": ([], """
+u|{Я живу здесь пять лет.||Я живу тут п'ять років.}|I have lived here for five years.;I've lived here for five years.;I have been living here for five years.;I've been living here for five years.|4
+u|{Я знаю её с детства.||Я знаю її з дитинства.}|I have known her since childhood.;I've known her since childhood.;I've known her since I was a child.;I have known her since I was a child.|4
+s|Past Simple;Present Perfect|yesterday:0;ever:1;last year:0;this week:1;in 2010:0;since Monday:1|0"""),
+"pastcont": ([], """
+t|I sleep. You call.|{Соедини через when, прошлое||З'єднай через when, минуле}|I was sleeping when you called.;When you called, I was sleeping.|1
+t|I cook. He sets the table.|{Соедини через while, прошлое||З'єднай через while, минуле}|I was cooking while he was setting the table.;While I was cooking, he was setting the table.|3
+u|{Я хотел спросить, не могли бы вы мне помочь.||Я хотів запитати, чи не могли б ви мені допомогти.}|I was wondering if you could help me.|6"""),
+"obligation": ([], """
+q|mustn't={нельзя||не можна};don't have to={не обязательно||не обов'язково};should={стоит, совет||варто, порада};had to={пришлось||довелося};needn't={не нужно||не треба}|6
+u|{Вчера мне пришлось работать допоздна.||Учора мені довелося працювати допізна.}|Yesterday I had to work late.;I had to work late yesterday.|5
+u|{Тебе лучше пойти домой.||Тобі краще піти додому.}|You'd better go home.;You had better go home.|8"""),
+"cond1": ([], """
+t|It rains. We stay at home.|{1-е условное: If …||1-ше умовне: If …}|If it rains, we will stay at home.;If it rains, we'll stay at home.;We will stay at home if it rains.;We'll stay at home if it rains.|1
+t|You don't hurry. You'll be late.|unless|Unless you hurry, you'll be late.;Unless you hurry, you will be late.;You'll be late unless you hurry.;You will be late unless you hurry.|2
+u|{Возьми зонт на случай, если пойдёт дождь.||Візьми парасольку на випадок, якщо піде дощ.}|Take an umbrella in case it rains.|7"""),
+"cond2": ([], """
+t|I don't have money. I don't buy a car.|{2-е условное: If …||2-ге умовне: If …}|If I had money, I would buy a car.;If I had money, I'd buy a car.;If I had the money, I would buy a car.;If I had the money, I'd buy a car.|0
+u|{На твоём месте я бы извинился.||На твоєму місці я б вибачився.}|If I were you, I would apologise.;If I were you, I'd apologise.;If I were you, I would apologize.;If I were you, I'd apologize.|2
+s|{1-е: реально||1-ше: реально};{2-е: нереально||2-ге: нереально}|If it rains tomorrow, …:0;If I won a million, …:1;If I were a bird, …:1;If you hurry, …:0;If I had wings, …:1|7"""),
+"passive": ([], """
+t|They are building a new school.|{Перестрой в пассив||Перебудуй у пасив}|A new school is being built.|5
+t|Someone stole my bike.|{Перестрой в пассив||Перебудуй у пасив}|My bike was stolen.|1
+t|People say that he is rich.|He is said …|He is said to be rich.|8
+u|{Мне дали книгу.||Мені дали книжку.}|I was given a book.;They gave me a book.|6"""),
+"relative": ([], """
+t|This is the man. He called you.|who|This is the man who called you.;This is the man that called you.|0
+t|This is the town. I grew up here.|where|This is the town where I grew up.|3
+t|He was late. It annoyed me.|which|He was late, which annoyed me.|9
+u|{То, что мне нужно, — это отпуск.||Те, що мені потрібно, — це відпустка.}|What I need is a holiday.;What I need is a vacation.|10"""),
+"gerund": ([], """
+s|-ing;to|enjoy:0;want:1;mind:0;decide:1;finish:0;hope:1;avoid:0;plan:1|0
+u|{С нетерпением жду встречи с тобой.||З нетерпінням чекаю зустрічі з тобою.}|I'm looking forward to seeing you.;I am looking forward to seeing you.;I look forward to seeing you.|6
+u|{Я бросил курить.||Я кинув палити.}|I stopped smoking.;I quit smoking.;I've stopped smoking.;I have stopped smoking.;I gave up smoking.|4"""),
+"used_to": ([], """
+u|{Раньше я жил в Одессе.||Раніше я жив в Одесі.}|I used to live in Odesa.|0
+u|{Я привык рано вставать.||Я звик рано вставати.}|I'm used to getting up early.;I am used to getting up early.|2
+u|{Обычно я хожу на работу пешком.||Зазвичай я ходжу на роботу пішки.}|I usually walk to work.|5"""),
+"phrasal": ([], """
+q|look after={присматривать||доглядати};give up={сдаваться||здаватися};find out={узнать||дізнатися};run out of={закончиться о запасах||закінчитися про запаси};pick up={забрать, подобрать||забрати, підібрати}|0
+t|Turn off the TV.|{Замени the TV на it||Заміни the TV на it}|Turn it off.|2"""),
+"tags": ([], """
+q|It's cold,=isn't it?;You don't smoke,=do you?;She lives here,=doesn't she?;I'm right,=aren't I?;Let's go,=shall we?|0
+q|Close the door,=will you?;Nobody came,=did they?;There's a lift,=isn't there?;You never call,=do you?|4"""),
+"reported": ([], """
+t|"I'm tired," she said.|{Косвенная речь||Непряма мова}|She said she was tired.;She said that she was tired.|0
+t|"Wait here!" he said to me.|{Косвенная речь через told||Непряма мова через told}|He told me to wait there.;He told me to wait here.|6
+t|"Where do you live?" she asked me.|{Косвенная речь||Непряма мова}|She asked me where I lived.|3"""),
+"cond3": ([], """
+t|I didn't know. I didn't come.|{3-е условное: If …||3-тє умовне: If …}|If I had known, I would have come.;If I'd known, I'd have come.;If I had known, I'd have come.;If I'd known, I would have come.|0
+t|If I had known, I would have come.|{Без if||Без if}|Had I known, I would have come.;Had I known, I'd have come.|4"""),
+"ppc": ([], """
+u|{Я жду тебя уже час.||Я чекаю на тебе вже годину.}|I've been waiting for you for an hour.;I have been waiting for you for an hour.|0
+u|{Как долго ты здесь работаешь?||Як довго ти тут працюєш?}|How long have you been working here?;How long have you worked here?|2"""),
+"deduction": ([], """
+q|must be={точно, наверняка||точно, напевно};can't be={точно нет||точно ні};might be={может быть||може бути};must have been={наверняка было||напевно було}|0
+u|{Этого не может быть!||Цього не може бути!}|That can't be true!;It can't be true!;That can't be!|5"""),
+"wish": ([], """
+t|I don't have a car.|I wish …|I wish I had a car.|0
+t|I didn't go to the party.|I wish …|I wish I had gone to the party.;I wish I'd gone to the party.|1
+u|{Жаль, что я не умею плавать.||Шкода, що я не вмію плавати.}|I wish I could swim.|4"""),
+"causative": ([], """
+t|A hairdresser cut my hair.|have + V3|I had my hair cut.|0
+u|{У меня украли телефон.||У мене вкрали телефон.}|I had my phone stolen.;My phone was stolen.;Someone stole my phone.|5"""),
+"inversion": ([], """
+t|I have never seen such a view.|Never …|Never have I seen such a view.|0
+t|If you need help, call me.|Should …|Should you need help, call me.|7
+t|You should not open this door under any circumstances.|Under no circumstances …|Under no circumstances should you open this door.|5"""),
+"mixed": ([], """
+t|I didn't take the job. I'm not rich now.|{Смешанное условное: If …||Змішане умовне: If …}|If I had taken the job, I would be rich now.;If I'd taken the job, I'd be rich now.;If I had taken the job, I'd be rich now.|0
+t|I'm not careful. I had an accident yesterday.|{Смешанное условное: If …||Змішане умовне: If …}|If I were careful, I wouldn't have had an accident yesterday.;If I were more careful, I wouldn't have had an accident yesterday.;If I were careful, I would not have had an accident yesterday.;If I was careful, I wouldn't have had an accident yesterday.|1"""),
+}
+
+
 def merge(drill):
     """дописывает грани и задания из PLUS_EN к DRILL_EN; «+N» → номер новой грани"""
-    for tid, (facets, src) in PLUS_EN.items():
-        old_f, old_s = drill[tid]
-        n = len(old_f)
-        lines = []
-        for ln in src.strip().splitlines():
-            p = re.split(r"\|(?![^{}]*\})", ln)   # «|» внутри {ru||uk} не делит строку
-            k = 3 if p[0] == "o" else 4
-            if p[k].startswith("+"):
-                p[k] = str(n + int(p[k][1:]))
-            lines.append("|".join(p))
-        drill[tid] = (list(old_f) + list(facets), old_s.rstrip() + "\n" + "\n".join(lines))
+    for plus in (PLUS_EN, TYPES2_EN):
+      for tid, (facets, src) in plus.items():
+          old_f, old_s = drill[tid]
+          n = len(old_f)
+          lines = []
+          for ln in src.strip().splitlines():
+              p = re.split(r"\|(?![^{}]*\})", ln)   # «|» внутри {ru||uk} не делит строку
+              k = {"o": 3, "s": 3, "l": 3, "u": 3, "q": 2}.get(p[0], 4)   # где в строке номер грани
+              if p[k].startswith("+"):
+                  p[k] = str(n + int(p[k][1:]))
+              lines.append("|".join(p))
+          drill[tid] = (list(old_f) + list(facets), old_s.rstrip() + "\n" + "\n".join(lines))
