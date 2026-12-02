@@ -12,7 +12,8 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.5 'Onest',s
 main{max-width:980px;margin:0 auto;padding:14px 18px 110px}
 h1{font:700 clamp(40px,8vw,80px)/.95 'Unbounded','Onest',sans-serif;letter-spacing:-.035em;margin:26px 0 10px}
 .sub{color:var(--mute);font-size:clamp(17px,2vw,19px);margin:0 0 26px;max-width:40ch}
-.nums{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px;margin:0 0 18px}
+.nums{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:14px;margin:0 0 18px}
+.nums.no-acc{grid-template-columns:1.4fr 1fr 1fr}.nums.no-acc #cAcc{display:none}
 .num{position:relative;background:#fff;border:1px solid var(--line);border-radius:24px;padding:16px 18px 14px;overflow:hidden}
 .num b{display:block;font:700 clamp(54px,9vw,92px)/.9 var(--hand);color:var(--c);letter-spacing:-.01em}
 .num:not(:first-child) b{font-size:clamp(44px,6vw,64px)}
@@ -34,7 +35,8 @@ h1{font:700 clamp(40px,8vw,80px)/.95 'Unbounded','Onest',sans-serif;letter-spaci
 .secrow svg.bar{display:block;width:100%;height:34px;overflow:visible}
 .note{color:var(--mute);font-size:13.5px;margin:6px 4px}
 .err{color:#B4233E;font-weight:600}
-@media(max-width:640px){.nums{grid-template-columns:1fr 1fr}.nums .num:first-child{grid-column:1/-1}.secrow{grid-template-columns:118px 1fr}.secrow .lab{font-size:13.5px}
+@media(max-width:900px){.nums{grid-template-columns:1fr 1fr 1fr}.nums.no-acc{grid-template-columns:1fr 1fr}.nums .num:first-child{grid-column:1/-1}}
+@media(max-width:640px){.nums{grid-template-columns:1fr 1fr}.nums:not(.no-acc) .num:first-child{grid-column:auto}.secrow{grid-template-columns:118px 1fr}.secrow .lab{font-size:13.5px}
   .drawer{height:74px;top:4px}.bub{right:74px;top:10px;font-size:17px}.sheet{padding:16px 12px 8px}}
 @media(prefers-reduced-motion:reduce){.drawn{animation:none!important;stroke-dashoffset:0!important}.grow{animation:none!important}}
 .drawn{animation:draw 1s ease forwards}.grow{transform-box:fill-box;transform-origin:50% 100%;animation:grow .8s cubic-bezier(.2,.9,.3,1.1) both}
@@ -46,6 +48,7 @@ h1{font:700 clamp(40px,8vw,80px)/.95 'Unbounded','Onest',sans-serif;letter-spaci
 <p class="sub" data-ru="Сколько людей учится на сайте — рисуем каждый день.">Скільки людей вчиться на сайті — малюємо щодня.</p>
 <div class="nums">
   <div class="num" style="--c:#7357F6"><b id="nPeople">…</b><svg viewBox="0 0 120 12" class="sq"></svg><span data-ru="людей уже с нами">людей уже з нами</span></div>
+  <div class="num" id="cAcc" style="--c:#0E9F78"><b id="nAcc">…</b><svg viewBox="0 0 120 12" class="sq"></svg><span data-ru="имеют аккаунт">мають акаунт</span></div>
   <div class="num" style="--c:#0B8FD0"><b id="nVisits">…</b><svg viewBox="0 0 120 12" class="sq"></svg><span data-ru="заходов на сайт">заходів на сайт</span></div>
   <div class="num" style="--c:#E8641B"><b id="nToday">…</b><svg viewBox="0 0 120 12" class="sq"></svg><span data-ru="сегодня">сьогодні</span></div>
 </div>
@@ -59,6 +62,7 @@ h1{font:700 clamp(40px,8vw,80px)/.95 'Unbounded','Onest',sans-serif;letter-spaci
 (() => {
 const LAUNCH = (window.__LAUNCH || "2026-11-30");
 const NS = "sprichdeutsch2027", ABA = "https://abacus.jasoncameron.dev";
+const ACC_EP = "https://script.google.com/macros/s/AKfycbyZrV1bz35yxbLZMEaNNCXC7BvaMmYV6dFYiTEX8qKbhrqB3rgSpaUmAg2FnjohKwxO/exec";   // учётные записи (Code.gs v11: ?users=1)
 const COLS = ["#0E9F78", "#0B8FD0", "#E0A100", "#E8641B", "#DC3F5B", "#7357F6"];
 const SECS = [["train", "#0E9F78"], ["tx", "#0B8FD0"], ["read", "#B87500"], ["goethe", "#E8641B"], ["gram", "#DC3F5B"], ["hw", "#7357F6"]];
 const L = (() => { try { return localStorage.getItem("wr_ui_l") === "ru" ? "ru" : "uk" } catch (e) { return "uk" } })();
@@ -152,8 +156,12 @@ function drawSecs(anim) {
 }
 /* --- загрузка --- */
 const fmt = v => v.toLocaleString(L === "ru" ? "ru" : "uk");
+/* --- зарегистрированные: число учётных записей с сервера (Code.gs v11); старый сервер — плашку прячем --- */
+function loadAcc() { const nums = document.querySelector(".nums"), b = document.getElementById("nAcc");
+  fetch(ACC_EP + "?users=1").then(r => r.json()).then(j => { if (j && typeof j.users === "number") b.textContent = fmt(j.users); else throw 0 })
+    .catch(() => nums.classList.add("no-acc")) }
 async function load() {
-  plan(); slots.forEach(s => { if (!s.fut && cache["u-" + s.d] !== undefined) vals["u-" + s.d] = cache["u-" + s.d] }); drawChart(false); drawSecs(false);
+  loadAcc(); plan(); slots.forEach(s => { if (!s.fut && cache["u-" + s.d] !== undefined) vals["u-" + s.d] = cache["u-" + s.d] }); drawChart(false); drawSecs(false);
   bub.textContent = TT.draw; bub.hidden = false;
   const dayKeys = slots.filter(s => !s.fut).map(s => "u-" + s.d), need = ["people", "visits", "u-" + today, ...SECS.map(([k]) => `s-${k}-${month}`),
     ...dayKeys.filter(k => k !== "u-" + today && cache[k] === undefined)];
