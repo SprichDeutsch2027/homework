@@ -349,6 +349,7 @@ html.sd-kid :is(.secs,ul#list){border-radius:28px 22px 30px 20px/22px 30px 20px 
 .sxt-nav button,.sxt-nav a,.sxt-in .go{display:inline-flex;align-items:center;height:42px;padding:0 15px;border-radius:12px;border:1px solid var(--sd-line);background:#fff;font:600 14.5px var(--sd-font);color:var(--sd-ink);cursor:pointer;text-decoration:none}
 .sxt-nav .go,.sxt-in .go{background:#1C2238;border-color:#1C2238;color:#fff}
 .sxt-done{font-size:18px;font-weight:700}
+.sxp-flag{margin:12px 0 0;text-align:right;font-size:13px;color:#0B7A5C}.sxp-flag button{border:0;background:none;color:var(--sd-mute);font:600 13px var(--sd-font);cursor:pointer}.sxp-flag button:hover{color:#B4233A}
 @media print{.sxb,.sxp,.sfig{display:none!important}}
 
 /* ---- 👋 герой приходит со словом (раз в 4–5 минут) ---- */
@@ -367,3 +368,4 @@ html.sd-kid :is(.secs,ul#list){border-radius:28px 22px 30px 20px/22px 30px 20px 
 .sfig.out{opacity:0;transition-duration:.8s}.sfig.tl.out,.sfig.l.out{transform:translate(-80px,-20px) scale(.3)}.sfig.tr.out,.sfig.r.out{transform:translate(80px,-20px) scale(.3)}
 @media(max-width:640px){.sfig img{width:64px}.sfig-b{max-width:170px;margin-top:12px}.sfig.tl,.sfig.tr{top:74px}}
 @media(prefers-reduced-motion:reduce){.sfig{transition:opacity .4s}.sfig.tl,.sfig.tr,.sfig.l,.sfig.r{transform:none;filter:none}}
+.sxp-wait{animation:sxw 1.6s ease-in-out infinite}@keyframes sxw{50%{opacity:.45}}

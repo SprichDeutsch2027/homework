@@ -16,14 +16,18 @@
           frag: "Це речення — завдання з пропуском. Спершу виконай його 🙂", err: "Це речення з завдання «знайди помилку» — розбір не показуємо, щоб не підказати відповідь 🙂",
           build: "Склади це речення", build2: "Склади речення", gap: "Встав пропущене", pick: "Обери правильне", err2: "Знайди помилку — торкнись неправильного слова", ord: "Розстав по порядку",
           check: "Перевірити", next: "Далі →", ok: ["Так!", "Правильно!", "Чудово!"], bad: "Правильно:", undo: "↶", more: "Ще вправи на цю тему →", done: n => `Готово! Правильно з першої спроби: ${n}`,
-          again: "Ще раз", noVar: "Варіантів для цього речення поки немає", pos: n => `${n}-ше місце`, sub: "підрядне речення", test: "На сторінці тесту — без перекладу" },
+          again: "Ще раз", noVar: "Варіантів для цього речення поки немає", pos: n => `${n}-ше місце`, sub: "підрядне речення", test: "На сторінці тесту — без перекладу",
+          flag: "⚑ Тут помилка", flagQ: "Що не так? (можна коротко)", flagOk: "✓ Дякуємо! Виправимо",
+          wait: "⏳ Уточнюю розбір на мовному сервері…", api: "Розбір від мовного сервера — якщо щось не так, натисни ⚑" },
     ru: { st: "Структура", va: "Варианты", tr: "Тренировка", close: "Закрыть", say: "Послушать", lv: "Уровень", gram: "Грамматика здесь:",
           r: { K: "связка", W: "вопросительное слово", S: "кто / что", V: "глагол", E: "вторая часть глагола", O: "кого / что", T: "когда", C: "почему", M: "как", L: "где / куда", N: "отрицание", B: "союз", X: "", P: "" },
           simple: "Проще", complex: "Сложнее", other: "Иначе", noTr: "Перевод здесь недоступен", trBy: "перевод браузера", auto: "Разбор по правилам — может быть неточным",
           frag: "Это предложение — задание с пропуском. Сначала выполни его 🙂", err: "Это предложение из задания «найди ошибку» — разбор не показываем, чтобы не подсказать ответ 🙂",
           build: "Собери это предложение", build2: "Собери предложение", gap: "Вставь пропущенное", pick: "Выбери правильное", err2: "Найди ошибку — нажми на неправильное слово", ord: "Расставь по порядку",
           check: "Проверить", next: "Дальше →", ok: ["Да!", "Верно!", "Отлично!"], bad: "Правильно:", undo: "↶", more: "Ещё упражнения на эту тему →", done: n => `Готово! Верно с первой попытки: ${n}`,
-          again: "Ещё раз", noVar: "Вариантов для этого предложения пока нет", pos: n => `${n}-е место`, sub: "придаточное предложение", test: "На странице теста — без перевода" } };
+          again: "Ещё раз", noVar: "Вариантов для этого предложения пока нет", pos: n => `${n}-е место`, sub: "придаточное предложение", test: "На странице теста — без перевода",
+          flag: "⚑ Здесь ошибка", flagQ: "Что не так? (можно коротко)", flagOk: "✓ Спасибо! Исправим",
+          wait: "⏳ Уточняю разбор на языковом сервере…", api: "Разбор от языкового сервера — если что-то не так, нажми ⚑" } };
   const t = () => T[L()];
   const pick = a => a[Math.floor(Math.random() * a.length)];
   const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a };
@@ -43,8 +47,9 @@
     const api = X.api(); if (!api) return null;
     const ck = "sx_api_" + tl + "_" + trH(sxKey(s)).toString(36);
     try { const c = sessionStorage.getItem(ck) || localStorage.getItem(ck); if (c) return JSON.parse(c) } catch (e) { }
-    try { const r = await fetch(api, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ type: "sx", s, tl }) });
-      if (!r.ok) return null; const o = await r.json(); if (!o || !o.ch) return null; o.api = 1;
+    const ac = new AbortController(), to = setTimeout(() => ac.abort(), 70000);
+    try { const r = await fetch(api, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ type: "sx", s, tl }), signal: ac.signal });
+      clearTimeout(to); if (!r.ok) return null; const o = await r.json(); if (!o || !o.ch) return null; o.api = 1;
       try { localStorage.setItem(ck, JSON.stringify(o)) } catch (e) { } return o } catch (e) { return null }
   }
 
@@ -302,14 +307,21 @@
 
   let A = null, tab = "st";
   async function open(which) {
-    hideBar(); tab = which; const { s, tl } = cur; const tt = t();
+    hideBar(); tab = which; nextA = null; const { s, tl } = cur; const tt = t();
     pan.hidden = false; pan.innerHTML = `<div class="sxp-in"><p class="sxp-s" lang="${tl}">${esc(s)}</p><p class="sxp-load">…</p></div>`; place();
     A = await ready(s, tl);
     if (A && A.x) { pan.innerHTML = `<div class="sxp-in">${head(s, tl)}<p class="sxp-note">${A.x === "err" ? tt.err : tt.frag}</p></div>`; bindHead(); return }
-    if (!A) A = await fromApi(s, tl);
-    if (!A) { A = await sxRules(s, tl); A.why = why(A, tl); A.var = ruleVars(A, tl) }
+    let ask = false;
+    if (!A) { A = await sxRules(s, tl); A.why = why(A, tl); A.var = ruleVars(A, tl); ask = !!X.api(); A.wait = ask }
     A.tl = tl; draw();
+    if (!ask) return;
+    const mine = A, R = await fromApi(s, tl);          // разбор по правилам виден сразу, ответ сервера заменяет его
+    if (A !== mine) return;
+    mine.wait = false;
+    if (R) { R.tl = tl; if (tab === "tr" && !pan.hidden) { nextA = R; return } A = R }
+    if (!pan.hidden) draw();
   }
+  let nextA = null;
   function place() {
     const narrow = innerWidth < 640; pan.classList.toggle("sheet", narrow);
     if (narrow) { pan.style.left = pan.style.top = ""; return }
@@ -327,7 +339,7 @@
     const x = pan.querySelector("[data-x]"); if (x) x.onclick = close;
     const sy = pan.querySelector("[data-say]"); if (sy) sy.onclick = () => X.speakW(cur.s, cur.tl);
   }
-  function close() { pan.hidden = true; pan.innerHTML = ""; A = null }
+  function close() { pan.hidden = true; pan.innerHTML = ""; A = null; nextA = null }
   const RC = { K: "#7357F6", W: "#C2367F", S: "#0B8FD0", V: "#DC3F5B", E: "#DC3F5B", O: "#0E9F78", T: "#B87500", C: "#8A5A00", M: "#E8641B", L: "#0F8B8D", N: "#1C2238", B: "#7357F6", X: "#636A82", P: "#636A82" };
   async function draw() {
     const tt = t(), tl = A.tl, l1 = L(), test = isTest();
@@ -343,16 +355,20 @@
         ${test ? `<p class="sxp-note small">${tt.test}</p>` : tr ? `<p class="sxp-tr">${esc(tr)}</p>` : `<p class="sxp-tr dim" data-btr></p>`}
         <ul class="sxp-why">${((A.why && A.why[l1]) || []).map(w => `<li>${esc(w)}</li>`).join("")}</ul>
         ${A.gr && A.gr.length ? `<p class="sxp-gr">${tt.gram} ${A.gr.map(g => `<a href="${BASE}words/#/gram/${g}" target="_blank" rel="noopener">${esc(gramTitle(g, tl))}</a>`).join("")}</p>` : ""}
-        ${A.lv ? `<span class="sxp-lv">${tt.lv} ${A.lv}</span>` : ""}${A.rule ? `<p class="sxp-note small">${tt.auto}</p>` : ""}`;
+        ${A.lv ? `<span class="sxp-lv">${tt.lv} ${A.lv}</span>` : ""}${A.wait ? `<p class="sxp-note small sxp-wait">${tt.wait}</p>` : A.api ? `<p class="sxp-note small">${tt.api}</p>` : A.rule ? `<p class="sxp-note small">${tt.auto}</p>` : ""}`;
     }
     if (tab === "va") {
       const V = A.var || [];
       body = V.length ? `<ul class="sxp-var">${V.map((v, i) => `<li><span class="sxv-k ${v.k}">${tt[v.k] || tt.other}</span><button class="sxp-say" data-vs="${i}" title="${tt.say}">🔊</button><b lang="${tl}">${esc(v.s)}</b>${v[l1] ? `<small>${esc(v[l1])}</small>` : `<small class="dim" data-vtr="${i}"></small>`}</li>`).join("")}</ul>` : `<p class="sxp-note">${tt.noVar}</p>`;
     }
     if (tab === "tr") body = `<div class="sxt" id="sxt"></div>`;
-    pan.innerHTML = `<div class="sxp-in">${head(A.s, tl)}${tabs}<div class="sxp-b">${body}</div></div>`;
+    pan.innerHTML = `<div class="sxp-in">${head(A.s, tl)}${tabs}<div class="sxp-b">${body}</div>${X.api() && tab !== "tr" ? `<p class="sxp-flag"><button data-flag>${tt.flag}</button></p>` : ""}</div>`;
     bindHead(); place();
-    pan.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; draw() });
+    const fl = pan.querySelector("[data-flag]");
+    if (fl) fl.onclick = () => { const note = prompt(tt.flagQ, ""); if (note === null) return;
+      fetch(X.api(), { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ type: "flag", s: A.s, tl, part: tab, note, src: location.pathname + location.hash }) }).catch(() => { });
+      fl.parentNode.textContent = tt.flagOk };
+    pan.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; if (nextA) { A = nextA; nextA = null } draw() });
     pan.querySelectorAll("[data-vs]").forEach(b => b.onclick = () => X.speakW(A.var[+b.dataset.vs].s, tl));
     if (tab === "st" && pan.querySelector("[data-btr]")) btr(A.s, tl).then(x => { const e = pan.querySelector("[data-btr]"); if (e) e.textContent = x ? `${x} · ${tt.trBy}` : tt.noTr });
     if (tab === "va") pan.querySelectorAll("[data-vtr]").forEach(e => btr(A.var[+e.dataset.vtr].s, tl).then(x => { e.textContent = x ? `${x} · ${tt.trBy}` : "" }));

@@ -212,7 +212,7 @@
       lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=19"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=20"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
     l.onload = () => { fitBar(); crBar() }; document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -899,12 +899,12 @@
   }
   /* ---- 🧩 выделенное предложение → Структура · Варианты · Тренировка (sx.js грузится при первом выделении) ----
      SX_API — адрес своего языкового сервера (tools/api/worker.js); пусто — только готовые разборы и разбор по правилам. */
-  const SX_API = "";
+  const SX_API = "https://sprich-api.crwtg8whw4.workers.dev/";
   window.siteSX = { lang: () => lang(), esc: escH, BASE, trLook: (w, tl, s) => trLook(w, tl, s), speakW, playW, pageTL, where, api: () => window.SX_API || SX_API };
   let sxLoad = null;
   document.addEventListener("selectionchange", () => {
     if (sxLoad) return; const s = String(getSelection() || ""); if ((s.match(/[A-Za-zÄÖÜäöüß]{2,}/g) || []).length < 2) return;
-    sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=1"; document.head.appendChild(sxLoad);
+    sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=2"; document.head.appendChild(sxLoad);
   });
   /* ---- 👋 герой приходит со словом: раз в 4–5 минут (общий отсчёт на все страницы — localStorage sd_fig_at) из угла или сбоку;
      в облачке — слово, которое ученик только что видел (текст на экране и в блоке, где он отвечал), и перевод; вслух не говорит.
