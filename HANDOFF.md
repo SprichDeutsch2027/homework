@@ -162,7 +162,9 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
   **Новые темы DE (02.12):** `tools/gram_new_de.py` — `NEW_DE` (темы, как в gram_more.py) и `NEW_DRILL_DE` (тренировки); подключение — в конце `gram_more.py` и `gram_drill_de.py`.
   12 тем: zahlen (A1), wortstellung, dieser, hin_her (A2), lassen, folge (B1), indem, gegensatz, es_korrelat, wortbildung (B2), nvv, modal_subj (C1); 97 граней, 537 заданий всех типов.
   Озвучка `l`: подсказка в скобках после пропуска не звучит (gdSay и drill_say). Длинный заголовок темы и кнопки 💪/⚡ переносятся на узком экране (app.css).
-  Дальше по плану: новые темы EN (раздел 5 плана, `tools/gram_new_en.py`); типы `w` (шкала времени), `y` (сцена); в конце — озвучка всех новых фраз; потом новые типы заданий (gram.js + gram_build.py). id новых тем можно ставить в `gram` заданий домашнего теста (навык homework-test-builder, список GRAM).
+  **Новые темы EN (02.12):** `tools/gram_new_en.py` — `NEW_EN`, `NEW_DRILL_EN` (подключение — в конце `gram_more.py` и `gram_drill_en.py`). 10 тем: adverbs, make_do, permission (A2),
+  so_such, purpose, contrast, so_neither (B1), future_perf (B2), participle, cleft (C1); 73 граней, 379 заданий. Всего теперь DE 56 тем / 3220 заданий, EN 48 / 2136.
+  Дальше по плану: типы `w` (шкала времени), `y` (сцена); в конце — озвучка всех новых фраз; потом новые типы заданий (gram.js + gram_build.py). id новых тем можно ставить в `gram` заданий домашнего теста (навык homework-test-builder, список GRAM).
   Озвучка (01.12): все реплики, задания и фразы Тренировок записаны нейроголосами (DE 2178, EN 1836 фраз в `audio/<язык>/index.json`), доводка Whisper сделана.
   `collect.py` собирает фразы Тренировок через `drill_say()` — она должна совпадать с `gdSay()` в gram.js. Кнопка 🔊 в Тренировке — атрибут `data-gsay`
   (не `data-say`: его перехватывает общий обработчик app.js и говорит языком профиля). Новые задания → `collect.py 5` → `build.py` по одному голосу → `fix.py` с `ONLY=`.

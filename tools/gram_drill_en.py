@@ -695,3 +695,6 @@ o|If you weren't so busy,|you would have come with us.|1"""),
 # новые грани и исключения (02.12.2026): tools/gram_drill_en_plus.py
 from gram_drill_en_plus import merge as _merge_plus
 _merge_plus(DRILL_EN)
+# новые темы (план, раздел 5): tools/gram_new_en.py
+from gram_new_en import NEW_DRILL_EN
+DRILL_EN.update(NEW_DRILL_EN)

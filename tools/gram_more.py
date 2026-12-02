@@ -753,3 +753,5 @@ EN_MORE = [
 # новые темы (план, раздел 5): tools/gram_new_de.py, tools/gram_new_en.py
 from gram_new_de import NEW_DE
 DE_MORE += NEW_DE
+from gram_new_en import NEW_EN
+EN_MORE += NEW_EN
