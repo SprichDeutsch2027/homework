@@ -4,6 +4,7 @@
 //        sx — переводы эталонов и их вариантов (tools/sx), делятся пополам по хешу исходного предложения; tato — Tatoeba (/tmp/kt/tato_<tl>.tsv, kt_tato.py)
 //   node tools/kerntr/kt_eval.js sample файл.json 100 [--seed N]                — случайные переводы для ручной оценки (поле ok: 1 / 0)
 //   node tools/kerntr/kt_eval.js score файл_оценок.json                          — итог ручной оценки
+//   node tools/kerntr/kt_eval.js cases [файл.tsv]                                — контрольные переводы (tools/kerntr/kt_cases.tsv: язык, предложение, нужный перевод)
 const fs = require("fs"), path = require("path"), R = path.join(__dirname, "..", "..");
 const M = require(path.join(R, "morph.js")), K = require(path.join(R, "kerntr.js")), run = require(path.join(R, "tools/kern/run.js"));
 M.model.de = JSON.parse(fs.readFileSync(path.join(R, "words/data/mo/de/model.json"), "utf8"));
@@ -54,7 +55,7 @@ const key = s => s.toLowerCase().replace(/ё/g, "е").replace(/[^а-яієїґ'0
   const cmd = args[0];
   if (cmd === "try") { const tl = opt("--tl") || null;
     for (const s of args.slice(1).filter((x, i, A) => !/^--/.test(x) && !/^--/.test(A[i - 1] || ""))) { const t = tl || (/[äöüß]|\b(ich|du|ist|und|der|die|das|nicht|mit|ein|eine)\b/i.test(s) ? "de" : "en");
-      if (args.includes("--dbg")) { const a = await run.P.analyze(s, t, run.load); for (const w of a.p.w) console.log(" ", w.i, w.f, w.up, w.xp, w.h, w.rel, JSON.stringify(w.ft)) }
+      if (args.includes("--dbg")) { const a = await run.P.analyze(K._.pre(s, t), t, run.load); for (const w of a.p.w) console.log(" ", w.i, w.f, w.up, w.xp, w.h, w.rel, JSON.stringify(w.ft)) }
       const r = await K.translate(s, t, env); console.log(s, "→", r.ru, r.uk ? " | " + r.uk : "", r.unk.length ? "  [?" + r.unk.join(", ") + "]" : "") } return }
   if (cmd === "run") {
     const lv = opt("--lv") ? opt("--lv").split(",") : null;
@@ -74,5 +75,9 @@ const key = s => s.toLowerCase().replace(/ё/g, "е").replace(/[^а-яієїґ'0
     fs.writeFileSync(opt("--to") || args[1].replace(/\.json$/, "_sample.json"), JSON.stringify(S, null, 1)); console.log(S.length); return }
   if (cmd === "score") { const A = J(args[1]).filter(x => x.ok != null); const ok = A.filter(x => x.ok).length; const by = {}; for (const x of A) { const k = x.tl + " " + (x.lv || ""); (by[k] = by[k] || [0, 0])[1]++; if (x.ok) by[k][0]++ }
     console.log(`понятно и верно: ${ok} / ${A.length} = ${(100 * ok / A.length).toFixed(1)} %  |  ` + Object.keys(by).sort().map(k => `${k}: ${by[k][0]}/${by[k][1]}`).join(", ")); return }
-  console.log("try | run | sample | score");
+  if (cmd === "cases") { const f = args[1] && !/^--/.test(args[1]) ? args[1] : path.join(__dirname, "kt_cases.tsv"); let ok = 0, n = 0;
+    for (const line of fs.readFileSync(f, "utf8").split("\n")) { if (!line.trim() || line[0] === "#") continue; const [t, s, want] = line.split("\t"); n++;
+      const r = await K.translate(s, t, env); if (r.ru === want) ok++; else console.log("✗", t, s, "\n    есть:  ", r.ru, "\n    нужно: ", want) }
+    console.log(`контрольные: ${ok} / ${n}`); return }
+  console.log("try | run | sample | score | cases");
 })();

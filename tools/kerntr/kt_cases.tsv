@@ -1,0 +1,123 @@
+# Контрольные переводы kerntr.js: язык <TAB> предложение <TAB> нужный перевод (точно). node tools/kerntr/kt_eval.js cases
+de	Am Wochenende fahre ich mit meiner Schwester nach Berlin.	На выходных я еду со своей сестрой в Берлин.
+de	Die Info, die du suchst, hängt im Flur.	Информация, которую ты ищешь, висит в коридоре.
+de	Drei Sprachen spricht Sofia.	На трёх языках София говорит.
+de	Sie wohnen in Hamburg.	Вы живёте в Гамбурге.
+de	Ich nehme Zucker.	Я возьму сахар.
+de	Ich kaufe Äpfel.	Я покупаю яблоки.
+de	Ich habe nur zwölf Euro.	У меня только двенадцать евро.
+de	Meine Eltern leben nicht zusammen.	Мои родители не живут вместе.
+de	Ich sehe Filme auf Englisch mit Untertiteln.	Я смотрю фильмы на английском с субтитрами.
+de	Wo kaufst du Lampen?	Где ты покупаешь лампы?
+de	Ich kann mich nicht einloggen.	Я не могу войти.
+de	Er feiert bei mir.	Он празднует у меня.
+de	Wo steht er bei euch?	Где он стоит у вас?
+de	Hier ist Ihr Kaffee.	Вот Ваш кофе.
+de	Anna ist meine Frau.	Анна — моя жена.
+de	Oma Gisela ist Rentnerin.	Бабушка Гизела — пенсионерка.
+de	Mir geht's gut, danke.	У меня всё хорошо, спасибо.
+de	Es geht mir gut, danke.	У меня всё хорошо, спасибо.
+de	Leider geht es morgen nicht.	К сожалению, завтра не получается.
+de	Wie viel kostet die Lampe?	Сколько стоит лампа?
+de	Mein Stiefvater kocht jeden Sonntag.	Мой отчим готовит каждое воскресенье.
+de	Viele Leute kommen.	Много людей приходит.
+de	Wir treffen uns halb acht.	Мы встречаемся в половине восьмого.
+de	Wissen Sie, was er bedeutet?	Вы знаете, что он означает?
+de	Er ist ihm zu lang.	Он ему слишком длинный.
+de	Ein Direktflug ist schnell, aber teuer.	Прямой рейс быстрый, но дорогой.
+de	Er hat Fußball.	У него футбол.
+de	Wo finde ich die Treppe?	Где я найду лестницу?
+de	Ich hole einen Tee.	Я принесу чай.
+de	Er braucht Hilfe.	Ему нужна помощь.
+de	Ich habe keinen Empfang.	У меня нет связи.
+de	Als Ingenieur arbeitet er.	Инженером он работает.
+en	Anna is my wife.	Анна — моя жена.
+en	Your café is closed.	Твоё кафе закрыто.
+en	Let's meet here.	Давай встретимся здесь.
+en	Tom isn't here.	Тома здесь нет.
+en	He works as an engineer.	Он работает инженером.
+en	My mother-in-law cooks well.	Моя свекровь хорошо готовит.
+de	Clara, dir ist ja kalt!	Клара, тебе холодно!
+de	Es kommen viele Leute.	Приходит много людей.
+de	Sprecht bitte langsam!	Говорите, пожалуйста, медленно!
+de	Rechts ist die Treppe.	Справа лестница.
+de	Übermorgen ist Sonntag.	Послезавтра воскресенье.
+de	Wie viel ist die Lampe?	Сколько стоит лампа?
+de	Wie viele Kinder hast du?	Сколько детей у тебя?
+de	Ich finde den Film langweilig.	Я считаю фильм скучным.
+de	Er nimmt immer den Bus.	Он всегда ездит на автобусе.
+de	Ich gehe jeden Tag zur Schule.	Я хожу каждый день в школу.
+de	Ich habe morgen einen Termin.	У меня завтра встреча.
+de	Hast du Zeit?	У тебя есть время?
+de	Wo liegen die Kabel?	Где лежат кабели?
+de	Was macht Sami für den Test?	Что делает Сами для теста?
+de	Tom ist nicht hier.	Тома здесь нет.
+de	Meine Schwester ist Lehrerin.	Моя сестра — учительница.
+de	Ich schlafe gut.	Я хорошо сплю.
+en	Let's meet Saturday morning.	Давай встретимся в субботу утром.
+en	Let's go home.	Давай пойдём домой.
+en	The shop was closed yesterday.	Магазин был закрыт вчера.
+de	Was kostet die Lampe?	Сколько стоит лампа?
+de	Ich habe es gemacht.	Я сделал это.
+de	Ich lade dich ein.	Я приглашаю тебя.
+de	Er schaut nie auf die Uhr.	Он никогда не смотрит на часы.
+de	Machst du Sport?	Ты занимаешься спортом?
+de	Sie möchten einen Deutschkurs machen.	Вы хотите пройти курс немецкого.
+de	Was halten Sie von den Deutschkursen hier in Deutschland?	Что Вы думаете о курсах немецкого здесь в Германии?
+de	Ich fahre Fahrrad.	Я езжу на велосипеде.
+de	Meine Eltern sind geschieden.	Мои родители разведены.
+de	Kreuzen Sie X an.	Отметьте X.
+de	Du bist so weit weg.	Ты так далеко.
+de	Er kommt immer zu spät zum Abendessen.	Он всегда опаздывает на ужин.
+de	Ich spreche mit Frau Koch.	Я говорю с госпожой Кох.
+de	Schon jetzt wünsche ich dir einen guten Rutsch!	Уже сейчас я желаю тебе счастливого Нового года!
+de	Ich bin müde.	Я устал.
+de	Lisa, jetzt habe ich kein Geld mehr.	Лиза, сейчас у меня больше нет денег.
+de	Ich wohne nicht mehr in Berlin.	Я больше не живу в Берлине.
+de	Ich habe mehr Zeit.	У меня больше времени.
+de	Ich gehe zum Deutschkurs.	Я иду на курс немецкого.
+de	Benötigen wir sie alle?	Нам нужны они все?
+en	We have dinner at seven.	Мы ужинаем в семь.
+en	You have to pay in cash.	Ты должен платить наличными.
+en	He is always late for dinner.	Он всегда опаздывает к ужину.
+en	I don't live here anymore.	Я больше не живу здесь.
+en	My grandad is eighty.	Моему дедушке восемьдесят лет.
+de	Mir tut der Kopf weh.	У меня болит голова.
+de	Es tut mir leid, dass es so lange dauert.	Мне жаль, что это длится так долго.
+de	Dort ist es ziemlich kalt, weil es keine Heizung gibt.	Там довольно холодно, потому что нет отопления.
+de	Mein Schlafzimmer ist hell, weil es ein großes Fenster hat.	Моя спальня светлая, потому что у неё большое окно.
+de	Die Kommode ist alt, aber sie ist noch sehr schön.	Комод старый, но он ещё очень красивый.
+de	Am Montag und am Mittwoch hat er Fußball.	В понедельник и в среду у него футбол.
+de	Ich stamme aus Kyjiw, der Hauptstadt der Ukraine.	Я происхожу из Кийива, столицы Украины.
+en	Your favorite café is closed today.	Твоё любимое кафе закрыто сегодня.
+en	He has soccer practice on Mondays and Wednesdays.	У него футбольная тренировка по понедельникам и средам.
+de	Ich werde bald nach Syrien fahren.	Я скоро поеду в Сирию.
+de	Das Internet geht nicht.	Интернет не работает.
+de	Bitte schreiben Sie hier Ihren Nachnamen.	Напишите, пожалуйста, здесь свою фамилию.
+de	Dennis kennt sie schon gut.	Денниса она уже хорошо знает.
+de	Ich hätte gern etwas Zucker.	Я хотел бы немного сахара.
+de	Übst du oft Deutsch?	Ты часто занимаешься немецким?
+de	Dein Cousin hat zu viele Plätzchen gegessen.	Твой двоюродный брат съел слишком много печений.
+de	Welchen Film siehst du gern?	Какой фильм ты любишь смотреть?
+de	Deine Nachbarin fährt in die Berge, weil sie dort Ski fahren möchte.	Твоя соседка едет в горы, потому что она хочет кататься на лыжах там.
+de	Es ist Viertel nach sieben.	Сейчас четверть восьмого.
+de	Der Kurs beginnt um Viertel nach neun.	Курс начинается в четверть десятого.
+en	We meet at half past six.	Мы встречаемся в половине седьмого.
+de	Nein, sie hat keine.	Нет, у неё нет.
+de	Ich möchte wissen, ob dein Bett bequem ist.	Я хочу знать, удобная ли твоя кровать.
+de	Unser Drucker ist an.	Наш принтер включён.
+de	Er feiert Silvester bei mir.	Он празднует Новый год у меня.
+de	Ich steige in den Bus ein.	Я сажусь в автобус.
+de	Trägst du im Bus Kopfhörer?	Ты носишь в автобусе наушники?
+de	Bitte sprecht langsam!	Говорите, пожалуйста, медленно!
+de	Das Handy ist voll.	Телефон заполнен.
+de	Hier ist alles voll.	Здесь всё занято.
+de	Meine Eltern sind getrennt.	Мои родители не вместе.
+de	Dein Freund ist durstig.	Твой друг хочет пить.
+de	Der Kurs ist gratis.	Курс бесплатный.
+de	Der Quark schmeckt sehr gut.	Творог очень вкусный.
+de	Das schmeckt mir.	Мне это нравится.
+en	I stayed home.	Я остался дома.
+en	Nice to meet you too!	Мне тоже приятно познакомиться!
+de	Ich frage, ob du oft Deutsch lernst.	Я спрашиваю, часто ли ты учишь немецкий.
+de	Wir treffen uns um Viertel vor acht.	Мы встречаемся без четверти восемь.

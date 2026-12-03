@@ -1,0 +1,3602 @@
+[
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Sami bekommt ein Zertifikat.",
+  "ru": "Сами получает сертификат.",
+  "ref": "Сами получает сертификат.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Du bist weit weg.",
+  "ru": "Ты далеко.",
+  "ref": "Ты далеко.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "en",
+  "lv": "A1",
+  "s": "And could you tell me where you live now?",
+  "ru": "И ты мог бы сказать мне, где ты сейчас живёшь?",
+  "ref": "А не могли бы вы сказать, где вы сейчас живёте?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Deine Freundin mag keine Kuhmilch.",
+  "ru": "Твоей подруге не нравится коровье молоко.",
+  "ref": "Твоя подруга не любит коровье молоко.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Bitte schreiben Sie hier Ihren Nachnamen.",
+  "ru": "Вы пишете, пожалуйста, здесь свою фамилию.",
+  "ref": "Пожалуйста, напишите здесь свою фамилию.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Weißt du, was wir trinken möchten?",
+  "ru": "Ты знаешь, что мы хотим выпить?",
+  "ref": "Ты знаешь, что мы хотим выпить?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Schreiben Sie hier bitte Ihren Nachnamen, so wie er im Pass steht.",
+  "ru": "Напишите, пожалуйста, здесь свою фамилию, так как в паспорте он стоит.",
+  "ref": "Напишите здесь, пожалуйста, свою фамилию так, как она указана в паспорте.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Er kommt jeden Tag zu spät.",
+  "ru": "Он опаздывает каждый день.",
+  "ref": "Он опаздывает каждый день.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Zwei Minuten später ist die Lampe grün, und das Internet funktioniert wieder.",
+  "ru": "Через две минуты лампа зелёная, и интернет снова работает.",
+  "ref": "Через две минуты лампочка зелёная, и интернет снова работает.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "en",
+  "lv": "A2",
+  "s": "My mother-in-law cooks really well for a big family.",
+  "ru": "Моя свекровь готовит очень хорошо для большой семьи.",
+  "ref": "Моя свекровь (теща) отлично готовит на большую семью.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Es ist kalt da.",
+  "ru": "Холодный там.",
+  "ref": "Там холодно.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Hast du einen Wecker?",
+  "ru": "У тебя есть будильник?",
+  "ref": "У тебя есть будильник?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Greifen Sie doch zu!",
+  "ru": "Хватайте!",
+  "ref": "Угощайтесь же!",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "en",
+  "lv": "A2",
+  "s": "I understand a little.",
+  "ru": "Я понимаю немного.",
+  "ref": "Я немного понимаю.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Sie möchten etwas trinken.",
+  "ru": "Вы хотите выпить что-то.",
+  "ref": "Вы хотите что-нибудь выпить.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "en",
+  "lv": "A2",
+  "s": "It is empty.",
+  "ru": "Это пустое.",
+  "ref": "Там пусто.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Die Kommode ist alt, aber sie ist noch sehr schön.",
+  "ru": "Комод старый, но она ещё очень красивая.",
+  "ref": "Комод старый, но он ещё очень красивый.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Trinkst du oft Kaffee?",
+  "ru": "Ты часто пьёшь кофе?",
+  "ref": "Ты часто пьёшь кофе?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Kaufst du gern online?",
+  "ru": "Ты любишь покупать онлайн?",
+  "ref": "Ты любишь покупать онлайн?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "en",
+  "lv": "A1",
+  "s": "The button is right here on the screen.",
+  "ru": "Кнопка здесь право на экране.",
+  "ref": "Кнопка прямо здесь, на экране.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Mein Schlafzimmer ist hell, weil es ein großes Fenster hat.",
+  "ru": "Моя спальня светлая, потому что у него большое окно.",
+  "ref": "Моя спальня светлая, потому что в ней большое окно.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Max ist Student.",
+  "ru": "Макс — студент.",
+  "ref": "Макс — студент.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Ich habe zwei Zimmer.",
+  "ru": "У меня две комнаты.",
+  "ref": "У меня две комнаты.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Deine Schwester hat ihre Jacke im Café vergessen, als sie gegangen ist.",
+  "ru": "Твоя сестра забыла свою куртку в кафе, когда они пошла.",
+  "ref": "Твоя сестра забыла куртку в кафе, когда уходила.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Sie arbeiten den ganzen Tag und haben deshalb abends wenig Zeit.",
+  "ru": "Вы работаете весь день, и поэтому вечером мало времени.",
+  "ref": "Вы работаете весь день, поэтому вечером у вас мало времени.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Er geht gern ins Café.",
+  "ru": "Он любит ходить в кафе.",
+  "ref": "Он любит ходить в кафе.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Wo steht der Router?",
+  "ru": "Где стоит маршрутизатор?",
+  "ref": "Где стоит роутер?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Er ist noch schön warm!",
+  "ru": "Он ещё тёплый красиво!",
+  "ref": "Он ещё приятно тёплый!",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Sie haben keinen PC.",
+  "ru": "У Вас нет компьютера.",
+  "ref": "У вас нет компьютера.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "In der Küche sitzt nur Max und trinkt Tee.",
+  "ru": "На кухне только Макс сидит, и пьёт чай.",
+  "ref": "На кухне сидит только Макс и пьёт чай.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Kopfhörer habe ich keine.",
+  "ru": "Наушник у меня есть никакой.",
+  "ref": "Наушников у меня нет.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Ich werde bald nach Syrien fahren.",
+  "ru": "Я скоро поеду в Сирина.",
+  "ref": "Скоро я поеду в Сирию.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "en",
+  "lv": "A2",
+  "s": "When I swallow, it hurts.",
+  "ru": "Когда я проглочу, это болеет.",
+  "ref": "Когда я глотаю, мне больно.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Mein Freund ist manchmal eifersüchtig, wenn ich mit Kollegen spreche.",
+  "ru": "Мой друг иногда ревнивый, если я говорю с коллегами.",
+  "ref": "Мой друг иногда ревнует, когда я разговариваю с коллегами.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "en",
+  "lv": "A1",
+  "s": "He has soccer practice on Mondays and Wednesdays.",
+  "ru": "У него футбольная тренировка в понедельники и Уеднесдайса.",
+  "ref": "У него тренировки по футболу по понедельникам и средам.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Sie macht ein Plakat über ihre Familie.",
+  "ru": "Она делает плакат о своей семье.",
+  "ref": "Она делает плакат о своей семье.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Er hat am Montag und am Mittwoch Fußball.",
+  "ru": "У него в понедельник и в среду.",
+  "ref": "У него в понедельник и в среду футбол.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Am Nachmittag scheint die Sonne.",
+  "ru": "Днём солнце светит.",
+  "ref": "После обеда светит солнце.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "en",
+  "lv": "A2",
+  "s": "The two sisters look like each other.",
+  "ru": "Две сестры смотрят как друг другой.",
+  "ref": "Две сестры похожи друг на друга.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "en",
+  "lv": "A2",
+  "s": "A man has no money.",
+  "ru": "У мужчины нет денег.",
+  "ref": "У мужчины нет денег.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "An Silvester hat er Angst vor dem Lärm.",
+  "ru": "На новом году он боится шума.",
+  "ref": "В Новый год он боится шума.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "en",
+  "lv": "A1",
+  "s": "They have no children.",
+  "ru": "У них нет детей.",
+  "ref": "У них нет детей.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Ich bin Lea, und ich bin neu im Kurs.",
+  "ru": "Я Леа и новый курс, и я на новом курсе ново.",
+  "ref": "Я Леа, и я новенькая в курсе.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Mein Schlafzimmer ist nicht dunkel.",
+  "ru": "Моя спальня не тёмная.",
+  "ref": "Моя спальня не тёмная.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "en",
+  "lv": "A1",
+  "s": "The button is here.",
+  "ru": "Кнопка здесь.",
+  "ref": "Кнопка здесь.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Ich kenne eine Abkürzung durch den Park.",
+  "ru": "Я знаю короткий путь через парк.",
+  "ref": "Я знаю короткий путь через парк.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Dein Freund hat noch kein Geschenk für seine Freundin gekauft.",
+  "ru": "Твой друг не покупал ещё подарок для своей подруги.",
+  "ref": "Твой друг ещё не купил подарок для своей подруги.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Jetzt ist Ben pünktlich – na ja, fast!",
+  "ru": "Сейчас Бен почти пунктуальный ну!",
+  "ref": "Теперь Бен пунктуален — ну, почти!",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Dennis kennt sie schon gut.",
+  "ru": "Dennis она уже хорошо знает.",
+  "ref": "Денниса она уже хорошо знает.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Ich nehme nur eine Scheibe Brot.",
+  "ru": "Я возьму только ломтик хлеба.",
+  "ref": "Я возьму только один ломтик хлеба.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Es gibt zu jeder Aufgabe nur eine Lösung, die richtig ist.",
+  "ru": "Есть в каждое задание только решение, которое правильное.",
+  "ref": "К каждому заданию есть только одно решение, которое правильно.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Ich wünsche Ihnen einen guten Rutsch.",
+  "ru": "Я желаю Вам счастливого Нового года.",
+  "ref": "Желаю вам хорошо встретить Новый год.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "en",
+  "lv": "A1",
+  "s": "He is very busy this week.",
+  "ru": "Он очень занят на этой неделе.",
+  "ref": "Он очень занят на этой неделе.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Am Ende spielt die Band noch eine Zugabe.",
+  "ru": "В конце группа ещё играет бис.",
+  "ref": "В конце группа играет ещё один номер на бис.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Rollst du bitte die Yogamatte zusammen?",
+  "ru": "Ты сыграешь, пожалуйста, подставку вместе?",
+  "ref": "Ты не мог бы свернуть коврик для йоги?",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "en",
+  "lv": "A2",
+  "s": "Her mom is a teacher.",
+  "ru": "Её мама — учитель.",
+  "ref": "Её мама — учитель.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Er feiert Silvester bei mir.",
+  "ru": "Он празднует новый год у меня.",
+  "ref": "Он встречает Новый год у меня.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Der Geldschein ist neu.",
+  "ru": "Купюра новая.",
+  "ref": "Банкнота новая.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "en",
+  "lv": "A2",
+  "s": "Your favorite café is closed today.",
+  "ru": "Твоё любящее кафе закрыто сегодня.",
+  "ref": "Ваше любимое кафе сегодня закрыто.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Ich wohne schon seit zwei Jahren in Altstadt, weil ich dort Arbeit gefunden habe.",
+  "ru": "Я уже живу два года в старом городе, потому что я нашёл там работу.",
+  "ref": "Я уже два года живу в Альтштадте, потому что нашёл там работу.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Sprecht bitte langsam!",
+  "ru": "Говорите, пожалуйста, медленно!",
+  "ref": "Говорите, пожалуйста, медленно!",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Das ist nur ein kleiner Eingriff.",
+  "ru": "Это только маленькое вмешательство.",
+  "ref": "Это всего лишь небольшое вмешательство.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Der Bus hat Verspätung.",
+  "ru": "У автобуса есть опоздание.",
+  "ref": "У автобуса опоздание.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "en",
+  "lv": "A1",
+  "s": "You already have my number, so just call me.",
+  "ru": "У тебя уже есть мой номер, так просто звонить мне.",
+  "ref": "У тебя уже есть мой номер, так что просто позвони.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "en",
+  "lv": "A2",
+  "s": "Although the line is long, it's OK because the coffee is so good.",
+  "ru": "Потому что кофе так хороший хорошо.",
+  "ref": "Хотя очередь длинная, это нормально, потому что кофе очень хороший.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Das Zimmer ist hell.",
+  "ru": "Комната светлая.",
+  "ref": "Комната светлая.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Ihr Sohn geht in die fünfte Klasse und lernt schon Englisch.",
+  "ru": "Ваш сын идёт в пятый класс, и уже учит английский.",
+  "ref": "Ваш сын учится в пятом классе и уже изучает английский.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Das Internet geht nicht.",
+  "ru": "Интернет не идёт.",
+  "ref": "Интернет не работает.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "en",
+  "lv": "A1",
+  "s": "Paper receipts aren't necessary for us.",
+  "ru": "Квитанции бумаги не необходимые для нас.",
+  "ref": "Бумажные чеки нам не нужны.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Wo ist die Toilette?",
+  "ru": "Где туалет?",
+  "ref": "Где туалет?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Das Internet funktioniert aber nicht.",
+  "ru": "Но интернет не работает.",
+  "ref": "Но интернет не работает.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Die Küche ist alt, aber das Bad ist renoviert.",
+  "ru": "Кухня старая, но ванная отремонтирован.",
+  "ref": "Кухня старая, но ванная отремонтирована.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Nein, der gehört meinem Mann, er trägt ihn im Winter.",
+  "ru": "Нет, он принадлежит моему мужу, он носит его зимой.",
+  "ref": "Нет, он принадлежит моему мужу, тот носит его зимой.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Eine neue E-Mail-Adresse hat Finn.",
+  "ru": "У новой почты есть Финн.",
+  "ref": "Новый адрес электронной почты у Финна.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "en",
+  "lv": "A1",
+  "s": "I can only speak German, but I'm learning English.",
+  "ru": "Я только могу говорить по-немецки, но я учу Енглиша.",
+  "ref": "Я говорю только по-немецки, но учу английский.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Das Handy ist voll, deshalb kann ich keine Fotos mehr machen.",
+  "ru": "Телефон полный, поэтому я больше не могу сделать фотографии.",
+  "ref": "Телефон заполнен, поэтому я больше не могу делать фото.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Der Kalender, der im Büro hängt, ist von Max.",
+  "ru": "Календарь, который висит в офисе, от Макса.",
+  "ref": "Календарь, который висит в офисе, от Макса.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Machst du Sport?",
+  "ru": "Ты занимаешься спортом?",
+  "ref": "Ты занимаешься спортом?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Wer hilft Ihnen?",
+  "ru": "Кто помогает Вам?",
+  "ref": "Кто вам помогает?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Wo steht bei euch der Router, und wer startet ihn neu?",
+  "ru": "Где стоит маршрутизатор у вас, и кто запустит его ново?",
+  "ref": "Где у вас стоит роутер и кто его перезагружает?",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Die Vorhänge sind grün.",
+  "ru": "Шторы зелёные.",
+  "ref": "Занавески зелёные.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Holst du auch was aus der Reinigung ab?",
+  "ru": "Ты тоже заберёшь что из химчистки?",
+  "ref": "Ты тоже что-нибудь забираешь из химчистки?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Er hat keinen Anzug, deshalb muss er einen leihen.",
+  "ru": "У него нет костюма, поэтому он должен быть одалживать.",
+  "ref": "У него нет костюма, поэтому ему нужно взять костюм напрокат.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Was muss Sami tun, um sich auf den Test vorzubereiten?",
+  "ru": "Что должен сделать Сами, чтобы готовиться на тест?",
+  "ref": "Что должен сделать Сами, чтобы подготовиться к тесту?",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Wo liegen in deinem Zimmer die Kabel, und stören sie dich?",
+  "ru": "Где лежат кабели в твоей комнате, и они мешают тебе?",
+  "ref": "Где в твоей комнате лежат кабели и мешают ли они тебе?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Mir sind die Finger kalt.",
+  "ru": "Меня пальцы холодные.",
+  "ref": "Мои пальцы мёрзнут.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "en",
+  "lv": "A2",
+  "s": "Could I possibly get a free refill, please?",
+  "ru": "Я мог бы получить, пожалуйста, possibly свободную добавку?",
+  "ref": "Не могла бы я получить бесплатную добавку, пожалуйста?",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Sie brauchen Ihr Zeugnis auf Deutsch.",
+  "ru": "Вам нужна своя табель на немецком.",
+  "ref": "Вам нужен ваш аттестат на немецком.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Ich wohne in Altstadt.",
+  "ru": "Я живу в Альтстадте.",
+  "ref": "Я живу в Альтштадте.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Das ist deine Mutter!",
+  "ru": "Это твоя мать!",
+  "ref": "Это твоя мама!",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "en",
+  "lv": "A2",
+  "s": "Is this ticket still valid?",
+  "ru": "Этот билет действительный всё ещё?",
+  "ref": "Этот билет ещё действителен?",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Ich habe keine Kopfhörer.",
+  "ru": "У меня нет наушников.",
+  "ref": "У меня нет наушников.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Meine Muttersprache ist Ukrainisch, aber ich spreche auch Russisch.",
+  "ru": "Мой родной язык украинский, но я говорю по-русски.",
+  "ref": "Мой родной язык — украинский, но я говорю и по-русски.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Du hast für deine Mutter ein Paket bestellt.",
+  "ru": "Ты заказал для своей матери посылку.",
+  "ref": "Ты заказал для своей мамы посылку.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "en",
+  "lv": "A1",
+  "s": "Her father is Tom.",
+  "ru": "Её святой отец — Том.",
+  "ref": "Её отец — Том.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "en",
+  "lv": "A2",
+  "s": "I understand a lot already.",
+  "ru": "Я уже понимаю много.",
+  "ref": "Я уже многое понимаю.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "en",
+  "lv": "A2",
+  "s": "This coffee is decaf, so it won't keep you awake.",
+  "ru": "Этот кофе кофе без кофеина, так что это не может держать тебя бодрствовать.",
+  "ref": "Этот кофе без кофеина, поэтому он не взбодрит.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "en",
+  "lv": "A2",
+  "s": "He always comes home too late for dinner.",
+  "ru": "Он всегда приходит домой тоже поздно для ужина.",
+  "ref": "Он всегда приходит домой слишком поздно к ужину.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Lernst du Deutsch zu Hause?",
+  "ru": "Ты учишь немецкий дома?",
+  "ref": "Ты учишь немецкий дома?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 43",
+  "tl": "en",
+  "lv": "A1",
+  "s": "He works in a school.",
+  "ru": "Он работает в школе.",
+  "ref": "Он работает в школе.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Ich konnte sie gestern nicht erreichen, weil ihr Handy aus war.",
+  "ru": "Я вчера не мог достигать их.",
+  "ref": "Я не смог(ла) дозвониться до неё вчера, потому что её телефон был выключен.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "en",
+  "lv": "A2",
+  "s": "You can bring a dog.",
+  "ru": "Ты можешь принести собаку.",
+  "ref": "Можно привести собаку.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "en",
+  "lv": "A1",
+  "s": "His schedule is packed this week.",
+  "ru": "Своё расписание упаковывают на этой неделе.",
+  "ref": "Его расписание на этой неделе забито до отказа.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Was trinkst du lieber: schwarzen Tee oder grünen Tee?",
+  "ru": "Что ты больше любишь пить чёрный чай или зелёный чай?",
+  "ref": "Что ты предпочитаешь пить: чёрный чай или зелёный?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Ö – das ist ein Umlaut.",
+  "ru": "Это Ö — умлаут.",
+  "ref": "Ö — это умлаут.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Wenn die Sonne scheint, sollte man den Computer ausmachen und rausgehen.",
+  "ru": "Если солнце светит, должны бы выключить компьютер, и rausgehen.",
+  "ref": "Когда светит солнце, стоит выключить компьютер и выйти на улицу.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Das ist mein Ehemann, den ich vor zwei Jahren geheiratet habe.",
+  "ru": "Это мой муж, которого я женился два года назад.",
+  "ref": "Это мой муж, за которого я вышла замуж два года назад.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "en",
+  "lv": "A2",
+  "s": "Amir is friendly.",
+  "ru": "Амир дружелюбный.",
+  "ref": "Амир дружелюбен.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Um sieben gibt es Abendbrot, damit alle zusammen essen können.",
+  "ru": "В семь есть ужин, чтобы все могли съесть вместе.",
+  "ref": "В семь будет ужин, чтобы все могли поесть вместе.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Bitte geben Sie uns einen Notfallkontakt.",
+  "ru": "Дайте, пожалуйста, нас контакт.",
+  "ref": "Пожалуйста, дайте нам контакт для экстренных случаев.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Am Freitag um 16 Uhr ist die Schlüsselübergabe.",
+  "ru": "В пятницу.",
+  "ref": "В пятницу в 16 часов передача ключей.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Oh, hier ist leider alles besetzt, es gibt keinen freien Tisch.",
+  "ru": "О, всё занят здесь к сожалению, нет свободного стола.",
+  "ref": "О, здесь, к сожалению, всё занято, свободных столиков нет.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Das Internet funktioniert aber nicht.",
+  "ru": "Но интернет не работает.",
+  "ref": "Но интернет не работает.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Ich habe keine Kopfhörer.",
+  "ru": "У меня нет наушников.",
+  "ref": "У меня нет наушников.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A1",
+  "s": "So, hier ist Ihr Kaffee, bitte schön, er ist noch heiß.",
+  "ru": "Так он ещё горячий.",
+  "ref": "Так, вот ваш кофе, пожалуйста, он ещё горячий.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Nein, sie hat keine.",
+  "ru": "Нет, у неё есть никакой.",
+  "ref": "Нет, у неё их нет.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Er möchte ins Café.",
+  "ru": "Он хочет в кафе.",
+  "ref": "Он хочет в кафе.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Ich wohne schon seit zwei Jahren in Altstadt, weil ich dort Arbeit gefunden habe.",
+  "ru": "Я уже живу два года в старом городе, потому что я нашёл там работу.",
+  "ref": "Я уже два года живу в Альтштадте, потому что нашёл там работу.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Sie möchten sich für einen Deutschkurs anmelden.",
+  "ru": "Вы хотите записаться для курса немецкого.",
+  "ref": "Вы хотите записаться на курс немецкого.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Sprachnachrichten sind praktisch.",
+  "ru": "Голосовые сообщения практичные.",
+  "ref": "Голосовые сообщения удобны.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Ich habe letzten Monat im Internet bestellt.",
+  "ru": "Я заказал последнему месяцу в интернете.",
+  "ref": "Я в прошлом месяце сделал заказ в интернете.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Er hat am Montag und am Mittwoch Fußball.",
+  "ru": "У него в понедельник и в среду футбол.",
+  "ref": "У него в понедельник и в среду футбол.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Sami helfen.",
+  "ru": "Сами помогает.",
+  "ref": "Помочь Сами.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Was macht Sami für den Test?",
+  "ru": "Что делает Сами для теста?",
+  "ref": "Что Сами делает для теста?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "en",
+  "lv": "A2",
+  "s": "There is no Tom here.",
+  "ru": "Нет тома здесь.",
+  "ref": "Тома здесь нет.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Der Bus kommt zu spät.",
+  "ru": "Автобус опаздывает.",
+  "ref": "Автобус опаздывает.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "en",
+  "lv": "A1",
+  "s": "We don't want receipts.",
+  "ru": "Мы не хотим квитанции.",
+  "ref": "Нам не нужны чеки.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Der Tee ist so süß, dass ich ihn nicht trinken kann.",
+  "ru": "Чай так сладкий, что я не могу выпить его.",
+  "ref": "Чай такой сладкий, что я не могу его пить.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "en",
+  "lv": "A1",
+  "s": "You go to the party.",
+  "ru": "Ты идёшь на вечеринку.",
+  "ref": "Ты идёшь на вечеринку.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "en",
+  "lv": "A2",
+  "s": "Your favorite café is closed today.",
+  "ru": "Твоё любимое кафе закрыто сегодня.",
+  "ref": "Ваше любимое кафе сегодня закрыто.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Trinkst du sofort oder wartest du erst?",
+  "ru": "Ты сразу пьёшь, или ты ждёшь сначала?",
+  "ref": "Ты пьёшь сразу или сначала ждёшь?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Um sieben gibt es Abendbrot.",
+  "ru": "В семь есть ужин.",
+  "ref": "В семь часов будет ужин.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Er braucht Hilfe.",
+  "ru": "Ему нужна помощь.",
+  "ref": "Ему нужна помощь.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Ich suche ein Zimmer, denn ich habe noch keine Möbel.",
+  "ru": "Я ищу комнату, и у меня ещё нет мебели.",
+  "ref": "Я ищу комнату, потому что у меня ещё нет мебели.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Seit zwei Jahren wohne ich in Altstadt.",
+  "ru": "Уже два года я живу в Альтстадте.",
+  "ref": "Уже два года я живу в Альтштадте.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Was ist besser: Stand-by oder ganz ausmachen?",
+  "ru": "Что лучше, или совсем режим ожидания выключать?",
+  "ref": "Что лучше: режим ожидания или полностью выключить?",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Ich spare mein Geld.",
+  "ru": "Я экономлю свои деньги.",
+  "ref": "Я коплю свои деньги.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Können Sie mir sagen, was am Mittwoch passiert?",
+  "ru": "Вы можете сказать мне, в среду что случается?",
+  "ref": "Можете сказать мне, что происходит в среду?",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "en",
+  "lv": "A2",
+  "s": "I like to talk to café workers.",
+  "ru": "Я люблю разговаривать к кафе рабочим.",
+  "ref": "Мне нравится разговаривать с работниками кафе.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Ja, das ist richtig.",
+  "ru": "Да, это правильно.",
+  "ref": "Да, это правильно.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "en",
+  "lv": "A2",
+  "s": "When I swallow, it hurts.",
+  "ru": "Когда я проглочу, это болеет.",
+  "ref": "Когда я глотаю, мне больно.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "en",
+  "lv": "A2",
+  "s": "I usually get a cappuccino at the counter before I sit down.",
+  "ru": "Я обычно получаю капучин в прилавке, перед тем как я сижу.",
+  "ref": "Я обычно беру капучино у стойки, прежде чем сесть.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Dein Cousin hat zu viele Plätzchen gegessen.",
+  "ru": "Твой двоюродный брат съел много слишком печений.",
+  "ref": "Твой двоюродный брат съел слишком много печенья.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Sie arbeiten viel.",
+  "ru": "Вы работаете много.",
+  "ref": "Вы много работаете.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Der Tee ist inzwischen so kalt geworden, dass ich ihn nicht mehr trinken möchte.",
+  "ru": "Чай сейчас стал так холодно, что я больше не хочу пить его.",
+  "ref": "Чай тем временем так остыл, что я больше не хочу его пить.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Dann ist die Lampe grün.",
+  "ru": "Потом лампа зелёная.",
+  "ref": "Потом лампочка зелёная.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Sprechen Sie zu Hause Deutsch oder eine andere Sprache?",
+  "ru": "Вы говорите дома или другой язык по-немецки?",
+  "ref": "Вы дома говорите по-немецки или на другом языке?",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Es gibt zu jedem Text eine Aufgabe.",
+  "ru": "Есть в каждый текст задание.",
+  "ref": "К каждому тексту есть задание.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Mein Freund ist eifersüchtig.",
+  "ru": "Мой друг ревнивый.",
+  "ref": "Мой друг ревнивый.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Ich habe ein Auto.",
+  "ru": "У меня есть машина.",
+  "ref": "У меня есть машина.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Zu Hause haben Sie keinen PC.",
+  "ru": "Дома у Вас нет компьютера.",
+  "ref": "Дома у вас нет компьютера.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Ich möchte wissen, ob dein Bett bequem ist.",
+  "ru": "Я хочу знать, ли твоя кровать удобная.",
+  "ref": "Я хочу знать, удобная ли у тебя кровать.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Am Wochenende bleibe ich zu Hause, weil ich einen Serienmarathon machen will.",
+  "ru": "На выходных я остаюсь дома, потому что я хочу сделать марафон.",
+  "ref": "На выходных я остаюсь дома, потому что хочу устроить сериальный марафон.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Es wird viel kälter, als es heute ist.",
+  "ru": "Становится холоднее.",
+  "ref": "Станет намного холоднее, чем сегодня.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Er hat kein Geschenk.",
+  "ru": "У него нет подарка.",
+  "ref": "У него нет подарка.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "en",
+  "lv": "A2",
+  "s": "She doesn't answer.",
+  "ru": "Она не отвечает.",
+  "ref": "Она не отвечает.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Übst du oft Deutsch?",
+  "ru": "Ты часто упражняешься немецкий?",
+  "ref": "Ты часто практикуешь немецкий?",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Oft ist ein Direktflug teurer, dafür aber schneller.",
+  "ru": "Часто прямой рейс дороже быстрее.",
+  "ref": "Прямой рейс часто дороже, зато быстрее.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Welchen Film siehst du gern, wenn du in den Ferien Zeit hast?",
+  "ru": "Его фильм ты любишь смотреть, если у тебя есть каникулам время?",
+  "ref": "Какой фильм ты любишь смотреть, когда у тебя на каникулах есть время?",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Deine Nachbarin reist in die Berge.",
+  "ru": "Твоя соседка путешествует на горы.",
+  "ref": "Твоя соседка отправляется в горы.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Deine Schwester hat ihre Jacke im Café vergessen.",
+  "ru": "Твоя сестра забыла свою куртку в кафе.",
+  "ref": "Твоя сестра забыла куртку в кафе.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Ich könnte auch schnell einen Tee holen, wenn Sie das möchten.",
+  "ru": "Я тоже быстро мог бы принести чай, если Вы хотите это.",
+  "ref": "Я мог бы быстро принести и чай, если вы хотите.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "en",
+  "lv": "A1",
+  "s": "It's quarter past seven!",
+  "ru": "Это четверть семь!",
+  "ref": "Уже четверть восьмого!",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Sofia spricht drei Sprachen.",
+  "ru": "София говорит на трёх языках.",
+  "ref": "София говорит на трёх языках.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "en",
+  "lv": "A2",
+  "s": "Nobody is there at this time of day.",
+  "ru": "Никого там нет в этом времени дня.",
+  "ref": "В это время суток там никого нет.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Benötigen wir sie alle?",
+  "ru": "Нам нужны они все?",
+  "ref": "Нужны ли нам они все?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Ich bin Lea.",
+  "ru": "Я Леа.",
+  "ref": "Я Леа.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Letzten Monat habe ich im Internet bestellt, weil es dort billiger war.",
+  "ru": "В прошлом месяце я заказал в интернете, потому что было дешевле там.",
+  "ref": "В прошлом месяце я сделал заказ в интернете, потому что там дешевле.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Er arbeitet als Ingenieur in einer großen Firma, die Autos baut.",
+  "ru": "Он работает инженером в большой фирме, которая строит машины.",
+  "ref": "Он работает инженером в большой фирме, которая производит машины.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Dein Nachbar bringt einen Hund mit.",
+  "ru": "Твой сосед приносит собаку.",
+  "ref": "Твой сосед берёт с собой собаку.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "en",
+  "lv": "A1",
+  "s": "It's a quarter past seven!",
+  "ru": "Это четверть прошлый семь!",
+  "ref": "Сейчас четверть восьмого!",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "en",
+  "lv": "A1",
+  "s": "We're already in the park, so come and join us!",
+  "ru": "Мы уже в парке, так приходить, и присоединяться нас!",
+  "ref": "Мы уже в парке, так что присоединяйтесь!",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Im Sprachcafé in der Bibliothek treffen sie sich.",
+  "ru": "В кафе в библиотеке они встречаются.",
+  "ref": "В языковом кафе в библиотеке они и встречаются.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "en",
+  "lv": "A2",
+  "s": "She is from Kyiv.",
+  "ru": "Она из Киева.",
+  "ref": "Она из Киева.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Ich vermisse dich, weil du so weit weg bist.",
+  "ru": "Я скучаю тебя, потому что ты weg так далеко, есть.",
+  "ref": "Я скучаю по тебе, потому что ты так далеко.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Dann fahre ich.",
+  "ru": "Потом я еду.",
+  "ref": "Тогда поеду я.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Für ein Amt brauchen Sie Ihr Schulzeugnis aus Ihrem Heimatland auf Deutsch.",
+  "ru": "Для должности Вам нужна Ваша табель успеваемости из Вашей родины на немецком.",
+  "ref": "Для ведомства вам нужен ваш школьный аттестат из вашей страны на немецком.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Nein, der gehört meinem Mann, er trägt ihn im Winter.",
+  "ru": "Нет, он принадлежит моему мужу, он носит его зимой.",
+  "ref": "Нет, он принадлежит моему мужу, тот носит его зимой.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Dieses Brot backe ich mit Sauerteig.",
+  "ru": "Этот хлеб я пеку с Зауертайгом.",
+  "ref": "Этот хлеб я пеку на закваске.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Ich kenne einen Weg.",
+  "ru": "Я знаю путь.",
+  "ref": "Я знаю дорогу.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Ich gehe schnell zum Geldautomaten, weil ich Geld brauche.",
+  "ru": "Я быстро иду в банкомат, потому что мне нужны деньги.",
+  "ref": "Я быстро иду к банкомату, потому что мне нужны деньги.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Deine Tante hat dir einen Pullover geschenkt, den sie selbst gestrickt hat.",
+  "ru": "Твоя тётя подарила тебе свитер, который она вязала сам.",
+  "ref": "Твоя тётя подарила тебе свитер, который сама связала.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Jeden Text hören Sie einmal.",
+  "ru": "Каждый текст Вы слушаете один раз.",
+  "ref": "Каждый текст вы услышите один раз.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Hier ist es ruhig und es gibt viele Parks.",
+  "ru": "Здесь спокойно, и есть много парков.",
+  "ref": "Здесь тихо, и много парков.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Deine Freundin trinkt keine Kuhmilch, weil sie Kuhmilch nicht verträgt.",
+  "ru": "Твоя подруга не пьёт коровье молоко, потому что она не подписывает коровье молоко.",
+  "ref": "Твоя подруга не пьёт коровье молоко, потому что не переносит его.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Wenn du Zeit hast, komm doch mal vorbei!",
+  "ru": "Если у тебя есть время, зайди!",
+  "ref": "Если у тебя есть время, заходи как-нибудь!",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Es kann sein, dass es für eine Aufgabe keine Lösung gibt.",
+  "ru": "Могущий, что нет для задания решения.",
+  "ref": "Может быть, что для одного задания решения нет.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Bezahlt ihr mit Freunden im Café zusammen oder getrennt?",
+  "ru": "Вы платите с друзьями в кафе вместе, или расстанетесь?",
+  "ref": "Вы с друзьями в кафе платите вместе или раздельно?",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Anna ist schon da, aber Tom kommt später.",
+  "ru": "Анна уже там, но Том приходит позже.",
+  "ref": "Анна уже здесь, а Том придёт позже.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "en",
+  "lv": "A2",
+  "s": "He is older.",
+  "ru": "Он старше.",
+  "ref": "Он старше.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Man braucht jede Stunde eine Pause.",
+  "ru": "Нужен каждый час перерыв.",
+  "ref": "Нужен перерыв каждый час.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Deine Nachbarin fährt in die Berge, weil sie dort Ski fahren möchte.",
+  "ru": "Твоя соседка едет на горы, потому что она хочет кататься там на лыже.",
+  "ref": "Твоя соседка едет в горы, потому что хочет там кататься на лыжах.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Sie treffen sich im Sprachcafé in der Bibliothek.",
+  "ru": "Вы встречаетесь в кафе в библиотеке.",
+  "ref": "Они встречаются в языковом кафе в библиотеке.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "en",
+  "lv": "A1",
+  "s": "That's Lisa.",
+  "ru": "Это Лиза.",
+  "ref": "Это Лиза.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Mein Heimatland ist Syrien, aber seit einiger Zeit lebe ich in Deutschland.",
+  "ru": "Моя родина — Сирия, но уже несколько времён я живу в Германии.",
+  "ref": "Моя родина — Сирия, но уже некоторое время я живу в Германии.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Ich hätte gern etwas Zucker.",
+  "ru": "Я хотел бы что-то сахар.",
+  "ref": "Мне хотелось бы немного сахара.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "en",
+  "lv": "A2",
+  "s": "Do you photograph your drinks?",
+  "ru": "Ты фотографируешь свои пить?",
+  "ref": "Вы фотографируете свои напитки?",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Ich habe es gestern gemacht, weil ich heute keine Zeit habe.",
+  "ru": "Я вчера сделал, потому что у меня сегодня нет времени.",
+  "ref": "Я сделал это вчера, потому что сегодня у меня нет времени.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Gibst du mir bitte das Ladekabel?",
+  "ru": "Ты дашь, пожалуйста, мне зарядный кабель?",
+  "ref": "Дашь мне, пожалуйста, зарядный кабель?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 47",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Diese Wohngegend ist ruhig und hat viele Parks.",
+  "ru": "Это добрососедство спокойное, и много парков.",
+  "ref": "Этот район тихий, и в нём много парков.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "en",
+  "lv": "A2",
+  "s": "I understand a little.",
+  "ru": "Я понимаю немного.",
+  "ref": "Я немного понимаю.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Bitte sprecht langsam!",
+  "ru": "Медленно говорить, пожалуйста!",
+  "ref": "Пожалуйста, говорите медленно!",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Er findet ihn zu lang.",
+  "ru": "Он считает его слишком длинным.",
+  "ref": "Он считает его слишком длинным.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Die Ausstellung ist oben.",
+  "ru": "Выставка наверху.",
+  "ref": "Выставка наверху.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Tut mir leid.",
+  "ru": "Мне жаль.",
+  "ref": "Мне жаль.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Man sucht zuerst online.",
+  "ru": "Ищут сначала онлайн.",
+  "ref": "Сначала ищут в интернете.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Sprecht bitte langsam!",
+  "ru": "Говорите, пожалуйста, медленно!",
+  "ref": "Говорите, пожалуйста, медленно!",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Wie viel Uhr ist es?",
+  "ru": "Сколько времени?",
+  "ref": "Сколько времени?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Es tut mir leid.",
+  "ru": "Мне жаль.",
+  "ref": "Мне жаль.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Welche Bedeutung hat er?",
+  "ru": "Какое значение у него есть?",
+  "ref": "Какое у него значение?",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Es wird kalt.",
+  "ru": "Становится холодно.",
+  "ref": "Становится холодно.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Wie viel ist die Lampe?",
+  "ru": "Сколько стоит лампа?",
+  "ref": "Сколько лампа?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "en",
+  "lv": "A2",
+  "s": "There's no Tom here.",
+  "ru": "Нет тома здесь.",
+  "ref": "Тома здесь нет.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Kaufst du online?",
+  "ru": "Ты покупаешь онлайн?",
+  "ref": "Ты покупаешь онлайн?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Meine Finger sind kalt.",
+  "ru": "Мои пальцы холодные.",
+  "ref": "Мои пальцы холодные.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "en",
+  "lv": "A1",
+  "s": "And who is this person?",
+  "ru": "И кто этот человек?",
+  "ref": "А кто этот человек?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "en",
+  "lv": "A2",
+  "s": "I like café workers.",
+  "ru": "Мне нравятся рабочие кафе.",
+  "ref": "Мне нравятся работники кафе.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Mein Schlafzimmer ist nicht dunkel.",
+  "ru": "Моя спальня не тёмная.",
+  "ref": "Моя спальня не тёмная.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "en",
+  "lv": "A1",
+  "s": "My name is Sofia.",
+  "ru": "Моё имя — София.",
+  "ref": "Меня зовут Софья.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Ihr Sohn geht zur Schule.",
+  "ru": "Ваш сын ходит в школу.",
+  "ref": "Ваш сын ходит в школу.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Roll bitte die Yogamatte zusammen!",
+  "ru": "Сверни, пожалуйста, коврик для йоги!",
+  "ref": "Сверни, пожалуйста, коврик для йоги!",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "en",
+  "lv": "A1",
+  "s": "Anna is my wife.",
+  "ru": "Анна — моя жена.",
+  "ref": "Анна — моя жена.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "en",
+  "lv": "A1",
+  "s": "This is her sister, Lisa.",
+  "ru": "Лиза, это её сестра.",
+  "ref": "Это её сестра Лиза.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Ich zeige das Foto.",
+  "ru": "Я показываю фотографию.",
+  "ref": "Я показываю фото.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Zu meinen Eltern fahre ich.",
+  "ru": "К своим родителям я еду.",
+  "ref": "К родителям я еду.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "en",
+  "lv": "A2",
+  "s": "Show your ticket.",
+  "ru": "Покажи свой билет.",
+  "ref": "Покажите билет.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Morgen geht es leider nicht.",
+  "ru": "Завтра к сожалению не получается.",
+  "ref": "Завтра, к сожалению, не получится.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Ihn hat Max gemacht.",
+  "ru": "Его Макс сделал.",
+  "ref": "Его сделал Макс.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "en",
+  "lv": "A1",
+  "s": "He works at a school.",
+  "ru": "Он работает в школе.",
+  "ref": "Он работает в школе.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "en",
+  "lv": "A2",
+  "s": "Who buys milk?",
+  "ru": "Кто покупает молоко?",
+  "ref": "Кто покупает молоко?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Das Handy ist voll.",
+  "ru": "Телефон полный.",
+  "ref": "Телефон заполнен.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "en",
+  "lv": "A2",
+  "s": "When I swallow, it hurts.",
+  "ru": "Когда я проглочу, это болеет.",
+  "ref": "Когда я глотаю, мне больно.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Wie ist das Wetter morgen?",
+  "ru": "Как погода завтра?",
+  "ref": "Какая погода завтра?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Nein, sie hat keine Kinder.",
+  "ru": "Нет, у неё нет детей.",
+  "ref": "Нет, у неё нет детей.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Rechts ist die Treppe.",
+  "ru": "Справа лестница.",
+  "ref": "Справа лестница.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Bestellst du gern im Internet?",
+  "ru": "Ты любишь заказывать в интернете?",
+  "ref": "Ты любишь заказывать в интернете?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Meiner Tante gehört sie.",
+  "ru": "Моей тёте она принадлежит.",
+  "ref": "Моей тёте она принадлежит.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Thomas setzt sie jetzt auf.",
+  "ru": "Томас сейчас наденет её.",
+  "ref": "Томас сейчас надевает её.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Das Internet funktioniert aber nicht.",
+  "ru": "Но интернет не работает.",
+  "ref": "Но интернет не работает.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Sie haben ein Zimmer!",
+  "ru": "У Вас есть комната!",
+  "ref": "У вас есть комната!",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Mein Freund ist manchmal eifersüchtig.",
+  "ru": "Мой друг иногда ревнивый.",
+  "ref": "Мой друг иногда ревнует.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Jetzt ist kein guter Zeitpunkt.",
+  "ru": "Сейчас момент не хороший.",
+  "ref": "Сейчас неподходящее время.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "en",
+  "lv": "A1",
+  "s": "He has soccer on Monday.",
+  "ru": "У него футбол в понедельник.",
+  "ref": "В понедельник у него футбол.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Der Kurs kostet nichts.",
+  "ru": "Курс не стоит ничего.",
+  "ref": "Курс ничего не стоит.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Ich habe im Internet bestellt.",
+  "ru": "Я заказал в интернете.",
+  "ref": "Я сделал заказ в интернете.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Soll ich sie ausmachen?",
+  "ru": "Я должен выключить их?",
+  "ref": "Мне их выключить?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Wo finde ich den Eingang?",
+  "ru": "Где я найду вход?",
+  "ref": "Где я найду вход?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Sie hören Ansagen und Gespräche.",
+  "ru": "Вы слушаете объявления и разговоры.",
+  "ref": "Вы услышите объявления и разговоры.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Ist es im Keller kalt?",
+  "ru": "Холодно в подвале?",
+  "ref": "В подвале холодно?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Der Schein ist nicht alt.",
+  "ru": "Купюра не старая.",
+  "ref": "Купюра не старая.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Wer entscheidet das?",
+  "ru": "Кто решает это?",
+  "ref": "Кто это решает?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Diese Show lieben viele Zuschauer.",
+  "ru": "Это шоу любит много зрителей.",
+  "ref": "Это шоу любят многие зрители.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Ich zeige dir das Foto.",
+  "ru": "Я показываю тебе фотографию.",
+  "ref": "Я покажу тебе фото.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Meine Eltern sind getrennt.",
+  "ru": "Мои родители раздельны.",
+  "ref": "Мои родители расстались.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Es ist kalt.",
+  "ru": "Холодно.",
+  "ref": "Холодно.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Sie spricht kein Deutsch.",
+  "ru": "Она не говорит по-немецки.",
+  "ref": "Она не говорит по-немецки.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Wer braucht Zucker?",
+  "ru": "Кому нужен сахар?",
+  "ref": "Кому нужен сахар?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Nein, der gehört meinem Mann.",
+  "ru": "Нет, он принадлежит моему мужу.",
+  "ref": "Нет, он принадлежит моему мужу.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "en",
+  "lv": "A1",
+  "s": "They don't have children.",
+  "ru": "У них нет детей.",
+  "ref": "У них нет детей.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "en",
+  "lv": "A2",
+  "s": "We get along well.",
+  "ru": "Мы хорошо получаем вдоль.",
+  "ref": "Мы ладим.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Hier ist alles voll.",
+  "ru": "Здесь всё полный.",
+  "ref": "Здесь всё занято.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Meine Eltern sind geschieden.",
+  "ru": "Мои родители разведены.",
+  "ref": "Мои родители в разводе.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "en",
+  "lv": "A2",
+  "s": "Show the conductor your ticket.",
+  "ru": "Покажи кондуктор свой билет.",
+  "ref": "Покажите контролёру ваш билет.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "en",
+  "lv": "A1",
+  "s": "Nice to meet you too!",
+  "ru": "Приятный, тоже встречать тебя!",
+  "ref": "Мне тоже приятно познакомиться!",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Kaufst du gern online?",
+  "ru": "Ты любишь покупать онлайн?",
+  "ref": "Ты любишь покупать онлайн?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Um sieben gibt es Abendbrot.",
+  "ru": "В семь есть ужин.",
+  "ref": "В семь часов будет ужин.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Ist das Bad groß?",
+  "ru": "Ванная большая?",
+  "ref": "Ванная большая?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Was machst du an Silvester?",
+  "ru": "Что ты делаешь на Новый год?",
+  "ref": "Что ты делаешь на Новый год?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "en",
+  "lv": "A1",
+  "s": "Again, please?",
+  "ru": "Снова пожалуйста, пожалуйста?",
+  "ref": "Ещё раз, пожалуйста?",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Wo steht der Router?",
+  "ru": "Где стоит маршрутизатор?",
+  "ref": "Где стоит роутер?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "en",
+  "lv": "A2",
+  "s": "You can transfer for free.",
+  "ru": "Ты можешь перевести бесплатно.",
+  "ref": "Вы можете пересесть бесплатно.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Um sieben essen wir.",
+  "ru": "В семь мы едим.",
+  "ref": "В семь мы едим.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Ich schaue am Wochenende Serien.",
+  "ru": "Я смотрю на выходных сериалы.",
+  "ref": "На выходных я смотрю сериалы.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "en",
+  "lv": "A1",
+  "s": "What's this?",
+  "ru": "Что это?",
+  "ref": "Что это?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "en",
+  "lv": "A1",
+  "s": "Ben is fourteen years old.",
+  "ru": "Бену четырнадцать лет.",
+  "ref": "Бену четырнадцать лет.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Machst du Sport?",
+  "ru": "Ты занимаешься спортом?",
+  "ref": "Ты занимаешься спортом?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Deine Hände sind rot.",
+  "ru": "Твои руки красные.",
+  "ref": "Твои руки красные.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Im Zug haben wir Zeit.",
+  "ru": "В поезде у нас есть время.",
+  "ref": "В поезде у нас есть время.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Wir treffen uns halb acht.",
+  "ru": "Мы встречаемся в половине восьмого.",
+  "ref": "Мы встречаемся в половине восьмого.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Unser Drucker ist an.",
+  "ru": "Наш принтер включён.",
+  "ref": "Наш принтер включён.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Dein Freund ist durstig.",
+  "ru": "Твой друг жаждущий.",
+  "ref": "Твой друг хочет пить.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Das ist deine Mama!",
+  "ru": "Это твоя мама!",
+  "ref": "Это твоя мама!",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Kanada hat eine andere Zeitzone.",
+  "ru": "У Канады есть другой часовой.",
+  "ref": "У Канады другой часовой пояс.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Heute hat euer Lieblingscafé geschlossen.",
+  "ru": "Сегодня ваше кафе закрыло.",
+  "ref": "Сегодня ваше любимое кафе закрыто.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Das ist schlecht.",
+  "ru": "Это плохо.",
+  "ref": "Это плохо.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Der Quark schmeckt sehr gut.",
+  "ru": "Творог нравится очень хорошо.",
+  "ref": "Творог очень вкусный.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Der Kurs ist gratis.",
+  "ru": "Курс бесплатно.",
+  "ref": "Курс бесплатный.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "en",
+  "lv": "A2",
+  "s": "I stayed home.",
+  "ru": "Я оставался домой.",
+  "ref": "Я остался дома.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Wie oft haben Sie Kurs?",
+  "ru": "Как часто у Вас курс?",
+  "ref": "Как часто у вас занятия?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Er bekommt einen Espresso.",
+  "ru": "Он получает эспрессо.",
+  "ref": "Он получает эспрессо.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Das Zimmer ist hell.",
+  "ru": "Комната светлая.",
+  "ref": "Комната светлая.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "en",
+  "lv": "A1",
+  "s": "Lee has a son, Tom.",
+  "ru": "У Ли есть сын, Том.",
+  "ref": "У Ли есть сын, Том.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Hast du zu Hause Bilder?",
+  "ru": "У тебя есть дома картины?",
+  "ref": "Дома у тебя есть картины?",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Das ist ja sehr interessant.",
+  "ru": "Это очень интересно.",
+  "ref": "Это очень интересно!",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "en",
+  "lv": "A2",
+  "s": "There is no Tom here.",
+  "ru": "Нет тома здесь.",
+  "ref": "Тома здесь нет.",
+  "ok": 0
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "en",
+  "lv": "A2",
+  "s": "Your phone has no battery.",
+  "ru": "У твоего телефона нет батарейки.",
+  "ref": "У вашего телефона нет заряда.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Dein Freund hat Durst.",
+  "ru": "Твой друг хочет пить.",
+  "ref": "Твой друг хочет пить.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Mein Sohn hat eine Schwester.",
+  "ru": "У моего сына есть сестра.",
+  "ref": "У моего сына есть сестра.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Das Internet geht nicht.",
+  "ru": "Интернет не работает.",
+  "ref": "Интернет не работает.",
+  "ok": 1
+ },
+ {
+  "set": "dev seed 53, до 5 слов",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Da ist Anna.",
+  "ru": "Вот Анна.",
+  "ref": "Вот Анна.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "en",
+  "lv": "A2",
+  "s": "Sofia now has two friends in the city.",
+  "ru": "У Софии сейчас два друга в городе.",
+  "ref": "У Софьи теперь двое друзей в городе.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "en",
+  "lv": "A2",
+  "s": "Please put your phone on speaker.",
+  "ru": "Класть, пожалуйста, твой телефон на носителе.",
+  "ref": "Пожалуйста, включите громкую связь.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Ich möchte umschalten.",
+  "ru": "Я хочу переключиться.",
+  "ref": "Я хотел бы переключить.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Machst du manchmal im Café Hausaufgaben?",
+  "ru": "Ты иногда делаешь в кафе домашние задания?",
+  "ref": "Ты иногда делаешь уроки в кафе?",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "en",
+  "lv": "A1",
+  "s": "No, no children.",
+  "ru": "Нет, не дети.",
+  "ref": "Нет, детей нет.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Bei deiner Kollegin kommt aus den Lautsprechern kein Ton.",
+  "ru": "У твоего коллеги тон не приходит из колонок.",
+  "ref": "У твоей коллеги из колонок нет звука.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Wo ist dein Schlafzimmer?",
+  "ru": "Где твоя спальня?",
+  "ref": "Где твоя спальня?",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "en",
+  "lv": "A1",
+  "s": "Finn has an email.",
+  "ru": "У Финна есть электронная почта.",
+  "ref": "У Финна есть почта.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Wo liegen bei euch die Handschuhe, und wer sucht sie immer?",
+  "ru": "Где лежат перчатки у вас, и кто всегда ищет её?",
+  "ref": "Где у вас лежат перчатки, и кто их всегда ищет?",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Ich wohne in Lindenbrück.",
+  "ru": "Я живу в Линденбрюке.",
+  "ref": "Я живу в Линденбрюке.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Checkst du morgens die Wetter-App?",
+  "ru": "Ты заценить утром погодное приложение?",
+  "ref": "Ты проверяешь по утрам приложение погоды?",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Ich bleibe zu Hause, weil ich krank bin.",
+  "ru": "Я остаюсь дома, потому что я болен.",
+  "ref": "Я остаюсь дома, потому что я болен(на).",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Max und Tom sind Zwillinge.",
+  "ru": "Макс и Том — близнецы.",
+  "ref": "Макс и Том — близнецы.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "en",
+  "lv": "A1",
+  "s": "Talk to you soon!",
+  "ru": "Скоро разговаривай в тебя!",
+  "ref": "Скоро поговорим!",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Die Birne ist saftig.",
+  "ru": "Груша сочная.",
+  "ref": "Груша сочная.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Ich koche Kaffee.",
+  "ru": "Я готовлю кофе.",
+  "ref": "Я варю кофе.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Falls du die Sendung verpasst hast, findest du sie in der Mediathek.",
+  "ru": "Если ты пропустил передачу, ты находишь её в Mediathek.",
+  "ref": "Если ты пропустил передачу, найдёшь её в медиатеке.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Die Heizung ist kalt, deshalb friere ich.",
+  "ru": "Отопление холодное, поэтому я мёрзну.",
+  "ref": "Батарея холодная, поэтому я мёрзну.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "en",
+  "lv": "A2",
+  "s": "Do you want a seat?",
+  "ru": "Ты хочешь сидение?",
+  "ref": "Хотите место?",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Schreibst du schnell?",
+  "ru": "Ты быстро пишешь?",
+  "ref": "Ты пишешь быстро?",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Mir ist am Kopf kalt.",
+  "ru": "Мне холодно на голове.",
+  "ref": "У меня мёрзнет голова.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Sie ist nett.",
+  "ru": "Она милая.",
+  "ref": "Она милая.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Das Handy muss ich laden.",
+  "ru": "Телефон я должен пригласить.",
+  "ref": "Телефон мне нужно зарядить.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "en",
+  "lv": "A2",
+  "s": "Emily writes it slowly because she checks every letter.",
+  "ru": "Эмили медленно пишет это, потому что она проверяет каждое письмо.",
+  "ref": "Эмили пишет это медленно, потому что проверяет каждую букву.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Das Zimmer ist sehr laut, deshalb kann ich nicht schlafen.",
+  "ru": "Комната очень громко, поэтому я не могу спать.",
+  "ref": "Комната очень шумная, поэтому я не могу спать.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Drücken Sie die 2.",
+  "ru": "Нажмите 2.",
+  "ref": "Нажмите 2.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Schaust du in die App?",
+  "ru": "Ты смотришь в приложение?",
+  "ref": "Ты смотришь в приложение?",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Schreiben Sie hier Ihren Vornamen.",
+  "ru": "Напишите здесь своё имя.",
+  "ref": "Напишите здесь своё имя.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Ich frühstücke heute mal richtig deftig.",
+  "ru": "Я сегодня очень завтракаю сытно.",
+  "ref": "Я сегодня позавтракаю по-настоящему плотно.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Heute kommt Felix mit, weil er erst seit einer Woche im Büro arbeitet.",
+  "ru": "Сегодня Феликс пойдёт вместе, потому что он работает уже сначала неделю в офисе.",
+  "ref": "Сегодня Феликс идёт с нами, потому что он работает в офисе всего неделю.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Von dieser App bekomme ich zu viele Benachrichtigungen.",
+  "ru": "Из этого приложения я получаю слишком много советов.",
+  "ref": "От этого приложения я получаю слишком много уведомлений.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Amir ist froh, aber müde.",
+  "ru": "Амир счастлив, но усталый.",
+  "ref": "Амир рад, но устал.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Wir wohnen in einem ruhigen Vorort von Köln, weil wir die Ruhe mögen.",
+  "ru": "Мы живём в спокойном пригороде Кёльна, потому что нам нравится тишина.",
+  "ref": "Мы живём в тихом пригороде Кёльна, потому что любим тишину.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "en",
+  "lv": "A2",
+  "s": "I have a bruise now.",
+  "ru": "У меня сейчас есть синяк.",
+  "ref": "У меня теперь синяк.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Hast du viele Schränke?",
+  "ru": "У тебя много шкафов?",
+  "ref": "У тебя много шкафов?",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Jetzt hat Sofia zwei Freunde in der Stadt.",
+  "ru": "Сейчас у Софии два друга в городе.",
+  "ref": "Теперь у Софии есть два друга в городе.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Sie haben keine Kinder, aber sie haben eine Katze.",
+  "ru": "У Вас нет детей, но у них есть кошка.",
+  "ref": "У них нет детей, но есть кошка.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Ihre Heimat, die Ukraine, ist weit weg.",
+  "ru": "Ваша родина, Украина далеко.",
+  "ref": "Её родина, Украина, далеко.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Das Stück hat sehr gut gefallen.",
+  "ru": "Кусок нравился очень хорошо.",
+  "ref": "Спектакль очень понравился.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Ich mag Frischkäse am liebsten auf warmem Toast.",
+  "ru": "Мне нравится сливочные сыры на милом на тёплом тосте.",
+  "ref": "Больше всего я люблю сливочный сыр на тёплом тосте.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Zuerst sprechen sie Deutsch und dann Arabisch.",
+  "ru": "Сначала они говорят по-немецки.",
+  "ref": "Сначала они говорят по-немецки, а затем по-арабски.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Mir war so kalt.",
+  "ru": "Мне было так холодно.",
+  "ref": "Мне было так холодно.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Der Knoblauch riecht stark.",
+  "ru": "Чеснок пахнёт сильно.",
+  "ref": "Чеснок сильно пахнет.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Im Kino ist die Leinwand sehr groß.",
+  "ru": "В кино холст очень большой.",
+  "ref": "В кинотеатре экран очень большой.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Lesen Sie den Text und die Aufgaben 1 bis 5.",
+  "ru": "Прочитайте текст и задания 1 до 5.",
+  "ref": "Прочитайте текст и задания с 1 по 5.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Ich will es wechseln.",
+  "ru": "Я хочу поменять это.",
+  "ref": "Я хочу это поменять.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Herr Braun ist oft hier.",
+  "ru": "Господин Браун часто здесь.",
+  "ref": "Господин Браун часто здесь.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Ich heiße Sofia und komme aus Polen.",
+  "ru": "Я зову Софию, и из Польши.",
+  "ref": "Меня зовут София, и я из Польши.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "en",
+  "lv": "A1",
+  "s": "I only have twelve euros.",
+  "ru": "У меня только двенадцать евро.",
+  "ref": "У меня только двенадцать евро.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "en",
+  "lv": "A2",
+  "s": "Emily writes it one letter at a time.",
+  "ru": "Эмили пишет это одно письмо во времени.",
+  "ref": "Эмили пишет это по одной букве.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Für mich einen Kaffee mit Hafermilch.",
+  "ru": "Кофе для меня с Хафермильхом.",
+  "ref": "Мне кофе с овсяным молоком.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Lilli ist stolz, weil ihre Familie toll ist.",
+  "ru": "Лилли гордый, потому что её семья отличная.",
+  "ref": "Лилли гордится, потому что её семья классная.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "en",
+  "lv": "A1",
+  "s": "Are you standing at the main entrance or at the side door?",
+  "ru": "Ты стоишь в главном входе или двери стороны?",
+  "ref": "Ты стоишь у главного входа или у боковой двери?",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "en",
+  "lv": "A1",
+  "s": "Use a card.",
+  "ru": "Используй карту.",
+  "ref": "Пользуйтесь картой.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Die Heizung ist kalt.",
+  "ru": "Отопление холодное.",
+  "ref": "Батарея холодная.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Ich schicke eine Mail.",
+  "ru": "Я отправляю письмо.",
+  "ref": "Я отправляю письмо.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Wie viel Platz gibt es in deinem Kleiderschrank?",
+  "ru": "Сколько места есть в твоём платяном шкафу?",
+  "ref": "Сколько места в твоём шкафу?",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "en",
+  "lv": "A2",
+  "s": "Your sister needs the Wi-Fi password to check her email.",
+  "ru": "Твоей сестре нужен пароль Фи, проверять её электронную почту.",
+  "ref": "Вашей сестре нужен пароль от Wi-Fi, чтобы проверить почту.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Ich weiß das nicht genau.",
+  "ru": "Я не знаю это точно.",
+  "ref": "Я точно этого не знаю.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Oft wird ihre Hose schmutzig.",
+  "ru": "Часто её брюки становятся грязно.",
+  "ref": "Часто её брюки пачкаются.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "en",
+  "lv": "A2",
+  "s": "Is that good for you?",
+  "ru": "Это хорошо для тебя?",
+  "ref": "Это хорошо для тебя?",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Es ist sehr laut im Zimmer.",
+  "ru": "Это очень громко в комнате.",
+  "ref": "В комнате очень шумно.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Wie oft hast du Jeans an?",
+  "ru": "Как часто ты носишь джинсы?",
+  "ref": "Как часто ты носишь джинсы?",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Vielleicht hat ihn jemand gefunden.",
+  "ru": "Может быть кто-то нашёл его.",
+  "ref": "Может быть, кто-то его нашёл.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "en",
+  "lv": "A2",
+  "s": "We’re having a barbecue at my place on Saturday, and it would be great if you could come.",
+  "ru": "У нас есть барбекю у меня, и бы отлично, если ты мог бы прийти.",
+  "ref": "В субботу у меня барбекю, и было бы здорово, если бы вы пришли.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Lilli ist neun Jahre alt und geht in die dritte Klasse.",
+  "ru": "Лилли девять лет.",
+  "ref": "Лилли девять лет, и она ходит в третий класс.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Plötzlich ist der Bildschirm von deiner Schwester schwarz.",
+  "ru": "Внезапно экран чёрный от твоей сестры.",
+  "ref": "Вдруг экран твоей сестры стал чёрным.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "en",
+  "lv": "A2",
+  "s": "Grandma Gisela has been retired for five years.",
+  "ru": "Грандму Гизела вышли на пенсию пять лет.",
+  "ref": "Бабушка Гизела на пенсии уже пять лет.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Sehr erfreut, Sofia!",
+  "ru": "Очень доволен, София!",
+  "ref": "Очень приятно, София!",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "en",
+  "lv": "A1",
+  "s": "Dad can't talk now.",
+  "ru": "Папа сейчас не может разговаривать.",
+  "ref": "Папа сейчас не может говорить.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Kaffee ist hier.",
+  "ru": "Кофе здесь.",
+  "ref": "Кофе здесь.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Er bringt zwei Tassen Tee.",
+  "ru": "Он приносит две чашки, чай.",
+  "ref": "Он приносит две чашки чая.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "en",
+  "lv": "A2",
+  "s": "Passengers are now allowed to board the train.",
+  "ru": "Пассажиры сейчас дозволены доска поезд.",
+  "ref": "Пассажирам теперь разрешено сесть в поезд.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "en",
+  "lv": "A1",
+  "s": "Here is some coffee.",
+  "ru": "Вот кофе.",
+  "ref": "Вот кофе.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Deine Oma bestellt ein Kännchen.",
+  "ru": "Твоя бабушка заказывает кувшинчик.",
+  "ref": "Твоя бабушка заказывает чайничек.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Der Bus verkehrt im Stundentakt.",
+  "ru": "Автобус точит в такте.",
+  "ref": "Автобус курсирует с интервалом в час.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "en",
+  "lv": "A2",
+  "s": "He says “Good morning” and shakes hands with Rosa in the morning.",
+  "ru": "Он говорит хорошее утро руки с Розой.",
+  "ref": "Он говорит «Good morning» и утром пожимает Розе руку.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Wenn Sie nach der Arbeit Zeit haben, möchten Sie Deutsch lernen.",
+  "ru": "Если у Вас есть после работы время, хотите выучить немецкий.",
+  "ref": "Если у вас после работы есть время, вы хотите учить немецкий.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Wie viele Zimmer haben Sie?",
+  "ru": "Сколько комнат у Вас?",
+  "ref": "Сколько у вас комнат?",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Herr Weber schaut die Bilder lange an.",
+  "ru": "Господин Вебер смотрит картины долго.",
+  "ref": "Господин Вебер долго смотрит на картинки.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Die Maus von deiner Tante funktioniert nicht mehr.",
+  "ru": "Мышь твоей тёти больше не работает.",
+  "ref": "Мышка твоей тёти больше не работает.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Ich wollte den auch.",
+  "ru": "Я тоже хотел чей.",
+  "ref": "Я тоже его хотел.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Die Helligkeit ist zu hoch, deshalb tun mir die Augen weh.",
+  "ru": "Яркость слишком высокая, у меня поэтому болят глаза.",
+  "ref": "Яркость слишком высокая, поэтому у меня болят глаза.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Max ist in der Stadt.",
+  "ru": "Макс в городе.",
+  "ref": "Макс в городе.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Es ist heute kalt.",
+  "ru": "Сегодня холодно.",
+  "ref": "Сегодня холодно.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Herr Nowaks Sohn kann diese Woche nicht helfen.",
+  "ru": "Господин Новакс не может помочь на этой неделе.",
+  "ref": "Сын господина Новака на этой неделе не может помочь.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Was ist für ein gutes Café am wichtigsten?",
+  "ru": "Что важное для хорошего кафе?",
+  "ref": "Что важнее всего для хорошего кафе?",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Deine Nachbarin hat einen Hund, der jeden Tag laut bellt.",
+  "ru": "У твоей соседки есть собака, которая лает каждый день громко.",
+  "ref": "У твоей соседки есть собака, которая каждый день громко лает.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "en",
+  "lv": "A2",
+  "s": "I put sweetener in my coffee.",
+  "ru": "Я положил подсластитель в своём кофе.",
+  "ref": "Я кладу подсластитель в кофе.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Es gibt keinen Unterricht.",
+  "ru": "Нет урока.",
+  "ref": "Занятий нет.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Jetzt tut ihm der Bauch weh, weil er zu viel gegessen hat.",
+  "ru": "У него сейчас болит, потому что он ел слишком много живот.",
+  "ref": "Теперь у него болит живот, потому что он слишком много съел.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A1",
+  "s": "Es ist groß.",
+  "ru": "Велико.",
+  "ref": "Он большой.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "en",
+  "lv": "A2",
+  "s": "I'll be working late tonight, so don't wait for me.",
+  "ru": "Я буду работать поздний вечер, так не ждёт для меня.",
+  "ref": "Сегодня я буду работать допоздна, так что не жди меня.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "en",
+  "lv": "A1",
+  "s": "I'm OK.",
+  "ru": "Я ладный.",
+  "ref": "Нормально.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "en",
+  "lv": "A2",
+  "s": "You can use a laptop.",
+  "ru": "Ты можешь использовать ноутбук.",
+  "ref": "Можно пользоваться ноутбуком.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Wir sagen „Sie“ zu Frau Brandl, du sagst „du“ zu mir.",
+  "ru": "Мы говорим Вы “ к госпоже Брандль, ты говоришь ты “ в меня.",
+  "ref": "Мы говорим «вы» госпоже Брандль, ты говоришь «ты» мне.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Dein Opa friert zu Hause auf dem Sofa.",
+  "ru": "Дедушка мёрзнет дома.",
+  "ref": "Твой дедушка мёрзнет дома на диване.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Ein Knopf fehlt.",
+  "ru": "Пуговица хватает.",
+  "ref": "Не хватает пуговицы.",
+  "ok": 0
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Ich helfe Ihnen gern, wenn Sie Probleme mit Deutsch haben.",
+  "ru": "Я люблю помогать Вам, если у Вас есть проблемы с немецким.",
+  "ref": "Я охотно помогу вам, если у вас проблемы с немецким.",
+  "ok": 1
+ },
+ {
+  "set": "test seed 31 (те же 100, что в kt_judged.json)",
+  "tl": "de",
+  "lv": "A2",
+  "s": "Noch einmal, bitte.",
+  "ru": "Ещё один раз, пожалуйста.",
+  "ref": "Ещё раз, пожалуйста.",
+  "ok": 1
+ }
+]

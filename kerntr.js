@@ -26,6 +26,14 @@
   const KC = new Map();
   async function corp(env, tl, id) { if (id == null || !env.kload) return null; const f = "x" + (id % 64).toString(16).padStart(2, "0"), k = tl + f;
     if (!KC.has(k)) KC.set(k, Promise.resolve(env.kload(tl, f)).then(x => x || {}).catch(() => ({}))); const d = await KC.get(k); return d[id] || null }
+  /* значение по соседу (tools/kerntr/kt_ctx.py): номер леммы → {номер леммы-соседа: [ru, совместно]}; сосед — главное слово или зависимое в разборе */
+  async function ctxBucket(env, tl, id) { if (id == null || !env.kload) return null; const f = "c" + (id % 64).toString(16).padStart(2, "0"), k = tl + f;
+    if (!KC.has(k)) KC.set(k, Promise.resolve(env.kload(tl, f)).then(x => x || {}).catch(() => ({}))); const d = await KC.get(k); return d[id] || null }
+  async function ctxPick(env, C, w, L) {
+    if (!L || L.id == null || !C.W || !/^(NOUN|VERB|ADJ)$/.test(w.up)) return null; const X = await ctxBucket(env, C.tl, L.id); if (!X) return null;
+    const rel = C.W.filter(x => x !== w && (x.i === w.h || x.h === w.i || w.rel === "conj" && x.i === (C.W.find(y => y.i === w.h) || {}).h) && /^(NOUN|PROPN|VERB|ADJ|ADV|AUX)$/.test(x.up));
+    let best = null; for (const x of rel) { const Lx = await srcLex(env, C, x); if (!Lx || Lx.id == null) continue; const v = X[Lx.id]; if (v && (!best || v[1] > best[1])) best = v }
+    return best ? best[0] : null }
   /* форма → запись [лемма, ru, uk, частота]; up — часть речи по разбору (сущ. / причастие-глагол / прилагательное) */
   async function trForm(env, tl, form, up) {
     const k = lo(form).replace(/’/g, "'"); let v = await trVal(env, tl, k);
@@ -61,18 +69,19 @@
       const A = (await ana(env, word)).filter(a => !/Infr|Arch|Erro|Dist|Slng/.test(a.tag));
       const pick = (f) => A.find(f);
       let a;
-      if (want === "N") a = pick(x => x.pos === "NOUN" && gset(x).has("nomn")) || pick(x => x.pos === "ADJF" && gset(x).has("plur") && gset(x).has("nomn")) || pick(x => x.pos === "NOUN");
+      if (want === "N") a = pick(x => x.pos === "NOUN" && gset(x).has("nomn") && N(x.l) === N(word) && gset(x).has("inan")) || pick(x => x.pos === "NOUN" && gset(x).has("nomn") && N(x.l) === N(word)) || pick(x => x.pos === "NOUN" && gset(x).has("nomn") && gset(x).has("inan") && !/V-/.test(x.tag) && A.some(y => y.l === x.l && gset(y).has("anim"))) || pick(x => x.pos === "NOUN" && gset(x).has("nomn") && !/V-/.test(x.tag)) || pick(x => x.pos === "NOUN" && gset(x).has("nomn")) || pick(x => x.pos === "ADJF" && gset(x).has("plur") && gset(x).has("nomn")) || pick(x => x.pos === "NOUN");
       else if (want === "V") a = pick(x => x.pos === "INFN");
-      else if (want === "A") a = pick(x => x.pos === "ADJF" && gset(x).has("nomn") && gset(x).has("masc")) || pick(x => x.pos === "ADJF") || pick(x => x.pos === "PRTF");
+      else if (want === "A") a = pick(x => x.pos === "ADJF" && N(x.l) === N(word)) || pick(x => x.pos === "ADJF" && gset(x).has("nomn") && gset(x).has("masc")) || pick(x => x.pos === "ADJF") || pick(x => x.pos === "PRTF");
       else if (want === "D") a = pick(x => x.pos === "ADVB") || pick(x => x.pos === "PRED") || pick(x => x.pos === "ADJS" && gset(x).has("neut")) || pick(x => x.pos === "COMP");
       if (!a) a = A[0];
       if (!a) return { l: word, pos: "X", unk: 1 };
       const g = gset(a), P = { NOUN: "N", INFN: "V", VERB: "V", ADJF: "A", PRTF: "A", ADVB: "D", PRED: "D", COMP: "D", ADJS: "S", NPRO: "P", NUMR: "M", PREP: "R", CONJ: "C", PRCL: "Q", INTJ: "I" }[a.pos] || "X";
-      const o = { l: a.l, pos: P, form: word };
+      const o = { l: a.l, pos: P, form: word }; if (a.guess) o.guess = 1;
       if (P === "N") { o.g = g.has("femn") ? "femn" : g.has("neut") ? "neut" : "masc"; o.anim = g.has("anim"); o.pl = g.has("Pltm") || (a.pos === "NOUN" && g.has("plur") && N(a.l) !== N(word) && !/^(люди|дети)$/.test(N(word)));
         o.fix = g.has("Fixd"); o.name = g.has("Name") || g.has("Surn") || g.has("Geox"); if (a.pos === "ADJF") { o.adjN = 1; o.pl = g.has("plur") } }
       if (P === "V") { o.asp = g.has("perf") ? "perf" : "impf"; o.tran = g.has("tran") }
       if (P === "D" && a.pos !== "ADVB") o.l = word;
+      if (a.pos === "PRTF" && want === "A" && N(word) !== N(a.l)) { o.prtf = a.l; o.l = word }
       return o })();
     LC.set(key, p); return p;
   }
@@ -83,10 +92,12 @@
     if (I.pos !== "N") return I.form || I.l;
     if (I.fix) return I.l;
     if (I.pl) num = "plur";
+    if (SINGONLY.has(N(I.l))) num = "sing";
     let c = CASE[cas] || cas;
     if (c === "loc2") c = LOC2.has(N(I.l)) ? "loc2" : "loct";
     if (I.adjN) { const f = await infl(env, I.l, `${c} ${num === "plur" ? "plur" : I.g + " sing"}${c === "accs" && I.anim ? " anim" : ""}`); return f || I.form }
-    let f = await infl(env, I.l, `${c} ${num === "plur" ? "plur" : "sing"}`);
+    let f = c === "accs" && I.anim === false ? await infl(env, I.l, `accs ${num === "plur" ? "plur" : "sing"} inan`) : null;
+    if (!f) f = await infl(env, I.l, `${c} ${num === "plur" ? "plur" : "sing"}`);
     if (!f && c === "loc2") f = await infl(env, I.l, `loct ${num === "plur" ? "plur" : "sing"}`);
     if (!f) f = await infl(env, I.l, `${c} ${num === "plur" ? "sing" : "plur"}`);
     if (!f) return I.form || I.l;
@@ -97,7 +108,7 @@
   async function adjForm(env, l, h) {
     const c = CASE[h.cas] || h.cas || "nomn", cc = c === "loc2" ? "loct" : c;
     const want = `${cc} ${h.num === "plur" ? "plur" : h.g + " sing"}${cc === "accs" && (h.num === "plur" || h.g === "masc") ? (h.anim ? " anim" : " inan") : ""}`;
-    const A = await ana(env, l); const a = A.find(x => x.pos === "ADJF" || x.pos === "PRTF") || A.find(x => x.pos === "NUMR" || x.pos === "NPRO");
+    const A = await ana(env, l); const a = A.find(x => x.pos === "ADJF" && N(x.l) === N(l)) || A.find(x => x.pos === "ADJF" || x.pos === "PRTF") || A.find(x => x.pos === "NUMR" || x.pos === "NPRO");
     if (!a) return l;
     return (await infl(env, a.l, want)) || l;
   }
@@ -175,6 +186,16 @@
   const NUMS = { de: { null: 0, eins: 1, ein: 1, eine: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwölf: 12, dreizehn: 13, vierzehn: 14, fünfzehn: 15, sechzehn: 16, siebzehn: 17, achtzehn: 18, neunzehn: 19, zwanzig: 20, dreißig: 30, vierzig: 40, fünfzig: 50, sechzig: 60, siebzig: 70, achtzig: 80, neunzig: 90, hundert: 100, tausend: 1000 },
     en: { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90, hundred: 100, thousand: 1000 } };
   const RUNUM = { 0: "ноль", 1: "один", 2: "два", 3: "три", 4: "четыре", 5: "пять", 6: "шесть", 7: "семь", 8: "восемь", 9: "девять", 10: "десять", 11: "одиннадцать", 12: "двенадцать", 13: "тринадцать", 14: "четырнадцать", 15: "пятнадцать", 16: "шестнадцать", 17: "семнадцать", 18: "восемнадцать", 19: "девятнадцать", 20: "двадцать", 30: "тридцать", 40: "сорок", 50: "пятьдесят", 60: "шестьдесят", 70: "семьдесят", 80: "восемьдесят", 90: "девяносто", 100: "сто", 1000: "тысяча" };
+  const SINGONLY = new Set("спорт еда информация мебель одежда обувь посуда молоко сахар мясо масло соль музыка погода почта связь интернет".split(" "));
+  const COUNTRY = { Syrien: "Сирия", Ukraine: "Украина", Türkei: "Турция", Polen: "Польша", Russland: "Россия", Afghanistan: "Афганистан", Irak: "Ирак", Iran: "Иран", Rumänien: "Румыния",
+    Bulgarien: "Болгария", Italien: "Италия", Spanien: "Испания", Frankreich: "Франция", Griechenland: "Греция", Kroatien: "Хорватия", Serbien: "Сербия", Ungarn: "Венгрия", Österreich: "Австрия",
+    Schweiz: "Швейцария", Deutschland: "Германия", England: "Англия", Amerika: "Америка", Kanada: "Канада", China: "Китай", Japan: "Япония", Indien: "Индия", Vietnam: "Вьетнам", Eritrea: "Эритрея",
+    Marokko: "Марокко", Tunesien: "Тунис", Ägypten: "Египет", Georgien: "Грузия", Armenien: "Армения", Moldau: "Молдова", Kasachstan: "Казахстан", Brasilien: "Бразилия", Mexiko: "Мексика",
+    Portugal: "Португалия", Niederlande: "Нидерланды", Belgien: "Бельгия", Dänemark: "Дания", Schweden: "Швеция", Norwegen: "Норвегия", Finnland: "Финляндия", Tschechien: "Чехия",
+    Slowakei: "Словакия", Albanien: "Албания", Libanon: "Ливан", Pakistan: "Пакистан", Europa: "Европа", Afrika: "Африка", Asien: "Азия", Australien: "Австралия",
+    Syria: "Сирия", Turkey: "Турция", Poland: "Польша", Russia: "Россия", Germany: "Германия", France: "Франция", Spain: "Испания", Italy: "Италия", Canada: "Канада", Japan_: "", Ukraine_: "" };
+  const ALT = [["д", "жать"], ["т", "чать"], ["з", "жать"], ["с", "шать"], ["ст", "щать"], ["в", "влять"], ["б", "блять"], ["п", "плять"], ["м", "млять"], ["д", "ждать"]];
+  const ORDG = { 1: "первого", 2: "второго", 3: "третьего", 4: "четвёртого", 5: "пятого", 6: "шестого", 7: "седьмого", 8: "восьмого", 9: "девятого", 10: "десятого", 11: "одиннадцатого", 12: "двенадцатого" };
   const numClass = n => { n = Math.abs(n); const d = n % 10, t = n % 100; return t >= 11 && t <= 14 ? 5 : d === 1 ? 1 : d >= 2 && d <= 4 ? 2 : 5 };
 
   /* LEX — перевод, когда первое значение tr2 не годится для перевода предложения (лемма в нижнем регистре → русская лемма; по части речи: {V:…, N:…}) */
@@ -212,7 +233,11 @@
       fertig: { A: "готовый", D: "готово" }, klar: { D: "ясно", A: "ясный" }, genau: { D: "точно" }, natürlich: { D: "конечно" }, sicher: { D: "конечно", A: "уверенный" }, normalerweise: "обычно",
       meistens: "чаще всего", trotzdem: "всё равно", deshalb: "поэтому", deswegen: "поэтому", darum: "поэтому", dann: "потом", jetzt: "сейчас", heute: "сегодня", gleich: { D: "сейчас" }, sofort: "сразу",
       irgendwann: "когда-нибудь", überall: "везде", nirgends: "нигде", draußen: "на улице", drinnen: "внутри", oben: "наверху", unten: "внизу", links: "слева", rechts: "справа", geradeaus: "прямо",
-      vorne: "впереди", hinten: "сзади", weit: { D: "далеко", A: "далёкий" }, nah: { D: "близко" }, dort: "там", hier: "здесь" },
+      vorne: "впереди", hinten: "сзади", weit: { D: "далеко", A: "далёкий" }, nah: { D: "близко" }, dort: "там", hier: "здесь",
+      Montag: "понедельник", Dienstag: "вторник", Mittwoch: "среда", Donnerstag: "четверг", Freitag: "пятница", Samstag: "суббота", Sonnabend: "суббота", Sonntag: "воскресенье",
+      Oma: "бабушка", Opa: "дедушка", Mama: "мама", Papa: "папа", Quark: "творог", Band: { N: "группа" }, Zugabe: "бис", Empfang: "связь", PC: "компьютер", Silvester: "Новый год",
+      Raclette: "раклет", ankreuzen: "отмечать", einloggen: "входить", ausloggen: "выходить", benötigen: "нуждаться", geschieden: { A: "разведённый" }, weg: { D: "" }, führen: "вести",
+      klingeln: "звонить", danke: "спасибо", erst: { D: "сначала" }, Cousine: "двоюродная сестра", Cousin: "двоюродный брат", müde: { A: "усталый" }, gelten: "действовать", Nachmittag: "день", Vormittag: "утро", Abkürzung: "короткий путь", Flugmodus: "режим полёта", WLAN: "вай-фай", Ehemann: "муж", Ehefrau: "жена", zugreifen: "угощаться", Kopfhörer: "наушники", getrennt: { D: "раздельно", A: "раздельный" }, Wohngegend: "район", Notfallkontakt: "экстренный контакт", Serienmarathon: "марафон сериалов", Matte: "коврик", Yogamatte: "коврик для йоги", zusammenrollen: "сворачивать", neustarten: "перезагружать", Zeugnis: "аттестат", Verspätung: "опоздание", Mutter: "мама", Vater: "папа", zusammenleben: "жить вместе", zusammenarbeiten: "работать вместе", zurückkommen: "возвращаться", mitkommen: "пойти вместе" },
     en: {
       be: "быть", have: "иметь", do: "делать", go: "идти", get: "получать", take: "брать", make: "делать", come: "приходить", see: "видеть", know: "знать", think: "думать", want: "хотеть",
       like: "любить", love: "любить", need: "нуждаться", say: "говорить", tell: "говорить", speak: "говорить", talk: "разговаривать", work: { V: "работать", N: "работа" },
@@ -230,7 +255,9 @@
       where: "где", when: "когда", why: "почему", how: "как", which: "какой", much: { D: "много" }, many: "много", more: "больше", time: "время", people: "люди", man: "мужчина",
       woman: "женщина", child: "ребёнок", day: "день", week: "неделя", year: "год", month: "месяц", hour: "час", minute: "минута", morning: "утро", evening: "вечер", night: "ночь",
       weekend: "выходные", money: "деньги", job: "работа", friend: "друг", room: "комната", house: "дом", car: "машина", train: "поезд", bus: "автобус", food: "еда", water: "вода",
-      ticket: "билет", party: "вечеринка", trip: "поездка", lot: { N: "много" } } };
+      ticket: "билет", party: "вечеринка", trip: "поездка", lot: { N: "много" },
+      motherinlaw: "свекровь", fatherinlaw: "свёкор", sisterinlaw: "невестка", brotherinlaw: "зять", soninlaw: "зять", daughterinlaw: "невестка", grandad: "дедушка", granddad: "дедушка",
+      grandpa: "дедушка", father: "отец", mother: "мама", English: "английский", German: "немецкий", Russian: "русский", Ukrainian: "украинский", French: "французский", Spanish: "испанский", Monday: "понедельник", Tuesday: "вторник", Wednesday: "среда", Thursday: "четверг", Friday: "пятница", Saturday: "суббота", Sunday: "воскресенье", grandma: "бабушка", granny: "бабушка", mum: "мама", mom: "мама", dad: "папа", favorite: { A: "любимый" }, favourite: { A: "любимый" }, cook: { V: "готовить", N: "повар" } } };
 
   // ================= разбор → русский =================
   const kids = (W, i) => W.filter(x => x.h === i);
@@ -244,10 +271,13 @@
     const tl = C.tl; let e = await trForm(env, tl, w.f, w.up);
     if (!e && (w.up === "VERB" || w.up === "AUX" || w.up === "ADJ" || w.up === "NOUN")) { try { const R = await env.M.analyze(tl, w.f, env.load); const r = R.find(x => x.cells.length && (w.up === "NOUN" ? x.pos === "N" : w.up === "ADJ" ? x.pos === "A" : x.pos === "V")) || R.find(x => x.cells.length);
         if (r) e = await trForm(env, tl, r.l, w.up) } catch (er) { } }
-    if (!e && tl === "de" && (w.up === "NOUN" || w.up === "PROPN" && w.i !== C.first)) e = await compound(env, w.f);
+    if ((!e || !e[1] && /^[A-ZÄÖÜ]/.test(e[0]) || /^lieblings/i.test(w.f)) && tl === "de" && (w.up === "NOUN" || w.up === "PROPN" && w.i !== C.first)) { const c = await compound(env, w.f); if (c) e = e ? Object.assign(c, { id: e.id }) : c }
     w._lex = e ? { lem: e[0], gl: e[1] || "", glu: e[2] || "", id: e.id } : null; return w._lex;
   }
-  async function compound(env, f) {         // сложное слово: последняя знакомая часть (Bonusheft → тетрадь)
+  const LANGG = { deutsch: "немецкого", englisch: "английского", sprach: "", französisch: "французского", spanisch: "испанского", italienisch: "итальянского", russisch: "русского", ukrainisch: "украинского" };
+  async function compound(env, f) {         // сложное слово: последняя знакомая часть (Bonusheft → тетрадь); Deutschkurs → курс немецкого; Lieblingscafé → любимое кафе
+    { const m = lo(f).match(/^lieblings(.{3,})$/); if (m) { const e = await trForm(env, "de", m[1], "NOUN"); if (e && e[1]) { const g = gloss(e[1])[0] || e[1]; return [f, "любимый " + g, e[2], 0] } } }
+    { const m = lo(f).match(/^(deutsch|englisch|französisch|spanisch|italienisch|russisch|ukrainisch)(.{3,})$/); if (m) { const e = await trForm(env, "de", m[2], "NOUN"); if (e && e[1]) { const g = gloss(e[1])[0] || e[1]; return [f, g + " " + LANGG[m[1]], e[2], 0] } } }
     if (/-/.test(f)) { const t = f.split("-").pop(); const e = await trForm(env, "de", t, "NOUN"); if (e && e[1]) return [f, e[1], e[2], 0] }
     const k = lo(f); for (let i = 3; i <= k.length - 3; i++) { const e = await trForm(env, "de", k.slice(i), "NOUN"); if (e && e[1] && /^[A-ZÄÖÜ]/.test(e[0])) return [f, e[1], e[2], 0] } return null }
   /* выбор русского слова нужной части речи: таблица LEX → первое подходящее значение tr2 */
@@ -257,8 +287,9 @@
     if (lemOver) { const e = await trForm(env, tl, lemOver, "VERB"); L = e ? { lem: e[0], gl: e[1] || "", id: e.id } : null; if (!L || !LEX[tl][lemOver] && !gloss(L.gl).length) { if (LEX[tl][lemOver]) L = { lem: lemOver, gl: "" }; else L = null } }
     if (!L) L = await srcLex(env, C, w);
     if (srcLem && L) { for (const k of [L.lem, lo(L.lem)]) { const x = LEX[tl][k]; if (x === undefined || x === "") continue; const v = typeof x === "string" ? x : x[want]; if (v) return Object.assign({}, await ruInfo(env, v, want), { src: L.lem }) } }
-    const keys = []; if (L) keys.push(L.lem, lo(L.lem)); keys.push(w.f, lo(w.f));
-    for (const k of keys) { const x = LEX[tl][k]; if (x === undefined || x === "") continue; const v = typeof x === "string" ? x : x[want]; if (v === undefined) continue; if (v === "") return { l: "", pos: "X", empty: 1 };
+    let cxI = null; if (L && !lemOver) { const cx = await ctxPick(env, C, w, L); if (cx) { const I = await ruInfo(env, cx, want); if (I && !I.unk && (I.pos === want || want === "D" && I.pos === "S")) cxI = I } }
+    const keys = []; if (cxI) keys.length = 0; else if (L) keys.push(L.lem, lo(L.lem)); keys.push(w.f, lo(w.f));
+    for (const k of cxI ? [] : keys) { const x = LEX[tl][k]; if (x === undefined || x === "") continue; const v = typeof x === "string" ? x : x[want]; if (v === undefined) continue; if (v === "") return { l: "", pos: "X", empty: 1 };
       const I = await ruInfo(env, v, want); return Object.assign({}, I, { src: L && L.lem }) }
     if (!L) return null;
     let G = gloss(L.gl); if (!G.length && L.gl) G = [L.gl.replace(/\([^)]*\)/g, "").trim()];
@@ -269,13 +300,18 @@
     for (let j = 0; j < Math.min(5, G.length); j++) { const I = await ruInfo(env, G[j], want); if (!okPos(I)) continue; if (cand.some(x => N(x.I.l) === N(I.l))) { const x = cand.find(x => N(x.I.l) === N(I.l)); if (G[j].split(" ").length > 1) x.I = I; continue } cand.push({ I, sc: j === 0 && !cand.length ? 15 : 5 - j, d: 0 }) }
     if (want === "V" && C.reflW === w) for (const x of cand) if (/(ся|сь)$/.test(x.I.l)) x.sc *= 3; else x.sc *= .5;
     if (want === "N" && w.ft && w.ft.Gender && tl === "de") for (const x of cand) if (x.I.anim && x.I.g !== "neut" && (w.ft.Gender === "Masc" && x.I.g === "femn" || w.ft.Gender === "Fem" && x.I.g === "masc" && /(in|innen)$/.test(lo(w.f)))) x.sc *= .3;
+    { const I = cxI; if (I && okPos(I)) { const c0 = cand.find(x => N(x.I.l) === N(I.l)); if (c0) c0.sc += 1e6; else cand.push({ I, sc: 1e6, d: 0 }) } }
     cand.sort((a, b) => b.sc - a.sc);
     let best = cand.length ? cand[0].I : null;
     if (best && best.pos === "V" && best.asp === "perf") { const rel = x => x.I.l.slice(0, 4) === best.l.slice(0, 4) || PERF[x.I.l] === best.l;
       let im = cand.find(x => x.I.asp === "impf" && x.sc >= cand[0].sc * .2 && x.I.l !== best.l && rel(x));
-      if (!im) for (const t of [best.l.replace(/ить(ся)?$/, "ать$1"), best.l.replace(/ить(ся)?$/, "ять$1"), best.l.replace(/ать(ся)?$/, "ывать$1"), best.l.replace(/ить(ся)?$/, "ивать$1")]) { if (t === best.l) continue; const I = await ruInfo(env, t, "V"); if (I.pos === "V" && I.asp === "impf" && !I.unk && N(I.l) === N(t)) { im = { I }; break } }
+      if (!im) for (const t of [best.l.replace(/ить(ся)?$/, "ать$1"), best.l.replace(/ить(ся)?$/, "ять$1"), best.l.replace(/ать(ся)?$/, "ывать$1"), best.l.replace(/ить(ся)?$/, "ивать$1"), ...ALT.map(([a, b]) => best.l.replace(new RegExp(a + "ить(ся)?$"), b + "$1")), ...cand.filter(x => x.I.asp === "impf").map(x => x.I.l).filter(x => best.l.endsWith(x) && best.l.length - x.length <= 3)]) { if (t === best.l) continue; const I = await ruInfo(env, t, "V"); if (I.pos === "V" && I.asp === "impf" && !I.unk && !I.guess && N(I.l) === N(t)) { im = { I }; break } }
       if (im) best = Object.assign({}, im.I, { perf: best.l }) }
     if (!best) for (const g of G.slice(0, 5)) { const I = await ruInfo(env, g, want); if (!I || I.unk) continue; best = I; break }
+    // Lehrerin, Rentnerin → учительница, пенсионерка: женский род от мужского
+    if (best && want === "N" && tl === "de" && best.pos === "N" && best.anim && best.g === "masc" && /(in|innen)$/.test(lo(w.f)) && (w.ft.Gender === "Fem" || /innen$/.test(lo(w.f)) || await (async () => { try { return (await env.M.analyze("de", w.f, env.load)).some(r => r.pos === "N" && r.g === "f") } catch (e) { return false } })())) {
+      const b = best.l; for (const t of [b + "ка", b + "ница", b.replace(/ец$/, "ица"), b.replace(/ь$/, "ница"), b.replace(/ик$/, "ица"), b.replace(/ник$/, "ница"), b.replace(/ер$/, "ерша")]) { if (t === b) continue;
+        const I = await ruInfo(env, t, "N"); if (I.pos === "N" && !I.guess && I.g === "femn" && I.anim && N(I.l) === N(t)) { best = I; break } } }
     return best ? Object.assign({}, best, { src: L.lem }) : null;
   }
 
@@ -289,10 +325,13 @@
       if (tl === "de" && /^(PRF)$/.test(n.xp)) return pronForm("себя", cas, ctx.prep);
       let p = (tl === "de" ? DE.pron : EN.pron)[f];
       if (tl === "de" && f === "sie" && n.f === "Sie" && (n.i !== C.first || (n.ft.Person === "2"))) p = "Вы";
-      if (tl === "de" && /^(sie)$/.test(f) && n.ft.Number === "Plur") p = n.f === "Sie" && C.polite ? "Вы" : "они";
+      if (tl === "de" && /^(sie)$/.test(f) && n.ft.Number === "Plur") p = n.f === "Sie" && (C.polite || n.i === C.first && !C.they) ? "Вы" : "они";
       if (tl === "de" && f === "ihr" && n.ft.Case === "Dat") p = "она";
       if (tl === "de" && f === "ihnen") p = n.f === "Ihnen" ? "Вы" : "они";
       if (tl === "de" && f === "es") p = ctx.subj ? "это" : "это";
+      if (ctx.subj && C.cl && C.cl.anaphP && /^(er|sie|es|it)$/.test(f)) p = C.cl.anaphP;
+      else if (ctx.subj && C.cl && tl === "de" && f === "sie" && /^(она|они|Вы)$/.test(C.cl.subjP || "")) p = C.cl.subjP;
+      else if (!ctx.subj && /^(ihn|ihm|es|it)$/.test(f) && !ctx.prep) { const a = await anaph(env, C, n); if (a) p = a }
       if (tl === "en" && f === "it") p = "это";
       if (tl === "en" && f === "you") p = C.youPl ? "вы" : "ты";
       if (tl === "en" && f === "that" && ctx.rel) return relWord(env, C, n, cas);
@@ -303,16 +342,24 @@
       if (p) return pronForm(p, cas, ctx.prep);
     }
     if (tl === "en" && /^(little|lot|bit)$/.test(f) && ks.some(x => /^a$/i.test(x.f))) return f === "lot" ? "много" : "немного";
+    if (tl === "de" && /^(halb)$/i.test(n.f) && ks.some(k => numWord(k, tl) != null) || tl === "de" && numWord(n, tl) != null && ks.some(k => /^halb$/i.test(k.f))) { const k = numWord(n, tl) != null ? n : ks.find(k => numWord(k, tl) != null); const v = numWord(k, tl); if (ORDG[v]) { C.halb = 1; return (ks.some(x => x.rel === "case") || ctx.prep ? "" : "в ") + "половине " + ORDG[v] } }
+    if (/^([A-ZÄÖÜ]|[A-Z]\d+|\d+[a-z]?)$/.test(n.f) && !ks.length) return n.f;
     if (n.up === "NUM" && !ks.some(k => k.up === "NOUN")) return numWord(n, tl) != null ? String(numWord(n, tl) === +n.f ? n.f : RUNUM[numWord(n, tl)] || n.f) : n.f;
     // существительное (или прилагательное в роли существительного)
     let I;
-    if (tl === "de" && /^(Frau|Herr|Herrn)$/.test(n.f) && ks.some(k => k.up === "PROPN" && (/^(flat|appos|nmod|compound)/.test(k.rel)))) { const k = ks.find(k => k.up === "PROPN"); const J = await nameInfo(env, C, k); return (n.f === "Frau" ? "госпожа" : (await nounForm(env, await ruInfo(env, "господин", "N"), cas, "sing"))) + " " + (J.translit ? J.form : J.pos === "N" ? cap1(n.f === "Frau" ? J.l : await nounForm(env, J, cas, "sing")) : J.form || k.f) }
-    if (tl === "de" && n.up === "PROPN" && ks.some(k => /^(Frau|Herr|Herrn)$/.test(k.f))) { const k = ks.find(k => /^(Frau|Herr|Herrn)$/.test(k.f)); const J = await nameInfo(env, C, n); return (k.f === "Frau" ? "госпожа" : await nounForm(env, await ruInfo(env, "господин", "N"), cas, "sing")) + " " + (J.translit ? J.form : J.pos === "N" ? cap1(k.f === "Frau" ? J.l : await nounForm(env, J, cas, "sing")) : J.form || n.f) }
+    if (tl === "de" && /^(Frau|Herr|Herrn)$/.test(n.f) && ks.some(k => k.up === "PROPN" && (/^(flat|appos|nmod|compound)/.test(k.rel)))) { const k = ks.find(k => k.up === "PROPN"); const J = await nameInfo(env, C, k); return (await nounForm(env, await ruInfo(env, n.f === "Frau" ? "госпожа" : "господин", "N"), cas, "sing")) + " " + (J.translit ? (n.f === "Frau" ? J.form : nameDecl(J.form, "masc", cas)) : J.pos === "N" ? cap1(n.f === "Frau" ? J.l : await nounForm(env, J, cas, "sing")) : J.form || k.f) }
+    if (tl === "de" && n.up === "PROPN" && ks.some(k => /^(Frau|Herr|Herrn)$/.test(k.f))) { const k = ks.find(k => /^(Frau|Herr|Herrn)$/.test(k.f)); const J = await nameInfo(env, C, n); return (await nounForm(env, await ruInfo(env, k.f === "Frau" ? "госпожа" : "господин", "N"), cas, "sing")) + " " + (J.translit ? (k.f === "Frau" ? J.form : nameDecl(J.form, "masc", cas)) : J.pos === "N" ? cap1(k.f === "Frau" ? J.l : await nounForm(env, J, cas, "sing")) : J.form || n.f) }
     const L0 = await srcLex(env, C, n);
-    const common = n.up === "PROPN" && L0 && /^[A-ZÄÖÜ]/.test(L0.lem) && /^[а-яё]/.test(gloss(L0.gl)[0] || "") && ks.some(k => k.rel === "det");
-    if ((n.up === "PROPN" && !common) || tl === "de" && n.up === "NOUN" && !L0) I = await nameInfo(env, C, n);
+    let common = n.up === "PROPN" && L0 && /^[A-ZÄÖÜ]/.test(L0.lem) && /^[а-яё]/.test(gloss(L0.gl)[0] || "") && ks.some(k => k.rel === "det" && /^(der|die|das|den|dem|des|ein|eine|einen|einem|einer|the|a|an)$/i.test(k.f));
+    // «Kleid, Rock, Anzug» (разбор: имя) — нарицательное, если в словаре оно нарицательное и это не известное имя
+    if (!common && tl === "de" && n.up === "PROPN" && L0 && L0.lem === n.f && !ks.some(k => k.rel === "case") && /^[а-яё]/.test(gloss(L0.gl)[0] || "") && !ks.some(k => /^(flat|compound)/.test(k.rel)) && !/^(flat|compound)/.test(n.rel) && !(n.h && /^(Frau|Herr|Herrn)$/.test((W.find(x => x.i === n.h) || {}).f || "")) && n.i !== C.first) {
+      const r = env.name ? await env.name(tl, n.f).catch(() => null) : null; if (!r) common = true }
+    if (tl === "en" && n.up === "NOUN" && /^[A-Z]/.test(n.f) && n.i !== C.first && env.name && await env.name("en", n.f).catch(() => null)) n.up = "PROPN";
+    if ((n.up === "PROPN" && !common) || tl === "de" && n.up === "NOUN" && !L0 || tl === "de" && n.up === "NOUN" && L0 && /^[А-ЯЁ]/.test(gloss(L0.gl)[0] || "") && !ks.some(k => k.rel === "det")) I = await nameInfo(env, C, n);
     else I = await ruWord(env, C, n, n.up === "ADJ" ? "A" : "N");
     if (!I) { C.unk.push(n.f); I = { l: n.f, pos: "X", form: n.f } }
+    if (tl === "de" && /^(Silvester)$/.test(n.f)) return { nom: "Новый год", acc: "Новый год", gen: "Нового года", dat: "Новому году", ins: "Новым годом", loc: "Новом году", loc2: "Новом году" }[cas] || "Новый год";
+    if (tl === "de" && /^(Rutsch)$/.test(n.f)) return cas === "gen" ? "счастливого Нового года" : "счастливый Новый год";
     if (tl === "de" && /^(Mann|Frau|Männer|Frauen)$/.test(n.f) && ks.some(k => k.xp === "PPOSAT")) I = await ruInfo(env, /^M/.test(n.f) ? "муж" : "жена", "N");
     if (tl === "en" && /^(husband|wife)$/.test(f)) I = await ruInfo(env, f === "husband" ? "муж" : "жена", "N");
     let num = await nNum(env, C, n);
@@ -322,19 +369,24 @@
     for (const k of ks) {
       const kf = lo(k.f), rel = k.rel.split(":")[0];
       if (rel === "case" || rel === "punct" || rel === "cc" || rel === "mark") continue;
+      if ((rel === "advmod" || rel === "det" || rel === "amod") && /^(etwas|bisschen)$/i.test(k.f) && k.i < n.i && n.up === "NOUN" && !W.some(x => x.i > k.i && x.i < n.i && !/^(ADJ|DET)$/.test(x.up) || x.i > k.i && x.i < n.i && x.xp === "ART")) { qty = { w: "немного" }; continue }
+      if ((rel === "advmod" || rel === "det" || rel === "amod") && /^(mehr|weniger|more|less|fewer)$/i.test(k.f) && k.i < n.i) { qty = { w: /^(mehr|more)$/i.test(k.f) ? "больше" : "меньше" }; continue }
       if (rel === "det" || (rel === "nmod" && k.xp === "PRP$") || rel === "nmod:poss") {
         if (tl === "de") {
-          if (/^PPOSAT$/.test(k.xp) || /^(mein|dein|sein|ihr|unser|euer)/i.test(kf) && k.up === "DET" && k.xp !== "ART") { pre.push({ poss: possOwner(C, k), w: k }); continue }
+          if (/^(welch)/.test(kf)) { pre.push({ adj: "какой" }); continue }
+          if (/^PPOSAT$/.test(k.xp) && /^(mein|dein|sein|ihr|unser|euer|eur)/i.test(kf) || /^(mein|dein|sein|ihr|unser|euer)/i.test(kf) && k.up === "DET" && k.xp !== "ART") { pre.push({ poss: possOwner(C, k), w: k }); continue }
           if (/^kein/.test(kf)) { neg = true; continue }
           if (/^(dies|jen)/.test(kf)) { pre.push({ adj: /^jen/.test(kf) ? "тот" : "этот" }); continue }
           if (/^jed/.test(kf)) { pre.push({ adj: "каждый" }); continue }
           if (/^all/.test(kf)) { pre.push({ adj: "весь" }); num = num; continue }
           if (/^(welch)/.test(kf)) { pre.push({ adj: "какой" }); continue }
-          if (/^(viel|mehrer|einig|wenig|manch)/.test(kf)) { qty = { w: /^viel/.test(kf) ? "много" : /^wenig/.test(kf) ? "мало" : /^manch/.test(kf) ? null : "несколько" }; if (!qty.w) pre.push({ adj: "некоторый" }); continue }
+          if (/^(etwas|bisschen)$/.test(kf) && k.i < n.i) { qty = { w: "немного" }; continue }
+          if (/^(viel|mehrer|einig|wenig|manch)/.test(kf)) { qty = { w: k._wq ? "сколько" : /^viel/.test(kf) && W.some(x => x.i === k.i - 1 && /^zu$/i.test(x.f)) ? "слишком много" : /^viel/.test(kf) ? "много" : /^wenig/.test(kf) ? "мало" : /^manch/.test(kf) ? null : "несколько" }; if (!qty.w) pre.push({ adj: "некоторый" }); continue }
           if (/^(beid)/.test(kf)) { pre.push({ adj: "оба" }); continue }
           if (/^(ander)/.test(kf)) { pre.push({ adj: "другой" }); continue }
           if (/^(solch)/.test(kf)) { pre.push({ adj: "такой" }); continue }
           if (/^(was)$/.test(kf)) { pre.push({ adj: "какой" }); continue }
+          if (/^(ein|eine|einen|einem|einer|eines)$/.test(kf) && (W.some(x => x.h === k.i && /^(nur|bloß|genau)$/i.test(x.f)) || W.some(x => x.i === k.i - 1 && /^(nur|bloß|genau)$/i.test(x.f)))) { pre.push({ adj: "один" }); continue }
           continue;                                    // der / ein — артикль не переводится
         } else {
           if (EN.poss[kf] && kf !== "her" || kf === "her" && k.xp === "PRP$") { pre.push({ poss: EN.poss[kf], w: k }); continue }
@@ -345,15 +397,15 @@
           if (/^(all)$/.test(kf)) { pre.push({ adj: "весь" }); continue }
           if (/^(which|what)$/.test(kf)) { pre.push({ adj: "какой" }); continue }
           if (/^(some|several|a few)$/.test(kf)) { if (num === "plur") qty = { w: "несколько" }; continue }
-          if (/^(many|much)$/.test(kf)) { qty = { w: "много" }; continue }
+          if (/^(many|much)$/.test(kf)) { qty = { w: k._wq ? "сколько" : "много" }; continue }
           if (/^(another|other)$/.test(kf)) { pre.push({ adj: "другой" }); continue }
           if (/^(both)$/.test(kf)) { pre.push({ adj: "оба" }); continue }
           continue }
       }
-      if (rel === "nummod" || (rel === "det" && k.up === "NUM")) { const v = numWord(k, tl); qty = { n: v != null ? v : null, w: v != null && /^\d/.test(k.f) ? k.f : v != null ? RUNUM[v] : k.f }; if (v === 1) { qty = null; pre.push({ adj: "один" }) } continue }
+      if (rel === "nummod" || (rel === "det" && k.up === "NUM")) { const v = numWord(k, tl); qty = { n: v != null ? v : null, w: v != null && /^\d/.test(k.f) ? k.f : v != null ? RUNUM[v] : k.f }; if (v === 1) { qty = null; pre.push({ adj: "один" }) } { const ad = await advDeps(env, C, k); if (ad) pre.unshift({ raw: ad }) } continue }
       if (rel === "amod" || (rel === "advmod" && k.up === "ADJ")) {
-        if (tl === "en" && /^(many|much|few|several)$/.test(kf)) { qty = { w: kf === "few" ? "мало" : kf === "several" ? "несколько" : "много" }; continue }
-        if (tl === "de" && /^(viel|wenig|mehrer|einig)/.test(kf)) { qty = { w: /^viel/.test(kf) ? "много" : /^wenig/.test(kf) ? "мало" : "несколько" }; continue }
+        if (tl === "en" && /^(many|much|few|several)$/.test(kf)) { qty = { w: k._wq ? "сколько" : kf === "few" ? "мало" : kf === "several" ? "несколько" : "много" }; continue }
+        if (tl === "de" && /^(viel|wenig|mehrer|einig)/.test(kf)) { qty = { w: k._wq ? "сколько" : /^viel/.test(kf) && W.some(x => x.i === k.i - 1 && /^zu$/i.test(x.f)) ? "слишком много" : /^viel/.test(kf) ? "много" : /^wenig/.test(kf) ? "мало" : "несколько" }; continue }
         if (k.up === "NUM" || /^ADJ/.test(k.xp) && numWord(k, tl) != null) { const v = numWord(k, tl); qty = { n: v, w: RUNUM[v] || k.f }; continue }
         const A = await ruWord(env, C, k, "A"); if (A && A.pos === "A") pre.push({ adj: A.l, sub: await advDeps(env, C, k) }); else if (A) pre.push({ raw: A.l }); else C.unk.push(k.f); continue }
       if (rel === "nmod" || rel === "obl") {
@@ -366,9 +418,11 @@
       if (rel === "appos") { post.push((post.length ? "" : ",") + " " + await np(env, C, k, cas)); continue }
       if (rel === "flat" && n.up === "NOUN" && k.up === "PROPN" && k.i > n.i && !/^(Frau|Herr|Herrn)$/.test(n.f)) { post.push(await np(env, C, k, "gen")); k._used = 1; continue }
       if (rel === "flat" || rel === "compound" && k.up === "PROPN") { continue }
+      if (rel === "compound" && tl === "en" && LEX.en[kf] && LEX.en[kf].A) { pre.push({ adj: LEX.en[kf].A }); continue }
       if (rel === "compound") { const A = await ruWord(env, C, k, "N"); if (A) post.push(await nounForm(env, A, "gen", "sing")); continue }
       if (rel === "acl") { const rc = await clause(env, C, k, { rel: { I, num, n } }); if (rc) post.push(", " + rc.text + (C.lastComma(k) ? "," : "")); continue }
       if (rel === "conj") continue;
+      if (rel === "advmod" && /^(zu)$/i.test(kf) && W.some(x => x.i === k.i + 1 && /^(viel|viele|vielen)$/i.test(x.f))) continue;
       if (rel === "advmod") { if (ctx.pred) continue; const A = await ruWord(env, C, k, "D"); if (A && A.l) pre.unshift({ raw: A.l }); continue }
       if (rel === "nmod" || rel === "obl") continue;
     }
@@ -378,7 +432,7 @@
     let nc = cas, nn = num;
     if (neg && ctx.negGen) nc = "gen";
     if (qty) {
-      if (qty.w === "много" || qty.w === "мало" || qty.w === "несколько") { pre.unshift({ raw: qty.w }); if (/^(nom|acc)$/.test(nc)) { nc = "gen"; nn = qty.w === "несколько" ? "plur" : num } else nn = "plur" }
+      if (qty.w === "много" || qty.w === "мало" || qty.w === "несколько" || qty.w === "сколько" || qty.w === "больше" || qty.w === "меньше" || qty.w === "немного" || qty.w === "слишком много") { pre.unshift({ raw: qty.w }); if (/^(nom|acc)$/.test(nc)) { nc = "gen"; nn = qty.w === "несколько" ? "plur" : num } else nn = "plur"; if (qty.w === "сколько") C.q = C.q || 1 }
       else if (qty.n != null) { const k = numClass(qty.n);
         let qw = qty.w; if (qty.n === 2 && g === "femn" && !/^\d/.test(qw)) qw = "две";
         if (/^(nom|acc)$/.test(nc)) { if (k === 2) { nc = "gen"; nn = "sing" } else if (k === 5) { nc = "gen"; nn = "plur" } else nn = "sing" }
@@ -403,26 +457,43 @@
     let fl = ""; for (const k of flat) { const J = await nameInfo(env, C, k); fl += " " + (J.translit ? J.form : J.pos === "N" ? cap1(await nounForm(env, J, nc, "sing")) : J.form || k.f) }
     let s = [...outPre, head + fl, ...post].join(" ").replace(/ ,/g, ",").replace(/\s+/g, " ").trim();
     // однородные: A und B
-    const cj = ks.filter(k => k.rel === "conj" && k.up !== "VERB");
+    const cj = ks.filter(k => k.rel === "conj" && k.up !== "VERB" && !kids(W, k.i).some(x => /^(cop|nsubj|aux)/.test(x.rel))); n._cjDone = 1;
     for (const k of cj) { const cc = kids(W, k.i).find(x => x.rel === "cc"); const cw = cc ? ccWord(cc, tl) : ","; s += (cw === "," ? ", " : " " + cw + " ") + await np(env, C, k, cas, ctx) }
     if (neg) C.negNP = true;
     return s;
   }
   /* число существительного: формы morph.js (Schläger — и ед., и мн.) + артикль; при сомнении — признак сети */
+  /* «Die Kommode ist alt, aber sie ist schön» → «он» (комод): местоимение 3 лица — по роду русского слова, на которое ссылается */
+  async function anaph(env, C, n) {
+    const f = lo(n.f), tl = C.tl, W = C.W;
+    const gw = tl === "de" ? { er: "Masc", ihn: "Masc", ihm: "Masc", sie: "Fem", es: "Neut" }[f] : /^(it)$/.test(f) ? "*" : null; if (!gw) return null;
+    if (tl === "de" && f === "sie" && n.ft.Number === "Plur") return null;
+    const hdOf = w => { let v = w; while (v && !/^(VERB|AUX|ADJ)$/.test(v.up) && v.h) v = W.find(y => y.i === v.h); return v ? v.i : 0 }, hn = hdOf(n);
+    for (let j = W.indexOf(n) - 1; j >= 0; j--) { const x = W[j]; if (x.up !== "NOUN" || !/^(nsubj|obj)/.test(x.rel) || hdOf(x) === hn) continue;
+      let xg = x.ft.Gender; if (gw !== "*" && tl === "de") { try { const R = (await env.M.analyze("de", x.f, env.load)).find(r => r.pos === "N"); if (R && R.g) xg = { m: "Masc", f: "Fem", n: "Neut" }[R.g] || xg } catch (e) { } }
+      if (gw !== "*" && xg !== gw) continue;
+      const I = await ruWord(env, C, x, "N"); if (!I || I.pos !== "N" && !I.adjN) continue; if (I.anim) return null;
+      const pl = I.pl || (await nNum(env, C, x)) === "plur"; if (pl) return tl === "en" ? "они" : null;
+      return { masc: "он", femn: "она", neut: "оно" }[I.g || "masc"] }
+    return null }
   async function nNum(env, C, n) {
     if (n._num) return n._num; const tl = C.tl; let r = n.ft.Number === "Plur" ? "plur" : "sing";
     if (tl === "en") r = /^NNP?S$/.test(n.xp) ? "plur" : "sing";
     else if (n.up === "NOUN") { try { const L = await srcLex(env, C, n); const R = await env.M.analyze("de", n.f, env.load, L ? L.lem : undefined); const c = [].concat(...R.filter(x => x.pos === "N").map(x => x.cells));
         const S = c.some(x => /S$/.test(x)), P = c.some(x => /P$/.test(x)); const d = kids(C.W, n.i).find(x => x.rel === "det");
-        if (S && !P) r = "sing"; else if (P && !S) r = "plur"; else if (S && P) { if (d && /^(ein|eine|einen|einem|einer|eines|jede[nmrs]?|diese[mrs]|dieses)$/i.test(d.f)) r = "sing"; else if (d && /^(die|den|der|meine|deine|seine|ihre|unsere|eure|keine|diese|alle|viele)$/i.test(d.f) && n.ft.Number === "Plur") r = "plur"; else if (kids(C.W, n.i).some(x => x.rel === "nummod" && numWord(x, tl) > 1)) r = "plur"; else if (!d && !kids(C.W, n.i).some(x => x.rel === "nmod:poss")) r = "plur"; else r = n.ft.Number === "Plur" && !(d && /^(meinen|deinen|seinen|ihren|unseren|euren|keinen|einen|den)$/i.test(d.f) && c.includes("accS")) ? "plur" : "sing" } } catch (e) { } }
+        if (S && !P) r = "sing"; else if (P && !S) r = "plur"; else if (S && P) { if (d && /^(ein|eine|einen|einem|einer|eines|jede[nmrs]?|diese[mrs]|dieses)$/i.test(d.f)) r = "sing"; else if (d && /^(die|den|der|meine|deine|seine|ihre|unsere|eure|keine|diese|alle|viele)$/i.test(d.f) && n.ft.Number === "Plur") r = "plur"; else if (kids(C.W, n.i).some(x => x.rel === "nummod" && numWord(x, tl) > 1)) r = "plur"; else if (!d && !kids(C.W, n.i).some(x => x.rel === "nmod:poss")) { const dk = kids(C.W, n.i).find(x => /^(det|nmod:poss)/.test(x.rel) || /^(PPOSAT|PDAT|PIAT)$/.test(x.xp));
+          const vh = /^nsubj/.test(n.rel) && C.W.find(x => x.i === n.h); const vf = vh && ([vh, ...kids(C.W, vh.i).filter(x => /^(aux|cop)/.test(x.rel))].find(x => isFin(x, "de")));
+          r = dk ? (n.ft.Number === "Plur" ? "plur" : "sing") : /^(zucker|kuchen|pfeffer|speck|kaviar|puder|honig|teig|zunder|ärger|fieber|wetter|essen|leben|wissen|schwimmen|lesen|schreiben|silvester|polyester|fernsehen|theater|kino)$/i.test(n.f) ? "sing"
+            : vf ? (/^(sind|haben|waren|hatten|werden|wurden|können|müssen|sollen|wollen|dürfen)$/i.test(vf.f) || /en$/i.test(vf.f) && !/^(ist|hat)$/i.test(vf.f) ? "plur" : "sing") : "plur" } else r = n.ft.Number === "Plur" && !(d && /^(meinen|deinen|seinen|ihren|unseren|euren|keinen|einen|den)$/i.test(d.f) && c.includes("accS")) ? "plur" : "sing" } } catch (e) { } }
     n._num = r; return r }
   const numWord = (k, tl) => { const f = lo(k.f); if (/^\d+$/.test(f)) return +f; if (own(NUMS[tl], f)) return NUMS[tl][f]; return null };
-  const ccWord = (cc, tl) => ({ und: "и", oder: "или", aber: "но", sondern: "а", sowie: "а также", and: "и", or: "или", but: "но", "&": "и" })[lo(cc.f)] || "и";
-  function possOwner(C, k) { const f = lo(k.f).replace(/(e|er|en|em|es|s)$/, "").replace(/^unser$/, "unser"); const b = f.replace(/^(mein|dein|sein|ihr|unser|eur|euer).*$/, "$1");
+  const ccWord = (cc, tl) => ({ und: "и", oder: "или", aber: "но", sondern: "а", sowie: "а также", denn: "потому что", and: "и", or: "или", but: "но", "&": "и" })[lo(cc.f)] || "и";
+  function possOwner(C, k) { if (/^unser/i.test(k.f)) return "мы"; if (/^eu(e)?r/i.test(k.f)) return "вы"; const f = lo(k.f).replace(/(e|er|en|em|es|s)$/, "").replace(/^unser$/, "unser"); const b = f.replace(/^(mein|dein|sein|ihr|unser|eur|euer).*$/, "$1");
     if (b === "ihr") return /^Ihr/.test(k.f) ? "Вы" : k.ft.Number === "Plur" && false ? "они" : (k.ft.Person === "3" && C.ihrPl ? "они" : "она"); return DE.poss[b] || "он" }
   async function possForm(env, C, owner, h, ctx) {
     // свой — если владелец = подлежащее (кроме 3 лица разных людей)
     const subj = C.cl && C.cl.subjP;
+    if (C.cl && C.cl.noSvoj) { const p = POSS[owner]; if (!p) return owner; if (/^(его|её|их)$/.test(p)) return p; const f = await adjForm(env, p.toLowerCase(), h); return owner === "Вы" ? cap1(f) : f }
     if (subj && subj === owner && !ctx.subj) return adjForm(env, "свой", h);
     const cl = C.cl; if (cl && !ctx.subj && cl.sPer === 3 && /^(он|она|оно|они)$/.test(owner) && !/^(Вы)$/.test(subj || "") && (owner === "он" && cl.sNum === "sing" && cl.sG !== "femn" || owner === "она" && (cl.sNum === "sing" && cl.sG === "femn" || cl.sNum === "plur"))) return adjForm(env, "свой", h);
     const p = POSS[owner]; if (!p) return owner;
@@ -431,6 +502,7 @@
   }
   async function nameInfo(env, C, n) {
     if (!env.name && C.env) env = C.env;
+    { const x = LEX[C.tl][n.f] || COUNTRY[n.f]; if (typeof x === "string" && x) { const I = await ruInfo(env, x, "N"); return /^[А-ЯЁ]/.test(x) ? Object.assign({}, I, { name: 1 }) : I } }
     let L = await srcLex(env, C, n);
     if (!L && C.tl === "de" && /s$/.test(n.f) && n.f.length > 3) { const e = await trForm(env, "de", n.f.slice(0, -1), "PROPN"); if (e) { L = { lem: e[0], gl: e[1] || "", id: e.id }; n._gen = 1 } }
     if (L && L.gl) { const g = gloss(L.gl)[0]; if (g && /^[А-ЯЁ]/.test(g)) { const A = (await ana(env, g)).filter(a => a.pos === "NOUN" && gset(a).has("nomn"));
@@ -457,7 +529,7 @@
     let o = "", i = 0; const Z = tl === "de" ? [["z", "ц"]] : [["z", "з"]];
     while (i < x.length) { const r = (x[i] === "z" ? Z : TRL).find(([a]) => x.startsWith(a, i)) || TRL.find(([a]) => x.startsWith(a, i)); if (r) { o += r[1]; i += r[0].length } else i++ }
     if (tl === "de") o = o.replace(/(?<=[аеиоуюяё])ц(?=[аеиоуюяё])/g, "з").replace(/^ц(?=[аеиоуюяё])/, "з");
-    o = o.replace(/(.)х$/, "$1").replace(/ах(?=[бвгдклмнпрстфц])/g, "а").replace(/ех(?=[бвгдклмнпрстфц])/g, "е").replace(/л$/, "ль").replace(/л(?=[бвгдкмнпрстфхцчш])/g, "ль");
+    if (/[aeiouäöü]h$/i.test(w)) o = o.replace(/(.)х$/, "$1"); o = o.replace(/ах(?=[бвгдклмнпрстфц])/g, "а").replace(/ех(?=[бвгдклмнпрстфц])/g, "е").replace(/л$/, "ль").replace(/л(?=[бвгдкмнпрстфхцчш])/g, "ль");
     return o ? cap1(o) : w }
   function nameDecl(f, g, cas) {           // несклоняемое по словарю имя: Финн → Финна, Лена → Лену
     if (!/^[А-ЯЁ]/.test(f) || cas === "nom") return f;
@@ -466,6 +538,7 @@
     if (/ь$/.test(f)) return f.slice(0, -1) + { gen: "я", dat: "ю", acc: "я", ins: "ем", loc: "е", loc2: "е" }[cas];
     return f }
   async function relWord(env, C, n, cas) {     // der / die / das (относительное) → который
+    if (/^(was|what)$/i.test(n.f)) return pronForm("что", cas);
     const R = C.relHead; if (!R) return pronForm("кто", cas);
     return adjForm(env, "который", { cas, g: R.I.g || "masc", num: R.num, anim: R.I.anim });
   }
@@ -473,6 +546,10 @@
 
   /* ---------- предложная группа ---------- */
   async function pp(env, C, n, pctx) {
+    const t = await pp0(env, C, n, pctx); if (n._cjDone || typeof t !== "string") return t; let o = t;
+    for (const k of kids(C.W, n.i).filter(k => k.rel === "conj" && k.up !== "VERB" && !kids(C.W, k.i).some(x => /^(cop|nsubj|aux)/.test(x.rel)))) { const cc = kids(C.W, k.i).find(x => x.rel === "cc"); const cw = cc ? ccWord(cc, C.tl) : ","; o += (cw === "," ? ", " : " " + cw + " ") + (kids(C.W, k.i).some(x => x.rel === "case") ? await pp(env, C, k, pctx) : await np(env, C, k, "acc")) }
+    return o }
+  async function pp0(env, C, n, pctx) {
     pctx = pctx || {};
     if (C.tl === "en" && lo(n.f) === "time" && kids(C.W, n.i).some(x => x.rel === "case" && lo(x.f) === "on")) return "вовремя";
     const tl = C.tl, W = C.W, c = kids(W, n.i).filter(x => x.rel === "case"), f = lo(n.f);
@@ -484,9 +561,11 @@
       if (/^(hause)$/.test(f)) return p === "nach" ? "домой" : p === "zu" ? "дома" : p === "von" ? "из дома" : "дом";
       if (p === "um" && /^uhr$/.test(f)) return "в " + await np(env, C, n, "acc");
     } else {
-      if (f === "home") return p === "at" ? "дома" : "домой";
+      if (f === "home") return p === "at" || /^(stay|be|work|sit|live)$/.test(lo((C.W.find(x => x.i === n.h) || {}).f || "").replace(/(ed|s|ing)$/, "").replace(/^stai$/, "stay")) ? "дома" : "домой";
       if (p === "by" && /^(bus|car|train|plane|bike|taxi|tram|metro|subway|boat)$/.test(f)) { const I = await ruWord(env, C, n, "N"); return "на " + await nounForm(env, I, "loc", "sing") }
     }
+    if (tl === "en" && p === "on" && /^(monday|tuesday|wednesday|thursday|friday|saturday|sunday)s$/i.test(n.f)) { const D = await ruInfo(env, LEX.en[cap1(f.replace(/s$/, ""))], "N"); let t = "по " + await nounForm(env, D, "dat", "plur"); n._cjDone = 1;
+        for (const k of kids(W, n.i).filter(k => k.rel === "conj")) { const D2 = LEX.en[cap1(lo(k.f).replace(/s$/, ""))]; if (D2) t += " и " + await nounForm(env, await ruInfo(env, D2, "N"), "dat", "plur") } return t }
     const I = await ruWord(env, C, n, "N"); const rl = I ? N(I.l) : "";
     // время: am Montag, im Januar, am Abend, im Sommer
     if (I && I.pos === "N") {
@@ -497,6 +576,13 @@
       if (MONTHS.has(rl) && /^(in|im)$/.test(p)) return "в " + await nounForm(env, I, "loc", "sing");
     }
     if (/^(als|than)$/.test(p) && C.cmp !== undefined) { return ", чем " + await np(env, C, n, "nom") }
+    if (/^(als|as)$/.test(p) && !C.cmp && I && I.pos === "N" && /^(NOUN)$/.test(n.up)) return np(env, C, n, "ins");
+    if (tl === "en" && p === "for" && /^(free)$/.test(f)) return "бесплатно";
+    if (tl === "en" && p === "in" && /^(cash)$/.test(f)) return "наличными";
+    if (tl === "en" && p === "by" && /^(card|credit card)$/.test(f)) return "картой";
+    if (tl === "en" && p === "at" && /^(place|house|home)$/.test(f)) { const ps = kids(W, n.i).find(x => x.xp === "PRP$" || x.rel === "nmod:poss"); if (ps && EN.poss[lo(ps.f)]) return "у " + pronForm(EN.poss[lo(ps.f)] === "ты" && C.youPl ? "вы" : EN.poss[lo(ps.f)], "gen", true) }
+    if (C.late && tl === "en" && p === "for") return /^(dinner|lunch|breakfast|supper)$/.test(f) ? "к " + await np(env, C, n, "dat") : "на " + await np(env, C, n, "acc");
+    if (tl === "de" && /^silvester$/i.test(n.f) && /^(an|zu|über)$/.test(p)) return "на Новый год";
     let R;
     if (tl === "de") {
       R = PREP_DE[p + "|" + dc] || PREP_DE[p];
@@ -504,7 +590,7 @@
       if (p === "nach" && n.up === "PROPN") R = ["в", "acc"];
       if (p === "zu" && I && !I.anim) R = [NA.has(rl) ? "на" : "в", "acc"];
       if (p === "zu" && I && I.anim) R = ["к", "dat"];
-      if (p === "bei" && I && !I.anim && !I.name) R = [NA.has(rl) ? "на" : "в", "loc2"];
+      if (p === "bei" && I && !I.anim && !I.name && n.up !== "PRON") R = [NA.has(rl) ? "на" : "в", "loc2"];
       if (p === "an" && dc === "acc" && I && !I.anim) R = [NA.has(rl) || /^(стол|окно|доска|стена|море|озеро)$/.test(rl) ? "к" : "в", rl === "море" || rl === "озеро" ? "dat" : "dat"];
       if (p === "an" && dc === "dat" && I && /^(стол|окно|дверь|касса|стойка)$/.test(rl)) R = ["у", "gen"];
       if (p === "an" && dc !== "acc" && I && /^(конец|начало|середина|день|вечер|утро)$/.test(rl)) R = ["в", rl === "день" || rl === "вечер" || rl === "утро" ? "acc" : "loc2"];
@@ -512,13 +598,16 @@
       if (p === "mit" && I && /^(автобус|поезд|машина|такси|велосипед|самолет|метро|трамвай|электричка|мотоцикл|корабль|лодка|автомобиль)$/.test(rl)) R = ["на", "loc2"];
       if (p === "von" && I && I.anim) R = ["от", "gen"];
       if (p === "von" && I && !I.anim && !I.name) R = [NA.has(rl) ? "с" : "из", "gen"];
-      if (p === "auf" && /^(englisch|deutsch|russisch|ukrainisch|französisch|spanisch|italienisch)$/i.test(n.f)) return "на " + (await adjForm(env, (await ruWord(env, C, n, "A") || {}).l || "немецкий", { cas: "loc", g: "masc", num: "sing" }));
+      if (p === "auf" && /^(englisch|deutsch|russisch|ukrainisch|französisch|spanisch|italienisch)$/i.test(n.f)) { let t = "на " + (await adjForm(env, (await ruWord(env, C, n, "A") || {}).l || "немецкий", { cas: "loc", g: "masc", num: "sing" })); for (const x of kids(W, n.i).filter(x => /^nmod/.test(x.rel))) t += " " + await pp(env, C, x); return t }
+      if (p === "seit" && /^(gestern|heute|vorgestern|morgen)$/.test(f)) return { gestern: "со вчерашнего дня", heute: "с сегодняшнего дня", vorgestern: "с позавчерашнего дня", morgen: "с завтрашнего дня" }[f];
       if (p === "seit" && W.some(x => /^(schon|bereits)$/i.test(x.f))) C.seitU = 1;
       if (p === "seit" && kids(W, n.i).some(x => x.rel === "nummod" || /^(ein|zwei|drei|vier|fünf|viele|einig|mehrer|lange)/i.test(x.f)) || p === "seit" && /^(jahr|monat|woche|tag|stunde|minute)/i.test(f)) R = ["уже", "acc"];
       if (p === "vor" && /^(jahr|monat|woche|tag|stunde|minute|zeit)/i.test(f)) { const t = await np(env, C, n, "acc"); return t + " назад" }
       if (p === "in" && dc === "dat" && /^(jahr|monat|woche|tag|stunde|minute)/i.test(f) && kids(W, n.i).some(x => x.rel === "nummod" || /^(ein|zwei|drei|vier|fünf)/i.test(x.f))) R = ["через", "acc"];
-      if ((p === "in" || p === "an" || p === "auf") && dc === "dat" && R && I && I.pos === "N" && !(p === "an" && /^(конец|начало|середина|день|вечер|утро|стол|окно|дверь|касса|стойка)$/.test(rl))) R = [p === "in" ? (NA.has(rl) ? "на" : "в") : p === "auf" ? "на" : (NA.has(rl) ? "на" : R[0]), R[1]];
-      if (p === "in" && dc === "acc" && I && NA.has(rl)) R = ["на", "acc"];
+      if (p === "in" && I && /^(автобус|поезд|машина|такси|самолет|метро|трамвай|электричка|корабль|лодка|автомобиль)$/.test(rl)) R = ["в", dc === "acc" ? "acc" : "loc2"];
+      else if ((p === "in" || p === "an" || p === "auf") && dc === "dat" && R && I && I.pos === "N" && !(p === "an" && /^(конец|начало|середина|день|вечер|утро|стол|окно|дверь|касса|стойка)$/.test(rl))) R = [p === "in" ? (NA.has(rl) ? "на" : "в") : p === "auf" ? "на" : (NA.has(rl) ? "на" : R[0]), R[1]];
+      if (p === "in" && I && rl === "гора" && /^(Berge|Bergen)$/.test(n.f)) R = ["в", dc === "acc" ? "acc" : "loc2"];
+      else if (p === "in" && dc === "acc" && I && NA.has(rl) && !/^(автобус|поезд|машина|такси|самолет|метро|трамвай|электричка|корабль|лодка|автомобиль)$/.test(rl)) R = ["на", "acc"];
       if (p === "über" && !dc) R = ["о", "loc"];
       if (p === "für" && /^(woche|tag|monat|jahr|stunde|minute)/i.test(f)) R = ["на", "acc"];
     } else {
@@ -559,9 +648,10 @@
       const auxL = []; for (const a of aux) auxL.push({ w: a, l: await lemOf(a) });
       const prt = ks.find(k => k.rel === "compound:prt");
       let main = h, mainLem = h.up === "VERB" || h.up === "AUX" ? await lemOf(h) : null;
-      if (prt && mainLem) { const full = lo(prt.f) + mainLem.replace(/^.*\|/, ""); const e = await trVal(env, tl, full); if (e !== undefined) { mainLem = full; h._lexP = full } }
+      if (prt && mainLem) { const full = lo(prt.f) + mainLem.replace(/^.*\|/, ""); const e = await trVal(env, tl, full); if (e !== undefined || LEX[tl][full]) { mainLem = full; h._lexP = full } }
       if (tl === "en" && prt && mainLem) { const ph = mainLem + " " + lo(prt.f); const e = await trVal(env, tl, ph); if (e !== undefined) { mainLem = ph; h._lexP = ph } }
-      let isPred = !!cop || (h.up !== "VERB" && h.up !== "AUX");
+      let isPred = !!cop || (h.up !== "VERB" && h.up !== "AUX"); const vlem0 = mainLem || "";
+      if (isPred && tl === "en" && /^(late)$/i.test(h.f) && ks.some(k => /^nsubj/.test(k.rel) && !/^(it)$/i.test(k.f)) || tl === "en" && ks.some(k => /^(late)$/i.test(k.f) && k.rel === "advmod")) C.late = h;
       // время / наклонение / залог
       let tense = "pres", modal = null, pass = false, cond = false, fut = false, perf = false, imp = false;
       let finLem = fin ? (fin === h ? mainLem : await lemOf(fin)) : null;
@@ -581,11 +671,13 @@
           if (fin.i === C.first && /^(VVFIN|VAFIN|VVINF|VVIMP)$/.test(fin.xp) && has("nsubj").some(s => s.f === "Sie" && s.i === fin.i + 1) && !C.q && /en$/.test(lo(fin.f))) imp = true;
         }
         if (h.xp === "VVIMP" || h.ft.Mood === "Imp" && !has("nsubj").length) imp = true;
+        { const vf1 = fin || h; const b = W.find(x => x.i === C.first); if (b && /^bitte$/i.test(b.f) && vf1.i === b.i + 1 && (has("nsubj").some(s => s.f === "Sie" && s.i === vf1.i + 1) || !has("nsubj").length && C.excl) && !C.q) imp = true }
         if (!fin && h.i === C.first && /en$/.test(lo(h.f)) && has("nsubj").some(s => s.f === "Sie" && s.i === h.i + 1) && !C.q) imp = true;
         { const own0 = new Set([h.i]); for (const k of ks) if (!/^(advcl|ccomp|csubj|parataxis|punct|discourse|vocative)$/.test(k.rel.split(":")[0])) for (const j of span(W, k.i)) own0.add(j); for (const a of aux) own0.add(a.i);
           const st = Math.min(...own0); const vf0 = fin || h; if (vf0.i === st && st !== C.first && !C.q && /en$/.test(lo(vf0.f)) && has("nsubj").some(s => s.f === "Sie" && s.i === vf0.i + 1)) imp = true }
         // sein + Partizip II без движения — состояние: «ist geschlossen» → «закрыто»
-        if (perf && auxL.some(a => a.l === "sein") && !auxL.some(a => a.l === "haben")) { const R = await deVerbAux(env, C, h); if (R === "h") { C.stative = h } }
+        if (perf && auxL.some(a => a.l === "sein") && /^(geschieden|verheiratet|verlobt|geschlossen|geöffnet|ausgebucht|besetzt|reserviert|ausverkauft|angeschlossen|eingeschaltet|ausgeschaltet|gebucht|bezahlt|erledigt|kaputtgegangen)$/i.test(h.f) && !auxL.some(a => a.l === "haben")) C.stative = h;
+        else if (perf && auxL.some(a => a.l === "sein") && !auxL.some(a => a.l === "haben")) { const R = await deVerbAux(env, C, h); if (R === "h") { C.stative = h } }
         if (perf) tense = "past";
         if (fut) tense = "fut";
         if (ks.some(k => k.rel === "mark" && /^(damit)$/i.test(k.f)) && has("nsubj").length) { tense = "past"; C.chtoby = h }
@@ -600,17 +692,23 @@
         if (fin && /^(VBD)$/.test(fin.xp)) tense = "past";
         if (perf) tense = "past";
         if (fut) tense = "fut";
+        if (pass && !ks.some(k => kids(W, k.i).some(x => x.rel === "case" && lo(x.f) === "by")) && auxL.some(a => a.l === "be" || /^(is|are|am|was|were|'s|'re)$/i.test(a.w.f)) && !auxL.some(a => /^(being|been)$/i.test(a.w.f))) {
+          const A = await ruWord(env, C, h, "A"); if (A && A.pos === "A" && /(нный|тый)$/.test(A.l)) { C.stative = h; pass = false; isPred = true; h._adjP = 1 } }
         if (h.xp === "VB" && !fin && !aux.length && h.i === C.first && !has("nsubj").length) imp = true;
         if (h.xp === "VB" && aux.some(a => lo(a.f) === "do" && a.i === C.first) && !has("nsubj").length) imp = true;
         if (/^(let)$/.test(lo(h.f)) && h.i === C.first) imp = true;
+        if (/^(let)$/.test(lo(h.f)) && ks.some(k => k.rel === "obj" && /^('s|us)$/i.test(k.f))) { const x = ks.find(k => k.rel === "xcomp"); if (x) { const sub = await clause(env, C, x, { lets: 1, inh: { sPer: 1, sNum: "plur", sG: "masc", sP: "мы" } }); return { text: "давай " + sub.text, comma: 1 } } }
       }
       // отрицание
       const negW = ks.find(k => (k.rel === "advmod" || k.rel === "neg") && (tl === "de" ? lo(k.f) === "nicht" : /^(not|n't|never)$/.test(lo(k.f))));
       let neg = !!negW; const never = negW && lo(negW.f) === "never";
+      // «kein Geld mehr», «nicht mehr» → «больше нет / больше не»
+      const moreW = ks.find(k => k.rel === "advmod" && (tl === "de" ? /^mehr$/i.test(k.f) : /^(anymore|longer)$/i.test(k.f)) && (negW || ks.some(o => hasKein(W, o, tl)) || tl === "en" && ks.some(x => /^(not|n't|no)$/i.test(x.f)))) || (negW && kids(W, negW.i).find(x => /^mehr$/i.test(x.f)));
+      if (moreW) C.done.add(moreW.i);
       // подлежащее
       const subj = has("nsubj")[0] || has("expl").find(x => x.rel === "expl" && false) || null;
       let sP = null, sNum = "sing", sPer = 3, sG = "masc", sText = "", man = false, sAnimI = null;
-      if (isPred && (h.up === "ADJ" || h.up === "ADV") && ks.find(k => /^(mir|dir|ihm|uns|euch|ihnen)$/.test(lo(k.f)) && (/^nsubj/.test(k.rel) || /^(obl|iobj|obj)/.test(k.rel)))) { const d = ks.find(k => /^(mir|dir|ihm|uns|euch|ihnen)$/.test(lo(k.f))); cl.dat = d; }
+      if (isPred && (h.up === "ADJ" || h.up === "ADV") && ks.find(k => /^(mir|dir|ihm|uns|euch|ihnen)$/.test(lo(k.f)) && (/^nsubj/.test(k.rel) || /^(obl|iobj|obj)/.test(k.rel))) && !ks.some(k => /^nsubj/.test(k.rel) && !/^(es|mir|dir|ihm|uns|euch|ihnen)$/i.test(k.f))) { const d = ks.find(k => /^(mir|dir|ihm|uns|euch|ihnen)$/.test(lo(k.f))); cl.dat = d; }
       if (subj && cl.dat === subj) { /* «Mir ist kalt»: не подлежащее */ }
       if (subj && cl.dat !== subj) {
         const sf = lo(subj.f);
@@ -621,6 +719,7 @@
           if (tl === "de" && sf === "sie") { const pl = fin && (/^(sind|haben|waren|hatten|können|müssen|werden|wollen|möchten|dürfen|sollen|wurden|konnten|mussten|wollten|möchten)$/.test(lo(fin.f)) || /(en|n)$/.test(lo(fin.f)) && !/^(ist|hat|war|kann|muss|will|darf|soll|wird|mag)$/.test(lo(fin.f)));
             p = subj.f === "Sie" && (pl || !fin) ? (C.they ? "они" : "Вы") : pl ? "они" : "она" }
           if (tl === "de" && sf === "ihr") p = "вы";
+          if (/^(er|sie|es|it)$/.test(sf) && !(isPred && /^(NOUN|PROPN|PRON)$/.test(h.up)) && !(sf === "sie" && /^(они|Вы)$/.test(p || "")) && !(/^(es|it)$/.test(sf) && !(isPred || /^(haben|have)$/.test(vlem0)))) { const a = await anaph(env, C, subj); if (a) { p = a; cl.anaphP = a } }
           if (tl === "en" && sf === "you") p = C.youPl ? "вы" : "ты";
           if (p && C.q && /^(что-то|кто-то)$/.test(p)) C.nibud = 1;
           if (p && PERS[p]) { sP = p; [sPer, sNum, sG] = [PERS[p][0], PERS[p][1], PERS[p][2] || "masc"] }
@@ -632,17 +731,20 @@
           if (kids(W, subj.i).some(k => k.rel === "conj")) { const cj = [subj, ...kids(W, subj.i).filter(k => k.rel === "conj")].map(x => lo(x.f)); if (cj.some(x => /^(ich|i)$/.test(x))) { sPer = 1; sP = "мы" } else if (cj.some(x => /^(du)$/.test(x))) { sPer = 2; sP = "вы" } }
           const I = subj.up === "PROPN" ? await nameInfo(env, C, subj) : await ruWord(env, C, subj, "N"); if (I) { sG = I.g || "masc"; if (I.pl) sNum = "plur" }
           if (subj.up === "PROPN" && I && I.translit) sG = /a$/.test(lo(subj.f)) ? "femn" : "masc";
+          if (kids(W, subj.i).some(x => /^(det|amod)$/.test(x.rel) && /^(viel|viele|vielen|wenige|einige|mehrere|many|several|few)$/i.test(x.f) || x._wq)) { sNum = "sing"; sG = "neut" }
         }
         cl.subjP = sP;
       }
       if (tl === "de" && !subj && h.ft.Person === "2" && fin && /st$/.test(lo(fin.f))) { sP = "ты"; sPer = 2 }
       if (!subj && opt.inh) { sPer = opt.inh.sPer; sNum = opt.inh.sNum; sG = opt.inh.sG; sP = opt.inh.sP; if (opt.inh.imp && !fin) imp = true; cl.subjP = sP }
+      if (opt.lets) { tense = "fut"; opt.inf = false }
       if (imp && tl === "de") { const c = await deCells(env, C, fin || h); if (c.includes("imp.p") && !c.includes("imp.s")) h._impP = 1 }
       if (imp) { const iv = fin || h; sPer = 2; sNum = subj && (subj.f === "Sie" || lo(subj.f) === "ihr") || (tl === "de" && /(t|en)$/.test(lo(iv.f)) && !/^(sei|komm)/i.test(iv.f) && !/st$/.test(lo(iv.f)) && (iv.xp !== "VVIMP" || /[^aeiou]t$/.test(lo(iv.f)) && iv.ft.Number === "Plur" || /^(lest|kommt|macht|geht|seid|nehmt|gebt|schaut|hört|schreibt|sagt|esst|trinkt)$/i.test(iv.f))) ? "plur" : "sing"; if (tl === "de" && fin && /^(lass|lasst|lassen)$/i.test(fin.f)) sNum = "plur";
         if (h._impP) sNum = "plur";
         cl.subjP = sNum === "plur" ? (subj && subj.f === "Sie" || C.polite ? "Вы" : "вы") : "ты" }
       if (tl === "en" && imp) sNum = C.youPl ? "plur" : "sing";
       cl.sPer = sPer; cl.sNum = sNum; cl.sG = sG;
+      if (isPred && (h.up === "ADJ" || h.up === "ADV") && ks.some(k => /^expl/.test(k.rel) && /^(es|it)$/i.test(k.f))) cl.impers = 1;
       // составные части (в порядке исходного предложения)
       const parts = [];            // {i, role, t}
       const objs = [];
@@ -654,38 +756,53 @@
       const vlem = mainLem || "";
       if (!isPred) {
         if (tl === "de" && /^(haben|hat|habe)$/.test(vlem) && !perf) special = "have";
-        if (tl === "en" && vlem === "have" && !aux.some(a => /^(to)$/.test(lo(a.f))) && !kids(W, h.i).some(k => k.rel === "xcomp")) special = "have";
+        if (tl === "en" && vlem === "have" && !aux.some(a => /^(to)$/.test(lo(a.f))) && !kids(W, h.i).some(k => k.rel === "xcomp") && !has("obj").some(o => /^(breakfast|lunch|dinner|shower)$/i.test(o.f))) special = "have";
         if (tl === "de" && vlem === "geben" && ks.some(k => k.rel === "expl" || (k.rel === "nsubj" && lo(k.f) === "es"))) special = "exist";
         if (tl === "de" && /^(heißen)$/.test(vlem)) special = "name";
-        if (tl === "de" && /^(brauchen)$/.test(vlem) && has("obj").length) special = "need";
+        if (tl === "de" && /^(brauchen|benötigen)$/.test(vlem) && has("obj").length) special = "need";
         if (tl === "en" && /^(need)$/.test(vlem) && has("obj").length) special = "need";
         if (tl === "en" && /^(like)$/.test(vlem) && has("obj").length && !has("xcomp").length) special = "like";
         if (tl === "de" && /^(gefallen|schmecken)$/.test(vlem)) special = "like0";
+        if (tl === "de" && vlem === "schmecken" && !ks.some(k => /^(mir|dir|ihm|ihr|uns|euch|ihnen|Ihnen)$/.test(k.f)) && ks.some(k => /^(gut|lecker|super|toll|prima|schlecht|nicht)$/i.test(k.f))) special = "tasty";
         if (tl === "de" && /^(mögen)$/.test(vlem) && !/^möcht/i.test(h.f) && has("obj").length) special = "like";
         if (special === "have") { const o = has("obj")[0]; const ol = o ? lo(((await srcLex(env, C, o)) || {}).lem || o.f) : ""; if (/^(hunger|durst|angst|recht|glück|lust|fieber|kopfschmerzen|bauchschmerzen|schmerzen|hungry|thirsty)$/.test(ol)) special = "have:" + ol;
           if (tl === "de" && gern && /^(hätte|hätten|hättest)$/i.test((fin || h).f)) special = "wish" }
         if (tl === "de" && /^(stimmen)$/.test(vlem) && !has("obj").length) special = "true";
+        if (tl === "de" && /^(haben)$/.test(vlem) && /^(geschlossen|geöffnet|offen|zu|auf)$/i.test(h.f) || tl === "de" && /^(geschlossen|geöffnet)$/i.test(h.f) && auxL.some(a => a.l === "haben") && !has("obj").length) { C.stative = h; isPred = true; perf = false; tense = "pres"; h._adjP = 1; h.up = "ADJ" }
+        if (tl === "de" && /^(tun)$/.test(vlem) && ks.some(k => /^(leid|weh)$/i.test(k.f))) special = ks.some(k => /^leid$/i.test(k.f)) ? "sorry" : "hurt";
         if (/^(regnen|schneien|rain|snow)$/.test(vlem)) special = "weather";
         if (tl === "de" && vlem === "gehen" && ks.some(k => /^nsubj/.test(k.rel) && lo(k.f) === "es")) special = "geht";
+        if (tl === "de" && vlem === "gehen" && !ks.some(k => /^obl/.test(k.rel) || k.rel === "compound:prt") && ks.some(k => /^nsubj/.test(k.rel) && /^(internet|handy|telefon|computer|drucker|wlan|heizung|licht|fernseher|laptop|tablet|router|aufzug|lift|kühlschrank|uhr|app|automat|kasse|karte|maschine|waschmaschine|tür)$/i.test(k.f))) C.works = h;
         if (tl === "de" && /^(werden)$/.test(vlem) && !aux.length) special = "become";
         if (ks.some(k => (k.rel === "expl:pv" || /^(obj|expl)/.test(k.rel) && k.xp === "PRF") || tl === "de" && k.rel === "obj" && /^(mich|dich|uns|euch)$/.test(k.f) && reflOf(sP, k.f))) C.reflW = h;
-        VL = /^möcht/i.test(h.f) ? await ruInfo(env, "хотеть", "V") : await ruWord(env, C, h, "V", h._lexP || null);
-        if (C.reflW === h && VL && VL.pos === "V" && !/(ся|сь)$/.test(VL.l)) { const R2 = await ruInfo(env, VL.l + (/[аеиоуыэюя]$/.test(VL.l) ? "сь" : "ся"), "V"); const R3 = R2.pos === "V" ? R2 : await ruInfo(env, VL.l + "ся", "V"); if (R3.pos === "V" && !R3.unk) VL = Object.assign({}, R3, { perf: VL.perf ? VL.perf + "ся" : undefined }) }
+        VL = /^möcht/i.test(h.f) ? await ruInfo(env, "хотеть", "V") : C.works === h ? await ruInfo(env, "работать", "V") : await ruWord(env, C, h, "V", h._lexP || null);
+        if (C.reflW === h && VL && VL.pos === "V" && !/(ся|сь)$/.test(VL.l)) { const R2 = await ruInfo(env, VL.l + (/[аеиоуыэюя]$/.test(VL.l) ? "сь" : "ся"), "V"); const R3 = R2.pos === "V" ? R2 : await ruInfo(env, VL.l + "ся", "V"); if (R3.pos === "V" && !R3.unk && !R3.guess) VL = Object.assign({}, R3, { perf: VL.perf ? VL.perf + "ся" : undefined }) }
         if (tl === "de" && /^(können)$/.test(vlem) && has("obj").length && !aux.length) VL = await ruInfo(env, "знать", "V");
         if (/^(scheinen|shine)$/.test(vlem) && has("nsubj").some(k => /^(sonne|sun|mond|moon)$/i.test(k.f))) VL = await ruInfo(env, "светить", "V");
         if (tl === "de" && /^(lieber)$/i.test((ks.find(k => k.rel === "advmod" && /^lieber$/i.test(k.f)) || {}).f || "")) C.lieber = h;
         if (imp && /kommen$/.test(vlem) && ks.some(k => /^(her|hierher|herein|rein)$/i.test(k.f) || prt && /^(her|herein)$/i.test(prt.f))) { VL = await ruInfo(env, "идти", "V"); C.here = h }
+        if (tl === "en" && /^(have|has|had)$/i.test(h.f) && ks.some(k => k.rel === "xcomp" && kids(W, k.i).some(x => x.rel === "mark" && lo(x.f) === "to"))) C.haveTo = h;
         if (tl === "de" && /^(kommen)$/.test(vlem) && ks.some(k => /^spät$/i.test(k.f) || kids(W, k.i).some(x => /^spät$/i.test(x.f)) && /^zu$/i.test(k.f))) { VL = await ruInfo(env, "опаздывать", "V"); C.late = h }
+        // глагол + дополнение (VO): Sport machen → заниматься спортом, Film sehen → смотреть фильм
+        if (VL && !special) for (const o of ks.filter(k => /^(obj|obl)/.test(k.rel))) { const L = await srcLex(env, C, o); const ol = L ? L.lem : o.f; const cs = kids(W, o.i).find(x => x.rel === "case");
+          const key = vlem + "|" + (cs ? lo(cs.f) : ol), key2 = vlem + "|" + lo(ol), x = own(VO[tl], key) ? VO[tl][key] : own(VO[tl], key2) && !cs ? VO[tl][key2] : null;
+          if (!x) continue; const R2 = await ruInfo(env, x[0], "V"); if (R2.pos !== "V") continue; VL = Object.assign({}, R2, { perf: PERF[x[0]] }); C.vo = { k: o, cas: x[1], prep: x[2] || "" }; break }
+        if (VL && VL.l === "учить" && !has("obj").some(o => !TIMEN.test(o.f)) && !has("ccomp").length && !has("xcomp").length) VL = await ruInfo(env, "учиться", "V");
+        if (VL && VL.l === "встречать" && !has("obj").some(o => !(TIMEN.test(o.f) || DAYRE.test(o.f))) && C.reflW !== h) { const R2 = await ruInfo(env, "встречаться", "V"); if (R2.pos === "V") VL = Object.assign({}, R2, { perf: "встретиться" }) }
+        if (/^(finden|find)$/.test(vlem) && has("obj").length && ks.some(k => /^(advmod|xcomp)$/.test(k.rel) && k.up === "ADJ")) { VL = await ruInfo(env, "считать", "V"); C.findAdj = h }
+        if (tl === "de" && /^(nehmen)$/.test(vlem) && has("obj").some(o => /^(bus|zug|taxi|u-bahn|s-bahn|straßenbahn|bahn|fahrrad|auto|flugzeug|tram)$/i.test(o.f))) { VL = await ruInfo(env, "ехать", "V"); C.takeBus = h }
         if (VL && VL.pos !== "V") { const V2 = await ruInfo(env, VL.l, "V"); if (V2 && V2.pos === "V") VL = V2 }
       }
       if (tl === "en" && special === null && !isPred && h.i && lo(h.f) === "there") special = null;
       // there is / are
       const thereE = tl === "en" && ks.find(k => k.rel === "expl" && lo(k.f) === "there");
       if (thereE) special = "exist";
+      if (/^(need|like|like0)$/.test(special || "")) cl.noSvoj = 1;
       // зависимые
       for (const k of ks) {
         const r = k.rel, r0 = r.split(":")[0];
-        if (k === negW || k === prt || k === cop || /^aux/.test(r) || r === "punct" || k === gern) continue;
+        if (k === prt && !h._lexP && /^(zusammen|zurück|weg|weiter|mit|vorbei|hin|her|los|fest|nach|vor|wieder|heim|together|back|away|out|up|down|off|on|over)$/i.test(k.f) && !(tl === "en" && mainLem)) { const A = await ruWord(env, C, k, "D"); if (A && A.l) parts.push({ i: k.i, role: "D", t: A.l }); continue }
+        if (k === negW || k === prt || k === cop || /^aux/.test(r) || r === "punct" || r === "fixed" || k === gern) continue;
         if (isPred && /^(NOUN|PROPN|PRON|ADJ|NUM)$/.test(h.up) && /^(acl|amod|det|nmod|nummod|appos|flat|compound|case)$/.test(r0) && !(r0 === "nmod" && false)) continue;
         if (/^nsubj/.test(r) && kids(W, k.i).some(x => x.rel === "case" && /^(als|than|wie|as)$/i.test(x.f))) { parts.push({ i: k.i, role: "A", t: await pp(env, C, k) }); continue }
         if (cl.dat === k) { parts.push({ i: k.i, role: "I", t: pronForm(k.f === "Ihnen" && k.i !== C.first ? "Вы" : DE.pron[lo(k.f)] || "он", "dat") }); continue }
@@ -707,6 +824,12 @@
         if (r0 === "expl") continue;
         if (tl === "de" && (r === "obj" || r === "iobj" || r0 === "obl" && !kids(W, k.i).some(x => x.rel === "case")) && /^(mir|dir|ihm|ihnen|Ihnen|euch|uns)$/.test(k.f) && (k.ft.Case === "Dat" || /^(mir|dir|ihm|ihnen|Ihnen)$/.test(k.f))) { if (/^(mir|dir|uns|euch)$/.test(k.f) && reflOf(sP, k.f)) { C.refl = 1; continue } parts.push({ i: k.i, role: "I", t: await np(env, C, k, "dat") }); continue }
         if (tl === "de" && (r === "obj" || r0 === "expl") && /^PRF$/.test(k.xp) || tl === "de" && r === "obj" && /^(mich|dich|uns|euch)$/.test(k.f) && reflOf(sP, k.f)) { C.refl = 1; continue }
+        if (C.findAdj === h && /^(advmod|xcomp)$/.test(r) && k.up === "ADJ") { const o = has("obj")[0]; const og = o ? await objGender(env, C, o) : { g: "neut", num: "sing" }; const A = await ruWord(env, C, k, "A");
+          if (A && A.pos === "A") { parts.push({ i: k.i, role: "A", t: (await advDeps(env, C, k) + " " + await adjForm(env, A.l, { cas: "ins", g: o && /^(das|es|it|this|that)$/i.test(o.f) ? "neut" : og.g, num: og.num })).trim() }); continue } }
+        if (C.takeBus === h && r === "obj") { const I = await ruWord(env, C, k, "N"); if (I) { parts.push({ i: k.i, role: "A", t: "на " + await nounForm(env, I, "loc", "sing") }); continue } }
+        if (C.vo && C.vo.k === k) { if (C.vo.cas) parts.push({ i: k.i, role: "O", t: (C.vo.prep ? C.vo.prep + " " : "") + await np(env, C, k, C.vo.cas, { prep: C.vo.prep }) }); continue }
+        if ((r === "obj" || r === "dobj") && tl === "de" && /^(kein|keine|keinen|keins|keines)$/i.test(k.f) && /^(PIS|PIAT)$/.test(k.xp) && !kids(W, k.i).length) { neg = true; if (special !== "have") parts.push({ i: k.i, role: "O", t: "ни одного" }); continue }
+        if ((r === "obj" || r === "dobj") && TIMEN.test(k.f) && kids(W, k.i).some(x => /^(jed|letzt|nächst|dies|ganz|every|last|next|this|all)/i.test(x.f))) { parts.push({ i: k.i, role: "D", t: await timeNP(env, C, k) }); continue }
         if (r === "obj" || r === "dobj") { objs.push(k);
           let c = "acc";
           if (special === "have" || special === "exist" || special === "need") c = (neg || C.negNP && false || hasKein(W, k, tl)) ? "gen" : "nom";
@@ -715,10 +838,10 @@
           if (neg && !special && VL && VL.l === "иметь") c = "gen";
           if (VL && GOVV[VL.l]) c = GOVV[VL.l];
           if (tl === "de" && c === "acc" && (k.ft.Case === "Dat" || kids(W, k.i).some(x => x.rel === "det" && /^(dem|einem|meinem|deinem|seinem|ihrem|unserem|eurem|diesem|keinem)$/i.test(x.f))) && !special) { parts.push({ i: k.i, role: "I", t: await np(env, C, k, "dat") }); continue }
-          if (VL && /^(говорить|разговаривать)$/.test(VL.l) && /^(deutsch|englisch|russisch|ukrainisch|französisch|spanisch|italienisch|polnisch|türkisch|arabisch|chinesisch|japanisch|german|english|russian|ukrainian|french|spanish|italian|polish|turkish|arabic|chinese|japanese)$/i.test(k.f)) { parts.push({ i: k.i, role: "O", t: LANGADV[lo(k.f)] }); continue }
+          if (VL && /^(говорить|разговаривать)$/.test(VL.l) && /^(deutsch|englisch|russisch|ukrainisch|französisch|spanisch|italienisch|polnisch|türkisch|arabisch|chinesisch|japanisch|german|english|russian|ukrainian|french|spanish|italian|polish|turkish|arabic|chinese|japanese)$/i.test(k.f)) { for (const x of kids(W, k.i).filter(x => x.rel === "advmod")) { const t = await adverb(env, C, x); if (t) parts.push({ i: x.i, role: "D", t }) } parts.push({ i: k.i, role: "O", t: LANGADV[lo(k.f)] }); continue }
           if (VL && /^(говорить|разговаривать)$/.test(VL.l) && /^(sprache|sprachen|language|languages)$/i.test(k.f)) { parts.push({ i: k.i, role: "O", t: "на " + await np(env, C, k, "loc") }); continue }
           if (VL && /^(играть|сыграть)$/.test(VL.l)) { const I = await ruWord(env, C, k, "N"); const rl = I ? N(I.l) : ""; if (SPORT.has(rl)) { parts.push({ i: k.i, role: "O", t: "в " + await np(env, C, k, "acc") }); continue } if (INSTR.has(rl)) { parts.push({ i: k.i, role: "O", t: "на " + await np(env, C, k, "loc") }); continue } }
-          if (TIMEN.test(k.f) && kids(W, k.i).some(x => /^(jed|letzt|nächst|dies|ganz|every|last|next|this|all)/i.test(x.f))) { parts.push({ i: k.i, role: "D", t: await timeNP(env, C, k) }); continue }
+          if (TIMEN.test(k.f) && kids(W, k.i).some(x => /^(jed|letzt|nächst|dies|ganz|every|last|next|this|all)/i.test(x.f) || DAYRE.test(x.f)) || DAYRE.test(k.f)) { parts.push({ i: k.i, role: "D", t: await timeNP(env, C, k) }); continue }
           parts.push({ i: k.i, role: "O", t: await np(env, C, k, c, { negGen: special === "have" || special === "exist" || special === "need" }) }); continue }
         if (r === "iobj" || (r0 === "obj" && k.ft.Case === "Dat")) { parts.push({ i: k.i, role: "I", t: await np(env, C, k, "dat") }); continue }
         if (r0 === "obl" || r0 === "nmod") {
@@ -727,9 +850,9 @@
           if (!hasCase && (k.ft.Case === "Acc" || tl === "en" && /^NN/.test(k.xp) || TIMEN.test(k.f) || DAYRE.test(k.f))) { parts.push({ i: k.i, role: TIMEN.test(k.f) ? "D" : "T", t: await timeNP(env, C, k) }); continue }
           if (!hasCase && k.ft.Case === "Dat") { parts.push({ i: k.i, role: "I", t: await np(env, C, k, "dat") }); continue }
           parts.push({ i: k.i, role: "A", t: await pp(env, C, k) }); continue }
-        if (C.late === h && (/^(spät|zu)$/i.test(k.f))) continue;
+        if (C.late === h && (/^(spät|zu)$/i.test(k.f))) { for (const x of kids(W, k.i).filter(x => x.rel === "advmod" && !/^(zu|so|sehr)$/i.test(x.f))) { const t = await adverb(env, C, x); if (t) parts.push({ i: x.i, role: "D", t }) } continue }
         if (C.lieber === h && /^lieber$/i.test(k.f)) continue;
-        if (isPred && (h.up === "ADJ") && r0 === "advmod" && k.i === h.i - 1 && /^(sehr|so|zu|ganz|ziemlich|etwas|total|echt|richtig|wirklich|besonders|extrem|very|so|too|quite|rather|really|pretty|extremely)$/i.test(k.f)) continue;
+        if (isPred && (h.up === "ADJ") && r0 === "advmod" && k.i === h.i - 1 && /^(sehr|so|zu|ganz|ziemlich|etwas|total|echt|richtig|wirklich|besonders|extrem|schön|very|so|too|quite|rather|really|pretty|extremely)$/i.test(k.f)) continue;
         if (k.i === C.first && INTJ.test(k.f) && r0 !== "nsubj" && r0 !== "obj" && ks.length > 1) { const t = await adverb(env, C, Object.assign({}, k, { rel: "discourse" })); if (t) { parts.push({ i: k.i, role: "M", t }); continue } }
         if (r0 === "advmod" && /^(aber|jedoch|but|however)$/i.test(k.f) && k.i !== C.first) { parts.push({ i: k.i, role: "C", t: "но" }); continue }
         if (r0 === "advmod" || r0 === "discourse") { const t = await adverb(env, C, k); if (t !== null) parts.push({ i: k.i, role: k.up === "ADV" || k.up === "PART" || k.up === "ADJ" ? "D" : "A", t }); continue }
@@ -738,9 +861,13 @@
         if (r0 === "xcomp" || r0 === "ccomp" || r0 === "csubj") {
           if (r0 === "xcomp" && (k.up === "ADJ" || k.up === "NOUN") && !kids(W, k.i).some(x => x.rel === "cop" || x.rel === "mark")) { const A = await ruWord(env, C, k, k.up === "ADJ" ? "D" : "N"); parts.push({ i: k.i, role: "A", t: A ? (A.pos === "N" ? await nounForm(env, A, "ins", "sing") : A.l) : k.f }); continue }
           const sub = await clause(env, C, k, { inf: r0 === "xcomp" }); if (sub) parts.push({ i: k.i, role: r0 === "xcomp" ? "X" : "Z", t: sub.text, comma: sub.comma }); continue }
+        if (r0 === "parataxis" && /^(NOUN|PROPN)$/.test(k.up) && !kids(W, k.i).some(x => /^(cop|nsubj|aux|case)/.test(x.rel))) { const pc = W.find(x => x.i === k.i - 1); const sep = pc && /^[:–—-]$/.test(pc.f) ? ": " : pc && pc.f === "," ? ", " : ""; parts.push({ i: k.i, role: sep ? "A" : "O", t: sep + await np(env, C, k, "acc") }); continue }
         if (r0 === "advcl" || r0 === "acl" || r0 === "parataxis") { const sub = await clause(env, C, k, {}); if (sub) parts.push({ i: k.i, role: "Z", t: sub.text, comma: 1 }); continue }
         if (r0 === "conj") { const sub = k.up === "VERB" || k.up === "AUX" || kids(W, k.i).some(x => x.rel === "cop" || x.rel === "nsubj") ? await clause(env, C, k, { conj: 1, inh: { sPer, sNum, sG, sP, tense, imp } }) : null;
-          if (sub) parts.push({ i: k.i, role: "J", t: sub.text, comma: sub.comma }); else parts.push({ i: k.i, role: "A", t: await np(env, C, k, "nom") }); continue }
+          if (sub) { parts.push({ i: k.i, role: "J", t: sub.text, comma: sub.comma }); continue }
+          const cc = kids(W, k.i).find(x => x.rel === "cc"), cm = W.some(x => x.i === (cc || k).i - 1 && x.f === ","), cw = cc ? ccWord(cc, tl) : "";
+          let t; if (isPred && k.up === "ADJ" && (h.up === "ADJ" || h.up === "ADV")) { const pr2 = await predicate(env, C, k, { sG, sNum: sP === "Вы" ? "plur" : sNum, sP, tense }); t = tense === "pres" ? pr2.nom : pr2.past } else t = await np(env, C, k, "nom");
+          parts.push({ i: k.i, role: "A", t: (cm ? ", " : "") + (cw ? cw + " " : "") + t }); continue }
         if (r0 === "vocative") { parts.push({ i: k.i, role: "V0", t: (await np(env, C, k, "nom")) }); continue }
         if (r0 === "obl" || r0 === "dep" || r0 === "appos") continue;
         if (r0 === "det" || r0 === "amod" || r0 === "nmod" || r0 === "case" || r0 === "nummod" || r0 === "flat" || r0 === "compound" || r0 === "acl") continue;
@@ -750,8 +877,13 @@
       if (!neg && special !== "have" && special !== "exist" && (objs.some(o => hasKein(W, o, tl)) || ks.some(k => /^(nichts|niemand|niemanden|niemandem|nie|niemals|nirgends|nirgendwo|nothing|nobody|never|nowhere)$/i.test(k.f)) || (subj && hasKein(W, subj, tl)) || (isPred && hasKein(W, h, tl)))) neg = true;
       const request = C.q && !ks.some(k => /^(PWAV|PWS|WRB|WP)$/.test(k.xp)) && sPer === 2 && tense === "pres" && !modal && ks.some(k => /^(bitte|please)$/i.test(k.f));
       if (request) tense = "fut";
+      // ходить / ездить — повторяющееся движение
+      if (VL && habit && tense !== "fut" && /^(идти|ехать)$/.test(VL.l)) VL = await ruInfo(env, VL.l === "идти" ? "ходить" : "ездить", "V");
       // вид: совершенный — прошедшее / будущее / после модального / просьба, если не «обычно, часто»
-      if (VL && VL.pos === "V" && !habit && (PERF[VL.l] || VL.perf) && !gern && !/^(sprechen|reden|speak|talk)$/.test(vlem)) { const want = !neg && ((tense === "past" && !cond) || tense === "fut" || modal || imp && !/^(приходить|приезжать|заходить|садиться|идти|ехать)$/.test(VL.l)); if (want && !(tense === "pres" && !modal && !imp)) { const P2 = await ruInfo(env, PERF[VL.l] || VL.perf, "V"); if (P2 && P2.pos === "V") VL = Object.assign({}, P2, { tail: VL.tail }) } }
+      if (VL && /^(есть|пить)$/.test(VL.l) && !objs.length && !ks.some(k => /^obj/.test(k.rel) || /^(etwas|was|nichts|alles|something|anything|nothing)$/i.test(k.f))) VL = Object.assign({}, VL, { perf: undefined, noPerf: 1 });
+      if (VL && VL.pos === "V" && !habit && !VL.noPerf && (PERF[VL.l] || VL.perf) && !gern && !/^(sprechen|reden|speak|talk)$/.test(vlem)) { const want = (!neg || modal && /^(können|can|could)$/.test(modal.l) || tense === "past" && W.some(x => /^(noch|yet)$/i.test(x.f))) && ((tense === "past" && !cond) || tense === "fut" || modal || imp && !/^(приходить|приезжать|заходить|садиться|идти|ехать|угощаться|входить|проходить)$/.test(VL.l) || ks.some(k => k.rel === "mark" && /^(um|damit)$/i.test(k.f))); const perfPres = tense === "pres" && !modal && !imp && !neg && !cond && /^(брать|приносить|находить|забирать)$/.test(VL.l) && (sPer === 1 || C.q && sPer === 2 && VL.l !== "находить" || C.q && /^(wo|where)$/i.test((W[0] || {}).f || "")) && !(C.q && /^(wie|how)$/i.test((W[0] || {}).f || ""));
+        const purp = ks.some(k => k.rel === "mark" && /^(um|damit)$/i.test(k.f));
+        if (want && (!(tense === "pres" && !modal && !imp) || purp) || perfPres) { const P2 = await ruInfo(env, PERF[VL.l] || VL.perf, "V"); if (P2 && P2.pos === "V") VL = Object.assign({}, P2, { tail: VL.tail }) } }
       // сказуемое
       let V = "";
       const mf = { per: sPer, num: sNum, g: sG, tense, cond, imp };
@@ -764,24 +896,29 @@
       if (age) { const k = numClass(age.v); const S0 = parts.find(p => p.role === "S"); if (S0) S0.t = subj.up === "PRON" ? pronForm(sP || "он", "dat") : await np(env, C, subj, "dat");
         parts.forEach(p => { if (p.role !== "S" && p.role !== "M" && p.role !== "C" && p.role !== "D" && p.role !== "A" || /\d|лет|год|старый|один|два|три|пять|десят|дцать|сорок|сто/.test(p.t) && p.role !== "S") p.role = "skip" });
         parts.push({ i: h.i, role: "V", t: (tense === "past" ? (k === 1 ? "был " : "было ") : "") + age.w + " " + (k === 1 ? "год" : k === 2 ? "года" : "лет") }); neg = false; isPred = "age" }
+      if (isPred === true && tl === "en" && /^(late)$/i.test(h.f) && subj && !/^(it)$/i.test(subj.f)) { C.late = h; const v = await verbForm(env, await ruInfo(env, "опаздывать", "V"), mf); parts.push({ i: h.i, role: "V", t: (neg ? "не " : "") + v.v }); neg = false; isPred = "late" }
       if (isPred === true) {
         // именное сказуемое: sein + сущ. / прил. / предлог
-        const pr = await predicate(env, C, h, { sG, sNum: sP === "Вы" ? "plur" : sNum, sP, tense, past: tense === "past" });
+        C.sDash = !!subj && /^(NOUN|PROPN|PRON|DET|NUM)$/.test(subj.up) && !(tl === "de" && subj.up === "NOUN" && /^[a-zäöü]/.test(((await srcLex(env, C, subj)) || { lem: "X" }).lem)) && !/^(rechts|links|oben|unten|hier|dort|da|heute|morgen|gestern|übermorgen)$/i.test(subj.f) && !neg && tense === "pres" && !modal && /^(NOUN|PROPN)$/.test(h.up) && !kids(W, h.i).some(x => x.rel === "case") && !/^(PWS|WP)$/.test(subj.xp);
+        const pr = await predicate(env, C, h, { sG, sNum: sP === "Вы" ? "plur" : sNum, sP, tense, past: tense === "past" }); C.sDash = false;
         if (/^(hier|da|here)$/i.test(h.f) && subj && subj.i > h.i && tense === "pres" && !C.q && !neg) { pr.nom = "вот"; cl.vot = 1 }
+        if (!subj && /^(NOUN|PROPN)$/.test(h.up) && tense === "pres" && !C.q && !neg && cop && ks.some(k => /^(hier|da|here)$/i.test(k.f) && k.i === C.first && k.i < cop.i)) { const hp = parts.find(p => /^(hier|da|here)$/i.test((W.find(w => w.i === p.i) || {}).f || "")); if (hp) { hp.t = "вот"; cl.vot = 1 } }
         const be = tense === "past" ? await infl(env, "быть", sNum === "plur" || sP === "Вы" ? "past plur" : `past ${pr.g || sG} sing`) : tense === "fut" ? await infl(env, "быть", `${sPer}per ${sP === "Вы" ? "plur" : sNum} futr`) : "";
         let mod = "";
         if (modal) { const mo = await modalWord(env, C, modal, mf, neg); mod = mo; neg = false }
         if (special === "become" || (tl === "de" && auxL.some(a => a.l === "werden") && !fut)) { const st = await verbForm(env, await ruInfo(env, "становиться", "V"), mf); V = (neg ? "не " : "") + st.v + " " + pr.ins; neg = false }
         else if (modal) V = mod + " быть " + pr.ins;
+        else if (tense === "pres" && !cond && neg && /^(here|there|hier|da|dort|home)$/i.test(h.f) && subj) { const S0 = parts.find(p => p.role === "S"); if (S0) S0.t = subj.up === "PRON" ? pronForm(sP || "он", "gen") : await np(env, C, subj, "gen"); V = pr.nom + " нет" }
         else if (tense === "pres" && !cond) V = (neg ? "не " : "") + pr.nom;
         else V = (neg ? "не " : "") + (be || "") + (cond ? " бы" : "") + " " + (tense === "pres" && !cond ? pr.nom : tense === "fut" ? pr.ins : pr.past);
         neg = false;
-        parts.push({ i: h.i, role: "V", t: V.trim(), pred: 1, wq: WQ.test(h.f) || cl.vot || h.up === "PRON" && /^(PWS|WP)$/.test(h.xp) });
+        parts.push({ i: h.i, role: "V", t: V.trim(), pred: 1, wq: WQ.test(h.f) || cl.vot || h._wq || h.up === "PRON" && /^(PWS|WP)$/.test(h.xp) });
       } else if (!isPred) {
         let vf;
+        if (special === "have" && !subj && sP && !parts.some(p => p.role === "S")) parts.push({ i: h.i - 0.5, role: "S", t: "у " + pronForm(sP, "gen", true) });
         if (special === "have") { const o = objs[0];
-          if (neg || hasKein(W, o, tl)) vf = tense === "past" ? "не было" : tense === "fut" ? "не будет" : "нет";
-          else { const og = o ? await objGender(env, C, o) : { g: "masc", num: "sing" }; vf = tense === "past" ? await infl(env, "быть", og.num === "plur" ? "past plur" : `past ${og.g} sing`) : tense === "fut" ? await infl(env, "быть", `3per ${og.num} futr`) : (o && !kids(W, o.i).some(x => x.rel === "amod" || x.rel === "nummod") ? "есть" : "") }
+          if (neg || o && hasKein(W, o, tl)) vf = tense === "past" ? "не было" : tense === "fut" ? "не будет" : "нет";
+          else { const og = o ? await objGender(env, C, o) : { g: "masc", num: "sing" }; vf = tense === "past" ? await infl(env, "быть", og.num === "plur" ? "past plur" : `past ${og.g} sing`) : tense === "fut" ? await infl(env, "быть", `3per ${og.num} futr`) : (o && !kids(W, o.i).some(x => x.rel === "amod" || x.rel === "nummod" || x._wq || /^(viel|viele|vielen|wenig|wenige|mehr|weniger|einige|mehrere|much|many|more|less|few)$/i.test(x.f)) && !EVENT.test(o.f) && !SPORT.has(N(((await ruWord(env, C, o, "N")) || {}).l || "")) ? "есть" : "") }
           if (modal) vf = "";
           neg = false; C.negNP = false }
         else if (special === "exist") { const o = objs[0] || thereSubj(W, ks);
@@ -790,13 +927,24 @@
           if (tl === "en" && o && !objs.length) { parts.push({ i: o.i, role: "O", t: await np(env, C, o, neg || hasKein(W, o, tl) ? "gen" : "nom") }); parts.forEach(p => { if (p.role === "S" && p.i === o.i) p.role = "skip" }) }
           neg = false }
         else if (special === "name") { vf = tense === "past" ? "звали" : "зовут" }
-        else if (special === "geht") { const d = ks.find(k => /^(mir|dir|ihm|ihr|uns|euch|ihnen)$/.test(lo(k.f)) && k.rel !== "nsubj"), wie = ks.find(k => /^wie$/i.test(k.f));
-          const adv = ks.filter(k => k.rel === "advmod" && !/^(wie|nicht|es)$/i.test(k.f));
+        else if (special === "geht") { const d = ks.find(k => /^(mir|dir|ihm|ihr|uns|euch|ihnen)$/.test(lo(k.f)) && (k.rel !== "nsubj" || k.ft.Case === "Dat")), wie = ks.find(k => /^wie$/i.test(k.f));
+          const adv = ks.filter(k => /^(advmod|obl)/.test(k.rel) && k !== d && !/^(wie|nicht|es|danke|mir|dir|ihm|ihr|uns|euch|ihnen)$/i.test(k.f)), dk = ks.find(k => /^danke$/i.test(k.f));
+          const pre = []; for (const k of adv.filter(k => !/^(gut|schlecht|super|toll|prima|besser|schlechter|nicht so gut|okay|ok|so|sehr|ganz)$/i.test(k.f))) { const t = k.rel === "obl" ? await pp(env, C, k) : await adverb(env, C, k); if (t) pre.push(t); C.done.add(k.i) }
           const who = d ? "у " + pronForm((d.f === "Ihnen" ? "Вы" : DE.pron[lo(d.f)] === "она" && lo(d.f) === "ihr" ? "она" : DE.pron[lo(d.f)] || "он"), "gen", true) : "";
           parts.length = 0; let a = []; for (const k of adv) { const t = await adverb(env, C, k); if (t) a.push(t) }
-          if (wie) parts.push({ i: 0, role: "M", t: "как" + (who ? " " + who : "") + " дела" }); else if (neg) parts.push({ i: 0, role: "M", t: (who ? who + " " : "") + "не получается" });
-          else parts.push({ i: 0, role: "M", t: (who ? who + " всё " : "") + (a.length ? a.join(" ") : "нормально") }); vf = ""; neg = false }
+          a = a.filter(x => !pre.includes(x)); const pf = pre.length ? (/^к сожалению$/.test(pre[0]) ? pre[0] + ", " + pre.slice(1).join(" ") : pre.join(" ")) + " " : "";
+          if (wie) parts.push({ i: 0, role: "M", t: "как" + (who ? " " + who : "") + " дела" }); else if (neg) parts.push({ i: 0, role: "M", t: pf + (who ? who + " " : "") + "не получается" });
+          else parts.push({ i: 0, role: "M", t: pf + (who ? who + " всё " : "") + (a.length ? a.join(" ") : "нормально") + (dk ? ", спасибо" : "") }); vf = ""; neg = false }
         else if (special === "weather") { const sn = /^(schneien|snow)$/.test(vlem); vf = (tense === "past" ? "шёл " : tense === "fut" ? "будет идти " : "идёт ") + (sn ? "снег" : "дождь"); parts.forEach(p => { if (p.role === "S") p.role = "skip" }) }
+        else if (special === "sorry" || special === "hurt") { const d = ks.find(k => /^(mir|dir|ihm|ihr|uns|euch|ihnen)$/i.test(k.f)); const who = d ? (d.f === "Ihnen" ? "Вы" : lo(d.f) === "ihr" && d.ft.Case === "Dat" ? "она" : DE.pron[lo(d.f)] || "он") : null;
+          const sn = subj && !/^(es|das)$/i.test(subj.f) ? subj : null; parts.forEach(p => { if (p.role === "S" || (d && p.i === d.i) || /^(leid|weh|das|es)$/i.test((W.find(w => w.i === p.i) || {}).f || "")) p.role = "skip" });
+          if (special === "sorry") { if (who) parts.push({ i: 0.1, role: "I", t: pronForm(who, "dat") }); vf = (tense === "past" ? "было " : "") + "жаль"; if (sn) parts.push({ i: sn.i, role: "O", t: await np(env, C, sn, "acc") }) }
+          else { if (sn) { if (who) parts.push({ i: 0.1, role: "I", t: "у " + pronForm(who, "gen", true) }); const og = await objGender(env, C, sn); vf = tense === "past" ? (og.num === "plur" ? "болели" : { masc: "болел", femn: "болела", neut: "болело" }[og.g] || "болел") : og.num === "plur" ? "болят" : "болит"; parts.push({ i: 99, role: "O", t: await np(env, C, sn, "nom") }) }
+            else { if (who) parts.push({ i: 0.1, role: "I", t: pronForm(who, "dat") }); vf = (tense === "past" ? "было " : "") + "больно" } }
+          if (special === "sorry") cl.dat = d || true; neg = neg }
+        else if (special === "tasty") { const bad = ks.some(k => /^(schlecht)$/i.test(k.f)) || neg; const deg = ks.find(k => k.rel === "advmod" && /^(sehr|so|wirklich|echt|total)$/i.test(k.f) || kids(W, k.i).some(x => /^(sehr|so)$/i.test(x.f)) && /^(gut|lecker)$/i.test(k.f));
+          parts.forEach(p => { if (p.role === "D" || p.role === "A") { const w = W.find(x => x.i === p.i); if (w && /^(gut|lecker|super|toll|prima|schlecht|nicht|sehr|so)$/i.test(w.f)) p.role = "skip" } });
+          const sv = deg ? (ks.some(k => /^sehr$/i.test(k.f) || kids(W, k.i).some(x => /^sehr$/i.test(x.f))) ? "очень " : "так ") : ""; vf = sv + await adjForm(env, bad ? "невкусный" : "вкусный", { cas: "nom", g: sG, num: sNum }); if (tense === "past") vf = (await infl(env, "быть", sNum === "plur" ? "past plur" : `past ${sG} sing`)) + " " + vf; neg = false }
         else if (special === "true") { vf = tense === "past" ? "было верно" : "верно"; parts.forEach(p => { if (p.role === "S" && /^(это|оно)$/.test(p.t)) p.t = "это" }) }
         else if (special === "wish") { const sp = parts.find(p => p.role === "S"); vf = (await verbForm(env, await ruInfo(env, "хотеть", "V"), Object.assign({}, mf, { tense: "past", cond: true }))).v; if (sp && /^у /.test(sp.t)) sp.t = sp.t.replace(/^у (н(?=[еи]))?/, "").replace(/^меня$/, "я").replace(/^тебя$/, "ты").replace(/^него$/, "он").replace(/^неё$/, "она").replace(/^нас$/, "мы").replace(/^вас$/, "вы").replace(/^Вас$/, "Вы").replace(/^них$/, "они"); parts.forEach(p => { if (p.role === "O") p.t = p.gen || p.t }) }
         else if (/^have:/.test(special || "")) { const o = objs[0], w = special.slice(5), sp = parts.find(p => p.role === "S");
@@ -828,11 +976,14 @@
           else if (gern && !modal) { const lv = await verbForm(env, await ruInfo(env, "любить", "V"), mf); vf = lv.v + " " + (L.l || L.form) }
           else if (C.lieber === h && !modal) { const lv = await verbForm(env, await ruInfo(env, "любить", "V"), mf); vf = "больше " + lv.v + " " + (L.l || L.form) }
           else if (modal) { const mo = await modalWord(env, C, modal, mf, false); vf = mo + " " + (L.l || L.form) + (L.tail ? " " + L.tail : "") }
-          else if (opt.inf || (tl === "de" && (h.xp === "VVINF" || h.xp === "VVIZU" || h.xp === "VAINF") && !fin) || (tl === "en" && (h.xp === "VB" || h.xp === "VBG") && !fin && !imp && !aux.length)) vf = (L.l || L.form) + (L.tail ? " " + L.tail : "");
+          else if (C.haveTo === h) { vf = await shortAdj(env, "должный", sG, sP === "Вы" ? "plur" : sNum); if (tense === "past") vf += " " + await infl(env, "быть", sNum === "plur" ? "past plur" : `past ${sG} sing`); if (tense === "fut") vf = (await infl(env, "быть", `${sPer}per ${sNum} futr`)) + " " + "должен" }
+          else if (opt.inf || (tl === "de" && (h.xp === "VVINF" || h.xp === "VVIZU" || h.xp === "VAINF") && !fin) || (tl === "en" && (h.xp === "VB" || h.xp === "VBG") && !fin && !imp && !aux.length && !opt.lets)) vf = (L.l || L.form) + (L.tail ? " " + L.tail : "");
           else vf = (await verbForm(env, L, mf)).v;
         }
+        if (/^(kommen|come)$/.test(vlem) && tense === "pres" && !modal && !imp && !aux.length && ks.some(k => /^obl/.test(k.rel) && (k.up === "PROPN" || COUNTRY[k.f]) && kids(W, k.i).some(x => x.rel === "case" && /^(aus|from)$/i.test(x.f)))) vf = neg ? "не" : "";
         if (C.here === h) vf += " сюда";
-        if (vf) parts.push({ i: h.i, role: "V", t: (neg ? (never ? "никогда не " : "не ") : "") + vf });
+        if (moreW && !neg && /^(нет|не )/.test(vf)) vf = "больше " + vf;
+        if (vf) parts.push({ i: h.i, role: "V", t: (neg ? (never ? "никогда не " : moreW ? "больше не " : "не ") : "") + vf });
       }
       // порядок: союз / W-слово / обстоятельство в начале → подлежащее → глагол → остальное (как в исходном)
       parts.sort((a, b) => a.i - b.i);
@@ -842,7 +993,7 @@
       const S = parts.find(p => p.role === "S"), Vp = parts.find(p => p.role === "V");
       // короткие наречия после глагола — перед глаголом (я вчера не пил; я часто играю)
       const vi0 = fin ? fin.i : h.i;
-      const preV = parts.filter(p => p.role === "D" && p.i > vi0 && /^(тоже|также|уже|ещё|всегда|часто|никогда|иногда|только|обычно|сегодня|завтра|вчера|скоро|сейчас|теперь|наконец|опять|снова|редко|давно|уже не|ещё не|почти|сразу|вообще|действительно|правда|очень)$/.test(p.t));
+      const preV = parts.filter(p => p.role === "D" && p.i > vi0 && (/^(тоже|также|уже|ещё|всегда|часто|никогда|иногда|только|обычно|сегодня|завтра|вчера|скоро|сейчас|теперь|наконец|опять|снова|редко|давно|уже не|ещё не|почти|сразу|вообще|действительно|правда|очень|сегодня вечером|завтра утром|всё ещё)$/.test(p.t) || !imp && /^(хорошо|плохо|быстро|медленно|много|мало|громко|тихо)$/.test(p.t)));
       const rest = parts.filter(p => p !== S && p !== Vp && !M.includes(p) && p.role !== "skip" && !preV.includes(p));
       // что стоит перед глаголом в исходном (Vorfeld) и вопросительное слово
       const vi = Vp ? Vp.i : h.i;
@@ -864,11 +1015,17 @@
       const P = [];
       const V0 = parts.filter(p => p.role === "V0"); for (const p of V0) { const j = front.indexOf(p); if (j >= 0) front.splice(j, 1); const k = tail.indexOf(p); if (k >= 0) tail.splice(k, 1) }
       P.push(...V0.map(p => p.t + ","));
-      P.push(...M.map(p => p.t));
+      const liQ = M.some(p => p.t === "ли") && Vp; P.push(...M.filter(p => !(liQ && p.t === "ли")).map(p => p.t));
       if (special === "like0" || special === "need" || special === "like" || cl.dat) { const I = parts.filter(p => p.role === "I"); front = front.filter(p => !I.includes(p)); P.push(...I.map(p => p.t)); for (const p of I) { const j = tail.indexOf(p); if (j >= 0) tail.splice(j, 1) } }
       P.push(...front.filter(p => p.role !== "Z").map(p => p.t));
       if (special === "exist" && tl === "de") { /* es gibt: обстоятельство, есть, что */ }
-      if (Vp && (Vp.wq || cl.vot)) { P.push(...preV.map(p => p.t)); P.push(Vp.t); if (S && !(pass && S.role === "O")) P.push(S.t) }
+      if (isPred === true) { const ip = tail.filter(p => p.role === "I" && /^(мне|тебе|ему|ей|нам|вам|Вам|им)$/.test(p.t)); if (ip.length) { tail = tail.filter(p => !ip.includes(p)); preV.unshift(...ip) } }
+      const wInv = C.q && !subCl && Vp && !Vp.pred && S && subj && /^(NOUN|PROPN)$/.test(subj.up) && front.some(p => wq.includes(p) && /^(где|когда|куда|откуда|сколько|как|почему|зачем|что|кого|кому|чем)(\s|$)/.test(N(p.t))) && !tail.some(p => /^(O|I|X)$/.test(p.role)) && !preV.length;
+      const esInv = ks.some(k => k._esInv) && S && !C.q;
+      if (liQ) { const sT = S && !(pass && S.role === "O") ? S.t : null;
+        if (preV.length) { P.push(preV[0].t + " ли"); if (sT) P.push(sT); P.push(...preV.slice(1).map(p => p.t)); P.push(Vp.t) }
+        else { const vw = Vp.t.split(" "), k0 = /^(не|больше)$/.test(vw[0]) && vw.length > 1 ? 2 : 1; P.push(vw.slice(0, k0).join(" ") + " ли"); if (sT) P.push(sT); if (vw.length > k0) P.push(vw.slice(k0).join(" ")) } }
+      else if (Vp && (Vp.wq || cl.vot || wInv || esInv)) { P.push(...preV.map(p => p.t)); P.push(Vp.t); if (S && !(pass && S.role === "O")) P.push(S.t) }
       else {
       if (S && !(pass && S.role === "O")) P.push(S.t);
       P.push(...preV.map(p => p.t));
@@ -885,11 +1042,29 @@
   const LANGADV = { deutsch: "по-немецки", german: "по-немецки", englisch: "по-английски", english: "по-английски", russisch: "по-русски", russian: "по-русски", ukrainisch: "по-украински", ukrainian: "по-украински",
     französisch: "по-французски", french: "по-французски", spanisch: "по-испански", spanish: "по-испански", italienisch: "по-итальянски", italian: "по-итальянски", polnisch: "по-польски", polish: "по-польски",
     türkisch: "по-турецки", turkish: "по-турецки", arabisch: "по-арабски", arabic: "по-арабски", chinesisch: "по-китайски", chinese: "по-китайски", japanisch: "по-японски", japanese: "по-японски" };
+  /* глагол + дополнение → [русский глагол, падеж (null — дополнение не переводится), предлог] */
+  const VO = { de: { "machen|Sport": ["заниматься", "ins"], "machen|Yoga": ["заниматься", "ins"], "treiben|Sport": ["заниматься", "ins"], "machen|Kurs": ["проходить", "acc"],
+      "machen|Deutschkurs": ["проходить", "acc"], "machen|Sprachkurs": ["проходить", "acc"], "machen|Integrationskurs": ["проходить", "acc"], "machen|Urlaub": ["отдыхать", null],
+      "machen|Prüfung": ["сдавать", "acc"], "machen|Test": ["писать", "acc"], "machen|Ausbildung": ["учиться", null], "machen|Praktikum": ["проходить", "acc"], "machen|Spaziergang": ["гулять", null],
+      "sehen|Film": ["смотреть", "acc"], "sehen|Serie": ["смотреть", "acc"], "sehen|Fernsehen": ["смотреть", "acc"], "sehen|Nachrichten": ["смотреть", "acc"], "sehen|Fußball": ["смотреть", "acc"],
+      "besuchen|Kurs": ["ходить", "acc", "на"], "besuchen|Deutschkurs": ["ходить", "acc", "на"], "besuchen|Sprachkurs": ["ходить", "acc", "на"], "besuchen|Schule": ["ходить", "acc", "в"], "besuchen|Unterricht": ["ходить", "acc", "на"],
+      "besuchen|Kindergarten": ["ходить", "acc", "в"], "besuchen|Universität": ["учиться", "loc", "в"], "halten|von": ["думать", "loc", "о"], "putzen|Zahn": ["чистить", "acc"], "nehmen|Platz": ["садиться", null],
+      "fahren|Fahrrad": ["ездить", "loc", "на"], "fahren|Rad": ["ездить", "loc", "на"], "fahren|Auto": ["водить", "acc"], "spielen|Rolle": ["играть", "acc"],
+      "haben|Zeit": null, "machen|Hausaufgabe": ["делать", "acc"], "machen|Frühstück": ["готовить", "acc"], "machen|Essen": ["готовить", "acc"], "machen|Kaffee": ["варить", "acc"], "machen|Tee": ["заваривать", "acc"],
+      "machen|Musik": ["заниматься", "ins"], "machen|Party": ["устраивать", "acc"], "machen|Feier": ["устраивать", "acc"], "machen|Termin": ["записываться", "acc", "на"], "machen|Licht": ["включать", "acc"], "vorbereiten|auf": ["готовиться", "dat", "к"], "bestehen|Prüfung": ["сдавать", "acc"], "üben|Deutsch": ["заниматься", "ins"], "üben|Englisch": ["заниматься", "ins"], "mitbringen|Hund": ["брать с собой", "acc"], "bringen|Hund": ["приводить", "acc"],
+      "anmelden|für": ["записываться", "acc", "на"], "anmelden|zu": ["записываться", "acc", "на"], "fahren|Ski": ["кататься на лыжах", null], "bestehen|Test": ["сдавать", "acc"], "bestehen|Examen": ["сдавать", "acc"], "freuen|auf": ["ждать", "gen", "с нетерпением"], "warten|auf": ["ждать", "acc"],
+      "denken|an": ["думать", "loc", "о"], "sprechen|über": ["говорить", "loc", "о"], "erzählen|von": ["рассказывать", "loc", "о"], "träumen|von": ["мечтать", "loc", "о"], "interessieren|für": ["интересоваться", "ins"],
+      "kümmern|um": ["заботиться", "loc", "о"], "achten|auf": ["следить", "ins", "за"], "aufpassen|auf": ["присматривать", "ins", "за"], "bewerben|um": ["подавать заявку", "acc", "на"], "teilnehmen|an": ["участвовать", "loc", "в"] },
+    en: { "take|photo": ["фотографировать", null], "take|picture": ["фотографировать", null], "have|breakfast": ["завтракать", null], "have|lunch": ["обедать", null], "have|dinner": ["ужинать", null],
+      "do|sport": ["заниматься", "ins"], "do|sports": ["заниматься", "ins"], "do|yoga": ["заниматься", "ins"], "take|course": ["проходить", "acc"], "take|exam": ["сдавать", "acc"], "take|test": ["сдавать", "acc"],
+      "make|coffee": ["варить", "acc"], "make|tea": ["заваривать", "acc"], "make|dinner": ["готовить", "acc"], "make|breakfast": ["готовить", "acc"], "make|lunch": ["готовить", "acc"], "make|appointment": ["записываться", "acc", "на"],
+      "take|shower": ["принимать", "acc"], "bring|dog": ["брать с собой", "acc"], "bring|friend": ["приводить", "acc"], "ride|bike": ["кататься", "loc", "на"], "ride|bicycle": ["кататься", "loc", "на"], "watch|tv": ["смотреть", "acc"], "go|shopping": ["ходить", null] } };
+  const EVENT = /^(verspätung|unterricht|schule|training|kurs|deutschkurs|sprachkurs|termin|arzttermin|prüfung|test|urlaub|ferien|besuch|geburtstag|party|feier|dienst|schicht|frühdienst|spätdienst|nachtdienst|probe|konzert|besprechung|meeting|class|lesson|meeting|appointment|exam|test|practice|training|holiday|holidays|vacation|birthday|party|shift|school|lunch|dinner|breakfast|fieber)$/i;
   const SPORT = new Set("футбол теннис баскетбол волейбол хоккей гандбол гольф шахматы карты бадминтон игра лото домино бильярд боулинг регби".split(" "));
   const INSTR = new Set("гитара пианино фортепиано скрипка флейта барабан саксофон труба виолончель аккордеон орган синтезатор".split(" "));
   const DAYRE = /^(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|monday|tuesday|wednesday|thursday|friday|saturday|sunday)s?$/i;
   const TIMEN = /^(tag|tage|woche|monat|jahr|abend|morgen|wochenende|mal|stunde|minute|nacht|day|week|month|year|evening|morning|weekend|time|night|hour)$/i;
-  const SHORTP = new Set("больной рад готовый должный занятый свободный уверенный согласный правый счастливый довольный нужный похожий женатый замужний голодный сытый способный известный открытый закрытый виноватый".split(" "));
+  const SHORTP = new Set("действительный нужный необходимый должный рад больной рад готовый должный занятый свободный уверенный согласный правый счастливый довольный нужный похожий женатый замужний голодный сытый способный известный открытый закрытый виноватый".split(" "));
   /* вид: несовершенный → совершенный (для прошедшего, будущего и после модальных) */
   const PERF = { "делать": "сделать", "покупать": "купить", "давать": "дать", "брать": "взять", "говорить": "сказать", "звонить": "позвонить", "писать": "написать", "читать": "прочитать",
     "видеть": "увидеть", "приходить": "прийти", "приезжать": "приехать", "забывать": "забыть", "помогать": "помочь", "готовить": "приготовить", "показывать": "показать", "приносить": "принести",
@@ -902,15 +1077,23 @@
     "приходиться": "прийтись", "становиться": "стать", "возвращаться": "вернуться", "садиться": "сесть", "ложиться": "лечь", "уходить": "уйти", "уезжать": "уехать", "выходить": "выйти",
     "входить": "войти", "приносить_": "", "получаться": "получиться", "забирать": "забрать", "повторять": "повторить", "проверять": "проверить", "исправлять": "исправить", "сдавать": "сдать",
     "прибывать": "прибыть", "опаздывать": "опоздать", "успевать": "успеть", "знакомиться": "познакомиться", "договариваться": "договориться", "сообщать": "сообщить", "ремонтировать": "отремонтировать",
-    "звать": "позвать", "ждать": "подождать", "смотреть": "посмотреть", "слушать": "послушать", "думать": "подумать", "искать": "найти", "кончаться": "кончиться", "начинаться": "начаться" };
+    "звать": "позвать", "ждать": "подождать", "смотреть": "посмотреть", "слушать": "послушать", "думать": "подумать", "искать": "найти", "кончаться": "кончиться", "начинаться": "начаться", "идти": "пойти", "ехать": "поехать", "встречаться": "встретиться",
+    "отмечать": "отметить", "включать": "включить", "выключать": "выключить", "заряжать": "зарядить", "пересаживаться": "пересесть", "нажимать": "нажать", "вставлять": "вставить", "заполнять": "заполнить",
+    "подписывать": "подписать", "записывать": "записать", "записываться": "записаться", "регистрироваться": "зарегистрироваться", "переводить": "перевести", "называть": "назвать", "подключать": "подключить",
+    "чинить": "починить", "сохранять": "сохранить", "удалять": "удалить", "загружать": "загрузить", "скачивать": "скачать", "устанавливать": "установить", "отменять": "отменить", "переносить": "перенести",
+    "предлагать": "предложить", "извиняться": "извиниться", "благодарить": "поблагодарить", "стирать": "постирать", "гладить": "погладить", "варить": "сварить", "жарить": "пожарить", "резать": "порезать",
+    "вешать": "повесить", "будить": "разбудить", "кормить": "накормить", "умываться": "умыться", "завтракать": "позавтракать", "обедать": "пообедать", "ужинать": "поужинать", "обменивать": "обменять",
+    "тратить": "потратить", "вспоминать": "вспомнить", "узнавать": "узнать", "проходить": "пройти", "сдавать_": "", "заваривать": "заварить", "устраивать": "устроить", "отдыхать": "отдохнуть",
+    "фотографировать_": "", "сидеть_": "", "доставать": "достать", "получать_": "", "уставать": "устать", "передавать": "передать", "посылать_": "", "надевать_": "", "собирать": "собрать",
+    "приготовлять": "приготовить", "бросать": "бросить", "ловить": "поймать", "бронировать_": "", "открываться": "открыться", "закрываться": "закрыться", "убираться": "убраться", "одалживать": "одолжить", "оставаться": "остаться", "готовиться": "подготовиться", "сворачивать": "свернуть", "перезагружать": "перезагрузить", "угощаться": "угоститься" };
   const HABIT = /^(immer|oft|manchmal|jeden|jede|jedes|meistens|normalerweise|täglich|selten|nie|always|often|sometimes|usually|every|never|rarely|regularly)$/i;
   const GOVV = { "принадлежать": "dat", "нравиться": "nom", "помогать": "dat", "помочь": "dat", "звонить": "dat", "позвонить": "dat", "отвечать": "dat", "ответить": "dat", "советовать": "dat", "благодарить": "acc", "верить": "dat",
-    "мешать": "dat", "доверять": "dat", "учиться": "dat", "радоваться": "dat", "пользоваться": "ins", "заниматься": "ins", "интересоваться": "ins", "бояться": "gen", "ждать": "acc", "хотеть": "acc", "играть": "acc" };
+    "мешать": "dat", "доверять": "dat", "учиться": "dat", "радоваться": "dat", "пользоваться": "ins", "заниматься": "ins", "интересоваться": "ins", "бояться": "gen", "желать": "gen", "пожелать": "gen", "ждать": "acc", "хотеть": "acc", "играть": "acc" };
   const isRelW = (k, tl) => tl === "de" ? /^PREL/.test(k.xp) || /^(PWAV|PWS)$/.test(k.xp) : /^(WDT|WP|WRB)$/.test(k.xp);
   const reflOf = (sP, f) => ({ я: /^(mich|mir)$/, ты: /^(dich|dir)$/, мы: /^uns$/, вы: /^euch$/ })[sP] ? ({ я: /^(mich|mir)$/, ты: /^(dich|dir)$/, мы: /^uns$/, вы: /^euch$/ })[sP].test(f) : false;
   const hasKein = (W, o, tl) => !!o && kids(W, o.i).some(k => (k.rel === "det" || k.rel === "advmod") && (tl === "de" ? /^kein/.test(lo(k.f)) : /^(no)$/.test(lo(k.f))));
   const thereSubj = (W, ks) => ks.find(k => /^nsubj/.test(k.rel)) || null;
-  async function objGender(env, C, o) { if (o.up === "PRON") { const p = (C.tl === "de" ? DE.pron : EN.pron)[lo(o.f)]; const P = PERS[p] || [3, "sing", "masc"]; return { g: P[2] || "masc", num: P[1] } }
+  async function objGender(env, C, o) { if (o.up === "PRON") { const p = (C.tl === "de" ? DE.pron : EN.pron)[lo(o.f)]; const P = PERS[p] || [3, "sing", "masc"]; return { g: P[2] || "masc", num: o.ft.Number === "Plur" || kids(C.W, o.i).some(k => /^(alle|all|beide|both)$/i.test(k.f)) ? "plur" : P[1] } }
     const I = o.up === "PROPN" ? await nameInfo(env, C, o) : await ruWord(env, C, o, "N"); const pl = o.ft.Number === "Plur" || C.tl === "en" && /S$/.test(o.xp) || (I && I.pl) || kids(C.W, o.i).some(k => k.rel === "nummod" && numWord(k, C.tl) > 1);
     return { g: I && I.g || "masc", num: pl ? "plur" : "sing" } }
   async function deCells(env, C, w) {      // клетки формы глагола по morph.js: pres.indicative.fs, past…, pt2, imp.s…
@@ -937,23 +1120,37 @@
   }
   async function predicate(env, C, h, s) {     // именная часть: nom (настоящее), ins (после «быть», «стать»), past
     const tl = C.tl, W = C.W;
+    { const sj = W.find(x => x.h === h.i && /^nsubj/.test(x.rel)); const sf = sj ? lo(sj.f) : "";
+      const gN = s.sP === "Вы" ? "plur" : s.sNum, gG = s.sP === "Вы" ? "masc" : s.sG, sh = async l => shortAdj(env, l, gG, gN);
+      if (/^(voll|full)$/i.test(h.f)) { const dev = /^(handy|telefon|speicher|festplatte|akku|phone|memory)$/.test(sf), pl = /^(alles|platz|tisch|café|cafe|restaurant|hotel|everything|seat|table)$/.test(sf) || W.some(x => /^(hier|dort|da|here|there)$/i.test(x.f));
+        const t = dev ? await sh("заполненный") : pl ? (sf === "alles" || sf === "everything" ? "занято" : await sh("занятый")) : null; if (t) return { nom: t, ins: t, past: t } }
+      if (/^(getrennt)$/i.test(h.f)) return { nom: "не вместе", ins: "не вместе", past: "не вместе" };
+      if (/^(durstig|thirsty)$/i.test(h.f)) { const v = (await verbForm(env, await ruInfo(env, "хотеть", "V"), { per: s.sP === "я" ? 1 : s.sP === "ты" ? 2 : 3, num: gN, g: gG, tense: s.tense === "past" ? "past" : "pres" })).v + " пить"; return { nom: v, ins: v, past: v } }
+      if (/^(hungrig|hungry)$/i.test(h.f)) { const t = await sh("голодный"); return { nom: t, ins: t, past: t } }
+      if (/^(gratis|kostenlos|umsonst|free)$/i.test(h.f)) { const t = await adjForm(env, "бесплатный", { cas: "nom", g: gG === "plur" ? "masc" : gG, num: gN }); return { nom: t, ins: await adjForm(env, "бесплатный", { cas: "ins", g: gG, num: gN }), past: t } }
+      if (/^(kaputt|broken)$/i.test(h.f)) { const t = await sh("сломанный"); return { nom: t, ins: t, past: t } }
+      if (/^(offen|open)$/i.test(h.f)) { const t = await sh("открытый"); return { nom: t, ins: t, past: t } } }
+    if (/^(weit|nah|far|near|close)$/i.test(h.f) && h.up === "ADJ") { const deg = []; for (const k of kids(W, h.i).filter(k => k.rel === "advmod")) { C.done.add(k.i); const t = await adverb(env, C, k); if (t) deg.push(t) } const t = (deg.length ? deg.join(" ") + " " : "") + (/^(weit|far)$/i.test(h.f) ? "далеко" : "близко"); return { nom: t, ins: t, past: t } }
     if (h.up === "ADJ" || h.up === "VERB" && (/PP$/.test(h.xp) || h._adjP) || h.up === "ADV" && /^ADJD$/.test(h.xp)) {
       let A = await ruWord(env, C, h, "A");
       if (h._adjP && (!A || A.pos !== "A")) { const e = await trForm(env, C.tl, h.f, "ADJ"); if (e) { const g = gloss(e[1]); for (const x of g) { const I = await ruInfo(env, x, "A"); if (I.pos === "A") { A = I; break } } } }
       if (h._adjP && A && A.pos === "A" && /(ный|тый)$/.test(A.l)) { const sh = await shortAdj(env, A.l, s.sP === "Вы" ? "masc" : s.sG, s.sP === "Вы" ? "plur" : s.sNum); return { nom: sh, ins: sh, past: sh } } const ad = "";
       if (!A) { C.unk.push(h.f); return { nom: h.f, ins: h.f, past: h.f } }
       { const cf = await cmpForm(env, C, h); if (cf) { C.cmp = 1; return { nom: cf, ins: cf, past: cf, g: "neut" } } }
-      if (C.cl && C.cl.dat) { const D = await ruWord(env, C, h, "D"); const d = D && (D.pos === "D" || D.pos === "S") ? D.l : (await shortAdj(env, A.l, "neut", "sing")); return { nom: (ad ? ad + " " : "") + d, ins: d, past: d, g: "neut" } }
-      if (s.sP === "это" || C.cl && C.cl.impers) { const D = await ruWord(env, C, h, "D"); const d = D && (D.pos === "D" || D.pos === "S") ? D.l : (await shortAdj(env, A.l, "neut", "sing")); return { nom: (ad ? ad + " " : "") + d, ins: d, past: d, g: "neut" } }
+      const deg = []; for (const k of kids(W, h.i).filter(k => k.rel === "advmod" && /^(sehr|so|zu|ganz|ziemlich|etwas|total|echt|richtig|wirklich|besonders|extrem|schön|very|so|too|quite|rather|really|pretty|extremely)$/i.test(k.f) && k.i === h.i - 1)) { C.done.add(k.i); const t = await adverb(env, C, k); if (t) deg.push(t) }
+      const dg = deg.length ? deg.join(" ") + " " : "";
+      if (C.cl && C.cl.dat) { const D = await ruWord(env, C, h, "D"); const d = D && (D.pos === "D" || D.pos === "S") ? D.l : (await shortAdj(env, A.l, "neut", "sing")); return { nom: dg + d, ins: dg + d, past: dg + d, g: "neut" } }
+      if (s.sP === "это" || C.cl && C.cl.impers) { const D = await ruWord(env, C, h, "D"); const d = D && (D.pos === "D" || D.pos === "S") ? D.l : (await shortAdj(env, A.l, "neut", "sing")); return { nom: dg + d, ins: dg + d, past: dg + d, g: "neut" } }
       if (A.pos !== "A") return { nom: A.l, ins: A.l, past: A.l };
       const g = s.sP === "Вы" ? "plur" : s.sG, num = s.sNum;
-      const deg = []; for (const k of kids(W, h.i).filter(k => k.rel === "advmod" && /^(sehr|so|zu|ganz|ziemlich|etwas|total|echt|richtig|wirklich|besonders|extrem|very|so|too|quite|rather|really|pretty|extremely)$/i.test(k.f) && k.i === h.i - 1)) { C.done.add(k.i); const t = await adverb(env, C, k); if (t) deg.push(t) }
-      const dg = deg.length ? deg.join(" ") + " " : "";
+      if (A.l === "усталый" || A.l === "уставший") { const v = await verbForm(env, await ruInfo(env, "устать", "V"), { tense: "past", g: g === "plur" ? "masc" : g, num }); const t = dg + v.v; return { nom: t, ins: t, past: t } }
       if (SHORTP.has(A.l)) { const sh = dg + await shortAdj(env, A.l, g === "plur" ? "masc" : g, num); return { nom: sh, ins: sh, past: sh } }
       const nom = await adjForm(env, A.l, { cas: "nom", g, num }), ins = await adjForm(env, A.l, { cas: "ins", g, num });
       const add = "";
       return { nom: dg + nom + add, ins: dg + ins + add, past: dg + nom + add };
     }
+    if (/^(an|aus|on|off)$/i.test(h.f) && h.up !== "VERB") { const on = /^(an|on)$/i.test(h.f); const t = await shortAdj(env, on ? "включённый" : "выключенный", s.sP === "Вы" ? "masc" : s.sG, s.sP === "Вы" ? "plur" : s.sNum); return { nom: t, ins: t, past: t } }
+    if (h._wq) { const pl = s.sNum === "plur"; return { nom: pl ? "сколько стоят" : "сколько стоит", ins: pl ? "сколько стоят" : "сколько стоит", past: pl ? "сколько стоили" : "сколько стоило" } }
     if (h.up === "ADV" || h.up === "ADP") { const t = await adverb(env, C, h, { pred: 1 }); return { nom: t || h.f, ins: t || h.f, past: t || h.f } }
     // существительное / местоимение / предложная группа
     const hasCase = kids(W, h.i).some(k => k.rel === "case");
@@ -979,6 +1176,12 @@
     actx = actx || {};
     { const cf = await cmpForm(env, C, k); if (cf) { C.cmp = 1; return cf } }
     const f = lo(k.f), tl = C.tl;
+    if (k._wq) return "сколько";
+    if (tl === "en" && f === "home") { const hv = C.W.find(x => x.i === k.h); if (hv && /^(stay|stayed|stays|staying|be|is|am|are|was|were|work|works|worked|sit|sits|live|lives|lived)$/i.test(hv.f) || C.W.some(x => /^(stay|stayed|stays|is|am|are|was|were)$/i.test(x.f) && x.i === k.i - 1)) return "дома" }
+    if (/^(weg|away)$/i.test(k.f) && C.W.some(x => /^(weit|far)$/i.test(x.f))) return "";
+    if (/^(selbst|selber|myself|yourself|himself|herself|ourselves|themselves)$/.test(f) && k.rel === "advmod" && C.cl) { const c = C.cl; return c.sNum === "plur" || c.subjP === "Вы" ? "сами" : c.sG === "femn" ? "сама" : c.sG === "neut" ? "само" : "сам" }
+    if (f === "erst") { const nx = C.W.find(x => x.i === k.i + 1); if (nx && (/^(seit|um|ab|nach|morgen|übermorgen|heute|gestern|nächst|jetzt|in|am|im|mit|vor|wenn|als)/i.test(nx.f) || nx.up === "NUM")) return "только" }
+    { const cs = kids(C.W, k.i).find(x => x.rel === "case" && /^(seit|ab|bis)$/i.test(x.f)); if (cs && /^(gestern|heute|vorgestern|morgen|jetzt)$/i.test(k.f)) return { seit: { gestern: "со вчерашнего дня", heute: "с сегодняшнего дня", vorgestern: "с позавчерашнего дня", jetzt: "с этих пор" }, ab: { heute: "с сегодняшнего дня", morgen: "с завтрашнего дня", jetzt: "с этого момента" }, bis: { morgen: "до завтра", heute: "до сегодняшнего дня", jetzt: "до сих пор" } }[lo(cs.f)][f] || null }
     if (tl === "de" && f === "nicht") return null;
     if (tl === "de" && /^(gern|gerne)$/.test(f)) return null;
     if (tl === "en" && /^(not|n't)$/.test(f)) return null;
@@ -992,6 +1195,9 @@
     const nx = C.W.find(x => x.i === k.i + 1);
     if (/^(richtig|echt|total|voll|wirklich|really|so)$/.test(f) && (hd && /^(ADJ|ADV)$/.test(hd.up) && hd.i > k.i || nx && /^(ADJ|ADV)$/.test(nx.up) && /^(ADJD|ADV|JJ|RB)$/.test(nx.xp))) return f === "so" ? "так" : "очень";
     if (/^(ziemlich|pretty|quite|rather)$/.test(f)) return "довольно";
+    if (/^(schön)$/.test(f) && C.W.some(x => x.i === k.i - 1 && /^bitte$/i.test(x.f))) return "";
+    if (/^(schön)$/.test(f) && (hd && hd.up === "ADJ" && hd.i > k.i || nx && nx.up === "ADJ" && nx.i === k.i + 1)) return "приятно";
+    if (/^(too|zu)$/.test(f) && nx && /^(ADJ|ADV)$/.test(nx.up) && nx.i === k.i + 1) return "слишком";
     const sub = actx.pred ? [] : kids(C.W, k.i).filter(x => x.rel === "advmod" && !/^(more|mehr)$/i.test(x.f) || x.rel === "advmod" && /^(more|mehr)$/i.test(x.f) && !k._more); let pre = ""; for (const x of sub) { const A = await adverb(env, C, x); if (A) pre += A + " " }
     const nm = actx.pred ? [] : kids(C.W, k.i).filter(x => x.rel === "obl" || x.rel === "nmod"); let post = ""; for (const x of nm) post += " " + await pp(env, C, x);
     const A = await ruWord(env, C, k, "D");
@@ -1005,8 +1211,10 @@
     if (dets.some(d => /^(nächst|next)/.test(d))) { const I = await ruWord(env, C, k, "N"); if (I && I.pos === "N") { const g = I.g; return (g === "femn" ? "на следующей " : "в следующем ") + await nounForm(env, I, "loc", "sing") } }
     if (dets.some(d => /^(letzt|last)/.test(d))) { const I = await ruWord(env, C, k, "N"); if (I && I.pos === "N") { const g = I.g; return (g === "femn" ? "на прошлой " : "в прошлом ") + await nounForm(env, I, "loc", "sing") } }
     if (dets.some(d => /^(dies|this)/.test(d))) { const I = await ruWord(env, C, k, "N"); if (I && I.pos === "N") { const g = I.g; if (own(PARTDAY, N(I.l))) return (g === "femn" ? "этой " : "этим ") + await nounForm(env, I, "ins", "sing"); return (g === "femn" ? "на этой " : "в этом ") + await nounForm(env, I, "loc", "sing") } }
-    const I = await ruWord(env, C, k, "N"); if (I && own(PARTDAY, N(I.l)) && !dets.length) return PARTDAY[N(I.l)];
-    if (I && DAYS.has(N(I.l))) return "в " + await np(env, C, k, "acc");
+    const I = await ruWord(env, C, k, "N");
+    { const d = kids(C.W, k.i).find(x => DAYRE.test(x.f)); if (d && I && own(PARTDAY, N(I.l))) { const D = await ruWord(env, C, d, "N"); if (D) return "в " + await nounForm(env, D, "acc", "sing") + " " + PARTDAY[N(I.l)] } }
+    if (I && own(PARTDAY, N(I.l)) && !dets.length) return PARTDAY[N(I.l)];
+    if (I && DAYS.has(N(I.l))) return (dets.some(d => /^(jed|every|each)/.test(d)) ? "" : "в ") + await np(env, C, k, "acc");
     return np(env, C, k, "acc");
   }
   async function markWord(env, C, k, h) {
@@ -1023,7 +1231,21 @@
   /* поправки разбора: артикль / притяжательное / прилагательное, приклеенное к глаголу, — к следующему существительному */
   function fixTree(W, tl) {
     const byI = i => W.find(x => x.i === i);
-    for (const w of W) { if (tl === "de" && /^VV(FIN|IMP|INF|PP|IZU)$/.test(w.xp) && !/^(VERB|AUX)$/.test(w.up)) w.up = "VERB"; if (w.up === "VERB" && /^(ADJD|ADJA)$/.test(w.xp)) w.up = "ADJ"; if (tl === "de" && w.up === "VERB" && /^(VV|VA)/.test(w.xp) === false && /^ADV$/.test(w.xp)) w.up = "ADV" }
+    for (const w of W) { if (tl === "de" && /^VV(FIN|IMP|INF|PP|IZU)$/.test(w.xp) && !/^(VERB|AUX)$/.test(w.up)) w.up = "VERB"; if (w.up === "VERB" && /^(ADJD|ADJA|JJ|JJR)$/.test(w.xp)) w.up = "ADJ"; if (tl === "de" && w.up === "VERB" && /^(VV|VA)/.test(w.xp) === false && /^ADV$/.test(w.xp)) w.up = "ADV" }
+    if (tl === "de") for (const w of W) if (w.up === "PROPN" && (w.xp === "NN" || W.some(x => x.h === w.i && x.rel === "det" && x.xp === "ART") && !W.some(x => x.h === w.i && /^flat/.test(x.rel)) && !COUNTRY[w.f])) w.up = "NOUN";
+    // два подлежащих у одного глагола: «die du suchst», «Drei Sprachen spricht Sofia» — подлежащее то, что согласуется с глаголом; другое — дополнение
+    for (const v of W) { const S = W.filter(x => x.h === v.i && x.rel === "nsubj"); if (S.length !== 2) continue;
+      const vf = [v, ...W.filter(x => x.h === v.i && /^aux/.test(x.rel))].find(x => isFin(x, tl)) || v, vs = lo(vf.f);
+      const vPl = tl === "de" ? /(en|n)$/.test(vs) && !/^(ist|hat|war|kann|muss|will|darf|soll|wird|mag|weiß)$/.test(vs) || /^(sind|seid)$/.test(vs) : /^(are|were|have|do)$/.test(vs) || vf.xp === "VBP";
+      const v2 = tl === "de" && /st$/.test(vs), v1 = tl === "de" && /e$/.test(vs) && !vPl;
+      const agree = x => { const f = lo(x.f); if (x.xp === "PRELS" || /^(PRELS|WDT|WP)$/.test(x.xp)) return 0;
+        if (v2) return /^(du)$/.test(f) ? 3 : 0; if (v1) return /^(ich)$/.test(f) ? 3 : 0;
+        if (x.up === "PRON" && /^PPER|PRP/.test(x.xp)) return (vPl ? /^(wir|sie|ihr|we|they|you)$/i.test(f) : /^(er|sie|es|he|she|it)$/.test(f)) ? 3 : 0;
+        const pl = x.ft.Number === "Plur" || W.some(y => y.h === x.i && y.rel === "conj"); return pl === vPl ? 2 : 0 };
+      if (S.some(x => x.i === (W[0] || {}).i && (W[1] || {}).f === ",")) continue;
+      const es = S.find(x => tl === "de" && lo(x.f) === "es"); if (es && /^(gibt|gab|gäbe|geben|gegeben)$/i.test(vf.f)) { for (const x of S) if (x !== es) x.rel = "obj"; continue }
+      if (es && es.i === (W[0] || {}).i && v.i > es.i) { es.rel = "expl"; es._esInv = 1; continue } if (es) { es.rel = "obj"; continue }
+      const [a, b] = S; const sa = agree(a), sb = agree(b); if (sa === sb) continue; const o = sa > sb ? b : a; o.rel = "obj" }
     // зависимые служебных слов (cop, aux, case, det, mark) — к их главному слову
     for (let n = 0; n < 3; n++) for (const w of W) { const hd = byI(w.h); if (hd && /^(cop|aux|aux:pass|case|det|mark|cc)$/.test(hd.rel) && w.rel !== "punct" || hd && /^(cop|aux)/.test(hd.rel) && w.rel === "punct") w.h = hd.h }
     if (tl === "de") for (let j = 0; j < W.length - 1; j++) { const w = W[j]; if (/^(mein|dein|sein|ihr|unser|euer|eure|der|die|das|den|dem|des|ein|eine|einen|einem|einer|kein|keine|keinen|keinem|keiner|diese|dieser|diesen|diesem|dieses)(e|en|em|er|es)?$/i.test(w.f) && w.xp === "NE" && W[j + 1].up === "NOUN") { w.xp = /^(der|die|das|den|dem|des|ein)/i.test(w.f) ? "ART" : "PPOSAT"; w.up = "DET"; w.h = W[j + 1].i; w.rel = "det" } }
@@ -1037,8 +1259,34 @@
     // «meine Freundin und ich gehen»: местоимение-сочинённое, приклеенное к глаголу, — к подлежащему
     for (const w of W) { if (w.rel !== "conj" || !/^(PRON|NOUN|PROPN)$/.test(w.up)) continue; const hd = byI(w.h); if (!hd || !/^(VERB|AUX)$/.test(hd.up)) continue; const sb = W.find(x => x.h === hd.i && /^nsubj/.test(x.rel) && x.i < w.i);
       if (sb && W.some(x => x.h === w.i && x.rel === "cc" || x.i === w.i - 1 && /^(und|and|oder|or)$/i.test(x.f))) { w.h = sb.i; const cc = W.find(x => x.i === w.i - 1 && /^(und|and|oder|or)$/i.test(x.f)); if (cc) { cc.h = w.i; cc.rel = "cc" } } }
+    // «Wie viel kostet …?», «Wie viele Kinder …?»: viel — вопросительное «сколько»
+    for (let j = 0; j < W.length - 1; j++) { const w = W[j], nx = W[j + 1]; if (!/^(wie|how)$/i.test(w.f) || !/^(viel|viele|vielen|much|many)$/i.test(nx.f)) continue;
+      nx._wq = 1; w.h = nx.i; w.rel = "fixed"; w.up = "ADV";
+      { const hd = W.find(x => x.i === nx.h); if (nx.rel === "nsubj" && hd && hd.h === 0 && /^(NOUN|PROPN|PRON)$/.test(hd.up) && W.some(x => x.rel === "cop" && (x.h === nx.i || x.h === hd.i))) {
+        nx.h = 0; nx.rel = "root"; nx.up = "ADV"; hd.h = nx.i; hd.rel = "nsubj"; for (const y of W) if (y.rel === "cop" && (y.h === nx.i || y.h === hd.i) || y.rel === "punct" && y.h === hd.i) y.h = nx.i; continue } }
+      const hd = W.find(x => x.i === nx.h); if (/^(nsubj|obj)/.test(nx.rel) && hd && (W.some(x => x !== nx && x.h === hd.i && /^nsubj/.test(x.rel)) || /^(kosten|kostet|kostete|cost|costs|is|ist)$/i.test(hd.f))) { nx.rel = "advmod"; nx.up = "ADV"; nx.xp = tl === "de" ? "PWAV" : "WRB" } }
+    // «Ich lade dich ein»: mich / dich / uns / euch — возвратное только при своём подлежащем
+    if (tl === "de") for (const w of W) { if (!/^(mich|dich|uns|euch|mir|dir)$/i.test(w.f) || !(w.xp === "PRF" || /^expl/.test(w.rel))) continue; const sb = W.find(x => x.h === w.h && /^nsubj/.test(x.rel)); if (!sb) continue;
+      const ok = { mich: "ich", mir: "ich", dich: "du", dir: "du", uns: "wir", euch: "ihr" }[lo(w.f)] === lo(sb.f); if (!ok) { w.xp = "PPER"; w.rel = /^(mir|dir)$/i.test(w.f) ? "iobj" : "obj" } }
+    // «Was kostet …?» → «Сколько стоит …?»
+    for (const w of W) { if (!/^(was|what)$/i.test(w.f)) continue; const hd = W.find(x => x.i === w.h); if (hd && /^(kosten|kostet|kosten|kostete|kosteten|cost|costs)$/i.test(hd.f)) { w._wq = 1; w.rel = "advmod"; w.up = "ADV" } }
+    // «Ich bin neu im Kurs»: сказуемое — прилагательное, а не существительное с предлогом
+    for (const R of W.filter(x => W.some(y => y.h === x.i && y.rel === "cop") && /^(NOUN|PROPN)$/.test(x.up) && W.some(y => y.h === x.i && y.rel === "case"))) {
+      const A = W.find(y => y.h === R.i && y.up === "ADJ" && /^(advmod|amod|xcomp)$/.test(y.rel) && y.i < R.i && !W.some(z => z.i > y.i && z.i < R.i && z.up === "ADP") === false); if (!A || W.some(y => y.h === R.i && y.rel === "det" && y.i < A.i)) continue;
+      A.h = R.h; A.rel = R.rel; R.h = A.i; R.rel = "obl"; for (const y of W) if (y.h === R.i && /^(cop|nsubj|cc|punct|advmod|aux|mark)/.test(y.rel) && y !== A && !(y.rel === "punct" && y.i > R.i)) y.h = A.i }
+    // «am Mittwoch Fußball»: существительное-приложение к обстоятельству с предлогом — дополнение глагола
+    if (tl === "de") for (const w of W.filter(x => x.rel === "appos" && x.up === "NOUN" && !W.some(y => y.h === x.i && /^(case)$/.test(y.rel)) && (W.find(y => y.i === Math.min(x.i, ...W.filter(z => z.h === x.i).map(z => z.i)) - 1) || {}).f !== "," && !W.some(z => z.h === x.i && z.f === "," && z.i < x.i))) { let hd = W.find(x => x.i === w.h); if (!hd || !W.some(y => y.h === hd.i && y.rel === "case") || !(DAYRE.test(hd.f) || TIMEN.test(hd.f) || true)) continue;
+      let v = hd; while (v && !/^(VERB|AUX)$/.test(v.up)) v = W.find(x => x.i === v.h); if (v && !W.some(y => y.h === v.i && y.rel === "obj")) { w.h = v.i; w.rel = "obj" } }
+    // «Dennis kennt sie …»: имя с ролью «обстоятельство» при глаголе — дополнение
+    if (tl === "de") for (const w of W.filter(x => x.rel === "advmod" && /^(PROPN|NOUN)$/.test(x.up))) { const v = W.find(x => x.i === w.h); if (v && /^(VERB)$/.test(v.up) && !W.some(y => y.h === v.i && y.rel === "obj")) w.rel = "obj" }
+    // «weit weg»: главное — weit
+    for (const R of W.filter(x => x.h === 0 && /^(weg)$/i.test(x.f))) { const w = W.find(x => x.h === R.i && /^(weit)$/i.test(x.f)); if (!w) continue; w.h = 0; w.rel = "root"; R.h = w.i; R.rel = "fixed"; for (const y of W) if (y.h === R.i) y.h = w.i }
+    // «Bitte sprecht langsam!»: глагол с тегом прилагательного после bitte — повелительное
+    if (tl === "de") { const b = W[0], v = W[1]; if (b && v && /^bitte$/i.test(b.f) && v.h === 0 && /^(ADJD|ADJA|NN|ADV)$/.test(v.xp) && /(t|en|e)$/.test(lo(v.f)) && !/(ig|ich|isch|bar|sam|lich|los)$/.test(lo(v.f))) { v.up = "VERB"; v.xp = "VVIMP"; for (const y of W) if (y.h === v.i && y.up === "ADJ") y.rel = "advmod" } }
+    // «halb acht»: halb — при числе
+    if (tl === "de") for (let j = 0; j < W.length - 1; j++) { const w = W[j], nx = W[j + 1]; if (/^halb$/i.test(w.f) && nx.up === "NUM") { w.h = nx.i; w.rel = "advmod" } }
     // «Wie oft …?», «Wie viel …?», «Wie lange …?»: wie — при наречии / прилагательном
-    for (let j = 0; j < W.length - 1; j++) { const w = W[j], nx = W[j + 1]; if (/^(wie|how)$/i.test(w.f) && /^(ADV|ADJ)$/.test(nx.up) && /^(oft|lange|viel|viele|weit|spät|alt|groß|teuer|schnell|often|long|much|many|far|old|big|fast|late)$/i.test(nx.f)) { w.h = nx.i; w.rel = "advmod"; w.up = "ADV"; w.xp = tl === "de" ? "PWAV" : "WRB" } }
+    for (let j = 0; j < W.length - 1; j++) { const w = W[j], nx = W[j + 1]; if (/^(wie|how)$/i.test(w.f) && !nx._wq && /^(ADV|ADJ)$/.test(nx.up) && /^(oft|lange|viel|viele|weit|spät|alt|groß|teuer|schnell|often|long|much|many|far|old|big|fast|late)$/i.test(nx.f)) { w.h = nx.i; w.rel = "advmod"; w.up = "ADV"; w.xp = tl === "de" ? "PWAV" : "WRB" } }
     // «Clara, dir ist kalt»: имя + запятая в начале — обращение
     { const f0 = W[0], f1 = W[1]; if (f0 && f1 && f0.up === "PROPN" && f1.f === "," && W.some(x => x !== f0 && /^nsubj/.test(x.rel) && x.h === f0.h)) f0.rel = "vocative" }
     // «Nein, der ist …»: междометие — не главное слово
@@ -1071,8 +1319,13 @@
       "i'm sorry": "Мне жаль.", "sorry": "Извините!", "good morning": "Доброе утро!", "good night": "Спокойной ночи!", "good evening": "Добрый вечер!", "goodbye": "До свидания!", "see you": "Увидимся!",
       "see you later": "Увидимся позже!", "see you tomorrow": "До завтра!", "happy birthday": "С днём рождения!", "merry christmas": "Счастливого Рождества!", "happy new year": "С Новым годом!", "good luck": "Удачи!",
       "never mind": "Ничего страшного.", "no problem": "Без проблем!", "how much is it": "Сколько это стоит?", "how much does it cost": "Сколько это стоит?", "i don't know": "Я не знаю.", "of course": "Конечно!",
-      "what's up": "Как дела?", "what's wrong": "Что случилось?", "what happened": "Что случилось?", "enjoy your meal": "Приятного аппетита!", "have a nice day": "Хорошего дня!", "get well soon": "Выздоравливай!" } };
+      "what's up": "Как дела?", "what's wrong": "Что случилось?", "what happened": "Что случилось?", "enjoy your meal": "Приятного аппетита!", "have a nice day": "Хорошего дня!", "get well soon": "Выздоравливай!", "nice to meet you too": "Мне тоже приятно познакомиться!", "again please": "Ещё раз, пожалуйста?", "once again please": "Ещё раз, пожалуйста?" } };
 
+  /* перед разбором: geht's → geht es, mother-in-law → motherinlaw */
+  function pre(s, tl) {
+    if (tl === "de") s = s.replace(/\b(geht|gibt|klappt|ist|war|wird|macht|regnet)['’]s\b/gi, "$1 es");
+    if (tl === "en") s = s.replace(/\b(mother|father|sister|brother|son|daughter)-in-law\b/gi, "$1inlaw");
+    return s }
   /* ---------- предложение ---------- */
   T.translate = async function (s, tl, env) {
     env = Object.assign({ M: root.sdMorph, P: root.sdParse }, env || {});
@@ -1087,23 +1340,30 @@
     const src = String(s || "").trim(); if (!src) return { ru: "", unk: [] };
     const pk = lo(src).replace(/[’]/g, "'").replace(/[.!?,;:„“"»«]+/g, " ").replace(/\s+/g, " ").trim();
     if (own(PHRASE[tl], pk)) { const ru = PHRASE[tl][pk].replace(/[.!?]$/, "") + ((src.match(/[.!?]+$/) || [""])[0] || PHRASE[tl][pk].slice(-1)); let uk = null; if (env.ruuk) uk = await env.ruuk(ru).catch(() => null); return { ru, uk, unk: [], conf: 1, how: "phrase" } }
-    const a = await env.P.analyze(src, tl, env.pload);
+    // время на часах: «Viertel nach sieben» / «quarter past seven» → число-знак 7771 … (после перевода — «четверть восьмого»)
+    const TK = []; let src1 = src.replace(tl === "de" ? /\b(Viertel nach|Viertel vor)\s+([a-zäöüß]+|\d{1,2})\b/gi : /\b(?:a\s+)?(quarter past|quarter to|half past)\s+([a-z]+|\d{1,2})\b/gi, (m, kind, num) => {
+      const v = /^\d+$/.test(num) ? +num : NUMS[tl][lo(num)]; if (!v || v > 12) return m; const nx = v % 12 + 1, k = lo(kind);
+      const t = /nach|past/.test(k) && !/half/.test(k) ? ["четверть " + ORDG[nx], "в четверть " + ORDG[nx]] : /half/.test(k) ? ["половина " + ORDG[nx], "в половине " + ORDG[nx]] : ["без четверти " + RUNUM[v], "без четверти " + RUNUM[v]];
+      TK.push(t); return String(7770 + TK.length) });
+    if (TK.length && /^(es ist|it's|it is)\s+777\d[.!?]?$/i.test(src1.trim())) { const ru = "Сейчас " + TK[0][0] + (src.match(/[.!?]+$/) || ["."])[0]; return { ru, uk: env.ruuk ? await env.ruuk(ru).catch(() => null) : null, unk: [], conf: 1, how: "rule" } }
+    const src2 = pre(src1, tl);
+    const a = await env.P.analyze(src2, tl, env.pload);
     const W = a.p.w; fixTree(W, tl);
     const C = { tl, W, unk: [], first: (W.find(w => w.up !== "PUNCT") || {}).i, excl: /!\s*$/.test(src), q: /\?\s*$/.test(src) };
     C.done = new Set();
     if (W.some(w => w.ft.Degree === "Cmp" || /^(JJR|RBR)$/.test(w.xp) || /^(more|less|mehr|weniger)$/i.test(w.f) || /^(als|than)$/i.test(w.f) && W.some(x => /er$/i.test(x.f) && /^(ADJ|ADV)$/.test(x.up)))) C.cmp = 1;
     C.polite = tl === "de" && W.some(w => w.f === "Sie" && w.i !== C.first || /^(Ihr|Ihre|Ihren|Ihnen|Ihrem|Ihrer)$/.test(w.f));
     C.youPl = false;
-    C.lastComma = k => false; C.lastCommaI = i => { const sp = span(W, i); const last = sp[sp.length - 1]; const nx = W.find(w => w.i === last + 1); return nx && nx.f === "," && W.some(w => w.i > last + 1 && w.up !== "PUNCT") };
+    C.lastComma = k => false; C.lastCommaI = i => { const sp = span(W, i).filter(j => (W.find(w => w.i === j) || {}).up !== "PUNCT"); const last = sp[sp.length - 1]; const nx = W.find(w => w.i === last + 1); return nx && nx.f === "," && W.some(w => w.i > last + 1 && w.up !== "PUNCT") };
     C.lastComma = k => C.lastCommaI(k.i);
     // говорящий: «Lena: …»
     const roots = W.filter(w => w.h === 0);
     const parts = [];
     for (const r of roots) { const cl = await clause(env, C, r, {}); if (cl && cl.text) parts.push(cl.text) }
-    let ru = parts.join(" ").replace(/\s+([,.!?])/g, "$1").replace(/,+/g, ",").replace(/\s+/g, " ").trim();
+    let ru = parts.join(" ").replace(/\s+([,.!?:;])/g, "$1").replace(/,+/g, ",").replace(/\s+/g, " ").trim();
     ru = ru.replace(/^,\s*/, "").replace(/,\s*$/, "");
     const end = (src.match(/[.!?…]+$/) || ["."])[0];
-    ru = cap1(ru) + end;
+    ru = cap1(ru) + end; for (let j = 1; j <= TK.length; j++) ru = ru.replace(new RegExp("(^|\\s)(в|во)\\s+" + (7770 + j)), "$1" + TK[j - 1][1]).replace(String(7770 + j), TK[j - 1][0]); ru = cap1(ru);
     // украинский
     let uk = null; if (env.ruuk) uk = await env.ruuk(ru).catch(() => null);
     const n = W.filter(w => w.up !== "PUNCT").length;
@@ -1111,6 +1371,6 @@
     return { ru, uk, unk: C.unk, conf, how: "rule" };
   }
   T.clear = () => { AC.clear(); IC.clear(); LC.clear() };
-  T._ = { gloss, ruInfo, trForm, translit };
+  T._ = { gloss, ruInfo, trForm, translit, pre };
   if (typeof module !== "undefined" && module.exports) module.exports = T; else root.sdKernTr = T;
 })(typeof window !== "undefined" ? window : globalThis);
