@@ -327,6 +327,7 @@ async function viewGramDrill(id, syn) {   // syn — собранная тема
     const kb = $("#gdkeys"); if (kb) kb.remove();
     const fa = gdFacs(); fa[id] = fs; try { localStorage.setItem("gram_fac_" + tl, JSON.stringify(fa)) } catch (e) { }
     const b = gdBest(); if (!b[id] || sc > b[id][0]) { b[id] = [sc, total]; try { localStorage.setItem("gram_drill_" + tl, JSON.stringify(b)) } catch (e) { } }
+    if (window.sitePts) sitePts.add(`gram:${tl}:${id}:drill:${new Date().toISOString().slice(0, 10)}`, sc, t.t);       // ⭐ баллы сайта: верные ответы, раз в день на тему
     const nx = syn ? null : data[k + 1], pc = sc / total;
     $("#gdgo").remove();
     $("#gdres").innerHTML = `<div class="gdres"><div class="gdhead"><img src="${grSP(pc >= .7 ? A : B, pc >= .7 ? "cheer" : "oops")}" alt=""><div><div class="mute small">${D.res}</div><b class="gdsc">${sc} ${T.of} ${total}${sc === total ? " 🎉" : ""}</b></div></div>
@@ -376,6 +377,7 @@ async function viewGramTopic(id) {
   };
   const finish = sc => {
     const d = grDone(); d[t.id] = Math.max(sc, d[t.id] || 0); try { localStorage.setItem("gram_done_" + tl, JSON.stringify(d)) } catch (e) { }
+    if (window.sitePts) sitePts.add(`gram:${tl}:${t.id}:quick:${new Date().toISOString().slice(0, 10)}`, sc, t.t);
     pose(0, "cheer"); im(1).src = grSP(B, sc >= 4 ? "cheer" : "idle");
     $("#gb").className = "grbubble l"; $("#gb").innerHTML = `${T.score}: ${sc} ${T.of} ${t.quiz.length}${sc === 5 ? " 🎉" : ""}`;
     const nx = data[k + 1];
@@ -441,6 +443,7 @@ async function viewGramBlitz(id) {
     const finish = () => {
       clearInterval(timer); document.onkeydown = null;
       const b = gbBest(); if (!b[id] || sc > b[id]) { b[id] = sc; try { localStorage.setItem("gram_blitz_" + tl, JSON.stringify(b)) } catch (e) { } }
+      if (window.sitePts) sitePts.add(`gram:${tl}:${id}:blitz:${new Date().toISOString().slice(0, 10)}`, sc, t.t);
       box.innerHTML = `<div class="gdres"><div class="gdhead"><img src="${grSP(sc >= n * .8 ? A : B, sc >= n * .8 ? "cheer" : "oops")}" alt=""><div><div class="mute small">${D.res}</div><b class="gdsc">${sc} ${T.of} ${n}</b></div></div>
         <h3>${D.bmiss}</h3>${miss.length ? `<div class="gdfacets">${miss.map(m => `<div class="gdf no"><span class="gdfs">${m.ok ? "✓" : "✗"}</span><div><b>${esc(m.s)}</b><div class="small">${m.ok ? D.bright : D.bwrong}${m.fix ? ` → <b>${esc(m.fix)}</b>` : ""}${m.f >= 0 ? ` · ${rule(m.f)}` : ""}</div></div></div>`).join("")}</div>` : `<p>${D.bnone} 🎉</p>`}
         <div class="row"><button class="ghost" id="gbre">${T.again}</button><a class="btn ghost" href="#/gram/${id}/test">💪 ${D.drill}</a><a class="btn ghost" href="#/gram/${id}">${D.toTopic}</a></div></div>`;

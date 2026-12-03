@@ -1552,6 +1552,7 @@ function finish(E) {
   const t = E.t, dd = D.st.diff.find(d => d.key === E.dk), ok = E.res.reduce((a, r) => a + r.ok, 0), all = E.res.reduce((a, r) => a + r.all, 0);
   const pc = all ? Math.round(ok * 100 / all) : 100, xp = Math.round((ok * D.st.xp.card + (E.scene ? E.scene.found * D.st.xp.first : 0) + D.st.xp.episode) * dd.xp);
   P.xp += xp; streakUpd();
+  if (window.sitePts) sitePts.add(`wr:${P.tl || "de"}:${t.id}:${Date.now().toString(36)}`, Math.min(30, ok + 3), t.name || "");   // ⭐ баллы сайта: верные карточки + 3 за эпизод
   const left = liveTopic(t) ? planLoc(t).left : 0;      // в живой теме остались слова твоего уровня — тема продолжается
   const r = P.t[t.id] = Object.assign(P.t[t.id] || {}, { st: left > 0 ? "part" : "done", d: E.dk, s: pc, at: Date.now(), x: (P.t[t.id] || {}).x ? P.t[t.id].x + xp : xp });
   if (!left && t.id >= P.cur) { P.cur = t.id + 1; while (P.t[P.cur] && P.t[P.cur].st === "done") P.cur++ }

@@ -226,7 +226,7 @@
       lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=23"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=24"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
     l.onload = () => { fitBar(); crBar() }; document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -996,7 +996,7 @@
   let sxLoad = null;
   document.addEventListener("selectionchange", () => {
     if (sxLoad) return; const s = String(getSelection() || ""); if ((s.match(/[A-Za-zÄÖÜäöüß]{2,}/g) || []).length < 2) return;
-    sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=7"; document.head.appendChild(sxLoad);
+    sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=8"; document.head.appendChild(sxLoad);
   });
   /* ---- 👋 герой приходит со словом ----
      На частях урока (3.12) — раз в 3 минуты (первый раз — через минуту), и только КЛЮЧЕВЫЕ слова темы урока:
@@ -1190,19 +1190,78 @@
     npad.setAttribute("aria-label", t.title);
     npad.innerHTML = `<div class="snp-top"><b>${svg("pad")} ${t.title}</b><span class="snp-sp"></span><a class="snp-all" href="${BASE}notes.html">${T[lang()].notes}</a><button class="snp-x" type="button" title="${t.close}" aria-label="${t.close}">▴</button></div>
       <textarea class="snp-ta" rows="5" maxlength="${NMAX}" placeholder="${t.ph}" spellcheck="true">${escH(v)}</textarea>
+      <div class="snp-tr" aria-live="polite" hidden></div>
       <div class="snp-act"><small class="snp-n">${v.length ? t.chars(v.length) : t.draft}</small><span class="snp-sp"></span>${padSel ? `<button class="snp-sel" type="button">${t.sel}</button>` : ""}<button class="snp-clr" type="button">${t.clear}</button><button class="snp-go" type="button">${t.save}</button></div>
       <div class="snp-msg" role="status"></div>`;
     if (padMsg) padSay(padMsg.m, padMsg.link);
     const ta = npad.querySelector(".snp-ta"), n = npad.querySelector(".snp-n"), q = s => npad.querySelector(s);
     const sync = () => { LS("sd_pad", ta.value); n.textContent = ta.value.length ? t.chars(ta.value.length) : t.draft; const b = bar.querySelector(".sb-pad"); if (b) b.classList.toggle("has", !!ta.value.trim());
       ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight + 2, innerHeight * .45) + "px" };
-    ta.oninput = () => { padMsg = null; q(".snp-msg").textContent = ""; sync() };
+    ta.oninput = () => { padMsg = null; q(".snp-msg").textContent = ""; sync(); padTr(ta, q(".snp-tr")) };
     ta.onkeydown = e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); padSave() } if (e.key === "Escape") padToggle(false) };
     q(".snp-x").onclick = () => padToggle(false);
     q(".snp-clr").onclick = () => { ta.value = ""; sync(); ta.focus() };
     if (q(".snp-sel")) q(".snp-sel").onclick = () => { ta.value = (ta.value.trim() ? ta.value.replace(/\s+$/, "") + "\n\n" : "") + padSel; padSel = ""; q(".snp-sel").remove(); sync(); ta.focus() };
     q(".snp-go").onclick = padSave;
-    sync(); if (focus && matchMedia("(pointer:fine)").matches) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length) }
+    sync(); if (v.trim()) padTr(ta, q(".snp-tr")); if (focus && matchMedia("(pointer:fine)").matches) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length) }
+  }
+  /* ---- 🔤 Блокнот: перевод на родной язык (3.12) ----
+     Пишешь строку по-немецки или по-английски — под полем сразу перевод: слово — свой словарь сайта (tr2: начальная форма + перевод, trLook),
+     фраза и предложение — готовый разбор сайта → переводчик браузера → память переводов Sprich-Kern → свой языковой сервер (sx.js, sxTranslate);
+     не нашлось — по словам из словаря. Строки с кириллицей (уже с переводом) пропускаем. «＋» дописывает перевод в строку: «Haus — дом». */
+  const PTR = { uk: { h: "Переклад", all: "＋ Дописати всі", add: "Дописати переклад у рядок", wait: "шукаю…", none: "—", by: { sx: "розбір сайту", br: "перекладач браузера", tm: "пам'ять перекладів", api: "мовний сервер", w: "по словах" } },
+                ru: { h: "Перевод", all: "＋ Дописать все", add: "Дописать перевод в строку", wait: "ищу…", none: "—", by: { sx: "разбор сайта", br: "переводчик браузера", tm: "память переводов", api: "языковой сервер", w: "по словам" } } };
+  const ptC = new Map(); let ptT = 0, ptN = 0, sxP = null;
+  const sxReady = () => sxP || (sxP = new Promise(res => { if (window.sxTranslate) return res(true);
+    if (!sxLoad) { sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=8"; document.head.appendChild(sxLoad) }
+    let n = 0; const t = setInterval(() => { if (window.sxTranslate || ++n > 80) { clearInterval(t); res(!!window.sxTranslate) } }, 100) }));
+  function ptTL(s) {
+    const de = (s.match(/[äöüßÄÖÜ]|\b(der|die|das|und|ist|ich|nicht|ein|eine|mit|auf|wir|du|sie|zu|den|dem|bin|habe|hat|sind|auch|wie|was|mein|kein)\b/gi) || []).length,
+      en = (s.match(/\b(the|and|is|are|you|of|to|with|my|it's|i'm|what|this|that|have|has|was|were|not|a|an|in|on|for|be|do|does)\b/gi) || []).length;
+    return de > en ? "de" : en > de ? "en" : pageTL(s);
+  }
+  async function ptOne(line, tl0) {
+    const tl = tl0 || ptTL(line), k = tl + "|" + line; if (ptC.has(k)) return ptC.get(k);
+    const p = (async () => {
+      const ws = line.match(/[A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß'’-]*/g) || [], l = lang();
+      if (ws.length === 1 || (ws.length === 2 && /^(der|die|das|ein|eine|to|a|an|the|sich)$/i.test(ws[0]))) {
+        const w = ws[ws.length - 1]; let r = await trLook(w, tl, line).catch(() => null);
+        if (!(r && r.tr && r.tr[l]) && !tl0 && !/[äöüßÄÖÜ]/.test(w)) { const o = await ptOne(line, tl === "de" ? "en" : "de"); if (o) return o }
+        if (r && r.tr && r.tr[l]) { const lem = r.lem && !/[+/]/.test(r.lem) ? r.lem : w; return { tl, src: lem.toLowerCase() !== line.toLowerCase().replace(/^(der|die|das|ein|eine|to|a|an|the|sich)\s+/i, "") ? `${line} → ${lem}` : line, x: r.tr[l].split(";").slice(0, 2).join("; "), how: "" } }
+      }
+      if (tl === "en" && ws.length <= 3) { const r = await trLook(ws[0], tl, line).catch(() => null);        // фразовый глагол: give up, gave … up
+        if (r && r.lem && /\s/.test(r.lem) && r.tr && r.tr[l]) return { tl, src: `${line} → ${r.lem}`, x: r.tr[l].split(";").slice(0, 2).join("; "), how: "" } }
+      if (await sxReady()) { const r = await window.sxTranslate(line, tl).catch(() => null); if (r) return { tl, src: line, x: r.x, how: r.how } }
+      const g = []; let hit = 0;
+      for (const w of ws.slice(0, 12)) { if (/^(der|die|das|den|dem|des|ein|eine|einen|einem|einer|the|a|an)$/i.test(w)) continue; const r = await trLook(w, tl, line).catch(() => null);
+        if (r && r.tr && r.tr[l] && !r.name) { hit++; g.push(firstM2(r.tr[l]).replace(/\s*\(.*?\)/g, "").split(",")[0].trim()) } }
+      if (!tl0 && !/[äöüßÄÖÜ]/.test(line) && hit < Math.ceil(ws.length / 2)) { const o = await ptOne(line, tl === "de" ? "en" : "de"); if (o) return o }   // язык угадан неверно — пробуем другой
+      return g.length ? { tl, src: line, x: g.join(" · "), how: "w" } : null;
+    })();
+    ptC.set(k, p); return p;
+  }
+  function padTr(ta, box) {
+    clearTimeout(ptT); ptT = setTimeout(async () => {
+      const t = PTR[lang()], n = ++ptN;
+      const lines = ta.value.split("\n").map((s, i) => ({ s: s.trim(), i })).filter(o => /[A-Za-zÄÖÜäöüß]{2}/.test(o.s) && !/[А-Яа-яЁёІіЇїЄєҐґ]/.test(o.s) && o.s.length <= 400).slice(-6);
+      if (!lines.length) { box.hidden = true; box.innerHTML = ""; return }
+      box.hidden = false;
+      box.innerHTML = `<div class="snp-trh"><b>🔤 ${t.h}</b><span class="snp-sp"></span>${lines.length > 1 ? `<button type="button" class="snp-tra">${t.all}</button>` : ""}</div>` +
+        lines.map((o, j) => `<div class="snp-tri" data-j="${j}"><span class="snp-trs" lang="${ptTL(o.s)}">${escH(o.s)}</span><span class="snp-trx">${t.wait}</span></div>`).join("");
+      const res = await Promise.all(lines.map(o => ptOne(o.s).catch(() => null))); if (n !== ptN) return;
+      res.forEach((r, j) => { const row = box.querySelector(`[data-j="${j}"]`); if (!row) return;
+        if (!r) { row.querySelector(".snp-trx").textContent = t.none; return }
+        row.querySelector(".snp-trs").textContent = r.src;
+        row.querySelector(".snp-trx").innerHTML = `${escH(r.x)}${r.how ? ` <small>· ${t.by[r.how]}</small>` : ""}`;
+        row.insertAdjacentHTML("beforeend", `<button type="button" class="snp-tradd" title="${t.add}" aria-label="${t.add}">＋</button>`);
+        row.querySelector(".snp-tradd").onclick = () => ptIns(ta, [[lines[j], r]]) });
+      const all = box.querySelector(".snp-tra"); if (all) all.onclick = () => ptIns(ta, lines.map((o, j) => [o, res[j]]).filter(x => x[1]));
+    }, 650);
+  }
+  function ptIns(ta, pairs) {
+    const L = ta.value.split("\n");
+    pairs.forEach(([o, r]) => { if (L[o.i] !== undefined && !/[А-Яа-яЁёІіЇїЄєҐґ]/.test(L[o.i])) L[o.i] = L[o.i].replace(/\s+$/, "") + " — " + r.x });
+    ta.value = L.join("\n"); ta.dispatchEvent(new Event("input"));
   }
   async function padSave() {
     const t = NT[lang()], v = (LS("sd_pad") || "").trim();
@@ -1290,7 +1349,8 @@
       ["sd_acc", "sd_basket", "sd_saved", "sd_lessons", "sd_hwkeys", "wr_inbox", "sd_keep", "sd_notes", "sd_pad"].forEach(k => localStorage.removeItem(k));
       hw.forEach(k => localStorage.removeItem(k));
       if (nick) { ["wr_" + nick, "wr_en_" + nick].forEach(k => localStorage.removeItem(k));
-        Object.keys(localStorage).filter(k => k.startsWith(`wr_docs_${nick}_`) || k.startsWith("sd_hwat_")).forEach(k => localStorage.removeItem(k));
+        Object.keys(localStorage).filter(k => k.startsWith(`wr_docs_${nick}_`) || k.startsWith("sd_hwat_") || k.startsWith("sd_lx_")).forEach(k => localStorage.removeItem(k));
+        localStorage.removeItem("sd_pts");
         if (localStorage.getItem("wr_cur") === nick) localStorage.removeItem("wr_cur") }
       sessionStorage.removeItem("sd_acc_sync");
     } catch (e) { }
@@ -1306,10 +1366,16 @@
       const L = lessonsDone(), ls = Object.values(L).sort((x, y) => (y.at || 0) - (x.at || 0)), sv = saved().length;
       mod.innerHTML = `<div class="sacc-card" role="dialog" aria-modal="true" aria-label="${t.me}"><button class="sacc-x" type="button" aria-label="${t.close}">✕</button>
         <div class="sacc-who"><span class="sacc-av">${escH(a.nick.slice(0, 1).toUpperCase())}</span><div><b>${escH(t.hi(a.nick))}</b><small>${t.me}</small></div></div>
+        <div class="spt-cab"><div class="spt-num"><b>⭐ ${ptsShow()}</b><small>${(() => { const s = ptsGet().srv, pt = PTT[lang()]; return s && s.rank ? pt.rank(s.rank, s.n) + " · " + pt.wk(s.wk || 0) : pt.pts })()}</small></div>
+          <a class="spt-open" href="${BASE}stats.html#top">${PTT[lang()].open}</a></div><div class="spt-board short"></div>
+          <label class="spt-hide"><input type="checkbox"${(ptsGet().srv || {}).hide ? " checked" : ""}> ${PTT[lang()].hide}</label>
         <div class="sacc-links"><a href="${BASE}basket.html">🧺 ${t.basket} <b>${sv}</b></a><a href="${BASE}notes.html">${svg("notes")} ${T[lang()].notes} <b>${ntGet().items.length}</b></a></div>
         <h3>${t.lessons}</h3>${ls.length ? `<ul class="sacc-ls">${ls.map(x => `<li><a href="${BASE}${escH(x.file || "")}">${escH(x.title || x.id)}</a><small>${escH([x.score, x.date].filter(Boolean).join(" · "))}</small></li>`).join("")}</ul>` : `<p class="sacc-mute">${t.noLessons}</p>`}
         <button class="sacc-out" type="button">${t.out}</button></div>`;
       mod.querySelector(".sacc-out").onclick = () => accDrop(false);
+      ptsBoard(mod.querySelector(".spt-board"), true);
+      mod.querySelector(".spt-hide input").onchange = async e => { const h = e.target.checked; if (!(await ptsReady())) return;
+        const r = await accCall({ type: "ptsopt", tok: a.tok, hide: h }).catch(() => null); if (r && r.ok) { const o = ptsGet(); o.srv = Object.assign(o.srv || {}, { hide: h }); ptsSet(o); ptsBoard(mod.querySelector(".spt-board"), true) } };
     } else {
       const reg = mode === "reg";
       mod.innerHTML = `<div class="sacc-card" role="dialog" aria-modal="true" aria-label="${reg ? t.reg : t.login}"><button class="sacc-x" type="button" aria-label="${t.close}">✕</button>
@@ -1345,6 +1411,14 @@
   window.siteAcc = { get: accGet, nick: () => (accGet() || {}).nick || "", call: accCall, data: accData, put: accPut, open: accOpen, logout: () => accDrop(false),
     saved, lessons: lessonsDone, sync: accSync };
   /* ---- домашка в несколько заходов: черновик теста (localStorage C.id, C.id_*) ↔ облако hw_<id>; отправка теста → урок пройден ---- */
+  /* вошёл — имя в тесте не спрашиваем: поле «Ім'я» заполняется ником и прячется, на его месте — плашка; отправка подписана ником (выше, в fetch) */
+  function hwWho(a) {
+    const inp = document.getElementById("who"); if (!inp || !a || !a.nick) return;
+    inp.value = a.nick; inp.readOnly = true; ["input", "change"].forEach(t => inp.dispatchEvent(new Event(t, { bubbles: true })));
+    inp.hidden = true; if (inp.parentElement.querySelector(".sd-who")) return;
+    const T = { uk: ["Результат буде підписано іменем облікового запису"], ru: ["Результат будет подписан именем учётной записи"] }[lang()];
+    inp.insertAdjacentHTML("afterend", `<span class="sd-who">✓ ${escH(a.nick)} <small>${T[0]}</small></span>`);
+  }
   function hwSync() {
     /* настройки теста (const C={…, "id": "de82_U5", …, "endpoint": "…"}) лежат внутри блока скрипта — читаем их из текста страницы */
     let C0 = null;
@@ -1361,13 +1435,16 @@
     window.fetch = function (u, o) {
       try { if (String(u) === C0.endpoint && o && typeof o.body === "string" && o.body.includes('"sid"')) {
         const p = JSON.parse(o.body), ac = accGet();
-        if (ac) { p.acc_tok = ac.tok; o = Object.assign({}, o, { body: JSON.stringify(p) });
+        if (ac) { p.acc_tok = ac.tok; if (ac.nick) p.name = ac.nick; o = Object.assign({}, o, { body: JSON.stringify(p) });     // результат — под ником учётной записи
           const L = lessonsDone(), sc = ["v1", "v2", "g1", "g2"].map(k => p[k]).filter(Boolean).join(" · ");
           L[id] = { id, file, title: p.lesson || document.title, score: sc, date: new Date().toLocaleDateString(lang() === "ru" ? "ru-RU" : "uk-UA"), at: Date.now() };
-          LS("sd_lessons", JSON.stringify(L)); accPut("lessons", L) } }
+          LS("sd_lessons", JSON.stringify(L)); accPut("lessons", L) }
+        const right = ["v1", "v2", "g1", "g2"].map(k => +(String(p[k] || "").match(/^(\d+)\s*\//) || [0, 0])[1]).reduce((x, y) => x + y, 0);
+        ptsAdd("hw:" + id, 5 + right, p.lesson || document.title) }      // ⭐ домашний тест: 5 + верные ответы (раз на тест)
       } catch (e) { }
       return of.apply(this, [u, o]);
     };
+    hwWho(a);
     if (!a) return;
     const hk = jget("sd_hwkeys"); let last = JSON.stringify(snap());
     const remember = () => { const ks = jget("sd_hwkeys"); mine().forEach(k => { if (!ks.includes(k)) ks.push(k) }); jset("sd_hwkeys", ks) };
@@ -1390,7 +1467,7 @@
      Задания обведены рукой (каждое своим мелком), номера заштрихованы, коллаж и картинки «приклеены» скотчем, подсказки — стикеры, текст — на тетрадных линейках.
      Оформление навыка не трогаем — site.js надевает поверх html.sd-lkid; при печати всё как было. */
   let lkT = 0;
-  function lkOn() { return where().key === "lpart" && !!document.querySelector(".page>.chap") }
+  function lkOn() { return /^(lpart|test)$/.test(where().key) && !!document.querySelector(".page>.chap") }     // части урока и тесты ДЗ (тот же макет навыка)
   function lkid() {
     if (!lkOn()) return; document.documentElement.classList.add("sd-lkid"); crDefs();
     document.querySelectorAll(".page img.collage,.page .pic img").forEach((im, i) => { if (im.parentElement.classList.contains("lk-photo")) return;
@@ -1398,7 +1475,8 @@
       s.insertAdjacentHTML("beforeend", '<i class="lk-tape a" aria-hidden="true"></i><i class="lk-tape b" aria-hidden="true"></i>') });
     document.querySelectorAll(".page .cb").forEach((c, i) => c.style.setProperty("--rt", [-4, 3, -2, 5][i % 4] + "deg"));
     const pg = document.querySelector(".page"); lkFrames();
-    if (window.ResizeObserver && pg) new ResizeObserver(() => { clearTimeout(lkT); lkT = setTimeout(lkFrames, 220) }).observe(pg);
+    if (window.ResizeObserver && pg) { const ro = new ResizeObserver(() => { clearTimeout(lkT); lkT = setTimeout(lkFrames, 220) }); ro.observe(pg);
+      document.querySelectorAll(".page>.ex,.page .reading").forEach(e => ro.observe(e)) }     // тест растёт (шаги, ответы) — рамка перерисовывается
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(lkFrames);
     document.querySelectorAll(".page img").forEach(im => { if (!im.complete) im.addEventListener("load", () => { clearTimeout(lkT); lkT = setTimeout(lkFrames, 220) }, { once: true }) });
   }
@@ -1410,10 +1488,255 @@
       e.insertAdjacentHTML("afterbegin", crSvg(W + 12, H + 12, `<path d="${crLoop(6, 6, W, H, rd ? 8 : 24, { a: rd ? .9 : 1.4, ov: .07, grow: 3, st: crR() })}" fill="none" stroke="${rd ? "#B9A37A" : KID[i % 6]}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" opacity="${rd ? .75 : .62}" filter="url(#sd-cr)"/>`, "lk-fr"));
     });
   }
+  /* ---- ⭐ Баллы и рейтинг (3.12) ----
+     За что: упражнение урока онлайн — 1 за верный пункт (+2, если всё верно; открытые — 1 за пункт, где написано ≥ 3 слов), только первая проверка;
+     домашний тест отправлен — 5 + верные ответы 1.1, 1.2, 2.1, 2.2; Грамматика — тренировка / бліц / быстрый тест: верные ответы (по теме и виду — раз в день);
+     Тренажёр — верные карточки эпизода + 3 за эпизод. Одно событие — один ключ (`lx:<урок>:<№>`, `hw:<id>`, `gram:<язык>:<тема>:<вид>:<день>`, `wr:…`), повтор не считается.
+     Хранение: localStorage sd_pts {tot, ev:{ключ: баллы}, q:[ещё не отправленные], srv:{tot, wk, rank, n}}; вошёл — события уходят на сервер (Code.gs v12: type "pts"),
+     сервер сам проверяет (≤ 40 за событие, ≤ 600 в день, повторный ключ — 0) и считает рейтинг (type "top", GET ?top=1). Без входа баллы копятся на устройстве и уйдут после входа.
+     Видно: ⭐ на кнопке учётной записи, в кабинете (баллы, место, неделя, «Рейтинг») и на странице «Нас много» — 🏆 Рейтинг (ники, баллы всего и за неделю).
+     В рейтинге можно не участвовать — переключатель в кабинете (type "ptsopt"). */
+  const PTT = {
+    uk: { pts: "бали", pl: n => `${n} ⭐`, rank: (r, n) => `${r}-е місце з ${n}`, wk: n => `за тиждень: ${n}`, board: "🏆 Рейтинг", all: "Усі бали", week: "Тиждень", you: "ти",
+          none: "Поки порожньо — виконуй вправи уроків, тести й тренування, і тут з'являться перші бали.", hide: "Не показувати мене в рейтингу", soon: "Рейтинг запрацює після оновлення сервера.",
+          how: "Бали: вправа уроку онлайн — 1 за правильну відповідь (+2, якщо все правильно), домашній тест — 5 + правильні відповіді, Граматика й Тренажер — правильні відповіді.", toast: n => `+${n} ⭐ бали`, open: "Відкрити рейтинг →" },
+    ru: { pts: "баллы", pl: n => `${n} ⭐`, rank: (r, n) => `${r}-е место из ${n}`, wk: n => `за неделю: ${n}`, board: "🏆 Рейтинг", all: "Все баллы", week: "Неделя", you: "ты",
+          none: "Пока пусто — выполняй упражнения уроков, тесты и тренировки, и здесь появятся первые баллы.", hide: "Не показывать меня в рейтинге", soon: "Рейтинг заработает после обновления сервера.",
+          how: "Баллы: упражнение урока онлайн — 1 за верный ответ (+2, если всё верно), домашний тест — 5 + верные ответы, Грамматика и Тренажёр — верные ответы.", toast: n => `+${n} ⭐ баллы`, open: "Открыть рейтинг →" } };
+  const ptsGet = () => { const o = jparse(LS("sd_pts"), null) || {}; return { tot: o.tot || 0, ev: o.ev || {}, q: o.q || [], srv: o.srv || null } };
+  const ptsSet = o => { const ks = Object.keys(o.ev); if (ks.length > 4000) ks.slice(0, ks.length - 4000).forEach(k => delete o.ev[k]); LS("sd_pts", JSON.stringify(o)) };
+  const ptsShow = () => { const o = ptsGet(); return o.srv ? o.srv.tot + o.q.reduce((s, e) => s + e.p, 0) : o.tot };
+  let accV = 0;
+  const ptsReady = async () => { if (!accV) { try { const j = await (await fetch(ACC_EP + "?v=1")).json(); accV = (j && j.v) || -1 } catch (e) { accV = -1 } } return accV >= 12 };
+  function ptsAdd(k, p, label) {
+    p = Math.max(0, Math.min(40, Math.round(+p || 0))); if (!p || !k) return 0;
+    const o = ptsGet(); if (o.ev[k] != null) return 0;
+    o.ev[k] = p; o.tot += p; o.q.push({ k: String(k).slice(0, 120), p, l: String(label || "").slice(0, 80) }); ptsSet(o);
+    ptsToast(p); ptsBadge(); ptsFlush(); return p;
+  }
+  let ptsBusy = false;
+  async function ptsFlush() {
+    const a = accGet(); if (!a || ptsBusy) return; if (!(await ptsReady())) return;
+    let o = ptsGet(); if (!o.q.length && o.srv && Date.now() - (o.srv.at || 0) < 6e5) return;
+    ptsBusy = true; const send = o.q.slice(0, 60);
+    try { const r = await accCall({ type: "pts", tok: a.tok, ev: send });
+      if (r && r.ok) { o = ptsGet(); const sent = new Set(send.map(e => e.k)); o.q = o.q.filter(e => !sent.has(e.k)); o.srv = { tot: r.tot, wk: r.wk, rank: r.rank, n: r.n, hide: !!r.hide, at: Date.now() }; ptsSet(o); ptsBadge() }
+      else if (r && r.err === "session") accDrop(true) } catch (e) { }
+    ptsBusy = false; if (ptsGet().q.length) setTimeout(ptsFlush, 4000);
+  }
+  function ptsBadge() {
+    const b = bar.querySelector(".sb-acc.on"); if (!b) return; const n = ptsShow(); let i = b.querySelector(".sb-pt");
+    if (!n) { if (i) i.remove(); return } if (!i) { i = document.createElement("i"); i.className = "sb-pt"; b.appendChild(i) } i.textContent = "⭐ " + n;
+  }
+  function ptsToast(p) {
+    const e = document.createElement("div"); e.className = "spt-toast"; e.setAttribute("role", "status"); e.textContent = PTT[lang()].toast(p); document.body.appendChild(e);
+    setTimeout(() => e.classList.add("on"), 20); setTimeout(() => { e.classList.remove("on"); setTimeout(() => e.remove(), 400) }, 2200);
+  }
+  /* таблица рейтинга: на странице «Нас много» и в кабинете */
+  async function ptsBoard(el, short) {
+    const t = PTT[lang()], a = accGet();
+    el.innerHTML = `<p class="spt-mute">…</p>`;
+    if (!(await ptsReady())) { el.innerHTML = `<p class="spt-mute">${t.soon}</p>`; return }
+    let r = null; try { r = a ? await accCall({ type: "top", tok: a.tok }) : await (await fetch(ACC_EP + "?top=1")).json() } catch (e) { }
+    const top = (r && r.top) || [], me = r && r.me;
+    if (!top.length) { el.innerHTML = `<p class="spt-mute">${t.none}</p><p class="spt-mute small">${t.how}</p>`; return }
+    const rows = (short ? top.slice(0, 5) : top).map((x, i) => `<tr class="${a && x.n === a.nick ? "me" : ""}"><td>${i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1}</td><td>${escH(x.n)}${a && x.n === a.nick ? ` <small>(${t.you})</small>` : ""}</td><td>${x.p}</td><td>${x.w || 0}</td></tr>`).join("");
+    el.innerHTML = `<table class="spt-tab"><thead><tr><th>#</th><th></th><th>${t.all}</th><th>${t.week}</th></tr></thead><tbody>${rows}</tbody></table>` +
+      (me && me.rank > (short ? 5 : top.length) ? `<p class="spt-me">${escH(a.nick)}: ${t.pl(me.p)} · ${t.rank(me.rank, me.n)}</p>` : "") + (short ? "" : `<p class="spt-mute small">${t.how}</p>`);
+  }
+  function ptsInit() {
+    window.sitePts = { add: ptsAdd, total: ptsShow, board: ptsBoard, flush: ptsFlush };
+    ptsBadge(); if (accGet()) ptsFlush();
+    if (where().sec === "stats") { const m = document.querySelector("main"), s = document.createElement("section"); s.className = "sheet spt-sheet";
+      s.innerHTML = `<h2>${PTT[lang()].board}</h2><div class="spt-board"></div>`; const after = m && m.querySelector(".nums, .num") ? m.querySelector(".num").parentElement : null;
+      if (after && after.nextSibling) m.insertBefore(s, after.nextSibling); else if (m) m.appendChild(s); ptsBoard(s.querySelector(".spt-board")) }
+  }
+  /* ---- ✏️ Упражнения урока онлайн (3.12) ----
+     Часть урока + check.json рядом (tools/lesson_check.py из «Ключей 1/2»; ответы зашифрованы XOR по адресу урока — от подглядывания).
+     Вошедший ученик: у каждого упражнения с ответами кнопка «✏️ Онлайн» → пропуски становятся полями, [A / B] — кнопками выбора, квадраты — буквами;
+     «Проверить» — верно / неверно, правильный ответ и пояснение из ключа; у длинных ответов — «Мой вариант тоже верный» (переводы бывают разными).
+     Открытые упражнения (разминка, монолог, говорение) — пишешь и сравниваешь с образцом. Баллы — за первую проверку (sitePts).
+     Сбоку (для всех) — «📚 Грамматика задания»: тема сайта, её грани, грани из ключа, ссылки «Правило · 💪 Тренировка · ⚡ Бліц».
+     Ответы ученика — localStorage sd_lx_<урок> и облако lx_<урок> (Code.gs v12). Без входа — кнопка открывает вход. */
+  const LXT = {
+    uk: { go: "✏️ Онлайн", goT: "Виконати як тест прямо тут", need: "Увійди, щоб виконувати вправи уроку онлайн і перевіряти відповіді", check: "Перевірити", again: "Ще раз", cmp: "👀 Порівняти зі зразком",
+          done: "✓ Готово", mine: "Мій варіант теж правильний", right: "Правильно:", sample: "Зразок:", ok: n => `Правильно ${n}`, pts: n => `+${n} ⭐`, empty: n => `Порожніх полів: ${n} — натисни ще раз, щоб перевірити`,
+          gram: "📚 Граматика завдання", facets: "Грані правила", rule: "Правило", drill: "💪 Тренування", blitz: "⚡ Бліц", here: "У цьому завданні", case: "велика / мала літера", typo: "майже — описка", write: "Напиши відповідь…", saved: "збережено" },
+    ru: { go: "✏️ Онлайн", goT: "Выполнить как тест прямо здесь", need: "Войди, чтобы выполнять упражнения урока онлайн и проверять ответы", check: "Проверить", again: "Ещё раз", cmp: "👀 Сравнить с образцом",
+          done: "✓ Готово", mine: "Мой вариант тоже верный", right: "Правильно:", sample: "Образец:", ok: n => `Верно ${n}`, pts: n => `+${n} ⭐`, empty: n => `Пустых полей: ${n} — нажми ещё раз, чтобы проверить`,
+          gram: "📚 Грамматика задания", facets: "Грани правила", rule: "Правило", drill: "💪 Тренировка", blitz: "⚡ Блиц", here: "В этом задании", case: "большая / маленькая буква", typo: "почти — опечатка", write: "Напиши ответ…", saved: "сохранено" } };
+  const lxN = s => String(s || "").normalize("NFC").replace(/[„“”"«»‚‘]/g, "").replace(/[’`´]/g, "'").replace(/…|\.\.\./g, " ").replace(/\s+([,.!?;:])/g, "$1")
+    .replace(/\s+/g, " ").trim().replace(/[.!?]+$/, "").trim();
+  const lev = (a, b) => { if (Math.abs(a.length - b.length) > 2) return 9; const d = [...Array(b.length + 1).keys()];
+    for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t } } return d[b.length] };
+  function lxCmp(v, ans) {
+    const a = lxN(v); if (!a) return "empty";
+    const B = ans.filter(Boolean).map(lxN), ss = s => s.replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue");
+    if (B.includes(a) || B.some(b => ss(b) === ss(a) && /ss|ae|oe|ue/.test(a))) return "ok";
+    if (B.some(b => b.toLowerCase() === a.toLowerCase())) return "case";
+    if (B.some(b => b.length >= 6 && lev(a.toLowerCase(), b.toLowerCase()) === 1)) return "typo";
+    return "bad";
+  }
+  function lxDec(d, slug) {           // XOR с потоком xorshift32 от FNV-1a(«sprich|<адрес>») — как keystream() в tools/lesson_check.py
+    let x = 2166136261 >>> 0; for (const c of new TextEncoder().encode("sprich|" + slug)) x = Math.imul(x ^ c, 16777619) >>> 0;
+    const b = Uint8Array.from(atob(d), c => c.charCodeAt(0));
+    for (let i = 0; i < b.length; i++) { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; b[i] ^= x & 255 }
+    return JSON.parse(new TextDecoder().decode(b));
+  }
+  let LX = null;
+  async function lxInit() {
+    if (where().key !== "lpart" || !document.querySelector(".page>.chap")) return;
+    const dir = location.pathname.replace(/[^/]*$/, ""), slug = dir.split("/").filter(Boolean).pop();
+    const M = await jfetch(dir + "meta.json"); if (!M || !M.check) return;          // ответы есть только у уроков с check.json (meta.check)
+    const raw = await jfetch(dir + "check.json"); if (!raw || !raw.d) return;
+    let C; try { C = lxDec(raw.d, slug) } catch (e) { return }
+    LX = { C, slug, st: jparse(LS("sd_lx_" + slug), {}) || {} };
+    const a = accGet(); if (a) accData(["lx_" + slug]).then(d => { const cl = d && jparse(d["lx_" + slug], null);
+      if (cl) { let ch = false; for (const k in cl) if (!LX.st[k] || (cl[k].at || 0) > (LX.st[k].at || 0)) { LX.st[k] = cl[k]; ch = true }
+        if (ch) { LS("sd_lx_" + slug, JSON.stringify(LX.st)); document.querySelectorAll(".lx-on").forEach(ex => lxOpen(ex, true)) } } }).catch(() => { });
+    document.querySelectorAll(".page>.ex").forEach(ex => {
+      const num = ((ex.querySelector("h2 .num") || {}).textContent || "").trim(), E = C.ex[num]; if (!E) return;
+      ex.dataset.lx = num; lxGram(ex, E);
+      if (!E.a || (!E.a.length && E.m !== "open")) return;
+      const h = ex.querySelector("h2"), t = LXT[lang()];
+      h.insertAdjacentHTML("beforeend", `<button type="button" class="lx-go" title="${t.goT}">${t.go}${LX.st[num] && LX.st[num].r ? " ✓" : ""}</button>`);
+      h.querySelector(".lx-go").onclick = () => { if (!accGet()) return accOpen("login", t.need); lxOpen(ex) };
+      if (a && LX.st[num] && LX.st[num].v) lxOpen(ex, true);         // уже начато — сразу в онлайн-виде
+    });
+  }
+  /* панель «Грамматика задания» */
+  function lxGram(ex, E) {
+    const ids = [...new Set((E.gram || []).concat(E.a ? E.a.map(i => i.g).filter(Boolean) : []))].filter(g => LX.C.G && LX.C.G[g]); if (!ids.length) return;
+    const t = LXT[lang()], l = lang(), W = BASE + "words/#/gram/";
+    const html = `<div class="lx-gram"><b class="lx-gh">${t.gram}</b>` + ids.map(g => { const G = LX.C.G[g];
+      return `<div class="lx-gt"><a class="lx-gn" href="${W}${g}">${escH(G[l] || G.t)}</a> <small>${escH(G.t)} · ${G.lv}</small>` +
+        (G.f && G.f.length ? `<details class="lx-fs"><summary>${t.facets} · ${G.f.length}</summary><ul>${G.f.map(f => `<li><b>${escH(f[0])}</b> — ${escH(l === "ru" ? f[1] : f[2])}</li>`).join("")}</ul></details>` : "") +
+        `<div class="lx-gl"><a href="${W}${g}">📖 ${t.rule}</a><a href="${W}${g}/test">${t.drill}</a><a href="${W}${g}/blitz">${t.blitz}</a></div></div>` }).join("") +
+      (E.fac ? `<details class="lx-fac"><summary>${t.here}</summary><p>${escH(E.fac)}</p></details>` : "") + `</div>`;
+    const side = ex.querySelector(":scope>.side");
+    if (side) side.insertAdjacentHTML("beforeend", html); else ex.insertAdjacentHTML("beforeend", html);
+  }
+  /* пункты упражнения на странице: номер → поля (пропуски), выбор [A / B], квадраты сопоставления */
+  function lxSlots(ex) {
+    const body = ex.querySelector("h2").nextElementSibling, S = {};
+    const add = (k, el) => (S[k] = S[k] || { gaps: [], p: null }).gaps.push(el);
+    if (ex.querySelector(".match")) { ex.querySelectorAll(".match .cb").forEach((c, i) => add(i + 1, c)); return S }
+    const rd = body.querySelector(".reading");
+    if (rd && rd.querySelector(".sn")) { let k = 0; rd.querySelectorAll(".sn,.gap").forEach(e => { if (e.classList.contains("sn")) k = parseInt(e.textContent.replace(/\D/g, "")) || k; else if (k) add(k, e) }); return S }
+    body.querySelectorAll(".it p, .it li").forEach(p => { const n = p.querySelector(".n"); const k = n ? parseInt(n.textContent) : 0; if (!k) return;
+      S[k] = S[k] || { gaps: [], p }; S[k].p = p; p.querySelectorAll(".gap").forEach(g => S[k].gaps.push(g)) });
+    if (!Object.keys(S).length) { const gs = body.querySelectorAll(".it .gap"); if (gs.length) S[1] = { gaps: [...gs], p: null, all: true } }
+    return S;
+  }
+  function lxInput(g, exp, ph) {
+    const long = g.classList.contains("l") || (exp || "").split(" ").length > 3, i = document.createElement(long ? "textarea" : "input");
+    i.className = "lx-in" + (long ? " l" : g.classList.contains("s") ? " s" : ""); if (long) i.rows = 1; else i.type = "text";
+    i.setAttribute("spellcheck", "false"); i.setAttribute("autocomplete", "off"); i.setAttribute("autocapitalize", "off"); i.placeholder = ph || "";
+    if (!long && exp) i.style.width = Math.max(5, Math.min(22, exp.length + 3)) + "ch";
+    if (long) i.addEventListener("input", () => { i.style.height = "auto"; i.style.height = i.scrollHeight + 2 + "px" });
+    g.replaceWith(i); i._gap = g; return i;
+  }
+  function lxOpen(ex, quiet) {
+    if (ex.classList.contains("lx-on")) { if (quiet) lxRestore(ex); return }
+    const num = ex.dataset.lx, E = LX.C.ex[num], t = LXT[lang()], S = lxSlots(ex), F = [];
+    ex.classList.add("lx-on"); const btn = ex.querySelector(".lx-go"); if (btn) btn.hidden = true;
+    if (E.m === "match") Object.keys(S).forEach(k => { const c = S[k].gaps[0], i = document.createElement("input"); i.className = "lx-in cb1"; i.maxLength = 1; i.setAttribute("autocomplete", "off");
+      c.replaceWith(i); i._gap = c; F.push({ k: +k, el: [i], a: E.a[k - 1] }) });
+    else if (E.m === "text" || (E.m === "open" && Object.keys(S).length === 1 && S[1] && S[1].all)) {
+      const gs = S[1] ? S[1].gaps : []; const ta = document.createElement("textarea"); ta.className = "lx-in l big"; ta.rows = 5; ta.placeholder = t.write;
+      if (gs.length) { gs[0].replaceWith(ta); gs.slice(1).forEach(g => g.hidden = true); ta._gap = gs[0]; ta._rest = gs.slice(1) } else ex.querySelector("h2").nextElementSibling.appendChild(ta);
+      F.push({ k: 1, el: [ta], a: E.a[0] || null, whole: true });
+    } else {
+      const keys = Object.keys(S).map(Number).sort((a, b) => a - b);
+      if (E.m === "open" && !keys.length) { const ta = document.createElement("textarea"); ta.className = "lx-in l big"; ta.rows = 4; ta.placeholder = t.write; ex.querySelector("h2").nextElementSibling.appendChild(ta); F.push({ k: 1, el: [ta], a: null, whole: true }) }
+      keys.forEach(k => { const s = S[k], a = E.m === "open" ? (E.a.length === keys.length ? E.a[k - 1] : null) : E.a[k - 1]; if (E.m !== "open" && !a) return;
+        const parts = a && /…/.test(a.a) && s.gaps.length >= 2 ? a.a.split(/\s*…\s*/) : null, el = [];
+        const br = !s.gaps.length && s.p && E.m !== "open" ? [...s.p.childNodes].find(n => n.nodeType === 3 && /\[[^\]]*\/[^\]]*\]/.test(n.data)) : null;
+        if (br) {                       // [Nächsten / Letzten] → кнопки
+          const m = br.data.match(/\[([^\]]*\/[^\]]*)\]/), opts = m[1].split(/\s*\/\s*/), wrap = document.createElement("span"); wrap.className = "lx-pick";
+          wrap.innerHTML = opts.map(o => `<button type="button" class="lx-opt">${escH(o.trim())}</button>`).join("<i>/</i>");
+          const after = br.splitText(m.index); after.data = after.data.slice(m[0].length); br.parentNode.insertBefore(wrap, after); wrap._txt = m[0];
+          wrap.querySelectorAll(".lx-opt").forEach(b => b.onclick = () => { if (wrap.classList.contains("done")) return; wrap.querySelectorAll(".lx-opt").forEach(x => x.classList.toggle("on", x === b)); lxSave(ex) });
+          el.push(wrap);
+        } else if (s.gaps.length) {
+          s.gaps.forEach((g, j) => { if (parts && j < parts.length) el.push(lxInput(g, parts[j])); else if (!parts && j === 0) el.push(lxInput(g, a && a.a, E.m === "open" ? t.write : "")); else g.hidden = true });
+        } else if (s.p) { const g = document.createElement("span"); g.className = "gap l"; s.p.appendChild(document.createTextNode(" ")); s.p.appendChild(g); el.push(lxInput(g, a && a.a, t.write)) }
+        if (el.length) F.push({ k, el, a, parts, p: s.p });
+      });
+    }
+    ex._lx = F;
+    const bar = document.createElement("div"); bar.className = "lx-bar";
+    bar.innerHTML = E.m === "open" || E.m === "text" ? `<button type="button" class="lx-chk">${E.a && E.a.length ? t.cmp : t.done}</button><button type="button" class="lx-re">${t.again}</button><span class="lx-sc" role="status"></span>`
+      : `<button type="button" class="lx-chk">${t.check}</button><button type="button" class="lx-re">${t.again}</button><span class="lx-sc" role="status"></span>`;
+    (ex.querySelector(":scope>div:not(.side):not(.lk-fr):not(.lx-gram)") || ex).appendChild(bar);
+    bar.querySelector(".lx-chk").onclick = () => lxCheck(ex);
+    bar.querySelector(".lx-re").onclick = () => { delete LX.st[num].r; delete LX.st[num].v; lxStore(); lxClose(ex); lxOpen(ex) };
+    ex.addEventListener("input", () => lxSave(ex));
+    lxRestore(ex);
+    if (!quiet) { const f = ex.querySelector(".lx-in,.lx-opt"); if (f && matchMedia("(pointer:fine)").matches) f.focus() }
+  }
+  function lxClose(ex) {      // вернуть страницу как была
+    (ex._lx || []).forEach(f => f.el.forEach(e => { if (e.classList.contains("lx-pick")) e.replaceWith(document.createTextNode(e._txt)); else if (e._gap) { e.replaceWith(e._gap); (e._rest || []).forEach(g => g.hidden = false) } else e.remove() }));
+    ex.querySelectorAll(".gap[hidden]").forEach(g => g.hidden = false);
+    ex.querySelectorAll(".lx-bar,.lx-fix,.lx-mine,.lx-smp").forEach(e => e.remove()); ex.classList.remove("lx-on", "lx-checked"); ex._lx = null;
+    const b = ex.querySelector(".lx-go"); if (b) b.hidden = false;
+  }
+  const lxVal = e => e.classList.contains("lx-pick") ? ((e.querySelector(".lx-opt.on") || {}).textContent || "") : e.value;
+  function lxStore() { LS("sd_lx_" + LX.slug, JSON.stringify(LX.st)); if (accGet()) accPut("lx_" + LX.slug, LX.st) }
+  let lxT = 0;
+  function lxSave(ex) {
+    const num = ex.dataset.lx, s = LX.st[num] = LX.st[num] || {}; s.v = (ex._lx || []).map(f => f.el.map(lxVal)); s.at = Date.now();
+    clearTimeout(lxT); lxT = setTimeout(lxStore, 1200);
+  }
+  function lxRestore(ex) {
+    const s = LX.st[ex.dataset.lx]; if (!s || !s.v || !ex._lx) return;
+    ex._lx.forEach((f, i) => (s.v[i] || []).forEach((v, j) => { const e = f.el[j]; if (!e) return;
+      if (e.classList.contains("lx-pick")) e.querySelectorAll(".lx-opt").forEach(b => b.classList.toggle("on", b.textContent === v)); else e.value = v; if (e.tagName === "TEXTAREA") e.dispatchEvent(new Event("input")) }));
+    if (s.r) lxCheck(ex, true);
+  }
+  function lxCheck(ex, replay) {
+    const num = ex.dataset.lx, E = LX.C.ex[num], t = LXT[lang()], F = ex._lx || [], s = LX.st[num] = LX.st[num] || {};
+    ex.querySelectorAll(".lx-fix,.lx-mine,.lx-smp").forEach(e => e.remove());
+    const sc = ex.querySelector(".lx-sc");
+    if (E.m === "open" || E.m === "text") {
+      let pts = 0;
+      F.forEach(f => { const v = f.el.map(lxVal).join(" ").trim(); if (v.split(/\s+/).length >= 3) pts++;
+        if (f.a && f.a.a) f.el[f.el.length - 1].insertAdjacentHTML("afterend", `<div class="lx-smp"><b>${t.sample}</b> <span lang="${LX.C.tl}">${escH(f.a.a)}</span></div>`) });
+      if (E.a && E.a.length && !F.some(f => f.a)) ex.querySelector(".lx-bar").insertAdjacentHTML("beforebegin", `<div class="lx-smp"><b>${t.sample}</b> ${E.a.map(a => `<span lang="${LX.C.tl}">${escH(a.a)}</span>`).join("<br>")}</div>`);
+      if (E.m === "text") pts = F.some(f => f.el.map(lxVal).join(" ").split(/\s+/).length >= 8) ? 4 : 0;
+      ex.classList.add("lx-checked"); if (!replay) { s.r = 1; lxSave(ex); lxStore(); if (pts && !s.p) { s.p = Math.min(pts, 8); lxStore(); ptsAdd(`lx:${LX.slug}:${num}`, s.p, document.title) } }
+      sc.textContent = s.p ? t.pts(s.p) : ""; lxRefresh(); return;
+    }
+    const empty = F.filter(f => f.el.some(e => !lxVal(e).trim())).length;
+    if (!replay && empty && !ex._warned) { ex._warned = 1; sc.textContent = t.empty(empty); return } ex._warned = 0;
+    let ok = 0;
+    F.forEach((f, i) => {
+      const exp = f.parts ? f.parts : [f.a.a], alts = f.parts ? null : [f.a.a].concat(f.a.alt || []);
+      let res = "ok";
+      if (f.parts) f.el.forEach((e, j) => { const r = lxCmp(lxVal(e), [exp[j]]); e.classList.toggle("ok", r !== "bad" && r !== "empty"); e.classList.toggle("bad", r === "bad" || r === "empty"); if (r === "bad" || r === "empty") res = "bad"; else if (r !== "ok" && res === "ok") res = r });
+      else { const v = f.el.map(lxVal).join(" … "); res = lxCmp(v, alts); if (f.el.length > 1 && res === "bad") res = lxCmp(f.el.map(lxVal).join(" "), alts);
+        if ((s.mine || []).includes(i) && res === "bad") res = "mine";
+        f.el.forEach(e => { e.classList.toggle("ok", res !== "bad" && res !== "empty"); e.classList.toggle("bad", res === "bad" || res === "empty");
+          if (e.classList.contains("lx-pick")) e.querySelectorAll(".lx-opt").forEach(o => { const good = alts.some(x => lxN(x) === lxN(o.textContent)); o.classList.toggle("right", good); o.classList.toggle("wrong", o.classList.contains("on") && !good) }) }) }
+      if (res !== "bad" && res !== "empty") ok++;
+      const last = f.el[f.el.length - 1], g = f.a.g && LX.C.G && LX.C.G[f.a.g];
+      const why = (res === "bad" || res === "empty" ? `<b>${t.right}</b> <span lang="${LX.C.tl}">${escH(f.parts ? f.a.a : f.a.a)}</span>` : res === "case" ? t.case : res === "typo" ? `${t.typo}: <span lang="${LX.C.tl}">${escH(f.a.a)}</span>` : "") +
+        (f.a.n && res !== "ok" && res !== "mine" ? ` <i>${escH(f.a.n)}</i>` : "") + (g && (res === "bad" || res === "empty") ? ` <a href="${BASE}words/#/gram/${f.a.g}/test">💪 ${escH(g[lang()] || g.t)}</a>` : "");
+      const at = f.p && !(last.tagName === "TEXTAREA") ? f.p.lastChild : last;          // пояснение — в конце пункта, не посреди предложения
+      if (why) at.after(Object.assign(document.createElement("span"), { className: "lx-fix f-" + res, innerHTML: why }));
+      if (res === "bad" && f.a.a.split(" ").length >= 4) { const b = document.createElement("button"); b.type = "button"; b.className = "lx-mine"; b.textContent = t.mine;
+        b.onclick = () => { s.mine = [...new Set((s.mine || []).concat(i))]; lxStore(); lxCheck(ex, true) }; (why ? at.nextSibling : at).after(b) }
+    });
+    ex.querySelectorAll(".lx-pick").forEach(w => w.classList.add("done"));
+    ex.classList.add("lx-checked");
+    if (!replay) { s.r = 1; s.ok = ok; s.n = F.length; lxSave(ex); if (s.p == null) { s.p = ok + (ok === F.length && F.length >= 3 ? 2 : 0); lxStore(); if (s.p) ptsAdd(`lx:${LX.slug}:${num}`, s.p, document.title) } else lxStore() }
+    sc.textContent = `${t.ok(`${ok} / ${F.length}`)}${s.p ? " · " + t.pts(s.p) : ""}`; lxRefresh();
+  }
+  function lxRefresh() { clearTimeout(lkT); lkT = setTimeout(lkFrames, 150) }
   function refresh() { drawBar(); xmasBar(); drawGuide(); countVisit(); bkDraw() }
   window.addEventListener("hashchange", refresh);
   window.siteRefresh = refresh;                // приложение вызывает после смены языка
   if (/^(test|lpart)$/.test(where().key)) setTimeout(testReact, 1500);   // сохранённые ответы при загрузке — не реакция
   else hwStage();
-  bkInit(); lkid(); refresh(); xmas(); hats(); figInit(); hwSync(); padInit(); accSync().catch(() => { });
+  bkInit(); lkid(); lxInit().catch(() => { }); refresh(); xmas(); hats(); figInit(); hwSync(); padInit(); ptsInit(); accSync().catch(() => { });
 })();

@@ -18,6 +18,8 @@ part1.html, part2.html (part3.html — у уроков из трёх часте�
 при каждом запуске (появилось домашнее — кнопка появится); убрать — --nav off. У страниц DTZ своя кнопка «Дальше» — вторую не ставим.
 Уроки DTZ (id на dtz) попадают и в раздел «Goethe» сайта (words/#/goethe, поле sec в lessons.json); другой урок туда — --sec goethe.
 Только обновить кнопки готового урока: python3 tools/lesson_publish.py --repo homework_site --slug <адрес> --push
+Онлайн-проверка (3.12): keys1.md / keys2.md (рядом с частями или в текущей папке) → check.json (tools/lesson_check.py) и meta.check — вошедший ученик
+выполняет упражнения прямо на странице; сбоку — «Грамматика задания» (ключевая грамматика — из plan.md или --grammar G09).
 Ключевые слова урока (3.12): из keys1.md («Словарь коллажа» и «второго яруса») — в meta.json, поле words; по ним герой-подсказчик
 на частях урока раз в 3 минуты показывает слово (site.js). keys1.md ищется рядом с --part1 и в текущей папке; другой файл — --keys1."""
 import argparse, datetime, html, json, os, re, subprocess, sys
@@ -180,6 +182,9 @@ def keys_words(path):
     return out
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))     # lesson_check.py рядом
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--repo", required=True); a.add_argument("--site", default=SITE)
@@ -192,6 +197,8 @@ def main():
     a.add_argument("--nav", choices=["on", "off"], help="кнопки перехода между частями и к домашнему (по умолчанию on у всех уроков)")
     a.add_argument("--sec", choices=["lessons", "goethe"], help="раздел сайта: уроки DTZ (id на dtz) — сами в «Goethe»")
     a.add_argument("--keys1", help="«Ключи 1» урока (keys1.md): ключевые слова (Словарь коллажа и второго яруса) → meta.json для героя-подсказчика; без флага ищем keys1.md рядом с --part1 и в текущей папке")
+    a.add_argument("--keys2", help="«Ключи 2» (keys2.md): ответы упражнений части 2 → check.json для онлайн-проверки; без флага ищем рядом с частью и в текущей папке")
+    a.add_argument("--grammar", default="", help="ключевая грамматика урока для панели «Грамматика задания», если нет plan.md: «G09»")
     a.add_argument("--push", action="store_true")
     x = a.parse_args()
     site = x.site.rstrip("/") + "/"
@@ -230,6 +237,23 @@ def main():
         kw = keys_words(kp)
         if kw: meta["words"] = kw; print(f"Слова урока для подсказок: {len(kw)} (из {kp})")
         elif x.keys1: print(f"{kp}: не нашёл «Словарь коллажа» — слова для подсказок не записаны")
+    # ✏️ онлайн-проверка упражнений (3.12): ответы из keys1.md / keys2.md → lessons/<адрес>/check.json (зашифрован; сайт берёт его у вошедшего ученика)
+    dirs = [os.path.dirname(os.path.abspath(getattr(x, p))) for p in ("part1", "part2", "part3") if getattr(x, p)] + ["."]
+    look = lambda name, given: given or next((os.path.join(q, name) for q in dirs if os.path.exists(os.path.join(q, name))), None)
+    ks = [k for k in (look("keys1.md", x.keys1), look("keys2.md", x.keys2), look("keys3.md", None)) if k]
+    if ks:
+        import lesson_check as LC
+        cp = os.path.join(d, "check.json"); old = {}
+        plan = "".join(open(q, encoding="utf-8").read() for q in [look("plan.md", None)] if q) + ("\nkey_grammar " + x.grammar if x.grammar else "")
+        try:
+            if os.path.exists(cp): old = LC.decode(json.load(open(cp, encoding="utf-8")), slug)
+        except Exception: old = {}
+        pages = [open(os.path.join(d, f"part{i}.html"), encoding="utf-8").read() for i in (1, 2, 3) if os.path.exists(os.path.join(d, f"part{i}.html"))]
+        obj, warn = LC.build([open(k, encoding="utf-8").read() for k in ks], "en" if re.match(r"(en|be)\d", slug) else "de", plan, pages)
+        if old.get("ex"): obj["ex"] = dict(old["ex"], **obj["ex"]); obj["G"] = dict(old.get("G", {}), **obj["G"]); obj["kg"] = obj["kg"] or old.get("kg", [])
+        json.dump(LC.encode(obj, slug), open(cp, "w", encoding="utf-8")); meta["check"] = True
+        print(f"Онлайн-проверка: {len(obj['ex'])} упражнений (check.json); грамматика урока: {', '.join(obj['kg']) or '—'}")
+        for w in warn: print("  ⚠", w)
     meta["nparts"] = max([2] + [int(k[-1]) for k in ("part1", "part2", "part3") if meta.get(k)])
     if x.hw_url:
         if not x.hw_url.startswith(site): sys.exit(f"адрес теста {x.hw_url} не на сайте {site}")

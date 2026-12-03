@@ -626,6 +626,17 @@
     show();
   }
   addEventListener("resize", () => { if (!pan.hidden && cur) place() });
+  /* перевод фразы или предложения для Блокнота (site.js, 3.12): готовый разбор сайта → переводчик браузера → память переводов (точное совпадение)
+     → свой языковой сервер (разбор с переводом). Ответ: {x, how: "sx" | "br" | "tm" | "api"} или null */
+  window.sxTranslate = async (text, tl) => {
+    const s = String(text || "").trim(); if (!s) return null; const l = L();
+    const r = await ready(s, tl).catch(() => null) || await ready(s.replace(/[.!?]*$/, "."), tl).catch(() => null); if (r && r.tr && r.tr[l]) return { x: r.tr[l], how: "sx" };
+    const b = await btr(s, tl); if (b) return { x: b, how: "br" };
+    const m = await tmtr(s, tl); if (m) return { x: m.x, how: "tm" };
+    if (s.split(/\s+/).length >= 2) { const o = await fromApi(/[.!?]$/.test(s) ? s : s + (/^(wer|was|wo|wann|wie|warum|welche|who|what|where|when|why|how|which|do|does|did|is|are|can)\b/i.test(s) ? "?" : "."), tl).catch(() => null);
+      if (o && o.tr && o.tr[l]) return { x: o.tr[l], how: "api" } }
+    return null;
+  };
   window.sxOpenFor = (s, tl, rect, which) => { cur = { s, tl, rect: rect || { left: innerWidth / 2, top: 120, bottom: 140, width: 0 } }; open(which || "st") };
   onSel();
 })();

@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""Ответы упражнений урока для онлайн-проверки на сайте (3.12) — check.json рядом с частями урока.
+
+  python3 tools/lesson_check.py keys1.md keys2.md --out lessons/<адрес>/check.json [--part1 part1.html --part2 part2.html] [--plan plan.md] [--slug <адрес>]
+
+Что делает: разбирает «Ключи 1» и «Ключи 2» по упражнениям (▶ **N … — ключ**): ответы пунктов, варианты «(также: …)», пояснения
+(« — …», «Ловушка: …», «⬆ …»), строку «Грани:» и пометки грамматики спирали «[G17 · …]» → темы раздела «Грамматика» сайта.
+Упражнения с образцами («образцы», «опорные фразы», «ключа нет», «Вопросы преподавателя») — «открытые»: ученик пишет, потом сравнивает с образцом.
+Если даны part1/part2 — сверяет число пунктов с числом пунктов на странице и печатает расхождения.
+Ответы в файле не лежат открытым текстом: JSON шифруется XOR (поток xorshift от адреса урока) + base64 (как ответы в тестах ДЗ) — от подглядывания,
+не от взлома. Сайт (site.js) берёт check.json только у вошедшего ученика. Ключи целиком (образцы, комментарии преподавателю) на сайт не идут.
+Вызывается из tools/lesson_publish.py (keys1.md / keys2.md рядом с --part1 или в текущей папке)."""
+import argparse, base64, hashlib, json, os, re, sys
+
+# G-коды каталога промта (German 2.9 / 10 Stufen) → id темы раздела «Грамматика» сайта (как в навыке homework-test-builder)
+GMAP = {"G01": "praesens", "G02": "trennbar", "G03": "modal", "G04": "imperativ", "G05": "perfekt", "G06": "war_hatte", "G07": "reflexiv",
+        "G08": "verb_praep", "G09": "futur", "G10": "konj2", "G11": "passiv", "G12": "zu_inf", "G13": "plusquam", "G14": "artikel",
+        "G15": "akkusativ", "G16": "dativ", "G17": "plural", "G18": "genitiv", "G19": "n_dekl", "G20": "pronomen", "G21": "possessiv",
+        "G23": "fragen", "G24": "adj_ein", "G25": "komparativ", "G27": "dativ", "G28": "wechselpraep", "G29": "zeit", "G31": "konnektoren",
+        "G32": "weil", "G33": "wenn_als", "G34": "zu_inf", "G35": "relativ", "G36": "zweiteilig"}
+# по словам — если кода нет (английские уроки, строка «Грани:»); порядок важен: сначала частное
+KW = {"de": [(r"futur|werden \+|слово времени", "futur"), (r"perfekt|haben und sein|haben і sein|haben и sein", "perfekt"), (r"präteritum|praeteritum", "praeteritum"),
+             (r"plusquam|nachdem", "plusquam"), (r"konjunktiv ii|würde|hätte|wäre", "konj2"), (r"passiv", "passiv"), (r"\bzu\b.*инфинит|um … zu|um \.\.\. zu|zu \+ inf", "zu_inf"),
+             (r"relativ|относительн|відносн", "relativ"), (r"\bweil\b|\bdass\b|\bob\b|придаточн|підрядн", "weil"), (r"\bwenn\b|\bals\b", "wenn_als"),
+             (r"trennbar|отделяем|відокремлюв", "trennbar"), (r"modal|können|müssen|dürfen|модальн", "modal"), (r"imperativ|повелит|наказов", "imperativ"),
+             (r"reflexiv|\bsich\b|возвратн|зворотн", "reflexiv"), (r"dativ", "dativ"), (r"akkusativ", "akkusativ"), (r"genitiv", "genitiv"),
+             (r"n-deklination|n-dekl", "n_dekl"), (r"komparativ|superlativ|сравнит|порівн", "komparativ"), (r"wechselpräp|wohin|wo\?", "wechselpraep"),
+             (r"possessiv|притяжат|присвійн", "possessiv"), (r"plural|множеств|множин", "plural"), (r"verneinung|negation|nicht|kein|отрицан|заперечен", "negation"),
+             (r"präsens|praesens|спряжен|дієвідмін", "praesens"), (r"artikel|артикл", "artikel"), (r"am \+|um \+|\bum\b.*\bam\b|время|час", "zeit")],
+      "en": [(r"\bcan\b|can't", "can"), (r"there is|there are", "thereis"), (r"present perfect continuous", "ppc"), (r"present perfect", "presperf"),
+             (r"past continuous", "pastcont"), (r"irregular|went|saw", "pastirr"), (r"past simple|\bdid\b|-ed", "past"), (r"going to|\bwill\b", "future"),
+             (r"continuous|-ing|am / is / are \+", "continuous"), (r"present simple|\bdoes\b|-s у глагол", "presentsimple"), (r"\bdo\b|\bdoes\b", "do"),
+             (r"to be|\bam\b|\bis\b|\bare\b", "tobe"), (r"compar|-er|most", "compare"), (r"some|any|much|many", "quant"), (r"always|never|usually|often", "freq"),
+             (r"in / on / under|next to|место|місце", "place"), (r"at / on / in|время|час", "time"), (r"артикл|\ba / an\b|\bthe\b", "articles"),
+             (r"множеств|множин|plural", "plurals"), (r"'s|possess|притяжат|присвійн", "possess"), (r"pronoun|местоимен|займенник|\bme\b|\bhim\b", "pronouns"),
+             (r"must|have to|should", "obligation"), (r"passive|пассив|пасив", "passive"), (r"who / which|relative", "relative")]}
+OPEN = re.compile(r"образ|опорн|ключа нет|ключа немає|зразк|вопросы преподавателя|питання викладача|ключа немає", re.I)
+CYR = re.compile(r"[А-Яа-яЁёІіЇїЄєҐґ]")
+
+
+def gram_all(tl):
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "words", "data", "gram", tl + ".json")
+    try: return {t["id"]: t for t in json.load(open(p, encoding="utf-8"))}
+    except Exception: return {}
+
+
+def gram_ids(tl):
+    return set(gram_all(tl))
+
+
+def kw_gram(text, tl, ok):
+    out = []
+    for rx, gid in KW.get(tl, []):
+        if gid in ok and gid not in out and re.search(rx, text, re.I): out.append(gid)
+    return out
+
+
+def split_item(t):
+    """строка ключа → ответ, варианты, пояснение, тема спирали"""
+    t = t.replace("°", "").strip(); g = ""
+    m = re.match(r"\[([GE]\d\d)\s*·\s*([^\]]*)\]\s*", t)
+    if m: g = m.group(1) + "|" + m.group(2); t = t[m.end():]
+    t = re.sub(r"^\+R\s+.*?\s(?=[A-ZÄÖÜ][a-zäöüß])", "", t)          # «+R am/um Am Sonntag …»: метка повторения перед ответом
+    alt = []
+    for m in re.finditer(r"\((?:также|також|ещё|ще|или|або)\s*:?\s*([^)]*)\)", t, re.I):
+        alt += [a.strip(" .") for a in re.split(r"\s+/\s+|;\s*", m.group(1)) if a.strip() and "…" not in a and "..." not in a and not CYR.search(a)]
+    cut = len(t)
+    for rx in (r"\s+⬆", r"\s+\(", r"\s+(?:Ловушка|Пастка)\b", r"\s+—\s+", r"\s+\+R\b"):
+        m = re.search(rx, t, re.I)
+        if m and m.start() < cut: cut = m.start()
+    main, rest = t[:cut].strip(), t[cut:].strip(" —")
+    note = ""
+    if rest:
+        note = re.sub(r"\((?:также|також)[^)]*\)", "", rest).strip(" .—")
+        note = re.sub(r"^\((.*)\)$", r"\1", note).strip()
+        note = re.sub(r"^\+R\s*", "↺ ", note)
+        if not CYR.search(note): note = ""
+    vs = [v.strip() for v in re.split(r"\s+/\s+", main) if v.strip()]
+    a = vs[0] if vs else main
+    low = a.lower()
+    alt = [v for v in vs[1:] if low in v.lower() or v.lower() in low] + alt   # «Vorfreude / die Vorfreude» — оба; «abgestimmt / abstimmen» — только первое
+    if len(vs) > 1 and len(a.split()) >= 3: alt = vs[1:] + alt                  # целые предложения через « / » — равноправные варианты
+    if len(a.split()) >= 3: alt = [x for x in alt if len(x.split()) >= .6 * len(a.split())]   # «also», «darum» — обрывки, не ответ
+    return {k: v for k, v in (("a", a), ("alt", list(dict.fromkeys(x for x in alt if x and x != a))), ("n", note[:220]), ("g", g)) if v}
+
+
+def parse_keys(texts):
+    ex, cur, sec_open = {}, None, False
+    for text in texts:
+        for line in text.splitlines():
+            s = line.strip()
+            m = re.match(r"▶\s*\*\*\s*(\d+(?:\.\d+)?)\s+(.*?)\*\*(.*)$", s)
+            if m:
+                num, title, tail = m.group(1), re.sub(r"\s+—\s+(ключ|ключі)\s*$", "", m.group(2)).strip(), m.group(3)
+                cur = ex[num] = {"title": title, "open": bool(OPEN.search(tail)) or sec_open or num.startswith("0."), "items": [], "fac": "", "text": [], "match": None, "see": "Словар" in tail or "Словник" in tail, "q": False}
+                continue
+            if s.startswith("**"):                                   # раздел ключей: разминка, «слова в речи», говорение — ответы свободные (образцы)
+                sec_open = bool(re.search(r"Разминк|Розминк|в речи|в мовленні|Говорени|Говоріння|Speaking", s)); cur = None; continue
+            if not cur: continue
+            if not s: continue
+            if re.match(r"(Грани|Грані)\s*:", s): cur["fac"] = re.sub(r"^(Грани|Грані)\s*:\s*", "", s); continue
+            if OPEN.search(s) and not cur["items"] and not re.match(r"\d+[.)]", s): cur["open"] = True
+            if re.match(r"(Вопросы преподавателя|Питання викладача)", s): cur["q"] = True; continue
+            mm = re.fullmatch(r"((?:\d+\s*[a-hа-з])(?:\s*,\s*\d+\s*[a-hа-з])+)\.?", s)
+            if mm: cur["match"] = {int(x): y for x, y in re.findall(r"(\d+)\s*([a-hа-з])", s)}; continue
+            mi = re.match(r"(\d+)[.)]\s+(.+)", s)
+            if mi: cur["items"].append((int(mi.group(1)), mi.group(2))); continue
+            if s.startswith("(") or re.match(r"(Пояснения|Пояснення|Слова второго|Слово второго|Слова другого|Слово другого)", s): continue
+            cur["text"].append(s)
+    return ex
+
+
+def page_items(html):
+    """номер упражнения → число пунктов на странице (для сверки)"""
+    out = {}
+    for m in re.finditer(r'<span class="num">([\d.]+)</span>(.*?)(?=<span class="num">|<div class="foot|$)', html, re.S):
+        body = m.group(2)
+        n = len(set(re.findall(r'<span class="n">(\d+)\.</span>', body))) or len(set(re.findall(r'<span class="sn">\((\d+)\)</span>', body))) or body.count('class="cb"')
+        out[m.group(1)] = n
+    return out
+
+
+def build(keys, tl="de", plan="", pages=()):
+    ok = gram_ids(tl); K = parse_keys(keys)
+    codes = re.findall(r"(?:ключев\w*|Грамматика урока|Граматика уроку|key_grammar)[^G\n]{0,12}(G\d\d)", plan) or re.findall(r"^\s*(G\d\d)\b", plan, re.M)
+    kg = list(dict.fromkeys(GMAP[g] for g in codes if GMAP.get(g) in ok))[:2]
+    res, warn = {}, []
+    pi = {}
+    for h in pages: pi.update(page_items(h))
+    for num, e in K.items():
+        if e["see"] or num.startswith("1.1"): continue
+        o = {"t": e["title"]}
+        if e["match"]: o["m"] = "match"; o["a"] = [{"a": e["match"][k]} for k in sorted(e["match"])]
+        elif e["q"]: o["m"] = "open"; o["a"] = []                                  # вопросы преподавателю — образца нет, ученик просто пишет
+        elif e["open"]: o["m"] = "open"; o["a"] = [{"a": t.replace("°", "")} for _, t in e["items"]] or ([{"a": re.sub(r"^(Ключа нет|Ключа немає)\.\s*(Образцы|Зразки)\s*:\s*", "", " ".join(e["text"])).replace("°", "")}] if e["text"] else [])
+        elif e["items"]: o["m"] = "items"; o["a"] = [split_item(t) for _, t in e["items"]]
+        elif e["text"]: o["m"] = "text"; o["a"] = [{"a": " ".join(e["text"])}]
+        else: continue
+        if e["fac"]: o["fac"] = e["fac"]
+        gr = []
+        for it in o["a"]:
+            g = it.pop("g", "")
+            if g:
+                code, label = g.split("|", 1); gid = GMAP.get(code) if code in GMAP and GMAP[code] in ok else (kw_gram(label, tl, ok) or [None])[0]
+                if gid: it["g"] = gid; gr.append(gid)
+                it["gl"] = label
+        if num.startswith("2.") and not gr: gr = kg or kw_gram(e["fac"] + " " + e["title"], tl, ok)[:1]
+        elif num.startswith("3.") and kg: gr = kg[:1]
+        if gr: o["gram"] = list(dict.fromkeys(gr))
+        res[num] = o
+        if num in pi and o["m"] in ("items", "match") and pi[num] and len(o["a"]) != pi[num]:
+            warn.append(f"{num}: в ключе {len(o['a'])} пунктов, на странице {pi[num]}")
+    G, used = gram_all(tl), []                     # темы Грамматики сайта, что встречаются в уроке: название, уровень, грани (для панели сбоку)
+    for o in res.values():
+        for g in o.get("gram", []) + [i.get("g") for i in o["a"] if i.get("g")]:
+            if g not in used: used.append(g)
+    meta = {g: {"t": G[g].get("t", ""), "ru": G[g].get("ru", ""), "uk": G[g].get("uk", ""), "lv": G[g].get("lv", ""),
+                "f": [f[:3] for f in (G[g].get("facets") or [])][:6]} for g in used if g in G}
+    return {"v": 1, "tl": tl, "kg": kg, "ex": res, "G": meta}, warn
+
+
+def keystream(slug, n):
+    """поток байтов для XOR: FNV-1a от «sprich|<адрес>» → xorshift32 (тот же в site.js, lxKs)"""
+    x = 2166136261
+    for c in ("sprich|" + slug).encode("utf-8"): x = ((x ^ c) * 16777619) & 0xFFFFFFFF
+    out = bytearray()
+    for _ in range(n):
+        x ^= (x << 13) & 0xFFFFFFFF; x ^= x >> 17; x ^= (x << 5) & 0xFFFFFFFF; out.append(x & 255)
+    return out
+
+
+def encode(obj, slug):
+    raw = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8"); k = keystream(slug, len(raw))
+    return {"v": 2, "d": base64.b64encode(bytes(b ^ k[i] for i, b in enumerate(raw))).decode()}
+
+
+def decode(raw, slug):
+    b = base64.b64decode(raw["d"]); k = keystream(slug, len(b))
+    return json.loads(bytes(x ^ k[i] for i, x in enumerate(b)).decode("utf-8"))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("keys", nargs="+"); ap.add_argument("--out", required=True); ap.add_argument("--slug")
+    ap.add_argument("--part1"); ap.add_argument("--part2"); ap.add_argument("--part3"); ap.add_argument("--plan"); ap.add_argument("--tl")
+    ap.add_argument("--plain", action="store_true", help="записать без шифра (проверка)")
+    ap.add_argument("--grammar", default="", help="ключевая грамматика урока, если нет plan.md: «G09» (из meta.json архива: key_grammar)")
+    a = ap.parse_args()
+    slug = a.slug or os.path.basename(os.path.dirname(os.path.abspath(a.out)))
+    tl = a.tl or ("en" if re.match(r"(en|be)\d", slug) else "de")
+    pages = [open(p, encoding="utf-8").read() for p in (a.part1, a.part2, a.part3) if p and os.path.exists(p)]
+    plan = (open(a.plan, encoding="utf-8").read() if a.plan and os.path.exists(a.plan) else "") + ("\nkey_grammar " + a.grammar if a.grammar else "")
+    obj, warn = build([open(k, encoding="utf-8").read() for k in a.keys if os.path.exists(k)], tl, plan, pages)
+    json.dump(obj if a.plain else encode(obj, slug), open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=None if not a.plain else 1)
+    print(f"check.json: {len(obj['ex'])} упражнений ({', '.join(f'{k}:{v['m']}' for k, v in obj['ex'].items())}); ключевая грамматика: {', '.join(obj['kg']) or '—'}")
+    for w in warn: print("  ⚠", w)
+
+
+if __name__ == "__main__":
+    main()
