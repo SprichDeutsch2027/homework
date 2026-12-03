@@ -1,7 +1,8 @@
 # Sprich-Stimme, Г0: база транскрипций для слов сайта.
 #   python3 tools/ipa_build.py [/home/claude/ipa]     (после tools/ipa_ex.py; ~3 мин)
 # Источники по порядку: de.wiktionary (немецкий) / en.wiktionary, американское произношение (английский) → немецкие статьи en.wiktionary /
-#   CMUdict (американский, BSD) → наши правила (tools/ipa_g2p.py: разложение на известные слова, правила чтения, сокращения по буквам).
+#   CMUdict (американский, BSD) → наши правила (tools/ipa_g2p.py: разложение на известные слова, сокращения по буквам)
+#   → обученная модель чтения (Г1, words/data/g2p/*.onnx, tools/g2p_nn) вместо правил чтения букв; без файлов модели — правила, как в Г0.
 # Пишет:
 #   words/data/ipa/<de|en>/pXX.json — слово (как в словаре сайта, с регистром) → IPA для показа. Значение:
 #       "ˈbaːnˌhoːf"                — из Викисловаря (скобки не храним);
@@ -123,6 +124,12 @@ def main():
             for w in [w for w in base if w.lower() in CMU]: del base[w]
             base.update(CMU)
         g2p = G2P(tl, base)
+        NN = load_nn(tl); nn_cache = {}
+        if NN:     # модель чтения (Г1): все слова без Викисловаря/CMUdict — одним пакетом
+            need = [w for w, e in lemmas + [(f, None) for f in forms] if w and len(w) <= 40 and not re.search(r"[!?.,;:()\[\]\d]", w)
+                    and not any(k in A for k in (w, w.lower(), w[:1].upper() + w[1:])) and w.lower() not in CMU]
+            need = sorted(set(need)); nn_cache = dict(zip(need, NN.words(need)))
+            print(tl, "модель чтения: слов без словаря", len(need))
         out = {}; src = collections.Counter(); srcL = collections.Counter(); risk = []
         lvl = {}
         for w, e in lemmas: lvl.setdefault(w, e[1])
@@ -176,6 +183,9 @@ def main():
                     if kk in B: vals = [clean(B[kk][0])]; how = "wikt_en"; break
             if not vals:
                 ipa, how = g2p.word(w)
+                if NN and (not ipa or how == "rules" or (how == "comp" and NN_OVER_COMP[tl])):
+                    p = nn_cache.get(w) or NN.words([w])[0]
+                    if p: ipa, how = display(tl, p), "nn"
                 if not ipa: src["нет"] += 1; (srcL.update(["нет " + e[1]]) if e else None); continue
                 vals = ["~" + clean(ipa)]
             src[how] += 1
@@ -188,7 +198,7 @@ def main():
                 main = vals[0].lstrip("~")
                 if tl == "de" and FOREIGN_DE.search(main): r.append("чужие звуки")
                 if tl == "de" and how in ("wikt", "wikt_en") and stress_odd(w, main, g2p): r.append("ударение")
-                if how not in ("wikt", "wikt_en", "cmu"): r.append("правила")
+                if how not in ("wikt", "wikt_en", "cmu"): r.append("модель" if how == "nn" else "правила")
                 if r:
                     risk.append({"w": w, "lv": e[1], "ipa": vals, "r": r, "rec": w.lower() in recorded})
         # запись
@@ -219,6 +229,17 @@ def real_alt(tl, w, x, m, CMU):
     return any(canon_cmp("en", y) == c for y in v)
 
 CMU_V = {}
+
+# модель чтения (Г1, tools/g2p_nn): words/data/g2p/<язык>_enc.onnx и _dec.onnx; нет файлов или NO_NN=1 — как в Г0 (правила)
+NN_OVER_COMP = {"de": True, "en": False}     # True — модель и вместо разложения на части (выбор по замеру tools/g2p_nn/eval.py)
+def load_nn(tl):
+    if os.environ.get("NO_NN") == "1": return None
+    sys.path.insert(0, os.path.join(HERE, "g2p_nn"))
+    try:
+        from g2p_onnx import NnG2P
+        return NnG2P(tl, os.environ.get("G2P_DIR") or os.path.join(W, "data", "g2p"))
+    except Exception as ex:
+        print(tl, "модель чтения не загружена:", ex); return None
 
 def clean(s):
     s = re.sub(r"^[\[/]|[\]/]$", "", s.strip())

@@ -72,6 +72,28 @@
 "rec": true
 },
 {
+"w": "get up",
+"lv": "A1",
+"ipa": [
+"~ˈɡɛˌtʌp"
+],
+"r": [
+"модель"
+],
+"rec": true
+},
+{
+"w": "getup",
+"lv": "A1",
+"ipa": [
+"~ˈɡɛˌtʌp"
+],
+"r": [
+"модель"
+],
+"rec": true
+},
+{
 "w": "her",
 "lv": "A1",
 "ipa": [
@@ -347,6 +369,17 @@
 "rec": true
 },
 {
+"w": "groupthink",
+"lv": "A2",
+"ipa": [
+"~ˈɡɹupˌθɪŋk"
+],
+"r": [
+"модель"
+],
+"rec": true
+},
+{
 "w": "impact",
 "lv": "A2",
 "ipa": [
@@ -379,6 +412,17 @@
 ],
 "r": [
 "омограф"
+],
+"rec": true
+},
+{
+"w": "motorway",
+"lv": "A2",
+"ipa": [
+"~ˈmoʊtɚˌweɪ"
+],
+"r": [
+"модель"
 ],
 "rec": true
 },
@@ -479,6 +523,17 @@
 "rec": true
 },
 {
+"w": "3rd",
+"lv": "B1",
+"ipa": [
+"~ˈɹdɝˈdidʒk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "DC",
 "lv": "B1",
 "ipa": [
@@ -498,6 +553,17 @@
 ],
 "r": [
 "омограф"
+],
+"rec": true
+},
+{
+"w": "Thu",
+"lv": "B1",
+"ipa": [
+"~ˈθu"
+],
+"r": [
+"модель"
 ],
 "rec": true
 },
@@ -598,6 +664,17 @@
 "rec": true
 },
 {
+"w": "duty-free",
+"lv": "B1",
+"ipa": [
+"~ˈdutiˌfɹi"
+],
+"r": [
+"модель"
+],
+"rec": true
+},
+{
 "w": "estimate",
 "lv": "B1",
 "ipa": [
@@ -606,6 +683,28 @@
 ],
 "r": [
 "омограф"
+],
+"rec": true
+},
+{
+"w": "haha",
+"lv": "B1",
+"ipa": [
+"~ˈhɑhə"
+],
+"r": [
+"модель"
+],
+"rec": true
+},
+{
+"w": "hairdryer",
+"lv": "B1",
+"ipa": [
+"~ˈhɛɹˌdɹaɪɚ"
+],
+"r": [
+"модель"
 ],
 "rec": true
 },
@@ -654,6 +753,17 @@
 ],
 "r": [
 "омограф"
+],
+"rec": true
+},
+{
+"w": "offscreen",
+"lv": "B1",
+"ipa": [
+"~ˈɔfˌskɹin"
+],
+"r": [
+"модель"
 ],
 "rec": true
 },
@@ -765,6 +875,17 @@
 "rec": true
 },
 {
+"w": "sendoff",
+"lv": "B1",
+"ipa": [
+"~ˈsɛndɔf"
+],
+"r": [
+"модель"
+],
+"rec": true
+},
+{
 "w": "sour",
 "lv": "B1",
 "ipa": [
@@ -773,6 +894,28 @@
 ],
 "r": [
 "омограф"
+],
+"rec": true
+},
+{
+"w": "stepbrother",
+"lv": "B1",
+"ipa": [
+"~ˈstɛpbɹəθɚ"
+],
+"r": [
+"модель"
+],
+"rec": true
+},
+{
+"w": "summerhouse",
+"lv": "B1",
+"ipa": [
+"~ˈsʌmɚˌhaʊs"
+],
+"r": [
+"модель"
 ],
 "rec": true
 },
@@ -797,6 +940,17 @@
 ],
 "r": [
 "омограф"
+],
+"rec": true
+},
+{
+"w": "tableland",
+"lv": "B1",
+"ipa": [
+"~ˈteɪbələnd"
+],
+"r": [
+"модель"
 ],
 "rec": true
 },
@@ -837,6 +991,17 @@
 "rec": true
 },
 {
+"w": "walkover",
+"lv": "B1",
+"ipa": [
+"~ˈwɔˌkʌvɚ"
+],
+"r": [
+"модель"
+],
+"rec": true
+},
+{
 "w": "windsurfing",
 "lv": "B1",
 "ipa": [
@@ -860,6 +1025,17 @@
 "rec": true
 },
 {
+"w": "worldbuilding",
+"lv": "B1",
+"ipa": [
+"~ˈwɝldˌbɪldɪŋ"
+],
+"r": [
+"модель"
+],
+"rec": true
+},
+{
 "w": "wound",
 "lv": "B1",
 "ipa": [
@@ -870,6 +1046,28 @@
 "омограф"
 ],
 "rec": true
+},
+{
+"w": "3D",
+"lv": "B2",
+"ipa": [
+"~ˌdiˌdiˌdiˌdiˌdiˌdiˌdiˌdiˌdiˌdiˌdiˈɛˈdiˈdiˈtiˈdiˈdiˈdiˈdiˈdiˈtiˈtiˈtiˈtit"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "6th",
+"lv": "B2",
+"ipa": [
+"~ˈθtiˈtikju"
+],
+"r": [
+"модель"
+],
+"rec": false
 },
 {
 "w": "AC",
@@ -1102,6 +1300,17 @@
 "rec": true
 },
 {
+"w": "bedsheet",
+"lv": "B2",
+"ipa": [
+"~ˈbɛdˌʃit"
+],
+"r": [
+"модель"
+],
+"rec": true
+},
+{
 "w": "breakdancing",
 "lv": "B2",
 "ipa": [
@@ -1109,6 +1318,39 @@
 ],
 "r": [
 "правила"
+],
+"rec": true
+},
+{
+"w": "catchphrase",
+"lv": "B2",
+"ipa": [
+"~ˈkætʃˌpɹeɪz"
+],
+"r": [
+"модель"
+],
+"rec": true
+},
+{
+"w": "chickenshit",
+"lv": "B2",
+"ipa": [
+"~ˈtʃɪkənˌʃɪt"
+],
+"r": [
+"модель"
+],
+"rec": true
+},
+{
+"w": "cocksure",
+"lv": "B2",
+"ipa": [
+"~ˈkɑksɚ"
+],
+"r": [
+"модель"
 ],
 "rec": true
 },
@@ -1133,6 +1375,17 @@
 ],
 "r": [
 "омограф"
+],
+"rec": true
+},
+{
+"w": "conman",
+"lv": "B2",
+"ipa": [
+"~ˈkɑnmən"
+],
+"r": [
+"модель"
 ],
 "rec": true
 },
@@ -1181,6 +1434,28 @@
 ],
 "r": [
 "омограф"
+],
+"rec": true
+},
+{
+"w": "cybercafé",
+"lv": "B2",
+"ipa": [
+"~ˈsaɪbɚˌkæf"
+],
+"r": [
+"модель"
+],
+"rec": true
+},
+{
+"w": "cybercrime",
+"lv": "B2",
+"ipa": [
+"~ˈsaɪbɚˌkɹaɪm"
+],
+"r": [
+"модель"
 ],
 "rec": true
 },
@@ -1240,6 +1515,17 @@
 ],
 "r": [
 "омограф"
+],
+"rec": true
+},
+{
+"w": "generalisation",
+"lv": "B2",
+"ipa": [
+"~ˌdʒɛnɚəlɪˈzeɪʃən"
+],
+"r": [
+"модель"
 ],
 "rec": true
 },
@@ -1314,6 +1600,28 @@
 "rec": true
 },
 {
+"w": "octal",
+"lv": "B2",
+"ipa": [
+"~ˈɑktəl"
+],
+"r": [
+"модель"
+],
+"rec": true
+},
+{
+"w": "pawnbroker",
+"lv": "B2",
+"ipa": [
+"~ˈpɔnˌbɹoʊkɚ"
+],
+"r": [
+"модель"
+],
+"rec": true
+},
+{
 "w": "project",
 "lv": "B2",
 "ipa": [
@@ -1322,6 +1630,17 @@
 ],
 "r": [
 "омограф"
+],
+"rec": true
+},
+{
+"w": "quarterfinal",
+"lv": "B2",
+"ipa": [
+"~kwɔɹˈtɝfɪnəl"
+],
+"r": [
+"модель"
 ],
 "rec": true
 },
@@ -1373,6 +1692,28 @@
 "rec": true
 },
 {
+"w": "smallmouth",
+"lv": "B2",
+"ipa": [
+"~ˈsmɔlˌmaʊθ"
+],
+"r": [
+"модель"
+],
+"rec": true
+},
+{
+"w": "stillbirth",
+"lv": "B2",
+"ipa": [
+"~ˈstɪlˌbɝθ"
+],
+"r": [
+"модель"
+],
+"rec": true
+},
+{
 "w": "subcategory",
 "lv": "B2",
 "ipa": [
@@ -1395,6 +1736,17 @@
 "rec": true
 },
 {
+"w": "taillight",
+"lv": "B2",
+"ipa": [
+"~ˈteɪˌlaɪt"
+],
+"r": [
+"модель"
+],
+"rec": true
+},
+{
 "w": "unselfish",
 "lv": "B2",
 "ipa": [
@@ -1413,6 +1765,50 @@
 ],
 "r": [
 "правила"
+],
+"rec": true
+},
+{
+"w": "uppercase",
+"lv": "B2",
+"ipa": [
+"~ˈʌpɚˌkeɪs"
+],
+"r": [
+"модель"
+],
+"rec": true
+},
+{
+"w": "waistcoat",
+"lv": "B2",
+"ipa": [
+"~ˈweɪstˌkoʊt"
+],
+"r": [
+"модель"
+],
+"rec": true
+},
+{
+"w": "watchtower",
+"lv": "B2",
+"ipa": [
+"~ˈwɑtʃˌtaʊɚ"
+],
+"r": [
+"модель"
+],
+"rec": true
+},
+{
+"w": "waterhole",
+"lv": "B2",
+"ipa": [
+"~ˈwɔtɚˌhoʊl"
+],
+"r": [
+"модель"
 ],
 "rec": true
 },
@@ -1479,6 +1875,17 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "Fri",
+"lv": "C1",
+"ipa": [
+"~ˈfɹi"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -1637,6 +2044,28 @@
 "rec": false
 },
 {
+"w": "az",
+"lv": "C1",
+"ipa": [
+"~ˈæz"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "brokenhearted",
+"lv": "C1",
+"ipa": [
+"~ˈbɹoʊkənˌhɑɹtɪd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "cockfighting",
 "lv": "C1",
 "ipa": [
@@ -1696,6 +2125,17 @@
 "rec": false
 },
 {
+"w": "councillor",
+"lv": "C1",
+"ipa": [
+"~ˈkaʊnsəlɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "crossbreeding",
 "lv": "C1",
 "ipa": [
@@ -1703,6 +2143,28 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "crowdfunding",
+"lv": "C1",
+"ipa": [
+"~ˈkɹoʊdˌfʌndɪŋ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "cybersecurity",
+"lv": "C1",
+"ipa": [
+"~ˌsaɪbɚsəˈkjʊɹəti"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -1727,6 +2189,39 @@
 ],
 "r": [
 "омограф"
+],
+"rec": false
+},
+{
+"w": "drydock",
+"lv": "C1",
+"ipa": [
+"~ˈdɹaɪdɑk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "hairbrush",
+"lv": "C1",
+"ipa": [
+"~ˈhɛɹˌbɹʌʃ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "handwashing",
+"lv": "C1",
+"ipa": [
+"~ˈhænˌdwɑʃɪŋ"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -1767,6 +2262,39 @@
 "rec": false
 },
 {
+"w": "interwar",
+"lv": "C1",
+"ipa": [
+"~ˈɪntɚwɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "kindhearted",
+"lv": "C1",
+"ipa": [
+"~ˈkɪndˌhɑɹtɪd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "kyrie",
+"lv": "C1",
+"ipa": [
+"~ˈkaɪɹi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "midfielder",
 "lv": "C1",
 "ipa": [
@@ -1786,6 +2314,17 @@
 ],
 "r": [
 "омограф"
+],
+"rec": false
+},
+{
+"w": "moneylender",
+"lv": "C1",
+"ipa": [
+"~ˈmʌniˌlɛndɚ"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -1858,6 +2397,28 @@
 "rec": false
 },
 {
+"w": "pls",
+"lv": "C1",
+"ipa": [
+"~ˈpiˈlɛs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "potbelly",
+"lv": "C1",
+"ipa": [
+"~ˈpɑtbəli"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "proofreader",
 "lv": "C1",
 "ipa": [
@@ -1877,6 +2438,17 @@
 ],
 "r": [
 "омограф"
+],
+"rec": false
+},
+{
+"w": "relegation",
+"lv": "C1",
+"ipa": [
+"~ɹilɛˈɡeɪʃən"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -1901,6 +2473,17 @@
 ],
 "r": [
 "омограф"
+],
+"rec": false
+},
+{
+"w": "scrapyard",
+"lv": "C1",
+"ipa": [
+"~ˈskɹæpiˌɑɹd"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -1984,6 +2567,17 @@
 "rec": false
 },
 {
+"w": "timeslot",
+"lv": "C1",
+"ipa": [
+"~ˈtaɪmˌslɑt"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "torment",
 "lv": "C1",
 "ipa": [
@@ -1992,6 +2586,17 @@
 ],
 "r": [
 "омограф"
+],
+"rec": false
+},
+{
+"w": "unsee",
+"lv": "C1",
+"ipa": [
+"~ənˈsi"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -2015,6 +2620,17 @@
 ],
 "r": [
 "омограф"
+],
+"rec": false
+},
+{
+"w": "0th",
+"lv": "C2",
+"ipa": [
+"~ˈθtiˈtikju"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -2074,6 +2690,39 @@
 "rec": false
 },
 {
+"w": "Armagnac",
+"lv": "C2",
+"ipa": [
+"~ˈɑɹməɡnæk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Assamese",
+"lv": "C2",
+"ipa": [
+"~əˈsɑmiz"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Asura",
+"lv": "C2",
+"ipa": [
+"~əˈʃʊɹə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "BBS",
 "lv": "C2",
 "ipa": [
@@ -2114,6 +2763,83 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "Baloch",
+"lv": "C2",
+"ipa": [
+"~ˈbɑlɑk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Beatlemania",
+"lv": "C2",
+"ipa": [
+"~ˌbitəlˈmeɪniə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Belizean",
+"lv": "C2",
+"ipa": [
+"~bɛliˈziən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Bernese",
+"lv": "C2",
+"ipa": [
+"~bɚˈniz"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Bhutanese",
+"lv": "C2",
+"ipa": [
+"~buˈtɑnɛs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Britpop",
+"lv": "C2",
+"ipa": [
+"~ˈbɹɪtˌpɑp"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Buk",
+"lv": "C2",
+"ipa": [
+"~ˈbʌk"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -2162,6 +2888,28 @@
 "rec": false
 },
 {
+"w": "Carib",
+"lv": "C2",
+"ipa": [
+"~ˈkɛɹɪb"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Carpathian",
+"lv": "C2",
+"ipa": [
+"~kɑɹˈpæθiən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "DBMS",
 "lv": "C2",
 "ipa": [
@@ -2195,6 +2943,50 @@
 "rec": false
 },
 {
+"w": "Emirati",
+"lv": "C2",
+"ipa": [
+"~ˌɛmɪˈɹɑti"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Eurocentric",
+"lv": "C2",
+"ipa": [
+"~ˌjʊɹoʊˈsɛntɹɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Eurosceptic",
+"lv": "C2",
+"ipa": [
+"~ˌjʊɹoʊˈsɛptɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Frenchwoman",
+"lv": "C2",
+"ipa": [
+"~ˈfɹɛntʃˌwʊmən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "GMO",
 "lv": "C2",
 "ipa": [
@@ -2213,6 +3005,50 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "Glaswegian",
+"lv": "C2",
+"ipa": [
+"~ɡlæˈswidʒiən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Guinean",
+"lv": "C2",
+"ipa": [
+"~ɡwɪˈnin"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Hazara",
+"lv": "C2",
+"ipa": [
+"~həˈzɑɹə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Hindustani",
+"lv": "C2",
+"ipa": [
+"~ˌhɪndəˈstɑni"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -2316,6 +3152,17 @@
 "rec": false
 },
 {
+"w": "Islamophobia",
+"lv": "C2",
+"ipa": [
+"~ˌɪsləmoʊˈfoʊbiə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "JSC",
 "lv": "C2",
 "ipa": [
@@ -2334,6 +3181,28 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "Kazakhstani",
+"lv": "C2",
+"ipa": [
+"~ˌkɑzəkˈstɑni"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Kikuyu",
+"lv": "C2",
+"ipa": [
+"~kɪˈku"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -2382,6 +3251,17 @@
 "rec": false
 },
 {
+"w": "Ligurian",
+"lv": "C2",
+"ipa": [
+"~lɪɡˈjʊɹiən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "Lutheranism",
 "lv": "C2",
 "ipa": [
@@ -2426,6 +3306,72 @@
 "rec": false
 },
 {
+"w": "Malawian",
+"lv": "C2",
+"ipa": [
+"~məˈlɑwiən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Malian",
+"lv": "C2",
+"ipa": [
+"~ˈmeɪliən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Malthusian",
+"lv": "C2",
+"ipa": [
+"~mælˈθuʒən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Mauritanian",
+"lv": "C2",
+"ipa": [
+"~ˌmɔɹɪˈteɪniən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Mauritian",
+"lv": "C2",
+"ipa": [
+"~mɔˈɹɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Milanese",
+"lv": "C2",
+"ipa": [
+"~mɪləˈniz"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "NPC",
 "lv": "C2",
 "ipa": [
@@ -2448,6 +3394,17 @@
 "rec": false
 },
 {
+"w": "Nephilim",
+"lv": "C2",
+"ipa": [
+"~ˈnɛfɪlɪm"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "OST",
 "lv": "C2",
 "ipa": [
@@ -2455,6 +3412,17 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "Oktoberfest",
+"lv": "C2",
+"ipa": [
+"~ˌɑktoʊˈbɝfəst"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -2492,6 +3460,28 @@
 "rec": false
 },
 {
+"w": "Pangasinan",
+"lv": "C2",
+"ipa": [
+"~pæŋˈɡæsɪnən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Pashtun",
+"lv": "C2",
+"ipa": [
+"~ˈpæʃtən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "Pentecostalism",
 "lv": "C2",
 "ipa": [
@@ -2510,6 +3500,39 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "Qatari",
+"lv": "C2",
+"ipa": [
+"~kəˈtɑɹi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Qur'anic",
+"lv": "C2",
+"ipa": [
+"~ˈkwɹænɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Québécois",
+"lv": "C2",
+"ipa": [
+"~ˈkwbtbkɔɪs"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -2536,6 +3559,17 @@
 "rec": false
 },
 {
+"w": "Roquefort",
+"lv": "C2",
+"ipa": [
+"~ˈɹoʊkfɔɹt"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "SME",
 "lv": "C2",
 "ipa": [
@@ -2558,6 +3592,61 @@
 "rec": false
 },
 {
+"w": "Safavid",
+"lv": "C2",
+"ipa": [
+"~səˈfɑvɪd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Salafism",
+"lv": "C2",
+"ipa": [
+"~ˈsæləˌfɪzəm"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Silesian",
+"lv": "C2",
+"ipa": [
+"~sɪˈliʒən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Sufi",
+"lv": "C2",
+"ipa": [
+"~ˈsufi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Sufism",
+"lv": "C2",
+"ipa": [
+"~ˈsufɪzəm"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "TOV",
 "lv": "C2",
 "ipa": [
@@ -2565,6 +3654,72 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "Tanka",
+"lv": "C2",
+"ipa": [
+"~ˈtæŋkə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Tauri",
+"lv": "C2",
+"ipa": [
+"~ˈtɔɹi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Thracian",
+"lv": "C2",
+"ipa": [
+"~ˈθɹeɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Tigre",
+"lv": "C2",
+"ipa": [
+"~ˈtɪɡɹi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Tinkerbell",
+"lv": "C2",
+"ipa": [
+"~ˈtɪŋkɚˌbɛl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Transylvanian",
+"lv": "C2",
+"ipa": [
+"~ˌtɹænzɪlˈveɪniən"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -2591,6 +3746,61 @@
 "rec": false
 },
 {
+"w": "Udi",
+"lv": "C2",
+"ipa": [
+"~ˈjudi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Umayyad",
+"lv": "C2",
+"ipa": [
+"~juˈmeɪjæd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Upanishad",
+"lv": "C2",
+"ipa": [
+"~juˈpænɪʃæd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Vai",
+"lv": "C2",
+"ipa": [
+"~ˈvaɪ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Vedic",
+"lv": "C2",
+"ipa": [
+"~ˈvɛdɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "WMD",
 "lv": "C2",
 "ipa": [
@@ -2602,6 +3812,72 @@
 "rec": false
 },
 {
+"w": "Wahhabi",
+"lv": "C2",
+"ipa": [
+"~wəˈhɑbi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "Walloon",
+"lv": "C2",
+"ipa": [
+"~ˈwɑlən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "aah",
+"lv": "C2",
+"ipa": [
+"~ˈɑ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "acetylation",
+"lv": "C2",
+"ipa": [
+"~ˌæsəˌtɪˈleɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "acetylcholinesterase",
+"lv": "C2",
+"ipa": [
+"~əˌsɛtəlˈkoʊlinəst"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "acrylonitrile",
+"lv": "C2",
+"ipa": [
+"~ˌækɹəˈlɑnɪtɹəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "advantageously",
 "lv": "C2",
 "ipa": [
@@ -2609,6 +3885,17 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "advocaat",
+"lv": "C2",
+"ipa": [
+"~ædˈvɑkət"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -2625,6 +3912,28 @@
 "rec": false
 },
 {
+"w": "afforestation",
+"lv": "C2",
+"ipa": [
+"~əˌfɔɹəˈsteɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "afrobeat",
+"lv": "C2",
+"ipa": [
+"~ˈæfɹoʊˌbit"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "afters",
 "lv": "C2",
 "ipa": [
@@ -2636,6 +3945,28 @@
 "rec": false
 },
 {
+"w": "agarose",
+"lv": "C2",
+"ipa": [
+"~ˈæɡɚˌoʊs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "airsoft",
+"lv": "C2",
+"ipa": [
+"~ˈɛɹˌsɔft"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "albinism",
 "lv": "C2",
 "ipa": [
@@ -2643,6 +3974,28 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "alchemical",
+"lv": "C2",
+"ipa": [
+"~ælˈkɛmɪkəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "alhamdulillah",
+"lv": "C2",
+"ipa": [
+"~ˌælhəmˈduliələ"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -2659,6 +4012,83 @@
 "rec": false
 },
 {
+"w": "ambo",
+"lv": "C2",
+"ipa": [
+"~ˈæmboʊ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "amira",
+"lv": "C2",
+"ipa": [
+"~əˈmɪɹə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "amitriptyline",
+"lv": "C2",
+"ipa": [
+"~əˌmɪˈtɹɪptəˌlin"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "amrita",
+"lv": "C2",
+"ipa": [
+"~ɑmˈɹitə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "anhydrous",
+"lv": "C2",
+"ipa": [
+"~ˈænhaɪdɹəs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "animalistic",
+"lv": "C2",
+"ipa": [
+"~ˌænɪməˈlɪstɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "animatronic",
+"lv": "C2",
+"ipa": [
+"~ˌænɪməˈtɹɑnɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "annex",
 "lv": "C2",
 "ipa": [
@@ -2667,6 +4097,28 @@
 ],
 "r": [
 "омограф"
+],
+"rec": false
+},
+{
+"w": "ansible",
+"lv": "C2",
+"ipa": [
+"~ˈænsəbəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "anticoagulant",
+"lv": "C2",
+"ipa": [
+"~ˌæntiˈkoʊɡjələnt"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -2726,6 +4178,17 @@
 "rec": false
 },
 {
+"w": "applejack",
+"lv": "C2",
+"ipa": [
+"~ˈæpəlˌdʒæk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "aquatics",
 "lv": "C2",
 "ipa": [
@@ -2733,6 +4196,28 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "aragonite",
+"lv": "C2",
+"ipa": [
+"~ɚˈæɡəˌnaɪt"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "arbitral",
+"lv": "C2",
+"ipa": [
+"~ˈɑɹbətɹəl"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -2748,6 +4233,237 @@
 "rec": false
 },
 {
+"w": "archdeacon",
+"lv": "C2",
+"ipa": [
+"~ɑɹkˈdikən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "arf",
+"lv": "C2",
+"ipa": [
+"~ˈɑɹf"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "armless",
+"lv": "C2",
+"ipa": [
+"~ˈɑɹmləs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "arnica",
+"lv": "C2",
+"ipa": [
+"~ˈɑɹnɪkə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "artificiality",
+"lv": "C2",
+"ipa": [
+"~ˌɑɹtəˈfɪʃəlɪti"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "asr",
+"lv": "C2",
+"ipa": [
+"~ˈæsɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "assignee",
+"lv": "C2",
+"ipa": [
+"~əˈsaɪnji"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "astrobiology",
+"lv": "C2",
+"ipa": [
+"~ˌæstɹoʊbaɪˈɑlədʒi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "atherosclerotic",
+"lv": "C2",
+"ipa": [
+"~ˌæθɚoʊsklɚˈɑtɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "audiologist",
+"lv": "C2",
+"ipa": [
+"~ˌɔdiˈɑlədʒɪst"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "authorial",
+"lv": "C2",
+"ipa": [
+"~ɔˈθɔɹiəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "autocomplete",
+"lv": "C2",
+"ipa": [
+"~ˌɔtəˈkɑmplət"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "autocorrect",
+"lv": "C2",
+"ipa": [
+"~ˌɔtəˈkɔɹɚɛkt"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "autocorrelation",
+"lv": "C2",
+"ipa": [
+"~ˌɔtoʊˌkɔɹəˈleɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "backbencher",
+"lv": "C2",
+"ipa": [
+"~ˈbækˌbɛntʃɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "backhaul",
+"lv": "C2",
+"ipa": [
+"~ˈbækˌhɔl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "bactericidal",
+"lv": "C2",
+"ipa": [
+"~ˌbæktɚˈɪsɪdəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "bacteriological",
+"lv": "C2",
+"ipa": [
+"~ˌbæktəɹiəˈlɑdʒɪkəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "bandgap",
+"lv": "C2",
+"ipa": [
+"~ˈbændˌɡæp"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "barfi",
+"lv": "C2",
+"ipa": [
+"~ˈbɑɹfi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "barmaid",
+"lv": "C2",
+"ipa": [
+"~ˈbɑɹˌmeɪd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "barony",
 "lv": "C2",
 "ipa": [
@@ -2755,6 +4471,28 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "battlecruiser",
+"lv": "C2",
+"ipa": [
+"~ˈbætəlˌkɹuzɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "bayan",
+"lv": "C2",
+"ipa": [
+"~ˈbeɪən"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -2770,6 +4508,149 @@
 "rec": false
 },
 {
+"w": "beatification",
+"lv": "C2",
+"ipa": [
+"~ˌbitəfəˈkeɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "bek",
+"lv": "C2",
+"ipa": [
+"~ˈbɛk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "belive",
+"lv": "C2",
+"ipa": [
+"~ˈbɛlɪv"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "beneficiation",
+"lv": "C2",
+"ipa": [
+"~ˌbɛnəˌfɪʃiˈeɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "bicameral",
+"lv": "C2",
+"ipa": [
+"~baɪˈkæməɹəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "bioavailability",
+"lv": "C2",
+"ipa": [
+"~ˌbaɪoʊˌveɪləˈbɪlɪti"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "biodegradation",
+"lv": "C2",
+"ipa": [
+"~ˌbaɪoʊdəˈɡɹæˌdeɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "biodiesel",
+"lv": "C2",
+"ipa": [
+"~ˌbaɪoʊdiˈɛsəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "biofuel",
+"lv": "C2",
+"ipa": [
+"~ˈbaɪoʊfjuəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "biogas",
+"lv": "C2",
+"ipa": [
+"~biˈoʊɡəz"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "biogeography",
+"lv": "C2",
+"ipa": [
+"~ˌbaɪoʊˈdʒɑɡɹəfi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "biomechanics",
+"lv": "C2",
+"ipa": [
+"~ˌbaɪoʊməˈkænɪks"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "biomedicine",
+"lv": "C2",
+"ipa": [
+"~ˌbaɪoʊˈmɛdəˌsin"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "bionics",
 "lv": "C2",
 "ipa": [
@@ -2781,6 +4662,50 @@
 "rec": false
 },
 {
+"w": "biophysical",
+"lv": "C2",
+"ipa": [
+"~ˌbaɪoʊˈfɪzɪkəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "birchwood",
+"lv": "C2",
+"ipa": [
+"~ˈbɝtʃˌwʊd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "biryani",
+"lv": "C2",
+"ipa": [
+"~bɪɹˈjɑni"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "bivariate",
+"lv": "C2",
+"ipa": [
+"~baɪˈvɛɹiˌeɪt"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "blackmailer",
 "lv": "C2",
 "ipa": [
@@ -2788,6 +4713,17 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "blackwater",
+"lv": "C2",
+"ipa": [
+"~ˈblæˌkwɔtɚ"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -2814,6 +4750,39 @@
 "rec": false
 },
 {
+"w": "blogpost",
+"lv": "C2",
+"ipa": [
+"~ˈblɑɡˌpoʊst"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "bloodshot",
+"lv": "C2",
+"ipa": [
+"~ˈblʌdˌʃɑt"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "bluefish",
+"lv": "C2",
+"ipa": [
+"~ˈbluˌfɪʃ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "bobsledder",
 "lv": "C2",
 "ipa": [
@@ -2821,6 +4790,83 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "bodysuit",
+"lv": "C2",
+"ipa": [
+"~ˈbɑdiˌsut"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "bodyweight",
+"lv": "C2",
+"ipa": [
+"~ˈbɑdiˌweɪt"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "bodywork",
+"lv": "C2",
+"ipa": [
+"~ˈbɑdiˌwɝk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "borage",
+"lv": "C2",
+"ipa": [
+"~ˈbɔɹɪdʒ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "borehole",
+"lv": "C2",
+"ipa": [
+"~ˈbɔɹˌhoʊl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "boronia",
+"lv": "C2",
+"ipa": [
+"~bɔˈɹoʊniə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "breakpoint",
+"lv": "C2",
+"ipa": [
+"~ˈbɹeɪkˌpɔɪnt"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -2836,6 +4882,39 @@
 "rec": false
 },
 {
+"w": "brr",
+"lv": "C2",
+"ipa": [
+"~bɹbɹ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "brucellosis",
+"lv": "C2",
+"ipa": [
+"~bɹutʃɛˈloʊsɪs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "buffoonery",
+"lv": "C2",
+"ipa": [
+"~ˈbʌfənɚi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "bugler",
 "lv": "C2",
 "ipa": [
@@ -2843,6 +4922,72 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "bushmaster",
+"lv": "C2",
+"ipa": [
+"~ˈbʊʃˌmæstɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "busybody",
+"lv": "C2",
+"ipa": [
+"~ˈbɪzˌbɑdi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "buttercream",
+"lv": "C2",
+"ipa": [
+"~ˈbʌtɚˌkɹim"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "cadastral",
+"lv": "C2",
+"ipa": [
+"~kəˈdæstɹəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "callout",
+"lv": "C2",
+"ipa": [
+"~ˈkæˌlaʊt"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "canna",
+"lv": "C2",
+"ipa": [
+"~ˈkænə"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -2869,6 +5014,28 @@
 "rec": false
 },
 {
+"w": "carriageway",
+"lv": "C2",
+"ipa": [
+"~ˈkɛɹiədʒˌweɪ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "cartographer",
+"lv": "C2",
+"ipa": [
+"~kɑɹˈtɑɡɹəfɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "catastrophically",
 "lv": "C2",
 "ipa": [
@@ -2876,6 +5043,39 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "cathodic",
+"lv": "C2",
+"ipa": [
+"~kəˈθɑdɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "cationic",
+"lv": "C2",
+"ipa": [
+"~ˌkæʃəˈnɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "cattleman",
+"lv": "C2",
+"ipa": [
+"~ˈkætəlmən"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -2891,6 +5091,83 @@
 "rec": false
 },
 {
+"w": "cellmate",
+"lv": "C2",
+"ipa": [
+"~ˈsɛlˌmeɪt"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "cellulosic",
+"lv": "C2",
+"ipa": [
+"~ˌsɛljəˈlɑsɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "centrifugation",
+"lv": "C2",
+"ipa": [
+"~ˌsɛntɹəˌfjuˈɡeɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "centroid",
+"lv": "C2",
+"ipa": [
+"~ˈsɛnˌtɹɔɪd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "cerebrovascular",
+"lv": "C2",
+"ipa": [
+"~ˌsɛɹəbɹəˈvæskjəlɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "cereus",
+"lv": "C2",
+"ipa": [
+"~ˈsɪɹiəs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "chacha",
+"lv": "C2",
+"ipa": [
+"~ˈtʃɑtʃə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "chalky",
 "lv": "C2",
 "ipa": [
@@ -2898,6 +5175,94 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "changelog",
+"lv": "C2",
+"ipa": [
+"~ˈtʃæŋɡəlɑɡ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "chatbot",
+"lv": "C2",
+"ipa": [
+"~ˈtʃætbɑt"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "checkmark",
+"lv": "C2",
+"ipa": [
+"~ˈtʃɛkˌmɑɹk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "checksum",
+"lv": "C2",
+"ipa": [
+"~ˈtʃɛksəm"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "cheesecloth",
+"lv": "C2",
+"ipa": [
+"~ˈtʃizˌklɔθ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "chiptune",
+"lv": "C2",
+"ipa": [
+"~ˈtʃɪptun"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "chivalrous",
+"lv": "C2",
+"ipa": [
+"~ˈtʃɪvəlɹəs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "choirmaster",
+"lv": "C2",
+"ipa": [
+"~ˈkɔɪɹˌmæstɚ"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -2913,6 +5278,28 @@
 "rec": false
 },
 {
+"w": "civilizational",
+"lv": "C2",
+"ipa": [
+"~ˌsɪvələˈzeɪʃənəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "cloven",
+"lv": "C2",
+"ipa": [
+"~ˈkloʊvən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "coadjutor",
 "lv": "C2",
 "ipa": [
@@ -2920,6 +5307,28 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "coalfield",
+"lv": "C2",
+"ipa": [
+"~ˈkoʊlˌfild"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "codec",
+"lv": "C2",
+"ipa": [
+"~ˈkoʊdək"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -2946,6 +5355,17 @@
 "rec": false
 },
 {
+"w": "colostomy",
+"lv": "C2",
+"ipa": [
+"~kəˈlɑstəmi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "colourless",
 "lv": "C2",
 "ipa": [
@@ -2953,6 +5373,39 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "combustible",
+"lv": "C2",
+"ipa": [
+"~kəmˈbʌstəbəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "communiqué",
+"lv": "C2",
+"ipa": [
+"~kəˈmjunɪkwə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "commutative",
+"lv": "C2",
+"ipa": [
+"~kəˈmjutətɪv"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -2986,6 +5439,28 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "concordat",
+"lv": "C2",
+"ipa": [
+"~kənˈkɔɹdət"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "conductance",
+"lv": "C2",
+"ipa": [
+"~kənˈdʌktəns"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -3036,6 +5511,28 @@
 "rec": false
 },
 {
+"w": "controllability",
+"lv": "C2",
+"ipa": [
+"~ˌkɑntɹələˈbɪlɪti"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "convexity",
+"lv": "C2",
+"ipa": [
+"~kənˈvɛksəti"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "copolymer",
 "lv": "C2",
 "ipa": [
@@ -3043,6 +5540,28 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "copulation",
+"lv": "C2",
+"ipa": [
+"~ˌkɑpjəˈleɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "coquettish",
+"lv": "C2",
+"ipa": [
+"~koʊˈkɛtɪʃ"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -3070,6 +5589,50 @@
 "rec": false
 },
 {
+"w": "counterargument",
+"lv": "C2",
+"ipa": [
+"~ˈkaʊntɚɑɹɡjumənt"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "counterexample",
+"lv": "C2",
+"ipa": [
+"~ˌkaʊntɚˈɛksəmpəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "counterfactual",
+"lv": "C2",
+"ipa": [
+"~ˌkaʊntɚˈfæktʃuəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "coursework",
+"lv": "C2",
+"ipa": [
+"~ˈkɔɹˌswɝk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "courteously",
 "lv": "C2",
 "ipa": [
@@ -3077,6 +5640,17 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "cowshed",
+"lv": "C2",
+"ipa": [
+"~ˈkaʊʃt"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -3104,6 +5678,50 @@
 "rec": false
 },
 {
+"w": "crowdsourcing",
+"lv": "C2",
+"ipa": [
+"~ˈkɹoʊdˌsɔɹsɪŋ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "cryotherapy",
+"lv": "C2",
+"ipa": [
+"~ˌkɹaɪəˈθɛɹəpi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "cryptographic",
+"lv": "C2",
+"ipa": [
+"~ˌkɹɪptəˈɡɹæfɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "cultivator",
+"lv": "C2",
+"ipa": [
+"~ˈkʌltɪˌveɪtɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "cunningly",
 "lv": "C2",
 "ipa": [
@@ -3115,6 +5733,17 @@
 "rec": false
 },
 {
+"w": "cyberbullying",
+"lv": "C2",
+"ipa": [
+"~ˈsaɪbɚˌbʌliɪŋ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "cybernetics",
 "lv": "C2",
 "ipa": [
@@ -3122,6 +5751,138 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "cyberwarfare",
+"lv": "C2",
+"ipa": [
+"~ˈsaɪbɚˌwɔɹˌfɛɹ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "cyclonic",
+"lv": "C2",
+"ipa": [
+"~saɪˈklɑnɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "cytoskeleton",
+"lv": "C2",
+"ipa": [
+"~ˌsaɪtəˈskɛlətən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "cytotoxic",
+"lv": "C2",
+"ipa": [
+"~ˌsaɪˈtɑksɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "d4",
+"lv": "C2",
+"ipa": [
+"~ˈdiˈdiˈtiˈti"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "d6",
+"lv": "C2",
+"ipa": [
+"~ˈdiˈdiˈtiˈti"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "d8",
+"lv": "C2",
+"ipa": [
+"~ˈdiˈdiˈtiˈti"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "dappled",
+"lv": "C2",
+"ipa": [
+"~ˈdæpəld"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "darknet",
+"lv": "C2",
+"ipa": [
+"~ˈdɑɹkˌnɛt"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "dauphine",
+"lv": "C2",
+"ipa": [
+"~ˈdɔfaɪn"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "deactivation",
+"lv": "C2",
+"ipa": [
+"~diˌæktɪˈveɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "deadman",
+"lv": "C2",
+"ipa": [
+"~ˈdɛdmən"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -3148,6 +5909,17 @@
 "rec": false
 },
 {
+"w": "debutant",
+"lv": "C2",
+"ipa": [
+"~ˈdɛbjutənt"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "decanter",
 "lv": "C2",
 "ipa": [
@@ -3155,6 +5927,39 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "declassification",
+"lv": "C2",
+"ipa": [
+"~diˌklæsɪfɪˈkeɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "decolonization",
+"lv": "C2",
+"ipa": [
+"~diˌkɑlənəˈzeɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "defenceman",
+"lv": "C2",
+"ipa": [
+"~dɪˈfɛnsmən"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -3170,6 +5975,17 @@
 "rec": false
 },
 {
+"w": "delegitimize",
+"lv": "C2",
+"ipa": [
+"~dɪˈlɛdʒətəˌmaɪz"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "deliciousness",
 "lv": "C2",
 "ipa": [
@@ -3177,6 +5993,50 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "deltoid",
+"lv": "C2",
+"ipa": [
+"~ˈdɛltɔɪd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "dendrite",
+"lv": "C2",
+"ipa": [
+"~ˈdɛnˌdɹaɪt"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "denigration",
+"lv": "C2",
+"ipa": [
+"~ˌdɛnɪˈɡɹeɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "desensitization",
+"lv": "C2",
+"ipa": [
+"~dɪˌsɛnsətɪˈzeɪʃən"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -3193,6 +6053,28 @@
 "rec": false
 },
 {
+"w": "destructor",
+"lv": "C2",
+"ipa": [
+"~dɪˈstɹʌktɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "dickwad",
+"lv": "C2",
+"ipa": [
+"~ˈdɪˌkwɑd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "diffuse",
 "lv": "C2",
 "ipa": [
@@ -3201,6 +6083,39 @@
 ],
 "r": [
 "омограф"
+],
+"rec": false
+},
+{
+"w": "digitization",
+"lv": "C2",
+"ipa": [
+"~ˌdɪdʒətəˈzeɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "dirham",
+"lv": "C2",
+"ipa": [
+"~ˈdɝəm"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "disambiguation",
+"lv": "C2",
+"ipa": [
+"~dɪˌsæmbɪˈɡweɪʃən"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -3223,6 +6138,17 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "discriminant",
+"lv": "C2",
+"ipa": [
+"~dɪˈskɹɪmənənt"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -3260,6 +6186,61 @@
 "rec": false
 },
 {
+"w": "ditzy",
+"lv": "C2",
+"ipa": [
+"~ˈdɪtsi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "doorstop",
+"lv": "C2",
+"ipa": [
+"~ˈduɹˌstɑp"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "dozy",
+"lv": "C2",
+"ipa": [
+"~ˈdoʊzi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "draughtsman",
+"lv": "C2",
+"ipa": [
+"~ˈdɹɔtsmən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "dreamcatcher",
+"lv": "C2",
+"ipa": [
+"~ˈdɹimˌkætʃɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "dredger",
 "lv": "C2",
 "ipa": [
@@ -3282,6 +6263,116 @@
 "rec": false
 },
 {
+"w": "dyspepsia",
+"lv": "C2",
+"ipa": [
+"~dɪˈspɛpsiə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "dystonia",
+"lv": "C2",
+"ipa": [
+"~dɪˈstoʊniə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "easternmost",
+"lv": "C2",
+"ipa": [
+"~ˈistɚnmoʊst"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "echocardiography",
+"lv": "C2",
+"ipa": [
+"~ˌɛkoʊˈkɑɹdioʊˌɡɹæfi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "ectoderm",
+"lv": "C2",
+"ipa": [
+"~ˈɛktoʊˌdɝm"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "ectopic",
+"lv": "C2",
+"ipa": [
+"~ɛkˈtɑpɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "electrochemistry",
+"lv": "C2",
+"ipa": [
+"~ɪˌlɛktɹoʊˈkɛmɪstɹi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "electronica",
+"lv": "C2",
+"ipa": [
+"~ɪˌlɛkˈtɹɑnɪkə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "electrophysiological",
+"lv": "C2",
+"ipa": [
+"~ɪˌlɛktɹoʊˌfaɪzɪˈlɑdʒɪkəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "emotionality",
+"lv": "C2",
+"ipa": [
+"~ɪˌmoʊʃəˈnæləti"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "emotionless",
 "lv": "C2",
 "ipa": [
@@ -3293,6 +6384,28 @@
 "rec": false
 },
 {
+"w": "endotoxin",
+"lv": "C2",
+"ipa": [
+"~ˌɛndoʊˈtɑksɪn"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "enneagram",
+"lv": "C2",
+"ipa": [
+"~ɛˈniɡɹəm"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "enthronement",
 "lv": "C2",
 "ipa": [
@@ -3300,6 +6413,127 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "entomological",
+"lv": "C2",
+"ipa": [
+"~ˌɛntəməˈlɑdʒɪkəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "equilateral",
+"lv": "C2",
+"ipa": [
+"~ˌikwəˈlætɚəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "estrogenic",
+"lv": "C2",
+"ipa": [
+"~ˌɛstɹəˈdʒɛnɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "ethnographer",
+"lv": "C2",
+"ipa": [
+"~ɛθˈnɑɡɹəfɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "ethnological",
+"lv": "C2",
+"ipa": [
+"~ˌɛθnəˈlɑdʒɪkəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "ethnomusicology",
+"lv": "C2",
+"ipa": [
+"~ˌɛθnoʊˌmjuzɪˈkɑlədʒi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "eucharistic",
+"lv": "C2",
+"ipa": [
+"~ˌjukəˈɹɪstɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "eukaryotic",
+"lv": "C2",
+"ipa": [
+"~ˌjukəɹiˈɑtɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "eutrophication",
+"lv": "C2",
+"ipa": [
+"~ˌjutɹoʊfəˈkeɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "evangelization",
+"lv": "C2",
+"ipa": [
+"~ɪˌvændʒələˈzeɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "evisceration",
+"lv": "C2",
+"ipa": [
+"~ɪˌvɪsɚˈeɪʃən"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -3326,6 +6560,17 @@
 "rec": false
 },
 {
+"w": "excitatory",
+"lv": "C2",
+"ipa": [
+"~ɛkˈsteɪtɚi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "exoticism",
 "lv": "C2",
 "ipa": [
@@ -3348,6 +6593,83 @@
 "rec": false
 },
 {
+"w": "extemporaneous",
+"lv": "C2",
+"ipa": [
+"~ɪkˌstɛmpɚˈeɪniəs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "extensor",
+"lv": "C2",
+"ipa": [
+"~ɪkˈstɛnsɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "extramural",
+"lv": "C2",
+"ipa": [
+"~ˌɛkstɹəˈmjʊɹəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "fajr",
+"lv": "C2",
+"ipa": [
+"~ˈfɑdʒɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "familiarization",
+"lv": "C2",
+"ipa": [
+"~fəˌmɪliəɹəˈzeɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "fanservice",
+"lv": "C2",
+"ipa": [
+"~ˈfænsɚvɪs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "fantasist",
+"lv": "C2",
+"ipa": [
+"~ˈfæntəsɪst"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "faultless",
 "lv": "C2",
 "ipa": [
@@ -3355,6 +6677,17 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "favouritism",
+"lv": "C2",
+"ipa": [
+"~fəˈvʊɹɪˌtɪzəm"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -3381,6 +6714,28 @@
 "rec": false
 },
 {
+"w": "featurette",
+"lv": "C2",
+"ipa": [
+"~ˈfitʃɚɛt"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "femtosecond",
+"lv": "C2",
+"ipa": [
+"~fɛmˈtoʊsɛkənd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "ferment",
 "lv": "C2",
 "ipa": [
@@ -3389,6 +6744,61 @@
 ],
 "r": [
 "омограф"
+],
+"rec": false
+},
+{
+"w": "fibreglass",
+"lv": "C2",
+"ipa": [
+"~ˈfaɪbɹˌɡlæs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "fibrinogen",
+"lv": "C2",
+"ipa": [
+"~ˈfaɪbɹɪnədʒən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "fibro",
+"lv": "C2",
+"ipa": [
+"~ˈfaɪbɹoʊ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "fiddlesticks",
+"lv": "C2",
+"ipa": [
+"~ˈfɪdəlˌstɪks"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "filmography",
+"lv": "C2",
+"ipa": [
+"~fɪlˈmɑɡɹəfi"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -3415,6 +6825,28 @@
 "rec": false
 },
 {
+"w": "firebox",
+"lv": "C2",
+"ipa": [
+"~ˈfaɪɚˌbɑks"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "firewire",
+"lv": "C2",
+"ipa": [
+"~ˈfaɪɚˌwaɪɹ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "firewood",
 "lv": "C2",
 "ipa": [
@@ -3423,6 +6855,61 @@
 ],
 "r": [
 "омограф"
+],
+"rec": false
+},
+{
+"w": "fishbone",
+"lv": "C2",
+"ipa": [
+"~ˈfɪʃˌboʊn"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "flambeau",
+"lv": "C2",
+"ipa": [
+"~flæmˈboʊ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "flatbread",
+"lv": "C2",
+"ipa": [
+"~ˈflætˌbɹɛd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "flatscreen",
+"lv": "C2",
+"ipa": [
+"~ˈflætˌskɹin"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "fluence",
+"lv": "C2",
+"ipa": [
+"~ˈfluəns"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -3449,6 +6936,17 @@
 "rec": false
 },
 {
+"w": "folkloric",
+"lv": "C2",
+"ipa": [
+"~foʊˈklɔɹɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "fondling",
 "lv": "C2",
 "ipa": [
@@ -3457,6 +6955,17 @@
 ],
 "r": [
 "омограф"
+],
+"rec": false
+},
+{
+"w": "footsie",
+"lv": "C2",
+"ipa": [
+"~ˈfutsi"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -3473,6 +6982,61 @@
 "rec": false
 },
 {
+"w": "formalin",
+"lv": "C2",
+"ipa": [
+"~ˈfɔɹməlɪn"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "formwork",
+"lv": "C2",
+"ipa": [
+"~ˈfɔɹmˌwɝk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "fountainhead",
+"lv": "C2",
+"ipa": [
+"~ˈfaʊntənˌhɛd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "franchisor",
+"lv": "C2",
+"ipa": [
+"~ˈfɹænˌtʃaɪzɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "freewheel",
+"lv": "C2",
+"ipa": [
+"~ˈfɹiˌwil"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "fretless",
 "lv": "C2",
 "ipa": [
@@ -3484,6 +7048,226 @@
 "rec": false
 },
 {
+"w": "frictional",
+"lv": "C2",
+"ipa": [
+"~ˈfɹɪkʃənəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "functor",
+"lv": "C2",
+"ipa": [
+"~ˈfʌŋktɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "funicular",
+"lv": "C2",
+"ipa": [
+"~ˈfjunɪkjəlɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "fusiform",
+"lv": "C2",
+"ipa": [
+"~ˈfjuzɪfɔɹm"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "gamification",
+"lv": "C2",
+"ipa": [
+"~ˌɡæməfəˈkeɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "gannet",
+"lv": "C2",
+"ipa": [
+"~ˈɡænət"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "gasworks",
+"lv": "C2",
+"ipa": [
+"~ˈɡæˌswɝks"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "gata",
+"lv": "C2",
+"ipa": [
+"~ˈɡɑtə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "gatehouse",
+"lv": "C2",
+"ipa": [
+"~ˈɡeɪtˌhaʊs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "gcd",
+"lv": "C2",
+"ipa": [
+"~ˌɡiˈdi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "genealogist",
+"lv": "C2",
+"ipa": [
+"~ˌdʒiniˈælədʒɪst"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "genitourinary",
+"lv": "C2",
+"ipa": [
+"~ˌdʒɛnɪˈtʊɹɪˌnɛɹi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "geocaching",
+"lv": "C2",
+"ipa": [
+"~dʒiˈɑkɪŋ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "geolocation",
+"lv": "C2",
+"ipa": [
+"~ˌdʒiəloʊˈkeɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "geophysicist",
+"lv": "C2",
+"ipa": [
+"~ˌdʒioʊˈfɪsɪst"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "geophysics",
+"lv": "C2",
+"ipa": [
+"~ˌdʒioʊˈfɪsɪks"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "geospatial",
+"lv": "C2",
+"ipa": [
+"~ˌdʒioʊˈspeɪʃəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "geostationary",
+"lv": "C2",
+"ipa": [
+"~ˌdʒioʊˈsteɪʃəˌnɛɹi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "geosynchronous",
+"lv": "C2",
+"ipa": [
+"~ˌdʒioʊˈsɪntʃɹənəs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "geta",
+"lv": "C2",
+"ipa": [
+"~ˈɡɛtə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "ghosting",
 "lv": "C2",
 "ipa": [
@@ -3491,6 +7275,50 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "ghostwriter",
+"lv": "C2",
+"ipa": [
+"~ˈɡɑˌstɹaɪtɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "ginkgo",
+"lv": "C2",
+"ipa": [
+"~ˈɡɪŋkɡoʊ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "gladiatorial",
+"lv": "C2",
+"ipa": [
+"~ˌɡleɪdiəˈtɔɹiəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "glioblastoma",
+"lv": "C2",
+"ipa": [
+"~ˌɡlaɪoʊˌblæˈstoʊmə"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -3517,6 +7345,28 @@
 "rec": false
 },
 {
+"w": "glycoprotein",
+"lv": "C2",
+"ipa": [
+"~ˌɡlaɪkoʊˈpɹoʊtin"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "gobsmacked",
+"lv": "C2",
+"ipa": [
+"~ˈɡɑbˌsmækt"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "grammatically",
 "lv": "C2",
 "ipa": [
@@ -3524,6 +7374,39 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "gramps",
+"lv": "C2",
+"ipa": [
+"~ˈɡɹæmps"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "greengrocer",
+"lv": "C2",
+"ipa": [
+"~ˈɡɹinɡɹoʊsɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "grep",
+"lv": "C2",
+"ipa": [
+"~ˈɡɹɛp"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -3539,6 +7422,105 @@
 "rec": false
 },
 {
+"w": "guar",
+"lv": "C2",
+"ipa": [
+"~ˈɡɑɹ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "hairpiece",
+"lv": "C2",
+"ipa": [
+"~ˈhɛɹpis"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "hame",
+"lv": "C2",
+"ipa": [
+"~ˈheɪm"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "hammerhead",
+"lv": "C2",
+"ipa": [
+"~ˈhæmɚˌhɛd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "hamza",
+"lv": "C2",
+"ipa": [
+"~ˈhæmzə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "handbrake",
+"lv": "C2",
+"ipa": [
+"~ˈhændˌbɹeɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "haplogroup",
+"lv": "C2",
+"ipa": [
+"~ˈhæpləˌɡɹup"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "hardstyle",
+"lv": "C2",
+"ipa": [
+"~ˈhɑɹdˌstaɪl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "headcanon",
+"lv": "C2",
+"ipa": [
+"~ˈhɛdkənɑn"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "headhunting",
 "lv": "C2",
 "ipa": [
@@ -3546,6 +7528,50 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "headstock",
+"lv": "C2",
+"ipa": [
+"~ˈhɛdˌstɑk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "heartworm",
+"lv": "C2",
+"ipa": [
+"~ˈhɑɹˌtwɝm"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "hematologic",
+"lv": "C2",
+"ipa": [
+"~ˌhimətəˈlɑdʒɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "hemolysis",
+"lv": "C2",
+"ipa": [
+"~ˌhiməˈlɪsɪs"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -3561,6 +7587,28 @@
 "rec": false
 },
 {
+"w": "herdsman",
+"lv": "C2",
+"ipa": [
+"~ˈhɝdzmən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "herringbone",
+"lv": "C2",
+"ipa": [
+"~ˈhɛɹɪŋˌboʊn"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "hierarchically",
 "lv": "C2",
 "ipa": [
@@ -3568,6 +7616,28 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "highwayman",
+"lv": "C2",
+"ipa": [
+"~ˈhaɪˌweɪmən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "histocompatibility",
+"lv": "C2",
+"ipa": [
+"~ˌhɪstoʊkəmˈpætɪbli"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -3594,6 +7664,61 @@
 "rec": false
 },
 {
+"w": "holography",
+"lv": "C2",
+"ipa": [
+"~həˈlɑɡɹəfi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "holomorphic",
+"lv": "C2",
+"ipa": [
+"~ˌhɑləˈmɔɹfɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "homomorphism",
+"lv": "C2",
+"ipa": [
+"~ˌhoʊmoʊˈmɔɹfɪzəm"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "horcrux",
+"lv": "C2",
+"ipa": [
+"~ˈhɔɹkɹəks"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "horsehair",
+"lv": "C2",
+"ipa": [
+"~ˈhɔɹsˌhɛɹ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "horseless",
 "lv": "C2",
 "ipa": [
@@ -3601,6 +7726,17 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "hothead",
+"lv": "C2",
+"ipa": [
+"~ˈhɑθid"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -3616,6 +7752,204 @@
 "rec": false
 },
 {
+"w": "humeral",
+"lv": "C2",
+"ipa": [
+"~ˈhjumɚəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "hundredfold",
+"lv": "C2",
+"ipa": [
+"~ˈhʌndɹɪdˌfoʊld"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "hydrodynamic",
+"lv": "C2",
+"ipa": [
+"~ˌhaɪdɹoʊdaɪˈnæmɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "hydrodynamics",
+"lv": "C2",
+"ipa": [
+"~ˌhaɪdɹoʊdaɪˈnæmɪks"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "hydroelectricity",
+"lv": "C2",
+"ipa": [
+"~ˌhaɪdɹoʊɪˌlɛktɹɪˈkɪsti"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "hydrogeology",
+"lv": "C2",
+"ipa": [
+"~ˌhaɪdɹoʊˈdʒɛlədʒi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "hydrological",
+"lv": "C2",
+"ipa": [
+"~ˌhaɪdɹəˈlɑdʒɪkəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "hydrology",
+"lv": "C2",
+"ipa": [
+"~haɪˈdɹɑlədʒi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "hydroxyl",
+"lv": "C2",
+"ipa": [
+"~ˈhaɪˌdɹɑksɪl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "hyperglycemia",
+"lv": "C2",
+"ipa": [
+"~ˌhaɪpɚɡlaɪˈsimiə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "hyperthyroidism",
+"lv": "C2",
+"ipa": [
+"~ˌhaɪpɚθaɪˈɹɔɪdɪzəm"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "hyperventilation",
+"lv": "C2",
+"ipa": [
+"~ˌhaɪpɚˌvɛntəˈleɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "hypochlorite",
+"lv": "C2",
+"ipa": [
+"~ˌhaɪpəˈklɔɹət"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "hypothermic",
+"lv": "C2",
+"ipa": [
+"~ˌhaɪpoʊˈθɝmɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "hypoxic",
+"lv": "C2",
+"ipa": [
+"~haɪˈpɑksɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "iconographic",
+"lv": "C2",
+"ipa": [
+"~ˌaɪkənəˈɡɹæfɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "idealization",
+"lv": "C2",
+"ipa": [
+"~ˌaɪdiələˈzeɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "ileum",
+"lv": "C2",
+"ipa": [
+"~ˌɪˈlum"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "ilium",
 "lv": "C2",
 "ipa": [
@@ -3623,6 +7957,39 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "immobilization",
+"lv": "C2",
+"ipa": [
+"~ˌɪmoʊbəlɪˈzeɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "immunoglobulin",
+"lv": "C2",
+"ipa": [
+"~ˌɪmjunoʊˈɡlɑbjulɪn"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "immutability",
+"lv": "C2",
+"ipa": [
+"~ˌɪmjutəˈbɪlɪti"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -3660,6 +8027,61 @@
 "rec": false
 },
 {
+"w": "incomprehension",
+"lv": "C2",
+"ipa": [
+"~ˌɪŋˌkɑmpɹəˈhɛnʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "inconsiderable",
+"lv": "C2",
+"ipa": [
+"~ˌɪnkənˈsɪdɚəbəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "inconsolable",
+"lv": "C2",
+"ipa": [
+"~ˌɪnˈkɑnsələbəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "inconstant",
+"lv": "C2",
+"ipa": [
+"~ˌɪnˈkɑnstənt"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "incorruptible",
+"lv": "C2",
+"ipa": [
+"~ˌɪnkɚˈʌptəbəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "indecently",
 "lv": "C2",
 "ipa": [
@@ -3667,6 +8089,138 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "indescribably",
+"lv": "C2",
+"ipa": [
+"~ˌɪndɪˈskɹaɪbəli"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "indeterminacy",
+"lv": "C2",
+"ipa": [
+"~ˌɪndəˈtɝmɪnəsi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "indisposed",
+"lv": "C2",
+"ipa": [
+"~ˌɪndɪˈspoʊzd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "inexpressible",
+"lv": "C2",
+"ipa": [
+"~ˌɪnɪkˈspɹɛsəbəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "inflectional",
+"lv": "C2",
+"ipa": [
+"~ˌɪnˈflɛkʃənəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "infrasound",
+"lv": "C2",
+"ipa": [
+"~ˌɪnˈfɹæˌsaʊnd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "inhomogeneous",
+"lv": "C2",
+"ipa": [
+"~ˌɪnˌhoʊmoʊˈdʒɛniəs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "initialization",
+"lv": "C2",
+"ipa": [
+"~ˌɪˌnɪʃələˈzeɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "insecticidal",
+"lv": "C2",
+"ipa": [
+"~ˌɪnˈsɛktəsɪdəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "insincerity",
+"lv": "C2",
+"ipa": [
+"~ˌɪnsɪnˈsɛɹɪti"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "intentionality",
+"lv": "C2",
+"ipa": [
+"~ˌɪnˌtɛnʃəˈnælɪti"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "interchangeability",
+"lv": "C2",
+"ipa": [
+"~ˌɪntɚˌtʃændʒəˈbɪlɪti"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -3715,6 +8269,17 @@
 "rec": false
 },
 {
+"w": "interoperability",
+"lv": "C2",
+"ipa": [
+"~ˌɪntəɹəpɚəˈbɪlɪti"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "intervertebral",
 "lv": "C2",
 "ipa": [
@@ -3722,6 +8287,149 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "intramolecular",
+"lv": "C2",
+"ipa": [
+"~ˌɪntɹəməˈlɛkjəlɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "intramuscular",
+"lv": "C2",
+"ipa": [
+"~ˌɪntɹəˈmʌskjəlɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "intravascular",
+"lv": "C2",
+"ipa": [
+"~ˌɪntɹəˈvæskjəlɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "invalidity",
+"lv": "C2",
+"ipa": [
+"~ˌɪnvəˈlɪdəti"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "ironworks",
+"lv": "C2",
+"ipa": [
+"~ˈaɪɚnˌwɝks"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "isha",
+"lv": "C2",
+"ipa": [
+"~ˈɪʃə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "isotherm",
+"lv": "C2",
+"ipa": [
+"~ˈaɪsəˌθɝm"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "jacaranda",
+"lv": "C2",
+"ipa": [
+"~ˌdʒækɚˈɑndə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "jailbird",
+"lv": "C2",
+"ipa": [
+"~ˈdʒeɪlˌbɝd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "jamboree",
+"lv": "C2",
+"ipa": [
+"~ˌdʒæmbɔˈɹi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "jizya",
+"lv": "C2",
+"ipa": [
+"~ˈdʒɪzjə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "judoka",
+"lv": "C2",
+"ipa": [
+"~juˈdoʊkə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "kanaka",
+"lv": "C2",
+"ipa": [
+"~kəˈnɑkə"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -3737,6 +8445,61 @@
 "rec": false
 },
 {
+"w": "karyotype",
+"lv": "C2",
+"ipa": [
+"~ˈkɛɹiəˌtaɪp"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "kava",
+"lv": "C2",
+"ipa": [
+"~ˈkɑvə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "ked",
+"lv": "C2",
+"ipa": [
+"~ˈkɛd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "keirin",
+"lv": "C2",
+"ipa": [
+"~ˈkɪɹɪn"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "kendo",
+"lv": "C2",
+"ipa": [
+"~ˈkɛndoʊ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "keyboardist",
 "lv": "C2",
 "ipa": [
@@ -3744,6 +8507,171 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "keyring",
+"lv": "C2",
+"ipa": [
+"~ˈkiɹɪŋ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "kickboxer",
+"lv": "C2",
+"ipa": [
+"~ˈkɪkˌbɑksɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "kinfolk",
+"lv": "C2",
+"ipa": [
+"~ˈkɪnˌfoʊk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "kiwifruit",
+"lv": "C2",
+"ipa": [
+"~kɪˈwɪfɹut"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "kleptocracy",
+"lv": "C2",
+"ipa": [
+"~ˌklɛptəˈkɹæsi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "knotweed",
+"lv": "C2",
+"ipa": [
+"~ˈnɑˌtwid"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "kobold",
+"lv": "C2",
+"ipa": [
+"~ˈkɑboʊld"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "kumari",
+"lv": "C2",
+"ipa": [
+"~kuˈmɑɹi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "kurta",
+"lv": "C2",
+"ipa": [
+"~ˈkɝtə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "kuru",
+"lv": "C2",
+"ipa": [
+"~ˈkʊɹu"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "laika",
+"lv": "C2",
+"ipa": [
+"~ˈleɪkə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "laksa",
+"lv": "C2",
+"ipa": [
+"~ˈlæksə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "lambskin",
+"lv": "C2",
+"ipa": [
+"~ˈlæmskɪn"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "lari",
+"lv": "C2",
+"ipa": [
+"~ˈlɑɹi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "laserdisc",
+"lv": "C2",
+"ipa": [
+"~ləˈsɝdɪsk"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -3756,6 +8684,94 @@
 ],
 "r": [
 "омограф"
+],
+"rec": false
+},
+{
+"w": "lcm",
+"lv": "C2",
+"ipa": [
+"~ˈliˈsiˈɛm"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "lebensraum",
+"lv": "C2",
+"ipa": [
+"~ləˈbɛnsɹaʊm"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "lectin",
+"lv": "C2",
+"ipa": [
+"~ˈlɛktɪn"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "lectionary",
+"lv": "C2",
+"ipa": [
+"~ˈlɛkʃəˌnɛɹi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "legitimation",
+"lv": "C2",
+"ipa": [
+"~ˌlɛdʒətəˈmeɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "lemongrass",
+"lv": "C2",
+"ipa": [
+"~ləˈmɑŋɡɹəs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "leptospirosis",
+"lv": "C2",
+"ipa": [
+"~ˌlɛptəˈspɪɹəsɪs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "letterbox",
+"lv": "C2",
+"ipa": [
+"~ˈlɛtɚˌbɑks"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -3782,6 +8798,39 @@
 "rec": false
 },
 {
+"w": "lightspeed",
+"lv": "C2",
+"ipa": [
+"~ˈlaɪtˌspid"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "lipophilic",
+"lv": "C2",
+"ipa": [
+"~ˌlɪpəˈfɪlɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "liquified",
+"lv": "C2",
+"ipa": [
+"~ˈlɪkwəˌfaɪd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "literalism",
 "lv": "C2",
 "ipa": [
@@ -3789,6 +8838,39 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "lithosphere",
+"lv": "C2",
+"ipa": [
+"~ˈlɪθəsˌfɪɹ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "lockjaw",
+"lv": "C2",
+"ipa": [
+"~ˈlɑkˌdʒɔ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "longshoreman",
+"lv": "C2",
+"ipa": [
+"~ˈlɔŋˈʃɔɹmən"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -3804,6 +8886,127 @@
 "rec": false
 },
 {
+"w": "lowrider",
+"lv": "C2",
+"ipa": [
+"~ˈlɔɹɪdɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "luminosity",
+"lv": "C2",
+"ipa": [
+"~ˌluməˈnɑsəti"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "lymphedema",
+"lv": "C2",
+"ipa": [
+"~ˌlɪmfəˈdimə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "madwoman",
+"lv": "C2",
+"ipa": [
+"~ˈmædwʊmən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "maghrib",
+"lv": "C2",
+"ipa": [
+"~ˈmæɡɹɪb"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "magmatic",
+"lv": "C2",
+"ipa": [
+"~mæɡˈmætɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "magnon",
+"lv": "C2",
+"ipa": [
+"~ˈmæɡnən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "maidenhead",
+"lv": "C2",
+"ipa": [
+"~ˈmeɪdənˌhɛd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "maiko",
+"lv": "C2",
+"ipa": [
+"~ˈmeɪkoʊ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "malthouse",
+"lv": "C2",
+"ipa": [
+"~ˈmæltˌhaʊs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "manju",
+"lv": "C2",
+"ipa": [
+"~ˈmændʒu"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "marathoner",
 "lv": "C2",
 "ipa": [
@@ -3811,6 +9014,28 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "marquetry",
+"lv": "C2",
+"ipa": [
+"~ˈmɑɹkwətɹi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "masturbator",
+"lv": "C2",
+"ipa": [
+"~ˈmæstɚˌbeɪtɚ"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -3848,6 +9073,17 @@
 "rec": false
 },
 {
+"w": "mayfly",
+"lv": "C2",
+"ipa": [
+"~ˈmeɪˌflaɪ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "meekness",
 "lv": "C2",
 "ipa": [
@@ -3859,6 +9095,61 @@
 "rec": false
 },
 {
+"w": "megacity",
+"lv": "C2",
+"ipa": [
+"~məˈɡæsəti"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "megalodon",
+"lv": "C2",
+"ipa": [
+"~ˌmɛɡəˈloʊdən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "megapixel",
+"lv": "C2",
+"ipa": [
+"~ˌmɛɡəˈpɪksəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "melancholia",
+"lv": "C2",
+"ipa": [
+"~ˌmɛlənˈkoʊliə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "meningococcal",
+"lv": "C2",
+"ipa": [
+"~ˌmɛnɪŋˈɡɑkəkəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "mentalist",
 "lv": "C2",
 "ipa": [
@@ -3866,6 +9157,149 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "meritocratic",
+"lv": "C2",
+"ipa": [
+"~ˌmɛɹətəˈkɹætɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "mesoderm",
+"lv": "C2",
+"ipa": [
+"~ˈmɛsəˌdɝm"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "metalhead",
+"lv": "C2",
+"ipa": [
+"~ˈmɛtəlˌhɛd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "metastable",
+"lv": "C2",
+"ipa": [
+"~məˈtæstəbəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "microbiological",
+"lv": "C2",
+"ipa": [
+"~ˌmaɪkɹoʊbiˈɑlədʒɪkəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "microbiome",
+"lv": "C2",
+"ipa": [
+"~ˌmaɪkɹoʊbiˈoʊm"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "microflora",
+"lv": "C2",
+"ipa": [
+"~ˌmaɪkɹoʊˈflɔɹə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "microsecond",
+"lv": "C2",
+"ipa": [
+"~ˈmaɪkɹoʊˌsɛkənd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "microsurgery",
+"lv": "C2",
+"ipa": [
+"~ˈmaɪˌkɹoʊˈsɝdʒi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "midbrain",
+"lv": "C2",
+"ipa": [
+"~ˈmɪdˌbɹeɪn"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "milord",
+"lv": "C2",
+"ipa": [
+"~ˈmaɪlɚd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "mineralogical",
+"lv": "C2",
+"ipa": [
+"~ˌmɪnɚəˈlɑdʒɪkəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "minibar",
+"lv": "C2",
+"ipa": [
+"~ˈmɪniˌbɑɹ"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -3893,6 +9327,28 @@
 "rec": false
 },
 {
+"w": "misogynistic",
+"lv": "C2",
+"ipa": [
+"~ˌmɪsoʊdʒɪˈnɪstɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "moa",
+"lv": "C2",
+"ipa": [
+"~ˈmoʊə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "mobbing",
 "lv": "C2",
 "ipa": [
@@ -3900,6 +9356,50 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "modularity",
+"lv": "C2",
+"ipa": [
+"~ˌmɑdʒəˈlɛɹəti"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "moneybags",
+"lv": "C2",
+"ipa": [
+"~ˈmʌniˌbæɡz"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "monosyllabic",
+"lv": "C2",
+"ipa": [
+"~ˌmɑnoʊsɪˈlæbɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "moonbase",
+"lv": "C2",
+"ipa": [
+"~ˈmunˌbeɪs"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -3949,6 +9449,61 @@
 "rec": false
 },
 {
+"w": "motherfuck",
+"lv": "C2",
+"ipa": [
+"~ˈmʌðɚˌfʌk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "motorsport",
+"lv": "C2",
+"ipa": [
+"~ˈmoʊtɚˌspɔɹt"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "mouthguard",
+"lv": "C2",
+"ipa": [
+"~ˈmaʊθˌɡɑɹd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "mujahid",
+"lv": "C2",
+"ipa": [
+"~ˈmjudʒəˌhɪd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "mukti",
+"lv": "C2",
+"ipa": [
+"~ˈmukti"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "multicellular",
 "lv": "C2",
 "ipa": [
@@ -3993,6 +9548,39 @@
 "rec": false
 },
 {
+"w": "musicology",
+"lv": "C2",
+"ipa": [
+"~ˌmjuzɪˈkɑlədʒi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "myoglobin",
+"lv": "C2",
+"ipa": [
+"~ˌmaɪəˈɡloʊbɪn"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "myopathy",
+"lv": "C2",
+"ipa": [
+"~ˌmaɪoʊˈpæθi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "nakedness",
 "lv": "C2",
 "ipa": [
@@ -4000,6 +9588,226 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "nanoparticle",
+"lv": "C2",
+"ipa": [
+"~ˌnænoʊˈpɑɹtɪkəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "nanotube",
+"lv": "C2",
+"ipa": [
+"~ˈnænəˌtub"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "nationalisation",
+"lv": "C2",
+"ipa": [
+"~ˌnæʃənəlɪˈzeɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "naturopathy",
+"lv": "C2",
+"ipa": [
+"~ˌneɪtʃəˈɹɑpəθi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "neem",
+"lv": "C2",
+"ipa": [
+"~ˈnim"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "nephropathy",
+"lv": "C2",
+"ipa": [
+"~ˌnɛfɹoʊˈpæθi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "netbook",
+"lv": "C2",
+"ipa": [
+"~ˈnɛtˌbʊk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "neuralgia",
+"lv": "C2",
+"ipa": [
+"~ˌnʊˈɹældʒiə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "neurodegeneration",
+"lv": "C2",
+"ipa": [
+"~ˌnʊɹoʊdidʒəˈnɛɹiən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "neurodegenerative",
+"lv": "C2",
+"ipa": [
+"~ˌnʊɹoʊdidʒəˈnɛɹɪtɪv"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "neurodevelopmental",
+"lv": "C2",
+"ipa": [
+"~ˌnʊɹoʊˌdɛvəˈlɑpmənt"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "neurogenesis",
+"lv": "C2",
+"ipa": [
+"~ˌnʊɹoʊdʒəˈnisɪs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "neurophysiology",
+"lv": "C2",
+"ipa": [
+"~ˌnʊɹoʊˌfɪziˈɑlədʒi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "neuroplasticity",
+"lv": "C2",
+"ipa": [
+"~ˌnʊɹoʊˌplæˈstɪsɪti"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "neurosurgical",
+"lv": "C2",
+"ipa": [
+"~ˌnʊɹoʊˈsɝdʒɪkəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "neurotransmitter",
+"lv": "C2",
+"ipa": [
+"~ˌnʊɹoʊˈtɹænzmɪt"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "newsagent",
+"lv": "C2",
+"ipa": [
+"~ˈnuzɪdʒənt"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "newsfeed",
+"lv": "C2",
+"ipa": [
+"~ˈnuzˌfid"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "nightcrawler",
+"lv": "C2",
+"ipa": [
+"~ˈnaɪtˌkɹɔlɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "nihilistic",
+"lv": "C2",
+"ipa": [
+"~ˌnɪhɪˈlɪstɪk"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -4015,6 +9823,17 @@
 "rec": false
 },
 {
+"w": "noncommutative",
+"lv": "C2",
+"ipa": [
+"~nɑnˈkɑmjuˌteɪtɪv"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "nonsteroidal",
 "lv": "C2",
 "ipa": [
@@ -4022,6 +9841,61 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "nori",
+"lv": "C2",
+"ipa": [
+"~ˈnɔɹi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "norovirus",
+"lv": "C2",
+"ipa": [
+"~ˌnɔɹoʊˈvaɪɹəs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "noughties",
+"lv": "C2",
+"ipa": [
+"~ˈnʌftiz"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "numeracy",
+"lv": "C2",
+"ipa": [
+"~ˈnumɚəsi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "nursemaid",
+"lv": "C2",
+"ipa": [
+"~ˈnɝˌsmeɪd"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -4037,6 +9911,28 @@
 "rec": false
 },
 {
+"w": "officious",
+"lv": "C2",
+"ipa": [
+"~əˈfɪʃəs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "oligarchic",
+"lv": "C2",
+"ipa": [
+"~ˌɑlɪˈɡɑɹkɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "onboarding",
 "lv": "C2",
 "ipa": [
@@ -4044,6 +9940,17 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "orangery",
+"lv": "C2",
+"ipa": [
+"~ˈɔɹəndʒɚi"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -4059,6 +9966,50 @@
 "rec": false
 },
 {
+"w": "orienteering",
+"lv": "C2",
+"ipa": [
+"~ˈɔɹiənˈtɪɹɪŋ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "orogeny",
+"lv": "C2",
+"ipa": [
+"~ɔˈɹɑdʒəni"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "osteogenesis",
+"lv": "C2",
+"ipa": [
+"~ˌɑstioʊˈdʒɛnəsɪs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "osteopathy",
+"lv": "C2",
+"ipa": [
+"~ˌɑstioʊˈpæθi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "outbuilding",
 "lv": "C2",
 "ipa": [
@@ -4066,6 +10017,105 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "oxtail",
+"lv": "C2",
+"ipa": [
+"~ɑkˈsteɪl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "oxygenation",
+"lv": "C2",
+"ipa": [
+"~ˌɑksɪdʒəˈneɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "palaver",
+"lv": "C2",
+"ipa": [
+"~ˈpæləvɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "paleontological",
+"lv": "C2",
+"ipa": [
+"~ˌpeɪlioʊntəˈlɑdʒɪkəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "palmar",
+"lv": "C2",
+"ipa": [
+"~ˈpælmɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "pancreatitis",
+"lv": "C2",
+"ipa": [
+"~ˌpænkɹiˈætɪtɪs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "papillomavirus",
+"lv": "C2",
+"ipa": [
+"~ˌpæpəloʊˈmeɪvɚəs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "papist",
+"lv": "C2",
+"ipa": [
+"~ˈpæpɪst"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "parachutist",
+"lv": "C2",
+"ipa": [
+"~pɚəˈtʃutɪst"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -4081,6 +10131,72 @@
 "rec": false
 },
 {
+"w": "parapsychology",
+"lv": "C2",
+"ipa": [
+"~ˌpæɹəpˈsaɪkəˈlɑdʒi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "parenteral",
+"lv": "C2",
+"ipa": [
+"~pɚˈɛntɚəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "parodic",
+"lv": "C2",
+"ipa": [
+"~pɚˈɑdɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "parrotfish",
+"lv": "C2",
+"ipa": [
+"~ˈpɛɹətˌfɪʃ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "passcode",
+"lv": "C2",
+"ipa": [
+"~pɑˈskoʊdi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "patisserie",
+"lv": "C2",
+"ipa": [
+"~pəˈtɪsɚi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "pediment",
 "lv": "C2",
 "ipa": [
@@ -4088,6 +10204,28 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "penknife",
+"lv": "C2",
+"ipa": [
+"~ˈpɛŋkˌnaɪf"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "pentatonic",
+"lv": "C2",
+"ipa": [
+"~ˌpɛntəˈtɑnɪk"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -4103,6 +10241,204 @@
 "rec": false
 },
 {
+"w": "peri",
+"lv": "C2",
+"ipa": [
+"~ˈpɛɹi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "perianth",
+"lv": "C2",
+"ipa": [
+"~ˈpɛɹiənθ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "periodicity",
+"lv": "C2",
+"ipa": [
+"~ˌpɛɹiəˈdɪsəti"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "periodization",
+"lv": "C2",
+"ipa": [
+"~ˌpɛɹiədəˈzeɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "permittivity",
+"lv": "C2",
+"ipa": [
+"~ˌpɝməˈtɪvəti"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "pharmacotherapy",
+"lv": "C2",
+"ipa": [
+"~ˌfɑɹməkoʊˈθɛɹəpi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "philologist",
+"lv": "C2",
+"ipa": [
+"~fɪˈlɑlədʒɪst"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "phosphorylation",
+"lv": "C2",
+"ipa": [
+"~ˌfɑsfɚɪˈleɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "photobook",
+"lv": "C2",
+"ipa": [
+"~ˈfoʊtoʊˌbʊk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "photoelectron",
+"lv": "C2",
+"ipa": [
+"~ˌfoʊtoʊɪˈlɛktɹɑn"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "photogrammetry",
+"lv": "C2",
+"ipa": [
+"~ˌfoʊtəˈɡɹæmətɹi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "photosphere",
+"lv": "C2",
+"ipa": [
+"~ˌfoʊˈtɑsfəɹ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "photosynthetic",
+"lv": "C2",
+"ipa": [
+"~ˌfoʊtoʊˌsɪnˈθɛtɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "physiotherapist",
+"lv": "C2",
+"ipa": [
+"~ˌfɪzioʊˈθɛɹəpɪst"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "pimpernel",
+"lv": "C2",
+"ipa": [
+"~ˈpɪmpɚnəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "pipa",
+"lv": "C2",
+"ipa": [
+"~ˈpipə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "piti",
+"lv": "C2",
+"ipa": [
+"~ˈpiti"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "plasmon",
+"lv": "C2",
+"ipa": [
+"~ˈplæzmən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "ploughing",
 "lv": "C2",
 "ipa": [
@@ -4110,6 +10446,17 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "plz",
+"lv": "C2",
+"ipa": [
+"~ˈpɛlz"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -4125,6 +10472,39 @@
 "rec": false
 },
 {
+"w": "poliomyelitis",
+"lv": "C2",
+"ipa": [
+"~ˌpoʊlioʊmiˈɛlɪtɪs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "polycyclic",
+"lv": "C2",
+"ipa": [
+"~ˌpɑliˈsaɪklɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "polyhedral",
+"lv": "C2",
+"ipa": [
+"~ˌpɑliˈhɛdɹəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "pomfret",
 "lv": "C2",
 "ipa": [
@@ -4136,6 +10516,28 @@
 "rec": false
 },
 {
+"w": "porosity",
+"lv": "C2",
+"ipa": [
+"~pɔˈɹɑsəti"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "positivist",
+"lv": "C2",
+"ipa": [
+"~pəˈzɪtɪvɪst"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "postmodernist",
 "lv": "C2",
 "ipa": [
@@ -4143,6 +10545,17 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "postsynaptic",
+"lv": "C2",
+"ipa": [
+"~ˌpoʊstsɪˈnæptɪk"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -4159,6 +10572,28 @@
 "rec": false
 },
 {
+"w": "pothead",
+"lv": "C2",
+"ipa": [
+"~ˈpɑˌθid"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "pram",
+"lv": "C2",
+"ipa": [
+"~ˈpɹæm"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "preamplifier",
 "lv": "C2",
 "ipa": [
@@ -4166,6 +10601,17 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "prepositional",
+"lv": "C2",
+"ipa": [
+"~ˌpɹipəˈzɪʃənəl"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -4225,6 +10671,50 @@
 "rec": false
 },
 {
+"w": "primogeniture",
+"lv": "C2",
+"ipa": [
+"~ˌpɹaɪməˈdʒɛnɪtʃɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "prion",
+"lv": "C2",
+"ipa": [
+"~ˈpɹaɪən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "prioress",
+"lv": "C2",
+"ipa": [
+"~ˈpɹaɪɚəs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "professionalization",
+"lv": "C2",
+"ipa": [
+"~pɹəˌfɛʃənəˈlaɪˌzeɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "projectionist",
 "lv": "C2",
 "ipa": [
@@ -4243,6 +10733,72 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "promulgation",
+"lv": "C2",
+"ipa": [
+"~ˌpɹɑməlˈɡeɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "pronotum",
+"lv": "C2",
+"ipa": [
+"~pɹəˈnoʊtəm"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "propositional",
+"lv": "C2",
+"ipa": [
+"~ˌpɹɑpəˈzɪʃənəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "psychomotor",
+"lv": "C2",
+"ipa": [
+"~ˈsaɪkoʊmoʊtɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "psychopharmacology",
+"lv": "C2",
+"ipa": [
+"~ˌsaɪkoʊˌfɑɹˈmækəli"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "ptarmigan",
+"lv": "C2",
+"ipa": [
+"~ˈtɑɹmɪɡən"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -4281,6 +10837,61 @@
 "rec": false
 },
 {
+"w": "purpura",
+"lv": "C2",
+"ipa": [
+"~pɚˈpʊɹə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "pyrex",
+"lv": "C2",
+"ipa": [
+"~ˈpaɪɹɛks"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "quadrangular",
+"lv": "C2",
+"ipa": [
+"~kwɑˈdɹæŋɡjəlɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "quadrupole",
+"lv": "C2",
+"ipa": [
+"~kwɑˈdɹupoʊl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "quantization",
+"lv": "C2",
+"ipa": [
+"~ˌkwɑntɪˈzeɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "quartering",
 "lv": "C2",
 "ipa": [
@@ -4303,6 +10914,83 @@
 "rec": false
 },
 {
+"w": "racecourse",
+"lv": "C2",
+"ipa": [
+"~ˈɹeɪˌskɔɹs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "radiograph",
+"lv": "C2",
+"ipa": [
+"~ˈɹeɪdioʊˌɡɹæf"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "radioisotope",
+"lv": "C2",
+"ipa": [
+"~ˌɹeɪdioʊˈsɑtəp"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "radiometer",
+"lv": "C2",
+"ipa": [
+"~ˌɹeɪdioʊˈmitɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "radionuclide",
+"lv": "C2",
+"ipa": [
+"~ˌɹeɪdiˈɑnjəˌklaɪd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "radiotherapy",
+"lv": "C2",
+"ipa": [
+"~ˌɹeɪdioʊˈθɛɹəpi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "ragdoll",
+"lv": "C2",
+"ipa": [
+"~ˈɹæɡdɑl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "randomizer",
 "lv": "C2",
 "ipa": [
@@ -4314,6 +11002,17 @@
 "rec": false
 },
 {
+"w": "rangefinder",
+"lv": "C2",
+"ipa": [
+"~ˈɹeɪndʒˌfaɪndɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "rashly",
 "lv": "C2",
 "ipa": [
@@ -4321,6 +11020,28 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "ravish",
+"lv": "C2",
+"ipa": [
+"~ˈɹævɪʃ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "reactant",
+"lv": "C2",
+"ipa": [
+"~ɹiˈæktənt"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -4392,6 +11113,28 @@
 "rec": false
 },
 {
+"w": "redwing",
+"lv": "C2",
+"ipa": [
+"~ˈɹɛdwɪŋ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "reem",
+"lv": "C2",
+"ipa": [
+"~ˈɹim"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "refill",
 "lv": "C2",
 "ipa": [
@@ -4404,6 +11147,17 @@
 "rec": false
 },
 {
+"w": "regio",
+"lv": "C2",
+"ipa": [
+"~ˈɹidʒioʊ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "regionalism",
 "lv": "C2",
 "ipa": [
@@ -4411,6 +11165,39 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "regolith",
+"lv": "C2",
+"ipa": [
+"~ˈɹɛɡəlɪθ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "regularization",
+"lv": "C2",
+"ipa": [
+"~ˌɹɛɡjələɹaɪˈzeɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "relaxin",
+"lv": "C2",
+"ipa": [
+"~ɹɪˈlæksɪn"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -4437,6 +11224,50 @@
 "rec": false
 },
 {
+"w": "reproducible",
+"lv": "C2",
+"ipa": [
+"~ˌɹipɹəˈdusəbəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "resinous",
+"lv": "C2",
+"ipa": [
+"~ˈɹɛzənəs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "resistivity",
+"lv": "C2",
+"ipa": [
+"~ˌɹɛzɪˈstɪvɪti"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "reticulum",
+"lv": "C2",
+"ipa": [
+"~ˌɹɛtɪˈkjuləm"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "retweet",
 "lv": "C2",
 "ipa": [
@@ -4448,6 +11279,28 @@
 "rec": false
 },
 {
+"w": "revitalise",
+"lv": "C2",
+"ipa": [
+"~ɹiˈvaɪtəˌlaɪz"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "rhombic",
+"lv": "C2",
+"ipa": [
+"~ˈɹɑmbɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "ridiculousness",
 "lv": "C2",
 "ipa": [
@@ -4455,6 +11308,28 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "rigour",
+"lv": "C2",
+"ipa": [
+"~ˈɹɪɡɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "rishi",
+"lv": "C2",
+"ipa": [
+"~ˈɹiʃi"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -4482,6 +11357,61 @@
 "rec": false
 },
 {
+"w": "rubidium",
+"lv": "C2",
+"ipa": [
+"~ɹuˈbɪdiəm"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "ryegrass",
+"lv": "C2",
+"ipa": [
+"~ˈɹiˌɡɹæs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "sackcloth",
+"lv": "C2",
+"ipa": [
+"~ˈsæˌklɑθ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "saiga",
+"lv": "C2",
+"ipa": [
+"~ˈseɪɡə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "salicylate",
+"lv": "C2",
+"ipa": [
+"~ˈsæləsəˌleɪt"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "saltiness",
 "lv": "C2",
 "ipa": [
@@ -4489,6 +11419,39 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "sambar",
+"lv": "C2",
+"ipa": [
+"~ˈsæmbɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "sandbank",
+"lv": "C2",
+"ipa": [
+"~ˈsændˌbæŋk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "sangha",
+"lv": "C2",
+"ipa": [
+"~ˈsæŋhə"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -4504,6 +11467,39 @@
 "rec": false
 },
 {
+"w": "scamp",
+"lv": "C2",
+"ipa": [
+"~ˈskæmp"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "schistosomiasis",
+"lv": "C2",
+"ipa": [
+"~ˌskɪstoʊsoʊˈmaɪəs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "scientism",
+"lv": "C2",
+"ipa": [
+"~ˈsaɪənˌtɪzəm"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "scour",
 "lv": "C2",
 "ipa": [
@@ -4512,6 +11508,28 @@
 ],
 "r": [
 "омограф"
+],
+"rec": false
+},
+{
+"w": "seafaring",
+"lv": "C2",
+"ipa": [
+"~ˈsiˌfɛɹɪŋ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "seawall",
+"lv": "C2",
+"ipa": [
+"~ˈsiˌwɔl"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -4538,6 +11556,28 @@
 "rec": false
 },
 {
+"w": "semicircle",
+"lv": "C2",
+"ipa": [
+"~ˈsɛmiˌsɝkəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "septicemia",
+"lv": "C2",
+"ipa": [
+"~sɛptɪˈsimiə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "sequencer",
 "lv": "C2",
 "ipa": [
@@ -4560,6 +11600,39 @@
 "rec": false
 },
 {
+"w": "sexologist",
+"lv": "C2",
+"ipa": [
+"~ˌsɛksəˈlɑdʒɪst"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "sexualization",
+"lv": "C2",
+"ipa": [
+"~ˌsɛkʃuələˈzeɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "señorita",
+"lv": "C2",
+"ipa": [
+"~ˌsiɔˈɹitə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "shallowly",
 "lv": "C2",
 "ipa": [
@@ -4571,6 +11644,149 @@
 "rec": false
 },
 {
+"w": "shearwater",
+"lv": "C2",
+"ipa": [
+"~ˈʃɪɹˌwɔtɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "sheepdog",
+"lv": "C2",
+"ipa": [
+"~ˈʃipˌdɔɡ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "shepherdess",
+"lv": "C2",
+"ipa": [
+"~ˈʃɛpɚdz"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "shoal",
+"lv": "C2",
+"ipa": [
+"~ˈʃoʊl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "shogunate",
+"lv": "C2",
+"ipa": [
+"~ˈʃoʊɡəˌneɪt"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "shopaholic",
+"lv": "C2",
+"ipa": [
+"~ˌʃɑpəˈhɑlɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "shortbread",
+"lv": "C2",
+"ipa": [
+"~ˈʃɔɹtˌbɹɛd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "showerhead",
+"lv": "C2",
+"ipa": [
+"~ˈʃoʊɚˌhɛd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "showstopper",
+"lv": "C2",
+"ipa": [
+"~ˈʃoʊˈstɑpɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "shraddha",
+"lv": "C2",
+"ipa": [
+"~ˈʃɹædhə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "sida",
+"lv": "C2",
+"ipa": [
+"~ˈsidə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "sideboard",
+"lv": "C2",
+"ipa": [
+"~ˈsaɪdˌbɔɹd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "sifu",
+"lv": "C2",
+"ipa": [
+"~ˈsɪfu"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "sintering",
 "lv": "C2",
 "ipa": [
@@ -4578,6 +11794,17 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "sinusitis",
+"lv": "C2",
+"ipa": [
+"~sɪˈnusətɪs"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -4605,6 +11832,83 @@
 "rec": false
 },
 {
+"w": "slake",
+"lv": "C2",
+"ipa": [
+"~ˈsleɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "slink",
+"lv": "C2",
+"ipa": [
+"~ˈslɪŋk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "slipway",
+"lv": "C2",
+"ipa": [
+"~ˈslɪpˌweɪ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "smartwatch",
+"lv": "C2",
+"ipa": [
+"~ˈsmɑɹˌtwɑtʃ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "soca",
+"lv": "C2",
+"ipa": [
+"~ˈsoʊkə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "sociopathic",
+"lv": "C2",
+"ipa": [
+"~ˌsoʊsioʊˈpæθɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "sockeye",
+"lv": "C2",
+"ipa": [
+"~ˈsɑˌkaɪ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "softy",
 "lv": "C2",
 "ipa": [
@@ -4612,6 +11916,17 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "soi",
+"lv": "C2",
+"ipa": [
+"~ˈsɔɪ"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -4627,6 +11942,61 @@
 "rec": false
 },
 {
+"w": "soliton",
+"lv": "C2",
+"ipa": [
+"~ˈsɑlɪtən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "sora",
+"lv": "C2",
+"ipa": [
+"~ˈsɔɹə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "soulmate",
+"lv": "C2",
+"ipa": [
+"~ˈsaʊlˌmeɪt"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "soundproof",
+"lv": "C2",
+"ipa": [
+"~ˈsaʊndˌpɹuf"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "soundproofing",
+"lv": "C2",
+"ipa": [
+"~ˈsaʊndˌpɹufɪŋ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "southeastward",
 "lv": "C2",
 "ipa": [
@@ -4634,6 +12004,17 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "southwesterly",
+"lv": "C2",
+"ipa": [
+"~ˌsaʊˈθwɛstɚli"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -4660,6 +12041,17 @@
 "rec": false
 },
 {
+"w": "spasticity",
+"lv": "C2",
+"ipa": [
+"~spæˈstɪsɪti"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "spatially",
 "lv": "C2",
 "ipa": [
@@ -4667,6 +12059,28 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "spectrophotometer",
+"lv": "C2",
+"ipa": [
+"~ˌspɛktɹoʊˈfoʊtəm"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "spinel",
+"lv": "C2",
+"ipa": [
+"~ˈspɪnəl"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -4682,6 +12096,50 @@
 "rec": false
 },
 {
+"w": "splashdown",
+"lv": "C2",
+"ipa": [
+"~ˈsplæʃˌdaʊn"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "spliff",
+"lv": "C2",
+"ipa": [
+"~ˈsplɪf"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "sportswoman",
+"lv": "C2",
+"ipa": [
+"~ˈspɔɹtˌswʊmən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "sss",
+"lv": "C2",
+"ipa": [
+"~ˈsɛs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "stammering",
 "lv": "C2",
 "ipa": [
@@ -4689,6 +12147,83 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "stele",
+"lv": "C2",
+"ipa": [
+"~ˈstil"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "stereochemistry",
+"lv": "C2",
+"ipa": [
+"~ˌstɛɹioʊˈkɛmɪstɹi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "stevia",
+"lv": "C2",
+"ipa": [
+"~ˈstiviə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "stigmatization",
+"lv": "C2",
+"ipa": [
+"~ˌstɪɡmətɪˈzeɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "stowage",
+"lv": "C2",
+"ipa": [
+"~ˈstoʊɪdʒ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "streetwear",
+"lv": "C2",
+"ipa": [
+"~ˈstɹiˌtwɛɹ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "struct",
+"lv": "C2",
+"ipa": [
+"~ˈstɹʌkt"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -4715,6 +12250,17 @@
 "rec": false
 },
 {
+"w": "stuntman",
+"lv": "C2",
+"ipa": [
+"~ˈstʌntmən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "stupefied",
 "lv": "C2",
 "ipa": [
@@ -4722,6 +12268,17 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "subduction",
+"lv": "C2",
+"ipa": [
+"~səbˈdʌkʃən"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -4737,6 +12294,17 @@
 "rec": false
 },
 {
+"w": "sublimation",
+"lv": "C2",
+"ipa": [
+"~ˌsʌblɪˈmeɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "sublingual",
 "lv": "C2",
 "ipa": [
@@ -4744,6 +12312,17 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "subnet",
+"lv": "C2",
+"ipa": [
+"~ˈsʌbˌnɛt"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -4759,6 +12338,28 @@
 "rec": false
 },
 {
+"w": "suet",
+"lv": "C2",
+"ipa": [
+"~ˈsut"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "sunnah",
+"lv": "C2",
+"ipa": [
+"~ˈsʌnə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "supercell",
 "lv": "C2",
 "ipa": [
@@ -4766,6 +12367,17 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "superficiality",
+"lv": "C2",
+"ipa": [
+"~ˌsupɚfəsiˈælɪti"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -4803,6 +12415,17 @@
 "rec": false
 },
 {
+"w": "superset",
+"lv": "C2",
+"ipa": [
+"~ˈsupɚˌsɛt"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "supersymmetry",
 "lv": "C2",
 "ipa": [
@@ -4836,6 +12459,50 @@
 "rec": false
 },
 {
+"w": "swag",
+"lv": "C2",
+"ipa": [
+"~ˈswæɡ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "swallowtail",
+"lv": "C2",
+"ipa": [
+"~ˈswɑloʊˌteɪl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "switchgear",
+"lv": "C2",
+"ipa": [
+"~ˈswɪtʃɡɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "syllogism",
+"lv": "C2",
+"ipa": [
+"~ˈsɪləˌdʒɪzəm"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "symbolist",
 "lv": "C2",
 "ipa": [
@@ -4843,6 +12510,28 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "syndicalism",
+"lv": "C2",
+"ipa": [
+"~ˈsɪndɪkəˌlɪzəm"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "syndicalist",
+"lv": "C2",
+"ipa": [
+"~ˈsɪndɪkəlɪst"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -4858,6 +12547,61 @@
 "rec": false
 },
 {
+"w": "synthpop",
+"lv": "C2",
+"ipa": [
+"~ˈsɪnθˌpɑp"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "sysadmin",
+"lv": "C2",
+"ipa": [
+"~ˈsaɪsədmɪn"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "taiga",
+"lv": "C2",
+"ipa": [
+"~ˈteɪɡə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "tailor's",
+"lv": "C2",
+"ipa": [
+"~ˈteɪlɚz"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "takin",
+"lv": "C2",
+"ipa": [
+"~ˈtækɪn"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "talentless",
 "lv": "C2",
 "ipa": [
@@ -4865,6 +12609,72 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "tanka",
+"lv": "C2",
+"ipa": [
+"~ˈtæŋkə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "taran",
+"lv": "C2",
+"ipa": [
+"~ˈtɛɹən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "tautological",
+"lv": "C2",
+"ipa": [
+"~ˌtɔtəˈlɑdʒɪkəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "telegraphic",
+"lv": "C2",
+"ipa": [
+"~ˌtɛləˈɡɹæfɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "teleportation",
+"lv": "C2",
+"ipa": [
+"~ˌtɛləˌpɔɹˈteɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "tengu",
+"lv": "C2",
+"ipa": [
+"~ˈtɛŋɡu"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -4880,6 +12690,50 @@
 "rec": false
 },
 {
+"w": "textural",
+"lv": "C2",
+"ipa": [
+"~ˈtɛkstʃɚəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "theanine",
+"lv": "C2",
+"ipa": [
+"~ˈθiəˌnin"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "thermistor",
+"lv": "C2",
+"ipa": [
+"~ˈθɝmɪstɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "thermite",
+"lv": "C2",
+"ipa": [
+"~ˈθɝmaɪt"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "threshing",
 "lv": "C2",
 "ipa": [
@@ -4887,6 +12741,149 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "thrombocytopenia",
+"lv": "C2",
+"ipa": [
+"~ˌθɹɑmboʊsaɪˈtoʊpiə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "thymus",
+"lv": "C2",
+"ipa": [
+"~ˈθaɪməs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "thyristor",
+"lv": "C2",
+"ipa": [
+"~ˈθaɪɹɪstɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "tibialis",
+"lv": "C2",
+"ipa": [
+"~tɪbiˈɑliz"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "timespan",
+"lv": "C2",
+"ipa": [
+"~ˈtaɪmˌspæn"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "tinfoil",
+"lv": "C2",
+"ipa": [
+"~ˈtɪnˌfɔɪl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "tobacconist",
+"lv": "C2",
+"ipa": [
+"~təˈbækənəst"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "tomoe",
+"lv": "C2",
+"ipa": [
+"~ˈtoʊmoʊ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "torsional",
+"lv": "C2",
+"ipa": [
+"~tɔɹsiˈoʊnəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "towpath",
+"lv": "C2",
+"ipa": [
+"~ˈtaʊˌpæθ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "tracheotomy",
+"lv": "C2",
+"ipa": [
+"~ˌtɹeɪkiˈɑtəmi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "tracklist",
+"lv": "C2",
+"ipa": [
+"~ˈtɹæˌklɪst"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "tradesman",
+"lv": "C2",
+"ipa": [
+"~ˈtɹeɪdzmən"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -4902,6 +12899,50 @@
 "rec": false
 },
 {
+"w": "transcriptional",
+"lv": "C2",
+"ipa": [
+"~ˌtɹænzˈkɹɪpʃənəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "transfiguration",
+"lv": "C2",
+"ipa": [
+"~ˌtɹænzfɪɡˈjʊɹeɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "transhumanism",
+"lv": "C2",
+"ipa": [
+"~tɹænˈʃuməˌnɪzəm"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "transphobia",
+"lv": "C2",
+"ipa": [
+"~tɹænsˈfoʊbiə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "transposing",
 "lv": "C2",
 "ipa": [
@@ -4909,6 +12950,72 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "transposition",
+"lv": "C2",
+"ipa": [
+"~ˌtɹænzpəˈzɪʃən"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "triathlete",
+"lv": "C2",
+"ipa": [
+"~tɹaɪˈæθˌlit"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "tricyclic",
+"lv": "C2",
+"ipa": [
+"~tɹaɪˈsaɪklɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "tripwire",
+"lv": "C2",
+"ipa": [
+"~ˈtɹɪpˌwaɪɹ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "troponin",
+"lv": "C2",
+"ipa": [
+"~tɹoʊˈpoʊnɪn"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "tropospheric",
+"lv": "C2",
+"ipa": [
+"~ˌtɹɑpəsˈfɛɹɪk"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -4924,6 +13031,28 @@
 "rec": false
 },
 {
+"w": "tryptophan",
+"lv": "C2",
+"ipa": [
+"~ˈtɹɪptəˌfæn"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "tun",
+"lv": "C2",
+"ipa": [
+"~ˈtʌn"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "turbocharger",
 "lv": "C2",
 "ipa": [
@@ -4931,6 +13060,83 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "turnbuckle",
+"lv": "C2",
+"ipa": [
+"~ˈtɝnˌbʌkəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "typological",
+"lv": "C2",
+"ipa": [
+"~ˌtaɪpəˈlɑdʒɪkəl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "tyrosine",
+"lv": "C2",
+"ipa": [
+"~ˈtaɪɹəˌsin"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "ulnar",
+"lv": "C2",
+"ipa": [
+"~ˈʌlnɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "ultrasonography",
+"lv": "C2",
+"ipa": [
+"~ˌʌltɹəˈsɑnəˌɡɹæfi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "ulu",
+"lv": "C2",
+"ipa": [
+"~ˈjulu"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "umrah",
+"lv": "C2",
+"ipa": [
+"~ˈʌmɹə"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -5078,6 +13284,17 @@
 "rec": false
 },
 {
+"w": "unibrow",
+"lv": "C2",
+"ipa": [
+"~ˈjunɪbɹoʊ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "unironically",
 "lv": "C2",
 "ipa": [
@@ -5177,6 +13394,28 @@
 "rec": false
 },
 {
+"w": "uppercut",
+"lv": "C2",
+"ipa": [
+"~ˈʌpɚˌkʌt"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "urologic",
+"lv": "C2",
+"ipa": [
+"~ˌjʊɹəˈlɑdʒɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "uselessness",
 "lv": "C2",
 "ipa": [
@@ -5184,6 +13423,17 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "utilisation",
+"lv": "C2",
+"ipa": [
+"~ˌjutəlɪˈseɪʃən"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -5199,6 +13449,17 @@
 "rec": false
 },
 {
+"w": "vaccinium",
+"lv": "C2",
+"ipa": [
+"~vækˈsɪniəm"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "vaginally",
 "lv": "C2",
 "ipa": [
@@ -5206,6 +13467,17 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "vajra",
+"lv": "C2",
+"ipa": [
+"~ˈvaɪɹə"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -5243,6 +13515,28 @@
 "rec": false
 },
 {
+"w": "verso",
+"lv": "C2",
+"ipa": [
+"~ˈvɝsoʊ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "vesicular",
+"lv": "C2",
+"ipa": [
+"~vɛˈsɪkjəlɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "vibratory",
 "lv": "C2",
 "ipa": [
@@ -5250,6 +13544,138 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "vinaya",
+"lv": "C2",
+"ipa": [
+"~viˈnɑjə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "viscoelastic",
+"lv": "C2",
+"ipa": [
+"~ˌvɪskoʊɪˈlæstɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "vocoder",
+"lv": "C2",
+"ipa": [
+"~ˈvoʊkoʊdɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "volcanism",
+"lv": "C2",
+"ipa": [
+"~ˈvɑlkəˌnɪzəm"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "wagtail",
+"lv": "C2",
+"ipa": [
+"~ˈwæɡˌteɪl"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "waka",
+"lv": "C2",
+"ipa": [
+"~ˈwɑkə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "washi",
+"lv": "C2",
+"ipa": [
+"~ˈwɑʃi"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "watchmaker",
+"lv": "C2",
+"ipa": [
+"~ˈwɑtʃˌmeɪkɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "waterboarding",
+"lv": "C2",
+"ipa": [
+"~ˈwɔtɚˌbɔɹdɪŋ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "watercolour",
+"lv": "C2",
+"ipa": [
+"~ˈwɔtɚˌkʌlɚ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "waveguide",
+"lv": "C2",
+"ipa": [
+"~ˈweɪvˌɡaɪd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "wavelet",
+"lv": "C2",
+"ipa": [
+"~ˈweɪvlɪt"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -5265,6 +13691,17 @@
 "rec": false
 },
 {
+"w": "webstore",
+"lv": "C2",
+"ipa": [
+"~ˈwɛbˌstɔɹ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "weighty",
 "lv": "C2",
 "ipa": [
@@ -5273,6 +13710,39 @@
 ],
 "r": [
 "омограф"
+],
+"rec": false
+},
+{
+"w": "weta",
+"lv": "C2",
+"ipa": [
+"~ˈwitə"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "whitelist",
+"lv": "C2",
+"ipa": [
+"~ˈwaɪtˌlɪst"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "winemaking",
+"lv": "C2",
+"ipa": [
+"~ˈwaɪnˌmeɪkɪŋ"
+],
+"r": [
+"модель"
 ],
 "rec": false
 },
@@ -5299,6 +13769,39 @@
 "rec": false
 },
 {
+"w": "wolfhound",
+"lv": "C2",
+"ipa": [
+"~ˈwʊlfˌhaʊnd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "womankind",
+"lv": "C2",
+"ipa": [
+"~ˈwʊmənˌkaɪnd"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "worktop",
+"lv": "C2",
+"ipa": [
+"~ˈwɝkˌtɑp"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "wormy",
 "lv": "C2",
 "ipa": [
@@ -5321,6 +13824,39 @@
 "rec": false
 },
 {
+"w": "xylose",
+"lv": "C2",
+"ipa": [
+"~ˈzaɪˌloʊs"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "yaa",
+"lv": "C2",
+"ipa": [
+"~ˈjɑ"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "yat",
+"lv": "C2",
+"ipa": [
+"~ˈjæt"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "yellowed",
 "lv": "C2",
 "ipa": [
@@ -5332,6 +13868,28 @@
 "rec": false
 },
 {
+"w": "yogic",
+"lv": "C2",
+"ipa": [
+"~ˈjoʊdʒɪk"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
+"w": "yw",
+"lv": "C2",
+"ipa": [
+"~ˈjui"
+],
+"r": [
+"модель"
+],
+"rec": false
+},
+{
 "w": "zapper",
 "lv": "C2",
 "ipa": [
@@ -5339,6 +13897,17 @@
 ],
 "r": [
 "правила"
+],
+"rec": false
+},
+{
+"w": "zzz",
+"lv": "C2",
+"ipa": [
+"~ˈziz"
+],
+"r": [
+"модель"
 ],
 "rec": false
 }
