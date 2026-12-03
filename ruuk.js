@@ -161,7 +161,7 @@
       let best = null, bs = -1;
       for (const n of nouns) { let s = (n.z || 0) / 10 + (x.A.indexOf(n) === 0 ? .02 : 0) + (!x.gov && caseOf(n) === "nomn" ? .08 : 0); for (const y of left) if (y.A.some(a => isAgr(a) && agree(a, n))) s += 1; if (s > bs) { bs = s; best = n } }
       if (!left.length && x.A.some(a => !isNoun(a) && !a.bad && a.pos !== "ADJS" && a.pos !== "PRTS" && ((a.z || 0) > (best.z || 0) + .4 || N(a.l) === "быть" && (a.z || 0) >= (best.z || 0)))) continue;     // частое другое слово (что, это, так, были…)
-      if (caseOf(best) === "nomn" && !x.gov) { const pv = W[i - 1 - left.length]; const ac = x.A.find(a => a.l === best.l && caseOf(a) === "accs" && numOf(a) === numOf(best));
+      if ((caseOf(best) === "nomn" || caseOf(best) === "gent" && best.gr.has("anim")) && !x.gov && !W.slice(Math.max(0, i - 3), i).some(y => y.lw === "не" || y.lw === "нет")) { const pv = W[i - 1 - left.length]; const ac = x.A.find(a => a.l === best.l && caseOf(a) === "accs" && numOf(a) === numOf(best));
         if (ac && pv && pv.A && pv.A.length && /^(VERB|INFN)$/.test(pv.A[0].pos) && pv.A[0].gr.has("tran") && N(pv.A[0].l) !== "быть") { best = ac; for (const y of left) { const a2 = y.A.find(a => isAgr(a) && agree(a, best)); if (a2) y.A = [a2].concat(y.A) } } }
       if (!left.length && !x.gov && !["nomn", "accs"].includes(caseOf(best)) && x.A.some(a => a.pos === "ADJF" && (a.z || 0) >= (best.z || 0) - .3)) continue;   // «Ресторан дорогой»
       x.pick = best; for (const y of left) { const a = y.A.find(a => isAgr(a) && agree(a, best)); if (a) { y.pick = a; y.head = i } } }
