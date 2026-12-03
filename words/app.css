@@ -874,3 +874,35 @@ b.dif{color:#d32f2f;text-decoration:underline;text-decoration-thickness:2px;text
 @keyframes saOut{to{opacity:.18;transform:translateY(-8px)}}
 .sa .sa-tilt{transform-box:view-box;transform-origin:170px 34px;animation:saTilt .9s ease .4s both}
 @keyframes saTilt{from{transform:none}to{transform:rotate(var(--t,0deg))}}
+/* Школа: буквы и тексты (HTML-анимации) */
+.sa.sah{width:min(100%,460px);display:flex;flex-direction:column;align-items:center;gap:8px;font-family:'Onest',system-ui,sans-serif;color:#1C2238}
+.sa.sah.col{gap:12px}
+.sah .saw{display:flex;align-items:center;gap:12px}.sah .saw .pic{font-size:44px;line-height:1}
+.sah .lt{display:flex;align-items:flex-end;gap:3px}.sah .saw.split .lt{gap:10px}
+.sah .lt b{display:grid;place-items:center;min-width:34px;height:46px;padding:0 4px;border-radius:9px;background:#fff;border:2px solid #E2E5EE;font-size:30px;font-weight:700}
+.sah .lt b.v{color:#e03131}.sah .lt b.hi{background:#FFF3D6;border-color:#F08C00;color:#e8590c}
+.sah .lt i.sp{width:14px}
+.sah .arc{display:flex;gap:3px;padding-bottom:12px;border-bottom:3px solid #1971c2;border-radius:0 0 50% 50%/0 0 14px 14px}
+.satiles{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;width:100%}
+.satiles span{display:flex;flex-direction:column;align-items:center;padding:4px 2px;border-radius:10px;background:#fff;border:2px solid #E2E5EE}
+.satiles b{font-size:22px}.satiles i{font-style:normal;font-size:24px;line-height:1.1}.satiles small{font-size:10.5px;color:#636A82}
+.satiles span.hi{border-color:#F08C00;background:#FFF3D6;transform:scale(1.08)}
+.sapairs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.sapairs span{display:flex;gap:6px;align-items:baseline;padding:6px 12px;border-radius:12px;background:#fff;border:2px solid #E2E5EE}
+.sapairs b{font-size:34px}.sapairs b+b{color:#1971c2}.sapairs.big b{font-size:64px;font-family:'Onest',system-ui,sans-serif}.sapairs.big b:first-child{color:#e8590c}
+.sablend{display:flex;flex-direction:column;align-items:center;gap:2px}.sablend .parts{display:flex;align-items:center;gap:8px}.sablend .parts b{font-size:30px;padding:2px 10px;border-radius:9px;background:#fff;border:2px solid #E2E5EE}
+.sablend .parts i{font-style:normal;color:#636A82}.sablend .arrow{font-size:22px;color:#F08C00}.sablend .whole{display:flex;align-items:center;gap:10px}.sablend .whole b{font-size:38px;color:#2b8a3e}.sablend .pic{font-size:40px}
+.samagic{display:flex;align-items:center;gap:10px;font-size:32px;font-weight:700}.samagic i{font-style:normal;font-size:22px;color:#7357F6}
+.samagic .to em{font-style:normal;color:#e03131}.samagic .to u{text-decoration:none;color:#adb5bd}.samagic .pic{font-size:38px}
+.sasent{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;font-size:28px;font-weight:600;gap:6px;line-height:1.2}
+.sasent .w{display:inline-flex;flex-direction:column;align-items:center}.sasent em{font-style:normal;color:#DC3F5B;border:2.5px solid #DC3F5B;border-radius:8px;padding:0 3px}
+.sasent .gap{font-style:normal;color:#F08C00;font-size:18px;align-self:flex-end}.sasent .mk{background:#FFF3D6;border-radius:6px;padding:0 4px}
+.sasent .w small{font-size:11px;font-weight:700}.sasent .t-n{color:#1971c2}.sasent .t-v{color:#e03131}.sasent .t-a{color:#2b8a3e}
+.satext{background:#fff;border:1.5px solid #E2E5EE;border-radius:14px;padding:8px 14px;width:100%}.satext p{margin:4px 0;font-size:19px;line-height:1.45}
+.satext mark{background:#FFE8A3;border-radius:4px;padding:0 2px}
+.saicons{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.saicons span{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:72px;padding:6px 10px;border-radius:14px;background:#fff;border:2px solid #E2E5EE}
+.saicons i{font-style:normal;font-size:34px;line-height:1.1}.saicons b{font-size:14px;color:#636A82}
+.saart{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}.saart div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px;border-radius:12px;background:#fff;border:2.5px solid}
+.saart b{font-size:20px}.saart span{font-size:16px}.saart .c-der{border-color:#1971c2;color:#1971c2}.saart .c-die{border-color:#DC3F5B;color:#DC3F5B}.saart .c-das{border-color:#2b8a3e;color:#2b8a3e}
+.saart span{color:#1C2238}
+.sah .sa-pop{animation:saPop .45s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d,0s)}
+@media(max-width:420px){.sah .lt b{min-width:28px;height:40px;font-size:25px}.sasent{font-size:23px}}

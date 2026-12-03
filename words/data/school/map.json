@@ -131,79 +131,92 @@
         "id": "laute",
         "t": "Laute hören: am Anfang, in der Mitte, am Ende",
         "ru": "Слышим звуки: в начале, в середине, в конце",
-        "uk": "Чуємо звуки: на початку, в середині, в кінці"
+        "uk": "Чуємо звуки: на початку, в середині, в кінці",
+        "ready": true
        },
        {
         "id": "anlauttabelle",
         "t": "Die Anlauttabelle",
         "ru": "Таблица первых звуков (Anlauttabelle)",
-        "uk": "Таблиця перших звуків (Anlauttabelle)"
+        "uk": "Таблиця перших звуків (Anlauttabelle)",
+        "ready": true
        },
        {
         "id": "buchstaben",
         "t": "Buchstaben: groß und klein",
         "ru": "Буквы: большие и маленькие",
-        "uk": "Літери: великі й малі"
+        "uk": "Літери: великі й малі",
+        "ready": true
        },
        {
         "id": "vokale",
         "t": "Selbstlaute und Mitlaute",
         "ru": "Гласные и согласные",
-        "uk": "Голосні й приголосні"
+        "uk": "Голосні й приголосні",
+        "ready": true
        },
        {
         "id": "silben",
         "t": "Silben klatschen und Silbenbögen",
         "ru": "Хлопаем слоги и рисуем дуги",
-        "uk": "Плескаємо склади й малюємо дуги"
+        "uk": "Плескаємо склади й малюємо дуги",
+        "ready": true
        },
        {
         "id": "lesen",
         "t": "Wörter lesen: Silben zusammenziehen",
         "ru": "Читаем слова: соединяем слоги",
-        "uk": "Читаємо слова: з'єднуємо склади"
+        "uk": "Читаємо слова: з'єднуємо склади",
+        "ready": true
        },
        {
         "id": "sch_ei",
         "t": "Besondere Buchstaben: sch, ch, ei, au, eu, ie",
         "ru": "Особые буквы: sch, ch, ei, au, eu, ie",
-        "uk": "Особливі літери: sch, ch, ei, au, eu, ie"
+        "uk": "Особливі літери: sch, ch, ei, au, eu, ie",
+        "ready": true
        },
        {
         "id": "umlaute",
         "t": "Umlaute: ä, ö, ü",
         "ru": "Умлауты: ä, ö, ü",
-        "uk": "Умлаути: ä, ö, ü"
+        "uk": "Умлаути: ä, ö, ü",
+        "ready": true
        },
        {
         "id": "satz",
         "t": "Der Satz: großer Anfang, Punkt am Ende",
         "ru": "Предложение: большая буква в начале, точка в конце",
-        "uk": "Речення: велика літера на початку, крапка в кінці"
+        "uk": "Речення: велика літера на початку, крапка в кінці",
+        "ready": true
        },
        {
         "id": "nomen",
         "t": "Namenwörter mit der, die, das",
         "ru": "Существительные с der, die, das",
-        "uk": "Іменники з der, die, das"
+        "uk": "Іменники з der, die, das",
+        "ready": true
        },
        {
         "id": "schreiben",
         "t": "Eigene Wörter und Sätze schreiben",
         "ru": "Пишем свои слова и предложения",
-        "uk": "Пишемо свої слова й речення"
+        "uk": "Пишемо свої слова й речення",
+        "ready": true
        },
        {
         "id": "gespraech",
         "t": "Gesprächsregeln im Erzählkreis",
         "ru": "Правила разговора в кругу",
-        "uk": "Правила розмови в колі"
+        "uk": "Правила розмови в колі",
+        "ready": true
        },
        {
         "id": "verstehen",
         "t": "Lesen und verstehen: Fragen zum Text",
         "ru": "Читаем и понимаем: вопросы к тексту",
-        "uk": "Читаємо й розуміємо: питання до тексту"
+        "uk": "Читаємо й розуміємо: питання до тексту",
+        "ready": true
        }
       ]
      },
@@ -413,79 +426,92 @@
         "id": "sounds",
         "t": "Sounds in words: blend and segment",
         "ru": "Звуки в словах: соединяем и разбиваем",
-        "uk": "Звуки в словах: з'єднуємо й розбиваємо"
+        "uk": "Звуки в словах: з'єднуємо й розбиваємо",
+        "ready": true
        },
        {
         "id": "vowels",
         "t": "Short and long vowels",
         "ru": "Короткие и долгие гласные",
-        "uk": "Короткі й довгі голосні"
+        "uk": "Короткі й довгі голосні",
+        "ready": true
        },
        {
         "id": "digraphs",
         "t": "Digraphs: sh, ch, th, wh, ck",
         "ru": "Буквосочетания: sh, ch, th, wh, ck",
-        "uk": "Буквосполучення: sh, ch, th, wh, ck"
+        "uk": "Буквосполучення: sh, ch, th, wh, ck",
+        "ready": true
        },
        {
         "id": "silente",
         "t": "Silent e",
         "ru": "Немая e на конце",
-        "uk": "Німа e в кінці"
+        "uk": "Німа e в кінці",
+        "ready": true
        },
        {
         "id": "vowelteams",
         "t": "Vowel teams: ai, ay, ee, ea, oa",
         "ru": "Пары гласных: ai, ay, ee, ea, oa",
-        "uk": "Пари голосних: ai, ay, ee, ea, oa"
+        "uk": "Пари голосних: ai, ay, ee, ea, oa",
+        "ready": true
        },
        {
         "id": "sightwords",
         "t": "Sight words",
         "ru": "Слова «с первого взгляда»",
-        "uk": "Слова «з першого погляду»"
+        "uk": "Слова «з першого погляду»",
+        "ready": true
        },
        {
         "id": "syllables",
         "t": "Syllables",
         "ru": "Слоги",
-        "uk": "Склади"
+        "uk": "Склади",
+        "ready": true
        },
        {
         "id": "sentence",
         "t": "Sentences: capital letter and end mark",
         "ru": "Предложение: большая буква и знак в конце",
-        "uk": "Речення: велика літера й знак у кінці"
+        "uk": "Речення: велика літера й знак у кінці",
+        "ready": true
        },
        {
         "id": "partsofspeech",
         "t": "Nouns, verbs and adjectives",
         "ru": "Существительные, глаголы, прилагательные",
-        "uk": "Іменники, дієслова, прикметники"
+        "uk": "Іменники, дієслова, прикметники",
+        "ready": true
        },
        {
         "id": "story",
         "t": "Story parts: characters, setting, events",
         "ru": "Части истории: герои, место, события",
-        "uk": "Частини історії: герої, місце, події"
+        "uk": "Частини історії: герої, місце, події",
+        "ready": true
        },
        {
         "id": "maintopic",
         "t": "Main topic and key details",
         "ru": "Главная тема и важные детали",
-        "uk": "Головна тема й важливі деталі"
+        "uk": "Головна тема й важливі деталі",
+        "ready": true
        },
        {
         "id": "writing",
         "t": "Writing: opinion, how-to, story",
         "ru": "Пишем: мнение, инструкция, история",
-        "uk": "Пишемо: думка, інструкція, історія"
+        "uk": "Пишемо: думка, інструкція, історія",
+        "ready": true
        },
        {
         "id": "retell",
         "t": "Retelling a story",
         "ru": "Пересказываем историю",
-        "uk": "Переказуємо історію"
+        "uk": "Переказуємо історію",
+        "ready": true
        }
       ]
      },

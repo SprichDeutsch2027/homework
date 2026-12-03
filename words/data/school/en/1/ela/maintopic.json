@@ -1,0 +1,279 @@
+{
+ "id": "maintopic",
+ "t": "Main topic and key details",
+ "ru": "Главная тема и важные детали",
+ "uk": "Головна тема й важливі деталі",
+ "subj": "ela",
+ "g": 1,
+ "cast": [
+  "rosa",
+  "amir"
+ ],
+ "steps": [
+  {
+   "say": "Some texts teach us facts. Read: Frogs live near water. Frogs can jump far. Baby frogs are called tadpoles.",
+   "tr": {
+    "ru": "Некоторые тексты учат нас фактам. Читаем: лягушки живут у воды. Лягушки далеко прыгают. Детёнышей лягушек называют головастиками.",
+    "uk": "Деякі тексти вчать нас фактів. Читаємо: жаби живуть біля води. Жаби далеко стрибають. Малят жаб називають пуголовками."
+   },
+   "easy": [
+    {
+     "ru": "Это «informational text» — текст с фактами, а не сказка.",
+     "uk": "Це «informational text» — текст із фактами, а не казка."
+    },
+    {
+     "ru": "Текст о фактах.",
+     "uk": "Текст про факти."
+    }
+   ],
+   "anim": {
+    "k": "text",
+    "lines": [
+     "Frogs live near water.",
+     "Frogs can jump far.",
+     "Baby frogs are called tadpoles."
+    ]
+   },
+   "who": 0
+  },
+  {
+   "say": "The main topic is what the text is all about: frogs.",
+   "tr": {
+    "ru": "Главная тема — то, о чём весь текст: лягушки.",
+    "uk": "Головна тема — те, про що весь текст: жаби."
+   },
+   "easy": [
+    {
+     "ru": "«Main topic» — главная тема. Здесь каждое предложение о лягушках.",
+     "uk": "«Main topic» — головна тема. Тут кожне речення про жаб."
+    },
+    {
+     "ru": "Все о лягушках.",
+     "uk": "Усе про жаб."
+    }
+   ],
+   "anim": {
+    "k": "text",
+    "lines": [
+     "Frogs live near water.",
+     "Frogs can jump far.",
+     "Baby frogs are called tadpoles."
+    ],
+    "hi": [
+     "Frogs",
+     "frogs"
+    ]
+   },
+   "who": 0
+  },
+  {
+   "say": "Key details tell more about the main topic.",
+   "tr": {
+    "ru": "Важные детали рассказывают больше о главной теме.",
+    "uk": "Важливі деталі розповідають більше про головну тему."
+   },
+   "easy": [
+    {
+     "ru": "«Key details» — факты: где живут, как прыгают, как зовут малышей.",
+     "uk": "«Key details» — факти: де живуть, як стрибають, як звуть малят."
+    },
+    {
+     "ru": "Детали — факты.",
+     "uk": "Деталі — факти."
+    }
+   ],
+   "anim": {
+    "k": "text",
+    "lines": [
+     "Frogs live near water.",
+     "Frogs can jump far.",
+     "Baby frogs are called tadpoles."
+    ],
+    "hi": [
+     "near water",
+     "jump far",
+     "tadpoles"
+    ]
+   },
+   "who": 1
+  },
+  {
+   "say": "Look at the title and the pictures for clues.",
+   "tr": {
+    "ru": "Ищи подсказки в заголовке и на картинках.",
+    "uk": "Шукай підказки в заголовку й на малюнках."
+   },
+   "easy": [
+    {
+     "ru": "«Title» — заголовок, «clue» — подсказка.",
+     "uk": "«Title» — заголовок, «clue» — підказка."
+    },
+    {
+     "ru": "Заголовок и картинки.",
+     "uk": "Заголовок і малюнки."
+    }
+   ],
+   "anim": {
+    "k": "icons",
+    "list": [
+     [
+      "📰",
+      "title"
+     ],
+     [
+      "🖼️",
+      "pictures"
+     ]
+    ]
+   },
+   "who": 0
+  }
+ ],
+ "words": [
+  [
+   "a fact",
+   "факт",
+   "факт"
+  ],
+  [
+   "the main topic",
+   "главная тема",
+   "головна тема"
+  ],
+  [
+   "a key detail",
+   "важная деталь",
+   "важлива деталь"
+  ],
+  [
+   "a title",
+   "заголовок",
+   "заголовок"
+  ],
+  [
+   "a clue",
+   "подсказка",
+   "підказка"
+  ],
+  [
+   "mostly",
+   "в основном",
+   "переважно"
+  ],
+  [
+   "a tadpole",
+   "головастик",
+   "пуголовок"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "What is the main topic?",
+   "opts": [
+    "frogs",
+    "water",
+    "jumping"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Весь текст о лягушках.",
+    "uk": "Увесь текст про жаб."
+   },
+   "anim": {
+    "k": "text",
+    "lines": [
+     "Frogs live near water.",
+     "Frogs can jump far.",
+     "Baby frogs are called tadpoles."
+    ]
+   }
+  },
+  {
+   "q": "Which is a key detail?",
+   "opts": [
+    "Frogs can jump far.",
+    "I like dogs.",
+    "The sky is blue."
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Этот факт — о лягушках.",
+    "uk": "Цей факт — про жаб."
+   }
+  },
+  {
+   "q": "What are baby frogs called?",
+   "opts": [
+    "tadpoles",
+    "puppies",
+    "kittens"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Baby frogs are called tadpoles.",
+    "uk": "Baby frogs are called tadpoles."
+   },
+   "anim": {
+    "k": "text",
+    "lines": [
+     "Frogs live near water.",
+     "Frogs can jump far.",
+     "Baby frogs are called tadpoles."
+    ]
+   }
+  },
+  {
+   "q": "What is the main topic?",
+   "opts": [
+    "bees",
+    "honey",
+    "a hive"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Все предложения о пчёлах.",
+    "uk": "Усі речення про бджіл."
+   },
+   "anim": {
+    "k": "text",
+    "lines": [
+     "Bees make honey.",
+     "Bees live in a hive."
+    ]
+   }
+  },
+  {
+   "q": "Where do bees live?",
+   "opts": [
+    "in a hive",
+    "in the water",
+    "in a tree house"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Bees live in a hive.",
+    "uk": "Bees live in a hive."
+   },
+   "anim": {
+    "k": "text",
+    "lines": [
+     "Bees make honey.",
+     "Bees live in a hive."
+    ]
+   }
+  },
+  {
+   "q": "Where can you find clues?",
+   "opts": [
+    "in the title and the pictures",
+    "on the page number",
+    "nowhere"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Заголовок и картинки подсказывают.",
+    "uk": "Заголовок і малюнки підказують."
+   }
+  }
+ ]
+}

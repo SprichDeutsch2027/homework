@@ -1,0 +1,253 @@
+{
+ "id": "satz",
+ "t": "Der Satz: großer Anfang, Punkt am Ende",
+ "ru": "Предложение: большая буква в начале, точка в конце",
+ "uk": "Речення: велика літера на початку, крапка в кінці",
+ "subj": "deutsch",
+ "g": 1,
+ "cast": [
+  "irina",
+  "danya"
+ ],
+ "steps": [
+  {
+   "say": "Ein Satz beginnt mit einem großen Buchstaben.",
+   "tr": {
+    "ru": "Предложение начинается с большой буквы.",
+    "uk": "Речення починається з великої літери."
+   },
+   "easy": [
+    {
+     "ru": "Первое слово предложения всегда пишем с большой буквы.",
+     "uk": "Перше слово речення завжди пишемо з великої літери."
+    },
+    {
+     "ru": "Начало — большая буква.",
+     "uk": "Початок — велика літера."
+    }
+   ],
+   "anim": {
+    "k": "sent",
+    "s": "Der Hund spielt.",
+    "first": true
+   },
+   "who": 0
+  },
+  {
+   "say": "Am Ende steht ein Punkt.",
+   "tr": {
+    "ru": "В конце стоит точка.",
+    "uk": "У кінці стоїть крапка."
+   },
+   "easy": [
+    {
+     "ru": "Точка показывает: предложение закончилось.",
+     "uk": "Крапка показує: речення закінчилося."
+    },
+    {
+     "ru": "Конец — точка.",
+     "uk": "Кінець — крапка."
+    }
+   ],
+   "anim": {
+    "k": "sent",
+    "s": "Der Hund spielt.",
+    "first": true,
+    "end": true
+   },
+   "who": 0
+  },
+  {
+   "say": "Eine Frage endet mit einem Fragezeichen: Wo ist der Ball?",
+   "tr": {
+    "ru": "Вопрос заканчивается вопросительным знаком: Wo ist der Ball?",
+    "uk": "Питання закінчується знаком питання: Wo ist der Ball?"
+   },
+   "easy": [
+    {
+     "ru": "«Das Fragezeichen» — знак вопроса.",
+     "uk": "«Das Fragezeichen» — знак питання."
+    },
+    {
+     "ru": "Вопрос — ?",
+     "uk": "Питання — ?"
+    }
+   ],
+   "anim": {
+    "k": "sent",
+    "s": "Wo ist der Ball?",
+    "end": true
+   },
+   "who": 0
+  },
+  {
+   "say": "Zwischen den Wörtern lassen wir Platz.",
+   "tr": {
+    "ru": "Между словами оставляем место.",
+    "uk": "Між словами залишаємо місце."
+   },
+   "easy": [
+    {
+     "ru": "Промежуток между словами — примерно один палец.",
+     "uk": "Проміжок між словами — приблизно один палець."
+    },
+    {
+     "ru": "Слово — пробел — слово.",
+     "uk": "Слово — пробіл — слово."
+    }
+   ],
+   "anim": {
+    "k": "sent",
+    "s": "Ich esse einen Apfel.",
+    "gaps": true
+   },
+   "who": 1
+  },
+  {
+   "say": "Ein Satz sagt etwas Ganzes: Ich esse einen Apfel.",
+   "tr": {
+    "ru": "Предложение сообщает законченную мысль: Я ем яблоко.",
+    "uk": "Речення повідомляє закінчену думку: Я їм яблуко."
+   },
+   "easy": [
+    {
+     "ru": "Предложение можно понять само по себе: кто? что делает?",
+     "uk": "Речення можна зрозуміти саме собою: хто? що робить?"
+    },
+    {
+     "ru": "Кто и что делает.",
+     "uk": "Хто і що робить."
+    }
+   ],
+   "anim": {
+    "k": "sent",
+    "s": "Ich esse einen Apfel.",
+    "first": true,
+    "end": true
+   },
+   "who": 0
+  }
+ ],
+ "words": [
+  [
+   "der Satz",
+   "предложение",
+   "речення"
+  ],
+  [
+   "der Punkt",
+   "точка",
+   "крапка"
+  ],
+  [
+   "das Fragezeichen",
+   "вопросительный знак",
+   "знак питання"
+  ],
+  [
+   "das Ausrufezeichen",
+   "восклицательный знак",
+   "знак оклику"
+  ],
+  [
+   "der Anfang",
+   "начало",
+   "початок"
+  ],
+  [
+   "das Ende",
+   "конец",
+   "кінець"
+  ],
+  [
+   "der Platz",
+   "место, промежуток",
+   "місце, проміжок"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "Womit beginnt ein Satz?",
+   "opts": [
+    "mit einem großen Buchstaben",
+    "mit einem Punkt",
+    "mit einer Zahl"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Первая буква — большая.",
+    "uk": "Перша літера — велика."
+   }
+  },
+  {
+   "q": "Was steht am Ende einer Frage?",
+   "opts": [
+    "?",
+    ".",
+    "!"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "У вопроса в конце ?",
+    "uk": "У питання в кінці ?"
+   }
+  },
+  {
+   "q": "Welcher Satz ist richtig?",
+   "opts": [
+    "Die Katze schläft.",
+    "die Katze schläft",
+    "Die Katze schläft"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Большая буква в начале и точка в конце.",
+    "uk": "Велика літера на початку й крапка в кінці."
+   }
+  },
+  {
+   "q": "Was fehlt? «Ich male ein Bild»",
+   "opts": [
+    "ein Punkt",
+    "ein Fragezeichen",
+    "ein Komma"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Это не вопрос — в конце точка.",
+    "uk": "Це не питання — у кінці крапка."
+   }
+  },
+  {
+   "q": "Welcher Satz ist eine Frage?",
+   "opts": [
+    "Kommst du mit?",
+    "Ich komme mit.",
+    "Komm mit!"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Вопрос — со знаком ?",
+    "uk": "Питання — зі знаком ?"
+   }
+  },
+  {
+   "q": "Wie viele Wörter hat der Satz?",
+   "opts": [
+    "4",
+    "3",
+    "5"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Der – Ball – ist – rot: четыре слова.",
+    "uk": "Der – Ball – ist – rot: чотири слова."
+   },
+   "anim": {
+    "k": "sent",
+    "s": "Der Ball ist rot.",
+    "gaps": true
+   }
+  }
+ ]
+}

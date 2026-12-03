@@ -1,0 +1,276 @@
+{
+ "id": "partsofspeech",
+ "t": "Nouns, verbs and adjectives",
+ "ru": "Существительные, глаголы, прилагательные",
+ "uk": "Іменники, дієслова, прикметники",
+ "subj": "ela",
+ "g": 1,
+ "cast": [
+  "rosa",
+  "amir"
+ ],
+ "steps": [
+  {
+   "say": "A noun is a person, a place, or a thing.",
+   "tr": {
+    "ru": "Существительное — это человек, место или предмет.",
+    "uk": "Іменник — це людина, місце або предмет."
+   },
+   "easy": [
+    {
+     "ru": "«Noun» отвечает на вопрос «кто?» или «что?»: girl, school, ball.",
+     "uk": "«Noun» відповідає на питання «хто?» або «що?»: girl, school, ball."
+    },
+    {
+     "ru": "Кто? Что? — noun.",
+     "uk": "Хто? Що? — noun."
+    }
+   ],
+   "anim": {
+    "k": "icons",
+    "list": [
+     [
+      "👧",
+      "girl"
+     ],
+     [
+      "🏫",
+      "school"
+     ],
+     [
+      "⚽",
+      "ball"
+     ]
+    ]
+   },
+   "who": 0
+  },
+  {
+   "say": "A verb is an action word: run, jump, eat.",
+   "tr": {
+    "ru": "Глагол — слово-действие: бежать, прыгать, есть.",
+    "uk": "Дієслово — слово-дія: бігти, стрибати, їсти."
+   },
+   "easy": [
+    {
+     "ru": "«Verb» показывает, что делают: run, jump, eat.",
+     "uk": "«Verb» показує, що роблять: run, jump, eat."
+    },
+    {
+     "ru": "Что делает? — verb.",
+     "uk": "Що робить? — verb."
+    }
+   ],
+   "anim": {
+    "k": "icons",
+    "list": [
+     [
+      "🏃",
+      "run"
+     ],
+     [
+      "🤸",
+      "jump"
+     ],
+     [
+      "🍽️",
+      "eat"
+     ]
+    ]
+   },
+   "who": 0
+  },
+  {
+   "say": "An adjective tells about a noun: big, red, happy.",
+   "tr": {
+    "ru": "Прилагательное описывает существительное: большой, красный, весёлый.",
+    "uk": "Прикметник описує іменник: великий, червоний, веселий."
+   },
+   "easy": [
+    {
+     "ru": "«Adjective» отвечает на вопрос «какой?».",
+     "uk": "«Adjective» відповідає на питання «який?»."
+    },
+    {
+     "ru": "Какой? — adjective.",
+     "uk": "Який? — adjective."
+    }
+   ],
+   "anim": {
+    "k": "icons",
+    "list": [
+     [
+      "🐘",
+      "big"
+     ],
+     [
+      "🍎",
+      "red"
+     ],
+     [
+      "😊",
+      "happy"
+     ]
+    ]
+   },
+   "who": 0
+  },
+  {
+   "say": "The big dog runs.",
+   "tr": {
+    "ru": "Большая собака бежит.",
+    "uk": "Великий собака біжить."
+   },
+   "easy": [
+    {
+     "ru": "dog — существительное (синий), runs — глагол (красный), big — прилагательное (зелёный).",
+     "uk": "dog — іменник (синій), runs — дієслово (червоний), big — прикметник (зелений)."
+    },
+    {
+     "ru": "big — dog — runs.",
+     "uk": "big — dog — runs."
+    }
+   ],
+   "anim": {
+    "k": "sent",
+    "s": "The big dog runs.",
+    "tags": {
+     "big": "a",
+     "dog": "n",
+     "runs": "v"
+    }
+   },
+   "who": 1
+  }
+ ],
+ "words": [
+  [
+   "a noun",
+   "существительное",
+   "іменник"
+  ],
+  [
+   "a verb",
+   "глагол",
+   "дієслово"
+  ],
+  [
+   "an adjective",
+   "прилагательное",
+   "прикметник"
+  ],
+  [
+   "a person",
+   "человек",
+   "людина"
+  ],
+  [
+   "a place",
+   "место",
+   "місце"
+  ],
+  [
+   "a thing",
+   "предмет, вещь",
+   "предмет, річ"
+  ],
+  [
+   "an action",
+   "действие",
+   "дія"
+  ],
+  [
+   "describe",
+   "описывать",
+   "описувати"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "Which word is a noun?",
+   "opts": [
+    "cat",
+    "jump",
+    "happy"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "cat — кто? Существительное.",
+    "uk": "cat — хто? Іменник."
+   }
+  },
+  {
+   "q": "Which word is a verb?",
+   "opts": [
+    "swim",
+    "blue",
+    "tree"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "swim — что делать? Глагол.",
+    "uk": "swim — що робити? Дієслово."
+   }
+  },
+  {
+   "q": "Which word is an adjective?",
+   "opts": [
+    "tall",
+    "sing",
+    "house"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "tall — какой? Прилагательное.",
+    "uk": "tall — який? Прикметник."
+   }
+  },
+  {
+   "q": "«The red ball rolls.» Which word is the verb?",
+   "opts": [
+    "rolls",
+    "red",
+    "ball"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "rolls — катится.",
+    "uk": "rolls — котиться."
+   },
+   "anim": {
+    "k": "sent",
+    "s": "The red ball rolls."
+   }
+  },
+  {
+   "q": "«The red ball rolls.» Which word is the adjective?",
+   "opts": [
+    "red",
+    "rolls",
+    "ball"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "red — какой? красный.",
+    "uk": "red — який? червоний."
+   },
+   "anim": {
+    "k": "sent",
+    "s": "The red ball rolls."
+   }
+  },
+  {
+   "q": "A place is a …",
+   "opts": [
+    "noun",
+    "verb",
+    "adjective"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Место — это существительное.",
+    "uk": "Місце — це іменник."
+   }
+  }
+ ]
+}

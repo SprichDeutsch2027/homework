@@ -734,7 +734,11 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
   `pat` (узор: r b y g c t ?, `group`), `sym` (бабочка), `coins` (центы числами, купюры `"n5"`, `sum`), `tally` (Strichliste: `rows`, `max`, `nums`).
   US Math 1 полностью (14 тем, `en1_math.py`). Анимации: `balance` (весы: `l`, `r`, `lv`/`rv` — перекос), `chart` (таблица сотни `from`–`to`, `hi`), `pv` (tens | ones),
   `len` (полоски `[имя, длина, сдвиг]`, `start`, `units` — скрепки), `clock` (`h`, `m`, `hi`: h|m), `pic` (график-картинка), `solids` (cube/sphere/cone/cylinder), `compose` (2 треугольника → квадрат),
-  `frac` (пицца: `n`, `fill`, `bad` — неравные части, `n2` — вторая для сравнения); `take` и `objs` с `icon`. Галерея всех анимаций темы для проверки — рендер `scAnim` по шагам и заданиям.
+  `frac` (пицца: `n`, `fill`, `bad` — неравные части, `n2` — вторая для сравнения); `take` и `objs` с `icon`.
+  Deutsch 1 (13 тем, `de1_deutsch.py`) и ELA 1 (13 тем, `en1_ela.py`) — параллельно. «Буквенные» анимации — HTML (обёртка `.sa.sah`): `word` (буквы-плитки: `hi`, `col` — гласные красным,
+  `arcs` — дуги слогов `[[начало, конец)]`, `split`, `pic` — эмодзи), `words` (столбик слов), `tiles` (Anlauttabelle: `[буква, эмодзи, слово]`, `hi`), `pairs` (A a; `big`),
+  `blend` (звуки → слово: `parts`, `w`, `pic`), `magic` (silent e: `from` → `to`), `sent` (`first` — большая буква, `end` — знак, `gaps` — пробелы, `mark` — слова, `tags` {слово: n|v|a}),
+  `text` (`lines`, `hi` — подсветка фраз), `icons` ([эмодзи, подпись]), `artcols` (der/die/das колонками). Галерея всех анимаций темы для проверки — рендер `scAnim` по шагам и заданиям.
   Пилоты: DE Mathe 1 `plus10`, US Math 1 `strategies`. Озвучка — `grSpeak` (нейрозаписей для фраз Школы ещё нет → голос браузера; добавить через tools/voice).
 
 ## 33. Голос (Sprich-Stimme), шаг Г1 (а): обученная модель чтения — буквы → звуки (03.12, первые веса)

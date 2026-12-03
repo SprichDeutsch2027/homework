@@ -376,5 +376,37 @@ function scAnim(a) {
       return s };
     return svg(340, 112, a.n2 ? pie(95, a.n, 1) + pie(245, a.n2, 1) : pie(170, a.n, a.fill, a.bad));
   }
+  /* ---- буквы и тексты: HTML вместо SVG ---- */
+  const H = (body, cls) => `<div class="sa sah ${cls || ""}">${body}</div>`, E = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const VOW = /[aeiouäöüAEIOUÄÖÜ]/;
+  const word = (a, d0) => { const ch = [...a.w], hi = a.hi || [], arcs = a.arcs || [];
+    const tile = (c, i) => c === " " ? `<i class="sp"></i>` : `<b class="sa-pop${hi.includes(i) ? " hi" : ""}${a.col && VOW.test(c) ? " v" : ""}" style="--d:${(d0 || 0) + (a.split ? i * .35 : i * .06)}s">${E(c)}</b>`;
+    let inner = "";
+    if (arcs.length) { let i = 0; arcs.forEach(([s0, e0], k) => { while (i < s0) { inner += tile(ch[i], i); i++ }
+        inner += `<span class="arc sa-pop" style="--d:${(d0 || 0) + .6 + k * .45}s">${ch.slice(s0, e0).map((c, j) => tile(c, s0 + j)).join("")}</span>`; i = e0 });
+      while (i < ch.length) { inner += tile(ch[i], i); i++ } }
+    else inner = ch.map(tile).join("");
+    return `<div class="saw${a.split ? " split" : ""}">${a.pic ? `<span class="pic sa-pop" style="--d:${d0 || 0}s">${a.pic}</span>` : ""}<span class="lt">${inner}</span></div>` };
+  if (a.k === "word") return H(word(a));
+  if (a.k === "words") return H(a.list.map((w, k) => word(w, k * .8)).join(""), "col");
+  if (a.k === "tiles") return H(`<div class="satiles">${a.list.map(([l, p, w], k) => `<span class="sa-pop${a.hi === l ? " hi" : ""}" style="--d:${k * .06}s"><b>${E(l)}</b><i>${p}</i><small>${E(w || "")}</small></span>`).join("")}</div>`);
+  if (a.k === "pairs") return H(`<div class="sapairs${a.big ? " big" : ""}">${a.list.map(([A, b], k) => `<span class="sa-pop" style="--d:${k * .3}s"><b>${E(A)}</b><b>${E(b)}</b></span>`).join("")}</div>`);
+  if (a.k === "blend") { const n = a.parts.length;
+    return H(`<div class="sablend"><div class="parts">${a.parts.map((p, k) => `<b class="sa-pop" style="--d:${k * .45}s">${E(p)}</b>`).join(`<i>·</i>`)}</div>` +
+      `<div class="arrow sa-pop" style="--d:${n * .45 + .2}s">↓</div><div class="whole sa-pop" style="--d:${n * .45 + .6}s">${a.pic ? `<span class="pic">${a.pic}</span>` : ""}<b>${E(a.w)}</b></div></div>`) }
+  if (a.k === "magic") { const t = [...a.to];
+    return H(`<div class="samagic"><span class="sa-pop">${E(a.from)}</span><i class="sa-pop" style="--d:.5s">+ e ✨</i><i class="sa-pop" style="--d:.9s">→</i>` +
+      `<span class="sa-pop to" style="--d:1.3s">${t.map((c, i) => i === t.length - 1 ? `<u>${c}</u>` : VOW.test(c) ? `<em>${c}</em>` : E(c)).join("")}</span>${a.pic ? `<span class="pic sa-pop" style="--d:1.6s">${a.pic}</span>` : ""}</div>`) }
+  if (a.k === "sent") { const ws = a.s.split(" "), last = ws.length - 1, TAG = { n: "noun", v: "verb", a: "adjective" }, mk = a.mark || [];
+    return H(`<div class="sasent${a.gaps ? " gaps" : ""}">${ws.map((w, k) => { let h = E(w), m = w.match(/^(.*?)([.?!]?)$/), core = m[1], pun = m[2], tg = a.tags && a.tags[core];
+        if (a.first && k === 0) h = `<em class="cap">${E(core[0])}</em>${E(core.slice(1))}${E(pun)}`;
+        if (a.end && k === last && pun) h = `${E(core)}<em class="end">${E(pun)}</em>`;
+        if (a.first && a.end && k === 0 && k === last) h = `<em class="cap">${E(core[0])}</em>${E(core.slice(1))}<em class="end">${E(pun)}</em>`;
+        return `<span class="w sa-pop${mk.includes(core) ? " mk" : ""}${tg ? " t-" + tg : ""}" style="--d:${k * .25}s"><span>${h}</span>${tg ? `<small>${TAG[tg]}</small>` : ""}</span>` }).join(a.gaps ? `<i class="gap sa-pop" style="--d:1s">␣</i>` : " ")}</div>`) }
+  if (a.k === "text") { const hi = (a.hi || []).slice().sort((x, y) => y.length - x.length);
+    return H(`<div class="satext">${a.lines.map((l, k) => { let h = E(l); hi.forEach(t => { h = h.split(E(t)).join(`\u0001${E(t)}\u0002`) });
+        return `<p class="sa-pop" style="--d:${k * .4}s">${h.replace(/\u0001/g, "<mark>").replace(/\u0002/g, "</mark>")}</p>` }).join("")}</div>`) }
+  if (a.k === "icons") return H(`<div class="saicons">${a.list.map(([i, t], k) => `<span class="sa-pop" style="--d:${k * .4}s"><i>${i}</i><b>${E(t)}</b></span>`).join("")}</div>`);
+  if (a.k === "artcols") return H(`<div class="saart">${Object.entries(a.cols).map(([ar, L], k) => `<div class="c-${ar} sa-pop" style="--d:${k * .4}s"><b>${ar}</b>${L.map(w => `<span>${E(w)}</span>`).join("")}</div>`).join("")}</div>`);
   return "";
 }

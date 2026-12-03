@@ -1,0 +1,266 @@
+{
+ "id": "vowels",
+ "t": "Short and long vowels",
+ "ru": "Короткие и долгие гласные",
+ "uk": "Короткі й довгі голосні",
+ "subj": "ela",
+ "g": 1,
+ "cast": [
+  "rosa",
+  "amir"
+ ],
+ "steps": [
+  {
+   "say": "The vowels are a, e, i, o, u.",
+   "tr": {
+    "ru": "Гласные буквы: a, e, i, o, u.",
+    "uk": "Голосні літери: a, e, i, o, u."
+   },
+   "easy": [
+    {
+     "ru": "«Vowels» — гласные. Все остальные буквы — «consonants», согласные.",
+     "uk": "«Vowels» — голосні. Усі інші літери — «consonants», приголосні."
+    },
+    {
+     "ru": "a e i o u.",
+     "uk": "a e i o u."
+    }
+   ],
+   "anim": {
+    "k": "word",
+    "w": "a e i o u",
+    "col": true
+   },
+   "who": 0
+  },
+  {
+   "say": "Short a sounds like in cat.",
+   "tr": {
+    "ru": "Короткое a звучит как в слове cat.",
+    "uk": "Коротке a звучить як у слові cat."
+   },
+   "easy": [
+    {
+     "ru": "Короткий звук — быстрый, как «э» в слове cat.",
+     "uk": "Короткий звук — швидкий, як «е» в слові cat."
+    },
+    {
+     "ru": "cat — короткое a.",
+     "uk": "cat — коротке a."
+    }
+   ],
+   "anim": {
+    "k": "word",
+    "w": "cat",
+    "pic": "🐱",
+    "col": true
+   },
+   "who": 0
+  },
+  {
+   "say": "Long a says its name, like in cake.",
+   "tr": {
+    "ru": "Долгое a звучит как своё название — «эй», как в cake.",
+    "uk": "Довге a звучить як своя назва — «ей», як у cake."
+   },
+   "easy": [
+    {
+     "ru": "«Says its name» — звучит так, как называется буква: a — «эй».",
+     "uk": "«Says its name» — звучить так, як називається літера: a — «ей»."
+    },
+    {
+     "ru": "cake — долгое a.",
+     "uk": "cake — довге a."
+    }
+   ],
+   "anim": {
+    "k": "word",
+    "w": "cake",
+    "pic": "🎂",
+    "col": true
+   },
+   "who": 1
+  },
+  {
+   "say": "Short o: hot. Long o: rope.",
+   "tr": {
+    "ru": "Короткое o: hot. Долгое o: rope.",
+    "uk": "Коротке o: hot. Довге o: rope."
+   },
+   "easy": [
+    {
+     "ru": "В hot — короткое «а», в rope — долгое «оу».",
+     "uk": "У hot — коротке «а», у rope — довге «оу»."
+    },
+    {
+     "ru": "hot — коротко, rope — долго.",
+     "uk": "hot — коротко, rope — довго."
+    }
+   ],
+   "anim": {
+    "k": "words",
+    "list": [
+     {
+      "k": "word",
+      "w": "hot",
+      "pic": "🔥",
+      "col": true
+     },
+     {
+      "k": "word",
+      "w": "rope",
+      "pic": "🪢",
+      "col": true
+     }
+    ]
+   },
+   "who": 0
+  },
+  {
+   "say": "Every word has at least one vowel.",
+   "tr": {
+    "ru": "В каждом слове есть хотя бы одна гласная.",
+    "uk": "У кожному слові є хоча б одна голосна."
+   },
+   "easy": [
+    {
+     "ru": "Найди красную букву в слове bus — это u.",
+     "uk": "Знайди червону літеру в слові bus — це u."
+    },
+    {
+     "ru": "bus — u.",
+     "uk": "bus — u."
+    }
+   ],
+   "anim": {
+    "k": "word",
+    "w": "bus",
+    "pic": "🚌",
+    "col": true
+   },
+   "who": 0
+  }
+ ],
+ "words": [
+  [
+   "a vowel",
+   "гласная",
+   "голосна"
+  ],
+  [
+   "a consonant",
+   "согласная",
+   "приголосна"
+  ],
+  [
+   "short",
+   "короткий",
+   "короткий"
+  ],
+  [
+   "long",
+   "долгий",
+   "довгий"
+  ],
+  [
+   "says its name",
+   "звучит как название буквы",
+   "звучить як назва літери"
+  ],
+  [
+   "a sound",
+   "звук",
+   "звук"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "Which letter is a vowel?",
+   "opts": [
+    "e",
+    "t",
+    "m"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "e — гласная.",
+    "uk": "e — голосна."
+   }
+  },
+  {
+   "q": "Is the a in «cat» short or long?",
+   "opts": [
+    "short",
+    "long"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "В cat a короткое.",
+    "uk": "У cat a коротке."
+   },
+   "anim": {
+    "k": "word",
+    "w": "cat",
+    "pic": "🐱",
+    "col": true
+   }
+  },
+  {
+   "q": "Is the i in «bike» short or long?",
+   "opts": [
+    "long",
+    "short"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "В bike i звучит «ай» — долгое.",
+    "uk": "У bike i звучить «ай» — довге."
+   },
+   "anim": {
+    "k": "word",
+    "w": "bike",
+    "pic": "🚲",
+    "col": true
+   }
+  },
+  {
+   "q": "Which word has a short u?",
+   "opts": [
+    "bus",
+    "cube",
+    "cute"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "bus — короткое u.",
+    "uk": "bus — коротке u."
+   }
+  },
+  {
+   "q": "How many vowel letters are there: a, e, i, o, u?",
+   "opts": [
+    "5",
+    "4",
+    "6"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Пять гласных букв.",
+    "uk": "П'ять голосних літер."
+   }
+  },
+  {
+   "q": "Which word has a long e?",
+   "opts": [
+    "tree",
+    "bed",
+    "red"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "tree — долгое «и».",
+    "uk": "tree — довге «і»."
+   }
+  }
+ ]
+}

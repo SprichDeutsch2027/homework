@@ -1,0 +1,291 @@
+{
+ "id": "sch_ei",
+ "t": "Besondere Buchstaben: sch, ch, ei, au, eu, ie",
+ "ru": "Особые буквы: sch, ch, ei, au, eu, ie",
+ "uk": "Особливі літери: sch, ch, ei, au, eu, ie",
+ "subj": "deutsch",
+ "g": 1,
+ "cast": [
+  "irina",
+  "danya"
+ ],
+ "steps": [
+  {
+   "say": "Manche Laute schreibt man mit mehreren Buchstaben: sch wie Schule.",
+   "tr": {
+    "ru": "Некоторые звуки пишут несколькими буквами: sch как в Schule.",
+    "uk": "Деякі звуки пишуть кількома літерами: sch як у Schule."
+   },
+   "easy": [
+    {
+     "ru": "Три буквы s-c-h вместе дают один звук «ш».",
+     "uk": "Три літери s-c-h разом дають один звук «ш»."
+    },
+    {
+     "ru": "sch = ш.",
+     "uk": "sch = ш."
+    }
+   ],
+   "anim": {
+    "k": "word",
+    "w": "Schule",
+    "pic": "🏫",
+    "hi": [
+     0,
+     1,
+     2
+    ]
+   },
+   "who": 0
+  },
+  {
+   "say": "ch wie Buch.",
+   "tr": {
+    "ru": "ch как в Buch.",
+    "uk": "ch як у Buch."
+   },
+   "easy": [
+    {
+     "ru": "ch звучит как мягкое «х»: Buch.",
+     "uk": "ch звучить як м'яке «х»: Buch."
+    },
+    {
+     "ru": "ch ≈ х.",
+     "uk": "ch ≈ х."
+    }
+   ],
+   "anim": {
+    "k": "word",
+    "w": "Buch",
+    "pic": "📖",
+    "hi": [
+     2,
+     3
+    ]
+   },
+   "who": 0
+  },
+  {
+   "say": "ei wie Eis. Wir sprechen es: ai.",
+   "tr": {
+    "ru": "ei как в Eis. Говорим: «ай».",
+    "uk": "ei як у Eis. Кажемо: «ай»."
+   },
+   "easy": [
+    {
+     "ru": "Внимание: пишем e-i, а говорим «ай».",
+     "uk": "Увага: пишемо e-i, а кажемо «ай»."
+    },
+    {
+     "ru": "ei = ай.",
+     "uk": "ei = ай."
+    }
+   ],
+   "anim": {
+    "k": "word",
+    "w": "Eis",
+    "pic": "🍦",
+    "hi": [
+     0,
+     1
+    ]
+   },
+   "who": 1
+  },
+  {
+   "say": "au wie Auto, eu wie Eule.",
+   "tr": {
+    "ru": "au как в Auto, eu как в Eule.",
+    "uk": "au як у Auto, eu як у Eule."
+   },
+   "easy": [
+    {
+     "ru": "au звучит «ау», eu — «ой».",
+     "uk": "au звучить «ау», eu — «ой»."
+    },
+    {
+     "ru": "au = ау, eu = ой.",
+     "uk": "au = ау, eu = ой."
+    }
+   ],
+   "anim": {
+    "k": "words",
+    "list": [
+     {
+      "k": "word",
+      "w": "Auto",
+      "pic": "🚗",
+      "hi": [
+       0,
+       1
+      ]
+     },
+     {
+      "k": "word",
+      "w": "Eule",
+      "pic": "🦉",
+      "hi": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "who": 0
+  },
+  {
+   "say": "ie wie Biene. Das i ist lang.",
+   "tr": {
+    "ru": "ie как в Biene. Звук «и» долгий.",
+    "uk": "ie як у Biene. Звук «і» довгий."
+   },
+   "easy": [
+    {
+     "ru": "ie — это долгое «и». Буква e здесь не читается отдельно.",
+     "uk": "ie — це довге «і». Літера e тут не читається окремо."
+    },
+    {
+     "ru": "ie = долгое и.",
+     "uk": "ie = довге і."
+    }
+   ],
+   "anim": {
+    "k": "word",
+    "w": "Biene",
+    "pic": "🐝",
+    "hi": [
+     1,
+     2
+    ]
+   },
+   "who": 0
+  }
+ ],
+ "words": [
+  [
+   "die Schule",
+   "школа",
+   "школа"
+  ],
+  [
+   "das Buch",
+   "книга",
+   "книжка"
+  ],
+  [
+   "das Eis",
+   "мороженое",
+   "морозиво"
+  ],
+  [
+   "das Auto",
+   "машина",
+   "машина"
+  ],
+  [
+   "die Eule",
+   "сова",
+   "сова"
+  ],
+  [
+   "die Biene",
+   "пчела",
+   "бджола"
+  ],
+  [
+   "der Laut",
+   "звук",
+   "звук"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "Welche Buchstaben machen den ersten Laut in Schaf?",
+   "opts": [
+    "sch",
+    "s",
+    "sc"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Звук «ш» пишется sch.",
+    "uk": "Звук «ш» пишеться sch."
+   },
+   "anim": {
+    "k": "word",
+    "w": "Schaf",
+    "pic": "🐑"
+   }
+  },
+  {
+   "q": "Wie spricht man ei?",
+   "opts": [
+    "ai",
+    "e – i",
+    "ii"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "ei говорим «ай».",
+    "uk": "ei кажемо «ай»."
+   }
+  },
+  {
+   "q": "Was fehlt? H _ _ s (Haus)",
+   "opts": [
+    "au",
+    "eu",
+    "ei"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Haus — «ау»: au.",
+    "uk": "Haus — «ау»: au."
+   },
+   "anim": {
+    "k": "word",
+    "w": "Haus",
+    "pic": "🏠"
+   }
+  },
+  {
+   "q": "Eule beginnt mit …",
+   "opts": [
+    "eu",
+    "ei",
+    "au"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Eule — «ой»: eu.",
+    "uk": "Eule — «ой»: eu."
+   }
+  },
+  {
+   "q": "Welches Wort hat ie?",
+   "opts": [
+    "Biene",
+    "Bein",
+    "Bus"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Bi-e-ne: ie — долгое и.",
+    "uk": "Bi-e-ne: ie — довге і."
+   }
+  },
+  {
+   "q": "Buch endet mit …",
+   "opts": [
+    "ch",
+    "sch",
+    "h"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Bu-ch: в конце ch.",
+    "uk": "Bu-ch: у кінці ch."
+   }
+  }
+ ]
+}

@@ -1,0 +1,286 @@
+{
+ "id": "nomen",
+ "t": "Namenwörter mit der, die, das",
+ "ru": "Существительные с der, die, das",
+ "uk": "Іменники з der, die, das",
+ "subj": "deutsch",
+ "g": 1,
+ "cast": [
+  "irina",
+  "danya"
+ ],
+ "steps": [
+  {
+   "say": "Namenwörter sind Namen für Menschen, Tiere und Dinge.",
+   "tr": {
+    "ru": "Существительные — это названия людей, животных и предметов.",
+    "uk": "Іменники — це назви людей, тварин і предметів."
+   },
+   "easy": [
+    {
+     "ru": "«Namenwort» (Nomen) — слово, которое отвечает на вопрос «кто?» или «что?».",
+     "uk": "«Namenwort» (Nomen) — слово, що відповідає на питання «хто?» або «що?»."
+    },
+    {
+     "ru": "Люди, звери, вещи.",
+     "uk": "Люди, звірі, речі."
+    }
+   ],
+   "anim": {
+    "k": "icons",
+    "list": [
+     [
+      "👩",
+      "Mama"
+     ],
+     [
+      "🐶",
+      "Hund"
+     ],
+     [
+      "⚽",
+      "Ball"
+     ]
+    ]
+   },
+   "who": 0
+  },
+  {
+   "say": "Namenwörter schreiben wir groß: der Hund, die Katze.",
+   "tr": {
+    "ru": "Существительные пишем с большой буквы: der Hund, die Katze.",
+    "uk": "Іменники пишемо з великої літери: der Hund, die Katze."
+   },
+   "easy": [
+    {
+     "ru": "Это особенность немецкого: все существительные — с большой буквы.",
+     "uk": "Це особливість німецької: усі іменники — з великої літери."
+    },
+    {
+     "ru": "Существительное — большая буква.",
+     "uk": "Іменник — велика літера."
+    }
+   ],
+   "anim": {
+    "k": "word",
+    "w": "Hund",
+    "pic": "🐶",
+    "hi": [
+     0
+    ]
+   },
+   "who": 0
+  },
+  {
+   "say": "Vor dem Namenwort steht oft ein Begleiter: der, die oder das.",
+   "tr": {
+    "ru": "Перед существительным часто стоит «спутник»: der, die или das.",
+    "uk": "Перед іменником часто стоїть «супутник»: der, die або das."
+   },
+   "easy": [
+    {
+     "ru": "«Begleiter» (артикль) — маленькое слово-помощник. Его нужно учить вместе со словом.",
+     "uk": "«Begleiter» (артикль) — маленьке слово-помічник. Його треба вчити разом зі словом."
+    },
+    {
+     "ru": "der, die, das.",
+     "uk": "der, die, das."
+    }
+   ],
+   "anim": {
+    "k": "artcols",
+    "cols": {
+     "der": [
+      "Hund",
+      "Ball"
+     ],
+     "die": [
+      "Katze",
+      "Sonne"
+     ],
+     "das": [
+      "Auto",
+      "Haus"
+     ]
+    }
+   },
+   "who": 0
+  },
+  {
+   "say": "der Ball, die Sonne, das Haus.",
+   "tr": {
+    "ru": "der Ball, die Sonne, das Haus.",
+    "uk": "der Ball, die Sonne, das Haus."
+   },
+   "easy": [
+    {
+     "ru": "Мяч — der, солнце — die, дом — das. Русский или украинский род не помогает — просто запоминаем.",
+     "uk": "М'яч — der, сонце — die, будинок — das. Український рід не допомагає — просто запам'ятовуємо."
+    },
+    {
+     "ru": "Учим слово с артиклем.",
+     "uk": "Вчимо слово з артиклем."
+    }
+   ],
+   "anim": {
+    "k": "artcols",
+    "cols": {
+     "der": [
+      "Ball"
+     ],
+     "die": [
+      "Sonne"
+     ],
+     "das": [
+      "Haus"
+     ]
+    }
+   },
+   "who": 1
+  },
+  {
+   "say": "Tipp: Lern jedes Namenwort mit seinem Begleiter!",
+   "tr": {
+    "ru": "Совет: учи каждое существительное вместе с его артиклем!",
+    "uk": "Порада: вчи кожен іменник разом з його артиклем!"
+   },
+   "easy": [
+    {
+     "ru": "Не «Hund», а «der Hund». Так запомнится сразу правильно.",
+     "uk": "Не «Hund», а «der Hund». Так запам'ятається одразу правильно."
+    },
+    {
+     "ru": "der Hund — вместе.",
+     "uk": "der Hund — разом."
+    }
+   ],
+   "anim": {
+    "k": "word",
+    "w": "der Hund",
+    "pic": "🐶",
+    "hi": [
+     0,
+     1,
+     2
+    ]
+   },
+   "who": 0
+  }
+ ],
+ "words": [
+  [
+   "das Namenwort",
+   "существительное",
+   "іменник"
+  ],
+  [
+   "das Nomen",
+   "существительное",
+   "іменник"
+  ],
+  [
+   "der Begleiter",
+   "артикль («спутник»)",
+   "артикль («супутник»)"
+  ],
+  [
+   "der, die, das",
+   "артикли",
+   "артиклі"
+  ],
+  [
+   "groß schreiben",
+   "писать с большой буквы",
+   "писати з великої літери"
+  ],
+  [
+   "das Ding",
+   "вещь, предмет",
+   "річ, предмет"
+  ],
+  [
+   "das Tier",
+   "животное",
+   "тварина"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "Welches Wort ist ein Namenwort?",
+   "opts": [
+    "Hund",
+    "laufen",
+    "rot"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Hund — кто? собака. Это существительное.",
+    "uk": "Hund — хто? собака. Це іменник."
+   }
+  },
+  {
+   "q": "Wie schreibt man Namenwörter?",
+   "opts": [
+    "groß",
+    "klein"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Существительные — с большой буквы.",
+    "uk": "Іменники — з великої літери."
+   }
+  },
+  {
+   "q": "der, die oder das? ___ Sonne",
+   "opts": [
+    "die",
+    "der",
+    "das"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "die Sonne.",
+    "uk": "die Sonne."
+   }
+  },
+  {
+   "q": "der, die oder das? ___ Auto",
+   "opts": [
+    "das",
+    "der",
+    "die"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "das Auto.",
+    "uk": "das Auto."
+   }
+  },
+  {
+   "q": "der, die oder das? ___ Ball",
+   "opts": [
+    "der",
+    "die",
+    "das"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "der Ball.",
+    "uk": "der Ball."
+   }
+  },
+  {
+   "q": "Welches Wort schreibt man groß?",
+   "opts": [
+    "Tisch",
+    "spielen",
+    "schnell"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Tisch — предмет, существительное.",
+    "uk": "Tisch — предмет, іменник."
+   }
+  }
+ ]
+}

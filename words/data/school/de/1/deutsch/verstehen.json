@@ -1,0 +1,318 @@
+{
+ "id": "verstehen",
+ "t": "Lesen und verstehen: Fragen zum Text",
+ "ru": "Читаем и понимаем: вопросы к тексту",
+ "uk": "Читаємо й розуміємо: питання до тексту",
+ "subj": "deutsch",
+ "g": 1,
+ "cast": [
+  "irina",
+  "danya"
+ ],
+ "steps": [
+  {
+   "say": "Wir lesen einen kurzen Text. Tim hat einen Hund. Der Hund heißt Bello. Bello spielt gern mit dem Ball.",
+   "tr": {
+    "ru": "Читаем короткий текст. У Тима есть собака. Собаку зовут Белло. Белло любит играть с мячом.",
+    "uk": "Читаємо короткий текст. У Тіма є собака. Собаку звати Белло. Белло любить гратися з м'ячем."
+   },
+   "easy": [
+    {
+     "ru": "Читай медленно, предложение за предложением.",
+     "uk": "Читай повільно, речення за реченням."
+    },
+    {
+     "ru": "Три предложения.",
+     "uk": "Три речення."
+    }
+   ],
+   "anim": {
+    "k": "text",
+    "lines": [
+     "Tim hat einen Hund.",
+     "Der Hund heißt Bello.",
+     "Bello spielt gern mit dem Ball."
+    ]
+   },
+   "who": 0
+  },
+  {
+   "say": "Wer? Tim und sein Hund Bello.",
+   "tr": {
+    "ru": "Кто? Тим и его собака Белло.",
+    "uk": "Хто? Тім і його собака Белло."
+   },
+   "easy": [
+    {
+     "ru": "«Wer?» — «кто?». Ищем в тексте людей и животных.",
+     "uk": "«Wer?» — «хто?». Шукаємо в тексті людей і тварин."
+    },
+    {
+     "ru": "Wer — кто.",
+     "uk": "Wer — хто."
+    }
+   ],
+   "anim": {
+    "k": "text",
+    "lines": [
+     "Tim hat einen Hund.",
+     "Der Hund heißt Bello.",
+     "Bello spielt gern mit dem Ball."
+    ],
+    "hi": [
+     "Tim",
+     "Bello"
+    ]
+   },
+   "who": 0
+  },
+  {
+   "say": "Was macht Bello gern? Er spielt mit dem Ball.",
+   "tr": {
+    "ru": "Что Белло любит делать? Он играет с мячом.",
+    "uk": "Що Белло любить робити? Він грається з м'ячем."
+   },
+   "easy": [
+    {
+     "ru": "«Was?» — «что?». Ответ стоит в третьем предложении.",
+     "uk": "«Was?» — «що?». Відповідь стоїть у третьому реченні."
+    },
+    {
+     "ru": "Was — что.",
+     "uk": "Was — що."
+    }
+   ],
+   "anim": {
+    "k": "text",
+    "lines": [
+     "Tim hat einen Hund.",
+     "Der Hund heißt Bello.",
+     "Bello spielt gern mit dem Ball."
+    ],
+    "hi": [
+     "spielt gern mit dem Ball"
+    ]
+   },
+   "who": 0
+  },
+  {
+   "say": "Die Antwort steht im Text. Wir suchen sie und zeigen mit dem Finger.",
+   "tr": {
+    "ru": "Ответ есть в тексте. Мы ищем его и показываем пальцем.",
+    "uk": "Відповідь є в тексті. Ми шукаємо її й показуємо пальцем."
+   },
+   "easy": [
+    {
+     "ru": "Не угадываем — находим в тексте.",
+     "uk": "Не вгадуємо — знаходимо в тексті."
+    },
+    {
+     "ru": "Ответ — в тексте.",
+     "uk": "Відповідь — у тексті."
+    }
+   ],
+   "anim": {
+    "k": "text",
+    "lines": [
+     "Tim hat einen Hund.",
+     "Der Hund heißt Bello.",
+     "Bello spielt gern mit dem Ball."
+    ],
+    "hi": [
+     "Bello"
+    ]
+   },
+   "who": 1
+  },
+  {
+   "say": "Tipp: Lies zuerst die Frage, dann den Text noch einmal.",
+   "tr": {
+    "ru": "Совет: сначала прочитай вопрос, потом ещё раз текст.",
+    "uk": "Порада: спершу прочитай питання, потім ще раз текст."
+   },
+   "easy": [
+    {
+     "ru": "Когда знаешь вопрос, легче найти ответ.",
+     "uk": "Коли знаєш питання, легше знайти відповідь."
+    },
+    {
+     "ru": "Вопрос → текст → ответ.",
+     "uk": "Питання → текст → відповідь."
+    }
+   ],
+   "anim": {
+    "k": "icons",
+    "list": [
+     [
+      "❓",
+      "Frage"
+     ],
+     [
+      "📖",
+      "Text"
+     ],
+     [
+      "👉",
+      "Antwort"
+     ]
+    ]
+   },
+   "who": 0
+  }
+ ],
+ "words": [
+  [
+   "der Text",
+   "текст",
+   "текст"
+  ],
+  [
+   "die Frage",
+   "вопрос",
+   "питання"
+  ],
+  [
+   "die Antwort",
+   "ответ",
+   "відповідь"
+  ],
+  [
+   "wer?",
+   "кто?",
+   "хто?"
+  ],
+  [
+   "was?",
+   "что?",
+   "що?"
+  ],
+  [
+   "wo?",
+   "где?",
+   "де?"
+  ],
+  [
+   "verstehen",
+   "понимать",
+   "розуміти"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "Wie heißt der Hund?",
+   "opts": [
+    "Bello",
+    "Tim",
+    "Ball"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "«Der Hund heißt Bello».",
+    "uk": "«Der Hund heißt Bello»."
+   },
+   "anim": {
+    "k": "text",
+    "lines": [
+     "Tim hat einen Hund.",
+     "Der Hund heißt Bello.",
+     "Bello spielt gern mit dem Ball."
+    ]
+   }
+  },
+  {
+   "q": "Wer hat einen Hund?",
+   "opts": [
+    "Tim",
+    "Bello",
+    "Lea"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "«Tim hat einen Hund».",
+    "uk": "«Tim hat einen Hund»."
+   },
+   "anim": {
+    "k": "text",
+    "lines": [
+     "Tim hat einen Hund.",
+     "Der Hund heißt Bello.",
+     "Bello spielt gern mit dem Ball."
+    ]
+   }
+  },
+  {
+   "q": "Womit spielt Bello gern?",
+   "opts": [
+    "mit dem Ball",
+    "mit Tim",
+    "mit der Katze"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "«…spielt gern mit dem Ball».",
+    "uk": "«…spielt gern mit dem Ball»."
+   },
+   "anim": {
+    "k": "text",
+    "lines": [
+     "Tim hat einen Hund.",
+     "Der Hund heißt Bello.",
+     "Bello spielt gern mit dem Ball."
+    ]
+   }
+  },
+  {
+   "q": "Wohin geht Lea?",
+   "opts": [
+    "in den Park",
+    "in die Schule",
+    "nach Hause"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "«Lea geht in den Park».",
+    "uk": "«Lea geht in den Park»."
+   },
+   "anim": {
+    "k": "text",
+    "lines": [
+     "Lea geht in den Park.",
+     "Sie füttert die Enten."
+    ]
+   }
+  },
+  {
+   "q": "Wen füttert Lea?",
+   "opts": [
+    "die Enten",
+    "den Hund",
+    "die Katze"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "«Sie füttert die Enten».",
+    "uk": "«Sie füttert die Enten»."
+   },
+   "anim": {
+    "k": "text",
+    "lines": [
+     "Lea geht in den Park.",
+     "Sie füttert die Enten."
+    ]
+   }
+  },
+  {
+   "q": "Wo steht die Antwort?",
+   "opts": [
+    "im Text",
+    "im Bild",
+    "nirgends"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Ответ ищем в тексте.",
+    "uk": "Відповідь шукаємо в тексті."
+   }
+  }
+ ]
+}

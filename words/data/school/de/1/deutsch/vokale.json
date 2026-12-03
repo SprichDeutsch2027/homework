@@ -1,0 +1,260 @@
+{
+ "id": "vokale",
+ "t": "Selbstlaute und Mitlaute",
+ "ru": "Гласные и согласные",
+ "uk": "Голосні й приголосні",
+ "subj": "deutsch",
+ "g": 1,
+ "cast": [
+  "irina",
+  "danya"
+ ],
+ "steps": [
+  {
+   "say": "Die Selbstlaute sind: a, e, i, o, u.",
+   "tr": {
+    "ru": "Гласные (Selbstlaute): a, e, i, o, u.",
+    "uk": "Голосні (Selbstlaute): a, e, i, o, u."
+   },
+   "easy": [
+    {
+     "ru": "«Selbstlaut» — «сам звучит»: эти звуки можно петь. Их ещё называют «Vokale».",
+     "uk": "«Selbstlaut» — «сам звучить»: ці звуки можна співати. Їх ще називають «Vokale»."
+    },
+    {
+     "ru": "a, e, i, o, u — гласные.",
+     "uk": "a, e, i, o, u — голосні."
+    }
+   ],
+   "anim": {
+    "k": "word",
+    "w": "a e i o u",
+    "col": true
+   },
+   "who": 0
+  },
+  {
+   "say": "Alle anderen Buchstaben sind Mitlaute: b, m, t, s und so weiter.",
+   "tr": {
+    "ru": "Все остальные буквы — согласные: b, m, t, s и так далее.",
+    "uk": "Усі інші літери — приголосні: b, m, t, s і так далі."
+   },
+   "easy": [
+    {
+     "ru": "«Mitlaut» — «звучит вместе»: согласные лучше слышно вместе с гласной.",
+     "uk": "«Mitlaut» — «звучить разом»: приголосні краще чути разом із голосною."
+    },
+    {
+     "ru": "Остальные — согласные.",
+     "uk": "Інші — приголосні."
+    }
+   ],
+   "anim": {
+    "k": "word",
+    "w": "b m t s l",
+    "col": true
+   },
+   "who": 0
+  },
+  {
+   "say": "In jedem Wort ist mindestens ein Selbstlaut. In Hut ist es u.",
+   "tr": {
+    "ru": "В каждом слове есть хотя бы одна гласная. В Hut это u.",
+    "uk": "У кожному слові є хоча б одна голосна. У Hut це u."
+   },
+   "easy": [
+    {
+     "ru": "Найди в слове красную букву — это гласная.",
+     "uk": "Знайди в слові червону літеру — це голосна."
+    },
+    {
+     "ru": "Hut — гласная u.",
+     "uk": "Hut — голосна u."
+    }
+   ],
+   "anim": {
+    "k": "word",
+    "w": "Hut",
+    "pic": "🎩",
+    "col": true
+   },
+   "who": 1
+  },
+  {
+   "say": "Selbstlaute kann man lange singen: aaaa. Mitlaute oft nicht: t!",
+   "tr": {
+    "ru": "Гласные можно долго тянуть: аааа. Согласные часто нет: т!",
+    "uk": "Голосні можна довго тягнути: аааа. Приголосні часто ні: т!"
+   },
+   "easy": [
+    {
+     "ru": "Проверка: если звук можно спеть — это гласная.",
+     "uk": "Перевірка: якщо звук можна проспівати — це голосна."
+    },
+    {
+     "ru": "Поётся — гласная.",
+     "uk": "Співається — голосна."
+    }
+   ],
+   "anim": {
+    "k": "icons",
+    "list": [
+     [
+      "🎵",
+      "aaaa"
+     ],
+     [
+      "✋",
+      "t!"
+     ]
+    ]
+   },
+   "who": 0
+  },
+  {
+   "say": "Auch ä, ö, ü und au, ei, eu gehören zu den Selbstlauten.",
+   "tr": {
+    "ru": "К гласным относятся и ä, ö, ü, и au, ei, eu.",
+    "uk": "До голосних належать і ä, ö, ü, і au, ei, eu."
+   },
+   "easy": [
+    {
+     "ru": "Умлауты и пары букв au, ei, eu тоже звучат как гласные.",
+     "uk": "Умлаути й пари літер au, ei, eu теж звучать як голосні."
+    },
+    {
+     "ru": "ä ö ü au ei eu — тоже гласные.",
+     "uk": "ä ö ü au ei eu — теж голосні."
+    }
+   ],
+   "anim": {
+    "k": "word",
+    "w": "ä ö ü au ei eu",
+    "col": true
+   },
+   "who": 0
+  }
+ ],
+ "words": [
+  [
+   "der Selbstlaut",
+   "гласная",
+   "голосна"
+  ],
+  [
+   "der Vokal",
+   "гласная",
+   "голосна"
+  ],
+  [
+   "der Mitlaut",
+   "согласная",
+   "приголосна"
+  ],
+  [
+   "der Konsonant",
+   "согласная",
+   "приголосна"
+  ],
+  [
+   "singen",
+   "петь",
+   "співати"
+  ],
+  [
+   "mindestens",
+   "хотя бы",
+   "хоча б"
+  ],
+  [
+   "jedes Wort",
+   "каждое слово",
+   "кожне слово"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "Welcher Buchstabe ist ein Selbstlaut?",
+   "opts": [
+    "o",
+    "m",
+    "t"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "o — гласная, её можно петь.",
+    "uk": "o — голосна, її можна співати."
+   }
+  },
+  {
+   "q": "Welcher Buchstabe ist ein Mitlaut?",
+   "opts": [
+    "s",
+    "e",
+    "i"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "s — согласная.",
+    "uk": "s — приголосна."
+   }
+  },
+  {
+   "q": "Wie viele Selbstlaute hat Sofa?",
+   "opts": [
+    "2",
+    "1",
+    "4"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "S-o-f-a: гласные o и a — две.",
+    "uk": "S-o-f-a: голосні o і a — дві."
+   },
+   "anim": {
+    "k": "word",
+    "w": "Sofa",
+    "pic": "🛋️",
+    "col": true
+   }
+  },
+  {
+   "q": "Welcher Selbstlaut ist in Hund?",
+   "opts": [
+    "u",
+    "h",
+    "d"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "В Hund гласная u.",
+    "uk": "У Hund голосна u."
+   }
+  },
+  {
+   "q": "Hat jedes Wort einen Selbstlaut?",
+   "opts": [
+    "ja",
+    "nein"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Да, в каждом слове есть гласная.",
+    "uk": "Так, у кожному слові є голосна."
+   }
+  },
+  {
+   "q": "Welches Wort hat zwei Selbstlaute?",
+   "opts": [
+    "Nase",
+    "Hut",
+    "Bett"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "N-a-s-e: a и e.",
+    "uk": "N-a-s-e: a і e."
+   }
+  }
+ ]
+}
