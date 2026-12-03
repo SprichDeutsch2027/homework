@@ -308,6 +308,299 @@
       ]
      }
     ]
+   },
+   {
+    "g": 2,
+    "subjects": [
+     {
+      "id": "mathe",
+      "t": "Mathematik",
+      "ru": "Математика",
+      "uk": "Математика",
+      "ico": "🔢",
+      "src": "KMK-Bildungsstandards Mathematik (Primarbereich) · Zahlenraum bis 100, Einführung Multiplikation und Division, Größen (m, cm, €, ct, Uhrzeit)",
+      "topics": [
+       {
+        "id": "zahlen100",
+        "t": "Zahlen bis 100: Hunderterfeld und Hundertertafel",
+        "ru": "Числа до 100: поле и таблица на сто",
+        "uk": "Числа до 100: поле й таблиця на сто"
+       },
+       {
+        "id": "zehnereiner",
+        "t": "Zehner und Einer bis 100",
+        "ru": "Десятки и единицы до 100",
+        "uk": "Десятки й одиниці до 100"
+       },
+       {
+        "id": "zahlenstrahl",
+        "t": "Der Zahlenstrahl bis 100",
+        "ru": "Числовой луч до 100",
+        "uk": "Числовий промінь до 100"
+       },
+       {
+        "id": "plus100",
+        "t": "Plus rechnen bis 100",
+        "ru": "Сложение до 100",
+        "uk": "Додавання до 100"
+       },
+       {
+        "id": "minus100",
+        "t": "Minus rechnen bis 100",
+        "ru": "Вычитание до 100",
+        "uk": "Віднімання до 100"
+       },
+       {
+        "id": "rechenwege",
+        "t": "Rechenwege: schrittweise rechnen",
+        "ru": "Способы счёта: по шагам",
+        "uk": "Способи лічби: крок за кроком"
+       },
+       {
+        "id": "malnehmen",
+        "t": "Malnehmen: gleich große Gruppen",
+        "ru": "Умножение: одинаковые группы",
+        "uk": "Множення: однакові групи"
+       },
+       {
+        "id": "einmaleins",
+        "t": "Das kleine Einmaleins: 2er, 5er, 10er",
+        "ru": "Таблица умножения на 2, 5, 10",
+        "uk": "Таблиця множення на 2, 5, 10"
+       },
+       {
+        "id": "teilen",
+        "t": "Teilen: gerecht verteilen",
+        "ru": "Деление: делим поровну",
+        "uk": "Ділення: ділимо порівну"
+       },
+       {
+        "id": "geld2",
+        "t": "Geld: Euro und Cent bis 100",
+        "ru": "Деньги: евро и центы до 100",
+        "uk": "Гроші: євро й центи до 100"
+       },
+       {
+        "id": "laengen",
+        "t": "Längen: Meter und Zentimeter",
+        "ru": "Длина: метры и сантиметры",
+        "uk": "Довжина: метри й сантиметри"
+       },
+       {
+        "id": "uhr",
+        "t": "Die Uhr: Stunden und Minuten",
+        "ru": "Часы: часы и минуты",
+        "uk": "Годинник: години й хвилини"
+       },
+       {
+        "id": "koerper",
+        "t": "Körper: Würfel, Quader, Kugel",
+        "ru": "Тела: куб, брусок, шар",
+        "uk": "Тіла: куб, брусок, куля"
+       },
+       {
+        "id": "symmetrie",
+        "t": "Symmetrie und Spiegelachse",
+        "ru": "Симметрия и ось",
+        "uk": "Симетрія й вісь"
+       },
+       {
+        "id": "diagramme",
+        "t": "Tabellen und Diagramme",
+        "ru": "Таблицы и диаграммы",
+        "uk": "Таблиці й діаграми"
+       },
+       {
+        "id": "sachaufgaben",
+        "t": "Sachaufgaben lösen",
+        "ru": "Решаем задачи",
+        "uk": "Розв'язуємо задачі"
+       }
+      ]
+     },
+     {
+      "id": "deutsch",
+      "t": "Deutsch",
+      "ru": "Немецкий язык",
+      "uk": "Німецька мова",
+      "ico": "🔤",
+      "src": "KMK-Bildungsstandards Deutsch (Primarbereich) · Wortarten, Rechtschreibung, Texte schreiben, Lesen",
+      "topics": [
+       {
+        "id": "abc",
+        "t": "Das ABC und das Wörterbuch",
+        "ru": "Алфавит и словарь",
+        "uk": "Абетка й словник"
+       },
+       {
+        "id": "nomen2",
+        "t": "Nomen: der, die, das und ein, eine",
+        "ru": "Существительные: der, die, das и ein, eine",
+        "uk": "Іменники: der, die, das та ein, eine"
+       },
+       {
+        "id": "mehrzahl",
+        "t": "Einzahl und Mehrzahl",
+        "ru": "Единственное и множественное число",
+        "uk": "Однина й множина"
+       },
+       {
+        "id": "zusammengesetzt",
+        "t": "Zusammengesetzte Nomen",
+        "ru": "Сложные существительные",
+        "uk": "Складні іменники"
+       },
+       {
+        "id": "verben",
+        "t": "Verben: Tunwörter",
+        "ru": "Глаголы: слова-действия",
+        "uk": "Дієслова: слова-дії"
+       },
+       {
+        "id": "adjektive",
+        "t": "Adjektive: Wiewörter",
+        "ru": "Прилагательные: «какой?»",
+        "uk": "Прикметники: «який?»"
+       },
+       {
+        "id": "satzarten",
+        "t": "Satzarten: Aussage, Frage, Ausruf",
+        "ru": "Виды предложений: утверждение, вопрос, восклицание",
+        "uk": "Види речень: розповідь, питання, оклик"
+       },
+       {
+        "id": "kurzlang",
+        "t": "Kurze und lange Selbstlaute",
+        "ru": "Короткие и долгие гласные",
+        "uk": "Короткі й довгі голосні"
+       },
+       {
+        "id": "ck_tz",
+        "t": "Wörter mit ck und tz",
+        "ru": "Слова с ck и tz",
+        "uk": "Слова з ck і tz"
+       },
+       {
+        "id": "doppel",
+        "t": "Doppelte Mitlaute: ll, mm, nn, ss, tt",
+        "ru": "Двойные согласные: ll, mm, nn, ss, tt",
+        "uk": "Подвоєні приголосні: ll, mm, nn, ss, tt"
+       },
+       {
+        "id": "ae_aeu",
+        "t": "Wörter mit ä und äu",
+        "ru": "Слова с ä и äu",
+        "uk": "Слова з ä та äu"
+       },
+       {
+        "id": "bildergeschichte",
+        "t": "Eine Bildergeschichte schreiben",
+        "ru": "Пишем историю по картинкам",
+        "uk": "Пишемо історію за малюнками"
+       },
+       {
+        "id": "brief",
+        "t": "Einen Brief und eine Einladung schreiben",
+        "ru": "Пишем письмо и приглашение",
+        "uk": "Пишемо лист і запрошення"
+       },
+       {
+        "id": "gedicht",
+        "t": "Gedichte und Reime",
+        "ru": "Стихи и рифмы",
+        "uk": "Вірші й рими"
+       },
+       {
+        "id": "maerchen",
+        "t": "Märchen lesen",
+        "ru": "Читаем сказки",
+        "uk": "Читаємо казки"
+       }
+      ]
+     },
+     {
+      "id": "sachunterricht",
+      "t": "Sachunterricht",
+      "ru": "Окружающий мир",
+      "uk": "Я досліджую світ",
+      "ico": "🌱",
+      "src": "Perspektivrahmen Sachunterricht (GDSU)",
+      "topics": [
+       {
+        "id": "zaehne",
+        "t": "Unsere Zähne",
+        "ru": "Наши зубы",
+        "uk": "Наші зуби"
+       },
+       {
+        "id": "lebensmittel",
+        "t": "Woher kommt unser Essen?",
+        "ru": "Откуда берётся наша еда?",
+        "uk": "Звідки береться наша їжа?"
+       },
+       {
+        "id": "tierewinter",
+        "t": "Tiere im Winter",
+        "ru": "Животные зимой",
+        "uk": "Тварини взимку"
+       },
+       {
+        "id": "voegel",
+        "t": "Vögel bei uns",
+        "ru": "Птицы рядом с нами",
+        "uk": "Птахи поруч із нами"
+       },
+       {
+        "id": "wald",
+        "t": "Der Wald",
+        "ru": "Лес",
+        "uk": "Ліс"
+       },
+       {
+        "id": "thermometer",
+        "t": "Wetter messen: das Thermometer",
+        "ru": "Измеряем погоду: термометр",
+        "uk": "Вимірюємо погоду: термометр"
+       },
+       {
+        "id": "wasser2",
+        "t": "Wasser: fest, flüssig, gasförmig",
+        "ru": "Вода: твёрдая, жидкая, пар",
+        "uk": "Вода: тверда, рідка, пара"
+       },
+       {
+        "id": "magnete",
+        "t": "Magnete",
+        "ru": "Магниты",
+        "uk": "Магніти"
+       },
+       {
+        "id": "muell",
+        "t": "Müll trennen und Recycling",
+        "ru": "Сортируем мусор и переработка",
+        "uk": "Сортуємо сміття й переробка"
+       },
+       {
+        "id": "berufe",
+        "t": "Berufe",
+        "ru": "Профессии",
+        "uk": "Професії"
+       },
+       {
+        "id": "gefuehle",
+        "t": "Gefühle",
+        "ru": "Чувства",
+        "uk": "Почуття"
+       },
+       {
+        "id": "plan",
+        "t": "Mein Wohnort: Plan und Karte",
+        "ru": "Где я живу: план и карта",
+        "uk": "Де я живу: план і мапа"
+       }
+      ]
+     }
+    ]
    }
   ],
   "max": 13
@@ -676,6 +969,363 @@
         "ru": "Тогда и сейчас",
         "uk": "Тоді й тепер",
         "ready": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "g": 2,
+    "subjects": [
+     {
+      "id": "math",
+      "t": "Math",
+      "ru": "Математика",
+      "uk": "Математика",
+      "ico": "🔢",
+      "src": "Common Core State Standards for Mathematics · Grade 2 (2.OA, 2.NBT, 2.MD, 2.G)",
+      "topics": [
+       {
+        "id": "fluency20",
+        "t": "Add and subtract within 20 fast",
+        "ru": "Быстро складываем и вычитаем до 20",
+        "uk": "Швидко додаємо й віднімаємо до 20"
+       },
+       {
+        "id": "twostep",
+        "t": "Two-step word problems",
+        "ru": "Задачи в два действия",
+        "uk": "Задачі на дві дії"
+       },
+       {
+        "id": "evenodd",
+        "t": "Even and odd numbers",
+        "ru": "Чётные и нечётные числа",
+        "uk": "Парні й непарні числа"
+       },
+       {
+        "id": "arrays",
+        "t": "Arrays: rows and columns",
+        "ru": "Массивы: ряды и столбцы",
+        "uk": "Масиви: ряди й стовпці"
+       },
+       {
+        "id": "hundreds",
+        "t": "Place value: hundreds, tens, ones",
+        "ru": "Разряды: сотни, десятки, единицы",
+        "uk": "Розряди: сотні, десятки, одиниці"
+       },
+       {
+        "id": "skipcount",
+        "t": "Skip counting by 5s, 10s and 100s",
+        "ru": "Счёт пятёрками, десятками, сотнями",
+        "uk": "Лічба п'ятірками, десятками, сотнями"
+       },
+       {
+        "id": "compare1000",
+        "t": "Comparing three-digit numbers",
+        "ru": "Сравниваем трёхзначные числа",
+        "uk": "Порівнюємо тризначні числа"
+       },
+       {
+        "id": "regroup",
+        "t": "Adding and subtracting with regrouping",
+        "ru": "Сложение и вычитание с переходом через разряд",
+        "uk": "Додавання й віднімання з переходом через розряд"
+       },
+       {
+        "id": "add1000",
+        "t": "Adding and subtracting within 1000",
+        "ru": "Сложение и вычитание до 1000",
+        "uk": "Додавання й віднімання до 1000"
+       },
+       {
+        "id": "measure",
+        "t": "Measuring: inches, feet, centimeters, meters",
+        "ru": "Измеряем: дюймы, футы, сантиметры, метры",
+        "uk": "Вимірюємо: дюйми, фути, сантиметри, метри"
+       },
+       {
+        "id": "time5",
+        "t": "Time to 5 minutes, a.m. and p.m.",
+        "ru": "Время с точностью до 5 минут, a.m. и p.m.",
+        "uk": "Час із точністю до 5 хвилин, a.m. і p.m."
+       },
+       {
+        "id": "money",
+        "t": "Money: penny, nickel, dime, quarter, dollar",
+        "ru": "Деньги: пенни, никель, дайм, квотер, доллар",
+        "uk": "Гроші: пенні, нікель, дайм, квотер, долар"
+       },
+       {
+        "id": "graphs",
+        "t": "Bar graphs and picture graphs",
+        "ru": "Столбчатые диаграммы и графики-картинки",
+        "uk": "Стовпчасті діаграми й графіки-малюнки"
+       },
+       {
+        "id": "shapes2",
+        "t": "Shapes: sides, angles, faces",
+        "ru": "Фигуры: стороны, углы, грани",
+        "uk": "Фігури: сторони, кути, грані"
+       },
+       {
+        "id": "shares",
+        "t": "Equal shares: halves, thirds, fourths",
+        "ru": "Равные доли: половины, трети, четверти",
+        "uk": "Рівні частки: половини, третини, чверті"
+       }
+      ]
+     },
+     {
+      "id": "ela",
+      "t": "English Language Arts",
+      "ru": "Английский язык (чтение и письмо)",
+      "uk": "Англійська мова (читання й письмо)",
+      "ico": "🔤",
+      "src": "Common Core State Standards for ELA · Grade 2 (RF, RL, RI, W, L)",
+      "topics": [
+       {
+        "id": "longvowels",
+        "t": "Long vowel spelling patterns",
+        "ru": "Как пишутся долгие гласные",
+        "uk": "Як пишуться довгі голосні"
+       },
+       {
+        "id": "bossyr",
+        "t": "Bossy R: ar, or, er, ir, ur",
+        "ru": "«Командирская» R: ar, or, er, ir, ur",
+        "uk": "«Командирська» R: ar, or, er, ir, ur"
+       },
+       {
+        "id": "prefixes",
+        "t": "Prefixes and suffixes",
+        "ru": "Приставки и суффиксы",
+        "uk": "Префікси й суфікси"
+       },
+       {
+        "id": "plurals2",
+        "t": "Irregular plurals: children, feet, mice",
+        "ru": "Особое множественное число: children, feet, mice",
+        "uk": "Особлива множина: children, feet, mice"
+       },
+       {
+        "id": "pastverbs",
+        "t": "Irregular past tense: sat, went, told",
+        "ru": "Неправильные глаголы в прошедшем: sat, went, told",
+        "uk": "Неправильні дієслова в минулому: sat, went, told"
+       },
+       {
+        "id": "collective",
+        "t": "Collective nouns: a team, a flock",
+        "ru": "Собирательные существительные: команда, стая",
+        "uk": "Збірні іменники: команда, зграя"
+       },
+       {
+        "id": "adjadv",
+        "t": "Adjectives and adverbs",
+        "ru": "Прилагательные и наречия",
+        "uk": "Прикметники й прислівники"
+       },
+       {
+        "id": "compound",
+        "t": "Compound words",
+        "ru": "Сложные слова",
+        "uk": "Складні слова"
+       },
+       {
+        "id": "contractions",
+        "t": "Contractions and apostrophes",
+        "ru": "Сокращения и апостроф",
+        "uk": "Скорочення й апостроф"
+       },
+       {
+        "id": "capitals2",
+        "t": "Capital letters for names, places and holidays",
+        "ru": "Большие буквы: имена, места, праздники",
+        "uk": "Великі літери: імена, місця, свята"
+       },
+       {
+        "id": "fables",
+        "t": "Fables and folktales: the lesson",
+        "ru": "Басни и народные сказки: мораль",
+        "uk": "Байки й народні казки: мораль"
+       },
+       {
+        "id": "characters2",
+        "t": "How characters respond to events",
+        "ru": "Как герои реагируют на события",
+        "uk": "Як герої реагують на події"
+       },
+       {
+        "id": "textfeatures",
+        "t": "Text features: headings, bold words, captions",
+        "ru": "Элементы текста: заголовки, жирные слова, подписи",
+        "uk": "Елементи тексту: заголовки, жирні слова, підписи"
+       },
+       {
+        "id": "opinion2",
+        "t": "Opinion writing with reasons",
+        "ru": "Пишем мнение с причинами",
+        "uk": "Пишемо думку з причинами"
+       },
+       {
+        "id": "narrative2",
+        "t": "Writing a story: beginning, middle, end",
+        "ru": "Пишем историю: начало, середина, конец",
+        "uk": "Пишемо історію: початок, середина, кінець"
+       }
+      ]
+     },
+     {
+      "id": "science",
+      "t": "Science",
+      "ru": "Естествознание",
+      "uk": "Природознавство",
+      "ico": "🔬",
+      "src": "Next Generation Science Standards · Grade 2 (2-PS1, 2-LS2, 2-LS4, 2-ESS1, 2-ESS2, K-2-ETS1)",
+      "topics": [
+       {
+        "id": "matter",
+        "t": "Matter: solids and liquids",
+        "ru": "Вещества: твёрдые и жидкие",
+        "uk": "Речовини: тверді й рідкі"
+       },
+       {
+        "id": "properties",
+        "t": "Properties of materials",
+        "ru": "Свойства материалов",
+        "uk": "Властивості матеріалів"
+       },
+       {
+        "id": "heatcool",
+        "t": "Heating and cooling: can it change back?",
+        "ru": "Нагрев и охлаждение: можно ли вернуть?",
+        "uk": "Нагрівання й охолодження: чи можна повернути?"
+       },
+       {
+        "id": "pieces",
+        "t": "Building with small pieces",
+        "ru": "Строим из маленьких деталей",
+        "uk": "Будуємо з маленьких деталей"
+       },
+       {
+        "id": "plantsneed",
+        "t": "What plants need to grow",
+        "ru": "Что нужно растениям для роста",
+        "uk": "Що потрібно рослинам для росту"
+       },
+       {
+        "id": "seeds",
+        "t": "Animals spread seeds and pollen",
+        "ru": "Животные разносят семена и пыльцу",
+        "uk": "Тварини розносять насіння й пилок"
+       },
+       {
+        "id": "habitats",
+        "t": "Habitats: life on land and in water",
+        "ru": "Среда обитания: жизнь на суше и в воде",
+        "uk": "Середовище: життя на суходолі й у воді"
+       },
+       {
+        "id": "fastslow",
+        "t": "Fast and slow changes on Earth",
+        "ru": "Быстрые и медленные изменения на Земле",
+        "uk": "Швидкі й повільні зміни на Землі"
+       },
+       {
+        "id": "windwater",
+        "t": "Wind and water change the land",
+        "ru": "Ветер и вода меняют землю",
+        "uk": "Вітер і вода змінюють землю"
+       },
+       {
+        "id": "landwater",
+        "t": "Maps of land and water",
+        "ru": "Карты суши и воды",
+        "uk": "Мапи суходолу й води"
+       },
+       {
+        "id": "design",
+        "t": "Engineering: design and test",
+        "ru": "Инженерия: придумай и проверь",
+        "uk": "Інженерія: придумай і перевір"
+       }
+      ]
+     },
+     {
+      "id": "social",
+      "t": "Social Studies",
+      "ru": "Обществознание",
+      "uk": "Суспільствознавство",
+      "ico": "🏘️",
+      "src": "State standards · typical Grade 2 topics",
+      "topics": [
+       {
+        "id": "communities2",
+        "t": "Urban, suburban and rural communities",
+        "ru": "Город, пригород и село",
+        "uk": "Місто, передмістя й село"
+       },
+       {
+        "id": "government",
+        "t": "Local government: mayor and city council",
+        "ru": "Местная власть: мэр и городской совет",
+        "uk": "Місцева влада: мер і міська рада"
+       },
+       {
+        "id": "voting",
+        "t": "Voting and making choices",
+        "ru": "Голосование и выбор",
+        "uk": "Голосування й вибір"
+       },
+       {
+        "id": "continents",
+        "t": "Continents and oceans",
+        "ru": "Континенты и океаны",
+        "uk": "Континенти й океани"
+       },
+       {
+        "id": "landforms",
+        "t": "Landforms: mountains, rivers, plains",
+        "ru": "Формы рельефа: горы, реки, равнины",
+        "uk": "Форми рельєфу: гори, річки, рівнини"
+       },
+       {
+        "id": "mapgrid",
+        "t": "Using a map grid",
+        "ru": "Карта с сеткой",
+        "uk": "Мапа з сіткою"
+       },
+       {
+        "id": "resources",
+        "t": "Natural resources",
+        "ru": "Природные ресурсы",
+        "uk": "Природні ресурси"
+       },
+       {
+        "id": "saving",
+        "t": "Saving and spending money",
+        "ru": "Копим и тратим деньги",
+        "uk": "Заощаджуємо й витрачаємо гроші"
+       },
+       {
+        "id": "difference",
+        "t": "People who made a difference",
+        "ru": "Люди, которые изменили мир к лучшему",
+        "uk": "Люди, що змінили світ на краще"
+       },
+       {
+        "id": "cultures",
+        "t": "Cultures around the world",
+        "ru": "Культуры мира",
+        "uk": "Культури світу"
+       },
+       {
+        "id": "past",
+        "t": "Learning about the past: photos and objects",
+        "ru": "Узнаём о прошлом: фото и предметы",
+        "uk": "Дізнаємося про минуле: фото й предмети"
        }
       ]
      }

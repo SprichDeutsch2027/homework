@@ -742,7 +742,8 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
   Sachunterricht 1 (11 тем, `de1_su.py`) и Science 1 (9) + Social Studies 1 (10) (`en1_sci_soc.py`) — **1 класс готов целиком: DE 39 тем, US 46 тем.**
   Анимации: `seq` (эмодзи → эмодзи), `week` (дни/месяцы, `hi`), `ampel` (`on`: rot|gruen), `wave` (барабан, `rice`), `light` (`on`, `mat`: none|clear|wax|wood|mirror),
   `sky` (`t`: day|night), `plant` (`labels` [цветок, лист, стебель, корень], `hi`), `water` (`float`, `sink` — эмодзи), `map` (`key`), `compass`, `daylight` (`hi`), `body`, `flag` (50 звёзд, 13 полос).
-  Следующий шаг — 2 класс (карта тем по тем же стандартам: KMK/GDSU, Common Core/NGSS/Social Studies). Галерея всех анимаций темы для проверки — рендер `scAnim` по шагам и заданиям.
+  **Карта 2 класса** в `map.json` (03.12): DE 43 темы (Mathematik 16, Deutsch 15, Sachunterricht 12), US 52 темы (Math 15, ELA 15, Science 11, Social Studies 11);
+  страницы тем 2 класса — следующий шаг, пачками парами (Mathe 2 + Math 2 → Deutsch 2 + ELA 2 → SU 2 + Science/Social 2). Подпись класса: если все темы готовы — `g1`, иначе — `gN`. Галерея всех анимаций темы для проверки — рендер `scAnim` по шагам и заданиям.
   Пилоты: DE Mathe 1 `plus10`, US Math 1 `strategies`. Озвучка — `grSpeak` (нейрозаписей для фраз Школы ещё нет → голос браузера; добавить через tools/voice).
 
 ## 33. Голос (Sprich-Stimme), шаг Г1 (а): обученная модель чтения — буквы → звуки (03.12, первые веса)

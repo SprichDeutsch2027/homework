@@ -8,7 +8,7 @@ const SCX = {
         cls: "клас", soon: "готуємо", topics: "тем", base: "Основа", pick: "Обери клас",
         hi: { de: "Я Ірина. Тут теми німецької школи: пояснюю простою німецькою, а коли незрозуміло — є «Поясни простіше».",
               en: "Я Ірина. Тут теми американської школи: пояснюю простою англійською, а коли незрозуміло — є «Поясни простіше»." },
-        g1: "1 клас готовий: усі предмети й теми. Далі буде 2 клас.",
+        g1: "1 клас готовий: усі предмети й теми. Далі буде 2 клас.", gN: "Список тем уже є — сторінки тем готуємо по черзі.",
         tr: "🌐 Переклад", easy: "🙋 Поясни простіше", easier: "🙋 Ще простіше", again: "🔊 Ще раз", next: "Далі →", prev: "← Назад",
         dict: "📒 Словничок теми", check: "Перевіримо себе →", quiz: "Перевірка", score: "Правильно", of: "з", redo: "Ще раз", back: "← До класу",
         nextT: "Наступна тема →", ok: ["Так!", "Супер!", "Молодець!"], no: ["Майже!", "Не зовсім", "Нічого, розберемося"], step: "Крок", tapw: "Торкнись слова — почуєш його" },
@@ -16,7 +16,7 @@ const SCX = {
         cls: "класс", soon: "готовим", topics: "тем", base: "Основа", pick: "Выбери класс",
         hi: { de: "Я Ирина. Здесь темы немецкой школы: объясняю простым немецким, а если непонятно — есть «Объясни проще».",
               en: "Я Ирина. Здесь темы американской школы: объясняю простым английским, а если непонятно — есть «Объясни проще»." },
-        g1: "1 класс готов: все предметы и темы. Дальше будет 2 класс.",
+        g1: "1 класс готов: все предметы и темы. Дальше будет 2 класс.", gN: "Список тем уже есть — страницы тем готовим по очереди.",
         tr: "🌐 Перевод", easy: "🙋 Объясни проще", easier: "🙋 Ещё проще", again: "🔊 Ещё раз", next: "Дальше →", prev: "← Назад",
         dict: "📒 Словарик темы", check: "Проверим себя →", quiz: "Проверка", score: "Правильно", of: "из", redo: "Ещё раз", back: "← К классу",
         nextT: "Следующая тема →", ok: ["Да!", "Супер!", "Молодец!"], no: ["Почти!", "Не совсем", "Ничего, разберёмся"], step: "Шаг", tapw: "Тапни слово — услышишь его" } };
@@ -40,7 +40,7 @@ async function viewSchool(parts) {
     <h3 class="grlv">${T.pick}</h3>
     <nav class="scgr">${grades.map(n => have.includes(n) ? `<a class="scg ${n === g ? "on" : ""}" href="#/school/${tl}/${n}"><b>${n}</b><small>${T.cls}</small></a>`
       : `<span class="scg off" title="${T.soon}"><b>${n}</b><small>${T.cls}</small></span>`).join("")}</nav>
-    ${G ? `<p class="mute scnote">${esc(T.g1)}</p><div class="scsubs">${G.subjects.map(s => `<section class="scsub">
+    ${G ? `<p class="mute scnote">${esc(G.subjects.every(x => x.topics.every(t => t.ready)) ? T.g1 : T.gN)}</p><div class="scsubs">${G.subjects.map(s => `<section class="scsub">
       <h2><span class="scico">${s.ico}</span><span><b>${esc(s.t)}</b><small>${esc(s[lg] || s.uk)} · ${s.topics.length} ${T.topics}</small></span></h2>
       <ol class="sctops">${s.topics.map(t => t.ready ? `<li class="ready"><a href="#/school/${tl}/${g}/${s.id}/${t.id}"><span><b>${esc(t.t)}</b><small>${esc(t[lg] || t.uk)}</small></span>${best[`${g}/${s.id}/${t.id}`] ? `<i class="scok">✓ ${best[`${g}/${s.id}/${t.id}`].join("/")}</i>` : `<i class="scgo">→</i>`}</a></li>`
         : `<li><span><b>${esc(t.t)}</b><small>${esc(t[lg] || t.uk)}</small></span><i class="scsoon">${T.soon}</i></li>`).join("")}</ol>
