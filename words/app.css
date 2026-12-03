@@ -923,3 +923,7 @@ b.dif{color:#d32f2f;text-decoration:underline;text-decoration-thickness:2px;text
 .sa .sa-sink{animation:saSink 1.4s ease-in both;animation-delay:var(--d,0s)}
 @keyframes saSink{from{transform:translateY(-70px);opacity:.3}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.sa .sa-wave,.sa .sa-jump,.sa .sa-hit,.sa .sa-arc,.sa .sa-bob,.sa .sa-sink{animation:none;opacity:1}.sa .sa-arc{offset-distance:50%}}
+/* Школа, 2 класс: столбики растут снизу */
+.sa .sa-grow{transform-box:fill-box;transform-origin:50% 100%;animation:saGrow .7s cubic-bezier(.2,.9,.3,1.1) both;animation-delay:var(--d,0s)}
+@keyframes saGrow{from{transform:scaleY(0)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.sa .sa-grow{animation:none}}

@@ -230,11 +230,17 @@ function scAnim(a) {
     s += num(105, 104, h, 1.8, 18, "#1971c2") + num(235, 104, a.n - h, 1.9, 18, a.mirror ? "#0B8FD0" : "#F08C00");
     return svg(W, 112, s);
   }
+  if (a.k === "tens" && a.t2 === undefined && a.t > 2) {   // до 99: палочки и единицы (2 столбика по 5) по центру
+    const t = a.t, o = a.o, wd = t * 24 + (o ? 30 : 0), x0 = 170 - wd / 2; let g = "";
+    for (let k = 0; k < t; k++) { g += `<g class="sa-pop" style="--d:${(k * .2).toFixed(2)}s">`; for (let j = 0; j < 10; j++) g += `<rect x="${x0 + k * 24}" y="${8 + j * 9}" width="17" height="9" fill="#1971c2" stroke="#fff" stroke-width="1"/>`; g += `</g>` }
+    for (let k = 0; k < o; k++) g += `<rect class="sa-pop" style="--d:${(.4 + t * .2 + k * .15).toFixed(2)}s" x="${x0 + t * 24 + 4 + Math.floor(k / 5) * 13}" y="${86 - (k % 5) * 13}" width="11" height="11" fill="#F08C00"/>`;
+    return svg(340, 124, g + num(170, 116, a.lab || `${t * 10 + o}`, .8 + t * .2, 18, "#1C2238"));
+  }
   if (a.k === "tens") {
     const grp = (t, o, x0, d0) => { let g = "", x = x0;
       for (let k = 0; k < t; k++, x += 26) { g += `<g class="sa-pop" style="--d:${d0 + k * .3}s">`; for (let j = 0; j < 10; j++) g += `<rect x="${x}" y="${8 + j * 9}" width="18" height="9" fill="#1971c2" stroke="#fff" stroke-width="1"/>`; g += `</g>` }
       for (let k = 0; k < o; k++) g += `<rect class="sa-pop" style="--d:${d0 + .4 + t * .3 + k * .2}s" x="${x + 6}" y="${89 - k * 12}" width="11" height="11" fill="#F08C00"/>`;
-      return g + num(x0 + 30, 116, `${t * 10 + o}`, d0 + 1, 18, "#1C2238") };
+      return g + num(x0 + 30, 116, a.t2 === undefined && a.lab !== undefined ? a.lab : `${t * 10 + o}`, d0 + 1, 18, "#1C2238") };
     return svg(340, 124, a.t2 === undefined ? grp(a.t, a.o, 130, 0) : grp(a.t, a.o, 40, 0) + `<path d="M170 10v100" stroke="#E2E5EE" stroke-width="2"/>` + grp(a.t2, a.o2, 210, .8));
   }
   if (a.k === "field") {
@@ -255,12 +261,15 @@ function scAnim(a) {
   if (a.k === "shapes") {
     const SH = { kreis: (x, y) => `<circle cx="${x}" cy="${y}" r="30"/>`, dreieck: (x, y) => `<path d="M${x} ${y - 32}L${x + 34} ${y + 26}H${x - 34}Z"/>`,
       viereck: (x, y) => `<path d="M${x - 30} ${y - 22}L${x + 26} ${y - 30}L${x + 34} ${y + 26}L${x - 24} ${y + 22}Z"/>`, rechteck: (x, y) => `<rect x="${x - 40}" y="${y - 24}" width="80" height="48"/>`,
-      quadrat: (x, y) => `<rect x="${x - 29}" y="${y - 29}" width="58" height="58"/>` };
-    const CN = { dreieck: [[0, -32], [34, 26], [-34, 26]], viereck: [[-30, -22], [26, -30], [34, 26], [-24, 22]] };
+      quadrat: (x, y) => `<rect x="${x - 29}" y="${y - 29}" width="58" height="58"/>`,
+      fuenfeck: (x, y) => `<path d="M${PG(5, 32).map(([dx, dy]) => `${x + dx} ${y + dy}`).join("L")}Z"/>`, sechseck: (x, y) => `<path d="M${PG(6, 32).map(([dx, dy]) => `${x + dx} ${y + dy}`).join("L")}Z"/>` };
+    function PG(n, r) { return Array.from({ length: n }, (_, k) => { const g = (k * 360 / n - 90) * Math.PI / 180; return [+(Math.cos(g) * r).toFixed(1), +(Math.sin(g) * r).toFixed(1) + (n === 5 ? 3 : 0)] }) }
+    const CN = { dreieck: [[0, -32], [34, 26], [-34, 26]], viereck: [[-30, -22], [26, -30], [34, 26], [-24, 22]], rechteck: [[-40, -24], [40, -24], [40, 24], [-40, 24]], quadrat: [[-29, -29], [29, -29], [29, 29], [-29, 29]], fuenfeck: PG(5, 32), sechseck: PG(6, 32) };
     const col = ["#1971c2", "#DC3F5B", "#0E9F78", "#B87500", "#7357F6"], n = a.list.length, W = Math.max(200, n * 100);
-    return svg(W, 100, a.list.map((k, i) => { const x = W / n * (i + .5), y = 46;
+    return svg(W, a.names ? 118 : 100, a.list.map((k, i) => { const x = W / n * (i + .5), y = 46;
       return `<g class="sa-pop" style="--d:${i * .35}s" fill="${col[i % 5]}33" stroke="${col[i % 5]}" stroke-width="3.5" stroke-linejoin="round">${SH[k](x, y)}</g>` +
-        (a.corners && CN[k] ? CN[k].map(([dx, dy], j) => `<circle class="sa-pop" style="--d:${.6 + j * .35}s" cx="${x + dx}" cy="${y + dy}" r="6" fill="#F08C00"/>`).join("") : "") }).join(""));
+        (a.corners && CN[k] ? CN[k].map(([dx, dy], j) => `<circle class="sa-pop" style="--d:${(.6 + j * .35).toFixed(2)}s" cx="${x + dx}" cy="${y + dy}" r="6" fill="#F08C00"/>`).join("") : "") +
+        (a.names ? `<text x="${x}" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#636A82">${a.names[i]}</text>` : "") }).join(""));
   }
   if (a.k === "pos") {
     const box = (x, y) => `<rect x="${x}" y="${y}" width="70" height="56" rx="4" fill="#D9A55B" stroke="#8a5a1f" stroke-width="2.5"/><path d="M${x} ${y + 16}h70" stroke="#8a5a1f" stroke-width="2"/>`;
@@ -290,9 +299,9 @@ function scAnim(a) {
       `<path class="sa-draw" style="--d:1.2s" d="M170 4V110" stroke="#DC3F5B" stroke-width="2.5" stroke-dasharray="6 5" pathLength="1"/>`);
   }
   if (a.k === "coins") {
-    const one = (v, x, y, d) => { if (typeof v === "string") { const e = +v.slice(1), col = { 5: "#9e9e9e", 10: "#e8590c", 20: "#1971c2" }[e];
+    const one = (v, x, y, d) => { if (typeof v === "string") { const e = +v.slice(1), col = { 5: "#9e9e9e", 10: "#e8590c", 20: "#1971c2", 50: "#B87500" }[e];
         return `<g class="sa-pop" style="--d:${d}s"><rect x="${x - 34}" y="${y - 20}" width="68" height="40" rx="5" fill="${col}22" stroke="${col}" stroke-width="2.5"/><text x="${x}" y="${y + 8}" text-anchor="middle" font-size="18" font-weight="700" fill="${col}">${e} €</text></g>` }
-      const r = v >= 100 ? 21 : v >= 10 ? 17 + (v / 50) * 2 : 13 + v, ring = v >= 100, fill = ring ? (v === 100 ? "#ced4da" : "#F2C46B") : v >= 10 ? "#F2C46B" : "#C8763A", core = v === 100 ? "#F2C46B" : "#ced4da";
+      const r = v >= 100 ? 21 : v >= 10 ? 17 + (v / 50) * 2 : 13 + v, ring = v >= 100, fill = ring ? (v === 100 ? "#F2C46B" : "#ced4da") : v >= 10 ? "#F2C46B" : "#C8763A", core = v === 100 ? "#ced4da" : "#F2C46B";
       return `<g class="sa-pop" style="--d:${d}s"><circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="#8a6a1f" stroke-width="1.5"/>${ring ? `<circle cx="${x}" cy="${y}" r="${r - 6}" fill="${core}"/>` : ""}` +
         `<text x="${x}" y="${y + 5}" text-anchor="middle" font-size="${v >= 100 ? 13 : 12}" font-weight="700" fill="#1C2238">${v >= 100 ? v / 100 + "€" : v + "ct"}</text></g>` };
     const n = a.list.length, gap = typeof a.list[0] === "string" ? 80 : 46, W = Math.max(300, n * gap + 20), x0 = (W - n * gap) / 2 + gap / 2;
@@ -325,6 +334,14 @@ function scAnim(a) {
         `<text x="${x + cw / 2}" y="${y + ch / 2 + 5}" text-anchor="middle" font-size="${v >= 100 ? 11 : 13}" font-weight="${h >= 0 ? 700 : 400}" fill="#1C2238">${v}</text>` }
     return svg(340, 12 + rows * ch, s);
   }
+  if (a.k === "pv" && (a.lab || a.list || a.n >= 100)) {   // разряды: lab — подписи столбцов (H Z E / hundreds tens ones), list — несколько чисел, hi — столбец
+    const L = a.list || [a.n], lab = a.lab || ["hundreds", "tens", "ones"], nc = lab.length, cw = 300 / nc, x0 = 20, col = ["#1971c2", "#B87500", "#e03131"].slice(3 - nc), H = 44 + L.length * 44;
+    let s = `<rect x="${x0}" y="6" width="300" height="32" rx="6" fill="#F4F5F9"/><rect x="${x0}" y="38" width="300" height="${L.length * 44}" rx="6" fill="#fff" stroke="#E2E5EE" stroke-width="2"/>`;
+    if (a.hi !== undefined) s += `<rect class="sa-pop" style="--d:1s" x="${x0 + a.hi * cw + 3}" y="9" width="${cw - 6}" height="${L.length * 44 + 26}" rx="8" fill="none" stroke="#F08C00" stroke-width="3"/>`;
+    lab.forEach((t, c) => { s += `<text x="${x0 + cw * (c + .5)}" y="28" text-anchor="middle" font-size="${t.length > 7 ? 14 : 16}" font-weight="700" fill="${col[c]}">${t}</text>` + (c ? `<path d="M${x0 + c * cw} 6v${H - 10}" stroke="#E2E5EE" stroke-width="2"/>` : "") });
+    L.forEach((n, r) => { const dg = String(n).padStart(nc, " ").split(""); dg.forEach((g, c) => { if (g !== " ") s += num(x0 + cw * (c + .5), 74 + r * 44, g, .3 + r * .5 + c * .25, 34, col[c]) }) });
+    return svg(340, H, s);
+  }
   if (a.k === "pv") {
     const T = Math.floor(a.n / 10), O = a.n % 10;
     return svg(340, 120, `<rect x="70" y="10" width="200" height="34" rx="6" fill="#F4F5F9"/><text x="120" y="33" text-anchor="middle" font-size="16" font-weight="700" fill="#1971c2">tens</text><text x="220" y="33" text-anchor="middle" font-size="16" font-weight="700" fill="#F08C00">ones</text>` +
@@ -341,17 +358,20 @@ function scAnim(a) {
     return svg(340, H, s);
   }
   if (a.k === "clock") {
-    const cx = 170, cy = 60, R = 52, ha = ((a.h % 12) + a.m / 60) * 30 - 90, ma = a.m * 6 - 90, rad = d => d * Math.PI / 180;
+    const cx = 170, cy = 60, R = a.fives ? 44 : 52, ha = ((a.h % 12) + a.m / 60) * 30 - 90, ma = a.m * 6 - 90, rad = d => d * Math.PI / 180;
     let s = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#fff" stroke="#1C2238" stroke-width="3.5"/>`;
-    for (let k = 1; k <= 12; k++) { const g = rad(k * 30 - 90); s += `<text x="${cx + Math.cos(g) * (R - 13)}" y="${cy + Math.sin(g) * (R - 13) + 5}" text-anchor="middle" font-size="13" font-weight="700" fill="#1C2238">${k}</text>` }
+    if (a.ticks || a.fives) for (let k = 0; k < 60; k++) { const g = rad(k * 6 - 90), r0 = k % 5 ? R - 4 : R - 7; s += `<path d="M${cx + Math.cos(g) * r0} ${cy + Math.sin(g) * r0}L${cx + Math.cos(g) * (R - 1)} ${cy + Math.sin(g) * (R - 1)}" stroke="#1C2238" stroke-width="${k % 5 ? 1 : 2}"/>` }
+    for (let k = 1; k <= 12; k++) { const g = rad(k * 30 - 90); s += `<text x="${cx + Math.cos(g) * (R - (a.fives ? 15 : 13))}" y="${cy + Math.sin(g) * (R - (a.fives ? 15 : 13)) + 5}" text-anchor="middle" font-size="${a.fives ? 11 : 13}" font-weight="700" fill="#1C2238">${k}</text>`;
+      if (a.fives) s += `<text class="sa-pop" style="--d:${(.8 + k * .12).toFixed(2)}s" x="${cx + Math.cos(g) * (R + 10)}" y="${cy + Math.sin(g) * (R + 10) + 4}" text-anchor="middle" font-size="10" font-weight="700" fill="#F08C00">${k === 12 ? "00" : k * 5}</text>` }
     s += `<path class="sa-pop" style="--d:.3s" d="M${cx} ${cy}L${cx + Math.cos(rad(ha)) * 27} ${cy + Math.sin(rad(ha)) * 27}" stroke="${a.hi === "h" ? "#DC3F5B" : "#1C2238"}" stroke-width="${a.hi === "h" ? 7 : 5.5}" stroke-linecap="round"/>` +
       `<path class="sa-pop" style="--d:.6s" d="M${cx} ${cy}L${cx + Math.cos(rad(ma)) * 42} ${cy + Math.sin(rad(ma)) * 42}" stroke="${a.hi === "m" ? "#DC3F5B" : "#1971c2"}" stroke-width="${a.hi === "m" ? 4.5 : 3.5}" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="4" fill="#1C2238"/>`;
-    return svg(340, 120, s + num(290, 66, `${a.h}:${a.m ? a.m : "00"}`, 1, 22, "#B87500"));
+    return svg(340, 120, s + num(a.txt && a.txt.length > 6 ? 282 : 290, 66, a.txt || `${a.h}:${String(a.m).padStart(2, "0")}`, 1, a.txt && a.txt.length > 6 ? 15 : 22, "#B87500"));
   }
   if (a.k === "pic") {
     const ICO = { dog: "🐶", cat: "🐱", fish: "🐟", red: "🔴", blue: "🔵", green: "🟢" };
+    const px = Math.max(92, 24 + Math.max(...a.rows.map(r => String(r[0]).length)) * 9.5);
     return svg(340, 14 + a.rows.length * 40, a.rows.map((r, i) => { const y = 14 + i * 40; let t = `<text x="14" y="${y + 22}" font-size="16" font-weight="700" fill="#1C2238">${r[0]}</text>`;
-      for (let k = 0; k < r[1]; k++) t += `<text class="sa-pop" style="--d:${.2 + i * .3 + k * .1}s" x="${92 + k * 28}" y="${y + 24}" font-size="20">${ICO[r[0]] || "⬤"}</text>`;
+      for (let k = 0; k < r[1]; k++) t += `<text class="sa-pop" style="--d:${.2 + i * .3 + k * .1}s" x="${px + k * 28}" y="${y + 24}" font-size="20">${r[2] || ICO[r[0]] || "⬤"}</text>`;
       return t + (i ? `<path d="M10 ${y - 4}H330" stroke="#E2E5EE"/>` : "") }).join(""));
   }
   if (a.k === "solids") {
@@ -359,9 +379,11 @@ function scAnim(a) {
       cube: x => `<path d="M${x - 24} 40h40v40h-40z" fill="#74c0fc" stroke="#1971c2" stroke-width="2.5"/><path d="M${x - 24} 40l12-12h40l-12 12zM${x + 16} 40l12-12v40l-12 12z" fill="#a5d8ff" stroke="#1971c2" stroke-width="2.5" stroke-linejoin="round"/>`,
       sphere: x => `<circle cx="${x}" cy="56" r="28" fill="#ffa8a8" stroke="#e03131" stroke-width="2.5"/><ellipse cx="${x}" cy="56" rx="28" ry="9" fill="none" stroke="#e03131" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="${x - 10}" cy="44" r="6" fill="#fff" opacity=".6"/>`,
       cone: x => `<path d="M${x} 24L${x + 26} 78H${x - 26}Z" fill="#ffe066" stroke="#B87500" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="${x}" cy="78" rx="26" ry="8" fill="#ffd43b" stroke="#B87500" stroke-width="2.5"/>`,
-      cylinder: x => `<path d="M${x - 24} 34v42a24 8 0 0 0 48 0V34" fill="#b2f2bb" stroke="#2b8a3e" stroke-width="2.5"/><ellipse cx="${x}" cy="34" rx="24" ry="8" fill="#d3f9d8" stroke="#2b8a3e" stroke-width="2.5"/>` };
+      cylinder: x => `<path d="M${x - 24} 34v42a24 8 0 0 0 48 0V34" fill="#b2f2bb" stroke="#2b8a3e" stroke-width="2.5"/><ellipse cx="${x}" cy="34" rx="24" ry="8" fill="#d3f9d8" stroke="#2b8a3e" stroke-width="2.5"/>`,
+      cuboid: x => `<path d="M${x - 32} 48h48v32h-48z" fill="#d0bfff" stroke="#7357F6" stroke-width="2.5"/><path d="M${x - 32} 48l14-12h48l-14 12zM${x + 16} 48l14-12v32l-14 12z" fill="#e5dbff" stroke="#7357F6" stroke-width="2.5" stroke-linejoin="round"/>`,
+      pyramid: x => `<path d="M${x} 22L${x - 30} 74L${x + 8} 84Z" fill="#ffd8a8" stroke="#e8590c" stroke-width="2.5" stroke-linejoin="round"/><path d="M${x} 22L${x + 8} 84L${x + 30} 68Z" fill="#ffc078" stroke="#e8590c" stroke-width="2.5" stroke-linejoin="round"/>` };
     const n = a.list.length, W = Math.max(220, n * 84);
-    return svg(W, 108, a.list.map((k, i) => { const x = W / n * (i + .5); return `<g class="sa-pop" style="--d:${i * .35}s">${D[k](x)}</g><text x="${x}" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#636A82">${k}</text>` }).join(""));
+    return svg(W, 108, a.list.map((k, i) => { const x = W / n * (i + .5); return `<g class="sa-pop" style="--d:${i * .35}s">${D[k](x)}</g><text x="${x}" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="${a.hi === i ? "#DC3F5B" : "#636A82"}">${a.names ? a.names[i] : k}</text>` }).join(""));
   }
   if (a.k === "compose") {
     return svg(340, 110, `<path class="sa-pop" d="M40 20v70h70z" fill="#ffc9c9" stroke="#e03131" stroke-width="2.5"/><path class="sa-pop" style="--d:.3s" d="M60 20h70v70z" fill="#a5d8ff" stroke="#1971c2" stroke-width="2.5"/>` +
@@ -374,7 +396,139 @@ function scAnim(a) {
         if (k < (fill || 0)) s += `<path class="sa-pop" style="--d:${.6 + k * .3}s" d="M${cx} 56L${cx + Math.cos(a0) * 44} ${56 + Math.sin(a0) * 44}A44 44 0 0 1 ${cx + Math.cos(a1) * 44} ${56 + Math.sin(a1) * 44}Z" fill="#F08C00"/>`;
         s += `<path class="sa-draw" style="--d:${.2 + k * .2}s" d="M${cx} 56L${cx + Math.cos(a0) * 44} ${56 + Math.sin(a0) * 44}" stroke="#B87500" stroke-width="3" pathLength="1"/>` }
       return s };
+    if (a.rect) {                  // прямоугольник: n столбцов (доли), rows — ряды (квадратики), fill — закрашено долей, lab — подпись
+      const n = a.n, R = a.rows || 1, cw = R > 1 ? Math.min(240 / n, 90 / R) : 240 / n, ch = R > 1 ? cw : 80, W0 = n * cw, H0 = R * ch, x0 = 170 - W0 / 2, y0 = 12;
+      let s = `<rect x="${x0}" y="${y0}" width="${W0}" height="${H0}" rx="4" fill="#FFE8A3" stroke="#B87500" stroke-width="3"/>`;
+      for (let k = 0; k < n; k++) { if (k < (a.fill || 0)) s += `<rect class="sa-pop" style="--d:${(.6 + k * .3).toFixed(2)}s" x="${x0 + k * cw + 1.5}" y="${y0 + 1.5}" width="${cw - 3}" height="${H0 - 3}" fill="#F08C00"/>`;
+        if (k) s += `<path class="sa-draw" style="--d:${(.2 + k * .2).toFixed(2)}s" d="M${x0 + k * cw} ${y0}V${y0 + H0}" stroke="#B87500" stroke-width="3" pathLength="1"/>` }
+      for (let r = 1; r < R; r++) s += `<path class="sa-draw" style="--d:${(.4 + n * .2 + r * .2).toFixed(2)}s" d="M${x0} ${y0 + r * ch}H${x0 + W0}" stroke="#B87500" stroke-width="3" pathLength="1"/>`;
+      if (a.lab) s += num(170, y0 + H0 + 22, a.lab, 1.2, 15, "#B87500");
+      return svg(340, y0 + H0 + (a.lab ? 30 : 10), s) }
     return svg(340, 112, a.n2 ? pie(95, a.n, 1) + pie(245, a.n2, 1) : pie(170, a.n, a.fill, a.bad));
+  }
+  /* ---- 2 класс: числа до 100 / 1000, умножение и деление, величины, диаграммы ---- */
+  if (a.k === "hfield") {          // Hunderterfeld 10×10: n точек (синие), add — ещё (оранжевые), lab — число справа
+    const cw = 11, x0 = 40, y0 = 8, n = a.n || 0, add = a.add || 0; let s = "";
+    for (let r = 0; r < 10; r++) for (let c = 0; c < 10; c++) { const k = r * 10 + c, x = x0 + c * cw + (c >= 5 ? 4 : 0), y = y0 + r * cw + (r >= 5 ? 4 : 0);
+      s += `<rect x="${x}" y="${y}" width="${cw}" height="${cw}" fill="#fff" stroke="#adb5bd" stroke-width="1"/>`;
+      if (k < n) s += `<circle class="sa-pop" style="--d:${(r * .18 + c * .015).toFixed(2)}s" cx="${x + cw / 2}" cy="${y + cw / 2}" r="4.2" fill="#1971c2"/>`;
+      else if (k < n + add) s += `<circle class="sa-in" style="--d:${(1.6 + (k - n) * .06).toFixed(2)}s" cx="${x + cw / 2}" cy="${y + cw / 2}" r="4.2" fill="#F08C00"/>` }
+    if (a.lab !== undefined) s += num(250, 74, a.lab, 1.4, 34, "#1C2238");
+    return svg(340, 126, s);
+  }
+  if (a.k === "ray") {             // Zahlenstrahl / Rechenstrich: min–max, step — подписи, minor — мелкие штрихи, mark, from + hops [±n…], q — «?» в конце, empty — без штрихов
+    const mn = a.min || 0, mx = a.max, X = v => 20 + (v - mn) * (300 / (mx - mn)), st = a.step || 10, mi = a.minor, mk = a.mark || [];
+    let s = `<path d="M12 70H332" stroke="#1C2238" stroke-width="2.5"/><path d="M332 70l-8-5v10z" fill="#1C2238"/>`;
+    if (!a.empty) { if (mi) for (let v = mn; v <= mx; v += mi) s += `<path d="M${X(v)} 66v8" stroke="#636A82" stroke-width="1.2"/>`;
+      for (let v = mn; v <= mx; v += st) s += `<path d="M${X(v)} 61v18" stroke="#1C2238" stroke-width="2"/><text x="${X(v)}" y="96" text-anchor="middle" font-size="${mx >= 1000 ? 11 : 13}" fill="#636A82">${v}</text>` }
+    else s += `<path d="M${X(mn)} 62v16M${X(mx)} 62v16" stroke="#1C2238" stroke-width="2"/>`;
+    mk.forEach((v, k) => { s += `<circle class="sa-pop" style="--d:${.4 + k * .35}s" cx="${X(v)}" cy="70" r="6.5" fill="#F08C00"/>` + num(X(v), 114, a.hide ? "?" : v, .5 + k * .35, 15, "#F08C00") });
+    if (a.from !== undefined) { let v = a.from; const H = a.hops || [];
+      s += `<circle cx="${X(v)}" cy="70" r="7" fill="#1971c2"/>` + num(X(v), 114, v, 0, 15, "#1971c2");
+      H.forEach((h, k) => { const x1 = X(v), x2 = X(v + h), up = 64 - Math.min(40, 18 + Math.abs(x2 - x1) * .25), d = .4 + k * .7;
+        s += `<path class="sa-draw" style="--d:${d}s" d="M${x1} 64Q${(x1 + x2) / 2} ${2 * up - 64} ${x2} 64" stroke="${h < 0 ? "#DC3F5B" : "#F08C00"}" stroke-width="3" fill="none" stroke-linecap="round" pathLength="1"/>` +
+          num((x1 + x2) / 2, up - 4, (h > 0 ? "+" : "−") + Math.abs(h), d + .2, Math.abs(x2 - x1) < 40 ? 10 : 13, h < 0 ? "#DC3F5B" : "#F08C00"); v += h });
+      if (H.length) s += `<circle class="sa-pop" style="--d:${.4 + H.length * .7}s" cx="${X(v)}" cy="70" r="8" fill="#2b8a3e"/>` + num(X(v), 114, a.q ? "?" : v, .5 + H.length * .7, 16, a.q ? "#DC3F5B" : "#2b8a3e") }
+    return svg(340, 120, s);
+  }
+  if (a.k === "blocks") {          // блоки по разрядам: h сотни-квадраты, t десятки-палочки, o единицы; lab — подписи групп, trade — 10 единиц обведены → «1 ten»
+    const h = a.h || 0, t = a.t || 0, o = a.o || 0, room = 312 - (t ? t * 11 + 12 : 0) - (o ? Math.ceil(o / 5) * 12 + (a.trade ? 70 : 0) : 0), F = h ? Math.min(62, room / h - 6) : 62, u = F / 10; let s = "", x = 14, d = 0;
+    const flat = (x0, y0, dl) => { let g = `<g class="sa-pop" style="--d:${dl}s"><rect x="${x0}" y="${y0}" width="${F}" height="${F}" fill="#74c0fc" stroke="#1971c2" stroke-width="1.6"/>`;
+      for (let k = 1; k < 10; k++) g += `<path d="M${x0 + k * u} ${y0}v${F}M${x0} ${y0 + k * u}h${F}" stroke="#1971c2" stroke-width=".5" opacity=".7"/>`; return g + `</g>` };
+    const groups = [];
+    if (h) { const dx = F + 6, x0 = x; for (let k = 0; k < h; k++) s += flat(x + k * dx, 14, d + k * .25); x += (h - 1) * dx + F + 14; d += h * .25 + .2; groups.push([x0, x - 14, h]) }
+    if (t) { const x0 = x, dx = t > 9 ? 9 : 11; for (let k = 0; k < t; k++) { s += `<g class="sa-pop" style="--d:${(d + k * .15).toFixed(2)}s"><rect x="${x + k * dx}" y="14" width="8" height="${F}" fill="#F2C46B" stroke="#B87500" stroke-width="1.4"/>`;
+        for (let j = 1; j < 10; j++) s += `<path d="M${x + k * dx} ${14 + j * u}h8" stroke="#B87500" stroke-width=".6"/>`; s += `</g>` } x += t * dx + 12; d += t * .15 + .2; groups.push([x0, x - 12, t]) }
+    if (o) { const x0 = x, per = 5; for (let k = 0; k < o; k++) { const c = Math.floor(k / per), r = k % per;
+        s += `<rect class="sa-pop" style="--d:${(d + k * .1).toFixed(2)}s" x="${x + c * 12}" y="${14 + F - 9 - r * 12}" width="9" height="9" fill="#ffa8a8" stroke="#e03131" stroke-width="1.4"/>` }
+      if (a.trade && o >= 10) s += `<rect class="sa-pop" style="--d:${d + o * .1 + .3}s" x="${x - 4}" y="${14 + F - 9 - 4 * 12 - 4}" width="${12 + 9 + 8}" height="${5 * 12 + 4}" rx="6" fill="none" stroke="#2b8a3e" stroke-width="2.5" stroke-dasharray="5 3"/>` +
+        num(x + Math.ceil(o / per) * 12 + 34, 14 + F / 2, "→ " + a.trade, d + o * .1 + .6, 14, "#2b8a3e");
+      x += Math.ceil(o / per) * 12; groups.push([x0, x, o]) }
+    const sh = Math.max(0, (326 - x) / 2); if (sh) s = `<g transform="translate(${sh.toFixed(1)} 0)">${s}`;
+    if (a.lab) { let j = 0, end = 0; [h, t, o].forEach((c, k) => { if (!c) return; const [g0, g1] = groups[j++], txt = c + " " + a.lab[k], hw = txt.length * 3.6, cx = Math.max((g0 + g1) / 2, end + hw + 8);
+        end = cx + hw; s += num(cx, 14 + F + 22, txt, d + .4, 13, ["#1971c2", "#B87500", "#e03131"][k]) }) }
+    if (sh) s += `</g>`;
+    if (!a.lab && a.sum !== false) s += num(170, 14 + F + 24, h * 100 + t * 10 + o, d + .4, 20, "#1C2238");
+    return svg(Math.max(340, x + 14), 14 + F + 34, s);
+  }
+  if (a.k === "groups") {          // g групп по n предметов (тарелки), icon — эмодзи, eq — подпись
+    const g = a.g, n = a.n, W = 340, cw = W / g, cols = Math.ceil(n / 2), sp = Math.min(18, (cw - 14) / cols); let s = "";
+    for (let i = 0; i < g; i++) { const cx = cw * (i + .5);
+      s += `<ellipse class="sa-pop" style="--d:${i * .25}s" cx="${cx}" cy="50" rx="${Math.min(cw / 2 - 4, cols * sp / 2 + 12)}" ry="32" fill="#FFF3D6" stroke="#B87500" stroke-width="2"/>`;
+      for (let k = 0; k < n; k++) { const c = Math.floor(k / 2), r = k % 2, x = cx - (cols - 1) * sp / 2 + c * sp, y = 40 + r * 20, dl = (.5 + i * .25 + k * .08).toFixed(2);
+        s += a.icon ? `<text class="sa-pop" style="--d:${dl}s" x="${x}" y="${y + 6}" text-anchor="middle" font-size="${sp > 15 ? 16 : 12}">${a.icon}</text>` : `<circle class="sa-pop" style="--d:${dl}s" cx="${x}" cy="${y}" r="${Math.min(7, sp / 2 - 1)}" fill="#1971c2"/>` } }
+    if (a.eq) s += num(170, 106, a.eq, .8 + g * .3, 20, "#2b8a3e");
+    return svg(W, a.eq ? 114 : 90, s);
+  }
+  if (a.k === "array") {           // r рядов × c столбцов, run — счёт по рядам справа, split — линия после столбца, hi — номер ряда, eq — подпись
+    const r = a.r, c = a.c, cw = Math.min(26, 230 / c, 104 / r), x0 = 170 - c * cw / 2 - (a.run ? 24 : 0), y0 = 8; let s = "";
+    for (let i = 0; i < r; i++) { for (let j = 0; j < c; j++) s += `<circle class="sa-pop" style="--d:${(i * .35 + j * .04).toFixed(2)}s" cx="${x0 + j * cw + cw / 2}" cy="${y0 + i * cw + cw / 2}" r="${cw * .36}" fill="${a.hi === i ? "#F08C00" : (a.split && j >= a.split ? "#e8590c" : "#1971c2")}"/>`;
+      if (a.run) s += num(x0 + c * cw + 26, y0 + i * cw + cw / 2 + 6, (i + 1) * c, .2 + i * .35, 15, "#2b8a3e") }
+    if (a.split) s += `<path class="sa-draw" style="--d:${r * .35}s" d="M${x0 + a.split * cw} ${y0 - 3}v${r * cw + 6}" stroke="#DC3F5B" stroke-width="2.5" stroke-dasharray="5 4" pathLength="1"/>`;
+    if (a.hi !== undefined) s += `<rect class="sa-pop" style="--d:${r * .35}s" x="${x0 - 3}" y="${y0 + a.hi * cw - 1}" width="${c * cw + 6}" height="${cw + 2}" rx="${cw / 2}" fill="none" stroke="#F08C00" stroke-width="2.5"/>`;
+    const H = y0 + r * cw + (a.eq ? 34 : 8);
+    if (a.eq) s += num(170, H - 8, a.eq, r * .35 + .3, 20, "#2b8a3e");
+    return svg(340, H, s);
+  }
+  if (a.k === "share") {           // n предметов раздаём на k2 тарелок по одному по кругу; остаток — справа; eq — подпись; icon — эмодзи
+    const n = a.n, k = a.k2, per = Math.floor(n / k), rest = n - per * k, W = 340, pw = (rest ? 270 : 330) / k, rx = Math.min(pw / 2 - 4, 44), sp = a.icon ? 18 : 15, cols = Math.max(1, Math.min(per, Math.floor((2 * rx - 6) / sp))); let s = "";
+    const rows = Math.ceil(per / cols), cy = 18 + rows * sp;
+    for (let i = 0; i < k; i++) s += `<ellipse cx="${6 + pw * (i + .5)}" cy="${cy}" rx="${rx}" ry="13" fill="#fff" stroke="#636A82" stroke-width="2"/>`;
+    for (let j = 0; j < per * k; j++) { const i = j % k, m = Math.floor(j / k), cx = 6 + pw * (i + .5), rc = Math.min(cols, per - Math.floor(m / cols) * cols), x = cx - (rc - 1) * sp / 2 + (m % cols) * sp, y = cy - 6 - Math.floor(m / cols) * sp, dl = (j * .2).toFixed(2);
+      s += a.icon ? `<text class="sa-in" style="--d:${dl}s" x="${x}" y="${y + 6}" text-anchor="middle" font-size="16">${a.icon}</text>` : `<circle class="sa-in" style="--d:${dl}s" cx="${x}" cy="${y}" r="6.5" fill="#F08C00"/>` }
+    for (let j = 0; j < rest; j++) s += `<circle class="sa-pop" style="--d:${(per * k * .2 + .2 + j * .2).toFixed(2)}s" cx="${292 + (j % 2) * 18}" cy="${cy - 10 - Math.floor(j / 2) * 18}" r="7" fill="#DC3F5B"/>`;
+    if (rest && a.restlab) s += num(301, cy + 20, a.restlab, per * k * .2 + .5, 13, "#DC3F5B");
+    if (a.eq) s += num(rest ? 140 : 170, cy + 42, a.eq, per * k * .2 + .4, 19, "#2b8a3e");
+    return svg(W, cy + (a.eq ? 50 : 22), s);
+  }
+  if (a.k === "ruler") {           // линейка: unit cm|in, max, предмет len от start; bad — начали с 1; lab — подпись
+    const mx = a.max || 10, u = 300 / mx, x0 = 20, st = a.start || 0, L = a.len, X = v => x0 + v * u; let s = "";
+    s += `<rect x="${x0 - 8}" y="56" width="${mx * u + 16}" height="40" rx="4" fill="#FFE8A3" stroke="#B87500" stroke-width="2"/>`;
+    for (let v = 0; v <= mx; v++) { s += `<path d="M${X(v)} 56v14" stroke="#1C2238" stroke-width="1.6"/><text x="${X(v)}" y="86" text-anchor="middle" font-size="12" fill="#1C2238">${v}</text>`;
+      if (v < mx) { if (a.unit === "in") s += `<path d="M${X(v + .5)} 56v9" stroke="#1C2238" stroke-width="1"/>`; else if (u >= 24) for (let j = 1; j < 10; j++) s += `<path d="M${X(v + j / 10)} 56v${j === 5 ? 9 : 5}" stroke="#1C2238" stroke-width=".7"/>` } }
+    s += `<text x="${X(mx) - 2}" y="94" text-anchor="end" font-size="10" fill="#8a5a1f">${a.unit || "cm"}</text>`;
+    const p0 = X(st), p1 = X(st + L);
+    s += `<g class="sa-in" style="--d:.3s"><rect x="${p0}" y="26" width="${p1 - p0 - 14}" height="16" fill="#FAB005" stroke="#B87500" stroke-width="1.5"/><rect x="${p0}" y="26" width="10" height="16" fill="#ffa8a8" stroke="#B87500" stroke-width="1.5"/>` +
+      `<path d="M${p1 - 14} 26L${p1} 34L${p1 - 14} 42z" fill="#FFD8A8" stroke="#B87500" stroke-width="1.5"/><path d="M${p1 - 4} 32l4 2l-4 2z" fill="#1C2238"/></g>`;
+    s += `<path class="sa-draw" style="--d:.9s" d="M${p0} 44V58M${p1} 44V58" stroke="#DC3F5B" stroke-width="2" stroke-dasharray="3 2" pathLength="1"/>`;
+    if (a.lab) s += num(Math.min(300, (p0 + p1) / 2), 18, a.lab, 1.2, 16, a.bad ? "#DC3F5B" : "#2b8a3e");
+    return svg(340, 104, s);
+  }
+  if (a.k === "bars") {            // столбчатая диаграмма: rows [[подпись, число, эмодзи?]], max, step, hi — подпись столбца, nums — числа над столбцами
+    const R = a.rows, mx = a.max || Math.max(...R.map(r => r[1])), st = a.step || 1, H0 = 112, ph = 92, Y = v => H0 - v * ph / mx, bw = Math.min(46, 240 / R.length - 12); let s = "";
+    for (let v = 0; v <= mx; v += st) s += `<path d="M44 ${Y(v)}H330" stroke="${v ? "#E2E5EE" : "#1C2238"}" stroke-width="${v ? 1 : 2}"/><text x="38" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#636A82">${v}</text>`;
+    const CC = { red: "#e03131", rot: "#e03131", blue: "#1971c2", blau: "#1971c2", green: "#2b8a3e", "grün": "#2b8a3e", yellow: "#FAB005", gelb: "#FAB005" };
+    R.forEach(([lab, v, ic], i) => { const cx = 44 + (286 / R.length) * (i + .5), on = a.hi === lab, col = CC[String(lab).toLowerCase()] || (on ? "#F08C00" : ["#1971c2", "#2b8a3e", "#7357F6", "#e8590c", "#0B8FD0"][i % 5]);
+      s += `<rect class="sa-grow" style="--d:${(.2 + i * .3).toFixed(2)}s" x="${cx - bw / 2}" y="${Y(v)}" width="${bw}" height="${v * ph / mx}" rx="3" fill="${col}"/>` +
+        `<text x="${cx}" y="${H0 + 16}" text-anchor="middle" font-size="${ic ? 16 : 12}" font-weight="700" fill="${on ? "#e8590c" : "#1C2238"}">${ic || lab}</text>` +
+        (a.nums ? num(cx, Y(v) - 5, v, .8 + i * .3, 14, col) : "") });
+    return svg(340, 134, s);
+  }
+  if (a.k === "symgrid") {         // клетки слева от оси, зеркальные появляются справа; half — только левая половина
+    const W = 10, Hh = 6, cw = 18, x0 = 80, y0 = 8, ax = x0 + W / 2 * cw; let s = "";
+    for (let r = 0; r <= Hh; r++) s += `<path d="M${x0} ${y0 + r * cw}h${W * cw}" stroke="#E2E5EE"/>`;
+    for (let c = 0; c <= W; c++) s += `<path d="M${x0 + c * cw} ${y0}v${Hh * cw}" stroke="#E2E5EE"/>`;
+    a.cells.forEach(([c, r], k) => { s += `<rect class="sa-pop" style="--d:${(k * .08).toFixed(2)}s" x="${x0 + c * cw + 1}" y="${y0 + r * cw + 1}" width="${cw - 2}" height="${cw - 2}" fill="#1971c2"/>`;
+      if (!a.half) s += `<rect class="sa-pop" style="--d:${(1.2 + k * .08).toFixed(2)}s" x="${x0 + (W - 1 - c + (a.bad && k === 0 ? 1 : 0)) * cw + 1}" y="${y0 + r * cw + 1}" width="${cw - 2}" height="${cw - 2}" fill="${a.bad && k === 0 ? "#DC3F5B" : "#74c0fc"}"/>` });
+    s += `<path class="sa-draw" style="--d:.8s" d="M${ax} ${y0 - 4}V${y0 + Hh * cw + 4}" stroke="#DC3F5B" stroke-width="3" stroke-dasharray="6 4" pathLength="1"/>`;
+    return svg(340, Hh * cw + 16, s);
+  }
+  if (a.k === "uscoins") {         // монеты США: p n d q, «1» — купюра $1; names — подписи, sum
+    const C = { p: [14, "#C8763A", "1¢", "penny"], n: [18, "#ced4da", "5¢", "nickel"], d: [13, "#dee2e6", "10¢", "dime"], q: [21, "#ced4da", "25¢", "quarter"] };
+    const L = a.list, gap = L.includes("1") ? 58 : 50, W = Math.max(300, L.length * gap + 30), x0 = (W - L.length * gap) / 2 + gap / 2, cy = 40;
+    let s = L.map((c, k) => { const x = x0 + k * gap, dl = (k * .25).toFixed(2);
+      if (c === "1") return `<g class="sa-pop" style="--d:${dl}s"><rect x="${x - 26}" y="${cy - 16}" width="52" height="32" rx="3" fill="#d3f9d8" stroke="#2b8a3e" stroke-width="2"/><circle cx="${x}" cy="${cy}" r="9" fill="none" stroke="#2b8a3e" stroke-width="1.5"/><text x="${x}" y="${cy + 5}" text-anchor="middle" font-size="13" font-weight="700" fill="#2b8a3e">$1</text></g>` + (a.names ? num(x, cy + 40, "dollar", +dl + .2, 11, "#636A82") : "");
+      const [r, f, t, nm] = C[c]; return `<g class="sa-pop" style="--d:${dl}s"><circle cx="${x}" cy="${cy}" r="${r}" fill="${f}" stroke="#636A82" stroke-width="1.5"/><circle cx="${x}" cy="${cy}" r="${r - 3}" fill="none" stroke="#fff" stroke-width="1" opacity=".7"/><text x="${x}" y="${cy + 4}" text-anchor="middle" font-size="${r < 15 ? 10 : 12}" font-weight="700" fill="#1C2238">${t}</text></g>` + (a.names ? num(x, cy + 40, nm, +dl + .2, 11, "#636A82") : "") }).join("");
+    if (a.sum) s += num(W / 2, a.names ? 104 : 90, "= " + a.sum, L.length * .25 + .4, 20, "#2b8a3e");
+    return svg(W, a.sum ? (a.names ? 112 : 98) : (a.names ? 90 : 76), s);
+  }
+  if (a.k === "evenodd") {         // n точек парами (2 ряда); лишняя — красная; lab — even/odd
+    const n = a.n, cols = Math.ceil(n / 2), cw = Math.min(30, 260 / cols), x0 = 170 - cols * cw / 2 - (a.lab ? 30 : 0); let s = "";
+    for (let k = 0; k < n; k++) { const c = Math.floor(k / 2), r = k % 2, odd = n % 2 && k === n - 1;
+      s += `<circle class="sa-pop" style="--d:${(k * .1).toFixed(2)}s" cx="${x0 + c * cw + cw / 2}" cy="${30 + r * 30}" r="10" fill="${odd ? "#DC3F5B" : "#1971c2"}"/>` }
+    for (let c = 0; c < Math.floor(n / 2); c++) s += `<rect class="sa-pop" style="--d:${(n * .1 + .2 + c * .12).toFixed(2)}s" x="${x0 + c * cw + 2}" y="16" width="${cw - 4}" height="58" rx="${(cw - 4) / 2}" fill="none" stroke="#2b8a3e" stroke-width="2"/>`;
+    if (a.lab) s += num(x0 + cols * cw + 46, 52, a.lab, n * .1 + .8, 20, n % 2 ? "#DC3F5B" : "#2b8a3e");
+    return svg(340, 90, s);
   }
   /* ---- буквы и тексты: HTML вместо SVG ---- */
   const H = (body, cls) => `<div class="sa sah ${cls || ""}">${body}</div>`, E = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);

@@ -746,6 +746,22 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
   страницы тем 2 класса — следующий шаг, пачками парами (Mathe 2 + Math 2 → Deutsch 2 + ELA 2 → SU 2 + Science/Social 2). Подпись класса: если все темы готовы — `g1`, иначе — `gN`. Галерея всех анимаций темы для проверки — рендер `scAnim` по шагам и заданиям.
   Пилоты: DE Mathe 1 `plus10`, US Math 1 `strategies`. Озвучка — `grSpeak` (нейрозаписей для фраз Школы ещё нет → голос браузера; добавить через tools/voice).
 
+  **2 класс · Mathe 2 + Math 2 (03.12, вечер):** DE Mathematik 16 тем (`de2_mathe.py`: zahlen100, zehnereiner, zahlenstrahl, plus100, minus100, rechenwege, malnehmen, einmaleins;
+  `de2_mathe2.py`: teilen, geld2, laengen, uhr, koerper, symmetrie, diagramme, sachaufgaben), US Math 15 тем (`en2_math.py`: fluency20, twostep, evenodd, arrays, hundreds, skipcount,
+  compare1000, regroup; `en2_math2.py`: add1000, measure, time5, money, graphs, shapes2, shares). Новые анимации: `hfield` (Hunderterfeld 10×10: `n`, `add`, `lab`),
+  `ray` (луч/Rechenstrich: `min` `max` `step` `minor`, `mark`, `from` + `hops` [±n…], `q` — «?» в конце, `empty` — без делений, `hide` — «?» вместо подписи отметки),
+  `blocks` (сотни/десятки/единицы: `h` `t` `o`, `lab` — подписи групп, `trade` — 10 единиц обведены, `sum: false`; сотни сами уменьшаются, чтобы стоять рядом),
+  `groups` (`g` групп по `n`, `icon`, `eq`), `array` (`r`×`c`, `run` — счёт по рядам, `split`, `hi` — ряд, `eq`), `share` (раздать `n` на `k2` тарелок по кругу, остаток, `restlab`, `eq`, `icon`),
+  `ruler` (`unit` cm|in, `max`, `len`, `start`, `lab`, `bad`), `bars` (столбчатая: `rows` [подпись, число, эмодзи?], `max`, `step`, `hi`, `nums`; подпись-цвет red/blau… красит столбик; CSS `sa-grow`),
+  `symgrid` (`cells` слева от оси → зеркало справа, `half`, `bad`), `uscoins` (p n d q «1», `names`, `sum`), `evenodd` (`n` парами, лишняя красная, `lab`).
+  Расширены: `tens` (t > 2 — до 99, по центру; `lab`), `pv` (3 разряда, `lab` — подписи столбцов, `list` — несколько чисел, `hi` — столбец), `clock` (`txt`, `ticks`, `fives`; минуты с нулём),
+  `solids` (`cuboid`, `pyramid`, `names`, `hi`), `shapes` (`fuenfeck`, `sechseck`, углы у всех, `names`), `pic` (эмодзи 3-м элементом строки), `coins` (купюра 50 €; 1 € — золотое кольцо, 2 € — серебряное),
+  `frac` (`rect` — полоски, `rows` — квадратики, `lab`). `school.js?v=13`, `app.css?v=68`.
+  Проверка: `tools/school/gallery.py <tl>/<класс>/<предмет>… [--json образцы.json] [--shot файл.png]` → `words/_gallery.html` (в git не идёт): пустые, ошибки, выход за рамку
+  и «ответ виден в анимации» (строка верного ответа есть в подписях анимации задания — смотреть глазами: подписи осей и названия столбиков — не утечка);
+  `tools/school/walk.py <tl>/<класс>/<предмет>… [--w 360]` — прохождение тем в Playwright (все шаги с 🌐 и 🙋 ×2, словарик, задания половина верно, экран результата; uk/ru по очереди).
+  Заодно в 1 классе убраны подсказки ответа в анимациях заданий: en Math `time` (1, 2, 4), `placevalue` (1, 5), `shapes` (2); de `zahlen20` (1).
+
 ## 33. Голос (Sprich-Stimme), шаг Г1 (а): обученная модель чтения — буквы → звуки (03.12, первые веса)
 
 Продолжение раздела 27. Где остановились — проектный документ `claude/Sprich-Stimme_старт.md`.

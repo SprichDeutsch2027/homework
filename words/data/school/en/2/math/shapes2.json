@@ -1,0 +1,329 @@
+{
+ "id": "shapes2",
+ "t": "Shapes: sides, angles, faces",
+ "ru": "Фигуры: стороны, углы, грани",
+ "uk": "Фігури: сторони, кути, грані",
+ "subj": "math",
+ "g": 2,
+ "cast": [
+  "rosa",
+  "amir"
+ ],
+ "steps": [
+  {
+   "say": "We name shapes by their sides and angles.",
+   "tr": {
+    "ru": "Фигуры называют по числу сторон и углов.",
+    "uk": "Фігури називають за кількістю сторін і кутів."
+   },
+   "easy": [
+    {
+     "ru": "«Side» — сторона (прямая линия), «angle» — угол, где встречаются две стороны.",
+     "uk": "«Side» — сторона (пряма лінія), «angle» — кут, де зустрічаються дві сторони."
+    },
+    {
+     "ru": "Считаем стороны и углы.",
+     "uk": "Рахуємо сторони й кути."
+    }
+   ],
+   "anim": {
+    "k": "shapes",
+    "list": [
+     "dreieck",
+     "rechteck",
+     "fuenfeck",
+     "sechseck"
+    ],
+    "names": [
+     "triangle",
+     "quadrilateral",
+     "pentagon",
+     "hexagon"
+    ]
+   },
+   "who": 0
+  },
+  {
+   "say": "A triangle has 3 sides and 3 angles.",
+   "tr": {
+    "ru": "У треугольника 3 стороны и 3 угла.",
+    "uk": "Трикутник має 3 сторони й 3 кути."
+   },
+   "easy": [
+    {
+     "ru": "«Tri» значит «три». Треугольники бывают разные, но сторон всегда 3.",
+     "uk": "«Tri» означає «три». Трикутники бувають різні, але сторін завжди 3."
+    },
+    {
+     "ru": "3 стороны.",
+     "uk": "3 сторони."
+    }
+   ],
+   "anim": {
+    "k": "shapes",
+    "list": [
+     "dreieck"
+    ],
+    "corners": true,
+    "names": [
+     "3 sides, 3 angles"
+    ]
+   },
+   "who": 0
+  },
+  {
+   "say": "A quadrilateral has 4 sides. Squares and rectangles are quadrilaterals.",
+   "tr": {
+    "ru": "У четырёхугольника 4 стороны. Квадраты и прямоугольники — четырёхугольники.",
+    "uk": "Чотирикутник має 4 сторони. Квадрати й прямокутники — чотирикутники."
+   },
+   "easy": [
+    {
+     "ru": "«Quad» значит «четыре». Любая фигура с 4 сторонами — quadrilateral.",
+     "uk": "«Quad» означає «чотири». Будь-яка фігура з 4 сторонами — quadrilateral."
+    },
+    {
+     "ru": "4 стороны — quadrilateral.",
+     "uk": "4 сторони — quadrilateral."
+    }
+   ],
+   "anim": {
+    "k": "shapes",
+    "list": [
+     "quadrat",
+     "rechteck",
+     "viereck"
+    ],
+    "corners": true,
+    "names": [
+     "square",
+     "rectangle",
+     "quadrilateral"
+    ]
+   },
+   "who": 0
+  },
+  {
+   "say": "A pentagon has 5 sides. A hexagon has 6 sides.",
+   "tr": {
+    "ru": "У пятиугольника 5 сторон. У шестиугольника 6.",
+    "uk": "П'ятикутник має 5 сторін. Шестикутник — 6."
+   },
+   "easy": [
+    {
+     "ru": "Пентагон — как домик сбоку, гексагон — как ячейка в сотах.",
+     "uk": "Пентагон — як будиночок збоку, гексагон — як комірка в стільниках."
+    },
+    {
+     "ru": "5 — pentagon, 6 — hexagon.",
+     "uk": "5 — pentagon, 6 — hexagon."
+    }
+   ],
+   "anim": {
+    "k": "shapes",
+    "list": [
+     "fuenfeck",
+     "sechseck"
+    ],
+    "corners": true,
+    "names": [
+     "pentagon: 5",
+     "hexagon: 6"
+    ]
+   },
+   "who": 1
+  },
+  {
+   "say": "A cube is a solid shape. It has 6 faces. Each face is a square.",
+   "tr": {
+    "ru": "Куб — объёмная фигура. У него 6 граней. Каждая грань — квадрат.",
+    "uk": "Куб — об'ємна фігура. Він має 6 граней. Кожна грань — квадрат."
+   },
+   "easy": [
+    {
+     "ru": "«Face» — грань, плоская сторона объёмной фигуры. У куба ещё 12 рёбер (edges) и 8 вершин (vertices).",
+     "uk": "«Face» — грань, пласка сторона об'ємної фігури. Куб має ще 12 ребер (edges) і 8 вершин (vertices)."
+    },
+    {
+     "ru": "Куб — 6 квадратов.",
+     "uk": "Куб — 6 квадратів."
+    }
+   ],
+   "anim": {
+    "k": "solids",
+    "list": [
+     "cube"
+    ],
+    "names": [
+     "6 faces"
+    ]
+   },
+   "who": 0
+  },
+  {
+   "say": "We can cut a rectangle into rows and columns of same-size squares.",
+   "tr": {
+    "ru": "Прямоугольник можно разделить на ряды и столбцы одинаковых квадратиков.",
+    "uk": "Прямокутник можна поділити на ряди й стовпці однакових квадратиків."
+   },
+   "easy": [
+    {
+     "ru": "2 ряда по 4 квадратика — всего 8. Это как массив, только из квадратов.",
+     "uk": "2 ряди по 4 квадратики — усього 8. Це як масив, тільки з квадратів."
+    },
+    {
+     "ru": "2 ряда по 4 — 8.",
+     "uk": "2 ряди по 4 — 8."
+    }
+   ],
+   "anim": {
+    "k": "frac",
+    "rect": true,
+    "n": 4,
+    "rows": 2,
+    "lab": "2 rows × 4 columns = 8 squares"
+   },
+   "who": 0
+  }
+ ],
+ "words": [
+  [
+   "a side",
+   "сторона",
+   "сторона"
+  ],
+  [
+   "an angle",
+   "угол",
+   "кут"
+  ],
+  [
+   "a triangle",
+   "треугольник",
+   "трикутник"
+  ],
+  [
+   "a quadrilateral",
+   "четырёхугольник",
+   "чотирикутник"
+  ],
+  [
+   "a pentagon",
+   "пятиугольник",
+   "п'ятикутник"
+  ],
+  [
+   "a hexagon",
+   "шестиугольник",
+   "шестикутник"
+  ],
+  [
+   "a face",
+   "грань",
+   "грань"
+  ],
+  [
+   "a cube",
+   "куб",
+   "куб"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "What shape is this?",
+   "opts": [
+    "hexagon",
+    "pentagon",
+    "triangle"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "6 сторон — hexagon.",
+    "uk": "6 сторін — hexagon."
+   },
+   "anim": {
+    "k": "shapes",
+    "list": [
+     "sechseck"
+    ]
+   }
+  },
+  {
+   "q": "How many angles does a triangle have?",
+   "opts": [
+    "3",
+    "4",
+    "6"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Сколько сторон, столько и углов: 3.",
+    "uk": "Скільки сторін, стільки й кутів: 3."
+   }
+  },
+  {
+   "q": "Which shape is a quadrilateral?",
+   "opts": [
+    "rectangle",
+    "triangle",
+    "pentagon"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "У прямоугольника 4 стороны.",
+    "uk": "Прямокутник має 4 сторони."
+   }
+  },
+  {
+   "q": "How many sides does this shape have?",
+   "opts": [
+    "5",
+    "4",
+    "6"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Считаем стороны: 5 — pentagon.",
+    "uk": "Рахуємо сторони: 5 — pentagon."
+   },
+   "anim": {
+    "k": "shapes",
+    "list": [
+     "fuenfeck"
+    ]
+   }
+  },
+  {
+   "q": "How many faces does a cube have?",
+   "opts": [
+    "6",
+    "4",
+    "8"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "У куба 6 квадратных граней.",
+    "uk": "Куб має 6 квадратних граней."
+   }
+  },
+  {
+   "q": "3 rows of 3 same-size squares. How many squares?",
+   "opts": [
+    "9",
+    "6",
+    "33"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "3 + 3 + 3 = 9.",
+    "uk": "3 + 3 + 3 = 9."
+   },
+   "anim": {
+    "k": "frac",
+    "rect": true,
+    "n": 3,
+    "rows": 3
+   }
+  }
+ ]
+}
