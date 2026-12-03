@@ -8,5 +8,6 @@
  "stufe": "B1",
  "lang": "ru",
  "part1": true,
- "nparts": 2
+ "nparts": 2,
+ "part2": true
 }

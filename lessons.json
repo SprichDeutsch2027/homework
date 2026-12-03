@@ -1,5 +1,16 @@
 [
 {
+"slug": "de26_U5_B1_2026-12-03",
+"title": "Freizeit: Wochenende planen · урок 5",
+"stufe": "B1",
+"level": "B1",
+"date": "2026-12-03",
+"date_h": "03.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true
+},
+{
 "slug": "de26_U9_A1_2026-12-03",
 "title": "Freizeit: Wochenende planen · урок 9",
 "stufe": "A1",
@@ -10,16 +21,6 @@
 "part1": true,
 "part2": true,
 "hw": "https://sprichdeutsch2027.github.io/homework/de26_U9_A1_2026-12-03.html"
-},
-{
-"slug": "de26_U5_B1_2026-12-03",
-"title": "Freizeit: Wochenende planen · урок 5",
-"stufe": "B1",
-"level": "B1",
-"date": "2026-12-03",
-"date_h": "03.12.2026",
-"lang": "ru",
-"part1": true
 },
 {
 "slug": "de87_U9_B1_2026-12-03",
