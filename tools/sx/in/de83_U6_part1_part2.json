@@ -1,0 +1,345 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de83_U6_part1_part2_0",
+   "s": "In welchem Café triffst du gern Freunde?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_1",
+   "s": "Siehst du gern Liebesfilme oder lieber Komödien?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_2",
+   "s": "Welches Liebeslied hörst du gerade oft?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_3",
+   "s": "Wie oft schreibst du deiner besten Freundin?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_4",
+   "s": "Was schenkst du Freunden gern zum Geburtstag?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_5",
+   "s": "Machen junge Leute bei euch etwas am Valentinstag?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_6",
+   "s": "Was ist für ein glückliches Paar am wichtigsten?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_7",
+   "s": "Da kommt Herr Weber vorbei.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_8",
+   "s": "Bastian hat ihm letztes Jahr eine Wohnung verkauft.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_9",
+   "s": "Guten Tag, Bastian!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_10",
+   "s": "Bei der Arbeit!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_11",
+   "s": "Sie wollte eine Wohnung mieten.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_12",
+   "s": "Die Wohnung hat sie nicht genommen, aber meine Nummer, — lacht Bastian.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_13",
+   "s": "Und warum gehen Sie dann nicht rein?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_14",
+   "s": "Ich bin Makler und rede den ganzen Tag.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_15",
+   "s": "Aber hier fehlen mir plötzlich die Wörter.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_16",
+   "s": "Machen Sie es wie bei einer Wohnung.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_17",
+   "s": "Bastian lacht und öffnet die Tür.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_18",
+   "s": "In Formularen steht oft: ledig, verheiratet oder geschieden.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_19",
+   "s": "Wo musst du so ein Formular ausfüllen?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_20",
+   "s": "Mit wem sprichst du über deine Gefühle?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_21",
+   "s": "Warum gerade mit dieser Person?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_22",
+   "s": "Viele deutsche Paare sagen „Schatz\" zueinander.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_23",
+   "s": "Welche Kosenamen benutzen junge Leute bei euch?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_24",
+   "s": "Was machen Paare in der Ukraine, wenn sie sich verloben?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_25",
+   "s": "Wem erzählen sie es zuerst?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_26",
+   "s": "Wie erfahren deine Freunde, dass sich ein Paar getrennt hat?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_27",
+   "s": "Erzählt man es persönlich oder in einem Chat?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_28",
+   "s": "Jetzt haben sie eine Fernbeziehung.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_29",
+   "s": "Ah, da sind Sie ja!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_30",
+   "s": "Ihr Paket ist hier.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_31",
+   "s": "Kommen Sie kurz rein?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_32",
+   "s": "Ich backe gerade einen Kuchen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_33",
+   "s": "Ja, am Sonntag.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_34",
+   "s": "Stellen Sie sich vor: Ich bin nicht mehr allein!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_35",
+   "s": "Er heißt Werner und tanzt sehr gut.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_36",
+   "s": "Seit drei Monaten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_37",
+   "s": "Er sagt schon „Schatz\" zu mir!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_38",
+   "s": "Letzte Woche war er in Hamburg.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_39",
+   "s": "Ich habe ihn sehr vermisst.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_40",
+   "s": "Und er hat mir Blumen mitgebracht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_41",
+   "s": "Ach was, Kind!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_42",
+   "s": "Wir sind doch kein junges Paar mehr.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_43",
+   "s": "Hier, ein Stück Kuchen zum Probieren.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_44",
+   "s": "Deine Mitbewohnerin hat einen neuen Freund.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_45",
+   "s": "Er hat Angst vor ihrem Hund.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_46",
+   "s": "Dein Kollege hat seinen Verlobungsring verloren.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_47",
+   "s": "Er sucht schon den ganzen Tag.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_48",
+   "s": "Ein Freund will zu seiner Freundin fahren.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_49",
+   "s": "Aber sein Rad ist kaputt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_50",
+   "s": "Dein Nachbar hat seinen Schlüssel vergessen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_51",
+   "s": "Der Schlüssel liegt bei seiner Freundin in Köln.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_52",
+   "s": "Deine Kollegin hat sich in einen Spanier verliebt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_53",
+   "s": "Sie spricht aber kein Spanisch.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_54",
+   "s": "Dein Cousin hat für seine Freundin gekocht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_55",
+   "s": "Leider ist das Essen verbrannt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_56",
+   "s": "Deine Freundin hat aus Versehen alle Paarfotos gelöscht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_57",
+   "s": "Ein Bekannter ist seit Kurzem in einer Beziehung.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_58",
+   "s": "Er hat ein Gedicht geschrieben.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_59",
+   "s": "Jetzt findet er es peinlich.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_60",
+   "s": "Liebe auf den ersten Blick haben schon viele Menschen erlebt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_61",
+   "s": "Ein großer Altersunterschied hat schon viele Beziehungen kaputt gemacht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_62",
+   "s": "Ohne Vertrauen funktioniert keine Liebe.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_63",
+   "s": "Es ist nicht okay, im Handy vom Partner zu lesen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_64",
+   "s": "Im Studium haben schon viele Leute ihre große Liebe gefunden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_65",
+   "s": "Eine Fernbeziehung hat noch keine Liebe stärker gemacht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_66",
+   "s": "Ein Mann und eine Frau, die beste Freunde sind, verlieben sich irgendwann.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U6_part1_part2_67",
+   "s": "Jeder in einem Paar braucht manchmal einen Urlaub allein.",
+   "src": "part2.html"
+  }
+ ]
+}
