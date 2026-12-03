@@ -996,7 +996,7 @@
   let sxLoad = null;
   document.addEventListener("selectionchange", () => {
     if (sxLoad) return; const s = String(getSelection() || ""); if ((s.match(/[A-Za-zÄÖÜäöüß]{2,}/g) || []).length < 2) return;
-    sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=9"; document.head.appendChild(sxLoad);
+    sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=10"; document.head.appendChild(sxLoad);
   });
   /* ---- 👋 герой приходит со словом ----
      На частях урока (3.12) — раз в 3 минуты (первый раз — через минуту), и только КЛЮЧЕВЫЕ слова темы урока:
@@ -1327,11 +1327,11 @@
      Пишешь строку по-немецки или по-английски — под полем сразу перевод: слово — свой словарь сайта (tr2: начальная форма + перевод, trLook),
      фраза и предложение — готовый разбор сайта → переводчик браузера → память переводов Sprich-Kern → свой языковой сервер (sx.js, sxTranslate);
      не нашлось — по словам из словаря. Строки с кириллицей (уже с переводом) пропускаем. «＋» дописывает перевод в строку: «Haus — дом». */
-  const PTR = { uk: { h: "Переклад", all: "＋ Дописати всі", add: "Дописати переклад у рядок", wait: "шукаю…", none: "—", by: { sx: "розбір сайту", br: "перекладач браузера", tm: "пам'ять перекладів", api: "мовний сервер", w: "по словах" } },
-                ru: { h: "Перевод", all: "＋ Дописать все", add: "Дописать перевод в строку", wait: "ищу…", none: "—", by: { sx: "разбор сайта", br: "переводчик браузера", tm: "память переводов", api: "языковой сервер", w: "по словам" } } };
+  const PTR = { uk: { h: "Переклад", all: "＋ Дописати всі", add: "Дописати переклад у рядок", wait: "шукаю…", none: "—", by: { sx: "розбір сайту", br: "перекладач браузера", tm: "пам'ять перекладів", kt: "правила Sprich-Kern", api: "мовний сервер", w: "по словах" } },
+                ru: { h: "Перевод", all: "＋ Дописать все", add: "Дописать перевод в строку", wait: "ищу…", none: "—", by: { sx: "разбор сайта", br: "переводчик браузера", tm: "память переводов", kt: "правила Sprich-Kern", api: "языковой сервер", w: "по словам" } } };
   const ptC = new Map(); let ptT = 0, ptN = 0, sxP = null;
   const sxReady = () => sxP || (sxP = new Promise(res => { if (window.sxTranslate) return res(true);
-    if (!sxLoad) { sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=9"; document.head.appendChild(sxLoad) }
+    if (!sxLoad) { sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=10"; document.head.appendChild(sxLoad) }
     let n = 0; const t = setInterval(() => { if (window.sxTranslate || ++n > 80) { clearInterval(t); res(!!window.sxTranslate) } }, 100) }));
   function ptTL(s) {
     const de = (s.match(/[äöüßÄÖÜ]|\b(der|die|das|und|ist|ich|nicht|ein|eine|mit|auf|wir|du|sie|zu|den|dem|bin|habe|hat|sind|auch|wie|was|mein|kein)\b/gi) || []).length,

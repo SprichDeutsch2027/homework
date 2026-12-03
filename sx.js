@@ -14,7 +14,7 @@
   const T = {
     uk: { st: "Структура", va: "Варіанти", tr: "Тренування", close: "Закрити", say: "Послухати", lv: "Рівень", gram: "Граматика тут:",
           r: { K: "зв'язка", W: "питальне слово", S: "хто / що", V: "дієслово", E: "друга частина дієслова", O: "кого / що", T: "коли", C: "чому", M: "як", L: "де / куди", N: "заперечення", B: "сполучник", X: "", P: "" },
-          simple: "Простіше", complex: "Складніше", other: "Інакше", noTr: "Переклад тут недоступний", trBy: "переклад браузера", trTM: "з пам'яті перекладів", trTMn: "≈ за схожим реченням", trTMp: "з пам'яті перекладів, по частинах", auto: "Розбір за правилами — може бути неточним", kern: "Автоматичний розбір (Sprich-Kern) — може бути неточним", kv: "Варіанти з поясненням — Sprich-Kern (кожен перевірено повторним розбором)",
+          simple: "Простіше", complex: "Складніше", other: "Інакше", noTr: "Переклад тут недоступний", trBy: "переклад браузера", trTM: "з пам'яті перекладів", trTMn: "≈ за схожим реченням", trTMp: "з пам'яті перекладів, по частинах", trKT: "переклад за правилами Sprich-Kern — може бути неточним", auto: "Розбір за правилами — може бути неточним", kern: "Автоматичний розбір (Sprich-Kern) — може бути неточним", kv: "Варіанти з поясненням — Sprich-Kern (кожен перевірено повторним розбором)",
           frag: "Це речення — завдання з пропуском. Спершу виконай його 🙂", err: "Це речення з завдання «знайди помилку» — розбір не показуємо, щоб не підказати відповідь 🙂",
           build: "Склади це речення", form: "Обери правильну форму слова", build2: "Склади речення", gap: "Встав пропущене", pick: "Обери правильне", err2: "Знайди помилку — торкнись неправильного слова", ord: "Розстав по порядку",
           check: "Перевірити", next: "Далі →", ok: ["Так!", "Правильно!", "Чудово!"], bad: "Правильно:", undo: "↶", more: "Ще вправи на цю тему →", done: n => `Готово! Правильно з першої спроби: ${n}`,
@@ -26,7 +26,7 @@
           wait: "⏳ Уточнюю розбір на мовному сервері…", api: "Розбір від мовного сервера — якщо щось не так, натисни ⚑" },
     ru: { st: "Структура", va: "Варианты", tr: "Тренировка", close: "Закрыть", say: "Послушать", lv: "Уровень", gram: "Грамматика здесь:",
           r: { K: "связка", W: "вопросительное слово", S: "кто / что", V: "глагол", E: "вторая часть глагола", O: "кого / что", T: "когда", C: "почему", M: "как", L: "где / куда", N: "отрицание", B: "союз", X: "", P: "" },
-          simple: "Проще", complex: "Сложнее", other: "Иначе", noTr: "Перевод здесь недоступен", trBy: "перевод браузера", trTM: "из памяти переводов", trTMn: "≈ по похожему предложению", trTMp: "из памяти переводов, по частям", auto: "Разбор по правилам — может быть неточным", kern: "Автоматический разбор (Sprich-Kern) — может быть неточным", kv: "Варианты с пояснением — Sprich-Kern (каждый проверен повторным разбором)",
+          simple: "Проще", complex: "Сложнее", other: "Иначе", noTr: "Перевод здесь недоступен", trBy: "перевод браузера", trTM: "из памяти переводов", trTMn: "≈ по похожему предложению", trTMp: "из памяти переводов, по частям", trKT: "перевод по правилам Sprich-Kern — может быть неточным", auto: "Разбор по правилам — может быть неточным", kern: "Автоматический разбор (Sprich-Kern) — может быть неточным", kv: "Варианты с пояснением — Sprich-Kern (каждый проверен повторным разбором)",
           frag: "Это предложение — задание с пропуском. Сначала выполни его 🙂", err: "Это предложение из задания «найди ошибку» — разбор не показываем, чтобы не подсказать ответ 🙂",
           build: "Собери это предложение", form: "Выбери правильную форму слова", build2: "Собери предложение", gap: "Вставь пропущенное", pick: "Выбери правильное", err2: "Найди ошибку — нажми на неправильное слово", ord: "Расставь по порядку",
           check: "Проверить", next: "Дальше →", ok: ["Да!", "Верно!", "Отлично!"], bad: "Правильно:", undo: "↶", more: "Ещё упражнения на эту тему →", done: n => `Готово! Верно с первой попытки: ${n}`,
@@ -375,12 +375,31 @@
     return tmC[k] = (async () => { const TM = await tmGet(); if (!TM) return null; const env = await tmenv(); if (env.off) return null;
       const r = await TM.translate(text, tl, env, [L()], { exact: true }).catch(() => null); return r && r[L()] ? { x: r[L()], how: r.how } : null })();
   }
+  /* перевод по правилам Sprich-Kern (kerntr.js, шаг 7, HANDOFF 38): разбор parse.js → русский порядок, падежи, время → формы morph.js;
+     слова — tr2 + выбор по корпусам (words/data/kerntr), имена — из памяти переводов; украинский — ruuk.js */
+  let ktP = null; const ktGet = () => ktP || (ktP = script("kerntr.js?v=1", "sdKernTr"));
+  const ktC = {};
+  async function kttr(text, tl) {
+    const k = L() + "|" + tl + "|" + text; if (k in ktC) return ktC[k];
+    return ktC[k] = (async () => { const [P, K] = await Promise.all([kernGet(), ktGet()]); if (!P || !K) return null;
+      const M = X.morph ? await X.morph().catch(() => null) : null; if (!M || !X.moLoad) return null;
+      const TM = await tmGet().catch(() => null), te = TM ? await tmenv().catch(() => null) : null;
+      const env = { P, M, load: X.moLoad, tload: (t, f) => getJ("words/data/tr2/" + t + "/" + f + ".json"), kload: (t, f) => getJ("words/data/kerntr/" + t + "/" + f + ".json"),
+        name: TM && te && !te.off ? (t, w) => TM.name(te, t, w) : null };
+      if (L() === "uk" && te && te.ruuk) env.ruuk = te.ruuk;
+      // ручная проверка 03.12: верно 45 % всех, 66 % коротких (≤ 5 слов) — показываем только короткие и без незнакомых слов
+      if (String(text).split(/\s+/).filter(w => /\p{L}/u.test(w)).length > 5) return null;
+      const r = await K.translate(text, tl, env).catch(() => null); if (!r || !r.ru || r.unk.length) return null;
+      const x = L() === "uk" ? r.uk : r.ru; return x ? { x } : null })();
+  }
   /* перевод для «Структуры» и «Варіантів»: переводчик браузера (Chrome), где его нет (Firefox, Safari, телефоны) — точное совпадение
-     из памяти переводов (ручная проверка 03.12: верно ≈ 70 %, поэтому пока запасной путь) */
+     из памяти переводов (ручная проверка 03.12: верно ≈ 70 %), затем перевод по правилам Sprich-Kern */
   async function anytr(text, tl) {
     const tt = t(), b = await btr(text, tl); if (b) return `${b} · ${tt.trBy}`;
     const m = await tmtr(text, tl);
-    return m ? `${m.x} · ${m.how === "near" ? tt.trTMn : m.how === "parts" ? tt.trTMp : tt.trTM}` : "";
+    if (m) return `${m.x} · ${m.how === "near" ? tt.trTMn : m.how === "parts" ? tt.trTMp : tt.trTM}`;
+    const k = await kttr(text, tl).catch(() => null);
+    return k ? `${k.x} · ${tt.trKT}` : "";
   }
   /* перевод: встроенный переводчик Chrome (Translator API), если есть */
   let trP = {};
@@ -636,6 +655,7 @@
     const r = await ready(s, tl).catch(() => null) || await ready(s.replace(/[.!?]*$/, "."), tl).catch(() => null); if (r && r.tr && r.tr[l]) return { x: r.tr[l], how: "sx" };
     const b = await btr(s, tl); if (b) return { x: b, how: "br" };
     const m = await tmtr(s, tl); if (m) return { x: m.x, how: "tm" };
+    const kt = await kttr(/[.!?]$/.test(s) ? s : s + ".", tl).catch(() => null); if (kt && s.split(/\s+/).length >= 2) return { x: kt.x, how: "kt" };
     if (s.split(/\s+/).length >= 2) { const o = await fromApi(/[.!?]$/.test(s) ? s : s + (/^(wer|was|wo|wann|wie|warum|welche|who|what|where|when|why|how|which|do|does|did|is|are|can)\b/i.test(s) ? "?" : "."), tl).catch(() => null);
       if (o && o.tr && o.tr[l]) return { x: o.tr[l], how: "api" } }
     return null;
