@@ -10,7 +10,7 @@ const TXX = {
         ok: ["Так!", "Точно!", "Супер!", "Є!", "Молодець!"], no: ["Ой…", "Майже!", "Не зовсім", "Ще раз подивись"], back: "← Тексти", nextTx: "Наступний текст →",
         learnT: "🧭 Вчити слова теми", gramT: "Уся тема", toTrain: "＋ У тренажер", added: "✓ у тренажері", wordOf: "слово теми", form: "у тексті",
         rf: { de: [["richtig", "правда"], ["falsch", "неправда"]], en: [["true", "правда"], ["false", "неправда"]] },
-        trainLink: "📚 Текст до теми: діалог і розповідь", allDone: "Готово! Усі завдання до тексту пройдено 🎉", what: "Що означає?", fill: "Яке слово пропущено?",
+        trainLink: "📚 Текст до теми — вправа з граматики", allDone: "Готово! Усі завдання до тексту пройдено 🎉", what: "Що означає?", fill: "Яке слово пропущено?",
         tourW: "Слова теми в цьому тексті", tourG: "А тепер граматика", tourEnd: "Тепер перевіримо — питання до тексту →", line: "У тексті:", go: "Почати →",
         steps: "Після читання", empty: "Текстів до цієї теми поки немає." },
   ru: { title: "Тексты", sub: "Короткие диалоги и рассказы к темам — простые, с вопросами и тестами", dlg: "💬 Диалог", story: "📖 Рассказ", topic: "Тема",
@@ -19,7 +19,7 @@ const TXX = {
         ok: ["Да!", "Точно!", "Супер!", "Есть!", "Молодец!"], no: ["Ой…", "Почти!", "Не совсем", "Посмотри ещё раз"], back: "← Тексты", nextTx: "Следующий текст →",
         learnT: "🧭 Учить слова темы", gramT: "Вся тема", toTrain: "＋ В тренажёр", added: "✓ в тренажёре", wordOf: "слово темы", form: "в тексте",
         rf: { de: [["richtig", "правда"], ["falsch", "неправда"]], en: [["true", "правда"], ["false", "неправда"]] },
-        trainLink: "📚 Текст к теме: диалог и рассказ", allDone: "Готово! Все задания к тексту пройдены 🎉", what: "Что значит?", fill: "Какое слово пропущено?",
+        trainLink: "📚 Текст к теме — упражнение по грамматике", allDone: "Готово! Все задания к тексту пройдены 🎉", what: "Что значит?", fill: "Какое слово пропущено?",
         tourW: "Слова темы в этом тексте", tourG: "А теперь грамматика", tourEnd: "Теперь проверим — вопросы к тексту →", line: "В тексте:", go: "Начать →",
         steps: "После чтения", empty: "Текстов к этой теме пока нет." } };
 const TX = { idx: {}, data: {}, tl: null };
@@ -34,11 +34,21 @@ const txSave = (tl, id, st, sc, n) => { const d = txDone(tl), r = d[id] = d[id] 
 const txCanTrain = tl => typeof P !== "undefined" && P && (P.tl || "de") === tl;
 async function txIndex(tl) { if (!TX.idx[tl]) TX.idx[tl] = await fetch(`data/tx/${tl}/index.json`, { cache: "no-cache" }).then(r => r.json()).catch(() => []); return TX.idx[tl] }
 async function txTopic(tl, id) { if (typeof voLoad === "function") voLoad(tl); const k = tl + id; if (!TX.data[k]) TX.data[k] = await fetch(`data/tx/${tl}/T${pad(id)}.json`, { cache: "no-cache" }).then(r => r.json()).catch(() => null); return TX.data[k] }
+/* адрес упражнения в Грамматике для текста (или первого текста темы): грамматика с наибольшим числом мест в тексте */
+async function txGramHref(tl, id, tid) {
+  const d = await txTopic(tl, id); if (!d || !d.texts.length) return "";
+  const x = d.texts.find(t => t.id === tid) || d.texts[0], cnt = {};
+  x.lines.forEach(ln => ln.m.forEach(m => { if (m[3]) cnt[m[3]] = (cnt[m[3]] || 0) + 1 }));
+  const g = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0];
+  return g ? `#/gram/${g}/tx/${x.id}` : "#/gram";
+}
 /* ссылка «Тексты к теме» в конце тренировки слов */
 window.txLinkInto = async (el, id, tl, small) => {
   if (!el) return; const ix = await txIndex(tl || txTL()), t = ix.find(x => x.id === id); if (!t) return;
-  el.innerHTML = `<a class="btn ghost ${small ? "" : "big"} txgo" href="#/tx/${id}">${txT().trainLink}</a>`;
-  el.querySelector("a").onclick = () => { TX.tl = tl || TX.tl };
+  /* с 3.12 тексты живут в Грамматике (gramtx.js): ссылка ведёт к упражнению «В тексте» по главной грамматике первого текста темы */
+  const href = await txGramHref(tl || txTL(), id); if (!href) return;
+  el.innerHTML = `<a class="btn ghost ${small ? "" : "big"} txgo" href="${href}">${txT().trainLink}</a>`;
+  el.querySelector("a").onclick = () => { TX.tl = tl || TX.tl; if (typeof GR === "object") GR.tl = tl || GR.tl };
 };
 function txSay(text, tl, rate, pitch, onend, g) {
   if (g !== "-" && voPlay(text, tl, g, rate > .8 ? 1 : .85, onend, () => txSay(text, tl, rate, pitch, onend, "-"))) return;

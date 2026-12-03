@@ -1147,7 +1147,10 @@ function route() {
   if (!acc && (parts[0] === "users" || parts[0] === "new")) { P = null; try { localStorage.removeItem("wr_cur") } catch (e) { } }
   if (parts[0] === "gram") return viewGram(parts);              // Грамматика и Гёте открыты и без профиля
   if (parts[0] === "goethe") return viewGoethe();
-  if (parts[0] === "tx") return viewTx(parts);                  // Тексты — тоже без профиля (из шапки убраны 3.12, ссылка «Текст к теме» осталась)
+  if (parts[0] === "tx") {                                       // «Тексты» с 3.12 — в Грамматике: старые адреса ведут туда (viewTx остался в tx.js)
+    const tl = (typeof P !== "undefined" && P && P.tl) || localStorage.getItem("wr_cur_tl") || "de";
+    if (!parts[1]) { location.replace("#/gram"); return }
+    return txGramHref(tl, +parts[1], parts[2]).then(h => location.replace(h || "#/gram")) }
   if (parts[0] === "school") return viewSchool(parts);          // Школа — без профиля
   if (!P) return viewStart();
   if (P.own && P.own.length) ownHydrate();
