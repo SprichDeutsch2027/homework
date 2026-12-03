@@ -623,7 +623,7 @@ header.top .brand b{color:var(--acc)}
    Рукописный Caveat остаётся только внутри нарисованных сцен урока. */
 :root{--bg:#F4F5F9;--card:#fff;--ink:#1C2238;--mute:#636A82;--line:#E2E5EE;--acc:#0E9F78;--acc2:#0B8FD0;--soft:#E3F6EF;--ok:#12A36B;--bad:#E0485F;
   --shadow:0 1px 2px rgba(28,34,56,.04),0 10px 28px -14px rgba(28,34,56,.16);--r-lg:24px;--r-md:16px;--display:'Unbounded','Onest',system-ui,sans-serif}
-html[data-sec=tx]{--acc:#0B8FD0;--soft:#E2F2FB}html[data-sec=read]{--acc:#B87500;--soft:#FBF1D9}html[data-sec=goethe]{--acc:#E8641B;--soft:#FDEBDF}
+html[data-sec=tx]{--acc:#0B8FD0;--soft:#E2F2FB}html[data-sec=read]{--acc:#B87500;--soft:#FBF1D9}html[data-sec=school]{--acc:#B87500;--soft:#FBF1D9}html[data-sec=goethe]{--acc:#E8641B;--soft:#FDEBDF}
 html[data-sec=gram]{--acc:#DC3F5B;--soft:#FCE6EA}
 html,body{background:var(--bg);font:17px/1.5 'Onest',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size-adjust:none;-webkit-font-smoothing:antialiased}
 #app{max-width:760px;padding:6px 16px 96px}
@@ -805,3 +805,42 @@ b.dif{color:#d32f2f;text-decoration:underline;text-decoration-thickness:2px;text
 .gdfch a{font-size:12px;background:var(--soft);color:var(--ink);border-radius:8px;padding:1px 7px;text-decoration:none}
 .gdvstab{margin:10px 0 4px;background:#fff;border-radius:14px;padding:8px 12px}.gdvstab summary{cursor:pointer;font-weight:600}.gdvstab .grtab{margin-top:8px}
 .gdflink{font-size:13px;text-decoration:none;color:var(--acc);display:inline-block;margin-top:2px}
+
+/* ===== Грамматика → «В тексте» (gramtx.js, 3.12) ===== */
+.grtxb{display:inline-block;align-self:flex-start;margin-top:6px;font-style:normal;font-size:12px;color:var(--acc);background:var(--soft);border-radius:999px;padding:1px 8px}
+.gtx .txbody{font-size:19px;line-height:1.9}
+.gtxg{display:inline-flex;align-items:baseline;gap:3px;white-space:nowrap}
+.gtxin{font:inherit;font-size:18px;padding:0 4px;height:30px;border:none;border-bottom:2.5px solid var(--acc);border-radius:6px 6px 0 0;background:var(--soft);text-align:center;color:var(--ink);min-width:3ch;max-width:14ch}
+.gtxin:focus{outline:2px solid var(--acc);outline-offset:1px}
+.gtxg small{font-size:13px;color:#8a8076}
+.gtxsel{font:inherit;font-size:18px;min-width:3ch;height:30px;padding:0 6px;border:none;border-bottom:2.5px dashed var(--acc);border-radius:6px 6px 0 0;background:var(--soft);color:var(--ink);cursor:pointer}
+.gtxsel.set{border-bottom-style:solid}
+.gtxrow{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}.gtxopts{display:flex;gap:6px;flex-wrap:wrap}
+.gtxo{font-size:16px;padding:3px 12px;border-radius:12px}.gtxo.on{border-color:var(--acc);background:var(--soft)}
+.gtxok{color:#2b8a3e;background:#ebfbee;border-radius:5px;padding:0 3px}.gtxbad{color:#c92a2a;opacity:.8}
+.gtxgo{justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.gtx .grwhy{margin-top:8px;font-size:16px}
+.txbody.story .gtxbt{position:absolute;right:0;top:4px;display:flex}.gtx .txbody.story .txl{padding-right:58px}
+.gtx .gdkeys{position:sticky;bottom:8px}
+.gtxlist{margin-top:12px}
+
+/* ===== Школа (school.js, 3.12) ===== */
+.scsw{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}.scsw .tog{text-decoration:none;font-size:15px;padding:0 14px}
+.scstage{height:200px}.scstage .grbubble{font-size:16.5px}
+.scgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;margin:6px 0 10px}
+.scg{display:flex;flex-direction:column;align-items:center;justify-content:center;height:58px;border-radius:14px;border:2px solid var(--line);background:#fff;text-decoration:none;color:var(--ink)}
+.scg b{font:700 21px/1 'Unbounded',var(--sd-font,system-ui)}.scg small{font-size:11.5px;color:var(--mute,#636A82)}
+.scg.on{border-color:var(--acc);background:var(--soft);color:var(--acc)}.scg.off{opacity:.38;cursor:default}
+.scnote{margin:4px 0 12px}
+.scsubs{display:grid;gap:14px}
+.scsub{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.scsub h2{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:19px}.scsub h2>span:last-child{display:flex;flex-direction:column}
+.scsub h2 small{font:400 14px/1.3 'Onest',system-ui;color:var(--mute,#636A82)}
+.scico{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--soft);font-size:22px;flex:none}
+.sctops{margin:0;padding:0 0 0 22px;display:grid;gap:4px}
+.sctops li{padding:5px 0;border-bottom:1px dashed var(--line)}.sctops li:last-child{border-bottom:none}
+.sctops li{display:list-item}.sctops li>span{display:inline-flex;flex-direction:column;vertical-align:top;max-width:calc(100% - 80px)}
+.sctops b{font-weight:600}.sctops small{color:var(--mute,#636A82);font-size:14px}
+.scsoon{float:right;font-style:normal;font-size:12px;color:#8a6a1f;background:#FBF1D9;border-radius:999px;padding:2px 8px;margin-top:3px}
+.scsrc{margin:8px 0 0;font-size:12.5px;color:#8a8076}
+.gtxsay[hidden]{display:none!important}

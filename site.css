@@ -1,7 +1,7 @@
 /* Sprich Deutsch · общая шапка, помощник, сцена Домашки (site.js).
    Цвет раздела = цвет уровня: Тренажёр A1 · Тексты A2 · Чтиво B1 · Гёте B2 · Грамматика C1 · Домашка C2. */
 :root{--sd-ink:#1C2238;--sd-mute:#636A82;--sd-paper:#F4F5F9;--sd-line:#E2E5EE;
-  --c-train:#0E9F78;--c-tx:#0B8FD0;--c-read:#B87500;--c-goethe:#E8641B;--c-gram:#DC3F5B;--c-hw:#7357F6;
+  --c-train:#0E9F78;--c-tx:#0B8FD0;--c-read:#B87500;--c-school:#B87500;--c-goethe:#E8641B;--c-gram:#DC3F5B;--c-hw:#7357F6;
   --sd-font:'Onest',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--sd-display:'Unbounded','Onest',system-ui,sans-serif;
   --sd-kid:'Shantell Kid','Caveat','Comic Sans MS',cursive;
   /* зерно воскового мелка (маска) и черта мелком (маска, красится цветом) */

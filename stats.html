@@ -64,11 +64,11 @@ const LAUNCH = (window.__LAUNCH || "2026-11-30");
 const NS = "sprichdeutsch2027", ABA = "https://abacus.jasoncameron.dev";
 const ACC_EP = "https://script.google.com/macros/s/AKfycbyZrV1bz35yxbLZMEaNNCXC7BvaMmYV6dFYiTEX8qKbhrqB3rgSpaUmAg2FnjohKwxO/exec";   // учётные записи (Code.gs v11: ?users=1)
 const COLS = ["#0E9F78", "#0B8FD0", "#E0A100", "#E8641B", "#DC3F5B", "#7357F6"];
-const SECS = [["train", "#0E9F78"], ["tx", "#0B8FD0"], ["read", "#B87500"], ["goethe", "#E8641B"], ["gram", "#DC3F5B"], ["hw", "#7357F6"]];
+const SECS = [["train", "#0E9F78"], ["school", "#B87500"], ["goethe", "#E8641B"], ["gram", "#DC3F5B"], ["hw", "#7357F6"]];
 const L = (() => { try { return localStorage.getItem("wr_ui_l") === "ru" ? "ru" : "uk" } catch (e) { return "uk" } })();
-const TT = { uk: { train: "Тренажер", tx: "Тексти", read: "Чтиво", goethe: "Ґете", gram: "Граматика", hw: "Уроки", where: "Куди ходимо", draw: "Малюю графік…", done: "Готово!",
+const TT = { uk: { train: "Тренажер", tx: "Тексти", read: "Чтиво", school: "Школа", goethe: "Ґете", gram: "Граматика", hw: "Уроки", where: "Куди ходимо", draw: "Малюю графік…", done: "Готово!",
                    today: "сьогодні", rec: "рекорд!", err: "Лічильник зараз не відповідає. Зазирни трохи пізніше.", days: n => `останні ${n} дн.` },
-             ru: { train: "Тренажёр", tx: "Тексты", read: "Чтиво", goethe: "Гёте", gram: "Грамматика", hw: "Уроки", where: "Куда ходим", draw: "Рисую график…", done: "Готово!",
+             ru: { train: "Тренажёр", tx: "Тексты", read: "Чтиво", school: "Школа", goethe: "Гёте", gram: "Грамматика", hw: "Уроки", where: "Куда ходим", draw: "Рисую график…", done: "Готово!",
                    today: "сегодня", rec: "рекорд!", err: "Счётчик сейчас не отвечает. Загляни чуть позже.", days: n => `последние ${n} дн.` } }[L];
 const kyivDay = (d = new Date()) => { try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Kyiv" }).format(d) } catch (e) { return d.toISOString().slice(0, 10) } };
 const addDays = (s, n) => { const d = new Date(s + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10) };
@@ -180,4 +180,4 @@ let rw = 0; addEventListener("resize", () => { clearTimeout(rw); rw = setTimeout
 load();
 })();
 </script>
-<script src="site.js?v=26" defer></script></body></html>
+<script src="site.js?v=27" defer></script></body></html>

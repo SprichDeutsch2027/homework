@@ -37,6 +37,7 @@ function grHead() { return typeof head === "function" && typeof P !== "undefined
 async function viewGram(parts) {
   if (parts[1] && parts[1].startsWith("exam-")) return viewGramExam(parts[1].slice(5));
   if (parts[1] && parts[1].startsWith("vs-")) return viewGramVs(parts[1]);
+  if (parts[1] && parts[2] === "tx") return viewGramTx(parts[1], parts[3]);
   if (parts[1]) return parts[2] === "test" ? viewGramDrill(parts[1]) : parts[2] === "blitz" ? viewGramBlitz(parts[1]) : viewGramTopic(parts[1]);
   const T = grT(), tl = grTL(), data = await grLoad(tl), vs = await grLoadVs(tl), done = grDone(), dbest = gdBest();
   const lv = [...new Set(data.map(t => t.lv))];
@@ -48,6 +49,7 @@ async function viewGram(parts) {
       <span class="grfaces"><img src="${grSP(t.cast[0], "idle")}" alt=""><img src="${grSP(t.cast[1], "idle")}" alt=""></span>
       <b>${esc(t.t)}</b><small>${esc(t[grL()] || t.uk)}</small>${done[t.id] !== undefined ? `<i class="grok">${T.done} ${done[t.id]}/5</i>` : ""}${dbest[t.id] ? `<i class="grdok">💪 ${dbest[t.id][0]}/${dbest[t.id][1]}</i>` : ""}</a>`).join("")}</div>`).join("")}</div>`;
   $$("[data-tl]").forEach(b => b.onclick = () => { GR.tl = b.dataset.tl; viewGram(["gram"]) });
+  if (typeof gtxBadges === "function") gtxBadges();
   $$("[data-lv]").forEach(b => b.onclick = () => { const h = $("#lv-" + b.dataset.lv); if (h) h.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }) });
 }
 
@@ -381,6 +383,7 @@ async function viewGramTopic(id) {
     $("#gr").onclick = () => viewGramTopic(id);
   };
   $(".grstage").onclick = show; $("#gtap").onclick = show; show();
+  if (typeof gtxChip === "function") gtxChip(id);
 }
 
 /* «Гёте»: раздел готовится — персонаж объясняет, что здесь будет и чем заняться сейчас */

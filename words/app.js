@@ -1134,7 +1134,7 @@ const QICO = { map: '<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9
 const qIco = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${QICO[k]}</svg>`;
 function head() {
   if (!P) return `<header class="top"><a class="brand" href="#/">${TLS[TL].brand}</a><span class="sp"></span><a class="chip" href="../">Sprich Deutsch</a></header>`;
-  const sec = (location.hash.match(/^#\/(read|gram|goethe|tx)/) || [])[1], SN = { read: "📖 Чтиво", gram: L === "ru" ? "📐 Грамматика" : "📐 Граматика", goethe: "🎓 Goethe", tx: L === "ru" ? "📚 Тексты" : "📚 Тексти" };
+  const sec = (location.hash.match(/^#\/(read|gram|goethe|tx|school)/) || [])[1], SN = { read: "📖 Чтиво", gram: L === "ru" ? "📐 Грамматика" : "📐 Граматика", goethe: "🎓 Goethe", tx: L === "ru" ? "📚 Тексты" : "📚 Тексти" };
   return `<header class="top">${sec ? "" : `<a class="brand" href="#/">${TLS[TL].brand}</a>`}<span class="sp"></span><a class="chip" href="#/me" title="${TLS[TL].name}">${TLS[TL].flag}</a><span class="chip">⭐ ${P.xp}</span>${P.streak > 1 ? `<span class="chip">🔥 ${P.streak}</span>` : ""}<a class="chip home" href="#/" title="${U.home}">⌂</a></header>`;
 }
 function route() {
@@ -1147,7 +1147,8 @@ function route() {
   if (!acc && (parts[0] === "users" || parts[0] === "new")) { P = null; try { localStorage.removeItem("wr_cur") } catch (e) { } }
   if (parts[0] === "gram") return viewGram(parts);              // Грамматика и Гёте открыты и без профиля
   if (parts[0] === "goethe") return viewGoethe();
-  if (parts[0] === "tx") return viewTx(parts);                  // Тексты — тоже без профиля
+  if (parts[0] === "tx") return viewTx(parts);                  // Тексты — тоже без профиля (из шапки убраны 3.12, ссылка «Текст к теме» осталась)
+  if (parts[0] === "school") return viewSchool(parts);          // Школа — без профиля
   if (!P) return viewStart();
   if (P.own && P.own.length) ownHydrate();
   if (D.tl !== (P.tl || "de")) { app().innerHTML = head() + `<p class="mute">…</p>`; return useLang(P.tl || "de").then(route) }
@@ -1392,7 +1393,7 @@ function bindBlockBar(E) {
 }
 function nextBlock(E) { E.seen = E.seen || new Set(); [...E.plan.nw, ...E.plan.rv].forEach(k => E.seen.add(k)); E.plan = planLoc(E.t, E.seen); E.si = 0; E.newOk = {}; E.blk = (E.blk || 1) + 1; E.bi = null;
   const b = blockInfo(E); E.bi = { n: b.n, cur: Math.min(b.n, (E.bi0 || b.cur) + E.blk - 1) }; runStage(E) }
-function nextTopic(E) { if (!E.t.id) { location.hash = "#/read"; return } const id = nextReady(E.t.id) || E.t.id + 1; if (P.cur <= E.t.id) P.cur = id; save(); location.hash = D.byId[id] && D.byId[id].ready ? "#/t/" + id : "#/" }
+function nextTopic(E) { if (!E.t.id) { location.hash = "#/"; return } const id = nextReady(E.t.id) || E.t.id + 1; if (P.cur <= E.t.id) P.cur = id; save(); location.hash = D.byId[id] && D.byId[id].ready ? "#/t/" + id : "#/" }
 function stageDone(E) {
   E.si++;
   if (E.si >= E.seq.length) return finish(E);
@@ -1778,7 +1779,7 @@ function viewHome() {
   app().innerHTML = head() + `<div class="homecard"><div class="avatar">${h.emoji}</div><div><div class="hname">${esc(c[L])}</div><small class="mute">${esc(h.lineName[L])} · ${esc(h.place[L])}</small></div></div>
    <a class="btn main huge ${a.off ? "off" : ""}" href="${a.href}"><span class="ico">${a.ico}</span><span><b>${famOn() && !a.off ? SL().go : a.label}</b>${a.sub && !famOn() ? `<small>${esc(a.sub)}</small>` : ""}</span></a>
    <div class="progress"><div class="bar"><i style="width:${Math.max(2, pc)}%"></i></div><small class="mute">${done} ${U.ofAll} · ${learned} ${U.lvlWords}</small></div>
-   ${pickCount() ? `<a class="box owntile" href="#/own/pick">🧺 <b>${PKT().title}</b> <small class="mute">${pickCount()}</small></a>` : ""}${famCorner()}<nav class="quick"><a href="#/map">${qIco("map")}<span>${U.map}</span></a><a href="#/review">${qIco("rev")}<span>${U.review}${due ? ` (${due})` : ""}</span></a><a href="#/read">${qIco("read")}<span>${RT().title}</span></a><a href="#/diary">${qIco("diary")}<span>${U.diary}</span></a><a href="#/me">${qIco("me")}<span>${U.me}</span></a></nav>${lvSwitch()}<p class="mute src">🔊 Kyutai Pocket TTS (CC BY 4.0) · Alba MacKenna, VCTK (CC BY 4.0) · 🎤 OpenAI Whisper (MIT), Transformers.js · 🧠 Gemma 3 (Gemma Terms of Use), MiniLM (Apache-2.0) · 📖 Wiktionary (CC BY-SA), OpenCorpora (CC BY-SA 3.0), VESUM (CC BY-NC-SA 4.0) · 🧩 Universal Dependencies: German GSD, German HDT, English EWT (CC BY-SA 4.0)</p>`;
+   ${pickCount() ? `<a class="box owntile" href="#/own/pick">🧺 <b>${PKT().title}</b> <small class="mute">${pickCount()}</small></a>` : ""}${famCorner()}<nav class="quick"><a href="#/map">${qIco("map")}<span>${U.map}</span></a><a href="#/review">${qIco("rev")}<span>${U.review}${due ? ` (${due})` : ""}</span></a><a href="#/diary">${qIco("diary")}<span>${U.diary}</span></a><a href="#/me">${qIco("me")}<span>${U.me}</span></a></nav>${lvSwitch()}<p class="mute src">🔊 Kyutai Pocket TTS (CC BY 4.0) · Alba MacKenna, VCTK (CC BY 4.0) · 🎤 OpenAI Whisper (MIT), Transformers.js · 🧠 Gemma 3 (Gemma Terms of Use), MiniLM (Apache-2.0) · 📖 Wiktionary (CC BY-SA), OpenCorpora (CC BY-SA 3.0), VESUM (CC BY-NC-SA 4.0) · 🧩 Universal Dependencies: German GSD, German HDT, English EWT (CC BY-SA 4.0)</p>`;
   bindLvSwitch();
   if (Date.now() - (P.lastExport || 0) > 7 * 864e5 && Object.keys(P.srs).length > 30) { P.lastExport = Date.now() - 5 * 864e5; save(); toast(U.remind) }
 }

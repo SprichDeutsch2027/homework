@@ -12,15 +12,16 @@
     if (!/\/words\//.test(location.pathname) && (dl === "ru" || dl === "uk") && (/\/lessons\//.test(location.pathname) || !/\/((index|stats|basket|notes)\.html)?$/.test(location.pathname))) return dl;   // тест ДЗ — на языке теста
     return LS("wr_ui_l") === "ru" ? "ru" : "uk" };
   const T = {
-    uk: { langC: "УКР", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", basket: "Кошик", notes: "Нотатки", pad: "Блокнот", train: "Тренажер", tx: "Тексти", read: "Чтиво", goethe: "Ґете", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка", drill: "💪 Потренуватися" },
-    ru: { langC: "РУС", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", basket: "Корзинка", notes: "Заметки", pad: "Блокнот", train: "Тренажёр", tx: "Тексты", read: "Чтиво", goethe: "Гёте", gram: "Грамматика", hw: "Уроки", hide: "Скрыть", more: "Ещё подсказка", drill: "💪 Потренироваться" } };
-  const SEC = [["train", "words/#/"], ["tx", "words/#/tx"], ["read", "words/#/read"], ["goethe", "words/#/goethe"], ["gram", "words/#/gram"], ["hw", "index.html#hw"], ["basket", "basket.html"], ["notes", "notes.html"], ["stats", "stats.html"]];
+    uk: { langC: "УКР", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", basket: "Кошик", notes: "Нотатки", pad: "Блокнот", train: "Тренажер", tx: "Тексти", read: "Чтиво", school: "Школа", goethe: "Ґете", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка", drill: "💪 Потренуватися" },
+    ru: { langC: "РУС", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", basket: "Корзинка", notes: "Заметки", pad: "Блокнот", train: "Тренажёр", tx: "Тексты", read: "Чтиво", school: "Школа", goethe: "Гёте", gram: "Грамматика", hw: "Уроки", hide: "Скрыть", more: "Ещё подсказка", drill: "💪 Потренироваться" } };
+  const SEC = [["train", "words/#/"], ["school", "words/#/school"], ["goethe", "words/#/goethe"], ["gram", "words/#/gram"], ["hw", "index.html#hw"], ["basket", "basket.html"], ["notes", "notes.html"], ["stats", "stats.html"]];
   /* цвет раздела = цвет уровня A1…C2; значки — линии 24×24 */
-  const COL = { train: "#0E9F78", tx: "#0B8FD0", read: "#B87500", goethe: "#E8641B", gram: "#DC3F5B", hw: "#7357F6", basket: "#0F8B8D", notes: "#C2367F", stats: "#1C2238" };
+  const COL = { train: "#0E9F78", tx: "#0B8FD0", read: "#B87500", school: "#B87500", goethe: "#E8641B", gram: "#DC3F5B", hw: "#7357F6", basket: "#0F8B8D", notes: "#C2367F", stats: "#1C2238" };
   const ICO = {
     train: '<rect x="3" y="7" width="13" height="14" rx="2.5"/><path d="M8 3.5h10.5A2.5 2.5 0 0 1 21 6v11"/><path d="M7 12.5h5M7 16h3"/>',
     tx: '<path d="M4 6a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 6v8a2.5 2.5 0 0 1-2.5 2.5H10L5.5 20.5v-4A1.5 1.5 0 0 1 4 15z"/><path d="M8 8.5h8M8 12h5"/>',
     read: '<path d="M3 5.5c3-1.3 6-1.3 9 .6 3-1.9 6-1.9 9-.6V19c-3-1.3-6-1.3-9 .6-3-1.9-6-1.9-9-.6z"/><path d="M12 6.1v13.5"/>',
+    school: '<path d="M3 10.5 12 4l9 6.5"/><path d="M5.5 9v11.5h13V9"/><path d="M10 20.5v-4.5h4v4.5"/><circle cx="12" cy="11" r="1.7"/>',
     goethe: '<circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4 7.2 21l4.8-2.6 4.8 2.6-1.4-7.6"/>',
     gram: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><path d="M17 13.5v7M13.5 17h7"/>',
     hw: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="m9 9.6 1.8 1.8 3.6-3.7"/>',
@@ -31,8 +32,8 @@
     stats: '<path d="M3.5 20.5h17"/><path d="M6.5 17v-5M11 17V6.5M15.5 17v-7.5M20 17v-3"/>' };
   /* значки нарисованы мелком: фильтр #sd-cri (дрожь линии + зерно воска) из crDefs() */
   const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true"><g filter="url(#sd-cri)">${ICO[k]}</g></svg>`;
-  const LOGO = `<svg class="sb-logo" viewBox="-1 -1 30 26" aria-hidden="true"><g filter="url(#sd-crl)">${["train", "tx", "read", "goethe", "gram", "hw"].map((k, i) =>
-    `<path d="M${i * 4.7 + .3} ${23.6 - (4 + i * 3.6)}l${4 + (i % 2 ? .3 : -.2)} ${i % 3 ? -.4 : .3}V23.6H${i * 4.7}z" fill="${COL[k]}" stroke="${COL[k]}" stroke-width="1" stroke-linejoin="round"/>`).join("")}</g></svg>`;
+  const LOGO = `<svg class="sb-logo" viewBox="-1 -1 30 26" aria-hidden="true"><g filter="url(#sd-crl)">${["#0E9F78", "#0B8FD0", "#B87500", "#E8641B", "#DC3F5B", "#7357F6"].map((c, i) =>
+    `<path d="M${i * 4.7 + .3} ${23.6 - (4 + i * 3.6)}l${4 + (i % 2 ? .3 : -.2)} ${i % 3 ? -.4 : .3}V23.6H${i * 4.7}z" fill="${c}" stroke="${c}" stroke-width="1" stroke-linejoin="round"/>`).join("")}</g></svg>`;
 
   /* ================= Мелки: шапка, значки, заголовки и каракули на полях — как будто рисует ребёнок =================
      #sd-cr — для рисунков в пикселях (обводки, кружки, каракули), #sd-cri — для значков 24×24, #sd-crl — для логотипа.
@@ -114,7 +115,7 @@
   function crDoodles() {
     let box = document.querySelector(".sd-doodles");
     const W = innerWidth, H = innerHeight, mx = (W - 1100) / 2;
-    if (mx < 70 || !document.documentElement.classList.contains("sd-kid") || !/^(hub|hw|train|tx|read|gram|goethe|stats|basket|notes)$/.test(document.documentElement.dataset.sec || "")) { if (box) box.remove(); return }
+    if (mx < 70 || !document.documentElement.classList.contains("sd-kid") || !/^(hub|hw|train|school|gram|goethe|stats|basket|notes)$/.test(document.documentElement.dataset.sec || "")) { if (box) box.remove(); return }
     if (!box) { box = document.createElement("div"); box.className = "sd-doodles"; box.setAttribute("aria-hidden", "true"); document.body.prepend(box);
       const R = document.documentElement, bg = getComputedStyle(document.body).backgroundColor;        // рисунки лежат под страницей: фон — у html
       if (bg && !/rgba\(0, 0, 0, 0\)|transparent/.test(bg)) { R.style.backgroundColor = bg; document.body.style.background = "transparent" } }
@@ -148,8 +149,9 @@
     const p = location.pathname, h = location.hash.replace(/^#\/?/, "");
     if (/\/words\//.test(p)) {
       const a = h.split(/[/?]/).filter(Boolean);
-      if (a[0] === "read") return { sec: "read", key: !a[1] ? "read" : a[1] === "new" ? "read-new" : a[2] === "edit" ? "read-edit" : a[2] === "words" ? "read-words" : a[2] === "sent" ? "read-sent" : "read-doc" };
-      if (a[0] === "tx") return { sec: "tx", key: a[2] ? "tx-text" : "tx" };
+      if (a[0] === "school") return { sec: "school", key: a[1] ? "school-topic" : "school" };
+      if (a[0] === "read") return { sec: "train", key: !a[1] ? "read" : a[1] === "new" ? "read-new" : a[2] === "edit" ? "read-edit" : a[2] === "words" ? "read-words" : a[2] === "sent" ? "read-sent" : "read-doc" };
+      if (a[0] === "tx") return { sec: "train", key: a[2] ? "tx-text" : "tx" };   // «Тексты» скрыты из шапки (3.12): ссылка «Текст к теме» — из Тренажёра
       if (a[0] === "gram") return { sec: "gram", key: a[1] ? null : "gram" };
       if (a[0] === "goethe") return { sec: "goethe", key: "goethe" };
       if (a[0] === "t" || a[0] === "review") return { sec: "train", key: null };          // в уроке свои персонажи
@@ -165,7 +167,7 @@
     return { sec: "hw", key: "test" };
   }
   /* персонаж раздела и его реплики (коротко, по-человечески) */
-  const WHO = { notes: "irina", basket: "lyuda", train: "lyuda", tx: "rosa", read: "irina", goethe: "igor", gram: "nika", hw: "vitya", hub: "danya" };
+  const WHO = { notes: "irina", basket: "lyuda", train: "lyuda", tx: "rosa", read: "irina", school: "irina", goethe: "igor", gram: "nika", hw: "vitya", hub: "danya" };
   const TIPS = {
     uk: {
       hub: ["Привіт! Я Даня. Нагорі — усі розділи, звідки завгодно можна перейти в будь-який.", "Почни з Тренажера: слова теми — з малюнками й озвучкою.", "Двічі клацни чи торкнись будь-якого німецького слова на сайті — воно ляже в кошик унизу, а звідти — у тренажер."],
@@ -181,6 +183,7 @@
       "read-edit": ["Редактор: натисни рівень (A1, A2…) — одразу заміню важкі слова простішими, з артиклями й закінченнями.", "Помаранчеві — можна замінити вручну, ⚠ — важке речення: розбити або зробити активним."],
       "read-words": ["Усі слова тексту за рівнями. ↓ — простіший синонім, ↑ — складніший.", "«✓ Знаю» — і слово більше не підсвічується."],
       "read-sent": ["По одному реченню: оригінал, простіше, дослівно, вирази.", "Стрілками ◀ ▶ — далі; «Нові слова → у тренажер» — все нове з речення."],
+      school: ["Я Ірина. Тут шкільні теми простою мовою: обери клас, предмет — і розберемося разом.", "Німецька школа чи американська — перемикач угорі. Незрозуміло — тисни «Поясни простіше»."],
       goethe: ["Я Ігор. Тут уроки підготовки до DTZ B1 — відкривай свій урок."],
       tx: ["Я Роза. Тут короткі тексти до тем: діалог і розповідь — читати легко навіть з нуля.", "Обери тему: спершу текст, потім розбір, питання й тести. Слова з тексту можна одразу вчити в тренажері."],
       "tx-text": ["Торкнись будь-якого слова — хтось із нас пояснить переклад і форму. 🌐 — переклад речення, ▶ — прочитаю вголос.", "Двічі торкнись слова — і воно ляже в кошик унизу.", "Унизу — 🎭 розбір слів і граматики, потім ❓ питання, 🔤 слова і 📐 граматика."],
@@ -203,6 +206,7 @@
       "read-edit": ["Редактор: нажми уровень (A1, A2…) — сразу заменю трудные слова попроще, с артиклями и окончаниями.", "Оранжевые — можно заменить вручную, ⚠ — трудная фраза: разбить или сделать активной."],
       "read-words": ["Все слова текста по уровням. ↓ — синоним попроще, ↑ — посложнее.", "«✓ Знаю» — и слово больше не подсвечивается."],
       "read-sent": ["По одному предложению: оригинал, проще, дословно, выражения.", "Стрелками ◀ ▶ — дальше; «Новые слова → в тренажёр» — всё новое из предложения."],
+      school: ["Я Ирина. Здесь школьные темы простым языком: выбери класс, предмет — и разберёмся вместе.", "Немецкая школа или американская — переключатель вверху. Непонятно — жми «Объясни проще»."],
       goethe: ["Я Игорь. Здесь уроки подготовки к DTZ B1 — открывай свой урок."],
       tx: ["Я Роза. Здесь короткие тексты к темам: диалог и рассказ — читать легко даже с нуля.", "Выбери тему: сначала текст, потом разбор, вопросы и тесты. Слова из текста можно сразу учить в тренажёре."],
       "tx-text": ["Тапни любое слово — кто-то из нас объяснит перевод и форму. 🌐 — перевод фразы, ▶ — прочитаю вслух.", "Дважды тапни слово — и оно ляжет в корзинку внизу.", "Внизу — 🎭 разбор слов и грамматики, потом ❓ вопросы, 🔤 слова и 📐 грамматика."],

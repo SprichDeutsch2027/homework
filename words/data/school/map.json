@@ -1,0 +1,602 @@
+{
+ "de": {
+  "grades": [
+   {
+    "g": 1,
+    "subjects": [
+     {
+      "id": "mathe",
+      "t": "Mathematik",
+      "ru": "Математика",
+      "uk": "Математика",
+      "ico": "🔢",
+      "src": "KMK-Bildungsstandards Mathematik (Primarbereich) · Zahlenraum bis 20",
+      "topics": [
+       {
+        "id": "zahlen10",
+        "t": "Zahlen bis 10: zählen und schreiben",
+        "ru": "Числа до 10: считаем и пишем",
+        "uk": "Числа до 10: лічимо й пишемо"
+       },
+       {
+        "id": "vergleichen",
+        "t": "Größer, kleiner, gleich: <, >, =",
+        "ru": "Больше, меньше, равно: <, >, =",
+        "uk": "Більше, менше, дорівнює: <, >, ="
+       },
+       {
+        "id": "zerlegen",
+        "t": "Zahlen zerlegen: das Zahlenhaus",
+        "ru": "Раскладываем числа: «домик чисел»",
+        "uk": "Розкладаємо числа: «будиночок чисел»"
+       },
+       {
+        "id": "plus10",
+        "t": "Plus rechnen bis 10",
+        "ru": "Сложение до 10",
+        "uk": "Додавання до 10"
+       },
+       {
+        "id": "minus10",
+        "t": "Minus rechnen bis 10",
+        "ru": "Вычитание до 10",
+        "uk": "Віднімання до 10"
+       },
+       {
+        "id": "tausch",
+        "t": "Tauschaufgaben und Umkehraufgaben",
+        "ru": "Переставляем и проверяем обратным действием",
+        "uk": "Переставляємо й перевіряємо оберненою дією"
+       },
+       {
+        "id": "verdoppeln",
+        "t": "Verdoppeln und Halbieren",
+        "ru": "Удваиваем и делим пополам",
+        "uk": "Подвоюємо й ділимо навпіл"
+       },
+       {
+        "id": "zahlen20",
+        "t": "Zahlen bis 20: Zehner und Einer",
+        "ru": "Числа до 20: десятки и единицы",
+        "uk": "Числа до 20: десятки й одиниці"
+       },
+       {
+        "id": "zehner",
+        "t": "Rechnen bis 20 mit Zehnerübergang",
+        "ru": "Счёт до 20 с переходом через десяток",
+        "uk": "Лічба до 20 з переходом через десяток"
+       },
+       {
+        "id": "rechengeschichten",
+        "t": "Rechengeschichten",
+        "ru": "Задачи-истории",
+        "uk": "Задачі-історії"
+       },
+       {
+        "id": "formen",
+        "t": "Formen: Kreis, Dreieck, Viereck",
+        "ru": "Фигуры: круг, треугольник, четырёхугольник",
+        "uk": "Фігури: коло, трикутник, чотирикутник"
+       },
+       {
+        "id": "lage",
+        "t": "Links, rechts, oben, unten",
+        "ru": "Слева, справа, сверху, снизу",
+        "uk": "Ліворуч, праворуч, угорі, унизу"
+       },
+       {
+        "id": "muster",
+        "t": "Muster und Symmetrie",
+        "ru": "Узоры и симметрия",
+        "uk": "Візерунки й симетрія"
+       },
+       {
+        "id": "geld",
+        "t": "Geld: Euro und Cent",
+        "ru": "Деньги: евро и центы",
+        "uk": "Гроші: євро й центи"
+       },
+       {
+        "id": "daten",
+        "t": "Strichlisten und Tabellen",
+        "ru": "Палочки-подсчёты и таблицы",
+        "uk": "Рисочки-підрахунки й таблиці"
+       }
+      ]
+     },
+     {
+      "id": "deutsch",
+      "t": "Deutsch",
+      "ru": "Немецкий язык (чтение и письмо)",
+      "uk": "Німецька мова (читання й письмо)",
+      "ico": "🔤",
+      "src": "KMK-Bildungsstandards Deutsch (Primarbereich) · Schriftspracherwerb",
+      "topics": [
+       {
+        "id": "laute",
+        "t": "Laute hören: am Anfang, in der Mitte, am Ende",
+        "ru": "Слышим звуки: в начале, в середине, в конце",
+        "uk": "Чуємо звуки: на початку, в середині, в кінці"
+       },
+       {
+        "id": "anlauttabelle",
+        "t": "Die Anlauttabelle",
+        "ru": "Таблица первых звуков (Anlauttabelle)",
+        "uk": "Таблиця перших звуків (Anlauttabelle)"
+       },
+       {
+        "id": "buchstaben",
+        "t": "Buchstaben: groß und klein",
+        "ru": "Буквы: большие и маленькие",
+        "uk": "Літери: великі й малі"
+       },
+       {
+        "id": "vokale",
+        "t": "Selbstlaute und Mitlaute",
+        "ru": "Гласные и согласные",
+        "uk": "Голосні й приголосні"
+       },
+       {
+        "id": "silben",
+        "t": "Silben klatschen und Silbenbögen",
+        "ru": "Хлопаем слоги и рисуем дуги",
+        "uk": "Плескаємо склади й малюємо дуги"
+       },
+       {
+        "id": "lesen",
+        "t": "Wörter lesen: Silben zusammenziehen",
+        "ru": "Читаем слова: соединяем слоги",
+        "uk": "Читаємо слова: з'єднуємо склади"
+       },
+       {
+        "id": "sch_ei",
+        "t": "Besondere Buchstaben: sch, ch, ei, au, eu, ie",
+        "ru": "Особые буквы: sch, ch, ei, au, eu, ie",
+        "uk": "Особливі літери: sch, ch, ei, au, eu, ie"
+       },
+       {
+        "id": "umlaute",
+        "t": "Umlaute: ä, ö, ü",
+        "ru": "Умлауты: ä, ö, ü",
+        "uk": "Умлаути: ä, ö, ü"
+       },
+       {
+        "id": "satz",
+        "t": "Der Satz: großer Anfang, Punkt am Ende",
+        "ru": "Предложение: большая буква в начале, точка в конце",
+        "uk": "Речення: велика літера на початку, крапка в кінці"
+       },
+       {
+        "id": "nomen",
+        "t": "Namenwörter mit der, die, das",
+        "ru": "Существительные с der, die, das",
+        "uk": "Іменники з der, die, das"
+       },
+       {
+        "id": "schreiben",
+        "t": "Eigene Wörter und Sätze schreiben",
+        "ru": "Пишем свои слова и предложения",
+        "uk": "Пишемо свої слова й речення"
+       },
+       {
+        "id": "gespraech",
+        "t": "Gesprächsregeln im Erzählkreis",
+        "ru": "Правила разговора в кругу",
+        "uk": "Правила розмови в колі"
+       },
+       {
+        "id": "verstehen",
+        "t": "Lesen und verstehen: Fragen zum Text",
+        "ru": "Читаем и понимаем: вопросы к тексту",
+        "uk": "Читаємо й розуміємо: питання до тексту"
+       }
+      ]
+     },
+     {
+      "id": "sachunterricht",
+      "t": "Sachunterricht",
+      "ru": "Окружающий мир",
+      "uk": "Я досліджую світ",
+      "ico": "🌱",
+      "src": "Perspektivrahmen Sachunterricht (GDSU)",
+      "topics": [
+       {
+        "id": "klasse",
+        "t": "Ich und meine Klasse: Regeln",
+        "ru": "Я и мой класс: правила",
+        "uk": "Я і мій клас: правила"
+       },
+       {
+        "id": "schulweg",
+        "t": "Mein Schulweg: Ampel und Zebrastreifen",
+        "ru": "Дорога в школу: светофор и «зебра»",
+        "uk": "Дорога до школи: світлофор і «зебра»"
+       },
+       {
+        "id": "koerper",
+        "t": "Mein Körper und meine Sinne",
+        "ru": "Моё тело и органы чувств",
+        "uk": "Моє тіло й органи чуття"
+       },
+       {
+        "id": "gesund",
+        "t": "Gesund essen und Zähne putzen",
+        "ru": "Здоровая еда и чистка зубов",
+        "uk": "Здорова їжа й чищення зубів"
+       },
+       {
+        "id": "zeit",
+        "t": "Zeit: Tage, Wochen, Monate",
+        "ru": "Время: дни, недели, месяцы",
+        "uk": "Час: дні, тижні, місяці"
+       },
+       {
+        "id": "jahreszeiten",
+        "t": "Jahreszeiten und Wetter",
+        "ru": "Времена года и погода",
+        "uk": "Пори року й погода"
+       },
+       {
+        "id": "tiere",
+        "t": "Tiere: Haustiere und der Igel",
+        "ru": "Животные: домашние и ёжик",
+        "uk": "Тварини: домашні та їжачок"
+       },
+       {
+        "id": "pflanzen",
+        "t": "Pflanzen: vom Samen zur Blume",
+        "ru": "Растения: от семечка до цветка",
+        "uk": "Рослини: від насінинки до квітки"
+       },
+       {
+        "id": "wasser",
+        "t": "Wasser: schwimmen oder sinken?",
+        "ru": "Вода: плавает или тонет?",
+        "uk": "Вода: плаває чи тоне?"
+       },
+       {
+        "id": "familie",
+        "t": "Familie und Zusammenleben",
+        "ru": "Семья и жизнь вместе",
+        "uk": "Сім'я та життя разом"
+       },
+       {
+        "id": "feste",
+        "t": "Feste im Jahr",
+        "ru": "Праздники в году",
+        "uk": "Свята протягом року"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "max": 13
+ },
+ "en": {
+  "grades": [
+   {
+    "g": 1,
+    "subjects": [
+     {
+      "id": "math",
+      "t": "Math",
+      "ru": "Математика",
+      "uk": "Математика",
+      "ico": "🔢",
+      "src": "Common Core State Standards for Mathematics · Grade 1 (1.OA, 1.NBT, 1.MD, 1.G)",
+      "topics": [
+       {
+        "id": "wordproblems",
+        "t": "Add and subtract: word problems within 20",
+        "ru": "Сложение и вычитание: задачи до 20",
+        "uk": "Додавання й віднімання: задачі до 20"
+       },
+       {
+        "id": "strategies",
+        "t": "Strategies: count on, make ten, doubles",
+        "ru": "Приёмы: досчитать, собрать десяток, двойки",
+        "uk": "Прийоми: долічити, зібрати десяток, подвоєння"
+       },
+       {
+        "id": "factfamilies",
+        "t": "Fact families: plus and minus are related",
+        "ru": "Семейки примеров: плюс и минус связаны",
+        "uk": "Сімейки прикладів: плюс і мінус пов'язані"
+       },
+       {
+        "id": "equal",
+        "t": "The equal sign: true or false?",
+        "ru": "Знак «равно»: верно или нет?",
+        "uk": "Знак «дорівнює»: правильно чи ні?"
+       },
+       {
+        "id": "count120",
+        "t": "Counting to 120",
+        "ru": "Считаем до 120",
+        "uk": "Лічимо до 120"
+       },
+       {
+        "id": "placevalue",
+        "t": "Place value: tens and ones",
+        "ru": "Разряды: десятки и единицы",
+        "uk": "Розряди: десятки й одиниці"
+       },
+       {
+        "id": "compare",
+        "t": "Comparing numbers: >, <, =",
+        "ru": "Сравниваем числа: >, <, =",
+        "uk": "Порівнюємо числа: >, <, ="
+       },
+       {
+        "id": "add100",
+        "t": "Adding within 100 with tens and ones",
+        "ru": "Сложение до 100: десятки и единицы",
+        "uk": "Додавання до 100: десятки й одиниці"
+       },
+       {
+        "id": "tenmore",
+        "t": "10 more, 10 less",
+        "ru": "На 10 больше, на 10 меньше",
+        "uk": "На 10 більше, на 10 менше"
+       },
+       {
+        "id": "length",
+        "t": "Measuring length",
+        "ru": "Измеряем длину",
+        "uk": "Вимірюємо довжину"
+       },
+       {
+        "id": "time",
+        "t": "Telling time: hours and half hours",
+        "ru": "Время по часам: часы и полчаса",
+        "uk": "Час за годинником: години й півгодини"
+       },
+       {
+        "id": "data",
+        "t": "Data: tally charts and picture graphs",
+        "ru": "Данные: подсчёты и графики-картинки",
+        "uk": "Дані: підрахунки й графіки-малюнки"
+       },
+       {
+        "id": "shapes",
+        "t": "Shapes: flat and solid",
+        "ru": "Фигуры: плоские и объёмные",
+        "uk": "Фігури: пласкі й об'ємні"
+       },
+       {
+        "id": "halves",
+        "t": "Halves and fourths",
+        "ru": "Половины и четверти",
+        "uk": "Половини й чверті"
+       }
+      ]
+     },
+     {
+      "id": "ela",
+      "t": "English Language Arts",
+      "ru": "Английский язык (чтение и письмо)",
+      "uk": "Англійська мова (читання й письмо)",
+      "ico": "🔤",
+      "src": "Common Core State Standards for ELA · Grade 1 (RF, RL, RI, W, L)",
+      "topics": [
+       {
+        "id": "sounds",
+        "t": "Sounds in words: blend and segment",
+        "ru": "Звуки в словах: соединяем и разбиваем",
+        "uk": "Звуки в словах: з'єднуємо й розбиваємо"
+       },
+       {
+        "id": "vowels",
+        "t": "Short and long vowels",
+        "ru": "Короткие и долгие гласные",
+        "uk": "Короткі й довгі голосні"
+       },
+       {
+        "id": "digraphs",
+        "t": "Digraphs: sh, ch, th, wh, ck",
+        "ru": "Буквосочетания: sh, ch, th, wh, ck",
+        "uk": "Буквосполучення: sh, ch, th, wh, ck"
+       },
+       {
+        "id": "silente",
+        "t": "Silent e",
+        "ru": "Немая e на конце",
+        "uk": "Німа e в кінці"
+       },
+       {
+        "id": "vowelteams",
+        "t": "Vowel teams: ai, ay, ee, ea, oa",
+        "ru": "Пары гласных: ai, ay, ee, ea, oa",
+        "uk": "Пари голосних: ai, ay, ee, ea, oa"
+       },
+       {
+        "id": "sightwords",
+        "t": "Sight words",
+        "ru": "Слова «с первого взгляда»",
+        "uk": "Слова «з першого погляду»"
+       },
+       {
+        "id": "syllables",
+        "t": "Syllables",
+        "ru": "Слоги",
+        "uk": "Склади"
+       },
+       {
+        "id": "sentence",
+        "t": "Sentences: capital letter and end mark",
+        "ru": "Предложение: большая буква и знак в конце",
+        "uk": "Речення: велика літера й знак у кінці"
+       },
+       {
+        "id": "partsofspeech",
+        "t": "Nouns, verbs and adjectives",
+        "ru": "Существительные, глаголы, прилагательные",
+        "uk": "Іменники, дієслова, прикметники"
+       },
+       {
+        "id": "story",
+        "t": "Story parts: characters, setting, events",
+        "ru": "Части истории: герои, место, события",
+        "uk": "Частини історії: герої, місце, події"
+       },
+       {
+        "id": "maintopic",
+        "t": "Main topic and key details",
+        "ru": "Главная тема и важные детали",
+        "uk": "Головна тема й важливі деталі"
+       },
+       {
+        "id": "writing",
+        "t": "Writing: opinion, how-to, story",
+        "ru": "Пишем: мнение, инструкция, история",
+        "uk": "Пишемо: думка, інструкція, історія"
+       },
+       {
+        "id": "retell",
+        "t": "Retelling a story",
+        "ru": "Пересказываем историю",
+        "uk": "Переказуємо історію"
+       }
+      ]
+     },
+     {
+      "id": "science",
+      "t": "Science",
+      "ru": "Естествознание",
+      "uk": "Природознавство",
+      "ico": "🔬",
+      "src": "Next Generation Science Standards · Grade 1 (1-PS4, 1-LS1, 1-LS3, 1-ESS1)",
+      "topics": [
+       {
+        "id": "sound",
+        "t": "Sound: things that vibrate",
+        "ru": "Звук: то, что дрожит",
+        "uk": "Звук: те, що тремтить"
+       },
+       {
+        "id": "light",
+        "t": "Light and darkness",
+        "ru": "Свет и темнота",
+        "uk": "Світло й темрява"
+       },
+       {
+        "id": "materials",
+        "t": "Light through materials",
+        "ru": "Свет сквозь разные материалы",
+        "uk": "Світло крізь різні матеріали"
+       },
+       {
+        "id": "signals",
+        "t": "Talking with light and sound",
+        "ru": "Сигналы светом и звуком",
+        "uk": "Сигнали світлом і звуком"
+       },
+       {
+        "id": "parts",
+        "t": "Plant and animal parts",
+        "ru": "Части растений и животных",
+        "uk": "Частини рослин і тварин"
+       },
+       {
+        "id": "parents",
+        "t": "How parents help their babies",
+        "ru": "Как родители помогают малышам",
+        "uk": "Як батьки допомагають малятам"
+       },
+       {
+        "id": "alike",
+        "t": "Babies look like their parents",
+        "ru": "Малыши похожи на родителей",
+        "uk": "Малята схожі на батьків"
+       },
+       {
+        "id": "sky",
+        "t": "Sun, moon and stars",
+        "ru": "Солнце, луна и звёзды",
+        "uk": "Сонце, місяць і зорі"
+       },
+       {
+        "id": "daylight",
+        "t": "Daylight through the seasons",
+        "ru": "Длина дня в разные времена года",
+        "uk": "Тривалість дня в різні пори року"
+       }
+      ]
+     },
+     {
+      "id": "social",
+      "t": "Social Studies",
+      "ru": "Обществознание",
+      "uk": "Суспільствознавство",
+      "ico": "🏘️",
+      "src": "State standards · typical Grade 1 topics",
+      "topics": [
+       {
+        "id": "family",
+        "t": "My family, now and long ago",
+        "ru": "Моя семья: сейчас и давно",
+        "uk": "Моя сім'я: зараз і давно"
+       },
+       {
+        "id": "rules",
+        "t": "Rules and responsibilities",
+        "ru": "Правила и обязанности",
+        "uk": "Правила й обов'язки"
+       },
+       {
+        "id": "citizen",
+        "t": "Being a good citizen",
+        "ru": "Как быть хорошим гражданином",
+        "uk": "Як бути добрим громадянином"
+       },
+       {
+        "id": "maps",
+        "t": "Maps and globes",
+        "ru": "Карты и глобус",
+        "uk": "Мапи й глобус"
+       },
+       {
+        "id": "community",
+        "t": "My community: places and jobs",
+        "ru": "Мой район: места и профессии",
+        "uk": "Мій район: місця й професії"
+       },
+       {
+        "id": "needs",
+        "t": "Needs and wants",
+        "ru": "Нужно или хочется",
+        "uk": "Потрібно чи хочеться"
+       },
+       {
+        "id": "goods",
+        "t": "Goods and services",
+        "ru": "Товары и услуги",
+        "uk": "Товари й послуги"
+       },
+       {
+        "id": "symbols",
+        "t": "American symbols",
+        "ru": "Символы Америки",
+        "uk": "Символи Америки"
+       },
+       {
+        "id": "holidays",
+        "t": "Holidays",
+        "ru": "Праздники",
+        "uk": "Свята"
+       },
+       {
+        "id": "thennow",
+        "t": "Then and now",
+        "ru": "Тогда и сейчас",
+        "uk": "Тоді й тепер"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "max": 12
+ }
+}
