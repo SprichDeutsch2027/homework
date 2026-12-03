@@ -22,13 +22,19 @@ class Vocab:
         return r
 
 class G2PModel(nn.Module):
-    def __init__(self, n_in, n_out, d=256, heads=4, enc=3, dec=3, ff=1024, drop=0.1, maxlen=64):
+    def __init__(self, n_in, n_out, d=256, heads=4, enc=3, dec=3, ff=1024, drop=0.1, maxlen=64, emb_scale=True):
+        # emb_scale=True — первые веса 02.12: буквы × √d при позициях ~1, позиция почти не слышна (EN недоучивался: на обучающих словах 68 %).
+        # Новые модели — emb_scale=False: буквы и позиции одного масштаба (std 0,02), без множителя.
         super().__init__()
-        self.cfg = dict(n_in=n_in, n_out=n_out, d=d, heads=heads, enc=enc, dec=dec, ff=ff, drop=drop, maxlen=maxlen)
+        self.cfg = dict(n_in=n_in, n_out=n_out, d=d, heads=heads, enc=enc, dec=dec, ff=ff, drop=drop, maxlen=maxlen, emb_scale=emb_scale)
         self.src_emb = nn.Embedding(n_in, d, padding_idx=PAD); self.tgt_emb = nn.Embedding(n_out, d, padding_idx=PAD)
         self.pos_s = nn.Embedding(maxlen, d); self.pos_t = nn.Embedding(maxlen, d)
         self.tr = nn.Transformer(d, heads, enc, dec, ff, drop, batch_first=True, norm_first=True)
-        self.out = nn.Linear(d, n_out); self.scale = math.sqrt(d)
+        self.out = nn.Linear(d, n_out); self.scale = math.sqrt(d) if emb_scale else 1.0
+        if not emb_scale:
+            for e in (self.src_emb, self.tgt_emb, self.pos_s, self.pos_t):
+                nn.init.normal_(e.weight, std=0.02)
+                if e.padding_idx is not None: e.weight.data[e.padding_idx].zero_()
 
     def encode(self, src):
         pos = torch.arange(src.size(1), device=src.device).unsqueeze(0)
@@ -57,6 +63,29 @@ class G2PModel(nn.Module):
             ys = torch.cat([ys, nxt.unsqueeze(1)], 1); done |= nxt == EOS
             if done.all(): break
         return ys[:, 1:].tolist()
+
+    @torch.no_grad()
+    def beam(self, src, k=4, maxlen=48, alpha=1.0):
+        """поиск лучом: для каждого слова пакета k лучших продолжений; итог — лучший по logp / длина^alpha. Возвращает как greedy."""
+        mem0 = self.encode(src); pad0 = src == PAD; R = []
+        for b in range(src.size(0)):
+            mem = mem0[b:b + 1].expand(k, -1, -1); pad = pad0[b:b + 1].expand(k, -1)
+            ys = torch.full((1, 1), BOS, dtype=torch.long); sc = torch.zeros(1); fin = []
+            for t in range(maxlen):
+                n = ys.size(0)
+                lp = torch.log_softmax(self.decode(mem[:n], pad[:n], ys)[:, -1], -1)
+                cand = (sc[:, None] + lp).reshape(-1)
+                top = cand.topk(min(k, cand.numel()))
+                ny, ns = [], []
+                for v, i in zip(top.values.tolist(), top.indices.tolist()):
+                    r, c = divmod(i, lp.size(1))
+                    if c == EOS: fin.append((v / (t + 1) ** alpha, ys[r, 1:].tolist()))
+                    elif c > CAP or c == UNK: ny.append(torch.cat([ys[r], torch.tensor([c])])); ns.append(v)
+                if len(fin) >= k or not ny: break
+                ys = torch.stack(ny); sc = torch.tensor(ns)
+            if not fin: fin = [(0, ys[0, 1:].tolist())]
+            R.append(max(fin)[1] + [EOS])
+        return R
 
 def pad_batch(seqs, val=PAD):
     L = max(len(s) for s in seqs); return torch.tensor([s + [val] * (L - len(s)) for s in seqs], dtype=torch.long)

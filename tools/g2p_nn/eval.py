@@ -10,14 +10,17 @@ W = os.path.join(HERE, "..", "..", "words")
 torch.set_num_threads(os.cpu_count() or 2)
 
 def load_model(path=None):
-    S = torch.load(path or os.path.join(WD, f"{tl}_ckpt.pt"), map_location="cpu", weights_only=False)
+    path = path or os.environ.get("CKPT") or os.path.join(WD, f"{tl}_ckpt.pt")
+    if not os.path.exists(path): path = os.path.join(WD, f"{tl}_model.pt")
+    S = torch.load(path, map_location="cpu", weights_only=False)
     m = G2PModel(**S["cfg"]); m.load_state_dict(S["model"]); m.eval(); return m, S["vin"], S["vout"], S
 
+BEAM = int(os.environ.get("BEAM", "1"))
 def predict(m, vin, vout, words, bs=500):
     R = []
     for k in range(0, len(words), bs):
         src = pad_batch([vin.enc_word(w) for w in words[k:k + bs]])
-        R += [vout.dec_ph(y) for y in m.greedy(src)]
+        R += [vout.dec_ph(y) for y in (m.beam(src, BEAM) if BEAM > 1 else m.greedy(src))]
     return R
 
 def ed(a, b):
@@ -49,12 +52,29 @@ def score(items, preds):
         if not ok: bad.append(f"{w} {display(tl, golds[0])} → {display(tl, p)}")
     return st, pe / max(pn, 1), bad
 
+def variants(words):
+    """все принятые чтения слова: основные варианты Викисловаря (DE без региональных; EN — американские и без пометок) и варианты CMUdict.
+    Нужны для честного замера: часть «ошибок» — второе законное чтение (Registrierung -gis-/-gɪs-, Curling ˈkøːɐ-/ˈkʊʁ-, luggage -ɪdʒ/-ədʒ)."""
+    sys.path.insert(0, os.path.join(HERE, "..")); a = sys.argv; sys.argv = ["x", ID]
+    import ipa_build; sys.argv = a
+    want = set(words); V = collections.defaultdict(list)
+    for l in open(os.path.join(ID, f"{tl}_wikt.jsonl")):
+        o = json.loads(l)
+        if o["w"] not in want or not o["i"]: continue
+        ok = ipa_build.pick_de(o["i"])[1] if tl == "de" else ipa_build.pick_en(o["i"])[1]
+        V[o["w"]] += ok
+    if tl == "en":
+        ipa_build.load_cmu()
+        for w in want:
+            V[w] += ipa_build.CMU_V.get(w.lower(), [])
+    return {w: [canon_cmp(tl, x.strip("[]/ ")) for x in v if x] for w, v in V.items()}
+
 def pct(a, b): return "%.1f %%" % (100 * a / b) if b else "—"
 
 def main():
     m, vin, vout, S = load_model(); rep = []
     P = lambda *a: (print(*a, flush=True), rep.append(" ".join(str(x) for x in a)))
-    P(f"\n=== {tl.upper()} · модель: шаг {S['step']}, параметров {sum(p.numel() for p in m.parameters()) / 1e6:.2f} млн, {time.strftime('%d.%m %H:%M')} ===")
+    P(f"\n=== {tl.upper()} · модель: шаг {S['step']}{', луч ' + str(BEAM) if BEAM > 1 else ''}, параметров {sum(p.numel() for p in m.parameters()) / 1e6:.2f} млн, {time.strftime('%d.%m %H:%M')} ===")
     test = rows("test"); t0 = time.time(); pr = predict(m, vin, vout, [w for w, _ in test]); dt = time.time() - t0
     st, per, bad = score(test, pr)
     P(f"  скрытые слова словаря (2000), модель одна: верно {pct(st['ok'], st['n'])}; ударение {pct(st['stress'], st['n'])}; PER {per * 100:.1f} %;"
@@ -83,6 +103,11 @@ def main():
     ok = sum(canon_cmp(tl, ipa) in [canon_cmp(tl, display(tl, x)) for x in golds] for w, golds, ipa in comb)
     P(f"  разложение Г0 + модель: верно {pct(ok, len(comb))}; разложение {how_n['comp']} слов — верно {pct(how_ok['comp'], how_n['comp'])}"
       f" (модель на них же {pct(mod_ok_on['comp'], how_n['comp'])}); модель на остальных {how_n['model']} — {pct(how_ok['model'], how_n['model'])}")
+    V = variants([w for w, _ in test]); okv = 0
+    for (w, golds), p in zip(test, pr):
+        got = canon_cmp(tl, display(tl, p)) if p else []
+        okv += got in [canon_cmp(tl, display(tl, g)) for g in golds] + V.get(w, [])
+    P(f"  то же, засчитывая любое принятое чтение (все варианты Викисловаря/CMUdict): верно {pct(okv, len(test))}")
     long = [(it, p) for it, p in zip(test, pr) if len(it[0]) >= 9]
     st2, per2, _ = score([a for a, _ in long], [b for _, b in long])
     P(f"  длинные ≥ 9 букв ({st2['n']}): верно {pct(st2['ok'], st2['n'])}; PER {per2 * 100:.1f} %")
@@ -91,7 +116,7 @@ def main():
     dv = rows("dev")[:4000]; std, perd, _ = score(dv, predict(m, vin, vout, [w for w, _ in dv]))
     P(f"  dev (случайные слова Викисловаря/CMUdict, {std['n']}): верно {pct(std['ok'], std['n'])}; PER {perd * 100:.1f} %")
     P("  ошибки:", "; ".join(bad[:25]))
-    open(os.path.join(HERE, f"report_{tl}.txt"), "a").write("\n".join(rep) + "\n")
+    open(os.path.join(HERE, f"report_{os.environ.get('TAG') or tl}.txt"), "a").write("\n".join(rep) + "\n")
 
 if __name__ == "__main__":
     main()

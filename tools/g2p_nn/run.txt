@@ -1,1 +1,5 @@
-en 300
+en 300 fresh name=en2 SCALE=0 SCHED=cos AVG=5
+en 300 fresh name=en1c SCALE=1 SCHED=cos AVG=5
+en 300 fresh name=en3 SCALE=0 SCHED=cos AVG=5 ENC=4 DEC=4
+de 300 fresh name=de2 SCALE=0 SCHED=cos AVG=5
+de 300 name=de SCHED=cos AVG=5 LR=5e-4
