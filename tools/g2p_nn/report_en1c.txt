@@ -1,0 +1,9 @@
+
+=== EN · модель: шаг 15136, параметров 5.61 млн, 03.12 15:42 ===
+  скрытые слова словаря (2000), модель одна: верно 62.7 %; ударение 85.8 %; PER 10.4 %; 8.1 мс на слово (пакетом)
+  разложение Г0 + модель: верно 62.4 %; разложение 209 слов — верно 56.5 % (модель на них же 59.3 %); модель на остальных 1791 — 63.1 %
+  то же, засчитывая любое принятое чтение (все варианты Викисловаря/CMUdict): верно 69.0 %
+  длинные ≥ 9 букв (744): верно 55.9 %; PER 9.5 %
+  скрытые формы (2000): верно 69.9 %; PER 8.6 %
+  dev (случайные слова Викисловаря/CMUdict, 2000): верно 63.5 %; PER 11.4 %
+  ошибки: interconnect [ˌɪntɚkəˈnɛkt] → [ˌɪntɚˈkɑnəkt]; capybara [ˌkæpiˈbɛɹə] → [kɑpiˈbɑɹə]; sadism [ˈseɪdɪzəm] → [ˈsædɪzəm]; celluloid [ˈsɛləˌlɔɪd] → [ˈsɛljəˌlɔɪd]; Spaniard [ˈspænjɚd] → [ˈspeɪniɑɹd]; inborn [ˈɪnˌbɔɹn] → [ˈɪnbɚn]; flower [ˈflaʊɚ] → [ˈfloʊɚ]; incisor [ˌɪnˈsaɪzɚ] → [ˈɪnsɪsɚ]; nudity [ˈnudɪti] → [ˈnudəti]; collider [kəˈlaɪdɚ] → [ˈkɑlaɪdɚ]; hullabaloo [ˌhʌləbəˈlu] → [hulɑˈbɑloʊ]; login [ˈlɔˌɡɪn] → [ˈloʊɡɪn]; unsurprising [ənsɚˈpɹaɪzɪŋ] → [ənˈsɝpɹɪsɪŋ]; pint [ˈpaɪnt] → [ˈpɪnt]; troth [ˈtɹoʊθ] → [ˈtɹɑθ]; gaseous [ˈɡæsiəs] → [ˈɡeɪˌsu]; nuptials [ˈnʌptʃəlz] → [ˈnʌpʃəlz]; bombshell [ˈbɑmˌʃɛl] → [ˈbɑmʃəl]; Anglophone [ˈænɡləˌfoʊn] → [ˈæŋɡləˌfoʊn]; anatomically [ˌænəˈtɑməkli] → [ˌænəˈtɑmɪkli]; henceforth [ˈhɛnsˈfɔɹθ] → [ˈhɛnsˌfɔɹθ]; tobacco [təˈbæˌkoʊ] → [toʊˈbɑkoʊ]; enthusiastic [ɪnˌθuziˈæstɪk] → [ɛnˌθuziˈæstɪk]; legally [ˈliɡəli] → [ˈlɛɡəli]; roommate [ˈɹuˌmeɪt] → [ˈɹumˌmeɪt]
