@@ -1,0 +1,75 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "be19_U9_part1_0",
+   "s": "What time do you usually start work?",
+   "src": "part1.html"
+  },
+  {
+   "id": "be19_U9_part1_1",
+   "s": "What do you do first at work?",
+   "src": "part1.html"
+  },
+  {
+   "id": "be19_U9_part1_2",
+   "s": "How often do you work from home?",
+   "src": "part1.html"
+  },
+  {
+   "id": "be19_U9_part1_3",
+   "s": "Which day of the week is your busiest?",
+   "src": "part1.html"
+  },
+  {
+   "id": "be19_U9_part1_4",
+   "s": "How often do you go on business trips?",
+   "src": "part1.html"
+  },
+  {
+   "id": "be19_U9_part1_5",
+   "s": "When do you usually take a holiday?",
+   "src": "part1.html"
+  },
+  {
+   "id": "be19_U9_part1_6",
+   "s": "What's most important when you plan your working week?",
+   "src": "part1.html"
+  },
+  {
+   "id": "be19_U9_part1_7",
+   "s": "Camille was at her brand's stand at a trade fair in Lisbon.",
+   "src": "part1.html"
+  },
+  {
+   "id": "be19_U9_part1_8",
+   "s": "What about tomorrow?",
+   "src": "part1.html"
+  },
+  {
+   "id": "be19_U9_part1_9",
+   "s": "When is your team meeting, and who runs it?",
+   "src": "part1.html"
+  },
+  {
+   "id": "be19_U9_part1_10",
+   "s": "Who plans store visits in your team, and who confirms them?",
+   "src": "part1.html"
+  },
+  {
+   "id": "be19_U9_part1_11",
+   "s": "Which app does your company use for video calls?",
+   "src": "part1.html"
+  },
+  {
+   "id": "be19_U9_part1_12",
+   "s": "Who usually pays at a lunch meeting with a client?",
+   "src": "part1.html"
+  },
+  {
+   "id": "be19_U9_part1_13",
+   "s": "Who plans next week for your team, and on which day?",
+   "src": "part1.html"
+  }
+ ]
+}
