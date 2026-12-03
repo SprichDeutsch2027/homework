@@ -20,6 +20,8 @@ const site = fs.readFileSync(path.join(R, "site.js"), "utf8"), code = site.slice
 const fetch = async u => { const p = path.join(R, u.replace(/^\/homework\//, "")); return fs.existsSync(p) ? { ok: true, json: async () => JSON.parse(fs.readFileSync(p, "utf8")) } : { ok: false } };
 const trLook = new Function("BASE", "fetch", code + "\nreturn trLook;")("/homework/", fetch);
 const env = { load, bin, gunzip, M, mload, tr: (w, tl, s) => trLook(w, tl, s) };
+// украинский из русского по правилам (ruuk.js, шаг 6б), если в памяти его нет; NORUUK=1 — без него (как до 6б)
+if (!process.env.NORUUK) { const RK = require(path.join(R, "ruuk.js")); env.ruuk = async ru => (await RK.translate(ru, { M, load: mload, dload: async f => J(path.join(R, "words/data/ruuk", f + ".json")) })).uk }
 exports.env = env;
 const args = process.argv.slice(2), opt = k => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null };
 let seed = +(opt("--seed") || 1); const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648 };

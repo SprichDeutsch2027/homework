@@ -228,6 +228,7 @@
   const skTag = (meta, para, i) => { const t = para[i][1]; if (!meta.uk) return [meta.tags[t], meta.G[t]];
     let tag = meta.tags[t], add = [];
     if (i === 0 && /^VERB/.test(tag) && !meta.G[t].has("infn")) add.push("infn");
+    if (i === 0 && /^(NOUN|ADJF|NPRO|NUMR)/.test(tag) && !["nomn", "gent", "datv", "accs", "ablt", "loct", "voct"].some(c => meta.G[t].has(c))) add.push("nomn");   // начальная форма — им. п. (в данных без падежа)
     if (!meta.G[t].has("plur") && !meta.G[t].has("infn") && UKSG.test(tag) && !/Pltm/.test(tag)) add.push("sing");
     return add.length ? [tag + "," + add.join(","), new Set([...meta.G[t], ...add])] : [tag, meta.G[t]] };
   const skMk = (meta, para, rec, i, extra) => { const [tag, gr] = skTag(meta, para, i), l = skCell(meta, para, rec.stem, 0);

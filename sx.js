@@ -352,9 +352,9 @@
   }
   /* перевод из памяти переводов Sprich-Kern (tm.js, шаг 6, HANDOFF 32): данные — отдельный сайт SX_TM (тома + запросы Range) */
   let tmP = null;
-  const tmGet = () => tmP || (tmP = script("tm.js?v=1", "sdTM"));
+  const tmGet = () => tmP || (tmP = script("tm.js?v=2", "sdTM"));
   const TMB = () => window.SX_TM || "https://sprichdeutsch2027.github.io/tm/";
-  let tmEnv = null;
+  let tmEnv = null, ruP = null;
   async function tmenv() {
     if (tmEnv) return tmEnv;
     const M = X.morph ? await X.morph().catch(() => null) : null;
@@ -363,6 +363,9 @@
       bin: async (tl, f, a, b) => { const h = a === undefined ? {} : { headers: { Range: `bytes=${a}-${b - 1}` } };
         const r = await fetch(TMB() + tl + "/" + f, h).catch(() => null); if (!r || !r.ok) return null;
         const buf = await r.arrayBuffer(); return r.status === 200 && a !== undefined && buf.byteLength > b - a ? buf.slice(a, b) : buf } };
+    // украинский, которого нет в памяти, — из русского по правилам (ruuk.js, Sprich-Kern шаг 6б)
+    tmEnv.ruuk = async ru => { const K = await (ruP || (ruP = script("ruuk.js?v=1", "sdRuUk"))); if (!K || !M) return null;
+      const r = await K.translate(ru, { M, load: X.moLoad, dload: f => getJ("words/data/ruuk/" + f + ".json") }); return r && r.uk };
     if (typeof DecompressionStream === "undefined") tmEnv.off = true;
     return tmEnv;
   }

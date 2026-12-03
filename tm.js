@@ -7,7 +7,8 @@
    Перевод почти точного совпадения чинится: имя, число (с согласованием: 2 года / 5 лет), артикль, частица, знаменательное слово
    (перевод — словарь tr2, форма — morph.js: тот же падеж, число, род). Не вышло починить — совпадение не годится.
    Длинное предложение — по частям (запятая, точка с запятой, двоеточие): каждая часть — точно или почти точно.
-   env = {load: (tl, файл) → Promise<json>, M: sdMorph, mload: загрузчик morph.js, tr: (слово, tl, предложение) → {lem, tr: {ru, uk}}} */
+   env = {load: (tl, файл) → Promise<json>, M: sdMorph, mload: загрузчик morph.js, tr: (слово, tl, предложение) → {lem, tr: {ru, uk}},
+          ruuk: (ru) → Promise<uk> — необязательно: украинский по правилам из русского, если в памяти его нет (ruuk.js)} */
 (function (root) {
   const T = {};
   const trH = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0 } return h };
@@ -344,6 +345,13 @@
         const t = await fromEntry(env, tl, sl, s, K, e); if (t === null) continue;
         res[tl] = t; if (!res.how || (res.how === "near" && e.ed.op === "=")) { res.how = e.ed.op === "=" ? "exact" : "near"; res.from = { src: e.src, ru: e.ru, uk: e.uk, op: e.ed.op } }
         break }
+    }
+    // украинского в памяти нет — перевод русского по правилам (ruuk.js, шаг 6б): env.ruuk(ru) → uk
+    if (want.includes("uk") && !res.uk && env.ruuk) {
+      let ru = res.ru;
+      if (!ru) for (const e of M0) { if (e.ed.op !== "=" && (res.how === "exact" || opt.exact)) break; const t = await fromEntry(env, "ru", sl, s, K, e); if (t === null) continue;
+        ru = t; if (!res.how) { res.how = e.ed.op === "=" ? "exact" : "near"; res.from = { src: e.src, ru: e.ru, uk: e.uk, op: e.ed.op } } break }
+      if (ru) { const u = await Promise.resolve(env.ruuk(ru)).catch(() => null); if (u) { res.uk = u; res.ukBy = "ruuk" } }
     }
     return res.how ? res : null;
   }
