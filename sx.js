@@ -14,7 +14,7 @@
   const T = {
     uk: { st: "Структура", va: "Варіанти", tr: "Тренування", close: "Закрити", say: "Послухати", lv: "Рівень", gram: "Граматика тут:",
           r: { K: "зв'язка", W: "питальне слово", S: "хто / що", V: "дієслово", E: "друга частина дієслова", O: "кого / що", T: "коли", C: "чому", M: "як", L: "де / куди", N: "заперечення", B: "сполучник", X: "", P: "" },
-          simple: "Простіше", complex: "Складніше", other: "Інакше", noTr: "Переклад тут недоступний", trBy: "переклад браузера", auto: "Розбір за правилами — може бути неточним", kern: "Автоматичний розбір (Sprich-Kern) — може бути неточним", kv: "Варіанти з поясненням — Sprich-Kern (кожен перевірено повторним розбором)",
+          simple: "Простіше", complex: "Складніше", other: "Інакше", noTr: "Переклад тут недоступний", trBy: "переклад браузера", trTM: "з пам'яті перекладів", trTMn: "≈ за схожим реченням", trTMp: "з пам'яті перекладів, по частинах", auto: "Розбір за правилами — може бути неточним", kern: "Автоматичний розбір (Sprich-Kern) — може бути неточним", kv: "Варіанти з поясненням — Sprich-Kern (кожен перевірено повторним розбором)",
           frag: "Це речення — завдання з пропуском. Спершу виконай його 🙂", err: "Це речення з завдання «знайди помилку» — розбір не показуємо, щоб не підказати відповідь 🙂",
           build: "Склади це речення", form: "Обери правильну форму слова", build2: "Склади речення", gap: "Встав пропущене", pick: "Обери правильне", err2: "Знайди помилку — торкнись неправильного слова", ord: "Розстав по порядку",
           check: "Перевірити", next: "Далі →", ok: ["Так!", "Правильно!", "Чудово!"], bad: "Правильно:", undo: "↶", more: "Ще вправи на цю тему →", done: n => `Готово! Правильно з першої спроби: ${n}`,
@@ -26,7 +26,7 @@
           wait: "⏳ Уточнюю розбір на мовному сервері…", api: "Розбір від мовного сервера — якщо щось не так, натисни ⚑" },
     ru: { st: "Структура", va: "Варианты", tr: "Тренировка", close: "Закрыть", say: "Послушать", lv: "Уровень", gram: "Грамматика здесь:",
           r: { K: "связка", W: "вопросительное слово", S: "кто / что", V: "глагол", E: "вторая часть глагола", O: "кого / что", T: "когда", C: "почему", M: "как", L: "где / куда", N: "отрицание", B: "союз", X: "", P: "" },
-          simple: "Проще", complex: "Сложнее", other: "Иначе", noTr: "Перевод здесь недоступен", trBy: "перевод браузера", auto: "Разбор по правилам — может быть неточным", kern: "Автоматический разбор (Sprich-Kern) — может быть неточным", kv: "Варианты с пояснением — Sprich-Kern (каждый проверен повторным разбором)",
+          simple: "Проще", complex: "Сложнее", other: "Иначе", noTr: "Перевод здесь недоступен", trBy: "перевод браузера", trTM: "из памяти переводов", trTMn: "≈ по похожему предложению", trTMp: "из памяти переводов, по частям", auto: "Разбор по правилам — может быть неточным", kern: "Автоматический разбор (Sprich-Kern) — может быть неточным", kv: "Варианты с пояснением — Sprich-Kern (каждый проверен повторным разбором)",
           frag: "Это предложение — задание с пропуском. Сначала выполни его 🙂", err: "Это предложение из задания «найди ошибку» — разбор не показываем, чтобы не подсказать ответ 🙂",
           build: "Собери это предложение", form: "Выбери правильную форму слова", build2: "Собери предложение", gap: "Вставь пропущенное", pick: "Выбери правильное", err2: "Найди ошибку — нажми на неправильное слово", ord: "Расставь по порядку",
           check: "Проверить", next: "Дальше →", ok: ["Да!", "Верно!", "Отлично!"], bad: "Правильно:", undo: "↶", more: "Ещё упражнения на эту тему →", done: n => `Готово! Верно с первой попытки: ${n}`,
@@ -350,6 +350,35 @@
     }
     return out.slice(0, 2);
   }
+  /* перевод из памяти переводов Sprich-Kern (tm.js, шаг 6, HANDOFF 32): данные — отдельный сайт SX_TM (тома + запросы Range) */
+  let tmP = null;
+  const tmGet = () => tmP || (tmP = script("tm.js?v=1", "sdTM"));
+  const TMB = () => window.SX_TM || "https://sprichdeutsch2027.github.io/tm/";
+  let tmEnv = null;
+  async function tmenv() {
+    if (tmEnv) return tmEnv;
+    const M = X.morph ? await X.morph().catch(() => null) : null;
+    tmEnv = { M, mload: X.moLoad, tr: (w, tl, s) => X.trLook(w, tl, s),
+      load: (tl, f) => fetch(TMB() + (tl ? tl + "/" : "") + f + ".json").then(r => r.ok ? r.json() : null).catch(() => null),
+      bin: async (tl, f, a, b) => { const h = a === undefined ? {} : { headers: { Range: `bytes=${a}-${b - 1}` } };
+        const r = await fetch(TMB() + tl + "/" + f, h).catch(() => null); if (!r || !r.ok) return null;
+        const buf = await r.arrayBuffer(); return r.status === 200 && a !== undefined && buf.byteLength > b - a ? buf.slice(a, b) : buf } };
+    if (typeof DecompressionStream === "undefined") tmEnv.off = true;
+    return tmEnv;
+  }
+  const tmC = {};
+  async function tmtr(text, tl) {
+    const k = tl + "|" + text; if (k in tmC) return tmC[k];
+    return tmC[k] = (async () => { const TM = await tmGet(); if (!TM) return null; const env = await tmenv(); if (env.off) return null;
+      const r = await TM.translate(text, tl, env, [L()], { exact: true }).catch(() => null); return r && r[L()] ? { x: r[L()], how: r.how } : null })();
+  }
+  /* перевод для «Структуры» и «Варіантів»: переводчик браузера (Chrome), где его нет (Firefox, Safari, телефоны) — точное совпадение
+     из памяти переводов (ручная проверка 03.12: верно ≈ 70 %, поэтому пока запасной путь) */
+  async function anytr(text, tl) {
+    const tt = t(), b = await btr(text, tl); if (b) return `${b} · ${tt.trBy}`;
+    const m = await tmtr(text, tl);
+    return m ? `${m.x} · ${m.how === "near" ? tt.trTMn : m.how === "parts" ? tt.trTMp : tt.trTM}` : "";
+  }
   /* перевод: встроенный переводчик Chrome (Translator API), если есть */
   let trP = {};
   async function btr(text, tl) {
@@ -488,8 +517,8 @@
       fl.parentNode.textContent = tt.flagOk };
     pan.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; if (nextA) { A = nextA; nextA = null } draw() });
     pan.querySelectorAll("[data-vs]").forEach(b => b.onclick = () => X.speakW(A.var[+b.dataset.vs].s, tl));
-    if (tab === "st" && pan.querySelector("[data-btr]")) btr(A.s, tl).then(x => { const e = pan.querySelector("[data-btr]"); if (e) e.textContent = x ? `${x} · ${tt.trBy}` : tt.noTr });
-    if (tab === "va") pan.querySelectorAll("[data-vtr]").forEach(e => btr(A.var[+e.dataset.vtr].s, tl).then(x => { e.textContent = x ? `${x} · ${tt.trBy}` : "" }));
+    if (tab === "st" && pan.querySelector("[data-btr]")) anytr(A.s, tl).then(x => { const e = pan.querySelector("[data-btr]"); if (e) e.textContent = x || tt.noTr });
+    if (tab === "va") pan.querySelectorAll("[data-vtr]").forEach(e => anytr(A.var[+e.dataset.vtr].s, tl).then(x => { e.textContent = x || "" }));
     if (tab === "tr") train();
   }
   /* ---------- темы и задания банка Грамматики ---------- */

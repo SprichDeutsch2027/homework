@@ -255,4 +255,4 @@ send.addEventListener("click",async()=>{if(!who()){msg.textContent=U.need_name;$
  fail(last==="pending"?U.not_confirmed:last)});
 $("copy").addEventListener("click",async()=>{const out=$("out"),m=$("copied");
  try{await navigator.clipboard.writeText(out.value);m.textContent=U.copied}catch(e){out.focus();out.select();try{document.execCommand("copy");m.textContent=U.copied}catch(e2){m.textContent=U.copy_manual}}});
-}</script><script src="site.js?v=28" defer></script></body></html>
+}</script><script src="site.js?v=29" defer></script></body></html>
