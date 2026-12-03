@@ -755,3 +755,11 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
   С 03.12 12:37 в ветке g2p-train учатся 5 вариантов (en2 — исправленный, en1c — старый масштаб для сравнения, en3 — 4+4 слоя, de2 — исправленный с нуля, de — старые веса + cos).
 - **Обновить веса**: в ветке g2p-train взять лучший `ckpt/<имя>_model.pt` → `python3 tools/g2p_nn/export.py <язык> <веса.pt>` (пишет в `words/data/g2p/`) →
   `python3 tools/g2p_nn/eval.py` для выбора `NN_OVER_COMP` → `python3 tools/ipa_build.py` → `python3 tools/ipa_test.py`. Нужны `pip install torch --index-url https://download.pytorch.org/whl/cpu onnx onnxruntime`.
+- **Ссылка «Текст к теме»** в Тренажёре и старые адреса `#/tx/…` ведут в Грамматику: `txGramHref(tl, тема, текст)` (tx.js) — упражнение «В тексте»
+  по грамматике с наибольшим числом мест в тексте; `#/tx` → `#/gram`.
+- **Страница темы Школы** (`viewSchoolTopic` в school.js, маршрут `#/school/<de|en>/<класс>/<предмет>/<тема>`): данные `words/data/school/<de|en>/<класс>/<предмет>/<тема>.json` —
+  `cast` [учитель, ученик], `steps` [{`say` — простой немецкий/английский, `tr` {ru,uk}, `easy` [{ru,uk} «Объясни проще», {ru,uk} «Ещё проще»], `anim`, `who` 0|1}],
+  `words` [[слово, ru, uk]], `quiz` [{`q`, `opts`, `ok`, `why` {ru,uk}, `anim`?}]. В `map.json` у темы — `"ready": true` (строка в списке становится ссылкой).
+  Анимации — `scAnim`: `objs` (яблоки/точки a + b, `count`), `eq` (пример, `mark` — подписи Aufgabe/Ergebnis), `line` (числовая прямая, прыжки +1),
+  `frame` (рамка-десятка: `n`, `ghost`, `fill`, `out`), `bond` (разбиение числа), `swap` (перестановка). Лучший результат — `localStorage school_done_<язык>`.
+  Пилоты: DE Mathe 1 `plus10`, US Math 1 `strategies`. Озвучка — `grSpeak` (нейрозаписей для фраз Школы ещё нет → голос браузера; добавить через tools/voice).
