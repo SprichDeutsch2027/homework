@@ -127,29 +127,31 @@ function scAnim(a) {
   if (!a) return "";
   const svg = (w, h, body) => `<svg viewBox="0 0 ${w} ${h}" class="sa">${body}</svg>`;
   const apple = (x, y, c, cls, dl) => `<g class="${cls}" style="--d:${dl}s"><circle cx="${x}" cy="${y}" r="14" fill="${c}"/><path d="M${x} ${y - 13}q1-6 5-8" stroke="#6b4a2b" stroke-width="2" fill="none"/><ellipse cx="${x + 6}" cy="${y - 17}" rx="5" ry="2.6" fill="#2b8a3e" transform="rotate(-25 ${x + 6} ${y - 17})"/><circle cx="${x - 5}" cy="${y - 4}" r="3.5" fill="#fff" opacity=".35"/></g>`;
+  const bird = (x, y, c, cls, dl) => `<g class="${cls}" style="--d:${dl}s"><ellipse cx="${x}" cy="${y}" rx="14" ry="11" fill="${c}"/><circle cx="${x + 9}" cy="${y - 8}" r="7" fill="${c}"/><circle cx="${x + 11}" cy="${y - 10}" r="1.8" fill="#1C2238"/><path d="M${x + 15} ${y - 9}l6 2l-6 2z" fill="#F08C00"/><path d="M${x - 6} ${y - 2}q-6 -8 -14 -4q6 6 14 8z" fill="#fff" opacity=".45"/></g>`;
   const dot = (x, y, c, cls, dl) => `<circle class="${cls}" style="--d:${dl}s" cx="${x}" cy="${y}" r="13" fill="${c}"/>`;
   const num = (x, y, t, dl, sz, col) => `<text class="sa-pop" style="--d:${dl}s" x="${x}" y="${y}" text-anchor="middle" font-size="${sz || 18}" font-weight="700" fill="${col || "#1C2238"}">${t}</text>`;
   if (a.k === "objs") {
-    const n = a.a + a.b, gap = a.b ? 22 : 0, W = Math.max(300, n * 34 + gap + 30), x0 = (W - (n * 34 + gap)) / 2 + 17, f = /^dot/.test(a.icon || "") ? dot : apple;
+    const n = a.a + a.b, gap = a.b ? 22 : 0, W = Math.max(300, n * 34 + gap + 30), x0 = (W - (n * 34 + gap)) / 2 + 17, f = /^dot/.test(a.icon || "") ? dot : a.icon === "bird" ? bird : apple;
     let s = "";
     for (let k = 0; k < n; k++) { const sec = k >= a.a, x = x0 + k * 34 + (sec ? gap : 0);
-      s += f(x, 52, sec ? (a.icon === "dot2" ? "#1971c2" : a.icon === "dot" ? "#F08C00" : "#e8590c") : (a.icon === "dot2" ? "#e03131" : a.icon === "dot" ? "#1971c2" : "#e03131"), sec ? "sa-in" : "sa-pop", sec ? .5 + (k - a.a) * .25 : k * .12);
+      s += f(x, 52, a.icon === "bird" ? (sec ? "#74c0fc" : "#1971c2") : sec ? (a.icon === "dot2" ? "#1971c2" : a.icon === "dot" ? "#F08C00" : "#e8590c") : (a.icon === "dot2" ? "#e03131" : a.icon === "dot" ? "#1971c2" : "#e03131"), sec ? "sa-in" : "sa-pop", sec ? .5 + (k - a.a) * .25 : k * .12);
       if (a.count) s += num(x, 98, k + 1, 1.2 + k * .45) }
     return svg(W, 110, s);
   }
   if (a.k === "eq") {
-    const tok = a.s.split(" "), W = Math.max(300, tok.length * 46), x0 = (W - tok.length * 46) / 2 + 23, eqi = tok.indexOf("=");
-    let s = tok.map((t, k) => num(x0 + k * 46, 62, t, k * .35, 40, /[+\-=]/.test(t) ? "#DC3F5B" : "#1C2238")).join("");
-    if (a.mark) { const L = a.mark;
-      if (L[0]) s += `<path class="sa-pop" style="--d:${tok.length * .35}s" d="M${x0 - 16} 76h${(eqi - 1) * 46 + 32}" stroke="#B87500" stroke-width="3" stroke-linecap="round"/>` + num(x0 + (eqi - 1) * 23, 100, L[0], tok.length * .35, 17, "#B87500");
-      if (L[1]) { const xr = x0 + (tok.length - 1) * 46; s += `<path class="sa-pop" style="--d:${tok.length * .35 + .4}s" d="M${xr - 16} 76h32" stroke="#0E9F78" stroke-width="3" stroke-linecap="round"/>` + num(xr, 100, L[1], tok.length * .35 + .4, 17, "#0E9F78") } }
+    const tok = a.s.split(" "), wd = tok.map(t => t.length * 23 + 22), tot = wd.reduce((p, q) => p + q, 0), W = Math.max(300, tot + 20), eqi = tok.indexOf("=");
+    const xs = []; let cx = (W - tot) / 2; wd.forEach(w => { xs.push(cx + w / 2); cx += w });
+    let s = tok.map((t, k) => num(xs[k], 62, t, k * .35, 40, /^[+\-−=<>≠]$/.test(t) ? "#DC3F5B" : "#1C2238")).join("");
+    if (a.mark) { const L = a.mark, l0 = xs[0] - wd[0] / 2 + 6, l1 = xs[eqi - 1] + wd[eqi - 1] / 2 - 6;
+      if (L[0]) s += `<path class="sa-pop" style="--d:${tok.length * .35}s" d="M${l0} 76H${l1}" stroke="#B87500" stroke-width="3" stroke-linecap="round"/>` + num((l0 + l1) / 2, 100, L[0], tok.length * .35, 17, "#B87500");
+      if (L[1]) { const xr = xs[tok.length - 1], hw = wd[tok.length - 1] / 2 - 6; s += `<path class="sa-pop" style="--d:${tok.length * .35 + .4}s" d="M${xr - hw} 76H${xr + hw}" stroke="#0E9F78" stroke-width="3" stroke-linecap="round"/>` + num(xr, 100, L[1], tok.length * .35 + .4, 17, "#0E9F78") } }
     return svg(W, 110, s);
   }
   if (a.k === "line") {
-    const mx = a.max || 10, W = 360, x = v => 20 + v * (320 / mx);
+    const mx = a.max || 10, mn = a.min || 0, W = 360, x = v => 20 + (v - mn) * (320 / (mx - mn));
     let s = `<path d="M10 70H350" stroke="#1C2238" stroke-width="2.5"/>`;
     const hop = a.hop || 0, end = a.from + hop, sg = hop < 0 ? -1 : 1, mk = a.mark || [];
-    for (let v = 0; v <= mx; v++) s += `<path d="M${x(v)} 63v14" stroke="#1C2238" stroke-width="2"/><text x="${x(v)}" y="97" text-anchor="middle" font-size="15" fill="${v === a.from ? "#1971c2" : (hop && v === end) || mk.includes(v) ? (mk.includes(v) ? "#F08C00" : "#2b8a3e") : "#636A82"}" font-weight="${v === a.from || (hop && v === end) || mk.includes(v) ? 700 : 400}">${v}</text>`;
+    for (let v = mn; v <= mx; v++) s += `<path d="M${x(v)} 63v14" stroke="#1C2238" stroke-width="2"/><text x="${x(v)}" y="97" text-anchor="middle" font-size="15" fill="${v === a.from ? "#1971c2" : (hop && v === end) || mk.includes(v) ? (mk.includes(v) ? "#F08C00" : "#2b8a3e") : "#636A82"}" font-weight="${v === a.from || (hop && v === end) || mk.includes(v) ? 700 : 400}">${v}</text>`;
     s += `<circle cx="${x(a.from)}" cy="70" r="7" fill="#1971c2"/>`;
     mk.forEach((v, k) => { s += `<circle class="sa-pop" style="--d:${.5 + k * .4}s" cx="${x(v)}" cy="70" r="7" fill="#F08C00"/>` });
     for (let k = 0; k < Math.abs(hop); k++) { const x1 = x(a.from + sg * k), x2 = x(a.from + sg * (k + 1));
@@ -226,6 +228,85 @@ function scAnim(a) {
       s += dot(x, y, left ? "#1971c2" : (a.mirror ? "#74c0fc" : "#F08C00"), left ? "sa-pop" : "sa-in", left ? k * .1 : 1 + j * .15).replace('r="13"', 'r="11"') }
     s += num(105, 104, h, 1.8, 18, "#1971c2") + num(235, 104, a.n - h, 1.9, 18, a.mirror ? "#0B8FD0" : "#F08C00");
     return svg(W, 112, s);
+  }
+  if (a.k === "tens") {
+    const grp = (t, o, x0, d0) => { let g = "", x = x0;
+      for (let k = 0; k < t; k++, x += 26) { g += `<g class="sa-pop" style="--d:${d0 + k * .3}s">`; for (let j = 0; j < 10; j++) g += `<rect x="${x}" y="${8 + j * 9}" width="18" height="9" fill="#1971c2" stroke="#fff" stroke-width="1"/>`; g += `</g>` }
+      for (let k = 0; k < o; k++) g += `<rect class="sa-pop" style="--d:${d0 + .4 + t * .3 + k * .2}s" x="${x + 6}" y="${89 - k * 12}" width="11" height="11" fill="#F08C00"/>`;
+      return g + num(x0 + 30, 116, `${t * 10 + o}`, d0 + 1, 18, "#1C2238") };
+    return svg(340, 124, a.t2 === undefined ? grp(a.t, a.o, 130, 0) : grp(a.t, a.o, 40, 0) + `<path d="M170 10v100" stroke="#E2E5EE" stroke-width="2"/>` + grp(a.t2, a.o2, 210, .8));
+  }
+  if (a.k === "field") {
+    const cw = 28, x0 = 22, y0 = 10; let s = "";
+    for (let r = 0; r < 2; r++) for (let c = 0; c < 10; c++) { const k = r * 10 + c, cx = x0 + c * cw + (c >= 5 ? 6 : 0), cy = y0 + r * cw;
+      s += `<rect x="${cx}" y="${cy}" width="${cw}" height="${cw}" fill="#fff" stroke="#1C2238" stroke-width="1.6"/>`;
+      if (k < a.n) s += dot(cx + cw / 2, cy + cw / 2, "#1971c2", "sa-pop", k * .05).replace('r="13"', 'r="9.5"');
+      else if (a.fill && k < a.n + a.fill) s += dot(cx + cw / 2, cy + cw / 2, "#F08C00", "sa-in", .8 + (k - a.n) * .3).replace('r="13"', 'r="9.5"');
+      else if (a.more && r === 1 && c < a.more && a.n <= 10) s += dot(cx + cw / 2, cy + cw / 2, "#F08C00", "sa-in", 1.6 + c * .3).replace('r="13"', 'r="9.5"') }
+    if (a.fill) s += num(x0 + 5 * cw + 3, y0 + 2 * cw + 24, a.more ? `10 + ${a.more} = ${10 + a.more}` : "10", 1.4, 17, "#2b8a3e");
+    return svg(330, a.fill ? 100 : 76, s);
+  }
+  if (a.k === "steps3") {
+    const col = ["#1971c2", "#DC3F5B", "#2b8a3e"];
+    return svg(340, 90, a.items.map((t, k) => `<g class="sa-pop" style="--d:${k * .5}s"><rect x="${10 + k * 112}" y="16" width="96" height="50" rx="12" fill="#fff" stroke="${col[k]}" stroke-width="3"/>` +
+      `<text x="${58 + k * 112}" y="48" text-anchor="middle" font-size="${t.length > 7 ? 14 : 17}" font-weight="700" fill="${col[k]}">${t}</text></g>` + (k < 2 ? `<path d="M${108 + k * 112} 41h12" stroke="#636A82" stroke-width="2.5"/>` : "")).join(""));
+  }
+  if (a.k === "shapes") {
+    const SH = { kreis: (x, y) => `<circle cx="${x}" cy="${y}" r="30"/>`, dreieck: (x, y) => `<path d="M${x} ${y - 32}L${x + 34} ${y + 26}H${x - 34}Z"/>`,
+      viereck: (x, y) => `<path d="M${x - 30} ${y - 22}L${x + 26} ${y - 30}L${x + 34} ${y + 26}L${x - 24} ${y + 22}Z"/>`, rechteck: (x, y) => `<rect x="${x - 40}" y="${y - 24}" width="80" height="48"/>`,
+      quadrat: (x, y) => `<rect x="${x - 29}" y="${y - 29}" width="58" height="58"/>` };
+    const CN = { dreieck: [[0, -32], [34, 26], [-34, 26]], viereck: [[-30, -22], [26, -30], [34, 26], [-24, 22]] };
+    const col = ["#1971c2", "#DC3F5B", "#0E9F78", "#B87500", "#7357F6"], n = a.list.length, W = Math.max(200, n * 100);
+    return svg(W, 100, a.list.map((k, i) => { const x = W / n * (i + .5), y = 46;
+      return `<g class="sa-pop" style="--d:${i * .35}s" fill="${col[i % 5]}33" stroke="${col[i % 5]}" stroke-width="3.5" stroke-linejoin="round">${SH[k](x, y)}</g>` +
+        (a.corners && CN[k] ? CN[k].map(([dx, dy], j) => `<circle class="sa-pop" style="--d:${.6 + j * .35}s" cx="${x + dx}" cy="${y + dy}" r="6" fill="#F08C00"/>`).join("") : "") }).join(""));
+  }
+  if (a.k === "pos") {
+    const box = (x, y) => `<rect x="${x}" y="${y}" width="70" height="56" rx="4" fill="#D9A55B" stroke="#8a5a1f" stroke-width="2.5"/><path d="M${x} ${y + 16}h70" stroke="#8a5a1f" stroke-width="2"/>`;
+    const ball = (x, y) => `<g class="sa-pop" style="--d:.5s"><circle cx="${x}" cy="${y}" r="16" fill="#DC3F5B"/><path d="M${x - 16} ${y}q16 -10 32 0M${x} ${y - 16}q-8 16 0 32" stroke="#fff" stroke-width="2.5" fill="none"/></g>`;
+    const fl = `<path d="M10 112H330" stroke="#636A82" stroke-width="2"/>`;
+    if (a.rel === "links") return svg(340, 118, fl + box(150, 56) + ball(118, 96));
+    if (a.rel === "rechts") return svg(340, 118, fl + box(120, 56) + ball(222, 96));
+    if (a.rel === "oben") return svg(340, 118, fl + box(135, 56) + ball(170, 40));
+    if (a.rel === "zwischen") return svg(340, 118, fl + box(70, 56) + box(200, 56) + ball(170, 96));
+    if (a.rel === "unten") return svg(340, 118, fl + `<rect x="90" y="30" width="160" height="10" rx="3" fill="#8a5a1f"/><path d="M100 40v72M240 40v72" stroke="#8a5a1f" stroke-width="7"/>` + ball(170, 96));
+    if (a.rel === "hand") { const hand = (x, mir, lab, c) => `<g transform="translate(${x} 0) scale(${mir} 1)"><path d="M-22 108V52q0-6 6-6t6 6V36q0-6 6-6t6 6v-4q0-6 6-6t6 6v8q0-6 6-6t6 6v34q0 22-22 34z" fill="#FFD8A8" stroke="#B87500" stroke-width="2"/>` +
+        `<path class="${c ? "sa-pop" : ""}" style="--d:.6s" d="M-16 52L-44 40" stroke="#B87500" stroke-width="12" stroke-linecap="round"/><path d="M-16 52L-44 40" stroke="#FFD8A8" stroke-width="8" stroke-linecap="round"/></g>` +
+        `<text x="${x}" y="22" text-anchor="middle" font-size="15" font-weight="700" fill="${c ? "#DC3F5B" : "#636A82"}">${lab}</text>`;
+      return svg(340, 118, hand(110, -1, "L = links", true) + hand(230, 1, "rechts", false)) }
+    return "";
+  }
+  if (a.k === "pat") {
+    const C = { r: "#e03131", b: "#1971c2", y: "#FAB005", g: "#2b8a3e" }, n = a.seq.length, W = Math.max(300, n * 50 + 20), x0 = (W - n * 50) / 2 + 25;
+    return svg(W, 90, a.seq.map((c, k) => { const x = x0 + k * 50, y = 44, d = k * .25;
+      if (c === "?") return `<g class="sa-pop" style="--d:${d}s"><rect x="${x - 20}" y="${y - 20}" width="40" height="40" rx="10" fill="#FFF3D6" stroke="#F08C00" stroke-width="2.5" stroke-dasharray="5 4"/><text x="${x}" y="${y + 8}" text-anchor="middle" font-size="22" font-weight="700" fill="#F08C00">?</text></g>`;
+      const sh = c === "t" ? `<path d="M${x} ${y - 19}L${x + 19} ${y + 15}H${x - 19}Z" fill="#DC3F5B"/>` : c === "c" ? `<circle cx="${x}" cy="${y}" r="18" fill="#1971c2"/>` : `<circle cx="${x}" cy="${y}" r="18" fill="${C[c]}"/>`;
+      return `<g class="sa-pop" style="--d:${d}s">${sh}</g>` + (a.group && k % a.group === 0 ? `<rect class="sa-pop" style="--d:${1.5 + k * .2}s" x="${x - 23}" y="${y - 24}" width="${a.group * 50 - 4}" height="48" rx="12" fill="none" stroke="#F08C00" stroke-width="2"/>` : "") }).join(""));
+  }
+  if (a.k === "sym") {
+    const wing = `<path d="M170 50C140 0 92 10 100 46C80 60 96 98 130 84C150 78 162 70 170 62Z" fill="#7357F6"/><circle cx="128" cy="44" r="9" fill="#FAB005"/><circle cx="132" cy="74" r="6" fill="#FAB005"/>`;
+    return svg(340, 112, `<g class="sa-pop">${wing}</g><g transform="translate(340 0) scale(-1 1)"><g class="sa-pop" style="--d:.6s">${wing}</g></g><ellipse cx="170" cy="58" rx="5" ry="30" fill="#1C2238"/>` +
+      `<path class="sa-draw" style="--d:1.2s" d="M170 4V110" stroke="#DC3F5B" stroke-width="2.5" stroke-dasharray="6 5" pathLength="1"/>`);
+  }
+  if (a.k === "coins") {
+    const one = (v, x, y, d) => { if (typeof v === "string") { const e = +v.slice(1), col = { 5: "#9e9e9e", 10: "#e8590c", 20: "#1971c2" }[e];
+        return `<g class="sa-pop" style="--d:${d}s"><rect x="${x - 34}" y="${y - 20}" width="68" height="40" rx="5" fill="${col}22" stroke="${col}" stroke-width="2.5"/><text x="${x}" y="${y + 8}" text-anchor="middle" font-size="18" font-weight="700" fill="${col}">${e} €</text></g>` }
+      const r = v >= 100 ? 21 : v >= 10 ? 17 + (v / 50) * 2 : 13 + v, ring = v >= 100, fill = ring ? (v === 100 ? "#ced4da" : "#F2C46B") : v >= 10 ? "#F2C46B" : "#C8763A", core = v === 100 ? "#F2C46B" : "#ced4da";
+      return `<g class="sa-pop" style="--d:${d}s"><circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="#8a6a1f" stroke-width="1.5"/>${ring ? `<circle cx="${x}" cy="${y}" r="${r - 6}" fill="${core}"/>` : ""}` +
+        `<text x="${x}" y="${y + 5}" text-anchor="middle" font-size="${v >= 100 ? 13 : 12}" font-weight="700" fill="#1C2238">${v >= 100 ? v / 100 + "€" : v + "ct"}</text></g>` };
+    const n = a.list.length, gap = typeof a.list[0] === "string" ? 80 : 46, W = Math.max(300, n * gap + 20), x0 = (W - n * gap) / 2 + gap / 2;
+    return svg(W, a.sum ? 104 : 80, a.list.map((v, k) => one(v, x0 + k * gap, 40, k * .2)).join("") + (a.sum ? num(W / 2, 96, "= " + a.sum, n * .2 + .4, 20, "#2b8a3e") : ""));
+  }
+  if (a.k === "tally") {
+    const rows = a.rows, H = 14 + rows.length * 40, mxv = Math.max(...rows.map(r => r[1]));
+    let s = rows.map((r, i) => { const y = 14 + i * 40; let t = `<text x="16" y="${y + 22}" font-size="16" font-weight="700" fill="${a.max && r[1] === mxv ? "#DC3F5B" : "#1C2238"}">${r[0]}</text>`;
+      for (let k = 0; k < r[1]; k++) { const g = Math.floor(k / 5), j = k % 5, x = 110 + g * 50 + j * 9, d = .3 + i * .3 + k * .15;
+        t += j < 4 ? `<path class="sa-draw" style="--d:${d}s" d="M${x} ${y + 4}v24" stroke="#1C2238" stroke-width="2.6" stroke-linecap="round" pathLength="1"/>`
+          : `<path class="sa-draw" style="--d:${d}s" d="M${x - 40} ${y + 24}L${x - 1} ${y + 8}" stroke="#DC3F5B" stroke-width="2.6" stroke-linecap="round" pathLength="1"/>` }
+      if (a.nums) t += num(310, y + 23, r[1], 1 + i * .3, 18, "#1971c2");
+      return t + (i ? `<path d="M10 ${y - 4}H330" stroke="#E2E5EE"/>` : "") }).join("");
+    if (a.max) s += `<rect class="sa-pop" style="--d:1.8s" x="8" y="${14 + rows.findIndex(r => r[1] === mxv) * 40 - 4}" width="324" height="36" rx="8" fill="none" stroke="#DC3F5B" stroke-width="2.5"/>`;
+    return svg(340, H, s);
   }
   return "";
 }
