@@ -226,7 +226,7 @@
       lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=24"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=25"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
     l.onload = () => { fitBar(); crBar() }; document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -1010,9 +1010,52 @@
      Общий отсчёт на все страницы — localStorage sd_fig_at; показанные слова урока — sd_lkw_<урок>. Проверка: siteFig() в консоли. */
   const FIG = { who: ["danya", "lyuda", "vitya", "nika", "igor", "irina", "rosa", "amir"] };
   const STOP = /^(der|die|das|den|dem|des|ein|eine|einen|einem|einer|und|oder|aber|denn|nicht|kein|keine|ich|du|er|sie|es|wir|ihr|mich|mir|dich|dir|sich|uns|euch|ist|sind|bin|bist|war|hat|haben|habe|wird|werden|mit|von|für|auf|aus|bei|nach|zum|zur|vom|beim|im|am|in|an|zu|um|wie|was|wer|wo|wann|warum|auch|noch|schon|nur|sehr|dann|hier|dort|the|and|but|you|your|they|their|this|that|with|from|have|has|was|were|are|will|would|what|when|where|which|there|here|about|into|very|just)$/i;
-  let lastBlock = null, lastAct = Date.now(), figBusy = false; const figOpen = Date.now();
+  let lastBlock = null, lastBlockAt = 0, lastAct = Date.now(), figBusy = false; const figOpen = Date.now();
   const blockOf = el => el && el.closest && el.closest("section,article,li,fieldset,form,.card,.task,.q,.ex,[class*=task],[class*=item],p,div");
-  ["pointerdown", "keydown", "input", "scroll"].forEach(ev => addEventListener(ev, e => { lastAct = Date.now(); if (ev !== "scroll") { const b = blockOf(e.target); if (b && !b.closest(".sitebar,.sbk,.sguide,.sfig,.sxp,.sask")) lastBlock = b } }, { passive: true, capture: true }));
+  ["pointerdown", "keydown", "input", "scroll"].forEach(ev => addEventListener(ev, e => { lastAct = Date.now(); if (ev !== "scroll") { const b = blockOf(e.target); if (b && !b.closest(".sitebar,.sbk,.sguide,.sfig,.sxp,.sask")) { lastBlock = b; lastBlockAt = Date.now() } } }, { passive: true, capture: true }));
+  /* --- правила подсказок (3.12) ---
+     ГЕРОЙ СО СЛОВОМ на частях урока: слово берётся из ТЕКСТА упражнения, которое ученик сейчас смотрит (пункты, текст, сопоставление, рамка слов;
+     не из заголовка, условия задания, подсказок на родном языке и пояснений справа). Упражнение — то, где ученик последние 1,5 минуты отвечал,
+     если оно на экране, иначе то, которое больше всего видно. Слово подходит, если оно (1) из слов урока (Словарь коллажа и второго яруса,
+     meta.json) или (2) той же темы (группа wk.t, как у слов урока / у слов всех упражнений урока) и уровня ученика (уровень урока или на ступень ниже).
+     Сначала — слова урока. Слово не повторяется НИКОГДА (по начальной форме): показанные — sd_lkw_<урок>, на других страницах — sd_figw.
+     Нет нового подходящего слова в этом упражнении — герой не приходит и ждёт, пока ученик дойдёт до другого.
+     ПОМОЩНИК в правом нижнем углу: между приходами героя иногда вспоминает уже показанное слово — без перевода, а синонимом или антонимом
+     (выбирает сам, случайно; синоним — только если его перевод совпадает с переводом слова: словарь синонимов смешивает значения).
+     Каждое слово — один раз (sd_lks_<урок> / sd_lks). Проверка: siteFig() и siteSyn() в консоли. */
+  const lkShow = s => String(s || "").replace(/\/[^/]*\//g, " ").replace(/\([^)]*\)/g, " ").replace(/^\s*(der|die|das|the|a|an|to)\s+/i, "").replace(/^\s*sich\s+/i, "").replace(/\s+/g, " ").trim();
+  const lkKey = s => lkShow(s).toLowerCase();
+  const wkC = {};
+  const wkGet = (tl, k) => { const b = (trH(k) % 1024).toString(16).padStart(3, "0"), f = tl + b;
+    return (wkC[f] = wkC[f] || fetch(`${BASE}words/data/wk/${tl}/w${b}.json`).then(r => r.ok ? r.json() : {}).catch(() => { delete wkC[f]; return {} })).then(d => d[k] || null) };
+  const LVN = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 };
+  const visH = e => { const r = e.getBoundingClientRect(); return Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) };
+  function curEx() {                       // упражнение, которое ученик сейчас смотрит
+    const exs = [...document.querySelectorAll(".ex")]; if (!exs.length) return null;
+    const lb = lastBlock && document.contains(lastBlock) && lastBlock.closest(".ex");
+    if (lb && Date.now() - lastBlockAt < 90000 && visH(lb) > 60) return lb;
+    const y = innerHeight * .3, at = exs.find(e => { const r = e.getBoundingClientRect(); return r.top <= y && r.bottom >= y && visH(e) > 60 });
+    if (at) return at;                     // упражнение на линии чтения (верхняя треть экрана), иначе — больше всего видное
+    let best = null, bv = 80; for (const e of exs) { const v = visH(e); if (v > bv) { bv = v; best = e } } return best;
+  }
+  const EXSKIP = "h2,.task,.hint,.gl,.n,.emo,.sn,.stars,.num,.lvl,.lx-go,.lx-why,.lx-sc,script,style,textarea,input,select,.sitebar,.sguide,.sbk,.sfig,.sxp,.sxb";
+  async function exWords(ex, tl) {         // слова текста упражнения: [{w, sent, n, k (начальная форма), lem, tr}] по частоте
+    const toks = new Map(), tw = document.createTreeWalker(ex, NodeFilter.SHOW_TEXT, { acceptNode: t => !/[A-Za-z]{3}/.test(t.data) || (t.parentElement && t.parentElement.closest(EXSKIP)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    let t; while ((t = tw.nextNode())) for (const w of (t.data.match(/[A-Za-zÄÖÜäöüß][a-zäöüß]{2,}(?:-[A-Za-zÄÖÜäöüß]+)?/g) || [])) {
+      if (STOP.test(w)) continue; const o = toks.get(w); if (o) o.n++; else toks.set(w, { w, sent: sentenceOf(t, w), n: 1 }) }
+    const out = [], byK = new Map();
+    for (const o of [...toks.values()].sort((a, b) => b.n - a.n).slice(0, 70)) {
+      const r = await trLook(o.w, tl, o.sent).catch(() => null); if (!r || r.name || r.part || !r.tr) continue;
+      const lem = r.lem && !/[+/]/.test(r.lem) ? r.lem : o.w, k = lkKey(lem);
+      const was = byK.get(k); if (was) { was.n += o.n; continue }
+      const x = Object.assign(o, { k, lem: lkShow(lem), tr: r.tr, z: r.z || 0 }); byK.set(k, x); out.push(x) }
+    return out;
+  }
+  const exMemo = new WeakMap();
+  const exCands = (ex, tl) => { const sig = ex.innerText.length + ":" + tl, m = exMemo.get(ex); if (m && m.sig === sig) return m.p;
+    const p = exWords(ex, tl); exMemo.set(ex, { sig, p }); return p };
+  const seenGet = key => { try { return (JSON.parse(LS(key) || "[]") || []).map(s => typeof s === "string" ? s : s.w || "").filter(Boolean) } catch (e) { return [] } };
+  const seenAdd = (key, s) => { const a = seenGet(key).filter(x => x !== s); a.push(s); LS(key, JSON.stringify(a.slice(-500))) };
   function seenWords() {
     const out = new Map(), add = (txt, w8) => { for (const w of (txt.match(/[A-Za-zÄÖÜäöüß][a-zäöüß]{3,}(?:-[A-Za-zÄÖÜäöüß]+)?/g) || [])) { if (STOP.test(w)) continue; out.set(w, (out.get(w) || 0) + w8) } };
     if (lastBlock && document.contains(lastBlock)) add((lastBlock.innerText || "").slice(0, 2000), 3);
@@ -1020,12 +1063,15 @@
     let t, n = 0; while ((t = tw.nextNode()) && n++ < 3000) { const r = t.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight && r.width) add(t.data, 1) }
     return [...out.entries()].sort((a, b) => b[1] - a[1]).map(x => x[0]);
   }
-  async function figWord() {
-    const marked = new Set(mkGet().map(m => m.k)), cand = seenWords().filter(w => !marked.has(w.toLowerCase())).slice(0, 40);
+  async function figWord() {                // другие страницы: слово, которое ученик только что видел (в упражнении — из его текста); без повторов
+    const marked = new Set(mkGet().map(m => m.k)), ex = curEx(), seen = new Set(seenGet("sd_figw").map(s => s.toLowerCase()));
+    const cand = (ex ? (await exCands(ex, pageTL(ex.innerText))).map(o => o.w) : seenWords()).filter(w => !marked.has(w.toLowerCase())).slice(0, 40);
     for (const w of shuf(cand.slice(0, 14)).concat(cand.slice(14))) {
       if (/[Ѐ-ӿ]/.test(w)) continue; const tl = pageTL(w), r = await trLook(w, tl, "").catch(() => null);
       if (!r || r.name || r.part || !r.tr || !r.tr[lang()] || (r.z && r.z >= 60)) continue;
-      const lem = r.lem && r.lem.toLowerCase() !== w.toLowerCase() && !/[+/]/.test(r.lem) ? r.lem : "";
+      const lem = r.lem && r.lem.toLowerCase() !== w.toLowerCase() && !/[+/]/.test(r.lem) ? r.lem : "", sk = tl + "|" + lkShow(lem || w);
+      if (seen.has(sk.toLowerCase())) continue;
+      seenAdd("sd_figw", sk);
       return { w, tl, f: lem, tr: firstM2(r.tr[lang()]), ex: "", ext: "" };
     }
     return null;
@@ -1060,13 +1106,82 @@
       return { rank, tl, slug, src: "topic", list: out.filter(w => w.tr && pick(w.tr)).map(w => ({ w: w.w, f: "", tr: pick(w.tr), ex: w.ex ? clean(w.ex.de || w.ex.en) : "", ext: w.ex ? pick(w.ex) : "", html: 1 })) };
     })();
   }
+  const lkInfo = async () => {             // урок: язык, уровень, слова урока с ключами, группы темы
+    const D = await lkWords().catch(() => null), slug = (D && D.slug) || location.pathname.split("/").slice(-2)[0];
+    const I = D || { rank: 2, tl: pageTL(document.body.innerText.slice(0, 3000)), slug, list: [] };
+    if (!I.groups) I.groups = (async () => {
+      const cnt = {}, add = async (tl, k) => { const e = await wkGet(tl, k); if (e && e.t) cnt[e.t] = (cnt[e.t] || 0) + 1 };
+      if (I.list.length) for (const x of I.list) await add(I.tl, lkKey(x.w));
+      else { const all = new Map(); for (const ex of document.querySelectorAll(".ex")) for (const o of await exCands(ex, I.tl)) all.set(o.k, (all.get(o.k) || 0) + o.n);
+        for (const [k] of [...all.entries()].sort((a, b) => b[1] - a[1]).slice(0, 80)) await add(I.tl, k) }
+      const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]), best = top.length ? top[0][1] : 0;
+      return new Set(top.filter(([, n], i) => i < 3 && n >= Math.max(2, best / 3)).map(([g]) => g));
+    })();
+    return I;
+  };
   async function lkPick() {
-    const D = await lkWords(); if (!D || !D.list.length) return null;
-    const key = "sd_lkw_" + D.slug; let seen = []; try { seen = JSON.parse(LS(key) || "[]") } catch (e) { }
-    let left = D.list.filter(x => !seen.includes(x.w)); if (!left.length) { seen = []; left = D.list }
-    const x = left[Math.floor(Math.random() * Math.min(3, left.length))];          // по порядку словаря (сначала коллаж), с небольшим разбросом
-    seen.push(x.w); LS(key, JSON.stringify(seen.slice(-80)));
-    return Object.assign({ tl: D.tl, rank: D.rank }, x);
+    const I = await lkInfo(), ex = curEx(); if (!ex) return null;
+    const key = "sd_lkw_" + I.slug, seen = new Set(seenGet(key).map(lkKey)), cands = (await exCands(ex, I.tl)).filter(o => !seen.has(o.k));
+    if (!cands.length) return null;
+    const ks = new Set(cands.map(o => o.k)), ws = new Set(cands.map(o => o.w.toLowerCase()));
+    /* 1) слова урока, которые есть в тексте упражнения (выражение из нескольких слов — если все его слова там есть) */
+    const inEx = x => { const k = lkKey(x.w); if (seen.has(k)) return false; const p = k.split(" ").filter(s => s.length > 2);
+      return ks.has(k) || ws.has(k) || (p.length > 1 && p.every(s => ks.has(s) || ws.has(s))) };
+    const A = I.list.filter(inEx);
+    if (A.length) { const x = A[Math.floor(Math.random() * Math.min(3, A.length))]; seenAdd(key, lkShow(x.w)); return Object.assign({ tl: I.tl, rank: I.rank }, x) }
+    /* 2) слово той же темы и уровня ученика */
+    const G = await I.groups, hi = Math.max(1, Math.round(I.rank)), lo = Math.max(1, hi - 1), B = [];
+    for (const o of cands) { if (!o.tr[lang()] || (o.z && o.z >= 60)) continue;
+      const e = await wkGet(I.tl, o.k), v = e && LVN[e.v]; if (!v || v < lo || v > hi || (G.size && !G.has(e.t))) continue;
+      B.push(o); if (B.length >= 3) break }
+    if (!B.length) return null;
+    const o = B[Math.floor(Math.random() * B.length)]; seenAdd(key, o.lem);
+    const ex1 = o.sent && o.sent.length <= 90 ? o.sent : "";
+    return { tl: I.tl, rank: I.rank, w: o.lem, f: "", tr: firstM2(o.tr[lang()]), ex: ex1, ext: "" };
+  }
+  /* --- помощник: синоним или антоним к уже показанному слову (без перевода) --- */
+  const GS = { uk: { s: "Синонім", a: "Антонім" }, ru: { s: "Синоним", a: "Антоним" } };
+  const GSTOP = /^(что|чтобы|который|которая|свой|себя|очень|быть|этот|такой|когда|щоб|який|яка|своє|себе|дуже|бути|цей|такий|коли|кого|чего|чого|кому|кем|ким)$/;
+  const stems = s => new Set(String(s || "").toLowerCase().replace(/\([^)]*\)/g, " ").split(/[^a-zа-яёіїєґ’'-]+/).filter(x => x.length >= 4 && !GSTOP.test(x)).map(x => x.slice(0, 5)));
+  const near = (a, b) => { const A = stems(a); for (const x of stems(b)) if (A.has(x)) return true; return false };
+  async function gsPick() {
+    const lk = where().key === "lpart", I = lk ? await lkInfo() : null;
+    const hinted = lk ? seenGet("sd_lkw_" + I.slug).map(w => [I.tl, lkShow(w)]) : seenGet("sd_figw").map(s => s.split("|")).filter(a => a.length === 2);
+    const saidK = lk ? "sd_lks_" + I.slug : "sd_lks", said = new Set(seenGet(saidK)), hi = I ? Math.max(1, Math.round(I.rank)) : 3;
+    let list = hinted.filter(([tl, w]) => w && !said.has(tl + "|" + w.toLowerCase()));
+    if (Date.now() - (+(LS("sd_fig_at") || 0)) < 60000) list = list.slice(0, -1);      // только что подсказанное — не сразу
+    for (const [tl, w] of shuf(list).slice(0, 12)) {
+      const e = await wkGet(tl, w.toLowerCase()); if (!e || (!e.s && !e.a)) continue;
+      const lv = o => LVN[o[3]] || 9, fit = a => { const ok = a.filter(o => lv(o) <= hi + 1); return ok.length ? ok : a.filter(o => lv(o) <= hi + 2) };
+      let S = [];
+      if (e.s && e.s.length) { const own = I && I.list.find(x => lkKey(x.w) === w.toLowerCase()), r = own ? null : await trLook(w, tl, "").catch(() => null);
+        const tr = own ? { ru: own.tr, uk: own.tr } : r && r.tr; if (tr) S = fit(e.s.filter(o => o[0].toLowerCase() !== w.toLowerCase() && (near(o[1], tr.ru) || near(o[2], tr.uk)))) }
+      const A = e.a ? fit(e.a.filter(o => o[0].toLowerCase() !== w.toLowerCase())) : [];
+      const types = [S.length && "s", A.length && "a"].filter(Boolean); if (!types.length) continue;
+      const type = types[Math.floor(Math.random() * types.length)], arr = type === "s" ? S : A;
+      return { w, tl, type, o: arr[Math.floor(Math.random() * Math.min(3, arr.length))][0], saidK };
+    }
+    return null;
+  }
+  function gsShow(x) {
+    const t = GS[lang()], w = where(), who = WHO[(w.key || "").split("-")[0]] || WHO[w.sec] || "danya";
+    seenAdd(x.saidK, x.tl + "|" + x.w.toLowerCase()); LS("sd_gs_at", String(Date.now()));
+    g.innerHTML = `<div class="sg-bub syn"><button class="sg-x" title="${T[lang()].hide}">✕</button><i class="sg-sl">${x.type === "s" ? t.s : t.a}</i>` +
+      `<span class="sg-pair ${x.type}" lang="${x.tl}"><b>${escH(x.w)}</b><em>${x.type === "s" ? "≈" : "↔"}</em><b>${escH(x.o)}</b></span></div>` +
+      `<img class="sg-who jump" src="${SP(who, "talk")}" alt="" draggable="false">`;
+    g.classList.add("open");
+    g.querySelectorAll(".sg-pair b").forEach(b => b.onclick = () => playW(b.textContent, x.tl));
+    const bub = g.querySelector(".sg-bub.syn"), end = () => { clearInterval(tm); if (bub.isConnected) drawGuide(false) };
+    g.querySelector(".sg-x").onclick = end; g.querySelector(".sg-who").onclick = end;
+    let left = 12000; const tm = setInterval(() => { if (!bub.isConnected) return clearInterval(tm); if (g.matches(":hover")) return; left -= 500; if (left <= 0) end() }, 500);
+  }
+  async function gsTry(force) {             // уроки — через ≥ 75 с после героя, не чаще раза в 2,5 минуты
+    const w = where(); if (!w.key || !(TIPS[lang()][w.key] || []).length || exOn || figBusy || document.hidden || !ask.hidden) return false;
+    if (w.key === "hw" && document.querySelector(".hwstage")) return false;
+    const now = Date.now();
+    if (!force && (now - lastAct > 120000 || now - (+(LS("sd_fig_at") || 0)) < 75000 || now - (+(LS("sd_gs_at") || 0)) < 150000 || g.querySelector(".sg-bub.react,.sg-bub.exp,.sg-bub.syn"))) return false;
+    const x = await gsPick(); if (!x || figBusy || exOn) return false;
+    gsShow(x); return true;
   }
   /* --- облачко по уровню --- */
   const FT = { uk: { a1: "Слово уроку ✨", a2: "Пам’ятаєш?", show: "👁 переклад", ex: "приклад" }, ru: { a1: "Слово урока ✨", a2: "Помнишь?", show: "👁 перевод", ex: "пример" } };
@@ -1095,8 +1210,9 @@
   async function figVisit(force) {
     const lk = where().key === "lpart";
     if (figBusy || document.hidden || (!force && Date.now() - lastAct > (lk ? 600000 : 120000)) || !ask.hidden || document.querySelector(".sxp:not([hidden]),.sacc:not([hidden]) .sacc-box") || document.documentElement.classList.contains("sd-printing")) return false;
-    let x = lk && await lkPick(); if (!x) { x = await figWord(); const D = lk && await lkWords(); if (x && D) x.rank = D.rank }
-    if (!x) return false;
+    if (!force && Date.now() - (+(LS("sd_gs_at") || 0)) < 30000) return false;            // помощник только что говорил — не перебиваем
+    const x = lk ? await lkPick() : await figWord();      // на уроке — только по правилам урока (нет подходящего нового слова — не приходим)
+    if (!x || figBusy) return false;
     figBusy = true; LS("sd_fig_at", String(Date.now())); if (g.classList.contains("open")) drawGuide(false);     // подсказку помощника сворачиваем — не спорят
     const xm = hatsOn(), sp = xm ? "sp_x" : "sp", who = FIG.who[Math.floor(Math.random() * FIG.who.length)], src = f => `${BASE}words/img/loc/${sp}/${who}_${f}.webp`;
     const narrow = innerWidth < 640, side = Math.random() < .5 ? "L" : "R", low = narrow || Math.random() < .4;      // низко — у нижнего края, там можно уйти «через» экран
@@ -1134,9 +1250,11 @@
     const tick = async () => { const lk = where().key === "lpart", last = +(LS("sd_fig_at") || 0);
       if (lk) { if (Date.now() - Math.max(last, figOpen - 120000) >= 180000) await figVisit() }
       else { const gap = 240000 + (last % 60000); if (!last) LS("sd_fig_at", String(Date.now() - 150000)); else if (Date.now() - last >= gap) await figVisit() }
+      await gsTry().catch(() => false);
       setTimeout(tick, lk ? 10000 : 20000) };
     setTimeout(tick, 10000);
     window.siteFig = () => figVisit(true);            // для проверки: siteFig()
+    window.siteSyn = () => gsTry(true);               // для проверки: siteSyn()
   }
   /* ---- ✏️ Блокнот и 📝 Заметки ----
      Блокнот — небольшое поле под шапкой (кнопка-карандаш в шапке): писать самому или вставить скопированное; выделенный на странице текст — кнопкой «Вставить выделенное».
