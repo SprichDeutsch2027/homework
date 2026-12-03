@@ -130,10 +130,10 @@ function scAnim(a) {
   const dot = (x, y, c, cls, dl) => `<circle class="${cls}" style="--d:${dl}s" cx="${x}" cy="${y}" r="13" fill="${c}"/>`;
   const num = (x, y, t, dl, sz, col) => `<text class="sa-pop" style="--d:${dl}s" x="${x}" y="${y}" text-anchor="middle" font-size="${sz || 18}" font-weight="700" fill="${col || "#1C2238"}">${t}</text>`;
   if (a.k === "objs") {
-    const n = a.a + a.b, gap = a.b ? 22 : 0, W = Math.max(300, n * 34 + gap + 30), x0 = (W - (n * 34 + gap)) / 2 + 17, f = a.icon === "dot" ? dot : apple;
+    const n = a.a + a.b, gap = a.b ? 22 : 0, W = Math.max(300, n * 34 + gap + 30), x0 = (W - (n * 34 + gap)) / 2 + 17, f = /^dot/.test(a.icon || "") ? dot : apple;
     let s = "";
     for (let k = 0; k < n; k++) { const sec = k >= a.a, x = x0 + k * 34 + (sec ? gap : 0);
-      s += f(x, 52, sec ? (a.icon === "dot" ? "#F08C00" : "#e8590c") : (a.icon === "dot" ? "#1971c2" : "#e03131"), sec ? "sa-in" : "sa-pop", sec ? .5 + (k - a.a) * .25 : k * .12);
+      s += f(x, 52, sec ? (a.icon === "dot2" ? "#1971c2" : a.icon === "dot" ? "#F08C00" : "#e8590c") : (a.icon === "dot2" ? "#e03131" : a.icon === "dot" ? "#1971c2" : "#e03131"), sec ? "sa-in" : "sa-pop", sec ? .5 + (k - a.a) * .25 : k * .12);
       if (a.count) s += num(x, 98, k + 1, 1.2 + k * .45) }
     return svg(W, 110, s);
   }
@@ -148,11 +148,13 @@ function scAnim(a) {
   if (a.k === "line") {
     const mx = a.max || 10, W = 360, x = v => 20 + v * (320 / mx);
     let s = `<path d="M10 70H350" stroke="#1C2238" stroke-width="2.5"/>`;
-    for (let v = 0; v <= mx; v++) s += `<path d="M${x(v)} 63v14" stroke="#1C2238" stroke-width="2"/><text x="${x(v)}" y="97" text-anchor="middle" font-size="15" fill="${v === a.from ? "#1971c2" : v === a.from + a.hop ? "#2b8a3e" : "#636A82"}" font-weight="${v === a.from || v === a.from + a.hop ? 700 : 400}">${v}</text>`;
+    const hop = a.hop || 0, end = a.from + hop, sg = hop < 0 ? -1 : 1, mk = a.mark || [];
+    for (let v = 0; v <= mx; v++) s += `<path d="M${x(v)} 63v14" stroke="#1C2238" stroke-width="2"/><text x="${x(v)}" y="97" text-anchor="middle" font-size="15" fill="${v === a.from ? "#1971c2" : (hop && v === end) || mk.includes(v) ? (mk.includes(v) ? "#F08C00" : "#2b8a3e") : "#636A82"}" font-weight="${v === a.from || (hop && v === end) || mk.includes(v) ? 700 : 400}">${v}</text>`;
     s += `<circle cx="${x(a.from)}" cy="70" r="7" fill="#1971c2"/>`;
-    for (let k = 0; k < a.hop; k++) { const x1 = x(a.from + k), x2 = x(a.from + k + 1);
-      s += `<path class="sa-draw" style="--d:${.4 + k * .6}s" d="M${x1} 64Q${(x1 + x2) / 2} ${28} ${x2} 64" stroke="#F08C00" stroke-width="3" fill="none" stroke-linecap="round" pathLength="1"/>` + num((x1 + x2) / 2, 36, "+1", .5 + k * .6, 13, "#F08C00") }
-    s += `<circle class="sa-pop" style="--d:${.4 + a.hop * .6}s" cx="${x(a.from + a.hop)}" cy="70" r="8" fill="#2b8a3e"/>`;
+    mk.forEach((v, k) => { s += `<circle class="sa-pop" style="--d:${.5 + k * .4}s" cx="${x(v)}" cy="70" r="7" fill="#F08C00"/>` });
+    for (let k = 0; k < Math.abs(hop); k++) { const x1 = x(a.from + sg * k), x2 = x(a.from + sg * (k + 1));
+      s += `<path class="sa-draw" style="--d:${.4 + k * .6}s" d="M${x1} 64Q${(x1 + x2) / 2} ${28} ${x2} 64" stroke="#F08C00" stroke-width="3" fill="none" stroke-linecap="round" pathLength="1"/>` + num((x1 + x2) / 2, 36, sg > 0 ? "+1" : "−1", .5 + k * .6, 13, "#F08C00") }
+    if (hop) s += `<circle class="sa-pop" style="--d:${.4 + Math.abs(hop) * .6}s" cx="${x(end)}" cy="70" r="8" fill="#2b8a3e"/>`;
     return svg(W, 110, s);
   }
   if (a.k === "frame") {
@@ -176,6 +178,54 @@ function scAnim(a) {
       `<path class="sa-draw" style="--d:.4s" d="M70 62Q90 88 112 62" stroke="#F08C00" stroke-width="2.5" fill="none" pathLength="1" marker-end="url(#sa-ar)"/>` +
       `<defs><marker id="sa-ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F08C00"/></marker></defs>` +
       num(160, 48, "=", .6, 30, "#DC3F5B") + num(160, 98, `= ${a.a + a.b}`, 1.4, 22, "#2b8a3e"));
+  }
+  if (a.k === "digit") {
+    let s = num(90, 82, a.n, 0, 72, "#1C2238") + (a.w ? num(90, 104, a.w, .3, 16, "#B87500") : "");
+    if (!a.n) s += `<ellipse class="sa-pop" style="--d:.5s" cx="240" cy="62" rx="62" ry="18" fill="#fff" stroke="#636A82" stroke-width="2.5"/>`;
+    for (let k = 0; k < a.n; k++) s += dot(190 + (k % 5) * 26, 44 + Math.floor(k / 5) * 30, "#1971c2", "sa-pop", .4 + k * .2).replace('r="13"', 'r="11"');
+    return svg(340, 112, s);
+  }
+  if (a.k === "cmp") {
+    const col = (n, x0, c, d0) => { let s = ""; for (let k = 0; k < n; k++) s += dot(x0 + (k % 2) * 28, 18 + Math.floor(k / 2) * 26, c, "sa-pop", d0 + k * .1).replace('r="13"', 'r="11"'); return s };
+    const H = 18 + Math.ceil(Math.max(a.a, a.b) / 2) * 26 + 34;
+    let s = col(a.a, 70, "#1971c2", 0) + col(a.b, 250, "#F08C00", .4) + num(84, H - 6, a.a, .8, 24) + num(264, H - 6, a.b, .9, 24);
+    if (a.sign && !a.croc) s += num(174, H / 2 + 12, a.sign, 1.3, 48, "#DC3F5B");
+    if (a.croc) {          // пасть крокодила открыта к большему числу
+      const op = a.sign === "<" ? 1 : -1, tx = 174 - op * 26, ox = 174 + op * 30, cy = H / 2 - 6;
+      let t = ""; for (let k = 1; k <= 3; k++) { const f = k / 4, xu = tx + (ox - tx) * f, yu = cy - 26 * f, yl = cy + 26 * f;
+        t += `<path d="M${xu - 4} ${yu + 1}l4 7l4 -7z" fill="#fff"/><path d="M${xu - 4} ${yl - 1}l4 -7l4 7z" fill="#fff"/>` }
+      s += `<g class="sa-pop" style="--d:1.3s"><path d="M${ox} ${cy - 28}L${tx} ${cy}L${ox} ${cy + 28}" fill="none" stroke="#2b8a3e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>${t}` +
+        `<circle cx="${tx + op * 12}" cy="${cy - 18}" r="6" fill="#fff" stroke="#2b8a3e" stroke-width="2"/><circle cx="${tx + op * 13}" cy="${cy - 18}" r="2.5" fill="#1C2238"/></g>` }
+    return svg(350, H, s);
+  }
+  if (a.k === "house") {
+    const rows = a.rows || [], W = 240, H = 70 + Math.max(1, rows.length) * 34 + 6;
+    let s = `<path class="sa-pop" d="M60 64L120 14L180 64Z" fill="#FBF1D9" stroke="#B87500" stroke-width="3" stroke-linejoin="round"/>` + num(120, 54, a.n, .2, 26, "#B87500");
+    s += `<rect x="62" y="64" width="116" height="${Math.max(1, rows.length) * 34}" fill="#fff" stroke="#B87500" stroke-width="3"/><path d="M120 64v${Math.max(1, rows.length) * 34}" stroke="#B87500" stroke-width="2"/>`;
+    rows.forEach((r, k) => { const y = 64 + k * 34; if (k) s += `<path d="M62 ${y}h116" stroke="#B87500" stroke-width="2"/>`;
+      s += num(91, y + 25, r[0], .6 + k * .5, 22, "#1971c2") + num(149, y + 25, r[1], .8 + k * .5, 22, r[1] === "?" ? "#DC3F5B" : "#F08C00") });
+    return svg(W, H, s);
+  }
+  if (a.k === "take") {
+    const n = a.a, W = Math.max(300, n * 34 + 30), x0 = (W - n * 34) / 2 + 17; let s = "";
+    for (let k = 0; k < n; k++) { const x = x0 + k * 34, gone = k >= n - a.b;
+      s += gone ? `<g class="sa-out" style="--d:${.6 + (k - n + a.b) * .25}s">${apple(x, 52, "#e03131", "", 0)}</g><path class="sa-draw" style="--d:${.6 + (k - n + a.b) * .25}s" d="M${x - 15} 37l30 30" stroke="#1C2238" stroke-width="3" pathLength="1"/>`
+        : apple(x, 52, "#e03131", "sa-pop", k * .08);
+      if (a.count && !gone) s += num(x, 98, k + 1, 1.6 + k * .4) }
+    return svg(W, 110, s);
+  }
+  if (a.k === "rev") {
+    const c = a.a + a.b, L = a.fam ? [`${a.a} + ${a.b} = ${c}`, `${a.b} + ${a.a} = ${c}`, `${c} − ${a.b} = ${a.a}`, `${c} − ${a.a} = ${a.b}`] : [`${a.a} + ${a.b} = ${c}`, `${c} − ${a.b} = ${a.a}`];
+    let s = L.map((t, k) => num(a.fam ? 90 + (k % 2) * 160 : 170, a.fam ? 36 + Math.floor(k / 2) * 46 : 36 + k * 56, t, k * .7, 26, k >= L.length / 2 ? "#e8590c" : "#1971c2")).join("");
+    if (!a.fam) s += `<path class="sa-draw" style="--d:.5s" d="M262 30q34 26 0 52" stroke="#F08C00" stroke-width="3" fill="none" pathLength="1" marker-end="url(#sa-ar2)"/><defs><marker id="sa-ar2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F08C00"/></marker></defs>`;
+    return svg(340, a.fam ? 110 : 112, s);
+  }
+  if (a.k === "half") {
+    const h = Math.ceil(a.n / 2), W = 340; let s = `<path class="sa-draw" style="--d:.6s" d="M170 8V102" stroke="${a.mirror ? "#0B8FD0" : "#DC3F5B"}" stroke-width="${a.mirror ? 6 : 3}" ${a.mirror ? "" : 'stroke-dasharray="6 5"'} pathLength="1"/>`;
+    for (let k = 0; k < a.n; k++) { const left = k < h, j = left ? k : k - h, x = left ? 150 - (j % 3) * 30 : 190 + (j % 3) * 30, y = 30 + Math.floor(j / 3) * 30;
+      s += dot(x, y, left ? "#1971c2" : (a.mirror ? "#74c0fc" : "#F08C00"), left ? "sa-pop" : "sa-in", left ? k * .1 : 1 + j * .15).replace('r="13"', 'r="11"') }
+    s += num(105, 104, h, 1.8, 18, "#1971c2") + num(235, 104, a.n - h, 1.9, 18, a.mirror ? "#0B8FD0" : "#F08C00");
+    return svg(W, 112, s);
   }
   return "";
 }

@@ -726,6 +726,9 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
   `words` [[слово, ru, uk]], `quiz` [{`q`, `opts`, `ok`, `why` {ru,uk}, `anim`?}]. В `map.json` у темы — `"ready": true` (строка в списке становится ссылкой).
   Анимации — `scAnim`: `objs` (яблоки/точки a + b, `count`), `eq` (пример, `mark` — подписи Aufgabe/Ergebnis), `line` (числовая прямая, прыжки +1),
   `frame` (рамка-десятка: `n`, `ghost`, `fill`, `out`), `bond` (разбиение числа), `swap` (перестановка). Лучший результат — `localStorage school_done_<язык>`.
+  Темы собирает `tools/school/sc.py` (`S`, `Q`, `topic` — пишет JSON, ставит ready, проверяет буквы ru/uk и варианты); содержание — `tools/school/<tl><класс>_<предмет>.py`
+  (`de1_mathe.py`: zahlen10, vergleichen, zerlegen, minus10, tausch, verdoppeln). Ещё анимации: `digit`, `cmp` (`sign`, `croc` — пасть крокодила), `house` (Zahlenhaus, `rows`),
+  `take` (забрали b из a), `rev` (Umkehraufgabe, `fam` — семейка из 4 примеров), `half` (половина, `mirror` — зеркало), `line` с `mark` и отрицательным `hop`.
   Пилоты: DE Mathe 1 `plus10`, US Math 1 `strategies`. Озвучка — `grSpeak` (нейрозаписей для фраз Школы ещё нет → голос браузера; добавить через tools/voice).
 
 ## 33. Голос (Sprich-Stimme), шаг Г1 (а): обученная модель чтения — буквы → звуки (03.12, первые веса)

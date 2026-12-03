@@ -870,3 +870,5 @@ b.dif{color:#d32f2f;text-decoration:underline;text-decoration-thickness:2px;text
 @media(prefers-reduced-motion:reduce){.sa .sa-pop,.sa .sa-in,.sa .sa-draw{animation:none;stroke-dashoffset:0}}
 .schelp[hidden]{display:none}
 .sctops li.ready a>span{display:flex;flex-direction:column}
+.sa .sa-out{animation:saOut .6s ease forwards;animation-delay:var(--d,0s);transform-box:fill-box}
+@keyframes saOut{to{opacity:.18;transform:translateY(-8px)}}
