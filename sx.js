@@ -377,7 +377,7 @@
   }
   /* перевод по правилам Sprich-Kern (kerntr.js, шаг 7, HANDOFF 38): разбор parse.js → русский порядок, падежи, время → формы morph.js;
      слова — tr2 + выбор по корпусам (words/data/kerntr), имена — из памяти переводов; украинский — ruuk.js */
-  let ktP = null; const ktGet = () => ktP || (ktP = script("kerntr.js?v=3", "sdKernTr"));
+  let ktP = null; const ktGet = () => ktP || (ktP = script("kerntr.js?v=4", "sdKernTr"));
   const ktC = {};
   async function kttr(text, tl) {
     const k = L() + "|" + tl + "|" + text; if (k in ktC) return ktC[k];
@@ -387,8 +387,8 @@
       const env = { P, M, load: X.moLoad, tload: (t, f) => getJ("words/data/tr2/" + t + "/" + f + ".json"), kload: (t, f) => getJ("words/data/kerntr/" + t + "/" + f + ".json"),
         name: TM && te && !te.off ? (t, w) => TM.name(te, t, w) : null };
       if (L() === "uk" && te && te.ruuk) env.ruuk = te.ruuk;
-      // ручная проверка 03.12 (сессия 2, HANDOFF 41): короткие (≤ 5 слов) — 72 % (test) / 79 % (dev) верных, все — 52 %; показываем только короткие и без незнакомых слов
-      if (String(text).split(/\s+/).filter(w => /\p{L}/u.test(w)).length > 5) return null;
+      // ручная проверка (HANDOFF 41–43): до 5 слов — 80–87 % верных, 6–8 слов — 75 % (сессия 4, dev seed 97); длиннее — ниже; показываем до 8 слов и без незнакомых слов
+      if (String(text).split(/\s+/).filter(w => /\p{L}/u.test(w)).length > 8) return null;
       const r = await K.translate(text, tl, env).catch(() => null); if (!r || !r.ru || r.unk.length) return null;
       const x = L() === "uk" ? r.uk : r.ru; return x ? { x } : null })();
   }

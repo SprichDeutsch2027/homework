@@ -15,8 +15,8 @@ const r = await sdKernTr.translate("Am Wochenende fahre ich mit meiner Schwester
 // r.ru = "На выходных я еду со своей сестрой в Берлин.", r.uk, r.unk = [незнакомые слова], r.how = "rule" | "phrase"
 ```
 
-На сайте (`sx.js?v=12`, `kttr`, `kerntr.js?v=3`): «Структура» / «Варіанти» / Блокнот — переводчик браузера → память переводов (точное совпадение) → **перевод по правилам**
-с подписью «перевод по правилам Sprich-Kern — может быть неточным». Пока только для предложений до 5 слов без незнакомых слов (ручная проверка 03.12, сессия 3: короткие — 80 % test / 84–87 % на новых выборках dev; 6–8 слов — 62 %, поэтому порог не поднят).
+На сайте (`sx.js?v=13`, `kttr`, `kerntr.js?v=4`): «Структура» / «Варіанти» / Блокнот — переводчик браузера → память переводов (точное совпадение) → **перевод по правилам**
+с подписью «перевод по правилам Sprich-Kern — может быть неточным». Только для предложений **до 8 слов** без незнакомых слов (ручная проверка: до 5 слов — 80–87 %, сессия 3; 6–8 слов — 75 % на новой выборке dev, сессия 4).
 
 ## Как устроено
 
@@ -167,3 +167,45 @@ dev seed 43 — 55 % (до 5 слов 72 %), dev seed 47 — 48 % (до 5 сло
 Частые ошибки 6–8 слов (seed 73): незнакомые сложные слова (Sanitärbereich, Endspurt, Speicherplatz → «площадь»), обороты (count me in, stiff neck, nicht einmal, danke der Nachfrage, einholen),
 предлоги с местом (at the counter → у стойки, zu jedem Text → к каждому тексту, an der Universität), объект-первым с подлежащим после вспомогательного глагола («Ihren Pullover hat deine Schwester …»),
 вложенные nmod теряются («anyone in your family»), английские имена в роли родства (Grandma Gisela, Aunt Lisa), «each other», «right now».
+
+## Сессия 4 (03.12): 6–8 слов до 75 %, порог на сайте — 8 слов
+
+Правки по трём новым выборкам dev 6–8 слов (seed 83 — до правок, seed 89 — середина, seed 97 — контрольная) и по ошибкам seed 73; контрольные `kt_cases.tsv` 199 → **280**, все совпадают.
+
+- **Незнакомые сложные слова**: первая часть → прилагательное (`CPRE`: Sanitärbereich → санитарная зона, Notfallkontakt → экстренный контакт, Textnachrichten → текстовые сообщения, Falschparken → неправильная парковка, Endspurt → финальный рывок),
+  последняя часть, где первое значение tr2 не годится (`CLAST`: -platz → место, -bereich → зона, -gegend → район); названия улиц (-straße, -gasse, -allee) — имя (Lindenstraße → Линденштрассе); отглагольные (Parken, Wichteln) — ед. ч.
+- **Предлоги и управление**: at / an + стойка, стол, дверь, собор → «у» (at the counter → у стойки, am Dom → у собора); outside / near + сущ. → у / около; on + транспорт → в (on this bus → в этом автобусе);
+  zu + не-место без глагола движения → к + дат. (Zu jedem Text → К каждому тексту); an der Universität → в; für + zahlen / danke / Bußgeld → за; with cash → наличными; talk to → с; count on → на + вин.; for + событие → на (for the picnic);
+  von + местоимение → от; nach + срок → через; Geldautomat → в банкомате; sagen zu + лицо → дательный; «hier / gleich / auch / nur» перед предлогом — к своей группе («здесь, в подвале», «сразу за ресепшеном», «и на выходных»).
+- **Порядок и разбор** (`fixTree`): «Im Wohnzimmer ist ein Sofa» / «Heute ist an der Passkontrolle eine Schlange» — сказуемое — место, порядок как в исходном (`cl.locInv`: «В гостиной диван»);
+  «An den Feiertagen ist dein Mitbewohner allein» / «Dein Mitbewohner ist an den Feiertagen allein» — сказуемое — прилагательное в конце; подлежащее по числу глагола — и со вспомогательным («Die Kinder hat der Lehrer gelobt» → «Детей хвалил учитель»);
+  «Am Freitag essen alle Pizza» (alle — подлежащее); «oder weckt dich Musik?» (местоимение в вин. п. не подлежащее); «…, wissen Sie, wo der Eingang ist?» (придаточное с W-словом собирается); «Was ist deine Telefonnummer?» → «Какой твой номер телефона?»;
+  «he does math» (do — сказуемое), «each other» → друг друга / друг другу / друг с другом, «right now» → прямо сейчас, «outside the cinema», «talking to café workers», «speak slower» (сравнительная наречия);
+  Entschuldigung / Sorry / Excuse me в начале → «Извините,»; kin-титулы (Aunt Lisa, Oma Gisela, Grandma → тётя Лиза, бабушка Гизела, бабушка); «Du siehst aus wie …» (aus — приставка); «Dann schreib mir später» (повелительное без подлежащего, mir не теряется);
+  «wann Olena und Sami zusammen lernen» (VVINF с подлежащим — личная форма); «kälter als heute» → «чем»; «geboren und aufgewachsen» → «родился и вырос» (время у однородного причастия).
+- **Обороты**: nicht einmal / not even → даже не (сов. вид в прошедшем); nicht mehr + прил. → уже не, «nicht mehr hier» → «больше нет»; am wichtigsten / am besten / am liebsten → важнее / лучше / больше всего;
+  etwas / nichts + Neues → что-то / ничего нового; «…, okay?» / «…, oder?» / «…, danke der Nachfrage» → «…, ладно?» / «…, да?» / «…, спасибо, что спросили»; «Beim nächsten Mal» → в следующий раз; this morning → сегодня утром;
+  stiff neck, headaches → у меня затекла шея / болит голова; «I'd like you to meet Maya» → «Познакомься, это Майя»; «It's a pleasure to meet you too»; «what's your mom's phone number» → «какой номер телефона твоей мамы» ('s → род. п.);
+  «a relative of mine» → мой родственник; «you've got» → у тебя есть; «Friday works for me» → пятница мне подходит; look / aussehen + прил. → выглядеть + тв. п. («выглядит красной и опухшей»); kommen aus / woher + неодуш. → происходить; kommen aus dem Haus → выходить;
+  damit / dabei / dafür (местоименные наречия, `PAVM`) → с этим / с собой / зато; цитата в кавычках остаётся как есть («Good afternoon»); «Berichten Sie: Was …?» — две части через двоеточие.
+- **Формы**: числительные и «много / несколько» в косвенных падежах (в трёх фирмах, со многими парками, во многих городах); «свой» не в именительном («Она её сестра», «как твоя мама»); однородные прилагательные (чёрный или зелёный чай);
+  lang → длинный / долгий по существительному; allein → один / одна (сказуемое, жить) или сам (делать); «Sie … sie» → «они» («Sie wohnen in Hamburg, weil sie dort arbeiten»); «ihr» при другом подлежащем — «ей».
+- **Значение** (`SENSE` теперь может иметь несколько записей на слово): laufen + Drucker → работать, waschen + Pullover → стирать, besuchen + Klasse → посещать, Flug + ausfallen → рейс, Tasche + Hände → карман, holen + Geldautomat → снимать, work + Friday → подходить;
+  `LEX`: Mathe, Rezeption → ресепшен, Kondition → выносливость, Dom → собор, Zeitzone, Wohnungsnot, Wunschliste, Mietspiegel, Einbahnstraße, Hauptsaison → высокий сезон, montags → по понедельникам, hang out → отдыхать, rush hour → час пик.
+- Исправлена ошибка в цикле `while (…) nx = W.find(y => y.i === ++j)` (счётчик увеличивался на каждом элементе).
+
+## Замер 03.12, сессия 4
+
+| | sx dev | sx **test** | Tatoeba **test** |
+|---|---|---|---|
+| DE: chrF ru (uk) | | 69,9 → **70,6** (64,1) | 58,6 → **58,9** |
+| EN: chrF ru (uk) | | 59,1 → **59,7** (55,2) | 51,9 → **52,1** |
+| de + en | 73,2 → **76,1** | | |
+
+Память + правила (`--tm`): sx test 66,6 → 67,2. Tatoeba test пересобран `kt_tato.py` (выгрузка Tatoeba 03.12; «было» — код сессии 3 на той же выгрузке).
+**Ручная проверка** (`tools/kerntr/kt_judged4.json`, 400 оценок): 6–8 слов, dev, каждый раз новая выборка без уже оценённых предложений — seed 83 — **51 %** (до правок), seed 89 — **66 %**, **seed 97 — 75 %** (DE 65 / 82, EN 10 / 18) →
+**порог на сайте поднят до 8 слов**; те же 100 test (seed 31) — 58 → **60 %** (изменились 8 переводов).
+Осторожно: в эталонах sx много близких вариантов одного предложения (так устроены «Варианты»), поэтому новые выборки dev похожи на уже исправленные; английский 6–8 слов слабее немецкого.
+
+Частые ошибки, которые остались (seed 97): эллипсис («Er wohnt in Berlin, sie in Wien», «…, but you're not»), дательный в начале предложения («Seiner Familie kann man …»), сложные слова из двух существительных (Schlüsselübergabe → передача ключей),
+«Kann ich bitte einen Kaffee haben?» → «Можно мне кофе?», «turned eighty», «one-way ticket», erreichen (дозвониться до), «the only language I speak» (относительное без местоимения).
