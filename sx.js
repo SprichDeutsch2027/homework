@@ -377,7 +377,7 @@
   }
   /* перевод по правилам Sprich-Kern (kerntr.js, шаг 7, HANDOFF 38): разбор parse.js → русский порядок, падежи, время → формы morph.js;
      слова — tr2 + выбор по корпусам (words/data/kerntr), имена — из памяти переводов; украинский — ruuk.js */
-  let ktP = null; const ktGet = () => ktP || (ktP = script("kerntr.js?v=2", "sdKernTr"));
+  let ktP = null; const ktGet = () => ktP || (ktP = script("kerntr.js?v=3", "sdKernTr"));
   const ktC = {};
   async function kttr(text, tl) {
     const k = L() + "|" + tl + "|" + text; if (k in ktC) return ktC[k];

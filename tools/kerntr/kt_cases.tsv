@@ -1,7 +1,7 @@
 # Контрольные переводы kerntr.js: язык <TAB> предложение <TAB> нужный перевод (точно). node tools/kerntr/kt_eval.js cases
 de	Am Wochenende fahre ich mit meiner Schwester nach Berlin.	На выходных я еду со своей сестрой в Берлин.
 de	Die Info, die du suchst, hängt im Flur.	Информация, которую ты ищешь, висит в коридоре.
-de	Drei Sprachen spricht Sofia.	На трёх языках София говорит.
+de	Drei Sprachen spricht Sofia.	На трёх языках говорит София.
 de	Sie wohnen in Hamburg.	Вы живёте в Гамбурге.
 de	Ich nehme Zucker.	Я возьму сахар.
 de	Ich kaufe Äpfel.	Я покупаю яблоки.
@@ -88,7 +88,7 @@ de	Dort ist es ziemlich kalt, weil es keine Heizung gibt.	Там довольн�
 de	Mein Schlafzimmer ist hell, weil es ein großes Fenster hat.	Моя спальня светлая, потому что у неё большое окно.
 de	Die Kommode ist alt, aber sie ist noch sehr schön.	Комод старый, но он ещё очень красивый.
 de	Am Montag und am Mittwoch hat er Fußball.	В понедельник и в среду у него футбол.
-de	Ich stamme aus Kyjiw, der Hauptstadt der Ukraine.	Я происхожу из Кийива, столицы Украины.
+de	Ich stamme aus Kyjiw, der Hauptstadt der Ukraine.	Я происхожу из Киева, столицы Украины.
 en	Your favorite café is closed today.	Твоё любимое кафе закрыто сегодня.
 en	He has soccer practice on Mondays and Wednesdays.	У него футбольная тренировка по понедельникам и средам.
 de	Ich werde bald nach Syrien fahren.	Я скоро поеду в Сирию.
@@ -121,3 +121,83 @@ en	I stayed home.	Я остался дома.
 en	Nice to meet you too!	Мне тоже приятно познакомиться!
 de	Ich frage, ob du oft Deutsch lernst.	Я спрашиваю, часто ли ты учишь немецкий.
 de	Wir treffen uns um Viertel vor acht.	Мы встречаемся без четверти восемь.
+# сессия 3 (03.12): выборка dev seed 61
+en	We get along well.	Мы хорошо ладим.
+en	Pay cash.	Заплати наличными.
+en	I bumped into the table.	Я налетел на стол.
+de	Nein, der ist von Paul.	Нет, он от Пауля.
+en	Pleased to meet you too!	Тоже рад познакомиться!
+en	It is empty.	Оно пустое.
+de	Es ist groß.	Оно большое.
+de	Es ist kalt.	Холодно.
+de	Ich spreche nur Deutsch.	Я говорю только по-немецки.
+de	Er kommt nur am Montag.	Он приходит только в понедельник.
+en	He is five years older.	Он на пять лет старше.
+de	Er ist fünf Jahre älter.	Он на пять лет старше.
+en	She's Ukrainian.	Она украинка.
+de	Er ist Ukrainer.	Он украинец.
+en	We don't need paper receipts.	Нам не нужны бумажные чеки.
+de	Diese Show lieben viele Zuschauer.	Это шоу любят многие зрители.
+de	Im Büro hängt der Kalender.	В офисе висит календарь.
+en	Please tap the button.	Нажми, пожалуйста, кнопку.
+de	Er lernt Mathe.	Он учит математику.
+de	Ich ziehe mich um.	Я переодеваюсь.
+de	Euer Café ist heute zu.	Сегодня ваше кафе закрыто.
+de	Er hat viel zu tun.	У него много дел.
+de	Ich bin in Berlin geboren.	Я родился в Берлине.
+de	Sie wurde 1990 in Kyjiw geboren.	Она родилась в 1990 году в Киеве.
+en	Your phone is dead.	Твой телефон разряжен.
+en	This coffee is decaf.	Этот кофе без кофеина.
+en	Where do you come from?	Откуда ты родом?
+en	I get a cappuccino.	Я возьму капучино.
+de	Ich spreche Ukrainisch und Russisch.	Я говорю по-украински и по-русски.
+en	I am called Sofia.	Меня зовут София.
+en	Is this ticket OK?	Этот билет в порядке?
+en	I did not go.	Я не пошёл.
+de	Kommst du zu mir?	Ты приходишь ко мне?
+en	We have lived here since 2015.	Мы живём здесь с 2015 года.
+en	I need a paper bag.	Мне нужен бумажный мешок.
+# сессия 3: выборка dev seed 67
+de	Was ist im Sprachcafé gratis?	Что бесплатно в кафе?
+en	I can't come tonight.	Я не могу прийти сегодня вечером.
+en	I won't come.	Я не приду.
+en	My neck hurts.	У меня болит шея.
+en	My head hurts a lot.	У меня сильно болит голова.
+de	Mein Kopf tut weh.	У меня болит голова.
+de	Tut dein Bauch weh?	У тебя болит живот?
+de	Was ist neu?	Что нового?
+de	Ich wünsche dir viel Glück!	Желаю тебе удачи!
+de	Die ist morgen fertig.	Она завтра готова.
+de	Jeden Sonntag kocht mein Stiefvater.	Каждое воскресенье готовит мой отчим.
+en	Do you offer free refills?	Ты предлагаешь бесплатные добавки?
+de	Mir sind die Finger kalt.	У меня пальцы холодные.
+de	Brauchen wir die alle?	Нам нужны они все?
+de	Ich werde nicht kommen.	Я не приду.
+de	Heute kommen sehr viele Leute zu uns.	Сегодня очень много людей приходит к нам.
+de	Ist das für dich okay?	Это нормально для тебя?
+# сессия 3: выборка dev seed 71 (6–8 слов)
+en	I'm afraid I won't be able to come tonight.	Боюсь, я не смогу прийти сегодня вечером.
+en	I'm afraid of dogs.	Я боюсь собак.
+en	She was afraid of the dark.	Она боялась темноты.
+de	Auf dem Cappuccino liegt eine dicke Schicht Milchschaum.	На капучино лежит толстый слой молочной пенки.
+de	Man kann seiner Familie eine Wunschliste geben.	Можно дать своей семье пожелание.
+de	Man muss hier nicht bezahlen.	Не нужно платить здесь.
+de	Erzähl von einer Person, die du oft besuchst.	Расскажи о человеке, которого ты часто навещаешь.
+de	In Großstädten gibt es zu wenige Wohnungen.	В крупных городах есть слишком мало квартир.
+en	Her father, who works in Hamburg, is Tom.	Её отец, который работает в Гамбурге, — Том.
+de	Was ist neu in der Bibliothek?	Что нового в библиотеке?
+de	Seit drei Jahren ist meine Oma verwitwet.	Уже три года моя бабушка вдова.
+de	Unser Flug ist gestrichen, wir fliegen erst morgen.	Наш полёт отменён, мы летим только завтра.
+de	Wer ist am Freitag im Dienst?	Кто в пятницу на дежурстве?
+de	Wissen Sie, wer am Freitag Dienst hat?	Вы знаете, кто в пятницу дежурит?
+de	Wann treffen sich Olena und Sami zum Lernen?	Когда встречаются Олена и Сами, чтобы учиться?
+de	Kannst du morgen für Lena einspringen?	Ты завтра можешь заменить Лену?
+en	I didn't go because I was tired.	Я не пошёл, потому что я устал.
+en	He is five years older than she is.	Он на пять лет старше, чем она.
+en	Your phone is out of battery.	Твой телефон разряжен.
+de	Heute ist die Premiere von dem neuen Stück.	Сегодня премьера нового спектакля.
+de	Die Band spielt heute im Park.	Группа сегодня играет в парке.
+de	Bei deinem Opa läuft ein Update.	У твоего дедушки идёт обновление.
+en	The band plays tonight.	Группа сегодня вечером играет.
+de	Der Umzugswagen steht schon vor der Tür.	Фургон уже стоит перед дверью.
+de	Ich weiß nicht, wer heute kommt.	Я не знаю, кто сегодня приходит.
