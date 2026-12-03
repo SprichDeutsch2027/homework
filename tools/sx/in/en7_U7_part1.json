@@ -1,0 +1,90 @@
+{
+ "tl": "en",
+ "items": [
+  {
+   "id": "en7_U7_part1_0",
+   "s": "Do you go to cafés?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en7_U7_part1_1",
+   "s": "Do you have a water bottle?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en7_U7_part1_2",
+   "s": "Do you like cookies?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en7_U7_part1_3",
+   "s": "Do you drink cola?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en7_U7_part1_4",
+   "s": "Do you like ice cream?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en7_U7_part1_5",
+   "s": "Do you drink green tea?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en7_U7_part1_6",
+   "s": "What is important to you in a café?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en7_U7_part1_7",
+   "s": "The café is new.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en7_U7_part1_8",
+   "s": "She writes it in a notebook.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en7_U7_part1_9",
+   "s": "Emily opens a new page.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en7_U7_part1_10",
+   "s": "She writes “Mrs.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en7_U7_part1_11",
+   "s": "Johnson” on it.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en7_U7_part1_12",
+   "s": "Who makes coffee in your family?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en7_U7_part1_13",
+   "s": "Which cup at home is yours?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en7_U7_part1_14",
+   "s": "What is your usual café order?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en7_U7_part1_15",
+   "s": "Which café table is your favorite?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en7_U7_part1_16",
+   "s": "Do your friends get large drinks?",
+   "src": "part1.html"
+  }
+ ]
+}
