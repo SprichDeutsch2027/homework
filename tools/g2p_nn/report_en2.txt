@@ -1,0 +1,9 @@
+
+=== EN · модель: шаг 12600, параметров 5.61 млн, 03.12 15:42 ===
+  скрытые слова словаря (2000), модель одна: верно 67.9 %; ударение 90.0 %; PER 8.3 %; 9.2 мс на слово (пакетом)
+  разложение Г0 + модель: верно 67.1 %; разложение 209 слов — верно 56.5 % (модель на них же 64.1 %); модель на остальных 1791 — 68.3 %
+  то же, засчитывая любое принятое чтение (все варианты Викисловаря/CMUdict): верно 75.5 %
+  длинные ≥ 9 букв (744): верно 60.8 %; PER 7.6 %
+  скрытые формы (2000): верно 75.0 %; PER 6.4 %
+  dev (случайные слова Викисловаря/CMUdict, 2000): верно 69.2 %; PER 9.0 %
+  ошибки: capybara [ˌkæpiˈbɛɹə] → [ˌkæpiˈbɑɹə]; sadism [ˈseɪdɪzəm] → [ˈsædɪzəm]; celluloid [ˈsɛləˌlɔɪd] → [ˈsɛljəˌlɔɪd]; Spaniard [ˈspænjɚd] → [ˈspeɪniˌɑɹd]; perestroika [ˌpɛɹəˈstɹɔɪkə] → [pɚɛˈstɹɔɪkə]; flower [ˈflaʊɚ] → [ˈfloʊɚ]; nudity [ˈnudɪti] → [ˈnudəti]; subatomic [ˌsʌbəˈtɑmɪk] → [ˌsubəˈtɑmɪk]; collider [kəˈlaɪdɚ] → [ˈkɑlɪdɚ]; hullabaloo [ˌhʌləbəˈlu] → [ˌhuləˈbɑloʊ]; login [ˈlɔˌɡɪn] → [ˈloʊɡɪn]; unsurprising [ənsɚˈpɹaɪzɪŋ] → [ənˈsɝˌpɹaɪzɪŋ]; echolocation [ˌɛkoʊloʊˈkeɪʃən] → [ɪˌkɑləˈkeɪʃən]; pint [ˈpaɪnt] → [ˈpɪnt]; troth [ˈtɹoʊθ] → [ˈtɹɔθ]; gaseous [ˈɡæsiəs] → [ˈɡeɪziəs]; nuptials [ˈnʌptʃəlz] → [ˈnʌpʃəlz]; Anglophone [ˈænɡləˌfoʊn] → [ˈæŋɡləˌfoʊn]; anatomically [ˌænəˈtɑməkli] → [ˌænəˈtɑmɪkli]; henceforth [ˈhɛnsˈfɔɹθ] → [ˈhɛnsˌfɔɹθ]; tobacco [təˈbæˌkoʊ] → [toʊˈbɑkoʊ]; caliber [ˈkæləbɚ] → [ˈkælɪbɚ]; enthusiastic [ɪnˌθuziˈæstɪk] → [ɛnˌθuziˈæstɪk]; fortuitous [fɔɹˈtuɪtəs] → [fɔɹˈtuətəs]; oleander [ˈoʊliˌændɚ] → [ˈoʊliəndɚ]

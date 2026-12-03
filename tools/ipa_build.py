@@ -183,7 +183,8 @@ def main():
                     if kk in B: vals = [clean(B[kk][0])]; how = "wikt_en"; break
             if not vals:
                 ipa, how = g2p.word(w)
-                if NN and (not ipa or how == "rules" or (how == "comp" and NN_OVER_COMP[tl])):
+                over = NN_OVER_COMP[tl] is True or (NN_OVER_COMP[tl] == "lemmas" and e is not None)
+                if NN and (not ipa or how == "rules" or (how == "comp" and over)):
                     p = nn_cache.get(w) or NN.words([w])[0]
                     if p: ipa, how = display(tl, p), "nn"
                 if not ipa: src["нет"] += 1; (srcL.update(["нет " + e[1]]) if e else None); continue
@@ -231,7 +232,9 @@ def real_alt(tl, w, x, m, CMU):
 CMU_V = {}
 
 # модель чтения (Г1, tools/g2p_nn): words/data/g2p/<язык>_enc.onnx и _dec.onnx; нет файлов или NO_NN=1 — как в Г0 (правила)
-NN_OVER_COMP = {"de": True, "en": False}     # True — модель и вместо разложения на части (выбор по замеру tools/g2p_nn/eval.py)
+# True — модель и вместо разложения на части; "lemmas" — только у слов словаря, формы (основа известна) — разложением. Выбор по замерам 03.12:
+# DE — модель на разложимых словах 92,7 % против 83,8 %, на формах 92,5 % против 90,7 %; EN — на словах 64,1 % против 56,5 %, на формах 75 % против 81,5 %.
+NN_OVER_COMP = {"de": True, "en": "lemmas"}
 def load_nn(tl):
     if os.environ.get("NO_NN") == "1": return None
     sys.path.insert(0, os.path.join(HERE, "g2p_nn"))
