@@ -229,7 +229,7 @@
       lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=27"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=28"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
     l.onload = () => { fitBar(); crBar() }; document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -1561,10 +1561,13 @@
       try { if (String(u) === C0.endpoint && o && typeof o.body === "string" && o.body.includes('"sid"')) {
         const p = JSON.parse(o.body), ac = accGet();
         const sc = ["v1", "v2", "g1", "g2"].map(k => p[k]).filter(Boolean).join(" · ");
-        lpHwDone(file, sc);                                                               // 📌 домашка сдана — и без входа
+        /* «вся домашка»: каждый раздел проверен (счёт «N/M», не «не проверено»), каждое письменное задание — от 3 слов */
+        const full = ["v1", "v2", "g1", "g2"].every(k => p[k] == null || /^\d+\s*\/\s*\d+$/.test(String(p[k]).trim())) &&
+          Object.keys(p).filter(k => /^t\d+$/.test(k)).every(k => String(p[k] || "").trim().split(/\s+/).filter(Boolean).length >= 3);
+        lpHwDone(file, sc, full);                                                         // 📌 домашка сдана — и без входа
         if (ac) { p.acc_tok = ac.tok; if (ac.nick) p.name = ac.nick; o = Object.assign({}, o, { body: JSON.stringify(p) });     // результат — под ником учётной записи
           const L = lessonsDone();
-          L[id] = { id, file, title: p.lesson || document.title, score: sc, date: new Date().toLocaleDateString(lang() === "ru" ? "ru-RU" : "uk-UA"), at: Date.now() };
+          L[id] = { id, file, full, title: p.lesson || document.title, score: sc, date: new Date().toLocaleDateString(lang() === "ru" ? "ru-RU" : "uk-UA"), at: Date.now() };
           LS("sd_lessons", JSON.stringify(L)); accPut("lessons", L) }
         const right = ["v1", "v2", "g1", "g2"].map(k => +(String(p[k] || "").match(/^(\d+)\s*\//) || [0, 0])[1]).reduce((x, y) => x + y, 0);
         ptsAdd("hw:" + id, 5 + right, p.lesson || document.title) }      // ⭐ домашний тест: 5 + верные ответы (раз на тест)
@@ -1690,11 +1693,19 @@
           done: "✓ Готово", mine: "Мій варіант теж правильний", right: "Правильно:", sample: "Зразок:", ok: n => `Правильно ${n}`, pts: n => `+${n} ⭐`, empty: n => `Порожніх полів: ${n} — натисни ще раз, щоб перевірити`,
           gram: "📚 Граматика завдання", facets: "Грані правила", rule: "Правило", drill: "💪 Тренування", blitz: "⚡ Бліц", here: "У цьому завданні", case: "велика / мала літера", typo: "майже — описка", write: "Напиши відповідь…", saved: "збережено",
           close: "Закрити", next: "Далі →", res: (a, n) => `Правильно ${a} з ${n}`, bsub: "60 секунд: правильно чи з помилкою?", bstart: "Почати", bok: "Правильно ✓", bno: "Помилка ✗",
+          key: "Ключ", keyT: "Відповіді до вправи — після домашки", keyNeed: "Увійди: ключі до вправ відкриваються зареєстрованим учням після домашки",
+          lockT: "🔒 Ключі відкриються після домашки", lockP: "Відповіді та зразки до вправ цього уроку відкриються, щойно ти здаси домашку — усі розділи.", lockGo: "📝 До домашки",
+          lockNo: "Домашку до цього уроку ще не опубліковано.", lockPart: "Домашку здано не повністю — доробиш усі розділи, і ключі відкриються.", lockShort: "🔒 відповіді — після домашки",
+          xLock: "🔒 Додаткові вправи відкриються після домашки", xNeed: "Увійди — додаткові вправи відкриваються зареєстрованим учням після домашки", xP: "Додаткові вправи відкриються, щойно ти здаси домашку до цього уроку — усі розділи.",
           miss: "Помилки", none: "Без помилок! 🎉", bright: "речення правильне", bwrong: "тут помилка", table: "Шпаргалка", load: "Завантажую…", ent: "Перевірити" },
     ru: { go: "✏️ Онлайн", goT: "Выполнить как тест прямо здесь", need: "Войди, чтобы выполнять упражнения урока онлайн и проверять ответы", check: "Проверить", again: "Ещё раз", cmp: "👀 Сравнить с образцом",
           done: "✓ Готово", mine: "Мой вариант тоже верный", right: "Правильно:", sample: "Образец:", ok: n => `Верно ${n}`, pts: n => `+${n} ⭐`, empty: n => `Пустых полей: ${n} — нажми ещё раз, чтобы проверить`,
           gram: "📚 Грамматика задания", facets: "Грани правила", rule: "Правило", drill: "💪 Тренировка", blitz: "⚡ Блиц", here: "В этом задании", case: "большая / маленькая буква", typo: "почти — опечатка", write: "Напиши ответ…", saved: "сохранено",
           close: "Закрыть", next: "Дальше →", res: (a, n) => `Верно ${a} из ${n}`, bsub: "60 секунд: верно или с ошибкой?", bstart: "Начать", bok: "Верно ✓", bno: "Ошибка ✗",
+          key: "Ключ", keyT: "Ответы к упражнению — после домашки", keyNeed: "Войди: ключи к упражнениям открываются зарегистрированным ученикам после домашки",
+          lockT: "🔒 Ключи откроются после домашки", lockP: "Ответы и образцы к упражнениям этого урока откроются, как только ты сдашь домашку — все разделы.", lockGo: "📝 К домашке",
+          lockNo: "Домашку к этому уроку ещё не опубликовали.", lockPart: "Домашка сдана не полностью — доделай все разделы, и ключи откроются.", lockShort: "🔒 ответы — после домашки",
+          xLock: "🔒 Дополнительные упражнения откроются после домашки", xNeed: "Войди — дополнительные упражнения открываются зарегистрированным ученикам после домашки", xP: "Дополнительные упражнения откроются, как только ты сдашь домашку к этому уроку — все разделы.",
           miss: "Ошибки", none: "Без ошибок! 🎉", bright: "предложение верное", bwrong: "здесь ошибка", table: "Шпаргалка", load: "Загружаю…", ent: "Проверить" } };
   const lxN = s => String(s || "").normalize("NFC").replace(/[„“”"«»‚‘]/g, "").replace(/[’`´]/g, "'").replace(/…|\.\.\./g, " ").replace(/\s+([,.!?;:])/g, "$1")
     .replace(/\s+/g, " ").trim().replace(/[.!?]+$/, "").trim();
@@ -1721,7 +1732,7 @@
     const M = await jfetch(dir + "meta.json"); if (!M || !M.check) return;          // ответы есть только у уроков с check.json (meta.check)
     const raw = await jfetch(dir + "check.json"); if (!raw || !raw.d) return;
     let C; try { C = lxDec(raw.d, slug) } catch (e) { return }
-    LX = { C, slug, st: jparse(LS("sd_lx_" + slug), {}) || {} };
+    LX = { C, slug, st: jparse(LS("sd_lx_" + slug), {}) || {}, hw: M.hw ? lpBase(M.hw) : "", hwUrl: M.hw || "" };
     const a = accGet(); if (a) accData(["lx_" + slug]).then(d => { const cl = d && jparse(d["lx_" + slug], null);
       if (cl) { let ch = false; for (const k in cl) if (!LX.st[k] || (cl[k].at || 0) > (LX.st[k].at || 0)) { LX.st[k] = cl[k]; ch = true }
         if (ch) { LS("sd_lx_" + slug, JSON.stringify(LX.st)); document.querySelectorAll(".lx-on").forEach(ex => lxOpen(ex, true)); lxMarks() } } }).catch(() => { });
@@ -1730,8 +1741,9 @@
       ex.dataset.lx = num; lxGram(ex, E);
       if (!E.a || (!E.a.length && E.m !== "open")) return;
       const h = ex.querySelector("h2"), t = LXT[lang()];
-      h.insertAdjacentHTML("beforeend", `<button type="button" class="lx-go" title="${t.goT}">${t.go}${LX.st[num] && LX.st[num].r ? " ✓" : ""}</button>`);
+      h.insertAdjacentHTML("beforeend", `<button type="button" class="lx-go" title="${t.goT}">${t.go}${LX.st[num] && LX.st[num].r ? " ✓" : ""}</button><button type="button" class="lx-key" title="${t.keyT}" aria-haspopup="dialog">${lxUnlocked() ? "🔑" : "🔒"} ${t.key}</button>`);
       h.querySelector(".lx-go").onclick = () => { if (!accGet()) return accOpen("login", t.need); lxPop(ex) };
+      h.querySelector(".lx-key").onclick = e => { if (!accGet()) return accOpen("login", t.keyNeed); lxKeys(ex, e.currentTarget) };
     });
   }
   /* панель «Грамматика задания» */
@@ -1808,7 +1820,7 @@
   function lxClose(ex) {      // вернуть страницу как была
     (ex._lx || []).forEach(f => f.el.forEach(e => { if (e.classList.contains("lx-pick")) e.replaceWith(document.createTextNode(e._txt)); else if (e._gap) { e.replaceWith(e._gap); (e._rest || []).forEach(g => g.hidden = false) } else e.remove() }));
     ex.querySelectorAll(".gap[hidden]").forEach(g => g.hidden = false);
-    ex.querySelectorAll(".lx-bar,.lx-fix,.lx-mine,.lx-smp").forEach(e => e.remove()); ex.classList.remove("lx-on", "lx-checked"); ex._lx = null;
+    ex.querySelectorAll(".lx-bar,.lx-fix,.lx-mine,.lx-smp,.lx-lock").forEach(e => e.remove()); ex.classList.remove("lx-on", "lx-checked"); ex._lx = null;
     const b = ex.querySelector(".lx-go"); if (b) b.hidden = false;
   }
   const lxVal = e => e.classList.contains("lx-pick") ? ((e.querySelector(".lx-opt.on") || {}).textContent || "") : e.value;
@@ -1825,17 +1837,18 @@
     if (s.r) lxCheck(ex, true);
   }
   function lxCheck(ex, replay) {
-    const num = ex.dataset.lx, E = LX.C.ex[num], t = LXT[lang()], F = ex._lx || [], s = LX.st[num] = LX.st[num] || {};
-    ex.querySelectorAll(".lx-fix,.lx-mine,.lx-smp").forEach(e => e.remove());
+    const num = ex.dataset.lx, E = LX.C.ex[num], t = LXT[lang()], F = ex._lx || [], s = LX.st[num] = LX.st[num] || {}, U = lxUnlocked();
+    ex.querySelectorAll(".lx-fix,.lx-mine,.lx-smp,.lx-lock").forEach(e => e.remove());
+    const lockNote = () => { if (!U) ex.querySelector(".lx-bar").insertAdjacentHTML("afterend", lxLockHtml(true)) };
     const sc = ex.querySelector(".lx-sc");
     if (E.m === "open" || E.m === "text") {
       let pts = 0;
       F.forEach(f => { const v = f.el.map(lxVal).join(" ").trim(); if (v.split(/\s+/).length >= 3) pts++;
-        if (f.a && f.a.a) f.el[f.el.length - 1].insertAdjacentHTML("afterend", `<div class="lx-smp"><b>${t.sample}</b> <span lang="${LX.C.tl}">${escH(f.a.a)}</span></div>`) });
-      if (E.a && E.a.length && !F.some(f => f.a)) ex.querySelector(".lx-bar").insertAdjacentHTML("beforebegin", `<div class="lx-smp"><b>${t.sample}</b> ${E.a.map(a => `<span lang="${LX.C.tl}">${escH(a.a)}</span>`).join("<br>")}</div>`);
+        if (U && f.a && f.a.a) f.el[f.el.length - 1].insertAdjacentHTML("afterend", `<div class="lx-smp"><b>${t.sample}</b> <span lang="${LX.C.tl}">${escH(f.a.a)}</span></div>`) });
+      if (U && E.a && E.a.length && !F.some(f => f.a)) ex.querySelector(".lx-bar").insertAdjacentHTML("beforebegin", `<div class="lx-smp"><b>${t.sample}</b> ${E.a.map(a => `<span lang="${LX.C.tl}">${escH(a.a)}</span>`).join("<br>")}</div>`);
       if (E.m === "text") pts = F.some(f => f.el.map(lxVal).join(" ").split(/\s+/).length >= 8) ? 4 : 0;
       ex.classList.add("lx-checked"); if (!replay) { s.r = 1; lxSave(ex); lxStore(); if (pts && !s.p) { s.p = Math.min(pts, 8); lxStore(); ptsAdd(`lx:${LX.slug}:${num}`, s.p, document.title) } }
-      sc.textContent = s.p ? t.pts(s.p) : ""; lxRefresh(); return;
+      sc.textContent = s.p ? t.pts(s.p) : ""; lockNote(); lxRefresh(); return;
     }
     const empty = F.filter(f => f.el.some(e => !lxVal(e).trim())).length;
     if (!replay && empty && !ex._warned) { ex._warned = 1; sc.textContent = t.empty(empty); return } ex._warned = 0;
@@ -1847,10 +1860,11 @@
       else { const v = f.el.map(lxVal).join(" … "); res = lxCmp(v, alts); if (f.el.length > 1 && res === "bad") res = lxCmp(f.el.map(lxVal).join(" "), alts);
         if ((s.mine || []).includes(i) && res === "bad") res = "mine";
         f.el.forEach(e => { e.classList.toggle("ok", res !== "bad" && res !== "empty"); e.classList.toggle("bad", res === "bad" || res === "empty");
-          if (e.classList.contains("lx-pick")) e.querySelectorAll(".lx-opt").forEach(o => { const good = alts.some(x => lxN(x) === lxN(o.textContent)); o.classList.toggle("right", good); o.classList.toggle("wrong", o.classList.contains("on") && !good) }) }) }
+          if (e.classList.contains("lx-pick")) e.querySelectorAll(".lx-opt").forEach(o => { const good = alts.some(x => lxN(x) === lxN(o.textContent)); o.classList.toggle("right", good && (U || o.classList.contains("on"))); o.classList.toggle("wrong", o.classList.contains("on") && !good) }) }) }
       if (res !== "bad" && res !== "empty") ok++;
       const last = f.el[f.el.length - 1], g = f.a.g && LX.C.G && LX.C.G[f.a.g];
-      const why = (res === "bad" || res === "empty" ? `<b>${t.right}</b> <span lang="${LX.C.tl}">${escH(f.parts ? f.a.a : f.a.a)}</span>` : res === "case" ? t.case : res === "typo" ? `${t.typo}: <span lang="${LX.C.tl}">${escH(f.a.a)}</span>` : "") +
+      const why = !U ? (res === "case" ? t.case : res === "typo" ? t.typo : "") + (g && (res === "bad" || res === "empty") ? ` <button type="button" class="lx-gb lx-fixg" data-gp="drill" data-g="${f.a.g}" aria-haspopup="dialog">💪 ${escH(g[lang()] || g.t)}</button>` : "") :
+        (res === "bad" || res === "empty" ? `<b>${t.right}</b> <span lang="${LX.C.tl}">${escH(f.parts ? f.a.a : f.a.a)}</span>` : res === "case" ? t.case : res === "typo" ? `${t.typo}: <span lang="${LX.C.tl}">${escH(f.a.a)}</span>` : "") +
         (f.a.n && res !== "ok" && res !== "mine" ? ` <i>${escH(f.a.n)}</i>` : "") + (g && (res === "bad" || res === "empty") ? ` <button type="button" class="lx-gb lx-fixg" data-gp="drill" data-g="${f.a.g}" aria-haspopup="dialog">💪 ${escH(g[lang()] || g.t)}</button>` : "");
       const at = f.p && !(last.tagName === "TEXTAREA") ? f.p.lastChild : last;          // пояснение — в конце пункта, не посреди предложения
       if (why) at.after(Object.assign(document.createElement("span"), { className: "lx-fix f-" + res, innerHTML: why }));
@@ -1860,7 +1874,7 @@
     ex.querySelectorAll(".lx-pick").forEach(w => w.classList.add("done"));
     ex.classList.add("lx-checked");
     if (!replay) { s.r = 1; s.ok = ok; s.n = F.length; lxSave(ex); if (s.p == null) { s.p = ok + (ok === F.length && F.length >= 3 ? 2 : 0); lxStore(); if (s.p) ptsAdd(`lx:${LX.slug}:${num}`, s.p, document.title) } else lxStore() }
-    sc.textContent = `${t.ok(`${ok} / ${F.length}`)}${s.p ? " · " + t.pts(s.p) : ""}`; lxRefresh();
+    sc.textContent = `${t.ok(`${ok} / ${F.length}`)}${s.p ? " · " + t.pts(s.p) : ""}`; lockNote(); lxRefresh();
   }
   function lxMarks() { const t = LXT[lang()]; document.querySelectorAll(".lx-go").forEach(b => { const ex = b.closest("[data-lx]"), s = ex && LX && LX.st[ex.dataset.lx]; b.textContent = t.go + (s && s.r ? " ✓" : "") }) }
   /* «✏️ Онлайн» — упражнение всплывает окном поверх страницы; на месте остаётся его копия, страница не сдвигается */
@@ -2080,7 +2094,7 @@
       const p = Object.assign({}, x.p); for (const i in y.p || {}) p[i] = Math.max(p[i] || 0, y.p[i] || 0);
       const xx = Object.assign({}, x.x); for (const i in y.x || {}) if (!xx[i] || (y.x[i][0] || 0) > (xx[i][0] || 0)) xx[i] = y.x[i];
       o.L[k] = Object.assign({}, x, y.at > x.at ? y : {}, { p, x: xx, at: Math.max(x.at || 0, y.at || 0) }) }
-    for (const k in b.H || {}) { const x = o.H[k], y = b.H[k]; o.H[k] = !x ? y : { at: Math.max(x.at || 0, y.at || 0), ms: Math.max(x.ms || 0, y.ms || 0), s: x.s || y.s, d: x.d || y.d } }
+    for (const k in b.H || {}) { const x = o.H[k], y = b.H[k]; o.H[k] = !x ? y : { at: Math.max(x.at || 0, y.at || 0), ms: Math.max(x.ms || 0, y.ms || 0), s: x.s || y.s, d: x.d || y.d, full: x.full || y.full } }
     return o;
   }
   const lpBase = u => decodeURIComponent(String(u || "").split("#")[0].split("?")[0].split("/").pop());
@@ -2104,11 +2118,13 @@
     const up = (d, s) => { const o = lpGet(), H = o.H[file] = o.H[file] || {}; H.at = Date.now(); H.ms = (H.ms || 0) + (d || 0); if (s) H.s = 1; return o };
     lpSet(up(0, started()), true); lpTick(d => lpSet(up(d, started())));
   }
-  function lpHwDone(file, score) { const o = lpGet(), H = o.H[file] = o.H[file] || {}; H.d = score || "✓"; H.s = 1; H.at = Date.now(); lpSet(o, true) }
+  function lpHwDone(file, score, full) { const o = lpGet(), H = o.H[file] = o.H[file] || {}; H.d = score || "✓"; H.s = 1; H.at = Date.now(); if (full) H.full = 1; lpSet(o, true) }
+  /* домашка урока сдана целиком (все разделы): sd_lessons (учётная запись; старые записи без поля full — сданы до 3.12, считаем целыми) или sd_lp */
+  function hwFull(f) { if (!f) return false; const L = Object.values(lessonsDone()).find(x => x && x.file === f); if (L && L.full !== false) return true; const H = lpGet().H[f]; return !!(H && H.full) }
   /* домашки, о которых пора напомнить: не сдана и урок «отсидели» */
   function lpOwed() {
-    const o = lpGet(), done = {}; Object.values(lessonsDone()).forEach(x => { if (x && x.file) done[x.file] = 1 });
-    return Object.entries(o.L).filter(([k, L]) => { if (!L.hw || done[L.hw] || (o.H[L.hw] || {}).d) return false;
+    const o = lpGet();
+    return Object.entries(o.L).filter(([k, L]) => { if (!L.hw || hwFull(L.hw)) return false;          // сдана не вся домашка — тоже напоминаем
       const m = i => (L.p && L.p[i] || 0) / 60000, mx = Math.max(m(1), m(2), m(3));
       return (m(1) >= 15 && m(2) >= 15) || mx >= 20 }).sort((a, b) => (b[1].at || 0) - (a[1].at || 0));
   }
@@ -2129,11 +2145,73 @@
       g.querySelector(".sg-x").onclick = off; g.querySelector(".sg-more").onclick = off; g.querySelector(".sg-who").onclick = off;
     }, 1800);
   }
+  /* ---- 🔑 Ключи к упражнениям и доп. упражнения (3.12): зарегистрированному ученику — после того, как сдана вся домашка урока (hwFull).
+     До этого онлайн-проверка показывает только ✓ / ✗ и счёт (без правильных ответов, пояснений из ключа и образцов).
+     Грамматика задания (правило, грани, «в этом задании») и стикеры со словами — всем и всегда. Защита — от подглядывания, не от взлома (ключ на клиенте). */
+  function lxUnlocked() { return !!(accGet() && LX && LX.hw && hwFull(LX.hw)) }
+  function lxLockHtml(short) {
+    const t = LXT[lang()], H = LX && LX.hw ? lpGet().H[LX.hw] : null, part = H && H.d && !H.full;
+    const go = LX && LX.hwUrl ? `<a class="lx-lgo" data-nav href="${escH(LX.hwUrl)}">${t.lockGo} →</a>` : "";
+    return short ? `<div class="lx-lock">${t.lockShort}${go ? " · " + go : ""}</div>`
+      : `<div class="sd-gp-h"><b>${t.lockT}</b></div><p class="sd-gp-p">${!LX || !LX.hw ? t.lockNo : part ? t.lockPart : t.lockP}</p>${go ? `<div class="sd-gp-nav">${go.replace('class="lx-lgo"', 'class="sd-gp-b on"')}</div>` : ""}`;
+  }
+  function lxKeys(ex, btn) {
+    const t = LXT[lang()], E = LX.C.ex[ex.dataset.lx], tl = LX.C.tl;
+    if (!lxUnlocked()) return popOpen({ html: lxLockHtml(), anchor: btn, label: t.lockT });
+    const hc = ex.querySelector("h2").cloneNode(true); hc.querySelectorAll("button").forEach(b => b.remove()); const h = [...hc.childNodes].map(n => n.textContent.trim()).filter(Boolean).join(" ");
+    const items = (E.a || []).map(a => `<li><span lang="${tl}">${escH(a.a)}</span>${a.alt && a.alt.length ? ` <small>· ${a.alt.map(escH).join(" · ")}</small>` : ""}${a.n ? `<br><i>${escH(a.n)}</i>` : ""}</li>`).join("");
+    popOpen({ html: `<div class="sd-gp-h"><b>🔑 ${escH(h)}</b><small>${E.m === "open" || E.m === "text" ? t.sample.replace(":", "") : t.key}</small></div><ol class="sd-key">${items}</ol>`, anchor: btn, label: t.key });
+  }
+  function lxKeyMarks() { document.querySelectorAll(".lx-key").forEach(b => { b.textContent = (lxUnlocked() ? "🔑 " : "🔒 ") + LXT[lang()].key }) }
+  addEventListener("sd-acc-data", () => { if (LX) { lxKeyMarks(); document.querySelectorAll(".lx-checked").forEach(ex => lxCheck(ex, true)) } xLock() });
+  /* доп. упражнения урока (meta.extra → extraN.html): на странице урока карточка «+» и сама страница — под замком до сданной домашки */
+  async function xLock() {
+    if (EMBED) return; const w = where(); if (w.key !== "lesson" && !(w.key === "lpart" && /\/extra\d*\.html$/.test(location.pathname))) return;
+    const dir = location.pathname.replace(/[^/]*$/, ""), M = await jfetch(dir + "meta.json"); if (!M || !(M.extra || []).length) return;
+    const t = LXT[lang()], hw = M.hw ? lpBase(M.hw) : "", open = !!(accGet() && hw && hwFull(hw));
+    const box = `<div class="x-lock"><b>${t.xLock}</b><p>${accGet() ? (M.hw ? t.xP : t.lockNo) : t.xNeed}</p>${!accGet() ? `<button type="button" class="sd-gp-b on x-in">${lang() === "ru" ? "Войти" : "Увійти"}</button>` : M.hw ? `<a class="sd-gp-b on" data-nav href="${escH(M.hw)}">${t.lockGo} →</a>` : ""}</div>`;
+    if (w.key === "lesson") {
+      M.extra.forEach(x => document.querySelectorAll(`a[href$="${x.file}"]`).forEach(a => { const card = a.closest(".card,.part,li,div") || a;
+        card.classList.toggle("x-locked", !open);
+        if (!open && !a.dataset.xl) { a.dataset.xl = 1; a.addEventListener("click", e => { if (card.classList.contains("x-locked")) { e.preventDefault(); e.stopPropagation(); const P = popOpen({ html: box, anchor: a, label: t.xLock }); const b = P.card.querySelector(".x-in"); if (b) b.onclick = () => { popClose(P); accOpen("login", t.xNeed) } } }, true) } }));
+    } else {
+      document.documentElement.classList.toggle("x-locked-page", !open);
+      let c = document.querySelector(".x-cover"); if (open) { if (c) c.remove(); return }
+      if (!c) { c = document.createElement("div"); c.className = "x-cover"; document.body.appendChild(c) }
+      c.innerHTML = box; const b = c.querySelector(".x-in"); if (b) b.onclick = () => accOpen("login", t.xNeed);
+    }
+  }
+  /* ---- 🏷 Стикеры со словами упражнения (3.12): сбоку у каждого упражнения части урока — до 4 слов с переводом, всем и всегда.
+     Сначала слова урока (meta.words / тема тренажёра), потом слова уровня урока (wkGet); слова из [вариантов] и упражнения на сами слова (1.1, 1.2, сопоставление) — без стикеров. */
+  function lkStickers() {
+    if (EMBED || where().key !== "lpart" || !document.querySelector(".page>.ex")) return;
+    const io = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; io.unobserve(en.target); lkStick(en.target).catch(() => { }) }), { rootMargin: "400px 0px" });
+    document.querySelectorAll(".page>.ex").forEach(ex => { const n = ((ex.querySelector("h2 .num") || {}).textContent || "").trim();
+      if (/^1\.[12]$/.test(n) || ex.querySelector(".match,.cb") || ex.classList.contains("lx-ghost")) return; io.observe(ex) });
+  }
+  async function lkStick(ex) {
+    if (ex.querySelector(".lk-stks")) return;
+    const I = await lkInfo(), cands = await exCands(ex, I.tl); if (!cands.length) return;
+    const txt = ex.innerText, opts = new Set(((txt.match(/\[[^\]]*\]/g) || []).join(" ").match(/[A-Za-zÄÖÜäöüß]{2,}/g) || []).map(w => w.toLowerCase()));
+    const pick = [], have = new Set(), add = (w, tr) => { const k = lkKey(w); if (!tr || have.has(k) || pick.length >= 4) return; have.add(k); pick.push({ w: lkShow(w).trim(), tr: firstM2(tr) }) };
+    const free = cands.filter(o => !opts.has(o.w.toLowerCase()) && !opts.has(o.k)), ks = new Set(free.map(o => o.k)), ws = new Set(free.map(o => o.w.toLowerCase()));
+    for (const x of I.list) { const k = lkKey(x.w); if (ks.has(k) || ws.has(k)) add(x.w, x.tr) }
+    const hi = Math.max(1, Math.round(I.rank)) + 1, lo = Math.max(1, Math.round(I.rank) - 1);
+    for (const o of free) { if (pick.length >= 4) break; if (!o.tr[lang()] || have.has(o.k)) continue;
+      const e = await wkGet(I.tl, o.k), v = e && LVN[e.v]; if (v && v >= lo && v <= hi) add(o.lem, o.tr[lang()]) }
+    if (!pick.length) return;
+    const html = `<div class="lk-stks">${pick.map((x, i) => `<button type="button" class="lk-stk" style="--rt:${[-2.2, 1.6, -1, 2.4][i]}deg" title="🔊"><b lang="${I.tl}">${escH(x.w)}</b><span>${escH(x.tr)}</span></button>`).join("")}</div>`;
+    let side = ex.querySelector(":scope>.side");
+    if (!side) { ex.insertAdjacentHTML("beforeend", `<div class="lk-stkrow"></div>`); side = ex.querySelector(":scope>.lk-stkrow") }
+    side.insertAdjacentHTML("afterbegin", html);
+    side.querySelectorAll(".lk-stk").forEach(b => b.onclick = () => playW(b.querySelector("b").textContent, I.tl));
+    lxRefresh();
+  }
   function lxRefresh() { clearTimeout(lkT); lkT = setTimeout(lkFrames, 150) }
   function refresh() { drawBar(); xmasBar(); drawGuide(); countVisit(); bkDraw() }
   window.addEventListener("hashchange", refresh);
   window.siteRefresh = refresh;                // приложение вызывает после смены языка
   if (/^(test|lpart)$/.test(where().key)) setTimeout(testReact, 1500);   // сохранённые ответы при загрузке — не реакция
   else hwStage();
-  bkInit(); lkid(); lxInit().catch(() => { }).then(() => lpTrack()).catch(() => { }); lpNag(); refresh(); xmas(); hats(); figInit(); hwSync(); padInit(); ptsInit(); accSync().catch(() => { });
+  bkInit(); lkid(); lxInit().catch(() => { }).then(() => { lpTrack(); lkStickers() }).catch(() => { }); xLock().catch(() => { }); lpNag(); refresh(); xmas(); hats(); figInit(); hwSync(); padInit(); ptsInit(); accSync().catch(() => { });
 })();

@@ -237,10 +237,16 @@ def main():
         kw = keys_words(kp)
         if kw: meta["words"] = kw; print(f"Слова урока для подсказок: {len(kw)} (из {kp})")
         elif x.keys1: print(f"{kp}: не нашёл «Словарь коллажа» — слова для подсказок не записаны")
-    # ✏️ онлайн-проверка упражнений (3.12): ответы из keys1.md / keys2.md → lessons/<адрес>/check.json (зашифрован; сайт берёт его у вошедшего ученика)
+    # ✏️ онлайн-проверка упражнений (3.12): ответы из keys1.md / keys2.md → lessons/<адрес>/check.json (зашифрован). Грамматика заданий — всем;
+    # правильные ответы, пояснения и образцы site.js показывает вошедшему ученику только после сданной домашки урока (все разделы)
     dirs = [os.path.dirname(os.path.abspath(getattr(x, p))) for p in ("part1", "part2", "part3") if getattr(x, p)] + ["."]
     look = lambda name, given: given or next((os.path.join(q, name) for q in dirs if os.path.exists(os.path.join(q, name))), None)
     ks = [k for k in (look("keys1.md", x.keys1), look("keys2.md", x.keys2), look("keys3.md", None)) if k]
+    # правило преподавателя (3.12): каждый выложенный урок — с ключами (онлайн-проверка, ключи после домашки); нет файла ключей — громко
+    for part, kn in (("part1", "keys1.md"), ("part2", "keys2.md"), ("part3", "keys3.md")):
+        if getattr(x, part) and not look(kn, x.keys1 if kn == "keys1.md" else x.keys2 if kn == "keys2.md" else None):
+            print(f"⚠⚠ НЕТ КЛЮЧЕЙ: {kn} не найден — у {part} на сайте не будет онлайн-проверки, ключей и грамматики заданий. "
+                  f"Сохрани «Ключи» этой части в {kn} рядом с {part}.html и повтори команду (или: --id <id> --keys1 keys1.md --keys2 keys2.md --push).")
     if ks:
         import lesson_check as LC
         cp = os.path.join(d, "check.json"); old = {}

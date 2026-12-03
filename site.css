@@ -672,3 +672,28 @@ html body .page>.ex.lx-float .side{margin-left:50px}
 /* страница внутри окна: только содержимое */
 html.sd-embed :is(.sitebar,.sguide,.sx-garland,.sx-fir,.sx-snow,.sd-doodles,.hwstage,.sfig,.sbk-fly){display:none!important}
 html.sd-embed body{padding-top:6px}
+/* 🔑 ключ упражнения и замки (3.12) */
+.lx-key{flex:none;font:700 13px var(--sd-kid,inherit);color:#8A6A1F;background:#FFF8E6;border:1.5px solid #EED9A6;cursor:pointer;border-radius:16px 10px 14px 9px/10px 16px 9px 14px;padding:4px 10px;margin-left:6px}
+.lx-key:hover{border-color:#D9A93A}.lx-go+.lx-key{margin-left:6px}
+.lx-lock{margin:6px 0 2px 50px;font-size:13.5px;color:#8A6A1F}.lx-lock a{color:#7357F6;font-weight:700;text-decoration:none}.lx-lock a:hover{text-decoration:underline}
+@media(max-width:700px){.lx-lock{margin-left:0}}
+.sd-key{margin:2px 0 4px;padding-left:22px;font-size:15px;line-height:1.45}.sd-key li{margin:4px 0}.sd-key small{color:var(--muted,#857E73)}.sd-key i{color:var(--muted,#857E73);font-size:13.5px}
+.part.x-locked{opacity:.72}.part.x-locked .tx b::before{content:"🔒 "}
+html.x-locked-page .page{filter:blur(7px);pointer-events:none;user-select:none}
+.x-cover{position:fixed;inset:0;z-index:950;display:grid;place-items:center;padding:16px}
+.x-lock{max-width:420px;background:#FBF8FF;border:1.5px solid #D9CFF8;border-radius:20px 12px 22px 14px/14px 22px 12px 20px;padding:18px 20px;box-shadow:0 18px 48px rgba(40,28,110,.22);font:15px/1.45 var(--sd-font,inherit)}
+.x-lock b{display:block;font:760 17px/1.3 var(--sd-kid,inherit);color:#3D2C99;margin-bottom:6px}.x-lock p{margin:0 0 12px}.x-lock .sd-gp-b{text-decoration:none;display:inline-block}
+/* 🏷 стикеры со словами упражнения — всем и всегда */
+.lk-stks{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:6px 0 10px}
+.lk-stkrow{grid-column:1/-1;margin:4px 0 0 50px}.lk-stkrow .lk-stks{flex-direction:row;flex-wrap:wrap}
+.lk-stk{display:block;text-align:left;max-width:190px;font:13.5px/1.3 var(--sd-font,inherit);background:#FFF6BF;border:0;border-radius:3px 3px 10px 3px;padding:6px 10px 7px;cursor:pointer;color:#3A3423;
+  box-shadow:1px 3px 6px -2px rgba(90,70,20,.35);transform:rotate(var(--rt,0deg));position:relative}
+.lk-stk::before{content:"";position:absolute;top:-6px;left:50%;width:34px;height:11px;margin-left:-17px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.05);transform:rotate(-3deg)}
+.lk-stk:nth-child(2){background:#E4F4FF}.lk-stk:nth-child(3){background:#FFE6EE}.lk-stk:nth-child(4){background:#E6F7E4}
+.lk-stk b{display:block;font-weight:700;color:#2B2620}.lk-stk span{color:#5C5444}
+.lk-stk:hover{transform:rotate(0) translateY(-1px)}
+@media(max-width:700px){.lk-stks{flex-direction:row;flex-wrap:wrap}.lk-stkrow{margin-left:0}}
+@media print{.lk-stks,.lk-stkrow,.lx-key,.lx-lock{display:none!important}}
+html body .page>.ex.lx-float .lk-stks{flex-direction:row;flex-wrap:wrap}
+/* части урока на телефоне: колонка задания не шире экрана (раньше длинные пропуски растягивали её и текст обрезался справа) */
+@media(max-width:700px){html.sd-lkid .page>.ex{grid-template-columns:minmax(0,1fr)}html.sd-lkid .page>.ex .gap.l{min-width:min(260px,100%)}html.sd-lkid .page>.ex .gap{max-width:100%}}
