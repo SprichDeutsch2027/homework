@@ -7,6 +7,9 @@
   if (window.__siteHeader) return; window.__siteHeader = true;
   const me = document.currentScript || [...document.scripts].find(s => /\/site\.js(\?|$)/.test(s.src));
   const BASE = me ? me.src.replace(/site\.js(\?.*)?$/, "") : "/homework/";
+  /* страница внутри всплывающего окна сайта (?embed=1 в рамке): без шапки, помощника и украшений — только содержимое */
+  const EMBED = /[?&]embed=1\b/.test(location.search) && window.parent !== window;
+  if (EMBED) document.documentElement.classList.add("sd-embed");
   const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } };
   const lang = () => { const dl = document.documentElement.lang;                      // тесты ДЗ — на своём языке страницы
     if (!/\/words\//.test(location.pathname) && (dl === "ru" || dl === "uk") && (/\/lessons\//.test(location.pathname) || !/\/((index|stats|basket|notes)\.html)?$/.test(location.pathname))) return dl;   // тест ДЗ — на языке теста
@@ -226,7 +229,7 @@
       lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=26"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=27"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
     l.onload = () => { fitBar(); crBar() }; document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -341,6 +344,7 @@
   const kyivDay = (d = new Date()) => { try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Kyiv" }).format(d) } catch (e) { return d.toISOString().slice(0, 10) } };
   window.siteStats = { NS, ABA, kyivDay };
   function countVisit() {
+    if (EMBED) return;
     if (!/github\.io$/.test(location.hostname)) return;                // локальные проверки не считаем
     const SS = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v) } catch (e) { return "1" } };
     const hit = k => { try { fetch(`${ABA}/hit/${NS}/${k}`, { mode: "cors" }).catch(() => { }) } catch (e) { } };
@@ -1246,7 +1250,8 @@
     const tick = setInterval(() => { if (f.matches(":hover") || f.contains(document.activeElement)) return; left -= 500; if (left <= 0) bye() }, 500);
     return true;
   }
-  function figInit() {        // уроки: раз в 3 минуты (первый раз — через минуту после открытия); другие страницы — раз в 4–5 минут
+  function figInit() {
+    if (EMBED) return;        // уроки: раз в 3 минуты (первый раз — через минуту после открытия); другие страницы — раз в 4–5 минут
     const tick = async () => { const lk = where().key === "lpart", last = +(LS("sd_fig_at") || 0);
       if (lk) { if (Date.now() - Math.max(last, figOpen - 120000) >= 180000) await figVisit() }
       else { const gap = 240000 + (last % 60000); if (!last) LS("sd_fig_at", String(Date.now() - 150000)); else if (Date.now() - last >= gap) await figVisit() }
@@ -1872,7 +1877,7 @@
     const t = LXT[lang()], z = 3000 + POP.length * 10, back = document.createElement("div");
     back.className = "sd-pop-back"; back.style.zIndex = z; document.body.appendChild(back);
     let card = o.el;
-    if (!card) { card = document.createElement("div"); card.className = "sd-pop sd-pop-tip"; card.innerHTML = `<div class="sd-pop-in"></div>`; document.body.appendChild(card) }
+    if (!card) { card = document.createElement("div"); card.className = "sd-pop " + (o.kind === "frame" ? "sd-pop-frame" : "sd-pop-tip"); card.innerHTML = `<div class="sd-pop-in"></div>`; document.body.appendChild(card) }
     else card.classList.add("sd-pop", "sd-pop-ex");
     card.insertAdjacentHTML("afterbegin", `<button type="button" class="sd-pop-x" aria-label="${t.close}" title="${t.close}">✕</button>`);
     card.style.zIndex = z + 1; card.setAttribute("role", "dialog"); card.setAttribute("aria-modal", "true"); if (o.label) card.setAttribute("aria-label", o.label); card.tabIndex = -1;
@@ -1886,7 +1891,7 @@
   }
   function popSet(P, html) { P.card.querySelector(".sd-pop-in").innerHTML = html; popPlace(P) }
   function popPlace(P) {
-    const c = P.card, r = P.r; if (P.o.el) return;
+    const c = P.card, r = P.r; if (P.o.el || P.o.kind === "frame") return;
     if (innerWidth < 640 || !r) { c.classList.add("sheet"); c.style.left = c.style.top = ""; return }
     c.classList.remove("sheet");
     const w = c.offsetWidth, h = c.offsetHeight, H = innerHeight;
@@ -1916,31 +1921,38 @@
   /* ---- 📚 Грамматика задания во всплывающем окне: правило (шпаргалка), грани, «в этом задании», 💪 мини-тренировка (6 заданий), ⚡ бліц 60 с ----
      Данные темы — words/data/gram/<язык>.json (те же, что в разделе Грамматика). Баллы — как в Грамматике: gram:<язык>:<тема>:mini|blitz:<день>. */
   const GD = {};
-  const grData = async () => { const tl = (LX && LX.C.tl) || "de"; if (!GD[tl]) GD[tl] = jfetch(BASE + "words/data/gram/" + tl + ".json"); return (await GD[tl]) || [] };
+  const grLoadTl = tl => { if (!GD[tl]) GD[tl] = jfetch(BASE + "words/data/gram/" + tl + ".json"); return GD[tl].then(d => d || []) };
+  /* язык темы: в части урока — из ключа урока; иначе — язык тренажёра; если такой темы там нет — другой язык */
+  async function grFind(g, tl) {
+    const first = tl || (LX && LX.C.tl) || LS("wr_cur_tl") || "de", order = [first, first === "en" ? "de" : "en"];
+    for (const l of order) { const D = (await grLoadTl(l)).find(x => x.id === g); if (D) return [D, l] }
+    return [null, first];
+  }
   const gX = s => String(s == null ? "" : s).replace(/\{([^{}]*)\|\|([^{}]*)\}/g, (m, r, u) => lang() === "ru" ? r : u);
   const gShuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]] } return a };
   const gTok = w => w.replace(/^[.,!?;:—–«»„“”"()]+|[.,!?;:—–«»„“”"()]+$/g, "");
   const gDay = () => new Date().toISOString().slice(0, 10);
-  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-gp]"); if (!b || !LX) return; e.preventDefault(); grPop(b.dataset.gp, b.dataset.g, b) });
-  async function grPop(kind, g, anchor) {
-    const t = LXT[lang()], l = lang(), G = (LX.C.G || {})[g] || {}, top = POP[POP.length - 1];
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-gp]"); if (!b) return; e.preventDefault(); grPop(b.dataset.gp, b.dataset.g, b, b.dataset.tl) });
+  async function grPop(kind, g, anchor, tl) {
+    const t = LXT[lang()], l = lang(), top = POP[POP.length - 1];
     let P = top && top.gram ? top : null;
     if (!P) { P = popOpen({ html: "", anchor, label: t.gram }); P.gram = true }
     if (P.timer) { clearInterval(P.timer); P.timer = 0 } P.key = null; P.run = null;
-    const head = `<div class="sd-gp-h"><b>${escH(G[l] || G.t || "")}</b><small lang="${LX.C.tl}">${escH(G.t || "")}${G.lv ? " · " + G.lv : ""}</small></div>`;
-    const facets = F => `<ul class="sd-gp-f">${F.map(f => `<li><b lang="${LX.C.tl}">${escH(f[0])}</b> — ${escH(l === "ru" ? f[1] : f[2])}</li>`).join("")}</ul>`;
-    const nav = cur => `<div class="sd-gp-nav">${[["rule", "📖 " + t.rule], ["drill", t.drill], ["blitz", t.blitz]].filter(x => x[0] !== cur).map(([k, s]) => `<button type="button" class="sd-gp-b" data-gp="${k}" data-g="${g}">${s}</button>`).join("")}</div>`;
-    if (kind === "here") { const w = anchor.closest(".lx-gram"), E = w && LX.C.ex[w.dataset.ex]; return popSet(P, `<div class="sd-gp-h"><b>${t.here}</b></div><p class="sd-gp-p">${escH(E && E.fac || "")}</p>`) }
-    if (kind === "facets") return popSet(P, head + facets(G.f || []) + nav("facets"));
-    popSet(P, head + `<p class="sd-gp-p mute">${t.load}</p>`);
-    const D = (await grData()).find(x => x.id === g); if (!POP.includes(P)) return;
-    if (!D) return popSet(P, head + facets(G.f || []));
-    if (kind === "rule") return popSet(P, head + (D.table && D.table.length ? `<table class="sd-gp-t" lang="${LX.C.tl}">${D.table.map(r => `<tr>${r.map(c => `<td>${escH(gX(c))}</td>`).join("")}</tr>`).join("")}</table>` : facets(D.facets || G.f || [])) + nav("rule"));
+    if (kind === "here") { const w = anchor.closest(".lx-gram"), E = w && LX && LX.C.ex[w.dataset.ex]; return popSet(P, `<div class="sd-gp-h"><b>${t.here}</b></div><p class="sd-gp-p">${escH(E && E.fac || "")}</p>`) }
+    const G0 = (LX && LX.C.G || {})[g];
+    if (G0) popSet(P, `<div class="sd-gp-h"><b>${escH(G0[l] || G0.t || "")}</b></div><p class="sd-gp-p mute">${t.load}</p>`); else popSet(P, `<p class="sd-gp-p mute">${t.load}</p>`);
+    const [D, gl] = await grFind(g, tl); if (!POP.includes(P)) return;
+    const G = D ? { t: D.t, lv: D.lv, uk: D.uk, ru: D.ru, f: D.facets } : G0 || {}; P.tl = gl;
+    const head = `<div class="sd-gp-h"><b>${escH(G[l] || G.t || "")}</b><small lang="${gl}">${escH(G.t || "")}${G.lv ? " · " + G.lv : ""}</small></div>`;
+    const facets = F => `<ul class="sd-gp-f">${(F || []).map(f => `<li><b lang="${gl}">${escH(f[0])}</b> — ${escH(l === "ru" ? f[1] : f[2])}</li>`).join("")}</ul>`;
+    const nav = cur => `<div class="sd-gp-nav">${[["rule", "📖 " + t.rule], ["drill", t.drill], ["blitz", t.blitz]].filter(x => x[0] !== cur && (x[0] === "rule" || D)).map(([k, s]) => `<button type="button" class="sd-gp-b" data-gp="${k}" data-g="${g}" data-tl="${gl}">${s}</button>`).join("")}</div>`;
+    if (kind === "facets" || !D) return popSet(P, head + facets(G.f) + (D ? nav("facets") : ""));
+    if (kind === "rule") return popSet(P, head + (D.table && D.table.length ? `<table class="sd-gp-t" lang="${gl}">${D.table.map(r => `<tr>${r.map(c => `<td>${escH(gX(c))}</td>`).join("")}</tr>`).join("")}</table>` : facets(D.facets)) + nav("rule"));
     if (kind === "drill") return grMini(P, D, head, nav);
     if (kind === "blitz") return grBlitz(P, D, head, nav);
   }
   function grMini(P, D, head, nav) {
-    const t = LXT[lang()], l = lang(), tl = LX.C.tl, F = D.facets || [];
+    const t = LXT[lang()], l = lang(), tl = P.tl, F = D.facets || [];
     const W = gShuf((D.drill || []).filter(d => d[0] === "g" && d[1].split("___").length === 2 && !/[→—]/.test(d[1]) && !/[…—]/.test(d[2]))).slice(0, 3)
       .map(d => ({ s: gX(d[1]), h: gX(d[3] || ""), alts: d[2].split("/").map(x => x.trim()), f: d[4] }));
     const Q = gShuf(D.quiz || []).slice(0, 6 - W.length).map(q => ({ s: gX(q[0]), o: gShuf(q[1].map(gX)), alts: [gX(q[1][q[2]])], why: l === "ru" ? q[3] : q[4] }));
@@ -1950,7 +1962,7 @@
       if (i >= items.length) {
         const p = ok ? ptsAdd(`gram:${tl}:${D.id}:mini:${gDay()}`, ok, D.t) : 0;
         return popSet(P, head + `<div class="sd-md-res"><b>${t.res(ok, items.length)}</b>${p ? ` <span>${t.pts(p)}</span>` : ""}</div>` +
-          `<div class="sd-gp-nav"><button type="button" class="sd-gp-b on" data-gp="drill" data-g="${D.id}">↻ ${t.again}</button></div>` + nav("drill").replace('class="sd-gp-nav"', 'class="sd-gp-nav sub"'));
+          `<div class="sd-gp-nav"><button type="button" class="sd-gp-b on" data-gp="drill" data-g="${D.id}" data-tl="${tl}">↻ ${t.again}</button></div>` + nav("drill").replace('class="sd-gp-nav"', 'class="sd-gp-nav sub"'));
       }
       const it = items[i], gap = `<span class="sd-md-gap">${it.o ? "?" : ""}</span>`, s = escH(it.s).replace("___", it.o ? gap : `<input class="sd-md-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${i + 1}">`);
       popSet(P, head + `<div class="sd-md"><div class="sd-md-top"><span>${t.drill} · ${i + 1} / ${items.length}</span><i style="--p:${Math.round(i / items.length * 100)}%"></i></div>
@@ -1984,7 +1996,7 @@
     step();
   }
   function grBlitz(P, D, head, nav) {
-    const t = LXT[lang()], l = lang(), tl = LX.C.tl;
+    const t = LXT[lang()], l = lang(), tl = P.tl;
     const fixE = d => { const out = []; d[1].split(/\s+/).forEach(w => { if (gTok(w) !== d[2]) return out.push(w); if (d[3]) return out.push(w.replace(d[2], d[3]));
       const tail = w.slice(w.indexOf(d[2]) + d[2].length); if (tail && out.length) out[out.length - 1] += tail }); return out.join(" ") };
     const pool = [], seen = new Set(), add = (s, good, fix) => { s = gX(s).replace(/\s+/g, " ").trim(); if (!s || seen.has(s) || /___|…|→/.test(s)) return; seen.add(s); pool.push({ s, good, fix: fix ? gX(fix) : "" }) };
@@ -2000,7 +2012,7 @@
         const p = sc ? ptsAdd(`gram:${tl}:${D.id}:blitz:${gDay()}`, sc, D.t) : 0;
         popSet(P, head + `<div class="sd-md-res"><b>${t.res(sc, n)}</b>${p ? ` <span>${t.pts(p)}</span>` : ""}</div>` +
           (miss.length ? `<ul class="sd-bz-miss" lang="${tl}">${miss.slice(0, 5).map(m => `<li><s>${escH(m.s)}</s> <small lang="${l}">${m.good ? t.bright : t.bwrong}</small>${m.fix ? `<br>→ <b>${escH(m.fix)}</b>` : ""}</li>`).join("")}</ul>` : `<p class="sd-gp-p">${t.none}</p>`) +
-          `<div class="sd-gp-nav"><button type="button" class="sd-gp-b on" data-gp="blitz" data-g="${D.id}">↻ ${t.again}</button></div>` + nav("blitz").replace('class="sd-gp-nav"', 'class="sd-gp-nav sub"')) };
+          `<div class="sd-gp-nav"><button type="button" class="sd-gp-b on" data-gp="blitz" data-g="${D.id}" data-tl="${tl}">↻ ${t.again}</button></div>` + nav("blitz").replace('class="sd-gp-nav"', 'class="sd-gp-nav sub"')) };
       const show = () => {
         if (Date.now() >= end || i >= list.length) return finish();
         const it = list[i];
@@ -2015,6 +2027,40 @@
       const tick = () => { const b = P.card.querySelector(".sd-bz-t i"); if (b) b.style.width = Math.max(0, (end - Date.now()) / 600) + "%"; if (Date.now() >= end && !busy) finish() };
       P.timer = setInterval(tick, 200); show();
     };
+  }
+  /* ---- Правило сайта (3.12): дополнительные ссылки никогда не уводят со страницы — то, на что они ведут, открывается окном поверх.
+     Тема Грамматики — коротким окном (grPop), любая другая страница сайта — в окне-рамке (?embed=1: без шапки и помощника).
+     Переходом остаются только навигация: шапка, главная и ссылки на главной, ход урока (.lnav, a.go, a.next, части одного урока), «← назад»,
+     переходы внутри одного раздела тренажёра, ссылки с data-nav. Чужие сайты — в новой вкладке (страница остаётся). */
+  const NAVSEL = ".sitebar,.lnav,a.go,a.next,[data-nav]";
+  const spaSec = h => { const a = String(h || "").replace(/^#\/?/, "").split(/[/?]/).filter(Boolean)[0] || ""; return /^(gram|tx|goethe|school|read)$/.test(a) ? a : "train" };
+  document.addEventListener("click", e => {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest && e.target.closest("a[href]"); if (!a || a.hasAttribute("download")) return;
+    const raw = a.getAttribute("href") || ""; if (!raw || (raw[0] === "#" && !/^#\//.test(raw))) return;         // якорь на этой же странице
+    let u; try { u = new URL(raw, location.href) } catch (x) { return }
+    if (!/^https?:$/.test(u.protocol)) return;
+    const site = new URL(BASE, location.href);
+    if (u.origin !== site.origin || !u.pathname.startsWith(site.pathname)) { a.target = "_blank"; a.rel = "noopener"; return }
+    const samePage = u.pathname === location.pathname && u.search.replace(/[?&]embed=1/, "") === location.search.replace(/[?&]embed=1/, "");
+    if (EMBED) { if (!samePage) { e.preventDefault(); u.searchParams.set("embed", "1"); location.href = u.href } return }   // в окне — остаёмся в окне
+    if (a.closest(NAVSEL) || /^\s*←/.test(a.textContent)) return;
+    const rel = u.pathname.slice(site.pathname.length), here = location.pathname.slice(site.pathname.length);
+    if (/^(index\.html)?$/.test(rel) || /^(index\.html)?$/.test(here)) return;                                    // главная и её меню
+    if (samePage && !/^#\//.test(u.hash)) return;
+    if (/^lessons\//.test(rel) && u.pathname.replace(/[^/]*$/, "") === location.pathname.replace(/[^/]*$/, "")) return;   // части одного урока
+    const isW = /^words\/(index\.html)?$/.test(rel), h = u.hash.replace(/^#\/?/, "");
+    if (isW && !h) return;                                                                                            // главная тренажёра
+    if (isW && samePage && spaSec(u.hash) === spaSec(location.hash)) return;                                         // ход внутри раздела
+    e.preventDefault();
+    const m = isW && h.match(/^gram\/([\w-]+)(?:\/(test|blitz))?\/?$/);
+    if (m && !/^(exam|vs)-/.test(m[1])) return grPop(m[2] === "test" ? "drill" : m[2] || "rule", m[1], a);
+    framePop(u, a);
+  });
+  function framePop(u, a) {
+    u = new URL(u.href); u.searchParams.set("embed", "1");
+    const name = (a.textContent || "").replace(/\s+/g, " ").replace(/[→↗]/g, "").trim().slice(0, 80);
+    popOpen({ kind: "frame", label: name, html: `<iframe class="sd-pop-if" src="${escH(u.href)}" title="${escH(name)}"></iframe>` });
   }
   function lxRefresh() { clearTimeout(lkT); lkT = setTimeout(lkFrames, 150) }
   function refresh() { drawBar(); xmasBar(); drawGuide(); countVisit(); bkDraw() }

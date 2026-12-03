@@ -662,3 +662,13 @@ html body .page>.ex.lx-float .side{margin-left:50px}
 .sd-bz-miss{margin:4px 0 6px;padding-left:18px;font-size:14px}.sd-bz-miss li{margin:5px 0}.sd-bz-miss small{color:var(--muted,#857E73)}
 @media(prefers-reduced-motion:reduce){.sd-pop,.sd-pop-back{transition:none}}
 @media print{.sd-pop-back,.sd-pop-tip{display:none!important}}
+/* окно-рамка: другая страница сайта поверх текущей */
+.sd-pop-frame{position:fixed;left:50%;top:50%;transform:translate(-50%,-48%) scale(.985);width:min(960px,calc(100vw - 24px));height:min(86vh,900px);padding:0;overflow:hidden;display:flex;flex-direction:column}
+.sd-pop-frame.in{transform:translate(-50%,-50%)}
+.sd-pop-frame>.sd-pop-x{position:absolute;top:8px;right:10px;margin:0;float:none;box-shadow:0 2px 8px rgba(40,28,110,.18)}
+.sd-pop-frame>.sd-pop-in{flex:1;display:flex;min-height:0}
+.sd-pop-if{flex:1;width:100%;height:100%;border:0;border-radius:inherit;background:#FBF8FF}
+@media(max-width:640px){.sd-pop-frame{left:0;right:0;top:auto;bottom:0;width:auto;height:92vh;transform:translateY(8px);border-radius:20px 20px 0 0}.sd-pop-frame.in{transform:none}}
+/* страница внутри окна: только содержимое */
+html.sd-embed :is(.sitebar,.sguide,.sx-garland,.sx-fir,.sx-snow,.sd-doodles,.hwstage,.sfig,.sbk-fly){display:none!important}
+html.sd-embed body{padding-top:6px}
