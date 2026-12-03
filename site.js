@@ -1686,7 +1686,7 @@
      Вошедший ученик: у каждого упражнения с ответами кнопка «✏️ Онлайн» → пропуски становятся полями, [A / B] — кнопками выбора, квадраты — буквами;
      «Проверить» — верно / неверно, правильный ответ и пояснение из ключа; у длинных ответов — «Мой вариант тоже верный» (переводы бывают разными).
      Открытые упражнения (разминка, монолог, говорение) — пишешь и сравниваешь с образцом. Баллы — за первую проверку (sitePts).
-     Сбоку (для всех) — «📚 Грамматика задания»: тема сайта, её грани, грани из ключа, ссылки «Правило · 💪 Тренировка · ⚡ Бліц».
+     Панели «📚 Грамматика задания» сбоку больше нет (убрана 03.12 — лишняя).
      Ответы ученика — localStorage sd_lx_<урок> и облако lx_<урок> (Code.gs v12). Без входа — кнопка открывает вход. */
   const LXT = {
     uk: { go: "✏️ Онлайн", goT: "Виконати як тест прямо тут", need: "Увійди, щоб виконувати вправи уроку онлайн і перевіряти відповіді", check: "Перевірити", again: "Ще раз", cmp: "👀 Порівняти зі зразком",
@@ -1738,7 +1738,7 @@
         if (ch) { LS("sd_lx_" + slug, JSON.stringify(LX.st)); document.querySelectorAll(".lx-on").forEach(ex => lxOpen(ex, true)); lxMarks() } } }).catch(() => { });
     document.querySelectorAll(".page>.ex").forEach(ex => {
       const num = ((ex.querySelector("h2 .num") || {}).textContent || "").trim(), E = C.ex[num]; if (!E) return;
-      ex.dataset.lx = num; lxGram(ex, E);
+      ex.dataset.lx = num;   // панель «Грамматика задания» убрана 03.12 по решению преподавателя (lxGram больше не вызывается)
       if (!E.a || (!E.a.length && E.m !== "open")) return;
       const h = ex.querySelector("h2"), t = LXT[lang()];
       h.insertAdjacentHTML("beforeend", `<button type="button" class="lx-go" title="${t.goT}">${t.go}${LX.st[num] && LX.st[num].r ? " ✓" : ""}</button><button type="button" class="lx-key" title="${t.keyT}" aria-haspopup="dialog">${lxUnlocked() ? "🔑" : "🔒"} ${t.key}</button>`);

@@ -19,7 +19,7 @@ part1.html, part2.html (part3.html — у уроков из трёх часте�
 Уроки DTZ (id на dtz) попадают и в раздел «Goethe» сайта (words/#/goethe, поле sec в lessons.json); другой урок туда — --sec goethe.
 Только обновить кнопки готового урока: python3 tools/lesson_publish.py --repo homework_site --slug <адрес> --push
 Онлайн-проверка (3.12): keys1.md / keys2.md (рядом с частями или в текущей папке) → check.json (tools/lesson_check.py) и meta.check — вошедший ученик
-выполняет упражнения прямо на странице; сбоку — «Грамматика задания» (ключевая грамматика — из plan.md или --grammar G09).
+выполняет упражнения прямо на странице (панель «Грамматика задания» убрана 03.12; --grammar ни на что не влияет).
 Ключевые слова урока (3.12): из keys1.md («Словарь коллажа» и «второго яруса») — в meta.json, поле words; по ним герой-подсказчик
 на частях урока раз в 3 минуты показывает слово (site.js). keys1.md ищется рядом с --part1 и в текущей папке; другой файл — --keys1."""
 import argparse, datetime, html, json, os, re, subprocess, sys
