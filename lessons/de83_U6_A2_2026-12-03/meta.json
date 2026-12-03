@@ -10,5 +10,183 @@
  "part1": true,
  "nparts": 2,
  "part2": true,
- "hw": "https://sprichdeutsch2027.github.io/homework/de83_U6_A2_2026-12-03.html"
+ "hw": "https://sprichdeutsch2027.github.io/homework/de83_U6_A2_2026-12-03.html",
+ "words": [
+  {
+   "w": "das Paar",
+   "f": "die Paare",
+   "tr": "пара (двоє людей)",
+   "ex": "Die beiden sind ein schönes Paar.",
+   "ext": "Ці двоє — гарна пара.",
+   "k": "c"
+  },
+  {
+   "w": "kennenlernen",
+   "f": "hat kennengelernt",
+   "tr": "знайомитися, познайомитися",
+   "ex": "Ich lerne im Kurs neue Leute kennen.",
+   "ext": "Я знайомлюся на курсі з новими людьми.",
+   "k": "c"
+  },
+  {
+   "w": "sich verlieben (in + Akk)",
+   "f": "hat sich verliebt",
+   "tr": "закохатися (в когось)",
+   "ex": "Sie hat sich in ihn verliebt.",
+   "ext": "Вона закохалася в нього.",
+   "k": "c"
+  },
+  {
+   "w": "sich verloben (mit + Dat)",
+   "f": "hat sich verlobt",
+   "tr": "заручитися",
+   "ex": "Tom und Ida haben sich verlobt.",
+   "ext": "Том та Іда заручилися.",
+   "k": "c"
+  },
+  {
+   "w": "verlobt",
+   "tr": "заручений, заручена",
+   "ex": "Meine Kollegin ist verlobt.",
+   "ext": "Моя колега заручена.",
+   "k": "c"
+  },
+  {
+   "w": "der Ring",
+   "f": "die Ringe",
+   "tr": "каблучка, кільце",
+   "ex": "Der Ring ist aus Gold.",
+   "ext": "Каблучка із золота.",
+   "k": "c"
+  },
+  {
+   "w": "das Gefühl",
+   "f": "die Gefühle",
+   "tr": "почуття",
+   "ex": "Er zeigt seine Gefühle nicht.",
+   "ext": "Він не показує своїх почуттів.",
+   "k": "c"
+  },
+  {
+   "w": "geschieden",
+   "tr": "розлучений, розлучена",
+   "ex": "Mein Nachbar ist geschieden.",
+   "ext": "Мій сусід розлучений.",
+   "k": "c"
+  },
+  {
+   "w": "der Schatz",
+   "f": "die Schätze",
+   "tr": "любий, кохана (звертання); скарб",
+   "ex": "Kommst du mit, Schatz?",
+   "ext": "Підеш зі мною, любий?",
+   "k": "c"
+  },
+  {
+   "w": "verheiratet",
+   "tr": "одружений, заміжня",
+   "ex": "Sie ist seit fünf Jahren verheiratet.",
+   "ext": "Вона заміжня вже п'ять років.",
+   "k": "c"
+  },
+  {
+   "w": "ledig",
+   "tr": "неодружений, незаміжня",
+   "ex": "Im Formular steht: ledig.",
+   "ext": "У формулярі написано: неодружений.",
+   "k": "c"
+  },
+  {
+   "w": "sich verstehen",
+   "f": "hat sich verstanden",
+   "tr": "розуміти одне одного, ладнати",
+   "ex": "Wir verstehen uns sehr gut.",
+   "ext": "Ми дуже добре ладнаємо.",
+   "k": "c"
+  },
+  {
+   "w": "romantisch",
+   "tr": "романтичний",
+   "ex": "Das Picknick war sehr romantisch.",
+   "ext": "Пікнік був дуже романтичний.",
+   "k": "c"
+  },
+  {
+   "w": "zusammen sein",
+   "f": "ist zusammen gewesen",
+   "tr": "бути разом, зустрічатися (як пара)",
+   "ex": "Sind die beiden noch zusammen?",
+   "ext": "Ці двоє ще разом?",
+   "k": "c"
+  },
+  {
+   "w": "sich trennen",
+   "f": "hat sich getrennt",
+   "tr": "розійтися, розлучитися",
+   "ex": "Sie haben sich im Mai getrennt.",
+   "ext": "Вони розійшлися в травні.",
+   "k": "c"
+  },
+  {
+   "w": "einen Antrag machen",
+   "f": "hat … gemacht",
+   "tr": "зробити пропозицію (руки)",
+   "ex": "Er hat ihr einen Antrag gemacht.",
+   "ext": "Він зробив їй пропозицію.",
+   "k": "s"
+  },
+  {
+   "w": "vermissen",
+   "f": "hat vermisst",
+   "tr": "сумувати (за кимось)",
+   "ex": "Ich vermisse dich.",
+   "ext": "Я сумую за тобою.",
+   "k": "s"
+  },
+  {
+   "w": "treu",
+   "tr": "вірний",
+   "ex": "Mein Hund ist sehr treu.",
+   "ext": "Мій пес дуже вірний.",
+   "k": "s"
+  },
+  {
+   "w": "die Fernbeziehung",
+   "f": "die Fernbeziehungen",
+   "tr": "стосунки на відстані",
+   "ex": "Sie haben eine Fernbeziehung.",
+   "ext": "У них стосунки на відстані.",
+   "k": "s"
+  },
+  {
+   "w": "die Beziehung",
+   "f": "die Beziehungen",
+   "tr": "стосунки",
+   "ex": "Er ist in einer Beziehung.",
+   "ext": "Він у стосунках.",
+   "k": "s"
+  },
+  {
+   "w": "das Vertrauen",
+   "tr": "довіра",
+   "ex": "Vertrauen ist sehr wichtig.",
+   "ext": "Довіра дуже важлива.",
+   "k": "s"
+  },
+  {
+   "w": "der Partner",
+   "f": "die Partner",
+   "tr": "партнер, друг (у парі)",
+   "ex": "Ihr Partner kommt aus Graz.",
+   "ext": "Її партнер з Граца.",
+   "k": "s"
+  },
+  {
+   "w": "allein",
+   "tr": "сам, сама, на самоті",
+   "ex": "Sie fährt allein in den Urlaub.",
+   "ext": "Вона їде у відпустку сама.",
+   "k": "s"
+  }
+ ]
 }

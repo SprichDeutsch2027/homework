@@ -10,5 +10,185 @@
  "part1": true,
  "nparts": 2,
  "part2": true,
- "hw": "https://sprichdeutsch2027.github.io/homework/de26_U5_B1_2026-12-03.html"
+ "hw": "https://sprichdeutsch2027.github.io/homework/de26_U5_B1_2026-12-03.html",
+ "words": [
+  {
+   "w": "vorhaben",
+   "f": "hat vorgehabt",
+   "tr": "планировать, собираться",
+   "ex": "Hast du am Samstag schon was vor?",
+   "ext": "У тебя на субботу уже есть планы?",
+   "k": "c"
+  },
+  {
+   "w": "vorschlagen",
+   "f": "hat vorgeschlagen",
+   "tr": "предлагать",
+   "ex": "Ich schlage einen Ausflug vor.",
+   "ext": "Я предлагаю поездку.",
+   "k": "c"
+  },
+  {
+   "w": "zusagen (D)",
+   "f": "hat zugesagt",
+   "tr": "принять приглашение, согласиться",
+   "ex": "Ich habe ihr schon zugesagt.",
+   "ext": "Я ей уже пообещала прийти.",
+   "k": "c"
+  },
+  {
+   "w": "absagen (D)",
+   "f": "hat abgesagt",
+   "tr": "отказаться, отменить",
+   "ex": "Leider muss ich absagen.",
+   "ext": "К сожалению, мне придётся отказаться.",
+   "k": "c"
+  },
+  {
+   "w": "ausfallen",
+   "f": "ist ausgefallen",
+   "tr": "не состояться, отменяться",
+   "ex": "Das Konzert fällt heute aus.",
+   "ext": "Концерт сегодня отменяется.",
+   "k": "c"
+  },
+  {
+   "w": "ausgebucht",
+   "tr": "всё распродано, мест нет",
+   "ex": "Das Hotel ist ausgebucht.",
+   "ext": "В отеле нет мест.",
+   "k": "c"
+  },
+  {
+   "w": "sich einigen auf + A",
+   "f": "hat sich geeinigt",
+   "tr": "договориться о чём-то",
+   "ex": "Wir einigen uns auf den See.",
+   "ext": "Мы договариваемся поехать на озеро.",
+   "k": "c"
+  },
+  {
+   "w": "abstimmen über + A",
+   "f": "hat abgestimmt",
+   "tr": "голосовать",
+   "ex": "Wir stimmen im Chat ab.",
+   "ext": "Мы голосуем в чате.",
+   "k": "c"
+  },
+  {
+   "w": "sich verabreden mit + D",
+   "f": "hat sich verabredet",
+   "tr": "договориться о встрече",
+   "ex": "Ich verabrede mich mit Anna.",
+   "ext": "Я договариваюсь о встрече с Анной.",
+   "k": "c"
+  },
+  {
+   "w": "faulenzen",
+   "f": "hat gefaulenzt",
+   "tr": "бездельничать, лениться",
+   "ex": "Am Sonntag faulenze ich.",
+   "ext": "В воскресенье я бездельничаю.",
+   "k": "c"
+  },
+  {
+   "w": "ausschlafen",
+   "f": "hat ausgeschlafen",
+   "tr": "выспаться",
+   "ex": "Morgen schlafe ich aus.",
+   "ext": "Завтра я высплюсь.",
+   "k": "c"
+  },
+  {
+   "w": "der Terminkalender",
+   "f": "die Terminkalender",
+   "tr": "ежедневник, календарь встреч",
+   "ex": "Mein Terminkalender ist voll.",
+   "ext": "Мой ежедневник заполнен.",
+   "k": "c"
+  },
+  {
+   "w": "die Vorfreude",
+   "f": "nur Singular",
+   "tr": "радостное предвкушение",
+   "ex": "Die Vorfreude ist groß.",
+   "ext": "Предвкушение огромное.",
+   "k": "c"
+  },
+  {
+   "w": "gemeinsam",
+   "tr": "вместе, общий",
+   "ex": "Wir kochen gemeinsam.",
+   "ext": "Мы готовим вместе.",
+   "k": "c"
+  },
+  {
+   "w": "abwechslungsreich",
+   "tr": "разнообразный",
+   "ex": "Das Programm ist abwechslungsreich.",
+   "ext": "Программа разнообразная.",
+   "k": "c"
+  },
+  {
+   "w": "der Tagesausflug",
+   "f": "die Tagesausflüge",
+   "tr": "однодневная поездка",
+   "ex": "Wir machen einen Tagesausflug.",
+   "ext": "Мы едем на один день.",
+   "k": "s"
+  },
+  {
+   "w": "verplant",
+   "tr": "все дни расписаны, нет свободного времени",
+   "ex": "Am Wochenende bin ich total verplant.",
+   "ext": "На выходных у меня всё расписано.",
+   "k": "s"
+  },
+  {
+   "w": "kurzentschlossen",
+   "tr": "не долго думая, спонтанно",
+   "ex": "Kurzentschlossen fahren wir weg.",
+   "ext": "Не долго думая, мы уезжаем.",
+   "k": "s"
+  },
+  {
+   "w": "sich aufraffen zu + D",
+   "f": "hat sich aufgerafft",
+   "tr": "заставить себя, собраться с силами",
+   "ex": "Ich raffe mich zum Sport auf.",
+   "ext": "Я заставляю себя пойти на спорт.",
+   "k": "s"
+  },
+  {
+   "w": "dazwischenkommen",
+   "f": "ist dazwischengekommen",
+   "tr": "помешать (о непредвиденном)",
+   "ex": "Mir ist etwas dazwischengekommen.",
+   "ext": "У меня кое-что случилось (помешало).",
+   "k": "s"
+  },
+  {
+   "w": "der Tapetenwechsel",
+   "f": "nur Singular",
+   "tr": "смена обстановки",
+   "ex": "Ich brauche einen Tapetenwechsel.",
+   "ext": "Мне нужна смена обстановки.",
+   "k": "s"
+  },
+  {
+   "w": "unternehmen",
+   "f": "hat unternommen",
+   "tr": "предпринимать, заняться чем-то",
+   "ex": "Was unternehmen wir heute?",
+   "ext": "Чем займёмся сегодня?",
+   "k": "s"
+  },
+  {
+   "w": "Lust haben auf + A",
+   "tr": "хотеть, быть не прочь",
+   "ex": "Ich habe Lust auf Pizza.",
+   "ext": "Мне хочется пиццы.",
+   "k": "s"
+  }
+ ]
 }

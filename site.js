@@ -111,18 +111,28 @@
       out.push(crLine(c, c * .8 + s * .12, c + crJ(4), s * .98, .9)); return out },
     cloud: (s) => { const p = []; for (let t = 0; t <= 6.6; t += .14) { const r = s * (.3 + .09 * Math.abs(Math.sin(t * 2.5))); p.push([s / 2 + r * Math.cos(t) * 1.3, s / 2 + r * Math.sin(t) * .8 + crJ(.6)]) } return [crP(p)] },
     wave: (s) => { const p = []; for (let x = 0; x <= s; x += 4) p.push([x, s / 2 + Math.sin(x / s * 12.5) * s * .12 + crJ(.8)]); return [crP(p)] } };
+  /* зимние каракули (в сезон Рождества — вместо солнышка, цветка и волны): снежинка, ёлочная игрушка, леденец-тросточка */
+  Object.assign(DOOD, {
+    flake: (s) => { const c = s / 2, out = []; for (let i = 0; i < 6; i++) { const t = i * Math.PI / 3 + crJ(.05), ex = c + Math.cos(t) * s * .46, ey = c + Math.sin(t) * s * .46;
+      out.push(crLine(c, c, ex, ey, .4)); const mx = c + Math.cos(t) * s * .3, my = c + Math.sin(t) * s * .3;
+      for (const d of [-.6, .6]) out.push(crLine(mx, my, mx + Math.cos(t + d) * s * .12, my + Math.sin(t + d) * s * .12, .2)) } return out },
+    ball: (s) => { const c = s / 2, r = s * .32; return [crLoop(c - r, c - r + s * .08, 2 * r, 2 * r, r, { a: .8, ov: .1 }), crLine(c - s * .08, c - r + s * .06, c + s * .08, c - r + s * .06, .2),
+      crLine(c, c - r + s * .04, c, s * .06, .2), crLine(c - r * .8, c + s * .08, c + r * .8, c + s * .02, .6)] },
+    cane: (s) => { const p = []; for (let t = Math.PI; t <= Math.PI * 2.05; t += .2) p.push([s * .5 + Math.cos(t) * s * .16, s * .26 + Math.sin(t) * s * .16]);
+      p.push([s * .66, s * .95]); const out = [crP(p)]; for (let y = .4; y < .9; y += .16) out.push(crLine(s * .6, s * y, s * .72, s * (y + .08), .2)); return out } });
+  const XDOOD = ["flake", "ball", "cane"];
   const DTXT = ["Hallo!", "ä ö ü", "ABC", "Hi!", "1 2 3", "ß"];
   function crDoodles() {
     let box = document.querySelector(".sd-doodles");
     const W = innerWidth, H = innerHeight, mx = (W - 1100) / 2;
-    if (mx < 70 || !document.documentElement.classList.contains("sd-kid") || !/^(hub|hw|train|school|gram|goethe|stats|basket|notes)$/.test(document.documentElement.dataset.sec || "")) { if (box) box.remove(); return }
+    if (mx < 70 || !/\bsd-(kid|lkid)\b/.test(document.documentElement.className) || !/^(hub|hw|train|school|gram|goethe|stats|basket|notes)$/.test(document.documentElement.dataset.sec || "")) { if (box) box.remove(); return }
     if (!box) { box = document.createElement("div"); box.className = "sd-doodles"; box.setAttribute("aria-hidden", "true"); document.body.prepend(box);
       const R = document.documentElement, bg = getComputedStyle(document.body).backgroundColor;        // рисунки лежат под страницей: фон — у html
       if (bg && !/rgba\(0, 0, 0, 0\)|transparent/.test(bg)) { R.style.backgroundColor = bg; document.body.style.background = "transparent" } }
-    crS = 29; const kinds = Object.keys(DOOD); let out = "", n = 0;
+    crS = 29; const kinds = Object.keys(DOOD).filter(k => xmasOn() ? !/^(sun|flower|wave)$/.test(k) : !XDOOD.includes(k)); let out = "", n = 0;
     for (const side of [0, 1]) for (let y = 110; y < H - 60; y += 150 + crR() * 70) {
       const s = Math.min(mx - 24, 52 + crR() * 26), x = side ? W - mx + 12 + crR() * Math.max(0, mx - s - 24) : 12 + crR() * Math.max(0, mx - s - 24), col = KID[(n * 5 + side) % 6], rot = crJ(16);
-      if (s < 34) continue;
+      if (s < 34 || (!side && y > H - 240 && document.querySelector(".sx-fir"))) continue;   // слева внизу — ёлка
       if (n % 4 === 3) out += `<text x="${x}" y="${y + s * .6}" transform="rotate(${rot} ${x + s / 2} ${y + s / 2})" font-family="Shantell Kid, Caveat, cursive" font-weight="700" font-size="${Math.round(s * .42)}" fill="${col}" filter="url(#sd-cr)">${DTXT[(n >> 2) % DTXT.length]}</text>`;
       else out += `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${rot.toFixed(1)} ${s / 2} ${s / 2})">${DOOD[kinds[(n + side * 3) % kinds.length]](s).map(d => `<path d="${d}"/>`).join("")}</g>`.replace("<g ", `<g fill="none" stroke="${col}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#sd-cr)" `);
       n++ }
@@ -216,7 +226,7 @@
       lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=22"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=23"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
     l.onload = () => { fitBar(); crBar() }; document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -340,7 +350,7 @@
     if (!SS("sd_vis")) { SS("sd_vis", "1"); hit("visits") }
     if (sec && !SS("sd_s_" + sec)) { SS("sd_s_" + sec, "1"); hit(`s-${sec}-${day.slice(0, 7)}`) }
   }
-  /* ---- Рождество: гирлянда на шапке, лёгкий снег, ёлочка в углу ----
+  /* ---- Рождество: гирлянда на шапке, лёгкий снег, ёлка в углу (качается от ветра, в снегу, с гирляндой) ----
      Включается само с 30 ноября по 7 января включительно (дата по Киеву); ?xmas=1 / ?xmas=0 в адресе — проверить вне сезона.
      Рисунки не ловят нажатия и не закрывают кнопки; при «уменьшить движение» снег не идёт; при печати всё скрыто. */
   function xmasOn() { const q = location.search.match(/[?&]xmas=([01])/); if (q) return q[1] === "1";
@@ -353,13 +363,33 @@
     const gl = document.createElement("div"); gl.className = "sx-garland"; gl.setAttribute("aria-hidden", "true");
     gl.innerHTML = `<svg viewBox="0 0 100 14" preserveAspectRatio="none"><path d="M0 2Q12.5 22 25 2T50 2T75 2T100 2" fill="none" stroke="#2F4A3A" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>${b}`;
     d.appendChild(gl) }
+  /* ёлка мелком (3.12): ярусы качаются, как от ветра (каждый следующий — чуть сильнее), на ветках снег, гирлянда мигает, звезда мерцает */
+  function firSvg() {
+    crS = 41; const T = [[60, 66, 128, 52, 34], [60, 40, 98, 40, 26], [60, 16, 66, 28, 18]];   // ярус: x вершины, y вершины, y низа, полуширина низа, полуширина «ступеньки»
+    const tier = ([x, y, b, w, s], i) => { const m = y + (b - y) * .55;
+      const d = `M${x} ${y}L${x + s} ${m}L${x + s - 7} ${m + 1}L${x + w} ${b}L${x - w} ${b}L${x - s + 7} ${m + 1}L${x - s} ${m}Z`;
+      const id = "sx-tc" + i, snow = [];
+      for (let k = -w + 2; k < w - 6; k += 6.5 + crR() * 2.5) snow.push(`M${x + k} ${b - 1}q4 ${-4.5 - crR() * 2} 8.5 0q-4.2 ${5 + crR() * 2.5} -8.5 0z`);
+      snow.push(`M${x} ${y - 1}L${x + 11} ${y + 15}q-3 4 -6 1q-2.5 4 -5 0q-2.5 4 -5 0q-3 3 -6 -1z`);
+      for (const sg of [-1, 1]) snow.push(`M${x + sg * (s - 12)} ${m}q${sg * 6} -4 ${sg * 13} 1q${-sg * 6} 5 ${-sg * 13} -1z`);
+      return `<defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs><path d="${d}" fill="${["#2E8B57", "#2F9660", "#34A267"][i]}" stroke="#1F6B43" stroke-width="1.6" stroke-linejoin="round" filter="url(#sd-cr)"/>` +
+        `<g clip-path="url(#${id})"><path d="M${x} ${y - 4}L${x + w + 4} ${b + 4}H${x}Z" fill="#1F6B43" opacity=".28"/><path d="${crHatch(120, 160, 5)}" fill="none" stroke="#7CCB8F" stroke-width="1.3" opacity=".35"/></g>` +
+        `<path d="${snow.join("")}" fill="#fff" stroke="#BFD3E6" stroke-width=".7" filter="url(#sd-cri)"/>` };
+    const glr = (x1, y1, cx, cy, x2, y2, n, o) => { let b = ""; for (let i = 0; i < n; i++) { const t = (i + .5) / n, u = 1 - t, px = u * u * x1 + 2 * u * t * cx + t * t * x2, py = u * u * y1 + 2 * u * t * cy + t * t * y2;
+        b += `<circle class="sx-bulb" cx="${px.toFixed(1)}" cy="${(py + 2.6).toFixed(1)}" r="2.8" style="--b:${XC[(i + o) % XC.length]};animation-delay:${((i + o) * .43) % 2.4}s"/>` }
+      return `<path d="M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}" fill="none" stroke="#3B4A3F" stroke-width="1" opacity=".8"/>${b}` };
+    return `<svg viewBox="0 0 120 160" aria-hidden="true">` +
+      `<path d="M54 126h12v18h-12z" fill="#8C6A4A" stroke="#5E4530" stroke-width="1.2" filter="url(#sd-cr)"/>` +
+      `<path d="M4 152q18-16 56-16t56 16q-56 10-112 0z" fill="#fff" stroke="#BFD3E6" stroke-width="1.1" filter="url(#sd-cri)"/>` +
+      `<g class="sw1">${tier(T[0], 0)}${glr(26, 104, 62, 122, 100, 106, 6, 0)}` +
+        `<g class="sw2">${tier(T[1], 1)}${glr(34, 78, 60, 92, 88, 76, 5, 2)}` +
+          `<g class="sw3">${tier(T[2], 2)}${glr(44, 50, 60, 60, 76, 48, 3, 4)}` +
+            `<path class="sx-star" d="M60 2l2.6 5.4 5.9.8-4.3 4.1 1 5.9L60 15.4l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="#F5B83D" stroke="#C98A12" stroke-width="1" filter="url(#sd-cri)"/>` +
+      `</g></g></g><path d="M22 147l1.5 .5M88 143l1.5 .4M40 150l1 .3" stroke="#BFD3E6" stroke-width="1.4" stroke-linecap="round"/></svg>` }
   function xmas() {
     if (!xmasOn() || document.querySelector(".sx-fir")) return;
     document.documentElement.classList.add("sd-xmas");
-    const fir = document.createElement("div"); fir.className = "sx-fir"; fir.setAttribute("aria-hidden", "true");
-    fir.innerHTML = `<svg viewBox="0 0 60 76"><path d="M30 8 46 30H38L52 48H42L56 66H4L18 48H8L22 30H14Z" fill="#2E8B57"/><path d="M30 8 46 30H38L52 48H42L56 66H30Z" fill="#26774A"/>` +
-      `<rect x="26" y="66" width="8" height="8" rx="1.5" fill="#8C6A4A"/><path d="M30 1l2.1 4.3 4.7.7-3.4 3.3.8 4.7L30 11.8 25.8 14l.8-4.7-3.4-3.3 4.7-.7z" fill="#F5B83D"/>` +
-      [[24, 26, 0], [36, 38, 1], [20, 44, 2], [40, 56, 3], [26, 58, 4], [32, 46, 0]].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="${XC[c]}"/>`).join("") + `</svg>`;
+    crDefs(); const fir = document.createElement("div"); fir.className = "sx-fir"; fir.setAttribute("aria-hidden", "true"); fir.innerHTML = firSvg();
     document.body.appendChild(fir);
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const cv = document.createElement("canvas"); cv.className = "sx-snow"; cv.setAttribute("aria-hidden", "true"); document.body.appendChild(cv);
@@ -968,12 +998,19 @@
     if (sxLoad) return; const s = String(getSelection() || ""); if ((s.match(/[A-Za-zÄÖÜäöüß]{2,}/g) || []).length < 2) return;
     sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=6"; document.head.appendChild(sxLoad);
   });
-  /* ---- 👋 герой приходит со словом: раз в 4–5 минут (общий отсчёт на все страницы — localStorage sd_fig_at) из угла или сбоку;
-     в облачке — слово, которое ученик только что видел (текст на экране и в блоке, где он отвечал), и перевод; вслух не говорит.
-     Слова — с переводом, не самые простые (частотность < 6,0) и не те, что он уже закрашивал. Пока открыто окно или ученик не активен — ждёт. */
-  const FIG = { who: ["danya", "lyuda", "vitya", "nika", "igor", "irina", "rosa", "amir"], spots: ["tl", "tr", "l", "r"] };
+  /* ---- 👋 герой приходит со словом ----
+     На частях урока (3.12) — раз в 3 минуты (первый раз — через минуту), и только КЛЮЧЕВЫЕ слова темы урока:
+       1) meta.json урока, поле words — Словарь коллажа и второго яруса из «Ключей 1» (кладёт tools/lesson_publish.py);
+       2) иначе — тема тренажёра с тем же номером и названием: слова «ядра» набора по уровню урока (easy · course · hard · harder);
+       3) иначе (урок не из курса) — как на других страницах: слово, которое ученик только что видел.
+     Подача — по уровню урока: Starter/A1 — слово пишется по буквам, крупный перевод и пример с переводом; A2 — перевод, пример по-немецки;
+     B1 — справка (формы), пример, перевод под кнопкой; B2+ — то же и «составь свой пример». Чем ниже уровень, тем дольше герой ждёт.
+     Герой заходит сбоку (слева, справа, иногда снизу) и уходит в другую сторону (обратно, вниз или через низ экрана на другую сторону);
+     в сезон — в рождественском: шапка, ёлочная игрушка в руке, облачко-открытка с остролистом. На других страницах — раз в 4–5 минут, как раньше.
+     Общий отсчёт на все страницы — localStorage sd_fig_at; показанные слова урока — sd_lkw_<урок>. Проверка: siteFig() в консоли. */
+  const FIG = { who: ["danya", "lyuda", "vitya", "nika", "igor", "irina", "rosa", "amir"] };
   const STOP = /^(der|die|das|den|dem|des|ein|eine|einen|einem|einer|und|oder|aber|denn|nicht|kein|keine|ich|du|er|sie|es|wir|ihr|mich|mir|dich|dir|sich|uns|euch|ist|sind|bin|bist|war|hat|haben|habe|wird|werden|mit|von|für|auf|aus|bei|nach|zum|zur|vom|beim|im|am|in|an|zu|um|wie|was|wer|wo|wann|warum|auch|noch|schon|nur|sehr|dann|hier|dort|the|and|but|you|your|they|their|this|that|with|from|have|has|was|were|are|will|would|what|when|where|which|there|here|about|into|very|just)$/i;
-  let lastBlock = null, lastAct = Date.now(), figBusy = false;
+  let lastBlock = null, lastAct = Date.now(), figBusy = false; const figOpen = Date.now();
   const blockOf = el => el && el.closest && el.closest("section,article,li,fieldset,form,.card,.task,.q,.ex,[class*=task],[class*=item],p,div");
   ["pointerdown", "keydown", "input", "scroll"].forEach(ev => addEventListener(ev, e => { lastAct = Date.now(); if (ev !== "scroll") { const b = blockOf(e.target); if (b && !b.closest(".sitebar,.sbk,.sguide,.sfig,.sxp,.sask")) lastBlock = b } }, { passive: true, capture: true }));
   function seenWords() {
@@ -988,32 +1025,118 @@
     for (const w of shuf(cand.slice(0, 14)).concat(cand.slice(14))) {
       if (/[Ѐ-ӿ]/.test(w)) continue; const tl = pageTL(w), r = await trLook(w, tl, "").catch(() => null);
       if (!r || r.name || r.part || !r.tr || !r.tr[lang()] || (r.z && r.z >= 60)) continue;
-      return { w, tl, lem: r.lem, tr: firstM2(r.tr[lang()]) };
+      const lem = r.lem && r.lem.toLowerCase() !== w.toLowerCase() && !/[+/]/.test(r.lem) ? r.lem : "";
+      return { w, tl, f: lem, tr: firstM2(r.tr[lang()]), ex: "", ext: "" };
     }
     return null;
   }
   const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a };
-  async function figVisit() {
-    if (figBusy || document.hidden || Date.now() - lastAct > 120000 || !ask.hidden || document.querySelector(".sxp:not([hidden]),.sacc:not([hidden]) .sacc-box") || document.documentElement.classList.contains("sd-printing")) return false;
-    const x = await figWord(); if (!x) return false;
-    figBusy = true; LS("sd_fig_at", String(Date.now()));
-    const who = FIG.who[Math.floor(Math.random() * FIG.who.length)], spots = innerWidth < 640 ? ["tl", "tr"] : FIG.spots, spot = spots[Math.floor(Math.random() * spots.length)], sp = hatsOn() ? "sp_x" : "sp";
-    const f = document.createElement("div"); f.className = "sfig " + spot; f.setAttribute("role", "status");
-    const lem = x.lem && x.lem.toLowerCase() !== x.w.toLowerCase() && !/[+/]/.test(x.lem) ? x.lem : "";
-    f.innerHTML = `<img src="${BASE}words/img/loc/${sp}/${who}_wup.webp" alt="" draggable="false"><div class="sfig-b"><b lang="${x.tl}">${escH(x.w)}</b>${lem ? `<small lang="${x.tl}">${escH(lem)}</small>` : ""}<span>${escH(x.tr)}</span><button type="button" aria-label="✕">✕</button></div>`;
-    document.body.appendChild(f); requestAnimationFrame(() => f.classList.add("in"));
-    const img = f.querySelector("img"); setTimeout(() => { img.src = `${BASE}words/img/loc/${sp}/${who}_talk.webp` }, 1600);
-    const bye = () => { if (!f.isConnected || f.classList.contains("out")) return; f.classList.add("out"); f.classList.remove("in"); setTimeout(() => { f.remove(); figBusy = false }, 900) };
-    f.querySelector("button").onclick = bye; f.querySelector("b").onclick = () => playW(lem || x.w, x.tl);
-    let left = 9000; const tick = setInterval(() => { if (f.matches(":hover")) return; left -= 500; if (left <= 0) { clearInterval(tick); bye() } }, 500);
+  /* --- слова урока --- */
+  const LVR = { STARTER: 0, A1: 1, A2: 2, "A2-B1": 2.5, B1: 3, B2: 4, C1: 5, C2: 6 };
+  const lvRank = s => { const m = String(s || "").toUpperCase().match(/STARTER|A2-B1|[ABC][12]/); return m ? LVR[m[0]] : 2 };
+  const jfetch = async u => { try { const r = await fetch(u); return r.ok ? await r.json() : null } catch (e) { return null } };
+  let lkData = null;
+  function lkWords() {
+    if (lkData) return lkData;
+    return lkData = (async () => {
+      const m = await jfetch(location.pathname.replace(/[^/]*$/, "") + "meta.json"); if (!m) return null;
+      const L = m.lang === "ru" || m.lang === "uk" ? m.lang : lang(), rank = lvRank(m.level || m.stufe), slug = m.slug || location.pathname.split("/").slice(-2)[0];
+      const tl = /^(en|be|gb)/i.test(m.id || slug) ? "en" : "de", pick = t => t == null ? "" : typeof t === "string" ? t : (t[L] || "");
+      const clean = s => escH(String(s || "").replace(/<(?!\/?u>)[^>]*>/g, "")).replace(/&lt;(\/?)u&gt;/g, "<$1u>");
+      if (Array.isArray(m.words) && m.words.length)
+        return { rank, tl, slug, src: "lesson", list: m.words.map(x => ({ w: x.w, f: x.f || "", tr: pick(x.tr), ex: x.ex || "", ext: pick(x.ext) })).filter(x => x.w && x.tr) };
+      const none = { rank, tl, slug, src: "", list: [] };                       // урок не из курса: слова — с экрана, подача — по уровню урока
+      const id = String(m.id || slug).match(/^(de|en)(\d+)/i); if (!id) return none;
+      const dir = BASE + (id[1].toLowerCase() === "en" ? "words/data_en/" : "words/data/") + "topics/", file = n => `${dir}T${String(n).padStart(3, "0")}.json`;
+      const T = await jfetch(file(+id[2])); if (!T || !T.words) return none;
+      const norm = s => String(s || "").toLowerCase().replace(/[^a-zäöüß0-9]+/g, " ").trim();
+      if (norm(String(m.title || "").split(" · ")[0]) !== norm(T.name)) return none;     // в тренажёре та же тема, что у урока
+      const d = rank - lvRank(T.level), set = d < -.5 ? "easy" : d <= .5 ? "course" : d <= 1.5 ? "hard" : "harder";
+      const S = (T.sets && (T.sets[set] || T.sets.course)) || {}, byN = new Map(T.words.map(w => [w.n, w])), out = [], firsts = {};
+      for (const n of (S.core || []).concat((S.core || []).length < 8 ? S.quick || [] : [])) { const w = byN.get(n); if (w && !out.includes(w)) out.push(w) }
+      for (const w of out) if (!w.tr && w.first && w.first !== T.id) {      // слово-повтор: перевод — в теме, где оно появилось
+        const F = firsts[w.first] || (firsts[w.first] = await jfetch(file(w.first))), o = F && F.words && F.words.find(x => x.k === w.k);
+        if (o) { w.tr = o.tr; w.ex = w.ex || o.ex } }
+      return { rank, tl, slug, src: "topic", list: out.filter(w => w.tr && pick(w.tr)).map(w => ({ w: w.w, f: "", tr: pick(w.tr), ex: w.ex ? clean(w.ex.de || w.ex.en) : "", ext: w.ex ? pick(w.ex) : "", html: 1 })) };
+    })();
+  }
+  async function lkPick() {
+    const D = await lkWords(); if (!D || !D.list.length) return null;
+    const key = "sd_lkw_" + D.slug; let seen = []; try { seen = JSON.parse(LS(key) || "[]") } catch (e) { }
+    let left = D.list.filter(x => !seen.includes(x.w)); if (!left.length) { seen = []; left = D.list }
+    const x = left[Math.floor(Math.random() * Math.min(3, left.length))];          // по порядку словаря (сначала коллаж), с небольшим разбросом
+    seen.push(x.w); LS(key, JSON.stringify(seen.slice(-80)));
+    return Object.assign({ tl: D.tl, rank: D.rank }, x);
+  }
+  /* --- облачко по уровню --- */
+  const FT = { uk: { a1: "Слово уроку ✨", a2: "Пам’ятаєш?", show: "👁 переклад", ex: "приклад" }, ru: { a1: "Слово урока ✨", a2: "Помнишь?", show: "👁 перевод", ex: "пример" } };
+  const FTL = { de: { b1: "Erinnerst du dich?", b2: "Benutz es heute!", own: "✍️ Bilde einen eigenen Satz!" }, en: { b1: "Remember this one?", b2: "Use it today!", own: "✍️ Make your own sentence!" } };
+  function figCard(x) {
+    const r = x.rank ?? 2, t = FT[lang()], tg = FTL[x.tl] || FTL.de, ex = x.ex ? (x.html ? x.ex : escH(x.ex)) : "";
+    const word = r <= 2.5 ? `<b class="sf-w sf-type" lang="${x.tl}" style="--n:${[...x.w].length}">${[...x.w].map((c, i) => `<span style="--i:${i}">${escH(c)}</span>`).join("")}</b>` : `<b class="sf-w" lang="${x.tl}">${escH(x.w)}</b>`;
+    const forms = x.f && r >= 2 ? `<small class="sf-f" lang="${x.tl}">${escH(x.f)}</small>` : "";
+    if (r <= 1.5) return `<i class="sf-h">${t.a1}</i>${word}${forms}<span class="sf-tr big">${escH(x.tr)}</span>${ex ? `<span class="sf-ex" lang="${x.tl}">${ex}</span>${x.ext ? `<span class="sf-ext">${escH(x.ext)}</span>` : ""}` : ""}`;
+    if (r <= 2.5) return `<i class="sf-h">${t.a2}</i>${word}${forms}<span class="sf-tr">${escH(x.tr)}</span>${ex ? `<span class="sf-ex" lang="${x.tl}">${ex}</span>` : ""}`;
+    return `<i class="sf-h" lang="${x.tl}">${r >= 4 ? tg.b2 : tg.b1}</i>${word}${forms}${ex ? `<span class="sf-ex" lang="${x.tl}">${ex}</span>` : ""}` +
+      `<button type="button" class="sf-show">${t.show}</button><span class="sf-tr" hidden>${escH(x.tr)}</span>${r >= 4 ? `<span class="sf-own" lang="${x.tl}">${tg.own}</span>` : ""}`;
+  }
+  /* ёлочная игрушка в руке героя (рука в кадре talk — 86 % ширины, 58 % высоты рисунка) */
+  const ORN = `<svg class="sf-orn" viewBox="0 0 24 40" aria-hidden="true"><path d="M12 0v11" stroke="#7A6A4A" stroke-width="1.2"/><rect x="8.5" y="10" width="7" height="5" rx="1.2" fill="#D9B44A"/>` +
+    `<circle cx="12" cy="26" r="11" fill="#E5484D"/><path d="M2.5 23q9.5 5 19 0M2.4 29q9.6 5 19.2 0" stroke="#fff" stroke-width="1.6" fill="none" opacity=".85"/><circle cx="8" cy="21" r="2.6" fill="#fff" opacity=".55"/></svg>`;
+  const HOLLY = `<svg class="sf-holly" viewBox="0 0 40 26" aria-hidden="true"><path d="M20 14C14 4 6 6 2 3c3 6 1 10 6 13 4 2 8 0 12-2z" fill="#2E8B57"/><path d="M20 14c6-10 14-8 18-11-3 6-1 10-6 13-4 2-8 0-12-2z" fill="#26774A"/>` +
+    `<circle cx="17" cy="16" r="3.6" fill="#D7263D"/><circle cx="23.5" cy="16.5" r="3.6" fill="#E5484D"/><circle cx="20" cy="11.5" r="3.4" fill="#C81E33"/></svg>`;
+  function figWalk(el, from, to, ms, hop) {     // шаги: вперёд с подскоком и покачиванием
+    if (!el.animate) return { finished: Promise.resolve() };
+    const n = Math.max(4, Math.round(ms / 170)), k = [];
+    for (let i = 0; i <= n; i++) { const t = i / n, x = from[0] + (to[0] - from[0]) * t, y = from[1] + (to[1] - from[1]) * t - (hop && i % 2 && i < n ? 9 : 0);
+      k.push({ transform: `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${i === n ? 0 : i % 2 ? 3 : -3}deg)` }) }
+    return el.animate(k, { duration: ms, easing: "linear", fill: "forwards" });
+  }
+  async function figVisit(force) {
+    const lk = where().key === "lpart";
+    if (figBusy || document.hidden || (!force && Date.now() - lastAct > (lk ? 600000 : 120000)) || !ask.hidden || document.querySelector(".sxp:not([hidden]),.sacc:not([hidden]) .sacc-box") || document.documentElement.classList.contains("sd-printing")) return false;
+    let x = lk && await lkPick(); if (!x) { x = await figWord(); const D = lk && await lkWords(); if (x && D) x.rank = D.rank }
+    if (!x) return false;
+    figBusy = true; LS("sd_fig_at", String(Date.now())); if (g.classList.contains("open")) drawGuide(false);     // подсказку помощника сворачиваем — не спорят
+    const xm = hatsOn(), sp = xm ? "sp_x" : "sp", who = FIG.who[Math.floor(Math.random() * FIG.who.length)], src = f => `${BASE}words/img/loc/${sp}/${who}_${f}.webp`;
+    const narrow = innerWidth < 640, side = Math.random() < .5 ? "L" : "R", low = narrow || Math.random() < .4;      // низко — у нижнего края, там можно уйти «через» экран
+    const f = document.createElement("div"); f.className = `sfig lk ${side}${low ? " low" : ""}${xm ? " xm" : ""}`; f.setAttribute("role", "status");
+    if (!low) f.style.top = (22 + Math.random() * 30).toFixed(0) + "vh";
+    const r = x.rank ?? 2;
+    f.innerHTML = `<div class="sfig-h"><img src="${src("idle")}" alt="" draggable="false">${xm ? ORN : ""}</div>` +
+      `<div class="sfig-b${xm ? " card" : ""}" data-r="${r <= 1.5 ? 1 : r <= 2.5 ? 2 : 3}">${xm ? HOLLY : ""}${figCard(x)}<button type="button" class="sf-x" aria-label="✕">✕</button></div>`;
+    document.body.appendChild(f);
+    const img = f.querySelector("img"), b = f.querySelector(".sfig-b"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    ["cheer", "talk"].forEach(k => { const i = new Image(); i.src = src(k) });
+    const off = side === "L" ? -1 : 1, W = f.offsetWidth + 40, fromBelow = low && !narrow && Math.random() < .3;
+    const start = fromBelow ? [0, f.offsetHeight + 30] : [off * W, 0];
+    f.classList.toggle("flip", side === "R"); f.style.opacity = "1";
+    if (still) f.classList.add("in"); else await figWalk(f, start, [0, 0], fromBelow ? 900 : 1500, !fromBelow).finished;
+    img.src = src("cheer"); await new Promise(res => setTimeout(res, 700)); img.src = src("talk"); f.classList.add("in", "talk");
+    const say = () => playW(x.w.replace(/\s*\(.*?\)\s*/g, " ").trim(), x.tl);
+    b.querySelector(".sf-w").onclick = say;
+    const sh = b.querySelector(".sf-show"); if (sh) sh.onclick = () => { sh.remove(); b.querySelector(".sf-tr").hidden = false; left += 4000 };
+    let left = r <= 1.5 ? 15000 : r <= 2.5 ? 13000 : 11000; if (!lk) left = 9000;
+    const bye = async () => {
+      if (!f.isConnected || f.classList.contains("out")) return; f.classList.add("out"); f.classList.remove("in", "talk"); clearInterval(tick);
+      img.src = src("idle"); await new Promise(res => setTimeout(res, 380));
+      const ways = low ? ["back", "down", "across"] : ["back", "back", "down"], way = still ? "fade" : ways[Math.floor(Math.random() * ways.length)];
+      if (way === "fade") { f.style.transition = "opacity .5s"; f.style.opacity = "0"; await new Promise(res => setTimeout(res, 520)) }
+      else if (way === "down") await figWalk(f, [0, 0], [0, innerHeight * .2 + f.offsetHeight], 800, false).finished;
+      else { const dir = way === "across" ? -off : off; f.classList.toggle("flip", dir < 0);
+        const dist = way === "across" ? innerWidth + W : W; await figWalk(f, [0, 0], [dir * dist, 0], way === "across" ? 3600 : 1400, true).finished }
+      f.remove(); figBusy = false };
+    b.querySelector(".sf-x").onclick = bye;
+    const tick = setInterval(() => { if (f.matches(":hover") || f.contains(document.activeElement)) return; left -= 500; if (left <= 0) bye() }, 500);
     return true;
   }
-  function figInit() {        // проверка раз в 20 с: прошло 4–5 мин с прошлого прихода (на любой странице сайта) — приходим
-    const tick = async () => { const last = +(LS("sd_fig_at") || 0), gap = 240000 + (last % 60000);
-      if (!last) LS("sd_fig_at", String(Date.now() - 150000)); else if (Date.now() - last >= gap) await figVisit();
-      setTimeout(tick, 20000) };
-    setTimeout(tick, 20000);
-    window.siteFig = figVisit;            // для проверки: siteFig()
+  function figInit() {        // уроки: раз в 3 минуты (первый раз — через минуту после открытия); другие страницы — раз в 4–5 минут
+    const tick = async () => { const lk = where().key === "lpart", last = +(LS("sd_fig_at") || 0);
+      if (lk) { if (Date.now() - Math.max(last, figOpen - 120000) >= 180000) await figVisit() }
+      else { const gap = 240000 + (last % 60000); if (!last) LS("sd_fig_at", String(Date.now() - 150000)); else if (Date.now() - last >= gap) await figVisit() }
+      setTimeout(tick, lk ? 10000 : 20000) };
+    setTimeout(tick, 10000);
+    window.siteFig = () => figVisit(true);            // для проверки: siteFig()
   }
   /* ---- ✏️ Блокнот и 📝 Заметки ----
      Блокнот — небольшое поле под шапкой (кнопка-карандаш в шапке): писать самому или вставить скопированное; выделенный на странице текст — кнопкой «Вставить выделенное».
@@ -1263,10 +1386,34 @@
       try { navigator.sendBeacon(ACC_EP, new Blob([JSON.stringify({ token: ACC_TK, type: "put", tok: a.tok, key, data: JSON.stringify({ at, v: JSON.parse(s) }) })], { type: "text/plain;charset=utf-8" })) } catch (e) { } } });
     void hk;
   }
+  /* ---- 🖍 Урок мелками (3.12): части урока (страница навыка: .page с .chap) — не строгий лист, а тетрадь, раскрашенная мелками.
+     Задания обведены рукой (каждое своим мелком), номера заштрихованы, коллаж и картинки «приклеены» скотчем, подсказки — стикеры, текст — на тетрадных линейках.
+     Оформление навыка не трогаем — site.js надевает поверх html.sd-lkid; при печати всё как было. */
+  let lkT = 0;
+  function lkOn() { return where().key === "lpart" && !!document.querySelector(".page>.chap") }
+  function lkid() {
+    if (!lkOn()) return; document.documentElement.classList.add("sd-lkid"); crDefs();
+    document.querySelectorAll(".page img.collage,.page .pic img").forEach((im, i) => { if (im.parentElement.classList.contains("lk-photo")) return;
+      const s = document.createElement("span"); s.className = "lk-photo"; s.style.setProperty("--rt", (i % 2 ? .45 : -.55) + "deg"); im.replaceWith(s); s.appendChild(im);
+      s.insertAdjacentHTML("beforeend", '<i class="lk-tape a" aria-hidden="true"></i><i class="lk-tape b" aria-hidden="true"></i>') });
+    document.querySelectorAll(".page .cb").forEach((c, i) => c.style.setProperty("--rt", [-4, 3, -2, 5][i % 4] + "deg"));
+    const pg = document.querySelector(".page"); lkFrames();
+    if (window.ResizeObserver && pg) new ResizeObserver(() => { clearTimeout(lkT); lkT = setTimeout(lkFrames, 220) }).observe(pg);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(lkFrames);
+    document.querySelectorAll(".page img").forEach(im => { if (!im.complete) im.addEventListener("load", () => { clearTimeout(lkT); lkT = setTimeout(lkFrames, 220) }, { once: true }) });
+  }
+  function lkFrames() {
+    document.querySelectorAll(".page>.ex,.page .reading").forEach((e, i) => {
+      e.querySelectorAll(":scope>.lk-fr").forEach(x => x.remove());
+      const W = e.offsetWidth, H = e.offsetHeight; if (!W || !H) return;
+      const rd = e.classList.contains("reading"); crS = 17 + i * 13;
+      e.insertAdjacentHTML("afterbegin", crSvg(W + 12, H + 12, `<path d="${crLoop(6, 6, W, H, rd ? 8 : 24, { a: rd ? .9 : 1.4, ov: .07, grow: 3, st: crR() })}" fill="none" stroke="${rd ? "#B9A37A" : KID[i % 6]}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" opacity="${rd ? .75 : .62}" filter="url(#sd-cr)"/>`, "lk-fr"));
+    });
+  }
   function refresh() { drawBar(); xmasBar(); drawGuide(); countVisit(); bkDraw() }
   window.addEventListener("hashchange", refresh);
   window.siteRefresh = refresh;                // приложение вызывает после смены языка
   if (/^(test|lpart)$/.test(where().key)) setTimeout(testReact, 1500);   // сохранённые ответы при загрузке — не реакция
   else hwStage();
-  bkInit(); refresh(); xmas(); hats(); figInit(); hwSync(); padInit(); accSync().catch(() => { });
+  bkInit(); lkid(); refresh(); xmas(); hats(); figInit(); hwSync(); padInit(); accSync().catch(() => { });
 })();

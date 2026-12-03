@@ -97,9 +97,18 @@ html.sd-xmas .sitebar{padding-bottom:22px}
 /* веточка с шариками из оформления урока (навык ДЗ): под шапкой сайта — чуть меньше, чтобы шарики не перечёркивали линию под заголовком */
 .sitebar~.page .dc-twig{width:200px;height:80px}
 .sx-snow{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:870}
-.sx-fir{position:fixed;left:12px;bottom:8px;width:54px;z-index:870;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(28,34,56,.15))}
-.sx-fir svg{display:block;width:100%;height:auto}
+.sx-fir{position:fixed;left:8px;bottom:2px;width:clamp(62px,calc((100vw - 960px) / 2 - 8px),108px);z-index:870;pointer-events:none;filter:drop-shadow(0 5px 6px rgba(28,34,56,.14))}
+.sx-fir svg{display:block;width:100%;height:auto;overflow:visible}
+/* ветер: ярусы вложены друг в друга — верхушка качается сильнее, порывы неровные */
+.sx-fir :is(.sw1,.sw2,.sw3){transform-box:view-box;animation:sxSway 7s ease-in-out infinite}
+.sx-fir .sw1{transform-origin:60px 132px}.sx-fir .sw2{transform-origin:60px 100px;animation-delay:-.35s}.sx-fir .sw3{transform-origin:60px 68px;animation-delay:-.7s}
+@keyframes sxSway{0%,100%{transform:rotate(-.8deg)}18%{transform:rotate(1.9deg) skewX(-1deg)}27%{transform:rotate(.3deg)}38%{transform:rotate(2.6deg) skewX(-1.4deg)}52%{transform:rotate(.6deg)}74%{transform:rotate(-1.3deg) skewX(.6deg)}}
+.sx-fir .sx-bulb{fill:var(--b);animation:sxBlink 2.4s ease-in-out infinite}
+@keyframes sxBlink{0%,100%{opacity:1;filter:drop-shadow(0 0 2.5px var(--b))}50%{opacity:.35;filter:none}}
+.sx-fir .sx-star{transform-box:fill-box;transform-origin:center;animation:sxStar 3.2s ease-in-out infinite}
+@keyframes sxStar{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.18) rotate(8deg);filter:drop-shadow(0 0 4px #FFD66B)}}
 @media(max-width:700px){.sx-fir{display:none}.sx-garland{left:18px;right:18px}}
+@media(prefers-reduced-motion:reduce){.sx-fir :is(.sw1,.sw2,.sw3,.sx-bulb,.sx-star){animation:none}}
 @media(prefers-reduced-motion:reduce){.sx-garland i{animation:none}}
 @media print{.sx-garland,.sx-snow,.sx-fir{display:none}}
 
@@ -381,3 +390,111 @@ html.sd-kid :is(.secs,ul#list){border-radius:28px 22px 30px 20px/22px 30px 20px 
 .smo-t th{color:var(--sd-mute);font-weight:600;font-size:12px}.smo-t td small{color:var(--sd-mute)}.smo-t caption{text-align:left;font-weight:700;font-size:13px;padding-top:6px}
 .smo-t .on,.smo-n b.on{background:#FFE9EC;color:#9B1C25;border-radius:6px}.smo-v td{font-size:13px}
 @media (max-width:640px){.smo-t th,.smo-t td{padding:4px 5px;font-size:12px}.smo-in{padding:14px 12px}}
+
+/* ================= 🖍 Урок мелками (3.12) — html.sd-lkid ставит site.js на частях урока (страница навыка: .page с .chap) =================
+   Не строгий лист, а тетрадь, раскрашенная мелками: рамки заданий обведены рукой (site.js: lkFrames), номера заштрихованы,
+   коллаж и картинки на скотче, подсказки — стикеры, текст — на линейках. Цвета навыка (--acc, --accsoft, --accline) сохраняются. При печати — как было. */
+html.sd-lkid{--lk-line:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 10' preserveAspectRatio='none'%3E%3Cpath d='M3 6C40 3 80 8 120 5S200 3 240 6S285 7 297 4' fill='none' stroke='%23A79F92' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  --lk-paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .3  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23p)'/%3E%3C/svg%3E");
+  background:#FFFBF0 var(--lk-paper)}
+html.sd-lkid body{background:transparent}
+html.sd-lkid .page{max-width:940px}
+/* заголовок: детским почерком, с зерном мелка и чертой-каракулей вместо ровной линии */
+html.sd-lkid .chap{border-bottom:0;position:relative;padding-bottom:18px}
+html.sd-lkid .chap::after{content:"";position:absolute;left:-4px;right:64px;bottom:0;height:15px;background:var(--acc);opacity:.85;
+  -webkit-mask:var(--sd-uline2) center/100% 100% no-repeat;mask:var(--sd-uline2) center/100% 100% no-repeat}
+html.sd-lkid .chap h1{font-family:var(--sd-kid);font-weight:780;font-variation-settings:"BNCE" 70;font-size:clamp(30px,5.2vw,44px);line-height:1.12;
+  -webkit-mask-image:var(--sd-grain);mask-image:var(--sd-grain);-webkit-mask-size:200px;mask-size:200px}
+html.sd-lkid .bubble{border-width:2.6px;border-radius:58% 42% 55% 14%/50% 56% 44% 18%;transform:rotate(-8deg);font-family:var(--sd-kid);font-weight:780;
+  box-shadow:3px 3px 0 var(--accsoft)}
+/* раздел — надпись мелком на полоске маркера */
+html.sd-lkid .sec{display:inline-block;isolation:isolate;position:relative;font:760 18px/1.25 var(--sd-kid);font-variation-settings:"BNCE" 40;letter-spacing:0;text-transform:none;
+  color:var(--ink);padding:3px 12px 4px;margin:34px 0 10px -6px}
+html.sd-lkid .sec::before{content:"";position:absolute;inset:4px -4px 2px;z-index:-1;background:var(--accline);opacity:.75;border-radius:8px 16px 6px 14px;transform:rotate(-1.2deg);
+  -webkit-mask-image:var(--sd-grain);mask-image:var(--sd-grain);-webkit-mask-size:150px;mask-size:150px}
+/* задание: лист бумаги чуть светлее, края неровные; обводку рисует site.js */
+html.sd-lkid .page>.ex{position:relative;padding:16px 20px 12px;margin:16px 0 30px;background:rgba(255,255,255,.62);border-radius:26px 20px 28px 18px/20px 28px 18px 26px}
+html.sd-lkid .lk-fr{position:absolute;left:-6px;top:-6px;z-index:0;pointer-events:none;overflow:visible}
+html.sd-lkid .page>.ex>*:not(.lk-fr){position:relative;z-index:1}
+html.sd-lkid .ex h2{font-family:var(--sd-kid);font-weight:760;font-variation-settings:"BNCE" 45;font-size:21px;letter-spacing:0}
+html.sd-lkid .stars{font-size:19px}
+/* номер — заштрихованная мелком клякса */
+html.sd-lkid .num{position:relative;isolation:isolate;background:transparent!important;font-family:var(--sd-kid);font-weight:800;min-width:34px;height:32px}
+html.sd-lkid .num{text-shadow:0 1px 0 rgba(0,0,0,.28)}
+html.sd-lkid .num::before{content:"";position:absolute;inset:-1px -2px;z-index:-1;border-radius:52% 44% 56% 42%/46% 56% 44% 54%;transform:rotate(-5deg);
+  background:repeating-linear-gradient(-55deg,rgba(255,255,255,.16) 0 2px,transparent 2px 5px),var(--acc);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.08)}
+/* строки для ответа — черта карандашом */
+html.sd-lkid .gap{border-bottom:0;background:var(--lk-line) left bottom/100% 7px no-repeat;height:1.2em}
+html.sd-lkid .hand{border-bottom:0;background:var(--lk-line) left bottom/100% 6px no-repeat}
+/* подсказки сбоку — стикеры на скотче */
+html.sd-lkid .box{position:relative;background:#FFF4B5;padding:12px 14px 10px;border-radius:3px 3px 16px 3px;transform:rotate(-1.4deg);box-shadow:0 7px 12px -8px rgba(90,70,10,.45)}
+html.sd-lkid .box::before,html.sd-lkid .reading::before{content:"";position:absolute;top:-10px;left:50%;width:64px;height:20px;margin-left:-32px;background:rgba(255,255,255,.62);
+  border:1px solid rgba(120,110,90,.12);transform:rotate(4deg);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+html.sd-lkid .gl{position:relative;background:#E8F6EE;padding:9px 12px;border-radius:14px 4px 14px 4px;transform:rotate(1deg);box-shadow:0 6px 10px -8px rgba(20,80,50,.4)}
+/* текст для чтения — тетрадь в линейку с полями */
+html.sd-lkid .reading{position:relative;border:0;box-shadow:0 10px 18px -12px rgba(60,50,20,.35);line-height:30px;padding:16px 22px 14px 30px;
+  background:#fff linear-gradient(90deg,transparent 18px,#F2B8B8 18px 19.5px,transparent 19.5px) ,repeating-linear-gradient(transparent 0 29px,#DCE7F3 29px 30px);background-position:0 0,0 13px}
+html.sd-lkid .reading .lk-fr{left:-6px;top:-6px}
+/* квадратики для букв — нарисованы рукой */
+html.sd-lkid .cb{border-width:2px;border-radius:6px 3px 7px 2px;transform:rotate(var(--rt,-3deg))}
+/* коллаж и картинки — фото на скотче */
+html.sd-lkid .lk-photo{display:block;position:relative;background:#fff;padding:9px 9px 16px;transform:rotate(var(--rt,-.5deg));box-shadow:0 12px 22px -14px rgba(40,30,10,.45);margin:4px 2px 8px}
+html.sd-lkid .lk-photo img{border:0!important;box-shadow:none!important;border-radius:2px!important}
+html.sd-lkid .lk-tape{position:absolute;top:-11px;width:84px;height:22px;background:rgba(255,232,160,.78);border:1px solid rgba(160,130,60,.15);z-index:2}
+html.sd-lkid .lk-tape.a{left:7%;transform:rotate(-7deg)}html.sd-lkid .lk-tape.b{right:7%;transform:rotate(6deg)}
+html.sd-lkid table th{font-family:var(--sd-kid);font-weight:760}html.sd-lkid td,html.sd-lkid th{border-bottom-style:dashed}
+html.sd-lkid .foot{border-top:2px dashed var(--accline)}
+html.sd-lkid .lnav a{font-family:var(--sd-kid)!important;font-weight:760!important;border-width:2.4px!important;border-radius:26px 18px 24px 16px/18px 26px 16px 24px!important;transform:rotate(-.8deg)}
+html.sd-lkid .lnav a.next{transform:rotate(.8deg);box-shadow:3px 4px 0 var(--accsoft)}
+@media(max-width:700px){html.sd-lkid .page>.ex{padding:12px 12px 10px}html.sd-lkid .reading{padding:14px 14px 12px 26px}}
+@media print{html.sd-lkid{background:#fff}html.sd-lkid :is(.lk-fr,.lk-tape){display:none}html.sd-lkid .chap h1{-webkit-mask:none;mask:none}
+  html.sd-lkid :is(.box,.gl,.lk-photo,.cb,.bubble,.lnav a){transform:none}html.sd-lkid .page>.ex{background:none}}
+
+/* ---- 👋 герой со словом урока (3.12): заходит сбоку, уходит в другую сторону; облачко — по уровню урока; в сезон — рождественский ---- */
+.sfig.lk{opacity:0;transition:none;filter:none;transform:none;align-items:flex-end;gap:2px;will-change:transform}
+.sfig.lk.L{left:6px}.sfig.lk.R{right:6px;flex-direction:row-reverse}
+.sfig.lk.low{top:auto!important;bottom:6px}
+.sfig.lk.R.low{right:84px}
+@media(min-width:701px){.sx-fir~.sfig.lk.L.low,html.sd-xmas .sfig.lk.L.low{left:clamp(72px,calc((100vw - 960px) / 2 + 4px),120px)}}
+.sfig.lk.out{opacity:1}
+.sfig.lk .sfig-h{position:relative;flex:none;pointer-events:none}
+.sfig.lk.flip .sfig-h{transform:scaleX(-1)}
+.sfig.lk .sfig-h img{display:block;width:104px}
+.sf-orn{position:absolute;left:calc(86% - 7px);top:56%;width:14px;opacity:0;transform-origin:50% 0;transition:opacity .3s}
+.sfig.lk.talk .sf-orn{opacity:1;animation:sfSwing 1.6s ease-in-out infinite alternate}
+@keyframes sfSwing{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.sfig.lk .sfig-b{max-width:250px;min-width:150px;margin:0 0 58px;padding:12px 30px 11px 14px;opacity:0;transform:scale(.55) rotate(-7deg);transform-origin:0 100%;
+  transition:opacity .3s,transform .45s cubic-bezier(.3,1.5,.5,1);border-radius:22px 16px 24px 6px/18px 24px 16px 8px;border:2px solid var(--sd-line)}
+.sfig.lk.R .sfig-b{transform-origin:100% 100%;border-radius:16px 22px 6px 24px/24px 18px 8px 16px;transform:scale(.55) rotate(7deg)}
+.sfig.lk.in .sfig-b{opacity:1;transform:none}.sfig.lk.out .sfig-b{opacity:0;transform:scale(.7);transition-duration:.25s}
+.sfig.lk .sfig-b.card{background:#FFFDF6;border:2.5px solid #D7353F;box-shadow:0 12px 26px -14px rgba(120,20,30,.45);padding-top:16px}
+.sfig.lk .sfig-b.card::before{content:"";position:absolute;left:12px;right:12px;top:4px;height:5px;border-radius:3px;background:repeating-linear-gradient(45deg,#E5484D 0 6px,#fff 6px 11px,#2E9E6B 11px 17px,#fff 17px 22px);opacity:.9}
+.sf-holly{position:absolute;left:-14px;top:-14px;width:40px;transform:rotate(-14deg)}
+.sfig.lk.R .sf-holly{left:auto;right:-12px;transform:rotate(14deg) scaleX(-1)}
+.sfig.lk .sfig-b .sf-h{display:block;font:740 14px/1.2 var(--sd-kid);font-style:normal;color:#D7353F;margin:0 0 3px}
+.sfig.lk .sfig-b:not(.card) .sf-h{color:var(--c-sec,#7357F6)}
+.sfig.lk .sfig-b .sf-w{font:700 19px/1.25 var(--sd-font);color:var(--sd-ink);max-width:100%;width:max-content}
+.sfig.lk .sfig-b[data-r="1"] .sf-w{font-size:23px}
+.sfig.lk .sfig-b .sf-type span{display:inline;margin:0;color:inherit;font-weight:inherit;opacity:0;white-space:pre}
+.sfig.lk.in .sfig-b .sf-type span{animation:sfType .01s steps(1) forwards;animation-delay:calc(var(--i) * 95ms + .3s)}
+.sfig.lk.in .sfig-b[data-r="1"] .sf-type span{animation-delay:calc(var(--i) * 140ms + .3s)}
+@keyframes sfType{to{opacity:1}}
+.sfig.lk .sfig-b .sf-f{display:block;color:var(--sd-mute);font-size:13px;margin-top:1px}
+.sfig.lk .sfig-b .sf-tr{display:block;margin-top:4px;color:#9B1C25;font-weight:650;font-size:15.5px;line-height:1.3}
+.sfig.lk .sfig-b .sf-tr.big{font-size:18px}
+.sfig.lk .sfig-b .sf-tr[hidden]{display:none}
+.sfig.lk .sfig-b .sf-ex{display:block;margin-top:7px;padding-top:6px;border-top:1.5px dashed #E8D9C4;color:var(--sd-ink);font-weight:450;font-size:14.5px;line-height:1.35}
+.sfig.lk .sfig-b .sf-ex u{text-decoration:none;background:linear-gradient(transparent 58%,rgba(245,184,61,.45) 58% 92%,transparent 92%)}
+.sfig.lk .sfig-b .sf-ext{display:block;margin-top:2px;color:var(--sd-mute);font-weight:400;font-size:13px;line-height:1.3}
+.sfig.lk .sfig-b .sf-own{display:block;margin-top:6px;color:#0E7A5C;font:700 13.5px/1.25 var(--sd-kid);font-weight:700}
+.sfig.lk .sfig-b .sf-show{position:static;display:inline-block;width:auto;height:auto;margin-top:7px;padding:4px 10px;border-radius:999px;border:1.5px solid #E4D2BC;background:#fff;
+  color:var(--sd-ink);font:600 13px var(--sd-font);cursor:pointer}
+.sfig.lk .sfig-b .sf-show:hover{border-color:#D7353F;color:#D7353F}
+.sfig.lk .sfig-b .sf-x{position:absolute;top:6px;right:6px;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--sd-mute);cursor:pointer;font-size:11px}
+@media(max-width:640px){.sfig.lk .sfig-h img{width:70px}.sfig.lk .sfig-b{max-width:200px;margin-bottom:40px}.sfig.lk .sfig-b[data-r="1"] .sf-w{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.sfig.lk .sfig-b{transition:opacity .3s}.sfig.lk .sf-type span{opacity:1!important;animation:none!important}.sfig.lk.talk .sf-orn{animation:none}}
+/* страница урока (lesson_publish.py): карточки частей — как вырезанные из бумаги */
+html.sd-kid main>.part{border:2px solid #E4DFF6;border-radius:26px 18px 28px 16px/18px 28px 16px 26px}
+html.sd-kid main>.part:nth-of-type(odd){transform:rotate(-.4deg)}html.sd-kid main>.part:nth-of-type(even){transform:rotate(.4deg)}
+html.sd-kid main>.part .n{border-radius:52% 44% 56% 42%/46% 56% 44% 54%;font-family:var(--sd-kid)}
+html.sd-kid main>.part .cp{border-radius:14px 10px 16px 9px/10px 16px 9px 14px;font-family:var(--sd-kid)}

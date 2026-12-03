@@ -10,5 +10,180 @@
  "part1": true,
  "nparts": 2,
  "part2": true,
- "hw": "https://sprichdeutsch2027.github.io/homework/de87_U9_B1_2026-12-03.html"
+ "hw": "https://sprichdeutsch2027.github.io/homework/de87_U9_B1_2026-12-03.html",
+ "words": [
+  {
+   "w": "der Zugang",
+   "f": "die Zugänge",
+   "tr": "доступ",
+   "ex": "Ich habe noch keinen Zugang zum Computer.",
+   "ext": "У мене ще немає доступу до комп'ютера.",
+   "k": "c"
+  },
+  {
+   "w": "der Schreibtisch",
+   "f": "die Schreibtische",
+   "tr": "письмовий (робочий) стіл",
+   "ex": "Mein Schreibtisch steht am Fenster.",
+   "ext": "Мій робочий стіл стоїть біля вікна.",
+   "k": "c"
+  },
+  {
+   "w": "die Abteilung",
+   "f": "die Abteilungen",
+   "tr": "відділ",
+   "ex": "Ich arbeite in der Abteilung Marketing.",
+   "ext": "Я працюю у відділі маркетингу.",
+   "k": "c"
+  },
+  {
+   "w": "zuständig sein für + Akk",
+   "tr": "відповідати за",
+   "ex": "Wer ist für die Laptops zuständig?",
+   "ext": "Хто відповідає за ноутбуки?",
+   "k": "c"
+  },
+  {
+   "w": "der Ansprechpartner",
+   "f": "die Ansprechpartner (die Ansprechpartnerin)",
+   "tr": "контактна особа, до кого звертатися",
+   "ex": "Frau Lenz ist meine Ansprechpartnerin.",
+   "ext": "Пані Ленц — моя контактна особа.",
+   "k": "c"
+  },
+  {
+   "w": "sich melden bei + Dat (hat sich gemeldet)",
+   "tr": "звернутися до, дати про себе знати",
+   "ex": "Melde dich bitte bei der IT.",
+   "ext": "Звернися, будь ласка, до IT.",
+   "k": "c"
+  },
+  {
+   "w": "duzen (hat geduzt)",
+   "tr": "звертатися на «ти»",
+   "ex": "Im Team duzen wir uns.",
+   "ext": "У команді ми на «ти».",
+   "k": "c"
+  },
+  {
+   "w": "siezen (hat gesiezt)",
+   "tr": "звертатися на «Ви»",
+   "ex": "Den Chef siezen alle.",
+   "ext": "Шефа всі називають на «Ви».",
+   "k": "c"
+  },
+  {
+   "w": "die Kantine",
+   "f": "die Kantinen",
+   "tr": "їдальня на роботі",
+   "ex": "Mittags essen wir in der Kantine.",
+   "ext": "Вдень ми їмо в їдальні.",
+   "k": "c"
+  },
+  {
+   "w": "die Teeküche",
+   "f": "die Teeküchen",
+   "tr": "кухня в офісі",
+   "ex": "In der Teeküche gibt es Kaffee.",
+   "ext": "На кухні в офісі є кава.",
+   "k": "c"
+  },
+  {
+   "w": "sich einarbeiten (hat sich eingearbeitet)",
+   "tr": "освоїтися на роботі, увійти в курс справ",
+   "ex": "Ich arbeite mich gerade ein.",
+   "ext": "Я зараз входжу в курс справ.",
+   "k": "c"
+  },
+  {
+   "w": "sich zurechtfinden (hat sich zurechtgefunden)",
+   "tr": "орієнтуватися",
+   "ex": "Ich finde mich schon gut zurecht.",
+   "ext": "Я вже добре орієнтуюся.",
+   "k": "c"
+  },
+  {
+   "w": "der Vorgesetzte",
+   "f": "die Vorgesetzten (ein Vorgesetzter)",
+   "tr": "керівник, начальник",
+   "ex": "Mein Vorgesetzter ist sehr nett.",
+   "ext": "Мій керівник дуже приємний.",
+   "k": "c"
+  },
+  {
+   "w": "hilfsbereit",
+   "tr": "готовий допомогти",
+   "ex": "Meine Kollegin ist sehr hilfsbereit.",
+   "ext": "Моя колега завжди готова допомогти.",
+   "k": "c"
+  },
+  {
+   "w": "die Einführung",
+   "f": "die Einführungen",
+   "tr": "вступне заняття, ознайомлення",
+   "ex": "Die Einführung beginnt um neun.",
+   "ext": "Вступне заняття починається о дев'ятій.",
+   "k": "c"
+  },
+  {
+   "w": "der Einstand",
+   "f": "die Einstände",
+   "tr": "частування від новенького («вхідні»)",
+   "ex": "Morgen gebe ich meinen Einstand.",
+   "ext": "Завтра я пригощаю колег як новенький.",
+   "k": "s"
+  },
+  {
+   "w": "nachfragen (hat nachgefragt)",
+   "tr": "перепитати, уточнити",
+   "ex": "Frag ruhig noch mal nach.",
+   "ext": "Перепитай ще раз, не соромся.",
+   "k": "s"
+  },
+  {
+   "w": "das Betriebsklima",
+   "tr": "атмосфера на роботі",
+   "ex": "Das Betriebsklima ist super.",
+   "ext": "Атмосфера на роботі чудова.",
+   "k": "s"
+  },
+  {
+   "w": "kollegial",
+   "tr": "по-товариськи, дружньо",
+   "ex": "Das Team ist sehr kollegial.",
+   "ext": "Команда дуже дружня.",
+   "k": "s"
+  },
+  {
+   "w": "der Spind",
+   "f": "die Spinde",
+   "tr": "шафка для речей",
+   "ex": "Meine Jacke ist im Spind.",
+   "ext": "Моя куртка в шафці.",
+   "k": "s"
+  },
+  {
+   "w": "der Umgangston",
+   "tr": "тон спілкування",
+   "ex": "Der Umgangston ist locker.",
+   "ext": "Тон спілкування невимушений.",
+   "k": "s"
+  },
+  {
+   "w": "der Rundgang",
+   "f": "die Rundgänge",
+   "tr": "екскурсія по будівлі",
+   "ex": "Nach dem Rundgang kenne ich das Büro.",
+   "ext": "Після екскурсії я знаю офіс.",
+   "k": "s"
+  },
+  {
+   "w": "das Passwort",
+   "f": "die Passwörter",
+   "tr": "пароль",
+   "ex": "Ich habe mein Passwort vergessen.",
+   "ext": "Я забув свій пароль.",
+   "k": "s"
+  }
+ ]
 }

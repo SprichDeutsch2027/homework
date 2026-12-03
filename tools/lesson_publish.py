@@ -17,7 +17,9 @@ part1.html, part2.html (part3.html — у уроков из трёх часте�
 Внизу частей всех уроков — кнопки «← Часть N · Страница урока · Дальше: Часть N+1 / домашнее задание →»; они обновляются
 при каждом запуске (появилось домашнее — кнопка появится); убрать — --nav off. У страниц DTZ своя кнопка «Дальше» — вторую не ставим.
 Уроки DTZ (id на dtz) попадают и в раздел «Goethe» сайта (words/#/goethe, поле sec в lessons.json); другой урок туда — --sec goethe.
-Только обновить кнопки готового урока: python3 tools/lesson_publish.py --repo homework_site --slug <адрес> --push"""
+Только обновить кнопки готового урока: python3 tools/lesson_publish.py --repo homework_site --slug <адрес> --push
+Ключевые слова урока (3.12): из keys1.md («Словарь коллажа» и «второго яруса») — в meta.json, поле words; по ним герой-подсказчик
+на частях урока раз в 3 минуты показывает слово (site.js). keys1.md ищется рядом с --part1 и в текущей папке; другой файл — --keys1."""
 import argparse, datetime, html, json, os, re, subprocess, sys
 
 SITE = "https://sprichdeutsch2027.github.io/homework/"
@@ -156,6 +158,28 @@ b.textContent={json.dumps(t['copied'])};b.classList.add("ok");setTimeout(()=>{{b
 """
 
 
+def keys_words(path):
+    """Ключевые слова урока для героя-подсказчика на сайте (site.js, 3.12): «Словарь коллажа» и «Словарь второго яруса» из «Ключей 1».
+    В meta.json идут только слово, справка, перевод и пример — ответы упражнений (остальные ключи) на сайт не попадают."""
+    t = open(path, encoding="utf-8").read(); out = []
+    for kind, rx in (("c", r"Слов(?:арь|ник)\s+кол+аж"), ("s", r"Слов(?:арь|ник)\s+(?:второго\s+яруса|другого\s+ярусу)")):
+        m = re.search(r"^[^\n|]*" + rx + r"[^\n]*\n+((?:\|.*(?:\n|$))+)", t, re.M | re.I)
+        if not m: continue
+        rows = [[re.sub(r"[*`]", "", c).strip() for c in r.strip().strip("|").split("|")] for r in m.group(1).strip().splitlines()]
+        head = [h.lower() for h in rows[0]]
+        def col(test):
+            return next((i for i, h in enumerate(head) if test(h)), None)
+        i_tr = col(lambda h: re.match(r"перев|перекл", h) and not re.search(r"пример|приклад", h))
+        i_ex = col(lambda h: re.match(r"пример|приклад", h))
+        i_ext = col(lambda h: re.search(r"(перевод|переклад)\s+(пример|приклад)", h))
+        for r in rows[1:]:
+            if not r or set("".join(r)) <= set("-: "): continue
+            w, _, f = r[0].partition(", ")
+            g = lambda i: r[i] if i is not None and i < len(r) else ""
+            if w and g(i_tr): out.append({k: v for k, v in (("w", w.strip()), ("f", f.strip()), ("tr", g(i_tr)), ("ex", g(i_ex)), ("ext", g(i_ext)), ("k", kind)) if v})
+    return out
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--repo", required=True); a.add_argument("--site", default=SITE)
@@ -167,6 +191,7 @@ def main():
     a.add_argument("--state", default="site_lesson.json", help="где запомнить адрес урока между частями (в текущей папке)")
     a.add_argument("--nav", choices=["on", "off"], help="кнопки перехода между частями и к домашнему (по умолчанию on у всех уроков)")
     a.add_argument("--sec", choices=["lessons", "goethe"], help="раздел сайта: уроки DTZ (id на dtz) — сами в «Goethe»")
+    a.add_argument("--keys1", help="«Ключи 1» урока (keys1.md): ключевые слова (Словарь коллажа и второго яруса) → meta.json для героя-подсказчика; без флага ищем keys1.md рядом с --part1 и в текущей папке")
     a.add_argument("--push", action="store_true")
     x = a.parse_args()
     site = x.site.rstrip("/") + "/"
@@ -200,6 +225,11 @@ def main():
         old = next((y for y in ex if y["title"] == title), None)
         if not old: old = {"file": f"extra{len(ex) + 1}.html", "title": title}; ex.append(old)
         open(os.path.join(d, old["file"]), "w", encoding="utf-8").write(prep_page(x.extra, x.repo))
+    kp = x.keys1 or next((c for c in ([os.path.join(os.path.dirname(os.path.abspath(x.part1)), "keys1.md")] if x.part1 else []) + ["keys1.md"] if os.path.exists(c)), None)
+    if kp:
+        kw = keys_words(kp)
+        if kw: meta["words"] = kw; print(f"Слова урока для подсказок: {len(kw)} (из {kp})")
+        elif x.keys1: print(f"{kp}: не нашёл «Словарь коллажа» — слова для подсказок не записаны")
     meta["nparts"] = max([2] + [int(k[-1]) for k in ("part1", "part2", "part3") if meta.get(k)])
     if x.hw_url:
         if not x.hw_url.startswith(site): sys.exit(f"адрес теста {x.hw_url} не на сайте {site}")
