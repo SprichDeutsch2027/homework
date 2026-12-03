@@ -226,7 +226,7 @@
       lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=25"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=26"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
     l.onload = () => { fitBar(); crBar() }; document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -1599,7 +1599,7 @@
     document.querySelectorAll(".page img").forEach(im => { if (!im.complete) im.addEventListener("load", () => { clearTimeout(lkT); lkT = setTimeout(lkFrames, 220) }, { once: true }) });
   }
   function lkFrames() {
-    document.querySelectorAll(".page>.ex,.page .reading").forEach((e, i) => {
+    document.querySelectorAll(".page>.ex:not(.lx-float),.page .reading").forEach((e, i) => {
       e.querySelectorAll(":scope>.lk-fr").forEach(x => x.remove());
       const W = e.offsetWidth, H = e.offsetHeight; if (!W || !H) return;
       const rd = e.classList.contains("reading"); crS = 17 + i * 13;
@@ -1679,10 +1679,14 @@
   const LXT = {
     uk: { go: "✏️ Онлайн", goT: "Виконати як тест прямо тут", need: "Увійди, щоб виконувати вправи уроку онлайн і перевіряти відповіді", check: "Перевірити", again: "Ще раз", cmp: "👀 Порівняти зі зразком",
           done: "✓ Готово", mine: "Мій варіант теж правильний", right: "Правильно:", sample: "Зразок:", ok: n => `Правильно ${n}`, pts: n => `+${n} ⭐`, empty: n => `Порожніх полів: ${n} — натисни ще раз, щоб перевірити`,
-          gram: "📚 Граматика завдання", facets: "Грані правила", rule: "Правило", drill: "💪 Тренування", blitz: "⚡ Бліц", here: "У цьому завданні", case: "велика / мала літера", typo: "майже — описка", write: "Напиши відповідь…", saved: "збережено" },
+          gram: "📚 Граматика завдання", facets: "Грані правила", rule: "Правило", drill: "💪 Тренування", blitz: "⚡ Бліц", here: "У цьому завданні", case: "велика / мала літера", typo: "майже — описка", write: "Напиши відповідь…", saved: "збережено",
+          close: "Закрити", next: "Далі →", res: (a, n) => `Правильно ${a} з ${n}`, bsub: "60 секунд: правильно чи з помилкою?", bstart: "Почати", bok: "Правильно ✓", bno: "Помилка ✗",
+          miss: "Помилки", none: "Без помилок! 🎉", bright: "речення правильне", bwrong: "тут помилка", table: "Шпаргалка", load: "Завантажую…", ent: "Перевірити" },
     ru: { go: "✏️ Онлайн", goT: "Выполнить как тест прямо здесь", need: "Войди, чтобы выполнять упражнения урока онлайн и проверять ответы", check: "Проверить", again: "Ещё раз", cmp: "👀 Сравнить с образцом",
           done: "✓ Готово", mine: "Мой вариант тоже верный", right: "Правильно:", sample: "Образец:", ok: n => `Верно ${n}`, pts: n => `+${n} ⭐`, empty: n => `Пустых полей: ${n} — нажми ещё раз, чтобы проверить`,
-          gram: "📚 Грамматика задания", facets: "Грани правила", rule: "Правило", drill: "💪 Тренировка", blitz: "⚡ Блиц", here: "В этом задании", case: "большая / маленькая буква", typo: "почти — опечатка", write: "Напиши ответ…", saved: "сохранено" } };
+          gram: "📚 Грамматика задания", facets: "Грани правила", rule: "Правило", drill: "💪 Тренировка", blitz: "⚡ Блиц", here: "В этом задании", case: "большая / маленькая буква", typo: "почти — опечатка", write: "Напиши ответ…", saved: "сохранено",
+          close: "Закрыть", next: "Дальше →", res: (a, n) => `Верно ${a} из ${n}`, bsub: "60 секунд: верно или с ошибкой?", bstart: "Начать", bok: "Верно ✓", bno: "Ошибка ✗",
+          miss: "Ошибки", none: "Без ошибок! 🎉", bright: "предложение верное", bwrong: "здесь ошибка", table: "Шпаргалка", load: "Загружаю…", ent: "Проверить" } };
   const lxN = s => String(s || "").normalize("NFC").replace(/[„“”"«»‚‘]/g, "").replace(/[’`´]/g, "'").replace(/…|\.\.\./g, " ").replace(/\s+([,.!?;:])/g, "$1")
     .replace(/\s+/g, " ").trim().replace(/[.!?]+$/, "").trim();
   const lev = (a, b) => { if (Math.abs(a.length - b.length) > 2) return 9; const d = [...Array(b.length + 1).keys()];
@@ -1711,26 +1715,25 @@
     LX = { C, slug, st: jparse(LS("sd_lx_" + slug), {}) || {} };
     const a = accGet(); if (a) accData(["lx_" + slug]).then(d => { const cl = d && jparse(d["lx_" + slug], null);
       if (cl) { let ch = false; for (const k in cl) if (!LX.st[k] || (cl[k].at || 0) > (LX.st[k].at || 0)) { LX.st[k] = cl[k]; ch = true }
-        if (ch) { LS("sd_lx_" + slug, JSON.stringify(LX.st)); document.querySelectorAll(".lx-on").forEach(ex => lxOpen(ex, true)) } } }).catch(() => { });
+        if (ch) { LS("sd_lx_" + slug, JSON.stringify(LX.st)); document.querySelectorAll(".lx-on").forEach(ex => lxOpen(ex, true)); lxMarks() } } }).catch(() => { });
     document.querySelectorAll(".page>.ex").forEach(ex => {
       const num = ((ex.querySelector("h2 .num") || {}).textContent || "").trim(), E = C.ex[num]; if (!E) return;
       ex.dataset.lx = num; lxGram(ex, E);
       if (!E.a || (!E.a.length && E.m !== "open")) return;
       const h = ex.querySelector("h2"), t = LXT[lang()];
       h.insertAdjacentHTML("beforeend", `<button type="button" class="lx-go" title="${t.goT}">${t.go}${LX.st[num] && LX.st[num].r ? " ✓" : ""}</button>`);
-      h.querySelector(".lx-go").onclick = () => { if (!accGet()) return accOpen("login", t.need); lxOpen(ex) };
-      if (a && LX.st[num] && LX.st[num].v) lxOpen(ex, true);         // уже начато — сразу в онлайн-виде
+      h.querySelector(".lx-go").onclick = () => { if (!accGet()) return accOpen("login", t.need); lxPop(ex) };
     });
   }
   /* панель «Грамматика задания» */
   function lxGram(ex, E) {
     const ids = [...new Set((E.gram || []).concat(E.a ? E.a.map(i => i.g).filter(Boolean) : []))].filter(g => LX.C.G && LX.C.G[g]); if (!ids.length) return;
-    const t = LXT[lang()], l = lang(), W = BASE + "words/#/gram/";
-    const html = `<div class="lx-gram"><b class="lx-gh">${t.gram}</b>` + ids.map(g => { const G = LX.C.G[g];
-      return `<div class="lx-gt"><a class="lx-gn" href="${W}${g}">${escH(G[l] || G.t)}</a> <small>${escH(G.t)} · ${G.lv}</small>` +
-        (G.f && G.f.length ? `<details class="lx-fs"><summary>${t.facets} · ${G.f.length}</summary><ul>${G.f.map(f => `<li><b>${escH(f[0])}</b> — ${escH(l === "ru" ? f[1] : f[2])}</li>`).join("")}</ul></details>` : "") +
-        `<div class="lx-gl"><a href="${W}${g}">📖 ${t.rule}</a><a href="${W}${g}/test">${t.drill}</a><a href="${W}${g}/blitz">${t.blitz}</a></div></div>` }).join("") +
-      (E.fac ? `<details class="lx-fac"><summary>${t.here}</summary><p>${escH(E.fac)}</p></details>` : "") + `</div>`;
+    const t = LXT[lang()], l = lang(), b = (k, g, txt, c) => `<button type="button" class="lx-gb${c ? " " + c : ""}" data-gp="${k}" data-g="${g}" aria-haspopup="dialog">${txt}</button>`;
+    const html = `<div class="lx-gram" data-ex="${escH(ex.dataset.lx)}"><b class="lx-gh">${t.gram}</b>` + ids.map(g => { const G = LX.C.G[g];
+      return `<div class="lx-gt">${b("rule", g, escH(G[l] || G.t), "lx-gn")} <small>${escH(G.t)} · ${G.lv}</small>` +
+        (G.f && G.f.length ? `<div>${b("facets", g, `▸ ${t.facets} · ${G.f.length}`, "lx-fs")}</div>` : "") +
+        `<div class="lx-gl">${b("rule", g, "📖 " + t.rule)}${b("drill", g, t.drill)}${b("blitz", g, t.blitz)}</div></div>` }).join("") +
+      (E.fac ? b("here", "", "▸ " + t.here, "lx-fac") : "") + `</div>`;
     const side = ex.querySelector(":scope>.side");
     if (side) side.insertAdjacentHTML("beforeend", html); else ex.insertAdjacentHTML("beforeend", html);
   }
@@ -1839,7 +1842,7 @@
       if (res !== "bad" && res !== "empty") ok++;
       const last = f.el[f.el.length - 1], g = f.a.g && LX.C.G && LX.C.G[f.a.g];
       const why = (res === "bad" || res === "empty" ? `<b>${t.right}</b> <span lang="${LX.C.tl}">${escH(f.parts ? f.a.a : f.a.a)}</span>` : res === "case" ? t.case : res === "typo" ? `${t.typo}: <span lang="${LX.C.tl}">${escH(f.a.a)}</span>` : "") +
-        (f.a.n && res !== "ok" && res !== "mine" ? ` <i>${escH(f.a.n)}</i>` : "") + (g && (res === "bad" || res === "empty") ? ` <a href="${BASE}words/#/gram/${f.a.g}/test">💪 ${escH(g[lang()] || g.t)}</a>` : "");
+        (f.a.n && res !== "ok" && res !== "mine" ? ` <i>${escH(f.a.n)}</i>` : "") + (g && (res === "bad" || res === "empty") ? ` <button type="button" class="lx-gb lx-fixg" data-gp="drill" data-g="${f.a.g}" aria-haspopup="dialog">💪 ${escH(g[lang()] || g.t)}</button>` : "");
       const at = f.p && !(last.tagName === "TEXTAREA") ? f.p.lastChild : last;          // пояснение — в конце пункта, не посреди предложения
       if (why) at.after(Object.assign(document.createElement("span"), { className: "lx-fix f-" + res, innerHTML: why }));
       if (res === "bad" && f.a.a.split(" ").length >= 4) { const b = document.createElement("button"); b.type = "button"; b.className = "lx-mine"; b.textContent = t.mine;
@@ -1849,6 +1852,169 @@
     ex.classList.add("lx-checked");
     if (!replay) { s.r = 1; s.ok = ok; s.n = F.length; lxSave(ex); if (s.p == null) { s.p = ok + (ok === F.length && F.length >= 3 ? 2 : 0); lxStore(); if (s.p) ptsAdd(`lx:${LX.slug}:${num}`, s.p, document.title) } else lxStore() }
     sc.textContent = `${t.ok(`${ok} / ${F.length}`)}${s.p ? " · " + t.pts(s.p) : ""}`; lxRefresh();
+  }
+  function lxMarks() { const t = LXT[lang()]; document.querySelectorAll(".lx-go").forEach(b => { const ex = b.closest("[data-lx]"), s = ex && LX && LX.st[ex.dataset.lx]; b.textContent = t.go + (s && s.r ? " ✓" : "") }) }
+  /* «✏️ Онлайн» — упражнение всплывает окном поверх страницы; на месте остаётся его копия, страница не сдвигается */
+  function lxPop(ex) {
+    if (ex.classList.contains("lx-float")) return;
+    const ghost = ex.cloneNode(true); ghost.classList.add("lx-ghost"); ghost.removeAttribute("data-lx"); ghost.setAttribute("aria-hidden", "true"); ghost.inert = true;
+    ex.before(ghost); ex.classList.add("lx-float");
+    popOpen({ el: ex, label: ((ex.querySelector("h2") || {}).textContent || "").replace(LXT[lang()].go, "").trim(), onClose: () => {
+      if (LX.st[ex.dataset.lx]) { clearTimeout(lxT); lxStore() }
+      lxClose(ex); ex.classList.remove("lx-float"); ghost.remove(); lxMarks(); lxRefresh() } });
+    lxOpen(ex); ex.scrollTop = 0;
+  }
+  /* ---- Всплывающие окна (3.12): «Грамматика задания» и «✏️ Онлайн» открываются поверх текста, без перехода на другую страницу.
+     popOpen({html, anchor} — маленькое окно рядом с кнопкой (на телефоне — снизу листком) | {el} — сам элемент становится окном).
+     Закрыть: ✕, Esc, нажатие мимо окна. Окна могут лежать друг на друге (правило поверх упражнения). */
+  const POP = [];
+  function popOpen(o) {
+    const t = LXT[lang()], z = 3000 + POP.length * 10, back = document.createElement("div");
+    back.className = "sd-pop-back"; back.style.zIndex = z; document.body.appendChild(back);
+    let card = o.el;
+    if (!card) { card = document.createElement("div"); card.className = "sd-pop sd-pop-tip"; card.innerHTML = `<div class="sd-pop-in"></div>`; document.body.appendChild(card) }
+    else card.classList.add("sd-pop", "sd-pop-ex");
+    card.insertAdjacentHTML("afterbegin", `<button type="button" class="sd-pop-x" aria-label="${t.close}" title="${t.close}">✕</button>`);
+    card.style.zIndex = z + 1; card.setAttribute("role", "dialog"); card.setAttribute("aria-modal", "true"); if (o.label) card.setAttribute("aria-label", o.label); card.tabIndex = -1;
+    const P = { card, back, o, prev: document.activeElement, r: o.anchor ? o.anchor.getBoundingClientRect() : null };
+    POP.push(P); document.documentElement.classList.add("sd-pop-on");
+    back.onclick = () => popClose(P); card.querySelector(":scope>.sd-pop-x").onclick = () => popClose(P);
+    if (o.html != null) popSet(P, o.html);
+    requestAnimationFrame(() => { back.classList.add("in"); card.classList.add("in") });
+    card.focus({ preventScroll: true });
+    return P;
+  }
+  function popSet(P, html) { P.card.querySelector(".sd-pop-in").innerHTML = html; popPlace(P) }
+  function popPlace(P) {
+    const c = P.card, r = P.r; if (P.o.el) return;
+    if (innerWidth < 640 || !r) { c.classList.add("sheet"); c.style.left = c.style.top = ""; return }
+    c.classList.remove("sheet");
+    const w = c.offsetWidth, h = c.offsetHeight, H = innerHeight;
+    let x = r.left - w - 14, y = r.top - 14;                       // слева от кнопки — поверх текста упражнения
+    if (x < 10) { x = Math.max(10, Math.min(innerWidth - w - 10, r.left + r.width / 2 - w / 2)); y = r.bottom + h + 18 < H ? r.bottom + 8 : r.top - h - 8 }
+    c.style.left = Math.round(x) + "px"; c.style.top = Math.round(Math.max(10, Math.min(H - h - 10, y))) + "px";
+  }
+  function popClose(P) {
+    while (POP.includes(P)) {
+      const q = POP.pop(); q.back.remove(); if (q.timer) clearInterval(q.timer);
+      const x = q.card.querySelector(":scope>.sd-pop-x"); if (x) x.remove();
+      if (q.o.el) { q.card.classList.remove("sd-pop", "sd-pop-ex", "in"); ["role", "aria-modal", "aria-label", "tabindex"].forEach(a => q.card.removeAttribute(a)); q.card.style.zIndex = "" } else q.card.remove();
+      if (q.o.onClose) q.o.onClose();
+      if (q.prev && q.prev.isConnected && q.prev.focus) q.prev.focus({ preventScroll: true });
+    }
+    if (!POP.length) document.documentElement.classList.remove("sd-pop-on");
+  }
+  document.addEventListener("keydown", e => {
+    const P = POP[POP.length - 1]; if (!P) return;
+    if (e.key === "Escape") { e.preventDefault(); return popClose(P) }
+    if (e.key === "Tab") { const f = [...P.card.querySelectorAll("button,input,textarea,select,a[href],[tabindex]:not([tabindex='-1'])")].filter(x => !x.disabled && x.offsetParent !== null);
+      if (!f.length) return; if (e.shiftKey && (document.activeElement === f[0] || !P.card.contains(document.activeElement))) { e.preventDefault(); f[f.length - 1].focus() }
+      else if (!e.shiftKey && (document.activeElement === f[f.length - 1] || !P.card.contains(document.activeElement))) { e.preventDefault(); f[0].focus() } return }
+    if (P.key && !/^(INPUT|TEXTAREA)$/.test((e.target || {}).tagName || "")) P.key(e);
+  });
+  addEventListener("resize", () => POP.forEach(popPlace));
+  /* ---- 📚 Грамматика задания во всплывающем окне: правило (шпаргалка), грани, «в этом задании», 💪 мини-тренировка (6 заданий), ⚡ бліц 60 с ----
+     Данные темы — words/data/gram/<язык>.json (те же, что в разделе Грамматика). Баллы — как в Грамматике: gram:<язык>:<тема>:mini|blitz:<день>. */
+  const GD = {};
+  const grData = async () => { const tl = (LX && LX.C.tl) || "de"; if (!GD[tl]) GD[tl] = jfetch(BASE + "words/data/gram/" + tl + ".json"); return (await GD[tl]) || [] };
+  const gX = s => String(s == null ? "" : s).replace(/\{([^{}]*)\|\|([^{}]*)\}/g, (m, r, u) => lang() === "ru" ? r : u);
+  const gShuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]] } return a };
+  const gTok = w => w.replace(/^[.,!?;:—–«»„“”"()]+|[.,!?;:—–«»„“”"()]+$/g, "");
+  const gDay = () => new Date().toISOString().slice(0, 10);
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-gp]"); if (!b || !LX) return; e.preventDefault(); grPop(b.dataset.gp, b.dataset.g, b) });
+  async function grPop(kind, g, anchor) {
+    const t = LXT[lang()], l = lang(), G = (LX.C.G || {})[g] || {}, top = POP[POP.length - 1];
+    let P = top && top.gram ? top : null;
+    if (!P) { P = popOpen({ html: "", anchor, label: t.gram }); P.gram = true }
+    if (P.timer) { clearInterval(P.timer); P.timer = 0 } P.key = null; P.run = null;
+    const head = `<div class="sd-gp-h"><b>${escH(G[l] || G.t || "")}</b><small lang="${LX.C.tl}">${escH(G.t || "")}${G.lv ? " · " + G.lv : ""}</small></div>`;
+    const facets = F => `<ul class="sd-gp-f">${F.map(f => `<li><b lang="${LX.C.tl}">${escH(f[0])}</b> — ${escH(l === "ru" ? f[1] : f[2])}</li>`).join("")}</ul>`;
+    const nav = cur => `<div class="sd-gp-nav">${[["rule", "📖 " + t.rule], ["drill", t.drill], ["blitz", t.blitz]].filter(x => x[0] !== cur).map(([k, s]) => `<button type="button" class="sd-gp-b" data-gp="${k}" data-g="${g}">${s}</button>`).join("")}</div>`;
+    if (kind === "here") { const w = anchor.closest(".lx-gram"), E = w && LX.C.ex[w.dataset.ex]; return popSet(P, `<div class="sd-gp-h"><b>${t.here}</b></div><p class="sd-gp-p">${escH(E && E.fac || "")}</p>`) }
+    if (kind === "facets") return popSet(P, head + facets(G.f || []) + nav("facets"));
+    popSet(P, head + `<p class="sd-gp-p mute">${t.load}</p>`);
+    const D = (await grData()).find(x => x.id === g); if (!POP.includes(P)) return;
+    if (!D) return popSet(P, head + facets(G.f || []));
+    if (kind === "rule") return popSet(P, head + (D.table && D.table.length ? `<table class="sd-gp-t" lang="${LX.C.tl}">${D.table.map(r => `<tr>${r.map(c => `<td>${escH(gX(c))}</td>`).join("")}</tr>`).join("")}</table>` : facets(D.facets || G.f || [])) + nav("rule"));
+    if (kind === "drill") return grMini(P, D, head, nav);
+    if (kind === "blitz") return grBlitz(P, D, head, nav);
+  }
+  function grMini(P, D, head, nav) {
+    const t = LXT[lang()], l = lang(), tl = LX.C.tl, F = D.facets || [];
+    const W = gShuf((D.drill || []).filter(d => d[0] === "g" && d[1].split("___").length === 2 && !/[→—]/.test(d[1]) && !/[…—]/.test(d[2]))).slice(0, 3)
+      .map(d => ({ s: gX(d[1]), h: gX(d[3] || ""), alts: d[2].split("/").map(x => x.trim()), f: d[4] }));
+    const Q = gShuf(D.quiz || []).slice(0, 6 - W.length).map(q => ({ s: gX(q[0]), o: gShuf(q[1].map(gX)), alts: [gX(q[1][q[2]])], why: l === "ru" ? q[3] : q[4] }));
+    const items = gShuf(W.concat(Q)); let i = 0, ok = 0;
+    const rule = it => it.why ? escH(it.why) : F[it.f] ? `<b lang="${tl}">${escH(F[it.f][0])}</b> — ${escH(l === "ru" ? F[it.f][1] : F[it.f][2])}` : "";
+    const step = () => {
+      if (i >= items.length) {
+        const p = ok ? ptsAdd(`gram:${tl}:${D.id}:mini:${gDay()}`, ok, D.t) : 0;
+        return popSet(P, head + `<div class="sd-md-res"><b>${t.res(ok, items.length)}</b>${p ? ` <span>${t.pts(p)}</span>` : ""}</div>` +
+          `<div class="sd-gp-nav"><button type="button" class="sd-gp-b on" data-gp="drill" data-g="${D.id}">↻ ${t.again}</button></div>` + nav("drill").replace('class="sd-gp-nav"', 'class="sd-gp-nav sub"'));
+      }
+      const it = items[i], gap = `<span class="sd-md-gap">${it.o ? "?" : ""}</span>`, s = escH(it.s).replace("___", it.o ? gap : `<input class="sd-md-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${i + 1}">`);
+      popSet(P, head + `<div class="sd-md"><div class="sd-md-top"><span>${t.drill} · ${i + 1} / ${items.length}</span><i style="--p:${Math.round(i / items.length * 100)}%"></i></div>
+        <p class="sd-md-s" lang="${tl}">${s}${it.h ? ` <span class="sd-md-h">(${escH(it.h)})</span>` : ""}</p>` +
+        (it.o ? `<div class="sd-md-o" lang="${tl}">${it.o.map(o => `<button type="button" class="sd-md-ob">${escH(o)}</button>`).join("")}</div>`
+          : (tl === "de" ? `<div class="sd-md-k">${["ä", "ö", "ü", "ß"].map(k => `<button type="button" tabindex="-1">${k}</button>`).join("")}</div>` : "") + `<button type="button" class="sd-gp-b on sd-md-chk">${t.ent}</button>`) +
+        `<div class="sd-md-w" role="status"></div></div>`);
+      const c = P.card, w = c.querySelector(".sd-md-w"), inp = c.querySelector(".sd-md-in");
+      const done = (v, btn) => {
+        if (c.querySelector(".sd-md").classList.contains("done")) return;
+        const r = lxCmp(v, it.alts), good = r === "ok" || r === "case" || r === "typo"; if (good) ok++;
+        c.querySelector(".sd-md").classList.add("done", good ? "ok" : "no");
+        if (inp) { inp.readOnly = true; inp.classList.add(good ? "ok" : "bad") }
+        c.querySelectorAll(".sd-md-ob").forEach(b => { b.disabled = true; if (lxN(b.textContent) === lxN(it.alts[0])) b.classList.add("right"); else if (b === btn) b.classList.add("wrong") });
+        const full = escH(it.s.replace("___", it.alts[0]));
+        w.innerHTML = good ? `✓ ${r === "typo" ? `${t.typo}: <b lang="${tl}">${escH(it.alts[0])}</b>` : ""}` : `✗ <b lang="${tl}">${full}</b><br><small>${rule(it)}</small>`;
+        const chk = c.querySelector(".sd-md-chk"); if (chk) chk.remove(); const kb = c.querySelector(".sd-md-k"); if (kb) kb.remove();
+        w.insertAdjacentHTML("beforeend", `<div><button type="button" class="sd-gp-b on sd-md-next">${t.next}</button></div>`);
+        const nx = w.querySelector(".sd-md-next"); nx.onclick = () => { i++; step() }; nx.focus({ preventScroll: true }); popPlace(P);
+      };
+      c.querySelectorAll(".sd-md-ob").forEach(b => b.onclick = () => done(b.textContent, b));
+      if (inp) {
+        inp.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); if (inp.readOnly) { i++; step() } else if (inp.value.trim()) done(inp.value) } };
+        c.querySelector(".sd-md-chk").onclick = () => inp.value.trim() ? done(inp.value) : inp.focus();
+        c.querySelectorAll(".sd-md-k button").forEach(b => b.onclick = () => { if (inp.readOnly) return; const a = inp.selectionStart ?? inp.value.length, z = inp.selectionEnd ?? a;
+          inp.value = inp.value.slice(0, a) + b.textContent + inp.value.slice(z); inp.focus(); inp.setSelectionRange(a + 1, a + 1) });
+        inp.style.width = Math.max(4, Math.min(18, Math.max(...it.alts.map(a => a.length)) + 2)) + "ch";
+        if (matchMedia("(pointer:fine)").matches) inp.focus({ preventScroll: true });
+      }
+    };
+    step();
+  }
+  function grBlitz(P, D, head, nav) {
+    const t = LXT[lang()], l = lang(), tl = LX.C.tl;
+    const fixE = d => { const out = []; d[1].split(/\s+/).forEach(w => { if (gTok(w) !== d[2]) return out.push(w); if (d[3]) return out.push(w.replace(d[2], d[3]));
+      const tail = w.slice(w.indexOf(d[2]) + d[2].length); if (tail && out.length) out[out.length - 1] += tail }); return out.join(" ") };
+    const pool = [], seen = new Set(), add = (s, good, fix) => { s = gX(s).replace(/\s+/g, " ").trim(); if (!s || seen.has(s) || /___|…|→/.test(s)) return; seen.add(s); pool.push({ s, good, fix: fix ? gX(fix) : "" }) };
+    (D.drill || []).forEach(d => { if (d[0] === "e") { add(d[1], false, fixE(d)); add(fixE(d), true) }
+      if (d[0] === "m") { add(d[1], d[3].includes("1"), d[3] === "2" ? d[2] : ""); add(d[2], d[3].includes("2"), d[3] === "1" ? d[1] : "") } });
+    (D.quiz || []).forEach(q => { const good = q[0].replace("___", q[1][q[2]]); add(good, true); const bad = q[1].filter((o, k) => k !== q[2]); if (bad.length) add(q[0].replace("___", bad[Math.floor(Math.random() * bad.length)]), false, good) });
+    const list = gShuf(pool);
+    popSet(P, head + `<p class="sd-gp-p">⚡ ${t.bsub}</p><div class="sd-gp-nav"><button type="button" class="sd-gp-b on sd-bz-go">${t.bstart}</button></div>`);
+    P.card.querySelector(".sd-bz-go").focus({ preventScroll: true });
+    P.card.querySelector(".sd-bz-go").onclick = () => {
+      let i = 0, sc = 0, n = 0, busy = false; const end = Date.now() + 60000, miss = [], run = P.run = {};
+      const finish = () => { if (P.run !== run) return; P.run = null; clearInterval(P.timer); P.timer = 0; P.key = null;
+        const p = sc ? ptsAdd(`gram:${tl}:${D.id}:blitz:${gDay()}`, sc, D.t) : 0;
+        popSet(P, head + `<div class="sd-md-res"><b>${t.res(sc, n)}</b>${p ? ` <span>${t.pts(p)}</span>` : ""}</div>` +
+          (miss.length ? `<ul class="sd-bz-miss" lang="${tl}">${miss.slice(0, 5).map(m => `<li><s>${escH(m.s)}</s> <small lang="${l}">${m.good ? t.bright : t.bwrong}</small>${m.fix ? `<br>→ <b>${escH(m.fix)}</b>` : ""}</li>`).join("")}</ul>` : `<p class="sd-gp-p">${t.none}</p>`) +
+          `<div class="sd-gp-nav"><button type="button" class="sd-gp-b on" data-gp="blitz" data-g="${D.id}">↻ ${t.again}</button></div>` + nav("blitz").replace('class="sd-gp-nav"', 'class="sd-gp-nav sub"')) };
+      const show = () => {
+        if (Date.now() >= end || i >= list.length) return finish();
+        const it = list[i];
+        popSet(P, head + `<div class="sd-bz"><div class="sd-bz-t"><i></i></div><p class="sd-bz-s" lang="${tl}">${escH(it.s)}</p>
+          <div class="sd-bz-b"><button type="button" class="ok" data-a="1">${t.bok}</button><button type="button" class="no" data-a="0">${t.bno}</button></div><small>${sc} / ${n}</small></div>`);
+        const ans = a => { if (busy) return; busy = true; const good = (a === "1") === it.good; n++; if (good) sc++; else miss.push(it);
+          const c = P.card.querySelector(".sd-bz"); if (c) c.classList.add(good ? "ok" : "no"); setTimeout(() => { busy = false; i++; if (POP.includes(P) && P.run === run) show() }, good ? 250 : 650) };
+        P.card.querySelectorAll(".sd-bz-b button").forEach(b => b.onclick = () => ans(b.dataset.a));
+        P.key = e => { if (e.key === "ArrowLeft" || e.key === "1") ans("1"); if (e.key === "ArrowRight" || e.key === "0") ans("0") };
+        tick();
+      };
+      const tick = () => { const b = P.card.querySelector(".sd-bz-t i"); if (b) b.style.width = Math.max(0, (end - Date.now()) / 600) + "%"; if (Date.now() >= end && !busy) finish() };
+      P.timer = setInterval(tick, 200); show();
+    };
   }
   function lxRefresh() { clearTimeout(lkT); lkT = setTimeout(lkFrames, 150) }
   function refresh() { drawBar(); xmasBar(); drawGuide(); countVisit(); bkDraw() }
