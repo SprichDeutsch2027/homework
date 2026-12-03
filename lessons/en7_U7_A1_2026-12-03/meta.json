@@ -9,5 +9,155 @@
  "lang": "ru",
  "part1": true,
  "nparts": 2,
- "part2": true
+ "part2": true,
+ "words": [
+  {
+   "w": "coffee /ˈkɔːfi/ (uncountable; a coffee — чашка кофе)",
+   "tr": "кофе",
+   "ex": "I like hot coffee.",
+   "ext": "Я люблю горячий кофе.",
+   "k": "c"
+  },
+  {
+   "w": "tea /tiː/ (uncountable; a tea — чашка чая)",
+   "tr": "чай",
+   "ex": "My mom drinks tea.",
+   "ext": "Моя мама пьёт чай.",
+   "k": "c"
+  },
+  {
+   "w": "water /ˈwɔːtər/ (uncountable)",
+   "tr": "вода",
+   "ex": "The water is cold.",
+   "ext": "Вода холодная.",
+   "k": "c"
+  },
+  {
+   "w": "an americano /əˌmerɪˈkɑːnoʊ/ (americanos)",
+   "tr": "американо",
+   "ex": "An americano, please.",
+   "ext": "Американо, пожалуйста.",
+   "k": "c"
+  },
+  {
+   "w": "milk /mɪlk/ (uncountable)",
+   "tr": "молоко",
+   "ex": "No milk, please.",
+   "ext": "Без молока, пожалуйста.",
+   "k": "c"
+  },
+  {
+   "w": "sugar /ˈʃʊɡər/ (uncountable)",
+   "tr": "сахар",
+   "ex": "I don't like sugar.",
+   "ext": "Я не люблю сахар.",
+   "k": "c"
+  },
+  {
+   "w": "a cup /kʌp/",
+   "tr": "чашка",
+   "ex": "This is my cup.",
+   "ext": "Это моя чашка.",
+   "k": "c"
+  },
+  {
+   "w": "small /smɔːl/",
+   "tr": "маленький",
+   "ex": "A small tea, please.",
+   "ext": "Маленький чай, пожалуйста.",
+   "k": "c"
+  },
+  {
+   "w": "large /lɑːrdʒ/",
+   "tr": "большой (о размере)",
+   "ex": "I get a large coffee.",
+   "ext": "Я беру большой кофе.",
+   "k": "c"
+  },
+  {
+   "w": "order /ˈɔːrdər/ (глагол и существительное)",
+   "tr": "заказывать; заказ",
+   "ex": "I order a tea.",
+   "ext": "Я заказываю чай.",
+   "k": "c"
+  },
+  {
+   "w": "to go /tə ˈɡoʊ/",
+   "tr": "с собой (навынос)",
+   "ex": "A coffee to go, please.",
+   "ext": "Кофе с собой, пожалуйста.",
+   "k": "c"
+  },
+  {
+   "w": "pay by card /peɪ baɪ kɑːrd/ (pay – paid – paid)",
+   "tr": "платить картой",
+   "ex": "I pay by card.",
+   "ext": "Я плачу картой.",
+   "k": "c"
+  },
+  {
+   "w": "a table /ˈteɪbəl/",
+   "tr": "столик, стол",
+   "ex": "This table is free.",
+   "ext": "Этот столик свободен.",
+   "k": "c"
+  },
+  {
+   "w": "a menu /ˈmenjuː/",
+   "tr": "меню",
+   "ex": "Look at the menu.",
+   "ext": "Посмотри в меню.",
+   "k": "c"
+  },
+  {
+   "w": "a line /laɪn/",
+   "tr": "очередь",
+   "ex": "The line is long.",
+   "ext": "Очередь длинная.",
+   "k": "c"
+  },
+  {
+   "w": "a counter /ˈkaʊntər/",
+   "tr": "стойка, прилавок",
+   "ex": "Order at the counter.",
+   "ext": "Заказывай у стойки.",
+   "k": "s"
+  },
+  {
+   "w": "a receipt /rɪˈsiːt/ (p не читается)",
+   "tr": "чек",
+   "ex": "Here's your receipt.",
+   "ext": "Вот ваш чек.",
+   "k": "s"
+  },
+  {
+   "w": "hot chocolate /hɑːt ˈtʃɑːklət/ (uncountable; a hot chocolate — чашка)",
+   "tr": "горячий шоколад, какао",
+   "ex": "Kids like hot chocolate.",
+   "ext": "Дети любят какао.",
+   "k": "s"
+  },
+  {
+   "w": "orange juice /ˈɔːrɪndʒ dʒuːs/ (uncountable; an orange juice — стакан)",
+   "tr": "апельсиновый сок",
+   "ex": "I like orange juice.",
+   "ext": "Я люблю апельсиновый сок.",
+   "k": "s"
+  },
+  {
+   "w": "for here /fər ˈhɪr/",
+   "tr": "здесь (в кафе, не с собой)",
+   "ex": "Is it for here?",
+   "ext": "Это здесь (не с собой)?",
+   "k": "s"
+  },
+  {
+   "w": "Anything else? /ˈeniθɪŋ els/",
+   "tr": "Что-нибудь ещё?",
+   "ex": "Anything else? — No, thanks.",
+   "ext": "Что-нибудь ещё? — Нет, спасибо.",
+   "k": "s"
+  }
+ ],
+ "hw": "https://sprichdeutsch2027.github.io/homework/en7_U7_A1_2026-12-03.html"
 }
