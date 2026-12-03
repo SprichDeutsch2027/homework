@@ -731,7 +731,10 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
   `take` (забрали b из a), `rev` (Umkehraufgabe, `fam` — семейка из 4 примеров), `half` (половина, `mirror` — зеркало), `line` с `mark` и отрицательным `hop`.
   Пачка 2 (`de1_mathe2.py`: zahlen20, zehner, rechengeschichten, formen, lage, muster, geld, daten) — весь Mathe 1 готов (15 тем). Анимации: `tens` (десятки-палочки и единицы, `t2/o2` — второе число),
   `field` (Zwanzigerfeld: `n`, `fill`, `more`), `line` с `min`, `objs` с `icon: "bird"`, `steps3` (Frage → Rechnung → Antwort), `shapes` (`list`, `corners`), `pos` (`rel`: links/rechts/oben/unten/zwischen/hand),
-  `pat` (узор: r b y g c t ?, `group`), `sym` (бабочка), `coins` (центы числами, купюры `"n5"`, `sum`), `tally` (Strichliste: `rows`, `max`, `nums`). Галерея всех анимаций темы для проверки — рендер `scAnim` по шагам и заданиям.
+  `pat` (узор: r b y g c t ?, `group`), `sym` (бабочка), `coins` (центы числами, купюры `"n5"`, `sum`), `tally` (Strichliste: `rows`, `max`, `nums`).
+  US Math 1 полностью (14 тем, `en1_math.py`). Анимации: `balance` (весы: `l`, `r`, `lv`/`rv` — перекос), `chart` (таблица сотни `from`–`to`, `hi`), `pv` (tens | ones),
+  `len` (полоски `[имя, длина, сдвиг]`, `start`, `units` — скрепки), `clock` (`h`, `m`, `hi`: h|m), `pic` (график-картинка), `solids` (cube/sphere/cone/cylinder), `compose` (2 треугольника → квадрат),
+  `frac` (пицца: `n`, `fill`, `bad` — неравные части, `n2` — вторая для сравнения); `take` и `objs` с `icon`. Галерея всех анимаций темы для проверки — рендер `scAnim` по шагам и заданиям.
   Пилоты: DE Mathe 1 `plus10`, US Math 1 `strategies`. Озвучка — `grSpeak` (нейрозаписей для фраз Школы ещё нет → голос браузера; добавить через tools/voice).
 
 ## 33. Голос (Sprich-Stimme), шаг Г1 (а): обученная модель чтения — буквы → звуки (03.12, первые веса)

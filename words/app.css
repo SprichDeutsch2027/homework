@@ -872,3 +872,5 @@ b.dif{color:#d32f2f;text-decoration:underline;text-decoration-thickness:2px;text
 .sctops li.ready a>span{display:flex;flex-direction:column}
 .sa .sa-out{animation:saOut .6s ease forwards;animation-delay:var(--d,0s);transform-box:fill-box}
 @keyframes saOut{to{opacity:.18;transform:translateY(-8px)}}
+.sa .sa-tilt{transform-box:view-box;transform-origin:170px 34px;animation:saTilt .9s ease .4s both}
+@keyframes saTilt{from{transform:none}to{transform:rotate(var(--t,0deg))}}

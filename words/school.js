@@ -211,8 +211,9 @@ function scAnim(a) {
   if (a.k === "take") {
     const n = a.a, W = Math.max(300, n * 34 + 30), x0 = (W - n * 34) / 2 + 17; let s = "";
     for (let k = 0; k < n; k++) { const x = x0 + k * 34, gone = k >= n - a.b;
-      s += gone ? `<g class="sa-out" style="--d:${.6 + (k - n + a.b) * .25}s">${apple(x, 52, "#e03131", "", 0)}</g><path class="sa-draw" style="--d:${.6 + (k - n + a.b) * .25}s" d="M${x - 15} 37l30 30" stroke="#1C2238" stroke-width="3" pathLength="1"/>`
-        : apple(x, 52, "#e03131", "sa-pop", k * .08);
+      const ic = a.icon === "bird" ? bird : /^dot/.test(a.icon || "") ? dot : apple, cc = a.icon === "bird" ? "#1971c2" : "#e03131";
+      s += gone ? `<g class="sa-out" style="--d:${.6 + (k - n + a.b) * .25}s">${ic(x, 52, cc, "", 0)}</g><path class="sa-draw" style="--d:${.6 + (k - n + a.b) * .25}s" d="M${x - 15} 37l30 30" stroke="#1C2238" stroke-width="3" pathLength="1"/>`
+        : ic(x, 52, cc, "sa-pop", k * .08);
       if (a.count && !gone) s += num(x, 98, k + 1, 1.6 + k * .4) }
     return svg(W, 110, s);
   }
@@ -307,6 +308,73 @@ function scAnim(a) {
       return t + (i ? `<path d="M10 ${y - 4}H330" stroke="#E2E5EE"/>` : "") }).join("");
     if (a.max) s += `<rect class="sa-pop" style="--d:1.8s" x="8" y="${14 + rows.findIndex(r => r[1] === mxv) * 40 - 4}" width="324" height="36" rx="8" fill="none" stroke="#DC3F5B" stroke-width="2.5"/>`;
     return svg(340, H, s);
+  }
+  if (a.k === "balance") {
+    const lv = a.lv !== undefined ? a.lv : 0, rv = a.rv !== undefined ? a.rv : 0, tilt = lv === rv ? 0 : (lv > rv ? -8 : 8);
+    const pan = (x, t, col) => `<path d="M${x - 46} 64h92l-10 16h-72z" fill="${col}33" stroke="${col}" stroke-width="2.5"/><rect x="${x - 34}" y="40" width="68" height="22" rx="6" fill="#fff"/><text x="${x}" y="58" text-anchor="middle" font-size="20" font-weight="700" fill="${col}">${t}</text>`;
+    return svg(340, 128, `<path d="M170 34V112M140 116h60" stroke="#636A82" stroke-width="5" stroke-linecap="round"/><g class="sa-tilt" style="--t:${tilt}deg"><path d="M60 34H280" stroke="#636A82" stroke-width="5" stroke-linecap="round"/>` +
+      `<path d="M78 34L36 64M78 34L120 64M262 34L220 64M262 34L304 64" stroke="#636A82" stroke-width="1.6"/>${pan(78, a.l, "#1971c2")}${pan(262, a.r, "#F08C00")}</g><circle cx="170" cy="34" r="7" fill="#1C2238"/>` +
+      num(170, 22, tilt ? "≠" : "=", 1.2, 24, tilt ? "#DC3F5B" : "#2b8a3e"));
+  }
+  if (a.k === "chart") {
+    const f = a.from, t = a.to, cols = 10, rows = Math.ceil((t - f + 1) / cols), cw = 32, ch = rows > 4 ? 24 : 30, hi = a.hi || [];
+    let s = "";
+    for (let v = f; v <= t; v++) { const i = v - f, c = i % cols, r = Math.floor(i / cols), x = 10 + c * cw, y = 6 + r * ch, h = hi.indexOf(v);
+      s += `<rect x="${x}" y="${y}" width="${cw}" height="${ch}" fill="${h >= 0 ? "#FFF3D6" : "#fff"}" stroke="#E2E5EE"/>` +
+        (h >= 0 ? `<rect class="sa-pop" style="--d:${.3 + h * .35}s" x="${x + 1}" y="${y + 1}" width="${cw - 2}" height="${ch - 2}" rx="4" fill="#F2C46B"/>` : "") +
+        `<text x="${x + cw / 2}" y="${y + ch / 2 + 5}" text-anchor="middle" font-size="${v >= 100 ? 11 : 13}" font-weight="${h >= 0 ? 700 : 400}" fill="#1C2238">${v}</text>` }
+    return svg(340, 12 + rows * ch, s);
+  }
+  if (a.k === "pv") {
+    const T = Math.floor(a.n / 10), O = a.n % 10;
+    return svg(340, 120, `<rect x="70" y="10" width="200" height="34" rx="6" fill="#F4F5F9"/><text x="120" y="33" text-anchor="middle" font-size="16" font-weight="700" fill="#1971c2">tens</text><text x="220" y="33" text-anchor="middle" font-size="16" font-weight="700" fill="#F08C00">ones</text>` +
+      `<rect x="70" y="44" width="200" height="66" rx="6" fill="#fff" stroke="#E2E5EE" stroke-width="2"/><path d="M170 10v100" stroke="#E2E5EE" stroke-width="2"/>` + num(120, 94, T, .3, 44, "#1971c2") + num(220, 94, O, .7, 44, "#F08C00"));
+  }
+  if (a.k === "len") {
+    const C = ["#e03131", "#1971c2", "#2b8a3e", "#B87500"], u = 30, x0 = 70, rows = a.items.length, H = rows * (a.units ? 54 : 34) + 16;
+    let s = a.start ? `<path d="M${x0} 6V${H - 6}" stroke="#DC3F5B" stroke-width="2.5" stroke-dasharray="5 4"/>` : "";
+    a.items.forEach(([nm, L, off], i) => { const y = 10 + i * (a.units ? 54 : 34), x = x0 + (off || 0), col = C[i % 4];
+      s += `<text x="${x0 - 8}" y="${y + 16}" text-anchor="end" font-size="14" font-weight="700" fill="#1C2238">${nm}</text>` +
+        `<g class="sa-in" style="--d:${i * .3}s"><rect x="${x}" y="${y + 4}" width="${L * u}" height="16" rx="8" fill="${col}"/><path d="M${x + L * u} ${y + 4}l12 8l-12 8z" fill="#FFD8A8"/></g>`;
+      if (a.units) for (let k = 0; k < L; k++) s += `<rect class="sa-pop" style="--d:${.6 + k * .18}s" x="${x + k * u + 1}" y="${y + 26}" width="${u - 2}" height="12" rx="6" fill="none" stroke="#636A82" stroke-width="2"/>` +
+        (k === L - 1 ? num(x + L * u + 22, y + 38, L, .8 + L * .18, 16, "#2b8a3e") : "") });
+    return svg(340, H, s);
+  }
+  if (a.k === "clock") {
+    const cx = 170, cy = 60, R = 52, ha = ((a.h % 12) + a.m / 60) * 30 - 90, ma = a.m * 6 - 90, rad = d => d * Math.PI / 180;
+    let s = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#fff" stroke="#1C2238" stroke-width="3.5"/>`;
+    for (let k = 1; k <= 12; k++) { const g = rad(k * 30 - 90); s += `<text x="${cx + Math.cos(g) * (R - 13)}" y="${cy + Math.sin(g) * (R - 13) + 5}" text-anchor="middle" font-size="13" font-weight="700" fill="#1C2238">${k}</text>` }
+    s += `<path class="sa-pop" style="--d:.3s" d="M${cx} ${cy}L${cx + Math.cos(rad(ha)) * 27} ${cy + Math.sin(rad(ha)) * 27}" stroke="${a.hi === "h" ? "#DC3F5B" : "#1C2238"}" stroke-width="${a.hi === "h" ? 7 : 5.5}" stroke-linecap="round"/>` +
+      `<path class="sa-pop" style="--d:.6s" d="M${cx} ${cy}L${cx + Math.cos(rad(ma)) * 42} ${cy + Math.sin(rad(ma)) * 42}" stroke="${a.hi === "m" ? "#DC3F5B" : "#1971c2"}" stroke-width="${a.hi === "m" ? 4.5 : 3.5}" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="4" fill="#1C2238"/>`;
+    return svg(340, 120, s + num(290, 66, `${a.h}:${a.m ? a.m : "00"}`, 1, 22, "#B87500"));
+  }
+  if (a.k === "pic") {
+    const ICO = { dog: "🐶", cat: "🐱", fish: "🐟", red: "🔴", blue: "🔵", green: "🟢" };
+    return svg(340, 14 + a.rows.length * 40, a.rows.map((r, i) => { const y = 14 + i * 40; let t = `<text x="14" y="${y + 22}" font-size="16" font-weight="700" fill="#1C2238">${r[0]}</text>`;
+      for (let k = 0; k < r[1]; k++) t += `<text class="sa-pop" style="--d:${.2 + i * .3 + k * .1}s" x="${92 + k * 28}" y="${y + 24}" font-size="20">${ICO[r[0]] || "⬤"}</text>`;
+      return t + (i ? `<path d="M10 ${y - 4}H330" stroke="#E2E5EE"/>` : "") }).join(""));
+  }
+  if (a.k === "solids") {
+    const D = {
+      cube: x => `<path d="M${x - 24} 40h40v40h-40z" fill="#74c0fc" stroke="#1971c2" stroke-width="2.5"/><path d="M${x - 24} 40l12-12h40l-12 12zM${x + 16} 40l12-12v40l-12 12z" fill="#a5d8ff" stroke="#1971c2" stroke-width="2.5" stroke-linejoin="round"/>`,
+      sphere: x => `<circle cx="${x}" cy="56" r="28" fill="#ffa8a8" stroke="#e03131" stroke-width="2.5"/><ellipse cx="${x}" cy="56" rx="28" ry="9" fill="none" stroke="#e03131" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="${x - 10}" cy="44" r="6" fill="#fff" opacity=".6"/>`,
+      cone: x => `<path d="M${x} 24L${x + 26} 78H${x - 26}Z" fill="#ffe066" stroke="#B87500" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="${x}" cy="78" rx="26" ry="8" fill="#ffd43b" stroke="#B87500" stroke-width="2.5"/>`,
+      cylinder: x => `<path d="M${x - 24} 34v42a24 8 0 0 0 48 0V34" fill="#b2f2bb" stroke="#2b8a3e" stroke-width="2.5"/><ellipse cx="${x}" cy="34" rx="24" ry="8" fill="#d3f9d8" stroke="#2b8a3e" stroke-width="2.5"/>` };
+    const n = a.list.length, W = Math.max(220, n * 84);
+    return svg(W, 108, a.list.map((k, i) => { const x = W / n * (i + .5); return `<g class="sa-pop" style="--d:${i * .35}s">${D[k](x)}</g><text x="${x}" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#636A82">${k}</text>` }).join(""));
+  }
+  if (a.k === "compose") {
+    return svg(340, 110, `<path class="sa-pop" d="M40 20v70h70z" fill="#ffc9c9" stroke="#e03131" stroke-width="2.5"/><path class="sa-pop" style="--d:.3s" d="M60 20h70v70z" fill="#a5d8ff" stroke="#1971c2" stroke-width="2.5"/>` +
+      num(160, 62, "→", .8, 28, "#636A82") + `<g class="sa-in" style="--d:1.1s"><path d="M200 20v70h70z" fill="#ffc9c9" stroke="#e03131" stroke-width="2.5"/><path d="M200 20h70v70z" fill="#a5d8ff" stroke="#1971c2" stroke-width="2.5"/></g>`);
+  }
+  if (a.k === "frac") {
+    const pie = (cx, n, fill, bad) => { let s = `<circle cx="${cx}" cy="56" r="44" fill="#FFE8A3" stroke="#B87500" stroke-width="3"/>`;
+      if (bad) return s + `<path d="M${cx + 16} 13V99" stroke="#B87500" stroke-width="3"/><path class="sa-pop" style="--d:.8s" d="M${cx - 30} 26l60 60M${cx + 30} 26l-60 60" stroke="#DC3F5B" stroke-width="4" opacity=".75"/>`;
+      for (let k = 0; k < n; k++) { const a0 = (k * 360 / n - 90) * Math.PI / 180, a1 = ((k + 1) * 360 / n - 90) * Math.PI / 180;
+        if (k < (fill || 0)) s += `<path class="sa-pop" style="--d:${.6 + k * .3}s" d="M${cx} 56L${cx + Math.cos(a0) * 44} ${56 + Math.sin(a0) * 44}A44 44 0 0 1 ${cx + Math.cos(a1) * 44} ${56 + Math.sin(a1) * 44}Z" fill="#F08C00"/>`;
+        s += `<path class="sa-draw" style="--d:${.2 + k * .2}s" d="M${cx} 56L${cx + Math.cos(a0) * 44} ${56 + Math.sin(a0) * 44}" stroke="#B87500" stroke-width="3" pathLength="1"/>` }
+      return s };
+    return svg(340, 112, a.n2 ? pie(95, a.n, 1) + pie(245, a.n2, 1) : pie(170, a.n, a.fill, a.bad));
   }
   return "";
 }
