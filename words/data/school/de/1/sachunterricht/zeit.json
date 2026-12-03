@@ -1,0 +1,312 @@
+{
+ "id": "zeit",
+ "t": "Zeit: Tage, Wochen, Monate",
+ "ru": "Время: дни, недели, месяцы",
+ "uk": "Час: дні, тижні, місяці",
+ "subj": "sachunterricht",
+ "g": 1,
+ "cast": [
+  "irina",
+  "danya"
+ ],
+ "steps": [
+  {
+   "say": "Eine Woche hat sieben Tage.",
+   "tr": {
+    "ru": "В неделе семь дней.",
+    "uk": "У тижні сім днів."
+   },
+   "easy": [
+    {
+     "ru": "«Die Woche» — неделя, «der Tag» — день.",
+     "uk": "«Die Woche» — тиждень, «der Tag» — день."
+    },
+    {
+     "ru": "7 дней — неделя.",
+     "uk": "7 днів — тиждень."
+    }
+   ],
+   "anim": {
+    "k": "week",
+    "list": [
+     "Mo",
+     "Di",
+     "Mi",
+     "Do",
+     "Fr",
+     "Sa",
+     "So"
+    ]
+   },
+   "who": 0
+  },
+  {
+   "say": "Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag.",
+   "tr": {
+    "ru": "Понедельник, вторник, среда, четверг, пятница, суббота, воскресенье.",
+    "uk": "Понеділок, вівторок, середа, четвер, п'ятниця, субота, неділя."
+   },
+   "easy": [
+    {
+     "ru": "Неделя в Германии начинается с понедельника.",
+     "uk": "Тиждень у Німеччині починається з понеділка."
+    },
+    {
+     "ru": "Mo, Di, Mi, Do, Fr, Sa, So.",
+     "uk": "Mo, Di, Mi, Do, Fr, Sa, So."
+    }
+   ],
+   "anim": {
+    "k": "week",
+    "list": [
+     "Montag",
+     "Dienstag",
+     "Mittwoch",
+     "Donnerstag",
+     "Freitag",
+     "Samstag",
+     "Sonntag"
+    ]
+   },
+   "who": 0
+  },
+  {
+   "say": "Am Wochenende ist keine Schule: Samstag und Sonntag.",
+   "tr": {
+    "ru": "На выходных школы нет: суббота и воскресенье.",
+    "uk": "На вихідних школи немає: субота й неділя."
+   },
+   "easy": [
+    {
+     "ru": "«Das Wochenende» — выходные.",
+     "uk": "«Das Wochenende» — вихідні."
+    },
+    {
+     "ru": "Sa, So — выходные.",
+     "uk": "Sa, So — вихідні."
+    }
+   ],
+   "anim": {
+    "k": "week",
+    "list": [
+     "Mo",
+     "Di",
+     "Mi",
+     "Do",
+     "Fr",
+     "Sa",
+     "So"
+    ],
+    "hi": [
+     "Sa",
+     "So"
+    ]
+   },
+   "who": 1
+  },
+  {
+   "say": "Gestern, heute, morgen.",
+   "tr": {
+    "ru": "Вчера, сегодня, завтра.",
+    "uk": "Учора, сьогодні, завтра."
+   },
+   "easy": [
+    {
+     "ru": "Если сегодня среда, то вчера был вторник, а завтра будет четверг.",
+     "uk": "Якщо сьогодні середа, то вчора був вівторок, а завтра буде четвер."
+    },
+    {
+     "ru": "Вчера — сегодня — завтра.",
+     "uk": "Учора — сьогодні — завтра."
+    }
+   ],
+   "anim": {
+    "k": "seq",
+    "list": [
+     [
+      "⬅️",
+      "gestern"
+     ],
+     [
+      "📍",
+      "heute"
+     ],
+     [
+      "➡️",
+      "morgen"
+     ]
+    ]
+   },
+   "who": 0
+  },
+  {
+   "say": "Ein Jahr hat zwölf Monate. Der erste Monat ist Januar.",
+   "tr": {
+    "ru": "В году двенадцать месяцев. Первый месяц — январь.",
+    "uk": "У році дванадцять місяців. Перший місяць — січень."
+   },
+   "easy": [
+    {
+     "ru": "«Der Monat» — месяц, «das Jahr» — год.",
+     "uk": "«Der Monat» — місяць, «das Jahr» — рік."
+    },
+    {
+     "ru": "12 месяцев — год.",
+     "uk": "12 місяців — рік."
+    }
+   ],
+   "anim": {
+    "k": "week",
+    "list": [
+     "Jan",
+     "Feb",
+     "Mär",
+     "Apr",
+     "Mai",
+     "Jun",
+     "Jul",
+     "Aug",
+     "Sep",
+     "Okt",
+     "Nov",
+     "Dez"
+    ]
+   },
+   "who": 0
+  }
+ ],
+ "words": [
+  [
+   "der Tag",
+   "день",
+   "день"
+  ],
+  [
+   "die Woche",
+   "неделя",
+   "тиждень"
+  ],
+  [
+   "der Monat",
+   "месяц",
+   "місяць"
+  ],
+  [
+   "das Jahr",
+   "год",
+   "рік"
+  ],
+  [
+   "das Wochenende",
+   "выходные",
+   "вихідні"
+  ],
+  [
+   "gestern",
+   "вчера",
+   "учора"
+  ],
+  [
+   "heute",
+   "сегодня",
+   "сьогодні"
+  ],
+  [
+   "morgen",
+   "завтра",
+   "завтра"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "Wie viele Tage hat eine Woche?",
+   "opts": [
+    "7",
+    "5",
+    "12"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Семь дней.",
+    "uk": "Сім днів."
+   },
+   "anim": {
+    "k": "week",
+    "list": [
+     "Mo",
+     "Di",
+     "Mi",
+     "Do",
+     "Fr",
+     "Sa",
+     "So"
+    ]
+   }
+  },
+  {
+   "q": "Welcher Tag kommt nach Montag?",
+   "opts": [
+    "Dienstag",
+    "Sonntag",
+    "Freitag"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "После понедельника — вторник.",
+    "uk": "Після понеділка — вівторок."
+   }
+  },
+  {
+   "q": "Wann ist Wochenende?",
+   "opts": [
+    "Samstag und Sonntag",
+    "Montag und Dienstag",
+    "Mittwoch"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Суббота и воскресенье.",
+    "uk": "Субота й неділя."
+   }
+  },
+  {
+   "q": "Heute ist Mittwoch. Was ist morgen?",
+   "opts": [
+    "Donnerstag",
+    "Dienstag",
+    "Montag"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "После среды — четверг.",
+    "uk": "Після середи — четвер."
+   }
+  },
+  {
+   "q": "Wie viele Monate hat ein Jahr?",
+   "opts": [
+    "12",
+    "7",
+    "10"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Двенадцать.",
+    "uk": "Дванадцять."
+   }
+  },
+  {
+   "q": "Welcher Monat ist der erste?",
+   "opts": [
+    "Januar",
+    "Mai",
+    "Dezember"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Январь.",
+    "uk": "Січень."
+   }
+  }
+ ]
+}

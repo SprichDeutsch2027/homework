@@ -232,67 +232,78 @@
         "id": "klasse",
         "t": "Ich und meine Klasse: Regeln",
         "ru": "Я и мой класс: правила",
-        "uk": "Я і мій клас: правила"
+        "uk": "Я і мій клас: правила",
+        "ready": true
        },
        {
         "id": "schulweg",
         "t": "Mein Schulweg: Ampel und Zebrastreifen",
         "ru": "Дорога в школу: светофор и «зебра»",
-        "uk": "Дорога до школи: світлофор і «зебра»"
+        "uk": "Дорога до школи: світлофор і «зебра»",
+        "ready": true
        },
        {
         "id": "koerper",
         "t": "Mein Körper und meine Sinne",
         "ru": "Моё тело и органы чувств",
-        "uk": "Моє тіло й органи чуття"
+        "uk": "Моє тіло й органи чуття",
+        "ready": true
        },
        {
         "id": "gesund",
         "t": "Gesund essen und Zähne putzen",
         "ru": "Здоровая еда и чистка зубов",
-        "uk": "Здорова їжа й чищення зубів"
+        "uk": "Здорова їжа й чищення зубів",
+        "ready": true
        },
        {
         "id": "zeit",
         "t": "Zeit: Tage, Wochen, Monate",
         "ru": "Время: дни, недели, месяцы",
-        "uk": "Час: дні, тижні, місяці"
+        "uk": "Час: дні, тижні, місяці",
+        "ready": true
        },
        {
         "id": "jahreszeiten",
         "t": "Jahreszeiten und Wetter",
         "ru": "Времена года и погода",
-        "uk": "Пори року й погода"
+        "uk": "Пори року й погода",
+        "ready": true
        },
        {
         "id": "tiere",
         "t": "Tiere: Haustiere und der Igel",
         "ru": "Животные: домашние и ёжик",
-        "uk": "Тварини: домашні та їжачок"
+        "uk": "Тварини: домашні та їжачок",
+        "ready": true
        },
        {
         "id": "pflanzen",
         "t": "Pflanzen: vom Samen zur Blume",
         "ru": "Растения: от семечка до цветка",
-        "uk": "Рослини: від насінинки до квітки"
+        "uk": "Рослини: від насінинки до квітки",
+        "ready": true
        },
        {
         "id": "wasser",
         "t": "Wasser: schwimmen oder sinken?",
         "ru": "Вода: плавает или тонет?",
-        "uk": "Вода: плаває чи тоне?"
+        "uk": "Вода: плаває чи тоне?",
+        "ready": true
        },
        {
         "id": "familie",
         "t": "Familie und Zusammenleben",
         "ru": "Семья и жизнь вместе",
-        "uk": "Сім'я та життя разом"
+        "uk": "Сім'я та життя разом",
+        "ready": true
        },
        {
         "id": "feste",
         "t": "Feste im Jahr",
         "ru": "Праздники в году",
-        "uk": "Свята протягом року"
+        "uk": "Свята протягом року",
+        "ready": true
        }
       ]
      }
@@ -527,55 +538,64 @@
         "id": "sound",
         "t": "Sound: things that vibrate",
         "ru": "Звук: то, что дрожит",
-        "uk": "Звук: те, що тремтить"
+        "uk": "Звук: те, що тремтить",
+        "ready": true
        },
        {
         "id": "light",
         "t": "Light and darkness",
         "ru": "Свет и темнота",
-        "uk": "Світло й темрява"
+        "uk": "Світло й темрява",
+        "ready": true
        },
        {
         "id": "materials",
         "t": "Light through materials",
         "ru": "Свет сквозь разные материалы",
-        "uk": "Світло крізь різні матеріали"
+        "uk": "Світло крізь різні матеріали",
+        "ready": true
        },
        {
         "id": "signals",
         "t": "Talking with light and sound",
         "ru": "Сигналы светом и звуком",
-        "uk": "Сигнали світлом і звуком"
+        "uk": "Сигнали світлом і звуком",
+        "ready": true
        },
        {
         "id": "parts",
         "t": "Plant and animal parts",
         "ru": "Части растений и животных",
-        "uk": "Частини рослин і тварин"
+        "uk": "Частини рослин і тварин",
+        "ready": true
        },
        {
         "id": "parents",
         "t": "How parents help their babies",
         "ru": "Как родители помогают малышам",
-        "uk": "Як батьки допомагають малятам"
+        "uk": "Як батьки допомагають малятам",
+        "ready": true
        },
        {
         "id": "alike",
         "t": "Babies look like their parents",
         "ru": "Малыши похожи на родителей",
-        "uk": "Малята схожі на батьків"
+        "uk": "Малята схожі на батьків",
+        "ready": true
        },
        {
         "id": "sky",
         "t": "Sun, moon and stars",
         "ru": "Солнце, луна и звёзды",
-        "uk": "Сонце, місяць і зорі"
+        "uk": "Сонце, місяць і зорі",
+        "ready": true
        },
        {
         "id": "daylight",
         "t": "Daylight through the seasons",
         "ru": "Длина дня в разные времена года",
-        "uk": "Тривалість дня в різні пори року"
+        "uk": "Тривалість дня в різні пори року",
+        "ready": true
        }
       ]
      },
@@ -591,61 +611,71 @@
         "id": "family",
         "t": "My family, now and long ago",
         "ru": "Моя семья: сейчас и давно",
-        "uk": "Моя сім'я: зараз і давно"
+        "uk": "Моя сім'я: зараз і давно",
+        "ready": true
        },
        {
         "id": "rules",
         "t": "Rules and responsibilities",
         "ru": "Правила и обязанности",
-        "uk": "Правила й обов'язки"
+        "uk": "Правила й обов'язки",
+        "ready": true
        },
        {
         "id": "citizen",
         "t": "Being a good citizen",
         "ru": "Как быть хорошим гражданином",
-        "uk": "Як бути добрим громадянином"
+        "uk": "Як бути добрим громадянином",
+        "ready": true
        },
        {
         "id": "maps",
         "t": "Maps and globes",
         "ru": "Карты и глобус",
-        "uk": "Мапи й глобус"
+        "uk": "Мапи й глобус",
+        "ready": true
        },
        {
         "id": "community",
         "t": "My community: places and jobs",
         "ru": "Мой район: места и профессии",
-        "uk": "Мій район: місця й професії"
+        "uk": "Мій район: місця й професії",
+        "ready": true
        },
        {
         "id": "needs",
         "t": "Needs and wants",
         "ru": "Нужно или хочется",
-        "uk": "Потрібно чи хочеться"
+        "uk": "Потрібно чи хочеться",
+        "ready": true
        },
        {
         "id": "goods",
         "t": "Goods and services",
         "ru": "Товары и услуги",
-        "uk": "Товари й послуги"
+        "uk": "Товари й послуги",
+        "ready": true
        },
        {
         "id": "symbols",
         "t": "American symbols",
         "ru": "Символы Америки",
-        "uk": "Символи Америки"
+        "uk": "Символи Америки",
+        "ready": true
        },
        {
         "id": "holidays",
         "t": "Holidays",
         "ru": "Праздники",
-        "uk": "Свята"
+        "uk": "Свята",
+        "ready": true
        },
        {
         "id": "thennow",
         "t": "Then and now",
         "ru": "Тогда и сейчас",
-        "uk": "Тоді й тепер"
+        "uk": "Тоді й тепер",
+        "ready": true
        }
       ]
      }

@@ -1,0 +1,240 @@
+{
+ "id": "symbols",
+ "t": "American symbols",
+ "ru": "Символы Америки",
+ "uk": "Символи Америки",
+ "subj": "social",
+ "g": 1,
+ "cast": [
+  "rosa",
+  "amir"
+ ],
+ "steps": [
+  {
+   "say": "The American flag has 50 stars and 13 stripes.",
+   "tr": {
+    "ru": "На американском флаге 50 звёзд и 13 полос.",
+    "uk": "На американському прапорі 50 зірок і 13 смуг."
+   },
+   "easy": [
+    {
+     "ru": "50 звёзд — 50 штатов. 13 полос — первые 13 колоний.",
+     "uk": "50 зірок — 50 штатів. 13 смуг — перші 13 колоній."
+    },
+    {
+     "ru": "50 звёзд, 13 полос.",
+     "uk": "50 зірок, 13 смуг."
+    }
+   ],
+   "anim": {
+    "k": "flag"
+   },
+   "who": 0
+  },
+  {
+   "say": "The bald eagle is a symbol of the United States.",
+   "tr": {
+    "ru": "Белоголовый орлан — символ США.",
+    "uk": "Білоголовий орлан — символ США."
+   },
+   "easy": [
+    {
+     "ru": "Орлан — сильная и свободная птица.",
+     "uk": "Орлан — сильний і вільний птах."
+    },
+    {
+     "ru": "Орлан — символ.",
+     "uk": "Орлан — символ."
+    }
+   ],
+   "anim": {
+    "k": "icons",
+    "list": [
+     [
+      "🦅",
+      "bald eagle"
+     ]
+    ]
+   },
+   "who": 0
+  },
+  {
+   "say": "The Statue of Liberty stands in New York.",
+   "tr": {
+    "ru": "Статуя Свободы стоит в Нью-Йорке.",
+    "uk": "Статуя Свободи стоїть у Нью-Йорку."
+   },
+   "easy": [
+    {
+     "ru": "«Liberty» — свобода. Статуя держит факел.",
+     "uk": "«Liberty» — свобода. Статуя тримає факел."
+    },
+    {
+     "ru": "Статуя Свободы.",
+     "uk": "Статуя Свободи."
+    }
+   ],
+   "anim": {
+    "k": "icons",
+    "list": [
+     [
+      "🗽",
+      "Statue of Liberty"
+     ]
+    ]
+   },
+   "who": 1
+  },
+  {
+   "say": "In school, children say the Pledge of Allegiance to the flag.",
+   "tr": {
+    "ru": "В школе дети произносят клятву верности флагу.",
+    "uk": "У школі діти промовляють присягу на вірність прапору."
+   },
+   "easy": [
+    {
+     "ru": "«Pledge of Allegiance» — короткая клятва. Её говорят утром, стоя и положив руку на сердце.",
+     "uk": "«Pledge of Allegiance» — коротка присяга. Її кажуть уранці, стоячи й поклавши руку на серце."
+    },
+    {
+     "ru": "Рука на сердце.",
+     "uk": "Рука на серці."
+    }
+   ],
+   "anim": {
+    "k": "icons",
+    "list": [
+     [
+      "🫡",
+      "pledge"
+     ],
+     [
+      "❤️",
+      "hand on heart"
+     ]
+    ]
+   },
+   "who": 0
+  }
+ ],
+ "words": [
+  [
+   "a flag",
+   "флаг",
+   "прапор"
+  ],
+  [
+   "a star",
+   "звезда",
+   "зірка"
+  ],
+  [
+   "a stripe",
+   "полоса",
+   "смуга"
+  ],
+  [
+   "a symbol",
+   "символ",
+   "символ"
+  ],
+  [
+   "a bald eagle",
+   "белоголовый орлан",
+   "білоголовий орлан"
+  ],
+  [
+   "liberty",
+   "свобода",
+   "свобода"
+  ],
+  [
+   "the Pledge of Allegiance",
+   "клятва верности",
+   "присяга на вірність"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "How many stars are on the American flag?",
+   "opts": [
+    "50",
+    "13",
+    "100"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "50 звёзд — 50 штатов.",
+    "uk": "50 зірок — 50 штатів."
+   },
+   "anim": {
+    "k": "flag"
+   }
+  },
+  {
+   "q": "How many stripes are on the flag?",
+   "opts": [
+    "13",
+    "50",
+    "7"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "13 полос.",
+    "uk": "13 смуг."
+   }
+  },
+  {
+   "q": "Which bird is a symbol of the US?",
+   "opts": [
+    "the bald eagle",
+    "the duck",
+    "the parrot"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Орлан.",
+    "uk": "Орлан."
+   }
+  },
+  {
+   "q": "Where is the Statue of Liberty?",
+   "opts": [
+    "in New York",
+    "in a forest",
+    "on the moon"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "В Нью-Йорке.",
+    "uk": "У Нью-Йорку."
+   }
+  },
+  {
+   "q": "What does «liberty» mean?",
+   "opts": [
+    "freedom",
+    "food",
+    "water"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Свобода.",
+    "uk": "Свобода."
+   }
+  },
+  {
+   "q": "Where do you put your hand for the Pledge?",
+   "opts": [
+    "on your heart",
+    "on your head",
+    "in your pocket"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "На сердце.",
+    "uk": "На серце."
+   }
+  }
+ ]
+}

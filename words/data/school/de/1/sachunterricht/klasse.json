@@ -1,0 +1,287 @@
+{
+ "id": "klasse",
+ "t": "Ich und meine Klasse: Regeln",
+ "ru": "Я и мой класс: правила",
+ "uk": "Я і мій клас: правила",
+ "subj": "sachunterricht",
+ "g": 1,
+ "cast": [
+  "irina",
+  "danya"
+ ],
+ "steps": [
+  {
+   "say": "In der Klasse lernen wir zusammen.",
+   "tr": {
+    "ru": "В классе мы учимся вместе.",
+    "uk": "У класі ми вчимося разом."
+   },
+   "easy": [
+    {
+     "ru": "«Die Klasse» — класс: дети и учительница или учитель.",
+     "uk": "«Die Klasse» — клас: діти й учителька чи вчитель."
+    },
+    {
+     "ru": "Учимся вместе.",
+     "uk": "Вчимося разом."
+    }
+   ],
+   "anim": {
+    "k": "icons",
+    "list": [
+     [
+      "🏫",
+      "Klasse"
+     ],
+     [
+      "👫",
+      "zusammen"
+     ]
+    ]
+   },
+   "who": 0
+  },
+  {
+   "say": "Klassenregeln helfen allen.",
+   "tr": {
+    "ru": "Правила класса помогают всем.",
+    "uk": "Правила класу допомагають усім."
+   },
+   "easy": [
+    {
+     "ru": "Правила обычно висят на стене — часто с картинками.",
+     "uk": "Правила зазвичай висять на стіні — часто з малюнками."
+    },
+    {
+     "ru": "Правила — для всех.",
+     "uk": "Правила — для всіх."
+    }
+   ],
+   "anim": {
+    "k": "icons",
+    "list": [
+     [
+      "📜",
+      "Regeln"
+     ],
+     [
+      "😊",
+      "für alle"
+     ]
+    ]
+   },
+   "who": 0
+  },
+  {
+   "say": "Wir sind leise, wenn andere arbeiten.",
+   "tr": {
+    "ru": "Мы тихие, когда другие работают.",
+    "uk": "Ми тихі, коли інші працюють."
+   },
+   "easy": [
+    {
+     "ru": "«Leise» — тихо. Учитель может показать знак тишины — поднятую руку.",
+     "uk": "«Leise» — тихо. Учитель може показати знак тиші — підняту руку."
+    },
+    {
+     "ru": "Тихо!",
+     "uk": "Тихо!"
+    }
+   ],
+   "anim": {
+    "k": "icons",
+    "list": [
+     [
+      "🤫",
+      "leise"
+     ]
+    ]
+   },
+   "who": 0
+  },
+  {
+   "say": "Wir räumen unseren Platz auf.",
+   "tr": {
+    "ru": "Мы убираем своё место.",
+    "uk": "Ми прибираємо своє місце."
+   },
+   "easy": [
+    {
+     "ru": "«Aufräumen» — убрать: пенал, тетради, мусор в корзину.",
+     "uk": "«Aufräumen» — прибрати: пенал, зошити, сміття в кошик."
+    },
+    {
+     "ru": "Убираем за собой.",
+     "uk": "Прибираємо за собою."
+    }
+   ],
+   "anim": {
+    "k": "icons",
+    "list": [
+     [
+      "🧹",
+      "aufräumen"
+     ],
+     [
+      "🗑️",
+      "Müll weg"
+     ]
+    ]
+   },
+   "who": 1
+  },
+  {
+   "say": "Wir helfen einander und sind freundlich.",
+   "tr": {
+    "ru": "Мы помогаем друг другу и дружелюбны.",
+    "uk": "Ми допомагаємо одне одному й привітні."
+   },
+   "easy": [
+    {
+     "ru": "«Einander helfen» — помогать друг другу. «Freundlich» — дружелюбный, вежливый.",
+     "uk": "«Einander helfen» — допомагати одне одному. «Freundlich» — привітний, ввічливий."
+    },
+    {
+     "ru": "Помогаем.",
+     "uk": "Допомагаємо."
+    }
+   ],
+   "anim": {
+    "k": "icons",
+    "list": [
+     [
+      "🤝",
+      "helfen"
+     ],
+     [
+      "🙂",
+      "freundlich"
+     ]
+    ]
+   },
+   "who": 0
+  }
+ ],
+ "words": [
+  [
+   "die Klasse",
+   "класс",
+   "клас"
+  ],
+  [
+   "die Regel",
+   "правило",
+   "правило"
+  ],
+  [
+   "leise",
+   "тихо",
+   "тихо"
+  ],
+  [
+   "aufräumen",
+   "убирать",
+   "прибирати"
+  ],
+  [
+   "helfen",
+   "помогать",
+   "допомагати"
+  ],
+  [
+   "freundlich",
+   "дружелюбный",
+   "привітний"
+  ],
+  [
+   "die Lehrerin",
+   "учительница",
+   "учителька"
+  ],
+  [
+   "der Platz",
+   "место",
+   "місце"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "Was machst du, wenn andere arbeiten?",
+   "opts": [
+    "Ich bin leise.",
+    "Ich singe laut.",
+    "Ich renne."
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Когда другие работают, мы тихие.",
+    "uk": "Коли інші працюють, ми тихі."
+   }
+  },
+  {
+   "q": "Was heißt «aufräumen»?",
+   "opts": [
+    "Ordnung machen",
+    "spielen",
+    "essen"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Навести порядок.",
+    "uk": "Навести лад."
+   }
+  },
+  {
+   "q": "Für wen sind die Klassenregeln?",
+   "opts": [
+    "für alle",
+    "nur für die Lehrerin",
+    "für niemanden"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Правила — для всех.",
+    "uk": "Правила — для всіх."
+   }
+  },
+  {
+   "q": "Dein Freund findet seinen Stift nicht. Was machst du?",
+   "opts": [
+    "Ich helfe ihm.",
+    "Ich lache.",
+    "Ich gehe weg."
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Помогаем друг другу.",
+    "uk": "Допомагаємо одне одному."
+   }
+  },
+  {
+   "q": "Wohin kommt der Müll?",
+   "opts": [
+    "in den Mülleimer",
+    "auf den Boden",
+    "in die Tasche"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Мусор — в корзину.",
+    "uk": "Сміття — у кошик."
+   }
+  },
+  {
+   "q": "Was ist freundlich?",
+   "opts": [
+    "«Bitte» und «Danke» sagen",
+    "schubsen",
+    "schreien"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Вежливые слова — это дружелюбно.",
+    "uk": "Ввічливі слова — це привітно."
+   }
+  }
+ ]
+}

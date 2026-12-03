@@ -1,0 +1,255 @@
+{
+ "id": "rules",
+ "t": "Rules and responsibilities",
+ "ru": "Правила и обязанности",
+ "uk": "Правила й обов'язки",
+ "subj": "social",
+ "g": 1,
+ "cast": [
+  "rosa",
+  "amir"
+ ],
+ "steps": [
+  {
+   "say": "Rules keep us safe and fair.",
+   "tr": {
+    "ru": "Правила помогают нам быть в безопасности и поступать честно.",
+    "uk": "Правила допомагають нам бути в безпеці й чинити чесно."
+   },
+   "easy": [
+    {
+     "ru": "«Safe» — безопасно, «fair» — честно, справедливо.",
+     "uk": "«Safe» — безпечно, «fair» — чесно, справедливо."
+    },
+    {
+     "ru": "Правила — безопасность.",
+     "uk": "Правила — безпека."
+    }
+   ],
+   "anim": {
+    "k": "icons",
+    "list": [
+     [
+      "🛡️",
+      "safe"
+     ],
+     [
+      "⚖️",
+      "fair"
+     ]
+    ]
+   },
+   "who": 0
+  },
+  {
+   "say": "At school, we raise our hand and take turns.",
+   "tr": {
+    "ru": "В школе мы поднимаем руку и соблюдаем очередь.",
+    "uk": "У школі ми піднімаємо руку й дотримуємося черги."
+   },
+   "easy": [
+    {
+     "ru": "«Take turns» — по очереди.",
+     "uk": "«Take turns» — по черзі."
+    },
+    {
+     "ru": "Рука и очередь.",
+     "uk": "Рука й черга."
+    }
+   ],
+   "anim": {
+    "k": "icons",
+    "list": [
+     [
+      "✋",
+      "raise hand"
+     ],
+     [
+      "🔄",
+      "take turns"
+     ]
+    ]
+   },
+   "who": 0
+  },
+  {
+   "say": "At home, I have responsibilities, like putting my toys away.",
+   "tr": {
+    "ru": "Дома у меня есть обязанности, например убирать игрушки.",
+    "uk": "Удома в мене є обов'язки, наприклад прибирати іграшки."
+   },
+   "easy": [
+    {
+     "ru": "«Responsibility» — обязанность: то, что я должен делать сам.",
+     "uk": "«Responsibility» — обов'язок: те, що я маю робити сам."
+    },
+    {
+     "ru": "Мои обязанности.",
+     "uk": "Мої обов'язки."
+    }
+   ],
+   "anim": {
+    "k": "icons",
+    "list": [
+     [
+      "🧸",
+      "toys away"
+     ],
+     [
+      "🛏️",
+      "make bed"
+     ]
+    ]
+   },
+   "who": 1
+  },
+  {
+   "say": "Laws are rules for everyone in a town or a country.",
+   "tr": {
+    "ru": "Законы — это правила для всех в городе или стране.",
+    "uk": "Закони — це правила для всіх у місті чи країні."
+   },
+   "easy": [
+    {
+     "ru": "Например, «нельзя ехать на красный свет».",
+     "uk": "Наприклад, «не можна їхати на червоне світло»."
+    },
+    {
+     "ru": "Закон — правило для всех.",
+     "uk": "Закон — правило для всіх."
+    }
+   ],
+   "anim": {
+    "k": "icons",
+    "list": [
+     [
+      "🏛️",
+      "law"
+     ],
+     [
+      "🚦",
+      "stop at red"
+     ]
+    ]
+   },
+   "who": 0
+  }
+ ],
+ "words": [
+  [
+   "a rule",
+   "правило",
+   "правило"
+  ],
+  [
+   "safe",
+   "безопасный",
+   "безпечний"
+  ],
+  [
+   "fair",
+   "честный, справедливый",
+   "чесний, справедливий"
+  ],
+  [
+   "take turns",
+   "по очереди",
+   "по черзі"
+  ],
+  [
+   "a responsibility",
+   "обязанность",
+   "обов'язок"
+  ],
+  [
+   "a law",
+   "закон",
+   "закон"
+  ],
+  [
+   "raise your hand",
+   "поднять руку",
+   "підняти руку"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "Why do we have rules?",
+   "opts": [
+    "to stay safe and be fair",
+    "to be sad",
+    "for no reason"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Безопасность и честность.",
+    "uk": "Безпека й чесність."
+   }
+  },
+  {
+   "q": "What do you do to speak in class?",
+   "opts": [
+    "raise your hand",
+    "shout",
+    "stand on the desk"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Поднимаем руку.",
+    "uk": "Піднімаємо руку."
+   }
+  },
+  {
+   "q": "What is a responsibility at home?",
+   "opts": [
+    "putting toys away",
+    "watching TV all day",
+    "eating candy"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Убирать игрушки.",
+    "uk": "Прибирати іграшки."
+   }
+  },
+  {
+   "q": "A rule for a whole town is a …",
+   "opts": [
+    "law",
+    "game",
+    "toy"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Закон.",
+    "uk": "Закон."
+   }
+  },
+  {
+   "q": "«Take turns» means …",
+   "opts": [
+    "one after another",
+    "all at once",
+    "never"
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "По очереди.",
+    "uk": "По черзі."
+   }
+  },
+  {
+   "q": "Which rule keeps you safe?",
+   "opts": [
+    "Walk, don't run, in the hall.",
+    "Run on the stairs.",
+    "Talk loudly in the library."
+   ],
+   "ok": 0,
+   "why": {
+    "ru": "Ходить, а не бегать.",
+    "uk": "Ходити, а не бігати."
+   }
+  }
+ ]
+}

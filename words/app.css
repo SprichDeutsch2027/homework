@@ -906,3 +906,20 @@ b.dif{color:#d32f2f;text-decoration:underline;text-decoration-thickness:2px;text
 .saart span{color:#1C2238}
 .sah .sa-pop{animation:saPop .45s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d,0s)}
 @media(max-width:420px){.sah .lt b{min-width:28px;height:40px;font-size:25px}.sasent{font-size:23px}}
+.saseq{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}.saseq span{display:flex;flex-direction:column;align-items:center;padding:6px 10px;border-radius:14px;background:#fff;border:2px solid #E2E5EE}
+.saseq i{font-style:normal;font-size:34px;line-height:1.1}.saseq b{font-size:13px;color:#636A82}.saseq em{font-style:normal;color:#F08C00;font-size:20px;font-weight:700}
+.saweek{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}.saweek span{padding:6px 10px;border-radius:10px;background:#fff;border:2px solid #E2E5EE;font-weight:700;font-size:15px}
+.saweek span.hi{background:#FFF3D6;border-color:#F08C00;color:#e8590c}
+.sa .sa-wave{animation:saWave 1.2s ease-in-out infinite;animation-delay:var(--d,0s);opacity:0}
+@keyframes saWave{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+.sa .sa-jump{animation:saJump .5s ease-in-out infinite alternate;animation-delay:var(--d,0s);transform-box:fill-box}
+@keyframes saJump{to{transform:translateY(-12px)}}
+.sa .sa-hit{transform-box:fill-box;transform-origin:100% 0;animation:saHit 1.2s ease-in-out infinite}
+@keyframes saHit{0%,60%,100%{transform:none}30%{transform:rotate(-10deg)}}
+.sa .sa-arc{offset-path:path("M30 100Q170 -40 310 100");animation:saArc 4s ease-in-out infinite alternate}
+@keyframes saArc{from{offset-distance:0%}to{offset-distance:100%}}
+.sa .sa-bob{animation:saBob 1.6s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+@keyframes saBob{to{transform:translateY(4px)}}
+.sa .sa-sink{animation:saSink 1.4s ease-in both;animation-delay:var(--d,0s)}
+@keyframes saSink{from{transform:translateY(-70px);opacity:.3}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.sa .sa-wave,.sa .sa-jump,.sa .sa-hit,.sa .sa-arc,.sa .sa-bob,.sa .sa-sink{animation:none;opacity:1}.sa .sa-arc{offset-distance:50%}}

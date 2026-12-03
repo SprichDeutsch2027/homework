@@ -738,7 +738,11 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
   Deutsch 1 (13 тем, `de1_deutsch.py`) и ELA 1 (13 тем, `en1_ela.py`) — параллельно. «Буквенные» анимации — HTML (обёртка `.sa.sah`): `word` (буквы-плитки: `hi`, `col` — гласные красным,
   `arcs` — дуги слогов `[[начало, конец)]`, `split`, `pic` — эмодзи), `words` (столбик слов), `tiles` (Anlauttabelle: `[буква, эмодзи, слово]`, `hi`), `pairs` (A a; `big`),
   `blend` (звуки → слово: `parts`, `w`, `pic`), `magic` (silent e: `from` → `to`), `sent` (`first` — большая буква, `end` — знак, `gaps` — пробелы, `mark` — слова, `tags` {слово: n|v|a}),
-  `text` (`lines`, `hi` — подсветка фраз), `icons` ([эмодзи, подпись]), `artcols` (der/die/das колонками). Галерея всех анимаций темы для проверки — рендер `scAnim` по шагам и заданиям.
+  `text` (`lines`, `hi` — подсветка фраз), `icons` ([эмодзи, подпись]), `artcols` (der/die/das колонками).
+  Sachunterricht 1 (11 тем, `de1_su.py`) и Science 1 (9) + Social Studies 1 (10) (`en1_sci_soc.py`) — **1 класс готов целиком: DE 39 тем, US 46 тем.**
+  Анимации: `seq` (эмодзи → эмодзи), `week` (дни/месяцы, `hi`), `ampel` (`on`: rot|gruen), `wave` (барабан, `rice`), `light` (`on`, `mat`: none|clear|wax|wood|mirror),
+  `sky` (`t`: day|night), `plant` (`labels` [цветок, лист, стебель, корень], `hi`), `water` (`float`, `sink` — эмодзи), `map` (`key`), `compass`, `daylight` (`hi`), `body`, `flag` (50 звёзд, 13 полос).
+  Следующий шаг — 2 класс (карта тем по тем же стандартам: KMK/GDSU, Common Core/NGSS/Social Studies). Галерея всех анимаций темы для проверки — рендер `scAnim` по шагам и заданиям.
   Пилоты: DE Mathe 1 `plus10`, US Math 1 `strategies`. Озвучка — `grSpeak` (нейрозаписей для фраз Школы ещё нет → голос браузера; добавить через tools/voice).
 
 ## 33. Голос (Sprich-Stimme), шаг Г1 (а): обученная модель чтения — буквы → звуки (03.12, первые веса)
