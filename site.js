@@ -258,6 +258,7 @@
   }
   window.siteIcon = svg; window.siteColor = COL; window.siteLang = () => lang();
   function drawGuide(open) {
+    if (exOn && open === undefined) return;            // объяснение ошибки или напоминание о домашке — не перебиваем
     const w = where(); if (!w.key || (w.key === "hw" && document.querySelector(".hwstage"))) { g.innerHTML = ""; return }
     const tips = TIPS[lang()][w.key] || [], who = WHO[w.key.split("-")[0]] || WHO[w.sec] || "danya", t = T[lang()];
     if (!tips.length) { g.innerHTML = ""; return }
@@ -286,7 +287,7 @@
     const h = document.getElementById("hw"); if (!h || document.querySelector(".hwstage")) return;
     const st = document.createElement("div"); st.className = "hwstage";
     st.innerHTML = `<div class="hw-bub" id="hwb"></div><img class="hw-who l" id="hwa" alt="" draggable="false"><img class="hw-who r" id="hwc" alt="" draggable="false">`;
-    h.after(st);
+    (document.getElementById("mylessons") || h).after(st);              // 📌 «Мои уроки» — сразу под заголовком, сцена — под ними
     let i = 0, timer;
     const show = () => { const lines = HW[lang()], [who, txt] = lines[i % lines.length], left = who === "vitya";
       st.querySelector("#hwa").src = SP("vitya", left ? (i % 3 === 0 ? "wup" : "talk") : "idle");
@@ -1457,7 +1458,8 @@
     let t0 = 0; try { t0 = +sessionStorage.getItem("sd_acc_sync") || 0 } catch (e) { }
     if (Date.now() - t0 < 60000) return;
     try { sessionStorage.setItem("sd_acc_sync", String(Date.now())) } catch (e) { }
-    const d = await accData(["basket", "lessons", "notes"]).catch(() => null); if (!d) return;
+    const d = await accData(["basket", "lessons", "notes", "lx_sd_progress"]).catch(() => null); if (!d) return;
+    const lp = jparse(d.lx_sd_progress, null); if (lp) { const m = lpMerge(lpGet(), lp); LS("sd_lp", JSON.stringify(m)); if (JSON.stringify(m) !== JSON.stringify(lpMerge(lp, { L: {}, H: {} }))) accPut("lx_sd_progress", m) } else if (Object.keys(lpGet().L).length) accPut("lx_sd_progress", lpGet());
     const b = jparse(d.basket, null), l = jparse(d.lessons, null);
     if (b) jset("sd_saved", b);
     if (d.notes) ntSet(ntMerge(ntGet(), jparse(d.notes, null)));
@@ -1469,7 +1471,7 @@
     const a = accGet(); if (a && !expired) accCall({ type: "logout", tok: a.tok }).catch(() => { });
     try {
       const nick = a && a.nick, hw = jget("sd_hwkeys");
-      ["sd_acc", "sd_basket", "sd_saved", "sd_lessons", "sd_hwkeys", "wr_inbox", "sd_keep", "sd_notes", "sd_pad"].forEach(k => localStorage.removeItem(k));
+      ["sd_acc", "sd_basket", "sd_saved", "sd_lessons", "sd_lp", "sd_hwkeys", "wr_inbox", "sd_keep", "sd_notes", "sd_pad"].forEach(k => localStorage.removeItem(k));
       hw.forEach(k => localStorage.removeItem(k));
       if (nick) { ["wr_" + nick, "wr_en_" + nick].forEach(k => localStorage.removeItem(k));
         Object.keys(localStorage).filter(k => k.startsWith(`wr_docs_${nick}_`) || k.startsWith("sd_hwat_") || k.startsWith("sd_lx_")).forEach(k => localStorage.removeItem(k));
@@ -1558,8 +1560,10 @@
     window.fetch = function (u, o) {
       try { if (String(u) === C0.endpoint && o && typeof o.body === "string" && o.body.includes('"sid"')) {
         const p = JSON.parse(o.body), ac = accGet();
+        const sc = ["v1", "v2", "g1", "g2"].map(k => p[k]).filter(Boolean).join(" · ");
+        lpHwDone(file, sc);                                                               // 📌 домашка сдана — и без входа
         if (ac) { p.acc_tok = ac.tok; if (ac.nick) p.name = ac.nick; o = Object.assign({}, o, { body: JSON.stringify(p) });     // результат — под ником учётной записи
-          const L = lessonsDone(), sc = ["v1", "v2", "g1", "g2"].map(k => p[k]).filter(Boolean).join(" · ");
+          const L = lessonsDone();
           L[id] = { id, file, title: p.lesson || document.title, score: sc, date: new Date().toLocaleDateString(lang() === "ru" ? "ru-RU" : "uk-UA"), at: Date.now() };
           LS("sd_lessons", JSON.stringify(L)); accPut("lessons", L) }
         const right = ["v1", "v2", "g1", "g2"].map(k => +(String(p[k] || "").match(/^(\d+)\s*\//) || [0, 0])[1]).reduce((x, y) => x + y, 0);
@@ -1567,7 +1571,7 @@
       } catch (e) { }
       return of.apply(this, [u, o]);
     };
-    hwWho(a);
+    hwWho(a); lpHw(file, () => mine().length > 0);
     if (!a) return;
     const hk = jget("sd_hwkeys"); let last = JSON.stringify(snap());
     const remember = () => { const ks = jget("sd_hwkeys"); mine().forEach(k => { if (!ks.includes(k)) ks.push(k) }); jset("sd_hwkeys", ks) };
@@ -2062,11 +2066,74 @@
     const name = (a.textContent || "").replace(/\s+/g, " ").replace(/[→↗]/g, "").trim().slice(0, 80);
     popOpen({ kind: "frame", label: name, html: `<iframe class="sd-pop-if" src="${escH(u.href)}" title="${escH(name)}"></iframe>` });
   }
+  /* ---- 📌 Прогресс ученика по урокам (3.12) ----
+     sd_lp = { L: {<урок>: {t, at, hw, n, p:{1:мс,2:мс,3:мс}, x:{1:[проверено,всего]}}}, H: {<файл домашки>: {at, ms, s:начата, d:сдана}} }.
+     Время на части урока — только когда вкладка видна и ученик что-то делал последние 10 минут (шаг 10 с). Вошедший — копия в облаке (ключ lx_sd_progress — его пропускает Code.gs v12; слияние по максимуму).
+     Главная → «Уроки»: вверху «Мої уроки» (index.html), под ними — остальные. Домашка не сдана, а на уроке ≥15+15 мин или ≥20 мин на части —
+     при каждом заходе на сайт (раз за сеанс) помощник напоминает и даёт ссылку на домашку. */
+  const lpGet = () => { const o = jparse(LS("sd_lp"), null) || {}; return { L: o.L || {}, H: o.H || {} } };
+  let lpPutT = 0;
+  const lpSet = (o, cloud) => { LS("sd_lp", JSON.stringify(o)); if (accGet() && (cloud || Date.now() - lpPutT > 60000)) { lpPutT = Date.now(); accPut("lx_sd_progress", o) } };
+  function lpMerge(a, b) {
+    if (!b) return a; const o = { L: Object.assign({}, a.L), H: Object.assign({}, a.H) };
+    for (const k in b.L || {}) { const x = o.L[k], y = b.L[k]; if (!x) { o.L[k] = y; continue }
+      const p = Object.assign({}, x.p); for (const i in y.p || {}) p[i] = Math.max(p[i] || 0, y.p[i] || 0);
+      const xx = Object.assign({}, x.x); for (const i in y.x || {}) if (!xx[i] || (y.x[i][0] || 0) > (xx[i][0] || 0)) xx[i] = y.x[i];
+      o.L[k] = Object.assign({}, x, y.at > x.at ? y : {}, { p, x: xx, at: Math.max(x.at || 0, y.at || 0) }) }
+    for (const k in b.H || {}) { const x = o.H[k], y = b.H[k]; o.H[k] = !x ? y : { at: Math.max(x.at || 0, y.at || 0), ms: Math.max(x.ms || 0, y.ms || 0), s: x.s || y.s, d: x.d || y.d } }
+    return o;
+  }
+  const lpBase = u => decodeURIComponent(String(u || "").split("#")[0].split("?")[0].split("/").pop());
+  const lpTick = fn => { let ms = 0; setInterval(() => { if (document.visibilityState !== "visible" || Date.now() - lastAct > 600000) return; ms += 10000; fn(10000) }, 10000);
+    addEventListener("pagehide", () => { const o = lpGet(); lpSet(o, true) }) };
+  async function lpTrack() {
+    if (EMBED) return; const w = where();
+    if (w.key === "lpart" || w.key === "lesson") {
+      const dir = location.pathname.replace(/[^/]*$/, ""), slug = decodeURIComponent(dir.split("/").filter(Boolean).pop() || ""), part = +((location.pathname.match(/part(\d)\.html$/) || [])[1] || 0);
+      const M = await jfetch(dir + "meta.json") || {};
+      const touch = () => { const o = lpGet(), L = o.L[slug] = o.L[slug] || { p: {}, x: {} };
+        L.t = M.title || L.t || document.title; L.hw = M.hw ? lpBase(M.hw) : L.hw || ""; L.n = M.nparts || L.n || 2; L.lv = M.stufe || M.level || L.lv || ""; L.at = Date.now(); L.p = L.p || {}; L.x = L.x || {};
+        if (part && LX && LX.slug === slug) { const tot = document.querySelectorAll(".lx-go").length, dn = Object.values(LX.st).filter(s => s && s.r).length; if (tot) L.x[part] = [Math.min(dn, tot), tot] }
+        return o };
+      lpSet(touch(), true);
+      if (part) lpTick(d => { const o = touch(); o.L[slug].p[part] = (o.L[slug].p[part] || 0) + d; lpSet(o) });
+    }
+  }
+  function lpHw(file, started) {                // страница домашки: время и «начата»
+    if (EMBED || !file) return;
+    const up = (d, s) => { const o = lpGet(), H = o.H[file] = o.H[file] || {}; H.at = Date.now(); H.ms = (H.ms || 0) + (d || 0); if (s) H.s = 1; return o };
+    lpSet(up(0, started()), true); lpTick(d => lpSet(up(d, started())));
+  }
+  function lpHwDone(file, score) { const o = lpGet(), H = o.H[file] = o.H[file] || {}; H.d = score || "✓"; H.s = 1; H.at = Date.now(); lpSet(o, true) }
+  /* домашки, о которых пора напомнить: не сдана и урок «отсидели» */
+  function lpOwed() {
+    const o = lpGet(), done = {}; Object.values(lessonsDone()).forEach(x => { if (x && x.file) done[x.file] = 1 });
+    return Object.entries(o.L).filter(([k, L]) => { if (!L.hw || done[L.hw] || (o.H[L.hw] || {}).d) return false;
+      const m = i => (L.p && L.p[i] || 0) / 60000, mx = Math.max(m(1), m(2), m(3));
+      return (m(1) >= 15 && m(2) >= 15) || mx >= 20 }).sort((a, b) => (b[1].at || 0) - (a[1].at || 0));
+  }
+  const NAG = { uk: { t: n => `Нагадую: домашка до уроку «${n}» ще не здана. Зробимо її зараз? 💪`, go: "📝 До домашки", later: "Пізніше", more: n => `І ще ${n} — у «Моїх уроках»` },
+                ru: { t: n => `Напоминаю: домашка к уроку «${n}» ещё не сдана. Сделаем её сейчас? 💪`, go: "📝 К домашке", later: "Позже", more: n => `И ещё ${n} — в «Моих уроках»` } };
+  function lpNag() {
+    if (EMBED) return; let seen = "1"; try { seen = sessionStorage.getItem("sd_hwnag") } catch (e) { } if (seen) return;
+    const owed = lpOwed(), here = lpBase(location.pathname); const list = owed.filter(([k, L]) => L.hw !== here); if (!list.length) return;
+    try { sessionStorage.setItem("sd_hwnag", "1") } catch (e) { }
+    setTimeout(() => {
+      if (exOn) return; const [, L] = list[0], t = NAG[lang()], ttl = String(L.t || "").split(" · ")[0];
+      exOn = true; g.classList.add("open");
+      g.innerHTML = `<div class="sg-bub exp nag"><button class="sg-x" title="${T[lang()].hide}">✕</button><div>${escH(t.t(ttl))}</div>` +
+        `<a class="sg-link go" data-nav href="${BASE}${encodeURIComponent(L.hw)}">${t.go} →</a>` +
+        (list.length > 1 ? `<a class="sg-link" data-nav href="${BASE}index.html#hw">${escH(t.more(list.length - 1))} →</a>` : "") +
+        `<button class="sg-more">${t.later}</button></div><img class="sg-who jump" src="${SP("vitya", "talk")}" alt="" draggable="false">`;
+      const off = () => { exOn = false; drawGuide(false) };
+      g.querySelector(".sg-x").onclick = off; g.querySelector(".sg-more").onclick = off; g.querySelector(".sg-who").onclick = off;
+    }, 1800);
+  }
   function lxRefresh() { clearTimeout(lkT); lkT = setTimeout(lkFrames, 150) }
   function refresh() { drawBar(); xmasBar(); drawGuide(); countVisit(); bkDraw() }
   window.addEventListener("hashchange", refresh);
   window.siteRefresh = refresh;                // приложение вызывает после смены языка
   if (/^(test|lpart)$/.test(where().key)) setTimeout(testReact, 1500);   // сохранённые ответы при загрузке — не реакция
   else hwStage();
-  bkInit(); lkid(); lxInit().catch(() => { }); refresh(); xmas(); hats(); figInit(); hwSync(); padInit(); ptsInit(); accSync().catch(() => { });
+  bkInit(); lkid(); lxInit().catch(() => { }).then(() => lpTrack()).catch(() => { }); lpNag(); refresh(); xmas(); hats(); figInit(); hwSync(); padInit(); ptsInit(); accSync().catch(() => { });
 })();
