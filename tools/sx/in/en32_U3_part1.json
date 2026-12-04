@@ -1,0 +1,125 @@
+{
+ "tl": "en",
+ "items": [
+  {
+   "id": "en32_U3_part1_0",
+   "s": "Do you use emoji in messages to friends?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en32_U3_part1_1",
+   "s": "Do you send voice messages?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en32_U3_part1_2",
+   "s": "Why or why not?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en32_U3_part1_3",
+   "s": "Phone or laptop: where do you write emails?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en32_U3_part1_4",
+   "s": "Do you often send photos to your family?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en32_U3_part1_5",
+   "s": "How do you say \"Happy birthday\" to friends?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en32_U3_part1_6",
+   "s": "Is your family in one group chat?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en32_U3_part1_7",
+   "s": "What's most important in a good email?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en32_U3_part1_8",
+   "s": "Harrison sat at his kitchen table with his laptop.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en32_U3_part1_9",
+   "s": "His young neighbor Ethan came over to help him.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en32_U3_part1_10",
+   "s": "\"I'd like to write to my college roommate, Bill,\" Mr.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en32_U3_part1_11",
+   "s": "\"We haven't talked in thirty years.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en32_U3_part1_12",
+   "s": "Harrison fixed it.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en32_U3_part1_13",
+   "s": "Still so formal after thirty years?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en32_U3_part1_14",
+   "s": "How do you keep your inbox in order?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en32_U3_part1_15",
+   "s": "Do you delete old emails?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en32_U3_part1_16",
+   "s": "How do you sign off in an informal email?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en32_U3_part1_17",
+   "s": "And in a polite one?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en32_U3_part1_18",
+   "s": "Who has a spare key to your home?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en32_U3_part1_19",
+   "s": "Do you leave them a note?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en32_U3_part1_20",
+   "s": "Who forwards funny messages to you?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en32_U3_part1_21",
+   "s": "Do you forward them too?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en32_U3_part1_22",
+   "s": "Do you use spell-check?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en32_U3_part1_23",
+   "s": "Does it help you with long words?",
+   "src": "part1.html"
+  }
+ ]
+}
