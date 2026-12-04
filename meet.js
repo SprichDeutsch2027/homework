@@ -49,6 +49,8 @@
       noSrv: "Немає зв'язку із сервером — перевір інтернет", weak: "Слабкий зв'язок", camOff: "Камеру вимкнено",
       busy: "Ця кімната вже відкрита в іншій вкладці чи на іншому пристрої. Закрийте її там і спробуйте ще.",
       mic: "Мікрофон", cam: "Камера", flip: "Інша камера", size: "Розмір вікна", mini: "Згорнути", q: "Якість зображення", qEco: "Економ", qStd: "Звичайна", qHd: "HD", qHow: "Одна на двох: змінюється і у вас, і у співрозмовника.",
+      dev: "Камера, мікрофон, вигляд", spk: "Динамік", lvl: "Скажіть щось — смужка має рухатися.", micMuted: "Мікрофон вимкнено кнопкою внизу.", testSnd: "🔊 Перевірити звук",
+      view: "Вигляд", split: "Два вікна поруч: викладач ліворуч, учень праворуч", short: "Низьке вікно", devN: "Пристрій {n}", noDev: "Не знайдено",
       qGet: "Отримую", qFps: "к/с", qKb: "кбіт/с", qRtt: "затримка", qMs: "мс", qDirect: "напряму", qRelay: "через сервер-посередник", qWeak: "Зв'язок слабкий — спробуйте «Економ».", qWait: "Ще немає з'єднання.", qSet: "Якість: {q}", end: "Завершити урок",
       send: "📍 Учню — мою сторінку", follow: "👁 Туди ж", stOn: "Учень зараз:", sent: "Учень бачить вашу сторінку",
       opened: "Викладач відкрив тобі сторінку", sendLink: "🔗 Посилання для учня",
@@ -81,6 +83,8 @@
       noSrv: "Нет связи с сервером — проверь интернет", weak: "Слабая связь", camOff: "Камера выключена",
       busy: "Эта комната уже открыта в другой вкладке или на другом устройстве. Закройте её там и попробуйте ещё раз.",
       mic: "Микрофон", cam: "Камера", flip: "Другая камера", size: "Размер окна", mini: "Свернуть", q: "Качество изображения", qEco: "Эконом", qStd: "Обычное", qHd: "HD", qHow: "Одно на двоих: меняется и у вас, и у собеседника.",
+      dev: "Камера, микрофон, вид", spk: "Динамик", lvl: "Скажите что-нибудь — полоска должна двигаться.", micMuted: "Микрофон выключен кнопкой внизу.", testSnd: "🔊 Проверить звук",
+      view: "Вид", split: "Два окна рядом: преподаватель слева, ученик справа", short: "Низкое окно", devN: "Устройство {n}", noDev: "Не найдено",
       qGet: "Получаю", qFps: "к/с", qKb: "кбит/с", qRtt: "задержка", qMs: "мс", qDirect: "напрямую", qRelay: "через сервер-посредник", qWeak: "Связь слабая — попробуйте «Эконом».", qWait: "Ещё нет соединения.", qSet: "Качество: {q}", end: "Завершить урок",
       send: "📍 Ученику — мою страницу", follow: "👁 Туда же", stOn: "Ученик сейчас:", sent: "Ученик видит вашу страницу",
       opened: "Преподаватель открыл тебе страницу", sendLink: "🔗 Ссылка для ученика",
@@ -91,6 +95,7 @@
       sound: "🔊 Включить звук", leaveQ: "Урок ещё идёт. Выйти?", invite: "Урок · Sprich Deutsch" } };
   const t = k => T[lang()][k];
   const ICO = {
+    dev: '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
     mic: '<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>',
     micOff: '<path d="M9 9v3a3 3 0 0 0 5.1 2.1M15 10.5V6a3 3 0 0 0-5.7-1.3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 10.9 4.8M18.4 13.2a6.5 6.5 0 0 0 .1-1.7M12 18v3M3.5 3.5l17 17"/>',
     cam: '<rect x="2.5" y="6.5" width="13" height="11" rx="2.5"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/>',
@@ -262,13 +267,15 @@
   const QL = { eco: { w: 320, h: 240, fps: 15, br: 250000, b: "LD" }, std: { w: 640, h: 480, fps: 24, br: 700000, b: "SD" }, hd: { w: 1280, h: 720, fps: 30, br: 1800000, b: "HD" } };
   const qNow = () => QL[S.q] ? S.q : (S.q = QL[LS("sd_meet_q")] ? LS("sd_meet_q") : "std");
   const QN = q => t({ eco: "qEco", std: "qStd", hd: "qHd" }[q]);
-  const VID = f => { const L = QL[qNow()]; return { facingMode: f, width: { ideal: L.w }, height: { ideal: L.h }, frameRate: { ideal: L.fps, max: Math.max(L.fps, 24) } } };
-  const AUD = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
+  const VID = f => { const L = QL[qNow()], id = LS("sd_meet_camid");   // выбранная в ⚙ камера (sd_meet_camid) — по deviceId, иначе по стороне (передняя/задняя)
+    return Object.assign(id && f === "user" ? { deviceId: { ideal: id } } : { facingMode: f }, { width: { ideal: L.w }, height: { ideal: L.h }, frameRate: { ideal: L.fps, max: Math.max(L.fps, 24) } }) };
+  const AUD0 = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
+  const AUDc = () => { const id = LS("sd_meet_micid"); return id ? Object.assign({ deviceId: { ideal: id } }, AUD0) : AUD0 };   // выбранный в ⚙ микрофон
   async function getMedia() {
-    try { return await navigator.mediaDevices.getUserMedia({ audio: AUD, video: VID(S.facing) }) }
+    try { return await navigator.mediaDevices.getUserMedia({ audio: AUDc(), video: VID(S.facing) }) }
     catch (e) {
       if (e && (e.name === "NotAllowedError" || e.name === "SecurityError")) throw e;
-      try { const s = await navigator.mediaDevices.getUserMedia({ audio: AUD }); S.cam = false; return s }          // нет камеры — хотя бы звук
+      try { const s = await navigator.mediaDevices.getUserMedia({ audio: AUDc() }); S.cam = false; return s }          // нет камеры — хотя бы звук
       catch (e2) { try { const s = await navigator.mediaDevices.getUserMedia({ video: VID(S.facing) }); S.mic = false; return s } catch (e3) { throw e } }
     }
   }
@@ -404,6 +411,7 @@
   function wireCall(c) {
     c.on("stream", rs => { if (S.call !== c) return; const v = $(".mt-rem video");
       if (S.role === "s" && !S.verified) { v.muted = true; v.style.visibility = "hidden" }               // до проверки — ни звука, ни картинки
+      const sk = LS("sd_meet_spk"); if (sk && v.setSinkId && v.sinkId !== sk) v.setSinkId(sk).catch(() => { });
       if (v.srcObject !== rs) { v.srcObject = rs; play(v) } live(true); tryVerify() });
     c.on("close", () => { if (S.call === c) lost() });
     c.on("error", () => { if (S.call === c) lost() });
@@ -573,24 +581,27 @@
   /* ---------- окно звонка ---------- */
   function dock() {
     const T_ = S.role === "t", d = document.createElement("div"); d.className = "mt-dock";
-    d.innerHTML = `<div class="mt-rem"><video playsinline autoplay></video>
+    d.innerHTML = `<div class="mt-rem"><div class="mt-them"><video playsinline autoplay></video>
         <div class="mt-ph"><div class="mt-ava">${(T_ ? t("student") : t("teacher")).slice(0, 1)}</div><div class="mt-spin"></div><div class="mt-stx"></div></div>
-        <span class="mt-tag"></span><span class="mt-warn" hidden></span><span class="mt-dot"></span>
-        <div class="mt-me"><video playsinline autoplay muted></video><div class="mt-off" hidden>${ico("camOff")}</div></div></div>
+        <span class="mt-tag"></span><span class="mt-warn" hidden></span><span class="mt-dot"></span></div>
+        <div class="mt-me"><video playsinline autoplay muted></video><div class="mt-off" hidden>${ico("camOff")}</div><span class="mt-metag">${esc(t("you"))}</span></div></div>
       <div class="mt-bar">
         <button data-a="mic" title="${esc(t("mic"))}" aria-label="${esc(t("mic"))}">${ico("mic")}</button>
         <button data-a="cam" title="${esc(t("cam"))}" aria-label="${esc(t("cam"))}">${ico("cam")}</button>
         <button data-a="flip" title="${esc(t("flip"))}" aria-label="${esc(t("flip"))}" hidden>${ico("flip")}</button>
         <button data-a="q" class="q" title="${esc(t("q"))}" aria-label="${esc(t("q"))}">${QL[qNow()].b}</button>
+        <button data-a="dev" title="${esc(t("dev"))}" aria-label="${esc(t("dev"))}">${ico("dev")}</button>
         <button data-a="size" title="${esc(t("size"))}" aria-label="${esc(t("size"))}">${ico("size")}</button>
         <button data-a="mini" title="${esc(t("mini"))}" aria-label="${esc(t("mini"))}">${ico("mini")}</button>
         <button data-a="end" class="end" title="${esc(t("end"))}" aria-label="${esc(t("end"))}">${ico("end")}</button></div>
       <div class="mt-qm" hidden><b>${esc(t("q"))}</b><div class="mt-row">${["eco", "std", "hd"].map(q => `<button class="mt-btn" data-q="${q}">${esc(QN(q))}</button>`).join("")}</div>
         <div class="mt-qs"></div><small>${esc(t("qHow"))}</small></div>
+      <div class="mt-qm mt-dv" hidden></div>
       ${T_ ? `<div class="mt-wait" hidden><span></span><br><button class="mt-btn" data-a="link">${esc(t("sendLink"))}</button></div>
       <div class="mt-pg" hidden><span>${esc(t("stOn"))}</span><b></b><div class="mt-row"><button class="mt-btn" data-a="send">${esc(t("send"))}</button><button class="mt-btn" data-a="follow">${esc(t("follow"))}</button></div></div>`
         : `<div class="mt-wait" hidden><span></span></div>`}`;
     ui.appendChild(d);
+    d.classList.toggle("split", LS("sd_meet_split") === "1"); d.classList.toggle("short", LS("sd_meet_short") === "1"); d.classList.toggle("meL", T_);   // вид из ⚙
     S.size = LS("sd_meet_size") || (PHONE() ? "s" : "m"); sizeUpd();
     S.pos = jp(LS("sd_meet_pos"), null); place();
     d.querySelector(".mt-bar").onclick = e => { const b = e.target.closest("[data-a]"); if (b) act(b.dataset.a) };
@@ -608,10 +619,71 @@
     else if (a === "size") { S.size = { s: "m", m: "l", l: "s" }[S.size] || "m"; LS("sd_meet_size", S.size); sizeUpd() }
     else if (a === "mini") { $(".mt-dock").classList.add("mini"); place() }
     else if (a === "q") { const m = $(".mt-qm"); m.hidden = !m.hidden; qPrev = null; qUpd(); qStats(); place() }
+    else if (a === "dev") dvToggle();
     else if (a === "end") hangup();
     else if (a === "link") copyLink(S.code);
     else if (a === "send") { const p = framePath(); if (p) { send({ t: "go", u: p }); toast(t("sent")) } }
     else if (a === "follow") { if (S.sPage && S.sPage.u) frameGo(S.sPage.u) }
+  }
+  /* ---------- ⚙ камера, микрофон, динамик, вид ---------- */
+  let dvMeter = null;
+  function dvStop() { if (dvMeter) { cancelAnimationFrame(dvMeter.raf); try { dvMeter.ctx.close() } catch (e) { } dvMeter = null } }
+  function dvToggle() { const m = $(".mt-dv"); if (!m) return; if (!m.hidden) { m.hidden = true; dvStop(); return place() } m.hidden = false; dvDraw() }
+  async function dvDraw() {
+    const m = $(".mt-dv"); if (!m || m.hidden) return; dvStop();
+    let list = []; try { list = await navigator.mediaDevices.enumerateDevices() } catch (e) { }
+    const at = S.local && S.local.getAudioTracks()[0], vt = S.local && S.local.getVideoTracks()[0];
+    const cur = tr => (tr && tr.getSettings && tr.getSettings().deviceId) || "";
+    const opts = (kind, now) => { const a = list.filter(x => x.kind === kind); if (!a.length) return `<option>${esc(t("noDev"))}</option>`;
+      return a.map((x, i) => `<option value="${esc(x.deviceId)}"${x.deviceId === now ? " selected" : ""}>${esc(x.label || t("devN").replace("{n}", i + 1))}</option>`).join("") };
+    const sinkOk = "setSinkId" in HTMLMediaElement.prototype && list.some(x => x.kind === "audiooutput");
+    const v = $(".mt-rem video"), sink = (v && v.sinkId) || LS("sd_meet_spk") || "";
+    m.innerHTML = `<b>${esc(t("dev"))}</b>
+      <label class="mt-dvl">🎤 ${esc(t("mic"))}<select data-d="mic">${opts("audioinput", cur(at))}</select></label>
+      <div class="mt-lvl"><i></i></div><small class="mt-lvh">${esc(S.mic ? t("lvl") : t("micMuted"))}</small>
+      <label class="mt-dvl">📷 ${esc(t("cam"))}<select data-d="cam">${opts("videoinput", cur(vt))}</select></label>
+      ${sinkOk ? `<label class="mt-dvl">🔈 ${esc(t("spk"))}<select data-d="spk">${opts("audiooutput", sink || "default")}</select></label>` : ""}
+      <button class="mt-btn" data-d="beep">${esc(t("testSnd"))}</button>
+      <b class="mt-dvv">${esc(t("view"))}</b>
+      <label class="mt-dvc"><input type="checkbox" data-d="split"${LS("sd_meet_split") === "1" ? " checked" : ""}> ${esc(t("split"))}</label>
+      <label class="mt-dvc"><input type="checkbox" data-d="short"${LS("sd_meet_short") === "1" ? " checked" : ""}> ${esc(t("short"))}</label>`;
+    m.onchange = e => { const x = e.target, k = x.dataset.d;
+      if (k === "mic") swapMic(x.value); else if (k === "cam") swapCam(x.value);
+      else if (k === "spk") { LS("sd_meet_spk", x.value); const rv = $(".mt-rem video"); if (rv && rv.setSinkId) rv.setSinkId(x.value).catch(() => { }) }
+      else if (k === "split" || k === "short") { LS("sd_meet_" + k, x.checked ? "1" : "0"); $(".mt-dock").classList.toggle(k, x.checked); sizeUpd() } };
+    m.onclick = e => { if (e.target.closest('[data-d="beep"]')) beep() };
+    meter(at); place();
+  }
+  function meter(at) {                                                 // уровень микрофона — со своей копии дорожки (даже когда звук собеседнику ещё не идёт)
+    const bar = $(".mt-lvl i"); if (!bar || !at || !window.AudioContext) return;
+    try { const ctx = new AudioContext(), src = ctx.createMediaStreamSource(new MediaStream([at.clone()])), an = ctx.createAnalyser(); an.fftSize = 512; src.connect(an);
+      const buf = new Uint8Array(an.fftSize); dvMeter = { ctx, raf: 0 };
+      const tick = () => { if (!dvMeter) return; an.getByteTimeDomainData(buf); let pk = 0; for (const b of buf) pk = Math.max(pk, Math.abs(b - 128));
+        bar.style.width = Math.min(100, Math.round(pk / 128 * 160)) + "%"; bar.classList.toggle("on", S.mic); dvMeter.raf = requestAnimationFrame(tick) };
+      tick() } catch (e) { }
+  }
+  function beep() {
+    try { const ctx = new AudioContext(), sink = LS("sd_meet_spk"); if (sink && ctx.setSinkId) ctx.setSinkId(sink).catch(() => { });
+      const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 660; g.gain.value = .15; o.connect(g); g.connect(ctx.destination);
+      o.start(); g.gain.setValueAtTime(.15, ctx.currentTime); g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + .6); o.stop(ctx.currentTime + .65);
+      setTimeout(() => ctx.close(), 900) } catch (e) { }
+  }
+  async function swapMic(id) {
+    let ns; try { ns = await navigator.mediaDevices.getUserMedia({ audio: Object.assign({ deviceId: { exact: id } }, AUD0) }) } catch (e) { return toast(t("noCamMic")) }
+    const nt = ns.getAudioTracks()[0], old = S.local.getAudioTracks()[0]; if (!nt) return; nt.enabled = S.mic && canSend(); LS("sd_meet_micid", id);
+    if (old) { S.local.removeTrack(old); old.stop() } S.local.addTrack(nt);
+    try { const snd = S.call && S.call.peerConnection && S.call.peerConnection.getSenders().find(x => x.track === old || (x.track && x.track.kind === "audio")); if (snd) await snd.replaceTrack(nt) } catch (e) { }
+    btnUpd(); dvDraw();
+  }
+  async function swapCam(id) {
+    LS("sd_meet_camid", id); S.facing = "user";
+    const old = S.local.getVideoTracks()[0]; if (old) old.stop();         // сначала отпустить старую камеру
+    let ns; try { ns = await navigator.mediaDevices.getUserMedia({ video: Object.assign(VID("user"), { deviceId: { exact: id } }) }) } catch (e) { toast(t("noCamMic")); return dvDraw() }
+    const nt = ns.getVideoTracks()[0]; if (!nt) return; nt.enabled = S.cam && canSend();
+    if (old) S.local.removeTrack(old); S.local.addTrack(nt);
+    try { const snd = S.call && S.call.peerConnection && S.call.peerConnection.getSenders().find(x => x.track === old || x.track === null || (x.track && x.track.kind === "video")); if (snd) await snd.replaceTrack(nt) } catch (e) { }
+    const v = $(".mt-me video"); if (v) { v.srcObject = null; v.srcObject = S.local; v.play().catch(() => { }) }
+    setLocal(); if (S.call && S.call.peerConnection) capBitrate(S.call); dvDraw();
   }
   function btnUpd() {
     const d = $(".mt-dock"); if (!d) return; const b = k => d.querySelector(`[data-a="${k}"]`);
@@ -628,7 +700,7 @@
     btnUpd();
   }
   async function flip() {
-    const f = S.facing === "user" ? "environment" : "user";
+    const f = S.facing === "user" ? "environment" : "user"; LS("sd_meet_camid", null);
     let s; try { s = await navigator.mediaDevices.getUserMedia({ video: Object.assign(VID(f), { facingMode: { exact: f } }) }) } catch (e) { try { s = await navigator.mediaDevices.getUserMedia({ video: VID(f) }) } catch (e2) { return } }
     const nt = s.getVideoTracks()[0]; if (!nt) return; nt.enabled = S.cam && canSend();
     S.local.getVideoTracks().forEach(x => { x.stop(); S.local.removeTrack(x) }); S.local.addTrack(nt); S.facing = f;
@@ -667,13 +739,17 @@
     const d = $(".mt-dock"); if (!d) return; const v = $(".mt-rem video", d);
     const W = { s: PHONE() ? 118 : 160, m: PHONE() ? 170 : 300, l: Math.min(innerWidth - 24, PHONE() ? innerWidth - 24 : 720) }[S.size] || 160;
     let r = v.videoWidth && v.videoHeight ? v.videoHeight / v.videoWidth : (S.role === "t" ? 4 / 3 : 3 / 4);
-    r = Math.max(.56, Math.min(1.4, r)); let H = W * r;
-    const maxH = innerHeight - 140; if (H > maxH) H = maxH;
-    d.style.setProperty("--w", W + "px"); d.style.setProperty("--h", Math.round(H) + "px");
+    r = Math.max(.56, Math.min(1.4, r));
+    const split = d.classList.contains("split"); let w1 = W;
+    if (split) { const cap = innerWidth - 24; if (W * 2 + 6 > cap) w1 = Math.floor((cap - 6) / 2) }   // два окна рядом: каждое шириной W
+    if (d.classList.contains("short")) r = Math.min(r, .56);            // низкое окно: 16 : 9, лишнее обрезается
+    let H = w1 * r; const maxH = innerHeight - 140; if (H > maxH) H = maxH;
+    d.style.setProperty("--w", (split ? w1 * 2 + 6 : W) + "px"); d.style.setProperty("--h", Math.round(H) + "px");
     setTimeout(place, 220);
   }
   function place() {
-    const d = $(".mt-dock"); if (!d) return; const r = d.getBoundingClientRect(), w = r.width || 120, h = r.height || 200;
+    const d = $(".mt-dock"); if (!d) return; const r = d.getBoundingClientRect(), h = r.height || 200;
+    const w = d.classList.contains("mini") ? 66 : (parseFloat(d.style.getPropertyValue("--w")) || r.width || 120);   // ширина «после анимации», а не посреди неё
     let x, y; if (S.pos) { x = S.pos.x * innerWidth; y = S.pos.y * innerHeight } else { x = innerWidth - w - 10; y = PHONE() ? 68 : 84 }
     x = Math.max(6, Math.min(innerWidth - w - 6, x)); y = Math.max(6, Math.min(innerHeight - Math.min(h, innerHeight - 12) - 6, y));
     /* кнопки шире окна (телефон): у правого края выступают влево, у левого — вправо */
