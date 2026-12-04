@@ -48,7 +48,8 @@
       waitS: "Чекаємо на викладача…", waitT: "Чекаємо на учня…", connecting: "З'єднуємо…", lost: "Зв'язок перервався — відновлюємо…",
       noSrv: "Немає зв'язку із сервером — перевір інтернет", weak: "Слабкий зв'язок", camOff: "Камеру вимкнено",
       busy: "Ця кімната вже відкрита в іншій вкладці чи на іншому пристрої. Закрийте її там і спробуйте ще.",
-      mic: "Мікрофон", cam: "Камера", flip: "Інша камера", size: "Розмір вікна", mini: "Згорнути", end: "Завершити урок",
+      mic: "Мікрофон", cam: "Камера", flip: "Інша камера", size: "Розмір вікна", mini: "Згорнути", q: "Якість зображення", qEco: "Економ", qStd: "Звичайна", qHd: "HD", qHow: "Одна на двох: змінюється і у вас, і у співрозмовника.",
+      qGet: "Отримую", qFps: "к/с", qKb: "кбіт/с", qRtt: "затримка", qMs: "мс", qDirect: "напряму", qRelay: "через сервер-посередник", qWeak: "Зв'язок слабкий — спробуйте «Економ».", qWait: "Ще немає з'єднання.", qSet: "Якість: {q}", end: "Завершити урок",
       send: "📍 Учню — мою сторінку", follow: "👁 Туди ж", stOn: "Учень зараз:", sent: "Учень бачить вашу сторінку",
       opened: "Викладач відкрив тобі сторінку", sendLink: "🔗 Посилання для учня",
       ended: "Урок завершено", endedBy: "Викладач завершив урок", endedByS: "Учень вийшов з уроку", back: "Повернутися в урок", close: "Закрити",
@@ -79,7 +80,8 @@
       waitS: "Ждём преподавателя…", waitT: "Ждём ученика…", connecting: "Соединяем…", lost: "Связь прервалась — восстанавливаем…",
       noSrv: "Нет связи с сервером — проверь интернет", weak: "Слабая связь", camOff: "Камера выключена",
       busy: "Эта комната уже открыта в другой вкладке или на другом устройстве. Закройте её там и попробуйте ещё раз.",
-      mic: "Микрофон", cam: "Камера", flip: "Другая камера", size: "Размер окна", mini: "Свернуть", end: "Завершить урок",
+      mic: "Микрофон", cam: "Камера", flip: "Другая камера", size: "Размер окна", mini: "Свернуть", q: "Качество изображения", qEco: "Эконом", qStd: "Обычное", qHd: "HD", qHow: "Одно на двоих: меняется и у вас, и у собеседника.",
+      qGet: "Получаю", qFps: "к/с", qKb: "кбит/с", qRtt: "задержка", qMs: "мс", qDirect: "напрямую", qRelay: "через сервер-посредник", qWeak: "Связь слабая — попробуйте «Эконом».", qWait: "Ещё нет соединения.", qSet: "Качество: {q}", end: "Завершить урок",
       send: "📍 Ученику — мою страницу", follow: "👁 Туда же", stOn: "Ученик сейчас:", sent: "Ученик видит вашу страницу",
       opened: "Преподаватель открыл тебе страницу", sendLink: "🔗 Ссылка для ученика",
       ended: "Урок завершён", endedBy: "Преподаватель завершил урок", endedByS: "Ученик вышел из урока", back: "Вернуться в урок", close: "Закрыть",
@@ -255,7 +257,12 @@
   }
 
   /* ---------- камера и микрофон ---------- */
-  const VID = f => ({ facingMode: f, width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 24, max: 30 } });
+  /* Качество изображения (04.12): одно на двоих — выбор уходит собеседнику ({t:"q"}), и оба отправляют видео в этом качестве.
+     eco — слабый мобильный интернет, std — как было (640×480, 24 к/с, 700 кбит/с), hd — хороший интернет и камера. */
+  const QL = { eco: { w: 320, h: 240, fps: 15, br: 250000, b: "LD" }, std: { w: 640, h: 480, fps: 24, br: 700000, b: "SD" }, hd: { w: 1280, h: 720, fps: 30, br: 1800000, b: "HD" } };
+  const qNow = () => QL[S.q] ? S.q : (S.q = QL[LS("sd_meet_q")] ? LS("sd_meet_q") : "std");
+  const QN = q => t({ eco: "qEco", std: "qStd", hd: "qHd" }[q]);
+  const VID = f => { const L = QL[qNow()]; return { facingMode: f, width: { ideal: L.w }, height: { ideal: L.h }, frameRate: { ideal: L.fps, max: Math.max(L.fps, 24) } } };
   const AUD = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
   async function getMedia() {
     try { return await navigator.mediaDevices.getUserMedia({ audio: AUD, video: VID(S.facing) }) }
@@ -410,10 +417,67 @@
     }, 1000);
     setTimeout(() => capBitrate(c), 3000);
   }
-  function capBitrate(c) {                                           // 700 кбит/с на видео: телефону на мобильном интернете хватает и картинки, и урока
-    try { const s = c.peerConnection.getSenders().find(x => x.track && x.track.kind === "video"); if (!s) return;
-      const p = s.getParameters(); if (!p.encodings || !p.encodings.length) p.encodings = [{}]; p.encodings[0].maxBitrate = 700000; s.setParameters(p).catch(() => { }) } catch (e) { }
+  function capBitrate(c) {                                           // потолок видео по выбранному качеству (обычное — 700 кбит/с: телефону на мобильном интернете хватает)
+    try { const s = c.peerConnection.getSenders().find(x => x.track && x.track.kind === "video"); if (!s) return; const L = QL[qNow()];
+      const p = s.getParameters(); if (!p.encodings || !p.encodings.length) p.encodings = [{}]; p.encodings[0].maxBitrate = L.br; p.encodings[0].maxFramerate = L.fps; s.setParameters(p).catch(() => { }) } catch (e) { }
   }
+  function applyQ(q, tell) {                                         // сменить качество: камера + потолок отправки; tell — сообщить собеседнику
+    if (!QL[q]) return; S.q = q; LS("sd_meet_q", q); const L = QL[q];
+    const vt = S.local && S.local.getVideoTracks()[0];
+    const cw = vt && vt.getSettings ? (vt.getSettings() || {}).width || 0 : 0;
+    if (S.reBusy || (vt && cw && cw < L.w * 0.9 && vt.readyState === "live")) reCam();   // крупнее, чем сейчас: камеру открываем заново (на ходу многие камеры не увеличивают)
+    else if (vt && vt.applyConstraints) vt.applyConstraints({ width: { ideal: L.w }, height: { ideal: L.h }, frameRate: { ideal: L.fps, max: Math.max(L.fps, 24) } }).catch(() => reCam());   // мельче — на ходу
+    if (S.call && S.call.peerConnection) capBitrate(S.call);
+    if (tell) send({ t: "q", q }); qUpd();
+  }
+  async function reCam() {                                           // по очереди: два переоткрытия камеры одновременно путают дорожки
+    if (S.reBusy) { S.rePend = true; return }
+    S.reBusy = true; try { await reCam1() } finally { S.reBusy = false; if (S.rePend) { S.rePend = false; reCam() } }
+  }
+  async function reCam1() {                                          // камера не дала нужный размер «на ходу» (часто для HD) — открыть её заново в этом качестве
+    const old = S.local && S.local.getVideoTracks()[0]; if (!old) return;
+    old.stop();                                                      // сначала отпустить: пока камера занята, браузер отдаёт её в старом размере
+    let ns; try { ns = await navigator.mediaDevices.getUserMedia({ video: VID(S.facing) }) }
+    catch (e) { try { ns = await navigator.mediaDevices.getUserMedia({ video: { facingMode: S.facing } }) } catch (e2) { return } }
+    const nt = ns.getVideoTracks()[0]; if (!nt) return; nt.enabled = S.cam && canSend();
+    S.local.removeTrack(old); S.local.addTrack(nt);
+    try { const snd = S.call && S.call.peerConnection && S.call.peerConnection.getSenders().find(x => x.track === old || x.track === null || (x.track && x.track.kind === "video")); if (snd) await snd.replaceTrack(nt) } catch (e) { }
+    const v = $(".mt-me video"); if (v) { v.srcObject = null; v.srcObject = S.local; v.play().catch(() => { }) } setLocal();
+    if (S.call && S.call.peerConnection) capBitrate(S.call);
+  }
+  function qUpd() {
+    const d = $(".mt-dock"); if (!d) return; const b = d.querySelector('[data-a="q"]'); if (b) b.textContent = QL[qNow()].b;
+    d.querySelectorAll(".mt-qm [data-q]").forEach(x => x.classList.toggle("on", x.dataset.q === S.q));
+  }
+  let qPrev = null;
+  async function qStats() {                                          // что реально приходит: размер, кадры, скорость, задержка, путь
+    const el = $(".mt-qs"); if (!el || el.closest("[hidden]")) return;
+    const pc = S.call && S.call.peerConnection;
+    if (!pc || !S.live) { el.textContent = t("qWait"); return }
+    let r; try { r = await pc.getStats() } catch (e) { return }
+    let inb = null, pair = null, selId = "", cands = {};
+    r.forEach(x => { if (x.type === "inbound-rtp" && (x.kind || x.mediaType) === "video") inb = x;
+      if (x.type === "transport" && x.selectedCandidatePairId) selId = x.selectedCandidatePairId;
+      if (x.type === "local-candidate" || x.type === "remote-candidate") cands[x.id] = x });
+    r.forEach(x => { if (x.type === "candidate-pair" && ((selId && x.id === selId) || (!selId && x.nominated && x.state === "succeeded"))) pair = x });
+    const now = Date.now(), lines = [];
+    if (inb) {
+      let kb = 0, loss = 0;
+      if (qPrev && qPrev.id === inb.id && now > qPrev.at) { kb = Math.round((inb.bytesReceived - qPrev.bytes) * 8 / (now - qPrev.at));
+        const dl = (inb.packetsLost || 0) - qPrev.lost, dr = (inb.packetsReceived || 0) - qPrev.recv; loss = dl > 0 ? dl / (dl + Math.max(dr, 0)) : 0 }
+      qPrev = { id: inb.id, at: now, bytes: inb.bytesReceived || 0, lost: inb.packetsLost || 0, recv: inb.packetsReceived || 0, loss };
+      lines.push(`${t("qGet")}: ${inb.frameWidth || "?"}×${inb.frameHeight || "?"} · ${Math.round(inb.framesPerSecond || 0)} ${t("qFps")}${kb > 0 ? ` · ${kb} ${t("qKb")}` : ""}`);
+    }
+    let rtt = 0;
+    if (pair) { rtt = Math.round((pair.currentRoundTripTime || 0) * 1000); const lc = cands[pair.localCandidateId] || {}, rc = cands[pair.remoteCandidateId] || {};
+      lines.push(`${rtt ? `${t("qRtt")} ${rtt} ${t("qMs")} · ` : ""}${lc.candidateType === "relay" || rc.candidateType === "relay" ? t("qRelay") : t("qDirect")}`) }
+    if ((qPrev && qPrev.loss > 0.05) || rtt > 400) { if (S.q !== "eco") lines.push(t("qWeak")) }
+    el.textContent = lines.join("\n") || t("qWait");
+  }
+  setInterval(() => {                                                // ученик после проверки преподавателя спрашивает его качество (раньше сообщения не принимаются)
+    if (S.role === "s" && S.verified && S.conn && S.conn.open && S.qConn !== S.conn) { S.qConn = S.conn; send({ t: "qreq" }) }
+    qStats();
+  }, 1500);
   /* ученик: собеседник — точно преподаватель? */
   const canSend = () => S.role !== "s" || !!S.verified;
   function sendOn(on) { if (!S.local) return; S.local.getAudioTracks().forEach(x => x.enabled = on && S.mic); S.local.getVideoTracks().forEach(x => x.enabled = on && S.cam) }
@@ -479,6 +543,8 @@
     if (m.t === "sig") return checkSig(m);
     if (S.role === "s" && !S.verified && m.t !== "deny" && m.t !== "bye") return;      // пока не проверили — ничего не слушаем
     if (m.t === "st") { S.rMic = m.mic !== false; S.rCam = m.cam !== false; tagUpd() }
+    else if (m.t === "q") { if (QL[m.q] && m.q !== qNow()) { applyQ(m.q, false); toast(t("qSet").replace("{q}", QN(m.q))) } }
+    else if (m.t === "qreq" && S.role === "t") send({ t: "q", q: qNow() })
     else if (m.t === "pg" && S.role === "t") { S.sPage = { u: String(m.u || ""), ti: String(m.ti || "").slice(0, 120) }; pgUpd() }
     else if (m.t === "go" && S.role === "s") { const x = okPath(m.u); if (x) { frameGo(x.href); toast(t("opened")) } }
     else if (m.t === "mn") mnTell("recv", m.m);                     // 📌 помітки на полях уроку → site.js у рамці (mn.js)
@@ -515,9 +581,12 @@
         <button data-a="mic" title="${esc(t("mic"))}" aria-label="${esc(t("mic"))}">${ico("mic")}</button>
         <button data-a="cam" title="${esc(t("cam"))}" aria-label="${esc(t("cam"))}">${ico("cam")}</button>
         <button data-a="flip" title="${esc(t("flip"))}" aria-label="${esc(t("flip"))}" hidden>${ico("flip")}</button>
+        <button data-a="q" class="q" title="${esc(t("q"))}" aria-label="${esc(t("q"))}">${QL[qNow()].b}</button>
         <button data-a="size" title="${esc(t("size"))}" aria-label="${esc(t("size"))}">${ico("size")}</button>
         <button data-a="mini" title="${esc(t("mini"))}" aria-label="${esc(t("mini"))}">${ico("mini")}</button>
         <button data-a="end" class="end" title="${esc(t("end"))}" aria-label="${esc(t("end"))}">${ico("end")}</button></div>
+      <div class="mt-qm" hidden><b>${esc(t("q"))}</b><div class="mt-row">${["eco", "std", "hd"].map(q => `<button class="mt-btn" data-q="${q}">${esc(QN(q))}</button>`).join("")}</div>
+        <div class="mt-qs"></div><small>${esc(t("qHow"))}</small></div>
       ${T_ ? `<div class="mt-wait" hidden><span></span><br><button class="mt-btn" data-a="link">${esc(t("sendLink"))}</button></div>
       <div class="mt-pg" hidden><span>${esc(t("stOn"))}</span><b></b><div class="mt-row"><button class="mt-btn" data-a="send">${esc(t("send"))}</button><button class="mt-btn" data-a="follow">${esc(t("follow"))}</button></div></div>`
         : `<div class="mt-wait" hidden><span></span></div>`}`;
@@ -528,7 +597,8 @@
     d.querySelectorAll(".mt-wait,.mt-pg").forEach(x => x.onclick = e => { const b = e.target.closest("[data-a]"); if (b) act(b.dataset.a) });
     $(".mt-rem video", d).addEventListener("loadedmetadata", sizeUpd);
     $(".mt-rem video", d).addEventListener("resize", sizeUpd);
-    dragOn(d); tagUpd(); btnUpd();
+    d.querySelector(".mt-qm").onclick = e => { const b = e.target.closest("[data-q]"); if (b) applyQ(b.dataset.q, true) };
+    dragOn(d); tagUpd(); btnUpd(); qUpd();
     if (T_) $(".mt-pg b", d).onclick = () => act("follow");
   }
   function act(a) {
@@ -537,6 +607,7 @@
     else if (a === "flip") flip();
     else if (a === "size") { S.size = { s: "m", m: "l", l: "s" }[S.size] || "m"; LS("sd_meet_size", S.size); sizeUpd() }
     else if (a === "mini") { $(".mt-dock").classList.add("mini"); place() }
+    else if (a === "q") { const m = $(".mt-qm"); m.hidden = !m.hidden; qPrev = null; qUpd(); qStats(); place() }
     else if (a === "end") hangup();
     else if (a === "link") copyLink(S.code);
     else if (a === "send") { const p = framePath(); if (p) { send({ t: "go", u: p }); toast(t("sent")) } }

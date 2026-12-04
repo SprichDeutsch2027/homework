@@ -95,3 +95,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mt-toast.on{transform:translate(-50%,0);opacity:1}
 .mt-sound{position:fixed;left:50%;top:40%;z-index:55;transform:translateX(-50%)}
 @media(max-width:699px){.mt-bar{gap:4px}.mt-bar button{width:34px;height:34px}.mt-bar button svg{width:18px;height:18px}}
+/* качество изображения (04.12): значок LD/SD/HD в панели и окошко выбора со сведениями о связи */
+.mt-bar button.q{font-size:11.5px;font-weight:800;letter-spacing:.02em;font-family:inherit;color:var(--ink,#1C2238)}
+.mt-qm{margin-top:6px;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.96);font-size:12.5px;line-height:1.35;box-shadow:0 4px 10px -4px rgba(28,34,56,.35)}
+.mt-dock>.mt-qm{width:max(100%,240px)}
+.mt-qm[hidden]{display:none}
+.mt-qm .mt-row{margin:5px 0;gap:5px;flex-wrap:nowrap}
+.mt-qm .mt-btn{padding:5px 10px;font-size:12.5px}
+.mt-qm .mt-btn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.mt-qs{color:var(--mute);white-space:pre-line;min-height:1.35em}
+.mt-qm small{display:block;margin-top:4px;color:var(--mute);font-size:11.5px}
+.mt-dock.mini .mt-qm{display:none!important}
