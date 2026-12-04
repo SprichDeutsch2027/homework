@@ -1,0 +1,181 @@
+{
+ "slug": "en24_U9_A2_2026-12-04",
+ "date": "2026-12-04",
+ "date_h": "04.12.2026",
+ "id": "en24_U9",
+ "level": "A2",
+ "title": "Fruits & Vegetables at the Market · lesson 9",
+ "stufe": "A2",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "a strawberry /ˈstrɔːˌbɛri/",
+   "f": "strawberries",
+   "tr": "клубника (ягода)",
+   "ex": "These strawberries are sweet.",
+   "ext": "Эта клубника сладкая.",
+   "k": "c"
+  },
+  {
+   "w": "a bag of /ə ˈbæɡ əv/",
+   "tr": "пакет (чего-то)",
+   "ex": "I need a bag of apples.",
+   "ext": "Мне нужен пакет яблок.",
+   "k": "c"
+  },
+  {
+   "w": "a bowl /boʊl/",
+   "tr": "миска, вазочка; на рынке — «миска» как мера",
+   "ex": "Tomatoes are two dollars a bowl.",
+   "ext": "Помидоры — два доллара за миску.",
+   "k": "c"
+  },
+  {
+   "w": "fresh /frɛʃ/",
+   "tr": "свежий",
+   "ex": "The bread is fresh today.",
+   "ext": "Хлеб сегодня свежий.",
+   "k": "c"
+  },
+  {
+   "w": "ripe /raɪp/",
+   "tr": "спелый",
+   "ex": "This banana isn't ripe yet.",
+   "ext": "Этот банан ещё не спелый.",
+   "k": "c"
+  },
+  {
+   "w": "sweet /swiːt/",
+   "tr": "сладкий",
+   "ex": "The grapes are very sweet.",
+   "ext": "Виноград очень сладкий.",
+   "k": "c"
+  },
+  {
+   "w": "soft /sɔːft/",
+   "tr": "мягкий",
+   "ex": "The peach is too soft.",
+   "ext": "Персик слишком мягкий.",
+   "k": "c"
+  },
+  {
+   "w": "pick /pɪk/",
+   "tr": "выбирать (лучшее); срывать",
+   "ex": "Can you pick some nice apples?",
+   "ext": "Можешь выбрать хороших яблок?",
+   "k": "c"
+  },
+  {
+   "w": "cash /kæʃ/",
+   "f": "uncountable",
+   "tr": "наличные",
+   "ex": "Can I pay in cash?",
+   "ext": "Можно заплатить наличными?",
+   "k": "c"
+  },
+  {
+   "w": "change /tʃeɪndʒ/",
+   "f": "uncountable",
+   "tr": "сдача",
+   "ex": "Here's your change.",
+   "ext": "Вот ваша сдача.",
+   "k": "c"
+  },
+  {
+   "w": "local /ˈloʊkəl/",
+   "tr": "местный",
+   "ex": "We buy local honey.",
+   "ext": "Мы покупаем местный мёд.",
+   "k": "c"
+  },
+  {
+   "w": "a stall /stɔːl/",
+   "tr": "прилавок, ларёк на рынке",
+   "ex": "Her stall sells peppers.",
+   "ext": "На её прилавке продают перец.",
+   "k": "c"
+  },
+  {
+   "w": "a bunch of /ə ˈbʌntʃ əv/",
+   "tr": "пучок, гроздь, связка",
+   "ex": "I'd like a bunch of bananas.",
+   "ext": "Мне, пожалуйста, связку бананов.",
+   "k": "c"
+  },
+  {
+   "w": "weigh /weɪ/",
+   "tr": "взвешивать; весить",
+   "ex": "Can you weigh these onions?",
+   "ext": "Можете взвесить этот лук?",
+   "k": "c"
+  },
+  {
+   "w": "a pound of /ə ˈpaʊnd əv/",
+   "f": "lb",
+   "tr": "фунт (около 450 г) чего-то",
+   "ex": "A pound of cherries, please.",
+   "ext": "Фунт вишни, пожалуйста.",
+   "k": "c"
+  },
+  {
+   "w": "a sample /ə ˈsæmpəl/",
+   "tr": "пробник, кусочек на пробу",
+   "ex": "Can I try a sample?",
+   "ext": "Можно попробовать?",
+   "k": "s"
+  },
+  {
+   "w": "two for a dollar /ˈtuː fər ə ˈdɑːlər/",
+   "tr": "два за доллар",
+   "ex": "Lemons are two for a dollar.",
+   "ext": "Лимоны — два за доллар.",
+   "k": "s"
+  },
+  {
+   "w": "in season /ɪn ˈsiːzən/",
+   "tr": "в сезоне, сезонный",
+   "ex": "Peaches are in season now.",
+   "ext": "Сейчас сезон персиков.",
+   "k": "s"
+  },
+  {
+   "w": "lettuce /ˈlɛtəs/",
+   "f": "uncountable (a head of lettuce)",
+   "tr": "салат-латук",
+   "ex": "I need some lettuce.",
+   "ext": "Мне нужен салат.",
+   "k": "s"
+  },
+  {
+   "w": "a bargain /ə ˈbɑːrɡən/",
+   "tr": "выгодная покупка",
+   "ex": "Three avocados for two dollars? What a bargain!",
+   "ext": "Три авокадо за два доллара? Вот это выгодно!",
+   "k": "s"
+  },
+  {
+   "w": "go bad /ˌɡoʊ ˈbæd/ (go – went – gone)",
+   "tr": "испортиться",
+   "ex": "Milk goes bad fast.",
+   "ext": "Молоко быстро портится.",
+   "k": "s"
+  },
+  {
+   "w": "That's everything. /ðæts ˈɛvriθɪŋ/",
+   "tr": "Это всё (больше ничего).",
+   "ex": "That's everything, thanks.",
+   "ext": "Это всё, спасибо.",
+   "k": "s"
+  },
+  {
+   "w": "a cucumber /ə ˈkjuːkʌmbər/",
+   "tr": "огурец",
+   "ex": "This cucumber is fresh.",
+   "ext": "Этот огурец свежий.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
