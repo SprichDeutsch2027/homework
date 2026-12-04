@@ -1,0 +1,192 @@
+{
+ "slug": "de82_U6_A2_2026-12-04",
+ "date": "2026-12-04",
+ "date_h": "04.12.2026",
+ "id": "de82_U6",
+ "level": "A2",
+ "title": "WLAN & Computer zu Hause · урок 6",
+ "stufe": "A2",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "das WLAN",
+   "f": "die WLANs",
+   "tr": "вайфай, беспроводная сеть",
+   "ex": "Das WLAN ist heute langsam.",
+   "ext": "Вайфай сегодня медленный.",
+   "k": "c"
+  },
+  {
+   "w": "der Router",
+   "f": "die Router",
+   "tr": "роутер",
+   "ex": "Der Router steht im Flur.",
+   "ext": "Роутер стоит в прихожей.",
+   "k": "c"
+  },
+  {
+   "w": "das Passwort",
+   "f": "die Passwörter",
+   "tr": "пароль",
+   "ex": "Wie ist das Passwort?",
+   "ext": "Какой пароль?",
+   "k": "c"
+  },
+  {
+   "w": "funktionieren (hat funktioniert)",
+   "tr": "работать (о технике)",
+   "ex": "Der Drucker funktioniert wieder.",
+   "ext": "Принтер снова работает.",
+   "k": "c"
+  },
+  {
+   "w": "(sich) verbinden mit + D (hat verbunden)",
+   "tr": "подключать(ся), соединять(ся)",
+   "ex": "Das Handy verbindet sich mit dem WLAN.",
+   "ext": "Телефон подключается к вайфаю.",
+   "k": "c"
+  },
+  {
+   "w": "das Netzwerk",
+   "f": "die Netzwerke",
+   "tr": "сеть",
+   "ex": "Mein Netzwerk heißt „Zuhause“.",
+   "ext": "Моя сеть называется «Дом».",
+   "k": "c"
+  },
+  {
+   "w": "neu starten (hat neu gestartet)",
+   "tr": "перезагрузить",
+   "ex": "Starte den Laptop neu!",
+   "ext": "Перезагрузи ноутбук!",
+   "k": "c"
+  },
+  {
+   "w": "der Laptop",
+   "f": "die Laptops",
+   "tr": "ноутбук",
+   "ex": "Mein Laptop ist schon alt.",
+   "ext": "Мой ноутбук уже старый.",
+   "k": "c"
+  },
+  {
+   "w": "der Drucker",
+   "f": "die Drucker",
+   "tr": "принтер",
+   "ex": "Der Drucker hat kein Papier.",
+   "ext": "В принтере нет бумаги.",
+   "k": "c"
+  },
+  {
+   "w": "drucken (hat gedruckt)",
+   "tr": "печатать (на принтере)",
+   "ex": "Ich drucke das Ticket.",
+   "ext": "Я печатаю билет.",
+   "k": "c"
+  },
+  {
+   "w": "eingeben (gibt ein",
+   "f": "hat eingegeben)",
+   "tr": "вводить",
+   "ex": "Gib den Code ein!",
+   "ext": "Введи код!",
+   "k": "c"
+  },
+  {
+   "w": "hängen (hat gehangen)",
+   "tr": "зависать",
+   "ex": "Das Programm hängt schon wieder.",
+   "ext": "Программа опять зависла.",
+   "k": "c"
+  },
+  {
+   "w": "abstürzen (stürzt ab",
+   "f": "ist abgestürzt)",
+   "tr": "вылетать, «падать» (о программе)",
+   "ex": "Das Spiel ist abgestürzt.",
+   "ext": "Игра вылетела.",
+   "k": "c"
+  },
+  {
+   "w": "speichern (hat gespeichert)",
+   "tr": "сохранять",
+   "ex": "Speichere die Datei!",
+   "ext": "Сохрани файл!",
+   "k": "c"
+  },
+  {
+   "w": "die Datei",
+   "f": "die Dateien",
+   "tr": "файл",
+   "ex": "Die Datei ist zu groß.",
+   "ext": "Файл слишком большой.",
+   "k": "c"
+  },
+  {
+   "w": "das Kabel",
+   "f": "die Kabel",
+   "tr": "кабель, провод",
+   "ex": "Das Kabel ist zu kurz.",
+   "ext": "Кабель слишком короткий.",
+   "k": "s"
+  },
+  {
+   "w": "der Stecker",
+   "f": "die Stecker",
+   "tr": "вилка (штекер)",
+   "ex": "Zieh den Stecker!",
+   "ext": "Выдерни вилку!",
+   "k": "s"
+  },
+  {
+   "w": "der Bildschirm",
+   "f": "die Bildschirme",
+   "tr": "экран, монитор",
+   "ex": "Der Bildschirm ist dunkel.",
+   "ext": "Экран тёмный.",
+   "k": "s"
+  },
+  {
+   "w": "herunterfahren (fährt herunter",
+   "f": "hat heruntergefahren)",
+   "tr": "выключать (компьютер через систему)",
+   "ex": "Ich fahre den Computer herunter.",
+   "ext": "Я выключаю компьютер.",
+   "k": "s"
+  },
+  {
+   "w": "die Störung",
+   "f": "die Störungen",
+   "tr": "сбой, неполадка",
+   "ex": "Im Haus gibt es eine Störung.",
+   "ext": "В доме сбой.",
+   "k": "s"
+  },
+  {
+   "w": "einrichten (richtet ein",
+   "f": "hat eingerichtet)",
+   "tr": "настраивать, устанавливать",
+   "ex": "Wir richten das WLAN ein.",
+   "ext": "Мы настраиваем вайфай.",
+   "k": "s"
+  },
+  {
+   "w": "anmachen (macht an",
+   "f": "hat angemacht)",
+   "tr": "включать",
+   "ex": "Mach den Drucker an!",
+   "ext": "Включи принтер!",
+   "k": "s"
+  },
+  {
+   "w": "langsam",
+   "tr": "медленный, медленно",
+   "ex": "Das Internet ist langsam.",
+   "ext": "Интернет медленный.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
