@@ -1430,9 +1430,12 @@
   const accGet = () => { try { const a = JSON.parse(LS("sd_acc") || "null"); return a && a.nick && a.tok ? a : null } catch (e) { return null } };
   /* сервер с учётными записями (Code.gs v8)? Старый v7 принял бы вход за результат теста — поэтому сначала спрашиваем версию */
   let accVer = null;
-  const accReady = () => accVer || (accVer = fetch(ACC_EP + "?v=1").then(r => r.json()).then(j => !!(j && j.v >= 8)).catch(() => { accVer = null; return false }));
+  /* 04.12: у запросов к серверу есть предел ожидания — зависший запрос больше не вешает вход («Подожди…» навсегда), а даёт ошибку сети и повтор */
+  const fetchT = (u, o, ms) => { const ac = new AbortController(), tm = setTimeout(() => ac.abort(), ms || 25000);
+    return fetch(u, Object.assign({}, o || {}, { signal: ac.signal })).finally(() => clearTimeout(tm)) };
+  const accReady = () => accVer || (accVer = fetchT(ACC_EP + "?v=1", null, 15000).then(r => r.json()).then(j => { const ok = !!(j && j.v >= 8); if (!ok) accVer = null; return ok }).catch(() => { accVer = null; return false }));
   async function accCall(o) {
-    const r = await fetch(ACC_EP, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ token: ACC_TK }, o)) });
+    const r = await fetchT(ACC_EP, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ token: ACC_TK }, o)) });
     const t = await r.text(); try { return JSON.parse(t) } catch (e) { throw new Error("net") }
   }
   /* данные учётной записи: ключи wr_de, wr_en, basket, lessons, hw_<id>; значения — строки (JSON) */
@@ -1524,7 +1527,7 @@
         if (!r || !r.ok) { go.disabled = false; go.textContent = reg ? t.make : t.go; err.textContent = t.err[r && r.err] || t.err.net; return }
         LS("sd_acc", JSON.stringify({ nick: r.nick, tok: r.tok }));
         try { sessionStorage.removeItem("sd_acc_sync") } catch (x) { }
-        await accSync().catch(() => { });
+        await Promise.race([accSync().catch(() => { }), new Promise(res => setTimeout(res, 8000))]);   // данные подтянутся и после перезагрузки
         window.sdLeaving = true; location.reload() };
       setTimeout(() => { const i = f.username; if (i && matchMedia("(pointer:fine)").matches) i.focus() }, 50);
     }
