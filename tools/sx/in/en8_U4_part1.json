@@ -1,0 +1,110 @@
+{
+ "tl": "en",
+ "items": [
+  {
+   "id": "en8_U4_part1_0",
+   "s": "Is your phone new?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en8_U4_part1_1",
+   "s": "Where are your keys now?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en8_U4_part1_2",
+   "s": "Have you got a pen?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en8_U4_part1_3",
+   "s": "Is your coffee cup big?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en8_U4_part1_4",
+   "s": "Have you got a laptop?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en8_U4_part1_5",
+   "s": "Do you read paper books?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en8_U4_part1_6",
+   "s": "Kevin comes to the office.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en8_U4_part1_7",
+   "s": "It isn’t his box.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en8_U4_part1_8",
+   "s": "Kevin opens the box.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en8_U4_part1_9",
+   "s": "Kevin smiles. “Thank you!",
+   "src": "part1.html"
+  },
+  {
+   "id": "en8_U4_part1_10",
+   "s": "Who in your family has glasses?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en8_U4_part1_11",
+   "s": "What color are they?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en8_U4_part1_12",
+   "s": "Where is your umbrella at home?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en8_U4_part1_13",
+   "s": "Is it black or yellow?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en8_U4_part1_14",
+   "s": "Has your family got a car?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en8_U4_part1_15",
+   "s": "What color is it?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en8_U4_part1_16",
+   "s": "Dark or light?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en8_U4_part1_17",
+   "s": "What color is your toothbrush?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en8_U4_part1_18",
+   "s": "Who buys toothbrushes at home?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en8_U4_part1_19",
+   "s": "Is your passport red or blue?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en8_U4_part1_20",
+   "s": "Where do you keep it?",
+   "src": "part1.html"
+  }
+ ]
+}
