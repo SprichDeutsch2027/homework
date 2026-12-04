@@ -1180,3 +1180,15 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
   На Mac файл уже заменён (`~/SprichSignal/server.js`); работать начнёт после перезапуска сервера — при следующем входе в систему или двойным щелчком по
   `~/Downloads/SprichSignal/Установить Sprich Signal.command`. `GET /` покажет `"v":2`.
 
+
+## 51. Code.gs v19 — защита TURN Cloudflare, учёт и дневной отчёт (04.12)
+
+- **Развёрнут v19** (развёртывание «Версия 15», адрес /exec прежний; в проекте — `claude/Code_v19.gs`: v18 + изменения; новый блок TURN — `tools/signal/gs/v19_turn.js`, проверка `node tools/signal/gs/v19_test.js`).
+- Ученику комнаты TURN выдаётся, только пока преподаватель в этой комнате: meet.js (`?v=10`) у преподавателя шлёт `{type:"meet", act:"live", code}` при входе (ответ — его пароль TURN),
+  раз в 4 минуты (`ice:false`) и `off:true` при «Завершить урок»; отметка живёт 10 минут. Ученик без TURN спрашивает `?turn=1` каждые 15 с и перед звонком (`refreshIce`),
+  новый пароль подставляется в `peer.options.config.iceServers`. `?turn=1` без преподавателя → `{ice:null, wait:true}`.
+- Каждому входу свой пароль на 2 часа с меткой `customIdentifier` (`t_<код>`, `r_<код>`, `ln`), без общего кэша; не больше 60 паролей в час на метку.
+- Учёт: `GET ?turnuse=1` → `{ok, day, month, cap, capHit, at, rooms}` (ГБ; сутки по Киеву; коды комнат обрезаны), GraphQL `callsTurnUsageAdaptiveGroups`,
+  свойство `CF_STATS_TOKEN` — ключ Cloudflare «sprich-turn-stats», только «Account Analytics: Read». Дневной предел `CF_DAY_CAP_GB` (20 ГБ): сверх — TURN не выдаётся, письмо раз в сутки.
+- **Отчёт каждый день в 20:58 по Киеву** — задача по расписанию «Отчёт TURN Cloudflare» (облако, уведомление на телефон): ГБ за день/месяц, тревога больше 5 ГБ за день.
+- Проверка: `tools/signal/test/meet_signal_test.py` — 66 проверок (имитация v19: TURN только после act: live; ученик пришёл раньше преподавателя получает TURN, когда тот пришёл; off в конце урока).
