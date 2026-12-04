@@ -15,8 +15,8 @@
     if (!/\/words\//.test(location.pathname) && (dl === "ru" || dl === "uk") && (/\/lessons\//.test(location.pathname) || !/\/((index|stats|basket|notes)\.html)?$/.test(location.pathname))) return dl;   // тест ДЗ — на языке теста
     return LS("wr_ui_l") === "ru" ? "ru" : "uk" };
   const T = {
-    uk: { langC: "УКР", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", meet: "Відеоурок", basket: "Кошик", notes: "Нотатки", pad: "Блокнот", train: "Тренажер", tx: "Тексти", read: "Чтиво", school: "Школа", goethe: "Ґете", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка", drill: "💪 Потренуватися" },
-    ru: { langC: "РУС", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", meet: "Видеоурок", basket: "Корзинка", notes: "Заметки", pad: "Блокнот", train: "Тренажёр", tx: "Тексты", read: "Чтиво", school: "Школа", goethe: "Гёте", gram: "Грамматика", hw: "Уроки", hide: "Скрыть", more: "Ещё подсказка", drill: "💪 Потренироваться" } };
+    uk: { langC: "УКР", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", meet: "Відеоурок", basket: "Кошик", notes: "Нотатки", pad: "Блокнот", mn: "Помітки на полях", train: "Тренажер", tx: "Тексти", read: "Чтиво", school: "Школа", goethe: "Ґете", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка", drill: "💪 Потренуватися" },
+    ru: { langC: "РУС", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", meet: "Видеоурок", basket: "Корзинка", notes: "Заметки", pad: "Блокнот", mn: "Пометки на полях", train: "Тренажёр", tx: "Тексты", read: "Чтиво", school: "Школа", goethe: "Гёте", gram: "Грамматика", hw: "Уроки", hide: "Скрыть", more: "Ещё подсказка", drill: "💪 Потренироваться" } };
   const SEC = [["train", "words/#/"], ["school", "words/#/school"], ["goethe", "words/#/goethe"], ["gram", "words/#/gram"], ["hw", "index.html#hw"], ["meet", "meet.html"], ["basket", "basket.html"], ["notes", "notes.html"], ["stats", "stats.html"]];
   /* цвет раздела = цвет уровня A1…C2; значки — линии 24×24 */
   const COL = { train: "#0E9F78", tx: "#0B8FD0", read: "#B87500", school: "#B87500", goethe: "#E8641B", gram: "#DC3F5B", hw: "#7357F6", meet: "#2F6BD8", basket: "#0F8B8D", notes: "#C2367F", stats: "#1C2238" };
@@ -32,6 +32,7 @@
     basket: '<path d="M3.5 9.5h17l-1.6 9.2a2 2 0 0 1-2 1.8H7.1a2 2 0 0 1-2-1.8z"/><path d="m8 9.5 3-6M16 9.5l-3-6M9.5 13.5v3.5M14.5 13.5v3.5"/>',
     notes: '<path d="M6.5 3.5h11A2.5 2.5 0 0 1 20 6v12.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18.5V6a2.5 2.5 0 0 1 2.5-2.5z"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/><path d="M8 1.8v3.4M12 1.8v3.4M16 1.8v3.4"/>',
     pad: '<path d="M4.5 19.5 5.6 15 15.8 4.8a2.1 2.1 0 0 1 3 3L8.6 18z"/><path d="m13.8 6.8 3 3"/><path d="M4 21.5h7"/>',
+    mn: '<path d="M5 4.5h14v10.2L14.2 19.5H5z"/><path d="M14 19.4v-4.9h4.9"/><path d="M8.5 9h7M8.5 12.4h4"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.8 4-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/>',
     stats: '<path d="M3.5 20.5h17"/><path d="M6.5 17v-5M11 17V6.5M15.5 17v-7.5M20 17v-3"/>' };
   /* значки нарисованы мелком: фильтр #sd-cri (дрожь линии + зерно воска) из crDefs() */
@@ -231,7 +232,7 @@
       lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=30"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=31"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
     l.onload = () => { fitBar(); crBar() }; document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -242,9 +243,10 @@
   function drawBar() {
     const w = where(), t = T[lang()];
     bar.innerHTML = `<div class="sb-dock"><a class="sb-brand" href="${BASE}" aria-label="Sprich Deutsch">${LOGO}<b>Sprich<br>Deutsch</b></a><div class="sb-tabs">${SEC.map(([k, href]) =>
-      `<a class="sb-tab${w.sec === k ? " on" : ""}" data-k="${k}" style="--c:${COL[k]}" href="${BASE}${href}"${k === "meet" ? ' target="_top"' : ""} title="${t[k]}"${w.sec === k ? ' aria-current="page"' : ""}>${svg(k)}<span>${t[k]}</span></a>`).join("")}</div>${padBtn()}${accBtn()}${/^(test|lesson|lpart)$/.test(w.key) ? "" :
+      `<a class="sb-tab${w.sec === k ? " on" : ""}" data-k="${k}" style="--c:${COL[k]}" href="${BASE}${href}"${k === "meet" ? ' target="_top"' : ""} title="${t[k]}"${w.sec === k ? ' aria-current="page"' : ""}>${svg(k)}<span>${t[k]}</span></a>`).join("")}</div>${w.key === "lpart" && !EMBED ? `<button class="sb-mn" type="button" title="${t.mn}" aria-label="${t.mn}">${svg("mn")}</button>` : ""}${padBtn()}${accBtn()}${/^(test|lesson|lpart)$/.test(w.key) ? "" :
       `<button class="sb-lang" type="button" title="${t.langT}" aria-label="${t.langT}">${t.langC}</button>`}</div>`;
     const ab = bar.querySelector(".sb-acc"); if (ab) ab.onclick = () => accOpen();
+    const mb = bar.querySelector(".sb-mn"); if (mb) mb.onclick = () => { if (window.siteMN) window.siteMN.menu(mb) };      // 📌 помітки на полях уроку (mn.js, §46)
     const pb = bar.querySelector(".sb-pad"); if (pb) { pb.onpointerdown = () => { try { padGrab = String(getSelection() || "").trim() } catch (e) { } }; pb.onclick = () => padToggle() }
     const lb = bar.querySelector(".sb-lang");
     if (lb) lb.onclick = () => { const nl = lang() === "ru" ? "uk" : "ru"; LS("wr_ui_l", nl);
@@ -257,6 +259,7 @@
     if (!/^(test|lesson|lpart)$/.test(w.key)) R.lang = lang();
     R.classList.toggle("sd-kid", !/^(test|lpart)$/.test(w.key));      // заголовки мелком — на страницах сайта; тесты и части урока оформляют навыки
     crInit();
+    window.dispatchEvent(new CustomEvent("sd-bar"));
   }
   window.siteIcon = svg; window.siteColor = COL; window.siteLang = () => lang();
   function drawGuide(open) {
@@ -659,7 +662,7 @@
   /* ---- 🖍 пометки красным мелком (sd_marks): рисуем поверх страницы, сам текст не трогаем ---- */
   const mkGet = () => jget("sd_marks"), mkSet = a => { jset("sd_marks", a.slice(-MMAX)); mkDirty() };
   const mkLayer = document.createElement("div"); mkLayer.className = "smk-layer"; mkLayer.setAttribute("aria-hidden", "true");
-  const SKIPT = "script,style,noscript,textarea,input,select,option,svg,canvas,.sitebar,.sguide,.sbk,.sbk-fly,.snp,.smk-layer,.srm,.stt,.sask,.sacc,#sd-print";
+  const SKIPT = "script,style,noscript,textarea,input,select,option,svg,canvas,.sitebar,.sguide,.sbk,.sbk-fly,.snp,.smk-layer,.srm,.stt,.sask,.sacc,#sd-print,.smn-layer,.smn-plus,.smn-toast,.smn-knocks";
   let mkT = null, mkSig = "";
   const mkDirty = () => { clearTimeout(mkT); mkT = setTimeout(mkDraw, 120) };
   function mkDraw() {
@@ -1045,7 +1048,7 @@
     if (at) return at;                     // упражнение на линии чтения (верхняя треть экрана), иначе — больше всего видное
     let best = null, bv = 80; for (const e of exs) { const v = visH(e); if (v > bv) { bv = v; best = e } } return best;
   }
-  const EXSKIP = "h2,.task,.hint,.gl,.n,.emo,.sn,.stars,.num,.lvl,.lx-go,.lx-why,.lx-sc,script,style,textarea,input,select,.sitebar,.sguide,.sbk,.sfig,.sxp,.sxb";
+  const EXSKIP = "h2,.task,.hint,.gl,.n,.emo,.sn,.stars,.num,.lvl,.lx-go,.lx-why,.lx-sc,script,style,textarea,input,select,.sitebar,.sguide,.sbk,.sfig,.sxp,.sxb,.smn-layer";
   async function exWords(ex, tl) {         // слова текста упражнения: [{w, sent, n, k (начальная форма), lem, tr}] по частоте
     const toks = new Map(), tw = document.createTreeWalker(ex, NodeFilter.SHOW_TEXT, { acceptNode: t => !/[A-Za-z]{3}/.test(t.data) || (t.parentElement && t.parentElement.closest(EXSKIP)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
     let t; while ((t = tw.nextNode())) for (const w of (t.data.match(/[A-Za-zÄÖÜäöüß][a-zäöüß]{2,}(?:-[A-Za-zÄÖÜäöüß]+)?/g) || [])) {
@@ -1066,7 +1069,7 @@
   function seenWords() {
     const out = new Map(), add = (txt, w8) => { for (const w of (txt.match(/[A-Za-zÄÖÜäöüß][a-zäöüß]{3,}(?:-[A-Za-zÄÖÜäöüß]+)?/g) || [])) { if (STOP.test(w)) continue; out.set(w, (out.get(w) || 0) + w8) } };
     if (lastBlock && document.contains(lastBlock)) add((lastBlock.innerText || "").slice(0, 2000), 3);
-    const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: t => !/[A-Za-z]{4}/.test(t.data) || (t.parentElement && t.parentElement.closest("script,style,textarea,input,.sitebar,.sguide,.sbk,.sfig,.sxp,.sxb,.srm,.stt,.sask,.sacc,.snp,#sd-print")) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: t => !/[A-Za-z]{4}/.test(t.data) || (t.parentElement && t.parentElement.closest("script,style,textarea,input,.sitebar,.sguide,.sbk,.sfig,.sxp,.sxb,.srm,.stt,.sask,.sacc,.snp,#sd-print,.smn-layer,.smn-toast,.smn-knocks")) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
     let t, n = 0; while ((t = tw.nextNode()) && n++ < 3000) { const r = t.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight && r.width) add(t.data, 1) }
     return [...out.entries()].sort((a, b) => b[1] - a[1]).map(x => x[0]);
   }
@@ -1311,7 +1314,7 @@
   const ntAdd = (t, ref) => ntPush(o => { const r = ref || pageRef(); o.items.push({ id: ntId(), t, at: Date.now(), src: r.src, url: r.url }) });
   const ntEdit = (id, t) => ntPush(o => { const n = o.items.find(x => x.id === id); if (n) { n.t = t; n.ed = Date.now() } });
   const ntDel = id => ntPush(o => { o.items = o.items.filter(x => x.id !== id); o.del.push(id) });
-  window.siteNotes = { get: ntGet, add: ntAdd, edit: ntEdit, del: ntDel, merge: ntMerge, set: ntSet, max: NMAX,
+  window.siteNotes = { get: ntGet, add: ntAdd, edit: ntEdit, del: ntDel, merge: ntMerge, set: ntSet, max: NMAX, push: ntPush,
     pull: async () => { const d = await accData(["notes"]).catch(() => null); if (d && d.notes) ntSet(ntMerge(ntGet(), jparse(d.notes, null))); return ntGet() } };
 
   const npad = document.createElement("div"); npad.className = "snp"; npad.hidden = true; npad.setAttribute("role", "dialog");
@@ -1382,6 +1385,7 @@
     })();
     ptC.set(k, p); return p;
   }
+  window.siteTr = (s, tl) => ptOne(String(s || "").trim(), tl === "en" ? "en" : tl === "de" ? "de" : undefined);   // 📌 помітки на полях (mn.js): переклад рядка мовою уроку
   function padTr(ta, box) {
     clearTimeout(ptT); ptT = setTimeout(async () => {
       const t = PTR[lang()], n = ++ptN;
@@ -1495,7 +1499,7 @@
       ["sd_acc", "sd_basket", "sd_saved", "sd_lessons", "sd_lp", "sd_hwkeys", "wr_inbox", "sd_keep", "sd_notes", "sd_pad"].forEach(k => localStorage.removeItem(k));
       hw.forEach(k => localStorage.removeItem(k));
       if (nick) { ["wr_" + nick, "wr_en_" + nick].forEach(k => localStorage.removeItem(k));
-        Object.keys(localStorage).filter(k => k.startsWith(`wr_docs_${nick}_`) || k.startsWith("sd_hwat_") || k.startsWith("sd_lx_")).forEach(k => localStorage.removeItem(k));
+        Object.keys(localStorage).filter(k => k.startsWith(`wr_docs_${nick}_`) || k.startsWith("sd_hwat_") || k.startsWith("sd_lx_") || k.startsWith("sd_mn:") || k === "sd_mn_ok" || k === "sd_mn_inbox").forEach(k => localStorage.removeItem(k));
         localStorage.removeItem("sd_pts");
         if (localStorage.getItem("wr_cur") === nick) localStorage.removeItem("wr_cur") }
       sessionStorage.removeItem("sd_acc_sync");
@@ -1928,6 +1932,7 @@
     card.focus({ preventScroll: true });
     return P;
   }
+  window.sitePop = { open: o => popOpen(o), set: (P, h) => popSet(P, h), close: P => popClose(P) };     // 📌 помітки на полях (mn.js)
   function popSet(P, html) { P.card.querySelector(".sd-pop-in").innerHTML = html; popPlace(P) }
   function popPlace(P) {
     const c = P.card, r = P.r; if (P.o.el || P.o.kind === "frame") return;
@@ -2235,4 +2240,6 @@
   if (/^(test|lpart)$/.test(where().key)) setTimeout(testReact, 1500);   // сохранённые ответы при загрузке — не реакция
   else hwStage();
   bkInit(); lkid(); lxInit().catch(() => { }).then(() => { lpTrack(); lkStickers() }).catch(() => { }); xLock().catch(() => { }); lpNag(); refresh(); xmas(); hats(); figInit(); hwSync(); padInit(); ptsInit(); accSync().catch(() => { });
+  /* 📌 помітки на полях уроку і їх синхронізація викладач ↔ учень — окремий файл, лише на частинах уроку (HANDOFF §46) */
+  if (where().key === "lpart" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mn.js?v=1"; s.defer = true; document.body.appendChild(s) }
 })();

@@ -229,6 +229,16 @@ html.sd-kid :is(.secs,ul#list){border-radius:28px 22px 30px 20px/22px 30px 20px 
 .sb-pad.has::after{content:"";position:absolute;top:1px;right:1px;width:9px;height:9px;border-radius:50%;background:#C2367F;border:2px solid #fff}
 .sb-pad:focus-visible{outline:2px dashed #C2367F;outline-offset:3px}
 @media(max-width:420px){.sb-pad{width:32px;height:32px;margin-left:2px}.sb-pad svg{width:18px;height:18px}}
+/* 📌 Помітки на полях уроку (mn.js, HANDOFF §46): кнопка в шапці частин уроку */
+.sb-mn{position:relative;flex:none;display:grid;place-items:center;width:36px;height:36px;margin-left:6px;padding:0;border-radius:920px 999px 880px 999px;border:1.6px solid #C3C8D6;background:#fff;color:#7357F6;cursor:pointer}
+.sb-mn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.sb-mn:hover{border-color:#7357F6;background:#F2EEFF}
+.sb-mn:focus-visible{outline:2px dashed #7357F6;outline-offset:3px}
+.sb-mn[data-n]:not([data-n=""])::before{content:attr(data-n);position:absolute;top:-6px;right:-7px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#7357F6;color:#fff;font:700 10px/17px Onest,system-ui,sans-serif;border:1.5px solid #fff}
+.sb-mn.off{opacity:.55}
+.sb-mn.live::after{content:"";position:absolute;bottom:0;right:0;width:9px;height:9px;border-radius:50%;background:#16A34A;border:2px solid #fff}
+@media(max-width:420px){.sb-mn{width:32px;height:32px;margin-left:2px}.sb-mn svg{width:18px;height:18px}}
+@media print{.sb-mn{display:none!important}}
 .snp{position:fixed;z-index:895;top:72px;right:max(14px,calc((100vw - 1180px)/2 + 6px));width:min(430px,calc(100vw - 20px));box-sizing:border-box;
   background:#FFFDF6;border:1.6px solid #E9D9A8;border-radius:22px 18px 24px 16px/16px 24px 18px 22px;padding:12px 14px 10px;font:15px/1.4 var(--sd-font);color:var(--sd-ink);
   box-shadow:0 22px 44px -18px rgba(28,34,56,.38);animation:sbkIn .22s ease;

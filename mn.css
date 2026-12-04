@@ -1,0 +1,70 @@
+/* 📌 Помітки на полях уроку — mn.js (HANDOFF §46). Кнопка в шапці (.sb-mn) — у site.css. */
+.smn-layer{position:absolute;left:0;top:0;width:0;height:0;z-index:40}
+html.sd-mn-shift .page{margin-left:var(--mn-ml)!important;margin-right:var(--mn-mr)!important}
+.smn-g{position:absolute;display:grid;gap:8px}
+.smn-c{position:relative;box-sizing:border-box;--mc:#0E9F78;background:#FFF9DC;border-left:4px solid var(--mc);border-radius:4px 14px 12px 6px/6px 10px 14px 4px;
+  box-shadow:0 1px 0 rgba(28,34,56,.05),0 8px 20px -12px rgba(28,34,56,.45);padding:7px 10px 8px 11px;font:14px/1.42 Onest,system-ui,sans-serif;color:#1C2238;text-align:left}
+.smn-c.bt{--mc:#D23F57;background:#FFF3F5}
+.smn-c:focus-visible{outline:2px dashed var(--mc);outline-offset:2px}
+.smn-h{display:flex;align-items:center;gap:6px;font-size:12px;color:#6A7187;margin-bottom:2px}
+.smn-h b{color:var(--mc);font-weight:700}
+.smn-sp{flex:1}
+.smn-h button{border:0;background:none;cursor:pointer;padding:1px 3px;font-size:13px;line-height:1;opacity:0;transition:opacity .15s;border-radius:6px}
+.smn-c:hover .smn-h button,.smn-c:focus-within .smn-h button{opacity:.8}
+.smn-h button:hover{background:rgba(28,34,56,.07)}
+@media(hover:none){.smn-h button{opacity:.65}}
+.smn-t{white-space:pre-wrap;overflow-wrap:anywhere}
+.smn-tr{margin-top:3px;font-size:13px;color:#5E6680}
+.smn-tr:empty{display:none}
+.smn-tr div::before{content:"→ ";color:var(--mc)}
+.smn-tr i{font-style:normal;color:#9097AB}
+.smn-tr i::after{content:" —"}
+.smn-ln{position:absolute;height:0;border-top:1.5px dashed rgba(14,159,120,.45);pointer-events:none}
+.smn-ln.bt{border-color:rgba(210,63,87,.45)}
+.smn-hl{outline:2px dashed rgba(115,87,246,.55)!important;outline-offset:3px;border-radius:6px}
+/* редагування */
+.smn-ed textarea{display:block;width:100%;box-sizing:border-box;min-height:58px;max-height:40vh;border:1.5px solid #D6DAE6;border-radius:10px;padding:7px 9px;font:14px/1.42 Onest,system-ui,sans-serif;color:#1C2238;background:#fff;resize:none}
+.smn-ed textarea:focus{outline:none;border-color:var(--mc)}
+.smn-row{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}
+.smn-b{display:inline-flex;align-items:center;gap:4px;border:1.5px solid #C3C8D6;background:#fff;color:#1C2238;border-radius:999px;padding:5px 12px;font:600 13px/1.2 Onest,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.smn-b:hover{border-color:#7357F6}
+.smn-b.pri{background:#7357F6;border-color:#7357F6;color:#fff}
+.smn-b.dan{background:#D23F57;border-color:#D23F57;color:#fff}
+.smn-b:disabled{opacity:.5;cursor:default}
+.smn-b:focus-visible{outline:2px dashed #7357F6;outline-offset:2px}
+/* «＋» праворуч від рядка */
+.smn-plus{position:absolute;z-index:41;width:26px;height:26px;padding:0;border-radius:50%;border:1.6px solid #C9B8FF;background:#fff;color:#7357F6;font:600 17px/1 Onest,system-ui,sans-serif;
+  cursor:pointer;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;box-shadow:0 4px 10px -6px rgba(115,87,246,.6)}
+.smn-plus.on{opacity:.9;pointer-events:auto}
+.smn-plus:hover{opacity:1;transform:scale(1.12);background:#F2EEFF}
+/* вузький екран: значки біля рядка */
+.smn-pin{position:absolute;z-index:41;min-width:30px;height:26px;padding:0 6px;border:0;border-radius:13px 13px 13px 4px;background:#FFEFA6;color:#1C2238;
+  font:700 12px/26px Onest,system-ui,sans-serif;cursor:pointer;box-shadow:0 3px 10px -5px rgba(28,34,56,.5)}
+.smn-pin.bt{background:#FFD9E0}
+.smn-pin:focus-visible{outline:2px dashed #7357F6;outline-offset:2px}
+/* вікно (sitePop): помітки рядка і меню */
+.smn-pc{max-width:min(360px,calc(100vw - 20px))}
+.smn-pop{display:grid;gap:8px;min-width:min(300px,80vw)}
+.smn-q{font-size:13px;color:#6A7187;padding-right:26px;overflow-wrap:anywhere}
+.smn-pop>.smn-b{justify-self:start}
+.smn-m{display:grid;gap:9px;min-width:min(290px,80vw);font:14px/1.4 Onest,system-ui,sans-serif;color:#1C2238}
+.smn-mt{padding-right:28px}
+.smn-st{font-size:13px;color:#4A5168}
+.smn-st.ok{color:#0E7F60}
+.smn-st a{color:#7357F6;font-weight:600}
+.smn-m>.smn-b{justify-self:start}
+.smn-mr,.smn-shr{display:flex;gap:6px;flex-wrap:wrap}
+.smn-msg{font-size:13px;color:#0E7F60;min-height:1em}
+.smn-msg:empty{display:none}
+/* «торкнись рядка» */
+html.sd-mn-pick .page{cursor:copy}
+html.sd-mn-pick .page :is(p,li,tr,.ex,.sec,.chap):hover{outline:2px dashed #7357F6;outline-offset:2px;border-radius:6px}
+/* повідомлення і «Пустити» */
+.smn-toast{position:fixed;left:14px;bottom:14px;z-index:5200;max-width:min(400px,calc(100vw - 28px));background:#1C2238;color:#fff;border-radius:14px;padding:10px 14px;
+  font:14px/1.4 Onest,system-ui,sans-serif;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
+.smn-toast[hidden]{display:none}
+.smn-knocks{position:fixed;left:14px;bottom:70px;z-index:5300;display:grid;gap:8px;max-width:min(380px,calc(100vw - 28px))}
+.smn-knock{background:#fff;color:#1C2238;border:2px solid #7357F6;border-radius:16px;padding:11px 14px;font:14px/1.4 Onest,system-ui,sans-serif;box-shadow:0 12px 30px -14px rgba(28,34,56,.6)}
+.smn-knock .smn-row{justify-content:flex-start}
+@media print{.smn-layer,.smn-plus,.smn-toast,.smn-knocks{display:none!important}html.sd-mn-shift .page{margin-left:auto!important;margin-right:auto!important}}
+@media(prefers-reduced-motion:reduce){.smn-plus{transition:none}}

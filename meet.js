@@ -481,6 +481,7 @@
     if (m.t === "st") { S.rMic = m.mic !== false; S.rCam = m.cam !== false; tagUpd() }
     else if (m.t === "pg" && S.role === "t") { S.sPage = { u: String(m.u || ""), ti: String(m.ti || "").slice(0, 120) }; pgUpd() }
     else if (m.t === "go" && S.role === "s") { const x = okPath(m.u); if (x) { frameGo(x.href); toast(t("opened")) } }
+    else if (m.t === "mn") mnTell("recv", m.m);                     // 📌 помітки на полях уроку → site.js у рамці (mn.js)
     else if (m.t === "deny" && S.role === "s") return over(t("denied"));
     else if (m.t === "bye") {                                       // soft — страница просто перезагрузилась, человек сейчас вернётся
       if (S.role === "s" && !m.soft) return over(t("endedBy"));
@@ -488,6 +489,20 @@
       lost();
     }
   }
+
+  /* ---------- 📌 помітки на полях уроку (mn.js у рамці, HANDOFF §46) ----------
+     Сторінка уроку в рамці шле свої помітки через window.parent.sdMeetBus — тим самим каналом даних, після перевірки викладача.
+     Що прийшло від співрозмовника — віддаємо рамці (siteMN.recv); якщо рамка зараз не на частині уроку — у чергу localStorage sd_mn_inbox. */
+  const mnOk = () => !!(S.conn && S.conn.open && S.live && canSend() && !S.ended);
+  window.sdMeetBus = { ok: mnOk, role: () => S.role, send: m => { if (!mnOk() || !m || typeof m !== "object") return; let c; try { c = JSON.parse(JSON.stringify(m)) } catch (e) { return } send({ t: "mn", m: c }) } };   // копія в цьому вікні: упаковувач PeerJS не приймає об'єкти з рамки
+  function mnTell(k, v) {
+    let w = null; try { w = frame.contentWindow && frame.contentWindow.siteMN } catch (e) { }
+    if (w && w[k]) { try { w[k](v) } catch (e) { } return }
+    if (k === "recv" && v && typeof v === "object") { const q = jp(LS("sd_mn_inbox"), []); q.push(v); LS("sd_mn_inbox", JSON.stringify(q.slice(-200))) }
+  }
+  let mnWas = null;
+  setInterval(() => { const v = mnOk(); let has = false; try { has = !!(frame.contentWindow && frame.contentWindow.siteMN) } catch (e) { }
+    if (has && v !== mnWas) { mnWas = v; mnTell("link", v) } else if (!has) mnWas = null }, 700);
 
   /* ---------- окно звонка ---------- */
   function dock() {
