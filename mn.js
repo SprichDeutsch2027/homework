@@ -123,9 +123,9 @@
   const editNote = (id, text) => touch(id, x => { x.t = clip(text, MAXT) });
   const delNote = id => touch(id, x => { x.x = 1 });
   function allKeys(p) { const pre = "sd_mn:" + p; const out = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k === pre || k.startsWith(pre + "|")) out.push(k) } } catch (e) { } return out }
-  function lessonPages() {                                 // сторінки цього уроку, де є помітки
-    const s = new Set(); try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith("sd_mn:" + LESSON)) s.add(k.slice(6).split("|")[0]) } } catch (e) { }
-    s.add(PAGE); return [...s].sort();
+  function lessonPages(les) {                              // сторінки цього (або вказаного) уроку, де є помітки
+    les = les || LESSON; const s = new Set(); try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith("sd_mn:" + les)) s.add(k.slice(6).split("|")[0]) } } catch (e) { }
+    if (les === LESSON) s.add(PAGE); return [...s].sort();
   }
 
   /* ---------- прив'язка до тексту ---------- */
@@ -448,9 +448,13 @@
   const partName = p => { const m = /part(\d+)\.html$/.exec(p); return m ? `${t().part} ${m[1]}` : p.replace(/^.*\//, "") };
 
   /* ---------- файл і «Переслати»: усі сторінки цього уроку ---------- */
-  async function exportText() {
-    const tt = t(), out = [tt.head, lessonTitle() + (META && META.level ? " · " + META.level : ""), location.origin + BP + LESSON, dmy(Date.now()), ""];
-    for (const p of lessonPages()) {
+  const metaC = {};                                        // meta.json інших уроків (для Sprich Meet: учень міг бути на кількох)
+  const metaOf = les => les === LESSON ? Promise.resolve(META) : metaC[les] || (metaC[les] = fetch(BASE + les + "meta.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null));
+  const titleOf = async les => les === LESSON ? lessonTitle() : (((await metaOf(les)) || {}).title || les.replace(/^lessons\//, "").replace(/\/$/, ""));
+  async function exportText(les) {
+    les = les || LESSON; const tt = t(), mt = await metaOf(les);
+    const out = [tt.head, (await titleOf(les)) + (mt && mt.level ? " · " + mt.level : ""), location.origin + BP + les, dmy(Date.now()), ""];
+    for (const p of lessonPages(les)) {
       const keys = ROLE === "t" ? allKeys(p) : [KEY(p)], items = itemsOf(keys).sort((x, y) => x.a.i - y.a.i || x.a.j - y.a.j || x.at - y.at);
       if (!items.length) continue;
       out.push(`— ${partName(p)} —`); let last = "";
@@ -463,9 +467,9 @@
     }
     return out.join("\n").replace(/\n{3,}/g, "\n\n") + "\n";
   }
-  function download(s) {
+  function download(s, addr) {
     const b = new Blob([s], { type: "text/plain;charset=utf-8" }), a = document.createElement("a");
-    a.href = URL.createObjectURL(b); a.download = `${t().fileName} ${ADDR || "urok"} ${new Date().toISOString().slice(0, 10)}.txt`;
+    a.href = URL.createObjectURL(b); a.download = `${t().fileName} ${addr || ADDR || "urok"} ${new Date().toISOString().slice(0, 10)}.txt`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 800);
   }
 
@@ -475,15 +479,16 @@
   async function doMirror() {
     if (ROLE !== "s" || !NICK()) return; const pages = [...mirP]; mirP.clear(); const upd = [];
     for (const p of pages) for (const it of load(KEY(p)).items) { const tr = it.x ? [] : await trOf(it.t, 3000); upd.push([p, it, tr.map(x => x[1]).join(" · ")]) }
-    const src = p => (lessonTitle() + " · " + partName(p)).slice(0, 90);
-    await window.siteNotes.push(o => upd.forEach(([p, it, tr]) => {
+    const ti = {}; for (const p of pages) { const les = p.replace(/[^/]*$/, ""); if (!(les in ti)) ti[les] = await titleOf(les) }
+    const src = p => (ti[p.replace(/[^/]*$/, "")] + " · " + partName(p)).slice(0, 90);
+    return await window.siteNotes.push(o => upd.forEach(([p, it, tr]) => {
       const id = "mn_" + it.id, cur = o.items.find(n => n.id === id);
       if (it.x) { if (cur) o.items = o.items.filter(n => n.id !== id); if (!o.del.includes(id)) o.del.push(id); return }
       if (o.del.includes(id)) return;
       const n = { id, t: it.t, at: it.at, src: src(p), url: p, mn: { p, a: it.a, by: it.by, dev: it.dev, who: it.who }, q: it.a.q, tr };
       if (it.ed) n.ed = it.ed;
       if (!cur) o.items.push(n); else if (stamp(it) >= stamp(cur) && (cur.t !== n.t || cur.tr !== n.tr || !cur.mn)) Object.assign(cur, n);
-    })).catch(() => { });
+    })).then(r => r !== false).catch(() => false);
   }
   function fromNotes() {                                   // зміни з розділу Нотатки (правка, видалення) → помітки сторінки
     if (ROLE !== "s" || !window.siteNotes) return; const o = window.siteNotes.get(); let ch = false;
@@ -704,7 +709,12 @@
   /* ---------- старт ---------- */
   window.siteMN = {
     menu, link: on => meetLink(!!on), recv: m => { try { m = JSON.parse(JSON.stringify(m)) } catch (e) { return } const l = NET.links.get("meet"); if (l) recv(m, l); else { const q = jp(LS("sd_mn_inbox"), []); q.push(m); LS("sd_mn_inbox", JSON.stringify(q.slice(-200))) } },
-    view, add: (el, s) => { const a = anchorOf(el); return a ? addNote(a, s) : null }, export: exportText, role: () => ROLE, net: () => ({ mode: NET.mode, st: NET.st, links: [...NET.links.values()].filter(l => l.ok).map(l => l.who || l.skey || l.id) })
+    view, add: (el, s) => { const a = anchorOf(el); return a ? addNote(a, s) : null }, export: exportText, role: () => ROLE,
+    /* Sprich Meet (04.12): після відеоуроку — зберегти помітки уроку(ів) учня: файл або профіль («Нотатки») */
+    saveFile: async lessons => { const L_ = (lessons && lessons.length ? lessons : [LESSON]); const parts = []; for (const les of L_) parts.push(await exportText(les));
+      download(parts.join("\n"), L_[0].replace(/^lessons\//, "").replace(/\/$/, "")); return true },
+    saveProfile: async lessons => { if (!NICK() || !window.siteNotes) return false; (lessons && lessons.length ? lessons : [LESSON]).forEach(les => lessonPages(les).forEach(p => mirP.add(p)));
+      clearTimeout(mirT); return await doMirror() }, net: () => ({ mode: NET.mode, st: NET.st, links: [...NET.links.values()].filter(l => l.ok).map(l => l.who || l.skey || l.id) })
   };
   const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=2"; document.head.appendChild(css);
   document.body.appendChild(layer); document.body.appendChild(plus);

@@ -50,7 +50,7 @@
       busy: "Ця кімната вже відкрита в іншій вкладці чи на іншому пристрої. Закрийте її там і спробуйте ще.",
       mic: "Мікрофон", cam: "Камера", flip: "Інша камера", size: "Розмір вікна", mini: "Згорнути", q: "Якість зображення", qEco: "Економ", qStd: "Звичайна", qHd: "HD", qHow: "Одна на двох: змінюється і у вас, і у співрозмовника.",
       dev: "Камера, мікрофон, вигляд", spk: "Динамік", lvl: "Скажіть щось — смужка має рухатися.", micMuted: "Мікрофон вимкнено кнопкою внизу.", testSnd: "🔊 Перевірити звук",
-      view: "Вигляд", split: "Два вікна поруч: викладач ліворуч, учень праворуч", short: "Низьке вікно", side: "Обабіч вправи: викладач ліворуч, учень праворуч — текст не закривають", sideNo: "Замало місця, щоб вікна стали обабіч тексту, — вигляд звичайний", fold: "Згорнути кнопки", unfold: "Розгорнути кнопки", pgFold: "Згорнути", pgOpen: "Розгорнути", devN: "Пристрій {n}", noDev: "Не знайдено",
+      view: "Вигляд", split: "Два вікна поруч: викладач ліворуч, учень праворуч", short: "Низьке вікно", mnN: "📌 Помітки з уроку: {n}", mnAccHow: "Збережіть їх у свій профіль — вони будуть у «Нотатках» на будь-якому пристрої.", mnFileHow: "Збережіть їх на комп'ютер, щоб не загубити: зараз вони є тільки в цьому браузері.", mnAcc: "💾 Зберегти в профіль", mnFile: "⬇ Зберегти на комп'ютер", mnOr: "Є акаунт на сайті?", mnLogin: "Увійти", mnOkAcc: "✓ Збережено в профілі — розділ «Нотатки»", mnOkFile: "✓ Файл збережено", mnErr: "Не вдалося зберегти — спробуйте ще раз", mnAsk: "Зберегти помітки з уроку, перш ніж закрити?", mnSaveClose: "Зберегти й закрити", mnNoClose: "Закрити без збереження", mnPill: "📌 Зберегти помітки з уроку", mnWait: "Зберігаю…", side: "Обабіч вправи: викладач ліворуч, учень праворуч — текст не закривають", sideNo: "Замало місця, щоб вікна стали обабіч тексту, — вигляд звичайний", fold: "Згорнути кнопки", unfold: "Розгорнути кнопки", pgFold: "Згорнути", pgOpen: "Розгорнути", devN: "Пристрій {n}", noDev: "Не знайдено",
       qGet: "Отримую", qFps: "к/с", qKb: "кбіт/с", qRtt: "затримка", qMs: "мс", qDirect: "напряму", qRelay: "через сервер-посередник", qWeak: "Зв'язок слабкий — спробуйте «Економ».", qWait: "Ще немає з'єднання.", qSet: "Якість: {q}", end: "Завершити урок",
       send: "📍 Показати учню, де я", follow: "👁 Перейти до учня", stOn: "Учень зараз:", sent: "Учень бачить те саме місце",
       opened: "Викладач показав тобі місце на сторінці", lead: "Вести учня за собою (він бачить те саме місце)",
@@ -85,7 +85,7 @@
       busy: "Эта комната уже открыта в другой вкладке или на другом устройстве. Закройте её там и попробуйте ещё раз.",
       mic: "Микрофон", cam: "Камера", flip: "Другая камера", size: "Размер окна", mini: "Свернуть", q: "Качество изображения", qEco: "Эконом", qStd: "Обычное", qHd: "HD", qHow: "Одно на двоих: меняется и у вас, и у собеседника.",
       dev: "Камера, микрофон, вид", spk: "Динамик", lvl: "Скажите что-нибудь — полоска должна двигаться.", micMuted: "Микрофон выключен кнопкой внизу.", testSnd: "🔊 Проверить звук",
-      view: "Вид", split: "Два окна рядом: преподаватель слева, ученик справа", short: "Низкое окно", side: "По бокам упражнения: преподаватель слева, ученик справа — текст не закрывают", sideNo: "Мало места, чтобы окна встали по бокам текста, — вид обычный", fold: "Свернуть кнопки", unfold: "Развернуть кнопки", pgFold: "Свернуть", pgOpen: "Развернуть", devN: "Устройство {n}", noDev: "Не найдено",
+      view: "Вид", split: "Два окна рядом: преподаватель слева, ученик справа", short: "Низкое окно", mnN: "📌 Пометки с урока: {n}", mnAccHow: "Сохраните их в свой профиль — они будут в «Заметках» на любом устройстве.", mnFileHow: "Сохраните их на компьютер, чтобы не потерять: сейчас они есть только в этом браузере.", mnAcc: "💾 Сохранить в профиль", mnFile: "⬇ Сохранить на компьютер", mnOr: "Есть аккаунт на сайте?", mnLogin: "Войти", mnOkAcc: "✓ Сохранено в профиле — раздел «Заметки»", mnOkFile: "✓ Файл сохранён", mnErr: "Не удалось сохранить — попробуйте ещё раз", mnAsk: "Сохранить пометки с урока, прежде чем закрыть?", mnSaveClose: "Сохранить и закрыть", mnNoClose: "Закрыть без сохранения", mnPill: "📌 Сохранить пометки с урока", mnWait: "Сохраняю…", side: "По бокам упражнения: преподаватель слева, ученик справа — текст не закрывают", sideNo: "Мало места, чтобы окна встали по бокам текста, — вид обычный", fold: "Свернуть кнопки", unfold: "Развернуть кнопки", pgFold: "Свернуть", pgOpen: "Развернуть", devN: "Устройство {n}", noDev: "Не найдено",
       qGet: "Получаю", qFps: "к/с", qKb: "кбит/с", qRtt: "задержка", qMs: "мс", qDirect: "напрямую", qRelay: "через сервер-посредник", qWeak: "Связь слабая — попробуйте «Эконом».", qWait: "Ещё нет соединения.", qSet: "Качество: {q}", end: "Завершить урок",
       send: "📍 Показать ученику, где я", follow: "👁 Перейти к ученику", stOn: "Ученик сейчас:", sent: "Ученик видит то же место",
       opened: "Преподаватель показал тебе место на странице", lead: "Вести ученика за собой (он видит то же место)",
@@ -165,6 +165,7 @@
   let lastPg = "";
   function pgTick() {
     const p = framePath(); if (!p || p === "about:blank") return;
+    if (S.live && S.role === "s") mnSeen(p);
     if (p !== lastPg) { lastPg = p; SS("sd_meet_page", p); if (S.role === "s" && S.verified) send({ t: "pg", u: p, ti: frameTitle(), pos: posGet() }); if (S.role === "t" && S.lead) leadNow() }
   }
   frame.addEventListener("load", () => { lastPg = ""; pgTick(); setTimeout(pgTick, 600); frameHook() });   // заголовок страницы появляется чуть позже
@@ -1053,16 +1054,81 @@
     const d = S.conn; S.conn = null; if (d) try { d.close() } catch (e) { }
     stopPeer(); if (S.local) S.local.getTracks().forEach(x => x.stop()); S.local = null; wakeOff();
     const sb = $(".mt-sound"); if (sb) sb.remove();
+    S.endMsg = msg; S.endNote = note || ""; endCard();
+  }
+  function endCard(hi) {                                              // карточка «Урок завершено»; у ученика — ещё и «сохранить пометки с урока»
+    const msg = S.endMsg, note = S.endNote; if (!msg) return; const pl = $(".mt-savepill"); if (pl) pl.remove();
     const gone = !!note, denied = msg === t("denied");                   // комната удалена / устройство не пустили — назад в урок нельзя
     const el = card(`<h1><i>${denied ? "!" : "✓"}</i>${esc(msg)}</h1>${note ? `<p class="mt-lead">${esc(note)}</p>` : ""}
-      ${gone && S.role === "t" ? `<button class="mt-big" data-a="rooms">${esc(t("myRooms"))}</button>` : gone || denied ? "" : `<button class="mt-big" data-a="back">${esc(t("back"))}</button>`}
+      ${mnBlock(hi)}
+      ${gone && S.role === "t" ? `<button class="mt-big" data-a="rooms">${esc(t("myRooms"))}</button>` : gone || denied ? "" : `<button class="mt-big${mnHas() ? " sec" : ""}" data-a="back">${esc(t("back"))}</button>`}
       <div class="mt-row" style="justify-content:center;margin-top:6px"><button class="mt-btn" data-a="close">${esc(t("close"))}</button></div>`);
     el.onclick = e => { const b = e.target.closest("[data-a]"); if (!b) return;
-      if (b.dataset.a === "back") { ui.innerHTML = ""; S.live = false; S.mic = true; S.cam = true; prejoin() }
-      else if (b.dataset.a === "rooms") { S.live = false; S.mic = true; S.cam = true; history.replaceState(null, "", BASE + "meet.html"); home() }
-      else if (b.dataset.a === "close") { const p = framePath(); location.href = p && okPath(p) ? p : BASE } };
+      if (b.dataset.a === "back") { ui.innerHTML = ""; S.live = false; S.mic = true; S.cam = true; S.endMsg = ""; prejoin() }
+      else if (b.dataset.a === "rooms") { S.live = false; S.mic = true; S.cam = true; S.endMsg = ""; history.replaceState(null, "", BASE + "meet.html"); home() }
+      else if (b.dataset.a === "close") { if (mnUnsaved()) return mnAskClose(); leave() }
+      else if (b.dataset.a === "mnsave") mnSave(b, false)
+      else if (b.dataset.a === "mnlogin") { S.mnLogin = true; loginOpen(); pillUpd() } };
   }
-  addEventListener("beforeunload", e => { if (S.live && !S.ended) { e.preventDefault(); e.returnValue = t("leaveQ"); return t("leaveQ") } });
+  function leave() { S.mnLeave = true; const p = framePath(); location.href = p && okPath(p) ? p : BASE }
+
+  /* ---------- пометки с урока (04.12): ученик после видеоурока сохраняет их — в профиль («Заметки»), если вошёл, иначе файлом на компьютер ----------
+     Уроки, где ученик был во время звонка, — sessionStorage sd_meet_les; пометки — localStorage sd_mn:<страница> (их ведёт mn.js в рамке);
+     что уже сохранено — отпечаток sd_meet_mnok (число + последняя правка). Закрыть, не сохранив, — сначала вопрос; вкладку — вопрос браузера, остался — карточка. */
+  S.les = new Set(jp(SS("sd_meet_les"), []));
+  function mnSeen(p) { const m = /^(lessons\/[^/]+\/)part\d+\.html$/.exec((p || "").split(/[?#]/)[0].slice(BASE.length)); if (!m) return; SS("sd_meet_lpg", p.split("#")[0]);
+    if (!S.les.has(m[1])) { S.les.add(m[1]); SS("sd_meet_les", JSON.stringify([...S.les])) } }
+  function mnInfo() {
+    let n = 0, last = 0; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!k.startsWith("sd_mn:") || k.includes("|")) continue;
+      if (![...S.les].some(l => k.startsWith("sd_mn:" + l))) continue;
+      (jp(localStorage.getItem(k), {}).items || []).forEach(it => { if (!it || it.x || !String(it.t || "").trim()) return; n++; last = Math.max(last, it.ed || it.at || 0) }) } } catch (e) { }
+    return { n, sig: n + ":" + last };
+  }
+  const mnHas = () => S.role === "s" && S.endMsg !== t("denied") && S.endMsg !== t("fake") && mnInfo().n > 0;
+  const mnUnsaved = () => mnHas() && mnInfo().sig !== SS("sd_meet_mnok");
+  function mnBlock(hi) {
+    if (!mnHas()) return ""; const n = mnInfo().n, a = acc(), done = !mnUnsaved();
+    return `<div class="mt-mn${hi ? " hi" : ""}"><b>${esc(t("mnN").replace("{n}", n))}</b>
+      ${done ? `<p class="mt-mnok">${esc(t(a ? "mnOkAcc" : "mnOkFile"))}</p>` : `<p>${esc(t(a ? "mnAccHow" : "mnFileHow"))}</p>
+      <button class="mt-big" data-a="mnsave">${esc(t(a ? "mnAcc" : "mnFile"))}</button>
+      ${a ? "" : `<p class="mt-mnor">${esc(t("mnOr"))} <button class="mt-btn" data-a="mnlogin">${esc(t("mnLogin"))}</button></p>`}`}</div>`;
+  }
+  async function mnApi() {                                            // window.siteMN рамки; рамка не на уроке — открываем последнюю страницу урока
+    const has = () => { const w = fwin(); return w && w.siteMN && w.siteMN.export ? w.siteMN : null };
+    if (has()) return has(); const lp = SS("sd_meet_lpg"); if (lp) frameGo(lp);
+    for (let i = 0; i < 60; i++) { await new Promise(r => setTimeout(r, 200)); if (has()) return has() } return null;
+  }
+  function fileOut(txt, les) {                                        // запасной путь: mn.js в рамке ещё старый (без saveFile)
+    const b = new Blob([txt], { type: "text/plain;charset=utf-8" }), x = document.createElement("a"); x.href = URL.createObjectURL(b);
+    x.download = `${lang() === "ru" ? "Пометки" : "Помітки"} ${(les || "").replace(/^lessons\//, "").replace(/\/$/, "") || "urok"} ${new Date().toISOString().slice(0, 10)}.txt`;
+    document.body.appendChild(x); x.click(); setTimeout(() => { URL.revokeObjectURL(x.href); x.remove() }, 1000);
+  }
+  async function mnSave(btn, close) {
+    const lab = btn ? btn.textContent : ""; if (btn) { btn.disabled = true; btn.textContent = t("mnWait") }
+    const L_ = [...S.les], sig = mnInfo().sig; let ok = false;
+    try { const api = await mnApi();
+      if (api && acc()) ok = api.saveProfile ? !!(await api.saveProfile(L_)) : false;
+      else if (api) { if (api.saveFile) await api.saveFile(L_); else { const parts = []; for (const l of L_) parts.push(await api.export(l)); fileOut(parts.join("\n"), L_[0]) } ok = true }
+    } catch (e) { ok = false }
+    if (!ok) { if (btn) { btn.disabled = false; btn.textContent = lab } return toast(t("mnErr")) }
+    SS("sd_meet_mnok", sig); toast(t(acc() ? "mnOkAcc" : "mnOkFile")); pillUpd();
+    if (close) return setTimeout(leave, 700);
+    if ($(".mt-card")) endCard();
+  }
+  function mnAskClose() {
+    const el = card(`<h1><i>📌</i>${esc(t("mnAsk"))}</h1><p class="mt-lead">${esc(t("mnN").replace("{n}", mnInfo().n))}</p><p>${esc(t(acc() ? "mnAccHow" : "mnFileHow"))}</p>
+      <button class="mt-big" data-a="mnsaveclose">${esc(t("mnSaveClose"))}</button>
+      <div class="mt-row" style="justify-content:center;margin-top:6px"><button class="mt-btn" data-a="closeany">${esc(t("mnNoClose"))}</button></div>`);
+    el.onclick = e => { const b = e.target.closest("[data-a]"); if (!b) return; if (b.dataset.a === "mnsaveclose") mnSave(b, true); else leave() };
+  }
+  function pillUpd() {                                                // карточку закрыли (вход на сайт) — кнопка внизу, чтобы вернуться к сохранению
+    let p = $(".mt-savepill"); const want = S.ended && !!S.endMsg && !$(".mt-back") && mnUnsaved();
+    if (!want) { if (p) p.remove(); return } if (p) return;
+    p = document.createElement("button"); p.className = "mt-savepill"; p.type = "button"; p.textContent = t("mnPill"); p.onclick = () => { p.remove(); endCard(true) }; document.body.appendChild(p);
+  }
+  setInterval(pillUpd, 1000);
+  addEventListener("beforeunload", e => { if (S.live && !S.ended) { e.preventDefault(); e.returnValue = t("leaveQ"); return t("leaveQ") }
+    if (!S.mnLeave && S.ended && mnUnsaved()) { e.preventDefault(); e.returnValue = t("mnAsk"); setTimeout(() => endCard(true), 400); return t("mnAsk") } });   // остался на странице — карточка с сохранением
   addEventListener("pagehide", () => { if (S.live) send({ t: "bye", soft: true }); stopPeer() });
 
   /* ---------- экран не гаснет во время урока ---------- */
@@ -1071,7 +1137,8 @@
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && S.local && !S.ended) { wakeOn(); refreshCam(); const v = $(".mt-rem video"); if (v && v.srcObject && v.paused) v.play().catch(() => { }) } });
 
   /* язык сайта сменили в рамке (кнопка УКР/РУС) — подписи окна звонка тоже */
-  addEventListener("storage", e => { if (e.key === "sd_acc" && !S.peer && !S.live) route() });   // вошли/вышли в рамке — кабинет обновляется
+  addEventListener("storage", e => { if (e.key === "sd_acc" && S.ended && S.endMsg && S.role === "s") { S.mnLogin = false; return setTimeout(() => endCard(true), 300) }   // ученик вошёл после урока — «сохранить в профиль»
+    if (e.key === "sd_acc" && !S.peer && !S.live) route() });   // вошли/вышли в рамке — кабинет обновляется
   addEventListener("storage", e => { if (e.key === "wr_ui_l" && $(".mt-dock")) { const d = $(".mt-dock"); d.remove(); dock(); setLocal(); status(stKey); pgUpd(); if (S.live) { $(".mt-dock").classList.add("on"); $(".mt-rem video").srcObject = S.call && S.call.remoteStream; play($(".mt-rem video")) } } });
 
   window.sdMeet = S;                                                 // для проверки

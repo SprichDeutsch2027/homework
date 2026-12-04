@@ -158,3 +158,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mt-dock.side .mt-bar{flex-wrap:wrap;justify-content:flex-start;max-width:var(--w);margin-top:0}
 .mt-dock.side>.mt-wait,.mt-dock.side>.mt-pg:not(.fold),.mt-dock.side>.mt-qm{width:var(--w)}
 .mt-dock.side>.mt-pg.fold{width:auto}
+/* пометки с урока (04.12): после видеоурока ученик сохраняет их — в профиль или файлом */
+.mt-mn{margin:16px 0 4px;padding:14px 14px 12px;border-radius:18px;background:var(--soft);border:1.5px solid #DCD3FF}
+.mt-mn.hi{animation:mtHi 1.1s ease 2}
+@keyframes mtHi{50%{box-shadow:0 0 0 6px rgba(115,87,246,.28)}}
+.mt-mn>b{display:block;font-size:17px}
+.mt-mn p{margin:4px 0 0;font-size:15px}
+.mt-mn .mt-big{margin:12px 0 2px}
+.mt-mn .mt-mnok{color:var(--ok)!important;font-weight:600}
+.mt-mn .mt-mnor{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:14px}
+.mt-mn .mt-mnor .mt-btn{padding:6px 12px;font-size:14px}
+.mt-big.sec{background:#fff;color:var(--acc);border:1.5px solid var(--acc);box-shadow:none}
+.mt-savepill{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:45;transform:translateX(-50%);padding:12px 18px;border:0;border-radius:999px;
+  background:var(--acc);color:#fff;font:700 15px/1.2 var(--font);box-shadow:0 14px 30px -10px rgba(115,87,246,.75);white-space:nowrap}
