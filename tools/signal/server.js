@@ -19,7 +19,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { spawn } = require("node:child_process");
 
-const V = 1;
+const V = 2;
 const DIR = __dirname;
 const TEST = process.argv.includes("--test");
 const CFG = Object.assign({
@@ -227,11 +227,11 @@ async function publish(url) {
   if (!CFG.endpoint || !CFG.publishKey) { if (url) log("адрес не публикуется: в config.json нет endpoint / publishKey"); return false; }
   try {
     const r = await fetch(CFG.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, redirect: "follow",
-      body: JSON.stringify({ token: CFG.token, type: "meetsrv", key: CFG.publishKey, url: url || "" }), signal: AbortSignal.timeout(20000) });
+      body: JSON.stringify({ token: CFG.token, type: "meetsrv", key: CFG.publishKey, url: url || "" }), signal: AbortSignal.timeout(45000) });
     const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch (e) { }
     if (j && j.ok) { if (url) log("адрес опубликован"); return true; }
     log("публикация не принята:", t.slice(0, 200)); return false;
-  } catch (e) { log("публикация не удалась:", e.message); return false; }
+  } catch (e) { log("публикация не удалась:", e.message); if (url && url === PUBLIC && !stopping) setTimeout(() => { if (url === PUBLIC) publish(url) }, 60000).unref(); return false; }   // Google ответил медленно — повтор через минуту, а не через 5
 }
 async function selfCheck() {                     // адрес отвечает снаружи? нет дважды — новый туннель
   if (CFG.tunnel === "none" || !PUBLIC) return;

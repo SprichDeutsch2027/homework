@@ -1169,3 +1169,14 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
 - Проверка (`tests/` в рабочей папке Claude): `sync_test.py` 12 ×2 (📍 / 👁 / вести за собой на части урока при окнах 1280 и 1100, мелок у обоих, «Структура» не грузится, стирание у обоих),
   `note_test.py` 6 ×2 (место щелчка, Caveat, перетаскивание, после перезагрузки на том же месте у строки), регрессия `meet_test.py` 42, `dev_test.py` 13, `meet_signal_test.py` 55 — всё зелёное.
   meet.js `?v=9`, meet.css `?v=4`, site.js `?v=40`.
+## 50. TURN — Cloudflare вместо Metered; Sprich Signal v2 (04.12)
+
+- Пробные 500 МБ Metered закончились 04.12 в 15:32 (TURN-сессии Metered отключены). Включён **Cloudflare Realtime TURN**: учётная запись Cloudflare преподавателя
+  (там же `sprich-api`), Realtime активирован с картой (1000 ГБ в месяц бесплатно, дальше $0,05/ГБ), приложение TURN «sprich-meet».
+  Свойства скрипта `CF_TURN_ID` (Turn Token ID) и `CF_TURN_TOKEN` (API Token) вписаны — `turn_()` берёт их раньше `MT_TURN_*` (их можно удалить).
+- Скрипту пришлось один раз разрешить `script.external_request` (UrlFetchApp): без этого `turn_()` молча отдавал `{ice: null}`. Проверка — `testTurn` в редакторе:
+  в логе список `turn:turn.cloudflare.com…`. `GET ?turn=1&room=<код>` отдаёт серверы Cloudflare (ключи на 4 часа, кэш 3 часа).
+- Sprich Signal **v2** (`tools/signal/server.js`): публикация адреса ждёт ответа Code.gs до 45 с и при сбое повторяет через минуту (было: следующая попытка через 5 минут).
+  На Mac файл уже заменён (`~/SprichSignal/server.js`); работать начнёт после перезапуска сервера — при следующем входе в систему или двойным щелчком по
+  `~/Downloads/SprichSignal/Установить Sprich Signal.command`. `GET /` покажет `"v":2`.
+
