@@ -1,6 +1,7 @@
 /* Sprich Meet — видеоурок прямо на сайте (03.12.2026).
-   meet.html            — кабинет преподавателя: свои комнаты, новая комната, ссылка для ученика.
-   meet.html#<код>      — комната. Чья она, знает только браузер преподавателя (localStorage sd_meet_rooms) — кто открыл по ссылке, тот ученик.
+   meet.html            — кабинет преподавателя (вход учётной записью сайта с ником MEET_HOST в Code.gs v14): комнаты, новая комната, ссылка для ученика.
+   meet.html#<код>      — комната. Комнаты хранит сервер; преподаватель ли это — проверяет сервер по входу (act host), остальные — ученики.
+                          Ссылка на комнату, которой нет на сервере, — «посилання недійсне»; TURN выдаётся только для существующей комнаты.
    Видео и звук идут напрямую между двумя браузерами (WebRTC). Чтобы браузеры нашли друг друга — бесплатный сервер PeerJS (0.peerjs.com);
    STUN — Cloudflare и Google; TURN (если прямой путь закрыт сетью) — от Code.gs v13 (GET ?turn=1 → ключи Cloudflare), без него — только STUN.
    Преподаватель — пир «sprichdeutsch-meet-<код>-t», ученик — «…-s-<случайно>» и сам звонит преподавателю (при обрыве — перезванивает).
@@ -19,6 +20,7 @@
   const EP = "https://script.google.com/macros/s/AKfycbyZrV1bz35yxbLZMEaNNCXC7BvaMmYV6dFYiTEX8qKbhrqB3rgSpaUmAg2FnjohKwxO/exec";
   const PFX = "sprichdeutsch-meet-";
   const ABC = "abcdefghjkmnpqrstuvwxyz23456789";
+  const newCode = () => { const a = new Uint32Array(8); crypto.getRandomValues(a); return [...a].map(x => ABC[x % ABC.length]).join("") };
   const PHONE = () => innerWidth < 700;
 
   const T = {
@@ -27,7 +29,11 @@
       rooms: "Мої кімнати", newRoom: "＋ Нова кімната", forWho: "Для кого (бачите тільки ви)", start: "Почати", copy: "🔗 Посилання", del: "Видалити кімнату",
       delQ: "Видалити кімнату? Старе посилання учня перестане працювати.", room: "Кімната", noLabel: "Без підпису",
       haveCode: "Є код від викладача?", code: "Код", enter: "Увійти", badCode: "Код — 6–12 латинських літер і цифр",
-      asTeacher: "Відкрити як викладач (своя кімната з іншого пристрою)",
+      leadOut: "Тут викладач створює кімнати для відеоуроків. Учень заходить за посиланням, яке надіслав викладач.", loginT: "Увійти як викладач",
+      loginHow: "Увійдіть через кнопку входу вгорі сайту", checking: "Перевіряємо…", invalid: "Посилання недійсне",
+      invalidHow: "Такої кімнати немає. Попроси у викладача нове посилання.", netErr: "Немає зв'язку із сайтом — перевір інтернет",
+      notHost: "Акаунт «{n}» не може створювати кімнати. Якщо ти учень — відкрий посилання, яке надіслав викладач.",
+      relogin: "Вхід застарів — увійдіть ще раз.", noNew: "Не вдалося створити кімнату — спробуйте ще раз.",
       tRoom: "Кімната", tLead: "Надішліть учневі це посилання. Воно постійне — можна користуватися щоразу.",
       share: "📤 Надіслати", copied: "Посилання скопійовано", startLesson: "Почати урок",
       sTitle: "Урок з викладачем", sLead: "Натисни кнопку — увімкнуться камера й мікрофон, і ти побачиш викладача просто тут, поверх уроку.",
@@ -49,7 +55,11 @@
       rooms: "Мои комнаты", newRoom: "＋ Новая комната", forWho: "Для кого (видите только вы)", start: "Начать", copy: "🔗 Ссылка", del: "Удалить комнату",
       delQ: "Удалить комнату? Старая ссылка ученика перестанет работать.", room: "Комната", noLabel: "Без подписи",
       haveCode: "Есть код от преподавателя?", code: "Код", enter: "Войти", badCode: "Код — 6–12 латинских букв и цифр",
-      asTeacher: "Открыть как преподаватель (своя комната с другого устройства)",
+      leadOut: "Здесь преподаватель создаёт комнаты для видеоуроков. Ученик заходит по ссылке, которую прислал преподаватель.", loginT: "Войти как преподаватель",
+      loginHow: "Войдите через кнопку входа вверху сайта", checking: "Проверяем…", invalid: "Ссылка недействительна",
+      invalidHow: "Такой комнаты нет. Попроси у преподавателя новую ссылку.", netErr: "Нет связи с сайтом — проверь интернет",
+      notHost: "Аккаунт «{n}» не может создавать комнаты. Если ты ученик — открой ссылку, которую прислал преподаватель.",
+      relogin: "Вход устарел — войдите ещё раз.", noNew: "Не удалось создать комнату — попробуйте ещё раз.",
       tRoom: "Комната", tLead: "Отправьте ученику эту ссылку. Она постоянная — можно пользоваться каждый раз.",
       share: "📤 Отправить", copied: "Ссылка скопирована", startLesson: "Начать урок",
       sTitle: "Урок с преподавателем", sLead: "Нажми кнопку — включатся камера и микрофон, и ты увидишь преподавателя прямо здесь, поверх урока.",
@@ -82,13 +92,17 @@
   const S = { code: "", role: "", peer: null, call: null, conn: null, local: null, mic: true, cam: true, facing: "user", live: false, ended: false,
     rMic: true, rCam: true, sPage: null, dialT: 0, watchT: 0, statT: 0, discAt: 0, busyN: 0, ice: null, wake: null, size: "", pos: null, cams: 0 };
 
-  /* ---------- комнаты преподавателя ---------- */
-  const rooms = () => jp(LS("sd_meet_rooms"), []).filter(r => r && /^[a-z0-9]{6,12}$/.test(r.c));
-  const saveRooms = a => LS("sd_meet_rooms", JSON.stringify(a));
-  const isHost = c => rooms().some(r => r.c === c);
-  const newCode = () => { const a = new Uint32Array(8); crypto.getRandomValues(a); return [...a].map(x => ABC[x % ABC.length]).join("") };
+  /* ---------- комнаты преподавателя: хранит сервер (Code.gs v14), создаёт только учётная запись из MEET_HOST ---------- */
+  const TK = "61319aa1a62c";
+  const acc = () => { const a = jp(LS("sd_acc"), null); return a && a.nick && a.tok ? a : null };
+  async function api(o) {                                            // POST на Code.gs, как site.js (text/plain — без лишних проверок браузера)
+    const r = await fetch(EP, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ token: TK }, o)) });
+    return r.json();
+  }
+  async function getJ(q) { const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 15000); try { return await (await fetch(EP + q, { signal: ac.signal })).json() } finally { clearTimeout(tm) } }
+  let ROOMS = [];
   const roomUrl = c => location.origin + BASE + "meet.html#" + c;
-  const roomLabel = c => { const r = rooms().find(x => x.c === c); return r && r.lb ? r.lb : t("room") + " " + c.slice(0, 4).toUpperCase() };
+  const roomLabel = c => { const r = ROOMS.find(x => x.c === c); return r && r.lb ? r.lb : t("room") + " " + c.slice(0, 4).toUpperCase() };
 
   /* ---------- сайт в рамке ---------- */
   function okPath(u) { try { const x = new URL(u, location.href); return x.origin === location.origin && x.pathname.startsWith(BASE) && !/\/meet\.html$/.test(x.pathname) ? x : null } catch (e) { return null } }
@@ -105,16 +119,26 @@
   frame.src = (okPath(SS("sd_meet_page") || "") || { href: BASE + "index.html" }).href;
 
   /* ---------- маршрут ---------- */
-  function route() {
-    const c = location.hash.replace(/^#\/?/, "").toLowerCase().trim();
+  let routeN = 0;
+  async function route() {
+    const c = location.hash.replace(/^#\/?/, "").toLowerCase().trim(), n = ++routeN;
     if (S.live || S.peer) return;                                   // уже в звонке — смена адреса не мешает
     if (!c) return home();
     if (!/^[a-z0-9]{6,12}$/.test(c)) return home(t("badCode"));
-    S.code = c; S.role = isHost(c) ? "t" : "s";
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.RTCPeerConnection || !window.Peer) return card(`<h1><i>✕</i>${esc(t("title"))}</h1><p class="mt-lead">${esc(t("oldBr"))}</p>`);
-    prejoin();
+    card(`<h1><i>▶</i>${esc(t("title"))}</h1><p class="mt-lead">${esc(t("checking"))}</p>`);
+    S.code = c; S.role = "s";
+    try {
+      const a = acc();
+      if (a) { const r = await api({ type: "meet", act: "host", tok: a.tok, code: c }); if (n !== routeN) return;
+        if (r && r.ok) { ROOMS = r.rooms || []; if (r.host) { S.role = "t"; return prejoin() } } }
+      const g = await getJ("?room=" + encodeURIComponent(c)); if (n !== routeN) return;
+      if (!g || !g.room) return card(`<h1><i>!</i>${esc(t("invalid"))}</h1><p class="mt-lead">${esc(t("invalidHow"))}</p>`);
+      prejoin();
+    } catch (e) { if (n !== routeN) return; netErr(route) }
   }
   addEventListener("hashchange", route);
+  function netErr(again) { card(`<h1><i>!</i>${esc(t("netErr"))}</h1><button class="mt-big" data-a="r">${esc(t("retry"))}</button>`).onclick = e => { if (e.target.closest("[data-a]")) again() } }
 
   function card(html, cls) { ui.innerHTML = `<div class="mt-back${cls ? " " + cls : ""}"><div class="mt-card" role="dialog" aria-modal="true">${html}</div></div>`; return $(".mt-card", ui) }
   function toast(s) { let e = $(".mt-toast"); if (!e) { e = document.createElement("div"); e.className = "mt-toast"; document.body.appendChild(e) }
@@ -127,35 +151,45 @@
   function shareLink(c) { if (navigator.share) navigator.share({ title: t("invite"), text: t("invite"), url: roomUrl(c) }).catch(() => { }); else copyLink(c) }
 
   /* ---------- кабинет преподавателя ---------- */
-  function home(err) {
-    const R = rooms().sort((a, b) => (b.at || 0) - (a.at || 0));
-    const el = card(`<h1><i>▶</i>${esc(t("title"))}</h1><p class="mt-lead">${esc(t("lead"))}</p>
-      ${R.length ? `<h2>${esc(t("rooms"))}</h2><ul class="mt-rooms">${R.map(r => `<li data-c="${r.c}"><b>${esc(r.lb || t("noLabel"))}<small>${r.c}</small></b>
+  const codeBox = () => `<h2>${esc(t("haveCode"))}</h2>
+      <div class="mt-row"><input id="mt-code" maxlength="12" placeholder="${esc(t("code"))}" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="mt-btn" data-a="enter">${esc(t("enter"))}</button></div>`;
+  function enterCode() {
+    const c2 = ($("#mt-code").value || "").toLowerCase().replace(/^.*#/, "").replace(/[^a-z0-9]/g, "");
+    if (!/^[a-z0-9]{6,12}$/.test(c2)) return toast(t("badCode"));
+    location.hash = c2;
+  }
+  function loginOpen() {                                             // вход — окном сайта в рамке (site.js), наша карточка на это время прячется
+    ui.innerHTML = "";
+    try { frame.contentWindow.siteAcc.open() } catch (e) { toast(t("loginHow")) }
+  }
+  async function home(err) {
+    const a = acc(), n = ++routeN;
+    const wire = el => { el.onclick = e => { const b = e.target.closest("[data-a]"); if (!b) return; const li = b.closest("li"), c = li && li.dataset.c;
+        if (b.dataset.a === "go") { api({ type: "meet", act: "touch", tok: acc().tok, code: c }).catch(() => { }); location.hash = c }
+        else if (b.dataset.a === "copy") copyLink(c);
+        else if (b.dataset.a === "del") { if (confirm(t("delQ"))) { b.disabled = true; api({ type: "meet", act: "del", tok: acc().tok, code: c }).then(() => home()).catch(() => netErr(home)) } }
+        else if (b.dataset.a === "new") { b.disabled = true; api({ type: "meet", act: "new", tok: acc().tok, lb: $("#mt-lb").value }).then(r => { if (r && r.ok) { ROOMS = r.rooms; location.hash = r.code } else home(t("noNew")) }).catch(() => netErr(home)) }
+        else if (b.dataset.a === "enter") enterCode();
+        else if (b.dataset.a === "login") loginOpen(); };
+      const ci = $("#mt-code"); if (ci) ci.onkeydown = e => { if (e.key === "Enter") enterCode() };
+      const li = $("#mt-lb"); if (li) li.onkeydown = e => { if (e.key === "Enter") el.querySelector('[data-a="new"]').click() }; return el };
+    if (!a) return wire(card(`<h1><i>▶</i>${esc(t("title"))}</h1><p class="mt-lead">${esc(t("leadOut"))}</p>
+      <button class="mt-big" data-a="login">${esc(t("loginT"))}</button>${codeBox()}${err ? `<p class="mt-note mt-err">${esc(err)}</p>` : ""}`));
+    card(`<h1><i>▶</i>${esc(t("title"))}</h1><p class="mt-lead">${esc(t("checking"))}</p>`);
+    let r; try { r = await api({ type: "meet", act: "list", tok: a.tok }) } catch (e) { if (n === routeN) netErr(home); return }
+    if (n !== routeN) return;
+    if (!r || !r.ok) return wire(card(`<h1><i>▶</i>${esc(t("title"))}</h1><p class="mt-lead">${esc((r && r.err === "session" ? t("relogin") : t("notHost")).replace("{n}", a.nick))}</p>
+      ${r && r.err === "session" ? `<button class="mt-big" data-a="login">${esc(t("loginT"))}</button>` : ""}${codeBox()}`));
+    ROOMS = r.rooms || [];
+    const R = ROOMS.slice().sort((x, y) => (y.at || 0) - (x.at || 0));
+    wire(card(`<h1><i>▶</i>${esc(t("title"))}</h1><p class="mt-lead">${esc(t("lead"))}</p>
+      ${R.length ? `<h2>${esc(t("rooms"))}</h2><ul class="mt-rooms">${R.map(x => `<li data-c="${x.c}"><b>${esc(x.lb || t("noLabel"))}<small>${x.c}</small></b>
         <button class="mt-btn pri" data-a="go">${esc(t("start"))}</button><button class="mt-btn" data-a="copy">${esc(t("copy"))}</button>
         <button class="mt-btn del" data-a="del" title="${esc(t("del"))}" aria-label="${esc(t("del"))}">✕</button></li>`).join("")}</ul>` : ""}
       <h2>${esc(t("newRoom").replace(/^＋\s*/, ""))}</h2>
       <div class="mt-row"><input id="mt-lb" maxlength="40" placeholder="${esc(t("forWho"))}" autocomplete="off"><button class="mt-btn pri" data-a="new">${esc(t("newRoom"))}</button></div>
-      <h2>${esc(t("haveCode"))}</h2>
-      <div class="mt-row"><input id="mt-code" maxlength="12" placeholder="${esc(t("code"))}" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="mt-btn" data-a="enter">${esc(t("enter"))}</button></div>
-      <p class="mt-note"><label><input type="checkbox" id="mt-ast"> ${esc(t("asTeacher"))}</label></p>
-      ${err ? `<p class="mt-note mt-err">${esc(err)}</p>` : ""}`);
-    el.onclick = e => {
-      const b = e.target.closest("[data-a]"); if (!b) return; const li = b.closest("li"), c = li && li.dataset.c;
-      if (b.dataset.a === "go") { touch(c); location.hash = c }
-      else if (b.dataset.a === "copy") copyLink(c);
-      else if (b.dataset.a === "del") { if (confirm(t("delQ"))) { saveRooms(rooms().filter(r => r.c !== c)); home() } }
-      else if (b.dataset.a === "new") { const c2 = newCode(), lb = $("#mt-lb").value.trim().slice(0, 40); saveRooms(rooms().concat([{ c: c2, lb, at: Date.now() }])); location.hash = c2 }
-      else if (b.dataset.a === "enter") {
-        const c2 = $("#mt-code").value.toLowerCase().replace(/^.*#/, "").replace(/[^a-z0-9]/g, "");
-        if (!/^[a-z0-9]{6,12}$/.test(c2)) return home(t("badCode"));
-        if ($("#mt-ast").checked && !isHost(c2)) saveRooms(rooms().concat([{ c: c2, lb: "", at: Date.now() }]));
-        location.hash = c2;
-      }
-    };
-    $("#mt-lb").onkeydown = e => { if (e.key === "Enter") el.querySelector('[data-a="new"]').click() };
-    $("#mt-code").onkeydown = e => { if (e.key === "Enter") el.querySelector('[data-a="enter"]').click() };
+      ${err ? `<p class="mt-note mt-err">${esc(err)}</p>` : ""}`));
   }
-  const touch = c => saveRooms(rooms().map(r => r.c === c ? Object.assign(r, { at: Date.now() }) : r));
 
   /* ---------- перед входом ---------- */
   function prejoin(msg) {
@@ -189,11 +223,11 @@
   /* ---------- серверы для соединения ---------- */
   const STUN = [{ urls: ["stun:stun.cloudflare.com:3478", "stun:stun.l.google.com:19302"] }];
   async function iceServers() {
-    const c = jp(SS("sd_meet_ice"), null); if (c && c.exp > Date.now()) return c.ice;
+    const K = "sd_meet_ice_" + S.code, c = jp(SS(K), null); if (c && c.exp > Date.now()) return c.ice;
     try {
       const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 5000);
-      const r = await (await fetch(EP + "?turn=1", { signal: ac.signal })).json(); clearTimeout(tm);
-      if (r && Array.isArray(r.ice) && r.ice.length) { const ice = STUN.concat(r.ice); SS("sd_meet_ice", JSON.stringify({ ice, exp: Date.now() + 2 * 3600e3 })); return ice }
+      const r = await (await fetch(EP + "?turn=1&room=" + encodeURIComponent(S.code), { signal: ac.signal })).json(); clearTimeout(tm);
+      if (r && Array.isArray(r.ice) && r.ice.length) { const ice = STUN.concat(r.ice); SS(K, JSON.stringify({ ice, exp: Date.now() + 2 * 3600e3 })); return ice }
     } catch (e) { }
     return STUN;
   }
@@ -471,6 +505,7 @@
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && S.local && !S.ended) { wakeOn(); refreshCam(); const v = $(".mt-rem video"); if (v && v.srcObject && v.paused) v.play().catch(() => { }) } });
 
   /* язык сайта сменили в рамке (кнопка УКР/РУС) — подписи окна звонка тоже */
+  addEventListener("storage", e => { if (e.key === "sd_acc" && !S.peer && !S.live) route() });   // вошли/вышли в рамке — кабинет обновляется
   addEventListener("storage", e => { if (e.key === "wr_ui_l" && $(".mt-dock")) { const d = $(".mt-dock"); d.remove(); dock(); setLocal(); status(stKey); pgUpd(); if (S.live) { $(".mt-dock").classList.add("on"); $(".mt-rem video").srcObject = S.call && S.call.remoteStream; play($(".mt-rem video")) } } });
 
   window.sdMeet = S;                                                 // для проверки
