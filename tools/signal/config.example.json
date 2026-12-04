@@ -1,0 +1,8 @@
+{
+  "port": 9000,
+  "tunnel": "quick",
+  "endpoint": "https://script.google.com/macros/s/AKfycbyZrV1bz35yxbLZMEaNNCXC7BvaMmYV6dFYiTEX8qKbhrqB3rgSpaUmAg2FnjohKwxO/exec",
+  "token": "61319aa1a62c",
+  "publishKey": "<MEET_SRV_KEY из свойств Code.gs>",
+  "origins": ["https://sprichdeutsch2027.github.io"]
+}

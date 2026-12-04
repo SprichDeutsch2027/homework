@@ -2,7 +2,8 @@
    meet.html            — кабинет преподавателя (вход учётной записью сайта с ником MEET_HOST в Code.gs v14): комнаты, новая комната, ссылка для ученика.
    meet.html#<код>      — комната. Комнаты хранит сервер; преподаватель ли это — проверяет сервер по входу (act host), остальные — ученики.
                           Ссылка на комнату, которой нет на сервере, — «посилання недійсне»; TURN выдаётся только для существующей комнаты.
-   Видео и звук идут напрямую между двумя браузерами (WebRTC). Чтобы браузеры нашли друг друга — бесплатный сервер PeerJS (0.peerjs.com);
+   Видео и звук идут напрямую между двумя браузерами (WebRTC). Чтобы браузеры нашли друг друга — свой сервер Sprich Signal (адрес — от Code.gs v15)
+   и запасной бесплатный сервер PeerJS (0.peerjs.com);
    STUN — Cloudflare и Google; TURN (если прямой путь закрыт сетью) — от Code.gs v13 (GET ?turn=1 → ключи Cloudflare), без него — только STUN.
    Преподаватель — пир «sprichdeutsch-meet-<код>-t», ученик — «…-s-<случайно>» и сам звонит преподавателю (при обрыве — перезванивает).
    Сайт открыт в рамке #mt-site: по нему можно ходить, звонок не рвётся. По каналу данных: ученик сообщает, какая у него страница,
@@ -99,7 +100,7 @@
   const ico = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
 
   const ui = $("#mt-ui"), frame = $("#mt-site");
-  const S = { code: "", role: "", peer: null, call: null, conn: null, local: null, mic: true, cam: true, facing: "user", live: false, ended: false,
+  const S = { code: "", role: "", srv: "", peers: null, kinds: [], via: "p", peer: null, call: null, conn: null, local: null, mic: true, cam: true, facing: "user", live: false, ended: false,
     rMic: true, rCam: true, sPage: null, dialT: 0, watchT: 0, statT: 0, discAt: 0, busyN: 0, ice: null, wake: null, size: "", pos: null, cams: 0 };
 
   /* ---------- комнаты преподавателя: хранит сервер (Code.gs v14), создаёт только учётная запись из MEET_HOST ---------- */
@@ -172,9 +173,10 @@
     try {
       const a = acc();
       if (a) { const r = await api({ type: "meet", act: "host", tok: a.tok, code: c }); if (n !== routeN) return;
-        if (r && r.ok) { ROOMS = r.rooms || []; if (r.host) { if (!(await deviceMine())) return n === routeN && notMineCard(); if (n !== routeN) return; S.role = "t"; return prejoin() } } }
+        if (r && r.ok) { ROOMS = r.rooms || []; if (r.host) { if (!(await deviceMine())) return n === routeN && notMineCard(); if (n !== routeN) return; S.role = "t"; S.srv = r.srv || ""; return prejoin() } } }
       const g = await getJ("?room=" + encodeURIComponent(c)); if (n !== routeN) return;
       if (!g || !g.room) return card(`<h1><i>!</i>${esc(t("invalid"))}</h1><p class="mt-lead">${esc(t("invalidHow"))}</p>`);
+      S.srv = g.srv || "";                                          // Code.gs v17: адрес своего сервера связи Sprich Signal (нет — только общий)
       S.hostKey = g.key && g.key.x ? await crypto.subtle.importKey("jwk", Object.assign({ ext: true }, g.key), { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]) : null;
       prejoin();
     } catch (e) { if (n !== routeN) return; netErr(route) }
@@ -276,11 +278,16 @@
     } catch (e) { }
     return STUN;
   }
-  function peerOpts() {
+  /* Два сервера знакомства: «o» — свой (Sprich Signal на компьютере преподавателя, адрес даёт Code.gs v15 вместе с комнатой),
+     «p» — общий 0.peerjs.com. Преподаватель ждёт на обоих сразу; ученик звонит через свой, не нашёл там преподавателя — через общий, и так по очереди.
+     Своего нет (выключен, давно молчит) — всё как раньше, только общий. */
+  function peerOpts(k) {
     const o = { config: { iceServers: S.ice || STUN }, debug: 1 };
-    const srv = LS("sd_meet_srv");                                   // только для проверки: свой сервер PeerJS «host:port»
-    if (srv && /^[\w.-]+:\d+$/.test(srv)) { const [h, p] = srv.split(":"); Object.assign(o, { host: h, port: +p, path: "/", secure: location.protocol === "https:" && h !== "localhost" }) }
-    return o;
+    if (k !== "o") { const t = LS("sd_meet_pub"); if (t && /^[\w.-]+:\d+$/.test(t)) { const [h, p] = t.split(":"); Object.assign(o, { host: h, port: +p, path: "/", secure: false }) } return o }   // sd_meet_pub — только для проверки: подмена общего сервера
+    const srv = LS("sd_meet_srv") || S.srv || "";                    // sd_meet_srv — только для проверки: «host:port» или адрес
+    if (!srv) return null;
+    let u; try { u = new URL(/^https?:\/\//.test(srv) ? srv : (location.protocol === "https:" && !/^(localhost|127\.)/.test(srv) ? "https://" : "http://") + srv) } catch (e) { return null }
+    return Object.assign(o, { host: u.hostname, port: +u.port || (u.protocol === "https:" ? 443 : 80), path: "/", secure: u.protocol === "https:" });
   }
 
   /* ---------- вход в звонок ---------- */
@@ -303,20 +310,48 @@
   function start() {
     if (S.ended) return;
     let me = LS("sd_meet_me"); if (!/^[a-z0-9]{6}$/.test(me || "")) { me = newCode().slice(0, 6); LS("sd_meet_me", me) }   // устройство ученика — постоянный номер
-    const id = S.role === "t" ? TID() : PFX + S.code + "-s-" + me;
-    const p = S.peer = new window.Peer(id, peerOpts());
+    S.id = S.role === "t" ? TID() : PFX + S.code + "-s-" + me;
+    S.peers = {}; S.kinds = peerOpts("o") ? ["o", "p"] : ["p"]; S.via = S.kinds[0]; S.oFail = 0;
+    S.kinds.forEach(mkPeer);
     status(S.role === "t" ? "waitT" : "connecting");
-    p.on("open", () => { S.busyN = 0; if (S.role === "s") dial(); else if (!S.live) status("waitT") });
+  }
+  const openPeers = () => (S.kinds || []).map(k => S.peers && S.peers[k]).filter(p => p && p.open && !p.destroyed);
+  function mkPeer(k) {
+    if (S.ended || !S.peers || (S.peers[k] && !S.peers[k].destroyed)) return;
+    const opts = peerOpts(k); if (!opts) return;
+    const p = S.peers[k] = new window.Peer(S.id, opts);
+    if (!S.peer || S.peer.destroyed) S.peer = p;
+    const mine = () => S.peers && S.peers[k] === p && !S.ended;
+    const drop = (ms) => { if (S.peers[k] === p) delete S.peers[k]; try { p.destroy() } catch (e) { } if (S.peer === p) S.peer = openPeers()[0] || Object.values(S.peers)[0] || null;
+      if (ms) setTimeout(() => { if (S.peers && !S.ended) mkPeer(k) }, ms) };
+    p.on("open", () => { if (!mine()) return; S.busyN = 0; if (k === "o") S.oFail = 0;
+      if (S.role !== "s") { if (!S.live) status("waitT"); return }
+      if (S.live) return;
+      if (k === S.via) { clearTimeout(S.fbT); dial(); return }
+      const v = S.peers[S.via]; if (v && v.open) return;              // уже звоним через свой
+      clearTimeout(S.fbT);                                            // свой ещё не ответил — ждём его 4 с, потом через этот
+      S.fbT = setTimeout(() => { const w = S.peers && S.peers[S.via]; if (!S.live && !S.ended && !(w && w.open) && mine()) { S.via = k; dial() } }, 4000) });
     p.on("call", c => { if (S.role !== "t") return c.close(); incoming("call", c) });
     p.on("connection", d => { if (S.role !== "t") return; incoming("conn", d) });
-    p.on("disconnected", () => { if (!S.ended && p === S.peer && !p.destroyed) setTimeout(() => { try { if (p === S.peer && p.disconnected && !p.destroyed) p.reconnect() } catch (e) { } }, 2000) });
+    p.on("disconnected", () => { if (mine() && !p.destroyed) setTimeout(() => { try { if (mine() && p.disconnected && !p.destroyed) p.reconnect() } catch (e) { } }, 2000) });
     p.on("error", e => {
-      if (p !== S.peer || S.ended) return; const ty = e && e.type;
-      if (ty === "peer-unavailable") { if (!S.live) status("waitS"); clearTimeout(S.dialT); S.dialT = setTimeout(dial, 3000); return }
+      if (!mine()) return; const ty = e && e.type;
+      if (ty === "peer-unavailable") {                               // через этот сервер преподавателя нет — в следующий раз через другой
+        if (S.role !== "s") return;
+        if (!S.live) status("waitS");
+        const other = S.kinds.find(x => x !== k && S.peers[x] && S.peers[x].open);
+        if (other) S.via = other;
+        clearTimeout(S.dialT); S.dialT = setTimeout(dial, other ? 1500 : 3000); return }
       if (ty === "unavailable-id") {                                 // прежняя вкладка преподавателя ещё «держит» комнату — подождём
         if (++S.busyN > 6) { stopPeer(); return card(`<h1><i>!</i>${esc(roomLabel(S.code))}</h1><p class="mt-lead">${esc(t("busy"))}</p><button class="mt-big" data-a="r">${esc(t("retry"))}</button>`).onclick = e2 => { if (e2.target.closest("[data-a]")) { ui.innerHTML = ""; dock(); setLocal(); S.busyN = 0; start() } } }
-        stopPeer(); setTimeout(start, 2500); return }
-      if (/network|server-error|socket-error|socket-closed/.test(ty || "")) { if (!S.live) status("noSrv"); stopPeer(); setTimeout(start, 4000); return }
+        drop(2500); return }
+      if (/network|server-error|socket-error|socket-closed/.test(ty || "")) {
+        if (k === "o" && ++S.oFail > 3) { drop(0); S.kinds = S.kinds.filter(x => x !== "o"); S.via = "p"; mkPeer("p"); if (S.role === "s" && !S.live) dial(); return }   // свой сервер молчит — дальше только общий
+        drop(k === "o" ? 6000 : 4000);
+        if (S.via === k) { const o2 = openPeers()[0]; if (o2) S.via = S.kinds.find(x => S.peers[x] === o2) }
+        if (!openPeers().length && !S.live) status("noSrv");
+        if (S.role === "s" && !S.live && openPeers().length) { clearTimeout(S.dialT); S.dialT = setTimeout(dial, 500) }
+        return }
     });
   }
   /* В урок входит одно устройство ученика — то, что пришло первым (номер — sessionStorage sd_meet_lock_<код>). Другое устройство —
@@ -342,17 +377,19 @@
       if (b.dataset.k === "1") { SS("sd_meet_lock_" + S.code, P.peer); if (P.conn) takeConn(P.conn); if (P.call) takeCall(P.call) }
       else { S.deny.add(P.peer); P.call && denyX(P.call); P.conn && denyX(P.conn) } };
   }
-  function stopPeer() { const p = S.peer; S.peer = null; if (p) try { p.destroy() } catch (e) { } }
+  function stopPeer() { const a = S.peers; S.peers = null; S.peer = null; clearTimeout(S.fbT); if (a) Object.values(a).forEach(p => { try { p.destroy() } catch (e) { } }) }
   function dial() {
     clearTimeout(S.dialT);
-    if (S.ended || S.role !== "s" || !S.peer || S.peer.destroyed) return;
-    if (S.peer.disconnected) { S.dialT = setTimeout(dial, 2000); return }
+    if (S.ended || S.role !== "s" || !S.peers) return;
+    const P = (S.peers[S.via] && S.peers[S.via].open && !S.peers[S.via].destroyed) ? S.peers[S.via] : openPeers()[0];
+    if (!P) { S.dialT = setTimeout(dial, 2000); return }
+    S.via = S.kinds.find(x => S.peers[x] === P) || S.via;
     if (S.call && S.live) return;
     if (S.call) { const o = S.call; S.call = null; try { o.close() } catch (e) { } }
     if (S.conn) { const o = S.conn; S.conn = null; try { o.close() } catch (e) { } }
-    const c = S.call = S.peer.call(TID(), S.local); if (!c) { S.dialT = setTimeout(dial, 3000); return }
+    const c = S.call = P.call(TID(), S.local); if (!c) { S.dialT = setTimeout(dial, 3000); return }
     wireCall(c);
-    S.conn = S.peer.connect(TID(), { reliable: true }); if (S.conn) wireConn(S.conn);
+    S.conn = P.connect(TID(), { reliable: true }); if (S.conn) wireConn(S.conn);
     S.dialT = setTimeout(() => { if (!S.live && S.call === c) dial() }, 15000);      // не соединилось за 15 с — заново
   }
 
