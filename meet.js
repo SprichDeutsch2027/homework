@@ -35,7 +35,10 @@
       notHost: "Акаунт «{n}» не може створювати кімнати. Якщо ти учень — відкрий посилання, яке надіслав викладач.",
       relogin: "Вхід застарів — увійдіть ще раз.", noNew: "Не вдалося створити кімнату — спробуйте ще раз.",
       once: "На один урок — після уроку посилання перестане діяти", myRooms: "До моїх кімнат", onceTill: "Одноразова · діє до {t}", onceGone: "Кімнату видалено — посилання більше не діє.",
-      knock: "Ще хтось хоче увійти в урок з іншого пристрою.", letIn: "Пустити", noIn: "Ні", denied: "Викладач не пустив цей пристрій в урок.",
+      knock: "Ще хтось хоче увійти в урок з іншого пристрою.",
+      verifying: "Перевіряємо, що це викладач…", fake: "Це не викладач — з'єднання розірвано.", fakeHow: "Хтось намагався видати себе за викладача. Напиши викладачу.",
+      notMine: "Вести уроки можна лише з вашого комп'ютера, а цей пристрій не зареєстрований. Відкрийте кабінет на своєму комп'ютері.",
+      notMineHow: "Змінили комп'ютер або очистили браузер? Видаліть властивість MEET_KEY у налаштуваннях скрипта — і відкрийте кабінет на новому комп'ютері.", letIn: "Пустити", noIn: "Ні", denied: "Викладач не пустив цей пристрій в урок.",
       tRoom: "Кімната", tLead: "Надішліть учневі це посилання. Воно постійне — можна користуватися щоразу.",
       share: "📤 Надіслати", copied: "Посилання скопійовано", startLesson: "Почати урок",
       sTitle: "Урок з викладачем", sLead: "Натисни кнопку — увімкнуться камера й мікрофон, і ти побачиш викладача просто тут, поверх уроку.",
@@ -63,7 +66,10 @@
       notHost: "Аккаунт «{n}» не может создавать комнаты. Если ты ученик — открой ссылку, которую прислал преподаватель.",
       relogin: "Вход устарел — войдите ещё раз.", noNew: "Не удалось создать комнату — попробуйте ещё раз.",
       once: "На один урок — после урока ссылка перестанет работать", myRooms: "К моим комнатам", onceTill: "Одноразовая · действует до {t}", onceGone: "Комната удалена — ссылка больше не работает.",
-      knock: "Кто-то ещё хочет войти в урок с другого устройства.", letIn: "Пустить", noIn: "Нет", denied: "Преподаватель не пустил это устройство в урок.",
+      knock: "Кто-то ещё хочет войти в урок с другого устройства.",
+      verifying: "Проверяем, что это преподаватель…", fake: "Это не преподаватель — соединение разорвано.", fakeHow: "Кто-то пытался выдать себя за преподавателя. Напиши преподавателю.",
+      notMine: "Вести уроки можно только с вашего компьютера, а это устройство не зарегистрировано. Откройте кабинет на своём компьютере.",
+      notMineHow: "Сменили компьютер или очистили браузер? Удалите свойство MEET_KEY в настройках скрипта — и откройте кабинет на новом компьютере.", letIn: "Пустить", noIn: "Нет", denied: "Преподаватель не пустил это устройство в урок.",
       tRoom: "Комната", tLead: "Отправьте ученику эту ссылку. Она постоянная — можно пользоваться каждый раз.",
       share: "📤 Отправить", copied: "Ссылка скопирована", startLesson: "Начать урок",
       sTitle: "Урок с преподавателем", sLead: "Нажми кнопку — включатся камера и микрофон, и ты увидишь преподавателя прямо здесь, поверх урока.",
@@ -107,6 +113,35 @@
   let ROOMS = [];
   const hhmm = ms => new Date(ms).toLocaleTimeString(lang() === "ru" ? "ru-RU" : "uk-UA", { hour: "2-digit", minute: "2-digit" });
   const roomOf = c => ROOMS.find(x => x.c === c) || null;
+
+  /* ---------- компьютер преподавателя (Code.gs v16) ----------
+     Браузер преподавателя один раз создаёт пару ключей ECDSA P-256: закрытый — в IndexedDB, его нельзя вынуть (extractable: false),
+     открытый — на сервер (MEET_KEY, записывается только первый). Ученик в начале урока шлёт случайное число, преподаватель подписывает
+     «код|число|отпечаток DTLS видео|отпечаток DTLS канала данных» — ученик проверяет подпись открытым ключом с сервера и что отпечатки — его собеседника.
+     Пока проверки нет, ученик ничего не отправляет (камера и микрофон выключены) и не видит/не слышит собеседника. */
+  const enc = s => new TextEncoder().encode(s);
+  const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+  const unb64 = s => Uint8Array.from(atob(s), ch => ch.charCodeAt(0));
+  const fpOf = d => { const m = d && d.sdp && d.sdp.match(/a=fingerprint:\S+ ([0-9A-Fa-f:]+)/); return m ? m[1].toUpperCase() : "" };
+  function idb(mode, fn) { return new Promise((res, rej) => { const r = indexedDB.open("sprich-meet", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("k"); r.onerror = () => rej(r.error);
+    r.onsuccess = () => { const tx = r.result.transaction("k", mode), q = fn(tx.objectStore("k")); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error) } }) }
+  async function devKey() {
+    let k = await idb("readonly", st => st.get("host")).catch(() => null);
+    if (k && k.priv && k.jwk) return k;
+    const kp = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, false, ["sign", "verify"]);
+    const j = await crypto.subtle.exportKey("jwk", kp.publicKey);
+    k = { priv: kp.privateKey, jwk: { kty: "EC", crv: "P-256", x: j.x, y: j.y } };
+    await idb("readwrite", st => st.put(k, "host"));
+    return k;
+  }
+  async function deviceMine() {                                     // этот компьютер — тот, что записан на сервере?
+    const k = await devKey(); if (SS("sd_meet_mine") === k.jwk.x) return true;
+    const r = await api({ type: "meet", act: "key", tok: acc().tok, jwk: k.jwk });
+    if (r && r.ok && r.mine) { SS("sd_meet_mine", k.jwk.x); return true }
+    return false;
+  }
+  const notMineCard = () => card(`<h1><i>!</i>${esc(t("title"))}</h1><p class="mt-lead">${esc(t("notMine"))}</p><p class="mt-note">${esc(t("notMineHow"))}</p>`);
   const roomUrl = c => location.origin + BASE + "meet.html#" + c;
   const roomLabel = c => { const r = ROOMS.find(x => x.c === c); return r && r.lb ? r.lb : t("room") + " " + c.slice(0, 4).toUpperCase() };
 
@@ -118,7 +153,7 @@
   let lastPg = "";
   function pgTick() {
     const p = framePath(); if (!p || p === "about:blank") return;
-    if (p !== lastPg) { lastPg = p; SS("sd_meet_page", p); if (S.role === "s") send({ t: "pg", u: p, ti: frameTitle() }) }
+    if (p !== lastPg) { lastPg = p; SS("sd_meet_page", p); if (S.role === "s" && S.verified) send({ t: "pg", u: p, ti: frameTitle() }) }
   }
   frame.addEventListener("load", () => { lastPg = ""; pgTick(); setTimeout(pgTick, 600) });   // заголовок страницы появляется чуть позже
   setInterval(pgTick, 1000);
@@ -137,9 +172,10 @@
     try {
       const a = acc();
       if (a) { const r = await api({ type: "meet", act: "host", tok: a.tok, code: c }); if (n !== routeN) return;
-        if (r && r.ok) { ROOMS = r.rooms || []; if (r.host) { S.role = "t"; return prejoin() } } }
+        if (r && r.ok) { ROOMS = r.rooms || []; if (r.host) { if (!(await deviceMine())) return n === routeN && notMineCard(); if (n !== routeN) return; S.role = "t"; return prejoin() } } }
       const g = await getJ("?room=" + encodeURIComponent(c)); if (n !== routeN) return;
       if (!g || !g.room) return card(`<h1><i>!</i>${esc(t("invalid"))}</h1><p class="mt-lead">${esc(t("invalidHow"))}</p>`);
+      S.hostKey = g.key && g.key.x ? await crypto.subtle.importKey("jwk", Object.assign({ ext: true }, g.key), { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]) : null;
       prejoin();
     } catch (e) { if (n !== routeN) return; netErr(route) }
   }
@@ -187,6 +223,8 @@
     if (!r || !r.ok) return wire(card(`<h1><i>▶</i>${esc(t("title"))}</h1><p class="mt-lead">${esc((r && r.err === "session" ? t("relogin") : t("notHost")).replace("{n}", a.nick))}</p>
       ${r && r.err === "session" ? `<button class="mt-big" data-a="login">${esc(t("loginT"))}</button>` : ""}${codeBox()}`));
     ROOMS = r.rooms || [];
+    let mine = false; try { mine = await deviceMine() } catch (e) { } if (n !== routeN) return;
+    if (!mine) return notMineCard();
     const R = ROOMS.slice().sort((x, y) => (y.at || 0) - (x.at || 0));
     wire(card(`<h1><i>▶</i>${esc(t("title"))}</h1><p class="mt-lead">${esc(t("lead"))}</p>
       ${R.length ? `<h2>${esc(t("rooms"))}</h2><ul class="mt-rooms">${R.map(x => `<li data-c="${x.c}"><b>${esc(x.lb || t("noLabel"))}<small>${x.exp ? "⏱ " + esc(t("onceTill").replace("{t}", hhmm(x.exp))) : x.c}</small></b>
@@ -255,6 +293,7 @@
         : `<p class="mt-note mt-err">${esc(t("noCamMic"))}</p>`);
     }
     countCams();
+    S.verified = false; S.chal = ""; sendOn(S.role !== "s");          // ученик ничего не передаёт, пока не убедится, что на связи преподаватель
     S.ice = await iceServers();
     ui.innerHTML = ""; dock(); setLocal();
     wakeOn();
@@ -319,7 +358,9 @@
 
   /* ---------- звонок ---------- */
   function wireCall(c) {
-    c.on("stream", rs => { if (S.call !== c) return; const v = $(".mt-rem video"); if (v.srcObject !== rs) { v.srcObject = rs; play(v) } live(true) });
+    c.on("stream", rs => { if (S.call !== c) return; const v = $(".mt-rem video");
+      if (S.role === "s" && !S.verified) { v.muted = true; v.style.visibility = "hidden" }               // до проверки — ни звука, ни картинки
+      if (v.srcObject !== rs) { v.srcObject = rs; play(v) } live(true); tryVerify() });
     c.on("close", () => { if (S.call === c) lost() });
     c.on("error", () => { if (S.call === c) lost() });
     clearInterval(S.watchT); S.discAt = 0;
@@ -336,8 +377,37 @@
     try { const s = c.peerConnection.getSenders().find(x => x.track && x.track.kind === "video"); if (!s) return;
       const p = s.getParameters(); if (!p.encodings || !p.encodings.length) p.encodings = [{}]; p.encodings[0].maxBitrate = 700000; s.setParameters(p).catch(() => { }) } catch (e) { }
   }
+  /* ученик: собеседник — точно преподаватель? */
+  const canSend = () => S.role !== "s" || !!S.verified;
+  function sendOn(on) { if (!S.local) return; S.local.getAudioTracks().forEach(x => x.enabled = on && S.mic); S.local.getVideoTracks().forEach(x => x.enabled = on && S.cam) }
+  function tryVerify() {
+    if (S.role !== "s" || S.verified || S.chal || !S.call || !S.call.remoteStream || !S.conn || !S.conn.open) return;
+    if (!S.hostKey) return trusted();                                  // ключа на сервере ещё нет — проверять нечем
+    const a = new Uint8Array(16); crypto.getRandomValues(a); S.chal = [...a].map(x => x.toString(16).padStart(2, "0")).join("");
+    send({ t: "chal", n: S.chal }); status("verifying");
+    clearTimeout(S.verT); S.verT = setTimeout(() => { if (!S.verified) fake() }, 15000);
+  }
+  async function checkSig(m) {
+    if (S.role !== "s" || !S.chal || m.n !== S.chal) return;
+    let ok = false;
+    try { ok = m.fm === fpOf(S.call.peerConnection.remoteDescription) && m.fd === fpOf(S.conn.peerConnection.remoteDescription) &&
+      await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, S.hostKey, unb64(m.s), enc([S.code, m.n, m.fm, m.fd].join("|"))) } catch (e) { ok = false }
+    ok ? trusted() : fake();
+  }
+  function trusted() {
+    clearTimeout(S.verT); S.verified = true; sendOn(true); status(""); sendState();
+    const v = $(".mt-rem video"); if (v) { v.muted = false; v.style.visibility = ""; play(v) }
+    lastPg = ""; pgTick(); tagUpd();
+  }
+  function fake() { S.chal = ""; over(t("fake"), t("fakeHow")) }
+  async function signChal(n, tries) {                                // преподаватель подписывает вызов своим закрытым ключом
+    const fm = fpOf(S.call && S.call.peerConnection && S.call.peerConnection.localDescription), fd = fpOf(S.conn && S.conn.peerConnection && S.conn.peerConnection.localDescription);
+    if (!fm || !fd) { if ((tries || 0) < 20) setTimeout(() => signChal(n, (tries || 0) + 1), 500); return }
+    try { const k = await devKey(); const sig = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, k.priv, enc([S.code, n, fm, fd].join("|")));
+      send({ t: "sig", n, fm, fd, s: b64(sig) }) } catch (e) { }
+  }
   function live(on) {
-    if (on && !S.live) { S.live = true; status(""); sendState(); statsOn(); $(".mt-dock").classList.add("on") }
+    if (on && !S.live) { S.live = true; status(S.role === "s" && !S.verified ? "verifying" : ""); sendState(); statsOn(); $(".mt-dock").classList.add("on"); tryVerify() }
     if (!on) { S.live = false; clearInterval(S.statT) }
     dot();
   }
@@ -346,6 +416,7 @@
     const c = S.call; S.call = null; if (c) try { c.close() } catch (e) { }
     if (S.conn) { const d = S.conn; S.conn = null; try { d.close() } catch (e) { } }
     clearInterval(S.watchT); live(false); const v = $(".mt-rem video"); if (v) v.srcObject = null;
+    if (S.role === "s") { S.verified = false; S.chal = ""; clearTimeout(S.verT); sendOn(false) }
     S.rCam = true; S.rMic = true; tagUpd();
     status(S.role === "s" ? "lost" : "waitT"); if (S.role === "t") warn("");
     if (S.role === "s") { clearTimeout(S.dialT); S.dialT = setTimeout(dial, 1500) }
@@ -358,7 +429,7 @@
 
   /* ---------- канал данных ---------- */
   function wireConn(d) {
-    d.on("open", () => { if (S.conn !== d) return; sendState(); if (S.role === "s") { lastPg = ""; pgTick() } });
+    d.on("open", () => { if (S.conn !== d) return; sendState(); if (S.role === "s") { if (S.verified) { lastPg = ""; pgTick() } else tryVerify() } });
     d.on("data", m => { if (S.conn === d) onMsg(m) });
     d.on("close", () => { if (S.conn === d) S.conn = null });
     d.on("error", () => { });
@@ -367,6 +438,9 @@
   const sendState = () => send({ t: "st", mic: S.mic, cam: S.cam });
   function onMsg(m) {
     if (!m || typeof m !== "object") return;
+    if (m.t === "chal" && S.role === "t") return signChal(String(m.n || "").slice(0, 64));
+    if (m.t === "sig") return checkSig(m);
+    if (S.role === "s" && !S.verified && m.t !== "deny" && m.t !== "bye") return;      // пока не проверили — ничего не слушаем
     if (m.t === "st") { S.rMic = m.mic !== false; S.rCam = m.cam !== false; tagUpd() }
     else if (m.t === "pg" && S.role === "t") { S.sPage = { u: String(m.u || ""), ti: String(m.ti || "").slice(0, 120) }; pgUpd() }
     else if (m.t === "go" && S.role === "s") { const x = okPath(m.u); if (x) { frameGo(x.href); toast(t("opened")) } }
@@ -406,8 +480,8 @@
     if (T_) $(".mt-pg b", d).onclick = () => act("follow");
   }
   function act(a) {
-    if (a === "mic") { S.mic = !S.mic; S.local.getAudioTracks().forEach(x => x.enabled = S.mic); btnUpd(); sendState() }
-    else if (a === "cam") { S.cam = !S.cam; S.local.getVideoTracks().forEach(x => x.enabled = S.cam); btnUpd(); sendState(); setLocal() }
+    if (a === "mic") { S.mic = !S.mic; S.local.getAudioTracks().forEach(x => x.enabled = S.mic && canSend()); btnUpd(); sendState() }
+    else if (a === "cam") { S.cam = !S.cam; S.local.getVideoTracks().forEach(x => x.enabled = S.cam && canSend()); btnUpd(); sendState(); setLocal() }
     else if (a === "flip") flip();
     else if (a === "size") { S.size = { s: "m", m: "l", l: "s" }[S.size] || "m"; LS("sd_meet_size", S.size); sizeUpd() }
     else if (a === "mini") { $(".mt-dock").classList.add("mini"); place() }
@@ -433,7 +507,7 @@
   async function flip() {
     const f = S.facing === "user" ? "environment" : "user";
     let s; try { s = await navigator.mediaDevices.getUserMedia({ video: Object.assign(VID(f), { facingMode: { exact: f } }) }) } catch (e) { try { s = await navigator.mediaDevices.getUserMedia({ video: VID(f) }) } catch (e2) { return } }
-    const nt = s.getVideoTracks()[0]; if (!nt) return;
+    const nt = s.getVideoTracks()[0]; if (!nt) return; nt.enabled = S.cam && canSend();
     S.local.getVideoTracks().forEach(x => { x.stop(); S.local.removeTrack(x) }); S.local.addTrack(nt); S.facing = f;
     try { const snd = S.call && S.call.peerConnection && S.call.peerConnection.getSenders().find(x => x.track === null || (x.track && x.track.kind === "video")); if (snd) await snd.replaceTrack(nt) } catch (e) { }
     const v = $(".mt-me video"); v.srcObject = null; v.srcObject = S.local; v.play().catch(() => { }); setLocal();
@@ -441,15 +515,15 @@
   async function refreshCam() {                                      // iPhone: после ухода в другое приложение камера может «умереть» — берём заново
     const vt = S.local && S.local.getVideoTracks()[0];
     if (!vt || vt.readyState !== "ended" || !S.cam) return;
-    try { const s = await navigator.mediaDevices.getUserMedia({ video: VID(S.facing) }), nt = s.getVideoTracks()[0];
+    try { const s = await navigator.mediaDevices.getUserMedia({ video: VID(S.facing) }), nt = s.getVideoTracks()[0]; nt.enabled = S.cam && canSend();
       S.local.removeTrack(vt); S.local.addTrack(nt);
       const snd = S.call && S.call.peerConnection && S.call.peerConnection.getSenders().find(x => x.track === vt || (x.track && x.track.kind === "video")); if (snd) await snd.replaceTrack(nt);
       setLocal() } catch (e) { }
   }
   function tagUpd() {
     const d = $(".mt-dock"); if (!d) return; const T_ = S.role === "t";
-    d.querySelector(".mt-tag").textContent = (T_ ? t("student") : t("teacher")) + (S.rMic ? "" : " 🔇");
-    d.querySelector(".mt-ph").hidden = S.live && S.rCam;
+    d.querySelector(".mt-tag").textContent = (T_ ? t("student") : t("teacher") + (S.verified ? " ✓" : "")) + (S.rMic ? "" : " 🔇");
+    d.querySelector(".mt-ph").hidden = S.live && S.rCam && canSend();
     const stx = d.querySelector(".mt-stx"); if (S.live && !S.rCam) { stx.textContent = t("camOff"); d.querySelector(".mt-spin").hidden = true }
   }
   let stKey = "";
