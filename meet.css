@@ -128,3 +128,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mt-dock.split .mt-metag{display:block}
 .mt-dock.mini .mt-rem{display:block!important;overflow:hidden!important;background:#2A3150!important;border-radius:50%!important}
 .mt-dock.mini .mt-them{position:absolute!important;inset:0}
+/* «Вести учня за собою» (04.12) */
+.mt-pg .mt-lead{display:flex;gap:6px;align-items:flex-start;margin-top:6px;font-size:12px;line-height:1.3;color:var(--ink);cursor:pointer}
+.mt-pg .mt-lead input{margin-top:1px}

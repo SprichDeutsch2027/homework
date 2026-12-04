@@ -1,29 +1,42 @@
 /* 📌 Помітки на полях уроку — mn.js (HANDOFF §46). Кнопка в шапці (.sb-mn) — у site.css. */
+@font-face{font-family:"SD Caveat";font-style:normal;font-weight:400;font-display:swap;src:url(words/fonts/caveat-cyrillic-ext-400-normal.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:"SD Caveat";font-style:normal;font-weight:400;font-display:swap;src:url(words/fonts/caveat-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"SD Caveat";font-style:normal;font-weight:400;font-display:swap;src:url(words/fonts/caveat-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"SD Caveat";font-style:normal;font-weight:400;font-display:swap;src:url(words/fonts/caveat-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 .smn-layer{position:absolute;left:0;top:0;width:0;height:0;z-index:40}
 html.sd-mn-shift .page{margin-left:var(--mn-ml)!important;margin-right:var(--mn-mr)!important}
 .smn-g{position:absolute;display:grid;gap:8px}
-.smn-c{position:relative;box-sizing:border-box;--mc:#0E9F78;background:#FFF9DC;border-left:4px solid var(--mc);border-radius:4px 14px 12px 6px/6px 10px 14px 4px;
-  box-shadow:0 1px 0 rgba(28,34,56,.05),0 8px 20px -12px rgba(28,34,56,.45);padding:7px 10px 8px 11px;font:14px/1.42 Onest,system-ui,sans-serif;color:#1C2238;text-align:left}
-.smn-c.bt{--mc:#D23F57;background:#FFF3F5}
+/* 04.12: мелок і пропис — як малюнки уроку: неровні кольорові лінії (фільтр #smn-crayon у шарі), текст — Caveat */
+.smn-c{position:relative;box-sizing:border-box;--mc:#13A07A;--ink:#0D6B52;background:rgba(243,255,249,.9);border-radius:12px 18px 14px 16px/16px 12px 18px 12px;
+  box-shadow:0 8px 18px -13px rgba(28,34,56,.5);padding:7px 12px 9px 13px;font:14px/1.42 Onest,system-ui,sans-serif;color:#1C2238;text-align:left}
+.smn-c::before{content:"";position:absolute;inset:-1px;border:2.6px solid var(--mc);border-radius:inherit;filter:url(#smn-crayon);opacity:.9;pointer-events:none}
+.smn-c::after{content:"";position:absolute;inset:4px -3px -3px 4px;border:1.6px solid var(--mc);border-radius:16px 10px 17px 11px/10px 16px 11px 17px;filter:url(#smn-crayon);opacity:.38;pointer-events:none}
+.smn-c.bt{--mc:#E0475E;--ink:#A82239;background:rgba(255,246,248,.92)}
+.smn-defs{position:absolute;width:0;height:0;overflow:hidden}
 .smn-c:focus-visible{outline:2px dashed var(--mc);outline-offset:2px}
-.smn-h{display:flex;align-items:center;gap:6px;font-size:12px;color:#6A7187;margin-bottom:2px}
+.smn-h{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#6A7187;margin-bottom:0;position:relative;z-index:1}
+.smn-c.mine .smn-h{cursor:grab}
 .smn-h b{color:var(--mc);font-weight:700}
 .smn-sp{flex:1}
 .smn-h button{border:0;background:none;cursor:pointer;padding:1px 3px;font-size:13px;line-height:1;opacity:0;transition:opacity .15s;border-radius:6px}
 .smn-c:hover .smn-h button,.smn-c:focus-within .smn-h button{opacity:.8}
 .smn-h button:hover{background:rgba(28,34,56,.07)}
 @media(hover:none){.smn-h button{opacity:.65}}
-.smn-t{white-space:pre-wrap;overflow-wrap:anywhere}
-.smn-tr{margin-top:3px;font-size:13px;color:#5E6680}
+.smn-t{white-space:pre-wrap;overflow-wrap:anywhere;font:400 22px/1.12 "SD Caveat","Caveat",cursive;color:var(--ink);position:relative;z-index:1}
+.smn-tr{margin-top:3px;font-size:12.5px;color:#5E6680;position:relative;z-index:1}
 .smn-tr:empty{display:none}
 .smn-tr div::before{content:"→ ";color:var(--mc)}
 .smn-tr i{font-style:normal;color:#9097AB}
 .smn-tr i::after{content:" —"}
-.smn-ln{position:absolute;height:0;border-top:1.5px dashed rgba(14,159,120,.45);pointer-events:none}
-.smn-ln.bt{border-color:rgba(210,63,87,.45)}
+.smn-ln{position:absolute;height:0;border-top:2.4px solid rgba(19,160,122,.6);filter:url(#smn-crayon);pointer-events:none}
+.smn-ln.bt{border-color:rgba(224,71,94,.6)}
+/* вільна помітка — там, де написали (трохи навскіс, поверх вправи) */
+.smn-free{position:absolute;z-index:42;transform:rotate(var(--tilt,0deg));transform-origin:20% 30%}
+.smn-free.smn-drag,.smn-g.smn-drag{z-index:60;opacity:.92;transform:rotate(0deg) scale(1.02);cursor:grabbing}
 .smn-hl{outline:2px dashed rgba(115,87,246,.55)!important;outline-offset:3px;border-radius:6px}
 /* редагування */
-.smn-ed textarea{display:block;width:100%;box-sizing:border-box;min-height:58px;max-height:40vh;border:1.5px solid #D6DAE6;border-radius:10px;padding:7px 9px;font:14px/1.42 Onest,system-ui,sans-serif;color:#1C2238;background:#fff;resize:none}
+.smn-ed textarea{display:block;width:100%;box-sizing:border-box;min-height:58px;max-height:40vh;border:1.5px solid #D6DAE6;border-radius:10px;padding:6px 9px;font:400 22px/1.15 "SD Caveat","Caveat",cursive;color:var(--ink);background:rgba(255,255,255,.85);resize:none;position:relative;z-index:1}
+.smn-ed .smn-row,.smn-ed .smn-tr{position:relative;z-index:1}
 .smn-ed textarea:focus{outline:none;border-color:var(--mc)}
 .smn-row{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}
 .smn-b{display:inline-flex;align-items:center;gap:4px;border:1.5px solid #C3C8D6;background:#fff;color:#1C2238;border-radius:999px;padding:5px 12px;font:600 13px/1.2 Onest,system-ui,sans-serif;cursor:pointer;text-decoration:none}

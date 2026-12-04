@@ -440,6 +440,7 @@
   const hideBar = () => { bar.hidden = true };
   function onSel() {
     if (!pan.hidden) return;
+    if (window.siteInMeetCall && window.siteInMeetCall()) return hideBar();       // во время звонка Sprich Meet выделение — мелок (meet.js)
     const sel = getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount) return hideBar();
     const raw = String(sel).trim(), words = raw.match(/[A-Za-zÄÖÜäöüß']+/g) || [];
     if (words.length < 2 || (raw.match(CYR) || []).length > raw.length * .3) return hideBar();

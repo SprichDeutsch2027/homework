@@ -39,7 +39,7 @@
   fetch(BASE + LESSON + "meta.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(m => { META = m; if (m && /english/i.test((m.stufe || "") + " " + (m.title || ""))) TL = "en" }).catch(() => { });
 
   const T = {
-    uk: { btn: "Помітки", title: "Помітки на полях", add: "＋ Нова помітка", pick: "Торкнись рядка чи вправи, до якої помітка (Esc — скасувати)", plus: "Помітка до цього рядка",
+    uk: { btn: "Помітки", title: "Помітки на полях", add: "＋ Нова помітка", pick: "Клацни там, де писати помітку — біля рядка чи на вправі (Esc — скасувати)", drag: "Потягни, щоб перенести", plus: "Помітка до цього рядка",
       ph: "Помітка… Рядки мовою уроку перекладу сам", save: "Зберегти", cancel: "Скасувати", edit: "Змінити", del: "Видалити", more: "＋ Ще помітка",
       me: "Я", teacher: "Викладач", student: "Учень", hide: "🙈 Сховати помітки", show: "👁 Показати помітки",
       file: "⬇ Зберегти на комп'ютер", share: "📤 Переслати", shareAny: "📱 Поділитися…", copy: "📋 Копіювати", mail: "✉️ Пошта", copied: "✓ Скопійовано", noCopy: "Не вдалося скопіювати",
@@ -52,7 +52,7 @@
       none: "Поки порожньо. Наведи на рядок — праворуч з'явиться ＋.", noneTouch: "Поки порожньо. Натисни «＋ Нова помітка» і торкнись рядка.",
       n: n => `${n} ${n % 10 === 1 && n % 100 !== 11 ? "помітка" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "помітки" : "поміток"}`,
       head: "📌 Помітки до уроку", part: "Частина", whole: "до всієї вправи", long: "Задовго: до 2000 знаків", fileName: "Помітки", saved: "✓ Файл збережено", sure: "Точно?" },
-    ru: { btn: "Пометки", title: "Пометки на полях", add: "＋ Новая пометка", pick: "Коснись строки или упражнения, к которому пометка (Esc — отмена)", plus: "Пометка к этой строке",
+    ru: { btn: "Пометки", title: "Пометки на полях", add: "＋ Новая пометка", pick: "Щёлкни там, где писать пометку — у строки или на упражнении (Esc — отмена)", drag: "Потяни, чтобы перенести", plus: "Пометка к этой строке",
       ph: "Пометка… Строки на языке урока переведу сам", save: "Сохранить", cancel: "Отмена", edit: "Изменить", del: "Удалить", more: "＋ Ещё пометка",
       me: "Я", teacher: "Преподаватель", student: "Ученик", hide: "🙈 Скрыть пометки", show: "👁 Показать пометки",
       file: "⬇ Сохранить на компьютер", share: "📤 Переслать", shareAny: "📱 Поделиться…", copy: "📋 Копировать", mail: "✉️ Почта", copied: "✓ Скопировано", noCopy: "Не удалось скопировать",
@@ -83,6 +83,7 @@
     const o = { id: it.id, by: it.by === "t" ? "t" : "s", dev: clip(it.dev, 20).replace(/[^\w-]/g, ""), who: clip(it.who, 30), t: clip(it.t, MAXT),
       at: +it.at || Date.now(), a: { i: Math.max(0, Math.min(999, +a.i | 0)), j: Math.max(-1, Math.min(999, a.j == null ? -1 : +a.j | 0)), h: clip(a.h, 12).replace(/[^a-z0-9]/g, ""), q: clip(a.q, 100) } };
     if (+it.ed) o.ed = +it.ed; if (it.x) o.x = 1;
+    if (a.x != null && a.y != null && isFinite(+a.x) && isFinite(+a.y)) { o.a.x = Math.round(Math.max(-600, Math.min(1600, +a.x))); o.a.y = Math.round(Math.max(-400, Math.min(6000, +a.y))) }   // 04.12: место, где написали (от левого верхнего угла строки)
     return o;
   }
   /* злити список b у сховище k: новіше (ed / at) перемагає; повертає {ch — у нас змінилося, lack — у них чогось немає} */
@@ -187,6 +188,10 @@
   }
 
   /* ---------- малювання ---------- */
+  /* мелок: фільтр для неровних кольорових ліній карток (як малюнки уроку) */
+  const CRAYON = `<svg class="smn-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="smn-crayon" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" result="d"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.25" result="g"/><feComposite in="d" in2="g" operator="in"/></filter></svg>`;
   const layer = document.createElement("div"); layer.className = "smn-layer"; layer.setAttribute("aria-label", T.uk.title);
   const plus = document.createElement("button"); plus.type = "button"; plus.className = "smn-plus"; plus.textContent = "＋";
   let hidden = LS("sd_mn_hide") === "1", draft = null, wide = false, pickOn = false, popP = null, popA = null, sureId = "", sureT = 0;
@@ -195,20 +200,31 @@
     if (sureId === it.id) return `<div class="smn-c ${it.by === "t" ? "bt" : "bs"}" data-id="${esc(it.id)}"><div class="smn-t">${esc(tt.del)}?</div><div class="smn-row"><button class="smn-b" data-mn="nosure">${esc(tt.cancel)}</button><button class="smn-b dan" data-mn="del">${esc(tt.sure)}</button></div></div>`;
     if (draft && draft.id === it.id) return edBox(it.t, it.by);
     return `<div class="smn-c ${it.by === "t" ? "bt" : "bs"}${m ? " mine" : ""}" data-id="${esc(it.id)}" tabindex="0">
-      <div class="smn-h"><b>${esc(whoOf(it))}</b><small>${hhmm(it.at)}</small><span class="smn-sp"></span>${ed ? `<button type="button" data-mn="edit" title="${esc(tt.edit)}" aria-label="${esc(tt.edit)}">✏️</button>` : ""}${del ? `<button type="button" data-mn="ask" title="${esc(tt.del)}" aria-label="${esc(tt.del)}">🗑</button>` : ""}</div>
+      <div class="smn-h"${m ? ` title="${esc(tt.drag)}"` : ""}><b>${esc(whoOf(it))}</b><small>${hhmm(it.at)}</small><span class="smn-sp"></span>${ed ? `<button type="button" data-mn="edit" title="${esc(tt.edit)}" aria-label="${esc(tt.edit)}">✏️</button>` : ""}${del ? `<button type="button" data-mn="ask" title="${esc(tt.del)}" aria-label="${esc(tt.del)}">🗑</button>` : ""}</div>
       <div class="smn-t" lang="${foreign(it.t).length ? TL : ""}">${esc(it.t)}</div><div class="smn-tr" data-tr="${esc(it.id)}"></div></div>`;
   }
   const edBox = (v, by) => `<div class="smn-c smn-ed ${(by || ROLE) === "t" ? "bt" : "bs"}"><textarea maxlength="${MAXT}" placeholder="${esc(t().ph)}" aria-label="${esc(t().ph)}">${esc(v || "")}</textarea>
     <div class="smn-tr smn-live"></div><div class="smn-row"><button type="button" class="smn-b" data-mn="cancel">${esc(t().cancel)}</button><button type="button" class="smn-b pri" data-mn="save">${esc(t().save)}</button></div></div>`;
-  function groups() {                                      // помітки за місцем: Map(елемент → [помітки])
-    const tops = TOP(), g = new Map();
-    view().forEach(it => { const el = resolve(it.a, tops); if (!el || !el.getClientRects().length) return; if (!g.has(el)) g.set(el, []); g.get(el).push(it) });
-    if (draft && !draft.id) { const el = resolve(draft.a, tops); if (el && !g.has(el)) g.set(el, []) }
+  const isFree = a => !!a && a.x != null && a.y != null;
+  function groups() {                                      // помітки за місцем: Map(елемент → [помітки]); вільні (a.x/a.y) — окремо, layer._f
+    const tops = TOP(), g = new Map(), f = [];
+    view().forEach(it => { const el = resolve(it.a, tops); if (!el || !el.getClientRects().length) return;
+      if (isFree(it.a)) { f.push({ it, el }); return }
+      if (!g.has(el)) g.set(el, []); g.get(el).push(it) });
+    if (draft && !draft.id && !isFree(draft.a)) { const el = resolve(draft.a, tops); if (el && !g.has(el)) g.set(el, []) }
+    layer._f = f;
     return g;
+  }
+  const tilt = id => (((parseInt(fnv(id), 36) || 0) % 7) - 3) * .45;          // трохи навскіс — як від руки
+  function freeHtml() {                                    // вільні помітки: там, де написали (трохи заходять на вправу)
+    let h = (layer._f || []).map(({ it }) => `<div class="smn-g smn-free" data-f="${esc(it.id)}" style="--tilt:${tilt(it.id)}deg">${card(it)}</div>`).join("");
+    if (draft && !draft.id && isFree(draft.a)) h += `<div class="smn-g smn-free" data-f="_new">${edBox("", ROLE)}</div>`;
+    return h;
   }
   const active = () => !hidden && !!PG() && (view().length > 0 || !!draft || NET.links.size > 0);
   function shift() {                                       // місце праворуч: якщо поля мало — сторінка трохи вліво
-    const W = R.clientWidth, on = active() && W >= 1000 && (W - 940) / 2 < 250;
+    const margin = view().some(x => !isFree(x.a)) || (draft && !isFree(draft.a));   // вільні помітки лежать на вправі — сторінку не зсуваємо
+    const W = R.clientWidth, on = active() && margin && W >= 1000 && (W - 940) / 2 < 250;
     if (on) { const mr = 290, nat = (W - 940) / 2; R.style.setProperty("--mn-ml", Math.max(14, Math.min(nat, W - 940 - mr)) + "px"); R.style.setProperty("--mn-mr", mr + "px") }
     R.classList.toggle("sd-mn-shift", on);
   }
@@ -226,19 +242,30 @@
     } else {
       g.forEach((L_, el) => { if (!L_.length) return; const tb = L_.some(x => x.by === "t"); h += `<button type="button" class="smn-pin${tb ? " bt" : ""}" data-k="${esc(anchorKey(el))}" aria-label="📌 ${esc(t().n(L_.length))}">📌${L_.length > 1 ? L_.length : ""}</button>` });
     }
-    layer.innerHTML = h; layer._g = g;
+    h += freeHtml();
+    layer.innerHTML = CRAYON + h; layer._g = g;
     layer.querySelectorAll("[data-tr]").forEach(b => { const it = view().find(x => x.id === b.dataset.tr); if (it) fillTr(b, it.t) });
     wireEd(layer);
     layout();
     if (popP) popRefresh();
-    if (!wide && draft && !popP) { const el = draft.id ? resolve((view().find(x => x.id === draft.id) || {}).a || draft.a) : draftEl(); if (el) popOpenFor(el) }
+    if (!wide && draft && !popP && !isFree(draft.id ? (view().find(x => x.id === draft.id) || {}).a : draft.a)) { const el = draft.id ? resolve((view().find(x => x.id === draft.id) || {}).a || draft.a) : draftEl(); if (el) popOpenFor(el) }
   }
   const akMap = new WeakMap(); let akN = 0;
   const anchorKey = el => { if (!akMap.has(el)) akMap.set(el, "g" + (++akN)); return akMap.get(el) };
   const draftEl = () => draft ? resolve(draft.a) : null;
+  function layoutFree(sx, sy) {
+    const DW = R.scrollWidth;
+    layer.querySelectorAll(".smn-free").forEach(b => {
+      const id = b.dataset.f, ent = id === "_new" ? (draft && { a: draft.a, el: draftEl() }) : (layer._f || []).map(x => ({ a: x.it.a, el: x.el, id: x.it.id })).find(x => x.id === id);
+      if (!ent || !ent.el) return; const er = ent.el.getBoundingClientRect(), w = 240;
+      let x = er.left + sx + ent.a.x, y = er.top + sy + ent.a.y; x = Math.max(4, Math.min(DW - w - 6, x));
+      Object.assign(b.style, { left: x + "px", top: y + "px", width: w + "px" });
+    });
+  }
   function layout() {
     const p = PG(); if (!p || !layer._g) return;
     const o = layer.getBoundingClientRect(), r = p.getBoundingClientRect(), sx = -o.left, sy = -o.top, W = R.clientWidth;
+    layoutFree(sx, sy);
     if (wide) {
       const left = r.right + sx + 16, w = Math.min(300, W - r.right - 30); let last = -1e9;
       const rows = [...layer._g.keys()].map(el => ({ el, y: el.getBoundingClientRect().top + sy, box: layer.querySelector(`.smn-g[data-k="${anchorKey(el)}"]`) })).filter(x => x.box).sort((a, b) => a.y - b.y);
@@ -290,6 +317,30 @@
     const b = e.target.closest("[data-mn]"); if (b) { e.preventDefault(); return act(b) }
     const pin = e.target.closest(".smn-pin"); if (pin) { const el = [...(layer._g || new Map()).keys()].find(x => anchorKey(x) === pin.dataset.k); if (el) popOpenFor(el, pin) }
   });
+  /* перетягнути свою помітку (за заголовок) — залишається там, де відпустили */
+  let drag = null;
+  layer.addEventListener("pointerdown", e => {
+    const hd = e.target.closest(".smn-h"); if (!hd || e.target.closest("button") || e.button) return;
+    const c = hd.closest(".smn-c[data-id]"), id = c && c.dataset.id, it = id && view().find(x => x.id === id); if (!it || !mine(it)) return;
+    const box = c.closest(".smn-g"), el = resolve(it.a); if (!box || !el) return;
+    const br = box.getBoundingClientRect();
+    drag = { id, it, el, box, dx: e.clientX - br.left, dy: e.clientY - br.top, x0: e.clientX, y0: e.clientY, moved: false, pid: e.pointerId };
+    try { hd.setPointerCapture(e.pointerId) } catch (x) { } e.preventDefault();
+  });
+  layer.addEventListener("pointermove", e => {
+    if (!drag || e.pointerId !== drag.pid) return;
+    if (!drag.moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 5) return;
+    if (!drag.moved) { drag.moved = true; if (!drag.box.classList.contains("smn-free")) { const w = drag.box.offsetWidth; drag.box.classList.add("smn-free"); drag.box.style.width = Math.min(w, 240) + "px" } drag.box.classList.add("smn-drag") }
+    const o = layer.getBoundingClientRect(); drag.box.style.left = (e.clientX - drag.dx - o.left) + "px"; drag.box.style.top = (e.clientY - drag.dy - o.top) + "px";
+  });
+  const dragEnd = e => {
+    if (!drag || e.pointerId !== drag.pid) return; const D = drag; drag = null; if (!D.moved) return;
+    const er = D.el.getBoundingClientRect(), x = Math.round(e.clientX - D.dx - er.left), y = Math.round(e.clientY - D.dy - er.top);
+    const el2 = targetOf(document.elementFromPoint(e.clientX - D.dx + 10, e.clientY - D.dy + 10)) || D.el;   // перенесли до іншого рядка — прив'язуємо до нього
+    const a2 = el2 !== D.el && anchorOf(el2);
+    touch(D.id, it => { if (a2) { const r2 = el2.getBoundingClientRect(); it.a = Object.assign(a2, { x: Math.round(e.clientX - D.dx - r2.left), y: Math.round(e.clientY - D.dy - r2.top) }) } else it.a = Object.assign({}, it.a, { x, y }) });
+  };
+  layer.addEventListener("pointerup", dragEnd); layer.addEventListener("pointercancel", dragEnd);
   layer.addEventListener("mouseover", e => { const g = e.target.closest(".smn-g"); hl(g ? [...(layer._g || new Map()).keys()].find(x => anchorKey(x) === g.dataset.k) : null) });
   layer.addEventListener("mouseleave", () => hl(null));
   let hlEl = null; function hl(el) { if (hlEl === el) return; if (hlEl) hlEl.classList.remove("smn-hl"); hlEl = el; if (el) el.classList.add("smn-hl") }
@@ -325,7 +376,8 @@
   document.addEventListener("pointermove", e => {
     if (e.pointerType !== "mouse") return; if (e.target === plus) { clearTimeout(plusT); return }
     const el = targetOf(e.target); if (el) { clearTimeout(plusT); if (el !== plusEl) plusAt(el) } else { clearTimeout(plusT); plusT = setTimeout(() => plusAt(null), 500) } }, { passive: true });
-  plus.addEventListener("click", () => { const a = plusEl && anchorOf(plusEl); plusAt(null); if (a) startDraft(a) });
+  plus.addEventListener("click", () => { const el = plusEl, a = el && anchorOf(el); plusAt(null);
+    if (a) { const er = el.getBoundingClientRect(), pr = PG().getBoundingClientRect(); a.x = Math.round(Math.min(er.width, pr.right - er.left) - 70); a.y = -6; startDraft(a) } });
 
   /* «＋ Нова помітка» → торкнутися рядка */
   function pickStart() { pickOn = true; R.classList.add("sd-mn-pick"); toast(t().pick, 6000) }
@@ -333,7 +385,9 @@
   document.addEventListener("click", e => {
     if (!pickOn) return; const el = targetOf(e.target) || (PG() && PG().contains(e.target) ? null : undefined);
     if (el === undefined) { if (!e.target.closest(".sitebar,.sd-pop,.smn-toast")) pickOff(); return }
-    e.preventDefault(); e.stopPropagation(); if (!el) return; const a = anchorOf(el); if (a) { if (hidden) { hidden = false; LS("sd_mn_hide", null) } startDraft(a) }
+    e.preventDefault(); e.stopPropagation(); if (!el) return; const a = anchorOf(el);
+    if (a) { const er = el.getBoundingClientRect(); a.x = Math.round(e.clientX - er.left - 12); a.y = Math.round(e.clientY - er.top - 14);   // помітка — саме там, де клацнули
+      if (hidden) { hidden = false; LS("sd_mn_hide", null) } startDraft(a) }
   }, true);
   document.addEventListener("keydown", e => { if (e.key === "Escape" && pickOn) pickOff() });
 
@@ -652,7 +706,7 @@
     menu, link: on => meetLink(!!on), recv: m => { try { m = JSON.parse(JSON.stringify(m)) } catch (e) { return } const l = NET.links.get("meet"); if (l) recv(m, l); else { const q = jp(LS("sd_mn_inbox"), []); q.push(m); LS("sd_mn_inbox", JSON.stringify(q.slice(-200))) } },
     view, add: (el, s) => { const a = anchorOf(el); return a ? addNote(a, s) : null }, export: exportText, role: () => ROLE, net: () => ({ mode: NET.mode, st: NET.st, links: [...NET.links.values()].filter(l => l.ok).map(l => l.who || l.skey || l.id) })
   };
-  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=1"; document.head.appendChild(css);
+  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=2"; document.head.appendChild(css);
   document.body.appendChild(layer); document.body.appendChild(plus);
   css.onload = () => render();
   const ro = window.ResizeObserver ? new ResizeObserver(relayout) : null; if (ro && PG()) ro.observe(PG());

@@ -52,8 +52,9 @@
       dev: "Камера, мікрофон, вигляд", spk: "Динамік", lvl: "Скажіть щось — смужка має рухатися.", micMuted: "Мікрофон вимкнено кнопкою внизу.", testSnd: "🔊 Перевірити звук",
       view: "Вигляд", split: "Два вікна поруч: викладач ліворуч, учень праворуч", short: "Низьке вікно", devN: "Пристрій {n}", noDev: "Не знайдено",
       qGet: "Отримую", qFps: "к/с", qKb: "кбіт/с", qRtt: "затримка", qMs: "мс", qDirect: "напряму", qRelay: "через сервер-посередник", qWeak: "Зв'язок слабкий — спробуйте «Економ».", qWait: "Ще немає з'єднання.", qSet: "Якість: {q}", end: "Завершити урок",
-      send: "📍 Учню — мою сторінку", follow: "👁 Туди ж", stOn: "Учень зараз:", sent: "Учень бачить вашу сторінку",
-      opened: "Викладач відкрив тобі сторінку", sendLink: "🔗 Посилання для учня",
+      send: "📍 Показати учню, де я", follow: "👁 Перейти до учня", stOn: "Учень зараз:", sent: "Учень бачить те саме місце",
+      opened: "Викладач показав тобі місце на сторінці", lead: "Вести учня за собою (він бачить те саме місце)",
+      hlDel: "✕ Стерти", hlAll: "Стерти все на сторінці", sendLink: "🔗 Посилання для учня",
       ended: "Урок завершено", endedBy: "Викладач завершив урок", endedByS: "Учень вийшов з уроку", back: "Повернутися в урок", close: "Закрити",
       deny: "Немає доступу до камери й мікрофона", denyHow: ["Натисни 🔒 або ⓘ ліворуч від адреси сайту.", "Дозволь «Камера» і «Мікрофон».", "Натисни «Спробувати ще»."],
       noCamMic: "Не знайшли ні камери, ні мікрофона. Перевір, чи їх не зайняла інша програма.", retry: "Спробувати ще",
@@ -86,8 +87,9 @@
       dev: "Камера, микрофон, вид", spk: "Динамик", lvl: "Скажите что-нибудь — полоска должна двигаться.", micMuted: "Микрофон выключен кнопкой внизу.", testSnd: "🔊 Проверить звук",
       view: "Вид", split: "Два окна рядом: преподаватель слева, ученик справа", short: "Низкое окно", devN: "Устройство {n}", noDev: "Не найдено",
       qGet: "Получаю", qFps: "к/с", qKb: "кбит/с", qRtt: "задержка", qMs: "мс", qDirect: "напрямую", qRelay: "через сервер-посредник", qWeak: "Связь слабая — попробуйте «Эконом».", qWait: "Ещё нет соединения.", qSet: "Качество: {q}", end: "Завершить урок",
-      send: "📍 Ученику — мою страницу", follow: "👁 Туда же", stOn: "Ученик сейчас:", sent: "Ученик видит вашу страницу",
-      opened: "Преподаватель открыл тебе страницу", sendLink: "🔗 Ссылка для ученика",
+      send: "📍 Показать ученику, где я", follow: "👁 Перейти к ученику", stOn: "Ученик сейчас:", sent: "Ученик видит то же место",
+      opened: "Преподаватель показал тебе место на странице", lead: "Вести ученика за собой (он видит то же место)",
+      hlDel: "✕ Стереть", hlAll: "Стереть всё на странице", sendLink: "🔗 Ссылка для ученика",
       ended: "Урок завершён", endedBy: "Преподаватель завершил урок", endedByS: "Ученик вышел из урока", back: "Вернуться в урок", close: "Закрыть",
       deny: "Нет доступа к камере и микрофону", denyHow: ["Нажми 🔒 или ⓘ слева от адреса сайта.", "Разреши «Камера» и «Микрофон».", "Нажми «Попробовать ещё»."],
       noCamMic: "Не нашли ни камеры, ни микрофона. Проверь, не заняты ли они другой программой.", retry: "Попробовать ещё",
@@ -161,9 +163,169 @@
   let lastPg = "";
   function pgTick() {
     const p = framePath(); if (!p || p === "about:blank") return;
-    if (p !== lastPg) { lastPg = p; SS("sd_meet_page", p); if (S.role === "s" && S.verified) send({ t: "pg", u: p, ti: frameTitle() }) }
+    if (p !== lastPg) { lastPg = p; SS("sd_meet_page", p); if (S.role === "s" && S.verified) send({ t: "pg", u: p, ti: frameTitle(), pos: posGet() }); if (S.role === "t" && S.lead) leadNow() }
   }
-  frame.addEventListener("load", () => { lastPg = ""; pgTick(); setTimeout(pgTick, 600) });   // заголовок страницы появляется чуть позже
+  frame.addEventListener("load", () => { lastPg = ""; pgTick(); setTimeout(pgTick, 600); frameHook() });   // заголовок страницы появляется чуть позже
+
+  /* ---------- место на странице (04.12): «📍 Показати учню, де я», «👁 Перейти до учня», «Вести учня за собою» ----------
+     Якорь: элемент под верхом окна (путь индексов от body + отпечаток текста) и доля его высоты; запасной — доля всей прокрутки. */
+  const TOPPAD = 96;
+  const fdoc = () => { try { return frame.contentDocument } catch (e) { return null } };
+  const fwin = () => { try { return frame.contentWindow } catch (e) { return null } };
+  const fnv = s => { let h = 2166136261; for (const ch of String(s)) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0 } return h.toString(36) };
+  const txtOf = e => (e && e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80);
+  const NOTMINE = ".sitebar,.sguide,.smn-layer,.mt-hlL,.mt-hlB,.sd-pop,.sbk,.stt";
+  const posRoot = d => d.querySelector(".page") || d.querySelector("main") || d.body;   // путь — от содержимого страницы (шапку и плашки сайт вставляет по-разному)
+  function pathOf(el, root) { const p = []; while (el && el !== root) { const par = el.parentElement; if (!par) return null; p.unshift([...par.children].indexOf(el)); el = par } return el === root ? p : null }
+  function byPath(p, root) { let el = root; for (const i of p || []) { el = el && el.children[i]; if (!el) return null } return el }
+  function posGet() {
+    const d = fdoc(), w = fwin(); if (!d || !w || !d.body) return null;
+    const max = Math.max(1, d.documentElement.scrollHeight - w.innerHeight), out = { r: +(w.scrollY / max).toFixed(4) };
+    let el = null;
+    for (const y of [TOPPAD, TOPPAD + 50, w.innerHeight * .4]) for (const x of [w.innerWidth / 2, w.innerWidth * .3, w.innerWidth * .7]) {
+      if (el) break; const e = d.elementFromPoint(x, y); if (e && e !== d.body && e !== d.documentElement && !(e.closest && e.closest(NOTMINE))) el = e }
+    const inl = e => /^inline/.test((w.getComputedStyle(e) || {}).display || "");     // берём строку-блок (абзац, пункт), а не всю вправу — так точнее при другой ширине
+    while (el && el.parentElement && el.parentElement !== d.body && (inl(el) || el.getBoundingClientRect().height < 16)) el = el.parentElement;
+    const root = posRoot(d);
+    if (el && root.contains(el)) { const r = el.getBoundingClientRect(), p = pathOf(el, root); if (p) { out.p = p; out.g = el.tagName; out.f = +((TOPPAD - r.top) / Math.max(1, r.height)).toFixed(4); out.h = fnv(txtOf(el)) } }
+    return out;
+  }
+  function posSet(pos, smooth) {
+    const d = fdoc(), w = fwin(); if (!pos || !d || !w || !d.body) return;
+    const root = posRoot(d); let y = null, el = pos.p ? byPath(pos.p, root) : null;
+    if (el && pos.h && fnv(txtOf(el)) !== pos.h) el = null;
+    if (!el && pos.h && /^[A-Z0-9]{1,10}$/.test(pos.g || "")) el = [...root.getElementsByTagName(pos.g)].find(e => fnv(txtOf(e)) === pos.h) || null;   // разметка чуть другая — ищем по тексту
+    /* не нашли — по доле прокрутки */
+    if (el) { const r = el.getBoundingClientRect(); y = w.scrollY + r.top + (+pos.f || 0) * r.height - TOPPAD }
+    if (y == null) y = (+pos.r || 0) * Math.max(0, d.documentElement.scrollHeight - w.innerHeight);
+    w.scrollTo({ top: Math.max(0, Math.round(y)), behavior: smooth ? "smooth" : "auto" });
+  }
+  const samePage = u => { const a = okPath(u), b = okPath(framePath()); return !!(a && b && a.pathname + a.search + a.hash === b.pathname + b.search + b.hash) };
+  function goPos(u, pos, smooth) {                                    // открыть страницу (если другая) и прокрутить к месту
+    if (samePage(u)) return posSet(pos, smooth);
+    S.pendPos = { u, pos }; frameGo(u);
+  }
+  function pendApply() { const P = S.pendPos; if (!P || !samePage(P.u)) return; S.pendPos = null; posSet(P.pos); setTimeout(() => posSet(P.pos), 700); setTimeout(() => posSet(P.pos), 1600) }
+  let scrT = 0, scrLast = 0;
+  function onFScroll() {                                              // ученик сообщает своё место; преподаватель в режиме «вести» — ведёт
+    clearTimeout(scrT); const wait = S.role === "t" && S.lead ? 250 : 700;
+    scrT = setTimeout(() => { if (!S.live) return; const p = framePath(), pos = posGet();
+      if (S.role === "s" && S.verified) send({ t: "pos", u: p, pos });
+      if (S.role === "t" && S.lead) send({ t: "go", u: p, pos, lead: 1 }) }, Date.now() - scrLast > 1000 ? 120 : wait); scrLast = Date.now();
+  }
+  window.sdMeetPos = { get: () => posGet(), set: (p, sm) => posSet(p, sm) };   // для проверки
+  const leadNow = () => { const p = framePath(); if (p && S.live) send({ t: "go", u: p, pos: posGet(), lead: 1 }) };
+
+  /* ---------- выделение текста во время звонка — мелком у обоих (04.12) ----------
+     Выделил текст в рамке → вместо окна «Структура» (sx.js) это место закрашивается мелком (у преподавателя — оранжевым, у ученика — зелёным)
+     и то же видит собеседник. Якорь — цитата с 32 знаками до и после (разметка у двоих может немного отличаться).
+     Нажатие на закрашенное — «✕ Стерти» / «Стерти все на сторінці». Сообщения: {t:"hl", h:{id, u, q, pre, suf, by}}, {t:"hlx", id | all, u}. */
+  const HL = new Map();
+  const hlOn = () => !!(S.live && !S.ended && (S.role === "t" || S.verified));
+  window.sdMeetHL = hlOn;                                              // site.js / sx.js в рамке: во время звонка окно «Структура» не показывать
+  const pageKey = u => { const x = okPath(u || framePath()); return x ? x.pathname + x.search : "" };
+  function textIndex(d) {
+    const parts = [], tw = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT, { acceptNode: n => {
+      const p = n.parentElement; if (!p || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|OPTION)$/.test(p.tagName) || p.closest(NOTMINE)) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT } });
+    let s = "", n; while ((n = tw.nextNode())) { parts.push([n, s.length]); s += n.nodeValue }
+    return { s, parts };
+  }
+  function nodeOff(ix, node, off) {                                    // (узел, смещение) диапазона → место в общей строке
+    if (node.nodeType !== 3) { const kids = node.childNodes; const ref = kids[off] || null;
+      if (ref) { for (const [n, at] of ix.parts) if (ref === n || ref.contains(n)) return at } else { let last = null; for (const [n, at] of ix.parts) if (node.contains(n)) last = at + n.nodeValue.length; if (last != null) return last }
+      for (const [n, at] of ix.parts) if (node.compareDocumentPosition(n) & 4) return at; return ix.s.length }
+    for (const [n, at] of ix.parts) if (n === node) return at + off;
+    return -1;
+  }
+  function quoteOf(d, range) {
+    const ix = textIndex(d), a = nodeOff(ix, range.startContainer, range.startOffset), b = nodeOff(ix, range.endContainer, range.endOffset);
+    if (a < 0 || b <= a) return null;
+    return { q: ix.s.slice(a, b).slice(0, 1500), pre: ix.s.slice(Math.max(0, a - 32), a), suf: ix.s.slice(b, b + 32) };
+  }
+  function rangeOf(d, h) {
+    const ix = textIndex(d); let best = -1, bs = -1, i = -1;
+    while ((i = ix.s.indexOf(h.q, i + 1)) >= 0) { let sc = 0;
+      for (let k = 1; k <= h.pre.length && ix.s[i - k] === h.pre[h.pre.length - k]; k++) sc++;
+      for (let k = 0; k < h.suf.length && ix.s[i + h.q.length + k] === h.suf[k]; k++) sc++;
+      if (sc > bs) { bs = sc; best = i } }
+    if (best < 0) return null;
+    const at = off => { for (let k = ix.parts.length - 1; k >= 0; k--) { const [n, st] = ix.parts[k]; if (st <= off) return [n, Math.min(off - st, n.nodeValue.length)] } return null };
+    const A = at(best), B = at(best + h.q.length); if (!A || !B) return null;
+    try { const r = d.createRange(); r.setStart(A[0], A[1]); r.setEnd(B[0], B[1]); return r } catch (e) { return null }
+  }
+  function frameHook() {                                               // каждая новая страница в рамке: стили, слой, обработчики
+    const d = fdoc(), w = fwin(); if (!d || !d.body || d._mtHook) return; d._mtHook = 1;
+    const st = d.createElement("style"); st.textContent = `.mt-hlL{position:absolute;left:0;top:0;width:0;height:0;z-index:4000;pointer-events:none}
+      .mt-hlL svg{position:absolute;left:0;top:0;overflow:visible;mix-blend-mode:multiply}
+      .mt-hlB{position:absolute;z-index:6000;display:flex;gap:6px;padding:6px;border-radius:12px;background:#fff;box-shadow:0 10px 26px -10px rgba(28,34,56,.55);font:600 13px/1.2 Onest,system-ui,sans-serif}
+      .mt-hlB button{border:1.5px solid #E2E5EE;background:#fff;border-radius:999px;padding:5px 10px;font:inherit;color:#1C2238;cursor:pointer}
+      .mt-hlB button:hover{border-color:#7357F6}`;
+    d.head.appendChild(st);
+    d.addEventListener("mouseup", e => setTimeout(() => hlMake(e), 10));
+    d.addEventListener("touchend", e => setTimeout(() => hlMake(e), 350), { passive: true });
+    d.addEventListener("click", hlClick, true);
+    w.addEventListener("scroll", onFScroll, { passive: true });
+    w.addEventListener("resize", () => hlDraw());
+    let hh = 0; const iv = setInterval(() => { if (fdoc() !== d) return clearInterval(iv); const nh = d.documentElement.scrollHeight; if (nh !== hh) { hh = nh; hlDraw() } }, 1000);
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(() => hlDraw());
+    pendApply(); setTimeout(hlDraw, 300);
+  }
+  function hlMake(e) {
+    if (!hlOn()) return; const d = fdoc(), w = fwin(); if (!d || !w) return;
+    const sel = w.getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+    const r = sel.getRangeAt(0), el = r.commonAncestorContainer.nodeType === 1 ? r.commonAncestorContainer : r.commonAncestorContainer.parentElement;
+    if (!el || el.closest("input,textarea,select,[contenteditable],.sitebar,.sguide,.sd-pop,.smn-layer,.mt-hlB") || (d.activeElement && /^(INPUT|TEXTAREA)$/.test(d.activeElement.tagName))) return;
+    if (!sel.toString().trim()) return;
+    const q = quoteOf(d, r); if (!q || !q.q.trim()) return;
+    const h = Object.assign({ id: Date.now().toString(36) + newCode().slice(0, 4), u: pageKey(), by: S.role }, q);
+    HL.set(h.id, h); sel.removeAllRanges(); hlDraw(); send({ t: "hl", h });
+  }
+  function hlRecv(h) {
+    if (!h || typeof h !== "object" || !/^[\w-]{4,30}$/.test(h.id || "") || typeof h.q !== "string") return;
+    HL.set(h.id, { id: h.id, u: String(h.u || "").slice(0, 300), q: h.q.slice(0, 1500), pre: String(h.pre || "").slice(0, 40), suf: String(h.suf || "").slice(0, 40), by: h.by === "t" ? "t" : "s" });
+    hlDraw();
+  }
+  function hlDel(id, all, tell) {
+    const u = pageKey(); if (all) { [...HL.values()].forEach(h => { if (h.u === u) HL.delete(h.id) }) } else HL.delete(id);
+    hlDraw(); if (tell) send({ t: "hlx", id: all ? "" : id, all: all ? 1 : 0, u });
+  }
+  const rnd = seed => () => { seed = (seed * 1103515245 + 12345) >>> 0; return (seed >>> 8) / 16777216 };
+  function crayonPath(x, y, w, h, R) {                                // неровный прямоугольник «мелком»
+    const pts = [], step = 10, jit = () => (R() - .5) * 2.4;
+    for (let a = 0; a <= w; a += step) pts.push([x + Math.min(a, w), y + jit() - 1]);
+    pts.push([x + w + 2 + jit(), y + h / 2]);
+    for (let a = w; a >= 0; a -= step) pts.push([x + Math.max(a, 0), y + h + jit() + 1]);
+    pts.push([x - 2 + jit(), y + h / 2]);
+    return "M" + pts.map(p => p[0].toFixed(1) + " " + p[1].toFixed(1)).join("L") + "Z";
+  }
+  function hlDraw() {
+    const d = fdoc(), w = fwin(); if (!d || !d.body) return;
+    let L = d.querySelector(".mt-hlL"); if (!L) { L = d.createElement("div"); L.className = "mt-hlL"; d.body.appendChild(L) }
+    const u = pageKey(), list = [...HL.values()].filter(h => h.u === u); L._rects = [];
+    if (!list.length) { L.innerHTML = ""; return }
+    const W = d.documentElement.scrollWidth, H = d.documentElement.scrollHeight, sx = w.scrollX, sy = w.scrollY;
+    let paths = "";
+    list.forEach(h => { const r = rangeOf(d, h); if (!r) return; const R = rnd(parseInt(fnv(h.id), 36) || 7), col = h.by === "t" ? "#FFAE1F" : "#4FD18A";
+      const rs = [...r.getClientRects()].filter(x => x.width > 1 && x.height > 3);
+      rs.forEach(x => { const X = x.left + sx, Y = x.top + sy; L._rects.push({ id: h.id, x: X, y: Y, w: x.width, h: x.height });
+        paths += `<path d="${crayonPath(X, Y + 1, x.width, x.height - 2, R)}" fill="${col}" fill-opacity=".8" filter="url(#mt-crayon)"/>` }) });
+    L.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><filter id="mt-crayon" x="-5%" y="-20%" width="110%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" result="d"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.2 1.45" result="g"/><feComposite in="d" in2="g" operator="in"/></filter></defs>${paths}</svg>`;
+  }
+  function hlClick(e) {
+    const d = fdoc(), w = fwin(); if (!d) return; const old = d.querySelector(".mt-hlB");
+    if (old && old.contains(e.target)) { const b = e.target.closest("[data-h]"); if (b) { e.preventDefault(); e.stopPropagation(); hlDel(b.dataset.h === "*" ? "" : b.dataset.h, b.dataset.h === "*", true); old.remove() } return }
+    if (old) old.remove();
+    const sel = w.getSelection(); if (sel && !sel.isCollapsed) return;
+    if (e.target.closest && e.target.closest("a,button,input,textarea,select,label,[onclick]")) return;
+    const L = d.querySelector(".mt-hlL"); if (!L || !L._rects) return;
+    const X = e.clientX + w.scrollX, Y = e.clientY + w.scrollY, hit = L._rects.find(r => X >= r.x - 2 && X <= r.x + r.w + 2 && Y >= r.y - 2 && Y <= r.y + r.h + 2); if (!hit) return;
+    const b = d.createElement("div"); b.className = "mt-hlB"; b.style.left = (X - 20) + "px"; b.style.top = (Y + 14) + "px";
+    b.innerHTML = `<button type="button" data-h="${hit.id}">${esc(t("hlDel"))}</button><button type="button" data-h="*">${esc(t("hlAll"))}</button>`;
+    d.body.appendChild(b); setTimeout(() => { if (b.isConnected) b.remove() }, 5000);
+  }
   setInterval(pgTick, 1000);
   frame.src = (okPath(SS("sd_meet_page") || "") || { href: BASE + "index.html" }).href;
 
@@ -553,8 +715,11 @@
     if (m.t === "st") { S.rMic = m.mic !== false; S.rCam = m.cam !== false; tagUpd() }
     else if (m.t === "q") { if (QL[m.q] && m.q !== qNow()) { applyQ(m.q, false); toast(t("qSet").replace("{q}", QN(m.q))) } }
     else if (m.t === "qreq" && S.role === "t") send({ t: "q", q: qNow() })
-    else if (m.t === "pg" && S.role === "t") { S.sPage = { u: String(m.u || ""), ti: String(m.ti || "").slice(0, 120) }; pgUpd() }
-    else if (m.t === "go" && S.role === "s") { const x = okPath(m.u); if (x) { frameGo(x.href); toast(t("opened")) } }
+    else if (m.t === "pg" && S.role === "t") { S.sPage = { u: String(m.u || ""), ti: String(m.ti || "").slice(0, 120), pos: m.pos || null }; pgUpd() }
+    else if (m.t === "pos" && S.role === "t") { if (S.sPage && m.u) { S.sPage.u = String(m.u); S.sPage.pos = m.pos || null } }
+    else if (m.t === "go" && S.role === "s") { const x = okPath(m.u); if (x) { goPos(x.pathname + x.search + x.hash, m.pos, true); if (!m.lead) toast(t("opened")) } }
+    else if (m.t === "hl") hlRecv(m.h);
+    else if (m.t === "hlx") { if (m.all) { const u = String(m.u || ""); [...HL.values()].forEach(h => { if (h.u === u) HL.delete(h.id) }); hlDraw() } else hlDel(String(m.id || ""), false, false) }
     else if (m.t === "mn") mnTell("recv", m.m);                     // 📌 помітки на полях уроку → site.js у рамці (mn.js)
     else if (m.t === "deny" && S.role === "s") return over(t("denied"));
     else if (m.t === "bye") {                                       // soft — страница просто перезагрузилась, человек сейчас вернётся
@@ -598,7 +763,8 @@
         <div class="mt-qs"></div><small>${esc(t("qHow"))}</small></div>
       <div class="mt-qm mt-dv" hidden></div>
       ${T_ ? `<div class="mt-wait" hidden><span></span><br><button class="mt-btn" data-a="link">${esc(t("sendLink"))}</button></div>
-      <div class="mt-pg" hidden><span>${esc(t("stOn"))}</span><b></b><div class="mt-row"><button class="mt-btn" data-a="send">${esc(t("send"))}</button><button class="mt-btn" data-a="follow">${esc(t("follow"))}</button></div></div>`
+      <div class="mt-pg" hidden><span>${esc(t("stOn"))}</span><b></b><div class="mt-row"><button class="mt-btn" data-a="send">${esc(t("send"))}</button><button class="mt-btn" data-a="follow">${esc(t("follow"))}</button></div>
+        <label class="mt-lead"><input type="checkbox" data-a="lead"${S.lead ? " checked" : ""}> ${esc(t("lead"))}</label></div>`
         : `<div class="mt-wait" hidden><span></span></div>`}`;
     ui.appendChild(d);
     d.classList.toggle("split", LS("sd_meet_split") === "1"); d.classList.toggle("short", LS("sd_meet_short") === "1"); d.classList.toggle("meL", T_);   // вид из ⚙
@@ -622,8 +788,9 @@
     else if (a === "dev") dvToggle();
     else if (a === "end") hangup();
     else if (a === "link") copyLink(S.code);
-    else if (a === "send") { const p = framePath(); if (p) { send({ t: "go", u: p }); toast(t("sent")) } }
-    else if (a === "follow") { if (S.sPage && S.sPage.u) frameGo(S.sPage.u) }
+    else if (a === "send") { const p = framePath(); if (p) { send({ t: "go", u: p, pos: posGet() }); toast(t("sent")) } }
+    else if (a === "follow") { if (S.sPage && S.sPage.u) goPos(S.sPage.u, S.sPage.pos, true) }
+    else if (a === "lead") { const c = $(".mt-lead input"); S.lead = !!(c && c.checked); if (S.lead) leadNow() }
   }
   /* ---------- ⚙ камера, микрофон, динамик, вид ---------- */
   let dvMeter = null;
@@ -794,6 +961,7 @@
     setTimeout(() => over(t("ended")), 150);
   }
   function over(msg, note) {
+    HL.clear(); try { hlDraw() } catch (e) { }
     S.ended = true; clearTimeout(S.dialT); clearInterval(S.watchT); live(false);
     const c = S.call; S.call = null; if (c) try { c.close() } catch (e) { }
     const d = S.conn; S.conn = null; if (d) try { d.close() } catch (e) { }
