@@ -1,0 +1,176 @@
+{
+ "slug": "en32_U3_A2_2026-12-04",
+ "date": "2026-12-04",
+ "date_h": "04.12.2026",
+ "id": "en32_U3",
+ "level": "A2",
+ "title": "Writing an Email & Short Message · lesson 3",
+ "stufe": "A2",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "an inbox /ˈɪnˌbɑːks/ (pl. inboxes)",
+   "tr": "папка «Входящие»",
+   "ex": "I have ten new emails in my inbox.",
+   "ext": "У меня десять новых писем во «Входящих».",
+   "k": "c"
+  },
+  {
+   "w": "a reply /rɪˈplaɪ/ (pl. replies); to reply – replied",
+   "tr": "ответ; отвечать",
+   "ex": "I got a reply from Anna.",
+   "ext": "Я получил ответ от Анны.",
+   "k": "c"
+  },
+  {
+   "w": "forward /ˈfɔːrwərd/ (forward it to me)",
+   "tr": "пересылать",
+   "ex": "Can you forward me the email?",
+   "ext": "Можешь переслать мне письмо?",
+   "k": "c"
+  },
+  {
+   "w": "an email address /ˈiːmeɪl ˈædres/",
+   "tr": "адрес электронной почты",
+   "ex": "What's your email address?",
+   "ext": "Какой у тебя адрес почты?",
+   "k": "c"
+  },
+  {
+   "w": "a subject line /ˈsʌbdʒɪkt laɪn/",
+   "tr": "строка «Тема» письма",
+   "ex": "Don't leave the subject line empty.",
+   "ext": "Не оставляй тему письма пустой.",
+   "k": "c"
+  },
+  {
+   "w": "a greeting /ˈɡriːtɪŋ/",
+   "tr": "приветствие, обращение",
+   "ex": "\"Hi Tom\" is a short greeting.",
+   "ext": "«Hi Tom» — короткое приветствие.",
+   "k": "c"
+  },
+  {
+   "w": "sign off /ˌsaɪn ˈɔːf/ (фразовый; sign off with \"…\")",
+   "tr": "закончить письмо (прощанием, подписью)",
+   "ex": "I sign off with \"Take care.\"",
+   "ext": "Я заканчиваю письмо словами «Take care».",
+   "k": "c"
+  },
+  {
+   "w": "formal /ˈfɔːrməl/",
+   "tr": "официальный",
+   "ex": "This email is too formal.",
+   "ext": "Это письмо слишком официальное.",
+   "k": "c"
+  },
+  {
+   "w": "informal /ɪnˈfɔːrməl/",
+   "tr": "неофициальный",
+   "ex": "I write informal emails to my friends.",
+   "ext": "Друзьям я пишу неофициальные письма.",
+   "k": "c"
+  },
+  {
+   "w": "polite /pəˈlaɪt/",
+   "tr": "вежливый",
+   "ex": "Be polite to the teacher.",
+   "ext": "Будь вежлив с учителем.",
+   "k": "c"
+  },
+  {
+   "w": "a spare key /ˌsper ˈkiː/",
+   "tr": "запасной ключ",
+   "ex": "My neighbor has a spare key.",
+   "ext": "У соседа есть запасной ключ.",
+   "k": "c"
+  },
+  {
+   "w": "a note /noʊt/",
+   "tr": "записка",
+   "ex": "I left a note on the door.",
+   "ext": "Я оставил записку на двери.",
+   "k": "c"
+  },
+  {
+   "w": "spell-check /ˈspel tʃek/ (uncountable)",
+   "tr": "проверка орфографии",
+   "ex": "Use spell-check before you send it.",
+   "ext": "Проверь орфографию перед отправкой.",
+   "k": "c"
+  },
+  {
+   "w": "an attachment /əˈtætʃmənt/",
+   "tr": "вложение (файл в письме)",
+   "ex": "Open the attachment, please.",
+   "ext": "Открой, пожалуйста, вложение.",
+   "k": "c"
+  },
+  {
+   "w": "a typo /ˈtaɪpoʊ/ (pl. typos)",
+   "tr": "опечатка",
+   "ex": "There's a typo in my name.",
+   "ext": "В моём имени опечатка.",
+   "k": "c"
+  },
+  {
+   "w": "look forward to /lʊk ˈfɔːrwərd tə/ + -ing / сущ. (look – looked – looked)",
+   "tr": "ждать с нетерпением",
+   "ex": "I'm looking forward to the party.",
+   "ext": "Жду вечеринку с нетерпением.",
+   "k": "s"
+  },
+  {
+   "w": "apologize (for) /əˈpɑːlədʒaɪz/",
+   "tr": "извиняться (за)",
+   "ex": "I apologize for the mistake.",
+   "ext": "Прошу прощения за ошибку.",
+   "k": "s"
+  },
+  {
+   "w": "urgent /ˈɝːdʒənt/",
+   "tr": "срочный",
+   "ex": "This question is urgent.",
+   "ext": "Это срочный вопрос.",
+   "k": "s"
+  },
+  {
+   "w": "Sorry for the delay /ˈsɑːri fər ðə dɪˈleɪ/",
+   "tr": "извините за задержку",
+   "ex": "Sorry for the delay, I was away.",
+   "ext": "Извините за задержку, меня не было.",
+   "k": "s"
+  },
+  {
+   "w": "Best regards /best rɪˈɡɑːrdz/",
+   "tr": "с уважением (прощание в письме)",
+   "ex": "Best regards, Paul",
+   "ext": "С уважением, Пол",
+   "k": "s"
+  },
+  {
+   "w": "confirm /kənˈfɝːm/",
+   "tr": "подтверждать",
+   "ex": "Please confirm the time.",
+   "ext": "Пожалуйста, подтвердите время.",
+   "k": "s"
+  },
+  {
+   "w": "Dear /dɪr/",
+   "tr": "дорогой; уважаемый (в обращении)",
+   "ex": "Dear Ms. Lee, …",
+   "ext": "Уважаемая г-жа Ли, …",
+   "k": "s"
+  },
+  {
+   "w": "Hi /haɪ/",
+   "tr": "привет (в начале письма)",
+   "ex": "Hi Tom, how are you?",
+   "ext": "Привет, Том, как дела?",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
