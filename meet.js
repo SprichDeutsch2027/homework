@@ -34,6 +34,8 @@
       invalidHow: "Такої кімнати немає. Попроси у викладача нове посилання.", netErr: "Немає зв'язку із сайтом — перевір інтернет",
       notHost: "Акаунт «{n}» не може створювати кімнати. Якщо ти учень — відкрий посилання, яке надіслав викладач.",
       relogin: "Вхід застарів — увійдіть ще раз.", noNew: "Не вдалося створити кімнату — спробуйте ще раз.",
+      once: "На один урок — після уроку посилання перестане діяти", myRooms: "До моїх кімнат", onceTill: "Одноразова · діє до {t}", onceGone: "Кімнату видалено — посилання більше не діє.",
+      knock: "Ще хтось хоче увійти в урок з іншого пристрою.", letIn: "Пустити", noIn: "Ні", denied: "Викладач не пустив цей пристрій в урок.",
       tRoom: "Кімната", tLead: "Надішліть учневі це посилання. Воно постійне — можна користуватися щоразу.",
       share: "📤 Надіслати", copied: "Посилання скопійовано", startLesson: "Почати урок",
       sTitle: "Урок з викладачем", sLead: "Натисни кнопку — увімкнуться камера й мікрофон, і ти побачиш викладача просто тут, поверх уроку.",
@@ -60,6 +62,8 @@
       invalidHow: "Такой комнаты нет. Попроси у преподавателя новую ссылку.", netErr: "Нет связи с сайтом — проверь интернет",
       notHost: "Аккаунт «{n}» не может создавать комнаты. Если ты ученик — открой ссылку, которую прислал преподаватель.",
       relogin: "Вход устарел — войдите ещё раз.", noNew: "Не удалось создать комнату — попробуйте ещё раз.",
+      once: "На один урок — после урока ссылка перестанет работать", myRooms: "К моим комнатам", onceTill: "Одноразовая · действует до {t}", onceGone: "Комната удалена — ссылка больше не работает.",
+      knock: "Кто-то ещё хочет войти в урок с другого устройства.", letIn: "Пустить", noIn: "Нет", denied: "Преподаватель не пустил это устройство в урок.",
       tRoom: "Комната", tLead: "Отправьте ученику эту ссылку. Она постоянная — можно пользоваться каждый раз.",
       share: "📤 Отправить", copied: "Ссылка скопирована", startLesson: "Начать урок",
       sTitle: "Урок с преподавателем", sLead: "Нажми кнопку — включатся камера и микрофон, и ты увидишь преподавателя прямо здесь, поверх урока.",
@@ -101,6 +105,8 @@
   }
   async function getJ(q) { const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 15000); try { return await (await fetch(EP + q, { signal: ac.signal })).json() } finally { clearTimeout(tm) } }
   let ROOMS = [];
+  const hhmm = ms => new Date(ms).toLocaleTimeString(lang() === "ru" ? "ru-RU" : "uk-UA", { hour: "2-digit", minute: "2-digit" });
+  const roomOf = c => ROOMS.find(x => x.c === c) || null;
   const roomUrl = c => location.origin + BASE + "meet.html#" + c;
   const roomLabel = c => { const r = ROOMS.find(x => x.c === c); return r && r.lb ? r.lb : t("room") + " " + c.slice(0, 4).toUpperCase() };
 
@@ -168,7 +174,7 @@
         if (b.dataset.a === "go") { api({ type: "meet", act: "touch", tok: acc().tok, code: c }).catch(() => { }); location.hash = c }
         else if (b.dataset.a === "copy") copyLink(c);
         else if (b.dataset.a === "del") { if (confirm(t("delQ"))) { b.disabled = true; api({ type: "meet", act: "del", tok: acc().tok, code: c }).then(() => home()).catch(() => netErr(home)) } }
-        else if (b.dataset.a === "new") { b.disabled = true; api({ type: "meet", act: "new", tok: acc().tok, lb: $("#mt-lb").value }).then(r => { if (r && r.ok) { ROOMS = r.rooms; location.hash = r.code } else home(t("noNew")) }).catch(() => netErr(home)) }
+        else if (b.dataset.a === "new") { b.disabled = true; (LS("sd_meet_once", $("#mt-once").checked ? "1" : "0"), api({ type: "meet", act: "new", tok: acc().tok, lb: $("#mt-lb").value, once: $("#mt-once").checked })).then(r => { if (r && r.ok) { ROOMS = r.rooms; location.hash = r.code } else home(t("noNew")) }).catch(() => netErr(home)) }
         else if (b.dataset.a === "enter") enterCode();
         else if (b.dataset.a === "login") loginOpen(); };
       const ci = $("#mt-code"); if (ci) ci.onkeydown = e => { if (e.key === "Enter") enterCode() };
@@ -183,11 +189,12 @@
     ROOMS = r.rooms || [];
     const R = ROOMS.slice().sort((x, y) => (y.at || 0) - (x.at || 0));
     wire(card(`<h1><i>▶</i>${esc(t("title"))}</h1><p class="mt-lead">${esc(t("lead"))}</p>
-      ${R.length ? `<h2>${esc(t("rooms"))}</h2><ul class="mt-rooms">${R.map(x => `<li data-c="${x.c}"><b>${esc(x.lb || t("noLabel"))}<small>${x.c}</small></b>
+      ${R.length ? `<h2>${esc(t("rooms"))}</h2><ul class="mt-rooms">${R.map(x => `<li data-c="${x.c}"><b>${esc(x.lb || t("noLabel"))}<small>${x.exp ? "⏱ " + esc(t("onceTill").replace("{t}", hhmm(x.exp))) : x.c}</small></b>
         <button class="mt-btn pri" data-a="go">${esc(t("start"))}</button><button class="mt-btn" data-a="copy">${esc(t("copy"))}</button>
         <button class="mt-btn del" data-a="del" title="${esc(t("del"))}" aria-label="${esc(t("del"))}">✕</button></li>`).join("")}</ul>` : ""}
       <h2>${esc(t("newRoom").replace(/^＋\s*/, ""))}</h2>
       <div class="mt-row"><input id="mt-lb" maxlength="40" placeholder="${esc(t("forWho"))}" autocomplete="off"><button class="mt-btn pri" data-a="new">${esc(t("newRoom"))}</button></div>
+      <p class="mt-note"><label><input type="checkbox" id="mt-once"${LS("sd_meet_once") === "0" ? "" : " checked"}> ${esc(t("once"))}</label></p>
       ${err ? `<p class="mt-note mt-err">${esc(err)}</p>` : ""}`));
   }
 
@@ -195,7 +202,7 @@
   function prejoin(msg) {
     const T_ = S.role === "t";
     const el = card(T_ ? `<button class="mt-close" data-a="home" aria-label="${esc(t("close"))}">✕</button><h1><i>▶</i>${esc(roomLabel(S.code))}</h1>
-        <p>${esc(t("tLead"))}</p><div class="mt-link"><code>${esc(roomUrl(S.code))}</code></div>
+        <p>${esc(roomOf(S.code) && roomOf(S.code).exp ? t("onceTill").replace("{t}", hhmm(roomOf(S.code).exp)) : t("tLead"))}</p><div class="mt-link"><code>${esc(roomUrl(S.code))}</code></div>
         <div class="mt-row" style="margin-top:8px"><button class="mt-btn" data-a="copy">${esc(t("copy"))}</button>${navigator.share ? `<button class="mt-btn" data-a="share">${esc(t("share"))}</button>` : ""}</div>
         <button class="mt-big" data-a="join">${esc(t("startLesson"))}</button>${msg || `<p class="mt-note">${esc(t("note"))}</p>`}`
       : `<h1><i>▶</i>${esc(t("sTitle"))}</h1><p class="mt-lead">${esc(t("sLead"))}</p>
@@ -256,13 +263,13 @@
   const TID = () => PFX + S.code + "-t";
   function start() {
     if (S.ended) return;
-    const id = S.role === "t" ? TID() : PFX + S.code + "-s-" + newCode().slice(0, 5);
+    let me = LS("sd_meet_me"); if (!/^[a-z0-9]{6}$/.test(me || "")) { me = newCode().slice(0, 6); LS("sd_meet_me", me) }   // устройство ученика — постоянный номер
+    const id = S.role === "t" ? TID() : PFX + S.code + "-s-" + me;
     const p = S.peer = new window.Peer(id, peerOpts());
     status(S.role === "t" ? "waitT" : "connecting");
     p.on("open", () => { S.busyN = 0; if (S.role === "s") dial(); else if (!S.live) status("waitT") });
-    p.on("call", c => { if (S.role !== "t") return c.close(); if (S.call && S.call !== c) { const o = S.call; S.call = null; try { o.close() } catch (e) { } }
-      S.call = c; c.answer(S.local); wireCall(c); status("connecting") });
-    p.on("connection", d => { if (S.role !== "t") return; if (S.conn && S.conn !== d) { const o = S.conn; S.conn = null; try { o.close() } catch (e) { } } S.conn = d; wireConn(d) });
+    p.on("call", c => { if (S.role !== "t") return c.close(); incoming("call", c) });
+    p.on("connection", d => { if (S.role !== "t") return; incoming("conn", d) });
     p.on("disconnected", () => { if (!S.ended && p === S.peer && !p.destroyed) setTimeout(() => { try { if (p === S.peer && p.disconnected && !p.destroyed) p.reconnect() } catch (e) { } }, 2000) });
     p.on("error", e => {
       if (p !== S.peer || S.ended) return; const ty = e && e.type;
@@ -272,6 +279,29 @@
         stopPeer(); setTimeout(start, 2500); return }
       if (/network|server-error|socket-error|socket-closed/.test(ty || "")) { if (!S.live) status("noSrv"); stopPeer(); setTimeout(start, 4000); return }
     });
+  }
+  /* В урок входит одно устройство ученика — то, что пришло первым (номер — sessionStorage sd_meet_lock_<код>). Другое устройство —
+     только если преподаватель нажмёт «Пустити»; «Ні» — устройству приходит deny, и оно больше не звонит. */
+  const takeCall = c => { if (S.call && S.call !== c) { const o = S.call; S.call = null; try { o.close() } catch (e) { } } S.call = c; c.answer(S.local); wireCall(c); status("connecting") };
+  const takeConn = d => { if (S.conn && S.conn !== d) { const o = S.conn; S.conn = null; try { o.close() } catch (e) { } } S.conn = d; wireConn(d) };
+  const denyX = x => { try { if (x.type === "data" || x.send) { const go = () => { try { x.send({ t: "deny" }) } catch (e) { } setTimeout(() => { try { x.close() } catch (e) { } }, 400) }; x.open ? go() : x.on("open", go) } else x.close() } catch (e) { } };
+  S.deny = new Set();
+  function incoming(kind, x) {
+    const LK = "sd_meet_lock_" + S.code; let lock = SS(LK);
+    if (!lock) { lock = x.peer; SS(LK, lock) }
+    if (x.peer === lock) return kind === "call" ? takeCall(x) : takeConn(x);
+    if (S.deny.has(x.peer)) return denyX(x);
+    if (!S.pend || S.pend.peer !== x.peer) { if (S.pend) { S.pend.call && denyX(S.pend.call); S.pend.conn && denyX(S.pend.conn) } S.pend = { peer: x.peer } }
+    S.pend[kind] = x; knock();
+  }
+  function knock() {
+    const d = $(".mt-dock"); if (!d || d.querySelector(".mt-knock")) return;
+    const k = document.createElement("div"); k.className = "mt-wait mt-knock";
+    k.innerHTML = `<span>${esc(t("knock"))}</span><div class="mt-row"><button class="mt-btn pri" data-k="1">${esc(t("letIn"))}</button><button class="mt-btn" data-k="0">${esc(t("noIn"))}</button></div>`;
+    d.appendChild(k); place();
+    k.onclick = e => { const b = e.target.closest("[data-k]"); if (!b) return; const P = S.pend; S.pend = null; k.remove(); if (!P) return;
+      if (b.dataset.k === "1") { SS("sd_meet_lock_" + S.code, P.peer); if (P.conn) takeConn(P.conn); if (P.call) takeCall(P.call) }
+      else { S.deny.add(P.peer); P.call && denyX(P.call); P.conn && denyX(P.conn) } };
   }
   function stopPeer() { const p = S.peer; S.peer = null; if (p) try { p.destroy() } catch (e) { } }
   function dial() {
@@ -340,6 +370,7 @@
     if (m.t === "st") { S.rMic = m.mic !== false; S.rCam = m.cam !== false; tagUpd() }
     else if (m.t === "pg" && S.role === "t") { S.sPage = { u: String(m.u || ""), ti: String(m.ti || "").slice(0, 120) }; pgUpd() }
     else if (m.t === "go" && S.role === "s") { const x = okPath(m.u); if (x) { frameGo(x.href); toast(t("opened")) } }
+    else if (m.t === "deny" && S.role === "s") return over(t("denied"));
     else if (m.t === "bye") {                                       // soft — страница просто перезагрузилась, человек сейчас вернётся
       if (S.role === "s" && !m.soft) return over(t("endedBy"));
       if (S.role === "t" && !m.soft) toast(t("endedByS"));
@@ -483,17 +514,25 @@
   }
 
   /* ---------- конец урока ---------- */
-  function hangup() { send({ t: "bye" }); setTimeout(() => over(t("ended")), 150) }
-  function over(msg) {
+  function hangup() {
+    send({ t: "bye" });
+    const r = S.role === "t" && roomOf(S.code), a = acc();
+    if (r && r.exp && a) { api({ type: "meet", act: "del", tok: a.tok, code: S.code }).catch(() => { }); ROOMS = ROOMS.filter(x => x.c !== S.code); return setTimeout(() => over(t("ended"), t("onceGone")), 150) }
+    setTimeout(() => over(t("ended")), 150);
+  }
+  function over(msg, note) {
     S.ended = true; clearTimeout(S.dialT); clearInterval(S.watchT); live(false);
     const c = S.call; S.call = null; if (c) try { c.close() } catch (e) { }
     const d = S.conn; S.conn = null; if (d) try { d.close() } catch (e) { }
     stopPeer(); if (S.local) S.local.getTracks().forEach(x => x.stop()); S.local = null; wakeOff();
     const sb = $(".mt-sound"); if (sb) sb.remove();
-    const el = card(`<h1><i>✓</i>${esc(msg)}</h1><button class="mt-big" data-a="back">${esc(t("back"))}</button>
+    const gone = !!note, denied = msg === t("denied");                   // комната удалена / устройство не пустили — назад в урок нельзя
+    const el = card(`<h1><i>${denied ? "!" : "✓"}</i>${esc(msg)}</h1>${note ? `<p class="mt-lead">${esc(note)}</p>` : ""}
+      ${gone && S.role === "t" ? `<button class="mt-big" data-a="rooms">${esc(t("myRooms"))}</button>` : gone || denied ? "" : `<button class="mt-big" data-a="back">${esc(t("back"))}</button>`}
       <div class="mt-row" style="justify-content:center;margin-top:6px"><button class="mt-btn" data-a="close">${esc(t("close"))}</button></div>`);
     el.onclick = e => { const b = e.target.closest("[data-a]"); if (!b) return;
       if (b.dataset.a === "back") { ui.innerHTML = ""; S.live = false; S.mic = true; S.cam = true; prejoin() }
+      else if (b.dataset.a === "rooms") { S.live = false; S.mic = true; S.cam = true; history.replaceState(null, "", BASE + "meet.html"); home() }
       else if (b.dataset.a === "close") { const p = framePath(); location.href = p && okPath(p) ? p : BASE } };
   }
   addEventListener("beforeunload", e => { if (S.live && !S.ended) { e.preventDefault(); e.returnValue = t("leaveQ"); return t("leaveQ") } });
