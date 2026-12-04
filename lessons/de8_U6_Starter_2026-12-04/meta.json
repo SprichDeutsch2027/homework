@@ -1,0 +1,125 @@
+{
+ "slug": "de8_U6_Starter_2026-12-04",
+ "date": "2026-12-04",
+ "date_h": "04.12.2026",
+ "id": "de8_U6",
+ "level": "Starter",
+ "title": "Farben & Dinge um mich herum · урок 6",
+ "stufe": "Starter",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "die Brille",
+   "f": "die Brillen",
+   "tr": "очки",
+   "ex": "Ich habe eine Brille.",
+   "ext": "У меня есть очки.",
+   "k": "c"
+  },
+  {
+   "w": "das Handy",
+   "f": "die Handys",
+   "tr": "мобильный телефон",
+   "ex": "Das ist ein Handy.",
+   "ext": "Это мобильный телефон.",
+   "k": "c"
+  },
+  {
+   "w": "der Schlüssel",
+   "f": "die Schlüssel",
+   "tr": "ключ",
+   "ex": "Wo ist der Schlüssel?",
+   "ext": "Где ключ?",
+   "k": "c"
+  },
+  {
+   "w": "das Buch",
+   "f": "die Bücher",
+   "tr": "книга",
+   "ex": "Das Buch ist neu.",
+   "ext": "Книга новая.",
+   "k": "c"
+  },
+  {
+   "w": "die Tasche",
+   "f": "die Taschen",
+   "tr": "сумка",
+   "ex": "Die Tasche ist groß.",
+   "ext": "Сумка большая.",
+   "k": "c"
+  },
+  {
+   "w": "die Farbe",
+   "f": "die Farben",
+   "tr": "цвет; краска",
+   "ex": "Rot ist eine Farbe.",
+   "ext": "Красный — это цвет.",
+   "k": "c"
+  },
+  {
+   "w": "rot",
+   "tr": "красный",
+   "ex": "Der Bus ist rot.",
+   "ext": "Автобус красный.",
+   "k": "c"
+  },
+  {
+   "w": "blau",
+   "tr": "синий, голубой",
+   "ex": "Das Auto ist blau.",
+   "ext": "Машина синяя.",
+   "k": "c"
+  },
+  {
+   "w": "suchen",
+   "f": "er sucht",
+   "tr": "искать",
+   "ex": "Ich suche den Schlüssel.",
+   "ext": "Я ищу ключ.",
+   "k": "c"
+  },
+  {
+   "w": "finden",
+   "f": "er findet",
+   "tr": "находить",
+   "ex": "Ich finde das Handy.",
+   "ext": "Я нахожу телефон.",
+   "k": "c"
+  },
+  {
+   "w": "die Flasche",
+   "f": "die Flaschen",
+   "tr": "бутылка",
+   "ex": "Die Flasche ist da.",
+   "ext": "Бутылка здесь.",
+   "k": "s"
+  },
+  {
+   "w": "der Kuli",
+   "f": "die Kulis",
+   "tr": "ручка (шариковая)",
+   "ex": "Das ist kein Kuli.",
+   "ext": "Это не ручка.",
+   "k": "s"
+  },
+  {
+   "w": "der Regenschirm",
+   "f": "die Regenschirme",
+   "tr": "зонт",
+   "ex": "Der Regenschirm ist blau.",
+   "ext": "Зонт синий.",
+   "k": "s"
+  },
+  {
+   "w": "der Geldbeutel",
+   "f": "die Geldbeutel",
+   "tr": "кошелёк",
+   "ex": "Mein Geldbeutel ist rot.",
+   "ext": "Мой кошелёк красный.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
