@@ -445,14 +445,35 @@
 
   /* ---------- серверы для соединения ---------- */
   const STUN = [{ urls: ["stun:stun.cloudflare.com:3478", "stun:stun.l.google.com:19302"] }];
+  /* TURN (Code.gs v19): пароль на 2 часа, свой на каждый вход. Ученику выдаётся, только пока преподаватель в комнате (он шлёт act: live раз в 4 минуты),
+     поэтому ученик, пришедший раньше, спрашивает ещё раз перед звонком (refreshIce). Преподаватель получает пароль в ответе на live. */
+  const hasTurn = ice => Array.isArray(ice) && ice.some(x => [].concat(x.urls || []).some(u => /^turns?:/.test(u)));
+  const iceKey = () => "sd_meet_ice_" + S.code;
+  function iceKeep(ice) { SS(iceKey(), JSON.stringify({ ice, exp: Date.now() + 100 * 60e3 })); return ice }
   async function iceServers() {
-    const K = "sd_meet_ice_" + S.code, c = jp(SS(K), null); if (c && c.exp > Date.now()) return c.ice;
+    const c = jp(SS(iceKey()), null); if (c && c.exp > Date.now()) return c.ice;
+    if (S.role === "t" && acc()) {                                   // преподаватель: «я в комнате» + пароль
+      try { const r = await api({ type: "meet", act: "live", tok: acc().tok, code: S.code });
+        if (r && r.ok) return Array.isArray(r.ice) && r.ice.length ? iceKeep(STUN.concat(r.ice)) : STUN } catch (e) { }
+    }
     try {
       const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 5000);
       const r = await (await fetch(EP + "?turn=1&room=" + encodeURIComponent(S.code), { signal: ac.signal })).json(); clearTimeout(tm);
-      if (r && Array.isArray(r.ice) && r.ice.length) { const ice = STUN.concat(r.ice); SS(K, JSON.stringify({ ice, exp: Date.now() + 2 * 3600e3 })); return ice }
+      if (r && Array.isArray(r.ice) && r.ice.length) return iceKeep(STUN.concat(r.ice));
     } catch (e) { }
     return STUN;
+  }
+  function liveBeat(off) {                                           // преподаватель: раз в 4 минуты «я ещё в комнате»; off — урок закончен
+    const a = acc(); if (S.role !== "t" || !a || !S.code) return;
+    api(off ? { type: "meet", act: "live", tok: a.tok, code: S.code, off: true } : { type: "meet", act: "live", tok: a.tok, code: S.code, ice: false }).catch(() => { });
+  }
+  setInterval(() => { if (S.role === "t" && S.peers && !S.ended) liveBeat() }, 4 * 60e3);
+  setInterval(() => { if (S.role === "s" && S.peers && !S.ended) refreshIce() }, 15000);   // ученик уже на связи без TURN — получить его заранее, на случай переподключения
+  async function refreshIce() {                                      // ученик без TURN: преподаватель мог появиться — спросить ещё раз (не чаще раза в 12 с)
+    if (S.role !== "s" || hasTurn(S.ice) || S.iceBusy || Date.now() - (S.iceAt || 0) < 12000) return;
+    S.iceBusy = true; S.iceAt = Date.now();
+    try { const ice = await iceServers(); if (hasTurn(ice)) { S.ice = ice; Object.values(S.peers || {}).forEach(p => { try { p.options.config.iceServers = ice } catch (e) { } }) } }
+    finally { S.iceBusy = false }
   }
   /* Два сервера знакомства: «o» — свой (Sprich Signal на компьютере преподавателя, адрес даёт Code.gs v15 вместе с комнатой),
      «p» — общий 0.peerjs.com. Преподаватель ждёт на обоих сразу; ученик звонит через свой, не нашёл там преподавателя — через общий, и так по очереди.
@@ -557,6 +578,7 @@
   function dial() {
     clearTimeout(S.dialT);
     if (S.ended || S.role !== "s" || !S.peers) return;
+    refreshIce();
     const P = (S.peers[S.via] && S.peers[S.via].open && !S.peers[S.via].destroyed) ? S.peers[S.via] : openPeers()[0];
     if (!P) { S.dialT = setTimeout(dial, 2000); return }
     S.via = S.kinds.find(x => S.peers[x] === P) || S.via;
@@ -955,7 +977,7 @@
 
   /* ---------- конец урока ---------- */
   function hangup() {
-    send({ t: "bye" });
+    send({ t: "bye" }); liveBeat(true);
     const r = S.role === "t" && roomOf(S.code), a = acc();
     if (r && r.exp && a) { api({ type: "meet", act: "del", tok: a.tok, code: S.code }).catch(() => { }); ROOMS = ROOMS.filter(x => x.c !== S.code); return setTimeout(() => over(t("ended"), t("onceGone")), 150) }
     setTimeout(() => over(t("ended")), 150);

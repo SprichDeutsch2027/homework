@@ -12,6 +12,8 @@ OWN, PUB, DEAD = "127.0.0.1:9001", "127.0.0.1:9002", "127.0.0.1:9009"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MIME = {".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp"}
 res = []
+LIVE = {}  # имитация act: live Code.gs v19
+FAKE_TURN = [{"urls": ["turn:127.0.0.1:3479?transport=udp"], "username": "u", "credential": "c"}]
 KEY = {}   # имитация MEET_KEY Code.gs v17: первый ключ компьютера преподавателя
 def ok(name, v): res.append(("✓" if v else "✗", name)); print(("✓" if v else "✗"), name, flush=True)
 
@@ -30,7 +32,9 @@ def mk(browser, mobile, srv_for, nick=None):
         r = route.request; q = urllib.parse.parse_qs(urllib.parse.urlparse(r.url).query)
         if r.method == "POST":
             d = json.loads(r.post_data or "{}")
-            if d.get("type") == "meet" and d.get("act") == "key":
+            if d.get("type") == "meet" and d.get("act") == "live":
+                LIVE[d.get("code")] = not d.get("off"); body = {"ok": True, "ice": None if d.get("ice") is False or d.get("off") else FAKE_TURN}
+            elif d.get("type") == "meet" and d.get("act") == "key":
                 if "jwk" not in KEY: KEY["jwk"] = d.get("jwk")
                 body = {"ok": True, "mine": (d.get("jwk") or {}).get("x") == KEY["jwk"].get("x")}
             elif d.get("type") == "meet": body = {"ok": True, "host": d.get("act") == "host" and d.get("code") == CODE, "rooms": [{"c": CODE, "lb": "Тест", "at": 1}], "srv": srv_for["t"]}
@@ -38,6 +42,7 @@ def mk(browser, mobile, srv_for, nick=None):
             else: body = {"ok": True}
         elif "room" in q and "turn" not in q: body = {"room": q["room"][0] == CODE, "srv": srv_for["s"], "key": KEY.get("jwk")}
         elif "v" in q: body = {"v": 17}
+        elif "turn" in q: body = {"ice": FAKE_TURN} if LIVE.get(q.get("room", [""])[0]) else {"ice": None, "wait": True}
         else: body = {"ice": None}
         route.fulfill(status=200, content_type="application/json", body=json.dumps(body), headers={"Access-Control-Allow-Origin": "*"})
     ctx.route("http://localhost:8123/**", site)
@@ -64,7 +69,7 @@ def video_ok(pg): return pg.evaluate("(() => { const v = document.querySelector(
 
 def scenario(browser, title, srv_for, expect_via, kill_own_mid=False, own=None, reload_s=False):
     print("—", title, flush=True)
-    KEY.clear()                        # новый контекст Chrome — новый компьютер преподавателя
+    KEY.clear(); LIVE.clear()          # новый контекст Chrome — новый компьютер преподавателя
     tc, tp, te = mk(browser, False, srv_for, nick="teach")
     sc, sp, se = mk(browser, True, srv_for)
     sp_log = []; sp.on("console", lambda m: sp_log.append(m.text[:160]))
@@ -76,6 +81,8 @@ def scenario(browser, title, srv_for, expect_via, kill_own_mid=False, own=None, 
         ok(f"{title}: видео у обоих", video_ok(tp) and video_ok(sp))
         ok(f"{title}: ученик звонит через «{expect_via}»", via(sp) == expect_via)
         ok(f"{title}: ученик проверил подпись преподавателя", sp.evaluate("!!window.sdMeet.verified"))
+        hasT = "(window.sdMeet.ice || []).some(x => [].concat(x.urls || []).some(u => /^turn/.test(u)))"
+        ok(f"{title}: TURN у обоих (преподаватель в комнате)", tp.evaluate(hasT) and sp.evaluate(hasT))
         if via(sp) != expect_via: print("   диагностика:", sp.evaluate("JSON.stringify({via: sdMeet.via, kinds: sdMeet.kinds, srv: sdMeet.srv, peers: Object.fromEntries(Object.entries(sdMeet.peers||{}).map(([k,p])=>[k,{open:p.open,dis:p.disconnected,des:p.destroyed}])), oFail: sdMeet.oFail})"), sp_log[-8:])
         if kill_own_mid and own:
             own.terminate(); own.wait(); time.sleep(6)
@@ -84,6 +91,23 @@ def scenario(browser, title, srv_for, expect_via, kill_own_mid=False, own=None, 
             sp.reload(); sp.wait_for_selector(".mt-big", timeout=15000); sp.click(".mt-big")
             ok(f"{title}: ученик перезагрузил страницу — снова в уроке", live(sp, 40000) and live(tp, 20000))
             ok(f"{title}: после перезагрузки — через «{expect_via}»", via(sp) == expect_via)
+    ok(f"{title}: без ошибок JS", not te and not se)
+    if te or se: print(te, se)
+    tc.close(); sc.close()
+
+def early(browser):
+    title = "ученик пришёл раньше преподавателя"; print("—", title, flush=True)
+    KEY.clear(); LIVE.clear(); srv = {"t": OWN, "s": OWN}
+    tc, tp, te = mk(browser, False, srv, nick="teach"); sc, sp, se = mk(browser, True, srv)
+    hasT = "(window.sdMeet.ice || []).some(x => [].concat(x.urls || []).some(u => /^turn/.test(u)))"
+    enter(sp); time.sleep(4)
+    ok(f"{title}: без преподавателя TURN не выдан", not sp.evaluate(hasT))
+    enter(tp)
+    ok(f"{title}: связь", live(tp, 40000) and live(sp, 40000))
+    time.sleep(13); sp.wait_for_function(hasT, timeout=20000)
+    ok(f"{title}: ученик получил TURN, когда пришёл преподаватель", sp.evaluate(hasT))
+    tp.evaluate("document.querySelector('.mt-bar [data-a=\"end\"]').click()"); time.sleep(2)
+    ok(f"{title}: конец урока — комната больше не «живая»", LIVE.get(CODE) is False)
     ok(f"{title}: без ошибок JS", not te and not se)
     if te or se: print(te, se)
     tc.close(); sc.close()
@@ -125,6 +149,7 @@ with sync_playwright() as p:
     br = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream",
          "--disable-features=LocalNetworkAccessChecks,BlockInsecurePrivateNetworkRequests,PrivateNetworkAccessSendPreflights"])
     scenario(br, "свой и общий работают", {"t": OWN, "s": OWN}, "o")
+    if os.environ.get("E"): early(br); br.close(); pub.terminate(); bad = sum(1 for r in res if r[0] == "✗"); print(f"\nитого: {len(res) - bad}/{len(res)}"); sys.exit(1 if bad else 0)
     if os.environ.get("Q"):
         quality(br, "uk"); quality(br, "ru"); br.close(); pub.terminate()
         bad = sum(1 for r in res if r[0] == "✗"); print(f"\nитого: {len(res) - bad}/{len(res)}"); sys.exit(1 if bad else 0)
@@ -135,6 +160,7 @@ with sync_playwright() as p:
     scenario(br, "перезагрузка ученика", {"t": OWN, "s": OWN}, "o", reload_s=True)
     own.terminate(); own.wait(); own = own_up()
     quality(br, "uk"); quality(br, "ru")
+    early(br)
     scenario(br, "свой сервер падает посреди урока", {"t": OWN, "s": OWN}, "o", kill_own_mid=True, own=own)
     br.close()
 pub.terminate()
