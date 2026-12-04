@@ -1,0 +1,192 @@
+{
+ "slug": "de27_U10_A1_2026-12-04",
+ "date": "2026-12-04",
+ "date_h": "04.12.2026",
+ "id": "de27_U10",
+ "level": "A1",
+ "title": "Feierabend & Entspannung · урок 10",
+ "stufe": "A1",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "das Sofa",
+   "f": "die Sofas",
+   "tr": "диван",
+   "ex": "Das Sofa ist sehr weich.",
+   "ext": "Диван очень мягкий.",
+   "k": "c"
+  },
+  {
+   "w": "leise",
+   "tr": "тихий; тихо",
+   "ex": "Bitte sprich leise!",
+   "ext": "Пожалуйста, говори тихо!",
+   "k": "c"
+  },
+  {
+   "w": "der Feierabend",
+   "f": "die Feierabende",
+   "tr": "конец рабочего дня, свободный вечер",
+   "ex": "Um fünf habe ich Feierabend.",
+   "ext": "В пять у меня заканчивается рабочий день.",
+   "k": "c"
+  },
+  {
+   "w": "ausschalten",
+   "f": "hat ausgeschaltet",
+   "tr": "выключать",
+   "ex": "Ich schalte den Laptop aus.",
+   "ext": "Я выключаю ноутбук.",
+   "k": "c"
+  },
+  {
+   "w": "der Balkon",
+   "f": "die Balkone / Balkons",
+   "tr": "балкон",
+   "ex": "Wir sitzen auf dem Balkon.",
+   "ext": "Мы сидим на балконе.",
+   "k": "c"
+  },
+  {
+   "w": "die Jogginghose",
+   "f": "die Jogginghosen",
+   "tr": "спортивные (домашние) штаны",
+   "ex": "Zu Hause trage ich eine Jogginghose.",
+   "ext": "Дома я ношу спортивные штаны.",
+   "k": "c"
+  },
+  {
+   "w": "nach Hause kommen",
+   "f": "ist nach Hause gekommen",
+   "tr": "приходить домой",
+   "ex": "Ich komme um sechs nach Hause.",
+   "ext": "Я прихожу домой в шесть.",
+   "k": "c"
+  },
+  {
+   "w": "einschlafen",
+   "f": "ist eingeschlafen",
+   "tr": "засыпать",
+   "ex": "Er schläft schnell ein.",
+   "ext": "Он быстро засыпает.",
+   "k": "c"
+  },
+  {
+   "w": "bequem",
+   "tr": "удобный",
+   "ex": "Die Hose ist sehr bequem.",
+   "ext": "Брюки очень удобные.",
+   "k": "c"
+  },
+  {
+   "w": "sich umziehen",
+   "f": "hat sich umgezogen",
+   "tr": "переодеваться",
+   "ex": "Ich ziehe mich schnell um.",
+   "ext": "Я быстро переодеваюсь.",
+   "k": "c"
+  },
+  {
+   "w": "nichts tun",
+   "tr": "ничего не делать",
+   "ex": "Heute will ich nichts tun.",
+   "ext": "Сегодня я хочу ничего не делать.",
+   "k": "c"
+  },
+  {
+   "w": "müde",
+   "tr": "уставший; сонный",
+   "ex": "Ich bin sehr müde.",
+   "ext": "Я очень устал.",
+   "k": "c"
+  },
+  {
+   "w": "sich hinlegen",
+   "f": "hat sich hingelegt",
+   "tr": "ложиться, прилечь",
+   "ex": "Ich lege mich kurz hin.",
+   "ext": "Я ненадолго прилягу.",
+   "k": "c"
+  },
+  {
+   "w": "fernsehen",
+   "f": "hat ferngesehen",
+   "tr": "смотреть телевизор",
+   "ex": "Er sieht abends fern.",
+   "ext": "Он смотрит телевизор по вечерам.",
+   "k": "c"
+  },
+  {
+   "w": "früh ins Bett gehen",
+   "f": "ist früh ins Bett gegangen",
+   "tr": "рано ложиться спать",
+   "ex": "Heute gehe ich früh ins Bett.",
+   "ext": "Сегодня я рано лягу спать.",
+   "k": "c"
+  },
+  {
+   "w": "der Spaziergang",
+   "f": "die Spaziergänge",
+   "tr": "прогулка",
+   "ex": "Wir machen einen Spaziergang.",
+   "ext": "Мы идём на прогулку.",
+   "k": "s"
+  },
+  {
+   "w": "die Ruhe (nur Singular)",
+   "tr": "покой, тишина",
+   "ex": "Ich brauche Ruhe.",
+   "ext": "Мне нужен покой.",
+   "k": "s"
+  },
+  {
+   "w": "endlich",
+   "tr": "наконец",
+   "ex": "Endlich bin ich zu Hause.",
+   "ext": "Наконец я дома.",
+   "k": "s"
+  },
+  {
+   "w": "faul",
+   "tr": "ленивый",
+   "ex": "Heute bin ich faul.",
+   "ext": "Сегодня я ленивый.",
+   "k": "s"
+  },
+  {
+   "w": "die Sendung",
+   "f": "die Sendungen",
+   "tr": "передача (по ТВ, радио)",
+   "ex": "Die Sendung ist lustig.",
+   "ext": "Передача смешная.",
+   "k": "s"
+  },
+  {
+   "w": "sich ausruhen",
+   "f": "hat sich ausgeruht",
+   "tr": "отдыхать",
+   "ex": "Ich ruhe mich aus.",
+   "ext": "Я отдыхаю.",
+   "k": "s"
+  },
+  {
+   "w": "abschalten",
+   "f": "hat abgeschaltet",
+   "tr": "отключиться (от работы), расслабиться",
+   "ex": "Am Abend schalte ich ab.",
+   "ext": "Вечером я отключаюсь от работы.",
+   "k": "s"
+  },
+  {
+   "w": "sich entspannen",
+   "f": "hat sich entspannt",
+   "tr": "расслабляться",
+   "ex": "Er entspannt sich auf dem Balkon.",
+   "ext": "Он расслабляется на балконе.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
