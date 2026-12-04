@@ -50,7 +50,7 @@
       busy: "Ця кімната вже відкрита в іншій вкладці чи на іншому пристрої. Закрийте її там і спробуйте ще.",
       mic: "Мікрофон", cam: "Камера", flip: "Інша камера", size: "Розмір вікна", mini: "Згорнути", q: "Якість зображення", qEco: "Економ", qStd: "Звичайна", qHd: "HD", qHow: "Одна на двох: змінюється і у вас, і у співрозмовника.",
       dev: "Камера, мікрофон, вигляд", spk: "Динамік", lvl: "Скажіть щось — смужка має рухатися.", micMuted: "Мікрофон вимкнено кнопкою внизу.", testSnd: "🔊 Перевірити звук",
-      view: "Вигляд", split: "Два вікна поруч: викладач ліворуч, учень праворуч", short: "Низьке вікно", devN: "Пристрій {n}", noDev: "Не знайдено",
+      view: "Вигляд", split: "Два вікна поруч: викладач ліворуч, учень праворуч", short: "Низьке вікно", side: "Обабіч вправи: викладач ліворуч, учень праворуч — текст не закривають", sideNo: "Замало місця, щоб вікна стали обабіч тексту, — вигляд звичайний", fold: "Згорнути кнопки", unfold: "Розгорнути кнопки", pgFold: "Згорнути", pgOpen: "Розгорнути", devN: "Пристрій {n}", noDev: "Не знайдено",
       qGet: "Отримую", qFps: "к/с", qKb: "кбіт/с", qRtt: "затримка", qMs: "мс", qDirect: "напряму", qRelay: "через сервер-посередник", qWeak: "Зв'язок слабкий — спробуйте «Економ».", qWait: "Ще немає з'єднання.", qSet: "Якість: {q}", end: "Завершити урок",
       send: "📍 Показати учню, де я", follow: "👁 Перейти до учня", stOn: "Учень зараз:", sent: "Учень бачить те саме місце",
       opened: "Викладач показав тобі місце на сторінці", lead: "Вести учня за собою (він бачить те саме місце)",
@@ -85,7 +85,7 @@
       busy: "Эта комната уже открыта в другой вкладке или на другом устройстве. Закройте её там и попробуйте ещё раз.",
       mic: "Микрофон", cam: "Камера", flip: "Другая камера", size: "Размер окна", mini: "Свернуть", q: "Качество изображения", qEco: "Эконом", qStd: "Обычное", qHd: "HD", qHow: "Одно на двоих: меняется и у вас, и у собеседника.",
       dev: "Камера, микрофон, вид", spk: "Динамик", lvl: "Скажите что-нибудь — полоска должна двигаться.", micMuted: "Микрофон выключен кнопкой внизу.", testSnd: "🔊 Проверить звук",
-      view: "Вид", split: "Два окна рядом: преподаватель слева, ученик справа", short: "Низкое окно", devN: "Устройство {n}", noDev: "Не найдено",
+      view: "Вид", split: "Два окна рядом: преподаватель слева, ученик справа", short: "Низкое окно", side: "По бокам упражнения: преподаватель слева, ученик справа — текст не закрывают", sideNo: "Мало места, чтобы окна встали по бокам текста, — вид обычный", fold: "Свернуть кнопки", unfold: "Развернуть кнопки", pgFold: "Свернуть", pgOpen: "Развернуть", devN: "Устройство {n}", noDev: "Не найдено",
       qGet: "Получаю", qFps: "к/с", qKb: "кбит/с", qRtt: "задержка", qMs: "мс", qDirect: "напрямую", qRelay: "через сервер-посредник", qWeak: "Связь слабая — попробуйте «Эконом».", qWait: "Ещё нет соединения.", qSet: "Качество: {q}", end: "Завершить урок",
       send: "📍 Показать ученику, где я", follow: "👁 Перейти к ученику", stOn: "Ученик сейчас:", sent: "Ученик видит то же место",
       opened: "Преподаватель показал тебе место на странице", lead: "Вести ученика за собой (он видит то же место)",
@@ -105,6 +105,8 @@
     flip: '<path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z"/><path d="M9 12.5a3 3 0 0 1 5.2-2M15 13a3 3 0 0 1-5.2 2"/><path d="M14.6 8.6v2h-2M9.4 17v-2h2"/>',
     size: '<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>',
     mini: '<path d="M5 12h14"/>',
+    up: '<path d="m6 15 6-6 6 6"/>', down: '<path d="m6 9 6 6 6-6"/>',
+    more: '<circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="12" r="1.4" fill="currentColor"/>',
     end: '<path d="M3.5 14.5c5-4.8 12-4.8 17 0l-2.3 2.6-3.4-1.4v-2.5c-1.9-.6-3.7-.6-5.6 0v2.5l-3.4 1.4z" fill="currentColor"/>' };
   const ico = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
 
@@ -773,6 +775,7 @@
         <span class="mt-tag"></span><span class="mt-warn" hidden></span><span class="mt-dot"></span></div>
         <div class="mt-me"><video playsinline autoplay muted></video><div class="mt-off" hidden>${ico("camOff")}</div><span class="mt-metag">${esc(t("you"))}</span></div></div>
       <div class="mt-bar">
+        <button data-a="fold" class="fold" title="${esc(t("fold"))}" aria-label="${esc(t("fold"))}" aria-expanded="true">${ico("up")}</button>
         <button data-a="mic" title="${esc(t("mic"))}" aria-label="${esc(t("mic"))}">${ico("mic")}</button>
         <button data-a="cam" title="${esc(t("cam"))}" aria-label="${esc(t("cam"))}">${ico("cam")}</button>
         <button data-a="flip" title="${esc(t("flip"))}" aria-label="${esc(t("flip"))}" hidden>${ico("flip")}</button>
@@ -785,11 +788,12 @@
         <div class="mt-qs"></div><small>${esc(t("qHow"))}</small></div>
       <div class="mt-qm mt-dv" hidden></div>
       ${T_ ? `<div class="mt-wait" hidden><span></span><br><button class="mt-btn" data-a="link">${esc(t("sendLink"))}</button></div>
-      <div class="mt-pg" hidden><span>${esc(t("stOn"))}</span><b></b><div class="mt-row"><button class="mt-btn" data-a="send">${esc(t("send"))}</button><button class="mt-btn" data-a="follow">${esc(t("follow"))}</button></div>
+      <div class="mt-pg" hidden><button class="mt-fold" data-a="pgfold" title="${esc(t("pgFold"))}" aria-label="${esc(t("pgFold"))}">${ico("up")}</button><button class="mt-pgc" data-a="pgfold" title="${esc(t("pgOpen"))}" aria-label="${esc(t("pgOpen"))}">📍 ${esc(t("student"))}${ico("down")}</button><span>${esc(t("stOn"))}</span><b></b><div class="mt-row"><button class="mt-btn" data-a="send">${esc(t("send"))}</button><button class="mt-btn" data-a="follow">${esc(t("follow"))}</button></div>
         <label class="mt-lead"><input type="checkbox" data-a="lead"${S.lead ? " checked" : ""}> ${esc(t("lead"))}</label></div>`
         : `<div class="mt-wait" hidden><span></span></div>`}`;
     ui.appendChild(d);
     d.classList.toggle("split", LS("sd_meet_split") === "1"); d.classList.toggle("short", LS("sd_meet_short") === "1"); d.classList.toggle("meL", T_);   // вид из ⚙
+    d.classList.toggle("fbar", LS("sd_meet_fbar") === "1"); const pgE = $(".mt-pg", d); if (pgE) pgE.classList.toggle("fold", LS("sd_meet_fpg") === "1");   // свёрнутые панели (04.12)
     S.size = LS("sd_meet_size") || (PHONE() ? "s" : "m"); sizeUpd();
     S.pos = jp(LS("sd_meet_pos"), null); place();
     d.querySelector(".mt-bar").onclick = e => { const b = e.target.closest("[data-a]"); if (b) act(b.dataset.a) };
@@ -805,7 +809,9 @@
     else if (a === "cam") { S.cam = !S.cam; S.local.getVideoTracks().forEach(x => x.enabled = S.cam && canSend()); btnUpd(); sendState(); setLocal() }
     else if (a === "flip") flip();
     else if (a === "size") { S.size = { s: "m", m: "l", l: "s" }[S.size] || "m"; LS("sd_meet_size", S.size); sizeUpd() }
-    else if (a === "mini") { $(".mt-dock").classList.add("mini"); place() }
+    else if (a === "mini") { $(".mt-dock").classList.add("mini"); sizeUpd(); place() }
+    else if (a === "fold") { const d = $(".mt-dock"), f = !d.classList.contains("fbar"); d.classList.toggle("fbar", f); LS("sd_meet_fbar", f ? "1" : "0"); foldUpd(); place() }
+    else if (a === "pgfold") { const e = $(".mt-pg"); if (!e) return; const f = !e.classList.contains("fold"); e.classList.toggle("fold", f); LS("sd_meet_fpg", f ? "1" : "0"); place() }
     else if (a === "q") { const m = $(".mt-qm"); m.hidden = !m.hidden; qPrev = null; qUpd(); qStats(); place() }
     else if (a === "dev") dvToggle();
     else if (a === "end") hangup();
@@ -835,11 +841,15 @@
       <button class="mt-btn" data-d="beep">${esc(t("testSnd"))}</button>
       <b class="mt-dvv">${esc(t("view"))}</b>
       <label class="mt-dvc"><input type="checkbox" data-d="split"${LS("sd_meet_split") === "1" ? " checked" : ""}> ${esc(t("split"))}</label>
+      ${PHONE() ? "" : `<label class="mt-dvc"><input type="checkbox" data-d="side"${LS("sd_meet_side") === "1" ? " checked" : ""}> ${esc(t("side"))}</label>`}
       <label class="mt-dvc"><input type="checkbox" data-d="short"${LS("sd_meet_short") === "1" ? " checked" : ""}> ${esc(t("short"))}</label>`;
     m.onchange = e => { const x = e.target, k = x.dataset.d;
       if (k === "mic") swapMic(x.value); else if (k === "cam") swapCam(x.value);
       else if (k === "spk") { LS("sd_meet_spk", x.value); const rv = $(".mt-rem video"); if (rv && rv.setSinkId) rv.setSinkId(x.value).catch(() => { }) }
-      else if (k === "split" || k === "short") { LS("sd_meet_" + k, x.checked ? "1" : "0"); $(".mt-dock").classList.toggle(k, x.checked); sizeUpd() } };
+      else if (k === "split" || k === "short" || k === "side") { LS("sd_meet_" + k, x.checked ? "1" : "0"); if (k !== "side") $(".mt-dock").classList.toggle(k, x.checked);
+        const other = { split: "side", side: "split" }[k];                 // «два окна рядом» и «по бокам упражнения» — что-то одно
+        if (other && x.checked) { LS("sd_meet_" + other, "0"); if (other === "split") $(".mt-dock").classList.remove("split"); const o = m.querySelector(`[data-d="${other}"]`); if (o) o.checked = false }
+        sizeUpd(); if (k === "side" && x.checked && !$(".mt-dock").classList.contains("side")) toast(t("sideNo")) } };
     m.onclick = e => { if (e.target.closest('[data-d="beep"]')) beep() };
     meter(at); place();
   }
@@ -880,6 +890,12 @@
     b("cam").innerHTML = ico(S.cam ? "cam" : "camOff"); b("cam").classList.toggle("off", !S.cam); b("cam").setAttribute("aria-pressed", String(!S.cam));
     b("flip").hidden = !(S.cams > 1 && S.cam && PHONE());
     b("cam").disabled = !S.local.getVideoTracks().length; b("mic").disabled = !S.local.getAudioTracks().length;
+    foldUpd();
+  }
+  function foldUpd() {                                                 // свёрнутые кнопки: одна кнопка «⋯»; красная точка — если выключены микрофон или камера
+    const d = $(".mt-dock"); if (!d) return; const b = d.querySelector('[data-a="fold"]'); if (!b) return; const f = d.classList.contains("fbar");
+    b.innerHTML = ico(f ? "more" : "up"); b.title = t(f ? "unfold" : "fold"); b.setAttribute("aria-label", b.title); b.setAttribute("aria-expanded", String(!f));
+    b.classList.toggle("warn", f && (!S.mic || !S.cam));
   }
   function setLocal() {
     const me = $(".mt-me"); if (!me) return; const v = me.querySelector("video");
@@ -925,7 +941,7 @@
     if (S.sPage) { e.querySelector("b").textContent = S.sPage.ti || S.sPage.u.replace(BASE, "/"); e.querySelector("b").title = S.sPage.u }
   }
   function sizeUpd() {
-    const d = $(".mt-dock"); if (!d) return; const v = $(".mt-rem video", d);
+    const d = $(".mt-dock"); if (!d) return; if (sideUpd(d)) return; const v = $(".mt-rem video", d);
     const W = { s: PHONE() ? 118 : 160, m: PHONE() ? 170 : 300, l: Math.min(innerWidth - 24, PHONE() ? innerWidth - 24 : 720) }[S.size] || 160;
     let r = v.videoWidth && v.videoHeight ? v.videoHeight / v.videoWidth : (S.role === "t" ? 4 / 3 : 3 / 4);
     r = Math.max(.56, Math.min(1.4, r));
@@ -937,7 +953,7 @@
     setTimeout(place, 220);
   }
   function place() {
-    const d = $(".mt-dock"); if (!d) return; const r = d.getBoundingClientRect(), h = r.height || 200;
+    const d = $(".mt-dock"); if (!d || d.classList.contains("side")) return; const r = d.getBoundingClientRect(), h = r.height || 200;
     const w = d.classList.contains("mini") ? 66 : (parseFloat(d.style.getPropertyValue("--w")) || r.width || 120);   // ширина «после анимации», а не посреди неё
     let x, y; if (S.pos) { x = S.pos.x * innerWidth; y = S.pos.y * innerHeight } else { x = innerWidth - w - 10; y = PHONE() ? 68 : 84 }
     x = Math.max(6, Math.min(innerWidth - w - 6, x)); y = Math.max(6, Math.min(innerHeight - Math.min(h, innerHeight - 12) - 6, y));
@@ -948,9 +964,57 @@
     d.style.left = x + "px"; d.style.top = y + "px";
   }
   addEventListener("resize", () => { sizeUpd(); place() });
+  /* ---------- вид «обабіч вправи» (04.12): викладач ліворуч від тексту, учень праворуч, угорі сторінки; текст не закривають ----------
+     Поле сторінки (.page уроку чи тесту) широке — вікна стають у поля; вузьке — сторінка трохи звужується (поля .page ширшають) рівно настільки, щоб вікна влізли.
+     Інші сторінки сайту не звужуються: вікна стають у вільні поля (не вужчі за 120 px). Кнопки й плашки — стовпчиком під правим вікном. */
+  const SIDE_W = { s: 170, m: 230, l: 310 }, SGAP = 12, TMIN = 520;
+  const sideWant = () => LS("sd_meet_side") === "1" && !PHONE();
+  function sideFrame(M) {                                              // у рамці: html.mt-side + ширші поля .page (M — px з кожного боку; null — прибрати)
+    const d = fdoc(); if (!d || !d.documentElement) return; const R = d.documentElement;
+    if (M == null) { R.classList.remove("mt-side"); return }
+    let st = d.getElementById("mt-side-css"); if (!st && d.head) { st = d.createElement("style"); st.id = "mt-side-css"; d.head.appendChild(st) }
+    const css = M > 0 ? `html.mt-side.mt-side .page{margin-left:${M}px!important;margin-right:${M}px!important}` : "";
+    if (st && st.textContent !== css) st.textContent = css; R.classList.add("mt-side");
+  }
+  function sideCalc() {
+    const d = fdoc(), w0 = SIDE_W[S.size] || SIDE_W.m; if (!d || !d.body) return null;
+    const W = d.documentElement.clientWidth || innerWidth; let w = w0, M = 0, tl, tr;
+    const pg = d.querySelector(".page");
+    if (pg) {
+      const cs = d.defaultView.getComputedStyle(pg), mw = parseFloat(cs.maxWidth) || W, pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0, pad = Math.min(pl, pr);
+      const nat = Math.max(0, (W - Math.min(mw, W)) / 2);              // поле без нашого зсуву (.page — по центру, margin auto)
+      if (nat + pad - 2 * SGAP >= w) { tl = nat + pl; tr = W - nat - pr }
+      else { w = Math.min(w0, Math.floor((W - TMIN - 4 * SGAP) / 2)); if (w < 120) return null;
+        M = Math.max(0, w + 2 * SGAP - pad); tl = M + pl; tr = W - M - pr }
+    } else {
+      let a = Infinity, b = -Infinity; const root = d.querySelector("main") || d.body;
+      [...root.querySelectorAll("p,li,h1,h2,h3,h4,td,label,input,textarea,img,svg,canvas,button")].slice(0, 400).forEach(e => {
+        if (e.closest(NOTMINE)) return; const r = e.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return; a = Math.min(a, r.left); b = Math.max(b, r.right) });
+      if (!isFinite(a)) { a = W / 2 - 300; b = W / 2 + 300 }
+      w = Math.max(120, Math.min(w0, Math.floor(Math.min(a, W - b) - 2 * SGAP))); if (W - 2 * (w + 2 * SGAP) < 300) return null; tl = a; tr = b;
+    }
+    const sb = d.querySelector(".sitebar .sb-dock") || d.querySelector(".sitebar");
+    const y = Math.round(Math.max(SGAP, sb ? sb.getBoundingClientRect().bottom + 10 : SGAP));
+    return { w: Math.round(w), M: Math.round(M), y, Lx: Math.round(Math.max(SGAP, tl - SGAP - w)), Rx: Math.round(Math.min(W - w - SGAP, tr + SGAP)) };
+  }
+  const vr = (v, dflt) => { const r = v && v.videoWidth && v.videoHeight ? v.videoHeight / v.videoWidth : dflt; return Math.max(.56, Math.min(1.4, r)) };
+  function sideUpd(d) {                                                // true — вигляд «обабіч» увімкнено і розставлено
+    const g = sideWant() && !d.classList.contains("mini") ? sideCalc() : null;
+    if (!g) { if (d.classList.contains("side")) { d.classList.remove("side"); sideFrame(null); setTimeout(place, 30) } else sideFrame(null); return false }
+    sideFrame(g.M); d.classList.add("side");
+    const short = d.classList.contains("short"), capH = Math.max(120, Math.round(innerHeight * .46));
+    const hOf = r => Math.min(capH, Math.round(g.w * (short ? Math.min(r, .56) : r)));
+    const T_ = S.role === "t", hT = hOf(vr($(".mt-rem video", d), T_ ? 3 / 4 : 3 / 4)), hM = hOf(vr($(".mt-me video", d), 3 / 4));
+    const meX = T_ ? g.Lx : g.Rx, thX = T_ ? g.Rx : g.Lx, hR = T_ ? hT : hM;     // викладач завжди ліворуч, учень праворуч
+    const v = { "--w": g.w + "px", "--tx": thX + "px", "--ty": g.y + "px", "--th": hT + "px", "--mx": meX + "px", "--my": g.y + "px", "--mh": hM + "px", "--sx": g.Rx + "px", "--sy": (g.y + hR + 8) + "px" };
+    for (const k in v) if (d.style.getPropertyValue(k) !== v[k]) d.style.setProperty(k, v[k]);
+    return true;
+  }
+  setInterval(() => { const d = $(".mt-dock"); if (d && (sideWant() || d.classList.contains("side"))) sizeUpd() }, 1000);   // сторінка в рамці змінилася, відео змінило розмір
+  frame.addEventListener("load", () => setTimeout(() => { const d = $(".mt-dock"); if (d) sizeUpd() }, 60));
   function dragOn(d) {
     const rem = d.querySelector(".mt-rem"); let st = null, lastTap = 0;
-    rem.addEventListener("pointerdown", e => { if (e.button) return; const r = d.getBoundingClientRect(); st = { x: e.clientX, y: e.clientY, l: r.left, t: r.top, moved: false, id: e.pointerId };
+    rem.addEventListener("pointerdown", e => { if (e.button || d.classList.contains("side")) return; const r = d.getBoundingClientRect(); st = { x: e.clientX, y: e.clientY, l: r.left, t: r.top, moved: false, id: e.pointerId };
       try { rem.setPointerCapture(e.pointerId) } catch (x) { } });
     rem.addEventListener("pointermove", e => { if (!st || e.pointerId !== st.id) return; const dx = e.clientX - st.x, dy = e.clientY - st.y;
       if (!st.moved && Math.hypot(dx, dy) < 6) return; if (!st.moved) { st.moved = true; d.classList.add("drag"); document.body.classList.add("mt-drag") }
@@ -983,7 +1047,7 @@
     setTimeout(() => over(t("ended")), 150);
   }
   function over(msg, note) {
-    HL.clear(); try { hlDraw() } catch (e) { }
+    HL.clear(); try { hlDraw() } catch (e) { } sideFrame(null);
     S.ended = true; clearTimeout(S.dialT); clearInterval(S.watchT); live(false);
     const c = S.call; S.call = null; if (c) try { c.close() } catch (e) { }
     const d = S.conn; S.conn = null; if (d) try { d.close() } catch (e) { }
