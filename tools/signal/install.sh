@@ -22,7 +22,8 @@ if [ ! -x "$DST/node/bin/node" ]; then
   LINE=$(curl -fsSL "$BASE/SHASUMS256.txt" | grep -E "darwin-$NA\.tar\.gz$")
   SUM=${LINE%% *}; FILE=${LINE##* }
   curl -fL# -o "$DST/node.tgz" "$BASE/$FILE"
-  echo "$SUM  $DST/node.tgz" | shasum -a 256 -c - >/dev/null || { echo "Node.js скачался с ошибкой — запустите ещё раз"; rm -f "$DST/node.tgz"; exit 1; }
+  GOT=$(shasum -a 256 "$DST/node.tgz" | cut -d' ' -f1)
+  [ "$GOT" = "$SUM" ] || { echo "Node.js скачался с ошибкой ($FILE: $GOT ≠ $SUM) — запустите ещё раз"; ls -la "$DST"; rm -f "$DST/node.tgz"; exit 1; }
   rm -rf "$DST/node"; mkdir "$DST/node"; tar -xzf "$DST/node.tgz" -C "$DST/node" --strip-components 1; rm -f "$DST/node.tgz"
 else echo "1/3 Node.js уже есть"; fi
 
@@ -53,7 +54,7 @@ launchctl bootstrap "gui/$(id -u)" "$PLIST"
 
 echo -n "Жду, пока сервер получит адрес в интернете"
 for i in $(seq 1 40); do
-  URL=$(curl -fsS http://127.0.0.1:9000/ 2>/dev/null | sed -n 's/.*"url":"\([^"]*\)".*/\1/p')
+  URL=$(curl -fsS http://127.0.0.1:9000/ 2>/dev/null | sed -n 's/.*"url":"\([^"]*\)".*/\1/p' || true)   # сервер ещё не поднялся — не выходим (set -e)
   [ -n "$URL" ] && break; echo -n "."; sleep 1
 done
 echo

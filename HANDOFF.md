@@ -1085,4 +1085,8 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
 - **Проверка:** `node tools/signal/test/protocol_test.js <порт> <порт эталона>` — 10 проверок, совпадает с эталонным `npm peer`;
   `python3 tools/signal/test/meet_signal_test.py <хранилище>` — два Chrome (ноутбук + телефон), 33 проверки (имитация Code.gs v17 с ключом компьютера): свой + общий, свой выключен, преподаватель не на своём, своего нет,
   перезагрузка ученика, свой сервер упал посреди урока (урок идёт); в каждом — подпись преподавателя проверена. Нужен `npm i peer` в `/tmp/ref` (эталон «общего» сервера).
+- **Состояние 04.12, 12:40:** установлен на MacBook Air преподавателя (`~/SprichSignal`, автозапуск включён), свойство `MEET_SRV_KEY` вписано в Apps Script,
+  `?room=<код>` отдаёт `srv` = адрес туннеля, браузер со страницы `sprichdeutsch2027.github.io/homework/meet.html` подключается к нему (`OPEN`).
+  Установщик для двойного щелчка — `~/Downloads/SprichSignal/Установить Sprich Signal.command` (в нём `install.sh`; повторный запуск обновляет `server.js` и перезапускает сервер).
+  Обновить код сервера на Mac: положить новый `server.js` в `~/SprichSignal` (папка подключена к чату) и запустить установщик ещё раз.
 - **Дальше:** свой домен → постоянный туннель Cloudflare и `"tunnel": "https://meet.<домен>"` в config.json; TURN остаётся Metered/Cloudflare (для домашнего TURN нужен «белый» IP).
