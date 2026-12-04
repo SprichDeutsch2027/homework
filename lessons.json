@@ -1,15 +1,5 @@
 [
 {
-"slug": "en8_U4_A1_2026-12-04",
-"title": "Colors & Everyday Objects · lesson 4",
-"stufe": "A1",
-"level": "A1",
-"date": "2026-12-04",
-"date_h": "04.12.2026",
-"lang": "ru",
-"part1": true
-},
-{
 "slug": "en24_U9_A2_2026-12-04",
 "title": "Fruits & Vegetables at the Market · lesson 9",
 "stufe": "A2",
@@ -19,6 +9,16 @@
 "lang": "ru",
 "part1": true,
 "part2": true
+},
+{
+"slug": "en8_U4_A1_2026-12-04",
+"title": "Colors & Everyday Objects · lesson 4",
+"stufe": "A1",
+"level": "A1",
+"date": "2026-12-04",
+"date_h": "04.12.2026",
+"lang": "ru",
+"part1": true
 },
 {
 "slug": "en7_U7_A1_2026-12-03",
