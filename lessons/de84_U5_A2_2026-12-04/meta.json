@@ -1,0 +1,189 @@
+{
+ "slug": "de84_U5_A2_2026-12-04",
+ "date": "2026-12-04",
+ "date_h": "04.12.2026",
+ "id": "de84_U5",
+ "level": "A2",
+ "title": "Hochzeit & große Feste · урок 5",
+ "stufe": "A2",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "die Braut",
+   "f": "die Bräute",
+   "tr": "невеста",
+   "ex": "Die Braut trägt ein weißes Kleid.",
+   "ext": "Невеста в белом платье.",
+   "k": "c"
+  },
+  {
+   "w": "der Bräutigam",
+   "f": "die Bräutigame",
+   "tr": "жених",
+   "ex": "Der Bräutigam ist sehr nervös.",
+   "ext": "Жених очень нервничает.",
+   "k": "c"
+  },
+  {
+   "w": "das Standesamt",
+   "f": "die Standesämter",
+   "tr": "загс",
+   "ex": "Sie heiraten auf dem Standesamt.",
+   "ext": "Они женятся в загсе.",
+   "k": "c"
+  },
+  {
+   "w": "die Kirche",
+   "f": "die Kirchen",
+   "tr": "церковь",
+   "ex": "Die Kirche ist sehr alt.",
+   "ext": "Церковь очень старая.",
+   "k": "c"
+  },
+  {
+   "w": "der Ring",
+   "f": "die Ringe",
+   "tr": "кольцо",
+   "ex": "Der Ring ist aus Gold.",
+   "ext": "Кольцо из золота.",
+   "k": "c"
+  },
+  {
+   "w": "gratulieren + Dat. (hat gratuliert)",
+   "tr": "поздравлять",
+   "ex": "Wir gratulieren dem Paar.",
+   "ext": "Мы поздравляем пару.",
+   "k": "c"
+  },
+  {
+   "w": "schenken + Dat. + Akk.",
+   "tr": "дарить",
+   "ex": "Ich schenke ihr Blumen.",
+   "ext": "Я дарю ей цветы.",
+   "k": "c"
+  },
+  {
+   "w": "der Umschlag",
+   "f": "die Umschläge",
+   "tr": "конверт",
+   "ex": "Das Geld ist im Umschlag.",
+   "ext": "Деньги в конверте.",
+   "k": "c"
+  },
+  {
+   "w": "die Glückwunschkarte",
+   "f": "die Glückwunschkarten",
+   "tr": "поздравительная открытка",
+   "ex": "Alle schreiben in die Glückwunschkarte.",
+   "ext": "Все пишут в открытку.",
+   "k": "c"
+  },
+  {
+   "w": "der Anzug",
+   "f": "die Anzüge",
+   "tr": "костюм",
+   "ex": "Er trägt einen dunklen Anzug.",
+   "ext": "Он в тёмном костюме.",
+   "k": "c"
+  },
+  {
+   "w": "das Kleid",
+   "f": "die Kleider",
+   "tr": "платье",
+   "ex": "Das Kleid ist blau.",
+   "ext": "Платье синее.",
+   "k": "c"
+  },
+  {
+   "w": "anstoßen (hat angestoßen) auf + Akk.",
+   "tr": "чокаться, поднимать бокалы",
+   "ex": "Wir stoßen auf das Paar an.",
+   "ext": "Мы чокаемся за пару.",
+   "k": "c"
+  },
+  {
+   "w": "die Torte",
+   "f": "die Torten",
+   "tr": "торт",
+   "ex": "Die Torte ist sehr groß.",
+   "ext": "Торт очень большой.",
+   "k": "c"
+  },
+  {
+   "w": "der Blumenstrauß",
+   "f": "die Blumensträuße",
+   "tr": "букет цветов",
+   "ex": "Der Blumenstrauß ist für dich.",
+   "ext": "Этот букет для тебя.",
+   "k": "c"
+  },
+  {
+   "w": "feierlich",
+   "tr": "торжественный, торжественно",
+   "ex": "Die Musik ist sehr feierlich.",
+   "ext": "Музыка очень торжественная.",
+   "k": "c"
+  },
+  {
+   "w": "zusagen (hat zugesagt)",
+   "tr": "подтвердить, что придёшь",
+   "ex": "Ich sage gleich zu.",
+   "ext": "Я сразу подтверждаю.",
+   "k": "s"
+  },
+  {
+   "w": "elegant",
+   "tr": "элегантный",
+   "ex": "Das Kleid ist elegant.",
+   "ext": "Платье элегантное.",
+   "k": "s"
+  },
+  {
+   "w": "mitbringen (hat mitgebracht)",
+   "tr": "принести с собой",
+   "ex": "Ich bringe Kuchen mit.",
+   "ext": "Я принесу пирог.",
+   "k": "s"
+  },
+  {
+   "w": "eine Rede halten (hat … gehalten)",
+   "tr": "произнести речь",
+   "ex": "Tom hält eine Rede.",
+   "ext": "Том произносит речь.",
+   "k": "s"
+  },
+  {
+   "w": "der Fotograf",
+   "f": "die Fotografen",
+   "tr": "фотограф",
+   "ex": "Der Fotograf macht ein Foto.",
+   "ext": "Фотограф делает снимок.",
+   "k": "s"
+  },
+  {
+   "w": "sich schick machen (hat sich … gemacht)",
+   "tr": "нарядиться",
+   "ex": "Ich mache mich schick.",
+   "ext": "Я наряжаюсь.",
+   "k": "s"
+  },
+  {
+   "w": "die Einladung",
+   "f": "die Einladungen",
+   "tr": "приглашение",
+   "ex": "Die Einladung ist schön.",
+   "ext": "Приглашение красивое.",
+   "k": "s"
+  },
+  {
+   "w": "absagen (hat abgesagt)",
+   "tr": "отказаться (прийти), отменить",
+   "ex": "Ich muss leider absagen.",
+   "ext": "Мне, к сожалению, придётся отказаться.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
