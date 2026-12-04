@@ -231,7 +231,7 @@
       lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=29"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=30"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
     l.onload = () => { fitBar(); crBar() }; document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -1143,8 +1143,7 @@
       B.push(o); if (B.length >= 3) break }
     if (!B.length) return null;
     const o = B[Math.floor(Math.random() * B.length)]; seenAdd(key, o.lem);
-    const ex1 = o.sent && o.sent.length <= 90 ? o.sent : "";
-    return { tl: I.tl, rank: I.rank, w: o.lem, f: "", tr: firstM2(o.tr[lang()]), ex: ex1, ext: "" };
+    return { tl: I.tl, rank: I.rank, w: o.lem, f: "", tr: firstM2(o.tr[lang()]), ex: "", ext: "" };      // пример — свой (figEx), не из текста
   }
   /* --- помощник: синоним или антоним к уже показанному слову (без перевода) --- */
   const GS = { uk: { s: "Синонім", a: "Антонім" }, ru: { s: "Синоним", a: "Антоним" } };
@@ -1191,16 +1190,32 @@
     gsShow(x); return true;
   }
   /* --- облачко по уровню --- */
-  const FT = { uk: { a1: "Слово уроку ✨", a2: "Пам’ятаєш?", show: "👁 переклад", ex: "приклад" }, ru: { a1: "Слово урока ✨", a2: "Помнишь?", show: "👁 перевод", ex: "пример" } };
+  const FT = { uk: { a1: "Слово уроку ✨", a2: "Пам’ятаєш?", ex: "💬 приклад" }, ru: { a1: "Слово урока ✨", a2: "Помнишь?", ex: "💬 пример" } };
+  /* пример героя — СВОЙ, не из текста страницы: пример урока (meta.json) или темы тренажёра, если его нет на странице, иначе — из словаря words/data/wk */
+  const exNorm = s => String(s || "").replace(/<[^>]*>/g, " ").replace(/&[a-z]+;/g, " ").toLowerCase().replace(/[^a-zäöüß0-9]+/g, " ").trim();
+  const exMark = (ex, w) => {               // подчеркнуть слово в примере словаря (по основе: geh- → geht, Bahnhof → Bahnhofs)
+    const k = lkKey(w); if (!k || / /.test(k)) return escH(ex);
+    const st = k.length > 4 ? k.replace(/(en|n|e)$/, "") : k;
+    return escH(ex).replace(/[A-Za-zÄÖÜäöüß]+/g, m => m.toLowerCase().startsWith(st) && m.length <= k.length + 4 ? `<u>${m}</u>` : m) };
+  async function figEx(x) {
+    const page = " " + exNorm(document.body.innerText) + " ", onPage = s => { const n = exNorm(s); return n.split(" ").length >= 2 && page.includes(" " + n + " ") };
+    if (x.ex && !onPage(x.ex)) return x;
+    x.ex = ""; x.ext = ""; x.html = 0;
+    const e = await wkGet(x.tl, lkKey(x.w)).catch(() => null), L = lang() === "ru" ? 1 : 2;
+    const A = (e && e.e || []).filter(a => a && a[0] && a[0].length <= 90 && !onPage(a[0]));
+    const a = A.find(a => a[L]) || A[0];
+    if (a) { x.ex = exMark(a[0], x.w); x.ext = a[L] || ""; x.html = 1 }
+    return x;
+  }
   const FTL = { de: { b1: "Erinnerst du dich?", b2: "Benutz es heute!", own: "✍️ Bilde einen eigenen Satz!" }, en: { b1: "Remember this one?", b2: "Use it today!", own: "✍️ Make your own sentence!" } };
-  function figCard(x) {
+  function figCard(x) {                    // сначала слово и перевод; пример — по нажатию «💬 приклад»
     const r = x.rank ?? 2, t = FT[lang()], tg = FTL[x.tl] || FTL.de, ex = x.ex ? (x.html ? x.ex : escH(x.ex)) : "";
     const word = r <= 2.5 ? `<b class="sf-w sf-type" lang="${x.tl}" style="--n:${[...x.w].length}">${[...x.w].map((c, i) => `<span style="--i:${i}">${escH(c)}</span>`).join("")}</b>` : `<b class="sf-w" lang="${x.tl}">${escH(x.w)}</b>`;
     const forms = x.f && r >= 2 ? `<small class="sf-f" lang="${x.tl}">${escH(x.f)}</small>` : "";
-    if (r <= 1.5) return `<i class="sf-h">${t.a1}</i>${word}${forms}<span class="sf-tr big">${escH(x.tr)}</span>${ex ? `<span class="sf-ex" lang="${x.tl}">${ex}</span>${x.ext ? `<span class="sf-ext">${escH(x.ext)}</span>` : ""}` : ""}`;
-    if (r <= 2.5) return `<i class="sf-h">${t.a2}</i>${word}${forms}<span class="sf-tr">${escH(x.tr)}</span>${ex ? `<span class="sf-ex" lang="${x.tl}">${ex}</span>` : ""}`;
-    return `<i class="sf-h" lang="${x.tl}">${r >= 4 ? tg.b2 : tg.b1}</i>${word}${forms}${ex ? `<span class="sf-ex" lang="${x.tl}">${ex}</span>` : ""}` +
-      `<button type="button" class="sf-show">${t.show}</button><span class="sf-tr" hidden>${escH(x.tr)}</span>${r >= 4 ? `<span class="sf-own" lang="${x.tl}">${tg.own}</span>` : ""}`;
+    const head = r <= 1.5 ? `<i class="sf-h">${t.a1}</i>` : r <= 2.5 ? `<i class="sf-h">${t.a2}</i>` : `<i class="sf-h" lang="${x.tl}">${r >= 4 ? tg.b2 : tg.b1}</i>`;
+    const exb = ex ? `<button type="button" class="sf-show">${t.ex}</button><span class="sf-exw" hidden><span class="sf-ex" lang="${x.tl}">${ex}</span>` +
+      `${x.ext && r <= 1.5 ? `<span class="sf-ext">${escH(x.ext)}</span>` : ""}${r >= 4 ? `<span class="sf-own" lang="${x.tl}">${tg.own}</span>` : ""}</span>` : "";
+    return `${head}${word}${forms}<span class="sf-tr${r <= 1.5 ? " big" : ""}">${escH(x.tr)}</span>${exb}`;
   }
   /* ёлочная игрушка в руке героя (рука в кадре talk — 86 % ширины, 58 % высоты рисунка) */
   const ORN = `<svg class="sf-orn" viewBox="0 0 24 40" aria-hidden="true"><path d="M12 0v11" stroke="#7A6A4A" stroke-width="1.2"/><rect x="8.5" y="10" width="7" height="5" rx="1.2" fill="#D9B44A"/>` +
@@ -1220,6 +1235,7 @@
     if (!force && Date.now() - (+(LS("sd_gs_at") || 0)) < 30000) return false;            // помощник только что говорил — не перебиваем
     const x = lk ? await lkPick() : await figWord();      // на уроке — только по правилам урока (нет подходящего нового слова — не приходим)
     if (!x || figBusy) return false;
+    await figEx(x).catch(() => { x.ex = "" }); if (figBusy) return false;
     figBusy = true; LS("sd_fig_at", String(Date.now())); if (g.classList.contains("open")) drawGuide(false);     // подсказку помощника сворачиваем — не спорят
     const xm = hatsOn(), sp = xm ? "sp_x" : "sp", who = FIG.who[Math.floor(Math.random() * FIG.who.length)], src = f => `${BASE}words/img/loc/${sp}/${who}_${f}.webp`;
     const narrow = innerWidth < 640, side = Math.random() < .5 ? "L" : "R", low = narrow || Math.random() < .4;      // низко — у нижнего края, там можно уйти «через» экран
@@ -1238,7 +1254,7 @@
     img.src = src("cheer"); await new Promise(res => setTimeout(res, 700)); img.src = src("talk"); f.classList.add("in", "talk");
     const say = () => playW(x.w.replace(/\s*\(.*?\)\s*/g, " ").trim(), x.tl);
     b.querySelector(".sf-w").onclick = say;
-    const sh = b.querySelector(".sf-show"); if (sh) sh.onclick = () => { sh.remove(); b.querySelector(".sf-tr").hidden = false; left += 4000 };
+    const sh = b.querySelector(".sf-show"); if (sh) sh.onclick = () => { sh.remove(); b.querySelector(".sf-exw").hidden = false; left = Math.max(left, 0) + 6000 };
     let left = r <= 1.5 ? 15000 : r <= 2.5 ? 13000 : 11000; if (!lk) left = 9000;
     const bye = async () => {
       if (!f.isConnected || f.classList.contains("out")) return; f.classList.add("out"); f.classList.remove("in", "talk"); clearInterval(tick);

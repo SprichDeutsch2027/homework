@@ -189,4 +189,4 @@ if($("send"))$("send").onclick=async()=>{const msg=$("msg");if(!who()){msg.textC
    if(r.status==="error")return fail(r.msg||"error");last="pending"}catch(e){last=e.message}}
  fail(last)};
 if($("repcopy"))$("repcopy").onclick=async()=>{try{await navigator.clipboard.writeText($("rep").value)}catch(e){$("rep").select();document.execCommand("copy")}};
-})();</script><script src="site.js?v=38" defer></script></body></html>
+})();</script><script src="site.js?v=39" defer></script></body></html>

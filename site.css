@@ -483,6 +483,7 @@ html.sd-lkid .lnav a.next{transform:rotate(.8deg);box-shadow:3px 4px 0 var(--acc
 .sfig.lk .sfig-b .sf-tr{display:block;margin-top:4px;color:#9B1C25;font-weight:650;font-size:15.5px;line-height:1.3}
 .sfig.lk .sfig-b .sf-tr.big{font-size:18px}
 .sfig.lk .sfig-b .sf-tr[hidden]{display:none}
+.sfig.lk .sfig-b .sf-exw{display:block}.sfig.lk .sfig-b .sf-exw[hidden]{display:none}
 .sfig.lk .sfig-b .sf-ex{display:block;margin-top:7px;padding-top:6px;border-top:1.5px dashed #E8D9C4;color:var(--sd-ink);font-weight:450;font-size:14.5px;line-height:1.35}
 .sfig.lk .sfig-b .sf-ex u{text-decoration:none;background:linear-gradient(transparent 58%,rgba(245,184,61,.45) 58% 92%,transparent 92%)}
 .sfig.lk .sfig-b .sf-ext{display:block;margin-top:2px;color:var(--sd-mute);font-weight:400;font-size:13px;line-height:1.3}
