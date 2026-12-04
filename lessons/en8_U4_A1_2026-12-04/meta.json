@@ -1,0 +1,162 @@
+{
+ "slug": "en8_U4_A1_2026-12-04",
+ "date": "2026-12-04",
+ "date_h": "04.12.2026",
+ "id": "en8_U4",
+ "level": "A1",
+ "title": "Colors & Everyday Objects · lesson 4",
+ "stufe": "A1",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "a color /ˈkʌlər/",
+   "tr": "цвет",
+   "ex": "What color is it?",
+   "ext": "Какого он цвета?",
+   "k": "c"
+  },
+  {
+   "w": "red /rɛd/",
+   "tr": "красный",
+   "ex": "My car is red.",
+   "ext": "Моя машина красная.",
+   "k": "c"
+  },
+  {
+   "w": "an umbrella /ʌmˈbrɛlə/",
+   "tr": "зонт",
+   "ex": "It's a big umbrella.",
+   "ext": "Это большой зонт.",
+   "k": "c"
+  },
+  {
+   "w": "brown /braʊn/",
+   "tr": "коричневый",
+   "ex": "I have a brown bag.",
+   "ext": "У меня коричневая сумка.",
+   "k": "c"
+  },
+  {
+   "w": "glasses /ˈɡlæsɪz/ (только мн. ч.)",
+   "tr": "очки",
+   "ex": "My glasses are new.",
+   "ext": "Мои очки новые.",
+   "k": "c"
+  },
+  {
+   "w": "white /waɪt/",
+   "tr": "белый",
+   "ex": "The cup is white.",
+   "ext": "Чашка белая.",
+   "k": "c"
+  },
+  {
+   "w": "dark /dɑrk/",
+   "tr": "тёмный (о цвете)",
+   "ex": "My bike is dark blue.",
+   "ext": "Мой велосипед тёмно-синий.",
+   "k": "c"
+  },
+  {
+   "w": "a notebook /ˈnoʊtbʊk/",
+   "tr": "блокнот, тетрадь",
+   "ex": "This is my notebook.",
+   "ext": "Это мой блокнот.",
+   "k": "c"
+  },
+  {
+   "w": "yellow /ˈjɛloʊ/",
+   "tr": "жёлтый",
+   "ex": "Look, a yellow bus!",
+   "ext": "Смотри, жёлтый автобус!",
+   "k": "c"
+  },
+  {
+   "w": "gray /ɡreɪ/ (брит. grey)",
+   "tr": "серый",
+   "ex": "Her cat is gray.",
+   "ext": "Её кошка серая.",
+   "k": "c"
+  },
+  {
+   "w": "a bottle /ˈbɑtl/",
+   "tr": "бутылка",
+   "ex": "Where is my bottle?",
+   "ext": "Где моя бутылка?",
+   "k": "c"
+  },
+  {
+   "w": "blue /blu/",
+   "tr": "синий, голубой",
+   "ex": "The sky is blue.",
+   "ext": "Небо голубое.",
+   "k": "c"
+  },
+  {
+   "w": "light /laɪt/",
+   "tr": "светлый (о цвете)",
+   "ex": "I like light green.",
+   "ext": "Мне нравится светло-зелёный.",
+   "k": "c"
+  },
+  {
+   "w": "black /blæk/",
+   "tr": "чёрный",
+   "ex": "His phone is black.",
+   "ext": "Его телефон чёрный.",
+   "k": "c"
+  },
+  {
+   "w": "green /ɡrin/",
+   "tr": "зелёный",
+   "ex": "The apple is green.",
+   "ext": "Яблоко зелёное.",
+   "k": "c"
+  },
+  {
+   "w": "headphones /ˈhɛdˌfoʊnz/ (только мн. ч.)",
+   "tr": "наушники",
+   "ex": "My headphones are white.",
+   "ext": "Мои наушники белые.",
+   "k": "s"
+  },
+  {
+   "w": "a charger /ˈtʃɑrdʒər/",
+   "tr": "зарядка (зарядное устройство)",
+   "ex": "Is this your charger?",
+   "ext": "Это твоя зарядка?",
+   "k": "s"
+  },
+  {
+   "w": "a wallet /ˈwɑlɪt/",
+   "tr": "кошелёк, бумажник",
+   "ex": "My wallet is brown.",
+   "ext": "Мой кошелёк коричневый.",
+   "k": "s"
+  },
+  {
+   "w": "a lunchbox /ˈlʌntʃˌbɑks/",
+   "tr": "ланч-бокс, контейнер для обеда",
+   "ex": "My lunchbox is blue.",
+   "ext": "Мой ланч-бокс синий.",
+   "k": "s"
+  },
+  {
+   "w": "round /raʊnd/",
+   "tr": "круглый",
+   "ex": "It's a round box.",
+   "ext": "Это круглая коробка.",
+   "k": "s"
+  },
+  {
+   "w": "bright /braɪt/",
+   "tr": "яркий",
+   "ex": "I like bright colors.",
+   "ext": "Мне нравятся яркие цвета.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
