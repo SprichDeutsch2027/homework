@@ -1,0 +1,30 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de8_U6_part2_0",
+   "s": "Was suchen Sie?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de8_U6_part2_1",
+   "s": "Ja, hier, bitte.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de8_U6_part2_2",
+   "s": "Müller: Entschuldigung, was suchen Sie?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de8_U6_part2_3",
+   "s": "Müller: Und was ist das?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de8_U6_part2_4",
+   "s": "Müller: Und das hier?",
+   "src": "part2.html"
+  }
+ ]
+}

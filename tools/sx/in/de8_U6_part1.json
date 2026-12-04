@@ -1,0 +1,75 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de8_U6_part1_0",
+   "s": "Lernst du jetzt Deutsch?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U6_part1_1",
+   "s": "Trinkst du oft Kaffee?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U6_part1_2",
+   "s": "Nimmst du oft ein Taxi?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U6_part1_3",
+   "s": "Arbeitest du heute?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U6_part1_4",
+   "s": "Dennis ist im Büro.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U6_part1_5",
+   "s": "Er hat Tee.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U6_part1_6",
+   "s": "Der Tee ist warm.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U6_part1_7",
+   "s": "Dennis, was ist das?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U6_part1_8",
+   "s": "Und hier ist er!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U6_part1_9",
+   "s": "Super, danke, Felix!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U6_part1_10",
+   "s": "Ist deine Tasche groß?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U6_part1_11",
+   "s": "Ist dein Handy blau?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U6_part1_12",
+   "s": "Hast du eine Brille?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U6_part1_13",
+   "s": "Wer sucht, wer findet?",
+   "src": "part1.html"
+  }
+ ]
+}
