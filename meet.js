@@ -117,9 +117,14 @@
   /* ---------- комнаты преподавателя: хранит сервер (Code.gs v14), создаёт только учётная запись из MEET_HOST ---------- */
   const TK = "61319aa1a62c";
   const acc = () => { const a = jp(LS("sd_acc"), null); return a && a.nick && a.tok ? a : null };
-  async function api(o) {                                            // POST на Code.gs, как site.js (text/plain — без лишних проверок браузера)
-    const r = await fetch(EP, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ token: TK }, o)) });
-    return r.json();
+  async function api(o, ms) {                                        // POST на Code.gs, как site.js (text/plain — без лишних проверок браузера)
+    const ac = new AbortController(), tm = setTimeout(() => ac.abort(), ms || 25000);   // 04.12: зависший запрос больше не держит «Проверяем…» навсегда
+    try { const r = await fetch(EP, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ token: TK }, o)), signal: ac.signal });
+      return await r.json() } finally { clearTimeout(tm) }
+  }
+  function slowBtn(n) {                                              // сервер Google молчит дольше 8 с — кнопка «Попробовать ещё» (то же, что перезагрузка страницы)
+    return setTimeout(() => { if (n !== routeN || S.live || S.peer) return; const c = $(".mt-card", ui); if (!c || c.querySelector(".mt-big")) return;
+      const b = document.createElement("button"); b.className = "mt-big"; b.textContent = t("retry"); b.onclick = () => route(); c.appendChild(b) }, 8000);
   }
   async function getJ(q) { const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 15000); try { return await (await fetch(EP + q, { signal: ac.signal })).json() } finally { clearTimeout(tm) } }
   let ROOMS = [];
@@ -341,7 +346,7 @@
     if (!/^[a-z0-9]{6,12}$/.test(c)) return home(t("badCode"));
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.RTCPeerConnection || !window.Peer) return card(`<h1><i>✕</i>${esc(t("title"))}</h1><p class="mt-lead">${esc(t("oldBr"))}</p>`);
     card(`<h1><i>▶</i>${esc(t("title"))}</h1><p class="mt-lead">${esc(t("checking"))}</p>`);
-    S.code = c; S.role = "s";
+    S.code = c; S.role = "s"; const slow = slowBtn(n);
     try {
       const a = acc();
       if (a) { const r = await api({ type: "meet", act: "host", tok: a.tok, code: c }); if (n !== routeN) return;
@@ -352,7 +357,7 @@
       S.srv = g.srv || "";                                          // Code.gs v17: адрес своего сервера связи Sprich Signal (нет — только общий)
       S.hostKey = g.key && g.key.x ? await crypto.subtle.importKey("jwk", Object.assign({ ext: true }, g.key), { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]) : null;
       prejoin();
-    } catch (e) { if (n !== routeN) return; netErr(route) }
+    } catch (e) { if (n !== routeN) return; netErr(route) } finally { clearTimeout(slow) }
   }
   addEventListener("hashchange", route);
   function netErr(again) { card(`<h1><i>!</i>${esc(t("netErr"))}</h1><button class="mt-big" data-a="r">${esc(t("retry"))}</button>`).onclick = e => { if (e.target.closest("[data-a]")) again() } }
