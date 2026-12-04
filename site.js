@@ -15,11 +15,11 @@
     if (!/\/words\//.test(location.pathname) && (dl === "ru" || dl === "uk") && (/\/lessons\//.test(location.pathname) || !/\/((index|stats|basket|notes)\.html)?$/.test(location.pathname))) return dl;   // тест ДЗ — на языке теста
     return LS("wr_ui_l") === "ru" ? "ru" : "uk" };
   const T = {
-    uk: { langC: "УКР", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", basket: "Кошик", notes: "Нотатки", pad: "Блокнот", train: "Тренажер", tx: "Тексти", read: "Чтиво", school: "Школа", goethe: "Ґете", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка", drill: "💪 Потренуватися" },
-    ru: { langC: "РУС", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", basket: "Корзинка", notes: "Заметки", pad: "Блокнот", train: "Тренажёр", tx: "Тексты", read: "Чтиво", school: "Школа", goethe: "Гёте", gram: "Грамматика", hw: "Уроки", hide: "Скрыть", more: "Ещё подсказка", drill: "💪 Потренироваться" } };
-  const SEC = [["train", "words/#/"], ["school", "words/#/school"], ["goethe", "words/#/goethe"], ["gram", "words/#/gram"], ["hw", "index.html#hw"], ["basket", "basket.html"], ["notes", "notes.html"], ["stats", "stats.html"]];
+    uk: { langC: "УКР", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", meet: "Відеоурок", basket: "Кошик", notes: "Нотатки", pad: "Блокнот", train: "Тренажер", tx: "Тексти", read: "Чтиво", school: "Школа", goethe: "Ґете", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка", drill: "💪 Потренуватися" },
+    ru: { langC: "РУС", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", meet: "Видеоурок", basket: "Корзинка", notes: "Заметки", pad: "Блокнот", train: "Тренажёр", tx: "Тексты", read: "Чтиво", school: "Школа", goethe: "Гёте", gram: "Грамматика", hw: "Уроки", hide: "Скрыть", more: "Ещё подсказка", drill: "💪 Потренироваться" } };
+  const SEC = [["train", "words/#/"], ["school", "words/#/school"], ["goethe", "words/#/goethe"], ["gram", "words/#/gram"], ["hw", "index.html#hw"], ["meet", "meet.html"], ["basket", "basket.html"], ["notes", "notes.html"], ["stats", "stats.html"]];
   /* цвет раздела = цвет уровня A1…C2; значки — линии 24×24 */
-  const COL = { train: "#0E9F78", tx: "#0B8FD0", read: "#B87500", school: "#B87500", goethe: "#E8641B", gram: "#DC3F5B", hw: "#7357F6", basket: "#0F8B8D", notes: "#C2367F", stats: "#1C2238" };
+  const COL = { train: "#0E9F78", tx: "#0B8FD0", read: "#B87500", school: "#B87500", goethe: "#E8641B", gram: "#DC3F5B", hw: "#7357F6", meet: "#2F6BD8", basket: "#0F8B8D", notes: "#C2367F", stats: "#1C2238" };
   const ICO = {
     train: '<rect x="3" y="7" width="13" height="14" rx="2.5"/><path d="M8 3.5h10.5A2.5 2.5 0 0 1 21 6v11"/><path d="M7 12.5h5M7 16h3"/>',
     tx: '<path d="M4 6a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 6v8a2.5 2.5 0 0 1-2.5 2.5H10L5.5 20.5v-4A1.5 1.5 0 0 1 4 15z"/><path d="M8 8.5h8M8 12h5"/>',
@@ -28,6 +28,7 @@
     goethe: '<circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4 7.2 21l4.8-2.6 4.8 2.6-1.4-7.6"/>',
     gram: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><path d="M17 13.5v7M13.5 17h7"/>',
     hw: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="m9 9.6 1.8 1.8 3.6-3.7"/>',
+    meet: '<rect x="2.5" y="6.5" width="13" height="11" rx="2.5"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/>',
     basket: '<path d="M3.5 9.5h17l-1.6 9.2a2 2 0 0 1-2 1.8H7.1a2 2 0 0 1-2-1.8z"/><path d="m8 9.5 3-6M16 9.5l-3-6M9.5 13.5v3.5M14.5 13.5v3.5"/>',
     notes: '<path d="M6.5 3.5h11A2.5 2.5 0 0 1 20 6v12.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18.5V6a2.5 2.5 0 0 1 2.5-2.5z"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/><path d="M8 1.8v3.4M12 1.8v3.4M16 1.8v3.4"/>',
     pad: '<path d="M4.5 19.5 5.6 15 15.8 4.8a2.1 2.1 0 0 1 3 3L8.6 18z"/><path d="m13.8 6.8 3 3"/><path d="M4 21.5h7"/>',
@@ -173,6 +174,7 @@
       return { sec: "train", key: "train" };
     }
     if (/\/stats\.html$/.test(p)) return { sec: "stats", key: null };
+    if (/\/meet\.html$/.test(p)) return { sec: "meet", key: null };              // Sprich Meet (04.12): site.js там не подключён, но пусть будет
     if (/\/basket\.html$/.test(p)) return { sec: "basket", key: "basket" };
     if (/\/notes\.html$/.test(p)) return { sec: "notes", key: "notes" };          // на странице свои герои
     if (/\/lessons\//.test(p)) return { sec: /\/lessons\/dtz/i.test(p) ? "goethe" : "hw", key: /\/lessons\/[^/]+\/(index\.html)?$/.test(p) ? "lesson" : "lpart" };   // уроки: страница урока и его части
@@ -229,7 +231,7 @@
       lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=28"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=29"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
     l.onload = () => { fitBar(); crBar() }; document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -240,7 +242,7 @@
   function drawBar() {
     const w = where(), t = T[lang()];
     bar.innerHTML = `<div class="sb-dock"><a class="sb-brand" href="${BASE}" aria-label="Sprich Deutsch">${LOGO}<b>Sprich<br>Deutsch</b></a><div class="sb-tabs">${SEC.map(([k, href]) =>
-      `<a class="sb-tab${w.sec === k ? " on" : ""}" data-k="${k}" style="--c:${COL[k]}" href="${BASE}${href}" title="${t[k]}"${w.sec === k ? ' aria-current="page"' : ""}>${svg(k)}<span>${t[k]}</span></a>`).join("")}</div>${padBtn()}${accBtn()}${/^(test|lesson|lpart)$/.test(w.key) ? "" :
+      `<a class="sb-tab${w.sec === k ? " on" : ""}" data-k="${k}" style="--c:${COL[k]}" href="${BASE}${href}"${k === "meet" ? ' target="_top"' : ""} title="${t[k]}"${w.sec === k ? ' aria-current="page"' : ""}>${svg(k)}<span>${t[k]}</span></a>`).join("")}</div>${padBtn()}${accBtn()}${/^(test|lesson|lpart)$/.test(w.key) ? "" :
       `<button class="sb-lang" type="button" title="${t.langT}" aria-label="${t.langT}">${t.langC}</button>`}</div>`;
     const ab = bar.querySelector(".sb-acc"); if (ab) ab.onclick = () => accOpen();
     const pb = bar.querySelector(".sb-pad"); if (pb) { pb.onpointerdown = () => { try { padGrab = String(getSelection() || "").trim() } catch (e) { } }; pb.onclick = () => padToggle() }

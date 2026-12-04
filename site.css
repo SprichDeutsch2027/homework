@@ -48,7 +48,7 @@
 .sb-dock[data-fit="3"] .sb-tab:not(.on) span{display:none}
 .sb-dock[data-fit="3"] .sb-tab{padding:0 11px}
 @media(max-width:1360px){.sb-tab:not(.on) span{display:none}.sb-tab{padding:0 11px}}
-@media(max-width:480px){.sb-tab[data-k=stats],.sb-tab[data-k=notes]{display:none}.sb-tab.on span{display:none}.sb-tab.on{padding:0 10px}}
+@media(max-width:480px){.sb-tab[data-k=stats],.sb-tab[data-k=notes],.sb-tab[data-k=meet]{display:none}.sb-tab.on span{display:none}.sb-tab.on{padding:0 10px}}
 @media(max-width:880px){.sitebar{padding:9px 9px 5px}.sb-dock{padding:4px 5px;gap:0}.sb-brand{padding:0 4px 0 8px}
   .sb-tabs{justify-content:space-between;gap:0}.sb-tab{padding:0 10px;height:42px}.sb-tab:not(.on) span{display:none}}
 @media(max-width:420px){.sb-brand{display:none}.sb-tab{padding:0 8px}.sb-tab.on{padding:0 10px}}
