@@ -27,7 +27,7 @@
   const T = {
     uk: {
       title: "Sprich Meet", lead: "Відеоурок просто на сайті: учень бачить вас і урок в одному вікні — і з телефона теж.",
-      rooms: "Мої кімнати", newRoom: "＋ Нова кімната", forWho: "Для кого (бачите тільки ви)", start: "Почати", copy: "🔗 Посилання", del: "Видалити кімнату",
+      sched: "📅 Розклад уроків", plan: "📅 Запланувати урок", planDate: "День", planTime: "Час", planDur: "Тривалість", minS: "хв", planWho: "Учень", noAcc: "— учень без акаунта на сайті —", planLb: "Ім'я чи примітка (бачите тільки ви)", planPast: "Цей час уже минув — оберіть інший.", planErr: "Не вдалося запланувати — спробуйте ще раз.", planOk: "Урок заплановано — посилання скопійовано", planOk2: "Урок заплановано", planHow: "Кожен урок — окрема кімната зі своїм посиланням. Посилання діє тільки від 30 хвилин до початку до години після кінця уроку (або до «Завершити урок»). Учень з акаунтом побачить урок на цій сторінці.", today: "Сьогодні", tomorrow: "Завтра", noAccS: "без акаунта", schedEmpty: "Поки нічого не заплановано.", slotBusy: "урок заплановано", mineT: "Ваш урок", joinNow: "▶ Увійти в урок", visT: "Відеоуроки", visLead: "Тут розклад відеоуроків. Посилання на урок надсилає викладач. Якщо у вас є акаунт на сайті і викладач записав вас на урок — він з'явиться тут, і зайти можна одним дотиком.", loginAny: "Увійти", yourLessons: "Ваші уроки", noMine: "Вас поки не записано на урок.", schedFor: "Урок {t}", soonT: "Урок ще не почався", planOld: "Сервер сайту ще не оновлено (потрібен Code.gs v20) — розклад запрацює після оновлення.", soonLead: "Урок {t}. Кімната відкриється о {o} — за 30 хвилин до початку.", soonHow: "Цю сторінку можна не закривати: коли прийде час, урок відкриється сам.", opensAt: "відкриється о {o}", roomsFree: "Кімнати без часу", planned: "Заплановані уроки", rooms: "Мої кімнати", newRoom: "＋ Нова кімната", forWho: "Для кого (бачите тільки ви)", start: "Почати", copy: "🔗 Посилання", del: "Видалити кімнату",
       delQ: "Видалити кімнату? Старе посилання учня перестане працювати.", room: "Кімната", noLabel: "Без підпису",
       haveCode: "Є код від викладача?", code: "Код", enter: "Увійти", badCode: "Код — 6–12 латинських літер і цифр",
       leadOut: "Тут викладач створює кімнати для відеоуроків. Учень заходить за посиланням, яке надіслав викладач.", loginT: "Увійти як викладач",
@@ -62,7 +62,7 @@
       sound: "🔊 Увімкнути звук", leaveQ: "Урок ще йде. Вийти?", invite: "Урок · Sprich Deutsch" },
     ru: {
       title: "Sprich Meet", lead: "Видеоурок прямо на сайте: ученик видит вас и урок в одном окне — и с телефона тоже.",
-      rooms: "Мои комнаты", newRoom: "＋ Новая комната", forWho: "Для кого (видите только вы)", start: "Начать", copy: "🔗 Ссылка", del: "Удалить комнату",
+      sched: "📅 Расписание уроков", plan: "📅 Запланировать урок", planDate: "День", planTime: "Время", planDur: "Длительность", minS: "мин", planWho: "Ученик", noAcc: "— ученик без аккаунта на сайте —", planLb: "Имя или пометка (видите только вы)", planPast: "Это время уже прошло — выберите другое.", planErr: "Не удалось запланировать — попробуйте ещё раз.", planOk: "Урок запланирован — ссылка скопирована", planOk2: "Урок запланирован", planHow: "Каждый урок — отдельная комната со своей ссылкой. Ссылка работает только от 30 минут до начала до часа после конца урока (или до «Завершить урок»). Ученик с аккаунтом увидит урок на этой странице.", today: "Сегодня", tomorrow: "Завтра", noAccS: "без аккаунта", schedEmpty: "Пока ничего не запланировано.", slotBusy: "урок запланирован", mineT: "Ваш урок", joinNow: "▶ Войти в урок", visT: "Видеоуроки", visLead: "Здесь расписание видеоуроков. Ссылку на урок присылает преподаватель. Если у вас есть аккаунт на сайте и преподаватель записал вас на урок — он появится здесь, и войти можно одним касанием.", loginAny: "Войти", yourLessons: "Ваши уроки", noMine: "Вас пока не записали на урок.", schedFor: "Урок {t}", soonT: "Урок ещё не начался", planOld: "Сервер сайта ещё не обновлён (нужен Code.gs v20) — расписание заработает после обновления.", soonLead: "Урок {t}. Комната откроется в {o} — за 30 минут до начала.", soonHow: "Эту страницу можно не закрывать: когда придёт время, урок откроется сам.", opensAt: "откроется в {o}", roomsFree: "Комнаты без времени", planned: "Запланированные уроки", rooms: "Мои комнаты", newRoom: "＋ Новая комната", forWho: "Для кого (видите только вы)", start: "Начать", copy: "🔗 Ссылка", del: "Удалить комнату",
       delQ: "Удалить комнату? Старая ссылка ученика перестанет работать.", room: "Комната", noLabel: "Без подписи",
       haveCode: "Есть код от преподавателя?", code: "Код", enter: "Войти", badCode: "Код — 6–12 латинских букв и цифр",
       leadOut: "Здесь преподаватель создаёт комнаты для видеоуроков. Ученик заходит по ссылке, которую прислал преподаватель.", loginT: "Войти как преподаватель",
@@ -347,6 +347,7 @@
       if (a) { const r = await api({ type: "meet", act: "host", tok: a.tok, code: c }); if (n !== routeN) return;
         if (r && r.ok) { ROOMS = r.rooms || []; if (r.host) { if (!(await deviceMine())) return n === routeN && notMineCard(); if (n !== routeN) return; S.role = "t"; S.srv = r.srv || ""; return prejoin() } } }
       const g = await getJ("?room=" + encodeURIComponent(c)); if (n !== routeN) return;
+      if (g && !g.room && g.at) return soon(g, n);                  // Code.gs v20: урок по расписанию, комната ещё не открылась
       if (!g || !g.room) return card(`<h1><i>!</i>${esc(t("invalid"))}</h1><p class="mt-lead">${esc(t("invalidHow"))}</p>`);
       S.srv = g.srv || "";                                          // Code.gs v17: адрес своего сервера связи Sprich Signal (нет — только общий)
       S.hostKey = g.key && g.key.x ? await crypto.subtle.importKey("jwk", Object.assign({ ext: true }, g.key), { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]) : null;
@@ -359,10 +360,10 @@
   function card(html, cls) { ui.innerHTML = `<div class="mt-back${cls ? " " + cls : ""}"><div class="mt-card" role="dialog" aria-modal="true">${html}</div></div>`; return $(".mt-card", ui) }
   function toast(s) { let e = $(".mt-toast"); if (!e) { e = document.createElement("div"); e.className = "mt-toast"; document.body.appendChild(e) }
     e.textContent = s; e.classList.add("on"); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove("on"), 2600) }
-  async function copyLink(c) {
-    const u = roomUrl(c);
-    try { await navigator.clipboard.writeText(u) } catch (e) { const a = document.createElement("textarea"); a.value = u; document.body.appendChild(a); a.select(); try { document.execCommand("copy") } catch (x) { } a.remove() }
-    toast(t("copied"));
+  async function copyLink(c, quiet) {                                // quiet — без тоста; true/false — скопировалось ли
+    const u = roomUrl(c); let ok = true;
+    try { await navigator.clipboard.writeText(u) } catch (e) { const a = document.createElement("textarea"); a.value = u; document.body.appendChild(a); a.select(); try { ok = document.execCommand("copy") } catch (x) { ok = false } a.remove() }
+    if (!quiet) toast(t("copied")); return ok;
   }
   function shareLink(c) { if (navigator.share) navigator.share({ title: t("invite"), text: t("invite"), url: roomUrl(c) }).catch(() => { }); else copyLink(c) }
 
@@ -378,43 +379,116 @@
     ui.innerHTML = "";
     try { frame.contentWindow.siteAcc.open() } catch (e) { toast(t("loginHow")) }
   }
-  async function home(err) {
+  /* ---------- расписание видеоуроков (04.12, Code.gs v20) ----------
+     Урок = отдельная комната с временем: t — начало (мс), m — минут, who — ник ученика (если у него есть аккаунт). Ссылка у каждого урока своя;
+     после «Завершить урок» комната удаляется, иначе сервер сам забывает её через 3 часа после конца. Ученики видят на этой странице только время уроков
+     (GET ?sched=1 — без кодов, подписей и ников); ученик с аккаунтом — ещё и свои уроки со ссылкой (act: mine). */
+  const LOC = () => lang() === "ru" ? "ru-RU" : "uk-UA";
+  const dayKey = ms => { const d = new Date(ms); return d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate() };
+  function dayName(ms) {
+    const s = new Date(ms).toLocaleDateString(LOC(), { weekday: "long", day: "numeric", month: "long" }), k = dayKey(ms), now = Date.now();
+    const pre = k === dayKey(now) ? t("today") : k === dayKey(now + 86400e3) ? t("tomorrow") : ""; return (pre ? pre + ", " : "") + s;
+  }
+  const span = x => hhmm(x.t) + "–" + hhmm(x.t + (x.m || 60) * 60000);
+  const whenStr = x => dayName(x.t) + ", " + span(x);
+  function byDay(list, row) {                                         // список уроков по дням: заголовок дня + строки
+    let h = "", last = ""; list.slice().sort((a, b) => a.t - b.t).forEach(x => { const k = dayKey(x.t); if (k !== last) { if (last) h += "</ul>"; last = k; h += `<h3 class="mt-day">${esc(dayName(x.t))}</h3><ul class="mt-rooms mt-sl">` } h += row(x) });
+    return h ? h + "</ul>" : "";
+  }
+  const pad2 = n => String(n).padStart(2, "0");
+  const dateVal = ms => { const d = new Date(ms); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) };
+  let STUDENTS = null;
+  async function students(tok) { if (STUDENTS) return STUDENTS; try { const r = await api({ type: "meet", act: "students", tok }); if (r && r.ok) STUDENTS = r.students || [] } catch (e) { } return STUDENTS || [] }
+  async function slotsPub() { try { const r = await getJ("?sched=1"); return r && Array.isArray(r.slots) ? r.slots : [] } catch (e) { return [] } }
+
+  async function home(err, hiCode) {
     const a = acc(), n = ++routeN;
     const wire = el => { el.onclick = e => { const b = e.target.closest("[data-a]"); if (!b) return; const li = b.closest("li"), c = li && li.dataset.c;
         if (b.dataset.a === "go") { api({ type: "meet", act: "touch", tok: acc().tok, code: c }).catch(() => { }); location.hash = c }
         else if (b.dataset.a === "copy") copyLink(c);
         else if (b.dataset.a === "del") { if (confirm(t("delQ"))) { b.disabled = true; api({ type: "meet", act: "del", tok: acc().tok, code: c }).then(() => home()).catch(() => netErr(home)) } }
         else if (b.dataset.a === "new") { b.disabled = true; (LS("sd_meet_once", $("#mt-once").checked ? "1" : "0"), api({ type: "meet", act: "new", tok: acc().tok, lb: $("#mt-lb").value, once: $("#mt-once").checked })).then(r => { if (r && r.ok) { ROOMS = r.rooms; location.hash = r.code } else home(t("noNew")) }).catch(() => netErr(home)) }
+        else if (b.dataset.a === "plan") plan(b);
         else if (b.dataset.a === "enter") enterCode();
+        else if (b.dataset.a === "join") location.hash = b.dataset.c;
         else if (b.dataset.a === "login") loginOpen(); };
       const ci = $("#mt-code"); if (ci) ci.onkeydown = e => { if (e.key === "Enter") enterCode() };
-      const li = $("#mt-lb"); if (li) li.onkeydown = e => { if (e.key === "Enter") el.querySelector('[data-a="new"]').click() }; return el };
-    if (!a) return wire(card(`<h1><i>▶</i>${esc(t("title"))}</h1><p class="mt-lead">${esc(t("leadOut"))}</p>
-      <button class="mt-big" data-a="login">${esc(t("loginT"))}</button>${codeBox()}${err ? `<p class="mt-note mt-err">${esc(err)}</p>` : ""}`));
+      const li = $("#mt-lb"); if (li) li.onkeydown = e => { if (e.key === "Enter") el.querySelector('[data-a="new"]').click() };
+      const w = $("#mt-pw"); if (w) w.onchange = () => { const lb = $("#mt-pl"); if (lb && !lb.value && w.value) lb.placeholder = w.value };
+      return el };
+    if (!a) { const sl = await slotsPub(); if (n !== routeN) return; return wire(visitor(sl, null, err)) }
     card(`<h1><i>▶</i>${esc(t("title"))}</h1><p class="mt-lead">${esc(t("checking"))}</p>`);
     let r; try { r = await api({ type: "meet", act: "list", tok: a.tok }) } catch (e) { if (n === routeN) netErr(home); return }
     if (n !== routeN) return;
-    if (!r || !r.ok) return wire(card(`<h1><i>▶</i>${esc(t("title"))}</h1><p class="mt-lead">${esc((r && r.err === "session" ? t("relogin") : t("notHost")).replace("{n}", a.nick))}</p>
-      ${r && r.err === "session" ? `<button class="mt-big" data-a="login">${esc(t("loginT"))}</button>` : ""}${codeBox()}`));
+    if (r && r.err === "session") return wire(card(`<h1><i>▶</i>${esc(t("title"))}</h1><p class="mt-lead">${esc(t("relogin"))}</p><button class="mt-big" data-a="login">${esc(t("loginT"))}</button>${codeBox()}`));
+    if (!r || !r.ok) {                                                // ученик с аккаунтом: расписание + свои уроки
+      const [sl, m] = await Promise.all([slotsPub(), api({ type: "meet", act: "mine", tok: a.tok }).catch(() => null)]); if (n !== routeN) return;
+      return wire(visitor(sl, m && m.ok ? m.rooms || [] : [], err));
+    }
     ROOMS = r.rooms || [];
     let mine = false; try { mine = await deviceMine() } catch (e) { } if (n !== routeN) return;
     if (!mine) return notMineCard();
-    const R = ROOMS.slice().sort((x, y) => (y.at || 0) - (x.at || 0));
-    wire(card(`<h1><i>▶</i>${esc(t("title"))}</h1><p class="mt-lead">${esc(t("lead"))}</p>
-      ${R.length ? `<h2>${esc(t("rooms"))}</h2><ul class="mt-rooms">${R.map(x => `<li data-c="${x.c}"><b>${esc(x.lb || t("noLabel"))}<small>${x.exp ? "⏱ " + esc(t("onceTill").replace("{t}", hhmm(x.exp))) : x.c}</small></b>
+    const st = await students(a.tok); if (n !== routeN) return;
+    const P = ROOMS.filter(x => x.t), R = ROOMS.filter(x => !x.t).sort((x, y) => (y.at || 0) - (x.at || 0));
+    const lt = LS("sd_meet_lt") || "15:00", lm = LS("sd_meet_lm") || "60", dflt = Date.now() + 86400e3;
+    const el = wire(card(`<h1><i>▶</i>${esc(t("title"))}</h1><p class="mt-lead">${esc(t("lead"))}</p>
+      <h2>${esc(t("sched"))}</h2>
+      <div class="mt-plan"><label>${esc(t("planDate"))}<input type="date" id="mt-pd" value="${dateVal(dflt)}" min="${dateVal(Date.now())}"></label>
+        <label>${esc(t("planTime"))}<input type="time" id="mt-pt" value="${esc(lt)}" step="300"></label>
+        <label>${esc(t("planDur"))}<select id="mt-pm">${[30, 45, 60, 90, 120].map(v => `<option value="${v}"${String(v) === lm ? " selected" : ""}>${v} ${esc(t("minS"))}</option>`).join("")}</select></label>
+        <label class="w">${esc(t("planWho"))}<select id="mt-pw"><option value="">${esc(t("noAcc"))}</option>${st.map(x => `<option value="${esc(x.n)}">${esc(x.n)}</option>`).join("")}</select></label>
+        <label class="w">${esc(t("planLb"))}<input id="mt-pl" maxlength="40" autocomplete="off"></label></div>
+      <button class="mt-big" data-a="plan">${esc(t("plan"))}</button><p class="mt-note">${esc(t("planHow"))}</p>
+      ${P.length ? `<h2>${esc(t("planned"))}</h2>` + byDay(P, x => `<li data-c="${x.c}"${x.c === hiCode ? ' class="hi"' : ""}><b>${esc(span(x))} · ${esc(x.lb || x.who || t("noLabel"))}<small>${[x.who ? (x.lb && x.lb !== x.who ? "👤 " + esc(x.who) : "👤") : esc(t("noAccS")), x.t - OPEN_BEFORE > Date.now() ? "🔒 " + esc(t("opensAt").replace("{o}", hhmm(x.t - OPEN_BEFORE))) : ""].filter(Boolean).join(" · ")}</small></b>
+        <button class="mt-btn pri" data-a="go">${esc(t("start"))}</button><button class="mt-btn" data-a="copy">${esc(t("copy"))}</button>
+        <button class="mt-btn del" data-a="del" title="${esc(t("del"))}" aria-label="${esc(t("del"))}">✕</button></li>`) : ""}
+      ${err ? `<p class="mt-note mt-err">${esc(err)}</p>` : ""}
+      ${R.length ? `<h2>${esc(t("roomsFree"))}</h2><ul class="mt-rooms">${R.map(x => `<li data-c="${x.c}"><b>${esc(x.lb || t("noLabel"))}<small>${x.exp ? "⏱ " + esc(t("onceTill").replace("{t}", hhmm(x.exp))) : x.c}</small></b>
         <button class="mt-btn pri" data-a="go">${esc(t("start"))}</button><button class="mt-btn" data-a="copy">${esc(t("copy"))}</button>
         <button class="mt-btn del" data-a="del" title="${esc(t("del"))}" aria-label="${esc(t("del"))}">✕</button></li>`).join("")}</ul>` : ""}
       <h2>${esc(t("newRoom").replace(/^＋\s*/, ""))}</h2>
       <div class="mt-row"><input id="mt-lb" maxlength="40" placeholder="${esc(t("forWho"))}" autocomplete="off"><button class="mt-btn pri" data-a="new">${esc(t("newRoom"))}</button></div>
-      <p class="mt-note"><label><input type="checkbox" id="mt-once"${LS("sd_meet_once") === "0" ? "" : " checked"}> ${esc(t("once"))}</label></p>
-      ${err ? `<p class="mt-note mt-err">${esc(err)}</p>` : ""}`));
+      <p class="mt-note"><label><input type="checkbox" id="mt-once"${LS("sd_meet_once") === "0" ? "" : " checked"}> ${esc(t("once"))}</label></p>`));
+    const hi = hiCode && el.querySelector(`li[data-c="${hiCode}"]`); if (hi) hi.scrollIntoView({ block: "center" });
+  }
+  async function plan(b) {
+    const d = $("#mt-pd").value, tm = $("#mt-pt").value, m = +$("#mt-pm").value || 60, who = $("#mt-pw").value, lb = $("#mt-pl").value.trim();
+    const [Y, M, D] = d.split("-").map(Number), [h, mi] = tm.split(":").map(Number);
+    const when = new Date(Y, (M || 1) - 1, D || 1, h || 0, mi || 0).getTime();
+    if (!d || !tm || !(when > Date.now() - 600000)) return toast(t("planPast"));
+    LS("sd_meet_lt", tm); LS("sd_meet_lm", String(m)); b.disabled = true;
+    let ver = null; try { ver = await getJ("?v=1") } catch (e) { }          // старый сервер (до v20) время не понимает и сделал бы вечную комнату
+    if (!ver || !(ver.v >= 20)) { b.disabled = false; return toast(t(ver ? "planOld" : "planErr")) }
+    let r; try { r = await api({ type: "meet", act: "new", tok: acc().tok, lb: lb || who, when, m, who }) } catch (e) { r = null }
+    if (!r || !r.ok) { b.disabled = false; return toast(r && r.err === "when" ? t("planPast") : t("planErr")) }
+    ROOMS = r.rooms || ROOMS; const ok = await copyLink(r.code, true); toast(t(ok === false ? "planOk2" : "planOk")); home("", r.code);
+  }
+  function visitor(slots, mine, err) {                               // страница для ученика и гостя: время уроков; свои (со входом) — со ссылкой
+    const my = new Set((mine || []).map(x => x.t + ":" + x.c));
+    const M = (mine || []).filter(x => x.t);
+    const rest = slots.filter(x => !M.some(y => y.t === x.t && (y.m || 60) === (x.m || 60)));
+    return card(`<h1><i>▶</i>${esc(t("visT"))}</h1><p class="mt-lead">${esc(t("visLead"))}</p>
+      ${mine ? `<h2>${esc(t("yourLessons"))}</h2>${M.length ? byDay(M, x => `<li class="mine"><b>${esc(span(x))} · ${esc(t("mineT"))}${x.t - OPEN_BEFORE > Date.now() ? `<small>🔒 ${esc(t("opensAt").replace("{o}", hhmm(x.t - OPEN_BEFORE)))}</small>` : ""}</b><button class="mt-btn pri" data-a="join" data-c="${x.c}">${esc(t("joinNow"))}</button></li>`) : `<p>${esc(t("noMine"))}</p>`}`
+        : `<button class="mt-big" data-a="login">${esc(t("loginAny"))}</button>`}
+      <h2>${esc(t("sched"))}</h2>${rest.length || M.length ? byDay(rest.concat(M.map(x => Object.assign({ me: 1 }, x))), x => `<li class="${x.me ? "mine" : "busy"}"><b>${esc(span(x))}</b><small>${esc(x.me ? t("mineT") : t("slotBusy"))}</small></li>`) : `<p>${esc(t("schedEmpty"))}</p>`}
+      ${codeBox()}${err ? `<p class="mt-note mt-err">${esc(err)}</p>` : ""}`);
+  }
+
+  const OPEN_BEFORE = 30 * 60000;                                     // комната урока по расписанию открывается за 30 минут (Code.gs v20)
+  function soon(g, n) {                                              // «урок ещё не начался»: ждём и сами открываем комнату
+    const x = { t: g.at, m: g.m || 60 }, o = g.at - OPEN_BEFORE;
+    card(`<h1><i>⏰</i>${esc(t("soonT"))}</h1><p class="mt-lead">${esc(t("soonLead").replace("{t}", whenStr(x).replace(/^./, c => c.toLowerCase())).replace("{o}", hhmm(o)))}</p><p class="mt-note">${esc(t("soonHow"))}</p>
+      <div class="mt-row" style="justify-content:center;margin-top:10px"><button class="mt-btn" data-a="sched">← ${esc(t("visT"))}</button></div>`).onclick = e => {
+      if (e.target.closest('[data-a="sched"]')) { history.replaceState(null, "", BASE + "meet.html"); home() } };
+    const wait = Math.max(5000, Math.min(o - Date.now() + 3000, 10 * 60000));   // не дольше 10 минут — потом ещё раз спросить сервер
+    setTimeout(() => { if (n === routeN && !S.live && !S.peer) route() }, wait);
   }
 
   /* ---------- перед входом ---------- */
   function prejoin(msg) {
     const T_ = S.role === "t";
     const el = card(T_ ? `<button class="mt-close" data-a="home" aria-label="${esc(t("close"))}">✕</button><h1><i>▶</i>${esc(roomLabel(S.code))}</h1>
-        <p>${esc(roomOf(S.code) && roomOf(S.code).exp ? t("onceTill").replace("{t}", hhmm(roomOf(S.code).exp)) : t("tLead"))}</p><div class="mt-link"><code>${esc(roomUrl(S.code))}</code></div>
+        <p>${esc(roomOf(S.code) && roomOf(S.code).t ? t("schedFor").replace("{t}", whenStr(roomOf(S.code)).replace(/^./, c => c.toLowerCase())) : roomOf(S.code) && roomOf(S.code).exp ? t("onceTill").replace("{t}", hhmm(roomOf(S.code).exp)) : t("tLead"))}</p><div class="mt-link"><code>${esc(roomUrl(S.code))}</code></div>
         <div class="mt-row" style="margin-top:8px"><button class="mt-btn" data-a="copy">${esc(t("copy"))}</button>${navigator.share ? `<button class="mt-btn" data-a="share">${esc(t("share"))}</button>` : ""}</div>
         <button class="mt-big" data-a="join">${esc(t("startLesson"))}</button>${msg || `<p class="mt-note">${esc(t("note"))}</p>`}`
       : `<h1><i>▶</i>${esc(t("sTitle"))}</h1><p class="mt-lead">${esc(t("sLead"))}</p>

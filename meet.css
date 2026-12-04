@@ -171,3 +171,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mt-big.sec{background:#fff;color:var(--acc);border:1.5px solid var(--acc);box-shadow:none}
 .mt-savepill{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:45;transform:translateX(-50%);padding:12px 18px;border:0;border-radius:999px;
   background:var(--acc);color:#fff;font:700 15px/1.2 var(--font);box-shadow:0 14px 30px -10px rgba(115,87,246,.75);white-space:nowrap}
+/* расписание видеоуроков (04.12) */
+.mt-card{max-height:calc(100vh - 32px);overflow:auto}
+.mt-plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px}
+.mt-plan label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute);min-width:0}
+.mt-plan label.w{grid-column:1/-1}
+.mt-plan input,.mt-plan select{width:100%;min-width:0;padding:10px 11px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:15px;color:var(--ink);background:#fff}
+.mt-plan input:focus,.mt-plan select:focus{outline:2px solid var(--acc);outline-offset:-1px;border-color:transparent}
+.mt-plan+.mt-big{margin-top:12px}
+.mt-day{margin:14px 0 6px;font:600 14px/1.2 var(--font);color:var(--ink)}
+.mt-day::first-letter{text-transform:uppercase}
+.mt-sl li.hi{border-color:var(--acc);background:var(--soft)}
+.mt-sl li.busy{color:var(--mute)}
+.mt-sl li.busy b,.mt-sl li.mine b{flex:0 0 auto}
+.mt-sl li small{color:var(--mute);font-size:13px}
+.mt-sl li.mine{border-color:var(--acc);background:var(--soft)}
+@media(max-width:480px){.mt-plan{grid-template-columns:1fr 1fr}.mt-plan label:nth-child(3){grid-column:1/-1}}
+.mt-sl li b small{white-space:normal}
