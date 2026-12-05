@@ -1,0 +1,195 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de20_U4_part2_0",
+   "s": "Was machst du denn beim Optiker?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_1",
+   "s": "Thomas: Wie bei mir!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_2",
+   "s": "Mir tun die Augen auch weh.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_3",
+   "s": "Und es wird immer schlimmer.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_4",
+   "s": "Thomas: Nein, Kopfschmerzen habe ich nicht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_5",
+   "s": "Ich fühle mich eigentlich gut.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_6",
+   "s": "Thomas: Gar nicht!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_7",
+   "s": "Aber ich probiere seit einer Stunde Brillen an.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_8",
+   "s": "Wie findest du diese hier?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_9",
+   "s": "Aber sie drückt hinter den Ohren.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_10",
+   "s": "Thomas: Ein bisschen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_11",
+   "s": "Weißt du, ich habe vor dem Spiegel schon dreißig Brillen anprobiert!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_12",
+   "s": "Machst du heute einen Test für die Augen?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_13",
+   "s": "Und wie geht's dir sonst?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_14",
+   "s": "Dein Kollege hört laute Musik mit Kopfhörern.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_15",
+   "s": "Jetzt tun ihm die Ohren weh.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_16",
+   "s": "Deine Freundin putzt seit Stunden den Boden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_17",
+   "s": "Ihr tut das Knie weh.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_18",
+   "s": "Die Nachbarin hat Schnupfen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_19",
+   "s": "Sie hat keine Taschentücher mehr.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_20",
+   "s": "Ein Kind ist ganz heiß und weint.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_21",
+   "s": "Das Thermometer ist kaputt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_22",
+   "s": "Dein Kollege schläft auf einer alten Matratze.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_23",
+   "s": "Morgens tut ihm der Rücken weh.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_24",
+   "s": "Im Büro ist das Fenster immer offen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_25",
+   "s": "Deiner Kollegin tut der Hals weh.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_26",
+   "s": "Dein Mitbewohner ist gegen die Schranktür gelaufen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_27",
+   "s": "Jetzt tut ihm der Kopf weh.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_28",
+   "s": "Deine Mutter trägt immer schwere Einkaufstüten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_29",
+   "s": "Ihr tut die Schulter weh.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_30",
+   "s": "Bei Schmerzen ist eine Tablette die beste Lösung.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_31",
+   "s": "Hühnersuppe hilft besser als jede Medizin.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_32",
+   "s": "Eine Massage ist das schönste Geschenk, wenn einem alles wehtut.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_33",
+   "s": "Mit dem Handy im Bett tun einem morgens die Augen weh.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_34",
+   "s": "Wenn man erschöpft ist, sollte man am Wochenende nichts planen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_35",
+   "s": "Es ist wichtig, jeden Tag zwei Liter Wasser zu trinken.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_36",
+   "s": "Auch wenn es einem nicht gut geht, kann man ruhig ins Kino gehen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de20_U4_part2_37",
+   "s": "Wenn einem etwas wehtut, erzählt man das besser nicht den Kollegen.",
+   "src": "part2.html"
+  }
+ ]
+}

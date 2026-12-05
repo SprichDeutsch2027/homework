@@ -1,0 +1,40 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de20_U4_part3_0",
+   "s": "Mir tut der Kopf weh.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de20_U4_part3_1",
+   "s": "Deine Eltern waren krank.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de20_U4_part3_2",
+   "s": "Was tut dir weh?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de20_U4_part3_3",
+   "s": "Tut es sehr weh?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de20_U4_part3_4",
+   "s": "Das Kind ist gefallen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de20_U4_part3_5",
+   "s": "Jetzt ist mir kalt.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de20_U4_part3_6",
+   "s": "Was ist passiert?",
+   "src": "part3.html"
+  }
+ ]
+}
