@@ -15,8 +15,8 @@ const grSP = (who, st) => `img/loc/sp/${who}_${who === "malysh" ? ({ talk: "hold
 const grX = s => String(s).replace(/\{([^{}]*)\|\|([^{}]*)\}/g, (m, r, u) => grL() === "ru" ? r : u);
 const grMark = s => esc(s).replace(/\*([^*]+)\*/g, "<mark>$1</mark>");
 const grDone = () => { try { return JSON.parse(localStorage.getItem("gram_done_" + grTL()) || "{}") } catch (e) { return {} } };
-async function grLoadVs(tl) { const key = tl + "_vs"; if (!GR.data[key]) GR.data[key] = await fetch(`data/gram/${tl}_vs.json`, { cache: "no-cache" }).then(r => r.ok ? r.json() : []).catch(() => []); return GR.data[key] }
-async function grLoad(tl) { if (typeof voLoad === "function") voLoad(tl); if (!GR.data[tl]) GR.data[tl] = await fetch(`data/gram/${tl}.json`, { cache: "no-cache" }).then(r => r.json()).catch(() => []); return GR.data[tl] }
+async function grLoadVs(tl) { const key = tl + "_vs"; if (!GR.data[key]) GR.data[key] = await fetch(`data/gram/${tl}_vs.json`).then(r => r.ok ? r.json() : []).catch(() => []); return GR.data[key] }
+async function grLoad(tl) { if (typeof voLoad === "function") voLoad(tl); if (!GR.data[tl]) GR.data[tl] = await fetch(`data/gram/${tl}.json`).then(r => r.json()).catch(() => []); return GR.data[tl] }
 /* озвучка: сначала запись нейросетевым голосом (voice.js, по полу персонажа), если её нет — голос браузера */
 const GR_SEX = { irina: "f", nika: "f", lyuda: "f", rosa: "f", danya: "m", igor: "m", vitya: "m", amir: "m", malysh: "m" };
 function grSpeak(text, tl, rate, who) {

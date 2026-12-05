@@ -32,8 +32,8 @@ const txU = s => esc(s).replace(/&lt;(\/?)u&gt;/g, "<$1u>");
 const txDone = tl => { try { return JSON.parse(localStorage.getItem("tx_done_" + tl) || "{}") } catch (e) { return {} } };
 const txSave = (tl, id, st, sc, n) => { const d = txDone(tl), r = d[id] = d[id] || {}; r[st] = Math.max(sc, r[st] || 0); r[st + "n"] = n; try { localStorage.setItem("tx_done_" + tl, JSON.stringify(d)) } catch (e) { } };
 const txCanTrain = tl => typeof P !== "undefined" && P && (P.tl || "de") === tl;
-async function txIndex(tl) { if (!TX.idx[tl]) TX.idx[tl] = await fetch(`data/tx/${tl}/index.json`, { cache: "no-cache" }).then(r => r.json()).catch(() => []); return TX.idx[tl] }
-async function txTopic(tl, id) { if (typeof voLoad === "function") voLoad(tl); const k = tl + id; if (!TX.data[k]) TX.data[k] = await fetch(`data/tx/${tl}/T${pad(id)}.json`, { cache: "no-cache" }).then(r => r.json()).catch(() => null); return TX.data[k] }
+async function txIndex(tl) { if (!TX.idx[tl]) TX.idx[tl] = await fetch(`data/tx/${tl}/index.json`).then(r => r.json()).catch(() => []); return TX.idx[tl] }
+async function txTopic(tl, id) { if (typeof voLoad === "function") voLoad(tl); const k = tl + id; if (!TX.data[k]) TX.data[k] = await fetch(`data/tx/${tl}/T${pad(id)}.json`).then(r => r.json()).catch(() => null); return TX.data[k] }
 /* адрес упражнения в Грамматике для текста (или первого текста темы): грамматика с наибольшим числом мест в тексте */
 async function txGramHref(tl, id, tid) {
   const d = await txTopic(tl, id); if (!d || !d.texts.length) return "";

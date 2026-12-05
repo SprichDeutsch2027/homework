@@ -5,7 +5,7 @@ const VO = { idx: {}, a: null, tok: 0, rate: .92 };            /* .92 — чут
 const voKey = s => String(s || "").replace(/<[^>]+>/g, "").replace(/[„“”"«»]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
 function voLoad(tl) {
   if (!tl || tl in VO.idx) return; VO.idx[tl] = null;
-  fetch(`audio/${tl}/index.json`, { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => { VO.idx[tl] = j || {} });
+  fetch(`audio/${tl}/index.json`).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => { VO.idx[tl] = j || {} });
 }
 function voStop() { VO.tok++; if (VO.a) { try { VO.a.pause() } catch (e) { } VO.a = null } }
 function shush() { voStop(); try { speechSynthesis.cancel() } catch (e) { } }

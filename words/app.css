@@ -927,3 +927,17 @@ b.dif{color:#d32f2f;text-decoration:underline;text-decoration-thickness:2px;text
 .sa .sa-grow{transform-box:fill-box;transform-origin:50% 100%;animation:saGrow .7s cubic-bezier(.2,.9,.3,1.1) both;animation-delay:var(--d,0s)}
 @keyframes saGrow{from{transform:scaleY(0)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){.sa .sa-grow{animation:none}}
+/* Простая карточка тренажёра (05.12): рисунок, под ним задание и варианты; без сцен и анимаций входа/выхода */
+.card.plain{animation:none}
+.plain .qbar{position:relative;display:flex;justify-content:center;align-items:center;min-height:44px;margin:0 0 8px;padding:0 54px}
+.plain .qq{font-family:inherit;opacity:1;font-size:clamp(24px,6.4vw,32px);font-weight:700;text-align:center;line-height:1.15;color:var(--ink,#1C2238)}
+.plain .qbar .cnt{position:absolute;right:2px;top:0;font-size:13px;color:var(--mute,#999)}
+.plain .ppic{width:min(320px,78vw);aspect-ratio:1;margin:0 auto 12px;border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.plain .ppic img{display:block;width:100%;height:100%;object-fit:contain}
+.plain .popts{display:grid;gap:8px}
+.plain .popts .opt{text-align:center;font-size:clamp(19px,5vw,23px);font-weight:700;padding:13px 14px}
+.plain .popts .opt small{font-weight:400}
+.plain .popts .opt.dim{opacity:.45}
+.plain .lhint{text-align:center}
+.plain .heard .say{font-size:18px;vertical-align:middle}
+.navrow .drawb{animation:none}

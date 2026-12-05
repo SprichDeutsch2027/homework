@@ -23,7 +23,7 @@ const SCX = {
 const SC = { map: null };
 const scT = () => SCX[grL()] || SCX.uk;
 const scTL = () => { try { return localStorage.getItem("school_tl") === "en" ? "en" : "de" } catch (e) { return "de" } };
-async function scMap() { if (!SC.map) SC.map = await fetch("data/school/map.json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({})); return SC.map }
+async function scMap() { if (!SC.map) SC.map = await fetch("data/school/map.json").then(r => r.json()).catch(() => ({})); return SC.map }
 
 const scBest = tl => { try { return JSON.parse(localStorage.getItem("school_done_" + tl) || "{}") } catch (e) { return {} } };
 async function viewSchool(parts) {
@@ -56,7 +56,7 @@ async function viewSchool(parts) {
 async function viewSchoolTopic(tl, g, sid, tid) {
   const T = scT(), lg = grL(), M = await scMap();
   const S = (M[tl] || { grades: [] }).grades.find(x => x.g === g), sub = S && S.subjects.find(x => x.id === sid);
-  const d = await fetch(`data/school/${tl}/${g}/${sid}/${tid}.json`, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
+  const d = await fetch(`data/school/${tl}/${g}/${sid}/${tid}.json`).then(r => r.ok ? r.json() : null).catch(() => null);
   if (!d || !sub) { location.hash = `#/school/${tl}/${g}`; return }
   if (typeof voLoad === "function") voLoad(tl);
   const [A, B] = d.cast || ["irina", "danya"], N = d.steps.length, back = `#/school/${tl}/${g}`;

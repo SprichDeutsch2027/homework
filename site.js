@@ -10,6 +10,10 @@
   /* страница внутри всплывающего окна сайта (?embed=1 в рамке): без шапки, помощника и украшений — только содержимое */
   const EMBED = /[?&]embed=1\b/.test(location.search) && window.parent !== window;
   if (EMBED) document.documentElement.classList.add("sd-embed");
+  /* страница открыта в рамке видеоурока (meet.html): ничего лишнего — без снега, ёлки, гирлянды, помощника, героев со словами и напоминаний (05.12) */
+  const IN_MEET = (() => { try { return window.parent !== window && /\/meet\.html$/.test(window.parent.location.pathname) } catch (e) { return false } })();
+  if (IN_MEET) document.documentElement.classList.add("sd-inmeet");
+  const IN_TRAINER = /\/words\//.test(location.pathname);            // тренажёр: герои не приходят и не уходят (05.12)
   const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } };
   const lang = () => { const dl = document.documentElement.lang;                      // тесты ДЗ — на своём языке страницы
     if (!/\/words\//.test(location.pathname) && (dl === "ru" || dl === "uk") && (/\/lessons\//.test(location.pathname) || !/\/((index|stats|basket|notes)\.html)?$/.test(location.pathname))) return dl;   // тест ДЗ — на языке теста
@@ -232,7 +236,7 @@
       lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=31"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=32"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
     l.onload = () => { fitBar(); crBar() }; document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -264,6 +268,7 @@
   window.siteIcon = svg; window.siteColor = COL; window.siteLang = () => lang();
   function drawGuide(open) {
     if (exOn && open === undefined) return;            // объяснение ошибки или напоминание о домашке — не перебиваем
+    if (IN_MEET && !open) { g.innerHTML = ""; g.classList.remove("open"); return }    // во время видеоурока помощника в углу нет            // объяснение ошибки или напоминание о домашке — не перебиваем
     const w = where(); if (!w.key || (w.key === "hw" && document.querySelector(".hwstage"))) { g.innerHTML = ""; return }
     const tips = TIPS[lang()][w.key] || [], who = WHO[w.key.split("-")[0]] || WHO[w.sec] || "danya", t = T[lang()];
     if (!tips.length) { g.innerHTML = ""; return }
@@ -367,7 +372,7 @@
     const md = kyivDay().slice(5); return md >= "11-30" || md <= "01-07" }
   const XC = ["#E5484D", "#F5B83D", "#2E9E6B", "#3D7BE0", "#F07CC0"];
   function xmasBar() {
-    if (!xmasOn()) return; const d = bar.querySelector(".sb-dock"); if (!d || d.querySelector(".sx-garland")) return;
+    if (!xmasOn() || IN_MEET) return; const d = bar.querySelector(".sb-dock"); if (!d || d.querySelector(".sx-garland")) return;
     let b = ""; for (let s = 0; s < 4; s++) for (const t of [.2, .5, .8]) { const i = s * 3 + [.2, .5, .8].indexOf(t);
       b += `<i style="left:${(s + t) * 25}%;top:${1 + 10 * Math.sin(Math.PI * t)}px;--b:${XC[i % XC.length]};animation-delay:${(i * 0.37) % 2.2}s"></i>` }
     const gl = document.createElement("div"); gl.className = "sx-garland"; gl.setAttribute("aria-hidden", "true");
@@ -397,7 +402,7 @@
             `<path class="sx-star" d="M60 2l2.6 5.4 5.9.8-4.3 4.1 1 5.9L60 15.4l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="#F5B83D" stroke="#C98A12" stroke-width="1" filter="url(#sd-cri)"/>` +
       `</g></g></g><path d="M22 147l1.5 .5M88 143l1.5 .4M40 150l1 .3" stroke="#BFD3E6" stroke-width="1.4" stroke-linecap="round"/></svg>` }
   function xmas() {
-    if (!xmasOn() || document.querySelector(".sx-fir")) return;
+    if (!xmasOn() || IN_MEET || document.querySelector(".sx-fir")) return;
     document.documentElement.classList.add("sd-xmas");
     crDefs(); const fir = document.createElement("div"); fir.className = "sx-fir"; fir.setAttribute("aria-hidden", "true"); fir.innerHTML = firSvg();
     document.body.appendChild(fir);
@@ -1276,7 +1281,7 @@
     return true;
   }
   function figInit() {
-    if (EMBED) return;        // уроки: раз в 3 минуты (первый раз — через минуту после открытия); другие страницы — раз в 4–5 минут
+    if (EMBED || IN_MEET || IN_TRAINER) return;        // уроки: раз в 3 минуты (первый раз — через минуту после открытия); другие страницы — раз в 4–5 минут
     const tick = async () => { const lk = where().key === "lpart", last = +(LS("sd_fig_at") || 0);
       if (lk) { if (Date.now() - Math.max(last, figOpen - 120000) >= 180000) await figVisit() }
       else { const gap = 240000 + (last % 60000); if (!last) LS("sd_fig_at", String(Date.now() - 150000)); else if (Date.now() - last >= gap) await figVisit() }
@@ -2160,7 +2165,7 @@
   const NAG = { uk: { t: n => `Нагадую: домашка до уроку «${n}» ще не здана. Зробимо її зараз? 💪`, go: "📝 До домашки", later: "Пізніше", more: n => `І ще ${n} — у «Моїх уроках»` },
                 ru: { t: n => `Напоминаю: домашка к уроку «${n}» ещё не сдана. Сделаем её сейчас? 💪`, go: "📝 К домашке", later: "Позже", more: n => `И ещё ${n} — в «Моих уроках»` } };
   function lpNag() {
-    if (EMBED) return; let seen = "1"; try { seen = sessionStorage.getItem("sd_hwnag") } catch (e) { } if (seen) return;
+    if (EMBED || IN_MEET) return; let seen = "1"; try { seen = sessionStorage.getItem("sd_hwnag") } catch (e) { } if (seen) return;
     const owed = lpOwed(), here = lpBase(location.pathname); const list = owed.filter(([k, L]) => L.hw !== here); if (!list.length) return;
     try { sessionStorage.setItem("sd_hwnag", "1") } catch (e) { }
     setTimeout(() => {
@@ -2240,9 +2245,14 @@
   function refresh() { drawBar(); xmasBar(); drawGuide(); countVisit(); bkDraw() }
   window.addEventListener("hashchange", refresh);
   window.siteRefresh = refresh;                // приложение вызывает после смены языка
-  if (/^(test|lpart)$/.test(where().key)) setTimeout(testReact, 1500);   // сохранённые ответы при загрузке — не реакция
+  if (IN_MEET) { }                                                      // во время видеоурока — без реакций героя и сцены над уроками
+  else if (/^(test|lpart)$/.test(where().key)) setTimeout(testReact, 1500);   // сохранённые ответы при загрузке — не реакция
   else hwStage();
   bkInit(); lkid(); lxInit().catch(() => { }).then(() => { lpTrack(); lkStickers() }).catch(() => { }); xLock().catch(() => { }); lpNag(); refresh(); xmas(); hats(); figInit(); hwSync(); padInit(); ptsInit(); accSync().catch(() => { });
   /* 📌 помітки на полях уроку і їх синхронізація викладач ↔ учень — окремий файл, лише на частинах уроку (HANDOFF §46) */
+  /* ⚡ service worker (05.12): повторные заходы — из кэша браузера, данные обновляются в фоне (sw.js в корне; HANDOFF §56) */
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    const reg = () => navigator.serviceWorker.register(BASE + "sw.js", { scope: BASE }).catch(() => { });
+    document.readyState === "complete" ? setTimeout(reg, 1500) : addEventListener("load", () => setTimeout(reg, 1500), { once: true }) }
   if (where().key === "lpart" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mn.js?v=3"; s.defer = true; document.body.appendChild(s) }
 })();

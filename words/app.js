@@ -143,25 +143,35 @@ function bindLvSwitch() {
 
 /* ---------- Данные ---------- */
 const D = { meta: null, heroes: null, st: null, topics: {}, lex: {}, index: null, fam: null, extra: { kanal: [], divan: [] } };
-async function getJSON(p) { const r = await fetch(p, { cache: "no-cache" }); if (!r.ok) throw new Error(p + " " + r.status); return r.json() }
+/* разделы грузятся по требованию (05.12): Грамматика (gram.js + tx.js + gramtx.js), Школа (+ school.js), редактор Чтива (edit.js).
+   Версии файлов — в words/index.html (window.WR_LAZY); там же их и поднимать. */
+const LAZY = { gram: ["gram", "tx", "gramtx"], school: ["gram", "tx", "gramtx", "school"], edit: ["edit"] }, lazyP = {};
+function need(group) {
+  const V = window.WR_LAZY || {};
+  return Promise.all(LAZY[group].map(n => lazyP[n] || (lazyP[n] = new Promise((ok, no) => {
+    const sc = document.createElement("script"); sc.src = `${n}.js?v=${V[n] || 1}`; sc.async = false;
+    sc.onload = ok; sc.onerror = () => { delete lazyP[n]; no(new Error(n + ".js")) }; document.head.appendChild(sc) }))));
+}
+const needed = (group, f) => need(group).then(f, () => { app().innerHTML = head() + `<p class="mute">⚠️ ${esc(U.net || "…")} <button onclick="location.reload()">↻</button></p>` });
+async function getJSON(p) { const r = await fetch(p); if (!r.ok) throw new Error(p + " " + r.status); return r.json() }
 async function useLang(tl) {   // загрузить данные изучаемого языка
   if (D.tl === tl) return;
   const dr = tl === "en" ? "data_en/" : "data/";
-  const [meta, st] = await Promise.all([dr + "meta.json", dr + "stufen.json"].map(getJSON));
-  let fam = null, extra = { kanal: [], divan: [] };
-  try { [fam, extra] = await Promise.all([dr + "family.json", dr + "extra.json"].map(getJSON)) } catch (e) { fam = null }
-  let gest = null; try { gest = await getJSON(dr + "gesture.json") } catch (e) { }
-  if (!D.ev) try { D.ev = await getJSON("data/evening.json") } catch (e) { }
-  if (!D.locs) { D.locs = {}; try { D.locIds = await getJSON("data/loc/index.json") } catch (e) { D.locIds = [] } }
-  if (!D.spr) { try { D.spr = await getJSON("data/loc/sprites.json") } catch (e) { D.spr = null } }
-  if (!D.dlg) { try { D.dlg = await getJSON("data/dlg.json") } catch (e) { D.dlg = null } }
+  // всё сразу, а не по очереди (05.12): раньше было ~6 запросов друг за другом
+  const opt = (u, d) => getJSON(u).catch(() => d);
+  const [meta, st, fam0, extra0, gest, ev, locIds] = await Promise.all([getJSON(dr + "meta.json"), getJSON(dr + "stufen.json"),
+    opt(dr + "family.json", null), opt(dr + "extra.json", null), opt(dr + "gesture.json", null),
+    D.ev ? D.ev : opt("data/evening.json", undefined), D.locs ? D.locIds : opt("data/loc/index.json", [])]);
+  const fam = fam0 && extra0 ? fam0 : null, extra = fam && extra0 ? extra0 : { kanal: [], divan: [] };
+  if (!D.ev) D.ev = ev;
+  if (!D.locs) { D.locs = {}; D.locIds = locIds || [] }
+  // спрайты и реплики живой сцены (data/loc/sprites.json, data/dlg.json) больше не нужны — карточки простые
   TL = tl; DR = dr; CFG.lang = TLS[tl].voice; voLoad(tl); formsLoad(tl);
   Object.assign(D, { meta, st, fam, extra, gest, topics: {}, lex: {}, index: null, byId: {}, tl });
   meta.topics.forEach(t => D.byId[t.id] = t);
 }
 async function boot() {
-  D.heroes = await getJSON("data/heroes.json");
-  await useLang("de");
+  [D.heroes] = await Promise.all([getJSON("data/heroes.json"), useLang("de")]);
   window.addEventListener("hashchange", route); route(); cloudPull();
 }
 async function topic(id) {
@@ -319,7 +329,7 @@ function makeOdd(t, p) {
 /* ---------- Отрисовка карточки ---------- */
 /* умная проверка ответов (smart.js): таблица форм слов тем — data/forms_<язык>.json */
 const FORMS = {};
-function formsLoad(tl) { if (FORMS[tl]) return; FORMS[tl] = { f: {} }; fetch(`data/forms_${tl}.json`, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => { if (j) FORMS[tl] = j }).catch(() => { }) }
+function formsLoad(tl) { if (FORMS[tl]) return; FORMS[tl] = { f: {} }; fetch(`data/forms_${tl}.json`).then(r => r.ok ? r.json() : null).then(j => { if (j) FORMS[tl] = j }).catch(() => { }) }
 const smart = (ans, target, mode) => window.WRSmart ? WRSmart.diag(ans, target, { tl: TL, mode, forms: FORMS[TL], lex: D.lex, L }) : { ok: cmp(ans) === cmp(target), note: "" };
 let canSay = !!(window.speechSynthesis && window.SpeechSynthesisUtterance) || typeof Audio !== "undefined";
 function say(t, g) {
@@ -367,7 +377,7 @@ function feedback(c, ok, p) {
 function runCard(host, c, p, meta) {
   return new Promise(res => {
     try { if (localStorage.getItem("wr_debug")) window.__card = c } catch (e) { }
-    if (["show", "lsay", "lwrite", "build", "learn"].includes(c.type)) { const E = D.locs && D.locs[c.it.t]; return (E && E.cam && D.spr && D.dlg ? runLoc : runShow)(host, c, p, meta, res) }
+    if (["show", "lsay", "lwrite", "build", "learn"].includes(c.type)) return runPlain(host, c, p, meta, res);   // простая карточка без сцены (05.12)
     host.innerHTML = cardHTML(c, p, meta); try { if (localStorage.getItem('wr_debug')) window.__card = c } catch (e) { }
     if (c.auto) setTimeout(() => say(c.auto), 250);
     if ($("#hintg")) $("#hintg").onclick = () => { c.hinted = true; $("#gestBox").innerHTML = gestHTML(c.it) };
@@ -482,10 +492,7 @@ function famAnswer(ok, quiet) {      // маленькая реакция сем
   if (!famOn() || !D.fam.mini) return;
   streakN = ok ? streakN + 1 : 0;
   const M = D.fam.mini, s = { 3: "s3", 5: "s5", 10: "s10" }[streakN] || (streakN > 10 && streakN % 5 === 0 ? "s10" : null);
-  if (s) { confetti(streakN >= 10 ? 70 : 40); return famPop(pick(M[s]), "joy") }
-  if (quiet) return;
-  if (ok && Math.random() < 0.55) famPop({ who: pick(FAM6), txt: pick(SL().ok) }, Math.random() < 0.5 ? "joy" : "wow");
-  if (!ok) famPop({ who: pick(FAM6), txt: pick(SL().bad) }, Math.random() < 0.5 ? "facepalm" : "told");
+  if (s) confetti(streakN >= 10 ? 70 : 40);      // герои больше не выскакивают снизу (05.12) — только конфетти на сериях
 }
 function famPop(item, emo) {
   document.querySelectorAll(".fpop").forEach(x => x.remove());
@@ -823,8 +830,8 @@ function pickDrawer(S) { const cur = S.drawer && S.drawer.who; return pick(["mal
 const petIn = S => Object.values(S.actors).find(a => isPet(a.who));
 
 // режимы карточки в сцене: show — выбор из трёх, lsay — сказать слово, lwrite — написать слово
-const MODEL = { uk: { intro: "Знайомство", show: "Вибір", lsay: "Скажи", lwrite: "Напиши", build: "Збери", mix: "Мікс", draw: "Намалювати слово", pass: "Пас", again: "ще раз", block: "Нові слова", topic: "Наступна тема", blockN: "Блок", topicN: "Тема", mic: "🎤 Скажи", heard: "Чую:", noMic: "Мікрофон не працює — напиши" },
-                ru: { intro: "Знакомство", show: "Выбор", lsay: "Скажи", lwrite: "Напиши", build: "Собери", mix: "Микс", draw: "Нарисовать слово", pass: "Пас", again: "ещё раз", block: "Новые слова", topic: "Следующая тема", blockN: "Блок", topicN: "Тема", mic: "🎤 Скажи", heard: "Слышу:", noMic: "Микрофон не работает — напиши" } };
+const MODEL = { uk: { intro: "Знайомство", show: "Вибір", lsay: "Скажи", lwrite: "Напиши", build: "Збери", mix: "Мікс", draw: "Нове слово", pass: "Пас", again: "ще раз", block: "Нові слова", topic: "Наступна тема", blockN: "Блок", topicN: "Тема", mic: "🎤 Скажи", heard: "Чую:", noMic: "Мікрофон не працює — напиши" },
+                ru: { intro: "Знакомство", show: "Выбор", lsay: "Скажи", lwrite: "Напиши", build: "Собери", mix: "Микс", draw: "Новое слово", pass: "Пас", again: "ещё раз", block: "Новые слова", topic: "Следующая тема", blockN: "Блок", topicN: "Тема", mic: "🎤 Скажи", heard: "Слышу:", noMic: "Микрофон не работает — напиши" } };
 const ML = () => MODEL[L] || MODEL.uk;
 let MICBAD = false;                 // микрофон запрещён или не работает — «Скажи» в миксе больше не предлагаем
 const hasMic = () => !MICBAD && !!(window.SpeechRecognition || window.webkitSpeechRecognition);
@@ -836,7 +843,7 @@ function exToks(it) {
   return out;
 }
 const canBuild = it => { const t = exToks(it); return t.length >= 3 && t.length <= 9 && t.some(x => x.key) };
-const isLive = it => !!(it && it.img && famOn() && D.locs && D.locs[it.t] && D.locs[it.t].cam && D.spr && D.dlg);
+const isLive = it => !!(it && it.img && famOn() && D.locs && D.locs[it.t] && D.locs[it.t].cam);
 /* тип задания в живой теме: чередуем выбор, письмо, микрофон и сборку примера, не повторяя подряд */
 let LAST_LT = null;
 function liveType(it, want, done, last) {
@@ -1109,6 +1116,107 @@ function runLoc(host, c, p, meta, res) {
     if (!answered) { const u = bubble("malysh", "👆", "say kid urge"); if (await wait(1500)) fade(u) }
   })();
 }
+/* ---------- Простая карточка (05.12): рисунок сразу, под ним — задание и варианты.
+   Без сцены: никто не рисует, никто не входит и не выходит. Заменяет runLoc и runShow (их код остался, но не вызывается). ---------- */
+function runPlain(host, c, p, meta, res) {
+  const it = c.it, mode = c.type, kw = clTr((it.tr || {})[L]), SLg = SL(), T = DL();
+  const be = CURE && CURE.t.id === it.t ? CURE : null;
+  const sid = String(Math.random()); host.dataset.sid = sid;
+  const alive = () => host.isConnected && host.dataset.sid === sid;
+  const learn = mode === "learn";
+  host.innerHTML = blockBar(be) + `<div class="card plain loc3 keep"><div class="qbar"><b class="qq" id="qq"></b><span class="cnt">${meta || ""}</span></div>
+    ${it.img ? `<div class="ppic"><img src="${it.img}" alt="" decoding="async"></div>` : ""}
+    <div class="ansrow" id="ans"></div>
+    <div class="navrow"><span style="flex:1"></span>${c.canDraw ? `<button class="drawb" id="dw">🆕 ${ML().draw}</button><span style="flex:1"></span>` : ""}<button class="main nxt" id="nx" title="${T.next}" aria-label="${T.next}">▶</button></div></div>`;
+  if (be) bindBlockBar(be);
+  const Q = q => host.querySelector(q), qq = Q("#qq"), ans = Q("#ans");
+  let answered = false, okRes = false, leaving = false, timer = null;
+  const go = () => { if (leaving || !alive()) return; leaving = true; clearTimeout(timer); res({ ok: okRes }) };
+  Q("#nx").onclick = () => { if (answered) go() };
+  if (Q("#dw")) Q("#dw").onclick = () => { if (leaving || !alive()) return; leaving = true; clearTimeout(timer); res({ ok: okRes, draw: true, skipped: !answered }) };
+  const sentence = () => strip(gform((it.ex || {}).de || "")).replace(/[„“”"«»]/g, "");
+  // итог: слово вслух и сразу дальше (▶ — не ждать)
+  const outro = ok => {
+    okRes = ok; famAnswer(ok, true);
+    say(mode === "build" ? sentence() : it.w);
+    timer = setTimeout(() => { if (alive()) go() }, ok ? 1100 : 2400);
+  };
+  // ---------- новое слово: рисунок, слово, перевод и подсказка — сразу ----------
+  if (learn) {
+    const hint = it.hint && (it.hint[L] || it.hint.uk);
+    qq.innerHTML = `<span class="de">${esc(it.w)}</span>`;
+    ans.innerHTML = `<div class="heard ok"><b class="de">${esc(it.w)}</b> ${sayBtn(it.w)} = ${esc(kw)}</div>${hint ? `<div class="diag lhint">💡 ${esc(hint)}</div>` : ""}`;
+    answered = true; okRes = true; say(it.w);
+    return;
+  }
+  qq.textContent = mode === "build" ? "🧩 " + kw : kw;
+  // ---------- выбор из трёх: правильный всегда среди них ----------
+  if (mode === "show") {
+    const okOpt = (c.opts || []).find(o => o.ok), props = okOpt ? shuffle([okOpt, ...shuffle((c.opts || []).filter(o => !o.ok)).slice(0, 2)]) : (c.opts || []);
+    ans.innerHTML = `<div class="popts">${props.map((o, i) => `<button class="opt" data-i="${i}" lang="${TL}">${esc(o.label)}</button>`).join("")}</div>`;
+    ans.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+      if (answered) return; answered = true; const o = props[+b.dataset.i];
+      ans.querySelectorAll(".opt").forEach((x, i) => { x.disabled = true; const oo = props[i]; x.classList.add(oo.ok ? "ok" : x === b ? "bad" : "dim"); if (oo.sub) x.insertAdjacentHTML("beforeend", `<small>${esc(oo.sub)}</small>`) });
+      outro(!!o.ok);
+    });
+    return;
+  }
+  // ---------- написать / сказать ----------
+  let tries = 0;
+  const judge = (txt, voice) => {
+    if (answered) return; tries++;
+    const syn = synonymOf(txt, it, voice);
+    if (syn) { answered = true; ans.innerHTML = `<div class="heard ok"><b class="de">${esc(syn.w)}</b> ✓ <small>= <b class="de">${esc(it.w)}</b></small></div>`; outro(true); return }
+    const r = voice ? { ok: !!wordMatch(txt, it.w, true), note: "" } : smart(txt, it.w, "word");
+    const note = r.note ? `<div class="diag">${r.note}</div>` : "";
+    if (r.ok) { answered = true; ans.innerHTML = `<div class="heard ok">${r.kind && r.kind !== "exact" && !voice ? `<s>${esc(txt)}</s> → ` : ""}<b class="de">${esc(it.w)}</b> ✓</div>${note}`; outro(true); return }
+    if (tries >= 2) { answered = true; ans.innerHTML = `<div class="heard bad"><s>${esc(txt)}</s> → <b class="de">${esc(it.w)}</b></div>${note}`; outro(false); return }
+    let h = ans.querySelector(".heard"); if (!h) { ans.insertAdjacentHTML("afterbegin", `<div class="heard"></div>`); h = ans.querySelector(".heard") }
+    h.className = "heard bad"; h.innerHTML = `<s>${esc(txt)}</s> · ${note ? r.note : esc(pick(SLg.bad))} · ${esc(ML().again)}`;
+  };
+  const toks = mode === "build" ? exToks(it) : [];
+  const buildLine = upto => toks.slice(0, upto == null ? toks.length : upto).map(x => `<span class="${x.key ? "key" : ""}">${esc(x.w)}</span>`).join(" ");
+  const giveUp = () => {
+    if (answered) return; answered = true;
+    ans.innerHTML = mode === "build" ? `<div class="bslot done bad">${buildLine()}</div>` : `<div class="heard bad"><b class="de">${esc(it.w)}</b></div>`; outro(false) };
+  const writeUI = note => {
+    ans.innerHTML = `${note ? `<div class="heard">${esc(note)}</div>` : ""}<div class="wrow"><input type="text" id="wi" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="✍️" lang="${TL === "en" ? "en" : "de"}"><button class="main" id="wk">✓</button><button class="ghost" id="wp">${ML().pass}</button></div>`;
+    const inp = Q("#wi"); inp.focus({ preventScroll: true });
+    const send = () => { const v = inp.value.trim(); if (!v) return; judge(v, false); if (!answered) { inp.value = ""; inp.focus({ preventScroll: true }) } };
+    Q("#wk").onclick = send; inp.onkeydown = e => { if (e.key === "Enter") send() }; Q("#wp").onclick = giveUp;
+  };
+  const sayUI = () => {
+    const SRc = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SRc || MICBAD) return writeUI(ML().noMic);
+    ans.innerHTML = `<div class="heard" id="hd">&nbsp;</div><div class="wrow"><button class="main mic" id="mc">${ML().mic}</button><button class="ghost" id="wp">${ML().pass}</button></div>`;
+    Q("#wp").onclick = giveUp;
+    Q("#mc").onclick = () => {
+      try {
+        const r = new SRc(); r.lang = CFG.lang; r.interimResults = false; r.maxAlternatives = 4; const mc = Q("#mc"); mc.classList.add("on");
+        r.onresult = e => { const alts = [...e.results[0]].map(x => x.transcript); const best = alts.find(x => wordMatch(x, it.w, true)) || alts[0];
+          const hd = Q("#hd"); if (hd) hd.innerHTML = `${ML().heard} <b>${esc(best)}</b>`; judge(best, true) };
+        r.onerror = e => { if (e && (e.error === "not-allowed" || e.error === "service-not-allowed" || e.error === "audio-capture")) MICBAD = true; if (!answered && alive()) writeUI(ML().noMic) };
+        r.onend = () => { const m = Q("#mc"); if (m) m.classList.remove("on") };
+        r.start();
+      } catch (e) { MICBAD = true; writeUI(ML().noMic) }
+    };
+  };
+  // ---------- собери пример со словом: каждое нажатие проверяется сразу ----------
+  const buildUI = () => {
+    let order = toks.map((x, i) => i); for (let n = 0; n < 6 && order.every((v, i) => v === i); n++) order = shuffle(order);
+    ans.innerHTML = `<div class="btr">${esc(strip(gform((it.ex || {})[L] || "")))}</div><div class="bslot" id="bs">&nbsp;</div>
+      <div class="btiles" id="bt">${order.map(i => `<button data-i="${i}" class="${toks[i].key ? "key" : ""}" lang="${TL}">${esc(toks[i].w)}</button>`).join("")}</div>
+      <div class="wrow brow"><span style="flex:1"></span><button class="ghost" id="wp">${ML().pass}</button></div>`;
+    let pos = 0, errs = 0; const slot = Q("#bs");
+    const done = ok => { answered = true; slot.innerHTML = buildLine(); slot.classList.add("done", ok ? "ok" : "bad"); const bt = Q("#bt"); if (bt) bt.remove(); const br = ans.querySelector(".brow"); if (br) br.remove(); outro(ok) };
+    Q("#wp").onclick = () => { if (!answered) done(false) };
+    ans.querySelectorAll("#bt button").forEach(b => b.onclick = () => {
+      if (answered) return; const x = toks[+b.dataset.i];
+      if (cmp(x.w) === cmp(toks[pos].w)) { pos++; b.classList.add("used"); b.disabled = true; slot.innerHTML = buildLine(pos); if (pos >= toks.length) done(errs <= 1) }
+      else { errs++; if (errs >= 3) done(false) }
+    });
+  };
+  (mode === "lsay" ? sayUI : mode === "build" && toks.length ? buildUI : () => writeUI())();
+}
 function zoomSheet(sheet) {      // клик по столу — рисунок крупно
   if (!sheet) return; const pic = sheet.querySelector("svg,img"); if (!pic) return;
   const d = document.createElement("div"); d.className = "zoombox"; d.innerHTML = `<div class="zp">${pic.outerHTML}</div>`;
@@ -1145,13 +1253,13 @@ function route() {
   if (acc && P && P.name !== acc.nick) P = null;                 // вошли под другим ником
   if (!P) { const ctl = localStorage.getItem("wr_cur_tl") || "de", cur = acc ? acc.nick : localStorage.getItem("wr_cur"), p = cur && load(cur, ctl); if (p) useProfile(p) }
   if (!acc && (parts[0] === "users" || parts[0] === "new")) { P = null; try { localStorage.removeItem("wr_cur") } catch (e) { } }
-  if (parts[0] === "gram") return viewGram(parts);              // Грамматика и Гёте открыты и без профиля
-  if (parts[0] === "goethe") return viewGoethe();
+  if (parts[0] === "gram") return needed("gram", () => viewGram(parts));              // Грамматика и Гёте открыты и без профиля
+  if (parts[0] === "goethe") return needed("gram", () => viewGoethe());
   if (parts[0] === "tx") {                                       // «Тексты» с 3.12 — в Грамматике: старые адреса ведут туда (viewTx остался в tx.js)
     const tl = (typeof P !== "undefined" && P && P.tl) || localStorage.getItem("wr_cur_tl") || "de";
     if (!parts[1]) { location.replace("#/gram"); return }
-    return txGramHref(tl, +parts[1], parts[2]).then(h => location.replace(h || "#/gram")) }
-  if (parts[0] === "school") return viewSchool(parts);          // Школа — без профиля
+    return needed("gram", () => txGramHref(tl, +parts[1], parts[2]).then(h => location.replace(h || "#/gram"))) }
+  if (parts[0] === "school") return needed("school", () => viewSchool(parts));          // Школа — без профиля
   if (!P) return viewStart();
   if (P.own && P.own.length) ownHydrate();
   if (D.tl !== (P.tl || "de")) { app().innerHTML = head() + `<p class="mute">…</p>`; return useLang(P.tl || "de").then(route) }
@@ -1164,7 +1272,7 @@ function route() {
   if (parts[0] === "diary") return viewDiary();
   if (parts[0] === "me") return viewMe();
   if (parts[0] === "map") return viewMap();
-  if (parts[0] === "read") return viewRead(parts);
+  if (parts[0] === "read") return needed("edit", () => viewRead(parts));
   if (parts[0] === "own" && parts[1] === "pick") return parts[2] === "go" ? viewOwn("pick") : viewPick();
   if (parts[0] === "own") return viewOwn();
   return viewHome();
@@ -1248,7 +1356,7 @@ function plan(t, dk) {
 }
 const LV_ORDER = ["A1", "A2", "B1", "B2-C1"];
 const LV_WANT = { 1: ["A1"], 2: ["A1"], 3: ["A1", "A2"], 4: ["A2"], 5: ["A2", "B1"], 6: ["B1"], 7: ["B1", "B2-C1"], 8: ["B2-C1"], 9: ["B2-C1"], 10: ["B2-C1"] };
-const liveTopic = t => famOn() && D.locs && D.locs[t.id] && D.locs[t.id].cam && D.spr && D.dlg;
+const liveTopic = t => famOn() && D.locs && D.locs[t.id] && D.locs[t.id].cam;
 function planLoc(t, skip) {       // слова темы под уровень ученика; за один раз — не больше 10 (до 3 из повторения)
   const want = LV_WANT[lvl()] || ["A1"], known = k => (P.srs[k] && P.srs[k].b >= 1) || (skip && skip.has(k));
   const rank = w => { const i = LV_ORDER.indexOf(w.lvl === "B2" || w.lvl === "C1" ? "B2-C1" : w.lvl); return i < 0 ? 9 : Math.min(...want.map(x => Math.abs(LV_ORDER.indexOf(x) - i))) };
@@ -1292,7 +1400,7 @@ function intro(E) {
       <img class="bg on" src="img/loc/T${pad(loc.asset || t.id)}/hello.webp?v=2" alt=""><span class="tnum">${t.id}</span></div>
       <button class="main big" id="go">${SL().go}</button>
       <div class="modes">${modes.map(([k, i]) => `<button data-m="${k}"><span>${i}</span>${M[k]}</button>`).join("")}</div><div id="txlink"></div></div>`;
-    if (window.txLinkInto) txLinkInto($("#txlink"), t.id, TL, true);
+    need("gram").then(() => { const el = $("#txlink"); if (el && window.txLinkInto) txLinkInto(el, t.id, TL, true) }).catch(() => { });
     const start = m => { E.mode = m; E.seq = m === "all" ? ["mix"] : [m]; E.si = 0; E.seen = E.seen || new Set(); E.plan = planLoc(t, E.seen); E.res = []; E.blk = 1; const b = blockInfo(E); E.bi = b; E.bi0 = b.cur; runStage(E) };
     $("#go").onclick = () => start("all"); $$("[data-m]").forEach(b => b.onclick = () => start(b.dataset.m));
     return;
@@ -1327,51 +1435,21 @@ async function showStep(E) {
   if (!list.length) return trainStep(E);
   let i = 0;
   const TRL = { ru: ["%!", "Это %!", "= %"], uk: ["%!", "Це %!", "= %"] };     // перевод — коротко
-  const draw = () => {
-    const it = word(list[i]), g = famOn() && gestOf(it), hint = famOn() && it.hint && (it.hint[L] || it.hint.uk);
-    const hp = hint ? pick(HELPERS.filter(w => !g || w !== g.who)) : null, pet = hp === "dog" || hp === "cat";
-    let stage = null; const alive = () => stage && stage.isConnected;
-    // слева — тот, кто объясняет ситуацию и потом переводит; справа — тот, кто показывает и говорит слово
-    app().innerHTML = head() + stepsBar(1) + blockBar(E.seq ? E : null) + `<div class="card intro4 intro5"><div class="kind">${SL().newT} <small>${i + 1}/${list.length}</small></div>
-      <div class="stage4"><div class="istage">${it.img ? `<img class="pic" src="${it.img}" alt="">` : ""}</div>
-        <div class="band" id="band"><div class="wb bl" id="bl"></div><div class="wb br ${g ? "" : "solo"}" id="br"></div></div>
-        <div class="floor">
-          ${hp ? `<div class="fl ${pet ? "pet" : ""}" id="fl"><i class="shad"></i><img id="fli" alt=""></div>` : ""}
-          ${g ? `<div class="fr" id="fr"><i class="shad"></i><img id="fri" alt=""></div>` : ""}</div></div>
+  const draw = () => {        // 05.12: просто карточка — рисунок, слово, перевод, подсказка; без выходящих героев и анимаций смены
+    const it = word(list[i]), hint = famOn() && it.hint && (it.hint[L] || it.hint.uk);
+    app().innerHTML = head() + stepsBar(1) + blockBar(E.seq ? E : null) + `<div class="card plain loc3 keep"><div class="qbar"><b class="qq"><span class="de">${esc(it.w)}</span></b><span class="cnt"><small>${SL().newT} ${i + 1}/${list.length}</small></span></div>
+      ${it.img ? `<div class="ppic"><img src="${it.img}" alt="" decoding="async"></div>` : ""}
+      <div class="ansrow"><div class="heard ok"><b class="de">${esc(it.w)}</b> ${sayBtn(it.w)} = ${esc(clTr(it.tr[L]))}</div>${hint ? `<div class="diag lhint">💡 ${esc(hint)}</div>` : ""}</div>
       <div class="navrow"><button class="ghost nxt" id="pv" title="${DL().prev}" aria-label="${DL().prev}" ${i ? "" : "disabled"}>◀</button><span style="flex:1"></span>${slowBtnHTML()}<span style="flex:1"></span><button class="main nxt" id="nx" title="${DL().next}" aria-label="${DL().next}">▶</button></div></div>`;
-    stage = $(".stage4"); const bl = $("#bl"), br = $("#br"); if (E.seq) bindBlockBar(E);
-    const sayWord = () => { br.innerHTML = `<span class="de">${esc(it.w)}</span>`; br.classList.add("on"); $("#band").classList.add("two"); say(it.w) };
-    br.onclick = () => say(it.w); if ($("#fr")) $("#fr").onclick = () => say(it.w);
-    const showL = html => { bl.classList.remove("on"); setTimeout(() => { if (!alive()) return; bl.innerHTML = html; bl.classList.add("on") }, bl.innerHTML ? 260 : 0) };
+    const card = $(".card.plain"); if (E.seq) bindBlockBar(E);
+    const alive = () => card.isConnected;
+    const nxt = list[i + 1] && word(list[i + 1]); if (nxt && nxt.img) new Image().src = nxt.img;
     let moving = false;
-    const move = d => { if (moving || !alive()) return; moving = true; const c = $(".intro4"); if (c) c.classList.add("leave");
-      setTimeout(() => { i += d; i < 0 ? (i = 0, draw()) : i < list.length ? draw() : (E.seq ? stageDone(E) : trainStep(E)) }, 380) };
+    const move = d => { if (moving || !alive()) return; moving = true; i += d; i < 0 ? (i = 0, draw()) : i < list.length ? draw() : (E.seq ? stageDone(E) : trainStep(E)) };
     $("#nx").onclick = () => move(1); $("#pv").onclick = () => { if (i > 0) move(-1) };
     bindSlow();
-    if (g) { clipURL(iClip(g.g)); clipURL(iClip(g.g + "_t")); clipURL(iClip(g.g + "_b")).then(u => { if (alive()) $("#fri").src = u }) }
-    if (hp) clipURL(iClip("h_" + hp));
-    (async () => {
-      const w = ms => nap(ms, alive);
-      // 1) слева выходит объясняющий и рассказывает, когда так говорят
-      if (hp) {
-        if (!await w(150)) return; $("#fli").src = await clipURL(iClip("h_" + hp)); $("#fl").classList.add("in");
-        if (!await w(350)) return; showL(esc(hint));
-        if (!await w(900 + hint.length*32)) return;
-      }
-      // 2) справа: стоял спиной к нам, смотрел на рисунок — поворачивается, показывает и говорит слово
-      if (g) {
-        if (reduced()) $("#fri").src = await clipURL(iClip(g.g));
-        else { $("#fri").src = await clipURL(iClip(g.g + "_t"), true); setTimeout(() => { if (alive()) clipURL(iClip(g.g)).then(v => { if (alive()) $("#fri").src = v }) }, 2340) }
-        if (!await w(1150)) return;
-      } else if (!await w(200)) return;
-      if (hp) bl.classList.remove("on");
-      sayWord();
-      // 3) объясняющий переводит на родной
-      if (!await w(1100)) return;
-      if (hp) showL(fillQ(pick(TRL[L] || TRL.uk), clTr(it.tr[L])));
-      else br.insertAdjacentHTML("beforeend", `<div class="tr">${esc(clTr(it.tr[L]))}</div>`);
-      if (await w(2100)) move(1);
-    })();
+    say(it.w);
+    nap(2600 + (hint ? Math.min(2400, hint.length*30) : 0), alive).then(ok => { if (ok) move(1) });
   };
   draw();
 }
@@ -1417,7 +1495,7 @@ async function mixStep(E) {
   let n = 0, since = 0, last = null, lastType = null, wantNew = false, okN = 0, allN = 0, drawn = 0;
   app().innerHTML = head() + stepsBar(2) + `<div id="host"></div>`;
   const host = $("#host");
-  const meta = () => `<small>🖍 ${drawn}/${total}${allN ? ` · ✓ ${okN}/${allN}` : ""}</small>`;
+  const meta = () => `<small>🆕 ${drawn}/${total}${allN ? ` · ✓ ${okN}/${allN}` : ""}</small>`;
   while (true) {
     const open = [...pool.values()].filter(x => x.ok < need(x));
     if (!open.length && !newQ.length) break;
@@ -1431,14 +1509,14 @@ async function mixStep(E) {
       await runCard(host, { type: "learn", k, it, wait: !auto, blk: E.blk || 1 }, p, meta());
       drawn++; since = 0; last = null;
       pool.set(k, { k, nw: true, ok: 0, tries: 0, next: n, types: new Set(), graded: false, fresh: true });
-      if (newQ.length) svgOf(word(newQ[0]).img || "");
+      if (newQ.length && word(newQ[0]).img) new Image().src = word(newQ[0]).img;
       continue;
     }
     cand.sort((a, b) => (b.fresh ? 1 : 0) - (a.fresh ? 1 : 0) || a.next - b.next || a.ok - b.ok);
     const x = cand[0], it = word(x.k); x.fresh = false;
     const type = x.nw && x.tries === 0 ? "show" : liveType(it, x.nw ? "prod" : "any", x.types, lastType);
     const canDraw = newQ.length > 0 && since >= 3;
-    if (newQ.length && since >= 2) svgOf(word(newQ[0]).img || "");
+    if (newQ.length && since >= 2 && word(newQ[0]).img) new Image().src = word(newQ[0]).img;
     const r = await runCard(host, Object.assign(makeCard(type, it, p), { blk: E.blk || 1, canDraw }), p, meta());
     n++;
     if (r.draw) wantNew = true;
@@ -1577,7 +1655,7 @@ function finish(E) {
       <div class="chips"><span>${pc}%</span><span>+${xp} XP</span>${lvUp ? `<span class="lvup">⬆ Lvl ${lvl()}</span>` : ""}</div>${E.seq ? (() => { const M = ML(), more = (planLoc(t, new Set([...(E.seen || []), ...E.plan.nw, ...E.plan.rv])).more || 0) > 0, topicFirst = E.seq.length > 1 || !more;
         return `<button class="main big" id="${topicFirst ? "nt" : "nb"}">${topicFirst ? "⏭ " + M.topic : "🔁 " + M.block}</button>${more ? `<div class="row2"><button class="ghost" id="${topicFirst ? "nb" : "nt"}">${topicFirst ? "🔁 " + M.block : "⏭ " + M.topic}</button></div>` : ""}` })()
         : `<a class="btn main big" href="${nextAction().href}">${SL().next}</a>`}<div id="txlink"></div></div>`;
-    if (window.txLinkInto) txLinkInto($("#txlink"), t.id, TL);
+    need("gram").then(() => { const el = $("#txlink"); if (el && window.txLinkInto) txLinkInto(el, t.id, TL) }).catch(() => { });
     if ($("#nt")) $("#nt").onclick = () => nextTopic(E); if ($("#nb")) $("#nb").onclick = () => { if (E.mode === "all") E.seq = ["mix"]; nextBlock(E) };
     return;
   }
@@ -1587,7 +1665,7 @@ function finish(E) {
    <a class="btn main big" href="${nextAction().href}">${U.next} ▶</a>
    ${E.plan.chest.length ? `<div class="box" style="margin-top:16px"><h3>🧰 ${U.chest}</h3><p>${U.chestTxt(E.plan.chest.length)}</p><button id="chest">${U.openChest}</button></div>` : ""}
    <div id="txlink"></div><p class="links"><a href="#/">${U.home}</a></p>`;
-  if (window.txLinkInto) txLinkInto($("#txlink"), t.id, TL);
+  need("gram").then(() => { const el = $("#txlink"); if (el && window.txLinkInto) txLinkInto(el, t.id, TL) }).catch(() => { });
   if ($("#sgY")) { $("#sgY").onclick = () => { P.lvl = Math.max(1, Math.min(10, lvl() + (sug === "easy" ? -1 : 1))); P.up = 0; P.scores = []; save(); $("#sgY").parentNode.remove() }; $("#sgN").onclick = () => { P.scores = []; save(); $("#sgN").parentNode.remove() } }
   if ($("#chest")) $("#chest").onclick = () => chestRun(E);
 

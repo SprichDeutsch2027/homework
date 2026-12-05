@@ -47,7 +47,7 @@ const gtxNorm = (s, tl) => { let x = String(s || "").toLowerCase().replace(/[’
 /* таблица форм (data/forms_<язык>.json, её же грузит умная проверка) → инфинитив и все формы глагола */
 async function gtxForms(tl) {
   if (GTX.forms && GTX.forms[tl]) return GTX.forms[tl];
-  const j = await fetch(`data/forms_${tl}.json`, { cache: "no-cache" }).then(r => r.ok ? r.json() : { f: {} }).catch(() => ({ f: {} }));
+  const j = await fetch(`data/forms_${tl}.json`).then(r => r.ok ? r.json() : { f: {} }).catch(() => ({ f: {} }));
   const inv = {}; Object.entries(j.f || {}).forEach(([f, L]) => L.forEach(l => { if (l[1] === "V" || l[1] === "X") (inv[l[0]] = inv[l[0]] || new Set()).add(f) }));
   GTX.forms = GTX.forms || {}; return (GTX.forms[tl] = { f: j.f || {}, inv });
 }
