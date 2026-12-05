@@ -1,0 +1,20 @@
+{
+ "tl": "en",
+ "items": [
+  {
+   "id": "en12_U4_part3_0",
+   "s": "The lamp is next to the bed.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en12_U4_part3_1",
+   "s": "The bag is behind the door.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en12_U4_part3_2",
+   "s": "There's a table in front of the sofa.",
+   "src": "part3.html"
+  }
+ ]
+}
