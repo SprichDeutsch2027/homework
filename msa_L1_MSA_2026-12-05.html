@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="ru"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Der Screenshot · Hausaufgabe · Домашнее задание</title><style>
+:root{--ink:#24303b;--muted:#6b7480;--acc:#1f6f8b;--accline:#b9d3dc;--accsoft:#e9f3f6;--gap:#9aa7b0;--hand:#1d4e89;--paper:#fbfaf6;--warm:#f6efe2}
+*{box-sizing:border-box}body{margin:0;background:#eef1f2;color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+.page{max-width:880px;margin:0 auto;background:var(--paper);padding:26px 30px 40px;min-height:100vh;box-shadow:0 0 0 1px #dde3e6}
+.chap{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:3px solid var(--acc);padding-bottom:10px;margin-bottom:6px}
+.chap h1{font:700 27px/1.2 Georgia,"Times New Roman",serif;margin:0;color:var(--ink)}.chap .sub{color:var(--muted);font-size:14px;margin-top:4px}
+.bubble{font-size:30px;background:var(--accsoft);border:2px solid var(--accline);border-radius:50%;width:58px;height:58px;display:flex;align-items:center;justify-content:center;flex:none}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}.tag{font-size:13px;background:var(--warm);border:1px solid #e5d6bb;border-radius:12px;padding:2px 10px}
+.sec{font:700 18px/1.3 Georgia,serif;color:var(--acc);margin:26px 0 8px;padding:4px 0;border-bottom:1px dashed var(--accline)}
+.ex{margin:14px 0 18px;background:#fff;border:1px solid #e1e6e8;border-radius:10px;padding:14px 16px}
+.ex h2{font-size:17.5px;margin:0 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.num{display:inline-block;min-width:32px;text-align:center;background:var(--acc);color:#fff;border-radius:7px;padding:1px 7px;font-size:14px}
+.stars{color:#d79a2b;font-size:14px}.task{margin:0 0 8px;color:#3b4652}.task b{color:var(--ink)}
+.it p{margin:6px 0}.n{display:inline-block;min-width:26px;color:var(--acc);font-weight:600}
+.gap{display:inline-block;min-width:110px;border-bottom:1.5px solid var(--gap);height:1.1em;vertical-align:-2px;margin:0 3px}.gap.s{min-width:60px}
+.hint{color:var(--muted);font-size:14px}.box{border:1.5px dashed var(--accline);background:var(--accsoft);border-radius:8px;padding:8px 12px;margin:8px 0}
+.box p{margin:2px 0}.bank{display:flex;flex-wrap:wrap;gap:4px 18px}
+table.t{border-collapse:collapse;width:100%;margin:6px 0;font-size:15px}table.t th,table.t td{border:1px solid #d8e0e3;padding:6px 9px;text-align:left;vertical-align:top}table.t th{background:var(--accsoft)}
+.de{font-weight:600}.tr{font-family:Georgia,serif;font-style:italic;color:#5a6470}
+.rule{background:var(--warm);border-left:4px solid #d79a2b;padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0}.rule ul{margin:4px 0 4px 18px;padding:0}
+.mini{font-family:Georgia,serif;background:#fff;border:1px solid #e1e6e8;border-radius:6px;padding:8px 12px;margin:8px 0}
+.mini .r{display:grid;grid-template-columns:30px 1fr;font-size:15px;line-height:1.6}.mini .r span:first-child{color:var(--muted);font-size:12px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}.match p{margin:3px 0}
+.lines{border-bottom:1px solid #cfd8dc;height:30px}
+.rm{columns:2;column-gap:24px;margin:6px 0}.rm p{margin:2px 0;break-inside:avoid}
+.foot{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;border-top:1px solid #dde3e6;margin-top:30px;padding-top:8px}
+@media (max-width:640px){.page{padding:16px 14px 30px}.match{grid-template-columns:1fr}.rm{columns:1}}
+@media print{body{background:#fff}.page{box-shadow:none;max-width:none}.ex{break-inside:avoid}}
+.inp{font:inherit;font-size:16px;border:0;border-bottom:1.5px solid var(--gap);background:transparent;padding:1px 4px;width:8.5em;max-width:60vw;color:var(--hand);outline:none}
+.inp:focus{border-bottom-color:var(--acc)}.inp.ok{border-bottom-color:#4E9A5B;color:#2F6B3A}.inp.bad{border-bottom-color:#C0573E;color:#A2412B;text-decoration:line-through}
+.fix{font-family:"Caveat",cursive;font-size:20px;color:#2F6B3A;margin-left:6px}
+.btn{font:inherit;font-size:15px;font-weight:600;background:var(--acc);color:#fff;border:0;border-radius:18px;padding:7px 18px;cursor:pointer;min-height:40px}.btn:disabled{background:var(--gap);cursor:default}.btn.big{padding:10px 22px}
+.score{color:var(--muted);font-size:14px;margin-left:8px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px 26px}.opt{font:inherit;font-size:15px;background:#fff;border:1.5px solid var(--accline);border-radius:16px;padding:5px 14px;cursor:pointer;color:var(--ink);min-height:36px}
+.opt.ok{background:#E3F1E4;border-color:#4E9A5B}.opt.bad{background:#F8E3DD;border-color:#C0573E;text-decoration:line-through}.opt:disabled{cursor:default}
+.txt{width:100%;font:inherit;font-size:16px;line-height:1.6;border:1px solid var(--accline);border-radius:3px;background:#fff;padding:10px 12px;color:var(--ink);resize:vertical}
+.out{margin-top:10px;font-size:13px;background:var(--accsoft)}.bank{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 10px 50px}
+.plan{margin:0 0 8px 50px;padding:0;list-style:none}.plan li{padding:2px 0}
+.w0{max-width:560px;margin:4px auto 6px}.w0bar{height:8px;border-radius:4px;background:var(--accsoft);overflow:hidden;margin-bottom:8px}.w0bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.w0top{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin:6px 2px 4px}
+.wpm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.wpb{font:inherit;font-size:15px;line-height:1.25;border:1.5px solid var(--accline);border-radius:14px;background:#fff;color:var(--ink);padding:12px 8px;cursor:pointer;min-height:64px}
+.wpb small{display:block;font-size:12px;color:var(--muted);margin-top:3px}.wpb.on{border-color:var(--acc);border-width:2.5px}.wpb.done{background:#E3F1E4;border-color:#4E9A5B}.wpb.lock{opacity:.5;cursor:not-allowed}
+.w0card{min-height:250px;border:1.5px solid var(--accline);border-radius:14px;background:#fff;padding:16px 14px;text-align:center}
+.w0dir{font-size:13px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.w0q{font-size:28px;font-weight:600;color:var(--ink);margin:10px 0 4px;line-height:1.25;word-break:break-word}.w0rep{font-size:13px;color:var(--acc);min-height:18px}
+.w0sp{font:inherit;font-size:18px;background:none;border:0;cursor:pointer;vertical-align:middle;padding:0 4px}
+.w0opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}.w0opts .opt{width:100%;font-size:17px;padding:10px 14px;min-height:48px;border-radius:12px}
+.pair{display:block;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:14px;color:var(--muted)}
+.wpimg{display:block;max-width:100%;max-height:230px;margin:6px auto;border-radius:8px}.wppic{display:block;width:100%;border-radius:8px}
+.wpex{font-size:18px;margin:12px 0 2px;line-height:1.45}.wpex u,.wpsent u{text-decoration:none;background:#FBE7A8;padding:0 3px;border-radius:3px}
+.wptr{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--muted);font-size:15px;margin-bottom:10px}
+.wpsent{text-align:left;margin:6px 0;line-height:1.45}.wpsent .wptr{display:inline;margin-left:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}.chips .opt{border-radius:18px;padding:6px 14px}
+.w0sum{text-align:left}.w0sum p{margin:4px 0}.w0opts .opt.bad,.chips .opt.bad{text-decoration:none}.w0opts .opt.bad .wd,.chips .opt.bad .wd{text-decoration:line-through}
+.sprow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0}.sprow .btn.rec{background:#C0573E}.sptime{font-variant-numeric:tabular-nums;color:var(--muted);font-size:15px}
+.spdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#C0573E;margin-right:6px;animation:spb 1s infinite}@keyframes spb{50%{opacity:.2}}
+#spa{width:100%;max-width:420px;margin-top:4px}
+.mirror{background:#FFF4CC;border:2px solid #C0573E;border-radius:10px;padding:12px 16px;margin:18px 0 14px;font-size:17px;line-height:1.45;color:#5A2A1C}.mirror a{color:#A2412B;font-weight:600;word-break:break-all}
+.why{margin:-2px 0 8px 26px;padding:6px 10px;border-left:3px solid var(--acc);background:var(--accsoft);font-size:14px;line-height:1.45;border-radius:0 6px 6px 0}.why a{color:var(--acc);font-weight:600}
+@media print{.btn,.out,.mirror,.why{display:none}}
+</style></head><body><div class="page"><div class="chap"><h1>Der Screenshot · Hausaufgabe</h1><div class="bubble">🏠</div></div>
+<div class="ex wide"><h2><span class="num">0</span><span>🙋</span>Перед началом</h2><div><p class="task">Напиши своё имя. Ответы проверяются сразу, но засчитывается только первая попытка. В конце нажми «Отправить преподавателю».</p><div class="it"><p><input id="who" class="inp" style="width:16em" placeholder="Имя" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"></p></div></div></div>
+<div class="sec">📚 Лексика</div>
+
+<div class="ex wide"><h2><span class="stars">★</span><span class="num">1.1</span><span>🔤</span>Вставь слово</h2><div><p class="task">Впиши в каждое предложение слово из рамки (два слова лишние). Это слова из рассказа «Der Screenshot» — в новых предложениях. Потом нажми «Проверить».</p><div class="box bank"><p>Ausrede</p><p>gelöscht</p><p>gepostet</p><p>geschwiegen</p><p>Gewissen</p><p>Haltestelle</p><p>peinlich</p><p>schämt</p><p>weitergeleitet</p><p>zugegeben</p></div><div class="it" id="v1"></div><p class="it"><button class="btn" data-check="v1">Проверить</button> <span class="score" id="s-v1"></span></p></div></div>
+<div class="ex wide"><h2><span class="stars">★★</span><span class="num">1.2</span><span>🔎</span>Слова для анализа текста</h2><div><p class="task">Что значит выделенное слово? Нажми на вариант — ответ появится сразу.</p><div class="it" id="v2"></div></div></div>
+<div class="sec">🧩 Грамматика</div>
+<div class="ex wide"><h2><span class="stars">★</span><span class="num">2.1</span><span>⏪</span>Konjunktiv I und Plusquamperfekt</h2><div><p class="task">Впиши глагол из скобок в нужной форме: косвенная речь — Konjunktiv I (если форма совпадает с индикативом — Konjunktiv II), предшествование в прошлом — Plusquamperfekt. Потом нажми «Проверить».</p><div class="it" id="g1"></div><p class="it"><button class="btn" data-check="g1">Проверить</button> <span class="score" id="s-g1"></span></p></div></div>
+<div class="ex wide"><h2><span class="stars">★★</span><span class="num">2.2</span><span>🔀</span>Rechtschreibung und Satzbau</h2><div><p class="task">Нажми правильный вариант — это ловушки из задания «Text überarbeiten».</p><div class="it" id="g2"></div></div></div>
+<div class="sec">✍️ Письмо</div>
+<div class="ex wide"><h2><span class="num">3.1</span><span>💭</span>Innerer Monolog: Ayla</h2><div><p class="task">Напиши внутренний монолог Айлы (150–200 слов) в тот момент, когда Лена отвечает «Nichts Besonderes». Ich-Form, Präsens, без «dachte sie». Используй слова после стрелки. Текст не исправляется автоматически — пиши внимательно.</p><ul class="plan"><li><span class="n">1.</span>Что Айла видит и чувствует → peinlich, sich schämen</li><li><span class="n">2.</span>Что она знает или подозревает про фото → die Klassengruppe, gepostet</li><li><span class="n">3.</span>Вопросы к себе → Warum …? Soll ich …?</li><li><span class="n">4.</span>Открытый конец или решение → Vielleicht …, Morgen …</li></ul><div class="it"><textarea id="t1" class="txt" rows="12" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" placeholder="Da kommt Lena. …"></textarea><p class="hint" id="c-t1">0 слов</p></div></div></div>
+<div class="ex wide"><h2><span class="num">3.2</span><span>⚖️</span>Kurze Stellungnahme</h2><div><p class="task">Ist Mitlachen genauso schlimm wie Posten? Напиши короткую позицию (80–100 слов): мнение, 2 довода с примером, вывод. Следи за порядком слов после weil/dass и запятыми. Текст не исправляется автоматически — пиши внимательно.</p><ul class="plan"><li><span class="n">1.</span>Meinung → Ich bin der Meinung, dass …</li><li><span class="n">2.</span>Argument 1 + Beispiel → weil …, zum Beispiel …</li><li><span class="n">3.</span>Argument 2 → Außerdem …</li><li><span class="n">4.</span>Fazit → Deshalb …</li></ul><div class="it"><textarea id="t2" class="txt" rows="8" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" placeholder="Ich bin der Meinung, dass …"></textarea><p class="hint" id="c-t2">0 слов</p></div></div></div>
+<div class="sec">📤 Отправить</div>
+<div class="ex wide"><h2><span class="num">✓</span><span>📤</span>Отправить</h2><div><p class="task">Проверь, что все задания выполнены, и нажми кнопку. Результат сразу придёт преподавателю.</p><div class="it"><button class="btn big" id="send">Отправить преподавателю</button> <span class="score" id="msg"></span><div id="fallback" hidden><p class="hint">Не получилось отправить. Нажми «Скопировать» и вставь результат в сообщение преподавателю.</p><p class="hint" id="err"></p><button class="btn" id="copy">Скопировать результат</button> <span class="score" id="copied"></span><textarea id="out" class="txt out" rows="8" readonly></textarea></div></div></div></div>
+<div class="mirror" id="mirror">🔗 Если здесь что-то не работает (кнопки не нажимаются, в поля нельзя писать или ДЗ не отправляется) — открой этот тест на резервной странице:<br><a href="https://sprichdeutsch2027.github.io/homework/msa_L1_MSA_2026-12-05.html">https://sprichdeutsch2027.github.io/homework/msa_L1_MSA_2026-12-05.html</a></div><script>if(location.href.split(/[?#]/)[0]==="https://sprichdeutsch2027.github.io/homework/msa_L1_MSA_2026-12-05.html")document.getElementById("mirror").remove()</script>
+<div class="foot"><span>Der Screenshot · Hausaufgabe · Домашнее задание</span><b>MSA · Stufe 1</b></div></div><script>{
+const C={"k": "BhgKNCda", "id": "msa_L1", "ui": {"name_title": "Перед началом", "name_task": "Напиши своё имя. Ответы проверяются сразу, но засчитывается только первая попытка. В конце нажми «Отправить преподавателю».", "name_ph": "Имя", "sec_vocab": "📚 Лексика", "sec_gram": "🧩 Грамматика", "sec_write": "✍️ Письмо", "sec_send": "📤 Отправить", "v1_title": "Вставь слово", "v1_task": "Впиши в каждое предложение слово из рамки (два слова лишние). Потом нажми «Проверить».", "v2_title": "Слова темы других уровней", "v2_task": "Что значит выделенное слово? Нажми на вариант — ответ появится сразу.", "g1_title": "Ключевая грамматика", "g1_task": "Впиши слово из скобок в нужной форме. Потом нажми «Проверить».", "g2_title": "Одно из двух", "g2_task": "Нажми правильный вариант — ответ появится сразу.", "write_note": "Текст не исправляется автоматически — пиши внимательно.", "send_title": "Отправить", "send_task": "Проверь, что все задания выполнены, и нажми кнопку. Результат сразу придёт преподавателю.", "check": "Проверить", "checked": "Проверено", "empty_warn": "Есть пустые поля ({n}). Нажми ещё раз, чтобы проверить", "of": " из ", "words": " слов", "send": "Отправить преподавателю", "sending": "Отправляю…", "sent": "Отправлено ✓ Спасибо!", "sent_btn": "Отправлено", "retry": "Попробовать ещё раз", "need_name": "Сначала напиши своё имя вверху", "fallback": "Не получилось отправить. Нажми «Скопировать» и вставь результат в сообщение преподавателю.", "copy": "Скопировать результат", "copied": "Скопировано ✓", "copy_manual": "Выдели текст ниже и скопируй вручную", "server": "Ответ сервера: ", "not_confirmed": "нет подтверждения — возможно, результат всё же дошёл; на всякий случай скопируй его", "foot": "Домашнее задание", "no_name": "(без имени)", "student": "Ученик / ученица", "start": "Начало", "end": "Конец", "minutes": "мин", "not_checked": "не проверено", "no_answer": "без ответа", "pastes": "вставок из буфера", "case": "регистр", "sp_task_note_short": "Говори вслух до минуты: на каждый пункт — 1–2 коротких предложения. Можно прослушать запись и перезаписать.", "mirror": "Если здесь что-то не работает (кнопки не нажимаются, в поля нельзя писать или ДЗ не отправляется) — открой этот тест на резервной странице:", "sec_speak": "🎤 Говорение", "sp_task_note": "Говори вслух 1–2 минуты. Можно прослушать запись и перезаписать.", "sp_rec": "🎙 Записать", "sp_stop": "⏹ Остановить", "sp_again": "🔁 Перезаписать", "sp_done": "Запись готова — она придёт преподавателю вместе с ДЗ.", "sp_keep": "Запись не сохраняется, если закрыть страницу: после записи сразу отправь ДЗ.", "sp_fallback": "Если запись здесь не работает — запиши голосовое сообщение в мессенджере и отправь преподавателю.", "sp_denied": "Нет доступа к микрофону", "sp_none": "без записи", "sp_chrome": "расшифровка браузера", "sp_nochrome": "расшифровки браузера нет", "ex_word_t": "«{w}» — это «{t}». А «{q}» — «{r}».", "ex_word_l": "«{w}» значит «{t}». «{q}» по-немецки — «{r}».", "ex_word_i": "«{w}» — это «{t}». На рисунке — «{r}» ({rt}).", "ex_pic": "«{w}» — это «{t}». На картинке этого нет.", "ex_more": "Подробнее в Грамматике", "ex_drill": "Потренироваться", "ex_next": "Дальше", "ex_ok": "Понятно", "ex_your": "ты написал", "ex_right": "нужно", "p_title": "Слова", "p_task": "Пройди три шага по очереди: следующий откроется, когда закончишь предыдущий.", "p1": "Повторяем слова", "p2": "Тема", "p3": "Опиши картинку", "w0_task": "Выбери правильный перевод. После ответа увидишь пример.", "w2_task": "Какое слово подходит к картинке?", "w3_task": "Нажимай слова, которые подходят к картинке. Под ней будут появляться предложения.", "w0_again": "ещё раз", "w0_done": "Готово: {ok} из {n}", "w0_review": "Повтори эти слова:", "w0_partial": "пройдено", "w0_listen": "Послушать", "w0_none": "Всё правильно — отлично!", "next": "Дальше", "next_part": "Дальше: {p}", "locked": "Сначала пройди предыдущий шаг", "found": "найдено {a} из {b}", "pic_done": "Все слова найдены!", "pic_wrong": "лишних нажатий"}, "endpoint": "https://script.google.com/macros/s/AKfycbyZrV1bz35yxbLZMEaNNCXC7BvaMmYV6dFYiTEX8qKbhrqB3rgSpaUmAg2FnjohKwxO/exec", "token": "61319aa1a62c", "lessonName": "урок 1 · MSA Deutsch · Der Screenshot", "level": "MSA", "head": "ТЕСТ · урок 1 · MSA Deutsch · Der Screenshot · MSA · Stufe 1", "speech": "de-DE", "speak": true, "themeTitle": "Der Screenshot · Hausaufgabe", "sp": null, "next": {"U": 2, "label": "Пройдено", "passed": "SF1 Komma (Aufzählung, Nebensatz, Hauptsätze), SF6 Plusquamperfekt, SF7 Konjunktiv I; Bereich I lit — все форматы", "topics": "L01"}, "titles": {"w0": "0.1 Повторяем слова", "w2": "0.2 Тема: Der Screenshot · Hausaufgabe", "w3": "0.3 Опиши картинку", "v1": "1.1 Вставь слово", "v2": "1.2 Слова для анализа текста", "g1": "2.1 Konjunktiv I und Plusquamperfekt", "g2": "2.2 Rechtschreibung und Satzbau", "t1": "3.1 Innerer Monolog: Ayla", "t2": "3.2 Kurze Stellungnahme"}, "w": ["t1", "t2"], "site": "https://sprichdeutsch2027.github.io/homework/"},D={"w0": [], "w2": [], "w3": null, "v1": [{"t": "Mein Bruder hat gestern ein Video von unserem Hund auf Instagram ___, und schon hat es 300 Likes.", "a": "GUoALj4sFxUnHEUW", "tag": "posten", "w": "MgcUPystRIPC/Eeb/JLvsfm42Zv4k9ywwLnra57xRLDDuNKazJLoQWoNDiVuFQ0FJwdHOyEwEAQsQUlrOSYNFScaCy4nNwEPYorn326T27H3ueeb+5Llsfm415rMkuhBk+u3/Z72RLHxuNmazJPasfC42Zv7Y7Xgkta39Z7yteiS3bf2nvu01GK43Zvwk9iwwUW2yZ79Sg=="}, {"t": "Weißt du was? Ich habe dir gerade die Mail von Frau Okafor ___.", "a": "GUoQLic3ARMlDQsuJzcBFWA1", "tag": "weiterleiten", "w": "NQ0OPysxCAQrHAIlbqHk9WK42Jv7kuSx97nmm/WT1LDAuetrZiYNDydIKionL0QALEgNLiMiCgUnBkc8KyoQBDAEAiI6JgpIbEgALj4sFxUnHEepztdEsfC57Jv1k9qx9LjSm/OT2kGS3Lfwn8xEsfC55pv7kuFNYrjXa57+tNRiuNmazJPbsMK415v8k9+x97jam/BjtN+S3Lf2nv203ZPrR5rJk9Gx+bjZm/yT0bH4ueRl"}, {"t": "Als die Lehrerin fragte, wer das war, haben alle nur ___.", "a": "GUoALj0gDBYrDQAuIGE5", "tag": "schweigen", "w": "MQsPPCsqAwQsSIXL2mMXAiofDi4pY4bh1kgPKjpjAwQxCw88JyYDBCxSR5vyk9qx+bngm/6S5rDORkeb75Pcsfm565vzku+x+0i3+J74tNGS27f1nvhIQRIJFT8nOQ0RYiEua57+tNFiRQIlYA=="}, {"t": "Nach dem Streit ___ sich Paul für seine gemeinen Worte.", "a": "GUoUKCaAwAw2Sjo=", "tag": "sich schämen", "w": "MQEEI24wBwmBzAouIGMCov4aR2BuAg8KbEiFy9pjteCT6rbAnve02ZPqtsefwrXuYrngm/uT17H8RbbJnv1KQZL6t/We9LTTk+i3+5/BtNyT47fybpPXsfm415v9k9qx+VJHLjxjFwIqq8MmOmMXCCEASQ=="}, {"t": "Seit ich meine Freundin angelogen habe, habe ich ein schlechtes ___.", "a": "GUogLjkqFxInBkUW", "tag": "das Gewissen", "w": "JwEJaz0gDA0nCw8/KzBEJicfDjg9JgpBKgkFLiBjhuHWSLbMn8C005Pptsme8bTfktq3+5/Bte1iuNWb9pPZsMFIT5v/kuex+LjVZW6Bz7H9uNyb8JLhsfK56GufwrTfktq3/p/CteOT5KXwZ21EseG55prMk9qx+7ngm/aT1rH8uNJrn8K035Pvt/6fwbTRktW38572Sg=="}, {"t": "Es war mir total ___, dass ich vor der ganzen Klasse gestolpert bin.", "a": "GUoXLictCAghAEUW", "tag": "peinlich", "w": "BgkUaycwEEEvARVrPiYNDy4BBCNuoeT1Yrjbm/OT0UGS1bf+nvi035Lat/Ge/UhBk+m2yZ/ItNWS1bf1YGO0+5LWt/afwrXjk+i2yJ75teeS0LbEbpLlQQYJEyI4eUQMKxpLayoqFk1iAQ8mYA=="}, {"t": "Wir warten schon zehn Minuten an der ___ auf den Bus.", "a": "GUovKiI3ARI2DQsnK2E5", "tag": "die Haltestelle", "w": "JgECawYiCBUnGxMuIi8BQaDo82ue/bXgk+q3+57+tN+S2rfxnvNESSMGRy8rMUQpIwQTLj03AQ0uDUc8LzEQBCxBSWsMIgwPMRwCIiljhuHWSLf0nvi00ZPqts+e/bXhktS3+26T2bHySLf5nv2025Lft/ue+LTUbA=="}, {"t": "Endlich hat Max seinen Fehler ___ und sich bei Ayla entschuldigt.", "a": "GUodPikmAwQgDQlpEw==", "tag": "zugeben", "w": "JwEJLiBjIgQqBAI5bjkRBicKAiVuoeT1YrjYms6T3LH1uNqb/pLmsM5It/Wfy7TZktm38Z/ASkGS9rbJnve01JLTtsSe9rTdkti2xG6T27DCuN+az5LmsfK41Zv0k9RbYg8OKTpjHhRiiuffbisFFWISEiwrJAEDJwZJ"}], "v2": [{"t": "Zitiere eine Textstelle als <u>Beleg</u> für deine Antwort.", "o": ["доказательство", "заголовок", "пример из жизни"], "a": "cg==", "tag": "der Beleg", "w": "Jg0VawwmCAQlSEhrKiYWQRYNHz8sJggEJUiFy9pjtNWS1rfxnvO01pLYtsme9rTak+S2yp/BtNOS1keb9pPTQZPqt/6e+bXgk+q3+3RjtNWS1rbKnvi035Lat/ae87XuYrnhm/aS5rHyueWb/mO002K43Zv+k9awybngm/ST1LDHSLbKbpPZsfy425v7kuSx/Ljba5/CteOT6Lf1nvm02Ww="}, {"t": "Der <u>Wendepunkt</u> der Geschichte ist die Frage der Lehrerin.", "o": ["начало рассказа", "главный герой", "поворотный момент"], "a": "cA==", "tag": "der Wendepunkt", "w": "Jg0VaxkmCgUnGBIlJTdEg8L8R5vyk9qx/rjSm/OS5k1iuNib8JLlsfm40mue+bTfk+q39Z/DtN+S27f1bpPWsMO59mue/7TUktW2xJ72teOT6bbEbmsTBCwMAiVuoeT1YrjYm/CT1rH8ueeb/pLjsfq41Zv+kuawzkFJ"}, {"t": "Die Geschichte hat einen <u>offenen Schluss</u>.", "o": ["открытый финал", "короткое вступление", "счастливый конец"], "a": "cg==", "tag": "der offene Schluss", "w": "LQ4BLiAmFkERCw8nOzAXQaDo82ufx7TZktW3+574SEGS2keb9JPasMC42ZrOk9qx/ki39p72RLDDuN2b/pPTsfK42pvwb0SwxbjSm/JjtNOT6bbabpPTsfK43Zvwk9mwxbjfm/WT2rDDuetwbpLjsfq55Zv+kuax97jcmsJjtNWS1rf/n8C03ZPjt/me87TUk+pHms+T1LH+Rg=="}, {"t": "In der Geschichte ist Lena eine <u>Mitläuferin</u>.", "o": ["спортсменка-бегунья", "лидер группы", "та, кто идёт за толпой"], "a": "cA==", "tag": "die Mitläuferin", "w": "Jg0VawMqEA2BzBItKzFETmIMDi5uDg0VLqvDPigmFggsSIXL2mO15pLdt/Ce/bTTkt238WJjtNuS1rbJnv214ZPjt/Juk9Cx97jcm/6T0bDASLbJnv1EsfS40mdukuOwwLjZa57xteCS3Utrnv601GK405rNk9ix8rnoa5/CtNGS1EdjIyoQQWlICyo7JQEPa0Y="}, {"t": "In der Klassengruppe wurde über Ayla <u>gelästert</u>.", "o": ["громко смеялись", "злословили, сплетничали", "жаловались учителю"], "a": "cw==", "tag": "lästern", "w": "gdQFLjxjDgQvCQkvKy1EDYHMFD8rMQpBoOjza570tNqS1rbKnvi035Lat/OfwbXtbki3+J79tNOS1rbLnvu145PkR5v9k9Sx9rjZms+S5rH6SLf8nvNEsMO42Jv2k9mx/LjeZQ=="}, {"t": "Es braucht <u>Zivilcourage</u>, um in der Gruppe „Stopp!“ zu schreiben.", "o": ["хорошее воспитание", "гражданское мужество", "умение дружить"], "a": "cw==", "tag": "die Zivilcourage", "w": "JgECaxQqEgguCwg+PCIDBGKK599ukuWx/rjSm/WT2rDDueWawmO035Pqt/Gfw7Xqk+q39W6T1rDDueWazZPbsfq55ZrCkuWwzUi3/J7zRLH2ueeazZPXsfy41Jvwb0Sx9rjXm/iT0UGS3bbKnvi02WK55Zv7k9Wx90i2xp/BtN9iuNSazpPasfW435rMY7Tckt239J/DtNmT57bJnv6035PptsmfzLTdktBJ"}], "g1": [{"t": "Frau Okafor sagte, das Foto ___ schon in drei Klassen. (sein)", "h": "sein", "a": "GUoULidhOQ==", "tag": "SF7 · Konj. I sein", "w": "kvK39Z/CtNOS3bf2nv600ZPnR5rOk9GwxbnrcW4mFk4xAQJkKzBEEicBR2MFLAoLNwYMPyc1RChiuNmazGMXBCsGTmVuCgoFKwMGPyc1RKPpARQ/jPhEsfW405v7kuWwzki3/J7xteKT77fzn8FEsfi415v0Y7Xik+q3+Z72teGS3rf/nva03JLQt/5ukuSx8rnmms+T3rHyuNCayZPcsfi412U=", "g": "konj1"}, {"t": "Max behauptete, er ___ nichts Schlimmes gemacht. (haben)", "h": "haben", "a": "GUoPKiwmRjw=", "tag": "SF7 · Konj. I haben", "w": "JxpHIy8hAUGg6PNrBSwKCzcGDD8nNUQoYkC2yG4rBQMnBl1rJyAMQSoJBS5iYwAUYgAGKSswEE1iDRVrJiIGBGtGR5vcY7Tbkta2yp7xtNSS1bf2nv202GK555v7kuOx+kiFy9pjARNiAAYpK2OG4eRIAC4jIgcJNkY=", "g": "konj1"}, {"t": "Ayla erzählte, sie ___ die ganze Nacht nicht schlafen. (können)", "h": "können", "a": "GUoMiPgtCgRgNQ==", "tag": "SF7 · Konj. I Modalverb", "w": "kvS39Z73tNGS07bHnv616pLdR5v9k9+x8rjUm/CT37DJSLf5bggLDygdCSA6KhJBC1JHLjxsFwgnSAyI+C0KBG5ICojyMBcEbkgDiPIxAgRuSBAkIi8BQaDo82ue8rTUkt9Hms2T2LH5uNeazZLmsfJFt/Oe9LTdkt239p72tNyS0LbEbpPesfy555vzkutBktK3+575RLHwSDc5jecXBCwbR2MlIgoPYorh2W4op9csBgJiYA==", "g": "konj1"}, {"t": "Der Direktor sagte, jeder ___ die Regeln der Schule kennen. (müssen)", "h": "müssen", "a": "GUoKiPIwFwRgNQ==", "tag": "SF7 · Konj. I Modalverb", "w": "KA0DLjxjCaL+GxQubqHk9WIjCCUkNgoKNgERawdjtN+T6kcmjf8XEicGR2N9brTUYrjcm/aS4rH8SLf+nvdKQZPvSWue/rTRYkUCYmA=", "g": "konj1"}, {"t": "Die Schüler sagten, sie ___ keine Zeit für ein Gespräch. (haben)", "h": "haben", "a": "GUoPiOo3EAQsSjo=", "tag": "SF7 · Ersatzform Konj. II", "w": "kvO39Z7xteKT4LfxnvNeQQkHCSE7LQ8VKx5HAm6BzxIrDUcjLyEBD4DTR3ZuCgoFKwMGPyc1SEGS17f1n86145LWt/efwESx87jSms6S57DASCwkICkRDykcDj1uCi1bYhsOLm4rp8U2HAIlbmshEzEJEzEoLBYMa0Y=", "g": "konj1"}, {"t": "Jule meinte, sie ___ morgen früher zur Schule. (kommen)", "h": "kommen", "a": "GUoMJCMuAUMf", "tag": "SF7 · Konj. I regelmäßig", "w": "MQECayUsCQwnSIXL2mMvDiwCEiUlNw0XYiFda579teCS1bf1nvG00WK435vzkuCx+rjam/aS5rH6uNWb/mNPQW8NR2MrMUsSKw1HICEuCQRuSAAuJiZIQTELDzkrKgYEa0Y=", "g": "konj1"}, {"t": "Bevor der Bus kam, ___ ich schon zehn Minuten gewartet. (haben)", "h": "haben", "a": "GUoPKjo3AUMf", "tag": "SF6 · Plusquamperfekt haben", "w": "EgQSOD82BQwyDRUtKygQQX9IDyo6NwFONQkVa2VjNAAwHA4xJzNEKAtSR5v4k9Cx8rjcm/5jtPWS9keazJPasfG42Wduk96x8rjda578teGS0LbDn9K02mK415v8kuax/LjWms2S5UFqueab8JPVsMm55Zv2k9FBk+i3+57+te2T4Lf+bpPQsMK55Jv9k9qx8bjZa578teGS1rbDnva01ZPgt/6e8LTfa0Y=", "g": "plusquam"}, {"t": "Nachdem Ayla eingestiegen ___, schlossen sich die Türen. (sein)", "h": "sein", "a": "GUoQKjxhOQ==", "tag": "SF6 · Plusquamperfekt sein", "w": "JwEJODomDQYnBkepztdEsfG43Jv+k9ex/Ljca573tNOS0Lf9nva03JLQtsRiY7Tekta2xp/BtN+S1LbIbpLlsfxIFC4nLV5BNQkVaysqCgYnGxMiKyQBD2xIt9Se/bXgktO3/m4tBQIqDAImbqHk9WI4Cz49MhEALxgCOSgmDxVs", "g": "plusquam"}], "g2": [{"t": "Ich weiß, ___ du das Foto nicht gepostet hast.", "o": ["dass", "das"], "a": "cg==", "tag": "SF2 · dass (Konjunktion)", "w": "JgkUOG6h5PViueab8JLqsfVER5v8k9ax/LjTm/aS5kGS17bLnvu01ZLYtsme/bXmktW39Z72RLH9uNmaz5PfsfdIpeAHIAxBNQ0OiNFvRIPCzqXwYGO0/pPot/We8bTUk+i38Z7zXkGAwwMqPYHfQZLVt/6e+LXtkt+2xG6T07HyuNub+5PZsfq55ZrCY7TckthHieUnDQQxDRRkOSYIAioNFIn1bQ=="}, {"t": "Das Foto, ___ Max gepostet hat, war gemein.", "o": ["das", "dass"], "a": "cg==", "tag": "SF2 · das (Relativpronomen)", "w": "JgkUa6zD8EGS1rbJnv6035Ppt/OfwbTUktO2x57+tN+S3Ueb8pPRsMO55Zvwk9yx/rjSm/OT3LH3SLfxboHPBSMbRw0hNwuj+VNHm/uT17H8SLf3nv2015LVt/Vuk9Ox8rjbm/uT2bH6ueWawmO03JLYR4nlNAENIQACOIz4Sg=="}, {"t": "Wir warten ___ zwanzig Minuten auf den Bus.", "o": ["seid", "seit"], "a": "cw==", "tag": "SF5 · seit/seid", "w": "MQ0OP26h5PViuNiazpPRsfa43Jvwk9dBktq2y572tN2S3bf2nvtESTENDj9uORMALBIOLG4ODQ83HAIlZ21EEicBA2usw/BBktu38J7ztNKS1rfwbjABCCxSRyImMUQSJwEDZQ=="}, {"t": "Am ___ öffnete Lena die Klassengruppe.", "o": ["abend", "Abend"], "a": "cw==", "tag": "SF3 · Nomen nach Präposition", "w": "IwVHCiwmCgViiuffbpLlsMG57pv7kuWwwLjVm/aS5rH3uNyawpPZsfy40mue/LTfk+m38J72RAAvSE8qIGMABC9BS2ue/LTZk+C3/p/BteCT50eaz2O00JLWt/Cfz7Xpkta38m6T1bDBuN2b/JLvT2K4+5v+k9+x97jamsKT3rH8uN5rrMPwQZPqt/We+LXtktK39W6BzwAgDQkvPYHfTWKqzCMrNhAEYikFLiAnptpiueSb+JPRQZPpR5v/k9qx+bnrmsaT2rH7Rg=="}, {"t": "Ayla ist gestern ___ geblieben.", "o": ["zu Hause", "nach Hause"], "a": "cg==", "tag": "SF16 · zu Hause / nach Hause", "w": "OB1HAy82FwRiiuffbpPXsfa40nRua7TVkta3957zTU9iBgYoJmMsADcbAmusw/BBktK2yJ73tNF9SE+b+pPasf642Zv3akpBksq38578tNmT77f2nvO17mK43Zv+k9+wzrjdm/55RKPpuNmaz5LmsfK55ZrCkuWwzUi3/579tN2S1rfyjPhEg8L8R5vzk9Gx8LjSms6T2bH8Rg=="}, {"t": "Weil es so kalt war, ___.", "o": ["wir blieben drinnen", "blieben wir drinnen"], "a": "cw==", "tag": "SF15 · Verbstellung nach Nebensatz", "w": "kv22yp74tNliuNiazpPRsfa43Jvwk9Kx97jam/aT0UGS1bf7n8S02ZLVt/ue9rXjk+m2xG6S5UGS17bLnvu01ZLYtsme/bXmktW39Z7wtN9uSLf4nvi00ZLat/ae/bTUYrjam/6S47H6uNqb/pPRsMC55prBY7XgYrjUm/WT1LHxuNmb9ZPUW2I/AiIiY4bh5ERHKSIqAQMnBkc8JzFEBTABCSUrLUo="}]},U=C.ui,$=id=>document.getElementById(id);
+const dec=s=>{const b=Uint8Array.from(atob(s),c=>c.charCodeAt(0)),k=new TextEncoder().encode(C.k);return new TextDecoder().decode(b.map((x,i)=>x^k[i%k.length]))};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const EXW={v1:"lyuda",v2:"lyuda",w0:"lyuda",w2:"lyuda",w3:"lyuda",g1:"nika",g2:"nika"};
+function explain(id,list){if(!list.length)return;list.forEach(x=>{x.who=x.who||EXW[id];if(x.gram)x.more={href:C.site+"words/#/gram/"+x.gram,label:U.ex_more}});
+ if(window.siteExplain){window.siteExplain(list,{next:U.ex_next,ok:U.ex_ok});return}
+ list.forEach(x=>{if(!x.at)return;const el=document.getElementById(x.at);if(!el||el.nextElementSibling&&el.nextElementSibling.classList.contains("why"))return;
+  el.insertAdjacentHTML("afterend",`<p class="why">${esc(x.why)}${x.more?` <a href="${x.more.href}" target="_blank" rel="noopener">${esc(x.more.label)} →</a> · <a href="${x.more.href}/test" target="_blank" rel="noopener">💪 ${esc(U.ex_drill||"")} →</a>`:""}</p>`)})}
+const IA='autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"';
+const res={v1:null,v2:{},g1:null,g2:{}},t0=new Date(),paste={};
+function gaps(id,items,hint){$(id).innerHTML=items.map((d,i)=>{const [a,b]=d.t.split("___");return `<p id="${id}-p${i}"><span class="n">${i+1}.</span>${esc(a)}<input class="inp" id="${id}-${i}" ${IA}><span class="fix" id="${id}-f${i}"></span>${hint&&d.h?` <span class="hint">(${esc(d.h)})</span>`:""}${esc(b||"")}</p>`}).join("")}
+function choices(id,items,raw){$(id).innerHTML=items.map((d,i)=>`<p><span class="n">${i+1}.</span>${raw?d.t:esc(d.t).replace("___",'<span class="gap s"></span>')}</p><div class="opts" id="${id}-p${i}">${d.o.map((o,j)=>`<button class="opt" data-ex="${id}" data-i="${i}" data-j="${j}">${esc(o)}</button>`).join("")}</div>`).join("")}
+gaps("v1",D.v1,false);choices("v2",D.v2,true);gaps("g1",D.g1,true);choices("g2",D.g2,false);
+const PW={w0:D.w0||[],w2:D.w2||[]},PIC=D.w3||null,ORD=["w0","w2","w3"].filter(k=>k==="w3"?!!PIC:PW[k].length),LP=C.id+"_wp";
+const SIG=ORD.map(k=>k+(k==="w3"?PIC.c.length:PW[k].length)).join(",");
+let WS={sig:SIG,cur:null};ORD.forEach(k=>WS[k]=k==="w3"?{c:{},o:[],done:false}:{q:PW[k].map((_,i)=>i),p:0,r:{},done:false});
+try{const s=JSON.parse(localStorage.getItem(LP)||"null");if(s&&s.sig===SIG)WS=s}catch(e){}
+let wpBusy=false,lastEx="";
+const wpSave=()=>{try{localStorage.setItem(LP,JSON.stringify(WS))}catch(e){}};
+const wpOk=k=>Object.values(WS[k].r).filter(x=>x.m==="✓").length;
+const dx=d=>JSON.parse(dec(d.x)),strip=h=>String(h).replace(/<[^>]+>/g,"");
+const canSay=!!(window.speechSynthesis&&window.SpeechSynthesisUtterance);
+function say(t){if(!canSay||!t)return;try{const pre=C.speech.slice(0,2).toLowerCase(),v=speechSynthesis.getVoices().find(x=>x.lang.toLowerCase().startsWith(pre));
+ if(!v&&speechSynthesis.getVoices().length)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=C.speech;if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+const picFit=()=>PIC.c.map(x=>JSON.parse(dec(x.x)).f),picFound=()=>Object.values(WS.w3.c).filter(v=>v==="✓").length;
+function wpLabel(k){return k==="w0"?U.p1:k==="w2"?U.p2+": "+C.themeTitle:U.p3}
+function wpScore(k){if(k==="w3"){const f=picFit().filter(Boolean).length;return U.found.replace("{a}",picFound()).replace("{b}",f)}
+ const n=PW[k].length;return WS[k].done?"✓ "+wpOk(k)+" / "+n:Object.keys(WS[k].r).length+" / "+n}
+function wpOpen(k){return ORD.indexOf(k)===0||WS[ORD[ORD.indexOf(k)-1]].done}
+function wpMenu(){$("wpm").innerHTML=ORD.map(k=>`<button class="wpb ${WS.cur===k?"on":""} ${WS[k].done?"done":""} ${wpOpen(k)?"":"lock"}" data-wpk="${k}">${WS[k].done?"✓ ":wpOpen(k)?"":"🔒 "}${esc(wpLabel(k))}<small>${wpScore(k)}</small></button>`).join("")}
+function wpGo(k){if(!wpOpen(k)){$("wpn").textContent=U.locked;return}WS.cur=k;wpSave();wpMenu();k==="w3"?picDraw():cardDraw(k)}
+function wpBar(a,b){$("w0p").style.width=(b?100*a/b:0)+"%"}
+function cardDraw(k){const S=WS[k],Lk=PW[k],c=$("wps"),done=Object.keys(S.r).length,ok=wpOk(k);
+ wpBar(done,Lk.length);$("wpn").textContent=done+" / "+Lk.length;$("wpsc").textContent="✓ "+ok+"   ✗ "+(done-ok);
+ if(S.p>=S.q.length){S.done=true;wpSave();wpMenu();const bad=Lk.map((d,i)=>[d,S.r[i]]).filter(([d,x])=>x&&x.m!=="✓"),nx=ORD[ORD.indexOf(k)+1];
+  c.innerHTML=`<div class="w0q">${U.w0_done.replace("{ok}",ok).replace("{n}",Lk.length)}</div><div class="w0sum">`+(bad.length?`<p class="hint">${U.w0_review}</p>`+bad.map(([d])=>{const y=dx(d);return `<p>• ${esc(y.tag)} — ${esc(y.tr)}</p>`}).join(""):`<p style="text-align:center">${U.w0_none}</p>`)+`</div>`+(nx?`<p><button class="btn" data-wpk="${nx}">${U.next_part.replace("{p}",esc(wpLabel(nx)))} →</button></p>`:"");return}
+ const i=S.q[S.p],d=Lk[i],again=S.r[i]!==undefined,ord=d.o.map((_,j)=>j);
+ if(again)for(let a=ord.length-1;a>0;a--){const b=Math.floor(Math.random()*(a+1));[ord[a],ord[b]]=[ord[b],ord[a]]}
+ const q=d.img?`<img class="wpimg" src="${d.img}" alt="">`:`<div class="w0q">${esc(d.q)}</div>`;
+ c.innerHTML=`<div class="w0dir">${esc(d.dl)}</div>${q}<div class="w0rep">${again?U.w0_again:""}</div><div class="w0opts">${ord.map((j,n)=>`<button class="opt" data-wp="${j}"><span class="hint">${n+1}</span>  <span class="wd">${esc(d.o[j])}</span><span class="pair" id="wpp${j}"></span></button>`).join("")}</div><div id="wpfb"></div>`;
+ wpBusy=false}
+function cardPick(j){const k=WS.cur;if(wpBusy||!k||k==="w3")return;wpBusy=true;const S=WS[k],i=S.q[S.p],d=PW[k][i],a=+dec(d.a),y=dx(d),first=S.r[i]===undefined;
+ $("wps").querySelectorAll("[data-wp]").forEach(x=>{x.disabled=true;const xj=+x.dataset.wp;if(xj===a)x.classList.add("ok");else if(xj===j)x.classList.add("bad");const pp=$("wpp"+xj);if(pp)pp.textContent=y.p[xj]});
+ if(first){S.r[i]={m:j===a?"✓":"✗",a:d.o[j]};if(j!==a)S.q.push(i)}
+ if(j!==a){const f=d.dir==="i"?U.ex_word_i:d.dir==="l"?U.ex_word_l:U.ex_word_t,w=d.dir==="t"?y.p[j]:d.o[j],t=d.dir==="t"?d.o[j]:y.p[j];
+  explain(k,[{title:d.dir==="i"?"🖼":d.q,why:(y.why?y.why+" ":"")+f.replace("{w}",w).replace("{t}",t).replace("{q}",d.dir==="i"?"":d.q).replace("{r}",d.o[a]).replace("{rt}",y.p[a])}])}
+ S.p++;wpSave();save();lastEx=strip(y.ex);
+ $("wpfb").innerHTML=(y.ex?`<div class="wpex">${y.ex}${canSay?` <button class="w0sp" title="${U.w0_listen}" data-say="1">🔊</button>`:""}</div><div class="wptr">${esc(y.et)}</div>`:"")+`<button class="btn" id="wpnext">${U.next} →</button>`;
+ if(C.speak)say(lastEx);const nb=$("wpnext");if(nb)nb.focus({preventScroll:true})}
+function picDraw(){const S=WS.w3,c=$("wps"),fit=picFit(),nf=fit.filter(Boolean).length;
+ wpBar(picFound(),nf);$("wpn").textContent=U.found.replace("{a}",picFound()).replace("{b}",nf);$("wpsc").textContent=Object.values(S.c).filter(v=>v==="✗").length?U.pic_wrong+": "+Object.values(S.c).filter(v=>v==="✗").length:"";
+ c.innerHTML=`<p class="task" style="margin:0 0 8px">${esc(U.w3_task)}</p><img class="wppic" src="${PIC.img}" alt=""><div id="wpsent"></div>`+(S.done?`<div class="w0q" style="font-size:20px">${U.pic_done}</div>`:"")+
+  `<div class="chips">${PIC.c.map((x,j)=>`<button class="opt" data-ch="${j}"><span class="wd">${esc(x.w)}</span><span class="pair" id="wpc${j}"></span></button>`).join("")}</div>`;
+ S.o.forEach(j=>picShow(j,false))}
+function picShow(j,speak){const x=JSON.parse(dec(PIC.c[j].x)),b=c=>document.querySelector(`[data-ch="${j}"]`);const el=b();if(!el)return;el.disabled=true;el.classList.add(x.f?"ok":"bad");
+ if(x.f){$("wpsent").insertAdjacentHTML("beforeend",`<p class="wpsent">${x.ex}<span class="wptr">${esc(x.et)}</span></p>`);if(speak&&C.speak)say(strip(x.ex))}else $("wpc"+j).textContent=x.tr}
+function chipPick(j){const S=WS.w3;if(S.c[j])return;const x=JSON.parse(dec(PIC.c[j].x));S.c[j]=x.f?"✓":"✗";S.o.push(j);
+ if(!x.f)explain("w3",[{title:PIC.c[j].w,why:U.ex_pic.replace("{w}",PIC.c[j].w).replace("{t}",x.tr)}]);
+ if(picFound()===picFit().filter(Boolean).length)S.done=true;wpSave();save();wpMenu();
+ if(S.done)picDraw();else{picShow(j,true);const nf=picFit().filter(Boolean).length,bad=Object.values(S.c).filter(v=>v==="✗").length;wpBar(picFound(),nf);$("wpn").textContent=U.found.replace("{a}",picFound()).replace("{b}",nf);$("wpsc").textContent=bad?U.pic_wrong+": "+bad:""}}
+if(ORD.length){wpMenu();if(WS.cur)wpGo(WS.cur);else{$("wps").innerHTML=`<div class="w0q" style="font-size:18px;margin-top:80px">👆 ${esc(wpLabel(ORD[0]))}</div>`}
+ document.addEventListener("click",e=>{const m=e.target.closest("[data-wpk]");if(m){wpGo(m.dataset.wpk);return}
+  const b=e.target.closest("[data-wp]");if(b&&!b.disabled){cardPick(+b.dataset.wp);return}
+  if(e.target.closest("#wpnext")){cardDraw(WS.cur);return}
+  const ch=e.target.closest("[data-ch]");if(ch&&!ch.disabled){chipPick(+ch.dataset.ch);return}
+  if(e.target.closest("[data-say]"))say(lastEx)});
+ document.addEventListener("keydown",e=>{const a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName))return;const c=$("wps"),r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  if(/^[1-9]$/.test(e.key)&&!wpBusy){const b=c.querySelectorAll("[data-wp]")[+e.key-1];if(b&&!b.disabled)cardPick(+b.dataset.wp)}
+  else if(e.key==="Enter"&&$("wpnext")){e.preventDefault();cardDraw(WS.cur)}})}
+const norm=s=>s.trim().replace(/\s+/g," ").replace(/[.!?]$/,"");
+function check(id){const items=D[id];let ok=0;const out=[];
+ items.forEach((d,i)=>{const el=$(id+"-"+i),raw=el.value,a=norm(raw),acc=JSON.parse(dec(d.a));
+  let m="✗";if(a==="")m="—";else if(acc.includes(a))m="✓";else if(acc.some(x=>x.toLowerCase()===a.toLowerCase()))m="✓ ("+U.case+")";
+  if(m.startsWith("✓"))ok++;el.classList.add(m.startsWith("✓")?"ok":"bad");el.readOnly=true;
+  if(!m.startsWith("✓"))$(id+"-f"+i).textContent=acc[0];out.push({n:i+1,a:raw,k:acc[0],m,tag:d.tag})});
+ res[id]={ok,all:items.length,items:out};
+ explain(id,out.map((x,i)=>x.m.startsWith("✓")?null:{at:id+"-p"+i,title:x.n+". "+(x.a.trim()?"«"+x.a.trim()+"» → ":"")+x.k,why:items[i].w?dec(items[i].w):"",gram:items[i].g}).filter(x=>x&&x.why));const b=document.querySelector(`[data-check="${id}"]`);b.disabled=true;b.textContent=U.checked;
+ $("s-"+id).textContent=ok+U.of+items.length;save()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-check]");
+ if(b&&!b.disabled){const id=b.dataset.check,empty=D[id].filter((_,i)=>!$(id+"-"+i).value.trim()).length;
+  if(empty&&!b.dataset.warned){b.dataset.warned="1";b.textContent=U.empty_warn.replace("{n}",empty)}else check(id)}
+ const o=e.target.closest(".opt");if(o&&!o.disabled&&o.dataset.ex){const id=o.dataset.ex,i=+o.dataset.i,j=+o.dataset.j,d=D[id][i],k=+dec(d.a);
+  o.parentElement.querySelectorAll(".opt").forEach((x,xj)=>{x.disabled=true;if(xj===k)x.classList.add("ok")});if(j!==k)o.classList.add("bad");
+  res[id][i]={a:d.o[j],k:d.o[k],m:j===k?"✓":"✗",tag:d.tag};save();
+  if(j!==k&&d.w)explain(id,[{at:id+"-p"+i,title:(i+1)+". «"+d.o[j]+"» → "+d.o[k],why:dec(d.w),gram:d.g}])}});
+const words=s=>(s.match(/[\p{L}\p{N}]+/gu)||[]).length;
+C.w.forEach(w=>{const t=$(w);paste[w]=0;t.addEventListener("paste",()=>{paste[w]++});t.addEventListener("input",()=>{$("c-"+w).textContent=words(t.value)+U.words;save()})});
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).toUpperCase().padStart(8,"0")}
+const p2=n=>String(n).padStart(2,"0"),fmt=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())} ${p2(d.getHours())}:${p2(d.getMinutes())}`;
+const who=()=>$("who").value.trim();
+function mcScore(id){return Object.values(res[id]).filter(x=>x.m==="✓").length}
+function report(){const L=[],now=new Date();
+ L.push(`=== ${C.head} ===`,`${U.student}: ${who()||U.no_name}`,`${U.start}: ${fmt(t0)} · ${U.end}: ${fmt(now)} · ${Math.round((now-t0)/60000)} ${U.minutes}`);
+ const g=(id,title)=>{const r=res[id];L.push("",`[${title}] `+(r?r.ok+"/"+r.all:U.not_checked));
+  if(r)r.items.forEach(x=>L.push(`${x.n}. ${x.m} «${x.a}»${x.m.startsWith("✓")?"":" → "+x.k}`));else D[id].forEach((d,i)=>L.push(`${i+1}. — «${$(id+"-"+i).value}»`))};
+ const c=(id,title)=>{L.push("",`[${title}] ${mcScore(id)}/${D[id].length}`);D[id].forEach((d,i)=>{const x=res[id][i];L.push(x?`${i+1}. ${x.m} «${x.a}»${x.m==="✓"?"":" → "+x.k}`:`${i+1}. — ${U.no_answer}`)})};
+ ["w0","w2"].forEach(k=>{if(!PW[k].length)return;const S=WS[k],done=Object.keys(S.r).length;L.push("",`[${C.titles[k]}] ${wpOk(k)}/${PW[k].length}`+(done<PW[k].length?` (${U.w0_partial} ${done})`:""));
+  PW[k].forEach((d,i)=>{const x=S.r[i];if(x&&x.m!=="✓"){const y=dx(d);L.push(`✗ ${d.img?"🖼 "+y.tag:d.q} → ${d.o[+dec(d.a)]} («${x.a}»)${k==="w0"&&d.dir==="t"?"":k==="w0"?" · "+y.tag:""}`)}})});
+ if(PIC){const fit=picFit(),bad=PIC.c.filter((x,j)=>WS.w3.c[j]==="✗").map(x=>x.w),miss=PIC.c.filter((x,j)=>fit[j]&&!WS.w3.c[j]).map(x=>x.w);
+  L.push("",`[${C.titles.w3}] ${picFound()}/${fit.filter(Boolean).length} · ${U.pic_wrong}: ${bad.length}`+(bad.length?" — "+bad.join(", "):"")+(miss.length?` · не знайдено: ${miss.join(", ")}`:""))}
+ g("v1",C.titles.v1);c("v2",C.titles.v2);g("g1",C.titles.g1);c("g2",C.titles.g2);
+ C.w.forEach((w,n)=>{const v=$(w).value;L.push("",`[${C.titles[w]}] ${words(v)}${U.words} · ${U.pastes}: ${paste[w]}`,"<<<",v,">>>")});
+ if(SP)L.push("",`[${C.titles.sp}] `+(spBlob?mmss(spSec):U.sp_none),spBlob?(spText()?`${U.sp_chrome}:`:U.sp_nochrome):"",...(spBlob&&spText()?["<<<",spText(),">>>"]:[]));
+ const body=L.join("\n");return body+"\n\nКод: "+hash(body)}
+function profile(code){const now=new Date(),name=who()||U.no_name;
+ const wrong=(id)=>{const r=res[id];if(!r)return D[id].map(d=>d.tag);return (Array.isArray(r.items)?r.items:Object.values(r)).filter(x=>!x.m.startsWith("✓")).map(x=>x.tag)};
+ const unansweredMC=id=>D[id].map((d,i)=>res[id][i]?null:d.tag).filter(Boolean);
+ const wv=wrong("v1"),wo=[...wrong("v2"),...unansweredMC("v2")],wg=[...wrong("g1"),...wrong("g2"),...unansweredMC("g2")];
+ const wErr=k=>PW[k].map((d,i)=>WS[k].r[i]&&WS[k].r[i].m!=="✓"?dx(d).tag:null).filter(Boolean);
+ const ww=wErr("w0");wv.push(...wErr("w2"));
+ const picBad=PIC?PIC.c.filter((x,j)=>WS.w3.c[j]==="✗").map(x=>x.w):[];
+ const cnt={};wg.forEach(t=>{const m=String(t).match(/^[A-Z]{1,3}\d{1,3}/);if(m)cnt[m[0]]=(cnt[m[0]]||0)+1});
+ const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+ const sc=id=>res[id]&&res[id].items?res[id].ok+"/"+res[id].all:(id==="v2"||id==="g2")?mcScore(id)+"/"+D[id].length:"не проверено";
+ const M=[`# Профиль · ${name} · ${C.level}`,"","## Для следующего урока",
+  `Номер урока: ${C.next.U} · ${C.next.label||"Пройденная грамматика"}: ${C.next.passed}`,
+  `Пройденные темы: ${C.next.topics||"—"}`,
+  `Грамматика на повторение: ${top.length?top.join(", "):"—"}`,
+  `Слова на повторение: ${wv.length?[...new Set(wv)].join(", "):"—"}`,
+  `Слова разминки с ошибкой: ${ww.length?ww.join(", "):"—"}`,
+  `Заметки к уроку: письменные тексты ниже — при подготовке урока оцени их и выпиши 1–3 главные ошибки сюда.`,"",
+  "## Журнал","",`### ${fmt(now).slice(0,10)} · ${C.lessonName} · тест (${Math.round((now-t0)/60000)} мин, код ${code})`,
+  ...(PW.w0.length?[`- Повторяем слова ${wpOk("w0")}/${PW.w0.length}${ww.length?": ошибки — "+ww.join(", "):""}`]:[]),
+  ...(PW.w2.length?[`- Тема (коллаж) ${wpOk("w2")}/${PW.w2.length}${wErr("w2").length?": ошибки — "+wErr("w2").join(", "):""}`]:[]),
+  ...(PIC?[`- Опиши картинку ${picFound()}/${picFit().filter(Boolean).length}, лишних нажатий ${picBad.length}${picBad.length?" — "+picBad.join(", "):""}`]:[]),
+  `- Лексика урока ${sc("v1")}${wv.length?": ошибки — "+[...new Set(wv)].join(", "):""}`,
+  `- Слова темы других уровней ${sc("v2")}${wo.length?": не знает — "+[...new Set(wo)].join(", "):""}`,
+  `- Ключевая грамматика ${sc("g1")}`+((res.g1?res.g1.items:[]).filter(x=>!x.m.startsWith("✓")).map(x=>`\n  - ${x.tag}: «${x.a||"—"}» → ${x.k}`).join("")),
+  `- Сопутствующая грамматика и повторение ${sc("g2")}`+Object.values(res.g2).filter(x=>x.m!=="✓").map(x=>`\n  - ${x.tag}: «${x.a}» → ${x.k}`).join("")+(unansweredMC("g2").length?`\n  - без ответа: ${unansweredMC("g2").join(", ")}`:"")];
+ if(SP)M.push(`- ${C.titles.sp}: ${spBlob?"запись "+mmss(spSec)+" (файл — во вложении письма)":"без записи"}`,"  Расшифровка браузера (проверить по записи):","```",spBlob?(spText()||"(нет)"):"—","```");
+ C.w.forEach(w=>{const v=$(w).value;M.push(`- ${C.titles[w]} (${words(v)} слов, вставок из буфера ${paste[w]}):`,"```",v||"(пусто)","```")});
+ return M.join("\n")+"\n"}
+function save(){try{const s={who:$("who").value};C.w.forEach(w=>s[w]=$(w).value);localStorage.setItem(C.id,JSON.stringify(s))}catch(e){}}
+try{const s=JSON.parse(localStorage.getItem(C.id)||"null");if(s){$("who").value=s.who||"";C.w.forEach(w=>{$(w).value=s[w]||"";$("c-"+w).textContent=words(s[w]||"")+U.words})}}catch(e){}
+$("who").addEventListener("input",save);
+const SP=C.sp;let spRec=null,spBlob=null,spSec=0,spTimer=null,spRg=null,spFin="",spCur="",spStopping=false;
+const mmss=n=>Math.floor(n/60)+":"+String(n%60).padStart(2,"0"),spText=()=>(spFin+" "+spCur).trim();
+function spUI(st){if(!SP)return;$("spgo").hidden=st==="rec";$("spend").hidden=st!=="rec";$("spgo").textContent=st==="done"?U.sp_again:U.sp_rec;
+ $("spst").innerHTML=st==="rec"?'<span class="spdot"></span>'+mmss(spSec)+" / "+mmss(SP.max):st==="done"?mmss(spSec):"";$("spok").hidden=st!=="done"}
+async function spStart(){if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)){$("spmsg").textContent=U.sp_fallback;return}
+ let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){$("spmsg").textContent=U.sp_denied+" ("+(e.name||e)+"). "+U.sp_fallback;return}
+ const ty=["audio/webm;codecs=opus","audio/ogg;codecs=opus","audio/mp4","audio/webm"].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||"";
+ const ch=[];spRec=new MediaRecorder(st,ty?{mimeType:ty,audioBitsPerSecond:32000}:{});spRec.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+ spRec.onstop=()=>{st.getTracks().forEach(t=>t.stop());spBlob=new Blob(ch,{type:spRec.mimeType||ty||"audio/webm"});const a=$("spa");a.src=URL.createObjectURL(spBlob);a.hidden=false;spUI("done")};
+ spBlob=null;$("spa").hidden=true;spSec=0;spFin="";spCur="";spStopping=false;spRec.start(1000);spUI("rec");$("spmsg").textContent="";
+ spTimer=setInterval(()=>{spSec++;spUI("rec");if(spSec>=SP.max)spEnd()},1000);
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition;spRg=null;
+ if(R){try{spRg=new R();spRg.lang=C.speech;spRg.continuous=true;spRg.interimResults=true;
+  spRg.onresult=e=>{let f="",i="";for(let k=0;k<e.results.length;k++){const r=e.results[k];if(r.isFinal)f+=r[0].transcript+" ";else i+=r[0].transcript+" "}spCur=(f+i).trim()};
+  spRg.onend=()=>{spFin=spText();spCur="";if(!spStopping&&spRec&&spRec.state==="recording"){try{spRg.start()}catch(e){}}};
+  spRg.onerror=()=>{};spRg.start()}catch(e){spRg=null}}}
+function spEnd(){clearInterval(spTimer);spStopping=true;try{spRg&&spRg.stop()}catch(e){}if(spRec&&spRec.state!=="inactive")spRec.stop()}
+if(SP){$("spgo").addEventListener("click",spStart);$("spend").addEventListener("click",spEnd);spUI("idle")}
+const b64=bl=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=no;r.readAsDataURL(bl)});
+const msg=$("msg"),send=$("send");
+send.addEventListener("click",async()=>{if(!who()){msg.textContent=U.need_name;$("who").scrollIntoView({block:"center"});$("who").focus();return}
+ const txt=report(),code=txt.slice(-8),md=profile(code),safe=who().replace(/[^\p{L}\p{N}]+/gu,"_");
+ const sc=id=>res[id]&&res[id].items?res[id].ok+"/"+res[id].all:(id==="v2"||id==="g2")?mcScore(id)+"/"+D[id].length:U.not_checked;
+ const p={token:C.token,lesson:C.lessonName,name:who(),v1:sc("v1"),v2:sc("v2"),g1:sc("g1"),g2:sc("g2"),w0:ORD.map(k=>k==="w3"?"0.3 "+picFound()+"/"+picFit().filter(Boolean).length:(k==="w0"?"0.1 ":"0.2 ")+wpOk(k)+"/"+PW[k].length).join(" · "),min:Math.round((new Date()-t0)/60000),code,report:txt,md,mdName:`${C.id}_${safe}_${fmt(new Date()).slice(0,10)}.md`};
+ C.w.forEach((w,n)=>{const v=$(w).value;p["t"+(n+1)]=v;p["t"+(n+1)+"words"]=words(v);p["t"+(n+1)+"paste"]=paste[w]});
+ $("out").value=txt;send.disabled=true;msg.textContent=U.sending;
+ if(SP&&spBlob){try{const ext=(spBlob.type.match(/(webm|ogg|mp4)/)||["","webm"])[1];p.audio=await b64(spBlob);p.audioMime=spBlob.type||"audio/webm";p.audioName=`${C.id}_${safe}_${fmt(new Date()).slice(0,10)}.${ext==="mp4"?"m4a":ext}`;p.audioSec=spSec;p.spChrome=spText()}catch(e){}}
+ const fail=m=>{msg.textContent="";send.disabled=false;send.textContent=U.retry;$("fallback").hidden=false;$("err").textContent=U.server+m};
+ if(!C.endpoint)return fail("—");
+ p.sid=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+ try{await fetch(C.endpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)})}catch(e){return fail(e&&e.message?e.message:String(e))}
+ const jsonp=u=>new Promise((ok,no)=>{const cb="cb"+Math.random().toString(36).slice(2),s=document.createElement("script"),t=setTimeout(()=>{delete window[cb];s.remove();no(new Error("timeout"))},8000);
+  window[cb]=r=>{clearTimeout(t);delete window[cb];s.remove();ok(r)};s.onerror=()=>{clearTimeout(t);delete window[cb];s.remove();no(new Error("check failed"))};s.src=u+(u.includes("?")?"&":"?")+"callback="+cb;document.head.appendChild(s)});
+ let last="—";
+ for(let i=0;i<8;i++){await new Promise(r=>setTimeout(r,i?2000:1200));
+  try{const r=await jsonp(C.endpoint+"?check="+p.sid);
+   if(r.status==="ok"){msg.textContent=U.sent;send.textContent=U.sent_btn;return}
+   if(r.status==="error")return fail(r.msg||"error");last="pending"}catch(e){last=e.message}}
+ fail(last==="pending"?U.not_confirmed:last)});
+$("copy").addEventListener("click",async()=>{const out=$("out"),m=$("copied");
+ try{await navigator.clipboard.writeText(out.value);m.textContent=U.copied}catch(e){out.focus();out.select();try{document.execCommand("copy");m.textContent=U.copied}catch(e2){m.textContent=U.copy_manual}}});
+}</script><script src="site.js?v=42" defer></script></body></html>
