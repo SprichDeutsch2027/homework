@@ -190,5 +190,11 @@
  "check": true,
  "nparts": 2,
  "part2": true,
- "hw": "https://sprichdeutsch2027.github.io/homework/de27_U10_A1_2026-12-05.html"
+ "hw": "https://sprichdeutsch2027.github.io/homework/de27_U10_A1_2026-12-05.html",
+ "extra": [
+  {
+   "file": "extra1.html",
+   "title": "Feierabend & Entspannung · дополнительные упражнения"
+  }
+ ]
 }
