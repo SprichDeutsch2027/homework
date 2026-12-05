@@ -1,0 +1,94 @@
+# Sprich Meet (05.12): 👥 два ученика в одной комнате — преподаватель (ноутбук) и два ученика (телефоны), Chrome с фейковой камерой.
+# Сервер знакомства — наш server.js на 127.0.0.1:9002 (как «общий»), Code.gs — имитация из meet_signal_test.py.
+# python3 tools/signal/test/meet_two_test.py <хранилище>      SHOT=1 — снимки /tmp/two_*.png
+import os, sys, time, subprocess
+src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "meet_signal_test.py"), encoding="utf-8").read()
+exec(src[:src.index("def scenario(")])
+SHOT = os.environ.get("SHOT")
+
+def pub_up():
+    p = subprocess.Popen(["node", os.path.join(ROOT, "server.js"), "--test"], env=dict(os.environ, SIGNAL_PORT="9002"), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    time.sleep(1.0); return p
+
+def tile(pg): return pg.evaluate("(() => { const w = document.querySelector('.mt-two'), v = w && w.querySelector('video'); return !!(w && !w.hidden && v && v.srcObject && v.videoWidth > 0) })()")
+def wait_tile(pg, want=True, ms=30000):
+    end = time.time() + ms / 1000
+    while time.time() < end:
+        if tile(pg) == want: return True
+        pg.wait_for_timeout(500)
+    return False
+
+def run(br, two):
+    title = "две ученика" if two else "одна ученица (как раньше)"; print("—", title, flush=True); KEY.clear(); LIVE.clear()
+    srv = {"t": "", "s": ""}
+    tc, tp, te = mk(br, False, srv, nick="teach")
+    s1c, s1, e1 = mk(br, True, srv); s2c, s2, e2 = mk(br, True, srv)
+    tp.goto(SITE + "meet.html#" + CODE); tp.wait_for_selector("#mt-two2", timeout=20000)
+    ok(f"{title}: у преподавателя перед уроком — галочка «Два учня»", tp.locator("#mt-two2").count() == 1)
+    if two: tp.check("#mt-two2")
+    tp.click('.mt-big[data-a="join"]'); tp.wait_for_selector(".mt-dock", timeout=15000)
+    ok(f"{title}: отметка комнаты сохранилась у преподавателя", tp.evaluate("JSON.parse(localStorage.getItem('sd_meet_two') || '[]').includes('%s')" % CODE) == two)
+    enter(s1); ok(f"{title}: ученик 1 на связи", live(s1) and live(tp))
+    s1.wait_for_function("window.sdMeet.verified === true", timeout=20000)
+    enter(s2); s2.wait_for_timeout(6000)
+    if two:
+        s2.wait_for_function("window.sdMeet.live === true", timeout=25000)
+        ok(f"{title}: ученик 2 вошёл без «Пустить»", tp.locator(".mt-knock").count() == 0)
+        try: s2.wait_for_function("window.sdMeet.verified === true", timeout=20000); v2 = True
+        except Exception: v2 = False
+        ok(f"{title}: ученик 2 проверил подпись преподавателя", v2)
+        ok(f"{title}: преподаватель видит ученика 2 в окошке", wait_tile(tp))
+        ok(f"{title}: преподаватель по-прежнему видит ученика 1", video_ok(tp))
+        ok(f"{title}: ученик 1 видит ученика 2 (через преподавателя)", wait_tile(s1))
+        ok(f"{title}: ученик 2 видит ученика 1", wait_tile(s2))
+        ok(f"{title}: ученик 2 видит преподавателя", video_ok(s2))
+        ok(f"{title}: подпись окошка у ученика — «Другий учень»", "Другий учень" in s1.inner_text(".mt-two .mt-tag2"))
+        ok(f"{title}: звук окошка не выключен", s1.evaluate("!document.querySelector('.mt-two video').muted"))
+        if SHOT: tp.screenshot(path="/tmp/two_teacher.png"); s1.screenshot(path="/tmp/two_s1.png"); s2.screenshot(path="/tmp/two_s2.png")
+        # «Показать ученику, где я» — уходит обоим
+        tp.evaluate("document.querySelector('#mt-site').contentWindow.location.href = '%sindex.html#hw'" % SITE); tp.wait_for_timeout(2500)
+        tp.evaluate("window.sdMeet && 0"); tp.click('[data-a="send"]') if tp.locator('[data-a="send"]').is_visible() else tp.evaluate("void 0")
+        # третий — только через «Пустить»
+        s3c, s3, e3 = mk(br, True, srv); enter(s3)
+        try: tp.wait_for_selector(".mt-knock", timeout=20000); kn = True
+        except Exception: kn = False
+        ok(f"{title}: третье устройство — только по «Пустити»", kn)
+        if kn: tp.click('.mt-knock [data-k="0"]')
+        try: s3.wait_for_function("window.sdMeet.ended === true", timeout=15000); dn = True
+        except Exception: dn = False
+        ok(f"{title}: «Ні» — третьего не пустили", dn)
+        s3c.close()
+        # ученик 2 вышел
+        s2.click('[data-a="end"]'); tp.wait_for_timeout(3000)
+        ok(f"{title}: ученик 2 вышел — окошко у преподавателя закрылось", wait_tile(tp, False, 15000))
+        ok(f"{title}: и у ученика 1 тоже", wait_tile(s1, False, 15000))
+        ok(f"{title}: урок с учеником 1 идёт дальше", live(s1, 3000) and video_ok(s1))
+        # ученик 2 вернулся
+        s2.click('[data-a="back"]'); s2.wait_for_selector('.mt-big[data-a="join"]', timeout=10000); s2.click('.mt-big[data-a="join"]')
+        ok(f"{title}: ученик 2 вернулся — снова видят друг друга", wait_tile(tp) and wait_tile(s1, True, 40000) and wait_tile(s2, True, 40000))
+        # конец урока
+        tp.click('[data-a="end"]')
+        try: s1.wait_for_function("window.sdMeet.ended === true", timeout=15000); s2.wait_for_function("window.sdMeet.ended === true", timeout=15000); en = True
+        except Exception: en = False
+        ok(f"{title}: «Завершити урок» — урок закончен у обоих учеников", en)
+    else:
+        try: tp.wait_for_selector(".mt-knock", timeout=15000); kn = True
+        except Exception: kn = False
+        ok(f"{title}: второе устройство — «Пустити» (как раньше)", kn)
+        ok(f"{title}: окошка второго ученика нет", not tile(tp))
+    errs = te + e1 + e2
+    ok(f"{title}: без ошибок JS", not errs)
+    if errs: print(errs[:6])
+    for c in (tc, s1c, s2c): c.close()
+
+pp = pub_up()
+try:
+    with sync_playwright() as p:
+        br = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--disable-features=LocalNetworkAccessChecks"])
+        run(br, True); run(br, False)
+        br.close()
+finally:
+    pp.terminate()
+bad = sum(1 for r in res if r[0] == "✗")
+print(f"\nитого: {len(res) - bad}/{len(res)}")
+sys.exit(1 if bad else 0)

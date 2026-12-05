@@ -59,7 +59,8 @@
       deny: "Немає доступу до камери й мікрофона", denyHow: ["Натисни 🔒 або ⓘ ліворуч від адреси сайту.", "Дозволь «Камера» і «Мікрофон».", "Натисни «Спробувати ще»."],
       noCamMic: "Не знайшли ні камери, ні мікрофона. Перевір, чи їх не зайняла інша програма.", retry: "Спробувати ще",
       oldBr: "Цей браузер не вміє відеодзвінки. Відкрий посилання в Chrome або Safari (не всередині Telegram, Instagram чи Viber).",
-      sound: "🔊 Увімкнути звук", leaveQ: "Урок ще йде. Вийти?", invite: "Урок · Sprich Deutsch" },
+      sound: "🔊 Увімкнути звук", leaveQ: "Урок ще йде. Вийти?", invite: "Урок · Sprich Deutsch",
+      two: "👥 Два учні — в урок можуть зайти двоє учнів (кожен зі свого пристрою), і вони бачать і чують одне одного", twoS: "👥 два учні", student2: "Учень 2", mate: "Другий учень" },
     ru: {
       title: "Sprich Meet", lead: "Видеоурок прямо на сайте: ученик видит вас и урок в одном окне — и с телефона тоже.",
       sched: "📅 Расписание уроков", plan: "📅 Запланировать урок", planDate: "День", planTime: "Время", planDur: "Длительность", minS: "мин", planWho: "Ученик", noAcc: "— ученик без аккаунта на сайте —", planLb: "Имя или пометка (видите только вы)", planPast: "Это время уже прошло — выберите другое.", planErr: "Не удалось запланировать — попробуйте ещё раз.", planOk: "Урок запланирован — ссылка скопирована", planOk2: "Урок запланирован", planHow: "Каждый урок — отдельная комната со своей ссылкой. Ссылка работает только от 30 минут до начала до часа после конца урока (или до «Завершить урок»). Ученик с аккаунтом увидит урок на этой странице.", today: "Сегодня", tomorrow: "Завтра", noAccS: "без аккаунта", schedEmpty: "Пока ничего не запланировано.", slotBusy: "урок запланирован", mineT: "Ваш урок", joinNow: "▶ Войти в урок", visT: "Видеоуроки", visLead: "Здесь расписание видеоуроков. Ссылку на урок присылает преподаватель. Если у вас есть аккаунт на сайте и преподаватель записал вас на урок — он появится здесь, и войти можно одним касанием.", loginAny: "Войти", yourLessons: "Ваши уроки", noMine: "Вас пока не записали на урок.", schedFor: "Урок {t}", soonT: "Урок ещё не начался", planOld: "Сервер сайта ещё не обновлён (нужен Code.gs v20) — расписание заработает после обновления.", soonLead: "Урок {t}. Комната откроется в {o} — за 30 минут до начала.", soonHow: "Эту страницу можно не закрывать: когда придёт время, урок откроется сам.", opensAt: "откроется в {o}", roomsFree: "Комнаты без времени", planned: "Запланированные уроки", rooms: "Мои комнаты", newRoom: "＋ Новая комната", forWho: "Для кого (видите только вы)", start: "Начать", copy: "🔗 Ссылка", del: "Удалить комнату",
@@ -94,7 +95,8 @@
       deny: "Нет доступа к камере и микрофону", denyHow: ["Нажми 🔒 или ⓘ слева от адреса сайта.", "Разреши «Камера» и «Микрофон».", "Нажми «Попробовать ещё»."],
       noCamMic: "Не нашли ни камеры, ни микрофона. Проверь, не заняты ли они другой программой.", retry: "Попробовать ещё",
       oldBr: "Этот браузер не умеет видеозвонки. Открой ссылку в Chrome или Safari (не внутри Telegram, Instagram или Viber).",
-      sound: "🔊 Включить звук", leaveQ: "Урок ещё идёт. Выйти?", invite: "Урок · Sprich Deutsch" } };
+      sound: "🔊 Включить звук", leaveQ: "Урок ещё идёт. Выйти?", invite: "Урок · Sprich Deutsch",
+      two: "👥 Два ученика — в урок могут войти двое учеников (каждый со своего устройства), и они видят и слышат друг друга", twoS: "👥 два ученика", student2: "Ученик 2", mate: "Второй ученик" } };
   const t = k => T[lang()][k];
   const ICO = {
     dev: '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
@@ -112,7 +114,14 @@
 
   const ui = $("#mt-ui"), frame = $("#mt-site");
   const S = { code: "", role: "", srv: "", peers: null, kinds: [], via: "p", peer: null, call: null, conn: null, local: null, mic: true, cam: true, facing: "user", live: false, ended: false,
-    rMic: true, rCam: true, sPage: null, dialT: 0, watchT: 0, statT: 0, discAt: 0, busyN: 0, ice: null, wake: null, size: "", pos: null, cams: 0 };
+    rMic: true, rCam: true, sPage: null, dialT: 0, watchT: 0, statT: 0, discAt: 0, busyN: 0, ice: null, wake: null, size: "", pos: null, cams: 0,
+    two: false, B: null, rel: {}, mate: null };
+  /* 👥 два ученика (05.12): комната на двоих — отметка только на компьютере преподавателя (localStorage sd_meet_two — список кодов), серверу она не нужна.
+     Ученик 1 — как раньше (S.call / S.conn), ученик 2 — S.B {call, conn, live, rMic, rCam}. Каждый звонит преподавателю и проверяет его подпись.
+     Друг друга ученики видят через преподавателя: он пересылает каждому видео и звук другого отдельным звонком (metadata {rel: 1}). */
+  const twoList = () => jp(LS("sd_meet_two"), []);
+  const twoGet = c => twoList().includes(c);
+  const twoSet = (c, on) => { const a = twoList().filter(x => x !== c); if (on) a.push(c); LS("sd_meet_two", JSON.stringify(a.slice(-200))) };
 
   /* ---------- комнаты преподавателя: хранит сервер (Code.gs v14), создаёт только учётная запись из MEET_HOST ---------- */
   const TK = "61319aa1a62c";
@@ -412,7 +421,7 @@
         if (b.dataset.a === "go") { api({ type: "meet", act: "touch", tok: acc().tok, code: c }).catch(() => { }); location.hash = c }
         else if (b.dataset.a === "copy") copyLink(c);
         else if (b.dataset.a === "del") { if (confirm(t("delQ"))) { b.disabled = true; api({ type: "meet", act: "del", tok: acc().tok, code: c }).then(() => home()).catch(() => netErr(home)) } }
-        else if (b.dataset.a === "new") { b.disabled = true; (LS("sd_meet_once", $("#mt-once").checked ? "1" : "0"), api({ type: "meet", act: "new", tok: acc().tok, lb: $("#mt-lb").value, once: $("#mt-once").checked })).then(r => { if (r && r.ok) { ROOMS = r.rooms; location.hash = r.code } else home(t("noNew")) }).catch(() => netErr(home)) }
+        else if (b.dataset.a === "new") { b.disabled = true; const two = !!($("#mt-two") && $("#mt-two").checked); (LS("sd_meet_once", $("#mt-once").checked ? "1" : "0"), api({ type: "meet", act: "new", tok: acc().tok, lb: $("#mt-lb").value, once: $("#mt-once").checked })).then(r => { if (r && r.ok) { ROOMS = r.rooms; twoSet(r.code, two); location.hash = r.code } else home(t("noNew")) }).catch(() => netErr(home)) }
         else if (b.dataset.a === "plan") plan(b);
         else if (b.dataset.a === "enter") enterCode();
         else if (b.dataset.a === "join") location.hash = b.dataset.c;
@@ -442,22 +451,24 @@
         <label>${esc(t("planTime"))}<input type="time" id="mt-pt" value="${esc(lt)}" step="300"></label>
         <label>${esc(t("planDur"))}<select id="mt-pm">${[30, 45, 60, 90, 120].map(v => `<option value="${v}"${String(v) === lm ? " selected" : ""}>${v} ${esc(t("minS"))}</option>`).join("")}</select></label>
         <label class="w">${esc(t("planWho"))}<select id="mt-pw"><option value="">${esc(t("noAcc"))}</option>${st.map(x => `<option value="${esc(x.n)}">${esc(x.n)}</option>`).join("")}</select></label>
-        <label class="w">${esc(t("planLb"))}<input id="mt-pl" maxlength="40" autocomplete="off"></label></div>
+        <label class="w">${esc(t("planLb"))}<input id="mt-pl" maxlength="40" autocomplete="off"></label>
+        <label class="w mt-chk"><input type="checkbox" id="mt-p2"> ${esc(t("two"))}</label></div>
       <button class="mt-big" data-a="plan">${esc(t("plan"))}</button><p class="mt-note">${esc(t("planHow"))}</p>
-      ${P.length ? `<h2>${esc(t("planned"))}</h2>` + byDay(P, x => `<li data-c="${x.c}"${x.c === hiCode ? ' class="hi"' : ""}><b>${esc(span(x))} · ${esc(x.lb || x.who || t("noLabel"))}<small>${[x.who ? (x.lb && x.lb !== x.who ? "👤 " + esc(x.who) : "👤") : esc(t("noAccS")), x.t - OPEN_BEFORE > Date.now() ? "🔒 " + esc(t("opensAt").replace("{o}", hhmm(x.t - OPEN_BEFORE))) : ""].filter(Boolean).join(" · ")}</small></b>
+      ${P.length ? `<h2>${esc(t("planned"))}</h2>` + byDay(P, x => `<li data-c="${x.c}"${x.c === hiCode ? ' class="hi"' : ""}><b>${esc(span(x))} · ${esc(x.lb || x.who || t("noLabel"))}<small>${[x.who ? (x.lb && x.lb !== x.who ? "👤 " + esc(x.who) : "👤") : esc(t("noAccS")), x.t - OPEN_BEFORE > Date.now() ? "🔒 " + esc(t("opensAt").replace("{o}", hhmm(x.t - OPEN_BEFORE))) : "", twoGet(x.c) ? esc(t("twoS")) : ""].filter(Boolean).join(" · ")}</small></b>
         <button class="mt-btn pri" data-a="go">${esc(t("start"))}</button><button class="mt-btn" data-a="copy">${esc(t("copy"))}</button>
         <button class="mt-btn del" data-a="del" title="${esc(t("del"))}" aria-label="${esc(t("del"))}">✕</button></li>`) : ""}
       ${err ? `<p class="mt-note mt-err">${esc(err)}</p>` : ""}
-      ${R.length ? `<h2>${esc(t("roomsFree"))}</h2><ul class="mt-rooms">${R.map(x => `<li data-c="${x.c}"><b>${esc(x.lb || t("noLabel"))}<small>${x.exp ? "⏱ " + esc(t("onceTill").replace("{t}", hhmm(x.exp))) : x.c}</small></b>
+      ${R.length ? `<h2>${esc(t("roomsFree"))}</h2><ul class="mt-rooms">${R.map(x => `<li data-c="${x.c}"><b>${esc(x.lb || t("noLabel"))}<small>${x.exp ? "⏱ " + esc(t("onceTill").replace("{t}", hhmm(x.exp))) : x.c}${twoGet(x.c) ? " · " + esc(t("twoS")) : ""}</small></b>
         <button class="mt-btn pri" data-a="go">${esc(t("start"))}</button><button class="mt-btn" data-a="copy">${esc(t("copy"))}</button>
         <button class="mt-btn del" data-a="del" title="${esc(t("del"))}" aria-label="${esc(t("del"))}">✕</button></li>`).join("")}</ul>` : ""}
       <h2>${esc(t("newRoom").replace(/^＋\s*/, ""))}</h2>
       <div class="mt-row"><input id="mt-lb" maxlength="40" placeholder="${esc(t("forWho"))}" autocomplete="off"><button class="mt-btn pri" data-a="new">${esc(t("newRoom"))}</button></div>
-      <p class="mt-note"><label><input type="checkbox" id="mt-once"${LS("sd_meet_once") === "0" ? "" : " checked"}> ${esc(t("once"))}</label></p>`));
+      <p class="mt-note"><label><input type="checkbox" id="mt-once"${LS("sd_meet_once") === "0" ? "" : " checked"}> ${esc(t("once"))}</label></p>
+      <p class="mt-note"><label><input type="checkbox" id="mt-two"> ${esc(t("two"))}</label></p>`));
     const hi = hiCode && el.querySelector(`li[data-c="${hiCode}"]`); if (hi) hi.scrollIntoView({ block: "center" });
   }
   async function plan(b) {
-    const d = $("#mt-pd").value, tm = $("#mt-pt").value, m = +$("#mt-pm").value || 60, who = $("#mt-pw").value, lb = $("#mt-pl").value.trim();
+    const d = $("#mt-pd").value, tm = $("#mt-pt").value, m = +$("#mt-pm").value || 60, who = $("#mt-pw").value, lb = $("#mt-pl").value.trim(), two = !!($("#mt-p2") && $("#mt-p2").checked);
     const [Y, M, D] = d.split("-").map(Number), [h, mi] = tm.split(":").map(Number);
     const when = new Date(Y, (M || 1) - 1, D || 1, h || 0, mi || 0).getTime();
     if (!d || !tm || !(when > Date.now() - 600000)) return toast(t("planPast"));
@@ -466,7 +477,7 @@
     if (!ver || !(ver.v >= 20)) { b.disabled = false; return toast(t(ver ? "planOld" : "planErr")) }
     let r; try { r = await api({ type: "meet", act: "new", tok: acc().tok, lb: lb || who, when, m, who }) } catch (e) { r = null }
     if (!r || !r.ok) { b.disabled = false; return toast(r && r.err === "when" ? t("planPast") : t("planErr")) }
-    ROOMS = r.rooms || ROOMS; const ok = await copyLink(r.code, true); toast(t(ok === false ? "planOk2" : "planOk")); home("", r.code);
+    ROOMS = r.rooms || ROOMS; twoSet(r.code, two); const ok = await copyLink(r.code, true); toast(t(ok === false ? "planOk2" : "planOk")); home("", r.code);
   }
   function visitor(slots, mine, err) {                               // страница для ученика и гостя: время уроков; свои (со входом) — со ссылкой
     const my = new Set((mine || []).map(x => x.t + ":" + x.c));
@@ -495,9 +506,11 @@
     const el = card(T_ ? `<button class="mt-close" data-a="home" aria-label="${esc(t("close"))}">✕</button><h1><i>▶</i>${esc(roomLabel(S.code))}</h1>
         <p>${esc(roomOf(S.code) && roomOf(S.code).t ? t("schedFor").replace("{t}", whenStr(roomOf(S.code)).replace(/^./, c => c.toLowerCase())) : roomOf(S.code) && roomOf(S.code).exp ? t("onceTill").replace("{t}", hhmm(roomOf(S.code).exp)) : t("tLead"))}</p><div class="mt-link"><code>${esc(roomUrl(S.code))}</code></div>
         <div class="mt-row" style="margin-top:8px"><button class="mt-btn" data-a="copy">${esc(t("copy"))}</button>${navigator.share ? `<button class="mt-btn" data-a="share">${esc(t("share"))}</button>` : ""}</div>
+        <p class="mt-note"><label><input type="checkbox" id="mt-two2"${twoGet(S.code) ? " checked" : ""}> ${esc(t("two"))}</label></p>
         <button class="mt-big" data-a="join">${esc(t("startLesson"))}</button>${msg || `<p class="mt-note">${esc(t("note"))}</p>`}`
       : `<h1><i>▶</i>${esc(t("sTitle"))}</h1><p class="mt-lead">${esc(t("sLead"))}</p>
         <button class="mt-big" data-a="join">${esc(t("join"))}</button>${msg || `<p class="mt-note">${esc(t("note"))}</p>`}`);
+    const t2 = $("#mt-two2", el); if (t2) t2.onchange = () => twoSet(S.code, t2.checked);
     el.onclick = e => { const b = e.target.closest("[data-a]"); if (!b) return;
       if (b.dataset.a === "join") { b.disabled = true; join() }
       else if (b.dataset.a === "copy") copyLink(S.code);
@@ -571,7 +584,7 @@
 
   /* ---------- вход в звонок ---------- */
   async function join() {
-    S.ended = false; S.busyN = 0;
+    S.ended = false; S.busyN = 0; S.two = S.role === "t" && twoGet(S.code); S.B = null; S.rel = {}; S.mate = null;
     try { S.local = await getMedia() }
     catch (e) {
       const deny = e && (e.name === "NotAllowedError" || e.name === "SecurityError");
@@ -610,7 +623,10 @@
       const v = S.peers[S.via]; if (v && v.open) return;              // уже звоним через свой
       clearTimeout(S.fbT);                                            // свой ещё не ответил — ждём его 4 с, потом через этот
       S.fbT = setTimeout(() => { const w = S.peers && S.peers[S.via]; if (!S.live && !S.ended && !(w && w.open) && mine()) { S.via = k; dial() } }, 4000) });
-    p.on("call", c => { if (S.role !== "t") return c.close(); incoming("call", c) });
+    p.on("call", c => { if (S.role === "t") return incoming("call", c);
+      if (c.peer === TID() && c.metadata && c.metadata.rel && !S.ended) {   // 👥 видео второго ученика от преподавателя — только после проверки подписи
+        if (S.verified) return mateCall(c); if (S.matePend) try { S.matePend.close() } catch (e) { } S.matePend = c; return }
+      c.close() });
     p.on("connection", d => { if (S.role !== "t") return; incoming("conn", d) });
     p.on("disconnected", () => { if (mine() && !p.destroyed) setTimeout(() => { try { if (mine() && p.disconnected && !p.destroyed) p.reconnect() } catch (e) { } }, 2000) });
     p.on("error", e => {
@@ -644,6 +660,9 @@
     if (!lock) { lock = x.peer; SS(LK, lock) }
     if (x.peer === lock) return kind === "call" ? takeCall(x) : takeConn(x);
     if (S.deny.has(x.peer)) return denyX(x);
+    if (S.two) {                                                      // 👥 комната на двоих: второе устройство — второй ученик (sd_meet_lock2_<код>)
+      const LK2 = "sd_meet_lock2_" + S.code; let l2 = SS(LK2); if (!l2) { l2 = x.peer; SS(LK2, l2) }
+      if (x.peer === l2) return kind === "call" ? takeCall2(x) : takeConn2(x) }
     if (!S.pend || S.pend.peer !== x.peer) { if (S.pend) { S.pend.call && denyX(S.pend.call); S.pend.conn && denyX(S.pend.conn) } S.pend = { peer: x.peer } }
     S.pend[kind] = x; knock();
   }
@@ -653,7 +672,9 @@
     k.innerHTML = `<span>${esc(t("knock"))}</span><div class="mt-row"><button class="mt-btn pri" data-k="1">${esc(t("letIn"))}</button><button class="mt-btn" data-k="0">${esc(t("noIn"))}</button></div>`;
     d.appendChild(k); place();
     k.onclick = e => { const b = e.target.closest("[data-k]"); if (!b) return; const P = S.pend; S.pend = null; k.remove(); if (!P) return;
-      if (b.dataset.k === "1") { SS("sd_meet_lock_" + S.code, P.peer); if (P.conn) takeConn(P.conn); if (P.call) takeCall(P.call) }
+      if (b.dataset.k === "1") {
+        if (S.two && S.live && !(S.B && S.B.live)) { SS("sd_meet_lock2_" + S.code, P.peer); if (P.conn) takeConn2(P.conn); if (P.call) takeCall2(P.call) }   // 👥 место второго ученика свободно
+        else { SS("sd_meet_lock_" + S.code, P.peer); if (P.conn) takeConn(P.conn); if (P.call) takeCall(P.call) } }
       else { S.deny.add(P.peer); P.call && denyX(P.call); P.conn && denyX(P.conn) } };
   }
   function stopPeer() { const a = S.peers; S.peers = null; S.peer = null; clearTimeout(S.fbT); if (a) Object.values(a).forEach(p => { try { p.destroy() } catch (e) { } }) }
@@ -678,7 +699,7 @@
     c.on("stream", rs => { if (S.call !== c) return; const v = $(".mt-rem video");
       if (S.role === "s" && !S.verified) { v.muted = true; v.style.visibility = "hidden" }               // до проверки — ни звука, ни картинки
       const sk = LS("sd_meet_spk"); if (sk && v.setSinkId && v.sinkId !== sk) v.setSinkId(sk).catch(() => { });
-      if (v.srcObject !== rs) { v.srcObject = rs; play(v) } live(true); tryVerify() });
+      if (v.srcObject !== rs) { v.srcObject = rs; play(v) } live(true); tryVerify(); relayUpd() });
     c.on("close", () => { if (S.call === c) lost() });
     c.on("error", () => { if (S.call === c) lost() });
     clearInterval(S.watchT); S.discAt = 0;
@@ -695,13 +716,87 @@
     try { const s = c.peerConnection.getSenders().find(x => x.track && x.track.kind === "video"); if (!s) return; const L = QL[qNow()];
       const p = s.getParameters(); if (!p.encodings || !p.encodings.length) p.encodings = [{}]; p.encodings[0].maxBitrate = L.br; p.encodings[0].maxFramerate = L.fps; s.setParameters(p).catch(() => { }) } catch (e) { }
   }
+  /* ---------- 👥 второй ученик и пересылка видео между учениками (05.12) ---------- */
+  const sendersOf = f => [S.call, S.B && S.B.call].filter(c => c && c.peerConnection).map(c => c.peerConnection.getSenders().find(f)).filter(Boolean);   // свои камера и микрофон — во всех звонках с учениками
+  const capAll = () => [S.call, S.B && S.B.call].forEach(c => { if (c && c.peerConnection) capBitrate(c) });
+  function twoShow(stream) {                                         // маленькое окно в углу: у преподавателя — ученик 2, у ученика — другой ученик
+    const w = $(".mt-two"); if (!w) return; const v = w.querySelector("video");
+    if (!stream) { w.hidden = true; v.srcObject = null; return }
+    const sk = LS("sd_meet_spk"); if (sk && v.setSinkId && v.sinkId !== sk) v.setSinkId(sk).catch(() => { });
+    if (v.srcObject !== stream) { v.srcObject = stream; play(v) } w.hidden = false; tag2Upd();
+  }
+  function tag2Upd() { const e = $(".mt-two .mt-tag2"); if (e) e.textContent = S.role === "t" ? t("student2") + (S.B && !S.B.rMic ? " 🔇" : "") : t("mate") }
+  const slotB = () => S.B || (S.B = { call: null, conn: null, live: false, rMic: true, rCam: true, watchT: 0, discAt: 0 });
+  function takeCall2(c) { const B = slotB(); if (B.call && B.call !== c) { const o = B.call; B.call = null; try { o.close() } catch (e) { } } B.call = c; c.answer(S.local); wireCall2(c) }
+  function takeConn2(d) {
+    const B = slotB(); if (B.conn && B.conn !== d) { const o = B.conn; B.conn = null; try { o.close() } catch (e) { } } B.conn = d;
+    d.on("open", () => { if (B.conn === d) sendTo(d, { t: "st", mic: S.mic, cam: S.cam }) });
+    d.on("data", m => { if (B.conn === d) onMsg2(m) }); d.on("close", () => { if (B.conn === d) B.conn = null }); d.on("error", () => { });
+  }
+  function wireCall2(c) {
+    const B = S.B;
+    c.on("stream", rs => { if (B.call !== c) return; B.live = true; twoShow(rs); relayUpd() });
+    c.on("close", () => { if (B.call === c) lost2() }); c.on("error", () => { if (B.call === c) lost2() });
+    clearInterval(B.watchT); B.discAt = 0;
+    B.watchT = setInterval(() => {
+      if (B.call !== c) return clearInterval(B.watchT); const pc = c.peerConnection; if (!pc) return; const st = pc.connectionState || pc.iceConnectionState;
+      if (st === "connected" || st === "completed") B.discAt = 0; else if (st === "failed" || st === "closed") lost2();
+      else if (st === "disconnected") { if (!B.discAt) B.discAt = Date.now(); else if (Date.now() - B.discAt > 7000) lost2() } }, 1000);
+    setTimeout(() => capBitrate(c), 3000);
+  }
+  function lost2(all) {
+    const B = S.B; if (!B) return; clearInterval(B.watchT);
+    const c = B.call; B.call = null; if (c) try { c.close() } catch (e) { }
+    const d = B.conn; B.conn = null; if (d) try { d.close() } catch (e) { }
+    B.live = false; B.rMic = true; B.rCam = true; if (S.role === "t") twoShow(null); if (!all) relayUpd();
+  }
+  function onMsg2(m) {                                               // сообщения второго ученика (у преподавателя)
+    const B = S.B; if (!m || typeof m !== "object" || !B) return;
+    if (m.t === "chal") return signChal(String(m.n || "").slice(0, 64), 0, B);
+    if (m.t === "st") { B.rMic = m.mic !== false; B.rCam = m.cam !== false; tag2Upd() }
+    else if (m.t === "qreq") sendTo(B.conn, { t: "q", q: qNow() });
+    else if (m.t === "hl" || m.t === "hlx" || m.t === "mn") {         // мелок и пометки — себе и первому ученику
+      sendTo(S.conn, m);
+      if (m.t === "hl") hlRecv(m.h);
+      else if (m.t === "mn") mnTell("recv", m.m);
+      else if (m.all) { const u = String(m.u || ""); [...HL.values()].forEach(h => { if (h.u === u) HL.delete(h.id) }); hlDraw() } else hlDel(String(m.id || ""), false, false) }
+    else if (m.t === "bye") { if (!m.soft) toast(t("endedByS")); lost2() }
+  }
+  /* пересылка: «a» — первому ученику видео и звук второго, «b» — второму видео и звук первого (отдельный звонок от преподавателя, metadata {rel: 1}) */
+  function relayStop(k) { (k ? [k] : ["a", "b"]).forEach(x => { const c = S.rel[x]; if (c) { S.rel[x] = null; try { c.close() } catch (e) { } } }) }
+  function relay1(k, to, rs) {
+    const cur = S.rel[k];
+    if (cur && cur.peer === to.peer && cur._src === rs && (cur.open || Date.now() - cur._at < 10000)) return;   // уже идёт (или ещё соединяется)
+    relayStop(k);
+    const prov = to.provider; if (!prov || prov.destroyed || !prov.open) return;
+    let c = null; try { c = prov.call(to.peer, rs, { metadata: { rel: 1 } }) } catch (e) { c = null }
+    if (!c) return; c._src = rs; c._at = Date.now(); S.rel[k] = c;
+    c.on("close", () => { if (S.rel[k] === c) S.rel[k] = null }); c.on("error", () => { if (S.rel[k] === c) S.rel[k] = null });
+    setTimeout(() => capBitrate(c), 3000);
+  }
+  function relayUpd() {
+    if (S.role !== "t" || S.ended) return;
+    const a = S.live && S.call && S.call.remoteStream, b = S.B && S.B.live && S.B.call && S.B.call.remoteStream;
+    if (!a || !b) return relayStop();
+    relay1("a", S.call, b); relay1("b", S.B.call, a);
+  }
+  setInterval(() => { if (S.role !== "t" || !S.two || S.ended) return;
+    ["a", "b"].forEach(k => { const c = S.rel[k], pc = c && c.peerConnection; if (pc && /failed|closed/.test(pc.connectionState || "")) relayStop(k) }); relayUpd() }, 3000);
+  function mateCall(c) {                                             // ученик: видео другого ученика (от преподавателя)
+    if (S.mate && S.mate !== c) { try { S.mate.close() } catch (e) { } } S.mate = c;
+    const off = () => { if (S.mate === c) { S.mate = null; twoShow(null) } };
+    c.on("stream", rs => { if (S.mate === c) twoShow(rs) }); c.on("close", off); c.on("error", off);
+    c.answer();                                                      // сами ничего не шлём — только смотрим
+  }
+  function mateOff() { const p = S.matePend; S.matePend = null; if (p) try { p.close() } catch (e) { }
+    const c = S.mate; S.mate = null; if (c) try { c.close() } catch (e) { } if (S.role === "s") twoShow(null) }
   function applyQ(q, tell) {                                         // сменить качество: камера + потолок отправки; tell — сообщить собеседнику
     if (!QL[q]) return; S.q = q; LS("sd_meet_q", q); const L = QL[q];
     const vt = S.local && S.local.getVideoTracks()[0];
     const cw = vt && vt.getSettings ? (vt.getSettings() || {}).width || 0 : 0;
     if (S.reBusy || (vt && cw && cw < L.w * 0.9 && vt.readyState === "live")) reCam();   // крупнее, чем сейчас: камеру открываем заново (на ходу многие камеры не увеличивают)
     else if (vt && vt.applyConstraints) vt.applyConstraints({ width: { ideal: L.w }, height: { ideal: L.h }, frameRate: { ideal: L.fps, max: Math.max(L.fps, 24) } }).catch(() => reCam());   // мельче — на ходу
-    if (S.call && S.call.peerConnection) capBitrate(S.call);
+    capAll();
     if (tell) send({ t: "q", q }); qUpd();
   }
   async function reCam() {                                           // по очереди: два переоткрытия камеры одновременно путают дорожки
@@ -715,9 +810,9 @@
     catch (e) { try { ns = await navigator.mediaDevices.getUserMedia({ video: { facingMode: S.facing } }) } catch (e2) { return } }
     const nt = ns.getVideoTracks()[0]; if (!nt) return; nt.enabled = S.cam && canSend();
     S.local.removeTrack(old); S.local.addTrack(nt);
-    try { const snd = S.call && S.call.peerConnection && S.call.peerConnection.getSenders().find(x => x.track === old || x.track === null || (x.track && x.track.kind === "video")); if (snd) await snd.replaceTrack(nt) } catch (e) { }
+    try { for (const snd of sendersOf(x => x.track === old || x.track === null || (x.track && x.track.kind === "video"))) await snd.replaceTrack(nt).catch(() => { }) } catch (e) { }
     const v = $(".mt-me video"); if (v) { v.srcObject = null; v.srcObject = S.local; v.play().catch(() => { }) } setLocal();
-    if (S.call && S.call.peerConnection) capBitrate(S.call);
+    capAll();
   }
   function qUpd() {
     const d = $(".mt-dock"); if (!d) return; const b = d.querySelector('[data-a="q"]'); if (b) b.textContent = QL[qNow()].b;
@@ -773,13 +868,15 @@
     clearTimeout(S.verT); S.verified = true; sendOn(true); status(""); sendState();
     const v = $(".mt-rem video"); if (v) { v.muted = false; v.style.visibility = ""; play(v) }
     lastPg = ""; pgTick(); tagUpd();
+    if (S.matePend) { const c = S.matePend; S.matePend = null; mateCall(c) }
   }
   function fake() { S.chal = ""; over(t("fake"), t("fakeHow")) }
-  async function signChal(n, tries) {                                // преподаватель подписывает вызов своим закрытым ключом
-    const fm = fpOf(S.call && S.call.peerConnection && S.call.peerConnection.localDescription), fd = fpOf(S.conn && S.conn.peerConnection && S.conn.peerConnection.localDescription);
-    if (!fm || !fd) { if ((tries || 0) < 20) setTimeout(() => signChal(n, (tries || 0) + 1), 500); return }
+  async function signChal(n, tries, X) {                             // преподаватель подписывает вызов своим закрытым ключом; X — ученик (S — первый, S.B — второй)
+    X = X || S;
+    const fm = fpOf(X.call && X.call.peerConnection && X.call.peerConnection.localDescription), fd = fpOf(X.conn && X.conn.peerConnection && X.conn.peerConnection.localDescription);
+    if (!fm || !fd) { if ((tries || 0) < 20) setTimeout(() => signChal(n, (tries || 0) + 1, X), 500); return }
     try { const k = await devKey(); const sig = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, k.priv, enc([S.code, n, fm, fd].join("|")));
-      send({ t: "sig", n, fm, fd, s: b64(sig) }) } catch (e) { }
+      sendTo(X.conn, { t: "sig", n, fm, fd, s: b64(sig) }) } catch (e) { }
   }
   function live(on) {
     if (on && !S.live) { S.live = true; status(S.role === "s" && !S.verified ? "verifying" : ""); sendState(); statsOn(); $(".mt-dock").classList.add("on"); tryVerify() }
@@ -792,7 +889,7 @@
     if (S.conn) { const d = S.conn; S.conn = null; try { d.close() } catch (e) { } }
     clearInterval(S.watchT); live(false); const v = $(".mt-rem video"); if (v) v.srcObject = null;
     if (S.role === "s") { S.verified = false; S.chal = ""; clearTimeout(S.verT); sendOn(false) }
-    S.rCam = true; S.rMic = true; tagUpd();
+    S.rCam = true; S.rMic = true; tagUpd(); relayUpd(); mateOff();
     status(S.role === "s" ? "lost" : "waitT"); if (S.role === "t") warn("");
     if (S.role === "s") { clearTimeout(S.dialT); S.dialT = setTimeout(dial, 1500) }
   }
@@ -809,7 +906,8 @@
     d.on("close", () => { if (S.conn === d) S.conn = null });
     d.on("error", () => { });
   }
-  function send(m) { try { if (S.conn && S.conn.open) S.conn.send(m) } catch (e) { } }
+  function sendTo(d, m) { try { if (d && d.open) d.send(m) } catch (e) { } }
+  function send(m) { sendTo(S.conn, m); if (S.role === "t" && S.B) sendTo(S.B.conn, m) }        // преподаватель говорит сразу обоим ученикам
   const sendState = () => send({ t: "st", mic: S.mic, cam: S.cam });
   function onMsg(m) {
     if (!m || typeof m !== "object") return;
@@ -822,7 +920,8 @@
     else if (m.t === "pg" && S.role === "t") { S.sPage = { u: String(m.u || ""), ti: String(m.ti || "").slice(0, 120), pos: m.pos || null }; pgUpd() }
     else if (m.t === "pos" && S.role === "t") { if (S.sPage && m.u) { S.sPage.u = String(m.u); S.sPage.pos = m.pos || null } }
     else if (m.t === "go" && S.role === "s") { const x = okPath(m.u); if (x) { goPos(x.pathname + x.search + x.hash, m.pos, true); if (!m.lead) toast(t("opened")) } }
-    else if (m.t === "hl") hlRecv(m.h);
+    if (S.role === "t" && S.B && /^(hl|hlx|mn)$/.test(m.t)) sendTo(S.B.conn, m);       // 👥 мелок и пометки первого ученика — второму
+    if (m.t === "hl") hlRecv(m.h);
     else if (m.t === "hlx") { if (m.all) { const u = String(m.u || ""); [...HL.values()].forEach(h => { if (h.u === u) HL.delete(h.id) }); hlDraw() } else hlDel(String(m.id || ""), false, false) }
     else if (m.t === "mn") mnTell("recv", m.m);                     // 📌 помітки на полях уроку → site.js у рамці (mn.js)
     else if (m.t === "deny" && S.role === "s") return over(t("denied"));
@@ -852,7 +951,8 @@
     const T_ = S.role === "t", d = document.createElement("div"); d.className = "mt-dock";
     d.innerHTML = `<div class="mt-rem"><div class="mt-them"><video playsinline autoplay></video>
         <div class="mt-ph"><div class="mt-ava">${(T_ ? t("student") : t("teacher")).slice(0, 1)}</div><div class="mt-spin"></div><div class="mt-stx"></div></div>
-        <span class="mt-tag"></span><span class="mt-warn" hidden></span><span class="mt-dot"></span></div>
+        <span class="mt-tag"></span><span class="mt-warn" hidden></span><span class="mt-dot"></span>
+        <div class="mt-two" hidden><video playsinline autoplay></video><span class="mt-tag2"></span></div></div>
         <div class="mt-me"><video playsinline autoplay muted></video><div class="mt-off" hidden>${ico("camOff")}</div><span class="mt-metag">${esc(t("you"))}</span></div></div>
       <div class="mt-bar">
         <button data-a="fold" class="fold" title="${esc(t("fold"))}" aria-label="${esc(t("fold"))}" aria-expanded="true">${ico("up")}</button>
@@ -925,7 +1025,7 @@
       <label class="mt-dvc"><input type="checkbox" data-d="short"${LS("sd_meet_short") === "1" ? " checked" : ""}> ${esc(t("short"))}</label>`;
     m.onchange = e => { const x = e.target, k = x.dataset.d;
       if (k === "mic") swapMic(x.value); else if (k === "cam") swapCam(x.value);
-      else if (k === "spk") { LS("sd_meet_spk", x.value); const rv = $(".mt-rem video"); if (rv && rv.setSinkId) rv.setSinkId(x.value).catch(() => { }) }
+      else if (k === "spk") { LS("sd_meet_spk", x.value); document.querySelectorAll(".mt-rem video").forEach(rv => { if (rv.setSinkId && !rv.muted) rv.setSinkId(x.value).catch(() => { }) }) }
       else if (k === "split" || k === "short" || k === "side") { LS("sd_meet_" + k, x.checked ? "1" : "0"); if (k !== "side") $(".mt-dock").classList.toggle(k, x.checked);
         const other = { split: "side", side: "split" }[k];                 // «два окна рядом» и «по бокам упражнения» — что-то одно
         if (other && x.checked) { LS("sd_meet_" + other, "0"); if (other === "split") $(".mt-dock").classList.remove("split"); const o = m.querySelector(`[data-d="${other}"]`); if (o) o.checked = false }
@@ -951,7 +1051,7 @@
     let ns; try { ns = await navigator.mediaDevices.getUserMedia({ audio: Object.assign({ deviceId: { exact: id } }, AUD0) }) } catch (e) { return toast(t("noCamMic")) }
     const nt = ns.getAudioTracks()[0], old = S.local.getAudioTracks()[0]; if (!nt) return; nt.enabled = S.mic && canSend(); LS("sd_meet_micid", id);
     if (old) { S.local.removeTrack(old); old.stop() } S.local.addTrack(nt);
-    try { const snd = S.call && S.call.peerConnection && S.call.peerConnection.getSenders().find(x => x.track === old || (x.track && x.track.kind === "audio")); if (snd) await snd.replaceTrack(nt) } catch (e) { }
+    try { for (const snd of sendersOf(x => x.track === old || (x.track && x.track.kind === "audio"))) await snd.replaceTrack(nt).catch(() => { }) } catch (e) { }
     btnUpd(); dvDraw();
   }
   async function swapCam(id) {
@@ -960,9 +1060,9 @@
     let ns; try { ns = await navigator.mediaDevices.getUserMedia({ video: Object.assign(VID("user"), { deviceId: { exact: id } }) }) } catch (e) { toast(t("noCamMic")); return dvDraw() }
     const nt = ns.getVideoTracks()[0]; if (!nt) return; nt.enabled = S.cam && canSend();
     if (old) S.local.removeTrack(old); S.local.addTrack(nt);
-    try { const snd = S.call && S.call.peerConnection && S.call.peerConnection.getSenders().find(x => x.track === old || x.track === null || (x.track && x.track.kind === "video")); if (snd) await snd.replaceTrack(nt) } catch (e) { }
+    try { for (const snd of sendersOf(x => x.track === old || x.track === null || (x.track && x.track.kind === "video"))) await snd.replaceTrack(nt).catch(() => { }) } catch (e) { }
     const v = $(".mt-me video"); if (v) { v.srcObject = null; v.srcObject = S.local; v.play().catch(() => { }) }
-    setLocal(); if (S.call && S.call.peerConnection) capBitrate(S.call); dvDraw();
+    setLocal(); capAll(); dvDraw();
   }
   function btnUpd() {
     const d = $(".mt-dock"); if (!d) return; const b = k => d.querySelector(`[data-a="${k}"]`);
@@ -989,7 +1089,7 @@
     let s; try { s = await navigator.mediaDevices.getUserMedia({ video: Object.assign(VID(f), { facingMode: { exact: f } }) }) } catch (e) { try { s = await navigator.mediaDevices.getUserMedia({ video: VID(f) }) } catch (e2) { return } }
     const nt = s.getVideoTracks()[0]; if (!nt) return; nt.enabled = S.cam && canSend();
     S.local.getVideoTracks().forEach(x => { x.stop(); S.local.removeTrack(x) }); S.local.addTrack(nt); S.facing = f;
-    try { const snd = S.call && S.call.peerConnection && S.call.peerConnection.getSenders().find(x => x.track === null || (x.track && x.track.kind === "video")); if (snd) await snd.replaceTrack(nt) } catch (e) { }
+    try { for (const snd of sendersOf(x => x.track === null || (x.track && x.track.kind === "video"))) await snd.replaceTrack(nt).catch(() => { }) } catch (e) { }
     const v = $(".mt-me video"); v.srcObject = null; v.srcObject = S.local; v.play().catch(() => { }); setLocal();
   }
   async function refreshCam() {                                      // iPhone: после ухода в другое приложение камера может «умереть» — берём заново
@@ -997,7 +1097,7 @@
     if (!vt || vt.readyState !== "ended" || !S.cam) return;
     try { const s = await navigator.mediaDevices.getUserMedia({ video: VID(S.facing) }), nt = s.getVideoTracks()[0]; nt.enabled = S.cam && canSend();
       S.local.removeTrack(vt); S.local.addTrack(nt);
-      const snd = S.call && S.call.peerConnection && S.call.peerConnection.getSenders().find(x => x.track === vt || (x.track && x.track.kind === "video")); if (snd) await snd.replaceTrack(nt);
+      for (const snd of sendersOf(x => x.track === vt || (x.track && x.track.kind === "video"))) await snd.replaceTrack(nt).catch(() => { });
       setLocal() } catch (e) { }
   }
   function tagUpd() {
@@ -1131,6 +1231,7 @@
     S.ended = true; clearTimeout(S.dialT); clearInterval(S.watchT); live(false);
     const c = S.call; S.call = null; if (c) try { c.close() } catch (e) { }
     const d = S.conn; S.conn = null; if (d) try { d.close() } catch (e) { }
+    lost2(true); relayStop(); mateOff();
     stopPeer(); if (S.local) S.local.getTracks().forEach(x => x.stop()); S.local = null; wakeOff();
     const sb = $(".mt-sound"); if (sb) sb.remove();
     S.endMsg = msg; S.endNote = note || ""; endCard();
@@ -1218,7 +1319,8 @@
   /* язык сайта сменили в рамке (кнопка УКР/РУС) — подписи окна звонка тоже */
   addEventListener("storage", e => { if (e.key === "sd_acc" && S.ended && S.endMsg && S.role === "s") { S.mnLogin = false; return setTimeout(() => endCard(true), 300) }   // ученик вошёл после урока — «сохранить в профиль»
     if (e.key === "sd_acc" && !S.peer && !S.live) route() });   // вошли/вышли в рамке — кабинет обновляется
-  addEventListener("storage", e => { if (e.key === "wr_ui_l" && $(".mt-dock")) { const d = $(".mt-dock"); d.remove(); dock(); setLocal(); status(stKey); pgUpd(); if (S.live) { $(".mt-dock").classList.add("on"); $(".mt-rem video").srcObject = S.call && S.call.remoteStream; play($(".mt-rem video")) } } });
+  addEventListener("storage", e => { if (e.key === "wr_ui_l" && $(".mt-dock")) { const d = $(".mt-dock"); d.remove(); dock(); setLocal(); status(stKey); pgUpd(); if (S.live) { $(".mt-dock").classList.add("on"); $(".mt-rem video").srcObject = S.call && S.call.remoteStream; play($(".mt-rem video")) }
+    const two = S.role === "t" ? S.B && S.B.live && S.B.call && S.B.call.remoteStream : S.mate && S.mate.remoteStream; if (two) twoShow(two) } });
 
   window.sdMeet = S;                                                 // для проверки
   route();
