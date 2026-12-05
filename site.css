@@ -711,3 +711,34 @@ html body .page>.ex.lx-float .lk-stks{flex-direction:row;flex-wrap:wrap}
 /* видеоурок (05.12): страница в рамке meet.html — без украшений и всплывающих героев, чтобы ничего не мешало и не грузило процессор во время звонка */
 html.sd-inmeet .sx-snow,html.sd-inmeet .sx-fir,html.sd-inmeet .sx-garland,html.sd-inmeet .sfig,html.sd-inmeet .srm,html.sd-inmeet .hwstage,html.sd-inmeet .fpop,html.sd-inmeet .confetti{display:none!important}
 html.sd-inmeet .sx-bulb,html.sd-inmeet .sb-dock *{animation:none!important}
+/* ---- Интерактив упражнений урока (05.12): линии сопоставления, кирпичики, коллаж ---- */
+.lx-ihint{margin:2px 0 8px 50px;font:600 13.5px var(--sd-font,inherit);color:#5B43C7}.lx-ihint.col{margin:6px 0 0 50px}
+.match.lx-mline{position:relative;user-select:none;-webkit-user-select:none}.lx-ml,.lx-mr{touch-action:none}
+.lx-lines{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:0}
+.lx-ml,.lx-mr{position:relative;z-index:1;cursor:pointer;border-radius:10px 6px 12px 5px/6px 12px 5px 10px;padding:1px 8px;margin:0 -8px;transition:background .15s,box-shadow .15s}
+.lx-ml:hover,.lx-mr:hover{background:var(--accsoft,#FBF0D6)}
+.lx-ml.on,.lx-mr.on{background:#EEE9FF;box-shadow:0 0 0 2px #7357F6 inset}
+.lx-ml.linked,.lx-mr.linked{background:rgba(251,240,214,.55)}
+.lx-ml:focus-visible,.lx-mr:focus-visible,.lx-tile:focus-visible{outline:3px solid #7357F6;outline-offset:2px}
+.lx-mline .lx-in.cb1{position:relative;z-index:1}
+.lx-checked .lx-ml,.lx-checked .lx-mr{cursor:default}
+.lx-bksrc{display:none}
+.lx-in.lx-bkv{display:none}
+.lx-bk{margin:4px 0 10px;display:grid;gap:8px}
+.lx-bk-ans{min-height:46px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;background:#FFFEF8;border:2px dashed var(--accline,#F2CF8E);border-radius:14px 8px 16px 6px/8px 16px 6px 14px}
+.lx-bk-ans:empty::before{content:attr(data-ph);color:var(--muted,#857E73);font-size:14px}
+.lx-bk-bank{display:flex;flex-wrap:wrap;gap:6px;min-height:34px}.lx-bk-bank:empty{min-height:10px}
+.lx-tile{display:inline-block;padding:4px 12px;border-radius:9px 6px 10px 5px/6px 10px 5px 9px;background:#fff;border:2px solid var(--accline,#F2CF8E);
+  box-shadow:2px 3px 0 var(--accsoft,#FBF0D6);font:500 16px var(--sd-font,inherit);color:var(--ink,#2F2C28);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.lx-bk-ans .lx-tile{border-color:var(--acc,#E39A2D);background:#FFF7E6}
+.lx-tile.lx-hold{opacity:.3}
+.lx-tile.lx-flying{position:fixed;z-index:5000;pointer-events:none;cursor:grabbing;transform:rotate(-2deg);box-shadow:4px 6px 0 rgba(0,0,0,.12)}
+.lx-ph{display:inline-block;height:32px;border-radius:8px;background:#EEE9FF;border:2px dashed #7357F6}
+.lx-bk.ok .lx-bk-ans{border-style:solid;border-color:#4E9A5B;background:#E3F1E4}.lx-bk.bad .lx-bk-ans{border-style:solid;border-color:#C0573E;background:#F8E3DD}
+.lx-checked .lx-tile{cursor:default}
+.lx-cimg{cursor:zoom-in}
+.lx-cmark{position:absolute;z-index:2;pointer-events:none;border:3px solid #7357F6;border-radius:10px 6px 12px 5px/6px 12px 5px 10px;box-shadow:0 0 0 4px rgba(115,87,246,.18);background:rgba(115,87,246,.06)}
+.lx-cmark[hidden]{display:none}
+.lx-cpop p{margin:0 0 6px;line-height:1.45}.lx-cw b{font-size:18px;color:#3D2C99}.lx-cx{font-size:16px}.lx-ct{color:var(--muted,#857E73);font-size:14px}.lx-ct.lock{font-size:13px}
+.lx-say{border:0;background:none;cursor:pointer;font-size:16px;padding:0 2px}
+@media print{.lx-ihint,.lx-cmark{display:none}}

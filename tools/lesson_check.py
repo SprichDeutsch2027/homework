@@ -9,7 +9,9 @@
 Если даны part1/part2 — сверяет число пунктов с числом пунктов на странице и печатает расхождения.
 Ответы в файле не лежат открытым текстом: JSON шифруется XOR (поток xorshift от адреса урока) + base64 (как ответы в тестах ДЗ) — от подглядывания,
 не от взлома. Сайт (site.js): грамматика заданий — всем; ответы, пояснения и образцы — вошедшему ученику после сданной домашки урока. Ключи целиком (образцы, комментарии преподавателю) на сайт не идут.
-Вызывается из tools/lesson_publish.py (keys1.md / keys2.md рядом с --part1 или в текущей папке)."""
+Вызывается из tools/lesson_publish.py (keys1.md / keys2.md рядом с --part1 или в текущей папке).
+05.12: «Тренировка правил» (упражнения 5.x, keys3.md/keys4.md) — как грамматика 2.x; «Словарь коллажа» из keys1.md → поле col
+(слово, немецкий/английский пример, перевод примера): на сайте клик по клетке коллажа показывает пример (перевод — после домашки)."""
 import argparse, base64, hashlib, json, os, re, sys
 
 # G-коды каталога промта (German 2.9 / 10 Stufen) → id темы раздела «Грамматика» сайта (как в навыке homework-test-builder)
@@ -110,6 +112,30 @@ def parse_keys(texts):
     return ex
 
 
+def collage(texts):
+    """«Словарь коллажа» (markdown-таблица в «Ключах 1») → [{w, x, xt}] в порядке миниатюр; колонки — по заголовку таблицы."""
+    for text in texts:
+        on, out, ix = False, [], None
+        for line in text.splitlines():
+            s = line.strip()
+            if re.search(r"Словар\w* колл?аж|Словник колаж|Collage (dictionary|glossary)", s, re.I) and not s.startswith("|"): on = True; out = []; ix = None; continue
+            if not on: continue
+            if not s.startswith("|"):
+                if out or ix: break
+                continue
+            c = [x.strip().replace("°", "").replace("**", "") for x in s.strip().strip("|").split("|")]
+            if all(set(x) <= set("-: ") for x in c): continue
+            if ix is None:                                   # строка заголовка: где слово, пример и перевод примера
+                low = [x.lower() for x in c]
+                ex = next((k for k, x in enumerate(low) if re.match(r"(пример|приклад|example)\b", x) and not re.search(r"перев|transl", x)), 2)
+                xt = next((k for k, x in enumerate(low) if re.search(r"перевод пример|переклад приклад|example transl|translation of", x)), ex + 1)
+                ix = (0, ex, xt); continue
+            g = lambda k: c[k] if k < len(c) else ""
+            out.append({k: v for k, v in (("w", g(ix[0])), ("x", g(ix[1])), ("xt", g(ix[2]))) if v})
+        if out: return out[:20]
+    return []
+
+
 def page_items(html):
     """номер упражнения → число пунктов на странице (для сверки)"""
     out = {}
@@ -144,7 +170,7 @@ def build(keys, tl="de", plan="", pages=()):
                 code, label = g.split("|", 1); gid = GMAP.get(code) if code in GMAP and GMAP[code] in ok else (kw_gram(label, tl, ok) or [None])[0]
                 if gid: it["g"] = gid; gr.append(gid)
                 it["gl"] = label
-        if num.startswith("2.") and not gr: gr = kg or kw_gram(e["fac"] + " " + e["title"], tl, ok)[:1]
+        if (num.startswith("2.") or num.startswith("5.")) and not gr: gr = kg or kw_gram(e["fac"] + " " + e["title"], tl, ok)[:1]
         elif num.startswith("3.") and kg: gr = kg[:1]
         if gr: o["gram"] = list(dict.fromkeys(gr))
         res[num] = o
@@ -156,7 +182,8 @@ def build(keys, tl="de", plan="", pages=()):
             if g not in used: used.append(g)
     meta = {g: {"t": G[g].get("t", ""), "ru": G[g].get("ru", ""), "uk": G[g].get("uk", ""), "lv": G[g].get("lv", ""),
                 "f": [f[:3] for f in (G[g].get("facets") or [])][:6]} for g in used if g in G}
-    return {"v": 1, "tl": tl, "kg": kg, "ex": res, "G": meta}, warn
+    col = collage(keys)
+    return dict({"v": 1, "tl": tl, "kg": kg, "ex": res, "G": meta}, **({"col": col} if col else {})), warn
 
 
 def keystream(slug, n):
@@ -182,13 +209,13 @@ def decode(raw, slug):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("keys", nargs="+"); ap.add_argument("--out", required=True); ap.add_argument("--slug")
-    ap.add_argument("--part1"); ap.add_argument("--part2"); ap.add_argument("--part3"); ap.add_argument("--plan"); ap.add_argument("--tl")
+    ap.add_argument("--part1"); ap.add_argument("--part2"); ap.add_argument("--part3"); ap.add_argument("--part4"); ap.add_argument("--plan"); ap.add_argument("--tl")
     ap.add_argument("--plain", action="store_true", help="записать без шифра (проверка)")
     ap.add_argument("--grammar", default="", help="ключевая грамматика урока, если нет plan.md: «G09» (из meta.json архива: key_grammar)")
     a = ap.parse_args()
     slug = a.slug or os.path.basename(os.path.dirname(os.path.abspath(a.out)))
     tl = a.tl or ("en" if re.match(r"(en|be)\d", slug) else "de")
-    pages = [open(p, encoding="utf-8").read() for p in (a.part1, a.part2, a.part3) if p and os.path.exists(p)]
+    pages = [open(p, encoding="utf-8").read() for p in (a.part1, a.part2, a.part3, a.part4) if p and os.path.exists(p)]
     plan = (open(a.plan, encoding="utf-8").read() if a.plan and os.path.exists(a.plan) else "") + ("\nkey_grammar " + a.grammar if a.grammar else "")
     obj, warn = build([open(k, encoding="utf-8").read() for k in a.keys if os.path.exists(k)], tl, plan, pages)
     json.dump(obj if a.plain else encode(obj, slug), open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=None if not a.plain else 1)

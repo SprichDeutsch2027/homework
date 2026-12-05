@@ -236,7 +236,7 @@
       lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=32"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=33"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
     l.onload = () => { fitBar(); crBar() }; document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -1766,6 +1766,7 @@
     const raw = await jfetch(dir + "check.json"); if (!raw || !raw.d) return;
     let C; try { C = lxDec(raw.d, slug) } catch (e) { return }
     LX = { C, slug, st: jparse(LS("sd_lx_" + slug), {}) || {}, hw: M.hw ? lpBase(M.hw) : "", hwUrl: M.hw || "" };
+    try { lxCollage() } catch (e) { }
     const a = accGet(); if (a) accData(["lx_" + slug]).then(d => { const cl = d && jparse(d["lx_" + slug], null);
       if (cl) { let ch = false; for (const k in cl) if (!LX.st[k] || (cl[k].at || 0) > (LX.st[k].at || 0)) { LX.st[k] = cl[k]; ch = true }
         if (ch) { LS("sd_lx_" + slug, JSON.stringify(LX.st)); document.querySelectorAll(".lx-on").forEach(ex => lxOpen(ex, true)); lxMarks() } } }).catch(() => { });
@@ -1827,6 +1828,8 @@
       keys.forEach(k => { const s = S[k], a = E.m === "open" ? (E.a.length === keys.length ? E.a[k - 1] : null) : E.a[k - 1]; if (E.m !== "open" && !a) return;
         const parts = a && /…/.test(a.a) && s.gaps.length >= 2 ? a.a.split(/\s*…\s*/) : null, el = [];
         const br = !s.gaps.length && s.p && E.m !== "open" ? [...s.p.childNodes].find(n => n.nodeType === 3 && /\[[^\]]*\/[^\]]*\]/.test(n.data)) : null;
+        const bp = E.m === "items" && !br && s.p && s.gaps.length <= 1 && a && a.a && a.a.split(" ").length >= 3 ? lxBrickParts(s.p) : null;
+        if (bp) { el.push(lxBrick(ex, s.p, bp, s.gaps[0])); F.push({ k, el, a, p: s.p, brick: true }); return }
         if (br) {                       // [Nächsten / Letzten] → кнопки
           const m = br.data.match(/\[([^\]]*\/[^\]]*)\]/), opts = m[1].split(/\s*\/\s*/), wrap = document.createElement("span"); wrap.className = "lx-pick";
           wrap.innerHTML = opts.map(o => `<button type="button" class="lx-opt">${escH(o.trim())}</button>`).join("<i>/</i>");
@@ -1840,6 +1843,7 @@
       });
     }
     ex._lx = F;
+    if (E.m === "match") lxMatch(ex, F);
     const bar = document.createElement("div"); bar.className = "lx-bar";
     bar.innerHTML = E.m === "open" || E.m === "text" ? `<button type="button" class="lx-chk">${E.a && E.a.length ? t.cmp : t.done}</button><button type="button" class="lx-re">${t.again}</button><span class="lx-sc" role="status"></span>`
       : `<button type="button" class="lx-chk">${t.check}</button><button type="button" class="lx-re">${t.again}</button><span class="lx-sc" role="status"></span>`;
@@ -1853,6 +1857,9 @@
   function lxClose(ex) {      // вернуть страницу как была
     (ex._lx || []).forEach(f => f.el.forEach(e => { if (e.classList.contains("lx-pick")) e.replaceWith(document.createTextNode(e._txt)); else if (e._gap) { e.replaceWith(e._gap); (e._rest || []).forEach(g => g.hidden = false) } else e.remove() }));
     ex.querySelectorAll(".gap[hidden]").forEach(g => g.hidden = false);
+    ex.querySelectorAll(".lx-bk,.lx-lines,.lx-ihint").forEach(e => e.remove()); ex.querySelectorAll(".lx-bksrc").forEach(e => e.replaceWith(...e.childNodes));
+    ex.querySelectorAll(".lx-ml,.lx-mr").forEach(c => { c.classList.remove("lx-ml", "lx-mr", "on", "linked"); ["tabindex", "role", "data-mi", "data-mj"].forEach(a => c.removeAttribute(a)) });
+    ex.querySelectorAll(".lx-mline").forEach(m => m.classList.remove("lx-mline")); if (ex._mlRo) ex._mlRo.disconnect(); ex._mlDraw = ex._mlRo = null;
     ex.querySelectorAll(".lx-bar,.lx-fix,.lx-mine,.lx-smp,.lx-lock").forEach(e => e.remove()); ex.classList.remove("lx-on", "lx-checked"); ex._lx = null;
     const b = ex.querySelector(".lx-go"); if (b) b.hidden = false;
   }
@@ -1867,6 +1874,7 @@
     const s = LX.st[ex.dataset.lx]; if (!s || !s.v || !ex._lx) return;
     ex._lx.forEach((f, i) => (s.v[i] || []).forEach((v, j) => { const e = f.el[j]; if (!e) return;
       if (e.classList.contains("lx-pick")) e.querySelectorAll(".lx-opt").forEach(b => b.classList.toggle("on", b.textContent === v)); else e.value = v; if (e.tagName === "TEXTAREA") e.dispatchEvent(new Event("input")) }));
+    ex.querySelectorAll(".lx-bk").forEach(w => w._sync && w._sync()); if (ex._mlDraw) ex._mlDraw();
     if (s.r) lxCheck(ex, true);
   }
   function lxCheck(ex, replay) {
@@ -1890,7 +1898,7 @@
       const exp = f.parts ? f.parts : [f.a.a], alts = f.parts ? null : [f.a.a].concat(f.a.alt || []);
       let res = "ok";
       if (f.parts) f.el.forEach((e, j) => { const r = lxCmp(lxVal(e), [exp[j]]); e.classList.toggle("ok", r !== "bad" && r !== "empty"); e.classList.toggle("bad", r === "bad" || r === "empty"); if (r === "bad" || r === "empty") res = "bad"; else if (r !== "ok" && res === "ok") res = r });
-      else { const v = f.el.map(lxVal).join(" … "); res = lxCmp(v, alts); if (f.el.length > 1 && res === "bad") res = lxCmp(f.el.map(lxVal).join(" "), alts);
+      else { const v = f.el.map(lxVal).join(" … "); res = f.brick ? lxBkCmp(v, alts) : lxCmp(v, alts); if (f.el.length > 1 && res === "bad") res = lxCmp(f.el.map(lxVal).join(" "), alts);
         if ((s.mine || []).includes(i) && res === "bad") res = "mine";
         f.el.forEach(e => { e.classList.toggle("ok", res !== "bad" && res !== "empty"); e.classList.toggle("bad", res === "bad" || res === "empty");
           if (e.classList.contains("lx-pick")) e.querySelectorAll(".lx-opt").forEach(o => { const good = alts.some(x => lxN(x) === lxN(o.textContent)); o.classList.toggle("right", good && (U || o.classList.contains("on"))); o.classList.toggle("wrong", o.classList.contains("on") && !good) }) }) }
@@ -1907,9 +1915,148 @@
     ex.querySelectorAll(".lx-pick").forEach(w => w.classList.add("done"));
     ex.classList.add("lx-checked");
     if (!replay) { s.r = 1; s.ok = ok; s.n = F.length; lxSave(ex); if (s.p == null) { s.p = ok + (ok === F.length && F.length >= 3 ? 2 : 0); lxStore(); if (s.p) ptsAdd(`lx:${LX.slug}:${num}`, s.p, document.title) } else lxStore() }
+    ex.querySelectorAll(".lx-bk").forEach(w => w._mark && w._mark()); if (ex._mlDraw) ex._mlDraw();
     sc.textContent = `${t.ok(`${ok} / ${F.length}`)}${s.p ? " · " + t.pts(s.p) : ""}`; lockNote(); lxRefresh();
   }
   function lxMarks() { const t = LXT[lang()]; document.querySelectorAll(".lx-go").forEach(b => { const ex = b.closest("[data-lx]"), s = ex && LX && LX.st[ex.dataset.lx]; b.textContent = t.go + (s && s.r ? " ✓" : "") }) }
+  /* ---- Интерактив упражнений урока (05.12, просьба преподавателя «это же не скан учебника»):
+     сопоставление — линиями (нажми слева, потом справа, или протяни линию; буква в квадрате ставится сама);
+     «Собери предложение» (части через « / ») — кирпичиками: тянешь или нажимаешь, они встают в том порядке, как их кладёшь;
+     коллаж — клик по клетке отмечает её и показывает пример употребления из «Словаря коллажа» (ключи 1 → check.json, поле col; перевод примера — после домашки).
+     Ответы хранятся как раньше: буква в поле .cb1, предложение — в скрытом поле .lx-bkv; проверка, баллы и ключи — прежние (lxCheck). */
+  const LXI = {
+    uk: { mhint: "Натисни ліворуч, потім праворуч — або протягни лінію", bhint: "Тягни або натискай шматочки — вони стануть у тому порядку, як ти їх кладеш",
+          ph: "Клади шматочки сюди…", col: "👆 Натисни на малюнок — приклад уживання слова", lock: "🔒 переклад — після домашки", say: "Послухати" },
+    ru: { mhint: "Нажми слева, потом справа — или протяни линию", bhint: "Тяни или нажимай кусочки — они встанут в том порядке, как ты их кладёшь",
+          ph: "Клади кусочки сюда…", col: "👆 Нажми на картинку — пример употребления слова", lock: "🔒 перевод — после домашки", say: "Послушать" } };
+  /* сопоставление линиями */
+  function lxMatch(ex, F) {
+    const m = ex.querySelector(".match"); if (!m || m.classList.contains("lx-mline")) return;
+    const cells = [...m.children], Lc = [], Rc = [];
+    for (let i = 0; i + 2 < cells.length; i += 3) { Lc.push(cells[i]); Rc.push(cells[i + 2]) }
+    const ins = F.map(f => f.el[0]), letter = c => ((c.querySelector(".n") || {}).textContent || "").trim().replace(/[.)]/g, "").toLowerCase();
+    m.classList.add("lx-mline"); m.insertAdjacentHTML("beforebegin", `<p class="lx-ihint">${LXI[lang()].mhint}</p>`);
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "lx-lines"); svg.setAttribute("aria-hidden", "true"); m.prepend(svg);
+    Lc.forEach((c, i) => { c.classList.add("lx-ml"); c.dataset.mi = i; c.tabIndex = 0; c.setAttribute("role", "button") });
+    Rc.forEach((c, j) => { c.classList.add("lx-mr"); c.dataset.mj = j; c.tabIndex = 0; c.setAttribute("role", "button") });
+    let sel = null, tmp = null;
+    const busy = () => ex.classList.contains("lx-checked");
+    const link = (i, j) => { const lt = letter(Rc[j]), was = (ins[i].value || "").trim().toLowerCase() === lt;
+      ins.forEach((x, k) => { if (k !== i && (x.value || "").trim().toLowerCase() === lt) x.value = "" }); ins[i].value = was ? "" : lt; sel = null; lxSave(ex); draw() };
+    const tap = c => { if (busy()) return;
+      const side = c.classList.contains("lx-ml") ? "l" : "r", k = +(side === "l" ? c.dataset.mi : c.dataset.mj);
+      if (sel && sel.side !== side) { side === "l" ? link(k, sel.k) : link(sel.k, k); return }
+      sel = sel && sel.side === side && sel.k === k ? null : { side, k }; draw() };
+    const xy = (el, end) => { const r = el.getBoundingClientRect(), b = m.getBoundingClientRect(); return [end === "l" ? r.right - b.left + 3 : r.left - b.left - 3, r.top - b.top + Math.min(r.height / 2, 15)] };
+    const path = (a, b) => { const dx = Math.max(24, (b[0] - a[0]) / 2); return `M${a[0]} ${a[1]} C${a[0] + dx} ${a[1]} ${b[0] - dx} ${b[1]} ${b[0]} ${b[1]}` };
+    function draw() {
+      const W = m.scrollWidth, H = m.scrollHeight; svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      let s = "";
+      ins.forEach((x, i) => { const v = (x.value || "").trim().toLowerCase(), j = Rc.findIndex(c => letter(c) === v); if (!v || j < 0 || !Lc[i]) return;
+        const a = xy(Lc[i], "l"), b = xy(Rc[j], "r"), col = x.classList.contains("bad") ? "#C0573E" : x.classList.contains("ok") ? "#4E9A5B" : KID[i % 6];
+        s += `<path d="${path(a, b)}" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round" opacity=".85"${x.classList.contains("bad") ? ' stroke-dasharray="7 6"' : ""}/>` +
+             `<circle cx="${a[0]}" cy="${a[1]}" r="5" fill="${col}"/><circle cx="${b[0]}" cy="${b[1]}" r="5" fill="${col}"/>` });
+      if (tmp) s += `<path d="M${tmp[0][0]} ${tmp[0][1]} L${tmp[1][0]} ${tmp[1][1]}" stroke="#857E73" stroke-width="2.5" stroke-dasharray="5 5" fill="none"/>`;
+      svg.innerHTML = s;
+      Lc.concat(Rc).forEach(c => { const side = c.classList.contains("lx-ml") ? "l" : "r", k = +(side === "l" ? c.dataset.mi : c.dataset.mj);
+        c.classList.toggle("on", !!sel && sel.side === side && sel.k === k);
+        c.classList.toggle("linked", side === "l" ? !!(ins[k].value || "").trim() : ins.some(x => (x.value || "").trim().toLowerCase() === letter(c))) });
+    }
+    let st = null;
+    m.addEventListener("pointerdown", e => { const c = e.target.closest(".lx-ml,.lx-mr"); if (!c || busy() || e.button) return; st = { c, x: e.clientX, y: e.clientY, mv: false } });
+    m.addEventListener("pointermove", e => { if (!st) return; if (!st.mv && Math.hypot(e.clientX - st.x, e.clientY - st.y) < 7) return;
+      if (!st.mv) { st.mv = true; try { m.setPointerCapture(e.pointerId) } catch (er) { } }
+      const b = m.getBoundingClientRect(); tmp = [xy(st.c, st.c.classList.contains("lx-ml") ? "l" : "r"), [e.clientX - b.left, e.clientY - b.top]]; draw(); e.preventDefault() });
+    const up = e => { if (!st) return; const s0 = st; st = null; tmp = null;
+      if (!s0.mv) { tap(s0.c); return }
+      const t = (document.elementFromPoint(e.clientX, e.clientY) || { closest: () => null }).closest(".lx-ml,.lx-mr");
+      if (t && t.closest(".match") === m && t.classList.contains("lx-ml") !== s0.c.classList.contains("lx-ml")) {
+        const l = s0.c.classList.contains("lx-ml") ? s0.c : t, r = l === s0.c ? t : s0.c; link(+l.dataset.mi, +r.dataset.mj) } else draw() };
+    m.addEventListener("pointerup", up); m.addEventListener("pointercancel", () => { st = null; tmp = null; draw() });
+    m.addEventListener("keydown", e => { const c = e.target.closest(".lx-ml,.lx-mr"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); tap(c) } });
+    ins.forEach(x => x.addEventListener("input", () => draw()));
+    if (window.ResizeObserver) { const ro = new ResizeObserver(() => draw()); ro.observe(m); ex._mlRo = ro }
+    ex._mlDraw = draw; draw();
+  }
+  /* «Собери предложение»: части пункта через « / » → кирпичики */
+  function lxBrickParts(p) {
+    let t = ""; for (const n of p.childNodes) { if (n.nodeType === 1 && n.tagName === "BR") break;
+      if (n.nodeType === 1 && (n.classList.contains("n") || n.classList.contains("emo") || n.classList.contains("gap"))) continue; t += n.textContent }
+    if (/[\[\]→]/.test(t)) return null;
+    const parts = t.split(/\s+\/\s+/).map(s => s.trim()).filter(Boolean); return parts.length >= 3 ? parts : null;
+  }
+  const bkTok = s => String(s || "").toLowerCase().replace(/[„“”"«»]/g, "").replace(/([,.!?;:])/g, " $1 ").split(/\s+/).filter(Boolean);
+  function bkSentence(parts) { let s = parts.join(" ").replace(/\s+([,.!?;:])/g, "$1").trim(); return s ? s[0].toUpperCase() + s.slice(1) : "" }
+  function lxBkCmp(v, alts) {
+    const n = x => lxN(x).replace(/[,;:]/g, " ").replace(/\s+/g, " ").trim(), lo = x => x ? x[0].toLowerCase() + x.slice(1) : x, a = lo(n(v)); if (!a) return "empty";
+    return alts.filter(Boolean).some(b => lo(n(b)) === a) ? "ok" : "bad";
+  }
+  function lxBrick(ex, p, parts, gap) {
+    const t = LXI[lang()], src = document.createElement("span"); src.className = "lx-bksrc";
+    const nodes = []; for (const n of [...p.childNodes]) { if (n.nodeType === 1 && n.tagName === "BR") break;
+      if (n.nodeType === 1 && (n.classList.contains("n") || n.classList.contains("emo"))) continue; nodes.push(n) }
+    if (nodes.length) { nodes[0].before(src); nodes.forEach(n => src.appendChild(n)) }
+    const inp = document.createElement("input"); inp.type = "text"; inp.className = "lx-in lx-bkv"; inp.tabIndex = -1; inp.setAttribute("aria-hidden", "true");
+    if (gap) { gap.replaceWith(inp); inp._gap = gap } else p.appendChild(inp);
+    const w = document.createElement("div"); w.className = "lx-bk";
+    w.innerHTML = `<div class="lx-bk-ans" data-ph="${escH(t.ph)}"></div><div class="lx-bk-bank">${parts.map((s, i) => `<span class="lx-tile" data-i="${i}" tabindex="0" role="button" lang="${LX.C.tl}">${escH(s)}</span>`).join("")}</div>`;
+    inp.after(w);
+    const ans = w.querySelector(".lx-bk-ans"), bank = w.querySelector(".lx-bk-bank"), busy = () => ex.classList.contains("lx-checked");
+    const put = () => { inp.value = bkSentence([...ans.querySelectorAll(".lx-tile")].map(x => x.textContent)); lxSave(ex) };
+    const home = tile => { const i = +tile.dataset.i, after = [...bank.querySelectorAll(".lx-tile")].find(x => +x.dataset.i > i); after ? after.before(tile) : bank.appendChild(tile) };
+    const tap = tile => { if (busy()) return; if (tile.parentElement === bank) ans.appendChild(tile); else home(tile); put() };
+    let st = null, ghost = null, ph = null;
+    const spot = (zone, x, y) => { const ts = [...zone.querySelectorAll(".lx-tile:not(.lx-hold)")];
+      for (const c of ts) { const r = c.getBoundingClientRect(); if (y < r.top - 4) return c; if (y <= r.bottom + 4 && x < r.left + r.width / 2) return c } return null };
+    w.addEventListener("pointerdown", e => { const tile = e.target.closest(".lx-tile"); if (!tile || busy() || e.button) return; st = { tile, x: e.clientX, y: e.clientY, mv: false } });
+    w.addEventListener("pointermove", e => { if (!st) return;
+      if (!st.mv) { if (Math.hypot(e.clientX - st.x, e.clientY - st.y) < 6) return; st.mv = true; try { w.setPointerCapture(e.pointerId) } catch (er) { }
+        const r = st.tile.getBoundingClientRect(); st.dx = e.clientX - r.left; st.dy = e.clientY - r.top;
+        ghost = st.tile.cloneNode(true); ghost.className = "lx-tile lx-flying"; document.body.appendChild(ghost); st.tile.classList.add("lx-hold");
+        ph = document.createElement("span"); ph.className = "lx-ph"; ph.style.width = r.width + "px" }
+      e.preventDefault(); ghost.style.left = e.clientX - st.dx + "px"; ghost.style.top = e.clientY - st.dy + "px";
+      const el = document.elementFromPoint(e.clientX, e.clientY), zone = el && el.closest(".lx-bk-ans,.lx-bk-bank");
+      if (zone && zone.closest(".lx-bk") === w) { const b = spot(zone, e.clientX, e.clientY); b ? b.before(ph) : zone.appendChild(ph) } else if (ph.parentNode) ph.remove() });
+    const up = () => { if (!st) return; const s0 = st; st = null;
+      if (!s0.mv) { tap(s0.tile); return }
+      if (ghost) ghost.remove(); ghost = null; s0.tile.classList.remove("lx-hold");
+      if (ph && ph.parentNode) { if (ph.parentNode === bank) { ph.remove(); home(s0.tile) } else ph.replaceWith(s0.tile) } ph = null; put() };
+    w.addEventListener("pointerup", up); w.addEventListener("pointercancel", () => { if (ghost) ghost.remove(); ghost = null; if (ph) ph.remove(); ph = null; if (st) st.tile.classList.remove("lx-hold"); st = null });
+    w.addEventListener("keydown", e => { const tile = e.target.closest(".lx-tile"); if (!tile || busy()) return;
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tap(tile); return }
+      if (tile.parentElement === ans && (e.key === "ArrowLeft" || e.key === "ArrowRight")) { e.preventDefault();
+        const sib = e.key === "ArrowLeft" ? tile.previousElementSibling : tile.nextElementSibling; if (sib) { e.key === "ArrowLeft" ? sib.before(tile) : sib.after(tile); tile.focus(); put() } } });
+    w._sync = () => {                         // восстановить порядок кирпичиков по сохранённому предложению
+      [...ans.querySelectorAll(".lx-tile")].forEach(home);
+      const v = bkTok(inp.value), pool = [...bank.querySelectorAll(".lx-tile")].map(x => ({ x, t: bkTok(x.textContent) })).sort((a, b) => b.t.length - a.t.length);
+      let i = 0; while (i < v.length) { const k = pool.findIndex(q => q.t.length && q.t.every((s, j) => v[i + j] === s));
+        if (k < 0) { i++; continue } ans.appendChild(pool[k].x); i += pool[k].t.length; pool.splice(k, 1) } };
+    w._mark = () => { w.classList.toggle("ok", inp.classList.contains("ok")); w.classList.toggle("bad", inp.classList.contains("bad")) };
+    if (!ex.querySelector(".lx-ihint.bk")) (ex.querySelector(".it") || p).insertAdjacentHTML("beforebegin", `<p class="lx-ihint bk">${t.bhint}</p>`);
+    return inp;
+  }
+  /* коллаж: клик по клетке → пример употребления из «Словаря коллажа» */
+  function lxCollage() {
+    const col = LX && LX.C && LX.C.col, im = document.querySelector(".page img.collage"); if (!col || !col.length || !im || im._lxc) return; im._lxc = 1;
+    const n = col.length, cols = LX.C.cg ? LX.C.cg[0] : 5, rows = LX.C.cg ? LX.C.cg[1] : Math.ceil(n / cols), t = LXI[lang()], tl = LX.C.tl || "de";
+    const box = im.parentElement; if (getComputedStyle(box).position === "static") box.style.position = "relative";
+    const mk = document.createElement("i"); mk.className = "lx-cmark"; mk.hidden = true; box.appendChild(mk);
+    im.classList.add("lx-cimg"); im.title = t.col; (box.closest(".it") || box).insertAdjacentHTML("afterend", `<p class="lx-ihint col">${t.col}</p>`);
+    const clean = w => String(w || "").split(/[,/(]/)[0].replace(/\s+/g, " ").trim();
+    im.addEventListener("click", e => {
+      const r = im.getBoundingClientRect(), c = Math.min(cols - 1, Math.floor((e.clientX - r.left) / r.width * cols)), rw = Math.min(rows - 1, Math.floor((e.clientY - r.top) / r.height * rows)), i = rw * cols + c, W = col[i];
+      if (!W) return;
+      const cw = im.offsetWidth / cols, chh = im.offsetHeight / rows;
+      Object.assign(mk.style, { left: im.offsetLeft + c * cw + "px", top: im.offsetTop + rw * chh + "px", width: cw + "px", height: chh + "px" }); mk.hidden = false;
+      const U = lxUnlocked(), sw = clean(W.w);
+      const html = `<div class="lx-cpop"><p class="lx-cw"><b lang="${tl}">${escH(W.w)}</b> <button type="button" class="lx-say" data-s="${escH(sw)}" title="${t.say}">🔊</button></p>` +
+        (W.x ? `<p class="lx-cx"><span lang="${tl}">${escH(W.x)}</span> <button type="button" class="lx-say" data-s="${escH(W.x)}" title="${t.say}">🔊</button></p>` : "") +
+        (W.xt ? (U ? `<p class="lx-ct">${escH(W.xt)}</p>` : `<p class="lx-ct lock">${t.lock}</p>`) : "") + `</div>`;
+      const P = popOpen({ html, anchor: mk, label: sw, onClose: () => { mk.hidden = true } });
+      P.card.querySelectorAll(".lx-say").forEach(b => b.onclick = ev => { ev.stopPropagation(); speakW(b.dataset.s, tl) });
+      speakW(sw, tl);
+    });
+  }
   /* «✏️ Онлайн» — упражнение всплывает окном поверх страницы; на месте остаётся его копия, страница не сдвигается */
   function lxPop(ex) {
     if (ex.classList.contains("lx-float")) return;
