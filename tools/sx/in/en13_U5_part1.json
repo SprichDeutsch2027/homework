@@ -1,0 +1,55 @@
+{
+ "tl": "en",
+ "items": [
+  {
+   "id": "en13_U5_part1_0",
+   "s": "What day do you buy food?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en13_U5_part1_1",
+   "s": "Do you walk to the store?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en13_U5_part1_2",
+   "s": "Is your supermarket big or small?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en13_U5_part1_3",
+   "s": "What do you eat for breakfast?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en13_U5_part1_4",
+   "s": "Do you drink water every day?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en13_U5_part1_5",
+   "s": "Do you like sweet food?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en13_U5_part1_6",
+   "s": "What is important in a supermarket?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en13_U5_part1_7",
+   "s": "Can you help me, please?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en13_U5_part1_8",
+   "s": "Today her shopping takes a long time.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en13_U5_part1_9",
+   "s": "Johnson likes talking about the HOA.",
+   "src": "part1.html"
+  }
+ ]
+}

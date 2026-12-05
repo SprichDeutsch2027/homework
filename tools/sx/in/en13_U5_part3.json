@@ -1,0 +1,20 @@
+{
+ "tl": "en",
+ "items": [
+  {
+   "id": "en13_U5_part3_0",
+   "s": "Are there any eggs?",
+   "src": "part3.html"
+  },
+  {
+   "id": "en13_U5_part3_1",
+   "s": "There isn't any milk.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en13_U5_part3_2",
+   "s": "We have no eggs.",
+   "src": "part3.html"
+  }
+ ]
+}
