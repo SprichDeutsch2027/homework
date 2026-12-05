@@ -35,6 +35,18 @@
 "part3": true
 },
 {
+"slug": "de27_U10_A1_2026-12-04",
+"title": "Feierabend & Entspannung · урок 10",
+"stufe": "A1",
+"level": "A1",
+"date": "2026-12-04",
+"date_h": "04.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/de27_U10_A1_2026-12-05.html"
+},
+{
 "slug": "de8_U6_Starter_2026-12-04",
 "title": "Farben & Dinge um mich herum · урок 6",
 "stufe": "Starter",
@@ -45,17 +57,6 @@
 "part1": true,
 "part2": true,
 "hw": "https://sprichdeutsch2027.github.io/homework/de8_U6_Starter_2026-12-04.html"
-},
-{
-"slug": "de27_U10_A1_2026-12-04",
-"title": "Feierabend & Entspannung · урок 10",
-"stufe": "A1",
-"level": "A1",
-"date": "2026-12-04",
-"date_h": "04.12.2026",
-"lang": "ru",
-"part1": true,
-"part2": true
 },
 {
 "slug": "gb2t5_B2_2026-12-04_2",
