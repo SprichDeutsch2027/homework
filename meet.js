@@ -50,7 +50,7 @@
       busy: "Ця кімната вже відкрита в іншій вкладці чи на іншому пристрої. Закрийте її там і спробуйте ще.",
       mic: "Мікрофон", cam: "Камера", flip: "Інша камера", size: "Розмір вікна", mini: "Згорнути", q: "Якість зображення", qEco: "Економ", qStd: "Звичайна", qHd: "HD", qHow: "Одна на двох: змінюється і у вас, і у співрозмовника.",
       dev: "Камера, мікрофон, вигляд", spk: "Динамік", lvl: "Скажіть щось — смужка має рухатися.", micMuted: "Мікрофон вимкнено кнопкою внизу.", testSnd: "🔊 Перевірити звук",
-      view: "Вигляд", split: "Два вікна поруч: викладач ліворуч, учень праворуч", short: "Низьке вікно", mnN: "📌 Помітки з уроку: {n}", mnAccHow: "Збережіть їх у свій профіль — вони будуть у «Нотатках» на будь-якому пристрої.", mnFileHow: "Збережіть їх на комп'ютер, щоб не загубити: зараз вони є тільки в цьому браузері.", mnAcc: "💾 Зберегти в профіль", mnFile: "⬇ Зберегти на комп'ютер", mnOr: "Є акаунт на сайті?", mnLogin: "Увійти", mnOkAcc: "✓ Збережено в профілі — розділ «Нотатки»", mnOkFile: "✓ Файл збережено", mnErr: "Не вдалося зберегти — спробуйте ще раз", mnAsk: "Зберегти помітки з уроку, перш ніж закрити?", mnSaveClose: "Зберегти й закрити", mnNoClose: "Закрити без збереження", mnPill: "📌 Зберегти помітки з уроку", mnWait: "Зберігаю…", side: "Обабіч вправи: викладач ліворуч, учень праворуч — текст не закривають", sideNo: "Замало місця, щоб вікна стали обабіч тексту, — вигляд звичайний", fold: "Згорнути кнопки", unfold: "Розгорнути кнопки", pgFold: "Згорнути", pgOpen: "Розгорнути", devN: "Пристрій {n}", noDev: "Не знайдено",
+      view: "Вигляд", split: "Два вікна поруч: викладач ліворуч, учень праворуч", short: "Низьке вікно", mnN: "📌 Помітки й дошка з уроку: {n}", mnAccHow: "Збережіть їх у свій профіль — вони будуть на цьому уроці й у «Нотатках» на будь-якому пристрої.", mnFileHow: "Збережіть їх на комп'ютер, щоб не загубити: зараз вони є тільки в цьому браузері.", mnAcc: "💾 Зберегти в профіль", mnFile: "⬇ Зберегти на комп'ютер", mnOr: "Є акаунт на сайті?", mnLogin: "Увійти", mnOkAcc: "✓ Збережено в профілі: відкриєш урок — усе на своїх місцях; і в «Нотатках»", mnOkFile: "✓ Файл збережено", mnErr: "Не вдалося зберегти — спробуйте ще раз", mnAsk: "Зберегти помітки з уроку, перш ніж закрити?", mnSaveClose: "Зберегти й закрити", mnNoClose: "Закрити без збереження", mnPill: "📌 Зберегти помітки з уроку", mnWait: "Зберігаю…", side: "Обабіч вправи: викладач ліворуч, учень праворуч — текст не закривають", sideNo: "Замало місця, щоб вікна стали обабіч тексту, — вигляд звичайний", fold: "Згорнути кнопки", unfold: "Розгорнути кнопки", pgFold: "Згорнути", pgOpen: "Розгорнути", devN: "Пристрій {n}", noDev: "Не знайдено",
       qGet: "Отримую", qFps: "к/с", qKb: "кбіт/с", qRtt: "затримка", qMs: "мс", qDirect: "напряму", qRelay: "через сервер-посередник", qWeak: "Зв'язок слабкий — спробуйте «Економ».", qWait: "Ще немає з'єднання.", qSet: "Якість: {q}", end: "Завершити урок",
       send: "📍 Показати учню, де я", follow: "👁 Перейти до учня", stOn: "Учень зараз:", sent: "Учень бачить те саме місце",
       opened: "Викладач показав тобі місце на сторінці", lead: "Вести учня за собою (він бачить те саме місце)",
@@ -86,7 +86,7 @@
       busy: "Эта комната уже открыта в другой вкладке или на другом устройстве. Закройте её там и попробуйте ещё раз.",
       mic: "Микрофон", cam: "Камера", flip: "Другая камера", size: "Размер окна", mini: "Свернуть", q: "Качество изображения", qEco: "Эконом", qStd: "Обычное", qHd: "HD", qHow: "Одно на двоих: меняется и у вас, и у собеседника.",
       dev: "Камера, микрофон, вид", spk: "Динамик", lvl: "Скажите что-нибудь — полоска должна двигаться.", micMuted: "Микрофон выключен кнопкой внизу.", testSnd: "🔊 Проверить звук",
-      view: "Вид", split: "Два окна рядом: преподаватель слева, ученик справа", short: "Низкое окно", mnN: "📌 Пометки с урока: {n}", mnAccHow: "Сохраните их в свой профиль — они будут в «Заметках» на любом устройстве.", mnFileHow: "Сохраните их на компьютер, чтобы не потерять: сейчас они есть только в этом браузере.", mnAcc: "💾 Сохранить в профиль", mnFile: "⬇ Сохранить на компьютер", mnOr: "Есть аккаунт на сайте?", mnLogin: "Войти", mnOkAcc: "✓ Сохранено в профиле — раздел «Заметки»", mnOkFile: "✓ Файл сохранён", mnErr: "Не удалось сохранить — попробуйте ещё раз", mnAsk: "Сохранить пометки с урока, прежде чем закрыть?", mnSaveClose: "Сохранить и закрыть", mnNoClose: "Закрыть без сохранения", mnPill: "📌 Сохранить пометки с урока", mnWait: "Сохраняю…", side: "По бокам упражнения: преподаватель слева, ученик справа — текст не закрывают", sideNo: "Мало места, чтобы окна встали по бокам текста, — вид обычный", fold: "Свернуть кнопки", unfold: "Развернуть кнопки", pgFold: "Свернуть", pgOpen: "Развернуть", devN: "Устройство {n}", noDev: "Не найдено",
+      view: "Вид", split: "Два окна рядом: преподаватель слева, ученик справа", short: "Низкое окно", mnN: "📌 Пометки и доска с урока: {n}", mnAccHow: "Сохраните их в свой профиль — они будут на этом уроке и в «Заметках» на любом устройстве.", mnFileHow: "Сохраните их на компьютер, чтобы не потерять: сейчас они есть только в этом браузере.", mnAcc: "💾 Сохранить в профиль", mnFile: "⬇ Сохранить на компьютер", mnOr: "Есть аккаунт на сайте?", mnLogin: "Войти", mnOkAcc: "✓ Сохранено в профиле: откроешь урок — всё на своих местах; и в «Заметках»", mnOkFile: "✓ Файл сохранён", mnErr: "Не удалось сохранить — попробуйте ещё раз", mnAsk: "Сохранить пометки с урока, прежде чем закрыть?", mnSaveClose: "Сохранить и закрыть", mnNoClose: "Закрыть без сохранения", mnPill: "📌 Сохранить пометки с урока", mnWait: "Сохраняю…", side: "По бокам упражнения: преподаватель слева, ученик справа — текст не закрывают", sideNo: "Мало места, чтобы окна встали по бокам текста, — вид обычный", fold: "Свернуть кнопки", unfold: "Развернуть кнопки", pgFold: "Свернуть", pgOpen: "Развернуть", devN: "Устройство {n}", noDev: "Не найдено",
       qGet: "Получаю", qFps: "к/с", qKb: "кбит/с", qRtt: "задержка", qMs: "мс", qDirect: "напрямую", qRelay: "через сервер-посредник", qWeak: "Связь слабая — попробуйте «Эконом».", qWait: "Ещё нет соединения.", qSet: "Качество: {q}", end: "Завершить урок",
       send: "📍 Показать ученику, где я", follow: "👁 Перейти к ученику", stOn: "Ученик сейчас:", sent: "Ученик видит то же место",
       opened: "Преподаватель показал тебе место на странице", lead: "Вести ученика за собой (он видит то же место)",
@@ -936,7 +936,8 @@
      Сторінка уроку в рамці шле свої помітки через window.parent.sdMeetBus — тим самим каналом даних, після перевірки викладача.
      Що прийшло від співрозмовника — віддаємо рамці (siteMN.recv); якщо рамка зараз не на частині уроку — у чергу localStorage sd_mn_inbox. */
   const mnOk = () => !!(S.conn && S.conn.open && S.live && canSend() && !S.ended);
-  window.sdMeetBus = { ok: mnOk, role: () => S.role, send: m => { if (!mnOk() || !m || typeof m !== "object") return; let c; try { c = JSON.parse(JSON.stringify(m)) } catch (e) { return } send({ t: "mn", m: c }) } };   // копія в цьому вікні: упаковувач PeerJS не приймає об'єкти з рамки
+  /* 05.12: cid — у викладача пам'ять «хто учень» лише в межах цього дзвінка (mn.js meetKey): кімната + номер учня */
+  window.sdMeetBus = { ok: mnOk, role: () => S.role, cid: () => S.code ? S.code + "|" + ((S.call && S.call.peer) || "") : "", send: m => { if (!mnOk() || !m || typeof m !== "object") return; let c; try { c = JSON.parse(JSON.stringify(m)) } catch (e) { return } send({ t: "mn", m: c }) } };   // копія в цьому вікні: упаковувач PeerJS не приймає об'єкти з рамки
   function mnTell(k, v) {
     let w = null; try { w = frame.contentWindow && frame.contentWindow.siteMN } catch (e) { }
     if (w && w[k]) { try { w[k](v) } catch (e) { } return }
@@ -1239,8 +1240,10 @@
   function endCard(hi) {                                              // карточка «Урок завершено»; у ученика — ещё и «сохранить пометки с урока»
     const msg = S.endMsg, note = S.endNote; if (!msg) return; const pl = $(".mt-savepill"); if (pl) pl.remove();
     const gone = !!note, denied = msg === t("denied");                   // комната удалена / устройство не пустили — назад в урок нельзя
+    /* 05.12: учень з акаунтом — помітки, дошка й AI-нотатки з уроку зберігаються в профіль самі, без кнопки (не вдалося — кнопка лишається) */
+    const auto = S.role === "s" && acc() && mnUnsaved() && S.mnAuto !== mnInfo().sig;
     const el = card(`<h1><i>${denied ? "!" : "✓"}</i>${esc(msg)}</h1>${note ? `<p class="mt-lead">${esc(note)}</p>` : ""}
-      ${mnBlock(hi)}
+      ${mnBlock(hi, auto)}
       ${gone && S.role === "t" ? `<button class="mt-big" data-a="rooms">${esc(t("myRooms"))}</button>` : gone || denied ? "" : `<button class="mt-big${mnHas() ? " sec" : ""}" data-a="back">${esc(t("back"))}</button>`}
       <div class="mt-row" style="justify-content:center;margin-top:6px"><button class="mt-btn" data-a="close">${esc(t("close"))}</button></div>`);
     el.onclick = e => { const b = e.target.closest("[data-a]"); if (!b) return;
@@ -1249,6 +1252,7 @@
       else if (b.dataset.a === "close") { if (mnUnsaved()) return mnAskClose(); leave() }
       else if (b.dataset.a === "mnsave") mnSave(b, false)
       else if (b.dataset.a === "mnlogin") { S.mnLogin = true; loginOpen(); pillUpd() } };
+    if (auto) { S.mnAuto = mnInfo().sig; setTimeout(() => mnSave(null, false), 900) }   // пауза: рамка після кінця дзвінка встигає заспокоїтися
   }
   function leave() { S.mnLeave = true; const p = framePath(); location.href = p && okPath(p) ? p : BASE }
 
@@ -1266,8 +1270,9 @@
   }
   const mnHas = () => S.role === "s" && S.endMsg !== t("denied") && S.endMsg !== t("fake") && mnInfo().n > 0;
   const mnUnsaved = () => mnHas() && mnInfo().sig !== SS("sd_meet_mnok");
-  function mnBlock(hi) {
+  function mnBlock(hi, auto) {
     if (!mnHas()) return ""; const n = mnInfo().n, a = acc(), done = !mnUnsaved();
+    if (auto && !done) return `<div class="mt-mn${hi ? " hi" : ""}"><b>${esc(t("mnN").replace("{n}", n))}</b><p class="mt-mnwait">${esc(t("mnWait"))}</p></div>`;
     return `<div class="mt-mn${hi ? " hi" : ""}"><b>${esc(t("mnN").replace("{n}", n))}</b>
       ${done ? `<p class="mt-mnok">${esc(t(a ? "mnOkAcc" : "mnOkFile"))}</p>` : `<p>${esc(t(a ? "mnAccHow" : "mnFileHow"))}</p>
       <button class="mt-big" data-a="mnsave">${esc(t(a ? "mnAcc" : "mnFile"))}</button>
@@ -1287,10 +1292,10 @@
     const lab = btn ? btn.textContent : ""; if (btn) { btn.disabled = true; btn.textContent = t("mnWait") }
     const L_ = [...S.les], sig = mnInfo().sig; let ok = false;
     try { const api = await mnApi();
-      if (api && acc()) ok = api.saveProfile ? !!(await api.saveProfile(L_)) : false;
+      if (api && acc()) ok = api.saveProfile ? !!(await Promise.race([api.saveProfile(L_), new Promise(r => setTimeout(() => r(false), 40000))])) : false;   // рамка пішла зі сторінки — не висіти
       else if (api) { if (api.saveFile) await api.saveFile(L_); else { const parts = []; for (const l of L_) parts.push(await api.export(l)); fileOut(parts.join("\n"), L_[0]) } ok = true }
     } catch (e) { ok = false }
-    if (!ok) { if (btn) { btn.disabled = false; btn.textContent = lab } return toast(t("mnErr")) }
+    if (!ok) { if (btn) { btn.disabled = false; btn.textContent = lab } else if ($(".mt-card") && S.endMsg) endCard(); return toast(t("mnErr")) }
     SS("sd_meet_mnok", sig); toast(t(acc() ? "mnOkAcc" : "mnOkFile")); pillUpd();
     if (close) return setTimeout(leave, 700);
     if ($(".mt-card")) endCard();

@@ -1458,6 +1458,11 @@
                  wrong: "Неверный пароль", soon: "Вход заработает совсем скоро — сервер обновляется. Попробуй позже.", locked: "Слишком много попыток — подожди 15 минут", session: "Вход устарел — войди ещё раз", net: "Нет связи с сервером — попробуй позже" },
           needKeep: "Войди, чтобы слова остались в твоей Корзинке", needNote: "Войди, чтобы заметка сохранилась в Заметках" } };
   const accGet = () => { try { const a = JSON.parse(LS("sd_acc") || "null"); return a && a.nick && a.tok ? a : null } catch (e) { return null } };
+  /* 05.12: копії Заметок і помітки уроків на пристрої належать тому, хто увійшов (sd_own). Інший нік або вихід не через «Вийти» —
+     стираємо їх, щоб чужі помітки, дошка й AI-нотатки уроку не показувалися іншій людині (гість → вхід — лишаються: вхід після уроку) */
+  (function ownCheck() { try { const a = accGet(), n = a ? String(a.nick).toLowerCase() : "", o = localStorage.getItem("sd_own") || "";
+    if (o && o !== n) { ["sd_notes", "sd_pad", "sd_mn_inbox"].forEach(k => localStorage.removeItem(k)); Object.keys(localStorage).filter(k => k.startsWith("sd_mn:") && !k.includes("|")).forEach(k => localStorage.removeItem(k)) }
+    if (n) localStorage.setItem("sd_own", n); else localStorage.removeItem("sd_own") } catch (e) { } })();
   /* сервер с учётными записями (Code.gs v8)? Старый v7 принял бы вход за результат теста — поэтому сначала спрашиваем версию */
   let accVer = null;
   /* 04.12: у запросов к серверу есть предел ожидания — зависший запрос больше не вешает вход («Подожди…» навсегда), а даёт ошибку сети и повтор */
@@ -2401,5 +2406,5 @@
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     const reg = () => navigator.serviceWorker.register(BASE + "sw.js", { scope: BASE }).catch(() => { });
     document.readyState === "complete" ? setTimeout(reg, 1500) : addEventListener("load", () => setTimeout(reg, 1500), { once: true }) }
-  if (where().key === "lpart" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mn.js?v=9"; s.defer = true; document.body.appendChild(s) }
+  if (where().key === "lpart" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mn.js?v=10"; s.defer = true; document.body.appendChild(s) }
 })();

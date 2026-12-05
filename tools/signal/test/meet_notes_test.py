@@ -75,10 +75,12 @@ def lesson(browser, lang, logged):
         sp.click('.mt-mn [data-a="mnlogin"]'); time.sleep(1.4)
         ok(f"{title}: «Войти» — карточка уступает окну входа, внизу кнопка", sp.locator(".mt-back").count() == 0 and sp.locator(".mt-savepill").count() == 1)
         sp.evaluate("document.querySelector('#mt-site').contentWindow.localStorage.setItem('sd_acc', JSON.stringify({nick: 'olha', tok: 'tok3'}))"); time.sleep(1.2)
-        ok(f"{title}: вошёл — предлагается сохранить в профиль", sp.locator('.mt-mn [data-a="mnsave"]').count() == 1 and sp.locator('.mt-mn [data-a="mnlogin"]').count() == 0)
+        try: sp.wait_for_selector(".mt-mn .mt-mnok", timeout=15000); auto = True    # 05.12: вошёл — сохраняется в профиль сам
+        except Exception: auto = False
+        ok(f"{title}: вошёл — сохранилось в профиль само", auto and sp.locator('.mt-mn [data-a="mnlogin"]').count() == 0)
     else:
-        ok(f"{title}: предлагается профиль, а не файл", sp.locator('.mt-mn [data-a="mnsave"]').count() == 1 and sp.locator('.mt-mn [data-a="mnlogin"]').count() == 0 and ("профил" in txt or "профіл" in txt))
-        sp.click('.mt-mn [data-a="mnsave"]'); sp.wait_for_selector(".mt-mnok", timeout=20000)
+        sp.wait_for_selector(".mt-mnok", timeout=20000); txt = sp.inner_text(".mt-card")       # 05.12: со входом — в профиль само, без кнопки
+        ok(f"{title}: сохранено в профиль само, не файлом", sp.locator('.mt-mn [data-a="mnsave"]').count() == 0 and sp.locator('.mt-mn [data-a="mnlogin"]').count() == 0 and ("профил" in txt or "профіл" in txt))
         notes = [json.loads(p["data"]) for p in PUTS if p.get("key") == "notes"]
         items = notes[-1]["items"] if notes else []
         ok(f"{title}: Заметки ушли в профиль (обе пометки)", any("Perfekt mit sein" in n.get("t", "") for n in items) and any("Ich bin gegangen" in n.get("t", "") for n in items))

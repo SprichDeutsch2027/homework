@@ -5,6 +5,8 @@
    Рядки мовою уроку (de / en — з адреси та meta.json) перекладаються на мову сторінки: window.siteTr із site.js (той самий переклад, що в Блокноті).
    Збереження: localStorage sd_mn:<сторінка> — учень; sd_mn:<сторінка>|t — викладач без учня (заготовки, їх отримує кожен учень),
    sd_mn:<сторінка>|<учень> — викладач з цим учнем (n:<нік> або d:<пристрій>). Учень із входом — ще й у Нотатках (ключ notes, id mn_<id>, поле mn).
+   05.12: у Нотатки йдуть і записи дошки (w:1), і AI-нотатки (w:2) — з місцем, маркером і відповіддю AI; на іншому пристрої урок показує їх там само.
+   Сховище учня належить тому, хто увійшов (sd_mn_own, у site.js — sd_own); у викладача в Meet — ключ цього дзвінка (m:<…> → n:<нік>), заготовки |t — лише без учня.
    Без входу — «⬇ Зберегти на комп'ютер» (.txt усього уроку) і «📤 Переслати».
    Разом із викладачем:
    · у Sprich Meet (сайт у рамці meet.html) — канал дзвінка: window.parent.sdMeetBus {ok, role, send}; meet.js викликає siteMN.link(true/false) і siteMN.recv(m);
@@ -34,6 +36,13 @@
   const rnd = n => { const a = new Uint8Array(n); crypto.getRandomValues(a); return [...a].map(x => "abcdefghjkmnpqrstuvwxyz23456789"[x % 31]).join("") };
   let DEV = LS("sd_mn_me"); if (!/^[a-z0-9]{8}$/.test(DEV || "")) { DEV = rnd(8); LS("sd_mn_me", DEV) }
   const NICK = () => (window.siteAcc && window.siteAcc.nick()) || "";
+  /* 05.12: сховище учня (sd_mn:<сторінка> без «|») належить тому, хто зараз увійшов (sd_mn_own). Увійшов інший нік або вийшли з акаунта —
+     стираємо, щоб чужі помітки, дошка й AI-нотатки не показувалися іншій людині; гість → вхід — помітки переходять до цього акаунта (вхід після уроку, §53). */
+  (function ownGuard() {
+    const n = NICK().toLowerCase(), o = LS("sd_mn_own") || "";
+    if (o && o !== n) { try { Object.keys(localStorage).filter(k => k.startsWith("sd_mn:") && !k.includes("|")).forEach(k => localStorage.removeItem(k)) } catch (e) { } LS("sd_mn_inbox", null) }
+    LS("sd_mn_own", n || null);
+  })();
   /* мова уроку: en / be (Business English) у назві теки — англійська; інакше німецька; meta.json уточнює */
   let TL = /^(en|be)\d/i.test(ADDR) || /english/i.test(ADDR) ? "en" : "de", META = null;
   fetch(BASE + LESSON + "meta.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(m => { META = m; if (m && /english/i.test((m.stufe || "") + " " + (m.title || ""))) TL = "en" }).catch(() => { });
@@ -43,7 +52,8 @@
       ph: "Помітка… Рядки мовою уроку перекладу сам", save: "Зберегти", cancel: "Скасувати", edit: "Змінити", del: "Видалити", more: "＋ Ще помітка",
       me: "Я", teacher: "Викладач", student: "Учень", hide: "🙈 Сховати помітки", show: "👁 Показати помітки",
       file: "⬇ Зберегти на комп'ютер", share: "📤 Переслати", shareAny: "📱 Поділитися…", copy: "📋 Копіювати", mail: "✉️ Пошта", copied: "✓ Скопійовано", noCopy: "Не вдалося скопіювати",
-      inNotes: "✓ Зберігаються в Нотатках — на будь-якому пристрої", allNotes: "Усі нотатки →", login: "Увійди — і помітки збережуться в Нотатках на будь-якому пристрої. Без входу — лише на цьому пристрої.", loginB: "Увійти",
+      inNotes: "✓ Помітки, дошка й AI-нотатки зберігаються в профілі (Нотатки) — на будь-якому пристрої", allNotes: "Усі нотатки →", login: "Увійди — і помітки, записи дошки й AI-нотатки збережуться в профілі на будь-якому пристрої. Без входу — лише на цьому пристрої.", loginB: "Увійти",
+      tpl: n => `Заготовки цього уроку: ${n} — їх побачить кожен учень, який з'єднається з вами`, tplDel: "🧹 Прибрати заготовки", tplGone: "✓ Заготовки прибрано",
       alone: "Коли викладач відкриє цей урок, помітки з'єднаються самі.", hostAlone: "Учня ще немає. Помітки, які ви зробите зараз, він побачить, коли відкриє цей урок.",
       withT: "🟢 Разом з викладачем", withS: n => `🟢 Разом з: ${n}`, link: "⏳ З'єднуюся з викладачем…", verifying: "⏳ Перевіряю, що це викладач…", waitOk: "⏳ Викладач зараз пустить…",
       fake: "Це не викладач — помітки не з'єднано.", other: "Помітки цього уроку з'єднані в іншій вкладці.", notMine: "З'єднуватися з учнем можна з вашого комп'ютера — того, де ведете Sprich Meet.",
@@ -67,7 +77,8 @@
       ph: "Пометка… Строки на языке урока переведу сам", save: "Сохранить", cancel: "Отмена", edit: "Изменить", del: "Удалить", more: "＋ Ещё пометка",
       me: "Я", teacher: "Преподаватель", student: "Ученик", hide: "🙈 Скрыть пометки", show: "👁 Показать пометки",
       file: "⬇ Сохранить на компьютер", share: "📤 Переслать", shareAny: "📱 Поделиться…", copy: "📋 Копировать", mail: "✉️ Почта", copied: "✓ Скопировано", noCopy: "Не удалось скопировать",
-      inNotes: "✓ Сохраняются в Заметках — на любом устройстве", allNotes: "Все заметки →", login: "Войди — и пометки сохранятся в Заметках на любом устройстве. Без входа — только на этом устройстве.", loginB: "Войти",
+      inNotes: "✓ Пометки, доска и AI-заметки сохраняются в профиле (Заметки) — на любом устройстве", allNotes: "Все заметки →", login: "Войди — и пометки, записи доски и AI-заметки сохранятся в профиле на любом устройстве. Без входа — только на этом устройстве.", loginB: "Войти",
+      tpl: n => `Заготовки этого урока: ${n} — их увидит каждый ученик, который соединится с вами`, tplDel: "🧹 Убрать заготовки", tplGone: "✓ Заготовки убраны",
       alone: "Когда преподаватель откроет этот урок, пометки соединятся сами.", hostAlone: "Ученика ещё нет. Пометки, сделанные сейчас, он увидит, когда откроет этот урок.",
       withT: "🟢 Вместе с преподавателем", withS: n => `🟢 Вместе с: ${n}`, link: "⏳ Соединяюсь с преподавателем…", verifying: "⏳ Проверяю, что это преподаватель…", waitOk: "⏳ Преподаватель сейчас впустит…",
       fake: "Это не преподаватель — пометки не соединены.", other: "Пометки этого урока соединены в другой вкладке.", notMine: "Соединяться с учеником можно с вашего компьютера — того, где ведёте Sprich Meet.",
@@ -841,9 +852,11 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
       ${n ? `<button type="button" class="smn-b" data-m="hide">${esc(hidden ? tt.show : tt.hide)}</button>` : `<div class="smn-st">${esc(FINE() ? tt.none : tt.noneTouch)}</div>`}
       <div class="smn-mr"><button type="button" class="smn-b" data-m="file">${esc(tt.file)}</button><button type="button" class="smn-b" data-m="share">${esc(tt.share)}</button></div>
       <div class="smn-shr" hidden></div>
+      ${ROLE === "t" && tplN() ? `<div class="smn-st">${esc(tt.tpl(tplN()))}</div><button type="button" class="smn-b" data-m="tpl">${esc(sureId === "tpl" ? tt.sure : tt.tplDel)}</button>` : ""}
       ${ROLE === "t" ? "" : acc ? `<div class="smn-st ok">${esc(tt.inNotes)} <a href="${BASE}notes.html">${esc(tt.allNotes)}</a></div>` : `<div class="smn-st">${esc(tt.login)}</div><button type="button" class="smn-b" data-m="login">${esc(tt.loginB)}</button>`}
       <div class="smn-msg" role="status"></div></div>`;
   }
+  const tplN = () => lessonPages().reduce((n, p) => n + itemsOf([KEY(p, "t")]).length, 0);   // заготовки викладача на всіх сторінках уроку
   let menuP = null;
   function menu(btn) {
     if (!window.sitePop) return; if (menuP) { const P = menuP; menuP = null; window.sitePop.close(P); return }
@@ -859,6 +872,9 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
       if (k === "bd") { const P = menuP; menuP = null; window.sitePop.close(P); return bdNew() }
       if (k === "ai") { const P = menuP; menuP = null; window.sitePop.close(P); return aiNew() }
       if (k === "hide") { hidden = !hidden; LS("sd_mn_hide", hidden ? "1" : null); render(); return menuRefresh() }
+      if (k === "tpl") {                                    // 05.12: прибрати заготовки уроку (sd_mn:<сторінка>|t) — без «видалено», у кого вони вже є, у тих лишаються
+        if (sureId !== "tpl") { sureId = "tpl"; clearTimeout(sureT); sureT = setTimeout(() => { if (sureId === "tpl") { sureId = ""; menuRefresh() } }, 3500); return menuRefresh() }
+        sureId = ""; lessonPages().forEach(p => LS(KEY(p, "t"), null)); render(); menuRefresh(); return say(t().tplGone) }
       if (k === "login") { const P = menuP; menuP = null; window.sitePop.close(P); return window.siteAcc && window.siteAcc.open("login") }
       if (k === "file") { b.disabled = true; const tx = await exportText(); download(tx); b.disabled = false; return say(t().saved) }
       if (k === "share") { const box = c.querySelector(".smn-shr"), tt = t(); box.hidden = false; box.innerHTML = `<i>…</i>`;
@@ -916,25 +932,30 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
   function mirror(p) { if (ROLE !== "s" || !NICK() || !window.siteNotes || !window.siteNotes.push) return; mirP.add(p || PAGE); clearTimeout(mirT); mirT = setTimeout(doMirror, 2500) }
   async function doMirror() {
     if (ROLE !== "s" || !NICK()) return; const pages = [...mirP]; mirP.clear(); const upd = [];
-    for (const p of pages) for (const it of load(KEY(p)).items) { if (it.w) continue; const tr = it.x ? [] : it.r ? rLines(it).map(x => ["", x]) : await trOf(it.t, 3000); upd.push([p, it, tr.map(x => x[1]).join(" · ")]) }
+    /* 05.12: у профіль ідуть і записи 🧑‍🏫 дошки (w:1), і ✨ AI-нотатки (w:2) — з місцем, кольором і відповіддю AI, щоб на уроці вони стали там само */
+    for (const p of pages) for (const it of load(KEY(p)).items) { const tr = it.x || it.w ? [] : it.r ? rLines(it).map(x => ["", x]) : await trOf(it.t, 3000); upd.push([p, it, tr.map(x => x[1]).join(" · ")]) }
     const ti = {}; for (const p of pages) { const les = p.replace(/[^/]*$/, ""); if (!(les in ti)) ti[les] = await titleOf(les) }
     const src = p => (ti[p.replace(/[^/]*$/, "")] + " · " + partName(p)).slice(0, 90);
     return await window.siteNotes.push(o => upd.forEach(([p, it, tr]) => {
       const id = "mn_" + it.id, cur = o.items.find(n => n.id === id);
       if (it.x) { if (cur) o.items = o.items.filter(n => n.id !== id); if (!o.del.includes(id)) o.del.push(id); return }
       if (o.del.includes(id)) return;
-      const n = { id, t: it.t, at: it.at, src: src(p), url: p, mn: Object.assign({ p, a: it.a, by: it.by, dev: it.dev, who: it.who }, it.c != null ? { c: it.c } : {}, it.r ? { r: it.r } : {}), q: it.a.q, tr };
+      const n = { id, t: it.t, at: it.at, src: src(p), url: p, q: it.a.q, tr,
+        mn: Object.assign({ p, a: it.a, by: it.by, dev: it.dev, who: it.who }, it.c != null ? { c: it.c } : {}, it.r ? { r: it.r } : {},
+          it.w ? { w: it.w, px: it.px || 0, py: it.py || 0 } : {}, it.ai ? { ai: it.ai } : {}) };
       if (it.ed) n.ed = it.ed;
-      if (!cur) o.items.push(n); else if (stamp(it) >= stamp(cur) && (cur.t !== n.t || cur.tr !== n.tr || !cur.mn)) Object.assign(cur, n);
+      if (!cur) o.items.push(n); else if (stamp(it) >= stamp(cur) && (cur.t !== n.t || cur.tr !== n.tr || JSON.stringify(cur.mn) !== JSON.stringify(n.mn))) Object.assign(cur, n);
     })).then(r => r !== false).catch(() => false);
   }
   function fromNotes() {                                   // зміни з розділу Нотатки (правка, видалення) → помітки сторінки
     if (ROLE !== "s" || !window.siteNotes) return; const o = window.siteNotes.get(); let ch = false;
     const mine_ = o.items.filter(n => n.mn && n.mn.p && n.mn.p.startsWith(LESSON));
-    const byP = {}; mine_.forEach(n => { (byP[n.mn.p] = byP[n.mn.p] || []).push({ id: n.id.slice(3), by: n.mn.by, dev: n.mn.dev, who: n.mn.who, a: n.mn.a, t: n.t, at: n.at, ed: n.ed, c: n.mn.c, r: n.mn.r }) });
+    const byP = {}; mine_.forEach(n => { (byP[n.mn.p] = byP[n.mn.p] || []).push({ id: n.id.slice(3), by: n.mn.by, dev: n.mn.dev, who: n.mn.who, a: n.mn.a, t: n.t, at: n.at, ed: n.ed, c: n.mn.c, r: n.mn.r,
+      w: n.mn.w, px: n.mn.px, py: n.mn.py, ai: n.mn.ai }) });
     Object.keys(byP).forEach(p => { if (mergeInto(KEY(p), byP[p]).ch) ch = true });
+    /* видалив у Нотатках — зникає й з уроку; викладачеві йде лише видалення своїх (учнівських) записів, його власні в нього лишаються */
     (o.del || []).filter(id => /^mn_/.test(id)).forEach(id => { lessonPages().forEach(p => { const st = load(KEY(p)), x = st.items.find(y => y.id === id.slice(3));
-      if (x && !x.x) { x.x = 1; x.ed = Date.now(); store(KEY(p), st); ch = true; send({ op: "up", p, it: x }) } }) });
+      if (x && !x.x) { x.x = 1; x.ed = Date.now(); store(KEY(p), st); ch = true; if (x.by === "s") send({ op: "up", p, it: x }) } }) });
     if (ch) render();
   }
 
@@ -957,7 +978,8 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
     if (ROLE === "t") {
       const dev = clip(m.dev, 20).replace(/[^\w-]/g, ""), who = clip(m.who, 30);
       const sk = dev || who ? skeyOf(dev, who) : "";
-      if (sk && sk !== l.skey) { l.skey = sk; l.who = who; l.dev = dev; if (l.id === "meet") SS("sd_mn_mskey", JSON.stringify({ sk, who, dev })); if (m.p === PAGE) render(); menuRefresh() }
+      if (sk && sk !== l.skey) { if (/^m:/.test(l.skey || "")) adopt(l.skey, sk);
+        l.skey = sk; l.who = who; l.dev = dev; if (l.id === "meet") SS("sd_mn_mskey", JSON.stringify({ sk, who, dev, cid: l.cid || "" })); if (m.p === PAGE) render(); menuRefresh() }
       if (!l.skey) return; k = KEY(m.p, l.skey);
       const ownT = new Set(itemsOf(allKeys(m.p), true).filter(x => x.by === "t").map(x => x.id));
       allow = x => x.by === "s" || ownT.has(x.id);                                 // від учня — лише його помітки (і відлуння наших)
@@ -976,19 +998,31 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
 
   /* ---------- 1) у Sprich Meet: канал дзвінка ---------- */
   const bus = () => { try { return window.parent !== window && window.parent.sdMeetBus ? window.parent.sdMeetBus : null } catch (e) { return null } };
+  /* 05.12: учень дзвінка у викладача — лише з цього самого дзвінка (cid: кімната + учень, meet.js ?v=17); інакше тимчасовий ключ дзвінка m:<…>,
+     а не заготовки |t і не учень з попереднього уроку в цій вкладці. Щойно учень назвався — помітки з m:<…> переходять до нього (adopt). */
+  function meetKey() {
+    const B = bus(); let cid = ""; try { cid = B && B.cid ? String(B.cid() || "").slice(0, 200) : "" } catch (e) { }
+    const r0 = jp(SS("sd_mn_mskey"), {});
+    if (cid && r0.cid === cid && r0.sk) return { sk: r0.sk, who: r0.who || "", dev: r0.dev || "", cid };
+    return { sk: "m:" + fnv("call|" + (cid || DEV + Date.now())), who: "", dev: "", cid };
+  }
+  function adopt(from, to) {
+    let ks = []; try { ks = Object.keys(localStorage).filter(k => k.startsWith("sd_mn:") && k.endsWith("|" + from)) } catch (e) { }
+    ks.forEach(k => { const p = k.slice(6, k.length - from.length - 1); mergeInto(KEY(p, to), load(k).items); LS(k, null) });
+  }
   function meetLink(on) {
     const B = bus(); if (!B) return;
     const r = B.role && B.role(); if (r === "t" && ROLE !== "t") { ROLE = "t"; render() }
     const was = NET.links.get("meet");
-    if (on && !was) { const r0 = ROLE === "t" ? jp(SS("sd_mn_mskey"), {}) : {};
-      const l = { id: "meet", ok: true, skey: r0.sk || "", who: r0.who || "", dev: r0.dev || "", send: m => B.send(m) }; NET.links.set("meet", l); sendAll(l, PAGE); if (!SS("sd_mn_mtold")) { SS("sd_mn_mtold", "1"); toast(ROLE === "t" ? t().joined(l.who) : t().linked) } }
+    if (on && !was) { const r0 = ROLE === "t" ? meetKey() : {};
+      const l = { id: "meet", ok: true, skey: r0.sk || "", who: r0.who || "", dev: r0.dev || "", cid: r0.cid || "", send: m => B.send(m) }; NET.links.set("meet", l); sendAll(l, PAGE); if (!SS("sd_mn_mtold")) { SS("sd_mn_mtold", "1"); toast(ROLE === "t" ? t().joined(l.who) : t().linked) } }
     else if (!on && was) { NET.links.delete("meet") }
     else return;
     render(); menuRefresh();
   }
   function inbox() {                                       // що прийшло, поки рамка була на іншій сторінці
     const q = jp(LS("sd_mn_inbox"), []); if (!q.length) return; LS("sd_mn_inbox", null);
-    const r0 = jp(SS("sd_mn_mskey"), {}), l = NET.links.get("meet") || { id: "meet", ok: false, skey: r0.sk || "", send: () => { } };
+    const r0 = ROLE === "t" ? meetKey() : {}, l = NET.links.get("meet") || { id: "meet", ok: false, skey: r0.sk || "", cid: r0.cid || "", send: () => { } };
     q.forEach(m => { if (m && m.op !== "live") recv(m, l) });
   }
 

@@ -27,6 +27,8 @@ textarea:focus{outline:2px solid var(--c);border-color:transparent;background:#f
 .note .tx{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16.5px;line-height:1.55}
 .note .tx a{color:var(--c)}
 .note .mtr{margin-top:4px;color:#5E6680;font-size:15px}
+.note .ai b{font-size:17px}.note .ai ol{margin:4px 0 0;padding-left:22px}.note .ai li{margin:2px 0}.note .ai li i{display:block;color:#5E6680;font-style:normal;font-size:15px}
+.note.wb{border-left-color:#2B2F3A}.note.wa{border-left-color:#8B5CF6}
 .note .mq{margin-top:6px;display:inline-block;font-size:12.5px;color:#6B4FD8;background:#F2EEFF;border-radius:8px;padding:2px 8px;overflow-wrap:anywhere}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:8px;color:var(--mute);font-size:13px}
 .meta a{color:var(--mute)}.meta a:hover{color:var(--c)}.meta .sp{flex:1}
@@ -53,13 +55,13 @@ document.addEventListener("DOMContentLoaded", () => {
       ph: "Новая заметка…", add: "Добавить", n: n => `${n} ${n % 10 === 1 && n % 100 !== 11 ? "заметка" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "заметки" : "заметок"}`,
       find: "Поиск по заметкам", copyAll: "Копировать всё", txt: "Скачать .txt", copy: "Копировать", edit: "Изменить", del: "Удалить", sure: "Точно удалить?", save: "Сохранить", cancel: "Отмена",
       from: "со страницы", copied: "✓ Скопировано", noCopy: "Не удалось скопировать", added: "✓ Заметка сохранена", deleted: "Заметка удалена", err: "Не удалось сохранить — проверь интернет и попробуй ещё раз",
-      empty: "Пока пусто. Напиши заметку выше или открой Блокнот ✏️ на любой странице.", none: "Ничего не нашлось", load: "Загружаю…", edited: "изм.", long: "Слишком длинно: до 5000 знаков", mn: "На полях урока", teach: "преподаватель" }
+      empty: "Пока пусто. Напиши заметку выше или открой Блокнот ✏️ на любой странице.", none: "Ничего не нашлось", load: "Загружаю…", edited: "изм.", long: "Слишком длинно: до 5000 знаков", mn: "На полях урока", teach: "преподаватель", bd: "Доска урока", ai: "AI-доска урока" }
     : { t: "Нотатки", sub: "Усе, що ти записав чи скопіював у Блокнот ✏️ (олівець угорі будь-якої сторінки), — тут. Нотатки бачиш тільки ти, на будь-якому пристрої після входу.",
       gate: "Нотатки — тільки для зареєстрованих: увійди або зареєструйся. Блокнотом можна користуватися й без входу — чернетка залишиться на цьому пристрої.", in: "Увійти", reg: "Реєстрація",
       ph: "Нова нотатка…", add: "Додати", n: n => `${n} ${n % 10 === 1 && n % 100 !== 11 ? "нотатка" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "нотатки" : "нотаток"}`,
       find: "Пошук у нотатках", copyAll: "Копіювати все", txt: "Завантажити .txt", copy: "Копіювати", edit: "Змінити", del: "Видалити", sure: "Точно видалити?", save: "Зберегти", cancel: "Скасувати",
       from: "зі сторінки", copied: "✓ Скопійовано", noCopy: "Не вдалося скопіювати", added: "✓ Нотатку збережено", deleted: "Нотатку видалено", err: "Не вдалося зберегти — перевір інтернет і спробуй ще раз",
-      empty: "Поки порожньо. Напиши нотатку вище або відкрий Блокнот ✏️ на будь-якій сторінці.", none: "Нічого не знайшлося", load: "Завантажую…", edited: "змін.", long: "Задовго: до 5000 знаків", mn: "На полях уроку", teach: "викладач" };
+      empty: "Поки порожньо. Напиши нотатку вище або відкрий Блокнот ✏️ на будь-якій сторінці.", none: "Нічого не знайшлося", load: "Завантажую…", edited: "змін.", long: "Задовго: до 5000 знаків", mn: "На полях уроку", teach: "викладач", bd: "Дошка уроку", ai: "AI-дошка уроку" };
   const $ = id => document.getElementById(id), esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const A = window.siteAcc, N = window.siteNotes; let q = "", editing = null, sure = null, sureT = 0;
   const say = m => { $("msg").textContent = m; clearTimeout(say.t); say.t = setTimeout(() => $("msg").textContent = "", 4500) };
@@ -70,10 +72,17 @@ document.addEventListener("DOMContentLoaded", () => {
     let h = esc(t).replace(/\bhttps?:\/\/[^\s<]+[^\s<.,;:!?)»"]/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
     if (q) h = h.split(/(<[^>]+>)/).map(p => p.startsWith("<") ? p : p.replace(new RegExp(rx(esc(q)), "gi"), m => `<mark>${m}</mark>`)).join("");
     return h }
+  /* 05.12: з уроку — 📌 помітка, 🧑‍🏫 запис дошки (mn.w 1) або ✨ AI-нотатка (mn.w 2: слово, переклад, 2 приклади) */
+  const aiOf = n => n.mn && n.mn.w === 2 && n.mn.ai && (n.mn.ai.w || n.mn.ai.tr) ? n.mn.ai : null;
+  /* до чого запис: рядок уроку; у дошки й AI — назва вправи (з «★0.1🎤Бліц-інтерв'юШвидко дай…» — «Бліц-інтерв'ю») */
+  const qOf = n => { let q = String(n.q || ""); if (n.mn && n.mn.w) q = q.replace(/\p{Extended_Pictographic}|\uFE0F/gu, "").replace(/^[\s★☆*\d.]+/, "").replace(/(\p{Ll})(\p{Lu})[\s\S]*$/u, "$1").trim();
+    return q.length > 60 ? q.slice(0, 60) + "…" : q.length >= 90 ? q + "…" : q };
+  const kind = (n, t) => n.mn.w === 2 ? "✨ " + t.ai : n.mn.w ? "🧑‍🏫 " + t.bd : "📌 " + t.mn;
+  const aiBody = r => `<div class="tx ai"><b>${body(r.w || "")}</b>${r.tr ? ` — ${body(r.tr)}` : ""}${(r.ex || []).length ? `<ol>${r.ex.map(e => `<li>${body(e.s || "")}${e.t ? `<i>${body(e.t)}</i>` : ""}</li>`).join("")}</ol>` : ""}</div>`;
   async function copy(s) { try { await navigator.clipboard.writeText(s); return true } catch (e) {
     const ta = document.createElement("textarea"); ta.value = s; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
     let ok = false; try { ok = document.execCommand("copy") } catch (x) { } ta.remove(); return ok } }
-  const asText = L => L.map(n => `${when(n.at)}${n.src ? ` · ${n.src}` : ""}${n.q ? `\n📌 «${n.q}»` : ""}\n${n.t}${n.tr ? `\n→ ${n.tr}` : ""}`).join("\n\n— — —\n\n") + "\n";
+  const asText = L => L.map(n => `${when(n.at)}${n.src ? ` · ${n.src}` : ""}${n.q ? `\n${n.mn && n.mn.w === 2 ? "✨" : n.mn && n.mn.w ? "🧑‍🏫" : "📌"} «${n.q}»` : ""}\n${n.t}${n.tr ? `\n→ ${n.tr}` : ""}`).join("\n\n— — —\n\n") + "\n";
   function draw() {
     const t = T(), me = A.nick();
     document.title = `${t.t} · Sprich Deutsch`; $("h1").textContent = "📝 " + t.t; $("sub").textContent = t.sub;
@@ -106,11 +115,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const t = T(), all = N.get().items.slice().reverse();
     if (!L) L = q ? all.filter(n => n.t.toLowerCase().includes(q.toLowerCase()) || (n.src || "").toLowerCase().includes(q.toLowerCase())) : all;
     if (total === undefined) total = all.length;
-    $("out").innerHTML = !total ? `<div class="card empty">${t.empty}</div>` : !L.length ? `<div class="card empty">${t.none}</div>` : `<div class="list">${L.map(n => `<article class="note" data-id="${esc(n.id)}">${editing === n.id
+    $("out").innerHTML = !total ? `<div class="card empty">${t.empty}</div>` : !L.length ? `<div class="card empty">${t.none}</div>` : `<div class="list">${L.map(n => `<article class="note${n.mn && n.mn.w === 2 ? " wa" : n.mn && n.mn.w ? " wb" : ""}" data-id="${esc(n.id)}">${editing === n.id
         ? `<textarea class="ed" maxlength="${N.max}">${esc(n.t)}</textarea><div class="row"><span class="sp"></span><button class="btn" data-c="cancel">${t.cancel}</button><button class="btn main" data-c="save">${t.save}</button></div>`
-        : `<div class="tx">${body(n.t)}</div>${n.mn ? `${n.tr ? `<div class="mtr">→ ${esc(n.tr)}</div>` : ""}<div class="mq">📌 ${t.mn}${n.mn.by === "t" ? ` · ${t.teach}` : ""}${n.q ? ` · «${esc(n.q)}${n.q.length >= 90 ? "…" : ""}»` : ""}</div>` : ""}`}
+        : `${aiOf(n) ? aiBody(aiOf(n)) : `<div class="tx">${body(n.t)}</div>`}${n.mn ? `${n.tr ? `<div class="mtr">→ ${esc(n.tr)}</div>` : ""}<div class="mq">${kind(n, t)}${n.mn.by === "t" ? ` · ${t.teach}` : ""}${qOf(n) ? ` · «${esc(qOf(n))}»` : ""}</div>` : ""}`}
       <div class="meta"><span>${when(n.at)}${n.ed ? ` · ${t.edited} ${when(n.ed)}` : ""}</span>${n.src ? `<span>${t.from} ${n.url ? `<a href="${esc(n.url)}">«${esc(n.src)}»</a>` : `«${esc(n.src)}»`}</span>` : ""}<span class="sp"></span>
-        ${editing === n.id ? "" : `<span class="act"><button data-c="copy" title="${t.copy}" aria-label="${t.copy}">📋</button><button data-c="edit" title="${t.edit}" aria-label="${t.edit}">✏️</button><button class="del${sure === n.id ? " sure" : ""}" data-c="del" title="${t.del}" aria-label="${t.del}">${sure === n.id ? t.sure : "🗑"}</button></span>`}</div></article>`).join("")}</div>`;
+        ${editing === n.id ? "" : `<span class="act"><button data-c="copy" title="${t.copy}" aria-label="${t.copy}">📋</button>${aiOf(n) ? "" : `<button data-c="edit" title="${t.edit}" aria-label="${t.edit}">✏️</button>`}<button class="del${sure === n.id ? " sure" : ""}" data-c="del" title="${t.del}" aria-label="${t.del}">${sure === n.id ? t.sure : "🗑"}</button></span>`}</div></article>`).join("")}</div>`;
     document.querySelectorAll(".note [data-c]").forEach(b => b.onclick = async () => {
       const id = b.closest(".note").dataset.id, n = N.get().items.find(x => x.id === id), c = b.dataset.c; if (!n) return;
       if (c === "copy") say(await copy(n.t) ? t.copied : t.noCopy);
