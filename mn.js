@@ -634,7 +634,7 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
       <div class="smn-aiq"><input type="text" class="smn-aii" maxlength="120" spellcheck="false" autocomplete="off" placeholder="${esc(tt.aiPh)}" aria-label="${esc(tt.aiPh)}"></div>
       <div class="smn-air" aria-live="polite"></div><div class="smn-wbhint">${esc(tt.aiHint)}</div>
       <div class="smn-aik" hidden><b>${esc(tt.aiConnect)}</b><ol><li>${esc(tt.aiStep1)} <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></li><li>${esc(tt.aiStep2)}</li><li>${esc(tt.aiStep3)}</li></ol>
-        <input type="password" class="smn-aikey" placeholder="AIza…" autocomplete="off" spellcheck="false" aria-label="${esc(tt.aiKey)}">
+        <input type="password" class="smn-aikey" placeholder="AIza… / AQ.…" autocomplete="off" spellcheck="false" aria-label="${esc(tt.aiKey)}">
         <div class="smn-row"><button type="button" class="smn-b" data-e="kdel">${esc(tt.aiKeyDel)}</button><button type="button" class="smn-b pri" data-e="ksave">${esc(tt.aiKeySave)}</button></div>
         <div class="smn-aimsg" role="status"></div><small>${esc(tt.aiKeyNote)}</small></div>`;
     const inp = el.querySelector(".smn-aii"), kin = el.querySelector(".smn-aikey"), msg = el.querySelector(".smn-aimsg"); inp.value = ed.q || "";
@@ -648,7 +648,7 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
       if (k === "ok") { clearTimeout(pt); return aiAsk(ed, true) } if (k === "x") return bdCancel();
       if (k === "key") return aiKeyShow(el.querySelector(".smn-aik").hidden);
       if (k === "kdel") { LS("sd_ai_key", null); LS("sd_ai_model", null); kin.value = ""; msg.textContent = ""; return aiKeyShow(true) }
-      if (k === "ksave") { const v = kin.value.trim(); if (!/^[\w-]{20,200}$/.test(v)) { msg.textContent = t().aiBad; return }
+      if (k === "ksave") { const v = kin.value.trim(); if (!/^[\w.~+/=-]{20,300}$/.test(v)) { msg.textContent = t().aiBad; return }
         const old = LS("sd_ai_key"); LS("sd_ai_key", v); b.disabled = true; msg.textContent = t().aiCheck;
         try { await gemini("Haus"); kin.value = ""; msg.textContent = ""; aiKeyShow(false); if (aiNorm(ed.q).length >= 2) aiAsk(ed) }
         catch (x) { if (x.code === "key" || x.code === "err") { if (old) LS("sd_ai_key", old); else LS("sd_ai_key", null) }
