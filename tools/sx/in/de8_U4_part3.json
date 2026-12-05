@@ -1,0 +1,35 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de8_U4_part3_0",
+   "s": "Wem gehört er?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U4_part3_1",
+   "s": "Der Kuli ist blau.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U4_part3_2",
+   "s": "Das ist kein Kuli.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U4_part3_3",
+   "s": "Das sind keine Bücher.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U4_part3_4",
+   "s": "Die Tasche ist nicht teuer.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U4_part3_5",
+   "s": "Was ist das?",
+   "src": "part3.html"
+  }
+ ]
+}
