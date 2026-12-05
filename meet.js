@@ -46,9 +46,9 @@
       join: "Увійти в урок", note: "Браузер запитає дозвіл на камеру й мікрофон — натисни «Дозволити».",
       teacher: "Викладач", student: "Учень", you: "Ви",
       waitS: "Чекаємо на викладача…", waitT: "Чекаємо на учня…", connecting: "З'єднуємо…", lost: "Зв'язок перервався — відновлюємо…",
-      noSrv: "Немає зв'язку із сервером — перевір інтернет", weak: "Слабкий зв'язок", camOff: "Камеру вимкнено",
+      noSrv: "Немає зв'язку із сервером — перевір інтернет", weak: "Слабкий зв'язок", camOff: "Камеру вимкнено", weakMe: "У вас слабкий інтернет", weakMe2: "У вас слабкий інтернет · лише звук", weakS: "Слабкий зв'язок з боку учня", weakT: "Слабкий зв'язок з боку викладача", paused: "Відео на паузі — слабкий інтернет, звук іде",
       busy: "Ця кімната вже відкрита в іншій вкладці чи на іншому пристрої. Закрийте її там і спробуйте ще.",
-      mic: "Мікрофон", cam: "Камера", flip: "Інша камера", size: "Розмір вікна", mini: "Згорнути", q: "Якість зображення", qEco: "Економ", qStd: "Звичайна", qHd: "HD", qHow: "Одна на двох: змінюється і у вас, і у співрозмовника.",
+      mic: "Мікрофон", cam: "Камера", flip: "Інша камера", size: "Розмір вікна", mini: "Згорнути", q: "Якість зображення", qEco: "Економ", qStd: "Звичайна", qHd: "HD", qHow: "Одна на двох: змінюється і у вас, і у співрозмовника. Якщо інтернет не встигає, якість знижується сама (↓) і повертається, коли зв'язок покращиться; звук завжди важливіший за відео.", qSend: "Відправляю", qAuto: "авто ↓{n}", qPause: "відео на паузі", pronT: "Звук", pron: "🗣 Режим вимови: без шумозаглушення — чути ü, ö, ch, s/z як є", pronHow: "Вмикається у вас і в учня. Краще в тихій кімнаті: фоновий шум теж буде чути.", pronOn: "Викладач увімкнув режим вимови", pronOff: "Режим вимови вимкнено",
       dev: "Камера, мікрофон, вигляд", spk: "Динамік", lvl: "Скажіть щось — смужка має рухатися.", micMuted: "Мікрофон вимкнено кнопкою внизу.", testSnd: "🔊 Перевірити звук",
       view: "Вигляд", split: "Два вікна поруч: викладач ліворуч, учень праворуч", short: "Низьке вікно", mnN: "📌 Помітки й дошка з уроку: {n}", mnAccHow: "Збережіть їх у свій профіль — вони будуть на цьому уроці й у «Нотатках» на будь-якому пристрої.", mnFileHow: "Збережіть їх на комп'ютер, щоб не загубити: зараз вони є тільки в цьому браузері.", mnAcc: "💾 Зберегти в профіль", mnFile: "⬇ Зберегти на комп'ютер", mnOr: "Є акаунт на сайті?", mnLogin: "Увійти", mnOkAcc: "✓ Збережено в профілі: відкриєш урок — усе на своїх місцях; і в «Нотатках»", mnOkFile: "✓ Файл збережено", mnErr: "Не вдалося зберегти — спробуйте ще раз", mnAsk: "Зберегти помітки з уроку, перш ніж закрити?", mnSaveClose: "Зберегти й закрити", mnNoClose: "Закрити без збереження", mnPill: "📌 Зберегти помітки з уроку", mnWait: "Зберігаю…", side: "Обабіч вправи: викладач ліворуч, учень праворуч — текст не закривають", sideNo: "Замало місця, щоб вікна стали обабіч тексту, — вигляд звичайний", fold: "Згорнути кнопки", unfold: "Розгорнути кнопки", pgFold: "Згорнути", pgOpen: "Розгорнути", devN: "Пристрій {n}", noDev: "Не знайдено",
       qGet: "Отримую", qFps: "к/с", qKb: "кбіт/с", qRtt: "затримка", qMs: "мс", qDirect: "напряму", qRelay: "через сервер-посередник", qWeak: "Зв'язок слабкий — спробуйте «Економ».", qWait: "Ще немає з'єднання.", qSet: "Якість: {q}", end: "Завершити урок",
@@ -82,9 +82,9 @@
       join: "Войти в урок", note: "Браузер спросит разрешение на камеру и микрофон — нажми «Разрешить».",
       teacher: "Преподаватель", student: "Ученик", you: "Вы",
       waitS: "Ждём преподавателя…", waitT: "Ждём ученика…", connecting: "Соединяем…", lost: "Связь прервалась — восстанавливаем…",
-      noSrv: "Нет связи с сервером — проверь интернет", weak: "Слабая связь", camOff: "Камера выключена",
+      noSrv: "Нет связи с сервером — проверь интернет", weak: "Слабая связь", camOff: "Камера выключена", weakMe: "У вас слабый интернет", weakMe2: "У вас слабый интернет · только звук", weakS: "Слабая связь со стороны ученика", weakT: "Слабая связь со стороны преподавателя", paused: "Видео на паузе — слабый интернет, звук идёт",
       busy: "Эта комната уже открыта в другой вкладке или на другом устройстве. Закройте её там и попробуйте ещё раз.",
-      mic: "Микрофон", cam: "Камера", flip: "Другая камера", size: "Размер окна", mini: "Свернуть", q: "Качество изображения", qEco: "Эконом", qStd: "Обычное", qHd: "HD", qHow: "Одно на двоих: меняется и у вас, и у собеседника.",
+      mic: "Микрофон", cam: "Камера", flip: "Другая камера", size: "Размер окна", mini: "Свернуть", q: "Качество изображения", qEco: "Эконом", qStd: "Обычное", qHd: "HD", qHow: "Одно на двоих: меняется и у вас, и у собеседника. Если интернет не успевает, качество снижается само (↓) и возвращается, когда связь улучшится; звук всегда важнее видео.", qSend: "Отправляю", qAuto: "авто ↓{n}", qPause: "видео на паузе", pronT: "Звук", pron: "🗣 Режим произношения: без шумоподавления — слышно ü, ö, ch, s/z как есть", pronHow: "Включается у вас и у ученика. Лучше в тихой комнате: фоновый шум тоже будет слышен.", pronOn: "Преподаватель включил режим произношения", pronOff: "Режим произношения выключен",
       dev: "Камера, микрофон, вид", spk: "Динамик", lvl: "Скажите что-нибудь — полоска должна двигаться.", micMuted: "Микрофон выключен кнопкой внизу.", testSnd: "🔊 Проверить звук",
       view: "Вид", split: "Два окна рядом: преподаватель слева, ученик справа", short: "Низкое окно", mnN: "📌 Пометки и доска с урока: {n}", mnAccHow: "Сохраните их в свой профиль — они будут на этом уроке и в «Заметках» на любом устройстве.", mnFileHow: "Сохраните их на компьютер, чтобы не потерять: сейчас они есть только в этом браузере.", mnAcc: "💾 Сохранить в профиль", mnFile: "⬇ Сохранить на компьютер", mnOr: "Есть аккаунт на сайте?", mnLogin: "Войти", mnOkAcc: "✓ Сохранено в профиле: откроешь урок — всё на своих местах; и в «Заметках»", mnOkFile: "✓ Файл сохранён", mnErr: "Не удалось сохранить — попробуйте ещё раз", mnAsk: "Сохранить пометки с урока, прежде чем закрыть?", mnSaveClose: "Сохранить и закрыть", mnNoClose: "Закрыть без сохранения", mnPill: "📌 Сохранить пометки с урока", mnWait: "Сохраняю…", side: "По бокам упражнения: преподаватель слева, ученик справа — текст не закрывают", sideNo: "Мало места, чтобы окна встали по бокам текста, — вид обычный", fold: "Свернуть кнопки", unfold: "Развернуть кнопки", pgFold: "Свернуть", pgOpen: "Развернуть", devN: "Устройство {n}", noDev: "Не найдено",
       qGet: "Получаю", qFps: "к/с", qKb: "кбит/с", qRtt: "задержка", qMs: "мс", qDirect: "напрямую", qRelay: "через сервер-посредник", qWeak: "Связь слабая — попробуйте «Эконом».", qWait: "Ещё нет соединения.", qSet: "Качество: {q}", end: "Завершить урок",
@@ -527,7 +527,11 @@
   const VID = f => { const L = QL[qNow()], id = LS("sd_meet_camid");   // выбранная в ⚙ камера (sd_meet_camid) — по deviceId, иначе по стороне (передняя/задняя)
     return Object.assign(id && f === "user" ? { deviceId: { ideal: id } } : { facingMode: f }, { width: { ideal: L.w }, height: { ideal: L.h }, frameRate: { ideal: L.fps, max: Math.max(L.fps, 24) } }) };
   const AUD0 = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
-  const AUDc = () => { const id = LS("sd_meet_micid"); return id ? Object.assign({ deviceId: { ideal: id } }, AUD0) : AUD0 };   // выбранный в ⚙ микрофон
+  /* 🗣 режим произношения (05.12): шумоподавление и автоусиление «съедают» шипящие и фрикативные (s/z, sch, ch, f/v) и сглаживают ü/ö —
+     для урока языка их выключаем (эхоподавление остаётся). Включает преподаватель в ⚙, у ученика включается по каналу данных ({t:"pron"}). */
+  const AUDP = { echoCancellation: true, noiseSuppression: false, autoGainControl: false };
+  const AUDx = () => S.pron ? AUDP : AUD0;
+  const AUDc = () => { const id = LS("sd_meet_micid"); return id ? Object.assign({ deviceId: { ideal: id } }, AUDx()) : AUDx() };   // выбранный в ⚙ микрофон
   async function getMedia() {
     try { return await navigator.mediaDevices.getUserMedia({ audio: AUDc(), video: VID(S.facing) }) }
     catch (e) {
@@ -585,6 +589,7 @@
   /* ---------- вход в звонок ---------- */
   async function join() {
     S.ended = false; S.busyN = 0; S.two = S.role === "t" && twoGet(S.code); S.B = null; S.rel = {}; S.mate = null;
+    S.pron = S.role === "t" && LS("sd_meet_pron") === "1"; S.rPz = false;   // 🗣 режим произношения: у преподавателя — как в прошлый раз, ученику его включит преподаватель
     try { S.local = await getMedia() }
     catch (e) {
       const deny = e && (e.name === "NotAllowedError" || e.name === "SecurityError");
@@ -712,13 +717,50 @@
     }, 1000);
     setTimeout(() => capBitrate(c), 3000);
   }
-  function capBitrate(c) {                                           // потолок видео по выбранному качеству (обычное — 700 кбит/с: телефону на мобильном интернете хватает)
-    try { const s = c.peerConnection.getSenders().find(x => x.track && x.track.kind === "video"); if (!s) return; const L = QL[qNow()];
-      const p = s.getParameters(); if (!p.encodings || !p.encodings.length) p.encodings = [{}]; p.encodings[0].maxBitrate = L.br; p.encodings[0].maxFramerate = L.fps; s.setParameters(p).catch(() => { }) } catch (e) { }
+  /* Автоподстройка (05.12): у каждого исходящего звонка свой уровень c._ad.lv — по тому, как его принимает собеседник (remote-inbound-rtp:
+     потери, задержка; оценка канала availableOutgoingBitrate). Потолок — выбранное качество; 0 — полностью, 1–3 — меньше бит/с, размер и кадры,
+     4 — видео на паузе, звук идёт. Вниз — после 2 плохих замеров подряд (4 с), вверх — после 10 хороших (20 с). Так слабый интернет одного
+     собеседника не портит звонок остальным, а звук не рвётся. Звук всегда с высоким приоритетом. Пересылка видео между учениками — не выше «Эконома». */
+  const AD = [{ b: 1, s: 1, f: 1 }, { b: .6, s: 1, f: 1 }, { b: .35, s: 1.5, f: .8 }, { b: .18, s: 2, f: .6 }, { b: 0, s: 2, f: .6 }];
+  const isRel = c => !!(c && c._src);
+  const ceilOf = c => isRel(c) ? QL.eco : QL[qNow()];
+  function scaleFor(tr, L, k) {                                      // во сколько раз уменьшить кадр: к высоте L.h / k, но не ниже 120 строк
+    let h = 0; try { h = (tr.getSettings() || {}).height || 0 } catch (e) { }
+    if (!h) return 1; return Math.max(1, +(h / Math.max(120, L.h / k)).toFixed(2));
   }
+  function capBitrate(c) {
+    try { const pc = c.peerConnection; if (!pc) return; const L = ceilOf(c), lv = AD[Math.min((c._ad && c._ad.lv) || 0, AD.length - 1)];
+      pc.getSenders().forEach(s => { if (!s.track) return; const p = s.getParameters(); if (!p.encodings || !p.encodings.length) p.encodings = [{}]; const e = p.encodings[0];
+        if (s.track.kind === "audio") { e.priority = "high"; e.networkPriority = "high"; if (S.pron) e.maxBitrate = 64000; else delete e.maxBitrate }
+        else if (!lv.b) e.active = false;
+        else { e.active = true; e.maxBitrate = Math.max(100000, Math.round(L.br * lv.b)); e.maxFramerate = Math.max(8, Math.round(L.fps * lv.f)); e.scaleResolutionDownBy = scaleFor(s.track, L, lv.s) }
+        s.setParameters(p).catch(() => { }) }) } catch (e) { }
+  }
+  const outCalls = () => [S.call, S.B && S.B.call, S.rel && S.rel.a, S.rel && S.rel.b].filter(c => c && c.peerConnection && S.local);
+  const okState = pc => /^(connected|completed)$/.test(pc.connectionState || pc.iceConnectionState || "");
+  async function adaptOne(c) {
+    const pc = c.peerConnection; if (!okState(pc)) return; let r; try { r = await pc.getStats() } catch (e) { return }
+    const ad = c._ad || (c._ad = { lv: 0, bad: 0, good: 0, t0: Date.now() });
+    let fl = -1, rtt = 0, aob = 0, selId = "";
+    r.forEach(x => { if (x.type === "remote-inbound-rtp") { if (x.fractionLost != null) fl = Math.max(fl, x.fractionLost); if (x.roundTripTime) rtt = Math.max(rtt, x.roundTripTime) }
+      if (x.type === "transport" && x.selectedCandidatePairId) selId = x.selectedCandidatePairId });
+    r.forEach(x => { if (x.type === "candidate-pair" && ((selId && x.id === selId) || (!selId && x.nominated && x.state === "succeeded"))) { aob = x.availableOutgoingBitrate || 0; if (!rtt && x.currentRoundTripTime) rtt = x.currentRoundTripTime } });
+    ad.fl = fl; ad.rtt = rtt;
+    if (Date.now() - ad.t0 < 15000 || fl < 0) return;                // первые 15 с канал только разгоняется
+    const want = Math.round(ceilOf(c).br * AD[Math.min(ad.lv, 3)].b);
+    const bad = fl > .05 || rtt > .45 || (ad.lv < 4 && aob > 0 && aob < want * .5), good = fl < .02 && rtt < .3;
+    const was = ad.lv;
+    if (bad) { ad.good = 0; ad.bad++; if ((ad.lv < 3 && ad.bad >= 2) || (ad.lv === 3 && ad.bad >= 5)) { ad.lv++; ad.bad = 0 } }
+    else if (good) { ad.bad = 0; ad.good++; if (ad.lv > 0 && ad.good >= 10) { ad.lv--; ad.good = 0 } }
+    else { ad.bad = 0; ad.good = 0 }
+    if (ad.lv !== was) { capBitrate(c); qUpd(); if ((ad.lv === 4) !== (was === 4) && !isRel(c)) sendState() }
+  }
+  setInterval(() => { if (!S.ended) outCalls().forEach(adaptOne) }, 2000);
+  const lvOf = c => (c && c._ad && c._ad.lv) || 0;
+  const myLv = () => Math.max(lvOf(S.call), lvOf(S.B && S.B.call));
   /* ---------- 👥 второй ученик и пересылка видео между учениками (05.12) ---------- */
   const sendersOf = f => [S.call, S.B && S.B.call].filter(c => c && c.peerConnection).map(c => c.peerConnection.getSenders().find(f)).filter(Boolean);   // свои камера и микрофон — во всех звонках с учениками
-  const capAll = () => [S.call, S.B && S.B.call].forEach(c => { if (c && c.peerConnection) capBitrate(c) });
+  const capAll = () => outCalls().forEach(capBitrate);
   function twoShow(stream) {                                         // маленькое окно в углу: у преподавателя — ученик 2, у ученика — другой ученик
     const w = $(".mt-two"); if (!w) return; const v = w.querySelector("video");
     if (!stream) { w.hidden = true; v.srcObject = null; return }
@@ -754,7 +796,7 @@
     const B = S.B; if (!m || typeof m !== "object" || !B) return;
     if (m.t === "chal") return signChal(String(m.n || "").slice(0, 64), 0, B);
     if (m.t === "st") { B.rMic = m.mic !== false; B.rCam = m.cam !== false; tag2Upd() }
-    else if (m.t === "qreq") sendTo(B.conn, { t: "q", q: qNow() });
+    else if (m.t === "qreq") { sendTo(B.conn, { t: "q", q: qNow() }); if (S.pron) sendTo(B.conn, { t: "pron", on: true }) }
     else if (m.t === "hl" || m.t === "hlx" || m.t === "mn") {         // мелок и пометки — себе и первому ученику
       sendTo(S.conn, m);
       if (m.t === "hl") hlRecv(m.h);
@@ -815,10 +857,10 @@
     capAll();
   }
   function qUpd() {
-    const d = $(".mt-dock"); if (!d) return; const b = d.querySelector('[data-a="q"]'); if (b) b.textContent = QL[qNow()].b;
+    const d = $(".mt-dock"); if (!d) return; const b = d.querySelector('[data-a="q"]'); if (b) b.textContent = QL[qNow()].b + (myLv() ? "↓" : "");
     d.querySelectorAll(".mt-qm [data-q]").forEach(x => x.classList.toggle("on", x.dataset.q === S.q));
   }
-  let qPrev = null;
+  let qPrev = null, qPrevO = null;
   async function qStats() {                                          // что реально приходит: размер, кадры, скорость, задержка, путь
     const el = $(".mt-qs"); if (!el || el.closest("[hidden]")) return;
     const pc = S.call && S.call.peerConnection;
@@ -837,6 +879,10 @@
       qPrev = { id: inb.id, at: now, bytes: inb.bytesReceived || 0, lost: inb.packetsLost || 0, recv: inb.packetsReceived || 0, loss };
       lines.push(`${t("qGet")}: ${inb.frameWidth || "?"}×${inb.frameHeight || "?"} · ${Math.round(inb.framesPerSecond || 0)} ${t("qFps")}${kb > 0 ? ` · ${kb} ${t("qKb")}` : ""}`);
     }
+    let outb = null; r.forEach(x => { if (x.type === "outbound-rtp" && (x.kind || x.mediaType) === "video") outb = x });
+    if (outb) { let kb = 0; if (qPrevO && qPrevO.id === outb.id && now > qPrevO.at) kb = Math.round((outb.bytesSent - qPrevO.bytes) * 8 / (now - qPrevO.at));
+      qPrevO = { id: outb.id, at: now, bytes: outb.bytesSent || 0 }; const lv = lvOf(S.call);
+      lines.push(`${t("qSend")}: ${lv >= 4 ? t("qPause") : `${outb.frameWidth || "?"}×${outb.frameHeight || "?"} · ${Math.round(outb.framesPerSecond || 0)} ${t("qFps")}${kb > 0 ? ` · ${kb} ${t("qKb")}` : ""}`}${lv ? ` · ${t("qAuto").replace("{n}", lv)}` : ""}`) }
     let rtt = 0;
     if (pair) { rtt = Math.round((pair.currentRoundTripTime || 0) * 1000); const lc = cands[pair.localCandidateId] || {}, rc = cands[pair.remoteCandidateId] || {};
       lines.push(`${rtt ? `${t("qRtt")} ${rtt} ${t("qMs")} · ` : ""}${lc.candidateType === "relay" || rc.candidateType === "relay" ? t("qRelay") : t("qDirect")}`) }
@@ -889,7 +935,7 @@
     if (S.conn) { const d = S.conn; S.conn = null; try { d.close() } catch (e) { } }
     clearInterval(S.watchT); live(false); const v = $(".mt-rem video"); if (v) v.srcObject = null;
     if (S.role === "s") { S.verified = false; S.chal = ""; clearTimeout(S.verT); sendOn(false) }
-    S.rCam = true; S.rMic = true; tagUpd(); relayUpd(); mateOff();
+    S.rCam = true; S.rMic = true; S.rPz = false; tagUpd(); relayUpd(); mateOff();
     status(S.role === "s" ? "lost" : "waitT"); if (S.role === "t") warn("");
     if (S.role === "s") { clearTimeout(S.dialT); S.dialT = setTimeout(dial, 1500) }
   }
@@ -908,15 +954,17 @@
   }
   function sendTo(d, m) { try { if (d && d.open) d.send(m) } catch (e) { } }
   function send(m) { sendTo(S.conn, m); if (S.role === "t" && S.B) sendTo(S.B.conn, m) }        // преподаватель говорит сразу обоим ученикам
-  const sendState = () => send({ t: "st", mic: S.mic, cam: S.cam });
+  const sendState = () => { sendTo(S.conn, { t: "st", mic: S.mic, cam: S.cam, pz: lvOf(S.call) >= 4 });       // pz — моё видео на паузе (слабый интернет)
+    if (S.role === "t" && S.B) sendTo(S.B.conn, { t: "st", mic: S.mic, cam: S.cam, pz: lvOf(S.B.call) >= 4 }) };
   function onMsg(m) {
     if (!m || typeof m !== "object") return;
     if (m.t === "chal" && S.role === "t") return signChal(String(m.n || "").slice(0, 64));
     if (m.t === "sig") return checkSig(m);
     if (S.role === "s" && !S.verified && m.t !== "deny" && m.t !== "bye") return;      // пока не проверили — ничего не слушаем
-    if (m.t === "st") { S.rMic = m.mic !== false; S.rCam = m.cam !== false; tagUpd() }
+    if (m.t === "st") { S.rMic = m.mic !== false; S.rCam = m.cam !== false; S.rPz = !!m.pz; tagUpd() }
     else if (m.t === "q") { if (QL[m.q] && m.q !== qNow()) { applyQ(m.q, false); toast(t("qSet").replace("{q}", QN(m.q))) } }
-    else if (m.t === "qreq" && S.role === "t") send({ t: "q", q: qNow() })
+    else if (m.t === "qreq" && S.role === "t") { send({ t: "q", q: qNow() }); if (S.pron) send({ t: "pron", on: true }) }
+    else if (m.t === "pron" && S.role === "s") { if (!!m.on !== !!S.pron) { pronApply(!!m.on); toast(t(m.on ? "pronOn" : "pronOff")) } }
     else if (m.t === "pg" && S.role === "t") { S.sPage = { u: String(m.u || ""), ti: String(m.ti || "").slice(0, 120), pos: m.pos || null }; pgUpd() }
     else if (m.t === "pos" && S.role === "t") { if (S.sPage && m.u) { S.sPage.u = String(m.u); S.sPage.pos = m.pos || null } }
     else if (m.t === "go" && S.role === "s") { const x = okPath(m.u); if (x) { goPos(x.pathname + x.search + x.hash, m.pos, true); if (!m.lead) toast(t("opened")) } }
@@ -993,7 +1041,7 @@
     else if (a === "mini") { $(".mt-dock").classList.add("mini"); sizeUpd(); place() }
     else if (a === "fold") { const d = $(".mt-dock"), f = !d.classList.contains("fbar"); d.classList.toggle("fbar", f); LS("sd_meet_fbar", f ? "1" : "0"); foldUpd(); place() }
     else if (a === "pgfold") { const e = $(".mt-pg"); if (!e) return; const f = !e.classList.contains("fold"); e.classList.toggle("fold", f); LS("sd_meet_fpg", f ? "1" : "0"); place() }
-    else if (a === "q") { const m = $(".mt-qm"); m.hidden = !m.hidden; qPrev = null; qUpd(); qStats(); place() }
+    else if (a === "q") { const m = $(".mt-qm"); m.hidden = !m.hidden; qPrev = null; qPrevO = null; qUpd(); qStats(); place() }
     else if (a === "dev") dvToggle();
     else if (a === "end") hangup();
     else if (a === "link") copyLink(S.code);
@@ -1003,7 +1051,7 @@
   }
   /* ---------- ⚙ камера, микрофон, динамик, вид ---------- */
   let dvMeter = null;
-  function dvStop() { if (dvMeter) { cancelAnimationFrame(dvMeter.raf); try { dvMeter.ctx.close() } catch (e) { } dvMeter = null } }
+  function dvStop() { if (dvMeter) { cancelAnimationFrame(dvMeter.raf); try { dvMeter.ctx.close() } catch (e) { } try { dvMeter.tr && dvMeter.tr.stop() } catch (e) { } dvMeter = null } }   // копию дорожки — тоже остановить: иначе микрофон остаётся занят старыми настройками
   function dvToggle() { const m = $(".mt-dv"); if (!m) return; if (!m.hidden) { m.hidden = true; dvStop(); return place() } m.hidden = false; dvDraw() }
   async function dvDraw() {
     const m = $(".mt-dv"); if (!m || m.hidden) return; dvStop();
@@ -1023,9 +1071,11 @@
       <b class="mt-dvv">${esc(t("view"))}</b>
       <label class="mt-dvc"><input type="checkbox" data-d="split"${LS("sd_meet_split") === "1" ? " checked" : ""}> ${esc(t("split"))}</label>
       ${PHONE() ? "" : `<label class="mt-dvc"><input type="checkbox" data-d="side"${LS("sd_meet_side") === "1" ? " checked" : ""}> ${esc(t("side"))}</label>`}
-      <label class="mt-dvc"><input type="checkbox" data-d="short"${LS("sd_meet_short") === "1" ? " checked" : ""}> ${esc(t("short"))}</label>`;
+      <label class="mt-dvc"><input type="checkbox" data-d="short"${LS("sd_meet_short") === "1" ? " checked" : ""}> ${esc(t("short"))}</label>
+      ${S.role === "t" ? `<b class="mt-dvv">${esc(t("pronT"))}</b><label class="mt-dvc"><input type="checkbox" data-d="pron"${S.pron ? " checked" : ""}> ${esc(t("pron"))}</label><small class="mt-lvh">${esc(t("pronHow"))}</small>` : ""}`;
     m.onchange = e => { const x = e.target, k = x.dataset.d;
       if (k === "mic") swapMic(x.value); else if (k === "cam") swapCam(x.value);
+      else if (k === "pron") { LS("sd_meet_pron", x.checked ? "1" : "0"); pronApply(x.checked); send({ t: "pron", on: x.checked }) }
       else if (k === "spk") { LS("sd_meet_spk", x.value); document.querySelectorAll(".mt-rem video").forEach(rv => { if (rv.setSinkId && !rv.muted) rv.setSinkId(x.value).catch(() => { }) }) }
       else if (k === "split" || k === "short" || k === "side") { LS("sd_meet_" + k, x.checked ? "1" : "0"); if (k !== "side") $(".mt-dock").classList.toggle(k, x.checked);
         const other = { split: "side", side: "split" }[k];                 // «два окна рядом» и «по бокам упражнения» — что-то одно
@@ -1036,8 +1086,8 @@
   }
   function meter(at) {                                                 // уровень микрофона — со своей копии дорожки (даже когда звук собеседнику ещё не идёт)
     const bar = $(".mt-lvl i"); if (!bar || !at || !window.AudioContext) return;
-    try { const ctx = new AudioContext(), src = ctx.createMediaStreamSource(new MediaStream([at.clone()])), an = ctx.createAnalyser(); an.fftSize = 512; src.connect(an);
-      const buf = new Uint8Array(an.fftSize); dvMeter = { ctx, raf: 0 };
+    try { const tr = at.clone(), ctx = new AudioContext(), src = ctx.createMediaStreamSource(new MediaStream([tr])), an = ctx.createAnalyser(); an.fftSize = 512; src.connect(an);
+      const buf = new Uint8Array(an.fftSize); dvMeter = { ctx, raf: 0, tr };
       const tick = () => { if (!dvMeter) return; an.getByteTimeDomainData(buf); let pk = 0; for (const b of buf) pk = Math.max(pk, Math.abs(b - 128));
         bar.style.width = Math.min(100, Math.round(pk / 128 * 160)) + "%"; bar.classList.toggle("on", S.mic); dvMeter.raf = requestAnimationFrame(tick) };
       tick() } catch (e) { }
@@ -1048,12 +1098,18 @@
       o.start(); g.gain.setValueAtTime(.15, ctx.currentTime); g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + .6); o.stop(ctx.currentTime + .65);
       setTimeout(() => ctx.close(), 900) } catch (e) { }
   }
-  async function swapMic(id) {
-    let ns; try { ns = await navigator.mediaDevices.getUserMedia({ audio: Object.assign({ deviceId: { exact: id } }, AUD0) }) } catch (e) { return toast(t("noCamMic")) }
-    const nt = ns.getAudioTracks()[0], old = S.local.getAudioTracks()[0]; if (!nt) return; nt.enabled = S.mic && canSend(); LS("sd_meet_micid", id);
+  async function pronApply(on) {                                      // 🗣 тот же микрофон заново — с шумоподавлением или без
+    S.pron = !!on; const old = S.local && S.local.getAudioTracks()[0]; if (!old) return;
+    let id = ""; try { id = (old.getSettings() || {}).deviceId || "" } catch (e) { }
+    await swapMic(id, true);
+  }
+  async function swapMic(id, same) {                                 // same — тот же микрофон с другой обработкой: Chrome не откроет его второй раз
+    if (same) { dvStop(); const o = S.local && S.local.getAudioTracks()[0]; if (o) o.stop() }   // с другими настройками, пока занят старой дорожкой
+    let ns; try { ns = await navigator.mediaDevices.getUserMedia({ audio: id ? Object.assign({ deviceId: { exact: id } }, AUDx()) : AUDx() }) } catch (e) { return toast(t("noCamMic")) }
+    const nt = ns.getAudioTracks()[0], old = S.local.getAudioTracks()[0]; if (!nt) return; nt.enabled = S.mic && canSend(); if (id) LS("sd_meet_micid", id);
     if (old) { S.local.removeTrack(old); old.stop() } S.local.addTrack(nt);
     try { for (const snd of sendersOf(x => x.track === old || (x.track && x.track.kind === "audio"))) await snd.replaceTrack(nt).catch(() => { }) } catch (e) { }
-    btnUpd(); dvDraw();
+    capAll(); btnUpd(); dvDraw();
   }
   async function swapCam(id) {
     LS("sd_meet_camid", id); S.facing = "user";
@@ -1104,8 +1160,8 @@
   function tagUpd() {
     const d = $(".mt-dock"); if (!d) return; const T_ = S.role === "t";
     d.querySelector(".mt-tag").textContent = (T_ ? t("student") : t("teacher") + (S.verified ? " ✓" : "")) + (S.rMic ? "" : " 🔇");
-    d.querySelector(".mt-ph").hidden = S.live && S.rCam && canSend();
-    const stx = d.querySelector(".mt-stx"); if (S.live && !S.rCam) { stx.textContent = t("camOff"); d.querySelector(".mt-spin").hidden = true }
+    d.querySelector(".mt-ph").hidden = S.live && S.rCam && !S.rPz && canSend();
+    const stx = d.querySelector(".mt-stx"); if (S.live && (!S.rCam || S.rPz)) { stx.textContent = t(S.rCam ? "paused" : "camOff"); d.querySelector(".mt-spin").hidden = true }
   }
   let stKey = "";
   function status(k) {
@@ -1208,15 +1264,20 @@
   }
 
   /* ---------- качество связи ---------- */
+  /* Надпись о слабой связи (05.12): «у вас» — когда собеседник плохо принимает моё (своя автоподстройка опустилась на 2+ ступени или потери > 8 %),
+     «со стороны ученика / преподавателя» — когда плохо приходит ко мне. Появляется после 2 плохих замеров подряд (6 с), исчезает после 2 хороших. */
   function statsOn() {
-    clearInterval(S.statT); let prev = null;
+    clearInterval(S.statT); let prev = null, badN = 0, okN = 0;
     S.statT = setInterval(async () => {
-      const pc = S.call && S.call.peerConnection; if (!pc || !S.live) return;
+      const c = S.call, pc = c && c.peerConnection; if (!pc || !S.live) return;
       try { const rep = await pc.getStats(); let rtt = 0, lostN = 0, recv = 0;
         rep.forEach(s => { if (s.type === "candidate-pair" && s.state === "succeeded" && s.nominated && s.currentRoundTripTime != null) rtt = s.currentRoundTripTime;
           if (s.type === "inbound-rtp" && !s.isRemote) { lostN += s.packetsLost || 0; recv += s.packetsReceived || 0 } });
         let loss = 0; if (prev) { const dl = lostN - prev.l, dr = recv - prev.r; loss = dl + dr > 0 ? dl / (dl + dr) : 0 } prev = { l: lostN, r: recv };
-        if (S.discAt) return; warn(rtt > .6 || loss > .08 ? t("weak") : "") } catch (e) { }
+        if (S.discAt) return;
+        const ad = c._ad || {}, outBad = (ad.lv || 0) >= 2 || (ad.fl || 0) > .08, inBad = loss > .08;
+        const msg = (ad.lv || 0) >= 4 ? t("weakMe2") : outBad && !inBad ? t("weakMe") : inBad && !outBad ? t(S.role === "t" ? "weakS" : "weakT") : (outBad || inBad || rtt > .6) ? t("weak") : "";
+        if (msg) { okN = 0; if (++badN >= 2) warn(msg) } else { badN = 0; if (++okN >= 2) warn("") } } catch (e) { }
     }, 3000);
   }
 

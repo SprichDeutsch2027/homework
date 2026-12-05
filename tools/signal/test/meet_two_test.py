@@ -41,6 +41,10 @@ def run(br, two):
         ok(f"{title}: преподаватель по-прежнему видит ученика 1", video_ok(tp))
         ok(f"{title}: ученик 1 видит ученика 2 (через преподавателя)", wait_tile(s1))
         ok(f"{title}: ученик 2 видит ученика 1", wait_tile(s2))
+        time.sleep(4)   # 05.12: пересылка между учениками — не выше «Эконома» (250 кбит/с), звук преподавателя — с высоким приоритетом
+        rb = tp.evaluate("['a', 'b'].map(k => { const c = sdMeet.rel[k], s = c && c.peerConnection && c.peerConnection.getSenders().find(x => x.track && x.track.kind === 'video'); return s ? s.getParameters().encodings[0].maxBitrate || 0 : -1 })")
+        ok(f"{title}: пересылка между учениками — 250 кбит/с ({rb})", rb == [250000, 250000])
+        ok(f"{title}: своё видео ученикам — 700 кбит/с", tp.evaluate("[sdMeet.call, sdMeet.B.call].map(c => c.peerConnection.getSenders().find(x => x.track && x.track.kind === 'video').getParameters().encodings[0].maxBitrate)") == [700000, 700000])
         ok(f"{title}: ученик 2 видит преподавателя", video_ok(s2))
         ok(f"{title}: подпись окошка у ученика — «Другий учень»", "Другий учень" in s1.inner_text(".mt-two .mt-tag2"))
         ok(f"{title}: звук окошка не выключен", s1.evaluate("!document.querySelector('.mt-two video').muted"))
