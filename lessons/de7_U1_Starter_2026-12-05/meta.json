@@ -122,6 +122,8 @@
   }
  ],
  "check": true,
- "nparts": 2,
- "part2": true
+ "nparts": 3,
+ "part2": true,
+ "part3": true,
+ "drill": 3
 }
