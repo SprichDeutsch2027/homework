@@ -163,5 +163,11 @@
  "part2": true,
  "part3": true,
  "drill": 3,
- "hw": "https://sprichdeutsch2027.github.io/homework/en12_U4_A1_2026-12-05.html"
+ "hw": "https://sprichdeutsch2027.github.io/homework/en12_U4_A1_2026-12-05.html",
+ "extra": [
+  {
+   "file": "extra1.html",
+   "title": "Furniture & Furnishing · дополнительные упражнения"
+  }
+ ]
 }
