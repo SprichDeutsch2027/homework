@@ -1,0 +1,163 @@
+{
+ "slug": "en12_U4_A1_2026-12-05",
+ "date": "2026-12-05",
+ "date_h": "05.12.2026",
+ "id": "en12_U4",
+ "level": "A1",
+ "title": "Furniture & Furnishing · lesson 4",
+ "stufe": "A1",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "a table /ˈteɪbəl/",
+   "tr": "стол (обеденный)",
+   "ex": "The table is next to the window.",
+   "ext": "Стол стоит у окна.",
+   "k": "c"
+  },
+  {
+   "w": "a chair /tʃer/",
+   "tr": "стул",
+   "ex": "This chair is very old.",
+   "ext": "Этот стул очень старый.",
+   "k": "c"
+  },
+  {
+   "w": "a bed /bed/",
+   "tr": "кровать",
+   "ex": "My bed is big.",
+   "ext": "Моя кровать большая.",
+   "k": "c"
+  },
+  {
+   "w": "a sofa /ˈsoʊfə/",
+   "tr": "диван",
+   "ex": "We sit on the sofa.",
+   "ext": "Мы сидим на диване.",
+   "k": "c"
+  },
+  {
+   "w": "a desk /desk/",
+   "tr": "письменный стол",
+   "ex": "My laptop is on the desk.",
+   "ext": "Мой ноутбук на письменном столе.",
+   "k": "c"
+  },
+  {
+   "w": "a closet /ˈklɑːzɪt/",
+   "tr": "шкаф (для одежды)",
+   "ex": "My jacket is in the closet.",
+   "ext": "Моя куртка в шкафу.",
+   "k": "c"
+  },
+  {
+   "w": "a picture /ˈpɪktʃər/",
+   "tr": "картина, фото",
+   "ex": "I like this picture.",
+   "ext": "Мне нравится эта картина.",
+   "k": "c"
+  },
+  {
+   "w": "put /pʊt/ (put – put – put)",
+   "tr": "ставить, класть",
+   "ex": "Put the lamp here, please.",
+   "ext": "Поставь лампу сюда, пожалуйста.",
+   "k": "c"
+  },
+  {
+   "w": "move /muːv/",
+   "tr": "передвигать",
+   "ex": "Can you move the chair?",
+   "ext": "Можешь передвинуть стул?",
+   "k": "c"
+  },
+  {
+   "w": "sit on /sɪt ɑːn/ (sit – sat – sat)",
+   "tr": "сидеть на, сесть на",
+   "ex": "Don't sit on the table!",
+   "ext": "Не садись на стол!",
+   "k": "c"
+  },
+  {
+   "w": "used /juːzd/",
+   "tr": "подержанный, б/у",
+   "ex": "It's a used sofa.",
+   "ext": "Это подержанный диван.",
+   "k": "c"
+  },
+  {
+   "w": "hard /hɑːrd/",
+   "tr": "жёсткий, твёрдый",
+   "ex": "This bed is hard.",
+   "ext": "Эта кровать жёсткая.",
+   "k": "c"
+  },
+  {
+   "w": "an armchair /ˈɑːrmtʃer/",
+   "tr": "кресло",
+   "ex": "Grandpa likes his armchair.",
+   "ext": "Дедушка любит своё кресло.",
+   "k": "c"
+  },
+  {
+   "w": "a lamp /læmp/",
+   "tr": "лампа, светильник",
+   "ex": "The lamp is on the desk.",
+   "ext": "Лампа на письменном столе.",
+   "k": "c"
+  },
+  {
+   "w": "a shelf /ʃelf/ (shelf",
+   "f": "shelves)",
+   "tr": "полка",
+   "ex": "The books are on the shelf.",
+   "ext": "Книги на полке.",
+   "k": "c"
+  },
+  {
+   "w": "curtains /ˈkɝːtənz/ (a curtain; обычно мн. ч.)",
+   "tr": "шторы",
+   "ex": "Close the curtains, please.",
+   "ext": "Закрой шторы, пожалуйста.",
+   "k": "s"
+  },
+  {
+   "w": "a mirror /ˈmɪrər/",
+   "tr": "зеркало",
+   "ex": "The mirror is on the door.",
+   "ext": "Зеркало на двери.",
+   "k": "s"
+  },
+  {
+   "w": "comfortable /ˈkʌmftərbəl/",
+   "tr": "удобный",
+   "ex": "This chair is comfortable.",
+   "ext": "Этот стул удобный.",
+   "k": "s"
+  },
+  {
+   "w": "a carpet /ˈkɑːrpɪt/",
+   "tr": "ковёр",
+   "ex": "The carpet is soft.",
+   "ext": "Ковёр мягкий.",
+   "k": "s"
+  },
+  {
+   "w": "a drawer /drɔːr/",
+   "tr": "ящик (стола, комода)",
+   "ex": "My pens are in the drawer.",
+   "ext": "Мои ручки в ящике.",
+   "k": "s"
+  },
+  {
+   "w": "fit /fɪt/ (fit – fit – fit)",
+   "tr": "помещаться, подходить по размеру",
+   "ex": "The bed doesn't fit here.",
+   "ext": "Кровать здесь не помещается.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
