@@ -1,0 +1,126 @@
+{
+ "slug": "de7_U1_Starter_2026-12-05",
+ "date": "2026-12-05",
+ "date_h": "05.12.2026",
+ "id": "de7_U1",
+ "level": "Starter",
+ "title": "Im Café: Getränke bestellen · урок 1",
+ "stufe": "Starter",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "der Kaffee",
+   "f": "die Kaffees",
+   "tr": "кофе",
+   "ex": "Ist der Kaffee gut?",
+   "ext": "Кофе хороший?",
+   "k": "c"
+  },
+  {
+   "w": "der Tee",
+   "f": "die Tees",
+   "tr": "чай",
+   "ex": "Der Tee ist warm.",
+   "ext": "Чай тёплый.",
+   "k": "c"
+  },
+  {
+   "w": "das Wasser",
+   "f": "die Wasser",
+   "tr": "вода",
+   "ex": "Ist das Wasser kalt?",
+   "ext": "Вода холодная?",
+   "k": "c"
+  },
+  {
+   "w": "der Saft",
+   "f": "die Säfte",
+   "tr": "сок",
+   "ex": "Haben Sie Saft?",
+   "ext": "У вас есть сок?",
+   "k": "c"
+  },
+  {
+   "w": "die Milch",
+   "f": "nur Singular",
+   "tr": "молоко",
+   "ex": "Wo ist die Milch?",
+   "ext": "Где молоко?",
+   "k": "c"
+  },
+  {
+   "w": "der Zucker",
+   "f": "nur Singular",
+   "tr": "сахар",
+   "ex": "Der Zucker ist hier.",
+   "ext": "Сахар здесь.",
+   "k": "c"
+  },
+  {
+   "w": "die Tasse",
+   "f": "die Tassen",
+   "tr": "чашка",
+   "ex": "Die Tasse ist klein.",
+   "ext": "Чашка маленькая.",
+   "k": "c"
+  },
+  {
+   "w": "das Glas",
+   "f": "die Gläser",
+   "tr": "стакан",
+   "ex": "Das Glas ist neu.",
+   "ext": "Стакан новый.",
+   "k": "c"
+  },
+  {
+   "w": "trinken",
+   "f": "er trinkt",
+   "tr": "пить",
+   "ex": "Trinken Sie Tee?",
+   "ext": "Вы пьёте чай?",
+   "k": "c"
+  },
+  {
+   "w": "zahlen",
+   "f": "er zahlt",
+   "tr": "платить",
+   "ex": "Zahlen Sie zusammen?",
+   "ext": "Вы платите вместе?",
+   "k": "c"
+  },
+  {
+   "w": "die Rechnung",
+   "f": "die Rechnungen",
+   "tr": "счёт",
+   "ex": "Die Rechnung, bitte.",
+   "ext": "Счёт, пожалуйста.",
+   "k": "s"
+  },
+  {
+   "w": "bestellen",
+   "f": "er bestellt",
+   "tr": "заказывать",
+   "ex": "Bestellen Sie jetzt?",
+   "ext": "Вы сейчас заказываете?",
+   "k": "s"
+  },
+  {
+   "w": "besetzt",
+   "tr": "занят, занято",
+   "ex": "Ist der Platz besetzt?",
+   "ext": "Место занято?",
+   "k": "s"
+  },
+  {
+   "w": "der Kuchen",
+   "f": "die Kuchen",
+   "tr": "пирог, торт",
+   "ex": "Haben Sie Kuchen?",
+   "ext": "У вас есть пирог?",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
