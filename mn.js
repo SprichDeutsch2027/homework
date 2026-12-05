@@ -53,8 +53,9 @@
       n: n => `${n} ${n % 10 === 1 && n % 100 !== 11 ? "помітка" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "помітки" : "поміток"}`,
       head: "📌 Помітки до уроку", part: "Частина", whole: "до всієї вправи", long: "Задовго: до 2000 знаків", fileName: "Помітки", saved: "✓ Файл збережено", sure: "Точно?",
       trEdit: "Виправити переклад", trLbl: "Переклад", trPh: "Переклад — можна виправити", trAuto: "Повернути автоматичний переклад", color: "Колір",
-      bd: "Дошка", bdOpen: "Відкрити дошку ліворуч від вправи", bdClose: "Згорнути дошку", bdPh: "Клацни на дошці — і пиши слова, приклади", bdClear: "🧽 Стерти все", bdClearMine: "🧽 Стерти моє",
-      bdMenu: "🧑‍🏫 Дошка ліворуч", bdNew: "На дошці щось нове", bdHead: "🧑‍🏫 Дошка", bdDel: "Стерти", bdMark: "Маркер", bdEx: "Дошка до вправи" },
+      bd: "Дошка", bdOpen: "Написати на дошці — співрозмовник бачить одразу", bdClose: "Закрити без збереження", bdSave: "Зберегти (Enter)",
+      bdPhT: "Пиши — учень бачить одразу", bdPhS: "Пиши — викладач бачить одразу", bdHint: "Enter — зберегти · Shift+Enter — новий рядок · Esc — закрити",
+      bdWrites: w => `${w} пише…`, bdEdit: "Клацни — змінити, потягни — перенести", bdMenu: "🧑‍🏫 Дошка до вправи", bdHead: "🧑‍🏫 Дошка", bdDel: "Стерти", bdMark: "Маркер", bdEx: "Дошка до вправи" },
     ru: { btn: "Пометки", title: "Пометки на полях", add: "＋ Новая пометка", pick: "Щёлкни там, где писать пометку — у строки или на упражнении (Esc — отмена)", drag: "Потяни, чтобы перенести", plus: "Пометка к этой строке",
       ph: "Пометка… Строки на языке урока переведу сам", save: "Сохранить", cancel: "Отмена", edit: "Изменить", del: "Удалить", more: "＋ Ещё пометка",
       me: "Я", teacher: "Преподаватель", student: "Ученик", hide: "🙈 Скрыть пометки", show: "👁 Показать пометки",
@@ -69,8 +70,9 @@
       n: n => `${n} ${n % 10 === 1 && n % 100 !== 11 ? "пометка" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "пометки" : "пометок"}`,
       head: "📌 Пометки к уроку", part: "Часть", whole: "ко всему упражнению", long: "Слишком длинно: до 2000 знаков", fileName: "Пометки", saved: "✓ Файл сохранён", sure: "Точно?",
       trEdit: "Исправить перевод", trLbl: "Перевод", trPh: "Перевод — можно исправить", trAuto: "Вернуть автоматический перевод", color: "Цвет",
-      bd: "Доска", bdOpen: "Открыть доску слева от упражнения", bdClose: "Свернуть доску", bdPh: "Щёлкни на доске — и пиши слова, примеры", bdClear: "🧽 Стереть всё", bdClearMine: "🧽 Стереть моё",
-      bdMenu: "🧑‍🏫 Доска слева", bdNew: "На доске что-то новое", bdHead: "🧑‍🏫 Доска", bdDel: "Стереть", bdMark: "Маркер", bdEx: "Доска к упражнению" } };
+      bd: "Доска", bdOpen: "Написать на доске — собеседник видит сразу", bdClose: "Закрыть без сохранения", bdSave: "Сохранить (Enter)",
+      bdPhT: "Пиши — ученик видит сразу", bdPhS: "Пиши — преподаватель видит сразу", bdHint: "Enter — сохранить · Shift+Enter — новая строка · Esc — закрыть",
+      bdWrites: w => `${w} пишет…`, bdEdit: "Щёлкни — изменить, потяни — перенести", bdMenu: "🧑‍🏫 Доска к упражнению", bdHead: "🧑‍🏫 Доска", bdDel: "Стереть", bdMark: "Маркер", bdEx: "Доска к упражнению" } };
   const t = () => T[L()] || T.uk;
   const FINE = () => matchMedia("(pointer:fine)").matches;
   const hhmm = ms => { try { return new Date(ms).toLocaleTimeString(L() === "ru" ? "ru-RU" : "uk-UA", { hour: "2-digit", minute: "2-digit" }) } catch (e) { return "" } };
@@ -264,21 +266,11 @@
     return h;
   }
   const active = () => !hidden && !!PG() && (view().length > 0 || !!draft || NET.links.size > 0);
-  function shift() {                                       // місце праворуч: якщо поля мало — сторінка трохи вліво; дошка ліворуч — сторінка вправо
+  function shift() {                                       // місце праворуч: якщо поля мало — сторінка трохи вліво (дошка — поверх вправи, сторінку не зсуває)
     const margin = active() && (view().some(x => !isFree(x.a)) || (draft && !isFree(draft.a)));   // вільні помітки лежать на вправі — сторінку не зсуваємо
     const W = R.clientWidth, P = 940, nat = (W - P) / 2;
     let ml = nat, mr = nat, on = margin && W >= 1000 && nat < 250;
     if (on) { mr = 290; ml = Math.max(14, Math.min(nat, W - P - mr)) }
-    /* 05.12: дошка — завширшки як вправа; якщо ліворуч мало місця — сторінка посувається вправо, а ні — дошка лягає поверх */
-    BD.ov = false; BD.w = 0;
-    if (BD.open && BD.ex) {
-      /* екран навпіл: [28 | дошка | 30 | сторінка (поля 34) | поле приміток]; дошка — завширшки як вправа (вправа = сторінка − 68); сторінка не вужча за 640 */
-      const keepR = margin && W - 24 - 260 >= 1212 ? 260 : 14, avail = W - 24 - keepR;   // поле приміток — лише якщо дошка й вправа все одно рівні (інакше помітки — значками 📌)
-      if (avail >= 1020 && !R.classList.contains("mt-side")) {
-        const pw = Math.max(640, Math.min(968, Math.round((avail + 68) / 2))); BD.w = Math.min(880, avail - pw);
-        ml = BD.w + 24; mr = Math.max(keepR, W - ml - pw); on = true;
-      } else { BD.ov = true; BD.w = Math.max(300, Math.min(880, W - 28, Math.round(BD.ex.getBoundingClientRect().width) || 880)) }
-    }
     if (on) { R.style.setProperty("--mn-ml", ml + "px"); R.style.setProperty("--mn-mr", mr + "px") }
     R.classList.toggle("sd-mn-shift", on);
   }
@@ -286,7 +278,6 @@
   const relayout = () => { cancelAnimationFrame(rT); rT = requestAnimationFrame(() => { layout(); bdPos() }) };
   function render() {
     badge();
-    if (BD.open && !(BD.ex && BD.ex.isConnected)) BD.ex = curEx();
     shift(); bdRender();
     if (!active()) { layer.innerHTML = ""; R.classList.remove("sd-mn-wide"); if (popP) popRefresh(); return }
     const p = PG(), r = p.getBoundingClientRect(), W = R.clientWidth;
@@ -338,140 +329,182 @@
     const tt = t(), lb = tt.btn + (n ? " · " + n : "") + (live ? " · 🟢" : ""); b.title = lb; b.setAttribute("aria-label", lb);
   }
 
-  /* ---------- 🧑‍🏫 Біла дошка ліворуч від вправи (05.12) ----------
-     Згорнута — язичок «Дошка» біля лівого краю поточної вправи, посередині її видимої частини. Розгорнута — біла дошка ліворуч від вправи, заввишки як вправа,
-     завширшки як вправа, якщо є місце (сторінка посувається вправо); на вузькому екрані — поверх вправи. Ручка «‹» — праворуч посередині дошки.
-     У кожної вправи своя дошка: записи — ті самі помітки з w:1 (a — вправа, px/py — місце на дошці в тисячних частках, c — колір маркера),
-     тож зберігаються, з'єднуються з учнем/викладачем і йдуть у файл так само. Шрифт дошки — Shantell (у помітках — Caveat).
-     Клацнути на порожньому місці — новий запис там; Enter — новий рядок; клацнути деінде / Ctrl+Enter — зберегти; Esc — скасувати;
-     свій запис можна перетягти й змінити клацанням; ✕ — стерти (викладач — будь-який). */
+  /* ---------- 🧑‍🏫 Міні-дошка поверх вправи (05.12, v2 — за побажанням викладача) ----------
+     Язичок «Дошка» — біля правого краю поточної вправи. Натиснули — праворуч угорі видимої частини вправи з'являється невелика
+     біла напівпрозора дошка (трохи більша за помітку) поверх вправи; текст сторінки не зсувається. Шрифт — Shantell, невеликий.
+     Поки пишеш, співрозмовник бачить кожну літеру (повідомлення op "live" — не зберігається; серцебиття раз на 5 с, без нього привид зникає за 15 с).
+     Enter — дошка зберігається: запис w:1 (a — вправа + a.x/a.y — місце від її лівого верхнього кута; px/py — те саме в тисячних, для старого mn.js),
+     і лишається на сторінці іграшковою шкільною дошечкою. Без автоперекладу (на відміну від поміток). Shift+Enter — новий рядок, Esc / ✕ — закрити без збереження.
+     Свою дошечку можна перетягти куди завгодно (і до іншої вправи) або клацнути — змінити; ✕ — стерти (викладач — будь-яку).
+     Записи старої великої дошки (px/py без a.x) лягають на те саме місце вправи. */
   const MARK = ["#1C2238", "#1F5FD1", "#D2353F", "#12875A", "#8A3FD1"];
-  const BD = { open: LS("sd_mn_bd") === "1", ex: null, w: 0, ov: false, ed: null, ta: null, drag: null, sure: 0,
-    col: Math.max(0, Math.min(MARK.length - 1, +LS("sd_mn_bdc") || 0)), seen: jp(LS("sd_mn_bds"), {}) };
+  const BW = () => Math.max(220, Math.min(300, R.clientWidth - 24));
+  const BD = { ed: null, el: null, ta: null, drag: null, lT: 0, gh: new Map(), col: Math.max(0, Math.min(MARK.length - 1, +LS("sd_mn_bdc") || 0)) };
   const bdL = document.createElement("div"); bdL.className = "smn-layer smn-bdl";
-  bdL.innerHTML = `<button type="button" class="smn-bdt" aria-expanded="false"><span class="smn-bdtw" aria-hidden="true"></span><span class="smn-bdtl"></span><b></b></button>
-    <section class="smn-bd" hidden><div class="smn-bdbar"><span class="smn-bdmk" role="group"></span><span class="smn-sp"></span><button type="button" class="smn-bdc"></button></div>
-    <div class="smn-bds"><div class="smn-bdph"></div><div class="smn-bdi"></div></div><button type="button" class="smn-bdx">‹</button></section>`;
-  const bTab = bdL.querySelector(".smn-bdt"), bBox = bdL.querySelector(".smn-bd"), bSurf = bdL.querySelector(".smn-bds"), bList = bdL.querySelector(".smn-bdi"), bMk = bdL.querySelector(".smn-bdmk"), bClr = bdL.querySelector(".smn-bdc"), bX = bdL.querySelector(".smn-bdx");
+  bdL.innerHTML = `<button type="button" class="smn-bdt"><span class="smn-bdtw" aria-hidden="true"></span><span class="smn-bdtl"></span></button><div class="smn-wbs"></div>`;
+  const bTab = bdL.querySelector(".smn-bdt"), bWrap = bdL.querySelector(".smn-wbs");
   const EXS = () => { const l = TOP().filter(e => e.classList.contains("ex")); return l.length ? l : TOP().filter(e => e.offsetHeight > 80) };
   function curEx() {                                       // вправа посередині екрана (або найближча до середини)
     const l = EXS(); if (!l.length) return null; const mid = innerHeight * .42; let best = null, bd = 1e9;
     l.forEach(e => { const r = e.getBoundingClientRect(); if (!r.height) return; const d = r.top > mid ? r.top - mid : r.bottom < mid ? mid - r.bottom : 0; if (d < bd) { bd = d; best = e } });
     return best;
   }
-  const bItems = ex => { if (!ex) return []; const tops = TOP(); return bview().filter(x => resolve(x.a, tops) === ex) };
-  const exKey = ex => { const a = ex && anchorOf(ex); return a ? PAGE + "|" + a.i : "" };
+  const exOf = n => { const p = PG(); if (!p || !n || !p.contains(n) || n === p) return null; let x = n; while (x && x.parentElement !== p) x = x.parentElement; return x && TOP().includes(x) ? x : null };
   const canDelB = it => mine(it) || ROLE === "t";
-  function bdSeen(ex) { const k = exKey(ex); if (!k) return; const m = Math.max(0, ...bItems(ex).map(stamp)); if ((BD.seen[k] || 0) < m) { BD.seen[k] = m; const ks = Object.keys(BD.seen); ks.slice(0, Math.max(0, ks.length - 300)).forEach(x => delete BD.seen[x]); LS("sd_mn_bds", JSON.stringify(BD.seen)) } }
-  function bdToggle(on) {
-    if (on === BD.open) return; if (!on) bdSave(); BD.open = on; LS("sd_mn_bd", on ? "1" : null);
-    if (on) { BD.ex = curEx(); bdSeen(BD.ex) }
-    render(); if (on) setTimeout(() => { if (BD.open && !BD.ed && !bItems(BD.ex).length) bSurf.focus({ preventScroll: true }) }, 60);
+  const mkOf = it => MARK[it && it.c != null && it.c < MARK.length ? it.c : 0];
+  const ci = (v, lo, hi) => Math.round(Math.max(lo, Math.min(hi, +v || 0)));
+  /* місце дошечки: a.x/a.y — від лівого верхнього кута вправи; старі записи — px/py у тисячних частках колишньої великої дошки */
+  function bdXY(it) {
+    const el = resolve(it.a); if (!el || !el.isConnected || !el.getClientRects().length) return null; const er = el.getBoundingClientRect();
+    return { el, er, x: it.a.x != null ? it.a.x : (it.px || 0) / 1000 * er.width, y: it.a.y != null ? it.a.y : (it.py || 0) / 1000 * Math.max(er.height, 380) };
+  }
+  function bdSpot(it) {
+    const p = bdXY(it); if (!p) return null; const o = bdL.getBoundingClientRect(), w = BW();
+    return { left: Math.max(4, Math.min(R.scrollWidth - w - 6, p.er.left - o.left + p.x)), top: Math.max(4, p.er.top - o.top + p.y) };
+  }
+  const bdPx = a => { const el = resolve(a), r = el && el.getBoundingClientRect(); if (!r || !r.width) return { px: 0, py: 0 };
+    return { px: ci(a.x / r.width * 1000, 0, 980), py: ci(a.y / Math.max(r.height, 380) * 1000, 0, 980) } };
+  function wbHtml(it, ghost) {
+    const tt = t(), m = !ghost && mine(it), del = !ghost && canDelB(it);
+    return `<div class="smn-wb${ghost ? " ghost" : ""}${m ? " mine" : ""}" data-id="${esc(it.id)}" style="--mk:${mkOf(it)};--tilt:${ghost ? 0 : (tilt(it.id) * .5).toFixed(2)}deg"${m ? ` title="${esc(tt.bdEdit)}"` : ""}>
+      <div class="smn-wbh"><b>${esc(ghost ? tt.bdWrites(whoOf(it)) : whoOf(it))}</b>${ghost ? "" : `<small>${hhmm(it.at)}</small>`}<span class="smn-sp"></span>${del ? `<button type="button" data-b="del" title="${esc(tt.bdDel)}" aria-label="${esc(tt.bdDel)}">✕</button>` : ""}</div>
+      <div class="smn-wbt" lang="${foreign(it.t).length ? TL : ""}">${esc(it.t)}${ghost ? `<i class="smn-caret" aria-hidden="true"></i>` : ""}</div></div>`;
   }
   function bdRender() {
-    const tt = t(), p = PG(); bdL.hidden = !p || !EXS().length; if (bdL.hidden) return;
-    bTab.querySelector(".smn-bdtl").textContent = tt.bd; bTab.title = tt.bdOpen; bTab.setAttribute("aria-label", tt.bdOpen);
-    bX.title = tt.bdClose; bX.setAttribute("aria-label", tt.bdClose); bBox.setAttribute("aria-label", tt.bdEx);
-    bdL.querySelector(".smn-bdph").textContent = tt.bdPh;
-    bMk.setAttribute("aria-label", tt.bdMark);
-    if (!bMk.children.length) bMk.innerHTML = MARK.map((c, i) => `<button type="button" class="smn-mk" data-c="${i}" style="--mk:${c}"></button>`).join("");
-    bMk.querySelectorAll(".smn-mk").forEach(b => { const on = +b.dataset.c === (BD.ed ? BD.ed.c : BD.col); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", tt.bdMark + " " + (+b.dataset.c + 1)) });
-    bTab.hidden = BD.open; bBox.hidden = !BD.open; bTab.setAttribute("aria-expanded", BD.open);
-    const ex = BD.open ? BD.ex : curEx(), its = bItems(ex);
-    if (!BD.open) { const k = exKey(ex), fresh = its.some(x => !mine(x) && stamp(x) > (BD.seen[k] || 0));
-      bTab.querySelector("b").textContent = its.length ? String(its.length) : ""; bTab.classList.toggle("new", fresh); if (fresh) bTab.title = tt.bdNew }
-    else {
-      bdSeen(ex);
-      const myCan = ROLE === "t" ? its.length : its.filter(mine).length;
-      bClr.hidden = !myCan; if (!BD.sure) bClr.textContent = ROLE === "t" ? tt.bdClear : tt.bdClearMine;
-      const edId = BD.ed && BD.ed.id;
-      bList.innerHTML = its.filter(x => x.id !== edId).map(it => `<div class="smn-bi${mine(it) ? " mine" : ""}${canDelB(it) ? " can" : ""}" data-id="${esc(it.id)}" style="left:${it.px / 10}%;top:${it.py / 10}%;--mk:${MARK[it.c != null && it.c < MARK.length ? it.c : 0]};max-width:calc(${100 - it.px / 10}% - 8px)" lang="${foreign(it.t).length ? TL : ""}">${esc(it.t)}${canDelB(it) ? `<button type="button" class="smn-bix" data-b="del" title="${esc(tt.bdDel)}" aria-label="${esc(tt.bdDel)}">✕</button>` : ""}</div>`).join("");
-      bSurf.classList.toggle("empty", !its.length && !BD.ed);
-      bdTa();
-    }
-    bdPos();
+    const tt = t(), p = PG(); bdL.hidden = !p; if (!p) return;
+    bTab.hidden = !EXS().length; bTab.querySelector(".smn-bdtl").textContent = tt.bd; bTab.title = tt.bdOpen; bTab.setAttribute("aria-label", tt.bdOpen);
+    const edId = BD.ed && BD.ed.id, gh = [...BD.gh.values()].filter(g => g.p === PAGE);
+    const its = hidden ? [] : bview().filter(x => x.id !== edId && !BD.gh.has(x.id));
+    if (!BD.drag) bWrap.innerHTML = its.map(it => wbHtml(it)).join("") + gh.map(g => wbHtml(g, true)).join("");
+    bdEd(); bdPos();
   }
   function bdPos() {
-    if (bdL.hidden) return; const o = bdL.getBoundingClientRect();
-    if (!BD.open) {                                        // язичок: біля лівого краю вправи, посередині її видимої частини
-      const ex = curEx(); if (!ex) { bTab.hidden = true; return } bTab.hidden = false;
-      const er = ex.getBoundingClientRect(), top = Math.max(er.top, 64), bot = Math.min(er.bottom, innerHeight - 10);
-      if (bot - top < 40) { bTab.style.opacity = "0"; return } bTab.style.opacity = "";
-      const y = (top + bot) / 2, x = er.left > 70 ? er.left - 54 : 0;
-      Object.assign(bTab.style, { left: x + "px", top: (y - bTab.offsetHeight / 2) + "px" }); bTab.classList.toggle("edge", x === 0);
-      return;
-    }
-    const ex = BD.ex; if (!ex || !ex.isConnected) return; const er = ex.getBoundingClientRect(), w = BD.w || 360, h = Math.max(er.height, 380);
-    const left = BD.ov ? 10 : Math.max(8, er.left - 30 - w);
-    Object.assign(bBox.style, { left: (left - o.left) + "px", top: (er.top - o.top) + "px", width: w + "px", height: h + "px" });
-    bBox.style.setProperty("--bfs", Math.round(Math.max(17, Math.min(30, w / 24))) + "px");
-    bBox.classList.toggle("ov", BD.ov);
+    if (bdL.hidden) return; const W = R.clientWidth;
+    /* язичок: біля правого краю вправи, посередині її видимої частини */
+    const ex = curEx(); bTab.classList.toggle("off", !!BD.ed);
+    if (ex) { const er = ex.getBoundingClientRect(), pr = PG().getBoundingClientRect(), top = Math.max(er.top, 64), bot = Math.min(er.bottom, innerHeight - 10);
+      if (bot - top < 40) bTab.style.opacity = "0";
+      else { bTab.style.opacity = ""; const w = bTab.offsetWidth || 30, x = Math.min(W - w, Math.max(er.right + 2, pr.right - w - 2));
+        Object.assign(bTab.style, { left: x + "px", top: ((top + bot) / 2 - bTab.offsetHeight / 2) + "px" }); bTab.classList.toggle("edge", x >= W - w) } }
+    const w = BW() + "px";
+    bWrap.querySelectorAll(".smn-wb").forEach(b => { if (b.classList.contains("drag")) return;
+      const id = b.dataset.id, it = b.classList.contains("ghost") ? BD.gh.get(id) : bview().find(x => x.id === id), s = it && bdSpot(it);
+      b.hidden = !s; if (s) Object.assign(b.style, { left: s.left + "px", top: s.top + "px", width: w }) });
+    if (BD.el && BD.ed && !BD.el.classList.contains("drag")) { const s = bdSpot(BD.ed); if (s) Object.assign(BD.el.style, { left: s.left + "px", top: s.top + "px", width: w }) }
   }
-  /* запис, який зараз пишемо: textarea на дошці */
-  function bdTa() {
-    const ed = BD.ed; if (!ed) { if (BD.ta) { BD.ta.remove(); BD.ta = null } bSurf.classList.remove("editing"); return }
-    bSurf.classList.add("editing");
-    let ta = BD.ta; if (!ta || ta._ed !== ed) { if (ta) ta.remove(); ta = BD.ta = document.createElement("textarea"); ta._ed = ed; ta.className = "smn-bie"; ta.rows = 1; ta.maxLength = MAXT; ta.value = ed.v || "";
-      ta.setAttribute("aria-label", t().bdPh); ta.spellcheck = false;
-      ta.oninput = () => { ed.v = ta.value; bdGrow() };
-      ta.onkeydown = e => { e.stopPropagation(); if (e.key === "Escape") { e.preventDefault(); BD.ed = null; bdRender() } else if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); bdSave() } };
-      ta.onblur = () => setTimeout(() => { if (BD.ed === ed && document.activeElement !== ta) bdSave() }, 0);
-      bSurf.appendChild(ta); try { ta.focus({ preventScroll: true }) } catch (e) { } setTimeout(() => { ta.focus({ preventScroll: true }); ta.setSelectionRange(ta.value.length, ta.value.length) }, 0) }
-    Object.assign(ta.style, { left: ed.px / 10 + "%", top: ed.py / 10 + "%", width: `calc(${100 - ed.px / 10}% - 10px)` }); ta.style.setProperty("--mk", MARK[ed.c] || MARK[0]);
-    bdGrow();
+  /* дошка, на якій зараз пишемо */
+  function bdEd() {
+    const ed = BD.ed;
+    if (!ed) { if (BD.el) { BD.el.remove(); BD.el = BD.ta = null } return }
+    if (BD.el && BD.el._ed === ed) { BD.el.style.setProperty("--mk", MARK[ed.c] || MARK[0]); return }
+    if (BD.el) BD.el.remove();
+    const tt = t(), el = BD.el = document.createElement("div"); el._ed = ed; el.className = "smn-wb smn-wbe"; el.style.setProperty("--mk", MARK[ed.c] || MARK[0]);
+    el.setAttribute("role", "group"); el.setAttribute("aria-label", tt.bdEx);
+    el.innerHTML = `<div class="smn-wbh smn-wbbar" title="${esc(tt.drag)}"><span class="smn-bdmk" role="group" aria-label="${esc(tt.bdMark)}">${MARK.map((c, i) =>
+      `<button type="button" class="smn-mk${i === ed.c ? " on" : ""}" data-c="${i}" style="--mk:${c}" aria-label="${esc(tt.bdMark)} ${i + 1}" aria-pressed="${i === ed.c}"></button>`).join("")}</span><span class="smn-sp"></span>
+      <button type="button" class="smn-wbok" data-e="ok" title="${esc(tt.bdSave)}" aria-label="${esc(tt.bdSave)}">✓</button><button type="button" data-e="x" title="${esc(tt.bdClose)}" aria-label="${esc(tt.bdClose)}">✕</button></div>
+      <textarea class="smn-wbta" rows="3" maxlength="${MAXT}" spellcheck="false" placeholder="${esc(ROLE === "t" ? tt.bdPhT : tt.bdPhS)}" aria-label="${esc(tt.bd)}"></textarea>
+      <div class="smn-wbhint">${esc(tt.bdHint)}</div>`;
+    const ta = BD.ta = el.querySelector("textarea"); ta.value = ed.v || "";
+    const grow = () => { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight + 2, innerHeight * .5) + "px" };
+    ta.oninput = () => { ed.v = ta.value; grow(); liveSend() };
+    ta.onkeydown = e => { e.stopPropagation();
+      if (e.key === "Escape") { e.preventDefault(); bdCancel() }
+      else if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); bdSave() } };
+    el.addEventListener("mousedown", e => { if (e.target.closest("button")) e.preventDefault() });          // фокус лишається в тексті
+    el.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.e === "ok") return bdSave(); if (b.dataset.e === "x") return bdCancel();
+      if (b.dataset.c != null) { ed.c = +b.dataset.c; BD.col = ed.c; LS("sd_mn_bdc", ed.c ? String(ed.c) : null); el.style.setProperty("--mk", MARK[ed.c]);
+        el.querySelectorAll(".smn-mk").forEach(x => { const on = +x.dataset.c === ed.c; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on) }); ta.focus(); liveSend() } });
+    /* перетягнути дошку, на якій пишемо, — за верхню планку */
+    const bar = el.querySelector(".smn-wbbar");
+    bar.addEventListener("pointerdown", e => { if (e.button || e.target.closest("button")) return; e.preventDefault(); const r = el.getBoundingClientRect();
+      BD.edrag = { dx: e.clientX - r.left, dy: e.clientY - r.top, pid: e.pointerId }; el.classList.add("drag"); try { bar.setPointerCapture(e.pointerId) } catch (x) { } });
+    bar.addEventListener("pointermove", e => { const D = BD.edrag; if (!D || e.pointerId !== D.pid) return; const o = bdL.getBoundingClientRect();
+      el.style.left = (e.clientX - D.dx - o.left) + "px"; el.style.top = (e.clientY - D.dy - o.top) + "px" });
+    const up = e => { const D = BD.edrag; if (!D || e.pointerId !== D.pid) return; BD.edrag = null; el.classList.remove("drag");
+      ed.a = dropAnchor(el, e.clientX - D.dx, e.clientY - D.dy, ed.a); bdPos(); liveSend(); ta.focus({ preventScroll: true }) };
+    bar.addEventListener("pointerup", up); bar.addEventListener("pointercancel", up);
+    bdL.appendChild(el); grow();
+    setTimeout(() => { if (BD.ta === ta) { ta.focus({ preventScroll: true }); ta.setSelectionRange(ta.value.length, ta.value.length) } }, 30);
   }
-  function bdGrow() { const ta = BD.ta; if (!ta) return; ta.style.height = "auto"; ta.style.height = (ta.scrollHeight + 2) + "px" }
-  function bdEdit(px, py, it) {
-    if (BD.ed) bdSave();
-    BD.ed = it ? { id: it.id, px: it.px, py: it.py, c: it.c != null ? it.c : 0, v: it.t, t0: it.t, c0: it.c } : { id: null, nid: nid(), px, py, c: BD.col, v: "" };
-    bdRender();
+  /* куди поклали дошку: вправа під її лівим верхнім кутом (або колишня) + місце від кута вправи */
+  function dropAnchor(el, cx, cy, a0) {
+    const pe = el.style.pointerEvents; el.style.pointerEvents = "none";
+    const ex = exOf(document.elementFromPoint(Math.max(1, cx + 14), Math.max(1, cy + 14))); el.style.pointerEvents = pe;
+    const el0 = resolve(a0), tg = ex || el0; if (!tg) return a0;
+    const a = (ex && ex !== el0 && anchorOf(ex)) || Object.assign({}, a0), r = tg.getBoundingClientRect();
+    a.x = ci(cx - r.left, -600, 1600); a.y = ci(cy - r.top, -400, 6000); return a;
+  }
+  function bdNew(ex) {
+    ex = ex || curEx(); if (!ex) return; if (BD.ed) bdSave();
+    const a = anchorOf(ex); if (!a) return; const er = ex.getBoundingClientRect(), w = BW();
+    a.x = ci(er.width - w - 12, 0, 1600); a.y = ci(Math.max(er.top, 70) - er.top + 10, 0, Math.max(0, er.height - 90));   // праворуч угорі видимої частини вправи
+    if (hidden) { hidden = false; LS("sd_mn_hide", null) }
+    BD.ed = { id: null, nid: nid(), a, c: BD.col, v: "" }; bdRender(); liveSend(true);
+  }
+  function bdOpen(it) {
+    if (BD.ed) bdSave(); const p = bdXY(it); if (!p) return;
+    const a = Object.assign({}, it.a, { x: Math.round(p.x), y: Math.round(p.y) }), c = it.c != null ? it.c : 0;
+    BD.ed = { id: it.id, nid: it.id, a, c, v: it.t, t0: it.t, c0: c, a0: JSON.stringify(it.a) }; bdRender(); liveSend(true);
   }
   function bdSave() {
     const ed = BD.ed; if (!ed) return; BD.ed = null; const v = String(ed.v || "").replace(/\s+$/, "").replace(/^\n+/, "");
-    if (ed.id) { if (!v.trim()) delNote(ed.id); else if (v !== ed.t0 || ed.c !== ed.c0) touch(ed.id, x => { x.t = clip(v, MAXT); x.c = ed.c }); else bdRender() }
-    else if (v.trim() && BD.ex) { const a = anchorOf(BD.ex); if (a) addNote(a, v, { id: ed.nid, w: 1, px: ed.px, py: ed.py, c: ed.c }); else bdRender() }
+    if (ed.id) {
+      if (!v.trim()) delNote(ed.id);
+      else if (v !== ed.t0 || ed.c !== ed.c0 || JSON.stringify(ed.a) !== ed.a0) touch(ed.id, x => { x.t = clip(v, MAXT); x.c = ed.c; x.a = ed.a; Object.assign(x, bdPx(ed.a)) });
+      else bdRender();
+    } else if (v.trim()) addNote(ed.a, v, Object.assign({ id: ed.nid, w: 1, c: ed.c }, bdPx(ed.a)));
     else bdRender();
+    liveEnd(ed);
   }
-  const ptOf = e => { const r = bSurf.getBoundingClientRect(); return { x: Math.round(Math.max(0, Math.min(940, (e.clientX - r.left) / r.width * 1000))), y: Math.round(Math.max(0, Math.min(960, (e.clientY - r.top) / r.height * 1000))) } };
-  bTab.onclick = () => bdToggle(true);
-  bX.onclick = () => bdToggle(false);
-  bMk.addEventListener("mousedown", e => e.preventDefault());           // фокус лишається в записі
-  bMk.addEventListener("click", e => { const b = e.target.closest(".smn-mk"); if (!b) return; const c = +b.dataset.c;
-    if (BD.ed) { BD.ed.c = c; if (BD.ta) { BD.ta.style.setProperty("--mk", MARK[c]); BD.ta.focus() } } else { BD.col = c; LS("sd_mn_bdc", c ? String(c) : null) }
-    bdRender() });
-  bClr.onclick = () => {
-    if (!BD.sure) { BD.sure = setTimeout(() => { BD.sure = 0; bdRender() }, 3500); bClr.textContent = t().sure; return }
-    clearTimeout(BD.sure); BD.sure = 0; bItems(BD.ex).filter(x => ROLE === "t" || mine(x)).forEach(x => delNote(x.id)); bdRender();
-  };
-  bSurf.tabIndex = -1;
-  bSurf.addEventListener("pointerdown", e => {
-    if (e.button || e.target === BD.ta) return;
-    const del = e.target.closest(".smn-bix"); if (del) { e.preventDefault(); const id = del.closest(".smn-bi").dataset.id; if (BD.ed) bdSave(); delNote(id); return }
-    const bi = e.target.closest(".smn-bi");
-    if (bi) { const it = bview().find(x => x.id === bi.dataset.id); if (!it || !mine(it)) return; e.preventDefault();
-      const r = bi.getBoundingClientRect(); BD.drag = { id: it.id, it, el: bi, dx: e.clientX - r.left, dy: e.clientY - r.top, x0: e.clientX, y0: e.clientY, moved: false, pid: e.pointerId };
-      try { bSurf.setPointerCapture(e.pointerId) } catch (x) { } return }
-    BD.tap = { x0: e.clientX, y0: e.clientY, pid: e.pointerId, p: ptOf(e) };          // новий запис — коли відпустили (на телефоні палець міг гортати)
+  function bdCancel() { const ed = BD.ed; if (!ed) return; BD.ed = null; bdRender(); liveEnd(ed) }
+  /* живий текст: співрозмовник бачить, що пишемо (не зберігається) */
+  function liveMsg(ed, end) {
+    const m = { op: "live", p: PAGE, lv: end ? { id: ed.nid, end: 1 } : { id: ed.nid, by: ROLE, a: ed.a, c: ed.c, t: clip(ed.v || "", MAXT) } };
+    if (ROLE === "s") { m.dev = DEV; m.who = NICK() } return m;
+  }
+  function liveSend(now) {
+    if (!BD.ed || !NET.links.size) return; if (now) { clearTimeout(BD.lT); BD.lT = 0; return send(liveMsg(BD.ed)) }
+    if (BD.lT) return; BD.lT = setTimeout(() => { BD.lT = 0; if (BD.ed) send(liveMsg(BD.ed)) }, 80);
+  }
+  function liveEnd(ed) { clearTimeout(BD.lT); BD.lT = 0; send(liveMsg(ed, true)) }
+  setInterval(() => { if (BD.ed && NET.links.size) send(liveMsg(BD.ed)) }, 5000);
+  function liveRecv(m) {
+    const v = m.lv; if (!v || typeof v !== "object" || !/^[\w-]{4,40}$/.test(v.id || "")) return;
+    if (v.end) { if (BD.gh.delete(v.id) && m.p === PAGE) bdRender(); return }
+    const it = clean({ id: v.id, by: v.by, dev: m.dev, who: m.who, a: v.a, t: v.t, c: v.c, at: Date.now() });
+    if (!it || it.a.x == null) return; it.p = m.p; it.seen = Date.now();
+    const had = BD.gh.has(v.id); BD.gh.set(v.id, it); if (m.p !== PAGE) return;
+    const b = had && [...bWrap.querySelectorAll(".smn-wb.ghost")].find(x => x.dataset.id === v.id);
+    if (!b) return bdRender();                                                     // уже на дошці — лише текст, колір і місце (без перемальовування)
+    const tx = b.querySelector(".smn-wbt"); tx.textContent = it.t; tx.insertAdjacentHTML("beforeend", `<i class="smn-caret" aria-hidden="true"></i>`);
+    b.style.setProperty("--mk", mkOf(it)); bdPos();
+  }
+  setInterval(() => { let ch = false; BD.gh.forEach((g, k) => { if (Date.now() - g.seen > 15000) { BD.gh.delete(k); ch = true } }); if (ch) bdRender() }, 3000);
+  bTab.onclick = () => bdNew();
+  /* збережені дошечки: ✕ — стерти; свою — потягнути (перенести) або клацнути (змінити) */
+  bWrap.addEventListener("pointerdown", e => {
+    if (e.button) return; const b = e.target.closest(".smn-wb"); if (!b || b.classList.contains("ghost")) return;
+    const del = e.target.closest('[data-b="del"]'); if (del) { e.preventDefault(); delNote(b.dataset.id); return }
+    const it = bview().find(x => x.id === b.dataset.id); if (!it || !mine(it)) return; e.preventDefault();
+    const r = b.getBoundingClientRect(); BD.drag = { it, el: b, dx: e.clientX - r.left, dy: e.clientY - r.top, x0: e.clientX, y0: e.clientY, moved: false, pid: e.pointerId };
+    try { b.setPointerCapture(e.pointerId) } catch (x) { }
   });
-  bSurf.addEventListener("pointermove", e => {
+  bWrap.addEventListener("pointermove", e => {
     const D = BD.drag; if (!D || e.pointerId !== D.pid) return;
     if (!D.moved && Math.hypot(e.clientX - D.x0, e.clientY - D.y0) < 5) return; D.moved = true; D.el.classList.add("drag");
-    const r = bSurf.getBoundingClientRect(); D.el.style.left = ((e.clientX - D.dx - r.left) / r.width * 100) + "%"; D.el.style.top = ((e.clientY - D.dy - r.top) / r.height * 100) + "%";
+    const o = bdL.getBoundingClientRect(); D.el.style.left = (e.clientX - D.dx - o.left) + "px"; D.el.style.top = (e.clientY - D.dy - o.top) + "px";
   });
   const bdUp = e => {
-    const T_ = BD.tap; BD.tap = null;
-    if (T_ && e.type === "pointerup" && e.pointerId === T_.pid && Math.hypot(e.clientX - T_.x0, e.clientY - T_.y0) < 8) { const p = T_.p; return bdEdit(Math.max(0, p.x - 8), Math.max(0, p.y - 18)) }   // курсор — на початку першого рядка
     const D = BD.drag; if (!D || e.pointerId !== D.pid) return; BD.drag = null;
-    if (!D.moved) return bdEdit(0, 0, D.it);                // клацнули по своєму запису — змінити
-    const r = bSurf.getBoundingClientRect(), px = Math.round(Math.max(0, Math.min(940, (e.clientX - D.dx - r.left) / r.width * 1000))), py = Math.round(Math.max(0, Math.min(960, (e.clientY - D.dy - r.top) / r.height * 1000)));
-    touch(D.id, x => { x.px = px; x.py = py });
+    if (!D.moved) return e.type === "pointerup" ? bdOpen(D.it) : undefined;
+    const a = dropAnchor(D.el, e.clientX - D.dx, e.clientY - D.dy, D.it.a); D.el.classList.remove("drag");
+    touch(D.it.id, x => { x.a = a; Object.assign(x, bdPx(a)) });
   };
-  bSurf.addEventListener("pointerup", bdUp); bSurf.addEventListener("pointercancel", bdUp);
+  bWrap.addEventListener("pointerup", bdUp); bWrap.addEventListener("pointercancel", bdUp);
   let bsT = 0;
-  addEventListener("scroll", () => { cancelAnimationFrame(bsT); bsT = requestAnimationFrame(() => {
-    if (bdL.hidden) return;
-    if (BD.open && !BD.ed && !BD.drag) { const e = curEx(); if (e && e !== BD.ex) { BD.ex = e; return render() } }
-    bdPos(); if (!BD.open) bdRender() }) }, { passive: true });
+  addEventListener("scroll", () => { cancelAnimationFrame(bsT); bsT = requestAnimationFrame(bdPos) }, { passive: true });
 
   /* ---------- редагування ---------- */
   function wireEd(root) {
@@ -621,7 +654,7 @@
     const tt = t(), n = view().length, acc = !!NICK();
     return `<div class="smn-m"><b class="smn-mt">📌 ${esc(tt.title)}${n ? ` · ${esc(tt.n(n))}` : ""}</b><div class="smn-st">${esc(status())}</div>
       <button type="button" class="smn-b pri" data-m="add">${esc(tt.add)}</button>
-      ${EXS().length ? `<button type="button" class="smn-b" data-m="bd" aria-pressed="${BD.open}">${esc(BD.open ? tt.bdClose : tt.bdMenu)}</button>` : ""}
+      ${EXS().length ? `<button type="button" class="smn-b" data-m="bd">${esc(tt.bdMenu)}</button>` : ""}
       ${n ? `<button type="button" class="smn-b" data-m="hide">${esc(hidden ? tt.show : tt.hide)}</button>` : `<div class="smn-st">${esc(FINE() ? tt.none : tt.noneTouch)}</div>`}
       <div class="smn-mr"><button type="button" class="smn-b" data-m="file">${esc(tt.file)}</button><button type="button" class="smn-b" data-m="share">${esc(tt.share)}</button></div>
       <div class="smn-shr" hidden></div>
@@ -640,7 +673,7 @@
     c.querySelectorAll("[data-m]").forEach(b => b.onclick = async () => {
       const k = b.dataset.m;
       if (k === "add") { const P = menuP; menuP = null; window.sitePop.close(P); if (hidden) { hidden = false; LS("sd_mn_hide", null); render() } return pickStart() }
-      if (k === "bd") { const P = menuP; menuP = null; window.sitePop.close(P); return bdToggle(!BD.open) }
+      if (k === "bd") { const P = menuP; menuP = null; window.sitePop.close(P); return bdNew() }
       if (k === "hide") { hidden = !hidden; LS("sd_mn_hide", hidden ? "1" : null); render(); return menuRefresh() }
       if (k === "login") { const P = menuP; menuP = null; window.sitePop.close(P); return window.siteAcc && window.siteAcc.open("login") }
       if (k === "file") { b.disabled = true; const tx = await exportText(); download(tx); b.disabled = false; return say(t().saved) }
@@ -731,6 +764,7 @@
     const items = ROLE === "t" ? itemsOf([KEY(p, "t")].concat(l.skey ? [KEY(p, l.skey)] : []), true) : itemsOf([KEY(p)], true);
     const m = { op: "all", p, items, re: re ? 1 : 0 }; if (ROLE === "s") { m.dev = DEV; m.who = NICK() }
     l.send(m);
+    if (BD.ed) l.send(liveMsg(BD.ed));
   }
   const skeyOf = (dev, who) => who ? "n:" + who.toLowerCase().replace(/[^\wа-яёіїєґ.-]/gi, "_").slice(0, 30) : dev ? "d:" + dev : "";
   function recv(m, l) {
@@ -744,6 +778,7 @@
       const ownT = new Set(itemsOf(allKeys(m.p), true).filter(x => x.by === "t").map(x => x.id));
       allow = x => x.by === "s" || ownT.has(x.id);                                 // від учня — лише його помітки (і відлуння наших)
     }
+    if (m.op === "live") return liveRecv(m);                                       // 05.12: дошка — те, що співрозмовник пише зараз
     if (m.op === "up") mergeInto(k, [m.it], allow);
     else if (m.op === "all") {
       const before = JSON.stringify(load(k).items.map(x => x.id + stamp(x)));
@@ -770,7 +805,7 @@
   function inbox() {                                       // що прийшло, поки рамка була на іншій сторінці
     const q = jp(LS("sd_mn_inbox"), []); if (!q.length) return; LS("sd_mn_inbox", null);
     const r0 = jp(SS("sd_mn_mskey"), {}), l = NET.links.get("meet") || { id: "meet", ok: false, skey: r0.sk || "", send: () => { } };
-    q.forEach(m => recv(m, l));
+    q.forEach(m => { if (m && m.op !== "live") recv(m, l) });
   }
 
   /* ---------- 2) без відео: PeerJS напряму ---------- */
@@ -929,7 +964,7 @@
 
   /* ---------- старт ---------- */
   window.siteMN = {
-    menu, link: on => meetLink(!!on), recv: m => { try { m = JSON.parse(JSON.stringify(m)) } catch (e) { return } const l = NET.links.get("meet"); if (l) recv(m, l); else { const q = jp(LS("sd_mn_inbox"), []); q.push(m); LS("sd_mn_inbox", JSON.stringify(q.slice(-200))) } },
+    menu, link: on => meetLink(!!on), recv: m => { try { m = JSON.parse(JSON.stringify(m)) } catch (e) { return } const l = NET.links.get("meet"); if (l) recv(m, l); else if (m && m.op !== "live") { const q = jp(LS("sd_mn_inbox"), []); q.push(m); LS("sd_mn_inbox", JSON.stringify(q.slice(-200))) } },
     view, add: (el, s) => { const a = anchorOf(el); return a ? addNote(a, s) : null }, export: exportText, role: () => ROLE,
     /* Sprich Meet (04.12): після відеоуроку — зберегти помітки уроку(ів) учня: файл або профіль («Нотатки») */
     saveFile: async lessons => { const L_ = (lessons && lessons.length ? lessons : [LESSON]); const parts = []; for (const les of L_) parts.push(await exportText(les));
@@ -937,7 +972,7 @@
     saveProfile: async lessons => { if (!NICK() || !window.siteNotes) return false; (lessons && lessons.length ? lessons : [LESSON]).forEach(les => lessonPages(les).forEach(p => mirP.add(p)));
       clearTimeout(mirT); return await doMirror() }, net: () => ({ mode: NET.mode, st: NET.st, links: [...NET.links.values()].filter(l => l.ok).map(l => l.who || l.skey || l.id) })
   };
-  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=3"; document.head.appendChild(css);
+  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=4"; document.head.appendChild(css);
   document.body.appendChild(layer); document.body.appendChild(plus); document.body.appendChild(bdL);
   css.onload = () => render();
   const ro = window.ResizeObserver ? new ResizeObserver(relayout) : null; if (ro && PG()) ro.observe(PG());

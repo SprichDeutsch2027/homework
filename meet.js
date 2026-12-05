@@ -940,7 +940,7 @@
   function mnTell(k, v) {
     let w = null; try { w = frame.contentWindow && frame.contentWindow.siteMN } catch (e) { }
     if (w && w[k]) { try { w[k](v) } catch (e) { } return }
-    if (k === "recv" && v && typeof v === "object") { const q = jp(LS("sd_mn_inbox"), []); q.push(v); LS("sd_mn_inbox", JSON.stringify(q.slice(-200))) }
+    if (k === "recv" && v && typeof v === "object" && v.op !== "live") { const q = jp(LS("sd_mn_inbox"), []); q.push(v); LS("sd_mn_inbox", JSON.stringify(q.slice(-200))) }
   }
   let mnWas = null;
   setInterval(() => { const v = mnOk(); let has = false; try { has = !!(frame.contentWindow && frame.contentWindow.siteMN) } catch (e) { }
