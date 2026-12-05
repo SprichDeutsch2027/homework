@@ -60,7 +60,8 @@
       aiWait: "✨ Gemini думає…", aiAsks: w => `${w} питає AI…`, aiSave: "Залишити на сторінці (Enter)", aiKey: "Ключ Gemini",
       aiConnect: "Підключіть Gemini свого Google-акаунта (один раз)", aiStep1: "Відкрийте", aiStep2: "Увійдіть своїм Google-акаунтом і натисніть «Create API key».", aiStep3: "Скопіюйте ключ і вставте сюди:",
       aiKeySave: "Зберегти й перевірити", aiKeyDel: "Видалити ключ", aiKeyNote: "Ключ зберігається лише на цьому комп'ютері й учню не передається.", aiCheck: "Перевіряю ключ…",
-      aiBad: "Ключ не підійшов — перевірте, що скопіювали його повністю", aiLimit: "Gemini просить зачекати (ліміт запитів) — спробуйте за хвилину", aiNet: "Немає зв'язку з Gemini — перевірте інтернет",
+      aiBad: "Ключ не підійшов — перевірте, що скопіювали його повністю", aiLimit: "Gemini просить зачекати (ліміт запитів) — спробуйте за хвилину", aiNet: "Браузер не достукався до Gemini — перевірте інтернет; блокувальник реклами може заважати",
+      aiSlow: "Gemini не встиг відповісти за хвилину — спробуйте ще раз",
       aiParse: "Gemini відповів незрозуміло — натисніть Enter ще раз", aiErr: "Gemini не відповів — спробуйте ще раз" },
     ru: { btn: "Пометки", title: "Пометки на полях", add: "＋ Новая пометка", pick: "Щёлкни там, где писать пометку — у строки или на упражнении (Esc — отмена)", drag: "Потяни, чтобы перенести", plus: "Пометка к этой строке",
       ph: "Пометка… Строки на языке урока переведу сам", save: "Сохранить", cancel: "Отмена", edit: "Изменить", del: "Удалить", more: "＋ Ещё пометка",
@@ -83,7 +84,8 @@
       aiWait: "✨ Gemini думает…", aiAsks: w => `${w} спрашивает AI…`, aiSave: "Оставить на странице (Enter)", aiKey: "Ключ Gemini",
       aiConnect: "Подключите Gemini своего Google-аккаунта (один раз)", aiStep1: "Откройте", aiStep2: "Войдите своим Google-аккаунтом и нажмите «Create API key».", aiStep3: "Скопируйте ключ и вставьте сюда:",
       aiKeySave: "Сохранить и проверить", aiKeyDel: "Удалить ключ", aiKeyNote: "Ключ хранится только на этом компьютере и ученику не передаётся.", aiCheck: "Проверяю ключ…",
-      aiBad: "Ключ не подошёл — проверьте, что скопировали его целиком", aiLimit: "Gemini просит подождать (лимит запросов) — попробуйте через минуту", aiNet: "Нет связи с Gemini — проверьте интернет",
+      aiBad: "Ключ не подошёл — проверьте, что скопировали его целиком", aiLimit: "Gemini просит подождать (лимит запросов) — попробуйте через минуту", aiNet: "Браузер не достучался до Gemini — проверьте интернет; блокировщик рекламы может мешать",
+      aiSlow: "Gemini не успел ответить за минуту — попробуйте ещё раз",
       aiParse: "Gemini ответил непонятно — нажмите Enter ещё раз", aiErr: "Gemini не ответил — попробуйте ещё раз" } };
   const t = () => T[L()] || T.uk;
   const FINE = () => matchMedia("(pointer:fine)").matches;
@@ -561,24 +563,32 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
   async function gemini(q) {
     const key = LS("sd_ai_key"); if (!key) { const e = new Error("nokey"); e.code = "nokey"; throw e }
     const ms = [...new Set([LS("sd_ai_model"), ...AIM].filter(Boolean))]; let last = null;
+    const ask = async (m, think) => {                        // think — просимо модель думати якнайменше (швидше); не приймає — без цього
+      const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 60000), gc = { responseMimeType: "application/json" };
+      if (think) gc.thinkingConfig = /gemini-2\./.test(m) ? { thinkingBudget: 0 } : { thinkingLevel: "low" };
+      try { const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, { method: "POST", signal: ac.signal,
+          headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+          body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: aiPrompt(q) }] }], generationConfig: gc }) });
+        return { r, j: await r.json().catch(() => null) } }
+      catch (e) { const x = new Error((e && e.name) + ": " + (e && e.message)); x.code = e && e.name === "AbortError" ? "slow" : "net"; throw x }
+      finally { clearTimeout(tm) }
+    };
     for (const m of ms) {
-      const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 25000); let r;
-      try { r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, { method: "POST", signal: ac.signal,
-        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: aiPrompt(q) }] }], generationConfig: { responseMimeType: "application/json" } }) }) }
-      catch (e) { clearTimeout(tm); const x = new Error("net"); x.code = "net"; throw x }
-      clearTimeout(tm);
-      const j = await r.json().catch(() => null);
+      let { r, j } = await ask(m, true);
+      const msg0 = (j && j.error && j.error.message) || "";
+      if (r.status === 400 && /think/i.test(msg0)) ({ r, j } = await ask(m, false));
       if (r.status === 404) { last = 404; continue }                                   // такої моделі вже немає — наступна
-      if (!r.ok) { const msg = (j && j.error && j.error.message) || ""; const e = new Error(msg || String(r.status));
+      if (!r.ok) { const msg = (j && j.error && j.error.message) || ""; const e = new Error(r.status + " " + msg);
         e.code = r.status === 429 ? "limit" : (r.status === 400 && /api.?key/i.test(msg)) || r.status === 401 || r.status === 403 ? "key" : "err"; throw e }
       if (LS("sd_ai_model") !== m) LS("sd_ai_model", m);
-      const s = ((j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || []).map(p => p.text || "").join("").replace(/^\s*```(?:json)?|```\s*$/g, "");
+      const s = ((j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || []).filter(p => !p.thought).map(p => p.text || "").join("").replace(/^\s*```(?:json)?|```\s*$/g, "");
       let o = null; try { o = JSON.parse(s) } catch (e) { const k = s.match(/\{[\s\S]*\}/); if (k) try { o = JSON.parse(k[0]) } catch (x) { } }
       const res = aiClean(o); if (!res) { const e = new Error("parse"); e.code = "parse"; throw e } return res;
     }
     const e = new Error("model " + last); e.code = "err"; throw e;
   }
+  const aiWhy = e => { const tt = t(), m = { key: tt.aiBad, limit: tt.aiLimit, net: tt.aiNet, slow: tt.aiSlow, parse: tt.aiParse }[e && e.code] || tt.aiErr;
+    const d = e && e.message && !["parse", "nokey"].includes(e.message) ? String(e.message).slice(0, 160) : ""; return d ? m + " (" + d + ")" : m };
   function aiResHtml(r, st, err) {
     const tt = t();
     if (st === "wait") return `<div class="smn-aiwait">${esc(tt.aiWait)}</div>`;
@@ -618,7 +628,7 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
     ed.st = "wait"; ed.res = null; aiShow(ed); liveSend(true);
     gemini(q).then(res => { res.q = q; AIC[k] = res; const ks = Object.keys(AIC); ks.slice(0, Math.max(0, ks.length - 300)).forEach(x => delete AIC[x]); LS("sd_ai_cache", JSON.stringify(AIC)); done(res, "ok") })
       .catch(e => { const tt = t(); if (e.code === "nokey") { if (BD.ed === ed) aiKeyShow(true); return }
-        done(null, "err", { key: tt.aiBad, limit: tt.aiLimit, net: tt.aiNet, parse: tt.aiParse }[e.code] || tt.aiErr) });
+        done(null, "err", aiWhy(e)) });
   }
   function aiShow(ed) { const el = BD.el; if (!el || el._ed !== ed) return; const b = el.querySelector(".smn-air"); if (b) b.innerHTML = aiResHtml(ed.res, ed.st, ed.err); bdPos() }
   function aiKeyShow(on) {
@@ -651,8 +661,8 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
       if (k === "ksave") { const v = kin.value.trim(); if (!/^[\w.~+/=-]{20,300}$/.test(v)) { msg.textContent = t().aiBad; return }
         const old = LS("sd_ai_key"); LS("sd_ai_key", v); b.disabled = true; msg.textContent = t().aiCheck;
         try { await gemini("Haus"); kin.value = ""; msg.textContent = ""; aiKeyShow(false); if (aiNorm(ed.q).length >= 2) aiAsk(ed) }
-        catch (x) { if (x.code === "key" || x.code === "err") { if (old) LS("sd_ai_key", old); else LS("sd_ai_key", null) }
-          msg.textContent = { key: t().aiBad, limit: t().aiLimit, net: t().aiNet }[x.code] || t().aiErr }
+        catch (x) { if (x.code === "key") { if (old) LS("sd_ai_key", old); else LS("sd_ai_key", null) }
+          msg.textContent = aiWhy(x) }
         b.disabled = false } });
     const bar = el.querySelector(".smn-wbbar");                                       // перетягнути за верхню планку
     bar.addEventListener("pointerdown", e => { if (e.button || e.target.closest("button")) return; e.preventDefault(); const r = el.getBoundingClientRect();
