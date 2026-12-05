@@ -1,0 +1,190 @@
+{
+ "slug": "de20_U4_A2_2026-12-05",
+ "date": "2026-12-05",
+ "date_h": "05.12.2026",
+ "id": "de20_U4",
+ "level": "A2",
+ "title": "Körperteile & Beschwerden · урок 4",
+ "stufe": "A2",
+ "lang": "uk",
+ "part1": true,
+ "words": [
+  {
+   "w": "der Rücken",
+   "f": "die Rücken",
+   "tr": "спина",
+   "ex": "Mein Rücken tut heute weh.",
+   "ext": "Сьогодні в мене болить спина.",
+   "k": "c"
+  },
+  {
+   "w": "der Hals",
+   "f": "die Hälse",
+   "tr": "шия; горло",
+   "ex": "Ich trage einen Schal um den Hals.",
+   "ext": "Я ношу шарф на шиї.",
+   "k": "c"
+  },
+  {
+   "w": "das Ohr",
+   "f": "die Ohren",
+   "tr": "вухо",
+   "ex": "Das Kind hat kalte Ohren.",
+   "ext": "У дитини холодні вуха.",
+   "k": "c"
+  },
+  {
+   "w": "der Zahn",
+   "f": "die Zähne",
+   "tr": "зуб",
+   "ex": "Ich putze zweimal am Tag die Zähne.",
+   "ext": "Я чищу зуби двічі на день.",
+   "k": "c"
+  },
+  {
+   "w": "wehtun (tut weh",
+   "f": "hat wehgetan) + Dativ",
+   "tr": "боліти",
+   "ex": "Mir tut der Bauch weh.",
+   "ext": "У мене болить живіт.",
+   "k": "c"
+  },
+  {
+   "w": "die Schmerzen (Pl.; Sg. der Schmerz)",
+   "tr": "біль",
+   "ex": "Hast du noch Schmerzen?",
+   "ext": "У тебе ще болить?",
+   "k": "c"
+  },
+  {
+   "w": "die Kopfschmerzen (Pl.)",
+   "tr": "головний біль",
+   "ex": "Ich habe seit gestern Kopfschmerzen.",
+   "ext": "У мене з учора болить голова.",
+   "k": "c"
+  },
+  {
+   "w": "sich fühlen (hat sich gefühlt)",
+   "tr": "почуватися",
+   "ex": "Ich fühle mich heute gut.",
+   "ext": "Сьогодні я добре почуваюся.",
+   "k": "c"
+  },
+  {
+   "w": "schwindelig (jdm. ist schwindelig)",
+   "tr": "паморочиться в голові",
+   "ex": "Mir ist schwindelig.",
+   "ext": "У мене паморочиться в голові.",
+   "k": "c"
+  },
+  {
+   "w": "der Husten",
+   "f": "nur Sg.",
+   "tr": "кашель",
+   "ex": "Er hat einen starken Husten.",
+   "ext": "У нього сильний кашель.",
+   "k": "c"
+  },
+  {
+   "w": "erkältet sein (ist erkältet",
+   "f": "war erkältet)",
+   "tr": "бути застудженим",
+   "ex": "Ich bin erkältet und bleibe zu Hause.",
+   "ext": "Я застуджена і лишаюся вдома.",
+   "k": "c"
+  },
+  {
+   "w": "sich verletzen (hat sich verletzt)",
+   "tr": "поранитися, травмуватися",
+   "ex": "Pass auf, sonst verletzt du dich!",
+   "ext": "Обережно, бо поранишся!",
+   "k": "c"
+  },
+  {
+   "w": "das Hausmittel",
+   "f": "die Hausmittel",
+   "tr": "домашній засіб",
+   "ex": "Zwiebeln sind ein altes Hausmittel.",
+   "ext": "Цибуля — старий домашній засіб.",
+   "k": "c"
+  },
+  {
+   "w": "der Magen",
+   "f": "die Mägen",
+   "tr": "шлунок",
+   "ex": "Mein Magen ist heute nicht in Ordnung.",
+   "ext": "Мій шлунок сьогодні не в порядку.",
+   "k": "c"
+  },
+  {
+   "w": "Mir ist schlecht. (jdm. ist schlecht)",
+   "tr": "мене нудить",
+   "ex": "Nach dem Essen war mir schlecht.",
+   "ext": "Після їжі мене нудило.",
+   "k": "c"
+  },
+  {
+   "w": "das Knie",
+   "f": "die Knie",
+   "tr": "коліно",
+   "ex": "Mein Knie tut auf der Treppe weh.",
+   "ext": "На сходах у мене болить коліно.",
+   "k": "s"
+  },
+  {
+   "w": "die Nase",
+   "f": "die Nasen",
+   "tr": "ніс",
+   "ex": "Meine Nase ist ganz rot.",
+   "ext": "У мене зовсім червоний ніс.",
+   "k": "s"
+  },
+  {
+   "w": "der Schnupfen",
+   "f": "nur Sg.",
+   "tr": "нежить",
+   "ex": "Ich habe einen Schnupfen.",
+   "ext": "У мене нежить.",
+   "k": "s"
+  },
+  {
+   "w": "erschöpft",
+   "tr": "виснажений, дуже втомлений",
+   "ex": "Nach der Arbeit bin ich erschöpft.",
+   "ext": "Після роботи я виснажена.",
+   "k": "s"
+  },
+  {
+   "w": "schlimm – schlimmer",
+   "tr": "гірше",
+   "ex": "Heute ist der Husten schlimmer.",
+   "ext": "Сьогодні кашель гірший.",
+   "k": "s"
+  },
+  {
+   "w": "die Schulter",
+   "f": "die Schultern",
+   "tr": "плече",
+   "ex": "Meine Schulter tut weh.",
+   "ext": "У мене болить плече.",
+   "k": "s"
+  },
+  {
+   "w": "das Fieber",
+   "f": "nur Sg.",
+   "tr": "температура (висока)",
+   "ex": "Das Kind hat Fieber.",
+   "ext": "У дитини температура.",
+   "k": "s"
+  },
+  {
+   "w": "gut – besser",
+   "tr": "краще",
+   "ex": "Heute geht es mir besser.",
+   "ext": "Сьогодні мені краще.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
