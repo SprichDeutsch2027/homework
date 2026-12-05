@@ -55,7 +55,13 @@
       trEdit: "Виправити переклад", trLbl: "Переклад", trPh: "Переклад — можна виправити", trAuto: "Повернути автоматичний переклад", color: "Колір",
       bd: "Дошка", bdOpen: "Написати на дошці — співрозмовник бачить одразу", bdClose: "Закрити без збереження", bdSave: "Зберегти (Enter)",
       bdPhT: "Пиши — учень бачить одразу", bdPhS: "Пиши — викладач бачить одразу", bdHint: "Enter — зберегти · Shift+Enter — новий рядок · Esc — закрити",
-      bdWrites: w => `${w} пише…`, bdEdit: "Клацни — змінити, потягни — перенести", bdMenu: "🧑‍🏫 Дошка до вправи", bdHead: "🧑‍🏫 Дошка", bdDel: "Стерти", bdMark: "Маркер", bdEx: "Дошка до вправи" },
+      bdWrites: w => `${w} пише…`, bdEdit: "Клацни — змінити, потягни — перенести", bdMenu: "🧑‍🏫 Дошка до вправи", bdHead: "🧑‍🏫 Дошка", bdDel: "Стерти", bdMark: "Маркер", bdEx: "Дошка до вправи",
+      aiOpen: "✨ AI-переклад (Gemini): бачите обоє, користуєтеся лише ви", aiMenu: "✨ AI-переклад", aiPh: "Слово або вираз…", aiHint: "Enter — залишити на сторінці · Esc — закрити",
+      aiWait: "✨ Gemini думає…", aiAsks: w => `${w} питає AI…`, aiSave: "Залишити на сторінці (Enter)", aiKey: "Ключ Gemini",
+      aiConnect: "Підключіть Gemini свого Google-акаунта (один раз)", aiStep1: "Відкрийте", aiStep2: "Увійдіть своїм Google-акаунтом і натисніть «Create API key».", aiStep3: "Скопіюйте ключ і вставте сюди:",
+      aiKeySave: "Зберегти й перевірити", aiKeyDel: "Видалити ключ", aiKeyNote: "Ключ зберігається лише на цьому комп'ютері й учню не передається.", aiCheck: "Перевіряю ключ…",
+      aiBad: "Ключ не підійшов — перевірте, що скопіювали його повністю", aiLimit: "Gemini просить зачекати (ліміт запитів) — спробуйте за хвилину", aiNet: "Немає зв'язку з Gemini — перевірте інтернет",
+      aiParse: "Gemini відповів незрозуміло — натисніть Enter ще раз", aiErr: "Gemini не відповів — спробуйте ще раз" },
     ru: { btn: "Пометки", title: "Пометки на полях", add: "＋ Новая пометка", pick: "Щёлкни там, где писать пометку — у строки или на упражнении (Esc — отмена)", drag: "Потяни, чтобы перенести", plus: "Пометка к этой строке",
       ph: "Пометка… Строки на языке урока переведу сам", save: "Сохранить", cancel: "Отмена", edit: "Изменить", del: "Удалить", more: "＋ Ещё пометка",
       me: "Я", teacher: "Преподаватель", student: "Ученик", hide: "🙈 Скрыть пометки", show: "👁 Показать пометки",
@@ -72,7 +78,13 @@
       trEdit: "Исправить перевод", trLbl: "Перевод", trPh: "Перевод — можно исправить", trAuto: "Вернуть автоматический перевод", color: "Цвет",
       bd: "Доска", bdOpen: "Написать на доске — собеседник видит сразу", bdClose: "Закрыть без сохранения", bdSave: "Сохранить (Enter)",
       bdPhT: "Пиши — ученик видит сразу", bdPhS: "Пиши — преподаватель видит сразу", bdHint: "Enter — сохранить · Shift+Enter — новая строка · Esc — закрыть",
-      bdWrites: w => `${w} пишет…`, bdEdit: "Щёлкни — изменить, потяни — перенести", bdMenu: "🧑‍🏫 Доска к упражнению", bdHead: "🧑‍🏫 Доска", bdDel: "Стереть", bdMark: "Маркер", bdEx: "Доска к упражнению" } };
+      bdWrites: w => `${w} пишет…`, bdEdit: "Щёлкни — изменить, потяни — перенести", bdMenu: "🧑‍🏫 Доска к упражнению", bdHead: "🧑‍🏫 Доска", bdDel: "Стереть", bdMark: "Маркер", bdEx: "Доска к упражнению",
+      aiOpen: "✨ AI-перевод (Gemini): видите оба, пользуетесь только вы", aiMenu: "✨ AI-перевод", aiPh: "Слово или выражение…", aiHint: "Enter — оставить на странице · Esc — закрыть",
+      aiWait: "✨ Gemini думает…", aiAsks: w => `${w} спрашивает AI…`, aiSave: "Оставить на странице (Enter)", aiKey: "Ключ Gemini",
+      aiConnect: "Подключите Gemini своего Google-аккаунта (один раз)", aiStep1: "Откройте", aiStep2: "Войдите своим Google-аккаунтом и нажмите «Create API key».", aiStep3: "Скопируйте ключ и вставьте сюда:",
+      aiKeySave: "Сохранить и проверить", aiKeyDel: "Удалить ключ", aiKeyNote: "Ключ хранится только на этом компьютере и ученику не передаётся.", aiCheck: "Проверяю ключ…",
+      aiBad: "Ключ не подошёл — проверьте, что скопировали его целиком", aiLimit: "Gemini просит подождать (лимит запросов) — попробуйте через минуту", aiNet: "Нет связи с Gemini — проверьте интернет",
+      aiParse: "Gemini ответил непонятно — нажмите Enter ещё раз", aiErr: "Gemini не ответил — попробуйте ещё раз" } };
   const t = () => T[L()] || T.uk;
   const FINE = () => matchMedia("(pointer:fine)").matches;
   const hhmm = ms => { try { return new Date(ms).toLocaleTimeString(L() === "ru" ? "ru-RU" : "uk-UA", { hour: "2-digit", minute: "2-digit" }) } catch (e) { return "" } };
@@ -95,7 +107,8 @@
     /* 05.12: c — колір помітки (0…7) або маркера дошки; r — переклад, виправлений вручну; w — запис на дошці вправи (px, py — місце в тисячних частках дошки) */
     if (it.c != null && isFinite(+it.c)) o.c = Math.max(0, Math.min(7, +it.c | 0));
     if (typeof it.r === "string" && it.r.trim()) o.r = clip(it.r, 600);
-    if (it.w) { o.w = 1; o.px = Math.max(0, Math.min(980, +it.px | 0)); o.py = Math.max(0, Math.min(980, +it.py | 0)) }
+    if (it.w) { o.w = it.w === 2 ? 2 : 1; o.px = Math.max(0, Math.min(980, +it.px | 0)); o.py = Math.max(0, Math.min(980, +it.py | 0)) }
+    if (o.w === 2 && it.ai) { const r = aiClean(it.ai); if (r) o.ai = r; else o.w = 1 }   // 05.12: ✨ AI-нотатка (переклад і 2 приклади)
     return o;
   }
   /* злити список b у сховище k: новіше (ed / at) перемагає; повертає {ch — у нас змінилося, lack — у них чогось немає} */
@@ -365,6 +378,7 @@
   const bdPx = a => { const el = resolve(a), r = el && el.getBoundingClientRect(); if (!r || !r.width) return { px: 0, py: 0 };
     return { px: ci(a.x / r.width * 1000, 0, 980), py: ci(a.y / Math.max(r.height, 380) * 1000, 0, 980) } };
   function wbHtml(it, ghost) {
+    if (it.ai || it.k === "ai") return aiHtml(it, ghost);
     const tt = t(), m = !ghost && mine(it), del = !ghost && canDelB(it);
     return `<div class="smn-wb${ghost ? " ghost" : ""}${m ? " mine" : ""}" data-id="${esc(it.id)}" style="--mk:${mkOf(it)};--tilt:${ghost ? 0 : (tilt(it.id) * .5).toFixed(2)}deg"${m ? ` title="${esc(tt.bdEdit)}"` : ""}>
       <div class="smn-wbh"><b>${esc(ghost ? tt.bdWrites(whoOf(it)) : whoOf(it))}</b>${ghost ? "" : `<small>${hhmm(it.at)}</small>`}<span class="smn-sp"></span>${del ? `<button type="button" data-b="del" title="${esc(tt.bdDel)}" aria-label="${esc(tt.bdDel)}">✕</button>` : ""}</div>
@@ -373,6 +387,7 @@
   function bdRender() {
     const tt = t(), p = PG(); bdL.hidden = !p; if (!p) return;
     bTab.hidden = !EXS().length; bTab.querySelector(".smn-bdtl").textContent = tt.bd; bTab.title = tt.bdOpen; bTab.setAttribute("aria-label", tt.bdOpen);
+    aTab.hidden = bTab.hidden || ROLE !== "t"; aTab.title = tt.aiOpen; aTab.setAttribute("aria-label", tt.aiOpen);
     const edId = BD.ed && BD.ed.id, gh = [...BD.gh.values()].filter(g => g.p === PAGE);
     const its = hidden ? [] : bview().filter(x => x.id !== edId && !BD.gh.has(x.id));
     if (!BD.drag) bWrap.innerHTML = its.map(it => wbHtml(it)).join("") + gh.map(g => wbHtml(g, true)).join("");
@@ -381,11 +396,13 @@
   function bdPos() {
     if (bdL.hidden) return; const W = R.clientWidth;
     /* язичок: біля правого краю вправи, посередині її видимої частини */
-    const ex = curEx(); bTab.classList.toggle("off", !!BD.ed);
+    const ex = curEx(); bTab.classList.toggle("off", !!BD.ed); aTab.classList.toggle("off", !!BD.ed);
     if (ex) { const er = ex.getBoundingClientRect(), pr = PG().getBoundingClientRect(), top = Math.max(er.top, 64), bot = Math.min(er.bottom, innerHeight - 10);
-      if (bot - top < 40) bTab.style.opacity = "0";
-      else { bTab.style.opacity = ""; const w = bTab.offsetWidth || 30, x = Math.min(W - w, Math.max(er.right + 2, pr.right - w - 2));
-        Object.assign(bTab.style, { left: x + "px", top: ((top + bot) / 2 - bTab.offsetHeight / 2) + "px" }); bTab.classList.toggle("edge", x >= W - w) } }
+      const two = !aTab.hidden, hb = bTab.offsetHeight, ha = two ? aTab.offsetHeight + 8 : 0;
+      if (bot - top < 40) { bTab.style.opacity = "0"; aTab.style.opacity = "0" }
+      else { bTab.style.opacity = ""; aTab.style.opacity = ""; const w = bTab.offsetWidth || 30, x = Math.min(W - w, Math.max(er.right + 2, pr.right - w - 2)), y = (top + bot) / 2 - (hb + ha) / 2;
+        Object.assign(bTab.style, { left: x + "px", top: y + "px" }); bTab.classList.toggle("edge", x >= W - w);
+        if (two) { Object.assign(aTab.style, { left: x + "px", top: (y + hb + 8) + "px" }); aTab.classList.toggle("edge", x >= W - w) } } }
     const w = BW() + "px";
     bWrap.querySelectorAll(".smn-wb").forEach(b => { if (b.classList.contains("drag")) return;
       const id = b.dataset.id, it = b.classList.contains("ghost") ? BD.gh.get(id) : bview().find(x => x.id === id), s = it && bdSpot(it);
@@ -398,6 +415,7 @@
     if (!ed) { if (BD.el) { BD.el.remove(); BD.el = BD.ta = null } return }
     if (BD.el && BD.el._ed === ed) { BD.el.style.setProperty("--mk", MARK[ed.c] || MARK[0]); return }
     if (BD.el) BD.el.remove();
+    if (ed.k === "ai") return aiEd(ed);
     const tt = t(), el = BD.el = document.createElement("div"); el._ed = ed; el.className = "smn-wb smn-wbe"; el.style.setProperty("--mk", MARK[ed.c] || MARK[0]);
     el.setAttribute("role", "group"); el.setAttribute("aria-label", tt.bdEx);
     el.innerHTML = `<div class="smn-wbh smn-wbbar" title="${esc(tt.drag)}"><span class="smn-bdmk" role="group" aria-label="${esc(tt.bdMark)}">${MARK.map((c, i) =>
@@ -444,11 +462,13 @@
     BD.ed = { id: null, nid: nid(), a, c: BD.col, v: "" }; bdRender(); liveSend(true);
   }
   function bdOpen(it) {
+    if (it.ai) return aiOpen(it);
     if (BD.ed) bdSave(); const p = bdXY(it); if (!p) return;
     const a = Object.assign({}, it.a, { x: Math.round(p.x), y: Math.round(p.y) }), c = it.c != null ? it.c : 0;
     BD.ed = { id: it.id, nid: it.id, a, c, v: it.t, t0: it.t, c0: c, a0: JSON.stringify(it.a) }; bdRender(); liveSend(true);
   }
   function bdSave() {
+    if (BD.ed && BD.ed.k === "ai") return aiSave();
     const ed = BD.ed; if (!ed) return; BD.ed = null; const v = String(ed.v || "").replace(/\s+$/, "").replace(/^\n+/, "");
     if (ed.id) {
       if (!v.trim()) delNote(ed.id);
@@ -461,7 +481,8 @@
   function bdCancel() { const ed = BD.ed; if (!ed) return; BD.ed = null; bdRender(); liveEnd(ed) }
   /* живий текст: співрозмовник бачить, що пишемо (не зберігається) */
   function liveMsg(ed, end) {
-    const m = { op: "live", p: PAGE, lv: end ? { id: ed.nid, end: 1 } : { id: ed.nid, by: ROLE, a: ed.a, c: ed.c, t: clip(ed.v || "", MAXT) } };
+    const m = { op: "live", p: PAGE, lv: end ? { id: ed.nid, end: 1 } : ed.k === "ai" ? { id: ed.nid, by: ROLE, k: "ai", a: ed.a, t: aiNorm(ed.q), st: ed.st || "", ai: ed.res && ed.resQ === aiNorm(ed.q) ? ed.res : null }
+      : { id: ed.nid, by: ROLE, a: ed.a, c: ed.c, t: clip(ed.v || "", MAXT) } };
     if (ROLE === "s") { m.dev = DEV; m.who = NICK() } return m;
   }
   function liveSend(now) {
@@ -475,6 +496,8 @@
     if (v.end) { if (BD.gh.delete(v.id) && m.p === PAGE) bdRender(); return }
     const it = clean({ id: v.id, by: v.by, dev: m.dev, who: m.who, a: v.a, t: v.t, c: v.c, at: Date.now() });
     if (!it || it.a.x == null) return; it.p = m.p; it.seen = Date.now();
+    if (v.k === "ai") { if (it.by !== "t") return; it.k = "ai"; it.ai = aiClean(v.ai); it.st = ["wait", "err"].includes(v.st) ? v.st : "";       // AI — лише викладач
+      BD.gh.set(v.id, it); if (m.p === PAGE) bdRender(); return }
     const had = BD.gh.has(v.id); BD.gh.set(v.id, it); if (m.p !== PAGE) return;
     const b = had && [...bWrap.querySelectorAll(".smn-wb.ghost")].find(x => x.dataset.id === v.id);
     if (!b) return bdRender();                                                     // уже на дошці — лише текст, колір і місце (без перемальовування)
@@ -505,6 +528,154 @@
   bWrap.addEventListener("pointerup", bdUp); bWrap.addEventListener("pointercancel", bdUp);
   let bsT = 0;
   addEventListener("scroll", () => { cancelAnimationFrame(bsT); bsT = requestAnimationFrame(bdPos) }, { passive: true });
+
+  /* ---------- ✨ AI-дошка: переклад слова чи виразу через Gemini (05.12) ----------
+     Язичок «AI» — під язичком «Дошка», лише у викладача (учень AI не користується, але бачить усе: що викладач питає, відповідь і збережені AI-нотатки).
+     Gemini — ключ API Google-акаунта викладача (aistudio.google.com/apikey), лежить лише на його комп'ютері: localStorage sd_ai_key; учню не передається.
+     Запит — після паузи в наборі (0,8 с) або Enter: слово / вираз мовою уроку (або мовою учня) → словникова форма, переклад мовою учня, 2 приклади вжитку з перекладом.
+     Enter, коли відповідь уже є, — AI-нотатка лишається на сторінці (запис w:2, ai {q, w, tr, ex:[{s,t}×2]}; t — те саме простим текстом: файл і старий mn.js).
+     Її можна перетягти куди завгодно (як дошечку); клацнути — змінити; ✕ — стерти. Готові відповіді — localStorage sd_ai_cache (до 300). */
+  const AIM = ["gemini-flash-latest", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"];
+  const AIC = jp(LS("sd_ai_cache"), {});
+  const aTab = document.createElement("button"); aTab.type = "button"; aTab.className = "smn-bdt smn-ait"; aTab.innerHTML = `<span class="smn-aiz" aria-hidden="true">✨</span><span class="smn-bdtl">AI</span>`;
+  bdL.insertBefore(aTab, bWrap);
+  const L1 = () => { const m = META && META.lang, h = (document.documentElement.lang || "").slice(0, 2); return m === "uk" || m === "ru" ? m : h === "uk" || h === "ru" ? h : L() };
+  const LNG = { de: "German", en: "English", uk: "Ukrainian", ru: "Russian" };
+  const aiNorm = s => String(s || "").replace(/\s+/g, " ").trim().slice(0, 120);
+  const aiKeyOf = q => TL + "|" + L1() + "|" + q.toLowerCase();
+  function aiClean(o) {                                    // відповідь Gemini / чужі дані — лише відомі поля
+    if (!o || typeof o !== "object") return null; const s = (v, n) => clip(typeof v === "string" ? v : "", n).trim();
+    const ex = (Array.isArray(o.ex) ? o.ex : []).slice(0, 2).map(e => ({ s: s(e && e.s, 240), t: s(e && e.t, 240) })).filter(e => e.s);
+    const r = { q: s(o.q, 120), w: s(o.w, 120), tr: s(o.tr, 200), ex }; return r.w || r.tr ? r : null;
+  }
+  const aiText = r => [`${r.w}${r.tr ? " — " + r.tr : ""}`, ...r.ex.map((e, i) => `${i + 1}) ${e.s}${e.t ? " — " + e.t : ""}`)].join("\n");
+  function aiPrompt(q) {
+    const tl = LNG[TL], l1 = LNG[L1()] || "Ukrainian", ctx = BD.ed && resolve(BD.ed.a) ? txt(resolve(BD.ed.a)).slice(0, 400) : "";
+    return `You help a ${tl} teacher whose students are native ${l1} speakers. Translate the word or expression below.
+The input is in ${tl} or in ${l1}. Return ONLY JSON: {"w": "...", "tr": "...", "ex": [{"s": "...", "t": "..."}, {"s": "...", "t": "..."}]}
+- "w": the ${tl} word or expression in dictionary form${TL === "de" ? " (nouns with article and plural, e.g. \"der Termin, -e\"; verbs in the infinitive; reflexive verbs with \"sich\")" : " (verbs as \"to ...\", phrasal verbs complete)"}. If the input is in ${l1}, give its ${tl} equivalent.
+- "tr": the ${l1} translation: 1–3 most common meanings, comma separated, short. Write only in ${l1}${l1 === "Ukrainian" ? " (never Russian)" : ""}.
+- "ex": exactly 2 short, natural ${tl} example sentences (A2–B1) that use "w", the most typical uses first; "t" is the ${l1} translation of each sentence.
+${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : ""}Input: """${q}"""`;
+  }
+  async function gemini(q) {
+    const key = LS("sd_ai_key"); if (!key) { const e = new Error("nokey"); e.code = "nokey"; throw e }
+    const ms = [...new Set([LS("sd_ai_model"), ...AIM].filter(Boolean))]; let last = null;
+    for (const m of ms) {
+      const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 25000); let r;
+      try { r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, { method: "POST", signal: ac.signal,
+        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: aiPrompt(q) }] }], generationConfig: { responseMimeType: "application/json" } }) }) }
+      catch (e) { clearTimeout(tm); const x = new Error("net"); x.code = "net"; throw x }
+      clearTimeout(tm);
+      const j = await r.json().catch(() => null);
+      if (r.status === 404) { last = 404; continue }                                   // такої моделі вже немає — наступна
+      if (!r.ok) { const msg = (j && j.error && j.error.message) || ""; const e = new Error(msg || String(r.status));
+        e.code = r.status === 429 ? "limit" : (r.status === 400 && /api.?key/i.test(msg)) || r.status === 401 || r.status === 403 ? "key" : "err"; throw e }
+      if (LS("sd_ai_model") !== m) LS("sd_ai_model", m);
+      const s = ((j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || []).map(p => p.text || "").join("").replace(/^\s*```(?:json)?|```\s*$/g, "");
+      let o = null; try { o = JSON.parse(s) } catch (e) { const k = s.match(/\{[\s\S]*\}/); if (k) try { o = JSON.parse(k[0]) } catch (x) { } }
+      const res = aiClean(o); if (!res) { const e = new Error("parse"); e.code = "parse"; throw e } return res;
+    }
+    const e = new Error("model " + last); e.code = "err"; throw e;
+  }
+  function aiResHtml(r, st, err) {
+    const tt = t();
+    if (st === "wait") return `<div class="smn-aiwait">${esc(tt.aiWait)}</div>`;
+    if (st === "err") return `<div class="smn-aierr">${esc(err || tt.aiErr)}</div>`;
+    if (!r) return "";
+    return `<div class="smn-aiw" lang="${TL}">${esc(r.w)}</div>${r.tr ? `<div class="smn-aitr">→ ${esc(r.tr)}</div>` : ""}
+      ${r.ex.length ? `<ol class="smn-aiex">${r.ex.map(e => `<li><span lang="${TL}">${esc(e.s)}</span>${e.t ? `<i>${esc(e.t)}</i>` : ""}</li>`).join("")}</ol>` : ""}`;
+  }
+  /* збережена AI-нотатка і те, що викладач зараз питає (у учня — «привид») */
+  function aiHtml(it, ghost) {
+    const tt = t(), m = !ghost && mine(it), del = !ghost && canDelB(it), r = it.ai;
+    return `<div class="smn-wb smn-ai${ghost ? " ghost" : ""}${m ? " mine" : ""}" data-id="${esc(it.id)}" style="--tilt:${ghost ? 0 : (tilt(it.id) * .4).toFixed(2)}deg"${m ? ` title="${esc(tt.bdEdit)}"` : ""}>
+      <div class="smn-wbh"><b class="smn-aib">✨ AI</b>${ghost ? `<span class="smn-aiwho">${esc(tt.aiAsks(whoOf(it)))}</span>` : `<small>${hhmm(it.at)}</small>`}<span class="smn-sp"></span>${del ? `<button type="button" data-b="del" title="${esc(tt.bdDel)}" aria-label="${esc(tt.bdDel)}">✕</button>` : ""}</div>
+      ${ghost ? `<div class="smn-aiq0" lang="${TL}">${esc(it.t || "")}<i class="smn-caret" aria-hidden="true"></i></div>` : ""}
+      <div class="smn-air">${aiResHtml(r, ghost ? it.st : "", ghost && it.st === "err" ? tt.aiErr : "")}</div></div>`;
+  }
+  function aiNew(ex) {
+    if (ROLE !== "t") return; ex = ex || curEx(); if (!ex) return; if (BD.ed) bdSave();
+    const a = anchorOf(ex); if (!a) return; const er = ex.getBoundingClientRect(), w = BW();
+    a.x = ci(er.width - w - 12, 0, 1600); a.y = ci(Math.max(er.top, 70) - er.top + 10, 0, Math.max(0, er.height - 90));
+    if (hidden) { hidden = false; LS("sd_mn_hide", null) }
+    BD.ed = { k: "ai", id: null, nid: nid(), a, q: "", res: null, resQ: "", st: "", n: 0 }; bdRender(); liveSend(true);
+  }
+  function aiOpen(it) {
+    if (ROLE !== "t") return; if (BD.ed) bdSave(); const p = bdXY(it); if (!p) return;
+    const a = Object.assign({}, it.a, { x: Math.round(p.x), y: Math.round(p.y) }), q = it.ai.q || it.ai.w;
+    BD.ed = { k: "ai", id: it.id, nid: it.id, a, q, res: it.ai, resQ: aiNorm(q), st: "ok", n: 0, a0: JSON.stringify(it.a) }; bdRender(); liveSend(true);
+  }
+  function aiAsk(ed, thenSave) {
+    const q = aiNorm(ed.q); if (q.length < 2) return;
+    if (ed.resQ === q && ed.res) { if (thenSave) bdSave(); return }
+    if (ed.st === "wait" && ed.pq === q) { if (thenSave) ed.ts = true; return }        // уже питаємо — збережемо, щойно прийде відповідь
+    const k = aiKeyOf(q), n = ++ed.n; ed.pq = q; ed.ts = !!thenSave;
+    const done = (res, st, err) => { if (BD.ed !== ed || ed.n !== n) return; ed.pq = ""; ed.st = st; ed.err = err || ""; if (res) { ed.res = res; ed.resQ = q } aiShow(ed); liveSend(true);
+      if (res && ed.ts && aiNorm(ed.q) === q) bdSave() };
+    if (AIC[k]) return done(Object.assign({}, AIC[k], { q }), "ok");
+    ed.st = "wait"; ed.res = null; aiShow(ed); liveSend(true);
+    gemini(q).then(res => { res.q = q; AIC[k] = res; const ks = Object.keys(AIC); ks.slice(0, Math.max(0, ks.length - 300)).forEach(x => delete AIC[x]); LS("sd_ai_cache", JSON.stringify(AIC)); done(res, "ok") })
+      .catch(e => { const tt = t(); if (e.code === "nokey") { if (BD.ed === ed) aiKeyShow(true); return }
+        done(null, "err", { key: tt.aiBad, limit: tt.aiLimit, net: tt.aiNet, parse: tt.aiParse }[e.code] || tt.aiErr) });
+  }
+  function aiShow(ed) { const el = BD.el; if (!el || el._ed !== ed) return; const b = el.querySelector(".smn-air"); if (b) b.innerHTML = aiResHtml(ed.res, ed.st, ed.err); bdPos() }
+  function aiKeyShow(on) {
+    const el = BD.el; if (!el) return; const k = el.querySelector(".smn-aik"), q = el.querySelector(".smn-aiq");
+    k.hidden = !on; q.hidden = on; el.querySelector(".smn-air").hidden = on; el.querySelector(".smn-wbhint").hidden = on;
+    el.querySelector('[data-e="kdel"]').hidden = !LS("sd_ai_key");
+    setTimeout(() => { const f = on ? k.querySelector("input") : q.querySelector("input"); if (f) f.focus({ preventScroll: true }) }, 30);
+  }
+  function aiEd(ed) {
+    const tt = t(), el = BD.el = document.createElement("div"); el._ed = ed; el.className = "smn-wb smn-wbe smn-ai"; el.setAttribute("role", "group"); el.setAttribute("aria-label", tt.aiOpen);
+    el.innerHTML = `<div class="smn-wbh smn-wbbar" title="${esc(tt.drag)}"><b class="smn-aib">✨ AI · Gemini</b><span class="smn-sp"></span>
+      <button type="button" data-e="key" title="${esc(tt.aiKey)}" aria-label="${esc(tt.aiKey)}">⚙</button><button type="button" class="smn-wbok" data-e="ok" title="${esc(tt.aiSave)}" aria-label="${esc(tt.aiSave)}">✓</button><button type="button" data-e="x" title="${esc(tt.bdClose)}" aria-label="${esc(tt.bdClose)}">✕</button></div>
+      <div class="smn-aiq"><input type="text" class="smn-aii" maxlength="120" spellcheck="false" autocomplete="off" placeholder="${esc(tt.aiPh)}" aria-label="${esc(tt.aiPh)}"></div>
+      <div class="smn-air" aria-live="polite"></div><div class="smn-wbhint">${esc(tt.aiHint)}</div>
+      <div class="smn-aik" hidden><b>${esc(tt.aiConnect)}</b><ol><li>${esc(tt.aiStep1)} <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></li><li>${esc(tt.aiStep2)}</li><li>${esc(tt.aiStep3)}</li></ol>
+        <input type="password" class="smn-aikey" placeholder="AIza…" autocomplete="off" spellcheck="false" aria-label="${esc(tt.aiKey)}">
+        <div class="smn-row"><button type="button" class="smn-b" data-e="kdel">${esc(tt.aiKeyDel)}</button><button type="button" class="smn-b pri" data-e="ksave">${esc(tt.aiKeySave)}</button></div>
+        <div class="smn-aimsg" role="status"></div><small>${esc(tt.aiKeyNote)}</small></div>`;
+    const inp = el.querySelector(".smn-aii"), kin = el.querySelector(".smn-aikey"), msg = el.querySelector(".smn-aimsg"); inp.value = ed.q || "";
+    let pt = 0;
+    inp.oninput = () => { ed.q = inp.value; liveSend(); clearTimeout(pt); const q = aiNorm(ed.q);
+      if (q !== ed.resQ && ed.st !== "wait") { ed.st = ""; aiShow(ed) } if (q.length >= 2) pt = setTimeout(() => { if (BD.ed === ed) aiAsk(ed) }, 800) };
+    inp.onkeydown = e => { e.stopPropagation(); if (e.key === "Escape") { e.preventDefault(); bdCancel() } else if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); clearTimeout(pt); aiAsk(ed, true) } };
+    kin.onkeydown = e => { e.stopPropagation(); if (e.key === "Enter") { e.preventDefault(); el.querySelector('[data-e="ksave"]').click() } else if (e.key === "Escape") { e.preventDefault(); if (LS("sd_ai_key")) aiKeyShow(false); else bdCancel() } };
+    el.addEventListener("mousedown", e => { if (e.target.closest(".smn-wbbar button")) e.preventDefault() });
+    el.addEventListener("click", async e => { const b = e.target.closest("button"); if (!b) return; const k = b.dataset.e;
+      if (k === "ok") { clearTimeout(pt); return aiAsk(ed, true) } if (k === "x") return bdCancel();
+      if (k === "key") return aiKeyShow(el.querySelector(".smn-aik").hidden);
+      if (k === "kdel") { LS("sd_ai_key", null); LS("sd_ai_model", null); kin.value = ""; msg.textContent = ""; return aiKeyShow(true) }
+      if (k === "ksave") { const v = kin.value.trim(); if (!/^[\w-]{20,200}$/.test(v)) { msg.textContent = t().aiBad; return }
+        const old = LS("sd_ai_key"); LS("sd_ai_key", v); b.disabled = true; msg.textContent = t().aiCheck;
+        try { await gemini("Haus"); kin.value = ""; msg.textContent = ""; aiKeyShow(false); if (aiNorm(ed.q).length >= 2) aiAsk(ed) }
+        catch (x) { if (x.code === "key" || x.code === "err") { if (old) LS("sd_ai_key", old); else LS("sd_ai_key", null) }
+          msg.textContent = { key: t().aiBad, limit: t().aiLimit, net: t().aiNet }[x.code] || t().aiErr }
+        b.disabled = false } });
+    const bar = el.querySelector(".smn-wbbar");                                       // перетягнути за верхню планку
+    bar.addEventListener("pointerdown", e => { if (e.button || e.target.closest("button")) return; e.preventDefault(); const r = el.getBoundingClientRect();
+      BD.edrag = { dx: e.clientX - r.left, dy: e.clientY - r.top, pid: e.pointerId }; el.classList.add("drag"); try { bar.setPointerCapture(e.pointerId) } catch (x) { } });
+    bar.addEventListener("pointermove", e => { const D = BD.edrag; if (!D || e.pointerId !== D.pid) return; const o = bdL.getBoundingClientRect();
+      el.style.left = (e.clientX - D.dx - o.left) + "px"; el.style.top = (e.clientY - D.dy - o.top) + "px" });
+    const up = e => { const D = BD.edrag; if (!D || e.pointerId !== D.pid) return; BD.edrag = null; el.classList.remove("drag");
+      ed.a = dropAnchor(el, e.clientX - D.dx, e.clientY - D.dy, ed.a); bdPos(); liveSend(); inp.focus({ preventScroll: true }) };
+    bar.addEventListener("pointerup", up); bar.addEventListener("pointercancel", up);
+    bdL.appendChild(el); aiShow(ed);
+    if (!LS("sd_ai_key")) aiKeyShow(true);
+    else setTimeout(() => { if (BD.el === el) { inp.focus({ preventScroll: true }); inp.setSelectionRange(inp.value.length, inp.value.length) } }, 30);
+  }
+  function aiSave() {
+    const ed = BD.ed; if (!ed) return; const q = aiNorm(ed.q);
+    if (!q) return bdCancel();
+    if (!ed.res || ed.resQ !== q) return aiAsk(ed, true);                            // відповіді ще немає — спершу спитати
+    BD.ed = null; const ai = Object.assign({}, ed.res, { q }), ext = bdPx(ed.a);
+    if (ed.id) touch(ed.id, x => { x.t = clip(aiText(ai), MAXT); x.ai = ai; x.a = ed.a; Object.assign(x, ext) });
+    else addNote(ed.a, aiText(ai), Object.assign({ id: ed.nid, w: 2, ai }, ext));
+    liveEnd(ed);
+  }
+  aTab.onclick = () => aiNew();
 
   /* ---------- редагування ---------- */
   function wireEd(root) {
@@ -654,7 +825,7 @@
     const tt = t(), n = view().length, acc = !!NICK();
     return `<div class="smn-m"><b class="smn-mt">📌 ${esc(tt.title)}${n ? ` · ${esc(tt.n(n))}` : ""}</b><div class="smn-st">${esc(status())}</div>
       <button type="button" class="smn-b pri" data-m="add">${esc(tt.add)}</button>
-      ${EXS().length ? `<button type="button" class="smn-b" data-m="bd">${esc(tt.bdMenu)}</button>` : ""}
+      ${EXS().length ? `<button type="button" class="smn-b" data-m="bd">${esc(tt.bdMenu)}</button>` : ""}${EXS().length && ROLE === "t" ? `<button type="button" class="smn-b" data-m="ai">${esc(tt.aiMenu)}</button>` : ""}
       ${n ? `<button type="button" class="smn-b" data-m="hide">${esc(hidden ? tt.show : tt.hide)}</button>` : `<div class="smn-st">${esc(FINE() ? tt.none : tt.noneTouch)}</div>`}
       <div class="smn-mr"><button type="button" class="smn-b" data-m="file">${esc(tt.file)}</button><button type="button" class="smn-b" data-m="share">${esc(tt.share)}</button></div>
       <div class="smn-shr" hidden></div>
@@ -674,6 +845,7 @@
       const k = b.dataset.m;
       if (k === "add") { const P = menuP; menuP = null; window.sitePop.close(P); if (hidden) { hidden = false; LS("sd_mn_hide", null); render() } return pickStart() }
       if (k === "bd") { const P = menuP; menuP = null; window.sitePop.close(P); return bdNew() }
+      if (k === "ai") { const P = menuP; menuP = null; window.sitePop.close(P); return aiNew() }
       if (k === "hide") { hidden = !hidden; LS("sd_mn_hide", hidden ? "1" : null); render(); return menuRefresh() }
       if (k === "login") { const P = menuP; menuP = null; window.sitePop.close(P); return window.siteAcc && window.siteAcc.open("login") }
       if (k === "file") { b.disabled = true; const tx = await exportText(); download(tx); b.disabled = false; return say(t().saved) }
@@ -972,7 +1144,7 @@
     saveProfile: async lessons => { if (!NICK() || !window.siteNotes) return false; (lessons && lessons.length ? lessons : [LESSON]).forEach(les => lessonPages(les).forEach(p => mirP.add(p)));
       clearTimeout(mirT); return await doMirror() }, net: () => ({ mode: NET.mode, st: NET.st, links: [...NET.links.values()].filter(l => l.ok).map(l => l.who || l.skey || l.id) })
   };
-  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=4"; document.head.appendChild(css);
+  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=5"; document.head.appendChild(css);
   document.body.appendChild(layer); document.body.appendChild(plus); document.body.appendChild(bdL);
   css.onload = () => render();
   const ro = window.ResizeObserver ? new ResizeObserver(relayout) : null; if (ro && PG()) ro.observe(PG());

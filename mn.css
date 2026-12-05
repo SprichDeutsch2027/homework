@@ -152,5 +152,42 @@ html.sd-mn-pick .page :is(p,li,tr,.ex,.sec,.chap):hover{outline:2px dashed #7357
   font:inherit;color:var(--mk);caret-color:var(--mk);outline:none}
 .smn-wbta::placeholder{color:#A8AEBF;font-size:13.5px}
 .smn-wbhint{margin-top:2px;font:10px/1.3 Onest,system-ui,sans-serif;color:#9AA0B3}
+/* 05.12: ✨ AI-дошка (Gemini) — переклад слова і 2 приклади; рамка-веселка, шрифт сайту */
+.smn-ait{gap:4px;padding:8px 0 9px;color:#6B4CF0;border-color:#D9CCFF;background:linear-gradient(180deg,#fff,#F5F0FF)}
+.smn-ait .smn-bdtl{font-weight:800;letter-spacing:.08em}
+.smn-ait:hover{border-color:#7357F6}
+.smn-aiz{font-size:13px;line-height:1}
+.smn-wb.smn-ai{border:3px solid transparent;border-radius:16px;padding:4px 12px 10px;color:#1C2238;font:14px/1.38 Onest,system-ui,sans-serif;
+  background:linear-gradient(rgba(255,255,255,.88),rgba(255,255,255,.88)) padding-box,linear-gradient(135deg,#4F7BFF,#9B5CFF 50%,#FF5CA8) border-box;
+  box-shadow:0 14px 28px -16px rgba(83,60,190,.55)}
+.smn-wb.smn-ai::before,.smn-wb.smn-ai::after{display:none}
+.smn-wb.smn-ai.mine:hover{box-shadow:0 0 0 4px rgba(115,87,246,.16),0 14px 28px -16px rgba(83,60,190,.55)}
+.smn-aib{font:800 11px/1.2 Onest,system-ui,sans-serif;letter-spacing:.03em;background:linear-gradient(90deg,#4F7BFF,#9B5CFF,#E2489A);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.smn-aiwho{color:#7357F6;font-weight:600}
+.smn-aiq0{font:600 14px/1.3 Onest,system-ui,sans-serif;color:#4A5168;margin:1px 0 3px}
+.smn-aiq input{display:block;width:100%;box-sizing:border-box;margin:2px 0 4px;padding:6px 10px;border:1.5px solid #D9CCFF;border-radius:10px;background:rgba(255,255,255,.9);
+  font:600 15px/1.3 Onest,system-ui,sans-serif;color:#1C2238;outline:none}
+.smn-aiq input:focus{border-color:#7357F6}
+.smn-aiq[hidden],.smn-air[hidden],.smn-aik[hidden],.smn-wbhint[hidden]{display:none}
+.smn-air:empty{display:none}
+.smn-aiw{font:700 15.5px/1.3 Onest,system-ui,sans-serif;color:#1C2238}
+.smn-aitr{font-size:14px;color:#4A2DB5;margin-top:1px}
+.smn-aiex{margin:6px 0 0;padding:0 0 0 18px;display:grid;gap:4px;font-size:13px}
+.smn-aiex li::marker{color:#9B5CFF;font-weight:700}
+.smn-aiex span{color:#1C2238}
+.smn-aiex i{display:block;font-style:normal;color:#6A7187}
+.smn-aiwait{font-size:13px;font-weight:600;background:linear-gradient(90deg,#9097AB 30%,#9B5CFF 50%,#9097AB 70%) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:smn-shim 1.3s linear infinite}
+@keyframes smn-shim{to{background-position:-200% 0}}
+.smn-aierr{font-size:13px;color:#C0334D}
+.smn-aik{display:grid;gap:6px;font-size:13px;color:#1C2238}
+.smn-aik ol{margin:0;padding-left:18px;display:grid;gap:2px}
+.smn-aik a{color:#7357F6;font-weight:600;overflow-wrap:anywhere}
+.smn-aik input{box-sizing:border-box;width:100%;padding:6px 10px;border:1.5px solid #D9CCFF;border-radius:10px;font:13px/1.3 Onest,system-ui,sans-serif;outline:none}
+.smn-aik input:focus{border-color:#7357F6}
+.smn-aik .smn-row{margin-top:0}
+.smn-aik .smn-b{padding:4px 10px;font-size:12px}
+.smn-aik small{color:#8A90A3;font-size:11px}
+.smn-aimsg{font-size:12.5px;color:#C0334D}
+.smn-aimsg:empty{display:none}
 @media print{.smn-layer,.smn-plus,.smn-toast,.smn-knocks{display:none!important}html.sd-mn-shift .page{margin-left:auto!important;margin-right:auto!important}}
-@media(prefers-reduced-motion:reduce){.smn-plus,.smn-bdt,.smn-wb,.smn-caret{transition:none;animation:none}}
+@media(prefers-reduced-motion:reduce){.smn-plus,.smn-bdt,.smn-wb,.smn-caret,.smn-aiwait{transition:none;animation:none}}
