@@ -192,5 +192,11 @@
  "part2": true,
  "part3": true,
  "drill": 3,
- "hw": "https://sprichdeutsch2027.github.io/homework/de8_U4_A2_2026-12-05.html"
+ "hw": "https://sprichdeutsch2027.github.io/homework/de8_U4_A2_2026-12-05.html",
+ "extra": [
+  {
+   "file": "extra1.html",
+   "title": "Farben & Dinge um mich herum · додаткові вправи"
+  }
+ ]
 }
