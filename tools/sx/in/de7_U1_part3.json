@@ -1,0 +1,50 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de7_U1_part3_0",
+   "s": "Wo ist die Tasse?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de7_U1_part3_1",
+   "s": "Wie ist der Tee?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de7_U1_part3_2",
+   "s": "Wann bist du hier?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de7_U1_part3_3",
+   "s": "Wo ist die Rechnung?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de7_U1_part3_4",
+   "s": "Was ist hier gut?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de7_U1_part3_5",
+   "s": "Ist der Tee warm?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de7_U1_part3_6",
+   "s": "Ich möchte zahlen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de7_U1_part3_7",
+   "s": "Sie: Haben Sie Zeit?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de7_U1_part3_8",
+   "s": "Ist die Tasse neu?",
+   "src": "part3.html"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de7_U1_part2_0",
+   "s": "Einen Kaffee, bitte!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de7_U1_part2_1",
+   "s": "Ali: Hallo, Max!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de7_U1_part2_2",
+   "s": "Was darf's sein?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de7_U1_part2_3",
+   "s": "Ali: Ja, hier.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de7_U1_part2_4",
+   "s": "Oh, ein Foto!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de7_U1_part2_5",
+   "s": "Was ist das?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de7_U1_part2_6",
+   "s": "Ist der Kuchen gut?",
+   "src": "part2.html"
+  }
+ ]
+}

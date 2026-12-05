@@ -1,0 +1,70 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de7_U1_part1_0",
+   "s": "Bist du oft beim Bäcker?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de7_U1_part1_1",
+   "s": "Bist du jetzt müde?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de7_U1_part1_2",
+   "s": "Wann hast du heute Pause?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de7_U1_part1_3",
+   "s": "Hast du jetzt Hunger?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de7_U1_part1_4",
+   "s": "Clara ist neu hier.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de7_U1_part1_5",
+   "s": "Frau Schmidt ist heute da.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de7_U1_part1_6",
+   "s": "Was darf's sein?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de7_U1_part1_7",
+   "s": "Ja, sehr groß.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de7_U1_part1_8",
+   "s": "Sie sind gut, Clara!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de7_U1_part1_9",
+   "s": "Ist zu Hause Kaffee da?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de7_U1_part1_10",
+   "s": "Hast du immer Saft da?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de7_U1_part1_11",
+   "s": "Wie groß ist deine Tasse?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de7_U1_part1_12",
+   "s": "Ist Wasser im Büro kalt?",
+   "src": "part1.html"
+  }
+ ]
+}
