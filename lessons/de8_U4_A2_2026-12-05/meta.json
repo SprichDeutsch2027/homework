@@ -1,0 +1,192 @@
+{
+ "slug": "de8_U4_A2_2026-12-05",
+ "date": "2026-12-05",
+ "date_h": "05.12.2026",
+ "id": "de8_U4",
+ "level": "A2",
+ "title": "Farben & Dinge um mich herum · урок 4",
+ "stufe": "A2",
+ "lang": "uk",
+ "part1": true,
+ "words": [
+  {
+   "w": "die Brille",
+   "f": "die Brillen",
+   "tr": "окуляри",
+   "ex": "Wo ist meine Brille?",
+   "ext": "Де мої окуляри?",
+   "k": "c"
+  },
+  {
+   "w": "der Geldbeutel",
+   "f": "die Geldbeutel",
+   "tr": "гаманець",
+   "ex": "Mein Geldbeutel ist braun.",
+   "ext": "Мій гаманець коричневий.",
+   "k": "c"
+  },
+  {
+   "w": "hellblau",
+   "tr": "блакитний, світло-синій",
+   "ex": "Das Heft ist hellblau.",
+   "ext": "Зошит блакитний.",
+   "k": "c"
+  },
+  {
+   "w": "der Regenschirm",
+   "f": "die Regenschirme",
+   "tr": "парасолька",
+   "ex": "Nimm einen Regenschirm mit!",
+   "ext": "Візьми парасольку!",
+   "k": "c"
+  },
+  {
+   "w": "verlieren",
+   "f": "hat verloren",
+   "tr": "губити, загубити",
+   "ex": "Ich habe meinen Schlüssel verloren.",
+   "ext": "Я загубила свій ключ.",
+   "k": "c"
+  },
+  {
+   "w": "der Kuli",
+   "f": "die Kulis",
+   "tr": "кулькова ручка",
+   "ex": "Hast du einen Kuli für mich?",
+   "ext": "У тебе є для мене ручка?",
+   "k": "c"
+  },
+  {
+   "w": "das Fundbüro",
+   "f": "die Fundbüros",
+   "tr": "бюро знахідок",
+   "ex": "Frag doch mal im Fundbüro!",
+   "ext": "Спитай у бюро знахідок!",
+   "k": "c"
+  },
+  {
+   "w": "die Sachen (Pl.)",
+   "tr": "речі",
+   "ex": "Meine Sachen sind im Rucksack.",
+   "ext": "Мої речі в рюкзаку.",
+   "k": "c"
+  },
+  {
+   "w": "rosa",
+   "tr": "рожевий",
+   "ex": "Die Tasse ist rosa.",
+   "ext": "Чашка рожева.",
+   "k": "c"
+  },
+  {
+   "w": "der Schlüsselbund",
+   "f": "die Schlüsselbunde",
+   "tr": "в'язка ключів",
+   "ex": "Mein Schlüsselbund ist schwer.",
+   "ext": "Моя в'язка ключів важка.",
+   "k": "c"
+  },
+  {
+   "w": "beschreiben",
+   "f": "hat beschrieben",
+   "tr": "описувати, описати",
+   "ex": "Kannst du die Tasche beschreiben?",
+   "ext": "Можеш описати сумку?",
+   "k": "c"
+  },
+  {
+   "w": "das Ladekabel",
+   "f": "die Ladekabel",
+   "tr": "зарядний кабель, зарядка",
+   "ex": "Das Ladekabel liegt auf dem Tisch.",
+   "ext": "Зарядка лежить на столі.",
+   "k": "c"
+  },
+  {
+   "w": "bunt",
+   "tr": "різнокольоровий, строкатий",
+   "ex": "Der Ball ist bunt.",
+   "ext": "М'яч різнокольоровий.",
+   "k": "c"
+  },
+  {
+   "w": "liegen lassen",
+   "f": "hat liegen lassen",
+   "tr": "залишити (забути десь)",
+   "ex": "Ich habe das Handy im Bus liegen lassen.",
+   "ext": "Я залишила телефон в автобусі.",
+   "k": "c"
+  },
+  {
+   "w": "der Rucksack",
+   "f": "die Rucksäcke",
+   "tr": "рюкзак",
+   "ex": "Der Rucksack ist neu.",
+   "ext": "Рюкзак новий.",
+   "k": "c"
+  },
+  {
+   "w": "aus Leder (das Leder)",
+   "tr": "зі шкіри, шкіряний",
+   "ex": "Die Tasche ist aus Leder.",
+   "ext": "Сумка зі шкіри.",
+   "k": "s"
+  },
+  {
+   "w": "aus Plastik (das Plastik)",
+   "tr": "з пластику, пластиковий",
+   "ex": "Die Flasche ist aus Plastik.",
+   "ext": "Пляшка з пластику.",
+   "k": "s"
+  },
+  {
+   "w": "das Material",
+   "f": "die Materialien",
+   "tr": "матеріал",
+   "ex": "Welches Material ist das?",
+   "ext": "Що це за матеріал?",
+   "k": "s"
+  },
+  {
+   "w": "das Metall",
+   "f": "die Metalle",
+   "tr": "метал",
+   "ex": "Der Schlüssel ist aus Metall.",
+   "ext": "Ключ із металу.",
+   "k": "s"
+  },
+  {
+   "w": "der Stoff",
+   "f": "die Stoffe",
+   "tr": "тканина",
+   "ex": "Der Geldbeutel ist aus Stoff.",
+   "ext": "Гаманець із тканини.",
+   "k": "s"
+  },
+  {
+   "w": "dunkelgrün",
+   "tr": "темно-зелений",
+   "ex": "Mein Heft ist dunkelgrün.",
+   "ext": "Мій зошит темно-зелений.",
+   "k": "s"
+  },
+  {
+   "w": "gehören (+ Dativ)",
+   "f": "hat gehört",
+   "tr": "належати",
+   "ex": "Das Buch gehört mir.",
+   "ext": "Ця книжка моя.",
+   "k": "s"
+  },
+  {
+   "w": "aussehen",
+   "f": "hat ausgesehen",
+   "tr": "виглядати",
+   "ex": "Wie sieht dein Handy aus?",
+   "ext": "Як виглядає твій телефон?",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
