@@ -7,11 +7,13 @@
 html.sd-mn-shift .page{margin-left:var(--mn-ml)!important;margin-right:var(--mn-mr)!important}
 .smn-g{position:absolute;display:grid;gap:8px}
 /* 04.12: мелок і пропис — як малюнки уроку: неровні кольорові лінії (фільтр #smn-crayon у шарі), текст — Caveat */
-.smn-c{position:relative;box-sizing:border-box;--mc:#13A07A;--ink:#0D6B52;background:rgba(243,255,249,.9);border-radius:12px 18px 14px 16px/16px 12px 18px 12px;
-  box-shadow:0 8px 18px -13px rgba(28,34,56,.5);padding:7px 12px 9px 13px;font:14px/1.42 Onest,system-ui,sans-serif;color:#1C2238;text-align:left}
-.smn-c::before{content:"";position:absolute;inset:-1px;border:2.6px solid var(--mc);border-radius:inherit;filter:url(#smn-crayon);opacity:.9;pointer-events:none}
-.smn-c::after{content:"";position:absolute;inset:4px -3px -3px 4px;border:1.6px solid var(--mc);border-radius:16px 10px 17px 11px/10px 16px 11px 17px;filter:url(#smn-crayon);opacity:.38;pointer-events:none}
-.smn-c.bt{--mc:#E0475E;--ink:#A82239;background:rgba(255,246,248,.92)}
+/* 05.12: округлі (у кожної трохи своя форма — --shape з mn.js) і різнокольорові: свій фон і своє чорнило (k0…k7; колір можна вибрати в редакторі) */
+.smn-c{position:relative;box-sizing:border-box;--mc:#13A07A;--ink:#0B6A4F;--bg:#E8FAF1;background:var(--bg);border-radius:var(--shape,40px);
+  box-shadow:0 10px 22px -15px rgba(28,34,56,.55);padding:11px 20px 13px 21px;font:14px/1.42 Onest,system-ui,sans-serif;color:#1C2238;text-align:left}
+.smn-c::before{content:"";position:absolute;inset:-1px;border:2.6px solid var(--mc);border-radius:inherit;filter:url(#smn-crayon);opacity:.85;pointer-events:none}
+.smn-c::after{content:"";position:absolute;inset:4px -3px -3px 4px;border:1.6px solid var(--mc);border-radius:inherit;filter:url(#smn-crayon);opacity:.32;pointer-events:none}
+:is(.smn-c,.smn-dot).k0{--mc:#13A07A;--ink:#0B6A4F;--bg:#E8FAF1}:is(.smn-c,.smn-dot).k1{--mc:#E0475E;--ink:#A3203A;--bg:#FFEDF1}:is(.smn-c,.smn-dot).k2{--mc:#2F8BDB;--ink:#0F5A9C;--bg:#E7F2FF}:is(.smn-c,.smn-dot).k3{--mc:#D9A300;--ink:#6E4E00;--bg:#FFF6CC}
+:is(.smn-c,.smn-dot).k4{--mc:#7357F6;--ink:#4A2DB5;--bg:#F0EBFF}:is(.smn-c,.smn-dot).k5{--mc:#EE7A2C;--ink:#9C3F0A;--bg:#FFEBDD}:is(.smn-c,.smn-dot).k6{--mc:#17A2AE;--ink:#0A5F69;--bg:#E0F7F6}:is(.smn-c,.smn-dot).k7{--mc:#CF41BC;--ink:#85197A;--bg:#FBE9F9}
 .smn-defs{position:absolute;width:0;height:0;overflow:hidden}
 .smn-c:focus-visible{outline:2px dashed var(--mc);outline-offset:2px}
 .smn-h{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#6A7187;margin-bottom:0;position:relative;z-index:1}
@@ -23,21 +25,38 @@ html.sd-mn-shift .page{margin-left:var(--mn-ml)!important;margin-right:var(--mn-
 .smn-h button:hover{background:rgba(28,34,56,.07)}
 @media(hover:none){.smn-h button{opacity:.65}}
 .smn-t{white-space:pre-wrap;overflow-wrap:anywhere;font:400 22px/1.12 "SD Caveat","Caveat",cursive;color:var(--ink);position:relative;z-index:1}
-.smn-tr{margin-top:3px;font-size:12.5px;color:#5E6680;position:relative;z-index:1}
+.smn-tr{margin-top:3px;font-size:12.5px;color:#5E6680;position:relative;z-index:1;border-radius:8px}
 .smn-tr:empty{display:none}
+/* 05.12: переклад можна виправити — клацнути по ньому; виправлений позначено ✎ */
+.smn-tr.can{cursor:pointer}
+.smn-tr.can:hover{background:rgba(255,255,255,.65);box-shadow:0 0 0 3px rgba(255,255,255,.65)}
+.smn-tr.can:hover div:last-child::after,.smn-tr.can:focus-visible div:last-child::after{content:" ✎";color:var(--mc)}
+.smn-tr.can:focus-visible{outline:2px dashed var(--mc);outline-offset:2px}
+.smn-tr.fix div:last-child::after{content:" ✎";color:var(--mc);opacity:.7}
 .smn-tr div::before{content:"→ ";color:var(--mc)}
 .smn-tr i{font-style:normal;color:#9097AB}
 .smn-tr i::after{content:" —"}
-.smn-ln{position:absolute;height:0;border-top:2.4px solid rgba(19,160,122,.6);filter:url(#smn-crayon);pointer-events:none}
-.smn-ln.bt{border-color:rgba(224,71,94,.6)}
+.smn-ln{position:absolute;height:0;border-top:2.4px solid rgba(115,87,246,.45);filter:url(#smn-crayon);pointer-events:none}
 /* вільна помітка — там, де написали (трохи навскіс, поверх вправи) */
 .smn-free{position:absolute;z-index:42;transform:rotate(var(--tilt,0deg));transform-origin:20% 30%}
 .smn-free.smn-drag,.smn-g.smn-drag{z-index:60;opacity:.92;transform:rotate(0deg) scale(1.02);cursor:grabbing}
 .smn-hl{outline:2px dashed rgba(115,87,246,.55)!important;outline-offset:3px;border-radius:6px}
 /* редагування */
-.smn-ed textarea{display:block;width:100%;box-sizing:border-box;min-height:58px;max-height:40vh;border:1.5px solid #D6DAE6;border-radius:10px;padding:6px 9px;font:400 22px/1.15 "SD Caveat","Caveat",cursive;color:var(--ink);background:rgba(255,255,255,.85);resize:none;position:relative;z-index:1}
+.smn-ed textarea{display:block;width:100%;box-sizing:border-box;min-height:58px;max-height:40vh;border:1.5px solid #D6DAE6;border-radius:18px;padding:6px 9px;font:400 22px/1.15 "SD Caveat","Caveat",cursive;color:var(--ink);background:rgba(255,255,255,.85);resize:none;position:relative;z-index:1}
 .smn-ed .smn-row,.smn-ed .smn-tr{position:relative;z-index:1}
 .smn-ed textarea:focus{outline:none;border-color:var(--mc)}
+.smn-trl{display:block;margin-top:7px;position:relative;z-index:1}
+.smn-trl[hidden]{display:none}
+.smn-trl>span{font:600 11.5px/1.3 Onest,system-ui,sans-serif;color:var(--mc);margin-left:6px}
+.smn-ed textarea.smn-tri{min-height:0;margin-top:3px;font:14px/1.4 Onest,system-ui,sans-serif;color:#1C2238;border-radius:14px;padding:6px 30px 6px 11px}
+.smn-ed textarea.smn-tri.wait{color:#9097AB}
+.smn-trx{position:absolute;right:6px;bottom:5px;z-index:2;border:0;background:none;color:var(--mc);font:700 15px/1 Onest,system-ui,sans-serif;cursor:pointer;padding:3px 5px;border-radius:8px}
+.smn-trx:hover{background:rgba(28,34,56,.07)}
+.smn-trx[hidden]{display:none}
+.smn-cols{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px;position:relative;z-index:1}
+.smn-dot{width:17px;height:17px;padding:0;border-radius:50%;border:2px solid #fff;background:var(--bg);box-shadow:0 0 0 1.6px var(--mc);cursor:pointer}
+.smn-dot.on{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--mc)}
+.smn-dot:focus-visible{outline:2px dashed var(--mc);outline-offset:3px}
 .smn-row{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}
 .smn-b{display:inline-flex;align-items:center;gap:4px;border:1.5px solid #C3C8D6;background:#fff;color:#1C2238;border-radius:999px;padding:5px 12px;font:600 13px/1.2 Onest,system-ui,sans-serif;cursor:pointer;text-decoration:none}
 .smn-b:hover{border-color:#7357F6}
@@ -79,5 +98,53 @@ html.sd-mn-pick .page :is(p,li,tr,.ex,.sec,.chap):hover{outline:2px dashed #7357
 .smn-knocks{position:fixed;left:14px;bottom:70px;z-index:5300;display:grid;gap:8px;max-width:min(380px,calc(100vw - 28px))}
 .smn-knock{background:#fff;color:#1C2238;border:2px solid #7357F6;border-radius:16px;padding:11px 14px;font:14px/1.4 Onest,system-ui,sans-serif;box-shadow:0 12px 30px -14px rgba(28,34,56,.6)}
 .smn-knock .smn-row{justify-content:flex-start}
+/* 05.12: 🧑‍🏫 біла дошка ліворуч від вправи — шрифт Shantell (у помітках — Caveat) */
+@font-face{font-family:"SD Board";font-style:normal;font-display:swap;font-weight:400 800;src:url(fonts/shantell-kid-cyrillic.woff2) format("woff2-variations");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"SD Board";font-style:normal;font-display:swap;font-weight:400 800;src:url(fonts/shantell-kid-latin.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+.smn-bdl{z-index:44}
+.smn-bdl[hidden],.smn-bdt[hidden],.smn-bd[hidden]{display:none!important}
+.smn-bdt{position:fixed;z-index:44;display:flex;flex-direction:column;align-items:center;gap:6px;width:42px;padding:10px 0 11px;box-sizing:border-box;border:1.6px solid #D7DBE6;border-radius:21px;
+  background:#fff;color:#4A5168;font:600 12.5px/1 Onest,system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 20px -14px rgba(28,34,56,.55);transition:opacity .2s,transform .15s,border-color .15s}
+.smn-bdt:hover{border-color:#7357F6;color:#7357F6;transform:translateX(2px)}
+.smn-bdt.edge{border-left:0;border-radius:0 21px 21px 0}
+.smn-bdtw{width:22px;height:16px;box-sizing:border-box;border:2.4px solid #B9BFCC;border-radius:4px;background:#fff;position:relative}
+.smn-bdtw::after{content:"";position:absolute;left:3px;top:3px;width:9px;height:2.2px;border-radius:2px;background:#1F5FD1;box-shadow:0 4px 0 #D2353F}
+.smn-bdtl{writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.04em}
+.smn-bdt b{min-width:18px;height:18px;border-radius:9px;background:#F0EBFF;color:#7357F6;font:700 11px/18px Onest,system-ui,sans-serif;text-align:center}
+.smn-bdt b:empty{display:none}
+.smn-bdt.new{border-color:#7357F6}
+.smn-bdt.new b{background:#7357F6;color:#fff;animation:smn-pulse 1.4s ease-in-out infinite}
+@keyframes smn-pulse{50%{box-shadow:0 0 0 5px rgba(115,87,246,.2)}}
+.smn-bdt:focus-visible,.smn-bdx:focus-visible,.smn-bdc:focus-visible,.smn-mk:focus-visible{outline:2px dashed #7357F6;outline-offset:2px}
+.smn-bd{position:absolute;z-index:44;box-sizing:border-box;display:flex;flex-direction:column;background:#fff;border:7px solid #CDD2DC;border-radius:16px;
+  box-shadow:0 0 0 1px #B7BDCA,0 20px 44px -24px rgba(28,34,56,.6),inset 0 0 0 1px #F1F3F7;transition:top .25s ease,height .25s ease;animation:smn-bdin .22s ease-out}
+.smn-bd.ov{z-index:48;box-shadow:0 0 0 1px #B7BDCA,0 26px 70px -16px rgba(28,34,56,.65)}
+@keyframes smn-bdin{from{opacity:0;transform:translateX(-18px)}}
+.smn-bdbar{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 12px;border-bottom:1px solid #EEF0F5;background:#F8F9FC;border-radius:9px 9px 0 0}
+.smn-bdmk{display:flex;gap:7px}
+.smn-mk{width:19px;height:19px;padding:0;border-radius:50%;border:2px solid #fff;background:var(--mk);box-shadow:0 0 0 1.4px #CDD2DC;cursor:pointer}
+.smn-mk.on{box-shadow:0 0 0 2.4px var(--mk)}
+.smn-bdc{border:0;background:none;color:#6A7187;font:600 12.5px/1.2 Onest,system-ui,sans-serif;cursor:pointer;padding:4px 8px;border-radius:999px}
+.smn-bdc:hover{background:#EEF0F5;color:#1C2238}
+.smn-bdc[hidden]{display:none}
+.smn-bds{position:relative;flex:1;min-height:0;overflow:hidden;cursor:text;border-radius:0 0 9px 9px;outline:none;
+  font:500 var(--bfs,22px)/1.22 "SD Board","Shantell Kid","Comic Sans MS",system-ui,sans-serif;color:#1C2238;
+  background:linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(236,240,248,.55) 52%,rgba(255,255,255,0) 64%),#fff}
+.smn-bdph{position:absolute;inset:0;display:none;place-items:center;padding:24px;text-align:center;color:#A8AEBF;font:500 15px/1.45 "SD Board","Shantell Kid",Onest,system-ui,sans-serif;pointer-events:none}
+.smn-bds.empty .smn-bdph{display:grid}
+.smn-bi{position:absolute;box-sizing:border-box;padding:2px 5px;border-radius:10px;color:var(--mk);white-space:pre-wrap;overflow-wrap:anywhere;user-select:none;-webkit-user-select:none;cursor:default}
+.smn-bi.mine{cursor:grab;touch-action:none}
+.smn-bi.mine:hover{background:rgba(115,87,246,.06)}
+.smn-bi.drag{cursor:grabbing;opacity:.85;background:rgba(115,87,246,.08);z-index:2}
+.smn-bix{position:absolute;right:-9px;top:-9px;width:20px;height:20px;padding:0;border-radius:50%;border:1.4px solid #D7DBE6;background:#fff;color:#6A7187;font:700 10px/1 Onest,system-ui,sans-serif;cursor:pointer;opacity:0;transition:opacity .15s}
+.smn-bi:hover .smn-bix{opacity:1}
+.smn-bix:hover{color:#D23F57;border-color:#D23F57}
+@media(hover:none){.smn-bix{opacity:.75}}
+.smn-bie{position:absolute;box-sizing:border-box;min-width:130px;margin:0;padding:2px 5px;border:0;border-radius:10px;outline:2px dashed rgba(115,87,246,.5);outline-offset:1px;background:rgba(115,87,246,.04);
+  resize:none;overflow:hidden;font:inherit;color:var(--mk);caret-color:var(--mk);z-index:3}
+.smn-bdx{position:absolute;right:-32px;top:50%;transform:translateY(-50%);width:24px;height:66px;padding:0;box-sizing:border-box;border:1.6px solid #CDD2DC;border-left:0;border-radius:0 14px 14px 0;
+  background:#fff;color:#7357F6;font:700 19px/1 Onest,system-ui,sans-serif;cursor:pointer;box-shadow:6px 6px 16px -12px rgba(28,34,56,.5)}
+.smn-bdx:hover{background:#F2EEFF}
+.smn-bd.ov .smn-bdx{right:0;border-left:1.6px solid #CDD2DC;border-right:0;border-radius:14px 0 0 14px;box-shadow:none}
 @media print{.smn-layer,.smn-plus,.smn-toast,.smn-knocks{display:none!important}html.sd-mn-shift .page{margin-left:auto!important;margin-right:auto!important}}
-@media(prefers-reduced-motion:reduce){.smn-plus{transition:none}}
+@media(prefers-reduced-motion:reduce){.smn-plus,.smn-bdt,.smn-bd{transition:none;animation:none}}

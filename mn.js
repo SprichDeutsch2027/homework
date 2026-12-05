@@ -51,7 +51,10 @@
       joined: n => n ? `«${n}» на уроці — помітки разом` : "Учень на уроці — помітки разом", left: "Учень вийшов з уроку", linked: "Викладач на уроці — помітки разом",
       none: "Поки порожньо. Наведи на рядок — праворуч з'явиться ＋.", noneTouch: "Поки порожньо. Натисни «＋ Нова помітка» і торкнись рядка.",
       n: n => `${n} ${n % 10 === 1 && n % 100 !== 11 ? "помітка" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "помітки" : "поміток"}`,
-      head: "📌 Помітки до уроку", part: "Частина", whole: "до всієї вправи", long: "Задовго: до 2000 знаків", fileName: "Помітки", saved: "✓ Файл збережено", sure: "Точно?" },
+      head: "📌 Помітки до уроку", part: "Частина", whole: "до всієї вправи", long: "Задовго: до 2000 знаків", fileName: "Помітки", saved: "✓ Файл збережено", sure: "Точно?",
+      trEdit: "Виправити переклад", trLbl: "Переклад", trPh: "Переклад — можна виправити", trAuto: "Повернути автоматичний переклад", color: "Колір",
+      bd: "Дошка", bdOpen: "Відкрити дошку ліворуч від вправи", bdClose: "Згорнути дошку", bdPh: "Клацни на дошці — і пиши слова, приклади", bdClear: "🧽 Стерти все", bdClearMine: "🧽 Стерти моє",
+      bdMenu: "🧑‍🏫 Дошка ліворуч", bdNew: "На дошці щось нове", bdHead: "🧑‍🏫 Дошка", bdDel: "Стерти", bdMark: "Маркер", bdEx: "Дошка до вправи" },
     ru: { btn: "Пометки", title: "Пометки на полях", add: "＋ Новая пометка", pick: "Щёлкни там, где писать пометку — у строки или на упражнении (Esc — отмена)", drag: "Потяни, чтобы перенести", plus: "Пометка к этой строке",
       ph: "Пометка… Строки на языке урока переведу сам", save: "Сохранить", cancel: "Отмена", edit: "Изменить", del: "Удалить", more: "＋ Ещё пометка",
       me: "Я", teacher: "Преподаватель", student: "Ученик", hide: "🙈 Скрыть пометки", show: "👁 Показать пометки",
@@ -64,7 +67,10 @@
       joined: n => n ? `«${n}» на уроке — пометки вместе` : "Ученик на уроке — пометки вместе", left: "Ученик вышел из урока", linked: "Преподаватель на уроке — пометки вместе",
       none: "Пока пусто. Наведи на строку — справа появится ＋.", noneTouch: "Пока пусто. Нажми «＋ Новая пометка» и коснись строки.",
       n: n => `${n} ${n % 10 === 1 && n % 100 !== 11 ? "пометка" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "пометки" : "пометок"}`,
-      head: "📌 Пометки к уроку", part: "Часть", whole: "ко всему упражнению", long: "Слишком длинно: до 2000 знаков", fileName: "Пометки", saved: "✓ Файл сохранён", sure: "Точно?" } };
+      head: "📌 Пометки к уроку", part: "Часть", whole: "ко всему упражнению", long: "Слишком длинно: до 2000 знаков", fileName: "Пометки", saved: "✓ Файл сохранён", sure: "Точно?",
+      trEdit: "Исправить перевод", trLbl: "Перевод", trPh: "Перевод — можно исправить", trAuto: "Вернуть автоматический перевод", color: "Цвет",
+      bd: "Доска", bdOpen: "Открыть доску слева от упражнения", bdClose: "Свернуть доску", bdPh: "Щёлкни на доске — и пиши слова, примеры", bdClear: "🧽 Стереть всё", bdClearMine: "🧽 Стереть моё",
+      bdMenu: "🧑‍🏫 Доска слева", bdNew: "На доске что-то новое", bdHead: "🧑‍🏫 Доска", bdDel: "Стереть", bdMark: "Маркер", bdEx: "Доска к упражнению" } };
   const t = () => T[L()] || T.uk;
   const FINE = () => matchMedia("(pointer:fine)").matches;
   const hhmm = ms => { try { return new Date(ms).toLocaleTimeString(L() === "ru" ? "ru-RU" : "uk-UA", { hour: "2-digit", minute: "2-digit" }) } catch (e) { return "" } };
@@ -84,6 +90,10 @@
       at: +it.at || Date.now(), a: { i: Math.max(0, Math.min(999, +a.i | 0)), j: Math.max(-1, Math.min(999, a.j == null ? -1 : +a.j | 0)), h: clip(a.h, 12).replace(/[^a-z0-9]/g, ""), q: clip(a.q, 100) } };
     if (+it.ed) o.ed = +it.ed; if (it.x) o.x = 1;
     if (a.x != null && a.y != null && isFinite(+a.x) && isFinite(+a.y)) { o.a.x = Math.round(Math.max(-600, Math.min(1600, +a.x))); o.a.y = Math.round(Math.max(-400, Math.min(6000, +a.y))) }   // 04.12: место, где написали (от левого верхнего угла строки)
+    /* 05.12: c — колір помітки (0…7) або маркера дошки; r — переклад, виправлений вручну; w — запис на дошці вправи (px, py — місце в тисячних частках дошки) */
+    if (it.c != null && isFinite(+it.c)) o.c = Math.max(0, Math.min(7, +it.c | 0));
+    if (typeof it.r === "string" && it.r.trim()) o.r = clip(it.r, 600);
+    if (it.w) { o.w = 1; o.px = Math.max(0, Math.min(980, +it.px | 0)); o.py = Math.max(0, Math.min(980, +it.py | 0)) }
     return o;
   }
   /* злити список b у сховище k: новіше (ed / at) перемагає; повертає {ch — у нас змінилося, lack — у них чогось немає} */
@@ -104,13 +114,15 @@
     const m = new Map(); keys.forEach(k => load(k).items.forEach(x => { const c = m.get(x.id); if (!c || stamp(x) > stamp(c)) m.set(x.id, x) }));
     return [...m.values()].filter(x => withDel || !x.x).sort((x, y) => x.at - y.at);
   }
-  const view = () => itemsOf(viewKeys());
+  const view = () => itemsOf(viewKeys()).filter(x => !x.w);           // помітки на полях
+  const bview = () => itemsOf(viewKeys()).filter(x => x.w);           // записи на дошках вправ
   const mine = it => ROLE === "t" ? it.by === "t" : it.by === "s" && (it.dev === DEV || (!!NICK() && it.who === NICK()));
   const whoOf = it => it.by === "t" ? (ROLE === "t" ? t().me : t().teacher) : mine(it) ? t().me : (it.who || t().student);
   const nid = () => Date.now().toString(36) + rnd(5);
 
-  function addNote(a, text) {
-    const it = { id: nid(), by: ROLE, dev: ROLE === "t" ? "t" : DEV, who: ROLE === "t" ? "" : NICK(), a, t: clip(text, MAXT), at: Date.now() };
+  function addNote(a, text, extra) {
+    const it = Object.assign({ id: nid(), by: ROLE, dev: ROLE === "t" ? "t" : DEV, who: ROLE === "t" ? "" : NICK(), a, t: clip(text, MAXT), at: Date.now() }, extra || {});
+    if (it.r == null || it.r === "") delete it.r;
     const ks = ROLE === "t" ? (linkedKeys().length ? linkedKeys().map(k => KEY(PAGE, k)) : [KEY(PAGE, "t")]) : [KEY(PAGE)];
     ks.forEach(k => mergeInto(k, [it])); send({ op: "up", p: PAGE, it }); changed(PAGE);
     return it;
@@ -120,7 +132,7 @@
     allKeys(PAGE).forEach(k => { const o = load(k), x = o.items.find(y => y.id === id); if (!x) return; f(x); x.ed = Date.now(); store(k, o); out = x });
     if (out) { send({ op: "up", p: PAGE, it: out }); changed(PAGE) }
   }
-  const editNote = (id, text) => touch(id, x => { x.t = clip(text, MAXT) });
+  const editNote = (id, text, extra) => touch(id, x => { x.t = clip(text, MAXT); if (extra) Object.keys(extra).forEach(k => { if (extra[k] == null || extra[k] === "") delete x[k]; else x[k] = extra[k] }) });
   const delNote = id => touch(id, x => { x.x = 1 });
   function allKeys(p) { const pre = "sd_mn:" + p; const out = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k === pre || k.startsWith(pre + "|")) out.push(k) } } catch (e) { } return out }
   function lessonPages(les) {                              // сторінки цього (або вказаного) уроку, де є помітки
@@ -161,7 +173,18 @@
   const foreign = s => String(s).split("\n").map(x => x.trim()).filter(x => /[A-Za-zÄÖÜäöüß]{2}/.test(x) && !/[А-Яа-яЁёІіЇїЄєҐґ]/.test(x) && x.length <= 400).slice(0, 6);
   const within = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r(null), ms))]);
   const tr1 = (s, ms) => window.siteTr ? within(window.siteTr(s, TL).catch(() => null), ms) : Promise.resolve(null);
+  /* 05.12: переклад, виправлений вручну (Mutter — «мама», а не «гайка»), пам'ятаємо на пристрої: sd_mn_fix, до 600 рядків; він важливіший за автоматичний */
+  const FIX = jp(LS("sd_mn_fix"), {});
+  const fixK = line => L() + "|" + TL + "|" + String(line).trim().toLowerCase();
+  function fixSave(text, r) {                              // рядки помітки ↔ рядки перекладу (якщо їх стільки ж)
+    const ls = foreign(text), rs = String(r || "").split("\n").map(x => x.replace(/^\s*(→|->)\s*/, "").trim()).filter(Boolean);
+    if (!ls.length || ls.length !== rs.length) return;
+    ls.forEach((s, i) => { FIX[fixK(s)] = rs[i]; TRC.delete(L() + "|" + TL + "|" + s) });
+    const ks = Object.keys(FIX); ks.slice(0, Math.max(0, ks.length - 600)).forEach(x => delete FIX[x]); LS("sd_mn_fix", JSON.stringify(FIX));
+  }
+  const rLines = it => String(it.r || "").split("\n").map(x => x.replace(/^\s*(→|->)\s*/, "").trim()).filter(Boolean);
   function trLine(line) {
+    if (FIX[fixK(line)]) return Promise.resolve(FIX[fixK(line)]);
     const k = L() + "|" + TL + "|" + line; if (TRC.has(k)) return TRC.get(k);
     if (TRD[k]) { const v = Promise.resolve(TRD[k]); TRC.set(k, v);
       if (TRD[k].startsWith("≈")) tr1(line, 20000).then(r => { if (r && r.x) trdPut(k, String(r.x)) });   // по словах — спробуємо ще раз цілим реченням на наступний раз
@@ -181,11 +204,15 @@
     const all = Promise.all(ls.map(trLine)), res = ms ? await Promise.race([all, new Promise(r => setTimeout(() => r(null), ms))]) : await all;
     return (res || []).map((x, i) => x ? [ls[i], x] : null).filter(Boolean);
   }
-  function fillTr(box, text) {
+  function fillTr(box, text, it) {
     if (!box) return; const id = (box._n = (box._n || 0) + 1);
+    if (it && it.r) { box.innerHTML = rLines(it).map(x => `<div>${esc(x)}</div>`).join(""); box.classList.add("fix"); relayout(); return }
+    box.classList.remove("fix");
     trOf(text).then(r => { if (box._n !== id || !box.isConnected) return;
       box.innerHTML = r.map(([s, x]) => `<div>${r.length > 1 ? `<i>${esc(s)}</i> ` : ""}${esc(x)}</div>`).join(""); relayout() });
   }
+  /* переклад для поля «Переклад» у редакторі: тільки переклад, рядок на рядок */
+  const trPlain = text => trOf(text).then(r => r.map(([s, x]) => x).join("\n"));
 
   /* ---------- малювання ---------- */
   /* мелок: фільтр для неровних кольорових ліній карток (як малюнки уроку) */
@@ -195,16 +222,31 @@
   const layer = document.createElement("div"); layer.className = "smn-layer"; layer.setAttribute("aria-label", T.uk.title);
   const plus = document.createElement("button"); plus.type = "button"; plus.className = "smn-plus"; plus.textContent = "＋";
   let hidden = LS("sd_mn_hide") === "1", draft = null, wide = false, pickOn = false, popP = null, popA = null, sureId = "", sureT = 0;
-  function card(it) {
-    const tt = t(), m = mine(it), del = m || ROLE === "t", ed = m;
-    if (sureId === it.id) return `<div class="smn-c ${it.by === "t" ? "bt" : "bs"}" data-id="${esc(it.id)}"><div class="smn-t">${esc(tt.del)}?</div><div class="smn-row"><button class="smn-b" data-mn="nosure">${esc(tt.cancel)}</button><button class="smn-b dan" data-mn="del">${esc(tt.sure)}</button></div></div>`;
-    if (draft && draft.id === it.id) return edBox(it.t, it.by);
-    return `<div class="smn-c ${it.by === "t" ? "bt" : "bs"}${m ? " mine" : ""}" data-id="${esc(it.id)}" tabindex="0">
-      <div class="smn-h"${m ? ` title="${esc(tt.drag)}"` : ""}><b>${esc(whoOf(it))}</b><small>${hhmm(it.at)}</small><span class="smn-sp"></span>${ed ? `<button type="button" data-mn="edit" title="${esc(tt.edit)}" aria-label="${esc(tt.edit)}">✏️</button>` : ""}${del ? `<button type="button" data-mn="ask" title="${esc(tt.del)}" aria-label="${esc(tt.del)}">🗑</button>` : ""}</div>
-      <div class="smn-t" lang="${foreign(it.t).length ? TL : ""}">${esc(it.t)}</div><div class="smn-tr" data-tr="${esc(it.id)}"></div></div>`;
+  /* 05.12: у кожної помітки свій колір (фон і чорнило; c — вибраний, інакше — за id) і своя округла форма */
+  const NCOL = 8, colOf = it => it && it.c != null ? it.c : (parseInt(fnv((it && it.id) || "x"), 36) || 0) % NCOL;
+  function shapeOf(id) {
+    const h = parseInt(fnv(id + "~"), 36) || 0, v = k => 34 + ((h >>> (k * 3)) % 7) * 3;   // 34…52 px — округлі кути, у кожної трохи інакші
+    return `${v(0)}px ${v(1)}px ${v(2)}px ${v(3)}px / ${v(4)}px ${v(5)}px ${v(6)}px ${v(7)}px`;
   }
-  const edBox = (v, by) => `<div class="smn-c smn-ed ${(by || ROLE) === "t" ? "bt" : "bs"}"><textarea maxlength="${MAXT}" placeholder="${esc(t().ph)}" aria-label="${esc(t().ph)}">${esc(v || "")}</textarea>
-    <div class="smn-tr smn-live"></div><div class="smn-row"><button type="button" class="smn-b" data-mn="cancel">${esc(t().cancel)}</button><button type="button" class="smn-b pri" data-mn="save">${esc(t().save)}</button></div></div>`;
+  const canTr = it => mine(it) || ROLE === "t";
+  function card(it) {
+    const tt = t(), m = mine(it), del = m || ROLE === "t", ed = m, k = ` k${colOf(it)}`, sh = ` style="--shape:${shapeOf(it.id)}"`;
+    if (sureId === it.id) return `<div class="smn-c${k} ${it.by === "t" ? "bt" : "bs"}" data-id="${esc(it.id)}"${sh}><div class="smn-t">${esc(tt.del)}?</div><div class="smn-row"><button class="smn-b" data-mn="nosure">${esc(tt.cancel)}</button><button class="smn-b dan" data-mn="del">${esc(tt.sure)}</button></div></div>`;
+    if (draft && draft.id === it.id) return edBox(it.t, it.by, it);
+    const trEd = canTr(it) && foreign(it.t).length ? ` data-mn="tred" role="button" tabindex="0" title="${esc(tt.trEdit)}"` : "";
+    return `<div class="smn-c${k} ${it.by === "t" ? "bt" : "bs"}${m ? " mine" : ""}" data-id="${esc(it.id)}" tabindex="0"${sh}>
+      <div class="smn-h"${m ? ` title="${esc(tt.drag)}"` : ""}><b>${esc(whoOf(it))}</b><small>${hhmm(it.at)}</small><span class="smn-sp"></span>${ed ? `<button type="button" data-mn="edit" title="${esc(tt.edit)}" aria-label="${esc(tt.edit)}">✏️</button>` : ""}${del ? `<button type="button" data-mn="ask" title="${esc(tt.del)}" aria-label="${esc(tt.del)}">🗑</button>` : ""}</div>
+      <div class="smn-t" lang="${foreign(it.t).length ? TL : ""}">${esc(it.t)}</div><div class="smn-tr${trEd ? " can" : ""}" data-tr="${esc(it.id)}"${trEd}></div></div>`;
+  }
+  function edBox(v, by, it) {
+    const tt = t(), c = draft && draft.c != null ? draft.c : colOf(it || { id: (draft && draft.nid) || "new" }), id0 = (it && it.id) || (draft && draft.nid) || "new";
+    const dots = Array.from({ length: NCOL }, (_, i) => `<button type="button" class="smn-dot k${i}${i === c ? " on" : ""}" data-mn="col" data-c="${i}" aria-label="${esc(tt.color)} ${i + 1}" aria-pressed="${i === c}"></button>`).join("");
+    return `<div class="smn-c smn-ed k${c} ${(by || ROLE) === "t" ? "bt" : "bs"}" style="--shape:${shapeOf(id0)}"><textarea maxlength="${MAXT}" placeholder="${esc(tt.ph)}" aria-label="${esc(tt.ph)}">${esc(v || "")}</textarea>
+    <label class="smn-trl" hidden><span>${esc(tt.trLbl)}</span><button type="button" class="smn-trx" data-mn="trauto" title="${esc(tt.trAuto)}" aria-label="${esc(tt.trAuto)}" hidden>↺</button>
+      <textarea class="smn-tri" rows="1" maxlength="600" placeholder="${esc(tt.trPh)}" aria-label="${esc(tt.trLbl)}"></textarea></label>
+    <div class="smn-cols" role="group" aria-label="${esc(tt.color)}">${dots}</div>
+    <div class="smn-row"><button type="button" class="smn-b" data-mn="cancel">${esc(tt.cancel)}</button><button type="button" class="smn-b pri" data-mn="save">${esc(tt.save)}</button></div></div>`;
+  }
   const isFree = a => !!a && a.x != null && a.y != null;
   function groups() {                                      // помітки за місцем: Map(елемент → [помітки]); вільні (a.x/a.y) — окремо, layer._f
     const tops = TOP(), g = new Map(), f = [];
@@ -222,18 +264,31 @@
     return h;
   }
   const active = () => !hidden && !!PG() && (view().length > 0 || !!draft || NET.links.size > 0);
-  function shift() {                                       // місце праворуч: якщо поля мало — сторінка трохи вліво
-    const margin = view().some(x => !isFree(x.a)) || (draft && !isFree(draft.a));   // вільні помітки лежать на вправі — сторінку не зсуваємо
-    const W = R.clientWidth, on = active() && margin && W >= 1000 && (W - 940) / 2 < 250;
-    if (on) { const mr = 290, nat = (W - 940) / 2; R.style.setProperty("--mn-ml", Math.max(14, Math.min(nat, W - 940 - mr)) + "px"); R.style.setProperty("--mn-mr", mr + "px") }
+  function shift() {                                       // місце праворуч: якщо поля мало — сторінка трохи вліво; дошка ліворуч — сторінка вправо
+    const margin = active() && (view().some(x => !isFree(x.a)) || (draft && !isFree(draft.a)));   // вільні помітки лежать на вправі — сторінку не зсуваємо
+    const W = R.clientWidth, P = 940, nat = (W - P) / 2;
+    let ml = nat, mr = nat, on = margin && W >= 1000 && nat < 250;
+    if (on) { mr = 290; ml = Math.max(14, Math.min(nat, W - P - mr)) }
+    /* 05.12: дошка — завширшки як вправа; якщо ліворуч мало місця — сторінка посувається вправо, а ні — дошка лягає поверх */
+    BD.ov = false; BD.w = 0;
+    if (BD.open && BD.ex) {
+      /* екран навпіл: [28 | дошка | 30 | сторінка (поля 34) | поле приміток]; дошка — завширшки як вправа (вправа = сторінка − 68); сторінка не вужча за 640 */
+      const keepR = margin && W - 24 - 260 >= 1212 ? 260 : 14, avail = W - 24 - keepR;   // поле приміток — лише якщо дошка й вправа все одно рівні (інакше помітки — значками 📌)
+      if (avail >= 1020 && !R.classList.contains("mt-side")) {
+        const pw = Math.max(640, Math.min(968, Math.round((avail + 68) / 2))); BD.w = Math.min(880, avail - pw);
+        ml = BD.w + 24; mr = Math.max(keepR, W - ml - pw); on = true;
+      } else { BD.ov = true; BD.w = Math.max(300, Math.min(880, W - 28, Math.round(BD.ex.getBoundingClientRect().width) || 880)) }
+    }
+    if (on) { R.style.setProperty("--mn-ml", ml + "px"); R.style.setProperty("--mn-mr", mr + "px") }
     R.classList.toggle("sd-mn-shift", on);
   }
   let rT = 0;
-  const relayout = () => { cancelAnimationFrame(rT); rT = requestAnimationFrame(layout) };
+  const relayout = () => { cancelAnimationFrame(rT); rT = requestAnimationFrame(() => { layout(); bdPos() }) };
   function render() {
     badge();
-    if (!active()) { layer.innerHTML = ""; R.classList.remove("sd-mn-shift", "sd-mn-wide"); if (popP) popRefresh(); return }
-    shift();
+    if (BD.open && !(BD.ex && BD.ex.isConnected)) BD.ex = curEx();
+    shift(); bdRender();
+    if (!active()) { layer.innerHTML = ""; R.classList.remove("sd-mn-wide"); if (popP) popRefresh(); return }
     const p = PG(), r = p.getBoundingClientRect(), W = R.clientWidth;
     wide = W - r.right >= 230; R.classList.toggle("sd-mn-wide", wide);
     const g = groups(); let h = "";
@@ -244,7 +299,7 @@
     }
     h += freeHtml();
     layer.innerHTML = CRAYON + h; layer._g = g;
-    layer.querySelectorAll("[data-tr]").forEach(b => { const it = view().find(x => x.id === b.dataset.tr); if (it) fillTr(b, it.t) });
+    layer.querySelectorAll("[data-tr]").forEach(b => { const it = view().find(x => x.id === b.dataset.tr); if (it) fillTr(b, it.t, it) });
     wireEd(layer);
     layout();
     if (popP) popRefresh();
@@ -283,31 +338,188 @@
     const tt = t(), lb = tt.btn + (n ? " · " + n : "") + (live ? " · 🟢" : ""); b.title = lb; b.setAttribute("aria-label", lb);
   }
 
+  /* ---------- 🧑‍🏫 Біла дошка ліворуч від вправи (05.12) ----------
+     Згорнута — язичок «Дошка» біля лівого краю поточної вправи, посередині її видимої частини. Розгорнута — біла дошка ліворуч від вправи, заввишки як вправа,
+     завширшки як вправа, якщо є місце (сторінка посувається вправо); на вузькому екрані — поверх вправи. Ручка «‹» — праворуч посередині дошки.
+     У кожної вправи своя дошка: записи — ті самі помітки з w:1 (a — вправа, px/py — місце на дошці в тисячних частках, c — колір маркера),
+     тож зберігаються, з'єднуються з учнем/викладачем і йдуть у файл так само. Шрифт дошки — Shantell (у помітках — Caveat).
+     Клацнути на порожньому місці — новий запис там; Enter — новий рядок; клацнути деінде / Ctrl+Enter — зберегти; Esc — скасувати;
+     свій запис можна перетягти й змінити клацанням; ✕ — стерти (викладач — будь-який). */
+  const MARK = ["#1C2238", "#1F5FD1", "#D2353F", "#12875A", "#8A3FD1"];
+  const BD = { open: LS("sd_mn_bd") === "1", ex: null, w: 0, ov: false, ed: null, ta: null, drag: null, sure: 0,
+    col: Math.max(0, Math.min(MARK.length - 1, +LS("sd_mn_bdc") || 0)), seen: jp(LS("sd_mn_bds"), {}) };
+  const bdL = document.createElement("div"); bdL.className = "smn-layer smn-bdl";
+  bdL.innerHTML = `<button type="button" class="smn-bdt" aria-expanded="false"><span class="smn-bdtw" aria-hidden="true"></span><span class="smn-bdtl"></span><b></b></button>
+    <section class="smn-bd" hidden><div class="smn-bdbar"><span class="smn-bdmk" role="group"></span><span class="smn-sp"></span><button type="button" class="smn-bdc"></button></div>
+    <div class="smn-bds"><div class="smn-bdph"></div><div class="smn-bdi"></div></div><button type="button" class="smn-bdx">‹</button></section>`;
+  const bTab = bdL.querySelector(".smn-bdt"), bBox = bdL.querySelector(".smn-bd"), bSurf = bdL.querySelector(".smn-bds"), bList = bdL.querySelector(".smn-bdi"), bMk = bdL.querySelector(".smn-bdmk"), bClr = bdL.querySelector(".smn-bdc"), bX = bdL.querySelector(".smn-bdx");
+  const EXS = () => { const l = TOP().filter(e => e.classList.contains("ex")); return l.length ? l : TOP().filter(e => e.offsetHeight > 80) };
+  function curEx() {                                       // вправа посередині екрана (або найближча до середини)
+    const l = EXS(); if (!l.length) return null; const mid = innerHeight * .42; let best = null, bd = 1e9;
+    l.forEach(e => { const r = e.getBoundingClientRect(); if (!r.height) return; const d = r.top > mid ? r.top - mid : r.bottom < mid ? mid - r.bottom : 0; if (d < bd) { bd = d; best = e } });
+    return best;
+  }
+  const bItems = ex => { if (!ex) return []; const tops = TOP(); return bview().filter(x => resolve(x.a, tops) === ex) };
+  const exKey = ex => { const a = ex && anchorOf(ex); return a ? PAGE + "|" + a.i : "" };
+  const canDelB = it => mine(it) || ROLE === "t";
+  function bdSeen(ex) { const k = exKey(ex); if (!k) return; const m = Math.max(0, ...bItems(ex).map(stamp)); if ((BD.seen[k] || 0) < m) { BD.seen[k] = m; const ks = Object.keys(BD.seen); ks.slice(0, Math.max(0, ks.length - 300)).forEach(x => delete BD.seen[x]); LS("sd_mn_bds", JSON.stringify(BD.seen)) } }
+  function bdToggle(on) {
+    if (on === BD.open) return; if (!on) bdSave(); BD.open = on; LS("sd_mn_bd", on ? "1" : null);
+    if (on) { BD.ex = curEx(); bdSeen(BD.ex) }
+    render(); if (on) setTimeout(() => { if (BD.open && !BD.ed && !bItems(BD.ex).length) bSurf.focus({ preventScroll: true }) }, 60);
+  }
+  function bdRender() {
+    const tt = t(), p = PG(); bdL.hidden = !p || !EXS().length; if (bdL.hidden) return;
+    bTab.querySelector(".smn-bdtl").textContent = tt.bd; bTab.title = tt.bdOpen; bTab.setAttribute("aria-label", tt.bdOpen);
+    bX.title = tt.bdClose; bX.setAttribute("aria-label", tt.bdClose); bBox.setAttribute("aria-label", tt.bdEx);
+    bdL.querySelector(".smn-bdph").textContent = tt.bdPh;
+    bMk.setAttribute("aria-label", tt.bdMark);
+    if (!bMk.children.length) bMk.innerHTML = MARK.map((c, i) => `<button type="button" class="smn-mk" data-c="${i}" style="--mk:${c}"></button>`).join("");
+    bMk.querySelectorAll(".smn-mk").forEach(b => { const on = +b.dataset.c === (BD.ed ? BD.ed.c : BD.col); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", tt.bdMark + " " + (+b.dataset.c + 1)) });
+    bTab.hidden = BD.open; bBox.hidden = !BD.open; bTab.setAttribute("aria-expanded", BD.open);
+    const ex = BD.open ? BD.ex : curEx(), its = bItems(ex);
+    if (!BD.open) { const k = exKey(ex), fresh = its.some(x => !mine(x) && stamp(x) > (BD.seen[k] || 0));
+      bTab.querySelector("b").textContent = its.length ? String(its.length) : ""; bTab.classList.toggle("new", fresh); if (fresh) bTab.title = tt.bdNew }
+    else {
+      bdSeen(ex);
+      const myCan = ROLE === "t" ? its.length : its.filter(mine).length;
+      bClr.hidden = !myCan; if (!BD.sure) bClr.textContent = ROLE === "t" ? tt.bdClear : tt.bdClearMine;
+      const edId = BD.ed && BD.ed.id;
+      bList.innerHTML = its.filter(x => x.id !== edId).map(it => `<div class="smn-bi${mine(it) ? " mine" : ""}${canDelB(it) ? " can" : ""}" data-id="${esc(it.id)}" style="left:${it.px / 10}%;top:${it.py / 10}%;--mk:${MARK[it.c != null && it.c < MARK.length ? it.c : 0]};max-width:calc(${100 - it.px / 10}% - 8px)" lang="${foreign(it.t).length ? TL : ""}">${esc(it.t)}${canDelB(it) ? `<button type="button" class="smn-bix" data-b="del" title="${esc(tt.bdDel)}" aria-label="${esc(tt.bdDel)}">✕</button>` : ""}</div>`).join("");
+      bSurf.classList.toggle("empty", !its.length && !BD.ed);
+      bdTa();
+    }
+    bdPos();
+  }
+  function bdPos() {
+    if (bdL.hidden) return; const o = bdL.getBoundingClientRect();
+    if (!BD.open) {                                        // язичок: біля лівого краю вправи, посередині її видимої частини
+      const ex = curEx(); if (!ex) { bTab.hidden = true; return } bTab.hidden = false;
+      const er = ex.getBoundingClientRect(), top = Math.max(er.top, 64), bot = Math.min(er.bottom, innerHeight - 10);
+      if (bot - top < 40) { bTab.style.opacity = "0"; return } bTab.style.opacity = "";
+      const y = (top + bot) / 2, x = er.left > 70 ? er.left - 54 : 0;
+      Object.assign(bTab.style, { left: x + "px", top: (y - bTab.offsetHeight / 2) + "px" }); bTab.classList.toggle("edge", x === 0);
+      return;
+    }
+    const ex = BD.ex; if (!ex || !ex.isConnected) return; const er = ex.getBoundingClientRect(), w = BD.w || 360, h = Math.max(er.height, 380);
+    const left = BD.ov ? 10 : Math.max(8, er.left - 30 - w);
+    Object.assign(bBox.style, { left: (left - o.left) + "px", top: (er.top - o.top) + "px", width: w + "px", height: h + "px" });
+    bBox.style.setProperty("--bfs", Math.round(Math.max(17, Math.min(30, w / 24))) + "px");
+    bBox.classList.toggle("ov", BD.ov);
+  }
+  /* запис, який зараз пишемо: textarea на дошці */
+  function bdTa() {
+    const ed = BD.ed; if (!ed) { if (BD.ta) { BD.ta.remove(); BD.ta = null } bSurf.classList.remove("editing"); return }
+    bSurf.classList.add("editing");
+    let ta = BD.ta; if (!ta || ta._ed !== ed) { if (ta) ta.remove(); ta = BD.ta = document.createElement("textarea"); ta._ed = ed; ta.className = "smn-bie"; ta.rows = 1; ta.maxLength = MAXT; ta.value = ed.v || "";
+      ta.setAttribute("aria-label", t().bdPh); ta.spellcheck = false;
+      ta.oninput = () => { ed.v = ta.value; bdGrow() };
+      ta.onkeydown = e => { e.stopPropagation(); if (e.key === "Escape") { e.preventDefault(); BD.ed = null; bdRender() } else if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); bdSave() } };
+      ta.onblur = () => setTimeout(() => { if (BD.ed === ed && document.activeElement !== ta) bdSave() }, 0);
+      bSurf.appendChild(ta); try { ta.focus({ preventScroll: true }) } catch (e) { } setTimeout(() => { ta.focus({ preventScroll: true }); ta.setSelectionRange(ta.value.length, ta.value.length) }, 0) }
+    Object.assign(ta.style, { left: ed.px / 10 + "%", top: ed.py / 10 + "%", width: `calc(${100 - ed.px / 10}% - 10px)` }); ta.style.setProperty("--mk", MARK[ed.c] || MARK[0]);
+    bdGrow();
+  }
+  function bdGrow() { const ta = BD.ta; if (!ta) return; ta.style.height = "auto"; ta.style.height = (ta.scrollHeight + 2) + "px" }
+  function bdEdit(px, py, it) {
+    if (BD.ed) bdSave();
+    BD.ed = it ? { id: it.id, px: it.px, py: it.py, c: it.c != null ? it.c : 0, v: it.t, t0: it.t, c0: it.c } : { id: null, nid: nid(), px, py, c: BD.col, v: "" };
+    bdRender();
+  }
+  function bdSave() {
+    const ed = BD.ed; if (!ed) return; BD.ed = null; const v = String(ed.v || "").replace(/\s+$/, "").replace(/^\n+/, "");
+    if (ed.id) { if (!v.trim()) delNote(ed.id); else if (v !== ed.t0 || ed.c !== ed.c0) touch(ed.id, x => { x.t = clip(v, MAXT); x.c = ed.c }); else bdRender() }
+    else if (v.trim() && BD.ex) { const a = anchorOf(BD.ex); if (a) addNote(a, v, { id: ed.nid, w: 1, px: ed.px, py: ed.py, c: ed.c }); else bdRender() }
+    else bdRender();
+  }
+  const ptOf = e => { const r = bSurf.getBoundingClientRect(); return { x: Math.round(Math.max(0, Math.min(940, (e.clientX - r.left) / r.width * 1000))), y: Math.round(Math.max(0, Math.min(960, (e.clientY - r.top) / r.height * 1000))) } };
+  bTab.onclick = () => bdToggle(true);
+  bX.onclick = () => bdToggle(false);
+  bMk.addEventListener("mousedown", e => e.preventDefault());           // фокус лишається в записі
+  bMk.addEventListener("click", e => { const b = e.target.closest(".smn-mk"); if (!b) return; const c = +b.dataset.c;
+    if (BD.ed) { BD.ed.c = c; if (BD.ta) { BD.ta.style.setProperty("--mk", MARK[c]); BD.ta.focus() } } else { BD.col = c; LS("sd_mn_bdc", c ? String(c) : null) }
+    bdRender() });
+  bClr.onclick = () => {
+    if (!BD.sure) { BD.sure = setTimeout(() => { BD.sure = 0; bdRender() }, 3500); bClr.textContent = t().sure; return }
+    clearTimeout(BD.sure); BD.sure = 0; bItems(BD.ex).filter(x => ROLE === "t" || mine(x)).forEach(x => delNote(x.id)); bdRender();
+  };
+  bSurf.tabIndex = -1;
+  bSurf.addEventListener("pointerdown", e => {
+    if (e.button || e.target === BD.ta) return;
+    const del = e.target.closest(".smn-bix"); if (del) { e.preventDefault(); const id = del.closest(".smn-bi").dataset.id; if (BD.ed) bdSave(); delNote(id); return }
+    const bi = e.target.closest(".smn-bi");
+    if (bi) { const it = bview().find(x => x.id === bi.dataset.id); if (!it || !mine(it)) return; e.preventDefault();
+      const r = bi.getBoundingClientRect(); BD.drag = { id: it.id, it, el: bi, dx: e.clientX - r.left, dy: e.clientY - r.top, x0: e.clientX, y0: e.clientY, moved: false, pid: e.pointerId };
+      try { bSurf.setPointerCapture(e.pointerId) } catch (x) { } return }
+    BD.tap = { x0: e.clientX, y0: e.clientY, pid: e.pointerId, p: ptOf(e) };          // новий запис — коли відпустили (на телефоні палець міг гортати)
+  });
+  bSurf.addEventListener("pointermove", e => {
+    const D = BD.drag; if (!D || e.pointerId !== D.pid) return;
+    if (!D.moved && Math.hypot(e.clientX - D.x0, e.clientY - D.y0) < 5) return; D.moved = true; D.el.classList.add("drag");
+    const r = bSurf.getBoundingClientRect(); D.el.style.left = ((e.clientX - D.dx - r.left) / r.width * 100) + "%"; D.el.style.top = ((e.clientY - D.dy - r.top) / r.height * 100) + "%";
+  });
+  const bdUp = e => {
+    const T_ = BD.tap; BD.tap = null;
+    if (T_ && e.type === "pointerup" && e.pointerId === T_.pid && Math.hypot(e.clientX - T_.x0, e.clientY - T_.y0) < 8) { const p = T_.p; return bdEdit(Math.max(0, p.x - 8), Math.max(0, p.y - 18)) }   // курсор — на початку першого рядка
+    const D = BD.drag; if (!D || e.pointerId !== D.pid) return; BD.drag = null;
+    if (!D.moved) return bdEdit(0, 0, D.it);                // клацнули по своєму запису — змінити
+    const r = bSurf.getBoundingClientRect(), px = Math.round(Math.max(0, Math.min(940, (e.clientX - D.dx - r.left) / r.width * 1000))), py = Math.round(Math.max(0, Math.min(960, (e.clientY - D.dy - r.top) / r.height * 1000)));
+    touch(D.id, x => { x.px = px; x.py = py });
+  };
+  bSurf.addEventListener("pointerup", bdUp); bSurf.addEventListener("pointercancel", bdUp);
+  let bsT = 0;
+  addEventListener("scroll", () => { cancelAnimationFrame(bsT); bsT = requestAnimationFrame(() => {
+    if (bdL.hidden) return;
+    if (BD.open && !BD.ed && !BD.drag) { const e = curEx(); if (e && e !== BD.ex) { BD.ex = e; return render() } }
+    bdPos(); if (!BD.open) bdRender() }) }, { passive: true });
+
   /* ---------- редагування ---------- */
   function wireEd(root) {
-    const ta = root.querySelector(".smn-ed textarea"); if (!ta) return;
-    const box = ta.closest(".smn-ed"), live = box.querySelector(".smn-live");
-    const grow = () => { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight + 2, innerHeight * .4) + "px"; relayout() };
-    let lt = 0; ta.oninput = () => { if (draft) draft.v = ta.value; grow(); clearTimeout(lt); lt = setTimeout(() => fillTr(live, ta.value), 600) };
-    ta.onkeydown = e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); saveDraft(ta.value) } else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); cancelDraft() } };
+    const ta = root.querySelector(".smn-ed textarea:not(.smn-tri)"); if (!ta) return;
+    const box = ta.closest(".smn-ed"), lab = box.querySelector(".smn-trl"), ti = box.querySelector(".smn-tri"), rx = box.querySelector(".smn-trx");
+    const grow = (x, k) => { x.style.height = "auto"; x.style.height = Math.min(x.scrollHeight + 2, innerHeight * (k || .4)) + "px"; relayout() };
+    /* поле «Переклад»: поки його не чіпали — там автоматичний переклад; виправили — зберігаємо як свій (поле r) */
+    let n = 0;
+    const showTr = () => { const has = foreign(ta.value).length > 0 || !!(draft && draft.rT && draft.r); if (lab.hidden === has) { lab.hidden = !has; relayout() } rx.hidden = !(draft && draft.rT) };
+    const autoTr = () => { showTr(); if (!draft || draft.rT) return; const id = ++n, v = ta.value;
+      if (!foreign(v).length) { ti.value = ""; draft.auto = ""; return }
+      ti.classList.add("wait"); trPlain(v).then(x => { if (id !== n || !draft || draft.rT || !ti.isConnected) return; ti.classList.remove("wait"); ti.value = x; draft.auto = x; grow(ti, .25) }) };
+    let lt = 0; ta.oninput = () => { if (draft) draft.v = ta.value; grow(ta); showTr(); clearTimeout(lt); lt = setTimeout(autoTr, 600) };
+    ti.oninput = () => { if (!draft) return; draft.rT = true; draft.r = ti.value; ti.classList.remove("wait"); showTr(); grow(ti, .25) };
+    const keys = e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); saveDraft(ta.value) } else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); cancelDraft() } };
+    ta.onkeydown = keys; ti.onkeydown = keys;
+    box._auto = () => { if (draft) { draft.rT = false; draft.r = null } autoTr(); ti.focus() };
     if (draft && draft.v != null && ta.value !== draft.v) ta.value = draft.v;
-    grow(); if (ta.value) fillTr(live, ta.value);
-    setTimeout(() => { if (ta.isConnected && document.activeElement !== ta) { ta.focus({ preventScroll: !wide ? false : true }); ta.setSelectionRange(ta.value.length, ta.value.length) } }, 30);
+    if (draft && draft.rT) { ti.value = draft.r || ""; showTr() } else autoTr();
+    grow(ta); grow(ti, .25);
+    const f = draft && draft.ft ? ti : ta; if (draft) draft.ft = false;
+    setTimeout(() => { if (f.isConnected && document.activeElement !== f) { if (f === ti) lab.hidden = false; f.focus({ preventScroll: !wide ? false : true }); f.setSelectionRange(f.value.length, f.value.length) } }, 30);
   }
-  function startDraft(a, id) { draft = { a, id: id || null, v: id ? (view().find(x => x.id === id) || {}).t : "" }; pickOff(); render() }
+  function startDraft(a, id, ft) {
+    const it = id ? view().find(x => x.id === id) || {} : {};
+    draft = { a, id: id || null, nid: id ? null : nid(), v: id ? it.t : "", c: it.c != null ? it.c : null, rT: !!it.r, r: it.r || null, ft: !!ft }; pickOff(); render() }
   function cancelDraft() { draft = null; render(); if (popP && !(popA && (layer._g || new Map()).get(popA))) popClose() }
   function saveDraft(v) {
     v = String(v || "").trim(); const d = draft; if (!d) return;
     if (v.length > MAXT) { toast(t().long); return }
     draft = null;
-    if (d.id) { const it = view().find(x => x.id === d.id); if (v && it && it.t !== v) editNote(d.id, v); else render() }
-    else if (v) addNote(d.a, v); else render();
+    let r = d.rT ? String(d.r || "").trim() : "";
+    if (r && d.auto != null && r === String(d.auto).trim()) r = "";            // не міняли автоматичний — свого перекладу немає
+    if (r && v) fixSave(v, r);
+    if (d.id) { const it = view().find(x => x.id === d.id), ex = { r: r || null }; if (d.c != null) ex.c = d.c;
+      if (v && it && (it.t !== v || (it.r || "") !== r || (d.c != null && d.c !== it.c))) editNote(d.id, v, ex); else render() }
+    else if (v) addNote(d.a, v, Object.assign({ id: d.nid || nid() }, d.c != null ? { c: d.c } : {}, r ? { r } : {})); else render();
   }
   function act(b) {
     const a = b.dataset.mn, c = b.closest("[data-id]"), id = c && c.dataset.id;
     if (a === "save") return saveDraft(b.closest(".smn-ed").querySelector("textarea").value);
     if (a === "cancel") return cancelDraft();
     if (a === "edit" && id) { const it = view().find(x => x.id === id); if (it) startDraft(it.a, id); return }
+    if (a === "tred" && id) { const it = view().find(x => x.id === id); if (it && canTr(it)) startDraft(it.a, id, true); return }
+    if (a === "trauto") { const bx = b.closest(".smn-ed"); if (bx && bx._auto) bx._auto(); return }
+    if (a === "col" && draft) { const c = +b.dataset.c, bx = b.closest(".smn-ed"); draft.c = c;            // без перемалювання — фокус і текст лишаються
+      if (bx) { bx.className = bx.className.replace(/\bk\d\b/, "k" + c); bx.querySelectorAll(".smn-dot").forEach(x => { const on = +x.dataset.c === c; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on) }) }
+      const ta = bx && bx.querySelector("textarea"); if (ta) ta.focus(); return }
     if (a === "ask" && id) { sureId = id; clearTimeout(sureT); sureT = setTimeout(() => { sureId = ""; render() }, 4000); return render() }
     if (a === "nosure") { sureId = ""; return render() }
     if (a === "del" && id) { sureId = ""; delNote(id); return }
@@ -343,6 +555,7 @@
   layer.addEventListener("pointerup", dragEnd); layer.addEventListener("pointercancel", dragEnd);
   layer.addEventListener("mouseover", e => { const g = e.target.closest(".smn-g"); hl(g ? [...(layer._g || new Map()).keys()].find(x => anchorKey(x) === g.dataset.k) : null) });
   layer.addEventListener("mouseleave", () => hl(null));
+  layer.addEventListener("keydown", e => { const b = e.target.closest && e.target.closest('[data-mn="tred"]'); if (b && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); act(b) } });
   let hlEl = null; function hl(el) { if (hlEl === el) return; if (hlEl) hlEl.classList.remove("smn-hl"); hlEl = el; if (el) el.classList.add("smn-hl") }
 
   /* вузький екран: помітки рядка — у вікні сайту (popOpen із site.js) */
@@ -359,7 +572,7 @@
     c.addEventListener("click", e => { const b = e.target.closest("[data-mn]"); if (b) { e.preventDefault(); act(b) } });
     popBind();
   }
-  function popBind() { if (!popP) return; const c = popP.card.querySelector(".sd-pop-in"); c.querySelectorAll("[data-tr]").forEach(b => { const it = view().find(x => x.id === b.dataset.tr); if (it) fillTr(b, it.t) }); wireEd(c) }
+  function popBind() { if (!popP) return; const c = popP.card.querySelector(".sd-pop-in"); c.querySelectorAll("[data-tr]").forEach(b => { const it = view().find(x => x.id === b.dataset.tr); if (it) fillTr(b, it.t, it) }); wireEd(c) }
   function popRefresh() { if (!popP || !popA) return; if (!popA.isConnected) return popClose(); window.sitePop.set(popP, popHtml()); popBind() }
   function popClose() { if (popP && window.sitePop) { const P = popP; popP = null; window.sitePop.close(P) } popA = null }
 
@@ -408,6 +621,7 @@
     const tt = t(), n = view().length, acc = !!NICK();
     return `<div class="smn-m"><b class="smn-mt">📌 ${esc(tt.title)}${n ? ` · ${esc(tt.n(n))}` : ""}</b><div class="smn-st">${esc(status())}</div>
       <button type="button" class="smn-b pri" data-m="add">${esc(tt.add)}</button>
+      ${EXS().length ? `<button type="button" class="smn-b" data-m="bd" aria-pressed="${BD.open}">${esc(BD.open ? tt.bdClose : tt.bdMenu)}</button>` : ""}
       ${n ? `<button type="button" class="smn-b" data-m="hide">${esc(hidden ? tt.show : tt.hide)}</button>` : `<div class="smn-st">${esc(FINE() ? tt.none : tt.noneTouch)}</div>`}
       <div class="smn-mr"><button type="button" class="smn-b" data-m="file">${esc(tt.file)}</button><button type="button" class="smn-b" data-m="share">${esc(tt.share)}</button></div>
       <div class="smn-shr" hidden></div>
@@ -426,6 +640,7 @@
     c.querySelectorAll("[data-m]").forEach(b => b.onclick = async () => {
       const k = b.dataset.m;
       if (k === "add") { const P = menuP; menuP = null; window.sitePop.close(P); if (hidden) { hidden = false; LS("sd_mn_hide", null); render() } return pickStart() }
+      if (k === "bd") { const P = menuP; menuP = null; window.sitePop.close(P); return bdToggle(!BD.open) }
       if (k === "hide") { hidden = !hidden; LS("sd_mn_hide", hidden ? "1" : null); render(); return menuRefresh() }
       if (k === "login") { const P = menuP; menuP = null; window.sitePop.close(P); return window.siteAcc && window.siteAcc.open("login") }
       if (k === "file") { b.disabled = true; const tx = await exportText(); download(tx); b.disabled = false; return say(t().saved) }
@@ -455,13 +670,19 @@
     les = les || LESSON; const tt = t(), mt = await metaOf(les);
     const out = [tt.head, (await titleOf(les)) + (mt && mt.level ? " · " + mt.level : ""), location.origin + BP + les, dmy(Date.now()), ""];
     for (const p of lessonPages(les)) {
-      const keys = ROLE === "t" ? allKeys(p) : [KEY(p)], items = itemsOf(keys).sort((x, y) => x.a.i - y.a.i || x.a.j - y.a.j || x.at - y.at);
-      if (!items.length) continue;
+      const keys = ROLE === "t" ? allKeys(p) : [KEY(p)], all = itemsOf(keys).sort((x, y) => x.a.i - y.a.i || x.a.j - y.a.j || x.at - y.at);
+      const items = all.filter(x => !x.w), board = all.filter(x => x.w).sort((x, y) => x.a.i - y.a.i || x.py - y.py || x.px - y.px);
+      if (!all.length) continue;
       out.push(`— ${partName(p)} —`); let last = "";
       for (const it of items) {
         const g = it.a.i + ":" + it.a.j; if (g !== last) { last = g; out.push(it.a.q ? `«${it.a.q}${it.a.q.length >= 90 ? "…" : ""}»` : `(${tt.whole})`) }
-        const tr = await trOf(it.t, 9000);
-        out.push(`  • ${whoOf(it)} (${hhmm(it.at)}): ${it.t.replace(/\n/g, "\n    ")}`); tr.forEach(([s, x]) => out.push(`    → ${tr.length > 1 ? s + " — " : ""}${x}`));
+        const tr = it.r ? rLines(it).map(x => ["", x]) : await trOf(it.t, 9000);
+        out.push(`  • ${whoOf(it)} (${hhmm(it.at)}): ${it.t.replace(/\n/g, "\n    ")}`); tr.forEach(([s, x]) => out.push(`    → ${tr.length > 1 && s ? s + " — " : ""}${x}`));
+      }
+      last = "";
+      for (const it of board) {                            // 05.12: дошка вправи
+        if (String(it.a.i) !== last) { last = String(it.a.i); out.push(`${tt.bdHead} · «${(it.a.q || "").slice(0, 60)}${(it.a.q || "").length > 60 ? "…" : ""}»`) }
+        out.push("  " + it.t.replace(/\n/g, "\n  "));
       }
       out.push("");
     }
@@ -478,14 +699,14 @@
   function mirror(p) { if (ROLE !== "s" || !NICK() || !window.siteNotes || !window.siteNotes.push) return; mirP.add(p || PAGE); clearTimeout(mirT); mirT = setTimeout(doMirror, 2500) }
   async function doMirror() {
     if (ROLE !== "s" || !NICK()) return; const pages = [...mirP]; mirP.clear(); const upd = [];
-    for (const p of pages) for (const it of load(KEY(p)).items) { const tr = it.x ? [] : await trOf(it.t, 3000); upd.push([p, it, tr.map(x => x[1]).join(" · ")]) }
+    for (const p of pages) for (const it of load(KEY(p)).items) { if (it.w) continue; const tr = it.x ? [] : it.r ? rLines(it).map(x => ["", x]) : await trOf(it.t, 3000); upd.push([p, it, tr.map(x => x[1]).join(" · ")]) }
     const ti = {}; for (const p of pages) { const les = p.replace(/[^/]*$/, ""); if (!(les in ti)) ti[les] = await titleOf(les) }
     const src = p => (ti[p.replace(/[^/]*$/, "")] + " · " + partName(p)).slice(0, 90);
     return await window.siteNotes.push(o => upd.forEach(([p, it, tr]) => {
       const id = "mn_" + it.id, cur = o.items.find(n => n.id === id);
       if (it.x) { if (cur) o.items = o.items.filter(n => n.id !== id); if (!o.del.includes(id)) o.del.push(id); return }
       if (o.del.includes(id)) return;
-      const n = { id, t: it.t, at: it.at, src: src(p), url: p, mn: { p, a: it.a, by: it.by, dev: it.dev, who: it.who }, q: it.a.q, tr };
+      const n = { id, t: it.t, at: it.at, src: src(p), url: p, mn: Object.assign({ p, a: it.a, by: it.by, dev: it.dev, who: it.who }, it.c != null ? { c: it.c } : {}, it.r ? { r: it.r } : {}), q: it.a.q, tr };
       if (it.ed) n.ed = it.ed;
       if (!cur) o.items.push(n); else if (stamp(it) >= stamp(cur) && (cur.t !== n.t || cur.tr !== n.tr || !cur.mn)) Object.assign(cur, n);
     })).then(r => r !== false).catch(() => false);
@@ -493,7 +714,7 @@
   function fromNotes() {                                   // зміни з розділу Нотатки (правка, видалення) → помітки сторінки
     if (ROLE !== "s" || !window.siteNotes) return; const o = window.siteNotes.get(); let ch = false;
     const mine_ = o.items.filter(n => n.mn && n.mn.p && n.mn.p.startsWith(LESSON));
-    const byP = {}; mine_.forEach(n => { (byP[n.mn.p] = byP[n.mn.p] || []).push({ id: n.id.slice(3), by: n.mn.by, dev: n.mn.dev, who: n.mn.who, a: n.mn.a, t: n.t, at: n.at, ed: n.ed }) });
+    const byP = {}; mine_.forEach(n => { (byP[n.mn.p] = byP[n.mn.p] || []).push({ id: n.id.slice(3), by: n.mn.by, dev: n.mn.dev, who: n.mn.who, a: n.mn.a, t: n.t, at: n.at, ed: n.ed, c: n.mn.c, r: n.mn.r }) });
     Object.keys(byP).forEach(p => { if (mergeInto(KEY(p), byP[p]).ch) ch = true });
     (o.del || []).filter(id => /^mn_/.test(id)).forEach(id => { lessonPages().forEach(p => { const st = load(KEY(p)), x = st.items.find(y => y.id === id.slice(3));
       if (x && !x.x) { x.x = 1; x.ed = Date.now(); store(KEY(p), st); ch = true; send({ op: "up", p, it: x }) } }) });
@@ -716,8 +937,8 @@
     saveProfile: async lessons => { if (!NICK() || !window.siteNotes) return false; (lessons && lessons.length ? lessons : [LESSON]).forEach(les => lessonPages(les).forEach(p => mirP.add(p)));
       clearTimeout(mirT); return await doMirror() }, net: () => ({ mode: NET.mode, st: NET.st, links: [...NET.links.values()].filter(l => l.ok).map(l => l.who || l.skey || l.id) })
   };
-  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=2"; document.head.appendChild(css);
-  document.body.appendChild(layer); document.body.appendChild(plus);
+  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=3"; document.head.appendChild(css);
+  document.body.appendChild(layer); document.body.appendChild(plus); document.body.appendChild(bdL);
   css.onload = () => render();
   const ro = window.ResizeObserver ? new ResizeObserver(relayout) : null; if (ro && PG()) ro.observe(PG());
   addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(render, 120) });
