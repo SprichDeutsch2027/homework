@@ -1,0 +1,179 @@
+{
+ "slug": "en13_U5_A1_2026-12-05",
+ "date": "2026-12-05",
+ "date_h": "05.12.2026",
+ "id": "en13_U5",
+ "level": "A1",
+ "title": "At the Supermarket: Aisles & Products · lesson 5",
+ "stufe": "A1",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "bread /brɛd/",
+   "f": "uncountable",
+   "tr": "хлеб",
+   "ex": "We need some bread.",
+   "ext": "Нам нужен хлеб.",
+   "k": "c"
+  },
+  {
+   "w": "a can /kæn/",
+   "f": "cans",
+   "tr": "консервная банка",
+   "ex": "I need a can of tomatoes.",
+   "ext": "Мне нужна банка помидоров.",
+   "k": "c"
+  },
+  {
+   "w": "milk /mɪlk/",
+   "f": "uncountable",
+   "tr": "молоко",
+   "ex": "Is there any milk?",
+   "ext": "Молоко есть?",
+   "k": "c"
+  },
+  {
+   "w": "a cart /kɑrt/",
+   "f": "carts",
+   "tr": "тележка (в магазине)",
+   "ex": "My cart is full.",
+   "ext": "Моя тележка полная.",
+   "k": "c"
+  },
+  {
+   "w": "cheese /tʃiz/",
+   "f": "uncountable",
+   "tr": "сыр",
+   "ex": "I like this cheese.",
+   "ext": "Мне нравится этот сыр.",
+   "k": "c"
+  },
+  {
+   "w": "an aisle /aɪl/ (s не читается)",
+   "f": "aisles",
+   "tr": "проход между рядами (в магазине)",
+   "ex": "The rice is in aisle six.",
+   "ext": "Рис в шестом проходе.",
+   "k": "c"
+  },
+  {
+   "w": "butter /ˈbʌtər/",
+   "f": "uncountable",
+   "tr": "сливочное масло",
+   "ex": "There isn't any butter.",
+   "ext": "Масла нет.",
+   "k": "c"
+  },
+  {
+   "w": "rice /raɪs/",
+   "f": "uncountable",
+   "tr": "рис",
+   "ex": "I need some rice.",
+   "ext": "Мне нужен рис.",
+   "k": "c"
+  },
+  {
+   "w": "a bottle /ˈbɑtl/",
+   "f": "bottles",
+   "tr": "бутылка",
+   "ex": "A bottle of water, please.",
+   "ext": "Бутылку воды, пожалуйста.",
+   "k": "c"
+  },
+  {
+   "w": "a supermarket /ˈsupərˌmɑrkɪt/",
+   "f": "supermarkets",
+   "tr": "супермаркет",
+   "ex": "The supermarket is near my home.",
+   "ext": "Супермаркет рядом с моим домом.",
+   "k": "c"
+  },
+  {
+   "w": "meat /mit/",
+   "f": "uncountable",
+   "tr": "мясо",
+   "ex": "My dad buys the meat.",
+   "ext": "Мясо покупает мой папа.",
+   "k": "c"
+  },
+  {
+   "w": "an egg /ɛɡ/",
+   "f": "eggs",
+   "tr": "яйцо",
+   "ex": "We have six eggs.",
+   "ext": "У нас шесть яиц.",
+   "k": "c"
+  },
+  {
+   "w": "pasta /ˈpɑstə/",
+   "f": "uncountable",
+   "tr": "макароны, паста",
+   "ex": "I make pasta on Fridays.",
+   "ext": "По пятницам я готовлю пасту.",
+   "k": "c"
+  },
+  {
+   "w": "a shelf /ʃɛlf/",
+   "f": "shelves",
+   "tr": "полка",
+   "ex": "It's on the top shelf.",
+   "ext": "Это на верхней полке.",
+   "k": "c"
+  },
+  {
+   "w": "chicken /ˈtʃɪkən/",
+   "f": "uncountable (мясо); a chicken — птица",
+   "tr": "курица, курятина",
+   "ex": "We have chicken for dinner.",
+   "ext": "На ужин у нас курица.",
+   "k": "c"
+  },
+  {
+   "w": "look for /lʊk fɔr/ (look for + что)",
+   "tr": "искать",
+   "ex": "I'm looking for the rice.",
+   "ext": "Я ищу рис.",
+   "k": "s"
+  },
+  {
+   "w": "pick up /pɪk ʌp/ (разделяемый: pick it up)",
+   "tr": "брать (с полки), поднимать",
+   "ex": "Can you pick up some bread?",
+   "ext": "Можешь взять хлеба?",
+   "k": "s"
+  },
+  {
+   "w": "reach /ritʃ/",
+   "tr": "дотянуться, достать",
+   "ex": "I can't reach the top shelf.",
+   "ext": "Я не могу дотянуться до верхней полки.",
+   "k": "s"
+  },
+  {
+   "w": "a shopping list /ˈʃɑpɪŋ lɪst/",
+   "f": "shopping lists",
+   "tr": "список покупок",
+   "ex": "Here's my shopping list.",
+   "ext": "Вот мой список покупок.",
+   "k": "s"
+  },
+  {
+   "w": "fresh /frɛʃ/",
+   "tr": "свежий",
+   "ex": "The bread is fresh.",
+   "ext": "Хлеб свежий.",
+   "k": "s"
+  },
+  {
+   "w": "a carton /ˈkɑrtn/",
+   "f": "cartons",
+   "tr": "пакет, коробка (для молока, яиц)",
+   "ex": "I need a carton of milk.",
+   "ext": "Мне нужен пакет молока.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
