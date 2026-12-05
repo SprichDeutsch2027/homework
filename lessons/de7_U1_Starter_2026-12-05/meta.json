@@ -126,5 +126,11 @@
  "part2": true,
  "part3": true,
  "drill": 3,
- "hw": "https://sprichdeutsch2027.github.io/homework/de7_U1_Starter_2026-12-05.html"
+ "hw": "https://sprichdeutsch2027.github.io/homework/de7_U1_Starter_2026-12-05.html",
+ "extra": [
+  {
+   "file": "extra1.html",
+   "title": "Im Café: Getränke bestellen · дополнительные упражнения"
+  }
+ ]
 }
