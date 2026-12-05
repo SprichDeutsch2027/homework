@@ -2401,5 +2401,5 @@
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     const reg = () => navigator.serviceWorker.register(BASE + "sw.js", { scope: BASE }).catch(() => { });
     document.readyState === "complete" ? setTimeout(reg, 1500) : addEventListener("load", () => setTimeout(reg, 1500), { once: true }) }
-  if (where().key === "lpart" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mn.js?v=8"; s.defer = true; document.body.appendChild(s) }
+  if (where().key === "lpart" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mn.js?v=9"; s.defer = true; document.body.appendChild(s) }
 })();

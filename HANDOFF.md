@@ -1358,3 +1358,6 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
   Ошибка «нет связи» у преподавателя — `fetch` не дождался ответа: теперь просим модель думать по минимуму (`thinkingConfig: {thinkingLevel: "low"}`, для 2.x — `thinkingBudget: 0`;
   400 про thinking — повтор без него), ждём до 60 с («не успел за минуту» — отдельно от «не достучался»), части ответа `thought` пропускаем, в сообщении об ошибке — точная причина в скобках.
   Неверным считается только ключ, отвергнутый Gemini (400 «API key» / 401 / 403); при сетевой ошибке введённый ключ остаётся. mn.js `?v=8`. Регрессия `ai_test.py` (ключ AQ., 400 на thinking, часть `thought`) — 19/19.
+- **05.12, скорость:** модели по очереди — сначала быстрые lite (`gemini-flash-lite-latest`, `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite`, `gemini-2.5-flash-lite`), потом Flash; рабочая — `localStorage sd_ai_m2`
+  (прежний `sd_ai_model` больше не читается — чтобы все перешли на lite). Lite просим `thinkingLevel: "minimal"`; модель, не принимающая thinkingConfig, запоминается (`sd_ai_nt`) — без лишнего запроса.
+  Запрос — через 0,55 с паузы в наборе (было 0,8). mn.js `?v=9`. Регрессия `ai_test` — 19/19.

@@ -537,7 +537,8 @@
      Запит — після паузи в наборі (0,8 с) або Enter: слово / вираз мовою уроку (або мовою учня) → словникова форма, переклад мовою учня, 2 приклади вжитку з перекладом.
      Enter, коли відповідь уже є, — AI-нотатка лишається на сторінці (запис w:2, ai {q, w, tr, ex:[{s,t}×2]}; t — те саме простим текстом: файл і старий mn.js).
      Її можна перетягти куди завгодно (як дошечку); клацнути — змінити; ✕ — стерти. Готові відповіді — localStorage sd_ai_cache (до 300). */
-  const AIM = ["gemini-flash-latest", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"];
+  /* 05.12: спершу швидкі «lite»-моделі (переклад і 2 приклади їм під силу, відповідь у кілька разів швидша), потім звичайні Flash; робоча — sd_ai_m2 */
+  const AIM = ["gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite", "gemini-flash-latest", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-2.5-flash"];
   const AIC = jp(LS("sd_ai_cache"), {});
   const aTab = document.createElement("button"); aTab.type = "button"; aTab.className = "smn-bdt smn-ait"; aTab.innerHTML = `<span class="smn-aiz" aria-hidden="true">✨</span><span class="smn-bdtl">AI</span>`;
   bdL.insertBefore(aTab, bWrap);
@@ -562,10 +563,10 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
   }
   async function gemini(q) {
     const key = LS("sd_ai_key"); if (!key) { const e = new Error("nokey"); e.code = "nokey"; throw e }
-    const ms = [...new Set([LS("sd_ai_model"), ...AIM].filter(Boolean))]; let last = null;
+    const ms = [...new Set([LS("sd_ai_m2"), ...AIM].filter(Boolean))]; let last = null;
     const ask = async (m, think) => {                        // think — просимо модель думати якнайменше (швидше); не приймає — без цього
       const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 60000), gc = { responseMimeType: "application/json" };
-      if (think) gc.thinkingConfig = /gemini-2\./.test(m) ? { thinkingBudget: 0 } : { thinkingLevel: "low" };
+      if (think) gc.thinkingConfig = /gemini-2\./.test(m) ? { thinkingBudget: 0 } : { thinkingLevel: /lite/.test(m) ? "minimal" : "low" };
       try { const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, { method: "POST", signal: ac.signal,
           headers: { "Content-Type": "application/json", "x-goog-api-key": key },
           body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: aiPrompt(q) }] }], generationConfig: gc }) });
@@ -574,13 +575,14 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
       finally { clearTimeout(tm) }
     };
     for (const m of ms) {
-      let { r, j } = await ask(m, true);
+      const nt = LS("sd_ai_nt") === m;                                                 // ця модель не приймає thinkingConfig — одразу без нього
+      let { r, j } = await ask(m, !nt);
       const msg0 = (j && j.error && j.error.message) || "";
-      if (r.status === 400 && /think/i.test(msg0)) ({ r, j } = await ask(m, false));
+      if (!nt && r.status === 400 && /think/i.test(msg0)) { ({ r, j } = await ask(m, false)); if (r.ok) LS("sd_ai_nt", m) }
       if (r.status === 404) { last = 404; continue }                                   // такої моделі вже немає — наступна
       if (!r.ok) { const msg = (j && j.error && j.error.message) || ""; const e = new Error(r.status + " " + msg);
         e.code = r.status === 429 ? "limit" : (r.status === 400 && /api.?key/i.test(msg)) || r.status === 401 || r.status === 403 ? "key" : "err"; throw e }
-      if (LS("sd_ai_model") !== m) LS("sd_ai_model", m);
+      if (LS("sd_ai_m2") !== m) LS("sd_ai_m2", m);
       const s = ((j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || []).filter(p => !p.thought).map(p => p.text || "").join("").replace(/^\s*```(?:json)?|```\s*$/g, "");
       let o = null; try { o = JSON.parse(s) } catch (e) { const k = s.match(/\{[\s\S]*\}/); if (k) try { o = JSON.parse(k[0]) } catch (x) { } }
       const res = aiClean(o); if (!res) { const e = new Error("parse"); e.code = "parse"; throw e } return res;
@@ -650,14 +652,14 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
     const inp = el.querySelector(".smn-aii"), kin = el.querySelector(".smn-aikey"), msg = el.querySelector(".smn-aimsg"); inp.value = ed.q || "";
     let pt = 0;
     inp.oninput = () => { ed.q = inp.value; liveSend(); clearTimeout(pt); const q = aiNorm(ed.q);
-      if (q !== ed.resQ && ed.st !== "wait") { ed.st = ""; aiShow(ed) } if (q.length >= 2) pt = setTimeout(() => { if (BD.ed === ed) aiAsk(ed) }, 800) };
+      if (q !== ed.resQ && ed.st !== "wait") { ed.st = ""; aiShow(ed) } if (q.length >= 2) pt = setTimeout(() => { if (BD.ed === ed) aiAsk(ed) }, 550) };
     inp.onkeydown = e => { e.stopPropagation(); if (e.key === "Escape") { e.preventDefault(); bdCancel() } else if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); clearTimeout(pt); aiAsk(ed, true) } };
     kin.onkeydown = e => { e.stopPropagation(); if (e.key === "Enter") { e.preventDefault(); el.querySelector('[data-e="ksave"]').click() } else if (e.key === "Escape") { e.preventDefault(); if (LS("sd_ai_key")) aiKeyShow(false); else bdCancel() } };
     el.addEventListener("mousedown", e => { if (e.target.closest(".smn-wbbar button")) e.preventDefault() });
     el.addEventListener("click", async e => { const b = e.target.closest("button"); if (!b) return; const k = b.dataset.e;
       if (k === "ok") { clearTimeout(pt); return aiAsk(ed, true) } if (k === "x") return bdCancel();
       if (k === "key") return aiKeyShow(el.querySelector(".smn-aik").hidden);
-      if (k === "kdel") { LS("sd_ai_key", null); LS("sd_ai_model", null); kin.value = ""; msg.textContent = ""; return aiKeyShow(true) }
+      if (k === "kdel") { LS("sd_ai_key", null); LS("sd_ai_m2", null); kin.value = ""; msg.textContent = ""; return aiKeyShow(true) }
       if (k === "ksave") { const v = kin.value.trim(); if (!/^[\w.~+/=-]{20,300}$/.test(v)) { msg.textContent = t().aiBad; return }
         const old = LS("sd_ai_key"); LS("sd_ai_key", v); b.disabled = true; msg.textContent = t().aiCheck;
         try { await gemini("Haus"); kin.value = ""; msg.textContent = ""; aiKeyShow(false); if (aiNorm(ed.q).length >= 2) aiAsk(ed) }
