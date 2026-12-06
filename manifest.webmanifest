@@ -1,0 +1,26 @@
+{
+  "id": "/homework/",
+  "name": "Sprich Deutsch",
+  "short_name": "Sprich",
+  "description": "Німецька та англійська: тренажер слів, граматика, школа, уроки",
+  "lang": "uk",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F4F5F9",
+  "theme_color": "#F4F5F9",
+  "categories": ["education"],
+  "icons": [
+    { "src": "img/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/app/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Тренажер", "url": "words/#/", "icons": [{ "src": "img/app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Граматика", "url": "words/#/gram", "icons": [{ "src": "img/app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Уроки", "url": "index.html#hw", "icons": [{ "src": "img/app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Кошик", "url": "basket.html", "icons": [{ "src": "img/app/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

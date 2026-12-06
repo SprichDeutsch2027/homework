@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><base href="/homework/"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#F4F5F9"><title>Sprich · без інтернету</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="img/app/favicon-32.png">
+<!-- 📲 Запасная страница приложения (sw.js отдаёт её, когда нет сети, а нужной страницы ещё нет в кэше; HANDOFF §64).
+     Её показывают по адресу недоступной страницы, поэтому пути — от <base href="/homework/">. Без site.js: только своё. Язык — как у сайта (localStorage wr_ui_l). -->
+<style>
+:root{--ink:#1C2238;--mute:#636A82;--paper:#F4F5F9;--line:#E2E5EE}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--paper);color:var(--ink);font:16.5px/1.5 'Onest',system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px}
+main{max-width:420px;text-align:center}
+img{width:96px;height:96px;border-radius:24px;box-shadow:0 2px 12px rgba(28,34,56,.12)}
+h1{font-size:24px;margin:18px 0 6px}
+p{color:var(--mute);margin:0 0 20px}
+.b{display:inline-block;border:0;border-radius:14px;padding:11px 18px;margin:4px;font-family:inherit;font-weight:600;font-size:15px;line-height:1.2;cursor:pointer;text-decoration:none}
+.go{background:#7357F6;color:#fff}.alt{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+</style></head>
+<body><main>
+<img src="img/app/icon-192.png" alt="">
+<h1 id="h">Немає інтернету</h1>
+<p id="p">Ця сторінка ще не збережена на пристрої. Теми й уроки, які ти вже відкривав, працюють і без мережі.</p>
+<button class="b go" id="r" type="button">Спробувати ще раз</button>
+<a class="b alt" id="t" href="words/">Тренажер</a>
+</main>
+<script>
+(function () {
+  var ru = false; try { ru = localStorage.getItem("wr_ui_l") === "ru" } catch (e) { }
+  if (ru) { document.documentElement.lang = "ru"; document.title = "Sprich · без интернета";
+    document.getElementById("h").textContent = "Нет интернета";
+    document.getElementById("p").textContent = "Эта страница ещё не сохранена на устройстве. Темы и уроки, которые ты уже открывал, работают и без сети.";
+    document.getElementById("r").textContent = "Попробовать ещё раз"; document.getElementById("t").textContent = "Тренажёр" }
+  document.getElementById("r").onclick = function () { location.reload() };
+  addEventListener("online", function () { location.reload() });
+})();
+</script>
+</body></html>

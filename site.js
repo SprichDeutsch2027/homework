@@ -14,6 +14,9 @@
   const IN_MEET = (() => { try { return window.parent !== window && /\/meet\.html$/.test(window.parent.location.pathname) } catch (e) { return false } })();
   if (IN_MEET) document.documentElement.classList.add("sd-inmeet");
   const IN_TRAINER = /\/words\//.test(location.pathname);            // тренажёр: герои не приходят и не уходят (05.12)
+  /* установленное приложение (PWA, §64): открыто со значка на экране, без строки адреса */
+  const APP = (() => { try { return matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches || navigator.standalone === true } catch (e) { return false } })();
+  if (APP) document.documentElement.classList.add("sd-app");
   const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } };
   const lang = () => { const dl = document.documentElement.lang;                      // тесты ДЗ — на своём языке страницы
     if (!/\/words\//.test(location.pathname) && (dl === "ru" || dl === "uk") && (/\/lessons\//.test(location.pathname) || !/\/((index|stats|basket|notes)\.html)?$/.test(location.pathname))) return dl;   // тест ДЗ — на языке теста
@@ -236,7 +239,7 @@
       lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=33"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=34"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
     l.onload = () => { fitBar(); crBar() }; document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -364,6 +367,7 @@
     if (LS("sd_day") !== day) { LS("sd_day", day); hit("u-" + day) }
     if (!SS("sd_vis")) { SS("sd_vis", "1"); hit("visits") }
     if (sec && !SS("sd_s_" + sec)) { SS("sd_s_" + sec, "1"); hit(`s-${sec}-${day.slice(0, 7)}`) }
+    if (APP && !SS("sd_appv")) { SS("sd_appv", "1"); hit("app-" + day.slice(0, 7)) }          // 📲 заход из установленного приложения (§64)
   }
   /* ---- Рождество: гирлянда на шапке, лёгкий снег, ёлка в углу (качается от ветра, в снегу, с гирляндой) ----
      Включается само с 30 ноября по 7 января включительно (дата по Киеву); ?xmas=1 / ?xmas=0 в адресе — проверить вне сезона.
@@ -2402,6 +2406,46 @@
   else hwStage();
   bkInit(); lkid(); lxInit().catch(() => { }).then(() => { lpTrack(); lkStickers() }).catch(() => { }); xLock().catch(() => { }); lpNag(); refresh(); xmas(); hats(); figInit(); hwSync(); padInit(); ptsInit(); accSync().catch(() => { });
   /* 📌 помітки на полях уроку і їх синхронізація викладач ↔ учень — окремий файл, лише на частинах уроку (HANDOFF §46) */
+  /* ---- 📲 Приложение (PWA, 07.12; HANDOFF §64) ----
+     Манифест и значки: на главных страницах они стоят в <head>, а на уроках и тестах ДЗ (их делают навыки) — добавляются отсюда.
+     На главной — карточка «Установить»: Android и компьютер (Chrome, Edge) — системное окно установки (beforeinstallprompt);
+     iPhone/iPad — подсказка «Поделиться → На початковий екран». В установленном приложении карточки нет, на <html> — класс sd-app.
+     ✕ прячет карточку на 30 дней (localStorage sd_app_x). Счётчики Abacus: app-ГГГГ-ММ — заходы из приложения, app-install — установки. */
+  if (!EMBED && !IN_MEET && !document.head.querySelector('link[rel="manifest"]')) {
+    const H = document.head, add = (tag, at) => { const e = document.createElement(tag); for (const k in at) e.setAttribute(k, at[k]); H.appendChild(e) };
+    add("link", { rel: "manifest", href: BASE + "manifest.webmanifest" });
+    if (!H.querySelector('link[rel~="icon"]')) add("link", { rel: "icon", type: "image/png", sizes: "32x32", href: BASE + "img/app/favicon-32.png" });
+    if (!H.querySelector('link[rel="apple-touch-icon"]')) add("link", { rel: "apple-touch-icon", href: BASE + "img/app/apple-touch-icon.png" });
+    add("meta", { name: "mobile-web-app-capable", content: "yes" }); add("meta", { name: "apple-mobile-web-app-capable", content: "yes" });
+    add("meta", { name: "apple-mobile-web-app-title", content: "Sprich" });
+    if (!H.querySelector('meta[name="theme-color"]')) add("meta", { name: "theme-color", content: "#F4F5F9" });
+  }
+  const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const SHARE = '<svg class="sd-share" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5H16"/></svg>';
+  const APPT = {
+    uk: { t: "Sprich на телефоні", s: "Значок на екрані, повний екран, відкриті теми працюють і без інтернету.", b: "📲 Встановити",
+          ios: `Натисни ${SHARE} <b>«Поділитися»</b> у Safari, далі — <b>«На початковий екран»</b>.`, x: "Сховати", ok: "Готово! Шукай значок Sprich на екрані 🎉" },
+    ru: { t: "Sprich на телефоне", s: "Значок на экране, полный экран, открытые темы работают и без интернета.", b: "📲 Установить",
+          ios: `Нажми ${SHARE} <b>«Поделиться»</b> в Safari, затем — <b>«На экран „Домой“»</b>.`, x: "Скрыть", ok: "Готово! Ищи значок Sprich на экране 🎉" } };
+  let bip = null, appDone = false;
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); bip = e; appCard() });
+  addEventListener("appinstalled", () => { bip = null; appDone = true; appCard();
+    if (/github\.io$/.test(location.hostname)) fetch(`${ABA}/hit/${NS}/app-install`, { mode: "cors" }).catch(() => { }) });
+  function appCard() {
+    const hero = document.querySelector(".hero > div"); if (!hero || APP || EMBED || IN_MEET) return;
+    let c = document.querySelector(".sd-appcard");
+    const hid = +(LS("sd_app_x") || 0) > Date.now() - 30 * 864e5;
+    if ((!bip && !IOS && !appDone) || (hid && !appDone)) { if (c) c.remove(); return }
+    const t = APPT[lang()];
+    if (!c) { c = document.createElement("div"); c.className = "sd-appcard"; hero.appendChild(c) }
+    c.innerHTML = `<img src="${BASE}img/app/icon-192.png" alt="" width="48" height="48"><div class="sd-at"><b>${t.t}</b><small>${appDone ? t.ok : IOS && !bip ? t.ios : t.s}</small></div>` +
+      (bip ? `<button class="sd-ai" type="button">${t.b}</button>` : "") + (appDone ? "" : `<button class="sd-ax" type="button" title="${t.x}" aria-label="${t.x}">✕</button>`);
+    const ib = c.querySelector(".sd-ai"); if (ib) ib.onclick = async () => { const p = bip; if (!p) return; bip = null;
+      try { p.prompt(); const r = await p.userChoice; if (r && r.outcome === "accepted") appDone = true } catch (e) { } appCard() };
+    const xb = c.querySelector(".sd-ax"); if (xb) xb.onclick = () => { LS("sd_app_x", String(Date.now())); c.remove() };
+  }
+  window.addEventListener("sd-bar", appCard);                    // смена языка УКР/РУС — перерисовать подпись
+  appCard();                                                     // iPhone: подсказка сразу (там нет beforeinstallprompt)
   /* ⚡ service worker (05.12): повторные заходы — из кэша браузера, данные обновляются в фоне (sw.js в корне; HANDOFF §56) */
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     const reg = () => navigator.serviceWorker.register(BASE + "sw.js", { scope: BASE }).catch(() => { });

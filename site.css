@@ -742,3 +742,15 @@ html.sd-inmeet .sx-bulb,html.sd-inmeet .sb-dock *{animation:none!important}
 .lx-cpop p{margin:0 0 6px;line-height:1.45}.lx-cw b{font-size:18px;color:#3D2C99}.lx-cx{font-size:16px}.lx-ct{color:var(--muted,#857E73);font-size:14px}.lx-ct.lock{font-size:13px}
 .lx-say{border:0;background:none;cursor:pointer;font-size:16px;padding:0 2px}
 @media print{.lx-ihint,.lx-cmark{display:none}}
+/* 📲 Приложение (PWA, §64): карточка «Установить» на главной (site.js: appCard). Сетка: значок | текст | ✕, кнопка — под текстом */
+.sd-appcard{display:grid;grid-template-columns:48px minmax(0,1fr) auto;column-gap:12px;row-gap:10px;align-items:center;margin:16px 0 0;padding:12px 12px 12px 14px;max-width:460px;background:#fff;border:1.5px solid #E2E5EE;border-radius:18px 14px 18px 12px/14px 18px 12px 18px;box-shadow:0 2px 10px rgba(28,34,56,.06);text-align:left;animation:sdAppIn .45s ease-out both}
+.sd-appcard img{grid-column:1;grid-row:1;width:48px;height:48px;border-radius:12px;box-shadow:0 1px 4px rgba(28,34,56,.12)}
+.sd-at{grid-column:2;grid-row:1;line-height:1.35}
+.sd-at>b{display:block;font-size:15.5px;color:#1C2238}.sd-at>small{display:block;font-size:13.5px;color:#636A82}.sd-at>small b{color:#1C2238;font-weight:600}
+.sd-at .sd-share{width:17px;height:17px;vertical-align:-3px;fill:none;stroke:#0B6FD0;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sd-ai{grid-column:2;grid-row:2;justify-self:start;border:0;border-radius:12px;padding:9px 16px;background:#7357F6;color:#fff;font:600 14.5px/1.2 'Onest',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.sd-ai:hover{filter:brightness(1.07)}.sd-ai:focus-visible,.sd-ax:focus-visible{outline:3px solid rgba(115,87,246,.35);outline-offset:2px}
+.sd-ax{grid-column:3;grid-row:1;align-self:start;border:0;background:none;color:#9AA0B4;font-size:15px;line-height:1;padding:4px;cursor:pointer;border-radius:8px}
+@keyframes sdAppIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sd-appcard{animation:none}}
+@media print{.sd-appcard{display:none}}

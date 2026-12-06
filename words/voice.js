@@ -32,7 +32,8 @@ function voPlay(text, tl, g, rate, onend, fb) {
   let done = false, started = false; const fin = () => { if (done) return; done = true; if (tok === VO.tok) { VO.a = null; if (onend) onend() } };
   a.onplaying = () => { started = true };
   a.onended = fin;
-  a.onerror = () => { if (lex && !started) { VO.miss.add(tl + k); if (!done && tok === VO.tok) { done = true; VO.a = null; if (fb) fb(); else if (onend) onend() } } else fin() };
+  /* без сети (приложение офлайн, §64) запись не скачать — говорит голос браузера, а не тишина */
+  a.onerror = () => { if ((lex || navigator.onLine === false) && !started) { if (lex) { VO.miss.add(tl + k) } if (!done && tok === VO.tok) { done = true; VO.a = null; if (fb) fb(); else if (onend) onend() } } else fin() };
   const p = a.play();
   /* браузер не дал играть без нажатия (бывает на iPhone) — пусть говорит его собственный голос */
   if (p && p.catch) p.catch(e => { if (fb && e && e.name === "NotAllowedError" && !done) { done = true; if (tok === VO.tok) VO.a = null; fb() } else if (!lex) fin() });
