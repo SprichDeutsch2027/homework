@@ -204,6 +204,8 @@ def main():
     B, BI = parse_bilder(x.bilder)
     errs, warns = [], []
     S = parse_src(os.path.join(root, "src"), errs)
+    import base_build                                   # переводы тем базового уровня (tools/base, 7.12)
+    BB = base_build.load(errs)
     heroes = json.load(open(os.path.join(root, "data", "heroes.json"), encoding="utf-8"))
     hero_keys = [h["key"] for h in heroes["heroes"]]
     os.makedirs(os.path.join(root, "data", "topics"), exist_ok=True)
@@ -215,7 +217,7 @@ def main():
         src = S.get(tid)
         out = {"id": tid, "name": t["name"], "stufe": t["stufe"], "niveau": t["niveau"], "level": t["level"],
                "line": t["line"], "context": t["context"], "cast": B.get(tid, {}).get("cast", []),
-               "ready": bool(src), "sets": g["sets"], "down": g["down"], "deferred": g["deferred"], "words": []}
+               "ready": bool(src) or tid in BB, "sets": g["sets"], "down": g["down"], "deferred": g["deferred"], "words": []}
         seen = set()
         for i, (l, w) in enumerate(words):
             k = norm(w)
@@ -231,6 +233,8 @@ def main():
                     item.update({kk: sw[kk] for kk in ("pos", "tr", "ex", "me", "def") if kk in sw})
                 elif not item.get("dup"):
                     (errs if x.strict else warns).append(f"{tid}: нет текста для слова '{w}'")
+            if first == tid and not src and tid in BB and k in BB[tid]:
+                item.update({kk: BB[tid][k][kk] for kk in ("pos", "tr", "ex", "me") if kk in BB[tid][k]})
             if first == tid:
                 index[k] = tid
                 art = f"img/T{tid:03d}/a_{art_slug(w)}.webp"   # рисунки мелками (приоритет)
@@ -252,10 +256,11 @@ def main():
             extra = [h for h in src["entry"] if h not in hero_keys]
             if extra: errs.append(f"{src['f']}: лишние ключи героев: {', '.join(extra)}")
             out.update({"scene": src["scene"], "host": src["host"], "entry": src["entry"]})
+        if not src and tid in BB: out["base"] = 1
         json.dump(out, open(os.path.join(root, "data", "topics", f"T{tid:03d}.json"), "w", encoding="utf-8"),
                   ensure_ascii=False, separators=(",", ":"))
         meta.append({"id": tid, "name": t["name"], "stufe": t["stufe"], "niveau": t["niveau"], "line": t["line"],
-                     "ready": bool(src), "n": len(g["sets"]["course"]["core"])})
+                     "ready": bool(src) or tid in BB, "n": len(g["sets"]["course"]["core"]), **({"base": 1} if not src and tid in BB else {})})
     json.dump({"topics": meta}, open(os.path.join(root, "data", "meta.json"), "w", encoding="utf-8"),
               ensure_ascii=False, separators=(",", ":"))
     json.dump(index, open(os.path.join(root, "data", "index.json"), "w", encoding="utf-8"),

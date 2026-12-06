@@ -47,7 +47,7 @@ const UI = {
     friends: "Друзі", badges: "Нагороди", words: "Слова", learned: "вивчено", inSrs: "у повторенні", streak: "днів поспіль", topics: "тем пройдено",
     suggestEasy: "Два епізоди поспіль були важкими. Зробити легше?", suggestHard: "Два епізоди поспіль майже без помилок. Спробувати складніше?", yes: "Так", no: "Ні",
     fest: n => `Свято в кварталі: велике повторення тем ${n - 24}–${n}`, exam: s => `Іспит ступеня ${s}`, examPass: "Іспит складено!", examFail: "Ще трохи — потрібно 80 %. Спробуй ще раз.",
-    switchHero: "Змінити героя", switchUser: "Змінити учня", del: "Видалити профіль", delQ: "Видалити прогрес цього учня на цьому пристрої?",
+    switchHero: "Змінити героя", iam: "Я —", sexM: "він", sexF: "вона", sexNeed: "Обери: він чи вона.", switchUser: "Змінити учня", del: "Видалити профіль", delQ: "Видалити прогрес цього учня на цьому пристрої?",
     article: "Який артикль?", listen: "Послухай слово", def: "Тлумачення", odd: "Яке слово не з цієї теми?", newType: "Новий тип завдання",
     intro: "Знайомство зі словами", skipShow: "До тренування", empty: "Для цієї теми тексти ще пишуться.", hero: "Герой", place: "Місце",
     back: "Назад", lvl: "рівень слова", choosePlace: "Тема, з якої почати (як на уроці):", diffShort: { easy: "↓", hard: "↑", harder: "↑↑" },
@@ -85,7 +85,7 @@ const UI = {
     friends: "Друзья", badges: "Награды", words: "Слова", learned: "выучено", inSrs: "в повторении", streak: "дней подряд", topics: "тем пройдено",
     suggestEasy: "Два эпизода подряд были трудными. Сделать легче?", suggestHard: "Два эпизода подряд почти без ошибок. Попробовать сложнее?", yes: "Да", no: "Нет",
     fest: n => `Праздник в квартале: большое повторение тем ${n - 24}–${n}`, exam: s => `Экзамен ступени ${s}`, examPass: "Экзамен сдан!", examFail: "Ещё немного — нужно 80 %. Попробуй ещё раз.",
-    switchHero: "Сменить героя", switchUser: "Сменить ученика", del: "Удалить профиль", delQ: "Удалить прогресс этого ученика на этом устройстве?",
+    switchHero: "Сменить героя", iam: "Я —", sexM: "он", sexF: "она", sexNeed: "Выбери: он или она.", switchUser: "Сменить ученика", del: "Удалить профиль", delQ: "Удалить прогресс этого ученика на этом устройстве?",
     article: "Какой артикль?", listen: "Послушай слово", def: "Толкование", odd: "Какое слово не из этой темы?", newType: "Новый тип задания",
     intro: "Знакомство со словами", skipShow: "К тренировке", empty: "Для этой темы тексты ещё пишутся.", hero: "Герой", place: "Место",
     back: "Назад", lvl: "уровень слова", choosePlace: "Тема, с которой начать (как на уроке):", diffShort: { easy: "↓", hard: "↑", harder: "↑↑" },
@@ -193,7 +193,8 @@ async function lexOf(t) { // загрузить темы, где у слов э�
 const word = k => D.lex[k];
 const hero = () => D.heroes.heroes.find(h => h.key === P.hero);
 const chr = k => D.heroes.chars[k];
-const gform = s => String(s || "").replace(/\{([^}|]*)\|([^}]*)\}/g, (m, a, b) => (hero() && hero().g === "f") ? b : a);
+const isF = () => P && P.sex ? P.sex === "f" : !!(P && hero() && hero().g === "f");   // род ученика (с 7.12 — кнопка «я — он/она» вместо выбора героя)
+const gform = s => String(s || "").replace(/\{([^}|]*)\|([^}]*)\}/g, (m, a, b) => isF() ? b : a);
 
 /* ---------- Профиль ученика ---------- */
 let P = null;
@@ -262,8 +263,8 @@ function canType(type, it, p) {
     case "img2de": return !!it.img;
     case "article": return it.pos === "n" && !!artOf(it.w);
     case "spell": return bare(it.w).length >= 3 && bare(it.w).length <= 16;
-    case "cloze": return uParts(it.ex.de).length === 1 && uParts(it.ex.de)[0].length <= 24;
-    case "mecloze": return uParts(it.me.de).length === 1 && uParts(it.me.de)[0].length <= 24;
+    case "cloze": return !!it.ex && uParts(it.ex.de).length === 1 && uParts(it.ex.de)[0].length <= 24;
+    case "mecloze": return !!it.me && uParts(it.me.de).length === 1 && uParts(it.me.de)[0].length <= 24;
     case "def2de": return !!it.def;
     case "me": return !!it.me;
     case "audio": return canSay;
@@ -346,6 +347,7 @@ const micB = t => window.micBtn ? micBtn(strip(t), TL) : "";   // 🎤 пров�
 function trShown(p) { return p.l1 === "always" || p.l1 === "after" }
 function exampleHTML(it, p, which) {
   const src = which === "me" ? it.me : it.ex, pre = which === "me" ? `<b>${U.you}:</b> ` : "";
+  if (!src || !src.de) return "";                     // тема базового уровня (7.12): у слова только перевод
   const tr = p.l1 === "dict" ? `<details><summary class="mute">${U.tap}</summary><div class="tr">${esc(gform(src[L]))}</div></details>`
     : (p.l1 === "tap" || p.l1 === "def") ? `<details><summary class="mute">${U.tap}</summary><div class="tr">${esc(gform(src[L]))}</div></details>` : `<div class="tr">${esc(gform(src[L]))}</div>`;
   return `<div>${pre}${gform(src.de)} ${sayBtn(gform(src.de))}${micB(gform(src.de))}</div>${tr}`;
@@ -1266,7 +1268,9 @@ function route() {
   if (inboxHas(P.tl || "de")) inboxImport().then(r => { if (!r || !(r.n + r.need)) return; toast(PKT().added(r.n + r.need));   // слова из корзинки сайта
     if (/^#?\/?(own\/pick)?$|^#\/(map)?$/.test(location.hash)) route() });
   if (q.get("review")) { importWords(q.get("review").split(",")); toast(U.hwLink); history.replaceState(null, "", "#/" + parts.join("/")) }
-  if (!P.hero || parts[0] === "hero") return viewHero();
+  if (!P.sex && P.hero && hero()) { P.sex = hero().g === "f" ? "f" : "m"; save() }   // старые профили: род — по герою
+  if (!P.sex) return viewSex();
+  if (parts[0] === "hero") { location.replace("#/"); return }
   if (parts[0] === "t") return viewTopic(+parts[1]);
   if (parts[0] === "review") return viewReview(parts[1], +parts[2]);
   if (parts[0] === "diary") return viewDiary();
@@ -1296,19 +1300,13 @@ function viewNew() {
     const n = $("#nm").value.trim(); if (!n) { $("#msg").textContent = UI[l1].nameNeed; return }
     const ps = profiles(); let p = load(n);
     if (p) toast(UI[l1].exists); else { p = newProfile(n, l1); ps.push(n); saveProfiles(ps) }
-    useProfile(p); save(); location.hash = p.hero ? "#/map" : "#/hero";
+    useProfile(p); save(); location.hash = "#/";
   }; };
   draw();
 }
-function viewHero() {
-  const hs = D.heroes.heroes;
-  app().innerHTML = head() + `<h1>${U.choose}</h1><p class="mute">${U.chooseSub}</p><div class="heroes">${hs.map(h => { const c = chr(h.key); return `<button class="hero ${P.hero === h.key ? "sel" : ""}" data-h="${h.key}"><span class="em">${h.emoji}</span><b>${esc(c[L])}</b><small>${esc(c.role[L])}</small><small>${esc(h.lineName[L])} · ${esc(h.place[L])}</small></button>` }).join("")}</div>
-  ${Object.keys(P.t).length ? "" : `<div class="box" style="margin-top:14px"><h3>${U.start}</h3><div class="row"><label style="flex:1">${U.choosePlace}<input type="number" id="st" min="1" max="750" value="${P.start || 1}"></label></div></div>`}`;
-  $$("[data-h]").forEach(b => b.onclick = () => {
-    P.hero = b.dataset.h; const st = $("#st");
-    if (st) { const n = Math.max(1, Math.min(750, +st.value || 1)); P.start = n; P.cur = n; for (let i = 1; i < n; i++) P.t[i] = { st: "skip" } }
-    save(); cloudSave(); location.hash = "#/";
-  });
+function viewSex() {                                    // профиль без рода (выбор героя убран 7.12): одна кнопка
+  app().innerHTML = head() + `<div class="box form"><h1>👤 ${esc(P.name)}</h1><p class="lbl">${U.iam}</p><div class="seg">${[["m", U.sexM], ["f", U.sexF]].map(([k, n]) => `<button type="button" class="main" data-sx="${k}">${n}</button>`).join("")}</div></div>`;
+  $$("[data-sx]").forEach(b => b.onclick = () => { P.sex = b.dataset.sx; save(); cloudSave(); route() });
 }
 const tStatus = id => { const r = P.t[id]; if (r && r.st === "done") return "done"; if (r && r.st === "skip") return "skip"; if (id === P.cur) return "cur"; return id < P.cur ? "open" : "lock" };
 function viewMap() {
@@ -1577,7 +1575,8 @@ async function reviewStep(E) {
 async function sceneStep(E) {
   const t = E.t, p = prof(t, E.dk);
   if (famOn() && D.locs && D.locs[t.id]) return finish(E);
-  const own = shuffle(t.words.filter(w => w.first === t.id && word(w.k) && (P.srs[w.k] || {}).b >= 1).map(w => word(w.k)));
+  const own = shuffle(t.words.filter(w => w.first === t.id && word(w.k) && word(w.k).ex && (P.srs[w.k] || {}).b >= 1).map(w => word(w.k)));
+  if (!own.length && !t.scene) return finish(E);         // тема базового уровня: без примеров нет и сцены
   let far = shuffle(Object.values(D.lex).filter(x => Math.abs(x.t - t.id) > 8 && D.byId[x.t] && D.byId[x.t].line !== t.line));
   const easyFar = far.filter(x => ["A1", "A2", "Basis", "CORE"].includes(x.lvl)); if (p.i <= 3 && easyFar.length >= 8) far = easyFar;
   app().innerHTML = head() + stepsBar(4) + `<div id="host"></div>`;
@@ -1720,18 +1719,19 @@ function viewMe() {
   ${P.badges.length ? `<h2>${U.badges}</h2><div>${P.badges.map(b => `<span class="badge">🏅 ${esc(b.txt)}</span>`).join("")}</div>` : ""}
   <h2>${U.hw}</h2><p class="mute">${U.hwTxt}</p><textarea id="hwt"></textarea><div class="row" style="margin-top:6px"><button id="hwb">${U.hwBtn}</button></div>
   <h2>${U.backup}</h2><div class="row"><button id="exp">💾 ${U.exp}</button><label class="btn">📂 ${U.imp}<input type="file" id="imp" accept=".json" hidden></label></div>
-  <h2>⚙️</h2><div class="row"><a class="btn" href="#/hero">${U.switchHero}</a><button id="lang">${L === "uk" ? LNAME.uk.ru : LNAME.ru.uk}</button><button id="fam">🛋 ${F().famOn || ""}: ${famOn() ? F().on : F().off}</button><button id="tl">${TL === "en" ? "🇩🇪 " + U.learnDe : "🇬🇧 " + U.learnEn}</button><button id="usr">${U.switchUser}</button><button id="del">${U.del}</button></div>
+  <h2>⚙️</h2><div class="row"><button id="sex">${U.iam} ${isF() ? U.sexF : U.sexM}</button><button id="lang">${L === "uk" ? LNAME.uk.ru : LNAME.ru.uk}</button><button id="fam">🛋 ${F().famOn || ""}: ${famOn() ? F().on : F().off}</button><button id="tl">${TL === "en" ? "🇩🇪 " + U.learnDe : "🇬🇧 " + U.learnEn}</button><button id="usr">${U.switchUser}</button><button id="del">${U.del}</button></div>
   <p class="mute" style="margin-top:20px"><a href="../#hw">${L === "ru" ? "Домашние задания" : "Домашні завдання"}</a></p>`;
   $("#hwb").onclick = async () => { const n = await importHW($("#hwt").value); toast(U.hwOk(n)) };
   $("#exp").onclick = () => { const b = new Blob([JSON.stringify(P)], { type: "application/json" }), a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `wortreise_${P.name.replace(/[^\p{L}\p{N}]+/gu, "_")}_${new Date().toISOString().slice(0, 10)}.json`; a.click(); P.lastExport = Date.now(); save() };
   $("#imp").onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const p = JSON.parse(r.result); if (!p.name || !p.srs) throw 0; const ps = profiles(); if (!ps.includes(p.name)) { ps.push(p.name); saveProfiles(ps) } useProfile(p); save(); toast("✓"); route() } catch (x) { toast("✗ JSON") } }; r.readAsText(f) };
   $("#lang").onclick = () => { P.l1 = L === "uk" ? "ru" : "uk"; useProfile(P); save(); viewMe() };
+  $("#sex").onclick = () => { P.sex = isF() ? "m" : "f"; save(); cloudSave(); viewMe() };
   $("#usr").onclick = () => { if (ACC() && window.siteAcc) siteAcc.open(); else location.hash = "#/users" };
   if ($("#fam")) $("#fam").onclick = () => { P.famOff = !P.famOff; save(); viewMe() };
   $("#tl").onclick = async () => {
     const other = TL === "en" ? "de" : "en"; let p = load(P.name, other);
     if (!p && ACC()) { p = await accProfile(other); if (p) { p.name = P.name; p.tl = other; addProfile(P.name, other) } }
-    if (!p) { p = newProfile(P.name, P.l1, other); p.hero = P.hero; const ps = profiles(other); if (!ps.includes(P.name)) { ps.push(P.name); saveProfiles(ps, other) } }
+    if (!p) { p = newProfile(P.name, P.l1, other); p.hero = P.hero; p.sex = P.sex; const ps = profiles(other); if (!ps.includes(P.name)) { ps.push(P.name); saveProfiles(ps, other) } }
     useProfile(p); save(); cloudSave(true); location.hash = "#/"; route();
   };
   $("#del").onclick = () => { if (!confirm(U.delQ)) return; localStorage.removeItem(PK(P.name, P.tl)); saveProfiles(profiles(P.tl).filter(n => n !== P.name), P.tl); localStorage.removeItem("wr_cur"); P = null; location.hash = "#/"; route() };
@@ -1770,7 +1770,7 @@ function welcome(l1) { return `<div class="welcome"><div class="logo">${TLS.de.b
 /* ---------- Вход по имени или нику; прогресс — на устройстве и в облаке (скрипт Google v7) ---------- */
 const nickNorm = s => String(s || "").trim().replace(/\s+/g, " ").slice(0, 40);
 function viewStart() {
-  let l1 = L || "uk", tl = localStorage.getItem("wr_cur_tl") || "de", lq = 0; const T = () => UI[l1];
+  let l1 = L || "uk", tl = localStorage.getItem("wr_cur_tl") || "de", lq = 0, sx = ""; const T = () => UI[l1];
   const acc = ACC();
   if (acc && viewStart.tried !== acc.nick) {             // вошли: прогресс из учётной записи (сначала текущий язык, потом второй)
     viewStart.tried = acc.nick; app().innerHTML = welcome(l1) + `<p class="mute" style="text-align:center">…</p>`;
@@ -1788,11 +1788,13 @@ function viewStart() {
      <p class="accgo"><button type="button" class="ghost" id="accgo">👤 ${l1 === "ru" ? "Войти или зарегистрироваться — прогресс сохранится на любом устройстве" : "Увійти або зареєструватися — прогрес збережеться на будь-якому пристрої"}</button></p>`}
      <p class="lbl">${T().lang}</p>${langBtns(l1)}
      <p class="lbl">${T().tlang}</p><div class="seg">${["de", "en"].map(k => `<button type="button" data-tl="${k}" class="${k === tl ? "on" : ""}">${TLS[k].flag} ${TLS[k].name}</button>`).join("")}</div>
+     <p class="lbl">${T().iam}</p><div class="seg">${[["m", T().sexM], ["f", T().sexF]].map(([k, n]) => `<button type="button" data-sx="${k}" class="${k === sx ? "on" : ""}">${n}</button>`).join("")}</div>
      <p class="lbl">${(LVT[l1] || LVT.uk).q}</p><div class="lvq">${LVQ.map((o, i) => `<button type="button" data-lq="${i}" class="${i === lq ? "on" : ""}">${esc(o[l1] || o.uk)}</button>`).join("")}</div>
      <p id="msg" class="msg"></p><button class="main big" id="go">${T().create}</button></div>`;
     bindLang(k => { const v = $("#nm").value; l1 = k; setUiLang(k); draw(); $("#nm").value = v });
     if ($("#accgo")) $("#accgo").onclick = () => window.siteAcc && siteAcc.open("login");
     $$("[data-tl]").forEach(b => b.onclick = () => { tl = b.dataset.tl; $$("[data-tl]").forEach(x => x.classList.toggle("on", x === b)) });
+    $$("[data-sx]").forEach(b => b.onclick = () => { sx = b.dataset.sx; $$("[data-sx]").forEach(x => x.classList.toggle("on", x === b)); $("#msg").textContent = "" });
     $$("[data-lq]").forEach(b => b.onclick = () => { lq = +b.dataset.lq; $$("[data-lq]").forEach(x => x.classList.toggle("on", x === b)) });
     $$("[data-p]").forEach(b => b.onclick = () => { const p = load(b.dataset.p, b.dataset.ptl); if (p) open(p) });
     $("#nm").onkeydown = e => { if (e.key === "Enter") $("#go").click() };
@@ -1801,6 +1803,7 @@ function viewStart() {
       if (!n) { msg.textContent = T().nameNeed; return }
       const local = load(n, tl);
       if (local) return open(local);
+      if (!sx) { msg.textContent = T().sexNeed; return }
       $("#go").disabled = true; msg.textContent = "…";
       let srv = null; if (!acc) try { srv = await api("load=" + encodeURIComponent(cnick(n, tl))) } catch (e) { }
       $("#go").disabled = false; msg.textContent = "";
@@ -1809,13 +1812,13 @@ function viewStart() {
         if (p && p.srs) {
           const done = Object.values(p.t || {}).filter(r => r.st === "done").length;
           msg.innerHTML = `<span class="found">${T().found2(n, done, p.xp || 0)}</span><span class="row" style="margin-top:8px;justify-content:center"><button class="main" id="yes">${T().itsMe}</button><button id="no">${T().otherNick}</button></span>`;
-          $("#yes").onclick = async () => { p.name = n; p.tl = tl; if (!p.lvl) p.lvl = LVQ[lq].l; addProfile(n, tl); await useLang(tl); useProfile(p); save(); location.hash = "#/"; route() };
+          $("#yes").onclick = async () => { p.name = n; p.tl = tl; if (!p.lvl) p.lvl = LVQ[lq].l; if (!p.sex && !p.hero) p.sex = sx; addProfile(n, tl); await useLang(tl); useProfile(p); save(); location.hash = "#/"; route() };
           $("#no").onclick = () => { msg.textContent = ""; $("#nm").value = ""; $("#nm").focus() };
           return;
         }
       }
       await useLang(tl);
-      const p = newProfile(n, l1, tl); p.lvl = LVQ[lq].l; addProfile(n, tl); useProfile(p); save(); cloudSave(true); location.hash = "#/hero"; route();
+      const p = newProfile(n, l1, tl); p.lvl = LVQ[lq].l; p.sex = sx; addProfile(n, tl); useProfile(p); save(); cloudSave(true); location.hash = "#/"; route();
     };
   };
   draw();
@@ -1856,9 +1859,9 @@ function nextAction() {
   return { href: "#/", label: U.goSoon, sub: "", ico: "⏳", off: true };
 }
 function viewHome() {
-  const h = hero(), c = chr(h.key), a = nextAction(), done = Object.values(P.t).filter(r => r.st === "done").length;
+  const a = nextAction(), done = Object.values(P.t).filter(r => r.st === "done").length, cur = D.byId[Math.min(750, P.cur)];
   const learned = Object.values(P.srs).filter(x => x.b >= 3).length, due = dueList().length, pc = Math.round(done * 100 / 750);
-  app().innerHTML = head() + `<div class="homecard"><div class="avatar">${h.emoji}</div><div><div class="hname">${esc(c[L])}</div><small class="mute">${esc(h.lineName[L])} · ${esc(h.place[L])}</small></div></div>
+  app().innerHTML = head() + `<div class="homecard"><div class="avatar">${esc((P.name || "?").trim().charAt(0).toUpperCase())}</div><div><div class="hname">${esc(P.name)}</div><small class="mute">${cur ? `${U.topic} ${cur.id} · ${esc(cur.niveau)}` : ""}</small></div></div>
    <a class="btn main huge ${a.off ? "off" : ""}" href="${a.href}"><span class="ico">${a.ico}</span><span><b>${famOn() && !a.off ? SL().go : a.label}</b>${a.sub && !famOn() ? `<small>${esc(a.sub)}</small>` : ""}</span></a>
    <div class="progress"><div class="bar"><i style="width:${Math.max(2, pc)}%"></i></div><small class="mute">${done} ${U.ofAll} · ${learned} ${U.lvlWords}</small></div>
    ${pickCount() ? `<a class="box owntile" href="#/own/pick">🧺 <b>${PKT().title}</b> <small class="mute">${pickCount()}</small></a>` : ""}${famCorner()}<nav class="quick"><a href="#/map">${qIco("map")}<span>${U.map}</span></a><a href="#/review">${qIco("rev")}<span>${U.review}${due ? ` (${due})` : ""}</span></a><a href="#/diary">${qIco("diary")}<span>${U.diary}</span></a><a href="#/me">${qIco("me")}<span>${U.me}</span></a></nav>${lvSwitch()}<p class="mute src">🔊 Kyutai Pocket TTS (CC BY 4.0) · Alba MacKenna, VCTK (CC BY 4.0) · 🎤 OpenAI Whisper (MIT), Transformers.js · 🧠 Gemma 3 (Gemma Terms of Use), MiniLM (Apache-2.0) · 📖 Wiktionary (CC BY-SA), OpenCorpora (CC BY-SA 3.0), VESUM (CC BY-NC-SA 4.0) · 🧩 Universal Dependencies: German GSD, German HDT, English EWT (CC BY-SA 4.0) · 🔁 Tatoeba (CC BY 2.0 FR), OPUS: OpenSubtitles, TED2020, QED, Apertium rus-ukr (GPL-2)</p>`;

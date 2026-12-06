@@ -1,0 +1,2522 @@
+# Wortreise · базовый уровень (слово | часть речи | українською | по-русски) · Stufe 6
+
+@ 376
+# Umzug in eine fremde Stadt: ankommen & sich einleben
+die Freunde (Pl.) | n | друзі | друзья
+neu in der Stadt | phr | новенький у місті | новенький в городе
+die neue Umgebung | phr | нове оточення | новое окружение
+das Viertel erkunden | phr | досліджувати район | исследовать район
+die Orientierung | n | орієнтування | ориентирование
+die Ortskenntnis | n | знання місцевості | знание местности
+die Eingewöhnungszeit | n | період адаптації | период адаптации
+die Anfangszeit | n | початковий період | начальный период
+die ersten Wochen | phr | перші тижні | первые недели
+niemanden kennen | phr | нікого не знати | никого не знать
+allein am Wochenende | phr | сам на вихідних | один на выходных
+Freunde finden | phr | знайти друзів | найти друзей
+die Vereinsamung | n | самотність, ізоляція | одиночество, изоляция
+das Fremdsein | n | відчуття чужості | ощущение чужого
+die Sehnsucht nach zu Hause | phr | туга за домом | тоска по дому
+die alte Heimat | phr | рідні краї | родные края
+jedes Wochenende nach Hause fahren | phr | щовихідних їздити додому | каждые выходные ездить домой
+Zweifel haben | phr | мати сумніви | сомневаться
+der Neustart | n | новий початок | новое начало
+der Neubürger | n | новий мешканець | новый житель
+der Neubürgerempfang | n | прийом для нових мешканців | приём для новых жителей
+das Willkommenspaket | n | вітальний пакет | приветственный пакет
+Wo kommst du her? | phr | звідки ти? | откуда ты?
+der Lieblingsbäcker | n | улюблена пекарня | любимая пекарня
+das Stammcafé | n | улюблене кафе | любимое кафе
+das Stammlokal | n | улюблений заклад | любимое заведение
+die Laufgruppe | n | бігова група | беговая группа
+die Meetup-Gruppe | n | група для зустрічей | группа для встреч
+der Kneipenabend | n | вечір у барі | вечер в баре
+die Neubürgerbroschüre | n | брошура для нових мешканців | брошюра для новых жителей
+die Wohnsitzanmeldung | n | реєстрація місця проживання | регистрация по месту жительства
+
+@ 377
+# Haftung im Alltag: wer zahlt?
+die Haftungsfrage | n | питання відповідальності | вопрос ответственности
+die Schuldfrage | n | питання вини | вопрос вины
+Wer zahlt das? | phr | хто за це платить? | кто за это платит?
+die Versicherung zahlt | phr | страховка платить | страховка платит
+die Privathaftpflicht | n | страхування цивільної відповідальності | страхование гражданской ответственности
+einen Schaden melden | phr | повідомити про шкоду | заявить об ущербе
+den Schaden regulieren | phr | відшкодувати шкоду | урегулировать ущерб
+der Personenschaden | n | шкода здоров’ю | вред здоровью
+grob fahrlässig | phr | з грубої необережності | по грубой неосторожности
+die Fahrlässigkeit | n | необережність, недбалість | неосторожность, халатность
+ohne Verschulden | phr | без вини | без вины
+das Mitverschulden | n | часткова вина | частичная вина
+unabsichtlich | adj | ненавмисний | неумышленный
+Eltern haften für ihre Kinder | phr | батьки відповідають за своїх дітей | родители отвечают за своих детей
+deliktunfähig | adj | неделіктоздатний (не несе відповідальності) | неделиктоспособный (не несёт ответственности)
+aus Gefälligkeit | phr | із люб’язності, по-дружньому | из любезности, по-дружески
+das geliehene Fahrrad | phr | позичений велосипед | одолженный велосипед
+der Zeitwert | n | поточна вартість | текущая стоимость
+der Neuwert | n | вартість нового | стоимость нового
+auf den Kosten sitzen bleiben | phr | залишитися з витратами | остаться с расходами
+auf eigene Gefahr | phr | на власний ризик | на свой страх и риск
+der Haftungsausschluss | n | виключення відповідальності | исключение ответственности
+die Verkehrssicherungspflicht | n | обов’язок забезпечувати безпеку | обязанность обеспечивать безопасность
+der Dachziegel | n | черепиця | черепица
+der umgestürzte Baum | phr | повалене дерево | упавшее дерево
+die Tierhalterhaftung | n | відповідальність власника тварини | ответственность владельца животного
+die Delle | n | вм’ятина | вмятина
+der Rotweinfleck | n | пляма від червоного вина | пятно от красного вина
+die Gefährdungshaftung | n | відповідальність без вини | ответственность без вины
+die Billigkeitshaftung | n | відповідальність за справедливістю | ответственность по справедливости
+
+@ 378
+# Freiwilligendienst & soziales Jahr
+sozial | adj | соціальний | социальный
+der Freiwilligendienst | n | добровольча служба | добровольческая служба
+das Freiwillige Soziale Jahr | phr | добровільний соціальний рік | добровольный социальный год
+das FSJ | n | добровільний соціальний рік | добровольный социальный год
+das Freiwillige Ökologische Jahr | phr | добровільний екологічний рік | добровольный экологический год
+der Bundesfreiwilligendienst | n | федеральна добровольча служба | федеральная добровольческая служба
+der Bufdi | n | доброволець федеральної служби (розм.) | доброволец федеральной службы (разг.)
+der Auslandsfreiwilligendienst | n | добровольча служба за кордоном | добровольческая служба за границей
+weltwärts | n | «Вельтвертс» (програма волонтерства за кордоном) | «Вельтвертс» (программа волонтёрства за рубежом)
+die Entsendeorganisation | n | організація, що направляє (волонтерів) | направляющая организация (волонтёров)
+der Träger | n | організація-оператор | организация-оператор
+die Einsatzstelle | n | місце служби | место службы
+der Einsatz | n | служба, робота (волонтера) | служба, работа (волонтёра)
+der Freiwilligeneinsatz | n | волонтерська служба | волонтёрская служба
+die Freiwilligenarbeit | n | волонтерство | волонтёрство
+das Taschengeld vom Träger | phr | кишенькові гроші від організації | карманные деньги от организации
+die Seminartage | n | семінарські дні | семинарские дни
+das Begleitseminar | n | супровідний семінар | сопроводительный семинар
+die Bewerbungsphase | n | етап подання заявок | этап подачи заявок
+das Orientierungsjahr | n | рік для пошуку себе | год для поиска себя
+das Gap Year | phr | рік перерви (після школи) | год перерыва (после школы)
+die Auszeit nach dem Abi | phr | перерва після випускних іспитів | перерыв после выпускных экзаменов
+die Wartezeit aufs Studium | phr | очікування місця в університеті | ожидание места в университете
+sinnvoll überbrücken | phr | з користю перечекати | с пользой переждать
+die Pflegeeinrichtung | n | заклад догляду | учреждение по уходу
+die Behindertenwerkstatt | n | майстерня для людей з інвалідністю | мастерская для людей с инвалидностью
+der Zivildienst | n | альтернативна цивільна служба | альтернативная гражданская служба
+der Zivi | n | альтернативник (розм.) | альтернативщик (разг.)
+die billige Arbeitskraft | phr | дешева робоча сила | дешёвая рабочая сила
+das Jugendfreiwilligendienstegesetz | n | закон про добровольчу службу молоді | закон о добровольческой службе молодёжи
+die pädagogische Begleitung | phr | педагогічний супровід | педагогическое сопровождение
+
+@ 379
+# Allein reisen
+allein reisen | phr | подорожувати самому | путешествовать одному
+die Alleinreise | n | самостійна подорож | одиночное путешествие
+der Alleinreisende | n | мандрівник-одинак | путешественник-одиночка
+die Soloreise | n | соло-подорож | соло-путешествие
+solo unterwegs | phr | в дорозі сам | в дороге один
+der Alleinurlaub | n | відпустка наодинці | отпуск в одиночку
+die Reiselust | n | жага подорожей | страсть к путешествиям
+die Unabhängigkeit | n | незалежність | независимость
+niemanden fragen müssen | phr | ні в кого не питати дозволу | ни у кого не спрашивать разрешения
+der Einzelzimmerzuschlag | n | доплата за одномісний номер | доплата за одноместный номер
+der Schlafsaal | n | спільна спальня | общая спальня
+das Mehrbettzimmer | n | багатомісний номер | многоместный номер
+die Mitreisenden (Pl.) | n | попутники | попутчики
+Leute kennenlernen | phr | знайомитися з людьми | знакомиться с людьми
+die Reisebekanntschaft | n | дорожнє знайомство | дорожное знакомство
+der Reisebuddy | n | товариш у подорожі | приятель в путешествии
+allein essen gehen | phr | ходити їсти самому | ходить есть одному
+der Tisch für eine Person | phr | столик на одного | столик на одного
+die Einsamkeit unterwegs | phr | самотність у дорозі | одиночество в дороге
+mutterseelenallein | adj | зовсім сам, як палець | совсем один, один-одинёшенек
+Vorsicht walten lassen | phr | бути обережним | соблюдать осторожность
+den Standort teilen | phr | поділитися геолокацією | поделиться геолокацией
+die Notfallnummer | n | номер екстреної допомоги | номер экстренной помощи
+die Reiseroute | n | маршрут подорожі | маршрут путешествия
+das Reisetagebuch | n | щоденник подорожі | дневник путешествия
+über sich selbst lernen | phr | дізнатися більше про себе | узнать больше о себе
+die Gruppenreise | n | групова подорож | групповое путешествие
+die Frauenreise | n | подорож для жінок | путешествие для женщин
+der Einzelreisende | n | індивідуальний мандрівник | индивидуальный путешественник
+
+@ 380
+# Parfüm & Düfte
+das Parfüm | n | парфуми | духи
+der Duft | n | аромат | аромат
+riechen | v | пахнути, нюхати | пахнуть, нюхать
+duften | v | пахнути, благоухати | пахнуть, благоухать
+das Eau de Toilette | n | туалетна вода | туалетная вода
+das Eau de Parfum | n | парфумована вода | парфюмерная вода
+das Rasierwasser | n | лосьйон після гоління | лосьон после бритья
+der Herrenduft | n | чоловічий аромат | мужской аромат
+der Damenduft | n | жіночий аромат | женский аромат
+die Duftnote | n | нота аромату | нота аромата
+die Kopfnote | n | верхня нота | верхняя нота
+die Herznote | n | нота серця | нота сердца
+die Basisnote | n | базова нота | базовая нота
+der Flakon | n | флакон | флакон
+die Duftprobe | n | пробник аромату | пробник аромата
+der Duftstreifen | n | блоттер (смужка для аромату) | блоттер (полоска для аромата)
+aufsprühen | v | розпилити, нанести | распылить, нанести
+der Sprühstoß | n | пшик (розпилення) | пшик (распыление)
+verfliegen | v | вивітрюватися | выветриваться
+die Haltbarkeit des Duftes | phr | стійкість аромату | стойкость аромата
+blumig | adj | квітковий | цветочный
+holzig | adj | деревний | древесный
+pudrig | adj | пудровий | пудровый
+moschusartig | adj | мускусний | мускусный
+aufdringlich riechen | phr | нав’язливо пахнути | навязчиво пахнуть
+der Lieblingsduft | n | улюблений аромат | любимый аромат
+der Signaturduft | n | фірмовий аромат | фирменный аромат
+die Duftwolke | n | шлейф аромату | шлейф аромата
+eine Fahne haben | phr | тхнути перегаром | пахнуть перегаром
+die Duftlampe | n | аромалампа | аромалампа
+das Duftöl | n | ароматична олія | ароматическое масло
+die Duftkerze | n | ароматична свічка | ароматическая свеча
+der Riechstoff | n | ароматична речовина | ароматическое вещество
+die Duftkomposition | n | композиція аромату | композиция аромата
+
+@ 381
+# Lokalzeitung & Lokaljournalismus
+das Lokalblatt | n | місцева газета | местная газета
+die Lokalredaktion | n | редакція місцевих новин | редакция местных новостей
+der Lokalreporter | n | місцевий репортер | местный репортёр
+der freie Mitarbeiter | phr | позаштатний співробітник | внештатный сотрудник
+die Gemeinderatssitzung | n | засідання громадської ради | заседание муниципального совета
+vor Ort berichten | phr | повідомляти з місця подій | сообщать с места событий
+der Vereinsbericht | n | звіт про життя клубу | отчёт о жизни клуба
+das Vereinsleben im Ort | phr | життя місцевих клубів | жизнь местных клубов
+die Traueranzeige | n | некролог | некролог
+die Familienanzeige | n | сімейне оголошення | семейное объявление
+das Anzeigenblatt | n | рекламна газета | рекламная газета
+das Gratisblatt | n | безкоштовна газета | бесплатная газета
+der Zeitungsbote | n | рознощик газет | разносчик газет
+die Zeitung austragen | phr | розносити газети | разносить газеты
+das Digitalabo | n | цифрова підписка | цифровая подписка
+die Auflage sinkt | phr | наклад падає | тираж падает
+eingestellt werden | phr | припинити вихід | прекратить выпуск
+das Zeitungssterben | n | вимирання газет | вымирание газет
+der weiße Fleck | phr | біла пляма | белое пятно
+die Nachrichtenwüste | n | новинна пустеля | новостная пустыня
+das Tagesgespräch | n | тема дня | тема дня
+Stadtgespräch sein | phr | бути на вустах у всього міста | быть у всего города на устах
+die Pressemitteilung der Stadt | phr | прес-реліз міської влади | пресс-релиз городских властей
+nachrecherchieren | v | перевіряти, досліджувати додатково | дополнительно проверять
+die Gegendarstellung | n | спростування | опровержение
+der Polizeibericht | n | поліцейське зведення | полицейская сводка
+der Gerichtsreporter | n | судовий репортер | судебный репортёр
+die Ortsnachrichten (Pl.) | n | місцеві новини | местные новости
+die Lokalberichterstattung | n | місцева журналістика | местная журналистика
+die Pressevielfalt | n | різноманіття преси | многообразие прессы
+
+@ 382
+# Elternzeit & aktive Väter
+die Vätermonate (Pl.) | n | місяці декрету для батька | месяцы декрета для отца
+die Partnermonate (Pl.) | n | партнерські місяці (декрету) | партнёрские месяцы (декрета)
+Elterngeld Plus | n | батьківська допомога «плюс» | родительское пособие «плюс»
+die Elternzeit beantragen | phr | оформити відпустку по догляду за дитиною | оформить отпуск по уходу за ребёнком
+der aktive Vater | phr | активний тато | активный папа
+der Papa-Monat | n | татів місяць (декрету) | папин месяц (декрета)
+der Vollzeitpapa | n | тато на повний день | папа на полный день
+der Teilzeitvater | n | тато, що працює неповний день | папа, работающий неполный день
+die Familienzeit | n | час із сім’єю | время с семьёй
+das Fläschchen geben | phr | годувати з пляшечки | кормить из бутылочки
+die Windel wechseln | phr | міняти підгузок | менять подгузник
+das Bäuerchen | n | відрижка (у немовляти) | срыгивание (у младенца)
+nachts aufstehen | phr | вставати вночі | вставать ночью
+die Nachtschicht mit dem Baby | phr | нічна зміна з немовлям | ночная смена с младенцем
+der Babyschlaf | n | сон немовляти | сон младенца
+die Krabbelgruppe | n | група для малюків | группа для малышей
+der Papa-Treff | n | зустріч татусів | встреча пап
+der Spielplatzpapa | n | тато на дитячому майданчику | папа на детской площадке
+schief angeguckt werden | phr | ловити косі погляди | ловить косые взгляды
+die Karrierenachteile (Pl.) | n | шкода для кар’єри | ущерб для карьеры
+die Rückkehr in den Job | phr | повернення на роботу | возвращение на работу
+die Arbeitsteilung zu Hause | phr | розподіл обов’язків удома | распределение обязанностей дома
+der Familienmanager | n | менеджер сім’ї | менеджер семьи
+die Bindung zum Kind | phr | зв’язок із дитиною | связь с ребёнком
+das Urvertrauen | n | базова довіра | базовое доверие
+der Rollentausch | n | обмін ролями | обмен ролями
+der Ernährer | n | годувальник | кормилец
+das Hausmann-Dasein | n | життя домогосподаря | жизнь домохозяина
+die Elternzeitbescheinigung | n | довідка про відпустку по догляду за дитиною | справка об отпуске по уходу за ребёнком
+die Partnerschaftsbonusmonate (Pl.) | n | бонусні місяці за партнерський розподіл | бонусные месяцы за партнёрское распределение
+
+@ 383
+# Hitze in der Stadt & Klimaanpassung
+der Hitzesommer | n | спекотне літо | знойное лето
+die tropische Nacht | phr | тропічна ніч | тропическая ночь
+die Hitzewarnung | n | попередження про спеку | предупреждение о жаре
+der Hitzeschutzplan | n | план захисту від спеки | план защиты от жары
+die Klimaanpassung | n | адаптація до зміни клімату | адаптация к изменению климата
+die Hitzeinsel | n | острів тепла | остров тепла
+sich aufheizen | v | нагріватися | нагреваться
+die Gluthitze | n | пекельна спека | палящий зной
+brütend heiß | phr | нестерпно спекотно | невыносимо жарко
+die Hitze staut sich | phr | спека накопичується | жара скапливается
+nachts lüften | phr | провітрювати вночі | проветривать ночью
+die Rollläden runterlassen | phr | опустити ролети | опустить рольставни
+der Ventilator | n | вентилятор | вентилятор
+das Klimagerät | n | кондиціонер | кондиционер
+der Trinkbrunnen | n | питний фонтанчик | питьевой фонтанчик
+der kühle Ort | phr | прохолодне місце | прохладное место
+der Hitzschlag | n | тепловий удар | тепловой удар
+der Kreislauf macht schlapp | phr | стає зле (від спеки) | становится плохо (от жары)
+hitzefrei | adj | скасування уроків через спеку | отмена уроков из-за жары
+die Siesta | n | сієста | сиеста
+die Dachbegrünung | n | озеленення дахів | озеленение крыш
+die Fassadenbegrünung | n | озеленення фасадів | озеленение фасадов
+der Straßenbaum | n | вуличне дерево | уличное дерево
+versiegelt | adj | забетонований (ґрунт) | забетонированный (грунт)
+entsiegeln | v | розкривати (заасфальтований ґрунт) | вскрывать (заасфальтированный грунт)
+die Schwammstadt | n | місто-губка | город-губка
+der Asphalt | n | асфальт | асфальт
+der Sprühnebel | n | водяний туман | водяной туман
+die Hitzevorsorge | n | профілактика спеки | профилактика жары
+die Überwärmung | n | перегрів | перегрев
+
+@ 384
+# Polizei & innere Sicherheit
+die innere Sicherheit | phr | внутрішня безпека | внутренняя безопасность
+das Sicherheitsgefühl | n | відчуття безпеки | чувство безопасности
+sich sicher fühlen | phr | почуватися в безпеці | чувствовать себя в безопасности
+die Polizeipräsenz | n | присутність поліції | присутствие полиции
+die Fußstreife | n | пішохідний патруль | пеший патруль
+der Streifenwagen | n | патрульна машина | патрульная машина
+die Bundespolizei | n | федеральна поліція | федеральная полиция
+die Landespolizei | n | поліція федеральної землі | полиция федеральной земли
+die Personenkontrolle | n | перевірка документів | проверка документов
+sich ausweisen müssen | phr | мусити пред’явити документи | быть обязанным предъявить документы
+durchsuchen | v | обшукувати | обыскивать
+die Taschenkontrolle | n | перевірка сумок | проверка сумок
+die Videoüberwachung | n | відеоспостереження | видеонаблюдение
+die Waffenverbotszone | n | зона заборони зброї | зона запрета оружия
+der Kriminalitätsschwerpunkt | n | криміногенна зона | криминогенная зона
+der Angstraum | n | небезпечне місце (де страшно) | опасное место (где страшно)
+die Kriminalstatistik | n | кримінальна статистика | криминальная статистика
+der Polizeieinsatz | n | поліцейська операція | полицейская операция
+der Großeinsatz | n | масштабна операція | масштабная операция
+ausrücken | v | виїжджати (на виклик) | выезжать (на вызов)
+das Blaulicht | n | проблисковий маячок | мигалка
+die Hundertschaft | n | поліцейська сотня | полицейская сотня
+die Bereitschaftspolizei | n | підрозділ оперативного реагування | полиция особого назначения
+festnehmen | v | затримати | задержать
+die Festnahme | n | затримання | задержание
+in Gewahrsam nehmen | phr | взяти під варту | взять под стражу
+der Platzverweis | n | наказ залишити місце | требование покинуть место
+das Racial Profiling | n | расове профілювання | расовое профилирование
+die Gefahrenlage | n | небезпечна ситуація | опасная ситуация
+die Befugnisse (Pl.) | n | повноваження | полномочия
+
+@ 385
+# Schlager & Volksmusik
+der Schlager | n | шлягер | шлягер
+der Schlagersänger | n | виконавець шлягерів | исполнитель шлягеров
+die Schlagerparty | n | вечірка з шлягерами | вечеринка со шлягерами
+der Partyschlager | n | танцювальний шлягер | танцевальный шлягер
+die Volksmusik | n | народна музика | народная музыка
+volkstümlich | adj | народний, у народному стилі | народный, в народном стиле
+eingängig | adj | легкий для запам’ятовування, чіпкий | запоминающийся, цепляющий
+mitgrölen | v | горланити разом | горланить вместе
+schunkeln | v | розгойдуватися в такт, узявшись під руки | раскачиваться в такт, взявшись под руки
+die Polonaise | n | полонез (танець ланцюжком) | полонез (танец цепочкой)
+das Akkordeon | n | акордеон | аккордеон
+die Blaskapelle | n | духовий оркестр | духовой оркестр
+das Dirndl und die Lederhose | phr | дірндль і шкіряні штани | дирндль и кожаные штаны
+die Stimmung kocht | phr | атмосфера вирує | атмосфера кипит
+der Stimmungsmacher | n | заводій | заводила
+schnulzig | adj | слізливий, сентиментальний | слащавый, сентиментальный
+die Schnulze | n | сентиментальна пісенька | сентиментальная песенка
+heile Welt | phr | ідилічний світ | идеальный мир
+der Fernsehgarten | n | телешоу просто неба | телешоу под открытым небом
+das Schlagerfestival | n | фестиваль шлягерів | фестиваль шлягеров
+der Schlagerstar | n | зірка шлягерів | звезда шлягеров
+der Fanclub | n | фан-клуб | фан-клуб
+die Schlagerfans (Pl.) | n | шанувальники шлягерів | поклонники шлягеров
+das Kultlied | n | культова пісня | культовая песня
+der Après-Ski-Hit | n | хіт гірськолижних вечірок | хит горнолыжных вечеринок
+der Ballermann-Hit | n | хіт пляжних вечірок на Майорці | хит пляжных вечеринок на Майорке
+peinlich finden | phr | вважати соромним | считать стыдным
+heimlich mögen | phr | таємно любити | тайно любить
+das volkstümliche Liedgut | phr | народні пісні | народные песни
+die Unterhaltungsmusik | n | розважальна музика | развлекательная музыка
+
+@ 386
+# Online-Gaming & E-Sport
+die Konsole | n | ігрова консоль | игровая консоль
+zocken | v | грати (у комп’ютерні ігри, розм.) | играть (в компьютерные игры, разг.)
+der Zocker | n | геймер | геймер
+die Gamerin | n | геймерка | геймерша
+das Onlinespiel | n | онлайн-гра | онлайн-игра
+der Mehrspielermodus | n | багатокористувацький режим | многопользовательский режим
+im Team spielen | phr | грати в команді | играть в команде
+das Headset aufsetzen | phr | надягти гарнітуру | надеть гарнитуру
+der Voicechat | n | голосовий чат | голосовой чат
+das Level | n | рівень | уровень
+aufleveln | v | прокачувати рівень | прокачивать уровень
+durchspielen | v | пройти (гру) до кінця | пройти (игру) до конца
+die Mission | n | місія | миссия
+der Endgegner | n | фінальний бос | финальный босс
+respawnen | v | відродитися (у грі) | возродиться (в игре)
+der Clan | n | клан | клан
+die Gilde | n | гільдія | гильдия
+der E-Sport | n | кіберспорт | киберспорт
+der E-Sportler | n | кіберспортсмен | киберспортсмен
+der Profigamer | n | професійний геймер | профессиональный геймер
+das Streaming | n | стрімінг | стриминг
+der Streamer | n | стример | стример
+live streamen | phr | вести пряму трансляцію | вести прямую трансляцию
+zuschauen beim Zocken | phr | дивитися, як інші грають | смотреть, как другие играют
+der Ingame-Kauf | n | внутрішньоігрова покупка | внутриигровая покупка
+die Lootbox | n | лутбокс | лутбокс
+der Skin | n | скін (зовнішній вигляд персонажа) | скин (внешний вид персонажа)
+das Zeitlimit | n | обмеження часу | ограничение времени
+nicht aufhören können | phr | не могти зупинитися | не мочь остановиться
+die Altersfreigabe | n | вікове обмеження | возрастное ограничение
+die Mikrotransaktion | n | мікротранзакція | микротранзакция
+
+@ 387
+# Liebesromane & Unterhaltungsliteratur
+der Liebesroman | n | любовний роман | любовный роман
+die Unterhaltungsliteratur | n | розважальна література | развлекательная литература
+die leichte Lektüre | phr | легке чтиво | лёгкое чтение
+der Wohlfühlroman | n | затишний роман | уютный роман
+der Strandroman | n | роман для пляжу | роман для пляжа
+sich am Ende kriegen | phr | зійтися наприкінці | сойтись в конце
+kitschig sein dürfen | phr | мати право на кітч | иметь право быть слащавым
+mitfiebern beim Lesen | phr | переживати під час читання | переживать при чтении
+Herzklopfen bekommen | phr | відчути, як калатає серце | почувствовать, как колотится сердце
+das Liebespaar | n | закохана пара | влюблённая пара
+der Herzensbrecher | n | серцеїд | сердцеед
+die große Liebe | phr | велике кохання | большая любовь
+in einem Rutsch lesen | phr | прочитати на одному диханні | прочитать на одном дыхании
+das Buch nicht weglegen können | phr | не могти відірватися від книжки | не мочь оторваться от книги
+der Bestsellerroman | n | роман-бестселер | роман-бестселлер
+der Folgeband | n | наступний том | следующий том
+der Liebesroman als Taschenbuch | phr | любовний роман у м’якій обкладинці | любовный роман в мягкой обложке
+das Cover | n | обкладинка | обложка
+der Bücherblog | n | книжковий блог | книжный блог
+die Buchbloggerin | n | книжкова блогерка | книжный блогер
+die Leserunde | n | читацький клуб | читательский клуб
+die Fanfiction | n | фанфік | фанфик
+das Groschenheft | n | дешевий бульварний роман | дешёвый бульварный роман
+der Kitschroman | n | кічовий роман | слащавый роман
+die Lesesucht | n | пристрасть до читання | страсть к чтению
+die Hochliteratur | n | висока література | высокая литература
+die Nase rümpfen | phr | кривити носа | воротить нос
+der Frauenroman | n | жіночий роман | женский роман
+die Trivialliteratur | n | масова література | массовая литература
+das Genre der Romance | phr | жанр романтичної прози | жанр романтической прозы
+
+@ 388
+# Taschengeld & Finanzbildung für Kinder
+die Taschengeldtabelle | n | таблиця кишенькових грошей | таблица карманных денег
+das Taschengeld kürzen | phr | зменшити кишенькові гроші | урезать карманные деньги
+das Taschengeld erhöhen | phr | збільшити кишенькові гроші | увеличить карманные деньги
+wöchentlich auszahlen | phr | видавати щотижня | выдавать еженедельно
+das Monatstaschengeld | n | кишенькові гроші на місяць | карманные деньги на месяц
+sich das Geld einteilen | phr | розподіляти гроші | распределять деньги
+mit Geld umgehen lernen | phr | навчитися поводитися з грошима | научиться обращаться с деньгами
+der Umgang mit Geld | phr | поводження з грошима | обращение с деньгами
+die Finanzbildung | n | фінансова освіта | финансовое образование
+die Finanzkompetenz | n | фінансова грамотність | финансовая грамотность
+das Kinderkonto | n | дитячий рахунок | детский счёт
+das Jugendgirokonto | n | поточний рахунок для підлітків | текущий счёт для подростков
+die Kinderkarte | n | дитяча картка | детская карта
+die Zinsen erklären | phr | пояснити відсотки | объяснить проценты
+auf etwas sparen | phr | відкладати гроші на щось | копить на что-то
+der Wunschzettel | n | список бажань | список желаний
+die Belohnung für Noten | phr | винагорода за оцінки | вознаграждение за оценки
+Geld fürs Rasenmähen | phr | гроші за стрижку газону | деньги за стрижку газона
+der Nebenjob | n | підробіток | подработка
+sich etwas dazuverdienen | phr | підзаробити | подзаработать
+der Taschengeldparagraf | n | «параграф про кишенькові гроші» (право дитини на дрібні покупки) | «параграф о карманных деньгах» (право ребёнка на мелкие покупки)
+eigene Entscheidungen treffen | phr | ухвалювати власні рішення | принимать собственные решения
+Fehlkäufe machen | phr | робити невдалі покупки | делать неудачные покупки
+aus Fehlern lernen | phr | вчитися на помилках | учиться на ошибках
+der Geldwert | n | цінність грошей | ценность денег
+sparsam sein | phr | бути ощадливим | быть бережливым
+das Geburtstagsgeld | n | гроші на день народження | деньги на день рождения
+die Oma steckt was zu | phr | бабуся тихенько дає грошенят | бабушка тайком суёт денежку
+die beschränkte Geschäftsfähigkeit | phr | обмежена дієздатність | ограниченная дееспособность
+die Taschengeldempfehlung | n | рекомендована сума кишенькових грошей | рекомендуемая сумма карманных денег
+
+@ 389
+# Augen & Ohren: Brille, Hörgerät & Lasern
+der Optiker | n | оптик | оптик
+der Augenarzt | n | офтальмолог, окуліст | офтальмолог, окулист
+der Hörtest | n | перевірка слуху | проверка слуха
+die Sehstärke | n | гострота зору | острота зрения
+kurzsichtig | adj | короткозорий | близорукий
+weitsichtig | adj | далекозорий | дальнозоркий
+der Hörakustiker | n | слухопротезист | слухопротезист
+schlecht hören | phr | погано чути | плохо слышать
+die Lesebrille | n | окуляри для читання | очки для чтения
+die Gleitsichtbrille | n | прогресивні окуляри | прогрессивные очки
+die Kontaktlinsen (Pl.) | n | контактні лінзи | контактные линзы
+die Augen lasern lassen | phr | зробити лазерну корекцію зору | сделать лазерную коррекцию зрения
+der Tinnitus | n | дзвін у вухах | звон в ушах
+das Pfeifen im Ohr | phr | свист у вусі | свист в ухе
+der Hörsturz | n | раптова втрата слуху | внезапная потеря слуха
+Wie bitte? | phr | перепрошую?, що-що? | простите?, что-что?
+nachfragen müssen | phr | мусити перепитувати | приходиться переспрашивать
+sich anstrengen beim Zuhören | phr | напружуватися, щоб розчути | напрягаться, чтобы расслышать
+die Ohrstöpsel beim Konzert | phr | беруші на концерті | беруши на концерте
+die Arbeitsplatzbrille | n | окуляри для роботи за комп’ютером | очки для работы за компьютером
+das Brillengestell | n | оправа | оправа
+entspiegelt | adj | з антиблисковим покриттям | с антибликовым покрытием
+die Tageslinsen (Pl.) | n | одноденні лінзи | однодневные линзы
+trockene Augen | phr | сухість очей | сухость глаз
+die Augentropfen (Pl.) | n | очні краплі | глазные капли
+verschwommen sehen | phr | бачити розмито | видеть размыто
+der graue Star | phr | катаракта | катаракта
+der grüne Star | phr | глаукома | глаукома
+die Dioptrien (Pl.) | n | діоптрії | диоптрии
+die Sehhilfe | n | засіб корекції зору | средство коррекции зрения
+die Hörhilfe | n | слуховий апарат | слуховой аппарат
+
+@ 390
+# Dankbarkeit & Bescheidenheit
+bescheiden | adj | скромний | скромный
+der Dank | n | подяка | благодарность
+aus tiefstem Herzen danken | phr | дякувати від щирого серця | благодарить от всего сердца
+sich erkenntlich fühlen | phr | почуватися зобов’язаним | чувствовать себя обязанным
+das Dankeschön | n | подяка, спасибі | благодарность, спасибо
+ein herzliches Dankeschön | phr | щира подяка | сердечное спасибо
+nicht selbstverständlich | phr | не само собою зрозуміле | не само собой разумеющееся
+für selbstverständlich halten | phr | сприймати як належне | принимать как должное
+wertschätzen | v | цінувати | ценить
+das Dankbarkeitstagebuch | n | щоденник вдячності | дневник благодарности
+die kleinen Dinge | phr | дрібниці | мелочи
+sich an Kleinigkeiten freuen | phr | радіти дрібницям | радоваться мелочам
+bescheiden auftreten | phr | поводитися скромно | вести себя скромно
+das Understatement | n | применшення (своїх заслуг) | преуменьшение (своих заслуг)
+sein Licht unter den Scheffel stellen | phr | применшувати свої заслуги | скромничать, прятать свои таланты
+die falsche Bescheidenheit | phr | удавана скромність | ложная скромность
+kokettieren | v | кокетувати, вдавати | кокетничать, рисоваться
+nach Komplimenten fischen | phr | напрошуватися на компліменти | напрашиваться на комплименты
+das Lob annehmen | phr | приймати похвалу | принимать похвалу
+abwinken | v | відмахнутися | отмахнуться
+Ach | part | ох, ет | ах, да ладно
+das war doch nichts | phr | та це дрібниці | да это пустяки
+Keine Ursache | phr | нема за що | не за что
+sich nicht in den Vordergrund drängen | phr | не пхатися на перший план | не лезть на первый план
+die Angeberei | n | хвастощі | хвастовство
+prahlen | v | хвалитися | хвастаться
+der Neid der Besitzlosen | phr | заздрість незаможних | зависть неимущих
+die Genügsamkeit | n | невибагливість | непритязательность
+demütig | adj | смиренний | смиренный
+in jemandes Schuld stehen | phr | бути в когось у боргу | быть у кого-то в долгу
+die Anspruchslosigkeit | n | невимогливість | неприхотливость
+die Selbstbescheidung | n | самообмеження | самоограничение
+
+@ 391
+# Legasthenie & Lernschwierigkeiten
+die Legasthenie | n | дислексія | дислексия
+der Legastheniker | n | людина з дислексією | человек с дислексией
+die Lese-Rechtschreib-Schwäche | n | порушення читання і письма | нарушение чтения и письма
+die LRS | n | порушення читання і письма | нарушение чтения и письма
+die Dyskalkulie | n | дискалькулія | дискалькулия
+die Rechenschwäche | n | труднощі з лічбою | трудности со счётом
+Buchstaben verdrehen | phr | переставляти літери | переставлять буквы
+b und d verwechseln | phr | плутати b і d | путать b и d
+stockend lesen | phr | читати із запинками | читать с запинками
+buchstabieren müssen | phr | мусити читати по літерах | приходиться читать по буквам
+die Teilleistungsstörung | n | парціальний розлад навчальних навичок | парциальное нарушение учебных навыков
+die Lernschwierigkeit | n | труднощі в навчанні | трудности в обучении
+die Diagnose stellen lassen | phr | пройти діагностику | пройти диагностику
+der Kinderpsychologe | n | дитячий психолог | детский психолог
+die Lerntherapie | n | корекційні заняття | коррекционные занятия
+die Lerntherapeutin | n | педагогиня-корекційниця | педагог-коррекционист
+mehr Zeit bekommen | phr | отримати більше часу | получить больше времени
+der Notenschutz | n | звільнення від оцінювання (окремих навичок) | освобождение от оценивания (отдельных навыков)
+die Rechtschreibung nicht bewerten | phr | не оцінювати правопис | не оценивать орфографию
+vorlesen lassen | phr | дозволити, щоб завдання прочитали вголос | разрешить, чтобы задание прочитали вслух
+die Förderstunde | n | додаткове заняття | дополнительное занятие
+der Förderplan | n | індивідуальний план підтримки | индивидуальный план поддержки
+der Sonderpädagoge | n | корекційний педагог | коррекционный педагог
+sich dumm fühlen | phr | почуватися дурним | чувствовать себя глупым
+ausgelacht werden | phr | бути висміяним | становиться объектом насмешек
+das Selbstwertgefühl stärken | phr | зміцнювати самооцінку | укреплять самооценку
+die Stärken fördern | phr | розвивати сильні сторони | развивать сильные стороны
+Hörbücher statt Lesen | phr | аудіокниги замість читання | аудиокниги вместо чтения
+die Leistungsfeststellung | n | оцінювання успішності | оценка успеваемости
+die Feststellung des Förderbedarfs | phr | визначення потреби в підтримці | определение потребности в поддержке
+
+@ 392
+# Reformation & Luther
+der Papst | n | Папа Римський | Папа Римский
+die Reformation | n | Реформація | Реформация
+der Reformator | n | реформатор | реформатор
+Martin Luther | n | Мартін Лютер | Мартин Лютер
+die 95 Thesen | phr | 95 тез | 95 тезисов
+die Thesen anschlagen | phr | прибити тези (на двері церкви) | прибить тезисы (на дверь церкви)
+der Thesenanschlag | n | оприлюднення тез | обнародование тезисов
+Wittenberg | n | Віттенберг | Виттенберг
+der Ablass | n | індульгенція | индульгенция
+der Ablasshandel | n | торгівля індульгенціями | торговля индульгенциями
+sich freikaufen von Sünden | phr | відкупитися від гріхів | откупиться от грехов
+die Bibelübersetzung | n | переклад Біблії | перевод Библии
+die Lutherbibel | n | Біблія Лютера | Библия Лютера
+ins Deutsche übersetzen | phr | перекласти німецькою | перевести на немецкий
+dem Volk aufs Maul schauen | phr | говорити мовою простого народу | говорить языком простого народа
+der Buchdruck | n | книгодрукування | книгопечатание
+die Flugschrift | n | памфлет, листівка | памфлет, листовка
+der Reichstag zu Worms | phr | Вормський рейхстаг | Вормсский рейхстаг
+Hier stehe ich | phr | на цьому стою | на том стою
+der Bann | n | відлучення від церкви | отлучение от церкви
+in Acht und Bann | phr | поза законом і відлучений від церкви | вне закона и отлучён от церкви
+vogelfrei | adj | поза законом | вне закона
+die Wartburg | n | Вартбург (замок) | Вартбург (замок)
+Junker Jörg | n | юнкер Йорг (псевдонім Лютера) | юнкер Йорг (псевдоним Лютера)
+protestantisch | adj | протестантський | протестантский
+die Glaubensspaltung | n | релігійний розкол | религиозный раскол
+der Augsburger Religionsfrieden | phr | Аугсбурзький релігійний мир | Аугсбургский религиозный мир
+Philipp Melanchthon | n | Філіпп Меланхтон | Филипп Меланхтон
+Katharina von Bora | n | Катаріна фон Бора (дружина Лютера) | Катарина фон Бора (жена Лютера)
+die Rechtfertigungslehre | n | вчення про виправдання | учение об оправдании
+die Kirchenspaltung | n | церковний розкол | церковный раскол
+
+@ 393
+# Perfektionismus & Aufschieben
+perfekt | adj | ідеальний, досконалий | идеальный, совершенный
+wichtig | adj | важливий | важный
+der Perfektionismus | n | перфекціонізм | перфекционизм
+perfektionistisch | adj | перфекціоністський | перфекционистский
+prokrastinieren | v | прокрастинувати, відкладати | прокрастинировать, откладывать
+auf die lange Bank schieben | phr | відкладати в довгу шухляду | откладывать в долгий ящик
+die Deadline rückt näher | phr | дедлайн наближається | дедлайн приближается
+sich vor etwas drücken | phr | ухилятися від чогось | увиливать от чего-то
+die Ausrede finden | phr | знайти відмовку | найти отговорку
+pingelig | adj | прискіпливий | придирчивый
+penibel | adj | педантичний | педантичный
+die Messlatte hoch legen | phr | високо ставити планку | высоко ставить планку
+der Anspruch an sich selbst | phr | вимоги до себе | требования к себе
+nie zufrieden sein | phr | ніколи не бути задоволеним | никогда не быть довольным
+die Angst vor Fehlern | phr | страх помилок | страх ошибок
+alles dreimal kontrollieren | phr | усе перевіряти тричі | всё проверять трижды
+Gut ist gut genug | phr | добре — це вже достатньо | хорошо — это уже достаточно
+Erledigt ist besser als perfekt | phr | зроблене краще за ідеальне | сделанное лучше идеального
+der innere Antreiber | phr | внутрішній погонич | внутренний погонщик
+sich selbst unter Druck setzen | phr | тиснути на себе | давить на себя
+der Berg Arbeit | phr | гора роботи | гора работы
+der erste Schritt | phr | перший крок | первый шаг
+in kleinen Schritten | phr | маленькими кроками | маленькими шагами
+abhaken | v | поставити галочку, викреслити | поставить галочку, вычеркнуть
+die Pomodoro-Technik | n | техніка «помодоро» | техника «помодоро»
+das schlechte Gefühl | phr | неприємне відчуття | неприятное чувство
+der Teufelskreis | n | замкнене коло | замкнутый круг
+sich endlich aufraffen | phr | нарешті зібратися з силами | наконец собраться с силами
+durchziehen | v | довести до кінця | довести до конца
+der Zeitfresser | n | пожирач часу | пожиратель времени
+die Selbstregulation | n | саморегуляція | саморегуляция
+die Leistungsorientierung | n | орієнтація на результат | ориентация на результат
+
+@ 394
+# Rhein & Mosel: Burgen, Wein & Schiffe
+die Mosel | n | Мозель (річка) | Мозель (река)
+das Tal | n | долина | долина
+das Mittelrheintal | n | долина Середнього Рейну | долина Среднего Рейна
+die Loreley | n | Лорелея (скеля) | Лорелея (скала)
+die Rheinromantik | n | рейнська романтика | рейнская романтика
+die Rheinburg | n | замок на Рейні | замок на Рейне
+die Burgenstraße | n | Дорога замків | Дорога замков
+die Moselschleife | n | вигин Мозеля | излучина Мозеля
+der Steilhang | n | крутий схил | крутой склон
+der Weinhang | n | виноградний схил | виноградный склон
+die Weinterrassen (Pl.) | n | виноградні тераси | виноградные террасы
+die Weinlage | n | виноградник (ділянка) | виноградник (участок)
+die Weinprobe im Keller | phr | дегустація вина в погребі | дегустация вина в погребе
+das Weinfest | n | свято вина | праздник вина
+der Federweißer | n | молоде вино | молодое вино
+die Straußwirtschaft | n | сезонна винарня (у виноробів) | сезонная винодельческая таверна
+das Winzerdorf | n | село виноробів | деревня виноделов
+der Moselwein | n | мозельське вино | мозельское вино
+der Riesling | n | рислінг | рислинг
+die Rheinschifffahrt | n | судноплавство по Рейну | судоходство по Рейну
+die Schiffsrundfahrt | n | прогулянка на теплоході | прогулка на теплоходе
+das Ausflugsschiff | n | екскурсійний теплохід | экскурсионный теплоход
+der Raddampfer | n | колісний пароплав | колёсный пароход
+die Rheinfähre | n | пором через Рейн | паром через Рейн
+das Frachtschiff | n | вантажне судно | грузовое судно
+der Schleppkahn | n | баржа | баржа
+die Schleuse | n | шлюз | шлюз
+der Rheinradweg | n | велосипедний маршрут уздовж Рейну | велосипедный маршрут вдоль Рейна
+der Rheinsteig | n | пішохідний маршрут уздовж Рейну | пешеходный маршрут вдоль Рейна
+der Moselsteig | n | пішохідний маршрут уздовж Мозеля | пешеходный маршрут вдоль Мозеля
+das UNESCO-Welterbe Oberes Mittelrheintal | phr | долина Верхнього Середнього Рейну — Світова спадщина ЮНЕСКО | долина Верхнего Среднего Рейна — Всемирное наследие ЮНЕСКО
+die Kulturlandschaft | n | культурний ландшафт | культурный ландшафт
+
+@ 395
+# Licht, Farben & Optik
+die Optik | n | оптика | оптика
+die Lichtgeschwindigkeit | n | швидкість світла | скорость света
+der Lichtstrahl | n | промінь світла | луч света
+die Lichtwelle | n | світлова хвиля | световая волна
+die Wellenlänge | n | довжина хвилі | длина волны
+das Spektrum | n | спектр | спектр
+das Farbspektrum | n | колірний спектр | цветовой спектр
+der Regenbogen | n | веселка | радуга
+das Prisma | n | призма | призма
+brechen | v | заломлювати (світло) | преломлять (свет)
+reflektieren | v | відбивати (світло) | отражать (свет)
+die Spiegelung | n | відображення | отражение
+die Streuung | n | розсіювання | рассеяние
+absorbieren | v | поглинати | поглощать
+durchsichtig | adj | прозорий | прозрачный
+die Lupe benutzen | phr | користуватися лупою | пользоваться лупой
+die Sammellinse | n | збиральна лінза | собирающая линза
+der Brennpunkt | n | фокус | фокус
+das Mikroskop | n | мікроскоп | микроскоп
+das Fernrohr | n | підзорна труба, телескоп | подзорная труба, телескоп
+das Infrarot | n | інфрачервоне випромінювання | инфракрасное излучение
+das UV-Licht | n | ультрафіолет | ультрафиолет
+die Komplementärfarbe | n | додатковий колір | дополнительный цвет
+die Grundfarben (Pl.) | n | основні кольори | основные цвета
+Farben mischen am Bildschirm | phr | змішувати кольори на екрані | смешивать цвета на экране
+die Farbwahrnehmung | n | сприйняття кольору | восприятие цвета
+die Netzhaut | n | сітківка | сетчатка
+die Farbenblindheit | n | дальтонізм | дальтонизм
+die elektromagnetische Strahlung | phr | електромагнітне випромінювання | электромагнитное излучение
+die Photonen (Pl.) | n | фотони | фотоны
+
+@ 396
+# Schokolade, Zucker & Süßes
+der Bonbon | n | цукерка, льодяник | конфета, леденец
+naschen | v | ласувати | лакомиться
+die Tafel Schokolade | phr | плитка шоколаду | плитка шоколада
+die Vollmilchschokolade | n | молочний шоколад | молочный шоколад
+die Zartbitterschokolade | n | чорний шоколад | тёмный шоколад
+der Kakaoanteil | n | вміст какао | содержание какао
+die Kakaobohne | n | какао-боб | какао-боб
+die Praline | n | шоколадна цукерка | шоколадная конфета
+die Nougatcreme | n | горіхово-шоколадна паста | орехово-шоколадная паста
+der Schokoriegel | n | шоколадний батончик | шоколадный батончик
+das Gummibärchen | n | жувальний ведмедик | мармеладный мишка
+die Lakritze | n | лакриця | лакрица
+der Lutscher | n | льодяник на паличці | леденец на палочке
+die Naschkatze | n | ласун | сладкоежка
+eine Schwäche für Süßes haben | phr | мати слабкість до солодкого | иметь слабость к сладкому
+der Süßhunger | n | тяга до солодкого | тяга к сладкому
+die Lust auf Süßes | phr | бажання з’їсти солодке | желание съесть сладкое
+der Zuckerschock | n | цукровий шок | сахарный шок
+zuckerhaltig | adj | що містить цукор | содержащий сахар
+zuckerreduziert | adj | зі зниженим вмістом цукру | с пониженным содержанием сахара
+der Zuckeranteil | n | вміст цукру | содержание сахара
+der Würfelzucker | n | цукор-рафінад | сахар-рафинад
+der Rohrzucker | n | тростинний цукор | тростниковый сахар
+das Süßungsmittel | n | підсолоджувач | подсластитель
+der Zuckerersatz | n | замінник цукру | заменитель сахара
+der Zuckerentzug | n | відмова від цукру | отказ от сахара
+die Zuckersucht | n | цукрова залежність | сахарная зависимость
+der Blutzuckerspiegel | n | рівень цукру в крові | уровень сахара в крови
+die Zuckersteuer | n | податок на цукор | налог на сахар
+die Schoko-Osterhasen (Pl.) | n | шоколадні великодні зайчики | шоколадные пасхальные зайцы
+die Saccharose | n | сахароза | сахароза
+die Fruktose | n | фруктоза | фруктоза
+
+@ 397
+# Escape Rooms & Freizeitparks
+lösen | v | розгадувати | разгадывать
+der Escape-Room-Anbieter | n | організатор квест-кімнат | организатор квест-комнат
+gegen die Uhr | phr | на час, наввипередки з часом | на время, наперегонки со временем
+eine Stunde Zeit haben | phr | мати годину часу | иметь час времени
+das Zahlenschloss | n | кодовий замок | кодовый замок
+den Code knacken | phr | зламати код | взломать код
+das Rätsel lösen im Team | phr | розгадувати загадку командою | разгадывать загадку командой
+um die Ecke denken | phr | мислити нестандартно | мыслить нестандартно
+auf dem Schlauch stehen | phr | не втямити, загальмувати | не врубиться, затупить
+der Tipp per Funk | phr | підказка по рації | подсказка по рации
+der Spielleiter | n | ведучий гри | ведущий игры
+eingesperrt sein | phr | бути замкненим | быть запертым
+der Countdown läuft | phr | зворотний відлік триває | идёт обратный отсчёт
+die Teamarbeit unter Druck | phr | командна робота під тиском | командная работа под давлением
+der Gruppenleiter | n | керівник групи | руководитель группы
+der Firmenausflug | n | корпоративна поїздка | корпоративная поездка
+der Freizeitpark | n | парк розваг | парк развлечений
+der Vergnügungspark | n | парк атракціонів | парк аттракционов
+die Achterbahn | n | американські гірки | американские горки
+der Looping | n | мертва петля | мёртвая петля
+die Wildwasserbahn | n | водний атракціон із човнами | водный аттракцион с лодками
+das Fahrgeschäft | n | атракціон | аттракцион
+das Fast-Pass-Ticket | n | квиток без черги | билет без очереди
+die Mindestgröße | n | мінімальний зріст | минимальный рост
+schwindelig werden | phr | паморочитися (голова) | закружиться (голова)
+kreischen | v | верещати | визжать
+die Geisterbahn | n | кімната жахів | комната страха
+der Trampolinpark | n | батутний парк | батутный парк
+die Lasertag-Arena | n | арена для лазертагу | арена для лазертага
+die Mindestkörpergröße | n | мінімальний зріст | минимальный рост
+die Teilnahmebedingungen (Pl.) | n | умови участі | условия участия
+
+@ 398
+# Zimmerpflanzen & Pflanzenpflege
+die Zimmerpflanze | n | кімнатна рослина | комнатное растение
+die Grünpflanze | n | декоративно-листяна рослина | декоративно-лиственное растение
+die Topfpflanze | n | рослина в горщику | растение в горшке
+der grüne Daumen | phr | легка рука (до рослин) | лёгкая рука (на растения)
+keinen grünen Daumen haben | phr | не мати хисту до рослин | не уметь обращаться с растениями
+der Halbschatten | n | півтінь | полутень
+die pralle Sonne | phr | пряме сонце | прямое солнце
+übergießen | v | перелити (рослину) | перелить (растение)
+die Staunässe | n | застій води | застой воды
+welke Blätter | phr | в’ялі листки | вялые листья
+gelbe Blätter bekommen | phr | жовтіти (про листя) | желтеть (о листьях)
+das Wurzelfaulen | n | гниття коренів | гниение корней
+der Übertopf | n | кашпо | кашпо
+die Blumenerde | n | ґрунт для квітів | грунт для цветов
+das Substrat | n | субстрат | субстрат
+der Ableger | n | відводок | отводок
+Ableger ziehen | phr | вирощувати відводки | выращивать отводки
+der Steckling | n | живець | черенок
+Wurzeln bilden | phr | пускати корені | пускать корни
+die Pflanzentauschbörse | n | обмін рослинами | обмен растениями
+die Spinnmilben (Pl.) | n | павутинні кліщі | паутинные клещи
+die Trauermücken (Pl.) | n | грибні комарики | грибные комарики
+die Monstera | n | монстера | монстера
+die Grünlilie | n | хлорофітум | хлорофитум
+der Kaktus | n | кактус | кактус
+die Sukkulenten (Pl.) | n | сукуленти | суккуленты
+der Pflanzendoktor | n | лікар для рослин | доктор для растений
+die Urlaubsbewässerung | n | автополив на час відпустки | автополив на время отпуска
+die Photosynthese | n | фотосинтез | фотосинтез
+die Pflanzenschutzmittel (Pl.) | n | засоби захисту рослин | средства защиты растений
+
+@ 399
+# Elektriker & Hausinstallation
+der Elektroinstallateur | n | електромонтажник | электромонтажник
+die Sicherung fliegt raus | phr | вибиває запобіжник | выбивает пробки
+die Sicherung wieder reindrücken | phr | знову ввімкнути запобіжник | снова включить предохранитель
+der FI-Schalter | n | ПЗВ (пристрій захисного вимкнення) | УЗО (устройство защитного отключения)
+der Stromschlag | n | удар струмом | удар током
+einen Schlag bekommen | phr | отримати удар струмом | получить удар током
+stromlos machen | phr | знеструмити | обесточить
+den Strom abschalten | phr | вимкнути електрику | отключить электричество
+der Phasenprüfer | n | індикаторна викрутка | индикаторная отвёртка
+die Stromleitung | n | електропроводка | электропроводка
+die Leitung verlegen | phr | прокладати проводку | прокладывать проводку
+unter Putz | phr | прихована проводка, під штукатуркою | скрытая проводка, под штукатуркой
+auf Putz | phr | відкрита проводка, по стіні | открытая проводка, по стене
+die Unterputzdose | n | монтажна коробка (для прихованої проводки) | монтажная коробка (для скрытой проводки)
+die Mehrfachsteckdose | n | трійник, розгалужувач | тройник, разветвитель
+die Steckdosenleiste | n | подовжувач з кількома розетками | удлинитель с несколькими розетками
+das Verlängerungskabel | n | подовжувач | удлинитель
+überlasten | v | перевантажувати | перегружать
+der Kabelbrand | n | займання проводки | возгорание проводки
+durchschmoren | v | перегоріти, обвуглитися | перегореть, обуглиться
+verschmort riechen | phr | пахнути паленою проводкою | пахнуть горелой проводкой
+die Elektroinstallation erneuern | phr | замінити електропроводку | заменить электропроводку
+der Altbau mit alten Leitungen | phr | старий будинок зі старою проводкою | старый дом со старой проводкой
+die Erdung | n | заземлення | заземление
+geerdet | adj | заземлений | заземлённый
+der Lichtschalter | n | вимикач світла | выключатель света
+die Deckenlampe anschließen | phr | підключити стельовий світильник | подключить потолочный светильник
+die Lüsterklemme | n | клемна колодка | клеммная колодка
+die DIN-Norm | n | стандарт DIN | стандарт DIN
+die Elektrofachkraft | n | кваліфікований електрик | квалифицированный электрик
+
+@ 400
+# Teilzeit, Jobsharing & Viertagewoche
+weniger | adv | менше | меньше
+die Teilzeitarbeit | n | робота на неповний день | работа на неполный день
+die Teilzeitkraft | n | працівник на неповний день | работник на неполный день
+Stunden reduzieren | phr | скоротити години | сократить часы
+aufstocken auf Vollzeit | phr | перейти на повний день | перейти на полный день
+die Wochenstunden (Pl.) | n | години на тиждень | часы в неделю
+die Viertagewoche | n | чотириденний робочий тиждень | четырёхдневная рабочая неделя
+der freie Freitag | phr | вільна п’ятниця | свободная пятница
+die Arbeitszeitverkürzung | n | скорочення робочого часу | сокращение рабочего времени
+bei vollem Lohnausgleich | phr | зі збереженням повної зарплати | с сохранением полной зарплаты
+das Jobsharing | n | розподіл однієї посади на двох | разделение одной должности на двоих
+das Jobsharing-Tandem | n | тандем на одній посаді | тандем на одной должности
+sich eine Stelle teilen | phr | ділити одну посаду | делить одну должность
+die Übergabe am Mittwoch | phr | передача справ у середу | передача дел в среду
+die Führung in Teilzeit | phr | керівна посада на неповний день | руководящая должность на неполный день
+weniger in die Rente einzahlen | phr | менше відраховувати на пенсію | меньше отчислять на пенсию
+der Anspruch auf Teilzeit | phr | право на неповний робочий день | право на неполный рабочий день
+die Brückenteilzeit | n | тимчасовий неповний робочий день | временный неполный рабочий день
+die Rückkehr in Vollzeit | phr | повернення на повний день | возвращение на полный день
+das Arbeitszeitmodell | n | модель робочого часу | модель рабочего времени
+verdichtet arbeiten | phr | працювати інтенсивніше | работать интенсивнее
+die Produktivität steigt | phr | продуктивність зростає | производительность растёт
+der Pilotversuch | n | пілотний проєкт | пилотный проект
+die Studie zur Viertagewoche | phr | дослідження чотириденного тижня | исследование четырёхдневной недели
+die Erreichbarkeit am freien Tag | phr | бути на зв’язку у вихідний | быть на связи в выходной
+der Karriereknick in Teilzeit | phr | гальмування кар’єри через неповний день | застой в карьере из-за неполного дня
+die Zeit für die Familie | phr | час для сім’ї | время для семьи
+die 32-Stunden-Woche | n | 32-годинний робочий тиждень | 32-часовая рабочая неделя
+die Arbeitszeitreduzierung | n | скорочення робочого часу | сокращение рабочего времени
+das Teilzeit- und Befristungsgesetz | n | закон про неповний робочий час і строкові договори | закон о неполном рабочем времени и срочных договорах
+die Arbeitszeitflexibilisierung | n | гнучкий робочий час | гибкий рабочий график
+
+@ 401
+# Dorfleben & Landflucht
+die Nachbarn (Pl.) | n | сусіди | соседи
+die soziale Kontrolle | phr | соціальний контроль, усі все про всіх знають | социальный контроль, все всё обо всех знают
+der Selbstbedienungsladen | n | магазин самообслуговування | магазин самообслуживания
+der Bäckerwagen | n | автолавка з хлібом | автолавка с хлебом
+die Dorfkneipe | n | сільська пивниця | деревенская пивная
+der Schützenverein | n | стрілецький клуб | стрелковый клуб
+das Dorffest | n | сільське свято | деревенский праздник
+die Kirmes | n | храмове свято, ярмарок | храмовый праздник, ярмарка
+die Abwanderung | n | відтік населення | отток населения
+das Ausbluten der Dörfer | phr | спустошення сіл | опустение деревень
+die Überalterung | n | старіння населення | старение населения
+die Dorfschule schließt | phr | сільська школа закривається | сельская школа закрывается
+die Landarztpraxis | n | сільська лікарська практика | сельская врачебная практика
+der Ärztemangel auf dem Land | phr | брак лікарів у селі | нехватка врачей в сельской местности
+die schlechte Busanbindung | phr | погане автобусне сполучення | плохое автобусное сообщение
+ohne Auto aufgeschmissen | phr | без авто як без рук | без машины как без рук
+das schnelle Internet | phr | швидкісний інтернет | скоростной интернет
+der Breitbandausbau | n | розширення широкосмугового інтернету | расширение широкополосного интернета
+aufs Land ziehen | phr | переїхати в село | переехать в деревню
+die Dorfidylle | n | сільська ідилія | деревенская идиллия
+das Co-Working im Dorf | phr | коворкінг у селі | коворкинг в деревне
+die Mitfahrbank | n | лавка для попуток | лавочка для попуток
+der Dorfplatz | n | сільська площа | деревенская площадь
+die Dorflinde | n | сільська липа (на площі) | деревенская липа (на площади)
+das Gemeindehaus | n | громадський будинок | общинный дом
+der Ortsvorsteher | n | староста | староста
+die Landjugend | n | сільська молодь (організація) | сельская молодёжь (организация)
+die Dorfjugend | n | сільська молодь | деревенская молодёжь
+die Kreisstadt | n | районний центр | районный центр
+der ländliche Raum | phr | сільська місцевість | сельская местность
+die Daseinsvorsorge | n | базові громадські послуги | базовые общественные услуги
+
+@ 402
+# Versicherungsfall & Gutachter
+den Schaden dokumentieren | phr | задокументувати шкоду | задокументировать ущерб
+die Schadenanzeige | n | заява про страховий випадок | заявление о страховом случае
+die Schadennummer | n | номер страхової справи | номер страхового дела
+der Sachbearbeiter der Versicherung | phr | співробітник страхової | сотрудник страховой
+die Wohngebäudeversicherung | n | страхування житлового будинку | страхование жилого дома
+der Leitungswasserschaden | n | шкода від протікання води | ущерб от протечки воды
+der Einbruchdiebstahl | n | крадіжка зі зломом | кража со взломом
+die Stehlgutliste | n | перелік викраденого | список украденного
+die Kaufbelege (Pl.) | n | чеки на покупки | чеки на покупки
+begutachten | v | оцінювати (як експерт) | оценивать (как эксперт)
+der Ortstermin | n | огляд на місці | осмотр на месте
+der Schadensumfang | n | розмір шкоди | размер ущерба
+die Abnutzung | n | зношення | износ
+der Verschleiß | n | знос | износ
+die Unterversicherung | n | недострахування | недострахование
+unterversichert | adj | недострахований | недострахованный
+der Wiederbeschaffungswert | n | вартість заміни | стоимость замены
+die Leistung ablehnen | phr | відмовити у виплаті | отказать в выплате
+die Ablehnung der Versicherung | phr | відмова страхової | отказ страховой
+die Kürzung | n | зменшення (виплати) | сокращение (выплаты)
+der Versicherungsombudsmann | n | страховий омбудсмен | страховой омбудсмен
+das Gegengutachten | n | альтернативна експертиза | альтернативная экспертиза
+ein eigener Sachverständiger | phr | власний експерт | собственный эксперт
+die Schadensminderungspflicht | n | обов’язок зменшити шкоду | обязанность уменьшить ущерб
+die Obliegenheit | n | обов’язок страхувальника | обязанность страхователя
+das Kleingedruckte lesen | phr | читати дрібний шрифт | читать мелкий шрифт
+die Schadensregulierung | n | врегулювання збитків | урегулирование убытков
+der Selbstbehalt | n | франшиза | франшиза
+die Versicherungsbedingungen (Pl.) | n | умови страхування | условия страхования
+die Regulierung des Schadens | phr | відшкодування шкоди | возмещение ущерба
+
+@ 403
+# Tafeln, Spenden & Hilfe vor Ort
+zur Tafel gehen | phr | ходити до продуктового банку | ходить в продуктовый банк
+die Ausgabestelle | n | пункт видачі | пункт выдачи
+der Tafelausweis | n | картка продуктового банку | карточка продуктового банка
+die Bedürftigkeit nachweisen | phr | підтвердити, що потребуєш допомоги | подтвердить нуждаемость
+der Andrang | n | наплив людей | наплыв людей
+der Aufnahmestopp | n | припинення прийому нових | прекращение приёма новых
+die Ausgabe am Donnerstag | phr | видача в четвер | выдача в четверг
+die Lebensmittelspende | n | пожертвування продуктів | пожертвование продуктов
+abgelaufene Ware | phr | прострочений товар | просроченный товар
+kurz vor dem Ablaufdatum | phr | незадовго до закінчення терміну придатності | незадолго до истечения срока годности
+die Abholung beim Supermarkt | phr | забирання продуктів із супермаркету | забор продуктов из супермаркета
+der Kühltransporter | n | рефрижератор | рефрижератор
+der Spendenaufruf | n | заклик до пожертв | призыв к пожертвованиям
+die Sachspende | n | пожертва речами | пожертвование вещами
+die Geldspende | n | грошова пожертва | денежное пожертвование
+die Spendenbox | n | скринька для пожертв | ящик для пожертвований
+die Weihnachtspäckchenaktion | n | акція різдвяних подарунків | акция рождественских подарков
+die Schulranzenaktion | n | збір шкільних ранців | сбор школьных ранцев
+der Gabenzaun | n | паркан із пакунками для нужденних | забор с пакетами для нуждающихся
+die Wärmestube | n | пункт обігріву | пункт обогрева
+der Mittagstisch für Senioren | phr | обіди для літніх людей | обеды для пожилых людей
+der ehrenamtliche Helfer | phr | волонтер | волонтёр
+die Hemmschwelle zur Tafel | phr | психологічний бар’єр перед продуктовим банком | психологический барьер перед продуктовым банком
+sich schämen müssen | phr | мусити соромитися | приходиться стыдиться
+die Würde wahren | phr | зберегти гідність | сохранить достоинство
+auf Augenhöhe helfen | phr | допомагати на рівних | помогать на равных
+die Spendenquittung | n | квитанція про пожертву | квитанция о пожертвовании
+steuerlich absetzen | phr | відрахувати з податків | вычесть из налогов
+die Spendenbescheinigung | n | довідка про пожертву | справка о пожертвовании
+die Gemeinnützigkeit | n | неприбутковий статус | статус некоммерческой организации
+
+@ 404
+# ÖPNV: Deutschlandticket & Ausbau
+der öffentliche Nahverkehr | phr | громадський транспорт | общественный транспорт
+die Öffis (Pl.) | n | громадський транспорт (розм.) | общественный транспорт (разг.)
+das Monatsabo | n | місячний абонемент | месячный абонемент
+im ganzen Land fahren | phr | їздити по всій країні | ездить по всей стране
+der Verkehrsverbund | n | транспортне об’єднання | транспортное объединение
+der Tarifdschungel | n | хащі тарифів | дебри тарифов
+im Stundentakt | phr | щогодини | каждый час
+der Halbstundentakt | n | інтервал пів години | интервал полчаса
+die letzte Verbindung | phr | останній рейс | последний рейс
+der Rufbus | n | автобус за викликом | автобус по вызову
+das Anrufsammeltaxi | n | маршрутне таксі за викликом | маршрутное такси по вызову
+der Bürgerbus | n | громадський автобус (з водіями-волонтерами) | общественный автобус (с водителями-волонтёрами)
+der Schulbus | n | шкільний автобус | школьный автобус
+abgehängt sein | phr | бути відрізаним від світу | быть отрезанным от мира
+die Pendlerstrecke | n | маршрут для поїздок на роботу | маршрут для поездок на работу
+die Rushhour | n | година пік | час пик
+die Stehplätze (Pl.) | n | стоячі місця | стоячие места
+die Weichenstörung | n | несправність стрілки | неисправность стрелки
+der Streckenausbau | n | розширення лінії | расширение линии
+die Reaktivierung der Strecke | phr | відновлення лінії | восстановление линии
+der E-Bus | n | електробус | электробус
+die Mobilitätswende | n | транспортний поворот | транспортный поворот
+vom Auto umsteigen | phr | пересісти з авто (на транспорт) | пересесть с машины (на транспорт)
+die Park-and-Ride-Anlage | n | перехоплювальна парковка | перехватывающая парковка
+die Preiserhöhung des Tickets | phr | подорожчання квитка | подорожание билета
+die Fahrplanauskunft | n | довідка про розклад | справка о расписании
+die Echtzeitanzeige | n | табло в реальному часі | табло в реальном времени
+die Ringbahn | n | кільцева залізниця | кольцевая железная дорога
+der Nahverkehrsplan | n | план розвитку громадського транспорту | план развития общественного транспорта
+die Finanzierungslücke | n | брак фінансування | дефицит финансирования
+
+@ 405
+# Kosmetik & Hautpflege
+die Maske | n | маска | маска
+die Hautpflege | n | догляд за шкірою | уход за кожей
+die Morgenroutine fürs Gesicht | phr | ранковий догляд за обличчям | утренний уход за лицом
+die Gesichtsreinigung | n | очищення обличчя | очищение лица
+abschminken | v | знімати макіяж | снимать макияж
+der Make-up-Entferner | n | засіб для зняття макіяжу | средство для снятия макияжа
+das Mizellenwasser | n | міцелярна вода | мицеллярная вода
+der Reinigungsschaum | n | пінка для вмивання | пенка для умывания
+das Gesichtswasser | n | тонік для обличчя | тоник для лица
+das Serum | n | сироватка | сыворотка
+die Tagescreme | n | денний крем | дневной крем
+die Nachtcreme | n | нічний крем | ночной крем
+die Augencreme | n | крем для повік | крем для век
+die Feuchtigkeitscreme | n | зволожувальний крем | увлажняющий крем
+die Feuchtigkeit spenden | phr | зволожувати | увлажнять
+einziehen lassen | phr | дати вбратися | дать впитаться
+die Tuchmaske | n | тканинна маска | тканевая маска
+der Mischhauttyp | n | комбінований тип шкіри | комбинированный тип кожи
+ölige Haut | phr | жирна шкіра | жирная кожа
+unreine Haut | phr | проблемна шкіра | проблемная кожа
+die Mitesser (Pl.) | n | чорні цятки | чёрные точки
+große Poren | phr | розширені пори | расширенные поры
+die Fältchen (Pl.) | n | дрібні зморшки | мелкие морщинки
+die Hyaluronsäure | n | гіалуронова кислота | гиалуроновая кислота
+das Retinol | n | ретинол | ретинол
+die INCI-Liste | n | склад (перелік інгредієнтів на упаковці) | состав (список ингредиентов на упаковке)
+ohne Duftstoffe | phr | без ароматизаторів | без отдушек
+die Naturkosmetik | n | натуральна косметика | натуральная косметика
+vegane Kosmetik | phr | веганська косметика | веганская косметика
+dermatologisch getestet | phr | дерматологічно протестовано | дерматологически протестировано
+die Hautverträglichkeit | n | переносимість шкірою | переносимость кожей
+
+@ 406
+# Klatsch, Boulevard & Promis
+der Star | n | зірка | звезда
+der Klatsch | n | плітки | сплетни
+der Tratsch | n | плітки, пересуди | сплетни, пересуды
+tratschen | v | пліткувати | сплетничать
+die Klatschpresse | n | жовта преса | жёлтая пресса
+das Klatschblatt | n | бульварна газета | бульварная газета
+die Regenbogenpresse | n | глянцева жовта преса | глянцевая жёлтая пресса
+die Promis (Pl.) | n | знаменитості | знаменитости
+die Prominenz | n | знаменитості, бомонд | знаменитости, бомонд
+das Promi-Paar | n | зіркова пара | звёздная пара
+der Royal | n | член королівської родини | член королевской семьи
+das Königshaus | n | королівський дім | королевский дом
+der Reality-Star | n | зірка реаліті-шоу | звезда реалити-шоу
+das Dschungelcamp | n | реаліті-шоу «Табір у джунглях» | реалити-шоу «Лагерь в джунглях»
+der Paparazzo | n | папараці | папарацци
+abgelichtet werden | phr | потрапити в об’єктив | попасть в объектив
+das Exklusivinterview | n | ексклюзивне інтерв’ю | эксклюзивное интервью
+die Enthüllung | n | викриття, сенсаційне розкриття | разоблачение, сенсационное откровение
+das Liebes-Aus | n | розрив стосунків | разрыв отношений
+das Liebescomeback | n | повернення до колишнього | воссоединение пары
+frisch verliebt | phr | щойно закохані | только что влюблённые
+das Babyglück | n | щастя з малюком | счастье с малышом
+die Gerüchteküche brodelt | phr | чутки вирують | слухи бурлят
+ins Gerede kommen | phr | стати предметом пліток | стать предметом сплетен
+die Spekulation | n | спекуляції, домисли | спекуляции, домыслы
+das Dementi | n | спростування | опровержение
+die Schlammschlacht | n | обмін брудом | обмен грязью
+die Homestory | n | репортаж із дому зірки | репортаж из дома звезды
+das Privatleben | n | особисте життя | личная жизнь
+der Boulevardjournalismus | n | бульварна журналістика | бульварная журналистика
+die Persönlichkeitsrechtsverletzung | n | порушення особистих прав | нарушение личных прав
+
+@ 407
+# Fernbeziehung & Pendelehe
+eine Fernbeziehung führen | phr | мати стосунки на відстані | иметь отношения на расстоянии
+die Wochenendbeziehung | n | стосунки на вихідних | отношения по выходным
+die Pendelehe | n | шлюб на відстані | брак на расстоянии
+die Pendlerehe | n | шлюб на відстані | брак на расстоянии
+auf Distanz lieben | phr | кохати на відстані | любить на расстоянии
+getrennt wohnen | phr | жити окремо | жить раздельно
+zwei Wohnungen | phr | дві квартири | две квартиры
+jedes zweite Wochenende | phr | кожні другі вихідні | каждые вторые выходные
+der Freitagszug | n | п’ятничний поїзд | пятничный поезд
+die Bahnfahrt zum Partner | phr | поїздка потягом до партнера | поездка на поезде к партнёру
+der Abschied am Sonntag | phr | прощання в неділю | прощание в воскресенье
+das Sonntagsabendtief | n | недільна вечірня туга | воскресная вечерняя хандра
+sich nach jemandem sehnen | phr | сумувати за кимось | скучать по кому-то
+die Vorfreude aufs Wochenende | phr | радісне очікування вихідних | радостное ожидание выходных
+der Videoanruf vor dem Schlafen | phr | відеодзвінок перед сном | видеозвонок перед сном
+sich Gute Nacht schreiben | phr | писати одне одному «на добраніч» | писать друг другу «спокойной ночи»
+die Zeitverschiebung überbrücken | phr | долати різницю в часі | преодолевать разницу во времени
+das Vertrauen auf Distanz | phr | довіра на відстані | доверие на расстоянии
+eifersüchtig werden auf Distanz | phr | ревнувати на відстані | ревновать на расстоянии
+das Zusammenziehen planen | phr | планувати з’їхатися | планировать съехаться
+wer zieht zu wem | phr | хто до кого переїде | кто к кому переедет
+für den Partner umziehen | phr | переїхати заради партнера | переехать ради партнёра
+den Job aufgeben | phr | покинути роботу | бросить работу
+ein gemeinsames Ziel haben | phr | мати спільну мету | иметь общую цель
+die Kosten der Pendelei | phr | витрати на поїздки | расходы на поездки
+die Bahncard 100 | n | річний проїзний на всі поїзди | годовой проездной на все поезда
+das Pendeln am Wochenende | phr | поїздки на вихідних | поездки по выходным
+die Kilometer zwischen uns | phr | кілометри між нами | километры между нами
+die doppelte Haushaltsführung | phr | ведення двох господарств | ведение двух хозяйств
+
+@ 408
+# Wälder im Klimawandel
+das Waldsterben | n | загибель лісів | гибель лесов
+der Waldumbau | n | перебудова лісу | перестройка леса
+die Dürresommer (Pl.) | n | посушливі літа | засушливые лета
+der Trockenstress | n | стрес від посухи | стресс от засухи
+geschwächte Bäume | phr | ослаблені дерева | ослабленные деревья
+der Käferbefall | n | ураження короїдом | поражение короедом
+das Schadholz | n | пошкоджена деревина | повреждённая древесина
+die Kahlfläche | n | вирубка, оголена ділянка | вырубка, голый участок
+kahle Hänge | phr | голі схили | голые склоны
+abgestorbene Fichten | phr | всохлі ялини | засохшие ели
+die Fichtenmonokultur | n | ялинова монокультура | еловая монокультура
+der Mischwald | n | мішаний ліс | смешанный лес
+klimastabile Baumarten | phr | кліматично стійкі породи дерев | климатически устойчивые породы деревьев
+die Douglasie | n | дугласія | дугласия
+die Eiche als Zukunftsbaum | phr | дуб як дерево майбутнього | дуб как дерево будущего
+aufforsten | v | заліснювати | лесовосстанавливать
+die Aufforstung | n | заліснення | лесовосстановление
+die Naturverjüngung | n | природне відновлення лісу | естественное возобновление леса
+der Jungwuchs | n | молодняк, підріст | молодняк, подрост
+die Waldbrandgefahr | n | пожежна небезпека в лісі | пожароопасность в лесу
+die Waldbrandstufe | n | рівень пожежної небезпеки | класс пожарной опасности
+das Grundwasser sinkt | phr | рівень ґрунтових вод знижується | уровень грунтовых вод снижается
+der Waldboden | n | лісовий ґрунт | лесная почва
+die Baumkrone lichtet sich | phr | крона рідшає | крона редеет
+der Kronenschaden | n | пошкодження крони | повреждение кроны
+der Waldzustandsbericht | n | звіт про стан лісів | доклад о состоянии лесов
+die Sturmschäden (Pl.) | n | шкода від бурі | ущерб от бури
+der Windwurf | n | вітровал | ветровал
+die Vitalität der Bestände | phr | життєздатність насаджень | жизнеспособность насаждений
+die Waldschadenserhebung | n | обстеження пошкоджень лісу | обследование повреждений леса
+
+@ 409
+# Wahlkampf & Wahlplakate
+die heiße Phase | phr | гаряча фаза | горячая фаза
+das Wahlplakat | n | передвиборчий плакат | предвыборный плакат
+Plakate kleben | phr | клеїти плакати | клеить плакаты
+Plakate abreißen | phr | зривати плакати | срывать плакаты
+der Wahlspruch | n | гасло | лозунг
+das Kurzprogramm | n | коротка програма | краткая программа
+die Spitzenkandidatin | n | головна кандидатка | ведущий кандидат (женщина)
+der Direktkandidat | n | кандидат по округу | кандидат по округу
+der Infostand | n | агітаційний намет | агитационная палатка
+an den Infostand gehen | phr | підійти до агітаційного намету | подойти к агитационной палатке
+der Haustürwahlkampf | n | агітація від дверей до дверей | агитация от двери к двери
+Flyer verteilen | phr | роздавати листівки | раздавать листовки
+die Wahlkampfrede | n | передвиборча промова | предвыборная речь
+der Wahlkampfauftritt | n | передвиборчий виступ | предвыборное выступление
+punkten | v | набирати очки | набирать очки
+die Umfragewerte (Pl.) | n | рейтинги | рейтинги
+in den Umfragen vorne liegen | phr | лідирувати в опитуваннях | лидировать в опросах
+die Unentschlossenen (Pl.) | n | ті, хто вагається | колеблющиеся избиратели
+der Wahlsonntag | n | неділя виборів | воскресенье выборов
+die Schmutzkampagne | n | брудна кампанія | грязная кампания
+unter die Gürtellinie gehen | phr | бити нижче пояса | бить ниже пояса
+Versprechen brechen | phr | порушувати обіцянки | нарушать обещания
+wahlmüde | adj | втомлений від виборів | уставший от выборов
+die Wahlkampfveranstaltung | n | передвиборчий захід | предвыборное мероприятие
+der Wahlkampfstand | n | агітаційний стенд | агитационный стенд
+die Wahlwerbung | n | передвиборча реклама | предвыборная реклама
+der Wahlwerbespot | n | передвиборчий ролик | предвыборный ролик
+der Kandidatencheck | n | перевірка кандидатів | проверка кандидатов
+die Wahlkampfkostenerstattung | n | відшкодування витрат на кампанію | возмещение расходов на кампанию
+
+@ 410
+# Hip-Hop & Rap auf Deutsch
+der Rapper | n | репер | рэпер
+der Hit | n | хіт | хит
+der Deutschrap | n | німецький реп | немецкий рэп
+rappen | v | читати реп | читать рэп
+der Rap-Song | n | реп-пісня | рэп-песня
+der Producer | n | продюсер, бітмейкер | продюсер, битмейкер
+der Flow | n | флоу (ритм читання) | флоу (ритм читки)
+sich reimen | v | римуватися | рифмоваться
+der Doppelreim | n | подвійна рима | двойная рифма
+die Punchline | n | панчлайн | панчлайн
+die Battle | n | батл | баттл
+der Battlerap | n | батл-реп | баттл-рэп
+der Disstrack | n | дис (трек-образа) | дисс (трек-оскорбление)
+jemanden dissen | phr | дисити когось | диссить кого-то
+der Beef zwischen Rappern | phr | конфлікт між реперами | конфликт между рэперами
+der Gangsta-Rap | n | гангста-реп | гангста-рэп
+der Straßenrap | n | вуличний реп | уличный рэп
+der Conscious Rap | n | свідомий реп | осознанный рэп
+die Lyrics (Pl.) | n | тексти пісень | тексты песен
+die Hook | n | приспів, хук | припев, хук
+das Feature | n | фіт (участь іншого виконавця) | фит (участие другого исполнителя)
+das Mixtape | n | мікстейп | микстейп
+die Chartspitze | n | перше місце в чартах | первое место в чартах
+die Streamingzahlen (Pl.) | n | кількість прослуховувань | количество прослушиваний
+gehypt werden | phr | бути на хвилі ажіотажу | быть на волне хайпа
+krass | adj | крутий, жорсткий | крутой, жёсткий
+die Bars (Pl.) | n | рядки (у репі) | строки (в рэпе)
+real sein | phr | бути справжнім | быть настоящим
+die Glaubwürdigkeit | n | достовірність, справжність | достоверность, подлинность
+aus dem Viertel kommen | phr | бути з району | быть с района
+die Jugendgefährdung | n | загроза для молоді | угроза для молодёжи
+
+@ 411
+# Selbstvermessung: Smartwatch & Fitness-Tracker
+das Herz | n | серце | сердце
+die Smartwatch | n | розумний годинник | умные часы
+der Fitness-Tracker | n | фітнес-трекер | фитнес-трекер
+das Fitnessarmband | n | фітнес-браслет | фитнес-браслет
+die Selbstvermessung | n | самовимірювання | самоизмерение
+das Quantified Self | n | рух самовимірювання | движение самоизмерения
+der Schrittzähler | n | крокомір | шагомер
+die Schritte zählen | phr | рахувати кроки | считать шаги
+das Schrittziel erreichen | phr | виконати норму кроків | выполнить норму шагов
+die zehntausend Schritte | phr | десять тисяч кроків | десять тысяч шагов
+der Ruhepuls | n | пульс у спокої | пульс в покое
+der Puls in Ruhe | phr | пульс у спокої | пульс в покое
+die Herzfrequenzvariabilität | n | варіабельність серцевого ритму | вариабельность сердечного ритма
+das Schlaftracking | n | відстеження сну | отслеживание сна
+die Tiefschlafphase | n | фаза глибокого сну | фаза глубокого сна
+der Schlafwert | n | оцінка сну | оценка сна
+die Kalorienbilanz | n | баланс калорій | баланс калорий
+verbrannte Kalorien | phr | спалені калорії | сожжённые калории
+der Stresslevel | n | рівень стресу | уровень стресса
+die Sauerstoffsättigung | n | насичення киснем | насыщение кислородом
+das EKG am Handgelenk | phr | ЕКГ на зап’ясті | ЭКГ на запястье
+die Benachrichtigung am Handgelenk | phr | сповіщення на зап’ясті | уведомление на запястье
+das Abzeichen | n | значок, нагорода (у додатку) | значок, награда (в приложении)
+die Challenge mit Freunden | phr | змагання з друзями | соревнование с друзьями
+die Bestenliste | n | таблиця лідерів | таблица лидеров
+der Akku hält zwei Tage | phr | заряду вистачає на два дні | заряда хватает на два дня
+die Gesundheitsdaten (Pl.) | n | дані про здоров’я | данные о здоровье
+die Datenweitergabe | n | передача даних | передача данных
+der Zahlenzwang | n | одержимість цифрами | одержимость цифрами
+die Vitalparameter (Pl.) | n | життєві показники | жизненные показатели
+die Datenhoheit | n | контроль над власними даними | контроль над собственными данными
+
+@ 412
+# Science-Fiction & Fantasy
+die Zukunft | n | майбутнє | будущее
+die Magie | n | магія | магия
+die Science-Fiction | n | наукова фантастика | научная фантастика
+die Fantasy | n | фентезі | фэнтези
+die Fantasywelt | n | світ фентезі | мир фэнтези
+das Fantasy-Epos | n | фентезійна епопея | фэнтезийная эпопея
+die Weltenbauerin | n | творчиня світів | создательница миров
+der Weltenbau | n | побудова світу (вигаданого) | построение мира (вымышленного)
+die Parallelwelt | n | паралельний світ | параллельный мир
+die Zeitreise | n | подорож у часі | путешествие во времени
+durch die Zeit reisen | phr | подорожувати в часі | путешествовать во времени
+das Zeitparadoxon | n | парадокс часу | временной парадокс
+der Außerirdische | n | інопланетянин | инопланетянин
+die Invasion aus dem All | phr | вторгнення з космосу | вторжение из космоса
+die Lichtgeschwindigkeit überwinden | phr | подолати швидкість світла | преодолеть скорость света
+die künstliche Intelligenz übernimmt | phr | штучний інтелект захоплює владу | искусственный интеллект захватывает власть
+die Dystopie | n | антиутопія | антиутопия
+dystopisch | adj | антиутопічний | антиутопический
+die Utopie | n | утопія | утопия
+der Überwachungsstaat | n | держава тотального стеження | государство тотальной слежки
+die Endzeit | n | кінець світу | конец света
+das postapokalyptische Szenario | phr | постапокаліптичний сценарій | постапокалиптический сценарий
+der Elf | n | ельф | эльф
+das Fabelwesen | n | казкова істота | сказочное существо
+die Prophezeiung | n | пророцтво | пророчество
+der Auserwählte | n | обраний | избранный
+das Gute gegen das Böse | phr | добро проти зла | добро против зла
+der Fantasy-Zyklus | n | фентезійний цикл | фэнтезийный цикл
+die Trilogie | n | трилогія | трилогия
+der Nerd | n | нерд, ботанік | нерд, ботаник
+die spekulative Fiktion | phr | спекулятивна фантастика | спекулятивная фантастика
+das Genre der Phantastik | phr | жанр фантастики | жанр фантастики
+
+@ 413
+# Betrug & Abzocke: Fallen im Alltag
+warnen | v | попереджати | предупреждать
+abzocken | v | обдирати, розводити на гроші | обдирать, разводить на деньги
+sich übers Ohr hauen lassen | phr | дати себе обдурити | дать себя обмануть
+der Schockanruf | n | шоковий дзвінок (шахрайський) | шоковый звонок (мошеннический)
+der falsche Polizist | phr | фальшивий поліцейський | фальшивый полицейский
+die gefälschte SMS | phr | підроблене SMS | поддельное SMS
+die Paketbenachrichtigung | n | повідомлення про посилку | уведомление о посылке
+auf einen Link klicken | phr | натиснути на посилання | нажать на ссылку
+die Zugangsdaten abfragen | phr | виманювати дані для входу | выманивать данные для входа
+der Fakeshop | n | фейковий інтернет-магазин | фейковый интернет-магазин
+Vorkasse leisten | phr | внести передоплату | внести предоплату
+das versteckte Abo | phr | прихована підписка | скрытая подписка
+die Kostenfalle im Netz | phr | пастка з платою в інтернеті | ловушка с оплатой в интернете
+die Drittanbietersperre | n | блокування сторонніх платних послуг | блокировка сторонних платных услуг
+der Haustürbetrug | n | шахрайство біля дверей | мошенничество у двери
+der falsche Handwerker | phr | фальшивий майстер | фальшивый мастер
+der Wucherpreis | n | грабіжницька ціна | грабительская цена
+die Kaffeefahrt | n | рекламна поїздка з нав’язуванням товарів | рекламная поездка с навязыванием товаров
+die unseriöse Firma | phr | несумлінна фірма | недобросовестная фирма
+unseriös | adj | несерйозний, сумнівний | несерьёзный, сомнительный
+seriös wirken | phr | справляти солідне враження | производить солидное впечатление
+das Gewinnversprechen | n | обіцянка виграшу | обещание выигрыша
+das Inkasso droht | phr | загрожують колектори | грозят коллекторы
+die Rücklastschrift | n | повернення списаних коштів | возврат списанных средств
+das Geld zurückholen | phr | повернути гроші | вернуть деньги
+Anzeige erstatten bei der Polizei | phr | подати заяву в поліцію | подать заявление в полицию
+misstrauisch werden | phr | запідозрити щось | заподозрить неладное
+die Masche durchschauen | phr | розкусити схему | раскусить схему
+der Lockvogel | n | приманка | приманка
+die Täuschungsabsicht | n | намір обдурити | умысел обмануть
+die unerlaubte Telefonwerbung | phr | незаконна телефонна реклама | незаконная телефонная реклама
+
+@ 414
+# Kinderkrankheiten & Kinderarzt
+der Kinderarzt | n | педіатр | педиатр
+die Kinderärztin | n | лікарка-педіатр | врач-педиатр (женщина)
+die Kinderarztpraxis | n | педіатричний кабінет | педиатрический кабинет
+die U-Untersuchung | n | плановий огляд дитини | плановый осмотр ребёнка
+das gelbe Heft | phr | жовта книжечка оглядів дитини | жёлтая книжка осмотров ребёнка
+das Fieberzäpfchen | n | жарознижувальна свічка | жаропонижающая свеча
+der Fiebersaft | n | жарознижувальний сироп | жаропонижающий сироп
+fiebersenkend | adj | жарознижувальний | жаропонижающий
+fieberfrei sein | phr | не мати температури | быть без температуры
+der Fieberkrampf | n | фебрильні судоми | фебрильные судороги
+der Scharlach | n | скарлатина | скарлатина
+die Hand-Fuß-Mund-Krankheit | n | хвороба «рука-нога-рот» | болезнь «рука-нога-рот»
+das Pfeiffersche Drüsenfieber | phr | інфекційний мононуклеоз | инфекционный мононуклеоз
+die Mittelohrentzündung | n | отит | отит
+der Magen-Darm-Infekt | n | кишкова інфекція | кишечная инфекция
+der Brechdurchfall | n | блювання з діареєю | рвота с поносом
+der Pseudokrupp | n | несправжній круп | ложный круп
+der Ausschlag am Bauch | phr | висип на животі | сыпь на животе
+ansteckend sein für andere Kinder | phr | бути заразним для інших дітей | быть заразным для других детей
+die Inkubationszeit | n | інкубаційний період | инкубационный период
+die Kita-Infekte (Pl.) | n | садочкові інфекції | садиковые инфекции
+ständig krank | phr | постійно хворіє | постоянно болеет
+das Immunsystem aufbauen | phr | зміцнювати імунітет | укреплять иммунитет
+der Kindernotdienst | n | невідкладна педіатрична допомога | неотложная педиатрическая помощь
+die Elternhotline | n | гаряча лінія для батьків | горячая линия для родителей
+das Attest für die Kita | phr | медична довідка для садочка | медицинская справка для садика
+kinderkrank melden | phr | взяти лікарняний по догляду за дитиною | взять больничный по уходу за ребёнком
+die Bescheinigung für den Arbeitgeber | phr | довідка для роботодавця | справка для работодателя
+das Hausmittel für Kinder | phr | домашній засіб для дітей | домашнее средство для детей
+das Infektionsschutzgesetz | n | закон про захист від інфекцій | закон о защите от инфекций
+
+@ 415
+# Kirchenaustritt & Glaube heute
+die Austrittswelle | n | хвиля виходів (з церкви) | волна выходов (из церкви)
+die Austrittszahlen (Pl.) | n | кількість виходів | число выходов
+das Standesamt für den Austritt | phr | РАЦС для оформлення виходу (з церкви) | ЗАГС для оформления выхода (из церкви)
+die Austrittsgebühr | n | збір за вихід | пошлина за выход
+das Kirchenmitglied | n | член церкви | член церкви
+die Kirchenbindung | n | зв’язок із церквою | связь с церковью
+kirchenfern | adj | далекий від церкви | далёкий от церкви
+die Entfremdung von der Kirche | phr | віддалення від церкви | отчуждение от церкви
+der Vertrauensverlust | n | втрата довіри | потеря доверия
+der Missbrauchsskandal | n | скандал через сексуальне насильство | скандал из-за сексуального насилия
+die Glaubwürdigkeit verlieren | phr | втратити довіру | потерять доверие
+die Amtskirche | n | офіційна церква | официальная церковь
+der Bischof | n | єпископ | епископ
+das Bistum | n | єпархія | епархия
+die Landeskirche | n | земельна євангелічна церква | земельная евангелическая церковь
+die Kirchengemeinde vor Ort | phr | місцева парафія | местный приход
+der Gottesdienstbesuch | n | відвідування богослужінь | посещение богослужений
+der Weihnachtschrist | n | християнин «від Різдва до Різдва» | христианин «от Рождества до Рождества»
+sonntags in die Kirche gehen | phr | ходити до церкви щонеділі | ходить в церковь по воскресеньям
+der Kirchenchor | n | церковний хор | церковный хор
+die Kirchenmusik | n | церковна музика | церковная музыка
+der kirchliche Kindergarten | phr | церковний дитсадок | церковный детский сад
+der kirchliche Arbeitgeber | phr | церковний роботодавець | церковный работодатель
+die Diakonie | n | Діаконія (євангелічна соціальна служба) | Диакония (евангелическая социальная служба)
+die Caritas | n | Карітас (католицька соціальна служба) | Каритас (католическая социальная служба)
+sich kirchlich trauen lassen | phr | вінчатися | венчаться
+kirchlich beerdigt werden | phr | бути похованим за церковним обрядом | быть похороненным по церковному обряду
+wieder eintreten | phr | повернутися до церкви | вернуться в церковь
+die Austrittserklärung | n | заява про вихід | заявление о выходе
+die Konfessionslosigkeit | n | невіросповідність, нерелігійність | внеконфессиональность, нерелигиозность
+
+@ 416
+# Studienwahl & Studienabbruch
+die Studienwahl | n | вибір спеціальності | выбор специальности
+das Studienfach | n | спеціальність, навчальна дисципліна | специальность, учебная дисциплина
+der Studienorientierungstest | n | тест на профорієнтацію (для вступу) | тест на профориентацию (для поступления)
+der Hochschulinformationstag | n | день відкритих дверей у виші | день открытых дверей в вузе
+das Schnupperstudium | n | пробне навчання | пробное обучение
+zulassungsbeschränkt | adj | з обмеженим прийомом | с ограниченным приёмом
+die Bewerbungsfrist der Uni | phr | строк подання документів до університету | срок подачи документов в университет
+die Wartesemester (Pl.) | n | семестри очікування (на вступ) | семестры ожидания (для поступления)
+das Orientierungssemester | n | орієнтаційний семестр | ориентационный семестр
+das Studium abbrechen | phr | кинути навчання | бросить учёбу
+der Studienabbruch | n | відрахування, припинення навчання | отчисление, прекращение учёбы
+der Studienabbrecher | n | студент, що кинув навчання | бросивший учёбу студент
+das Studium hinschmeißen | phr | кинути навчання (розм.) | бросить учёбу (разг.)
+den Studiengang wechseln | phr | змінити спеціальність | сменить специальность
+der Fachwechsel | n | зміна спеціальності | смена специальности
+der Hochschulwechsel | n | переведення до іншого вишу | перевод в другой вуз
+das Studium durchziehen | phr | довести навчання до кінця | довести учёбу до конца
+die Erstsemesterkrise | n | криза першокурсника | кризис первокурсника
+sich überfordert fühlen im Studium | phr | почуватися перевантаженим у навчанні | чувствовать себя перегруженным в учёбе
+die Durchfallquote | n | частка тих, хто не склав іспит | доля несдавших экзамен
+der Notendruck | n | тиск оцінок | давление оценок
+der Erwartungsdruck der Eltern | phr | тиск батьківських очікувань | давление родительских ожиданий
+das Praktikum vorher | phr | практика заздалегідь | практика заранее
+der Plan B | n | запасний план | запасной план
+die Ausbildung nach dem Abbruch | phr | професійне навчання після відрахування | профобучение после отчисления
+Anerkennung von Studienleistungen | phr | зарахування навчальних досягнень | зачёт учебных достижений
+die Leistungspunkte (Pl.) | n | кредити (навчальні) | кредиты (учебные)
+ECTS-Punkte sammeln | phr | набирати кредити ЄКТС | набирать кредиты ЕКТС
+die Exmatrikulation | n | відрахування з університету | отчисление из университета
+die Studienabbruchquote | n | частка відрахувань | доля отчислений
+
+@ 417
+# Aufklärung & Revolution von 1848
+die Revolution | n | революція | революция
+kämpfen | v | боротися | бороться
+der Aufklärer | n | просвітник | просветитель
+die Vernunft | n | розум | разум
+Sapere aude | phr | май сміливість користуватися власним розумом | имей смелость пользоваться собственным умом
+Immanuel Kant | n | Іммануїл Кант | Иммануил Кант
+Gotthold Ephraim Lessing | n | Готгольд Ефраїм Лессінг | Готхольд Эфраим Лессинг
+die Toleranz predigen | phr | проповідувати толерантність | проповедовать терпимость
+die Pressefreiheit fordern | phr | вимагати свободи преси | требовать свободы печати
+die Kleinstaaten (Pl.) | n | дрібні держави | мелкие государства
+der Fürst | n | князь | князь
+der Untertan | n | підданий | подданный
+der Vormärz | n | передберезневий період (1815–1848) | предмартовский период (1815–1848)
+das Hambacher Fest | n | Гамбахське свято | Хамбахский праздник
+die Burschenschaft | n | студентське братство | студенческое братство
+die Märzrevolution | n | Березнева революція | Мартовская революция
+die Barrikade | n | барикада | баррикада
+auf die Barrikaden gehen | phr | виходити на барикади | выходить на баррикады
+die Bürgerrechte (Pl.) | n | громадянські права | гражданские права
+die Paulskirche | n | церква Святого Павла (Франкфурт) | церковь Святого Павла (Франкфурт)
+die Paulskirchenverfassung | n | Франкфуртська конституція 1849 року | Франкфуртская конституция 1849 года
+die Abgeordneten (Pl.) | n | депутати | депутаты
+die Grundrechte des deutschen Volkes | phr | основні права німецького народу | основные права немецкого народа
+die Einheit und Freiheit | phr | єдність і свобода | единство и свобода
+Schwarz-Rot-Gold | n | чорно-червоно-золотий (прапор) | чёрно-красно-золотой (флаг)
+der Kaisertitel ablehnen | phr | відмовитися від імператорського титулу | отказаться от императорского титула
+die Gegenrevolution | n | контрреволюція | контрреволюция
+niedergeschlagen werden | phr | бути придушеним | быть подавленным
+die Achtundvierziger (Pl.) | n | учасники революції 1848 року | участники революции 1848 года
+die Auswanderung nach Amerika | phr | еміграція до Америки | эмиграция в Америку
+der Konstitutionalismus | n | конституціоналізм | конституционализм
+die Volkssouveränität | n | народний суверенітет | народный суверенитет
+
+@ 418
+# Liebeskummer
+der Ex | n | колишній | бывший
+Liebeskummer haben | phr | страждати від нещасного кохання | страдать от несчастной любви
+das gebrochene Herz | phr | розбите серце | разбитое сердце
+den Laufpass bekommen | phr | отримати відставку | получить отставку
+die Trennung verarbeiten | phr | пережити розрив | пережить расставание
+nicht loslassen können | phr | не могти відпустити | не мочь отпустить
+an jemandem hängen | phr | бути прив’язаним до когось | быть привязанным к кому-то
+die Ex-Freundin | n | колишня дівчина | бывшая девушка
+der Ex-Freund | n | колишній хлопець | бывший парень
+die Funkstille einhalten | phr | не виходити на зв’язок | не выходить на связь
+die Kontaktsperre | n | заборона на контакт | запрет на контакт
+ihn blockieren | phr | заблокувати його | заблокировать его
+entfolgen | v | відписатися | отписаться
+das Profil stalken | phr | стежити за профілем | следить за профилем
+die alten Nachrichten lesen | phr | перечитувати старі повідомлення | перечитывать старые сообщения
+die Erinnerungsstücke wegpacken | phr | сховати речі на згадку | убрать памятные вещи
+der Herzschmerz | n | сердечний біль | сердечная боль
+sich die Augen ausweinen | phr | виплакати всі очі | выплакать все глаза
+sich ablenken | v | відволікатися | отвлекаться
+das Trostpflaster | n | розрада, втіха | утешение
+die Trostschokolade | n | шоколад на розраду | шоколад для утешения
+die Schulter zum Ausweinen | phr | плече, щоб виплакатися | плечо, чтобы выплакаться
+der Frustkauf | n | покупка з горя | покупка с горя
+die Rebound-Beziehung | n | стосунки «на відскоку» | отношения «на отскоке»
+über jemanden hinwegkommen | phr | забути когось, пережити розрив | забыть кого-то, пережить расставание
+darüber hinweg sein | phr | уже пережити це | уже пережить это
+die Zeit heilt alle Wunden | phr | час лікує всі рани | время лечит все раны
+wieder Vertrauen fassen | phr | знову почати довіряти | снова начать доверять
+sich neu verlieben | phr | знову закохатися | снова влюбиться
+die Trennungsverarbeitung | n | переживання розриву | переживание расставания
+der Trennungsschmerz | n | біль розлуки | боль расставания
+
+@ 419
+# Sachsen: Dresden & Leipzig
+Sachsen | n | Саксонія | Саксония
+sächsisch | adj | саксонський | саксонский
+Sächsisch sprechen | phr | говорити саксонською говіркою | говорить на саксонском диалекте
+der Sachse | n | саксонець | саксонец
+die Landeshauptstadt Dresden | phr | столиця землі Дрезден | столица земли Дрезден
+die Frauenkirche | n | Фрауенкірхе (церква Богородиці) | Фрауэнкирхе (церковь Богородицы)
+der Zwinger | n | Цвінгер | Цвингер
+die Semperoper | n | Земпер-опера | Земпер-опера
+das Elbflorenz | n | Флоренція на Ельбі | Флоренция на Эльбе
+die Elbwiesen (Pl.) | n | луки на Ельбі | луга на Эльбе
+der Striezelmarkt | n | Штрітцельмаркт (різдвяний ярмарок) | Штрицельмаркт (рождественская ярмарка)
+der Dresdner Christstollen | phr | дрезденський різдвяний штолен | дрезденский рождественский штоллен
+die Messestadt Leipzig | phr | ярмаркове місто Лейпциг | ярмарочный город Лейпциг
+die Thomaskirche | n | церква Святого Томи | церковь Святого Фомы
+der Thomanerchor | n | хор хлопчиків церкви Святого Томи | хор мальчиков церкви Святого Фомы
+Johann Sebastian Bach | n | Йоганн Себастьян Бах | Иоганн Себастьян Бах
+die Nikolaikirche | n | церква Святого Миколая | церковь Святого Николая
+die Friedensgebete (Pl.) | n | молитви за мир | молитвы о мире
+die Montagsdemonstrationen (Pl.) | n | понеділкові демонстрації | понедельничные демонстрации
+das Völkerschlachtdenkmal | n | пам’ятник Битві народів | памятник Битве народов
+die Passage | n | пасаж | пассаж
+Auerbachs Keller | n | Ауербахів погріб | Погреб Ауэрбаха
+die Leipziger Lerche | phr | лейпцизький жайворонок (тістечко) | лейпцигский жаворонок (пирожное)
+das Erzgebirge | n | Рудні гори | Рудные горы
+der Nussknacker | n | лускунчик | щелкунчик
+die Räuchermännchen (Pl.) | n | фігурки-курильниці | фигурки-курильницы
+der Schwibbogen | n | різдвяна свічкова арка | рождественская свечная арка
+die Kaffeesachsen (Pl.) | n | саксонці-кавомани | саксонцы-кофеманы
+der Freistaat Sachsen | phr | Вільна держава Саксонія | Свободное государство Саксония
+das Barockensemble | n | барочний ансамбль | барочный ансамбль
+
+@ 420
+# Zeit messen: Uhren, Kalender & Zeitzonen
+die Zeitmessung | n | вимірювання часу | измерение времени
+die Sonnenuhr | n | сонячний годинник | солнечные часы
+die Sanduhr | n | пісочний годинник | песочные часы
+die Pendeluhr | n | годинник з маятником | часы с маятником
+die Atomuhr | n | атомний годинник | атомные часы
+die Funkuhr | n | радіокерований годинник | радиоуправляемые часы
+die Uhr geht vor | phr | годинник поспішає | часы спешат
+die Uhr geht nach | phr | годинник відстає | часы отстают
+die Uhr stellen | phr | налаштувати годинник | поставить часы
+die Uhrzeit synchronisieren | phr | синхронізувати час | синхронизировать время
+auf die Sekunde genau | phr | з точністю до секунди | с точностью до секунды
+die Ortszeit | n | місцевий час | местное время
+die mitteleuropäische Zeit | phr | центральноєвропейський час | центральноевропейское время
+die Weltzeit | n | всесвітній час | всемирное время
+die Datumsgrenze | n | лінія зміни дат | линия перемены дат
+der Jetlag nach Osten | phr | джетлаг при перельоті на схід | джетлаг при перелёте на восток
+die Uhren vorstellen | phr | перевести годинники вперед | перевести часы вперёд
+die Uhren zurückstellen | phr | перевести годинники назад | перевести часы назад
+eine Stunde Schlaf verlieren | phr | втратити годину сну | потерять час сна
+der gregorianische Kalender | phr | григоріанський календар | григорианский календарь
+der Schalttag | n | високосний день | високосный день
+der 29. Februar | n | 29 лютого | 29 февраля
+der Mondkalender | n | місячний календар | лунный календарь
+das Zeitgefühl | n | відчуття часу | чувство времени
+die Zeit vergeht wie im Flug | phr | час летить | время летит
+die Zeit zieht sich | phr | час тягнеться | время тянется
+die innere Uhr stellen | phr | налаштувати внутрішній годинник | настроить внутренние часы
+die Zeitwahrnehmung | n | сприйняття часу | восприятие времени
+die Physikalisch-Technische Bundesanstalt | phr | Федеральний фізико-технічний інститут | Федеральный физико-технический институт
+die koordinierte Weltzeit | phr | всесвітній координований час | всемирное координированное время
+
+@ 421
+# Fast Food, Lieferdienste & Convenience
+die Pizza | n | піца | пицца
+der Burger | n | бургер | бургер
+ungesund | adj | шкідливий для здоров’я | вредный для здоровья
+das Fast Food | n | фастфуд | фастфуд
+die Fast-Food-Kette | n | мережа фастфуду | сеть фастфуда
+der Drive-in | n | автокафе, драйв-ін | автокафе, драйв-ин
+das Menü mit Pommes und Cola | phr | комплексне меню з картоплею фрі та колою | комбо с картошкой фри и колой
+das Spar-Menü | n | економ-меню | эконом-меню
+der Lieferdienst | n | служба доставки | служба доставки
+die Lieferplattform | n | платформа доставки | платформа доставки
+Essen bestellen per App | phr | замовляти їжу через застосунок | заказывать еду через приложение
+der Lieferant auf dem Fahrrad | phr | кур’єр на велосипеді | курьер на велосипеде
+der Fahrradkurier | n | велокур’єр | велокурьер
+der Mindestbestellwert | n | мінімальна сума замовлення | минимальная сумма заказа
+die Liefergebühr | n | плата за доставку | плата за доставку
+das Trinkgeld für den Fahrer | phr | чайові для кур’єра | чаевые для курьера
+lauwarm ankommen | phr | приїхати ледь теплим | приехать едва тёплым
+der Lieferstreik | n | страйк кур’єрів | забастовка курьеров
+die Arbeitsbedingungen der Fahrer | phr | умови праці кур’єрів | условия труда курьеров
+die Tiefkühlpizza | n | заморожена піца | замороженная пицца
+die Fertigsoße | n | готовий соус | готовый соус
+das Convenience-Food | n | напівфабрикати, готова їжа | полуфабрикаты, готовая еда
+die Mikrowellenmahlzeit | n | страва для мікрохвильовки | блюдо для микроволновки
+der Supermarktsalat | n | салат із супермаркету | салат из супермаркета
+das Sandwich to go | phr | сендвіч з собою | сэндвич с собой
+der Snack zwischendurch | phr | перекус | перекус
+das Essen auf die Hand | phr | їжа на ходу | еда на ходу
+nebenbei essen | phr | їсти між іншим | есть между делом
+die Geschmacksverstärker in der Packung | phr | підсилювачі смаку в упаковці | усилители вкуса в упаковке
+fettig und salzig | phr | жирне й солоне | жирное и солёное
+satt aber nicht zufrieden | phr | ситий, але не задоволений | сытый, но не довольный
+die Außer-Haus-Verpflegung | n | харчування поза домом | питание вне дома
+der Nährwert | n | поживна цінність | пищевая ценность
+
+@ 422
+# Modellbau & Modelleisenbahn
+das Modell | n | модель | модель
+der Modellbau | n | моделювання (хобі) | моделизм
+der Modellbauer | n | моделіст | моделист
+der Bausatz | n | збірна модель, набір для складання | сборная модель, набор для сборки
+der Plastikbausatz | n | пластикова збірна модель | пластиковая сборная модель
+das Modellflugzeug | n | модель літака | модель самолёта
+das Schiffsmodell | n | модель корабля | модель корабля
+das Automodell | n | модель автомобіля | модель автомобиля
+die Spritzgussteile (Pl.) | n | литі деталі | литые детали
+entgraten | v | зачищати задирки | зачищать облой
+der Plastikkleber | n | клей для пластику | клей для пластика
+die Pinzette ruhig halten | phr | тримати пінцет рівно | держать пинцет ровно
+die Airbrush-Pistole | n | аерограф | аэрограф
+das Abziehbild | n | декаль, перекладна картинка | декаль, переводная картинка
+die Alterung | n | ефект старіння (на моделі) | эффект старения (на модели)
+die Modelleisenbahn | n | модель залізниці | модель железной дороги
+die Eisenbahnanlage | n | макет залізниці | макет железной дороги
+die Spurweite | n | ширина колії | ширина колеи
+die Spur H0 | n | масштаб H0 | масштаб H0
+die Spur N | n | масштаб N | масштаб N
+das Gleis verlegen | phr | прокладати колію | прокладывать путь
+die Weiche stellen | phr | перевести стрілку | перевести стрелку
+der Lokschuppen | n | локомотивне депо | локомотивное депо
+die Dampflok im Kleinformat | phr | мініатюрний паровоз | миниатюрный паровоз
+digital steuern | phr | керувати цифрово | управлять в цифровом режиме
+der Trafo | n | трансформатор | трансформатор
+die Landschaftsgestaltung | n | оформлення ландшафту | оформление ландшафта
+das Gelände aus Styropor | phr | рельєф із пінопласту | рельеф из пенопласта
+der Maßstab 1:87 | n | масштаб 1:87 | масштаб 1:87
+die Detailtreue | n | точність деталей | точность деталей
+
+@ 423
+# Pferde & Reiten
+reiten | v | їздити верхи | ездить верхом
+die Reitstunde | n | урок верхової їзди | урок верховой езды
+der Reitlehrer | n | інструктор з верхової їзди | инструктор по верховой езде
+die Reitschule | n | школа верхової їзди | школа верховой езды
+der Reitstall | n | кінна стайня | конюшня
+das Schulpferd | n | навчальний кінь | учебная лошадь
+die Reitbeteiligung | n | спільне утримання коня (на паях) | совместное содержание лошади (на паях)
+das eigene Pferd | phr | власний кінь | собственная лошадь
+die Box | n | денник | денник
+die Koppel | n | левада, загін | левада, загон
+der Auslauf | n | вигул, вигін | выгул
+ausmisten im Stall | phr | прибирати гній у стайні | убирать навоз в конюшне
+striegeln | v | чистити скребницею | чистить скребницей
+die Hufe auskratzen | phr | чистити копита | чистить копыта
+der Hufschmied | n | коваль (для коней) | кузнец (для лошадей)
+das Zaumzeug | n | вуздечка | уздечка
+die Zügel (Pl.) | n | поводи | поводья
+die Steigbügel (Pl.) | n | стремена | стремена
+im Schritt | phr | кроком | шагом
+traben | v | бігти риссю | бежать рысью
+der Trab | n | рись | рысь
+galoppieren | v | скакати галопом | скакать галопом
+der Galopp | n | галоп | галоп
+das Pferd scheut | phr | кінь лякається | лошадь пугается
+durchgehen | v | понести (про коня) | понести (о лошади)
+vom Pferd fallen | phr | впасти з коня | упасть с лошади
+wieder aufsteigen | phr | знову сісти в сідло | снова сесть в седло
+der Reithelm | n | шолом для верхової їзди | шлем для верховой езды
+die Reitstiefel (Pl.) | n | чоботи для верхової їзди | сапоги для верховой езды
+die Pferdehaltung | n | утримання коней | содержание лошадей
+die Pensionspferdehaltung | n | утримання коня на постої | содержание лошади на постое
+
+@ 424
+# Bäcker, Metzger & Käserei: Lebensmittelhandwerk
+der Bäcker | n | пекар | пекарь
+der Metzger | n | м’ясник | мясник
+der Backofen voller Brote | phr | піч, повна хліба | печь, полная хлеба
+der Sauerteigansatz | n | закваска | закваска
+die Teigruhe | n | вистоювання тіста | расстойка теста
+der Brotlaib | n | хлібина, буханець | буханка, каравай
+die Brötchen für den Morgen | phr | булочки на ранок | булочки к утру
+die Handwerksbäckerei | n | ремісницька пекарня | ремесленная пекарня
+das Backhandwerk | n | пекарське ремесло | пекарское ремесло
+die Backkette | n | мережа пекарень | сеть пекарен
+die Aufbackware | n | випічка для допікання | выпечка для допекания
+der Backshop | n | міні-пекарня (в магазині) | мини-пекарня (в магазине)
+die Metzgerei | n | м’ясна крамниця | мясная лавка
+die Fleischerei | n | м’ясна крамниця | мясная лавка
+der Fleischermeister | n | майстер-м’ясник | мастер-мясник
+die Fleischtheke | n | м’ясний прилавок | мясной прилавок
+die Hausschlachtung | n | домашній забій худоби | домашний забой скота
+aus eigener Schlachtung | phr | власного забою | собственного забоя
+die Wurstküche | n | ковбасний цех | колбасный цех
+die Hofkäserei | n | фермерська сироварня | фермерская сыроварня
+der Käser | n | сировар | сыровар
+die Rohmilch | n | сире (непастеризоване) молоко | сырое (непастеризованное) молоко
+das Lab | n | сичуг, сичужний фермент | сычуг, сычужный фермент
+die Käselaibe (Pl.) | n | головки сиру | головки сыра
+der Reifekeller | n | льох для визрівання | погреб для созревания
+reifen lassen | phr | давати визріти | давать созреть
+die Reifezeit | n | час визрівання | время созревания
+das Handwerk stirbt aus | phr | ремесло вимирає | ремесло вымирает
+der Nachwuchsmangel im Lebensmittelhandwerk | phr | брак молодих кадрів у харчовому ремеслі | нехватка молодых кадров в пищевом ремесле
+die Ladenschließung | n | закриття крамниці | закрытие магазина
+die Lebensmittelhygiene | n | гігієна харчових продуктів | гигиена пищевых продуктов
+das Lebensmittelhandwerk | n | харчове ремесло | пищевое ремесло
+
+@ 425
+# Projektmanagement & Deadlines
+das Projektmanagement | n | управління проєктами | управление проектами
+die Projektleiterin | n | керівниця проєкту | руководитель проекта (женщина)
+der Projektleiter | n | керівник проєкту | руководитель проекта
+das Kick-off-Meeting | n | стартова нарада | стартовое совещание
+der Projektauftrag | n | завдання на проєкт | задание на проект
+der Projektplan | n | план проєкту | план проекта
+die Projektphase | n | етап проєкту | этап проекта
+die Deadline einhalten | phr | дотриматися дедлайну | уложиться в дедлайн
+die Deadline reißen | phr | зірвати дедлайн | сорвать дедлайн
+der kritische Pfad | phr | критичний шлях | критический путь
+die Abhängigkeiten (Pl.) | n | залежності | зависимости
+die Ressourcenplanung | n | планування ресурсів | планирование ресурсов
+die Zuständigkeiten klären | phr | розподілити обов’язки | распределить обязанности
+der Statusbericht | n | звіт про стан справ | отчёт о статусе
+das Status-Meeting | n | нарада щодо статусу | совещание по статусу
+auf dem Laufenden halten | phr | тримати в курсі | держать в курсе
+der Projektstand | n | стан проєкту | состояние проекта
+im Verzug sein | phr | запізнюватися, мати відставання | опаздывать, иметь отставание
+hinter dem Zeitplan liegen | phr | відставати від графіка | отставать от графика
+aufholen müssen | phr | мусити надолужувати | быть вынужденным наверстать
+eskalieren an den Chef | phr | передати проблему начальникові | передать проблему начальнику
+agil arbeiten | phr | працювати за гнучкою методикою | работать по гибкой методологии
+der Sprint | n | спринт | спринт
+das Scrum-Team | n | скрам-команда | скрам-команда
+das Lessons Learned | n | висновки з досвіду | извлечённые уроки
+der Projektabschluss | n | завершення проєкту | завершение проекта
+abnehmen lassen | phr | здати на приймання | сдать на приёмку
+die Feuerwehrübung | n | аврал | аврал
+der Projektstrukturplan | n | ієрархічна структура робіт | иерархическая структура работ
+die Ressourcenallokation | n | розподіл ресурсів | распределение ресурсов
+
+@ 426
+# Gentrifizierung & Mietenpolitik
+angesagt werden | phr | ставати модним | становиться модным
+die Aufwertung des Viertels | phr | облагородження району | облагораживание района
+der Mietanstieg | n | зростання орендної плати | рост арендной платы
+die Mietexplosion | n | різке зростання оренди | резкий рост аренды
+verdrängt werden | phr | бути витісненим | быть вытесненным
+die alteingesessenen Mieter | phr | давні мешканці-орендарі | старожилы-арендаторы
+die Modernisierungsumlage | n | надбавка до оренди за модернізацію | надбавка к аренде за модернизацию
+rausmodernisiert werden | phr | бути витісненим через модернізацію | быть вытесненным через модернизацию
+die Umwandlung in Eigentumswohnungen | phr | перетворення на квартири у власність | превращение в квартиры в собственность
+die Eigenbedarfskündigung | n | розірвання оренди через власні потреби власника | расторжение аренды из-за собственных нужд владельца
+die Spekulation mit Wohnraum | phr | спекуляція житлом | спекуляция жильём
+der Leerstand als Spekulation | phr | спекулятивний простій житла | спекулятивный простой жилья
+das Vorkaufsrecht der Stadt | phr | переважне право купівлі для міста | преимущественное право покупки для города
+das Milieuschutzgebiet | n | район зі захистом соціального складу | район с защитой социального состава
+der soziale Wohnungsbau | phr | соціальне житло | социальное жильё
+der Wohnberechtigungsschein | n | довідка на право соціального житла | справка на право социального жилья
+bezahlbarer Wohnraum | phr | доступне житло | доступное жильё
+die Mieterinitiative | n | ініціатива орендарів | инициатива арендаторов
+die Mieterdemo | n | демонстрація орендарів | демонстрация арендаторов
+Recht auf Stadt | phr | право на місто | право на город
+der Hipster | n | гіпстер | хипстер
+das Latte-macchiato-Viertel | n | район «лате-макіато» (модний) | район «латте-макиато» (модный)
+die Eckkneipe verschwindet | phr | пивна на розі зникає | пивная на углу исчезает
+der Späti macht zu | phr | нічний магазинчик закривається | ночной магазинчик закрывается
+der Zuzug junger Leute | phr | приплив молоді | приток молодёжи
+die Ferienwohnungen im Kiez | phr | квартири для туристів у кварталі | квартиры для туристов в квартале
+die Durchmischung | n | соціальна змішаність | социальная смешанность
+die Nachbarschaft verändert sich | phr | район змінюється | район меняется
+die Zweckentfremdung von Wohnraum | phr | нецільове використання житла | нецелевое использование жилья
+die Mietpreisüberhöhung | n | завищення орендної плати | завышение арендной платы
+
+@ 427
+# Zivilcourage & Notwehr
+die Gewalt | n | насильство | насилие
+Zivilcourage zeigen | phr | проявити громадянську мужність | проявить гражданское мужество
+nicht wegschauen | phr | не відводити погляду, не бути байдужим | не отводить глаза, не быть равнодушным
+einschreiten | v | втрутитися | вмешаться
+dazwischengehen | v | втрутитися (в бійку), розборонити | вмешаться (в драку), разнять
+die Situation entschärfen | phr | розрядити ситуацію | разрядить ситуацию
+deeskalieren | v | знижувати напругу | снижать напряжение
+andere Fahrgäste ansprechen | phr | звернутися до інших пасажирів | обратиться к другим пассажирам
+den Notruf wählen | phr | набрати номер екстреної служби | набрать номер экстренной службы
+der Bystander-Effekt | n | ефект свідка | эффект свидетеля
+der Zuschauereffekt | n | ефект спостерігача | эффект постороннего
+Das geht mich nichts an | phr | це мене не стосується | это меня не касается
+die Hemmschwelle zum Eingreifen | phr | внутрішній бар’єр перед втручанням | внутренний барьер перед вмешательством
+die unterlassene Hilfeleistung | phr | ненадання допомоги | неоказание помощи
+sich strafbar machen | phr | вчинити кримінально каране діяння | совершить уголовно наказуемое деяние
+die Notwehr | n | самооборона, необхідна оборона | самооборона, необходимая оборона
+in Notwehr handeln | phr | діяти в стані самооборони | действовать в состоянии самообороны
+sich wehren dürfen | phr | мати право захищатися | иметь право защищаться
+die Notwehrüberschreitung | n | перевищення меж самооборони | превышение пределов самообороны
+das Pfefferspray | n | перцевий балончик | перцовый баллончик
+der Selbstverteidigungskurs | n | курс самооборони | курс самообороны
+angepöbelt werden | phr | зазнати хамства, зачіпок | подвергнуться хамству, приставаниям
+die Pöbelei | n | хамство, зачіпки | хамство, приставания
+der Übergriff | n | напад, посягання | нападение, посягательство
+belästigt werden | phr | зазнавати домагань | подвергаться приставаниям
+dem Opfer beistehen | phr | підтримати потерпілого | поддержать пострадавшего
+sich um das Opfer kümmern | phr | подбати про потерпілого | позаботиться о пострадавшем
+die Aussage machen | phr | давати показання | давать показания
+der Preis für Zivilcourage | phr | премія за громадянську мужність | премия за гражданское мужество
+die Hilfeleistungspflicht | n | обов’язок надати допомогу | обязанность оказать помощь
+der rechtfertigende Notstand | phr | крайня необхідність | крайняя необходимость
+
+@ 428
+# Generationenkonflikt: Boomer bis Gen Z
+die Babyboomer (Pl.) | n | бебі-бумери | бэби-бумеры
+der Boomer | n | бумер | бумер
+Okay Boomer | phr | окей, бумер | окей, бумер
+die Generation X | n | покоління X | поколение X
+die Millennials (Pl.) | n | міленіали | миллениалы
+die Generation Y | n | покоління Y | поколение Y
+die Gen Z | n | покоління Z | поколение Z
+die Zoomer (Pl.) | n | зумери | зумеры
+die Generation Alpha | n | покоління Альфа | поколение Альфа
+der Generationenvergleich | n | порівняння поколінь | сравнение поколений
+das Klischee über Junge | phr | кліше про молодь | клише о молодёжи
+die Jugend von heute | phr | сучасна молодь | нынешняя молодёжь
+Früher war alles besser | phr | раніше все було краще | раньше всё было лучше
+zu unserer Zeit | phr | у наш час | в наше время
+die Arbeitsmoral | n | трудова етика | трудовая этика
+die Work-Life-Balance einfordern | phr | вимагати балансу між роботою та життям | требовать баланса работы и жизни
+der Jobhopper | n | той, хто часто змінює роботу | тот, кто часто меняет работу
+die Loyalität zur Firma | phr | відданість фірмі | преданность фирме
+die Leistungsbereitschaft | n | готовність викладатися | готовность выкладываться
+verweichlicht | adj | розніжений | изнеженный
+die Schneeflocke | n | сніжинка (про вразливу людину) | снежинка (о ранимом человеке)
+die Anspruchshaltung | n | завищені вимоги, споживацьке ставлення | завышенные требования, потребительское отношение
+die Generationengerechtigkeit | n | справедливість між поколіннями | справедливость между поколениями
+die Last für die Jungen | phr | тягар для молоді | бремя для молодёжи
+über die Verhältnisse gelebt haben | phr | жити не за статками | жить не по средствам
+das Eigenheim war noch bezahlbar | phr | власний дім ще був доступним | собственный дом ещё был доступен
+die Klimakrise erben | phr | успадкувати кліматичну кризу | унаследовать климатический кризис
+die letzte Generation | phr | останнє покоління | последнее поколение
+die Generationenforschung | n | дослідження поколінь | исследование поколений
+die intergenerationelle Gerechtigkeit | phr | міжпоколінна справедливість | межпоколенческая справедливость
+
+@ 429
+# Fahrrad als Verkehrsmittel: Lastenrad & Radwege
+das E-Lastenrad | n | вантажний електровелосипед | грузовой электровелосипед
+die Lastenradprämie | n | субсидія на вантажний велосипед | субсидия на грузовой велосипед
+der Kindersitz auf dem Gepäckträger | phr | дитяче крісло на багажнику | детское кресло на багажнике
+der Fahrradanhänger | n | велопричіп | велоприцеп
+das Dienstrad | n | службовий велосипед | служебный велосипед
+das Jobrad | n | велосипед від роботодавця | велосипед от работодателя
+das Pendeln mit dem Rad | phr | поїздки на роботу велосипедом | поездки на работу на велосипеде
+der Schutzstreifen | n | велосмуга (розмічена на проїжджій частині) | велополоса (размеченная на проезжей части)
+der geschützte Radweg | phr | відокремлена велодоріжка | обособленная велодорожка
+die Protected Bike Lane | n | захищена велосмуга | защищённая велополоса
+die Fahrradstraße | n | велосипедна вулиця | велосипедная улица
+der Radschnellweg | n | велошвидкісна траса | велоскоростная трасса
+die grüne Welle für Radfahrer | phr | зелена хвиля для велосипедистів | зелёная волна для велосипедистов
+die Fahrradinfrastruktur | n | велоінфраструктура | велоинфраструктура
+die Lücke im Radnetz | phr | розрив у мережі велодоріжок | разрыв в сети велодорожек
+der Radweg endet plötzlich | phr | велодоріжка раптово закінчується | велодорожка внезапно заканчивается
+zugeparkt werden | phr | бути заставленим машинами | быть заставленным машинами
+der Falschparker auf dem Radweg | phr | порушник паркування на велодоріжці | нарушитель парковки на велодорожке
+die Dooring-Gefahr | n | небезпека відчинених дверей авто | опасность открывающихся дверей авто
+der Mindestabstand beim Überholen | phr | мінімальна відстань під час обгону | минимальный интервал при обгоне
+der Rechtsabbieger | n | автомобіль, що повертає праворуч | автомобиль, поворачивающий направо
+die Kampfradler (Pl.) | n | агресивні велосипедисти | агрессивные велосипедисты
+auf dem Gehweg fahren | phr | їздити тротуаром | ездить по тротуару
+die Regenhose | n | дощові штани | непромокаемые штаны
+bei jedem Wetter fahren | phr | їздити за будь-якої погоди | ездить в любую погоду
+der Winterdienst auf Radwegen | phr | зимове прибирання велодоріжок | зимняя уборка велодорожек
+die Fahrradstadt | n | велосипедне місто | велосипедный город
+Kopenhagen als Vorbild | phr | Копенгаген як приклад | Копенгаген как пример
+die Radverkehrsförderung | n | підтримка велоруху | поддержка велодвижения
+der Radverkehrsanteil | n | частка велоруху | доля велодвижения
+
+@ 430
+# Geschenke: aussuchen, verpacken & umtauschen
+das Geschenkpapier | n | подарунковий папір | подарочная бумага
+die Geschenkverpackung | n | подарункова упаковка | подарочная упаковка
+als Geschenk einpacken lassen | phr | попросити запакувати як подарунок | попросить упаковать как подарок
+das Geschenkband | n | подарункова стрічка | подарочная лента
+die Geschenktüte | n | подарунковий пакет | подарочный пакет
+die Glückwunschkarte schreiben | phr | підписати вітальну листівку | подписать поздравительную открытку
+die Geschenkidee | n | ідея подарунка | идея подарка
+ins Schwarze treffen | phr | влучити в яблучко | попасть в точку
+danebenliegen mit dem Geschenk | phr | не вгадати з подарунком | не угадать с подарком
+die Wunschliste teilen | phr | поділитися списком бажань | поделиться списком желаний
+der Schrottwichtel | n | обмін непотрібними подарунками | обмен ненужными подарками
+das Erlebnisgeschenk | n | подарунок-враження | подарок-впечатление
+der Gutschein als Notlösung | phr | сертифікат як вихід із ситуації | сертификат как выход из положения
+Geld schenken | phr | дарувати гроші | дарить деньги
+das Geldgeschenk kreativ verpacken | phr | креативно запакувати гроші в подарунок | креативно упаковать деньги в подарок
+die Kleinigkeit | n | дрібничка | мелочь, безделушка
+eine Aufmerksamkeit | phr | маленький знак уваги | небольшой знак внимания
+selbst gemacht schenken | phr | дарувати зроблене власноруч | дарить сделанное своими руками
+sich die Mühe machen | phr | докласти зусиль | постараться
+der Geschenkbeleg | n | подарунковий чек | подарочный чек
+der Kassenbon für den Umtausch | phr | касовий чек для обміну | кассовый чек для обмена
+weiterverschenken | v | передарувати | передарить
+das Verlegenheitsgeschenk | n | подарунок аби щось подарувати | подарок для галочки
+Das wäre doch nicht nötig gewesen! | phr | ну що ви, не треба було! | ну что вы, не стоило!
+so tun | phr | удавати | делать вид
+als ob man sich freut | phr | ніби радієш | будто радуешься
+die gespielte Freude | phr | удавана радість | показная радость
+der Geschenkestress | n | стрес через подарунки | стресс из-за подарков
+der Warengutschein | n | подарунковий сертифікат | подарочный сертификат
+
+@ 431
+# Mediennutzung von Kindern
+die Mediennutzung | n | користування медіа | использование медиа
+die Medienzeit | n | час із гаджетами | время с гаджетами
+die Bildschirmzeit begrenzen | phr | обмежувати час біля екрана | ограничивать экранное время
+das Zeitkonto | n | ліміт часу (на гаджети) | лимит времени (на гаджеты)
+das erste Smartphone | phr | перший смартфон | первый смартфон
+das Kinderhandy | n | дитячий телефон | детский телефон
+die Kindersicherung | n | батьківський контроль | родительский контроль
+die Jugendschutz-App | n | застосунок батьківського контролю | приложение родительского контроля
+die Kinderschutzeinstellungen (Pl.) | n | налаштування захисту дітей | настройки защиты детей
+die Altersbeschränkung beachten | phr | зважати на вікові обмеження | учитывать возрастные ограничения
+die Altersfreigabe prüfen | phr | перевіряти вікову категорію | проверять возрастной рейтинг
+der Mediennutzungsvertrag | n | договір про користування гаджетами | договор об использовании гаджетов
+handyfreie Zeiten | phr | час без телефона | время без телефона
+das Handy abgeben vor dem Schlafen | phr | віддавати телефон перед сном | сдавать телефон перед сном
+das Handyverbot am Esstisch | phr | заборона телефонів за столом | запрет телефонов за столом
+das Daddeln | n | гра в ігри (на телефоні), залипання | игра в игры (на телефоне), залипание
+am Handy hängen | phr | не випускати телефон з рук | не выпускать телефон из рук
+nicht davon loskommen | phr | не могти відірватися | не мочь оторваться
+die Medienkompetenz fördern | phr | розвивати медіаграмотність | развивать медиаграмотность
+der Kinderkanal | n | дитячий телеканал | детский телеканал
+die Kinder-Mediathek | n | дитяча медіатека | детская медиатека
+das Erklärvideo für Kinder | phr | пояснювальне відео для дітей | обучающее видео для детей
+die verstörenden Inhalte | phr | контент, що травмує | травмирующий контент
+ungeeignete Inhalte | phr | неприйнятний контент | неподходящий контент
+der Klassenchat am Abend | phr | вечірній чат класу | вечерний чат класса
+der Gruppendruck in der Klasse | phr | тиск однокласників | давление одноклассников
+Alle anderen dürfen das! | phr | а всім іншим можна! | а всем остальным можно!
+das Vorbild der Eltern | phr | приклад батьків | пример родителей
+der Kinder- und Jugendmedienschutz | phr | захист дітей і молоді в медіа | защита детей и молодёжи в медиа
+die Mediensozialisation | n | медіасоціалізація | медиасоциализация
+
+@ 432
+# Familienrituale & Traditionen
+immer | adv | завжди | всегда
+das Familienritual | n | сімейний ритуал | семейный ритуал
+die Familientradition | n | сімейна традиція | семейная традиция
+das Ritual pflegen | phr | дотримуватися ритуалу | соблюдать ритуал
+das Sonntagsessen | n | недільний обід | воскресный обед
+der Sonntagsspaziergang | n | недільна прогулянка | воскресная прогулка
+das Kaffeetrinken am Nachmittag | phr | пообідня кава | послеобеденный кофе
+der Familienabend | n | сімейний вечір | семейный вечер
+der Filmabend | n | вечір кіно | киновечер
+das Gutenachtritual | n | ритуал перед сном | ритуал перед сном
+das Vorlesen vor dem Schlafen | phr | читання вголос перед сном | чтение вслух перед сном
+das Geburtstagsritual | n | ритуал на день народження | ритуал на день рождения
+das Geburtstagslied | n | пісня на день народження | песня на день рождения
+der Geburtstagstisch | n | стіл із подарунками до дня народження | стол с подарками ко дню рождения
+der Heiligabend nach Plan | phr | Святвечір за звичним сценарієм | Сочельник по привычному сценарию
+das Rezept von Oma | phr | бабусин рецепт | бабушкин рецепт
+das Lieblingsgericht der Kindheit | phr | улюблена страва дитинства | любимое блюдо детства
+der Familienwitz | n | сімейний жарт | семейная шутка
+die Insiderwitze (Pl.) | n | жарти для своїх | шутки для своих
+das Familiensprichwort | n | сімейна приказка | семейная поговорка
+die Familienfeier als Pflicht | phr | сімейне свято як обов’язок | семейный праздник как обязанность
+weitergeben an die Kinder | phr | передавати дітям | передавать детям
+von Generation zu Generation | phr | з покоління в покоління | из поколения в поколение
+das Erbe der Familie | phr | родинна спадщина | семейное наследие
+die Zusammengehörigkeit | n | єдність, згуртованість | единство, сплочённость
+das Wir-Gefühl der Familie | phr | почуття родинної єдності | чувство семейного единства
+eigene Traditionen gründen | phr | започаткувати власні традиції | завести собственные традиции
+die Traditionen des Partners | phr | традиції партнера | традиции партнёра
+die Schwiegerfamilie | n | родина чоловіка або дружини | семья мужа или жены
+die Familienkultur | n | сімейна культура | семейная культура
+die Brauchtumspflege | n | збереження звичаїв | сохранение обычаев
+
+@ 433
+# Fliegen & Klima: Flugscham
+schlecht | adj | поганий | плохой
+das Flugschämen | n | сором за перельоти | стыд за перелёты
+der Flugverzicht | n | відмова від перельотів | отказ от перелётов
+aufs Fliegen verzichten | phr | відмовитися від перельотів | отказаться от перелётов
+der Kurzstreckenflug | n | ближньомагістральний рейс | ближнемагистральный рейс
+der Inlandsflug | n | внутрішній рейс | внутренний рейс
+die Langstrecke | n | далекий переліт | дальний перелёт
+der Billigflieger | n | лоукостер | лоукостер
+das Billigticket | n | дешевий квиток | дешёвый билет
+der Kampfpreis | n | демпінгова ціна | демпинговая цена
+der Kerosinverbrauch | n | витрата гасу | расход керосина
+das Kerosin | n | авіаційний гас | авиакеросин
+die Kerosinsteuer | n | податок на авіапаливо | налог на авиатопливо
+die Ticketsteuer | n | податок на квитки | налог на билеты
+die Kondensstreifen (Pl.) | n | інверсійні сліди | инверсионные следы
+die Klimawirkung in großer Höhe | phr | вплив на клімат на великій висоті | влияние на климат на большой высоте
+die CO₂-Kompensation beim Flug | phr | компенсація викидів CO₂ за переліт | компенсация выбросов CO₂ за перелёт
+kompensieren lassen | phr | компенсувати (викиди) | компенсировать (выбросы)
+das nachhaltige Flugbenzin | phr | екологічне авіапаливо | экологичное авиатопливо
+das klimaneutrale Fliegen | phr | кліматично нейтральні польоти | климатически нейтральные полёты
+das Greenwashing der Airlines | phr | грінвошинг авіакомпаній | гринвошинг авиакомпаний
+umsteigen auf die Bahn | phr | пересісти на потяг | пересесть на поезд
+die Zugscham | n | сором за поїздки потягом | стыд за поездки на поезде
+der Zugstolz | n | гордість за поїздки потягом | гордость за поездки на поезде
+die Bahn statt Flieger | phr | потяг замість літака | поезд вместо самолёта
+die Vielfliegerei | n | часті перельоти | частые перелёты
+das Vielfliegerprogramm | n | програма для частих пасажирів | программа для часто летающих
+der Fernreisende | n | мандрівник у далекі країни | путешественник в дальние страны
+der Wochenendtrip nach Barcelona | phr | поїздка до Барселони на вихідні | поездка в Барселону на выходные
+der Emissionshandel im Luftverkehr | phr | торгівля квотами на викиди в авіації | торговля квотами на выбросы в авиации
+die Luftverkehrsteuer | n | податок на авіаперевезення | налог на авиаперевозки
+
+@ 434
+# Politisches Engagement junger Menschen
+politisch aktiv sein | phr | бути політично активним | быть политически активным
+das Engagement junger Leute | phr | громадська активність молоді | общественная активность молодёжи
+sich politisch engagieren | phr | займатися політикою, брати участь у політиці | заниматься политикой, участвовать в политике
+die Jugendorganisation einer Partei | phr | молодіжна організація партії | молодёжная организация партии
+die Parteijugend | n | партійна молодь | партийная молодёжь
+in eine Partei eintreten | phr | вступити до партії | вступить в партию
+das Parteimitglied | n | член партії | член партии
+die Schülervertretung | n | учнівське самоврядування | ученическое самоуправление
+der Schulsprecher | n | голова учнівського самоврядування | председатель ученического совета
+die Schülerzeitung | n | шкільна газета | школьная газета
+das Jugendparlament | n | молодіжний парламент | молодёжный парламент
+der Jugendgemeinderat | n | молодіжна рада громади | молодёжный совет общины
+das Wahlrecht ab 16 | phr | право голосу з 16 років | право голоса с 16 лет
+die Juniorwahl | n | навчальні вибори для школярів | учебные выборы для школьников
+die Wahlbeteiligung der Jungen | phr | явка молоді на вибори | явка молодёжи на выборы
+politikverdrossen | adj | розчарований у політиці | разочарованный в политике
+die Politikverdrossenheit | n | розчарування в політиці | разочарование в политике
+sich nicht ernst genommen fühlen | phr | почуватися несерйозно сприйнятим | чувствовать, что тебя не воспринимают всерьёз
+nichts ändern zu können | phr | нічого не могти змінити | ничего не мочь изменить
+die Petition starten | phr | започаткувати петицію | запустить петицию
+der Schulstreik | n | шкільний страйк | школьная забастовка
+der politische Influencer | phr | політичний інфлюенсер | политический инфлюенсер
+die Instagram-Kachel | n | картка-допис в Інстаграмі | карточка-пост в Инстаграме
+der politische TikTok-Kanal | phr | політичний канал у ТікТоці | политический канал в ТикТоке
+der Diskussionsabend | n | вечір дискусій | дискуссионный вечер
+das Planspiel | n | рольова гра-симуляція | ролевая игра-симуляция
+die politische Bildung | phr | політична освіта | политическое образование
+die Beteiligung von Jugendlichen | phr | залучення молоді | участие молодёжи
+die Partizipation | n | участь | участие
+die Jugendbeteiligung | n | участь молоді | участие молодёжи
+
+@ 435
+# Jazz & Improvisation
+der Jazz | n | джаз | джаз
+der Musiker | n | музикант | музыкант
+improvisieren | v | імпровізувати | импровизировать
+die Improvisation | n | імпровізація | импровизация
+ein Solo spielen | phr | грати соло | играть соло
+die Jamsession | n | джем-сейшн | джем-сейшн
+jammen | v | джемувати, імпровізувати разом | джемовать, импровизировать вместе
+der Jazzclub | n | джаз-клуб | джаз-клуб
+das Jazzfestival | n | джазовий фестиваль | джазовый фестиваль
+die Bigband | n | біг-бенд | биг-бэнд
+das Trio | n | тріо | трио
+das Quartett | n | квартет | квартет
+der Saxofonist | n | саксофоніст | саксофонист
+das Saxofon | n | саксофон | саксофон
+der Kontrabass | n | контрабас | контрабас
+der Groove | n | грув | грув
+grooven | v | грувити, качати (про музику) | грувить, качать (о музыке)
+der Swing | n | свінг | свинг
+swingen | v | свінгувати | свинговать
+der Blues | n | блюз | блюз
+die Blue Note | n | блюзова нота | блюзовая нота
+die Synkope | n | синкопа | синкопа
+der Rhythmus im Blut | phr | ритм у крові | ритм в крови
+das Gespür für den Moment | phr | чуття моменту | чувство момента
+aufeinander hören | phr | слухати одне одного | слушать друг друга
+frei spielen | phr | грати вільно | играть свободно
+die Standards (Pl.) | n | джазові стандарти | джазовые стандарты
+das Thema variieren | phr | варіювати тему | варьировать тему
+der Free Jazz | n | фрі-джаз | фри-джаз
+schräg klingen | phr | звучати дивно, фальшиво | звучать странно, фальшиво
+die Harmoniefolge | n | гармонічна послідовність | гармоническая последовательность
+die Akkordstruktur | n | акордова структура | аккордовая структура
+
+@ 436
+# Online-Bewertungen & Reputation
+gut | adj | добрий | хороший
+die Online-Bewertung | n | онлайн-відгук, онлайн-оцінка | онлайн-отзыв, онлайн-оценка
+die Sternebewertung | n | оцінка зірками | оценка звёздами
+fünf Sterne geben | phr | поставити п’ять зірок | поставить пять звёзд
+einen Stern abziehen | phr | зняти одну зірку | снять одну звезду
+die Durchschnittsbewertung | n | середня оцінка | средняя оценка
+das Bewertungsportal | n | сайт відгуків | сайт отзывов
+der Erfahrungsbericht | n | відгук з досвіду | отзыв из опыта
+eine Bewertung hinterlassen | phr | залишити відгук | оставить отзыв
+die Kundenrezension | n | відгук покупця | отзыв покупателя
+die Verbrauchermeinung | n | думка споживача | мнение потребителя
+die schlechte Bewertung | phr | поганий відгук | плохой отзыв
+der Verriss | n | розгромний відгук | разгромный отзыв
+die Ein-Stern-Bewertung | n | оцінка в одну зірку | оценка в одну звезду
+die gekaufte Bewertung | phr | куплений відгук | купленный отзыв
+die Fake-Bewertung | n | фейковий відгук | фейковый отзыв
+die Bewertungsfarm | n | ферма відгуків | ферма отзывов
+unechte Rezensionen erkennen | phr | розпізнавати фальшиві відгуки | распознавать фальшивые отзывы
+auffällig viele Fünf-Sterne-Bewertungen | phr | підозріло багато п’ятизіркових відгуків | подозрительно много пятизвёздочных отзывов
+der Bewertungsdurchschnitt | n | середній рейтинг | средний рейтинг
+auf Bewertungen achten | phr | зважати на відгуки | обращать внимание на отзывы
+sich von Bewertungen leiten lassen | phr | орієнтуватися на відгуки | ориентироваться на отзывы
+die Antwort des Inhabers | phr | відповідь власника | ответ владельца
+öffentlich antworten | phr | відповісти публічно | ответить публично
+die Kritik sachlich beantworten | phr | відповісти на критику по суті | ответить на критику по существу
+die Bewertung löschen lassen | phr | домогтися видалення відгуку | добиться удаления отзыва
+die Rufschädigung | n | шкода репутації | ущерб репутации
+der gute Ruf | phr | добра репутація | хорошая репутация
+der Ruf ist ruiniert | phr | репутацію зруйновано | репутация разрушена
+die Tatsachenbehauptung | n | твердження про факт | утверждение о факте
+
+@ 437
+# Biografien & Memoiren
+die Biografie | n | біографія | биография
+der Biograf | n | біограф | биограф
+die Autobiografie | n | автобіографія | автобиография
+autobiografisch | adj | автобіографічний | автобиографический
+die Lebenserinnerungen (Pl.) | n | спогади, мемуари | воспоминания, мемуары
+der Lebenslauf eines Stars | phr | життєпис зірки | жизнеописание звезды
+die Promi-Biografie | n | біографія знаменитості | биография знаменитости
+der Ghostwriter | n | гострайтер, автор-привид | гострайтер, автор-невидимка
+das Enthüllungsbuch | n | викривальна книжка | разоблачительная книга
+auspacken über | phr | розповісти всю правду про | выложить всю правду о
+die Abrechnung mit | phr | зведення рахунків із | сведение счётов с
+das Bekenntnis | n | зізнання, сповідь | признание, исповедь
+offen über etwas schreiben | phr | відверто писати про щось | откровенно писать о чём-то
+die schonungslose Offenheit | phr | нещадна відвертість | беспощадная откровенность
+die Erinnerung trügt | phr | пам’ять підводить | память обманывает
+im Rückblick | phr | озираючись назад | оглядываясь назад
+die Wendepunkte im Leben | phr | поворотні моменти в житті | поворотные моменты в жизни
+die Lebensbeichte | n | сповідь про своє життя | исповедь о своей жизни
+das Image polieren | phr | поліпшувати імідж | улучшать имидж
+die Familienchronik | n | родинна хроніка | семейная хроника
+für die Enkel aufschreiben | phr | записати для онуків | записать для внуков
+die Biografiearbeit | n | робота з життєвою історією | работа с жизненной историей
+das Erinnerungsbuch | n | книга спогадів | книга воспоминаний
+das Lebensbuch | n | книга життя | книга жизни
+die Rezension einer Biografie | phr | рецензія на біографію | рецензия на биографию
+die autorisierte Biografie | phr | авторизована біографія | авторизованная биография
+die Recherche im Nachlass | phr | дослідження архіву (покійного) | исследование архива (покойного)
+posthum erscheinen | phr | вийти посмертно | выйти посмертно
+die Lebensbeschreibung | n | життєпис | жизнеописание
+das autobiografische Gedächtnis | phr | автобіографічна пам’ять | автобиографическая память
+
+@ 438
+# Versicherungen: was man wirklich braucht
+die Pflichtversicherung | n | обов’язкове страхування | обязательное страхование
+die Kfz-Versicherung | n | автострахування | автострахование
+die Berufsunfähigkeitsversicherung | n | страхування від втрати працездатності | страхование от потери трудоспособности
+berufsunfähig werden | phr | втратити працездатність | потерять трудоспособность
+die Risikolebensversicherung | n | ризикове страхування життя | рисковое страхование жизни
+die Unfallversicherung | n | страхування від нещасних випадків | страхование от несчастных случаев
+die Handyversicherung | n | страхування телефона | страховка телефона
+die Brillenversicherung | n | страхування окулярів | страховка очков
+die Glasversicherung | n | страхування скла | страхование стёкол
+überversichert | adj | надмірно застрахований | избыточно застрахованный
+unterversichert sein | phr | бути недостатньо застрахованим | быть недостаточно застрахованным
+der Versicherungsmakler | n | страховий брокер | страховой брокер
+die Beratung am Küchentisch | phr | консультація вдома (від агента) | консультация на дому (от агента)
+eine Versicherung abschließen | phr | укласти договір страхування | оформить страховку
+die Kündigungsfrist der Versicherung | phr | строк розірвання страховки | срок расторжения страховки
+der Versicherungsordner | n | тека зі страховими полісами | папка со страховыми полисами
+der Tarifvergleich | n | порівняння тарифів | сравнение тарифов
+der Leistungsumfang | n | обсяг покриття | объём покрытия
+die Ausschlüsse (Pl.) | n | винятки (зі страхування) | исключения (из страхования)
+die Gesundheitsfragen (Pl.) | n | питання про стан здоров’я | вопросы о состоянии здоровья
+existenzbedrohend | adj | загрозливий для існування | угрожающий существованию
+das existenzielle Risiko | phr | ризик для самого існування | риск для самого существования
+die Kleinschäden selbst zahlen | phr | дрібні збитки оплачувати самому | мелкий ущерб оплачивать самому
+der Versicherungscheck | n | перевірка страховок | проверка страховок
+ausmisten bei den Verträgen | phr | розчистити договори | расчистить договоры
+die Wohngebäudeversicherung prüfen | phr | перевірити страховку будинку | проверить страховку дома
+die Doppelversicherung | n | подвійне страхування | двойное страхование
+doppelt versichert | phr | застрахований двічі | застрахованный дважды
+der Versicherungsnehmer | n | страхувальник | страхователь
+
+@ 439
+# Notaufnahme & Rettungsdienst
+die Zentrale Notaufnahme | phr | центральне приймальне відділення | центральное приёмное отделение
+der Notarztwagen | n | реанімобіль (з лікарем) | реанимобиль (с врачом)
+der Rettungshubschrauber | n | рятувальний гелікоптер | спасательный вертолёт
+der Notfallsanitäter | n | парамедик | парамедик
+der Rettungssanitäter | n | фельдшер швидкої | фельдшер скорой
+die Leitstelle anrufen | phr | зателефонувати до диспетчерської | позвонить в диспетчерскую
+die 112 wählen | phr | набрати 112 | набрать 112
+der ärztliche Bereitschaftsdienst | phr | черговий лікар (неекстрена допомога) | дежурный врач (неэкстренная помощь)
+die 116 117 | n | номер 116 117 (черговий лікар) | номер 116 117 (дежурный врач)
+die Ersteinschätzung | n | первинна оцінка стану | первичная оценка состояния
+die Triage | n | медичне сортування | медицинская сортировка
+die Dringlichkeitsstufe | n | ступінь терміновості | степень срочности
+die Wartezeit in der Notaufnahme | phr | час очікування в приймальному відділенні | время ожидания в приёмном покое
+stundenlang warten | phr | чекати годинами | ждать часами
+der Schockraum | n | протишокова палата | противошоковая палата
+versorgt werden | phr | отримати медичну допомогу | получить медицинскую помощь
+genäht werden | phr | отримати шви | получить швы
+eingegipst werden | phr | отримати гіпс | получить гипс
+geröntgt werden | phr | пройти рентген | пройти рентген
+zur Beobachtung bleiben | phr | залишитися під наглядом | остаться под наблюдением
+stationär aufgenommen werden | phr | бути госпіталізованим | быть госпитализированным
+ambulant behandelt werden | phr | лікуватися амбулаторно | лечиться амбулаторно
+der Bagatellfall | n | незначний випадок | незначительный случай
+die Überlastung der Notaufnahmen | phr | перевантаження приймальних відділень | перегрузка приёмных отделений
+die Gewalt gegen Rettungskräfte | phr | насильство проти рятувальників | насилие против спасателей
+die Rettungsgasse bilden | phr | утворити коридор для екстрених служб | образовать коридор для экстренных служб
+das Blaulicht und Martinshorn | phr | мигалка й сирена | мигалка и сирена
+die Hilfsfrist | n | нормативний час прибуття швидкої | нормативное время прибытия скорой
+die Notfallversorgung | n | екстрена медична допомога | экстренная медицинская помощь
+die Patientensteuerung | n | маршрутизація пацієнтів | маршрутизация пациентов
+
+@ 440
+# Spiritualität ohne Religion
+spüren | v | відчувати | чувствовать, ощущать
+spirituell | adj | духовний | духовный
+die Spiritualität ohne Kirche | phr | духовність без церкви | духовность без церкви
+an etwas Höheres glauben | phr | вірити у щось вище | верить во что-то высшее
+die höhere Macht | phr | вища сила | высшая сила
+das Universum schickt mir | phr | Всесвіт посилає мені | Вселенная посылает мне
+auf der Suche sein | phr | бути в пошуку | быть в поиске
+die innere Stimme | phr | внутрішній голос | внутренний голос
+dem Bauchgefühl folgen | phr | слідувати інтуїції | следовать интуиции
+die Verbundenheit mit der Natur | phr | зв’язок із природою | связь с природой
+das Waldbaden | n | лісотерапія | лесотерапия
+der Retreat | n | ретрит | ретрит
+das Schweigeretreat | n | ретрит мовчання | ретрит молчания
+die Klosterauszeit | n | перепочинок у монастирі | передышка в монастыре
+das Ritual für sich | phr | особистий ритуал | личный ритуал
+die Kerze anzünden für | phr | запалити свічку за | зажечь свечу за
+die Esoterik | n | езотерика | эзотерика
+esoterisch | adj | езотеричний | эзотерический
+der Esoteriker | n | езотерик | эзотерик
+die Heilsteine (Pl.) | n | цілющі камені | целебные камни
+die Energie spüren | phr | відчувати енергію | чувствовать энергию
+das Horoskop lesen | phr | читати гороскоп | читать гороскоп
+die Tarotkarten (Pl.) | n | карти таро | карты таро
+das Kartenlegen | n | ворожіння на картах | гадание на картах
+das Karma | n | карма | карма
+die Seelenverwandtschaft | n | спорідненість душ | родство душ
+der Guru | n | гуру | гуру
+die Selbstfindung im Ashram | phr | пошук себе в ашрамі | поиск себя в ашраме
+der Markt der Spiritualität | phr | ринок духовності | рынок духовности
+die Transzendenz | n | трансцендентність | трансцендентность
+die Patchwork-Religiosität | n | клаптикова релігійність | лоскутная религиозность
+
+@ 441
+# Lehrerberuf: Alltag & Belastung
+der Lehrerberuf | n | професія вчителя | профессия учителя
+das Lehramt | n | посада вчителя, учительство | должность учителя, учительство
+das Lehramtsstudium | n | педагогічна освіта | педагогическое образование
+das Referendariat | n | педагогічне стажування | педагогическая стажировка
+der Referendar | n | вчитель-стажист | учитель-стажёр
+die Lehrprobe | n | показовий урок | открытый урок
+verbeamtet werden | phr | отримати статус держслужбовця | получить статус госслужащего
+der Quereinsteiger an der Schule | phr | вчитель без педагогічної освіти | учитель без педагогического образования
+die Vertretungsstunde | n | урок на заміну | урок на замену
+das Deputat | n | навчальне навантаження | учебная нагрузка
+die Unterrichtsvorbereitung | n | підготовка до уроків | подготовка к урокам
+Klassenarbeiten korrigieren | phr | перевіряти контрольні роботи | проверять контрольные работы
+der Korrekturstapel | n | стос зошитів на перевірку | стопка тетрадей на проверку
+die Zeugniskonferenz | n | педрада з виставлення оцінок | педсовет по выставлению оценок
+die Klassenleitung | n | класне керівництво | классное руководство
+den Elternabend vorbereiten | phr | готувати батьківські збори | готовить родительское собрание
+die Elternmail am Sonntag | phr | лист від батьків у неділю | письмо от родителей в воскресенье
+die Elternbeschwerde | n | скарга батьків | жалоба родителей
+die schwierige Klasse | phr | важкий клас | трудный класс
+der Störenfried | n | порушник спокою | нарушитель спокойствия
+Disziplin halten | phr | тримати дисципліну | держать дисциплину
+die Lautstärke im Klassenzimmer | phr | гамір у класі | шум в классе
+die Pausenaufsicht | n | чергування на перерві | дежурство на перемене
+der Bürokratiekram an der Schule | phr | шкільна паперова тяганина | школьная бумажная волокита
+das Lehrerzimmer | n | учительська | учительская
+die Kollegen im Lehrerzimmer | phr | колеги в учительській | коллеги в учительской
+der Halbtagsjob-Mythos | n | міф про роботу на пів дня | миф о работе на полдня
+ausgebrannt sein | phr | бути вигорілим | быть выгоревшим
+die Unterrichtsverpflichtung | n | обов’язкове навантаження (години) | обязательная нагрузка (часы)
+
+@ 442
+# Industrialisierung & soziale Frage
+der Arbeiter | n | робітник | рабочий
+die Eisenbahn | n | залізниця | железная дорога
+die Industrialisierung | n | індустріалізація | индустриализация
+die industrielle Revolution | phr | промислова революція | промышленная революция
+die Dampfmaschine | n | парова машина | паровая машина
+der Webstuhl | n | ткацький верстат | ткацкий станок
+die Maschinenstürmer (Pl.) | n | луддити, руйнівники машин | луддиты, разрушители машин
+die Massenproduktion | n | масове виробництво | массовое производство
+die Fabrikarbeit | n | фабрична праця | фабричный труд
+der Fabrikbesitzer | n | фабрикант | фабрикант
+die Arbeiterklasse | n | робітничий клас | рабочий класс
+das Proletariat | n | пролетаріат | пролетариат
+die Arbeiterviertel (Pl.) | n | робітничі квартали | рабочие кварталы
+die Wohnungsnot im 19. Jahrhundert | phr | житлова криза в XIX столітті | жилищный кризис в XIX веке
+die Landflucht ins Revier | phr | відтік селян до Рурського регіону | отток крестьян в Рурский регион
+der Zwölfstundentag | n | дванадцятигодинний робочий день | двенадцатичасовой рабочий день
+die soziale Frage | phr | соціальне питання | социальный вопрос
+die Arbeiterbewegung | n | робітничий рух | рабочее движение
+die Gewerkschaft gründen | phr | заснувати профспілку | основать профсоюз
+der Streik der Weber | phr | повстання ткачів | восстание ткачей
+die Sozialdemokratie | n | соціал-демократія | социал-демократия
+Karl Marx | n | Карл Маркс | Карл Маркс
+das Kommunistische Manifest | phr | Маніфест Комуністичної партії | Манифест Коммунистической партии
+Bismarck | n | Бісмарк | Бисмарк
+die Sozialgesetzgebung | n | соціальне законодавство | социальное законодательство
+die Krankenversicherung von 1883 | phr | медичне страхування 1883 року | медицинское страхование 1883 года
+der Industriepionier | n | піонер індустрії | пионер индустрии
+Krupp | n | Крупп | Крупп
+das Industriemuseum | n | музей промисловості | музей промышленности
+die Spinnerei | n | прядильна фабрика | прядильная фабрика
+der Pauperismus | n | пауперизм, масове зубожіння | пауперизм, массовое обнищание
+die Urbanisierung | n | урбанізація | урбанизация
+
+@ 443
+# Langeweile & Muße
+die Langeweile | n | нудьга | скука
+sich zu Tode langweilen | phr | нудьгувати до смерті | скучать до смерти
+Mir ist langweilig | phr | мені нудно | мне скучно
+die Zeit totschlagen | phr | вбивати час | убивать время
+die Zeit vertreiben | phr | гаяти час | коротать время
+die Muße | n | дозвілля, неквапливий відпочинок | досуг, неспешный отдых
+der Müßiggang | n | неробство | праздность
+müßig | adj | бездіяльний; марний | праздный; бесполезный
+das süße Nichtstun | phr | солодке неробство | сладкое ничегонеделание
+abhängen ohne Plan | phr | тинятися без плану | болтаться без плана
+in den Tag hineinleben | phr | жити одним днем | жить одним днём
+vor sich hin träumen | phr | мріяти, витати в хмарах | мечтать, витать в облаках
+aus dem Fenster schauen | phr | дивитися у вікно | смотреть в окно
+die Gedanken schweifen lassen | phr | давати думкам блукати | давать мыслям блуждать
+der Tagtraum | n | мрія наяву | грёза наяву
+die Leere aushalten | phr | витримувати порожнечу | выдерживать пустоту
+die innere Unruhe | phr | внутрішній неспокій | внутреннее беспокойство
+zappelig werden | phr | ставати непосидючим | начинать ёрзать
+die Beschäftigungstherapie | n | заняття заради заняття | занятие ради занятия
+sich beschäftigen müssen | phr | мусити чимось зайнятися | быть вынужденным чем-то заняться
+der Freizeitstress | n | стрес від насиченого дозвілля | стресс от насыщенного досуга
+der volle Terminkalender | phr | щільний розклад | плотный график
+verplant sein | phr | мати розписаний час | иметь расписанное время
+der Boreout | n | бореаут, вигорання від нудьги | бореаут, выгорание от скуки
+die Unterforderung im Job | phr | недовантаженість на роботі | недогруженность на работе
+öde | adj | нудний, одноманітний | скучный, унылый
+die Monotonie | n | одноманітність | однообразие
+das Kreative aus der Langeweile | phr | творчість, що народжується з нудьги | творчество, рождённое скукой
+Was soll ich denn machen? | phr | і що мені робити? | и что мне делать?
+die Kontemplation | n | споглядання | созерцание
+die Unterforderung | n | недостатнє навантаження | недостаточная нагрузка
+
+@ 444
+# Schwaben & Baden
+Schwaben | n | Швабія | Швабия
+badisch | adj | баденський | баденский
+der Badener | n | баденець | баденец
+Baden-Württemberg | n | Баден-Вюртемберг | Баден-Вюртемберг
+die Schwarzwälder Kirschtorte | phr | шварцвальдський вишневий торт | шварцвальдский вишнёвый торт
+der Schwarzwälder Schinken | phr | шварцвальдська шинка | шварцвальдская ветчина
+die Kuckucksuhr | n | годинник із зозулею | часы с кукушкой
+der Bollenhut | n | капелюх із помпонами (шварцвальдський) | шляпа с помпонами (шварцвальдская)
+Stuttgart | n | Штутгарт | Штутгарт
+der Kessel | n | улоговина (Штутгарта) | котловина (Штутгарта)
+Stuttgart 21 | n | Штутгарт 21 (проєкт вокзалу) | Штутгарт 21 (проект вокзала)
+Freiburg | n | Фрайбург | Фрайбург
+das Bächle | n | струмок уздовж вулиці (у Фрайбурзі) | ручеёк вдоль улицы (во Фрайбурге)
+sparsam wie ein Schwabe | phr | ощадливий, як шваб | экономный, как шваб
+der Schwabengeiz | n | швабська скупість | швабская скупость
+Schaffe schaffe Häusle baue | phr | працюй, працюй, будиночок будуй | работай, работай, домик строй
+das Häusle | n | будиночок (швабською) | домик (по-швабски)
+Ade | phr | бувай | пока, прощай
+gell | part | правда ж? еге ж? | правда же? да?
+das Erfinderland | n | країна винахідників | страна изобретателей
+der Mittelständler | n | середнє підприємство | среднее предприятие
+der Weltmarktführer aus der Provinz | phr | світовий лідер ринку з провінції | мировой лидер рынка из провинции
+die Weinstraße in Baden | phr | Баденський винний шлях | Баденская винная дорога
+der Kaiserstuhl | n | Кайзерштуль (винний регіон) | Кайзерштуль (винный регион)
+die Rivalität zwischen Badenern und Schwaben | phr | суперництво між баденцями і швабами | соперничество между баденцами и швабами
+Wir können alles. Außer Hochdeutsch. | phr | ми вміємо все, окрім літературної німецької | мы умеем всё, кроме литературного немецкого
+der Spätzlehobel | n | терка для шпецле | тёрка для шпецле
+die Kehrwoche machen | phr | чергувати з прибирання (у будинку) | дежурить по уборке (в доме)
+der Südwesten | n | південний захід | юго-запад
+die Landeshauptstadt Stuttgart | phr | столиця землі Штутгарт | столица земли Штутгарт
+
+@ 445
+# Kochen als Wissenschaft: Chemie der Küche
+die Küchenchemie | n | кухонна хімія | кухонная химия
+die Molekularküche | n | молекулярна кухня | молекулярная кухня
+das Eiweiß gerinnt | phr | білок згортається | белок сворачивается
+stocken | v | застигати, згортатися (про яйце) | схватываться, загустевать (о яйце)
+die Emulsion | n | емульсія | эмульсия
+emulgieren | v | емульгувати | эмульгировать
+die Mayonnaise gerinnt | phr | майонез розшаровується | майонез расслаивается
+die Soße bindet | phr | соус загусає | соус загустевает
+binden | v | загущувати, зв’язувати | загущать, связывать
+andicken | v | загущувати | загущать
+verkleistern | v | клейстеризуватися | клейстеризоваться
+das Gluten | n | глютен | глютен
+das Klebereiweiß | n | клейковина | клейковина
+der Teig ruht | phr | тісто відпочиває | тесто отдыхает
+die Maillard-Reaktion | n | реакція Майяра | реакция Майяра
+scharf anbraten | phr | обсмажити на сильному вогні | обжарить на сильном огне
+bräunen | v | підрум’янювати | подрумянивать
+karamellisieren | v | карамелізувати | карамелизовать
+das Niedrigtemperaturgaren | n | готування за низької температури | приготовление при низкой температуре
+sous-vide garen | phr | готувати су-від | готовить су-вид
+die Kerntemperatur | n | температура всередині продукту | температура внутри продукта
+das Fleischthermometer | n | термометр для м’яса | термометр для мяса
+das Fleisch ruhen lassen | phr | дати м’ясу відпочити | дать мясу отдохнуть
+saftig bleiben | phr | залишатися соковитим | оставаться сочным
+mit Zitrone ablöschen | phr | залити лимонним соком | залить лимонным соком
+aufschäumen | v | збивати в піну | взбивать в пену
+der Küchenmythos | n | кулінарний міф | кулинарный миф
+Das Salz kommt zum Schluss | phr | сіль додають наприкінці | соль добавляют в конце
+die Denaturierung | n | денатурація | денатурация
+die Gelatinisierung | n | желатинізація (крохмалю) | желатинизация (крахмала)
+
+@ 446
+# Craft Beer & Hausbrauerei
+brauen | v | варити (пиво) | варить (пиво)
+der Hopfen | n | хміль | хмель
+das Malz | n | солод | солод
+bitter | adj | гіркий | горький
+das Craft Beer | n | крафтове пиво | крафтовое пиво
+die Craft-Beer-Szene | n | крафтова пивна сцена | крафтовая пивная сцена
+die Kleinbrauerei | n | мініпивоварня | мини-пивоварня
+die Hausbrauerei | n | домашня пивоварня | домашняя пивоварня
+der Hobbybrauer | n | пивовар-аматор | пивовар-любитель
+selbst brauen | phr | варити самому | варить самому
+das Braukit | n | набір для пивоваріння | набор для пивоварения
+der Braukessel | n | пивоварний котел | пивоваренный котёл
+einmaischen | v | заторювати | затирать (солод)
+die Maische | n | затор | затор
+läutern | v | фільтрувати (затор) | фильтровать (затор)
+die Würze | n | сусло | сусло
+die Stammwürze | n | початкове сусло | начальное сусло
+das Hopfenstopfen | n | сухе охмелення | сухое охмеление
+die Gärung im Eimer | phr | бродіння у відрі | брожение в ведре
+obergärig | adj | верхового бродіння | верхового брожения
+untergärig | adj | низового бродіння | низового брожения
+vergären | v | зброджувати | сбраживать
+abfüllen in Flaschen | phr | розливати в пляшки | разливать по бутылкам
+die Flaschengärung | n | бродіння в пляшці | брожение в бутылке
+nachreifen | v | доброджувати, дозрівати | дображивать, дозревать
+das India Pale Ale | n | індійський світлий ель | индийский светлый эль
+das Stout | n | стаут | стаут
+hopfig | adj | хмелевий | хмелевой
+fruchtig im Abgang | phr | з фруктовим післясмаком | с фруктовым послевкусием
+die Bittere | n | гіркота | горечь
+die Schaumkrone | n | пінна шапка | пенная шапка
+das Bier-Tasting | n | дегустація пива | дегустация пива
+das vorläufige Biergesetz | phr | тимчасовий закон про пиво | временный закон о пиве
+der Stammwürzegehalt | n | вміст початкового сусла | содержание начального сусла
+
+@ 447
+# Wassersport: Surfen, Kajak & SUP
+das Boot | n | човен | лодка
+der Wassersport | n | водний спорт | водный спорт
+das Surfen | n | серфінг | сёрфинг
+das Surfbrett | n | дошка для серфінгу | доска для сёрфинга
+der Surfkurs | n | курс серфінгу | курс сёрфинга
+die Surfschule | n | школа серфінгу | школа сёрфинга
+die Welle anpaddeln | phr | гребти назустріч хвилі | грести к волне
+aufstehen aufs Brett | phr | вставати на дошку | вставать на доску
+das Gleichgewicht halten | phr | тримати рівновагу | держать равновесие
+der Neoprenanzug | n | гідрокостюм | гидрокостюм
+das Stand-up-Paddling | n | сапсерфінг | сапсёрфинг
+das SUP-Board | n | сап-дошка | сап-доска
+das Paddel | n | весло | весло
+paddeln | v | веслувати | грести
+das Kajak | n | каяк, байдарка | каяк, байдарка
+das Kanu | n | каное | каноэ
+die Paddeltour | n | похід на байдарках | поход на байдарках
+die Kanutour auf der Spree | phr | сплав на каное по Шпрее | сплав на каноэ по Шпрее
+kentern | v | перекинутися (про човен) | перевернуться (о лодке)
+die Schwimmweste | n | рятувальний жилет | спасательный жилет
+die Unterströmung | n | підводна течія | подводное течение
+die Brandung | n | прибій | прибой
+ablandiger Wind | phr | вітер із берега | ветер с берега
+das Kitesurfen | n | кайтсерфінг | кайтсёрфинг
+das Windsurfen | n | віндсерфінг | виндсёрфинг
+der Verleih am Strand | phr | прокат на пляжі | прокат на пляже
+das Naturschutzgebiet am Ufer | phr | заповідник на березі | заповедник на берегу
+die Brutzeit der Vögel | phr | період гніздування птахів | период гнездования птиц
+die Ruhezone auf dem See | phr | зона тиші на озері | зона покоя на озере
+die Befahrungsregeln (Pl.) | n | правила судноплавства | правила плавания
+das Befahrungsverbot | n | заборона на плавання | запрет на плавание
+
+@ 448
+# Wildtiere in der Stadt: Füchse & Waschbären
+die Wildtiere in der Stadt | phr | дикі тварини в місті | дикие животные в городе
+der Stadtfuchs | n | міська лисиця | городская лиса
+der Waschbär | n | єнот | енот
+die Rotte | n | стадо (кабанів) | стадо (кабанов)
+die Bache mit Frischlingen | phr | дика свиня з поросятами | кабаниха с поросятами
+der Steinmarder | n | кам’яна куниця | каменная куница
+der Marder unter der Motorhaube | phr | куниця під капотом | куница под капотом
+das Kaninchen im Park | phr | кролик у парку | кролик в парке
+der Wanderfalke | n | сапсан | сапсан
+der Habicht | n | яструб | ястреб
+die Saatkrähe | n | грак | грач
+die Halsbandsittiche (Pl.) | n | кільчасті папуги | ожереловые попугаи
+sich in der Stadt ansiedeln | phr | оселитися в місті | поселиться в городе
+das Revier in der Stadt | phr | територія в місті | территория в городе
+die Scheu verlieren | phr | утратити страх (перед людьми) | потерять страх (перед людьми)
+die Mülltonne umwerfen | phr | перекинути смітник | опрокинуть мусорный бак
+den Garten umgraben | phr | перерити сад | перерыть сад
+der Dachboden als Unterschlupf | phr | горище як сховок | чердак как убежище
+die Nachtaktivität | n | нічна активність | ночная активность
+das Füttern verboten | phr | годувати заборонено | кормить запрещено
+die Wildtierfütterung | n | підгодовування диких тварин | подкармливание диких животных
+der Stadtjäger | n | міський мисливець | городской охотник
+der Wildtierberater | n | консультант із диких тварин | консультант по диким животным
+das Wildtiertelefon | n | гаряча лінія щодо диких тварин | горячая линия по диким животным
+die Tollwut | n | сказ | бешенство
+der Fuchsbandwurm | n | лисячий ціп’як | лисий цепень
+die Begegnung mit einem Wildschwein | phr | зустріч із диким кабаном | встреча с кабаном
+den Rückzug ermöglichen | phr | дати змогу відступити | дать возможность уйти
+das Wildtiermanagement | n | регулювання популяції диких тварин | регулирование популяции диких животных
+die Stadtökologie | n | міська екологія | городская экология
+
+@ 449
+# Baustelle & Bauleitung
+der Kran | n | кран (будівельний) | кран (строительный)
+der Bauarbeiter | n | будівельник | строитель
+die Bauleitung | n | керівництво будівництвом | руководство строительством
+der Polier | n | виконроб, бригадир | прораб, бригадир
+der Generalunternehmer | n | генпідрядник | генподрядчик
+das Gewerk | n | вид будівельних робіт | вид строительных работ
+die Gewerke koordinieren | phr | координувати види робіт | координировать виды работ
+der Subunternehmer | n | субпідрядник | субподрядчик
+die Baugrube | n | котлован | котлован
+das Fundament gießen | phr | заливати фундамент | заливать фундамент
+der Estrich | n | стяжка | стяжка
+aushärten | v | тверднути | затвердевать
+die Schalung | n | опалубка | опалубка
+die Bewehrung | n | арматура | арматура
+das Baugerüst | n | будівельне риштування | строительные леса
+der Bauzaun | n | будівельний паркан | строительный забор
+der Baustellenlärm | n | шум будівництва | шум стройки
+die Baustellenbesprechung | n | нарада на будмайданчику | совещание на стройплощадке
+der Bauzeitenplan | n | графік будівництва | график строительства
+der Bauverzug | n | затримка будівництва | задержка строительства
+die Lieferengpässe (Pl.) | n | перебої з постачанням | перебои с поставками
+die Baukosten explodieren | phr | вартість будівництва різко зростає | стоимость строительства резко растёт
+die Kostenexplosion | n | різке зростання витрат | резкий рост затрат
+die Nachträge (Pl.) | n | додаткові роботи (за доплату) | дополнительные работы (за доплату)
+der Baumangel | n | будівельний дефект | строительный дефект
+die Bauabnahme | n | приймання будівлі | приёмка здания
+die Arbeitssicherheit | n | охорона праці | охрана труда
+der Arbeitsunfall auf der Baustelle | phr | нещасний випадок на будівництві | несчастный случай на стройке
+die Baustellenkontrolle | n | перевірка будмайданчика | проверка стройплощадки
+die Großbaustelle | n | велике будівництво | крупная стройка
+die Vergabe der Bauleistungen | phr | розміщення замовлень на будівельні роботи | размещение заказов на строительные работы
+die Bauordnung | n | будівельні норми і правила | строительные нормы и правила
+
+@ 450
+# Mitarbeitergespräch & Zielvereinbarung
+das Jahresgespräch führen | phr | провести щорічну розмову | провести ежегодную беседу
+die Ziele vereinbaren | phr | узгодити цілі | согласовать цели
+messbare Ziele | phr | вимірювані цілі | измеримые цели
+das Ziel erreichen | phr | досягти мети | достичь цели
+das Ziel verfehlen | phr | не досягти мети | не достичь цели
+der Zielerreichungsgrad | n | рівень досягнення цілей | степень достижения целей
+die variable Vergütung | phr | змінна частина оплати | переменная часть оплаты
+der Rückblick auf das Jahr | phr | підсумки року | итоги года
+die Fremdeinschätzung | n | оцінка з боку інших | оценка со стороны
+der Gesprächsleitfaden | n | план розмови | план беседы
+der Beurteilungsbogen | n | оцінювальний лист | оценочный лист
+das Entwicklungspotenzial | n | потенціал розвитку | потенциал развития
+die Entwicklungsmöglichkeiten (Pl.) | n | можливості розвитку | возможности развития
+die Weiterbildungswünsche (Pl.) | n | побажання щодо підвищення кваліфікації | пожелания по повышению квалификации
+der nächste Karriereschritt | phr | наступний кар’єрний крок | следующий карьерный шаг
+das konstruktive Feedback | phr | конструктивний зворотний зв’язок | конструктивная обратная связь
+Kritik äußern | phr | висловлювати критику | высказывать критику
+das Lob vom Chef | phr | похвала від керівника | похвала от начальника
+die Erwartungen klären | phr | з’ясувати очікування | прояснить ожидания
+die Rückmeldung an die Führungskraft | phr | відгук керівникові | обратная связь руководителю
+das Protokoll des Gesprächs | phr | протокол розмови | протокол беседы
+die Leistungsbeurteilung | n | оцінка результатів роботи | оценка результатов работы
+sich gut vorbereiten | phr | добре підготуватися | хорошо подготовиться
+die Argumente sammeln | phr | зібрати аргументи | собрать аргументы
+die eigenen Erfolge belegen | phr | підтвердити власні успіхи | подтвердить собственные успехи
+die Wünsche formulieren | phr | сформулювати побажання | сформулировать пожелания
+das Gespräch als Pflichttermin | phr | розмова як обов’язкова зустріч | беседа как обязательная встреча
+die Zielerreichung messen | phr | вимірювати досягнення цілей | измерять достижение целей
+die Leistungsbewertung | n | оцінювання ефективності | оценка эффективности
+das Zielvereinbarungssystem | n | система управління за цілями | система управления по целям
