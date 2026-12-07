@@ -29,4 +29,4 @@ h1{font:700 clamp(28px,5.6vw,44px)/1.08 'Unbounded','Onest',sans-serif;letter-sp
 <script>document.querySelectorAll(".cp").forEach(b=>b.onclick=async()=>{const u=new URL(b.dataset.href,location.href).href,t=b.textContent;
 try{await navigator.clipboard.writeText(u)}catch(e){const i=document.createElement("input");i.value=u;document.body.appendChild(i);i.select();document.execCommand("copy");i.remove()}
 b.textContent="\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u2713";b.classList.add("ok");setTimeout(()=>{b.textContent=t;b.classList.remove("ok")},1800)})</script>
-<script src="../../site.js?v=46" defer></script></body></html>
+<script src="../../site.js?v=47" defer></script></body></html>

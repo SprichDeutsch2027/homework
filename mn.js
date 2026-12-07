@@ -970,7 +970,23 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
     const m = { op: "all", p, items, re: re ? 1 : 0 }; if (ROLE === "s") { m.dev = DEV; m.who = NICK() }
     l.send(m);
     if (BD.ed) l.send(liveMsg(BD.ed));
+    if (!re) iaLink(l);
   }
+  /* 07.12: інтерактив сторінки уроку (interact.py навичок уроку, window.__ia v2) — разом із викладачем: пари, вибір, рамка слів, кирпичики, лото.
+     Зміна → {op: "ia", p, x: {вправа: {s, d}}}; щойно зв'язок є — викладач питає {op: "ia", q: 1}, учень віддає все {op: "ia", full}.
+     Усе цілком приймає лише викладач (два учні не затирають один одного); у викладача з учнем — без запису в його браузер (mem). */
+  const IA = () => window.__ia && window.__ia.v >= 2 && window.__ia.ready ? window.__ia : null;
+  function iaMsg(m) { m.p = PAGE; if (ROLE === "s") { m.dev = DEV; m.who = NICK() } return m }
+  function iaLink(l) { const ia = IA(); if (!ia || !l || !l.ok) return;
+    if (ROLE === "t") l.send(iaMsg({ op: "ia", q: 1 })); else l.send(iaMsg({ op: "ia", full: ia.full() })) }
+  function iaRecv(m, l) {
+    const ia = IA(); if (!ia || m.p !== PAGE) return;
+    if (m.q) { if (ROLE !== "t") l.send(iaMsg({ op: "ia", full: ia.full() })); return }
+    if (m.full && typeof m.full === "object") { if (ROLE === "t") { ia.mem(true); ia.setAll(m.full) } return }
+    if (m.x && typeof m.x === "object") { if (ROLE === "t") ia.mem(true); ia.patch(m.x) }
+  }
+  document.addEventListener("ia:change", e => { const x = e.detail && e.detail.x; if (x && NET.links.size) send({ op: "ia", p: PAGE, x }) });
+  document.addEventListener("ia:ready", () => NET.links.forEach(l => iaLink(l)));
   const skeyOf = (dev, who) => who ? "n:" + who.toLowerCase().replace(/[^\wа-яёіїєґ.-]/gi, "_").slice(0, 30) : dev ? "d:" + dev : "";
   function recv(m, l) {
     if (!m || typeof m !== "object" || typeof m.p !== "string" || m.p.length > 200 || !/^lessons\/[\w.-]+\/[\w.-]*$/.test(m.p)) return;
@@ -984,7 +1000,8 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
       const ownT = new Set(itemsOf(allKeys(m.p), true).filter(x => x.by === "t").map(x => x.id));
       allow = x => x.by === "s" || ownT.has(x.id);                                 // від учня — лише його помітки (і відлуння наших)
     }
-    if (m.op === "live") return liveRecv(m);                                       // 05.12: дошка — те, що співрозмовник пише зараз
+    if (m.op === "live") return liveRecv(m);
+    if (m.op === "ia") return iaRecv(m, l);                                       // 05.12: дошка — те, що співрозмовник пише зараз
     if (m.op === "up") mergeInto(k, [m.it], allow);
     else if (m.op === "all") {
       const before = JSON.stringify(load(k).items.map(x => x.id + stamp(x)));

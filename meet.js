@@ -986,10 +986,10 @@
   const mnOk = () => !!(S.conn && S.conn.open && S.live && canSend() && !S.ended);
   /* 05.12: cid — у викладача пам'ять «хто учень» лише в межах цього дзвінка (mn.js meetKey): кімната + номер учня */
   window.sdMeetBus = { ok: mnOk, role: () => S.role, cid: () => S.code ? S.code + "|" + ((S.call && S.call.peer) || "") : "", send: m => { if (!mnOk() || !m || typeof m !== "object") return; let c; try { c = JSON.parse(JSON.stringify(m)) } catch (e) { return } send({ t: "mn", m: c }) } };   // копія в цьому вікні: упаковувач PeerJS не приймає об'єкти з рамки
-  function mnTell(k, v) {
+  function mnTell(k, v) {                                         // op "ia" (інтерактив сторінки, 07.12) у чергу не йде — лише для відкритої сторінки
     let w = null; try { w = frame.contentWindow && frame.contentWindow.siteMN } catch (e) { }
     if (w && w[k]) { try { w[k](v) } catch (e) { } return }
-    if (k === "recv" && v && typeof v === "object" && v.op !== "live") { const q = jp(LS("sd_mn_inbox"), []); q.push(v); LS("sd_mn_inbox", JSON.stringify(q.slice(-200))) }
+    if (k === "recv" && v && typeof v === "object" && v.op !== "live" && v.op !== "ia") { const q = jp(LS("sd_mn_inbox"), []); q.push(v); LS("sd_mn_inbox", JSON.stringify(q.slice(-200))) }
   }
   let mnWas = null;
   setInterval(() => { const v = mnOk(); let has = false; try { has = !!(frame.contentWindow && frame.contentWindow.siteMN) } catch (e) { }
