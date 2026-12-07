@@ -145,7 +145,7 @@ function bindLvSwitch() {
 const D = { meta: null, heroes: null, st: null, topics: {}, lex: {}, index: null, fam: null, extra: { kanal: [], divan: [] } };
 /* разделы грузятся по требованию (05.12): Грамматика (gram.js + tx.js + gramtx.js), Школа (+ school.js), редактор Чтива (edit.js).
    Версии файлов — в words/index.html (window.WR_LAZY); там же их и поднимать. */
-const LAZY = { gram: ["gram", "tx", "gramtx"], school: ["gram", "tx", "gramtx", "school"], edit: ["edit"] }, lazyP = {};
+const LAZY = { story: ["story"], gram: ["gram", "tx", "gramtx"], school: ["gram", "tx", "gramtx", "school"], edit: ["edit"] }, lazyP = {};
 function need(group) {
   const V = window.WR_LAZY || {};
   return Promise.all(LAZY[group].map(n => lazyP[n] || (lazyP[n] = new Promise((ok, no) => {
@@ -159,6 +159,7 @@ async function useLang(tl) {   // загрузить данные изучаем
   const dr = tl === "en" ? "data_en/" : "data/";
   // всё сразу, а не по очереди (05.12): раньше было ~6 запросов друг за другом
   const opt = (u, d) => getJSON(u).catch(() => d);
+  const stIds = getJSON(`data/story/${tl}/index.json?v=${(window.WR_LAZY || {}).storyData || 1}`).then(x => new Set(x.ids || []), () => new Set());   // серии сериала-RPG (7.12)
   const [meta, st, fam0, extra0, gest, ev, locIds] = await Promise.all([getJSON(dr + "meta.json"), getJSON(dr + "stufen.json"),
     opt(dr + "family.json", null), opt(dr + "extra.json", null), opt(dr + "gesture.json", null),
     D.ev ? D.ev : opt("data/evening.json", undefined), D.locs ? D.locIds : opt("data/loc/index.json", [])]);
@@ -167,7 +168,7 @@ async function useLang(tl) {   // загрузить данные изучаем
   if (!D.locs) { D.locs = {}; D.locIds = locIds || [] }
   // спрайты и реплики живой сцены (data/loc/sprites.json, data/dlg.json) больше не нужны — карточки простые
   TL = tl; DR = dr; CFG.lang = TLS[tl].voice; voLoad(tl); formsLoad(tl);
-  Object.assign(D, { meta, st, fam, extra, gest, topics: {}, lex: {}, index: null, byId: {}, tl });
+  Object.assign(D, { meta, st, fam, extra, gest, topics: {}, lex: {}, index: null, byId: {}, tl, storyIds: await stIds });
   meta.topics.forEach(t => D.byId[t.id] = t);
 }
 async function boot() {
@@ -1271,7 +1272,8 @@ function route() {
   if (!P.sex && P.hero && hero()) { P.sex = hero().g === "f" ? "f" : "m"; save() }   // старые профили: род — по герою
   if (!P.sex) return viewSex();
   if (parts[0] === "hero") { location.replace("#/"); return }
-  if (parts[0] === "t") return viewTopic(+parts[1]);
+  if (parts[0] === "s") return needed("story", () => viewStory(+parts[1], q.get("h")));   // серия сериала-RPG
+  if (parts[0] === "t") { if (D.storyIds && D.storyIds.has(+parts[1]) && !q.has("cards")) { location.replace("#/s/" + parts[1]); return } return viewTopic(+parts[1]) }
   if (parts[0] === "review") return viewReview(parts[1], +parts[2]);
   if (parts[0] === "diary") return viewDiary();
   if (parts[0] === "me") return viewMe();
@@ -1324,7 +1326,7 @@ function viewMap() {
       const t = D.byId[id], s = tStatus(id), r = P.t[id] || {};
       const cls = !t.ready ? "soon" : s === "lock" ? "lock" : s;
       const mark = s === "done" ? `✓${r.d && r.d !== "course" ? U.diffShort[r.d] : ""}` : s === "cur" ? "▶" : s === "lock" ? "🔒" : s === "skip" ? "·" : "";
-      h += `<button class="tile ${cls}" data-t="${id}"><span class="st">${mark}</span><span class="no">${id}</span><span>${esc(t.name.split(":")[0])}</span>${!t.ready ? `<small class="mute">${U.soon}</small>` : s === "done" && r.s != null ? `<small class="mute">${r.s}%</small>` : ""}</button>`;
+      h += `<button class="tile ${cls}" data-t="${id}"><span class="st">${mark}${D.storyIds && D.storyIds.has(id) ? " 🎬" : ""}</span><span class="no">${id}</span><span>${esc(t.name.split(":")[0])}</span>${!t.ready ? `<small class="mute">${U.soon}</small>` : s === "done" && r.s != null ? `<small class="mute">${r.s}%</small>` : ""}</button>`;
     }
     const fd = P.t["f" + b];
     h += `<button class="tile fest ${tStatus(b) === "done" || P.t[b] ? "" : "lock"}" data-f="${b}"><span class="st">${fd ? "🎉" : "🎈"}</span><span class="no">🎪</span><span>${U.fest(b).split(":")[0]}</span></button>`;
