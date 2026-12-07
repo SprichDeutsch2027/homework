@@ -1,0 +1,240 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de88_U10_part1_0",
+   "s": "Wie oft gehst du im Jahr zum Arzt?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_1",
+   "s": "Hast du deine Gesundheitskarte immer im Portemonnaie?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_2",
+   "s": "Hat dein Handy eine Hülle?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_3",
+   "s": "Warum oder warum nicht?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_4",
+   "s": "Wie oft in der Woche machst du Sport?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_5",
+   "s": "Wer öffnet bei euch zu Hause die Post?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_6",
+   "s": "Fährst du oft mit dem Fahrrad?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_7",
+   "s": "Was ist dir bei einer Krankenkasse am wichtigsten?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_8",
+   "s": "Im Wartezimmer der Zahnarztpraxis sitzt Sabine neben Markus.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_9",
+   "s": "Sie wohnen im selben Haus.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_10",
+   "s": "Markus hat große Kopfhörer um den Hals und einen Brief in der Hand.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_11",
+   "s": "Er liest ihn schon zum dritten Mal.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_12",
+   "s": "Alles in Ordnung? — fragt Sabine.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_13",
+   "s": "Ganz schön viel Geld.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_14",
+   "s": "Dann zahlt die Kasse einen Teil.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_15",
+   "s": "Muss ich den selbst schreiben?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_16",
+   "s": "Nein, das musst du nicht.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_17",
+   "s": "Die Praxis schickt den Plan an die Kasse.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_18",
+   "s": "Nur mit der Behandlung darfst du nicht anfangen, bevor die Kasse Ja sagt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_19",
+   "s": "Sabine lacht und öffnet ihren dicken Ordner.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_20",
+   "s": "Sie ist Buchhalterin, und bei ihr hat jede Rechnung ihren Platz.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_21",
+   "s": "Markus steht auf und steckt den Brief ein.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_22",
+   "s": "Weißt du was?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_23",
+   "s": "Ich frage heute einfach.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_24",
+   "s": "Fragen kostet ja nichts.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_25",
+   "s": "Die Kasse zahlt die Rechnung direkt, nicht du.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_26",
+   "s": "Jemand kommt ohne Schlüssel in deine Wohnung und stiehlt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_27",
+   "s": "Das Ergebnis, wenn etwas kaputt ist: Es kostet Geld.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_28",
+   "s": "Du sagst der Versicherung sofort: Etwas ist passiert.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_29",
+   "s": "Haftpflicht, Hausrat oder Kasko – das sind Arten davon.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_30",
+   "s": "Diese Fälle sind in der Versicherung mit drin.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_31",
+   "s": "Du bist der Grund für ein Problem.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_32",
+   "s": "Das Formular, wenn etwas kaputtgegangen ist.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_33",
+   "s": "Meine Oma braucht neue Zähne, und der ist leider ziemlich teuer.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_34",
+   "s": "Seit Januar zahle ich bei meiner Kasse höhere .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_35",
+   "s": "Nach drei Wochen hat die Kasse meinem Vater die Kosten .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_36",
+   "s": "Unser Nachbar ist von der privaten in die Kasse gewechselt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_37",
+   "s": "In unserem Sportverein sind jetzt über hundert .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_38",
+   "s": "Für die Kur muss meine Kollegin zuerst einen stellen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_39",
+   "s": "Vor dem Autokauf will sich mein Cousin im Autohaus .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_40",
+   "s": "Meine Tante zahlt jeden Monat zwölf Euro für eine .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_41",
+   "s": "Für die neuen Zähne hat Opa schon einen Antrag gegeben.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_42",
+   "s": "Beim Umzug hat mein Mitbewohner einen Schaden an der Wand gemacht.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_43",
+   "s": "Meine Nachbarin hat über den Einbruch sofort bei der Polizei gemeldet.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_44",
+   "s": "Vor dem Vertrag will mein Bruder eine Konsultation bekommen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_45",
+   "s": "Meine Freundin ist in einer staatlichen Krankenkasse versichert.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de88_U10_part1_46",
+   "s": "Die Hausratversicherung bedeckt auch Schäden durch Wasser.",
+   "src": "part1.html"
+  }
+ ]
+}
