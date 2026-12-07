@@ -1,0 +1,163 @@
+{
+ "slug": "en8_U8_A1_2026-12-07",
+ "date": "2026-12-07",
+ "date_h": "07.12.2026",
+ "id": "en8_U8",
+ "level": "A1",
+ "title": "Colors & Everyday Objects · lesson 8",
+ "stufe": "A1",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "gray /ɡreɪ/ (амер. написание; брит. grey)",
+   "tr": "серый",
+   "ex": "My cat is gray.",
+   "ext": "Моя кошка серая.",
+   "k": "c"
+  },
+  {
+   "w": "brown /braʊn/",
+   "tr": "коричневый",
+   "ex": "I've got a brown bag.",
+   "ext": "У меня коричневая сумка.",
+   "k": "c"
+  },
+  {
+   "w": "purple /ˈpɝː.pəl/",
+   "tr": "фиолетовый",
+   "ex": "Grapes are purple.",
+   "ext": "Виноград фиолетовый.",
+   "k": "c"
+  },
+  {
+   "w": "pink /pɪŋk/",
+   "tr": "розовый",
+   "ex": "Her phone is pink.",
+   "ext": "Её телефон розовый.",
+   "k": "c"
+  },
+  {
+   "w": "orange /ˈɔːr.ɪndʒ/ (an orange …)",
+   "tr": "оранжевый",
+   "ex": "It's an orange car.",
+   "ext": "Это оранжевая машина.",
+   "k": "c"
+  },
+  {
+   "w": "light /laɪt/ (+ цвет: light blue)",
+   "tr": "светлый, светло-",
+   "ex": "My cup is light blue.",
+   "ext": "Моя чашка светло-голубая.",
+   "k": "c"
+  },
+  {
+   "w": "dark /dɑːrk/ (+ цвет: dark green)",
+   "tr": "тёмный, тёмно-",
+   "ex": "His bag is dark green.",
+   "ext": "Его сумка тёмно-зелёная.",
+   "k": "c"
+  },
+  {
+   "w": "an umbrella /ʌmˈbrel.ə/",
+   "tr": "зонт",
+   "ex": "Here's a big umbrella.",
+   "ext": "Вот большой зонт.",
+   "k": "c"
+  },
+  {
+   "w": "glasses /ˈɡlæs.ɪz/ (plural: my glasses are …)",
+   "tr": "очки",
+   "ex": "Her glasses are black.",
+   "ext": "Её очки чёрные.",
+   "k": "c"
+  },
+  {
+   "w": "a bottle /ˈbɑː.t̬əl/",
+   "tr": "бутылка",
+   "ex": "The bottle is small.",
+   "ext": "Бутылка маленькая.",
+   "k": "c"
+  },
+  {
+   "w": "a notebook /ˈnoʊt.bʊk/",
+   "tr": "тетрадь, блокнот (не ноутбук!)",
+   "ex": "My notebook is red.",
+   "ext": "Моя тетрадь красная.",
+   "k": "c"
+  },
+  {
+   "w": "a purse /pɝːs/ (амер.: женская сумочка)",
+   "tr": "(женская) сумочка",
+   "ex": "Her purse is small.",
+   "ext": "Её сумочка маленькая.",
+   "k": "c"
+  },
+  {
+   "w": "keys /kiːz/ (a key",
+   "f": "keys)",
+   "tr": "ключи",
+   "ex": "My keys are in my bag.",
+   "ext": "Мои ключи в сумке.",
+   "k": "c"
+  },
+  {
+   "w": "a wallet /ˈwɑː.lɪt/",
+   "tr": "кошелёк, бумажник",
+   "ex": "His wallet is brown.",
+   "ext": "Его кошелёк коричневый.",
+   "k": "c"
+  },
+  {
+   "w": "headphones /ˈhed.foʊnz/ (plural)",
+   "tr": "наушники",
+   "ex": "My headphones are white.",
+   "ext": "Мои наушники белые.",
+   "k": "c"
+  },
+  {
+   "w": "a charger /ˈtʃɑːr.dʒɚ/",
+   "tr": "зарядка (зарядное устройство)",
+   "ex": "My charger is white.",
+   "ext": "Моя зарядка белая.",
+   "k": "s"
+  },
+  {
+   "w": "plastic /ˈplæs.tɪk/",
+   "tr": "пластиковый",
+   "ex": "It's a plastic cup.",
+   "ext": "Это пластиковый стакан.",
+   "k": "s"
+  },
+  {
+   "w": "round /raʊnd/",
+   "tr": "круглый",
+   "ex": "The table is round.",
+   "ext": "Стол круглый.",
+   "k": "s"
+  },
+  {
+   "w": "a lunchbox /ˈlʌntʃ.bɑːks/",
+   "tr": "ланч-бокс, контейнер для обеда",
+   "ex": "Her lunchbox is blue.",
+   "ext": "Её ланч-бокс синий.",
+   "k": "s"
+  },
+  {
+   "w": "bright /braɪt/",
+   "tr": "яркий",
+   "ex": "It's a bright yellow bag.",
+   "ext": "Это ярко-жёлтая сумка.",
+   "k": "s"
+  },
+  {
+   "w": "metal /ˈmet̬.əl/",
+   "tr": "металлический",
+   "ex": "It's a metal bottle.",
+   "ext": "Это металлическая бутылка.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
