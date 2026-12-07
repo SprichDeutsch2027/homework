@@ -191,7 +191,6 @@
   }
  ],
  "check": true,
- "nparts": 3,
- "part2": true,
- "part3": true
+ "nparts": 2,
+ "part2": true
 }
