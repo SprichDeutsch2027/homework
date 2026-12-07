@@ -1,0 +1,194 @@
+{
+ "slug": "de92_U10_A2_2026-12-07",
+ "date": "2026-12-07",
+ "date_h": "07.12.2026",
+ "id": "de92_U10",
+ "level": "A2",
+ "title": "Hausordnung & Ruhezeiten · урок 10",
+ "stufe": "A2",
+ "lang": "uk",
+ "part1": true,
+ "words": [
+  {
+   "w": "die Hausordnung",
+   "f": "die Hausordnungen",
+   "tr": "правила будинку",
+   "ex": "Die Hausordnung hängt im Eingang.",
+   "ext": "Правила будинку висять біля входу.",
+   "k": "c"
+  },
+  {
+   "w": "der Lärm (nur Singular)",
+   "tr": "шум",
+   "ex": "Der Lärm von der Straße ist laut.",
+   "ext": "Шум з вулиці гучний.",
+   "k": "c"
+  },
+  {
+   "w": "bohren",
+   "f": "hat gebohrt",
+   "tr": "свердлити",
+   "ex": "Ich bohre ein Loch.",
+   "ext": "Я свердлю дірку.",
+   "k": "c"
+  },
+  {
+   "w": "die Nachbarin",
+   "f": "die Nachbarinnen",
+   "tr": "сусідка",
+   "ex": "Meine Nachbarin ist sehr nett.",
+   "ext": "Моя сусідка дуже мила.",
+   "k": "c"
+  },
+  {
+   "w": "mittags",
+   "tr": "в обід, опівдні",
+   "ex": "Mittags esse ich zu Hause.",
+   "ext": "В обід я їм удома.",
+   "k": "c"
+  },
+  {
+   "w": "der Hausmeister",
+   "f": "die Hausmeister",
+   "tr": "двірник, завгосп будинку",
+   "ex": "Der Hausmeister repariert die Tür.",
+   "ext": "Двірник ремонтує двері.",
+   "k": "c"
+  },
+  {
+   "w": "stören + Akk.",
+   "tr": "заважати",
+   "ex": "Die Musik stört mich.",
+   "ext": "Музика мені заважає.",
+   "k": "c"
+  },
+  {
+   "w": "die Nachtruhe (nur Singular)",
+   "tr": "нічна тиша",
+   "ex": "Um 22 Uhr beginnt die Nachtruhe.",
+   "ext": "О 22 годині починається нічна тиша.",
+   "k": "c"
+  },
+  {
+   "w": "der Zettel",
+   "f": "die Zettel",
+   "tr": "записка, папірець",
+   "ex": "Ich schreibe einen Zettel.",
+   "ext": "Я пишу записку.",
+   "k": "c"
+  },
+  {
+   "w": "hämmern",
+   "f": "hat gehämmert",
+   "tr": "стукати молотком",
+   "ex": "Er hämmert im Keller.",
+   "ext": "Він стукає молотком у підвалі.",
+   "k": "c"
+  },
+  {
+   "w": "sich beschweren über + Akk.",
+   "f": "hat sich beschwert",
+   "tr": "скаржитися на",
+   "ex": "Sie beschwert sich über den Hund.",
+   "ext": "Вона скаржиться на собаку.",
+   "k": "c"
+  },
+  {
+   "w": "die Ruhezeit",
+   "f": "die Ruhezeiten",
+   "tr": "час тиші, тиха година",
+   "ex": "Jetzt ist Ruhezeit.",
+   "ext": "Зараз час тиші.",
+   "k": "c"
+  },
+  {
+   "w": "die Treppe putzen",
+   "f": "hat die Treppe geputzt",
+   "tr": "мити сходи",
+   "ex": "Heute putze ich die Treppe.",
+   "ext": "Сьогодні я мию сходи.",
+   "k": "c"
+  },
+  {
+   "w": "Bescheid sagen + Dat.",
+   "f": "hat Bescheid gesagt",
+   "tr": "попередити, повідомити",
+   "ex": "Sag mir bitte Bescheid!",
+   "ext": "Повідом мені, будь ласка!",
+   "k": "c"
+  },
+  {
+   "w": "einhalten",
+   "f": "hält ein, hat eingehalten",
+   "tr": "дотримуватися",
+   "ex": "Wir halten die Regeln ein.",
+   "ext": "Ми дотримуємося правил.",
+   "k": "c"
+  },
+  {
+   "w": "runterdrehen",
+   "f": "hat runtergedreht",
+   "tr": "зменшити (гучність)",
+   "ex": "Dreh die Musik runter!",
+   "ext": "Зроби музику тихіше!",
+   "k": "s"
+  },
+  {
+   "w": "der Flur",
+   "f": "die Flure",
+   "tr": "коридор, під'їзд",
+   "ex": "Im Flur ist es dunkel.",
+   "ext": "У коридорі темно.",
+   "k": "s"
+  },
+  {
+   "w": "der Kinderwagen",
+   "f": "die Kinderwagen",
+   "tr": "дитячий візок",
+   "ex": "Der Kinderwagen ist neu.",
+   "ext": "Візок новий.",
+   "k": "s"
+  },
+  {
+   "w": "der Fahrradkeller",
+   "f": "die Fahrradkeller",
+   "tr": "підвал для велосипедів",
+   "ex": "Mein Rad steht im Fahrradkeller.",
+   "ext": "Мій велосипед стоїть у підвалі.",
+   "k": "s"
+  },
+  {
+   "w": "klingeln",
+   "f": "hat geklingelt",
+   "tr": "дзвонити (у двері)",
+   "ex": "Jemand klingelt.",
+   "ext": "Хтось дзвонить у двері.",
+   "k": "s"
+  },
+  {
+   "w": "Rücksicht nehmen auf + Akk.",
+   "f": "hat Rücksicht genommen",
+   "tr": "зважати на інших",
+   "ex": "Wir nehmen Rücksicht auf die Kinder.",
+   "ext": "Ми зважаємо на дітей.",
+   "k": "s"
+  },
+  {
+   "w": "die Waschmaschine",
+   "f": "die Waschmaschinen",
+   "tr": "пральна машина",
+   "ex": "Die Waschmaschine ist laut.",
+   "ext": "Пральна машина гучна.",
+   "k": "s"
+  },
+  {
+   "w": "leise",
+   "tr": "тихо, тихий",
+   "ex": "Sprich bitte leise!",
+   "ext": "Говори, будь ласка, тихо!",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
