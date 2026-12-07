@@ -1,0 +1,80 @@
+{
+ "tl": "en",
+ "items": [
+  {
+   "id": "en25_U10_part2_0",
+   "s": "Would you like some tea?",
+   "src": "part2.html"
+  },
+  {
+   "id": "en25_U10_part2_1",
+   "s": "Is there any salt?",
+   "src": "part2.html"
+  },
+  {
+   "id": "en25_U10_part2_2",
+   "s": "Yes, there are two in the pan.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en25_U10_part2_3",
+   "s": "No, sorry, there isn't.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en25_U10_part2_4",
+   "s": "We ate it all.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en25_U10_part2_5",
+   "s": "I'm really hungry.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en25_U10_part2_6",
+   "s": "Just a little, please.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en25_U10_part2_7",
+   "s": "Almost every day in winter.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en25_U10_part2_8",
+   "s": "Yes, he always has some toast.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en25_U10_part2_9",
+   "s": "I make a few every Sunday.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en25_U10_part2_10",
+   "s": "Yes, my grandma bakes some every Sunday.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en25_U10_part2_11",
+   "s": "Every Saturday, my friends and I eat at a little diner near the park.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en25_U10_part2_12",
+   "s": "Breakfast is served there all day, so nobody hurries.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en25_U10_part2_13",
+   "s": "She wanted to get some milk.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en25_U10_part2_14",
+   "s": "Is it your mom's?",
+   "src": "part2.html"
+  }
+ ]
+}
