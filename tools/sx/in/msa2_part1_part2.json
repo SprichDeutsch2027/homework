@@ -1,0 +1,835 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "msa2_part1_part2_0",
+   "s": "Ohne mein Smartphone finde ich in einer fremden Stadt keinen Weg.",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_1",
+   "s": "In der großen Pause essen wir in der Mensa.",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_2",
+   "s": "Auf dem Spielplatz gilt ein Verbot für Hunde.",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_3",
+   "s": "Für Mathe brauche ich Ruhe und viel Konzentration.",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_4",
+   "s": "Die Musik lenkt mich beim Lernen ab.",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_5",
+   "s": "Die Schulleitung hat einen Brief an alle Eltern geschickt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_6",
+   "s": "Im Fußball gibt es klare Regeln.",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_7",
+   "s": "Die Stadt hat ein günstiges Ticket für Schüler eingeführt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_8",
+   "s": "Im Urlaub ist meine Erreichbarkeit eingeschränkt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_9",
+   "s": "Im Notfall wählt man die 112.",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_10",
+   "s": "Im Bus kontrolliert heute jemand die Fahrkarten.",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_11",
+   "s": "Eine neue Studie untersucht, wie viel Jugendliche schlafen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_12",
+   "s": "Es ist sinnvoll, vor einer Prüfung genug zu schlafen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_13",
+   "s": "Eine Medienpädagogin erklärt uns, wie man Fake News erkennt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_14",
+   "s": "Sie postet jeden Tag ein Foto von ihrem Hund.",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_15",
+   "s": "Kannst du mir die E-Mail weiterleiten?",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_16",
+   "s": "Als der Lehrer fragte, schwiegen alle.",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_17",
+   "s": "Er gibt nie zu, dass er sich geirrt hat.",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_18",
+   "s": "Ich habe die alten Fotos gelöscht.",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_19",
+   "s": "Unsere Schule hat eine neue eingeführt: Im Klassenraum wird nicht gegessen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_20",
+   "s": "Laute Musik kann beim Lernen stark .",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_21",
+   "s": "Laut einer neuen schlafen Jugendliche unter der Woche zu wenig.",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_22",
+   "s": "In einem ruft man sofort die 112 an.",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_23",
+   "s": "Der Busfahrer heute die Fahrkarten besonders genau.",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_24",
+   "s": "Viele Eltern finden das von Süßigkeiten an der Schule übertrieben.",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_25",
+   "s": "Ich finde es , die Hausaufgaben direkt nach der Schule zu machen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_26",
+   "s": "Die hat beschlossen, dass der Unterricht am Freitag früher endet.",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_27",
+   "s": "AWort aus einer anderen Sprache, z.",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_28",
+   "s": "Fgrammatisch unvollständiger Satz, z.",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_29",
+   "s": "Seit dem Sommer gibt es an der Schule am Feldrand eine Fahrrad-AG.",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_30",
+   "s": "Ein Text behauptet: «Ältere Schüler sind vor allem mit dem Fahrrad unterwegs.» Verdeutlicht die Tabelle diese Aussage?",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_31",
+   "s": "Regel 3: Einschub — eingeschobener Nebensatz (z.",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_32",
+   "s": "Relativsatz) oder Apposition wird von zwei Kommas eingeschlossen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_33",
+   "s": "R (Rechtschreibung), Z (Zeichensetzung), G (Grammatik), A (Ausdruck).",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_34",
+   "s": "Was meint ihr?",
+   "src": "part1.html"
+  },
+  {
+   "id": "msa2_part1_part2_35",
+   "s": "Bearbeitungszeit: 175 Minuten (Trainingszeit; in der Prüfung: 155 Minuten).",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_36",
+   "s": "Die mit * gekennzeichnete Aufgabe muss nicht bearbeitet werden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_37",
+   "s": "Sie ermöglicht zusätzliche Punkte; für die Note E 1 muss sie richtig gelöst werden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_38",
+   "s": "Im Bereich III fließt die sprachliche Gestaltung zu 50 % in die Bewertung ein.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_39",
+   "s": "Lies zuerst den Text genau.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_40",
+   "s": "Du darfst im Text markieren.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_41",
+   "s": "Fach mit der Nummer 23 bleibt bis zum Nachmittag geschlossen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_42",
+   "s": "Handys ausgeschaltet in den Fächern.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_43",
+   "s": "Verbot im Sommer mit großer Mehrheit beschlossen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_44",
+   "s": "Lehrkräfte nur stichprobenartig.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_45",
+   "s": "Drei Gründe nennt sie.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_46",
+   "s": "Und die Schülerinnen und Schüler?",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_47",
+   "s": "Handy-Zombies herum“, erzählt er.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_48",
+   "s": "Merve, 16, sieht das kritischer.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_49",
+   "s": "Ausbildung oder das Abitur.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_50",
+   "s": "Ob die Regel wirkt, wollte die Schule genau wissen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_51",
+   "s": "Schülerinnen und Schüler sowie 38 Lehrkräfte befragt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_52",
+   "s": "Ergebnisse sind nicht spektakulär, aber deutlich.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_53",
+   "s": "Nachmittag offenbar nach.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_54",
+   "s": "Genau hier setzt die Kritik von Tobias Reimann an.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_55",
+   "s": "Auch unter den Eltern ist das Verbot umstritten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_56",
+   "s": "Schulkonferenz dagegen gestimmt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_57",
+   "s": "Zeitung lesen möchte.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_58",
+   "s": "Jamal und Merve wieder vor dem grauen Schrank.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_59",
+   "s": "„Zwölf neue Nachrichten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_60",
+   "s": "Originaltext für Übungszwecke.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_61",
+   "s": "Personen, Schule, Zahlen und Ereignisse sind frei erfunden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_62",
+   "s": "Wofür nutzt du dein Handy in der Pause?",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_63",
+   "s": "Befragung an der Stadtteilschule Wiesenkamp vor Einführung der Handyregel (Klassen 7–10).",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_64",
+   "s": "Angaben in Prozent, Mehrfachnennungen möglich.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_65",
+   "s": "Befragt: 412 Schülerinnen und Schüler.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_66",
+   "s": "Daten fiktiv, für Übungszwecke.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_67",
+   "s": "Überprüfe die folgenden Aussagen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_68",
+   "s": "Kreuze an, ob sie richtig oder falsch sind, und notiere jeweils einen passenden Textbeleg (Zitat).",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_69",
+   "s": "Zeilenangaben werden nicht verlangt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_70",
+   "s": "Die Schülerinnen und Schüler dürfen ihr Handy in der großen Pause aus der Handygarage holen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_71",
+   "s": "Merve befürchtet, dass Jugendliche den vernünftigen Umgang mit dem Handy nicht lernen, wenn man es ihnen wegnimmt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_72",
+   "s": "Herr Kröger hat in der Schulkonferenz für die neue Handyregel gestimmt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_73",
+   "s": "Viele Lehrkräfte haben beobachtet, dass es nach der großen Pause im Unterricht schneller ruhig wird.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_74",
+   "s": "Der Text lässt sich in acht Abschnitte gliedern.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_75",
+   "s": "Ordne jedem Abschnitt die passende Überschrift zu und trage ihre Nummer in die Tabelle ein.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_76",
+   "s": "Jede Überschrift passt nur einmal.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_77",
+   "s": "In der Reportage werden verschiedene Gründe und Meinungen genannt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_78",
+   "s": "Kreuze an, ob die folgenden Aussagen nach dem Text zutreffen oder nicht zutreffen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_79",
+   "s": "Die Schule hat die Handyregel eingeführt, um die Schülerinnen und Schüler zu bestrafen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_80",
+   "s": "Nach eigenen Angaben lassen sich die Jugendlichen im Unterricht seltener durch ihr Handy ablenken.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_81",
+   "s": "Seit dem Verbot verbringen die Jugendlichen insgesamt weniger Zeit am Bildschirm.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_82",
+   "s": "Heimlich gemachte Fotos und Videos aus dem Unterricht waren ein Grund für die neue Regel.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_83",
+   "s": "Der Medienpädagoge lehnt Handyverbote an Schulen grundsätzlich ab.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_84",
+   "s": "In bestimmten Situationen dürfen Handys im Unterricht benutzt werden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_85",
+   "s": "Erläutere den fett gedruckten Satzteil im Zusammenhang des Textes.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_86",
+   "s": "Erläutere kurz, welches Problem im Abschnitt Z. 77–89 dargestellt wird.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_87",
+   "s": "Zitiere eine Textstelle, die zu diesem Spruch passt, und gib die Zeilen an.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_88",
+   "s": "Hier findest du vier Zusammenfassungen der Reportage.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_89",
+   "s": "Die Reportage beschreibt eine Hamburger Schule, an der die Schülerinnen und Schüler ihre Handys während des Unterrichts abgeben müssen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_90",
+   "s": "Die Jugendlichen lehnen die Regel geschlossen ab und wollen sie mithilfe des Elternrats wieder abschaffen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_91",
+   "s": "Eine Befragung zeigt, dass sie sich seitdem schlechter konzentrieren können.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_92",
+   "s": "Die Schulleiterin will trotzdem an dem Verbot festhalten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_93",
+   "s": "In der Reportage geht es um Jamal und Merve.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_94",
+   "s": "Jamal schiebt sein Handy jeden Morgen in das Fach mit der Nummer 23 und spielt in der Pause Tischtennis.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_95",
+   "s": "Merve ist Klassensprecherin der 10a.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_96",
+   "s": "Am Nachmittag holen beide ihre Handys wieder ab, und Jamal hat zwölf neue Nachrichten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_97",
+   "s": "Die Reportage berichtet über eine Hamburger Stadtteilschule, an der private Handys während der Schulzeit in einer Handygarage bleiben müssen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_98",
+   "s": "Die Schulleiterin begründet die Regel mit besserer Konzentration, lebendigeren Pausen und dem Schutz vor Cybermobbing.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_99",
+   "s": "Eine Befragung zeigt erste Erfolge, die gesamte Bildschirmzeit ist jedoch nicht gesunken.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_100",
+   "s": "Ein Medienpädagoge fordert zusätzlich Medienkompetenz, ein Vater kritisiert die fehlende Erreichbarkeit.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_101",
+   "s": "Die Regel soll nach einem Jahr überprüft werden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_102",
+   "s": "Die Reportage zeigt, dass Handyverbote an Schulen die beste Lösung sind.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_103",
+   "s": "Seit der Einführung der Handygarage verbringen die Jugendlichen viel weniger Zeit am Bildschirm, und auch der Medienpädagoge lobt die Regel.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_104",
+   "s": "Nur ein Vater ist dagegen, aber seine Sorge ist übertrieben.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_105",
+   "s": "Am besten passt Zusammenfassung Nr.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_106",
+   "s": "Sieh dir das Diagramm im Material genau an.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_107",
+   "s": "Kreuze an, ob die Aussagen richtig oder falsch sind.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_108",
+   "s": "Mehr als die Hälfte der befragten Mädchen nutzt das Handy in der Pause für Videos oder soziale Medien.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_109",
+   "s": "Bei den Jungen steht das Spielen an erster Stelle.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_110",
+   "s": "Jungen spielen in der Pause mehr als doppelt so häufig auf dem Handy wie Mädchen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_111",
+   "s": "Mehr als ein Viertel der Befragten nutzt das Handy in der Pause für die Schule.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_112",
+   "s": "Die Schulleiterin sagt, früher hätten viele Kinder in den Pausen nur noch auf ihre Bildschirme gestarrt, statt miteinander zu reden (Z. 29–31).",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_113",
+   "s": "Überprüfe, ob das Diagramm diese Aussage verdeutlicht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_114",
+   "s": "Formuliere ein Urteil und begründe es mit Angaben aus dem Diagramm.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_115",
+   "s": "Hinweis: Diese Aufgabe muss nicht bearbeitet werden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_116",
+   "s": "Sie ermöglicht es jedoch, zusätzliche Punkte zu erhalten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_117",
+   "s": "Das Erreichen der Note E 1 erfordert, dass auch diese Aufgabe richtig gelöst wird.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_118",
+   "s": "Die sprachliche Gestaltung (Textaufbau, Ausdruck, Grammatik, Rechtschreibung, Zeichensetzung) fließt in die Bewertung mit ein.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_119",
+   "s": "Lies den folgenden Kommentar aus einer Hamburger Schülerzeitung.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_120",
+   "s": "Handygaragen sind gerade groß in Mode.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_121",
+   "s": "Immer mehr Schulen sperren die Smartphones ihrer Schülerinnen und Schüler weg und freuen sich über ruhige Pausen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_122",
+   "s": "Das klingt vernünftig.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_123",
+   "s": "Doch wer glaubt, ein gesellschaftliches Problem lasse sich mit einem Metallschrank lösen, macht es sich zu leicht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_124",
+   "s": "Wir Jugendlichen leben in einer digitalen Welt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_125",
+   "s": "Im Beruf, im Studium und im Alltag werden wir ständig mit Smartphones arbeiten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_126",
+   "s": "Wo, wenn nicht in der Schule, sollen wir lernen, das Gerät klug zu nutzen – und es auch einmal wegzulegen?",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_127",
+   "s": "Ein Verbot nimmt uns genau diese Übung ab.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_128",
+   "s": "Es ist bequem für die Erwachsenen, aber es bringt uns nichts bei.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_129",
+   "s": "Natürlich darf das Handy im Unterricht nicht ständig piepen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_130",
+   "s": "Dafür braucht es aber keinen Schrank, sondern klare Absprachen, gute Vorbilder und Lehrkräfte, die das Smartphone auch einmal als Werkzeug einsetzen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_131",
+   "s": "Wer Verantwortung lernen soll, muss Verantwortung bekommen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_132",
+   "s": "Also, liebe Schulen: weniger wegsperren, mehr erklären!",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_133",
+   "s": "Person frei erfunden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_134",
+   "s": "Arbeite heraus, welche Haltung der Autor zu Handyverboten an Schulen einnimmt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_135",
+   "s": "Der Autor schreibt: „Wer Verantwortung lernen soll, muss Verantwortung bekommen.“ Gib mit eigenen Worten wieder, was er damit meint, und nimm begründet Stellung dazu.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_136",
+   "s": "Im Abschnitt Z. 69–75 stehen mehrere Fremdwörter.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_137",
+   "s": "Finde zu jeder Erklärung das passende Fremdwort aus diesem Abschnitt und schreibe es so auf, wie es im Text steht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_138",
+   "s": "Jamal erzählt: „Früher standen in der Pause überall Handy-Zombies herum“ (Z. 37–38).",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_139",
+   "s": "Erkläre den Ausdruck „Handy-Zombies“ im Zusammenhang des Textes.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_140",
+   "s": "Im Abschnitt Z. 95–100 stehen zwei grammatisch unvollständige Sätze (Ellipsen).",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_141",
+   "s": "Ordne den Sätzen aus dem Text die passenden Kommaregeln zu und kreuze an.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_142",
+   "s": "Mehrfachnennungen sind möglich.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_143",
+   "s": "Regel 1: Das Komma trennt gleichrangige Wörter oder Wortgruppen in einer Aufzählung.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_144",
+   "s": "Regel 2: Das Komma trennt Hauptsatz und Nebensatz (der Nebensatz steht vor oder nach dem Hauptsatz).",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_145",
+   "s": "Regel 3: Kommas schließen einen Einschub ein (z.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_146",
+   "s": "B. einen eingeschobenen Nebensatz oder eine Apposition).",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_147",
+   "s": "Regel 4: Das Komma trennt eine Infinitivgruppe (z.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_148",
+   "s": "Ein Schüler hat eine Zusammenfassung der Reportage geschrieben.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_149",
+   "s": "Sein Text enthält 24 Fehler (Rechtschreibung, Zeichensetzung, Grammatik, Ausdruck).",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_150",
+   "s": "Überarbeite den Text: Markiere die Fehler und schreibe die richtige Form jeweils in die Zeile darunter.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_151",
+   "s": "Schrank legen den sie Handygarage nennen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_152",
+   "s": "Außerdem sie will Cybermobbing verhindern.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_153",
+   "s": "Bildschirmzeit am Tag, nicht kürzer geworden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_154",
+   "s": "Die Schule will die Regel nach ein Jahr überprüfen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_155",
+   "s": "Hinweis: Die sprachliche Gestaltung (Textaufbau, Ausdruck, Grammatik, Rechtschreibung, Zeichensetzung) fließt in diesem Bereich zu 50 % in die Bewertung ein.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_156",
+   "s": "Wähle eine der beiden Aufgaben aus.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_157",
+   "s": "Auch an deiner Schule wird überlegt, eine Handygarage einzuführen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_158",
+   "s": "Die Schülerzeitung bittet dich um einen Artikel zum Thema „Handyfreie Schule – ja oder nein?“.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_159",
+   "s": "Verfasse den Artikel.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_160",
+   "s": "Lina_15: Hallo zusammen!",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_161",
+   "s": "An unserer Schule gibt es seit Kurzem eine Handygarage.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_162",
+   "s": "Mein Opa meinte gestern, früher hätten alle auch ohne Handy gut gelebt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_163",
+   "s": "Da habe ich mich gefragt: Gibt es ein Gerät, ohne das ihr nicht leben könntet?",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_164",
+   "s": "Ich bin gespannt auf eure Antworten!",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa2_part1_part2_165",
+   "s": "Schreibe einen Forumsbeitrag als Antwort.",
+   "src": "part2.html"
+  }
+ ]
+}
