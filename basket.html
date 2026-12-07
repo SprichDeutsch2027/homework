@@ -29,6 +29,7 @@ h1{font:700 clamp(30px,5vw,44px)/1.05 'Unbounded','Onest',sans-serif;letter-spac
 /* группы */
 .grp{margin:0 0 22px}
 .gh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px}
+.gh h3 .gsrc{font:600 15px/1.3 'Onest',sans-serif;color:var(--mute)}
 .gh h3{margin:0;font:700 19px/1.2 'Unbounded','Onest',sans-serif}.gh h3 small{font:600 14px 'Onest';color:var(--mute);margin-left:6px}
 .gh .st{color:var(--mute);font-size:14px}.gh .sp{flex:1}
 .gh .few{color:var(--mute);font-size:13px}
@@ -91,7 +92,7 @@ h1{font:700 clamp(30px,5vw,44px)/1.05 'Unbounded','Onest',sans-serif;letter-spac
 <div id="lib"><div class="bar" id="bar" hidden></div><div class="bar2" id="bar2" hidden></div><div class="msg" id="msg" role="status"></div>
 <div id="out"></div></div>
 </main>
-<script src="site.js?v=43" defer></script>
+<script src="site.js?v=44" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const ru = () => { try { return localStorage.getItem("wr_ui_l") === "ru" } catch (e) { return false } };
@@ -100,7 +101,7 @@ document.addEventListener("DOMContentLoaded", () => {
       gate: "Войди или зарегистрируйся — и Корзинка сохранится на любом устройстве.", in: "Войти", reg: "Регистрация",
       empty: "Пока пусто. Дважды тапни любое немецкое или английское слово на сайте, а потом выбери «Оставить в Корзинке».", all: "Все", learn: "В тренажёр",
       pend: n => `Внизу в панели ещё ${n} — нажми «Оставить в корзине», чтобы они попали сюда.`, del: "Убрать", say: "Послушать", toTr: n => `✓ ${n} — в тренажёре, раздел «Мои слова»`, load: "Загружаю…",
-      group: "Группы:", gList: "Список", gTheme: "По темам", gLevel: "По уровню", other: "Разное", noLv: "Уровень не известен",
+      group: "Группы:", gList: "Список", gTheme: "По темам", gDate: "По занятиям", gLevel: "По уровню", today: "Сегодня", yday: "Вчера", noDate: "Без даты", other: "Разное", noLv: "Уровень не известен",
       syn: "Синонимы", ant: "Антонимы", fromText: "из текста", learned: "✓ выучено", due: "повторить", now: "🎯 Учи здесь и сейчас", few: "для тренировки нужно хотя бы 3 слова в Корзинке",
       learnedN: n => `выучено ${n}`, dueN: n => `повторить ${n}`, noEx: "пример не найден",
       how: "Сколько слов учим?", allW: n => `Все (${n})`, start: "Начать", close: "Закончить", next: "Дальше →", know: "Понятно →",
@@ -112,7 +113,7 @@ document.addEventListener("DOMContentLoaded", () => {
       gate: "Увійди або зареєструйся — і Кошик збережеться на будь-якому пристрої.", in: "Увійти", reg: "Реєстрація",
       empty: "Поки порожньо. Двічі торкнись будь-якого німецького чи англійського слова на сайті, а потім обери «Залишити в Кошику».", all: "Усі", learn: "У тренажер",
       pend: n => `Унизу в панелі ще ${n} — натисни «Залишити в кошику», щоб вони потрапили сюди.`, del: "Прибрати", say: "Послухати", toTr: n => `✓ ${n} — у тренажері, розділ «Мої слова»`, load: "Завантажую…",
-      group: "Групи:", gList: "Список", gTheme: "За темами", gLevel: "За рівнем", other: "Різне", noLv: "Рівень невідомий",
+      group: "Групи:", gList: "Список", gTheme: "За темами", gDate: "За заняттями", gLevel: "За рівнем", today: "Сьогодні", yday: "Вчора", noDate: "Без дати", other: "Різне", noLv: "Рівень невідомий",
       syn: "Синоніми", ant: "Антоніми", fromText: "з тексту", learned: "✓ вивчено", due: "повторити", now: "🎯 Учи тут і зараз", few: "для тренування треба хоча б 3 слова в Кошику",
       learnedN: n => `вивчено ${n}`, dueN: n => `повторити ${n}`, noEx: "приклад не знайдено",
       how: "Скільки слів вчимо?", allW: n => `Усі (${n})`, start: "Почати", close: "Завершити", next: "Далі →", know: "Зрозуміло →",
@@ -162,9 +163,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const play = o => playWord(head(o), o.tl);
 
   /* ---------- список и группы ---------- */
-  const grpKey = (o, I) => view === "theme" ? (I.t || "") : view === "level" ? (I.v || "") : "all";
-  const grpOrder = k => view === "theme" ? (k ? +k : 99) : view === "level" ? (k ? LVS.indexOf(k) : 99) : 0;
+  /* «За заняттями» (07.12): день, когда слово сохранено (o.at), + страница-источник (o.src — заголовок урока / теста), новые — сверху */
+  const dayOf = at => { if (!at) return ""; const d = new Date(at); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` };
+  const srcOf = o => { const s = String(o.src || "").replace(/\s*·\s*Sprich Deutsch\s*$/i, "").trim(); return /^(Sprich Deutsch|Кошик|Корзинка)$/i.test(s) ? "" : s };
+  const grpKey = (o, I) => view === "theme" ? (I.t || "") : view === "level" ? (I.v || "") : view === "date" ? dayOf(o.at) + "|" + srcOf(o) : "all";
+  const grpOrder = k => view === "theme" ? (k ? +k : 99) : view === "level" ? (k ? LVS.indexOf(k) : 99) : view === "date" ? (k[0] === "|" ? 1 : -+k.slice(0, 10).replace(/-/g, "")) : 0;
+  function dayName(day) { const t = T(), d = new Date(day + "T12:00:00"), now = new Date(), k = n => dayOf(now.getTime() - n * 864e5);
+    if (day === k(0)) return t.today; if (day === k(1)) return t.yday;
+    return d.toLocaleDateString(ru() ? "ru-RU" : "uk-UA", Object.assign({ day: "numeric", month: "long" }, d.getFullYear() !== now.getFullYear() ? { year: "numeric" } : {})) }
   const grpName = k => { const t = T(); if (view === "theme") return k ? `${TH[k][0]} ${TH[k][ru() ? 2 : 1]}` : `✳️ ${t.other}`;
+    if (view === "date") { const [day, src] = [k.slice(0, k.indexOf("|")), k.slice(k.indexOf("|") + 1)];
+      return `${day ? dayName(day) : t.noDate}${src ? ` <span class="gsrc">· ${esc(src)}</span>` : ""}` }
     if (view === "level") return k ? `<span class="lv ${k}">${k}</span>` : t.noLv; return t.all };
   const chips = (arr, cls) => arr.map(s => `<button class="chip${cls}" data-rel="${esc(s[0])}" lang="${tl0}" title="${esc(s[L1() === "ru" ? 1 : 2] || s[1] || "")}">${esc(s[0])} <small>${esc(first(s[L1() === "ru" ? 1 : 2] || ""))}</small>${s[3] ? ` <i>${s[3]}</i>` : ""}</button>`).join("");
   let tl0 = "de";
@@ -194,7 +203,7 @@ document.addEventListener("DOMContentLoaded", () => {
     $("bar").hidden = !Lst.length; $("bar2").hidden = !Lst.length;
     $("bar").innerHTML = `${langs.length > 1 ? `<div class="tabs"><button class="${tl ? "" : "on"}" data-tl="">${t.all} ${Lst.length}</button>${langs.map(l => `<button class="${tl === l ? "on" : ""}" data-tl="${l}">${l === "en" ? "🇬🇧" : "🇩🇪"} ${Lst.filter(o => o.tl === l).length}</button>`).join("")}</div>` : `<b>${Lst.length}</b>`}
       <span class="sp"></span>${ex ? `<button class="btn" data-x="copy">📋 ${ex.copy}</button><button class="btn" data-x="pdf">⬇️ ${ex.pdf}</button><button class="btn" data-x="prn">🖨 ${ex.prn}</button>` : ""}<button class="btn" data-x="learn">🧭 ${t.learn}</button>`;
-    $("bar2").innerHTML = `<span class="lab">${t.group}</span><div class="tabs">${[["list", t.gList], ["theme", t.gTheme], ["level", t.gLevel]].map(([k, n]) => `<button class="${view === k ? "on" : ""}" data-v="${k}">${n}</button>`).join("")}</div>`;
+    $("bar2").innerHTML = `<span class="lab">${t.group}</span><div class="tabs">${[["list", t.gList], ["theme", t.gTheme], ["date", t.gDate], ["level", t.gLevel]].map(([k, n]) => `<button class="${view === k ? "on" : ""}" data-v="${k}">${n}</button>`).join("")}</div>`;
     document.querySelectorAll("[data-tl]").forEach(b => b.onclick = () => { tl = b.dataset.tl; draw() });
     document.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { view = b.dataset.v; LS("sd_bk_view", view); draw() });
     if (!Lst.length) { $("out").innerHTML = `<div class="card empty">${t.empty}</div>`; return }

@@ -239,7 +239,7 @@
       lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=34"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=35"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
     l.onload = () => { fitBar(); crBar() }; document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -1246,7 +1246,7 @@
   }
   async function figVisit(force) {
     const lk = where().key === "lpart";
-    if (figBusy || document.hidden || (!force && Date.now() - lastAct > (lk ? 600000 : 120000)) || !ask.hidden || document.querySelector(".sxp:not([hidden]),.sacc:not([hidden]) .sacc-box") || document.documentElement.classList.contains("sd-printing")) return false;
+    if (figBusy || document.hidden || (!force && Date.now() - lastAct > (lk ? 600000 : 120000)) || !ask.hidden || document.querySelector(".sxp:not([hidden]),.sacc:not([hidden]) .sacc-card") || document.documentElement.classList.contains("sd-printing")) return false;
     if (!force && Date.now() - (+(LS("sd_gs_at") || 0)) < 30000) return false;            // помощник только что говорил — не перебиваем
     const x = lk ? await lkPick() : await figWord();      // на уроке — только по правилам урока (нет подходящего нового слова — не приходим)
     if (!x || figBusy) return false;
@@ -1524,7 +1524,7 @@
     window.sdLeaving = true; location.reload();
   }
   /* окно входа / регистрации / кабинета */
-  const mod = document.createElement("div"); mod.className = "sacc"; mod.hidden = true;
+  const mod = document.createElement("div"); mod.className = "sacc"; mod.hidden = true; let accDraft = "";
   function accOpen(mode, why) {
     const t = AT[lang()], a = accGet(); mode = a ? "me" : mode || "login";
     if (!mod.parentNode) document.body.appendChild(mod);
@@ -1553,6 +1553,8 @@
         <p class="sacc-err" role="alert"></p><button class="sacc-go" type="submit">${reg ? t.make : t.go}</button></form>
         <button class="sacc-sw" type="button">${reg ? t.toLogin : t.toReg}</button><p class="sacc-mute sacc-note">${t.note}</p></div>`;
       const f = mod.querySelector("form"), err = mod.querySelector(".sacc-err"), go = mod.querySelector(".sacc-go");
+      if (accDraft) f.username.value = accDraft;                    // ник, набранный до переключения «вход ↔ регистрация» (пароль не храним)
+      f.username.oninput = () => { accDraft = f.username.value };
       mod.querySelector(".sacc-sw").onclick = () => accOpen(reg ? "login" : "reg", why);
       f.onsubmit = async e => { e.preventDefault(); err.textContent = "";
         const nick = f.username.value.trim().replace(/\s+/g, " "), pass = f.password.value;
@@ -1570,10 +1572,15 @@
         window.sdLeaving = true; location.reload() };
       setTimeout(() => { const i = f.username; if (i && matchMedia("(pointer:fine)").matches) i.focus() }, 50);
     }
+    /* закрыть (07.12): вход и регистрацию — только ✕ (и Esc на пустой форме): промах пальцем мимо карточки, выделение текста в поле
+       «до края» или клавиатура телефона не закрывают окно и не стирают набранное. Кабинет — и по фону, но только если и нажали, и отпустили на фоне. */
     const close = () => { mod.hidden = true; document.documentElement.classList.remove("sacc-on") };
     mod.querySelector(".sacc-x").onclick = close;
-    mod.onclick = e => { if (e.target === mod) close() };
-    mod.onkeydown = e => { if (e.key === "Escape") close() };
+    let downBg = false;
+    mod.onpointerdown = e => { downBg = e.target === mod };
+    mod.onclick = e => { if (mode === "me" && downBg && e.target === mod) close(); downBg = false };
+    mod.onkeydown = e => { if (e.key !== "Escape") return; const f = mod.querySelector("form");
+      if (f && [...f.elements].some(x => x.value && x.type !== "submit")) return; close() };
   }
   window.siteAcc = { get: accGet, nick: () => (accGet() || {}).nick || "", call: accCall, data: accData, put: accPut, open: accOpen, logout: () => accDrop(false),
     saved, lessons: lessonsDone, sync: accSync };
