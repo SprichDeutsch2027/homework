@@ -1,0 +1,176 @@
+{
+ "slug": "en25_U10_A2_2026-12-07",
+ "date": "2026-12-07",
+ "date_h": "07.12.2026",
+ "id": "en25_U10",
+ "level": "A2",
+ "title": "Breakfast in America: Pancakes, Cereal & Eggs · lesson 10",
+ "stufe": "A2",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "toast /toʊst/ (uncountable: a piece of toast)",
+   "tr": "тост, поджаренный хлеб",
+   "ex": "I'd like some toast.",
+   "ext": "Я бы хотела тост.",
+   "k": "c"
+  },
+  {
+   "w": "cereal /ˈsɪriəl/ (uncountable)",
+   "tr": "хлопья, сухой завтрак",
+   "ex": "The kids love cereal.",
+   "ext": "Дети любят хлопья.",
+   "k": "c"
+  },
+  {
+   "w": "a pancake /ˈpænkeɪk/ (pancakes)",
+   "tr": "блин, оладья",
+   "ex": "Mom makes pancakes.",
+   "ext": "Мама печёт блины.",
+   "k": "c"
+  },
+  {
+   "w": "bacon /ˈbeɪkən/ (uncountable)",
+   "tr": "бекон",
+   "ex": "The bacon is crispy.",
+   "ext": "Бекон хрустящий.",
+   "k": "c"
+  },
+  {
+   "w": "syrup /ˈsɪrəp/ (uncountable)",
+   "tr": "сироп",
+   "ex": "Pass the syrup, please.",
+   "ext": "Передай сироп, пожалуйста.",
+   "k": "c"
+  },
+  {
+   "w": "a bagel /ˈbeɪɡəl/ (bagels)",
+   "tr": "бейгл",
+   "ex": "I want a bagel.",
+   "ext": "Я хочу бейгл.",
+   "k": "c"
+  },
+  {
+   "w": "cream cheese /ˌkrim ˈtʃiz/ (uncountable)",
+   "tr": "сливочный сыр",
+   "ex": "Add some cream cheese.",
+   "ext": "Добавь сливочного сыра.",
+   "k": "c"
+  },
+  {
+   "w": "oatmeal /ˈoʊtmil/ (uncountable)",
+   "tr": "овсянка",
+   "ex": "Oatmeal is hot.",
+   "ext": "Овсянка горячая.",
+   "k": "c"
+  },
+  {
+   "w": "yogurt /ˈjoʊɡərt/ (uncountable; a yogurt — стаканчик)",
+   "tr": "йогурт",
+   "ex": "I eat yogurt every day.",
+   "ext": "Я ем йогурт каждый день.",
+   "k": "c"
+  },
+  {
+   "w": "scrambled eggs /ˌskræmbəld ˈɛɡz/ (plural)",
+   "tr": "яичница-болтунья",
+   "ex": "The scrambled eggs are ready.",
+   "ext": "Болтунья готова.",
+   "k": "c"
+  },
+  {
+   "w": "a fried egg /ˌfraɪd ˈɛɡ/ (fried eggs)",
+   "tr": "яичница-глазунья (одно яйцо)",
+   "ex": "I'd like a fried egg.",
+   "ext": "Я бы хотела глазунью.",
+   "k": "c"
+  },
+  {
+   "w": "a sausage /ˈsɔsɪdʒ/ (sausages)",
+   "tr": "сосиска, колбаска",
+   "ex": "He eats two sausages.",
+   "ext": "Он ест две сосиски.",
+   "k": "c"
+  },
+  {
+   "w": "orange juice /ˈɔrɪndʒ ˌdʒus/ (uncountable; a glass of)",
+   "tr": "апельсиновый сок",
+   "ex": "A glass of orange juice, please.",
+   "ext": "Стакан апельсинового сока, пожалуйста.",
+   "k": "c"
+  },
+  {
+   "w": "jelly /ˈdʒɛli/ (uncountable; US — джем)",
+   "tr": "джем, повидло",
+   "ex": "I love strawberry jelly.",
+   "ext": "Я люблю клубничный джем.",
+   "k": "c"
+  },
+  {
+   "w": "a bowl /boʊl/ (bowls)",
+   "tr": "миска, глубокая тарелка",
+   "ex": "Get a bowl for your cereal.",
+   "ext": "Возьми миску для хлопьев.",
+   "k": "c"
+  },
+  {
+   "w": "peanut butter /ˈpinʌt ˌbʌtər/ (uncountable)",
+   "tr": "арахисовая паста",
+   "ex": "I like peanut butter.",
+   "ext": "Я люблю арахисовую пасту.",
+   "k": "s"
+  },
+  {
+   "w": "hash browns /ˈhæʃ ˌbraʊnz/ (plural)",
+   "tr": "картофельные оладьи",
+   "ex": "The hash browns are hot.",
+   "ext": "Картофельные оладьи горячие.",
+   "k": "s"
+  },
+  {
+   "w": "a refill /ˈrifɪl/",
+   "tr": "добавка (напитка)",
+   "ex": "Can I get a refill?",
+   "ext": "Можно ещё (долить)?",
+   "k": "s"
+  },
+  {
+   "w": "a diner /ˈdaɪnər/",
+   "tr": "дайнер, закусочная",
+   "ex": "Let's eat at the diner.",
+   "ext": "Давай поедим в дайнере.",
+   "k": "s"
+  },
+  {
+   "w": "a side order /ˈsaɪd ˌɔrdər/",
+   "tr": "гарнир, дополнительное блюдо",
+   "ex": "I'd like a side order of toast.",
+   "ext": "Мне ещё тост дополнительно.",
+   "k": "s"
+  },
+  {
+   "w": "skip /skɪp/ (skip breakfast)",
+   "tr": "пропускать",
+   "ex": "Don't skip breakfast.",
+   "ext": "Не пропускай завтрак.",
+   "k": "s"
+  },
+  {
+   "w": "a spoon /spun/",
+   "tr": "ложка",
+   "ex": "I need a spoon.",
+   "ext": "Мне нужна ложка.",
+   "k": "s"
+  },
+  {
+   "w": "a plate /pleɪt/",
+   "tr": "тарелка",
+   "ex": "Here's a plate.",
+   "ext": "Вот тарелка.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
