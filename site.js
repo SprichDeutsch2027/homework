@@ -239,7 +239,7 @@
       lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=35"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=36"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
     l.onload = () => { fitBar(); crBar() }; document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -2440,11 +2440,11 @@
     if (/github\.io$/.test(location.hostname)) fetch(`${ABA}/hit/${NS}/app-install`, { mode: "cors" }).catch(() => { }) });
   function appCard() {
     const hero = document.querySelector(".hero > div"); if (!hero || APP || EMBED || IN_MEET) return;
-    let c = document.querySelector(".sd-appcard");
+    let c = document.querySelector(".sd-appcard:not(.sd-pushcard)");
     const hid = +(LS("sd_app_x") || 0) > Date.now() - 30 * 864e5;
     if ((!bip && !IOS && !appDone) || (hid && !appDone)) { if (c) c.remove(); return }
     const t = APPT[lang()];
-    if (!c) { c = document.createElement("div"); c.className = "sd-appcard"; hero.appendChild(c) }
+    if (!c) { c = document.createElement("div"); c.className = "sd-appcard"; hero.insertBefore(c, hero.querySelector(".sd-pushcard")) }
     c.innerHTML = `<img src="${BASE}img/app/icon-192.png" alt="" width="48" height="48"><div class="sd-at"><b>${t.t}</b><small>${appDone ? t.ok : IOS && !bip ? t.ios : t.s}</small></div>` +
       (bip ? `<button class="sd-ai" type="button">${t.b}</button>` : "") + (appDone ? "" : `<button class="sd-ax" type="button" title="${t.x}" aria-label="${t.x}">✕</button>`);
     const ib = c.querySelector(".sd-ai"); if (ib) ib.onclick = async () => { const p = bip; if (!p) return; bip = null;
@@ -2453,6 +2453,97 @@
   }
   window.addEventListener("sd-bar", appCard);                    // смена языка УКР/РУС — перерисовать подпись
   appCard();                                                     // iPhone: подсказка сразу (там нет beforeinstallprompt)
+
+  /* ---- 🔔 Напоминания (push, 07.12; HANDOFF §65) ----
+     Карточка на главной (под «Установить»): включить, выбрать час, проверить, выключить. Подписка браузера (PushManager, ключ VAPID сервера
+     GET ?pushkey=1 → {pk}) уходит на Code.gs v21 (POST type: push, act: sub) — лист «Push». Раз в час сервер шлёт пустой push тем, у кого настал их час
+     и кто сегодня не заходил; текст сочиняет sw.js из push-state.json (кэш sd-shell-1): домашка, слова Корзинки на повторение, иначе — тренажёр.
+     sd_push = {id, h, pk}; при каждом сеансе — act: seen (сервер знает, что ученик заходил, и его часовой пояс). iPhone — только в установленном приложении. */
+  const PUSHT = {
+    uk: { t: "🔔 Нагадування", s: "Раз на день нагадаю про домашку й слова на повторення. Якщо ти вже займався — не турбую.", on: "Увімкнути", at: "о",
+          onS: h => `Щодня о ${h}:00, якщо сьогодні ти ще не займався.`, off: "Вимкнути", test: "Перевірити", sent: "Надіслано — глянь на сповіщення 👀",
+          wait: "Зачекай хвилину й спробуй ще.", denied: "Сповіщення для сайту заборонені в налаштуваннях браузера — дозволь їх там.", fail: "Не вийшло. Спробуй пізніше.", busy: "Хвилинку…" },
+    ru: { t: "🔔 Напоминания", s: "Раз в день напомню о домашке и словах на повторение. Если ты уже занимался — не беспокою.", on: "Включить", at: "в",
+          onS: h => `Каждый день в ${h}:00, если сегодня ты ещё не занимался.`, off: "Выключить", test: "Проверить", sent: "Отправлено — посмотри на уведомления 👀",
+          wait: "Подожди минуту и попробуй ещё.", denied: "Уведомления для сайта запрещены в настройках браузера — разреши их там.", fail: "Не получилось. Попробуй позже.", busy: "Минутку…" } };
+  const PUSH_OK = !EMBED && !IN_MEET && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+  const pushGet = () => jparse(LS("sd_push"), null);
+  const pushSet = o => { if (o) LS("sd_push", JSON.stringify(o)); else try { localStorage.removeItem("sd_push") } catch (e) { } };
+  const u8 = b64 => { const s = atob(b64.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((b64.length + 3) % 4)); return Uint8Array.from(s, c => c.charCodeAt(0)) };
+  async function pushKey() {
+    const c = jparse(LS("sd_pushpk"), null); if (c && c.pk && Date.now() - c.at < 864e5) return c.pk;
+    try { const j = await (await fetchT(ACC_EP + "?pushkey=1", null, 15000)).json(); if (j && j.pk) { LS("sd_pushpk", JSON.stringify({ pk: j.pk, at: Date.now() })); return j.pk } } catch (e) { }
+    return c && c.pk || null;
+  }
+  /* что сказать в уведомлении — sw.js читает это из кэша, когда приходит push */
+  async function pushState() {
+    try {
+      const DAYS = [1, 3, 7, 21, 60], now = Date.now();
+      const due = saved().filter(o => o.lp && o.lp.b && now - o.lp.at > DAYS[Math.min(o.lp.b, 5) - 1] * 864e5).length;
+      const ow = typeof lpOwed === "function" ? lpOwed()[0] : null;
+      const hw = ow ? { t: String(ow[1].t || "").split(" · ")[0].slice(0, 80), url: BASE + encodeURIComponent(ow[1].hw) } : null;
+      const c = await caches.open("sd-shell-1");
+      await c.put(BASE + "push-state.json", new Response(JSON.stringify({ l1: lang(), due, hw, at: now }), { headers: { "Content-Type": "application/json" } }));
+    } catch (e) { }
+  }
+  async function pushSub(h, pk) {
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    const old = pushGet();
+    if (sub && old && old.pk && old.pk !== pk) { try { await sub.unsubscribe() } catch (e) { } sub = null }   // сервер сменил ключ — подписаться заново
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(pk) });
+    const a = accGet();
+    const r = await accCall({ type: "push", act: "sub", sub: sub.toJSON(), hour: h, tz: new Date().getTimezoneOffset(), lang: lang(), tok: a ? a.tok : "" });
+    if (!r || !r.ok) throw new Error(r && r.err || "net");
+    pushSet({ id: r.id, h, pk }); pushState(); return r.id;
+  }
+  async function pushOff() {
+    const o = pushGet(); pushSet(null);
+    try { const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription(); if (sub) await sub.unsubscribe() } catch (e) { }
+    if (o && o.id) accCall({ type: "push", act: "off", id: o.id }).catch(() => { });
+  }
+  /* раз за сеанс: «я был на сайте» + час и часовой пояс; подписка пропала — восстановить */
+  async function pushSeen() {
+    const o = pushGet(); if (!PUSH_OK || !o || !o.id) return; pushState();
+    try { if (sessionStorage.getItem("sd_push_seen")) return; sessionStorage.setItem("sd_push_seen", "1") } catch (e) { }
+    try {
+      const pk = await pushKey(); if (!pk) return;
+      const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription();
+      if (Notification.permission !== "granted") { if (Notification.permission === "denied") pushSet(null); return }
+      if (!sub || o.pk !== pk) { await pushSub(o.h, pk); return }
+      const r = await accCall({ type: "push", act: "seen", id: o.id, hour: o.h, tz: new Date().getTimezoneOffset() });
+      if (r && r.ok && r.on === false) await pushSub(o.h, pk);
+    } catch (e) { }
+  }
+  async function pushCard(msg) {
+    const hero = document.querySelector(".hero > div"); if (!hero || !PUSH_OK) return;
+    if (IOS && !APP) return;                                     // на iPhone push есть только в установленном приложении — там и покажем
+    const pk = await pushKey(); if (!pk) return;                 // сервер ещё без v21
+    const t = PUSHT[lang()], o = pushGet(), on = !!(o && o.id && Notification.permission === "granted");
+    let c = document.querySelector(".sd-pushcard");
+    if (!c) { c = document.createElement("div"); c.className = "sd-appcard sd-pushcard"; const ac = hero.querySelector(".sd-appcard:not(.sd-pushcard)"); hero.insertBefore(c, ac ? ac.nextSibling : null) }
+    const h = o && o.h != null ? o.h : 19, opts = [8, 12, 16, 18, 19, 20, 21].map(x => `<option value="${x}"${x === h ? " selected" : ""}>${x}:00</option>`).join("");
+    const den = Notification.permission === "denied";
+    c.innerHTML = `<div class="sd-pbell" aria-hidden="true">🔔</div><div class="sd-at"><b>${t.t.replace(/^🔔\s*/, "")}</b><small>${msg ? escH(msg) : den ? t.denied : on ? t.onS(h) : t.s}</small></div>` +
+      (den ? "" : `<div class="sd-prow">${on ? "" : `<button class="sd-ai sd-pon" type="button">${t.on}</button>`}<label class="sd-ph">${t.at} <select aria-label="${t.at}">${opts}</select></label>` +
+        (on ? `<button class="sd-pb sd-ptest" type="button">${t.test}</button><button class="sd-pb sd-poff" type="button">${t.off}</button>` : "") + `</div>`);
+    const sel = c.querySelector("select"), busy = b => c.querySelectorAll("button,select").forEach(x => x.disabled = b);
+    const go = async h2 => { busy(true); const sm = c.querySelector("small"); if (sm) sm.textContent = t.busy;
+      try {
+        if (Notification.permission !== "granted") { const p = await Notification.requestPermission(); if (p !== "granted") { pushCard(p === "denied" ? t.denied : ""); return } }
+        await pushSub(h2, pk); pushCard();
+      } catch (e) { pushCard(t.fail) } };
+    const pon = c.querySelector(".sd-pon"); if (pon) pon.onclick = () => go(+sel.value);
+    if (sel) sel.onchange = () => { if (on) go(+sel.value) };
+    const pt = c.querySelector(".sd-ptest"); if (pt) pt.onclick = async () => { busy(true);
+      const r = await accCall({ type: "push", act: "test", id: pushGet().id }).catch(() => null);
+      if (r && r.err === "gone") { pushSet(null); return pushCard(t.fail) }
+      pushCard(r && r.ok ? t.sent : r && r.err === "wait" ? t.wait : t.fail) };
+    const pf = c.querySelector(".sd-poff"); if (pf) pf.onclick = async () => { busy(true); await pushOff(); pushCard() };
+  }
+  window.addEventListener("sd-bar", () => { if (document.querySelector(".sd-pushcard")) pushCard() });
+  window.addEventListener("sd-acc-data", pushState);
+  pushCard(); pushSeen();
   /* ⚡ service worker (05.12): повторные заходы — из кэша браузера, данные обновляются в фоне (sw.js в корне; HANDOFF §56) */
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     const reg = () => navigator.serviceWorker.register(BASE + "sw.js", { scope: BASE }).catch(() => { });

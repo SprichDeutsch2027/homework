@@ -1,0 +1,16 @@
+# 🔔 Напоминания (HANDOFF §65): раз в час будим Code.gs — он сам решает, кому сейчас пора (час ученика, сегодня ещё не получал, не заходил 8 ч).
+# Секретов нет: ?pushtick=1 можно звать кому угодно — сервер шлёт каждому не больше одного напоминания в день и работает не чаще раза в 10 минут.
+name: push-tick
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Разбудить сервер напоминаний
+        run: |
+          curl -sSL --max-time 240 "https://script.google.com/macros/s/AKfycbyZrV1bz35yxbLZMEaNNCXC7BvaMmYV6dFYiTEX8qKbhrqB3rgSpaUmAg2FnjohKwxO/exec?pushtick=1" | head -c 400; echo

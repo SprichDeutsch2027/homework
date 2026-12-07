@@ -5,6 +5,7 @@
   maskable-512.png                 — с полями: Android обрезает до круга/капли (безопасная зона 80 %)
   apple-touch-icon.png (180)       — iPhone / iPad («На экран Домой»)
   favicon-32.png                   — вкладка браузера
+  badge-96.png                     — значок в строке уведомлений Android: белая лесенка на прозрачном (система берёт только форму)
 """
 import os
 from playwright.sync_api import sync_playwright
@@ -42,6 +43,12 @@ def svg(size, part):
 JOBS = [("icon-192.png", 192, .70), ("icon-512.png", 512, .70), ("maskable-512.png", 512, .52),
         ("apple-touch-icon.png", 180, .66), ("favicon-32.png", 32, .92)]
 
+def badge(size=96):
+    lad = "".join(
+        f'<path d="M{i * 4.7 + .3} {23.6 - (4 + i * 3.6)}l4 0V23.6H{i * 4.7}z" fill="#fff" stroke="#fff" stroke-width="1" stroke-linejoin="round"/>' for i in range(6))
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="-2 -3.5 32 32">{lad}</svg>'
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     with sync_playwright() as p:
@@ -52,4 +59,8 @@ if __name__ == "__main__":
             pg.set_content(f'<html><body style="margin:0">{svg(size, part)}</body></html>')
             pg.locator("svg").screenshot(path=os.path.join(OUT, name), omit_background=False)
             print(name, size)
+        pg.set_viewport_size({"width": 96, "height": 96})
+        pg.set_content(f'<html><body style="margin:0;background:transparent">{badge()}</body></html>')
+        pg.locator("svg").screenshot(path=os.path.join(OUT, "badge-96.png"), omit_background=True)
+        print("badge-96.png", 96)
         b.close()
