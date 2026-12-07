@@ -684,7 +684,7 @@ html body .page>.ex.lx-float .side{margin-left:50px}
 html.sd-embed :is(.sitebar,.sguide,.sx-garland,.sx-fir,.sx-snow,.sd-doodles,.hwstage,.sfig,.sbk-fly){display:none!important}
 html.sd-embed body{padding-top:6px}
 /* 🔑 ключ упражнения и замки (3.12) */
-.lx-key{flex:none;font:700 13px var(--sd-kid,inherit);color:#8A6A1F;background:#FFF8E6;border:1.5px solid #EED9A6;cursor:pointer;border-radius:16px 10px 14px 9px/10px 16px 9px 14px;padding:4px 10px;margin-left:6px}
+.lx-key{flex:none;font:700 13px var(--sd-kid,inherit);color:#8A6A1F;background:#FFF8E6;border:1.5px solid #EED9A6;cursor:pointer;border-radius:16px 10px 14px 9px/10px 16px 9px 14px;padding:4px 10px;margin-left:auto}
 .lx-key:hover{border-color:#D9A93A}.lx-go+.lx-key{margin-left:6px}
 .lx-lock{margin:6px 0 2px 50px;font-size:13.5px;color:#8A6A1F}.lx-lock a{color:#7357F6;font-weight:700;text-decoration:none}.lx-lock a:hover{text-decoration:underline}
 @media(max-width:700px){.lx-lock{margin-left:0}}

@@ -239,7 +239,7 @@
       lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=36"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=37"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
     l.onload = () => { fitBar(); crBar() }; document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -1791,8 +1791,8 @@
       ex.dataset.lx = num;   // панель «Грамматика задания» убрана 03.12 по решению преподавателя (lxGram больше не вызывается)
       if (!E.a || (!E.a.length && E.m !== "open")) return;
       const h = ex.querySelector("h2"), t = LXT[lang()];
-      h.insertAdjacentHTML("beforeend", `<button type="button" class="lx-go" title="${t.goT}">${t.go}${LX.st[num] && LX.st[num].r ? " ✓" : ""}</button><button type="button" class="lx-key" title="${t.keyT}" aria-haspopup="dialog">${lxUnlocked() ? "🔑" : "🔒"} ${t.key}</button>`);
-      h.querySelector(".lx-go").onclick = () => { if (!accGet()) return accOpen("login", t.need); lxPop(ex) };
+      // «✏️ Онлайн» (копия упражнения для выполнения на сайте) убрана 07.12 по решению преподавателя: у упражнений урока остаётся только «🔑 Ключ»
+      h.insertAdjacentHTML("beforeend", `<button type="button" class="lx-key" title="${t.keyT}" aria-haspopup="dialog">${lxUnlocked() ? "🔑" : "🔒"} ${t.key}</button>`);
       h.querySelector(".lx-key").onclick = e => { if (!accGet()) return accOpen("login", t.keyNeed); lxKeys(ex, e.currentTarget) };
     });
   }
