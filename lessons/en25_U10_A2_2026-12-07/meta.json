@@ -174,5 +174,12 @@
  "check": true,
  "nparts": 3,
  "part2": true,
- "part3": true
+ "part3": true,
+ "extra": [
+  {
+   "file": "extra1.html",
+   "title": "Breakfast in America · дополнительные упражнения"
+  }
+ ],
+ "hw": "https://sprichdeutsch2027.github.io/homework/en25_U10_A2_2026-12-07.html"
 }
