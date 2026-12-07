@@ -69,6 +69,19 @@ def variants(words):
             V[w] += ipa_build.CMU_V.get(w.lower(), [])
     return {w: [canon_cmp(tl, x.strip("[]/ ")) for x in v if x] for w, v in V.items()}
 
+REDUCED = {"en": {"ɪ": "ə", "ɛ": "ə"}, "de": {}}
+def voice_eq(c):
+    """«для голоса»: у EN безударные ɪ, ɛ = ə (на слух почти не различаются; CMUdict пишет их непоследовательно: AH0 / IH0 / EH0).
+    У DE безударные гласные различаются на слух — не сливаем."""
+    R = REDUCED[tl]
+    return tuple(R.get(t, t) if not t.startswith(("ˈ", "ˌ")) else t for t in c)
+
+def voice_alts(c):
+    """эталон с двумя главными ударениями (CMUdict: henceforth, upstate) — засчитать любое одно из них главным."""
+    idx = [i for i, t in enumerate(c) if t.startswith("ˈ")]
+    if len(idx) < 2: return [voice_eq(c)]
+    return [voice_eq([t.lstrip("ˈ") if (i in idx and i != k) else t for i, t in enumerate(c)]) for k in idx]
+
 def pct(a, b): return "%.1f %%" % (100 * a / b) if b else "—"
 
 def main():
@@ -108,6 +121,18 @@ def main():
         got = canon_cmp(tl, display(tl, p)) if p else []
         okv += got in [canon_cmp(tl, display(tl, g)) for g in golds] + V.get(w, [])
     P(f"  то же, засчитывая любое принятое чтение (все варианты Викисловаря/CMUdict): верно {pct(okv, len(test))}")
+    okg = 0
+    for (w, golds), p in zip(test, pr):
+        got = voice_eq(canon_cmp(tl, display(tl, p)) if p else [])
+        okg += got in {tuple(x) for a in [canon_cmp(tl, display(tl, g)) for g in golds] + V.get(w, []) for x in voice_alts(a)}
+    P(f"  для голоса (+ {'безударные ə/ɪ/ɛ не различаются, ' if tl == 'en' else ''}двойное главное ударение эталона — любое из двух): верно {pct(okg, len(test))}")
+    if tl == "en":      # эталон из CMUdict или из Викисловаря (амер.) — у них разный стиль записи
+        sys.path.insert(0, os.path.join(HERE, "..")); a = sys.argv; sys.argv = ["x", ID]; import ipa_build; sys.argv = a
+        cmu = ipa_build.load_cmu(); by = collections.Counter()
+        for (w, golds), p in zip(test, pr):
+            k = "CMUdict" if (w in cmu or w.lower() in cmu) else "Викисловарь"
+            by[k] += 1; by[k + "+"] += (canon_cmp(tl, display(tl, p)) if p else []) in [canon_cmp(tl, display(tl, g)) for g in golds]
+        P("  по источнику эталона: " + "; ".join(f"{k} ({by[k]}) — {pct(by[k + '+'], by[k])}" for k in ("CMUdict", "Викисловарь")))
     long = [(it, p) for it, p in zip(test, pr) if len(it[0]) >= 9]
     st2, per2, _ = score([a for a, _ in long], [b for _, b in long])
     P(f"  длинные ≥ 9 букв ({st2['n']}): верно {pct(st2['ok'], st2['n'])}; PER {per2 * 100:.1f} %")

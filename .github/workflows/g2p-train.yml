@@ -1,8 +1,9 @@
 # Sprich-Stimme, Г1: обучение модели чтения (буквы → звуки) на машинах GitHub (4 ядра, до 6 ч каждая). Живёт ТОЛЬКО в ветке g2p-train — сайт и main не трогает.
 # Запуск: изменить tools/g2p_nn/run.txt в ветке g2p-train и отправить. Каждая строка — отдельная машина (идут параллельно):
 #   язык минуты [fresh] [name=имя] [ПЕРЕМЕННАЯ=значение …]
-#   например: «de 300»  ·  «en 300 fresh name=en2 SCALE=0 SCHED=cos AVG=5»  ·  «en 300 fresh name=en3 ENC=4 DEC=4»
-# Без fresh продолжает с tools/g2p_nn/ckpt/<имя>_model.pt (имя по умолчанию = язык), если он есть; в конце кладёт туда новые веса
+#   например: «de 300»  ·  «en 300 fresh name=en2 SCALE=0 SCHED=cos AVG=5»  ·  «en 300 fresh name=en3 ENC=4 DEC=4»  ·  «en 300 name=en4 from=en2 EN_WIKT=0»
+# Без fresh продолжает с tools/g2p_nn/ckpt/<имя>_model.pt (имя по умолчанию = язык), если он есть; from=<другое имя> — начать с его весов
+# (если своих ещё нет). Переменные строки идут и в prep.py (EN_WIKT=0 — EN только CMUdict). В конце кладёт туда новые веса
 # и отчёт report_<имя>.txt (коммит в ту же ветку). Переменные — как в шапке train.py (D, ENC, DEC, FF, BS, LR, WARM, SCALE, SCHED, AVG, SNAP_MIN).
 name: Модель чтения (обучение)
 on:
@@ -42,8 +43,9 @@ jobs:
       - name: Разбор строки
         run: |
           set -- ${{ matrix.run }}
-          TL=$1; MIN=$2; shift 2; NAME=$TL; FRESH=0; VARS=""
-          for a in "$@"; do case $a in fresh) FRESH=1;; name=*) NAME=${a#name=};; *=*) VARS="$VARS $a";; esac; done
+          TL=$1; MIN=$2; shift 2; NAME=$TL; FRESH=0; VARS=""; FROM=""
+          for a in "$@"; do case $a in fresh) FRESH=1;; name=*) NAME=${a#name=};; from=*) FROM=${a#from=};; *=*) VARS="$VARS $a";; esac; done
+          echo "FROM=$FROM" >> $GITHUB_ENV
           echo "TL=$TL" >> $GITHUB_ENV; echo "MIN=$MIN" >> $GITHUB_ENV; echo "NAME=$NAME" >> $GITHUB_ENV; echo "FRESH=$FRESH" >> $GITHUB_ENV
           echo "VARS=$VARS" >> $GITHUB_ENV; echo "строка: $TL $MIN мин, имя $NAME, fresh=$FRESH, $VARS"
       - name: Пакеты
@@ -56,10 +58,11 @@ jobs:
           curl -sL -o en_kaikki.jsonl.gz https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz &
           wait; ls -la
           cd $GITHUB_WORKSPACE
-          python tools/ipa_ex.py ~/dl ~/ipa && NO_NN=1 python tools/ipa_build.py ~/ipa && python tools/g2p_nn/prep.py ~/ipa ~/g2p
+          python tools/ipa_ex.py ~/dl ~/ipa && NO_NN=1 python tools/ipa_build.py ~/ipa && env $VARS python tools/g2p_nn/prep.py ~/ipa ~/g2p
       - name: Обучение
         run: |
           [ "$FRESH" = 0 ] && [ -f tools/g2p_nn/ckpt/${NAME}_model.pt ] && cp tools/g2p_nn/ckpt/${NAME}_model.pt ~/g2p/${TL}_model.pt || true
+          [ "$FRESH" = 0 ] && [ -n "$FROM" ] && [ ! -f tools/g2p_nn/ckpt/${NAME}_model.pt ] && cp tools/g2p_nn/ckpt/${FROM}_model.pt ~/g2p/${TL}_model.pt && echo "начало — веса $FROM" || true
           nproc
           env WARM=1000 EVAL_MIN=30 $VARS python tools/g2p_nn/train.py $TL $MIN ~/g2p
       - name: Замер

@@ -1,3 +1,5 @@
-en 300 name=en2 SCALE=0 SCHED=cos AVG=5 LR=5e-4
-en 300 name=en3 SCALE=0 SCHED=cos AVG=5 LR=5e-4 ENC=4 DEC=4
-de 300 name=de2 SCALE=0 SCHED=cos AVG=5 LR=5e-4
+en 300 name=en2 SCALE=0 SCHED=cos AVG=5 LR=3e-4
+en 300 name=en3 SCALE=0 SCHED=cos AVG=5 LR=3e-4
+en 300 name=en4 from=en2 SCALE=0 SCHED=cos AVG=5 LR=3e-4 EN_WIKT=0
+en 300 name=en5 from=en3 SCALE=0 SCHED=cos AVG=5 LR=3e-4 EN_WIKT=0
+de 300 name=de2 SCALE=0 SCHED=cos AVG=5 LR=3e-4

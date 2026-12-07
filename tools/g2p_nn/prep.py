@@ -4,6 +4,7 @@
 #   <язык>_forms.tsv (те же 2000 скрытых форм). Строка: слово \t звуки через пробел (canon, ударение на гласной) [\t другие чтения через |].
 # Из обучения убраны скрытые слова, все их формы и близкие слова (то же правило exclude, что в ipa_test.py: word+4 буквы, word−3 буквы).
 # DE — de.wiktionary (основное чтение, ~0,8 млн слов и форм); EN — CMUdict (единый американский стандарт) + слова en.wiktionary с пометкой «амер.», которых нет в CMUdict.
+# EN_WIKT=0 — EN только CMUdict, без слов en.wiktionary (у них другой стиль записи: на эталоне из Викисловаря модель 52 % против 72 % на CMUdict, замер 07.12).
 import json, os, random, re, sys, collections
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, ".."))
 from ipa_g2p import canon
@@ -55,7 +56,7 @@ def main():
             if excluded(w): st["скрыто"] += 1; continue
             if tl == "en" and w.isupper() and len(w) > 1: st["сокращение"] += 1; continue
             rows[w] = c
-        if tl == "en":      # слова en.wiktionary (амер.), которых нет в CMUdict — уже не в base; добавить
+        if tl == "en" and os.environ.get("EN_WIKT", "1") != "0":      # слова en.wiktionary (амер.), которых нет в CMUdict — уже не в base; добавить
             for l in open(os.path.join(WD, "en_wikt.jsonl")):
                 o = json.loads(l); w = o["w"]
                 if w in rows or w.lower() in rows or not o["i"] or not WORD[tl].fullmatch(w) or excluded(w): continue
