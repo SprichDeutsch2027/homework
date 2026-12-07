@@ -193,5 +193,11 @@
  "nparts": 3,
  "part2": true,
  "part3": true,
- "hw": "https://sprichdeutsch2027.github.io/homework/de92_U10_A2_2026-12-07.html"
+ "hw": "https://sprichdeutsch2027.github.io/homework/de92_U10_A2_2026-12-07.html",
+ "extra": [
+  {
+   "file": "extra1.html",
+   "title": "Hausordnung & Ruhezeiten · додаткові вправи"
+  }
+ ]
 }
