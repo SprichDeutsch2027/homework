@@ -777,7 +777,7 @@
   }
   function wireCall2(c) {
     const B = S.B;
-    c.on("stream", rs => { if (B.call !== c) return; B.live = true; twoShow(rs); relayUpd() });
+    c.on("stream", rs => { if (B.call !== c) return; B.live = true; ckSent = 0; twoShow(rs); relayUpd() });
     c.on("close", () => { if (B.call === c) lost2() }); c.on("error", () => { if (B.call === c) lost2() });
     clearInterval(B.watchT); B.discAt = 0;
     B.watchT = setInterval(() => {
@@ -796,6 +796,7 @@
     const B = S.B; if (!m || typeof m !== "object" || !B) return;
     if (m.t === "chal") return signChal(String(m.n || "").slice(0, 64), 0, B);
     if (m.t === "st") { B.rMic = m.mic !== false; B.rCam = m.cam !== false; tag2Upd() }
+    else if (m.t === "clk") clkRecv(m)
     else if (m.t === "qreq") { sendTo(B.conn, { t: "q", q: qNow() }); if (S.pron) sendTo(B.conn, { t: "pron", on: true }) }
     else if (m.t === "hl" || m.t === "hlx" || m.t === "mn") {         // мелок и пометки — себе и первому ученику
       sendTo(S.conn, m);
@@ -915,6 +916,7 @@
     const v = $(".mt-rem video"); if (v) { v.muted = false; v.style.visibility = ""; play(v) }
     lastPg = ""; pgTick(); tagUpd();
     if (S.matePend) { const c = S.matePend; S.matePend = null; mateCall(c) }
+    clkSend();                                                       // ⏱ своё время урока — преподавателю (берётся большее)
   }
   function fake() { S.chal = ""; over(t("fake"), t("fakeHow")) }
   async function signChal(n, tries, X) {                             // преподаватель подписывает вызов своим закрытым ключом; X — ученик (S — первый, S.B — второй)
@@ -925,7 +927,7 @@
       sendTo(X.conn, { t: "sig", n, fm, fd, s: b64(sig) }) } catch (e) { }
   }
   function live(on) {
-    if (on && !S.live) { S.live = true; status(S.role === "s" && !S.verified ? "verifying" : ""); sendState(); statsOn(); $(".mt-dock").classList.add("on"); tryVerify() }
+    if (on && !S.live) { S.live = true; ckSent = 0; status(S.role === "s" && !S.verified ? "verifying" : ""); sendState(); statsOn(); $(".mt-dock").classList.add("on"); tryVerify() }
     if (!on) { S.live = false; clearInterval(S.statT) }
     dot();
   }
@@ -966,6 +968,7 @@
     else if (m.t === "qreq" && S.role === "t") { send({ t: "q", q: qNow() }); if (S.pron) send({ t: "pron", on: true }) }
     else if (m.t === "pron" && S.role === "s") { if (!!m.on !== !!S.pron) { pronApply(!!m.on); toast(t(m.on ? "pronOn" : "pronOff")) } }
     else if (m.t === "pg" && S.role === "t") { S.sPage = { u: String(m.u || ""), ti: String(m.ti || "").slice(0, 120), pos: m.pos || null }; pgUpd() }
+    else if (m.t === "clk") clkRecv(m)                               // ⏱ часы урока
     else if (m.t === "pos" && S.role === "t") { if (S.sPage && m.u) { S.sPage.u = String(m.u); S.sPage.pos = m.pos || null } }
     else if (m.t === "go" && S.role === "s") { const x = okPath(m.u); if (x) { goPos(x.pathname + x.search + x.hash, m.pos, true); if (!m.lead) toast(t("opened")) } }
     if (S.role === "t" && S.B && /^(hl|hlx|mn)$/.test(m.t)) sendTo(S.B.conn, m);       // 👥 мелок и пометки первого ученика — второму
@@ -974,7 +977,7 @@
     else if (m.t === "mn") mnTell("recv", m.m);                     // 📌 помітки на полях уроку → site.js у рамці (mn.js)
     else if (m.t === "deny" && S.role === "s") return over(t("denied"));
     else if (m.t === "bye") {                                       // soft — страница просто перезагрузилась, человек сейчас вернётся
-      if (S.role === "s" && !m.soft) return over(t("endedBy"));
+      if (S.role === "s" && !m.soft) { clkClear(); return over(t("endedBy")) }
       if (S.role === "t" && !m.soft) toast(t("endedByS"));
       lost();
     }
@@ -1020,7 +1023,7 @@
       <div class="mt-pg" hidden><button class="mt-fold" data-a="pgfold" title="${esc(t("pgFold"))}" aria-label="${esc(t("pgFold"))}">${ico("up")}</button><button class="mt-pgc" data-a="pgfold" title="${esc(t("pgOpen"))}" aria-label="${esc(t("pgOpen"))}">📍 ${esc(t("student"))}${ico("down")}</button><span>${esc(t("stOn"))}</span><b></b><div class="mt-row"><button class="mt-btn" data-a="send">${esc(t("send"))}</button><button class="mt-btn" data-a="follow">${esc(t("follow"))}</button></div>
         <label class="mt-lead"><input type="checkbox" data-a="lead"${S.lead ? " checked" : ""}> ${esc(t("lead"))}</label></div>`
         : `<div class="mt-wait" hidden><span></span></div>`}`;
-    ui.appendChild(d);
+    ui.appendChild(d); clkMake(d);
     d.classList.toggle("split", LS("sd_meet_split") === "1"); d.classList.toggle("short", LS("sd_meet_short") === "1"); d.classList.toggle("meL", T_);   // вид из ⚙
     d.classList.toggle("fbar", LS("sd_meet_fbar") === "1"); const pgE = $(".mt-pg", d); if (pgE) pgE.classList.toggle("fold", LS("sd_meet_fpg") === "1");   // свёрнутые панели (04.12)
     S.size = LS("sd_meet_size") || (PHONE() ? "s" : "m"); sizeUpd();
@@ -1281,8 +1284,137 @@
     }, 3000);
   }
 
+  /* ---------- ⏱ часы урока мелом (07.12, по просьбе преподавателя) ----------
+     Под видео — электронные часы, нарисованные мелом: чистое время урока — только пока собеседники на связи (у ученика — после проверки преподавателя).
+     Вышел и вернулся, перезагрузил страницу, оборвалась связь — время на паузе и потом копится дальше. За 5 минут до конца урока минуты красные,
+     в конце — салют (один раз). Длительность — из расписания комнаты (Code.gs v20, поле m), иначе 60 минут.
+     Хранение — localStorage sd_meet_clk_<код> {id, ms, last, lm, fw}. Новый отсчёт: «Завершить урок», перерыв дольше CLK_GAP,
+     у преподавателя — двойной щелчок по часам. Главный — преподаватель: раз в 5 с шлёт {t: "clk", id, ms, lm, fw};
+     ученик берёт его урок (id), а в том же уроке оба берут большее из двух времён. */
+  Object.assign(T.uk, { clk: "Чистий час уроку — лише поки ви на зв'язку", clkLeft: "До кінця: {m} хв", clkOver: "Час уроку минув",
+    clkPause: "Пауза: зараз немає зв'язку", clkHint: "Двічі клацніть — почати відлік заново", clkReset: "Почати відлік часу уроку з нуля?", clkDone: "🎆 {m} хв уроку!" });
+  Object.assign(T.ru, { clk: "Чистое время урока — только пока вы на связи", clkLeft: "До конца: {m} мин", clkOver: "Время урока вышло",
+    clkPause: "Пауза: сейчас нет связи", clkHint: "Дважды щёлкните — начать отсчёт заново", clkReset: "Начать отсчёт времени урока с нуля?", clkDone: "🎆 {m} мин урока!" });
+  const CLK_GAP = 30 * 60e3, CLK_RED = 5 * 60;
+  const clkKey = () => "sd_meet_clk_" + S.code;
+  let CK = null, ckPrev = 0, ckSent = 0, ckSaved = 0, ckShown = "";
+  try { for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i);      // старые уроки (дольше 2 дней) — убрать
+    if (k && k.startsWith("sd_meet_clk_") && Date.now() - (jp(localStorage.getItem(k), {}).last || 0) > 2 * 864e5) localStorage.removeItem(k) } } catch (e) { }
+  const clkNew = () => ({ code: S.code, id: S.role === "t" ? newCode() : "", ms: 0, last: 0, lm: 60, fw: false });
+  function clkLoad() {
+    if (CK && CK.code === S.code) return CK;
+    const o = jp(LS(clkKey()), null);
+    CK = o && o.id && Date.now() - (o.last || 0) < CLK_GAP ? { code: S.code, id: String(o.id), ms: +o.ms || 0, last: +o.last || 0, lm: +o.lm || 60, fw: !!o.fw } : clkNew();
+    return CK;
+  }
+  function clkSave() { if (CK && S.code) { ckSaved = Date.now(); LS(clkKey(), JSON.stringify({ id: CK.id, ms: Math.round(CK.ms), last: CK.last, lm: CK.lm, fw: CK.fw ? 1 : 0 })) } }
+  function clkClear() { if (S.code) LS(clkKey(), null); CK = null; ckPrev = 0; ckShown = "" }
+  function clkLm() { const r = roomOf(S.code); return r && +r.m >= 10 ? +r.m : 60 }
+  const onAir = () => !!S.code && !S.ended && (S.role === "t" ? !!(S.live || (S.B && S.B.live)) : !!(S.live && S.verified));
+  const clkMsg = () => ({ t: "clk", id: CK.id, ms: Math.round(CK.ms), lm: CK.lm, fw: CK.fw ? 1 : 0 });
+  function clkSend() { if (CK && CK.id && CK.code === S.code) { ckSent = Date.now(); send(clkMsg()) } }
+  function clkRecv(m) {
+    if (!S.code) return; const c = clkLoad(), id = String(m.id || "").slice(0, 16), ms = +m.ms;
+    if (!/^[a-z0-9]{4,16}$/.test(id) || !isFinite(ms) || ms < 0 || ms > 12 * 3600e3) return;
+    if (S.role === "s") {                                              // ученик: урок — как у преподавателя
+      if (id !== c.id) { c.id = id; c.ms = ms; c.fw = !!m.fw } else if (ms > c.ms) c.ms = ms;
+      if (+m.lm >= 10 && +m.lm <= 240) c.lm = +m.lm;
+      if (!c.last) c.last = Date.now(); clkSave();
+    } else if (id === c.id && ms > c.ms && ms - c.ms < 10 * 60e3) { c.ms = ms; clkSave() }    // преподаватель: тот же урок у ученика ушёл чуть вперёд
+    clkDraw();
+  }
+  function clkTick() {
+    if (!S.code || !$(".mt-clk")) { ckPrev = 0; return }
+    const c = clkLoad(), now = Date.now(), on = onAir();
+    if (on) {
+      if (!ckPrev && c.last && now - c.last > CLK_GAP) { CK = clkNew(); return clkTick() }   // долгий перерыв в той же вкладке — новый урок
+      if (!c.id && S.role === "t") c.id = newCode();
+      if (ckPrev) c.ms += Math.min(now - ckPrev, 90e3);                // вкладка в фоне тикает реже — время всё равно идёт; сон компьютера — не больше 1,5 мин
+      ckPrev = now; c.last = now; if (S.role === "t") c.lm = clkLm();
+      if (now - ckSaved > 1000) clkSave();
+      if (S.role === "t" && now - ckSent > 5000) clkSend();
+      if (!c.fw && c.ms >= c.lm * 60e3) { c.fw = true; clkSave(); if (S.role === "t") clkSend(); fireworks(c.lm) }
+    } else if (ckPrev) { ckPrev = 0; clkSave() }
+    clkDraw();
+  }
+  setInterval(clkTick, 250);
+  /* цифры — семь отрезков мелом: каждая палочка — неровная линия (своя на каждом месте, не дрожит от секунды к секунде), погасшие видны чуть-чуть, как на настоящих часах */
+  const SEG = { a: [3.5, 2, 16.5, 2], b: [18.5, 4, 18.5, 16], c: [18.5, 20, 18.5, 32], d: [3.5, 34, 16.5, 34], e: [1.5, 20, 1.5, 32], f: [1.5, 4, 1.5, 16], g: [3.5, 18, 16.5, 18] };
+  const DIG = ["abcdef", "bc", "abdeg", "abcdg", "bcfg", "acdfg", "acdefg", "abc", "abcdefg", "abcdfg"];
+  function chalkLine(x1, y1, x2, y2, R, a) {
+    const j = () => (R() - .5) * 2 * a, n = 3; let p = `M${(x1 + j()).toFixed(2)} ${(y1 + j()).toFixed(2)}`;
+    for (let i = 1; i <= n; i++) { const k = i / n; p += ` L${(x1 + (x2 - x1) * k + j()).toFixed(2)} ${(y1 + (y2 - y1) * k + j()).toFixed(2)}` } return p;
+  }
+  function clkSvg(nm) {                                                 // nm — сколько цифр у минут (2 или 3)
+    const DW = 20, GAP = 7, CW = 9; let x = 0, body = "";
+    const digit = (slot, cls) => { const R = rnd(slot * 7919 + 13); let g = `<g class="dg ${cls}" transform="translate(${x} 0)">`;
+      for (const k in SEG) { const s = SEG[k], d = chalkLine(s[0], s[1], s[2], s[3], R, .55), d2 = chalkLine(s[0], s[1], s[2], s[3], R, .7);
+        g += `<g class="sg" data-s="${k}"><path d="${d}"/><path d="${d2}" class="s2"/></g>` }
+      x += DW + GAP; return g + "</g>" };
+    for (let i = 0; i < nm; i++) body += digit(i, "mm");
+    const cx = x - GAP / 2 + 1; body += `<g class="col"><circle cx="${cx}" cy="11" r="1.9"/><circle cx="${cx - 1.2}" cy="25" r="1.9"/></g>`; x += CW;
+    body += digit(10, "ss") + digit(11, "ss"); const W = x - GAP;
+    const R = rnd(4242), line = chalkLine(1, 41.5, W - 1, 41.5, R, .5);
+    return `<svg viewBox="-3 -3 ${W + 6} 48" aria-hidden="true" focusable="false"><defs><filter id="mt-chalk" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="11" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.2 0 0 0 1.7" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter></defs>
+      <g filter="url(#mt-chalk)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="skewX(-7) translate(4 0)" stroke-width="3.4">${body}</g>
+        <path class="pr0" d="${line}" stroke-width="2"/><path class="pr" d="${line}" stroke-width="2.6" pathLength="100" stroke-dasharray="0 100"/></g></svg>`;
+  }
+  function clkSet(g, n) { const on = DIG[n] || ""; g.querySelectorAll(".sg").forEach(s => s.classList.toggle("on", on.includes(s.dataset.s))) }
+  function clkDraw() {
+    const el = $(".mt-clk"); if (!el) return; const c = CK || clkLoad(), on = onAir();
+    const s = Math.floor(c.ms / 1000), mm = Math.floor(s / 60), ss = s % 60, lim = c.lm * 60;
+    const ms = String(mm).padStart(2, "0"), red = s >= lim - CLK_RED, over = s >= lim, blink = on && c.ms % 1000 >= 500;
+    const key = [ms, ss, on, red, blink, c.lm, lang()].join("|"); if (key === ckShown) return; ckShown = key;
+    if (+el.dataset.n !== ms.length) { el.innerHTML = clkSvg(ms.length); el.dataset.n = ms.length }
+    const mg = el.querySelectorAll(".dg.mm"), sg = el.querySelectorAll(".dg.ss");
+    [...ms].forEach((d, i) => clkSet(mg[i], +d)); clkSet(sg[0], Math.floor(ss / 10)); clkSet(sg[1], ss % 10);
+    el.classList.toggle("on", on); el.classList.toggle("red", red); el.classList.toggle("over", over); el.classList.toggle("blink", blink);
+    el.querySelector(".pr").setAttribute("stroke-dasharray", `${Math.min(100, s / lim * 100).toFixed(1)} 100`);
+    const left = Math.ceil((lim - s) / 60), tip = [t("clk"), on ? (over ? t("clkOver") : t("clkLeft").replace("{m}", left)) : t("clkPause")];
+    if (S.role === "t") tip.push(t("clkHint")); el.title = tip.join("\n");
+    el.setAttribute("aria-label", `${mm}:${String(ss).padStart(2, "0")} · ${tip[1]}`);
+  }
+  function clkMake(d) {                                                 // в окне звонка — сразу под видео
+    const el = document.createElement("div"); el.className = "mt-clk"; el.setAttribute("role", "timer"); d.querySelector(".mt-rem").after(el); ckShown = ""; clkDraw();
+    el.addEventListener("dblclick", () => { if (S.role !== "t" || !confirm(t("clkReset"))) return; clkClear(); CK = clkNew(); CK.lm = clkLm(); CK.last = Date.now(); clkSave(); clkSend(); clkDraw() });
+  }
+  /* салют мелом: ракеты снизу, вспышки цветами разделов сайта (видны и на светлом фоне); ~6 с, поверх сайта, не мешает щёлкать */
+  function fireworks(min) {
+    const el = $(".mt-clk"); if (el) { el.classList.remove("boom"); void el.offsetWidth; el.classList.add("boom") }
+    toast(t("clkDone").replace("{m}", min));
+    if ($(".mt-fw")) return; const cv = document.createElement("canvas"); cv.className = "mt-fw"; document.body.appendChild(cv);
+    const dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight; cv.width = W * dpr; cv.height = H * dpr;
+    const g = cv.getContext("2d"); g.scale(dpr, dpr); g.lineCap = "round";
+    const COL = ["#F2A900", "#0E9F78", "#0B8FD0", "#E8641B", "#DC3F5B", "#7357F6", "#E0457B"], K = Math.max(.6, Math.min(1.3, Math.min(W, H) / 700));
+    const calm = matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches, N = calm ? 2 : 9;
+    const rk = [], pt = []; for (let i = 0; i < N; i++) rk.push({ at: i * 430 + Math.random() * 220, x: W * (.12 + .76 * Math.random()), ty: H * (.12 + .34 * Math.random()), c: COL[i % COL.length], c2: COL[(i + 3) % COL.length] });
+    const t0 = performance.now(); let last = t0;
+    const step = now => {
+      const dt = Math.min(.05, (now - last) / 1000), el_ = now - t0; last = now; g.clearRect(0, 0, W, H);
+      rk.forEach(r => { if (r.done || el_ < r.at) return; const k = Math.min(1, (el_ - r.at) / 750), y = H + 10 - (H + 10 - r.ty) * (1 - Math.pow(1 - k, 2.2));
+        g.globalAlpha = .9; g.strokeStyle = r.c; g.lineWidth = 2.8; g.beginPath(); g.moveTo(r.x + (Math.random() - .5), y + 26 * K); g.lineTo(r.x, y); g.stroke();
+        if (k >= 1) { r.done = true; const n = Math.round((calm ? 30 : 64) * (.85 + Math.random() * .3)), sp = (170 + Math.random() * 130) * K;
+          for (let j = 0; j < n; j++) { const a = j / n * Math.PI * 2 + Math.random() * .2, v = sp * (.55 + Math.random() * .5);
+            pt.push({ x: r.x, y: r.ty, vx: Math.cos(a) * v, vy: Math.sin(a) * v, c: Math.random() < .3 ? r.c2 : r.c, life: 1, dec: .5 + Math.random() * .35 }) } } });
+      for (let i = pt.length - 1; i >= 0; i--) { const p = pt[i]; p.vy += 170 * K * dt; const f = Math.pow(.985, dt * 60); p.vx *= f; p.vy *= f;
+        p.x += p.vx * dt; p.y += p.vy * dt; p.life -= p.dec * dt; if (p.life <= 0) { pt.splice(i, 1); continue }
+        g.globalAlpha = Math.min(1, p.life * 1.4); g.strokeStyle = p.c; g.lineWidth = 3.2; g.beginPath();
+        g.moveTo(p.x - p.vx * .045 + (Math.random() - .5) * .8, p.y - p.vy * .045 + (Math.random() - .5) * .8); g.lineTo(p.x, p.y); g.stroke();
+        if (Math.random() < .3) { g.fillStyle = p.c; g.fillRect(p.x + (Math.random() - .5) * 6, p.y + (Math.random() - .5) * 6, 1.4, 1.4) } }   // меловая пыль
+      if (rk.every(r => r.done) && !pt.length) return cv.remove();
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  window.sdMeetClock = { get: () => CK && Object.assign({}, CK), air: onAir, boom: m => fireworks(m || 60) };   // для проверки
+
   /* ---------- конец урока ---------- */
   function hangup() {
+    clkClear();
     send({ t: "bye" }); liveBeat(true);
     const r = S.role === "t" && roomOf(S.code), a = acc();
     if (r && r.exp && a) { api({ type: "meet", act: "del", tok: a.tok, code: S.code }).catch(() => { }); ROOMS = ROOMS.filter(x => x.c !== S.code); return setTimeout(() => over(t("ended"), t("onceGone")), 150) }

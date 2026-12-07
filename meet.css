@@ -198,3 +198,28 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mt-plan .mt-chk{display:flex;gap:6px;align-items:flex-start;font-weight:400}
 .mt-them:has(.mt-two:not([hidden]))~.mt-me,.mt-rem:has(.mt-two:not([hidden])) .mt-warn{z-index:3}
 .mt-rem:has(.mt-two:not([hidden])) .mt-warn{bottom:auto;top:34px}
+/* ⏱ часы урока мелом (07.12): под видео — чистое время на связи; за 5 минут до конца минуты красные, в конце — салют */
+.mt-clk{position:relative;margin-top:6px;padding:6px 11px 5px;border-radius:14px;line-height:0;color:#F4F0E6;cursor:default;
+  background:#2A3150 radial-gradient(120% 90% at 30% 20%,rgba(255,255,255,.07),transparent 60%);
+  box-shadow:inset 0 0 0 1.5px rgba(244,240,230,.16),0 4px 10px -4px rgba(28,34,56,.35);transition:box-shadow .3s}
+.mt-clk svg{display:block;height:40px;width:auto;overflow:visible}
+.mt-clk .sg{opacity:.08;transition:opacity .12s}
+.mt-clk .sg.on{opacity:1}
+.mt-clk .s2{stroke-width:1.6;opacity:.55}
+.mt-clk .col{fill:currentColor;stroke:none;transition:opacity .15s}
+.mt-clk.blink .col{opacity:.18}
+.mt-clk .pr0{opacity:.14}
+.mt-clk .pr{opacity:.75;transition:stroke-dasharray .6s ease}
+.mt-clk:not(.on) svg{opacity:.5}
+.mt-clk.red .mm,.mt-clk.red .pr{color:#FF6B6B;stroke:#FF6B6B}
+.mt-clk.red.on{box-shadow:inset 0 0 0 1.5px rgba(255,107,107,.45),0 4px 10px -4px rgba(28,34,56,.35)}
+.mt-clk.over.on .mm{animation:mtClkPulse 2s ease-in-out infinite}
+@keyframes mtClkPulse{50%{opacity:.55}}
+.mt-clk.boom{animation:mtBoom .5s ease 4}
+@keyframes mtBoom{50%{transform:scale(1.08);box-shadow:inset 0 0 0 2px rgba(255,212,92,.8),0 0 18px 2px rgba(255,212,92,.55)}}
+.mt-dock.mini .mt-clk{padding:3px 5px 2px;border-radius:9px}
+.mt-dock.mini .mt-clk svg{height:15px}
+.mt-dock.mini .mt-clk .pr,.mt-dock.mini .mt-clk .pr0{display:none}
+@media(max-width:699px){.mt-clk{padding:4px 8px 3px;border-radius:12px}.mt-clk svg{height:28px}}
+.mt-fw{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.mt-clk.boom{animation:none}.mt-clk.over.on .mm{animation:none}}
