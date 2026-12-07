@@ -11,5 +11,189 @@
  "check": true,
  "nparts": 3,
  "part2": true,
- "part3": true
+ "part3": true,
+ "words": [
+  {
+   "w": "die Versicherung",
+   "f": "die Versicherungen",
+   "tr": "страховка, страхування",
+   "ex": "Ich brauche eine gute Versicherung.",
+   "ext": "Мені потрібна хороша страховка.",
+   "k": "c"
+  },
+  {
+   "w": "der Beitrag",
+   "f": "die Beiträge",
+   "tr": "внесок",
+   "ex": "Der Beitrag kostet 90 Euro im Monat.",
+   "ext": "Внесок коштує 90 євро на місяць.",
+   "k": "c"
+  },
+  {
+   "w": "gesetzlich (gesetzlich versichert)",
+   "tr": "за законом; обов'язкова (державна) страховка",
+   "ex": "Ich bin gesetzlich versichert.",
+   "ext": "Я застрахований в обов'язковій касі.",
+   "k": "c"
+  },
+  {
+   "w": "der Schaden",
+   "f": "die Schäden",
+   "tr": "шкода, збиток",
+   "ex": "Der Schaden ist nicht groß.",
+   "ext": "Збиток невеликий.",
+   "k": "c"
+  },
+  {
+   "w": "verursachen",
+   "f": "hat verursacht",
+   "tr": "спричинити, завдати",
+   "ex": "Wer hat den Schaden verursacht?",
+   "ext": "Хто завдав шкоди?",
+   "k": "c"
+  },
+  {
+   "w": "melden",
+   "f": "hat gemeldet + Akk",
+   "tr": "повідомити (про щось)",
+   "ex": "Ich melde den Schaden sofort.",
+   "ext": "Я одразу повідомляю про шкоду.",
+   "k": "c"
+  },
+  {
+   "w": "die Schadensmeldung",
+   "f": "die Schadensmeldungen",
+   "tr": "заява про страховий випадок",
+   "ex": "Die Schadensmeldung mache ich online.",
+   "ext": "Заяву про страховий випадок я подаю онлайн.",
+   "k": "c"
+  },
+  {
+   "w": "übernehmen",
+   "f": "übernimmt, hat übernommen",
+   "tr": "брати на себе (витрати)",
+   "ex": "Die Kasse übernimmt die Kosten.",
+   "ext": "Каса бере витрати на себе.",
+   "k": "c"
+  },
+  {
+   "w": "abdecken",
+   "f": "deckt ab, hat abgedeckt",
+   "tr": "покривати",
+   "ex": "Die Versicherung deckt das ab.",
+   "ext": "Страховка це покриває.",
+   "k": "c"
+  },
+  {
+   "w": "erstatten",
+   "f": "hat erstattet + Dat + Akk",
+   "tr": "відшкодовувати",
+   "ex": "Die Kasse erstattet mir das Geld.",
+   "ext": "Каса відшкодовує мені гроші.",
+   "k": "c"
+  },
+  {
+   "w": "der Einbruch",
+   "f": "die Einbrüche",
+   "tr": "крадіжка зі зломом",
+   "ex": "Nach dem Einbruch rufe ich die Polizei.",
+   "ext": "Після крадіжки я телефоную в поліцію.",
+   "k": "c"
+  },
+  {
+   "w": "das Mitglied",
+   "f": "die Mitglieder",
+   "tr": "член (організації)",
+   "ex": "Ich bin Mitglied in einem Verein.",
+   "ext": "Я член клубу.",
+   "k": "c"
+  },
+  {
+   "w": "sich beraten lassen",
+   "f": "lässt sich beraten, hat sich beraten lassen",
+   "tr": "проконсультуватися",
+   "ex": "Ich lasse mich in der Bank beraten.",
+   "ext": "Я консультуюся в банку.",
+   "k": "c"
+  },
+  {
+   "w": "der Zahnersatz",
+   "f": "nur Singular",
+   "tr": "зубний протез",
+   "ex": "Zahnersatz ist oft teuer.",
+   "ext": "Зубний протез часто дорогий.",
+   "k": "c"
+  },
+  {
+   "w": "der Antrag",
+   "f": "die Anträge (einen Antrag stellen)",
+   "tr": "заява, клопотання",
+   "ex": "Ich stelle heute einen Antrag.",
+   "ext": "Я сьогодні подаю заяву.",
+   "k": "c"
+  },
+  {
+   "w": "die Zusatzversicherung",
+   "f": "die Zusatzversicherungen",
+   "tr": "додаткова страховка",
+   "ex": "Ich habe eine Zusatzversicherung für die Zähne.",
+   "ext": "У мене є додаткова страховка для зубів.",
+   "k": "s"
+  },
+  {
+   "w": "die Hausratversicherung",
+   "f": "die Hausratversicherungen",
+   "tr": "страхування домашнього майна",
+   "ex": "Die Hausratversicherung zahlt nach dem Einbruch.",
+   "ext": "Страховка майна платить після крадіжки.",
+   "k": "s"
+  },
+  {
+   "w": "die Haftpflichtversicherung",
+   "f": "die Haftpflichtversicherungen",
+   "tr": "страхування цивільної відповідальності",
+   "ex": "Ohne Haftpflichtversicherung zahlst du alles selbst.",
+   "ext": "Без страхування відповідальності ти платиш усе сам.",
+   "k": "s"
+  },
+  {
+   "w": "die Zuzahlung",
+   "f": "die Zuzahlungen",
+   "tr": "доплата",
+   "ex": "Die Zuzahlung kostet fünf Euro.",
+   "ext": "Доплата коштує п'ять євро.",
+   "k": "s"
+  },
+  {
+   "w": "familienversichert",
+   "tr": "застрахований через сім'ю",
+   "ex": "Mein Bruder ist familienversichert.",
+   "ext": "Мій брат застрахований через сім'ю.",
+   "k": "s"
+  },
+  {
+   "w": "das Bonusprogramm",
+   "f": "die Bonusprogramme",
+   "tr": "бонусна програма",
+   "ex": "Das Bonusprogramm ist kostenlos.",
+   "ext": "Бонусна програма безкоштовна.",
+   "k": "s"
+  },
+  {
+   "w": "die Bescheinigung",
+   "f": "die Bescheinigungen",
+   "tr": "довідка",
+   "ex": "Ich brauche eine Bescheinigung vom Verein.",
+   "ext": "Мені потрібна довідка з клубу.",
+   "k": "s"
+  },
+  {
+   "w": "sich absichern",
+   "f": "sichert sich ab, hat sich abgesichert",
+   "tr": "підстрахуватися",
+   "ex": "Ich will mich gut absichern.",
+   "ext": "Я хочу добре підстрахуватися.",
+   "k": "s"
+  }
+ ]
 }
