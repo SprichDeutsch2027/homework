@@ -95,13 +95,6 @@ def canon_cmp(tl, s, drop_secondary=True, relaxed=True):
             r.append(t)
         c = r
     if tl == "en":
-        if relaxed:      # слоговые согласные = ə + согласная (abstraction -ʃən = -ʃn̩), как у DE
-            r = []
-            for t in c:
-                b = t.lstrip("ˈˌ")
-                if b in ("n̩", "l̩", "m̩"): r += ["ə", b[0]]
-                else: r.append(t)
-            c = r
         c = join_en_r(en_glides(c))
         c = ["ɚ" if t == "ɝ" else ("ˈɝ" if t == "ˈɚ" else t) for t in c]
     # односложное слово: знак ударения ничего не меняет

@@ -4,7 +4,17 @@
 import os, sys, json, re, time, collections, torch
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, ".."))
 from model import G2PModel, pad_batch
-from ipa_g2p import canon_cmp, display, G2P, is_vowel
+from ipa_g2p import canon_cmp as _canon_cmp, display, G2P, is_vowel
+def canon_cmp(tl, s):
+    """сравнение для замера: как ipa_g2p.canon_cmp, и у EN слоговые согласные = ə + согласная (abstraction -ʃən = -ʃn̩), как у DE.
+    Только здесь: в ipa_build.py то же правило поменяло бы выбор варианта CMUdict у 9 словарных слов (wrestling)."""
+    c = _canon_cmp(tl, s)
+    if tl != "en": return c
+    r = []
+    for t in c:
+        if t in ("n\u0329", "l\u0329", "m\u0329"): r += ["ə", t[0]]
+        else: r.append(t)
+    return r
 tl = sys.argv[1]; WD = sys.argv[2] if len(sys.argv) > 2 else "/home/claude/g2p"; ID = sys.argv[3] if len(sys.argv) > 3 else "/home/claude/ipa"
 W = os.path.join(HERE, "..", "..", "words")
 torch.set_num_threads(os.cpu_count() or 2)
