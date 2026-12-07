@@ -1,0 +1,195 @@
+{
+ "slug": "de77_U10_B1_2026-12-07",
+ "date": "2026-12-07",
+ "date_h": "07.12.2026",
+ "id": "de77_U10",
+ "level": "B1",
+ "title": "Kita & Spielplatz · урок 10",
+ "stufe": "B1",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "der Sandkasten",
+   "f": "die Sandkästen",
+   "tr": "песочница",
+   "ex": "Die Kinder spielen im Sandkasten.",
+   "ext": "Дети играют в песочнице.",
+   "k": "c"
+  },
+  {
+   "w": "die Warteliste",
+   "f": "die Wartelisten",
+   "tr": "лист ожидания",
+   "ex": "Wir stehen schon lange auf der Warteliste.",
+   "ext": "Мы уже давно в листе ожидания.",
+   "k": "c"
+  },
+  {
+   "w": "trösten",
+   "f": "hat getröstet",
+   "tr": "утешать",
+   "ex": "Die Erzieherin tröstet das Kind.",
+   "ext": "Воспитательница утешает ребёнка.",
+   "k": "c"
+  },
+  {
+   "w": "die Tagesmutter",
+   "f": "die Tagesmütter",
+   "tr": "дневная няня (присматривает за детьми у себя дома)",
+   "ex": "Die Tagesmutter betreut drei kleine Kinder.",
+   "ext": "Дневная няня присматривает за тремя малышами.",
+   "k": "c"
+  },
+  {
+   "w": "die Brotdose",
+   "f": "die Brotdosen",
+   "tr": "ланчбокс, контейнер для перекуса",
+   "ex": "Ich packe die Brotdose für morgen.",
+   "ext": "Я собираю ланчбокс на завтра.",
+   "k": "c"
+  },
+  {
+   "w": "der Kitaplatz",
+   "f": "die Kitaplätze",
+   "tr": "место в детском саду",
+   "ex": "Endlich haben wir einen Kitaplatz!",
+   "ext": "Наконец у нас есть место в садике!",
+   "k": "c"
+  },
+  {
+   "w": "klettern",
+   "f": "ist geklettert",
+   "tr": "лазить, карабкаться",
+   "ex": "Mein Neffe klettert gern auf Bäume.",
+   "ext": "Мой племянник любит лазить по деревьям.",
+   "k": "c"
+  },
+  {
+   "w": "die Eingewöhnung (nur Singular)",
+   "tr": "привыкание (адаптация) к садику",
+   "ex": "Die Eingewöhnung dauert etwa zwei Wochen.",
+   "ext": "Привыкание длится примерно две недели.",
+   "k": "c"
+  },
+  {
+   "w": "der Elternbeitrag",
+   "f": "die Elternbeiträge",
+   "tr": "родительская плата за садик",
+   "ex": "Der Elternbeitrag ist bei uns nicht hoch.",
+   "ext": "Плата за садик у нас невысокая.",
+   "k": "c"
+  },
+  {
+   "w": "die Krippe",
+   "f": "die Krippen",
+   "tr": "ясли",
+   "ex": "Die Kleine geht seit Mai in die Krippe.",
+   "ext": "Малышка с мая ходит в ясли.",
+   "k": "c"
+  },
+  {
+   "w": "der Spielplatz",
+   "f": "die Spielplätze",
+   "tr": "детская площадка",
+   "ex": "Nach der Kita gehen wir auf den Spielplatz.",
+   "ext": "После садика мы идём на площадку.",
+   "k": "c"
+  },
+  {
+   "w": "der Schnuller",
+   "f": "die Schnuller",
+   "tr": "соска, пустышка",
+   "ex": "Ohne Schnuller schläft er nicht ein.",
+   "ext": "Без соски он не засыпает.",
+   "k": "c"
+  },
+  {
+   "w": "betreuen",
+   "f": "hat betreut",
+   "tr": "присматривать, заботиться (о детях)",
+   "ex": "Zwei Erzieherinnen betreuen zwölf Kinder.",
+   "ext": "Двенадцать детей опекают две воспитательницы.",
+   "k": "c"
+  },
+  {
+   "w": "die Abholzeit",
+   "f": "die Abholzeiten",
+   "tr": "время, когда забирают ребёнка",
+   "ex": "Die Abholzeit ist bis 16 Uhr.",
+   "ext": "Забрать ребёнка можно до 16 часов.",
+   "k": "c"
+  },
+  {
+   "w": "die Kita",
+   "f": "die Kitas",
+   "tr": "детский сад",
+   "ex": "Die Kita ist gleich um die Ecke.",
+   "ext": "Садик прямо за углом.",
+   "k": "c"
+  },
+  {
+   "w": "die Matschhose",
+   "f": "die Matschhosen",
+   "tr": "непромокаемые штаны (для прогулок в грязь)",
+   "ex": "Bei Regen braucht er die Matschhose.",
+   "ext": "В дождь ему нужны непромокаемые штаны.",
+   "k": "s"
+  },
+  {
+   "w": "die Windel",
+   "f": "die Windeln",
+   "tr": "подгузник",
+   "ex": "Die Windel ist schon wieder voll.",
+   "ext": "Подгузник опять полный.",
+   "k": "s"
+  },
+  {
+   "w": "die Rutsche",
+   "f": "die Rutschen",
+   "tr": "горка",
+   "ex": "Die Rutsche ist ganz neu.",
+   "ext": "Горка совсем новая.",
+   "k": "s"
+  },
+  {
+   "w": "abmelden",
+   "f": "hat abgemeldet",
+   "tr": "сообщить, что ребёнка не будет; выписать",
+   "ex": "Ich melde meinen Sohn heute krank ab.",
+   "ext": "Я сообщаю, что сын сегодня болеет.",
+   "k": "s"
+  },
+  {
+   "w": "fieberfrei",
+   "tr": "без температуры",
+   "ex": "Er muss einen Tag fieberfrei sein.",
+   "ext": "Он должен сутки быть без температуры.",
+   "k": "s"
+  },
+  {
+   "w": "die Schließzeiten (Plural)",
+   "tr": "дни, когда садик закрыт",
+   "ex": "Im August sind Schließzeiten.",
+   "ext": "В августе садик закрыт.",
+   "k": "s"
+  },
+  {
+   "w": "toben",
+   "f": "hat getobt",
+   "tr": "носиться, беситься (о детях)",
+   "ex": "Die Kinder toben im Garten.",
+   "ext": "Дети носятся во дворе.",
+   "k": "s"
+  },
+  {
+   "w": "die Wechselkleidung (nur Singular)",
+   "tr": "сменная одежда",
+   "ex": "Hast du Wechselkleidung dabei?",
+   "ext": "У тебя есть сменная одежда?",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
