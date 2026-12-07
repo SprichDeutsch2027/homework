@@ -1,89 +1,92 @@
 @ 1 | Hallo & Tschüss: Begrüßung und Abschied
-HERO: danja nika irina opa
-CAST: albrecht rosa amir
-RECAP: Die Familie Kovalenko kommt in Lindenbrück an. || Родина Коваленків приїжджає до Лінденбрюка. || Семья Коваленко приезжает в Линденбрюк.
+HERO: danja nika oma opa
+CAST: rosa amir albrecht tom
+RECAP: Die Familie Kovalenko fährt nach Deutschland. || Родина Коваленків їде до Німеччини. || Семья Коваленко едет в Германию.
 
 = start
-@pic arrival
-> [Morgen=der Morgen]. Lindenstraße 12. Die Familie steht vor dem Haus. || Ранок. Лінденштрасе, 12. Родина стоїть перед будинком. || Утро. Линденштрассе, 12. Семья стоит перед домом.
-> Sechs Koffer, ein Hund, eine Katze. || Шість валіз, собака, кіт. || Шесть чемоданов, собака, кот.
-snickers: Wuff! || Гав! || Гав!
-> Ein Mann mit Schlüsseln kommt. Das ist Herr Albrecht. || Підходить чоловік із ключами. Це пан Альбрехт. || Подходит мужчина с ключами. Это господин Альбрехт.
-* albrecht: [Guten Morgen]! Sind Sie Familie Kovalenko? || Доброго ранку! Ви — родина Коваленків? || Доброе утро! Вы семья Коваленко?
-opa: Ja! Ja! Wir sind da! || Так! Так! Ми тут! || Да! Да! Мы здесь!
-? Wie sagst du Hallo? || Як ти привітаєшся? || Как ты поздороваешься?
-  - Guten Morgen, Herr Albrecht! || Доброго ранку, пане Альбрехте! || Доброе утро, господин Альбрехт! -> formal +s01_polite
-  - Hallo! Moin! || Привіт! Мойн! || Привет! Мойн! -> casual
+@pic platform   # Kovalenko family with suitcases, a cat carrier and a brown dog on an evening train platform, Rosa and Amir with a welcome sign
+> [Abend=der Abend]. Ein Zug kommt in Lindenbrück an. || Вечір. Потяг прибуває до Лінденбрюка. || Вечер. Поезд прибывает в Линденбрюк.
+> Sechs Menschen, sechs Koffer, ein Hund, eine Katze. || Шестеро людей, шість валіз, собака, кіт. || Шесть человек, шесть чемоданов, собака, кот.
+> Eine Frau und ein junger Mann haben ein Schild: „[Herzlich] willkommen, Familie Kovalenko!“ || Жінка й молодий чоловік тримають табличку: «Ласкаво просимо, родино Коваленків!» || Женщина и молодой человек держат табличку: «Добро пожаловать, семья Коваленко!»
+* opa: [Guten Morgen]! Guten Morgen, Deutschland! || Доброго ранку! Доброго ранку, Німеччино! || Доброе утро! Доброе утро, Германия!
+> Es ist neun Uhr. Die Frau lacht. || Зараз дев’ята вечора. Жінка сміється. || Сейчас девять вечера. Женщина смеётся.
+* rosa: Nein, nein! Jetzt ist es Abend. Wir sagen: „[Guten Abend]“! || Ні-ні! Зараз вечір. Ми кажемо: «Добрий вечір»! || Нет-нет! Сейчас вечер. Мы говорим: «Добрый вечер»!
+* rosa: Ich bin Rosa. Das ist Amir. [Hallo zusammen]! || Я Роза. Це Амір. Привіт усім! || Я Роза. Это Амир. Всем привет!
+snickers: Wuff! Wuff! || Гав! Гав! || Гав! Гав!
+* amir: Der Hund sagt [Hallo]! || Собака каже «привіт»! || Собака говорит «привет»!
+? Wie begrüßt du Rosa? || Як ти привітаєш Розу? || Как ты поприветствуешь Розу?
+  - Hallo, Rosa! || Привіт, Розо! || Привет, Роза! -> du +s01_du_rosa
+  - Guten Abend, Frau Rosa! || Добрий вечір, пані Розо! || Добрый вечер, госпожа Роза! -> sie
 
-= formal
-> Herr Albrecht lächelt. Er will dir [die Hand geben]. || Пан Альбрехт усміхається. Він хоче потиснути тобі руку. || Господин Альбрехт улыбается. Он хочет пожать тебе руку.
-> Seine [Hand=die Hand] ist groß und warm. || Його рука велика й тепла. || Его рука большая и тёплая.
-* albrecht: Sehr [freundlich]! [Herzlich] willkommen! || Дуже привітно! Щиро вітаємо! || Очень любезно! Сердечно приветствуем!
--> stairs
+= du
+rosa: Super! Wir sagen „du“, ja? || Чудово! Будемо на «ти», так? || Отлично! Будем на «ты», да?
+amir: [Servus]! In Hamburg sagt man [Moin]! || Здоровенькі! У Гамбурзі кажуть «мойн»! || Здорово! В Гамбурге говорят «мойн»!
+* > Rosa ist sehr [nett]. Sie gibt dir die [Hand=die Hand]. || Роза дуже мила. Вона подає тобі руку. || Роза очень милая. Она подаёт тебе руку.
+-> tram
 
-= casual
-> Herr Albrecht hebt eine Augenbraue. || Пан Альбрехт підіймає брову. || Господин Альбрехт поднимает бровь.
-* albrecht: Hm. [Moin] sagt man in Hamburg. Und nicht „hallo“. [Guten Tag] heißt das. || Хм. «Мойн» кажуть у Гамбурзі. І не «привіт». Кажуть «добрий день». || Хм. «Мойн» говорят в Гамбурге. И не «привет». Говорят «добрый день».
-* ich: Oh! [Guten Tag], Herr Albrecht! || Ой! Добрий день, пане Альбрехте! || Ой! Добрый день, господин Альбрехт!
-> Er lächelt ein bisschen. Die [Anrede] ist hier wichtig. || Він трохи усміхається. Звертання тут важливе. || Он немного улыбается. Обращение здесь важно.
--> stairs
+= sie
+* rosa: Oh, sehr [formell]! Und sehr [freundlich]. || О, дуже офіційно! І дуже привітно. || О, очень официально! И очень любезно.
+> Die [Anrede] „Frau Rosa“ findet Amir lustig. || Звертання «пані Розо» Амірові здається кумедним. || Обращение «госпожа Роза» Амиру кажется смешным.
+* > Rosa will dir [die Hand geben]. || Роза хоче потиснути тобі руку. || Роза хочет пожать тебе руку.
+-> tram
 
-= stairs
-@pic stairs
-> Im Treppenhaus wartet eine Frau mit roten Locken. || На сходах чекає жінка з рудими кучерями. || На лестнице ждёт женщина с рыжими кудрями.
-* rosa: [Hallo zusammen]! Ich bin Rosa, eure Nachbarin. || Привіт усім! Я Роза, ваша сусідка. || Всем привет! Я Роза, ваша соседка.
-* ich: [Guten Tag], Rosa! || Добрий день, Розо! || Добрый день, Роза!
-* rosa: [Wie geht's?] || Як справи? || Как дела?
-* ich: Danke, [mir geht's gut]! || Дякую, у мене все добре! || Спасибо, у меня всё хорошо!
+= tram
+@pic tram   # the family squeezed in an evening tram with suitcases, Danja filming with his phone, Oma handing out pies
+> In der Straßenbahn. Danja filmt: „[Tag=der Tag] eins in Germany!“ || У трамваї. Даня знімає: «День перший у Germany!» || В трамвае. Даня снимает: «День первый в Germany!»
+* amir: Und? [Wie geht's?] || Ну? Як справи? || Ну? Как дела?
+* ich: [Mir geht's gut]! Ein bisschen müde. || У мене все добре! Трохи {втомився|втомилася}. || У меня всё хорошо! Немного {устал|устала}.
 * ich: [Und dir?] || А в тебе? || А у тебя?
-rosa: Super! Das ist Amir. Er hilft mit den Koffern. || Чудово! Це Амір. Він допоможе з валізами. || Отлично! Это Амир. Он поможет с чемоданами.
-* amir: [Hallo]! [Servus]! || Привіт! Здоровенькі! || Привет! Здорово!
-* amir: Ich [grüße=grüßen] euch alle! || Вітаю вас усіх! || Приветствую вас всех!
-opa: Wie geht es Ihnen, junger Mann? || Як ваші справи, юначе? || Как ваши дела, молодой человек?
-* amir: Gut, danke! [Und Ihnen?] || Добре, дякую! А у вас? || Хорошо, спасибо! А у вас?
-opa: Mir? [Es geht so]. Der Rücken... Sechs Koffer! || Мені? Так собі. Спина… Шість валіз! || Мне? Так себе. Спина… Шесть чемоданов!
-* > Opa spricht sehr [formell]. Amir lacht. Rosa ist [nett]. || Дідусь говорить дуже офіційно. Амір сміється. Роза мила. || Дедушка говорит очень официально. Амир смеётся. Роза милая.
-> Plötzlich: Persik ist weg! || Раптом: Персика немає! || Вдруг: Персика нет!
-? Was machst du? || Що ти робиш? || Что ты делаешь?
-  - Ich suche Persik oben. || Шукаю Персика нагорі. || Ищу Персика наверху. -> attic
-  - Snickers, such Persik! || Сникерсе, шукай Персика! || Сникерс, ищи Персика! -> dog
+amir: Super, [danke]! || Чудово, дякую! || Отлично, спасибо!
+irina: Und wie geht es Ihnen, Rosa? || А як ваші справи, Розо? || А как ваши дела, Роза?
+* rosa: Gut, danke! [Und Ihnen?] || Добре, дякую! А у вас? || Хорошо, спасибо! А у вас?
+* irina: [Es geht so]. Die Koffer! || Так собі. Ці валізи! || Так себе. Эти чемоданы!
+> Oma gibt allen Piroggen. Persik sieht alles aus der Box. || Бабуся роздає всім пиріжки. Персик дивиться на все з переноски. || Бабушка раздаёт всем пирожки. Персик смотрит на всё из переноски.
+persik: (Menschen. Immer essen, immer reden.) || (Люди. Вічно їдять, вічно балакають.) || (Люди. Вечно едят, вечно болтают.)
 
-= attic
-> Du läufst nach oben. Unter dem Dach ist eine alte Tür. || Ти біжиш нагору. Під дахом старі двері. || Ты бежишь наверх. Под крышей старая дверь.
-> Persik sitzt da. Im Maul: ein alter Schlüssel mit der Nummer 12. || Персик сидить там. У зубах — старий ключ із номером 12. || Персик сидит там. В зубах — старый ключ с номером 12.
-persik: ([Bitte]. Gern geschehen.) || (Прошу. Нема за що.) || (Пожалуйста. Не за что.)
--> evening +key12
-
-= dog
-> Snickers rennt los. Wuff! Wuff! Er findet Persik bei Herrn Albrecht. || Сникерс мчить. Гав! Гав! Він знаходить Персика в пана Альбрехта. || Сникерс мчится. Гав! Гав! Он находит Персика у господина Альбрехта.
-* albrecht: [Guten Abend]... äh, nein, es ist noch [Tag=der Tag]. Ist das Ihre Katze? || Добрий вечір… е, ні, ще день. Це ваш кіт? || Добрый вечер… э, нет, ещё день. Это ваш кот?
-* ich: Ja! [Danke]! || Так! Дякую! || Да! Спасибо!
--> evening
-
-= evening
-@pic evening
-> [Abend=der Abend]. Die Koffer sind in der Wohnung. Alle sind müde. || Вечір. Валізи в квартирі. Усі втомлені. || Вечер. Чемоданы в квартире. Все устали.
-* rosa: [Guten Abend]! Ich gehe jetzt. || Добрий вечір! Я вже йду. || Добрый вечер! Я уже ухожу.
-* rosa: [Bis morgen]! [Schönes Wochenende]! || До завтра! Гарних вихідних! || До завтра! Хороших выходных!
-* amir: [Tschüss]! [Mach's gut]! || Бувай! Тримайся! || Пока! Всего хорошего!
-* ich: [Bis bald], Amir! [Bis dann]! || До зустрічі, Аміре! Тоді до зустрічі! || До скорого, Амир! Тогда до встречи!
+= house
+@pic house   # old four-storey house Lindenstraße 12 at night, small hair salon on the ground floor, caretaker with a key ring at the door
+> Lindenstraße 12. Ein altes Haus. Unten ist ein Friseur. || Лінденштрасе, 12. Старий будинок. Унизу перукарня. || Линденштрассе, 12. Старый дом. Внизу парикмахерская.
+> An der Tür steht ein Mann mit vielen Schlüsseln: Herr Albrecht. || Біля дверей стоїть чоловік із купою ключів: пан Альбрехт. || У двери стоит мужчина с кучей ключей: господин Альбрехт.
+* albrecht: [Guten Tag]... äh, Guten Abend! Hier sind die Schlüssel. || Добрий день… е-е, добрий вечір! Ось ключі. || Добрый день… э-э, добрый вечер! Вот ключи.
+* opa: Ich [grüße=grüßen] Sie, Herr Albrecht! || Вітаю вас, пане Альбрехте! || Приветствую вас, господин Альбрехт!
+* albrecht: Dritter Stock. [Gute Nacht] und bis morgen! || Третій поверх. На добраніч і до завтра! || Третий этаж. Спокойной ночи и до завтра!
+* ich: Danke! [Bis morgen], Herr Albrecht! || Дякую! До завтра, пане Альбрехте! || Спасибо! До завтра, господин Альбрехт!
+* rosa: Ich gehe jetzt. [Tschüss]! || Я вже піду. Бувайте! || Я уже пойду. Пока!
 * ich: [Auf Wiedersehen], Rosa! || До побачення, Розо! || До свидания, Роза!
-irina: Danja, Nika! Kommt, wir essen! || Даню, Ніко! Ідіть, вечеряємо! || Даня, Ника! Идите, ужинаем!
-* nika: Gleich, Mama! Amir, [bis später]! || Зараз, мамо! Аміре, ще побачимось! || Сейчас, мама! Амир, ещё увидимся!
-[key12] > Persik schläft auf dem Schlüssel. Was öffnet er? || Персик спить на ключі. Що він відчиняє? || Персик спит на ключе. Что он открывает?
-? Was sagst du zur Familie? || Що ти кажеш родині? || Что ты говоришь семье?
-  - Gute Nacht! || На добраніч! || Спокойной ночи! -> night
-  - [key12] Ich will die Tür oben öffnen! || Хочу відчинити ті двері нагорі! || Хочу открыть ту дверь наверху! -> door
+* amir: [Mach's gut]! Morgen helfe ich mit den Koffern. || Тримайтеся! Завтра допоможу з валізами. || Всего хорошего! Завтра помогу с чемоданами.
+* ich: [Bis später], Amir! || Ще побачимось, Аміре! || Ещё увидимся, Амир!
+* amir: [Bis bald]! || До зустрічі! || До скорого!
 
 = night
-* ich: [Gute Nacht], alle! || На добраніч усім! || Спокойной ночи всем!
-snickers: Wuff. || Гав. || Гав.
-[s01_polite] > Unten sagt Herr Albrecht leise: „Nette Familie.“ || Унизу пан Альбрехт тихо каже: «Приємна родина». || Внизу господин Альбрехт тихо говорит: «Милая семья».
-@end good || Перший день у новому домі || Первый день в новом доме
-@next 2 || Познайомитися з сусідами || Познакомиться с соседями
+> [Nacht=die Nacht]. Alle liegen auf Matratzen. Persik ist nicht da. || Ніч. Усі лежать на матрацах. Персика немає. || Ночь. Все лежат на матрасах. Персика нет.
+> Kratz, kratz. Persik ist an der Tür. || Шкряб, шкряб. Персик під дверима. || Скрёб, скрёб. Персик у двери.
+? Was machst du? || Що ти робиш? || Что ты делаешь?
+  - Ich gehe mit Persik nach oben. || Іду з Персиком нагору. || Иду с Персиком наверх. -> stairs +key12
+  - Gute Nacht, Persik. Ich schlafe. || На добраніч, Персику. Я сплю. || Спокойной ночи, Персик. Я сплю. -> sleep +key12
+  - Ich gehe raus und sage Hallo! || Вийду й привітаюся! || Выйду и поздороваюсь! -> opa_night +key12
 
-= door
-* opa: Nein, nein. Morgen! Jetzt: [Gute Nacht]! || Ні-ні. Завтра! Зараз — на добраніч! || Нет-нет. Завтра! Сейчас — спокойной ночи!
-> Es ist [Nacht=die Nacht]. Du liegst im Bett. Oben, unter dem Dach, klickt etwas leise. || Ти лежиш у ліжку. Нагорі, під дахом, щось тихо клацає. || Ты лежишь в кровати. Наверху, под крышей, что-то тихо щёлкает.
-@end mystery || Ключ із номером 12 || Ключ с номером 12
-@next 2 || Хто живе в цьому будинку? || Кто живёт в этом доме?
+= stairs
+@pic key   # ginger cat on dark stairs carrying an old brass key with the number 12 in its mouth
+> Du gehst die Treppe hoch. Oben ist eine alte Tür. || Ти піднімаєшся сходами. Нагорі старі двері. || Ты поднимаешься по лестнице. Наверху старая дверь.
+> Persik legt etwas vor deine Füße: einen alten Schlüssel. Nummer 12. || Персик кладе щось тобі під ноги: старий ключ. Номер 12. || Персик кладёт что-то тебе под ноги: старый ключ. Номер 12.
+persik: ([Bitte]. Kein Problem.) || (Прошу. Без проблем.) || (Пожалуйста. Без проблем.)
+* ich: [Gute Nacht], Persik... Was öffnet der Schlüssel? || На добраніч, Персику… Що відчиняє цей ключ? || Спокойной ночи, Персик… Что открывает этот ключ?
+@end mystery || Ключ номер 12 || Ключ номер 12
+@next 2 || Перший день у школі || Первый день в школе
+
+= sleep
+* ich: [Gute Nacht], alle! || На добраніч усім! || Спокойной ночи всем!
+nika: Gute Nacht... auf Deutsch! || На добраніч… німецькою! || Спокойной ночи… по-немецки!
+> [Morgen=der Morgen]. Auf Opas Hausschuh liegt ein alter Schlüssel. Nummer 12. || Ранок. На дідусевому капці лежить старий ключ. Номер 12. || Утро. На дедушкином тапке лежит старый ключ. Номер 12.
+persik: (Gern geschehen.) || (Нема за що.) || (Не за что.)
+@end good || На добраніч, Лінденштрасе || Спокойной ночи, Линденштрассе
+@next 2 || Перший день у школі || Первый день в школе
+
+= opa_night
+> Im Treppenhaus steht ein Mann mit Müll. Das ist Herr Becker, der Nachbar. || На сходах стоїть чоловік зі сміттям. Це пан Беккер, сусід. || На лестнице стоит мужчина с мусором. Это господин Беккер, сосед.
+* ich: [Guten Morgen]! || Доброго ранку! || Доброе утро!
+* tom: Äh... [Gute Nacht]! Es ist Mitternacht! || Е-е… на добраніч! Зараз північ! || Э-э… спокойной ночи! Сейчас полночь!
+tom: [Schönes Wochenende]... und [bis dann]! || Гарних вихідних… і до зустрічі! || Хороших выходных… и до встречи!
+> Am Morgen liegt der Schlüssel Nummer 12 auf deinem Hausschuh. || Уранці ключ номер 12 лежить на твоєму капці. || Утром ключ номер 12 лежит на твоём тапке.
+@end funny || «Доброго ранку» опівночі || «Доброе утро» в полночь
+@next 2 || Перший день у школі || Первый день в школе
