@@ -239,7 +239,7 @@
       lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=37"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=38"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
     l.onload = () => { fitBar(); crBar() }; document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -2416,7 +2416,7 @@
   /* ---- 📲 Приложение (PWA, 07.12; HANDOFF §64) ----
      Манифест и значки: на главных страницах они стоят в <head>, а на уроках и тестах ДЗ (их делают навыки) — добавляются отсюда.
      На главной — карточка «Установить»: Android и компьютер (Chrome, Edge) — системное окно установки (beforeinstallprompt);
-     iPhone/iPad — подсказка «Поделиться → На початковий екран». В установленном приложении карточки нет, на <html> — класс sd-app.
+     iPhone/iPad — кнопка открывает пошаговую подсказку (ниже, §64а). В установленном приложении карточки нет, на <html> — класс sd-app.
      ✕ прячет карточку на 30 дней (localStorage sd_app_x). Счётчики Abacus: app-ГГГГ-ММ — заходы из приложения, app-install — установки. */
   if (!EMBED && !IN_MEET && !document.head.querySelector('link[rel="manifest"]')) {
     const H = document.head, add = (tag, at) => { const e = document.createElement(tag); for (const k in at) e.setAttribute(k, at[k]); H.appendChild(e) };
@@ -2427,32 +2427,97 @@
     add("meta", { name: "apple-mobile-web-app-title", content: "Sprich" });
     if (!H.querySelector('meta[name="theme-color"]')) add("meta", { name: "theme-color", content: "#F4F5F9" });
   }
-  const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  /* 📲 Кнопка «Установить» на всех телефонах и планшетах (07.12, HANDOFF §64а).
+     Android (Chrome, Edge, Samsung…) — системное окно установки по одному нажатию (beforeinstallprompt).
+     iPhone/iPad — Apple не даёт сайту открыть установку, поэтому кнопка открывает пошаговую подсказку со стрелкой туда, где у Safari кнопка:
+     Safari 26+ на iPhone — «•••» у адреса (внизу справа), раньше — «Поделиться» внизу посередине, iPad — вверху справа, Chrome на iOS — в строке адреса.
+     Другие браузеры и встроенные (Telegram, Instagram…) — «открой в Safari» + копировать ссылку; на Android во встроенном браузере — «Открыть в Chrome» (intent).
+     Android без системного окна (окно ещё не пришло, Firefox, Samsung) — подсказка про меню браузера. Значок в карточке нажимается так же, как кнопка. */
+  const UA = navigator.userAgent;
+  const IOS = /iP(hone|ad|od)/.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const IPAD = IOS && !/iPhone|iPod/.test(UA);
+  const AND = /Android/i.test(UA);
+  const MOBILE = IOS || AND || /Mobi|Tablet/i.test(UA);
+  const INAPP = /FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger|Telegram|TikTok|musical_ly|Bytedance|Snapchat|Twitter|LinkedInApp|Viber|GSA\//i.test(UA) || (AND && /; wv\)/.test(UA));
+  const IBR = !IOS ? "" : INAPP ? "inapp" : /CriOS/.test(UA) ? "chrome" : /FxiOS|EdgiOS|OPiOS|OPT\/|YaBrowser|DuckDuckGo|Brave|Focus/.test(UA) ? "other" : "safari";
+  const SAFV = +((UA.match(/Version\/(\d+)/) || [])[1] || 0);
   const SHARE = '<svg class="sd-share" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5H16"/></svg>';
+  const DOTS = '<span class="sd-kbd">•••</span>', KEB = '<span class="sd-kbd">⋮</span>', BURG = '<span class="sd-kbd">≡</span>';
   const APPT = {
     uk: { t: "Sprich на телефоні", s: "Значок на екрані, повний екран, відкриті теми працюють і без інтернету.", b: "📲 Встановити",
-          ios: `Натисни ${SHARE} <b>«Поділитися»</b> у Safari, далі — <b>«На початковий екран»</b>.`, x: "Сховати", ok: "Готово! Шукай значок Sprich на екрані 🎉" },
+          x: "Сховати", ok: "Готово! Шукай значок Sprich на екрані 🎉", h: "Встановити Sprich", got: "Зрозуміло", copy: "📋 Копіювати посилання", copied: "Скопійовано ✓",
+          s26: [`Натисни ${DOTS} поруч з адресою сайту (унизу праворуч).`, `Обери ${SHARE} «Поширити».`, `Прокрути вниз і натисни <b>«На початковий екран»</b>.`, `Натисни <b>«Додати»</b>. Якщо є перемикач про вебпрограму — залиш його увімкненим.`],
+          sOld: [`Натисни ${SHARE} <b>«Поширити»</b> унизу посередині.`, `Прокрути вниз і натисни <b>«На початковий екран»</b>.`, `Натисни <b>«Додати»</b> вгорі праворуч.`],
+          sPad: [`Натисни ${SHARE} <b>«Поширити»</b> вгорі праворуч.`, `Обери <b>«На початковий екран»</b>.`, `Натисни <b>«Додати»</b>.`],
+          sCri: [`Натисни ${SHARE} у рядку адреси вгорі праворуч.`, `Обери <b>«На початковий екран»</b>.`, `Натисни <b>«Додати»</b>.`],
+          noSaf: "Немає такого пункту? Значить, сайт відкрито не в Safari — відкрий його в Safari.",
+          other: ["Встановити можна лише з Safari.", "Скопіюй посилання, відкрий Safari і встав його в рядок адреси.", "Потім натисни «Встановити» ще раз."],
+          inapp: [`Ти зараз у браузері всередині застосунку (Telegram, Instagram…). Звідси встановити не вийде.`, `Натисни ${DOTS} або ${SHARE} у цьому вікні й обери <b>«Відкрити в Safari»</b> (або в браузері).`, "Або скопіюй посилання й встав його в Safari."],
+          aInapp: ["Ти зараз у браузері всередині застосунку — звідси встановити не вийде.", "Натисни «Відкрити в Chrome» і там — «Встановити»."], chrome: "Відкрити в Chrome",
+          aMenu: [`Відкрий меню браузера: ${KEB} вгорі праворуч (у Samsung Internet — ${BURG} унизу).`, `Обери <b>«Встановити додаток»</b> або <b>«Додати на головний екран»</b>.`, `Підтверди — значок Sprich з'явиться на екрані.`] },
     ru: { t: "Sprich на телефоне", s: "Значок на экране, полный экран, открытые темы работают и без интернета.", b: "📲 Установить",
-          ios: `Нажми ${SHARE} <b>«Поделиться»</b> в Safari, затем — <b>«На экран „Домой“»</b>.`, x: "Скрыть", ok: "Готово! Ищи значок Sprich на экране 🎉" } };
+          x: "Скрыть", ok: "Готово! Ищи значок Sprich на экране 🎉", h: "Установить Sprich", got: "Понятно", copy: "📋 Копировать ссылку", copied: "Скопировано ✓",
+          s26: [`Нажми ${DOTS} рядом с адресом сайта (внизу справа).`, `Выбери ${SHARE} «Поделиться».`, `Прокрути вниз и нажми <b>«На экран „Домой“»</b>.`, `Нажми <b>«Добавить»</b>. Если есть переключатель про веб-приложение — оставь его включённым.`],
+          sOld: [`Нажми ${SHARE} <b>«Поделиться»</b> внизу посередине.`, `Прокрути вниз и нажми <b>«На экран „Домой“»</b>.`, `Нажми <b>«Добавить»</b> вверху справа.`],
+          sPad: [`Нажми ${SHARE} <b>«Поделиться»</b> вверху справа.`, `Выбери <b>«На экран „Домой“»</b>.`, `Нажми <b>«Добавить»</b>.`],
+          sCri: [`Нажми ${SHARE} в строке адреса вверху справа.`, `Выбери <b>«На экран „Домой“»</b>.`, `Нажми <b>«Добавить»</b>.`],
+          noSaf: "Нет такого пункта? Значит, сайт открыт не в Safari — открой его в Safari.",
+          other: ["Установить можно только из Safari.", "Скопируй ссылку, открой Safari и вставь её в строку адреса.", "Потом нажми «Установить» ещё раз."],
+          inapp: [`Ты сейчас в браузере внутри приложения (Telegram, Instagram…). Отсюда установить не получится.`, `Нажми ${DOTS} или ${SHARE} в этом окне и выбери <b>«Открыть в Safari»</b> (или в браузере).`, "Или скопируй ссылку и вставь её в Safari."],
+          aInapp: ["Ты сейчас в браузере внутри приложения — отсюда установить не получится.", "Нажми «Открыть в Chrome» и там — «Установить»."], chrome: "Открыть в Chrome",
+          aMenu: [`Открой меню браузера: ${KEB} вверху справа (в Samsung Internet — ${BURG} внизу).`, `Выбери <b>«Установить приложение»</b> или <b>«Добавить на главный экран»</b>.`, `Подтверди — значок Sprich появится на экране.`] } };
   let bip = null, appDone = false;
   addEventListener("beforeinstallprompt", e => { e.preventDefault(); bip = e; appCard() });
-  addEventListener("appinstalled", () => { bip = null; appDone = true; appCard();
+  addEventListener("appinstalled", () => { bip = null; appDone = true; appCard(); const s = document.querySelector(".sd-ish"); if (s) s.remove();
     if (/github\.io$/.test(location.hostname)) fetch(`${ABA}/hit/${NS}/app-install`, { mode: "cors" }).catch(() => { }) });
+  function appGuide() {                                          // пошаговая подсказка (iPhone/iPad всегда; Android — когда системного окна нет)
+    const t = APPT[lang()], old = document.querySelector(".sd-ish"); if (old) old.remove();
+    let steps, at = "", foot = "", btn = "";
+    if (IOS) {
+      if (IBR === "safari") { steps = IPAD ? t.sPad : SAFV >= 26 ? t.s26 : t.sOld; at = IPAD ? "tr" : SAFV >= 26 ? "br" : "bc"; foot = t.noSaf }
+      else if (IBR === "chrome") { steps = t.sCri; at = "tr" }
+      else { steps = IBR === "inapp" ? t.inapp : t.other; btn = `<button class="sd-pb sd-icopy" type="button">${t.copy}</button>` }
+    } else if (AND && INAPP) {
+      steps = t.aInapp;
+      btn = `<a class="sd-ai sd-ichrome" href="intent://${location.host}${location.pathname}${location.search}#Intent;scheme=https;package=com.android.chrome;end">${t.chrome}</a><button class="sd-pb sd-icopy" type="button">${t.copy}</button>`;
+    } else { steps = t.aMenu; at = /SamsungBrowser/.test(UA) ? "br" : "tr" }
+    const s = document.createElement("div"); s.className = "sd-ish" + (at ? " at-" + at : "");
+    s.innerHTML = `<div class="sd-icard" role="dialog" aria-modal="true" aria-label="${t.h}"><div class="sd-ihead"><img src="${BASE}img/app/icon-192.png" alt="" width="40" height="40"><b>${t.h}</b>` +
+      `<button class="sd-ax" type="button" aria-label="${t.x}">✕</button></div><ol class="sd-isteps">${steps.map(x => `<li>${x}</li>`).join("")}</ol>` +
+      (foot ? `<p class="sd-ifoot">${foot}</p>` : "") + `<div class="sd-irow">${btn}<button class="sd-ai sd-igot" type="button">${t.got}</button></div></div>` +
+      (at ? `<div class="sd-iarrow" aria-hidden="true"><svg viewBox="0 0 40 56"><path d="M20 4v44M8 36l12 14 12-14"/></svg></div>` : "");
+    const close = () => s.remove();
+    s.addEventListener("click", e => { if (e.target === s) close() });
+    s.querySelector(".sd-ax").onclick = close; s.querySelector(".sd-igot").onclick = close;
+    const cb = s.querySelector(".sd-icopy"); if (cb) cb.onclick = async () => { const u = location.href.split("#")[0];
+      let ok = false; try { await navigator.clipboard.writeText(u); ok = true } catch (e) { }
+      if (!ok) { const ta = document.createElement("textarea"); ta.value = u; ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta); ta.select(); try { ok = document.execCommand("copy") } catch (e) { } ta.remove() }
+      if (ok) { cb.textContent = t.copied; setTimeout(() => { cb.textContent = t.copy }, 2000) } };
+    document.body.appendChild(s); s.querySelector(".sd-igot").focus({ preventScroll: true });
+    const esc = e => { if (e.key === "Escape") { close(); removeEventListener("keydown", esc) } }; addEventListener("keydown", esc);
+  }
+  async function appInstall() {
+    if (!bip && AND && !INAPP) for (let i = 0; i < 12 && !bip; i++) await new Promise(r => setTimeout(r, 100));   // Chrome на Android присылает окно установки не сразу — ждём до 1,2 с
+    const p = bip;
+    if (p) { bip = null; try { p.prompt(); const r = await p.userChoice; if (r && r.outcome === "accepted") appDone = true } catch (e) { } appCard(); return }
+    appGuide();
+  }
+  window.siteAppInstall = appInstall;                            // для других страниц/кнопок: window.siteAppInstall()
   function appCard() {
     const hero = document.querySelector(".hero > div"); if (!hero || APP || EMBED || IN_MEET) return;
     let c = document.querySelector(".sd-appcard:not(.sd-pushcard)");
     const hid = +(LS("sd_app_x") || 0) > Date.now() - 30 * 864e5;
-    if ((!bip && !IOS && !appDone) || (hid && !appDone)) { if (c) c.remove(); return }
+    if ((!bip && !MOBILE && !appDone) || (hid && !appDone)) { if (c) c.remove(); return }
     const t = APPT[lang()];
     if (!c) { c = document.createElement("div"); c.className = "sd-appcard"; hero.insertBefore(c, hero.querySelector(".sd-pushcard")) }
-    c.innerHTML = `<img src="${BASE}img/app/icon-192.png" alt="" width="48" height="48"><div class="sd-at"><b>${t.t}</b><small>${appDone ? t.ok : IOS && !bip ? t.ios : t.s}</small></div>` +
-      (bip ? `<button class="sd-ai" type="button">${t.b}</button>` : "") + (appDone ? "" : `<button class="sd-ax" type="button" title="${t.x}" aria-label="${t.x}">✕</button>`);
-    const ib = c.querySelector(".sd-ai"); if (ib) ib.onclick = async () => { const p = bip; if (!p) return; bip = null;
-      try { p.prompt(); const r = await p.userChoice; if (r && r.outcome === "accepted") appDone = true } catch (e) { } appCard() };
+    c.innerHTML = `<img src="${BASE}img/app/icon-192.png" alt="" width="48" height="48"${appDone ? "" : ` class="sd-aimg" role="button" tabindex="-1"`}><div class="sd-at"><b>${t.t}</b><small>${appDone ? t.ok : t.s}</small></div>` +
+      (appDone ? "" : `<button class="sd-ai" type="button">${t.b}</button><button class="sd-ax" type="button" title="${t.x}" aria-label="${t.x}">✕</button>`);
+    const ib = c.querySelector(".sd-ai"); if (ib) ib.onclick = appInstall;
+    const im = c.querySelector(".sd-aimg"); if (im) im.onclick = appInstall;
     const xb = c.querySelector(".sd-ax"); if (xb) xb.onclick = () => { LS("sd_app_x", String(Date.now())); c.remove() };
   }
   window.addEventListener("sd-bar", appCard);                    // смена языка УКР/РУС — перерисовать подпись
-  appCard();                                                     // iPhone: подсказка сразу (там нет beforeinstallprompt)
+  appCard();                                                     // телефоны: карточка с кнопкой сразу (на iPhone beforeinstallprompt не бывает)
 
   /* ---- 🔔 Напоминания (push, 07.12; HANDOFF §65) ----
      Карточка на главной (под «Установить»): включить, выбрать час, проверить, выключить. Подписка браузера (PushManager, ключ VAPID сервера

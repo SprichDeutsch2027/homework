@@ -754,6 +754,28 @@ html.sd-inmeet .sx-bulb,html.sd-inmeet .sb-dock *{animation:none!important}
 @keyframes sdAppIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.sd-appcard{animation:none}}
 @media print{.sd-appcard{display:none}}
+/* 📲 Кнопка «Установить» на всех телефонах (§64а): значок нажимается, как кнопка; подсказка .sd-ish со стрелкой к кнопке браузера */
+.sd-appcard .sd-aimg{cursor:pointer;-webkit-tap-highlight-color:transparent}.sd-appcard .sd-aimg:active{transform:scale(.94)}
+.sd-kbd{display:inline-block;min-width:22px;padding:0 5px;border:1.5px solid #C9CEDC;border-radius:7px;background:#F4F5F9;font-weight:700;color:#1C2238;text-align:center;line-height:1.3}
+.sd-ish{position:fixed;inset:0;z-index:2147483000;background:rgba(28,34,56,.45);display:flex;align-items:flex-end;justify-content:center;padding:14px;padding-bottom:max(14px,env(safe-area-inset-bottom));box-sizing:border-box;animation:sdIshIn .2s ease-out both;font-family:'Onest',system-ui,sans-serif}
+.sd-ish.at-br,.sd-ish.at-bc{align-items:flex-start;padding-top:max(18px,env(safe-area-inset-top))}
+.sd-icard{width:min(420px,100%);max-height:calc(100dvh - 110px);overflow:auto;box-sizing:border-box;background:#fff;border-radius:22px;padding:16px 18px 14px;box-shadow:0 12px 40px rgba(28,34,56,.25);animation:sdAppIn .3s ease-out both}
+.sd-ihead{display:flex;align-items:center;gap:10px;margin-bottom:6px}.sd-ihead img{width:40px;height:40px;border-radius:10px;box-shadow:0 1px 4px rgba(28,34,56,.12)}
+.sd-ihead b{flex:1;font:700 17px/1.25 'Onest',system-ui,sans-serif;color:#1C2238}.sd-ihead .sd-ax{font-size:17px}
+.sd-isteps{margin:6px 0 0;padding:0;list-style:none;counter-reset:sdi}
+.sd-isteps li{position:relative;padding:8px 0 8px 38px;font-size:15px;line-height:1.45;color:#1C2238;counter-increment:sdi;border-top:1px solid #EEF0F5}.sd-isteps li:first-child{border-top:0}
+.sd-isteps li::before{content:counter(sdi);position:absolute;left:0;top:7px;width:26px;height:26px;border-radius:50%;background:#7357F6;color:#fff;font:700 14px/26px 'Onest',system-ui,sans-serif;text-align:center}
+.sd-isteps .sd-share{width:18px;height:18px;vertical-align:-3px;fill:none;stroke:#0B6FD0;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sd-ifoot{margin:6px 0 0;font-size:13px;line-height:1.4;color:#636A82}
+.sd-irow{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}.sd-irow .sd-ai{text-decoration:none;display:inline-flex;align-items:center}
+.sd-iarrow{position:fixed;width:44px;height:62px;pointer-events:none;animation:sdArrow 1.1s ease-in-out infinite}
+.sd-iarrow svg{width:100%;height:100%;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px rgba(115,87,246,.9)) drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.at-br .sd-iarrow{right:16px;bottom:max(6px,env(safe-area-inset-bottom))}.at-bc .sd-iarrow{left:calc(50% - 22px);bottom:max(6px,env(safe-area-inset-bottom))}
+.at-tr .sd-iarrow{right:16px;top:max(6px,env(safe-area-inset-top));transform:rotate(180deg);animation-name:sdArrowUp}
+@keyframes sdArrow{0%,100%{translate:0 -8px}50%{translate:0 4px}}@keyframes sdArrowUp{0%,100%{translate:0 8px}50%{translate:0 -4px}}
+@keyframes sdIshIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sd-ish,.sd-icard,.sd-iarrow{animation:none}}
+@media print{.sd-ish{display:none}}
 /* 🔔 Напоминания (push, §65): та же карточка, что «Установить» (.sd-appcard), + строка кнопок */
 .sd-pushcard{margin-top:10px}
 .sd-pbell{grid-column:1;grid-row:1;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:24px;background:#FFF4DC;box-shadow:0 1px 4px rgba(28,34,56,.12)}
