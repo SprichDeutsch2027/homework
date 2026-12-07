@@ -2365,10 +2365,13 @@
   async function xLock() {
     if (EMBED) return; const w = where(); if (w.key !== "lesson" && !(w.key === "lpart" && /\/extra\d*\.html$/.test(location.pathname))) return;
     const dir = location.pathname.replace(/[^/]*$/, ""), M = await jfetch(dir + "meta.json"); if (!M || !(M.extra || []).length) return;
+    /* страница с "open": true в meta.extra (lesson_publish.py --extra-open) — без замка, всем */
+    const me = M.extra.find(x => location.pathname.endsWith("/" + x.file));
+    if (w.key !== "lesson" && me && me.open) { document.documentElement.classList.remove("x-locked-page"); const c0 = document.querySelector(".x-cover"); if (c0) c0.remove(); return }
     const t = LXT[lang()], hw = M.hw ? lpBase(M.hw) : "", open = !!(accGet() && hw && hwFull(hw));
     const box = `<div class="x-lock"><b>${t.xLock}</b><p>${accGet() ? (M.hw ? t.xP : t.lockNo) : t.xNeed}</p>${!accGet() ? `<button type="button" class="sd-gp-b on x-in">${lang() === "ru" ? "Войти" : "Увійти"}</button>` : M.hw ? `<a class="sd-gp-b on" data-nav href="${escH(M.hw)}">${t.lockGo} →</a>` : ""}</div>`;
     if (w.key === "lesson") {
-      M.extra.forEach(x => document.querySelectorAll(`a[href$="${x.file}"]`).forEach(a => { const card = a.closest(".card,.part,li,div") || a;
+      M.extra.filter(x => !x.open).forEach(x => document.querySelectorAll(`a[href$="${x.file}"]`).forEach(a => { const card = a.closest(".card,.part,li,div") || a;
         card.classList.toggle("x-locked", !open);
         if (!open && !a.dataset.xl) { a.dataset.xl = 1; a.addEventListener("click", e => { if (card.classList.contains("x-locked")) { e.preventDefault(); e.stopPropagation(); const P = popOpen({ html: box, anchor: a, label: t.xLock }); const b = P.card.querySelector(".x-in"); if (b) b.onclick = () => { popClose(P); accOpen("login", t.xNeed) } } }, true) } }));
     } else {

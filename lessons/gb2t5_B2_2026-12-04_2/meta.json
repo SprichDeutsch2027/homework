@@ -13,7 +13,8 @@
  "extra": [
   {
    "file": "extra1.html",
-   "title": "Schreiben"
+   "title": "Schreiben",
+   "open": true
   }
  ]
 }

@@ -153,6 +153,17 @@
 "hw": "https://sprichdeutsch2027.github.io/homework/en12_U4_A1_2026-12-05.html"
 },
 {
+"slug": "gb2t5_B2_2026-12-04_2",
+"title": "Klick, Serie, KI · урок 5",
+"stufe": "Goethe B2 · Thema",
+"level": "B2",
+"date": "2026-12-04",
+"date_h": "04.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true
+},
+{
 "slug": "de27_U10_A1_2026-12-04",
 "title": "Feierabend & Entspannung · урок 10",
 "stufe": "A1",
@@ -175,17 +186,6 @@
 "part1": true,
 "part2": true,
 "hw": "https://sprichdeutsch2027.github.io/homework/de8_U6_Starter_2026-12-04.html"
-},
-{
-"slug": "gb2t5_B2_2026-12-04_2",
-"title": "Klick, Serie, KI · урок 5",
-"stufe": "Goethe B2 · Thema",
-"level": "B2",
-"date": "2026-12-04",
-"date_h": "04.12.2026",
-"lang": "ru",
-"part1": true,
-"part2": true
 },
 {
 "slug": "de82_U6_A2_2026-12-04",

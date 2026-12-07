@@ -197,6 +197,7 @@ def main():
     a.add_argument("--drill", action="store_true", help="выкладываемая часть (--part3 или --part4) — страница «Тренировка правил»: подпись на странице урока")
     a.add_argument("--extra", help="дополнительная страница к уроку (доп. упражнения): на странице урока — карточка «+» после частей")
     a.add_argument("--extra-title", default="", help="название дополнительной страницы на карточке; та же — заменяет прежнюю")
+    a.add_argument("--extra-open", action="store_true", help="дополнительная страница открыта всем, без замка «после домашки» (meta.extra[].open)")
     a.add_argument("--state", default="site_lesson.json", help="где запомнить адрес урока между частями (в текущей папке)")
     a.add_argument("--nav", choices=["on", "off"], help="кнопки перехода между частями и к домашнему (по умолчанию on у всех уроков)")
     a.add_argument("--sec", choices=["lessons", "goethe"], help="раздел сайта: уроки DTZ (id на dtz) — сами в «Goethe»")
@@ -237,6 +238,7 @@ def main():
         title = x.extra_title or os.path.splitext(os.path.basename(x.extra))[0]
         old = next((y for y in ex if y["title"] == title), None)
         if not old: old = {"file": f"extra{len(ex) + 1}.html", "title": title}; ex.append(old)
+        if x.extra_open: old["open"] = True
         open(os.path.join(d, old["file"]), "w", encoding="utf-8").write(prep_page(x.extra, x.repo))
     kp = x.keys1 or next((c for c in ([os.path.join(os.path.dirname(os.path.abspath(x.part1)), "keys1.md")] if x.part1 else []) + ["keys1.md"] if os.path.exists(c)), None)
     if kp:
