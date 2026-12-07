@@ -1,20 +1,21 @@
 [
 {
-"slug": "msa2_MSA_2026-12-07",
-"title": "Parkplatz fürs Handy · MSA Deutsch · урок 2",
-"stufe": "MSA Hamburg · Stufe 1",
-"level": "MSA",
-"date": "2026-12-07",
-"date_h": "07.12.2026",
-"lang": "ru",
-"part1": true,
-"part2": true
-},
-{
 "slug": "de77_U10_B1_2026-12-07",
 "title": "Kita & Spielplatz · урок 10",
 "stufe": "B1",
 "level": "B1",
+"date": "2026-12-07",
+"date_h": "07.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true
+},
+{
+"slug": "msa2_MSA_2026-12-07",
+"title": "Parkplatz fürs Handy · MSA Deutsch · урок 2",
+"stufe": "MSA Hamburg · Stufe 1",
+"level": "MSA",
 "date": "2026-12-07",
 "date_h": "07.12.2026",
 "lang": "ru",
