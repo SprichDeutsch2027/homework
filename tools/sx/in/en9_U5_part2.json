@@ -1,0 +1,35 @@
+{
+ "tl": "en",
+ "items": [
+  {
+   "id": "en9_U5_part2_0",
+   "s": "It's in May.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en9_U5_part2_1",
+   "s": "It's the second of April.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en9_U5_part2_2",
+   "s": "It's on the table.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en9_U5_part2_3",
+   "s": "Yes, it is.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en9_U5_part2_4",
+   "s": "On the ninth.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en9_U5_part2_5",
+   "s": "No, it's my dad's.",
+   "src": "part2.html"
+  }
+ ]
+}
