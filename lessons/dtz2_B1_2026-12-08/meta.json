@@ -8,8 +8,180 @@
  "stufe": "DTZ B1 · S1",
  "lang": "uk",
  "part1": true,
- "nparts": 2,
+ "nparts": 3,
  "sec": "goethe",
  "part2": true,
- "hw": "https://sprichdeutsch2027.github.io/homework/dtz_U2_B1_2026-12-08.html"
+ "hw": "https://sprichdeutsch2027.github.io/homework/dtz_U2_B1_2026-12-08.html",
+ "part3": true,
+ "words": [
+  {
+   "w": "der Familienstand",
+   "f": "тільки одн.; в анкеті: ledig, verheiratet, geschieden, verwitwet",
+   "tr": "сімейний стан",
+   "ex": "Im Formular steht: Familienstand – verheiratet.",
+   "ext": "В анкеті написано: сімейний стан — одружена.",
+   "k": "c"
+  },
+  {
+   "w": "geschieden",
+   "f": "sich scheiden lassen — розлучатися",
+   "tr": "розлучений, розлучена",
+   "ex": "Meine Schwester ist seit zwei Jahren geschieden.",
+   "ext": "Моя сестра вже два роки розлучена.",
+   "k": "c"
+  },
+  {
+   "w": "das Einzelkind",
+   "f": "die Einzelkinder",
+   "tr": "єдина дитина (без братів і сестер)",
+   "ex": "Mein Sohn ist ein Einzelkind.",
+   "ext": "Мій син — єдина дитина в сім'ї.",
+   "k": "c"
+  },
+  {
+   "w": "der Haushalt",
+   "f": "die Haushalte; den Haushalt machen",
+   "tr": "домашнє господарство, хатні справи",
+   "ex": "Wer macht bei euch den Haushalt?",
+   "ext": "Хто у вас займається хатніми справами?",
+   "k": "c"
+  },
+  {
+   "w": "der Enkel",
+   "f": "die Enkel; die Enkelin — онука",
+   "tr": "онук",
+   "ex": "Frau Becker spielt gern mit ihrem Enkel.",
+   "ext": "Пані Беккер любить гратися з онуком.",
+   "k": "c"
+  },
+  {
+   "w": "sich gut verstehen",
+   "f": "Wir verstehen uns gut. Perfekt: hat sich verstanden; sich gut verstehen mit + Dat.",
+   "tr": "добре ладнати, розуміти одне одного",
+   "ex": "Ich verstehe mich gut mit meiner Schwester.",
+   "ext": "Я добре ладнаю зі своєю сестрою.",
+   "k": "c"
+  },
+  {
+   "w": "jünger",
+   "f": "jung – jünger – am jüngsten; jünger als",
+   "tr": "молодший",
+   "ex": "Mein Bruder ist drei Jahre jünger als ich.",
+   "ext": "Мій брат на три роки молодший за мене.",
+   "k": "c"
+  },
+  {
+   "w": "erwachsen",
+   "f": "der/die Erwachsene — доросла людина",
+   "tr": "дорослий",
+   "ex": "Unser Sohn ist schon erwachsen.",
+   "ext": "Наш син уже дорослий.",
+   "k": "c"
+  },
+  {
+   "w": "in Rente sein",
+   "f": "die Rente; in Rente gehen — виходити на пенсію (ist gegangen)",
+   "tr": "бути на пенсії",
+   "ex": "Meine Eltern sind schon in Rente.",
+   "ext": "Мої батьки вже на пенсії.",
+   "k": "c"
+  },
+  {
+   "w": "sich kümmern um",
+   "f": "+ Akk.: Ich kümmere mich um das Kind. Perfekt: hat sich gekümmert",
+   "tr": "піклуватися про, доглядати",
+   "ex": "Morgens kümmert sich mein Mann um die Kinder.",
+   "ext": "Вранці про дітей піклується мій чоловік.",
+   "k": "c"
+  },
+  {
+   "w": "sich beeilen",
+   "f": "Beeil dich! Perfekt: hat sich beeilt",
+   "tr": "поспішати, квапитися",
+   "ex": "Beeil dich, der Bus kommt gleich!",
+   "ext": "Поквапся, автобус зараз приїде!",
+   "k": "c"
+  },
+  {
+   "w": "wecken",
+   "f": "Perfekt: hat geweckt; aufwachen — прокидатися самому",
+   "tr": "будити (когось)",
+   "ex": "Ich wecke meinen Sohn um sieben Uhr.",
+   "ext": "Я буджу сина о сьомій.",
+   "k": "c"
+  },
+  {
+   "w": "einschlafen",
+   "f": "відокремлюваний: Ich schlafe ein. Perfekt: ist eingeschlafen",
+   "tr": "засинати",
+   "ex": "Danylo schläft abends schnell ein.",
+   "ext": "Данило ввечері швидко засинає.",
+   "k": "c"
+  },
+  {
+   "w": "losgehen",
+   "f": "відокремлюваний: Wir gehen los. Perfekt: ist losgegangen",
+   "tr": "вирушати, виходити (з дому)",
+   "ex": "Um halb acht gehen wir los.",
+   "ext": "О пів на восьму ми виходимо.",
+   "k": "c"
+  },
+  {
+   "w": "in Ruhe frühstücken",
+   "f": "die Ruhe — спокій; Perfekt: hat gefrühstückt",
+   "tr": "спокійно снідати",
+   "ex": "Am Sonntag frühstücken wir in Ruhe.",
+   "ext": "У неділю ми снідаємо не поспішаючи.",
+   "k": "c"
+  },
+  {
+   "w": "der Feierabend",
+   "f": "де введено: 1.2",
+   "tr": "кінець робочого дня",
+   "ex": "Nach dem Feierabend gehe ich spazieren.",
+   "ext": "Після роботи я йду гуляти.",
+   "k": "s"
+  },
+  {
+   "w": "der Wecker",
+   "f": "die Wecker; де введено: 2.4",
+   "tr": "будильник",
+   "ex": "Mein Wecker klingelt um sechs.",
+   "ext": "Мій будильник дзвонить о шостій.",
+   "k": "s"
+  },
+  {
+   "w": "die Schwiegereltern",
+   "f": "де введено: 2.8",
+   "tr": "свекри / тесть і теща",
+   "ex": "Am Samstag besuchen uns die Schwiegereltern.",
+   "ext": "У суботу до нас приходять свекри.",
+   "k": "s"
+  },
+  {
+   "w": "zuerst",
+   "f": "де введено: 3.1",
+   "tr": "спочатку",
+   "ex": "Zuerst trinke ich einen Kaffee.",
+   "ext": "Спочатку я п’ю каву.",
+   "k": "s"
+  },
+  {
+   "w": "aufstehen",
+   "f": "steht auf, ist aufgestanden; ярус нижче",
+   "tr": "вставати",
+   "ex": "Ich stehe um halb sieben auf.",
+   "ext": "Я встаю о пів на сьому.",
+   "k": "s"
+  },
+  {
+   "w": "die Geschwister",
+   "f": "тільки мн.; ярус нижче",
+   "tr": "брати й сестри",
+   "ex": "Hast du Geschwister?",
+   "ext": "У тебе є брати чи сестри?",
+   "k": "s"
+  }
+ ],
+ "check": true
 }

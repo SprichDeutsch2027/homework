@@ -1,0 +1,520 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "dtz2_part1_part2_part3_0",
+   "s": "Es ist Montag, kurz nach sechs.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_1",
+   "s": "Er sitzt noch müde am Tisch und isst langsam.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_2",
+   "s": "Ich fange um sieben im Krankenhaus an.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_3",
+   "s": "Am Wochenende, versprochen!",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_4",
+   "s": "Da klingelt es.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_5",
+   "s": "Frau Becker steht an der Tür.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_6",
+   "s": "Olena lacht: — Danke!",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_7",
+   "s": "Abends im Bett, wenn man sehr müde ist.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_8",
+   "s": "Der Sohn von meiner Tochter.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_9",
+   "s": "Im Formular: verheiratet, ledig oder verwitwet?",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_10",
+   "s": "Er ist dreißig, ich bin fünfunddreißig.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_11",
+   "s": "Zwei Schwestern streiten nie und lachen viel.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_12",
+   "s": "Die Ehe ist vorbei.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_13",
+   "s": "Mit achtzehn ist man kein Kind mehr.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_14",
+   "s": "Ein Kind ohne Bruder und ohne Schwester.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_15",
+   "s": "Der Bäcker seine Kinder jeden Morgen um fünf Uhr.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_16",
+   "s": "Herr Lange arbeitet nicht mehr.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_17",
+   "s": "Er ist seit März .",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_18",
+   "s": "Die Kinder haben sich sehr , aber der Bus war schon weg.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_19",
+   "s": "Bei Familie Wolf macht der Vater den ganzen .",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_20",
+   "s": "Nach dem trifft Jana ihre Freundinnen im Café.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_21",
+   "s": "Am Sonntag haben Lisa und Tom zwei Stunden .",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_22",
+   "s": "Die Nachbarin sich um unsere Katze, wenn wir weg sind.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_23",
+   "s": "Der Zug fährt um acht.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_24",
+   "s": "Wir müssen jetzt .",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_25",
+   "s": "Im Formular steht: „Familienstand: geschieden“.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_26",
+   "s": "Meine Eltern sind schon in Rente.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_27",
+   "s": "Mein Sohn ist schon erwachsen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_28",
+   "s": "Morgens kümmert sich mein Mann um die Kinder.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_29",
+   "s": "Am Dienstag fängt mein Kurs um neun an.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_30",
+   "s": "Wir besuchen Oma.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_31",
+   "s": "Dann ist er meistens noch sehr müde.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_32",
+   "s": "Sie hat am Nachmittag Zeit.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_33",
+   "s": "Nein, am Sonntag schlafe ich lange.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_34",
+   "s": "Um halb acht, sonst kommen wir zu spät.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_35",
+   "s": "Frau Becker mag Apfelkuchen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_36",
+   "s": "Am Montag um neun Uhr.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_37",
+   "s": "Am Samstag kommen meine Schwiegereltern zum Mittagessen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_38",
+   "s": "Ihre Freundin Olena muss nächste Woche von Montag bis Freitag schon um sechs Uhr im Krankenhaus anfangen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_39",
+   "s": "Sie und Ihre Gesprächspartnerin möchten Olena helfen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_40",
+   "s": "Planen Sie, was Sie tun können.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_41",
+   "s": "Wer weckt Danylo?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_42",
+   "s": "Frühstück: wo und wann?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_43",
+   "s": "Wer bringt ihn zur Schule?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_44",
+   "s": "Wer holt ihn am Nachmittag ab?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_45",
+   "s": "Was macht Danylo nach der Schule?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_46",
+   "s": "Wir müssen für Danylo die Woche planen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_47",
+   "s": "Wer macht bei Ihnen morgens das Frühstück?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_48",
+   "s": "Wann stehen Sie normalerweise auf?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_49",
+   "s": "Was machen Sie zuerst?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_50",
+   "s": "Wer kümmert sich in Ihrem Heimatland um die Kinder, wenn die Eltern arbeiten?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_51",
+   "s": "Wie finden Sie es, wie das in Deutschland mit Kita und Schule funktioniert?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_52",
+   "s": "Situation: Das Bild zeigt eine Küche am Morgen. · Ich glaube, das ist eine Familie in Deutschland.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_53",
+   "s": "Personen: Links sitzt ein Junge und frühstückt. · In der Mitte steht eine Frau.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_54",
+   "s": "Vermutung: Vielleicht muss die Mutter schnell zur Arbeit. · Ich glaube, die Nachbarin kümmert sich um den Jungen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_55",
+   "s": "Meine Erfahrung: Das kenne ich auch: Morgens muss ich mich auch beeilen. · Bei mir war das so: Früher habe ich meinen Sohn um sieben Uhr geweckt.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_56",
+   "s": "Katrin Vogel ist 66 und arbeitet nicht mehr.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_57",
+   "s": "Ihre Enkel wohnen weit weg.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_58",
+   "s": "Sie spielt gern mit kleinen Kindern und möchte ein bisschen Geld dazuverdienen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_59",
+   "s": "Mehmet Aydın arbeitet ab Januar in einer Bäckerei und muss um sieben Uhr dort sein.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_60",
+   "s": "Amira Saleh arbeitet jeden Vormittag in einem Supermarkt.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_61",
+   "s": "Bogdan Popa und seine Frau arbeiten beide.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_62",
+   "s": "Ihr Sohn ist in der zweiten Klasse und braucht nach der Schule Hilfe beim Lernen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_63",
+   "s": "Viel Geld haben sie nicht.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_64",
+   "s": "Der Vater von Markus Bauer ist 81.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_65",
+   "s": "Er wohnt allein in Altstadt und ist oft traurig.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_66",
+   "s": "Markus wohnt weit weg und möchte, dass jemand regelmäßig zu seinem Vater kommt.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_67",
+   "s": "Ich habe drei jüngere Geschwister und kenne mich mit Babys gut aus. 12 Euro pro Stunde.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_68",
+   "s": "Nur in Lindenau!",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_69",
+   "s": "Unsere Türen sind schon um 6:30 Uhr offen, bis 17 Uhr.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_70",
+   "s": "Es gibt noch freie Plätze.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_71",
+   "s": "Anmeldung im Büro, Montag bis Freitag 8–12 Uhr.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_72",
+   "s": "Die Kinder kommen direkt nach der Schule zu uns.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_73",
+   "s": "Zuerst gibt es einen kleinen Snack, dann lernen wir zusammen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_74",
+   "s": "Das Angebot kostet nichts.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_75",
+   "s": "Familienzentrum Lindenau, Gartenstraße 5.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_76",
+   "s": "Meine Kinder sind erwachsen und wohnen weit weg.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_77",
+   "s": "Zweimal pro Woche am Vormittag: einkaufen, putzen und Wäsche waschen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_78",
+   "s": "Ich zahle 13 Euro pro Stunde.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_79",
+   "s": "Altstadt-Süd, Tel. 0611 12345-88.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_80",
+   "s": "Unsere Helferinnen und Helfer besuchen ältere Menschen einmal pro Woche.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_81",
+   "s": "Sie gehen zusammen spazieren, trinken Kaffee und reden.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_82",
+   "s": "Der Besuch ist kostenlos.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_83",
+   "s": "Nachbarschaftshilfe Lindenau, Tel. 0611 12345-30.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_84",
+   "s": "Ihre Kinder (1 bis 6 Jahre) spielen in dieser Zeit im Raum nebenan, eine Erzieherin kümmert sich um sie.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_85",
+   "s": "Eine Hebamme gibt Tipps zum Schlafen und Essen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_86",
+   "s": "Bitte bringen Sie eine Kleinigkeit für das Büfett mit.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_87",
+   "s": "Sie sind in Rente und mögen Kinder?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_88",
+   "s": "Dann holen Sie die beiden zweimal pro Woche um 15 Uhr von der Kita ab und spielen mit ihnen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_89",
+   "s": "Wir verstehen uns bestimmt gut! 12 Euro pro Stunde.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_90",
+   "s": "Was hören Sie?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_91",
+   "s": "Wie wird das Wetter am Sonntag in Altstadt?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_92",
+   "s": "Wie kann man die Karten gewinnen?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_93",
+   "s": "Was sollen Eltern tun, wenn sie in den Ferien arbeiten müssen?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_94",
+   "s": "Was hilft Kindern beim Einschlafen?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_95",
+   "s": "Ihre Nachbarin Frau Becker hat Sie und Ihre Familie am Sonntag um zehn Uhr zum Frühstück eingeladen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_96",
+   "s": "Sie können leider nicht kommen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_97",
+   "s": "Schreiben Sie Frau Becker eine E-Mail.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_98",
+   "s": "Grund: Warum können Sie nicht kommen?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_99",
+   "s": "Was bringen Sie mit?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_100",
+   "s": "Einleitung: wie geht es Ihnen? · ich schreibe Ihnen wegen Sonntag.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_101",
+   "s": "Punkt 1 · Dank: Vielen Dank für Ihre Einladung zum Frühstück! · Ich freue mich sehr, dass Sie an uns denken.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz2_part1_part2_part3_102",
+   "s": "Schluss: Ich freue mich auf das Frühstück mit Ihnen! · Bitte schreiben Sie mir kurz.",
+   "src": "part3.html"
+  }
+ ]
+}
