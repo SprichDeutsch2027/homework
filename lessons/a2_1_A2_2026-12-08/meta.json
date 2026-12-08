@@ -1,0 +1,173 @@
+{
+ "slug": "a2_1_A2_2026-12-08",
+ "date": "2026-12-08",
+ "date_h": "08.12.2026",
+ "id": "a2_1",
+ "level": "A2",
+ "title": "Über mich & meine Familie · Goethe A2 · урок 1",
+ "stufe": "Goethe A2 · S1",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "fleißig",
+   "tr": "прилежный, трудолюбивый",
+   "ex": "Meine Schwester ist sehr fleißig.",
+   "ext": "Моя сестра очень трудолюбивая.",
+   "k": "c"
+  },
+  {
+   "w": "faul",
+   "tr": "ленивый",
+   "ex": "Am Sonntag bin ich faul.",
+   "ext": "В воскресенье я ленюсь.",
+   "k": "c"
+  },
+  {
+   "w": "streng",
+   "tr": "строгий",
+   "ex": "Unsere Lehrerin ist streng.",
+   "ext": "Наша учительница строгая.",
+   "k": "c"
+  },
+  {
+   "w": "sympathisch",
+   "tr": "симпатичный, приятный (о человеке)",
+   "ex": "Der neue Kollege ist sympathisch.",
+   "ext": "Новый коллега приятный.",
+   "k": "c"
+  },
+  {
+   "w": "offen",
+   "tr": "открытый",
+   "ex": "Mia ist offen und redet gern.",
+   "ext": "Мия открытая и любит поговорить.",
+   "k": "c"
+  },
+  {
+   "w": "gelassen",
+   "tr": "спокойный, невозмутимый",
+   "ex": "Er bleibt immer gelassen.",
+   "ext": "Он всегда остаётся спокойным.",
+   "k": "c"
+  },
+  {
+   "w": "sich streiten (mit + D",
+   "f": "um + A), hat sich gestritten",
+   "tr": "ссориться, спорить",
+   "ex": "Die Kinder streiten sich oft.",
+   "ext": "Дети часто ссорятся.",
+   "k": "c"
+  },
+  {
+   "w": "sich ärgern (über + A)",
+   "f": "hat sich geärgert",
+   "tr": "злиться, сердиться",
+   "ex": "Ich ärgere mich über den Bus.",
+   "ext": "Я злюсь из-за автобуса.",
+   "k": "c"
+  },
+  {
+   "w": "die Stärke",
+   "f": "die Stärken",
+   "tr": "сильная сторона",
+   "ex": "Kochen ist meine Stärke.",
+   "ext": "Готовка — моя сильная сторона.",
+   "k": "c"
+  },
+  {
+   "w": "die Schwäche",
+   "f": "die Schwächen",
+   "tr": "слабость, слабая сторона",
+   "ex": "Kuchen ist meine Schwäche.",
+   "ext": "Торты — моя слабость.",
+   "k": "c"
+  },
+  {
+   "w": "zufrieden (mit + D)",
+   "tr": "довольный",
+   "ex": "Ich bin mit meiner Arbeit zufrieden.",
+   "ext": "Я доволен своей работой.",
+   "k": "c"
+  },
+  {
+   "w": "geschieden",
+   "tr": "разведённый",
+   "ex": "Meine Eltern sind geschieden.",
+   "ext": "Мои родители разведены.",
+   "k": "c"
+  },
+  {
+   "w": "das Einzelkind",
+   "f": "die Einzelkinder",
+   "tr": "единственный ребёнок в семье",
+   "ex": "Ich bin ein Einzelkind.",
+   "ext": "Я единственный ребёнок.",
+   "k": "c"
+  },
+  {
+   "w": "sich gut verstehen (mit + D)",
+   "f": "hat sich gut verstanden",
+   "tr": "хорошо ладить",
+   "ex": "Wir verstehen uns gut.",
+   "ext": "Мы хорошо ладим.",
+   "k": "c"
+  },
+  {
+   "w": "die Cousine",
+   "f": "die Cousinen",
+   "tr": "двоюродная сестра",
+   "ex": "Meine Cousine wohnt in Wien.",
+   "ext": "Моя двоюродная сестра живёт в Вене.",
+   "k": "c"
+  },
+  {
+   "w": "älter (alt – älter – am ältesten)",
+   "tr": "старше, старший",
+   "ex": "Mein älterer Bruder wohnt in Prag.",
+   "ext": "Мой старший брат живёт в Праге.",
+   "k": "s"
+  },
+  {
+   "w": "der Haushalt",
+   "f": "die Haushalte",
+   "tr": "домашнее хозяйство",
+   "ex": "Im Haushalt hilft er viel.",
+   "ext": "Он много помогает по хозяйству.",
+   "k": "s"
+  },
+  {
+   "w": "die Enkelin",
+   "f": "die Enkelinnen (der Enkel)",
+   "tr": "внучка (внук)",
+   "ex": "Die Enkelin kommt am Sonntag.",
+   "ext": "Внучка приходит в воскресенье.",
+   "k": "s"
+  },
+  {
+   "w": "der Onkel",
+   "f": "die Onkel",
+   "tr": "дядя",
+   "ex": "Mein Onkel ist lustig.",
+   "ext": "Мой дядя весёлый.",
+   "k": "s"
+  },
+  {
+   "w": "lustig",
+   "tr": "весёлый",
+   "ex": "Mia ist sehr lustig.",
+   "ext": "Мия очень весёлая.",
+   "k": "s"
+  },
+  {
+   "w": "ruhig",
+   "tr": "тихий, спокойный",
+   "ex": "Meine Schwester ist ruhig.",
+   "ext": "Моя сестра тихая.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "sec": "goethe"
+}
