@@ -1,0 +1,260 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de84_U7_part1_part2_0",
+   "s": "Tanzt du gern auf Partys?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_1",
+   "s": "Welche Musik magst du auf einer Feier?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_2",
+   "s": "Bekommst du oft Einladungen zu Feiern?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_3",
+   "s": "Welche Schuhe trägst du auf einer Feier?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_4",
+   "s": "Wie kommst du nach einer Party nach Hause?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_5",
+   "s": "Gehst du vor einer Feier zum Friseur?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_6",
+   "s": "Was ist auf einer Hochzeit am wichtigsten?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_7",
+   "s": "Nach dem Volleyballtraining sitzt Bastian im Vereinsheim und liest eine Karte.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_8",
+   "s": "Markus packt seine Sporttasche.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_9",
+   "s": "Jana und Tim heiraten!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_10",
+   "s": "Was steht noch in der Einladung? — fragt Markus.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_11",
+   "s": "Könntest du mir deinen leihen?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_12",
+   "s": "Aber er ist dir zu groß, — lacht Markus.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_13",
+   "s": "Egal, dann nehme ich einen Gürtel.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_14",
+   "s": "Ich hätte gern etwas Persönliches.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_15",
+   "s": "Jana hat gesagt, sie wünschen sich Geld für eine Reise.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_16",
+   "s": "Wie man so schön sagt: Geld macht nicht glücklich, aber es macht Urlaub!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_17",
+   "s": "Und Tim? — fragt Markus.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_18",
+   "s": "Diese Person hat immer eine Kamera dabei.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_19",
+   "s": "Den trägt man am Finger.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_20",
+   "s": "Dieser Mann heiratet heute.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_21",
+   "s": "Sie ist süß und oft sehr hoch.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_22",
+   "s": "Ein altes Haus mit einem hohen Turm.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_23",
+   "s": "Die Braut hält ihn: Rosen mit einem Band.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_24",
+   "s": "Es ist lang, und Frauen tragen es gern.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_25",
+   "s": "Meine Kollegin hat schon : Sie kommt gern zur Feier.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_26",
+   "s": "Die Nachbarn heiraten nur im , nicht in der Kirche.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_27",
+   "s": "Zwei hängen im Schrank, aber keiner passt mehr.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_28",
+   "s": "Unser Trainer hat dem Brautpaar ein Fahrrad .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_29",
+   "s": "Oma klebt die mit dem Geld zu.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_30",
+   "s": "Auf die schreiben alle Kollegen ihre Namen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_31",
+   "s": "Das Abendessen war sehr : mit Kerzen und weißen Tischdecken.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_32",
+   "s": "Die von meinem Cousin kommt aus Spanien.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_33",
+   "s": "Bei der Hochzeit möchte ich eine kurze Rede sagen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_34",
+   "s": "Jetzt stoßen wir alle für das Brautpaar an!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_35",
+   "s": "Die beiden schreiben sich am Freitag im Standesamt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_36",
+   "s": "Der Bräutigam zieht der Braut den Ring an.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_37",
+   "s": "Wow, der neue Anzug geht dir wirklich gut!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_38",
+   "s": "Könnten Sie das Fenster aufmachen?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_39",
+   "s": "Für wie viele Personen?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_40",
+   "s": "Einen Orangensaft, bitte.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_41",
+   "s": "Klar, warte kurz!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_42",
+   "s": "Es ist hellblau.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_43",
+   "s": "Der Braut natürlich!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_44",
+   "s": "Sie liebt Rosen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_45",
+   "s": "Sie steht dort am Fenster.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_46",
+   "s": "Vielleicht im Garten von Tims Eltern?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_47",
+   "s": "Am Freitag, vorher habe ich keine Zeit.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_48",
+   "s": "Nein, danke, ich bin satt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_49",
+   "s": "Am Samstag war ich auf Sofias Hochzeit, aber ihr Bruder musste leider absagen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de84_U7_part1_part2_50",
+   "s": "Ich komme sofort.",
+   "src": "part2.html"
+  }
+ ]
+}
