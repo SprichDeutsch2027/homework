@@ -171,5 +171,13 @@
  "nparts": 3,
  "sec": "goethe",
  "part2": true,
- "part3": true
+ "part3": true,
+ "extra": [
+  {
+   "file": "extra1.html",
+   "title": "Prüfungstraining · урок 1",
+   "open": true
+  }
+ ],
+ "hw": "https://sprichdeutsch2027.github.io/homework/a2_U1_A2_2026-12-08.html"
 }
