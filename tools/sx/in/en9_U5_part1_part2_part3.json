@@ -1,0 +1,355 @@
+{
+ "tl": "en",
+ "items": [
+  {
+   "id": "en9_U5_part1_part2_part3_0",
+   "s": "When is your vacation?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_1",
+   "s": "Do you bike in winter?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_2",
+   "s": "Tea or coffee in winter?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_3",
+   "s": "Do you take nature photos?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_4",
+   "s": "Do you like fall walks?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_5",
+   "s": "Are birthdays in your phone?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_6",
+   "s": "What is important on your birthday?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_7",
+   "s": "Brandon is at home with a card.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_8",
+   "s": "His phone rings.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_9",
+   "s": "It’s Mr.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_10",
+   "s": "Davis, we have flowers for Kate.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_11",
+   "s": "Brandon smiles. “I know every house here.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_12",
+   "s": "Halloween is in it.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_13",
+   "s": "A year has twelve.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_14",
+   "s": "Spring starts in it.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_15",
+   "s": "The year ends in it.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_16",
+   "s": "It has twenty-eight days.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_17",
+   "s": "It comes before September.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_18",
+   "s": "The year starts in it.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_19",
+   "s": "It comes after March.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_20",
+   "s": "Tom’s grandma is eighty old.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_21",
+   "s": "The fall starts in .",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_22",
+   "s": "Memorial Day is in .",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_23",
+   "s": "Summer starts in .",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_24",
+   "s": "Thanksgiving is in .",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_25",
+   "s": "Kids learn the four .",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_26",
+   "s": "Her kitchen has two .",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_27",
+   "s": "Dad is busy in this month.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_28",
+   "s": "Ohio has four times of year.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_29",
+   "s": "My son has six years.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_30",
+   "s": "Write your data of birth here.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_31",
+   "s": "They visit grandma on a month.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_32",
+   "s": "Anna’s birthday is in May month.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_33",
+   "s": "It's in May.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_34",
+   "s": "It's the second of April.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_35",
+   "s": "It's on the table.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_36",
+   "s": "Yes, it is.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_37",
+   "s": "On the ninth.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_38",
+   "s": "No, it's my dad's.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_39",
+   "s": "Chris, you water in July.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_40",
+   "s": "Is it a big day?",
+   "src": "part3.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_41",
+   "s": "Can you water in August?",
+   "src": "part3.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_42",
+   "s": "I can take it.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_43",
+   "s": "The fifth of October.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_44",
+   "s": "Send her my best wishes.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_45",
+   "s": "Wow, a card!",
+   "src": "part3.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_46",
+   "s": "The list is ready.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_47",
+   "s": "I'm new here.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_48",
+   "s": "Here you go.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_49",
+   "s": "Thanks a lot!",
+   "src": "part3.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_50",
+   "s": "Kim's birthday is today.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_51",
+   "s": "You're at work.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_52",
+   "s": "Ana writes her date of birth.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_53",
+   "s": "The day is first.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_54",
+   "s": "Leo has a dentist visit.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_55",
+   "s": "It's on his birthday!",
+   "src": "part3.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_56",
+   "s": "No school in April!",
+   "src": "part3.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_57",
+   "s": "Tim's winter coat is small.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_58",
+   "s": "Winter is here.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_59",
+   "s": "Your train ticket says June.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_60",
+   "s": "Your trip is in July.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_61",
+   "s": "Eva's card is a surprise.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_62",
+   "s": "But it's on her desk!",
+   "src": "part3.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_63",
+   "s": "Sam's apartment is very cold.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_64",
+   "s": "What happens at home in January?",
+   "src": "part3.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_65",
+   "s": "Is March busy at your work?",
+   "src": "part3.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_66",
+   "s": "Who in your family loves August?",
+   "src": "part3.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_67",
+   "s": "How does your family spend December?",
+   "src": "part3.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_68",
+   "s": "Who keeps your family's birthday list?",
+   "src": "part3.html"
+  },
+  {
+   "id": "en9_U5_part1_part2_part3_69",
+   "s": "I think it's not good.",
+   "src": "part3.html"
+  }
+ ]
+}
