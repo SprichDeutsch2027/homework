@@ -1,0 +1,75 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de84_U7_part2_0",
+   "s": "Könnten Sie das Fenster aufmachen?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de84_U7_part2_1",
+   "s": "Für wie viele Personen?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de84_U7_part2_2",
+   "s": "Einen Orangensaft, bitte.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de84_U7_part2_3",
+   "s": "Klar, warte kurz!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de84_U7_part2_4",
+   "s": "Es ist hellblau.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de84_U7_part2_5",
+   "s": "Der Braut natürlich!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de84_U7_part2_6",
+   "s": "Sie liebt Rosen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de84_U7_part2_7",
+   "s": "Sie steht dort am Fenster.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de84_U7_part2_8",
+   "s": "Vielleicht im Garten von Tims Eltern?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de84_U7_part2_9",
+   "s": "Am Freitag, vorher habe ich keine Zeit.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de84_U7_part2_10",
+   "s": "Nein, danke, ich bin satt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de84_U7_part2_11",
+   "s": "Am Samstag war ich auf Sofias Hochzeit, aber ihr Bruder musste leider absagen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de84_U7_part2_12",
+   "s": "Wir feiern im Saal.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de84_U7_part2_13",
+   "s": "Sie hat es gekauft.",
+   "src": "part2.html"
+  }
+ ]
+}
