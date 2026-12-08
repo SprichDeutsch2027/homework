@@ -9,5 +9,11 @@
  "lang": "ru",
  "part1": true,
  "nparts": 2,
- "part2": true
+ "part2": true,
+ "extra": [
+  {
+   "file": "extra1.html",
+   "title": "Schreiben"
+  }
+ ]
 }
