@@ -1,5 +1,18 @@
 [
 {
+"slug": "a2_1_A2_2026-12-08",
+"title": "Über mich & meine Familie · Goethe A2 · урок 1",
+"stufe": "Goethe A2 · S1",
+"level": "A2",
+"date": "2026-12-08",
+"date_h": "08.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true,
+"sec": "goethe"
+},
+{
 "slug": "de84_U7_A2_2026-12-08",
 "title": "Hochzeit & große Feste · урок 7",
 "stufe": "A2",
@@ -36,18 +49,6 @@
 "part1": true,
 "part2": true,
 "part3": true
-},
-{
-"slug": "a2_1_A2_2026-12-08",
-"title": "Über mich & meine Familie · Goethe A2 · урок 1",
-"stufe": "Goethe A2 · S1",
-"level": "A2",
-"date": "2026-12-08",
-"date_h": "08.12.2026",
-"lang": "ru",
-"part1": true,
-"part2": true,
-"sec": "goethe"
 },
 {
 "slug": "dtz2_B1_2026-12-08",
