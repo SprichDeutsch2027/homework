@@ -319,16 +319,18 @@ def items(ex):
 
 
 def match_order(ex, lesson=0):
-    """порядок правой колонки 1.2: ни одна связка не на своей строке, без «лесенки» букв; ключ"""
-    n = len(ex["pairs"]); rnd = random.Random(seed_of("match", lesson, ex.get("num"), n))
+    """порядок правой колонки сопоставления (1.2, 3.1): ни одна связка не на своей строке, без «лесенки» букв; ключ.
+    "extra" — лишние концы (3.1: 8 пар + 2 лишних); без них порядок прежний"""
+    n = len(ex["pairs"]); m = n + len(ex.get("extra", [])); rnd = random.Random(seed_of("match", lesson, ex.get("num"), n))
+    L = "abcdefghijkl"
     for _ in range(5000):
-        perm = list(range(n)); rnd.shuffle(perm)          # perm[строка правой колонки] = индекс пары
+        perm = list(range(m)); rnd.shuffle(perm)          # perm[строка правой колонки] = индекс конца (пары, затем лишние)
         if any(perm[i] == i for i in range(n)): continue
         pos = {p: i for i, p in enumerate(perm)}           # пара → строка (буква)
         key = [pos[i] for i in range(n)]
         if any(key[i + 1] == key[i] + 1 and key[i + 2] == key[i] + 2 for i in range(n - 2)): continue
         if any(key[i + 1] == key[i] - 1 and key[i + 2] == key[i] - 2 for i in range(n - 2)): continue
-        return perm, " ".join(f"{i + 1}{'abcdefgh'[key[i]]}" for i in range(n))
+        return perm, " ".join(f"{i + 1}{L[key[i]]}" for i in range(n))
     raise SystemExit("не удалось перемешать 1.2")
 
 
@@ -390,8 +392,9 @@ def cmd_keys(a):
                 print(f"| {w.get('w', '')}{(' · ' + w['info']) if w.get('info') else ''} | {w.get('tr', '')} | *{w.get('ex', '')}* | {w.get('ex_tr', '')} |")
             print()
         elif t == "match":
-            print(f"▶ **{num} Что с чем сочетается** — {ans_line(ex, lesson)}")
+            print(f"▶ **{num} {ex.get('title') or 'Что с чем сочетается'}** — {ans_line(ex, lesson)}")
             for i, (l, r) in enumerate(ex["pairs"], 1): print(f"{i}. {l} {r}")
+            if ex.get("extra"): print("Лишние концы: " + " · ".join(ex["extra"]))
             print()
         elif t in ("para", "hoeren", "lesen"):
             print(f"▶ **{num} {head if t != 'para' else 'Что значит то же самое?'}** — {ans_line(ex, lesson)}\n")

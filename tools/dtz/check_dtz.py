@@ -149,7 +149,7 @@ def check_doc(path):
                 if not ex.get("image") and len(ex.get("lines", [])) != 15: warn(f"{where}: нет картинки и нет 15 строк lines")
             elif t == "match":
                 if len(ex.get("pairs", [])) != 8: err(f"{where}: пар {len(ex.get('pairs', []))}, нужно 8")
-                rights = [p[1] for p in ex.get("pairs", [])]
+                rights = [p[1] for p in ex.get("pairs", [])] + list(ex.get("extra", []))
                 if len(set(rights)) != len(rights): err(f"{where}: одинаковые правые части")
             elif t == "para":
                 if len(ex.get("items", [])) != 6: err(f"{where}: предложений {len(ex.get('items', []))}, нужно 6")

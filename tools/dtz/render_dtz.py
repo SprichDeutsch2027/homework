@@ -225,7 +225,7 @@ class Page:
 
     # ---- упражнения ----
     def ex_head(s, ex, title):
-        return f'<div class="ex"><h2><span class="num">{E(ex.get("num", ""))}</span><span>{ICON.get(ex["type"], "")}</span>{E(title)}</h2>' + \
+        return f'<div class="ex"><h2><span class="num">{E(ex.get("num", ""))}</span><span>{ICON.get(ex["type"], "")}</span>{E(ex.get("title") or title)}</h2>' + \
                (f'<p class="task">{E(ex["task"])}</p>' if ex.get("task") else "")
 
     def field(s, key, label, rows=1, ph=""):
@@ -251,12 +251,16 @@ class Page:
 
     def r_match(s, ex):
         perm, key = dtz.match_order(ex, s.lesson); pairs = ex["pairs"]; sec = ex.get("num", "1.2")
+        ends = [p[1] for p in pairs] + list(ex.get("extra", [])); L = "abcdefghijkl"; keys = key.split()
         rows = ""
-        for i in range(len(pairs)):
-            qid = f"{sec}-{i + 1}"; s.slots.append((sec, qid, str(i + 1))); s.sections.setdefault(sec, []).append(qid)
-            s.keys[qid] = key.split()[i][len(str(i + 1)):]
-            rows += (f'<div><span class="n">{i + 1}.</span>{E(pairs[i][0])}</div><input class="lt" data-q="{E(qid)}" maxlength="1" aria-label="{i + 1}">'
-                     f'<div><span class="n">{"abcdefgh"[i]}.</span>{E(pairs[perm[i]][1])}</div>')
+        for i in range(len(ends)):
+            if i < len(pairs):
+                qid = f"{sec}-{i + 1}"; s.slots.append((sec, qid, str(i + 1))); s.sections.setdefault(sec, []).append(qid)
+                s.keys[qid] = keys[i][len(str(i + 1)):]
+                rows += f'<div><span class="n">{i + 1}.</span>{E(pairs[i][0])}</div><input class="lt" data-q="{E(qid)}" maxlength="1" aria-label="{i + 1}">'
+            else:
+                rows += '<div></div><span></span>'
+            rows += f'<div><span class="n">{L[i]}.</span>{E(ends[perm[i]])}</div>'
         return s.ex_head(ex, s.T["match"]) + f'<div class="it match">{rows}</div></div>'
 
     def r_para(s, ex):
@@ -423,7 +427,7 @@ class Page:
             sec = ex.get("num") or ""
             if t in ("hoeren", "lesen") and not ex.get("num"): sec = f'{"H" if t == "hoeren" else "L"}{ex["teil"]}'
             if sec in s.sections and sec not in s.secname:
-                s.secname[sec] = f'{sec} · ' + {"match": s.T["match"], "para": s.T["para"]}.get(t, f'{"Hören" if t == "hoeren" else "Lesen"} Aufgabe {ex.get("teil", "")}')
+                s.secname[sec] = f'{sec} · ' + {"match": ex.get("title") or s.T["match"], "para": ex.get("title") or s.T["para"]}.get(t, f'{"Hören" if t == "hoeren" else "Lesen"} Aufgabe {ex.get("teil", "")}')
                 out = out[:-len("</div>")] + (f'<button type="button" class="btn chk" data-sec="{E(sec)}">{E(s.T["check"])}</button> '
                                               f'<span class="score" data-score="{E(sec)}"></span></div>')
         if any(e["type"] in ("bild", "sprechen1", "sprechen3") for e in d["exercises"]):
@@ -441,7 +445,7 @@ class Page:
                 f'<div id="fb" class="hidden"><p>{E(s.T["fallback"])}</p><p id="err" class="pc"></p><textarea id="rep" rows="8"></textarea>'
                 f'<button type="button" class="btn" id="repcopy">{E(s.T["copyrep"])}</button></div></div>')
         if s.a.next_url:   # переход дальше: часть 1 → часть 2 → домашнее задание
-            lab = s.T["next_hw"] if s.doc.get("part", 1) >= 2 else s.T["next_p2"]
+            lab = s.T["next_hw"] if s.doc.get("part", 1) >= s.doc.get("nparts", 2) else s.T["next_p2"]
             out += f'<div class="ex nav"><a class="btn" href="{E(s.a.next_url)}">{E(lab)}</a></div>'
         return out
 
@@ -489,7 +493,7 @@ class Page:
         d = s.doc
         body = s.hw_body() if s.hw else s.lesson_body()
         title = d.get("title", "DTZ")
-        part = f'{s.T["hw"]}' if s.hw else f'{s.T["part"]} {d.get("part", 1)} {s.T["of"]} 2'
+        part = f'{s.T["hw"]}' if s.hw else f'{s.T["part"]} {d.get("part", 1)} {s.T["of"]} {d.get("nparts", 2)}'
         bub = "🏠" if s.hw else str(d.get("part", 1))
         sub = f'DTZ B1 · Lektion {s.lesson} · {d.get("feld", "")} · {dtz.STUFE[s.stufe]["name"]}'
         key = "k" + format(dtz.seed_of("key", d.get("id", title), s.lesson), "x")
@@ -531,7 +535,7 @@ const t0=Date.now();
 function pick(div,v,quiet){QA("button",div).forEach(b=>b.classList.toggle("on",b.dataset.v===v));ST.a[div.dataset.q]=v;if(!quiet)save();ab()}
 QA(".ch[data-q]").forEach(div=>{div.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;pick(div,b.dataset.v)});
  if(ST.a[div.dataset.q])pick(div,ST.a[div.dataset.q],true)});
-QA("input.lt").forEach(inp=>{if(ST.a[inp.dataset.q])inp.value=ST.a[inp.dataset.q];inp.addEventListener("input",()=>{inp.value=inp.value.toLowerCase().replace(/[^a-h]/g,"");ST.a[inp.dataset.q]=inp.value;save();ab()})});
+QA("input.lt").forEach(inp=>{if(ST.a[inp.dataset.q])inp.value=ST.a[inp.dataset.q];inp.addEventListener("input",()=>{inp.value=inp.value.toLowerCase().replace(/[^a-l]/g,"");ST.a[inp.dataset.q]=inp.value;save();ab()})});
 QA(".ans[data-k]").forEach(f=>{if(ST.t[f.dataset.k]!=null)f.value=ST.t[f.dataset.k];f.addEventListener(f.tagName==="SELECT"?"change":"input",()=>{ST.t[f.dataset.k]=f.value;save()})});
 /* ---- Antwortbogen ---- */
 function ab(){QA("td[data-ab]").forEach(td=>{td.querySelector("b").textContent=ST.a[td.dataset.ab]||""})}
