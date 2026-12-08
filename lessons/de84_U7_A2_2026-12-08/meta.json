@@ -1,0 +1,197 @@
+{
+ "slug": "de84_U7_A2_2026-12-08",
+ "date": "2026-12-08",
+ "date_h": "08.12.2026",
+ "id": "de84_U7",
+ "level": "A2",
+ "title": "Hochzeit & große Feste · урок 7",
+ "stufe": "A2",
+ "lang": "uk",
+ "part1": true,
+ "words": [
+  {
+   "w": "die Braut",
+   "f": "die Bräute",
+   "tr": "наречена",
+   "ex": "Die Braut trägt ein langes Kleid.",
+   "ext": "Наречена в довгій сукні.",
+   "k": "c"
+  },
+  {
+   "w": "der Bräutigam",
+   "f": "die Bräutigame",
+   "tr": "наречений",
+   "ex": "Der Bräutigam ist sehr nervös.",
+   "ext": "Наречений дуже хвилюється.",
+   "k": "c"
+  },
+  {
+   "w": "das Standesamt",
+   "f": "die Standesämter",
+   "tr": "РАЦС (загс)",
+   "ex": "Sie heiraten im Standesamt.",
+   "ext": "Вони одружуються в РАЦСі.",
+   "k": "c"
+  },
+  {
+   "w": "die Kirche",
+   "f": "die Kirchen",
+   "tr": "церква",
+   "ex": "Die Kirche ist sehr alt.",
+   "ext": "Церква дуже стара.",
+   "k": "c"
+  },
+  {
+   "w": "der Ring",
+   "f": "die Ringe",
+   "tr": "каблучка, обручка",
+   "ex": "Der Ring ist aus Gold.",
+   "ext": "Обручка із золота.",
+   "k": "c"
+  },
+  {
+   "w": "schenken (Dat + Akk)",
+   "f": "hat geschenkt",
+   "tr": "дарувати",
+   "ex": "Ich schenke dir Blumen.",
+   "ext": "Я дарую тобі квіти.",
+   "k": "c"
+  },
+  {
+   "w": "der Umschlag",
+   "f": "die Umschläge",
+   "tr": "конверт",
+   "ex": "Das Geld ist im Umschlag.",
+   "ext": "Гроші в конверті.",
+   "k": "c"
+  },
+  {
+   "w": "die Glückwunschkarte",
+   "f": "die Glückwunschkarten",
+   "tr": "вітальна листівка",
+   "ex": "Ich schreibe eine Glückwunschkarte.",
+   "ext": "Я пишу вітальну листівку.",
+   "k": "c"
+  },
+  {
+   "w": "der Anzug",
+   "f": "die Anzüge",
+   "tr": "костюм",
+   "ex": "Der Anzug ist dunkelblau.",
+   "ext": "Костюм темно-синій.",
+   "k": "c"
+  },
+  {
+   "w": "das Kleid",
+   "f": "die Kleider",
+   "tr": "сукня",
+   "ex": "Das Kleid ist hellblau.",
+   "ext": "Сукня блакитна.",
+   "k": "c"
+  },
+  {
+   "w": "anstoßen (auf + Akk)",
+   "f": "hat angestoßen",
+   "tr": "цокатися (келихами)",
+   "ex": "Wir stoßen auf das Paar an.",
+   "ext": "Ми цокаємося за пару.",
+   "k": "c"
+  },
+  {
+   "w": "die Torte",
+   "f": "die Torten",
+   "tr": "торт",
+   "ex": "Die Torte hat drei Etagen.",
+   "ext": "Торт має три яруси.",
+   "k": "c"
+  },
+  {
+   "w": "der Blumenstrauß",
+   "f": "die Blumensträuße",
+   "tr": "букет",
+   "ex": "Der Blumenstrauß ist weiß.",
+   "ext": "Букет білий.",
+   "k": "c"
+  },
+  {
+   "w": "feierlich",
+   "tr": "урочистий, святковий",
+   "ex": "Der Saal ist sehr feierlich.",
+   "ext": "Зала дуже святкова.",
+   "k": "c"
+  },
+  {
+   "w": "der Fotograf",
+   "f": "die Fotografen",
+   "tr": "фотограф",
+   "ex": "Der Fotograf macht viele Bilder.",
+   "ext": "Фотограф робить багато знімків.",
+   "k": "c"
+  },
+  {
+   "w": "zusagen",
+   "f": "hat zugesagt",
+   "tr": "підтвердити, що прийдеш",
+   "ex": "Ich habe schon zugesagt.",
+   "ext": "Я вже підтвердила, що прийду.",
+   "k": "s"
+  },
+  {
+   "w": "eine Rede halten",
+   "f": "hat gehalten",
+   "tr": "виголосити промову",
+   "ex": "Mein Onkel hält eine Rede.",
+   "ext": "Мій дядько виголошує промову.",
+   "k": "s"
+  },
+  {
+   "w": "elegant",
+   "tr": "елегантний",
+   "ex": "Das Kleid ist sehr elegant.",
+   "ext": "Сукня дуже елегантна.",
+   "k": "s"
+  },
+  {
+   "w": "absagen",
+   "f": "hat abgesagt",
+   "tr": "відмовитися (від запрошення)",
+   "ex": "Leider muss ich absagen.",
+   "ext": "На жаль, мушу відмовитися.",
+   "k": "s"
+  },
+  {
+   "w": "der Hochzeitstanz",
+   "f": "die Hochzeitstänze",
+   "tr": "весільний танець",
+   "ex": "Der Hochzeitstanz war schön.",
+   "ext": "Весільний танець був гарний.",
+   "k": "s"
+  },
+  {
+   "w": "sich schick machen",
+   "f": "hat sich schick gemacht",
+   "tr": "гарно вбратися",
+   "ex": "Ich mache mich heute schick.",
+   "ext": "Я сьогодні гарно вбираюся.",
+   "k": "s"
+  },
+  {
+   "w": "gratulieren (Dat + zu)",
+   "f": "hat gratuliert",
+   "tr": "вітати",
+   "ex": "Wir gratulieren dem Paar.",
+   "ext": "Ми вітаємо пару.",
+   "k": "s"
+  },
+  {
+   "w": "mitbringen",
+   "f": "hat mitgebracht",
+   "tr": "принести з собою",
+   "ex": "Ich bringe Blumen mit.",
+   "ext": "Я принесу квіти.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
