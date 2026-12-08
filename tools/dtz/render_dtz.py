@@ -485,8 +485,7 @@ class Page:
         out += (f'<div class="sec">📨</div><div class="ex"><button type="button" class="btn" id="send">{E(T["send"])}</button> <span id="msg"></span>'
                 f'<div id="fb" class="hidden"><p>{E(T["fallback"])}</p><p id="err" class="pc"></p><textarea id="rep" rows="8"></textarea>'
                 f'<button type="button" class="btn" id="repcopy">{E(T["copyrep"])}</button></div></div>')
-        if s.a.site_url:
-            out += f'<div class="mirror" id="mirror">{E(T["mirror"])} <a href="{E(s.a.site_url)}">{E(s.a.site_url)}</a></div>'
+        # 08.12: резервной ссылки внизу страницы больше нет (--site-url принимается, но не выводится)
         return out
 
     def build(s):
@@ -525,18 +524,33 @@ def self_sec(sid, title, body, T, timer=0):
 
 JS = r"""(()=>{
 const C=__CFG__,SEC=__SEC__,AUD=__AUD__,U=C.ui,$=id=>document.getElementById(id),QA=(s,r)=>Array.from((r||document).querySelectorAll(s));
+/* 08.12: вместе с собеседником — во время урока сайт (mn.js) пересылает выбранное и вписанное: ученик и преподаватель видят ответы друг друга.
+   Протокол слоя interact.py: window.__ia {patch, setAll, full, mem} и событие «ia:change»; часть «dtz» добавляется к нему (или создаёт его). */
+const EXT=(()=>{let MEM=false,apply=()=>{},getAll=()=>({});const name="dtz";
+ const wrap=()=>{let ia=window.__ia,own=false;if(!ia){ia=window.__ia={v:2,ready:false,patch:()=>0,setAll:()=>0,mem:()=>{},full:()=>({})};own=true}
+  if(ia._dtz)return;ia._dtz=1;const P=ia.patch,A=ia.setAll,F=ia.full,M=ia.mem;
+  ia.patch=function(x){let n=P.apply(ia,arguments)||0;const p=x&&x[name];if(p&&typeof p==="object"){const s={};(Array.isArray(p.s)?p.s:[]).slice(0,400).forEach(e=>{if(Array.isArray(e)&&typeof e[0]==="string")s[e[0]]=e[1]});apply(s,Array.isArray(p.d)?p.d.slice(0,400):[],false);n++}return n};
+  ia.setAll=function(all){let n=A.apply(ia,arguments)||0;const v=all&&all[name];if(v&&typeof v==="object"){apply(v,[],true);n++}return n};
+  ia.full=function(){const o=F.apply(ia,arguments)||{};o[name]=getAll();return o};
+  ia.mem=function(on){MEM=!!on;return M.apply(ia,arguments)};
+  if(own){ia.ready=true;try{document.dispatchEvent(new CustomEvent("ia:ready"))}catch(e){}}};
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wrap);else setTimeout(wrap,0);
+ return {mem:()=>MEM,on:(g,a)=>{getAll=g;apply=a},
+  emit:(s,d)=>{try{document.dispatchEvent(new CustomEvent("ia:change",{detail:{x:{[name]:{s:s||[],d:d||[]}}}}))}catch(e){}}}})();
 const dec=s=>{const b=Uint8Array.from(atob(s),c=>c.charCodeAt(0)),k=new TextEncoder().encode(C.k);return JSON.parse(new TextDecoder().decode(b.map((x,i)=>x^k[i%k.length])))};
 let S=null;const sec=()=>S||(S=dec(SEC));
 const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const LSK="dtz_"+C.id;let ST={};try{ST=JSON.parse(localStorage.getItem(LSK)||"{}")}catch(e){}
-ST.a=ST.a||{};ST.t=ST.t||{};ST.done=ST.done||{};const save=()=>{try{localStorage.setItem(LSK,JSON.stringify(ST))}catch(e){}};
+ST.a=ST.a||{};ST.t=ST.t||{};ST.done=ST.done||{};const save=()=>{if(EXT.mem())return;try{localStorage.setItem(LSK,JSON.stringify(ST))}catch(e){}};
 const t0=Date.now();
 /* ---- выбор ответа, поля, оценки ---- */
 function pick(div,v,quiet){QA("button",div).forEach(b=>b.classList.toggle("on",b.dataset.v===v));ST.a[div.dataset.q]=v;if(!quiet)save();ab()}
-QA(".ch[data-q]").forEach(div=>{div.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;pick(div,b.dataset.v)});
+QA(".ch[data-q]").forEach(div=>{div.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;pick(div,b.dataset.v);EXT.emit([["a:"+div.dataset.q,b.dataset.v]])});
  if(ST.a[div.dataset.q])pick(div,ST.a[div.dataset.q],true)});
-QA("input.lt").forEach(inp=>{if(ST.a[inp.dataset.q])inp.value=ST.a[inp.dataset.q];inp.addEventListener("input",()=>{inp.value=inp.value.toLowerCase().replace(/[^a-l]/g,"");ST.a[inp.dataset.q]=inp.value;save();ab()})});
-QA(".ans[data-k]").forEach(f=>{if(ST.t[f.dataset.k]!=null)f.value=ST.t[f.dataset.k];f.addEventListener(f.tagName==="SELECT"?"change":"input",()=>{ST.t[f.dataset.k]=f.value;save()})});
+QA("input.lt").forEach(inp=>{if(ST.a[inp.dataset.q])inp.value=ST.a[inp.dataset.q];inp.addEventListener("input",()=>{inp.value=inp.value.toLowerCase().replace(/[^a-l]/g,"");ST.a[inp.dataset.q]=inp.value;save();ab();EXT.emit([["a:"+inp.dataset.q,inp.value]])})});
+const tq={};let tqT=0;const tFlush=()=>{const s=Object.entries(tq).map(([k,v])=>["t:"+k,v]);Object.keys(tq).forEach(k=>delete tq[k]);if(s.length)EXT.emit(s)};
+QA(".ans[data-k]").forEach(f=>{if(ST.t[f.dataset.k]!=null)f.value=ST.t[f.dataset.k];f.addEventListener(f.tagName==="SELECT"?"change":"input",()=>{ST.t[f.dataset.k]=f.value;save();
+ tq[f.dataset.k]=String(f.value).slice(0,400);clearTimeout(tqT);tqT=setTimeout(tFlush,350)})});
 /* ---- Antwortbogen ---- */
 function ab(){QA("td[data-ab]").forEach(td=>{td.querySelector("b").textContent=ST.a[td.dataset.ab]||""})}
 function abLine(){const g={};C.slots.forEach(([s,q,n])=>{(g[s]=g[s]||[]).push(n+(ST.a[q]||"–"))});return "Lektion "+C.lesson+" · Antworten: "+Object.entries(g).map(([s,v])=>s+": "+v.join(" ")).join(" | ")}
@@ -563,8 +577,12 @@ QA(".stopall").forEach(b=>b.onclick=stopAll);
 QA(".tm[data-min]").forEach(b=>{let iv=null,left=+b.dataset.min*60;const show=()=>b.textContent="⏱ "+Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
  b.onclick=()=>{if(iv){clearInterval(iv);iv=null;return}iv=setInterval(()=>{left--;show();if(left<=0){clearInterval(iv);iv=null;b.textContent="⏱ 0:00 · "+U.time_up}},1000)}});
 /* ---- имя ---- */
-if(C.hw&&/github\.io$/.test(location.hostname)&&$("mirror"))$("mirror").remove();
-const who=()=>(($("who")||{}).value||"").trim();if($("who")){if(ST.who)$("who").value=ST.who;$("who").oninput=()=>{ST.who=who();save()}}
+/* 08.12: вошёл на сайт — имя не спрашиваем: берётся имя учётной записи, поле прячется */
+const nick=()=>{try{return(window.siteAcc&&window.siteAcc.nick&&window.siteAcc.nick())||""}catch(e){return""}};
+const who=()=>nick()||(($("who")||{}).value||"").trim();if($("who")){if(ST.who)$("who").value=ST.who;$("who").oninput=()=>{ST.who=(($("who")||{}).value||"").trim();save()}}
+const accWho=()=>{const n=nick(),w=$("who");if(!n||!w)return;w.value=n;if(w.dataset.acc)return;w.dataset.acc=1;w.hidden=true;
+ if(!document.querySelector(".sd-who"))w.insertAdjacentHTML("afterend",'<span class="sd-who">✓ '+esc(n)+'</span>')};
+document.addEventListener("DOMContentLoaded",()=>setTimeout(accWho,0));addEventListener("load",accWho);setTimeout(accWho,1500);setTimeout(accWho,4000);
 /* ---- проверка разделов (первая попытка) ---- */
 const res={};const WHO={W:"lyuda"};
 function mark(sid,silent){const K=sec(),qs=C.sections[sid]||[];let ok=0;const ex=[];
@@ -579,7 +597,17 @@ function mark(sid,silent){const K=sec(),qs=C.sections[sid]||[];let ok=0;const ex
  const box=document.querySelector('[data-sec="'+sid+'"]')?.closest(".ex")||document;
  if(sid==="H"||/hoeren|Hören/.test(C.secname[sid]||""))QA(".tr[data-tr]",C.hw?document:box).forEach(d=>{d.innerHTML="<b>"+U.transcript+"</b>"+(K.lines[d.dataset.tr]||[]).map(([sp,t])=>"<p>"+esc(t)+"</p>").join("");d.classList.remove("hidden")});
  if(!silent&&ex.length&&window.siteExplain)window.siteExplain(ex.slice(0,6),{next:U.ex_next,ok:U.ex_ok})}
-QA(".chk").forEach(b=>b.onclick=()=>{ST.done[b.dataset.sec]=1;save();mark(b.dataset.sec)});
+QA(".chk").forEach(b=>b.onclick=()=>{ST.done[b.dataset.sec]=1;save();mark(b.dataset.sec);EXT.emit([["d:"+b.dataset.sec,1]])});
+EXT.on(()=>{const o={};Object.entries(ST.a).forEach(([q,v])=>o["a:"+q]=v);Object.entries(ST.t).forEach(([k,v])=>o["t:"+k]=String(v).slice(0,400));Object.keys(ST.done).forEach(s=>o["d:"+s]=1);return o},
+ (s,d,full)=>{const setA=(q,v)=>{if(QA('.chk[data-sec]').some(b=>ST.done[b.dataset.sec]&&(C.sections[b.dataset.sec]||[]).includes(q)))return;
+   const div=document.querySelector('.ch[data-q="'+q+'"]'),inp=document.querySelector('input.lt[data-q="'+q+'"]');
+   if(v==null){delete ST.a[q];if(div)QA("button",div).forEach(b=>b.classList.remove("on"));if(inp)inp.value="";return}
+   if(div)pick(div,v,true);else if(inp){inp.value=v;ST.a[q]=v}},
+  setT=(k,v)=>{const f=document.querySelector('.ans[data-k="'+k+'"]');if(!f||f===document.activeElement)return;if(v==null){delete ST.t[k];f.value=""}else{ST.t[k]=v;f.value=v}};
+  if(full){Object.keys(ST.a).forEach(q=>{if(!("a:"+q in s))setA(q,null)});Object.keys(ST.t).forEach(k=>{if(!("t:"+k in s))setT(k,null)})}
+  d.forEach(k=>{if(/^a:/.test(k))setA(k.slice(2),null);else if(/^t:/.test(k))setT(k.slice(2),null)});
+  Object.entries(s).forEach(([k,v])=>{if(typeof v!=="string"&&typeof v!=="number")return;if(/^a:/.test(k)&&String(v).length<8)setA(k.slice(2),String(v));else if(/^t:/.test(k))setT(k.slice(2),String(v).slice(0,400))});
+  Object.keys(s).forEach(k=>{const sid=k.slice(2);if(/^d:/.test(k)&&C.sections[sid]&&!ST.done[sid]){ST.done[sid]=1;mark(sid,true)}});save();ab()});
 Object.keys(ST.done).forEach(s=>{if(C.sections[s])mark(s,true)});
 const score=sid=>{if(res[sid])return res[sid].ok+"/"+res[sid].all;const K=sec(),qs=C.sections[sid]||[];
  return qs.filter(q=>ST.a[q]===K.keys[q]).length+"/"+qs.length+" ("+U.notchecked+")"};
