@@ -53,25 +53,28 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--ac
 .match .ia-ml,.match .ia-mr{cursor:pointer;border:1.5px dashed var(--accline,#F2CF8E);border-radius:9px;padding:1px 8px;margin:-2px 0;transition:background .15s,box-shadow .15s;user-select:none;-webkit-user-select:none;outline:none}
 .match .ia-ml:hover,.match .ia-mr:hover,.match .ia-ml:focus-visible,.match .ia-mr:focus-visible{border-color:var(--acc,#E39A2D)}
 .match .ia-c{border-style:solid}
+.match>*{min-width:0}.match .ia-ml,.match .ia-mr{overflow-wrap:anywhere;hyphens:auto}
+@media (max-width:600px){.match{margin-left:0!important;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr)!important;gap:6px 6px!important}.match .ia-ml,.match .ia-mr{padding:1px 5px}
+table.loto{margin-left:0!important;width:100%!important}.ia-badge{margin-left:0}.page .ex>h2{flex-wrap:wrap;row-gap:4px}}
 .ia-sel{box-shadow:0 0 0 3px var(--acc,#E39A2D)!important;border-style:solid!important}
 .ia-hot{box-shadow:0 0 0 3px var(--ia-bd)!important}
 .ia-over{box-shadow:0 0 0 3px #7357F6!important}
 .cb.ia-cbf{border-width:2px}
-.ia-chip{display:inline-block;padding:0 10px;margin:2px 3px;border:1.5px solid var(--accline,#F2CF8E);border-radius:14px;background:#fff;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;line-height:1.65;font-size:.95em;color:var(--ink,#2F2C28);outline:none;transition:background .15s,box-shadow .15s}
+.ia-chip{display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;vertical-align:middle;padding:0 10px;margin:2px 3px;border:1.5px solid var(--accline,#F2CF8E);border-radius:14px;background:#fff;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;line-height:1.65;font-size:.95em;color:var(--ink,#2F2C28);outline:none;transition:background .15s,box-shadow .15s}
 .ia-chip:hover,.ia-chip:focus-visible{border-color:var(--acc,#E39A2D)}
 .ia-chip.ia-drag,.ia-put.ia-drag{opacity:.35}
 .ia-parts{display:inline}
-.ia-build{display:inline-flex;flex-wrap:wrap;align-items:center;min-width:260px;max-width:100%;min-height:2em;border-bottom:1.5px dashed var(--gap,#B9B1A3);padding:2px 0;vertical-align:middle}
+.ia-build{display:inline-flex;flex-wrap:wrap;align-items:center;min-width:min(260px,100%);box-sizing:border-box;max-width:100%;min-height:2em;border-bottom:1.5px dashed var(--gap,#B9B1A3);padding:2px 0;vertical-align:middle}
 .ia-build:empty::before{content:attr(data-ph);color:var(--gap,#B9B1A3);font-size:13px;padding:0 4px}
 .ia-build .ia-chip{background:var(--accsoft,#FBF0D6);border-color:var(--acc,#E39A2D)}
 .ia-build.ia-over{box-shadow:none!important;border-bottom-color:#7357F6}
 .ia-ins{box-shadow:-3px 0 0 #7357F6!important}
-.gap.ia-w{height:auto;min-height:1.3em;outline:none;font-family:"Caveat",cursive;font-size:21px;line-height:1.15;color:var(--hand,#3D6CB5);padding:0 6px;cursor:text;vertical-align:-4px;border-radius:4px 4px 0 0;max-width:100%;white-space:normal;transition:background .15s,box-shadow .15s}
+.gap.ia-w{height:auto;min-height:1.3em;outline:none;font-family:"Caveat",cursive;font-size:21px;line-height:1.15;color:var(--hand,#3D6CB5);padding:0 6px;cursor:text;vertical-align:-4px;border-radius:4px 4px 0 0;max-width:100%;white-space:normal;overflow-wrap:anywhere;transition:background .15s,box-shadow .15s}
 .gap.ia-w:focus{background:#FFF8E6;border-bottom-color:var(--acc,#E39A2D)}
 .gap.ia-w.ia-c{border-bottom:2px solid var(--ia-bd)!important}
 .box.ia-bank{display:flex;flex-wrap:wrap;gap:2px;padding:8px 8px}
 .ia-chip.ia-used{font-weight:600}
-.ia-pick{white-space:nowrap}.ia-pick i{color:var(--muted,#857E73);font-style:normal}
+.ia-pick{white-space:normal}.ia-pick .ia-opt{white-space:nowrap;max-width:100%}.ia-pick i{color:var(--muted,#857E73);font-style:normal}
 .ia-opt{font:inherit;font-size:.95em;line-height:1.5;border:1.5px solid var(--accline,#F2CF8E);background:#fff;border-radius:14px;padding:0 9px;margin:1px 1px;cursor:pointer;color:var(--ink,#2F2C28);transition:background .15s,opacity .15s}
 .ia-opt:hover{border-color:var(--acc,#E39A2D)}
 .ia-opt.on{background:#FFE6A8;border-color:#D99A00;font-weight:600}
@@ -80,7 +83,7 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--ac
 .ia-slot:hover,.ia-slot:focus-visible{border-color:var(--acc,#E39A2D)}
 .ia-slot.ia-c{border-style:solid;color:var(--ink,#2F2C28);font-weight:600}
 .ia-slot.ia-dim{opacity:.4}
-.put.ia-put{display:inline-block;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;border:1.5px solid var(--acc,#E39A2D);border-radius:14px;padding:0 9px;background:#fff;font-weight:600}
+.put.ia-put{display:inline-block;max-width:100%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;border:1.5px solid var(--acc,#E39A2D);border-radius:14px;padding:0 9px;background:#fff;font-weight:600}
 table.loto{margin-left:50px;width:calc(100% - 50px);table-layout:fixed}table.loto td{border:1.5px solid var(--accline,#F2CF8E);text-align:center;vertical-align:middle;padding:10px 8px;cursor:pointer;user-select:none;-webkit-user-select:none;transition:background .2s;outline:none}
 table.loto td:hover,table.loto td:focus-visible{background:#FFF8E6}
 table.loto td.ia-on{background:#D5F2D5;box-shadow:inset 0 0 0 2px #3A9550}
@@ -174,6 +177,7 @@ table.loto tr.ia-row td{background:#FFE6A8;box-shadow:inset 0 0 0 2px #D99A00}
   function draggable(el, o) {
     el.addEventListener("pointerdown", function (e) {
       if (e.button !== 0 || (o.noTouch && e.pointerType === "touch") || el.isContentEditable) return;
+      if (e.pointerType === "mouse") e.preventDefault();          // 08.12: без выделения текста страницы во время перетаскивания
       var sx = e.clientX, sy = e.clientY, g = null, last = null, moved = false;
       function mv(ev) {
         if (!moved) {
@@ -193,6 +197,14 @@ table.loto tr.ia-row td{background:#FFE6A8;box-shadow:inset 0 0 0 2px #D99A00}
       }
       document.addEventListener("pointermove", mv, { passive: false }); document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up);
     });
+  }
+  // 08.12: в пропуск — только простой текст: без разметки, перетащенных кусков страницы, картинок и переносов строк
+  function plainEdit(g) {
+    try { g.contentEditable = "plaintext-only" } catch (e) { } if (g.contentEditable !== "plaintext-only") g.contentEditable = "true";
+    g.addEventListener("dragover", function (e) { e.preventDefault() });
+    g.addEventListener("drop", function (e) { e.preventDefault(); var s = ""; try { s = e.dataTransfer.getData("text/plain") || "" } catch (x) { }
+      s = s.replace(/\s+/g, " ").trim().slice(0, 120); if (!s) return; g.focus(); document.execCommand("insertText", false, s) });
+    g.addEventListener("beforeinput", function (e) { var t = e.inputType || ""; if (/^format|^insertFromDrop$|^insertParagraph$|^insertLineBreak$|^insertFromYank$/.test(t)) e.preventDefault() });
   }
   function mkChip(text, k) { var c = document.createElement("span"); c.className = "ia-chip"; c.tabIndex = 0; c.textContent = text; c.dataset.k = k; return c }
 
@@ -357,7 +369,7 @@ table.loto tr.ia-row td{background:#FFE6A8;box-shadow:inset 0 0 0 2px #D99A00}
     }
     function unplace(k) { Object.keys(S.b).forEach(function (x) { if (S.b[x] === k) { delete S.b[x]; gs[x].textContent = ""; delete S.g[x]; paintG(+x) } }); paintChips(); save() }
     gs.forEach(function (g, gi) {
-      g.classList.add("ia-w"); g.contentEditable = "true"; g.spellcheck = false; g.setAttribute("autocorrect", "off"); g.setAttribute("autocapitalize", "off");
+      g.classList.add("ia-w"); plainEdit(g); g.spellcheck = false; g.setAttribute("autocorrect", "off"); g.setAttribute("autocapitalize", "off");
       if (S.g[gi]) g.textContent = S.g[gi];
       g.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); g.blur() } });
       g.addEventListener("paste", function (e) { e.preventDefault(); var s = (e.clipboardData || window.clipboardData).getData("text"); document.execCommand("insertText", false, s.replace(/\s+/g, " ")) });
@@ -381,22 +393,39 @@ table.loto tr.ia-row td{background:#FFE6A8;box-shadow:inset 0 0 0 2px #D99A00}
     h.appendChild(b);
   }
   function rebuild(ei) {             // упражнение заново из исходной разметки и по ST[ei] (↺ и изменения собеседника)
+    // 08.12: заменяются только свои части упражнения; то, что добавил сайт (рамка, стикеры, «Ключ» в заголовке), остаётся на месте
     var ex = EXL[ei]; if (!ex || !ex._iaOrig) return; var h = ex.querySelector("h2"), fresh = ex._iaOrig.cloneNode(true);
-    Array.prototype.slice.call(ex.childNodes).forEach(function (c) { if (c !== h) ex.removeChild(c) });
-    Array.prototype.slice.call(fresh.childNodes).forEach(function (c) { if (!(h && c.nodeType === 1 && c.tagName === "H2")) ex.appendChild(c) });
+    var own = (ex._iaOwn || []).filter(function (c) { return c.parentNode === ex }), at = own.length ? own[0] : null, frag = document.createDocumentFragment(), nu = [];
+    Array.prototype.slice.call(fresh.childNodes).forEach(function (c) { if (c.nodeType === 1 && c.tagName === "H2") return; if (c.nodeType === 1) nu.push(c); frag.appendChild(c) });
+    if (at) ex.insertBefore(frag, at); else ex.appendChild(frag);
+    own.forEach(function (c) { ex.removeChild(c) }); ex._iaOwn = nu;
     try { setup(ex, ei) } catch (e) { if (window.console) console.warn("ia", e) }
   }
+  function pristine(ex) {            // исходная разметка упражнения без того, что могли добавить скрипты сайта
+    var c = ex.cloneNode(true);
+    Array.prototype.slice.call(c.children).forEach(function (k) { var cl = typeof k.className === "string" ? k.className : "";
+      if (k.tagName !== "H2" && (k.tagName.toLowerCase() === "svg" || /(^|\s)(lk-|lx-|sd-|smn-)/.test(cl))) c.removeChild(k) });
+    var h = c.querySelector("h2"); if (h) Array.prototype.slice.call(h.querySelectorAll("button")).forEach(function (b) { b.remove() });
+    return c;
+  }
+  function own(ex) { return Array.prototype.slice.call(ex.children).filter(function (k) { var cl = typeof k.className === "string" ? k.className : "";
+    return k.tagName !== "H2" && k.tagName.toLowerCase() !== "svg" && !/(^|\s)(lk-|lx-|sd-|smn-)/.test(cl) }) }
+  // исходная разметка снимается сразу, пока страница читается, — до скриптов сайта (defer), которые потом добавляют рамки и стикеры
+  each(document.querySelectorAll(".page .ex"), function (ex) { if (!ex._iaPre) { ex._iaPre = pristine(ex); ex._iaOwn = own(ex) } });
   function setup(ex, ei) {
     var S = ST[ei] = ST[ei] || {};
     var any = assembly(ex, S); any = match(ex, S) || any; any = slots(ex, S) || any; any = loto(ex, S) || any; any = choices(ex, S) || any; any = gaps(ex, S) || any;
     if (any) addReset(ex, ei);
   }
   function init() {
-    each(document.querySelectorAll(".page .ex"), function (ex, ei) { if (ex.classList.contains("ia-skip") || ex._iaOrig) return; ex._iaOrig = ex.cloneNode(true); EXL[ei] = ex; try { setup(ex, ei) } catch (e) { if (window.console) console.warn("ia", e) } });
+    each(document.querySelectorAll(".page .ex"), function (ex, ei) { if (ex.classList.contains("ia-skip") || ex._iaOrig) return; ex._iaOrig = ex._iaPre || pristine(ex); if (!ex._iaOwn) ex._iaOwn = own(ex); EXL[ei] = ex; try { setup(ex, ei) } catch (e) { if (window.console) console.warn("ia", e) } });
     EXL.forEach(function (ex, ei) { if (ex) SNAP[ei] = flat(ST[ei]) }); READY = true; window.__ia.ready = true;
     try { document.dispatchEvent(new CustomEvent("ia:ready")) } catch (e) { }
   }
   window.__ia = { v: 2, ready: false, patch: patch, setAll: setAll, mem: function (on) { MEM = !!on },
     full: function () { var o = {}; EXL.forEach(function (ex, ei) { if (ex) o[ei] = ST[ei] || {} }); return JSON.parse(JSON.stringify(o)) } };
+  // 08.12: куски упражнений и картинки не перетаскиваются браузером (иначе они попадают в пропуски и ломают разметку)
+  document.addEventListener("dragstart", function (e) { var t = e.target; if (t && t.nodeType !== 1) t = t.parentElement;
+    if (t && t.closest && t.closest(".page .ex")) e.preventDefault() }, true);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();</script><!--/ia-layer--><script src="../../site.js?v=48" defer></script></body></html>
