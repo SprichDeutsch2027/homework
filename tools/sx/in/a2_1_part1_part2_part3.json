@@ -1,0 +1,375 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "a2_1_part1_part2_part3_0",
+   "s": "Paul wohnt erst seit einer Woche im Rosenweg.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_1",
+   "s": "Am Samstag sitzt er mit Lena vor dem Haus.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_2",
+   "s": "Lena zeigt ihm ein Foto von ihrer Familie.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_3",
+   "s": "Und wer ist das Mädchen neben ihr?",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_4",
+   "s": "Das bin ich!",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_5",
+   "s": "Bei mir ist das jeden Tag so! — lacht Paul.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_6",
+   "s": "Das kannst du nicht so gut.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_7",
+   "s": "Die Tochter von deiner Tante.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_8",
+   "s": "Bei dieser Lehrerin darf man nicht viel.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_9",
+   "s": "Alles ist gut, du willst nichts ändern.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_10",
+   "s": "Diese Person arbeitet viel und gern.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_11",
+   "s": "Ein Kind ohne Bruder und ohne Schwester.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_12",
+   "s": "Das machst du, wenn du böse auf etwas bist.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_13",
+   "s": "Diese Person findest du sofort nett.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_14",
+   "s": "Meine Kinder sich jeden Morgen um das Bad.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_15",
+   "s": "Herr Wolf ist sehr : Er spricht gern mit fremden Leuten.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_16",
+   "s": "Im Stress bleibt meine Chefin immer .",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_17",
+   "s": "Am Wochenende war Tim ziemlich und hat nur geschlafen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_18",
+   "s": "Meine Eltern sind seit zwei Jahren .",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_19",
+   "s": "Monika und ihre Nachbarin sich sehr gut.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_20",
+   "s": "Kochen und Backen sind Pauls : Sein Essen ist super.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_21",
+   "s": "Mein Bruder wohnt noch bei unseren Eltern.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_22",
+   "s": "Hast du Kinder?",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_23",
+   "s": "Woher ist sie?",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_24",
+   "s": "Wohin geht ihr?",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_25",
+   "s": "Ich wohne in Lindenfeld, im Rosenweg.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_26",
+   "s": "Ja, ich habe zwei Brüder.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_27",
+   "s": "Sie ist vierundzwanzig.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_28",
+   "s": "Am Wochenende bin ich meistens faul.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_29",
+   "s": "Sie heißt Olga.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_30",
+   "s": "Nein, nur zweimal im Jahr.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_31",
+   "s": "Frau Berger telefoniert mit ihrer Enkelin Sophie.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_32",
+   "s": "Er ist ein Einzelkind.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_33",
+   "s": "Ist er auch so lustig?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_34",
+   "s": "Geschwister? · Wohnort? · Stärken? · Wochenende?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_35",
+   "s": "Wo wohnst du?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_36",
+   "s": "Was ist deine Stärke?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_37",
+   "s": "Was machst du am Wochenende?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_38",
+   "s": "Wer? · Wo wohnen sie? · Wie sind sie? · Wann seht ihr euch?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_39",
+   "s": "Ich erzähle von meiner Familie.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_40",
+   "s": "Meine Mutter ist sehr gelassen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_41",
+   "s": "Mein Vater ist streng, aber lustig.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_42",
+   "s": "Meine Familie ist mir sehr wichtig.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_43",
+   "s": "Lesen Sie den Text und die Aufgaben 1 bis 5.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_44",
+   "s": "Wählen Sie die richtige Lösung a, b oder c.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_45",
+   "s": "Jeden Monat stellen wir hier einen Menschen aus Lindenfeld vor.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_46",
+   "s": "Heute: Ingrid Berger.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_47",
+   "s": "Sie wohnt seit dreißig Jahren im Rosenweg.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_48",
+   "s": "Früher war sie Lehrerin für Deutsch.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_49",
+   "s": "„Die Kinder fanden mich streng, aber ich war nie unfreundlich“, sagt sie und lacht.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_50",
+   "s": "Frau Berger ist geschieden und hat zwei Töchter.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_51",
+   "s": "Die ältere Tochter lebt in Wien, die jüngere wohnt nur zwei Straßen weiter.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_52",
+   "s": "Jeden Sonntag kommen die Enkel zum Mittagessen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_53",
+   "s": "Im Haus kennen alle Frau Berger.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_54",
+   "s": "Sie hilft gern und hat immer Zeit für ein Gespräch.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_55",
+   "s": "Ihre größte Stärke?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_56",
+   "s": "„Ich bleibe ruhig, auch wenn es laut wird“, sagt sie.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_57",
+   "s": "Und ihre Schwäche?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_58",
+   "s": "Was dachten die Kinder über ihre Lehrerin?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_59",
+   "s": "Was ist eine Stärke von Frau Berger?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_60",
+   "s": "Sie hören ein Gespräch.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_61",
+   "s": "Sie hören den Text einmal.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_62",
+   "s": "Wählen Sie für die Aufgaben 6 bis 10 ein passendes Bild oder Wort aus a bis i.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_63",
+   "s": "Wählen Sie jeden Buchstaben nur einmal.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_64",
+   "s": "Wie sind die Personen in Pauls Familie?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_65",
+   "s": "Ihre Cousine Mia kommt am Samstag mit dem Zug zu Besuch.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_66",
+   "s": "Sie müssen leider arbeiten.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_67",
+   "s": "Ihr Bruder holt Mia vom Bahnhof ab.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_68",
+   "s": "Schreiben Sie Mia eine SMS (20–30 Wörter).",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_69",
+   "s": "Schreiben Sie zu allen drei Punkten.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_70",
+   "s": "Wer holt Mia ab?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_71",
+   "s": "Wie erkennt sie ihn?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_72",
+   "s": "Frage: Wann kommt der Zug an?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_1_part1_part2_part3_73",
+   "s": "Wer holt dich ab: Mein Bruder Max holt dich ab. · Er ist groß und hat eine rote Jacke.",
+   "src": "part3.html"
+  }
+ ]
+}
