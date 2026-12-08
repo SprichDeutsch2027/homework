@@ -1,0 +1,162 @@
+{
+ "slug": "en9_U5_A1_2026-12-08",
+ "date": "2026-12-08",
+ "date_h": "08.12.2026",
+ "id": "en9_U5",
+ "level": "A1",
+ "title": "Months, Seasons & Birthdays · lesson 5",
+ "stufe": "A1",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "a month /mʌnθ/",
+   "tr": "месяц",
+   "ex": "A year has twelve months.",
+   "ext": "В году двенадцать месяцев.",
+   "k": "c"
+  },
+  {
+   "w": "January /ˈdʒænjuˌɛri/",
+   "tr": "январь",
+   "ex": "My birthday is in January.",
+   "ext": "Мой день рождения в январе.",
+   "k": "c"
+  },
+  {
+   "w": "February /ˈfɛbjuˌɛri/",
+   "tr": "февраль",
+   "ex": "February is short.",
+   "ext": "Февраль короткий.",
+   "k": "c"
+  },
+  {
+   "w": "March /mɑrtʃ/",
+   "tr": "март",
+   "ex": "Spring starts in March.",
+   "ext": "Весна начинается в марте.",
+   "k": "c"
+  },
+  {
+   "w": "April /ˈeɪprəl/",
+   "tr": "апрель",
+   "ex": "April is rainy.",
+   "ext": "Апрель дождливый.",
+   "k": "c"
+  },
+  {
+   "w": "May /meɪ/",
+   "tr": "май",
+   "ex": "Mom's birthday is in May.",
+   "ext": "День рождения мамы в мае.",
+   "k": "c"
+  },
+  {
+   "w": "June /dʒun/",
+   "tr": "июнь",
+   "ex": "School is out in June.",
+   "ext": "В июне в школе каникулы.",
+   "k": "c"
+  },
+  {
+   "w": "July /dʒʊˈlaɪ/",
+   "tr": "июль",
+   "ex": "July is very hot here.",
+   "ext": "Здесь в июле очень жарко.",
+   "k": "c"
+  },
+  {
+   "w": "August /ˈɔɡəst/",
+   "tr": "август",
+   "ex": "We swim in August.",
+   "ext": "В августе мы плаваем.",
+   "k": "c"
+  },
+  {
+   "w": "September /sɛpˈtɛmbər/",
+   "tr": "сентябрь",
+   "ex": "Fall starts in September.",
+   "ext": "Осень начинается в сентябре.",
+   "k": "c"
+  },
+  {
+   "w": "October /ɑkˈtoʊbər/",
+   "tr": "октябрь",
+   "ex": "Halloween is in October.",
+   "ext": "Хэллоуин в октябре.",
+   "k": "c"
+  },
+  {
+   "w": "November /noʊˈvɛmbər/",
+   "tr": "ноябрь",
+   "ex": "Thanksgiving is in November.",
+   "ext": "День благодарения в ноябре.",
+   "k": "c"
+  },
+  {
+   "w": "December /dɪˈsɛmbər/",
+   "tr": "декабрь",
+   "ex": "December is cold.",
+   "ext": "Декабрь холодный.",
+   "k": "c"
+  },
+  {
+   "w": "a year /jɪr/",
+   "tr": "год",
+   "ex": "I'm thirty-five years old.",
+   "ext": "Мне тридцать пять лет.",
+   "k": "c"
+  },
+  {
+   "w": "a season /ˈsizən/",
+   "tr": "время года",
+   "ex": "Fall is my season.",
+   "ext": "Осень — моё время года.",
+   "k": "c"
+  },
+  {
+   "w": "a calendar /ˈkæləndər/",
+   "tr": "календарь",
+   "ex": "The calendar is on the wall.",
+   "ext": "Календарь на стене.",
+   "k": "s"
+  },
+  {
+   "w": "date of birth /ˌdeɪt əv ˈbɜrθ/",
+   "tr": "дата рождения",
+   "ex": "What's your date of birth?",
+   "ext": "Какая у тебя дата рождения?",
+   "k": "s"
+  },
+  {
+   "w": "celebrate /ˈsɛləˌbreɪt/",
+   "tr": "праздновать",
+   "ex": "We celebrate at home.",
+   "ext": "Мы празднуем дома.",
+   "k": "s"
+  },
+  {
+   "w": "a surprise /sərˈpraɪz/",
+   "tr": "сюрприз",
+   "ex": "It's a surprise!",
+   "ext": "Это сюрприз!",
+   "k": "s"
+  },
+  {
+   "w": "Happy birthday! /ˌhæpi ˈbɜrθˌdeɪ/",
+   "tr": "С днём рождения!",
+   "ex": "Happy birthday, Anna!",
+   "ext": "С днём рождения, Анна!",
+   "k": "s"
+  },
+  {
+   "w": "a wish /wɪʃ/",
+   "tr": "пожелание, желание",
+   "ex": "Make a wish!",
+   "ext": "Загадай желание!",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
