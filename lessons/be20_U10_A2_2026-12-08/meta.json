@@ -1,0 +1,177 @@
+{
+ "slug": "be20_U10_A2_2026-12-08",
+ "date": "2026-12-08",
+ "date_h": "08.12.2026",
+ "id": "be20_U10",
+ "level": "A2",
+ "title": "Phone Calls: Answering & Taking a Message · lesson 10",
+ "stufe": "Business English · A2",
+ "lang": "uk",
+ "part1": true,
+ "words": [
+  {
+   "w": "Can I help you? /kən aɪ ˈhelp juː/",
+   "tr": "Чим можу допомогти?",
+   "ex": "Good morning, sales team. Can I help you?",
+   "ext": "Доброго ранку, відділ продажу. Чим можу допомогти?",
+   "k": "c"
+  },
+  {
+   "w": "Who's calling? /huːz ˈkɔːlɪŋ/",
+   "tr": "Хто телефонує? / Хто це?",
+   "ex": "Sorry, who's calling?",
+   "ext": "Перепрошую, хто телефонує?",
+   "k": "c"
+  },
+  {
+   "w": "Speaking. /ˈspiːkɪŋ/",
+   "tr": "Слухаю. / Це я.",
+   "ex": "— Is that Mr Novak? — Speaking.",
+   "ext": "— Це пан Новак? — Так, слухаю.",
+   "k": "c"
+  },
+  {
+   "w": "hold on /ˌhəʊld ˈɒn/ — фразове дієслово",
+   "f": "не розділяється",
+   "tr": "зачекати (на лінії)",
+   "ex": "Hold on, I'll find her.",
+   "ext": "Зачекайте, я її знайду.",
+   "k": "c"
+  },
+  {
+   "w": "take a message /ˌteɪk ə ˈmesɪdʒ/ — take – took – taken",
+   "tr": "прийняти повідомлення",
+   "ex": "I can take a message.",
+   "ext": "Я можу прийняти повідомлення.",
+   "k": "c"
+  },
+  {
+   "w": "leave a message /ˌliːv ə ˈmesɪdʒ/ — leave – left – left",
+   "tr": "залишити повідомлення",
+   "ex": "Please leave a message.",
+   "ext": "Будь ласка, залиште повідомлення.",
+   "k": "c"
+  },
+  {
+   "w": "voicemail /ˈvɔɪsmeɪl/ — uncountable / a voicemail",
+   "tr": "голосова пошта",
+   "ex": "I checked my voicemail.",
+   "ext": "Я перевірив голосову пошту.",
+   "k": "c"
+  },
+  {
+   "w": "a mobile /ˈməʊbaɪl/",
+   "tr": "мобільний телефон",
+   "ex": "Call me on my mobile.",
+   "ext": "Подзвоніть мені на мобільний.",
+   "k": "c"
+  },
+  {
+   "w": "ring /rɪŋ/ — ring – rang – rung",
+   "tr": "дзвонити",
+   "ex": "I'll ring you tomorrow.",
+   "ext": "Я подзвоню вам завтра.",
+   "k": "c"
+  },
+  {
+   "w": "Thank you for calling. /ˈθæŋk juː fə ˈkɔːlɪŋ/",
+   "tr": "Дякую за дзвінок.",
+   "ex": "Thank you for calling. Goodbye!",
+   "ext": "Дякую за дзвінок. До побачення!",
+   "k": "c"
+  },
+  {
+   "w": "a receptionist /rɪˈsepʃənɪst/",
+   "tr": "адміністратор (на рецепції)",
+   "ex": "Ask the receptionist.",
+   "ext": "Запитайте адміністратора.",
+   "k": "c"
+  },
+  {
+   "w": "reply /rɪˈplaɪ/ — reply to",
+   "tr": "відповідати (на лист)",
+   "ex": "Please reply to my email.",
+   "ext": "Будь ласка, дайте відповідь на мій лист.",
+   "k": "c"
+  },
+  {
+   "w": "reach /riːtʃ/ — reach somebody",
+   "tr": "зв'язатися, додзвонитися",
+   "ex": "I can't reach him.",
+   "ext": "Я не можу до нього додзвонитися.",
+   "k": "c"
+  },
+  {
+   "w": "in a meeting /ɪn ə ˈmiːtɪŋ/",
+   "tr": "на нараді",
+   "ex": "She's in a meeting.",
+   "ext": "Вона на нараді.",
+   "k": "c"
+  },
+  {
+   "w": "mention /ˈmenʃn/ — mention something",
+   "tr": "згадати",
+   "ex": "He mentioned the price.",
+   "ext": "Він згадав ціну.",
+   "k": "c"
+  },
+  {
+   "w": "pass on /ˌpɑːs ˈɒn/ — розділяється: pass it on",
+   "tr": "передати",
+   "ex": "Can you pass it on?",
+   "ext": "Можете це передати?",
+   "k": "s"
+  },
+  {
+   "w": "urgent /ˈɜːdʒənt/",
+   "tr": "терміновий",
+   "ex": "It's urgent.",
+   "ext": "Це терміново.",
+   "k": "s"
+  },
+  {
+   "w": "get back to /ˌɡet ˈbæk tə/ — get back to somebody",
+   "tr": "відповісти пізніше, передзвонити",
+   "ex": "I'll get back to you.",
+   "ext": "Я вам відповім пізніше.",
+   "k": "s"
+  },
+  {
+   "w": "a bad line /ə ˌbæd ˈlaɪn/",
+   "tr": "поганий зв'язок",
+   "ex": "Sorry, it's a bad line.",
+   "ext": "Вибачте, поганий зв'язок.",
+   "k": "s"
+  },
+  {
+   "w": "hang up /ˌhæŋ ˈʌp/ — hang – hung – hung",
+   "tr": "покласти слухавку",
+   "ex": "Don't hang up!",
+   "ext": "Не кладіть слухавку!",
+   "k": "s"
+  },
+  {
+   "w": "I'm afraid … /aɪm əˈfreɪd/",
+   "tr": "на жаль … (ввічливо)",
+   "ex": "I'm afraid she's out.",
+   "ext": "На жаль, її немає.",
+   "k": "s"
+  },
+  {
+   "w": "busy /ˈbɪzi/",
+   "tr": "зайнятий",
+   "ex": "He's busy now.",
+   "ext": "Він зараз зайнятий.",
+   "k": "s"
+  },
+  {
+   "w": "out /aʊt/ — be out",
+   "tr": "немає на місці",
+   "ex": "The receptionist is out.",
+   "ext": "Адміністратора немає на місці.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
