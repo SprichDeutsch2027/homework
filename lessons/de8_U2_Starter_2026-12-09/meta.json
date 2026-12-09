@@ -1,0 +1,123 @@
+{
+ "slug": "de8_U2_Starter_2026-12-09",
+ "date": "2026-12-09",
+ "date_h": "09.12.2026",
+ "id": "de8_U2",
+ "level": "Starter",
+ "title": "Farben & Dinge um mich herum · урок 2",
+ "stufe": "Starter",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "der Schlüssel",
+   "f": "die Schlüssel",
+   "tr": "ключ",
+   "ex": "Der Schlüssel ist hier.",
+   "ext": "Ключ здесь.",
+   "k": "c"
+  },
+  {
+   "w": "die Tasche",
+   "f": "die Taschen",
+   "tr": "сумка",
+   "ex": "Die Tasche ist rot.",
+   "ext": "Сумка красная.",
+   "k": "c"
+  },
+  {
+   "w": "das Handy",
+   "f": "die Handys",
+   "tr": "мобильный телефон",
+   "ex": "Das Handy ist neu.",
+   "ext": "Телефон новый.",
+   "k": "c"
+  },
+  {
+   "w": "die Brille",
+   "f": "die Brillen",
+   "tr": "очки (одна вещь, ед. ч.!)",
+   "ex": "Die Brille ist alt.",
+   "ext": "Очки старые.",
+   "k": "c"
+  },
+  {
+   "w": "das Buch",
+   "f": "die Bücher",
+   "tr": "книга",
+   "ex": "Das Buch ist gut.",
+   "ext": "Книга хорошая.",
+   "k": "c"
+  },
+  {
+   "w": "die Farbe",
+   "f": "die Farben",
+   "tr": "цвет; краска",
+   "ex": "Rot ist eine Farbe.",
+   "ext": "Красный — это цвет.",
+   "k": "c"
+  },
+  {
+   "w": "rot",
+   "tr": "красный",
+   "ex": "Das Auto ist rot.",
+   "ext": "Машина красная.",
+   "k": "c"
+  },
+  {
+   "w": "blau",
+   "tr": "синий, голубой",
+   "ex": "Das Wasser ist blau.",
+   "ext": "Вода синяя.",
+   "k": "c"
+  },
+  {
+   "w": "suchen",
+   "f": "er sucht",
+   "tr": "искать",
+   "ex": "Ich suche das Handy.",
+   "ext": "Я ищу телефон.",
+   "k": "c"
+  },
+  {
+   "w": "finden",
+   "f": "er findet",
+   "tr": "находить",
+   "ex": "Ich finde die Brille.",
+   "ext": "Я нахожу очки.",
+   "k": "c"
+  },
+  {
+   "w": "die Flasche",
+   "f": "die Flaschen",
+   "tr": "бутылка",
+   "ex": "Die Flasche ist da.",
+   "ext": "Бутылка здесь.",
+   "k": "s"
+  },
+  {
+   "w": "schwarz",
+   "tr": "чёрный",
+   "ex": "Das Handy ist schwarz.",
+   "ext": "Телефон чёрный.",
+   "k": "s"
+  },
+  {
+   "w": "der Rucksack",
+   "f": "die Rucksäcke",
+   "tr": "рюкзак",
+   "ex": "Der Rucksack ist groß.",
+   "ext": "Рюкзак большой.",
+   "k": "s"
+  },
+  {
+   "w": "gelb",
+   "tr": "жёлтый",
+   "ex": "Die Tasche ist gelb.",
+   "ext": "Сумка жёлтая.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
