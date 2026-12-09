@@ -124,6 +124,65 @@
    "ex": "Meine Versetzung ist sicher.",
    "ext": "Меня точно переведут в следующий класс.",
    "k": "c"
+  },
+  {
+   "w": "das Referat",
+   "f": "die Referate",
+   "tr": "доклад (устный)",
+   "ex": "Morgen halte ich ein Referat über Berlin.",
+   "ext": "Завтра я делаю доклад о Берлине.",
+   "k": "s"
+  },
+  {
+   "w": "der Leistungsdruck (nur Singular)",
+   "tr": "давление из-за оценок, стресс от учёбы",
+   "ex": "In der Oberstufe ist der Leistungsdruck hoch.",
+   "ext": "В старших классах давление из-за оценок высокое.",
+   "k": "s"
+  },
+  {
+   "w": "die Ganztagsschule",
+   "f": "die Ganztagsschulen",
+   "tr": "школа полного дня",
+   "ex": "Unsere Ganztagsschule hat eine Mensa.",
+   "ext": "В нашей школе полного дня есть столовая.",
+   "k": "s"
+  },
+  {
+   "w": "die Mittlere Reife (nur Singular)",
+   "tr": "аттестат после 10 класса",
+   "ex": "Sie hat die Mittlere Reife gemacht.",
+   "ext": "Она получила аттестат после 10 класса.",
+   "k": "s"
+  },
+  {
+   "w": "schwänzen (hat geschwänzt)",
+   "tr": "прогуливать уроки",
+   "ex": "Er hat heute Sport geschwänzt.",
+   "ext": "Он сегодня прогулял физкультуру.",
+   "k": "s"
+  },
+  {
+   "w": "die Schulpflicht (nur Singular)",
+   "tr": "обязательное школьное обучение",
+   "ex": "In Deutschland gibt es Schulpflicht.",
+   "ext": "В Германии школа обязательна.",
+   "k": "s"
+  },
+  {
+   "w": "das Zeugnis",
+   "f": "die Zeugnisse",
+   "tr": "табель, аттестат (ярус ниже)",
+   "ex": "Im Juli bekommen wir das Zeugnis.",
+   "ext": "В июле мы получаем табель.",
+   "k": "s"
+  },
+  {
+   "w": "sich verbessern (hat sich verbessert)",
+   "tr": "улучшиться, исправить оценки (ярус ниже)",
+   "ex": "Meine Noten haben sich verbessert.",
+   "ext": "Мои оценки стали лучше.",
+   "k": "s"
   }
  ],
  "check": true,

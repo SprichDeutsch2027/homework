@@ -1,15 +1,5 @@
 [
 {
-"slug": "de8_U5_Starter_2026-12-09",
-"title": "Farben & Dinge um mich herum · урок 5",
-"stufe": "Starter",
-"level": "Starter",
-"date": "2026-12-09",
-"date_h": "09.12.2026",
-"lang": "ru",
-"part1": true
-},
-{
 "slug": "de78_U11_B1_2026-12-09",
 "title": "Schule: Schultypen & Noten · урок 11",
 "stufe": "B1",
@@ -20,6 +10,16 @@
 "part1": true,
 "part2": true,
 "part3": true
+},
+{
+"slug": "de8_U5_Starter_2026-12-09",
+"title": "Farben & Dinge um mich herum · урок 5",
+"stufe": "Starter",
+"level": "Starter",
+"date": "2026-12-09",
+"date_h": "09.12.2026",
+"lang": "ru",
+"part1": true
 },
 {
 "slug": "de53_U7_B1_2026-12-09",
