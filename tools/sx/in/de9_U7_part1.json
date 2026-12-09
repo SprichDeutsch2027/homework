@@ -1,0 +1,65 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de9_U7_part1_0",
+   "s": "Trinkst du jetzt oft Tee?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de9_U7_part1_1",
+   "s": "Lernst du gern Deutsch?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de9_U7_part1_2",
+   "s": "Arbeitest du jetzt viel?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de9_U7_part1_3",
+   "s": "Kaufst du oft Schokolade?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de9_U7_part1_4",
+   "s": "Herzlichen Glückwunsch, Herr Weber!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de9_U7_part1_5",
+   "s": "Jetzt bin ich fünfundfünfzig.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de9_U7_part1_6",
+   "s": "Ich bin alt!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de9_U7_part1_7",
+   "s": "Kommen Sie, wir trinken Tee!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de9_U7_part1_8",
+   "s": "Was machst du im Januar?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de9_U7_part1_9",
+   "s": "Wer hat im Frühling Geburtstag?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de9_U7_part1_10",
+   "s": "Wo bist du im Sommer?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de9_U7_part1_11",
+   "s": "Hast du im Herbst Zeit?",
+   "src": "part1.html"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de9_U7_part2_0",
+   "s": "Wann hast du Geburtstag?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de9_U7_part2_1",
+   "s": "Ihr Geburtsdatum, bitte.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de9_U7_part2_2",
+   "s": "Ist der Kalender gut?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de9_U7_part2_3",
+   "s": "Nehmen Sie den hier.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de9_U7_part2_4",
+   "s": "Im Dezember gibt es neue Kalender.",
+   "src": "part2.html"
+  }
+ ]
+}
