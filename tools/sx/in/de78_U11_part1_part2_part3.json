@@ -1,0 +1,440 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de78_U11_part1_part2_part3_0",
+   "s": "Welches Fach hast du am liebsten?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_1",
+   "s": "Wie lange machst du am Nachmittag Hausaufgaben?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_2",
+   "s": "Wie kommst du morgens zur Schule?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_3",
+   "s": "Was machst du in der großen Pause?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_4",
+   "s": "Darf man bei euch im Unterricht das Handy benutzen?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_5",
+   "s": "Wann beginnt bei dir der Unterricht?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_6",
+   "s": "Thomas, ihr Teamleiter, macht sich gerade einen Tee.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_7",
+   "s": "Ein wichtiger Brief? — fragt er.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_8",
+   "s": "Mein Sohn ist in der vierten Klasse.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_9",
+   "s": "Und wie sind seine Noten?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_10",
+   "s": "Die Lehrerin schreibt, dass er sehr fleißig ist.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_11",
+   "s": "Thomas nimmt sofort einen Zettel und rechnet.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_12",
+   "s": "Das ist ein ganz normales Ergebnis.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_13",
+   "s": "Trotzdem mache ich mir Sorgen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_14",
+   "s": "Das machen viele.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_15",
+   "s": "Woher weißt du das alles so genau?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_16",
+   "s": "Ich war selbst auf so einer Schule.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_17",
+   "s": "Und jetzt erkläre ich hier allen die neuen Excel-Tabellen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_18",
+   "s": "Lena lacht und trinkt ihren Kaffee aus.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_19",
+   "s": "Heute Abend spricht sie mit ihrem Sohn, nicht nur mit dem Brief.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_20",
+   "s": "Ein Vortrag über ein Thema, zehn Minuten vor allen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_21",
+   "s": "Mit einer Sechs in der Prüfung passiert dir das.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_22",
+   "s": "Nicht auf Papier, sondern mit Worten vor dem Lehrer.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_23",
+   "s": "Sie bedeutet: Im Herbst bist du eine Klasse höher.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_24",
+   "s": "Diesen Test schreiben alle Schüler zusammen im Unterricht.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_25",
+   "s": "Das macht deine Mutter mit dir vor dem Vokabeltest.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_26",
+   "s": "Zum Beispiel das Abitur am Ende der Schulzeit.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_27",
+   "s": "Du musst dieselbe Klasse noch ein Jahr machen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_28",
+   "s": "Meine Cousine macht ihr Abitur an einem der drei in Bonn.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_29",
+   "s": "Unser Nachbar gibt am Wochenende in Chemie.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_30",
+   "s": "In den unserer Stadt lernen die Kinder schon ab Klasse eins Englisch.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_31",
+   "s": "Die Klassenlehrerin der 4b hat dieses Jahr zwölf geschrieben.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_32",
+   "s": "Mein Onkel unterrichtet nur in der , also Klasse 11 bis 13.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_33",
+   "s": "Die meisten gehen nur bis zur zehnten Klasse.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_34",
+   "s": "Die Klasse hatte im letzten Test einen von 2,8.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_35",
+   "s": "Die Zwillinge von nebenan rechnen gern und haben in immer eine Eins.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_36",
+   "s": "Mein Nachbar lernt seit zwei Jahren an der Realschule.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_37",
+   "s": "Meine Freundin hat nach Mathe eine Eins bekommen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_38",
+   "s": "Unsere Tochter hat eine Empfehlung ins Gymnasium bekommen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_39",
+   "s": "Leider ist mein Cousin in der achten Klasse auf das zweite Jahr geblieben.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_40",
+   "s": "Mit einem hohen Durchschnitt kannst du dir die Schule aussuchen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_41",
+   "s": "Mein Kumpel ist auf der Englischprüfung durchgefallen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_42",
+   "s": "Wir haben einen jungen Sportlehrer.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_43",
+   "s": "Ich suche den kleinen Raum.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_44",
+   "s": "Sie kommt aus Leipzig.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_45",
+   "s": "Weil der Weg mit dem Bus zu lang war.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_46",
+   "s": "Er ist auch gut in Englisch.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_47",
+   "s": "Eine Zwei minus.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_48",
+   "s": "Ich war ganz zufrieden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_49",
+   "s": "Seit dem Sommer.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_50",
+   "s": "Und es hilft wirklich.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_51",
+   "s": "Vorher war ich auf einer kleinen Realschule.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_52",
+   "s": "Aber nur, wenn ich im Unterricht mehr spreche.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_53",
+   "s": "Nein, gar nicht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_54",
+   "s": "Wir haben jetzt jeden Tag bis vier Unterricht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_55",
+   "s": "Tom hat an seiner alten Schule oft geschwänzt, aber jetzt kommt er jeden Tag.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_56",
+   "s": "Jonas, schau mal!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_57",
+   "s": "Hier auf dem Tisch liegt ein Heft.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_58",
+   "s": "Da steht ein Name: Mia Wolf, Klasse 8c.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_59",
+   "s": "Stimmt, sie war heute Morgen hier.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_60",
+   "s": "Weißt du, wo sie zur Schule geht?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_61",
+   "s": "Hier steht: „Klassenarbeit am Donnerstag“.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_62",
+   "s": "Das ist ja schon morgen!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_63",
+   "s": "Ich habe in einer Stunde einen Termin in der Nähe.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_64",
+   "s": "Aber ist die Schule am Nachmittag noch offen?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_65",
+   "s": "Auf der ersten Seite stehen sogar ihre Noten.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_66",
+   "s": "Im Schnitt eine Zwei!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_67",
+   "s": "Okay, ich gehe gleich los.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_68",
+   "s": "Soll ich ihr etwas sagen?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_69",
+   "s": "Das passt, vielen Dank!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_70",
+   "s": "Deine Freundin hält morgen ein Referat.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_71",
+   "s": "Sie hat große Angst.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_72",
+   "s": "Die Nachhilfe für deinen Cousin ist sehr teuer.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_73",
+   "s": "Dein Bruder ist am Tag der Prüfung krank.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_74",
+   "s": "Frau Kurz fragt morgen Vokabeln ab.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_75",
+   "s": "Tim hat nichts gelernt.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_76",
+   "s": "Eine Familie zieht im Februar nach Hamburg.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_77",
+   "s": "Die Tochter muss die Schule wechseln.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_78",
+   "s": "Ein Mitschüler schwänzt oft.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_79",
+   "s": "Eure Gruppe macht seine Arbeit.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_80",
+   "s": "Der Taschenrechner deiner Schwester ist vor der Mathearbeit kaputt.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_81",
+   "s": "Ein Junge hat den Schlüssel für sein Schließfach verloren.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_82",
+   "s": "Welchen Abschluss machst du gerade oder hast du gemacht, und warum diesen?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_83",
+   "s": "Wer entscheidet an deiner Schule über die Versetzung, und wann?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_84",
+   "s": "Wie wichtig ist bei euch die mündliche Note, und wofür bekommt man sie?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_85",
+   "s": "Wie viele Klassenarbeiten schreibt ihr pro Halbjahr, und wer plant die Termine?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de78_U11_part1_part2_part3_86",
+   "s": "Wie bekommt ihr am Ende des Halbjahres die Zeugnisse, und wer unterschreibt sie?",
+   "src": "part3.html"
+  }
+ ]
+}
