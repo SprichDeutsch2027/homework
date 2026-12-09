@@ -1,0 +1,45 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de8_U2_part2_0",
+   "s": "Aber wo ist die Brille?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de8_U2_part2_1",
+   "s": "Entschuldigung, ist das Ihre Tasche?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de8_U2_part2_2",
+   "s": "Das ist mein Schlüssel.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de8_U2_part2_3",
+   "s": "Meine ist auch gelb.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de8_U2_part2_4",
+   "s": "Und das hier?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de8_U2_part2_5",
+   "s": "Wem gehört das?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de8_U2_part2_6",
+   "s": "Das ist meine.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de8_U2_part2_7",
+   "s": "Und hier ist Ihre.",
+   "src": "part2.html"
+  }
+ ]
+}

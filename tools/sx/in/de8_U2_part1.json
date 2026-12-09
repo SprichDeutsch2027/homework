@@ -1,0 +1,65 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de8_U2_part1_0",
+   "s": "Hast du jetzt Kaffee?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U2_part1_1",
+   "s": "Ist das Taxi hier teuer?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U2_part1_2",
+   "s": "Bist du heute im Büro?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U2_part1_3",
+   "s": "Ist der Supermarkt groß?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U2_part1_4",
+   "s": "Dennis ist heute im Büro.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U2_part1_5",
+   "s": "Felix, was ist das?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U2_part1_6",
+   "s": "Sie ist alt, aber sehr schön.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U2_part1_7",
+   "s": "Kein Problem, Dennis.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U2_part1_8",
+   "s": "Wo ist dein Schlüssel jetzt?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U2_part1_9",
+   "s": "Ist deine Tasche blau?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U2_part1_10",
+   "s": "Welche Farbe hast du gern?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U2_part1_11",
+   "s": "Was ist zu Hause rot?",
+   "src": "part1.html"
+  }
+ ]
+}
