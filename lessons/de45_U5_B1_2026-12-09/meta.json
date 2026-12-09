@@ -1,0 +1,187 @@
+{
+ "slug": "de45_U5_B1_2026-12-09",
+ "date": "2026-12-09",
+ "date_h": "09.12.2026",
+ "id": "de45_U5",
+ "level": "B1",
+ "title": "Urlaub: Wohin fahren wir? · урок 5",
+ "stufe": "B1",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "der Pauschalurlaub",
+   "f": "die Pauschalurlaube",
+   "tr": "пакетный тур (перелёт + отель)",
+   "ex": "Wir buchen dieses Jahr einen Pauschalurlaub.",
+   "ext": "В этом году мы бронируем пакетный тур.",
+   "k": "c"
+  },
+  {
+   "w": "das Budget",
+   "f": "die Budgets",
+   "tr": "бюджет",
+   "ex": "Unser Budget ist leider knapp.",
+   "ext": "Наш бюджет, к сожалению, ограничен.",
+   "k": "c"
+  },
+  {
+   "w": "die Hauptsaison",
+   "tr": "высокий сезон",
+   "ex": "In der Hauptsaison ist alles teurer.",
+   "ext": "В высокий сезон всё дороже.",
+   "k": "c"
+  },
+  {
+   "w": "die Nebensaison",
+   "tr": "низкий сезон, межсезонье",
+   "ex": "In der Nebensaison sind die Strände leer.",
+   "ext": "В низкий сезон пляжи пустые.",
+   "k": "c"
+  },
+  {
+   "w": "die Hitze",
+   "tr": "жара",
+   "ex": "Bei der Hitze bleibe ich im Schatten.",
+   "ext": "В такую жару я остаюсь в тени.",
+   "k": "c"
+  },
+  {
+   "w": "faulenzen",
+   "f": "hat gefaulenzt",
+   "tr": "бездельничать, лениться",
+   "ex": "Im Urlaub will ich nur faulenzen.",
+   "ext": "В отпуске я хочу только бездельничать.",
+   "k": "c"
+  },
+  {
+   "w": "entdecken",
+   "f": "hat entdeckt",
+   "tr": "открывать (для себя), обнаружить",
+   "ex": "Wir haben einen schönen See entdeckt.",
+   "ext": "Мы открыли для себя красивое озеро.",
+   "k": "c"
+  },
+  {
+   "w": "sich entscheiden für + Akk.",
+   "f": "hat sich entschieden",
+   "tr": "решиться на, выбрать",
+   "ex": "Ich entscheide mich für die Berge.",
+   "ext": "Я выбираю горы.",
+   "k": "c"
+  },
+  {
+   "w": "sich sonnen",
+   "f": "hat sich gesonnt",
+   "tr": "загорать",
+   "ex": "Sie sonnt sich am Pool.",
+   "ext": "Она загорает у бассейна.",
+   "k": "c"
+  },
+  {
+   "w": "der Aktivurlaub",
+   "f": "die Aktivurlaube",
+   "tr": "активный отдых",
+   "ex": "Ein Aktivurlaub ist nie langweilig.",
+   "ext": "Активный отдых никогда не скучный.",
+   "k": "c"
+  },
+  {
+   "w": "das Ferienhaus",
+   "f": "die Ferienhäuser",
+   "tr": "дом для отдыха (на съём)",
+   "ex": "Das Ferienhaus liegt direkt am See.",
+   "ext": "Домик стоит прямо у озера.",
+   "k": "c"
+  },
+  {
+   "w": "anreisen",
+   "f": "ist angereist",
+   "tr": "приезжать (на место отдыха)",
+   "ex": "Wir reisen am Samstag an.",
+   "ext": "Мы приезжаем в субботу.",
+   "k": "c"
+  },
+  {
+   "w": "all-inclusive",
+   "tr": "всё включено",
+   "ex": "Das Hotel ist all-inclusive.",
+   "ext": "В отеле всё включено.",
+   "k": "c"
+  },
+  {
+   "w": "erholsam",
+   "tr": "дающий отдых, расслабляющий",
+   "ex": "Die Woche am See war sehr erholsam.",
+   "ext": "Неделя на озере была очень расслабляющей.",
+   "k": "c"
+  },
+  {
+   "w": "abgelegen",
+   "tr": "отдалённый, уединённый",
+   "ex": "Das Dorf ist ziemlich abgelegen.",
+   "ext": "Деревня довольно отдалённая.",
+   "k": "c"
+  },
+  {
+   "w": "überlaufen",
+   "tr": "переполненный (людьми)",
+   "ex": "Im August ist der Strand überlaufen.",
+   "ext": "В августе пляж переполнен.",
+   "k": "s"
+  },
+  {
+   "w": "touristisch",
+   "tr": "туристический, рассчитанный на туристов",
+   "ex": "Die Altstadt ist sehr touristisch.",
+   "ext": "Старый город очень туристический.",
+   "k": "s"
+  },
+  {
+   "w": "der Geheimtipp",
+   "f": "die Geheimtipps",
+   "tr": "место «для своих», совет-находка",
+   "ex": "Das Café ist ein Geheimtipp.",
+   "ext": "Это кафе — место для своих.",
+   "k": "s"
+  },
+  {
+   "w": "last minute (buchen)",
+   "tr": "(бронировать) в последний момент",
+   "ex": "Wir haben last minute gebucht.",
+   "ext": "Мы забронировали в последний момент.",
+   "k": "s"
+  },
+  {
+   "w": "das Fernweh",
+   "tr": "тяга к путешествиям",
+   "ex": "Im Winter habe ich oft Fernweh.",
+   "ext": "Зимой меня часто тянет в дорогу.",
+   "k": "s"
+  },
+  {
+   "w": "sich nicht einigen können",
+   "tr": "не мочь договориться",
+   "ex": "Wir können uns nicht einigen.",
+   "ext": "Мы не можем договориться.",
+   "k": "s"
+  },
+  {
+   "w": "das Reiseziel",
+   "f": "die Reiseziele",
+   "tr": "цель поездки, направление",
+   "ex": "Was ist euer Reiseziel?",
+   "ext": "Куда вы едете?",
+   "k": "s"
+  },
+  {
+   "w": "der Preis pro Person",
+   "tr": "цена на человека",
+   "ex": "Der Preis pro Person ist fair.",
+   "ext": "Цена на человека нормальная.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
