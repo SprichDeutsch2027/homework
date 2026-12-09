@@ -1,0 +1,178 @@
+{
+ "slug": "de53_U7_B1_2026-12-09",
+ "date": "2026-12-09",
+ "date_h": "09.12.2026",
+ "id": "de53_U7",
+ "level": "B1",
+ "title": "Charakter & Eigenschaften · урок 7",
+ "stufe": "B1",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "ehrlich",
+   "tr": "честный",
+   "ex": "Sie ist immer ehrlich zu mir.",
+   "ext": "Она всегда честна со мной.",
+   "k": "c"
+  },
+  {
+   "w": "zuverlässig",
+   "tr": "надёжный",
+   "ex": "Mein Kollege ist sehr zuverlässig.",
+   "ext": "Мой коллега очень надёжный.",
+   "k": "c"
+  },
+  {
+   "w": "ordentlich",
+   "tr": "аккуратный, любящий порядок",
+   "ex": "Mein Zimmer ist heute ordentlich.",
+   "ext": "Моя комната сегодня в порядке.",
+   "k": "c"
+  },
+  {
+   "w": "hilfsbereit",
+   "tr": "готовый помочь, отзывчивый",
+   "ex": "Unsere Nachbarin ist sehr hilfsbereit.",
+   "ext": "Наша соседка очень отзывчивая.",
+   "k": "c"
+  },
+  {
+   "w": "der Humor (nur Singular)",
+   "tr": "чувство юмора",
+   "ex": "Mein Vater hat viel Humor.",
+   "ext": "У моего папы отличное чувство юмора.",
+   "k": "c"
+  },
+  {
+   "w": "sich verlassen auf + Akk (hat sich verlassen)",
+   "tr": "полагаться на",
+   "ex": "Ich kann mich auf dich verlassen.",
+   "ext": "Я могу на тебя положиться.",
+   "k": "c"
+  },
+  {
+   "w": "vertrauen + Dat",
+   "tr": "доверять",
+   "ex": "Ich vertraue meinem Bruder.",
+   "ext": "Я доверяю своему брату.",
+   "k": "c"
+  },
+  {
+   "w": "unkompliziert",
+   "tr": "простой в общении, непритязательный",
+   "ex": "Meine Tante ist total unkompliziert.",
+   "ext": "Моя тётя совсем непритязательная.",
+   "k": "c"
+  },
+  {
+   "w": "mutig",
+   "tr": "смелый",
+   "ex": "Das war sehr mutig von dir.",
+   "ext": "Это было очень смело с твоей стороны.",
+   "k": "c"
+  },
+  {
+   "w": "angeben (gibt an",
+   "f": "hat angegeben) mit + Dat",
+   "tr": "хвастаться",
+   "ex": "Er gibt mit seinem Auto an.",
+   "ext": "Он хвастается своей машиной.",
+   "k": "c"
+  },
+  {
+   "w": "selbstbewusst",
+   "tr": "уверенный в себе",
+   "ex": "Sie spricht ruhig und selbstbewusst.",
+   "ext": "Она говорит спокойно и уверенно.",
+   "k": "c"
+  },
+  {
+   "w": "egoistisch",
+   "tr": "эгоистичный",
+   "ex": "Das war ein bisschen egoistisch.",
+   "ext": "Это было немного эгоистично.",
+   "k": "c"
+  },
+  {
+   "w": "stur",
+   "tr": "упрямый",
+   "ex": "Mein Opa ist manchmal stur.",
+   "ext": "Мой дедушка иногда упрямый.",
+   "k": "c"
+  },
+  {
+   "w": "ehrgeizig",
+   "tr": "честолюбивый, амбициозный",
+   "ex": "Sie ist im Sport sehr ehrgeizig.",
+   "ext": "Она очень амбициозна в спорте.",
+   "k": "c"
+  },
+  {
+   "w": "großzügig",
+   "tr": "щедрый",
+   "ex": "Mein Onkel ist sehr großzügig.",
+   "ext": "Мой дядя очень щедрый.",
+   "k": "c"
+  },
+  {
+   "w": "chaotisch",
+   "tr": "хаотичный, безалаберный",
+   "ex": "Mein Schreibtisch ist chaotisch.",
+   "ext": "Мой стол в беспорядке.",
+   "k": "s"
+  },
+  {
+   "w": "gesellig",
+   "tr": "общительный, любящий компанию",
+   "ex": "Er ist sehr gesellig.",
+   "ext": "Он очень общительный.",
+   "k": "s"
+  },
+  {
+   "w": "launisch",
+   "tr": "с переменчивым настроением, капризный",
+   "ex": "Sie ist morgens oft launisch.",
+   "ext": "Утром у неё часто меняется настроение.",
+   "k": "s"
+  },
+  {
+   "w": "gut auskommen mit + Dat (ist gut ausgekommen)",
+   "tr": "хорошо ладить с",
+   "ex": "Ich komme gut mit ihm aus.",
+   "ext": "Я с ним хорошо лажу.",
+   "k": "s"
+  },
+  {
+   "w": "nachtragend",
+   "tr": "злопамятный, долго обижается",
+   "ex": "Mein Freund ist gar nicht nachtragend.",
+   "ext": "Мой друг совсем не злопамятный.",
+   "k": "s"
+  },
+  {
+   "w": "aus der Haut fahren (fährt",
+   "f": "ist gefahren)",
+   "tr": "выйти из себя",
+   "ex": "Er fährt nie aus der Haut.",
+   "ext": "Он никогда не выходит из себя.",
+   "k": "s"
+  },
+  {
+   "w": "geduldig",
+   "tr": "терпеливый",
+   "ex": "Die Lehrerin ist sehr geduldig.",
+   "ext": "Учительница очень терпеливая.",
+   "k": "s"
+  },
+  {
+   "w": "schüchtern",
+   "tr": "застенчивый",
+   "ex": "Am Anfang war ich schüchtern.",
+   "ext": "Сначала я был застенчивым.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
