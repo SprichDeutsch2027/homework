@@ -1,0 +1,131 @@
+{
+ "slug": "de78_U11_B1_2026-12-09",
+ "date": "2026-12-09",
+ "date_h": "09.12.2026",
+ "id": "de78_U11",
+ "level": "B1",
+ "title": "Schule: Schultypen & Noten · урок 11",
+ "stufe": "B1",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "die Nachhilfe (nur Singular)",
+   "tr": "дополнительные занятия, репетиторство",
+   "ex": "Ich nehme seit Mai Nachhilfe in Englisch.",
+   "ext": "Я с мая занимаюсь английским с репетитором.",
+   "k": "c"
+  },
+  {
+   "w": "mündlich",
+   "tr": "устный",
+   "ex": "Die mündliche Prüfung war leicht.",
+   "ext": "Устный экзамен был лёгким.",
+   "k": "c"
+  },
+  {
+   "w": "das Gymnasium",
+   "f": "die Gymnasien",
+   "tr": "гимназия (до 12–13 класса, с Abitur)",
+   "ex": "Meine Schwester geht aufs Gymnasium.",
+   "ext": "Моя сестра учится в гимназии.",
+   "k": "c"
+  },
+  {
+   "w": "sitzenbleiben (ist sitzengeblieben)",
+   "tr": "остаться на второй год",
+   "ex": "Er ist in der siebten Klasse sitzengeblieben.",
+   "ext": "Он остался на второй год в седьмом классе.",
+   "k": "c"
+  },
+  {
+   "w": "die Empfehlung",
+   "f": "die Empfehlungen",
+   "tr": "рекомендация",
+   "ex": "Die Lehrerin schreibt eine Empfehlung.",
+   "ext": "Учительница пишет рекомендацию.",
+   "k": "c"
+  },
+  {
+   "w": "Mathe (ohne Artikel)",
+   "tr": "математика (разг.)",
+   "ex": "Mathe ist mein Lieblingsfach.",
+   "ext": "Математика — мой любимый предмет.",
+   "k": "c"
+  },
+  {
+   "w": "der Durchschnitt",
+   "f": "die Durchschnitte",
+   "tr": "средний балл",
+   "ex": "Mein Durchschnitt ist 2,1.",
+   "ext": "Мой средний балл — 2,1.",
+   "k": "c"
+  },
+  {
+   "w": "die Realschule",
+   "f": "die Realschulen",
+   "tr": "реальная школа (до 10 класса)",
+   "ex": "Mein Bruder geht auf die Realschule.",
+   "ext": "Мой брат учится в реальной школе.",
+   "k": "c"
+  },
+  {
+   "w": "abfragen (fragt ab",
+   "f": "hat abgefragt)",
+   "tr": "спрашивать, проверять знания",
+   "ex": "Meine Mutter fragt mich Vokabeln ab.",
+   "ext": "Мама проверяет у меня слова.",
+   "k": "c"
+  },
+  {
+   "w": "die Oberstufe",
+   "f": "die Oberstufen",
+   "tr": "старшие классы (с 11 класса)",
+   "ex": "In der Oberstufe wählt man Kurse.",
+   "ext": "В старших классах выбирают курсы.",
+   "k": "c"
+  },
+  {
+   "w": "die Klassenarbeit",
+   "f": "die Klassenarbeiten",
+   "tr": "контрольная работа",
+   "ex": "Morgen schreiben wir eine Klassenarbeit.",
+   "ext": "Завтра мы пишем контрольную.",
+   "k": "c"
+  },
+  {
+   "w": "durchfallen (fällt durch",
+   "f": "ist durchgefallen)",
+   "tr": "провалиться (на экзамене)",
+   "ex": "Er ist bei der Prüfung durchgefallen.",
+   "ext": "Он провалил экзамен.",
+   "k": "c"
+  },
+  {
+   "w": "die Grundschule",
+   "f": "die Grundschulen",
+   "tr": "начальная школа",
+   "ex": "Die Grundschule dauert vier Jahre.",
+   "ext": "Начальная школа длится четыре года.",
+   "k": "c"
+  },
+  {
+   "w": "der Abschluss",
+   "f": "die Abschlüsse",
+   "tr": "окончание школы, аттестат",
+   "ex": "Nächstes Jahr mache ich meinen Abschluss.",
+   "ext": "В следующем году я заканчиваю школу.",
+   "k": "c"
+  },
+  {
+   "w": "die Versetzung",
+   "f": "die Versetzungen",
+   "tr": "перевод в следующий класс",
+   "ex": "Meine Versetzung ist sicher.",
+   "ext": "Меня точно переведут в следующий класс.",
+   "k": "c"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
