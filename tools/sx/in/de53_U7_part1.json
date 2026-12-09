@@ -1,0 +1,230 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de53_U7_part1_0",
+   "s": "Kommst du zu Treffen mit Freunden meistens pünktlich?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_1",
+   "s": "Wie oft räumst du dein Zimmer auf?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_2",
+   "s": "Wer erzählt in deiner Familie die besten Witze?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_3",
+   "s": "Stehst du morgens leicht auf oder brauchst du lange?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_4",
+   "s": "Bleibst du in langen Schlangen an der Kasse ruhig?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_5",
+   "s": "Mit wem in deiner Familie streitest du am meisten?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_6",
+   "s": "Im Copyshop an der Lindenstraße druckt Bastian zwanzig Zettel.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_7",
+   "s": "Am zweiten Kopierer wartet Markus, die Kopfhörer um den Hals, und liest neugierig mit.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_8",
+   "s": "„Mitbewohner gesucht“, steht oben.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_9",
+   "s": "Klingt gut, — sagt Markus. — Aber warum so viele Wünsche?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_10",
+   "s": "So einen brauchen wir nicht mehr.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_11",
+   "s": "Das ist ja kein Mitbewohner mehr, das ist ein Superheld, — lacht Markus.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_12",
+   "s": "Ich weiß, — sagt Bastian. — Ich selbst bin auch gar nicht perfekt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_13",
+   "s": "Aber Kaffee kochen kann ich!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_14",
+   "s": "Markus überlegt kurz.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_15",
+   "s": "Weißt du was?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_16",
+   "s": "Ich suche gerade ein Zimmer.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_17",
+   "s": "Ich arbeite meistens im Café, ich bin nicht laut, und Putzen ist für mich kein Problem.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_18",
+   "s": "Und deine Schwächen?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_19",
+   "s": "Meinen Kaffee trinke ich nur schwarz.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_20",
+   "s": "Bastian lacht und gibt ihm einen Zettel.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_21",
+   "s": "Kein Problem, ich trinke ihn auch schwarz.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_22",
+   "s": "Komm am Samstag vorbei!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_23",
+   "s": "Diese Person bezahlt im Café gern für alle.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_24",
+   "s": "So ist eine Person, die vom Zehnmeterturm springt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_25",
+   "s": "Das macht jemand, der allen sein teures Handy zeigt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_26",
+   "s": "Diese Frau glaubt an sich und an ihre Stärken.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_27",
+   "s": "Er will immer gewinnen und trainiert jeden Tag.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_28",
+   "s": "Mein Nachbar trägt älteren Leuten gern die Einkäufe.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_29",
+   "s": "Das tust du einem Menschen, dem du Geheimnisse erzählst.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_30",
+   "s": "Diese Person teilt nie und will alles für sich.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_31",
+   "s": "Herr Lenz hat einen sehr Schreibtisch: Alles liegt an seinem Platz.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_32",
+   "s": "Kinder sagen oft ganz , was sie über das Essen denken.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_33",
+   "s": "Wir hatten einen Morgen: kein Bus, kein Kaffee, kein Akku.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_34",
+   "s": "Unser Mathelehrer erklärt sogar schwere Aufgaben mit viel .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_35",
+   "s": "Mein Opa ist ein sehr Mensch: Was er verspricht, macht er auch.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_36",
+   "s": "Meine Tante ist total : Sie schläft im Urlaub auch gern im Zelt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_37",
+   "s": "Die zwei Brüder sind gleich : Keiner will zuerst „Entschuldigung“ sagen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_38",
+   "s": "Bei Problemen sich Herr Wolf immer auf seine Frau.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_39",
+   "s": "Mein Bruder hat einen großen Humor und lacht sogar über sich selbst.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_40",
+   "s": "Mein Cousin gibt ständig sein neues Handy an.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_41",
+   "s": "Wir haben zusammen schnell eine unkomplizierte Entscheidung genommen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_42",
+   "s": "Gestern haben wir mit den Nachbarn einen geselligen Abend geführt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_43",
+   "s": "Endlich hat meine Schwester ihr chaotisches Zimmer weggeräumt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de53_U7_part1_44",
+   "s": "Ehrlich sprechend finde ich die Idee nicht so gut.",
+   "src": "part1.html"
+  }
+ ]
+}
