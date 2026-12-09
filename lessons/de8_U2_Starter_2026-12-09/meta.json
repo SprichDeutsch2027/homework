@@ -123,5 +123,11 @@
  "part2": true,
  "part3": true,
  "drill": 3,
- "hw": "https://sprichdeutsch2027.github.io/homework/de8_U2_Starter_2026-12-09.html"
+ "hw": "https://sprichdeutsch2027.github.io/homework/de8_U2_Starter_2026-12-09.html",
+ "extra": [
+  {
+   "file": "extra1.html",
+   "title": "Farben & Dinge um mich herum · дополнительные упражнения"
+  }
+ ]
 }
