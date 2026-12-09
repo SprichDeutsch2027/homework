@@ -1,0 +1,118 @@
+{
+ "slug": "de9_U7_Starter_2026-12-09",
+ "date": "2026-12-09",
+ "date_h": "09.12.2026",
+ "id": "de9_U7",
+ "level": "Starter",
+ "title": "Monate, Jahreszeiten & Geburtstag · урок 7",
+ "stufe": "Starter",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "das Jahr",
+   "f": "die Jahre",
+   "tr": "год",
+   "ex": "Das Jahr ist neu.",
+   "ext": "Год новый.",
+   "k": "c"
+  },
+  {
+   "w": "der Monat",
+   "f": "die Monate",
+   "tr": "месяц",
+   "ex": "Der Monat ist schön.",
+   "ext": "Месяц хороший.",
+   "k": "c"
+  },
+  {
+   "w": "der Januar",
+   "tr": "январь",
+   "ex": "Im Januar ist es kalt.",
+   "ext": "В январе холодно.",
+   "k": "c"
+  },
+  {
+   "w": "der Mai",
+   "tr": "май",
+   "ex": "Im Mai ist es warm.",
+   "ext": "В мае тепло.",
+   "k": "c"
+  },
+  {
+   "w": "der Geburtstag",
+   "f": "die Geburtstage",
+   "tr": "день рождения",
+   "ex": "Heute ist mein Geburtstag.",
+   "ext": "Сегодня мой день рождения.",
+   "k": "c"
+  },
+  {
+   "w": "gratulieren",
+   "f": "er gratuliert",
+   "tr": "поздравлять",
+   "ex": "Ich gratuliere, Lena!",
+   "ext": "Поздравляю, Лена!",
+   "k": "c"
+  },
+  {
+   "w": "der Frühling",
+   "tr": "весна",
+   "ex": "Im Frühling bin ich müde.",
+   "ext": "Весной я устаю.",
+   "k": "c"
+  },
+  {
+   "w": "der Sommer",
+   "tr": "лето",
+   "ex": "Im Sommer arbeite ich.",
+   "ext": "Летом я работаю.",
+   "k": "c"
+  },
+  {
+   "w": "der Herbst",
+   "tr": "осень",
+   "ex": "Der Herbst ist schön.",
+   "ext": "Осень красивая.",
+   "k": "c"
+  },
+  {
+   "w": "der Winter",
+   "tr": "зима",
+   "ex": "Im Winter trinke ich Tee.",
+   "ext": "Зимой я пью чай.",
+   "k": "c"
+  },
+  {
+   "w": "das Ende",
+   "tr": "конец",
+   "ex": "Ende Mai habe ich Zeit.",
+   "ext": "В конце мая у меня есть время.",
+   "k": "s"
+  },
+  {
+   "w": "der Juli",
+   "tr": "июль",
+   "ex": "Im Juli ist es warm.",
+   "ext": "В июле тепло.",
+   "k": "s"
+  },
+  {
+   "w": "der Feiertag",
+   "f": "die Feiertage",
+   "tr": "праздничный день, выходной",
+   "ex": "Heute ist ein Feiertag.",
+   "ext": "Сегодня праздничный день.",
+   "k": "s"
+  },
+  {
+   "w": "der Dezember",
+   "tr": "декабрь",
+   "ex": "Im Dezember ist es kalt.",
+   "ext": "В декабре холодно.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
