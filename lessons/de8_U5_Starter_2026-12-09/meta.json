@@ -103,10 +103,11 @@
    "k": "s"
   },
   {
-   "w": "grün",
-   "tr": "зелёный",
-   "ex": "Die Tasche ist grün.",
-   "ext": "Сумка зелёная.",
+   "w": "der Rucksack",
+   "f": "die Rucksäcke",
+   "tr": "рюкзак",
+   "ex": "Mein Rucksack ist groß.",
+   "ext": "Мой рюкзак большой.",
    "k": "s"
   },
   {
@@ -118,5 +119,6 @@
   }
  ],
  "check": true,
- "nparts": 2
+ "nparts": 2,
+ "part2": true
 }
