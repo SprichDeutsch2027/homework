@@ -1,0 +1,95 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de9_U7_part1_part2_part3_0",
+   "s": "Trinkst du jetzt oft Tee?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de9_U7_part1_part2_part3_1",
+   "s": "Lernst du gern Deutsch?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de9_U7_part1_part2_part3_2",
+   "s": "Arbeitest du jetzt viel?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de9_U7_part1_part2_part3_3",
+   "s": "Kaufst du oft Schokolade?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de9_U7_part1_part2_part3_4",
+   "s": "Herzlichen Glückwunsch, Herr Weber!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de9_U7_part1_part2_part3_5",
+   "s": "Jetzt bin ich fünfundfünfzig.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de9_U7_part1_part2_part3_6",
+   "s": "Ich bin alt!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de9_U7_part1_part2_part3_7",
+   "s": "Kommen Sie, wir trinken Tee!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de9_U7_part1_part2_part3_8",
+   "s": "Was machst du im Januar?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de9_U7_part1_part2_part3_9",
+   "s": "Wer hat im Frühling Geburtstag?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de9_U7_part1_part2_part3_10",
+   "s": "Wo bist du im Sommer?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de9_U7_part1_part2_part3_11",
+   "s": "Hast du im Herbst Zeit?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de9_U7_part1_part2_part3_12",
+   "s": "Wann hast du Geburtstag?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de9_U7_part1_part2_part3_13",
+   "s": "Ihr Geburtsdatum, bitte.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de9_U7_part1_part2_part3_14",
+   "s": "Ist der Kalender gut?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de9_U7_part1_part2_part3_15",
+   "s": "Nehmen Sie den hier.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de9_U7_part1_part2_part3_16",
+   "s": "Im Dezember gibt es neue Kalender.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de9_U7_part1_part2_part3_17",
+   "s": "Heute arbeite ich.",
+   "src": "part3.html"
+  }
+ ]
+}
