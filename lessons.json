@@ -1,5 +1,16 @@
 [
 {
+"slug": "de85_U8_A2_2026-12-10",
+"title": "Ferienwohnung & Camping · урок 8",
+"stufe": "A2",
+"level": "A2",
+"date": "2026-12-10",
+"date_h": "10.12.2026",
+"lang": "uk",
+"part1": true,
+"part2": true
+},
+{
 "slug": "de93_U11_A2_2026-12-10",
 "title": "Wochenmarkt & Bio · урок 11",
 "stufe": "A2",
@@ -22,16 +33,6 @@
 "part1": true,
 "part2": true,
 "part3": true
-},
-{
-"slug": "de85_U8_A2_2026-12-10",
-"title": "Ferienwohnung & Camping · урок 8",
-"stufe": "A2",
-"level": "A2",
-"date": "2026-12-10",
-"date_h": "10.12.2026",
-"lang": "uk",
-"part1": true
 },
 {
 "slug": "epd0_B2_2026-12-10",
