@@ -1,0 +1,190 @@
+{
+ "slug": "de28_U11_A1_2026-12-10",
+ "date": "2026-12-10",
+ "date_h": "10.12.2026",
+ "id": "de28_U11",
+ "level": "A1",
+ "title": "Haustiere · урок 11",
+ "stufe": "A1",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "die Katze",
+   "f": "die Katzen",
+   "tr": "кошка, кот",
+   "ex": "Die Katze sitzt am Fenster.",
+   "ext": "Кошка сидит у окна.",
+   "k": "c"
+  },
+  {
+   "w": "der Napf",
+   "f": "die Näpfe",
+   "tr": "миска (для животного)",
+   "ex": "Der Napf ist leer.",
+   "ext": "Миска пустая.",
+   "k": "c"
+  },
+  {
+   "w": "streicheln",
+   "tr": "гладить",
+   "ex": "Ich streichle den Hund.",
+   "ext": "Я глажу собаку.",
+   "k": "c"
+  },
+  {
+   "w": "der Fisch",
+   "f": "die Fische",
+   "tr": "рыба, рыбка",
+   "ex": "Der Fisch ist orange.",
+   "ext": "Рыбка оранжевая.",
+   "k": "c"
+  },
+  {
+   "w": "das Katzenklo",
+   "f": "die Katzenklos",
+   "tr": "кошачий туалет, лоток",
+   "ex": "Das Katzenklo steht im Bad.",
+   "ext": "Лоток стоит в ванной.",
+   "k": "c"
+  },
+  {
+   "w": "der Garten",
+   "f": "die Gärten",
+   "tr": "сад",
+   "ex": "Oma ist im Garten.",
+   "ext": "Бабушка в саду.",
+   "k": "c"
+  },
+  {
+   "w": "der Hamster",
+   "f": "die Hamster",
+   "tr": "хомяк",
+   "ex": "Der Hamster ist klein.",
+   "ext": "Хомяк маленький.",
+   "k": "c"
+  },
+  {
+   "w": "lieb",
+   "tr": "добрый, милый, ласковый",
+   "ex": "Unser Hund ist lieb.",
+   "ext": "Наша собака добрая.",
+   "k": "c"
+  },
+  {
+   "w": "das Wasser",
+   "tr": "вода",
+   "ex": "Der Hund trinkt Wasser.",
+   "ext": "Собака пьёт воду.",
+   "k": "c"
+  },
+  {
+   "w": "die Leine",
+   "f": "die Leinen",
+   "tr": "поводок",
+   "ex": "Wo ist die Leine?",
+   "ext": "Где поводок?",
+   "k": "c"
+  },
+  {
+   "w": "spielen (mit + Dat.)",
+   "tr": "играть (с кем-то, чем-то)",
+   "ex": "Ich spiele mit der Katze.",
+   "ext": "Я играю с кошкой.",
+   "k": "c"
+  },
+  {
+   "w": "das Futter",
+   "tr": "корм",
+   "ex": "Das Futter ist im Schrank.",
+   "ext": "Корм в шкафу.",
+   "k": "c"
+  },
+  {
+   "w": "schlafen (schläft)",
+   "f": "hat geschlafen",
+   "tr": "спать",
+   "ex": "Die Katze schläft viel.",
+   "ext": "Кошка много спит.",
+   "k": "c"
+  },
+  {
+   "w": "der Hund",
+   "f": "die Hunde",
+   "tr": "собака, пёс",
+   "ex": "Mein Hund heißt Rex.",
+   "ext": "Мою собаку зовут Рекс.",
+   "k": "c"
+  },
+  {
+   "w": "Gassi gehen",
+   "f": "ist Gassi gegangen",
+   "tr": "гулять с собакой",
+   "ex": "Ich gehe jetzt Gassi.",
+   "ext": "Я сейчас иду гулять с собакой.",
+   "k": "c"
+  },
+  {
+   "w": "der Käfig",
+   "f": "die Käfige",
+   "tr": "клетка",
+   "ex": "Der Käfig ist sauber.",
+   "ext": "Клетка чистая.",
+   "k": "s"
+  },
+  {
+   "w": "der Vogel",
+   "f": "die Vögel",
+   "tr": "птица",
+   "ex": "Der Vogel singt.",
+   "ext": "Птица поёт.",
+   "k": "s"
+  },
+  {
+   "w": "das Kaninchen",
+   "f": "die Kaninchen",
+   "tr": "кролик",
+   "ex": "Das Kaninchen ist weiß.",
+   "ext": "Кролик белый.",
+   "k": "s"
+  },
+  {
+   "w": "das Aquarium",
+   "f": "die Aquarien",
+   "tr": "аквариум",
+   "ex": "Das Aquarium ist groß.",
+   "ext": "Аквариум большой.",
+   "k": "s"
+  },
+  {
+   "w": "miauen",
+   "tr": "мяукать",
+   "ex": "Die Katze miaut.",
+   "ext": "Кошка мяукает.",
+   "k": "s"
+  },
+  {
+   "w": "bellen",
+   "tr": "лаять",
+   "ex": "Der Hund bellt laut.",
+   "ext": "Собака громко лает.",
+   "k": "s"
+  },
+  {
+   "w": "kratzen",
+   "tr": "царапать(ся)",
+   "ex": "Die Katze kratzt am Sofa.",
+   "ext": "Кошка царапает диван.",
+   "k": "s"
+  },
+  {
+   "w": "süß",
+   "tr": "милый, сладкий",
+   "ex": "Der Hamster ist so süß!",
+   "ext": "Хомяк такой милый!",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
