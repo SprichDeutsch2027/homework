@@ -1,5 +1,18 @@
 [
 {
+"slug": "de28_U11_A1_2026-12-10",
+"title": "Haustiere · урок 11",
+"stufe": "A1",
+"level": "A1",
+"date": "2026-12-10",
+"date_h": "10.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/de28_U11_A1_2026-12-10.html"
+},
+{
 "slug": "de85_U8_A2_2026-12-10",
 "title": "Ferienwohnung & Camping · урок 8",
 "stufe": "A2",
@@ -37,18 +50,6 @@
 "part2": true,
 "part3": true,
 "hw": "https://sprichdeutsch2027.github.io/homework/de93_U11_A2_2026-12-10.html"
-},
-{
-"slug": "de28_U11_A1_2026-12-10",
-"title": "Haustiere · урок 11",
-"stufe": "A1",
-"level": "A1",
-"date": "2026-12-10",
-"date_h": "10.12.2026",
-"lang": "ru",
-"part1": true,
-"part2": true,
-"part3": true
 },
 {
 "slug": "a2_2_A2_2026-12-10",
