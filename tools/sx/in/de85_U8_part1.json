@@ -1,0 +1,205 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de85_U8_part1_0",
+   "s": "Packst du deinen Koffer immer selbst?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_1",
+   "s": "Fährst du gern lange mit dem Zug?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_2",
+   "s": "Schläfst du gut in einem fremden Bett?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_3",
+   "s": "Wie oft bist du im Wald?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_4",
+   "s": "Schwimmst du lieber im See oder im Schwimmbad?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_5",
+   "s": "Machst du gern Fotos mit dem Handy?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_6",
+   "s": "Ein Wochenende weg von zu Hause: Was ist für dich am wichtigsten?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_7",
+   "s": "Sie tippt den Code ein, aber der Kasten ist leer.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_8",
+   "s": "Da kommt eine alte Frau aus dem Garten.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_9",
+   "s": "Ach, den Schlüssel habe ich unter den Blumentopf gelegt, — sagt sie. — Der Kasten ist mir zu modern.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_10",
+   "s": "Aber zuerst brauche ich noch Ihr Formular.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_11",
+   "s": "Lena stellt den Koffer in den Flur.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_12",
+   "s": "Dann füllt sie das Formular aus: Name, Adresse und Ankunftszeit.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_13",
+   "s": "Nur ich, — antwortet Lena.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_14",
+   "s": "Ganz unten gibt es noch eine Regel: „Sonntag um drei: Kuchen bei Erna.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_15",
+   "s": "Das ist meine Lieblingsregel, — lacht Lena.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_16",
+   "s": "Damit siehst du nachts den Weg.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_17",
+   "s": "Ein kleines Haus auf Rädern hinter dem Auto.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_18",
+   "s": "Er gibt dir den Schlüssel und bekommt Geld.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_19",
+   "s": "Ein Stück Wiese mit Nummer für dein Zelt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_20",
+   "s": "Am letzten Tag machst du das Zelt klein.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_21",
+   "s": "Mit einem Code machst du ihn auf.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_22",
+   "s": "Wohnung, Zimmer oder Zelt: Hier schläfst du unterwegs.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_23",
+   "s": "Hier steckst du das Kabel vom Wohnwagen rein.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_24",
+   "s": "Die Jungs haben ihre im Regen abgebaut.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_25",
+   "s": "Mein Vater hat das Zelt ganz allein .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_26",
+   "s": "Die Studenten haben im Auto , weil alles voll war.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_27",
+   "s": "In der Nähe vom See gibt es zwei große .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_28",
+   "s": "Familie Berger sucht eine mit zwei Schlafzimmern.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_29",
+   "s": "Hast du die schon gelesen?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_30",
+   "s": "Rauchen ist hier verboten.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_31",
+   "s": "Am Abend bringt Papa den zur Tonne.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_32",
+   "s": "Die Gäste putzen nicht selbst, die macht die Vermieterin.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_33",
+   "s": "Wir leben drei Nächte in einer kleinen Ferienwohnung am See.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_34",
+   "s": "Nach dem Frühstück wirft mein Bruder den Müll aus.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_35",
+   "s": "Meine Eltern haben einen Stellplatz mit Stromanschluss bestellt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_36",
+   "s": "Es ist dunkel.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_37",
+   "s": "Kannst du die Taschenlampe anzünden?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_38",
+   "s": "Alle Gäste müssen die Hausregeln halten.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U8_part1_39",
+   "s": "Ich rufe morgen früh dem Vermieter an.",
+   "src": "part1.html"
+  }
+ ]
+}
