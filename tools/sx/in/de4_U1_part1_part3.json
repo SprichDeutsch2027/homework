@@ -1,0 +1,200 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de4_U1_part1_part3_0",
+   "s": "Ist dein Handy neu?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_1",
+   "s": "Bist du oft im Bus?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_2",
+   "s": "Ist deine Wohnung groß?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_3",
+   "s": "Hast du ein Haustier?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_4",
+   "s": "Ein Laptop: Was ist wichtig?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_5",
+   "s": "Sabine ist in der Stadt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_6",
+   "s": "Leonie hat dort ein Handy.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_7",
+   "s": "Was kostet das?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_8",
+   "s": "Das ist viel!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_9",
+   "s": "Jetzt hat sie ein Handy.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_10",
+   "s": "Das kostet sehr viel.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_11",
+   "s": "Es hat 365 Tage.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_12",
+   "s": "Hundert sind ein Euro.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_13",
+   "s": "Das Brot ist heute .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_14",
+   "s": "Der ist okay.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_15",
+   "s": "Das Wasser neunzig Cent.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_16",
+   "s": "Das Kind bis zwanzig.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_17",
+   "s": "Wie viel Jahre hast du?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_18",
+   "s": "Oh, der Preis ist sehr teuer.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_19",
+   "s": "Oh, das Geld ist in Hause!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_20",
+   "s": "Im Magazin ist Brot billig.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_21",
+   "s": "Herr Weber: Ich bin neu hier.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_22",
+   "s": "Was ist gut?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_23",
+   "s": "Herr Weber: Okay.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_24",
+   "s": "Herr Weber: Super!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_25",
+   "s": "Ist das Wasser kostenlos?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_26",
+   "s": "Herr Weber: Ja, sehr.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_27",
+   "s": "Und ich habe Hunger.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_28",
+   "s": "Der Automat nimmt nur Münzen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_29",
+   "s": "Opa ist neunzig.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_30",
+   "s": "Er ist oft zu Hause.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_31",
+   "s": "Das Hotel: fast hundert Euro!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_32",
+   "s": "Dein Kollege hat wenig Zeit.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_33",
+   "s": "Er arbeitet viel.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_34",
+   "s": "Sind Cent für dich wichtig?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_35",
+   "s": "Wer zählt zu Hause Geld?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_36",
+   "s": "Was ist für dich teuer?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_37",
+   "s": "Wo kaufst du billig?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de4_U1_part1_part3_38",
+   "s": "Second-Hand kaufen ist gut.",
+   "src": "part3.html"
+  }
+ ]
+}

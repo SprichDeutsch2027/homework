@@ -1,0 +1,45 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de4_U1_part2_0",
+   "s": "Ich habe Hunger.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de4_U1_part2_1",
+   "s": "Er hat Fieber.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de4_U1_part2_2",
+   "s": "Ein Brot und Wasser.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de4_U1_part2_3",
+   "s": "Ja, kein Problem.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de4_U1_part2_4",
+   "s": "Nein, es hat Hunger.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de4_U1_part2_5",
+   "s": "Tim und Ole sind in der Stadt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de4_U1_part2_6",
+   "s": "Das Brot kostet vier Euro.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de4_U1_part2_7",
+   "s": "Der Preis ist Euro.",
+   "src": "part2.html"
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de4_U1_part1_0",
+   "s": "Ist dein Handy neu?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_1",
+   "s": "Bist du oft im Bus?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_2",
+   "s": "Ist deine Wohnung groß?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_3",
+   "s": "Hast du Kinder?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_4",
+   "s": "Ein Laptop: Was ist wichtig?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_5",
+   "s": "Sabine ist in der Stadt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_6",
+   "s": "Leonie hat dort ein Handy.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_7",
+   "s": "Was kostet das?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_8",
+   "s": "Das ist viel!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_9",
+   "s": "Jetzt hat sie ein Handy.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_10",
+   "s": "Das kostet sehr viel.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_11",
+   "s": "Es hat 365 Tage.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_12",
+   "s": "Hundert sind ein Euro.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_13",
+   "s": "Das Brot ist heute .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_14",
+   "s": "Der ist okay.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_15",
+   "s": "Das Wasser neunzig Cent.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_16",
+   "s": "Das Kind bis zwanzig.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_17",
+   "s": "Wie viel Jahre hast du?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_18",
+   "s": "Oh, der Preis ist sehr teuer.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_19",
+   "s": "Oh, das Geld ist in Hause!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de4_U1_part1_20",
+   "s": "Im Magazin ist Brot billig.",
+   "src": "part1.html"
+  }
+ ]
+}
