@@ -9,5 +9,113 @@
  "lang": "uk",
  "part1": true,
  "check": true,
- "nparts": 2
+ "nparts": 2,
+ "words": [
+  {
+   "w": "die Zahl",
+   "f": "die Zahlen",
+   "tr": "число",
+   "ex": "Die Zahl ist groß.",
+   "ext": "Число велике.",
+   "k": "c"
+  },
+  {
+   "w": "der Euro",
+   "f": "die Euro (після числа: zehn Euro)",
+   "tr": "євро",
+   "ex": "Ich habe zehn Euro.",
+   "ext": "У мене є десять євро.",
+   "k": "c"
+  },
+  {
+   "w": "der Cent",
+   "f": "die Cent",
+   "tr": "цент",
+   "ex": "Das kostet fünfzig Cent.",
+   "ext": "Це коштує п'ятдесят центів.",
+   "k": "c"
+  },
+  {
+   "w": "der Preis",
+   "f": "die Preise",
+   "tr": "ціна",
+   "ex": "Der Preis ist gut.",
+   "ext": "Ціна хороша.",
+   "k": "c"
+  },
+  {
+   "w": "das Jahr",
+   "f": "die Jahre",
+   "tr": "рік",
+   "ex": "Ich bin 29 Jahre alt.",
+   "ext": "Мені 29 років.",
+   "k": "c"
+  },
+  {
+   "w": "kosten",
+   "f": "er kostet",
+   "tr": "коштувати",
+   "ex": "Was kostet das?",
+   "ext": "Скільки це коштує?",
+   "k": "c"
+  },
+  {
+   "w": "zählen",
+   "f": "er zählt",
+   "tr": "рахувати",
+   "ex": "Das Kind zählt Geld.",
+   "ext": "Дитина рахує гроші.",
+   "k": "c"
+  },
+  {
+   "w": "teuer",
+   "tr": "дорогий",
+   "ex": "Das Hotel ist teuer.",
+   "ext": "Готель дорогий.",
+   "k": "c"
+  },
+  {
+   "w": "billig",
+   "tr": "дешевий",
+   "ex": "Das Brot ist billig.",
+   "ext": "Хліб дешевий.",
+   "k": "c"
+  },
+  {
+   "w": "das Geld (тільки однина)",
+   "tr": "гроші",
+   "ex": "Hast du Geld?",
+   "ext": "У тебе є гроші?",
+   "k": "c"
+  },
+  {
+   "w": "fast",
+   "tr": "майже",
+   "ex": "Ich bin fast dreißig.",
+   "ext": "Мені майже тридцять.",
+   "k": "s"
+  },
+  {
+   "w": "das Angebot",
+   "f": "die Angebote",
+   "tr": "акція, вигідна пропозиція",
+   "ex": "Wir haben ein Angebot.",
+   "ext": "У нас є акція.",
+   "k": "s"
+  },
+  {
+   "w": "kostenlos",
+   "tr": "безкоштовний",
+   "ex": "Das Wasser ist kostenlos.",
+   "ext": "Вода безкоштовна.",
+   "k": "s"
+  },
+  {
+   "w": "wenig",
+   "tr": "мало",
+   "ex": "Ich habe wenig Zeit.",
+   "ext": "У мене мало часу.",
+   "k": "s"
+  }
+ ]
 }
