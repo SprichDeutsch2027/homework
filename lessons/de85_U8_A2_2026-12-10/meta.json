@@ -195,5 +195,11 @@
  "nparts": 3,
  "part2": true,
  "part3": true,
- "hw": "https://sprichdeutsch2027.github.io/homework/de85_U8_A2_2026-12-10.html"
+ "hw": "https://sprichdeutsch2027.github.io/homework/de85_U8_A2_2026-12-10.html",
+ "extra": [
+  {
+   "file": "extra1.html",
+   "title": "Ferienwohnung & Camping · додаткові вправи"
+  }
+ ]
 }
