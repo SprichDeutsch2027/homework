@@ -1,0 +1,191 @@
+{
+ "slug": "de27_U6_B1_2026-12-10",
+ "date": "2026-12-10",
+ "date_h": "10.12.2026",
+ "id": "de27_U6",
+ "level": "B1",
+ "title": "Feierabend & Entspannung · урок 6",
+ "stufe": "B1",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "die Badewanne",
+   "f": "die Badewannen",
+   "tr": "ванна",
+   "ex": "Abends liege ich gern in der Badewanne.",
+   "ext": "Вечером я люблю полежать в ванне.",
+   "k": "c"
+  },
+  {
+   "w": "sich zurücklehnen",
+   "f": "hat sich zurückgelehnt",
+   "tr": "откинуться назад",
+   "ex": "Ich lehne mich im Stuhl zurück.",
+   "ext": "Я откидываюсь на спинку стула.",
+   "k": "c"
+  },
+  {
+   "w": "das Diensthandy",
+   "f": "die Diensthandys",
+   "tr": "рабочий (служебный) телефон",
+   "ex": "Mein Diensthandy ist nach sechs aus.",
+   "ext": "После шести мой рабочий телефон выключен.",
+   "k": "c"
+  },
+  {
+   "w": "gemütlich",
+   "tr": "уютный",
+   "ex": "Unser Wohnzimmer ist sehr gemütlich.",
+   "ext": "Наша гостиная очень уютная.",
+   "k": "c"
+  },
+  {
+   "w": "genießen",
+   "f": "hat genossen",
+   "tr": "наслаждаться (чем-то)",
+   "ex": "Ich genieße den freien Abend.",
+   "ext": "Я наслаждаюсь свободным вечером.",
+   "k": "c"
+  },
+  {
+   "w": "die Folge",
+   "f": "die Folgen",
+   "tr": "серия, эпизод",
+   "ex": "Heute sehe ich nur eine Folge.",
+   "ext": "Сегодня я посмотрю только одну серию.",
+   "k": "c"
+  },
+  {
+   "w": "die Stille",
+   "tr": "тишина",
+   "ex": "Ich mag die Stille am Abend.",
+   "ext": "Я люблю тишину вечером.",
+   "k": "c"
+  },
+  {
+   "w": "das Feierabendbier",
+   "f": "die Feierabendbiere",
+   "tr": "пиво после работы",
+   "ex": "Wir trinken ein Feierabendbier.",
+   "ext": "Мы пьём пиво после работы.",
+   "k": "c"
+  },
+  {
+   "w": "erschöpft",
+   "tr": "измотанный, без сил",
+   "ex": "Nach der Schicht bin ich erschöpft.",
+   "ext": "После смены я без сил.",
+   "k": "c"
+  },
+  {
+   "w": "die Füße hochlegen",
+   "f": "hat die Füße hochgelegt",
+   "tr": "положить ноги повыше, задрать ноги",
+   "ex": "Zu Hause lege ich die Füße hoch.",
+   "ext": "Дома я кладу ноги повыше.",
+   "k": "c"
+  },
+  {
+   "w": "das Nickerchen",
+   "f": "die Nickerchen",
+   "tr": "короткий сон, «вздремнуть»",
+   "ex": "Opa macht ein Nickerchen.",
+   "ext": "Дедушка немного дремлет.",
+   "k": "c"
+  },
+  {
+   "w": "die Serie",
+   "f": "die Serien",
+   "tr": "сериал",
+   "ex": "Wir sehen eine neue Serie.",
+   "ext": "Мы смотрим новый сериал.",
+   "k": "c"
+  },
+  {
+   "w": "runterkommen",
+   "f": "ist runtergekommen",
+   "tr": "успокоиться, прийти в себя",
+   "ex": "Nach der Arbeit komme ich langsam runter.",
+   "ext": "После работы я постепенно прихожу в себя.",
+   "k": "c"
+  },
+  {
+   "w": "die Decke",
+   "f": "die Decken",
+   "tr": "плед, одеяло",
+   "ex": "Die Decke ist schön warm.",
+   "ext": "Плед очень тёплый.",
+   "k": "c"
+  },
+  {
+   "w": "sich erholen (von + Dat.)",
+   "f": "hat sich erholt",
+   "tr": "отдохнуть, восстановиться",
+   "ex": "Im Urlaub erhole ich mich gut.",
+   "ext": "В отпуске я хорошо отдыхаю.",
+   "k": "c"
+  },
+  {
+   "w": "der Ausgleich",
+   "tr": "противовес, компенсация (отдых от чего-то)",
+   "ex": "Sport ist mein Ausgleich.",
+   "ext": "Спорт — моя отдушина.",
+   "k": "s"
+  },
+  {
+   "w": "wohlverdient",
+   "tr": "заслуженный",
+   "ex": "Das ist eine wohlverdiente Pause.",
+   "ext": "Это заслуженный перерыв.",
+   "k": "s"
+  },
+  {
+   "w": "einnicken",
+   "f": "ist eingenickt",
+   "tr": "задремать",
+   "ex": "Ich nicke oft auf dem Sofa ein.",
+   "ext": "Я часто задрёмываю на диване.",
+   "k": "s"
+  },
+  {
+   "w": "der Feierabendverkehr",
+   "tr": "вечерние пробки (час пик после работы)",
+   "ex": "Im Feierabendverkehr steht der Bus.",
+   "ext": "В час пик автобус стоит.",
+   "k": "s"
+  },
+  {
+   "w": "den Tag ausklingen lassen",
+   "tr": "спокойно завершить день",
+   "ex": "Wir lassen den Tag auf dem Balkon ausklingen.",
+   "ext": "Мы спокойно завершаем день на балконе.",
+   "k": "s"
+  },
+  {
+   "w": "die Seele baumeln lassen",
+   "tr": "расслабиться, отдыхать душой",
+   "ex": "In der Sauna lasse ich die Seele baumeln.",
+   "ext": "В сауне я отдыхаю душой.",
+   "k": "s"
+  },
+  {
+   "w": "sich hinlegen",
+   "f": "hat sich hingelegt",
+   "tr": "прилечь",
+   "ex": "Ich lege mich kurz hin.",
+   "ext": "Я ненадолго прилягу.",
+   "k": "s"
+  },
+  {
+   "w": "die Jogginghose",
+   "f": "die Jogginghosen",
+   "tr": "спортивные штаны",
+   "ex": "Zu Hause trage ich eine Jogginghose.",
+   "ext": "Дома я ношу спортивные штаны.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
