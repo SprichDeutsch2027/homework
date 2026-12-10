@@ -1,0 +1,196 @@
+{
+ "slug": "de85_U8_A2_2026-12-10",
+ "date": "2026-12-10",
+ "date_h": "10.12.2026",
+ "id": "de85_U8",
+ "level": "A2",
+ "title": "Ferienwohnung & Camping · урок 8",
+ "stufe": "A2",
+ "lang": "uk",
+ "part1": true,
+ "words": [
+  {
+   "w": "die Ferienwohnung",
+   "f": "die Ferienwohnungen",
+   "tr": "квартира для відпочинку (подобово)",
+   "ex": "Die Ferienwohnung hat zwei Zimmer.",
+   "ext": "Квартира для відпочинку має дві кімнати.",
+   "k": "c"
+  },
+  {
+   "w": "der Schlüsselkasten",
+   "f": "die Schlüsselkästen",
+   "tr": "скринька (сейф) для ключів із кодом",
+   "ex": "Der Schlüssel ist im Schlüsselkasten.",
+   "ext": "Ключ у скриньці для ключів.",
+   "k": "c"
+  },
+  {
+   "w": "der Vermieter",
+   "f": "die Vermieter (die Vermieterin)",
+   "tr": "орендодавець, власник житла",
+   "ex": "Der Vermieter wohnt im Haus.",
+   "ext": "Орендодавець живе в будинку.",
+   "k": "c"
+  },
+  {
+   "w": "die Hausregeln (nur Plural)",
+   "tr": "правила будинку",
+   "ex": "Die Hausregeln hängen in der Küche.",
+   "ext": "Правила будинку висять на кухні.",
+   "k": "c"
+  },
+  {
+   "w": "übernachten",
+   "f": "hat übernachtet",
+   "tr": "ночувати",
+   "ex": "Wir übernachten bei Freunden.",
+   "ext": "Ми ночуємо в друзів.",
+   "k": "c"
+  },
+  {
+   "w": "die Endreinigung",
+   "f": "die Endreinigungen",
+   "tr": "прибирання після виїзду",
+   "ex": "Die Endreinigung kostet 40 Euro.",
+   "ext": "Прибирання після виїзду коштує 40 євро.",
+   "k": "c"
+  },
+  {
+   "w": "der Campingplatz",
+   "f": "die Campingplätze",
+   "tr": "кемпінг",
+   "ex": "Der Campingplatz liegt am See.",
+   "ext": "Кемпінг розташований біля озера.",
+   "k": "c"
+  },
+  {
+   "w": "der Stellplatz",
+   "f": "die Stellplätze",
+   "tr": "місце (на кемпінгу, для машини)",
+   "ex": "Unser Stellplatz hat die Nummer 12.",
+   "ext": "Наше місце має номер 12.",
+   "k": "c"
+  },
+  {
+   "w": "das Zelt",
+   "f": "die Zelte",
+   "tr": "намет",
+   "ex": "Das Zelt ist blau.",
+   "ext": "Намет синій.",
+   "k": "c"
+  },
+  {
+   "w": "aufbauen",
+   "f": "hat aufgebaut",
+   "tr": "ставити, розкладати (намет)",
+   "ex": "Wir bauen das Zelt auf.",
+   "ext": "Ми ставимо намет.",
+   "k": "c"
+  },
+  {
+   "w": "abbauen",
+   "f": "hat abgebaut",
+   "tr": "знімати, складати (намет)",
+   "ex": "Morgen bauen wir das Zelt ab.",
+   "ext": "Завтра ми складаємо намет.",
+   "k": "c"
+  },
+  {
+   "w": "der Wohnwagen",
+   "f": "die Wohnwagen",
+   "tr": "житловий причіп, кемпер",
+   "ex": "Der Wohnwagen steht am Wald.",
+   "ext": "Кемпер стоїть біля лісу.",
+   "k": "c"
+  },
+  {
+   "w": "die Taschenlampe",
+   "f": "die Taschenlampen",
+   "tr": "ліхтарик",
+   "ex": "Ich brauche eine Taschenlampe.",
+   "ext": "Мені потрібен ліхтарик.",
+   "k": "c"
+  },
+  {
+   "w": "der Müll (nur Singular)",
+   "tr": "сміття",
+   "ex": "Wo kommt der Müll hin?",
+   "ext": "Куди подіти сміття?",
+   "k": "c"
+  },
+  {
+   "w": "die Unterkunft",
+   "f": "die Unterkünfte",
+   "tr": "житло (на час поїздки), ночівля",
+   "ex": "Wir suchen eine Unterkunft.",
+   "ext": "Ми шукаємо житло.",
+   "k": "c"
+  },
+  {
+   "w": "der Stromanschluss",
+   "f": "die Stromanschlüsse",
+   "tr": "підключення до електрики, розетка",
+   "ex": "Hier gibt es einen Stromanschluss.",
+   "ext": "Тут є підключення до електрики.",
+   "k": "s"
+  },
+  {
+   "w": "die Wiese",
+   "f": "die Wiesen",
+   "tr": "луг, галявина",
+   "ex": "Das Zelt steht auf der Wiese.",
+   "ext": "Намет стоїть на галявині.",
+   "k": "s"
+  },
+  {
+   "w": "der Schlafsack",
+   "f": "die Schlafsäcke",
+   "tr": "спальник",
+   "ex": "Mein Schlafsack ist warm.",
+   "ext": "Мій спальник теплий.",
+   "k": "s"
+  },
+  {
+   "w": "der Grill",
+   "f": "die Grills",
+   "tr": "гриль, мангал",
+   "ex": "Der Grill steht im Garten.",
+   "ext": "Гриль стоїть у саду.",
+   "k": "s"
+  },
+  {
+   "w": "die Bettwäsche (nur Singular)",
+   "tr": "постільна білизна",
+   "ex": "Die Bettwäsche liegt im Schrank.",
+   "ext": "Постільна білизна лежить у шафі.",
+   "k": "s"
+  },
+  {
+   "w": "sich melden bei + Dat",
+   "f": "hat sich gemeldet",
+   "tr": "дати знати, зв'язатися з кимось",
+   "ex": "Bitte melden Sie sich bei mir.",
+   "ext": "Будь ласка, зв'яжіться зі мною.",
+   "k": "s"
+  },
+  {
+   "w": "die Rezeption",
+   "f": "die Rezeptionen",
+   "tr": "рецепція",
+   "ex": "Die Rezeption ist am Eingang.",
+   "ext": "Рецепція біля входу.",
+   "k": "s"
+  },
+  {
+   "w": "die Ankunftszeit",
+   "f": "die Ankunftszeiten",
+   "tr": "час прибуття",
+   "ex": "Wie ist Ihre Ankunftszeit?",
+   "ext": "Який у вас час прибуття?",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
