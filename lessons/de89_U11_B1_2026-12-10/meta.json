@@ -9,5 +9,183 @@
  "lang": "uk",
  "part1": true,
  "check": true,
- "nparts": 2
+ "nparts": 2,
+ "words": [
+  {
+   "w": "die Garderobe",
+   "f": "die Garderoben",
+   "tr": "гардероб",
+   "ex": "Die Jacken bleiben an der Garderobe.",
+   "ext": "Куртки залишаються в гардеробі.",
+   "k": "c"
+  },
+  {
+   "w": "die Bühne",
+   "f": "die Bühnen",
+   "tr": "сцена",
+   "ex": "Die Band steht schon auf der Bühne.",
+   "ext": "Гурт уже стоїть на сцені.",
+   "k": "c"
+  },
+  {
+   "w": "der Stehplatz",
+   "f": "die Stehplätze",
+   "tr": "стояче місце",
+   "ex": "Ich habe nur einen Stehplatz bekommen.",
+   "ext": "Я дістав тільки стояче місце.",
+   "k": "c"
+  },
+  {
+   "w": "sich anstellen",
+   "f": "hat sich angestellt",
+   "tr": "ставати в чергу",
+   "ex": "Wir stellen uns an der Kasse an.",
+   "ext": "Ми стаємо в чергу біля каси.",
+   "k": "c"
+  },
+  {
+   "w": "die Originalfassung",
+   "f": "die Originalfassungen",
+   "tr": "оригінальна версія (фільму)",
+   "ex": "Der Film läuft heute in der Originalfassung.",
+   "ext": "Сьогодні фільм іде в оригіналі.",
+   "k": "c"
+  },
+  {
+   "w": "der Rang",
+   "f": "die Ränge",
+   "tr": "ярус, балкон (у театрі)",
+   "ex": "Im Rang sind die Karten billiger.",
+   "ext": "На ярусі квитки дешевші.",
+   "k": "c"
+  },
+  {
+   "w": "auftreten",
+   "f": "ist aufgetreten",
+   "tr": "виступати",
+   "ex": "Morgen tritt meine Lieblingsband auf.",
+   "ext": "Завтра виступає мій улюблений гурт.",
+   "k": "c"
+  },
+  {
+   "w": "der Vorverkauf",
+   "tr": "попередній продаж квитків",
+   "ex": "Der Vorverkauf beginnt am Montag.",
+   "ext": "Попередній продаж починається в понеділок.",
+   "k": "c"
+  },
+  {
+   "w": "der Saal",
+   "f": "die Säle",
+   "tr": "зала",
+   "ex": "Der Saal ist heute ganz voll.",
+   "ext": "Сьогодні зала повна.",
+   "k": "c"
+  },
+  {
+   "w": "begeistert (von + Dat.)",
+   "tr": "захоплений, у захваті",
+   "ex": "Ich war von dem Film begeistert.",
+   "ext": "Я був у захваті від фільму.",
+   "k": "c"
+  },
+  {
+   "w": "die Abendkasse",
+   "f": "die Abendkassen",
+   "tr": "вечірня каса (у день вистави)",
+   "ex": "Es gibt noch Karten an der Abendkasse.",
+   "ext": "Ще є квитки у вечірній касі.",
+   "k": "c"
+  },
+  {
+   "w": "der Untertitel",
+   "f": "die Untertitel",
+   "tr": "субтитр",
+   "ex": "Ohne Untertitel verstehe ich wenig.",
+   "ext": "Без субтитрів я мало розумію.",
+   "k": "c"
+  },
+  {
+   "w": "das Parkett",
+   "tr": "партер",
+   "ex": "Wir sitzen im Parkett, in Reihe drei.",
+   "ext": "Ми сидимо в партері, у третьому ряду.",
+   "k": "c"
+  },
+  {
+   "w": "mitreißend",
+   "tr": "захопливий, запальний",
+   "ex": "Das Konzert war wirklich mitreißend.",
+   "ext": "Концерт був справді запальний.",
+   "k": "c"
+  },
+  {
+   "w": "die Vorstellung",
+   "f": "die Vorstellungen",
+   "tr": "вистава, сеанс",
+   "ex": "Die Vorstellung dauert zwei Stunden.",
+   "ext": "Вистава триває дві години.",
+   "k": "c"
+  },
+  {
+   "w": "synchronisiert",
+   "tr": "дубльований",
+   "ex": "Der Film ist leider synchronisiert.",
+   "ext": "Фільм, на жаль, дубльований.",
+   "k": "s"
+  },
+  {
+   "w": "der Einlass",
+   "tr": "вхід (пропуск глядачів)",
+   "ex": "Der Einlass beginnt eine Stunde vorher.",
+   "ext": "Вхід починається за годину.",
+   "k": "s"
+  },
+  {
+   "w": "die Zugabe",
+   "f": "die Zugaben",
+   "tr": "виконання на біс",
+   "ex": "Am Ende spielt die Band eine Zugabe.",
+   "ext": "Наприкінці гурт грає на біс.",
+   "k": "s"
+  },
+  {
+   "w": "die Leinwand",
+   "f": "die Leinwände",
+   "tr": "(кіно)екран",
+   "ex": "Die Leinwand in diesem Kino ist riesig.",
+   "ext": "Екран у цьому кінотеатрі величезний.",
+   "k": "s"
+  },
+  {
+   "w": "der Applaus",
+   "tr": "оплески",
+   "ex": "Nach dem Stück gab es viel Applaus.",
+   "ext": "Після вистави було багато оплесків.",
+   "k": "s"
+  },
+  {
+   "w": "die Premiere",
+   "f": "die Premieren",
+   "tr": "прем'єра",
+   "ex": "Zur Premiere kommen alle Schauspieler.",
+   "ext": "На прем'єру приходять усі актори.",
+   "k": "s"
+  },
+  {
+   "w": "ausverkauft",
+   "tr": "розпроданий",
+   "ex": "Das Konzert ist leider ausverkauft.",
+   "ext": "Концерт, на жаль, розпроданий.",
+   "k": "s"
+  },
+  {
+   "w": "die Reihe",
+   "f": "die Reihen",
+   "tr": "ряд",
+   "ex": "Wir sitzen in der ersten Reihe.",
+   "ext": "Ми сидимо в першому ряду.",
+   "k": "s"
+  }
+ ]
 }
