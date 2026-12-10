@@ -1,5 +1,16 @@
 [
 {
+"slug": "de27_U6_B1_2026-12-10",
+"title": "Feierabend & Entspannung · урок 6",
+"stufe": "B1",
+"level": "B1",
+"date": "2026-12-10",
+"date_h": "10.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true
+},
+{
 "slug": "a2_2_A2_2026-12-10",
 "title": "Tagesablauf & Freizeit · Goethe A2 · урок 2",
 "stufe": "Goethe A2 · S1",
@@ -12,16 +23,6 @@
 "part3": true,
 "hw": "https://sprichdeutsch2027.github.io/homework/a2_U2_hw_A2.html",
 "sec": "goethe"
-},
-{
-"slug": "de27_U6_B1_2026-12-10",
-"title": "Feierabend & Entspannung · урок 6",
-"stufe": "B1",
-"level": "B1",
-"date": "2026-12-10",
-"date_h": "10.12.2026",
-"lang": "ru",
-"part1": true
 },
 {
 "slug": "de28_U11_A1_2026-12-10",
