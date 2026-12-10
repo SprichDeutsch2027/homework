@@ -1,0 +1,85 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de27_U6_part2_0",
+   "s": "Der Flur ist zu dunkel.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de27_U6_part2_1",
+   "s": "Im Schlafzimmer ist es kalt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de27_U6_part2_2",
+   "s": "Mein Bruder ist beim Training.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de27_U6_part2_3",
+   "s": "Nein, heute nicht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de27_U6_part2_4",
+   "s": "Ich lese lieber ein Buch.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de27_U6_part2_5",
+   "s": "Ich packe schnell meine Tasche.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de27_U6_part2_6",
+   "s": "Meistens gegen sieben.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de27_U6_part2_7",
+   "s": "Bis zehn, manchmal sogar bis elf.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de27_U6_part2_8",
+   "s": "Weil ich abends endlich meine Ruhe will.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de27_U6_part2_9",
+   "s": "Zweimal pro Woche, meistens dienstags.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de27_U6_part2_10",
+   "s": "Danach sehe ich mir noch eine Folge an.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de27_U6_part2_11",
+   "s": "Gleich im Fitnessstudio.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de27_U6_part2_12",
+   "s": "Im Feierabendverkehr brauche ich fast eine Stunde und komme erschöpft nach Hause.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de27_U6_part2_13",
+   "s": "So lassen wir den Tag gemütlich ausklingen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de27_U6_part2_14",
+   "s": "Ich bin abends oft erschöpft.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de27_U6_part2_15",
+   "s": "Ich kann gut lesen.",
+   "src": "part2.html"
+  }
+ ]
+}
