@@ -120,5 +120,11 @@
  ],
  "part2": true,
  "part3": true,
- "hw": "https://sprichdeutsch2027.github.io/homework/de4_U1_Starter_2026-12-10.html"
+ "hw": "https://sprichdeutsch2027.github.io/homework/de4_U1_Starter_2026-12-10.html",
+ "extra": [
+  {
+   "file": "extra1.html",
+   "title": "Zahlen, Alter & Preise bis 100 · додаткові вправи"
+  }
+ ]
 }
