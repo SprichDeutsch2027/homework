@@ -1,0 +1,191 @@
+{
+ "slug": "de93_U11_A2_2026-12-10",
+ "date": "2026-12-10",
+ "date_h": "10.12.2026",
+ "id": "de93_U11",
+ "level": "A2",
+ "title": "Wochenmarkt & Bio · урок 11",
+ "stufe": "A2",
+ "lang": "uk",
+ "part1": true,
+ "words": [
+  {
+   "w": "der Wochenmarkt",
+   "f": "die Wochenmärkte",
+   "tr": "ринок (щотижневий)",
+   "ex": "Der Wochenmarkt ist jeden Samstag.",
+   "ext": "Ринок буває щосуботи.",
+   "k": "c"
+  },
+  {
+   "w": "der Stand",
+   "f": "die Stände",
+   "tr": "ларьок, прилавок",
+   "ex": "Der Stand hat frische Eier.",
+   "ext": "На прилавку свіжі яйця.",
+   "k": "c"
+  },
+  {
+   "w": "der Bauer",
+   "f": "die Bauern",
+   "tr": "фермер, селянин",
+   "ex": "Der Bauer verkauft Käse.",
+   "ext": "Фермер продає сир.",
+   "k": "c"
+  },
+  {
+   "w": "probieren",
+   "f": "hat probiert",
+   "tr": "куштувати",
+   "ex": "Darf ich das probieren?",
+   "ext": "Можна скуштувати?",
+   "k": "c"
+  },
+  {
+   "w": "frisch",
+   "tr": "свіжий",
+   "ex": "Das Brot ist ganz frisch.",
+   "ext": "Хліб зовсім свіжий.",
+   "k": "c"
+  },
+  {
+   "w": "selbst gemacht",
+   "tr": "домашній, зроблений власноруч",
+   "ex": "Die Marmelade ist selbst gemacht.",
+   "ext": "Варення домашнє.",
+   "k": "c"
+  },
+  {
+   "w": "saisonal",
+   "tr": "сезонний",
+   "ex": "Ich koche gern saisonal.",
+   "ext": "Я люблю готувати сезонне.",
+   "k": "c"
+  },
+  {
+   "w": "herkommen",
+   "f": "ist hergekommen",
+   "tr": "походити (звідки)",
+   "ex": "Wo kommt der Käse her?",
+   "ext": "Звідки цей сир?",
+   "k": "c"
+  },
+  {
+   "w": "anbauen",
+   "f": "hat angebaut",
+   "tr": "вирощувати",
+   "ex": "Wir bauen Kartoffeln an.",
+   "ext": "Ми вирощуємо картоплю.",
+   "k": "c"
+  },
+  {
+   "w": "abwiegen",
+   "f": "hat abgewogen",
+   "tr": "зважувати",
+   "ex": "Sie wiegt den Käse ab.",
+   "ext": "Вона зважує сир.",
+   "k": "c"
+  },
+  {
+   "w": "der Korb",
+   "f": "die Körbe",
+   "tr": "кошик",
+   "ex": "Mein Korb ist voll.",
+   "ext": "Мій кошик повний.",
+   "k": "c"
+  },
+  {
+   "w": "bar zahlen",
+   "f": "hat bar gezahlt",
+   "tr": "платити готівкою",
+   "ex": "Hier kann man nur bar zahlen.",
+   "ext": "Тут можна платити тільки готівкою.",
+   "k": "c"
+  },
+  {
+   "w": "der Bauernhof",
+   "f": "die Bauernhöfe",
+   "tr": "ферма",
+   "ex": "Die Eier sind vom Bauernhof.",
+   "ext": "Яйця з ферми.",
+   "k": "c"
+  },
+  {
+   "w": "regional",
+   "tr": "місцевий, з регіону",
+   "ex": "Ich kaufe gern regional.",
+   "ext": "Я люблю купувати місцеве.",
+   "k": "c"
+  },
+  {
+   "w": "der Honig (nur Singular)",
+   "tr": "мед",
+   "ex": "Der Honig ist sehr süß.",
+   "ext": "Мед дуже солодкий.",
+   "k": "c"
+  },
+  {
+   "w": "die Tüte",
+   "f": "die Tüten",
+   "tr": "пакет (у магазині)",
+   "ex": "Ich brauche keine Tüte.",
+   "ext": "Мені не потрібен пакет.",
+   "k": "s"
+  },
+  {
+   "w": "unverpackt",
+   "tr": "без упаковки",
+   "ex": "Hier kauft man Reis unverpackt.",
+   "ext": "Тут рис купують без упаковки.",
+   "k": "s"
+  },
+  {
+   "w": "lecker",
+   "tr": "смачний",
+   "ex": "Der Kuchen ist lecker.",
+   "ext": "Пиріг смачний.",
+   "k": "s"
+  },
+  {
+   "w": "bio",
+   "tr": "біо, органічний",
+   "ex": "Die Eier sind bio.",
+   "ext": "Яйця органічні.",
+   "k": "s"
+  },
+  {
+   "w": "unterstützen",
+   "f": "hat unterstützt",
+   "tr": "підтримувати",
+   "ex": "Ich unterstütze die Bauern.",
+   "ext": "Я підтримую фермерів.",
+   "k": "s"
+  },
+  {
+   "w": "verzichten auf + Akk.",
+   "f": "hat verzichtet",
+   "tr": "відмовлятися від",
+   "ex": "Ich verzichte auf Plastik.",
+   "ext": "Я відмовляюся від пластику.",
+   "k": "s"
+  },
+  {
+   "w": "mitbringen",
+   "f": "hat mitgebracht",
+   "tr": "приносити з собою",
+   "ex": "Bring bitte Brot mit!",
+   "ext": "Принеси, будь ласка, хліб!",
+   "k": "s"
+  },
+  {
+   "w": "das Angebot",
+   "f": "die Angebote",
+   "tr": "пропозиція, акція",
+   "ex": "Das Angebot ist gut.",
+   "ext": "Пропозиція хороша.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
