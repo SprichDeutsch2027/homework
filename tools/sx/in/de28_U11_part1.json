@@ -1,0 +1,195 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de28_U11_part1_0",
+   "s": "Was ist dein Lieblingstier?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_1",
+   "s": "Siehst du oft Tiervideos auf dem Handy?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_2",
+   "s": "Wie oft gehst du in den Zoo?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_3",
+   "s": "Haben deine Nachbarn Tiere?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_4",
+   "s": "Hast du Angst vor großen Hunden?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_5",
+   "s": "Darf man in deinem Haus Tiere haben?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_6",
+   "s": "Was ist für ein Tier zu Hause am wichtigsten?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_7",
+   "s": "Er heißt Bruno und ist noch sehr jung.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_8",
+   "s": "Vor dem Haus steht Frau Schmidt mit einer Einkaufstasche.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_9",
+   "s": "Oh, wer ist denn das?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_10",
+   "s": "Früher hatte ich Rex.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_11",
+   "s": "Jetzt habe ich kein Tier mehr.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_12",
+   "s": "Morgen habe ich eine Prüfung, und Bruno ist allein, — sagt Leonie.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_13",
+   "s": "Ich kann mit Bruno rausgehen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_14",
+   "s": "Das ist so nett!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_15",
+   "s": "Bei mir gibt es nur Kuchen!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_16",
+   "s": "Ein kleines Tier mit dicken Backen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_17",
+   "s": "Daraus trinkt der Hund zu Hause.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_18",
+   "s": "Es schwimmt und hat keine Beine.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_19",
+   "s": "Die Toilette für ein Tier im Haus.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_20",
+   "s": "Das machen Kinder gern mit einem Ball.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_21",
+   "s": "Dieses Tier fängt gern Mäuse.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_22",
+   "s": "Ohne das lebt kein Fisch.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_23",
+   "s": "Dieses Tier kann fliegen und singen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_24",
+   "s": "Gestern ist mein Onkel mit Bello zwei Stunden .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_25",
+   "s": "Mein kleiner Bruder die Katze von Frau Meier.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_26",
+   "s": "Im Park müssen Hunde an der laufen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_27",
+   "s": "Oma pflanzt im Tomaten und Salat.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_28",
+   "s": "Die von Familie Braun laufen jeden Tag zum See.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_29",
+   "s": "Das alte Pferd ist sehr zu Kindern.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_30",
+   "s": "Der Hund von Tim am liebsten auf dem Sofa.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_31",
+   "s": "Frau Klein kauft im Supermarkt für zwei Fische.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_32",
+   "s": "Ich gebe dem Hamster am Abend Essen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_33",
+   "s": "Bitte nimm den Hund auf die Leine!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_34",
+   "s": "Der Vogel sitzt den ganzen Tag in der Zelle.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_35",
+   "s": "Die Katze schläft gern auf der Sonne.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_36",
+   "s": "Die Kinder spielen im Garten in den Ball.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de28_U11_part1_37",
+   "s": "Mein Bruder nimmt den Hund auf die Hände.",
+   "src": "part1.html"
+  }
+ ]
+}
