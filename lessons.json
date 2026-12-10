@@ -1,5 +1,19 @@
 [
 {
+"slug": "a2_2_A2_2026-12-10",
+"title": "Tagesablauf & Freizeit · Goethe A2 · урок 2",
+"stufe": "Goethe A2 · S1",
+"level": "A2",
+"date": "2026-12-10",
+"date_h": "10.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/a2_U2_hw_A2.html",
+"sec": "goethe"
+},
+{
 "slug": "de28_U11_A1_2026-12-10",
 "title": "Haustiere · урок 11",
 "stufe": "A1",
@@ -50,19 +64,6 @@
 "part2": true,
 "part3": true,
 "hw": "https://sprichdeutsch2027.github.io/homework/de93_U11_A2_2026-12-10.html"
-},
-{
-"slug": "a2_2_A2_2026-12-10",
-"title": "Tagesablauf & Freizeit · Goethe A2 · урок 2",
-"stufe": "Goethe A2 · S1",
-"level": "A2",
-"date": "2026-12-10",
-"date_h": "10.12.2026",
-"lang": "ru",
-"part1": true,
-"part2": true,
-"part3": true,
-"sec": "goethe"
 },
 {
 "slug": "de4_U1_Starter_2026-12-10",
