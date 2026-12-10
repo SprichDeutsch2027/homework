@@ -1498,10 +1498,10 @@
   async function accSync() {                             // при загрузке страницы (не чаще раза в минуту): корзинка и уроки из облака
     const a = accGet(); if (!a) return;
     let t0 = 0; try { t0 = +sessionStorage.getItem("sd_acc_sync") || 0 } catch (e) { }
-    if (Date.now() - t0 < 60000) return;
+    if (Date.now() - t0 < 60000) { lpReady(); return }          // слито меньше минуты назад в этом сеансе
     try { sessionStorage.setItem("sd_acc_sync", String(Date.now())) } catch (e) { }
     const d = await accData(["basket", "lessons", "notes", "lx_sd_progress"]).catch(() => null); if (!d) return;
-    const lp = jparse(d.lx_sd_progress, null); if (lp) { const m = lpMerge(lpGet(), lp); LS("sd_lp", JSON.stringify(m)); if (JSON.stringify(m) !== JSON.stringify(lpMerge(lp, { L: {}, H: {} }))) accPut("lx_sd_progress", m) } else if (Object.keys(lpGet().L).length) accPut("lx_sd_progress", lpGet());
+    const lp = jparse(d.lx_sd_progress, null); if (lp) { const m = lpMerge(lpGet(), lp); LS("sd_lp", JSON.stringify(m)); const ch = JSON.stringify(m) !== JSON.stringify(lpMerge(lp, { L: {}, H: {} })); if (ch) accPut("lx_sd_progress", m); lpReady(ch) } else { const has = Object.keys(lpGet().L).length + Object.keys(lpGet().H).length; if (has) accPut("lx_sd_progress", lpGet()); lpReady(!!has) }
     const b = jparse(d.basket, null), l = jparse(d.lessons, null);
     if (b) jset("sd_saved", b);
     if (d.notes) ntSet(ntMerge(ntGet(), jparse(d.notes, null)));
@@ -2284,7 +2284,11 @@
      при каждом заходе на сайт (раз за сеанс) помощник напоминает и даёт ссылку на домашку. */
   const lpGet = () => { const o = jparse(LS("sd_lp"), null) || {}; return { L: o.L || {}, H: o.H || {} } };
   let lpPutT = 0;
-  const lpSet = (o, cloud) => { LS("sd_lp", JSON.stringify(o)); if (accGet() && (cloud || Date.now() - lpPutT > 60000)) { lpPutT = Date.now(); accPut("lx_sd_progress", o) } };
+  /* в облако — только после того, как на этой странице слили облачную копию (accSync → lpReady): иначе новое устройство затёрло бы прогресс с других устройств (10.12) */
+  let lpPulled = false, lpDirty = false;
+  const lpSet = (o, cloud) => { LS("sd_lp", JSON.stringify(o)); if (!accGet()) return; if (!lpPulled) { lpDirty = true; return }
+    if (cloud || Date.now() - lpPutT > 60000) { lpPutT = Date.now(); accPut("lx_sd_progress", o) } };
+  function lpReady(pushed) { lpPulled = true; if (lpDirty && !pushed) { lpPutT = Date.now(); accPut("lx_sd_progress", lpGet()) } lpDirty = false }
   function lpMerge(a, b) {
     if (!b) return a; const o = { L: Object.assign({}, a.L), H: Object.assign({}, a.H) };
     for (const k in b.L || {}) { const x = o.L[k], y = b.L[k]; if (!x) { o.L[k] = y; continue }

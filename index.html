@@ -221,8 +221,9 @@ function mine(D){const P=lp(),bySlug={},byHw={};ls.forEach(l=>{bySlug[l.slug]=l;
     const x=solo.find(s=>base(s.href)===f);if(!x)return;used.add(f);out.push({x,hwf:f,H,d:D[f]||(H.d?{score:""}:null),at:H.at||0})});
   /* уроки, назначенные ученику по нику (lessons.json "for": хеши ников, см. HANDOFF), — пока он их не открыл, наверху с пометкой «назначено» */
   if(MYH)ls.forEach(l=>{if(used.has(l.slug)||!Array.isArray(l.for)||!l.for.includes(MYH))return;const hwf=l.hw?base(l.hw):"",H=hwf&&P.H[hwf]||{};if(hwf&&used.has(hwf))return;
-    used.add(l.slug);if(hwf)used.add(hwf);out.push({l,L:{p:{},x:{}},hwf,H,d:D[hwf]||null,at:9e15,asg:1})});
-  out.sort((a,b)=>b.at-a.at);return{out,used}}
+    used.add(l.slug);if(hwf)used.add(hwf);out.push({l,L:{p:{},x:{}},hwf,H,d:D[hwf]||null,at:0,asg:1})});
+  /* сверху — урок, где ученик был последним (на любом устройстве: sd_lp сливается с облаком), сразу под ним — назначенные и ещё не открытые, дальше — по последнему заходу */
+  const vis=out.filter(x=>!x.asg).sort((a,b)=>b.at-a.at),asg=out.filter(x=>x.asg);return{out:[...vis.slice(0,1),...asg,...vis.slice(1)],used}}
 function myCard(m){const u=m.l?"lessons/"+encodeURIComponent(m.l.slug)+"/":"",hwu=m.l?(m.l.hw||""):m.x.href,steps=[];
   if(m.l){const n=m.l.part3?3:m.l.part2?2:1;for(let i=1;i<=n;i++){const ms=(m.L.p||{})[i]||0,min=Math.round(ms/6e4),x=(m.L.x||{})[i],full=min>=15||(x&&x[1]&&x[0]>=x[1]);
     steps.push({k:"p",href:u+"part"+i+".html",name:T["p"+i],cls:full?"ok":ms>0||x&&x[0]?"go":"",dot:full?"✓":i,pc:Math.min(100,Math.round(min/15*100)),sub:(min?min+" "+T.min:"")+(x&&x[1]?(min?" · ":"")+T.ex(x[0],x[1]):"")||"—"})}}
@@ -255,4 +256,4 @@ fetch("lessons.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).catch(()=>[])
 addEventListener("sd-acc-data",()=>{draw();reH()});addEventListener("pageshow",ev=>{if(ev.persisted)draw()})})()</script>
 <script>document.querySelectorAll(".step img").forEach(i=>{const w=i.dataset.w,s=i.src;i.closest(".step").addEventListener("mouseenter",()=>i.src=s.replace("_idle","_wup"));i.closest(".step").addEventListener("mouseleave",()=>i.src=s)})</script>
 <script>fetch("https://abacus.jasoncameron.dev/get/sprichdeutsch2027/people").then(r=>r.ok?r.json():null).then(x=>{if(x&&x.value>0){document.getElementById("manyN").textContent=x.value;document.querySelector(".many").hidden=false}}).catch(()=>{})</script>
-<script src="site.js?v=48" defer></script></body></html>
+<script src="site.js?v=49" defer></script></body></html>
