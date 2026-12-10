@@ -25,7 +25,7 @@ part1.html, part2.html (part3.html — у уроков из трёх часте�
 Тренировка правил (05.12): страница «одно упражнение — одно правило» идёт после последней части урока перед домашним — --part3 drill.html --drill
 (у уроков из трёх частей — --part4 drill.html --drill); её ключи — keys3.md (keys4.md) или --keys3/--keys4. На странице урока у этой части подпись
 «🎯 Тренировка правил». Доп. упражнения (интерактив, после сданной домашки) — --extra extra.html --extra-title "…" (страницу собирает tools/extra_build.py)."""
-import argparse, datetime, html, json, os, re, subprocess, sys
+import hashlib, argparse, datetime, html, json, os, re, subprocess, sys
 
 SITE = "https://sprichdeutsch2027.github.io/homework/"
 L = {"uk": {"back": "Уроки", "part": "Частина", "parts": "Сторінка уроку",
@@ -205,6 +205,8 @@ def main():
     a.add_argument("--keys2", help="«Ключи 2» (keys2.md): ответы упражнений части 2 → check.json для онлайн-проверки; без флага ищем рядом с частью и в текущей папке")
     a.add_argument("--keys3", help="ключи части 3 (keys3.md): у урока из двух частей — «Тренировка правил»"); a.add_argument("--keys4", help="ключи части 4 (keys4.md)")
     a.add_argument("--grammar", default="", help="ключевая грамматика урока для панели «Грамматика задания», если нет plan.md: «G09»")
+    a.add_argument("--for", dest="for_nicks", default="", help="ники учеников через запятую: урок встаёт у них в «Мои уроки» с пометкой «назначено» (в lessons.json — только хеши ников); добавляется к прежним")
+    a.add_argument("--for-clear", action="store_true", help="снять все назначения урока (можно вместе с --for: заменить список)")
     a.add_argument("--push", action="store_true")
     x = a.parse_args()
     site = x.site.rstrip("/") + "/"
@@ -276,6 +278,11 @@ def main():
     if x.nav: meta["nav"] = x.nav == "on"
     if x.sec: meta["sec"] = x.sec
     elif is_goethe(meta): meta["sec"] = "goethe"
+    if x.for_clear: meta.pop("for", None)
+    if x.for_nicks.strip():   # назначение по нику: хеш, как myHash() в index.html, — ники учеников в открытый lessons.json не пишутся
+        hs = [hashlib.sha256(("sd-for|" + n.strip().lower()).encode("utf-8")).hexdigest()[:12] for n in x.for_nicks.split(",") if n.strip()]
+        meta["for"] = sorted(set(meta.get("for", [])) | set(hs))
+        print("Назначено:", ", ".join(n.strip() for n in x.for_nicks.split(",") if n.strip()), f"(всего назначений у урока: {len(meta['for'])})")
     nav = apply_nav(d, meta)
     json.dump(meta, open(mp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(lesson_index(meta, x.repo))
@@ -283,7 +290,7 @@ def main():
     lp = os.path.join(x.repo, "lessons.json")
     ls = json.load(open(lp, encoding="utf-8")) if os.path.exists(lp) else []
     ls = [l for l in ls if l.get("slug") != slug]
-    ls.insert(0, {k: meta.get(k) for k in ("slug", "title", "stufe", "level", "date", "date_h", "lang", "part1", "part2", "part3", "part4", "hw", "sec") if meta.get(k) is not None})
+    ls.insert(0, {k: meta.get(k) for k in ("slug", "title", "stufe", "level", "date", "date_h", "lang", "part1", "part2", "part3", "part4", "hw", "sec", "for") if meta.get(k) is not None})
     ls.sort(key=lambda l: l.get("date", ""), reverse=True)
     json.dump(ls, open(lp, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     if meta.get("id"): json.dump({"id": meta["id"], "slug": slug}, open(x.state, "w", encoding="utf-8"))

@@ -106,6 +106,22 @@
 "sec": "goethe"
 },
 {
+"slug": "de9_U7_Starter_2026-12-09",
+"title": "Monate, Jahreszeiten & Geburtstag · урок 7",
+"stufe": "Starter",
+"level": "Starter",
+"date": "2026-12-09",
+"date_h": "09.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/de9_U7_Starter_2026-12-09.html",
+"for": [
+"211df91615de"
+]
+},
+{
 "slug": "de78_U11_B1_2026-12-09",
 "title": "Schule: Schultypen & Noten · урок 11",
 "stufe": "B1",
@@ -156,19 +172,6 @@
 "part2": true,
 "part3": true,
 "hw": "https://sprichdeutsch2027.github.io/homework/de53_U7_B1_2026-12-09.html"
-},
-{
-"slug": "de9_U7_Starter_2026-12-09",
-"title": "Monate, Jahreszeiten & Geburtstag · урок 7",
-"stufe": "Starter",
-"level": "Starter",
-"date": "2026-12-09",
-"date_h": "09.12.2026",
-"lang": "ru",
-"part1": true,
-"part2": true,
-"part3": true,
-"hw": "https://sprichdeutsch2027.github.io/homework/de9_U7_Starter_2026-12-09.html"
 },
 {
 "slug": "rsa4_B2_2026-12-09",

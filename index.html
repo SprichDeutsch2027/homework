@@ -195,8 +195,8 @@ a.t:focus-visible{outline:3px solid var(--c-hw);outline-offset:-3px}
    по группам Немецкий · Английский · Гёте (DTZ, sec:"goethe"), внутри — по уровню ученика (Starter, A1…C2) и теме урока, не по номеру. Открыты всем.
    ✓ — урок пройден (вошедший ученик отправил домашку; site.js → localStorage sd_lessons). */
 (()=>{const ru=(()=>{try{return localStorage.getItem("wr_ui_l")==="ru"}catch(e){return false}})(),
-T=ru?{my:"📌 Мои уроки",mysub:"продолжай с того же места",rest:"Остальные уроки",cont:"Продолжить",hwgo:"Сделать домашку",doneL:"✓ Урок пройден",min:"мин",hwd:"сдано",hws:"начато",hwn:"не начато",today:"сегодня",yest:"вчера",ago:n=>n+" дн. назад",ex:(a,b)=>a+"/"+b+" упр.",p1:"Часть 1",p2:"Часть 2",p3:"Часть 3",hw:"Домашка",all:"Все",de:"Немецкий",en:"Английский",go:"Гёте",done:"сдано",solo:"Домашнее задание",nolv:"Уровень не указан"}
-    :{my:"📌 Мої уроки",mysub:"продовжуй з того самого місця",rest:"Інші уроки",cont:"Продовжити",hwgo:"Зробити домашку",doneL:"✓ Урок пройдено",min:"хв",hwd:"здано",hws:"почато",hwn:"не почато",today:"сьогодні",yest:"вчора",ago:n=>n+" дн. тому",ex:(a,b)=>a+"/"+b+" впр.",p1:"Частина 1",p2:"Частина 2",p3:"Частина 3",hw:"Домашка",all:"Усі",de:"Німецька",en:"Англійська",go:"Ґете",done:"здано",solo:"Домашнє завдання",nolv:"Рівень не вказано"},
+T=ru?{my:"📌 Мои уроки",mysub:"продолжай с того же места",asg:"назначено преподавателем",rest:"Остальные уроки",cont:"Продолжить",hwgo:"Сделать домашку",doneL:"✓ Урок пройден",min:"мин",hwd:"сдано",hws:"начато",hwn:"не начато",today:"сегодня",yest:"вчера",ago:n=>n+" дн. назад",ex:(a,b)=>a+"/"+b+" упр.",p1:"Часть 1",p2:"Часть 2",p3:"Часть 3",hw:"Домашка",all:"Все",de:"Немецкий",en:"Английский",go:"Гёте",done:"сдано",solo:"Домашнее задание",nolv:"Уровень не указан"}
+    :{my:"📌 Мої уроки",mysub:"продовжуй з того самого місця",asg:"призначено викладачем",rest:"Інші уроки",cont:"Продовжити",hwgo:"Зробити домашку",doneL:"✓ Урок пройдено",min:"хв",hwd:"здано",hws:"почато",hwn:"не почато",today:"сьогодні",yest:"вчора",ago:n=>n+" дн. тому",ex:(a,b)=>a+"/"+b+" впр.",p1:"Частина 1",p2:"Частина 2",p3:"Частина 3",hw:"Домашка",all:"Усі",de:"Німецька",en:"Англійська",go:"Ґете",done:"здано",solo:"Домашнє завдання",nolv:"Рівень не вказано"},
 e=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]),
 G=[["de","🇩🇪",T.de],["en","🇬🇧",T.en],["goethe","🎓",T.go]],base=u=>decodeURIComponent(String(u||"").split("#")[0].split("?")[0].split("/").pop());
 /* порядок: уровень ученика (Starter → A1 → … → C2, без уровня — в конце), потом тема урока по алфавиту, потом дата */
@@ -205,7 +205,7 @@ const LV=["Starter","A1","A2","B1","B2","C1","C2"],lvOf=(...xs)=>{for(const x of
 const key=(name,sec,title,level)=>{const n=String(name||""),g=sec==="goethe"||/^dtz/i.test(n)?"goethe":/^en/i.test(n)?"en":"de",
   lv=lvOf(level,n,title)||(g==="goethe"?"B1":""),d=(n.match(/(\d{4}-\d{2}-\d{2})/)||[])[1]||"";return{g,lv,li:lv?LV.indexOf(lv):99,tp:topic(title).toLocaleLowerCase("de"),d}};
 const cmp=(a,b)=>a.k.li-b.k.li||a.k.tp.localeCompare(b.k.tp,"de")||(a.k.d<b.k.d?-1:a.k.d>b.k.d?1:0);
-let ls=[],solo=[],cur=(()=>{try{return sessionStorage.getItem("sd_lgrp")||""}catch(e){return""}})();
+let MYH="",ls=[],solo=[],cur=(()=>{try{return sessionStorage.getItem("sd_lgrp")||""}catch(e){return""}})();
 document.querySelectorAll("#list li").forEach(li=>{const a=li.querySelector("a");if(!a)return;const h=a.getAttribute("href"),sm=a.querySelector("small");
   const ti=(a.childNodes[0]&&a.childNodes[0].textContent||a.textContent).trim(),dt=sm?sm.textContent:"";
   solo.push({href:h,title:ti,date:dt,k:key(base(h),"",ti,"")})});
@@ -219,6 +219,9 @@ function mine(D){const P=lp(),bySlug={},byHw={};ls.forEach(l=>{bySlug[l.slug]=l;
     used.add(slug);if(hwf)used.add(hwf);out.push({l,L,hwf,H,d:D[hwf]||(H.d?{score:H.d===true||H.d==="✓"?"":H.d}:null),at:Math.max(L.at||0,H.at||0)})});
   Object.entries(P.H).forEach(([f,H])=>{if(used.has(f))return;const l=byHw[f];if(l){used.add(l.slug);used.add(f);out.push({l,L:{p:{},x:{}},hwf:f,H,d:D[f]||(H.d?{score:""}:null),at:H.at||0});return}
     const x=solo.find(s=>base(s.href)===f);if(!x)return;used.add(f);out.push({x,hwf:f,H,d:D[f]||(H.d?{score:""}:null),at:H.at||0})});
+  /* уроки, назначенные ученику по нику (lessons.json "for": хеши ников, см. HANDOFF), — пока он их не открыл, наверху с пометкой «назначено» */
+  if(MYH)ls.forEach(l=>{if(used.has(l.slug)||!Array.isArray(l.for)||!l.for.includes(MYH))return;const hwf=l.hw?base(l.hw):"",H=hwf&&P.H[hwf]||{};if(hwf&&used.has(hwf))return;
+    used.add(l.slug);if(hwf)used.add(hwf);out.push({l,L:{p:{},x:{}},hwf,H,d:D[hwf]||null,at:9e15,asg:1})});
   out.sort((a,b)=>b.at-a.at);return{out,used}}
 function myCard(m){const u=m.l?"lessons/"+encodeURIComponent(m.l.slug)+"/":"",hwu=m.l?(m.l.hw||""):m.x.href,steps=[];
   if(m.l){const n=m.l.part3?3:m.l.part2?2:1;for(let i=1;i<=n;i++){const ms=(m.L.p||{})[i]||0,min=Math.round(ms/6e4),x=(m.L.x||{})[i],full=min>=15||(x&&x[1]&&x[0]>=x[1]);
@@ -226,7 +229,7 @@ function myCard(m){const u=m.l?"lessons/"+encodeURIComponent(m.l.slug)+"/":"",hw
   if(hwu)steps.push({k:"h",href:hwu,name:T.hw,cls:"hw "+(m.d?"ok":m.H&&m.H.s?"part":""),dot:m.d?"✓":"✎",sub:m.d?T.hwd+(m.d.score?" · "+m.d.score:""):m.H&&m.H.s?T.hws:T.hwn});
   const hs=steps.findIndex(s=>/part/.test(s.cls)),nx=hs>=0?hs:steps.findIndex(s=>!/ok/.test(s.cls));   // начатая домашка — дальше еёif(nx>=0)steps[nx].cls+=" next";
   const all=nx<0,go=all?`<span class="mygo ok">${T.doneL}</span>`:`<a class="mygo" href="${e(steps[nx].href)}">${steps[nx].k==="h"?(/part/.test(steps[nx].cls)?T.cont+": "+T.hw:T.hwgo):T.cont+": "+steps[nx].name} →</a>`;
-  const title=m.l?m.l.title:m.x.title,sub=[m.l?m.l.stufe:T.solo,when(m.at)].filter(Boolean).join(" · ");
+  const title=m.l?m.l.title:m.x.title,sub=[m.l?m.l.stufe:T.solo,m.asg?"📌 "+T.asg:when(m.at)].filter(Boolean).join(" · ");
   return `<div class="myl${all?" full":""}"><a class="lt" href="${e(u||hwu)}"><b>${e(title)}</b><small>${e(sub)}</small></a>${go}
     <ol class="mypath">${steps.map(s=>`<li class="${s.cls}"><a href="${e(s.href)}"><span class="mydot" style="--p:${s.pc||0}%">${s.dot}</span><b>${e(s.name)}</b><small>${e(s.sub)}</small></a></li>`).join("")}</ol></div>`}
 function draw(){const D=done(),MY=mine(D),hws=new Set(ls.map(l=>base(l.hw)).filter(Boolean)),items=[...ls.filter(l=>!MY.used.has(l.slug)).map(l=>({l,k:key(l.slug,l.sec,l.title,l.level||l.stufe)})),...solo.filter(x=>!hws.has(base(x.href))&&!MY.used.has(base(x.href))).map(x=>({x,k:x.k}))];
@@ -241,11 +244,15 @@ function draw(){const D=done(),MY=mine(D),hws=new Set(ls.map(l=>base(l.hw)).filt
     gs.filter(([g])=>!cur||cur===g).map(([g,f,n])=>`<section class="lgrp" data-grp="${g}"><h3>${f} ${n} <small>${by[g].length}</small></h3>${by[g].map((it,i,a)=>(i===0||a[i-1].k.lv!==it.k.lv?`<h4 class="llv">${it.k.lv||T.nolv}</h4>`:"")+card(it)).join("")}</section>`).join("");
   document.querySelectorAll(".lgtabs [data-g]").forEach(b=>b.onclick=()=>{cur=b.dataset.g;try{sessionStorage.setItem("sd_lgrp",cur)}catch(e){}draw()});
   document.getElementById("hwsub").hidden=true;document.getElementById("list").hidden=true}
-fetch("lessons.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(x=>{ls=Array.isArray(x)?x:[];draw();
+/* хеш ника вошедшего ученика: SHA-256("sd-for|"+ник в нижнем регистре), первые 12 знаков — как lesson_publish.py --for */
+const myHash=()=>{let n="";try{n=(JSON.parse(localStorage.getItem("sd_acc")||"{}")||{}).nick||""}catch(e){}try{n=n||(window.siteAcc&&window.siteAcc.nick())||""}catch(e){}n=String(n).trim().toLowerCase();
+  if(!n||!(window.crypto&&crypto.subtle))return Promise.resolve("");return crypto.subtle.digest("SHA-256",new TextEncoder().encode("sd-for|"+n)).then(b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,12)).catch(()=>"")};
+const reH=()=>myHash().then(h=>{if(h!==MYH){MYH=h;draw()}});
+fetch("lessons.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(x=>{ls=Array.isArray(x)?x:[];draw();reH();
   /* старые домашки без уровня в имени файла: уровень — из настроек теста на его странице ("level": "B1") */
   const hws=new Set(ls.map(l=>base(l.hw)).filter(Boolean)),need=solo.filter(x=>!x.k.lv&&!hws.has(base(x.href)));
   Promise.all(need.map(x=>fetch(x.href).then(r=>r.ok?r.text():"").then(t=>{const m=t.match(/"level"\s*:\s*"(Starter|A1|A2|B1|B2|C1|C2)"/i);if(m){x.k.lv=lvOf(m[1]);x.k.li=LV.indexOf(x.k.lv)}}).catch(()=>{}))).then(()=>{if(need.length)draw()})});
-addEventListener("sd-acc-data",()=>draw());addEventListener("pageshow",ev=>{if(ev.persisted)draw()})})()</script>
+addEventListener("sd-acc-data",()=>{draw();reH()});addEventListener("pageshow",ev=>{if(ev.persisted)draw()})})()</script>
 <script>document.querySelectorAll(".step img").forEach(i=>{const w=i.dataset.w,s=i.src;i.closest(".step").addEventListener("mouseenter",()=>i.src=s.replace("_idle","_wup"));i.closest(".step").addEventListener("mouseleave",()=>i.src=s)})</script>
 <script>fetch("https://abacus.jasoncameron.dev/get/sprichdeutsch2027/people").then(r=>r.ok?r.json():null).then(x=>{if(x&&x.value>0){document.getElementById("manyN").textContent=x.value;document.querySelector(".many").hidden=false}}).catch(()=>{})</script>
 <script src="site.js?v=48" defer></script></body></html>
