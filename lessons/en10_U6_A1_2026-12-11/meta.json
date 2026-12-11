@@ -11,5 +11,154 @@
  "check": true,
  "nparts": 3,
  "part2": true,
- "part3": true
+ "part3": true,
+ "words": [
+  {
+   "w": "an umbrella /ʌmˈbrɛlə/",
+   "tr": "зонт",
+   "ex": "Take an umbrella.",
+   "ext": "Возьми зонт.",
+   "k": "c"
+  },
+  {
+   "w": "fog /fɑɡ/ (uncountable)",
+   "tr": "туман",
+   "ex": "There's fog today.",
+   "ext": "Сегодня туман.",
+   "k": "c"
+  },
+  {
+   "w": "hot /hɑt/",
+   "tr": "жаркий; горячий",
+   "ex": "The tea is hot.",
+   "ext": "Чай горячий.",
+   "k": "c"
+  },
+  {
+   "w": "the sky /skaɪ/ (skies)",
+   "tr": "небо",
+   "ex": "The sky is blue.",
+   "ext": "Небо голубое.",
+   "k": "c"
+  },
+  {
+   "w": "cloudy /ˈklaʊdi/",
+   "tr": "облачный",
+   "ex": "It's cloudy today.",
+   "ext": "Сегодня облачно.",
+   "k": "c"
+  },
+  {
+   "w": "a coat /koʊt/",
+   "tr": "пальто",
+   "ex": "My coat is long.",
+   "ext": "Моё пальто длинное.",
+   "k": "c"
+  },
+  {
+   "w": "ice /aɪs/ (uncountable)",
+   "tr": "лёд",
+   "ex": "Ice is cold.",
+   "ext": "Лёд холодный.",
+   "k": "c"
+  },
+  {
+   "w": "cold /koʊld/",
+   "tr": "холодный",
+   "ex": "It's cold outside.",
+   "ext": "На улице холодно.",
+   "k": "c"
+  },
+  {
+   "w": "sunny /ˈsʌni/",
+   "tr": "солнечный",
+   "ex": "It's a sunny day.",
+   "ext": "Сегодня солнечный день.",
+   "k": "c"
+  },
+  {
+   "w": "a jacket /ˈdʒækɪt/",
+   "tr": "куртка",
+   "ex": "I have a red jacket.",
+   "ext": "У меня красная куртка.",
+   "k": "c"
+  },
+  {
+   "w": "rain /reɪn/ (uncountable; глагол: it rains)",
+   "tr": "дождь",
+   "ex": "I like rain.",
+   "ext": "Я люблю дождь.",
+   "k": "c"
+  },
+  {
+   "w": "warm /wɔrm/",
+   "tr": "тёплый",
+   "ex": "The room is warm.",
+   "ext": "В комнате тепло.",
+   "k": "c"
+  },
+  {
+   "w": "windy /ˈwɪndi/",
+   "tr": "ветреный",
+   "ex": "It's windy today.",
+   "ext": "Сегодня ветрено.",
+   "k": "c"
+  },
+  {
+   "w": "snow /snoʊ/ (uncountable; глагол: it snows)",
+   "tr": "снег",
+   "ex": "The snow is white.",
+   "ext": "Снег белый.",
+   "k": "c"
+  },
+  {
+   "w": "cool /kul/",
+   "tr": "прохладный",
+   "ex": "It's cool tonight.",
+   "ext": "Сегодня вечером прохладно.",
+   "k": "c"
+  },
+  {
+   "w": "the temperature /ˈtɛmprətʃər/",
+   "tr": "температура",
+   "ex": "Check the temperature.",
+   "ext": "Проверь температуру.",
+   "k": "s"
+  },
+  {
+   "w": "dry /draɪ/ (глагол: dry – dries)",
+   "tr": "сухой; сушить",
+   "ex": "My coat is dry.",
+   "ext": "Моё пальто сухое.",
+   "k": "s"
+  },
+  {
+   "w": "degrees /dɪˈɡriz/ (a degree)",
+   "tr": "градусы",
+   "ex": "It's ten degrees.",
+   "ext": "Сейчас десять градусов.",
+   "k": "s"
+  },
+  {
+   "w": "a storm /stɔrm/",
+   "tr": "буря, гроза",
+   "ex": "There's a storm tonight.",
+   "ext": "Сегодня ночью гроза.",
+   "k": "s"
+  },
+  {
+   "w": "wet /wɛt/",
+   "tr": "мокрый; сырой",
+   "ex": "My shoes are wet.",
+   "ext": "Мои туфли мокрые.",
+   "k": "s"
+  },
+  {
+   "w": "What's the weather like?",
+   "tr": "Какая погода?",
+   "ex": "What's the weather like in Boston?",
+   "ext": "Какая погода в Бостоне?",
+   "k": "s"
+  }
+ ]
 }
