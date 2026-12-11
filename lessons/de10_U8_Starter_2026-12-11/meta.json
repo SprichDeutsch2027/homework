@@ -9,5 +9,85 @@
  "lang": "ru",
  "part1": true,
  "check": true,
- "nparts": 2
+ "nparts": 2,
+ "words": [
+  {
+   "w": "das Wetter",
+   "f": "—",
+   "tr": "погода",
+   "ex": "Das Wetter ist gut.",
+   "ext": "Погода хорошая.",
+   "k": "c"
+  },
+  {
+   "w": "die Sonne",
+   "f": "die Sonnen",
+   "tr": "солнце",
+   "ex": "Die Sonne ist da.",
+   "ext": "Солнце вышло.",
+   "k": "c"
+  },
+  {
+   "w": "der Regen",
+   "f": "—",
+   "tr": "дождь",
+   "ex": "Der Regen ist kalt.",
+   "ext": "Дождь холодный.",
+   "k": "c"
+  },
+  {
+   "w": "der Wind",
+   "f": "die Winde",
+   "tr": "ветер",
+   "ex": "Der Wind ist kalt.",
+   "ext": "Ветер холодный.",
+   "k": "c"
+  },
+  {
+   "w": "der Schnee",
+   "f": "—",
+   "tr": "снег",
+   "ex": "Der Schnee ist da.",
+   "ext": "Выпал снег.",
+   "k": "c"
+  },
+  {
+   "w": "regnen",
+   "f": "es regnet",
+   "tr": "идёт дождь",
+   "ex": "Heute regnet es.",
+   "ext": "Сегодня идёт дождь.",
+   "k": "c"
+  },
+  {
+   "w": "schneien",
+   "f": "es schneit",
+   "tr": "идёт снег",
+   "ex": "Es schneit jetzt.",
+   "ext": "Сейчас идёт снег.",
+   "k": "c"
+  },
+  {
+   "w": "kalt",
+   "tr": "холодный, холодно",
+   "ex": "Heute ist es kalt.",
+   "ext": "Сегодня холодно.",
+   "k": "c"
+  },
+  {
+   "w": "warm",
+   "tr": "тёплый, тепло",
+   "ex": "Im Bus ist es warm.",
+   "ext": "В автобусе тепло.",
+   "k": "c"
+  },
+  {
+   "w": "der Grad",
+   "f": "die Grad",
+   "tr": "градус",
+   "ex": "Es sind zehn Grad.",
+   "ext": "Десять градусов.",
+   "k": "c"
+  }
+ ]
 }
