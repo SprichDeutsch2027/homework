@@ -172,5 +172,11 @@
  "nparts": 3,
  "part2": true,
  "part3": true,
- "hw": "https://sprichdeutsch2027.github.io/homework/de8_U5_A1_2026-12-11.html"
+ "hw": "https://sprichdeutsch2027.github.io/homework/de8_U5_A1_2026-12-11.html",
+ "extra": [
+  {
+   "file": "extra1.html",
+   "title": "Farben & Dinge um mich herum · дополнительные упражнения"
+  }
+ ]
 }
