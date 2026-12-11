@@ -1,0 +1,190 @@
+{
+ "slug": "de83_U7_A2_2026-12-11",
+ "date": "2026-12-11",
+ "date_h": "11.12.2026",
+ "id": "de83_U7",
+ "level": "A2",
+ "title": "Beziehung: verliebt, verlobt, verheiratet · урок 7",
+ "stufe": "A2",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "der Ring",
+   "f": "die Ringe",
+   "tr": "кольцо",
+   "ex": "Der Ring ist aus Gold.",
+   "ext": "Кольцо из золота.",
+   "k": "c"
+  },
+  {
+   "w": "verlobt",
+   "tr": "помолвлен(а)",
+   "ex": "Anna und Tim sind verlobt.",
+   "ext": "Анна и Тим помолвлены.",
+   "k": "c"
+  },
+  {
+   "w": "sich verloben (mit + D)",
+   "f": "hat sich verlobt",
+   "tr": "обручиться",
+   "ex": "Sie verloben sich im Mai.",
+   "ext": "Они обручатся в мае.",
+   "k": "c"
+  },
+  {
+   "w": "die Gefühle (Pl.)",
+   "f": "das Gefühl",
+   "tr": "чувства",
+   "ex": "Er zeigt seine Gefühle nicht.",
+   "ext": "Он не показывает свои чувства.",
+   "k": "c"
+  },
+  {
+   "w": "geschieden",
+   "tr": "разведён(а)",
+   "ex": "Mein Kollege ist geschieden.",
+   "ext": "Мой коллега разведён.",
+   "k": "c"
+  },
+  {
+   "w": "zusammenleben",
+   "f": "hat zusammengelebt",
+   "tr": "жить вместе",
+   "ex": "Sie leben schon lange zusammen.",
+   "ext": "Они уже давно живут вместе.",
+   "k": "c"
+  },
+  {
+   "w": "der Schatz",
+   "f": "die Schätze",
+   "tr": "сокровище; «любимый/-ая» (обращение)",
+   "ex": "Danke, Schatz!",
+   "ext": "Спасибо, дорогая!",
+   "k": "c"
+  },
+  {
+   "w": "sich verlieben (in + A)",
+   "f": "hat sich verliebt",
+   "tr": "влюбиться",
+   "ex": "Er verliebt sich schnell.",
+   "ext": "Он быстро влюбляется.",
+   "k": "c"
+  },
+  {
+   "w": "verliebt (in + A)",
+   "tr": "влюблённый",
+   "ex": "Sie ist total verliebt.",
+   "ext": "Она совсем влюблена.",
+   "k": "c"
+  },
+  {
+   "w": "romantisch",
+   "tr": "романтичный",
+   "ex": "Das Café ist sehr romantisch.",
+   "ext": "Кафе очень романтичное.",
+   "k": "c"
+  },
+  {
+   "w": "getrennt",
+   "tr": "(живут) раздельно, расстались",
+   "ex": "Sie sind seit März getrennt.",
+   "ext": "Они расстались в марте.",
+   "k": "c"
+  },
+  {
+   "w": "verheiratet (mit + D)",
+   "tr": "женат / замужем",
+   "ex": "Ich bin nicht verheiratet.",
+   "ext": "Я не женат.",
+   "k": "c"
+  },
+  {
+   "w": "ledig",
+   "tr": "холост / не замужем",
+   "ex": "Er ist noch ledig.",
+   "ext": "Он ещё холост.",
+   "k": "c"
+  },
+  {
+   "w": "das Paar",
+   "f": "die Paare",
+   "tr": "пара",
+   "ex": "Sie sind ein schönes Paar.",
+   "ext": "Они красивая пара.",
+   "k": "c"
+  },
+  {
+   "w": "die Beziehung",
+   "f": "die Beziehungen",
+   "tr": "отношения",
+   "ex": "Die Beziehung ist neu.",
+   "ext": "Отношения новые.",
+   "k": "c"
+  },
+  {
+   "w": "der Kuss",
+   "f": "die Küsse",
+   "tr": "поцелуй",
+   "ex": "Er gibt ihr einen Kuss.",
+   "ext": "Он её целует.",
+   "k": "s"
+  },
+  {
+   "w": "treu",
+   "tr": "верный",
+   "ex": "Der Hund ist treu.",
+   "ext": "Собака верная.",
+   "k": "s"
+  },
+  {
+   "w": "vermissen",
+   "f": "hat vermisst",
+   "tr": "скучать",
+   "ex": "Ich vermisse dich.",
+   "ext": "Я скучаю по тебе.",
+   "k": "s"
+  },
+  {
+   "w": "die Fernbeziehung",
+   "f": "die Fernbeziehungen",
+   "tr": "отношения на расстоянии",
+   "ex": "Sie haben eine Fernbeziehung.",
+   "ext": "У них отношения на расстоянии.",
+   "k": "s"
+  },
+  {
+   "w": "der Streit",
+   "tr": "ссора",
+   "ex": "Der Streit war kurz.",
+   "ext": "Ссора была короткой.",
+   "k": "s"
+  },
+  {
+   "w": "Schluss machen (mit + D)",
+   "f": "hat Schluss gemacht",
+   "tr": "расстаться, порвать",
+   "ex": "Sie hat Schluss gemacht.",
+   "ext": "Она с ним рассталась.",
+   "k": "s"
+  },
+  {
+   "w": "sich verstehen",
+   "f": "hat sich verstanden",
+   "tr": "ладить, понимать друг друга",
+   "ex": "Wir verstehen uns gut.",
+   "ext": "Мы хорошо ладим.",
+   "k": "s"
+  },
+  {
+   "w": "der Partner",
+   "f": "die Partnerin",
+   "tr": "партнёр, партнёрша",
+   "ex": "Mein Partner kocht gern.",
+   "ext": "Мой партнёр любит готовить.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
