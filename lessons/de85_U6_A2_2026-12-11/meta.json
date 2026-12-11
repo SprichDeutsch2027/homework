@@ -11,5 +11,191 @@
  "check": true,
  "nparts": 3,
  "part2": true,
- "part3": true
+ "part3": true,
+ "words": [
+  {
+   "w": "das Zelt",
+   "f": "die Zelte",
+   "tr": "палатка",
+   "ex": "Unser Zelt ist orange.",
+   "ext": "Наша палатка оранжевая.",
+   "k": "c"
+  },
+  {
+   "w": "aufbauen",
+   "f": "hat aufgebaut",
+   "tr": "ставить, собирать (палатку)",
+   "ex": "Wir bauen das Zelt am See auf.",
+   "ext": "Мы ставим палатку у озера.",
+   "k": "c"
+  },
+  {
+   "w": "abbauen",
+   "f": "hat abgebaut",
+   "tr": "разбирать (палатку)",
+   "ex": "Am Sonntag bauen wir alles ab.",
+   "ext": "В воскресенье мы всё разбираем.",
+   "k": "c"
+  },
+  {
+   "w": "der Stellplatz",
+   "f": "die Stellplätze",
+   "tr": "место на кемпинге",
+   "ex": "Unser Stellplatz hat die Nummer 12.",
+   "ext": "У нашего места номер 12.",
+   "k": "c"
+  },
+  {
+   "w": "der Wohnwagen",
+   "f": "die Wohnwagen",
+   "tr": "дом на колёсах (прицеп)",
+   "ex": "Der Wohnwagen ist sehr gemütlich.",
+   "ext": "В доме на колёсах очень уютно.",
+   "k": "c"
+  },
+  {
+   "w": "der Müll",
+   "f": "nur Singular",
+   "tr": "мусор",
+   "ex": "Bring bitte den Müll raus.",
+   "ext": "Вынеси, пожалуйста, мусор.",
+   "k": "c"
+  },
+  {
+   "w": "die Taschenlampe",
+   "f": "die Taschenlampen",
+   "tr": "фонарик",
+   "ex": "Hast du eine Taschenlampe?",
+   "ext": "У тебя есть фонарик?",
+   "k": "c"
+  },
+  {
+   "w": "die Endreinigung",
+   "f": "die Endreinigungen",
+   "tr": "уборка после выезда",
+   "ex": "Die Endreinigung kostet 40 Euro.",
+   "ext": "Уборка после выезда стоит 40 евро.",
+   "k": "c"
+  },
+  {
+   "w": "die Unterkunft",
+   "f": "die Unterkünfte",
+   "tr": "жильё в поездке, ночлег",
+   "ex": "Wir suchen noch eine Unterkunft.",
+   "ext": "Мы ещё ищем жильё.",
+   "k": "c"
+  },
+  {
+   "w": "der Vermieter",
+   "f": "die Vermieter",
+   "tr": "хозяин жилья, арендодатель",
+   "ex": "Der Vermieter ist sehr nett.",
+   "ext": "Хозяин жилья очень приятный.",
+   "k": "c"
+  },
+  {
+   "w": "übernachten",
+   "f": "hat übernachtet",
+   "tr": "ночевать",
+   "ex": "Wir übernachten bei Freunden.",
+   "ext": "Мы ночуем у друзей.",
+   "k": "c"
+  },
+  {
+   "w": "die Rezeption",
+   "f": "die Rezeptionen",
+   "tr": "ресепшен, стойка регистрации",
+   "ex": "Die Rezeption ist vorne links.",
+   "ext": "Ресепшен впереди слева.",
+   "k": "c"
+  },
+  {
+   "w": "die Ferienwohnung",
+   "f": "die Ferienwohnungen",
+   "tr": "квартира для отдыха (посуточно)",
+   "ex": "Die Ferienwohnung hat zwei Zimmer.",
+   "ext": "В квартире для отдыха две комнаты.",
+   "k": "c"
+  },
+  {
+   "w": "der Schlüsselkasten",
+   "f": "die Schlüsselkästen",
+   "tr": "ящик для ключей с кодом",
+   "ex": "Der Schlüsselkasten hat einen Code.",
+   "ext": "У ящика для ключей есть код.",
+   "k": "c"
+  },
+  {
+   "w": "der Schlafsack",
+   "f": "die Schlafsäcke",
+   "tr": "спальный мешок",
+   "ex": "Mein Schlafsack ist warm.",
+   "ext": "Мой спальный мешок тёплый.",
+   "k": "c"
+  },
+  {
+   "w": "der Campingplatz",
+   "f": "die Campingplätze",
+   "tr": "кемпинг",
+   "ex": "Der Campingplatz liegt am See.",
+   "ext": "Кемпинг находится у озера.",
+   "k": "s"
+  },
+  {
+   "w": "die Wiese",
+   "f": "die Wiesen",
+   "tr": "луг, поляна",
+   "ex": "Die Kinder spielen auf der Wiese.",
+   "ext": "Дети играют на поляне.",
+   "k": "s"
+  },
+  {
+   "w": "der Stromanschluss",
+   "f": "die Stromanschlüsse",
+   "tr": "подключение к электричеству",
+   "ex": "Hier gibt es einen Stromanschluss.",
+   "ext": "Здесь есть подключение к электричеству.",
+   "k": "s"
+  },
+  {
+   "w": "die Bettwäsche",
+   "f": "nur Singular",
+   "tr": "постельное бельё",
+   "ex": "Die Bettwäsche ist frisch.",
+   "ext": "Постельное бельё чистое.",
+   "k": "s"
+  },
+  {
+   "w": "ausleihen",
+   "f": "hat ausgeliehen",
+   "tr": "брать на время, одалживать",
+   "ex": "Ich leihe mir ein Fahrrad aus.",
+   "ext": "Я беру велосипед на время.",
+   "k": "s"
+  },
+  {
+   "w": "die Hausregeln",
+   "f": "Plural",
+   "tr": "правила дома",
+   "ex": "Lies bitte die Hausregeln.",
+   "ext": "Прочитай, пожалуйста, правила дома.",
+   "k": "s"
+  },
+  {
+   "w": "grillen",
+   "f": "hat gegrillt",
+   "tr": "жарить на гриле",
+   "ex": "Am Samstag grillen wir.",
+   "ext": "В субботу мы жарим гриль.",
+   "k": "s"
+  },
+  {
+   "w": "die Ankunftszeit",
+   "f": "die Ankunftszeiten",
+   "tr": "время приезда",
+   "ex": "Die Ankunftszeit ist um drei.",
+   "ext": "Время приезда — в три.",
+   "k": "s"
+  }
+ ]
 }
