@@ -239,7 +239,7 @@
       lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=39"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=40"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
     l.onload = () => { fitBar(); crBar() }; document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -2043,6 +2043,33 @@
     else return;
     arDraw(); if (d.th || d.g) scrollTo({ top: 0, behavior: "smooth" });
   }
+
+  /* ---- ✓ «Пройдено на уроке» (11.12, просьба преподавателя): преподаватель отмечает упражнения во время урока (видит и нажимает только он:
+     act students → ok). Отметки — Code.gs v22 (лист «Пройдено», tools/report/gs/v22_report.js); по ним воскресный отчёт и урок-повторение
+     (tools/review_lesson.py). Без сервера v22 отметки копятся на устройстве (sd_mk_<урок>) и уходят, когда он появится. ---- */
+  const MKT = { uk: { mark: "☐ пройдено", done: "пройдено", tip: "Позначити: вправу пройдено на уроці (бачите тільки ви)", old: "Відмітки збережено на пристрої — сервер сайту ще не оновлено (потрібен Code.gs v22)" },
+                ru: { mark: "☐ пройдено", done: "пройдено", tip: "Отметить: упражнение пройдено на уроке (видите только вы)", old: "Отметки сохранены на устройстве — сервер сайта ещё не обновлён (нужен Code.gs v22)" } };
+  async function mkIsT() {
+    const a = accGet(); if (!a) return false; const ck = "sd_ist_" + String(a.nick || "").toLowerCase(), c = LS(ck); if (c !== null) return c === "1";
+    try { const r = await accCall({ type: "meet", act: "students", tok: a.tok }); LS(ck, r && r.ok ? "1" : "0"); return !!(r && r.ok) } catch (e) { return false }
+  }
+  async function mkInit() {
+    if (where().key !== "lpart" || !(await mkIsT())) return;
+    const slug = location.pathname.replace(/[^/]*$/, "").split("/").filter(Boolean).pop(), a = accGet(), K = "sd_mk_" + slug, Q = "sd_mkq_" + slug;
+    let on = new Set(jparse(LS(K), []) || []), warned = false;
+    const send = async (n, v) => { try { const r = await accCall({ type: "mark", act: "set", tok: a.tok, slug, ex: n, on: v ? 1 : 0 }); if (r && r.ok) return true } catch (e) { }
+      const q = jparse(LS(Q), {}) || {}; q[n] = v ? 1 : 0; LS(Q, JSON.stringify(q));
+      if (!warned) { warned = true; const t = document.createElement("div"); t.className = "spt-toast"; t.textContent = MKT[lang()].old; document.body.appendChild(t); setTimeout(() => t.remove(), 5000) } return false };
+    const draw = () => document.querySelectorAll(".page>.ex").forEach(ex => {
+      const h = ex.querySelector("h2"), n = ((h && h.querySelector(".num")) || {}).textContent; if (!h || !n || !n.trim()) return; const num = n.trim();
+      let b = h.querySelector(".mk-b");
+      if (!b) { b = document.createElement("button"); b.type = "button"; b.className = "mk-b"; h.appendChild(b);
+        b.onclick = e => { e.stopPropagation(); const v = !on.has(num); v ? on.add(num) : on.delete(num); LS(K, JSON.stringify([...on])); draw(); send(num, v) } }
+      const v = on.has(num); b.classList.toggle("on", v); b.textContent = v ? "✓ " + MKT[lang()].done : MKT[lang()].mark; b.title = MKT[lang()].tip; ex.classList.toggle("mk-done", v) });
+    draw();
+    const q = jparse(LS(Q), null); if (q) { LS(Q, JSON.stringify({})); for (const n in q) await send(n, !!q[n]) }
+    try { const r = await accCall({ type: "mark", act: "get", tok: a.tok, slug }); if (r && r.ok && Array.isArray(r.ex)) { r.ex.forEach(n => on.add(n)); LS(K, JSON.stringify([...on])); draw() } } catch (e) { }
+  }
   function lxMarks() { const t = LXT[lang()]; document.querySelectorAll(".lx-go").forEach(b => { const ex = b.closest("[data-lx]"), s = ex && LX && LX.st[ex.dataset.lx]; b.textContent = t.go + (s && s.r ? " ✓" : "") }) }
   /* ---- Интерактив упражнений урока (05.12, просьба преподавателя «это же не скан учебника»):
      сопоставление — линиями (нажми слева, потом справа, или протяни линию; буква в квадрате ставится сама);
@@ -2527,7 +2554,7 @@
   if (IN_MEET) { }                                                      // во время видеоурока — без реакций героя и сцены над уроками
   else if (/^(test|lpart)$/.test(where().key)) setTimeout(testReact, 1500);   // сохранённые ответы при загрузке — не реакция
   else hwStage();
-  bkInit(); lkid(); arInit().catch(() => { }); lxInit().catch(() => { }).then(() => { lpTrack(); lkStickers() }).catch(() => { }); xLock().catch(() => { }); lpNag(); refresh(); xmas(); hats(); figInit(); hwSync(); padInit(); ptsInit(); accSync().catch(() => { });
+  bkInit(); lkid(); arInit().catch(() => { }); mkInit().catch(() => { }); lxInit().catch(() => { }).then(() => { lpTrack(); lkStickers() }).catch(() => { }); xLock().catch(() => { }); lpNag(); refresh(); xmas(); hats(); figInit(); hwSync(); padInit(); ptsInit(); accSync().catch(() => { });
   /* 📌 помітки на полях уроку і їх синхронізація викладач ↔ учень — окремий файл, лише на частинах уроку (HANDOFF §46) */
   /* ---- 📲 Приложение (PWA, 07.12; HANDOFF §64) ----
      Манифест и значки: на главных страницах они стоят в <head>, а на уроках и тестах ДЗ (их делают навыки) — добавляются отсюда.

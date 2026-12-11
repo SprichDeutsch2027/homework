@@ -67,7 +67,7 @@ def one(slug, G):
     d = os.path.join(ROOT, "lessons", slug)
     try: M = json.load(open(os.path.join(d, "meta.json"), encoding="utf-8"))
     except Exception: return None
-    if not M.get("check") or not os.path.exists(os.path.join(d, "check.json")): return None
+    if M.get("review") or not M.get("check") or not os.path.exists(os.path.join(d, "check.json")): return None   # урок-повторение — копии, в архив не идут
     try: C = LC.decode(json.load(open(os.path.join(d, "check.json"), encoding="utf-8")), slug)
     except Exception as e: print("  ✗", slug, "check.json:", e); return None
     html = {}
@@ -92,6 +92,21 @@ def one(slug, G):
     os.makedirs(os.path.join(ROOT, "archive", "x"), exist_ok=True)
     json.dump({"s": slug, "tl": tl, "l1": item["l1"], "ex": H}, open(os.path.join(ROOT, "archive", "x", slug + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     return item
+
+
+def all_ex(slug):
+    """Все упражнения урока по частям (для отметок «пройдено», воскресного отчёта и урока-повторения): [[номер, название, часть]]."""
+    d = os.path.join(ROOT, "lessons", slug); out = []
+    for f in sorted(glob.glob(os.path.join(d, "part*.html"))):
+        part = int(re.search(r"part(\d)", f).group(1))
+        for num, h in exercises(f).items():
+            if num in ("П", "1.1") or num.startswith("0."): continue
+            m = re.search(r"<h2[^>]*>(.*?)</h2>", h, re.S)
+            t = re.sub(r"<[^>]+>", " ", m.group(1)) if m else ""
+            t = re.sub(r"\s+", " ", t.replace(num, "", 1)).strip(" ★☆·")
+            t = re.sub(r"^[^\w«(]+", "", t)[:60]
+            out.append([num, t, part])
+    return out
 
 
 def gram_names():
@@ -119,6 +134,11 @@ def main():
     used = {(l["tl"], g) for l in L for e in l["x"] for g in e[3]} | {(l["tl"], g) for l in L for g in l["kg"]}
     names = {tl: {g: G[tl][g] for (t2, g) in sorted(used) if t2 == tl and g in G[tl]} for tl in ("de", "en")}
     json.dump({"v": 1, "L": L, "G": names}, open(ip, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    xp = os.path.join(ROOT, "archive", "lessons_ex.json")
+    X = json.load(open(xp, encoding="utf-8")) if x.only and os.path.exists(xp) else {}
+    for s in slugs:
+        if os.path.isdir(os.path.join(ROOT, "lessons", s)): X[s] = all_ex(s)
+    json.dump(X, open(xp, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"Архив: {len(L)} уроков, {sum(len(l['x']) for l in L)} упражнений → archive/index.json")
 
 

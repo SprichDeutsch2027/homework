@@ -785,3 +785,6 @@ html.sd-inmeet .sx-bulb,html.sd-inmeet .sb-dock *{animation:none!important}
 .sd-ph select{height:36px;border:1.5px solid #E2E5EE;border-radius:10px;background:#fff;padding:0 8px;font:600 14.5px 'Onest',system-ui,sans-serif;color:#1C2238;cursor:pointer}
 .sd-pb{height:36px;border:1.5px solid #E2E5EE;border-radius:10px;background:#fff;padding:0 12px;font:600 14px 'Onest',system-ui,sans-serif;color:#1C2238;cursor:pointer}
 .sd-pb:hover,.sd-ph select:hover{border-color:#1C2238}.sd-pushcard button:disabled,.sd-pushcard select:disabled{opacity:.55;cursor:default}
+
+/* ✓ «Пройдено на уроке» (11.12): кнопка у упражнения части урока — только у преподавателя (site.js mkInit) */
+.mk-b{margin-left:auto;border:1.5px solid #0E9F78;background:#fff;color:#0E9F78;border-radius:999px;padding:3px 11px;font:600 13px/1.2 "Onest",sans-serif;cursor:pointer;white-space:nowrap}.mk-b.on{background:#0E9F78;color:#fff}.ex.mk-done>h2 .num{background:#0E9F78!important}@media print{.mk-b{display:none}}
