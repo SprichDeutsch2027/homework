@@ -1,0 +1,173 @@
+{
+ "slug": "de8_U5_A1_2026-12-11",
+ "date": "2026-12-11",
+ "date_h": "11.12.2026",
+ "id": "de8_U5",
+ "level": "A1",
+ "title": "Farben & Dinge um mich herum · урок 5",
+ "stufe": "A1",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "der Schlüssel",
+   "f": "die Schlüssel",
+   "tr": "ключ",
+   "ex": "Der Schlüssel ist in der Tasche.",
+   "ext": "Ключ в сумке.",
+   "k": "c"
+  },
+  {
+   "w": "die Tasche",
+   "f": "die Taschen",
+   "tr": "сумка",
+   "ex": "Das ist eine Tasche.",
+   "ext": "Это сумка.",
+   "k": "c"
+  },
+  {
+   "w": "das Handy",
+   "f": "die Handys",
+   "tr": "мобильный телефон",
+   "ex": "Mein Handy ist neu.",
+   "ext": "Мой телефон новый.",
+   "k": "c"
+  },
+  {
+   "w": "die Brille",
+   "f": "die Brillen",
+   "tr": "очки",
+   "ex": "Wo ist meine Brille?",
+   "ext": "Где мои очки?",
+   "k": "c"
+  },
+  {
+   "w": "das Buch",
+   "f": "die Bücher",
+   "tr": "книга",
+   "ex": "Das Buch ist gut.",
+   "ext": "Книга хорошая.",
+   "k": "c"
+  },
+  {
+   "w": "der Geldbeutel",
+   "f": "die Geldbeutel",
+   "tr": "кошелёк",
+   "ex": "Der Geldbeutel ist leer.",
+   "ext": "Кошелёк пустой.",
+   "k": "c"
+  },
+  {
+   "w": "die Flasche",
+   "f": "die Flaschen",
+   "tr": "бутылка",
+   "ex": "Ich habe eine Flasche Wasser.",
+   "ext": "У меня есть бутылка воды.",
+   "k": "c"
+  },
+  {
+   "w": "der Regenschirm",
+   "f": "die Regenschirme",
+   "tr": "зонт",
+   "ex": "Hier ist ein Regenschirm.",
+   "ext": "Вот зонт.",
+   "k": "c"
+  },
+  {
+   "w": "der Rucksack",
+   "f": "die Rucksäcke",
+   "tr": "рюкзак",
+   "ex": "Der Rucksack ist schwer.",
+   "ext": "Рюкзак тяжёлый.",
+   "k": "c"
+  },
+  {
+   "w": "die Farbe",
+   "f": "die Farben",
+   "tr": "цвет; краска",
+   "ex": "Rot ist meine Farbe.",
+   "ext": "Красный — мой цвет.",
+   "k": "c"
+  },
+  {
+   "w": "rot",
+   "tr": "красный",
+   "ex": "Die Tomate ist rot.",
+   "ext": "Помидор красный.",
+   "k": "c"
+  },
+  {
+   "w": "blau",
+   "tr": "синий",
+   "ex": "Das Auto ist blau.",
+   "ext": "Машина синяя.",
+   "k": "c"
+  },
+  {
+   "w": "grün",
+   "tr": "зелёный",
+   "ex": "Das Gras ist grün.",
+   "ext": "Трава зелёная.",
+   "k": "c"
+  },
+  {
+   "w": "gelb",
+   "tr": "жёлтый",
+   "ex": "Die Banane ist gelb.",
+   "ext": "Банан жёлтый.",
+   "k": "c"
+  },
+  {
+   "w": "schwarz",
+   "tr": "чёрный",
+   "ex": "Mein Handy ist schwarz.",
+   "ext": "Мой телефон чёрный.",
+   "k": "c"
+  },
+  {
+   "w": "bunt",
+   "tr": "пёстрый, разноцветный",
+   "ex": "Der Ball ist bunt.",
+   "ext": "Мяч разноцветный.",
+   "k": "s"
+  },
+  {
+   "w": "hellblau",
+   "tr": "голубой",
+   "ex": "Der Himmel ist hellblau.",
+   "ext": "Небо голубое.",
+   "k": "s"
+  },
+  {
+   "w": "verlieren",
+   "f": "hat verloren",
+   "tr": "терять",
+   "ex": "Ich verliere oft Schlüssel.",
+   "ext": "Я часто теряю ключи.",
+   "k": "s"
+  },
+  {
+   "w": "rosa",
+   "tr": "розовый",
+   "ex": "Die Tasse ist rosa.",
+   "ext": "Чашка розовая.",
+   "k": "s"
+  },
+  {
+   "w": "die Sachen (Pl.)",
+   "tr": "вещи",
+   "ex": "Meine Sachen sind hier.",
+   "ext": "Мои вещи здесь.",
+   "k": "s"
+  },
+  {
+   "w": "lila",
+   "tr": "сиреневый, лиловый",
+   "ex": "Das Buch ist lila.",
+   "ext": "Книга сиреневая.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
