@@ -9,7 +9,7 @@
  "lang": "ru",
  "part1": true,
  "check": true,
- "nparts": 2,
+ "nparts": 3,
  "words": [
   {
    "w": "das Wetter",
@@ -90,5 +90,6 @@
    "k": "c"
   }
  ],
- "part2": true
+ "part2": true,
+ "part3": true
 }
