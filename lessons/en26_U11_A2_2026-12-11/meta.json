@@ -1,0 +1,177 @@
+{
+ "slug": "en26_U11_A2_2026-12-11",
+ "date": "2026-12-11",
+ "date_h": "11.12.2026",
+ "id": "en26_U11",
+ "level": "A2",
+ "title": "Weekend Plans · lesson 11",
+ "stufe": "A2",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "sleep in /ˌsliːp ˈɪn/ (sleep – slept – slept; не разделяется)",
+   "tr": "поспать подольше",
+   "ex": "I sleep in on Sundays.",
+   "ext": "По воскресеньям я сплю подольше.",
+   "k": "c"
+  },
+  {
+   "w": "stay in /ˌsteɪ ˈɪn/ (не разделяется)",
+   "tr": "остаться дома, никуда не идти",
+   "ex": "Let's stay in tonight.",
+   "ext": "Давай сегодня останемся дома.",
+   "k": "c"
+  },
+  {
+   "w": "go out /ˌɡoʊ ˈaʊt/ (go – went – gone; не разделяется)",
+   "tr": "сходить куда-нибудь, развлечься вне дома",
+   "ex": "We go out on Fridays.",
+   "ext": "По пятницам мы куда-нибудь выбираемся.",
+   "k": "c"
+  },
+  {
+   "w": "go for a walk /ˌɡoʊ fər ə ˈwɔːk/",
+   "tr": "пойти погулять",
+   "ex": "Let's go for a walk.",
+   "ext": "Давай пойдём погуляем.",
+   "k": "c"
+  },
+  {
+   "w": "a day trip /ə ˈdeɪ trɪp/ (day trips)",
+   "tr": "однодневная поездка",
+   "ex": "We took a day trip to the lake.",
+   "ext": "Мы съездили на озеро на один день.",
+   "k": "c"
+  },
+  {
+   "w": "a barbecue /ə ˈbɑːrbɪkjuː/ (barbecues)",
+   "tr": "барбекю (пикник с грилем; также сам гриль)",
+   "ex": "We have a barbecue every summer.",
+   "ext": "Каждое лето мы устраиваем барбекю.",
+   "k": "c"
+  },
+  {
+   "w": "lunch at a diner /ˌlʌntʃ ət ə ˈdaɪnər/ (a diner",
+   "f": "diners)",
+   "tr": "обед в закусочной",
+   "ex": "Lunch at a diner is cheap.",
+   "ext": "Обед в закусочной недорогой.",
+   "k": "c"
+  },
+  {
+   "w": "the beach /ðə ˈbiːtʃ/ (beaches)",
+   "tr": "пляж",
+   "ex": "The kids love the beach.",
+   "ext": "Дети обожают пляж.",
+   "k": "c"
+  },
+  {
+   "w": "the countryside /ðə ˈkʌntrisaɪd/ (uncountable)",
+   "tr": "сельская местность, природа за городом",
+   "ex": "The countryside is green in May.",
+   "ext": "В мае за городом всё зелёное.",
+   "k": "c"
+  },
+  {
+   "w": "invite /ɪnˈvaɪt/ (invite to: invite me to a party)",
+   "tr": "пригласить",
+   "ex": "I want to invite my friends.",
+   "ext": "Я хочу пригласить друзей.",
+   "k": "c"
+  },
+  {
+   "w": "come over /ˌkʌm ˈoʊvər/ (come – came – come; не разделяется)",
+   "tr": "зайти в гости, заглянуть",
+   "ex": "Come over after work!",
+   "ext": "Заходи после работы!",
+   "k": "c"
+  },
+  {
+   "w": "have people over /ˌhæv ˈpiːpəl ˈoʊvər/ (have – had – had; разделяется: have them over)",
+   "tr": "принимать гостей у себя",
+   "ex": "We often have people over.",
+   "ext": "Мы часто зовём гостей к себе.",
+   "k": "c"
+  },
+  {
+   "w": "catch up with /ˌkætʃ ˈʌp wɪð/ (catch – caught – caught; не разделяется)",
+   "tr": "пообщаться, узнать новости (после долгого перерыва)",
+   "ex": "I want to catch up with Anna.",
+   "ext": "Хочу пообщаться с Анной, узнать, как у неё дела.",
+   "k": "c"
+  },
+  {
+   "w": "Sounds good /ˌsaʊndz ˈɡʊd/ (фраза)",
+   "tr": "звучит отлично, договорились",
+   "ex": "Pizza tonight? — Sounds good!",
+   "ext": "Пицца вечером? — Отлично!",
+   "k": "c"
+  },
+  {
+   "w": "Maybe next time /ˌmeɪbi ˌnekst ˈtaɪm/ (фраза)",
+   "tr": "может, в другой раз",
+   "ex": "Sorry, I'm busy. Maybe next time.",
+   "ext": "Извини, я занята. Может, в другой раз.",
+   "k": "c"
+  },
+  {
+   "w": "go for a drive /ˌɡoʊ fər ə ˈdraɪv/",
+   "tr": "прокатиться на машине",
+   "ex": "Let's go for a drive.",
+   "ext": "Давай прокатимся.",
+   "k": "s"
+  },
+  {
+   "w": "Sunday dinner /ˌsʌndeɪ ˈdɪnər/",
+   "tr": "воскресный семейный ужин",
+   "ex": "Grandma cooks Sunday dinner.",
+   "ext": "Бабушка готовит воскресный ужин.",
+   "k": "s"
+  },
+  {
+   "w": "get away /ˌɡet əˈweɪ/ (get – got – got/gotten; не разделяется)",
+   "tr": "уехать отдохнуть, вырваться",
+   "ex": "We want to get away for a weekend.",
+   "ext": "Мы хотим вырваться куда-нибудь на выходные.",
+   "k": "s"
+  },
+  {
+   "w": "chill out /ˌtʃɪl ˈaʊt/ (не разделяется)",
+   "tr": "расслабиться, отдохнуть",
+   "ex": "I just want to chill out today.",
+   "ext": "Сегодня я просто хочу расслабиться.",
+   "k": "s"
+  },
+  {
+   "w": "go grocery shopping /ˌɡoʊ ˈɡroʊsəri ˌʃɑːpɪŋ/",
+   "tr": "сходить за продуктами",
+   "ex": "We go grocery shopping on Saturday.",
+   "ext": "По субботам мы ходим за продуктами.",
+   "k": "s"
+  },
+  {
+   "w": "Count me in /ˌkaʊnt mi ˈɪn/ (фраза)",
+   "tr": "я в деле, я с вами",
+   "ex": "A picnic? Count me in!",
+   "ext": "Пикник? Я с вами!",
+   "k": "s"
+  },
+  {
+   "w": "join /dʒɔɪn/",
+   "tr": "присоединиться",
+   "ex": "Do you want to join us?",
+   "ext": "Хочешь к нам присоединиться?",
+   "k": "s"
+  },
+  {
+   "w": "head to /ˈhed tuː/",
+   "tr": "направиться, отправиться (куда-то)",
+   "ex": "Let's head to the park.",
+   "ext": "Пойдём в парк.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
