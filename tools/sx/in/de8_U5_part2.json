@@ -3,42 +3,72 @@
  "items": [
   {
    "id": "de8_U5_part2_0",
-   "s": "Die Tasche ist schwarz.",
+   "s": "Die Karte ist neu.",
    "src": "part2.html"
   },
   {
    "id": "de8_U5_part2_1",
-   "s": "Entschuldigung, ist das Ihre Tasche?",
+   "s": "Das sind keine Stifte.",
    "src": "part2.html"
   },
   {
    "id": "de8_U5_part2_2",
-   "s": "Das ist mein Schlüssel.",
+   "s": "Nein, das ist kein Laptop.",
    "src": "part2.html"
   },
   {
    "id": "de8_U5_part2_3",
-   "s": "Meine ist auch gelb.",
+   "s": "Das ist mein Handy.",
    "src": "part2.html"
   },
   {
    "id": "de8_U5_part2_4",
-   "s": "Und das hier?",
+   "s": "Die Flasche ist grün.",
    "src": "part2.html"
   },
   {
    "id": "de8_U5_part2_5",
-   "s": "Wem gehört das?",
+   "s": "Ja, das ist ein Buch.",
    "src": "part2.html"
   },
   {
    "id": "de8_U5_part2_6",
-   "s": "Das ist meine.",
+   "s": "Es ist von Oma.",
    "src": "part2.html"
   },
   {
    "id": "de8_U5_part2_7",
-   "s": "Und hier ist Ihre.",
+   "s": "Nein, ich habe keinen Rucksack.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de8_U5_part2_8",
+   "s": "Nur eine Tasche.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de8_U5_part2_9",
+   "s": "Das ist ein Geldbeutel.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de8_U5_part2_10",
+   "s": "Er ist neu.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de8_U5_part2_11",
+   "s": "Nein, wir haben kein Wasser.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de8_U5_part2_12",
+   "s": "Ja, das sind Tassen für Kaffee.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de8_U5_part2_13",
+   "s": "Das Geld ist im Auto.",
    "src": "part2.html"
   }
  ]
