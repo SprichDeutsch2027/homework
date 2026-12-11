@@ -1,0 +1,95 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de10_U8_part3_0",
+   "s": "Clara, der Schnee ist da!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de10_U8_part3_1",
+   "s": "Kommst du auch?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de10_U8_part3_2",
+   "s": "Sie sind hier.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de10_U8_part3_3",
+   "s": "Und Oma ist auch da.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de10_U8_part3_4",
+   "s": "Heute sind es zwei Grad.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de10_U8_part3_5",
+   "s": "Und die Sonne scheint.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de10_U8_part3_6",
+   "s": "Deine Freundin hat keinen Schirm.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de10_U8_part3_7",
+   "s": "Deine Mutter ist zu Hause.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de10_U8_part3_8",
+   "s": "Die Heizung ist kaputt.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de10_U8_part3_9",
+   "s": "Die Straße ist nass.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de10_U8_part3_10",
+   "s": "Dein Bruder fährt Fahrrad.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de10_U8_part3_11",
+   "s": "Es ist sehr warm.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de10_U8_part3_12",
+   "s": "Die Kinder sind müde.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de10_U8_part3_13",
+   "s": "Wie ist das Wetter hier?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de10_U8_part3_14",
+   "s": "Wie viel Grad sind gut?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de10_U8_part3_15",
+   "s": "Gibt es hier viel Wind?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de10_U8_part3_16",
+   "s": "Schneit es hier oft?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de10_U8_part3_17",
+   "s": "Jedes Wetter ist gut.",
+   "src": "part3.html"
+  }
+ ]
+}

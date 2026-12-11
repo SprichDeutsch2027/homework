@@ -1,0 +1,120 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de10_U8_part1_0",
+   "s": "Nimmst du heute den Bus?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U8_part1_1",
+   "s": "Trinkst du oft Tee?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U8_part1_2",
+   "s": "Arbeitest oder lernst du jetzt?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U8_part1_3",
+   "s": "Bist du am Morgen müde?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U8_part1_4",
+   "s": "Was brauchst du heute?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U8_part1_5",
+   "s": "Bastian ist in der Stadt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U8_part1_6",
+   "s": "Markus ist auch da.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U8_part1_7",
+   "s": "Der Bus kommt nicht.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U8_part1_8",
+   "s": "Markus ist müde.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U8_part1_9",
+   "s": "Was für ein Wetter!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U8_part1_10",
+   "s": "Bastian nimmt das Handy.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U8_part1_11",
+   "s": "Da kommt der Bus.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U8_part1_12",
+   "s": "Heute Sonne, morgen Wind.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U8_part1_13",
+   "s": "So ist der Schnee.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U8_part1_14",
+   "s": "Das Wasser kommt von oben.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U8_part1_15",
+   "s": "In Berlin es jetzt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U8_part1_16",
+   "s": "Der ist heute sehr kalt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U8_part1_17",
+   "s": "Am Montag die Sonne.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U8_part1_18",
+   "s": "Im Büro ist es .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U8_part1_19",
+   "s": "Heute geht der Regen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U8_part1_20",
+   "s": "Ich bin kalt, ich brauche Tee.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U8_part1_21",
+   "s": "Welches Wetter ist am Montag?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U8_part1_22",
+   "s": "Es schneit, ich bin in Hause.",
+   "src": "part1.html"
+  }
+ ]
+}

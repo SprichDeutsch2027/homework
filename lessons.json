@@ -1,5 +1,18 @@
 [
 {
+"slug": "de10_U8_Starter_2026-12-11",
+"title": "Das Wetter heute · урок 8",
+"stufe": "Starter",
+"level": "Starter",
+"date": "2026-12-11",
+"date_h": "11.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/de10_U8_Starter_2026-12-11.html"
+},
+{
 "slug": "de83_U7_A2_2026-12-11",
 "title": "Beziehung: verliebt, verlobt, verheiratet · урок 7",
 "stufe": "A2",
@@ -24,18 +37,6 @@
 "part2": true,
 "part3": true,
 "hw": "https://sprichdeutsch2027.github.io/homework/de85_U6_A2_2026-12-11.html"
-},
-{
-"slug": "de10_U8_Starter_2026-12-11",
-"title": "Das Wetter heute · урок 8",
-"stufe": "Starter",
-"level": "Starter",
-"date": "2026-12-11",
-"date_h": "11.12.2026",
-"lang": "ru",
-"part1": true,
-"part2": true,
-"part3": true
 },
 {
 "slug": "de8_U5_A1_2026-12-11",

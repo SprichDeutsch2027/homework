@@ -1,0 +1,35 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de10_U8_part2_0",
+   "s": "Ich bin in der Stadt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de10_U8_part2_1",
+   "s": "Wir sind da.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de10_U8_part2_2",
+   "s": "Die Sonne scheint.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de10_U8_part2_3",
+   "s": "Ja, ich bin zu Hause.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de10_U8_part2_4",
+   "s": "Heute sind es zwei Grad.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de10_U8_part2_5",
+   "s": "Am Montag bin ich in Berlin.",
+   "src": "part2.html"
+  }
+ ]
+}
