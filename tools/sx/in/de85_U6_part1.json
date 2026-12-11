@@ -1,0 +1,245 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de85_U6_part1_0",
+   "s": "Wie viele Taschen packst du für ein Wochenende?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_1",
+   "s": "Nimmst du dein Kissen mit, wenn du wegfährst?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_2",
+   "s": "Frühstückst du am Wochenende gern draußen?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_3",
+   "s": "Schläfst du lieber mit offenem Fenster?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_4",
+   "s": "Machst du auf Ausflügen viele Fotos?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_5",
+   "s": "Hörst du vor dem Schlafen Musik?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_6",
+   "s": "Du suchst ein Zimmer für ein Wochenende.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_7",
+   "s": "Was ist am wichtigsten?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_8",
+   "s": "Lena kommt mit ihrem Koffer zur Lindenstraße 12.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_9",
+   "s": "Lena ruft sie an.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_10",
+   "s": "Hallo, ich bin da!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_11",
+   "s": "Er hängt an der Wand neben der Tür, — sagt Oma Erna.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_12",
+   "s": "Da hängt nur ein kleines Vogelhaus.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_13",
+   "s": "Das ist er!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_14",
+   "s": "Mein Enkel hat ihn gebaut.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_15",
+   "s": "Der Code ist 1947.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_16",
+   "s": "Lena öffnet das Dach.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_17",
+   "s": "Der Schlüssel ist wirklich drin.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_18",
+   "s": "Muss ich noch etwas wissen?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_19",
+   "s": "Und wenn es im Keller dunkel ist?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_20",
+   "s": "Und wenn ich abreise?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_21",
+   "s": "Dann legen Sie den Schlüssel einfach wieder ins Vogelhaus.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_22",
+   "s": "In der Küche steht ein Kuchen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_23",
+   "s": "Bitte die Vögel nicht füttern.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_24",
+   "s": "Dort steht dein Wohnwagen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_25",
+   "s": "Er hat eine Nummer.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_26",
+   "s": "Sie gibt dir Licht, wenn es dunkel ist.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_27",
+   "s": "Ein kleines Haus aus Stoff zum Mitnehmen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_28",
+   "s": "Eine warme Decke mit Kapuze für draußen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_29",
+   "s": "Das machst du am Ende mit dem Zelt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_30",
+   "s": "Hier fragst du auf dem Campingplatz nach allem.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_31",
+   "s": "Ein Zimmer auf Rädern.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_32",
+   "s": "Ein Auto zieht es.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_33",
+   "s": "Das allgemeine Wort für Hotel, Zimmer oder Zelt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_34",
+   "s": "Meine Eltern haben zwei Nächte in Hamburg .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_35",
+   "s": "Mein Onkel hat das neue Regal allein .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_36",
+   "s": "In den Ferien mieten wir eine am Meer.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_37",
+   "s": "Unsere heißt Frau Wolf und wohnt im Erdgeschoss.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_38",
+   "s": "Hier am See gibt es drei mit Duschen und Strom.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_39",
+   "s": "Nach der Party war viel im Garten.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_40",
+   "s": "Für die muss man oft fünfzig Euro extra zahlen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_41",
+   "s": "Der Nachbar hat einen neben seine Garage gehängt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_42",
+   "s": "Mein Bruder baut unser Zelt in fünf Minuten.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_43",
+   "s": "Kannst du bitte noch den Müll werfen?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_44",
+   "s": "Im Sommer wollen wir eine Ferienwohnung am Meer abnehmen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_45",
+   "s": "Ich rufe morgen dem Vermieter an und frage nach dem Code.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_46",
+   "s": "Die Taschenlampe brennt nicht mehr, wir brauchen neue Batterien.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de85_U6_part1_47",
+   "s": "Für die Endreinigung haben wir vierzig Euro gegeben.",
+   "src": "part1.html"
+  }
+ ]
+}

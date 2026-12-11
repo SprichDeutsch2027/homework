@@ -1,0 +1,75 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de85_U6_part2_0",
+   "s": "Ich gehe in den Garten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de85_U6_part2_1",
+   "s": "Ich bin im Garten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de85_U6_part2_2",
+   "s": "Ich lege das Buch auf das Sofa. — Das Buch liegt auf dem Sofa.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de85_U6_part2_3",
+   "s": "Wir fahren ans Meer.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de85_U6_part2_4",
+   "s": "Am besten unter den Baum.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de85_U6_part2_5",
+   "s": "Im Kofferraum, unter der Kühlbox.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de85_U6_part2_6",
+   "s": "Nein, auf dem Balkon ist Grillen hier verboten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de85_U6_part2_7",
+   "s": "In den Container neben der Rezeption.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de85_U6_part2_8",
+   "s": "Ja, es hängt schon im Bad.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de85_U6_part2_9",
+   "s": "Auf dem Stellplatz direkt am See.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de85_U6_part2_10",
+   "s": "Ja, ich habe ihn schon in den Kasten gelegt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de85_U6_part2_11",
+   "s": "Klar, neben unserem Zelt ist noch Platz.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de85_U6_part2_12",
+   "s": "Unser Stellplatz hat einen Stromanschluss, deshalb können wir Kaffee kochen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de85_U6_part2_13",
+   "s": "Draußen wird dir kalt.",
+   "src": "part2.html"
+  }
+ ]
+}
