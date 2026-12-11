@@ -19,19 +19,19 @@
   if (APP) document.documentElement.classList.add("sd-app");
   const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } };
   const lang = () => { const dl = document.documentElement.lang;                      // тесты ДЗ — на своём языке страницы
-    if (!/\/words\//.test(location.pathname) && (dl === "ru" || dl === "uk") && (/\/lessons\//.test(location.pathname) || !/\/((index|stats|basket|notes)\.html)?$/.test(location.pathname))) return dl;   // тест ДЗ — на языке теста
+    if (!/\/words\//.test(location.pathname) && (dl === "ru" || dl === "uk") && (/\/lessons\//.test(location.pathname) || !/\/((index|stats|basket|notes|archive)\.html)?$/.test(location.pathname))) return dl;   // тест ДЗ — на языке теста
     return LS("wr_ui_l") === "ru" ? "ru" : "uk" };
   const T = {
-    uk: { langC: "УКР", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", meet: "Відеоурок", basket: "Кошик", notes: "Нотатки", pad: "Блокнот", mn: "Помітки на полях", train: "Тренажер", tx: "Тексти", read: "Чтиво", school: "Школа", goethe: "Ґете", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка", drill: "💪 Потренуватися" },
-    ru: { langC: "РУС", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", meet: "Видеоурок", basket: "Корзинка", notes: "Заметки", pad: "Блокнот", mn: "Пометки на полях", train: "Тренажёр", tx: "Тексты", read: "Чтиво", school: "Школа", goethe: "Гёте", gram: "Грамматика", hw: "Уроки", hide: "Скрыть", more: "Ещё подсказка", drill: "💪 Потренироваться" } };
-  const SEC = [["train", "words/#/"], ["school", "words/#/school"], ["goethe", "words/#/goethe"], ["gram", "words/#/gram"], ["hw", "index.html#hw"], ["meet", "meet.html"], ["basket", "basket.html"], ["notes", "notes.html"], ["stats", "stats.html"]];
+    uk: { langC: "УКР", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", meet: "Відеоурок", basket: "Кошик", notes: "Нотатки", pad: "Блокнот", mn: "Помітки на полях", train: "Тренажер", tx: "Тексти", read: "Чтиво", arch: "Архів", goethe: "Ґете", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка", drill: "💪 Потренуватися" },
+    ru: { langC: "РУС", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", meet: "Видеоурок", basket: "Корзинка", notes: "Заметки", pad: "Блокнот", mn: "Пометки на полях", train: "Тренажёр", tx: "Тексты", read: "Чтиво", arch: "Архив", goethe: "Гёте", gram: "Грамматика", hw: "Уроки", hide: "Скрыть", more: "Ещё подсказка", drill: "💪 Потренироваться" } };
+  const SEC = [["train", "words/#/"], ["arch", "archive.html"], ["goethe", "words/#/goethe"], ["gram", "words/#/gram"], ["hw", "index.html#hw"], ["meet", "meet.html"], ["basket", "basket.html"], ["notes", "notes.html"], ["stats", "stats.html"]];
   /* цвет раздела = цвет уровня A1…C2; значки — линии 24×24 */
-  const COL = { train: "#0E9F78", tx: "#0B8FD0", read: "#B87500", school: "#B87500", goethe: "#E8641B", gram: "#DC3F5B", hw: "#7357F6", meet: "#2F6BD8", basket: "#0F8B8D", notes: "#C2367F", stats: "#1C2238" };
+  const COL = { train: "#0E9F78", tx: "#0B8FD0", read: "#B87500", arch: "#B87500", goethe: "#E8641B", gram: "#DC3F5B", hw: "#7357F6", meet: "#2F6BD8", basket: "#0F8B8D", notes: "#C2367F", stats: "#1C2238" };
   const ICO = {
     train: '<rect x="3" y="7" width="13" height="14" rx="2.5"/><path d="M8 3.5h10.5A2.5 2.5 0 0 1 21 6v11"/><path d="M7 12.5h5M7 16h3"/>',
     tx: '<path d="M4 6a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 6v8a2.5 2.5 0 0 1-2.5 2.5H10L5.5 20.5v-4A1.5 1.5 0 0 1 4 15z"/><path d="M8 8.5h8M8 12h5"/>',
     read: '<path d="M3 5.5c3-1.3 6-1.3 9 .6 3-1.9 6-1.9 9-.6V19c-3-1.3-6-1.3-9 .6-3-1.9-6-1.9-9-.6z"/><path d="M12 6.1v13.5"/>',
-    school: '<path d="M3 10.5 12 4l9 6.5"/><path d="M5.5 9v11.5h13V9"/><path d="M10 20.5v-4.5h4v4.5"/><circle cx="12" cy="11" r="1.7"/>',
+    arch: '<rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M10 13h4"/>',
     goethe: '<circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4 7.2 21l4.8-2.6 4.8 2.6-1.4-7.6"/>',
     gram: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><path d="M17 13.5v7M13.5 17h7"/>',
     hw: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="m9 9.6 1.8 1.8 3.6-3.7"/>',
@@ -137,7 +137,7 @@
   function crDoodles() {
     let box = document.querySelector(".sd-doodles");
     const W = innerWidth, H = innerHeight, mx = (W - 1100) / 2;
-    if (mx < 70 || !/\bsd-(kid|lkid)\b/.test(document.documentElement.className) || !/^(hub|hw|train|school|gram|goethe|stats|basket|notes)$/.test(document.documentElement.dataset.sec || "")) { if (box) box.remove(); return }
+    if (mx < 70 || !/\bsd-(kid|lkid)\b/.test(document.documentElement.className) || !/^(hub|hw|train|arch|gram|goethe|stats|basket|notes)$/.test(document.documentElement.dataset.sec || "")) { if (box) box.remove(); return }
     if (!box) { box = document.createElement("div"); box.className = "sd-doodles"; box.setAttribute("aria-hidden", "true"); document.body.prepend(box);
       const R = document.documentElement, bg = getComputedStyle(document.body).backgroundColor;        // рисунки лежат под страницей: фон — у html
       if (bg && !/rgba\(0, 0, 0, 0\)|transparent/.test(bg)) { R.style.backgroundColor = bg; document.body.style.background = "transparent" } }
@@ -171,7 +171,6 @@
     const p = location.pathname, h = location.hash.replace(/^#\/?/, "");
     if (/\/words\//.test(p)) {
       const a = h.split(/[/?]/).filter(Boolean);
-      if (a[0] === "school") return { sec: "school", key: a[1] ? "school-topic" : "school" };
       if (a[0] === "read") return { sec: "train", key: !a[1] ? "read" : a[1] === "new" ? "read-new" : a[2] === "edit" ? "read-edit" : a[2] === "words" ? "read-words" : a[2] === "sent" ? "read-sent" : "read-doc" };
       if (a[0] === "tx") return { sec: "train", key: a[2] ? "tx-text" : "tx" };   // «Тексты» скрыты из шапки (3.12): ссылка «Текст к теме» — из Тренажёра
       if (a[0] === "gram") return { sec: "gram", key: a[1] ? null : "gram" };
@@ -184,13 +183,14 @@
     if (/\/stats\.html$/.test(p)) return { sec: "stats", key: null };
     if (/\/meet\.html$/.test(p)) return { sec: "meet", key: null };              // Sprich Meet (04.12): site.js там не подключён, но пусть будет
     if (/\/basket\.html$/.test(p)) return { sec: "basket", key: "basket" };
+    if (/\/archive\.html$/.test(p)) return { sec: "arch", key: "arch" };          // Архив упражнений (11.12, вместо «Школы»)
     if (/\/notes\.html$/.test(p)) return { sec: "notes", key: "notes" };          // на странице свои герои
     if (/\/lessons\//.test(p)) return { sec: /\/lessons\/dtz/i.test(p) ? "goethe" : "hw", key: /\/lessons\/[^/]+\/(index\.html)?$/.test(p) ? "lesson" : "lpart" };   // уроки: страница урока и его части
     if (/\/(index\.html)?$/.test(p) || p.endsWith("/homework")) return { sec: location.hash === "#hw" ? "hw" : "", key: location.hash === "#hw" ? "hw" : "hub" };
     return { sec: "hw", key: "test" };
   }
   /* персонаж раздела и его реплики (коротко, по-человечески) */
-  const WHO = { notes: "irina", basket: "lyuda", train: "lyuda", tx: "rosa", read: "irina", school: "irina", goethe: "igor", gram: "nika", hw: "vitya", hub: "danya" };
+  const WHO = { notes: "irina", basket: "lyuda", train: "lyuda", tx: "rosa", read: "irina", arch: "irina", goethe: "igor", gram: "nika", hw: "vitya", hub: "danya" };
   const TIPS = {
     uk: {
       hub: ["Привіт! Я Даня. Нагорі — усі розділи, звідки завгодно можна перейти в будь-який.", "Почни з Тренажера: слова теми — з малюнками й озвучкою.", "Двічі клацни чи торкнись будь-якого німецького слова на сайті — воно ляже в кошик унизу, а звідти — у тренажер."],
@@ -206,7 +206,7 @@
       "read-edit": ["Редактор: натисни рівень (A1, A2…) — одразу заміню важкі слова простішими, з артиклями й закінченнями.", "Помаранчеві — можна замінити вручну, ⚠ — важке речення: розбити або зробити активним."],
       "read-words": ["Усі слова тексту за рівнями. ↓ — простіший синонім, ↑ — складніший.", "«✓ Знаю» — і слово більше не підсвічується."],
       "read-sent": ["По одному реченню: оригінал, простіше, дослівно, вирази.", "Стрілками ◀ ▶ — далі; «Нові слова → у тренажер» — все нове з речення."],
-      school: ["Я Ірина. Тут шкільні теми простою мовою: обери клас, предмет — і розберемося разом.", "Німецька школа чи американська — перемикач угорі. Незрозуміло — тисни «Поясни простіше»."],
+      arch: ["Я Ірина. Тут архів вправ з уроків: обери тему слів — і граматику з того самого уроку.", "Можна й навпаки: обери тему граматики — зберу вправи з усіх уроків. Кожну вправу — «Перевірити»."],
       goethe: ["Я Ігор. Тут уроки підготовки до DTZ B1 — відкривай свій урок."],
       tx: ["Я Роза. Тут короткі тексти до тем: діалог і розповідь — читати легко навіть з нуля.", "Обери тему: спершу текст, потім розбір, питання й тести. Слова з тексту можна одразу вчити в тренажері."],
       "tx-text": ["Торкнись будь-якого слова — хтось із нас пояснить переклад і форму. 🌐 — переклад речення, ▶ — прочитаю вголос.", "Двічі торкнись слова — і воно ляже в кошик унизу.", "Унизу — 🎭 розбір слів і граматики, потім ❓ питання, 🔤 слова і 📐 граматика."],
@@ -229,7 +229,7 @@
       "read-edit": ["Редактор: нажми уровень (A1, A2…) — сразу заменю трудные слова попроще, с артиклями и окончаниями.", "Оранжевые — можно заменить вручную, ⚠ — трудная фраза: разбить или сделать активной."],
       "read-words": ["Все слова текста по уровням. ↓ — синоним попроще, ↑ — посложнее.", "«✓ Знаю» — и слово больше не подсвечивается."],
       "read-sent": ["По одному предложению: оригинал, проще, дословно, выражения.", "Стрелками ◀ ▶ — дальше; «Новые слова → в тренажёр» — всё новое из предложения."],
-      school: ["Я Ирина. Здесь школьные темы простым языком: выбери класс, предмет — и разберёмся вместе.", "Немецкая школа или американская — переключатель вверху. Непонятно — жми «Объясни проще»."],
+      arch: ["Я Ирина. Здесь архив упражнений из уроков: выбери тему слов — и грамматику из того же урока.", "Можно и наоборот: выбери тему грамматики — соберу упражнения из всех уроков. Каждое упражнение — «Проверить»."],
       goethe: ["Я Игорь. Здесь уроки подготовки к DTZ B1 — открывай свой урок."],
       tx: ["Я Роза. Здесь короткие тексты к темам: диалог и рассказ — читать легко даже с нуля.", "Выбери тему: сначала текст, потом разбор, вопросы и тесты. Слова из текста можно сразу учить в тренажёре."],
       "tx-text": ["Тапни любое слово — кто-то из нас объяснит перевод и форму. 🌐 — перевод фразы, ▶ — прочитаю вслух.", "Дважды тапни слово — и оно ляжет в корзинку внизу.", "Внизу — 🎭 разбор слов и грамматики, потом ❓ вопросы, 🔤 слова и 📐 грамматика."],
@@ -239,7 +239,7 @@
       lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=38"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=39"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
     l.onload = () => { fitBar(); crBar() }; document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -1880,7 +1880,7 @@
     const b = ex.querySelector(".lx-go"); if (b) b.hidden = false;
   }
   const lxVal = e => e.classList.contains("lx-pick") ? ((e.querySelector(".lx-opt.on") || {}).textContent || "") : e.value;
-  function lxStore() { LS("sd_lx_" + LX.slug, JSON.stringify(LX.st)); if (accGet()) accPut("lx_" + LX.slug, LX.st) }
+  function lxStore() { LS("sd_lx_" + LX.slug, JSON.stringify(LX.st)); if (accGet() && !LX.arch) accPut("lx_" + LX.slug, LX.st) }
   let lxT = 0;
   function lxSave(ex) {
     const num = ex.dataset.lx, s = LX.st[num] = LX.st[num] || {}; s.v = (ex._lx || []).map(f => f.el.map(lxVal)); s.at = Date.now();
@@ -1894,9 +1894,9 @@
     if (s.r) lxCheck(ex, true);
   }
   function lxCheck(ex, replay) {
-    const num = ex.dataset.lx, E = LX.C.ex[num], t = LXT[lang()], F = ex._lx || [], s = LX.st[num] = LX.st[num] || {}, U = lxUnlocked();
+    const num = ex.dataset.lx, E = LX.C.ex[num], t = LXT[lang()], F = ex._lx || [], s = LX.st[num] = LX.st[num] || {}, U = LX.arch ? !!E.u : lxUnlocked();
     ex.querySelectorAll(".lx-fix,.lx-mine,.lx-smp,.lx-lock").forEach(e => e.remove());
-    const lockNote = () => { if (!U) ex.querySelector(".lx-bar").insertAdjacentHTML("afterend", lxLockHtml(true)) };
+    const lockNote = () => { if (!U && !LX.arch) ex.querySelector(".lx-bar").insertAdjacentHTML("afterend", lxLockHtml(true)) };
     const sc = ex.querySelector(".lx-sc");
     if (E.m === "open" || E.m === "text") {
       let pts = 0;
@@ -1933,6 +1933,115 @@
     if (!replay) { s.r = 1; s.ok = ok; s.n = F.length; lxSave(ex); if (s.p == null) { s.p = ok + (ok === F.length && F.length >= 3 ? 2 : 0); lxStore(); if (s.p) ptsAdd(`lx:${LX.slug}:${num}`, s.p, document.title) } else lxStore() }
     ex.querySelectorAll(".lx-bk").forEach(w => w._mark && w._mark()); if (ex._mlDraw) ex._mlDraw();
     sc.textContent = `${t.ok(`${ok} / ${F.length}`)}${s.p ? " · " + t.pts(s.p) : ""}`; lockNote(); lxRefresh();
+  }
+
+  /* ---- 📦 Архив упражнений (11.12, вместо «Школы», просьба преподавателя): упражнения выложенных уроков с проверкой.
+     Данные — archive/index.json и archive/x/<урок>.json (tools/archive_build.py), ответы — check.json урока (lxDec).
+     «За темой слів»: тема → лексика урока и грамматика того же урока (в ней слова этой темы); «За граматикою»: тема Грамматики → упражнения всех уроков.
+     Проверка — та же, что «✏️ Онлайн» (lxOpen / lxCheck, LX.arch): верный ответ видно у уроков старше 14 дней, у новых — только ✓ / ✗. ---- */
+  const ART = {
+    uk: { de: "🇩🇪 Німецька", en: "🇬🇧 Англійська", all: "Усі", th: "🔤 За темою слів", gr: "🧩 За граматикою", lead: "Вправи з уроків з перевіркою. Обери тему слів — і граматику з того самого уроку, або одразу тему граматики.",
+          lex: "Слова", gall: "Уся граматика уроку", back: "← Назад", more: "Показати ще", ex: n => `${n} впр.`, lsn: n => n === 1 ? "1 урок" : `${n} уроки`, load: "Завантажую…", none: "Тут поки порожньо — вправи з’являться, щойно вийдуть уроки цього рівня.",
+          from: "з уроку", wl: "Слова теми", fail: "Не вдалося завантажити архів — онови сторінку.", gsub: "граматика уроку", pick: "Що тренуємо?", nolev: "без рівня" },
+    ru: { de: "🇩🇪 Немецкий", en: "🇬🇧 Английский", all: "Все", th: "🔤 По теме слов", gr: "🧩 По грамматике", lead: "Упражнения из уроков с проверкой. Выбери тему слов — и грамматику из того же урока, или сразу тему грамматики.",
+          lex: "Слова", gall: "Вся грамматика урока", back: "← Назад", more: "Показать ещё", ex: n => `${n} упр.`, lsn: n => n === 1 ? "1 урок" : `${n} урока`, load: "Загружаю…", none: "Здесь пока пусто — упражнения появятся, как только выйдут уроки этого уровня.",
+          from: "из урока", wl: "Слова темы", fail: "Не удалось загрузить архив — обнови страницу.", gsub: "грамматика урока", pick: "Что тренируем?", nolev: "без уровня" } };
+  const AR_LV = ["Starter", "A1", "A2", "B1", "B2", "C1", "C2"];
+  const arLv = l => { const m = String(l.lv || l.st || "").match(/Starter|[ABC][12]/i); return m ? (m[0].length > 2 ? "Starter" : m[0].toUpperCase()) : "" };
+  let AR = null;
+  async function arInit() {
+    if (where().key !== "arch") return;
+    const root = document.getElementById("arx"); if (!root) return;
+    root.innerHTML = `<p class="arx-wait">${ART[lang()].load}</p>`;
+    const I = await jfetch("archive/index.json"); if (!I || !I.L) { root.innerHTML = `<p class="arx-wait">${ART[lang()].fail}</p>`; return }
+    const tls = [...new Set(I.L.map(l => l.tl))];
+    AR = { I, tls, tl: tls.includes(LS("sd_ar_tl")) ? LS("sd_ar_tl") : tls[0], lv: LS("sd_ar_lv") || "", m: LS("sd_ar_m") === "gr" ? "gr" : "th", sel: null, k: "lex", n: 8, X: {}, C: {}, req: 0 };
+    LX = { C: { tl: AR.tl, ex: {}, G: {} }, slug: "arch", st: jparse(LS("sd_lx_arch"), {}) || {}, arch: true, hw: "", hwUrl: "" };
+    root.onclick = arClick; arDraw();
+  }
+  function arLessons() { return AR.I.L.filter(l => l.tl === AR.tl && (!AR.lv || arLv(l) === AR.lv)) }
+  function arDraw() {
+    const t = ART[lang()], l = lang(), G = AR.I.G[AR.tl] || {}, root = document.getElementById("arx"), Ls = arLessons();
+    const lvs = AR_LV.filter(v => AR.I.L.some(x => x.tl === AR.tl && arLv(x) === v));
+    let h = `<p class="arx-lead">${t.lead}</p><div class="arx-bar">` +
+      (AR.tls.length > 1 ? `<div class="arx-row">${AR.tls.map(x => `<button type="button" class="arx-c${x === AR.tl ? " on" : ""}" data-tl="${x}">${t[x] || x}</button>`).join("")}</div>` : "") +
+      `<div class="arx-row">${[""].concat(lvs).map(v => `<button type="button" class="arx-c${v === AR.lv ? " on" : ""}" data-lv="${v}">${v || t.all}</button>`).join("")}</div>` +
+      `<div class="arx-row arx-tabs">${["th", "gr"].map(m => `<button type="button" class="arx-t${m === AR.m ? " on" : ""}" data-m="${m}">${t[m]}</button>`).join("")}</div></div>`;
+    if (AR.sel) h += arSelHead(Ls, G, t, l) + `<div class="arx-list" id="arxl"></div>`;
+    else if (AR.m === "th") {
+      const by = {}; Ls.forEach(x => (by[x.th] = by[x.th] || []).push(x));
+      const th = Object.keys(by).sort((a, b) => AR_LV.indexOf(arLv(by[a][0])) - AR_LV.indexOf(arLv(by[b][0])) || a.localeCompare(b, "de"));
+      h += th.length ? `<div class="arx-grid">${th.map(k => { const xs = by[k], nl = xs.reduce((a, x) => a + x.x.filter(e => e[1] === "lex").length, 0),
+        gs = [...new Set(xs.flatMap(x => x.kg.concat(x.x.filter(e => e[1] === "gram").flatMap(e => e[3]))))].filter(g => G[g]).slice(0, 3);
+        return `<button type="button" class="arx-card" data-th="${escH(k)}"><b lang="${AR.tl}">${escH(k)}</b><small>${[arLv(xs[0]) || t.nolev, t.lsn(xs.length), t.ex(nl) + " · " + t.lex.toLowerCase()].join(" · ")}</small>` +
+          (gs.length ? `<span class="arx-gs">🧩 ${gs.map(g => escH(G[g][l] || G[g].t)).join(" · ")}</span>` : "") + `</button>` }).join("")}</div>` : `<p class="arx-wait">${t.none}</p>`;
+    } else {
+      const cnt = {}; Ls.forEach(x => x.x.forEach(e => { if (e[1] === "gram") e[3].forEach(g => cnt[g] = (cnt[g] || 0) + 1) }));
+      const ids = Object.keys(cnt).filter(g => G[g]).sort((a, b) => AR_LV.indexOf(G[a].lv) - AR_LV.indexOf(G[b].lv) || String(G[a][l]).localeCompare(String(G[b][l])));
+      h += ids.length ? `<div class="arx-grid">${ids.map(g => `<button type="button" class="arx-card" data-g="${g}"><b>${escH(G[g][l] || G[g].t)}</b><small><span lang="${AR.tl}">${escH(G[g].t)}</span> · ${G[g].lv || ""} · ${t.ex(cnt[g])}</small></button>`).join("")}</div>` : `<p class="arx-wait">${t.none}</p>`;
+    }
+    root.innerHTML = h;
+    if (AR.sel) arList();
+  }
+  function arSelHead(Ls, G, t, l) {
+    if (AR.sel.g) return `<div class="arx-sel"><button type="button" class="arx-back">${t.back}</button><h2>🧩 ${escH((G[AR.sel.g] || {})[l] || AR.sel.g)} <small lang="${AR.tl}">${escH((G[AR.sel.g] || {}).t || "")}</small></h2></div>`;
+    const xs = Ls.filter(x => x.th === AR.sel.th), nl = xs.reduce((a, x) => a + x.x.filter(e => e[1] === "lex").length, 0), gc = {};
+    xs.forEach(x => x.x.forEach(e => { if (e[1] === "gram") (e[3].length ? e[3] : ["_"]).forEach(g => gc[g] = (gc[g] || 0) + 1) }));
+    const ng = xs.reduce((a, x) => a + x.x.filter(e => e[1] === "gram").length, 0), ws = [...new Set(xs.flatMap(x => x.w))].slice(0, 24);
+    const chip = (k, txt, n) => `<button type="button" class="arx-c${AR.k === k ? " on" : ""}" data-k="${escH(k)}">${txt} <small>${n}</small></button>`;
+    return `<div class="arx-sel"><button type="button" class="arx-back">${t.back}</button><h2 lang="${AR.tl}">🔤 ${escH(AR.sel.th)}</h2>` +
+      (ws.length ? `<p class="arx-ws"><b>${t.wl}:</b> <span lang="${AR.tl}">${ws.map(escH).join(" · ")}</span></p>` : "") +
+      `<p class="arx-q">${t.pick}</p><div class="arx-row">${chip("lex", "🔤 " + t.lex, nl)}` +
+      Object.keys(gc).filter(g => g !== "_" && G[g]).map(g => chip("g:" + g, "🧩 " + escH(G[g][l] || G[g].t), gc[g])).join("") + (ng ? chip("gall", "🧩 " + t.gall, ng) : "") + `</div></div>`;
+  }
+  function arPicked() {
+    const Ls = arLessons(), out = [];
+    if (AR.sel.g) Ls.forEach(x => x.x.forEach(e => { if (e[1] === "gram" && e[3].includes(AR.sel.g)) out.push([x, e]) }));
+    else Ls.filter(x => x.th === AR.sel.th).forEach(x => x.x.forEach(e => {
+      if (AR.k === "lex" ? e[1] === "lex" : AR.k === "gall" ? e[1] === "gram" : e[1] === "gram" && e[3].includes(AR.k.slice(2))) out.push([x, e]) }));
+    return out.sort((a, b) => (b[0].d || "").localeCompare(a[0].d || ""));
+  }
+  async function arList() {
+    const box = document.getElementById("arxl"); if (!box) return;
+    const t = ART[lang()], P = arPicked(), show = P.slice(0, AR.n), my = ++AR.req;
+    box.innerHTML = `<p class="arx-wait">${t.load}</p>`;
+    const need = [...new Set(show.map(p => p[0].s))];
+    await Promise.all(need.map(async s => {
+      if (!AR.X[s]) AR.X[s] = await jfetch("archive/x/" + encodeURIComponent(s) + ".json");
+      if (!AR.C[s]) { const raw = await jfetch("lessons/" + encodeURIComponent(s) + "/check.json"); try { AR.C[s] = raw && raw.d ? lxDec(raw.d, s) : null } catch (e) { AR.C[s] = null } }
+    }));
+    if (my !== AR.req) return;
+    LX.C.tl = AR.tl; box.innerHTML = "";
+    let i = 0;
+    show.forEach(([L, e]) => {
+      const X = AR.X[L.s], C = AR.C[L.s], E = C && C.ex[e[0]], html = X && X.ex[e[0]]; if (!E || !html) return;
+      const id = L.s + "|" + e[0], old = Date.now() - new Date((L.d || "2000-01-01") + "T12:00:00").getTime() > 14 * 864e5;
+      LX.C.ex[id] = Object.assign({}, E, { u: old }); Object.assign(LX.C.G, C.G || {});
+      const tp = document.createElement("template"); tp.innerHTML = html.trim(); const ex = tp.content.firstElementChild; if (!ex) return;
+      ex.dataset.lx = id; ex.classList.add("arx-ex"); ex.setAttribute("lang", L.l1 || "ru");
+      const n = ex.querySelector("h2 .num"); if (n) n.textContent = ++i;
+      const src = document.createElement("p"); src.className = "arx-src";
+      src.innerHTML = `${AR.sel.g ? `<b lang="${AR.tl}">${escH(L.th)}</b> · ` : ""}${t.from}: ${escH(arLv(L) || "")} · ${escH((L.d || "").split("-").reverse().join("."))}`;
+      box.appendChild(src); box.appendChild(ex);
+      try { lxOpen(ex, true) } catch (err) { }
+    });
+    if (!box.children.length) box.innerHTML = `<p class="arx-wait">${t.none}</p>`;
+    if (P.length > AR.n) box.insertAdjacentHTML("beforeend", `<p class="arx-morew"><button type="button" class="arx-more">${t.more} (${P.length - AR.n})</button></p>`);
+    lxRefresh();
+  }
+  function arClick(ev) {
+    const b = ev.target.closest("button"); if (!b || !AR || b.closest(".ex")) return;
+    const d = b.dataset;
+    if (d.tl) { AR.tl = d.tl; LS("sd_ar_tl", d.tl); AR.lv = ""; LS("sd_ar_lv", ""); AR.sel = null }
+    else if (d.lv !== undefined) { AR.lv = d.lv; LS("sd_ar_lv", d.lv); AR.sel = null }
+    else if (d.m) { AR.m = d.m; LS("sd_ar_m", d.m); AR.sel = null }
+    else if (d.th) { AR.sel = { th: d.th }; AR.k = "lex"; AR.n = 8 }
+    else if (d.g) { AR.sel = { g: d.g }; AR.n = 8 }
+    else if (d.k) { AR.k = d.k; AR.n = 8 }
+    else if (b.classList.contains("arx-back")) AR.sel = null;
+    else if (b.classList.contains("arx-more")) { AR.n += 8; return arList() }
+    else return;
+    arDraw(); if (d.th || d.g) scrollTo({ top: 0, behavior: "smooth" });
   }
   function lxMarks() { const t = LXT[lang()]; document.querySelectorAll(".lx-go").forEach(b => { const ex = b.closest("[data-lx]"), s = ex && LX && LX.st[ex.dataset.lx]; b.textContent = t.go + (s && s.r ? " ✓" : "") }) }
   /* ---- Интерактив упражнений урока (05.12, просьба преподавателя «это же не скан учебника»):
@@ -2248,7 +2357,7 @@
      Переходом остаются только навигация: шапка, главная и ссылки на главной, ход урока (.lnav, a.go, a.next, части одного урока), «← назад»,
      переходы внутри одного раздела тренажёра, ссылки с data-nav. Чужие сайты — в новой вкладке (страница остаётся). */
   const NAVSEL = ".sitebar,.lnav,a.go,a.next,[data-nav]";
-  const spaSec = h => { const a = String(h || "").replace(/^#\/?/, "").split(/[/?]/).filter(Boolean)[0] || ""; return /^(gram|tx|goethe|school|read)$/.test(a) ? a : "train" };
+  const spaSec = h => { const a = String(h || "").replace(/^#\/?/, "").split(/[/?]/).filter(Boolean)[0] || ""; return /^(gram|tx|goethe|read)$/.test(a) ? a : "train" };
   document.addEventListener("click", e => {
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = e.target.closest && e.target.closest("a[href]"); if (!a || a.hasAttribute("download")) return;
@@ -2412,13 +2521,13 @@
     lxRefresh();
   }
   function lxRefresh() { clearTimeout(lkT); lkT = setTimeout(lkFrames, 150) }
-  function refresh() { drawBar(); xmasBar(); drawGuide(); countVisit(); bkDraw() }
+  function refresh() { drawBar(); xmasBar(); drawGuide(); countVisit(); bkDraw(); if (AR) arDraw() }
   window.addEventListener("hashchange", refresh);
   window.siteRefresh = refresh;                // приложение вызывает после смены языка
   if (IN_MEET) { }                                                      // во время видеоурока — без реакций героя и сцены над уроками
   else if (/^(test|lpart)$/.test(where().key)) setTimeout(testReact, 1500);   // сохранённые ответы при загрузке — не реакция
   else hwStage();
-  bkInit(); lkid(); lxInit().catch(() => { }).then(() => { lpTrack(); lkStickers() }).catch(() => { }); xLock().catch(() => { }); lpNag(); refresh(); xmas(); hats(); figInit(); hwSync(); padInit(); ptsInit(); accSync().catch(() => { });
+  bkInit(); lkid(); arInit().catch(() => { }); lxInit().catch(() => { }).then(() => { lpTrack(); lkStickers() }).catch(() => { }); xLock().catch(() => { }); lpNag(); refresh(); xmas(); hats(); figInit(); hwSync(); padInit(); ptsInit(); accSync().catch(() => { });
   /* 📌 помітки на полях уроку і їх синхронізація викладач ↔ учень — окремий файл, лише на частинах уроку (HANDOFF §46) */
   /* ---- 📲 Приложение (PWA, 07.12; HANDOFF §64) ----
      Манифест и значки: на главных страницах они стоят в <head>, а на уроках и тестах ДЗ (их делают навыки) — добавляются отсюда.

@@ -145,7 +145,7 @@ function bindLvSwitch() {
 const D = { meta: null, heroes: null, st: null, topics: {}, lex: {}, index: null, fam: null, extra: { kanal: [], divan: [] } };
 /* разделы грузятся по требованию (05.12): Грамматика (gram.js + tx.js + gramtx.js), Школа (+ school.js), редактор Чтива (edit.js).
    Версии файлов — в words/index.html (window.WR_LAZY); там же их и поднимать. */
-const LAZY = { story: ["story"], gram: ["gram", "tx", "gramtx"], school: ["gram", "tx", "gramtx", "school"], edit: ["edit"] }, lazyP = {};
+const LAZY = { story: ["story"], gram: ["gram", "tx", "gramtx"], edit: ["edit"] }, lazyP = {};
 function need(group) {
   const V = window.WR_LAZY || {};
   return Promise.all(LAZY[group].map(n => lazyP[n] || (lazyP[n] = new Promise((ok, no) => {
@@ -156,13 +156,13 @@ const needed = (group, f) => need(group).then(f, () => { app().innerHTML = head(
 async function getJSON(p) { const r = await fetch(p); if (!r.ok) throw new Error(p + " " + r.status); return r.json() }
 async function useLang(tl) {   // загрузить данные изучаемого языка
   if (D.tl === tl) return;
-  const dr = tl === "en" ? "data_en/" : "data/";
+  const dr = tl === "en" ? "data_lx_en/" : "data_lx/";   // 11.12: темы тренажёра — темы уроков сайта (tools/lx_trainer_build.py); 750 тем (data/, data_en/) — только план лексики
   // всё сразу, а не по очереди (05.12): раньше было ~6 запросов друг за другом
   const opt = (u, d) => getJSON(u).catch(() => d);
-  const stIds = getJSON(`data/story/${tl}/index.json?v=${(window.WR_LAZY || {}).storyData || 1}`).then(x => new Set(x.ids || []), () => new Set());   // серии сериала-RPG (7.12)
+  const stIds = Promise.resolve(new Set());   // серии сериала-RPG (7.12) привязаны к номерам 750 тем — в тренажёре из уроков их нет
   const [meta, st, fam0, extra0, gest, ev, locIds] = await Promise.all([getJSON(dr + "meta.json"), getJSON(dr + "stufen.json"),
-    opt(dr + "family.json", null), opt(dr + "extra.json", null), opt(dr + "gesture.json", null),
-    D.ev ? D.ev : opt("data/evening.json", undefined), D.locs ? D.locIds : opt("data/loc/index.json", [])]);
+    ...(/data_lx/.test(dr) ? [null, null, null] : [opt(dr + "family.json", null), opt(dr + "extra.json", null), opt(dr + "gesture.json", null)]),
+    D.ev ? D.ev : opt("data/evening.json", undefined), D.locs ? D.locIds : []]);   // 3D-локации — тоже к номерам 750 тем
   const fam = fam0 && extra0 ? fam0 : null, extra = fam && extra0 ? extra0 : { kanal: [], divan: [] };
   if (!D.ev) D.ev = ev;
   if (!D.locs) { D.locs = {}; D.locIds = locIds || [] }
@@ -334,8 +334,9 @@ const FORMS = {};
 function formsLoad(tl) { if (FORMS[tl]) return; FORMS[tl] = { f: {} }; fetch(`data/forms_${tl}.json`).then(r => r.ok ? r.json() : null).then(j => { if (j) FORMS[tl] = j }).catch(() => { }) }
 const smart = (ans, target, mode) => window.WRSmart ? WRSmart.diag(ans, target, { tl: TL, mode, forms: FORMS[TL], lex: D.lex, L }) : { ok: cmp(ans) === cmp(target), note: "" };
 let canSay = !!(window.speechSynthesis && window.SpeechSynthesisUtterance) || typeof Audio !== "undefined";
+const NOVOICE = true;   // 11.12: слова не озвучиваем, пока нет своего голосового движка (Sprich-Stimme)
 function say(t, g) {
-  if (!t) return;
+  if (!t || NOVOICE) return;
   const sp = () => {
     if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
     try { const v = voBest(TL); shush(); const u = new SpeechSynthesisUtterance(strip(t)); u.lang = CFG.lang; if (v) u.voice = v; u.rate = .9; speechSynthesis.speak(u) } catch (e) { }
@@ -1245,7 +1246,7 @@ const QICO = { map: '<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9
 const qIco = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${QICO[k]}</svg>`;
 function head() {
   if (!P) return `<header class="top"><a class="brand" href="#/">${TLS[TL].brand}</a><span class="sp"></span><a class="chip" href="../">Sprich Deutsch</a></header>`;
-  const sec = (location.hash.match(/^#\/(read|gram|goethe|tx|school)/) || [])[1], SN = { read: "📖 Чтиво", gram: L === "ru" ? "📐 Грамматика" : "📐 Граматика", goethe: "🎓 Goethe", tx: L === "ru" ? "📚 Тексты" : "📚 Тексти" };
+  const sec = (location.hash.match(/^#\/(read|gram|goethe|tx)/) || [])[1], SN = { read: "📖 Чтиво", gram: L === "ru" ? "📐 Грамматика" : "📐 Граматика", goethe: "🎓 Goethe", tx: L === "ru" ? "📚 Тексты" : "📚 Тексти" };
   return `<header class="top">${sec ? "" : `<a class="brand" href="#/">${TLS[TL].brand}</a>`}<span class="sp"></span><a class="chip" href="#/me" title="${TLS[TL].name}">${TLS[TL].flag}</a><span class="chip">⭐ ${P.xp}</span>${P.streak > 1 ? `<span class="chip">🔥 ${P.streak}</span>` : ""}<a class="chip home" href="#/" title="${U.home}">⌂</a></header>`;
 }
 function route() {
@@ -1262,7 +1263,7 @@ function route() {
     const tl = (typeof P !== "undefined" && P && P.tl) || localStorage.getItem("wr_cur_tl") || "de";
     if (!parts[1]) { location.replace("#/gram"); return }
     return needed("gram", () => txGramHref(tl, +parts[1], parts[2]).then(h => location.replace(h || "#/gram"))) }
-  if (parts[0] === "school") return needed("school", () => viewSchool(parts));          // Школа — без профиля
+  if (parts[0] === "school") return location.replace("../archive.html");          // «Школа» удалена 11.12 — на её месте Архив упражнений
   if (!P) return viewStart();
   if (P.own && P.own.length) ownHydrate();
   if (D.tl !== (P.tl || "de")) { app().innerHTML = head() + `<p class="mute">…</p>`; return useLang(P.tl || "de").then(route) }
@@ -1271,6 +1272,7 @@ function route() {
   if (q.get("review")) { importWords(q.get("review").split(",")); toast(U.hwLink); history.replaceState(null, "", "#/" + parts.join("/")) }
   if (!P.sex && P.hero && hero()) { P.sex = hero().g === "f" ? "f" : "m"; save() }   // старые профили: род — по герою
   if (!P.sex) return viewSex();
+  if (!P.lx) { P.t750 = P.t; P.cur750 = P.cur; P.t = {}; P.cur = 1; P.lx = 1; save() }   // 11.12: тренажёр из уроков — номера тем другие
   if (parts[0] === "hero") { location.replace("#/"); return }
   if (parts[0] === "s") return needed("story", () => viewStory(+parts[1], q.get("h")));   // серия сериала-RPG
   if (parts[0] === "t") { if (D.storyIds && D.storyIds.has(+parts[1]) && !q.has("cards")) { location.replace("#/s/" + parts[1]); return } return viewTopic(+parts[1]) }
@@ -1312,6 +1314,7 @@ function viewSex() {                                    // профиль без
 }
 const tStatus = id => { const r = P.t[id]; if (r && r.st === "done") return "done"; if (r && r.st === "skip") return "skip"; if (id === P.cur) return "cur"; return id < P.cur ? "open" : "lock" };
 function viewMap() {
+  if (D.meta && D.meta.lx) return viewMapLx();
   const st = +(sessionStorage.getItem("wr_stufe") || Math.ceil(P.cur / 75)), due = dueList().length, s0 = (st - 1) * 75;
   let h = head() + `<div class="tabs">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<button data-s="${n}" class="${n === st ? "on" : ""}">${U.stufe} ${n}</button>`).join("")}</div>`;
   const cur = D.byId[P.cur];
@@ -1341,6 +1344,23 @@ function viewMap() {
   if (Date.now() - (P.lastExport || 0) > 7 * 864e5 && Object.keys(P.srs).length > 30) { P.lastExport = Date.now() - 5 * 864e5; save(); toast(U.remind) }
 }
 
+/* 11.12: карта тренажёра из уроков — темы по уровням (свой уровень первым), без замков, праздников и экзаменов; 🖼 — слова с картинкой */
+function viewMapLx() {
+  const want = (LV_WANT[lvl()] || ["A1"]).flatMap(x => x === "B2-C1" ? ["B2", "C1"] : [x]), by = {}, due = dueList().length;
+  D.meta.topics.forEach(t => (by[t.level] = by[t.level] || []).push(t));
+  const lvs = ["A1", "A2", "B1", "B2", "C1"].filter(v => by[v]).sort((a, b) => (want.includes(b) - want.includes(a)));
+  let h = head();
+  if (pickCount()) h += `<a class="box owntile" href="#/own/pick">🧺 <b>${PKT().title}</b> <small class="mute">${pickCount()}</small></a>`;
+  if ((P.own || []).filter(o => !o.need).length) h += `<a class="box owntile" href="#/own">⭐ <b>${RT().own}</b> <small class="mute">${P.own.filter(o => !o.need).length}</small></a>`;
+  if (due) h += `<p class="mute">${U.due(due)} · <a href="#/review">${U.review}</a></p>`;
+  lvs.forEach(v => {
+    h += `<h2>${v}</h2><div class="grid">` + by[v].map(t => { const r = P.t[t.id] || {}, dn = r.st === "done";
+      return `<button class="tile ${dn ? "done" : ""}" data-t="${t.id}"><span class="st">${dn ? "✓" : ""}</span><span class="no">${t.img ? "🖼 " + t.img : t.n}</span><span>${esc(t.name)}</span></button>` }).join("") + `</div>`;
+  });
+  if (!lvs.length) h += `<p class="mute">…</p>`;
+  app().innerHTML = h;
+  $$("[data-t]").forEach(b => b.onclick = () => { location.hash = "#/t/" + b.dataset.t });
+}
 /* ---------- Эпизод ---------- */
 function stepsBar(n) { return `<div class="steps">${U.steps.map((s, i) => `<i class="${i < n ? "done" : i === n ? "on" : ""}" title="${s}"></i>`).join("")}</div>` }
 const FIRST_OF = { "A2": 51, "B1": 101, "B2-C1": 151, "Schrift": 101, "Haupt": 151, "Basis": 1, "A1": 1 };
@@ -1689,7 +1709,7 @@ async function chestRun(E) {
 /* ---------- Повторение отдельно, праздник, экзамен ---------- */
 async function viewReview(kind, n) {
   app().innerHTML = head() + `<p class="mute">…</p>`;
-  const curT = D.byId[Math.min(750, P.cur)] || D.byId[1], t = await topic(curT.ready ? curT.id : 1).catch(() => null);
+  const curT = lxNext() || D.byId[P.cur] || D.meta.topics[0], t = await topic(curT.ready ? curT.id : 1).catch(() => null);
   await ensureDueLoaded(Object.keys(P.srs));
   const p = prof(t || curT, diffOf(curT.id)); let keys, title, need = 0;
   if (kind === "fest") { title = U.fest(n); keys = shuffle(Object.keys(P.srs).filter(k => word(k) && P.srs[k].t > n - 25 && P.srs[k].t <= n)).slice(0, 30) }
@@ -1853,19 +1873,25 @@ async function cloudPull() {   // раз за сеанс: если в облак
 }
 
 /* ---------- Главная: одна кнопка ---------- */
+/* 11.12: следующая тема — первая непройденная своего уровня (уровень ученика → A1 / A2 / B1 / B2-C1), иначе любая непройденная */
+function lxNext() {
+  if (!D.meta || !D.meta.lx) return D.byId[Math.min(750, P.cur)];
+  const want = (LV_WANT[lvl()] || ["A1"]).flatMap(x => x === "B2-C1" ? ["B2", "C1"] : [x]), open = D.meta.topics.filter(t => !(P.t[t.id] && P.t[t.id].st === "done"));
+  return open.find(t => want.includes(t.level)) || open[0] || null;
+}
 function nextAction() {
-  const due = dueList().length, cur = D.byId[Math.min(750, P.cur)];
+  const due = dueList().length, cur = lxNext();
   if (due > 60) return { href: "#/review", label: U.goReview, sub: U.due(due), ico: "🔁" };
   if (cur && cur.ready) return { href: "#/t/" + cur.id, label: U.go, sub: `${U.topic} ${cur.id} · ${cur.name}`, ico: "▶" };
   if (due > 0) return { href: "#/review", label: U.goReview, sub: U.due(due), ico: "🔁" };
   return { href: "#/", label: U.goSoon, sub: "", ico: "⏳", off: true };
 }
 function viewHome() {
-  const a = nextAction(), done = Object.values(P.t).filter(r => r.st === "done").length, cur = D.byId[Math.min(750, P.cur)];
-  const learned = Object.values(P.srs).filter(x => x.b >= 3).length, due = dueList().length, pc = Math.round(done * 100 / 750);
+  const a = nextAction(), done = Object.values(P.t).filter(r => r.st === "done").length, cur = lxNext(), NT = D.meta.topics.length;
+  const learned = Object.values(P.srs).filter(x => x.b >= 3).length, due = dueList().length, pc = Math.round(done * 100 / Math.max(1, NT));
   app().innerHTML = head() + `<div class="homecard"><div class="avatar">${esc((P.name || "?").trim().charAt(0).toUpperCase())}</div><div><div class="hname">${esc(P.name)}</div><small class="mute">${cur ? `${U.topic} ${cur.id} · ${esc(cur.niveau)}` : ""}</small></div></div>
    <a class="btn main huge ${a.off ? "off" : ""}" href="${a.href}"><span class="ico">${a.ico}</span><span><b>${famOn() && !a.off ? SL().go : a.label}</b>${a.sub && !famOn() ? `<small>${esc(a.sub)}</small>` : ""}</span></a>
-   <div class="progress"><div class="bar"><i style="width:${Math.max(2, pc)}%"></i></div><small class="mute">${done} ${U.ofAll} · ${learned} ${U.lvlWords}</small></div>
+   <div class="progress"><div class="bar"><i style="width:${Math.max(2, pc)}%"></i></div><small class="mute">${done} / ${NT} · ${learned} ${U.lvlWords}</small></div>
    ${pickCount() ? `<a class="box owntile" href="#/own/pick">🧺 <b>${PKT().title}</b> <small class="mute">${pickCount()}</small></a>` : ""}${famCorner()}<nav class="quick"><a href="#/map">${qIco("map")}<span>${U.map}</span></a><a href="#/review">${qIco("rev")}<span>${U.review}${due ? ` (${due})` : ""}</span></a><a href="#/diary">${qIco("diary")}<span>${U.diary}</span></a><a href="#/me">${qIco("me")}<span>${U.me}</span></a></nav>${lvSwitch()}<p class="mute src">🔊 Kyutai Pocket TTS (CC BY 4.0) · Alba MacKenna, VCTK (CC BY 4.0) · 🎤 OpenAI Whisper (MIT), Transformers.js · 🧠 Gemma 3 (Gemma Terms of Use), MiniLM (Apache-2.0) · 📖 Wiktionary (CC BY-SA), OpenCorpora (CC BY-SA 3.0), VESUM (CC BY-NC-SA 4.0) · 🧩 Universal Dependencies: German GSD, German HDT, English EWT (CC BY-SA 4.0) · 🔁 Tatoeba (CC BY 2.0 FR), OPUS: OpenSubtitles, TED2020, QED, Apertium rus-ukr (GPL-2)</p>`;
   bindLvSwitch();
   if (Date.now() - (P.lastExport || 0) > 7 * 864e5 && Object.keys(P.srs).length > 30) { P.lastExport = Date.now() - 5 * 864e5; save(); toast(U.remind) }

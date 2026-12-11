@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#F4F5F9"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="img/app/favicon-32.png"><link rel="apple-touch-icon" href="img/app/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Sprich"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Архів вправ · Sprich Deutsch</title>
+<link rel="stylesheet" href="fonts/fonts.css?v=2">
+<style>
+/* Вид упражнений — шаблон страниц урока (как в частях урока), чтобы упражнения архива выглядели так же */
+:root{--paper:#FFFDF8;--ink:#2F2C28;--muted:#857E73;--acc:#E39A2D;--accsoft:#FBF0D6;--accline:#F2CF8E;--hand:#3D6CB5;--gap:#B9B1A3}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.75 "Golos Text","Segoe UI",Roboto,Arial,sans-serif}
+.page{max-width:900px;margin:0 auto;padding:34px 34px 30px}
+.chap{display:flex;align-items:flex-end;gap:18px;border-bottom:1.5px solid var(--acc);padding-bottom:6px;margin-bottom:26px}
+.chap h1{flex:1;margin:0;font-weight:400;font-size:34px;line-height:1.2;color:var(--acc)}
+.bubble{width:54px;height:54px;border:2px solid var(--acc);border-radius:50% 50% 50% 8px;display:grid;place-items:center;color:var(--acc);font-size:24px;font-weight:600;margin-bottom:-28px;background:var(--paper)}
+.sec{font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin:30px 0 4px}
+.lvl{font-size:14px;color:var(--acc);font-weight:600;margin:18px 0 2px}
+.ex{display:grid;grid-template-columns:1fr 190px;gap:0 26px;margin:14px 0 26px;break-inside:avoid}.ex.wide{grid-template-columns:1fr}
+.ex h2{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:19px;font-weight:600;color:var(--acc)}
+.stars{color:var(--acc);font-size:17px;letter-spacing:-2px;min-width:42px;text-align:right}
+.num{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 7px;border-radius:15px;background:var(--acc);color:#fff;font-size:15px;font-weight:600}
+.task{font-weight:600;margin:0 0 8px 50px}.it{margin-left:50px}.it p{margin:0;padding:3px 0}.n{display:inline-block;min-width:26px}
+.eg{color:var(--muted)}.hand{font-family:"Caveat",cursive;color:var(--hand);font-size:21px;line-height:1;padding:0 6px;border-bottom:1px solid var(--gap)}.emo{display:inline-block;margin-right:6px;font-size:1.05em}
+.gap{display:inline-block;min-width:150px;border-bottom:1px solid var(--gap);height:1.1em;vertical-align:-2px}.gap.s{min-width:90px}.gap.l{min-width:260px}
+.side{font-size:14px;line-height:1.5}.box{background:var(--accsoft);padding:8px 12px;border-radius:2px}.box p{margin:0;padding:1.5px 0}
+.gl{margin-top:12px;color:var(--muted)}.gl b{color:var(--acc);font-weight:600}
+.match{display:grid;grid-template-columns:minmax(0,1.5fr) 30px minmax(0,1fr);gap:6px 12px;margin-left:50px}
+.cb{width:22px;height:22px;border:1.5px solid var(--accline);border-radius:3px;margin-top:4px}.cb.done{display:grid;place-items:center;font-family:"Caveat",cursive;color:var(--hand);font-size:19px}
+.reading{margin-left:50px;background:#fff;border:1px solid var(--accline);box-shadow:3px 4px 0 var(--accsoft);padding:14px 20px}.reading p{margin:0 0 6px}
+.sn{color:var(--muted);font-size:13px;margin-right:2px}.hint{color:var(--muted);font-size:14px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--accline);padding:6px 10px;text-align:left}th{color:var(--acc);font-weight:600}
+.foot{display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--accline);margin-top:30px;padding-top:6px;font-size:13px;color:var(--muted)}.foot b{color:var(--ink);font-weight:600}
+.collage{display:block;width:100%;height:auto;border:1px solid var(--accline);border-radius:4px;box-shadow:3px 4px 0 var(--accsoft);background:#fff}
+.pic{margin:6px 0 24px 50px}.pic img{display:block;width:100%;height:auto;border:1px solid var(--accline);border-radius:4px;box-shadow:3px 4px 0 var(--accsoft);background:#fff}
+@media (max-width:700px){.ex{grid-template-columns:1fr}.side{margin:8px 0 0 50px}}
+
+
+
+
+/*dc*/.page{position:relative;overflow:hidden}.dc-layer{position:absolute;inset:0;pointer-events:none;z-index:0}.page>*:not(.dc-layer){position:relative;z-index:1}
+.dc-m{position:absolute;width:32px;height:32px}.dc-wm{position:absolute;right:24px;top:22%;width:300px;height:300px;opacity:.06}
+.dc-twig{position:absolute;top:0;right:80px;width:250px;height:100px}.chap h1{padding-right:170px}
+.dc-ground{margin-top:10px}.dc-ground svg{display:block;width:100%;height:70px}
+.dc-rain .chap{background:repeating-linear-gradient(105deg,transparent 0 12px,rgba(61,108,181,.10) 12px 13px)}
+.dc-fog .chap{background:linear-gradient(180deg,rgba(190,202,212,0),rgba(190,202,212,.35) 45%,rgba(190,202,212,0) 90%)}
+.dc-snow .chap{background-image:radial-gradient(#C9D9E4 1.4px,transparent 1.8px),radial-gradient(#C9D9E4 1px,transparent 1.4px);background-size:28px 28px,17px 17px;background-position:0 0,9px 11px}
+/*/dc*/
+/* ===== 📦 Архив упражнений (11.12, вместо «Школы»): логика — site.js (arInit), данные — archive/ (tools/archive_build.py) ===== */
+body{background:#F4F5F9}.page.arx{max-width:960px;background:var(--paper);border-radius:22px;margin:84px auto 40px;box-shadow:0 1px 0 #E2E5EE}
+.arx .chap h1{font-family:'Unbounded','Onest',sans-serif;font-size:28px;color:#B87500}.arx .chap{border-color:#B87500}
+.arx-lead{color:var(--muted);margin:0 0 14px;font-size:15.5px;line-height:1.5}
+.arx-bar{display:grid;gap:8px;margin:0 0 18px}.arx-row{display:flex;flex-wrap:wrap;gap:6px}
+.arx-c,.arx-t{border:1.5px solid #E2E5EE;background:#fff;border-radius:999px;padding:6px 13px;font:600 14px/1.2 'Onest',sans-serif;color:#1C2238;cursor:pointer}
+.arx-c small{color:#8A90A6;font-weight:500;margin-left:3px}.arx-c.on,.arx-t.on{background:#B87500;border-color:#B87500;color:#fff}.arx-c.on small{color:#FBF1D9}
+.arx-t{font-size:15px;padding:8px 16px}
+.arx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.arx-card{text-align:left;border:1.5px solid #E2E5EE;background:#fff;border-radius:16px;padding:12px 14px;cursor:pointer;display:grid;gap:4px;font-family:'Onest',sans-serif;color:#1C2238;transition:transform .12s,border-color .12s}
+.arx-card:hover{border-color:#B87500;transform:translateY(-1px)}.arx-card b{font-size:16px;line-height:1.25}.arx-card small{color:#636A82;font-size:13px}
+.arx-gs{font-size:12.5px;color:#B87500;line-height:1.3}
+.arx-sel{border-bottom:1.5px dashed #E2CFA0;padding-bottom:12px;margin-bottom:14px}.arx-sel h2{margin:8px 0 6px;font:700 21px/1.25 'Onest',sans-serif;color:#1C2238}.arx-sel h2 small{font-weight:500;color:#8A90A6;font-size:14px}
+.arx-back{border:0;background:none;color:#B87500;font:600 14px 'Onest',sans-serif;cursor:pointer;padding:4px 0}
+.arx-ws{font-size:14px;color:#636A82;margin:0 0 8px;line-height:1.5}.arx-q{margin:6px 0;font-weight:600;font-size:14px}
+.arx-src{margin:22px 0 -6px;font-size:12.5px;color:#8A90A6;font-family:'Onest',sans-serif}.arx-src b{color:#B87500}
+.arx-wait{color:#636A82;padding:18px 0}.arx-morew{text-align:center;margin:20px 0}
+.arx-more{border:0;background:#B87500;color:#fff;border-radius:999px;padding:10px 20px;font:600 15px 'Onest',sans-serif;cursor:pointer}
+@media(max-width:620px){.page.arx{margin:70px 0 0;border-radius:0;padding:22px 14px}.arx .ex{grid-template-columns:1fr}}
+</style>
+</head><body>
+<div class="page arx"><div class="chap"><h1 data-ru="📦 Архив упражнений">📦 Архів вправ</h1></div>
+<div id="arx"></div></div>
+<script src="site.js?v=50" defer></script>
+</body></html>

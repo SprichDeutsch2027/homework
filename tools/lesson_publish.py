@@ -207,6 +207,7 @@ def main():
     a.add_argument("--grammar", default="", help="ключевая грамматика урока для панели «Грамматика задания», если нет plan.md: «G09»")
     a.add_argument("--for", dest="for_nicks", default="", help="ники учеников через запятую: урок встаёт у них в «Мои уроки» с пометкой «назначено» (в lessons.json — только хеши ников); добавляется к прежним")
     a.add_argument("--for-clear", action="store_true", help="снять все назначения урока (можно вместе с --for: заменить список)")
+    a.add_argument("--words2", help="слова урока для тренажёра: строки «слово | перевод на украинский | перевод на русский» (сокращённый сценарий 11.12) → meta.words2")
     a.add_argument("--push", action="store_true")
     x = a.parse_args()
     site = x.site.rstrip("/") + "/"
@@ -283,6 +284,12 @@ def main():
         hs = [hashlib.sha256(("sd-for|" + n.strip().lower()).encode("utf-8")).hexdigest()[:12] for n in x.for_nicks.split(",") if n.strip()]
         meta["for"] = sorted(set(meta.get("for", [])) | set(hs))
         print("Назначено:", ", ".join(n.strip() for n in x.for_nicks.split(",") if n.strip()), f"(всего назначений у урока: {len(meta['for'])})")
+    if x.words2 and os.path.exists(x.words2):   # 11.12: перевод слов урока на оба языка — для тренажёра (tools/lx_trainer_build.py)
+        w2 = []
+        for ln in open(x.words2, encoding="utf-8"):
+            p = [c.strip() for c in ln.strip().strip("|").split("|")]
+            if len(p) >= 3 and p[0] and not p[0].startswith("#"): w2.append({"w": p[0], "uk": p[1], "ru": p[2]})
+        if w2: meta["words2"] = w2; print(f"Слова для тренажёра (uk + ru): {len(w2)}")
     nav = apply_nav(d, meta)
     json.dump(meta, open(mp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(lesson_index(meta, x.repo))
@@ -308,8 +315,13 @@ def main():
     if meta.get("hw"): print(f"  Домашнее: {meta['hw']}")
     if nav: print("  Кнопки перехода: части " + ", ".join(map(str, nav)))
     print(f"--slug {slug}")
+    # 11.12: Архив упражнений и тренажёр из уроков пополняются сами (без кредитов: только скрипты)
+    try:
+        subprocess.run([sys.executable, os.path.join(x.repo, "tools", "archive_build.py"), "--only", slug], check=False, timeout=300)
+        if meta.get("hw"): subprocess.run([sys.executable, os.path.join(x.repo, "tools", "lx_trainer_build.py")], check=False, timeout=900)
+    except Exception as ex: print("⚠ архив / тренажёр не обновлены:", ex)
     if x.push:
-        git(x.repo, "add", "lessons", "lessons.json")
+        git(x.repo, "add", "lessons", "lessons.json", "archive", "words/data_lx", "words/data_lx_en", "words/img/lx")
         r = git(x.repo, "-c", "user.name=Claude", "-c", "user.email=noreply@anthropic.com", "commit", "-qm", f"Урок: {meta.get('title', slug)}")
         if r.returncode and "nothing to commit" not in r.stdout + r.stderr: sys.exit(r.stderr)
         br = git(x.repo, "rev-parse", "--abbrev-ref", "HEAD").stdout.strip() or "main"
