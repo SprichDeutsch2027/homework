@@ -3,7 +3,172 @@
  "items": [
   {
    "id": "de8_U5_part3_0",
-   "s": "Das Buch ist rot.",
+   "s": "Entschuldigung, ist das Ihr Handy?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_1",
+   "s": "Es ist lila.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_2",
+   "s": "Und was ist das auf der Bank?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_3",
+   "s": "Er ist grün.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_4",
+   "s": "Wem gehört er?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_5",
+   "s": "Aber hier ist eine Flasche.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_6",
+   "s": "Sie ist hellblau.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_7",
+   "s": "Sind das Ihre Sachen?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_8",
+   "s": "Und da kommt der Bus.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_9",
+   "s": "Ist das Ihr Bus?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_10",
+   "s": "Ach so, Sie warten noch.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_11",
+   "s": "Viel Spaß beim Lesen!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_12",
+   "s": "Gehört das Ihnen?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_13",
+   "s": "Schönen Tag noch!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_14",
+   "s": "Deine Freundin hat keinen Regenschirm.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_15",
+   "s": "Dein Kollege sucht den Geldbeutel.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_16",
+   "s": "Die Nachbarin hat viele Flaschen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_17",
+   "s": "Sie sind leer.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_18",
+   "s": "Zwei Rucksäcke sind ganz gleich.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_19",
+   "s": "Ein Paket ist da.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_20",
+   "s": "Es ist sehr schwer.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_21",
+   "s": "Dein Freund hat keine Fahrkarte.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_22",
+   "s": "Die Bahn kommt.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_23",
+   "s": "Der Brief ist nicht für dich.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_24",
+   "s": "Im Hof ist ein Spielzeug.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_25",
+   "s": "Kein Kind ist da.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_26",
+   "s": "Am Samstag kaufe ich Blumen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_27",
+   "s": "Zum Geburtstag bekomme ich ein Geschenk.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_28",
+   "s": "Wo sind deine Schlüssel zu Hause?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_29",
+   "s": "Wo ist dein Handy am Abend?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_30",
+   "s": "Hast du viele Bücher?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_31",
+   "s": "Wo sind sie?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_32",
+   "s": "Brauchst du eine Brille?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de8_U5_part3_33",
+   "s": "Was ist immer in der Tasche?",
    "src": "part3.html"
   }
  ]
