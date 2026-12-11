@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang="de" data-theme="light"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zwischen Dorf und Großstadt · Schreiben</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f3;--paper:#fff;--ink:#1d2530;--muted:#5d6876;--line:#d8dde4;--soft:#f5f7f9;--head:#232c37;--head-ink:#eef2f6;--accent:#2f6a8a;--accent-ink:#fff;--accent-soft:#e3edf3;--chip:#f0f3f6;--gap:#fff3cf;--gap-ink:#6b4e00;--ok:#2e7d5b}
+:root[data-theme=dark]{--bg:#12161b;--paper:#1a2027;--ink:#e3e8ee;--muted:#9aa6b3;--line:#2f3943;--soft:#20272f;--head:#0c1014;--head-ink:#e3e8ee;--accent:#7db3d3;--accent-ink:#0c1014;--accent-soft:#1f2e39;--chip:#242c35;--gap:#3a3220;--gap-ink:#f1d48a;--ok:#6cc39b}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3","Segoe UI",system-ui,sans-serif;transition:background .2s,color .2s}
+.bar{position:sticky;top:0;z-index:5;background:var(--head);color:var(--head-ink);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.bar .in{max-width:960px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.02em}.brand small{display:block;font-weight:400;opacity:.75;font-size:12.5px;letter-spacing:0}
+.sp{flex:1}
+.btn{border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit;font:inherit;font-size:14px;padding:5px 11px;border-radius:7px;cursor:pointer}
+.btn:hover{background:rgba(255,255,255,.08)}
+.timer{font-variant-numeric:tabular-nums;font-weight:600;font-size:15px;padding:4px 10px;border-radius:7px;background:rgba(255,255,255,.08)}
+.timer.run{background:var(--accent);color:var(--accent-ink)}.timer.end{background:#b3412f;color:#fff}
+main{max-width:960px;margin:0 auto;padding:22px 20px 60px}
+.note{font-size:12.5px;color:var(--muted);margin:0 0 14px}
+.cover{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:18px}
+.cover h1{margin:0 0 6px;font-size:26px}.cover p{margin:4px 0;color:var(--muted)}
+.teil{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin:0 0 20px;overflow:hidden}
+.th{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--soft)}
+.pill{background:var(--head);color:var(--head-ink);font-weight:700;padding:3px 12px;border-radius:999px;font-size:14px}
+:root[data-theme=dark] .pill{background:var(--accent);color:var(--accent-ink)}
+.th .time{color:var(--muted);font-size:14px}
+.tb{padding:16px 20px 20px}
+.task{font-weight:600;margin:0 0 4px}.ctx{margin:0 0 4px}
+.bsp{border-left:3px solid var(--accent);background:var(--accent-soft);padding:8px 12px;border-radius:0 8px 8px 0;margin:12px 0;font-size:15px}
+.bsp b{font-weight:600}
+.items{list-style:none;margin:12px 0;padding:0}
+.items li{display:flex;align-items:flex-start;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.items li:last-child{border-bottom:0}
+.nr{min-width:28px;font-weight:700;color:var(--accent)}
+.q{flex:1}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;width:30px;height:30px;line-height:28px;text-align:center;border:1px solid var(--line);border-radius:7px;background:var(--chip);cursor:pointer;font-weight:600;user-select:none}
+.chips input:checked+span{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.chips input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--paper)}
+.card h3{margin:0 0 6px;font-size:16px}.card h3 .let{display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;border-radius:6px;background:var(--head);color:var(--head-ink);margin-right:8px;font-size:13px}
+:root[data-theme=dark] .card h3 .let{background:var(--accent);color:var(--accent-ink)}
+.read{font-family:"Source Serif 4",Georgia,serif;font-size:16.5px;line-height:1.65}
+.read p{margin:0 0 10px}
+.article{border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:12px 0}
+.article h2{font-family:"Source Sans 3",system-ui,sans-serif;margin:0;font-size:22px;text-align:center}
+.article .sub{text-align:center;color:var(--muted);margin:2px 0 14px;font-style:italic}
+.gap{display:inline-block;background:var(--gap);color:var(--gap-ink);font-family:"Source Sans 3",system-ui,sans-serif;font-weight:700;font-size:13.5px;padding:0 7px;border-radius:5px;white-space:nowrap}
+.opts{list-style:none;padding:0;margin:8px 0}
+.opts li{display:flex;gap:10px;padding:5px 0}
+.opts .let{font-weight:700;min-width:20px;color:var(--accent)}
+.mc{margin:10px 0 14px}.mc .stem{display:flex;gap:12px;font-weight:600}
+.mc label{display:flex;gap:10px;align-items:flex-start;padding:5px 8px;margin:3px 0 3px 40px;border-radius:7px;cursor:pointer;border:1px solid transparent}
+.mc label:hover{background:var(--soft)}
+.mc input{margin-top:5px;accent-color:var(--accent)}
+.mc label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.op .author{display:block;text-align:right;color:var(--muted);font-size:14px;margin-top:6px;font-family:"Source Sans 3",system-ui,sans-serif}
+.doc{display:grid;grid-template-columns:260px 1fr;gap:18px;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+@media(max-width:720px){.doc{grid-template-columns:1fr}}
+.doc h2{grid-column:1/-1;margin:0;font-size:20px;text-align:center}.doc .sub{grid-column:1/-1;text-align:center;color:var(--muted);margin-top:-12px}
+.toc{background:var(--soft);border-radius:8px;padding:10px 14px;font-size:15px;align-self:start}
+.toc b{display:block;margin-bottom:6px}
+.para h4{margin:10px 0 4px;font-family:"Source Sans 3",system-ui,sans-serif}.para h4:first-child{margin-top:0}
+.sheet table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.sheet td{border:1px solid var(--line);padding:6px 8px;text-align:center;width:10%}
+.sheet td b{color:var(--accent)}
+.sheet .empty{color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.abtn{border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:600;padding:7px 14px;border-radius:8px;cursor:pointer}
+.abtn.ghost{background:transparent;color:var(--accent)}
+.toast{color:var(--ok);font-weight:600;align-self:center;opacity:0;transition:opacity .2s}.toast.on{opacity:1}
+.points{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+@media(max-width:720px){.points{grid-template-columns:1fr}}
+.points div{border:1px dashed var(--accent);border-radius:10px;padding:10px 14px;background:var(--accent-soft)}
+.points div:nth-child(1){transform:rotate(-1deg)}.points div:nth-child(2){transform:rotate(.8deg)}.points div:nth-child(3){transform:rotate(.6deg)}.points div:nth-child(4){transform:rotate(-.8deg)}
+ul.bul{margin:8px 0 8px 2px;padding-left:20px}
+textarea{width:100%;min-height:220px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:16px/1.6 "Source Serif 4",Georgia,serif;padding:12px 14px;resize:vertical}
+textarea.notes{min-height:140px;font-family:"Source Sans 3",system-ui,sans-serif}
+.wc{font-size:14px;color:var(--muted);margin-top:6px}.wc b{color:var(--ink)}
+.themes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:720px){.themes{grid-template-columns:1fr}}
+.theme{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.theme .lbl{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.theme h3{margin:2px 0 8px;font-size:20px}
+.question{font-size:21px;font-weight:700;text-align:center;padding:16px;border:1px solid var(--line);border-radius:10px;margin:12px 0;background:var(--soft)}
+.stich{columns:2;margin:6px 0}
+.tmini{margin-left:auto}
+.tmini .btn{border-color:var(--line);color:var(--ink)}
+.ex{margin:0 0 18px}.ex h3{margin:0 0 4px;font-size:17px}.ex .inst{margin:0 0 6px;font-weight:600}
+.ex ol{margin:6px 0;padding-left:22px}.ex li{padding:5px 0}
+.line{display:block;border-bottom:1px solid var(--line);height:26px;margin-top:2px}
+footer{max-width:960px;margin:0 auto;padding:0 20px 30px;color:var(--muted);font-size:12.5px}
+@media print{.bar,.actions,.tmini,.noprint{display:none!important}body{background:#fff;color:#000}.teil,.cover{break-inside:avoid-page;border-color:#bbb}main{padding:0}textarea{min-height:420px;border:1px solid #999}}
+</style></head>
+<body data-key="b2t-J-Zwischen Dorf und Großstadt-s" data-items="0" data-title="Zwischen Dorf und Großstadt · Schreiben">
+<div class="bar"><div class="in"><div class="brand">Prüfungstraining B2<small>Thema 7 · Jugendliche · Schreiben</small></div><div class="sp"></div><span class="timer" data-min="75"></span><button class="btn" id="theme" type="button">Hell / Dunkel</button></div></div>
+<main>
+<p class="note">Übungsmaterial im Format des Goethe-Zertifikats B2 · kein offizielles Prüfungsmaterial.</p>
+<div class="cover"><h1>Schreiben</h1><p>Das Modul Schreiben hat zwei Teile.</p><p>In Teil 1 schreibst du einen Forumsbeitrag. In Teil 2 schreibst du eine Nachricht.</p><p>Du kannst mit jeder Aufgabe beginnen.</p><p>Hilfsmittel (z. B. Wörterbücher, Handys/mobile Endgeräte) sind nicht erlaubt.</p><p>75 Minuten</p></div><section class="teil" id="teil1"><div class="th"><span class="pill">Teil 1</span><span class="time">vorgeschlagene Arbeitszeit: 50 Minuten</span></div><div class="tb"><p class="ctx"><b>Du hast im Radio eine Diskussionssendung zum Thema „Nach dem Abitur: in die Großstadt oder auf dem Land bleiben?“ gehört. Im Online-Gästebuch der Sendung findest du folgende Meinung: „Auf dem Land ist doch nichts los. Wer jung ist und etwas erleben will, muss in eine Großstadt ziehen – alles andere ist verschenkte Zeit.“ (Moritz, 19) Schreibe nun deine Meinung.</b></p><ul class="bul"><li>Äußere deine Meinung dazu, ob junge Leute nach der Schule in eine Großstadt ziehen sollten.</li><li>Nenne Gründe, warum manche Jugendliche lieber auf dem Land bleiben.</li><li>Beschreibe, was für dich einen Ort lebenswert macht.</li><li>Nenne Nachteile des Lebens in einer Großstadt.</li></ul><p>Denke an eine Einleitung und einen Schluss. Bei der Bewertung wird darauf geachtet, wie genau die Inhaltspunkte bearbeitet sind, wie korrekt der Text ist und wie gut die Sätze und Abschnitte sprachlich miteinander verknüpft sind. Schreibe circa 150 Wörter.</p><p class="task" style="margin-top:14px">Dein Text</p><textarea data-k="s1" spellcheck="false" placeholder="…"></textarea><div class="wc" id="wc-s1">Wörter: <b>0</b> · Ziel: circa 150</div><div class="actions"><button class="abtn" data-copy="s1" data-label="Teil 1" type="button">Text kopieren</button><span class="toast" id="toast-s1">Kopiert ✓</span></div></div></section><section class="teil" id="teil2"><div class="th"><span class="pill">Teil 2</span><span class="time">vorgeschlagene Arbeitszeit: 25 Minuten</span></div><div class="tb"><p class="ctx">In deiner Stadt soll die alte Tuchfabrik neben deiner Schule abgerissen werden, damit dort ein Parkhaus und Büros entstehen können. Herr Brandt vom Stadtplanungsamt hat die Schülervertretung zu einem Infoabend über das Projekt eingeladen. Du bist Mitglied der Schülervertretung, kannst an dem Termin aber nicht teilnehmen.</p><p class="task">Schreibe Herrn Brandt eine Nachricht.</p><div class="points"><div>Bedanke dich für die Einladung und entschuldige dich höflich.</div><div>Erkläre, warum das Gebäude für Jugendliche wichtig ist.</div><div>Mache einen Vorschlag, wie man die Fabrik nutzen könnte.</div><div>Bitte um Informationen über die nächsten Schritte.</div></div><p>Überlege dir eine passende Reihenfolge für die Inhaltspunkte. Bei der Bewertung wird darauf geachtet, wie genau die Inhaltspunkte bearbeitet sind, wie korrekt der Text ist und wie gut die Sätze und Abschnitte sprachlich miteinander verknüpft sind. Vergiss nicht Anrede und Gruß. Schreibe circa 100 Wörter.</p><p class="task" style="margin-top:14px">Dein Text</p><textarea data-k="s2" spellcheck="false" placeholder="…"></textarea><div class="wc" id="wc-s2">Wörter: <b>0</b> · Ziel: circa 100</div><div class="actions"><button class="abtn" data-copy="s2" data-label="Teil 2" type="button">Text kopieren</button><span class="toast" id="toast-s2">Kopiert ✓</span></div><div class="actions"><button class="abtn ghost" data-reset="1" type="button">Zurücksetzen</button></div></div></section>
+</main>
+<footer>Zwischen Dorf und Großstadt · Schreiben</footer>
+<script>
+(function(){
+const root=document.documentElement, KEY=document.body.dataset.key;
+let st={}; try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+try{const t=localStorage.getItem('b2-theme'); if(t) root.dataset.theme=t;}catch(e){}
+document.getElementById('theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('b2-theme',root.dataset.theme)}catch(e){}};
+// ответы
+document.querySelectorAll('input[type=radio]').forEach(r=>{ if(st[r.name]===r.value) r.checked=true;
+  r.addEventListener('change',()=>{st[r.name]=r.value;save();sheet()}); });
+// тексты
+document.querySelectorAll('textarea[data-k]').forEach(t=>{ if(st[t.dataset.k]) t.value=st[t.dataset.k];
+  const upd=()=>{st[t.dataset.k]=t.value;save(); const w=document.getElementById('wc-'+t.dataset.k); if(w){const n=(t.value.trim().match(/\S+/g)||[]).length; w.querySelector('b').textContent=n;}};
+  t.addEventListener('input',upd); upd(); });
+function sheet(){ const s=document.getElementById('sheet'); if(!s) return;
+  s.querySelectorAll('td[data-q]').forEach(td=>{const v=st['q'+td.dataset.q]; td.innerHTML=td.dataset.q+' <b>'+(v||'·')+'</b>'; td.classList.toggle('empty',!v)}); }
+sheet();
+function copy(txt,el){ const done=()=>{if(el){el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1600)}};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,()=>fb())}else fb();
+  function fb(){const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()} }
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{
+  const what=b.dataset.copy, head=document.body.dataset.title;
+  let txt='';
+  if(what==='answers'){ const n=+document.body.dataset.items; const a=[]; for(let i=1;i<=n;i++) a.push(i+(st['q'+i]||'–')); txt=head+' · Antworten: '+a.join(' '); }
+  else { const t=document.querySelector('textarea[data-k="'+what+'"]'); txt=head+' · '+b.dataset.label+':\n'+(t?t.value:''); }
+  copy(txt,document.getElementById('toast-'+what)); });
+document.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>{ if(!confirm('Alles zurücksetzen?'))return; st={};save();location.reload(); });
+// таймеры
+document.querySelectorAll('.timer').forEach(el=>{ const total=+el.dataset.min*60; let left=total, id=null;
+  const show=()=>{const m=Math.floor(Math.abs(left)/60), s=Math.abs(left)%60; el.textContent=(left<0?'+':'')+m+':'+String(s).padStart(2,'0'); el.classList.toggle('end',left<=0)};
+  show();
+  el.onclick=()=>{ if(id){clearInterval(id);id=null;el.classList.remove('run')} else {id=setInterval(()=>{left--;show()},1000);el.classList.add('run')} };
+  el.ondblclick=()=>{clearInterval(id);id=null;left=total;el.classList.remove('run');show()};
+  el.title='Klick: Start/Pause · Doppelklick: zurücksetzen'; });
+})();
+</script><script src="../../site.js?v=49" defer></script><!--lnav--><style>.lnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:28px 0 6px}.lnav a{display:inline-block;padding:11px 20px;border-radius:22px;font:600 16px 'Golos Text',system-ui,sans-serif;text-decoration:none;border:2px solid var(--acc,#7357F6);color:var(--acc,#7357F6);background:#fff}.lnav a.next{background:var(--acc,#7357F6);color:#fff}.lnav a:hover{filter:brightness(.95)}@media print{.lnav{display:none}}</style><nav class="lnav"><a href="./">Страница урока</a></nav><!--/lnav--></body></html>
