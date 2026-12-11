@@ -123,5 +123,11 @@
  ],
  "part2": true,
  "part3": true,
- "hw": "https://sprichdeutsch2027.github.io/homework/de10_U8_Starter_2026-12-11.html"
+ "hw": "https://sprichdeutsch2027.github.io/homework/de10_U8_Starter_2026-12-11.html",
+ "extra": [
+  {
+   "file": "extra1.html",
+   "title": "Das Wetter heute · дополнительные упражнения"
+  }
+ ]
 }
