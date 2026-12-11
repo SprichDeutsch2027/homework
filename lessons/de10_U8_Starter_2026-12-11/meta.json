@@ -88,6 +88,37 @@
    "ex": "Es sind zehn Grad.",
    "ext": "Десять градусов.",
    "k": "c"
+  },
+  {
+   "w": "scheinen",
+   "f": "es scheint",
+   "tr": "светить",
+   "ex": "Die Sonne scheint.",
+   "ext": "Светит солнце.",
+   "k": "s"
+  },
+  {
+   "w": "nass",
+   "tr": "мокрый",
+   "ex": "Die Straße ist nass.",
+   "ext": "Улица мокрая.",
+   "k": "s"
+  },
+  {
+   "w": "die Wolke",
+   "f": "die Wolken",
+   "tr": "облако, туча",
+   "ex": "Keine Wolke!",
+   "ext": "Ни облачка!",
+   "k": "s"
+  },
+  {
+   "w": "der Schirm",
+   "f": "die Schirme",
+   "tr": "зонт",
+   "ex": "Mein Schirm ist zu Hause.",
+   "ext": "Мой зонт дома.",
+   "k": "s"
   }
  ],
  "part2": true,
