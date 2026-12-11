@@ -3,67 +3,227 @@
  "items": [
   {
    "id": "de8_U5_part1_0",
-   "s": "Trinkst du oft Kaffee?",
+   "s": "Hast du ein Auto?",
    "src": "part1.html"
   },
   {
    "id": "de8_U5_part1_1",
-   "s": "Nimmst du oft ein Taxi?",
+   "s": "Welche Farbe hat es?",
    "src": "part1.html"
   },
   {
    "id": "de8_U5_part1_2",
-   "s": "Arbeitest du heute im Büro?",
+   "s": "Welche Farbe hat deine Tasse?",
    "src": "part1.html"
   },
   {
    "id": "de8_U5_part1_3",
-   "s": "Bist du oft im Supermarkt?",
+   "s": "Hast du ein Fahrrad?",
    "src": "part1.html"
   },
   {
    "id": "de8_U5_part1_4",
-   "s": "Ich habe kein Auto.",
+   "s": "Fährst du oft?",
    "src": "part1.html"
   },
   {
    "id": "de8_U5_part1_5",
-   "s": "Dennis ist heute im Büro.",
+   "s": "Hast du jetzt einen Kuli?",
    "src": "part1.html"
   },
   {
    "id": "de8_U5_part1_6",
-   "s": "Felix, was ist das?",
+   "s": "Ist deine Zahnbürste weiß?",
    "src": "part1.html"
   },
   {
    "id": "de8_U5_part1_7",
-   "s": "Sie ist alt, aber sehr schön.",
+   "s": "Hast du eine Katze?",
    "src": "part1.html"
   },
   {
    "id": "de8_U5_part1_8",
-   "s": "Kein Problem, Dennis.",
+   "s": "Ist sie grau?",
    "src": "part1.html"
   },
   {
    "id": "de8_U5_part1_9",
-   "s": "Wo ist dein Schlüssel jetzt?",
+   "s": "Du kaufst einen Laptop.",
    "src": "part1.html"
   },
   {
    "id": "de8_U5_part1_10",
-   "s": "Ist deine Tasche blau?",
+   "s": "Was ist wichtig?",
    "src": "part1.html"
   },
   {
    "id": "de8_U5_part1_11",
-   "s": "Welche Farbe hast du gern?",
+   "s": "Felix ist in der Büroküche.",
    "src": "part1.html"
   },
   {
    "id": "de8_U5_part1_12",
-   "s": "Was ist zu Hause rot?",
+   "s": "Er liebt Rätsel.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_13",
+   "s": "Ein Rätsel für dich!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_14",
+   "s": "Nein, das ist kein Baum.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_15",
+   "s": "Wir sind im Büro!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_16",
+   "s": "Felix öffnet die Tasche.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_17",
+   "s": "Und da ist er!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_18",
+   "s": "Der Kaffee ist heute für dich.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_19",
+   "s": "Eine Frage zum Raten: Was ist das?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_20",
+   "s": "Damit telefonierst du.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_21",
+   "s": "Er ist auf dem Rücken.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_22",
+   "s": "Die Tomate hat diese Farbe.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_23",
+   "s": "Damit öffnest du die Tür.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_24",
+   "s": "Viele Farben zusammen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_25",
+   "s": "Sie ist auf der Nase.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_26",
+   "s": "So ist eine Banane.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_27",
+   "s": "Du liest es.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_28",
+   "s": "Es hat viele Seiten.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_29",
+   "s": "Die Kinder malen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_30",
+   "s": "Sie brauchen viele .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_31",
+   "s": "Im Kühlschrank sind drei Milch.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_32",
+   "s": "Ohne Licht ist alles .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_33",
+   "s": "Mama trägt zwei .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_34",
+   "s": "Da ist Gemüse drin.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_35",
+   "s": "Der ist leer.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_36",
+   "s": "Im Frühling ist der Park .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_37",
+   "s": "Alle Leute haben .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_38",
+   "s": "Das Wasser im Pool ist .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_39",
+   "s": "Ich kaufe eine Flasche von Wasser.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_40",
+   "s": "Die Ampel brennt grün.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_41",
+   "s": "Meine Oma geht in einer Brille.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_42",
+   "s": "Welche Farbe ist deine Tasche?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_43",
+   "s": "Der Rucksack ist hinter dem Rücken.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de8_U5_part1_44",
+   "s": "Das Buch ist in Deutsch.",
    "src": "part1.html"
   }
  ]
