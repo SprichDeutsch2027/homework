@@ -1,0 +1,49 @@
+# 📦 Размер сайта (HANDOFF §70, 12.12 — вместо плановой задачи Claude «Размер сайта», без кредитов).
+# GitHub Pages: опубликованный сайт — не больше 1 ГБ. По понедельникам и четвергам считаем размер без .git и самые крупные папки.
+# Итог — в сводке запуска (вкладка Actions). От 800 МБ — открываем issue «⚠️ Размер сайта» (или дописываем в открытый):
+# GitHub присылает владельцу письмо. От 900 МБ — пометка «🔴 срочно».
+name: site-size
+on:
+  schedule:
+    - cron: "43 8 * * 1,4"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  size:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          lfs: false
+      - name: Посчитать размер
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mb() { du -s --apparent-size --block-size=1K "$@" 2>/dev/null | awk '{s+=$1} END {printf "%d", s/1024}'; }
+          T=$(du -s --apparent-size --block-size=1K --exclude=.git . | awk '{printf "%d", $1/1024}')
+          HTML=$(find . -maxdepth 1 -name '*.html' -printf '%s\n' | awk '{s+=$1} END {printf "%d", s/1048576}')
+          {
+            echo "## Сайт: $T МБ из 1024 (до отметки 800 — $((800 - T)) МБ)"
+            echo ""
+            echo "| папка | МБ |"
+            echo "|---|---|"
+            for d in words/audio words/img words/data words/data_lx words/img/lx lessons archive; do echo "| $d | $(mb $d) |"; done
+            echo "| страницы ДЗ в корне (*.html) | $HTML |"
+            echo ""
+            echo "Самые крупные папки:"
+            echo '```'
+            du -s --apparent-size --block-size=1M --exclude=.git ./* ./words/* 2>/dev/null | sort -rn | head -12
+            echo '```'
+          } > report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          if [ "$T" -ge 800 ]; then
+            title="⚠️ Размер сайта: $T МБ из 1024 (лимит GitHub Pages)"
+            [ "$T" -ge 900 ] && title="🔴 Срочно: размер сайта $T МБ из 1024 — до лимита меньше 100 МБ"
+            printf '\n\nПора выбирать: переносить аудио и картинки в отдельное хранилище (например Cloudflare R2), сжимать файлы или переходить на хостинг со своим доменом.\n' >> report.md
+            num=$(gh issue list --state open --search "Размер сайта in:title" --json number -q '.[0].number')
+            if [ -n "$num" ]; then gh issue comment "$num" --body-file report.md; gh issue edit "$num" --title "$title"; else gh issue create --title "$title" --body-file report.md; fi
+          fi
