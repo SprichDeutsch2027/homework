@@ -1,0 +1,190 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de83_U7_part3_0",
+   "s": "Markus, haben Sie kurz Zeit?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_1",
+   "s": "Ich habe Neuigkeiten!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_2",
+   "s": "Ich habe im Tanzkurs einen Mann kennengelernt.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_3",
+   "s": "Er ist geschieden.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_4",
+   "s": "Schon im September.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_5",
+   "s": "Seit Oktober sind wir ein Paar.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_6",
+   "s": "Ja, ich bin wieder richtig verliebt.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_7",
+   "s": "Und am Samstag fahren wir zusammen nach Wien.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_8",
+   "s": "Nein, noch nie.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_9",
+   "s": "Mein Koffer ist schon fertig.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_10",
+   "s": "Ja, Günther hat alles gebucht.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_11",
+   "s": "Aber wer gießt meine Blumen?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_12",
+   "s": "Ich bringe Ihnen Schokolade aus Wien mit.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_13",
+   "s": "Na, wie geht's dir?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_14",
+   "s": "Wollen wir uns mal treffen?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_15",
+   "s": "Das passt, bis dann!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_16",
+   "s": "Dein Freund ist traurig.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_17",
+   "s": "Seine Freundin hat Schluss gemacht.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_18",
+   "s": "Deine Kollegin hat sich verlobt.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_19",
+   "s": "Aber der Ring ist zu groß.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_20",
+   "s": "Die Partnerin von deinem Nachbarn schnarcht sehr laut.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_21",
+   "s": "Dein Freund möchte seiner Freundin etwas Romantisches schenken.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_22",
+   "s": "Aber er hat wenig Geld.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_23",
+   "s": "Dein Kollege hat eine Fernbeziehung.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_24",
+   "s": "Seine Partnerin wohnt in Hamburg.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_25",
+   "s": "Dein Nachbar ist seit Mai getrennt.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_26",
+   "s": "Am Wochenende ist er immer allein.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_27",
+   "s": "Dein Freund will zum Jahrestag kochen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_28",
+   "s": "Aber er kocht nicht gut.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_29",
+   "s": "Deine Freundin versteht ihren Partner nicht gut.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_30",
+   "s": "Er spricht nur Spanisch.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_31",
+   "s": "Wie verloben sich Paare in deinem Land?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_32",
+   "s": "Gibt es eine Feier?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_33",
+   "s": "Zeigen Männer bei euch oft ihre Gefühle?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_34",
+   "s": "Wer bezahlt bei euch im Restaurant: der Mann oder die Frau?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_35",
+   "s": "Nehmen Frauen bei euch nach der Ehe den Namen vom Mann?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de83_U7_part3_36",
+   "s": "Wie viele Leute in deinem Freundeskreis sind verheiratet, ledig oder geschieden?",
+   "src": "part3.html"
+  }
+ ]
+}

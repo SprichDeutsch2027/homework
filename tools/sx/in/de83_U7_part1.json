@@ -1,0 +1,235 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de83_U7_part1_0",
+   "s": "Merkst du dir die Geburtstage von deinen Freunden?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_1",
+   "s": "Siehst du gern Liebesfilme?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_2",
+   "s": "Welchen magst du?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_3",
+   "s": "Feierst du den Valentinstag?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_4",
+   "s": "Warum oder warum nicht?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_5",
+   "s": "Wem schreibst du am meisten Nachrichten?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_6",
+   "s": "Wo triffst du dich am liebsten mit Freunden?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_7",
+   "s": "Hörst du gern Liebeslieder?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_8",
+   "s": "In welcher Sprache?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_9",
+   "s": "Was ist für ein glückliches Paar am wichtigsten?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_10",
+   "s": "Am Samstag ist Bastian auf dem Wochenmarkt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_11",
+   "s": "Am Blumenstand trifft er Herrn Weber, seinen Kunden vom letzten Jahr.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_12",
+   "s": "So viele Rosen, Herr Weber!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_13",
+   "s": "Die sind für meine Frau.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_14",
+   "s": "Wo haben Sie sich kennengelernt?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_15",
+   "s": "Danach bin ich jeden Samstag gekommen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_16",
+   "s": "Haben Sie eine Freundin?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_17",
+   "s": "Und ich selbst wohne allein mit einem Kaktus.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_18",
+   "s": "Die Blumen hier sind für eine Besichtigung, nicht für eine Frau.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_19",
+   "s": "Herr Weber bezahlt bei der Verkäuferin.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_20",
+   "s": "Sie gibt ihm die Rosen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_21",
+   "s": "Bastian ist überrascht.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_22",
+   "s": "Und ich kaufe hier seit dreißig Jahren Rosen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_23",
+   "s": "Liebe, Angst, Freude, Wut — das sind sie.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_24",
+   "s": "Die Ehe ist vorbei, auch auf dem Papier.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_25",
+   "s": "Er ist aus Gold und sitzt am Finger.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_26",
+   "s": "Als Paar in einer Wohnung wohnen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_27",
+   "s": "So bist du: Du denkst nur an sie.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_28",
+   "s": "Ein Paar hat sie.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_29",
+   "s": "Sie ist gut oder schwierig.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_30",
+   "s": "Kein Paar mehr, aber noch nicht geschieden.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_31",
+   "s": "Er fragt: Willst du mich heiraten?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_32",
+   "s": "Sie sagt Ja.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_33",
+   "s": "Unsere Nachbarin sich im Mai mit ihrem Freund.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_34",
+   "s": "In diesem Café sitzen abends immer viele .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_35",
+   "s": "Mein Chef ist , aber er trägt keinen Ring.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_36",
+   "s": "Meine Kollegin hat noch nie geheiratet, sie ist .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_37",
+   "s": "Mein Mitbewohner sich in jede Frau im Fitnessstudio.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_38",
+   "s": "Für den Abend zu zweit suchen sie ein Restaurant.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_39",
+   "s": "Unser Hausmeister ist seiner Frau seit vierzig Jahren .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_40",
+   "s": "Unser Nachbar ist auf einer Italienerin verheiratet.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_41",
+   "s": "Meine Kollegin hat Gefühle zu ihrem Trainer.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_42",
+   "s": "Tim und Sara sind seit Mai eine Paar.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_43",
+   "s": "Er trägt seinen Ring auf dem Finger, nicht an der Kette.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_44",
+   "s": "Die beiden haben schon zwei Jahre Beziehungen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de83_U7_part1_45",
+   "s": "Mein Freund hat sich mit dem ersten Blick verliebt.",
+   "src": "part1.html"
+  }
+ ]
+}
