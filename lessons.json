@@ -1,5 +1,18 @@
 [
 {
+"slug": "en26_U11_A2_2026-12-11",
+"title": "Weekend Plans · lesson 11",
+"stufe": "A2",
+"level": "A2",
+"date": "2026-12-11",
+"date_h": "11.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/en26_U11_A2_2026-12-11.html"
+},
+{
 "slug": "en10_U6_A1_2026-12-11",
 "title": "The Weather Today · lesson 6",
 "stufe": "A1",
@@ -20,18 +33,6 @@
 "date_h": "11.12.2026",
 "lang": "ru",
 "part1": true
-},
-{
-"slug": "en26_U11_A2_2026-12-11",
-"title": "Weekend Plans · lesson 11",
-"stufe": "A2",
-"level": "A2",
-"date": "2026-12-11",
-"date_h": "11.12.2026",
-"lang": "ru",
-"part1": true,
-"part2": true,
-"part3": true
 },
 {
 "slug": "de27_U6_B1_2026-12-10",
