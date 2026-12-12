@@ -1549,6 +1549,13 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
 - **📦 Архив** (`archive.html`, логика — `site.js` arInit, проверка — те же lxOpen/lxCheck с `LX.arch`): «🔤 За темою слів» — тема → лексика урока и грамматика того же урока;
   «🧩 За граматикою» — тема Грамматики → упражнения всех уроков. Верный ответ виден у уроков старше 14 дней, у новых — только ✓ / ✗. Ответы — из check.json уроков.
   Данные — `tools/archive_build.py` (`archive/index.json`, `archive/x/<урок>.json`, `archive/lessons_ex.json` — все упражнения уроков для отчёта); урок-повторение (meta.review) не входит.
+- **📌 Таблицы правил в Архиве** (12.12, просьба преподавателя): `archive_build.py` (функции `rules`, `build_rules`) вынимает из частей урока блок после
+  заголовка «📌 Правило урока» — `div.rule` (таблицы `table.rt`, схема `div.rs`; промты v3.3, Starter 3.4, DTZ, Interview и др.) или `div.reading` с `<table>`;
+  абзацы без таблиц (уроки до 3.3) не берутся → `archive/rules.json` {L: [{s, th, lv, tl, l1, d, R: [{p, g, c, n, h}]}], G}. Тема `g`: check.json kg, иначе самая частая тема
+  упражнений 2.x / 5.x (от 2 раз), плюс темы по подписям таблиц (`lesson_check.kw_gram` по caption); без темы — карточка «Другие таблицы». site.js: вкладка
+  «📌 Таблицы правил» (`AR.m = "rl"`, сетка `arGrid` с поиском `.arx-find` по названию темы и подписи таблицы, `data-rg`), в теме «🧩 По грамматике» над упражнениями —
+  свёрнутый `details.arx-rd` с таблицами темы, в теме слов — чип «📌 Таблицы правила» (`AR.k = "rl"`). Стили таблиц — `.rule` из site.css, обёртка — archive.html.
+  Пополняется сам при выкладке (lesson_publish → archive_build --only, коммит папки archive).
 - **Тренажёр из уроков** (`tools/lx_trainer_build.py` → `words/data_lx/`, `words/data_lx_en/`, картинки `words/img/lx/<урок>/`): темы = темы уроков, слова — из теста ДЗ (клетки коллажа:
   слово, картинка, пример, перевод; расшифровка ключом теста) и meta.words; второй язык — meta.words2, иначе словарь 750 тем, иначе ruuk (`tools/ruuk/ruuk_batch.js`).
   Номера тем постоянные (`words/data_lx/ids.json`). app.js: данные `data_lx*`, карта по уровням (`viewMapLx`), следующая тема — своего уровня (`lxNext`), без озвучки (`NOVOICE`),

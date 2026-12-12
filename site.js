@@ -1947,10 +1947,16 @@
   const ART = {
     uk: { de: "🇩🇪 Німецька", en: "🇬🇧 Англійська", all: "Усі", th: "🔤 За темою слів", gr: "🧩 За граматикою", lead: "Вправи з уроків з перевіркою. Обери тему слів — і граматику з того самого уроку, або одразу тему граматики.",
           lex: "Слова", gall: "Уся граматика уроку", back: "← Назад", more: "Показати ще", ex: n => `${n} впр.`, lsn: n => n === 1 ? "1 урок" : `${n} уроки`, load: "Завантажую…", none: "Тут поки порожньо — вправи з’являться, щойно вийдуть уроки цього рівня.",
-          from: "з уроку", wl: "Слова теми", fail: "Не вдалося завантажити архів — онови сторінку.", gsub: "граматика уроку", pick: "Що тренуємо?", nolev: "без рівня" },
+          from: "з уроку", wl: "Слова теми", fail: "Не вдалося завантажити архів — онови сторінку.", gsub: "граматика уроку", pick: "Що тренуємо?", nolev: "без рівня",
+          rl: "📌 Таблиці правил", rlead: "Таблиці з «📌 Правило уроку»: обери тему граматики або знайди її за назвою.", find: "Пошук: тема граматики або назва таблиці…",
+          tb: n => `${n} табл.`, rules: "📌 Таблиці правила", other: "Інші таблиці", exs: n => `🧩 Вправи на цю тему (${n})`, nofind: "Нічого не знайдено — спробуй іншу назву.",
+          open: "відкрити урок", rnone: "Таблиць правил тут поки немає — вони з’являються з уроками, де правило дано таблицями." },
     ru: { de: "🇩🇪 Немецкий", en: "🇬🇧 Английский", all: "Все", th: "🔤 По теме слов", gr: "🧩 По грамматике", lead: "Упражнения из уроков с проверкой. Выбери тему слов — и грамматику из того же урока, или сразу тему грамматики.",
           lex: "Слова", gall: "Вся грамматика урока", back: "← Назад", more: "Показать ещё", ex: n => `${n} упр.`, lsn: n => n === 1 ? "1 урок" : `${n} урока`, load: "Загружаю…", none: "Здесь пока пусто — упражнения появятся, как только выйдут уроки этого уровня.",
-          from: "из урока", wl: "Слова темы", fail: "Не удалось загрузить архив — обнови страницу.", gsub: "грамматика урока", pick: "Что тренируем?", nolev: "без уровня" } };
+          from: "из урока", wl: "Слова темы", fail: "Не удалось загрузить архив — обнови страницу.", gsub: "грамматика урока", pick: "Что тренируем?", nolev: "без уровня",
+          rl: "📌 Таблицы правил", rlead: "Таблицы из «📌 Правило урока»: выбери тему грамматики или найди её по названию.", find: "Поиск: тема грамматики или название таблицы…",
+          tb: n => `${n} табл.`, rules: "📌 Таблицы правила", other: "Другие таблицы", exs: n => `🧩 Упражнения на эту тему (${n})`, nofind: "Ничего не найдено — попробуй другое название.",
+          open: "открыть урок", rnone: "Таблиц правил здесь пока нет — они появляются с уроками, где правило дано таблицами." } };
   const AR_LV = ["Starter", "A1", "A2", "B1", "B2", "C1", "C2"];
   const arLv = l => { const m = String(l.lv || l.st || "").match(/Starter|[ABC][12]/i); return m ? (m[0].length > 2 ? "Starter" : m[0].toUpperCase()) : "" };
   let AR = null;
@@ -1958,20 +1964,51 @@
     if (where().key !== "arch") return;
     const root = document.getElementById("arx"); if (!root) return;
     root.innerHTML = `<p class="arx-wait">${ART[lang()].load}</p>`;
-    const I = await jfetch("archive/index.json"); if (!I || !I.L) { root.innerHTML = `<p class="arx-wait">${ART[lang()].fail}</p>`; return }
-    const tls = [...new Set(I.L.map(l => l.tl))];
-    AR = { I, tls, tl: tls.includes(LS("sd_ar_tl")) ? LS("sd_ar_tl") : tls[0], lv: LS("sd_ar_lv") || "", m: LS("sd_ar_m") === "gr" ? "gr" : "th", sel: null, k: "lex", n: 8, X: {}, C: {}, req: 0 };
+    const [I, R0] = await Promise.all([jfetch("archive/index.json"), jfetch("archive/rules.json")]);
+    if (!I || !I.L) { root.innerHTML = `<p class="arx-wait">${ART[lang()].fail}</p>`; return }
+    const R = R0 && R0.L ? R0 : { L: [], G: {} };                       // 📌 таблицы правил уроков (tools/archive_build.py → archive/rules.json)
+    const tls = [...new Set(I.L.map(l => l.tl).concat(R.L.map(l => l.tl)))], m0 = LS("sd_ar_m");
+    AR = { I, R, tls, tl: tls.includes(LS("sd_ar_tl")) ? LS("sd_ar_tl") : tls[0], lv: LS("sd_ar_lv") || "", m: ["gr", "rl"].includes(m0) ? m0 : "th", sel: null, k: "lex", n: 8, X: {}, C: {}, req: 0, q: "" };
     LX = { C: { tl: AR.tl, ex: {}, G: {} }, slug: "arch", st: jparse(LS("sd_lx_arch"), {}) || {}, arch: true, hw: "", hwUrl: "" };
-    root.onclick = arClick; arDraw();
+    root.onclick = arClick;
+    root.oninput = ev => { if (!ev.target.classList.contains("arx-find")) return; AR.q = ev.target.value; arGrid() };
+    arDraw();
   }
   function arLessons() { return AR.I.L.filter(l => l.tl === AR.tl && (!AR.lv || arLv(l) === AR.lv)) }
+  /* ---- 📌 Таблицы правил (12.12, просьба преподавателя): памятки-таблицы «📌 Правило урока» всех навыков (div.rule, table.rt) — по теме грамматики.
+     Вкладка «📌 Таблицы правил» (поиск по названию темы и подписи таблицы), таблицы над упражнениями темы грамматики и чип «📌» у темы слов. ---- */
+  const arG = () => Object.assign({}, (AR.R.G || {})[AR.tl] || {}, (AR.I.G || {})[AR.tl] || {});
+  function arRules(f) {                                                   // [[урок, памятка]] текущего языка и уровня, новые сверху
+    const out = []; AR.R.L.filter(l => l.tl === AR.tl && (!AR.lv || arLv(l) === AR.lv)).forEach(l => l.R.forEach(r => { if (!f || f(l, r)) out.push([l, r]) }));
+    return out.sort((a, b) => (b[0].d || "").localeCompare(a[0].d || ""));
+  }
+  function arRulesHtml(P) {
+    const t = ART[lang()];
+    return P.map(([L, r]) => `<p class="arx-src"><b lang="${AR.tl}">${escH(L.th)}</b> · ${escH(arLv(L) || "")} · ${escH((L.d || "").split("-").reverse().join("."))} · ` +
+      `<a href="lessons/${encodeURIComponent(L.s)}/part${r.p}.html">${t.open} →</a></p><div class="arx-rule" lang="${escH(L.l1 || "ru")}">${r.h}</div>`).join("");
+  }
+  const arNorm = s => String(s || "").toLowerCase().replace(/ё/g, "е").replace(/[äöüß]/g, c => ({ ä: "a", ö: "o", ü: "u", ß: "ss" })[c]);
+  function arGrid() {                                                     // сетка тем «🧩 По грамматике» / «📌 Таблицы правил» с поиском
+    const box = document.getElementById("arxg"); if (!box) return;
+    const t = ART[lang()], l = lang(), G = arG(), Ls = arLessons(), q = arNorm(AR.q).trim(), cnt = {}, tb = {}, caps = {};
+    if (AR.m === "gr") Ls.forEach(x => x.x.forEach(e => { if (e[1] === "gram") e[3].forEach(g => cnt[g] = (cnt[g] || 0) + 1) }));
+    arRules().forEach(([, r]) => (r.g.length ? r.g : ["_"]).forEach(g => { tb[g] = (tb[g] || 0) + r.n; (caps[g] = caps[g] || []).push(...r.c) }));
+    const src = AR.m === "gr" ? cnt : tb;
+    const hit = g => !q || (g === "_" ? arNorm(t.other) : arNorm([G[g][l], G[g].t, g].join(" "))).includes(q) || (caps[g] || []).some(c => arNorm(c).includes(q));
+    const ids = Object.keys(src).filter(g => (g === "_" || G[g]) && hit(g)).sort((a, b) => (a === "_") - (b === "_") || AR_LV.indexOf((G[a] || {}).lv) - AR_LV.indexOf((G[b] || {}).lv) || String((G[a] || {})[l]).localeCompare(String((G[b] || {})[l])));
+    box.innerHTML = ids.length ? `<div class="arx-grid">${ids.map(g => g === "_"
+      ? `<button type="button" class="arx-card" data-rg="_"><b>📌 ${t.other}</b><small>${t.tb(tb._)}</small><span class="arx-gs">${escH([...new Set(caps._)].slice(0, 3).join(" · "))}</span></button>`
+      : `<button type="button" class="arx-card" data-${AR.m === "gr" ? "g" : "rg"}="${g}"><b>${escH(G[g][l] || G[g].t)}</b><small><span lang="${AR.tl}">${escH(G[g].t)}</span> · ${G[g].lv || ""} · ${AR.m === "gr" ? t.ex(cnt[g]) : t.tb(tb[g])}</small>` +
+        (AR.m === "gr" && tb[g] ? `<span class="arx-gs">📌 ${t.tb(tb[g])}</span>` : AR.m === "rl" && caps[g] ? `<span class="arx-gs" lang="${AR.tl}">${escH([...new Set(caps[g])].slice(0, 3).join(" · "))}</span>` : "") + `</button>`).join("")}</div>`
+      : `<p class="arx-wait">${q ? t.nofind : AR.m === "rl" ? t.rnone : t.none}</p>`;
+  }
   function arDraw() {
     const t = ART[lang()], l = lang(), G = AR.I.G[AR.tl] || {}, root = document.getElementById("arx"), Ls = arLessons();
-    const lvs = AR_LV.filter(v => AR.I.L.some(x => x.tl === AR.tl && arLv(x) === v));
-    let h = `<p class="arx-lead">${t.lead}</p><div class="arx-bar">` +
+    const lvs = AR_LV.filter(v => AR.I.L.concat(AR.R.L).some(x => x.tl === AR.tl && arLv(x) === v));
+    let h = `<p class="arx-lead">${AR.m === "rl" ? t.rlead : t.lead}</p><div class="arx-bar">` +
       (AR.tls.length > 1 ? `<div class="arx-row">${AR.tls.map(x => `<button type="button" class="arx-c${x === AR.tl ? " on" : ""}" data-tl="${x}">${t[x] || x}</button>`).join("")}</div>` : "") +
       `<div class="arx-row">${[""].concat(lvs).map(v => `<button type="button" class="arx-c${v === AR.lv ? " on" : ""}" data-lv="${v}">${v || t.all}</button>`).join("")}</div>` +
-      `<div class="arx-row arx-tabs">${["th", "gr"].map(m => `<button type="button" class="arx-t${m === AR.m ? " on" : ""}" data-m="${m}">${t[m]}</button>`).join("")}</div></div>`;
+      `<div class="arx-row arx-tabs">${["th", "gr", "rl"].map(m => `<button type="button" class="arx-t${m === AR.m ? " on" : ""}" data-m="${m}">${t[m]}</button>`).join("")}</div></div>`;
     if (AR.sel) h += arSelHead(Ls, G, t, l) + `<div class="arx-list" id="arxl"></div>`;
     else if (AR.m === "th") {
       const by = {}; Ls.forEach(x => (by[x.th] = by[x.th] || []).push(x));
@@ -1980,15 +2017,16 @@
         gs = [...new Set(xs.flatMap(x => x.kg.concat(x.x.filter(e => e[1] === "gram").flatMap(e => e[3]))))].filter(g => G[g]).slice(0, 3);
         return `<button type="button" class="arx-card" data-th="${escH(k)}"><b lang="${AR.tl}">${escH(k)}</b><small>${[arLv(xs[0]) || t.nolev, t.lsn(xs.length), t.ex(nl) + " · " + t.lex.toLowerCase()].join(" · ")}</small>` +
           (gs.length ? `<span class="arx-gs">🧩 ${gs.map(g => escH(G[g][l] || G[g].t)).join(" · ")}</span>` : "") + `</button>` }).join("")}</div>` : `<p class="arx-wait">${t.none}</p>`;
-    } else {
-      const cnt = {}; Ls.forEach(x => x.x.forEach(e => { if (e[1] === "gram") e[3].forEach(g => cnt[g] = (cnt[g] || 0) + 1) }));
-      const ids = Object.keys(cnt).filter(g => G[g]).sort((a, b) => AR_LV.indexOf(G[a].lv) - AR_LV.indexOf(G[b].lv) || String(G[a][l]).localeCompare(String(G[b][l])));
-      h += ids.length ? `<div class="arx-grid">${ids.map(g => `<button type="button" class="arx-card" data-g="${g}"><b>${escH(G[g][l] || G[g].t)}</b><small><span lang="${AR.tl}">${escH(G[g].t)}</span> · ${G[g].lv || ""} · ${t.ex(cnt[g])}</small></button>`).join("")}</div>` : `<p class="arx-wait">${t.none}</p>`;
-    }
+    } else h += `<input type="search" class="arx-find" placeholder="${escH(t.find)}" value="${escH(AR.q)}" autocomplete="off"><div id="arxg"></div>`;
     root.innerHTML = h;
-    if (AR.sel) arList();
+    if (AR.sel) arList(); else if (AR.m !== "th") arGrid();
   }
   function arSelHead(Ls, G, t, l) {
+    if (AR.sel.rg) {                                                      // 📌 тема таблиц: заголовок и переход к упражнениям той же темы
+      const g = AR.sel.rg, GG = arG(), nx = g === "_" ? 0 : Ls.reduce((a, x) => a + x.x.filter(e => e[1] === "gram" && e[3].includes(g)).length, 0);
+      return `<div class="arx-sel"><button type="button" class="arx-back">${t.back}</button><h2>📌 ${g === "_" ? t.other : `${escH((GG[g] || {})[l] || g)} <small lang="${AR.tl}">${escH((GG[g] || {}).t || "")}</small>`}</h2>` +
+        (nx ? `<div class="arx-row"><button type="button" class="arx-c" data-g="${g}">${t.exs(nx)}</button></div>` : "") + `</div>`;
+    }
     if (AR.sel.g) return `<div class="arx-sel"><button type="button" class="arx-back">${t.back}</button><h2>🧩 ${escH((G[AR.sel.g] || {})[l] || AR.sel.g)} <small lang="${AR.tl}">${escH((G[AR.sel.g] || {}).t || "")}</small></h2></div>`;
     const xs = Ls.filter(x => x.th === AR.sel.th), nl = xs.reduce((a, x) => a + x.x.filter(e => e[1] === "lex").length, 0), gc = {};
     xs.forEach(x => x.x.forEach(e => { if (e[1] === "gram") (e[3].length ? e[3] : ["_"]).forEach(g => gc[g] = (gc[g] || 0) + 1) }));
@@ -1997,7 +2035,8 @@
     return `<div class="arx-sel"><button type="button" class="arx-back">${t.back}</button><h2 lang="${AR.tl}">🔤 ${escH(AR.sel.th)}</h2>` +
       (ws.length ? `<p class="arx-ws"><b>${t.wl}:</b> <span lang="${AR.tl}">${ws.map(escH).join(" · ")}</span></p>` : "") +
       `<p class="arx-q">${t.pick}</p><div class="arx-row">${chip("lex", "🔤 " + t.lex, nl)}` +
-      Object.keys(gc).filter(g => g !== "_" && G[g]).map(g => chip("g:" + g, "🧩 " + escH(G[g][l] || G[g].t), gc[g])).join("") + (ng ? chip("gall", "🧩 " + t.gall, ng) : "") + `</div></div>`;
+      Object.keys(gc).filter(g => g !== "_" && G[g]).map(g => chip("g:" + g, "🧩 " + escH(G[g][l] || G[g].t), gc[g])).join("") + (ng ? chip("gall", "🧩 " + t.gall, ng) : "") +
+      ((n => n ? chip("rl", t.rules, n) : "")(arRules((L2) => L2.th === AR.sel.th).reduce((a, [, r]) => a + r.n, 0))) + `</div></div>`;
   }
   function arPicked() {
     const Ls = arLessons(), out = [];
@@ -2008,7 +2047,12 @@
   }
   async function arList() {
     const box = document.getElementById("arxl"); if (!box) return;
-    const t = ART[lang()], P = arPicked(), show = P.slice(0, AR.n), my = ++AR.req;
+    const t = ART[lang()];
+    if (AR.sel.rg || (AR.sel.th && AR.k === "rl")) {                     // 📌 только таблицы: тема грамматики или урок(и) темы слов
+      const RP = AR.sel.rg ? arRules((L2, r) => AR.sel.rg === "_" ? !r.g.length : r.g.includes(AR.sel.rg)) : arRules(L2 => L2.th === AR.sel.th);
+      box.innerHTML = RP.length ? arRulesHtml(RP) : `<p class="arx-wait">${t.rnone}</p>`; return;
+    }
+    const P = arPicked(), show = P.slice(0, AR.n), my = ++AR.req;
     box.innerHTML = `<p class="arx-wait">${t.load}</p>`;
     const need = [...new Set(show.map(p => p[0].s))];
     await Promise.all(need.map(async s => {
@@ -2017,6 +2061,10 @@
     }));
     if (my !== AR.req) return;
     LX.C.tl = AR.tl; box.innerHTML = "";
+    if (AR.sel.g) {                                                       // 📌 таблицы правила этой темы — над упражнениями, свёрнуты
+      const RP = arRules((L2, r) => r.g.includes(AR.sel.g));
+      if (RP.length) box.insertAdjacentHTML("beforeend", `<details class="arx-rd"><summary>${t.rules} · ${t.tb(RP.reduce((a, [, r]) => a + r.n, 0))}</summary>${arRulesHtml(RP)}</details>`);
+    }
     let i = 0;
     show.forEach(([L, e]) => {
       const X = AR.X[L.s], C = AR.C[L.s], E = C && C.ex[e[0]], html = X && X.ex[e[0]]; if (!E || !html) return;
@@ -2041,12 +2089,13 @@
     else if (d.lv !== undefined) { AR.lv = d.lv; LS("sd_ar_lv", d.lv); AR.sel = null }
     else if (d.m) { AR.m = d.m; LS("sd_ar_m", d.m); AR.sel = null }
     else if (d.th) { AR.sel = { th: d.th }; AR.k = "lex"; AR.n = 8 }
-    else if (d.g) { AR.sel = { g: d.g }; AR.n = 8 }
+    else if (d.g) { if (AR.m === "rl") { AR.m = "gr"; LS("sd_ar_m", "gr") } AR.sel = { g: d.g }; AR.n = 8 }
+    else if (d.rg) AR.sel = { rg: d.rg };
     else if (d.k) { AR.k = d.k; AR.n = 8 }
     else if (b.classList.contains("arx-back")) AR.sel = null;
     else if (b.classList.contains("arx-more")) { AR.n += 8; return arList() }
     else return;
-    arDraw(); if (d.th || d.g) scrollTo({ top: 0, behavior: "smooth" });
+    arDraw(); if (d.th || d.g || d.rg) scrollTo({ top: 0, behavior: "smooth" });
   }
 
   /* ---- ✓ «Пройдено на уроке» (11.12, просьба преподавателя): преподаватель отмечает упражнения во время урока (видит и нажимает только он:

@@ -109,6 +109,72 @@ def all_ex(slug):
     return out
 
 
+RULE_SEC = re.compile(r'<div class="sec">[^<]*📌[^<]*</div>\s*(?=<div class="(?:rule|reading)">)')
+
+
+def rules(slug, G):
+    """📌 Правило урока ТАБЛИЦАМИ (12.12, просьба преподавателя): памятки с таблицами (div.rule — промты v3.3 / Starter 3.4 и другие навыки;
+    или div.reading с <table>) из всех частей урока → [{p, g, c, h}]: часть, темы Грамматики сайта, подписи таблиц, HTML блока.
+    Тема: ключевая грамматика урока (check.json kg) или самая частая тема его грамматических упражнений, плюс темы по подписям таблиц."""
+    d = os.path.join(ROOT, "lessons", slug)
+    try: M = json.load(open(os.path.join(d, "meta.json"), encoding="utf-8"))
+    except Exception: return None, None
+    if M.get("review"): return None, None                       # урок-повторение — копии
+    C = {}
+    if os.path.exists(os.path.join(d, "check.json")):
+        try: C = LC.decode(json.load(open(os.path.join(d, "check.json"), encoding="utf-8")), slug)
+        except Exception: C = {}
+    tl = C.get("tl") or ("en" if slug.startswith(("en", "be")) else "de")
+    ok = set(G.get(tl, {}))
+    base = [g for g in (C.get("kg") or []) if g in ok]
+    if not base:
+        cnt = {}
+        for num, E in (C.get("ex") or {}).items():
+            if re.match(r"[25]\.", num):
+                for g in E.get("gram") or []: cnt[g] = cnt.get(g, 0) + 1
+        base = [g for g, n in sorted(cnt.items(), key=lambda x: -x[1]) if g in ok and n >= 2][:2]
+    out = []
+    for f in sorted(glob.glob(os.path.join(d, "part*.html"))):
+        s = open(f, encoding="utf-8").read()
+        s = re.sub(r"<!--.*?-->", "", s, flags=re.S)
+        for m in RULE_SEC.finditer(s):
+            st = m.end(); dd = 0; end = None                 # первый div верхнего уровня после заголовка 📌
+            for t in re.finditer(r"<(/?)div\b[^>]*>", s[st:]):
+                dd += -1 if t.group(1) else 1
+                if dd == 0: end = st + t.end(); break
+            if not end: continue
+            h = s[st:end]
+            if 'class="rule"' not in h[:30] and "<table" not in h: continue        # абзацы без таблиц (до версии 3.3) не берём
+            h = re.sub(r"<script\b.*?</script>", "", h, flags=re.S | re.I)
+            caps = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", c)).strip() for c in re.findall(r"<caption>(.*?)</caption>", h, re.S)]
+            if not caps:                                                         # без caption — первый жирный заголовок памятки
+                b = re.search(r"<b>(.*?)</b>", h, re.S)
+                if b: caps = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", b.group(1))).strip()[:60]]
+            caps = [c for c in caps if c]
+            g = list(dict.fromkeys(base + LC.kw_gram(" · ".join(caps), tl, ok)))[:4]
+            out.append({"p": int(re.search(r"part(\d)", f).group(1)), "g": g, "c": caps[:4], "n": h.count("<table"), "h": h})
+    if not out: return None, tl
+    return {"s": slug, "th": topic(M.get("title")), "lv": M.get("level") or M.get("stufe") or "", "tl": tl, "l1": M.get("lang", "ru"),
+            "d": M.get("date", ""), "R": out}, tl
+
+
+def build_rules(slugs, only, G):
+    rp = os.path.join(ROOT, "archive", "rules.json")
+    old = {}
+    if only and os.path.exists(rp):
+        try: old = {l["s"]: l for l in json.load(open(rp, encoding="utf-8"))["L"]}
+        except Exception: old = {}
+    for s in slugs:
+        it, _ = rules(s, G)
+        if it: old[s] = it
+        else: old.pop(s, None)
+    L = sorted(old.values(), key=lambda l: (l["tl"], l["d"]))
+    used = {(l["tl"], g) for l in L for r in l["R"] for g in r["g"]}
+    names = {tl: {g: G[tl][g] for (t2, g) in sorted(used) if t2 == tl and g in G[tl]} for tl in ("de", "en")}
+    json.dump({"v": 1, "L": L, "G": names}, open(rp, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print(f"Таблицы правил: {sum(len(l['R']) for l in L)} памяток из {len(L)} уроков → archive/rules.json")
+
+
 def gram_names():
     G = {}
     for tl in ("de", "en"):
@@ -139,6 +205,7 @@ def main():
     for s in slugs:
         if os.path.isdir(os.path.join(ROOT, "lessons", s)): X[s] = all_ex(s)
     json.dump(X, open(xp, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    build_rules(slugs, x.only, G)
     print(f"Архив: {len(L)} уроков, {sum(len(l['x']) for l in L)} упражнений → archive/index.json")
 
 
