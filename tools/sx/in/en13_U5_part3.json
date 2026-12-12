@@ -3,17 +3,77 @@
  "items": [
   {
    "id": "en13_U5_part3_0",
-   "s": "Are there any eggs?",
+   "s": "I'm making coffee.",
    "src": "part3.html"
   },
   {
    "id": "en13_U5_part3_1",
-   "s": "There isn't any milk.",
+   "s": "Do we have any milk?",
    "src": "part3.html"
   },
   {
    "id": "en13_U5_part3_2",
-   "s": "We have no eggs.",
+   "s": "Can you go to the store?",
+   "src": "part3.html"
+  },
+  {
+   "id": "en13_U5_part3_3",
+   "s": "I need a carton of milk.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en13_U5_part3_4",
+   "s": "And some bread and cheese, please.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en13_U5_part3_5",
+   "s": "OK, thank you!",
+   "src": "part3.html"
+  },
+  {
+   "id": "en13_U5_part3_6",
+   "s": "Have a good one!",
+   "src": "part3.html"
+  },
+  {
+   "id": "en13_U5_part3_7",
+   "s": "Your neighbor's bread isn't fresh.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en13_U5_part3_8",
+   "s": "It's very hard.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en13_U5_part3_9",
+   "s": "Your friend's cart is very noisy.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en13_U5_part3_10",
+   "s": "Your roommate wants pasta.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en13_U5_part3_11",
+   "s": "There isn't any.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en13_U5_part3_12",
+   "s": "How many eggs do you usually buy?",
+   "src": "part3.html"
+  },
+  {
+   "id": "en13_U5_part3_13",
+   "s": "Who cooks chicken or meat at your home?",
+   "src": "part3.html"
+  },
+  {
+   "id": "en13_U5_part3_14",
+   "s": "Do you write a shopping list?",
    "src": "part3.html"
   }
  ]
