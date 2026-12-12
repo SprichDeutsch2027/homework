@@ -116,5 +116,157 @@
    "uk": "решта",
    "ru": "сдача"
   }
+ ],
+ "words": [
+  {
+   "w": "a receipt /rɪˈsiːt/",
+   "tr": "чек",
+   "ex": "Here's your receipt.",
+   "ext": "Вот ваш чек.",
+   "k": "c"
+  },
+  {
+   "w": "a machine /məˈʃiːn/",
+   "tr": "автомат, аппарат",
+   "ex": "The machine is new.",
+   "ext": "Автомат новый.",
+   "k": "c"
+  },
+  {
+   "w": "a line /laɪn/ (wait in line)",
+   "tr": "очередь",
+   "ex": "The line is long.",
+   "ext": "Очередь длинная.",
+   "k": "c"
+  },
+  {
+   "w": "cash /kæʃ/",
+   "f": "uncountable (pay in cash)",
+   "tr": "наличные",
+   "ex": "I have some cash.",
+   "ext": "У меня есть наличные.",
+   "k": "c"
+  },
+  {
+   "w": "pack /pæk/",
+   "tr": "складывать, упаковывать",
+   "ex": "I pack my bags.",
+   "ext": "Я складываю покупки в пакеты.",
+   "k": "c"
+  },
+  {
+   "w": "a cashier /kæˈʃɪr/",
+   "tr": "кассир",
+   "ex": "The cashier is nice.",
+   "ext": "Кассир приятный.",
+   "k": "c"
+  },
+  {
+   "w": "open /ˈoʊpən/",
+   "tr": "открытый, работает",
+   "ex": "Register 3 is open.",
+   "ext": "Касса 3 работает.",
+   "k": "c"
+  },
+  {
+   "w": "a mistake /mɪˈsteɪk/ (make a mistake)",
+   "tr": "ошибка",
+   "ex": "It's a mistake.",
+   "ext": "Это ошибка.",
+   "k": "c"
+  },
+  {
+   "w": "next /nekst/",
+   "tr": "следующий",
+   "ex": "Who's next?",
+   "ext": "Кто следующий?",
+   "k": "c"
+  },
+  {
+   "w": "a bag /bæɡ/",
+   "tr": "пакет, сумка",
+   "ex": "Do you need a bag?",
+   "ext": "Вам нужен пакет?",
+   "k": "c"
+  },
+  {
+   "w": "help /help/ (help me — без to)",
+   "tr": "помогать",
+   "ex": "Can you help me?",
+   "ext": "Можешь мне помочь?",
+   "k": "c"
+  },
+  {
+   "w": "shopping /ˈʃɑːpɪŋ/",
+   "f": "uncountable (go shopping)",
+   "tr": "покупки",
+   "ex": "My shopping is heavy.",
+   "ext": "Мои покупки тяжёлые.",
+   "k": "c"
+  },
+  {
+   "w": "a register /ˈredʒɪstər/",
+   "tr": "касса",
+   "ex": "Go to register 2.",
+   "ext": "Идите на кассу 2.",
+   "k": "c"
+  },
+  {
+   "w": "wait /weɪt/ (wait for)",
+   "tr": "ждать",
+   "ex": "Please wait here.",
+   "ext": "Пожалуйста, подождите здесь.",
+   "k": "c"
+  },
+  {
+   "w": "pay by card /peɪ baɪ kɑːrd/ (pay – paid – paid)",
+   "tr": "платить картой",
+   "ex": "I pay by card.",
+   "ext": "Я плачу картой.",
+   "k": "c"
+  },
+  {
+   "w": "a barcode /ˈbɑːrkoʊd/",
+   "tr": "штрихкод",
+   "ex": "The barcode is on the box.",
+   "ext": "Штрихкод на коробке.",
+   "k": "s"
+  },
+  {
+   "w": "a screen /skriːn/",
+   "tr": "экран",
+   "ex": "Touch the screen.",
+   "ext": "Нажми на экран.",
+   "k": "s"
+  },
+  {
+   "w": "an item /ˈaɪtəm/",
+   "tr": "товар, позиция",
+   "ex": "I have one item.",
+   "ext": "У меня один товар.",
+   "k": "s"
+  },
+  {
+   "w": "ID /ˌaɪˈdiː/",
+   "tr": "удостоверение личности",
+   "ex": "Can I see your ID?",
+   "ext": "Можно ваше удостоверение?",
+   "k": "s"
+  },
+  {
+   "w": "contactless /ˈkɑːntæktləs/",
+   "tr": "бесконтактный",
+   "ex": "I pay contactless.",
+   "ext": "Я плачу бесконтактно.",
+   "k": "s"
+  },
+  {
+   "w": "change /tʃeɪndʒ/",
+   "f": "uncountable",
+   "tr": "сдача",
+   "ex": "Here's your change.",
+   "ext": "Вот ваша сдача.",
+   "k": "s"
+  }
  ]
 }
