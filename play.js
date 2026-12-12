@@ -158,7 +158,7 @@
   const IN_MEET = (() => { try { return window.parent !== window && /\/meet\.html$/.test(window.parent.location.pathname) } catch (e) { return false } })();
   const BAND = 58;
   const ringEl = document.createElement("div"); ringEl.className = "sd-gm-o"; ringEl.setAttribute("aria-hidden", "true");
-  ringEl.innerHTML = `<div class="sd-gm-o1"></div><div class="sd-gm-o2"></div>`;
+  ringEl.innerHTML = `<div class="sd-gm-o1"></div><div class="sd-gm-o2"></div><div class="sd-gm-o3"></div>`;
   const navEl = document.createElement("nav"); navEl.className = "sd-gm-nav"; navEl.setAttribute("aria-label", T.menu);
   const ckEl = document.createElement("div"); ckEl.className = "sd-gm-ck";
   let RG = { on: false }, rgT = 0, rgBusy = false, rgNat = 0, rgPend = false, rot = 0;
@@ -171,9 +171,11 @@
   const FLT = `<filter id="sd-gm-cr" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/>
       <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="8" result="g"/>
       <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 0 0 0 1.55" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter>`;
-  function ringArt(R, Ro) {             // неподвижное: кольцо (тёплое) + бумага круга; поворачивается — узор мелком на кольце
-    rnS = 7; const D = 2 * Ro + 24, c = D / 2, Rm = R + BAND / 2;
+  function ringArt(R, Ro, Ro2) {        // неподвижное: полупрозрачный внешний круг (для дошечек и пометок), тёплое кольцо, бумага; поворачивается — узор мелком на кольце
+    rnS = 7; const D = 2 * Ro2 + 24, c = D / 2, Rm = R + BAND / 2;
     const base = `<svg width="${D}" height="${D}" viewBox="0 0 ${D} ${D}"><defs>${FLT}<radialGradient id="sd-gm-pp" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#FFFEFA"/><stop offset="1" stop-color="#FFF8EA"/></radialGradient></defs>
+      <path d="M${c - Ro2} ${c}a${Ro2} ${Ro2} 0 1 0 ${2 * Ro2} 0a${Ro2} ${Ro2} 0 1 0 ${-2 * Ro2} 0ZM${c - Ro} ${c}a${Ro} ${Ro} 0 1 1 ${2 * Ro} 0a${Ro} ${Ro} 0 1 1 ${-2 * Ro} 0Z" fill="#FFFFFF" fill-opacity=".38" fill-rule="evenodd"/>
+      <g filter="url(#sd-gm-cr)" fill="none"><path d="${crLoop(c, Ro2, 2.4, 150)}" stroke="#FFFFFF" stroke-width="2.6" stroke-dasharray="3 9" stroke-linecap="round" opacity=".95"/></g>
       <circle cx="${c}" cy="${c}" r="${Ro}" fill="#F3E2C0"/><circle cx="${c}" cy="${c}" r="${R + 2}" fill="url(#sd-gm-pp)"/>
       <g filter="url(#sd-gm-cr)" fill="none" stroke-linecap="round"><path d="${crLoop(c, R, 2.2, 110)}" stroke="#E39A2D" stroke-width="3.2" opacity=".85"/>
       <path d="${crLoop(c, Ro, 2, 120)}" stroke="#D9B47A" stroke-width="2.6" opacity=".9"/></g></svg>`;
@@ -181,7 +183,7 @@
     for (let i = 0; i < 48; i++) { const t0 = i / 48 * 6.2832, t1 = t0 + .055, r = Rm + (i % 2 ? 9 : -9) + (rn() - .5) * 3;
       dec += `<path d="M${(c + Math.cos(t0) * r).toFixed(1)} ${(c + Math.sin(t0) * r).toFixed(1)} A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${(c + Math.cos(t1) * r).toFixed(1)} ${(c + Math.sin(t1) * r).toFixed(1)}" stroke="${COL[i % 6]}" stroke-width="3.4" opacity=".55"/>` }
     for (let i = 0; i < 12; i++) { const t = (i + .5) / 12 * 6.2832; dec += `<circle cx="${(c + Math.cos(t) * Rm).toFixed(1)}" cy="${(c + Math.sin(t) * Rm).toFixed(1)}" r="2.2" fill="#C9A36A" stroke="none" opacity=".7"/>` }
-    return [base, `<svg width="${D}" height="${D}" viewBox="0 0 ${D} ${D}"><g filter="url(#sd-gm-cr)" fill="none" stroke-linecap="round">${dec}</g></svg>`];
+    return [base, `<svg width="${D}" height="${D}" viewBox="0 0 ${D} ${D}"><g filter="url(#sd-gm-cr)" fill="none" stroke-linecap="round">${dec}</g></svg>`, rimSvg(c, Rm)];
   }
   /* ---------- куски упражнения: по 2–3 предложения ---------- */
   function ckUnits(g) {
@@ -241,11 +243,77 @@
     at(bar.querySelector(".sd-gm-ok"), 180); at(bar.querySelector(".sd-gm-skip"), 146); at(bar.querySelector(".sd-gm-cmp"), 122);
     at(bar.querySelector(".sd-gm-prev"), 212); at(bar.querySelector(".sd-gm-memob"), 236);
   }
+  /* ---------- ободок: всё, кроме самого упражнения (раздел, уровень, звёзды, номер, ✓ / «пройдено», ↺, 🔑 …), — на кольце ----------
+     Слева по дуге — надпись «★ · 📚 Раздел · Уровень · 3 / 5», справа сверху — круглые кнопки-двойники (нажатие — нажатие настоящей кнопки в заголовке,
+     подпись и вид повторяют её; заголовок следится MutationObserver). Внутри круга остаётся название, условие и текст упражнения. */
+  const rimB = document.createElement("div"); rimB.className = "sd-gm-rimb";
+  function rimSvg(c, Rm) {
+    const a0 = -122 / 57.2958, a1 = -48 / 57.2958, P = a => [(c + Math.sin(a) * Rm).toFixed(1), (c - Math.cos(a) * Rm).toFixed(1)], [x0, y0] = P(a0), [x1, y1] = P(a1);
+    return `<svg width="${2 * c}" height="${2 * c}" viewBox="0 0 ${2 * c} ${2 * c}"><path id="sd-gm-rp" d="M${x0} ${y0}A${Rm} ${Rm} 0 0 1 ${x1} ${y1}" fill="none"/>
+      <text class="sd-gm-rt"><textPath href="#sd-gm-rp" startOffset="50%" text-anchor="middle"></textPath></text></svg>`;
+  }
+  const RIM_ICO = b => b.classList.contains("ia-reset") ? "↺" : b.classList.contains("lx-key") ? (/🔒/.test(b.textContent) ? "🔒" : "🔑") : b.classList.contains("mk-b") ? (b.classList.contains("on") ? "✓" : "☐")
+    : ([...String(b.textContent || "").trim()][0] || "•");
+  let rimObs = null, rimFor = null;
+  function rimSync() {
+    if (!RG.on) return; const g = G[cur]; if (!g) return; if (!rimB.parentNode) document.body.appendChild(rimB);
+    const h = g.el.querySelector("h2,h3"), tp = ringEl.querySelector(".sd-gm-rt textPath");
+    if (tp) { const hd = head.cloneNode(true); hd.querySelectorAll(".sd-gm-dn").forEach(x => x.textContent = "✓");
+      const parts = [g.stars ? "★".repeat(g.stars) : "", ...[...hd.children].map(x => x.textContent.trim())].filter(Boolean); tp.textContent = parts.join("  ·  ") }
+    if (h) h.querySelectorAll(":scope>span:not([class])").forEach(sp => { if (!/\p{L}/u.test(sp.textContent) && sp.textContent.trim().length <= 4) sp.classList.add("gm-rim-x") });
+    const bs = h ? [...h.querySelectorAll("button")].filter(b => !b.closest(".sd-gm-rimb")) : [];
+    if (rimFor !== h) { if (rimObs) rimObs.disconnect(); rimFor = h; if (h && window.MutationObserver) { rimObs = new MutationObserver(() => { clearTimeout(rimObs._t); rimObs._t = setTimeout(rimSync, 40) }); rimObs.observe(h, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class", "title", "disabled", "hidden"] }) } }
+    const { cx, cy, R } = RG, Rm = R + BAND / 2;
+    rimB.innerHTML = ""; bs.forEach((b, i) => { if (b.hidden) return; const x = document.createElement("button"); x.type = "button"; x.className = "sd-gm-rb" + (b.classList.contains("on") ? " on" : "");
+      x.textContent = RIM_ICO(b); x.title = (b.title || b.textContent || "").trim(); x.setAttribute("aria-label", (b.getAttribute("aria-label") || b.textContent || x.title).trim()); x.disabled = b.disabled;
+      const a = (50 + i * 11) / 57.2958; x.style.left = (cx + Math.sin(a) * Rm) + "px"; x.style.top = (cy - Math.cos(a) * Rm) + "px";
+      x.onclick = e => { e.stopPropagation(); b.click() }; rimB.appendChild(x) });
+  }
+  /* ---------- пейзаж в видеоуроке: ёлочный лес, замёрзшая река; изредка — недолгий снег (раз в ~минуту, 12 с, ~26 снежинок, только transform) ---------- */
+  const SCENE = IN_MEET || /[?&]scene=1\b/.test(location.search);
+  let sceneDone = false, snowT = 0;
+  function sceneSvg() {
+    let sd = 11; const r = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+    const fir = (x, b, h, c1, c2, snow) => { const w = h * .42; let d = "", sn = "";
+      for (let k = 0; k < 4; k++) { const t = b - h * (.12 + k * .2), ww = w * (1 - k * .2), top = t - h * .34;
+        d += `M${(x - ww).toFixed(1)} ${t.toFixed(1)}L${x.toFixed(1)} ${top.toFixed(1)}L${(x + ww).toFixed(1)} ${t.toFixed(1)}Z`;
+        if (snow) sn += `M${(x - ww * .55).toFixed(1)} ${(t - h * .1).toFixed(1)}Q${x.toFixed(1)} ${(top + h * .04).toFixed(1)} ${(x + ww * .6).toFixed(1)} ${(t - h * .12).toFixed(1)}Q${x.toFixed(1)} ${(t - h * .03).toFixed(1)} ${(x - ww * .55).toFixed(1)} ${(t - h * .1).toFixed(1)}Z` }
+      return `<rect x="${(x - h * .03).toFixed(1)}" y="${(b - h * .14).toFixed(1)}" width="${(h * .06).toFixed(1)}" height="${(h * .14).toFixed(1)}" fill="#6B5444"/><path d="${d}" fill="${c1}" stroke="${c2}" stroke-width="1.2"/>${snow ? `<path d="${sn}" fill="#FDFEFF" opacity=".92"/>` : ""}` };
+    let far = "", mid = "", near = "";
+    for (let x = -20; x < 1640; x += 14 + r() * 16) far += fir(x, 478 + r() * 10, 38 + r() * 34, "#9DB4C2", "#8AA3B3", false);
+    for (let x = -30; x < 1640; x += 26 + r() * 30) { if (x > 560 && x < 1040 && r() < .55) continue; mid += fir(x, 540 + r() * 26, 70 + r() * 60, "#4E7C6B", "#3D6657", true) }
+    for (const [x, h] of [[40, 330], [150, 260], [-20, 220], [1560, 340], [1450, 270], [1640, 230], [300, 170], [1320, 180]]) near += fir(x, 905 + r() * 10, h, "#2F5E4E", "#244D40", true);
+    const river = `M-40 900C160 820 300 760 520 700C700 650 760 610 820 575C850 558 880 552 930 548L960 552C900 566 860 590 820 625C760 680 640 760 470 830C380 870 320 890 300 905Z`;
+    let ice = ""; for (let i = 0; i < 9; i++) { const t = .15 + i * .09, x = -40 + t * 900, y = 900 - t * 330; ice += `<path d="M${(x + 40).toFixed(0)} ${(y - 10).toFixed(0)}q${(30 + r() * 30).toFixed(0)} ${(-8 - r() * 8).toFixed(0)} ${(70 + r() * 30).toFixed(0)} ${(-20 - r() * 6).toFixed(0)}" stroke="#FFFFFF" stroke-width="${(2 + r() * 2).toFixed(1)}" opacity=".7" fill="none" stroke-linecap="round"/>` }
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><defs>
+      <linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFD6E8"/><stop offset=".55" stop-color="#E4EEF6"/><stop offset="1" stop-color="#F4F8FB"/></linearGradient>
+      <linearGradient id="i" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B9DAEB"/><stop offset="1" stop-color="#DDEFF8"/></linearGradient>
+      <filter id="c" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+      <rect width="1600" height="900" fill="url(#k)"/><circle cx="1290" cy="170" r="150" fill="#FFF5DC" opacity=".55"/><circle cx="1290" cy="170" r="70" fill="#FFF9EC" opacity=".8"/>
+      <g filter="url(#c)"><path d="M-20 470C200 420 380 445 560 430C760 412 920 448 1120 425C1300 405 1450 440 1620 420V560H-20Z" fill="#DCE7F0"/>${far}
+      <path d="M-20 520C300 505 600 530 900 515C1200 500 1400 525 1620 512V905H-20Z" fill="#F2F7FB"/>${mid}
+      <path d="${river}" fill="url(#i)" stroke="#9EC4D8" stroke-width="2"/>${ice}
+      <path d="M-20 760C200 730 320 790 500 800C700 812 1000 760 1200 790C1380 815 1500 770 1620 780V905H-20Z" fill="#FFFFFF" opacity=".7"/>${near}</g></svg>`;
+  }
+  function sceneOn() {
+    if (!SCENE || sceneDone) return; sceneDone = true;
+    try { document.documentElement.style.setProperty("--gm-scene", `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(sceneSvg())}")`) } catch (e) { return }
+    document.documentElement.classList.add("gm-scene");
+    if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) snowT = setTimeout(snowBurst, 9000);
+  }
+  function snowBurst() {
+    clearTimeout(snowT); snowT = setTimeout(snowBurst, 55000 + Math.random() * 30000);
+    if (!RG.on || document.hidden) return; const box = document.createElement("div"); box.className = "sd-gm-snow"; box.setAttribute("aria-hidden", "true");
+    let h = ""; for (let i = 0; i < 26; i++) { const sz = 3 + Math.random() * 5; h += `<i style="left:${(Math.random() * 100).toFixed(1)}%;width:${sz.toFixed(1)}px;height:${sz.toFixed(1)}px;--dx:${(Math.random() * 80 - 40).toFixed(0)}px;animation-duration:${(7 + Math.random() * 5).toFixed(1)}s;animation-delay:${(Math.random() * 6).toFixed(1)}s;opacity:${(.55 + Math.random() * .4).toFixed(2)}"></i>` }
+    box.innerHTML = h; document.body.appendChild(box); setTimeout(() => box.remove(), 20000);
+  }
+  window.sdSnow = snowBurst;
   function spin(deg) { rot += deg; ringEl.style.setProperty("--rot", rot + "deg") }
   function ringOff() {
     if (!RG.on) return; RG = { on: false }; window.sdRing = RG;
     const R_ = document.documentElement; R_.classList.remove("gm-ring"); ["--rl", "--rz", "--rx", "--ry", "--rcx", "--rcy", "--rR", "--rRo", "--rsb"].forEach(k => R_.style.removeProperty(k));
-    ringEl.remove(); navEl.remove(); ckEl.remove(); bar.querySelectorAll("button").forEach(b => { b.style.left = ""; b.style.top = "" });
+    ringEl.remove(); navEl.remove(); ckEl.remove(); rimB.remove(); document.documentElement.classList.remove("gm-scene");
+    if (sceneDone) { sceneDone = false; clearTimeout(snowT) } document.querySelectorAll(".sd-gm-snow").forEach(x => x.remove()); bar.querySelectorAll("button").forEach(b => { b.style.left = ""; b.style.top = "" });
     G.forEach(g => { g.el.querySelectorAll(".gm-ck-off").forEach(x => x.classList.remove("gm-ck-off")); g.cks = null });
     try { document.dispatchEvent(new CustomEvent("gm:ring", { detail: RG })) } catch (e) { }
   }
@@ -278,11 +346,12 @@
     R_.style.setProperty("--rl", best.L + "px"); R_.style.setProperty("--rz", s.toFixed(4));
     R_.style.setProperty("--rx", ((cx - wv / 2) / s).toFixed(2) + "px"); R_.style.setProperty("--ry", ((cy - hv / 2 - (g && g.cks ? 10 : 0)) / s).toFixed(2) + "px");
     R_.style.setProperty("--rcx", cx + "px"); R_.style.setProperty("--rcy", cy + "px"); R_.style.setProperty("--rR", R + "px"); R_.style.setProperty("--rRo", Ro + "px"); R_.style.setProperty("--rsb", "6px");
-    if (ringEl._R !== R + "|" + Ro) { ringEl._R = R + "|" + Ro; const [b0, b1] = ringArt(R, Ro); ringEl.firstChild.innerHTML = b0; ringEl.lastChild.innerHTML = b1 }
-    ringEl.style.left = cx - Ro - 12 + "px"; ringEl.style.top = cy - Ro - 12 + "px"; ringEl.style.width = ringEl.style.height = 2 * Ro + 24 + "px";
+    const Ro2 = Ro + Math.round(Math.max(150, Math.min(250, W / 2 - Ro - 24)));
+    if (ringEl._R !== R + "|" + Ro + "|" + Ro2) { ringEl._R = R + "|" + Ro + "|" + Ro2; const [b0, b1, b2] = ringArt(R, Ro, Ro2); ringEl.children[0].innerHTML = b0; ringEl.children[1].innerHTML = b1; ringEl.children[2].innerHTML = b2 }
+    ringEl.style.left = cx - Ro2 - 12 + "px"; ringEl.style.top = cy - Ro2 - 12 + "px"; ringEl.style.width = ringEl.style.height = 2 * Ro2 + 24 + "px";
     ckEl.style.left = cx + "px"; ckEl.style.top = (cy + R - 22) + "px";
-    rgNat = best.h; const was = RG; RG = { on: true, cx, cy, R, Ro, Rx: R, z: s, card: g ? g.el : null }; window.sdRing = RG;
-    navPaint(); barPlace(); paintCk(g);
+    rgNat = best.h; const was = RG; RG = { on: true, cx, cy, R, Ro, Ro2, Rx: R, top: TOP, z: s, card: g ? g.el : null }; window.sdRing = RG;
+    navPaint(); barPlace(); paintCk(g); rimSync(); sceneOn();
     if (!was.card || was.card !== RG.card || was.cx !== cx || was.cy !== cy || was.R !== R) try { document.dispatchEvent(new CustomEvent("gm:ring", { detail: RG })) } catch (e) { }
     rgBusy = false;
   }
@@ -1175,6 +1244,26 @@ html.gm-ring .page>.ex.gm-card ::-webkit-scrollbar{display:none}
 html.gm-ring .page>.pic.gm-show{margin:0 auto 8px!important;max-width:70%}
 html.gm-ring .sd-gm-head{justify-content:center;margin:0 0 4px}
 html.gm-ring .sd-gm-head .sd-gm-pos{margin-left:0}
+html.gm-ring .page .sd-gm-head,html.gm-ring .page .dc-layer,html.gm-ring .page .gm-show h2>button,html.gm-ring .page .gm-show h2 .stars,html.gm-ring .page .gm-show h2 .num,
+html.gm-ring .page .gm-show h2 .gm-rim-x,html.gm-ring .page .gm-show h2 .mk-b,html.gm-ring .page .gm-show h3>button{display:none!important}
+html.gm-ring .page .reading::before,html.gm-ring .page .reading::after{display:none!important}
+html.gm-ring .page .reading{background:none!important;box-shadow:none!important;border:0!important;padding-left:0!important;padding-right:0!important}
+html.gm-ring .page .gm-show h2{justify-content:center;text-align:center}
+.sd-gm-o3{position:absolute;inset:0}
+.sd-gm-o3 svg{display:block}
+.sd-gm-rt{font:700 15px/1 "Unbounded","Onest",system-ui,sans-serif;fill:#8A5A12;letter-spacing:.03em}
+.sd-gm-rimb{position:fixed;left:0;top:0;width:0;height:0;z-index:850}
+html:not(.gm-ring) .sd-gm-rimb{display:none}
+.sd-gm-rb{position:fixed;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;border:2px solid #E2C48D;background:#FFFDF6;color:#7A5200;font:700 16px/1 system-ui,sans-serif;
+ cursor:pointer;box-shadow:0 3px 8px -3px rgba(120,70,0,.4);transition:transform .2s}
+.sd-gm-rb:hover{transform:translate(-50%,-50%) scale(1.12)}
+.sd-gm-rb.on{background:#DDF3E3;border-color:#7FCB95;color:#1F7A3E}
+.sd-gm-rb:disabled{opacity:.45;cursor:default}
+html.gm-ring.gm-scene body{background:var(--gm-scene) center bottom/cover no-repeat fixed,#E4EEF6!important}
+.sd-gm-snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.sd-gm-snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 3px rgba(255,255,255,.9);animation-name:sd-gm-fall;animation-timing-function:linear;animation-fill-mode:both;will-change:transform}
+@keyframes sd-gm-fall{to{transform:translate(var(--dx,0),calc(100vh + 24px))}}
+@media (prefers-reduced-motion:reduce){.sd-gm-snow{display:none}}
 html.gm-ring .gm-ck-off{display:none!important}
 .gm-ck-in{animation:gm-ck .45s cubic-bezier(.2,.9,.3,1) both}
 @keyframes gm-ck{from{opacity:0;transform:translateX(var(--ckd,26px))}}

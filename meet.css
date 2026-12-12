@@ -198,10 +198,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mt-them:has(.mt-two:not([hidden]))~.mt-me,.mt-rem:has(.mt-two:not([hidden])) .mt-warn{z-index:3}
 .mt-rem:has(.mt-two:not([hidden])) .mt-warn{bottom:auto;top:34px}
 /* ⏰ часы урока (12.12): настольный будильник мелками в верхнем углу видео преподавателя; сектор — сколько минут осталось (раньше, 07.12 — цифры под видео) */
-.mt-clk{position:absolute;right:5px;top:5px;z-index:4;width:clamp(52px,36%,112px);line-height:0;cursor:pointer;color:#3B3326;-webkit-tap-highlight-color:transparent;
+.mt-clk{position:absolute;right:5px;top:5px;z-index:4;width:clamp(40px,25%,74px);line-height:0;cursor:pointer;color:#3B3326;-webkit-tap-highlight-color:transparent;
   filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));transition:opacity .3s,transform .2s}
 .mt-clk:hover{transform:scale(1.05)}
-.mt-clk.sm{width:44px;right:3px;top:3px}
+.mt-clk.sm{width:36px;right:3px;top:3px}
 .mt-clk svg{display:block;width:100%;height:auto;overflow:visible}
 .mt-clk .ol{stroke:#3B3326}.mt-clk .ol2{stroke:#3B3326;opacity:.35}
 .mt-clk .bd{fill:#F3C15A;stroke:none}.mt-clk .bl{fill:#F3C15A;stroke:none}
@@ -247,3 +247,4 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mt-dock.ring .mt-bar{max-width:var(--cw);justify-content:center}
 .mt-dock.ring>.mt-wait,.mt-dock.ring>.mt-pg:not(.fold),.mt-dock.ring>.mt-qm{width:var(--cw)}
 .mt-dock.ring .mt-them,.mt-dock.ring .mt-me{border-radius:14px}
+.mt-clk.nn .nm{display:none}

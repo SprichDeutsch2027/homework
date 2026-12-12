@@ -1408,9 +1408,9 @@
         <path class="hd" d="M${CX} ${CY} L${CX} ${CY - 31}" stroke-width="2.6"/><circle cx="${CX}" cy="${CY}" r="2.8" class="kn"/>
       </g></svg><span class="mt-clkb" hidden></span>`;
   }
-  const secPath = (f, r) => {                                           // сектор от 12 часов по часовой стрелке на долю f круга
+  const secPath = (f, r) => {                                           // 12.12: сектор от стрелки ПО часовой стрелке до 12 — тает по часовой (край ползёт вправо от 12)
     const CX = 50, CY = 60; if (f <= 0) return ""; if (f >= .9999) return `M${CX} ${CY - r} A${r} ${r} 0 1 1 ${CX - .01} ${CY - r} Z`;
-    const t = f * 6.2832 - 1.5708, x = CX + Math.cos(t) * r, y = CY + Math.sin(t) * r; return `M${CX} ${CY} L${CX} ${CY - r} A${r} ${r} 0 ${f > .5 ? 1 : 0} 1 ${x.toFixed(2)} ${y.toFixed(2)} Z` };
+    const t = (1 - f) * 6.2832 - 1.5708, x = CX + Math.cos(t) * r, y = CY + Math.sin(t) * r; return `M${CX} ${CY} L${x.toFixed(2)} ${y.toFixed(2)} A${r} ${r} 0 ${f > .5 ? 1 : 0} 1 ${CX} ${CY - r} Z` };
   function clkHome() {                                                  // видео преподавателя: у преподавателя — своё окно, у ученика — окно собеседника
     const d = $(".mt-dock"); if (!d) return null; const tb = $(S.role === "t" ? ".mt-me" : ".mt-them", d);
     return tb && tb.offsetWidth > 40 && getComputedStyle(tb).display !== "none" ? tb : $(".mt-rem", d);
@@ -1418,12 +1418,12 @@
   function clkDraw() {
     const el = $(".mt-clk"); if (!el) return; const c = CK || clkLoad(), on = onAir();
     const home = clkHome(); if (home && el.parentElement !== home) home.appendChild(el);
-    el.classList.toggle("sm", !!home && home.offsetWidth < 150);
+    el.classList.toggle("sm", !!home && home.offsetWidth < 150); el.classList.toggle("nn", !!home && home.offsetWidth < 236);   // маленькие часы — без цифр
     const sec = c.ms / 1000, s = Math.floor(sec), lim = c.lm * 60, left = Math.max(0, lim - sec), red = s >= lim - CLK_RED, over = s >= lim;
     const f = Math.min(1, left / 3600), key = [Math.floor(f * 2000), on, red, over, c.lm, lang()].join("|");
     if (key !== ckShown) { ckShown = key;
       ["sec", "sec0", "sec2"].forEach(k => el.querySelector("." + k).setAttribute("d", secPath(f, 33.6)));
-      const t = f * 360; el.querySelector(".hd").setAttribute("transform", `rotate(${t.toFixed(2)} 50 60)`);
+      const t = (1 - f) * 360; el.querySelector(".hd").setAttribute("transform", `rotate(${t.toFixed(2)} 50 60)`);
       el.classList.toggle("on", on); el.classList.toggle("red", red && !over); el.classList.toggle("over", over);
       const lm = Math.ceil(left / 60), pm = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`, tip = [t_("clk"), on ? (over ? t_("clkOver") : t_("clkLeft").replace("{m}", lm)) : t_("clkPause")];
       if (S.role === "t") tip.push(t_("clkHint")); el.title = tip.join("\n"); el.setAttribute("aria-label", `${pm} · ${tip[1]}`);
@@ -1466,7 +1466,7 @@
     };
     requestAnimationFrame(step);
   }
-  window.sdMeetClock = { get: () => CK && Object.assign({}, CK), air: onAir, boom: m => fireworks(m || 60) };   // для проверки
+  window.sdMeetClock = { get: () => CK && Object.assign({}, CK), air: onAir, boom: m => fireworks(m || 60), set: ms => { clkLoad(); CK.ms = +ms || 0; ckShown = ""; clkDraw() } };   // для проверки
 
   /* ---------- 🎙 запись голоса ученика к упражнениям на говорение (12.12, HANDOFF §73) ----------
      Только преподаватель и только во время звонка: кнопка «⏺ Записать» у упражнения на говорение (play.js в рамке → window.sdMeetRec).

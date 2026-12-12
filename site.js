@@ -2917,9 +2917,9 @@
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     const reg = () => navigator.serviceWorker.register(BASE + "sw.js", { scope: BASE }).catch(() => { });
     document.readyState === "complete" ? setTimeout(reg, 1500) : addEventListener("load", () => setTimeout(reg, 1500), { once: true }) }
-  if (where().key === "lpart" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mn.js?v=14"; s.defer = true; document.body.appendChild(s) }
+  if (where().key === "lpart" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mn.js?v=15"; s.defer = true; document.body.appendChild(s) }
   /* 🎮 игровой режим и 🎤 ответ голосом (play.js, HANDOFF §71–72) — на частях уроков с 12.12.2026 (дата — из адреса урока) */
   if (where().key === "lpart" && !EMBED && document.querySelector(".page>.chap") && !window.__gm) {
     const dm = location.pathname.match(/_(\d{4}-\d{2}-\d{2})\/[^/]*$/);
-    if (dm && dm[1] >= "2026-12-12") { const s = document.createElement("script"); s.src = BASE + "play.js?v=6"; s.defer = true; document.body.appendChild(s) } }
+    if (dm && dm[1] >= "2026-12-12") { const s = document.createElement("script"); s.src = BASE + "play.js?v=7"; s.defer = true; document.body.appendChild(s) } }
 })();

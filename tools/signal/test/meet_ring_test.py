@@ -57,6 +57,10 @@ def run(br, lang):
     d1 = sp.evaluate("document.querySelector('.mt-clk .sec').getAttribute('d')"); sp.wait_for_timeout(4000); d2 = sp.evaluate("document.querySelector('.mt-clk .sec').getAttribute('d')")
     ok(f"{T} сектор оставшегося времени тает", d1 and d2 and d1 != d2)
     ok(f"{T} в начале — не красный", "red" not in tp.evaluate("document.querySelector('.mt-clk').className"))
+    tp.evaluate("window.sdMeetClock.set(20 * 60000)"); tp.wait_for_timeout(300)
+    hd = tp.evaluate("document.querySelector('.mt-clk .hd').getAttribute('transform')")
+    ok(f"{T} прошло 20 мин из 60 — стрелка на 4 часах, пустое место растёт по часовой ({hd})", "rotate(120" in hd)
+    tp.locator(".mt-clk").screenshot(path=f"/tmp/mr_clk20_{lang}.png", scale="device")
     sp.locator(".mt-clk").screenshot(path=f"/tmp/mr_clk_{lang}.png", scale="device")
     sp.click(".mt-clk"); sp.wait_for_timeout(300); bt = sp.evaluate("document.querySelector('.mt-clkb').textContent")
     bad = "ыэёъ" if lang == "uk" else "іїєґ"

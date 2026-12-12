@@ -307,7 +307,7 @@
     shift(); bdRender();
     if (!active()) { layer.innerHTML = ""; R.classList.remove("sd-mn-wide"); if (popP) popRefresh(); return }
     const p = PG(), r = p.getBoundingClientRect(), W = R.clientWidth;
-    wide = W - r.right >= 230 && !RING(); R.classList.toggle("sd-mn-wide", wide);          // ⭕ в круге — значками 📌 у строк
+    wide = W - r.right >= 230 || !!RING(); R.classList.toggle("sd-mn-wide", wide);          // ⭕ в круге — карточками на внешнем круге (ringPos)
     const g = groups(); let h = "";
     if (wide) {
       g.forEach((L_, el) => { const k = anchorKey(el); h += `<div class="smn-g" data-k="${esc(k)}">${L_.map(card).join("")}${draft && !draft.id && draftEl() === el ? edBox("", ROLE) : ""}</div>` });
@@ -338,6 +338,7 @@
     const p = PG(); if (!p || !layer._g) return;
     const o = layer.getBoundingClientRect(), r = p.getBoundingClientRect(), sx = -o.left, sy = -o.top, W = R.clientWidth;
     layoutFree(sx, sy);
+    { const rg = RING(); if (rg && !bdL.hidden) return ringPos(rg); if (rg) { layer.querySelectorAll(".smn-ln").forEach(x => x.remove()); return } }
     if (wide) {
       const left = r.right + sx + 16, w = Math.min(300, W - r.right - 30); let last = -1e9;
       const rows = [...layer._g.keys()].map(el => ({ el, y: el.getBoundingClientRect().top + sy, box: layer.querySelector(`.smn-g[data-k="${anchorKey(el)}"]`) })).filter(x => x.box).sort((a, b) => a.y - b.y);
@@ -412,26 +413,33 @@
   function RING() { const r = window.sdRing; return r && r.on && r.card && r.card.isConnected ? r : null }
   const ringX = (rg, y, r) => { const k = (y - rg.cy) / r; return Math.abs(k) >= 1 ? 0 : r * Math.sqrt(1 - k * k) };
   let ringCard = null;
-  function ringPos(rg) {
-    const W = R.clientWidth, H = innerHeight, Ro = rg.Ro || rg.R + 58, o = bdL.getBoundingClientRect(), sw = Math.round(Math.max(170, Math.min(250, W / 2 - Ro - 26)));
-    const top0 = Math.max(rg.cy - Ro * .86, 8), bot = H - 64;
-    const hb = bTab.offsetHeight || 90, two = !aTab.hidden, tw = bTab.offsetWidth || 30, tx = rg.cx + rg.R + Math.max(2, ((Ro - rg.R) - tw) / 2), ty = rg.cy - (hb + (two ? (aTab.offsetHeight || 60) + 8 : 0)) / 2;
+  function ringPos(rg) {                  // v3 (12.12): дошечки, ✨ AI и 📌 пометки — карточками на полупрозрачном внешнем круге (sdRing.Ro … Ro2), центром на его средней линии
+    const W = R.clientWidth, H = innerHeight, Ro = rg.Ro || rg.R + 58, Ro2 = rg.Ro2 || Ro + 220, Rm2 = (Ro + Ro2) / 2, sw = Math.round(Math.max(170, Math.min(240, Ro2 - Ro - 14)));
+    const top0 = Math.max(rg.cy - Rm2 * .62, (rg.top || 0) > 30 ? rg.top + 8 : 8), bot = H - 64;
+    const hb = bTab.offsetHeight || 90, two = !aTab.hidden, tw = bTab.offsetWidth || 30, tx = rg.cx + rg.R + Math.max(2, ((Ro - rg.R) - tw) / 2), ty = rg.cy + 6 - (hb + (two ? (aTab.offsetHeight || 60) + 8 : 0)) / 2;
     bTab.style.opacity = ""; aTab.style.opacity = ""; Object.assign(bTab.style, { left: tx + "px", top: ty + "px" }); bTab.classList.remove("edge");
     if (two) Object.assign(aTab.style, { left: tx + "px", top: (ty + hb + 8) + "px" });
     const its = [...bWrap.querySelectorAll(".smn-wb")].filter(b => !b.classList.contains("drag")).map(b => { const id = b.dataset.id, gh = b.classList.contains("ghost"),
-      it = gh ? BD.gh.get(id) : bview().find(x => x.id === id), el = it && resolve(it.a); return { b, it, gh, mine: el === rg.card } });
+      it = gh ? BD.gh.get(id) : bview().find(x => x.id === id), el = it && resolve(it.a); return { b, it, gh, mine: el === rg.card, at: (it && it.at) || 0, L: bdL } });
     its.forEach(x => { x.b.hidden = !x.mine; if (x.mine) x.b.style.width = sw + "px" });
+    const notes = [];
+    if (layer._g) layer.querySelectorAll(".smn-ln").forEach(x => x.remove());
+    if (layer._g) layer._g.forEach((L_, el) => { const box = layer.querySelector(`.smn-g[data-k="${anchorKey(el)}"]`); if (!box) return;
+      const vis = rg.card.contains(el) && el.getClientRects().length > 0 && (L_.length || (draft && !draft.id && draftEl() === el)); box.style.display = vis ? "" : "none";
+      if (vis) { box.style.width = sw + "px"; notes.push({ b: box, at: Math.min(...L_.map(x => x.at || 9e15), draft && !draft.id && draftEl() === el ? Date.now() : 9e15), L: layer }) } });
     const fresh = ringCard !== rg.card; ringCard = rg.card;
-    const on = its.filter(x => x.mine && !x.gh).sort((a, b) => (a.it.at || 0) - (b.it.at || 0)), col = { r: top0, l: top0 };
-    let n = 0; const place = (b, side) => { const h = b.offsetHeight || 80; let y = col[side]; if (y + h > bot && col[side === "r" ? "l" : "r"] + h <= bot) { side = side === "r" ? "l" : "r"; y = col[side] }
-      const ext = Math.max(ringX(rg, y, Ro), ringX(rg, y + h, Ro), (y < rg.cy && y + h > rg.cy) ? Ro : 0);
-      let x = side === "r" ? rg.cx + ext + 14 : rg.cx - ext - 14 - sw; x = Math.max(6, Math.min(W - sw - 6, x));
-      Object.assign(b.style, { left: (x - o.left) + "px", top: (y - o.top) + "px" }); b.style.setProperty("--ox", (side === "r" ? -40 : 40) + "px"); col[side] = y + h + 12; return side };
-    on.forEach((x, i) => { place(x.b, n++ % 2 ? "l" : "r"); if (fresh) { x.b.classList.remove("smn-orb"); void x.b.offsetWidth; x.b.style.setProperty("--od", (i * 70) + "ms"); x.b.classList.add("smn-orb") } });
-    /* новая / изменяемая дошечка и «живая» чужая — сбоку от кольца, посередине; сторона — где меньше дошечек */
-    const fr = col.r <= col.l ? "r" : "l", fx = fr === "r" ? Math.min(W - sw - 6, rg.cx + Ro + 16) : Math.max(6, rg.cx - Ro - 16 - sw), fy = rg.cy - 90;
-    its.filter(x => x.mine && x.gh).forEach((x, i) => Object.assign(x.b.style, { left: (fx - o.left) + "px", top: (fy + 20 + i * 30 - o.top) + "px" }));
-    if (BD.el && BD.ed && !BD.el.classList.contains("drag")) Object.assign(BD.el.style, { left: (fx - o.left) + "px", top: (fy - o.top) + "px", width: Math.max(sw, 220) + "px" });
+    const on = its.filter(x => x.mine && !x.gh).concat(notes).sort((a, b) => a.at - b.at), col = { r: top0, l: top0 };
+    let n = 0; const place = (x, side) => { const b = x.b, h = b.offsetHeight || 80, o = x.L.getBoundingClientRect(); let y = col[side];
+      if (y + h > bot && col[side === "r" ? "l" : "r"] + h <= bot) { side = side === "r" ? "l" : "r"; y = col[side] }
+      const yc = y + h / 2, dy = Math.min(Rm2, Math.abs(yc - rg.cy)), ext = Math.sqrt(Rm2 * Rm2 - dy * dy);
+      let left = side === "r" ? rg.cx + ext - sw / 2 : rg.cx - ext - sw / 2; left = Math.max(6, Math.min(W - sw - 6, left));
+      if (side === "r") left = Math.max(left, rg.cx + Ro + 8); else left = Math.min(left, rg.cx - Ro - 8 - sw);
+      Object.assign(b.style, { left: (left - o.left) + "px", top: (y - o.top) + "px" }); b.style.setProperty("--ox", (side === "r" ? -40 : 40) + "px"); col[side] = y + h + 12; return side };
+    on.forEach((x, i) => { place(x, n++ % 2 ? "l" : "r"); if (fresh) { x.b.classList.remove("smn-orb"); void x.b.offsetWidth; x.b.style.setProperty("--od", (i * 70) + "ms"); x.b.classList.add("smn-orb") } });
+    /* новая / изменяемая дошечка и «живая» чужая — на внешнем круге сбоку, посередине; сторона — где меньше карточек */
+    const fr = col.r <= col.l ? "r" : "l", ob = bdL.getBoundingClientRect(), fx = fr === "r" ? Math.min(W - sw - 6, Math.max(rg.cx + Ro + 8, rg.cx + Rm2 - sw / 2)) : Math.max(6, Math.min(rg.cx - Ro - 8 - sw, rg.cx - Rm2 - sw / 2)), fy = rg.cy - 90;
+    its.filter(x => x.mine && x.gh).forEach((x, i) => Object.assign(x.b.style, { left: (fx - ob.left) + "px", top: (fy + 20 + i * 30 - ob.top) + "px" }));
+    if (BD.el && BD.ed && !BD.el.classList.contains("drag")) Object.assign(BD.el.style, { left: (fx - ob.left) + "px", top: (fy - ob.top) + "px", width: Math.max(sw, 220) + "px" });
   }
   document.addEventListener("gm:ring", () => { try { render() } catch (e) { bdPos() } });
   function bdPos() {
