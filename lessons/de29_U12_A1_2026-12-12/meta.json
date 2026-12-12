@@ -126,5 +126,189 @@
    "uk": "виголосити промову",
    "ru": "произнести речь"
   }
+ ],
+ "words": [
+  {
+   "w": "die Verwandten (nur Plural)",
+   "tr": "родственники",
+   "ex": "Alle Verwandten kommen zu uns.",
+   "ext": "Все родственники приходят к нам.",
+   "k": "c"
+  },
+  {
+   "w": "die Oma",
+   "f": "die Omas",
+   "tr": "бабушка",
+   "ex": "Meine Oma backt gern.",
+   "ext": "Моя бабушка любит печь.",
+   "k": "c"
+  },
+  {
+   "w": "der Opa",
+   "f": "die Opas",
+   "tr": "дедушка",
+   "ex": "Mein Opa liest viel.",
+   "ext": "Мой дедушка много читает.",
+   "k": "c"
+  },
+  {
+   "w": "die Großeltern (nur Plural)",
+   "tr": "бабушка и дедушка",
+   "ex": "Die Großeltern wohnen in Bremen.",
+   "ext": "Бабушка с дедушкой живут в Бремене.",
+   "k": "c"
+  },
+  {
+   "w": "gratulieren + Dativ (zu + Dativ)",
+   "f": "hat gratuliert",
+   "tr": "поздравлять",
+   "ex": "Ich gratuliere dir zur Prüfung!",
+   "ext": "Поздравляю тебя с экзаменом!",
+   "k": "c"
+  },
+  {
+   "w": "feiern",
+   "f": "hat gefeiert",
+   "tr": "праздновать, отмечать",
+   "ex": "Wir feiern im Garten.",
+   "ext": "Мы празднуем в саду.",
+   "k": "c"
+  },
+  {
+   "w": "die Einladung",
+   "f": "die Einladungen",
+   "tr": "приглашение",
+   "ex": "Danke für die Einladung!",
+   "ext": "Спасибо за приглашение!",
+   "k": "c"
+  },
+  {
+   "w": "sich wiedersehen",
+   "f": "hat sich wiedergesehen",
+   "tr": "снова увидеться",
+   "ex": "Wir sehen uns bald wieder.",
+   "ext": "Мы скоро снова увидимся.",
+   "k": "c"
+  },
+  {
+   "w": "tanzen",
+   "f": "hat getanzt",
+   "tr": "танцевать",
+   "ex": "Tanzt du gern?",
+   "ext": "Ты любишь танцевать?",
+   "k": "c"
+  },
+  {
+   "w": "das Geschenk",
+   "f": "die Geschenke",
+   "tr": "подарок",
+   "ex": "Das Geschenk ist für Oma.",
+   "ext": "Подарок для бабушки.",
+   "k": "c"
+  },
+  {
+   "w": "weit weg wohnen",
+   "f": "hat weit weg gewohnt",
+   "tr": "жить далеко",
+   "ex": "Mein Onkel wohnt weit weg.",
+   "ext": "Мой дядя живёт далеко.",
+   "k": "c"
+  },
+  {
+   "w": "sich gut verstehen mit + Dativ",
+   "f": "hat sich gut verstanden",
+   "tr": "хорошо ладить с кем-то",
+   "ex": "Ich verstehe mich gut mit Tom.",
+   "ext": "Я хорошо лажу с Томом.",
+   "k": "c"
+  },
+  {
+   "w": "die Tante",
+   "f": "die Tanten",
+   "tr": "тётя",
+   "ex": "Meine Tante ist Lehrerin.",
+   "ext": "Моя тётя — учительница.",
+   "k": "c"
+  },
+  {
+   "w": "der Onkel",
+   "f": "die Onkel",
+   "tr": "дядя",
+   "ex": "Der Onkel kommt morgen.",
+   "ext": "Дядя приедет завтра.",
+   "k": "c"
+  },
+  {
+   "w": "die Cousine",
+   "f": "die Cousinen",
+   "tr": "двоюродная сестра",
+   "ex": "Meine Cousine ist 17.",
+   "ext": "Моей двоюродной сестре 17.",
+   "k": "c"
+  },
+  {
+   "w": "das Fest",
+   "f": "die Feste",
+   "tr": "праздник",
+   "ex": "Das Fest ist im Garten.",
+   "ext": "Праздник в саду.",
+   "k": "s"
+  },
+  {
+   "w": "der Enkel",
+   "f": "die Enkel",
+   "tr": "внук",
+   "ex": "Oma hat drei Enkel.",
+   "ext": "У бабушки три внука.",
+   "k": "s"
+  },
+  {
+   "w": "die Überraschung",
+   "f": "die Überraschungen",
+   "tr": "сюрприз",
+   "ex": "Das ist eine Überraschung!",
+   "ext": "Это сюрприз!",
+   "k": "s"
+  },
+  {
+   "w": "der Besuch",
+   "f": "die Besuche",
+   "tr": "визит, гости",
+   "ex": "Wir haben heute Besuch.",
+   "ext": "У нас сегодня гости.",
+   "k": "s"
+  },
+  {
+   "w": "sich unterhalten",
+   "f": "hat sich unterhalten",
+   "tr": "беседовать, разговаривать",
+   "ex": "Wir unterhalten uns lange.",
+   "ext": "Мы долго разговариваем.",
+   "k": "s"
+  },
+  {
+   "w": "zusammenkommen",
+   "f": "ist zusammengekommen",
+   "tr": "собираться вместе",
+   "ex": "Die Familie kommt am Sonntag zusammen.",
+   "ext": "Семья собирается в воскресенье.",
+   "k": "s"
+  },
+  {
+   "w": "anstoßen",
+   "f": "hat angestoßen",
+   "tr": "чокаться",
+   "ex": "Wir stoßen auf Opa an.",
+   "ext": "Мы чокаемся за дедушку.",
+   "k": "s"
+  },
+  {
+   "w": "eine Rede halten",
+   "f": "hat eine Rede gehalten",
+   "tr": "произнести речь",
+   "ex": "Mein Vater hält eine Rede.",
+   "ext": "Мой папа произносит речь.",
+   "k": "s"
+  }
  ]
 }
