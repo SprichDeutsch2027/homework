@@ -1,0 +1,25 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "epd2_part1_0",
+   "s": "Lena, 22, studiert Pharmazie in Graz.",
+   "src": "part1.html"
+  },
+  {
+   "id": "epd2_part1_1",
+   "s": "„Ich habe sogar in der Vorlesung ständig Nachrichten gecheckt“, erzählt sie.",
+   "src": "part1.html"
+  },
+  {
+   "id": "epd2_part1_2",
+   "s": "Dort lernte sie, feste handyfreie Zeiten einzuplanen und alle Benachrichtigungen auszuschalten.",
+   "src": "part1.html"
+  },
+  {
+   "id": "epd2_part1_3",
+   "s": "Heute nutzt Lena ihr Smartphone nur noch zwei Stunden täglich.",
+   "src": "part1.html"
+  }
+ ]
+}
