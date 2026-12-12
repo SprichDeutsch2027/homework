@@ -1,0 +1,90 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de9_U3_part3_0",
+   "s": "Ihr Geburtsdatum, bitte.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de9_U3_part3_1",
+   "s": "Mein Monat ist der Oktober.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de9_U3_part3_2",
+   "s": "Und wie alt sind Sie?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de9_U3_part3_3",
+   "s": "Wann hast du Geburtstag?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de9_U3_part3_4",
+   "s": "Heute ist ein Feiertag.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de9_U3_part3_5",
+   "s": "Eva braucht Brot.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de9_U3_part3_6",
+   "s": "Ida hat heute Geburtstag.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de9_U3_part3_7",
+   "s": "Ben ist im Büro.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de9_U3_part3_8",
+   "s": "Es ist Sommer.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de9_U3_part3_9",
+   "s": "Paul hat Durst.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de9_U3_part3_10",
+   "s": "Hast du im Mai frei?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de9_U3_part3_11",
+   "s": "Was machst du im Frühling?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de9_U3_part3_12",
+   "s": "Welcher Monat ist dein Monat?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de9_U3_part3_13",
+   "s": "Im Winter ist es zu Hause schön.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de9_U3_part3_14",
+   "s": "Im Januar gibt es zu viel Arbeit.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de9_U3_part3_15",
+   "s": "Im Juli ist die Stadt sehr schön.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de9_U3_part3_16",
+   "s": "Geburtstag im Sommer ist schön.",
+   "src": "part3.html"
+  }
+ ]
+}
