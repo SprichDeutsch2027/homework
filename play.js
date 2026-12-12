@@ -187,14 +187,18 @@
   }
   /* ---------- куски упражнения: по 2–3 предложения ---------- */
   function ckUnits(g) {
-    const el = g.el; if (el.querySelector(".match,img.collage,table.loto,.sd-gm-deck") || /^3\.11$/.test(g.num)) return null;
+    const el = g.el, fg = el.querySelector(".sd-gm-fg");
+    if (fg) { const U = [...fg.children].filter(x => x.classList.contains("sd-gm-fc")); return U.length > 6 ? U : null }      // коллаж — по 4–6 карточек, крупно
+    if (el.querySelector(".match,img.collage,table.loto,.sd-gm-deck") || /^3\.11$/.test(g.num)) return null;
     let box;
     if (g.kind === "memo") box = [el];
     else { const rd = el.querySelector(".reading"); box = rd ? [rd] : [...el.querySelectorAll(".it")].filter(x => !x.closest(".reading")) }
     const U = []; box.forEach(b => [...b.children].forEach(c => { if (!/^(SCRIPT|STYLE|svg)$/i.test(c.tagName) && !c.classList.contains("lk-fr") && !c.classList.contains("lk-stks") && !c.classList.contains("lk-stkrow")) U.push(c) }));
     return U.length >= 4 ? U : null;
   }
-  function ckPlan(g, U) {                  // куски: предложения — по 3 (длинные — по 2); абзацы и блоки памятки — по объёму текста
+  function ckPlan(g, U) {                  // куски: предложения — по 3 (длинные — по 2); абзацы и блоки памятки — по объёму текста; карточки коллажа — поровну по 4–6
+    if (U[0] && U[0].classList.contains("sd-gm-fc")) { const k = Math.ceil(U.length / 5), per = Math.ceil(U.length / k), out = [];
+      for (let i = 0; i < U.length; i += per) out.push(U.slice(i, i + per)); const fg = U[0].parentElement; fg.classList.toggle("gm-fg2", per <= 4); return out }
     const n = U.map(u => txt(u).length), list = g.kind === "ex" && !g.el.querySelector(".reading"), out = []; let cur_ = [], sum = 0;
     const lim = list ? (n.reduce((a, b) => a + b, 0) / n.length > 110 || U.some(u => u.classList.contains("gm-chat")) ? 2 : 3) : 4, budget = g.kind === "memo" ? 260 : 300;
     U.forEach((u, i) => { const w = g.kind === "memo" && u.tagName === "TABLE" ? Math.max(n[i], 160) : n[i];
@@ -589,7 +593,8 @@
       const bp = `${(w >= 1 ? 0 : x0 / (1 - w) * 100).toFixed(3)}% ${(h >= 1 ? 0 : y0 / (1 - h) * 100).toFixed(3)}%`, bs = `${(100 / w).toFixed(3)}% ${(100 / h).toFixed(3)}%`;
       html += `<button type="button" class="sd-gm-fc" style="--d:${i};aspect-ratio:${ar.toFixed(3)}" aria-pressed="false" aria-label="${esc(clean(W.w))}"><span class="sd-gm-fi">` +
         `<span class="sd-gm-ff" style="background-size:${bs};background-position:${bp}"></span>` +
-        `<span class="sd-gm-fb"><b lang="de">${esc(W.w.replace(/\s*\(nur Plural\)/, ""))}</b><i>${esc(W.tr)}</i>${W.ex ? `<span lang="de">${esc(W.ex)}</span>` : ""}</span></span></button>`;
+        `<span class="sd-gm-fb"><b lang="de">${esc(W.w.replace(/\s*\(nur Plural\)/, ""))}</b><i>${esc(W.tr)}</i>${W.ex ? `<span lang="de">${esc(W.ex)}</span>` : ""}</span></span>` +
+        `<span class="sd-gm-fcap" lang="de" aria-hidden="true">${esc(W.w.replace(/\s*\(nur Plural\)/, ""))}</span></button>`;
     }
     wrap.innerHTML = html + `</div>`;
     box.appendChild(wrap); ex.classList.add("gm-cards");
@@ -598,6 +603,7 @@
     wrap.querySelector(".sd-gm-fall").onclick = () => { const on = fs.some(b => b.getAttribute("aria-pressed") !== "true");
       fs.forEach((b, i) => setTimeout(() => b.setAttribute("aria-pressed", on), RM ? 0 : i * 45)); setTimeout(fstore, RM ? 0 : fs.length * 45 + 20) };
     ex._gmFlip = () => fs.forEach((b, i) => b.setAttribute("aria-pressed", (S.flip || []).includes(i)));
+    if (RG.on && G[cur] === g) { ckApply(g); ringFit(true) }          // ⭕ карточки появились позже (картинка грузится) — теперь делим на куски
   }
 
   /* --- пары: нитки; 2.6 — пазлы --- */
@@ -1264,6 +1270,13 @@ html.gm-ring.gm-scene body{background:var(--gm-scene) center bottom/cover no-rep
 .sd-gm-snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 3px rgba(255,255,255,.9);animation-name:sd-gm-fall;animation-timing-function:linear;animation-fill-mode:both;will-change:transform}
 @keyframes sd-gm-fall{to{transform:translate(var(--dx,0),calc(100vh + 24px))}}
 @media (prefers-reduced-motion:reduce){.sd-gm-snow{display:none}}
+.sd-gm-fcap{display:none}
+html.gm-ring .sd-gm-flip{margin-left:0!important}
+html.gm-ring .sd-gm-fg{display:flex!important;flex-wrap:wrap;justify-content:center;gap:50px 16px;margin-bottom:46px;max-width:560px;margin-left:auto;margin-right:auto}
+html.gm-ring .sd-gm-fg>.sd-gm-fc{width:170px;flex:0 0 170px}
+html.gm-ring .sd-gm-fg.gm-fg2{max-width:440px}html.gm-ring .sd-gm-fg.gm-fg2>.sd-gm-fc{width:200px;flex-basis:200px}
+html.gm-ring .sd-gm-fcap{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;position:absolute;left:-8px;right:-8px;top:calc(100% + 5px);text-align:center;font:700 16px/1.15 "Onest",system-ui,sans-serif;color:#3B3326}
+html.gm-ring .sd-gm-fb b{font-size:20px}html.gm-ring .sd-gm-fb i{font-size:16px}
 html.gm-ring .gm-ck-off{display:none!important}
 .gm-ck-in{animation:gm-ck .45s cubic-bezier(.2,.9,.3,1) both}
 @keyframes gm-ck{from{opacity:0;transform:translateX(var(--ckd,26px))}}
