@@ -731,11 +731,15 @@
     ru: { btn: "Ответить голосом", listen: "Слушаю… говори", none: "Не расслышал — нажми 🎤 и скажи ещё раз", nomic: "Нет доступа к микрофону — разреши его в браузере",
       unsup: "Этот браузер не умеет распознавать речь — открой урок в Chrome, Edge или Safari", load: p => `Загружаю распознавание речи${p ? " · " + p + "%" : "…"}`, work: "Распознаю…",
       ok: "✓ Верно", near: "✗ Почти — проверь окончания и порядок слов", near1: "✗ Почти — проверь окончание", bad: "✗ Неверно", right: "Правильно:", sample: "Образец:", lock: "🔒 ответ и пояснение — после домашки",
-      nofit: "Не нашёл в ответе ни одного варианта — скажи ещё раз", nokey: "", stu: "ученик" },
+      nofit: "Не нашёл в ответе ни одного варианта — скажи ещё раз", nokey: "", stu: "ученик",
+      nearE: "≈ Почти — проверь отмеченное (окончание)", nearO: "≈ Почти — проверь порядок слов", badZ: "✗ Есть ошибка — отмечено красным", ord: "другой порядок слов — тоже верно",
+      alt: "так тоже верно", fix: "Исправь:", miss: "пропущено", extra: "лишнее", order: "порядок слов", mvT: "не на своём месте" },
     uk: { btn: "Відповісти голосом", listen: "Слухаю… говори", none: "Не розчув — натисни 🎤 і скажи ще раз", nomic: "Немає доступу до мікрофона — дозволь його в браузері",
       unsup: "Цей браузер не вміє розпізнавати мову — відкрий урок у Chrome, Edge чи Safari", load: p => `Завантажую розпізнавання мови${p ? " · " + p + "%" : "…"}`, work: "Розпізнаю…",
       ok: "✓ Правильно", near: "✗ Майже — перевір закінчення і порядок слів", near1: "✗ Майже — перевір закінчення", bad: "✗ Неправильно", right: "Правильно:", sample: "Зразок:", lock: "🔒 відповідь і пояснення — після домашки",
-      nofit: "Не знайшов у відповіді жодного варіанта — скажи ще раз", nokey: "", stu: "учень" } };
+      nofit: "Не знайшов у відповіді жодного варіанта — скажи ще раз", nokey: "", stu: "учень",
+      nearE: "≈ Майже — перевір позначене (закінчення)", nearO: "≈ Майже — перевір порядок слів", badZ: "✗ Є помилка — позначено червоним", ord: "інший порядок слів — теж правильно",
+      alt: "так теж правильно", fix: "Виправ:", miss: "пропущено", extra: "зайве", order: "порядок слів", mvT: "не на своєму місці" } };
   const VX = () => VT[lang()];
   const vn = s => String(s || "").toLowerCase().normalize("NFC").replace(/ß/g, "ss").replace(/[„“”"«»‚‘’'`´.,!?;:…()\[\]\-–—→]/g, " ").replace(/\s+/g, " ").trim();
   const LX = () => window.siteLX || null;
@@ -766,6 +770,21 @@
     const a = vn(said), A = answersOf(k).map(vn).filter(Boolean); if (!A.length) return "open"; if (!a) return "bad";
     if (A.includes(a)) return "ok";
     const best = Math.min(...A.map(b => lev(a, b))); return best <= Math.max(2, Math.round(Math.min(a.length, 60) * .06)) ? "near" : "bad";
+  }
+
+  /* 12.12 (HANDOFF §75): ответ-предложение проверяет Sprich-Kern (sdcheck.js): равноценные варианты ключа (Вы → ihr / Sie, без dass, второй одинаковый глагол можно опустить),
+     на слух одинаковые слова (ihm / im) и искажённые имена — не ошибка; окончания — «почти»; порядок слов — разборщик parse.js. Ошибки — по словам, подсказка — только там. */
+  const vScript = (src, name) => new Promise(res => { if (window[name]) return res(window[name]);
+    const sc = document.createElement("script"); sc.src = PBASE + src; sc.onload = () => res(window[name] || null); sc.onerror = () => res(null); document.head.appendChild(sc) });
+  let CKp = null, PRp = null;
+  const ckGet = () => CKp || (CKp = vScript("sdcheck.js?v=1", "sdCheck"));
+  const prGet = () => PRp || (PRp = vScript("parse.js?v=2", "sdParse"));
+  const srcOf = d => { const p = d.host.closest ? (d.host.matches && d.host.matches("p") ? d.host : d.host.closest("p")) : null; if (!p) return "";
+    let s = ""; for (const nd of p.childNodes) { if (nd.nodeType === 1 && nd.tagName === "BR") break; if (nd.nodeType === 3 || (nd.nodeType === 1 && !nd.classList.contains("n"))) s += nd.textContent } return s };
+  /* проверка порядка слов (разборщик грузится только когда нужен) → строка результата перерисовывается */
+  function vFinish(out, said, J, who) {
+    if (!J || !J.d || !J.d.pend || !window.sdCheck) return;
+    prGet().then(P => window.sdCheck.order(J.d, P)).then(r => { if (!r || out._vaSaid !== said) return; vPaint(out, said, Object.assign({}, J, { res: r.res, d: r }), who) }).catch(() => { });
   }
 
   /* --- пункты упражнения: где 🎤 и что делать с распознанным --- */
@@ -815,7 +834,7 @@
     ex.querySelectorAll(".sd-va-b").forEach(b => { if (keep.has(b) || b.classList.contains("sd-gm-dmic")) return; const x = b.closest(".sd-va-x"), r = b.nextElementSibling;
       if (r && r.classList.contains("sd-va-r")) r.remove(); if (x) x.remove(); else b.remove() });
     const R = ex._vaRes || {};                                                  // ↺ или изменения собеседника перестроили упражнение — строки результата возвращаем
-    D.forEach(d => { const q = R[d.i]; if (!q) return; const o = vOut(d); if (o.innerHTML) return; vPaint(o, q.said, judge(d, q.said, { chosen: q.chosen || null }), q.who) });
+    D.forEach(d => { const q = R[d.i]; if (!q) return; const o = vOut(d); if (o.innerHTML) return; const J = judge(d, q.said, { chosen: q.chosen || null }); vPaint(o, q.said, J, q.who); vFinish(o, q.said, J, q.who) });
     if (!ex._vaRs) { ex._vaRs = 1; ex.addEventListener("click", e => { if (e.target.closest && e.target.closest(".ia-reset")) ex._vaRes = {} }, true) }
   }
   function vOut(d, o) {
@@ -933,18 +952,52 @@
     let res, n = k.n || "";
     if (d.kind === "pick" || d.kind === "slot") res = ap.chosen ? (vn(ap.chosen) === vn(k.a) ? "ok" : "bad") : "bad";
     else if (d.kind === "match") { res = ap.chosen ? (ap.chosen === k.a.trim() ? "ok" : "bad") : "bad"; if (res === "bad" && K.extra && K.extra[ap.chosen]) n = ap.chosen + " — " + K.extra[ap.chosen] }
+    else if (window.sdCheck && (d.kind === "gap" || d.kind === "line" || d.kind === "build")) {
+      const tl = (LX() && LX().tl && LX().tl()) || "de", r = window.sdCheck.cmp(said, answersOf(k), { tl, voice: true, src: srcOf(d) });
+      if (r.res === "open") res = cmpSaid(said, k);
+      else return { res: r.res, key: r.best || answersOf(k)[0] || "", n, d: r };
+    }
     else res = cmpSaid(said, k);
     const key = d.kind === "match" ? k.a : d.kind === "slot" ? k.a : answersOf(k).join(" / ");
     return { res, key, n };
   }
   function vPaint(out, said, J, who) {
+    if (J && J.d && window.sdCheck) return vPaintD(out, said, J, who);
     const t = VX(), U = unlocked(), cls = J.res || "open";
+    out._vaSaid = said;
     let h = `<span class="sd-va-s">${who ? "👤 " : "🎤 "}«${esc(said)}»</span>`;
     if (J.res === "ok") h += ` <b class="sd-va-v ok">${esc(t.ok)}</b>`;
     else if (J.res === "near" || J.res === "bad") h += ` <b class="sd-va-v bad">${esc(J.res === "near" ? (/\s/.test(said.trim()) ? t.near : t.near1) : t.bad)}</b>`;
     if (J.res && J.res !== "ok") {
       if (U) { if (J.key) h += `<span class="sd-va-k">${esc(J.res === "open" ? t.sample : t.right)} <b lang="de">${esc(J.key)}</b></span>`; if (J.n && J.res !== "open") h += `<span class="sd-va-n">💡 ${esc(J.n)}</span>` }
       else if (J.key || J.n) h += `<span class="sd-va-l">${esc(t.lock)}</span>`;
+    }
+    out.className = (out.classList.contains("sd-gm-dh") ? "sd-gm-dh " : "") + "sd-va-r " + cls; out.innerHTML = h;
+  }
+  /* ответ по словам: красное — ошибка, жёлтое — окончание / опечатка, пунктир — не на месте, ‸ — пропущено; подсказка — только к этим местам */
+  /* 💡 пояснение ключа — только если оно про то место, где ошибка (слово ошибки или исправления есть в пояснении) */
+  function noteFits(n, r) {
+    const N = (String(n).toLowerCase().match(/[a-zäöüß]{2,}/g) || []), W = [];
+    (r.fixes || []).forEach(f => { if (f.from) W.push(f.from); if (f.to) W.push(f.to) }); (r.toks || []).forEach(x => { if (x.st === "mv") W.push(x.o) });
+    return W.map(w => w.toLowerCase()).some(w => N.some(z => z === w || (z.length >= 3 && w.startsWith(z)) || (w.length >= 3 && z.startsWith(w))));
+  }
+  function vPaintD(out, said, J, who) {
+    const t = VX(), U = unlocked(), r = J.d, cls = J.res === "near" ? "near" : J.res || "open";
+    out._vaSaid = said;
+    let h = `<span class="sd-va-s">${who ? "👤 " : "🎤 "}«${window.sdCheck.html(r, esc)}»</span>`;
+    const anyOk = (r.toks || []).some(x => x.st === "ok");
+    if (J.res === "ok") h += ` <b class="sd-va-v ok">${esc(t.ok)}</b>` + (r.order === 1 ? ` <span class="sd-va-o">· ${esc(t.ord)}</span>` : r.why && r.why !== "key" ? ` <span class="sd-va-o">· ${esc(t.alt)}</span>` : "");
+    else if (J.res === "near") h += ` <b class="sd-va-v near">${esc(r.order === -1 || (r.toks || []).some(x => x.st === "mv") ? t.nearO : t.nearE)}</b>`;
+    else if (J.res === "bad") h += ` <b class="sd-va-v bad">${esc(anyOk ? t.badZ : t.bad)}</b>`;
+    if (J.res && J.res !== "ok") {
+      if (U) {
+        const fx = (r.fixes || []).slice(0, 4).map(f => f.why === "miss" ? `<b lang="de">＋ ${esc(f.to)}</b> <i>(${esc(t.miss)})</i>` : f.why === "extra" ? `<s>${esc(f.from)}</s> <i>(${esc(t.extra)})</i>`
+          : `${esc(f.from)} → <b lang="de">${esc(f.to)}</b>`);
+        if ((r.toks || []).some(x => x.st === "mv")) fx.push(`<i>${esc(t.order)}</i>`);
+        if (fx.length) h += `<span class="sd-va-f">${esc(t.fix)} ${fx.join(" · ")}</span>`;
+        if (J.key) h += `<span class="sd-va-k">${esc(t.right)} <b lang="de">${esc(J.key)}</b></span>`;
+        if (J.n && J.res === "bad" && noteFits(J.n, r)) h += `<span class="sd-va-n">💡 ${esc(J.n)}</span>`;
+      } else h += `<span class="sd-va-l">${esc(t.lock)}</span>`;
     }
     out.className = (out.classList.contains("sd-gm-dh") ? "sd-gm-dh " : "") + "sd-va-r " + cls; out.innerHTML = h;
   }
@@ -961,9 +1014,10 @@
     const said = String(r.text || "").trim(); if (!said) { out.textContent = t.none; return {} }
     if (!ex._va) vSetup(ex);
     if (!d.keys) d.keys = keysOf(ex, (ex._va || []).length);
+    await Promise.race([ckGet(), new Promise(z => setTimeout(z, 4000))]);
     const ap = apply(d, said, r.alts);
     if (ap.nofit) { out.className = "sd-va-r bad"; out.innerHTML = `<span class="sd-va-s">🎤 «${esc(said)}»</span> ${esc(t.nofit)}`; return {} }
-    const J = judge(d, said, ap); vPaint(out, said, J); (ex._vaRes = ex._vaRes || {})[d.i] = { said, chosen: ap.chosen || "" };
+    const J = judge(d, said, ap); vPaint(out, said, J); vFinish(out, said, J); (ex._vaRes = ex._vaRes || {})[d.i] = { said, chosen: ap.chosen || "" };
     try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { va: { e: EXS().indexOf(ex), i: d.i, said: said.slice(0, 300), chosen: ap.chosen || "" } } })) } catch (e) { }
     upd(); return { j: ap.j === undefined ? -1 : ap.j };
   }
@@ -972,10 +1026,11 @@
     const d = (ex._va || []).find(x => x.i === va.i); if (!d) return;
     const said = String(va.said || "").slice(0, 300), J = judge(d, said, { chosen: String(va.chosen || "").slice(0, 60) || null });
     (ex._vaRes = ex._vaRes || {})[d.i] = { said, chosen: String(va.chosen || "").slice(0, 60), who: true };
-    teachP().then(() => { const dd = (ex._va || []).find(x => x.i === va.i) || d; vPaint(vOut(dd), said, judge(dd, said, { chosen: String(va.chosen || "").slice(0, 60) || null }), true) });
+    Promise.all([teachP(), ckGet()]).then(() => { const dd = (ex._va || []).find(x => x.i === va.i) || d, o = vOut(dd), J2 = judge(dd, said, { chosen: String(va.chosen || "").slice(0, 60) || null }); vPaint(o, said, J2, true); vFinish(o, said, J2, true) });
   }
   function vInit() {
     if (!SRC && !(window.Worker && window.WebAssembly)) return;
+    ckGet();
     EXS().forEach(ex => {
       try { vSetup(ex) } catch (e) { if (window.console) console.warn("va", e) }
       new MutationObserver(() => { clearTimeout(ex._vaT); ex._vaT = setTimeout(() => { try { vSetup(ex) } catch (e) { } }, 80) }).observe(ex, { childList: true });
@@ -1268,6 +1323,10 @@ html.gm .sd-gm-said.on{background:#3FA35B;border-color:#3FA35B;color:#fff}
 .sd-va-r{display:block;margin:4px 0 6px;padding:5px 10px;border-radius:12px;font-size:14px;line-height:1.45;background:#F6F1FF;border:1.5px solid #E4DBFF;color:#4B3AA8;max-width:100%;white-space:normal}
 .sd-va-r.ok{background:#E9F7EC;border-color:#BFE5C8;color:#22663A}.sd-va-r.bad,.sd-va-r.near{background:#FFF1EC;border-color:#F6CDBF;color:#9A3412}.sd-va-r.open{background:#FFF8E6;border-color:#F2CF8E;color:#5B4A2E}
 .sd-va-r.wait{background:#FBF5FF;color:#7357F6}
+.sd-va-r.near{background:#FFF8E6;border-color:#F2CF8E;color:#7A5200}.sd-va-v.near{color:#9A6700}.sd-va-o{color:#3E7D52;font-size:13px}
+.sd-ck-t{font-style:normal;border-radius:4px;padding:0 2px}.sd-ck-t.bad,.sd-ck-t.x{background:#FFD9D2;color:#B42318;text-decoration:underline wavy #D92D20 1px;text-underline-offset:3px}
+.sd-ck-t.x{text-decoration:line-through #B42318}.sd-ck-t.near{background:#FFEDB3;color:#8A5A00}.sd-ck-t.mv{background:#FFE7D6;color:#B54708;border-bottom:2px dashed #E04F16;border-radius:2px}
+.sd-ck-t.miss{color:#D92D20;font-weight:800;padding:0 1px;cursor:help}.sd-va-f{display:block;margin-top:2px}.sd-va-f i{color:#857E73;font-size:13px}
 .sd-va-s{font-style:italic}.sd-va-v{margin-left:4px}.sd-va-k,.sd-va-n,.sd-va-l{display:block;margin-top:2px}.sd-va-k b{font-weight:600}.sd-va-n{color:#7A5200}.sd-va-l{color:#857E73;font-size:13px}
 .match .sd-va-r{font-size:12.5px;padding:3px 8px}
 .sd-gm-dmic{width:42px;height:42px;border-radius:50%;border:2px solid #E8D3F5;background:#FBF5FF;font-size:18px;cursor:pointer}
