@@ -1,5 +1,16 @@
 [
 {
+"slug": "de29_U12_A1_2026-12-12",
+"title": "Verwandte & Familienfest · урок 12",
+"stufe": "A1",
+"level": "A1",
+"date": "2026-12-12",
+"date_h": "12.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true
+},
+{
 "slug": "msa3_MSA_2026-12-12",
 "title": "Unter der Hebebühne · MSA Deutsch · урок 3",
 "stufe": "MSA Hamburg · Stufe 1",
@@ -9,16 +20,6 @@
 "lang": "ru",
 "part1": true,
 "part2": true
-},
-{
-"slug": "de29_U12_A1_2026-12-12",
-"title": "Verwandte & Familienfest · урок 12",
-"stufe": "A1",
-"level": "A1",
-"date": "2026-12-12",
-"date_h": "12.12.2026",
-"lang": "ru",
-"part1": true
 },
 {
 "slug": "de10_U8_Starter_2026-12-11",
