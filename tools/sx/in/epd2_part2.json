@@ -1,0 +1,15 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "epd2_part2_0",
+   "s": "Er joggt, was ihm guttut.",
+   "src": "part2.html"
+  },
+  {
+   "id": "epd2_part2_1",
+   "s": "Die Beratungsstelle hat eine Website.",
+   "src": "part2.html"
+  }
+ ]
+}
