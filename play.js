@@ -122,7 +122,7 @@
       `${S.done[i] ? `<span class="sd-gm-dn">✓</span>` : ""}<span class="sd-gm-pos">${i + 1} / ${N}</span>`;
     page.insertBefore(head, g.els[0]);
     enhance(g);
-    g.ck = (S.ck && +S.ck[i]) || 0; g.ckK = undefined; g.pi = null;
+    g.ck = (S.ck && +S.ck[i]) || 0; g.ckK = undefined; g.pi = null; if (typeof popHide === "function") popHide();
     upd(); gmPush(); ringFit(true);
   }
   function scrollToCard() {
@@ -310,8 +310,37 @@
     popEl.style.top = Math.max(10, Math.min(innerHeight - popEl.offsetHeight - 10, y)) + "px";
     popEl.querySelector(".sd-gm-popx").onclick = popHide;
   }
-  function popHide() { popEl.hidden = true; popEl._b = null }
-  document.addEventListener("pointerdown", e => { if (!popEl.hidden && !popEl.contains(e.target) && !e.target.closest(".sd-gm-rb")) popHide() }, true);
+  function popHide() { popEl.hidden = true; popEl._b = null; bankOut() }
+  document.addEventListener("pointerdown", e => { const g = G[cur];
+    if (!popEl.hidden && !popEl.contains(e.target) && !e.target.closest(".sd-gm-rb,.sd-gm-ok,.sd-gm-prev,.sd-gm-ck") && !(g && g.el.contains(e.target))) popHide() }, true);
+  /* 💡 рамка слов (12.12, просьба преподавателя): во всплывашке — настоящие слова рамки (слой interact.py: нажать слово, потом пропуск, или перетащить);
+     вставленное слово само становится нужной формой из ключа (check.json), если это то же слово (Mathematikerin → Mathematikerinnen, einbringen → eingebracht). */
+  let bankPh = null, bankEl = null;
+  function bankIn(b) { bankOut(); const slot = popEl.querySelector(".sd-gm-bankslot"); if (!slot) return; bankPh = document.createComment("bank"); b.before(bankPh); bankEl = b; slot.appendChild(b); b.classList.add("sd-gm-bankpop") }
+  function bankOut() { if (bankEl && bankPh && bankPh.parentNode) { bankPh.replaceWith(bankEl); bankEl.classList.remove("sd-gm-bankpop") } bankEl = bankPh = null }
+  const fNorm = x => String(x || "").toLowerCase().normalize("NFC").replace(/ß/g, "ss").replace(/^(der|die|das|den|dem|des|ein|eine|einen|einem|einer)\s+/, "").replace(/[.,!?;:()]/g, "").trim();
+  const pfx = (a, b) => { let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++; return i };
+  function sameWord(w, f) {               // то же слово в другой форме: общее начало (у глаголов — и без «ge»: einbringen ~ eingebracht)
+    const a = fNorm(w), B = fNorm(f); if (!a || !B) return false; const need = Math.min(5, Math.max(3, a.length - 2));
+    return B.split(/\s+/).some(b => pfx(a, b) >= need || pfx(a, b.replace(/^([a-zäöü]{1,5}?)ge/, "$1")) >= need || pfx(a.replace(/en$|n$/, ""), b) >= need);
+  }
+  function keyForm(g, gap) {
+    const E = window.siteLX && window.siteLX.ex(g.num); if (!E || !Array.isArray(E.a)) return null;
+    const all = [...g.el.querySelectorAll(".gap.ia-w")], gi = all.indexOf(gap); if (gi < 0) return null;
+    const one = s_ => String(s_ || "").split(/\s+\/\s+/)[0].trim();
+    if (E.a.length === all.length) return one(E.a[gi].a);
+    const p = gap.closest("p,li"), n = p && parseInt(((p.querySelector(".n") || {}).textContent || ""), 10);
+    if (p && n > 0 && E.a[n - 1] && p.querySelectorAll(".gap.ia-w").length === 1) return one(E.a[n - 1].a);
+    return null;
+  }
+  function fixForms() {
+    const g = G[cur]; if (!RG.on || !g) return; const bank = g.el.querySelector(".box.ia-bank") || (bankEl && bankEl.isConnected ? bankEl : null); if (!bank) return;
+    const words = [...bank.querySelectorAll(".ia-chip")].map(c => txt(c).trim());
+    g.el.querySelectorAll(".gap.ia-w").forEach(gap => { if (document.activeElement === gap) return; const t = txt(gap).trim(); if (!t || !words.some(w => w.toLowerCase() === t.toLowerCase())) return;
+      const f = keyForm(g, gap); if (!f || f === t || !sameWord(t, f)) return; gap.textContent = f; gap.dispatchEvent(new Event("input", { bubbles: true })) });
+  }
+  let ffT = 0; new MutationObserver(ms => { if (!RG.on) return; if (ms.some(m => { const t = m.target.nodeType === 3 ? m.target.parentElement : m.target; return t && t.closest && t.closest(".gap.ia-w") })) { clearTimeout(ffT); ffT = setTimeout(fixForms, 30) } })
+    .observe(page, { subtree: true, childList: true, characterData: true });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !popEl.hidden) popHide() });
   document.addEventListener("pointerdown", e => { const g = G[cur]; if (!RG.on || !g || !g.el.contains(e.target)) return; const it = e.target.closest("p,li,.gm-mL,.sd-gm-fc"); if (it && g.el.contains(it)) lastIt = it }, true);
   document.addEventListener("focusin", e => { const g = G[cur]; if (!RG.on || !g || !g.el.contains(e.target)) return; const it = e.target.closest("p,li,.gm-mL"); if (it) lastIt = it }, true);
@@ -333,7 +362,10 @@
     const ttl = () => { if (!h) return ""; const k = h.cloneNode(true); k.querySelectorAll("button,.stars,.num,.gm-rim-x").forEach(x => x.remove());
       k.querySelectorAll("span:not([class])").forEach(x => { if (!/\p{L}/u.test(x.textContent)) x.remove() }); return txt(k).replace(/^[^\p{L}]+/u, "").trim() };
     if (h || task) tools.push({ ico: "ℹ️", t: RTX.task, fn: rb => popShow(rb, `<b class="sd-gm-pt">${esc(ttl())}</b>${task ? `<p>${esc(txt(task))}</p>` : ""}`) });
-    if (hints.length) tools.push({ ico: "💡", t: RTX.hints, fn: rb => popShow(rb, hints.map(x => `<div class="sd-gm-ph">${x.innerHTML}</div>`).join("")) });
+    const bank = g.el.querySelector(".box.ia-bank");
+    const H2 = hints.map(x => { if (!bank || !x.contains(bank)) return x.innerHTML; const k = x.cloneNode(true); k.querySelectorAll(".box.ia-bank").forEach(b => b.remove()); return k.innerHTML }).filter(h_ => h_.replace(/<[^>]*>/g, "").trim());
+    if (hints.length || bank) tools.push({ ico: "💡", t: RTX.hints, fn: rb => { popShow(rb, (bank ? `<div class="sd-gm-bankslot"></div>` : "") + H2.map(h_ => `<div class="sd-gm-ph">${h_}</div>`).join(""));
+      if (bank && !popEl.hidden) bankIn(bank) } });
     if (g.el.querySelector(".sd-va-b,.sd-gm-dmic")) tools.push({ ico: "🎤", t: RTX.mic, fn: micGo });
     if (fall) tools.push({ ico: "🔄", t: RTX.flip, fn: () => fall.click() });
     hb.forEach(b => tools.push({ ico: RIM_ICO(b), t: (b.title || b.textContent || "").trim(), on: b.classList.contains("on"), dis: b.disabled, fn: () => b.click() }));
@@ -1383,6 +1415,10 @@ html:not(.gm-ring) .sd-gm-nav,html:not(.gm-ring) .sd-gm-ck,html:not(.gm-ring) .s
 .sd-gm-popb p{margin:0 0 6px}
 .sd-gm-ph{background:#F4F7FB;border:1px solid #DCE4EE;border-radius:10px;padding:8px 10px;margin:6px 0}
 .sd-gm-ph p{margin:2px 0}
+.sd-gm-bankslot .box.ia-bank{display:flex!important;flex-wrap:wrap;gap:4px;margin:0 0 6px;padding:6px;background:#F4F7FB;border:1px solid #DCE4EE;border-radius:10px}
+.sd-gm-bankslot .ia-chip{font-size:15px;cursor:pointer}
+.sd-gm-bankslot .ia-chip.ia-sel{box-shadow:0 0 0 3px rgba(62,104,150,.35);border-color:#3E6896}
+html.gm-ring .page .gm-show .ia-w{min-width:3.2em}
 html.gm-ring .sd-gm-bar{display:contents!important}
 html.gm-ring .sd-gm-bar>button{position:fixed!important;transform:translate(-50%,-50%)!important;z-index:850;margin:0!important}
 html.gm-ring .sd-gm-bar>button[hidden],html.gm-ring .sd-gm-bar>.sd-gm-memob{display:none!important}
