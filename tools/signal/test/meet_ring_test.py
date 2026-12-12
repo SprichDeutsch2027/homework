@@ -80,7 +80,7 @@ def run(br, lang):
         W = pg.evaluate("innerWidth")
         ok(f"{T} [{who}] два окна рядом вверху посередине ({[round(x) for x in L]} | {[round(x) for x in Rr]})", L[2] < Rr[0] and abs(L[1] - Rr[1]) < 2 and L[1] < 20 and abs((L[0] + Rr[2]) / 2 - W / 2) < 4)
         low = max(L[3], Rr[3])
-        ok(f"{T} [{who}] видео не закрывает круг и текст (низ окон {round(low)}, верх кольца {round(rg['cy'] - rg['Ro'])}, текст {round(rg['page'][1])})", low <= rg["cy"] - rg["Ro"] + 2 and low < rg["page"][1])
+        ok(f"{T} [{who}] окна на верхней части ободка, текст ниже них (низ окон {round(low)}, верх ободка {round(rg['cy'] - rg['Ro'])}, текст {round(rg['page'][1])})", rg["cy"] - rg["Ro"] < 12 and low < rg["page"][1])
     tp.screenshot(path=f"/tmp/mr_t_{lang}.png"); sp.screenshot(path=f"/tmp/mr_s_{lang}.png")
     # щелчок по видео — кнопки появляются, потом прячутся
     tp.click(".mt-them", position={"x": 40, "y": 60}); tp.wait_for_timeout(500)

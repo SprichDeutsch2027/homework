@@ -1285,6 +1285,8 @@
     return true;
   }
   function figInit() {
+    window.siteFig = () => figVisit(true); window.siteSyn = () => gsTry(true);       // только для проверки в консоли
+    return;                                             // 12.12: преподаватель попросил убрать человечков, подсказывающих слова (герой со словом и помощник с синонимами)
     if (EMBED || IN_MEET || IN_TRAINER) return;        // уроки: раз в 3 минуты (первый раз — через минуту после открытия); другие страницы — раз в 4–5 минут
     const tick = async () => { const lk = where().key === "lpart", last = +(LS("sd_fig_at") || 0);
       if (lk) { if (Date.now() - Math.max(last, figOpen - 120000) >= 180000) await figVisit() }
@@ -1661,6 +1663,7 @@
   }
   function lkFrames() {             // 12.12: рамка не пересоздаётся, пока в упражнении пишут — иначе текст «мигал» при каждой букве
     document.querySelectorAll(".page>.ex:not(.lx-float),.page .reading").forEach((e, i) => {
+      if (e.closest(".arx-ex") || !document.documentElement.classList.contains("sd-lkid")) return;      // 12.12: в Архиве рамка не нужна (была пустым квадратом над текстом)
       const fr = e.querySelectorAll(":scope>.lk-fr"), W = e.offsetWidth, H = e.offsetHeight; if (!W || !H) return;
       fr.forEach((x, k) => { if (k) x.remove() }); const old = fr[0], b = e._lkB;
       const setSz = sv => { sv.setAttribute("width", W + 12); sv.setAttribute("height", H + 12); sv.style.width = W + 12 + "px"; sv.style.height = H + 12 + "px" };
@@ -2266,7 +2269,7 @@
       const W = m.scrollWidth, H = m.scrollHeight; svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
       let s = "";
       ins.forEach((x, i) => { const v = (x.value || "").trim().toLowerCase(), j = Rc.findIndex(c => letter(c) === v); if (!v || j < 0 || !Lc[i]) return;
-        const a = xy(Lc[i], "l"), b = xy(Rc[j], "r"), col = x.classList.contains("bad") ? "#C0573E" : x.classList.contains("ok") ? "#4E9A5B" : KID[i % 6];
+        const cbx = Lc[i].nextElementSibling, a = xy(cbx && (cbx.classList.contains("cb") || cbx.classList.contains("cb1")) ? (cbx.matches("input") ? cbx : cbx.querySelector("input,.lx-in") || cbx) : Lc[i], "l"), b = xy(Rc[j], "r"), col = x.classList.contains("bad") ? "#C0573E" : x.classList.contains("ok") ? "#4E9A5B" : KID[i % 6];
         s += `<path d="${path(a, b)}" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round" opacity=".85"${x.classList.contains("bad") ? ' stroke-dasharray="7 6"' : ""}/>` +
              `<circle cx="${a[0]}" cy="${a[1]}" r="5" fill="${col}"/><circle cx="${b[0]}" cy="${b[1]}" r="5" fill="${col}"/>` });
       if (tmp) s += `<path d="M${tmp[0][0]} ${tmp[0][1]} L${tmp[1][0]} ${tmp[1][1]}" stroke="#857E73" stroke-width="2.5" stroke-dasharray="5 5" fill="none"/>`;
@@ -2917,9 +2920,9 @@
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     const reg = () => navigator.serviceWorker.register(BASE + "sw.js", { scope: BASE }).catch(() => { });
     document.readyState === "complete" ? setTimeout(reg, 1500) : addEventListener("load", () => setTimeout(reg, 1500), { once: true }) }
-  if (where().key === "lpart" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mn.js?v=15"; s.defer = true; document.body.appendChild(s) }
+  if (where().key === "lpart" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mn.js?v=16"; s.defer = true; document.body.appendChild(s) }
   /* 🎮 игровой режим и 🎤 ответ голосом (play.js, HANDOFF §71–72) — на частях уроков с 12.12.2026 (дата — из адреса урока) */
   if (where().key === "lpart" && !EMBED && document.querySelector(".page>.chap") && !window.__gm) {
     const dm = location.pathname.match(/_(\d{4}-\d{2}-\d{2})\/[^/]*$/);
-    if (dm && dm[1] >= "2026-12-12") { const s = document.createElement("script"); s.src = BASE + "play.js?v=8"; s.defer = true; document.body.appendChild(s) } }
+    if (dm && dm[1] >= "2026-12-12") { const s = document.createElement("script"); s.src = BASE + "play.js?v=9"; s.defer = true; document.body.appendChild(s) } }
 })();

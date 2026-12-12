@@ -414,9 +414,10 @@
   const ringX = (rg, y, r) => { const k = (y - rg.cy) / r; return Math.abs(k) >= 1 ? 0 : r * Math.sqrt(1 - k * k) };
   let ringCard = null;
   function ringPos(rg) {                  // v3 (12.12): дошечки, ✨ AI и 📌 пометки — карточками на полупрозрачном внешнем круге (sdRing.Ro … Ro2), центром на его средней линии
-    const W = R.clientWidth, H = innerHeight, Ro = rg.Ro || rg.R + 58, Ro2 = rg.Ro2 || Ro + 220, Rm2 = (Ro + Ro2) / 2, sw = Math.round(Math.max(170, Math.min(240, Ro2 - Ro - 14)));
+    const W = R.clientWidth, H = innerHeight, Ro = rg.Ro || rg.R + 58, Ro2 = rg.Ro2 || Ro + 220, Rm2 = (Ro + Ro2) / 2, Rox = rg.Rox || Ro, Ro2x = rg.Ro2x || Ro2, Rmx = (Rox + Ro2x) / 2,   // v4: овал — своя полуось по x
+      sw = Math.round(Math.max(170, Math.min(240, Ro2x - Rox - 14)));
     const top0 = Math.max(rg.cy - Rm2 * .62, (rg.top || 0) > 30 ? rg.top + 8 : 8), bot = H - 64;
-    const hb = bTab.offsetHeight || 90, two = !aTab.hidden, tw = bTab.offsetWidth || 30, tx = rg.cx + rg.R + Math.max(2, ((Ro - rg.R) - tw) / 2), ty = rg.cy + 6 - (hb + (two ? (aTab.offsetHeight || 60) + 8 : 0)) / 2;
+    const hb = bTab.offsetHeight || 90, two = !aTab.hidden, tw = bTab.offsetWidth || 30, tx = rg.cx + (rg.Rx || rg.R) + Math.max(2, ((Ro - rg.R) - tw) / 2), ty = rg.cy + 6 - (hb + (two ? (aTab.offsetHeight || 60) + 8 : 0)) / 2;
     bTab.style.opacity = ""; aTab.style.opacity = ""; Object.assign(bTab.style, { left: tx + "px", top: ty + "px" }); bTab.classList.remove("edge");
     if (two) Object.assign(aTab.style, { left: tx + "px", top: (ty + hb + 8) + "px" });
     const its = [...bWrap.querySelectorAll(".smn-wb")].filter(b => !b.classList.contains("drag")).map(b => { const id = b.dataset.id, gh = b.classList.contains("ghost"),
@@ -431,13 +432,13 @@
     const on = its.filter(x => x.mine && !x.gh).concat(notes).sort((a, b) => a.at - b.at), col = { r: top0, l: top0 };
     let n = 0; const place = (x, side) => { const b = x.b, h = b.offsetHeight || 80, o = x.L.getBoundingClientRect(); let y = col[side];
       if (y + h > bot && col[side === "r" ? "l" : "r"] + h <= bot) { side = side === "r" ? "l" : "r"; y = col[side] }
-      const yc = y + h / 2, dy = Math.min(Rm2, Math.abs(yc - rg.cy)), ext = Math.sqrt(Rm2 * Rm2 - dy * dy);
+      const yc = y + h / 2, dy = Math.min(Rm2, Math.abs(yc - rg.cy)), ext = Rmx * Math.sqrt(1 - (dy / Rm2) * (dy / Rm2));
       let left = side === "r" ? rg.cx + ext - sw / 2 : rg.cx - ext - sw / 2; left = Math.max(6, Math.min(W - sw - 6, left));
-      if (side === "r") left = Math.max(left, rg.cx + Ro + 8); else left = Math.min(left, rg.cx - Ro - 8 - sw);
+      if (side === "r") left = Math.max(left, rg.cx + Rox + 8); else left = Math.min(left, rg.cx - Rox - 8 - sw);
       Object.assign(b.style, { left: (left - o.left) + "px", top: (y - o.top) + "px" }); b.style.setProperty("--ox", (side === "r" ? -40 : 40) + "px"); col[side] = y + h + 12; return side };
     on.forEach((x, i) => { place(x, n++ % 2 ? "l" : "r"); if (fresh) { x.b.classList.remove("smn-orb"); void x.b.offsetWidth; x.b.style.setProperty("--od", (i * 70) + "ms"); x.b.classList.add("smn-orb") } });
     /* новая / изменяемая дошечка и «живая» чужая — на внешнем круге сбоку, посередине; сторона — где меньше карточек */
-    const fr = col.r <= col.l ? "r" : "l", ob = bdL.getBoundingClientRect(), fx = fr === "r" ? Math.min(W - sw - 6, Math.max(rg.cx + Ro + 8, rg.cx + Rm2 - sw / 2)) : Math.max(6, Math.min(rg.cx - Ro - 8 - sw, rg.cx - Rm2 - sw / 2)), fy = rg.cy - 90;
+    const fr = col.r <= col.l ? "r" : "l", ob = bdL.getBoundingClientRect(), fx = fr === "r" ? Math.min(W - sw - 6, Math.max(rg.cx + Rox + 8, rg.cx + Rmx - sw / 2)) : Math.max(6, Math.min(rg.cx - Rox - 8 - sw, rg.cx - Rmx - sw / 2)), fy = rg.cy - 90;
     its.filter(x => x.mine && x.gh).forEach((x, i) => Object.assign(x.b.style, { left: (fx - ob.left) + "px", top: (fy + 20 + i * 30 - ob.top) + "px" }));
     if (BD.el && BD.ed && !BD.el.classList.contains("drag")) Object.assign(BD.el.style, { left: (fx - ob.left) + "px", top: (fy - ob.top) + "px", width: Math.max(sw, 220) + "px" });
   }

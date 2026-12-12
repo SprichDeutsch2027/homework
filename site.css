@@ -809,3 +809,8 @@ html.sd-inmeet .sx-bulb,html.sd-inmeet .sb-dock *{animation:none!important}
 .sd-ck-t{font-style:normal;border-radius:4px;padding:0 2px}.sd-ck-t.bad,.sd-ck-t.x{background:#FFD9D2;color:#B42318;text-decoration:underline wavy #D92D20 1px;text-underline-offset:3px}
 .sd-ck-t.x{text-decoration:line-through #B42318}.sd-ck-t.near{background:#FFEDB3;color:#8A5A00}.sd-ck-t.mv{background:#FFE7D6;color:#B54708;border-bottom:2px dashed #E04F16;border-radius:2px}
 .sd-ck-t.miss{color:#D92D20;font-weight:800;padding:0 1px;cursor:help}
+/* 12.12: Архив и «✏️ Онлайн» — пары: клеточка ответа слева, линия — в широком промежутке до правой колонки, поверх фона клеток */
+.match.lx-mline{grid-template-columns:minmax(0,1.3fr) 104px minmax(0,1fr)!important;column-gap:10px!important}
+.match.lx-mline>.cb,.match.lx-mline>.cb1{justify-self:start}
+.match.lx-mline>.lx-lines{z-index:2}
+.arx-ex .reading>.lk-fr,.arx-ex>.lk-fr{display:none!important}
