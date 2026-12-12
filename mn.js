@@ -977,7 +977,8 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
      Усе цілком приймає лише викладач (два учні не затирають один одного); у викладача з учнем — без запису в його браузер (mem). */
   const IA = () => window.__ia && window.__ia.v >= 2 && window.__ia.ready ? window.__ia : null;
   function iaMsg(m) { m.p = PAGE; if (ROLE === "s") { m.dev = DEV; m.who = NICK() } return m }
-  function iaLink(l) { const ia = IA(); if (!ia || !l || !l.ok) return;
+  function iaLink(l) { if (l && l.ok) try { document.dispatchEvent(new CustomEvent("gm:link", { detail: { role: ROLE } })) } catch (e) { }
+    const ia = IA(); if (!ia || !l || !l.ok) return;
     if (ROLE === "t") l.send(iaMsg({ op: "ia", q: 1 })); else l.send(iaMsg({ op: "ia", full: ia.full() })) }
   function iaRecv(m, l) {
     const ia = IA(); if (!ia || m.p !== PAGE) return;
@@ -987,6 +988,10 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
   }
   document.addEventListener("ia:change", e => { const x = e.detail && e.detail.x; if (x && NET.links.size) send({ op: "ia", p: PAGE, x }) });
   document.addEventListener("ia:ready", () => NET.links.forEach(l => iaLink(l)));
+  /* 12.12: 🎮 игровой режим и 🎤 ответ голосом (play.js, HANDOFF §71–72) — тем же каналом: {op: "gm", st | va | q}.
+     play.js шлёт событие document «gm:send» {…}, получает «gm:recv» {…, role}; при связи — «gm:link» {role} (преподаватель спрашивает состояние ученика). */
+  document.addEventListener("gm:send", e => { const d = e.detail; if (d && typeof d === "object" && NET.links.size) send(Object.assign({ op: "gm", p: PAGE }, d)) });
+  function gmRecv(m) { if (m.p !== PAGE) return; try { document.dispatchEvent(new CustomEvent("gm:recv", { detail: Object.assign({}, m, { role: ROLE }) })) } catch (e) { } }
   const skeyOf = (dev, who) => who ? "n:" + who.toLowerCase().replace(/[^\wа-яёіїєґ.-]/gi, "_").slice(0, 30) : dev ? "d:" + dev : "";
   function recv(m, l) {
     if (!m || typeof m !== "object" || typeof m.p !== "string" || m.p.length > 200 || !/^lessons\/[\w.-]+\/[\w.-]*$/.test(m.p)) return;
@@ -1001,7 +1006,8 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
       allow = x => x.by === "s" || ownT.has(x.id);                                 // від учня — лише його помітки (і відлуння наших)
     }
     if (m.op === "live") return liveRecv(m);
-    if (m.op === "ia") return iaRecv(m, l);                                       // 05.12: дошка — те, що співрозмовник пише зараз
+    if (m.op === "ia") return iaRecv(m, l);
+    if (m.op === "gm") return gmRecv(m);                                       // 05.12: дошка — те, що співрозмовник пише зараз
     if (m.op === "up") mergeInto(k, [m.it], allow);
     else if (m.op === "all") {
       const before = JSON.stringify(load(k).items.map(x => x.id + stamp(x)));
@@ -1199,7 +1205,7 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
 
   /* ---------- старт ---------- */
   window.siteMN = {
-    menu, link: on => meetLink(!!on), recv: m => { try { m = JSON.parse(JSON.stringify(m)) } catch (e) { return } const l = NET.links.get("meet"); if (l) recv(m, l); else if (m && m.op !== "live") { const q = jp(LS("sd_mn_inbox"), []); q.push(m); LS("sd_mn_inbox", JSON.stringify(q.slice(-200))) } },
+    menu, link: on => meetLink(!!on), recv: m => { try { m = JSON.parse(JSON.stringify(m)) } catch (e) { return } const l = NET.links.get("meet"); if (l) recv(m, l); else if (m && m.op !== "live" && m.op !== "gm") { const q = jp(LS("sd_mn_inbox"), []); q.push(m); LS("sd_mn_inbox", JSON.stringify(q.slice(-200))) } },
     view, add: (el, s) => { const a = anchorOf(el); return a ? addNote(a, s) : null }, export: exportText, role: () => ROLE,
     /* Sprich Meet (04.12): після відеоуроку — зберегти помітки уроку(ів) учня: файл або профіль («Нотатки») */
     saveFile: async lessons => { const L_ = (lessons && lessons.length ? lessons : [LESSON]); const parts = []; for (const les of L_) parts.push(await exportText(les));

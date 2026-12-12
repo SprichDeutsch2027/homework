@@ -45,7 +45,7 @@
   let ON;
   if (/[?&]play=1\b/.test(location.search)) { ON = true; LSs("sd_gm", "1") }
   else if (/[?&]play=0\b/.test(location.search)) { ON = false; LSs("sd_gm", "0") }
-  else ON = LSg("sd_gm") === "1" && window.parent === window;
+  else ON = LSg("sd_gm") === "1";
 
   /* ---------- карточки: упражнения и памятка; заголовки разделов — подписью над карточкой ---------- */
   const G = []; let sec = null, lvl = null, pics = [];
@@ -69,10 +69,14 @@
     g.oral = /^3\./.test(g.num);
   });
   const N = G.length;
+  /* игровой режим — только для страниц, где каждое упражнение с номером (части уроков навыков); страницы-тесты с полем имени и «Отправить» (DTZ 3) — листом, 🎤 остаётся */
+  const GAME_OK = G.every(g => g.kind === "memo" || /^(П|\d+\.\d+|[A-ZÄÖÜ]{1,2}\d{1,2})$/.test(g.num));
   const partNo = txt(page.querySelector(".chap .bubble")) || "";
   const footT = txt(page.querySelector(".foot span")); const partName = footT.split(" · ").slice(1).join(" · ") || "";
   const nav = page.querySelector(".lnav"), navNext = nav && nav.querySelector("a.next"), navHome = nav && nav.querySelector("a:not(.next)");
   const memoG = G.find(g => g.kind === "memo");
+  const PBASE = ((document.currentScript && document.currentScript.src) || "").replace(/play\.js(\?.*)?$/, "") || "/homework/";
+  let ROLE = "s", QUIET = 0;
   let cur = Math.min(Math.max(0, +S.cur || 0), N - 1), busy = false;
 
   /* ---------- стили ---------- */
@@ -101,11 +105,12 @@
   }
 
   /* ---------- режим ---------- */
-  function setMode(on) {
-    ON = !!on; LSs("sd_gm", ON ? "1" : "0");
+  function setMode(on, remote) {
+    ON = !!on; if (!remote) LSs("sd_gm", ON ? "1" : "0");
     document.documentElement.classList.toggle("gm", ON);
     if (ON) { if (pill.parentNode) pill.remove(); document.body.appendChild(bar); render(cur, 0); window.scrollTo(0, 0) }
     else { if (bar.parentNode) bar.remove(); head.remove(); G.forEach(g => g.els.forEach(e => e.classList.remove("gm-show", "gm-card"))); recStopAll(); document.body.appendChild(pill) }
+    gmPush();
   }
 
   function render(i) {
@@ -117,7 +122,7 @@
       `${S.done[i] ? `<span class="sd-gm-dn">✓</span>` : ""}<span class="sd-gm-pos">${i + 1} / ${N}</span>`;
     page.insertBefore(head, g.els[0]);
     enhance(g);
-    upd();
+    upd(); gmPush();
   }
   function scrollToCard() {
     const y = head.getBoundingClientRect().top + window.scrollY - 112;
@@ -171,7 +176,7 @@
 
   function doneCur() {
     if (busy) return;
-    const was = S.done[cur]; S.done[cur] = 1; save();
+    const was = S.done[cur]; S.done[cur] = 1; save(); gmPush();
     if (!was) { stamp(G[cur].el); burst(bar.querySelector(".sd-gm-ok")) }
     upd();
     let nx = -1; for (let k = cur + 1; k < N; k++) if (!S.done[k]) { nx = k; break }
@@ -276,7 +281,7 @@
     b.querySelector(".sd-gm-eb").onclick = endClose;
     const e1 = b.querySelector(".sd-gm-e1"); if (e1) e1.onclick = () => { endClose(); go(miss[0].i) };
     b.querySelector(".sd-gm-e4").onclick = () => { endClose(); setTimeout(menuOpen, 120) };
-    const e5 = b.querySelector(".sd-gm-e5"); if (e5) e5.onclick = () => { S.done = {}; save(); endClose(); render(0); window.scrollTo(0, 0) };
+    const e5 = b.querySelector(".sd-gm-e5"); if (e5) e5.onclick = () => { S.done = {}; save(); gmPush(); endClose(); render(0); window.scrollTo(0, 0) };
   }
   function endClose() { if (!endBox) return; const b = endBox; endBox = null; b.classList.remove("in"); setTimeout(() => b.remove(), RM ? 0 : 220) }
 
@@ -351,7 +356,8 @@
   }
   async function mCollage(g) {
     const ex = g.el, im = ex.querySelector("img.collage"), box = content(ex);
-    if (!im || box.querySelector(".sd-gm-flip") || ex._gmCol) return; ex._gmCol = 1;
+    if (box.querySelector(".sd-gm-flip")) { if (ex._gmFlip) ex._gmFlip(); return }
+    if (!im || ex._gmCol) return; ex._gmCol = 1;
     const words = colWords(await meta()); await imgReady(im); ex._gmCol = 0;
     if (!words.length || box.querySelector(".sd-gm-flip") || !im.naturalWidth) return;
     const cols = 5, rows = Math.ceil(words.length / cols), n = Math.min(words.length, cols * rows);
@@ -368,9 +374,11 @@
     }
     wrap.innerHTML = html + `</div>`;
     box.appendChild(wrap); ex.classList.add("gm-cards");
-    wrap.querySelectorAll(".sd-gm-fc").forEach(b => b.onclick = () => { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on) });
-    wrap.querySelector(".sd-gm-fall").onclick = () => { const bs = [...wrap.querySelectorAll(".sd-gm-fc")], on = bs.some(b => b.getAttribute("aria-pressed") !== "true");
-      bs.forEach((b, i) => setTimeout(() => b.setAttribute("aria-pressed", on), RM ? 0 : i * 45)) };
+    const fs = [...wrap.querySelectorAll(".sd-gm-fc")], fstore = () => { S.flip = fs.map((b, i) => b.getAttribute("aria-pressed") === "true" ? i : -1).filter(i => i >= 0); save(); gmPush() };
+    fs.forEach((b, i) => { b.setAttribute("aria-pressed", (S.flip || []).includes(i)); b.onclick = () => { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); fstore() } });
+    wrap.querySelector(".sd-gm-fall").onclick = () => { const on = fs.some(b => b.getAttribute("aria-pressed") !== "true");
+      fs.forEach((b, i) => setTimeout(() => b.setAttribute("aria-pressed", on), RM ? 0 : i * 45)); setTimeout(fstore, RM ? 0 : fs.length * 45 + 20) };
+    ex._gmFlip = () => fs.forEach((b, i) => b.setAttribute("aria-pressed", (S.flip || []).includes(i)));
   }
 
   /* --- пары: нитки; 2.6 — пазлы --- */
@@ -431,13 +439,17 @@
     const items = [...it.querySelectorAll("p")].filter(p => { const pk = p.querySelectorAll(".ia-pick"); return pk.length === 1 && pk[0].querySelectorAll(".ia-opt").length === 2 });
     if (items.length < 2) return;
     let dk = box.querySelector(".sd-gm-deck");
-    if (!dk) { dk = document.createElement("div"); dk.className = "sd-gm-deck"; box.insertBefore(dk, it.nextSibling); dk._i = -1 }
+    if (!dk) { dk = document.createElement("div"); dk.className = "sd-gm-deck"; box.insertBefore(dk, it.nextSibling) }
     const answered = p => p.querySelector(".ia-pick").classList.contains("ia-done");
     const first = () => items.findIndex(p => !answered(p));
-    if (dk._i < 0 || dk._i >= items.length) dk._i = first();
+    S.dk = S.dk || {};
+    if (S.dk[g.i] !== undefined && S.dk[g.i] !== dk._s) { dk._i = S.dk[g.i]; dk._s = S.dk[g.i] }
+    if (dk._i === undefined || dk._i < -1 || dk._i >= items.length) dk._i = first();
     function show() {
       const i = dk._i; ex.classList.toggle("gm-deck-on", i >= 0);
+      if (S.dk[g.i] !== i) { S.dk[g.i] = i; dk._s = i; save(); gmPush() }
       if (i < 0) { dk.innerHTML = `<button type="button" class="sd-gm-dagain">${esc(T.deckAgain)}</button>`; dk.querySelector("button").onclick = () => { dk._i = 0; show() }; return }
+      const vb = document.createElement("button"); vb.type = "button"; vb.className = "sd-gm-dmic"; vb.title = VT[lang()].btn; vb.textContent = "🎤";
       const p = items[i], cl = p.cloneNode(true); cl.querySelectorAll(".n,.ia-pick,.lk-fr").forEach(x => x.remove());
       const s = txt(cl), k = s.lastIndexOf(" — "), de = k > 0 ? s.slice(0, k) : s, qq = k > 0 ? s.slice(k + 3) : "";
       const opts = [...p.querySelectorAll(".ia-opt")], on = opts.findIndex(o => o.classList.contains("on"));
@@ -453,6 +465,8 @@
         setTimeout(() => { const nx = items.findIndex((q, j) => j > i && !answered(q)); dk._i = nx >= 0 ? nx : first(); if (dk._i < 0) dk._i = -1; show(); upd() }, RM ? 0 : 300);
       }
       dk.querySelector(".sd-gm-db.l").onclick = () => answer(1); dk.querySelector(".sd-gm-db.r").onclick = () => answer(0);
+      dk.querySelector(".sd-gm-dbt").insertBefore(vb, dk.querySelector(".sd-gm-db.r"));
+      vb.onclick = () => { const d = vDescOf(p); if (!d) return; vRun(d, { out: dk.querySelector(".sd-gm-dh"), btn: vb }).then(r => { if (r && r.j >= 0) setTimeout(() => fly(r.j === 0 ? 1 : -1), 1400) }) };
       card.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { e.preventDefault(); e.stopPropagation(); answer(1) } else if (e.key === "ArrowRight") { e.preventDefault(); e.stopPropagation(); answer(0) } });
       card.addEventListener("pointerdown", e => {
         if (e.button) return; const sx = e.clientX; let dx = 0; card.setPointerCapture(e.pointerId); card.style.transition = "none";
@@ -598,20 +612,311 @@
     ps.forEach((p, i) => {
       let b = p.querySelector(".sd-gm-said"); if (!b) { b = document.createElement("button"); b.type = "button"; b.className = "sd-gm-said"; p.appendChild(b) }
       const k = g.i + "." + i, set = () => { b.textContent = S.said[k] ? "✓ " + T.said : "○ " + T.said; b.classList.toggle("on", !!S.said[k]); b.setAttribute("aria-pressed", !!S.said[k]) };
-      b.onclick = () => { if (S.said[k]) delete S.said[k]; else S.said[k] = 1; save(); set(); paint(); if (S.said[k] && ps.every((q, j) => S.said[g.i + "." + j])) burst(sc, 22) };
+      b.onclick = () => { if (S.said[k]) delete S.said[k]; else S.said[k] = 1; save(); gmPush(); set(); paint(); if (S.said[k] && ps.every((q, j) => S.said[g.i + "." + j])) burst(sc, 22) };
       set();
     });
     paint();
   }
 
+  /* =================== вместе: Sprich Meet и урок без видео (mn.js, HANDOFF §72) ===================
+     Состояние игрового режима {on, cur, done, said, flip, dk} уходит собеседнику событием «gm:send» → mn.js {op: "gm", st};
+     ответы в упражнениях (пропуски, выбор, пары, кирпичики…) идут как раньше — слоем interact.py ({op: "ia"}).
+     При связи преподаватель спрашивает состояние ученика ({q: 1}) и переходит туда же; дальше ведёт тот, кто нажал. */
+  let gmT = 0;
+  function gmPush(force) {
+    if (!GAME_OK || (!force && Date.now() < QUIET)) return;
+    clearTimeout(gmT); gmT = setTimeout(() => { try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { st: { on: ON, cur, done: S.done, said: S.said, flip: S.flip || [], dk: S.dk || {}, t: Date.now() } } })) } catch (e) { } }, force ? 0 : 80);
+  }
+  const okMap = o => { const r = {}; if (o && typeof o === "object" && !Array.isArray(o)) Object.keys(o).slice(0, 200).forEach(k => { if (/^[\w.]{1,12}$/.test(k) && (typeof o[k] === "number" || o[k] === 1 || o[k] === true)) r[k] = o[k] }); return r };
+  function applySt(st) {
+    if (!st || typeof st !== "object" || !GAME_OK) return; QUIET = Date.now() + 700;
+    S.done = okMap(st.done); S.said = okMap(st.said); S.flip = Array.isArray(st.flip) ? st.flip.filter(x => Number.isInteger(x)).slice(0, 40) : []; S.dk = okMap(st.dk); save();
+    const c = Number.isInteger(st.cur) && st.cur >= 0 && st.cur < N ? st.cur : cur;
+    if (!!st.on !== ON) { cur = c; setMode(!!st.on, true) }
+    else if (ON && c !== cur) go(c);
+    else if (ON) { mech(G[cur]); upd(); if (MENU) { menuClose() } }
+  }
+  document.addEventListener("gm:recv", e => {
+    const m = e.detail || {}; if (m.role) ROLE = m.role;
+    if (m.q) { if (ROLE !== "t") gmPush(true); return }
+    if (m.st) applySt(m.st);
+    if (m.va) vShowRemote(m.va);
+  });
+  document.addEventListener("gm:link", e => { const r = e.detail && e.detail.role; if (r) ROLE = r;
+    if (ROLE === "t") try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { q: 1 } })) } catch (x) { } else gmPush(true) });
+
+  /* =================== 🎤 Ответить голосом (HANDOFF §72) ===================
+     У каждого пункта — 🎤: ученик говорит ответ, распознанное встаёт в упражнение (пропуск, выбор, пара, место, кирпичики) через слой interact.py
+     (значит, и у собеседника в Meet) и сравнивается с ключом урока (check.json через window.siteLX из site.js).
+     Ответ и пояснение из ключа — только после сданной домашки или преподавателю (как «🔑 Ключ»); до неё — ✓ / ✗.
+     Распознавание: речь браузера (Chrome, Edge, Safari); нет её или сбой сети — Whisper прямо в браузере (words/pron-worker.js, как 🎤 в Тренажёре). */
+  const VT = {
+    ru: { btn: "Ответить голосом", listen: "Слушаю… говори", none: "Не расслышал — нажми 🎤 и скажи ещё раз", nomic: "Нет доступа к микрофону — разреши его в браузере",
+      unsup: "Этот браузер не умеет распознавать речь — открой урок в Chrome, Edge или Safari", load: p => `Загружаю распознавание речи${p ? " · " + p + "%" : "…"}`, work: "Распознаю…",
+      ok: "✓ Верно", near: "✗ Почти — проверь окончания и порядок слов", near1: "✗ Почти — проверь окончание", bad: "✗ Неверно", right: "Правильно:", sample: "Образец:", lock: "🔒 ответ и пояснение — после домашки",
+      nofit: "Не нашёл в ответе ни одного варианта — скажи ещё раз", nokey: "", stu: "ученик" },
+    uk: { btn: "Відповісти голосом", listen: "Слухаю… говори", none: "Не розчув — натисни 🎤 і скажи ще раз", nomic: "Немає доступу до мікрофона — дозволь його в браузері",
+      unsup: "Цей браузер не вміє розпізнавати мову — відкрий урок у Chrome, Edge чи Safari", load: p => `Завантажую розпізнавання мови${p ? " · " + p + "%" : "…"}`, work: "Розпізнаю…",
+      ok: "✓ Правильно", near: "✗ Майже — перевір закінчення і порядок слів", near1: "✗ Майже — перевір закінчення", bad: "✗ Неправильно", right: "Правильно:", sample: "Зразок:", lock: "🔒 відповідь і пояснення — після домашки",
+      nofit: "Не знайшов у відповіді жодного варіанта — скажи ще раз", nokey: "", stu: "учень" } };
+  const VX = () => VT[lang()];
+  const vn = s => String(s || "").toLowerCase().normalize("NFC").replace(/ß/g, "ss").replace(/[„“”"«»‚‘’'`´.,!?;:…()\[\]\-–—→]/g, " ").replace(/\s+/g, " ").trim();
+  const LX = () => window.siteLX || null;
+  let TEACH = false; const teachP = () => (LX() && LX().teacher ? Promise.resolve(LX().teacher()).then(v => { TEACH = !!v; return TEACH }) : Promise.resolve(false));
+  const unlocked = () => TEACH || ROLE === "t" || !!(LX() && LX().unlocked && LX().unlocked());
+  const EXS = () => [...page.querySelectorAll(":scope>.ex:not(.lx-ghost)")];
+  const numOf = ex => txt(ex.querySelector("h2 .num"));
+  const pickOf = p => { const k = p.querySelectorAll(".ia-pick"); if (k.length !== 1) return null; const o = [...k[0].querySelectorAll(".ia-opt")]; return o.length >= 2 && !o.every((x, i) => txt(x) === String(i + 1)) ? o : null };
+  /* ключи упражнения → по пункту: {ans: [варианты], n: пояснение}; «да · 2. нет» (пары пунктов в одной строке) раскладываются */
+  function keysOf(ex, count) {
+    const E = LX() && LX().ex(numOf(ex)); if (!E || !Array.isArray(E.a)) return null;
+    let A = E.a.map(x => ({ a: String(x.a || ""), alt: x.alt || [], n: x.n || "" }));
+    if (E.m === "text" && A.length === 1 && count > 1) {                       // «1b, 2i, … Лишние: h — …; j — …» (половинки)
+      const s = A[0].a, mm = [...s.matchAll(/(\d+)\s*([a-j])\b/g)], ex2 = {}, lm = s.split(/Лишние:|Зайві:/)[1] || "";
+      lm.split(/;\s*(?=[a-j]\s+[—–-])/).forEach(z => { const q = z.trim().match(/^([a-j])\s+[—–-]\s+(.*)$/); if (q) ex2[q[1]] = q[2] });
+      if (mm.length >= count) { const r = []; mm.forEach(x => { r[+x[1] - 1] = { a: x[2], alt: [], n: "" } }); r.extra = ex2; return r }
+    }
+    if (A.length < count && A.some(x => /\s·\s\d+\.\s/.test(x.a))) {
+      const r = []; A.forEach(x => x.a.split(/\s·\s(?=\d+\.\s)/).forEach(y => r.push({ a: y.replace(/^\d+\.\s*/, ""), alt: [], n: x.n }))); A = r;
+    }
+    A.m = E.m; return A;
+  }
+  const answersOf = k => { const out = []; [k.a].concat(k.alt || []).forEach(x => String(x || "").split(/\s+\/\s+/).forEach(y => {
+    y = y.replace(/\([^)]*\)/g, "").replace(/\s\+R\b.*$/, "").replace(/⬆.*$/, "").trim(); if (y) out.push(y) })); return out };
+  function lev(a, b) { const d = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i;
+    for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t } } return d[b.length] }
+  function cmpSaid(said, k) {
+    const a = vn(said), A = answersOf(k).map(vn).filter(Boolean); if (!A.length) return "open"; if (!a) return "bad";
+    if (A.includes(a)) return "ok";
+    const best = Math.min(...A.map(b => lev(a, b))); return best <= Math.max(2, Math.round(Math.min(a.length, 60) * .06)) ? "near" : "bad";
+  }
+
+  /* --- пункты упражнения: где 🎤 и что делать с распознанным --- */
+  function vItems(ex) {
+    const num = numOf(ex), it = ex.querySelector(".it"), D = [];
+    if (!num) return D;
+    const mt = ex.querySelector(".match");
+    if (mt) { [...mt.querySelectorAll(".ia-ml")].forEach((l, i) => D.push({ kind: "match", host: l, i, m: mt })); return D }
+    const ps = it ? [...it.querySelectorAll(":scope>p")] : [], E = LX() && LX().ex(num), part3 = /^3\./.test(num) || (E && (E.m === "open" || E.m === "text"));
+    const items = ps.filter(p => p.querySelector(".n"));
+    if (items.some(p => p.querySelector(".ia-pick") && !pickOf(p))) return D;          // шкала 1–5 (3.10) — мнение, ключа нет
+    if (items.length && !(E && E.m === "text")) {                                    // по пункту: у каждого пункта своя механика (бывают смешанные, как DTZ 2.10)
+      items.forEach((p, i) => {
+        if (p.querySelector(".ia-build")) D.push({ kind: "build", host: p, i });
+        else if (p.querySelector(".ia-slot")) D.push({ kind: "slot", host: p, i });
+        else if (pickOf(p)) D.push({ kind: "pick", host: p, i, l1: /[а-яёіїєґ]/i.test(txt(p.querySelector(".ia-pick"))) });
+        else { const gs = [...p.querySelectorAll(".gap.ia-w")];
+          if (gs.length === 1 && !gs[0].classList.contains("l")) D.push({ kind: "gap", host: gs[0], i });
+          else if (gs.length) D.push({ kind: "line", host: p, i });
+          else if (part3) D.push({ kind: "open", host: p, i }) }
+      });
+      if (D.length) return D;
+    }
+    const loose = [...ex.querySelectorAll(".reading .gap.ia-w:not(.l), .it .gap.ia-w:not(.l)")];
+    if (loose.length && !items.length) { loose.forEach((g, i) => D.push({ kind: "gap", host: g, i })); return D }
+    if (ps.length && !items.length && ps.some(p => p.querySelector(".gap"))) { D.push({ kind: "text", host: it, i: 0, whole: 1 }); return D }   // 3.5: перевод целиком
+    if (E && E.m === "text" && part3) { D.push({ kind: "text", host: it || ex.querySelector(".reading"), i: 0, whole: 1 }); return D }
+    return D;
+  }
+  function vSetup(ex) {
+    if (!ex || ex.classList.contains("lx-ghost")) return;
+    const D = vItems(ex); ex._va = D;
+    D.forEach(d => {
+      let b = d.whole ? d.host.parentNode.querySelector(":scope>.sd-va-x .sd-va-b") : d.kind === "gap" ? (d.host.nextElementSibling && d.host.nextElementSibling.classList.contains("sd-va-b") ? d.host.nextElementSibling : null) : d.host.querySelector(".sd-va-b");
+      if (!b) {
+        b = document.createElement("button"); b.type = "button"; b.className = "sd-va-b"; b.textContent = "🎤"; b.title = VX().btn; b.setAttribute("aria-label", VX().btn);
+        if (d.whole) { const w = document.createElement("div"); w.className = "sd-va-x"; w.appendChild(b); d.host.parentNode.insertBefore(w, d.host.nextSibling) }
+        else if (d.kind === "gap") d.host.parentNode.insertBefore(b, d.host.nextSibling);
+        else if (d.kind === "line") { const g = d.host.querySelector(".gap"); g.parentNode.insertBefore(b, g.nextSibling) }
+        else d.host.appendChild(b);
+      }
+      d.btn = b;
+      b.onclick = e => { e.preventDefault(); e.stopPropagation(); vRun(d) };
+      b.onpointerdown = e => e.stopPropagation();
+    });
+    const keep = new Set(D.map(d => d.btn));                                    // ключи пришли позже — пункты могли стать другими: лишние 🎤 убираем
+    ex.querySelectorAll(".sd-va-b").forEach(b => { if (keep.has(b) || b.classList.contains("sd-gm-dmic")) return; const x = b.closest(".sd-va-x"), r = b.nextElementSibling;
+      if (r && r.classList.contains("sd-va-r")) r.remove(); if (x) x.remove(); else b.remove() });
+    const R = ex._vaRes || {};                                                  // ↺ или изменения собеседника перестроили упражнение — строки результата возвращаем
+    D.forEach(d => { const q = R[d.i]; if (!q) return; const o = vOut(d); if (o.innerHTML) return; vPaint(o, q.said, judge(d, q.said, { chosen: q.chosen || null }), q.who) });
+    if (!ex._vaRs) { ex._vaRs = 1; ex.addEventListener("click", e => { if (e.target.closest && e.target.closest(".ia-reset")) ex._vaRes = {} }, true) }
+  }
+  function vOut(d, o) {
+    if (o && o.out) return o.out;
+    const host = d.whole ? d.btn.parentNode : d.kind === "gap" ? d.btn : d.btn;
+    let r = d.whole ? host.querySelector(".sd-va-r") : host.nextElementSibling && host.nextElementSibling.classList.contains("sd-va-r") ? host.nextElementSibling : null;
+    if (!r) { r = document.createElement("span"); r.className = "sd-va-r"; host.parentNode.insertBefore(r, d.whole ? null : host.nextSibling); if (d.whole) host.appendChild(r) }
+    return r;
+  }
+  function vDescOf(p) { const ex = p.closest(".ex"); if (!ex) return null; if (!ex._va) vSetup(ex); return (ex._va || []).find(d => d.host === p) || null }
+
+  /* --- распознавание --- */
+  const SRC = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let VCUR = null, useW = LSg("sd_va_w") === "1";
+  const srLang = l => ({ de: "de-DE", en: "en-US", ru: "ru-RU", uk: "uk-UA" })[l] || "de-DE";
+  function listenSR(l, onInt) {
+    return new Promise(res => {
+      let r; try { r = new SRC() } catch (e) { return res({ err: "unsup" }) }
+      r.lang = srLang(l); r.interimResults = true; r.maxAlternatives = 3; r.continuous = false;
+      let fin = null, done = false; const end = v => { if (done) return; done = true; clearTimeout(to); VCUR = null; res(v) };
+      r.onresult = e => { let t = ""; for (let i = e.resultIndex; i < e.results.length; i++) { const x = e.results[i]; if (x.isFinal) fin = { text: x[0].transcript, alts: [...x].map(a => a.transcript) }; else t += x[0].transcript } if (t && onInt) onInt(t) };
+      r.onerror = e => end({ err: e.error || "err" });
+      r.onend = () => end(fin || { err: "no-speech" });
+      const to = setTimeout(() => { try { r.stop() } catch (e) { } }, 15000);
+      VCUR = { stop: () => { try { r.stop() } catch (e) { } } };
+      try { r.start() } catch (e) { end({ err: "start" }) }
+    });
+  }
+  let WK = null, wid = 0; const wwait = {}; let wprog = null;
+  function wworker() {
+    if (WK) return WK;
+    try { WK = new Worker(PBASE + "words/pron-worker.js?v=1", { type: "module" }) } catch (e) { WK = null; return null }
+    WK.onmessage = ({ data }) => { if (data.type === "progress") { wprog = data; if (wwait.prog) wwait.prog() } else if (data.type === "res" && wwait[data.id]) { wwait[data.id](data); delete wwait[data.id] }
+      else if (data.type === "error") { Object.keys(wwait).forEach(k => { if (k !== "prog") { wwait[k]({ err: data.msg }); delete wwait[k] } }); WK = null } };
+    WK.postMessage({ type: "load" }); return WK;
+  }
+  async function listenW(l, onInt, onProg) {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC || !window.Worker || !navigator.mediaDevices) return { err: "unsup" };
+    let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, channelCount: 1 } }) } catch (e) { return { err: "not-allowed" } }
+    wworker(); const ac = new AC(); if (ac.state === "suspended") try { await ac.resume() } catch (e) { }
+    const src = ac.createMediaStreamSource(stream), pr = ac.createScriptProcessor(4096, 1, 1), mute = ac.createGain(); mute.gain.value = 0;
+    const parts = [], t0 = performance.now(); let floor = 0, nf = 0, sp = false, last = 0, stop = null;
+    const done = new Promise(r => { stop = r });
+    pr.onaudioprocess = e => { const x = e.inputBuffer.getChannelData(0); parts.push(new Float32Array(x)); let s = 0; for (let i = 0; i < x.length; i++) s += x[i] * x[i];
+      const rms = Math.sqrt(s / x.length), now = performance.now() - t0; if (now < 300) { floor = (floor * nf + rms) / (++nf); return }
+      if (rms > Math.max(.015, floor * 3)) { sp = true; last = now } if ((sp && now - last > 1100) || now > 14000 || (!sp && now > 6000)) stop() };
+    src.connect(pr); pr.connect(mute); mute.connect(ac.destination);
+    VCUR = { stop: () => stop() }; await done; VCUR = null;
+    try { pr.disconnect(); src.disconnect(); mute.disconnect() } catch (e) { } stream.getTracks().forEach(t => t.stop()); const sr = ac.sampleRate; try { ac.close() } catch (e) { }
+    if (!sp) return { err: "no-speech" };
+    let n = 0; parts.forEach(p => n += p.length); const all = new Float32Array(n); let o = 0; parts.forEach(p => { all.set(p, o); o += p.length });
+    let audio = all; if (sr !== 16000) { const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext, len = Math.ceil(all.length * 16000 / sr), oc = new OAC(1, len, 16000), b = oc.createBuffer(1, all.length, sr);
+      b.getChannelData(0).set(all); const s = oc.createBufferSource(); s.buffer = b; s.connect(oc.destination); s.start(); audio = (await oc.startRendering()).getChannelData(0).slice() }
+    if (onProg) { wwait.prog = () => onProg(wprog && wprog.total ? Math.round(100 * wprog.loaded / wprog.total) : 0); onProg(0) }
+    const id = ++wid, res = await new Promise(ok => { wwait[id] = ok; const w = wworker(); if (!w) ok({ err: "unsup" }); else w.postMessage({ type: "run", id, audio, lang: l, chunks: [], vars: [] }) });
+    delete wwait.prog; return res.err ? { err: res.err } : { text: res.hyp || "", alts: [] };
+  }
+  async function listen(l, onInt, onProg, onRec) {
+    if (SRC && !useW) { const r = await listenSR(l, onInt);
+      if (r.err === "network" || r.err === "service-not-allowed" || r.err === "language-not-supported" || r.err === "unsup") { useW = true; LSs("sd_va_w", "1"); onRec && onRec(); return listenW(l, onInt, onProg) }
+      return r }
+    return listenW(l, onInt, onProg);
+  }
+
+  /* --- распознанное → в упражнение --- */
+  const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+  function setGap(g, s) { if (!g) return; g.textContent = s; try { g.dispatchEvent(new Event("input", { bubbles: true })) } catch (e) { } }
+  function words(s) { return vn(s).split(" ").filter(Boolean) }
+  function findSeq(hay, needle, from) { for (let i = from || 0; i + needle.length <= hay.length; i++) if (needle.every((w, j) => hay[i + j] === w)) return i; return -1 }
+  function apply(d, said, alts) {
+    const ex = d.host.closest(".ex");
+    if (d.kind === "gap") { setGap(d.host, said.trim()); return {} }
+    if (d.kind === "line") { const g = d.host.querySelector(".gap.ia-w"); const k = d.keys && d.keys[d.i], end = k && /\?\s*$/.test(k.a) ? "?" : k && /!\s*$/.test(k.a) ? "!" : ".";
+      setGap(g, cap(said.trim().replace(/[.!?]+$/, "")) + end); return {} }
+    if (d.kind === "text") { const g = (d.host.querySelector && d.host.querySelector(".gap.ia-w")) || null; if (g) setGap(g, cap(said.trim())); return {} }
+    if (d.kind === "pick") {
+      const opts = pickOf(d.host) || [], cands = [said].concat(alts || []).map(words);
+      for (const W of cands) { const hit = opts.map((o, j) => ({ j, w: words(txt(o)) })).filter(x => x.w.length && findSeq(W, x.w) >= 0);
+        if (hit.length === 1 || (hit.length > 1 && hit.sort((a, b) => b.w.length - a.w.length)[0].w.length > hit[1].w.length)) { const j = hit[0].j; if (!opts[j].classList.contains("on")) opts[j].click(); return { j, chosen: txt(opts[j]) } } }
+      return { nofit: 1 };
+    }
+    if (d.kind === "slot") {
+      const p = d.host, sl = [...p.querySelectorAll(".ia-slot")], put = p.querySelector(".put"), word = put ? txt(put) : "", W = words(said);
+      const sent = si => { let s = ""; let after = !put; [...p.childNodes].forEach(nd => { if (nd.nodeType === 1 && (nd.classList.contains("n") || nd.classList.contains("sd-va-b") || nd.classList.contains("sd-va-r"))) return;
+        if (nd === put) { after = false; return } if (nd.nodeType === 1 && nd.classList.contains("ia-slot")) { if (sl.indexOf(nd) === si) s += " " + word + " "; return }
+        let t = nd.textContent; if (!after && /→/.test(t)) { t = t.slice(t.indexOf("→") + 1); after = true } if (after) s += t }); return words(s) };
+      const sc = sl.map((_, si) => { const c = sent(si); return lev(W.join(" "), c.join(" ")) }), mn = Math.min(...sc), si = sc.indexOf(mn);
+      if (sc.filter(x => x === mn).length > 1 || mn > Math.max(6, W.join(" ").length * .35)) return { nofit: 1 };
+      if (!sl[si].classList.contains("ia-c")) sl[si].click(); return { j: si, chosen: sl[si].dataset.lab || String(si + 1) };
+    }
+    if (d.kind === "build") {
+      const p = d.host, chips = [...p.querySelectorAll(".ia-chip")], W = words(said), used = [], pos = chips.map(c => { const w = words(c.textContent);
+        let i = -1, f = 0; while ((i = findSeq(W, w, f)) >= 0 && used.some(u => i < u[1] && i + w.length > u[0])) f = i + 1; if (i >= 0) used.push([i, i + w.length]); return i });
+      if (pos.some(x => x < 0)) return {};
+      const build = p.querySelector(".ia-build"); [...build.querySelectorAll(".ia-chip")].forEach(c => c.click());
+      chips.map((c, k) => [c, pos[k]]).sort((a, b) => a[1] - b[1]).forEach(([c]) => { const fresh = [...p.querySelectorAll(".ia-chip")].find(x => x.dataset.k === c.dataset.k); if (fresh) fresh.click() });
+      return {};
+    }
+    if (d.kind === "match") {
+      const R = [...d.m.querySelectorAll(".ia-mr")], W = words(said), Lw = new Set(words(txt(d.host)));
+      const sc = R.map(r => { const w = words(txt(r)).filter(x => !/^[a-j]$/.test(x) && !Lw.has(x)); const hit = w.filter(x => W.includes(x)).length; return { r, s: w.length ? hit / w.length : 0, hit } })
+        .sort((a, b) => b.s - a.s || b.hit - a.hit);
+      if (!sc.length || sc[0].s < .6 || (sc[1] && sc[1].s === sc[0].s && sc[1].hit === sc[0].hit)) return { nofit: 1 };
+      const r = sc[0].r, lab = txt(r.querySelector(".n")).replace(/[.)]$/, "");
+      if (!(d.host.classList.contains("ia-c") && r.classList.contains("ia-c") && d.host.style.getPropertyValue("--ia-bd") === r.style.getPropertyValue("--ia-bd"))) { d.host.click(); r.click() }
+      return { chosen: lab };
+    }
+    return {};
+  }
+  /* --- проверка по ключу и строка результата --- */
+  function judge(d, said, ap) {
+    const ex = d.host.closest(".ex"), cnt = (ex._va || []).length, K = keysOf(ex, cnt); d.keys = K; const k = K ? K[d.i] : null;
+    if (d.kind === "open" || d.kind === "text" || (K && K.m === "open")) { const smp = !K ? "" : K.length === cnt && k ? answersOf(k).join(" / ") : K.map(x => x.a).join(" "); return { res: "open", key: smp, n: "" } }
+    if (!k) return { res: "", key: "", n: "" };
+    let res, n = k.n || "";
+    if (d.kind === "pick" || d.kind === "slot") res = ap.chosen ? (vn(ap.chosen) === vn(k.a) ? "ok" : "bad") : "bad";
+    else if (d.kind === "match") { res = ap.chosen ? (ap.chosen === k.a.trim() ? "ok" : "bad") : "bad"; if (res === "bad" && K.extra && K.extra[ap.chosen]) n = ap.chosen + " — " + K.extra[ap.chosen] }
+    else res = cmpSaid(said, k);
+    const key = d.kind === "match" ? k.a : d.kind === "slot" ? k.a : answersOf(k).join(" / ");
+    return { res, key, n };
+  }
+  function vPaint(out, said, J, who) {
+    const t = VX(), U = unlocked(), cls = J.res || "open";
+    let h = `<span class="sd-va-s">${who ? "👤 " : "🎤 "}«${esc(said)}»</span>`;
+    if (J.res === "ok") h += ` <b class="sd-va-v ok">${esc(t.ok)}</b>`;
+    else if (J.res === "near" || J.res === "bad") h += ` <b class="sd-va-v bad">${esc(J.res === "near" ? (/\s/.test(said.trim()) ? t.near : t.near1) : t.bad)}</b>`;
+    if (J.res && J.res !== "ok") {
+      if (U) { if (J.key) h += `<span class="sd-va-k">${esc(J.res === "open" ? t.sample : t.right)} <b lang="de">${esc(J.key)}</b></span>`; if (J.n && J.res !== "open") h += `<span class="sd-va-n">💡 ${esc(J.n)}</span>` }
+      else if (J.key || J.n) h += `<span class="sd-va-l">${esc(t.lock)}</span>`;
+    }
+    out.className = (out.classList.contains("sd-gm-dh") ? "sd-gm-dh " : "") + "sd-va-r " + cls; out.innerHTML = h;
+  }
+  async function vRun(d, o) {
+    o = o || {}; const btn = o.btn || d.btn, t = VX();
+    if (VCUR) { VCUR.stop(); return {} }
+    const out = vOut(d, o), ex = d.host.closest(".ex"), l = d.l1 ? (document.documentElement.lang === "uk" ? "uk" : "ru") : ((LX() && LX().tl && LX().tl()) || "de");
+    if (!SRC && !window.Worker) { out.className = "sd-va-r bad"; out.textContent = t.unsup; return {} }
+    teachP();
+    btn.classList.add("on"); out.className = (out.classList.contains("sd-gm-dh") ? "sd-gm-dh " : "") + "sd-va-r wait"; out.textContent = t.listen;
+    const r = await listen(l, s => { out.textContent = "🎤 " + s + " …" }, p => { out.textContent = t.load(p) }, () => { out.textContent = t.listen });
+    btn.classList.remove("on");
+    if (r.err) { out.className = out.className.replace(/\bwait\b/, "bad"); out.textContent = r.err === "not-allowed" ? t.nomic : r.err === "unsup" ? t.unsup : t.none; return {} }
+    const said = String(r.text || "").trim(); if (!said) { out.textContent = t.none; return {} }
+    if (!ex._va) vSetup(ex);
+    if (!d.keys) d.keys = keysOf(ex, (ex._va || []).length);
+    const ap = apply(d, said, r.alts);
+    if (ap.nofit) { out.className = "sd-va-r bad"; out.innerHTML = `<span class="sd-va-s">🎤 «${esc(said)}»</span> ${esc(t.nofit)}`; return {} }
+    const J = judge(d, said, ap); vPaint(out, said, J); (ex._vaRes = ex._vaRes || {})[d.i] = { said, chosen: ap.chosen || "" };
+    try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { va: { e: EXS().indexOf(ex), i: d.i, said: said.slice(0, 300), chosen: ap.chosen || "" } } })) } catch (e) { }
+    upd(); return { j: ap.j === undefined ? -1 : ap.j };
+  }
+  function vShowRemote(va) {
+    if (!va || typeof va !== "object") return; const ex = EXS()[va.e]; if (!ex) return; if (!ex._va) vSetup(ex);
+    const d = (ex._va || []).find(x => x.i === va.i); if (!d) return;
+    const said = String(va.said || "").slice(0, 300), J = judge(d, said, { chosen: String(va.chosen || "").slice(0, 60) || null });
+    (ex._vaRes = ex._vaRes || {})[d.i] = { said, chosen: String(va.chosen || "").slice(0, 60), who: true };
+    teachP().then(() => { const dd = (ex._va || []).find(x => x.i === va.i) || d; vPaint(vOut(dd), said, judge(dd, said, { chosen: String(va.chosen || "").slice(0, 60) || null }), true) });
+  }
+  function vInit() {
+    if (!SRC && !(window.Worker && window.WebAssembly)) return;
+    EXS().forEach(ex => {
+      try { vSetup(ex) } catch (e) { if (window.console) console.warn("va", e) }
+      new MutationObserver(() => { clearTimeout(ex._vaT); ex._vaT = setTimeout(() => { try { vSetup(ex) } catch (e) { } }, 80) }).observe(ex, { childList: true });
+    });
+    document.addEventListener("lx:ready", () => EXS().forEach(ex => { try { vSetup(ex) } catch (e) { } }));
+    window.__gm.voice = { run: (ei, i) => { const ex = EXS()[ei]; if (!ex) return; if (!ex._va) vSetup(ex); const d = (ex._va || []).find(x => x.i === i); return d ? vRun(d) : null }, items: ei => (EXS()[ei] || {})._va };
+  }
+
   /* ---------- старт ---------- */
   function start() {
+    if (!GAME_OK) { ON = false; return }
     if (ON) setMode(true); else document.body.appendChild(pill);
     window.addEventListener("resize", () => { if (MENU) { menuClose() } });
     window.__gm.go = go; window.__gm.groups = G; window.__gm.mode = setMode; window.__gm.menu = menuOpen;
   }
-  if (window.__ia && window.__ia.ready) start();
-  else { let did = false; const s = () => { if (!did) { did = true; start() } }; document.addEventListener("ia:ready", s); window.addEventListener("load", () => setTimeout(s, 50)) }
+  { let did = false; const s = () => { if (!did) { did = true; start(); vInit() } };
+    if ((window.__ia && window.__ia.ready) || (!window.__iaLayer && document.readyState === "complete")) s();
+    else { document.addEventListener("ia:ready", s); if (document.readyState === "complete") setTimeout(s, 400); else window.addEventListener("load", () => setTimeout(s, 50)) } }
 
   /* =================== стили =================== */
   function CSS() { return `@media screen{
@@ -829,5 +1134,18 @@ html.gm .sd-gm-said.on{background:#3FA35B;border-color:#3FA35B;color:#fff}
 @media (max-width:520px){.sd-gm-ge{display:none}html.gm .sd-gm-gauge{max-width:100%}}
 @media (prefers-reduced-motion:reduce){html.gm *{animation:none!important;transition:none!important}}
 }
+/* 🎤 ответ голосом */
+.sd-va-b{display:inline-grid;place-items:center;width:28px;height:28px;margin:0 2px 0 6px;padding:0;border-radius:50%;border:1.5px solid #E8D3F5;background:#FBF5FF;color:#7357F6;font-size:14px;line-height:1;cursor:pointer;vertical-align:middle;transition:transform .15s,background .15s}
+.sd-va-b:hover{transform:scale(1.12);background:#F1E6FF}.sd-va-b.on{background:#FFE1EA;border-color:#D9577A;animation:gm-rec 1.1s infinite}
+.match .sd-va-b{width:24px;height:24px;font-size:12px;margin:1px 0 0 6px;float:right}.match .sd-va-r{clear:both}
+.sd-va-x{margin:6px 0 0 50px}
+.sd-va-r{display:block;margin:4px 0 6px;padding:5px 10px;border-radius:12px;font-size:14px;line-height:1.45;background:#F6F1FF;border:1.5px solid #E4DBFF;color:#4B3AA8;max-width:100%;white-space:normal}
+.sd-va-r.ok{background:#E9F7EC;border-color:#BFE5C8;color:#22663A}.sd-va-r.bad,.sd-va-r.near{background:#FFF1EC;border-color:#F6CDBF;color:#9A3412}.sd-va-r.open{background:#FFF8E6;border-color:#F2CF8E;color:#5B4A2E}
+.sd-va-r.wait{background:#FBF5FF;color:#7357F6}
+.sd-va-s{font-style:italic}.sd-va-v{margin-left:4px}.sd-va-k,.sd-va-n,.sd-va-l{display:block;margin-top:2px}.sd-va-k b{font-weight:600}.sd-va-n{color:#7A5200}.sd-va-l{color:#857E73;font-size:13px}
+.match .sd-va-r{font-size:12.5px;padding:3px 8px}
+.sd-gm-dmic{width:42px;height:42px;border-radius:50%;border:2px solid #E8D3F5;background:#FBF5FF;font-size:18px;cursor:pointer}
+.sd-gm-dh.sd-va-r{margin:0 0 8px}
+@media print{.sd-va-b,.sd-va-r,.sd-va-x,.sd-gm-dmic{display:none!important}}
 @media print{.sd-gm-bar,.sd-gm-pill,.sd-gm-head,.sd-gm-menu,.sd-gm-flip,.sd-gm-deck,.sd-gm-rec,.sd-gm-gauge,.sd-gm-scales,.sd-gm-said,.sd-gm-say,.sd-gm-memo,.sd-gm-end,.sd-gm-thr{display:none!important}}` }
 })();
