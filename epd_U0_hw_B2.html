@@ -169,4 +169,4 @@ if($("ep-send"))$("ep-send").onclick=async()=>{const msg=$("ep-msg");if(!who()){
  for(let i=0;i<8;i++){await new Promise(r=>setTimeout(r,i?2000:1200));try{const r=await jsonp(C.endpoint+"?check="+p.sid);if(r.status==="ok"){msg.textContent=U.sent;$("ep-send").textContent="✓";return}if(r.status==="error")return fail()}catch(e){}}
  fail()};
 if($("ep-repcopy"))$("ep-repcopy").onclick=async()=>{try{await navigator.clipboard.writeText($("ep-rep").value)}catch(e){$("ep-rep").select();document.execCommand("copy")}};
-})();</script><script src="site.js?v=54" defer></script></body></html>
+})();</script><script src="site.js?v=55" defer></script></body></html>
