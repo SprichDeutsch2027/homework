@@ -1,0 +1,70 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "dtz3_part2_0",
+   "s": "Hier kann man gut schlafen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz3_part2_1",
+   "s": "Hier darf man nicht parken.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz3_part2_2",
+   "s": "Ich muss heute arbeiten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz3_part2_3",
+   "s": "Ich möchte einen Kaffee.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz3_part2_4",
+   "s": "Nein, Hunde und Katzen sind im Haus leider nicht erlaubt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz3_part2_5",
+   "s": "Am ersten März.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz3_part2_6",
+   "s": "Dann ist die Wohnung frei.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz3_part2_7",
+   "s": "Euro im Monat.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz3_part2_8",
+   "s": "Ja, er ist gleich neben der Treppe.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz3_part2_9",
+   "s": "Nein, aber auf dem Balkon ist viel Platz.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz3_part2_10",
+   "s": "Sie hat am Wochenende Zeit.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz3_part2_11",
+   "s": "Liebe Olena, unsere neue Wohnung im Erdgeschoss ist nicht groß, aber sehr gemütlich.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz3_part2_12",
+   "s": "Die Kisten stehen noch im Keller.",
+   "src": "part2.html"
+  }
+ ]
+}

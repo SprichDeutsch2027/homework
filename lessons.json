@@ -1,5 +1,19 @@
 [
 {
+"slug": "dtz3_B1_2026-12-12",
+"title": "Wohnung suchen · DTZ урок 3",
+"stufe": "DTZ B1 · S1",
+"level": "B1",
+"date": "2026-12-12",
+"date_h": "12.12.2026",
+"lang": "uk",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/dtz_U3_B1_2026-12-12.html",
+"sec": "goethe"
+},
+{
 "slug": "de9_U3_Starter_2026-12-12",
 "title": "Monate, Jahreszeiten & Geburtstag · урок 3",
 "stufe": "Starter",
@@ -11,19 +25,6 @@
 "part2": true,
 "part3": true,
 "hw": "https://sprichdeutsch2027.github.io/homework/de9_U3_Starter_2026-12-12.html"
-},
-{
-"slug": "dtz3_B1_2026-12-12",
-"title": "Wohnung suchen · DTZ урок 3",
-"stufe": "DTZ B1 · S1",
-"level": "B1",
-"date": "2026-12-12",
-"date_h": "12.12.2026",
-"lang": "uk",
-"part1": true,
-"part2": true,
-"part3": true,
-"sec": "goethe"
 },
 {
 "slug": "de29_U12_A1_2026-12-12",
