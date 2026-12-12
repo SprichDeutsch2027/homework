@@ -1415,7 +1415,7 @@
 
   /* ---------- 🎙 запись голоса ученика к упражнениям на говорение (12.12, HANDOFF §73) ----------
      Только преподаватель и только во время звонка: кнопка «⏺ Записать» у упражнения на говорение (play.js в рамке → window.sdMeetRec).
-     Пишется звук ученика (двое учеников — оба, смешанно), без звука преподавателя; у ученика в это время — пометка «🔴 идёт запись голоса».
+     Пишется звук ученика (двое учеников — оба, смешанно), без звука преподавателя; ученику пометки нет (12.12: преподаватель предупреждает сам).
      Каждая запись сразу ложится в IndexedDB (sd_meet_rec), в конце звонка всё уходит одним письмом (или несколькими, если больше ~12 МБ)
      через Code.gs v23 {type: "rec"} на почту владельца скрипта; не ушло — остаётся и уходит при следующем открытии Meet, плюс «⬇ Скачать». */
   var REC = { cur: null, mem: [], n: 0, sending: false, state: "", err: "", boot: Date.now() };
@@ -1453,12 +1453,12 @@
     mr.ondataavailable = e => { if (e.data && e.data.size) c.ch.push(e.data) };
     mr.onstop = () => recSave(c);
     try { mr.start(1000) } catch (e) { toast(rt("noRec")); return false }
-    REC.cur = c; send({ t: "rec", on: true }); recPill(); return true;
+    REC.cur = c; recPill(); return true;
   }
   function recStop() {
     const c = REC.cur; if (!c) return; REC.cur = null;
     try { if (c.mr.state !== "inactive") c.mr.stop(); else recSave(c) } catch (e) { recSave(c) }
-    if (S.live) send({ t: "rec", on: false }); recPill();
+    recPill();
   }
   async function recSave(c) {
     if (c.saved) return; c.saved = 1; try { if (c.ac) c.ac.close() } catch (e) { }
