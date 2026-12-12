@@ -243,3 +243,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mt-dock.micoff .mt-me::after{content:"";position:absolute;left:6px;bottom:6px;z-index:3;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid #fff}
 /* ⭕ 12.12: урок в круге — окна на «плечах» круга */
 .mt-dock.ring .mt-them,.mt-dock.ring .mt-me{transition:left .35s ease,top .35s ease,width .35s ease,height .35s ease}
+/* ⭕ v2 (12.12): два окна рядом вверху посередине; кнопки (по щелчку) — под ними во всю ширину пары */
+.mt-dock.ring .mt-bar{max-width:var(--cw);justify-content:center}
+.mt-dock.ring>.mt-wait,.mt-dock.ring>.mt-pg:not(.fold),.mt-dock.ring>.mt-qm{width:var(--cw)}
+.mt-dock.ring .mt-them,.mt-dock.ring .mt-me{border-radius:14px}

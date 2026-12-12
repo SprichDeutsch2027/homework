@@ -1257,17 +1257,20 @@
   const vr = (v, dflt) => { const r = v && v.videoWidth && v.videoHeight ? v.videoHeight / v.videoWidth : dflt; return Math.max(.56, Math.min(1.4, r)) };
   /* ⭕ 12.12: частина уроку в режимі «круг» (play.js, window.sdRing у рамці) — вікна стають угорі кола, на його «плечах»: викладач ліворуч, учень праворуч */
   const ringGeo = () => { try { const r = frame.contentWindow && frame.contentWindow.sdRing; return r && r.on && r.R > 100 ? r : null } catch (e) { return null } };
+  /* v2 (12.12): два небольших окна рядом вверху посередине (размер — кнопкой «размер» / двойным касанием: s / m / l), круг урока — ниже них:
+     высота полосы видео уходит в рамку (window.sdRingTop + событие «mt:top»), и play.js опускает круг, чтобы видео не закрывало упражнение. */
+  const RING_W = { s: 132, m: 172, l: 224 };
   function ringUpd(d, rg) {
     sideFrame(null); d.classList.add("side", "ring");
-    const T_ = S.role === "t", rx = (rg.Rx || rg.R) + 16, ry = rg.R + 16, cx = rg.cx, cy = rg.cy;
+    const T_ = S.role === "t", W = innerWidth, gap = 10;
     const rT = vr($(".mt-rem video", d), 3 / 4), rM = vr($(".mt-me video", d), 3 / 4), rL = T_ ? rM : rT, rR = T_ ? rT : rM;
-    const spot = (w, r) => { const h = Math.round(Math.min(w * r, innerHeight * .4)), c = Math.max(-1, Math.min(1, (cy - 8 - h) / ry)), th = Math.acos(c); return { h, x: cx - rx * Math.sin(th), y: Math.max(8, cy - ry * c - h) } };
-    let w = SIDE_W[S.size] || SIDE_W.m, A = spot(w, rL), B = spot(w, rR);
-    while (w > 120 && (A.x - w < 8 || innerWidth - (2 * cx - B.x) - w < 8)) { w -= 10; A = spot(w, rL); B = spot(w, rR) }
-    const lx = Math.round(Math.max(8, A.x - w)), rxp = Math.round(Math.min(innerWidth - w - 8, 2 * cx - B.x));
-    const L_ = { x: lx, y: Math.round(A.y), h: A.h }, R_ = { x: rxp, y: Math.round(B.y), h: B.h }, me = T_ ? L_ : R_, th = T_ ? R_ : L_;
-    const v = { "--w": w + "px", "--tx": th.x + "px", "--ty": th.y + "px", "--th": th.h + "px", "--mx": me.x + "px", "--my": me.y + "px", "--mh": me.h + "px", "--sx": R_.x + "px", "--sy": (R_.y + R_.h + 8) + "px" };
+    let w = RING_W[S.size] || RING_W.m; const hOf = r => Math.round(Math.min(w * r, innerHeight * .26));
+    while (w > 110 && 2 * w + gap > W - 40) w -= 10;
+    const hL = hOf(rL), hR = hOf(rR), y = 8, lx = Math.round(W / 2 - w - gap / 2), rx = Math.round(W / 2 + gap / 2);
+    const L_ = { x: lx, y, h: hL }, R_ = { x: rx, y, h: hR }, me = T_ ? L_ : R_, th = T_ ? R_ : L_, band = y + Math.max(hL, hR) + 8;
+    const v = { "--w": w + "px", "--cw": (2 * w + gap) + "px", "--tx": th.x + "px", "--ty": th.y + "px", "--th": th.h + "px", "--mx": me.x + "px", "--my": me.y + "px", "--mh": me.h + "px", "--sx": lx + "px", "--sy": (band) + "px" };
     for (const k in v) if (d.style.getPropertyValue(k) !== v[k]) d.style.setProperty(k, v[k]);
+    try { const fw = frame.contentWindow; if (fw && fw.sdRingTop !== band) { fw.sdRingTop = band; fw.document.dispatchEvent(new CustomEvent("mt:top")) } } catch (e) { }
     return true;
   }
   function sideUpd(d) {                                                // true — вигляд «обабіч» увімкнено і розставлено

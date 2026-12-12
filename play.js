@@ -19,13 +19,13 @@
   const lang = () => { try { if (window.siteLang) { const l = window.siteLang(); if (l === "uk" || l === "ru") return l } } catch (e) { }
     return document.documentElement.lang === "uk" ? "uk" : "ru" };
   const TT = {
-    ru: { menu: "Упражнения части", done: "Готово", did: "Сделано — дальше", skip: "Пропустить", back: "Назад", sheet: "📄 Лист", game: "🎮 Режим игры",
+    ru: { more: "Дальше", part: "Часть", menu: "Упражнения части", done: "Готово", did: "Сделано — дальше", skip: "Пропустить", back: "Назад", sheet: "📄 Лист", game: "🎮 Режим игры",
       of: (d, n) => `${d} из ${n}`, left: n => `ещё ${n}`, fin: "Часть пройдена!", finSome: (d, n) => `Сделано ${d} из ${n} упражнений`, toSkipped: n => `Вернуться к пропущенным (${n})`,
       again: "Пройти заново", lessonPage: "Страница урока", flipAll: "Перевернуть все", flipHint: "Нажми на карточку — увидишь перевод и пример.",
       swipe: "Тяни карточку вправо или влево — или нажми кнопку.", deckAgain: "🃏 Карточками ещё раз", rec: "Запиши себя", recStop: "Стоп", noMic: "Нет доступа к микрофону — разреши его в браузере.",
       take: "Запись", goal: "цель: 40–60 секунд", said: "сказано", side: "твоя сторона", pro: "ЗА", con: "ПРОТИВ", say: "Послушать", memo: "📌 Правило урока", close: "Закрыть",
       agree: ["совсем нет", "полностью"], cur: "сейчас здесь", tap: "Выбери упражнение", go: "Перейти" },
-    uk: { menu: "Вправи частини", done: "Готово", did: "Зроблено — далі", skip: "Пропустити", back: "Назад", sheet: "📄 Аркуш", game: "🎮 Режим гри",
+    uk: { more: "Далі", part: "Частина", menu: "Вправи частини", done: "Готово", did: "Зроблено — далі", skip: "Пропустити", back: "Назад", sheet: "📄 Аркуш", game: "🎮 Режим гри",
       of: (d, n) => `${d} з ${n}`, left: n => `ще ${n}`, fin: "Частину пройдено!", finSome: (d, n) => `Зроблено ${d} з ${n} вправ`, toSkipped: n => `Повернутися до пропущених (${n})`,
       again: "Пройти знову", lessonPage: "Сторінка уроку", flipAll: "Перевернути всі", flipHint: "Натисни на картку — побачиш переклад і приклад.",
       swipe: "Тягни картку вправо чи вліво — або натисни кнопку.", deckAgain: "🃏 Картками ще раз", rec: "Запиши себе", recStop: "Стоп", noMic: "Немає доступу до мікрофона — дозволь його в браузері.",
@@ -89,12 +89,12 @@
     <button type="button" class="sd-gm-prev" aria-label="${esc(T.back)}" title="${esc(T.back)}">‹</button>
     ${memoG ? `<button type="button" class="sd-gm-memob" title="${esc(T.memo)}" aria-label="${esc(T.memo)}">📌</button>` : ""}
     <button type="button" class="sd-gm-skip">${esc(T.skip)}</button>
-    <button type="button" class="sd-gm-ok"><span class="sd-gm-okt">✓ ${esc(T.done)}</span><small class="sd-gm-okn"></small></button>`;
+    <button type="button" class="sd-gm-ok"><span class="sd-gm-okt">✓ ${esc(T.done)}</span><small class="sd-gm-okn"></small><span class="sd-gm-okm">${esc(T.more)} ›</span></button>`;
   const pill = document.createElement("button"); pill.type = "button"; pill.className = "sd-gm-pill"; pill.textContent = T.game;
   bar.querySelector(".sd-gm-cmp").onclick = () => menuOpen();
-  bar.querySelector(".sd-gm-prev").onclick = () => { if (cur > 0) go(cur - 1, -1) };
+  bar.querySelector(".sd-gm-prev").onclick = () => { const g = G[cur]; if (g && g.cks && g.ck > 0) return ckGo(g.ck - 1); if (cur > 0) go(cur - 1, -1) };
   bar.querySelector(".sd-gm-skip").onclick = () => { if (cur < N - 1) go(cur + 1, 1); else endScreen() };
-  bar.querySelector(".sd-gm-ok").onclick = () => doneCur();
+  bar.querySelector(".sd-gm-ok").onclick = () => { const g = G[cur]; if (g && g.cks && g.ck < g.cks.length - 1) return ckGo(g.ck + 1); doneCur() };
   if (memoG) bar.querySelector(".sd-gm-memob").onclick = () => memoPop();
   pill.onclick = () => setMode(true);
 
@@ -122,6 +122,7 @@
       `${S.done[i] ? `<span class="sd-gm-dn">✓</span>` : ""}<span class="sd-gm-pos">${i + 1} / ${N}</span>`;
     page.insertBefore(head, g.els[0]);
     enhance(g);
+    g.ck = (S.ck && +S.ck[i]) || 0; g.cks = undefined; if (RG.on) ckApply(g);
     upd(); gmPush(); ringFit(true);
   }
   function scrollToCard() {
@@ -134,7 +135,7 @@
     dir = dir || (i > cur ? 1 : -1);
     const old = G[cur];
     if (RM) { render(i); scrollToCard(); return }
-    busy = true;
+    busy = true; if (RG.on) { spin(dir * 34); document.documentElement.classList.add(dir > 0 ? "gm-sw-l" : "gm-sw-r"); setTimeout(() => document.documentElement.classList.remove("gm-sw-l", "gm-sw-r"), 900) }
     old.els.forEach(e => e.classList.add(dir > 0 ? "gm-out-l" : "gm-out-r"));
     setTimeout(() => {
       old.els.forEach(e => e.classList.remove("gm-out-l", "gm-out-r"));
@@ -146,76 +147,149 @@
   }
 
 
-  /* =================== ⭕ Круг (12.12, просьба преподавателя) ===================
-     На компьютере упражнение вписано в круг, без полос прокрутки: размер шрифта подбирается (zoom), пока прямоугольник текста не войдёт в круг.
-     Вверху круга — окна видео Sprich Meet (meet.js читает window.sdRing), внизу — кнопки игры и разделы сайта (шапка уезжает вниз).
-     Вокруг круга — 🧑‍🏫 доска, ✨ AI и 📌 (mn.js читает window.sdRing). Телефон и узкое окно — прежняя карточка. */
+  /* =================== ⭕ Круг (12.12; v2 — вторая просьба преподавателя в тот же день) ===================
+     На компьютере (≥ 960×600, игровой режим) карточка — внутренний круг-бумага, вокруг — внешнее кольцо другого цвета, снаружи — третий фон.
+     • Упражнение показывается кусками по 2–3 предложения (абзаца, блока памятки) — «⦁ ⦁ ⦁» внизу круга, «Далі ›» листает куски, на последнем — «✓ Готово».
+       Кусок вписывается в круг подбором ширины текста и zoom по «чернилам» (строки, картинки, кнопки). Пока пишут — размер не прыгает.
+     • На кольце: сверху — значки упражнений части (бегунок едет к текущему), снизу — ‹ назад, ✓ Готово / Далі, Пропустить, 📌, компас-меню.
+     • Снаружи кольца — 🧑‍🏫 доска, ✨ AI (mn.js по window.sdRing.Ro), справа — язычки доски. Шапка сайта — внизу.
+     • В видеоуроке сверху посередине — два окна видео (meet.js), круг ниже них: meet.js сообщает высоту полосы (window.sdRingTop, событие «mt:top»).
+     • Смена упражнения: внутри карточка уезжает/въезжает, снаружи кольцо поворачивается, бегунок едет по дуге, дошечки прилетают заново. */
   const IN_MEET = (() => { try { return window.parent !== window && /\/meet\.html$/.test(window.parent.location.pathname) } catch (e) { return false } })();
+  const BAND = 58;
   const ringEl = document.createElement("div"); ringEl.className = "sd-gm-o"; ringEl.setAttribute("aria-hidden", "true");
-  let RG = { on: false }, rgT = 0, rgBusy = false, rgNat = 0, rgPend = false;
+  ringEl.innerHTML = `<div class="sd-gm-o1"></div><div class="sd-gm-o2"></div>`;
+  const navEl = document.createElement("nav"); navEl.className = "sd-gm-nav"; navEl.setAttribute("aria-label", T.menu);
+  const ckEl = document.createElement("div"); ckEl.className = "sd-gm-ck";
+  let RG = { on: false }, rgT = 0, rgBusy = false, rgNat = 0, rgPend = false, rot = 0;
   const ringWant = () => ON && innerWidth >= 960 && innerHeight >= 600 && !(window.matchMedia && matchMedia("print").matches);
-  function ringDisc(A, B) {               // круг (или чуть вытянутый овал для длинных текстов) мелком: бумага + неровная двойная линия
-    let sd = 7; const rn = () => (sd = sd * 16807 % 2147483647) / 2147483647, DW = 2 * A + 24, DH = 2 * B + 24, cx = DW / 2, cy = DH / 2, n = 110;
-    const loop = (d0, a) => { let d = ""; const ph = rn() * 6.28, ph2 = rn() * 6.28;
-      for (let i = 0; i <= n + 5; i++) { const t = i / n * Math.PI * 2 - Math.PI / 2, dd = d0 + Math.sin(t * 3 + ph) * a + Math.sin(t * 7 + ph2) * a * .45 + (rn() - .5) * a * .5 + (i > n ? (i - n) * .9 : 0);
-        d += (i ? " L" : "M") + (cx + Math.cos(t) * (A + dd)).toFixed(1) + " " + (cy + Math.sin(t) * (B + dd)).toFixed(1) } return d };
-    return `<svg width="${DW}" height="${DH}" viewBox="0 0 ${DW} ${DH}"><defs><filter id="sd-gm-cr" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/>
+  const ringTop = () => IN_MEET ? (+window.sdRingTop > 0 ? +window.sdRingTop : 150) : 14;
+  let rnS = 7; const rn = () => (rnS = rnS * 16807 % 2147483647) / 2147483647;
+  const crLoop = (c, r, a, n) => { let d = ""; const ph = rn() * 6.28, ph2 = rn() * 6.28;
+    for (let i = 0; i <= n + 5; i++) { const t = i / n * Math.PI * 2 - Math.PI / 2, rr = r + Math.sin(t * 3 + ph) * a + Math.sin(t * 7 + ph2) * a * .45 + (rn() - .5) * a * .5 + (i > n ? (i - n) * .9 : 0);
+      d += (i ? " L" : "M") + (c + Math.cos(t) * rr).toFixed(1) + " " + (c + Math.sin(t) * rr).toFixed(1) } return d };
+  const FLT = `<filter id="sd-gm-cr" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/>
       <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="8" result="g"/>
-      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 0 0 0 1.55" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter></defs>
-      <ellipse cx="${cx}" cy="${cy}" rx="${A}" ry="${B}" fill="#FFFDF8"/>
-      <g filter="url(#sd-gm-cr)" fill="none" stroke-linecap="round"><path d="${loop(0, 2.2)}" stroke="#E39A2D" stroke-width="3.2" opacity=".8"/><path d="${loop(4, 1.6)}" stroke="#F2CF8E" stroke-width="2" opacity=".9"/></g></svg>`;
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 0 0 0 1.55" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter>`;
+  function ringArt(R, Ro) {             // неподвижное: кольцо (тёплое) + бумага круга; поворачивается — узор мелком на кольце
+    rnS = 7; const D = 2 * Ro + 24, c = D / 2, Rm = R + BAND / 2;
+    const base = `<svg width="${D}" height="${D}" viewBox="0 0 ${D} ${D}"><defs>${FLT}<radialGradient id="sd-gm-pp" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#FFFEFA"/><stop offset="1" stop-color="#FFF8EA"/></radialGradient></defs>
+      <circle cx="${c}" cy="${c}" r="${Ro}" fill="#F3E2C0"/><circle cx="${c}" cy="${c}" r="${R + 2}" fill="url(#sd-gm-pp)"/>
+      <g filter="url(#sd-gm-cr)" fill="none" stroke-linecap="round"><path d="${crLoop(c, R, 2.2, 110)}" stroke="#E39A2D" stroke-width="3.2" opacity=".85"/>
+      <path d="${crLoop(c, Ro, 2, 120)}" stroke="#D9B47A" stroke-width="2.6" opacity=".9"/></g></svg>`;
+    const COL = ["#F2994A", "#56B4D3", "#EB6F92", "#7BC67E", "#B48EE0", "#F2C94C"]; let dec = "";
+    for (let i = 0; i < 48; i++) { const t0 = i / 48 * 6.2832, t1 = t0 + .055, r = Rm + (i % 2 ? 9 : -9) + (rn() - .5) * 3;
+      dec += `<path d="M${(c + Math.cos(t0) * r).toFixed(1)} ${(c + Math.sin(t0) * r).toFixed(1)} A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${(c + Math.cos(t1) * r).toFixed(1)} ${(c + Math.sin(t1) * r).toFixed(1)}" stroke="${COL[i % 6]}" stroke-width="3.4" opacity=".55"/>` }
+    for (let i = 0; i < 12; i++) { const t = (i + .5) / 12 * 6.2832; dec += `<circle cx="${(c + Math.cos(t) * Rm).toFixed(1)}" cy="${(c + Math.sin(t) * Rm).toFixed(1)}" r="2.2" fill="#C9A36A" stroke="none" opacity=".7"/>` }
+    return [base, `<svg width="${D}" height="${D}" viewBox="0 0 ${D} ${D}"><g filter="url(#sd-gm-cr)" fill="none" stroke-linecap="round">${dec}</g></svg>`];
   }
+  /* ---------- куски упражнения: по 2–3 предложения ---------- */
+  function ckUnits(g) {
+    const el = g.el; if (el.querySelector(".match,img.collage,table.loto,.sd-gm-deck") || /^3\.11$/.test(g.num)) return null;
+    let box;
+    if (g.kind === "memo") box = [el];
+    else { const rd = el.querySelector(".reading"); box = rd ? [rd] : [...el.querySelectorAll(".it")].filter(x => !x.closest(".reading")) }
+    const U = []; box.forEach(b => [...b.children].forEach(c => { if (!/^(SCRIPT|STYLE|svg)$/i.test(c.tagName) && !c.classList.contains("lk-fr") && !c.classList.contains("lk-stks") && !c.classList.contains("lk-stkrow")) U.push(c) }));
+    return U.length >= 4 ? U : null;
+  }
+  function ckPlan(g, U) {                  // куски: предложения — по 3 (длинные — по 2); абзацы и блоки памятки — по объёму текста
+    const n = U.map(u => txt(u).length), list = g.kind === "ex" && !g.el.querySelector(".reading"), out = []; let cur_ = [], sum = 0;
+    const lim = list ? (n.reduce((a, b) => a + b, 0) / n.length > 110 || U.some(u => u.classList.contains("gm-chat")) ? 2 : 3) : 4, budget = g.kind === "memo" ? 260 : 300;
+    U.forEach((u, i) => { const w = g.kind === "memo" && u.tagName === "TABLE" ? Math.max(n[i], 160) : n[i];
+      if (cur_.length && (cur_.length >= lim || (!list && sum + w > budget))) { out.push(cur_); cur_ = []; sum = 0 } cur_.push(u); sum += w });
+    if (cur_.length) { if (out.length && cur_.length === 1 && list && lim === 3 && out[out.length - 1].length === 3) { /* 3+1 → 2+2 */ const l = out[out.length - 1]; cur_.unshift(l.pop()) } out.push(cur_) }
+    return out;
+  }
+  function ckApply(g, anim) {               // показать кусок g.ck; вне круга — всё
+    const all = g.el.querySelectorAll(".gm-ck-off"); all.forEach(x => x.classList.remove("gm-ck-off", "gm-ck-in"));
+    g.cks = null; if (!RG.on && !ringWant()) return paintCk(g);
+    const U = ckUnits(g); if (!U) return paintCk(g);
+    const P = ckPlan(g, U); if (P.length < 2) return paintCk(g);
+    g.cks = P; g.ck = Math.max(0, Math.min(P.length - 1, g.ck || 0));
+    P.forEach((ch, k) => ch.forEach(u => { u.classList.toggle("gm-ck-off", k !== g.ck); if (k === g.ck && anim) { u.classList.add("gm-ck-in"); u.style.setProperty("--ckd", anim > 0 ? "26px" : "-26px") } }));
+    if (anim) setTimeout(() => g.el.querySelectorAll(".gm-ck-in").forEach(x => x.classList.remove("gm-ck-in")), 520);
+    paintCk(g);
+  }
+  function paintCk(g) {
+    const P = g && g.cks; ckEl.hidden = !P || !RG.on;
+    if (P) ckEl.innerHTML = P.map((_, k) => `<button type="button" class="${k === g.ck ? "on" : ""}" data-k="${k}" aria-label="${k + 1} / ${P.length}"></button>`).join("");
+    const ok = bar.querySelector(".sd-gm-ok"); if (ok) ok.classList.toggle("more", !!(P && g.ck < P.length - 1));
+  }
+  function ckGo(k, push) {
+    const g = G[cur]; if (!g || !g.cks || k < 0 || k >= g.cks.length || k === g.ck) return false;
+    const dir = k > g.ck ? 1 : -1; g.ck = k; S.ck = S.ck || {}; S.ck[cur] = k; save();
+    ckApply(g, dir); ringFit(true); upd(); spin(dir * 8); if (push !== false) gmPush(); return true;
+  }
+  ckEl.addEventListener("click", e => { const b = e.target.closest("button[data-k]"); if (b) ckGo(+b.dataset.k) });
+  /* ---------- значки упражнений на кольце ---------- */
+  function navBuild() {
+    navEl.innerHTML = G.map((g, k) => `<button type="button" class="sd-gm-b" data-k="${k}" title="${esc((g.num && g.num !== "📌" ? g.num + " · " : "") + (g.name || ""))}">${esc(g.kind === "memo" ? "📌" : g.num || String(k + 1))}</button>`).join("") +
+      `<div class="sd-gm-navi"><i></i></div>`;
+  }
+  navEl.addEventListener("click", e => { const b = e.target.closest(".sd-gm-b"); if (b) { const k = +b.dataset.k; if (k !== cur) go(k, k > cur ? 1 : -1) } });
+  function navPaint() {
+    if (!RG.on) return; if (!navEl.firstChild) navBuild();
+    const { cx, cy, R } = RG, Rm = R + BAND / 2, step = Math.max(34 / Rm, Math.min(.2, 3.6 / Math.max(1, N - 1))), span = Math.min(3.66, step * (N - 1)), st = N > 1 ? span / (N - 1) : 0;
+    const ang = k => -span / 2 + k * st;
+    navEl.querySelectorAll(".sd-gm-b").forEach(b => { const k = +b.dataset.k, a = ang(k);
+      b.style.left = (cx + Math.sin(a) * Rm) + "px"; b.style.top = (cy - Math.cos(a) * Rm) + "px";
+      b.classList.toggle("cur", k === cur); b.classList.toggle("done", !!S.done[k]) });
+    const ni = navEl.querySelector(".sd-gm-navi"); ni.style.left = cx + "px"; ni.style.top = cy + "px"; ni.style.setProperty("--rm", Rm + "px"); ni.style.transform = `rotate(${(ang(cur) * 57.2958).toFixed(2)}deg)`;
+  }
+  function barPlace() {                    // кнопки игры — на нижней дуге кольца
+    if (!RG.on) return; const { cx, cy, R } = RG, Rm = R + BAND / 2, at = (el, deg) => { if (!el) return; const a = deg / 57.2958; el.style.left = (cx + Math.sin(a) * Rm) + "px"; el.style.top = (cy - Math.cos(a) * Rm) + "px" };
+    at(bar.querySelector(".sd-gm-ok"), 180); at(bar.querySelector(".sd-gm-skip"), 146); at(bar.querySelector(".sd-gm-cmp"), 122);
+    at(bar.querySelector(".sd-gm-prev"), 212); at(bar.querySelector(".sd-gm-memob"), 236);
+  }
+  function spin(deg) { rot += deg; ringEl.style.setProperty("--rot", rot + "deg") }
   function ringOff() {
     if (!RG.on) return; RG = { on: false }; window.sdRing = RG;
-    const R_ = document.documentElement; R_.classList.remove("gm-ring"); ["--rl", "--rz", "--rx", "--ry", "--rcx", "--rcy", "--rR", "--rRx", "--rbb", "--rsb"].forEach(k => R_.style.removeProperty(k));
-    ringEl.remove(); try { document.dispatchEvent(new CustomEvent("gm:ring", { detail: RG })) } catch (e) { }
+    const R_ = document.documentElement; R_.classList.remove("gm-ring"); ["--rl", "--rz", "--rx", "--ry", "--rcx", "--rcy", "--rR", "--rRo", "--rsb"].forEach(k => R_.style.removeProperty(k));
+    ringEl.remove(); navEl.remove(); ckEl.remove(); bar.querySelectorAll("button").forEach(b => { b.style.left = ""; b.style.top = "" });
+    G.forEach(g => { g.el.querySelectorAll(".gm-ck-off").forEach(x => x.classList.remove("gm-ck-off")); g.cks = null });
+    try { document.dispatchEvent(new CustomEvent("gm:ring", { detail: RG })) } catch (e) { }
   }
   function ringFit(force) {
     if (!ringWant()) return ringOff();
     if (rgBusy) return; const a = document.activeElement, g = G[cur];
     if (!force && RG.on && a && a.isContentEditable && g && g.el.contains(a)) { rgPend = true; return }     // пока пишут — шрифт не прыгает; подгоним после
     rgBusy = true; rgPend = false;
-    const R_ = document.documentElement, W = innerWidth, H = innerHeight; R_.classList.add("gm-ring");
+    const R_ = document.documentElement, W = innerWidth, H = innerHeight, first = !RG.on; R_.classList.add("gm-ring");
     if (!ringEl.parentNode) document.body.insertBefore(ringEl, document.body.firstChild);
-    const sb = document.querySelector(".sitebar .sb-dock"), SB = (sb ? sb.offsetHeight : 48) + 14, BH = bar.offsetHeight || 74;
-    const R = Math.max(220, Math.floor(Math.min((H - SB - BH / 2 - 14) / 2, (W - 2 * 200) / 2))), cx = Math.round(W / 2), cy = Math.round(10 + R);
+    if (!navEl.parentNode) document.body.appendChild(navEl); if (!ckEl.parentNode) document.body.appendChild(ckEl);
+    const sb = document.querySelector(".sitebar .sb-dock"), SB = (sb ? sb.offsetHeight : 48) + 12, TOP = ringTop();
+    const Ro = Math.max(250, Math.floor(Math.min((H - SB - TOP - 10) / 2, W / 2 - 250))), R = Ro - BAND, cx = Math.round(W / 2), cy = Math.round(TOP + 4 + Ro);
+    if (first || (g && g.cks === undefined)) { RG = { on: true, cx, cy, R, Ro }; if (g) ckApply(g) }      // куски считаются, когда круг уже включён
     R_.style.setProperty("--rz", "1");
     /* «чернила» содержимого: строки текста и картинки/кнопки — не весь прямоугольник (рваный край строк оставляет углы круга пустыми) */
     const ink = () => { const pr = page.getBoundingClientRect(), out = [], add = r => { if (r.width > 1 && r.height > 1) out.push([r.left - pr.left, r.top - pr.top, r.right - pr.left, r.bottom - pr.top]) };
-      const tw = document.createTreeWalker(page, NodeFilter.SHOW_TEXT, { acceptNode: n => n.data.trim() && n.parentElement && n.parentElement.offsetParent !== null ? 1 : 2 }), rg = document.createRange(); let n, k = 0;
+      const tw = document.createTreeWalker(page, NodeFilter.SHOW_TEXT, { acceptNode: n => n.data.trim() && n.parentElement && n.parentElement.offsetParent !== null && !n.parentElement.closest(".dc-layer") ? 1 : 2 }), rg = document.createRange(); let n, k = 0;
       while ((n = tw.nextNode()) && k++ < 1500) { rg.selectNodeContents(n); for (const r of rg.getClientRects()) add(r) }
-      page.querySelectorAll("img,svg,button,input,textarea,.gap,.ia-chip,.ia-build,canvas,table,.sd-gm-fc,.ia-ml,.ia-mr,.cb,p.gm-chat,.sd-gm-msg").forEach(e => { if (e.offsetParent !== null || e.tagName === "svg") add(e.getBoundingClientRect()) });
+      page.querySelectorAll("img,svg,button,input,textarea,.gap,.ia-chip,.ia-build,canvas,table,.sd-gm-fc,.ia-ml,.ia-mr,.cb,p.gm-chat,.sd-gm-msg").forEach(e => { if (e.closest(".dc-layer,.lk-fr,.sd-gm-head") || !e.getClientRects().length) return; add(e.getBoundingClientRect()) });
       return { out, w: pr.width, h: pr.height } };
-    const CAND = [460, 540, 620, 700, 800, 920, 1040], Rin = R - 14, Ybot = R - BH / 2 - 8, M = [];
-    const it2 = g && g.kind === "ex" && !g.el.querySelector(".match,.reading,img.collage") && [...g.el.querySelectorAll(".it")].find(x => x.querySelectorAll(":scope>p").length >= 5);
-    g && g.el.classList.remove("gm-r2");
-    for (const c2 of it2 ? [0, 1] : [0]) { if (c2) g.el.classList.add("gm-r2");       // длинный список — можно в две колонки
-      for (const L of c2 ? CAND.filter(x => x >= 700) : CAND) { R_.style.setProperty("--rl", L + "px"); const I = ink(); if (I.h && I.out.length) M.push({ L, I, c2 }) } }
-    g && g.el.classList.remove("gm-r2");
+    const CAND = [420, 480, 540, 610, 690, 780, 880], Rin = R - 16, Ybot = R - (g && g.cks ? 40 : 18), M = [];
+    for (const L of CAND) { R_.style.setProperty("--rl", L + "px"); const I = ink(); if (I.h && I.out.length) M.push({ L, I }) }
     if (!M.length) { rgBusy = false; return }
-    /* сначала круг; если шрифт выходит мельче ~82 % — круг чуть вытягивается в овал (до 1,5 раза, если по бокам остаётся место) */
-    const qMax = Math.max(1, Math.min(1.5, (W / 2 - 170) / R)); let best = null;
-    for (const q of [1, 1.12, 1.25, 1.38, 1.5]) {
-      if (q > qMax + .001 && q > 1) break; let bq = null; const A = Rin * q;
-      M.forEach(({ L, I, c2 }) => { const mx = I.w / 2, my = I.h / 2; let e = .01, ybot = 1, ytop = 1;
-        I.out.forEach(([x0, y0, x1, y1]) => { for (const x of [x0 - mx, x1 - mx]) for (const y of [y0 - my, y1 - my]) e = Math.max(e, Math.hypot(x / A, y / Rin)); ybot = Math.max(ybot, y1 - my); ytop = Math.max(ytop, my - y0) });
-        const sc = Math.min(1.2, 1 / e, Ybot / ybot, (R - 8) / ytop) * (c2 ? .89 : 1); if (!bq || sc > bq.s + .01) bq = { L, h: I.h, s: sc / (c2 ? .89 : 1), sk: sc, q, c2 } });
-      if (bq && (!best || bq.sk > best.sk + .02)) best = bq; if (best && best.s >= .82) break;
-    }
-    if (best.c2 && g) g.el.classList.add("gm-r2");
-    const s = Math.max(.42, best.s), wv = best.L * s, hv = best.h * s, RX = Math.round(R * best.q);
+    let best = null;
+    M.forEach(({ L, I }) => { const mx = I.w / 2, my = I.h / 2; let e = .01, ybot = 1, ytop = 1;
+      I.out.forEach(([x0, y0, x1, y1]) => { for (const x of [x0 - mx, x1 - mx]) for (const y of [y0 - my, y1 - my]) e = Math.max(e, Math.hypot(x, y) / Rin); ybot = Math.max(ybot, y1 - my); ytop = Math.max(ytop, my - y0) });
+      const sc = Math.min(1.45, 1 / e, Ybot / ybot, (R - 10) / ytop); if (!best || sc > best.s + .01) best = { L, h: I.h, s: sc } });
+    const s = Math.max(.42, best.s), wv = best.L * s, hv = best.h * s;
     R_.style.setProperty("--rl", best.L + "px"); R_.style.setProperty("--rz", s.toFixed(4));
-    R_.style.setProperty("--rx", ((cx - wv / 2) / s).toFixed(2) + "px"); R_.style.setProperty("--ry", ((cy - hv / 2 - Math.min(10, (R - hv / 2) / 3)) / s).toFixed(2) + "px");
-    R_.style.setProperty("--rcx", cx + "px"); R_.style.setProperty("--rcy", cy + "px"); R_.style.setProperty("--rR", R + "px"); R_.style.setProperty("--rRx", RX + "px");
-    R_.style.setProperty("--rbb", Math.round(H - cy - R - BH / 2) + "px"); R_.style.setProperty("--rsb", "6px");
-    if (ringEl._R !== R + "|" + RX) { ringEl._R = R + "|" + RX; ringEl.innerHTML = ringDisc(RX, R) }
-    ringEl.style.left = cx - RX - 12 + "px"; ringEl.style.top = cy - R - 12 + "px";
-    rgNat = best.h; const was = RG; RG = { on: true, cx, cy, R, Rx: RX, z: s, card: g ? g.el : null }; window.sdRing = RG;
-    if (!was.on || was.cx !== cx || was.cy !== cy || was.R !== R || was.Rx !== RX) try { document.dispatchEvent(new CustomEvent("gm:ring", { detail: RG })) } catch (e) { }
+    R_.style.setProperty("--rx", ((cx - wv / 2) / s).toFixed(2) + "px"); R_.style.setProperty("--ry", ((cy - hv / 2 - (g && g.cks ? 10 : 0)) / s).toFixed(2) + "px");
+    R_.style.setProperty("--rcx", cx + "px"); R_.style.setProperty("--rcy", cy + "px"); R_.style.setProperty("--rR", R + "px"); R_.style.setProperty("--rRo", Ro + "px"); R_.style.setProperty("--rsb", "6px");
+    if (ringEl._R !== R + "|" + Ro) { ringEl._R = R + "|" + Ro; const [b0, b1] = ringArt(R, Ro); ringEl.firstChild.innerHTML = b0; ringEl.lastChild.innerHTML = b1 }
+    ringEl.style.left = cx - Ro - 12 + "px"; ringEl.style.top = cy - Ro - 12 + "px"; ringEl.style.width = ringEl.style.height = 2 * Ro + 24 + "px";
+    ckEl.style.left = cx + "px"; ckEl.style.top = (cy + R - 22) + "px";
+    rgNat = best.h; const was = RG; RG = { on: true, cx, cy, R, Ro, Rx: R, z: s, card: g ? g.el : null }; window.sdRing = RG;
+    navPaint(); barPlace(); paintCk(g);
+    if (!was.card || was.card !== RG.card || was.cx !== cx || was.cy !== cy || was.R !== R) try { document.dispatchEvent(new CustomEvent("gm:ring", { detail: RG })) } catch (e) { }
     rgBusy = false;
   }
   const ringLater = (ms, force) => { clearTimeout(rgT); rgT = setTimeout(() => ringFit(force), ms == null ? 80 : ms) };
   addEventListener("resize", () => ringLater(120, true));
+  document.addEventListener("mt:top", () => ringLater(30, true));
+  window.sdRingFit = () => ringLater(30, true);
   document.addEventListener("focusout", () => setTimeout(() => { if (rgPend) ringFit() }, 30));
   if (window.ResizeObserver) new ResizeObserver(() => { if (!RG.on || rgBusy) return; const h = page.offsetHeight;      // содержимое выросло / уменьшилось заметно — подогнать
     if (Math.abs(h - rgNat) > Math.max(14, rgNat * .06)) ringLater(160) }).observe(page);
@@ -236,11 +310,11 @@
     clearTimeout(updT); updT = setTimeout(() => {
       if (!ON) return;
       const g = G[cur], p = prog(g), full = !p.need || p.have >= p.need, ok = bar.querySelector(".sd-gm-ok");
-      ok.disabled = !full && !S.done[cur];
+      const more = !!(g.cks && g.ck < g.cks.length - 1); ok.disabled = !more && !full && !S.done[cur]; ok.classList.toggle("more", more && RG.on);
       ok.querySelector(".sd-gm-okt").textContent = S.done[cur] ? "✓ " + T.did : "✓ " + T.done;
       ok.querySelector(".sd-gm-okn").textContent = !full && p.need ? `${p.have}/${p.need}` : "";
       ok.classList.toggle("ready", full && !S.done[cur]);
-      bar.querySelector(".sd-gm-prev").disabled = cur === 0;
+      bar.querySelector(".sd-gm-prev").disabled = cur === 0 && !(g.cks && g.ck > 0); navPaint();
       const d = Object.keys(S.done).filter(k => S.done[k] && +k < N).length;
       bar.querySelector(".sd-gm-arc").setAttribute("stroke-dasharray", `${(176 * d / N).toFixed(1)} 176`);
       bar.querySelector(".sd-gm-cnt").textContent = `${d}/${N}`;
@@ -367,7 +441,7 @@
     if (g.kind === "memo") { memoAnim(g.el); return }
     const ex = g.el;
     if (!ex._gmObs) {                 // ↺ и изменения собеседника перестраивают упражнение (interact.py) — механики ставим заново
-      ex._gmObs = new MutationObserver(() => { clearTimeout(ex._gmT); ex._gmT = setTimeout(() => { if (ON && G[cur] === g) mech(g) }, 60) });
+      ex._gmObs = new MutationObserver(() => { clearTimeout(ex._gmT); ex._gmT = setTimeout(() => { if (ON && G[cur] === g) { mech(g); if (g.cks) ckApply(g) } }, 60) });
       ex._gmObs.observe(ex, { childList: true });
     }
     mech(g);
@@ -702,16 +776,17 @@
   let gmT = 0;
   function gmPush(force) {
     if (!GAME_OK || (!force && Date.now() < QUIET)) return;
-    clearTimeout(gmT); gmT = setTimeout(() => { try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { st: { on: ON, cur, done: S.done, said: S.said, flip: S.flip || [], dk: S.dk || {}, t: Date.now() } } })) } catch (e) { } }, force ? 0 : 80);
+    clearTimeout(gmT); gmT = setTimeout(() => { try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { st: { on: ON, cur, ck: (G[cur] && G[cur].ck) || 0, done: S.done, said: S.said, flip: S.flip || [], dk: S.dk || {}, t: Date.now() } } })) } catch (e) { } }, force ? 0 : 80);
   }
   const okMap = o => { const r = {}; if (o && typeof o === "object" && !Array.isArray(o)) Object.keys(o).slice(0, 200).forEach(k => { if (/^[\w.]{1,12}$/.test(k) && (typeof o[k] === "number" || o[k] === 1 || o[k] === true)) r[k] = o[k] }); return r };
   function applySt(st) {
     if (!st || typeof st !== "object" || !GAME_OK) return; QUIET = Date.now() + 700;
     S.done = okMap(st.done); S.said = okMap(st.said); S.flip = Array.isArray(st.flip) ? st.flip.filter(x => Number.isInteger(x)).slice(0, 40) : []; S.dk = okMap(st.dk); save();
     const c = Number.isInteger(st.cur) && st.cur >= 0 && st.cur < N ? st.cur : cur;
+    const ck = Number.isInteger(st.ck) && st.ck >= 0 && st.ck < 40 ? st.ck : 0; S.ck = S.ck || {}; S.ck[c] = ck; save();
     if (!!st.on !== ON) { cur = c; setMode(!!st.on, true) }
     else if (ON && c !== cur) go(c);
-    else if (ON) { mech(G[cur]); upd(); if (MENU) { menuClose() } }
+    else if (ON) { mech(G[cur]); if (G[cur].cks && G[cur].ck !== ck) ckGo(ck, false); upd(); if (MENU) { menuClose() } }
   }
   document.addEventListener("gm:recv", e => {
     const m = e.detail || {}; if (m.role) ROLE = m.role;
@@ -1077,19 +1152,22 @@
   /* =================== стили =================== */
   function CSS() { return `@media screen{
 
-/* ⭕ круг (12.12) */
+/* ⭕ круг (12.12, v2): бумага внутри, тёплое кольцо, прохладный фон снаружи */
 html.gm-ring,html.gm-ring body{overflow:hidden!important;height:100%}
-html.gm-ring body{background:#F6F1E6}
-.sd-gm-o{position:fixed;z-index:0;pointer-events:none;filter:drop-shadow(0 18px 34px rgba(120,70,0,.16))}
+html.gm-ring body{background:radial-gradient(#D3DBE6 1.1px,transparent 1.6px) 0 0/24px 24px,radial-gradient(circle at 50% 46%,#F2F5F9 0,#E5EAF1 72%)!important;background-attachment:fixed!important}
+.sd-gm-o{position:fixed;z-index:0;pointer-events:none}
+.sd-gm-o1,.sd-gm-o2{position:absolute;inset:0}
+.sd-gm-o1{filter:drop-shadow(0 20px 36px rgba(50,60,95,.2))}
+.sd-gm-o2{transform:rotate(var(--rot,0deg));transition:transform .9s cubic-bezier(.3,1.25,.5,1)}
 .sd-gm-o svg{display:block}
+html.gm-sw-l .sd-gm-o1,html.gm-sw-r .sd-gm-o1{animation:gm-ringpulse .8s ease}
+@keyframes gm-ringpulse{35%{transform:scale(.985)}70%{transform:scale(1.008)}}
 html.gm-ring .page{position:fixed!important;left:var(--rx)!important;top:var(--ry)!important;width:var(--rl)!important;max-width:none!important;margin:0!important;padding:0!important;min-height:0!important;zoom:var(--rz);
  background:none!important;box-shadow:none!important;border:0!important;z-index:2}
 html.gm-ring .page>.chap,html.gm-ring .page .lk-stkrow,html.gm-ring .page .lk-stks{display:none!important}
 html.gm-ring .page>.ex.gm-card{grid-template-columns:1fr!important}
 html.gm-ring .page>.ex.gm-card>.side:empty{display:none}
 html.gm-ring .page .reading{margin-left:0!important}
-html.gm-ring .gm-r2 .it{display:grid!important;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start}
-html.gm-ring .gm-r2 .it>:not(p){grid-column:1/-1}
 html.gm-ring .page>.ex.gm-card,html.gm-ring .page>.rule.gm-card{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
 html.gm-ring .page>.ex.gm-card>.lk-fr,html.gm-ring .page .reading>.lk-fr{display:none!important}
 html.gm-ring .page>.ex.gm-card *{scrollbar-width:none}
@@ -1097,10 +1175,38 @@ html.gm-ring .page>.ex.gm-card ::-webkit-scrollbar{display:none}
 html.gm-ring .page>.pic.gm-show{margin:0 auto 8px!important;max-width:70%}
 html.gm-ring .sd-gm-head{justify-content:center;margin:0 0 4px}
 html.gm-ring .sd-gm-head .sd-gm-pos{margin-left:0}
-html.gm-ring .sd-gm-bar{bottom:var(--rbb)!important}
+html.gm-ring .gm-ck-off{display:none!important}
+.gm-ck-in{animation:gm-ck .45s cubic-bezier(.2,.9,.3,1) both}
+@keyframes gm-ck{from{opacity:0;transform:translateX(var(--ckd,26px))}}
+.sd-gm-nav{position:fixed;left:0;top:0;width:0;height:0;z-index:840}
+html:not(.gm-ring) .sd-gm-nav,html:not(.gm-ring) .sd-gm-ck{display:none}
+.sd-gm-b{position:fixed;transform:translate(-50%,-50%);min-width:36px;height:36px;padding:0 7px;border-radius:18px;border:2px solid #E2C48D;background:#FFFDF6;color:#7A5200;
+ font:700 12.5px/1 var(--sd-font,"Golos Text",system-ui,sans-serif);cursor:pointer;box-shadow:0 3px 8px -3px rgba(120,70,0,.4);transition:transform .25s,background .3s,border-color .3s,color .3s}
+.sd-gm-b:hover{transform:translate(-50%,-50%) scale(1.12)}
+.sd-gm-b.done{background:#DDF3E3;border-color:#7FCB95;color:#1F7A3E}
+.sd-gm-b.cur{background:#E39A2D;border-color:#C27612;color:#fff;transform:translate(-50%,-50%) scale(1.2)}
+.sd-gm-navi{position:fixed;width:0;height:0;pointer-events:none;transition:transform .65s cubic-bezier(.35,1.35,.5,1)}
+.sd-gm-navi i{position:absolute;left:-27px;top:calc(-1 * var(--rm,300px) - 27px);width:48px;height:48px;border-radius:50%;border:3px dashed #E39A2D;opacity:.8;animation:gm-navspin 6s linear infinite}
+@keyframes gm-navspin{to{transform:rotate(360deg)}}
+.sd-gm-ck{position:fixed;transform:translate(-50%,-50%);display:flex;align-items:center;gap:7px;z-index:850}
+.sd-gm-ck[hidden]{display:none}
+.sd-gm-ck button{width:12px;height:12px;border-radius:6px;border:2px solid #E39A2D;background:#fff;padding:0;cursor:pointer;transition:width .3s,background .3s}
+.sd-gm-ck button.on{background:#E39A2D;width:26px}
+html.gm-ring .sd-gm-bar{display:contents!important}
+html.gm-ring .sd-gm-bar>button{position:fixed!important;transform:translate(-50%,-50%)!important;z-index:850;margin:0!important;transition:left .4s,top .4s,transform .2s}
+html.gm-ring .sd-gm-bar>button[hidden]{display:none}
+html.gm-ring .sd-gm-bar>.sd-gm-prev,html.gm-ring .sd-gm-bar>.sd-gm-memob{width:42px;height:42px;border-radius:50%;padding:0;background:#fff;border:2px solid #E2C48D;box-shadow:0 3px 8px -3px rgba(120,70,0,.4)}
+html.gm-ring .sd-gm-bar>.sd-gm-skip{background:#fff;border:2px solid #E2C48D;border-radius:20px;padding:8px 14px;box-shadow:0 3px 8px -3px rgba(120,70,0,.4)}
+html.gm-ring .sd-gm-bar>.sd-gm-cmp{width:52px;height:52px;background:#fff;border-radius:50%;box-shadow:0 3px 8px -3px rgba(120,70,0,.4)}
+html.gm-ring .sd-gm-bar>.sd-gm-ok{box-shadow:0 6px 16px -6px rgba(30,110,50,.55)}
+.sd-gm-okm{display:none}
+html.gm-ring .sd-gm-ok.more .sd-gm-okm{display:inline}
+html.gm-ring .sd-gm-ok.more .sd-gm-okt,html.gm-ring .sd-gm-ok.more .sd-gm-okn{display:none}
+html.gm-ring .sd-gm-ok.more{background:#E39A2D!important;border-color:#C27612!important;color:#fff!important}
 html.gm-ring .sitebar{position:fixed!important;top:auto!important;bottom:var(--rsb,6px)!important;left:0;right:0;padding:0 14px!important;z-index:860}
 html.gm-ring .sitebar .sb-dock{max-width:max-content}
 html.gm-ring .sd-gm-pill{display:none}
+@media (prefers-reduced-motion:reduce){.sd-gm-o2,.sd-gm-navi{transition:none}.sd-gm-navi i,.gm-ck-in,html.gm-sw-l .sd-gm-o1,html.gm-sw-r .sd-gm-o1{animation:none}}
 .sd-gm-pill{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:870;font:700 15px/1 var(--sd-font,"Golos Text",system-ui,sans-serif);padding:11px 20px;border-radius:24px;border:2px solid #E39A2D;background:#fff;color:#B4650B;box-shadow:0 8px 24px -10px rgba(120,70,0,.45);cursor:pointer}
 .sd-gm-pill:hover{background:#FFF4DE}
 html.gm .page>.ex:not(.gm-show),html.gm .page>.sec,html.gm .page>.lvl,html.gm .page>.rule:not(.gm-show),html.gm .page>.pic:not(.gm-show),html.gm .page>.dc-ground,html.gm .page>.lnav,html.gm .page>.foot,html.gm .page>.ex.lx-ghost{display:none!important}

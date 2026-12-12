@@ -65,16 +65,18 @@ def run(br, lang):
     ok(f"{T} кнопки и 📍 спрятаны (преподаватель)", not vis(tp, ".mt-bar") and not vis(tp, ".mt-pg") and not vis(tp, ".mt-tag"))
     ok(f"{T} кнопки спрятаны (ученик)", not vis(sp, ".mt-bar") and not vis(sp, ".mt-tag"))
     # урок в круге: окна на плечах круга, не заходят в круг
-    rg = tp.evaluate("(()=>{const w=document.querySelector('#mt-site').contentWindow; return w.sdRing && {on:w.sdRing.on,cx:w.sdRing.cx,cy:w.sdRing.cy,R:w.sdRing.R,Rx:w.sdRing.Rx}})()")
-    ok(f"{T} в рамке урок в круге ({rg})", bool(rg and rg["on"]))
-    def inside(pg, sel, rg):
-        r = pg.evaluate(f"(()=>{{const r=document.querySelector('{sel}').getBoundingClientRect(); return [r.left,r.top,r.right,r.bottom]}})()")
-        pts = [(r[0], r[1]), (r[2], r[1]), (r[0], r[3]), (r[2], r[3])]
-        return r, any(((x - rg["cx"]) / (rg["Rx"])) ** 2 + ((y - rg["cy"]) / rg["R"]) ** 2 < 0.97 for x, y in pts)
-    tp.wait_for_timeout(1500)
-    if rg:
-        a, ina = inside(tp, ".mt-me", rg); b, inb = inside(tp, ".mt-them", rg)
-        ok(f"{T} окна вверху по бокам круга и не на тексте ({[round(x) for x in a]} / {[round(x) for x in b]})", not ina and not inb and a[0] < rg["cx"] < b[0] and a[1] < rg["cy"] - rg["R"] * .4 and b[1] < rg["cy"] - rg["R"] * .4)
+    tp.wait_for_timeout(2500)
+    for pg, who in ((tp, "преподаватель"), (sp, "ученик")):
+        rg = pg.evaluate("(()=>{const w=document.querySelector('#mt-site').contentWindow, r=w.sdRing, p=w.document.querySelector('.page').getBoundingClientRect(); return r && {on:r.on,cx:r.cx,cy:r.cy,R:r.R,Ro:r.Ro,page:[p.left,p.top,p.right,p.bottom]}})()")
+        ok(f"{T} [{who}] в рамке урок в круге", bool(rg and rg["on"]))
+        if not rg: continue
+        a = pg.evaluate("(()=>{const r=document.querySelector('.mt-me').getBoundingClientRect(); return [r.left,r.top,r.right,r.bottom]})()")
+        b = pg.evaluate("(()=>{const r=document.querySelector('.mt-them').getBoundingClientRect(); return [r.left,r.top,r.right,r.bottom]})()")
+        L, Rr = (a, b) if who == "преподаватель" else (b, a)
+        W = pg.evaluate("innerWidth")
+        ok(f"{T} [{who}] два окна рядом вверху посередине ({[round(x) for x in L]} | {[round(x) for x in Rr]})", L[2] < Rr[0] and abs(L[1] - Rr[1]) < 2 and L[1] < 20 and abs((L[0] + Rr[2]) / 2 - W / 2) < 4)
+        low = max(L[3], Rr[3])
+        ok(f"{T} [{who}] видео не закрывает круг и текст (низ окон {round(low)}, верх кольца {round(rg['cy'] - rg['Ro'])}, текст {round(rg['page'][1])})", low <= rg["cy"] - rg["Ro"] + 2 and low < rg["page"][1])
     tp.screenshot(path=f"/tmp/mr_t_{lang}.png"); sp.screenshot(path=f"/tmp/mr_s_{lang}.png")
     # щелчок по видео — кнопки появляются, потом прячутся
     tp.click(".mt-them", position={"x": 40, "y": 60}); tp.wait_for_timeout(500)
