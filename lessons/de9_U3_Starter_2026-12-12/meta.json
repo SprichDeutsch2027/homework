@@ -1,0 +1,190 @@
+{
+ "slug": "de9_U3_Starter_2026-12-12",
+ "date": "2026-12-12",
+ "date_h": "12.12.2026",
+ "id": "de9_U3",
+ "level": "Starter",
+ "title": "Monate, Jahreszeiten & Geburtstag · урок 3",
+ "stufe": "Starter",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "das Jahr",
+   "f": "die Jahre",
+   "tr": "год",
+   "ex": "Das Jahr ist neu.",
+   "ext": "Год новый.",
+   "k": "c"
+  },
+  {
+   "w": "der Monat",
+   "f": "die Monate",
+   "tr": "месяц",
+   "ex": "Der Monat ist schön.",
+   "ext": "Месяц хороший.",
+   "k": "c"
+  },
+  {
+   "w": "der Januar",
+   "tr": "январь",
+   "ex": "Im Januar ist es kalt.",
+   "ext": "В январе холодно.",
+   "k": "c"
+  },
+  {
+   "w": "der Mai",
+   "tr": "май",
+   "ex": "Im Mai ist es warm.",
+   "ext": "В мае тепло.",
+   "k": "c"
+  },
+  {
+   "w": "der Geburtstag",
+   "f": "die Geburtstage",
+   "tr": "день рождения",
+   "ex": "Heute ist mein Geburtstag.",
+   "ext": "Сегодня мой день рождения.",
+   "k": "c"
+  },
+  {
+   "w": "gratulieren",
+   "f": "er gratuliert",
+   "tr": "поздравлять",
+   "ex": "Ich gratuliere, Lena!",
+   "ext": "Поздравляю, Лена!",
+   "k": "c"
+  },
+  {
+   "w": "der Frühling",
+   "tr": "весна",
+   "ex": "Im Frühling bin ich müde.",
+   "ext": "Весной я устаю.",
+   "k": "c"
+  },
+  {
+   "w": "der Sommer",
+   "tr": "лето",
+   "ex": "Im Sommer arbeite ich.",
+   "ext": "Летом я работаю.",
+   "k": "c"
+  },
+  {
+   "w": "der Herbst",
+   "tr": "осень",
+   "ex": "Der Herbst ist schön.",
+   "ext": "Осень красивая.",
+   "k": "c"
+  },
+  {
+   "w": "der Winter",
+   "tr": "зима",
+   "ex": "Im Winter trinke ich Tee.",
+   "ext": "Зимой я пью чай.",
+   "k": "c"
+  },
+  {
+   "w": "der Juli",
+   "tr": "июль",
+   "ex": "Im Juli ist es warm.",
+   "ext": "В июле тепло.",
+   "k": "s"
+  },
+  {
+   "w": "der Februar",
+   "tr": "февраль",
+   "ex": "Der Februar ist kalt.",
+   "ext": "Февраль холодный.",
+   "k": "s"
+  },
+  {
+   "w": "der Oktober",
+   "tr": "октябрь",
+   "ex": "Im Oktober ist es kalt.",
+   "ext": "В октябре холодно.",
+   "k": "s"
+  },
+  {
+   "w": "der Feiertag",
+   "f": "die Feiertage",
+   "tr": "праздничный (выходной) день",
+   "ex": "Heute ist ein Feiertag.",
+   "ext": "Сегодня праздник.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "das Jahr",
+   "uk": "рік",
+   "ru": "год"
+  },
+  {
+   "w": "der Monat",
+   "uk": "місяць",
+   "ru": "месяц"
+  },
+  {
+   "w": "der Januar",
+   "uk": "січень",
+   "ru": "январь"
+  },
+  {
+   "w": "der Mai",
+   "uk": "травень",
+   "ru": "май"
+  },
+  {
+   "w": "der Geburtstag",
+   "uk": "день народження",
+   "ru": "день рождения"
+  },
+  {
+   "w": "gratulieren",
+   "uk": "вітати",
+   "ru": "поздравлять"
+  },
+  {
+   "w": "der Frühling",
+   "uk": "весна",
+   "ru": "весна"
+  },
+  {
+   "w": "der Sommer",
+   "uk": "літо",
+   "ru": "лето"
+  },
+  {
+   "w": "der Herbst",
+   "uk": "осінь",
+   "ru": "осень"
+  },
+  {
+   "w": "der Winter",
+   "uk": "зима",
+   "ru": "зима"
+  },
+  {
+   "w": "der Juli",
+   "uk": "липень",
+   "ru": "июль"
+  },
+  {
+   "w": "der Februar",
+   "uk": "лютий",
+   "ru": "февраль"
+  },
+  {
+   "w": "der Oktober",
+   "uk": "жовтень",
+   "ru": "октябрь"
+  },
+  {
+   "w": "der Feiertag",
+   "uk": "святковий день",
+   "ru": "праздничный день"
+  }
+ ]
+}
