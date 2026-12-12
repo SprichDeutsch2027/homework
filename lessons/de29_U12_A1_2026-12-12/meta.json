@@ -9,7 +9,7 @@
  "lang": "ru",
  "part1": true,
  "check": true,
- "nparts": 2,
+ "nparts": 3,
  "words2": [
   {
    "w": "die Verwandten",
@@ -311,5 +311,6 @@
    "k": "s"
   }
  ],
- "part2": true
+ "part2": true,
+ "part3": true
 }
