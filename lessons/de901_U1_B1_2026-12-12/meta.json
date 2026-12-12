@@ -1,0 +1,303 @@
+{
+ "slug": "de901_U1_B1_2026-12-12",
+ "date": "2026-12-12",
+ "date_h": "12.12.2026",
+ "id": "de901_U1",
+ "level": "B1",
+ "title": "Interview 1 · Kurzvorstellung: Profil, Weiterbildung, Motivation",
+ "stufe": "Interview 1/8 · B1→B2",
+ "lang": "uk",
+ "part1": true,
+ "words": [
+  {
+   "w": "die Mathematikerin",
+   "f": "die Mathematikerinnen",
+   "tr": "математикиня",
+   "ex": "Ich bin Mathematikerin.",
+   "ext": "Я математикиня.",
+   "k": "c"
+  },
+  {
+   "w": "der Hochschulabschluss",
+   "f": "die Hochschulabschlüsse",
+   "tr": "диплом про вищу освіту",
+   "ex": "Sie hat einen Hochschulabschluss.",
+   "ext": "У неї є вища освіта.",
+   "k": "c"
+  },
+  {
+   "w": "die Berufserfahrung (nur Singular)",
+   "tr": "професійний досвід",
+   "ex": "Ich habe viel Berufserfahrung.",
+   "ext": "У мене багато професійного досвіду.",
+   "k": "c"
+  },
+  {
+   "w": "die Weiterbildung",
+   "f": "die Weiterbildungen",
+   "tr": "підвищення кваліфікації, курс перепідготовки",
+   "ex": "Ich mache eine Weiterbildung.",
+   "ext": "Я проходжу курс перепідготовки.",
+   "k": "c"
+  },
+  {
+   "w": "die Kenntnisse (Pl.)",
+   "tr": "знання",
+   "ex": "Meine Kenntnisse in Excel sind gut.",
+   "ext": "Мої знання Excel добрі.",
+   "k": "c"
+  },
+  {
+   "w": "die Fähigkeit",
+   "f": "die Fähigkeiten",
+   "tr": "здібність, уміння",
+   "ex": "Das ist eine wichtige Fähigkeit.",
+   "ext": "Це важливе вміння.",
+   "k": "c"
+  },
+  {
+   "w": "die Stelle",
+   "f": "die Stellen",
+   "tr": "посада, робоче місце",
+   "ex": "Ich suche eine neue Stelle.",
+   "ext": "Я шукаю нову роботу.",
+   "k": "c"
+  },
+  {
+   "w": "die Stellenausschreibung",
+   "f": "die Stellenausschreibungen",
+   "tr": "оголошення про вакансію",
+   "ex": "Die Stellenausschreibung ist neu.",
+   "ext": "Оголошення про вакансію нове.",
+   "k": "c"
+  },
+  {
+   "w": "die Branchenkenntnisse (Pl.)",
+   "tr": "знання галузі",
+   "ex": "Sie hat gute Branchenkenntnisse.",
+   "ext": "Вона добре знає галузь.",
+   "k": "c"
+  },
+  {
+   "w": "das analytische Denken",
+   "tr": "аналітичне мислення",
+   "ex": "Analytisches Denken ist hier wichtig.",
+   "ext": "Аналітичне мислення тут важливе.",
+   "k": "c"
+  },
+  {
+   "w": "die Geschäftsanalyse",
+   "f": "die Geschäftsanalysen",
+   "tr": "бізнес-аналіз",
+   "ex": "Die Geschäftsanalyse dauert eine Woche.",
+   "ext": "Бізнес-аналіз триває тиждень.",
+   "k": "c"
+  },
+  {
+   "w": "verbinden + Akk. mit + Dat. (hat verbunden)",
+   "tr": "поєднувати",
+   "ex": "Ich verbinde Mathematik mit Python.",
+   "ext": "Я поєдную математику з Python.",
+   "k": "c"
+  },
+  {
+   "w": "langjährig",
+   "tr": "багаторічний",
+   "ex": "Sie hat langjährige Erfahrung.",
+   "ext": "У неї багаторічний досвід.",
+   "k": "c"
+  },
+  {
+   "w": "die Technologie",
+   "f": "die Technologien",
+   "tr": "технологія",
+   "ex": "Das ist eine neue Technologie.",
+   "ext": "Це нова технологія.",
+   "k": "c"
+  },
+  {
+   "w": "modern",
+   "tr": "сучасний",
+   "ex": "Das Büro ist sehr modern.",
+   "ext": "Офіс дуже сучасний.",
+   "k": "c"
+  },
+  {
+   "w": "einbringen (hat eingebracht)",
+   "tr": "вносити (свої знання, ідеї)",
+   "ex": "Ich möchte meine Erfahrung einbringen.",
+   "ext": "Я хочу застосувати свій досвід.",
+   "k": "s"
+  },
+  {
+   "w": "aufmerksam werden auf + Akk. (ist aufmerksam geworden)",
+   "tr": "звернути увагу на",
+   "ex": "Ich bin auf die Stelle aufmerksam geworden.",
+   "ext": "Я звернула увагу на цю вакансію.",
+   "k": "s"
+  },
+  {
+   "w": "ansprechen (hat angesprochen)",
+   "tr": "подобатися, приваблювати (кого)",
+   "ex": "Die Stelle hat mich angesprochen.",
+   "ext": "Ця вакансія мене зацікавила.",
+   "k": "s"
+  },
+  {
+   "w": "neu erworben",
+   "tr": "нещодавно набутий",
+   "ex": "Ich nutze meine neu erworbenen Kenntnisse.",
+   "ext": "Я використовую нещодавно набуті знання.",
+   "k": "s"
+  },
+  {
+   "w": "das Head Office",
+   "f": "die Head Offices",
+   "tr": "головний офіс",
+   "ex": "Ich habe im Head Office gearbeitet.",
+   "ext": "Я працювала в головному офісі.",
+   "k": "s"
+  },
+  {
+   "w": "das Merkmal",
+   "f": "die Merkmale",
+   "tr": "ознака, особливість",
+   "ex": "Das ist ein wichtiges Merkmal.",
+   "ext": "Це важлива ознака.",
+   "k": "s"
+  },
+  {
+   "w": "aktuell",
+   "tr": "зараз, на цей час",
+   "ex": "Aktuell lerne ich SQL.",
+   "ext": "Зараз я вчу SQL.",
+   "k": "s"
+  },
+  {
+   "w": "die Suche (nur Singular)",
+   "tr": "пошук",
+   "ex": "Die Suche dauert lange.",
+   "ext": "Пошук триває довго.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "die Mathematikerin",
+   "uk": "математикиня",
+   "ru": "математик (о женщине)"
+  },
+  {
+   "w": "der Hochschulabschluss",
+   "uk": "вища освіта, диплом",
+   "ru": "высшее образование, диплом"
+  },
+  {
+   "w": "die Berufserfahrung",
+   "uk": "професійний досвід",
+   "ru": "профессиональный опыт"
+  },
+  {
+   "w": "die Weiterbildung",
+   "uk": "підвищення кваліфікації",
+   "ru": "повышение квалификации"
+  },
+  {
+   "w": "die Kenntnisse",
+   "uk": "знання",
+   "ru": "знания"
+  },
+  {
+   "w": "die Fähigkeit",
+   "uk": "уміння, здібність",
+   "ru": "умение, способность"
+  },
+  {
+   "w": "die Stelle",
+   "uk": "посада, робоче місце",
+   "ru": "должность, рабочее место"
+  },
+  {
+   "w": "die Stellenausschreibung",
+   "uk": "оголошення про вакансію",
+   "ru": "объявление о вакансии"
+  },
+  {
+   "w": "die Branchenkenntnisse",
+   "uk": "знання галузі",
+   "ru": "знание отрасли"
+  },
+  {
+   "w": "das analytische Denken",
+   "uk": "аналітичне мислення",
+   "ru": "аналитическое мышление"
+  },
+  {
+   "w": "die Geschäftsanalyse",
+   "uk": "бізнес-аналіз",
+   "ru": "бизнес-анализ"
+  },
+  {
+   "w": "verbinden",
+   "uk": "поєднувати",
+   "ru": "соединять, сочетать"
+  },
+  {
+   "w": "langjährig",
+   "uk": "багаторічний",
+   "ru": "многолетний"
+  },
+  {
+   "w": "die Technologie",
+   "uk": "технологія",
+   "ru": "технология"
+  },
+  {
+   "w": "modern",
+   "uk": "сучасний",
+   "ru": "современный"
+  },
+  {
+   "w": "einbringen",
+   "uk": "вносити, застосовувати (знання)",
+   "ru": "вносить, применять (знания)"
+  },
+  {
+   "w": "aufmerksam werden auf",
+   "uk": "звернути увагу на",
+   "ru": "обратить внимание на"
+  },
+  {
+   "w": "ansprechen",
+   "uk": "приваблювати, подобатися",
+   "ru": "привлекать, нравиться"
+  },
+  {
+   "w": "neu erworben",
+   "uk": "нещодавно набутий",
+   "ru": "недавно приобретённый"
+  },
+  {
+   "w": "das Head Office",
+   "uk": "головний офіс",
+   "ru": "головной офис"
+  },
+  {
+   "w": "das Merkmal",
+   "uk": "ознака, особливість",
+   "ru": "признак, особенность"
+  },
+  {
+   "w": "aktuell",
+   "uk": "зараз, актуально",
+   "ru": "сейчас, актуально"
+  },
+  {
+   "w": "die Suche",
+   "uk": "пошук",
+   "ru": "поиск"
+  }
+ ]
+}
