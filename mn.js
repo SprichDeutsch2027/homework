@@ -307,7 +307,7 @@
     shift(); bdRender();
     if (!active()) { layer.innerHTML = ""; R.classList.remove("sd-mn-wide"); if (popP) popRefresh(); return }
     const p = PG(), r = p.getBoundingClientRect(), W = R.clientWidth;
-    wide = W - r.right >= 230; R.classList.toggle("sd-mn-wide", wide);
+    wide = W - r.right >= 230 && !RING(); R.classList.toggle("sd-mn-wide", wide);          // ⭕ в круге — значками 📌 у строк
     const g = groups(); let h = "";
     if (wide) {
       g.forEach((L_, el) => { const k = anchorKey(el); h += `<div class="smn-g" data-k="${esc(k)}">${L_.map(card).join("")}${draft && !draft.id && draftEl() === el ? edBox("", ROLE) : ""}</div>` });
@@ -406,8 +406,33 @@
     if (!BD.drag) bWrap.innerHTML = its.map(it => wbHtml(it)).join("") + gh.map(g => wbHtml(g, true)).join("");
     bdEd(); bdPos();
   }
+  /* ⭕ 12.12: упражнение в круге (play.js, window.sdRing) — язычки у правого края круга; новая дошечка — сбоку от круга (где свободнее);
+     сохранённые дошечки и ✨ AI ложатся аккуратно вокруг круга — по его дуге справа и слева (место a.x/a.y не меняется: в листе они там же, где были) */
+  function RING() { const r = window.sdRing; return r && r.on && r.card && r.card.isConnected ? r : null }
+  const ringX = (rg, y) => { const k = (y - rg.cy) / rg.R; return Math.abs(k) >= 1 ? 0 : (rg.Rx || rg.R) * Math.sqrt(1 - k * k) };
+  function ringSide(rg) { const W = R.clientWidth, Rx = rg.Rx || rg.R; return { w: Math.round(Math.max(170, Math.min(250, W / 2 - Rx - 34))), r: rg.cx + Rx + 18, l: rg.cx - Rx - 18 } }
+  function ringPos(rg) {
+    const W = R.clientWidth, H = innerHeight, sd = ringSide(rg), o = bdL.getBoundingClientRect(), top0 = Math.max(rg.cy - rg.R * .5, 200), bot = H - 70;
+    const hb = bTab.offsetHeight || 90, two = !aTab.hidden, tx = Math.min(W - (bTab.offsetWidth || 30) - 4, rg.cx + ringX(rg, rg.cy) + 6), ty = rg.cy - (hb + (two ? (aTab.offsetHeight || 60) + 8 : 0)) / 2;
+    bTab.style.opacity = ""; aTab.style.opacity = ""; Object.assign(bTab.style, { left: tx + "px", top: ty + "px" }); bTab.classList.remove("edge");
+    if (two) Object.assign(aTab.style, { left: tx + "px", top: (ty + hb + 8) + "px" });
+    const its = [...bWrap.querySelectorAll(".smn-wb")].filter(b => !b.classList.contains("drag")).map(b => { const id = b.dataset.id, gh = b.classList.contains("ghost"),
+      it = gh ? BD.gh.get(id) : bview().find(x => x.id === id), el = it && resolve(it.a); return { b, it, gh, mine: el === rg.card } });
+    its.forEach(x => { x.b.hidden = !x.mine; if (x.mine) x.b.style.width = sd.w + "px" });
+    const on = its.filter(x => x.mine && !x.gh).sort((a, b) => (a.it.at || 0) - (b.it.at || 0)), col = { r: top0, l: top0 };
+    let n = 0; const place = (b, side) => { const h = b.offsetHeight || 80; let y = col[side]; if (y + h > bot && col[side === "r" ? "l" : "r"] + h <= bot) { side = side === "r" ? "l" : "r"; y = col[side] }
+      const yy = Math.abs(y - rg.cy) < Math.abs(y + h - rg.cy) ? y : y + h, ext = Math.max(ringX(rg, y), ringX(rg, y + h), ringX(rg, yy));
+      let x = side === "r" ? rg.cx + ext + 54 : rg.cx - ext - 22 - sd.w;          // справа — за язычками «Доска» и «AI» x = Math.max(6, Math.min(W - sd.w - 6, x));
+      Object.assign(b.style, { left: (x - o.left) + "px", top: (y - o.top) + "px" }); col[side] = y + h + 12; return side };
+    on.forEach(x => { place(x.b, n++ % 2 ? "l" : "r") });
+    /* новая / изменяемая дошечка и «живая» чужая — сбоку от круга, посередине; сторона — где меньше дошечек */
+    const fr = col.r <= col.l ? "r" : "l", fx = fr === "r" ? Math.min(W - sd.w - 6, rg.cx + ringX(rg, rg.cy - 60) + 54) : Math.max(6, rg.cx - ringX(rg, rg.cy - 60) - 30 - sd.w), fy = rg.cy - 90;
+    its.filter(x => x.mine && x.gh).forEach((x, i) => Object.assign(x.b.style, { left: (fx - o.left) + "px", top: (fy + 20 + i * 30 - o.top) + "px" }));
+    if (BD.el && BD.ed && !BD.el.classList.contains("drag")) Object.assign(BD.el.style, { left: (fx - o.left) + "px", top: (fy - o.top) + "px", width: Math.max(sd.w, 220) + "px" });
+  }
+  document.addEventListener("gm:ring", () => { try { render() } catch (e) { bdPos() } });
   function bdPos() {
-    if (bdL.hidden) return; const W = R.clientWidth;
+    if (bdL.hidden) return; const W = R.clientWidth; { const rg = RING(); if (rg) { bTab.classList.toggle("off", !!BD.ed); aTab.classList.toggle("off", !!BD.ed); return ringPos(rg) } }
     /* язичок: біля правого краю вправи, посередині її видимої частини */
     const ex = curEx(); bTab.classList.toggle("off", !!BD.ed); aTab.classList.toggle("off", !!BD.ed);
     if (ex) { const er = ex.getBoundingClientRect(), pr = PG().getBoundingClientRect(), top = Math.max(er.top, 64), bot = Math.min(er.bottom, innerHeight - 10);
@@ -528,7 +553,7 @@
     try { b.setPointerCapture(e.pointerId) } catch (x) { }
   });
   bWrap.addEventListener("pointermove", e => {
-    const D = BD.drag; if (!D || e.pointerId !== D.pid) return;
+    const D = BD.drag; if (!D || e.pointerId !== D.pid) return; if (RING()) return;              // в круге дошечки лежат по дуге сами
     if (!D.moved && Math.hypot(e.clientX - D.x0, e.clientY - D.y0) < 5) return; D.moved = true; D.el.classList.add("drag");
     const o = bdL.getBoundingClientRect(); D.el.style.left = (e.clientX - D.dx - o.left) + "px"; D.el.style.top = (e.clientY - D.dy - o.top) + "px";
   });

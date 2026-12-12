@@ -317,12 +317,20 @@ table.loto tr.ia-row td{background:#FFE6A8;box-shadow:inset 0 0 0 2px #D99A00}
     if (gi >= 0 && S) { S.g = S.g || {}; var v = txt(a); if (v) S.g[gi] = v; else delete S.g[gi] }
     PEND[ei] = 1; return true;
   }
-  function after(list) { list.forEach(function (ei) { SNAP[ei] = flat(ST[ei]); if (!keepFocus(EXL[ei], ei)) rebuild(ei) }); if (list.length) save() }
+  // 12.12: пропуски (g, b) и выбор (p) собеседника — на месте, без перестройки упражнения (иначе у второго текст «мигал» на каждую букву)
+  function soft(ex, k) {
+    if (!ex || !k) return false; var ks = Object.keys(k);
+    if (!ks.length || !ks.every(function (x) { return (x === "g" || x === "b") ? !!ex._iaSoftG : x === "p" ? !!(ex._iaSoftP && ex._iaSoftP.length) : false })) return false;
+    try { if (k.g || k.b) ex._iaSoftG(); if (k.p) ex._iaSoftP.forEach(function (f) { f() }) } catch (e) { return false }
+    return true;
+  }
+  function after(list, keys) { list.forEach(function (ei) { SNAP[ei] = flat(ST[ei]); if (soft(EXL[ei], keys && keys[ei])) return; if (!keepFocus(EXL[ei], ei)) rebuild(ei) }); if (list.length) save() }
+  function tops(a, b) { var o = {}; Object.keys(a).concat(Object.keys(b)).forEach(function (q) { if (a[q] !== b[q]) o[q.split(".")[0]] = 1 }); return o }
   function patch(x) {
-    if (!READY || !isObj(x)) return 0; var ch = [];
+    if (!READY || !isObj(x)) return 0; var ch = [], KS = {};
     emit();                           // сначала отдать своё ещё не отправленное — иначе оно растворится в снимке
     Object.keys(x).forEach(function (ei) {
-      var ex = EXL[ei], p = x[ei]; if (!ex || !isObj(p)) return; var S = ST[ei] = ST[ei] || {}, did = false;
+      var ex = EXL[ei], p = x[ei]; if (!ex || !isObj(p)) return; var S = ST[ei] = ST[ei] || {}, did = false, was = flat(S);
       (Array.isArray(p.d) ? p.d : []).slice(0, 400).forEach(function (q) { var ks = String(q).split("."), o = S;
         for (var i = 0; i < ks.length - 1 && isObj(o); i++) o = okKey(ks[i]) ? o[ks[i]] : null;
         if (isObj(o) && okKey(ks[ks.length - 1]) && o.hasOwnProperty(ks[ks.length - 1])) { delete o[ks[ks.length - 1]]; did = true } });
@@ -330,16 +338,17 @@ table.loto tr.ia-row td{background:#FFE6A8;box-shadow:inset 0 0 0 2px #D99A00}
         if (ks.length > 4 || !ks.every(okKey)) return;
         for (var i = 0; i < ks.length - 1; i++) { if (!isObj(o[ks[i]])) o[ks[i]] = {}; o = o[ks[i]] }
         o[ks[ks.length - 1]] = Array.isArray(e[1]) ? e[1].slice() : e[1]; did = true });
-      if (did) ch.push(+ei);
+      if (did) { ch.push(+ei); KS[+ei] = tops(was, flat(S)) }
     });
-    after(ch); return ch.length;
+    after(ch, KS); return ch.length;
   }
   function setAll(all) {
     if (!READY || !isObj(all)) return 0; var ch = [];
     emit();                           // сначала отдать своё ещё не отправленное — иначе оно растворится в снимке
-    EXL.forEach(function (ex, ei) { if (!ex) return; var S = ST[ei] = ST[ei] || {}, was = JSON.stringify(flat(S));
-      sync(S, isObj(all[ei]) ? all[ei] : {}); if (JSON.stringify(flat(S)) !== was) ch.push(ei) });
-    after(ch); return ch.length;
+    var KS = {};
+    EXL.forEach(function (ex, ei) { if (!ex) return; var S = ST[ei] = ST[ei] || {}, w0 = flat(S), was = JSON.stringify(w0);
+      sync(S, isObj(all[ei]) ? all[ei] : {}); var w1 = flat(S); if (JSON.stringify(w1) !== was) { ch.push(ei); KS[ei] = tops(w0, w1) } });
+    after(ch, KS); return ch.length;
   }
   document.addEventListener("focusout", function () { setTimeout(function () { Object.keys(PEND).forEach(function (ei) {
     var ex = EXL[ei], a = document.activeElement; if (ex && a && ex.contains(a) && a.isContentEditable) return; delete PEND[ei]; if (ex) rebuild(+ei) }) }, 0) });
@@ -524,7 +533,7 @@ table.loto tr.ia-row td{background:#FFE6A8;box-shadow:inset 0 0 0 2px #D99A00}
           b.onclick = function () { if (S.p[id] === j) delete S.p[id]; else S.p[id] = j; paint() } });
         w.appendChild(document.createTextNode("]"));
         function paint() { var on = S.p[id]; each(w.querySelectorAll(".ia-opt"), function (b, j) { b.classList.toggle("on", on === j) }); w.classList.toggle("ia-done", on !== undefined); save() }
-        frag.appendChild(w); paint(); found = true;
+        frag.appendChild(w); paint(); found = true; (ex._iaSoftP = ex._iaSoftP || []).push(paint);
       }
       if (last) { frag.appendChild(document.createTextNode(s.slice(last))); t.parentNode.replaceChild(frag, t) }
     });
@@ -566,6 +575,7 @@ table.loto tr.ia-row td{background:#FFE6A8;box-shadow:inset 0 0 0 2px #D99A00}
         drop: function (t) { var g = t.closest && t.closest(".ia-w"), gi = gs.indexOf(g); if (gi >= 0) place(k, gi); else if (t.closest && t.closest(".ia-bank") === bankBox) unplace(k) } });
     });
     gs.forEach(function (g, gi) { paintG(gi) }); paintChips();
+    ex._iaSoftG = function () { gs.forEach(function (g, gi) { if (document.activeElement !== g) { var v = S.g[gi] || ""; if (txt(g) !== v) g.textContent = v } paintG(gi) }); paintChips() };
     return true;
   }
 
@@ -596,7 +606,7 @@ table.loto tr.ia-row td{background:#FFE6A8;box-shadow:inset 0 0 0 2px #D99A00}
   // исходная разметка снимается сразу, пока страница читается, — до скриптов сайта (defer), которые потом добавляют рамки и стикеры
   each(document.querySelectorAll(".page .ex"), function (ex) { if (!ex._iaPre) { ex._iaPre = pristine(ex); ex._iaOwn = own(ex) } });
   function setup(ex, ei) {
-    var S = ST[ei] = ST[ei] || {};
+    var S = ST[ei] = ST[ei] || {}; ex._iaSoftP = []; ex._iaSoftG = null;
     var any = assembly(ex, S); any = match(ex, S) || any; any = slots(ex, S) || any; any = loto(ex, S) || any; any = choices(ex, S) || any; any = gaps(ex, S) || any;
     if (any) addReset(ex, ei);
   }
@@ -611,4 +621,4 @@ table.loto tr.ia-row td{background:#FFE6A8;box-shadow:inset 0 0 0 2px #D99A00}
   document.addEventListener("dragstart", function (e) { var t = e.target; if (t && t.nodeType !== 1) t = t.parentElement;
     if (t && t.closest && t.closest(".page .ex")) e.preventDefault() }, true);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
-})();</script><!--/ia-layer--><script src="../../site.js?v=49" defer></script></body></html>
+})();</script><!--/ia-layer--><script src="../../site.js?v=54" defer></script></body></html>

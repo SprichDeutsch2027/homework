@@ -1,4 +1,4 @@
-# ⏱ Часы урока мелом в Sprich Meet (07.12): преподаватель (ноутбук) и ученик (телефон), два контекста Chrome с фейковой камерой.
+# ⏱ Часы урока в Sprich Meet (07.12; с 12.12 — будильник мелками в углу видео преподавателя, проверки обновлены): преподаватель (ноутбук) и ученик (телефон), два контекста Chrome с фейковой камерой.
 # Стенд — как meet_signal_test.py: сайт через page.route, имитация Code.gs (комната с длительностью m), свой сервер server.js на 127.0.0.1:9001.
 # Нужен `npm i peer@1` в /tmp/ref (общий сервер на 9002). Запуск: python3 tools/signal/test/meet_clock_test.py <хранилище>  (SHOT=1 — снимки /tmp/clk_*.png)
 import json, os, subprocess, sys, time, urllib.parse
@@ -59,9 +59,9 @@ def both_live(tp, sp, ms=40000):
 clk = lambda pg: pg.evaluate("window.sdMeetClock.get()")
 sec = lambda pg: (clk(pg) or {}).get("ms", 0) / 1000
 cls = lambda pg: pg.evaluate("(document.querySelector('.mt-clk') || {}).className || ''")
-digits = lambda pg: pg.evaluate("""(() => { const D = ["abcdef","bc","abdeg","abcdg","bcfg","acdfg","acdefg","abc","abcdefg","abcdfg"];
-  return [...document.querySelectorAll('.mt-clk .dg')].map(g => { const on = [...g.querySelectorAll('.sg.on')].map(s => s.dataset.s).sort().join('');
-    const i = D.findIndex(x => [...x].sort().join('') === on); return i < 0 ? '?' : String(i) }).join('') })()""")
+def digits(pg):                                   # 12.12: время — из aria-label будильника «м:сс · …» → «ММСС»
+    a = pg.evaluate("(document.querySelector('.mt-clk') || {}).getAttribute ? document.querySelector('.mt-clk').getAttribute('aria-label') : ''") or ""
+    m = a.split(" ")[0].split(":"); return (m[0].zfill(2) + m[1]) if len(m) == 2 else "?"
 
 def run(browser, lang):
     T = f"[{lang}]"; print("—", T, flush=True); KEY.clear(); LIVE.clear()
@@ -69,14 +69,14 @@ def run(browser, lang):
     tc, sc = mk(browser, False, lang, nick="teach"), mk(browser, True, lang)
     tp, sp = page(tc, te), page(sc, se)
     enter(tp); tp.wait_for_timeout(1500)
-    ok(f"{T} часы под видео у преподавателя ещё до ученика, на паузе", tp.locator(".mt-dock .mt-rem + .mt-clk").count() == 1 and "on" not in cls(tp).split())
+    ok(f"{T} часы под видео у преподавателя ещё до ученика, на паузе", tp.locator(".mt-dock .mt-me > .mt-clk").count() == 1 and "on" not in cls(tp).split())
     ok(f"{T} без ученика время не идёт", sec(tp) == 0)
     enter(sp); ok(f"{T} связь", both_live(tp, sp))
     tp.wait_for_timeout(6000)
     a, b = sec(tp), sec(sp)
     ok(f"{T} идёт у обоих ({a:.1f} / {b:.1f} с)", 3.5 < a < 9 and 2.5 < b < 9 and abs(a - b) < 2.5)
     ok(f"{T} один урок (id) у обоих", clk(tp)["id"] and clk(tp)["id"] == clk(sp)["id"])
-    ok(f"{T} цифры на экране = время ({digits(tp)})", digits(tp)[:2] == "00" and len(digits(tp)) == 4 and int(digits(tp)[2:]) in range(int(sec(tp)) - 1, int(sec(tp)) + 2))
+    ok(f"{T} время на часах = время урока ({digits(tp)})", digits(tp)[:2] == "00" and len(digits(tp)) == 4 and int(digits(tp)[2:]) in range(int(sec(tp)) - 1, int(sec(tp)) + 2))
     ok(f"{T} не красные в начале урока", "red" not in cls(tp).split() and "red" not in cls(sp).split())
     tip = tp.get_attribute(".mt-clk", "title") + sp.get_attribute(".mt-clk", "title")
     bad = "ыэёъ" if lang == "uk" else "іїєґ"
@@ -102,9 +102,8 @@ def run(browser, lang):
         tp.reload(); tp.wait_for_selector(".mt-big", timeout=15000); tp.click(".mt-big"); both_live(tp, sp, 60000)
     jump(54 * 60000 + 57000); tp.wait_for_timeout(9000)
     ok(f"{T} за 5 минут до конца — минуты красные у обоих ({digits(tp)} / {digits(sp)})", "red" in cls(tp).split() and "red" in cls(sp).split() and digits(sp).startswith("55"))
-    red_px = tp.evaluate("getComputedStyle(document.querySelector('.mt-clk .dg.mm path')).stroke")
-    sec_px = tp.evaluate("getComputedStyle(document.querySelector('.mt-clk .dg.ss path')).stroke")
-    ok(f"{T} красные именно минуты ({red_px}), секунды белые ({sec_px})", red_px != sec_px and "255, 107, 107" in red_px)
+    red_px = tp.evaluate("getComputedStyle(document.querySelector('.mt-clk .sec0')).fill")
+    ok(f"{T} сектор оставшихся минут красный ({red_px})", "255, 194, 194" in red_px)
     if SHOT: tp.screenshot(path=f"/tmp/clk_red_t_{lang}.png"); sp.screenshot(path=f"/tmp/clk_red_s_{lang}.png")
 
     # 59:56 → салют у обоих
@@ -134,11 +133,10 @@ def phone_layout(browser):
     tp, sp = page(tc, te), page(sc, se)
     enter(tp); tp.wait_for_timeout(1500); enter(sp); both_live(tp, sp); sp.wait_for_timeout(3000)
     r = sp.evaluate("(() => { const r = document.querySelector('.mt-clk').getBoundingClientRect(); return [r.left, r.right, r.width, innerWidth] })()")
-    ok(f"{T} часы помещаются на экране ({[round(x) for x in r]})", r[0] >= 0 and r[1] <= r[3] and r[2] > 60)
+    ok(f"{T} часы помещаются на экране ({[round(x) for x in r]})", r[0] >= 0 and r[1] <= r[3] and r[2] > 40)
     if SHOT: sp.screenshot(path="/tmp/clk_phone_split.png")
     sp.evaluate("document.querySelector('.mt-bar [data-a=\"mini\"]').click()"); sp.wait_for_timeout(800)
-    w = sp.evaluate("document.querySelector('.mt-clk').getBoundingClientRect().width")
-    ok(f"{T} в кружке часы маленькие ({w:.0f} px)", 30 < w <= 80)
+    ok(f"{T} в кружке часов нет", not sp.evaluate("(() => { const e = document.querySelector('.mt-clk'); return !!e && e.getBoundingClientRect().width > 0 })()"))
     if SHOT: sp.screenshot(path="/tmp/clk_phone_mini.png")
     ok(f"{T} без ошибок JS", not te and not se)
     tc.close(); sc.close()

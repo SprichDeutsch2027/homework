@@ -239,7 +239,7 @@
       lpart: ["Работай на странице урока — наверху все разделы сайта, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=41"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=42"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
     l.onload = () => { fitBar(); crBar() }; document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -1659,12 +1659,21 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(lkFrames);
     document.querySelectorAll(".page img").forEach(im => { if (!im.complete) im.addEventListener("load", () => { clearTimeout(lkT); lkT = setTimeout(lkFrames, 220) }, { once: true }) });
   }
-  function lkFrames() {
+  function lkFrames() {             // 12.12: рамка не пересоздаётся, пока в упражнении пишут — иначе текст «мигал» при каждой букве
     document.querySelectorAll(".page>.ex:not(.lx-float),.page .reading").forEach((e, i) => {
-      e.querySelectorAll(":scope>.lk-fr").forEach(x => x.remove());
-      const W = e.offsetWidth, H = e.offsetHeight; if (!W || !H) return;
+      const fr = e.querySelectorAll(":scope>.lk-fr"), W = e.offsetWidth, H = e.offsetHeight; if (!W || !H) return;
+      fr.forEach((x, k) => { if (k) x.remove() }); const old = fr[0], b = e._lkB;
+      const setSz = sv => { sv.setAttribute("width", W + 12); sv.setAttribute("height", H + 12); sv.style.width = W + 12 + "px"; sv.style.height = H + 12 + "px" };
+      if (old && b && Math.abs(W - b[0]) < 1.5 && Math.abs(H - b[1]) < 1.5 && Math.abs(old.clientWidth - W - 12) < 1.5) return;   // размер тот же — ничего не трогаем
+      if (old && b && Math.abs(W - b[0]) < 90 && Math.abs(H - b[1]) < 90) {        // чуть выросло (ответ, перенос строки) — та же линия, растянута
+        old.setAttribute("preserveAspectRatio", "none"); const ph = old.querySelector("path"); if (ph) ph.setAttribute("vector-effect", "non-scaling-stroke"); setSz(old); return }
       const rd = e.classList.contains("reading"); crS = 17 + i * 13;
-      e.insertAdjacentHTML("afterbegin", crSvg(W + 12, H + 12, `<path d="${crLoop(6, 6, W, H, rd ? 8 : 24, { a: rd ? .9 : 1.4, ov: .07, grow: 3, st: crR() })}" fill="none" stroke="${rd ? "#B9A37A" : KID[i % 6]}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" opacity="${rd ? .75 : .62}" filter="url(#sd-cr)"/>`, "lk-fr"));
+      const html = crSvg(W + 12, H + 12, `<path d="${crLoop(6, 6, W, H, rd ? 8 : 24, { a: rd ? .9 : 1.4, ov: .07, grow: 3, st: crR() })}" fill="none" stroke="${rd ? "#B9A37A" : KID[i % 6]}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" opacity="${rd ? .75 : .62}" filter="url(#sd-cr)"/>`, "lk-fr");
+      e._lkB = [W, H];
+      if (!old) { e.insertAdjacentHTML("afterbegin", html); return }
+      const tp = document.createElement("template"); tp.innerHTML = html; const nv = tp.content.firstElementChild;     // на месте: без удаления узла
+      old.removeAttribute("preserveAspectRatio"); old.setAttribute("viewBox", nv.getAttribute("viewBox")); setSz(old);
+      const p0 = old.querySelector("path"), p1 = nv.querySelector("path"); if (p0 && p1) { p0.removeAttribute("vector-effect"); [...p1.attributes].forEach(a => p0.setAttribute(a.name, a.value)) } else old.replaceWith(nv);
     });
   }
   /* ---- ⭐ Баллы и рейтинг (3.12) ----
@@ -1795,12 +1804,58 @@
       h.insertAdjacentHTML("beforeend", `<button type="button" class="lx-key" title="${t.keyT}" aria-haspopup="dialog">${lxUnlocked() ? "🔑" : "🔒"} ${t.key}</button>`);
       h.querySelector(".lx-key").onclick = e => { if (!accGet()) return accOpen("login", t.keyNeed); lxKeys(ex, e.currentTarget) };
     });
+    try { pkInit() } catch (e) { }
     try { document.dispatchEvent(new CustomEvent("lx:ready")) } catch (e) { }       // 12.12: 🎤 ответ голосом (play.js) берёт ключи отсюда
   }
   /* 12.12: ключи урока для 🎤 «Ответить голосом» (play.js, HANDOFF §72) — правило то же, что у «🔑 Ключ»: ответ и пояснение — после сданной домашки
      (или преподавателю), до неё — только ✓ / ✗ */
   window.siteLX = { ex: n => LX && LX.C && LX.C.ex ? LX.C.ex[n] || null : null, tl: () => (LX && LX.C && LX.C.tl) || "de", ready: () => !!LX,
     unlocked: () => lxUnlocked(), teacher: () => mkIsT().catch(() => false), cmp: (v, a) => lxCmp(v, a), norm: s => lxN(s) };
+  /* ---- ✅ Выбор [A / B] (12.12, просьба преподавателя): верный вариант — предложение зелёное, второй вариант пропадает;
+     неверный — предложение красное, оба варианта остаются, пока ученик не нажмёт верный. Цвет считается из того, что нажато (класс .on слоя interact.py),
+     поэтому одинаков у преподавателя и ученика во время видеоурока и переживает перестройку упражнения (↺, изменения собеседника).
+     Ключ — check.json (как у 🔑 Ключ); до сданной домашки ответ не показывается, только зелёный / красный. */
+  const pkV = s => String(s || "").toLowerCase().normalize("NFC").replace(/ß/g, "ss").replace(/[„“”"«»‚‘’'`´.,!?;:…()\[\]\-–—→]/g, " ").replace(/\s+/g, " ").trim();
+  function pkKeys(ex, count) {                     // ответы по пунктам; «да · 2. нет» (два пункта в одной строке ключа) раскладываются
+    const E = LX && LX.C && LX.C.ex && LX.C.ex[ex.dataset.lx]; if (!E || !Array.isArray(E.a) || !E.a.length) return null;
+    let A = E.a.map(x => ({ a: String(x.a || ""), alt: x.alt || [] }));
+    if (A.length < count && A.some(x => /\s·\s\d+\.\s/.test(x.a))) { const r = []; A.forEach(x => x.a.split(/\s·\s(?=\d+\.\s)/).forEach(y => r.push({ a: y.replace(/^\d+\.\s*/, ""), alt: [] }))); A = r }
+    return A;
+  }
+  function pkRight(p, pk, k) {                     // номер верного варианта или -1, если по ключу не понять
+    const opts = [...pk.querySelectorAll(".ia-opt")], O = opts.map(o => pkV(o.textContent)); if (opts.length < 2 || O.every((o, i) => o === String(i + 1))) return -1;
+    const ans = []; [k.a].concat(k.alt).forEach(x => String(x || "").split(/\s+\/\s+/).forEach(y => { y = pkV(y.replace(/\([^)]*\)/g, "").replace(/\s\+R\b.*$/, "").replace(/⬆.*$/, "")); if (y) ans.push(y) }));
+    if (!ans.length) return -1;
+    let hit = O.map((o, i) => ans.includes(o) ? i : -1).filter(i => i >= 0); if (hit.length === 1) return hit[0];
+    const cl = p.cloneNode(true); cl.querySelectorAll(".n,button:not(.ia-opt),.lk-fr,.hint").forEach(x => x.remove());      // ключ — целое предложение
+    const pc = cl.querySelector(".ia-pick"), whole = O.map((_, i) => { pc.textContent = opts[i].textContent; return pkV(cl.textContent) });
+    hit = whole.map((w, i) => ans.includes(w) ? i : -1).filter(i => i >= 0); if (hit.length === 1) return hit[0];
+    const has = (a, o) => (" " + a + " ").includes(" " + o + " ");
+    hit = O.map((o, i) => ans.some(a => has(a, o)) && !O.some((q, j) => j !== i && q !== o && !has(o, q) && ans.some(a => has(a, q))) ? i : -1).filter(i => i >= 0);
+    return hit.length === 1 ? hit[0] : -1;
+  }
+  function pkPaint(ex) {
+    const it = ex.querySelector(".it"); if (!it) return;
+    const ps = [...it.querySelectorAll(":scope>p")].filter(p => p.querySelector(".n")), K = pkKeys(ex, ps.length); if (!K) return;
+    ps.forEach((p, i) => {
+      const pk = p.querySelectorAll(".ia-pick"), num = parseInt((p.querySelector(".n") || {}).textContent, 10), k = K[(num > 0 ? num : i + 1) - 1];
+      if (pk.length !== 1 || !k) return; const r = pkRight(p, pk[0], k); if (r < 0) return;
+      const opts = [...pk[0].querySelectorAll(".ia-opt")], on = opts.findIndex(o => o.classList.contains("on"));
+      p.classList.toggle("sd-pk-ok", on === r); p.classList.toggle("sd-pk-bad", on >= 0 && on !== r); p.classList.add("sd-pk");
+      if (on === r && !pk[0].classList.contains("sd-pk-solved")) pk[0].style.setProperty("--pkfs", getComputedStyle(pk[0]).fontSize);
+      pk[0].classList.toggle("sd-pk-solved", on === r);
+    });
+  }
+  function pkInit() {
+    document.querySelectorAll(".page>.ex[data-lx]").forEach(ex => {
+      if (!ex.querySelector(".it .ia-pick")) return; const go = () => { clearTimeout(ex._pkT); ex._pkT = setTimeout(() => pkPaint(ex), 0) };
+      ex.addEventListener("click", e => { if (e.target.closest(".ia-opt")) go() });
+      try { new MutationObserver(ms => { if (ms.some(m => m.type === "childList" ? [...m.addedNodes].some(n => n.nodeType === 1 && !/lk-fr|lk-stk/.test(n.getAttribute("class") || "")) : m.target.classList && m.target.classList.contains("ia-opt"))) go() })
+        .observe(ex, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] }) } catch (e) { }
+      go();
+    });
+    document.addEventListener("ia:ready", () => document.querySelectorAll(".page>.ex[data-lx]").forEach(pkPaint));
+  }
   /* панель «Грамматика задания» */
   function lxGram(ex, E) {
     const ids = [...new Set((E.gram || []).concat(E.a ? E.a.map(i => i.g).filter(Boolean) : []))].filter(g => LX.C.G && LX.C.G[g]); if (!ids.length) return;
@@ -2810,9 +2865,9 @@
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     const reg = () => navigator.serviceWorker.register(BASE + "sw.js", { scope: BASE }).catch(() => { });
     document.readyState === "complete" ? setTimeout(reg, 1500) : addEventListener("load", () => setTimeout(reg, 1500), { once: true }) }
-  if (where().key === "lpart" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mn.js?v=12"; s.defer = true; document.body.appendChild(s) }
+  if (where().key === "lpart" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mn.js?v=13"; s.defer = true; document.body.appendChild(s) }
   /* 🎮 игровой режим и 🎤 ответ голосом (play.js, HANDOFF §71–72) — на частях уроков с 12.12.2026 (дата — из адреса урока) */
   if (where().key === "lpart" && !EMBED && document.querySelector(".page>.chap") && !window.__gm) {
     const dm = location.pathname.match(/_(\d{4}-\d{2}-\d{2})\/[^/]*$/);
-    if (dm && dm[1] >= "2026-12-12") { const s = document.createElement("script"); s.src = BASE + "play.js?v=4"; s.defer = true; document.body.appendChild(s) } }
+    if (dm && dm[1] >= "2026-12-12") { const s = document.createElement("script"); s.src = BASE + "play.js?v=5"; s.defer = true; document.body.appendChild(s) } }
 })();

@@ -1026,7 +1026,8 @@
         : `<div class="mt-wait" hidden><span></span></div>`}`;
     ui.appendChild(d); clkMake(d);
     d.classList.toggle("split", LS("sd_meet_split") === "1"); d.classList.toggle("short", LS("sd_meet_short") === "1"); d.classList.toggle("meL", T_);   // вид из ⚙
-    d.classList.toggle("fbar", LS("sd_meet_fbar") === "1"); const pgE = $(".mt-pg", d); if (pgE) pgE.classList.toggle("fold", LS("sd_meet_fpg") === "1");   // свёрнутые панели (04.12)
+    const pgE = $(".mt-pg", d); if (pgE) pgE.classList.toggle("fold", LS("sd_meet_fpg") === "1");   // свёрнутые панели (04.12)
+    d.classList.toggle("hid", LS("sd_meet_hid") !== "0"); uiWire(d);                                  // 12.12: кнопки и надписи спрятаны под видео — по щелчку по видео
     S.size = LS("sd_meet_size") || (PHONE() ? "s" : "m"); sizeUpd();
     S.pos = jp(LS("sd_meet_pos"), null); place();
     d.querySelector(".mt-bar").onclick = e => { const b = e.target.closest("[data-a]"); if (b) act(b.dataset.a) };
@@ -1043,7 +1044,7 @@
     else if (a === "flip") flip();
     else if (a === "size") { S.size = { s: "m", m: "l", l: "s" }[S.size] || "m"; LS("sd_meet_size", S.size); sizeUpd() }
     else if (a === "mini") { $(".mt-dock").classList.add("mini"); sizeUpd(); place() }
-    else if (a === "fold") { const d = $(".mt-dock"), f = !d.classList.contains("fbar"); d.classList.toggle("fbar", f); LS("sd_meet_fbar", f ? "1" : "0"); foldUpd(); place() }
+    else if (a === "fold") uiShow(false, true)
     else if (a === "pgfold") { const e = $(".mt-pg"); if (!e) return; const f = !e.classList.contains("fold"); e.classList.toggle("fold", f); LS("sd_meet_fpg", f ? "1" : "0"); place() }
     else if (a === "q") { const m = $(".mt-qm"); m.hidden = !m.hidden; qPrev = null; qPrevO = null; qUpd(); qStats(); place() }
     else if (a === "dev") dvToggle();
@@ -1133,10 +1134,25 @@
     b("cam").disabled = !S.local.getVideoTracks().length; b("mic").disabled = !S.local.getAudioTracks().length;
     foldUpd();
   }
-  function foldUpd() {                                                 // свёрнутые кнопки: одна кнопка «⋯»; красная точка — если выключены микрофон или камера
-    const d = $(".mt-dock"); if (!d) return; const b = d.querySelector('[data-a="fold"]'); if (!b) return; const f = d.classList.contains("fbar");
-    b.innerHTML = ico(f ? "more" : "up"); b.title = t(f ? "unfold" : "fold"); b.setAttribute("aria-label", b.title); b.setAttribute("aria-expanded", String(!f));
-    b.classList.toggle("warn", f && (!S.mic || !S.cam));
+  function foldUpd() {                                                 // 12.12: ˄ прячет всё под видео; спрятано и выключен микрофон — красная точка на своём видео
+    const d = $(".mt-dock"); if (!d) return; d.classList.toggle("micoff", !S.mic); const b = d.querySelector('[data-a="fold"]'); if (!b) return;
+    b.innerHTML = ico("up"); b.title = t("fold"); b.setAttribute("aria-label", b.title); b.setAttribute("aria-expanded", "true");
+  }
+  /* ---------- 12.12: всё, кроме видео, — под видео; появляется по щелчку по видео, прячется само через 8 с (пока открыто меню — нет) ---------- */
+  let uiT = 0;
+  function uiShow(on, user) {
+    const d = $(".mt-dock"); if (!d) return; clearTimeout(uiT);
+    if (user) LS("sd_meet_hid", on && !d.classList.contains("hid") ? "0" : null);
+    d.classList.toggle("reveal", !!on); if (on) uiLater(); place();
+  }
+  function uiLater() { clearTimeout(uiT); uiT = setTimeout(() => { const d = $(".mt-dock"); if (!d) return;
+    if ([...d.querySelectorAll(".mt-qm")].some(m => !m.hidden) || d.matches(":hover") || d.contains(document.activeElement) && document.activeElement !== document.body) return uiLater();
+    d.classList.remove("reveal"); place() }, 8000) }
+  function uiToggle() { const d = $(".mt-dock"); if (d) uiShow(!d.classList.contains("reveal")) }
+  function uiWire(d) {
+    d.addEventListener("click", e => { if (!d.classList.contains("side")) return; if (e.target.closest(".mt-clk,button,a,input,video::-webkit-media-controls")) return;
+      if (e.target.closest(".mt-them,.mt-me")) uiToggle() });
+    d.addEventListener("pointermove", () => { if (d.classList.contains("reveal")) uiLater() }, { passive: true });
   }
   function setLocal() {
     const me = $(".mt-me"); if (!me) return; const v = me.querySelector("video");
@@ -1239,7 +1255,24 @@
     return { w: Math.round(w), M: Math.round(M), y, Lx: Math.round(Math.max(SGAP, tl - SGAP - w)), Rx: Math.round(Math.min(W - w - SGAP, tr + SGAP)) };
   }
   const vr = (v, dflt) => { const r = v && v.videoWidth && v.videoHeight ? v.videoHeight / v.videoWidth : dflt; return Math.max(.56, Math.min(1.4, r)) };
+  /* ⭕ 12.12: частина уроку в режимі «круг» (play.js, window.sdRing у рамці) — вікна стають угорі кола, на його «плечах»: викладач ліворуч, учень праворуч */
+  const ringGeo = () => { try { const r = frame.contentWindow && frame.contentWindow.sdRing; return r && r.on && r.R > 100 ? r : null } catch (e) { return null } };
+  function ringUpd(d, rg) {
+    sideFrame(null); d.classList.add("side", "ring");
+    const T_ = S.role === "t", rx = (rg.Rx || rg.R) + 16, ry = rg.R + 16, cx = rg.cx, cy = rg.cy;
+    const rT = vr($(".mt-rem video", d), 3 / 4), rM = vr($(".mt-me video", d), 3 / 4), rL = T_ ? rM : rT, rR = T_ ? rT : rM;
+    const spot = (w, r) => { const h = Math.round(Math.min(w * r, innerHeight * .4)), c = Math.max(-1, Math.min(1, (cy - 8 - h) / ry)), th = Math.acos(c); return { h, x: cx - rx * Math.sin(th), y: Math.max(8, cy - ry * c - h) } };
+    let w = SIDE_W[S.size] || SIDE_W.m, A = spot(w, rL), B = spot(w, rR);
+    while (w > 120 && (A.x - w < 8 || innerWidth - (2 * cx - B.x) - w < 8)) { w -= 10; A = spot(w, rL); B = spot(w, rR) }
+    const lx = Math.round(Math.max(8, A.x - w)), rxp = Math.round(Math.min(innerWidth - w - 8, 2 * cx - B.x));
+    const L_ = { x: lx, y: Math.round(A.y), h: A.h }, R_ = { x: rxp, y: Math.round(B.y), h: B.h }, me = T_ ? L_ : R_, th = T_ ? R_ : L_;
+    const v = { "--w": w + "px", "--tx": th.x + "px", "--ty": th.y + "px", "--th": th.h + "px", "--mx": me.x + "px", "--my": me.y + "px", "--mh": me.h + "px", "--sx": R_.x + "px", "--sy": (R_.y + R_.h + 8) + "px" };
+    for (const k in v) if (d.style.getPropertyValue(k) !== v[k]) d.style.setProperty(k, v[k]);
+    return true;
+  }
   function sideUpd(d) {                                                // true — вигляд «обабіч» увімкнено і розставлено
+    const rg = !d.classList.contains("mini") && !PHONE() ? ringGeo() : null; if (rg) return ringUpd(d, rg);
+    d.classList.remove("ring");
     const g = sideWant() && !d.classList.contains("mini") ? sideCalc() : null;
     if (!g) { if (d.classList.contains("side")) { d.classList.remove("side"); sideFrame(null); setTimeout(place, 30) } else sideFrame(null); return false }
     sideFrame(g.M); d.classList.add("side");
@@ -1251,8 +1284,9 @@
     for (const k in v) if (d.style.getPropertyValue(k) !== v[k]) d.style.setProperty(k, v[k]);
     return true;
   }
-  setInterval(() => { const d = $(".mt-dock"); if (d && (sideWant() || d.classList.contains("side"))) sizeUpd() }, 1000);   // сторінка в рамці змінилася, відео змінило розмір
-  frame.addEventListener("load", () => setTimeout(() => { const d = $(".mt-dock"); if (d) sizeUpd() }, 60));
+  setInterval(() => { const d = $(".mt-dock"); if (d && (sideWant() || d.classList.contains("side") || ringGeo())) sizeUpd() }, 1000);   // сторінка в рамці змінилася, відео змінило розмір
+  frame.addEventListener("load", () => { setTimeout(() => { const d = $(".mt-dock"); if (d) sizeUpd() }, 60);
+    try { frame.contentDocument.addEventListener("gm:ring", () => { const d = $(".mt-dock"); if (d) sizeUpd() }) } catch (e) { } });
   function dragOn(d) {
     const rem = d.querySelector(".mt-rem"); let st = null, lastTap = 0;
     rem.addEventListener("pointerdown", e => { if (e.button || d.classList.contains("side")) return; const r = d.getBoundingClientRect(); st = { x: e.clientX, y: e.clientY, l: r.left, t: r.top, moved: false, id: e.pointerId };
@@ -1263,7 +1297,8 @@
     const up = e => { if (!st || e.pointerId !== st.id) return; const moved = st.moved; st = null; d.classList.remove("drag"); document.body.classList.remove("mt-drag");
       if (moved) { const r = d.getBoundingClientRect(); S.pos = { x: r.left / innerWidth, y: r.top / innerHeight }; LS("sd_meet_pos", JSON.stringify(S.pos)); place(); return }
       if (d.classList.contains("mini")) { d.classList.remove("mini"); sizeUpd(); return }        // кружок — развернуть
-      const now = Date.now(); if (now - lastTap < 350) act("size"); lastTap = now };                // двойное касание — размер
+      if (e.target.closest && e.target.closest(".mt-clk")) return;
+      const now = Date.now(); if (now - lastTap < 350) { act("size"); lastTap = 0; return } lastTap = now; uiToggle() };   // касание — кнопки; двойное — размер
     rem.addEventListener("pointerup", up); rem.addEventListener("pointercancel", up);
   }
 
@@ -1339,49 +1374,66 @@
     clkDraw();
   }
   setInterval(clkTick, 250);
-  /* цифры — семь отрезков мелом: каждая палочка — неровная линия (своя на каждом месте, не дрожит от секунды к секунде), погасшие видны чуть-чуть, как на настоящих часах */
-  const SEG = { a: [3.5, 2, 16.5, 2], b: [18.5, 4, 18.5, 16], c: [18.5, 20, 18.5, 32], d: [3.5, 34, 16.5, 34], e: [1.5, 20, 1.5, 32], f: [1.5, 4, 1.5, 16], g: [3.5, 18, 16.5, 18] };
-  const DIG = ["abcdef", "bc", "abdeg", "abcdg", "bcfg", "acdfg", "acdefg", "abc", "abcdefg", "abcdfg"];
-  function chalkLine(x1, y1, x2, y2, R, a) {
-    const j = () => (R() - .5) * 2 * a, n = 3; let p = `M${(x1 + j()).toFixed(2)} ${(y1 + j()).toFixed(2)}`;
-    for (let i = 1; i <= n; i++) { const k = i / n; p += ` L${(x1 + (x2 - x1) * k + j()).toFixed(2)} ${(y1 + (y2 - y1) * k + j()).toFixed(2)}` } return p;
+  /* ⏰ 12.12 (просьба преподавателя): вместо электронных цифр — настольный будильник, нарисованный мелками, в верхнем углу видео преподавателя.
+     На круглом циферблате — только минуты (60 делений, 15 / 30 / 45 / 60); цветной сектор — сколько минут урока ОСТАЛОСЬ, он тает в реальном времени
+     (край сектора ползёт к 12, как у «Time Timer»). За 5 минут до конца сектор красный, после конца — стрелка мигает. Нажатие — подсказка «осталось / прошло»;
+     у преподавателя двойной щелчок — начать отсчёт заново (как раньше). Счёт времени, хранение и синхронизация — прежние (выше). */
+  Object.assign(T.uk, { clkTap: (l, p) => `Лишилось ${l} хв · минуло ${p}` }); Object.assign(T.ru, { clkTap: (l, p) => `Осталось ${l} мин · прошло ${p}` });
+  function crayLine(pts, R, a) { let d = ""; pts.forEach((p, i) => { d += (i ? " L" : "M") + (p[0] + (R() - .5) * a).toFixed(2) + " " + (p[1] + (R() - .5) * a).toFixed(2) }); return d }
+  function crayCirc(cx, cy, r, R, a, n) { const pts = []; const ph = R() * 6.28; for (let i = 0; i <= n + 3; i++) { const t = i / n * 6.2832 + ph, rr = r + Math.sin(t * 3 + ph) * a * .6; pts.push([cx + Math.cos(t) * rr, cy + Math.sin(t) * rr]) } return crayLine(pts, R, a * .7) }
+  function clkSvg() {                                                   // viewBox 0 0 100 112: колокольчики, молоточек, корпус, ножки; циферблат 0–60 минут
+    const R = rnd(2024), CX = 50, CY = 60, RB = 38;
+    let ticks = ""; for (let m = 0; m < 60; m++) { const t = m / 60 * 6.2832 - 1.5708, big = m % 5 === 0, r1 = big ? 27.5 : 30.5, r2 = 33;
+      ticks += `<path d="${crayLine([[CX + Math.cos(t) * r1, CY + Math.sin(t) * r1], [CX + Math.cos(t) * r2, CY + Math.sin(t) * r2]], R, .5)}" stroke-width="${big ? 2.1 : 1.05}" opacity="${big ? .9 : .55}"/>` }
+    const num = [[60, 0], [15, 1], [30, 2], [45, 3]].map(([n, k]) => { const t = k / 4 * 6.2832 - 1.5708, r = 20; return `<text x="${(CX + Math.cos(t) * r).toFixed(1)}" y="${(CY + Math.sin(t) * r + 3.6).toFixed(1)}">${n}</text>` }).join("");
+    const bellF = (x, rot) => `<path transform="rotate(${rot} ${x} 22)" d="M${x - 12} 26 Q${x - 11} 9 ${x} 8 Q${x + 11} 9 ${x + 12} 26 Z" class="bl"/>`;
+    const bell = (x, rot) => `<path transform="rotate(${rot} ${x} 22)" d="${crayLine([[x - 12, 26], [x - 11, 14], [x - 5, 8.5], [x, 8], [x + 5, 8.5], [x + 11, 14], [x + 12, 26], [x - 12, 26]], R, .9)}" class="ol" stroke-width="2.2"/>`;
+    return `<svg viewBox="-2 -2 104 116" aria-hidden="true" focusable="false"><defs>
+      <filter id="mt-cray" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="5" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.7" numOctaves="1" seed="11" result="g"/>
+        <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.1 0 0 0 1.5" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter>
+      <pattern id="mt-hatch" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="3.2" height="3.2" class="hb"/><line x1="0" y1="0" x2="0" y2="3.2" class="hl"/></pattern></defs>
+      <g stroke="none">${bellF(24, -24)}${bellF(76, 24)}<circle cx="${CX}" cy="${CY}" r="${RB}" class="bd"/><circle cx="${CX}" cy="${CY}" r="34.5" class="fc"/><path class="sec0" d=""/></g>
+      <g filter="url(#mt-cray)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        ${bell(24, -24)}${bell(76, 24)}
+        <path d="${crayLine([[38, 16], [50, 12.5], [62, 16]], R, .6)}" class="ol" stroke-width="2.2"/><path d="${crayLine([[50, 12.5], [50, 21]], R, .4)}" class="ol" stroke-width="2.4"/>
+        <path d="${crayLine([[31, 92], [24, 106]], R, .6)}" class="ol" stroke-width="3.4"/><path d="${crayLine([[69, 92], [76, 106]], R, .6)}" class="ol" stroke-width="3.4"/>
+        <path d="${crayCirc(CX, CY, RB, R, 1.3, 40)}" class="ol" stroke-width="3"/>
+        <path d="${crayCirc(CX, CY, 34.5, R, .8, 36)}" class="ol2" stroke-width="1.2"/>
+        <path class="sec" d=""/><path class="sec2" d=""/>
+        <g class="tk">${ticks}</g><g class="nm">${num}</g>
+        <path class="hd" d="M${CX} ${CY} L${CX} ${CY - 31}" stroke-width="2.6"/><circle cx="${CX}" cy="${CY}" r="2.8" class="kn"/>
+      </g></svg><span class="mt-clkb" hidden></span>`;
   }
-  function clkSvg(nm) {                                                 // nm — сколько цифр у минут (2 или 3)
-    const DW = 20, GAP = 7, CW = 9; let x = 0, body = "";
-    const digit = (slot, cls) => { const R = rnd(slot * 7919 + 13); let g = `<g class="dg ${cls}" transform="translate(${x} 0)">`;
-      for (const k in SEG) { const s = SEG[k], d = chalkLine(s[0], s[1], s[2], s[3], R, .55), d2 = chalkLine(s[0], s[1], s[2], s[3], R, .7);
-        g += `<g class="sg" data-s="${k}"><path d="${d}"/><path d="${d2}" class="s2"/></g>` }
-      x += DW + GAP; return g + "</g>" };
-    for (let i = 0; i < nm; i++) body += digit(i, "mm");
-    const cx = x - GAP / 2 + 1; body += `<g class="col"><circle cx="${cx}" cy="11" r="1.9"/><circle cx="${cx - 1.2}" cy="25" r="1.9"/></g>`; x += CW;
-    body += digit(10, "ss") + digit(11, "ss"); const W = x - GAP;
-    const R = rnd(4242), line = chalkLine(1, 41.5, W - 1, 41.5, R, .5);
-    return `<svg viewBox="-3 -3 ${W + 6} 48" aria-hidden="true" focusable="false"><defs><filter id="mt-chalk" x="-10%" y="-10%" width="120%" height="120%">
-      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="d"/>
-      <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="11" result="g"/>
-      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.2 0 0 0 1.7" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter></defs>
-      <g filter="url(#mt-chalk)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-        <g transform="skewX(-7) translate(4 0)" stroke-width="3.4">${body}</g>
-        <path class="pr0" d="${line}" stroke-width="2"/><path class="pr" d="${line}" stroke-width="2.6" pathLength="100" stroke-dasharray="0 100"/></g></svg>`;
+  const secPath = (f, r) => {                                           // сектор от 12 часов по часовой стрелке на долю f круга
+    const CX = 50, CY = 60; if (f <= 0) return ""; if (f >= .9999) return `M${CX} ${CY - r} A${r} ${r} 0 1 1 ${CX - .01} ${CY - r} Z`;
+    const t = f * 6.2832 - 1.5708, x = CX + Math.cos(t) * r, y = CY + Math.sin(t) * r; return `M${CX} ${CY} L${CX} ${CY - r} A${r} ${r} 0 ${f > .5 ? 1 : 0} 1 ${x.toFixed(2)} ${y.toFixed(2)} Z` };
+  function clkHome() {                                                  // видео преподавателя: у преподавателя — своё окно, у ученика — окно собеседника
+    const d = $(".mt-dock"); if (!d) return null; const tb = $(S.role === "t" ? ".mt-me" : ".mt-them", d);
+    return tb && tb.offsetWidth > 40 && getComputedStyle(tb).display !== "none" ? tb : $(".mt-rem", d);
   }
-  function clkSet(g, n) { const on = DIG[n] || ""; g.querySelectorAll(".sg").forEach(s => s.classList.toggle("on", on.includes(s.dataset.s))) }
   function clkDraw() {
     const el = $(".mt-clk"); if (!el) return; const c = CK || clkLoad(), on = onAir();
-    const s = Math.floor(c.ms / 1000), mm = Math.floor(s / 60), ss = s % 60, lim = c.lm * 60;
-    const ms = String(mm).padStart(2, "0"), red = s >= lim - CLK_RED, over = s >= lim, blink = on && c.ms % 1000 >= 500;
-    const key = [ms, ss, on, red, blink, c.lm, lang()].join("|"); if (key === ckShown) return; ckShown = key;
-    if (+el.dataset.n !== ms.length) { el.innerHTML = clkSvg(ms.length); el.dataset.n = ms.length }
-    const mg = el.querySelectorAll(".dg.mm"), sg = el.querySelectorAll(".dg.ss");
-    [...ms].forEach((d, i) => clkSet(mg[i], +d)); clkSet(sg[0], Math.floor(ss / 10)); clkSet(sg[1], ss % 10);
-    el.classList.toggle("on", on); el.classList.toggle("red", red); el.classList.toggle("over", over); el.classList.toggle("blink", blink);
-    el.querySelector(".pr").setAttribute("stroke-dasharray", `${Math.min(100, s / lim * 100).toFixed(1)} 100`);
-    const left = Math.ceil((lim - s) / 60), tip = [t("clk"), on ? (over ? t("clkOver") : t("clkLeft").replace("{m}", left)) : t("clkPause")];
-    if (S.role === "t") tip.push(t("clkHint")); el.title = tip.join("\n");
-    el.setAttribute("aria-label", `${mm}:${String(ss).padStart(2, "0")} · ${tip[1]}`);
+    const home = clkHome(); if (home && el.parentElement !== home) home.appendChild(el);
+    el.classList.toggle("sm", !!home && home.offsetWidth < 150);
+    const sec = c.ms / 1000, s = Math.floor(sec), lim = c.lm * 60, left = Math.max(0, lim - sec), red = s >= lim - CLK_RED, over = s >= lim;
+    const f = Math.min(1, left / 3600), key = [Math.floor(f * 2000), on, red, over, c.lm, lang()].join("|");
+    if (key !== ckShown) { ckShown = key;
+      ["sec", "sec0", "sec2"].forEach(k => el.querySelector("." + k).setAttribute("d", secPath(f, 33.6)));
+      const t = f * 360; el.querySelector(".hd").setAttribute("transform", `rotate(${t.toFixed(2)} 50 60)`);
+      el.classList.toggle("on", on); el.classList.toggle("red", red && !over); el.classList.toggle("over", over);
+      const lm = Math.ceil(left / 60), pm = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`, tip = [t_("clk"), on ? (over ? t_("clkOver") : t_("clkLeft").replace("{m}", lm)) : t_("clkPause")];
+      if (S.role === "t") tip.push(t_("clkHint")); el.title = tip.join("\n"); el.setAttribute("aria-label", `${pm} · ${tip[1]}`);
+      const bb = el.querySelector(".mt-clkb"); if (!bb.hidden) bb.textContent = over ? t_("clkOver") : t_("clkTap")(lm, pm);
+    }
   }
-  function clkMake(d) {                                                 // в окне звонка — сразу под видео
-    const el = document.createElement("div"); el.className = "mt-clk"; el.setAttribute("role", "timer"); d.querySelector(".mt-rem").after(el); ckShown = ""; clkDraw();
-    el.addEventListener("dblclick", () => { if (S.role !== "t" || !confirm(t("clkReset"))) return; clkClear(); CK = clkNew(); CK.lm = clkLm(); CK.last = Date.now(); clkSave(); clkSend(); clkDraw() });
+  const t_ = k => t(k);
+  function clkMake(d) {                                                 // в верхнем углу видео преподавателя
+    const el = document.createElement("div"); el.className = "mt-clk"; el.setAttribute("role", "timer"); el.innerHTML = clkSvg();
+    (clkHome() || d.querySelector(".mt-rem")).appendChild(el); ckShown = ""; clkDraw();
+    let bT = 0; el.addEventListener("pointerdown", e => e.stopPropagation());       // не тащить окно и не показывать кнопки
+    el.addEventListener("click", e => { e.stopPropagation(); const bb = el.querySelector(".mt-clkb"); bb.hidden = !bb.hidden; ckShown = ""; clkDraw(); clearTimeout(bT); if (!bb.hidden) bT = setTimeout(() => { bb.hidden = true }, 3500) });
+    el.addEventListener("dblclick", e => { e.stopPropagation(); if (S.role !== "t" || !confirm(t("clkReset"))) return; clkClear(); CK = clkNew(); CK.lm = clkLm(); CK.last = Date.now(); clkSave(); clkSend(); clkDraw() });
   }
   /* салют мелом: ракеты снизу, вспышки цветами разделов сайта (видны и на светлом фоне); ~6 с, поверх сайта, не мешает щёлкать */
   function fireworks(min) {

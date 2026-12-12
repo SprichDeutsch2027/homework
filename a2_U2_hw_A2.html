@@ -186,4 +186,4 @@ const tot=p=>{const qs=Object.keys(C.secs).filter(s=>s[0]===p).flatMap(s=>C.secs
  for(let i=0;i<8;i++){await new Promise(r=>setTimeout(r,i?2000:1200));try{const r=await jsonp(C.endpoint+"?check="+p.sid);if(r.status==="ok"){msg.textContent=U.sent;$("a2-send").textContent="✓";return}if(r.status==="error")return fail(r.msg)}catch(e){}}
  fail("timeout")};
 if($("a2-repcopy"))$("a2-repcopy").onclick=async()=>{try{await navigator.clipboard.writeText($("a2-rep").value)}catch(e){$("a2-rep").select();document.execCommand("copy")}};
-})();</script><script src="site.js?v=49" defer></script></body></html>
+})();</script><script src="site.js?v=54" defer></script></body></html>

@@ -54,6 +54,9 @@ def prep_page(src, repo):
         sys.exit(f"{src}: в странице есть комментарий с ключами — ключи на сайт не кладём; убери его")
     if 'name="robots"' not in page:
         page = re.sub(r"<head([^>]*)>", r'<head\1><meta name="robots" content="noindex, nofollow">', page, count=1)
+    try:                                    # 12.12: слой interact.py — изменения собеседника на месте, без «мигания» (tools/ia_soft.py)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from ia_soft import soft_fix; page = soft_fix(page)
+    except Exception as e: print("ia_soft:", e)
     if "site.js" not in page:
         tag = site_js_tag(repo, "../../"); i = page.rfind("</body>")
         page = page[:i] + tag + page[i:] if i >= 0 else page + tag

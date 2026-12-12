@@ -45,7 +45,7 @@
   let ON;
   if (/[?&]play=1\b/.test(location.search)) { ON = true; LSs("sd_gm", "1") }
   else if (/[?&]play=0\b/.test(location.search)) { ON = false; LSs("sd_gm", "0") }
-  else ON = LSg("sd_gm") === "1";
+  else ON = LSg("sd_gm") === "1" || (LSg("sd_gm") !== "0" && (() => { try { return window.parent !== window && /\/meet\.html$/.test(window.parent.location.pathname) } catch (e) { return false } })());   // 12.12: в видеоуроке — сразу круг
 
   /* ---------- карточки: упражнения и памятка; заголовки разделов — подписью над карточкой ---------- */
   const G = []; let sec = null, lvl = null, pics = [];
@@ -109,7 +109,7 @@
     ON = !!on; if (!remote) LSs("sd_gm", ON ? "1" : "0");
     document.documentElement.classList.toggle("gm", ON);
     if (ON) { if (pill.parentNode) pill.remove(); document.body.appendChild(bar); render(cur, 0); window.scrollTo(0, 0) }
-    else { if (bar.parentNode) bar.remove(); head.remove(); G.forEach(g => g.els.forEach(e => e.classList.remove("gm-show", "gm-card"))); recStopAll(); document.body.appendChild(pill) }
+    else { if (bar.parentNode) bar.remove(); head.remove(); G.forEach(g => g.els.forEach(e => e.classList.remove("gm-show", "gm-card"))); recStopAll(); document.body.appendChild(pill); ringOff() }
     gmPush();
   }
 
@@ -122,9 +122,10 @@
       `${S.done[i] ? `<span class="sd-gm-dn">✓</span>` : ""}<span class="sd-gm-pos">${i + 1} / ${N}</span>`;
     page.insertBefore(head, g.els[0]);
     enhance(g);
-    upd(); gmPush();
+    upd(); gmPush(); ringFit(true);
   }
   function scrollToCard() {
+    if (RG.on) return;
     const y = head.getBoundingClientRect().top + window.scrollY - 112;
     if (Math.abs(window.scrollY - Math.max(0, y)) > 4) window.scrollTo({ top: Math.max(0, y), behavior: "auto" });
   }
@@ -144,6 +145,81 @@
     }, 290);
   }
 
+
+  /* =================== ⭕ Круг (12.12, просьба преподавателя) ===================
+     На компьютере упражнение вписано в круг, без полос прокрутки: размер шрифта подбирается (zoom), пока прямоугольник текста не войдёт в круг.
+     Вверху круга — окна видео Sprich Meet (meet.js читает window.sdRing), внизу — кнопки игры и разделы сайта (шапка уезжает вниз).
+     Вокруг круга — 🧑‍🏫 доска, ✨ AI и 📌 (mn.js читает window.sdRing). Телефон и узкое окно — прежняя карточка. */
+  const IN_MEET = (() => { try { return window.parent !== window && /\/meet\.html$/.test(window.parent.location.pathname) } catch (e) { return false } })();
+  const ringEl = document.createElement("div"); ringEl.className = "sd-gm-o"; ringEl.setAttribute("aria-hidden", "true");
+  let RG = { on: false }, rgT = 0, rgBusy = false, rgNat = 0, rgPend = false;
+  const ringWant = () => ON && innerWidth >= 960 && innerHeight >= 600 && !(window.matchMedia && matchMedia("print").matches);
+  function ringDisc(A, B) {               // круг (или чуть вытянутый овал для длинных текстов) мелком: бумага + неровная двойная линия
+    let sd = 7; const rn = () => (sd = sd * 16807 % 2147483647) / 2147483647, DW = 2 * A + 24, DH = 2 * B + 24, cx = DW / 2, cy = DH / 2, n = 110;
+    const loop = (d0, a) => { let d = ""; const ph = rn() * 6.28, ph2 = rn() * 6.28;
+      for (let i = 0; i <= n + 5; i++) { const t = i / n * Math.PI * 2 - Math.PI / 2, dd = d0 + Math.sin(t * 3 + ph) * a + Math.sin(t * 7 + ph2) * a * .45 + (rn() - .5) * a * .5 + (i > n ? (i - n) * .9 : 0);
+        d += (i ? " L" : "M") + (cx + Math.cos(t) * (A + dd)).toFixed(1) + " " + (cy + Math.sin(t) * (B + dd)).toFixed(1) } return d };
+    return `<svg width="${DW}" height="${DH}" viewBox="0 0 ${DW} ${DH}"><defs><filter id="sd-gm-cr" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="8" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 0 0 0 1.55" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter></defs>
+      <ellipse cx="${cx}" cy="${cy}" rx="${A}" ry="${B}" fill="#FFFDF8"/>
+      <g filter="url(#sd-gm-cr)" fill="none" stroke-linecap="round"><path d="${loop(0, 2.2)}" stroke="#E39A2D" stroke-width="3.2" opacity=".8"/><path d="${loop(4, 1.6)}" stroke="#F2CF8E" stroke-width="2" opacity=".9"/></g></svg>`;
+  }
+  function ringOff() {
+    if (!RG.on) return; RG = { on: false }; window.sdRing = RG;
+    const R_ = document.documentElement; R_.classList.remove("gm-ring"); ["--rl", "--rz", "--rx", "--ry", "--rcx", "--rcy", "--rR", "--rRx", "--rbb", "--rsb"].forEach(k => R_.style.removeProperty(k));
+    ringEl.remove(); try { document.dispatchEvent(new CustomEvent("gm:ring", { detail: RG })) } catch (e) { }
+  }
+  function ringFit(force) {
+    if (!ringWant()) return ringOff();
+    if (rgBusy) return; const a = document.activeElement, g = G[cur];
+    if (!force && RG.on && a && a.isContentEditable && g && g.el.contains(a)) { rgPend = true; return }     // пока пишут — шрифт не прыгает; подгоним после
+    rgBusy = true; rgPend = false;
+    const R_ = document.documentElement, W = innerWidth, H = innerHeight; R_.classList.add("gm-ring");
+    if (!ringEl.parentNode) document.body.insertBefore(ringEl, document.body.firstChild);
+    const sb = document.querySelector(".sitebar .sb-dock"), SB = (sb ? sb.offsetHeight : 48) + 14, BH = bar.offsetHeight || 74;
+    const R = Math.max(220, Math.floor(Math.min((H - SB - BH / 2 - 14) / 2, (W - 2 * 200) / 2))), cx = Math.round(W / 2), cy = Math.round(10 + R);
+    R_.style.setProperty("--rz", "1");
+    /* «чернила» содержимого: строки текста и картинки/кнопки — не весь прямоугольник (рваный край строк оставляет углы круга пустыми) */
+    const ink = () => { const pr = page.getBoundingClientRect(), out = [], add = r => { if (r.width > 1 && r.height > 1) out.push([r.left - pr.left, r.top - pr.top, r.right - pr.left, r.bottom - pr.top]) };
+      const tw = document.createTreeWalker(page, NodeFilter.SHOW_TEXT, { acceptNode: n => n.data.trim() && n.parentElement && n.parentElement.offsetParent !== null ? 1 : 2 }), rg = document.createRange(); let n, k = 0;
+      while ((n = tw.nextNode()) && k++ < 1500) { rg.selectNodeContents(n); for (const r of rg.getClientRects()) add(r) }
+      page.querySelectorAll("img,svg,button,input,textarea,.gap,.ia-chip,.ia-build,canvas,table,.sd-gm-fc,.ia-ml,.ia-mr,.cb,p.gm-chat,.sd-gm-msg").forEach(e => { if (e.offsetParent !== null || e.tagName === "svg") add(e.getBoundingClientRect()) });
+      return { out, w: pr.width, h: pr.height } };
+    const CAND = [460, 540, 620, 700, 800, 920, 1040], Rin = R - 14, Ybot = R - BH / 2 - 8, M = [];
+    const it2 = g && g.kind === "ex" && !g.el.querySelector(".match,.reading,img.collage") && [...g.el.querySelectorAll(".it")].find(x => x.querySelectorAll(":scope>p").length >= 5);
+    g && g.el.classList.remove("gm-r2");
+    for (const c2 of it2 ? [0, 1] : [0]) { if (c2) g.el.classList.add("gm-r2");       // длинный список — можно в две колонки
+      for (const L of c2 ? CAND.filter(x => x >= 700) : CAND) { R_.style.setProperty("--rl", L + "px"); const I = ink(); if (I.h && I.out.length) M.push({ L, I, c2 }) } }
+    g && g.el.classList.remove("gm-r2");
+    if (!M.length) { rgBusy = false; return }
+    /* сначала круг; если шрифт выходит мельче ~82 % — круг чуть вытягивается в овал (до 1,5 раза, если по бокам остаётся место) */
+    const qMax = Math.max(1, Math.min(1.5, (W / 2 - 170) / R)); let best = null;
+    for (const q of [1, 1.12, 1.25, 1.38, 1.5]) {
+      if (q > qMax + .001 && q > 1) break; let bq = null; const A = Rin * q;
+      M.forEach(({ L, I, c2 }) => { const mx = I.w / 2, my = I.h / 2; let e = .01, ybot = 1, ytop = 1;
+        I.out.forEach(([x0, y0, x1, y1]) => { for (const x of [x0 - mx, x1 - mx]) for (const y of [y0 - my, y1 - my]) e = Math.max(e, Math.hypot(x / A, y / Rin)); ybot = Math.max(ybot, y1 - my); ytop = Math.max(ytop, my - y0) });
+        const sc = Math.min(1.2, 1 / e, Ybot / ybot, (R - 8) / ytop) * (c2 ? .89 : 1); if (!bq || sc > bq.s + .01) bq = { L, h: I.h, s: sc / (c2 ? .89 : 1), sk: sc, q, c2 } });
+      if (bq && (!best || bq.sk > best.sk + .02)) best = bq; if (best && best.s >= .82) break;
+    }
+    if (best.c2 && g) g.el.classList.add("gm-r2");
+    const s = Math.max(.42, best.s), wv = best.L * s, hv = best.h * s, RX = Math.round(R * best.q);
+    R_.style.setProperty("--rl", best.L + "px"); R_.style.setProperty("--rz", s.toFixed(4));
+    R_.style.setProperty("--rx", ((cx - wv / 2) / s).toFixed(2) + "px"); R_.style.setProperty("--ry", ((cy - hv / 2 - Math.min(10, (R - hv / 2) / 3)) / s).toFixed(2) + "px");
+    R_.style.setProperty("--rcx", cx + "px"); R_.style.setProperty("--rcy", cy + "px"); R_.style.setProperty("--rR", R + "px"); R_.style.setProperty("--rRx", RX + "px");
+    R_.style.setProperty("--rbb", Math.round(H - cy - R - BH / 2) + "px"); R_.style.setProperty("--rsb", "6px");
+    if (ringEl._R !== R + "|" + RX) { ringEl._R = R + "|" + RX; ringEl.innerHTML = ringDisc(RX, R) }
+    ringEl.style.left = cx - RX - 12 + "px"; ringEl.style.top = cy - R - 12 + "px";
+    rgNat = best.h; const was = RG; RG = { on: true, cx, cy, R, Rx: RX, z: s, card: g ? g.el : null }; window.sdRing = RG;
+    if (!was.on || was.cx !== cx || was.cy !== cy || was.R !== R || was.Rx !== RX) try { document.dispatchEvent(new CustomEvent("gm:ring", { detail: RG })) } catch (e) { }
+    rgBusy = false;
+  }
+  const ringLater = (ms, force) => { clearTimeout(rgT); rgT = setTimeout(() => ringFit(force), ms == null ? 80 : ms) };
+  addEventListener("resize", () => ringLater(120, true));
+  document.addEventListener("focusout", () => setTimeout(() => { if (rgPend) ringFit() }, 30));
+  if (window.ResizeObserver) new ResizeObserver(() => { if (!RG.on || rgBusy) return; const h = page.offsetHeight;      // содержимое выросло / уменьшилось заметно — подогнать
+    if (Math.abs(h - rgNat) > Math.max(14, rgNat * .06)) ringLater(160) }).observe(page);
+  window.sdRing = RG;
   /* ---------- прогресс упражнения: всё ли заполнено ---------- */
   function prog(g) {
     if (g.kind === "memo" || g.oral) return { have: 0, need: 0 };
@@ -389,7 +465,8 @@
       const sv = document.createElementNS("http://www.w3.org/2000/svg", "svg"); sv.setAttribute("class", "sd-gm-thr"); sv.setAttribute("aria-hidden", "true");
       m.insertBefore(sv, m.firstChild); m._gmThr = sv; m.classList.add("gm-m"); let seen = {};
       m._gmDraw = () => {
-        const R = m.getBoundingClientRect(); sv.setAttribute("width", R.width); sv.setAttribute("height", R.height); sv.setAttribute("viewBox", `0 0 ${R.width} ${R.height}`);
+        const R = m.getBoundingClientRect(), k = (R.width && m.offsetWidth / R.width) || 1;      // ⭕ в круге страница под zoom: координаты — в его единицах
+        sv.setAttribute("width", R.width * k); sv.setAttribute("height", R.height * k); sv.setAttribute("viewBox", `0 0 ${R.width} ${R.height}`);
         const L = [...m.querySelectorAll(".ia-ml.ia-c")], Rr = [...m.querySelectorAll(".ia-mr.ia-c")], now = {}; let h = "";
         L.forEach(l => { const c = l.style.getPropertyValue("--ia-bd"), r = Rr.find(x => x.style.getPropertyValue("--ia-bd") === c); if (!r) return;
           const cb = l.nextElementSibling && l.nextElementSibling.classList.contains("cb") ? l.nextElementSibling : l, a = cb.getBoundingClientRect(), b = r.getBoundingClientRect(), x1 = a.right - R.left + 1, y1 = a.top + a.height / 2 - R.top, x2 = b.left - R.left + 2, y2 = b.top + b.height / 2 - R.top, k = txt(l).slice(0, 20) + ">" + txt(r).slice(0, 20), dx = Math.max(24, (x2 - x1) * .5);
@@ -944,6 +1021,31 @@
 
   /* =================== стили =================== */
   function CSS() { return `@media screen{
+
+/* ⭕ круг (12.12) */
+html.gm-ring,html.gm-ring body{overflow:hidden!important;height:100%}
+html.gm-ring body{background:#F6F1E6}
+.sd-gm-o{position:fixed;z-index:0;pointer-events:none;filter:drop-shadow(0 18px 34px rgba(120,70,0,.16))}
+.sd-gm-o svg{display:block}
+html.gm-ring .page{position:fixed!important;left:var(--rx)!important;top:var(--ry)!important;width:var(--rl)!important;max-width:none!important;margin:0!important;padding:0!important;min-height:0!important;zoom:var(--rz);
+ background:none!important;box-shadow:none!important;border:0!important;z-index:2}
+html.gm-ring .page>.chap,html.gm-ring .page .lk-stkrow,html.gm-ring .page .lk-stks{display:none!important}
+html.gm-ring .page>.ex.gm-card{grid-template-columns:1fr!important}
+html.gm-ring .page>.ex.gm-card>.side:empty{display:none}
+html.gm-ring .page .reading{margin-left:0!important}
+html.gm-ring .gm-r2 .it{display:grid!important;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start}
+html.gm-ring .gm-r2 .it>:not(p){grid-column:1/-1}
+html.gm-ring .page>.ex.gm-card,html.gm-ring .page>.rule.gm-card{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+html.gm-ring .page>.ex.gm-card>.lk-fr,html.gm-ring .page .reading>.lk-fr{display:none!important}
+html.gm-ring .page>.ex.gm-card *{scrollbar-width:none}
+html.gm-ring .page>.ex.gm-card ::-webkit-scrollbar{display:none}
+html.gm-ring .page>.pic.gm-show{margin:0 auto 8px!important;max-width:70%}
+html.gm-ring .sd-gm-head{justify-content:center;margin:0 0 4px}
+html.gm-ring .sd-gm-head .sd-gm-pos{margin-left:0}
+html.gm-ring .sd-gm-bar{bottom:var(--rbb)!important}
+html.gm-ring .sitebar{position:fixed!important;top:auto!important;bottom:var(--rsb,6px)!important;left:0;right:0;padding:0 14px!important;z-index:860}
+html.gm-ring .sitebar .sb-dock{max-width:max-content}
+html.gm-ring .sd-gm-pill{display:none}
 .sd-gm-pill{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:870;font:700 15px/1 var(--sd-font,"Golos Text",system-ui,sans-serif);padding:11px 20px;border-radius:24px;border:2px solid #E39A2D;background:#fff;color:#B4650B;box-shadow:0 8px 24px -10px rgba(120,70,0,.45);cursor:pointer}
 .sd-gm-pill:hover{background:#FFF4DE}
 html.gm .page>.ex:not(.gm-show),html.gm .page>.sec,html.gm .page>.lvl,html.gm .page>.rule:not(.gm-show),html.gm .page>.pic:not(.gm-show),html.gm .page>.dc-ground,html.gm .page>.lnav,html.gm .page>.foot,html.gm .page>.ex.lx-ghost{display:none!important}
