@@ -301,15 +301,40 @@
   const RIM_ICO = b => b.classList.contains("ia-reset") ? "↺" : b.classList.contains("lx-key") ? (/🔒/.test(b.textContent) ? "🔒" : "🔑") : b.classList.contains("mk-b") ? (b.classList.contains("on") ? "✓" : "☐")
     : ([...String(b.textContent || "").trim()][0] || "•");
   let rimObs = null, rimFor = null, lastIt = null;
-  function popShow(btn, html) {
+  function popShow(btn, html, wide) {
     if (!popEl.hidden && popEl._b === btn) return popHide();
     popEl.innerHTML = `<button type="button" class="sd-gm-popx" aria-label="${esc(RTX.close)}">✕</button><div class="sd-gm-popb">${html}</div>`; popEl.hidden = false; popEl._b = btn;
-    if (!popEl.parentNode) document.body.appendChild(popEl);
-    const r = btn.getBoundingClientRect(), w = Math.min(340, innerWidth - 24); popEl.style.width = w + "px";
+    if (!popEl.parentNode) document.body.appendChild(popEl); popEl._w = wide || 340; popPlace(btn);
+  }
+  function popPlace(btn) {
+    const r = btn.getBoundingClientRect(), w = Math.min(popEl._w || 340, innerWidth - 24); popEl.style.width = w + "px";
     let x = r.right + 12, y = r.top - 10; if (x + w > innerWidth - 10) x = r.left - w - 12; popEl.style.left = Math.max(10, x) + "px";
     popEl.style.top = Math.max(10, Math.min(innerHeight - popEl.offsetHeight - 10, y)) + "px";
     popEl.querySelector(".sd-gm-popx").onclick = popHide;
   }
+  /* картинка под 💡 — в самое просторное свободное место (над заданием, под ним или сбоку от круга), чтобы вопросы оставались видны; окно можно перетащить */
+  function picPlace(g, rb) {
+    const im = popEl.querySelector(".sd-gm-pic img,.sd-gm-pic svg"); if (!im) return popPlace(rb);
+    const a = (im.naturalWidth && im.naturalHeight) ? im.naturalWidth / im.naturalHeight : 1.6, W = innerWidth, H = innerHeight, sb = document.querySelector(".sitebar .sb-dock");
+    const Bs = [...g.el.querySelectorAll(".gm-lens")].map(b => b.getBoundingClientRect()).filter(r => r.height);
+    const top = Bs.length ? Math.min(...Bs.map(r => r.top)) : RG.cy, bot = Bs.length ? Math.max(...Bs.map(r => r.bottom)) : RG.cy, yb = H - (sb ? sb.offsetHeight + 16 : 12), yt = Math.max(10, (RG.top || 0) + 8);
+    const side = Math.max(10, RG.cx - RG.Rx - BAND - 10);
+    const regs = [[10, yt, W - 10, top - 12], [10, bot + 12, W - 10, yb], [10, 10, side, yb], [W - side, 10, W - 10, yb]];
+    popEl.style.width = "640px"; im.style.maxHeight = "none"; const ih = im.getBoundingClientRect().height, extra = popEl.offsetHeight - ih;
+    let best = null; regs.forEach(([x0, y0, x1, y1]) => { const w = Math.min(x1 - x0 - 34, (y1 - y0 - extra) * a, 820); if (w > 0 && (!best || w > best.w)) best = { w, x0, y0, x1, y1 } });
+    if (!best || best.w < 260) { im.style.maxHeight = ""; popEl._w = 640; return popPlace(rb) }
+    let w = best.w; for (let i = 0; i < 4; i++) { popEl.style.width = Math.round(w + 34) + "px"; im.style.maxHeight = Math.floor(w / a) + "px";
+      const over = popEl.offsetHeight - (best.y1 - best.y0); if (over <= 0) break; w = Math.max(200, w - over * a - 4) }
+    const h = popEl.offsetHeight; popEl.style.left = Math.round((best.x0 + best.x1) / 2 - popEl.offsetWidth / 2) + "px";
+    popEl.style.top = Math.round(Math.max(best.y0, Math.min(best.y1 - h, (best.y0 + best.y1) / 2 - h / 2))) + "px";
+  }
+  popEl.addEventListener("pointerdown", e => {
+    if (e.button || e.target.closest("button,a,input,textarea,.ia-chip,[contenteditable]")) return; e.preventDefault();
+    const x0 = e.clientX - popEl.offsetLeft, y0 = e.clientY - popEl.offsetTop; popEl.classList.add("drag");
+    const mv = ev => { popEl.style.left = Math.max(-popEl.offsetWidth + 60, Math.min(innerWidth - 60, ev.clientX - x0)) + "px"; popEl.style.top = Math.max(0, Math.min(innerHeight - 40, ev.clientY - y0)) + "px" };
+    const up = () => { popEl.classList.remove("drag"); removeEventListener("pointermove", mv); removeEventListener("pointerup", up) };
+    addEventListener("pointermove", mv); addEventListener("pointerup", up);
+  });
   function popHide() { popEl.hidden = true; popEl._b = null; bankOut() }
   document.addEventListener("pointerdown", e => { const g = G[cur];
     if (!popEl.hidden && !popEl.contains(e.target) && !e.target.closest(".sd-gm-rb,.sd-gm-ok,.sd-gm-prev,.sd-gm-ck") && !(g && g.el.contains(e.target))) popHide() }, true);
@@ -356,7 +381,7 @@
     const h = g.el.querySelector("h2,h3"), tp = ringEl.querySelector(".sd-gm-rtx textPath"); if (tp) tp.textContent = secShort(g);
     const hb = h ? [...h.querySelectorAll("button")].filter(b => !b.hidden) : [];
     if (rimFor !== h) { if (rimObs) rimObs.disconnect(); rimFor = h; if (h && window.MutationObserver) { rimObs = new MutationObserver(() => { clearTimeout(rimObs._t); rimObs._t = setTimeout(rimSync, 40) }); rimObs.observe(h, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class", "title", "disabled", "hidden"] }) } }
-    const task = g.el.querySelector(".task"), hints = (() => { const L = [...g.el.querySelectorAll(".box,.side:not(:empty),.lk-stks")].filter(x => txt(x).trim()), seen = new Set();   // без повторов: вложенные и одинаковые — один раз
+    const task = g.el.querySelector(".task:not(.sd-gm-msg)"), hints = (() => { const L = [...g.el.querySelectorAll(".box,.side:not(:empty),.lk-stks")].filter(x => txt(x).trim()), seen = new Set();   // без повторов: вложенные и одинаковые — один раз
       return L.filter(x => !L.some(y => y !== x && y.contains(x))).filter(x => { const k = txt(x).replace(/\s+/g, " ").trim(); if (seen.has(k)) return false; seen.add(k); return true }) })(), fall = g.el.querySelector(".sd-gm-fall");
     const tools = [];
     const ttl = () => { if (!h) return ""; const k = h.cloneNode(true); k.querySelectorAll("button,.stars,.num,.gm-rim-x").forEach(x => x.remove());
@@ -364,8 +389,10 @@
     if (h || task) tools.push({ ico: "ℹ️", t: RTX.task, fn: rb => popShow(rb, `<b class="sd-gm-pt">${esc(ttl())}</b>${task ? `<p>${esc(txt(task))}</p>` : ""}`) });
     const bank = g.el.querySelector(".box.ia-bank");
     const H2 = hints.map(x => { if (!bank || !x.contains(bank)) return x.innerHTML; const k = x.cloneNode(true); k.querySelectorAll(".box.ia-bank").forEach(b => b.remove()); return k.innerHTML }).filter(h_ => h_.replace(/<[^>]*>/g, "").trim());
-    if (hints.length || bank) tools.push({ ico: "💡", t: RTX.hints, fn: rb => { popShow(rb, (bank ? `<div class="sd-gm-bankslot"></div>` : "") + H2.map(h_ => `<div class="sd-gm-ph">${h_}</div>`).join(""));
-      if (bank && !popEl.hidden) bankIn(bank) } });
+    const pics = [...g.el.querySelectorAll(".pic")].filter(x => x.querySelector("img,svg"));     // картинка к заданию (описание картинки) — под 💡
+    if (hints.length || bank || pics.length) tools.push({ ico: "💡", t: RTX.hints, fn: rb => { popShow(rb, (pics.length ? `<div class="sd-gm-picslot"></div>` : "") + (bank ? `<div class="sd-gm-bankslot"></div>` : "") + H2.map(h_ => `<div class="sd-gm-ph">${h_}</div>`).join(""), pics.length ? 640 : 0);
+      if (popEl.hidden) return; const ps = popEl.querySelector(".sd-gm-picslot"); if (ps) pics.forEach(x => { const k = x.cloneNode(true); k.removeAttribute("style"); k.className = "sd-gm-pic"; ps.appendChild(k) });
+      if (bank) bankIn(bank); if (pics.length) { picPlace(g, rb); popEl.querySelectorAll(".sd-gm-pic img").forEach(im => { if (!im.complete) im.onload = () => picPlace(g, rb) }) } } });
     if (g.el.querySelector(".sd-va-b,.sd-gm-dmic")) tools.push({ ico: "🎤", t: RTX.mic, fn: micGo });
     if (fall) tools.push({ ico: "🔄", t: RTX.flip, fn: () => fall.click() });
     hb.forEach(b => tools.push({ ico: RIM_ICO(b), t: (b.title || b.textContent || "").trim(), on: b.classList.contains("on"), dis: b.disabled, fn: () => b.click() }));
@@ -425,6 +452,7 @@
   function lensBlocks(g) {
     const out = [], skip = ".lk-fr,.lk-stks,.lk-stkrow,.box,.task,.pic,.side,.sd-gm-head,.dc-layer,h2,h3,.sd-gm-rec,script,style";
     const walk = box => [...box.children].forEach(c => { if (c.matches(skip) || c.offsetParent === null) return;
+      if (c.matches(".reading") && secShort(g) === RTX.speak && c.nextElementSibling && c.nextElementSibling.matches(".it") && c.nextElementSibling.querySelector(".n")) { c.classList.add("gm-sit"); out.push(c); return }
       if (c.matches(".it,.reading") || (c.tagName === "DIV" && !c.className && c.children.length && ![...c.childNodes].some(n => n.nodeType === 3 && n.data.trim()))) walk(c); else out.push(c) });
     walk(g.el); return out;
   }
@@ -438,14 +466,26 @@
     for (let it = 0; it < 3; it++) {
       h = page.offsetHeight * z; y0 = Math.max(ytop, (ytop + ybot) / 2 - h / 2); R_.style.setProperty("--ry", (y0 / z).toFixed(2) + "px"); minW = 1e9;
       B.forEach(b => { const r = b.getBoundingClientRect(); if (!r.height) return; let far = Math.max(Math.abs(r.top - cy), Math.abs(r.bottom - cy));
-        if (r.height > 140) far = Math.max(Math.min(Math.abs(r.top - cy), Math.abs(r.bottom - cy)), far * .8);     // высокий блок (карточки, пары) — углы чуть заходят на дугу
         const w = chord(cy + far) - 2 * pad;
         minW = Math.min(minW, w); b.style.maxWidth = Math.max(170, w) / z + "px" });
     }
     h = page.offsetHeight * z; y0 = Math.max(ytop, (ytop + ybot) / 2 - h / 2); R_.style.setProperty("--ry", (y0 / z).toFixed(2) + "px");
     const wide = B.some(b => { const r = b.getBoundingClientRect(), mw = parseFloat(b.style.maxWidth) * z; if (!r.height) return false;     // таблица не сжимается — вылезла бы за круг
       return b.scrollWidth * z > mw + 6 || [...b.querySelectorAll("table,img,.ia-build,.sd-gm-fc")].some(x => x.getBoundingClientRect().right > r.left + mw + 6) });
-    return y0 + h <= ybot + 1 && minW >= 230 && !wide;
+    return y0 + h <= ybot + 1 && minW >= 230 && !wide && inLens(g, Ax, Ay);
+  }
+  /* 12.12: ничто не выходит за круг — проверяем углы всех видимых рамок, фонов и строк текста упражнения (а не только блоков) */
+  function inLens(g, Ax, Ay) {
+    if (!g) return true; const { cx, cy } = RG, m = 4, ok = (x, y) => ((x - cx) / (Ax - m)) ** 2 + ((y - cy) / (Ay - m)) ** 2 <= 1;
+    for (const e of g.el.querySelectorAll(".gm-lens, .gm-lens *")) {
+      if (e.closest("svg")) continue; const r = e.getBoundingClientRect(); if (r.width < 3 || r.height < 3) continue;
+      if (ok(r.left, r.top) && ok(r.right, r.top) && ok(r.left, r.bottom) && ok(r.right, r.bottom)) continue;
+      const cs = getComputedStyle(e); if (cs.visibility === "hidden" || cs.position === "absolute" && e.classList.contains("lx-lines")) continue;
+      const seen = parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== "none" || parseFloat(cs.borderLeftWidth) > 0 && cs.borderLeftStyle !== "none" || cs.backgroundColor !== "rgba(0, 0, 0, 0)" || cs.backgroundImage !== "none" || cs.boxShadow !== "none"
+        || [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()) || /^(IMG|CANVAS|INPUT|TEXTAREA|BUTTON)$/.test(e.tagName);
+      if (seen) return false;
+    }
+    return true;
   }
   function ringFit(force, keepPlan) {
     if (!ringWant()) return ringOff();
@@ -1362,7 +1402,7 @@ html.gm-sw-l .sd-gm-o1,html.gm-sw-r .sd-gm-o1{animation:gm-ringpulse .8s ease}
 html.gm-ring .page{position:fixed!important;left:var(--rx)!important;top:var(--ry)!important;width:var(--rl)!important;max-width:none!important;margin:0!important;padding:0!important;min-height:0!important;zoom:var(--rz);
  background:none!important;box-shadow:none!important;border:0!important;z-index:2}
 html.gm-ring .page>.chap,html.gm-ring .page .lk-stkrow,html.gm-ring .page .lk-stks,html.gm-ring .page .sd-gm-head,html.gm-ring .page .dc-layer,html.gm-ring .page>.pic,
-html.gm-ring .page .gm-show h2,html.gm-ring .page .gm-show h3,html.gm-ring .page .gm-show .task,html.gm-ring .page .gm-show .pic,html.gm-ring .page .gm-show .box,html.gm-ring .page .gm-show .side,
+html.gm-ring .page .gm-show h2,html.gm-ring .page .gm-show h3,html.gm-ring .page .gm-show .task:not(.sd-gm-msg),html.gm-ring .page .gm-show .pic,html.gm-ring .page .gm-show .box,html.gm-ring .page .gm-show .side,
 html.gm-ring .page .gm-show .sd-va-b,html.gm-ring .page .gm-show .sd-gm-dmic,html.gm-ring .page .gm-show .sd-gm-fbar,html.gm-ring .page .gm-show .sd-gm-rec,html.gm-ring .page .gm-show .lx-ihint{display:none!important}
 html.gm-ring .page>.ex.gm-card,html.gm-ring .page>.rule.gm-card{display:block!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
 html.gm-ring .page>.ex.gm-card>.lk-fr,html.gm-ring .page .reading>.lk-fr,html.gm-ring .page .reading::before,html.gm-ring .page .reading::after{display:none!important}
@@ -1374,6 +1414,13 @@ html.gm-ring .gm-lens{margin-left:auto!important;margin-right:auto!important;box
 html.gm-ring .page,html.gm-ring .page .gm-show{color:#22303F}
 html.gm-ring .gm-ck-off{display:none!important}
 html.gm-ring .match.gm-m{grid-auto-flow:row dense}
+html.gm-ring .gm-show .match{margin-left:auto!important;margin-right:auto!important;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr)!important}
+html.gm-ring .gm-show .match.lx-mline{grid-template-columns:minmax(0,1fr) 104px minmax(0,1fr)!important}
+/* ситуация (описание) отличается от вопросов и пунктов: курсив, своя подложка и полоска */
+html.gm-ring .gm-show .reading.gm-sit{background:linear-gradient(180deg,rgba(226,236,247,.72),rgba(236,242,249,.55))!important;border:0!important;border-left:4px solid #8FA9C6!important;border-radius:4px 14px 14px 4px!important;
+ padding:10px 18px!important;font-family:"Lora","Georgia",serif!important;font-style:italic;color:#34506F!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+html.gm-ring .gm-show .reading.gm-sit p{font-family:inherit!important;color:inherit!important}
+html.gm-ring .gm-show .it .hint{font-family:"Lora","Georgia",serif;font-style:italic;color:#46617F;background:rgba(226,236,247,.6);border-radius:8px;padding:1px 8px}
 html.gm-ring .match .gm-mL{grid-column:1}html.gm-ring .match .gm-mC{grid-column:2}html.gm-ring .match .gm-mR{grid-column:3}
 .gm-ck-in{animation:gm-ck .45s cubic-bezier(.2,.9,.3,1) both}
 @keyframes gm-ck{from{opacity:0;transform:translateX(var(--ckd,26px))}}
@@ -1413,6 +1460,9 @@ html:not(.gm-ring) .sd-gm-nav,html:not(.gm-ring) .sd-gm-ck,html:not(.gm-ring) .s
 .sd-gm-popx{position:absolute;right:8px;top:6px;border:0;background:none;font-size:15px;color:#6B7E96;cursor:pointer}
 .sd-gm-pt{display:block;margin:0 22px 6px 0;font:600 15px/1.35 "Unbounded","Onest",sans-serif;color:#2F4A6B}
 .sd-gm-popb p{margin:0 0 6px}
+.sd-gm-pic{margin:0 0 8px;text-align:center}.sd-gm-pic img,.sd-gm-pic svg{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain;border-radius:10px}
+.sd-gm-pop{max-height:calc(100vh - 20px);overflow:auto;cursor:grab}.sd-gm-pop.drag{cursor:grabbing;user-select:none}
+.sd-gm-pic img{width:auto;max-width:100%;margin:0 auto}
 .sd-gm-ph{background:#F4F7FB;border:1px solid #DCE4EE;border-radius:10px;padding:8px 10px;margin:6px 0}
 .sd-gm-ph p{margin:2px 0}
 .sd-gm-bankslot .box.ia-bank{display:flex!important;flex-wrap:wrap;gap:4px;margin:0 0 6px;padding:6px;background:#F4F7FB;border:1px solid #DCE4EE;border-radius:10px}
