@@ -803,3 +803,9 @@ html.sd-inmeet .sx-bulb,html.sd-inmeet .sb-dock *{animation:none!important}
 @keyframes sd-pk-pop{40%{transform:scale(1.12)}}
 @media (prefers-reduced-motion:reduce){.page .ex .ia-pick.sd-pk-solved .ia-opt.on{animation:none}}
 @media print{.page .ex p.sd-pk-ok,.page .ex p.sd-pk-bad{background:none!important;box-shadow:none}}
+
+/* Sprich-Kern: ответ-предложение по словам (HANDOFF §76) — красное ошибка, жёлтое окончание, пунктир не на месте, ‸ пропущено */
+.lx-ck{font-style:italic;color:var(--ink,#1C2238)}.lx-ckf,.lx-ckr{display:block}.lx-fix s{color:#B42318}
+.sd-ck-t{font-style:normal;border-radius:4px;padding:0 2px}.sd-ck-t.bad,.sd-ck-t.x{background:#FFD9D2;color:#B42318;text-decoration:underline wavy #D92D20 1px;text-underline-offset:3px}
+.sd-ck-t.x{text-decoration:line-through #B42318}.sd-ck-t.near{background:#FFEDB3;color:#8A5A00}.sd-ck-t.mv{background:#FFE7D6;color:#B54708;border-bottom:2px dashed #E04F16;border-radius:2px}
+.sd-ck-t.miss{color:#D92D20;font-weight:800;padding:0 1px;cursor:help}
