@@ -3,52 +3,107 @@
  "items": [
   {
    "id": "en13_U5_part1_0",
-   "s": "What day do you buy food?",
+   "s": "On Saturday morning, Maya goes to the store.",
    "src": "part1.html"
   },
   {
    "id": "en13_U5_part1_1",
-   "s": "Do you walk to the store?",
+   "s": "I need your help.",
    "src": "part1.html"
   },
   {
    "id": "en13_U5_part1_2",
-   "s": "Is your supermarket big or small?",
+   "s": "Thank you, dear.",
    "src": "part1.html"
   },
   {
    "id": "en13_U5_part1_3",
-   "s": "What do you eat for breakfast?",
+   "s": "Let's go together.",
    "src": "part1.html"
   },
   {
    "id": "en13_U5_part1_4",
-   "s": "Do you drink water every day?",
+   "s": "Maya's shopping is slow today, but she's smiling.",
    "src": "part1.html"
   },
   {
    "id": "en13_U5_part1_5",
-   "s": "Do you like sweet food?",
+   "s": "My little brother drinks warm before bed.",
    "src": "part1.html"
   },
   {
    "id": "en13_U5_part1_6",
-   "s": "What is important in a supermarket?",
+   "s": "Dad is cooking a whole for us.",
    "src": "part1.html"
   },
   {
    "id": "en13_U5_part1_7",
-   "s": "Can you help me, please?",
+   "s": "We need three for this cake.",
    "src": "part1.html"
   },
   {
    "id": "en13_U5_part1_8",
-   "s": "Today her shopping takes a long time.",
+   "s": "He opens two of soup for lunch.",
    "src": "part1.html"
   },
   {
    "id": "en13_U5_part1_9",
-   "s": "Johnson likes talking about the HOA.",
+   "s": "Ben is tall.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en13_U5_part1_10",
+   "s": "He the top shelf with no problem.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en13_U5_part1_11",
+   "s": "There are two big in our town.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en13_U5_part1_12",
+   "s": "Little kids love pushing the shopping .",
+   "src": "part1.html"
+  },
+  {
+   "id": "en13_U5_part1_13",
+   "s": "Excuse me, I'm the coffee.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en13_U5_part1_14",
+   "s": "Our supermarket works on Sundays too.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en13_U5_part1_15",
+   "s": "Please buy a bank of tomatoes for dinner.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en13_U5_part1_16",
+   "s": "My sister always has a bottle with water.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en13_U5_part1_17",
+   "s": "Grandpa eats bread with butter every morning.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en13_U5_part1_18",
+   "s": "The aisle with pasta is on the left.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en13_U5_part1_19",
+   "s": "We're searching the eggs.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en13_U5_part1_20",
+   "s": "Where are they?",
    "src": "part1.html"
   }
  ]
