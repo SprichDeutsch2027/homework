@@ -1,0 +1,415 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "epd2_part3_0",
+   "s": "Da bin ich nur teilweise Ihrer Meinung.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_1",
+   "s": "Worum geht es in der Grafik?",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_2",
+   "s": "Fassen Sie die wichtigsten Ergebnisse kurz zusammen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_3",
+   "s": "Was fällt Ihnen besonders auf?",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_4",
+   "s": "Wie erklären Sie das?",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_5",
+   "s": "Welche dieser Gewohnheiten würden Sie selbst gern ändern – und warum?",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_6",
+   "s": "Wie ist die Situation in Ihrer Heimat?",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_7",
+   "s": "Was könnten Schulen, Universitäten oder der Staat tun, um junge Menschen zu unterstützen?",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_8",
+   "s": "Wach um jeden Preis?",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_9",
+   "s": "Immer mehr Studierende greifen in der Prüfungszeit zu Energydrinks.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_10",
+   "s": "Fachleute warnen vor den Folgen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_11",
+   "s": "Es ist kurz nach Mitternacht in der Bibliothek der Universität Graz.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_12",
+   "s": "Auf fast jedem zweiten Tisch steht eine bunte Dose.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_13",
+   "s": "„Ohne zwei Energydrinks schaffe ich das Lernen nicht mehr“, sagt Jakob, 23, 1 im Jänner drei Prüfungen in Betriebswirtschaft ablegen muss.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_14",
+   "s": "Jakob ist kein Einzelfall.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_15",
+   "s": "Laut einer Befragung unter 1.800 Studierenden trinkt fast ein Drittel in der Prüfungszeit täglich mindestens einen Energydrink.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_16",
+   "s": "Vor fünf Jahren war es noch knapp ein Fünftel.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_17",
+   "s": "Der Konsum ist also deutlich gestiegen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_18",
+   "s": "Besonders beliebt sind Dosen mit einem halben Liter Inhalt, die im Supermarkt oft schon für einen Euro zu haben sind.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_19",
+   "s": "Als Hauptgrund nennen die Befragten den Leistungsdruck, 2 viele als große Belastung erleben.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_20",
+   "s": "Zwar macht eine Dose kurzfristig wach, 3 die Konzentration lässt schon nach wenigen Stunden deutlich nach.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_21",
+   "s": "„Wer mehrere Dosen am Tag trinkt, riskiert Herzrasen, Schlafstörungen und völlige Erschöpfung“, erklärt die Wiener Ernährungsmedizinerin Ulrike Haider.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_22",
+   "s": "Besonders gefährlich sei die Kombination mit Alkohol.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_23",
+   "s": "Die psychologische Beratungsstelle der Universität setzt deshalb auf Prävention: Seit Herbst bietet sie Workshops an, in denen Studierende lernen, ihre Lernzeit besser zu planen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_24",
+   "s": "Wer bereits Probleme hat, kann dort auch eine anonyme Einzelberatung in Anspruch nehmen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_25",
+   "s": "Die Nachfrage ist groß: Allein im November waren alle Termine innerhalb einer Woche vergeben.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_26",
+   "s": "„Statt zur Dose zu greifen, sollte man regelmäßig Pausen machen und ausreichend schlafen“, rät die Psychologin Martina Kern.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_27",
+   "s": "Jakob hat den Workshop bereits besucht.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_28",
+   "s": "Im nächsten Semester will er auf Energydrinks verzichten.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_29",
+   "s": "Statt einer bunten Dose steht jetzt eine Wasserflasche neben seinen Büchern.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_30",
+   "s": "„Nicht nur meine Noten, sondern auch mein Wohlbefinden ist mir wichtig“, sagt er.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_31",
+   "s": "Aufgabe 1 · Kurzantworten 5 P.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_32",
+   "s": "Beantworten Sie die Fragen bzw. vervollständigen Sie die Sätze mit maximal vier Wörtern.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_33",
+   "s": "Was muss Jakob im Jänner tun?",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_34",
+   "s": "Wie viele Studierende trinken in der Prüfungszeit täglich Energydrinks?",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_35",
+   "s": "Was nennen die Befragten als Hauptgrund für den Konsum?",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_36",
+   "s": "Wovon kann man laut Ulrike Haider mit der Zeit abhängig werden?",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_37",
+   "s": "Was sollte man laut Martina Kern statt Energydrinks tun?",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_38",
+   "s": "Aufgabe 2 · Lückentext a–d 5 P.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_39",
+   "s": "Welches Wort passt in die jeweilige Lücke?",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_40",
+   "s": "Es gibt zu jeder Lücke vier Möglichkeiten (a–d).",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_41",
+   "s": "Formen Sie die unterstrichenen Textteile um (Nebensätze, Infinitivkonstruktionen, Passiv), ohne den Inhalt zu verändern.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_42",
+   "s": "Die von vielen Jugendlichen unterschätzte Gefahr von Online-Spielen ist groß.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_43",
+   "s": "Kinder alkoholkranker Eltern haben ein höheres Risiko, selbst abhängig zu werden.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_44",
+   "s": "Online-Glücksspiel ist leicht zugänglich.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_45",
+   "s": "Deshalb steigt die Zahl der Betroffenen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_46",
+   "s": "Trotz zahlreicher Warnungen rauchen viele Jugendliche weiter.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_47",
+   "s": "Nach dem Abschluss der Therapie besucht Tom eine Selbsthilfegruppe.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_48",
+   "s": "Setzen Sie die Satzanfänge inhaltlich und sprachlich korrekt und logisch fort.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_49",
+   "s": "Verwenden Sie verschiedene Verben und komplexe Strukturen und variieren Sie die Satzanschlüsse.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_50",
+   "s": "Einfache Sätze: 2 Punkte, komplexere Sätze: 3 Punkte.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_51",
+   "s": "Schreiben Sie einen argumentativen Text von 230–250 Wörtern.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_52",
+   "s": "Werbeverbot für Alkohol?",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_53",
+   "s": "In Österreich wird jedes Jahr viel Geld für Alkoholwerbung ausgegeben – im Fernsehen, auf Plakaten und immer öfter in sozialen Netzwerken.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_54",
+   "s": "Gesundheitsexpertinnen und -experten fordern deshalb ein Werbeverbot nach dem Vorbild der Tabakwerbung: Wer Jugendliche schützen wolle, dürfe Alkohol nicht als Teil eines glücklichen und erfolgreichen Lebens zeigen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_55",
+   "s": "Die Getränkeindustrie hält dagegen: Erwachsene seien mündig genug, selbst zu entscheiden, und ein Verbot gefährde Arbeitsplätze und Sportveranstaltungen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_56",
+   "s": "Geben Sie kurz die zentrale Aussage des Textausschnitts in eigenen Worten wieder.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_57",
+   "s": "Nehmen Sie zu der Forderung Stellung.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_58",
+   "s": "Begründen Sie Ihre Meinung mit sachlichen Argumenten.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_59",
+   "s": "Schlagen Sie weitere Maßnahmen vor, die Jugendliche vor Alkoholmissbrauch schützen könnten.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_60",
+   "s": "Begründen Sie Ihre Vorschläge.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_61",
+   "s": "Radiointerview: E-Zigaretten – harmloser als Zigaretten? 3 P.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_62",
+   "s": "Sie hören einen kurzen Ausschnitt zum Thema E-Zigaretten bei Jugendlichen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_63",
+   "s": "Achtung: Alle drei Antworten kommen im Text vor – aber nur eine passt genau zur Frage.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_64",
+   "s": "Hören Sie so oft Sie wollen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_65",
+   "s": "Wie viele der befragten Wiener Schüler dampfen regelmäßig?",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_66",
+   "s": "Wer hält E-Zigaretten ohne Einschränkung für einen guten Weg, mit dem Rauchen aufzuhören?",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_67",
+   "s": "Worin gibt Dr.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_68",
+   "s": "Mayr Herrn Berger recht?",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_69",
+   "s": "Diskussion: Sportwetten – Spaß oder Suchtgefahr? 7 P.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_70",
+   "s": "Sie hören einen Beitrag zum Thema Sportwetten und Glücksspielsucht.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_71",
+   "s": "Lesen Sie zuerst 90 Sekunden lang die Aufgaben.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_72",
+   "s": "Danach hören Sie den Text zweimal.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_73",
+   "s": "Kreuzen Sie beim Hören an, welche Aussage (a, b oder c) stimmt – es gibt jeweils nur eine richtige Lösung.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_74",
+   "s": "Nach dem zweiten Hören haben Sie 60 Sekunden, um Ihre Antworten zu kontrollieren.",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_75",
+   "s": "Was hat sich laut der Suchtberaterin verändert?",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_76",
+   "s": "Was wendet der Sportjournalist ein?",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_77",
+   "s": "Warum hält die Suchtberaterin Live-Wetten für besonders riskant?",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_78",
+   "s": "Worin stimmt der Sportjournalist der Suchtberaterin vollständig zu?",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_79",
+   "s": "Was sollte bei der Anmeldung als Erstes passieren?",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_80",
+   "s": "Wer meint, dass ältere Männer das größte Problem sind?",
+   "src": "part3.html"
+  },
+  {
+   "id": "epd2_part3_81",
+   "s": "Was sagt die Suchtberaterin über viele Jugendliche?",
+   "src": "part3.html"
+  }
+ ]
+}
