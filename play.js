@@ -907,6 +907,30 @@
     window.__gm.voice = { run: (ei, i) => { const ex = EXS()[ei]; if (!ex) return; if (!ex._va) vSetup(ex); const d = (ex._va || []).find(x => x.i === i); return d ? vRun(d) : null }, items: ei => (EXS()[ei] || {})._va };
   }
 
+  /* =================== 🎙 Запись голоса ученика — кнопка у упражнений на говорение (только преподаватель в Sprich Meet, HANDOFF §73) ===================
+     Пишет meet.js (рамка-родитель, window.sdMeetRec): звук ученика из звонка, все записи — письмом в конце звонка. Ученик кнопки не видит. */
+  const RECT = { ru: { rec: "⏺ Записать ученика", on: s => `⏹ Стоп · ${s}`, tip: "Записать голос ученика к этому упражнению. Записи придут вам на почту в конце звонка. Кнопку видите только вы." },
+                 uk: { rec: "⏺ Записати учня", on: s => `⏹ Стоп · ${s}`, tip: "Записати голос учня до цієї вправи. Записи прийдуть вам на пошту наприкінці дзвінка. Кнопку бачите лише ви." } };
+  const MREC = () => { try { return window.parent !== window && window.parent.sdMeetRec ? window.parent.sdMeetRec : null } catch (e) { return null } };
+  const SPK_SEC = /говор|мовлен|речь|sprechen|speaking|перевод|переклад/i;
+  const SPK_NAME = /sprechen|speaking|говор|монолог|диалог|діалог|дебат|голосов|расскаж|розкаж|перескаж|скажи|опыт|досвід|про меня|про мене|ролев|рольов|vortrag|diskussion|präsentation|interview|gespräch/i;
+  const SLUG = location.pathname.split("/").filter(Boolean).slice(-2, -1)[0] || "";
+  const speakG = G.filter(g => g.kind === "ex" && (SPK_SEC.test(g.secT) || SPK_NAME.test(g.name) || SPK_NAME.test(txt(g.el.querySelector("h2")))));
+  const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  function recUi() {
+    const M = MREC(); let can = false, st = null; try { can = !!(M && M.can && M.can()); st = can && M.state ? M.state() : null } catch (e) { can = false }
+    const R = RECT[lang()];
+    speakG.forEach(g => {
+      const h = g.el.querySelector("h2"); if (!h) return; let b = h.querySelector(".sd-rec-b");
+      if (!can) { if (b) b.remove(); return }
+      if (!b) { b = document.createElement("button"); b.type = "button"; b.className = "sd-rec-b"; b.title = R.tip; h.appendChild(b);
+        b.onclick = e => { e.preventDefault(); e.stopPropagation(); const M2 = MREC(); if (!M2) return; try { M2.toggle({ ex: g.num, name: g.name, les: SLUG, title: document.title, page: location.pathname }) } catch (x) { } recUi() } }
+      const on = !!(st && st.on && st.ex === g.num && st.page === location.pathname);
+      b.classList.toggle("on", on); b.textContent = on ? R.on(mmss(st.sec || 0)) : R.rec;
+    });
+  }
+  if (speakG.length && window.parent !== window) { setInterval(recUi, 1000); recUi() }
+
   /* ---------- старт ---------- */
   function start() {
     if (!GAME_OK) { ON = false; return }
@@ -1146,6 +1170,9 @@ html.gm .sd-gm-said.on{background:#3FA35B;border-color:#3FA35B;color:#fff}
 .match .sd-va-r{font-size:12.5px;padding:3px 8px}
 .sd-gm-dmic{width:42px;height:42px;border-radius:50%;border:2px solid #E8D3F5;background:#FBF5FF;font-size:18px;cursor:pointer}
 .sd-gm-dh.sd-va-r{margin:0 0 8px}
-@media print{.sd-va-b,.sd-va-r,.sd-va-x,.sd-gm-dmic{display:none!important}}
+.sd-rec-b{margin-left:8px;flex:none;font:700 13px/1 var(--sd-font,system-ui,sans-serif);padding:6px 11px;border-radius:14px;border:1.5px solid #F3B5C4;background:#FFF0F3;color:#B4234A;cursor:pointer;white-space:nowrap}
+.sd-rec-b:hover{background:#FFE1E8}.sd-rec-b.on{background:#D9244F;border-color:#D9244F;color:#fff;animation:gm-recb 1.4s infinite}
+@keyframes gm-recb{0%,100%{box-shadow:0 0 0 0 rgba(217,36,79,.45)}50%{box-shadow:0 0 0 7px rgba(217,36,79,0)}}
+@media print{.sd-va-b,.sd-rec-b,.sd-va-r,.sd-va-x,.sd-gm-dmic{display:none!important}}
 @media print{.sd-gm-bar,.sd-gm-pill,.sd-gm-head,.sd-gm-menu,.sd-gm-flip,.sd-gm-deck,.sd-gm-rec,.sd-gm-gauge,.sd-gm-scales,.sd-gm-said,.sd-gm-say,.sd-gm-memo,.sd-gm-end,.sd-gm-thr{display:none!important}}` }
 })();

@@ -928,7 +928,7 @@
   }
   function live(on) {
     if (on && !S.live) { S.live = true; ckSent = 0; status(S.role === "s" && !S.verified ? "verifying" : ""); sendState(); statsOn(); $(".mt-dock").classList.add("on"); tryVerify() }
-    if (!on) { S.live = false; clearInterval(S.statT) }
+    if (!on) { S.live = false; clearInterval(S.statT); if (REC && REC.cur) recStop(); if (REC) recS(false) }
     dot();
   }
   function lost() {
@@ -968,6 +968,7 @@
     else if (m.t === "qreq" && S.role === "t") { send({ t: "q", q: qNow() }); if (S.pron) send({ t: "pron", on: true }) }
     else if (m.t === "pron" && S.role === "s") { if (!!m.on !== !!S.pron) { pronApply(!!m.on); toast(t(m.on ? "pronOn" : "pronOff")) } }
     else if (m.t === "pg" && S.role === "t") { S.sPage = { u: String(m.u || ""), ti: String(m.ti || "").slice(0, 120), pos: m.pos || null }; pgUpd() }
+    else if (m.t === "rec" && S.role === "s") recS(!!m.on)                // 🎙 преподаватель записывает голос ученика
     else if (m.t === "clk") clkRecv(m)                               // ⏱ часы урока
     else if (m.t === "pos" && S.role === "t") { if (S.sPage && m.u) { S.sPage.u = String(m.u); S.sPage.pos = m.pos || null } }
     else if (m.t === "go" && S.role === "s") { const x = okPath(m.u); if (x) { goPos(x.pathname + x.search + x.hash, m.pos, true); if (!m.lead) toast(t("opened")) } }
@@ -1412,9 +1413,114 @@
   }
   window.sdMeetClock = { get: () => CK && Object.assign({}, CK), air: onAir, boom: m => fireworks(m || 60) };   // для проверки
 
+  /* ---------- 🎙 запись голоса ученика к упражнениям на говорение (12.12, HANDOFF §73) ----------
+     Только преподаватель и только во время звонка: кнопка «⏺ Записать» у упражнения на говорение (play.js в рамке → window.sdMeetRec).
+     Пишется звук ученика (двое учеников — оба, смешанно), без звука преподавателя; у ученика в это время — пометка «🔴 идёт запись голоса».
+     Каждая запись сразу ложится в IndexedDB (sd_meet_rec), в конце звонка всё уходит одним письмом (или несколькими, если больше ~12 МБ)
+     через Code.gs v23 {type: "rec"} на почту владельца скрипта; не ушло — остаётся и уходит при следующем открытии Meet, плюс «⬇ Скачать». */
+  var REC = { cur: null, mem: [], n: 0, sending: false, state: "", err: "", boot: Date.now() };
+  const RT = {
+    uk: { rec: "Запис", noSnd: "Звуку учня немає — запис не почато", noRec: "Цей браузер не вміє записувати звук", sOn: "🔴 Викладач записує твій голос — для розбору помилок", stop: "Зупинити запис",
+          blk: n => `🎙 Записи голосу учня: ${n}`, send: "Надсилаю на пошту…", sent: "✓ Надіслано вам на пошту", old: "Не надіслано: сервер сайту ще не оновлено (Code.gs v23). Записи збережено на цьому комп'ютері — підуть самі, щойно сервер оновиться.",
+          err: "Не надіслано — записи збережено на цьому комп'ютері й підуть, коли відкриєте Meet наступного разу.", retry: "Надіслати ще раз", dl: "⬇ Завантажити файли", saved: n => `🎙 Записано: ${n}` },
+    ru: { rec: "Запись", noSnd: "Звука ученика нет — запись не начата", noRec: "Этот браузер не умеет записывать звук", sOn: "🔴 Преподаватель записывает твой голос — для разбора ошибок", stop: "Остановить запись",
+          blk: n => `🎙 Записи голоса ученика: ${n}`, send: "Отправляю на почту…", sent: "✓ Отправлено вам на почту", old: "Не отправлено: сервер сайта ещё не обновлён (Code.gs v23). Записи сохранены на этом компьютере — уйдут сами, как только сервер обновится.",
+          err: "Не отправлено — записи сохранены на этом компьютере и уйдут, когда откроете Meet в следующий раз.", retry: "Отправить ещё раз", dl: "⬇ Скачать файлы", saved: n => `🎙 Записано: ${n}` } };
+  const rt = (k, ...a) => { const v = (RT[lang()] || RT.uk)[k]; return typeof v === "function" ? v(...a) : v };
+  const recDb = () => new Promise((ok, no) => { if (!window.indexedDB) return no("idb"); const r = indexedDB.open("sd_meet_rec", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("rec", { keyPath: "id" }); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error) });
+  async function recTx(mode, fn) { const db = await recDb(); return new Promise((ok, no) => { const tx = db.transaction("rec", mode), q = fn(tx.objectStore("rec")); let v;
+    if (q) q.onsuccess = () => { v = q.result }; tx.oncomplete = () => { db.close(); ok(v) }; tx.onerror = () => { db.close(); no(tx.error) } }) }
+  const recPut = r => recTx("readwrite", s => s.put(r)), recDel = id => recTx("readwrite", s => s.delete(id));
+  const recAll = async () => { let a = []; try { a = (await recTx("readonly", s => s.getAll())) || [] } catch (e) { } return a.concat(REC.mem) };
+  const stuWho = () => { const m = jp(SS("sd_mn_mskey"), null); return (m && m.who) || "" };
+  function recStream() {
+    const ss = [S.call && S.call.remoteStream, S.B && S.B.live && S.B.call && S.B.call.remoteStream].filter(Boolean);
+    const tr = [].concat(...ss.map(s => s.getAudioTracks())).filter(x => x.readyState === "live"); if (!tr.length) return null;
+    if (tr.length === 1) return { st: new MediaStream(tr) };
+    try { const ac = new (window.AudioContext || window.webkitAudioContext)(), d = ac.createMediaStreamDestination(); tr.forEach(x => ac.createMediaStreamSource(new MediaStream([x])).connect(d)); return { st: d.stream, ac } }
+    catch (e) { return { st: new MediaStream([tr[0]]) } }
+  }
+  const cl = (s, n) => String(s == null ? "" : s).replace(/[\u0000-\u001f]/g, " ").slice(0, n);
+  function recStart(o) {
+    if (S.role !== "t" || !S.live || S.ended) return false;
+    recStop();
+    if (!window.MediaRecorder) { toast(rt("noRec")); return false }
+    const s = recStream(); if (!s) { toast(rt("noSnd")); return false }
+    const mime = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"].find(m => { try { return MediaRecorder.isTypeSupported(m) } catch (e) { return false } }) || "";
+    let mr; try { mr = new MediaRecorder(s.st, mime ? { mimeType: mime, audioBitsPerSecond: 32000 } : undefined) } catch (e) { toast(rt("noRec")); return false }
+    const c = { mr, ch: [], ac: s.ac, t0: Date.now(), info: { ex: cl(o && o.ex, 12), name: cl(o && o.name, 80), les: cl(o && o.les, 80), title: cl(o && o.title, 120), page: cl(o && o.page, 160) } };
+    mr.ondataavailable = e => { if (e.data && e.data.size) c.ch.push(e.data) };
+    mr.onstop = () => recSave(c);
+    try { mr.start(1000) } catch (e) { toast(rt("noRec")); return false }
+    REC.cur = c; send({ t: "rec", on: true }); recPill(); return true;
+  }
+  function recStop() {
+    const c = REC.cur; if (!c) return; REC.cur = null;
+    try { if (c.mr.state !== "inactive") c.mr.stop(); else recSave(c) } catch (e) { recSave(c) }
+    if (S.live) send({ t: "rec", on: false }); recPill();
+  }
+  async function recSave(c) {
+    if (c.saved) return; c.saved = 1; try { if (c.ac) c.ac.close() } catch (e) { }
+    const sec = Math.round((Date.now() - c.t0) / 1000); if (!c.ch.length || sec < 1) return;
+    const type = (c.mr.mimeType || "audio/webm").split(";")[0], ext = /mp4/.test(type) ? "m4a" : /ogg/.test(type) ? "ogg" : "webm";
+    const r = Object.assign({ id: c.t0.toString(36) + Math.random().toString(36).slice(2, 6), at: c.t0, sec, type, ext, blob: new Blob(c.ch, { type }), who: stuWho(), room: S.code || "" }, c.info);
+    try { await recPut(r) } catch (e) { REC.mem.push(r) }
+    REC.n++; recPill(); if (REC.after) { REC.after = false; recSendAll() }
+  }
+  function recFile(r) {
+    const d = new Date(r.at), p2 = x => String(x).padStart(2, "0");
+    const les = (r.les || "").replace(/_\d{4}-\d{2}-\d{2}$/, ""), nm = (r.name || "").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "").slice(0, 40);
+    return [r.who, les, r.ex, nm, `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`, `${p2(d.getHours())}-${p2(d.getMinutes())}`].filter(Boolean).join("_").replace(/[^\p{L}\p{N}._-]/gu, "") + "." + r.ext;
+  }
+  const recB64 = blob => new Promise((ok, no) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(",")[1] || ""); fr.onerror = () => no(fr.error); fr.readAsDataURL(blob) });
+  async function recSendAll(onlyOld) {
+    const a = acc(); if (REC.sending || !a || S.role !== "t") return;
+    let all = (await recAll()).filter(r => !onlyOld || r.at < REC.boot); if (!all.length) return;
+    REC.sending = true; REC.state = "send"; recEnd();
+    all.sort((x, y) => x.at - y.at);
+    const bt = []; let b = [], sz = 0; all.forEach(r => { if (b.length && sz + r.blob.size > 12e6) { bt.push(b); b = []; sz = 0 } b.push(r); sz += r.blob.size }); if (b.length) bt.push(b);
+    let ok = true, err = "";
+    for (let i = 0; i < bt.length; i++) {
+      let items; try { items = await Promise.all(bt[i].map(async r => ({ file: recFile(r), mime: r.type, b64: await recB64(r.blob), ex: r.ex, name: r.name, title: r.title, les: r.les, at: r.at, sec: r.sec, who: r.who, room: r.room }))) } catch (e) { ok = false; err = "read"; break }
+      let res = null; try { res = await api({ type: "rec", tok: a.tok, part: bt.length > 1 ? `${i + 1}/${bt.length}` : "", items }, 180000) } catch (e) { res = null }
+      if (res && res.ok) { for (const r of bt[i]) { try { await recDel(r.id) } catch (e) { } REC.mem = REC.mem.filter(x => x !== r) } }
+      else { ok = false; err = (res && res.err) || "net"; break }
+    }
+    REC.sending = false; REC.state = ok ? "sent" : /^(type|act|unknown|bad|nojson)$/.test(err) || (err !== "net" && err !== "read" && err !== "host") ? "old" : "err"; REC.err = err; recEnd();
+  }
+  async function recDownload() { const all = await recAll(); all.forEach((r, i) => setTimeout(() => { const x = document.createElement("a"); x.href = URL.createObjectURL(r.blob); x.download = recFile(r);
+    document.body.appendChild(x); x.click(); setTimeout(() => { URL.revokeObjectURL(x.href); x.remove() }, 2000) }, i * 400)) }
+  function recPill() {                                                  // у преподавателя — «● REC 3.6 · 0:42 ⏹» и число записей
+    let p = $(".mt-recpill"); const c = REC.cur;
+    if (S.role !== "t" || (!c && !REC.n) || S.ended) { if (p) p.remove(); return }
+    if (!p) { p = document.createElement("button"); p.type = "button"; p.className = "mt-recpill"; document.body.appendChild(p); p.onclick = () => { if (REC.cur) recStop() } }
+    p.classList.toggle("on", !!c); p.title = c ? rt("stop") : "";
+    p.textContent = c ? `● REC ${c.info.ex || ""} · ${Math.floor((Date.now() - c.t0) / 60000)}:${String(Math.floor((Date.now() - c.t0) / 1000) % 60).padStart(2, "0")} ⏹` : rt("saved", REC.n);
+  }
+  setInterval(() => { if (REC.cur) recPill() }, 1000);
+  function recS(on) {                                                   // у ученика — пометка, что его голос записывают
+    let p = $(".mt-recs"); if (!on) { if (p) p.remove(); return }
+    if (!p) { p = document.createElement("div"); p.className = "mt-recs"; document.body.appendChild(p) } p.textContent = rt("sOn");
+  }
+  function recBlock() {
+    if (S.role !== "t" || (!REC.n && !REC.state)) return "";
+    const st = REC.state, msg = st === "send" ? rt("send") : st === "sent" ? rt("sent") : st === "old" ? rt("old") : st === "err" ? rt("err") : "";
+    return `<div class="mt-mn mt-recblk"><b>${esc(rt("blk", REC.n))}</b>${msg ? `<p>${esc(msg)}</p>` : ""}${st === "old" || st === "err" ? `<div class="mt-row" style="justify-content:center;gap:8px"><button class="mt-btn" data-a="recretry">${esc(rt("retry"))}</button><button class="mt-btn" data-a="recdl">${esc(rt("dl"))}</button></div>` : ""}</div>`;
+  }
+  function recEnd() { const e = $(".mt-recblk"); if (e) e.outerHTML = recBlock(); else if (S.ended && S.endMsg && $(".mt-card")) endCard() }
+  window.sdMeetRec = {
+    can: () => S.role === "t" && !!S.live && !S.ended,
+    state: () => ({ on: !!REC.cur, ex: REC.cur ? REC.cur.info.ex : "", page: REC.cur ? REC.cur.info.page : "", sec: REC.cur ? Math.round((Date.now() - REC.cur.t0) / 1000) : 0, n: REC.n }),
+    toggle: o => { if (REC.cur && o && REC.cur.info.ex === String(o.ex || "") && REC.cur.info.page === String(o.page || "")) { recStop(); return false } return recStart(o) },
+    stop: recStop, send: () => recSendAll(), list: () => recAll()
+  };
+  setTimeout(() => { if (S.role !== "s") recSendAll(true).catch(() => { }) }, 8000);   // записи прошлых звонков, которые не ушли
+
   /* ---------- конец урока ---------- */
   function hangup() {
     clkClear();
+    if (S.role === "t") { if (REC.cur) { REC.after = true; recStop() } else setTimeout(() => recSendAll(), 300) }   // 🎙 записи ученика — письмом в конце звонка
     send({ t: "bye" }); liveBeat(true);
     const r = S.role === "t" && roomOf(S.code), a = acc();
     if (r && r.exp && a) { api({ type: "meet", act: "del", tok: a.tok, code: S.code }).catch(() => { }); ROOMS = ROOMS.filter(x => x.c !== S.code); return setTimeout(() => over(t("ended"), t("onceGone")), 150) }
@@ -1436,7 +1542,7 @@
     /* 05.12: учень з акаунтом — помітки, дошка й AI-нотатки з уроку зберігаються в профіль самі, без кнопки (не вдалося — кнопка лишається) */
     const auto = S.role === "s" && acc() && mnUnsaved() && S.mnAuto !== mnInfo().sig;
     const el = card(`<h1><i>${denied ? "!" : "✓"}</i>${esc(msg)}</h1>${note ? `<p class="mt-lead">${esc(note)}</p>` : ""}
-      ${mnBlock(hi, auto)}
+      ${mnBlock(hi, auto)}${recBlock()}
       ${gone && S.role === "t" ? `<button class="mt-big" data-a="rooms">${esc(t("myRooms"))}</button>` : gone || denied ? "" : `<button class="mt-big${mnHas() ? " sec" : ""}" data-a="back">${esc(t("back"))}</button>`}
       <div class="mt-row" style="justify-content:center;margin-top:6px"><button class="mt-btn" data-a="close">${esc(t("close"))}</button></div>`);
     el.onclick = e => { const b = e.target.closest("[data-a]"); if (!b) return;
@@ -1444,6 +1550,8 @@
       else if (b.dataset.a === "rooms") { S.live = false; S.mic = true; S.cam = true; S.endMsg = ""; history.replaceState(null, "", BASE + "meet.html"); home() }
       else if (b.dataset.a === "close") { if (mnUnsaved()) return mnAskClose(); leave() }
       else if (b.dataset.a === "mnsave") mnSave(b, false)
+      else if (b.dataset.a === "recretry") recSendAll()
+      else if (b.dataset.a === "recdl") recDownload()
       else if (b.dataset.a === "mnlogin") { S.mnLogin = true; loginOpen(); pillUpd() } };
     if (auto) { S.mnAuto = mnInfo().sig; setTimeout(() => mnSave(null, false), 900) }   // пауза: рамка після кінця дзвінка встигає заспокоїтися
   }

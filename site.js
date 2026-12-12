@@ -2765,5 +2765,5 @@
   /* 🎮 игровой режим и 🎤 ответ голосом (play.js, HANDOFF §71–72) — на частях уроков с 12.12.2026 (дата — из адреса урока) */
   if (where().key === "lpart" && !EMBED && document.querySelector(".page>.chap") && !window.__gm) {
     const dm = location.pathname.match(/_(\d{4}-\d{2}-\d{2})\/[^/]*$/);
-    if (dm && dm[1] >= "2026-12-12") { const s = document.createElement("script"); s.src = BASE + "play.js?v=3"; s.defer = true; document.body.appendChild(s) } }
+    if (dm && dm[1] >= "2026-12-12") { const s = document.createElement("script"); s.src = BASE + "play.js?v=4"; s.defer = true; document.body.appendChild(s) } }
 })();

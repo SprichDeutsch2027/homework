@@ -223,3 +223,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:699px){.mt-clk{padding:4px 8px 3px;border-radius:12px}.mt-clk svg{height:28px}}
 .mt-fw{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.mt-clk.boom{animation:none}.mt-clk.over.on .mm{animation:none}}
+/* 🎙 запись голоса ученика (12.12, HANDOFF §73) */
+.mt-recpill{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));z-index:46;transform:translateX(-50%);padding:7px 14px;border:0;border-radius:999px;background:#fff;color:#7A3B53;font:700 13.5px/1 var(--mt-font,system-ui,sans-serif);box-shadow:0 6px 18px -8px rgba(0,0,0,.35);cursor:default}
+.mt-recpill.on{background:#D9244F;color:#fff;cursor:pointer;animation:mt-recb 1.4s infinite}
+@keyframes mt-recb{0%,100%{box-shadow:0 0 0 0 rgba(217,36,79,.45)}50%{box-shadow:0 0 0 8px rgba(217,36,79,0)}}
+.mt-recs{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));z-index:46;transform:translateX(-50%);padding:7px 14px;border-radius:999px;background:#FFE7EC;color:#9B1C3A;font:600 13px/1.2 var(--mt-font,system-ui,sans-serif);box-shadow:0 6px 18px -8px rgba(0,0,0,.3);max-width:calc(100vw - 24px);text-align:center}
+.mt-recblk p{margin:6px 0}
