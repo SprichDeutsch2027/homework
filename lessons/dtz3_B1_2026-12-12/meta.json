@@ -1,0 +1,285 @@
+{
+ "slug": "dtz3_B1_2026-12-12",
+ "date": "2026-12-12",
+ "date_h": "12.12.2026",
+ "id": "dtz3",
+ "level": "B1",
+ "title": "Wohnung suchen · DTZ урок 3",
+ "stufe": "DTZ B1 · S1",
+ "lang": "uk",
+ "part1": true,
+ "words": [
+  {
+   "w": "die Anzeige",
+   "f": "die Anzeigen",
+   "tr": "оголошення",
+   "ex": "Ich lese eine Anzeige.",
+   "ext": "Я читаю оголошення.",
+   "k": "c"
+  },
+  {
+   "w": "die Kaltmiete (nur Sg.)",
+   "tr": "орендна плата без комунальних",
+   "ex": "Die Kaltmiete ist 690 Euro.",
+   "ext": "Оренда без комунальних — 690 євро.",
+   "k": "c"
+  },
+  {
+   "w": "die Warmmiete (nur Sg.)",
+   "tr": "орендна плата з комунальними",
+   "ex": "Die Warmmiete ist hoch.",
+   "ext": "Оренда з комунальними висока.",
+   "k": "c"
+  },
+  {
+   "w": "die Nebenkosten (nur Pl.)",
+   "tr": "комунальні платежі",
+   "ex": "Die Nebenkosten sind neu.",
+   "ext": "Комунальні платежі нові.",
+   "k": "c"
+  },
+  {
+   "w": "der Quadratmeter",
+   "f": "die Quadratmeter",
+   "tr": "квадратний метр",
+   "ex": "Das Zimmer hat 15 Quadratmeter.",
+   "ext": "Кімната має 15 квадратних метрів.",
+   "k": "c"
+  },
+  {
+   "w": "das Erdgeschoss",
+   "f": "die Erdgeschosse",
+   "tr": "перший поверх (у Німеччині)",
+   "ex": "Wir wohnen im Erdgeschoss.",
+   "ext": "Ми живемо на першому поверсі.",
+   "k": "c"
+  },
+  {
+   "w": "das Stockwerk",
+   "f": "die Stockwerke",
+   "tr": "поверх",
+   "ex": "Das Haus hat vier Stockwerke.",
+   "ext": "У будинку чотири поверхи.",
+   "k": "c"
+  },
+  {
+   "w": "die Einbauküche",
+   "f": "die Einbauküchen",
+   "tr": "вбудована кухня",
+   "ex": "Es gibt eine Einbauküche.",
+   "ext": "Є вбудована кухня.",
+   "k": "c"
+  },
+  {
+   "w": "der Neubau",
+   "f": "die Neubauten",
+   "tr": "новобудова",
+   "ex": "Der Neubau ist hell.",
+   "ext": "Новобудова світла.",
+   "k": "c"
+  },
+  {
+   "w": "der Vermieter",
+   "f": "die Vermieter (die Vermieterin)",
+   "tr": "орендодавець",
+   "ex": "Ich rufe den Vermieter an.",
+   "ext": "Я телефоную орендодавцю.",
+   "k": "c"
+  },
+  {
+   "w": "vergleichen",
+   "f": "hat verglichen",
+   "tr": "порівнювати",
+   "ex": "Ich vergleiche zwei Wohnungen.",
+   "ext": "Я порівнюю дві квартири.",
+   "k": "c"
+  },
+  {
+   "w": "die Heizung",
+   "f": "die Heizungen",
+   "tr": "опалення, батарея",
+   "ex": "Die Heizung ist kaputt.",
+   "ext": "Опалення зламалося.",
+   "k": "c"
+  },
+  {
+   "w": "der Keller",
+   "f": "die Keller",
+   "tr": "підвал",
+   "ex": "Das Fahrrad steht im Keller.",
+   "ext": "Велосипед стоїть у підвалі.",
+   "k": "c"
+  },
+  {
+   "w": "das Kinderzimmer",
+   "f": "die Kinderzimmer",
+   "tr": "дитяча кімната",
+   "ex": "Das Kinderzimmer ist klein.",
+   "ext": "Дитяча кімната маленька.",
+   "k": "c"
+  },
+  {
+   "w": "einziehen",
+   "f": "ist eingezogen",
+   "tr": "в'їжджати (у квартиру)",
+   "ex": "Wir ziehen im Mai ein.",
+   "ext": "Ми в'їжджаємо в травні.",
+   "k": "c"
+  },
+  {
+   "w": "die Lage",
+   "f": "die Lagen",
+   "tr": "розташування",
+   "ex": "Die Lage ist gut.",
+   "ext": "Розташування гарне.",
+   "k": "s"
+  },
+  {
+   "w": "der Aufzug",
+   "f": "die Aufzüge",
+   "tr": "ліфт",
+   "ex": "Es gibt keinen Aufzug.",
+   "ext": "Ліфта немає.",
+   "k": "s"
+  },
+  {
+   "w": "möbliert",
+   "tr": "мебльований",
+   "ex": "Das Zimmer ist möbliert.",
+   "ext": "Кімната мебльована.",
+   "k": "s"
+  },
+  {
+   "w": "der Flur",
+   "f": "die Flure",
+   "tr": "коридор",
+   "ex": "Die Schuhe stehen im Flur.",
+   "ext": "Взуття стоїть у коридорі.",
+   "k": "s"
+  },
+  {
+   "w": "gemütlich",
+   "tr": "затишний",
+   "ex": "Die Küche ist gemütlich.",
+   "ext": "Кухня затишна.",
+   "k": "s"
+  },
+  {
+   "w": "ruhig",
+   "tr": "тихий, спокійний",
+   "ex": "Die Straße ist ruhig.",
+   "ext": "Вулиця тиха.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "sec": "goethe",
+ "words2": [
+  {
+   "w": "die Anzeige",
+   "uk": "оголошення",
+   "ru": "объявление"
+  },
+  {
+   "w": "die Kaltmiete",
+   "uk": "орендна плата без комунальних",
+   "ru": "арендная плата без коммунальных"
+  },
+  {
+   "w": "die Warmmiete",
+   "uk": "орендна плата з комунальними",
+   "ru": "арендная плата с коммунальными"
+  },
+  {
+   "w": "die Nebenkosten",
+   "uk": "комунальні платежі",
+   "ru": "коммунальные платежи"
+  },
+  {
+   "w": "der Quadratmeter",
+   "uk": "квадратний метр",
+   "ru": "квадратный метр"
+  },
+  {
+   "w": "das Erdgeschoss",
+   "uk": "перший поверх",
+   "ru": "первый этаж"
+  },
+  {
+   "w": "das Stockwerk",
+   "uk": "поверх",
+   "ru": "этаж"
+  },
+  {
+   "w": "die Einbauküche",
+   "uk": "вбудована кухня",
+   "ru": "встроенная кухня"
+  },
+  {
+   "w": "der Neubau",
+   "uk": "новобудова",
+   "ru": "новостройка"
+  },
+  {
+   "w": "der Vermieter",
+   "uk": "орендодавець",
+   "ru": "арендодатель"
+  },
+  {
+   "w": "vergleichen",
+   "uk": "порівнювати",
+   "ru": "сравнивать"
+  },
+  {
+   "w": "die Heizung",
+   "uk": "опалення",
+   "ru": "отопление"
+  },
+  {
+   "w": "der Keller",
+   "uk": "підвал",
+   "ru": "подвал"
+  },
+  {
+   "w": "das Kinderzimmer",
+   "uk": "дитяча кімната",
+   "ru": "детская комната"
+  },
+  {
+   "w": "einziehen",
+   "uk": "в'їжджати",
+   "ru": "въезжать"
+  },
+  {
+   "w": "die Lage",
+   "uk": "розташування",
+   "ru": "расположение"
+  },
+  {
+   "w": "der Aufzug",
+   "uk": "ліфт",
+   "ru": "лифт"
+  },
+  {
+   "w": "möbliert",
+   "uk": "мебльований",
+   "ru": "меблированный"
+  },
+  {
+   "w": "der Flur",
+   "uk": "коридор",
+   "ru": "коридор"
+  },
+  {
+   "w": "gemütlich",
+   "uk": "затишний",
+   "ru": "уютный"
+  },
+  {
+   "w": "ruhig",
+   "uk": "тихий",
+   "ru": "тихий"
+  }
+ ]
+}

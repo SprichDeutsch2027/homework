@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Wohnung suchen · DTZ урок 3</title>
+<link rel="stylesheet" href="../../fonts/fonts.css?v=1">
+<style>
+:root{--ink:#1C2238;--mute:#636A82;--paper:#F4F5F9;--line:#E2E5EE;--hw:#7357F6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.5 'Onest',system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:720px;margin:0 auto;padding:18px 18px 110px}
+.crumb a{color:var(--hw);text-decoration:none;font-weight:600}.crumb a:hover{text-decoration:underline}
+h1{font:700 clamp(28px,5.6vw,44px)/1.08 'Unbounded','Onest',sans-serif;letter-spacing:-.03em;margin:14px 0 6px;text-wrap:balance}
+.meta{color:var(--mute);margin:0 0 26px}
+.part{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:8px 10px 8px 8px;margin:0 0 12px}
+.go{flex:1;display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;padding:8px;border-radius:16px;min-width:0}
+.go:hover{background:#F5F3FF}.go:focus-visible,.cp:focus-visible{outline:3px solid var(--hw);outline-offset:2px}
+.n{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#EEEAFE;color:var(--hw);font:700 19px 'Unbounded',sans-serif}
+.hw .n{background:var(--hw);color:#fff}
+.tx b{display:block;font-size:18px;line-height:1.25}.tx small{display:block;color:var(--mute);font-size:14px}
+.cp{flex:none;border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px;font:600 13.5px 'Onest',sans-serif;color:var(--ink);cursor:pointer}
+.cp:hover{border-color:var(--hw);color:var(--hw)}.cp.ok{background:#EAF8F2;border-color:#0E9F78;color:#0E7A5C}
+.off{opacity:.55}.off em{font-style:normal;color:var(--mute);font-size:14px;margin-right:8px}.off .n{background:#EEF0F5;color:var(--mute)}
+@media(max-width:520px){.part{flex-wrap:wrap}.cp{margin:0 8px 6px auto}}
+</style></head>
+<body><main>
+<p class="crumb"><a href="../../words/#/goethe">← Goethe</a></p>
+<h1>Wohnung suchen · DTZ урок 3</h1><p class="meta">DTZ B1 · S1 · 12.12.2026</p>
+<div class="part "><a class="go" href="part1.html"><span class="n">1</span><span class="tx"><b>Частина 1</b></span></a><button type="button" class="cp" data-href="part1.html">🔗 Копіювати</button></div><div class="part off "><span class="n">2</span><span class="tx"><b>Частина 2</b></span><em>скоро</em></div>
+
+<div class="part off hw"><span class="n">✓</span><span class="tx"><b>Домашнє завдання</b><small>Тест — результат одразу йде викладачеві</small></span><em>скоро</em></div>
+</main>
+<script>document.querySelectorAll(".cp").forEach(b=>b.onclick=async()=>{const u=new URL(b.dataset.href,location.href).href,t=b.textContent;
+try{await navigator.clipboard.writeText(u)}catch(e){const i=document.createElement("input");i.value=u;document.body.appendChild(i);i.select();document.execCommand("copy");i.remove()}
+b.textContent="\u0421\u043a\u043e\u043f\u0456\u0439\u043e\u0432\u0430\u043d\u043e \u2713";b.classList.add("ok");setTimeout(()=>{b.textContent=t;b.classList.remove("ok")},1800)})</script>
+<script src="../../site.js?v=51" defer></script></body></html>
