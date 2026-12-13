@@ -1,0 +1,311 @@
+{
+ "slug": "de94_U12_A2_2026-12-13",
+ "date": "2026-12-13",
+ "date_h": "13.12.2026",
+ "id": "de94_U12",
+ "level": "A2",
+ "title": "Flohmarkt & Secondhand · урок 12",
+ "stufe": "A2",
+ "lang": "uk",
+ "part1": true,
+ "words": [
+  {
+   "w": "der Flohmarkt",
+   "f": "die Flohmärkte",
+   "tr": "барахолка, блошиний ринок",
+   "ex": "Am Sonntag gehe ich auf den Flohmarkt.",
+   "ext": "У неділю я йду на барахолку.",
+   "k": "c"
+  },
+  {
+   "w": "der Stand",
+   "f": "die Stände",
+   "tr": "торговий столик, прилавок",
+   "ex": "Unser Stand ist gleich am Eingang.",
+   "ext": "Наш столик одразу біля входу.",
+   "k": "c"
+  },
+  {
+   "w": "gebraucht",
+   "tr": "вживаний, б/в",
+   "ex": "Das Fahrrad ist gebraucht, aber gut.",
+   "ext": "Велосипед вживаний, але добрий.",
+   "k": "c"
+  },
+  {
+   "w": "das Schnäppchen",
+   "f": "die Schnäppchen",
+   "tr": "вигідна покупка",
+   "ex": "Die Lampe war ein Schnäppchen.",
+   "ext": "Лампа була вигідною покупкою.",
+   "k": "c"
+  },
+  {
+   "w": "der Secondhandladen",
+   "f": "die Secondhandläden",
+   "tr": "секонд-хенд, крамниця вживаних речей",
+   "ex": "Im Secondhandladen gibt es alte Bücher.",
+   "ext": "У секонд-хенді є старі книжки.",
+   "k": "c"
+  },
+  {
+   "w": "verschenken",
+   "f": "hat verschenkt",
+   "tr": "віддати безкоштовно, подарувати",
+   "ex": "Wir verschenken unsere alten Spiele.",
+   "ext": "Ми віддаємо наші старі ігри безкоштовно.",
+   "k": "c"
+  },
+  {
+   "w": "tauschen (gegen + Akk)",
+   "f": "hat getauscht",
+   "tr": "обмінювати(ся)",
+   "ex": "Ich tausche das Buch gegen eine CD.",
+   "ext": "Я міняю книжку на диск.",
+   "k": "c"
+  },
+  {
+   "w": "sammeln",
+   "f": "hat gesammelt",
+   "tr": "збирати, колекціонувати",
+   "ex": "Mein Bruder sammelt alte Münzen.",
+   "ext": "Мій брат збирає старі монети.",
+   "k": "c"
+  },
+  {
+   "w": "die Kamera",
+   "f": "die Kameras",
+   "tr": "фотоапарат, камера",
+   "ex": "Die Kamera ist schon dreißig Jahre alt.",
+   "ext": "Фотоапарату вже тридцять років.",
+   "k": "c"
+  },
+  {
+   "w": "das Geschirr (nur Singular)",
+   "tr": "посуд",
+   "ex": "Das Geschirr ist aus Porzellan.",
+   "ext": "Посуд порцеляновий.",
+   "k": "c"
+  },
+  {
+   "w": "anbieten",
+   "f": "hat angeboten",
+   "tr": "пропонувати",
+   "ex": "Ich biete Ihnen fünf Euro an.",
+   "ext": "Я пропоную вам п'ять євро.",
+   "k": "c"
+  },
+  {
+   "w": "handeln (um + Akk)",
+   "f": "hat gehandelt",
+   "tr": "торгуватися",
+   "ex": "Auf dem Flohmarkt kann man handeln.",
+   "ext": "На барахолці можна торгуватися.",
+   "k": "c"
+  },
+  {
+   "w": "der Kratzer",
+   "f": "die Kratzer",
+   "tr": "подряпина",
+   "ex": "Das Handy hat einen Kratzer.",
+   "ext": "На телефоні є подряпина.",
+   "k": "c"
+  },
+  {
+   "w": "funktionieren",
+   "f": "hat funktioniert",
+   "tr": "працювати (про техніку)",
+   "ex": "Das Radio funktioniert noch.",
+   "ext": "Радіо ще працює.",
+   "k": "c"
+  },
+  {
+   "w": "der Fleck",
+   "f": "die Flecken",
+   "tr": "пляма",
+   "ex": "Auf dem Tisch ist ein Fleck.",
+   "ext": "На столі пляма.",
+   "k": "c"
+  },
+  {
+   "w": "der Verkäufer",
+   "f": "die Verkäufer",
+   "tr": "продавець",
+   "ex": "Der Verkäufer ist sehr nett.",
+   "ext": "Продавець дуже привітний.",
+   "k": "s"
+  },
+  {
+   "w": "runtergehen (mit dem Preis)",
+   "f": "ist runtergegangen",
+   "tr": "знизити (ціну), поступитися",
+   "ex": "Er geht mit dem Preis runter.",
+   "ext": "Він знижує ціну.",
+   "k": "s"
+  },
+  {
+   "w": "das Kleingeld",
+   "tr": "дрібні гроші, дрібняки",
+   "ex": "Hast du Kleingeld?",
+   "ext": "У тебе є дрібні?",
+   "k": "s"
+  },
+  {
+   "w": "das Preisschild",
+   "f": "die Preisschilder",
+   "tr": "цінник",
+   "ex": "Auf dem Preisschild steht drei Euro.",
+   "ext": "На цінику написано три євро.",
+   "k": "s"
+  },
+  {
+   "w": "gut erhalten",
+   "tr": "у доброму стані, добре збережений",
+   "ex": "Das Sofa ist gut erhalten.",
+   "ext": "Диван у доброму стані.",
+   "k": "s"
+  },
+  {
+   "w": "die Kiste",
+   "f": "die Kisten",
+   "tr": "ящик, коробка",
+   "ex": "Die Kiste ist voll mit Büchern.",
+   "ext": "Ящик повний книжок.",
+   "k": "s"
+  },
+  {
+   "w": "sich lohnen",
+   "f": "hat sich gelohnt",
+   "tr": "бути вартим, окупатися",
+   "ex": "Der Weg hat sich gelohnt.",
+   "ext": "Дорога була того варта.",
+   "k": "s"
+  },
+  {
+   "w": "günstig",
+   "tr": "недорогий, вигідний",
+   "ex": "Die Tasse ist günstig.",
+   "ext": "Чашка недорога.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "der Flohmarkt",
+   "uk": "барахолка, блошиний ринок",
+   "ru": "барахолка, блошиный рынок"
+  },
+  {
+   "w": "der Stand",
+   "uk": "торговий столик, прилавок",
+   "ru": "торговый столик, прилавок"
+  },
+  {
+   "w": "gebraucht",
+   "uk": "вживаний, б/в",
+   "ru": "подержанный, б/у"
+  },
+  {
+   "w": "das Schnäppchen",
+   "uk": "вигідна покупка",
+   "ru": "выгодная покупка"
+  },
+  {
+   "w": "der Secondhandladen",
+   "uk": "секонд-хенд",
+   "ru": "секонд-хенд"
+  },
+  {
+   "w": "verschenken",
+   "uk": "віддати безкоштовно, подарувати",
+   "ru": "отдать бесплатно, подарить"
+  },
+  {
+   "w": "tauschen",
+   "uk": "обмінювати(ся)",
+   "ru": "обменивать(ся)"
+  },
+  {
+   "w": "sammeln",
+   "uk": "збирати, колекціонувати",
+   "ru": "собирать, коллекционировать"
+  },
+  {
+   "w": "die Kamera",
+   "uk": "фотоапарат, камера",
+   "ru": "фотоаппарат, камера"
+  },
+  {
+   "w": "das Geschirr",
+   "uk": "посуд",
+   "ru": "посуда"
+  },
+  {
+   "w": "anbieten",
+   "uk": "пропонувати",
+   "ru": "предлагать"
+  },
+  {
+   "w": "handeln",
+   "uk": "торгуватися",
+   "ru": "торговаться"
+  },
+  {
+   "w": "der Kratzer",
+   "uk": "подряпина",
+   "ru": "царапина"
+  },
+  {
+   "w": "funktionieren",
+   "uk": "працювати (про техніку)",
+   "ru": "работать (о технике)"
+  },
+  {
+   "w": "der Fleck",
+   "uk": "пляма",
+   "ru": "пятно"
+  },
+  {
+   "w": "der Verkäufer",
+   "uk": "продавець",
+   "ru": "продавец"
+  },
+  {
+   "w": "runtergehen",
+   "uk": "знизити ціну, поступитися",
+   "ru": "снизить цену, уступить"
+  },
+  {
+   "w": "das Kleingeld",
+   "uk": "дрібні гроші",
+   "ru": "мелочь"
+  },
+  {
+   "w": "das Preisschild",
+   "uk": "цінник",
+   "ru": "ценник"
+  },
+  {
+   "w": "gut erhalten",
+   "uk": "у доброму стані",
+   "ru": "в хорошем состоянии"
+  },
+  {
+   "w": "die Kiste",
+   "uk": "ящик, коробка",
+   "ru": "ящик, коробка"
+  },
+  {
+   "w": "sich lohnen",
+   "uk": "бути вартим",
+   "ru": "стоить того, окупаться"
+  },
+  {
+   "w": "günstig",
+   "uk": "недорогий, вигідний",
+   "ru": "недорогой, выгодный"
+  }
+ ]
+}
