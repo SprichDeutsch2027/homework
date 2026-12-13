@@ -380,7 +380,7 @@
   const FXT = { uk: { list: "Усі пункти списком", stage: "Сцена: по одному пункту", item: "Пункт" }, ru: { list: "Все пункты списком", stage: "Сцена: по одному пункту", item: "Пункт" } }[lang()];
   const fxPref = () => LSg("sd_fx") !== "0";
   const fxBankOf = g => g.el.querySelector(".box.ia-bank") || (FX.g === g && FX.bank ? FX.bank : null);
-  const fxCan = (g, K) => !!(K && K.kind === "list" && g.el.querySelector(".gap.ia-w") && fxBankOf(g));
+  const fxCan = (g, K) => !!(K && K.kind === "list" && K.U.length >= 2);       // 13.12: сцена — для всех упражнений-списков (пункты)
   const fxWant = (g, K) => fxPref() && fxCan(g, K);
   function keyAll(g, gap) {
     const E = window.siteLX && window.siteLX.ex(g.num); if (!E || !Array.isArray(E.a)) return null;
@@ -391,23 +391,46 @@
     [e.a].concat(e.alt == null ? [] : e.alt).forEach(x => String(x || "").split(/\s+\/\s+|\(|\)/).forEach(y => { y = fNorm(y); if (y) out.push(y) }));
     return out.length ? out : null;
   }
-  const fxState = (g, gap) => { const t = fNorm(txt(gap)); if (!t) return ""; const K = keyAll(g, gap); return !K ? "fill" : K.includes(t) ? "ok" : "bad" };
-  const fxItem = (g, it) => { const st = [...it.querySelectorAll(".gap.ia-w")].map(x => fxState(g, x)); if (!st.length) return "";
-    return st.every(x => x === "ok") ? "ok" : st.includes("bad") ? "bad" : st.every(Boolean) ? "fill" : st.some(Boolean) ? "part" : "" };
+  const sNorm = x => fNorm(x).replace(/[«»"„“”'’–—-]/g, " ").replace(/\s+/g, " ").trim();
+  const longKey = K => K.some(k => k.split(" ").length > 3);       // длинный ответ (фраза, перевод): «верно» — только при точном совпадении, иначе нейтрально
+  const fxState = (g, gap) => { const t = sNorm(txt(gap)); if (!t) return ""; const K = keyAll(g, gap); if (!K) return "fill"; const KK = K.map(sNorm);
+    return KK.includes(t) ? "ok" : longKey(KK) ? "fill" : "bad" };
+  function itemKey(g, it) {                 // ответ пункта из ключа: по номеру пункта, иначе по порядку
+    const E = window.siteLX && window.siteLX.ex(g.num); if (!E || E.m === "open" || !Array.isArray(E.a)) return null;
+    const n = parseInt(((it.querySelector(".n") || {}).textContent || ""), 10), U = (g.ckK && g.ckK.U) || [], e = n > 0 ? E.a[n - 1] : E.a[U.indexOf(it)];
+    return e ? [e.a].concat(e.alt == null ? [] : e.alt).map(String) : null;
+  }
+  function fxItem(g, it) {                  // "" | ok | bad | fill | part | seen
+    const st = [];
+    const pk = it.classList.contains("sd-pk") ? [it] : [...it.querySelectorAll(".sd-pk")];
+    pk.forEach(p_ => st.push(p_.classList.contains("sd-pk-ok") ? "ok" : p_.classList.contains("sd-pk-bad") ? "bad" : ""));
+    it.querySelectorAll(".gap.ia-w").forEach(x => st.push(fxState(g, x)));
+    const sl = it.querySelectorAll(".ia-slot"); if (sl.length) { const on = it.querySelector(".ia-slot.ia-c"), K = itemKey(g, it);
+      st.push(!on ? "" : !K ? "fill" : K.some(k => k.trim() === (on.dataset.lab || txt(on)).trim()) ? "ok" : "bad") }
+    it.querySelectorAll(".ia-build").forEach(b => { const left = b.parentNode && b.parentNode.querySelector(".ia-parts .ia-chip:not(.ia-used)"), t = sNorm(txt(b)), K = itemKey(g, it);
+      st.push(!t ? "" : left ? "part" : !K ? "fill" : K.map(sNorm).includes(t) ? "ok" : "bad") });
+    it.querySelectorAll("input:not([type=checkbox]):not([type=radio]),textarea").forEach(x => st.push(x.value.trim() ? "fill" : ""));
+    if (!st.length) return it._seen ? "seen" : "";
+    return st.every(x => x === "ok") ? "ok" : st.includes("bad") ? "bad" : st.every(Boolean) ? "fill" : st.some(Boolean) ? "part" : "";
+  }
   function fxOut() {
     if (FX.bank) { if (FX.ph && FX.ph.parentNode) FX.ph.replaceWith(FX.bank); else FX.bank.remove();
       FX.bank.classList.remove("sd-fx-bk"); FX.bank.style.removeProperty("--fxs"); FX.bank.querySelectorAll(".ia-chip").forEach(c => { c.style.left = c.style.top = ""; c.style.removeProperty("--fr"); c.style.removeProperty("--fd") }) }
     if (FX.g) FX.g.el.querySelectorAll(".fx-ok,.fx-wr,.fx-win").forEach(x => x.classList.remove("fx-ok", "fx-wr", "fx-win"));
-    FX.bank = FX.ph = FX.g = null; FX.on = false; fxEl.remove(); document.documentElement.classList.remove("fx-sel");
+    FX.bank = FX.ph = FX.g = null; FX.on = false; fxEl.remove(); document.documentElement.classList.remove("fx-sel", "fx-bk");
     if (!(RG.on && G[cur] && G[cur].fx)) document.documentElement.classList.remove("fx");
   }
   function fxLayout(g) {
     if (!RG.on || !g || !g.fx || !g.cks) return fxOut();
     const nb = g.el.querySelector(".box.ia-bank"); if (FX.g !== g || (nb && nb !== FX.bank)) fxOut();
-    if (!FX.bank) { const b = g.el.querySelector(".box.ia-bank"); if (!b) return fxOut(); FX.ph = document.createComment("fx-bank"); b.before(FX.ph); FX.bank = b; b.classList.add("sd-fx-bk"); fxEl.lastChild.appendChild(b) }
+    if (!FX.bank) { const b = g.el.querySelector(".box.ia-bank"); if (b) { FX.ph = document.createComment("fx-bank"); b.before(FX.ph); FX.bank = b; b.classList.add("sd-fx-bk"); fxEl.lastChild.appendChild(b) } }
     FX.g = g; FX.on = true; if (!fxEl.parentNode) document.body.appendChild(fxEl); document.documentElement.classList.add("fx");
-    g.el.querySelectorAll(".gap.ia-w").forEach(x => { if (x._fx || x._fly > Date.now() - 900) return; const st = fxState(g, x); x.classList.toggle("fx-ok", st === "ok"); x.classList.toggle("fx-wr", st === "bad") });
-    fxBeads(g); fxChips(g);
+    document.documentElement.classList.toggle("fx-bk", !!FX.bank);
+    const P = g.cks, it = P[g.ck] && P[g.ck][0];
+    if (FX.ck && FX.ck.g === g && FX.ck.k !== g.ck && P[FX.ck.k]) P[FX.ck.k][0]._seen = true;      // ушли с пункта — «просмотрен» (для вопросов без проверки)
+    if (it && !(FX.ck && FX.ck.g === g && FX.ck.k === g.ck)) fxReveal(it);
+    FX.ck = { g, k: g.ck };
+    fxEval(g, false); fxChips(g);
   }
   function fxSent(g) {
     const B = [...g.el.querySelectorAll(".gm-lens")].filter(b => b.offsetParent).map(b => b.getBoundingClientRect()).filter(r => r.height);
@@ -418,7 +441,7 @@
     const { cx, R } = RG, n = P.length, y = s.top - 40, rb = R * 1.15, step = Math.min(34, Math.min(RG.Rx, 480) / Math.max(1, n - 1));     // пологая дуга над пунктом
     if (box.children.length !== n) box.innerHTML = P.map((_, k) => `<button type="button" class="sd-fx-bd" data-k="${k}" aria-label="${esc(FXT.item)} ${k + 1}"><i></i></button>`).join("");
     [...box.children].forEach((b, k) => { const a = (k - (n - 1) / 2) * step / rb; b.style.left = (cx + Math.sin(a) * rb).toFixed(1) + "px"; b.style.top = (y + (1 - Math.cos(a)) * rb).toFixed(1) + "px";
-      const st = fxItem(g, P[k][0]); b.className = "sd-fx-bd" + (k === g.ck ? " cur" : "") + (st ? " s-" + st : ""); b.title = `${k + 1} / ${n}` });
+      const st = P[k][0]._fxs !== undefined ? P[k][0]._fxs : fxItem(g, P[k][0]); b.className = "sd-fx-bd" + (k === g.ck ? " cur" : "") + (st ? " s-" + st : ""); b.title = `${k + 1} / ${n}` });
   }
   function fxChips(g) {                    // слова — на концентрических дугах под пунктом, от середины к краям; не заходят на кнопки ободка и друг на друга
     const bank = FX.bank, s = fxSent(g); if (!bank || !s) return; const chips = [...bank.querySelectorAll(".ia-chip")]; if (!chips.length) return;
@@ -477,18 +500,42 @@
           const step = () => { if (!alive()) return bail(); if (k >= tail.length) return fin(); const sp = document.createElement("span"); sp.className = "fx-n"; sp.textContent = tail[k++]; gap.appendChild(sp); setTimeout(step, 60) };
           step() }, 240) }, 300) }, wait);
   }
-  function fxJudge(g, gap, anim) {
-    if (!FX.on || FX.g !== g) return; const st = fxState(g, gap);
-    gap.classList.toggle("fx-ok", st === "ok"); gap.classList.toggle("fx-wr", st === "bad");
-    if (anim && st === "bad" && !RM) { gap.classList.remove("fx-shake"); void gap.offsetWidth; gap.classList.add("fx-shake"); setTimeout(() => gap.classList.remove("fx-shake"), 600) }
-    fxBeads(g); const it = gap.closest("p,li"), P = g.cks; if (!it || !P) return;
-    if (fxItem(g, it) !== "ok") return;
-    if (anim && !RM) { it.classList.remove("fx-win"); void it.offsetWidth; it.classList.add("fx-win"); setTimeout(() => it.classList.remove("fx-win"), 1300) }
-    if (P.every(ch => fxItem(g, ch[0]) === "ok")) return anim && fxAurora(g);
-    if (!anim || Date.now() - FX.local > 8000 || !P[g.ck] || !P[g.ck].includes(it)) return;
-    const k0 = g.ck; setTimeout(() => { if (G[cur] !== g || g.ck !== k0 || !FX.on) return;
-      let k = P.findIndex((ch, k) => k > k0 && fxItem(g, ch[0]) !== "ok"); if (k < 0) k = P.findIndex(ch => fxItem(g, ch[0]) !== "ok"); if (k >= 0) { FX.local = Date.now(); ckGo(k) } }, 1050);
+  function fxJudge(g, gap, anim) { if (FX.on && FX.g === g) fxEval(g, anim, gap) }
+  const fxPulse = (el, cls, ms) => { if (!el || RM) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), ms) };
+  /* состояние всех пунктов: переходы → анимация (верно — вспышка и снежинки, неверно — вздрагивает); пункт с курсором ввода ждёт выхода из поля */
+  function fxEval(g, anim, gapNow) {
+    if (!FX.on || FX.g !== g || !g.cks) return; const P = g.cks, ae = document.activeElement;
+    g.el.querySelectorAll(".gap.ia-w").forEach(x => { if (x._fx || x._fly > Date.now() - 900 || (x === ae && x !== gapNow)) return; const st = fxState(g, x); x.classList.toggle("fx-ok", st === "ok"); x.classList.toggle("fx-wr", st === "bad") });
+    P.forEach((ch, k) => { const it = ch[0];
+      if (ae && ae !== gapNow && it.contains(ae) && ae.matches(".gap.ia-w,input,textarea,[contenteditable]")) return;
+      if (it.querySelector(".gap.ia-w") && [...it.querySelectorAll(".gap.ia-w")].some(x => x._fx)) return;
+      const st = fxItem(g, it), was = it._fxs; if (st === was) return; it._fxs = st;
+      if (!anim || was === undefined) return;
+      if (st === "bad") { const b = it.querySelector(".gap.ia-w.fx-wr,.ia-slot.ia-c,.ia-build") || it; fxPulse(b.matches(".gap.ia-w") ? b : it, "fx-shake", 600) }
+      if (st !== "ok") return;
+      fxPulse(it, "fx-win", 1300); fxSnow(it);
+      if (P.every(c_ => c_[0]._fxs === "ok")) return fxAurora(g);
+      if (Date.now() - FX.local > 8000 || k !== g.ck) return;
+      const k0 = g.ck; setTimeout(() => { if (G[cur] !== g || g.ck !== k0 || !FX.on) return;
+        let n = P.findIndex((c_, j) => j > k0 && c_[0]._fxs !== "ok"); if (n < 0) n = P.findIndex(c_ => c_[0]._fxs !== "ok"); if (n >= 0) { FX.local = Date.now(); ckGo(n) } }, 1050);
+    });
+    fxBeads(g);
   }
+  function fxSnow(it) {                     // горсть снежинок из пункта
+    if (RM) return; const r = it.getBoundingClientRect(), b = document.createElement("div"); b.className = "sd-fx-snow"; b.setAttribute("aria-hidden", "true");
+    b.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px`;
+    for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2 + Math.random() * .4, d = 60 + Math.random() * Math.min(160, r.width / 2), s_ = document.createElement("i"); s_.textContent = "❄";
+      s_.style.cssText = `--dx:${(Math.cos(a) * d).toFixed(0)}px;--dy:${(Math.sin(a) * d * .55).toFixed(0)}px;--s:${(.6 + Math.random() * .7).toFixed(2)};animation-delay:${(Math.random() * .12).toFixed(2)}s`; b.appendChild(s_) }
+    document.body.appendChild(b); setTimeout(() => b.remove(), 1500);
+  }
+  function fxReveal(it) {                   // переписка: реплики появляются по очереди, у собеседника — «печатает…»
+    if (RM || it._rev) return; const M = [...it.querySelectorAll(":scope>.sd-gm-msg,:scope>.sd-gm-kw")]; if (M.length < 2) return; it._rev = 1;
+    M.forEach((m, i) => { m.style.setProperty("--fxi", i); m.classList.add("fx-rv") }); setTimeout(() => M.forEach(m => m.classList.remove("fx-rv")), M.length * 750 + 900);
+  }
+  let fxMoT = 0; new MutationObserver(ms => { if (!FX.on || !FX.g) return; const el = FX.g.el;
+    if (!ms.some(m => el.contains(m.target) && !(m.type === "attributes" && m.target.classList && /fx-|gm-ck/.test(m.target.className) && !/sd-pk|ia-c|ia-used/.test(m.target.className)))) return;
+    clearTimeout(fxMoT); fxMoT = setTimeout(() => fxEval(FX.g, true), 140) }).observe(page, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class", "value"] });
+  document.addEventListener("input", e => { if (FX.on && FX.g && e.target.matches && e.target.matches("input,textarea") && FX.g.el.contains(e.target)) { clearTimeout(fxMoT); fxMoT = setTimeout(() => fxEval(FX.g, true), 400) } }, true);
   function fxAurora(g) {
     if (RM || FX.aur[g.num]) return; FX.aur[g.num] = 1; const a = document.createElement("div"); a.className = "sd-fx-aur"; a.setAttribute("aria-hidden", "true");
     a.style.cssText = `left:${RG.cx - RG.Rx}px;top:${RG.cy - RG.R}px;width:${2 * RG.Rx}px;height:${2 * RG.R}px`; a.innerHTML = "<i></i>"; document.body.appendChild(a); setTimeout(() => a.remove(), 3200);
@@ -508,6 +555,7 @@
       const end = () => { f.remove(); gap.classList.remove("fx-hold"); gap.classList.add("fx-land"); setTimeout(() => gap.classList.remove("fx-land"), 520) }; an.onfinish = end; an.oncancel = end });
   }, true);
   document.addEventListener("focusout", e => { const gap = e.target.closest && e.target.closest(".gap.ia-w"); if (FX.on && gap && FX.g && FX.g.el.contains(gap)) setTimeout(() => { if (!FX.g) return; fixForms(); if (!gap._fx && !(gap._fly > Date.now() - 600)) fxJudge(FX.g, gap, true) }, 60) });
+  document.addEventListener("focusout", e => { if (FX.on && FX.g && e.target.matches && e.target.matches("input,textarea") && FX.g.el.contains(e.target)) setTimeout(() => FX.g && fxEval(FX.g, true), 60) });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !popEl.hidden) popHide() });
   document.addEventListener("pointerdown", e => { const g = G[cur]; if (!RG.on || !g || !g.el.contains(e.target)) return; const it = e.target.closest("p,li,.gm-mL,.sd-gm-fc"); if (it && g.el.contains(it)) lastIt = it }, true);
   document.addEventListener("focusin", e => { const g = G[cur]; if (!RG.on || !g || !g.el.contains(e.target)) return; const it = e.target.closest("p,li,.gm-mL"); if (it) lastIt = it }, true);
@@ -602,7 +650,7 @@
   function lensFit(g, q, z) {               // true — кусок вписан в круг (овал Rx = R·q) при zoom z
     const R_ = document.documentElement, { cx, cy, R } = RG, Ax = R * q, Ay = R, H = innerHeight, sb = document.querySelector(".sitebar .sb-dock");
     let ytop = Math.max(cy - R + 26, ringTop() ? ringTop() + 12 : 0), ybot = Math.min(cy + R - (g && g.cks ? 46 : 26), H - (sb ? sb.offsetHeight + 22 : 64));
-    if (g && g.fx) { ytop = Math.max(ytop + 50, cy - R * .62); ybot = Math.min(ybot, cy + R * .1) }     // сцена: над пунктом — бусины, под ним — орбиты слов
+    if (g && g.fx) { ytop = Math.max(ytop + 50, cy - R * .62); if (g.fxBank) ybot = Math.min(ybot, cy + R * .1) }     // сцена: над пунктом — бусины, под ним — орбиты слов
     const chord = y => { const k = (y - cy) / Ay; return Math.abs(k) >= 1 ? 0 : 2 * Ax * Math.sqrt(1 - k * k) }, pad = 26, W0 = Math.min(chord(cy) - 2 * pad, 1100);
     R_.style.setProperty("--rz", z.toFixed(4)); R_.style.setProperty("--rl", (W0 / z).toFixed(1) + "px"); R_.style.setProperty("--rx", ((cx - W0 / 2) / z).toFixed(2) + "px");
     const B = g ? lensBlocks(g) : []; B.forEach(b => { b.classList.add("gm-lens"); b.style.maxWidth = "" });
@@ -642,8 +690,11 @@
     const Oy = Math.floor(H / 2) - 1, R = Oy - BAND, cx = Math.round(W / 2), cy = Math.round(H / 2), qMax = Math.max(1, Math.min(1.3, (W / 2 - 150 - BAND) / R));
     RG = Object.assign({}, RG, { on: true, cx, cy, R, Rx: R }); window.sdRing = RG;
     let pick = null;
+    /* мерить без идущих анимаций (поворот «колеса», появление реплик): конечные — на миг в конец, после замера — обратно */
+    const AN = (() => { try { return g ? g.el.getAnimations({ subtree: true }).filter(a => { const t = a.effect && a.effect.getComputedTiming(); return t && isFinite(t.endTime) && a.playState !== "finished" }) : [] } catch (e) { return [] } })(), AT = AN.map(a => a.currentTime);
+    AN.forEach(a => { try { a.currentTime = a.effect.getComputedTiming().endTime - .01 } catch (e) { } });
     if (g) {
-      if (!keepPlan || g.ckK === undefined) { g.ckK = ckUnits(g); g.fx = fxWant(g, g.ckK); g.ckO = ckOpts(g, g.ckK) }
+      if (!keepPlan || g.ckK === undefined) { g.ckK = ckUnits(g); g.fx = fxWant(g, g.ckK); g.fxBank = !!(g.fx && fxBankOf(g)); g.ckO = ckOpts(g, g.ckK) }
       R_.classList.toggle("fx", !!g.fx);
       const O = g.ckO, pMin = Math.min(O.length - 1, g.piMin || 0), Qs = [1, 1.1, 1.2, 1.3].filter(x => x <= qMax + .001), Zs = g.fx ? [1.6, 1.45, 1.32, 1.2, 1.1, 1, .92] : [1.14, 1.04, .95];
       const tryOne = (pi, q, z) => { if (!keepPlan || pi !== g.pi) ckApply(g, 0, O[pi]); RG.Rx = R * q; return lensFit(g, q, z) ? { pi, q, z } : null };
@@ -653,6 +704,7 @@
       if (g.pi !== pick.pi || !keepPlan) { if (g.pi != null && g.pi !== pick.pi) g.ck = 0; g.pi = pick.pi; ckApply(g, 0, O[pick.pi]) }
       rgQ = pick.q; rgZ = pick.z; RG.Rx = R * pick.q; lensFit(g, pick.q, pick.z);
     }
+    AN.forEach((a, i) => { try { a.currentTime = AT[i] } catch (e) { } });
     const Rx = RG.Rx, Ox = Rx + BAND, O2x = Ox + Math.round(Math.max(150, Math.min(240, W / 2 - Ox - 20))), O2y = Oy + 200;
     const key = [Rx, R, O2x, O2y].join("|");
     if (ringEl._R !== key) { ringEl._R = key; Object.assign(RG, { Rx, R }); const [b0, b1, b2] = ringArt(Rx, R, O2x, O2y); ringEl.children[0].innerHTML = b0; ringEl.children[1].innerHTML = b1; ringEl.children[2].innerHTML = b2 }
@@ -1606,10 +1658,12 @@ html:not(.gm-ring) .sd-gm-nav,html:not(.gm-ring) .sd-gm-ck,html:not(.gm-ring) .s
 .sd-gm-pt{display:block;margin:0 22px 6px 0;font:600 15px/1.35 "Unbounded","Onest",sans-serif;color:#2F4A6B}
 .sd-gm-popb p{margin:0 0 6px}
 /* 🎯 сцена (13.12) */
-html.fx .page .gm-show .it p.gm-lens,html.fx .page .gm-show .it li.gm-lens{text-align:center!important;line-height:1.55!important;padding-left:0!important;text-indent:0!important}
+html.fx .page .gm-show .it p.gm-lens:not(.gm-chat),html.fx .page .gm-show .it li.gm-lens{text-align:center!important;line-height:1.55!important;padding-left:0!important;text-indent:0!important}
 html.fx .page .gm-show .it p .n,html.fx .page .gm-show .it li .n{display:none!important}
 html.fx .sd-gm-ck{display:none!important}
 html.fx .page .gm-show .gap.ia-w{display:inline-block;min-width:4.4em;border-radius:12px;padding:0 10px;transition:background .25s,box-shadow .25s,color .25s}
+html.fx .page .gm-show .gap.l.ia-w{display:block;width:min(100%,30em);margin:.35em auto 0;min-height:1.5em;text-align:left}
+html.fx .page .gm-show .sd-gm-msg .gap.l.ia-w{width:100%}
 html.fx .page .gm-show .gap.ia-w:empty{background:rgba(226,236,247,.6);box-shadow:inset 0 0 0 2px rgba(110,140,180,.42)}
 html.fx-sel .page .gm-show .gap.ia-w:empty{animation:fxPulse 1.1s ease-in-out infinite}
 @keyframes fxPulse{0%,100%{box-shadow:inset 0 0 0 2px rgba(109,127,216,.55),0 0 0 0 rgba(109,127,216,.0)}50%{box-shadow:inset 0 0 0 2px rgba(109,127,216,.95),0 0 0 6px rgba(109,127,216,.18)}}
@@ -1641,6 +1695,15 @@ html.fx .page .gm-show .gm-ck-in{animation:fxWheel .62s cubic-bezier(.2,.8,.2,1)
  transition:width .3s,height .3s,margin .3s,background .3s,box-shadow .3s;display:flex;align-items:center;justify-content:center}
 .sd-fx-bd:hover{box-shadow:0 0 0 4px rgba(62,90,128,.18)}
 .sd-fx-bd.s-part,.sd-fx-bd.s-fill{background:#A9B8CB}
+.sd-fx-bd.s-seen{background:#E9F1F8;box-shadow:inset 0 0 0 2px #A9C3DA}
+.sd-fx-snow{position:fixed;z-index:3700;pointer-events:none;width:0;height:0}
+.sd-fx-snow i{position:absolute;left:-.5em;top:-.6em;font-style:normal;color:#8EC5DD;font-size:calc(17px * var(--s,1));text-shadow:0 0 6px #fff;animation:fxSn 1.25s cubic-bezier(.2,.7,.3,1) both}
+@keyframes fxSn{0%{opacity:0;translate:0 0;scale:.3}15%{opacity:1}100%{opacity:0;translate:var(--dx) var(--dy);scale:1;rotate:140deg}}
+html.fx .page .gm-show .fx-rv{animation:fxMsg .38s cubic-bezier(.2,.8,.3,1.2) calc(var(--fxi,0) * .75s + .15s) both}
+@keyframes fxMsg{0%{opacity:0;translate:0 10px;scale:.94}100%{opacity:1;translate:0;scale:1}}
+html.fx .page .gm-show .sd-gm-msg.them.fx-rv::after{content:"• • •";position:absolute;inset:0;border-radius:inherit;background:#fff;display:flex;align-items:center;padding-left:16px;color:#8A9BB0;font-size:18px;
+ animation:fxDots .75s calc(var(--fxi,0) * .75s + .15s) both}
+@keyframes fxDots{0%,78%{opacity:1}100%{opacity:0;visibility:hidden}}
 .sd-fx-bd.s-bad{background:#EDB45E}
 .sd-fx-bd.s-ok{background:radial-gradient(circle at 35% 30%,#fff,#D4EEF8 55%,#8EC5DD);box-shadow:0 0 0 1.5px #9CC9DD,0 0 10px rgba(140,200,230,.85);animation:fxFrost .7s ease-out}
 .sd-fx-bd.s-ok i::before{content:"❄";font-style:normal;font-size:10px;line-height:1;color:#4F86A8}
