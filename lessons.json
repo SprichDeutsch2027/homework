@@ -1,5 +1,16 @@
 [
 {
+"slug": "de9_U6_A1_2026-12-13",
+"title": "Monate, Jahreszeiten & Geburtstag · урок 6",
+"stufe": "A1",
+"level": "A1",
+"date": "2026-12-13",
+"date_h": "13.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true
+},
+{
 "slug": "de79_U12_B1_2026-12-13",
 "title": "Zug: Verspätung & Umbuchung · урок 12",
 "stufe": "B1",
@@ -22,16 +33,6 @@
 "part1": true,
 "part2": true,
 "part3": true
-},
-{
-"slug": "de9_U6_A1_2026-12-13",
-"title": "Monate, Jahreszeiten & Geburtstag · урок 6",
-"stufe": "A1",
-"level": "A1",
-"date": "2026-12-13",
-"date_h": "13.12.2026",
-"lang": "ru",
-"part1": true
 },
 {
 "slug": "de9_U3_Starter_2026-12-12",
