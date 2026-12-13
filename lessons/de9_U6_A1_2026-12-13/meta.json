@@ -1,0 +1,278 @@
+{
+ "slug": "de9_U6_A1_2026-12-13",
+ "date": "2026-12-13",
+ "date_h": "13.12.2026",
+ "id": "de9_U6",
+ "level": "A1",
+ "title": "Monate, Jahreszeiten & Geburtstag · урок 6",
+ "stufe": "A1",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "das Jahr",
+   "f": "die Jahre",
+   "tr": "год",
+   "ex": "Das Jahr hat zwölf Monate.",
+   "ext": "В году двенадцать месяцев.",
+   "k": "c"
+  },
+  {
+   "w": "der Monat",
+   "f": "die Monate",
+   "tr": "месяц",
+   "ex": "Der Mai ist mein Monat.",
+   "ext": "Май — мой месяц.",
+   "k": "c"
+  },
+  {
+   "w": "der Frühling",
+   "tr": "весна",
+   "ex": "Im Frühling ist es grün.",
+   "ext": "Весной зелено.",
+   "k": "c"
+  },
+  {
+   "w": "der Sommer",
+   "tr": "лето",
+   "ex": "Im Sommer ist es warm.",
+   "ext": "Летом тепло.",
+   "k": "c"
+  },
+  {
+   "w": "der Herbst",
+   "tr": "осень",
+   "ex": "Im Herbst ist es windig.",
+   "ext": "Осенью ветрено.",
+   "k": "c"
+  },
+  {
+   "w": "der Winter",
+   "tr": "зима",
+   "ex": "Im Winter ist es kalt.",
+   "ext": "Зимой холодно.",
+   "k": "c"
+  },
+  {
+   "w": "der Geburtstag",
+   "f": "die Geburtstage",
+   "tr": "день рождения",
+   "ex": "Ich habe im Mai Geburtstag.",
+   "ext": "У меня день рождения в мае.",
+   "k": "c"
+  },
+  {
+   "w": "das Datum",
+   "f": "die Daten",
+   "tr": "дата",
+   "ex": "Das Datum ist falsch.",
+   "ext": "Дата неправильная.",
+   "k": "c"
+  },
+  {
+   "w": "geboren sein (ist geboren)",
+   "tr": "родиться",
+   "ex": "Ich bin 1990 geboren.",
+   "ext": "Я родилась в 1990 году.",
+   "k": "c"
+  },
+  {
+   "w": "der Anfang",
+   "tr": "начало",
+   "ex": "Anfang Mai habe ich frei.",
+   "ext": "В начале мая я свободна.",
+   "k": "c"
+  },
+  {
+   "w": "die Mitte",
+   "tr": "середина",
+   "ex": "Mitte Juli ist es heiß.",
+   "ext": "В середине июля жарко.",
+   "k": "c"
+  },
+  {
+   "w": "das Ende",
+   "tr": "конец",
+   "ex": "Ende März ist der Kurs fertig.",
+   "ext": "В конце марта курс закончен.",
+   "k": "c"
+  },
+  {
+   "w": "gratulieren + Dativ (hat gratuliert)",
+   "tr": "поздравлять",
+   "ex": "Ich gratuliere dir!",
+   "ext": "Поздравляю тебя!",
+   "k": "c"
+  },
+  {
+   "w": "Herzlichen Glückwunsch!",
+   "tr": "Сердечно поздравляю!",
+   "ex": "Herzlichen Glückwunsch, Anna!",
+   "ext": "Поздравляю, Анна!",
+   "k": "c"
+  },
+  {
+   "w": "der Feiertag",
+   "f": "die Feiertage",
+   "tr": "праздник (выходной день)",
+   "ex": "Morgen ist ein Feiertag.",
+   "ext": "Завтра праздник.",
+   "k": "c"
+  },
+  {
+   "w": "der Kalender",
+   "f": "die Kalender",
+   "tr": "календарь",
+   "ex": "Der Kalender hängt in der Küche.",
+   "ext": "Календарь висит на кухне.",
+   "k": "s"
+  },
+  {
+   "w": "die Torte",
+   "f": "die Torten",
+   "tr": "торт",
+   "ex": "Die Torte ist lecker.",
+   "ext": "Торт вкусный.",
+   "k": "s"
+  },
+  {
+   "w": "die Postkarte",
+   "f": "die Postkarten",
+   "tr": "открытка",
+   "ex": "Ich schreibe eine Postkarte.",
+   "ext": "Я пишу открытку.",
+   "k": "s"
+  },
+  {
+   "w": "schenken (hat geschenkt)",
+   "tr": "дарить",
+   "ex": "Was schenkst du Oma?",
+   "ext": "Что ты даришь бабушке?",
+   "k": "s"
+  },
+  {
+   "w": "die Ferien (nur Plural)",
+   "tr": "каникулы",
+   "ex": "Im Juli sind Ferien.",
+   "ext": "В июле каникулы.",
+   "k": "s"
+  },
+  {
+   "w": "der Wunsch",
+   "f": "die Wünsche",
+   "tr": "желание",
+   "ex": "Hast du einen Wunsch?",
+   "ext": "У тебя есть желание?",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "das Jahr",
+   "uk": "рік",
+   "ru": "год"
+  },
+  {
+   "w": "der Monat",
+   "uk": "місяць",
+   "ru": "месяц"
+  },
+  {
+   "w": "der Frühling",
+   "uk": "весна",
+   "ru": "весна"
+  },
+  {
+   "w": "der Sommer",
+   "uk": "літо",
+   "ru": "лето"
+  },
+  {
+   "w": "der Herbst",
+   "uk": "осінь",
+   "ru": "осень"
+  },
+  {
+   "w": "der Winter",
+   "uk": "зима",
+   "ru": "зима"
+  },
+  {
+   "w": "der Geburtstag",
+   "uk": "день народження",
+   "ru": "день рождения"
+  },
+  {
+   "w": "das Datum",
+   "uk": "дата",
+   "ru": "дата"
+  },
+  {
+   "w": "geboren sein",
+   "uk": "народитися",
+   "ru": "родиться"
+  },
+  {
+   "w": "der Anfang",
+   "uk": "початок",
+   "ru": "начало"
+  },
+  {
+   "w": "die Mitte",
+   "uk": "середина",
+   "ru": "середина"
+  },
+  {
+   "w": "das Ende",
+   "uk": "кінець",
+   "ru": "конец"
+  },
+  {
+   "w": "gratulieren",
+   "uk": "вітати",
+   "ru": "поздравлять"
+  },
+  {
+   "w": "Herzlichen Glückwunsch",
+   "uk": "щиро вітаю",
+   "ru": "сердечно поздравляю"
+  },
+  {
+   "w": "der Feiertag",
+   "uk": "свято (вихідний)",
+   "ru": "праздник (выходной)"
+  },
+  {
+   "w": "der Kalender",
+   "uk": "календар",
+   "ru": "календарь"
+  },
+  {
+   "w": "die Torte",
+   "uk": "торт",
+   "ru": "торт"
+  },
+  {
+   "w": "die Postkarte",
+   "uk": "листівка",
+   "ru": "открытка"
+  },
+  {
+   "w": "schenken",
+   "uk": "дарувати",
+   "ru": "дарить"
+  },
+  {
+   "w": "die Ferien",
+   "uk": "канікули",
+   "ru": "каникулы"
+  },
+  {
+   "w": "der Wunsch",
+   "uk": "бажання",
+   "ru": "желание"
+  }
+ ]
+}
