@@ -1,0 +1,85 @@
+{
+ "tl": "en",
+ "items": [
+  {
+   "id": "en14_U6_part2_0",
+   "s": "Could I try it?",
+   "src": "part2.html"
+  },
+  {
+   "id": "en14_U6_part2_1",
+   "s": "Could you close it?",
+   "src": "part2.html"
+  },
+  {
+   "id": "en14_U6_part2_2",
+   "s": "Would you like some tea?",
+   "src": "part2.html"
+  },
+  {
+   "id": "en14_U6_part2_3",
+   "s": "I'd like some water.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en14_U6_part2_4",
+   "s": "Could you call him?",
+   "src": "part2.html"
+  },
+  {
+   "id": "en14_U6_part2_5",
+   "s": "Sure! · Of course. · Yes, you can.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en14_U6_part2_6",
+   "s": "Yes, you could.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en14_U6_part2_7",
+   "s": "Cash is fine.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en14_U6_part2_8",
+   "s": "Here's my driver's license.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en14_U6_part2_9",
+   "s": "Paper or plastic?",
+   "src": "part2.html"
+  },
+  {
+   "id": "en14_U6_part2_10",
+   "s": "Touch this green button.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en14_U6_part2_11",
+   "s": "I don't need it.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en14_U6_part2_12",
+   "s": "A small one.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en14_U6_part2_13",
+   "s": "Yes, I am.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en14_U6_part2_14",
+   "s": "No, it isn't.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en14_U6_part2_15",
+   "s": "Use register two.",
+   "src": "part2.html"
+  }
+ ]
+}
