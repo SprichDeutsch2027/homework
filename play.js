@@ -238,7 +238,7 @@
     if (K.kind === "fc") return [6, 5, 4, 3].filter((p, i, a) => i === 0 || Math.ceil(n / p) !== Math.ceil(n / a[i - 1])).map(even);
     if (K.kind === "match") { if (!mKeyOk(g, U)) return [null];
       const UL = U.filter(r_ => txt(r_[0]).trim()), nl = UL.length, evL = per => { const k = Math.ceil(nl / per), p = Math.ceil(nl / k), out = []; for (let i = 0; i < nl; i += p) out.push(UL.slice(i, i + p)); return out };
-      return [5, 4, 3, 2].filter(p => p < nl || p === 5).map(evL) }
+      return [5, 4, 3, 2, 1].filter(p => p < nl || p === 5).map(evL) }      // 13.12: круг ровный — при нужде и по одной паре
     if (K.kind === "list") return g.fx ? [even(1)] : [3, 2, 1].map(even);
     /* 13.12: единица без текста (строки для ответа, пустые поля) не начинает новый кусок — остаётся с текстом, к которому относится (иначе «пустая страница») */
     const blank = U.map(u => !txt(u).trim()), len = U.map(u => txt(u).length), byBudget = b => { const out = []; let c_ = [], s = 0; U.forEach((u, i) => { const w = K.kind === "memo" && u.tagName === "TABLE" ? Math.max(len[i], 160) : len[i];
@@ -535,6 +535,36 @@
           const step = () => { if (!alive()) return bail(); if (k >= tail.length) return fin(); const sp = document.createElement("span"); sp.className = "fx-n"; sp.textContent = tail[k++]; gap.appendChild(sp); setTimeout(step, 60) };
           step() }, 240) }, 300) }, wait);
   }
+  /* 13.12: дружественный ввод — Enter в пропуске: почти верное (опечатка, пропущенная буква) становится верным, исправленные буквы проявляются;
+     далеко от ответа — пропуск вздрагивает, слово остаётся (ответ целиком не раскрываем); курсор — в следующий пропуск */
+  function levMark(a, b) {                   // расстояние правки a→b и какие буквы b новые (вставка/замена; регистр не в счёт для совпадения)
+    const A = [...a], B = [...b], n = A.length, m = B.length, D_ = [...Array(n + 1)].map(() => new Array(m + 1).fill(0)), lo = x => x.toLowerCase();
+    for (let i = 0; i <= n; i++) D_[i][0] = i; for (let j = 0; j <= m; j++) D_[0][j] = j;
+    for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++) D_[i][j] = Math.min(D_[i - 1][j] + 1, D_[i][j - 1] + 1, D_[i - 1][j - 1] + (lo(A[i - 1]) === lo(B[j - 1]) ? 0 : 1));
+    const mark = new Array(m).fill(false); let i = n, j = m;
+    while (j > 0) { if (i > 0 && D_[i][j] === D_[i - 1][j - 1] + (lo(A[i - 1]) === lo(B[j - 1]) ? 0 : 1)) { if (A[i - 1] !== B[j - 1]) mark[j - 1] = true; i--; j-- }
+      else if (D_[i][j] === D_[i][j - 1] + 1) { mark[j - 1] = true; j-- } else i-- }
+    return { d: D_[n][m], mark };
+  }
+  function fxFix(g, gap, f, mark) {
+    const tok = gap._fx = {}, fin = () => { if (gap._fx !== tok) return; gap._fx = null; gap.textContent = f; gap.dispatchEvent(new Event("input", { bubbles: true })); gap.classList.add("fx-ok"); fxJudge(g, gap, true) };
+    if (RM) return fin();
+    let i = 0; gap.innerHTML = f.split(" ").map(w => `<span class="fx-w">${[...w].map(ch => { const k = i++; return `<span class="fx-c${mark[k] ? " fx-fix" : ""}" style="--i:${k}">${esc(ch)}</span>` }).join("")}</span>${(i++, "")}`).join(" "); glint();
+    setTimeout(fin, 1400);
+  }
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Enter" || e.shiftKey || e.isComposing || !ON) return; const gap = e.target.closest && e.target.closest(".gap.ia-w"), g = G[cur]; if (!gap || !g || !g.el.contains(gap)) return;
+    e.preventDefault(); e.stopPropagation();
+    const next = () => { const all = [...g.el.querySelectorAll(".gap.ia-w")].filter(x => x.getClientRects().length && !x.closest(".gm-ck-off")), n = all[all.indexOf(gap) + 1]; if (n) n.focus(); else gap.blur() };
+    const t = txt(gap).trim(), f0 = keyForm(g, gap);
+    if (!t || !f0 || /…|\.\.\./.test(f0)) return next();
+    const f = f0.replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim(), K = keyAll(g, gap) || [];
+    if (t === f || K.includes(fNorm(t))) { gap.classList.add("fx-ok"); cheer(); return next() }
+    const r = levMark(t, f), lim = Math.max(1, Math.round([...f].length * .4));
+    if (t.length < 2 || r.d > lim) { gap.classList.remove("fx-ok"); fxPulse(gap, "fx-shake", 600); return }
+    fxFix(g, gap, f, r.mark); next();
+  }, true);
+  document.addEventListener("input", e => { const gap = e.target.closest && e.target.closest(".gap.ia-w"); if (gap && !gap._fx && !(FX.on && FX.g && FX.g.el.contains(gap))) gap.classList.remove("fx-ok", "fx-wr") }, true);
   function fxJudge(g, gap, anim) { if (FX.on && FX.g === g) fxEval(g, anim, gap) }
   const fxPulse = (el, cls, ms) => { if (!el || RM) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), ms) };
   /* состояние всех пунктов: переходы → анимация (верно — вспышка и снежинки, неверно — вздрагивает); пункт с курсором ввода ждёт выхода из поля */
@@ -611,7 +641,7 @@
     const tools = [];
     const ttl = () => { if (!h) return ""; const k = h.cloneNode(true); k.querySelectorAll("button,.stars,.num,.gm-rim-x").forEach(x => x.remove());
       k.querySelectorAll("span:not([class])").forEach(x => { if (!/\p{L}/u.test(x.textContent)) x.remove() }); return txt(k).replace(/^[^\p{L}]+/u, "").trim() };
-    const notes = [...g.el.querySelectorAll(".goal,.subt,.note,.tip,.intro,.meta,.lead")].filter(x => txt(x).trim());       // пояснения внутри упражнения — тоже под ℹ️, не в круге
+    const notes = [...g.el.querySelectorAll(".goal,.subt,.note,.tip,.intro,.meta,.lead,.sd-gm-dh,.sd-gm-fbar>span")].filter(x => txt(x).trim());       // пояснения внутри упражнения — тоже под ℹ️, не в круге
     if (h || task || notes.length) tools.push({ ico: "ℹ️", t: RTX.task, fn: rb => popShow(rb, `<b class="sd-gm-pt">${esc(ttl())}</b>${task ? `<p>${esc(txt(task))}</p>` : ""}` + notes.map(x => `<div class="sd-gm-ph">${x.innerHTML}</div>`).join("")) });
     if (INFO.length) tools.push({ ico: "🎯", t: RTX.goal, fn: rb => popShow(rb, INFO.map(x => `<div class="sd-gm-ph">${x.innerHTML}</div>`).join("")) });
     const bank = g.el.querySelector(".box.ia-bank");
@@ -761,7 +791,7 @@
         /* упражнение перестроено (правка собеседника, ↺): старые узлы отцепились — то же место ищем по номеру единицы */
         if (anchor && !g.ckK.U.some(u => uk(u) === anchor)) anchor = ai >= 0 && g.ckK.U[Math.min(ai, g.ckK.U.length - 1)] ? uk(g.ckK.U[Math.min(ai, g.ckK.U.length - 1)]) : null }
       R_.classList.toggle("fx", !!g.fx);
-      const O = g.ckO, pMin = Math.min(O.length - 1, g.piMin || 0), Qs = [1, 1.1, 1.2, 1.3].filter(x => x <= qMax + .001), Zs = g.fx ? [1.75, 1.6, 1.45, 1.32, 1.2, 1.1, 1, .92] : [1.14, 1.04, .95];
+      const O = g.ckO, pMin = Math.min(O.length - 1, g.piMin || 0), Qs = [1]      /* 13.12: круг не растягиваем в овал — всё лишнее на ободки */, Zs = g.fx ? [1.75, 1.6, 1.45, 1.32, 1.2, 1.1, 1, .92] : [1.14, 1.04, .95];
       /* 13.12: при смене деления остаёмся на том же месте упражнения (кусок с первой единицей текущего куска) и мерим именно его — раньше мерили один кусок, а показывали первый */
       const ckFor = P => { if (!P) return 0; if (!anchor) return Math.min(ck0, P.length - 1); const k = P.findIndex(ch => ch.some(u => uk(u) === anchor)); return k >= 0 ? k : 0 };
       const tryOne = (pi, q, z) => { if (!keepPlan || pi !== g.pi) { g.ck = ckFor(O[pi]); ckApply(g, 0, O[pi]) } RG.Rx = R * q; return lensFit(g, q, z) ? { pi, q, z } : null };
@@ -804,11 +834,13 @@
      Места сбоку мало (узкий экран) — остаётся нижняя панель. Дошечки и заметки (mn.js) ставятся над меню (window.sdSideMenu). */
   const SIDE_T = ["transform", "rotate", "translate", "scale"];
   function sideOff() {
-    const R_ = document.documentElement; if (!R_.classList.contains("sd-side")) return; R_.classList.remove("sd-side"); window.sdSideMenu = null;
+    const R_ = document.documentElement; window.sdOrbGeo = null; R_.classList.remove("sd-orb"); if (!R_.classList.contains("sd-side")) return; R_.classList.remove("sd-side"); window.sdSideMenu = null;
     document.querySelectorAll(".sitebar [data-gs]").forEach(e => { e.style.left = e.style.top = ""; e.removeAttribute("data-gs") });
     try { if (window.sdSideLay) window.sdSideLay(); window.dispatchEvent(new Event("resize")) } catch (e) { }       // вне круга меню раскладывает site.js
   }
   function sideMenu() {
+    if (window.sdOrbLay && window.SDR && !IN_MEET && RG.on) { const was = document.documentElement.classList.contains("sd-orb"); window.sdOrbLay({ cx: RG.cx, cy: RG.cy, R: RG.R, band: BAND });      // 13.12: меню сайта — иконками на внешнем ободке
+      if (!was) { try { document.dispatchEvent(new CustomEvent("gm:ring", { detail: RG })) } catch (e) { } ringLater(40, true, true) } return }
     const R_ = document.documentElement, dock = document.querySelector(".sitebar .sb-dock"); if (!dock || !RG.on || IN_MEET) return sideOff();
     const tabs = [...dock.querySelectorAll(".sb-tabs>.sb-tab")], tools = [...dock.querySelectorAll(":scope>.sb-lang,:scope>.sb-mn,:scope>.sb-pad,:scope>.sb-acc")], brand = dock.querySelector(".sb-brand");
     if (tabs.length < 2) return sideOff();
@@ -1807,6 +1839,19 @@ html.fx-sel .page .gm-show .gap.ia-w:empty{animation:fxPulse 1.1s ease-in-out in
 html.fx .page .gm-show .gap.ia-w.fx-hold{color:transparent!important}
 .gap.ia-w.fx-land{animation:fxLand .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes fxLand{0%{scale:1.18}100%{scale:1}}
+/* 13.12: пропуски — ячейки для ввода (в игре: круг и карточка); исправленные буквы проявляются */
+html.gm .page .gm-show .gap{display:inline-block;min-width:4.6em;min-height:1.5em;height:auto!important;line-height:1.4;vertical-align:middle;border:1.5px solid #B4C3D6!important;border-radius:10px!important;background:#FFFFFF!important;
+ box-shadow:inset 0 1px 2px rgba(30,50,80,.08)!important;padding:1px 10px!important;margin:1px 3px;font-family:"Onest",system-ui,sans-serif!important;font-size:1em!important;color:#1F3A5F!important;text-align:center;transition:border-color .2s,background .2s,box-shadow .2s}
+html.gm .page .gm-show .gap.l{min-width:12em}html.gm .page .gm-show .gap.s{min-width:3em}
+html.gm .page .gm-show .gap.ia-w:empty{background:#F6F9FC!important}
+html.gm .page .gm-show .gap.ia-w:focus{outline:none;border-color:#4A6FA0!important;box-shadow:0 0 0 3px rgba(74,111,160,.2)!important;background:#FBFDFF!important}
+html.gm .page .gm-show .gap.ia-w.ia-c{border-color:var(--ia-bd)!important;background:var(--ia-bg)!important}
+html.gm .page .gm-show .gap.ia-w.fx-ok{border-color:#3CB08A!important;background:#EFFAF5!important;color:#1F6E4E!important}
+html.gm .page .gm-show .gap.ia-w.fx-wr{border-color:#E07B6A!important;background:#FFF4F1!important;color:#A93E2C!important}
+.gap.ia-w .fx-w{white-space:nowrap}.gap.ia-w .fx-c{display:inline-block}.gap.ia-w .fx-fix{color:#0B7A5C;background:rgba(60,190,140,.22);border-radius:3px;animation:fxFix .65s cubic-bezier(.2,.8,.3,1.3) both;animation-delay:calc(var(--i) * 45ms)}
+@keyframes fxFix{from{opacity:0;transform:translateY(-9px) scale(1.7)}}
+/* 13.12: каждый пункт — по центру круга (блок по своей ширине) */
+html.gm-ring .gm-lens{width:fit-content!important}
 html.fx .page .gm-show .gap.ia-w.fx-ok{color:#1F6E4E!important;background:rgba(63,163,120,.12)!important;box-shadow:inset 0 -2px 0 rgba(63,163,120,.55)!important}
 html.fx .page .gm-show .gap.ia-w.fx-wr{color:#A93E2C!important;background:rgba(214,90,60,.10)!important;box-shadow:inset 0 -2px 0 rgba(214,90,60,.55)!important}
 .gap.ia-w.fx-shake{animation:fxShake .5s}
@@ -1887,7 +1932,7 @@ html.gm-ring.gm-scene body{background:var(--gm-scene) center bottom/cover no-rep
 @media (prefers-reduced-motion:reduce){.sd-gm-snow{display:none}.sd-gm-bz{transition:none}.gm-ck-in,html.gm-sw-l .sd-gm-o1,html.gm-sw-r .sd-gm-o1{animation:none}}
 .sd-gm-pill{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:870;font:700 15px/1 var(--sd-font,"Golos Text",system-ui,sans-serif);padding:11px 20px;border-radius:24px;border:2px solid #E39A2D;background:#fff;color:#B4650B;box-shadow:0 8px 24px -10px rgba(120,70,0,.45);cursor:pointer}
 .sd-gm-pill:hover{background:#FFF4DE}
-html.gm-ring .page .gm-show .goal,html.gm-ring .page .gm-show .subt,html.gm-ring .page .gm-show .note,html.gm-ring .page .gm-show .tip,html.gm-ring .page .gm-show .intro,html.gm-ring .page .gm-show .meta,html.gm-ring .page .gm-show .lead,
+html.gm-ring .page .gm-show .sd-gm-dh,html.gm-ring .page .gm-show .sd-gm-fbar>span,html.gm-ring .page .gm-show .goal,html.gm-ring .page .gm-show .subt,html.gm-ring .page .gm-show .note,html.gm-ring .page .gm-show .tip,html.gm-ring .page .gm-show .intro,html.gm-ring .page .gm-show .meta,html.gm-ring .page .gm-show .lead,
 html.gm .page>.gm-x:not(.gm-show),html.gm .page>.sc-bar:not(.gm-show),html.gm .page>.subt,html.gm-ring .page>.sc-bar,html.gm .page>.ex:not(.gm-show),html.gm .page>.sec,html.gm .page>.lvl,html.gm .page>.rule:not(.gm-show),html.gm .page>.pic:not(.gm-show),html.gm .page>.dc-ground,html.gm .page>.lnav,html.gm .page>.foot,html.gm .page>.ex.lx-ghost{display:none!important}
 html.gm .page{padding-bottom:130px;min-height:100vh}
 html.gm .page>.chap{margin-bottom:12px}

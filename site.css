@@ -897,3 +897,18 @@ html.ar-ring main{display:none}
 div.arr-card{justify-content:flex-start;padding-top:10px}
 .arr-card .arr-lk a{font-size:.74em;padding:2px 8px}
 html.ar-ring #app{visibility:hidden}
+/* ⭕ меню сайта иконками на внешнем ободке (13.12, site.js orbLay) */
+html.sd-orb .sitebar [data-gs^="o"]{width:44px!important;height:44px!important;min-width:0!important;padding:0!important;border-radius:50%!important;justify-content:center!important;
+ transform:translate(-50%,-50%)!important;background:radial-gradient(circle at 50% 35%,#FFFFFF,#E7EDF4)!important;border:1px solid rgba(120,142,170,.5)!important;
+ box-shadow:0 1px 0 #fff inset,0 4px 10px -4px rgba(20,35,60,.45)!important;overflow:visible!important;font-size:12px!important}
+html.sd-orb .sitebar [data-gs^="o"]:hover{transform:translate(-50%,-50%) scale(1.1)!important;box-shadow:0 1px 0 #fff inset,0 0 0 4px rgba(150,180,215,.35),0 6px 14px -4px rgba(20,35,60,.5)!important}
+html.sd-orb .sitebar [data-gs^="o"] svg{width:21px!important;height:21px!important;margin:0!important}
+html.sd-orb .sitebar .sb-tab[data-gs^="o"] span,html.sd-orb .sitebar .sb-acc[data-gs^="o"] b{position:absolute!important;display:block!important;top:50%;transform:translateY(-50%);white-space:nowrap;padding:5px 11px;border-radius:999px;
+ background:rgba(255,255,255,.96);border:1px solid #D5DEE9;color:#22344C;font:600 13px/1.2 "Onest",system-ui,sans-serif;box-shadow:0 6px 16px -8px rgba(20,40,70,.5);opacity:0;pointer-events:none;transition:opacity .15s}
+html.sd-orb .sitebar [data-gs="ol"] span{right:calc(100% + 10px)}
+html.sd-orb .sitebar [data-gs="or"] span,html.sd-orb .sitebar [data-gs="ot"] b{left:calc(100% + 10px)}
+html.sd-orb .sitebar [data-gs^="o"]:hover span,html.sd-orb .sitebar [data-gs^="o"]:hover b,html.sd-orb .sitebar [data-gs^="o"]:focus-visible span{opacity:1}
+html.sd-orb .sitebar .sb-tab.on[data-gs^="o"]{background:radial-gradient(circle at 50% 35%,#5577A3,#2F4766)!important;border-color:#2C4566!important}
+html.sd-orb .sitebar .sb-tab.on[data-gs^="o"] svg{stroke:#fff!important;color:#fff!important}
+html.sd-orb .sitebar .sb-acc[data-gs^="o"] > span{position:static!important;opacity:1!important;transform:none!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+html.sd-orb .sitebar .sb-acc[data-gs^="o"].on{background:radial-gradient(circle at 50% 35%,#2FA38A,#137A67)!important;color:#fff!important}

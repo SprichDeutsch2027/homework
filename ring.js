@@ -28,6 +28,19 @@
     [FAC[1], FAC[2]].forEach(k => { s += `<path d="${ellD(c, d, Rx + BAND * k + 1.4, R + BAND * k + 1.4)}" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width=".9"/>` });
     return s;
   }
+  /* 13.12: второй, внешний ободок (меню сайта иконками, инструменты, доп. сведения) — отделён от основного утопленным желобом */
+  const orb = (R, band) => { const g2 = Math.round(band * .16), b2 = Math.round(Math.max(48, band * .72)), ri = R + band + g2; return { g2, b2, ri, ro: ri + b2, rm: ri + b2 / 2 } };
+  function orbArt(c, d, Rx, R) {
+    const o = orb(R, BAND), dx = Rx - R, E = r => ellD(c, d, r + dx, r), n = Math.round(o.b2 / 2), w = o.b2 / n; let s = "";
+    s += `<path d="${E(o.ro)}${E(R + BAND)}" fill="#D9E2EC" fill-rule="evenodd" filter="url(#sd-gm-sh)"/>`;
+    s += `<path d="${E(R + BAND + o.g2 / 2)}" fill="none" stroke="#5D7290" stroke-opacity=".5" stroke-width="${o.g2 + 3}"/>`;           // желоб между ободками
+    s += `<path d="${E(R + BAND + o.g2 / 2)}" fill="none" stroke="#22324D" stroke-opacity=".35" stroke-width="${o.g2 * .6}" filter="url(#sd-gm-gr2)"/>`;
+    for (let i = 0; i < n; i++) { const k = (i + .5) / n, L = Math.min(1, .80 + .15 * Math.sin(Math.PI * k) - .06 * k), m = (a, b) => Math.round(a + (b - a) * L);
+      s += `<path d="${E(o.ri + o.b2 * k)}" fill="none" stroke="rgb(${m(86, 250)},${m(104, 252)},${m(134, 255)})" stroke-width="${(w + .7).toFixed(2)}"/>` }
+    s += `<path d="${E(o.rm)}" fill="none" stroke="url(#sd-gm-lt)" stroke-width="${o.b2}"/>`;
+    s += `<path d="${E(o.ri + 1)}" fill="none" stroke="#FFFFFF" stroke-opacity=".65" stroke-width="1"/><path d="${E(o.ro - .6)}" fill="none" stroke="#6F84A0" stroke-opacity=".55" stroke-width="1.2"/>`;
+    return s;
+  }
   function art(Rx, R, O2x, O2y, band) {
     BAND = band || BAND;   // неподвижное: полупрозрачный внешний круг, ободок со светом и тенью, бумага, иней; безель — отдельно (сдвиг штрихов = поворот)
     rnS = 7; const W_ = 2 * O2x + 40, H_ = 2 * O2y + 40, c = W_ / 2, d = H_ / 2, Ox = Rx + BAND, Oy = R + BAND;
@@ -50,9 +63,10 @@
         <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 8 -4.3"/></filter>
       <mask id="sd-gm-fm" maskUnits="userSpaceOnUse" x="0" y="0" width="${W_}" height="${H_}"><g fill="none" stroke="#fff" filter="url(#sd-gm-in)">
         <path d="${ellD(c, d, Ox - 6, Oy - 6)}" stroke-width="16"/><path d="${ellD(c, d, Rx + 5, R + 5)}" stroke-width="12"/></g></mask>
-      <clipPath id="sd-gm-pc"><path d="${ellD(c, d, Rx, R)}"/></clipPath></defs>
+      <filter id="sd-gm-gr2" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.2"/></filter><clipPath id="sd-gm-pc"><path d="${ellD(c, d, Rx, R)}"/></clipPath></defs>
       <path d="${ellD(c, d, O2x, O2y)}${ellD(c, d, Ox + 2, Oy + 2)}" fill="#FFFFFF" fill-opacity=".2" fill-rule="evenodd"/>
       <path d="${ellD(c, d, O2x, O2y)}" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1.2"/>
+      ${orbArt(c, d, Rx, R)}
       <path d="${ellD(c, d, Ox, Oy)}" fill="url(#sd-gm-bd)" filter="url(#sd-gm-sh)"/>
       ${facets(c, d, Rx, R)}
       <path d="${ellD(c, d, Ox - .5, Oy - .5)}" fill="none" stroke="url(#sd-gm-hl)" stroke-width="2"/>
@@ -70,5 +84,5 @@
     return [base, bz];
   }
   const bandFor = H => Math.round(Math.max(64, Math.min(80, H * .085)));
-  window.SDR = { art, ellD, bandFor };
+  window.SDR = { art, ellD, bandFor, orb };
 })();

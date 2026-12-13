@@ -184,12 +184,31 @@
     try { R.style.setProperty("--sd-scene", `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(sceneSvg())}")`) } catch (e) { }
   }
   function sideOff() {
-    const R_ = document.documentElement; if (!R_.classList.contains("sd-side")) return; R_.classList.remove("sd-side");
+    const R_ = document.documentElement; R_.classList.remove("sd-orb"); if (!R_.classList.contains("sd-side")) return; R_.classList.remove("sd-side");
     bar.querySelectorAll("[data-gs]").forEach(e => { e.style.left = e.style.top = ""; e.removeAttribute("data-gs") }); R_.style.removeProperty("--sd-sl"); window.sdSideMenu = null;
     try { fitBar(); crBar() } catch (e) { }
   }
+  /* ⭕ 13.12: на страницах в круге меню сайта — иконками на внешнем ободке (ring.js SDR.orb): разделы — слева и справа, инструменты (язык, вход,
+     блокнот, пометки) — справа вверху; подпись — при наведении, наружу. Геометрию даёт хозяин круга (play.js / ruDraw) — window.sdOrbLay(g) */
+  function orbLay(g) {
+    const R_ = document.documentElement, dock = bar.querySelector(".sb-dock"); window.sdOrbGeo = g || null;
+    if (!g || !dock || !window.SDR || EMBED || IN_MEET) { R_.classList.remove("sd-orb"); return sideOff() }
+    const tabs = [...dock.querySelectorAll(".sb-tabs>.sb-tab")], tools = [...dock.querySelectorAll(":scope>.sb-lang,:scope>.sb-mn,:scope>.sb-pad,:scope>.sb-acc")], brand = dock.querySelector(".sb-brand");
+    const o = window.SDR.orb(g.R, g.band), H = innerHeight, D = 57.2958;
+    const tmin = Math.acos(Math.min(1, (g.cy - 34) / o.rm)) * D + 3, tmax = 180 - (Math.acos(Math.min(1, (H - g.cy - 34) / o.rm)) * D + 3);
+    R_.classList.add("sd-side", "sd-orb"); R_.style.removeProperty("--sd-sl");
+    const put = (e, deg, sd) => { const a = deg / D; e.setAttribute("data-gs", sd); e.style.left = Math.round(g.cx + Math.sin(a) * o.rm) + "px"; e.style.top = Math.round(g.cy - Math.cos(a) * o.rm) + "px" };
+    const nL = Math.ceil(tabs.length / 2), L = tabs.slice(0, nL), Rt = tabs.slice(nL), step = Math.min(17, (tmax - tmin) / Math.max(1, tools.length + Rt.length));
+    L.forEach((e, i) => put(e, -(90 + (i - (L.length - 1) / 2) * step), "ol"));
+    const rs = tools.concat(Rt), r0 = Math.max(tmin, 90 - (rs.length - 1) / 2 * step - (tools.length && Rt.length ? step * .3 : 0));
+    tools.forEach((e, i) => put(e, r0 + i * step, "ot")); Rt.forEach((e, i) => put(e, r0 + (tools.length + .6 + i) * step, "or"));
+    if (brand) { brand.setAttribute("data-gs", "b"); brand.style.left = "18px"; brand.style.top = "16px" }
+    window.sdSideMenu = null;
+  }
+  window.sdOrbLay = orbLay;
   function sideLay() {
     const R_ = document.documentElement, dock = bar.querySelector(".sb-dock"); if (!dock) return;
+    if (window.sdOrbGeo) return orbLay(window.sdOrbGeo);
     if (R_.classList.contains("gm-ring")) return;                                     // в круге урока — play.js
     const W = innerWidth, H = innerHeight, tabs = [...dock.querySelectorAll(".sb-tabs>.sb-tab")], brand = dock.querySelector(".sb-brand"),
       tools = [...dock.querySelectorAll(":scope>.sb-lang,:scope>.sb-mn,:scope>.sb-pad,:scope>.sb-acc")];
@@ -296,7 +315,7 @@
       lpart: ["Работай на странице урока — все разделы сайта на панели с разделами, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=43"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=44"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
     l.onload = () => { fitBar(); crBar() }; document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -2144,7 +2163,7 @@
     root.onclick = arClick;
     root.oninput = ev => { if (!ev.target.classList.contains("arx-find")) return; AR.q = ev.target.value; arGrid() };
     const go = () => { arShow(); addEventListener("resize", () => { clearTimeout(arShow._t); arShow._t = setTimeout(arShow, 120) }) };
-    if (window.SDR) go(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=1"; r.onload = r.onerror = go; document.body.appendChild(r) }
+    if (window.SDR) go(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=2"; r.onload = r.onerror = go; document.body.appendChild(r) }
   }
   function arLessons() { return AR.I.L.filter(l => l.tl === AR.tl && (!AR.lv || arLv(l) === AR.lv)) }
   /* ---- 📌 Таблицы правил (12.12, просьба преподавателя): памятки-таблицы «📌 Правило урока» всех навыков (div.rule, table.rt) — по теме грамматики.
@@ -2355,11 +2374,11 @@
        info: html, search: { q, ph, set(q) }, back: fn, none: текст, ch: высота карточки (×) } ===== */
   const RU = { el: null, key: "", rot: 0, pg: 0, find: false, spec: null, items: [], rim: [], pgKey: "" };
   const ruOk = () => !EMBED && innerWidth >= 960 && innerHeight >= 560 && !!window.SDR;
-  function ruOff() { if (!RU.el) return; RU.el.remove(); RU.el = null; RU.key = ""; document.documentElement.classList.remove("ar-ring"); document.removeEventListener("keydown", ruKey) }
+  function ruOff() { if (!RU.el) return; RU.el.remove(); RU.el = null; RU.key = ""; document.documentElement.classList.remove("ar-ring"); document.removeEventListener("keydown", ruKey); window.sdOrbGeo = null; orbLay(null); sideLay() }
   function ruGeo() {
     const W = innerWidth, H = innerHeight, band = window.SDR ? window.SDR.bandFor(H) : 72, Oy = Math.floor(H / 2) - 1, R = Oy - band, cx = Math.round(W / 2), cy = Math.round(H / 2);
     const sl = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sd-sl")) || 210;
-    const q = Math.max(1, Math.min(1.25, (W / 2 - sl - 16 - band) / R)), Rx = Math.round(R * q), Ox = Rx + band, O2x = Ox + Math.round(Math.max(150, Math.min(240, W / 2 - Ox - 20))), O2y = Oy + 200;
+    const q = 1, Rx = R,      /* 13.12: всегда ровный круг */ Ox = Rx + band, O2x = Ox + Math.round(Math.max(150, Math.min(240, W / 2 - Ox - 20))), O2y = Oy + 200;
     return { W, H, band, R, Rx, cx, cy, Oy, Ox, O2x, O2y };
   }
   const ruOn = (g, deg, k) => { const a = deg / 57.2958, kk = k == null ? .5 : k; return [g.cx + Math.sin(a) * (g.Rx + g.band * kk), g.cy - Math.cos(a) * (g.R + g.band * kk)] };
@@ -2418,6 +2437,7 @@
     if (RU.find && sp.search) { const f = el.querySelector(".arr-find"); if (f && document.activeElement !== f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length) }
       f.oninput = () => { sp.search.set(f.value); RU.pg = 0; clearTimeout(RU.ft); RU.ft = setTimeout(() => ruDraw(0), 160) } }
     if (dir) { RU.rot += dir * 9; art.children[1].style.setProperty("--bzo", RU.rot * 4 + "px"); const gl = art.querySelector(".sd-gm-gl"); if (gl) { gl.classList.remove("go"); void gl.getBoundingClientRect(); gl.classList.add("go") } }
+    orbLay({ cx: g.cx, cy: g.cy, R: g.R, band: g.band });
     if (sp.after) sp.after();
   }
   function ruPage(d) { if (!RU.el) return; const sp0 = RU.spec && RU.spec(), per = Math.max(1, ruSlots(ruGeo(), null, sp0 && sp0.ch, sp0 && sp0.cw).per), np = Math.max(1, Math.ceil(RU.items.length / per)), p = Math.max(0, Math.min(np - 1, RU.pg + d)); if (p === RU.pg) return; RU.pg = p; ruDraw(d) }
@@ -2534,14 +2554,14 @@
     const show = () => { if (ruOk()) ruShow(spec, (k === "lesson" ? "l" : location.hash) + "|" + LR.lv); else ruOff() };
     const go = () => { try { show() } catch (e) { } addEventListener("resize", () => { clearTimeout(go._t); go._t = setTimeout(show, 120) }); addEventListener("hashchange", () => { RU.pg = 0; RU.find = false; show() });
       ["mylessons", "lessons"].forEach(id => { const el = document.getElementById(id); if (el) new MutationObserver(() => { clearTimeout(go._m); go._m = setTimeout(() => { if (RU.el) ruDraw(0) }, 120) }).observe(el, { childList: true, subtree: true }) }) };
-    if (window.SDR) go(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=1"; r.onload = r.onerror = go; document.body.appendChild(r) }
+    if (window.SDR) go(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=2"; r.onload = r.onerror = go; document.body.appendChild(r) }
   }
   function lrWords() {                        // тренажёр — одностраничное приложение: круг только на «Экзаменах», на других маршрутах — убираем
     if (EMBED) return; let obs = null;
     const show = () => { if (where().key !== "goethe" || !ruOk()) { ruOff(); return } ruShow(lrGoethe, "goethe") };
     const watch = () => { const app = document.getElementById("app"); if (!app || obs) return; obs = new MutationObserver(() => { clearTimeout(watch._t); watch._t = setTimeout(() => { if (where().key === "goethe" && document.querySelector("#app .gx-l")) show() }, 150) }); obs.observe(app, { childList: true, subtree: true }) };
     const go = () => { watch(); try { show() } catch (e) { } addEventListener("hashchange", () => { RU.pg = 0; setTimeout(show, 60) }); addEventListener("resize", () => { clearTimeout(go._t); go._t = setTimeout(show, 120) }) };
-    if (window.SDR) go(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=1"; r.onload = r.onerror = go; document.body.appendChild(r) }
+    if (window.SDR) go(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=2"; r.onload = r.onerror = go; document.body.appendChild(r) }
   }
   /* ссылки-посредники в карточках (вход, «🔗 Копировать») — нажимают настоящую кнопку страницы */
   document.addEventListener("click", e => { const a = e.target.closest && e.target.closest('.arr-lk a[href^="#px"]'); if (!a) return; e.preventDefault(); e.stopPropagation(); const el = LR.px[+a.getAttribute("href").slice(3)]; if (el) el.click() }, true);
@@ -3316,5 +3336,5 @@
     if (dm && dm[1] >= "2026-12-12") gmLoad() }
   /* ⭕ круг: ring.js (рисунок ободка, общий) — раньше play.js; порядок держим async=false */
   function gmLoad() { if (window.__gmLoaded) return; window.__gmLoaded = 1;
-    ["ring.js?v=1", "play.js?v=20"].forEach(f => { const s = document.createElement("script"); s.src = BASE + f; s.async = false; document.body.appendChild(s) }) }
+    ["ring.js?v=2", "play.js?v=21"].forEach(f => { const s = document.createElement("script"); s.src = BASE + f; s.async = false; document.body.appendChild(s) }) }
 })();
