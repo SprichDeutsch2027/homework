@@ -1,0 +1,293 @@
+{
+ "slug": "en27_U12_A2_2026-12-13",
+ "date": "2026-12-13",
+ "date_h": "13.12.2026",
+ "id": "en27_U12",
+ "level": "A2",
+ "title": "After Work: Winding Down · lesson 12",
+ "stufe": "A2",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "take a bath /teɪk ə bæθ/ (take – took – taken)",
+   "tr": "принять ванну",
+   "ex": "I take a bath on Sunday evenings.",
+   "ext": "Я принимаю ванну по воскресеньям вечером.",
+   "k": "c"
+  },
+  {
+   "w": "an early night /ən ˈɝli naɪt/ (have an early night)",
+   "tr": "рано лечь спать",
+   "ex": "I need an early night today.",
+   "ext": "Мне сегодня нужно рано лечь спать.",
+   "k": "c"
+  },
+  {
+   "w": "put your feet up /pʊt jɚ fit ʌp/ (put – put – put; разделяется: put them up)",
+   "tr": "закинуть ноги, отдохнуть",
+   "ex": "Sit down and put your feet up.",
+   "ext": "Садись и отдохни.",
+   "k": "c"
+  },
+  {
+   "w": "cook dinner /kʊk ˈdɪnɚ/",
+   "tr": "готовить ужин",
+   "ex": "My dad cooks dinner on Fridays.",
+   "ext": "Папа готовит ужин по пятницам.",
+   "k": "c"
+  },
+  {
+   "w": "call a friend /kɔl ə frɛnd/",
+   "tr": "позвонить другу / подруге",
+   "ex": "I call a friend after class.",
+   "ext": "После пары я звоню подруге.",
+   "k": "c"
+  },
+  {
+   "w": "lazy /ˈleɪzi/",
+   "tr": "ленивый",
+   "ex": "I feel lazy today.",
+   "ext": "Мне сегодня лень.",
+   "k": "c"
+  },
+  {
+   "w": "go for a run /ɡoʊ fɚ ə rʌn/ (go – went – gone)",
+   "tr": "пойти на пробежку",
+   "ex": "She goes for a run in the park.",
+   "ext": "Она бегает в парке.",
+   "k": "c"
+  },
+  {
+   "w": "a nap /ə næp/ (take a nap)",
+   "tr": "короткий дневной сон",
+   "ex": "Grandpa takes a nap after lunch.",
+   "ext": "Дедушка спит после обеда.",
+   "k": "c"
+  },
+  {
+   "w": "scroll /skroʊl/",
+   "tr": "листать (ленту)",
+   "ex": "Don't scroll in bed.",
+   "ext": "Не листай ленту в кровати.",
+   "k": "c"
+  },
+  {
+   "w": "take the dog out /teɪk ðə dɔɡ aʊt/ (разделяется: take it out)",
+   "tr": "вывести собаку погулять",
+   "ex": "Can you take the dog out?",
+   "ext": "Можешь вывести собаку?",
+   "k": "c"
+  },
+  {
+   "w": "pajamas /pəˈdʒæməz/ (plural)",
+   "tr": "пижама",
+   "ex": "My pajamas are blue.",
+   "ext": "Моя пижама голубая.",
+   "k": "c"
+  },
+  {
+   "w": "a sofa /ə ˈsoʊfə/",
+   "tr": "диван",
+   "ex": "The cat is on the sofa.",
+   "ext": "Кот на диване.",
+   "k": "c"
+  },
+  {
+   "w": "get home /ɡɛt hoʊm/ (get – got – gotten; home без to)",
+   "tr": "прийти домой",
+   "ex": "I get home at five.",
+   "ext": "Я прихожу домой в пять.",
+   "k": "c"
+  },
+  {
+   "w": "takeout /ˈteɪkaʊt/ (uncountable)",
+   "tr": "еда навынос",
+   "ex": "Let's get takeout tonight.",
+   "ext": "Давай сегодня закажем еду.",
+   "k": "c"
+  },
+  {
+   "w": "get changed /ɡɛt tʃeɪndʒd/",
+   "tr": "переодеться",
+   "ex": "I get changed after school.",
+   "ext": "После школы я переодеваюсь.",
+   "k": "c"
+  },
+  {
+   "w": "switch off /swɪtʃ ɔf/ (разделяется: switch it off)",
+   "tr": "выключить; отключиться (от работы)",
+   "ex": "Switch off your phone at dinner.",
+   "ext": "Выключи телефон за ужином.",
+   "k": "s"
+  },
+  {
+   "w": "listen to a podcast /ˈlɪsən tə ə ˈpɑdkæst/ (listen to)",
+   "tr": "слушать подкаст",
+   "ex": "I listen to a podcast on the bus.",
+   "ext": "Я слушаю подкаст в автобусе.",
+   "k": "s"
+  },
+  {
+   "w": "lie down /laɪ daʊn/ (lie – lay – lain; lying)",
+   "tr": "прилечь",
+   "ex": "I need to lie down.",
+   "ext": "Мне нужно прилечь.",
+   "k": "s"
+  },
+  {
+   "w": "wind down /waɪnd daʊn/ (wind – wound – wound)",
+   "tr": "расслабиться, прийти в себя",
+   "ex": "I read to wind down.",
+   "ext": "Я читаю, чтобы расслабиться.",
+   "k": "s"
+  },
+  {
+   "w": "exhausted /ɪɡˈzɔstɪd/",
+   "tr": "очень уставший, без сил",
+   "ex": "She's exhausted after work.",
+   "ext": "Она без сил после работы.",
+   "k": "s"
+  },
+  {
+   "w": "me time /ˈmi taɪm/ (uncountable)",
+   "tr": "время для себя",
+   "ex": "I need some me time.",
+   "ext": "Мне нужно время для себя.",
+   "k": "s"
+  },
+  {
+   "w": "quiet /ˈkwaɪət/",
+   "tr": "тихий",
+   "ex": "I like quiet evenings.",
+   "ext": "Я люблю тихие вечера.",
+   "k": "s"
+  },
+  {
+   "w": "go for a walk /ɡoʊ fɚ ə wɔk/ (go – went – gone)",
+   "tr": "пойти погулять",
+   "ex": "Let's go for a walk.",
+   "ext": "Пойдём погуляем.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "take a bath",
+   "uk": "прийняти ванну",
+   "ru": "принять ванну"
+  },
+  {
+   "w": "an early night",
+   "uk": "рано лягти спати",
+   "ru": "рано лечь спать"
+  },
+  {
+   "w": "put your feet up",
+   "uk": "закинути ноги, відпочити",
+   "ru": "закинуть ноги, отдохнуть"
+  },
+  {
+   "w": "cook dinner",
+   "uk": "готувати вечерю",
+   "ru": "готовить ужин"
+  },
+  {
+   "w": "call a friend",
+   "uk": "зателефонувати другу",
+   "ru": "позвонить другу"
+  },
+  {
+   "w": "lazy",
+   "uk": "лінивий",
+   "ru": "ленивый"
+  },
+  {
+   "w": "go for a run",
+   "uk": "піти на пробіжку",
+   "ru": "пойти на пробежку"
+  },
+  {
+   "w": "a nap",
+   "uk": "короткий денний сон",
+   "ru": "короткий дневной сон"
+  },
+  {
+   "w": "scroll",
+   "uk": "гортати (стрічку)",
+   "ru": "листать (ленту)"
+  },
+  {
+   "w": "take the dog out",
+   "uk": "вивести собаку на прогулянку",
+   "ru": "вывести собаку погулять"
+  },
+  {
+   "w": "pajamas",
+   "uk": "піжама",
+   "ru": "пижама"
+  },
+  {
+   "w": "a sofa",
+   "uk": "диван",
+   "ru": "диван"
+  },
+  {
+   "w": "get home",
+   "uk": "прийти додому",
+   "ru": "прийти домой"
+  },
+  {
+   "w": "takeout",
+   "uk": "їжа на винос",
+   "ru": "еда навынос"
+  },
+  {
+   "w": "get changed",
+   "uk": "перевдягнутися",
+   "ru": "переодеться"
+  },
+  {
+   "w": "switch off",
+   "uk": "вимкнути; відключитися",
+   "ru": "выключить; отключиться"
+  },
+  {
+   "w": "listen to a podcast",
+   "uk": "слухати подкаст",
+   "ru": "слушать подкаст"
+  },
+  {
+   "w": "lie down",
+   "uk": "прилягти",
+   "ru": "прилечь"
+  },
+  {
+   "w": "wind down",
+   "uk": "розслабитися",
+   "ru": "расслабиться"
+  },
+  {
+   "w": "exhausted",
+   "uk": "дуже втомлений",
+   "ru": "очень уставший"
+  },
+  {
+   "w": "me time",
+   "uk": "час для себе",
+   "ru": "время для себя"
+  },
+  {
+   "w": "quiet",
+   "uk": "тихий",
+   "ru": "тихий"
+  },
+  {
+   "w": "go for a walk",
+   "uk": "піти погуляти",
+   "ru": "пойти погулять"
+  }
+ ]
+}
