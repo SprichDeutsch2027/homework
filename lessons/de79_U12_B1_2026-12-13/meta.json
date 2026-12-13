@@ -126,5 +126,180 @@
    "uk": "пропускати, не встигати",
    "ru": "пропускать, не успевать"
   }
+ ],
+ "words": [
+  {
+   "w": "ausfallen (fällt aus",
+   "f": "ist ausgefallen)",
+   "tr": "отменяться (о поезде)",
+   "ex": "Mein Zug fällt heute aus.",
+   "ext": "Мой поезд сегодня отменили.",
+   "k": "c"
+  },
+  {
+   "w": "die Verbindung",
+   "f": "die Verbindungen",
+   "tr": "маршрут, сообщение (поездом)",
+   "ex": "Gibt es eine schnellere Verbindung?",
+   "ext": "Есть маршрут быстрее?",
+   "k": "c"
+  },
+  {
+   "w": "die Störung",
+   "f": "die Störungen",
+   "tr": "неполадка, сбой",
+   "ex": "Es gibt eine Störung an der Strecke.",
+   "ext": "На линии неполадка.",
+   "k": "c"
+  },
+  {
+   "w": "der Grund",
+   "f": "die Gründe",
+   "tr": "причина",
+   "ex": "Was ist der Grund für die Verspätung?",
+   "ext": "Какая причина опоздания?",
+   "k": "c"
+  },
+  {
+   "w": "die Entschädigung",
+   "f": "die Entschädigungen",
+   "tr": "компенсация",
+   "ex": "Ich bekomme eine Entschädigung.",
+   "ext": "Я получу компенсацию.",
+   "k": "c"
+  },
+  {
+   "w": "beantragen (hat beantragt) + Akk.",
+   "tr": "подавать заявление на",
+   "ex": "Ich beantrage das Geld online.",
+   "ext": "Я подаю заявку на деньги онлайн.",
+   "k": "c"
+  },
+  {
+   "w": "erstatten (hat erstattet) jdm etw.",
+   "tr": "возмещать",
+   "ex": "Die Bahn erstattet die Taxikosten.",
+   "ext": "Железная дорога возмещает расходы на такси.",
+   "k": "c"
+  },
+  {
+   "w": "sich erkundigen (hat sich erkundigt) nach + Dat.",
+   "tr": "узнавать, осведомляться",
+   "ex": "Ich erkundige mich nach dem Anschluss.",
+   "ext": "Я узнаю про пересадку.",
+   "k": "c"
+  },
+  {
+   "w": "bestätigen lassen (hat … bestätigen lassen)",
+   "tr": "получить подтверждение",
+   "ex": "Lass dir die Verspätung bestätigen!",
+   "ext": "Получи подтверждение опоздания!",
+   "k": "c"
+  },
+  {
+   "w": "die Alternative",
+   "f": "die Alternativen",
+   "tr": "альтернатива, другой вариант",
+   "ex": "Wir brauchen eine Alternative.",
+   "ext": "Нам нужен другой вариант.",
+   "k": "c"
+  },
+  {
+   "w": "der Schienenersatzverkehr (nur Sg.)",
+   "tr": "автобус вместо поезда",
+   "ex": "Heute fährt Schienenersatzverkehr.",
+   "ext": "Сегодня вместо поезда ходит автобус.",
+   "k": "c"
+  },
+  {
+   "w": "der Streik",
+   "f": "die Streiks",
+   "tr": "забастовка",
+   "ex": "Wegen des Streiks fährt kein Zug.",
+   "ext": "Из-за забастовки поезда не ходят.",
+   "k": "c"
+  },
+  {
+   "w": "die Übernachtung",
+   "f": "die Übernachtungen",
+   "tr": "ночёвка (в гостинице)",
+   "ex": "Die Bahn zahlt die Übernachtung.",
+   "ext": "Железная дорога платит за ночёвку.",
+   "k": "c"
+  },
+  {
+   "w": "voraussichtlich",
+   "tr": "предположительно, по прогнозу",
+   "ex": "Der Zug kommt voraussichtlich später.",
+   "ext": "Поезд, предположительно, придёт позже.",
+   "k": "c"
+  },
+  {
+   "w": "der Anspruch",
+   "f": "die Ansprüche (auf + Akk.)",
+   "tr": "право (на что-то)",
+   "ex": "Sie haben Anspruch auf Geld.",
+   "ext": "У вас есть право на деньги.",
+   "k": "c"
+  },
+  {
+   "w": "der Gutschein",
+   "f": "die Gutscheine",
+   "tr": "ваучер, купон",
+   "ex": "Ich löse den Gutschein ein.",
+   "ext": "Я использую ваучер.",
+   "k": "s"
+  },
+  {
+   "w": "stornieren (hat storniert)",
+   "tr": "отменять (бронь, билет)",
+   "ex": "Ich storniere die Fahrkarte.",
+   "ext": "Я отменяю билет.",
+   "k": "s"
+  },
+  {
+   "w": "der Anschlusszug",
+   "f": "die Anschlusszüge",
+   "tr": "поезд для пересадки",
+   "ex": "Der Anschlusszug wartet nicht.",
+   "ext": "Поезд для пересадки не ждёт.",
+   "k": "s"
+  },
+  {
+   "w": "festsitzen (sitzt fest",
+   "f": "hat festgesessen)",
+   "tr": "застрять",
+   "ex": "Wir sitzen in Fulda fest.",
+   "ext": "Мы застряли в Фульде.",
+   "k": "s"
+  },
+  {
+   "w": "die Kulanz (nur Sg.)",
+   "tr": "жест доброй воли, уступка",
+   "ex": "Das macht die Bahn aus Kulanz.",
+   "ext": "Это железная дорога делает из доброй воли.",
+   "k": "s"
+  },
+  {
+   "w": "weiterreisen (ist weitergereist)",
+   "tr": "ехать дальше",
+   "ex": "Morgen kann ich weiterreisen.",
+   "ext": "Завтра я смогу ехать дальше.",
+   "k": "s"
+  },
+  {
+   "w": "umbuchen (hat umgebucht)",
+   "tr": "переоформить (билет)",
+   "ex": "Ich buche die Fahrkarte um.",
+   "ext": "Я переоформляю билет.",
+   "k": "s"
+  },
+  {
+   "w": "verpassen (hat verpasst)",
+   "tr": "пропустить, не успеть",
+   "ex": "Ich habe den Zug verpasst.",
+   "ext": "Я опоздал на поезд.",
+   "k": "s"
+  }
  ]
 }
