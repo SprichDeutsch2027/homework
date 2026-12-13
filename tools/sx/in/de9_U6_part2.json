@@ -1,0 +1,65 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de9_U6_part2_0",
+   "s": "Der Wievielte ist heute?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de9_U6_part2_1",
+   "s": "Heute ist der zweite Mai.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de9_U6_part2_2",
+   "s": "Am zweiten Mai.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de9_U6_part2_3",
+   "s": "Tim hat frei.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de9_U6_part2_4",
+   "s": "Am neunzehnten November.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de9_U6_part2_5",
+   "s": "Heute ist der fünfte Februar.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de9_U6_part2_6",
+   "s": "Am siebzehnten Januar.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de9_U6_part2_7",
+   "s": "Nein, heute ist der 9.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de9_U6_part2_8",
+   "s": "Ja, da habe ich frei.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de9_U6_part2_9",
+   "s": "Papa liebt Torte.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de9_U6_part2_10",
+   "s": "Meine Kollegin Eva.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de9_U6_part2_11",
+   "s": "Am dritten Oktober ist ein Feiertag.",
+   "src": "part2.html"
+  }
+ ]
+}
