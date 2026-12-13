@@ -371,7 +371,36 @@
   addEventListener("hashchange", route);
   function netErr(again) { card(`<h1><i>!</i>${esc(t("netErr"))}</h1><button class="mt-big" data-a="r">${esc(t("retry"))}</button>`).onclick = e => { if (e.target.closest("[data-a]")) again() } }
 
-  function card(html, cls) { ui.innerHTML = `<div class="mt-back${cls ? " " + cls : ""}"><div class="mt-card" role="dialog" aria-modal="true">${html}</div></div>`; return $(".mt-card", ui) }
+  function card(html, cls) { ui.innerHTML = `<div class="mt-back${cls ? " " + cls : ""}"><div class="mt-card" role="dialog" aria-modal="true">${html}</div></div>`; const c = $(".mt-card", ui); ringCard(c); return c }
+  /* ⭕ 13.12: окна Видеоурока (вход, кабинет, конец урока, ошибка) — в круге, как весь сайт: внутри — кнопки и поля, заголовок — надписью на ободке,
+     пояснения — под ℹ️ на ободке, ✕ — на ободке; рисунок ободка — ring.js (SDR.art) */
+  function ringCard(c) {
+    if (!c || !window.SDR) return; const back = c.parentElement; let busy = false;
+    const fit = () => { if (busy || !back.isConnected) return; busy = true; try {
+      const W = innerWidth, H = innerHeight; if (W < 760 || H < 520) { back.classList.remove("ring"); c.style.cssText = ""; busy = false; return }
+      back.classList.add("ring"); const band = SDR.bandFor(H), R = Math.round(Math.min(H / 2 - band - 6, W / 2 - band - 110, 360)), cx = W / 2, cy = H / 2, O2 = R + band + 160;
+      let art = back.querySelector(".mt-rart"); if (!art) { art = document.createElement("div"); art.className = "mt-rart"; art.innerHTML = "<div></div><div></div><svg class=\"mt-rlab\"></svg><div class=\"mt-rrim\"></div><div class=\"mt-rpop\" hidden></div>"; back.insertBefore(art, c) }
+      const key = [W, H].join("|"); if (art._k !== key) { art._k = key; const [b0, b1] = SDR.art(R, R, O2, O2, band); art.children[0].innerHTML = b0; art.children[1].innerHTML = b1 }
+      Object.assign(art.children[0].style, { left: cx - O2 - 20 + "px", top: cy - O2 - 20 + "px" }); Object.assign(art.children[1].style, { left: cx - O2 - 20 + "px", top: cy - O2 - 20 + "px" });
+      /* заголовок — надписью; пояснения — под ℹ️; ✕ — на ободок */
+      const h1 = c.querySelector(":scope>h1"), ttl = h1 ? (h1.textContent || "").replace(/^\s*\S\s*/u, m => /\p{L}/u.test(m) ? m : "").trim() : ""; if (h1) h1.classList.add("mt-rmv");
+      const notes = [...c.querySelectorAll(":scope>p,:scope>small")].filter(x => (x.textContent || "").trim() && !x.querySelector("input,button,a,select,textarea,label") && !/err|warn|mt-st/.test(x.className)); notes.forEach(x => x.classList.add("mt-rmv"));
+      const ax = R + band / 2 + 5, P = d => [(cx + Math.sin(d / 57.3) * ax).toFixed(1), (cy - Math.cos(d / 57.3) * ax).toFixed(1)], [x0, y0] = P(-38), [x1, y1] = P(38), lab = art.querySelector(".mt-rlab");
+      lab.innerHTML = `<path id="mt-rlp" d="M${x0} ${y0}A${ax} ${ax} 0 0 1 ${x1} ${y1}" fill="none"/><text class="mt-rtx"><textPath href="#mt-rlp" startOffset="50%" text-anchor="middle">${esc(ttl.length > 40 ? ttl.slice(0, 39) + "…" : ttl)}</textPath></text>`;
+      const rim = art.querySelector(".mt-rrim"), on = (d, k) => { const a = d / 57.3, r = R + band * (k == null ? .5 : k); return [cx + Math.sin(a) * r, cy - Math.cos(a) * r] }, xb = c.querySelector(":scope>.mt-x,:scope>[data-a=close],:scope>.mt-close");
+      let h = ""; if (notes.length) { const [x, y] = on(44); h += `<button type="button" class="mt-rb" data-r="info" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px" title="ℹ️">ℹ️</button>` }
+      if (xb) { xb.classList.add("mt-rmv"); const [x, y] = on(-44); h += `<button type="button" class="mt-rb" data-r="x" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px" title="${esc(xb.title || "✕")}">✕</button>` }
+      rim.innerHTML = h; rim.onclick = e => { const b = e.target.closest(".mt-rb"); if (!b) return; const pop = art.querySelector(".mt-rpop");
+        if (b.dataset.r === "x") return xb.click();
+        if (!pop.hidden) { pop.hidden = true; return } pop.innerHTML = notes.map(x => `<p>${x.innerHTML}</p>`).join(""); pop.hidden = false; const r = b.getBoundingClientRect(); pop.style.left = Math.min(W - 330, r.right + 12) + "px"; pop.style.top = Math.max(10, r.top - 10) + "px" };
+      /* карточка вписана в круг: ширина — та, при которой масштаб наибольший, углы — внутри круга */
+      const Rr = R - 16; let best = null; c.style.zoom = 1;
+      for (const k of [1.6, 1.45, 1.3, 1.15]) { const w = Math.round(Rr * k); c.style.width = w + "px"; const hh = c.scrollHeight; const z = Math.min(1.12, Rr / Math.sqrt((w / 2) ** 2 + (hh / 2) ** 2)); if (!best || z > best.z + .01) best = { w, hh, z } }
+      c.style.width = best.w + "px"; c.style.zoom = best.z.toFixed(4); c.style.left = ((cx - best.w * best.z / 2) / best.z).toFixed(1) + "px"; c.style.top = ((cy - best.hh * best.z / 2) / best.z).toFixed(1) + "px";
+    } catch (e) { } busy = false };
+    requestAnimationFrame(fit); new MutationObserver(() => { clearTimeout(fit._t); fit._t = setTimeout(fit, 60) }).observe(c, { childList: true, subtree: true, characterData: true });
+    addEventListener("resize", () => { clearTimeout(fit._r); fit._r = setTimeout(fit, 120) });
+  }
   function toast(s) { let e = $(".mt-toast"); if (!e) { e = document.createElement("div"); e.className = "mt-toast"; document.body.appendChild(e) }
     e.textContent = s; e.classList.add("on"); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove("on"), 2600) }
   async function copyLink(c, quiet) {                                // quiet — без тоста; true/false — скопировалось ли

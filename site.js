@@ -192,10 +192,10 @@
      блокнот, пометки) — справа вверху; подпись — при наведении, наружу. Геометрию даёт хозяин круга (play.js / ruDraw) — window.sdOrbLay(g) */
   function orbLay(g) {
     const R_ = document.documentElement, dock = bar.querySelector(".sb-dock"); window.sdOrbGeo = g || null;
-    if (!g || !dock || !window.SDR || EMBED || IN_MEET) { R_.classList.remove("sd-orb"); return sideOff() }
+    if (!g || !dock || !window.SDR || EMBED) { R_.classList.remove("sd-orb"); return sideOff() }      // 13.12: и в Видеоуроке — меню иконками на внешнем ободке (ниже окон видео)
     const tabs = [...dock.querySelectorAll(".sb-tabs>.sb-tab")], tools = [...dock.querySelectorAll(":scope>.sb-lang,:scope>.sb-mn,:scope>.sb-pad,:scope>.sb-acc")], brand = dock.querySelector(".sb-brand");
     const o = window.SDR.orb(g.R, g.band), H = innerHeight, D = 57.2958;
-    const tmin = Math.acos(Math.min(1, (g.cy - 34) / o.rm)) * D + 3, tmax = 180 - (Math.acos(Math.min(1, (H - g.cy - 34) / o.rm)) * D + 3);
+    const tmin = Math.max(Math.acos(Math.min(1, (g.cy - 34) / o.rm)) * D + 3, g.top > 0 ? Math.acos(Math.max(-1, Math.min(1, (g.cy - g.top - 28) / o.rm))) * D + 3 : 0), tmax = 180 - (Math.acos(Math.min(1, (H - g.cy - 34) / o.rm)) * D + 3);
     R_.classList.add("sd-side", "sd-orb"); R_.style.removeProperty("--sd-sl");
     const put = (e, deg, sd) => { const a = deg / D; e.setAttribute("data-gs", sd); e.style.left = Math.round(g.cx + Math.sin(a) * o.rm) + "px"; e.style.top = Math.round(g.cy - Math.cos(a) * o.rm) + "px" };
     const nL = Math.ceil(tabs.length / 2), L = tabs.slice(0, nL), Rt = tabs.slice(nL), step = Math.min(17, (tmax - tmin) / Math.max(1, tools.length + Rt.length));
@@ -3468,5 +3468,5 @@
     if (dm && dm[1] >= "2026-12-12") gmLoad() }
   /* ⭕ круг: ring.js (рисунок ободка, общий) — раньше play.js; порядок держим async=false */
   function gmLoad() { if (window.__gmLoaded) return; window.__gmLoaded = 1;
-    ["ring.js?v=2", "play.js?v=21"].forEach(f => { const s = document.createElement("script"); s.src = BASE + f; s.async = false; document.body.appendChild(s) }) }
+    ["ring.js?v=2", "play.js?v=22"].forEach(f => { const s = document.createElement("script"); s.src = BASE + f; s.async = false; document.body.appendChild(s) }) }
 })();

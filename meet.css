@@ -248,3 +248,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mt-dock.ring>.mt-wait,.mt-dock.ring>.mt-pg:not(.fold),.mt-dock.ring>.mt-qm{width:var(--cw)}
 .mt-dock.ring .mt-them,.mt-dock.ring .mt-me{border-radius:14px}
 .mt-clk.nn .nm{display:none}
+/* ⭕ 13.12: окна Видеоурока в круге (meet.js ringCard) */
+.mt-back.ring{background:rgba(214,226,238,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:block;padding:0;overflow:hidden}
+.mt-back.ring .mt-rart{position:fixed;inset:0;pointer-events:none}
+.mt-back.ring .mt-rart>div:nth-child(1),.mt-back.ring .mt-rart>div:nth-child(2){position:fixed}
+.mt-back.ring .mt-rart svg{display:block}
+.mt-back.ring .mt-rlab{position:fixed;inset:0;width:100%;height:100%;overflow:visible}
+.mt-rtx{font:600 13px/1 "Unbounded","Onest",system-ui,sans-serif;fill:#4A5F7A;letter-spacing:.16em;text-transform:uppercase}
+.mt-back.ring .mt-card{position:fixed;margin:0;background:transparent;box-shadow:none;border-radius:0;padding:6px 10px;max-height:none;overflow:visible;animation:none}
+.mt-back.ring .mt-rmv{display:none!important}
+.mt-back.ring .mt-rrim{position:fixed;inset:0;pointer-events:none}
+.mt-rb{position:fixed;pointer-events:auto;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;border:1px solid rgba(120,142,170,.45);background:linear-gradient(#FFFFFF,#EDF1F6);color:#3D5068;font:600 15px/1 system-ui,sans-serif;box-shadow:0 1px 0 #fff inset,0 3px 8px -3px rgba(20,35,60,.35);cursor:pointer}
+.mt-rpop{position:fixed;pointer-events:auto;z-index:60;max-width:310px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.97);border:1px solid #D5DEE9;box-shadow:0 10px 30px -12px rgba(20,40,70,.5);font-size:14px;color:#2A3A52}
+.mt-rpop[hidden]{display:none}.mt-rpop p{margin:0 0 6px}

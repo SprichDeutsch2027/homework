@@ -839,7 +839,7 @@
     try { if (window.sdSideLay) window.sdSideLay(); window.dispatchEvent(new Event("resize")) } catch (e) { }       // вне круга меню раскладывает site.js
   }
   function sideMenu() {
-    if (window.sdOrbLay && window.SDR && !IN_MEET && RG.on) { const was = document.documentElement.classList.contains("sd-orb"); window.sdOrbLay({ cx: RG.cx, cy: RG.cy, R: RG.R, band: BAND });      // 13.12: меню сайта — иконками на внешнем ободке
+    if (window.sdOrbLay && window.SDR && RG.on) { const was = document.documentElement.classList.contains("sd-orb"); window.sdOrbLay({ cx: RG.cx, cy: RG.cy, R: RG.R, band: BAND, top: IN_MEET && !vidIn() ? ringTop() : 0 });      // 13.12: меню сайта — иконками на внешнем ободке
       if (!was) { try { document.dispatchEvent(new CustomEvent("gm:ring", { detail: RG })) } catch (e) { } ringLater(40, true, true) } return }
     const R_ = document.documentElement, dock = document.querySelector(".sitebar .sb-dock"); if (!dock || !RG.on || IN_MEET) return sideOff();
     const tabs = [...dock.querySelectorAll(".sb-tabs>.sb-tab")], tools = [...dock.querySelectorAll(":scope>.sb-lang,:scope>.sb-mn,:scope>.sb-pad,:scope>.sb-acc")], brand = dock.querySelector(".sb-brand");
