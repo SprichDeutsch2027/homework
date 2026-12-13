@@ -1,0 +1,100 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de79_U12_part3_0",
+   "s": "Thomas, dein Zug nach München fällt morgen aus.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de79_U12_part3_1",
+   "s": "Wegen des Streiks!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de79_U12_part3_2",
+   "s": "Hast du das schon gehört?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de79_U12_part3_3",
+   "s": "Ich buche dir eine Alternative mit Übernachtung.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de79_U12_part3_4",
+   "s": "Hast du die alte Fahrkarte noch?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de79_U12_part3_5",
+   "s": "Manchmal gibt die Bahn aus Kulanz einen Gutschein.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de79_U12_part3_6",
+   "s": "Den will ich gleich für dich beantragen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de79_U12_part3_7",
+   "s": "Wie lange dauert das ungefähr?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de79_U12_part3_8",
+   "s": "Alles klar, vielen Dank!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de79_U12_part3_9",
+   "s": "Dein Kumpel hat nachts den letzten Anschluss verpasst.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de79_U12_part3_10",
+   "s": "Er sitzt in Göttingen fest.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de79_U12_part3_11",
+   "s": "Erst morgen kann er weiterreisen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de79_U12_part3_12",
+   "s": "Deine Schwester wollte morgen früh zur Prüfung fahren.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de79_U12_part3_13",
+   "s": "Aber wegen einer Baustelle fährt nur Schienenersatzverkehr.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de79_U12_part3_14",
+   "s": "Ein älterer Mann hatte einen Platz reserviert.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de79_U12_part3_15",
+   "s": "Trotzdem musste er zwei Stunden im Gang stehen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de79_U12_part3_16",
+   "s": "Wo kaufst du deine Fahrkarten: in der App oder am Automaten?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de79_U12_part3_17",
+   "s": "Wo erkundigst du dich, wenn ein Zug ausfällt?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de79_U12_part3_18",
+   "s": "Lässt du dir eine Verspätung bestätigen, oder ist dir das zu kompliziert?",
+   "src": "part3.html"
+  }
+ ]
+}
