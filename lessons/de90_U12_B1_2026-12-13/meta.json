@@ -1,0 +1,312 @@
+{
+ "slug": "de90_U12_B1_2026-12-13",
+ "date": "2026-12-13",
+ "date_h": "13.12.2026",
+ "id": "de90_U12",
+ "level": "B1",
+ "title": "Fernsehen & Streaming · урок 12",
+ "stufe": "B1",
+ "lang": "uk",
+ "part1": true,
+ "words": [
+  {
+   "w": "der Sender",
+   "f": "die Sender",
+   "tr": "телеканал, мовник",
+   "ex": "Der Krimi läuft auf einem anderen Sender.",
+   "ext": "Детектив іде на іншому каналі.",
+   "k": "c"
+  },
+  {
+   "w": "die Mediathek",
+   "f": "die Mediatheken",
+   "tr": "медіатека (онлайн-архів каналу)",
+   "ex": "Die Sendung ist noch in der Mediathek.",
+   "ext": "Передача ще є в медіатеці.",
+   "k": "c"
+  },
+  {
+   "w": "die Folge",
+   "f": "die Folgen",
+   "tr": "серія, епізод",
+   "ex": "Die erste Folge war sehr spannend.",
+   "ext": "Перша серія була дуже захопливою.",
+   "k": "c"
+  },
+  {
+   "w": "einschalten (schaltet ein",
+   "f": "hat eingeschaltet)",
+   "tr": "вмикати",
+   "ex": "Schalt bitte den Fernseher ein!",
+   "ext": "Увімкни, будь ласка, телевізор!",
+   "k": "c"
+  },
+  {
+   "w": "der Probemonat",
+   "f": "die Probemonate",
+   "tr": "пробний місяць",
+   "ex": "Der Probemonat ist kostenlos.",
+   "ext": "Пробний місяць безкоштовний.",
+   "k": "c"
+  },
+  {
+   "w": "die Werbung",
+   "f": "nur Singular",
+   "tr": "реклама",
+   "ex": "Jetzt kommt schon wieder Werbung.",
+   "ext": "Зараз знову реклама.",
+   "k": "c"
+  },
+  {
+   "w": "der Zuschauer",
+   "f": "die Zuschauer",
+   "tr": "глядач",
+   "ex": "Die Show hat viele Zuschauer.",
+   "ext": "У шоу багато глядачів.",
+   "k": "c"
+  },
+  {
+   "w": "abonnieren (hat abonniert)",
+   "tr": "підписатися (на канал, журнал)",
+   "ex": "Ich habe den Kanal abonniert.",
+   "ext": "Я підписався на канал.",
+   "k": "c"
+  },
+  {
+   "w": "die Fernbedienung",
+   "f": "die Fernbedienungen",
+   "tr": "пульт",
+   "ex": "Wo ist die Fernbedienung?",
+   "ext": "Де пульт?",
+   "k": "c"
+  },
+  {
+   "w": "die Serie",
+   "f": "die Serien",
+   "tr": "серіал",
+   "ex": "Welche Serie schaust du gerade?",
+   "ext": "Який серіал ти зараз дивишся?",
+   "k": "c"
+  },
+  {
+   "w": "aufnehmen (nimmt auf",
+   "f": "hat aufgenommen)",
+   "tr": "записувати (передачу)",
+   "ex": "Ich nehme das Spiel auf.",
+   "ext": "Я запишу матч.",
+   "k": "c"
+  },
+  {
+   "w": "das Abo",
+   "f": "die Abos",
+   "tr": "підписка",
+   "ex": "Das Abo kostet zehn Euro.",
+   "ext": "Підписка коштує десять євро.",
+   "k": "c"
+  },
+  {
+   "w": "der Kanal",
+   "f": "die Kanäle",
+   "tr": "канал (телеканал, YouTube-канал)",
+   "ex": "Er hat einen eigenen Kanal.",
+   "ext": "У нього є власний канал.",
+   "k": "c"
+  },
+  {
+   "w": "der Streamingdienst",
+   "f": "die Streamingdienste",
+   "tr": "стримінговий сервіс",
+   "ex": "Welchen Streamingdienst hast du?",
+   "ext": "Який у тебе стримінговий сервіс?",
+   "k": "c"
+  },
+  {
+   "w": "die Wiederholung",
+   "f": "die Wiederholungen",
+   "tr": "повтор (передачі)",
+   "ex": "Heute läuft nur eine Wiederholung.",
+   "ext": "Сьогодні йде лише повтор.",
+   "k": "c"
+  },
+  {
+   "w": "das Profil",
+   "f": "die Profile",
+   "tr": "профіль",
+   "ex": "Jeder hat sein eigenes Profil.",
+   "ext": "У кожного свій профіль.",
+   "k": "s"
+  },
+  {
+   "w": "zappen (hat gezappt)",
+   "tr": "клацати каналами",
+   "ex": "Hör auf zu zappen!",
+   "ext": "Перестань клацати каналами!",
+   "k": "s"
+  },
+  {
+   "w": "kündigen (hat gekündigt)",
+   "tr": "скасувати (підписку, договір)",
+   "ex": "Ich kündige das Abo.",
+   "ext": "Я скасовую підписку.",
+   "k": "s"
+  },
+  {
+   "w": "weiterschauen (schaut weiter",
+   "f": "hat weitergeschaut)",
+   "tr": "дивитися далі",
+   "ex": "Wollen wir weiterschauen?",
+   "ext": "Подивимося далі?",
+   "k": "s"
+  },
+  {
+   "w": "die Staffel",
+   "f": "die Staffeln",
+   "tr": "сезон (серіалу)",
+   "ex": "Die zweite Staffel kommt im Mai.",
+   "ext": "Другий сезон вийде в травні.",
+   "k": "s"
+  },
+  {
+   "w": "der Serienmarathon",
+   "f": "die Serienmarathons",
+   "tr": "серіальний марафон",
+   "ex": "Am Sonntag mache ich einen Serienmarathon.",
+   "ext": "У неділю я влаштую серіальний марафон.",
+   "k": "s"
+  },
+  {
+   "w": "der Cliffhanger",
+   "f": "die Cliffhanger",
+   "tr": "кліфгенгер (обрив на найцікавішому)",
+   "ex": "Die Folge endet mit einem Cliffhanger.",
+   "ext": "Серія закінчується на найцікавішому.",
+   "k": "s"
+  },
+  {
+   "w": "süchtig machen (hat süchtig gemacht)",
+   "tr": "викликати залежність",
+   "ex": "Diese Show macht süchtig.",
+   "ext": "Від цього шоу неможливо відірватися.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "der Sender",
+   "uk": "телеканал, мовник",
+   "ru": "телеканал"
+  },
+  {
+   "w": "die Mediathek",
+   "uk": "медіатека",
+   "ru": "медиатека"
+  },
+  {
+   "w": "die Folge",
+   "uk": "серія, епізод",
+   "ru": "серия, эпизод"
+  },
+  {
+   "w": "einschalten",
+   "uk": "вмикати",
+   "ru": "включать"
+  },
+  {
+   "w": "der Probemonat",
+   "uk": "пробний місяць",
+   "ru": "пробный месяц"
+  },
+  {
+   "w": "die Werbung",
+   "uk": "реклама",
+   "ru": "реклама"
+  },
+  {
+   "w": "der Zuschauer",
+   "uk": "глядач",
+   "ru": "зритель"
+  },
+  {
+   "w": "abonnieren",
+   "uk": "підписатися (на канал)",
+   "ru": "подписаться (на канал)"
+  },
+  {
+   "w": "die Fernbedienung",
+   "uk": "пульт",
+   "ru": "пульт"
+  },
+  {
+   "w": "die Serie",
+   "uk": "серіал",
+   "ru": "сериал"
+  },
+  {
+   "w": "aufnehmen",
+   "uk": "записувати (передачу)",
+   "ru": "записывать (передачу)"
+  },
+  {
+   "w": "das Abo",
+   "uk": "підписка",
+   "ru": "подписка"
+  },
+  {
+   "w": "der Kanal",
+   "uk": "канал",
+   "ru": "канал"
+  },
+  {
+   "w": "der Streamingdienst",
+   "uk": "стримінговий сервіс",
+   "ru": "стриминговый сервис"
+  },
+  {
+   "w": "die Wiederholung",
+   "uk": "повтор (передачі)",
+   "ru": "повтор (передачи)"
+  },
+  {
+   "w": "das Profil",
+   "uk": "профіль",
+   "ru": "профиль"
+  },
+  {
+   "w": "zappen",
+   "uk": "клацати каналами",
+   "ru": "переключать каналы"
+  },
+  {
+   "w": "kündigen",
+   "uk": "скасувати (підписку)",
+   "ru": "отменить (подписку)"
+  },
+  {
+   "w": "weiterschauen",
+   "uk": "дивитися далі",
+   "ru": "смотреть дальше"
+  },
+  {
+   "w": "die Staffel",
+   "uk": "сезон (серіалу)",
+   "ru": "сезон (сериала)"
+  },
+  {
+   "w": "der Serienmarathon",
+   "uk": "серіальний марафон",
+   "ru": "сериальный марафон"
+  },
+  {
+   "w": "der Cliffhanger",
+   "uk": "кліфгенгер",
+   "ru": "клиффхэнгер"
+  },
+  {
+   "w": "süchtig machen",
+   "uk": "викликати залежність",
+   "ru": "вызывать зависимость"
+  }
+ ]
+}
