@@ -12,7 +12,7 @@ BASE = "http://site.test/homework/"
 def route(r):
     u = r.request.url
     if u.startswith(BASE):
-        p = os.path.join(REPO, u[len(BASE):].split("?")[0].split("#")[0] or "index.html")
+        q = u[len(BASE):].split("?")[0].split("#")[0]; p = os.path.join(REPO, q + "index.html" if q == "" or q.endswith("/") else q)
         if os.path.isfile(p): return r.fulfill(path=p, content_type=mimetypes.guess_type(p)[0] or "application/octet-stream")
         return r.fulfill(status=404, body="nf")
     if "script.google.com" in u: return r.fulfill(status=200, body="{}", headers={"content-type": "application/json"})

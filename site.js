@@ -2347,24 +2347,30 @@
     return out;
   }
   const arSelName = () => { if (!AR.sel) return ""; if (AR.sel.th) return AR.sel.th; const o = arGTopics(true).find(x => x.id === AR.sel.g); return o ? o.name : AR.sel.g };
-  const arRingOk = () => !EMBED && innerWidth >= 960 && innerHeight >= 560;
-  let ARR = null;
-  function arRingOff() { if (!ARR) return; ARR.el.remove(); ARR = null; document.documentElement.classList.remove("ar-ring") }
-  function arShow() { if (!AR || new URLSearchParams(location.search).get("x")) return; if (arRingOk()) arRingDraw(0); else { arRingOff(); arDraw() } }
-  function arGeo() {
+  /* ===== ⭕ Страница в круге (13.12, общий модуль): Архив, главная, «Уроки», страница урока.
+     Внутри круга — только пункты-карточки, страницами без прокрутки (ряды по хорде круга); название — надписью на ободке,
+     пояснения — под ℹ️, переключатели — кнопками на ободке, поиск — 🔍 (поле встаёт на ободок сверху), назад — ←, листание — ‹ стр. › внизу,
+     колесо мыши и ← → тоже листают. Рисунок ободка — ring.js (SDR.art), тот же, что у уроков.
+     ruShow(spec): spec() → { label, items: [{ttl, sub, chip, tl, tlc, href, act, links: [{t, href, cls, title}]}], rim: [{deg, ico, t, on, dis, wide, fn}],
+       info: html, search: { q, ph, set(q) }, back: fn, none: текст, ch: высота карточки (×) } ===== */
+  const RU = { el: null, key: "", rot: 0, pg: 0, find: false, spec: null, items: [], rim: [], pgKey: "" };
+  const ruOk = () => !EMBED && innerWidth >= 960 && innerHeight >= 560 && !!window.SDR;
+  function ruOff() { if (!RU.el) return; RU.el.remove(); RU.el = null; RU.key = ""; document.documentElement.classList.remove("ar-ring"); document.removeEventListener("keydown", ruKey) }
+  function ruGeo() {
     const W = innerWidth, H = innerHeight, band = window.SDR ? window.SDR.bandFor(H) : 72, Oy = Math.floor(H / 2) - 1, R = Oy - band, cx = Math.round(W / 2), cy = Math.round(H / 2);
     const sl = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sd-sl")) || 210;
     const q = Math.max(1, Math.min(1.25, (W / 2 - sl - 16 - band) / R)), Rx = Math.round(R * q), Ox = Rx + band, O2x = Ox + Math.round(Math.max(150, Math.min(240, W / 2 - Ox - 20))), O2y = Oy + 200;
     return { W, H, band, R, Rx, cx, cy, Oy, Ox, O2x, O2y };
   }
-  const arOn = (g, deg, k) => { const a = deg / 57.2958, kk = k == null ? .5 : k; return [g.cx + Math.sin(a) * (g.Rx + g.band * kk), g.cy - Math.cos(a) * (g.R + g.band * kk)] };
-  function arSlots(g, m) {                  // места карточек на странице: ряды по хорде круга, ряды от середины; m — сколько карточек
-    const s = Math.max(.86, Math.min(1.22, g.R / 360)), CW = Math.round(236 * s), CH = Math.round(94 * s), GX = Math.round(14 * s), GY = Math.round(14 * s), A = g.Rx - 26, B = g.R - 26;
+  const ruOn = (g, deg, k) => { const a = deg / 57.2958, kk = k == null ? .5 : k; return [g.cx + Math.sin(a) * (g.Rx + g.band * kk), g.cy - Math.cos(a) * (g.R + g.band * kk)] };
+  function ruSlots(g, m, chk, cwk) {             // места карточек: ряды по хорде круга; мало карточек — ближние к середине ряды, блок по центру
+    const s = Math.max(.86, Math.min(1.22, g.R / 360)), CW = Math.round(236 * (cwk || 1) * s), CH = Math.round(94 * (chk || 1) * s), GX = Math.round(14 * s), GY = Math.round(14 * s), A = g.Rx - 26, B = g.R - 26;
     const nR = Math.max(1, Math.floor((2 * B + GY) / (CH + GY))), tot = nR * (CH + GY) - GY, y0 = g.cy - tot / 2, rows = [];
     for (let i = 0; i < nR; i++) { const top = y0 + i * (CH + GY), far = Math.max(Math.abs(top - g.cy), Math.abs(top + CH - g.cy)), ch = far >= B ? 0 : 2 * A * Math.sqrt(1 - (far / B) ** 2);
       rows.push({ i, top, n: Math.min(4, Math.max(0, Math.floor((ch + GX) / (CW + GX)))) }) }
     const per = rows.reduce((a, r) => a + r.n, 0);
-    if (m != null && m < per) {             // мало карточек — ближние к середине ряды, блок по центру
+    if (m === 0) return { rows: [], CW, CH, GX, per, s };
+    if (m != null && m < per) {
       const pick = [], by = rows.filter(r => r.n).sort((a, b) => Math.abs(a.top + CH / 2 - g.cy) - Math.abs(b.top + CH / 2 - g.cy)); let cap = 0;
       for (const r of by) { if (cap >= m) break; pick.push(r); cap += r.n }
       pick.sort((a, b) => a.top - b.top); const sh = g.cy - (pick[0].top + pick[pick.length - 1].top + CH) / 2; pick.forEach(r => r.top += sh);
@@ -2372,80 +2378,174 @@
     }
     return { rows: rows.filter(r => r.n), CW, CH, GX, per, s };
   }
-  function arRingDraw(dir) {
-    const g = arGeo(), t = ART[lang()], k = ARK[lang()], R_ = document.documentElement;
-    if (!ARR) {
+  function ruShow(spec, pgKey) { RU.spec = spec; if (pgKey !== undefined && pgKey !== RU.pgKey) { RU.pgKey = pgKey; RU.pg = 0 } ruDraw(0) }
+  function ruDraw(dir) {
+    if (!RU.spec) return; const sp = RU.spec(), g = ruGeo(), t = ART[lang()], k = ARK[lang()], R_ = document.documentElement;
+    if (!RU.el) {
       const el = document.createElement("div"); el.className = "arr"; el.innerHTML = `<div class="arr-art"><div class="sd-gm-o1"></div><div class="sd-gm-o2"></div><svg class="arr-lab"></svg></div><div class="arr-in" role="list"></div><div class="arr-rim"></div><div class="arr-pop" hidden></div>`;
-      document.body.appendChild(el); ARR = { el, key: "", rot: 0 }; R_.classList.add("ar-ring");
-      el.addEventListener("click", arRingClick); el.querySelector(".arr-in").addEventListener("wheel", e => { if (Math.abs(e.deltaY) < 8 || Date.now() - (ARR.wt || 0) < 450) return; ARR.wt = Date.now(); arPage(e.deltaY > 0 ? 1 : -1) }, { passive: true });
-      document.addEventListener("keydown", arKey);
+      document.body.appendChild(el); RU.el = el; R_.classList.add("ar-ring");
+      el.addEventListener("click", ruClick); el.querySelector(".arr-in").addEventListener("wheel", e => { if (Math.abs(e.deltaY) < 8 || Date.now() - (RU.wt || 0) < 450) return; RU.wt = Date.now(); ruPage(e.deltaY > 0 ? 1 : -1) }, { passive: true });
+      document.addEventListener("keydown", ruKey);
     }
-    const el = ARR.el, art = el.querySelector(".arr-art"), key = [g.W, g.H, g.Rx, g.R].join("|");
-    if (ARR.key !== key) { ARR.key = key;
-      if (window.SDR) { const [b0, b1] = window.SDR.art(g.Rx, g.R, g.O2x, g.O2y, g.band); art.children[0].innerHTML = b0; art.children[1].innerHTML = b1 }
+    const el = RU.el, art = el.querySelector(".arr-art"), key = [g.W, g.H, g.Rx, g.R].join("|");
+    if (RU.key !== key) { RU.key = key; const [b0, b1] = window.SDR.art(g.Rx, g.R, g.O2x, g.O2y, g.band); art.children[0].innerHTML = b0; art.children[1].innerHTML = b1;
       Object.assign(art.style, { left: g.cx - g.O2x - 20 + "px", top: g.cy - g.O2y - 20 + "px", width: 2 * g.O2x + 40 + "px", height: 2 * g.O2y + 40 + "px" }) }
-    /* надпись на ободке: Архив · режим / выбранное */
     const W_ = 2 * g.O2x + 40, H_ = 2 * g.O2y + 40, c = W_ / 2, d = H_ / 2, ax = g.Rx + g.band / 2 + 5, ay = g.R + g.band / 2 + 5, P = a => [(c + Math.sin(a / 57.2958) * ax).toFixed(1), (d - Math.cos(a / 57.2958) * ay).toFixed(1)];
-    const [x0, y0] = P(-38), [x1, y1] = P(38), lab = el.querySelector(".arr-lab"); lab.setAttribute("width", W_); lab.setAttribute("height", H_); lab.setAttribute("viewBox", `0 0 ${W_} ${H_}`);
-    const ttl = [k.arch, AR.sel ? arSelName() : k[AR.m]].join(" · ");
+    const [x0, y0] = P(-38), [x1, y1] = P(38), lab = el.querySelector(".arr-lab"), ttl = String(sp.label || ""); lab.setAttribute("width", W_); lab.setAttribute("height", H_); lab.setAttribute("viewBox", `0 0 ${W_} ${H_}`);
     lab.innerHTML = `<path id="arr-lp" d="M${x0} ${y0}A${ax.toFixed(1)} ${ay.toFixed(1)} 0 0 1 ${x1} ${y1}" fill="none"/><text class="sd-gm-rtx"><textPath href="#arr-lp" startOffset="50%" text-anchor="middle">${escH(ttl.length > 44 ? ttl.slice(0, 43) + "…" : ttl)}</textPath></text>`;
-    lab.style.visibility = ARR.find ? "hidden" : "";
+    lab.style.visibility = RU.find ? "hidden" : "";
     /* карточки */
-    const items = arItems(), S0 = arSlots(g), per = Math.max(1, S0.per), np = Math.max(1, Math.ceil(items.length / per)); AR.pg = Math.max(0, Math.min(np - 1, AR.pg || 0));
-    const show = items.slice(AR.pg * per, AR.pg * per + per), S = arSlots(g, show.length), box = el.querySelector(".arr-in");
+    const items = sp.items || [], S0 = ruSlots(g, null, sp.ch, sp.cw), per = Math.max(1, S0.per), np = Math.max(1, Math.ceil(items.length / per)); RU.pg = Math.max(0, Math.min(np - 1, RU.pg || 0));
+    const show = items.slice(RU.pg * per, RU.pg * per + per), S = ruSlots(g, show.length, sp.ch, sp.cw), box = el.querySelector(".arr-in");
     let h = "", j = 0;
-    S.rows.forEach(r => { const n = Math.min(r.n, show.length - j); if (n <= 0) return; const w = n * S.CW + (n - 1) * S.GX, x0_ = g.cx - w / 2;
-      for (let q = 0; q < n; q++, j++) { const it = show[j], i = AR.pg * per + j;
-        h += `<button type="button" class="arr-card" role="listitem" data-i="${i}" style="left:${Math.round(x0_ + q * (S.CW + S.GX))}px;top:${Math.round(r.top)}px;width:${S.CW}px;height:${S.CH}px;--arz:${S.s.toFixed(3)};--ard:${(j * .035).toFixed(3)}s">` +
-          `<b${it.tl ? ` lang="${AR.tl}"` : ""}>${escH(it.ttl)}</b><small>${escH(it.sub || "")}</small>${it.chip ? `<span${it.tlc ? ` lang="${AR.tl}"` : ""}>${escH(it.chip)}</span>` : ""}</button>` } });
-    if (!items.length) h = `<p class="arr-none" style="left:${g.cx - 180}px;top:${g.cy - 30}px">${escH(AR.q ? t.nofind : AR.m === "rl" ? t.rnone : t.none)}</p>`;
-    box.className = "arr-in" + (dir ? " arr-go" + (dir > 0 ? "n" : "p") : ""); box.innerHTML = h; ARR.items = items;
-    /* ободок: режимы и язык — слева, уровни — справа, поиск и «что здесь» — сверху справа, назад — сверху слева, листание — внизу */
-    const lvs = AR_LV.filter(v => AR.I.L.concat(AR.R.L).some(x => x.tl === AR.tl && arLv(x) === v) || (AR.m === "gr" && ((AR.GT || {})[AR.tl] || []).some(x => x.lv === v)));
-    const B = [];
-    [["th", "🔤"], ["gr", "🧩"], ["rl", "📌"]].forEach(([m, ico], i) => B.push({ deg: -64 - i * 11, ico, t: k[m], on: AR.m === m && !AR.sel, d: `data-m="${m}"` }));
-    if (AR.tls.length > 1) B.push({ deg: -64 - 3 * 11 - 4, ico: AR.tl === "en" ? "🇬🇧" : "🇩🇪", t: k.lang + ": " + (t[AR.tl === "en" ? "de" : "en"] || ""), d: `data-tl="${AR.tl === "en" ? "de" : "en"}"` });
-    if (AR.sel) B.push({ deg: -44, ico: "←", t: k.back, d: `data-back="1"` });
-    B.push({ deg: 44, ico: "ℹ️", t: k.info, d: `data-info="1"` }, { deg: 54, ico: "🔍", t: k.search, on: !!AR.q, d: `data-find="1"` });
-    [""].concat(lvs).forEach((v, i) => B.push({ deg: 66 + i * 10, ico: v || t.all, t: v || t.all, on: (AR.lv || "") === v, d: `data-lv="${v}"`, wide: 1 }));
-    if (np > 1) B.push({ deg: -158, ico: "‹", t: k.prev, d: `data-pg="-1"`, dis: AR.pg === 0 }, { deg: 180, ico: `${AR.pg + 1} / ${np}`, t: "", d: "", lab: 1, wide: 1 }, { deg: 158, ico: "›", t: k.next, d: `data-pg="1"`, dis: AR.pg >= np - 1 });
-    el.querySelector(".arr-rim").innerHTML = B.map(b => { const [x, y] = arOn(g, b.deg); return b.lab ? `<span class="arr-rb arr-pgl" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px">${escH(b.ico)}</span>`
-      : `<button type="button" class="arr-rb${b.wide ? " wide" : ""}${b.on ? " on" : ""}" ${b.d} title="${escA(b.t)}" aria-label="${escA(b.t)}"${b.dis ? " disabled" : ""} style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px">${escH(b.ico)}</button>` }).join("") +
-      (ARR.find ? (() => { const [x, y] = arOn(g, 0); return `<input type="search" class="arr-find" placeholder="${escA(t.find)}" value="${escA(AR.q)}" autocomplete="off" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${Math.round(Math.min(420, g.Rx * .9))}px">` })() : "");
-    if (ARR.find) { const f = el.querySelector(".arr-find"); if (f && document.activeElement !== f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length) }
-      f.oninput = () => { AR.q = f.value; AR.pg = 0; clearTimeout(ARR.ft); ARR.ft = setTimeout(() => arRingDraw(0), 160) } }
-    if (dir) { ARR.rot += dir * 9; art.children[1].style.setProperty("--bzo", ARR.rot * 4 + "px"); const gl = art.querySelector(".sd-gm-gl"); if (gl) { gl.classList.remove("go"); void gl.getBoundingClientRect(); gl.classList.add("go") } }
-    arKeep();
+    S.rows.forEach(r => { const n = Math.min(r.n, show.length - j); if (n <= 0) return; const w = n * S.CW + (n - 1) * S.GX, xa = g.cx - w / 2;
+      for (let q = 0; q < n; q++, j++) { const it = show[j], i = RU.pg * per + j, tag = it.links && it.links.length ? "div" : "button";
+        h += `<${tag}${tag === "button" ? ` type="button"` : ` tabindex="0"`} class="arr-card${it.cls ? " " + it.cls : ""}" role="listitem" data-i="${i}" style="left:${Math.round(xa + q * (S.CW + S.GX))}px;top:${Math.round(r.top)}px;width:${S.CW}px;height:${S.CH}px;--arz:${S.s.toFixed(3)};--ard:${(j * .035).toFixed(3)}s">` +
+          `<b${it.tl ? ` lang="${escA(it.tl)}"` : ""}>${escH(it.ttl)}</b>${it.sub ? `<small>${escH(it.sub)}</small>` : ""}${it.chip ? `<span${it.tlc ? ` lang="${escA(it.tlc)}"` : ""}>${escH(it.chip)}</span>` : ""}` +
+          (it.links && it.links.length ? `<i class="arr-lk">${it.links.map(L => `<a href="${escA(L.href)}"${L.cls ? ` class="${escA(L.cls)}"` : ""}${L.title ? ` title="${escA(L.title)}"` : ""}>${escH(L.t)}</a>`).join("")}</i>` : "") + `</${tag}>` } });
+    if (!items.length) h = `<p class="arr-none" style="left:${g.cx - 180}px;top:${g.cy - 30}px">${escH(sp.none || t.none)}</p>`;
+    box.className = "arr-in" + (dir ? " arr-go" + (dir > 0 ? "n" : "p") : ""); box.innerHTML = h; RU.items = items;
+    /* ободок */
+    const B = (sp.rim || []).slice();
+    if (sp.back) B.push({ deg: -44, ico: "←", t: k.back, fn: sp.back });
+    if (sp.info) B.push({ deg: 44, ico: "ℹ️", t: k.info, info: 1 });
+    if (sp.search) B.push({ deg: 54, ico: "🔍", t: k.search, on: !!sp.search.q, find: 1 });
+    if (np > 1) B.push({ deg: -158, ico: "‹", t: k.prev, pg: -1, dis: RU.pg === 0 }, { deg: 180, ico: `${RU.pg + 1} / ${np}`, lab: 1 }, { deg: 158, ico: "›", t: k.next, pg: 1, dis: RU.pg >= np - 1 });
+    RU.rim = B;
+    el.querySelector(".arr-rim").innerHTML = B.map((b, i) => { const [x, y] = ruOn(g, b.deg); return b.lab ? `<span class="arr-rb arr-pgl" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px">${escH(b.ico)}</span>`
+      : `<button type="button" class="arr-rb${b.wide ? " wide" : ""}${b.on ? " on" : ""}" data-b="${i}"${b.pg ? ` data-pg="${b.pg}"` : ""}${b.m ? ` data-m="${escA(b.m)}"` : ""} title="${escA(b.t || "")}" aria-label="${escA(b.t || b.ico)}"${b.dis ? " disabled" : ""} style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px">${escH(b.ico)}</button>` }).join("") +
+      (RU.find && sp.search ? (() => { const [x, y] = ruOn(g, 0); return `<input type="search" class="arr-find" placeholder="${escA(sp.search.ph || t.find)}" value="${escA(sp.search.q || "")}" autocomplete="off" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${Math.round(Math.min(420, g.Rx * .9))}px">` })() : "");
+    if (RU.find && sp.search) { const f = el.querySelector(".arr-find"); if (f && document.activeElement !== f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length) }
+      f.oninput = () => { sp.search.set(f.value); RU.pg = 0; clearTimeout(RU.ft); RU.ft = setTimeout(() => ruDraw(0), 160) } }
+    if (dir) { RU.rot += dir * 9; art.children[1].style.setProperty("--bzo", RU.rot * 4 + "px"); const gl = art.querySelector(".sd-gm-gl"); if (gl) { gl.classList.remove("go"); void gl.getBoundingClientRect(); gl.classList.add("go") } }
+    if (sp.after) sp.after();
   }
-  function arPage(d) { if (!ARR) return; const per = Math.max(1, arSlots(arGeo()).per), np = Math.max(1, Math.ceil((ARR.items || []).length / per)), p = Math.max(0, Math.min(np - 1, AR.pg + d)); if (p === AR.pg) return; AR.pg = p; arRingDraw(d) }
-  function arKey(e) { if (!ARR || e.target.closest && e.target.closest("input,textarea,[contenteditable]")) { if (e.key === "Escape" && ARR && ARR.find) { ARR.find = false; arRingDraw(0) } return }
-    if (e.key === "ArrowRight" || e.key === "PageDown") arPage(1); else if (e.key === "ArrowLeft" || e.key === "PageUp") arPage(-1); else if (e.key === "Escape" && AR.sel) { AR.sel = null; AR.pg = 0; arRingDraw(-1) } }
-  function arGo(x) { arKeep(); location.href = `archive.html?x=${encodeURIComponent(x)}&tl=${AR.tl}${AR.lv ? "&lv=" + encodeURIComponent(AR.lv) : ""}` }
-  function arRingClick(e) {
-    const pop = ARR.el.querySelector(".arr-pop");
+  function ruPage(d) { if (!RU.el) return; const sp0 = RU.spec && RU.spec(), per = Math.max(1, ruSlots(ruGeo(), null, sp0 && sp0.ch, sp0 && sp0.cw).per), np = Math.max(1, Math.ceil(RU.items.length / per)), p = Math.max(0, Math.min(np - 1, RU.pg + d)); if (p === RU.pg) return; RU.pg = p; ruDraw(d) }
+  function ruKey(e) { if (!RU.el) return; const sp = RU.spec && RU.spec();
+    if (e.target.closest && e.target.closest("input,textarea,[contenteditable]")) { if (e.key === "Escape" && RU.find) { RU.find = false; ruDraw(0) } return }
+    if (e.key === "ArrowRight" || e.key === "PageDown") ruPage(1); else if (e.key === "ArrowLeft" || e.key === "PageUp") ruPage(-1); else if (e.key === "Escape" && sp && sp.back) sp.back() }
+  function ruClick(e) {
+    const pop = RU.el.querySelector(".arr-pop");
     if (e.target.closest(".arr-pop")) { if (e.target.closest(".arr-popx")) pop.hidden = true; return }
+    if (e.target.closest(".arr-lk a")) return;                         // ссылка внутри карточки (часть урока, домашка) — сама
     const c = e.target.closest(".arr-card");
-    if (c) { const it = ARR.items[+c.dataset.i]; if (!it) return; pop.hidden = true;
-      if (it.a === "th") { AR.sel = { th: it.v }; AR.pg = 0; return arRingDraw(1) }
-      if (it.a === "g") { AR.sel = { g: it.v }; AR.pg = 0; return arRingDraw(1) }
-      if (it.a === "x") return arGo(it.v);
-      if (it.a === "href") { arKeep(); location.href = it.v } return }
-    const b = e.target.closest(".arr-rb"); if (!b || b.disabled) return; const d = b.dataset;
-    if (d.info) { if (!pop.hidden) { pop.hidden = true; return } const t = ART[lang()], k = ARK[lang()];
-      let html = `<p>${escH(AR.m === "rl" ? t.rlead : AR.m === "gr" ? k.glead : t.lead)}</p>`;
-      if (AR.sel && AR.sel.th) { const ws = [...new Set(arLessons().filter(x => x.th === AR.sel.th).flatMap(x => x.w))].slice(0, 30); if (ws.length) html = `<p><b>${escH(t.wl)}:</b> <span lang="${AR.tl}">${ws.map(escH).join(" · ")}</span></p>` }
-      pop.innerHTML = `<button type="button" class="arr-popx" aria-label="✕">✕</button>${html}`; pop.hidden = false;
+    if (c) { const it = RU.items[+c.dataset.i]; if (!it) return; pop.hidden = true; if (it.act) return it.act(); if (it.href) location.href = it.href; return }
+    const b = e.target.closest(".arr-rb"); if (!b || b.disabled) return; const o = RU.rim[+b.dataset.b]; if (!o) return; const sp = RU.spec();
+    if (o.info) { if (!pop.hidden) { pop.hidden = true; return } pop.innerHTML = `<button type="button" class="arr-popx" aria-label="✕">✕</button>${sp.info}`; pop.hidden = false;
       const r = b.getBoundingClientRect(); pop.style.left = Math.min(innerWidth - 330, r.right + 12) + "px"; pop.style.top = Math.max(10, r.top - 10) + "px"; return }
     pop.hidden = true;
-    if (d.m) { AR.m = d.m; LS("sd_ar_m", d.m); AR.sel = null; AR.pg = 0; AR.q = ""; ARR.find = false }
-    else if (d.tl) { AR.tl = d.tl; LS("sd_ar_tl", d.tl); AR.lv = ""; LS("sd_ar_lv", ""); AR.sel = null; AR.pg = 0; LX.C.tl = AR.tl }
-    else if (d.lv !== undefined) { AR.lv = d.lv; LS("sd_ar_lv", d.lv); AR.pg = 0; if (AR.sel && AR.sel.th && !arLessons().some(x => x.th === AR.sel.th)) AR.sel = null }
-    else if (d.back) { AR.sel = null; AR.pg = 0; return arRingDraw(-1) }
-    else if (d.find) { ARR.find = !ARR.find; if (!ARR.find && AR.q) { AR.q = ""; AR.pg = 0 } }
-    else if (d.pg) return arPage(+d.pg);
-    else return;
-    arRingDraw(0);
+    if (o.find) { RU.find = !RU.find; if (!RU.find && sp.search.q) { sp.search.set(""); RU.pg = 0 } return ruDraw(0) }
+    if (o.pg) return ruPage(o.pg);
+    if (o.fn) o.fn();
   }
+  /* --- Архив на общем модуле --- */
+  const arRingOk = ruOk;
+  function arRingOff() { ruOff() }
+  function arSpec() {
+    const t = ART[lang()], k = ARK[lang()];
+    const lvs = AR_LV.filter(v => AR.I.L.concat(AR.R.L).some(x => x.tl === AR.tl && arLv(x) === v) || (AR.m === "gr" && ((AR.GT || {})[AR.tl] || []).some(x => x.lv === v)));
+    const re = d => { RU.pg = 0; arKeep(); ruDraw(d || 0) };
+    const rim = [];
+    [["th", "🔤"], ["gr", "🧩"], ["rl", "📌"]].forEach(([m, ico], i) => rim.push({ deg: -64 - i * 11, ico, t: k[m], m, on: AR.m === m && !AR.sel, fn: () => { AR.m = m; LS("sd_ar_m", m); AR.sel = null; AR.q = ""; RU.find = false; re() } }));
+    if (AR.tls.length > 1) { const nt = AR.tl === "en" ? "de" : "en"; rim.push({ deg: -64 - 3 * 11 - 4, ico: AR.tl === "en" ? "🇬🇧" : "🇩🇪", t: k.lang + ": " + (t[nt] || ""), fn: () => { AR.tl = nt; LS("sd_ar_tl", nt); AR.lv = ""; LS("sd_ar_lv", ""); AR.sel = null; LX.C.tl = AR.tl; re() } }) }
+    [""].concat(lvs).forEach((v, i) => rim.push({ deg: 66 + i * 10, ico: v || t.all, t: v || t.all, on: (AR.lv || "") === v, wide: 1, fn: () => { AR.lv = v; LS("sd_ar_lv", v); if (AR.sel && AR.sel.th && !arLessons().some(x => x.th === AR.sel.th)) AR.sel = null; re() } }));
+    let info = `<p>${escH(AR.m === "rl" ? t.rlead : AR.m === "gr" ? k.glead : t.lead)}</p>`;
+    if (AR.sel && AR.sel.th) { const ws = [...new Set(arLessons().filter(x => x.th === AR.sel.th).flatMap(x => x.w))].slice(0, 30); if (ws.length) info = `<p><b>${escH(t.wl)}:</b> <span lang="${AR.tl}">${ws.map(escH).join(" · ")}</span></p>` }
+    const items = arItems().map(it => Object.assign({}, it, { tl: it.tl ? AR.tl : "", tlc: it.tlc ? AR.tl : "", href: it.a === "href" ? it.v : "",
+      act: it.a === "th" ? () => { AR.sel = { th: it.v }; re(1) } : it.a === "g" ? () => { AR.sel = { g: it.v }; re(1) } : it.a === "x" ? () => arGo(it.v) : () => { arKeep(); location.href = it.v } }));
+    return { label: [k.arch, AR.sel ? arSelName() : k[AR.m]].join(" · "), items, rim, info, none: AR.q ? t.nofind : AR.m === "rl" ? t.rnone : t.none,
+      search: { q: AR.q, ph: t.find, set: q => { AR.q = q } }, back: AR.sel ? () => { AR.sel = null; re(-1) } : null, after: () => { AR.pg = RU.pg; arKeep() } };
+  }
+  function arShow() { if (!AR || new URLSearchParams(location.search).get("x")) return; if (arRingOk()) arRingDraw(0); else { arRingOff(); arDraw() } }
+  function arRingDraw(dir) { if (RU.spec !== arSpec) { RU.spec = arSpec; RU.pg = AR.pg || 0 } ruDraw(dir) }
+  function arGo(x) { arKeep(); location.href = `archive.html?x=${encodeURIComponent(x)}&tl=${AR.tl}${AR.lv ? "&lv=" + encodeURIComponent(AR.lv) : ""}` }
+  /* ===== ⭕ Главная, «Уроки» и страница урока в круге (13.12, этап 3): данные и разметку страниц не трогаем — читаем их пункты
+     (карточки разделов, «Мои уроки», уроки, части урока) и показываем карточками в круге; заголовки, подзаголовки, пояснения — на ободке и под ℹ️,
+     группы, уровни, поиск, «назад» — кнопками на ободке. Изменилась страница (уроки пришли, вход) — круг перерисовывается. ===== */
+  const LRT = { uk: { home: "Sprich Deutsch", hw: "Уроки", lv: "Рівень", all: "Усі", find: "Пошук: назва уроку або теми…", none: "Тут поки порожньо.", copy: "🔗", copyT: "Копіювати посилання" },
+                ru: { home: "Sprich Deutsch", hw: "Уроки", lv: "Уровень", all: "Все", find: "Поиск: название урока или темы…", none: "Здесь пока пусто.", copy: "🔗", copyT: "Копировать ссылку" } };
+  const LR = { q: "", lv: (() => { try { return sessionStorage.getItem("sd_lr_lv") || "" } catch (e) { return "" } })(), px: [] };
+  const lrTxt = e => (e ? e.textContent || "" : "").replace(/\s+/g, " ").trim();
+  const lrPx = el => { LR.px.push(el); return "#px" + (LR.px.length - 1) };          // ссылка-посредник: нажатие уходит настоящему элементу страницы
+  function lrMy() {                          // «📌 Мои уроки» (index.html): продолжить с того же места
+    return [...document.querySelectorAll("#mylessons .myl")].map(m => { const a = m.querySelector(".lt");
+      return { ttl: "📌 " + lrTxt(a && a.querySelector("b")), sub: lrTxt(a && a.querySelector("small")), href: a && a.getAttribute("href"), cls: "arr-my",
+        links: [...m.querySelectorAll(".mypath li")].map(li => { const x = li.querySelector("a"); return { t: (/ok/.test(li.className) ? "✓ " : "") + lrTxt(x && x.querySelector("b")), href: x && x.getAttribute("href"), cls: /next/.test(li.className) ? "nx" : /ok/.test(li.className) ? "ok" : "" } }) } });
+  }
+  function lrLsn(scope) {                     // уроки (.lsn) с уровнем из заголовков h4.llv
+    const out = []; let lv = "";
+    [...document.querySelectorAll(scope)].forEach(box => box.querySelectorAll("h4.llv,.lsn").forEach(e => {
+      if (e.matches("h4")) { lv = lrTxt(e); return }
+      const a = e.querySelector(".lt"), dn = e.querySelector(".ldone");
+      out.push({ ttl: lrTxt(a && a.querySelector("b")), sub: lrTxt(a && a.querySelector("small")), chip: dn ? lrTxt(dn) : "", href: a && a.getAttribute("href"), lv, cls: e.classList.contains("ok") ? "arr-ok" : "",
+        links: [...e.querySelectorAll(".lchips a")].map(x => ({ t: lrTxt(x), href: x.getAttribute("href"), cls: x.classList.contains("hwc") ? "hw" : "" })) }) }));
+    return out;
+  }
+  function lrHub() {
+    const L = LRT[lang()], hero = document.querySelector(".hero"), many = document.querySelector(".hero .many:not([hidden])");
+    LR.px = []; const items = lrMy();
+    const none = document.querySelector("#mylessons .mynone"); if (none) { const b = none.querySelector("button"); items.push({ ttl: lrTxt(none).replace(lrTxt(b), "").trim() || lrTxt(none), sub: "", links: b ? [{ t: lrTxt(b), href: lrPx(b) }] : [] }) }
+    lrLsn("#mylessons").forEach(x => items.push(x));
+    const ICO = { train: "🧠", arch: "📦", goethe: "🎓", hw: "📚" };
+    document.querySelectorAll(".secs .sec").forEach(a => items.push({ ttl: (ICO[(a.querySelector("[data-ico]") || {}).dataset ? a.querySelector("[data-ico]").dataset.ico : ""] || "") + " " + lrTxt(a.querySelector("b")), sub: lrTxt(a.querySelector("small")), href: a.getAttribute("href"),
+      act: a.getAttribute("href") === "#hw" ? () => { location.hash = "#hw" } : null }));
+    return { label: L.home, items, ch: 1.2, info: `<p>${escH(lrTxt(hero && hero.querySelector("p")))}</p>` + (many ? `<p><a href="${escA(many.getAttribute("href"))}">${escH(lrTxt(many))}</a></p>` : "") };
+  }
+  function lrHw() {
+    const L = LRT[lang()]; LR.px = [];
+    const tabs = [...document.querySelectorAll(".lgtabs [data-g]")], rim = [];
+    tabs.forEach((b, i) => { const tx = lrTxt(b), f = [...tx][0]; rim.push({ deg: -64 - i * 11, ico: /\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(f) ? tx.split(" ")[0] : L.all, t: tx, on: b.classList.contains("on"), m: "g" + i, fn: () => { b.click(); RU.pg = 0; setTimeout(() => ruDraw(0), 30) } }) });
+    let items = lrMy();
+    const none = document.querySelector("#mylessons .mynone"); if (none) { const b = none.querySelector("button"); items.push({ ttl: lrTxt(none).replace(lrTxt(b), "").trim() || lrTxt(none), links: b ? [{ t: lrTxt(b), href: lrPx(b) }] : [] }) }
+    const ls = lrLsn("#mylessons,#lessons"), lvs = [...new Set(ls.map(x => x.lv).filter(Boolean))];
+    if (LR.lv && !lvs.includes(LR.lv)) LR.lv = "";
+    const q = arNorm(LR.q).trim();
+    items = items.concat(ls.filter(x => !LR.lv || x.lv === LR.lv)).filter(x => !q || arNorm([x.ttl, x.sub].join(" ")).includes(q));
+    if (lvs.length > 1) [""].concat(lvs).forEach((v, i) => rim.push({ deg: 66 + i * 10, ico: v || L.all, t: v ? L.lv + " " + v : L.all, on: LR.lv === v, wide: 1, fn: () => { LR.lv = v; try { sessionStorage.setItem("sd_lr_lv", v) } catch (e) { } RU.pg = 0; ruDraw(0) } }));
+    const h = document.querySelector(".hwhead");
+    return { label: lrTxt(h && h.querySelector("h2")) || L.hw, items, rim, ch: 1.4, cw: .88, info: `<p>${escH(lrTxt(h && h.querySelector("span")))}</p>`, none: L.none,
+      search: { q: LR.q, ph: L.find, set: v => { LR.q = v } }, back: () => { location.hash = "" } };
+  }
+  function lrLesson() {
+    const L = LRT[lang()], main = document.querySelector("main"); LR.px = [];
+    const items = [...main.querySelectorAll(".part")].map(p => { const a = p.querySelector("a.go"), cp = p.querySelector(".cp");
+      return { ttl: lrTxt(a && a.querySelector(".tx b")) || lrTxt(a), sub: lrTxt(a && a.querySelector(".tx small")), href: a && a.getAttribute("href"), cls: p.classList.contains("hw") ? "arr-hw" : "",
+        links: cp ? [{ t: L.copy, href: lrPx(cp), title: L.copyT }] : [] } });
+    const cr = main.querySelector(".crumb a"), meta = main.querySelector(".meta");
+    return { label: lrTxt(main.querySelector("h1")), items, ch: 1.15, info: `<p><b>${escH(lrTxt(main.querySelector("h1")))}</b></p>${meta ? `<p>${escH(lrTxt(meta))}</p>` : ""}`,
+      back: cr ? () => { location.href = cr.getAttribute("href") } : null };
+  }
+  function lrGoethe() {                       // 🎓 «Экзамены» (words/#/goethe, gram.js goetheLessons)
+    const L = LRT[lang()], ru = lang() === "ru", app = document.getElementById("app") || document; LR.px = [];
+    const TY = [["dtz", "DTZ"], ["epd", "ЕПД"], ["msa", "MSA"], ["rsa", "RSA"], ["goethe|gb2t", "Goethe"]], ty = sl => (TY.find(([re]) => new RegExp("^(" + re + ")", "i").test(sl)) || [, "Goethe"])[1];
+    const all = [...app.querySelectorAll(".gx-l")].map(c => { const a = c.querySelector("a"), sl = c.dataset.slug || "";
+      return { ttl: lrTxt(a && a.querySelector("b")), sub: lrTxt(a && a.querySelector(".mute")), href: a && a.getAttribute("href"), ty: ty(sl), links: [...c.querySelectorAll(":scope>div>a")].map(x => ({ t: lrTxt(x), href: x.getAttribute("href"), cls: /Домашка/.test(lrTxt(x)) ? "hw" : "" })) } });
+    const tys = TY.map(x => x[1]).filter(v => all.some(x => x.ty === v)); if (LR.ex && !tys.includes(LR.ex)) LR.ex = "";
+    const rim = tys.length > 1 ? [""].concat(tys).map((v, i) => ({ deg: -64 - i * 11, ico: v || L.all, t: v || L.all, wide: 1, on: (LR.ex || "") === v, fn: () => { LR.ex = v; RU.pg = 0; ruDraw(0) } })) : [];
+    const h = app.querySelector(".grhd"), gh = app.querySelector(".gx-h");
+    return { label: lrTxt(h && h.querySelector("h1")) || (ru ? "Экзамены" : "Іспити"), items: all.filter(x => !LR.ex || x.ty === LR.ex), rim, ch: 1.4, cw: .88, none: L.none,
+      info: `<p>${escH(lrTxt(h && h.querySelector("p")))}</p>${gh ? `<p>${escH(lrTxt(gh))}</p>` : ""}` };
+  }
+  function lrInit() {
+    const k = where().key;
+    if (k === "goethe" || /\/words\//.test(location.pathname)) return lrWords();
+    if (!["hub", "hw", "lesson"].includes(k) || EMBED) return;
+    const spec = () => k === "lesson" ? lrLesson() : location.hash === "#hw" ? lrHw() : lrHub();
+    const show = () => { if (ruOk()) ruShow(spec, (k === "lesson" ? "l" : location.hash) + "|" + LR.lv); else ruOff() };
+    const go = () => { try { show() } catch (e) { } addEventListener("resize", () => { clearTimeout(go._t); go._t = setTimeout(show, 120) }); addEventListener("hashchange", () => { RU.pg = 0; RU.find = false; show() });
+      ["mylessons", "lessons"].forEach(id => { const el = document.getElementById(id); if (el) new MutationObserver(() => { clearTimeout(go._m); go._m = setTimeout(() => { if (RU.el) ruDraw(0) }, 120) }).observe(el, { childList: true, subtree: true }) }) };
+    if (window.SDR) go(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=1"; r.onload = r.onerror = go; document.body.appendChild(r) }
+  }
+  function lrWords() {                        // тренажёр — одностраничное приложение: круг только на «Экзаменах», на других маршрутах — убираем
+    if (EMBED) return; let obs = null;
+    const show = () => { if (where().key !== "goethe" || !ruOk()) { ruOff(); return } ruShow(lrGoethe, "goethe") };
+    const watch = () => { const app = document.getElementById("app"); if (!app || obs) return; obs = new MutationObserver(() => { clearTimeout(watch._t); watch._t = setTimeout(() => { if (where().key === "goethe" && document.querySelector("#app .gx-l")) show() }, 150) }); obs.observe(app, { childList: true, subtree: true }) };
+    const go = () => { watch(); try { show() } catch (e) { } addEventListener("hashchange", () => { RU.pg = 0; setTimeout(show, 60) }); addEventListener("resize", () => { clearTimeout(go._t); go._t = setTimeout(show, 120) }) };
+    if (window.SDR) go(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=1"; r.onload = r.onerror = go; document.body.appendChild(r) }
+  }
+  /* ссылки-посредники в карточках (вход, «🔗 Копировать») — нажимают настоящую кнопку страницы */
+  document.addEventListener("click", e => { const a = e.target.closest && e.target.closest('.arr-lk a[href^="#px"]'); if (!a) return; e.preventDefault(); e.stopPropagation(); const el = LR.px[+a.getAttribute("href").slice(3)]; if (el) el.click() }, true);
+
   /* ---- подборка: упражнения выбранного — страницей урока (play.js) ---- */
   async function arSet(x, o) {
     const t = ART[lang()], k = ARK[lang()], l = lang(), G = arG(), Ls = arLessons(), page = document.querySelector(".page.arx"), [ty, a1, a2] = x.split("~");
@@ -3001,7 +3101,7 @@
   if (IN_MEET) { }                                                      // во время видеоурока — без реакций героя и сцены над уроками
   else if (/^(test|lpart)$/.test(where().key)) setTimeout(testReact, 1500);   // сохранённые ответы при загрузке — не реакция
   else hwStage();
-  bkInit(); lkid(); arInit().catch(() => { }); mkInit().catch(() => { }); lxInit().catch(() => { }).then(() => { lpTrack(); lkStickers() }).catch(() => { }); xLock().catch(() => { }); lpNag(); refresh(); xmas(); hats(); figInit(); hwSync(); padInit(); ptsInit(); accSync().catch(() => { });
+  bkInit(); lkid(); arInit().catch(() => { }); lrInit(); mkInit().catch(() => { }); lxInit().catch(() => { }).then(() => { lpTrack(); lkStickers() }).catch(() => { }); xLock().catch(() => { }); lpNag(); refresh(); xmas(); hats(); figInit(); hwSync(); padInit(); ptsInit(); accSync().catch(() => { });
   /* 📌 помітки на полях уроку і їх синхронізація викладач ↔ учень — окремий файл, лише на частинах уроку (HANDOFF §46) */
   /* ---- 📲 Приложение (PWA, 07.12; HANDOFF §64) ----
      Манифест и значки: на главных страницах они стоят в <head>, а на уроках и тестах ДЗ (их делают навыки) — добавляются отсюда.

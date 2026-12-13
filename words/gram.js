@@ -409,9 +409,9 @@ function goetheLessons(ru) {
     const T = ru ? { h: "Уроки подготовки к экзаменам", s: "Lesen, Hören, Schreiben и Sprechen в формате экзамена", p: "Часть", hw: "Домашка" }
                  : { h: "Уроки підготовки до іспитів", s: "Lesen, Hören, Schreiben і Sprechen у форматі іспиту", p: "Частина", hw: "Домашка" };
     const chip = "display:inline-block;padding:4px 12px;margin:4px 6px 0 0;border:1.5px solid var(--acc);border-radius:14px;color:var(--acc);text-decoration:none;font-weight:600;font-size:14px;background:#fff";
-    box.innerHTML = `<div style="margin:12px 0 4px"><b style="font-size:19px">🎯 ${T.h}</b><div class="mute small">${T.s}</div></div>` + ls.map(l => {
+    box.innerHTML = `<div class="gx-h" style="margin:12px 0 4px"><b style="font-size:19px">🎯 ${T.h}</b><div class="mute small">${T.s}</div></div>` + ls.map(l => {
       const u = "../lessons/" + encodeURIComponent(l.slug) + "/";
-      return `<div style="background:#fff;border:1px solid #E2E5EE;border-left:6px solid var(--acc);border-radius:14px;padding:10px 14px;margin:8px 0">
+      return `<div class="gx-l" data-slug="${esc(l.slug)}" style="background:#fff;border:1px solid #E2E5EE;border-left:6px solid var(--acc);border-radius:14px;padding:10px 14px;margin:8px 0">
         <a href="${u}" style="color:inherit;text-decoration:none"><b>${esc(l.title)}</b><div class="mute small">${esc([l.stufe, l.date_h].filter(Boolean).join(" · "))}</div></a>
         <div>${[1, 2, 3].filter(k => l["part" + k]).map(k => `<a style="${chip}" href="${u}part${k}.html">${T.p} ${k}</a>`).join("")}${l.hw ? `<a style="${chip};background:var(--acc);color:#fff" href="${esc(l.hw)}">${T.hw}</a>` : ""}</div></div>`;
     }).join("");

@@ -882,3 +882,18 @@ html.ar-ring body::before{display:none}
 .arr-popx{position:absolute;right:6px;top:6px;border:0;background:none;font-size:14px;cursor:pointer;color:#6A7A92}
 @media (prefers-reduced-motion:reduce){.arr-card{animation:none}}
 .arx-set .note{color:#857E73;font-size:13px;margin:8px 0 0}
+/* ⭕ главная, «Уроки», страница урока в круге (13.12, этап 3) */
+html.ar-ring main{display:none}
+.arr-lk{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;font-style:normal}
+.arr-lk a{padding:3px 9px;border-radius:999px;background:#EEF2F8;color:#2C4566;font:600 .78em/1.3 "Onest",system-ui,sans-serif;text-decoration:none;border:1px solid #D5DEE9;white-space:nowrap}
+.arr-lk a:hover{background:#E1E8F2}
+.arr-lk a.nx{background:#2C4566;border-color:#2C4566;color:#fff}
+.arr-lk a.ok{background:#E3F6EE;color:#0B7A5C;border-color:#BFE8D6}
+.arr-lk a.hw{background:#5B41D9;border-color:#5B41D9;color:#fff}
+.arr-card.arr-ok{border-color:#9ED9BF}
+.arr-card.arr-my{border-color:#9FB4D6;background:linear-gradient(#FFFFFF,#EAF0F8)}
+.arr-card.arr-hw{border-color:#C9BEF7;background:linear-gradient(#FFFFFF,#F3F0FE)}
+.arr-pop a{color:#2C4566;font-weight:600}
+div.arr-card{justify-content:flex-start;padding-top:10px}
+.arr-card .arr-lk a{font-size:.74em;padding:2px 8px}
+html.ar-ring #app{visibility:hidden}
