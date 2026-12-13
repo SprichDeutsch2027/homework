@@ -1,0 +1,60 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de11_U9_part2_0",
+   "s": "Es gibt ein Hotel.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de11_U9_part2_1",
+   "s": "Gibt es ein Hotel?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de11_U9_part2_2",
+   "s": "Das Hotel ist da.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de11_U9_part2_3",
+   "s": "Wo ist das Hotel?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de11_U9_part2_4",
+   "s": "Gibt es hier ein Bad?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de11_U9_part2_5",
+   "s": "Wo ist hier das Bad?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de11_U9_part2_6",
+   "s": "Da gibt es eine Küche.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de11_U9_part2_7",
+   "s": "Da gibt es keine Küche.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de11_U9_part2_8",
+   "s": "Ja, er ist sehr groß.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de11_U9_part2_9",
+   "s": "Es gibt drei Zimmer.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de11_U9_part2_10",
+   "s": "Nein, es gibt kein Fenster.",
+   "src": "part2.html"
+  }
+ ]
+}

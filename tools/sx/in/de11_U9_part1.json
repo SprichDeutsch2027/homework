@@ -1,0 +1,75 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de11_U9_part1_0",
+   "s": "Oma: Wie viele Zimmer hast du?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de11_U9_part1_1",
+   "s": "Es gibt noch keinen Kaffee!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de11_U9_part1_2",
+   "s": "Oma: Kein Problem.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de11_U9_part1_3",
+   "s": "Ich komme morgen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de11_U9_part1_4",
+   "s": "Ich habe Kaffee!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de11_U9_part1_5",
+   "s": "Das Hotel hat frei.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de11_U9_part1_6",
+   "s": "Der Bus hat drei .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de11_U9_part1_7",
+   "s": "Die Kinder spielen auf der .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de11_U9_part1_8",
+   "s": "Mein Vater ist müde.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de11_U9_part1_9",
+   "s": "Er geht ins .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de11_U9_part1_10",
+   "s": "Ich mache die Tür offen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de11_U9_part1_11",
+   "s": "Im Schlafzimmer ist hell.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de11_U9_part1_12",
+   "s": "Wir gehen immer die Treppe.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de11_U9_part1_13",
+   "s": "Im Zimmer bin ich kalt.",
+   "src": "part1.html"
+  }
+ ]
+}
