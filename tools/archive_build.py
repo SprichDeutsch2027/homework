@@ -206,6 +206,8 @@ def main():
         if os.path.isdir(os.path.join(ROOT, "lessons", s)): X[s] = all_ex(s)
     json.dump(X, open(xp, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     build_rules(slugs, x.only, G)
+    try: import subprocess; subprocess.run([sys.executable, os.path.join(ROOT, "tools", "gram_index.py"), ROOT], check=False)      # темы «Грамматики» — в Архив (13.12)
+    except Exception as e: print("gram_index:", e)
     print(f"Архив: {len(L)} уроков, {sum(len(l['x']) for l in L)} упражнений → archive/index.json")
 
 

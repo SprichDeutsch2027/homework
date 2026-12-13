@@ -39,6 +39,9 @@ async function viewGram(parts) {
   if (parts[1] && parts[1].startsWith("vs-")) return viewGramVs(parts[1]);
   if (parts[1] && parts[2] === "tx") return viewGramTx(parts[1], parts[3]);
   if (parts[1]) return parts[2] === "test" ? viewGramDrill(parts[1]) : parts[2] === "blitz" ? viewGramBlitz(parts[1]) : viewGramTopic(parts[1]);
+  /* 13.12: список тем «Грамматики» — теперь в 📦 Архиве (режим «🧩 Грамматика»): туда и уходим; темы, тренировки и экзамены остаются здесь */
+  if (!/[?&]list=1\b/.test(location.search)) { try { localStorage.setItem("sd_ar_m", "gr"); localStorage.setItem("sd_ar_tl", grTL()); const o = JSON.parse(sessionStorage.getItem("sd_ar_sel") || "null");
+    sessionStorage.setItem("sd_ar_sel", JSON.stringify(o && o.m === "gr" && o.tl === grTL() ? o : { tl: grTL(), sel: null, pg: 0, m: "gr" })) } catch (e) { } location.replace("../archive.html"); return }
   const T = grT(), tl = grTL(), data = await grLoad(tl), vs = await grLoadVs(tl), done = grDone(), dbest = gdBest();
   const lv = [...new Set(data.map(t => t.lv))];
   app().innerHTML = grHead() + `<div class="gram">

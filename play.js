@@ -38,12 +38,13 @@
   const LSs = (k, v) => { try { localStorage.setItem(k, v) } catch (e) { } };
 
   /* ---------- состояние ---------- */
-  const KEY = "gm1:" + location.pathname;
+  const KEY = "gm1:" + location.pathname + (/\/archive\.html$/.test(location.pathname) ? location.search : "");      // 📦 подборки Архива — у каждой своё
   let S = {}; try { S = JSON.parse(LSg(KEY) || "{}") || {} } catch (e) { S = {} }
   S.done = S.done || {}; S.said = S.said || {};
   const save = () => LSs(KEY, JSON.stringify(S));
   let ON;
-  if (/[?&]play=1\b/.test(location.search)) { ON = true; LSs("sd_gm", "1") }
+  if (window.sdGmForce) ON = true;      // 📦 подборка Архива — всегда кругом (на маленьком экране круг сам уступит карточке)
+  else if (/[?&]play=1\b/.test(location.search)) { ON = true; LSs("sd_gm", "1") }
   else if (/[?&]play=0\b/.test(location.search)) { ON = false; LSs("sd_gm", "0") }
   else ON = LSg("sd_gm") === "1" || (LSg("sd_gm") !== "0" && (() => { try { return window.parent !== window && /\/meet\.html$/.test(window.parent.location.pathname) } catch (e) { return false } })());   // 12.12: в видеоуроке — сразу круг
 
@@ -187,66 +188,11 @@
   /* точка на ободке: угол по часовой от 12 часов; овал — полуоси (ax, ay) */
   const onRim = (deg, k) => { const a = deg / DEG, ax = RG.Rx + BAND * (k == null ? .5 : k), ay = RG.R + BAND * (k == null ? .5 : k); return [RG.cx + Math.sin(a) * ax, RG.cy - Math.cos(a) * ay] };
   const ellD = (cx, cy, a, b) => `M${(cx - a).toFixed(1)} ${cy.toFixed(1)}a${a.toFixed(1)} ${b.toFixed(1)} 0 1 0 ${(2 * a).toFixed(1)} 0a${a.toFixed(1)} ${b.toFixed(1)} 0 1 0 ${(-2 * a).toFixed(1)} 0Z`;
-  /* 13.12: ободок из трёх граней — внутренний скос (в тени), широкая лицевая грань, внешний скос (на свету); между гранями — мягкие тёмные переходы и светлая кромка */
-  const FAC = [0, .17, .79, 1];
-  /* профиль поперёк ободка (0 — у бумаги, 1 — снаружи): светлота граней и тёмные «долины» между ними; свет сверху — отдельным слоем */
-  function facProf(k) {
-    const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t) };
-    let L;
-    if (k < FAC[1]) L = .44 + .42 * sm(0, FAC[1] * .8, k);                                   // внутренний скос: из тени к свету
-    else if (k < FAC[2]) { const t = (k - FAC[1]) / (FAC[2] - FAC[1]); L = .80 + .14 * Math.sin(Math.PI * Math.min(1, t * 1.15)) - .10 * t }   // лицевая грань: чуть выпуклая
-    else { const t = (k - FAC[2]) / (FAC[3] - FAC[2]); L = .99 - .42 * sm(.08, 1, t) }      // внешний скос: блик у кромки, к краю — в тень
-    const g = Math.min(...[FAC[1], FAC[2]].map(f => Math.abs(k - f))), dip = Math.exp(-((g * BAND / 3.4) ** 2)) * .40;      // тёмный переход между гранями
-    L = Math.max(0, L - dip);
-    const mix = (a, b) => Math.round(a + (b - a) * L);
-    return `rgb(${mix(70, 250)},${mix(90, 252)},${mix(122, 255)})`;
-  }
-  function facets(c, d, Rx, R) {
-    const n = Math.round(BAND / 2), w = BAND / n; let s = "";
-    for (let i = 0; i < n; i++) { const k = (i + .5) / n; s += `<path d="${ellD(c, d, Rx + BAND * k, R + BAND * k)}" fill="none" stroke="${facProf(k)}" stroke-width="${(w + .7).toFixed(2)}"/>` }
-    s += `<path d="${ellD(c, d, Rx + BAND / 2, R + BAND / 2)}" fill="none" stroke="url(#sd-gm-lt)" stroke-width="${BAND}"/>`;      // свет сверху, тень снизу
-    [FAC[1], FAC[2]].forEach(k => { s += `<path d="${ellD(c, d, Rx + BAND * k + 1.4, R + BAND * k + 1.4)}" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width=".9"/>` });
-    return s;
-  }
-  function ringArt(Rx, R, O2x, O2y) {   // неподвижное: полупрозрачный внешний круг, ободок со светом и тенью, бумага, иней; безель — отдельно (сдвиг штрихов = поворот)
-    rnS = 7; const W_ = 2 * O2x + 40, H_ = 2 * O2y + 40, c = W_ / 2, d = H_ / 2, Ox = Rx + BAND, Oy = R + BAND;
-    let ice = "";
-    const crystal = (x, y, s, rot_) => { let p = ""; for (let k = 0; k < 6; k++) { const a = rot_ + k * Math.PI / 3, ex = x + Math.cos(a) * s, ey = y + Math.sin(a) * s;
-        p += `M${x.toFixed(1)} ${y.toFixed(1)}L${ex.toFixed(1)} ${ey.toFixed(1)}`;
-        const mx = x + Math.cos(a) * s * .55, my = y + Math.sin(a) * s * .55, b1 = a + .7, b2 = a - .7;
-        p += `M${mx.toFixed(1)} ${my.toFixed(1)}l${(Math.cos(b1) * s * .32).toFixed(1)} ${(Math.sin(b1) * s * .32).toFixed(1)}M${mx.toFixed(1)} ${my.toFixed(1)}l${(Math.cos(b2) * s * .32).toFixed(1)} ${(Math.sin(b2) * s * .32).toFixed(1)}` }
-      return `<path d="${p}"/>` };
-    for (let i = 0; i < 64; i++) { const t = rn() * 6.2832, inner = i % 3 === 0, ax = inner ? Rx + 2 + rn() * 7 : Ox - 3 - rn() * 9, ay = inner ? R + 2 + rn() * 7 : Oy - 3 - rn() * 9;
-      ice += crystal(c + Math.sin(t) * ax, d - Math.cos(t) * ay, 3 + rn() * (inner ? 4 : 7), rn() * 6) }
-    const base = `<svg width="${W_}" height="${H_}" viewBox="0 0 ${W_} ${H_}"><defs>
-      <radialGradient id="sd-gm-pp" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#FCFDFF"/><stop offset=".82" stop-color="#F6F9FC"/><stop offset="1" stop-color="#E9EFF6"/></radialGradient>
-      <radialGradient id="sd-gm-bd" cx="50%" cy="50%" r="50%"><stop offset="${(R / Oy).toFixed(3)}" stop-color="#C9D5E2"/><stop offset="${((R + BAND * .4) / Oy).toFixed(3)}" stop-color="#DFE7F0"/><stop offset="1" stop-color="#A9BACD"/></radialGradient>
-      <linearGradient id="sd-gm-lt" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".38"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".62" stop-color="#1E2F4C" stop-opacity="0"/><stop offset="1" stop-color="#1E2F4C" stop-opacity=".22"/></linearGradient>
-      <linearGradient id="sd-gm-hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".75"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#5B708C" stop-opacity=".25"/></linearGradient>
-      <filter id="sd-gm-sh" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#1B2A44" flood-opacity=".30"/></filter>
-      <filter id="sd-gm-in" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="5"/></filter>
-      <filter id="sd-gm-fr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.35" numOctaves="3" seed="9"/>
-        <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 8 -4.3"/></filter>
-      <mask id="sd-gm-fm" maskUnits="userSpaceOnUse" x="0" y="0" width="${W_}" height="${H_}"><g fill="none" stroke="#fff" filter="url(#sd-gm-in)">
-        <path d="${ellD(c, d, Ox - 6, Oy - 6)}" stroke-width="16"/><path d="${ellD(c, d, Rx + 5, R + 5)}" stroke-width="12"/></g></mask>
-      <clipPath id="sd-gm-pc"><path d="${ellD(c, d, Rx, R)}"/></clipPath></defs>
-      <path d="${ellD(c, d, O2x, O2y)}${ellD(c, d, Ox + 2, Oy + 2)}" fill="#FFFFFF" fill-opacity=".2" fill-rule="evenodd"/>
-      <path d="${ellD(c, d, O2x, O2y)}" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1.2"/>
-      <path d="${ellD(c, d, Ox, Oy)}" fill="url(#sd-gm-bd)" filter="url(#sd-gm-sh)"/>
-      ${facets(c, d, Rx, R)}
-      <path d="${ellD(c, d, Ox - .5, Oy - .5)}" fill="none" stroke="url(#sd-gm-hl)" stroke-width="2"/>
-      <path d="${ellD(c, d, Rx + 1.5, R + 1.5)}" fill="none" stroke="#6F84A0" stroke-opacity=".75" stroke-width="1.4"/>
-      <path d="${ellD(c, d, Rx, R)}" fill="url(#sd-gm-pp)"/>
-      <g clip-path="url(#sd-gm-pc)"><path d="${ellD(c, d, Rx + 3, R + 3)}" fill="none" stroke="#3E5677" stroke-opacity=".16" stroke-width="10" filter="url(#sd-gm-in)"/></g>
-      <rect width="${W_}" height="${H_}" filter="url(#sd-gm-fr)" mask="url(#sd-gm-fm)" opacity=".6"/>
-      <g fill="none" stroke="#FFFFFF" stroke-width=".9" stroke-linecap="round" opacity=".85">${ice}</g></svg>`;
-    const bz = `<svg width="${W_}" height="${H_}" viewBox="0 0 ${W_} ${H_}"><g fill="none">
-      <path class="sd-gm-bz" d="${ellD(c, d, Rx + BAND * .25, R + BAND * .25)}" stroke="#5D7390" stroke-opacity=".42" stroke-width="5" stroke-dasharray="1.2 9.5"/>
-      <path class="sd-gm-bz sd-gm-bz2" d="${ellD(c, d, Rx + BAND * .25, R + BAND * .25)}" stroke="#4E6585" stroke-opacity=".5" stroke-width="8" stroke-dasharray="1.6 105.3"/>
-      <path class="sd-gm-bz" d="${ellD(c, d, Rx + BAND * .9, R + BAND * .9)}" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="2.4" stroke-dasharray="0 21" stroke-linecap="round"/>
-      <path class="sd-gm-gl" d="${ellD(c, d, Rx + BAND * .48, R + BAND * .48)}" stroke="#FFFFFF" stroke-width="${(BAND * .56).toFixed(1)}" stroke-linecap="round" pathLength="1000" stroke-dasharray="70 930" filter="url(#sd-gm-glf)"/></g>
-      <defs><filter id="sd-gm-glf" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="7"/></filter></defs></svg>`;
-    return [base, bz, rimSvg(c, d)];
+  function ringArt(Rx, R, O2x, O2y) {   // рисунок ободка — ring.js (SDR.art, общий с Архивом); без него — простой круг
+    const W_ = 2 * O2x + 40, H_ = 2 * O2y + 40, c = W_ / 2, d = H_ / 2;
+    if (window.SDR && window.SDR.art) { const [b0, b1] = window.SDR.art(Rx, R, O2x, O2y, BAND); return [b0, b1, rimSvg(c, d)] }
+    const Ox = Rx + BAND, Oy = R + BAND;
+    return [`<svg width="${W_}" height="${H_}" viewBox="0 0 ${W_} ${H_}"><path d="${ellD(c, d, Ox, Oy)}" fill="#D3DDE8"/><path d="${ellD(c, d, Rx, R)}" fill="#FAFCFE"/></svg>`, `<svg width="${W_}" height="${H_}"></svg>`, rimSvg(c, d)];
   }
   /* ---------- куски упражнения ---------- */
   function ckUnits(g) {                    // { kind, U } — что делить; null — упражнение целиком
@@ -864,7 +810,7 @@
   }
   function sideMenu() {
     const R_ = document.documentElement, dock = document.querySelector(".sitebar .sb-dock"); if (!dock || !RG.on || IN_MEET) return sideOff();
-    const tabs = [...dock.querySelectorAll(".sb-tabs>.sb-tab")], tools = [...dock.querySelectorAll(":scope>.sb-mn,:scope>.sb-pad,:scope>.sb-acc")], brand = dock.querySelector(".sb-brand");
+    const tabs = [...dock.querySelectorAll(".sb-tabs>.sb-tab")], tools = [...dock.querySelectorAll(":scope>.sb-lang,:scope>.sb-mn,:scope>.sb-pad,:scope>.sb-acc")], brand = dock.querySelector(".sb-brand");
     if (tabs.length < 2) return sideOff();
     const wasOn = R_.classList.contains("sd-side"); R_.classList.add("sd-side");
     tabs.concat(tools).forEach(e => { if (!e.hasAttribute("data-gs")) e.setAttribute("data-gs", "m") });      // мерить — уже отдельными пилюлями

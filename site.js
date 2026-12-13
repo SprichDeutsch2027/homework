@@ -24,7 +24,7 @@
   const T = {
     uk: { langC: "УКР", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", meet: "Відеоурок", basket: "Кошик", notes: "Нотатки", pad: "Блокнот", mn: "Помітки на полях", train: "Тренажер", tx: "Тексти", read: "Чтиво", arch: "Архів", goethe: "Іспити", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка", drill: "💪 Потренуватися" },
     ru: { langC: "РУС", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", meet: "Видеоурок", basket: "Корзинка", notes: "Заметки", pad: "Блокнот", mn: "Пометки на полях", train: "Тренажёр", tx: "Тексты", read: "Чтиво", arch: "Архив", goethe: "Экзамены", gram: "Грамматика", hw: "Уроки", hide: "Скрыть", more: "Ещё подсказка", drill: "💪 Потренироваться" } };
-  const SEC = [["train", "words/#/"], ["arch", "archive.html"], ["goethe", "words/#/goethe"], ["gram", "words/#/gram"], ["hw", "index.html#hw"], ["meet", "meet.html"], ["basket", "basket.html"], ["notes", "notes.html"], ["stats", "stats.html"]];
+  const SEC = [["train", "words/#/"], ["arch", "archive.html"], ["goethe", "words/#/goethe"], ["hw", "index.html#hw"], ["meet", "meet.html"], ["basket", "basket.html"], ["notes", "notes.html"], ["stats", "stats.html"]];
   /* цвет раздела = цвет уровня A1…C2; значки — линии 24×24 */
   const COL = { train: "#0E9F78", tx: "#0B8FD0", read: "#B87500", arch: "#B87500", goethe: "#E8641B", gram: "#DC3F5B", hw: "#7357F6", meet: "#2F6BD8", basket: "#0F8B8D", notes: "#C2367F", stats: "#1C2238" };
   const ICO = {
@@ -230,7 +230,7 @@
       const a = h.split(/[/?]/).filter(Boolean);
       if (a[0] === "read") return { sec: "train", key: !a[1] ? "read" : a[1] === "new" ? "read-new" : a[2] === "edit" ? "read-edit" : a[2] === "words" ? "read-words" : a[2] === "sent" ? "read-sent" : "read-doc" };
       if (a[0] === "tx") return { sec: "train", key: a[2] ? "tx-text" : "tx" };   // «Тексты» скрыты из шапки (3.12): ссылка «Текст к теме» — из Тренажёра
-      if (a[0] === "gram") return { sec: "gram", key: a[1] ? null : "gram" };
+      if (a[0] === "gram") return { sec: "arch", key: a[1] ? null : "gram" };      // 13.12: темы «Грамматики» — часть Архива
       if (a[0] === "goethe") return { sec: "goethe", key: "goethe" };
       if (a[0] === "t" || a[0] === "review") return { sec: "train", key: null };          // в уроке свои персонажи
       if (a[0] === "own") return { sec: "train", key: a[1] === "pick" ? "pick" : "own" };
@@ -263,7 +263,7 @@
       "read-edit": ["Редактор: натисни рівень (A1, A2…) — одразу заміню важкі слова простішими, з артиклями й закінченнями.", "Помаранчеві — можна замінити вручну, ⚠ — важке речення: розбити або зробити активним."],
       "read-words": ["Усі слова тексту за рівнями. ↓ — простіший синонім, ↑ — складніший.", "«✓ Знаю» — і слово більше не підсвічується."],
       "read-sent": ["По одному реченню: оригінал, простіше, дослівно, вирази.", "Стрілками ◀ ▶ — далі; «Нові слова → у тренажер» — все нове з речення."],
-      arch: ["Я Ірина. Тут архів вправ з уроків: обери тему слів — і граматику з того самого уроку.", "Можна й навпаки: обери тему граматики — зберу вправи з усіх уроків. Кожну вправу — «Перевірити»."],
+      arch: ["Я Ірина. Тут архів вправ з уроків: обери тему слів — і граматику з того самого уроку.", "Можна й навпаки: обери тему граматики — зберу вправи з усіх уроків. Кожну вправу — «Перевірити».", "Уся граматика тепер тут: у режимі 🧩 — пояснення героїв, тренування, іспити рівнів і таблиці правил. Сторінки гортай стрілками на ободку."],
       goethe: ["Я Ігор. Тут підготовка до іспитів: Goethe, DTZ, MSA, RSA, ЕПД — відкривай свій урок."],
       tx: ["Я Роза. Тут короткі тексти до тем: діалог і розповідь — читати легко навіть з нуля.", "Обери тему: спершу текст, потім розбір, питання й тести. Слова з тексту можна одразу вчити в тренажері."],
       "tx-text": ["Торкнись будь-якого слова — хтось із нас пояснить переклад і форму. 🌐 — переклад речення, ▶ — прочитаю вголос.", "Двічі торкнись слова — і воно ляже в кошик унизу.", "Унизу — 🎭 розбір слів і граматики, потім ❓ питання, 🔤 слова і 📐 граматика."],
@@ -286,7 +286,7 @@
       "read-edit": ["Редактор: нажми уровень (A1, A2…) — сразу заменю трудные слова попроще, с артиклями и окончаниями.", "Оранжевые — можно заменить вручную, ⚠ — трудная фраза: разбить или сделать активной."],
       "read-words": ["Все слова текста по уровням. ↓ — синоним попроще, ↑ — посложнее.", "«✓ Знаю» — и слово больше не подсвечивается."],
       "read-sent": ["По одному предложению: оригинал, проще, дословно, выражения.", "Стрелками ◀ ▶ — дальше; «Новые слова → в тренажёр» — всё новое из предложения."],
-      arch: ["Я Ирина. Здесь архив упражнений из уроков: выбери тему слов — и грамматику из того же урока.", "Можно и наоборот: выбери тему грамматики — соберу упражнения из всех уроков. Каждое упражнение — «Проверить»."],
+      arch: ["Я Ирина. Здесь архив упражнений из уроков: выбери тему слов — и грамматику из того же урока.", "Можно и наоборот: выбери тему грамматики — соберу упражнения из всех уроков. Каждое упражнение — «Проверить».", "Вся грамматика теперь здесь: в режиме 🧩 — объяснения героев, тренировки, экзамены уровней и таблицы правил. Страницы листай стрелками на ободке."],
       goethe: ["Я Игорь. Здесь подготовка к экзаменам: Goethe, DTZ, MSA, RSA, ЕПД — открывай свой урок."],
       tx: ["Я Роза. Здесь короткие тексты к темам: диалог и рассказ — читать легко даже с нуля.", "Выбери тему: сначала текст, потом разбор, вопросы и тесты. Слова из текста можно сразу учить в тренажёре."],
       "tx-text": ["Тапни любое слово — кто-то из нас объяснит перевод и форму. 🌐 — перевод фразы, ▶ — прочитаю вслух.", "Дважды тапни слово — и оно ляжет в корзинку внизу.", "Внизу — 🎭 разбор слов и грамматики, потом ❓ вопросы, 🔤 слова и 📐 грамматика."],
@@ -2131,15 +2131,20 @@
     if (where().key !== "arch") return;
     const root = document.getElementById("arx"); if (!root) return;
     root.innerHTML = `<p class="arx-wait">${ART[lang()].load}</p>`;
-    const [I, R0] = await Promise.all([jfetch("archive/index.json"), jfetch("archive/rules.json")]);
+    const [I, R0, GT] = await Promise.all([jfetch("archive/index.json"), jfetch("archive/rules.json"), jfetch("archive/gram.json")]);
     if (!I || !I.L) { root.innerHTML = `<p class="arx-wait">${ART[lang()].fail}</p>`; return }
     const R = R0 && R0.L ? R0 : { L: [], G: {} };                       // 📌 таблицы правил уроков (tools/archive_build.py → archive/rules.json)
     const tls = [...new Set(I.L.map(l => l.tl).concat(R.L.map(l => l.tl)))], m0 = LS("sd_ar_m");
-    AR = { I, R, tls, tl: tls.includes(LS("sd_ar_tl")) ? LS("sd_ar_tl") : tls[0], lv: LS("sd_ar_lv") || "", m: ["gr", "rl"].includes(m0) ? m0 : "th", sel: null, k: "lex", n: 8, X: {}, C: {}, req: 0, q: "" };
+    AR = { I, R, tls, tl: tls.includes(LS("sd_ar_tl")) ? LS("sd_ar_tl") : tls[0], lv: LS("sd_ar_lv") || "", m: ["gr", "rl"].includes(m0) ? m0 : "th", sel: null, k: "lex", n: 8, X: {}, C: {}, req: 0, q: "", GT: GT || {}, pg: 0 };
+    const U = new URLSearchParams(location.search), X = U.get("x");
+    if (tls.includes(U.get("tl"))) AR.tl = U.get("tl"); if (U.has("lv")) AR.lv = U.get("lv") || "";
     LX = { C: { tl: AR.tl, ex: {}, G: {} }, slug: "arch", st: jparse(LS("sd_lx_arch"), {}) || {}, arch: true, hw: "", hwUrl: "" };
+    if (X) return arSet(X, +U.get("o") || 0);
+    try { const ss = JSON.parse(sessionStorage.getItem("sd_ar_sel") || "null"); if (ss && ss.tl === AR.tl) { AR.sel = ss.sel || null; AR.pg = ss.pg || 0; if (ss.m) AR.m = ss.m } } catch (e) { }
     root.onclick = arClick;
     root.oninput = ev => { if (!ev.target.classList.contains("arx-find")) return; AR.q = ev.target.value; arGrid() };
-    arDraw();
+    const go = () => { arShow(); addEventListener("resize", () => { clearTimeout(arShow._t); arShow._t = setTimeout(arShow, 120) }) };
+    if (window.SDR) go(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=1"; r.onload = r.onerror = go; document.body.appendChild(r) }
   }
   function arLessons() { return AR.I.L.filter(l => l.tl === AR.tl && (!AR.lv || arLv(l) === AR.lv)) }
   /* ---- 📌 Таблицы правил (12.12, просьба преподавателя): памятки-таблицы «📌 Правило урока» всех навыков (div.rule, table.rt) — по теме грамматики.
@@ -2158,7 +2163,7 @@
   function arGrid() {                                                     // сетка тем «🧩 По грамматике» / «📌 Таблицы правил» с поиском
     const box = document.getElementById("arxg"); if (!box) return;
     const t = ART[lang()], l = lang(), G = arG(), Ls = arLessons(), q = arNorm(AR.q).trim(), cnt = {}, tb = {}, caps = {};
-    if (AR.m === "gr") Ls.forEach(x => x.x.forEach(e => { if (e[1] === "gram") e[3].forEach(g => cnt[g] = (cnt[g] || 0) + 1) }));
+    if (AR.m === "gr") { Ls.forEach(x => x.x.forEach(e => { if (e[1] === "gram") e[3].forEach(g => cnt[g] = (cnt[g] || 0) + 1) })); arGTopics().forEach(o => { if (!(o.id in cnt)) cnt[o.id] = 0; if (!G[o.id]) G[o.id] = { ru: o.name, uk: o.name, t: o.t, lv: o.lv } }) }
     arRules().forEach(([, r]) => (r.g.length ? r.g : ["_"]).forEach(g => { tb[g] = (tb[g] || 0) + r.n; (caps[g] = caps[g] || []).push(...r.c) }));
     const src = AR.m === "gr" ? cnt : tb;
     const hit = g => !q || (g === "_" ? arNorm(t.other) : arNorm([G[g][l], G[g].t, g].join(" "))).includes(q) || (caps[g] || []).some(c => arNorm(c).includes(q));
@@ -2194,7 +2199,9 @@
       return `<div class="arx-sel"><button type="button" class="arx-back">${t.back}</button><h2>📌 ${g === "_" ? t.other : `${escH((GG[g] || {})[l] || g)} <small lang="${AR.tl}">${escH((GG[g] || {}).t || "")}</small>`}</h2>` +
         (nx ? `<div class="arx-row"><button type="button" class="arx-c" data-g="${g}">${t.exs(nx)}</button></div>` : "") + `</div>`;
     }
-    if (AR.sel.g) return `<div class="arx-sel"><button type="button" class="arx-back">${t.back}</button><h2>🧩 ${escH((G[AR.sel.g] || {})[l] || AR.sel.g)} <small lang="${AR.tl}">${escH((G[AR.sel.g] || {}).t || "")}</small></h2></div>`;
+    if (AR.sel.g) { const o = arGTopics(true).find(x => x.id === AR.sel.g) || { name: AR.sel.g, t: "" }, k = ARK[lang()];
+      return `<div class="arx-sel"><button type="button" class="arx-back">${t.back}</button><h2>🧩 ${escH(o.name)} <small lang="${AR.tl}">${escH(o.t || "")}</small></h2>` +
+        (o.hero || o.d ? `<div class="arx-row">${o.hero ? `<a class="arx-c" href="words/#/gram/${encodeURIComponent(o.id)}">${k.hero}</a>` : ""}${o.d ? `<a class="arx-c" href="words/#/gram/${encodeURIComponent(o.id)}/test">${k.drill}</a>` : ""}</div>` : "") + `</div>` }
     const xs = Ls.filter(x => x.th === AR.sel.th), nl = xs.reduce((a, x) => a + x.x.filter(e => e[1] === "lex").length, 0), gc = {};
     xs.forEach(x => x.x.forEach(e => { if (e[1] === "gram") (e[3].length ? e[3] : ["_"]).forEach(g => gc[g] = (gc[g] || 0) + 1) }));
     const ng = xs.reduce((a, x) => a + x.x.filter(e => e[1] === "gram").length, 0), ws = [...new Set(xs.flatMap(x => x.w))].slice(0, 24);
@@ -2262,7 +2269,226 @@
     else if (b.classList.contains("arx-back")) AR.sel = null;
     else if (b.classList.contains("arx-more")) { AR.n += 8; return arList() }
     else return;
-    arDraw(); if (d.th || d.g || d.rg) scrollTo({ top: 0, behavior: "smooth" });
+    arKeep(); arDraw(); if (d.th || d.g || d.rg) scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* ===== 📦 Архив в круге (13.12, этап 2 единого вида). Раздел «Грамматика» влит в Архив: в режиме «🧩 Грамматика» — все темы
+     (объяснение героев 📘, тренировка 💪, упражнения из уроков, 📌 таблицы), экзамены уровней и сравнения тем.
+     Большой экран: внутри круга — только карточки страницами без прокрутки; режимы, язык, уровень, поиск, «назад», листание — на ободке.
+     Карточка → выбор внутри круга → подборка (archive.html?x=…): упражнения страницей урока, её ведёт play.js (круг, сцена, 🎤, ключи).
+     Небольшой экран — прежний список (arDraw). Рисунок ободка — ring.js (SDR.art), тот же, что у уроков. ===== */
+  const ARK = {
+    uk: { arch: "Архів", th: "Теми слів", gr: "Граматика", rl: "Таблиці правил", search: "Пошук", back: "Назад", info: "Що тут", prev: "Попередня сторінка", next: "Наступна сторінка",
+          lang: "Мова", hero: "📘 Пояснення героїв", drill: "💪 Тренування", exl: "🧩 Вправи з уроків", tbl: "📌 Таблиці правила", exam: l => `🎓 Іспит рівня ${l}`, vs: "Порівняння тем",
+          lexw: "🔤 Слова теми", gall: "🧩 Уся граматика уроків", setT: "Підбірка", more: "Наступні вправи", tasks: n => `${n} завд.`, glead: "Теми граматики: пояснення героїв, тренування, вправи з уроків і таблиці правил. Обери тему або знайди її пошуком.",
+          setLead: (n, m) => `📦 Підбірка з Архіву: ${n} ${n === 1 ? "вправа" : n < 5 ? "вправи" : "вправ"} з ${m} ${m === 1 ? "уроку" : "уроків"}.`, words: "Слова" },
+    ru: { arch: "Архив", th: "Темы слов", gr: "Грамматика", rl: "Таблицы правил", search: "Поиск", back: "Назад", info: "Что здесь", prev: "Предыдущая страница", next: "Следующая страница",
+          lang: "Язык", hero: "📘 Объяснение героев", drill: "💪 Тренировка", exl: "🧩 Упражнения из уроков", tbl: "📌 Таблицы правила", exam: l => `🎓 Экзамен уровня ${l}`, vs: "Сравнение тем",
+          lexw: "🔤 Слова темы", gall: "🧩 Вся грамматика уроков", setT: "Подборка", more: "Следующие упражнения", tasks: n => `${n} зад.`, glead: "Темы грамматики: объяснение героев, тренировка, упражнения из уроков и таблицы правил. Выбери тему или найди её поиском.",
+          setLead: (n, m) => `📦 Подборка из Архива: ${n} ${n === 1 ? "упражнение" : n < 5 ? "упражнения" : "упражнений"} из ${m} ${m === 1 ? "урока" : "уроков"}.`, words: "Слова" } };
+  const escA = s => escH(s).replace(/"/g, "&quot;");
+  const arKeep = () => { try { sessionStorage.setItem("sd_ar_sel", JSON.stringify({ tl: AR.tl, sel: AR.sel, pg: AR.pg, m: AR.m })) } catch (e) { } };
+  /* темы грамматики: из уроков архива и из «Грамматики» (archive/gram.json); all — без фильтра уровня */
+  function arGTopics(all) {
+    const l = lang(), G = arG(), GT = (AR.GT && AR.GT[AR.tl]) || [], Ls = arLessons(), cnt = {}, tb = {}, by = {};
+    Ls.forEach(x => x.x.forEach(e => { if (e[1] === "gram") e[3].forEach(g => cnt[g] = (cnt[g] || 0) + 1) }));
+    arRules().forEach(([, r]) => r.g.forEach(g => tb[g] = (tb[g] || 0) + r.n));
+    GT.forEach(t => by[t.id] = t);
+    const ids = [...new Set(Object.keys(G).concat(GT.filter(t => !t.vs).map(t => t.id)))];
+    return ids.map(id => { const a = G[id] || {}, b = by[id] || {}; return { id, name: a[l] || b[l] || a.t || b.t || id, t: a.t || b.t || "", lv: a.lv || b.lv || "", ex: cnt[id] || 0, tb: tb[id] || 0, hero: !!by[id], d: b.d || 0 } })
+      .filter(o => all || !AR.lv || o.lv === AR.lv || o.ex || o.tb);
+  }
+  const arLvSort = (a, b) => AR_LV.indexOf(a.lv) - AR_LV.indexOf(b.lv) || String(a.name).localeCompare(String(b.name));
+  /* карточки текущего вида: {a: th | g | x | href, v, ttl, sub, chip, tl (заголовок на языке курса)} */
+  function arItems() {
+    const t = ART[lang()], k = ARK[lang()], l = lang(), q = arNorm(AR.q).trim(), G = arG(), Ls = arLessons();
+    const hit = (...xs) => !q || xs.some(x => arNorm(x).includes(q));
+    if (AR.sel) return arSelItems();
+    if (AR.m === "th") {
+      const by = {}; Ls.forEach(x => (by[x.th] = by[x.th] || []).push(x));
+      return Object.keys(by).sort((a, b) => AR_LV.indexOf(arLv(by[a][0])) - AR_LV.indexOf(arLv(by[b][0])) || a.localeCompare(b, "de")).map(th => {
+        const xs = by[th], nl = xs.reduce((a, x) => a + x.x.filter(e => e[1] === "lex").length, 0),
+          gs = [...new Set(xs.flatMap(x => x.kg.concat(x.x.filter(e => e[1] === "gram").flatMap(e => e[3]))))].filter(g => G[g]);
+        return { a: "th", v: th, ttl: th, tl: 1, sub: [arLv(xs[0]) || t.nolev, t.lsn(xs.length), t.ex(nl)].join(" · "), chip: gs.length ? "🧩 " + gs.slice(0, 2).map(g => G[g][l] || G[g].t).join(" · ") : "",
+          q: [th, ...xs.flatMap(x => x.w), ...gs.map(g => [G[g][l], G[g].t].join(" "))] } }).filter(o => hit(...o.q));
+    }
+    if (AR.m === "gr") {
+      const out = arGTopics().filter(o => hit(o.name, o.t, o.id)).sort(arLvSort).map(o => ({ a: "g", v: o.id, ttl: o.name, sub: [o.lv, o.t].filter(Boolean).join(" · "),
+        chip: [o.hero ? "📘" : "", o.d ? "💪" : "", o.ex ? t.ex(o.ex) : "", o.tb ? t.tb(o.tb) : ""].filter(Boolean).join(" · ") }));
+      const GT = (AR.GT && AR.GT[AR.tl]) || [];
+      [...new Set(GT.filter(x => !x.vs && x.d).map(x => x.lv))].filter(v => (!AR.lv || v === AR.lv) && GT.filter(x => !x.vs && x.d && x.lv === v).length > 2 && hit(k.exam(v)))
+        .forEach(v => out.push({ a: "href", v: "words/#/gram/exam-" + v, ttl: k.exam(v), sub: k.tasks(GT.filter(x => !x.vs && x.lv === v).reduce((a, x) => a + x.d, 0)) }));
+      GT.filter(x => x.vs && (!AR.lv || x.lv === AR.lv) && hit(x[l], x.t, k.vs)).forEach(x => out.push({ a: "href", v: "words/#/gram/" + x.id, ttl: "⚖️ " + (x[l] || x.t), sub: [x.lv, k.vs].join(" · "), chip: x.t }));
+      return out;
+    }
+    const tb = {}, caps = {}; arRules().forEach(([, r]) => (r.g.length ? r.g : ["_"]).forEach(g => { tb[g] = (tb[g] || 0) + r.n; (caps[g] = caps[g] || []).push(...r.c) }));
+    return Object.keys(tb).filter(g => g === "_" || G[g]).map(g => g === "_" ? { a: "x", v: "rg~_", ttl: "📌 " + t.other, sub: t.tb(tb._), chip: [...new Set(caps._)].slice(0, 2).join(" · "), lv: "Z" }
+      : { a: "x", v: "rg~" + g, ttl: G[g][l] || G[g].t, sub: [G[g].lv, t.tb(tb[g])].filter(Boolean).join(" · "), chip: [...new Set(caps[g])].slice(0, 2).join(" · "), lv: G[g].lv, name: G[g][l] || G[g].t })
+      .filter(o => hit(o.ttl, o.chip, ...(caps[o.v.slice(3)] || []))).sort((a, b) => (a.lv === "Z") - (b.lv === "Z") || arLvSort(a, b));
+  }
+  function arSelItems() {
+    const t = ART[lang()], k = ARK[lang()], l = lang(), G = arG(), Ls = arLessons(), out = [];
+    if (AR.sel.th) {
+      const th = AR.sel.th, xs = Ls.filter(x => x.th === th), gc = {};
+      const nl = xs.reduce((a, x) => a + x.x.filter(e => e[1] === "lex").length, 0), ng = xs.reduce((a, x) => a + x.x.filter(e => e[1] === "gram").length, 0);
+      xs.forEach(x => x.x.forEach(e => { if (e[1] === "gram") e[3].forEach(g => gc[g] = (gc[g] || 0) + 1) }));
+      const nr = arRules(L2 => L2.th === th).reduce((a, [, r]) => a + r.n, 0);
+      if (nl) out.push({ a: "x", v: `th~${th}~lex`, ttl: k.lexw, sub: t.ex(nl), chip: [...new Set(xs.flatMap(x => x.w))].slice(0, 4).join(" · "), tlc: 1 });
+      Object.keys(gc).filter(g => G[g]).forEach(g => out.push({ a: "x", v: `th~${th}~g:${g}`, ttl: "🧩 " + (G[g][l] || G[g].t), sub: t.ex(gc[g]), chip: G[g].t, tlc: 1 }));
+      if (ng && Object.keys(gc).length !== 1) out.push({ a: "x", v: `th~${th}~gall`, ttl: k.gall, sub: t.ex(ng) });
+      if (nr) out.push({ a: "x", v: `th~${th}~rl`, ttl: k.tbl, sub: t.tb(nr) });
+    } else if (AR.sel.g) {
+      const o = arGTopics(true).find(x => x.id === AR.sel.g); if (!o) return out; const id = encodeURIComponent(o.id);
+      if (o.hero) out.push({ a: "href", v: `words/#/gram/${id}`, ttl: k.hero, sub: o.t, tlc: 1 });
+      if (o.d) out.push({ a: "href", v: `words/#/gram/${id}/test`, ttl: k.drill, sub: k.tasks(o.d) });
+      if (o.ex) out.push({ a: "x", v: `g~${o.id}`, ttl: k.exl, sub: t.ex(o.ex) });
+      if (o.tb) out.push({ a: "x", v: `rg~${o.id}`, ttl: k.tbl, sub: t.tb(o.tb) });
+    }
+    return out;
+  }
+  const arSelName = () => { if (!AR.sel) return ""; if (AR.sel.th) return AR.sel.th; const o = arGTopics(true).find(x => x.id === AR.sel.g); return o ? o.name : AR.sel.g };
+  const arRingOk = () => !EMBED && innerWidth >= 960 && innerHeight >= 560;
+  let ARR = null;
+  function arRingOff() { if (!ARR) return; ARR.el.remove(); ARR = null; document.documentElement.classList.remove("ar-ring") }
+  function arShow() { if (!AR || new URLSearchParams(location.search).get("x")) return; if (arRingOk()) arRingDraw(0); else { arRingOff(); arDraw() } }
+  function arGeo() {
+    const W = innerWidth, H = innerHeight, band = window.SDR ? window.SDR.bandFor(H) : 72, Oy = Math.floor(H / 2) - 1, R = Oy - band, cx = Math.round(W / 2), cy = Math.round(H / 2);
+    const sl = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sd-sl")) || 210;
+    const q = Math.max(1, Math.min(1.25, (W / 2 - sl - 16 - band) / R)), Rx = Math.round(R * q), Ox = Rx + band, O2x = Ox + Math.round(Math.max(150, Math.min(240, W / 2 - Ox - 20))), O2y = Oy + 200;
+    return { W, H, band, R, Rx, cx, cy, Oy, Ox, O2x, O2y };
+  }
+  const arOn = (g, deg, k) => { const a = deg / 57.2958, kk = k == null ? .5 : k; return [g.cx + Math.sin(a) * (g.Rx + g.band * kk), g.cy - Math.cos(a) * (g.R + g.band * kk)] };
+  function arSlots(g, m) {                  // места карточек на странице: ряды по хорде круга, ряды от середины; m — сколько карточек
+    const s = Math.max(.86, Math.min(1.22, g.R / 360)), CW = Math.round(236 * s), CH = Math.round(94 * s), GX = Math.round(14 * s), GY = Math.round(14 * s), A = g.Rx - 26, B = g.R - 26;
+    const nR = Math.max(1, Math.floor((2 * B + GY) / (CH + GY))), tot = nR * (CH + GY) - GY, y0 = g.cy - tot / 2, rows = [];
+    for (let i = 0; i < nR; i++) { const top = y0 + i * (CH + GY), far = Math.max(Math.abs(top - g.cy), Math.abs(top + CH - g.cy)), ch = far >= B ? 0 : 2 * A * Math.sqrt(1 - (far / B) ** 2);
+      rows.push({ i, top, n: Math.min(4, Math.max(0, Math.floor((ch + GX) / (CW + GX)))) }) }
+    const per = rows.reduce((a, r) => a + r.n, 0);
+    if (m != null && m < per) {             // мало карточек — ближние к середине ряды, блок по центру
+      const pick = [], by = rows.filter(r => r.n).sort((a, b) => Math.abs(a.top + CH / 2 - g.cy) - Math.abs(b.top + CH / 2 - g.cy)); let cap = 0;
+      for (const r of by) { if (cap >= m) break; pick.push(r); cap += r.n }
+      pick.sort((a, b) => a.top - b.top); const sh = g.cy - (pick[0].top + pick[pick.length - 1].top + CH) / 2; pick.forEach(r => r.top += sh);
+      return { rows: pick, CW, CH, GX, per, s };
+    }
+    return { rows: rows.filter(r => r.n), CW, CH, GX, per, s };
+  }
+  function arRingDraw(dir) {
+    const g = arGeo(), t = ART[lang()], k = ARK[lang()], R_ = document.documentElement;
+    if (!ARR) {
+      const el = document.createElement("div"); el.className = "arr"; el.innerHTML = `<div class="arr-art"><div class="sd-gm-o1"></div><div class="sd-gm-o2"></div><svg class="arr-lab"></svg></div><div class="arr-in" role="list"></div><div class="arr-rim"></div><div class="arr-pop" hidden></div>`;
+      document.body.appendChild(el); ARR = { el, key: "", rot: 0 }; R_.classList.add("ar-ring");
+      el.addEventListener("click", arRingClick); el.querySelector(".arr-in").addEventListener("wheel", e => { if (Math.abs(e.deltaY) < 8 || Date.now() - (ARR.wt || 0) < 450) return; ARR.wt = Date.now(); arPage(e.deltaY > 0 ? 1 : -1) }, { passive: true });
+      document.addEventListener("keydown", arKey);
+    }
+    const el = ARR.el, art = el.querySelector(".arr-art"), key = [g.W, g.H, g.Rx, g.R].join("|");
+    if (ARR.key !== key) { ARR.key = key;
+      if (window.SDR) { const [b0, b1] = window.SDR.art(g.Rx, g.R, g.O2x, g.O2y, g.band); art.children[0].innerHTML = b0; art.children[1].innerHTML = b1 }
+      Object.assign(art.style, { left: g.cx - g.O2x - 20 + "px", top: g.cy - g.O2y - 20 + "px", width: 2 * g.O2x + 40 + "px", height: 2 * g.O2y + 40 + "px" }) }
+    /* надпись на ободке: Архив · режим / выбранное */
+    const W_ = 2 * g.O2x + 40, H_ = 2 * g.O2y + 40, c = W_ / 2, d = H_ / 2, ax = g.Rx + g.band / 2 + 5, ay = g.R + g.band / 2 + 5, P = a => [(c + Math.sin(a / 57.2958) * ax).toFixed(1), (d - Math.cos(a / 57.2958) * ay).toFixed(1)];
+    const [x0, y0] = P(-38), [x1, y1] = P(38), lab = el.querySelector(".arr-lab"); lab.setAttribute("width", W_); lab.setAttribute("height", H_); lab.setAttribute("viewBox", `0 0 ${W_} ${H_}`);
+    const ttl = [k.arch, AR.sel ? arSelName() : k[AR.m]].join(" · ");
+    lab.innerHTML = `<path id="arr-lp" d="M${x0} ${y0}A${ax.toFixed(1)} ${ay.toFixed(1)} 0 0 1 ${x1} ${y1}" fill="none"/><text class="sd-gm-rtx"><textPath href="#arr-lp" startOffset="50%" text-anchor="middle">${escH(ttl.length > 44 ? ttl.slice(0, 43) + "…" : ttl)}</textPath></text>`;
+    lab.style.visibility = ARR.find ? "hidden" : "";
+    /* карточки */
+    const items = arItems(), S0 = arSlots(g), per = Math.max(1, S0.per), np = Math.max(1, Math.ceil(items.length / per)); AR.pg = Math.max(0, Math.min(np - 1, AR.pg || 0));
+    const show = items.slice(AR.pg * per, AR.pg * per + per), S = arSlots(g, show.length), box = el.querySelector(".arr-in");
+    let h = "", j = 0;
+    S.rows.forEach(r => { const n = Math.min(r.n, show.length - j); if (n <= 0) return; const w = n * S.CW + (n - 1) * S.GX, x0_ = g.cx - w / 2;
+      for (let q = 0; q < n; q++, j++) { const it = show[j], i = AR.pg * per + j;
+        h += `<button type="button" class="arr-card" role="listitem" data-i="${i}" style="left:${Math.round(x0_ + q * (S.CW + S.GX))}px;top:${Math.round(r.top)}px;width:${S.CW}px;height:${S.CH}px;--arz:${S.s.toFixed(3)};--ard:${(j * .035).toFixed(3)}s">` +
+          `<b${it.tl ? ` lang="${AR.tl}"` : ""}>${escH(it.ttl)}</b><small>${escH(it.sub || "")}</small>${it.chip ? `<span${it.tlc ? ` lang="${AR.tl}"` : ""}>${escH(it.chip)}</span>` : ""}</button>` } });
+    if (!items.length) h = `<p class="arr-none" style="left:${g.cx - 180}px;top:${g.cy - 30}px">${escH(AR.q ? t.nofind : AR.m === "rl" ? t.rnone : t.none)}</p>`;
+    box.className = "arr-in" + (dir ? " arr-go" + (dir > 0 ? "n" : "p") : ""); box.innerHTML = h; ARR.items = items;
+    /* ободок: режимы и язык — слева, уровни — справа, поиск и «что здесь» — сверху справа, назад — сверху слева, листание — внизу */
+    const lvs = AR_LV.filter(v => AR.I.L.concat(AR.R.L).some(x => x.tl === AR.tl && arLv(x) === v) || (AR.m === "gr" && ((AR.GT || {})[AR.tl] || []).some(x => x.lv === v)));
+    const B = [];
+    [["th", "🔤"], ["gr", "🧩"], ["rl", "📌"]].forEach(([m, ico], i) => B.push({ deg: -64 - i * 11, ico, t: k[m], on: AR.m === m && !AR.sel, d: `data-m="${m}"` }));
+    if (AR.tls.length > 1) B.push({ deg: -64 - 3 * 11 - 4, ico: AR.tl === "en" ? "🇬🇧" : "🇩🇪", t: k.lang + ": " + (t[AR.tl === "en" ? "de" : "en"] || ""), d: `data-tl="${AR.tl === "en" ? "de" : "en"}"` });
+    if (AR.sel) B.push({ deg: -44, ico: "←", t: k.back, d: `data-back="1"` });
+    B.push({ deg: 44, ico: "ℹ️", t: k.info, d: `data-info="1"` }, { deg: 54, ico: "🔍", t: k.search, on: !!AR.q, d: `data-find="1"` });
+    [""].concat(lvs).forEach((v, i) => B.push({ deg: 66 + i * 10, ico: v || t.all, t: v || t.all, on: (AR.lv || "") === v, d: `data-lv="${v}"`, wide: 1 }));
+    if (np > 1) B.push({ deg: -158, ico: "‹", t: k.prev, d: `data-pg="-1"`, dis: AR.pg === 0 }, { deg: 180, ico: `${AR.pg + 1} / ${np}`, t: "", d: "", lab: 1, wide: 1 }, { deg: 158, ico: "›", t: k.next, d: `data-pg="1"`, dis: AR.pg >= np - 1 });
+    el.querySelector(".arr-rim").innerHTML = B.map(b => { const [x, y] = arOn(g, b.deg); return b.lab ? `<span class="arr-rb arr-pgl" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px">${escH(b.ico)}</span>`
+      : `<button type="button" class="arr-rb${b.wide ? " wide" : ""}${b.on ? " on" : ""}" ${b.d} title="${escA(b.t)}" aria-label="${escA(b.t)}"${b.dis ? " disabled" : ""} style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px">${escH(b.ico)}</button>` }).join("") +
+      (ARR.find ? (() => { const [x, y] = arOn(g, 0); return `<input type="search" class="arr-find" placeholder="${escA(t.find)}" value="${escA(AR.q)}" autocomplete="off" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${Math.round(Math.min(420, g.Rx * .9))}px">` })() : "");
+    if (ARR.find) { const f = el.querySelector(".arr-find"); if (f && document.activeElement !== f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length) }
+      f.oninput = () => { AR.q = f.value; AR.pg = 0; clearTimeout(ARR.ft); ARR.ft = setTimeout(() => arRingDraw(0), 160) } }
+    if (dir) { ARR.rot += dir * 9; art.children[1].style.setProperty("--bzo", ARR.rot * 4 + "px"); const gl = art.querySelector(".sd-gm-gl"); if (gl) { gl.classList.remove("go"); void gl.getBoundingClientRect(); gl.classList.add("go") } }
+    arKeep();
+  }
+  function arPage(d) { if (!ARR) return; const per = Math.max(1, arSlots(arGeo()).per), np = Math.max(1, Math.ceil((ARR.items || []).length / per)), p = Math.max(0, Math.min(np - 1, AR.pg + d)); if (p === AR.pg) return; AR.pg = p; arRingDraw(d) }
+  function arKey(e) { if (!ARR || e.target.closest && e.target.closest("input,textarea,[contenteditable]")) { if (e.key === "Escape" && ARR && ARR.find) { ARR.find = false; arRingDraw(0) } return }
+    if (e.key === "ArrowRight" || e.key === "PageDown") arPage(1); else if (e.key === "ArrowLeft" || e.key === "PageUp") arPage(-1); else if (e.key === "Escape" && AR.sel) { AR.sel = null; AR.pg = 0; arRingDraw(-1) } }
+  function arGo(x) { arKeep(); location.href = `archive.html?x=${encodeURIComponent(x)}&tl=${AR.tl}${AR.lv ? "&lv=" + encodeURIComponent(AR.lv) : ""}` }
+  function arRingClick(e) {
+    const pop = ARR.el.querySelector(".arr-pop");
+    if (e.target.closest(".arr-pop")) { if (e.target.closest(".arr-popx")) pop.hidden = true; return }
+    const c = e.target.closest(".arr-card");
+    if (c) { const it = ARR.items[+c.dataset.i]; if (!it) return; pop.hidden = true;
+      if (it.a === "th") { AR.sel = { th: it.v }; AR.pg = 0; return arRingDraw(1) }
+      if (it.a === "g") { AR.sel = { g: it.v }; AR.pg = 0; return arRingDraw(1) }
+      if (it.a === "x") return arGo(it.v);
+      if (it.a === "href") { arKeep(); location.href = it.v } return }
+    const b = e.target.closest(".arr-rb"); if (!b || b.disabled) return; const d = b.dataset;
+    if (d.info) { if (!pop.hidden) { pop.hidden = true; return } const t = ART[lang()], k = ARK[lang()];
+      let html = `<p>${escH(AR.m === "rl" ? t.rlead : AR.m === "gr" ? k.glead : t.lead)}</p>`;
+      if (AR.sel && AR.sel.th) { const ws = [...new Set(arLessons().filter(x => x.th === AR.sel.th).flatMap(x => x.w))].slice(0, 30); if (ws.length) html = `<p><b>${escH(t.wl)}:</b> <span lang="${AR.tl}">${ws.map(escH).join(" · ")}</span></p>` }
+      pop.innerHTML = `<button type="button" class="arr-popx" aria-label="✕">✕</button>${html}`; pop.hidden = false;
+      const r = b.getBoundingClientRect(); pop.style.left = Math.min(innerWidth - 330, r.right + 12) + "px"; pop.style.top = Math.max(10, r.top - 10) + "px"; return }
+    pop.hidden = true;
+    if (d.m) { AR.m = d.m; LS("sd_ar_m", d.m); AR.sel = null; AR.pg = 0; AR.q = ""; ARR.find = false }
+    else if (d.tl) { AR.tl = d.tl; LS("sd_ar_tl", d.tl); AR.lv = ""; LS("sd_ar_lv", ""); AR.sel = null; AR.pg = 0; LX.C.tl = AR.tl }
+    else if (d.lv !== undefined) { AR.lv = d.lv; LS("sd_ar_lv", d.lv); AR.pg = 0; if (AR.sel && AR.sel.th && !arLessons().some(x => x.th === AR.sel.th)) AR.sel = null }
+    else if (d.back) { AR.sel = null; AR.pg = 0; return arRingDraw(-1) }
+    else if (d.find) { ARR.find = !ARR.find; if (!ARR.find && AR.q) { AR.q = ""; AR.pg = 0 } }
+    else if (d.pg) return arPage(+d.pg);
+    else return;
+    arRingDraw(0);
+  }
+  /* ---- подборка: упражнения выбранного — страницей урока (play.js) ---- */
+  async function arSet(x, o) {
+    const t = ART[lang()], k = ARK[lang()], l = lang(), G = arG(), Ls = arLessons(), page = document.querySelector(".page.arx"), [ty, a1, a2] = x.split("~");
+    let P = [], RP = [], title = "";
+    if (ty === "th") { const xs = Ls.filter(L => L.th === a1); title = a1;
+      if (a2 === "rl") RP = arRules(L2 => L2.th === a1);
+      else xs.forEach(L => L.x.forEach(e => { if (a2 === "lex" ? e[1] === "lex" : a2 === "gall" ? e[1] === "gram" : e[1] === "gram" && e[3].includes(String(a2 || "").slice(2))) P.push([L, e]) }));
+      title += " · " + (a2 === "lex" ? k.words : a2 === "rl" ? k.tbl.replace(/^📌\s*/, "") : a2 === "gall" ? k.gr : ((G[String(a2).slice(2)] || {})[l] || k.gr)) }
+    else if (ty === "g" || ty === "rg") { const o2 = arGTopics(true).find(z => z.id === a1); title = a1 === "_" ? t.other : o2 ? o2.name : a1;
+      RP = arRules((L2, r) => a1 === "_" ? !r.g.length : r.g.includes(a1));
+      if (ty === "g") Ls.forEach(L => L.x.forEach(e => { if (e[1] === "gram" && e[3].includes(a1)) P.push([L, e]) })) }
+    P.sort((a, b) => (b[0].d || "").localeCompare(a[0].d || ""));
+    const N = 12, show = P.slice(o, o + N);
+    await Promise.all([...new Set(show.map(p => p[0].s))].map(async s_ => {
+      if (!AR.X[s_]) AR.X[s_] = await jfetch("archive/x/" + encodeURIComponent(s_) + ".json");
+      if (!AR.C[s_]) { const raw = await jfetch("lessons/" + encodeURIComponent(s_) + "/check.json"); try { AR.C[s_] = raw && raw.d ? lxDec(raw.d, s_) : null } catch (e) { AR.C[s_] = null } } }));
+    document.title = "📦 " + title + " · Sprich";
+    let h = `<div class="chap"><h1 lang="${AR.tl}">📦 ${escH(title)}</h1></div>`;
+    const src = new Set(show.map(p => p[0].s));
+    h += `<p class="lead">${escH(k.setLead(show.length, src.size))}</p>`;
+    (ty === "th" && a2 === "rl" || ty === "rg" || ty === "g" ? RP.slice(0, 6) : []).forEach(([L, r]) => {
+      h += `<div class="sec">📌 ${escH((r.c && r.c[0]) || k.tbl)}</div><div class="rule" lang="${escA(L.l1 || "ru")}">${r.h}<p class="note">${escH(L.th)} · ${escH(arLv(L) || "")} · ${escH((L.d || "").split("-").reverse().join("."))}</p></div>` });
+    if (show.length) h += `<div class="sec">${escH(k.arch + " · " + title)}</div>`;
+    page.innerHTML = h; page.classList.add("arx-set");
+    let i = 0;
+    show.forEach(([L, e]) => {
+      const X = AR.X[L.s], C = AR.C[L.s], E = C && C.ex[e[0]], html = X && X.ex[e[0]]; if (!html) return;
+      const tp = document.createElement("template"); tp.innerHTML = html.trim(); const ex = tp.content.firstElementChild; if (!ex) return;
+      const num = (String(e[0]).split(".")[0] || "1") + "." + (++i), n = ex.querySelector("h2 .num"); if (n) n.textContent = num;
+      ex.setAttribute("lang", L.l1 || "ru"); ex.dataset.arSrc = L.s + "|" + e[0];
+      const body = ex.querySelector(":scope>div:not(.side)") || ex; const nt = document.createElement("p"); nt.className = "note";
+      nt.textContent = `📦 ${t.from}: ${L.th} · ${arLv(L) || ""} · ${(L.d || "").split("-").reverse().join(".")}`; body.appendChild(nt);
+      if (E) { const old = Date.now() - new Date((L.d || "2000-01-01") + "T12:00:00").getTime() > 14 * 864e5; LX.C.ex[num] = Object.assign({}, E, { u: old }); Object.assign(LX.C.G, C.G || {}) }
+      page.appendChild(ex);
+    });
+    if (!page.querySelector(".ex,.rule")) { page.insertAdjacentHTML("beforeend", `<p class="arx-wait">${escH(t.none)}</p>`); return }
+    const more = P.length > o + N, qs = o2 => `archive.html?x=${encodeURIComponent(x)}&tl=${AR.tl}${AR.lv ? "&lv=" + encodeURIComponent(AR.lv) : ""}${o2 ? "&o=" + o2 : ""}`;
+    page.insertAdjacentHTML("beforeend", `<div class="lnav"><a href="archive.html">← ${escH(k.arch)}</a>${more ? `<a class="next" href="${qs(o + N)}">${escH(k.more)} →</a>` : ""}</div>`);
+    LX.C.tl = AR.tl; LX.slug = "arch";
+    const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "ia-layer.css?v=1"; document.head.appendChild(css);
+    window.sdGmForce = true;
+    const ia = document.createElement("script"); ia.src = BASE + "ia-layer.js?v=1"; ia.async = false; document.body.appendChild(ia);
+    gmLoad();
   }
 
   /* ---- ✓ «Пройдено на уроке» (11.12, просьба преподавателя): преподаватель отмечает упражнения во время урока (видит и нажимает только он:
@@ -2987,5 +3213,8 @@
   /* 🎮 игровой режим и 🎤 ответ голосом (play.js, HANDOFF §71–72) — на частях уроков с 12.12.2026 (дата — из адреса урока) */
   if (where().key === "lpart" && !EMBED && document.querySelector(".page>.chap") && !window.__gm) {
     const dm = location.pathname.match(/_(\d{4}-\d{2}-\d{2})\/[^/]*$/);
-    if (dm && dm[1] >= "2026-12-12") { const s = document.createElement("script"); s.src = BASE + "play.js?v=19"; s.defer = true; document.body.appendChild(s) } }
+    if (dm && dm[1] >= "2026-12-12") gmLoad() }
+  /* ⭕ круг: ring.js (рисунок ободка, общий) — раньше play.js; порядок держим async=false */
+  function gmLoad() { if (window.__gmLoaded) return; window.__gmLoaded = 1;
+    ["ring.js?v=1", "play.js?v=20"].forEach(f => { const s = document.createElement("script"); s.src = BASE + f; s.async = false; document.body.appendChild(s) }) }
 })();
