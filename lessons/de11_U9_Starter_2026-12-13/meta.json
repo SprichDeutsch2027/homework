@@ -1,0 +1,195 @@
+{
+ "slug": "de11_U9_Starter_2026-12-13",
+ "date": "2026-12-13",
+ "date_h": "13.12.2026",
+ "id": "de11_U9",
+ "level": "Starter",
+ "title": "Meine Wohnung: Zimmer · урок 9",
+ "stufe": "Starter",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "die Wohnung",
+   "f": "die Wohnungen",
+   "tr": "квартира",
+   "ex": "Meine Wohnung ist klein.",
+   "ext": "Моя квартира маленькая.",
+   "k": "c"
+  },
+  {
+   "w": "das Zimmer",
+   "f": "die Zimmer",
+   "tr": "комната",
+   "ex": "Das Zimmer ist groß.",
+   "ext": "Комната большая.",
+   "k": "c"
+  },
+  {
+   "w": "die Küche",
+   "f": "die Küchen",
+   "tr": "кухня",
+   "ex": "Die Küche ist warm.",
+   "ext": "На кухне тепло.",
+   "k": "c"
+  },
+  {
+   "w": "das Bad",
+   "f": "die Bäder",
+   "tr": "ванная",
+   "ex": "Das Bad ist neu.",
+   "ext": "Ванная новая.",
+   "k": "c"
+  },
+  {
+   "w": "das Schlafzimmer",
+   "f": "die Schlafzimmer",
+   "tr": "спальня",
+   "ex": "Mein Schlafzimmer ist schön.",
+   "ext": "Моя спальня красивая.",
+   "k": "c"
+  },
+  {
+   "w": "der Balkon",
+   "f": "die Balkone",
+   "tr": "балкон",
+   "ex": "Ich habe einen Balkon.",
+   "ext": "У меня есть балкон.",
+   "k": "c"
+  },
+  {
+   "w": "das Fenster",
+   "f": "die Fenster",
+   "tr": "окно",
+   "ex": "Das Fenster ist alt.",
+   "ext": "Окно старое.",
+   "k": "c"
+  },
+  {
+   "w": "die Tür",
+   "f": "die Türen",
+   "tr": "дверь",
+   "ex": "Wo ist die Tür?",
+   "ext": "Где дверь?",
+   "k": "c"
+  },
+  {
+   "w": "rechts",
+   "tr": "справа, направо",
+   "ex": "Rechts ist die Küche.",
+   "ext": "Справа кухня.",
+   "k": "c"
+  },
+  {
+   "w": "die Treppe",
+   "f": "die Treppen",
+   "tr": "лестница",
+   "ex": "Ich nehme die Treppe.",
+   "ext": "Я иду по лестнице.",
+   "k": "c"
+  },
+  {
+   "w": "hell",
+   "tr": "светлый",
+   "ex": "Das Zimmer ist hell.",
+   "ext": "Комната светлая.",
+   "k": "s"
+  },
+  {
+   "w": "der Aufzug",
+   "f": "die Aufzüge",
+   "tr": "лифт",
+   "ex": "Der Aufzug ist neu.",
+   "ext": "Лифт новый.",
+   "k": "s"
+  },
+  {
+   "w": "links",
+   "tr": "слева, налево",
+   "ex": "Links ist das Bad.",
+   "ext": "Слева ванная.",
+   "k": "s"
+  },
+  {
+   "w": "ruhig",
+   "tr": "тихий, спокойный",
+   "ex": "Die Straße ist ruhig.",
+   "ext": "Улица тихая.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "die Wohnung",
+   "uk": "квартира",
+   "ru": "квартира"
+  },
+  {
+   "w": "das Zimmer",
+   "uk": "кімната",
+   "ru": "комната"
+  },
+  {
+   "w": "die Küche",
+   "uk": "кухня",
+   "ru": "кухня"
+  },
+  {
+   "w": "das Bad",
+   "uk": "ванна кімната",
+   "ru": "ванная"
+  },
+  {
+   "w": "das Schlafzimmer",
+   "uk": "спальня",
+   "ru": "спальня"
+  },
+  {
+   "w": "der Balkon",
+   "uk": "балкон",
+   "ru": "балкон"
+  },
+  {
+   "w": "das Fenster",
+   "uk": "вікно",
+   "ru": "окно"
+  },
+  {
+   "w": "die Tür",
+   "uk": "двері",
+   "ru": "дверь"
+  },
+  {
+   "w": "rechts",
+   "uk": "праворуч",
+   "ru": "справа, направо"
+  },
+  {
+   "w": "die Treppe",
+   "uk": "сходи",
+   "ru": "лестница"
+  },
+  {
+   "w": "hell",
+   "uk": "світлий",
+   "ru": "светлый"
+  },
+  {
+   "w": "der Aufzug",
+   "uk": "ліфт",
+   "ru": "лифт"
+  },
+  {
+   "w": "links",
+   "uk": "ліворуч",
+   "ru": "слева, налево"
+  },
+  {
+   "w": "ruhig",
+   "uk": "тихий",
+   "ru": "тихий, спокойный"
+  }
+ ]
+}
