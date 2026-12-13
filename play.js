@@ -116,6 +116,7 @@
   function render(i) {
     recStopAll();
     G.forEach((g, k) => g.els.forEach(e => { e.classList.toggle("gm-show", k === i); e.classList.toggle("gm-card", k === i && e === g.el) }));
+    page.querySelectorAll(":scope>.sc-bar").forEach(b => b.classList.toggle("gm-show", !!G[i] && b.dataset.ex === G[i].num));      // самопроверка ЕПД — только у своего упражнения
     cur = i; S.cur = i; save();
     const g = G[i];
     head.innerHTML = `<span class="sd-gm-sec">${esc(g.secT || "")}</span>${g.lvlT ? `<span class="sd-gm-lvl">${esc(g.lvlT)}</span>` : ""}` +
@@ -168,11 +169,12 @@
   const ringWant = () => ON && innerWidth >= 960 && innerHeight >= 600 && !(window.matchMedia && matchMedia("print").matches);
   const ringTop = () => IN_MEET ? (+window.sdRingTop > 0 ? +window.sdRingTop : 150) : 0;
   let rnS = 7; const rn = () => (rnS = rnS * 16807 % 2147483647) / 2147483647;
-  const RTX = { uk: { lex: "Лексика", gram: "Граматика", speak: "Говоріння", task: "Завдання", hints: "Підказки", mic: "Відповісти голосом", flip: "Перевернути всі", page: "📘 Сторінка уроку", mine: "📚 Мої уроки", close: "Закрити" },
-               ru: { lex: "Лексика", gram: "Грамматика", speak: "Говорение", task: "Задание", hints: "Подсказки", mic: "Ответить голосом", flip: "Перевернуть все", page: "📘 Страница урока", mine: "📚 Мои уроки", close: "Закрыть" } }[lang()] ;
+  const RTX = { uk: { rep: "Повторення", chk: "Перевірити себе", lex: "Лексика", gram: "Граматика", speak: "Говоріння", task: "Завдання", hints: "Підказки", mic: "Відповісти голосом", flip: "Перевернути всі", page: "📘 Сторінка уроку", mine: "📚 Мої уроки", close: "Закрити" },
+               ru: { rep: "Повторение", chk: "Проверить себя", lex: "Лексика", gram: "Грамматика", speak: "Говорение", task: "Задание", hints: "Подсказки", mic: "Ответить голосом", flip: "Перевернуть все", page: "📘 Страница урока", mine: "📚 Мои уроки", close: "Закрыть" } }[lang()] ;
   const secShort = g => { const s = String(g.secT || "").toLowerCase();
+    if (/повтор|wiederh|review|repeat/.test(s) || g.num === "П") return RTX.rep;
     if (/лекси|слов|vocab|wort/.test(s)) return RTX.lex; if (/грам|правил|gramm/.test(s)) return RTX.gram; if (/говор|мовл|розмов|разгов|speak|sprech/.test(s)) return RTX.speak;
-    const p = String(partNo || ""); return p === "1" ? RTX.lex : p === "2" ? RTX.gram : p === "3" ? RTX.speak : String(g.secT || "").replace(/[^\p{L}\s-]/gu, "").trim() };
+    const p = String(partNo || ""); return p === "1" ? RTX.lex : p === "2" ? RTX.gram : p === "3" ? RTX.speak : String(g.secT || "").split(/[·|:—]/)[0].replace(/[^\p{L}\s-]/gu, "").trim().slice(0, 18) };
   /* точка на ободке: угол по часовой от 12 часов; овал — полуоси (ax, ay) */
   const onRim = (deg, k) => { const a = deg / DEG, ax = RG.Rx + BAND * (k == null ? .5 : k), ay = RG.R + BAND * (k == null ? .5 : k); return [RG.cx + Math.sin(a) * ax, RG.cy - Math.cos(a) * ay] };
   const ellD = (cx, cy, a, b) => `M${(cx - a).toFixed(1)} ${cy.toFixed(1)}a${a.toFixed(1)} ${b.toFixed(1)} 0 1 0 ${(2 * a).toFixed(1)} 0a${a.toFixed(1)} ${b.toFixed(1)} 0 1 0 ${(-2 * a).toFixed(1)} 0Z`;
@@ -584,6 +586,11 @@
       if (popEl.hidden) return; const ps = popEl.querySelector(".sd-gm-picslot"); if (ps) pics.forEach(x => { const k = x.cloneNode(true); k.removeAttribute("style"); k.className = "sd-gm-pic"; ps.appendChild(k) });
       if (bank) bankIn(bank); if (pics.length) { picPlace(g, rb); popEl.querySelectorAll(".sd-gm-pic img").forEach(im => { if (!im.complete) im.onload = () => picPlace(g, rb) }) } } });
     if (g.el.querySelector(".sd-va-b,.sd-gm-dmic")) tools.push({ ico: "🎤", t: RTX.mic, fn: micGo });
+    const scb = [...page.querySelectorAll(":scope>.sc-bar")].find(b => b.dataset.ex === g.num), scc = scb && scb.querySelector(".sc-chk");
+    if (scc) tools.push({ ico: "✔️", t: RTX.chk, fn: rb => {       // самопроверка ЕПД: результат и ключ — во всплывашке (второе нажатие закрывает)
+      if (!popEl.hidden && popEl._b === rb) return popHide();
+      if (!scc.disabled) scc.click(); const res = scb.querySelector(".sc-res"), key = scb.querySelector(".sc-key");
+      popShow(rb, scc.disabled ? `<div class="sd-gm-ph">${esc(scc.textContent)}</div>` : (res && txt(res).trim() ? `<div class="sd-gm-ph"><b>${esc(txt(res))}</b></div>` : "") + (key ? `<div class="sd-gm-ph">${key.innerHTML}</div>` : ""), key ? 480 : 0) } });
     if (fxCan(g, g.ckK)) tools.push({ ico: g.fx ? "☰" : "◎", t: g.fx ? FXT.list : FXT.stage, fn: () => { LSs("sd_fx", g.fx ? "0" : "1"); fxOut(); g.ckK = undefined; g.pi = null; g.ck = 0; ringFit(true) } });
     if (fall) tools.push({ ico: "🔄", t: RTX.flip, fn: () => fall.click() });
     hb.forEach(b => tools.push({ ico: RIM_ICO(b), t: (b.title || b.textContent || "").trim(), on: b.classList.contains("on"), dis: b.disabled, fn: () => b.click() }));
@@ -1750,7 +1757,7 @@ html.gm-ring.gm-scene body{background:var(--gm-scene) center bottom/cover no-rep
 @media (prefers-reduced-motion:reduce){.sd-gm-snow{display:none}.sd-gm-bz{transition:none}.gm-ck-in,html.gm-sw-l .sd-gm-o1,html.gm-sw-r .sd-gm-o1{animation:none}}
 .sd-gm-pill{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:870;font:700 15px/1 var(--sd-font,"Golos Text",system-ui,sans-serif);padding:11px 20px;border-radius:24px;border:2px solid #E39A2D;background:#fff;color:#B4650B;box-shadow:0 8px 24px -10px rgba(120,70,0,.45);cursor:pointer}
 .sd-gm-pill:hover{background:#FFF4DE}
-html.gm .page>.ex:not(.gm-show),html.gm .page>.sec,html.gm .page>.lvl,html.gm .page>.rule:not(.gm-show),html.gm .page>.pic:not(.gm-show),html.gm .page>.dc-ground,html.gm .page>.lnav,html.gm .page>.foot,html.gm .page>.ex.lx-ghost{display:none!important}
+html.gm .page>.sc-bar:not(.gm-show),html.gm .page>.subt,html.gm-ring .page>.sc-bar,html.gm .page>.ex:not(.gm-show),html.gm .page>.sec,html.gm .page>.lvl,html.gm .page>.rule:not(.gm-show),html.gm .page>.pic:not(.gm-show),html.gm .page>.dc-ground,html.gm .page>.lnav,html.gm .page>.foot,html.gm .page>.ex.lx-ghost{display:none!important}
 html.gm .page{padding-bottom:130px;min-height:100vh}
 html.gm .page>.chap{margin-bottom:12px}
 .sd-gm-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0 2px;font:600 13px/1.3 var(--sd-font,"Golos Text",system-ui,sans-serif);color:#857E73}

@@ -2921,8 +2921,14 @@
     const reg = () => navigator.serviceWorker.register(BASE + "sw.js", { scope: BASE }).catch(() => { });
     document.readyState === "complete" ? setTimeout(reg, 1500) : addEventListener("load", () => setTimeout(reg, 1500), { once: true }) }
   if (where().key === "lpart" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mn.js?v=16"; s.defer = true; document.body.appendChild(s) }
+  /* самопроверка ЕПД (.sc-bar, 13.12): после «Проверить» кнопка становится «Скрыть ответы» — повторное нажатие прячет ключ (раньше ответы раскрывались и не закрывались) */
+  document.addEventListener("click", e => {
+    const c = e.target.closest && e.target.closest(".sc-chk"); if (!c || c.disabled) return; const bar = c.closest(".sc-bar"), k = bar && bar.querySelector(".sc-key");
+    if (k && !k.hidden) { k.hidden = true; if (c.dataset.scT) { c.textContent = c.dataset.scT; delete c.dataset.scT } e.stopImmediatePropagation(); e.preventDefault(); return }
+    setTimeout(() => { const k2 = bar && bar.querySelector(".sc-key"); if (k2 && !k2.hidden && !c.dataset.scT) { c.dataset.scT = c.textContent; c.textContent = lang() === "uk" ? "Сховати відповіді" : "Скрыть ответы" } }, 0);
+  }, true);
   /* 🎮 игровой режим и 🎤 ответ голосом (play.js, HANDOFF §71–72) — на частях уроков с 12.12.2026 (дата — из адреса урока) */
   if (where().key === "lpart" && !EMBED && document.querySelector(".page>.chap") && !window.__gm) {
     const dm = location.pathname.match(/_(\d{4}-\d{2}-\d{2})\/[^/]*$/);
-    if (dm && dm[1] >= "2026-12-12") { const s = document.createElement("script"); s.src = BASE + "play.js?v=13"; s.defer = true; document.body.appendChild(s) } }
+    if (dm && dm[1] >= "2026-12-12") { const s = document.createElement("script"); s.src = BASE + "play.js?v=14"; s.defer = true; document.body.appendChild(s) } }
 })();
