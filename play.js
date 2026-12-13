@@ -311,10 +311,14 @@
     navEl.innerHTML = G.map((g, k) => `<button type="button" class="sd-gm-b" data-k="${k}" title="${esc((g.num && g.kind !== "memo" ? g.num + " · " : "") + (g.name || ""))}">${esc(g.kind === "memo" ? "📌" : g.num || String(k + 1))}</button>`).join("");
   }
   navEl.addEventListener("click", e => { const b = e.target.closest(".sd-gm-b"); if (b) { const k = +b.dataset.k; if (k !== cur) go(k, k > cur ? 1 : -1) } });
+  /* окна видео сверху (видеоурок): их полуугол на ободке — надпись раздела, номера упражнений и кнопки ободка расступаются */
+  const vidA = () => { const w = IN_MEET ? +window.sdRingTopW || 0 : 0; if (!w || !RG.on) return 0; return Math.asin(Math.min(.97, (w / 2 + 18) / ((RG.Rx || RG.R) + BAND / 2))) * DEG };
+  const lblA = () => { const e = Math.min(-26, -(vidA() + 3)); return [e - 32, e] };
   function navPaint() {
     if (!RG.on) return; if (!navEl.firstChild) navBuild();
-    const Rm = RG.R + BAND / 2, step = Math.min(7.2, Math.max(4.2, 92 / Math.max(1, N - 1))) * Math.min(1, 40 / (Rm * 7.2 / DEG) * 1.05);
-    navEl.querySelectorAll(".sd-gm-b").forEach(b => { const k = +b.dataset.k, [x, y] = onRim(-64 - k * Math.max(step, 38 / Rm * DEG));
+    const Rm = RG.R + BAND / 2, a0 = Math.min(-64, lblA()[0] - 5), room = Math.max(40, 140 + a0),
+      step = Math.min(7.2, Math.max(4.2, 92 / Math.max(1, N - 1)), room / Math.max(1, N - 1)) * Math.min(1, 40 / (Rm * 7.2 / DEG) * 1.05);
+    navEl.querySelectorAll(".sd-gm-b").forEach(b => { const k = +b.dataset.k, [x, y] = onRim(a0 - k * Math.max(step, 38 / Rm * DEG));
       b.style.left = x + "px"; b.style.top = y + "px"; b.classList.toggle("cur", k === cur); b.classList.toggle("done", !!S.done[k]) });
   }
   function barPlace() {                    // ‹ — слева снизу; Готово / Далі, Пропустити, компас — справа снизу
@@ -325,7 +329,7 @@
   const rimB = document.createElement("div"); rimB.className = "sd-gm-rimb";
   const popEl = document.createElement("div"); popEl.className = "sd-gm-pop"; popEl.hidden = true; popEl.setAttribute("role", "dialog");
   function rimSvg(c, d) {
-    const Rx = RG.Rx || 300, R = RG.R || 300, ax = Rx + BAND / 2 + 5, ay = R + BAND / 2 + 5, P = a => [(c + Math.sin(a / DEG) * ax).toFixed(1), (d - Math.cos(a / DEG) * ay).toFixed(1)], [x0, y0] = P(-58), [x1, y1] = P(-26);
+    const Rx = RG.Rx || 300, R = RG.R || 300, ax = Rx + BAND / 2 + 5, ay = R + BAND / 2 + 5, P = a => [(c + Math.sin(a / DEG) * ax).toFixed(1), (d - Math.cos(a / DEG) * ay).toFixed(1)], [la, lb] = lblA(), [x0, y0] = P(la), [x1, y1] = P(lb);
     return `<svg width="${2 * c}" height="${2 * d}" viewBox="0 0 ${2 * c} ${2 * d}"><path id="sd-gm-rp" d="M${x0} ${y0}A${ax.toFixed(1)} ${ay.toFixed(1)} 0 0 1 ${x1} ${y1}" fill="none"/>
       <text class="sd-gm-rtx"><textPath href="#sd-gm-rp" startOffset="50%" text-anchor="middle"></textPath></text></svg>`;
   }
@@ -634,7 +638,7 @@
     if (fall) tools.push({ ico: "🔄", t: RTX.flip, fn: () => fall.click() });
     hb.forEach(b => tools.push({ ico: RIM_ICO(b), t: (b.title || b.textContent || "").trim(), on: b.classList.contains("on"), dis: b.disabled, fn: () => b.click() }));
     rimB.innerHTML = ""; tools.forEach((o, i) => { const x = document.createElement("button"); x.type = "button"; x.className = "sd-gm-rb" + (o.on ? " on" : ""); x.textContent = o.ico; x.title = o.t; x.setAttribute("aria-label", o.t); x.disabled = !!o.dis;
-      const [px, py] = onRim(34 + i * 6.6); x.style.left = px + "px"; x.style.top = py + "px"; x.onclick = e => { e.stopPropagation(); o.fn(x) }; rimB.appendChild(x) });
+      const a0 = Math.max(34, vidA() + 5), st = Math.max(5, Math.min(6.6, (80 - a0) / Math.max(1, tools.length - 1))), [px, py] = onRim(a0 + i * st); /* до «Доски» (90°) не доходим */ x.style.left = px + "px"; x.style.top = py + "px"; x.onclick = e => { e.stopPropagation(); o.fn(x) }; rimB.appendChild(x) });
   }
   /* ---------- пейзаж в видеоуроке: ёлочный лес, замёрзшая река; изредка — недолгий снег (раз в ~минуту, 12 с, ~26 снежинок, только transform) ---------- */
   const SCENE = IN_MEET || /[?&]scene=1\b/.test(location.search);
@@ -757,12 +761,14 @@
         AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
         g.noRing = innerWidth + "x" + innerHeight; rgBusy = false; RG.on = true; ringOff(); ckApply(g, 0, null); upd(); return;
       }
-      if (g.pi !== pick.pi || !keepPlan) { g.ck = ckFor(O[pick.pi]); g.pi = pick.pi; ckApply(g, 0, O[pick.pi]); S.ck = S.ck || {}; S.ck[cur] = g.ck; save() }
+      /* 13.12: перебор мог оставить применённым другое деление — применяем выбранное всегда, когда оно не то */
+      if (g.pi !== pick.pi || !keepPlan || g.cks !== O[pick.pi]) { g.ck = ckFor(O[pick.pi]); g.pi = pick.pi; ckApply(g, 0, O[pick.pi]); S.ck = S.ck || {}; S.ck[cur] = g.ck; save() }
       rgQ = pick.q; rgZ = pick.z; RG.Rx = R * pick.q; lensFit(g, pick.q, pick.z);
+      if (g.piSent !== g.pi) { g.piSent = g.pi; if (g.pi > 0) gmPush(true) }      // своё деление стало мельче — сообщить второму экрану (он перейдёт на то же)
     }
     AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
     const Rx = RG.Rx, Ox = Rx + BAND, O2x = Ox + Math.round(Math.max(150, Math.min(240, W / 2 - Ox - 20))), O2y = Oy + 200;
-    const key = [Rx, R, O2x, O2y].join("|");
+    const key = [Rx, R, O2x, O2y, Math.round(vidA())].join("|");      // окна видео сдвигают надпись раздела — перерисовать
     if (ringEl._R !== key) { ringEl._R = key; Object.assign(RG, { Rx, R }); const [b0, b1, b2] = ringArt(Rx, R, O2x, O2y); ringEl.children[0].innerHTML = b0; ringEl.children[1].innerHTML = b1; ringEl.children[2].innerHTML = b2 }
     ringEl.style.left = cx - O2x - 20 + "px"; ringEl.style.top = cy - O2y - 20 + "px"; ringEl.style.width = 2 * O2x + 40 + "px"; ringEl.style.height = 2 * O2y + 40 + "px";
     ckEl.style.left = cx + "px"; ckEl.style.top = (Math.min(cy + R - 24, H - 86)) + "px"; R_.style.setProperty("--rsb", "6px");
@@ -1319,8 +1325,14 @@
     if (!!st.on !== ON) { cur = c; setMode(!!st.on, true) }
     else if (ON && c !== cur) go(c);
     else if (ON) { mech(G[cur]); const g = G[cur], cp = +st.cp || 0;            // деление куска — по более мелкому из двух экранов
-      if (RG.on && cp > (g.pi || 0)) { g.piMin = cp; g.ck = ck; ringFit(true) } else if (RG.on && cp < (g.pi || 0)) gmPush();
-      if (g.cks && g.ck !== ck) ckGo(ck, false); upd(); if (MENU) { menuClose() } }
+      const uk = u => Array.isArray(u) ? u[0] : u;
+      if (RG.on && cp > (g.pi || 0)) { g.piMin = cp; g.ck = ck; ringFit(true); if (g.cks && g.ck !== ck) ckGo(ck, false) }
+      else if (RG.on && g.ckO && g.cks && cp < (g.pi || 0)) {      /* 13.12: у меня деление мельче — перевести их кусок в мой (то же место упражнения) и сообщить им своё
+                                                                      (force — иначе «тишина» после приёма глушила ответ, и экраны расходились) */
+        const P = g.ckO[cp], a = P && P[ck] && P[ck][0], k2 = a ? g.cks.findIndex(ch => ch.some(u => uk(u) === uk(a))) : -1;
+        if (k2 >= 0 && k2 !== g.ck) ckGo(k2, false); gmPush(true) }
+      else if (g.cks && g.ck !== ck) ckGo(ck, false);
+      upd(); if (MENU) { menuClose() } }
   }
   document.addEventListener("gm:recv", e => {
     const m = e.detail || {}; if (m.role) ROLE = m.role;
