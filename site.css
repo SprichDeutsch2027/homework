@@ -883,7 +883,7 @@ html.ar-ring body::before{display:none}
 @media (prefers-reduced-motion:reduce){.arr-card{animation:none}}
 .arx-set .note{color:#857E73;font-size:13px;margin:8px 0 0}
 /* ⭕ главная, «Уроки», страница урока в круге (13.12, этап 3) */
-html.ar-ring main{display:none}
+html.ar-ring:not(.ru-lens) main{display:none}
 .arr-lk{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;font-style:normal}
 .arr-lk a{padding:3px 9px;border-radius:999px;background:#EEF2F8;color:#2C4566;font:600 .78em/1.3 "Onest",system-ui,sans-serif;text-decoration:none;border:1px solid #D5DEE9;white-space:nowrap}
 .arr-lk a:hover{background:#E1E8F2}
@@ -896,7 +896,7 @@ html.ar-ring main{display:none}
 .arr-pop a{color:#2C4566;font-weight:600}
 div.arr-card{justify-content:flex-start;padding-top:10px}
 .arr-card .arr-lk a{font-size:.74em;padding:2px 8px}
-html.ar-ring #app{visibility:hidden}
+html.ar-ring:not(.ru-lens) #app{visibility:hidden}
 /* ⭕ меню сайта иконками на внешнем ободке (13.12, site.js orbLay) */
 html.sd-orb .sitebar [data-gs^="o"]{width:44px!important;height:44px!important;min-width:0!important;padding:0!important;border-radius:50%!important;justify-content:center!important;
  transform:translate(-50%,-50%)!important;background:radial-gradient(circle at 50% 35%,#FFFFFF,#E7EDF4)!important;border:1px solid rgba(120,142,170,.5)!important;
@@ -912,3 +912,13 @@ html.sd-orb .sitebar .sb-tab.on[data-gs^="o"]{background:radial-gradient(circle 
 html.sd-orb .sitebar .sb-tab.on[data-gs^="o"] svg{stroke:#fff!important;color:#fff!important}
 html.sd-orb .sitebar .sb-acc[data-gs^="o"] > span{position:static!important;opacity:1!important;transform:none!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
 html.sd-orb .sitebar .sb-acc[data-gs^="o"].on{background:radial-gradient(circle at 50% 35%,#2FA38A,#137A67)!important;color:#fff!important}
+/* 🧠 тренажёр «линзой» в круге (13.12, site.js lensFitApp): экран приложения вписан в круг, служебное — на ободке */
+html.ru-lens #app{position:fixed!important;margin:0!important;padding:4px 10px!important;max-width:none!important;z-index:6;box-sizing:border-box;overflow:visible}
+html.ru-lens .ru-mv{display:none!important}
+html.ru-lens body{overflow:hidden}
+.arr-rb.main{background:linear-gradient(#2FA38A,#137A67);color:#fff;border-color:#137A67}
+.arr-pgl.arr-st{min-width:22px;height:22px;padding:0;font-size:11px;border-radius:11px}
+.arr-pgl.arr-st.on{background:#2C4566;color:#fff}.arr-pgl.arr-st.done{background:#E3F6EE;color:#0B7A5C}
+html.ru-lens #app>*:not(.ru-mv){margin-left:auto!important;margin-right:auto!important}
+html.ru-lens #app h2,html.ru-lens #app h3,html.ru-lens #app>p{text-align:center}
+html.ru-lens #app .row{justify-content:center}

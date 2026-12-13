@@ -315,7 +315,7 @@
       lpart: ["Работай на странице урока — все разделы сайта на панели с разделами, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=44"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=45"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
     l.onload = () => { fitBar(); crBar() }; document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -2374,7 +2374,7 @@
        info: html, search: { q, ph, set(q) }, back: fn, none: текст, ch: высота карточки (×) } ===== */
   const RU = { el: null, key: "", rot: 0, pg: 0, find: false, spec: null, items: [], rim: [], pgKey: "" };
   const ruOk = () => !EMBED && innerWidth >= 960 && innerHeight >= 560 && !!window.SDR;
-  function ruOff() { if (!RU.el) return; RU.el.remove(); RU.el = null; RU.key = ""; document.documentElement.classList.remove("ar-ring"); document.removeEventListener("keydown", ruKey); window.sdOrbGeo = null; orbLay(null); sideLay() }
+  function ruOff() { lensOff(); if (!RU.el) return; RU.el.remove(); RU.el = null; RU.key = ""; document.documentElement.classList.remove("ar-ring"); document.removeEventListener("keydown", ruKey); window.sdOrbGeo = null; orbLay(null); sideLay() }
   function ruGeo() {
     const W = innerWidth, H = innerHeight, band = window.SDR ? window.SDR.bandFor(H) : 72, Oy = Math.floor(H / 2) - 1, R = Oy - band, cx = Math.round(W / 2), cy = Math.round(H / 2);
     const sl = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sd-sl")) || 210;
@@ -2422,7 +2422,8 @@
         h += `<${tag}${tag === "button" ? ` type="button"` : ` tabindex="0"`} class="arr-card${it.cls ? " " + it.cls : ""}" role="listitem" data-i="${i}" style="left:${Math.round(xa + q * (S.CW + S.GX))}px;top:${Math.round(r.top)}px;width:${S.CW}px;height:${S.CH}px;--arz:${S.s.toFixed(3)};--ard:${(j * .035).toFixed(3)}s">` +
           `<b${it.tl ? ` lang="${escA(it.tl)}"` : ""}>${escH(it.ttl)}</b>${it.sub ? `<small>${escH(it.sub)}</small>` : ""}${it.chip ? `<span${it.tlc ? ` lang="${escA(it.tlc)}"` : ""}>${escH(it.chip)}</span>` : ""}` +
           (it.links && it.links.length ? `<i class="arr-lk">${it.links.map(L => `<a href="${escA(L.href)}"${L.cls ? ` class="${escA(L.cls)}"` : ""}${L.title ? ` title="${escA(L.title)}"` : ""}>${escH(L.t)}</a>`).join("")}</i>` : "") + `</${tag}>` } });
-    if (!items.length) h = `<p class="arr-none" style="left:${g.cx - 180}px;top:${g.cy - 30}px">${escH(sp.none || t.none)}</p>`;
+    if (sp.lens) { h = ""; lensFitApp(sp.lens, g) } else { lensOff(); if (!items.length) h = `<p class="arr-none" style="left:${g.cx - 180}px;top:${g.cy - 30}px">${escH(sp.none || t.none)}</p>`;
+    }
     box.className = "arr-in" + (dir ? " arr-go" + (dir > 0 ? "n" : "p") : ""); box.innerHTML = h; RU.items = items;
     /* ободок */
     const B = (sp.rim || []).slice();
@@ -2430,9 +2431,15 @@
     if (sp.info) B.push({ deg: 44, ico: "ℹ️", t: k.info, info: 1 });
     if (sp.search) B.push({ deg: 54, ico: "🔍", t: k.search, on: !!sp.search.q, find: 1 });
     if (np > 1) B.push({ deg: -158, ico: "‹", t: k.prev, pg: -1, dis: RU.pg === 0 }, { deg: 180, ico: `${RU.pg + 1} / ${np}`, lab: 1 }, { deg: 158, ico: "›", t: k.next, pg: 1, dis: RU.pg >= np - 1 });
+    /* ничего на ободке не налезает: по каждой стороне — от верха вниз, налезающее сдвигаем дальше по дуге (ширину подписи оцениваем по длине текста) */
+    { const rm = g.R + g.band / 2, half = b => ((b.lab || b.wide ? Math.max(36, [...String(b.ico)].length * 7 + 24) : 38) / 2 + 3) / rm * 57.2958;
+      [1, -1].forEach(sd => { const S = B.filter(b => b.deg * sd > 0 && Math.abs(b.deg) < 180 && !b.pg).sort((x, y) => Math.abs(x.deg) - Math.abs(y.deg)), F = B.filter(b => b.deg * sd > 0 && b.pg); let last = null;
+        S.forEach(b => { if (last) { const need = Math.abs(last.deg) + half(last) + half(b); if (Math.abs(b.deg) < need) b.deg = sd * need }
+          F.forEach(f => { if (Math.abs(Math.abs(b.deg) - Math.abs(f.deg)) < half(f) + half(b)) b.deg = sd * (Math.abs(f.deg) - half(f) - half(b)) });      // листание внизу — неподвижно: налезающее встаёт перед ним
+          last = b }) }) }
     RU.rim = B;
-    el.querySelector(".arr-rim").innerHTML = B.map((b, i) => { const [x, y] = ruOn(g, b.deg); return b.lab ? `<span class="arr-rb arr-pgl" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px">${escH(b.ico)}</span>`
-      : `<button type="button" class="arr-rb${b.wide ? " wide" : ""}${b.on ? " on" : ""}" data-b="${i}"${b.pg ? ` data-pg="${b.pg}"` : ""}${b.m ? ` data-m="${escA(b.m)}"` : ""} title="${escA(b.t || "")}" aria-label="${escA(b.t || b.ico)}"${b.dis ? " disabled" : ""} style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px">${escH(b.ico)}</button>` }).join("") +
+    el.querySelector(".arr-rim").innerHTML = B.map((b, i) => { const [x, y] = ruOn(g, b.deg); return b.lab ? `<span class="arr-rb arr-pgl${b.step !== undefined ? " arr-st " + b.step : ""}"${b.t ? ` title="${escA(b.t)}"` : ""} style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px">${escH(b.ico)}</span>`
+      : `<button type="button" class="arr-rb${b.wide ? " wide" : ""}${b.on ? " on" : ""}${b.main ? " main" : ""}" data-b="${i}"${b.pg ? ` data-pg="${b.pg}"` : ""}${b.m ? ` data-m="${escA(b.m)}"` : ""} title="${escA(b.t || "")}" aria-label="${escA(b.t || b.ico)}"${b.dis ? " disabled" : ""} style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px">${escH(b.ico)}</button>` }).join("") +
       (RU.find && sp.search ? (() => { const [x, y] = ruOn(g, 0); return `<input type="search" class="arr-find" placeholder="${escA(sp.search.ph || t.find)}" value="${escA(sp.search.q || "")}" autocomplete="off" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${Math.round(Math.min(420, g.Rx * .9))}px">` })() : "");
     if (RU.find && sp.search) { const f = el.querySelector(".arr-find"); if (f && document.activeElement !== f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length) }
       f.oninput = () => { sp.search.set(f.value); RU.pg = 0; clearTimeout(RU.ft); RU.ft = setTimeout(() => ruDraw(0), 160) } }
@@ -2521,7 +2528,7 @@
     if (LR.lv && !lvs.includes(LR.lv)) LR.lv = "";
     const q = arNorm(LR.q).trim();
     items = items.concat(ls.filter(x => !LR.lv || x.lv === LR.lv)).filter(x => !q || arNorm([x.ttl, x.sub].join(" ")).includes(q));
-    if (lvs.length > 1) [""].concat(lvs).forEach((v, i) => rim.push({ deg: 66 + i * 10, ico: v || L.all, t: v ? L.lv + " " + v : L.all, on: LR.lv === v, wide: 1, fn: () => { LR.lv = v; try { sessionStorage.setItem("sd_lr_lv", v) } catch (e) { } RU.pg = 0; ruDraw(0) } }));
+    if (lvs.length > 1) [""].concat(lvs).forEach((v, i) => rim.push({ deg: 66 + i * 10, ico: !v ? L.all : /^(Starter|[ABC][12])$/.test(v) ? (v === "Starter" ? "St" : v) : "?", t: v ? L.lv + " " + v : L.all, on: LR.lv === v, wide: 1, fn: () => { LR.lv = v; try { sessionStorage.setItem("sd_lr_lv", v) } catch (e) { } RU.pg = 0; ruDraw(0) } }));
     const h = document.querySelector(".hwhead");
     return { label: lrTxt(h && h.querySelector("h2")) || L.hw, items, rim, ch: 1.4, cw: .88, info: `<p>${escH(lrTxt(h && h.querySelector("span")))}</p>`, none: L.none,
       search: { q: LR.q, ph: L.find, set: v => { LR.q = v } }, back: () => { location.hash = "" } };
@@ -2556,12 +2563,92 @@
       ["mylessons", "lessons"].forEach(id => { const el = document.getElementById(id); if (el) new MutationObserver(() => { clearTimeout(go._m); go._m = setTimeout(() => { if (RU.el) ruDraw(0) }, 120) }).observe(el, { childList: true, subtree: true }) }) };
     if (window.SDR) go(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=2"; r.onload = r.onerror = go; document.body.appendChild(r) }
   }
-  function lrWords() {                        // тренажёр — одностраничное приложение: круг только на «Экзаменах», на других маршрутах — убираем
+  /* ===== 🧠 Тренажёр в круге (13.12, итерация B). Одностраничное приложение words/: на каждом экране — круг.
+     Карта тем и «Экзамены» — карточками; остальные экраны (главная тренажёра, тема, эпизод: знакомство / выбор / «скажи» / «напиши», профиль, Чтиво…) —
+     «линзой»: содержимое экрана вписано в круг и масштабируется, а всё служебное уходит на ободок:
+       шапка (флаг-профиль, ⭐ опыт, ⌂) — справа сверху; быстрые переходы (карта, повторить, дневник, профиль) — слева сверху; шаги эпизода — точками слева;
+       ◀ ⏸ ▶ (navrow) — внизу; счётчик «Новое 1/10», прогресс — подписью внизу справа; уровень ▲ N ▼ — справа; заголовок и тема — надписью на ободке;
+       источники и подзаголовки — под ℹ️. Элементы страницы не переносим — прячем (ru-mv) и нажимаем через посредников. ===== */
+  const WQ = { map: "🗺", review: "🔁", diary: "📔", me: "👤", read: "📖", own: "🧺" };
+  function lrWordsSpec() {
+    const app = document.getElementById("app"); LR.px = []; const rim = [], L = LRT[lang()], ru = lang() === "ru";
+    const mv = el => { if (el) el.classList.add("ru-mv"); return el };
+    const pxb = (el, deg, ico, t, extra) => rim.push(Object.assign({ deg, ico, t: t || "", dis: !!el.disabled, on: el.classList.contains("on"), fn: () => el.click() }, extra || {}));
+    /* шапка */
+    const hd = app.querySelector("header.top"); let deg = 58;
+    if (hd) { mv(hd); hd.querySelectorAll("a.chip,button.chip,span.chip").forEach(c => { if (c.closest(".sp")) return; const tx = lrTxt(c); if (!tx) return;
+      if (c.tagName === "SPAN") rim.push({ deg, ico: tx, t: c.title || tx, lab: 1, wide: 1 }); else pxb(c, deg, tx, c.title || tx, { wide: [...tx].length > 2 ? 1 : 0 }); deg += 10 }) }
+    /* быстрые переходы */
+    const qk = [...app.querySelectorAll("nav.quick a")]; qk.forEach((a, i) => { mv(a.closest("nav.quick")); const k = ((a.getAttribute("href") || "").match(/#\/(\w+)/) || [])[1] || "";
+      pxb(a, -50 - i * 10, WQ[k] || "•", lrTxt(a)) });
+    /* шаги эпизода */
+    const st = app.querySelector(".steps"); if (st) { mv(st); [...st.children].forEach((d, i) => rim.push({ deg: -104 - i * 7, ico: d.classList.contains("done") ? "✓" : d.classList.contains("on") ? "●" : "○", t: d.title || "", lab: 1, step: d.classList.contains("on") ? "on" : d.classList.contains("done") ? "done" : "" })) }
+    /* ◀ ⏸ ▶ */
+    const nr = app.querySelector(".navrow"); if (nr && nr.getClientRects) { const bs = [...nr.querySelectorAll("button")]; if (bs.length) { mv(nr);
+      const A = bs.length === 1 ? [158] : bs.length === 2 ? [-158, 158] : bs.length === 3 ? [-158, 180, 158] : bs.map((_, i) => -160 + i * (320 / (bs.length - 1)));
+      bs.forEach((b, i) => { const k = b.cloneNode(true); k.querySelectorAll(".lbl").forEach(x => x.remove()); pxb(b, A[i], lrTxt(k) || lrTxt(b), b.title || lrTxt(b), { main: b.classList.contains("main") }) }) } }
+    /* строка-заголовок экранов Грамматики и Чтива (.rdhead): ← — на ободок, название — надписью, уровень и переходы (💪 ⚡ 📚) — кнопками на ободке */
+    let rdT = ""; const rd = app.querySelector(".rdhead"); if (rd) { mv(rd); rdT = lrTxt(rd.querySelector(".rdt"));
+      [...rd.querySelectorAll("a.chip,button.chip")].forEach((c, i) => { const tx = lrTxt(c); if (tx === "←") pxb(c, -44, "←", ru ? "Назад" : "Назад"); else pxb(c, 92 + i * 12, [...tx][0] === "💪" || [...tx][0] === "⚡" || [...tx][0] === "📚" ? tx.split(" ")[0] : tx, tx) });
+      const lv = rd.querySelector(".lvb"); if (lv) rim.push({ deg: 128, ico: lrTxt(lv), t: "", lab: 1, wide: 1 }) }
+    /* приветствие тренажёра (логотип и подзаголовок) — надписью и под ℹ️; подсказки «тапни, чтобы дальше» — подписью на ободке */
+    const wl = app.querySelector(".welcome"); if (wl) { const lg = wl.querySelector(".logo"); if (lg) mv(lg); const wp = wl.querySelector("p.mute"); if (wp) { mv(wp); wp.classList.add("ru-note") } }
+    app.querySelectorAll(".box.form>p.mute").forEach(x => { mv(x); x.classList.add("ru-note") });
+    app.querySelectorAll(".grtap").forEach(x => { if (!lrTxt(x)) return; mv(x); rim.push({ deg: 150, ico: lrTxt(x), t: "", lab: 1, wide: 1 }) });
+    /* цифры профиля (.stat) — подписями на ободке слева внизу */
+    app.querySelectorAll(".stat").forEach(st_ => { mv(st_); [...st_.children].forEach((d, i) => rim.push({ deg: -118 - i * 13, ico: lrTxt(d.querySelector("b")) + " " + lrTxt(d).replace(lrTxt(d.querySelector("b")), "").trim(), t: "", lab: 1, wide: 1 })) });
+    /* «Дальше» вне ряда ◀ ⏸ ▶ (после ответа) — на ободок справа внизу */
+    if (!nr) [...app.querySelectorAll("#nx,button.nx,#go.next")].filter(b => !b.closest(".ru-mv")).slice(0, 1).forEach(b => { b.classList.add("ru-mv"); pxb(b, 158, "▶", lrTxt(b) || b.title, { main: 1 }) });
+    /* карточка задания: вопрос задания — надписью на ободке, счётчик и «новый тип» — подписями */
+    let kindT = ""; const kd = app.querySelector(".card .kind"); if (kd) { const k2 = kd.cloneNode(true); k2.querySelectorAll("small,.new").forEach(x => x.remove()); kindT = lrTxt(k2);
+      const kc = kd.querySelector("small"), kn = kd.querySelector(".new"); if (kc && lrTxt(kc)) rim.push({ deg: 128, ico: lrTxt(kc), t: "", lab: 1, wide: 1 }); if (kn) rim.push({ deg: 140, ico: "✨ " + lrTxt(kn), t: "", lab: 1, wide: 1 }); mv(kd) }
+    /* уровень ▲ N ▼ */
+    const sw = app.querySelector(".lvsw"); if (sw) { mv(sw); const r = sw.querySelector("#lvR"), n = lrTxt(sw.querySelector("#lvN"));
+      const hit = up => { const b = r.getBoundingClientRect(); r.dispatchEvent(new MouseEvent("click", { bubbles: true, clientY: b.height ? (up ? b.top + 1 : b.bottom - 1) : (up ? -1 : 1) })); setTimeout(() => ruDraw(0), 60) };
+      rim.push({ deg: 92, ico: "▲", t: r.title, fn: () => hit(1) }, { deg: 102, ico: "Lvl " + n, t: "", lab: 1, wide: 1 }, { deg: 112, ico: "▼", t: r.title, fn: () => hit(0) }) }
+    /* подписи внизу справа: счётчик, прогресс */
+    const cnt = [...app.querySelectorAll(".qbar .cnt,.progress small")].filter(x => lrTxt(x)); cnt.forEach((c, i) => { mv(c.closest(".progress") || c); rim.push({ deg: 128 + i * 12, ico: lrTxt(c), t: "", lab: 1, wide: 1 }) });
+    /* заголовок, тема, карточка ученика — надписью; подзаголовки и источники — под ℹ️ */
+    const h1 = app.querySelector("h1"), sc = h1 && h1.closest(".box.scene"), sm = sc && sc.querySelector(":scope>small.mute"), hc = app.querySelector(".homecard");
+    let label = ""; if (h1) { label = lrTxt(h1); mv(h1); if (sm) { label += " · " + lrTxt(sm); mv(sm) } }
+    if (hc) { mv(hc); label = [lrTxt(hc.querySelector(".hname")), lrTxt(hc.querySelector("small"))].filter(Boolean).join(" · ") }
+    const notes = [...app.querySelectorAll(":scope>p.mute,:scope>.mute.src,p.src,.ru-note")].filter(x => lrTxt(x)); notes.forEach(mv);
+    if (sc && !lrTxt(sc).replace(lrTxt(h1), "").replace(lrTxt(sm), "").trim()) mv(sc);
+    if (![...app.children].some(c => !c.classList.contains("ru-mv") && (lrTxt(c) || c.querySelector("img,input,textarea,button,canvas,svg")))) notes.forEach(x => x.classList.remove("ru-mv"));      // экран из одной строки-пояснения — она и есть пункт
+    return { label: label || rdT || kindT || "Lern Wörter!", lens: app, rim, items: [], info: notes.filter(x => x.classList.contains("ru-mv")).length ? notes.filter(x => x.classList.contains("ru-mv")).map(x => `<p>${x.innerHTML}</p>`).join("") : "" };
+  }
+  function lrMap() {                          // 🗺 карта тем — карточками; уровни — на ободке
+    const app = document.getElementById("app"), L = LRT[lang()]; LR.px = []; const items = [], lvs = []; let lv = "";
+    app.querySelectorAll("h2,.tile").forEach(e => { if (e.matches("h2")) { lv = lrTxt(e); lvs.push(lv); return }
+      const sp = e.querySelectorAll("span"), name = lrTxt(sp[sp.length - 1]), no = lrTxt(e.querySelector(".no"));
+      items.push({ ttl: name, tl: "de", sub: [lv, no].filter(Boolean).join(" · "), lv, cls: /done|ok/.test(e.className) ? "arr-ok" : /cur|now|next/.test(e.className) ? "arr-my" : "", act: () => e.click() }) });
+    if (LR.mlv && !lvs.includes(LR.mlv)) LR.mlv = "";
+    const rim = lvs.length > 1 ? [""].concat(lvs).map((v, i) => ({ deg: 66 + i * 10, ico: v || L.all, t: v || L.all, wide: 1, on: (LR.mlv || "") === v, fn: () => { LR.mlv = v; RU.pg = 0; ruDraw(0) } })) : [];
+    const home = app.querySelector("header.top a.home"); if (home) rim.push({ deg: -44, ico: "⌂", t: home.title || "", fn: () => home.click() });
+    return { label: "Lern Wörter! · " + (lang() === "ru" ? "Карта тем" : "Карта тем"), items: items.filter(x => !LR.mlv || x.lv === LR.mlv), rim, none: L.none };
+  }
+  function lrWords() {                        // тренажёр — одностраничное приложение: круг на каждом экране (карточки или линза)
     if (EMBED) return; let obs = null;
-    const show = () => { if (where().key !== "goethe" || !ruOk()) { ruOff(); return } ruShow(lrGoethe, "goethe") };
-    const watch = () => { const app = document.getElementById("app"); if (!app || obs) return; obs = new MutationObserver(() => { clearTimeout(watch._t); watch._t = setTimeout(() => { if (where().key === "goethe" && document.querySelector("#app .gx-l")) show() }, 150) }); obs.observe(app, { childList: true, subtree: true }) };
-    const go = () => { watch(); try { show() } catch (e) { } addEventListener("hashchange", () => { RU.pg = 0; setTimeout(show, 60) }); addEventListener("resize", () => { clearTimeout(go._t); go._t = setTimeout(show, 120) }) };
+    const kind = () => where().key === "goethe" ? "goethe" : /^#\/map/.test(location.hash) ? "map" : "lens";
+    const show = () => { if (!ruOk()) { lensOff(); ruOff(); return } const k = kind();
+      if (k === "goethe") { lensOff(); if (document.querySelector("#app .gx-l")) ruShow(lrGoethe, "goethe"); return }
+      if (k === "map") { lensOff(); if (document.querySelector("#app .tile")) ruShow(lrMap, "map"); return }
+      ruShow(lrWordsSpec, "lens:" + location.hash.split("?")[0]) };
+    const watch = () => { const app = document.getElementById("app"); if (!app || obs) return;
+      obs = new MutationObserver(ms => { if (ms.every(m => m.type === "attributes" && m.attributeName === "class" && m.target.classList && /ru-mv/.test(m.target.className))) return; clearTimeout(watch._t); watch._t = setTimeout(show, 90) });
+      obs.observe(app, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["class", "disabled"] }) };
+    const go = () => { watch(); try { show() } catch (e) { } addEventListener("hashchange", () => { RU.pg = 0; RU.find = false; setTimeout(show, 60) }); addEventListener("resize", () => { clearTimeout(go._t); go._t = setTimeout(show, 120) }) };
     if (window.SDR) go(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=2"; r.onload = r.onerror = go; document.body.appendChild(r) }
+  }
+  /* линза: экран приложения вписан в круг — ширину подбираем так, чтобы при наибольшем масштабе углы были внутри круга */
+  function lensOff() { const R_ = document.documentElement; if (!R_.classList.contains("ru-lens")) return; R_.classList.remove("ru-lens"); const a = document.getElementById("app"); if (a) ["left", "top", "width", "zoom"].forEach(k => a.style.removeProperty(k)) }
+  function lensFitApp(el, g) {
+    const R_ = document.documentElement; R_.classList.add("ru-lens"); const Rr = g.R - 18; let best = null;
+    el.style.zoom = 1;
+    for (const k of [1.72, 1.56, 1.42, 1.28]) { const w = Math.min(820, Math.round(Rr * k)); el.style.width = w + "px"; const h = el.scrollHeight || 1;
+      const z = Math.min(1.18, Rr / Math.sqrt((w / 2) ** 2 + (h / 2) ** 2)); if (!best || z > best.z + .01) best = { w, h, z } }
+    const { w, h, z } = best; el.style.width = w + "px"; el.style.zoom = z.toFixed(4);
+    el.style.left = ((g.cx - w * z / 2) / z).toFixed(1) + "px"; el.style.top = ((g.cy - h * z / 2) / z).toFixed(1) + "px";
   }
   /* ссылки-посредники в карточках (вход, «🔗 Копировать») — нажимают настоящую кнопку страницы */
   document.addEventListener("click", e => { const a = e.target.closest && e.target.closest('.arr-lk a[href^="#px"]'); if (!a) return; e.preventDefault(); e.stopPropagation(); const el = LR.px[+a.getAttribute("href").slice(3)]; if (el) el.click() }, true);
