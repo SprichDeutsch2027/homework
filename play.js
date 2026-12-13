@@ -237,8 +237,15 @@
       if (U.length >= 3 && U.every(u => u.tagName === "P" || u.tagName === "LI")) return { kind: "list", U } }
     const U = ckWalk(g); return U.length >= 2 ? { kind: "read", U } : null;
   }
+  /* 13.12: единицы, скрытые в круге (вспомогательные блоки и т. п.), в куски не идут — иначе бывал пустой кусок (вторая страница памятки) */
+  function ckSeen(g, K) {
+    if (!K || K.kind === "match" || K.kind === "fc") return K;
+    const off = [...g.el.querySelectorAll(".gm-ck-off")]; off.forEach(x => x.classList.remove("gm-ck-off"));
+    const U = K.U.filter(u => u.getClientRects().length && getComputedStyle(u).visibility !== "hidden"); off.forEach(x => x.classList.add("gm-ck-off"));
+    return U.length >= (K.kind === "list" ? 2 : 2) ? Object.assign({}, K, { U }) : null;
+  }
   function ckWalk(g) {
-    const U = [], skip = ".lk-fr,.lk-stks,.lk-stkrow,.box,.task,.pic,.side,.sd-gm-head,.dc-layer,.sd-gm-rec,.sc-bar";
+    const U = [], skip = ".lk-fr,.lk-stks,.lk-stkrow,.box,.task,.pic,.side,.sd-gm-head,.dc-layer,.sd-gm-rec,.sc-bar,.sd-va-x,.sd-gm-dmic";
     const sit = c => c.matches(".reading") && secShort(g) === RTX.speak && c.nextElementSibling && c.nextElementSibling.matches(".it") && c.nextElementSibling.querySelector(".n");
     const walk = box => [...box.children].forEach(c => {
       if (/^(SCRIPT|STYLE|svg|H2|H3)$/i.test(c.tagName) || c.matches(skip)) return;
@@ -257,8 +264,9 @@
     if (K.kind === "fc") return [6, 5, 4, 3].filter((p, i, a) => i === 0 || Math.ceil(n / p) !== Math.ceil(n / a[i - 1])).map(even);
     if (K.kind === "match") return [5, 4, 3, 2].filter(p => p < n || p === 5).map(even);
     if (K.kind === "list") return g.fx ? [even(1)] : [3, 2, 1].map(even);
-    const len = U.map(u => txt(u).length), byBudget = b => { const out = []; let c_ = [], s = 0; U.forEach((u, i) => { const w = K.kind === "memo" && u.tagName === "TABLE" ? Math.max(len[i], 160) : len[i];
-      if (c_.length && (s + w > b || c_.length >= 4)) { out.push(c_); c_ = []; s = 0 } c_.push(u); s += w }); if (c_.length) out.push(c_); return out };
+    /* 13.12: единица без текста (строки для ответа, пустые поля) не начинает новый кусок — остаётся с текстом, к которому относится (иначе «пустая страница») */
+    const blank = U.map(u => !txt(u).trim()), len = U.map(u => txt(u).length), byBudget = b => { const out = []; let c_ = [], s = 0; U.forEach((u, i) => { const w = K.kind === "memo" && u.tagName === "TABLE" ? Math.max(len[i], 160) : len[i];
+      if (c_.length && !blank[i] && (s + w > b || c_.length >= 4)) { out.push(c_); c_ = []; s = 0 } c_.push(u); s += w }); if (c_.length) out.push(c_); return out };
     return (K.kind === "memo" ? [320, 220, 140, 1] : [420, 300, 200, 1]).map(byBudget);
   }
   function mKey(g) {                        // пары: номер левого пункта → буква ответа (ключ check.json)
@@ -325,8 +333,9 @@
     : ([...String(b.textContent || "").trim()][0] || "•");
   let rimObs = null, rimFor = null, lastIt = null;
   function popShow(btn, html, wide) {
-    if (!popEl.hidden && popEl._b === btn) return popHide();
-    popEl.innerHTML = `<button type="button" class="sd-gm-popx" aria-label="${esc(RTX.close)}">✕</button><div class="sd-gm-popb">${html}</div>`; popEl.hidden = false; popEl._b = btn;
+    const key = (btn.title || "") + "|" + btn.textContent;            // кнопки ободка перестраиваются — узнаём «ту же» кнопку по подписи
+    if (!popEl.hidden && (popEl._b === btn || popEl._key === key)) return popHide();
+    popEl._key = key; popEl.innerHTML = `<button type="button" class="sd-gm-popx" aria-label="${esc(RTX.close)}">✕</button><div class="sd-gm-popb">${html}</div>`; popEl.hidden = false; popEl._b = btn;
     if (!popEl.parentNode) document.body.appendChild(popEl); popEl._w = wide || 340; popPlace(btn);
   }
   function popPlace(btn) {
@@ -336,20 +345,29 @@
     popEl.querySelector(".sd-gm-popx").onclick = popHide;
   }
   /* картинка под 💡 — в самое просторное свободное место (над заданием, под ним или сбоку от круга), чтобы вопросы оставались видны; окно можно перетащить */
+  /* картинка под 💡 (13.12): только внутри круга — не заходит на ободок; место — над заданием или под ним (с учётом бусин и слов сцены),
+     ширина по хорде круга на дальнем крае картинки; не хватает места — по центру круга поверх задания (вписанный прямоугольник) */
   function picPlace(g, rb) {
     const im = popEl.querySelector(".sd-gm-pic img,.sd-gm-pic svg"); if (!im) return popPlace(rb);
-    const a = (im.naturalWidth && im.naturalHeight) ? im.naturalWidth / im.naturalHeight : 1.6, W = innerWidth, H = innerHeight, sb = document.querySelector(".sitebar .sb-dock");
-    const Bs = [...g.el.querySelectorAll(".gm-lens")].map(b => b.getBoundingClientRect()).filter(r => r.height);
-    const top = Bs.length ? Math.min(...Bs.map(r => r.top)) : RG.cy, bot = Bs.length ? Math.max(...Bs.map(r => r.bottom)) : RG.cy, yb = H - (sb ? sb.offsetHeight + 16 : 12), yt = Math.max(10, (RG.top || 0) + 8);
-    const side = Math.max(10, RG.cx - RG.Rx - BAND - 10);
-    const regs = [[10, yt, W - 10, top - 12], [10, bot + 12, W - 10, yb], [10, 10, side, yb], [W - side, 10, W - 10, yb]];
-    popEl.style.width = "640px"; im.style.maxHeight = "none"; const ih = im.getBoundingClientRect().height, extra = popEl.offsetHeight - ih;
-    let best = null; regs.forEach(([x0, y0, x1, y1]) => { const w = Math.min(x1 - x0 - 34, (y1 - y0 - extra) * a, 820); if (w > 0 && (!best || w > best.w)) best = { w, x0, y0, x1, y1 } });
-    if (!best || best.w < 260) { im.style.maxHeight = ""; popEl._w = 640; return popPlace(rb) }
-    let w = best.w; for (let i = 0; i < 4; i++) { popEl.style.width = Math.round(w + 34) + "px"; im.style.maxHeight = Math.floor(w / a) + "px";
-      const over = popEl.offsetHeight - (best.y1 - best.y0); if (over <= 0) break; w = Math.max(200, w - over * a - 4) }
-    const h = popEl.offsetHeight; popEl.style.left = Math.round((best.x0 + best.x1) / 2 - popEl.offsetWidth / 2) + "px";
-    popEl.style.top = Math.round(Math.max(best.y0, Math.min(best.y1 - h, (best.y0 + best.y1) / 2 - h / 2))) + "px";
+    const a = (im.naturalWidth && im.naturalHeight) ? im.naturalWidth / im.naturalHeight : 1.6, { cx, cy, R } = RG, A = RG.Rx - 18, B = R - 18;
+    const occ = [...g.el.querySelectorAll(".gm-lens")].concat(FX.on ? [...fxEl.querySelectorAll(".sd-fx-bd,.ia-chip")] : []).filter(e => e.getClientRects().length).map(e => e.getBoundingClientRect()).filter(r => r.height);
+    const top = occ.length ? Math.min(...occ.map(r => r.top)) : cy, bot = occ.length ? Math.max(...occ.map(r => r.bottom)) : cy;
+    const yIn0 = Math.max(cy - B, ringTop() ? ringTop() + 8 : 0), yIn1 = cy + B;
+    const half = y => { const k = (y - cy) / B; return Math.abs(k) >= 1 ? 0 : A * Math.sqrt(1 - k * k) };
+    popEl.style.width = "520px"; im.style.maxHeight = "none"; const ih = im.getBoundingClientRect().height, extra = popEl.offsetHeight - ih, padX = 34;
+    const fit = (ya, yb, up) => {          // лучший прямоугольник в полосе [ya, yb], прижатый к заданию (up — полоса над ним)
+      let best = null; for (let h = yb - ya; h >= 120; h -= 8) { const y0 = up ? yb - h : ya, far = up ? y0 : y0 + h, w = Math.min(2 * half(far) - padX, (h - extra) * a, 900);
+        if (w > 0 && (!best || w > best.w)) best = { w, y0, h } } return best };
+    const cand = [top - 14 > yIn0 + 120 ? fit(yIn0, top - 14, true) : null, yIn1 - (bot + 14) > 120 ? fit(bot + 14, yIn1, false) : null].filter(Boolean).sort((x, y) => y.w - x.w);
+    const up = !!(cand[0] && cand[0].w >= 220 && cand[0].y0 < top);
+    let w, y0;
+    if (cand[0] && cand[0].w >= 220) { w = cand[0].w; y0 = cand[0].y0 }
+    else { const hh = 1 / Math.sqrt((a / A) ** 2 + (1 / B) ** 2) * .92, ww = a * hh; w = 2 * ww - padX; y0 = cy - hh }
+    const inE = (x, y) => ((x - cx) / A) ** 2 + ((y - cy) / B) ** 2 <= 1.0001;
+    for (let i = 0; i < 12; i++) { popEl.style.width = Math.round(w + padX) + "px"; im.style.maxHeight = Math.floor(w / a) + "px";
+      const pw = popEl.offsetWidth, ph = popEl.offsetHeight, t = up ? top - 14 - ph : (cand[0] && cand[0].w >= 220 ? y0 : cy - ph / 2), l = cx - pw / 2;
+      popEl.style.left = Math.round(l) + "px"; popEl.style.top = Math.round(t) + "px";
+      if ([[l, t], [l + pw, t], [l, t + ph], [l + pw, t + ph]].every(p_ => inE(p_[0], p_[1]))) break; w *= .92 }
   }
   popEl.addEventListener("pointerdown", e => {
     if (e.button || e.target.closest("button,a,input,textarea,.ia-chip,[contenteditable]")) return; e.preventDefault();
@@ -358,9 +376,9 @@
     const up = () => { popEl.classList.remove("drag"); removeEventListener("pointermove", mv); removeEventListener("pointerup", up) };
     addEventListener("pointermove", mv); addEventListener("pointerup", up);
   });
-  function popHide() { popEl.hidden = true; popEl._b = null; bankOut() }
-  document.addEventListener("pointerdown", e => { const g = G[cur];
-    if (!popEl.hidden && !popEl.contains(e.target) && !e.target.closest(".sd-gm-rb,.sd-gm-ok,.sd-gm-prev,.sd-gm-ck") && !(g && g.el.contains(e.target))) popHide() }, true);
+  function popHide() { popEl.hidden = true; popEl._b = null; popEl._key = ""; popEl._keep = false; bankOut() }
+  document.addEventListener("pointerdown", e => { const g = G[cur];          // 💡 (popEl._keep) остаётся, пока не нажмут 💡 ещё раз или ✕
+    if (!popEl.hidden && !popEl._keep && !popEl.contains(e.target) && !e.target.closest(".sd-gm-rb,.sd-gm-ok,.sd-gm-prev,.sd-gm-ck") && !(g && g.el.contains(e.target))) popHide() }, true);
   /* 💡 рамка слов (12.12, просьба преподавателя): во всплывашке — настоящие слова рамки (слой interact.py: нажать слово, потом пропуск, или перетащить);
      вставленное слово само становится нужной формой из ключа (check.json), если это то же слово (Mathematikerin → Mathematikerinnen, einbringen → eingebracht). */
   let bankPh = null, bankEl = null;
@@ -579,7 +597,7 @@
   }, true);
   document.addEventListener("focusout", e => { const gap = e.target.closest && e.target.closest(".gap.ia-w"); if (FX.on && gap && FX.g && FX.g.el.contains(gap)) setTimeout(() => { if (!FX.g) return; fixForms(); if (!gap._fx && !(gap._fly > Date.now() - 600)) fxJudge(FX.g, gap, true) }, 60) });
   document.addEventListener("focusout", e => { if (FX.on && FX.g && e.target.matches && e.target.matches("input,textarea") && FX.g.el.contains(e.target)) setTimeout(() => FX.g && fxEval(FX.g, true), 60) });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !popEl.hidden) popHide() });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !popEl.hidden && !popEl._keep) popHide() });
   document.addEventListener("pointerdown", e => { const g = G[cur]; if (!RG.on || !g || !g.el.contains(e.target)) return; const it = e.target.closest("p,li,.gm-mL,.sd-gm-fc"); if (it && g.el.contains(it)) lastIt = it }, true);
   document.addEventListener("focusin", e => { const g = G[cur]; if (!RG.on || !g || !g.el.contains(e.target)) return; const it = e.target.closest("p,li,.gm-mL"); if (it) lastIt = it }, true);
   function micGo(rb) {                     // 🎤 на ободке — пункт, с которым ученик работал последним (если он виден), иначе первый видимый без ответа
@@ -602,14 +620,14 @@
     if (h || task) tools.push({ ico: "ℹ️", t: RTX.task, fn: rb => popShow(rb, `<b class="sd-gm-pt">${esc(ttl())}</b>${task ? `<p>${esc(txt(task))}</p>` : ""}`) });
     const bank = g.el.querySelector(".box.ia-bank");
     const H2 = hints.map(x => { if (!bank || !x.contains(bank)) return x.innerHTML; const k = x.cloneNode(true); k.querySelectorAll(".box.ia-bank").forEach(b => b.remove()); return k.innerHTML }).filter(h_ => h_.replace(/<[^>]*>/g, "").trim());
-    const pics = [...g.el.querySelectorAll(".pic")].filter(x => x.querySelector("img,svg"));     // картинка к заданию (описание картинки) — под 💡
+    const pics = g.els.flatMap(e => e.matches(".pic") ? [e] : [...e.querySelectorAll(".pic")]).filter(x => x.querySelector("img,svg"));     // картинка и внутри упражнения, и отдельным блоком перед ним     // картинка к заданию (описание картинки) — под 💡
     if (hints.length || bank || pics.length) tools.push({ ico: "💡", t: RTX.hints, fn: rb => { popShow(rb, (pics.length ? `<div class="sd-gm-picslot"></div>` : "") + (bank ? `<div class="sd-gm-bankslot"></div>` : "") + H2.map(h_ => `<div class="sd-gm-ph">${h_}</div>`).join(""), pics.length ? 640 : 0);
-      if (popEl.hidden) return; const ps = popEl.querySelector(".sd-gm-picslot"); if (ps) pics.forEach(x => { const k = x.cloneNode(true); k.removeAttribute("style"); k.className = "sd-gm-pic"; ps.appendChild(k) });
+      if (popEl.hidden) return; popEl._keep = true; const ps = popEl.querySelector(".sd-gm-picslot"); if (ps) pics.forEach(x => { const k = x.cloneNode(true); k.removeAttribute("style"); k.className = "sd-gm-pic"; ps.appendChild(k) });
       if (bank) bankIn(bank); if (pics.length) { picPlace(g, rb); popEl.querySelectorAll(".sd-gm-pic img").forEach(im => { if (!im.complete) im.onload = () => picPlace(g, rb) }) } } });
     if (g.el.querySelector(".sd-va-b,.sd-gm-dmic")) tools.push({ ico: "🎤", t: RTX.mic, fn: micGo });
     const scb = [...page.querySelectorAll(":scope>.sc-bar")].find(b => b.dataset.ex === g.num), scc = scb && scb.querySelector(".sc-chk");
     if (scc) tools.push({ ico: "✔️", t: RTX.chk, fn: rb => {       // самопроверка ЕПД: результат и ключ — во всплывашке (второе нажатие закрывает)
-      if (!popEl.hidden && popEl._b === rb) return popHide();
+      if (!popEl.hidden && (popEl._b === rb || popEl._key === (rb.title || "") + "|" + rb.textContent)) return popHide();
       if (!scc.disabled) scc.click(); const res = scb.querySelector(".sc-res"), key = scb.querySelector(".sc-key");
       popShow(rb, scc.disabled ? `<div class="sd-gm-ph">${esc(scc.textContent)}</div>` : (res && txt(res).trim() ? `<div class="sd-gm-ph"><b>${esc(txt(res))}</b></div>` : "") + (key ? `<div class="sd-gm-ph">${key.innerHTML}</div>` : ""), key ? 480 : 0) } });
     if (fxCan(g, g.ckK)) tools.push({ ico: g.fx ? "☰" : "◎", t: g.fx ? FXT.list : FXT.stage, fn: () => { LSs("sd_fx", g.fx ? "0" : "1"); fxOut(); g.ckK = undefined; g.pi = null; g.ck = 0; ringFit(true) } });
@@ -661,7 +679,7 @@
   function ringOff() {
     if (!RG.on) return; RG = { on: false }; window.sdRing = RG;
     const R_ = document.documentElement; R_.classList.remove("gm-ring"); ["--rl", "--rz", "--rx", "--ry", "--rsb"].forEach(k => R_.style.removeProperty(k));
-    ringEl.remove(); navEl.remove(); ckEl.remove(); rimB.remove(); popHide(); fxOut(); document.documentElement.classList.remove("gm-scene");
+    ringEl.remove(); navEl.remove(); ckEl.remove(); rimB.remove(); popHide(); fxOut(); sideOff(); document.documentElement.classList.remove("gm-scene");
     if (sceneDone) { sceneDone = false; clearTimeout(snowT) } document.querySelectorAll(".sd-gm-snow").forEach(x => x.remove());
     bar.querySelectorAll("button").forEach(b => { b.style.left = ""; b.style.top = "" });
     G.forEach(g => { g.el.querySelectorAll(".gm-ck-off,.gm-mL,.gm-mC,.gm-mR").forEach(x => x.classList.remove("gm-ck-off", "gm-mL", "gm-mC", "gm-mR")); g.el.querySelectorAll(".gm-lens").forEach(x => { x.classList.remove("gm-lens"); x.style.maxWidth = "" }); g.cks = null });
@@ -725,10 +743,13 @@
     const AT = AN.map(el => TF.map(k => [el.style.getPropertyValue(k), el.style.getPropertyPriority(k)]));
     AN.forEach(el => TF.forEach(k => el.style.setProperty(k, "none", "important")));
     if (g) {
-      if (!keepPlan || g.ckK === undefined) { g.ckK = ckUnits(g); g.fx = fxWant(g, g.ckK); g.fxBank = !!(g.fx && fxBankOf(g)); g.ckO = ckOpts(g, g.ckK) }
+      if (!keepPlan || g.ckK === undefined) { g.ckK = ckSeen(g, ckUnits(g)); g.fx = fxWant(g, g.ckK); g.fxBank = !!(g.fx && fxBankOf(g)); g.ckO = ckOpts(g, g.ckK) }
       R_.classList.toggle("fx", !!g.fx);
       const O = g.ckO, pMin = Math.min(O.length - 1, g.piMin || 0), Qs = [1, 1.1, 1.2, 1.3].filter(x => x <= qMax + .001), Zs = g.fx ? [1.6, 1.45, 1.32, 1.2, 1.1, 1, .92] : [1.14, 1.04, .95];
-      const tryOne = (pi, q, z) => { if (!keepPlan || pi !== g.pi) ckApply(g, 0, O[pi]); RG.Rx = R * q; return lensFit(g, q, z) ? { pi, q, z } : null };
+      /* 13.12: при смене деления остаёмся на том же месте упражнения (кусок с первой единицей текущего куска) и мерим именно его — раньше мерили один кусок, а показывали первый */
+      const uk = u => Array.isArray(u) ? u[0] : u, anchor = g.cks && g.cks[g.ck] ? uk(g.cks[g.ck][0]) : null, ck0 = g.ck || 0;
+      const ckFor = P => { if (!P) return 0; if (!anchor) return Math.min(ck0, P.length - 1); const k = P.findIndex(ch => ch.some(u => uk(u) === anchor)); return k >= 0 ? k : 0 };
+      const tryOne = (pi, q, z) => { if (!keepPlan || pi !== g.pi) { g.ck = ckFor(O[pi]); ckApply(g, 0, O[pi]) } RG.Rx = R * q; return lensFit(g, q, z) ? { pi, q, z } : null };
       if (keepPlan && g.pi != null) pick = tryOne(g.pi, rgQ, rgZ) || null;
       if (!pick) search: for (let pi = pMin; pi < O.length; pi++) for (const q of Qs) for (const z of Zs) { pick = tryOne(pi, q, z); if (pick) break search }
       if (!pick) { const pi = O.length - 1, q = Qs[Qs.length - 1]; for (const z of [.86, .8]) { pick = tryOne(pi, q, z); if (pick) break } }
@@ -736,7 +757,7 @@
         AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
         g.noRing = innerWidth + "x" + innerHeight; rgBusy = false; RG.on = true; ringOff(); ckApply(g, 0, null); upd(); return;
       }
-      if (g.pi !== pick.pi || !keepPlan) { if (g.pi != null && g.pi !== pick.pi) g.ck = 0; g.pi = pick.pi; ckApply(g, 0, O[pick.pi]) }
+      if (g.pi !== pick.pi || !keepPlan) { g.ck = ckFor(O[pick.pi]); g.pi = pick.pi; ckApply(g, 0, O[pick.pi]); S.ck = S.ck || {}; S.ck[cur] = g.ck; save() }
       rgQ = pick.q; rgZ = pick.z; RG.Rx = R * pick.q; lensFit(g, pick.q, pick.z);
     }
     AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
@@ -746,9 +767,48 @@
     ringEl.style.left = cx - O2x - 20 + "px"; ringEl.style.top = cy - O2y - 20 + "px"; ringEl.style.width = 2 * O2x + 40 + "px"; ringEl.style.height = 2 * O2y + 40 + "px";
     ckEl.style.left = cx + "px"; ckEl.style.top = (Math.min(cy + R - 24, H - 86)) + "px"; R_.style.setProperty("--rsb", "6px");
     rgNat = page.offsetHeight; const was = RG; RG = { on: true, cx, cy, R, Rx, Ro: R + BAND, Rox: Ox, Ro2: O2y, Ro2x: O2x, top: ringTop(), z: rgZ, card: g ? g.el : null }; window.sdRing = RG;
-    navPaint(); barPlace(); paintCk(g); rimSync(); sceneOn(); fxLayout(g);
+    sideMenu(); navPaint(); barPlace(); paintCk(g); rimSync(); sceneOn(); fxLayout(g); if (g) seeWatch(g);
+    if (g && !popEl.hidden && popEl._b && popEl.querySelector(".sd-gm-pic")) picPlace(g, popEl._b);       // картинка 💡 — заново по новому кругу / куску
     if (first || !was.card || was.card !== RG.card || was.Rx !== Rx) try { document.dispatchEvent(new CustomEvent("gm:ring", { detail: RG })) } catch (e) { }
     rgBusy = false;
+  }
+  /* 13.12: страховка — содержимое не должно оставаться невидимым из-за анимации появления (её могли перезапускать замеры, синхронизация, фон):
+     через 2,5 с всё видимое, но прозрачное, — довести анимацию до конца */
+  let seeT = 0; function seeWatch(g) { clearTimeout(seeT); seeT = setTimeout(() => { if (G[cur] !== g) return;
+    for (const e of g.el.querySelectorAll("*")) { if (!e.getClientRects().length || +getComputedStyle(e).opacity > .2) continue;
+      (e.getAnimations ? e.getAnimations() : []).forEach(a => { const t = a.effect && a.effect.getComputedTiming(); if (t && isFinite(t.endTime)) try { a.finish() } catch (x) { } }) } }, 2500) }
+  /* =================== 🧭 меню сайта — по бокам круга (13.12, этап 1 единого вида) ===================
+     Разделы сайта уходят с нижней панели на обе стороны круга: слева — первая половина вкладок, справа — вторая и «Заметки / Доска / Войти»;
+     каждая пилюля стоит у внешнего края ободка и вместе они повторяют его изгиб (нижние ближе к центру). Логотип — в левом верхнем углу.
+     Места сбоку мало (узкий экран) — остаётся нижняя панель. Дошечки и заметки (mn.js) ставятся над меню (window.sdSideMenu). */
+  const SIDE_T = ["transform", "rotate", "translate", "scale"];
+  function sideOff() {
+    const R_ = document.documentElement; if (!R_.classList.contains("gm-side")) return; R_.classList.remove("gm-side"); window.sdSideMenu = null;
+    document.querySelectorAll(".sitebar [data-gs]").forEach(e => { e.style.left = e.style.top = ""; e.removeAttribute("data-gs") });
+    try { window.dispatchEvent(new Event("resize")) } catch (e) { }
+  }
+  function sideMenu() {
+    const R_ = document.documentElement, dock = document.querySelector(".sitebar .sb-dock"); if (!dock || !RG.on || IN_MEET) return sideOff();
+    const tabs = [...dock.querySelectorAll(".sb-tabs>.sb-tab")], tools = [...dock.querySelectorAll(":scope>.sb-mn,:scope>.sb-pad,:scope>.sb-acc")], brand = dock.querySelector(".sb-brand");
+    if (tabs.length < 2) return sideOff();
+    const wasOn = R_.classList.contains("gm-side"); R_.classList.add("gm-side");
+    tabs.concat(tools).forEach(e => { if (!e.hasAttribute("data-gs")) e.setAttribute("data-gs", "m") });      // мерить — уже отдельными пилюлями
+    const Ro = RG.R + BAND, Rox = RG.Rx + BAND, W = innerWidth, H = innerHeight, gap = 18;
+    const nL = Math.ceil(tabs.length / 2), cols = { l: tabs.slice(0, nL).map(e => [e]), r: tabs.slice(nL).map(e => [e]) };
+    const wOf = row => row.reduce((s_, e) => s_ + e.offsetWidth, 0) + (row.length - 1) * 8, maxW = Math.max(...cols.l.concat(cols.r).map(wOf));
+    if (RG.cx - Rox - gap < maxW + 14) { if (wasOn) sideOff(); else R_.classList.remove("gm-side"); return }
+    const step = Math.max(44, Math.min(54, (H * .46) / Math.max(cols.l.length, cols.r.length))), out = {};
+    const obst = [...document.querySelectorAll(".sd-gm-bar>button,.sd-gm-rimb button,.sd-gm-nav .sd-gm-b,.smn-tab,.smn-tabs")].filter(o => o.getClientRects().length).map(o => o.getBoundingClientRect()).filter(o => o.width);
+    const hit = (x, y, w, h) => obst.some(o => x < o.right + 10 && x + w > o.left - 10 && y < o.bottom + 6 && y + h > o.top - 6);
+    ["l", "r"].forEach(sd => { const rows = cols[sd], hTot = (rows.length - 1) * step, y0 = Math.min(H - 30 - hTot, RG.cy + RG.R * .06); out[sd] = y0 - 26;
+      rows.forEach((row, k) => { const y = y0 + k * step, dy = Math.min(Ro, Math.abs(y - RG.cy)), ex = Rox * Math.sqrt(1 - (dy / Ro) ** 2), w = wOf(row);
+        let x = sd === "l" ? RG.cx - ex - gap - w : RG.cx + ex + gap; const h0 = row[0].offsetHeight || 40;
+        for (let t = 0; t < 40 && hit(x, y - h0 / 2, w, h0); t++) x += sd === "l" ? -8 : 8;       // не на кнопки ободка («Пропустить», компас…)
+        x = Math.max(10, Math.min(W - 10 - w, x));
+        row.forEach(e => { e.setAttribute("data-gs", sd); e.style.left = Math.round(x) + "px"; e.style.top = Math.round(y - e.offsetHeight / 2) + "px"; x += e.offsetWidth + 8 }) }) });
+    if (brand) { brand.setAttribute("data-gs", "b"); brand.style.left = "18px"; brand.style.top = "16px" }
+    let tx = W - 18; [...tools].reverse().forEach(e => { e.setAttribute("data-gs", "t"); tx -= e.offsetWidth; e.style.left = Math.round(tx) + "px"; e.style.top = "16px"; tx -= 8 });     // Заметки · Доска · Войти — правый верхний угол
+    window.sdSideMenu = out; if (!wasOn) { try { document.dispatchEvent(new CustomEvent("gm:ring", { detail: RG })) } catch (e) { } ringLater(40, true, true) }      // нижняя панель ушла — круг перемеряем по всей высоте
   }
   const ringLater = (ms, force, keep) => { clearTimeout(rgT); rgT = setTimeout(() => ringFit(force, keep), ms == null ? 80 : ms) };
   addEventListener("resize", () => ringLater(120, true));
@@ -971,10 +1031,14 @@
   }
   async function mCollage(g) {
     const ex = g.el, im = ex.querySelector("img.collage"), box = content(ex);
-    if (box.querySelector(".sd-gm-flip")) { if (ex._gmFlip) ex._gmFlip(); return }
+    if (ex.querySelector(".sd-gm-flip")) { if (ex._gmFlip) ex._gmFlip(); return }
     if (!im || ex._gmCol) return; ex._gmCol = 1;
-    const words = colWords(await meta()); await imgReady(im); ex._gmCol = 0;
-    if (!words.length || box.querySelector(".sd-gm-flip") || !im.naturalWidth) return;
+    let words = colWords(await meta()); await imgReady(im); ex._gmCol = 0;
+    if (!words.length) {      /* 13.12: нет списка слов в meta.json (ЕПД, MSA…) — слова из подписи коллажа (alt «Коллаж: w1, w2, …»), чтобы коллаж везде был карточками */
+      const a = String(im.getAttribute("alt") || "").replace(/^[^:]*:\s*/, ""), L_ = a.split(/\s*[,;·]\s*/).map(x => x.trim()).filter(Boolean);
+      if (L_.length >= 4) words = L_.map(w => ({ w, tr: "", ex: "" }));
+    }
+    if (!words.length || ex.querySelector(".sd-gm-flip") || !im.naturalWidth) return;
     const cols = 5, rows = Math.ceil(words.length / cols), n = Math.min(words.length, cols * rows);
     const gr = detectGrid(im, cols, rows) || { X: [...Array(cols)].map((_, i) => [i / cols, (i + 1) / cols]), Y: [...Array(rows)].map((_, i) => [i / rows, (i + 1) / rows]) };
     const wrap = document.createElement("div"); wrap.className = "sd-gm-flip"; wrap.style.setProperty("--gm-src", `url("${im.src}")`);
@@ -989,7 +1053,8 @@
         `<span class="sd-gm-fcap" lang="de" aria-hidden="true">${esc(W.w.replace(/\s*\(nur Plural\)/, ""))}</span></button>`;
     }
     wrap.innerHTML = html + `</div>`;
-    box.appendChild(wrap); ex.classList.add("gm-cards");
+    const host = im.closest(".it");      // 13.12: карточки — рядом с блоком коллажа (.it прячется), а не внутри него: в ЕПД .it — прямой ребёнок упражнения
+    if (host && ex.contains(host)) host.after(wrap); else box.appendChild(wrap); ex.classList.add("gm-cards");
     const fs = [...wrap.querySelectorAll(".sd-gm-fc")], fstore = () => { S.flip = fs.map((b, i) => b.getAttribute("aria-pressed") === "true" ? i : -1).filter(i => i >= 0); save(); gmPush() };
     fs.forEach((b, i) => { b.setAttribute("aria-pressed", (S.flip || []).includes(i)); b.onclick = () => { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); fstore() } });
     wrap.querySelector(".sd-gm-fall").onclick = () => { const on = fs.some(b => b.getAttribute("aria-pressed") !== "true");
@@ -1612,7 +1677,7 @@
     if (!GAME_OK) { ON = false; return }
     if (ON) setMode(true); else document.body.appendChild(pill);
     window.addEventListener("resize", () => { if (MENU) { menuClose() } });
-    window.__gm.go = go; window.__gm.groups = G; window.__gm.mode = setMode; window.__gm.menu = menuOpen;
+    window.__gm.go = go; window.__gm.ck = k => ckGo(k); window.__gm.groups = G; window.__gm.mode = setMode; window.__gm.menu = menuOpen;
   }
   { let did = false; const s = () => { if (!did) { did = true; start(); vInit() } };
     if ((window.__ia && window.__ia.ready) || (!window.__iaLayer && document.readyState === "complete")) s();
@@ -1778,6 +1843,22 @@ html.gm-ring .sd-gm-bar>.sd-gm-ok{background:linear-gradient(#3F8E78,#2D6F5D)!im
 html.gm-ring .sd-gm-ok.more .sd-gm-okm{display:inline}
 html.gm-ring .sd-gm-ok.more .sd-gm-okt,html.gm-ring .sd-gm-ok.more .sd-gm-okn{display:none}
 html.gm-ring .sd-gm-ok.more{background:linear-gradient(#4C77A6,#2F5784)!important;border-color:#24476E!important}
+/* 🧭 меню по бокам круга */
+html.gm-side .sitebar{position:fixed!important;inset:0!important;padding:0!important;pointer-events:none!important;background:none!important;z-index:860}
+html.gm-side .sitebar .sb-dock{position:static!important;display:contents!important}
+html.gm-side .sitebar .cr-dock,html.gm-side .sitebar .cr-on,html.gm-side .sitebar .sx-garland{display:none!important}
+html.gm-side .sitebar .sb-tabs{display:contents!important}
+html.gm-side .sitebar [data-gs]{width:max-content!important;display:flex!important;align-items:center;position:fixed!important;pointer-events:auto;margin:0!important;transition:left .45s cubic-bezier(.3,.9,.3,1),top .45s cubic-bezier(.3,.9,.3,1),box-shadow .2s,background .2s,transform .2s}
+html.gm-side .sitebar .sb-tab[data-gs],html.gm-side .sitebar .sb-acc[data-gs],html.gm-side .sitebar .sb-mn[data-gs],html.gm-side .sitebar .sb-pad[data-gs]{
+ background:linear-gradient(180deg,#FFFFFF,#EEF3F8)!important;border:1px solid rgba(150,170,195,.55)!important;border-radius:999px!important;color:#2B3F5A!important;
+ box-shadow:0 8px 18px -10px rgba(27,42,68,.55),inset 0 1px 0 #fff!important;height:40px}
+html.gm-side .sitebar .sb-tab[data-gs] span{display:inline!important}
+html.gm-side .sitebar .sb-tab[data-gs]:hover,html.gm-side .sitebar .sb-acc[data-gs]:hover,html.gm-side .sitebar .sb-mn[data-gs]:hover,html.gm-side .sitebar .sb-pad[data-gs]:hover{
+ box-shadow:0 10px 22px -10px rgba(27,42,68,.6),0 0 0 4px rgba(150,180,215,.3),inset 0 1px 0 #fff!important;transform:translateX(var(--gsx,0))}
+html.gm-side .sitebar .sb-tab[data-gs="l"]{--gsx:4px}html.gm-side .sitebar [data-gs="r"]{--gsx:-4px}
+html.gm-side .sitebar .sb-tab.on[data-gs]{background:linear-gradient(180deg,#4A6890,#36506F)!important;color:#fff!important;border-color:#2F4662!important}
+html.gm-side .sitebar .sb-tab.on[data-gs] svg{stroke:#fff!important;color:#fff!important}
+html.gm-side .sitebar .sb-brand[data-gs]{opacity:.9;gap:8px}html.gm-side .sitebar .sb-brand[data-gs] b{display:block!important;font-size:13px;line-height:1.05;color:#2B3F5A}
 html.gm-ring .sitebar{position:fixed!important;top:auto!important;bottom:var(--rsb,6px)!important;left:0;right:0;padding:0 14px!important;z-index:860}
 html.gm-ring .sitebar .sb-dock{max-width:max-content}
 html.gm-ring .sd-gm-pill{display:none}

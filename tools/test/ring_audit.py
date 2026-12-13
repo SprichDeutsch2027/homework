@@ -29,7 +29,7 @@ for d in sorted(glob.glob(os.path.join(REPO, "lessons", "*"))):
     m = re.search(r"_(\d{4}-\d{2}-\d{2})(?:_\d+)?$", d)
     if not m or m.group(1) < "2026-12-12" or FLT not in d: continue
     for f in sorted(glob.glob(os.path.join(d, "part*.html"))): pages.append(os.path.relpath(f, REPO))
-JS = r"""()=>{const R=window.sdRing, g=document.querySelector('.gm-show'); if(!R||!R.on||!g) return {skip:1};
+JS = r"""()=>{const R=window.sdRing, g=document.querySelector('.gm-card')||document.querySelector('.gm-show'); if(!R||!R.on||!g) return {skip:1};
  const W=innerWidth,H=innerHeight, m=2, inE=(x,y)=>((x-R.cx)/(R.Rx-m))**2+((y-R.cy)/(R.R-m))**2<=1, bad=[], off=[];
  for (const e of g.querySelectorAll('*')) { if (e.closest('svg') || !e.getClientRects().length) continue; const r=e.getBoundingClientRect(); if (r.width<3||r.height<3) continue;
    const cs=getComputedStyle(e); if (cs.visibility==='hidden' || +cs.opacity===0) continue;
@@ -38,7 +38,13 @@ JS = r"""()=>{const R=window.sdRing, g=document.querySelector('.gm-show'); if(!R
    if (!seen) continue; const tag=(e.getAttribute('class')||e.tagName).slice(0,28);
    if (r.bottom<0||r.top>H||r.right<0||r.left>W) { off.push(tag); continue }
    if (![[r.left,r.top],[r.right,r.top],[r.left,r.bottom],[r.right,r.bottom]].every(p=>inE(p[0],p[1]))) bad.push(tag+'@'+Math.round(r.left)+','+Math.round(r.top)+' '+Math.round(r.width)+'x'+Math.round(r.height)) }
- const h=g.querySelector('h2 .num'); return {n:h?h.textContent:'?', z:R.z, bad:bad.slice(0,4), nb:bad.length, off:off.slice(0,3), no:off.length} }"""
+ const h=g.querySelector('h2 .num');
+ /* пусто? — есть ли хоть что-то видимое (непрозрачное) внутри круга: текст, картинка, поле, карточка */
+ const op=e=>{let o=1; for(let x=e;x&&x!==document.body;x=x.parentElement) o*=+getComputedStyle(x).opacity; return o};
+ let seen=0; for (const e of g.querySelectorAll('*')) { if (!e.getClientRects().length) continue; const r=e.getBoundingClientRect(); if (r.width<4||r.height<4||r.bottom<0||r.top>H) continue;
+   const cs=getComputedStyle(e); const vis=[...e.childNodes].some(n=>n.nodeType===3&&n.data.trim())||/^(IMG|CANVAS|INPUT|TEXTAREA|VIDEO)$/.test(e.tagName)||(cs.backgroundImage!=='none'&&r.width>40);
+   if (vis && cs.visibility!=='hidden' && op(e)>.5) { seen++; if (seen>2) break } }
+ return {n:h?h.textContent:'?', z:R.z, bad:bad.slice(0,4), nb:bad.length, off:off.slice(0,3), no:off.length, empty:seen===0} }"""
 # дождаться конца конечных анимаций (появление, поворот «колеса»), чтобы мерить итог, а не середину движения
 WAIT = """async()=>{for(let k=0;k<30;k++){const A=document.getAnimations().filter(a=>{const t=a.effect&&a.effect.getComputedTiming();return t&&isFinite(t.endTime)&&a.playState==='running'});
  if(!A.length)break; await new Promise(r=>setTimeout(r,120))} await new Promise(r=>setTimeout(r,200))}"""
@@ -59,14 +65,18 @@ with sync_playwright() as p:
             for i in range(n):
                 pg.evaluate(f"()=>window.__gm.go({i})"); pg.wait_for_timeout(450)
                 pg.evaluate(WAIT)
-                r = pg.evaluate(JS)
-                if r.get("skip"):
-                    nm = pg.evaluate(f"()=>{{const g=window.__gm.groups[{i}];return g.num+(g.sheet?' (лист экзамена)':'')}}"); print(f"   {W}x{H} {pp} {nm}: обычной карточкой"); continue
-                issues = []
-                if r["nb"]: issues.append(f"за кругом {r['nb']}: {r['bad']}")
-                if r["z"] <= .74: issues.append(f"мелко z={r['z']}")
-                if r["no"]: issues.append(f"за экраном {r['no']}: {r['off']}")
-                if issues: probs += 1; print(f"✗ {W}x{H} {pp} {r['n']}: " + " · ".join(issues))
+                nck = pg.evaluate(f"()=>{{const g=window.__gm.groups[{i}];return g.cks?g.cks.length:1}}")
+                for k in range(nck):
+                  if k: pg.evaluate(f"()=>window.__gm.ck({k})"); pg.wait_for_timeout(200); pg.evaluate(WAIT)
+                  r = pg.evaluate(JS)
+                  if r.get("skip"):
+                    nm = pg.evaluate(f"()=>{{const g=window.__gm.groups[{i}];return g.num+(g.sheet?' (лист экзамена)':'')}}"); print(f"   {W}x{H} {pp} {nm}: обычной карточкой"); break
+                  issues = []
+                  if r["empty"]: issues.append("ПУСТО")
+                  if r["nb"]: issues.append(f"за кругом {r['nb']}: {r['bad']}")
+                  if r["z"] <= .74: issues.append(f"мелко z={r['z']}")
+                  if r["no"]: issues.append(f"за экраном {r['no']}: {r['off']}")
+                  if issues: probs += 1; print(f"✗ {W}x{H} {pp} {r['n']} кусок {k+1}/{nck}: " + " · ".join(issues))
             if errs: probs += 1; print(f"✗ {W}x{H} {pp} JS: {errs[:3]}")
         c.close()
     b.close()

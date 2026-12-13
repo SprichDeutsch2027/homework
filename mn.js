@@ -431,7 +431,8 @@
     const fresh = ringCard !== rg.card; ringCard = rg.card;
     const on = its.filter(x => x.mine && !x.gh).concat(notes).sort((a, b) => a.at - b.at), col = { r: top0, l: top0 };
     let n = 0; const place = (x, side) => { const b = x.b, h = b.offsetHeight || 80, o = x.L.getBoundingClientRect(); let y = col[side];
-      if (y + h > bot && col[side === "r" ? "l" : "r"] + h <= bot) { side = side === "r" ? "l" : "r"; y = col[side] }
+      const botS = sd => Math.min(bot, window.sdSideMenu && window.sdSideMenu[sd] ? window.sdSideMenu[sd] - 10 : 1e9);     // 13.12: снизу по бокам — меню сайта
+      if (y + h > botS(side) && col[side === "r" ? "l" : "r"] + h <= botS(side === "r" ? "l" : "r")) { side = side === "r" ? "l" : "r"; y = col[side] }
       const yc = y + h / 2, dy = Math.min(Rm2, Math.abs(yc - rg.cy)), ext = Rmx * Math.sqrt(1 - (dy / Rm2) * (dy / Rm2));
       let left = side === "r" ? rg.cx + ext - sw / 2 : rg.cx - ext - sw / 2; left = Math.max(6, Math.min(W - sw - 6, left));
       if (side === "r") left = Math.max(left, rg.cx + Rox + 8); else left = Math.min(left, rg.cx - Rox - 8 - sw);
