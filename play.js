@@ -238,7 +238,7 @@
     if (K.kind === "fc") return [6, 5, 4, 3].filter((p, i, a) => i === 0 || Math.ceil(n / p) !== Math.ceil(n / a[i - 1])).map(even);
     if (K.kind === "match") { if (!mKeyOk(g, U)) return [null];
       const UL = U.filter(r_ => txt(r_[0]).trim()), nl = UL.length, evL = per => { const k = Math.ceil(nl / per), p = Math.ceil(nl / k), out = []; for (let i = 0; i < nl; i += p) out.push(UL.slice(i, i + p)); return out };
-      return [5, 4, 3, 2, 1].filter(p => p < nl || p === 5).map(evL) }      // 13.12: круг ровный — при нужде и по одной паре
+      return [4, 3, 2, 1].filter(p => p < nl || p === 4).map(evL) }      // 13.12: в столбце не больше 4 пар — крупнее      // 13.12: круг ровный — при нужде и по одной паре
     if (K.kind === "list") return g.fx ? [even(1)] : [3, 2, 1].map(even);
     /* 13.12: единица без текста (строки для ответа, пустые поля) не начинает новый кусок — остаётся с текстом, к которому относится (иначе «пустая страница») */
     const blank = U.map(u => !txt(u).trim()), len = U.map(u => txt(u).length), byBudget = b => { const out = []; let c_ = [], s = 0; U.forEach((u, i) => { const w = K.kind === "memo" && u.tagName === "TABLE" ? Math.max(len[i], 160) : len[i];
@@ -248,8 +248,8 @@
   function mKey(g) {                        // пары: номер левого пункта → буква ответа (ключ check.json)
     try { const E = window.siteLX && window.siteLX.ex(g.num); if (!E || !Array.isArray(E.a)) return null;
       /* 13.12: ключ бывает и одной строкой «1h, 2e°, 3a, 4c°…» (m: "text") — разбираем пары «номер-буква» */
-      const all = E.a.map(x => String(x.a || "")).join(", "), pr = [...all.toLowerCase().matchAll(/(\d{1,2})\s*[-–—:.)]?\s*([a-zа-я])(?![a-zа-я])/g)];
-      if (E.a.length === 1 || pr.length > E.a.length) { const out = []; pr.forEach(m => { out[+m[1] - 1] = m[2] }); if (out.filter(Boolean).length >= 2) return [...out].map(x => x || "") }
+      const all = E.a.map(x => String(x.a || "")).join(", "), pr = [...all.toLowerCase().matchAll(/(?:^|[\s,;])(\d{1,2})\s*[-–—:.)]?\s*([a-z])(?![a-zа-яäöüß])/g)];      /* 13.12: только латинские буквы ответа; пояснения («на 2-м месте») не в счёт */
+      if (E.a.length === 1 || pr.length > E.a.length) { const out = []; pr.forEach(m => { if (!out[+m[1] - 1]) out[+m[1] - 1] = m[2] }); if (out.filter(Boolean).length >= 2) return [...out].map(x => x || "") }
       return E.a.map(x => { const m = String(x.a || "").trim().toLowerCase().match(/(?:^|[\s—–-])([a-zа-я])\)?\.?$/i) || String(x.a || "").trim().toLowerCase().match(/^([a-z])$/); return m ? m[1] : "" }) } catch (e) { return null }
   }
   /* пары можно делить на куски, только если по ключу известно, какой правый пункт к какому левому (иначе в куске оказались бы неподходящие половинки) */
@@ -272,7 +272,8 @@
         ch.forEach(([l, cb]) => { l.classList.toggle("gm-ck-off", !on); cb.classList.toggle("gm-ck-off", !on) });
         const R_ = ok ? idx.map(i => rights.find(r => letter(r) === key[i])) : idx.map(i => rights[i]);
         R_.forEach(r => r && r.classList.toggle("gm-ck-off", !on));
-        if (ok && on) rights.filter(r => !key.includes(letter(r))).forEach(r => R_.push(r));       /* лишние правые («два конца лишние») — в каждом куске */
+        /* 13.12: лишние правые («два конца лишние») — по одному в кусок, по кругу (слева 4 — справа 5), а не все сразу */
+        if (ok) rights.filter(r => !key.includes(letter(r))).forEach((r, j) => { const mine = j % plan.length === k; if (mine) { r.classList.toggle("gm-ck-off", !on); if (on) R_.push(r) } });
         if (on && anim) ch.flat().concat(R_).forEach(u => { if (u) { u.classList.add("gm-ck-in"); u.style.setProperty("--ckd", anim > 0 ? "26px" : "-26px") } }) });
     } else plan.forEach((ch, k) => ch.forEach(u => { u.classList.toggle("gm-ck-off", k !== g.ck); if (k === g.ck && anim) { u.classList.add("gm-ck-in"); u.style.setProperty("--ckd", anim > 0 ? "26px" : "-26px"); u.style.setProperty("--ckr", anim > 0 ? "7deg" : "-7deg") } }));
     if (anim) setTimeout(() => g.el.querySelectorAll(".gm-ck-in").forEach(x => x.classList.remove("gm-ck-in")), 520);
@@ -290,6 +291,10 @@
     ckApply(g, dir); ringFit(true, true); upd(); spin(dir * 6); if (dir > 0) glint(); if (push !== false) gmPush(true); return true;
   }
   ckEl.addEventListener("click", e => { const b = e.target.closest("button[data-k]"); if (b) ckGo(+b.dataset.k) });
+  /* 13.12: колесо мыши — страницы (куски) упражнения; к следующему упражнению — стрелкой «Дальше» */
+  let whT = 0; addEventListener("wheel", e => { if (!ON || !RG.on || Math.abs(e.deltaY) < 6) return; const g = G[cur]; if (!g || !g.cks || g.cks.length < 2) return;
+    if (e.target.closest && e.target.closest(".sd-gm-pop,textarea,.sd-gm-menu,.mt-dock,select")) return; if (Date.now() - whT < 420) return;
+    const k = g.ck + (e.deltaY > 0 ? 1 : -1); if (k < 0 || k >= g.cks.length) return; whT = Date.now(); ckGo(k) }, { passive: true });
   /* 13.12: место в упражнении — номер первой единицы текущего куска (не номер куска): так два экрана с разным делением
      (сцена / список, 3 или 2 пункта на страницу) и упражнение, перестроенное после правки собеседника, остаются на том же месте */
   const ukU = u => Array.isArray(u) ? u[0] : u;
@@ -791,7 +796,7 @@
         /* упражнение перестроено (правка собеседника, ↺): старые узлы отцепились — то же место ищем по номеру единицы */
         if (anchor && !g.ckK.U.some(u => uk(u) === anchor)) anchor = ai >= 0 && g.ckK.U[Math.min(ai, g.ckK.U.length - 1)] ? uk(g.ckK.U[Math.min(ai, g.ckK.U.length - 1)]) : null }
       R_.classList.toggle("fx", !!g.fx);
-      const O = g.ckO, pMin = Math.min(O.length - 1, g.piMin || 0), Qs = [1]      /* 13.12: круг не растягиваем в овал — всё лишнее на ободки */, Zs = g.fx ? [1.75, 1.6, 1.45, 1.32, 1.2, 1.1, 1, .92] : [1.14, 1.04, .95];
+      const O = g.ckO, pMin = Math.min(O.length - 1, g.piMin || 0), Qs = [1]      /* 13.12: круг не растягиваем в овал — всё лишнее на ободки */, Zs = g.fx ? [1.75, 1.6, 1.45, 1.32, 1.2, 1.1, 1, .92] : [1.34, 1.24, 1.14, 1.04, .95];      /* 13.12: где есть место — крупнее */
       /* 13.12: при смене деления остаёмся на том же месте упражнения (кусок с первой единицей текущего куска) и мерим именно его — раньше мерили один кусок, а показывали первый */
       const ckFor = P => { if (!P) return 0; if (!anchor) return Math.min(ck0, P.length - 1); const k = P.findIndex(ch => ch.some(u => uk(u) === anchor)); return k >= 0 ? k : 0 };
       const tryOne = (pi, q, z) => { if (!keepPlan || pi !== g.pi) { g.ck = ckFor(O[pi]); ckApply(g, 0, O[pi]) } RG.Rx = R * q; return lensFit(g, q, z) ? { pi, q, z } : null };
@@ -1770,7 +1775,7 @@ html.gm-ring .page .gm-show .sd-va-b,html.gm-ring .page .gm-show .sd-gm-dmic,htm
 html.gm-ring .page>.ex.gm-card,html.gm-ring .page>.rule.gm-card{display:block!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
 html.gm-ring .page>.ex.gm-card>.lk-fr,html.gm-ring .page .reading>.lk-fr,html.gm-ring .page .reading::before,html.gm-ring .page .reading::after{display:none!important}
 html.gm-ring .page .reading{margin:0!important;background:none!important;box-shadow:none!important;border:0!important;padding:0!important}
-html.gm-ring .page .gm-show .it,html.gm-ring .page .gm-show .match,html.gm-ring .page .gm-show .reading{margin-left:0!important}
+html.gm-ring .page .gm-show .it,html.gm-ring .page .gm-show .match,html.gm-ring .page .gm-show .reading{margin-left:auto!important;margin-right:auto!important}
 html.gm-ring .page>.ex.gm-card *{scrollbar-width:none}
 html.gm-ring .page>.ex.gm-card ::-webkit-scrollbar{display:none}
 html.gm-ring .gm-lens{margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}

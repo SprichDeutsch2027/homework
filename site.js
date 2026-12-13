@@ -3468,5 +3468,5 @@
     if (dm && dm[1] >= "2026-12-12") gmLoad() }
   /* ⭕ круг: ring.js (рисунок ободка, общий) — раньше play.js; порядок держим async=false */
   function gmLoad() { if (window.__gmLoaded) return; window.__gmLoaded = 1;
-    ["ring.js?v=2", "play.js?v=22"].forEach(f => { const s = document.createElement("script"); s.src = BASE + f; s.async = false; document.body.appendChild(s) }) }
+    ["ring.js?v=2", "play.js?v=23"].forEach(f => { const s = document.createElement("script"); s.src = BASE + f; s.async = false; document.body.appendChild(s) }) }
 })();
