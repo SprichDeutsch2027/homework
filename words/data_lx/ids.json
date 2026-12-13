@@ -37,7 +37,8 @@
 "Zwischen Dorf und Großstadt": 35,
 "Verwandte & Familienfest": 36,
 "Wohnung suchen": 37,
-"Interview 1 · Kurzvorstellung: Profil, Weiterbildung, Motivation": 38
+"Interview 1 · Kurzvorstellung: Profil, Weiterbildung, Motivation": 38,
+"Zug: Verspätung & Umbuchung": 39
 },
 "en": {
 "At the Café: Ordering Drinks": 1,
@@ -51,6 +52,7 @@
 "Months, Seasons & Birthdays": 9,
 "The Weather Today": 10,
 "Weekend Plans": 11,
-"Checkout, Bags & Receipt": 12
+"Checkout, Bags & Receipt": 12,
+"After Work: Winding Down": 13
 }
 }
