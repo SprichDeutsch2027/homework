@@ -190,7 +190,7 @@
   }
  ],
  "check": true,
- "nparts": 2,
+ "nparts": 3,
  "words2": [
   {
    "w": "der Flohmarkt",
@@ -308,5 +308,6 @@
    "ru": "недорогой, выгодный"
   }
  ],
- "part2": true
+ "part2": true,
+ "part3": true
 }
