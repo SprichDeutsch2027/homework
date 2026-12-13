@@ -132,6 +132,7 @@
     enhance(g);
     g.ck = (S.ck && +S.ck[i]) || 0; g.ckK = undefined; g.pi = null; if (typeof popHide === "function") popHide();
     upd(); gmPush(); ringFit(true);
+    if (stAfter) { const x = stAfter; stAfter = null; if (+x.cur === i) alignSt(x) }
   }
   function scrollToCard() {
     if (RG.on) return;
@@ -167,14 +168,15 @@
      • Вид: холодные «взрослые» цвета, гладкие края с тенью, узор-«безель» на ободке, иней по краям; снаружи — полупрозрачный круг для дошечек и пометок (mn.js).
      • Смена упражнения: внутри кусок уезжает/въезжает, на ободке безель поворачивается, номер подсвечивается, дошечки прилетают. */
   const IN_MEET = (() => { try { return window.parent !== window && /\/meet\.html$/.test(window.parent.location.pathname) } catch (e) { return false } })();
-  const BAND = 64, DEG = 57.2958;
+  let BAND = 78; const DEG = 57.2958;      // 13.12: ободок шире (было 64) — три грани; на невысоких экранах уже (bandFor), чтобы упражнения вписывались
   const ringEl = document.createElement("div"); ringEl.className = "sd-gm-o"; ringEl.setAttribute("aria-hidden", "true");
   ringEl.innerHTML = `<div class="sd-gm-o1"></div><div class="sd-gm-o2"></div><div class="sd-gm-o3"></div>`;
   const navEl = document.createElement("nav"); navEl.className = "sd-gm-nav"; navEl.setAttribute("aria-label", T.menu);
   const ckEl = document.createElement("div"); ckEl.className = "sd-gm-ck";
   let RG = { on: false }, rgT = 0, rgBusy = false, rgNat = 0, rgPend = false, rot = 0, rgQ = 1, rgZ = 1;
   const ringWant = () => ON && !(G[cur] && (G[cur].sheet || G[cur].noRing === innerWidth + "x" + innerHeight)) && innerWidth >= 960 && innerHeight >= 600 && !(window.matchMedia && matchMedia("print").matches);
-  const ringTop = () => IN_MEET ? (+window.sdRingTop > 0 ? +window.sdRingTop : 150) : 0;
+  const vidIn = () => !!(IN_MEET && +window.sdRingInTop > 0 && G[cur] && G[cur].fx && G[cur].vidOut !== innerWidth + "x" + innerHeight);      // сцена в видеоуроке: окна — внутри круга, вверху (meet.js)
+  const ringTop = () => IN_MEET ? (vidIn() ? +window.sdRingInTop : +window.sdRingTop > 0 ? +window.sdRingTop : 150) : 0;
   let rnS = 7; const rn = () => (rnS = rnS * 16807 % 2147483647) / 2147483647;
   const RTX = { uk: { goal: "Мета уроку", rep: "Повторення", chk: "Перевірити себе", lex: "Лексика", gram: "Граматика", speak: "Говоріння", task: "Завдання", hints: "Підказки", mic: "Відповісти голосом", flip: "Перевернути всі", page: "📘 Сторінка уроку", mine: "📚 Мої уроки", close: "Закрити" },
                ru: { goal: "Цель урока", rep: "Повторение", chk: "Проверить себя", lex: "Лексика", gram: "Грамматика", speak: "Говорение", task: "Задание", hints: "Подсказки", mic: "Ответить голосом", flip: "Перевернуть все", page: "📘 Страница урока", mine: "📚 Мои уроки", close: "Закрыть" } }[lang()] ;
@@ -185,6 +187,27 @@
   /* точка на ободке: угол по часовой от 12 часов; овал — полуоси (ax, ay) */
   const onRim = (deg, k) => { const a = deg / DEG, ax = RG.Rx + BAND * (k == null ? .5 : k), ay = RG.R + BAND * (k == null ? .5 : k); return [RG.cx + Math.sin(a) * ax, RG.cy - Math.cos(a) * ay] };
   const ellD = (cx, cy, a, b) => `M${(cx - a).toFixed(1)} ${cy.toFixed(1)}a${a.toFixed(1)} ${b.toFixed(1)} 0 1 0 ${(2 * a).toFixed(1)} 0a${a.toFixed(1)} ${b.toFixed(1)} 0 1 0 ${(-2 * a).toFixed(1)} 0Z`;
+  /* 13.12: ободок из трёх граней — внутренний скос (в тени), широкая лицевая грань, внешний скос (на свету); между гранями — мягкие тёмные переходы и светлая кромка */
+  const FAC = [0, .17, .79, 1];
+  /* профиль поперёк ободка (0 — у бумаги, 1 — снаружи): светлота граней и тёмные «долины» между ними; свет сверху — отдельным слоем */
+  function facProf(k) {
+    const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t) };
+    let L;
+    if (k < FAC[1]) L = .44 + .42 * sm(0, FAC[1] * .8, k);                                   // внутренний скос: из тени к свету
+    else if (k < FAC[2]) { const t = (k - FAC[1]) / (FAC[2] - FAC[1]); L = .80 + .14 * Math.sin(Math.PI * Math.min(1, t * 1.15)) - .10 * t }   // лицевая грань: чуть выпуклая
+    else { const t = (k - FAC[2]) / (FAC[3] - FAC[2]); L = .99 - .42 * sm(.08, 1, t) }      // внешний скос: блик у кромки, к краю — в тень
+    const g = Math.min(...[FAC[1], FAC[2]].map(f => Math.abs(k - f))), dip = Math.exp(-((g * BAND / 3.4) ** 2)) * .40;      // тёмный переход между гранями
+    L = Math.max(0, L - dip);
+    const mix = (a, b) => Math.round(a + (b - a) * L);
+    return `rgb(${mix(70, 250)},${mix(90, 252)},${mix(122, 255)})`;
+  }
+  function facets(c, d, Rx, R) {
+    const n = Math.round(BAND / 2), w = BAND / n; let s = "";
+    for (let i = 0; i < n; i++) { const k = (i + .5) / n; s += `<path d="${ellD(c, d, Rx + BAND * k, R + BAND * k)}" fill="none" stroke="${facProf(k)}" stroke-width="${(w + .7).toFixed(2)}"/>` }
+    s += `<path d="${ellD(c, d, Rx + BAND / 2, R + BAND / 2)}" fill="none" stroke="url(#sd-gm-lt)" stroke-width="${BAND}"/>`;      // свет сверху, тень снизу
+    [FAC[1], FAC[2]].forEach(k => { s += `<path d="${ellD(c, d, Rx + BAND * k + 1.4, R + BAND * k + 1.4)}" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width=".9"/>` });
+    return s;
+  }
   function ringArt(Rx, R, O2x, O2y) {   // неподвижное: полупрозрачный внешний круг, ободок со светом и тенью, бумага, иней; безель — отдельно (сдвиг штрихов = поворот)
     rnS = 7; const W_ = 2 * O2x + 40, H_ = 2 * O2y + 40, c = W_ / 2, d = H_ / 2, Ox = Rx + BAND, Oy = R + BAND;
     let ice = "";
@@ -198,6 +221,7 @@
     const base = `<svg width="${W_}" height="${H_}" viewBox="0 0 ${W_} ${H_}"><defs>
       <radialGradient id="sd-gm-pp" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#FCFDFF"/><stop offset=".82" stop-color="#F6F9FC"/><stop offset="1" stop-color="#E9EFF6"/></radialGradient>
       <radialGradient id="sd-gm-bd" cx="50%" cy="50%" r="50%"><stop offset="${(R / Oy).toFixed(3)}" stop-color="#C9D5E2"/><stop offset="${((R + BAND * .4) / Oy).toFixed(3)}" stop-color="#DFE7F0"/><stop offset="1" stop-color="#A9BACD"/></radialGradient>
+      <linearGradient id="sd-gm-lt" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".38"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".62" stop-color="#1E2F4C" stop-opacity="0"/><stop offset="1" stop-color="#1E2F4C" stop-opacity=".22"/></linearGradient>
       <linearGradient id="sd-gm-hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".75"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#5B708C" stop-opacity=".25"/></linearGradient>
       <filter id="sd-gm-sh" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#1B2A44" flood-opacity=".30"/></filter>
       <filter id="sd-gm-in" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="5"/></filter>
@@ -209,17 +233,19 @@
       <path d="${ellD(c, d, O2x, O2y)}${ellD(c, d, Ox + 2, Oy + 2)}" fill="#FFFFFF" fill-opacity=".2" fill-rule="evenodd"/>
       <path d="${ellD(c, d, O2x, O2y)}" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1.2"/>
       <path d="${ellD(c, d, Ox, Oy)}" fill="url(#sd-gm-bd)" filter="url(#sd-gm-sh)"/>
+      ${facets(c, d, Rx, R)}
       <path d="${ellD(c, d, Ox - .5, Oy - .5)}" fill="none" stroke="url(#sd-gm-hl)" stroke-width="2"/>
-      <path d="${ellD(c, d, Rx + BAND * .5, R + BAND * .5)}" fill="none" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1"/>
-      <path d="${ellD(c, d, Rx + 1.5, R + 1.5)}" fill="none" stroke="#9FB2C8" stroke-opacity=".7" stroke-width="1.4"/>
+      <path d="${ellD(c, d, Rx + 1.5, R + 1.5)}" fill="none" stroke="#6F84A0" stroke-opacity=".75" stroke-width="1.4"/>
       <path d="${ellD(c, d, Rx, R)}" fill="url(#sd-gm-pp)"/>
       <g clip-path="url(#sd-gm-pc)"><path d="${ellD(c, d, Rx + 3, R + 3)}" fill="none" stroke="#3E5677" stroke-opacity=".16" stroke-width="10" filter="url(#sd-gm-in)"/></g>
       <rect width="${W_}" height="${H_}" filter="url(#sd-gm-fr)" mask="url(#sd-gm-fm)" opacity=".6"/>
       <g fill="none" stroke="#FFFFFF" stroke-width=".9" stroke-linecap="round" opacity=".85">${ice}</g></svg>`;
     const bz = `<svg width="${W_}" height="${H_}" viewBox="0 0 ${W_} ${H_}"><g fill="none">
-      <path class="sd-gm-bz" d="${ellD(c, d, Rx + BAND * .24, R + BAND * .24)}" stroke="#5D7390" stroke-opacity=".45" stroke-width="5" stroke-dasharray="1.2 9.5"/>
-      <path class="sd-gm-bz sd-gm-bz2" d="${ellD(c, d, Rx + BAND * .24, R + BAND * .24)}" stroke="#5C7290" stroke-opacity=".5" stroke-width="8" stroke-dasharray="1.6 105.3"/>
-      <path class="sd-gm-bz" d="${ellD(c, d, Rx + BAND * .84, R + BAND * .84)}" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="2.2" stroke-dasharray="0 21" stroke-linecap="round"/></g></svg>`;
+      <path class="sd-gm-bz" d="${ellD(c, d, Rx + BAND * .25, R + BAND * .25)}" stroke="#5D7390" stroke-opacity=".42" stroke-width="5" stroke-dasharray="1.2 9.5"/>
+      <path class="sd-gm-bz sd-gm-bz2" d="${ellD(c, d, Rx + BAND * .25, R + BAND * .25)}" stroke="#4E6585" stroke-opacity=".5" stroke-width="8" stroke-dasharray="1.6 105.3"/>
+      <path class="sd-gm-bz" d="${ellD(c, d, Rx + BAND * .9, R + BAND * .9)}" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="2.4" stroke-dasharray="0 21" stroke-linecap="round"/>
+      <path class="sd-gm-gl" d="${ellD(c, d, Rx + BAND * .48, R + BAND * .48)}" stroke="#FFFFFF" stroke-width="${(BAND * .56).toFixed(1)}" stroke-linecap="round" pathLength="1000" stroke-dasharray="70 930" filter="url(#sd-gm-glf)"/></g>
+      <defs><filter id="sd-gm-glf" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="7"/></filter></defs></svg>`;
     return [base, bz, rimSvg(c, d)];
   }
   /* ---------- куски упражнения ---------- */
@@ -315,16 +341,22 @@
   function ckGo(k, push) {
     const g = G[cur]; if (!g || !g.cks || k < 0 || k >= g.cks.length || k === g.ck) return false;
     const dir = k > g.ck ? 1 : -1; g.ck = k; S.ck = S.ck || {}; S.ck[cur] = k; save();
-    ckApply(g, dir); ringFit(true, true); upd(); spin(dir * 6); if (push !== false) gmPush(); return true;
+    ckApply(g, dir); ringFit(true, true); upd(); spin(dir * 6); if (dir > 0) glint(); if (push !== false) gmPush(true); return true;
   }
   ckEl.addEventListener("click", e => { const b = e.target.closest("button[data-k]"); if (b) ckGo(+b.dataset.k) });
+  /* 13.12: место в упражнении — номер первой единицы текущего куска (не номер куска): так два экрана с разным делением
+     (сцена / список, 3 или 2 пункта на страницу) и упражнение, перестроенное после правки собеседника, остаются на том же месте */
+  const ukU = u => Array.isArray(u) ? u[0] : u;
+  const ckReset = g => { if (g.ckK) g.ckPrev = g.ckK; g.ckK = undefined };
+  const unitAt = g => (g && g.ckK && g.cks && g.cks[g.ck]) ? g.ckK.U.findIndex(u => ukU(u) === ukU(g.cks[g.ck][0])) : -1;
+  const ckOfUnit = (g, i) => { const u = g && g.ckK && g.ckK.U[i]; return u && g.cks ? g.cks.findIndex(ch => ch.some(x => ukU(x) === ukU(u))) : -1 };
   /* ---------- номера упражнений — на ободке слева ---------- */
   function navBuild() {
     navEl.innerHTML = G.map((g, k) => `<button type="button" class="sd-gm-b" data-k="${k}" title="${esc((g.num && g.kind !== "memo" ? g.num + " · " : "") + (g.name || ""))}">${esc(g.kind === "memo" ? "📌" : g.num || String(k + 1))}</button>`).join("");
   }
   navEl.addEventListener("click", e => { const b = e.target.closest(".sd-gm-b"); if (b) { const k = +b.dataset.k; if (k !== cur) go(k, k > cur ? 1 : -1) } });
   /* окна видео сверху (видеоурок): их полуугол на ободке — надпись раздела, номера упражнений и кнопки ободка расступаются */
-  const vidA = () => { const w = IN_MEET ? +window.sdRingTopW || 0 : 0; if (!w || !RG.on) return 0; return Math.asin(Math.min(.97, (w / 2 + 18) / ((RG.Rx || RG.R) + BAND / 2))) * DEG };
+  const vidA = () => { const w = IN_MEET && !vidIn() ? +window.sdRingTopW || 0 : 0; if (!w || !RG.on) return 0;      /* окна внутри круга (сцена) — ободок свободен */ return Math.asin(Math.min(.97, (w / 2 + 18) / ((RG.Rx || RG.R) + BAND / 2))) * DEG };
   const lblA = () => { const e = Math.min(-26, -(vidA() + 3)); return [e - 32, e] };
   function navPaint() {
     if (!RG.on) return; if (!navEl.firstChild) navBuild();
@@ -570,7 +602,7 @@
       if (!anim || was === undefined) return;
       if (st === "bad") { const b = it.querySelector(".gap.ia-w.fx-wr,.ia-slot.ia-c,.ia-build") || it; fxPulse(b.matches(".gap.ia-w") ? b : it, "fx-shake", 600) }
       if (st !== "ok") return;
-      fxPulse(it, "fx-win", 1300); fxSnow(it);
+      fxPulse(it, "fx-win", 1300); fxSnow(it); cheer();
       if (P.every(c_ => c_[0]._fxs === "ok")) return fxAurora(g);
       if (Date.now() - FX.local > 8000 || k !== g.ck) return;
       const k0 = g.ck; setTimeout(() => { if (G[cur] !== g || g.ck !== k0 || !FX.on) return;
@@ -648,7 +680,7 @@
       if (!popEl.hidden && (popEl._b === rb || popEl._key === (rb.title || "") + "|" + rb.textContent)) return popHide();
       if (!scc.disabled) scc.click(); const res = scb.querySelector(".sc-res"), key = scb.querySelector(".sc-key");
       popShow(rb, scc.disabled ? `<div class="sd-gm-ph">${esc(scc.textContent)}</div>` : (res && txt(res).trim() ? `<div class="sd-gm-ph"><b>${esc(txt(res))}</b></div>` : "") + (key ? `<div class="sd-gm-ph">${key.innerHTML}</div>` : ""), key ? 480 : 0) } });
-    if (fxCan(g, g.ckK)) tools.push({ ico: g.fx ? "☰" : "◎", t: g.fx ? FXT.list : FXT.stage, fn: () => { LSs("sd_fx", g.fx ? "0" : "1"); fxOut(); g.ckK = undefined; g.pi = null; g.ck = 0; ringFit(true) } });
+    if (fxCan(g, g.ckK)) tools.push({ ico: g.fx ? "☰" : "◎", t: g.fx ? FXT.list : FXT.stage, fn: () => { LSs("sd_fx", g.fx ? "0" : "1"); fxOut(); ckReset(g); g.pi = null; g.piMin = 0; ringFit(true); gmPush(true) } });
     if (fall) tools.push({ ico: "🔄", t: RTX.flip, fn: () => fall.click() });
     hb.forEach(b => tools.push({ ico: RIM_ICO(b), t: (b.title || b.textContent || "").trim(), on: b.classList.contains("on"), dis: b.disabled, fn: () => b.click() }));
     rimB.innerHTML = ""; tools.forEach((o, i) => { const x = document.createElement("button"); x.type = "button"; x.className = "sd-gm-rb" + (o.on ? " on" : ""); x.textContent = o.ico; x.title = o.t; x.setAttribute("aria-label", o.t); x.disabled = !!o.dis;
@@ -693,7 +725,22 @@
     box.innerHTML = h; document.body.appendChild(box); setTimeout(() => box.remove(), 20000);
   }
   window.sdSnow = snowBurst;
-  function spin(deg) { rot += deg; ringEl.style.setProperty("--bzo", (-rot * 4) + "px") }
+  function spin(deg) { rot += deg; ringEl.style.setProperty("--bzo", (rot * 4) + "px") }      // вперёд — по часовой (контур эллипса идёт против часовой)
+  /* 13.12: «колесо» отмечает верный ответ / переход: ободок поворачивается по часовой, по нему пробегает блик, снег на миг идёт гуще и быстрее */
+  let cheerT = 0;
+  function cheer() {
+    if (!RG.on || RM || Date.now() - cheerT < 450) return; cheerT = Date.now(); spin(9); glint(); snowRush();
+  }
+  function glint() { if (RM) return; const gl = ringEl.querySelector(".sd-gm-gl"); if (gl) { gl.classList.remove("go"); void gl.getBoundingClientRect(); gl.classList.add("go") } }
+  /* верный выбор в списке (не сцена) — тоже отмечаем */
+  new MutationObserver(ms => { if (!RG.on || !G[cur]) return; if (ms.some(m => m.target.classList && m.target.classList.contains("sd-pk-ok") && !/\bsd-pk-ok\b/.test(m.oldValue || "") && G[cur].el.contains(m.target))) cheer() })
+    .observe(page, { subtree: true, attributes: true, attributeFilter: ["class"], attributeOldValue: true });
+  function snowRush() {
+    document.querySelectorAll(".sd-gm-snow i").forEach(f => (f.getAnimations ? f.getAnimations() : []).forEach(a => { try { a.updatePlaybackRate(2.4); setTimeout(() => a.updatePlaybackRate(1), 2400) } catch (e) { } }));
+    const box = document.createElement("div"); box.className = "sd-gm-snow sd-gm-rush"; box.setAttribute("aria-hidden", "true");
+    let h = ""; for (let i = 0; i < 30; i++) { const sz = 2.5 + Math.random() * 4.5; h += `<i style="left:${(Math.random() * 100).toFixed(1)}%;width:${sz.toFixed(1)}px;height:${sz.toFixed(1)}px;--dx:${(Math.random() * 60 - 10).toFixed(0)}px;animation-duration:${(2.8 + Math.random() * 1.8).toFixed(1)}s;animation-delay:${(Math.random() * .9).toFixed(2)}s;opacity:${(.6 + Math.random() * .35).toFixed(2)}"></i>` }
+    box.innerHTML = h; document.body.appendChild(box); setTimeout(() => box.remove(), 6500);
+  }
   function ringOff() {
     if (!RG.on) return; RG = { on: false }; window.sdRing = RG;
     const R_ = document.documentElement; R_.classList.remove("gm-ring"); ["--rl", "--rz", "--rx", "--ry", "--rsb"].forEach(k => R_.style.removeProperty(k));
@@ -752,6 +799,7 @@
     const R_ = document.documentElement, W = innerWidth, H = innerHeight, first = !RG.on; R_.classList.add("gm-ring");
     if (!ringEl.parentNode) document.body.insertBefore(ringEl, document.body.firstChild);
     if (!navEl.parentNode) document.body.appendChild(navEl); if (!ckEl.parentNode) document.body.appendChild(ckEl);
+    BAND = Math.round(Math.max(64, Math.min(80, H * .085)));
     const Oy = Math.floor(H / 2) - 1, R = Oy - BAND, cx = Math.round(W / 2), cy = Math.round(H / 2), qMax = Math.max(1, Math.min(1.3, (W / 2 - 150 - BAND) / R));
     RG = Object.assign({}, RG, { on: true, cx, cy, R, Rx: R }); window.sdRing = RG;
     let pick = null;
@@ -761,16 +809,23 @@
     const AT = AN.map(el => TF.map(k => [el.style.getPropertyValue(k), el.style.getPropertyPriority(k)]));
     AN.forEach(el => TF.forEach(k => el.style.setProperty(k, "none", "important")));
     if (g) {
-      if (!keepPlan || g.ckK === undefined) { g.ckK = ckSeen(g, ckUnits(g)); g.fx = fxWant(g, g.ckK); g.fxBank = !!(g.fx && fxBankOf(g)); g.ckO = ckOpts(g, g.ckK) }
+      const uk = ukU; let anchor = g.cks && g.cks[g.ck] ? uk(g.cks[g.ck][0]) : null; const ck0 = g.ck || 0;
+      if (!keepPlan || g.ckK === undefined) { const pU = (g.ckK || g.ckPrev || {}).U, ai = pU && anchor ? pU.findIndex(u => uk(u) === anchor) : -1;
+        g.ckK = ckSeen(g, ckUnits(g)); g.fx = fxWant(g, g.ckK); g.fxBank = !!(g.fx && fxBankOf(g)); g.ckO = ckOpts(g, g.ckK); g.ckPrev = null;
+        /* упражнение перестроено (правка собеседника, ↺): старые узлы отцепились — то же место ищем по номеру единицы */
+        if (anchor && !g.ckK.U.some(u => uk(u) === anchor)) anchor = ai >= 0 && g.ckK.U[Math.min(ai, g.ckK.U.length - 1)] ? uk(g.ckK.U[Math.min(ai, g.ckK.U.length - 1)]) : null }
       R_.classList.toggle("fx", !!g.fx);
-      const O = g.ckO, pMin = Math.min(O.length - 1, g.piMin || 0), Qs = [1, 1.1, 1.2, 1.3].filter(x => x <= qMax + .001), Zs = g.fx ? [1.6, 1.45, 1.32, 1.2, 1.1, 1, .92] : [1.14, 1.04, .95];
+      const O = g.ckO, pMin = Math.min(O.length - 1, g.piMin || 0), Qs = [1, 1.1, 1.2, 1.3].filter(x => x <= qMax + .001), Zs = g.fx ? [1.75, 1.6, 1.45, 1.32, 1.2, 1.1, 1, .92] : [1.14, 1.04, .95];
       /* 13.12: при смене деления остаёмся на том же месте упражнения (кусок с первой единицей текущего куска) и мерим именно его — раньше мерили один кусок, а показывали первый */
-      const uk = u => Array.isArray(u) ? u[0] : u, anchor = g.cks && g.cks[g.ck] ? uk(g.cks[g.ck][0]) : null, ck0 = g.ck || 0;
       const ckFor = P => { if (!P) return 0; if (!anchor) return Math.min(ck0, P.length - 1); const k = P.findIndex(ch => ch.some(u => uk(u) === anchor)); return k >= 0 ? k : 0 };
       const tryOne = (pi, q, z) => { if (!keepPlan || pi !== g.pi) { g.ck = ckFor(O[pi]); ckApply(g, 0, O[pi]) } RG.Rx = R * q; return lensFit(g, q, z) ? { pi, q, z } : null };
       if (keepPlan && g.pi != null) pick = tryOne(g.pi, rgQ, rgZ) || null;
       if (!pick) search: for (let pi = pMin; pi < O.length; pi++) for (const q of Qs) for (const z of Zs) { pick = tryOne(pi, q, z); if (pick) break search }
       if (!pick) { const pi = O.length - 1, q = Qs[Qs.length - 1]; for (const z of [.86, .8]) { pick = tryOne(pi, q, z); if (pick) break } }
+      if (!pick && vidIn()) {      /* окна видео внутри круга отняли место — вернуть их на полосу над кругом и вписать ещё раз */
+        AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
+        g.vidOut = innerWidth + "x" + innerHeight; rgBusy = false; return ringFit(true, false);
+      }
       if (!pick) {          /* 13.12: не вписывается и мельче 0,8 — не сжимаем до нечитаемого: это упражнение показываем обычной карточкой (круг вернётся на следующем) */
         AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
         g.noRing = innerWidth + "x" + innerHeight; rgBusy = false; RG.on = true; ringOff(); ckApply(g, 0, null); upd(); return;
@@ -786,10 +841,10 @@
     if (ringEl._R !== key) { ringEl._R = key; Object.assign(RG, { Rx, R }); const [b0, b1, b2] = ringArt(Rx, R, O2x, O2y); ringEl.children[0].innerHTML = b0; ringEl.children[1].innerHTML = b1; ringEl.children[2].innerHTML = b2 }
     ringEl.style.left = cx - O2x - 20 + "px"; ringEl.style.top = cy - O2y - 20 + "px"; ringEl.style.width = 2 * O2x + 40 + "px"; ringEl.style.height = 2 * O2y + 40 + "px";
     ckEl.style.left = cx + "px"; ckEl.style.top = (Math.min(cy + R - 24, H - 86)) + "px"; R_.style.setProperty("--rsb", "6px");
-    rgNat = page.offsetHeight; const was = RG; RG = { on: true, cx, cy, R, Rx, Ro: R + BAND, Rox: Ox, Ro2: O2y, Ro2x: O2x, top: ringTop(), z: rgZ, card: g ? g.el : null }; window.sdRing = RG;
+    rgNat = page.offsetHeight; const was = RG; RG = { on: true, cx, cy, R, Rx, Ro: R + BAND, Rox: Ox, Ro2: O2y, Ro2x: O2x, top: ringTop(), z: rgZ, card: g ? g.el : null, fx: !!(g && g.fx), vin: vidIn() }; window.sdRing = RG;
     sideMenu(); navPaint(); barPlace(); paintCk(g); rimSync(); sceneOn(); fxLayout(g); if (g) seeWatch(g);
     if (g && !popEl.hidden && popEl._b && popEl.querySelector(".sd-gm-pic")) picPlace(g, popEl._b);       // картинка 💡 — заново по новому кругу / куску
-    if (first || !was.card || was.card !== RG.card || was.Rx !== Rx) try { document.dispatchEvent(new CustomEvent("gm:ring", { detail: RG })) } catch (e) { }
+    if (first || !was.card || was.card !== RG.card || was.Rx !== Rx || was.fx !== RG.fx || was.vin !== RG.vin) try { document.dispatchEvent(new CustomEvent("gm:ring", { detail: RG })) } catch (e) { }
     rgBusy = false;
   }
   /* 13.12: страховка — содержимое не должно оставаться невидимым из-за анимации появления (её могли перезапускать замеры, синхронизация, фон):
@@ -986,7 +1041,7 @@
     if (g.kind === "memo") { memoAnim(g.el); return }
     const ex = g.el;
     if (!ex._gmObs) {                 // ↺ и изменения собеседника перестраивают упражнение (interact.py) — механики ставим заново
-      ex._gmObs = new MutationObserver(() => { clearTimeout(ex._gmT); ex._gmT = setTimeout(() => { if (ON && G[cur] === g) { mech(g); if (RG.on) { g.ckK = undefined; ringLater(60, true, true) } } }, 60) });
+      ex._gmObs = new MutationObserver(() => { clearTimeout(ex._gmT); ex._gmT = setTimeout(() => { if (ON && G[cur] === g) { mech(g); if (RG.on) { ckReset(g); ringLater(60, true, true) } } }, 60) });
       ex._gmObs.observe(ex, { childList: true });
     }
     mech(g);
@@ -1080,7 +1135,7 @@
     wrap.querySelector(".sd-gm-fall").onclick = () => { const on = fs.some(b => b.getAttribute("aria-pressed") !== "true");
       fs.forEach((b, i) => setTimeout(() => b.setAttribute("aria-pressed", on), RM ? 0 : i * 45)); setTimeout(fstore, RM ? 0 : fs.length * 45 + 20) };
     ex._gmFlip = () => fs.forEach((b, i) => b.setAttribute("aria-pressed", (S.flip || []).includes(i)));
-    if (RG.on && G[cur] === g) { g.ckK = undefined; ringFit(true) }          // ⭕ карточки появились позже (картинка грузится) — теперь делим на куски
+    if (RG.on && G[cur] === g) { ckReset(g); ringFit(true) }          // ⭕ карточки появились позже (картинка грузится) — теперь делим на куски
   }
 
   /* --- пары: нитки; 2.6 — пазлы --- */
@@ -1328,7 +1383,7 @@
   let gmT = 0;
   function gmPush(force) {
     if (!GAME_OK || (!force && Date.now() < QUIET)) return;
-    clearTimeout(gmT); gmT = setTimeout(() => { try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { st: { on: ON, cur, ck: (G[cur] && G[cur].ck) || 0, cp: (G[cur] && G[cur].pi) || 0, done: S.done, said: S.said, flip: S.flip || [], dk: S.dk || {}, t: Date.now() } } })) } catch (e) { } }, force ? 0 : 80);
+    clearTimeout(gmT); gmT = setTimeout(() => { try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { st: { on: ON, cur, ck: (G[cur] && G[cur].ck) || 0, cp: (G[cur] && G[cur].pi) || 0, au: unitAt(G[cur]), fx: G[cur] && G[cur].ckK && fxCan(G[cur], G[cur].ckK) ? (G[cur].fx ? 1 : 0) : -1, done: S.done, said: S.said, flip: S.flip || [], dk: S.dk || {}, t: Date.now() } } })) } catch (e) { } }, force ? 0 : 80);
   }
   const okMap = o => { const r = {}; if (o && typeof o === "object" && !Array.isArray(o)) Object.keys(o).slice(0, 200).forEach(k => { if (/^[\w.]{1,12}$/.test(k) && (typeof o[k] === "number" || o[k] === 1 || o[k] === true)) r[k] = o[k] }); return r };
   function applySt(st) {
@@ -1336,17 +1391,21 @@
     S.done = okMap(st.done); S.said = okMap(st.said); S.flip = Array.isArray(st.flip) ? st.flip.filter(x => Number.isInteger(x)).slice(0, 40) : []; S.dk = okMap(st.dk); save();
     const c = Number.isInteger(st.cur) && st.cur >= 0 && st.cur < N ? st.cur : cur;
     const ck = Number.isInteger(st.ck) && st.ck >= 0 && st.ck < 40 ? st.ck : 0; S.ck = S.ck || {}; S.ck[c] = ck; save();
-    if (!!st.on !== ON) { cur = c; setMode(!!st.on, true) }
-    else if (ON && c !== cur) go(c);
-    else if (ON) { mech(G[cur]); const g = G[cur], cp = +st.cp || 0;            // деление куска — по более мелкому из двух экранов
-      const uk = u => Array.isArray(u) ? u[0] : u;
-      if (RG.on && cp > (g.pi || 0)) { g.piMin = cp; g.ck = ck; ringFit(true); if (g.cks && g.ck !== ck) ckGo(ck, false) }
-      else if (RG.on && g.ckO && g.cks && cp < (g.pi || 0)) {      /* 13.12: у меня деление мельче — перевести их кусок в мой (то же место упражнения) и сообщить им своё
-                                                                      (force — иначе «тишина» после приёма глушила ответ, и экраны расходились) */
-        const P = g.ckO[cp], a = P && P[ck] && P[ck][0], k2 = a ? g.cks.findIndex(ch => ch.some(u => uk(u) === uk(a))) : -1;
-        if (k2 >= 0 && k2 !== g.ck) ckGo(k2, false); gmPush(true) }
-      else if (g.cks && g.ck !== ck) ckGo(ck, false);
-      upd(); if (MENU) { menuClose() } }
+    if (!!st.on !== ON) { cur = c; stAfter = st.on ? st : null; setMode(!!st.on, true) }
+    else if (ON && c !== cur) { stAfter = st; go(c) }      // упражнение сменится с анимацией — место и режим выровняем после неё (render)
+    else alignSt(st);
+  }
+  let stAfter = null;
+  function alignSt(st) {
+    const ck = Number.isInteger(st.ck) && st.ck >= 0 && st.ck < 40 ? st.ck : 0;
+    { if (ON && G[cur]) { mech(G[cur]); const g = G[cur], cp = +st.cp || 0, au = Number.isInteger(st.au) ? st.au : -1;
+      /* сцена / список — как у собеседника (иначе один видит пункт, другой — три, и страницы «прыгают») */
+      if (RG.on && g.ckK && (st.fx === 0 || st.fx === 1) && fxCan(g, g.ckK) && !!st.fx !== !!g.fx) { LSs("sd_fx", st.fx ? "1" : "0"); fxOut(); ckReset(g); g.pi = null; g.piMin = 0; ringFit(true) }
+      if (RG.on && !g.fx && cp > (g.pi || 0)) { g.piMin = cp; ringFit(true) }      // деление — по более мелкому из двух экранов
+      let k2 = au >= 0 ? ckOfUnit(g, au) : -1; if (k2 < 0 && cp === (g.pi || 0)) k2 = ck;
+      if (g.cks && k2 >= 0 && k2 !== g.ck) ckGo(k2, false);
+      if (RG.on && !g.fx && g.cks && cp < (g.pi || 0)) gmPush(true);      // у меня мельче — сообщить своё (force: «тишина» после приёма глушила ответ)
+      upd(); if (MENU) { menuClose() } } }
   }
   document.addEventListener("gm:recv", e => {
     const m = e.detail || {}; if (m.role) ROLE = m.role;
@@ -1720,6 +1779,9 @@ html.gm-ring body{background:radial-gradient(circle at 50% 42%,#F3F6FA 0,#E2E8F0
 .sd-gm-o svg{display:block}
 .sd-gm-bz{stroke-dashoffset:var(--bzo,0);transition:stroke-dashoffset 1s cubic-bezier(.3,1.15,.5,1)}
 .sd-gm-bz2{stroke-dashoffset:calc(var(--bzo,0px) * 1.6)}
+.sd-gm-gl{opacity:0;stroke-dashoffset:265}
+.sd-gm-gl.go{animation:sd-gm-gl 1.4s cubic-bezier(.3,.55,.35,1)}
+@keyframes sd-gm-gl{0%{opacity:0;stroke-dashoffset:265}22%{opacity:.85}100%{opacity:0;stroke-dashoffset:520}}
 html.gm-sw-l .sd-gm-o1,html.gm-sw-r .sd-gm-o1{animation:gm-ringpulse .8s ease}
 @keyframes gm-ringpulse{35%{transform:scale(.992)}70%{transform:scale(1.004)}}
 html.gm-ring .page{position:fixed!important;left:var(--rx)!important;top:var(--ry)!important;width:var(--rl)!important;max-width:none!important;margin:0!important;padding:0!important;min-height:0!important;zoom:var(--rz);

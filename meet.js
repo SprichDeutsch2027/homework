@@ -1264,13 +1264,25 @@
     sideFrame(null); d.classList.add("side", "ring");
     const T_ = S.role === "t", W = innerWidth, gap = 10;
     const rT = vr($(".mt-rem video", d), 3 / 4), rM = vr($(".mt-me video", d), 3 / 4), rL = T_ ? rM : rT, rR = T_ ? rT : rM;
-    let w = RING_W[S.size] || RING_W.m; const hOf = r => Math.round(Math.min(w * r, innerHeight * .3));
+    let w = RING_W[S.size] || RING_W.m; const hOf = (r, ww) => Math.round(Math.min(ww * r, innerHeight * .3));
     while (w > 110 && 2 * w + gap > W - 40) w -= 10;
-    const hL = hOf(rL), hR = hOf(rR), y = 8, lx = Math.round(W / 2 - w - gap / 2), rx = Math.round(W / 2 + gap / 2);
-    const L_ = { x: lx, y, h: hL }, R_ = { x: rx, y, h: hR }, me = T_ ? L_ : R_, th = T_ ? R_ : L_, band = y + Math.max(hL, hR) + 8;
-    const v = { "--w": w + "px", "--cw": (2 * w + gap) + "px", "--tx": th.x + "px", "--ty": th.y + "px", "--th": th.h + "px", "--mx": me.x + "px", "--my": me.y + "px", "--mh": me.h + "px", "--sx": lx + "px", "--sy": (band) + "px" };
+    let fr = { left: 0, top: 0 }; try { fr = frame.getBoundingClientRect() } catch (e) { }
+    /* 13.12: сцена (по одному пункту в середине круга) — окна рядом в верхней части круга, целиком внутри ободка;
+       не влезают своим размером — уменьшаем, пока нижний край выше середины верхней половины круга.
+       В рамку уходят оба варианта: sdRingTop (полоса над кругом) и sdRingInTop (низ окон внутри круга) — play.js берёт нужный по режиму упражнения */
+    let inn = null;
+    { const m = 12, Ai = rg.Rx - m, Bi = rg.R - m, cx = fr.left + rg.cx, cy = fr.top + rg.cy, hIn = (r, ww) => Math.round(Math.min(ww * r, innerHeight * .24));
+      for (let ww = w; ww >= 130; ww -= 10) { const k = (ww + gap / 2) / Ai; if (k >= .96) continue;
+        const yT = Math.round(cy - Bi * Math.sqrt(1 - k * k) + 6), hL = hIn(rL, ww), hR = hIn(rR, ww);
+        if (yT + Math.max(hL, hR) <= cy - rg.R * .3) { inn = { w: ww, y: yT, mid: cx, hL, hR }; break } } }
+    const out = { w, y: 8, mid: W / 2, hL: hOf(rL, w), hR: hOf(rR, w) }, P = rg.vin && inn ? inn : out;
+    const lx = Math.round(P.mid - P.w - gap / 2), rx = Math.round(P.mid + gap / 2);
+    const L_ = { x: lx, y: P.y, h: P.hL }, R_ = { x: rx, y: P.y, h: P.hR }, me = T_ ? L_ : R_, th = T_ ? R_ : L_, band = P.y + Math.max(P.hL, P.hR) + 8;
+    const v = { "--w": P.w + "px", "--cw": (2 * P.w + gap) + "px", "--tx": th.x + "px", "--ty": th.y + "px", "--th": th.h + "px", "--mx": me.x + "px", "--my": me.y + "px", "--mh": me.h + "px", "--sx": lx + "px", "--sy": (band) + "px" };
     for (const k in v) if (d.style.getPropertyValue(k) !== v[k]) d.style.setProperty(k, v[k]);
-    try { const fw = frame.contentWindow, cw = 2 * w + gap; if (fw && (fw.sdRingTop !== band || fw.sdRingTopW !== cw)) { fw.sdRingTop = band; fw.sdRingTopW = cw; fw.document.dispatchEvent(new CustomEvent("mt:top")) } } catch (e) { }
+    d.classList.toggle("in", P === inn);
+    try { const fw = frame.contentWindow, oT = Math.round(out.y + Math.max(out.hL, out.hR) + 8 - fr.top), iT = inn ? Math.round(inn.y + Math.max(inn.hL, inn.hR) + 8 - fr.top) : 0, oW = 2 * out.w + gap, iW = inn ? 2 * inn.w + gap : 0;
+      if (fw && (fw.sdRingTop !== oT || fw.sdRingTopW !== oW || (fw.sdRingInTop || 0) !== iT || (fw.sdRingInW || 0) !== iW)) { fw.sdRingTop = oT; fw.sdRingTopW = oW; fw.sdRingInTop = iT; fw.sdRingInW = iW; fw.document.dispatchEvent(new CustomEvent("mt:top")) } } catch (e) { }
     return true;
   }
   function sideUpd(d) {                                                // true — вигляд «обабіч» увімкнено і розставлено
