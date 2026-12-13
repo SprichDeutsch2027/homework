@@ -315,7 +315,7 @@
       lpart: ["Работай на странице урока — все разделы сайта на панели с разделами, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=45"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=46"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
     l.onload = () => { fitBar(); crBar() }; document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -2414,7 +2414,7 @@
     lab.innerHTML = `<path id="arr-lp" d="M${x0} ${y0}A${ax.toFixed(1)} ${ay.toFixed(1)} 0 0 1 ${x1} ${y1}" fill="none"/><text class="sd-gm-rtx"><textPath href="#arr-lp" startOffset="50%" text-anchor="middle">${escH(ttl.length > 44 ? ttl.slice(0, 43) + "…" : ttl)}</textPath></text>`;
     lab.style.visibility = RU.find ? "hidden" : "";
     /* карточки */
-    const items = sp.items || [], S0 = ruSlots(g, null, sp.ch, sp.cw), per = Math.max(1, S0.per), np = Math.max(1, Math.ceil(items.length / per)); RU.pg = Math.max(0, Math.min(np - 1, RU.pg || 0));
+    const items = sp.items || [], S0 = ruSlots(g, null, sp.ch, sp.cw), per = Math.max(1, S0.per); let np = sp.lens ? lensPages(sp.lens, g) : Math.max(1, Math.ceil(items.length / per)); RU.pg = Math.max(0, Math.min(np - 1, RU.pg || 0)); RU.np = np;
     const show = items.slice(RU.pg * per, RU.pg * per + per), S = ruSlots(g, show.length, sp.ch, sp.cw), box = el.querySelector(".arr-in");
     let h = "", j = 0;
     S.rows.forEach(r => { const n = Math.min(r.n, show.length - j); if (n <= 0) return; const w = n * S.CW + (n - 1) * S.GX, xa = g.cx - w / 2;
@@ -2422,7 +2422,7 @@
         h += `<${tag}${tag === "button" ? ` type="button"` : ` tabindex="0"`} class="arr-card${it.cls ? " " + it.cls : ""}" role="listitem" data-i="${i}" style="left:${Math.round(xa + q * (S.CW + S.GX))}px;top:${Math.round(r.top)}px;width:${S.CW}px;height:${S.CH}px;--arz:${S.s.toFixed(3)};--ard:${(j * .035).toFixed(3)}s">` +
           `<b${it.tl ? ` lang="${escA(it.tl)}"` : ""}>${escH(it.ttl)}</b>${it.sub ? `<small>${escH(it.sub)}</small>` : ""}${it.chip ? `<span${it.tlc ? ` lang="${escA(it.tlc)}"` : ""}>${escH(it.chip)}</span>` : ""}` +
           (it.links && it.links.length ? `<i class="arr-lk">${it.links.map(L => `<a href="${escA(L.href)}"${L.cls ? ` class="${escA(L.cls)}"` : ""}${L.title ? ` title="${escA(L.title)}"` : ""}>${escH(L.t)}</a>`).join("")}</i>` : "") + `</${tag}>` } });
-    if (sp.lens) { h = ""; lensFitApp(sp.lens, g) } else { lensOff(); if (!items.length) h = `<p class="arr-none" style="left:${g.cx - 180}px;top:${g.cy - 30}px">${escH(sp.none || t.none)}</p>`;
+    if (sp.lens) { h = ""; lensShowPage(sp.lens, RU.pg); lensFitApp(sp.lens, g) } else { lensOff(); if (!items.length) h = `<p class="arr-none" style="left:${g.cx - 180}px;top:${g.cy - 30}px">${escH(sp.none || t.none)}</p>`;
     }
     box.className = "arr-in" + (dir ? " arr-go" + (dir > 0 ? "n" : "p") : ""); box.innerHTML = h; RU.items = items;
     /* ободок */
@@ -2447,7 +2447,7 @@
     orbLay({ cx: g.cx, cy: g.cy, R: g.R, band: g.band });
     if (sp.after) sp.after();
   }
-  function ruPage(d) { if (!RU.el) return; const sp0 = RU.spec && RU.spec(), per = Math.max(1, ruSlots(ruGeo(), null, sp0 && sp0.ch, sp0 && sp0.cw).per), np = Math.max(1, Math.ceil(RU.items.length / per)), p = Math.max(0, Math.min(np - 1, RU.pg + d)); if (p === RU.pg) return; RU.pg = p; ruDraw(d) }
+  function ruPage(d) { if (!RU.el) return; const np = Math.max(1, RU.np || 1), p = Math.max(0, Math.min(np - 1, RU.pg + d)); if (p === RU.pg) return; RU.pg = p; ruDraw(d) }
   function ruKey(e) { if (!RU.el) return; const sp = RU.spec && RU.spec();
     if (e.target.closest && e.target.closest("input,textarea,[contenteditable]")) { if (e.key === "Escape" && RU.find) { RU.find = false; ruDraw(0) } return }
     if (e.key === "ArrowRight" || e.key === "PageDown") ruPage(1); else if (e.key === "ArrowLeft" || e.key === "PageUp") ruPage(-1); else if (e.key === "Escape" && sp && sp.back) sp.back() }
@@ -2553,8 +2553,32 @@
     return { label: lrTxt(h && h.querySelector("h1")) || (ru ? "Экзамены" : "Іспити"), items: all.filter(x => !LR.ex || x.ty === LR.ex), rim, ch: 1.4, cw: .88, none: L.none,
       info: `<p>${escH(lrTxt(h && h.querySelector("p")))}</p>${gh ? `<p>${escH(lrTxt(gh))}</p>` : ""}` };
   }
+  /* ===== Корзинка, Заметки, «Нас много» в круге (13.12, итерация C): страница — линзой; заголовок — надписью на ободке; подзаголовок, примечания — под ℹ️;
+     цифры («Нас много») — подписями на ободке; панели инструментов (#bar, #bar2: язык, группировка, действия) — кнопками на ободке ===== */
+  function lrPageSpec() {
+    const m = document.querySelector("main"); LR.px = []; const rim = [], mv = el => { if (el) el.classList.add("ru-mv"); return el };
+    const h1 = m.querySelector("h1"), label = lrTxt(h1); mv(h1);
+    const notes = [...m.querySelectorAll(":scope>p.sub,:scope>p.note,.sheet>p.hint")].filter(x => lrTxt(x)); notes.forEach(mv);
+    [...m.querySelectorAll(".nums .num")].forEach((n, i) => { mv(n.closest(".nums")); rim.push({ deg: -118 - i * 14, ico: lrTxt(n.querySelector("b")) + " " + lrTxt(n.querySelector("span")), t: "", lab: 1, wide: 1 }) });
+    let dr = 62, dl = -62;
+    ["#bar", "#bar2"].forEach(sel => { const bar = m.querySelector(sel); if (!bar || bar.hidden || !lrTxt(bar)) return; mv(bar);
+      bar.querySelectorAll("button,select,a").forEach(b => { if (b.tagName === "SELECT") return; const tx = lrTxt(b); if (!tx) return;
+        const r = sel === "#bar"; rim.push({ deg: r ? dl : dr, ico: [...tx].length > 14 ? [...tx].slice(0, 13).join("") + "…" : tx, t: b.title || tx, wide: [...tx].length > 2 ? 1 : 0, on: b.classList.contains("on"), dis: !!b.disabled, fn: () => { b.click(); setTimeout(() => ruDraw(0), 60) } });
+        if (r) dl -= 11; else dr += 11 }) });
+    if (![...m.children].some(c => !c.classList.contains("ru-mv") && (lrTxt(c) || c.querySelector("img,input,textarea,canvas,svg")))) notes.forEach(x => x.classList.remove("ru-mv"));
+    return { label, lens: m, rim, items: [], info: notes.filter(x => x.classList.contains("ru-mv")).map(x => `<p>${x.innerHTML}</p>`).join("") };
+  }
+  function lrPages() {
+    if (EMBED || !document.querySelector("main")) return; const m = document.querySelector("main");
+    const show = () => { if (ruOk()) ruShow(lrPageSpec, "page"); else { lensOff(); ruOff() } };
+    const go = () => { try { show() } catch (e) { } addEventListener("resize", () => { clearTimeout(go._t); go._t = setTimeout(show, 120) });
+      new MutationObserver(ms => { if (ms.every(x => x.type === "attributes" && x.attributeName === "class" && /ru-mv|ru-lens-el|ru-lp-/.test(x.target.className || ""))) return; clearTimeout(go._m); go._m = setTimeout(() => { if (RU.el) ruDraw(0) }, 120) })
+        .observe(m, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["class", "hidden"] }) };
+    if (window.SDR) go(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=2"; r.onload = r.onerror = go; document.body.appendChild(r) }
+  }
   function lrInit() {
     const k = where().key;
+    if (["basket", "notes"].includes(k) || where().sec === "stats") return lrPages();
     if (k === "goethe" || /\/words\//.test(location.pathname)) return lrWords();
     if (!["hub", "hw", "lesson"].includes(k) || EMBED) return;
     const spec = () => k === "lesson" ? lrLesson() : location.hash === "#hw" ? lrHw() : lrHub();
@@ -2635,15 +2659,36 @@
       if (k === "map") { lensOff(); if (document.querySelector("#app .tile")) ruShow(lrMap, "map"); return }
       ruShow(lrWordsSpec, "lens:" + location.hash.split("?")[0]) };
     const watch = () => { const app = document.getElementById("app"); if (!app || obs) return;
-      obs = new MutationObserver(ms => { if (ms.every(m => m.type === "attributes" && m.attributeName === "class" && m.target.classList && /ru-mv/.test(m.target.className))) return; clearTimeout(watch._t); watch._t = setTimeout(show, 90) });
+      obs = new MutationObserver(ms => { if (ms.every(m => m.type === "attributes" && m.attributeName === "class" && m.target.classList && /ru-mv|ru-lens-el|ru-lp-/.test(m.target.className))) return; clearTimeout(watch._t); watch._t = setTimeout(show, 90) });
       obs.observe(app, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["class", "disabled"] }) };
     const go = () => { watch(); try { show() } catch (e) { } addEventListener("hashchange", () => { RU.pg = 0; RU.find = false; setTimeout(show, 60) }); addEventListener("resize", () => { clearTimeout(go._t); go._t = setTimeout(show, 120) }) };
     if (window.SDR) go(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=2"; r.onload = r.onerror = go; document.body.appendChild(r) }
   }
   /* линза: экран приложения вписан в круг — ширину подбираем так, чтобы при наибольшем масштабе углы были внутри круга */
-  function lensOff() { const R_ = document.documentElement; if (!R_.classList.contains("ru-lens")) return; R_.classList.remove("ru-lens"); const a = document.getElementById("app"); if (a) ["left", "top", "width", "zoom"].forEach(k => a.style.removeProperty(k)) }
+  function lensOff() { const R_ = document.documentElement; document.querySelectorAll(".ru-lp-off,.ru-lp-hid").forEach(x => x.classList.remove("ru-lp-off", "ru-lp-hid")); if (!R_.classList.contains("ru-lens")) return; R_.classList.remove("ru-lens"); document.querySelectorAll(".ru-lens-el").forEach(a => { a.classList.remove("ru-lens-el"); ["left", "top", "width", "zoom"].forEach(k => a.style.removeProperty(k)) }) }
+  /* длинный список в линзе (корзинка, заметки…): пункты-«li» — страницами, чтобы шрифт не мельчал; листание — ‹ › на ободке */
+  function lensUnits(el) { const L = [...el.querySelectorAll("li")].filter(li => !li.parentElement.closest("li") && !li.closest(".ru-mv")); return L.length >= 4 ? L : null }
+  function lensPages(el, g) {
+    const U = lensUnits(el); el._lp = null; if (!U) return 1;
+    U.forEach(u => u.classList.remove("ru-lp-off")); el.querySelectorAll(".ru-lp-hid").forEach(x => x.classList.remove("ru-lp-hid"));
+    const Rr = g.R - 18, w = Math.min(820, Math.round(Rr * 1.42)), z0 = .9; el.style.zoom = 1; el.style.width = w + "px";
+    const hs = U.map(u => u.getBoundingClientRect().height + 8), tot = el.scrollHeight, hd = l => { const p = l && l.previousElementSibling; return p && !p.matches("ul,ol") ? p.getBoundingClientRect().height + 14 : 0 };
+    const hMax = 2 * Math.sqrt(Math.max(0, Rr * Rr - (w * z0 / 2) ** 2)) / z0, bud = Math.max(120, hMax - 30);
+    if (tot <= hMax) return 1;
+    /* страница: пункты подряд, пока помещаются; новый список (группа) — плюс высота его заголовка */
+    const P = []; let cur = [], s_ = 0, pl = null; U.forEach((u, i) => { const l = u.parentElement, add = hs[i] + (l !== pl || !cur.length ? hd(l) : 0);
+      if (cur.length && s_ + add > bud) { P.push(cur); cur = []; s_ = 0; pl = null } const add2 = hs[i] + (l !== pl ? hd(l) : 0); cur.push(u); s_ += add2; pl = l }); if (cur.length) P.push(cur);
+    el._lp = { U, P }; return P.length;
+  }
+  function lensShowPage(el, pg) {
+    const L = el._lp; if (!L) return; const on = new Set(L.P[Math.max(0, Math.min(L.P.length - 1, pg))] || []);
+    L.U.forEach(u => u.classList.toggle("ru-lp-off", !on.has(u)));
+    el.querySelectorAll("ul,ol").forEach(l => { const vis = [...l.children].some(c => c.tagName === "LI" && !c.classList.contains("ru-lp-off")), hasU = L.U.some(u => u.parentElement === l); if (!hasU) return;
+      l.classList.toggle("ru-lp-hid", !vis); let p = l.previousElementSibling; if (p && !p.matches("ul,ol") && !L.U.some(u => p.contains(u))) p.classList.toggle("ru-lp-hid", !vis);
+      const par = l.parentElement; if (par && par !== el && [...par.children].every(c => c === l || c === p || !lrTxt(c) || c.classList.contains("ru-lp-hid"))) par.classList.toggle("ru-lp-hid", !vis) });
+  }
   function lensFitApp(el, g) {
-    const R_ = document.documentElement; R_.classList.add("ru-lens"); const Rr = g.R - 18; let best = null;
+    const R_ = document.documentElement; R_.classList.add("ru-lens"); el.classList.add("ru-lens-el"); const Rr = g.R - 18; let best = null;
     el.style.zoom = 1;
     for (const k of [1.72, 1.56, 1.42, 1.28]) { const w = Math.min(820, Math.round(Rr * k)); el.style.width = w + "px"; const h = el.scrollHeight || 1;
       const z = Math.min(1.18, Rr / Math.sqrt((w / 2) ** 2 + (h / 2) ** 2)); if (!best || z > best.z + .01) best = { w, h, z } }

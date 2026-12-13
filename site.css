@@ -913,12 +913,13 @@ html.sd-orb .sitebar .sb-tab.on[data-gs^="o"] svg{stroke:#fff!important;color:#f
 html.sd-orb .sitebar .sb-acc[data-gs^="o"] > span{position:static!important;opacity:1!important;transform:none!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
 html.sd-orb .sitebar .sb-acc[data-gs^="o"].on{background:radial-gradient(circle at 50% 35%,#2FA38A,#137A67)!important;color:#fff!important}
 /* 🧠 тренажёр «линзой» в круге (13.12, site.js lensFitApp): экран приложения вписан в круг, служебное — на ободке */
-html.ru-lens #app{position:fixed!important;margin:0!important;padding:4px 10px!important;max-width:none!important;z-index:6;box-sizing:border-box;overflow:visible}
+html.ru-lens .ru-lens-el{position:fixed!important;margin:0!important;padding:4px 10px!important;max-width:none!important;z-index:6;box-sizing:border-box;overflow:visible}
 html.ru-lens .ru-mv{display:none!important}
 html.ru-lens body{overflow:hidden}
 .arr-rb.main{background:linear-gradient(#2FA38A,#137A67);color:#fff;border-color:#137A67}
 .arr-pgl.arr-st{min-width:22px;height:22px;padding:0;font-size:11px;border-radius:11px}
 .arr-pgl.arr-st.on{background:#2C4566;color:#fff}.arr-pgl.arr-st.done{background:#E3F6EE;color:#0B7A5C}
-html.ru-lens #app>*:not(.ru-mv){margin-left:auto!important;margin-right:auto!important}
-html.ru-lens #app h2,html.ru-lens #app h3,html.ru-lens #app>p{text-align:center}
-html.ru-lens #app .row{justify-content:center}
+html.ru-lens .ru-lens-el>*:not(.ru-mv){margin-left:auto!important;margin-right:auto!important}
+html.ru-lens .ru-lens-el h2,html.ru-lens .ru-lens-el h3,html.ru-lens .ru-lens-el>p{text-align:center}
+html.ru-lens .ru-lens-el .row{justify-content:center}
+html.ru-lens .ru-lp-off,html.ru-lens .ru-lp-hid{display:none!important}

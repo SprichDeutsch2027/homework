@@ -29,8 +29,14 @@ IN = r"""()=>{const s=document.querySelector('.arr-lab path'); const cards=[...d
  const sl=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sd-sl'))||210, q=Math.max(1,Math.min(1.25,(W/2-sl-16-band)/R)), Rx=Math.round(R*q);
  const inE=(x,y)=>((x-cx)/(Rx-2))**2+((y-cy)/(R-2))**2<=1, out=[];
  cards.forEach((c,i)=>{const r=c.getBoundingClientRect(); if(![[r.left,r.top],[r.right,r.top],[r.left,r.bottom],[r.right,r.bottom]].every(p=>inE(p[0],p[1]))) out.push(i)}); return out}"""
+LENS = r"""()=>{const a=document.querySelector('.ru-lens-el')||document.getElementById('app'); if(!document.documentElement.classList.contains('ru-lens')) return {lens:0};
+ const W=innerWidth,H=innerHeight,cx=Math.round(W/2),cy=Math.round(H/2),band=window.SDR.bandFor(H),R=Math.floor(H/2)-1-band, out=[];
+ for(const e of a.querySelectorAll('*')){ if(e.closest('.ru-mv')||!e.getClientRects().length) continue; const r=e.getBoundingClientRect(); if(r.width<4||r.height<4) continue;
+   const cs=getComputedStyle(e); if(cs.visibility==='hidden'||+cs.opacity===0) continue; const own=[...e.childNodes].some(n=>n.nodeType===3&&n.data.trim())||/^(IMG|INPUT|TEXTAREA|BUTTON)$/.test(e.tagName); if(!own) continue;
+   if(![[r.left,r.top],[r.right,r.top],[r.left,r.bottom],[r.right,r.bottom]].every(([x,y])=>(x-cx)**2+(y-cy)**2<=(R-1)**2)) out.push((e.className||e.tagName)+':'+(e.textContent||'').trim().slice(0,20)) }
+ const z=+getComputedStyle(a).zoom||1; return {lens:1, out:out.slice(0,4), z:+z.toFixed(2)}}"""
 probs = 0
-PAGES = ["index.html", "index.html#hw", "lessons/de9_U3_Starter_2026-12-12/index.html", "lessons/epd2_B2_2026-12-12/index.html", "words/#/goethe"]
+PAGES = ["basket.html", "notes.html", "stats.html", "index.html", "index.html#hw", "lessons/de9_U3_Starter_2026-12-12/index.html", "lessons/epd2_B2_2026-12-12/index.html", "words/#/goethe"]
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
     for W, H in SIZES:
@@ -40,10 +46,17 @@ with sync_playwright() as p:
                 c.add_init_script(f"localStorage.setItem('wr_ui_l','{lang}');localStorage.setItem('sd_acc', JSON.stringify({{nick:'teach',tok:'t1'}}));localStorage.setItem('sd_ist_teach','1');sessionStorage.clear()")
                 pg = c.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)[:160]))
                 pg.goto(BASE + u); n = 0
-                try: pg.wait_for_selector(".arr-card", timeout=9000)
+                try: pg.wait_for_selector(".arr-card,html.ru-lens", timeout=9000)
                 except Exception: pass
                 pg.wait_for_timeout(2500 if "#hw" in u else 1200)
                 if not pg.query_selector(".arr"): probs += 1; print(f"✗ {W}x{H} {lang} {u}: нет круга"); c.close(); continue
+                Lz = pg.evaluate(LENS)
+                if Lz.get("lens"):
+                    r = pg.evaluate(CHK); iss = r["bad"] + (["за кругом: " + ", ".join(Lz["out"])] if Lz["out"] else []) + ([f"мелко: zoom {Lz['z']}"] if Lz["z"] < .55 else [])
+                    if iss: probs += 1; print(f"✗ {W}x{H} {lang} {u}: " + "; ".join(iss[:4]))
+                    else: print(f"✓ {W}x{H} {lang} {u}: линза, zoom {Lz['z']}")
+                    if errs: probs += 1; print("✗ JS:", errs[:3])
+                    c.close(); continue
                 for k in range(30):
                     pg.wait_for_timeout(500); r = pg.evaluate(CHK); out = pg.evaluate(IN); n += r["n"]
                     iss = r["bad"] + ([f"за кругом: карточки {out}"] if out else [])

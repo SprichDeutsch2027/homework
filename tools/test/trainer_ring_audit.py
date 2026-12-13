@@ -30,7 +30,7 @@ IN = r"""()=>{const s=document.querySelector('.arr-lab path'); const cards=[...d
  const sl=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sd-sl'))||210, q=Math.max(1,Math.min(1.25,(W/2-sl-16-band)/R)), Rx=Math.round(R*q);
  const inE=(x,y)=>((x-cx)/(Rx-2))**2+((y-cy)/(R-2))**2<=1, out=[];
  cards.forEach((c,i)=>{const r=c.getBoundingClientRect(); if(![[r.left,r.top],[r.right,r.top],[r.left,r.bottom],[r.right,r.bottom]].every(p=>inE(p[0],p[1]))) out.push(i)}); return out}"""
-LENS = r"""()=>{const a=document.getElementById('app'); if(!document.documentElement.classList.contains('ru-lens')) return {lens:0};
+LENS = r"""()=>{const a=document.querySelector('.ru-lens-el')||document.getElementById('app'); if(!document.documentElement.classList.contains('ru-lens')) return {lens:0};
  const W=innerWidth,H=innerHeight,cx=Math.round(W/2),cy=Math.round(H/2),band=window.SDR.bandFor(H),R=Math.floor(H/2)-1-band, out=[];
  for(const e of a.querySelectorAll('*')){ if(e.closest('.ru-mv')||!e.getClientRects().length) continue; const r=e.getBoundingClientRect(); if(r.width<4||r.height<4) continue;
    const cs=getComputedStyle(e); if(cs.visibility==='hidden'||+cs.opacity===0) continue; const own=[...e.childNodes].some(n=>n.nodeType===3&&n.data.trim())||/^(IMG|INPUT|TEXTAREA|BUTTON)$/.test(e.tagName); if(!own) continue;
