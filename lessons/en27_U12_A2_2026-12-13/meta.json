@@ -172,7 +172,7 @@
   }
  ],
  "check": true,
- "nparts": 2,
+ "nparts": 3,
  "words2": [
   {
    "w": "take a bath",
@@ -290,5 +290,6 @@
    "ru": "пойти погулять"
   }
  ],
- "part2": true
+ "part2": true,
+ "part3": true
 }
