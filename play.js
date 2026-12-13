@@ -48,7 +48,7 @@
   else ON = LSg("sd_gm") === "1" || (LSg("sd_gm") !== "0" && (() => { try { return window.parent !== window && /\/meet\.html$/.test(window.parent.location.pathname) } catch (e) { return false } })());   // 12.12: в видеоуроке — сразу круг
 
   /* ---------- карточки: упражнения и памятка; заголовки разделов — подписью над карточкой ---------- */
-  const G = []; let sec = null, lvl = null, pics = [];
+  const G = [], INFO = []; let sec = null, lvl = null, pics = [];
   [...page.children].forEach(el => {
     const c = el.classList;
     if (c.contains("sec")) { sec = el; lvl = null }
@@ -60,7 +60,9 @@
        Лист экзамена (sheet) в круг не вписать — на нём круг уступает место обычной карточке */
     else if (G.length && el.nodeType === 1 && !/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(el.tagName) && !el.matches(".chap,.subt,.sc-bar,.foot,.lnav,.dc-ground,.dc-layer,.lk-stkrow,.sd-gm-head,.sitebar") && G[G.length - 1].kind === "ex") {
       const g = G[G.length - 1]; g.els.push(el); el.classList.add("gm-x"); if (c.contains("epx")) g.sheet = true }
-    else if (!G.length && el.nodeType === 1 && el.matches(".meta,.tags,.intro")) el.classList.add("gm-x");      // шапка урока (теги MSA и т. п.) — в игре не нужна
+    /* 13.12: всё, что стоит на странице до первого упражнения и не шапка (цель урока .goal, подзаголовок, теги MSA, вступление…), — в игре не висит над каждым
+       упражнением, а лежит под 🎯 на ободке */
+    else if (!G.length && el.nodeType === 1 && !/^(SCRIPT|STYLE|LINK|TEMPLATE|SVG)$/i.test(el.tagName) && !el.matches(".chap,.dc-ground,.dc-layer,.lk-stkrow,.sd-gm-head,.sitebar,.lnav,.foot") && txt(el).trim()) { el.classList.add("gm-x"); INFO.push(el) }
   });
   if (!G.length) return;
   G.forEach((g, i) => {
@@ -174,8 +176,8 @@
   const ringWant = () => ON && !(G[cur] && (G[cur].sheet || G[cur].noRing === innerWidth + "x" + innerHeight)) && innerWidth >= 960 && innerHeight >= 600 && !(window.matchMedia && matchMedia("print").matches);
   const ringTop = () => IN_MEET ? (+window.sdRingTop > 0 ? +window.sdRingTop : 150) : 0;
   let rnS = 7; const rn = () => (rnS = rnS * 16807 % 2147483647) / 2147483647;
-  const RTX = { uk: { rep: "Повторення", chk: "Перевірити себе", lex: "Лексика", gram: "Граматика", speak: "Говоріння", task: "Завдання", hints: "Підказки", mic: "Відповісти голосом", flip: "Перевернути всі", page: "📘 Сторінка уроку", mine: "📚 Мої уроки", close: "Закрити" },
-               ru: { rep: "Повторение", chk: "Проверить себя", lex: "Лексика", gram: "Грамматика", speak: "Говорение", task: "Задание", hints: "Подсказки", mic: "Ответить голосом", flip: "Перевернуть все", page: "📘 Страница урока", mine: "📚 Мои уроки", close: "Закрыть" } }[lang()] ;
+  const RTX = { uk: { goal: "Мета уроку", rep: "Повторення", chk: "Перевірити себе", lex: "Лексика", gram: "Граматика", speak: "Говоріння", task: "Завдання", hints: "Підказки", mic: "Відповісти голосом", flip: "Перевернути всі", page: "📘 Сторінка уроку", mine: "📚 Мої уроки", close: "Закрити" },
+               ru: { goal: "Цель урока", rep: "Повторение", chk: "Проверить себя", lex: "Лексика", gram: "Грамматика", speak: "Говорение", task: "Задание", hints: "Подсказки", mic: "Ответить голосом", flip: "Перевернуть все", page: "📘 Страница урока", mine: "📚 Мои уроки", close: "Закрыть" } }[lang()] ;
   const secShort = g => { const s = String(g.secT || "").toLowerCase();
     if (/повтор|wiederh|review|repeat/.test(s) || g.num === "П") return RTX.rep;
     if (/лекси|слов|vocab|wort/.test(s)) return RTX.lex; if (/грам|правил|gramm/.test(s)) return RTX.gram; if (/говор|мовл|розмов|разгов|speak|sprech/.test(s)) return RTX.speak;
@@ -262,7 +264,9 @@
     if (!K) return [null];
     const U = K.U, n = U.length, even = per => { const k = Math.ceil(n / per), p = Math.ceil(n / k), out = []; for (let i = 0; i < n; i += p) out.push(U.slice(i, i + p)); return out };
     if (K.kind === "fc") return [6, 5, 4, 3].filter((p, i, a) => i === 0 || Math.ceil(n / p) !== Math.ceil(n / a[i - 1])).map(even);
-    if (K.kind === "match") return [5, 4, 3, 2].filter(p => p < n || p === 5).map(even);
+    if (K.kind === "match") { if (!mKeyOk(g, U)) return [null];
+      const UL = U.filter(r_ => txt(r_[0]).trim()), nl = UL.length, evL = per => { const k = Math.ceil(nl / per), p = Math.ceil(nl / k), out = []; for (let i = 0; i < nl; i += p) out.push(UL.slice(i, i + p)); return out };
+      return [5, 4, 3, 2].filter(p => p < nl || p === 5).map(evL) }
     if (K.kind === "list") return g.fx ? [even(1)] : [3, 2, 1].map(even);
     /* 13.12: единица без текста (строки для ответа, пустые поля) не начинает новый кусок — остаётся с текстом, к которому относится (иначе «пустая страница») */
     const blank = U.map(u => !txt(u).trim()), len = U.map(u => txt(u).length), byBudget = b => { const out = []; let c_ = [], s = 0; U.forEach((u, i) => { const w = K.kind === "memo" && u.tagName === "TABLE" ? Math.max(len[i], 160) : len[i];
@@ -271,8 +275,15 @@
   }
   function mKey(g) {                        // пары: номер левого пункта → буква ответа (ключ check.json)
     try { const E = window.siteLX && window.siteLX.ex(g.num); if (!E || !Array.isArray(E.a)) return null;
+      /* 13.12: ключ бывает и одной строкой «1h, 2e°, 3a, 4c°…» (m: "text") — разбираем пары «номер-буква» */
+      const all = E.a.map(x => String(x.a || "")).join(", "), pr = [...all.toLowerCase().matchAll(/(\d{1,2})\s*[-–—:.)]?\s*([a-zа-я])(?![a-zа-я])/g)];
+      if (E.a.length === 1 || pr.length > E.a.length) { const out = []; pr.forEach(m => { out[+m[1] - 1] = m[2] }); if (out.filter(Boolean).length >= 2) return [...out].map(x => x || "") }
       return E.a.map(x => { const m = String(x.a || "").trim().toLowerCase().match(/(?:^|[\s—–-])([a-zа-я])\)?\.?$/i) || String(x.a || "").trim().toLowerCase().match(/^([a-z])$/); return m ? m[1] : "" }) } catch (e) { return null }
   }
+  /* пары можно делить на куски, только если по ключу известно, какой правый пункт к какому левому (иначе в куске оказались бы неподходящие половинки) */
+  function mKeyOk(g, rows) { const key = mKey(g), letter = c => ((c.querySelector(".n") || {}).textContent || "").trim().replace(/[.)]/g, "").toLowerCase(), rights = rows.map(r_ => r_[2]);
+    const L = rows.filter(r_ => txt(r_[0]).trim()).length;
+    return !!(key && key.length >= L && key.slice(0, L).every(Boolean) && new Set(key.slice(0, L)).size === L && key.slice(0, L).every(k => rights.some(r => letter(r) === k))) }
   function ckApply(g, anim, plan) {          // показать кусок g.ck выбранного деления; вне круга — всё
     g.el.querySelectorAll(".gm-ck-off,.gm-ck-in").forEach(x => x.classList.remove("gm-ck-off", "gm-ck-in"));
     g.el.querySelectorAll(".gm-mL,.gm-mC,.gm-mR").forEach(x => x.classList.remove("gm-mL", "gm-mC", "gm-mR"));
@@ -282,13 +293,14 @@
     g.cks = plan; g.ck = Math.max(0, Math.min(plan.length - 1, g.ck || 0));
     if (K && K.kind === "match") {
       const rows = K.U, letter = c => ((c.querySelector(".n") || {}).textContent || "").trim().replace(/[.)]/g, "").toLowerCase(), key = mKey(g);
-      rows.forEach(([l, cb, r]) => { l.classList.add("gm-mL"); cb.classList.add("gm-mC"); r.classList.add("gm-mR") });
+      rows.forEach(([l, cb, r]) => { l.classList.add("gm-mL"); cb.classList.add("gm-mC"); r.classList.add("gm-mR"); if (!txt(l).trim()) { l.classList.add("gm-ck-off"); cb.classList.add("gm-ck-off") } });
       const pos = new Map(rows.map((r_, i) => [r_, i])), rights = rows.map(r_ => r_[2]);
-      const ok = key && key.length >= rows.length && key.every(Boolean) && new Set(key).size === key.length && key.every(k => rights.some(r => letter(r) === k));
+      const ok = mKeyOk(g, rows);
       plan.forEach((ch, k) => { const on = k === g.ck, idx = ch.map(r_ => pos.get(r_));
         ch.forEach(([l, cb]) => { l.classList.toggle("gm-ck-off", !on); cb.classList.toggle("gm-ck-off", !on) });
         const R_ = ok ? idx.map(i => rights.find(r => letter(r) === key[i])) : idx.map(i => rights[i]);
         R_.forEach(r => r && r.classList.toggle("gm-ck-off", !on));
+        if (ok && on) rights.filter(r => !key.includes(letter(r))).forEach(r => R_.push(r));       /* лишние правые («два конца лишние») — в каждом куске */
         if (on && anim) ch.flat().concat(R_).forEach(u => { if (u) { u.classList.add("gm-ck-in"); u.style.setProperty("--ckd", anim > 0 ? "26px" : "-26px") } }) });
     } else plan.forEach((ch, k) => ch.forEach(u => { u.classList.toggle("gm-ck-off", k !== g.ck); if (k === g.ck && anim) { u.classList.add("gm-ck-in"); u.style.setProperty("--ckd", anim > 0 ? "26px" : "-26px"); u.style.setProperty("--ckr", anim > 0 ? "7deg" : "-7deg") } }));
     if (anim) setTimeout(() => g.el.querySelectorAll(".gm-ck-in").forEach(x => x.classList.remove("gm-ck-in")), 520);
@@ -621,7 +633,9 @@
     const tools = [];
     const ttl = () => { if (!h) return ""; const k = h.cloneNode(true); k.querySelectorAll("button,.stars,.num,.gm-rim-x").forEach(x => x.remove());
       k.querySelectorAll("span:not([class])").forEach(x => { if (!/\p{L}/u.test(x.textContent)) x.remove() }); return txt(k).replace(/^[^\p{L}]+/u, "").trim() };
-    if (h || task) tools.push({ ico: "ℹ️", t: RTX.task, fn: rb => popShow(rb, `<b class="sd-gm-pt">${esc(ttl())}</b>${task ? `<p>${esc(txt(task))}</p>` : ""}`) });
+    const notes = [...g.el.querySelectorAll(".goal,.subt,.note,.tip,.intro,.meta,.lead")].filter(x => txt(x).trim());       // пояснения внутри упражнения — тоже под ℹ️, не в круге
+    if (h || task || notes.length) tools.push({ ico: "ℹ️", t: RTX.task, fn: rb => popShow(rb, `<b class="sd-gm-pt">${esc(ttl())}</b>${task ? `<p>${esc(txt(task))}</p>` : ""}` + notes.map(x => `<div class="sd-gm-ph">${x.innerHTML}</div>`).join("")) });
+    if (INFO.length) tools.push({ ico: "🎯", t: RTX.goal, fn: rb => popShow(rb, INFO.map(x => `<div class="sd-gm-ph">${x.innerHTML}</div>`).join("")) });
     const bank = g.el.querySelector(".box.ia-bank");
     const H2 = hints.map(x => { if (!bank || !x.contains(bank)) return x.innerHTML; const k = x.cloneNode(true); k.querySelectorAll(".box.ia-bank").forEach(b => b.remove()); return k.innerHTML }).filter(h_ => h_.replace(/<[^>]*>/g, "").trim());
     const pics = g.els.flatMap(e => e.matches(".pic") ? [e] : [...e.querySelectorAll(".pic")]).filter(x => x.querySelector("img,svg"));     // картинка и внутри упражнения, и отдельным блоком перед ним     // картинка к заданию (описание картинки) — под 💡
@@ -641,7 +655,7 @@
       const a0 = Math.max(34, vidA() + 5), st = Math.max(5, Math.min(6.6, (80 - a0) / Math.max(1, tools.length - 1))), [px, py] = onRim(a0 + i * st); /* до «Доски» (90°) не доходим */ x.style.left = px + "px"; x.style.top = py + "px"; x.onclick = e => { e.stopPropagation(); o.fn(x) }; rimB.appendChild(x) });
   }
   /* ---------- пейзаж в видеоуроке: ёлочный лес, замёрзшая река; изредка — недолгий снег (раз в ~минуту, 12 с, ~26 снежинок, только transform) ---------- */
-  const SCENE = IN_MEET || /[?&]scene=1\b/.test(location.search);
+  const SCENE = !/[?&]scene=0\b/.test(location.search);        // 13.12: зимний пейзаж — везде (единый вид сайта), не только в видеоуроке
   let sceneDone = false, snowT = 0;
   function sceneSvg() {
     let sd = 11; const r = () => (sd = sd * 16807 % 2147483647) / 2147483647;
@@ -668,7 +682,7 @@
   }
   function sceneOn() {
     if (!SCENE || sceneDone) return; sceneDone = true;
-    try { document.documentElement.style.setProperty("--gm-scene", `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(sceneSvg())}")`) } catch (e) { return }
+    try { document.documentElement.style.setProperty("--gm-scene", `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent((window.sdSceneSvg || sceneSvg)())}")`) } catch (e) { return }
     document.documentElement.classList.add("gm-scene");
     if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) snowT = setTimeout(snowBurst, 9000);
   }
@@ -789,20 +803,20 @@
      Места сбоку мало (узкий экран) — остаётся нижняя панель. Дошечки и заметки (mn.js) ставятся над меню (window.sdSideMenu). */
   const SIDE_T = ["transform", "rotate", "translate", "scale"];
   function sideOff() {
-    const R_ = document.documentElement; if (!R_.classList.contains("gm-side")) return; R_.classList.remove("gm-side"); window.sdSideMenu = null;
+    const R_ = document.documentElement; if (!R_.classList.contains("sd-side")) return; R_.classList.remove("sd-side"); window.sdSideMenu = null;
     document.querySelectorAll(".sitebar [data-gs]").forEach(e => { e.style.left = e.style.top = ""; e.removeAttribute("data-gs") });
-    try { window.dispatchEvent(new Event("resize")) } catch (e) { }
+    try { if (window.sdSideLay) window.sdSideLay(); window.dispatchEvent(new Event("resize")) } catch (e) { }       // вне круга меню раскладывает site.js
   }
   function sideMenu() {
     const R_ = document.documentElement, dock = document.querySelector(".sitebar .sb-dock"); if (!dock || !RG.on || IN_MEET) return sideOff();
     const tabs = [...dock.querySelectorAll(".sb-tabs>.sb-tab")], tools = [...dock.querySelectorAll(":scope>.sb-mn,:scope>.sb-pad,:scope>.sb-acc")], brand = dock.querySelector(".sb-brand");
     if (tabs.length < 2) return sideOff();
-    const wasOn = R_.classList.contains("gm-side"); R_.classList.add("gm-side");
+    const wasOn = R_.classList.contains("sd-side"); R_.classList.add("sd-side");
     tabs.concat(tools).forEach(e => { if (!e.hasAttribute("data-gs")) e.setAttribute("data-gs", "m") });      // мерить — уже отдельными пилюлями
     const Ro = RG.R + BAND, Rox = RG.Rx + BAND, W = innerWidth, H = innerHeight, gap = 18;
     const nL = Math.ceil(tabs.length / 2), cols = { l: tabs.slice(0, nL).map(e => [e]), r: tabs.slice(nL).map(e => [e]) };
     const wOf = row => row.reduce((s_, e) => s_ + e.offsetWidth, 0) + (row.length - 1) * 8, maxW = Math.max(...cols.l.concat(cols.r).map(wOf));
-    if (RG.cx - Rox - gap < maxW + 14) { if (wasOn) sideOff(); else R_.classList.remove("gm-side"); return }
+    if (RG.cx - Rox - gap < maxW + 14) { if (wasOn) sideOff(); else R_.classList.remove("sd-side"); return }
     const step = Math.max(44, Math.min(54, (H * .46) / Math.max(cols.l.length, cols.r.length))), out = {};
     const obst = [...document.querySelectorAll(".sd-gm-bar>button,.sd-gm-rimb button,.sd-gm-nav .sd-gm-b,.smn-tab,.smn-tabs")].filter(o => o.getClientRects().length).map(o => o.getBoundingClientRect()).filter(o => o.width);
     const hit = (x, y, w, h) => obst.some(o => x < o.right + 10 && x + w > o.left - 10 && y < o.bottom + 6 && y + h > o.top - 6);
@@ -1287,7 +1301,7 @@
         `<g class="sd-gm-beam"><path d="M48 34 L272 34" stroke="#8A6A3A" stroke-width="6" stroke-linecap="round"/><circle cx="160" cy="34" r="7" fill="#E39A2D"/>` +
         `<g class="sd-gm-pan l"><path d="M48 34 L28 92 M48 34 L68 92" stroke="#B9A37A" stroke-width="2"/><path d="M14 92 Q48 112 82 92Z" fill="#F7E7C6" stroke="#B9A37A" stroke-width="2"/><g class="w"></g><text x="48" y="128" text-anchor="middle">${esc(T.pro)}</text></g>` +
         `<g class="sd-gm-pan r"><path d="M272 34 L252 92 M272 34 L292 92" stroke="#B9A37A" stroke-width="2"/><path d="M238 92 Q272 112 306 92Z" fill="#F7E7C6" stroke="#B9A37A" stroke-width="2"/><g class="w"></g><text x="272" y="128" text-anchor="middle">${esc(T.con)}</text></g></g></svg>` +
-        `<span class="sd-gm-side">👉 ${esc(T.side)}: <b>${esc(mine === "pro" ? T.pro : T.con)}</b></span>`;
+        `<span class="sd-sd-side">👉 ${esc(T.side)}: <b>${esc(mine === "pro" ? T.pro : T.con)}</b></span>`;
       rd.parentNode.insertBefore(sc, rd.nextSibling);
     }
     const ps = [...box.querySelectorAll(".it>p")];
@@ -1855,22 +1869,6 @@ html.gm-ring .sd-gm-bar>.sd-gm-ok{background:linear-gradient(#3F8E78,#2D6F5D)!im
 html.gm-ring .sd-gm-ok.more .sd-gm-okm{display:inline}
 html.gm-ring .sd-gm-ok.more .sd-gm-okt,html.gm-ring .sd-gm-ok.more .sd-gm-okn{display:none}
 html.gm-ring .sd-gm-ok.more{background:linear-gradient(#4C77A6,#2F5784)!important;border-color:#24476E!important}
-/* 🧭 меню по бокам круга */
-html.gm-side .sitebar{position:fixed!important;inset:0!important;padding:0!important;pointer-events:none!important;background:none!important;z-index:860}
-html.gm-side .sitebar .sb-dock{position:static!important;display:contents!important}
-html.gm-side .sitebar .cr-dock,html.gm-side .sitebar .cr-on,html.gm-side .sitebar .sx-garland{display:none!important}
-html.gm-side .sitebar .sb-tabs{display:contents!important}
-html.gm-side .sitebar [data-gs]{width:max-content!important;display:flex!important;align-items:center;position:fixed!important;pointer-events:auto;margin:0!important;transition:left .45s cubic-bezier(.3,.9,.3,1),top .45s cubic-bezier(.3,.9,.3,1),box-shadow .2s,background .2s,transform .2s}
-html.gm-side .sitebar .sb-tab[data-gs],html.gm-side .sitebar .sb-acc[data-gs],html.gm-side .sitebar .sb-mn[data-gs],html.gm-side .sitebar .sb-pad[data-gs]{
- background:linear-gradient(180deg,#FFFFFF,#EEF3F8)!important;border:1px solid rgba(150,170,195,.55)!important;border-radius:999px!important;color:#2B3F5A!important;
- box-shadow:0 8px 18px -10px rgba(27,42,68,.55),inset 0 1px 0 #fff!important;height:40px}
-html.gm-side .sitebar .sb-tab[data-gs] span{display:inline!important}
-html.gm-side .sitebar .sb-tab[data-gs]:hover,html.gm-side .sitebar .sb-acc[data-gs]:hover,html.gm-side .sitebar .sb-mn[data-gs]:hover,html.gm-side .sitebar .sb-pad[data-gs]:hover{
- box-shadow:0 10px 22px -10px rgba(27,42,68,.6),0 0 0 4px rgba(150,180,215,.3),inset 0 1px 0 #fff!important;transform:translateX(var(--gsx,0))}
-html.gm-side .sitebar .sb-tab[data-gs="l"]{--gsx:4px}html.gm-side .sitebar [data-gs="r"]{--gsx:-4px}
-html.gm-side .sitebar .sb-tab.on[data-gs]{background:linear-gradient(180deg,#4A6890,#36506F)!important;color:#fff!important;border-color:#2F4662!important}
-html.gm-side .sitebar .sb-tab.on[data-gs] svg{stroke:#fff!important;color:#fff!important}
-html.gm-side .sitebar .sb-brand[data-gs]{opacity:.9;gap:8px}html.gm-side .sitebar .sb-brand[data-gs] b{display:block!important;font-size:13px;line-height:1.05;color:#2B3F5A}
 html.gm-ring .sitebar{position:fixed!important;top:auto!important;bottom:var(--rsb,6px)!important;left:0;right:0;padding:0 14px!important;z-index:860}
 html.gm-ring .sitebar .sb-dock{max-width:max-content}
 html.gm-ring .sd-gm-pill{display:none}
@@ -1881,6 +1879,7 @@ html.gm-ring.gm-scene body{background:var(--gm-scene) center bottom/cover no-rep
 @media (prefers-reduced-motion:reduce){.sd-gm-snow{display:none}.sd-gm-bz{transition:none}.gm-ck-in,html.gm-sw-l .sd-gm-o1,html.gm-sw-r .sd-gm-o1{animation:none}}
 .sd-gm-pill{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:870;font:700 15px/1 var(--sd-font,"Golos Text",system-ui,sans-serif);padding:11px 20px;border-radius:24px;border:2px solid #E39A2D;background:#fff;color:#B4650B;box-shadow:0 8px 24px -10px rgba(120,70,0,.45);cursor:pointer}
 .sd-gm-pill:hover{background:#FFF4DE}
+html.gm-ring .page .gm-show .goal,html.gm-ring .page .gm-show .subt,html.gm-ring .page .gm-show .note,html.gm-ring .page .gm-show .tip,html.gm-ring .page .gm-show .intro,html.gm-ring .page .gm-show .meta,html.gm-ring .page .gm-show .lead,
 html.gm .page>.gm-x:not(.gm-show),html.gm .page>.sc-bar:not(.gm-show),html.gm .page>.subt,html.gm-ring .page>.sc-bar,html.gm .page>.ex:not(.gm-show),html.gm .page>.sec,html.gm .page>.lvl,html.gm .page>.rule:not(.gm-show),html.gm .page>.pic:not(.gm-show),html.gm .page>.dc-ground,html.gm .page>.lnav,html.gm .page>.foot,html.gm .page>.ex.lx-ghost{display:none!important}
 html.gm .page{padding-bottom:130px;min-height:100vh}
 html.gm .page>.chap{margin-bottom:12px}
@@ -2086,7 +2085,7 @@ html.gm .sd-gm-gauge{display:flex;align-items:center;gap:8px;margin:6px 0 4px;ma
 .sd-gm-scales{display:none}html.gm .sd-gm-scales{display:flex;flex-direction:column;align-items:center;margin:4px 0 6px 50px}
 .sd-gm-scales svg{width:min(340px,100%);height:auto;overflow:visible}.sd-gm-scales text{font:700 15px var(--sd-font,system-ui);fill:#7A5200}
 .sd-gm-beam,.sd-gm-pan{transition:transform .7s cubic-bezier(.3,1.4,.5,1)}.sd-gm-beam{transform-origin:160px 34px}.sd-gm-pan.l{transform-origin:48px 34px}.sd-gm-pan.r{transform-origin:272px 34px}
-.sd-gm-side{font-size:14px;color:#5B4A2E}.sd-gm-scales.win .sd-gm-side b{color:#3FA35B}
+.sd-sd-side{font-size:14px;color:#5B4A2E}.sd-gm-scales.win .sd-sd-side b{color:#3FA35B}
 .sd-gm-said{display:none}html.gm .sd-gm-said{display:inline-block;margin-left:8px;font:600 12.5px var(--sd-font,inherit);border:1.5px solid #F2CF8E;background:#fff;color:#857E73;border-radius:12px;padding:2px 9px;cursor:pointer;vertical-align:1px}
 html.gm .sd-gm-said.on{background:#3FA35B;border-color:#3FA35B;color:#fff}
 @media (max-width:700px){html.gm .sd-gm-scales{margin-left:0}}

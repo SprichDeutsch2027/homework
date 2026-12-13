@@ -391,7 +391,7 @@ async function viewGramTopic(id) {
 /* «Гёте»: раздел готовится — персонаж объясняет, что здесь будет и чем заняться сейчас */
 function viewGoethe() {
   const lg = grL(), ru = lg === "ru";
-  app().innerHTML = grHead() + `<div class="gram"><div class="grhd"><div><h1>Goethe</h1><p class="mute">${ru ? "Уроки подготовки к экзаменам" : "Уроки підготовки до іспитів"}</p></div></div>
+  app().innerHTML = grHead() + `<div class="gram"><div class="grhd"><div><h1>${ru ? "Экзамены" : "Іспити"}</h1><p class="mute">${ru ? "Goethe · DTZ · MSA · RSA · ЕПД — уроки подготовки" : "Goethe · DTZ · MSA · RSA · ЕПД — уроки підготовки"}</p></div></div>
     <div class="grstage small"><div class="grbubble l">${ru ? "Я Игорь. Здесь уроки подготовки к экзаменам — открывай свой урок." : "Я Ігор. Тут уроки підготовки до іспитів — відкривай свій урок."}</div>
       <img class="grwho l" src="img/loc/sp/igor_talk.webp" alt=""><img class="grwho r" src="img/loc/sp/nika_idle.webp" alt=""></div>
     <div id="gdtz"></div></div>`;
@@ -402,9 +402,9 @@ function viewGoethe() {
 function goetheLessons(ru) {
   const box = document.getElementById("gdtz"); if (!box) return;
   fetch("../lessons.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : []).then(ls => {
-    ls = ls.filter(l => l.sec === "goethe" || /^dtz/i.test(l.slug || "")); if (!ls.length || !document.body.contains(box)) return;
-    const T = ru ? { h: "DTZ B1 — уроки подготовки", s: "Lesen, Hören, Schreiben и Sprechen в формате экзамена", p: "Часть", hw: "Домашка" }
-                 : { h: "DTZ B1 — уроки підготовки", s: "Lesen, Hören, Schreiben і Sprechen у форматі іспиту", p: "Частина", hw: "Домашка" };
+    ls = ls.filter(l => l.sec === "goethe" || /^(dtz|epd|msa|rsa|gb2t|goethe)/i.test(l.slug || "")); if (!ls.length || !document.body.contains(box)) return;
+    const T = ru ? { h: "Уроки подготовки к экзаменам", s: "Lesen, Hören, Schreiben и Sprechen в формате экзамена", p: "Часть", hw: "Домашка" }
+                 : { h: "Уроки підготовки до іспитів", s: "Lesen, Hören, Schreiben і Sprechen у форматі іспиту", p: "Частина", hw: "Домашка" };
     const chip = "display:inline-block;padding:4px 12px;margin:4px 6px 0 0;border:1.5px solid var(--acc);border-radius:14px;color:var(--acc);text-decoration:none;font-weight:600;font-size:14px;background:#fff";
     box.innerHTML = `<div style="margin:12px 0 4px"><b style="font-size:19px">🎯 ${T.h}</b><div class="mute small">${T.s}</div></div>` + ls.map(l => {
       const u = "../lessons/" + encodeURIComponent(l.slug) + "/";
@@ -413,8 +413,8 @@ function goetheLessons(ru) {
         <div>${[1, 2, 3].filter(k => l["part" + k]).map(k => `<a style="${chip}" href="${u}part${k}.html">${T.p} ${k}</a>`).join("")}${l.hw ? `<a style="${chip};background:var(--acc);color:#fff" href="${esc(l.hw)}">${T.hw}</a>` : ""}</div></div>`;
     }).join("");
     const b = document.querySelector(".grstage .grbubble");
-    if (b) b.textContent = ru ? "Я Игорь. Здесь уроки подготовки к экзамену DTZ B1: каждый — с Lesen, Hören, Schreiben и Sprechen в формате экзамена и домашним тестом."
-                              : "Я Ігор. Тут уроки підготовки до іспиту DTZ B1: кожен — з Lesen, Hören, Schreiben і Sprechen у форматі іспиту та домашнім тестом.";
+    if (b) b.textContent = ru ? "Я Игорь. Здесь уроки подготовки к экзаменам — Goethe, DTZ, MSA, RSA, ЕПД: каждый в формате экзамена и с домашним тестом."
+                              : "Я Ігор. Тут уроки підготовки до іспитів — Goethe, DTZ, MSA, RSA, ЕПД: кожен у форматі іспиту та з домашнім тестом.";
   }).catch(() => { });
 }
 

@@ -814,3 +814,29 @@ html.sd-inmeet .sx-bulb,html.sd-inmeet .sb-dock *{animation:none!important}
 .match.lx-mline>.cb,.match.lx-mline>.cb1{justify-self:start}
 .match.lx-mline>.lx-lines{z-index:2}
 .arx-ex .reading>.lk-fr,.arx-ex>.lk-fr{display:none!important}
+
+/* 🧭 меню разделов по бокам (13.12): в круге урока раскладывает play.js, на остальных страницах — site.js (sideLay) */
+html.sd-side .sitebar{position:fixed!important;inset:0!important;padding:0!important;pointer-events:none!important;background:none!important;z-index:860}
+html.sd-side .sitebar .sb-dock{position:static!important;display:contents!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;transform:none!important}
+html.sd-side .sitebar .cr-dock,html.sd-side .sitebar .cr-on,html.sd-side .sitebar .sx-garland{display:none!important}
+html.sd-side .sitebar .sb-tabs{display:contents!important}
+html.sd-side .sitebar [data-gs]{width:max-content!important;display:flex!important;align-items:center;position:fixed!important;pointer-events:auto;margin:0!important;transition:left .45s cubic-bezier(.3,.9,.3,1),top .45s cubic-bezier(.3,.9,.3,1),box-shadow .2s,background .2s,transform .2s}
+html.sd-side .sitebar .sb-tab[data-gs],html.sd-side .sitebar .sb-acc[data-gs],html.sd-side .sitebar .sb-mn[data-gs],html.sd-side .sitebar .sb-pad[data-gs]{
+ background:linear-gradient(180deg,#FFFFFF,#EEF3F8)!important;border:1px solid rgba(150,170,195,.55)!important;border-radius:999px!important;color:#2B3F5A!important;
+ box-shadow:0 8px 18px -10px rgba(27,42,68,.55),inset 0 1px 0 #fff!important;height:40px}
+html.sd-side .sitebar .sb-tab[data-gs] span{display:inline!important}
+html.sd-side .sitebar .sb-tab[data-gs]:hover,html.sd-side .sitebar .sb-acc[data-gs]:hover,html.sd-side .sitebar .sb-mn[data-gs]:hover,html.sd-side .sitebar .sb-pad[data-gs]:hover{
+ box-shadow:0 10px 22px -10px rgba(27,42,68,.6),0 0 0 4px rgba(150,180,215,.3),inset 0 1px 0 #fff!important;transform:translateX(var(--gsx,0))}
+html.sd-side .sitebar .sb-tab[data-gs="l"]{--gsx:4px}html.sd-side .sitebar [data-gs="r"]{--gsx:-4px}
+html.sd-side .sitebar .sb-tab.on[data-gs]{background:linear-gradient(180deg,#4A6890,#36506F)!important;color:#fff!important;border-color:#2F4662!important}
+html.sd-side .sitebar .sb-tab.on[data-gs] svg{stroke:#fff!important;color:#fff!important}
+html.sd-side .sitebar .sb-brand[data-gs]{opacity:.9;gap:8px}html.sd-side .sitebar .sb-brand[data-gs] b{display:block!important;font-size:13px;line-height:1.05;color:#2B3F5A}
+
+/* 🏔 единая оболочка: зимний пейзаж, холодная палитра, дымка под содержимым */
+html.sd-shell{--sd-ink:#22344C;--sd-mute:#5E6E84;--sd-paper:#EEF3F8;--sd-line:#D8E1EC;background:var(--sd-scene) center bottom/cover no-repeat fixed,#E4EEF6!important}
+html.sd-shell body{background:transparent!important}
+html.sd-shell body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 62% 70% at 50% 46%,rgba(250,252,255,.9) 0 55%,rgba(250,252,255,.55) 78%,rgba(250,252,255,0) 100%)}
+html.sd-shell.gm-ring body::before{display:none}
+html.sd-shell.sd-side:not(.gm-ring) body{padding-left:var(--sd-sl,0)!important;padding-right:var(--sd-sl,0)!important;box-sizing:border-box}
+html.sd-side .sitebar .sb-lang[data-gs]{background:linear-gradient(180deg,#FFFFFF,#EEF3F8)!important;border:1px solid rgba(150,170,195,.55)!important;box-shadow:0 8px 18px -10px rgba(27,42,68,.55)!important;height:40px}
+html.sd-shell .sd-doodles{display:none!important}

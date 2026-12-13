@@ -22,8 +22,8 @@
     if (!/\/words\//.test(location.pathname) && (dl === "ru" || dl === "uk") && (/\/lessons\//.test(location.pathname) || !/\/((index|stats|basket|notes|archive)\.html)?$/.test(location.pathname))) return dl;   // тест ДЗ — на языке теста
     return LS("wr_ui_l") === "ru" ? "ru" : "uk" };
   const T = {
-    uk: { langC: "УКР", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", meet: "Відеоурок", basket: "Кошик", notes: "Нотатки", pad: "Блокнот", mn: "Помітки на полях", train: "Тренажер", tx: "Тексти", read: "Чтиво", arch: "Архів", goethe: "Ґете", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка", drill: "💪 Потренуватися" },
-    ru: { langC: "РУС", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", meet: "Видеоурок", basket: "Корзинка", notes: "Заметки", pad: "Блокнот", mn: "Пометки на полях", train: "Тренажёр", tx: "Тексты", read: "Чтиво", arch: "Архив", goethe: "Гёте", gram: "Грамматика", hw: "Уроки", hide: "Скрыть", more: "Ещё подсказка", drill: "💪 Потренироваться" } };
+    uk: { langC: "УКР", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", meet: "Відеоурок", basket: "Кошик", notes: "Нотатки", pad: "Блокнот", mn: "Помітки на полях", train: "Тренажер", tx: "Тексти", read: "Чтиво", arch: "Архів", goethe: "Іспити", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка", drill: "💪 Потренуватися" },
+    ru: { langC: "РУС", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", meet: "Видеоурок", basket: "Корзинка", notes: "Заметки", pad: "Блокнот", mn: "Пометки на полях", train: "Тренажёр", tx: "Тексты", read: "Чтиво", arch: "Архив", goethe: "Экзамены", gram: "Грамматика", hw: "Уроки", hide: "Скрыть", more: "Ещё подсказка", drill: "💪 Потренироваться" } };
   const SEC = [["train", "words/#/"], ["arch", "archive.html"], ["goethe", "words/#/goethe"], ["gram", "words/#/gram"], ["hw", "index.html#hw"], ["meet", "meet.html"], ["basket", "basket.html"], ["notes", "notes.html"], ["stats", "stats.html"]];
   /* цвет раздела = цвет уровня A1…C2; значки — линии 24×24 */
   const COL = { train: "#0E9F78", tx: "#0B8FD0", read: "#B87500", arch: "#B87500", goethe: "#E8641B", gram: "#DC3F5B", hw: "#7357F6", meet: "#2F6BD8", basket: "#0F8B8D", notes: "#C2367F", stats: "#1C2238" };
@@ -137,7 +137,7 @@
   function crDoodles() {
     let box = document.querySelector(".sd-doodles");
     const W = innerWidth, H = innerHeight, mx = (W - 1100) / 2;
-    if (mx < 70 || !/\bsd-(kid|lkid)\b/.test(document.documentElement.className) || !/^(hub|hw|train|arch|gram|goethe|stats|basket|notes)$/.test(document.documentElement.dataset.sec || "")) { if (box) box.remove(); return }
+    if (mx < 70 || document.documentElement.classList.contains("sd-shell") || !/\bsd-(kid|lkid)\b/.test(document.documentElement.className) || !/^(hub|hw|train|arch|gram|goethe|stats|basket|notes)$/.test(document.documentElement.dataset.sec || "")) { if (box) box.remove(); return }
     if (!box) { box = document.createElement("div"); box.className = "sd-doodles"; box.setAttribute("aria-hidden", "true"); document.body.prepend(box);
       const R = document.documentElement, bg = getComputedStyle(document.body).backgroundColor;        // рисунки лежат под страницей: фон — у html
       if (bg && !/rgba\(0, 0, 0, 0\)|transparent/.test(bg)) { R.style.backgroundColor = bg; document.body.style.background = "transparent" } }
@@ -150,11 +150,68 @@
       n++ }
     box.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${out}</svg>` }
   let crRO = null, crRz = 0;
+
+  /* =================== 🏔 Единая оболочка сайта (13.12, этап 2 единого вида) ===================
+     На всех страницах (кроме встроенных в рамку): зимний пейзаж фоном (тот же, что в круге урока), холодная палитра, белая дымка под содержимым;
+     меню разделов — пилюлями по обе стороны экрана, по дуге большого круга (середина дальше от центра, края ближе); логотип — слева вверху,
+     «Заметки · Доска · Войти · язык» — справа вверху. Узкий / низкий экран — меню как было. В круге урока меню раскладывает play.js (вдоль ободка). */
+  function sceneSvg() {
+    let sd = 11; const r = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+    const fir = (x, b, h, c1, c2, snow) => { const w = h * .42; let d = "", sn = "";
+      for (let k = 0; k < 4; k++) { const t = b - h * (.12 + k * .2), ww = w * (1 - k * .2), top = t - h * .34;
+        d += `M${(x - ww).toFixed(1)} ${t.toFixed(1)}L${x.toFixed(1)} ${top.toFixed(1)}L${(x + ww).toFixed(1)} ${t.toFixed(1)}Z`;
+        if (snow) sn += `M${(x - ww * .55).toFixed(1)} ${(t - h * .1).toFixed(1)}Q${x.toFixed(1)} ${(top + h * .04).toFixed(1)} ${(x + ww * .6).toFixed(1)} ${(t - h * .12).toFixed(1)}Q${x.toFixed(1)} ${(t - h * .03).toFixed(1)} ${(x - ww * .55).toFixed(1)} ${(t - h * .1).toFixed(1)}Z` }
+      return `<rect x="${(x - h * .03).toFixed(1)}" y="${(b - h * .14).toFixed(1)}" width="${(h * .06).toFixed(1)}" height="${(h * .14).toFixed(1)}" fill="#6B5444"/><path d="${d}" fill="${c1}" stroke="${c2}" stroke-width="1.2"/>${snow ? `<path d="${sn}" fill="#FDFEFF" opacity=".92"/>` : ""}` };
+    let far = "", mid = "", near = "";
+    for (let x = -20; x < 1640; x += 14 + r() * 16) far += fir(x, 478 + r() * 10, 38 + r() * 34, "#9DB4C2", "#8AA3B3", false);
+    for (let x = -30; x < 1640; x += 26 + r() * 30) { if (x > 560 && x < 1040 && r() < .55) continue; mid += fir(x, 540 + r() * 26, 70 + r() * 60, "#4E7C6B", "#3D6657", true) }
+    for (const [x, h] of [[40, 330], [150, 260], [-20, 220], [1560, 340], [1450, 270], [1640, 230], [300, 170], [1320, 180]]) near += fir(x, 905 + r() * 10, h, "#2F5E4E", "#244D40", true);
+    const river = `M-40 900C160 820 300 760 520 700C700 650 760 610 820 575C850 558 880 552 930 548L960 552C900 566 860 590 820 625C760 680 640 760 470 830C380 870 320 890 300 905Z`;
+    let ice = ""; for (let i = 0; i < 9; i++) { const t = .15 + i * .09, x = -40 + t * 900, y = 900 - t * 330; ice += `<path d="M${(x + 40).toFixed(0)} ${(y - 10).toFixed(0)}q${(30 + r() * 30).toFixed(0)} ${(-8 - r() * 8).toFixed(0)} ${(70 + r() * 30).toFixed(0)} ${(-20 - r() * 6).toFixed(0)}" stroke="#FFFFFF" stroke-width="${(2 + r() * 2).toFixed(1)}" opacity=".7" fill="none" stroke-linecap="round"/>` }
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><defs>
+      <linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFD6E8"/><stop offset=".55" stop-color="#E4EEF6"/><stop offset="1" stop-color="#F4F8FB"/></linearGradient>
+      <linearGradient id="i" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B9DAEB"/><stop offset="1" stop-color="#DDEFF8"/></linearGradient>
+      <filter id="c" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+      <rect width="1600" height="900" fill="url(#k)"/><circle cx="1290" cy="170" r="150" fill="#FFF5DC" opacity=".55"/><circle cx="1290" cy="170" r="70" fill="#FFF9EC" opacity=".8"/>
+      <g filter="url(#c)"><path d="M-20 470C200 420 380 445 560 430C760 412 920 448 1120 425C1300 405 1450 440 1620 420V560H-20Z" fill="#DCE7F0"/>${far}
+      <path d="M-20 520C300 505 600 530 900 515C1200 500 1400 525 1620 512V905H-20Z" fill="#F2F7FB"/>${mid}
+      <path d="${river}" fill="url(#i)" stroke="#9EC4D8" stroke-width="2"/>${ice}
+      <path d="M-20 760C200 730 320 790 500 800C700 812 1000 760 1200 790C1380 815 1500 770 1620 780V905H-20Z" fill="#FFFFFF" opacity=".7"/>${near}</g></svg>`;
+  }
+  window.sdSceneSvg = sceneSvg;
+  function shellOn() {
+    if (EMBED) return; const R = document.documentElement; if (R.classList.contains("sd-shell")) return; R.classList.add("sd-shell");
+    try { R.style.setProperty("--sd-scene", `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(sceneSvg())}")`) } catch (e) { }
+  }
+  function sideOff() {
+    const R_ = document.documentElement; if (!R_.classList.contains("sd-side")) return; R_.classList.remove("sd-side");
+    bar.querySelectorAll("[data-gs]").forEach(e => { e.style.left = e.style.top = ""; e.removeAttribute("data-gs") }); R_.style.removeProperty("--sd-sl"); window.sdSideMenu = null;
+    try { fitBar(); crBar() } catch (e) { }
+  }
+  function sideLay() {
+    const R_ = document.documentElement, dock = bar.querySelector(".sb-dock"); if (!dock) return;
+    if (R_.classList.contains("gm-ring")) return;                                     // в круге урока — play.js
+    const W = innerWidth, H = innerHeight, tabs = [...dock.querySelectorAll(".sb-tabs>.sb-tab")], brand = dock.querySelector(".sb-brand"),
+      tools = [...dock.querySelectorAll(":scope>.sb-lang,:scope>.sb-mn,:scope>.sb-pad,:scope>.sb-acc")];
+    if (EMBED || IN_MEET || W < 1180 || H < 560 || tabs.length < 2) return sideOff();
+    R_.classList.add("sd-side"); tabs.concat(tools).forEach(e => { if (!e.hasAttribute("data-gs")) e.setAttribute("data-gs", "m") });
+    const nL = Math.ceil(tabs.length / 2), cols = { l: tabs.slice(0, nL), r: tabs.slice(nL) }, wMax = Math.max(...tabs.map(e => e.offsetWidth)), edge = 22;
+    if (!(wMax > 40 && wMax < W / 4)) { clearTimeout(sideLay._t); sideLay._t = setTimeout(sideLay, 250); return }      // стили site.css / шрифт ещё не готовы — позже
+    const cx = W / 2, cy = H / 2 + 20, Rv = W / 2 - edge - wMax, step = Math.max(46, Math.min(58, (H * .52) / Math.max(cols.l.length, cols.r.length))), out = {};
+    ["l", "r"].forEach(sd => { const n = cols[sd].length; out[sd] = cy - (n - 1) / 2 * step - 30;
+      cols[sd].forEach((e, k) => { const y = cy + (k - (n - 1) / 2) * step, dy = Math.min(Rv - 1, Math.abs(y - cy)), dx = Math.sqrt(Rv * Rv - dy * dy), w = e.offsetWidth;
+        const x = sd === "l" ? cx - dx - w : cx + dx; e.setAttribute("data-gs", sd); e.style.left = Math.round(x) + "px"; e.style.top = Math.round(y - e.offsetHeight / 2) + "px" }) });
+    if (brand) { brand.setAttribute("data-gs", "b"); brand.style.left = "18px"; brand.style.top = "16px" }
+    let tx = W - 18; [...tools].reverse().forEach(e => { e.setAttribute("data-gs", "t"); tx -= e.offsetWidth; e.style.left = Math.round(tx) + "px"; e.style.top = "16px"; tx -= 8 });
+    R_.style.setProperty("--sd-sl", (wMax + edge + 30) + "px"); window.sdSideMenu = null;
+  }
+  window.sdSideLay = sideLay;
+  addEventListener("load", () => { sideLay(); setTimeout(sideLay, 600) });
   function crInit() {
     crDefs();
     if (!crRO && window.ResizeObserver) { crRO = new ResizeObserver(() => crBar()); }
     const dock = bar.querySelector(".sb-dock"); if (crRO && dock) { crRO.disconnect(); crRO.observe(dock); const on = dock.querySelector(".sb-tab.on"); if (on) crRO.observe(on) }
-    fitBar(); crBar(); crRainbow(); crDoodles() }
+    shellOn(); fitBar(); crBar(); crRainbow(); crDoodles(); sideLay() }
   /* вкладки не должны наезжать на логотип: если не помещаются — по шагам ужимаем шапку
      (1 — без надписи «Sprich Deutsch», 2 — уже отступы, 3 — подписи только у открытого раздела) */
   function fitBar() {
@@ -163,8 +220,8 @@
       const a = t.firstElementChild.getBoundingClientRect().left, br = d.querySelector(".sb-brand"), lim = Math.max(t.getBoundingClientRect().left, br ? br.getBoundingClientRect().right : 0);
       if (a >= lim - 1) break }
   }
-  addEventListener("resize", () => { fitBar(); clearTimeout(crRz); crRz = setTimeout(crDoodles, 250) });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitBar(); crBar(); crDoodles() });
+  addEventListener("resize", () => { fitBar(); sideLay(); clearTimeout(crRz); crRz = setTimeout(crDoodles, 250) });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitBar(); crBar(); crDoodles(); sideLay() });
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", () => { fitBar(); crBar() });   // шрифт шапки догрузился — вкладки стали шире
   /* где мы: раздел и «место» внутри него (для подсказки) */
   function where() {
@@ -185,7 +242,7 @@
     if (/\/basket\.html$/.test(p)) return { sec: "basket", key: "basket" };
     if (/\/archive\.html$/.test(p)) return { sec: "arch", key: "arch" };          // Архив упражнений (11.12, вместо «Школы»)
     if (/\/notes\.html$/.test(p)) return { sec: "notes", key: "notes" };          // на странице свои герои
-    if (/\/lessons\//.test(p)) return { sec: /\/lessons\/dtz/i.test(p) ? "goethe" : "hw", key: /\/lessons\/[^/]+\/(index\.html)?$/.test(p) ? "lesson" : "lpart" };   // уроки: страница урока и его части
+    if (/\/lessons\//.test(p)) return { sec: /\/lessons\/(dtz|epd|msa|rsa|gb2t|goethe)/i.test(p) ? "goethe" : "hw", key: /\/lessons\/[^/]+\/(index\.html)?$/.test(p) ? "lesson" : "lpart" };   // уроки: страница урока и его части
     if (/\/(index\.html)?$/.test(p) || p.endsWith("/homework")) return { sec: location.hash === "#hw" ? "hw" : "", key: location.hash === "#hw" ? "hw" : "hub" };
     return { sec: "hw", key: "test" };
   }
@@ -207,7 +264,7 @@
       "read-words": ["Усі слова тексту за рівнями. ↓ — простіший синонім, ↑ — складніший.", "«✓ Знаю» — і слово більше не підсвічується."],
       "read-sent": ["По одному реченню: оригінал, простіше, дослівно, вирази.", "Стрілками ◀ ▶ — далі; «Нові слова → у тренажер» — все нове з речення."],
       arch: ["Я Ірина. Тут архів вправ з уроків: обери тему слів — і граматику з того самого уроку.", "Можна й навпаки: обери тему граматики — зберу вправи з усіх уроків. Кожну вправу — «Перевірити»."],
-      goethe: ["Я Ігор. Тут уроки підготовки до DTZ B1 — відкривай свій урок."],
+      goethe: ["Я Ігор. Тут підготовка до іспитів: Goethe, DTZ, MSA, RSA, ЕПД — відкривай свій урок."],
       tx: ["Я Роза. Тут короткі тексти до тем: діалог і розповідь — читати легко навіть з нуля.", "Обери тему: спершу текст, потім розбір, питання й тести. Слова з тексту можна одразу вчити в тренажері."],
       "tx-text": ["Торкнись будь-якого слова — хтось із нас пояснить переклад і форму. 🌐 — переклад речення, ▶ — прочитаю вголос.", "Двічі торкнись слова — і воно ляже в кошик унизу.", "Унизу — 🎭 розбір слів і граматики, потім ❓ питання, 🔤 слова і 📐 граматика."],
       gram: ["Я Ніка. Тут наші герої розбирають граматику — по-людськи, з прикладами.", "Обери тему: спершу розмова, потім 5 швидких завдань."],
@@ -230,7 +287,7 @@
       "read-words": ["Все слова текста по уровням. ↓ — синоним попроще, ↑ — посложнее.", "«✓ Знаю» — и слово больше не подсвечивается."],
       "read-sent": ["По одному предложению: оригинал, проще, дословно, выражения.", "Стрелками ◀ ▶ — дальше; «Новые слова → в тренажёр» — всё новое из предложения."],
       arch: ["Я Ирина. Здесь архив упражнений из уроков: выбери тему слов — и грамматику из того же урока.", "Можно и наоборот: выбери тему грамматики — соберу упражнения из всех уроков. Каждое упражнение — «Проверить»."],
-      goethe: ["Я Игорь. Здесь уроки подготовки к DTZ B1 — открывай свой урок."],
+      goethe: ["Я Игорь. Здесь подготовка к экзаменам: Goethe, DTZ, MSA, RSA, ЕПД — открывай свой урок."],
       tx: ["Я Роза. Здесь короткие тексты к темам: диалог и рассказ — читать легко даже с нуля.", "Выбери тему: сначала текст, потом разбор, вопросы и тесты. Слова из текста можно сразу учить в тренажёре."],
       "tx-text": ["Тапни любое слово — кто-то из нас объяснит перевод и форму. 🌐 — перевод фразы, ▶ — прочитаю вслух.", "Дважды тапни слово — и оно ляжет в корзинку внизу.", "Внизу — 🎭 разбор слов и грамматики, потом ❓ вопросы, 🔤 слова и 📐 грамматика."],
       gram: ["Я Ника. Здесь наши герои разбирают грамматику — по-человечески, с примерами.", "Выбери тему: сначала разговор, потом 5 быстрых заданий."],
@@ -2930,5 +2987,5 @@
   /* 🎮 игровой режим и 🎤 ответ голосом (play.js, HANDOFF §71–72) — на частях уроков с 12.12.2026 (дата — из адреса урока) */
   if (where().key === "lpart" && !EMBED && document.querySelector(".page>.chap") && !window.__gm) {
     const dm = location.pathname.match(/_(\d{4}-\d{2}-\d{2})\/[^/]*$/);
-    if (dm && dm[1] >= "2026-12-12") { const s = document.createElement("script"); s.src = BASE + "play.js?v=17"; s.defer = true; document.body.appendChild(s) } }
+    if (dm && dm[1] >= "2026-12-12") { const s = document.createElement("script"); s.src = BASE + "play.js?v=18"; s.defer = true; document.body.appendChild(s) } }
 })();
