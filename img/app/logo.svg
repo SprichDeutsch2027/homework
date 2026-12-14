@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 14.12: логотип сайта — круг урока в миниатюре: внешний ободок, желоб, ободок с гранями и делениями, бумага, синяя кнопка на ободке -->
+  <defs>
+    <radialGradient id="lg-pp" cx="50%" cy="42%" r="58%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".75" stop-color="#F5F8FC"/><stop offset="1" stop-color="#DCE5EF"/></radialGradient>
+    <linearGradient id="lg-lt" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".6" stop-color="#1E2F4C" stop-opacity="0"/><stop offset="1" stop-color="#1E2F4C" stop-opacity=".30"/></linearGradient>
+    <radialGradient id="lg-kn" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#6C8DB8"/><stop offset=".55" stop-color="#3F5D86"/><stop offset="1" stop-color="#27405F"/></radialGradient>
+  </defs>
+  <!-- внешний ободок -->
+  <circle cx="32" cy="32" r="29.6" fill="none" stroke="#C3CFDD" stroke-width="4.8"/>
+  <circle cx="32" cy="32" r="31.4" fill="none" stroke="#62779A" stroke-opacity=".9" stroke-width="1.2"/>
+  <!-- желоб -->
+  <circle cx="32" cy="32" r="26.6" fill="none" stroke="#4F6382" stroke-opacity=".75" stroke-width="1.6"/>
+  <!-- ободок: внутренний скос, лицевая грань, внешний скос -->
+  <circle cx="32" cy="32" r="20.3" fill="none" stroke="#8EA2BC" stroke-width="1.8"/>
+  <circle cx="32" cy="32" r="22.8" fill="none" stroke="#E9EFF6" stroke-width="3.6"/>
+  <circle cx="32" cy="32" r="25.4" fill="none" stroke="#F8FAFD" stroke-width="1.8"/>
+  <circle cx="32" cy="32" r="22.8" fill="none" stroke="url(#lg-lt)" stroke-width="7.6"/>
+  <circle cx="32" cy="32" r="29.6" fill="none" stroke="url(#lg-lt)" stroke-width="4.8"/>
+  <circle cx="32" cy="32" r="21.15" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width=".5"/>
+  <!-- деления на лицевой грани -->
+  <circle cx="32" cy="32" r="23.2" fill="none" stroke="#6F84A0" stroke-opacity=".75" stroke-width="1.5" stroke-dasharray=".55 5.52"/>
+  <!-- бумага -->
+  <circle cx="32" cy="32" r="19.4" fill="url(#lg-pp)"/>
+  <circle cx="32" cy="32" r="19" fill="none" stroke="#9FB1C7" stroke-opacity=".55" stroke-width=".8"/>
+  <!-- кнопка на ободке (номер упражнения) -->
+  <circle cx="16.2" cy="16.2" r="5.3" fill="#FFFFFF" fill-opacity=".9"/>
+  <circle cx="16.2" cy="16.2" r="4.4" fill="url(#lg-kn)"/>
+  <circle cx="15" cy="14.8" r="1.4" fill="#FFFFFF" fill-opacity=".45"/>
+</svg>

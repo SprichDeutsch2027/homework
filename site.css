@@ -18,7 +18,7 @@
 .sitebar a{text-decoration:none;color:var(--sd-ink)}
 .sb-brand{position:relative;display:flex;align-items:center;gap:8px;flex:none;padding-right:6px}
 .sb-brand b{font:720 15px/1 var(--sd-kid);font-variation-settings:"BNCE" 60;letter-spacing:0}
-.sb-logo{width:30px;height:26px;display:block;overflow:visible}
+.sb-logo{width:28px;height:28px;display:block;overflow:visible}
 .sb-tabs{position:relative;display:flex;gap:4px;flex:1;justify-content:flex-end;min-width:0}
 .sb-tab{--c:var(--sd-ink);position:relative;isolation:isolate;display:flex;align-items:center;gap:7px;height:40px;padding:0 13px;border-radius:999px;white-space:nowrap;
   font:640 16px/1 var(--sd-kid);font-variation-settings:"BNCE" 35;letter-spacing:0;color:#4A5170!important;transition:color .2s}

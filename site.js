@@ -44,8 +44,16 @@
     stats: '<path d="M3.5 20.5h17"/><path d="M6.5 17v-5M11 17V6.5M15.5 17v-7.5M20 17v-3"/>' };
   /* значки нарисованы мелком: фильтр #sd-cri (дрожь линии + зерно воска) из crDefs() */
   const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true"><g filter="url(#sd-cri)">${ICO[k]}</g></svg>`;
-  const LOGO = `<svg class="sb-logo" viewBox="-1 -1 30 26" aria-hidden="true"><g filter="url(#sd-crl)">${["#0E9F78", "#0B8FD0", "#B87500", "#E8641B", "#DC3F5B", "#7357F6"].map((c, i) =>
-    `<path d="M${i * 4.7 + .3} ${23.6 - (4 + i * 3.6)}l${4 + (i % 2 ? .3 : -.2)} ${i % 3 ? -.4 : .3}V23.6H${i * 4.7}z" fill="${c}" stroke="${c}" stroke-width="1" stroke-linejoin="round"/>`).join("")}</g></svg>`;
+  /* 14.12: логотип — круг урока в миниатюре (ободок, бумага, синяя кнопка на ободке); то же — значок вкладки (img/app/logo-small.svg) и значки приложения (img/app/) */
+  const LOGO = `<svg class="sb-logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="sd-lgb" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#E9EEF5"/><stop offset=".55" stop-color="#B9C7D8"/><stop offset="1" stop-color="#7E93AF"/></linearGradient>` +
+    `<radialGradient id="sd-lgp" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4EBF3"/></radialGradient></defs>` +
+    `<circle cx="16" cy="16" r="15.2" fill="url(#sd-lgb)" stroke="#4F6587" stroke-width="1.3"/><circle cx="16" cy="16" r="12.4" fill="none" stroke="#6E83A3" stroke-width=".9"/>` +
+    `<circle cx="16" cy="16" r="9.3" fill="url(#sd-lgp)" stroke="#7C90AE" stroke-width="1.1"/><circle cx="8.3" cy="8.3" r="3.6" fill="#FFFFFF"/><circle cx="8.3" cy="8.3" r="2.9" fill="#34507A"/></svg>`;
+  /* 14.12: значок вкладки — на всех страницах с site.js (части уроков, тесты ДЗ и др. своих <link rel="icon"> не имели) */
+  try { const hd = document.head; if (hd && !hd.querySelector('link[data-sd-ico]')) { hd.querySelectorAll('link[rel~="icon"]').forEach(l => l.remove());
+    [["icon", "image/svg+xml", "img/app/logo-small.svg?v=1", "any"], ["icon", "image/png", "img/app/favicon-32.png?v=2", "32x32"]].forEach(([r, t, h, z]) => {
+      const l = document.createElement("link"); l.rel = r; l.type = t; l.href = BASE + h; l.sizes = z; l.dataset.sdIco = 1; hd.appendChild(l) });
+    if (!hd.querySelector('link[rel="apple-touch-icon"]')) { const l = document.createElement("link"); l.rel = "apple-touch-icon"; l.href = BASE + "img/app/apple-touch-icon.png?v=2"; hd.appendChild(l) } } } catch (e) { }
 
   /* ================= Мелки: шапка, значки, заголовки и каракули на полях — как будто рисует ребёнок =================
      #sd-cr — для рисунков в пикселях (обводки, кружки, каракули), #sd-cri — для значков 24×24, #sd-crl — для логотипа.
@@ -2739,7 +2747,7 @@
     LX.C.tl = AR.tl; LX.slug = "arch";
     const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "ia-layer.css?v=1"; document.head.appendChild(css);
     window.sdGmForce = true;
-    const ia = document.createElement("script"); ia.src = BASE + "ia-layer.js?v=1"; ia.async = false; document.body.appendChild(ia);
+    const ia = document.createElement("script"); ia.src = BASE + "ia-layer.js?v=2"; ia.async = false; document.body.appendChild(ia);
     gmLoad();
   }
 
@@ -3468,5 +3476,5 @@
     if (dm && dm[1] >= "2026-12-12") gmLoad() }
   /* ⭕ круг: ring.js (рисунок ободка, общий) — раньше play.js; порядок держим async=false */
   function gmLoad() { if (window.__gmLoaded) return; window.__gmLoaded = 1;
-    ["ring.js?v=2", "play.js?v=23"].forEach(f => { const s = document.createElement("script"); s.src = BASE + f; s.async = false; document.body.appendChild(s) }) }
+    ["ring.js?v=2", "play.js?v=24"].forEach(f => { const s = document.createElement("script"); s.src = BASE + f; s.async = false; document.body.appendChild(s) }) }
 })();

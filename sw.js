@@ -12,7 +12,7 @@
    Сломалось — поднять VER (старый кэш удалится) или выложить sw.js с одним self.registration.unregister(). */
 const VER = "sd-1";
 const SHELL = "sd-shell-1";             // + push-state.json (site.js пишет, push читает)             // offline.html, манифест, значки — не вытесняются лимитом MAX
-const SHELL_FILES = ["offline.html", "manifest.webmanifest", "img/app/icon-192.png", "img/app/icon-512.png", "img/app/maskable-512.png", "img/app/apple-touch-icon.png", "img/app/favicon-32.png", "img/app/badge-96.png"];
+const SHELL_FILES = ["offline.html", "manifest.webmanifest", "img/app/icon-192.png?v=2", "img/app/icon-512.png?v=2", "img/app/maskable-512.png?v=2", "img/app/apple-touch-icon.png?v=2", "img/app/favicon-32.png?v=2", "img/app/logo-small.svg?v=1", "img/app/badge-96.png"];
 const SKIP = /\/(meet\.(html|js|css)|mn\.(js|css)|lib\/peerjs\/|sw\.js$)/;
 const MAX = 2500;                        // столько файлов держим, лишние (самые старые) удаляются
 let puts = 0;

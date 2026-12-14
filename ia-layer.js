@@ -263,6 +263,13 @@
   }
 
   // 6. Пропуски: вписать от руки; рамка слов (.box.bank) — перетащить или нажать слово, потом пропуск
+  // 14.12: пропуск с курсором — правка собеседника встаёт, как только здесь ~1 с не печатают (раньше не вставала вовсе: у второго оставался свой текст)
+  function iaLate(g, get) {
+    clearTimeout(g._iaLt); var w = 1100 - (Date.now() - (g._iaTy || 0));
+    if (w > 0) { g._iaLt = setTimeout(function () { iaLate(g, get) }, w + 30); return }
+    var v = get(); if (txt(g) === v || g._fx) return; g.textContent = v;
+    try { if (document.activeElement === g) { var r = document.createRange(), s = getSelection(); r.selectNodeContents(g); r.collapse(false); s.removeAllRanges(); s.addRange(r) } } catch (e) { }
+  }
   function gaps(ex, S) {
     var gs = Array.prototype.slice.call(ex.querySelectorAll("span.gap")); S.g = S.g || {}; S.b = S.b || {};
     var bankBox = ex.querySelector(".box.bank");
@@ -287,7 +294,7 @@
       if (S.g[gi]) g.textContent = S.g[gi];
       g.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); g.blur() } });
       g.addEventListener("paste", function (e) { e.preventDefault(); var s = (e.clipboardData || window.clipboardData).getData("text"); document.execCommand("insertText", false, s.replace(/\s+/g, " ")) });
-      g.addEventListener("input", function () { var v = txt(g); if (v) S.g[gi] = v; else { delete S.g[gi]; if (S.b[gi] !== undefined) { delete S.b[gi]; paintG(gi); paintChips() } } save() });
+      g.addEventListener("input", function () { g._iaTy = Date.now(); var v = txt(g); if (v) S.g[gi] = v; else { delete S.g[gi]; if (S.b[gi] !== undefined) { delete S.b[gi]; paintG(gi); paintChips() } } save() });
       g.addEventListener("click", function (e) { if (sel) { e.preventDefault(); place(+sel.dataset.k, gi); g.blur() } });
     });
     chips.forEach(function (c, k) {
@@ -297,7 +304,7 @@
         drop: function (t) { var g = t.closest && t.closest(".ia-w"), gi = gs.indexOf(g); if (gi >= 0) place(k, gi); else if (t.closest && t.closest(".ia-bank") === bankBox) unplace(k) } });
     });
     gs.forEach(function (g, gi) { paintG(gi) }); paintChips();
-    ex._iaSoftG = function () { gs.forEach(function (g, gi) { if (document.activeElement !== g) { var v = S.g[gi] || ""; if (txt(g) !== v) g.textContent = v } paintG(gi) }); paintChips() };
+    ex._iaSoftG = function () { gs.forEach(function (g, gi) { var v = S.g[gi] || ""; if (txt(g) !== v) { if (document.activeElement !== g) g.textContent = v; else iaLate(g, function () { return S.g[gi] || "" }) } paintG(gi) }); paintChips() };
     return true;
   }
 

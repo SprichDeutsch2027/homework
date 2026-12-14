@@ -42,18 +42,47 @@ R = [
 ]
 
 
-def soft_fix(h):
-    """Страница с исправленным слоем; без слоя или с незнакомым слоем — без изменений."""
-    if "<!--ia-layer-->" not in h or "_iaSoftG" in h: return h
+# 14.12: пропуск, в котором стоит курсор, правку собеседника не показывал вовсе — у ученика оставался свой текст, хотя преподаватель
+# его исправил (в круге курсор почти всегда в пропуске). Теперь правка встаёт в такой пропуск, как только в нём ~1 с не печатают (курсор — в конец).
+R2 = [
+('''  function gaps(ex, S) {''',
+'''  // 14.12: пропуск с курсором — правка собеседника встаёт, как только здесь ~1 с не печатают (раньше не вставала вовсе: у второго оставался свой текст)
+  function iaLate(g, get) {
+    clearTimeout(g._iaLt); var w = 1100 - (Date.now() - (g._iaTy || 0));
+    if (w > 0) { g._iaLt = setTimeout(function () { iaLate(g, get) }, w + 30); return }
+    var v = get(); if (txt(g) === v || g._fx) return; g.textContent = v;
+    try { if (document.activeElement === g) { var r = document.createRange(), s = getSelection(); r.selectNodeContents(g); r.collapse(false); s.removeAllRanges(); s.addRange(r) } } catch (e) { }
+  }
+  function gaps(ex, S) {'''),
+('''g.addEventListener("input", function () { var v = txt(g);''', '''g.addEventListener("input", function () { g._iaTy = Date.now(); var v = txt(g);'''),
+('''    ex._iaSoftG = function () { gs.forEach(function (g, gi) { if (document.activeElement !== g) { var v = S.g[gi] || ""; if (txt(g) !== v) g.textContent = v } paintG(gi) }); paintChips() };''',
+'''    ex._iaSoftG = function () { gs.forEach(function (g, gi) { var v = S.g[gi] || ""; if (txt(g) !== v) { if (document.activeElement !== g) g.textContent = v; else iaLate(g, function () { return S.g[gi] || "" }) } paintG(gi) }); paintChips() };'''),
+]
+
+
+def late_fix(h):
+    """14.12 (R2): правка собеседника — и в пропуск с курсором. Уже исправленный слой не трогает."""
+    if "_iaSoftG" not in h or "function iaLate(" in h: return h
     out = h
-    for a, b in R:
+    for a, b in R2:
         if out.count(a) != 1: return h
         out = out.replace(a, b)
     return out
 
 
+def soft_fix(h):
+    """Страница с исправленным слоем; без слоя или с незнакомым слоем — без изменений."""
+    if "<!--ia-layer-->" not in h: return h
+    if "_iaSoftG" in h: return late_fix(h)
+    out = h
+    for a, b in R:
+        if out.count(a) != 1: return h
+        out = out.replace(a, b)
+    return late_fix(out)
+
+
 if __name__ == "__main__":
     for f in sys.argv[1:]:
-        h = open(f, encoding="utf-8").read(); n = soft_fix(h)
+        h = open(f, encoding="utf-8").read(); n = soft_fix(h) if "<!--ia-layer-->" in h else late_fix(h)   # ia-layer.js, interact.py — без пометки слоя
         if n != h: open(f, "w", encoding="utf-8").write(n); print(f, "— исправлено")
         else: print(f, "— без изменений")

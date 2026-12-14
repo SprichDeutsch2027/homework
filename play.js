@@ -1095,6 +1095,13 @@
     if (!words.length) {      /* 13.12: нет списка слов в meta.json (ЕПД, MSA…) — слова из подписи коллажа (alt «Коллаж: w1, w2, …»), чтобы коллаж везде был карточками */
       const a = String(im.getAttribute("alt") || "").replace(/^[^:]*:\s*/, ""), L_ = a.split(/\s*[,;·]\s*/).map(x => x.trim()).filter(Boolean);
       if (L_.length >= 4) words = L_.map(w => ({ w, tr: "", ex: "" }));
+      /* 14.12: на обороте был пустой перевод — берём из meta.words2 (uk/ru), иначе из словаря сайта (siteSX.trLook) */
+      if (words.length) { const M = await meta(), L = lang(), w2 = M && Array.isArray(M.words2) ? M.words2 : [], SX = window.siteSX;
+        const tl = (M && M.tl) || (/^(the|a|an|to)\s/i.test(words[0].w) ? "en" : "de");
+        await Promise.all(words.map(async W => { const k = clean(W.w).toLowerCase(), o = w2.find(x => clean(x.w).toLowerCase() === k);
+          if (o) W.tr = o[L] || o[M.lang || "ru"] || "";
+          if (!W.tr && SX && SX.trLook) try { const bare = W.w.replace(/^\s*(der|die|das|the|a|an|to)\s+/i, "").trim(), r = await SX.trLook(bare, tl, W.w);
+            if (r && r.tr && !r.part) W.tr = String(r.tr[L] || r.tr.ru || "").split(/\s*[;|]\s*/)[0] } catch (e) { } })) }
     }
     if (!words.length || ex.querySelector(".sd-gm-flip") || !im.naturalWidth) return;
     const cols = 5, rows = Math.ceil(words.length / cols), n = Math.min(words.length, cols * rows);
@@ -1366,8 +1373,29 @@
   let gmT = 0;
   function gmPush(force) {
     if (!GAME_OK || (!force && Date.now() < QUIET)) return;
-    clearTimeout(gmT); gmT = setTimeout(() => { try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { st: { on: ON, cur, ck: (G[cur] && G[cur].ck) || 0, cp: (G[cur] && G[cur].pi) || 0, au: unitAt(G[cur]), fx: G[cur] && G[cur].ckK && fxCan(G[cur], G[cur].ckK) ? (G[cur].fx ? 1 : 0) : -1, done: S.done, said: S.said, flip: S.flip || [], dk: S.dk || {}, t: Date.now() } } })) } catch (e) { } }, force ? 0 : 80);
+    clearTimeout(gmT); gmT = setTimeout(() => { try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { st: { on: ON, cur, ck: (G[cur] && G[cur].ck) || 0, cp: (G[cur] && G[cur].pi) || 0, au: unitAt(G[cur]), rg: RG.on ? 1 : 0, an: anchorNow(), fx: G[cur] && G[cur].ckK && fxCan(G[cur], G[cur].ckK) ? (G[cur].fx ? 1 : 0) : -1, done: S.done, said: S.said, flip: S.flip || [], dk: S.dk || {}, t: Date.now() } } })) } catch (e) { } }, force ? 0 : 80);
   }
+  /* 14.12: «где я в упражнении» для экрана БЕЗ круга (телефон, маленькое окно): номер пропуска (fg) и пункта p/li/tr (fp) — одинаковы на обоих экранах.
+     Раньше такой экран слал только ck: 0 — у собеседника в круге страница возвращалась к первому пункту, а куда ученик ушёл, не было видно. */
+  let anLast = null;
+  const anList = g => [...g.el.querySelectorAll("p,li,tr")].filter(x => !x.closest(".sd-gm-pop,.lk-stks,.dc-layer"));
+  function anchorOf(g, el) {
+    if (Array.isArray(el)) el = el[0]; if (!g || !el || !el.nodeType || !g.el.contains(el)) return null;
+    const gaps = [...g.el.querySelectorAll(".gap.ia-w")], gp = el.matches && el.matches(".gap.ia-w") ? el : (el.querySelector && el.querySelector(".gap.ia-w"));
+    const it = el.closest && el.closest("p,li,tr"), ps = anList(g);
+    return { fg: gp ? gaps.indexOf(gp) : -1, fp: it ? ps.indexOf(it) : (el.querySelector ? ps.indexOf(el.querySelector("p,li,tr")) : -1) };
+  }
+  function anchorEl(g, a) {
+    if (!g || !a || typeof a !== "object") return null;
+    if (Number.isInteger(a.fg) && a.fg >= 0) { const x = g.el.querySelectorAll(".gap.ia-w")[a.fg]; if (x) return x }
+    if (Number.isInteger(a.fp) && a.fp >= 0) return anList(g)[a.fp] || null; return null;
+  }
+  function anchorNow() { const g = G[cur]; if (!g) return null;
+    if (RG.on) return g.cks && g.cks[g.ck] ? anchorOf(g, g.cks[g.ck][0]) : null;
+    return anLast && anLast.g === g ? anLast.a : null }
+  ["focusin", "pointerdown"].forEach(ev => document.addEventListener(ev, e => { const g = G[cur]; if (!ON || RG.on || !g || !g.el.contains(e.target)) return;
+    const t = e.target.closest(".gap.ia-w,p,li,tr"); if (!t || !g.el.contains(t)) return; const a = anchorOf(g, t); if (!a || (a.fg < 0 && a.fp < 0)) return;
+    if (anLast && anLast.g === g && anLast.a.fg === a.fg && anLast.a.fp === a.fp) return; anLast = { g, a }; gmPush(true) }, true));
   const okMap = o => { const r = {}; if (o && typeof o === "object" && !Array.isArray(o)) Object.keys(o).slice(0, 200).forEach(k => { if (/^[\w.]{1,12}$/.test(k) && (typeof o[k] === "number" || o[k] === 1 || o[k] === true)) r[k] = o[k] }); return r };
   function applySt(st) {
     if (!st || typeof st !== "object" || !GAME_OK) return; QUIET = Date.now() + 700;
@@ -1385,7 +1413,12 @@
       /* сцена / список — как у собеседника (иначе один видит пункт, другой — три, и страницы «прыгают») */
       if (RG.on && g.ckK && (st.fx === 0 || st.fx === 1) && fxCan(g, g.ckK) && !!st.fx !== !!g.fx) { LSs("sd_fx", st.fx ? "1" : "0"); fxOut(); ckReset(g); g.pi = null; g.piMin = 0; ringFit(true) }
       if (RG.on && !g.fx && cp > (g.pi || 0)) { g.piMin = cp; ringFit(true) }      // деление — по более мелкому из двух экранов
-      let k2 = au >= 0 ? ckOfUnit(g, au) : -1; if (k2 < 0 && cp === (g.pi || 0)) k2 = ck;
+      let k2 = au >= 0 ? ckOfUnit(g, au) : -1; if (k2 < 0 && cp === (g.pi || 0) && st.rg !== 0) k2 = ck;
+      if (st.rg === 0) { k2 = -1; const ae = anchorEl(g, st.an);      // у собеседника нет круга (телефон, маленькое окно) — идём к пункту, где он сейчас
+        if (ae && g.cks) k2 = g.cks.findIndex(ch => ch.some(u => (Array.isArray(u) ? u : [u]).some(x => x && x.contains && x.contains(ae)))) }
+      if (!RG.on && st.rg === 1 && st.an) { const ae = anchorEl(G[cur], st.an), a = document.activeElement;      // у меня нет круга: показать пункт, который у собеседника в круге
+        if (ae && !(a && G[cur].el.contains(a) && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))) { const it = ae.closest("p,li,tr") || ae;
+          try { it.scrollIntoView({ block: "center", behavior: RM ? "auto" : "smooth" }) } catch (e) { } it.classList.remove("gm-peer"); void it.offsetWidth; it.classList.add("gm-peer"); setTimeout(() => it.classList.remove("gm-peer"), 1800) } }
       if (g.cks && k2 >= 0 && k2 !== g.ck) ckGo(k2, false);
       if (RG.on && !g.fx && g.cks && cp < (g.pi || 0)) gmPush(true);      // у меня мельче — сообщить своё (force: «тишина» после приёма глушила ответ)
       upd(); if (MENU) { menuClose() } } }
@@ -1855,6 +1888,7 @@ html.gm .page .gm-show .gap.ia-w.fx-ok{border-color:#3CB08A!important;background
 html.gm .page .gm-show .gap.ia-w.fx-wr{border-color:#E07B6A!important;background:#FFF4F1!important;color:#A93E2C!important}
 .gap.ia-w .fx-w{white-space:nowrap}.gap.ia-w .fx-c{display:inline-block}.gap.ia-w .fx-fix{color:#0B7A5C;background:rgba(60,190,140,.22);border-radius:3px;animation:fxFix .65s cubic-bezier(.2,.8,.3,1.3) both;animation-delay:calc(var(--i) * 45ms)}
 @keyframes fxFix{from{opacity:0;transform:translateY(-9px) scale(1.7)}}
+.gm-peer{animation:gmPeer 1.8s ease-out}@keyframes gmPeer{0%,40%{background:rgba(76,119,166,.16);box-shadow:0 0 0 6px rgba(76,119,166,.16)}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
 /* 13.12: каждый пункт — по центру круга (блок по своей ширине) */
 html.gm-ring .gm-lens{width:fit-content!important}
 html.fx .page .gm-show .gap.ia-w.fx-ok{color:#1F6E4E!important;background:rgba(63,163,120,.12)!important;box-shadow:inset 0 -2px 0 rgba(63,163,120,.55)!important}
