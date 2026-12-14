@@ -60,7 +60,8 @@ def prep_page(src, repo):
     if "site.js" not in page:
         tag = site_js_tag(repo, "../../"); i = page.rfind("</body>")
         page = page[:i] + tag + page[i:] if i >= 0 else page + tag
-    return page
+    from sd_boot import add_boot            # 14.12: заслон от вспышки старого дизайна (tools/sd_boot.py)
+    return add_boot(page)
 
 
 NAV_CSS = (".lnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:28px 0 6px}"
@@ -295,7 +296,8 @@ def main():
         if w2: meta["words2"] = w2; print(f"Слова для тренажёра (uk + ru): {len(w2)}")
     nav = apply_nav(d, meta)
     json.dump(meta, open(mp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(lesson_index(meta, x.repo))
+    from sd_boot import add_boot
+    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(add_boot(lesson_index(meta, x.repo)))
     # список уроков для главной
     lp = os.path.join(x.repo, "lessons.json")
     ls = json.load(open(lp, encoding="utf-8")) if os.path.exists(lp) else []

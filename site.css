@@ -971,3 +971,5 @@ html.sd-orb .sitebar .sb-lang[data-gs^="o"] svg{stroke:#3D5068;fill:none;stroke-
 /* 14.12 (вечер): фон-пейзаж «за окном» — без ёлочки с игрушками в углу */
 html.sd-shell .sx-fir,html.gm-ring .sx-fir{display:none!important}
 .arr-pgl.arr-tip{pointer-events:auto;cursor:help}
+/* 14.12 (ночь): тренажёр — новый экран прячем до кадра, в котором он уже вписан в круг (site.js lrWords → reShow) */
+html.sd-rehold #app{visibility:hidden}

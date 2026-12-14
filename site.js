@@ -5,6 +5,13 @@
    (первый раз — сам, потом — по нажатию на персонажа). */
 (function () {
   if (window.__siteHeader) return; window.__siteHeader = true;
+  /* 14.12 (ночь): без вспышки старого дизайна. Заслон в <head> (tools/sd_boot.py; новые страницы — его вставляет sw.js) прячет страницу,
+     пока новый вид не собран: site.css и fonts.css загружены, круг страницы готов (ring.js / play.js). Тогда — window.sdShow(). Не дольше 1,8 с. */
+  const HOLD = new Set(["init"]); let sdShown = false;
+  const sdShowNow = () => { if (sdShown) return; sdShown = true; try { if (window.sdShow) window.sdShow() } catch (e) { } };
+  const hold = k => { if (!sdShown) HOLD.add(k) };
+  const rel = k => { if (!HOLD.delete(k) || HOLD.size) return; sdShowNow() };
+  setTimeout(() => rel("init"), 0); setTimeout(sdShowNow, 1800);
   const me = document.currentScript || [...document.scripts].find(s => /\/site\.js(\?|$)/.test(s.src));
   const BASE = me ? me.src.replace(/site\.js(\?.*)?$/, "") : "/homework/";
   /* страница внутри всплывающего окна сайта (?embed=1 в рамке): без шапки, помощника и украшений — только содержимое */
@@ -342,8 +349,8 @@
       lpart: ["Работай на странице урока — все разделы сайта на панели с разделами, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=47"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
-    l.onload = () => { fitBar(); crBar() }; document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=48"].forEach((h, i) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; hold("css" + i);
+    l.onload = () => { fitBar(); crBar(); rel("css" + i) }; l.onerror = () => rel("css" + i); document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
   let tipN = 0, lastKey = null;
@@ -2198,7 +2205,8 @@
     root.onclick = arClick;
     root.oninput = ev => { if (!ev.target.classList.contains("arx-find")) return; AR.q = ev.target.value; arGrid() };
     const go = () => { arShow(); addEventListener("resize", () => { clearTimeout(arShow._t); arShow._t = setTimeout(arShow, 120) }) };
-    if (window.SDR) go(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=3"; r.onload = r.onerror = go; document.body.appendChild(r) }
+    hold("ring"); const go1 = () => { try { go() } finally { rel("ring") } };      // 14.12: страницу показываем, когда круг собран
+    if (window.SDR) go1(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=3"; r.onload = r.onerror = go1; document.body.appendChild(r) }
   }
   function arLessons() { return AR.I.L.filter(l => l.tl === AR.tl && (!AR.lv || arLv(l) === AR.lv)) }
   /* ---- 📌 Таблицы правил (12.12, просьба преподавателя): памятки-таблицы «📌 Правило урока» всех навыков (div.rule, table.rt) — по теме грамматики.
@@ -2697,7 +2705,8 @@
     const go = () => { try { show() } catch (e) { } addEventListener("resize", () => { clearTimeout(go._t); go._t = setTimeout(show, 120) });
       new MutationObserver(ms => { if (ms.every(x => x.type === "attributes" && x.attributeName === "class" && /ru-mv|ru-lens-el|ru-lp-/.test(x.target.className || ""))) return; clearTimeout(go._m); go._m = setTimeout(() => { if (RU.el) ruDraw(0) }, 120) })
         .observe(m, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["class", "hidden"] }) };
-    if (window.SDR) go(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=3"; r.onload = r.onerror = go; document.body.appendChild(r) }
+    hold("ring"); const go1 = () => { try { go() } finally { rel("ring") } };      // 14.12: страницу показываем, когда круг собран
+    if (window.SDR) go1(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=3"; r.onload = r.onerror = go1; document.body.appendChild(r) }
   }
   function lrInit() {
     const k = where().key;
@@ -2708,7 +2717,8 @@
     const show = () => { if (ruOk()) ruShow(spec, (k === "lesson" ? "l" : location.hash) + "|" + LR.lv); else ruOff() };
     const go = () => { try { show() } catch (e) { } addEventListener("resize", () => { clearTimeout(go._t); go._t = setTimeout(show, 120) }); addEventListener("hashchange", () => { RU.pg = 0; RU.find = false; show() });
       ["mylessons", "lessons"].forEach(id => { const el = document.getElementById(id); if (el) new MutationObserver(() => { clearTimeout(go._m); go._m = setTimeout(() => { if (RU.el) ruDraw(0) }, 120) }).observe(el, { childList: true, subtree: true }) }) };
-    if (window.SDR) go(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=3"; r.onload = r.onerror = go; document.body.appendChild(r) }
+    hold("ring"); const go1 = () => { try { go() } finally { rel("ring") } };      // 14.12: страницу показываем, когда круг собран
+    if (window.SDR) go1(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=3"; r.onload = r.onerror = go1; document.body.appendChild(r) }
   }
   /* ===== 🧠 Тренажёр в круге (13.12, итерация B). Одностраничное приложение words/: на каждом экране — круг.
      Карта тем и «Экзамены» — карточками; остальные экраны (главная тренажёра, тема, эпизод: знакомство / выбор / «скажи» / «напиши», профиль, Чтиво…) —
@@ -2782,10 +2792,16 @@
       if (k === "map") { lensOff(); if (document.querySelector("#app .tile")) ruShow(lrMap, "map"); return }
       ruShow(lrWordsSpec, "lens:" + location.hash.split("?")[0]) };
     const watch = () => { const app = document.getElementById("app"); if (!app || obs) return;
-      obs = new MutationObserver(ms => { if (ms.every(m => m.type === "attributes" && m.attributeName === "class" && m.target.classList && /ru-mv|ru-lens-el|ru-lp-/.test(m.target.className))) return; clearTimeout(watch._t); watch._t = setTimeout(show, 90) });
+      obs = new MutationObserver(ms => { if (ms.every(m => m.type === "attributes" && m.attributeName === "class" && m.target.classList && /ru-mv|ru-lens-el|ru-lp-/.test(m.target.className))) return;
+        if (RU.el && ruOk() && ms.some(m => m.type === "childList" && m.target === app)) return reShow();      // 14.12: новый экран — в круг до первого кадра, без «голого» экрана
+        clearTimeout(watch._t); watch._t = setTimeout(show, 90) });
       obs.observe(app, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["class", "disabled"] }) };
+    /* 14.12: экран тренажёра сменился — прячем его (html.sd-rehold), перестраиваем круг в ближайшем кадре и показываем уже в круге */
+    const reShow = () => { const R_ = document.documentElement; R_.classList.add("sd-rehold"); clearTimeout(watch._t); cancelAnimationFrame(reShow._f);
+      reShow._f = requestAnimationFrame(() => { try { show() } catch (e) { } R_.classList.remove("sd-rehold"); if (obs) obs.takeRecords() }) };
     const go = () => { watch(); try { show() } catch (e) { } addEventListener("hashchange", () => { RU.pg = 0; RU.find = false; setTimeout(show, 60) }); addEventListener("resize", () => { clearTimeout(go._t); go._t = setTimeout(show, 120) }) };
-    if (window.SDR) go(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=3"; r.onload = r.onerror = go; document.body.appendChild(r) }
+    hold("ring"); const go1 = () => { try { go() } finally { rel("ring") } };      // 14.12: страницу показываем, когда круг собран
+    if (window.SDR) go1(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=3"; r.onload = r.onerror = go1; document.body.appendChild(r) }
   }
   /* линза: экран приложения вписан в круг — ширину подбираем так, чтобы при наибольшем масштабе углы были внутри круга */
   function lensOff() { const R_ = document.documentElement; document.querySelectorAll(".ru-lp-off,.ru-lp-hid").forEach(x => x.classList.remove("ru-lp-off", "ru-lp-hid")); if (!R_.classList.contains("ru-lens")) return; R_.classList.remove("ru-lens"); document.querySelectorAll(".ru-lens-el").forEach(a => { a.classList.remove("ru-lens-el"); ["left", "top", "width", "zoom"].forEach(k => a.style.removeProperty(k)) }) }
@@ -3376,7 +3392,7 @@
   if (IN_MEET) { }                                                      // во время видеоурока — без реакций героя и сцены над уроками
   else if (/^(test|lpart)$/.test(where().key)) setTimeout(testReact, 1500);   // сохранённые ответы при загрузке — не реакция
   else hwStage();
-  bkInit(); lkid(); arInit().catch(() => { }); lrInit(); try { pkSegInit() } catch (e) { } mkInit().catch(() => { }); lxInit().catch(() => { }).then(() => { lpTrack(); lkStickers() }).catch(() => { }); xLock().catch(() => { }); lpNag(); refresh(); xmas(); hats(); figInit(); hwSync(); padInit(); ptsInit(); accSync().catch(() => { });
+  bkInit(); lkid(); hold("arch"); arInit().catch(() => { }).then(() => rel("arch")); lrInit(); try { pkSegInit() } catch (e) { } mkInit().catch(() => { }); lxInit().catch(() => { }).then(() => { lpTrack(); lkStickers() }).catch(() => { }); xLock().catch(() => { }); lpNag(); refresh(); xmas(); hats(); figInit(); hwSync(); padInit(); ptsInit(); accSync().catch(() => { });
   /* 📌 помітки на полях уроку і їх синхронізація викладач ↔ учень — окремий файл, лише на частинах уроку (HANDOFF §46) */
   /* ---- 📲 Приложение (PWA, 07.12; HANDOFF §64) ----
      Манифест и значки: на главных страницах они стоят в <head>, а на уроках и тестах ДЗ (их делают навыки) — добавляются отсюда.
@@ -3593,5 +3609,13 @@
   if (where().key === "test" && !EMBED && document.querySelector(".page>.chap") && document.querySelector(".page>.ex") && !window.__gm) gmLoad();
   /* ⭕ круг: ring.js (рисунок ободка, общий) — раньше play.js; порядок держим async=false */
   function gmLoad() { if (window.__gmLoaded) return; window.__gmLoaded = 1;
-    ["ring.js?v=3", "play.js?v=27"].forEach(f => { const s = document.createElement("script"); s.src = BASE + f; s.async = false; document.body.appendChild(s) }) }
+    /* 14.12: страницу показываем, когда play.js разложил урок по карточкам и (на большом экране) собрал круг — событие gm:ring; не дольше 0,9 с после play.js */
+    hold("gm"); let ringed = false; document.addEventListener("gm:ring", () => { ringed = true; rel("gm") }, { once: true });
+    ["ring.js?v=3", "play.js?v=28"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
+      if (i) s.onload = s.onerror = () => { const t0 = Date.now(), R_ = document.documentElement;
+        const chk = () => { if (ringed) return; const g = window.__gm;
+          if (g && !g.started && Date.now() - t0 < 1500) return requestAnimationFrame(chk);      // play.js ждёт слой упражнений (ia:ready) или load
+          if (R_.classList.contains("gm") && innerWidth >= 960 && innerHeight >= 600) setTimeout(() => rel("gm"), 900); else rel("gm") };
+        chk() };
+      document.body.appendChild(s) }) }
 })();

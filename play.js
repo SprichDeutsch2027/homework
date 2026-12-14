@@ -1835,6 +1835,7 @@
 
   /* ---------- старт ---------- */
   function start() {
+    window.__gm.started = true;      // 14.12: site.js показывает страницу (заслон sd-boot), когда play.js запустился и собрал карточки / круг
     if (!GAME_OK) { ON = false; return }
     if (ON) setMode(true); else document.body.appendChild(pill);
     window.addEventListener("resize", () => { if (MENU) { menuClose() } });

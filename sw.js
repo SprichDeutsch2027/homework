@@ -30,15 +30,30 @@ async function trim(c) {
 }
 const okRes = r => r && r.status === 200 && r.type === "basic";
 
+/* 14.12 (ночь): заслон от «вспышки старого дизайна» — тот же текст, что BOOT в tools/sd_boot.py (менять вместе!).
+   Страницам с site.js, где его нет (новые тесты ДЗ навыка и т. п.), вставляем его сразу после <meta charset> / <head>. */
+const BOOT = "<!--sd-boot--><style>html.sd-wait body{opacity:0!important}html.sd-wait.sd-wbg{background:#E4EEF6!important}@media print{html.sd-wait body{opacity:1!important}}</style><script>(function(R){R.classList.add(\"sd-wait\");if(!/[?&]embed=1\\b/.test(location.search))R.classList.add(\"sd-wbg\");var t=setTimeout(function(){R.classList.remove(\"sd-wait\",\"sd-wbg\")},2500);window.sdShow=function(){clearTimeout(t);R.classList.remove(\"sd-wait\",\"sd-wbg\")}})(document.documentElement)</script><!--/sd-boot-->";
+async function boot(r) {
+  try {
+    if (!okRes(r) || !/text\/html/i.test(r.headers.get("content-type") || "")) return r;
+    const t = await r.clone().text();
+    if (t.includes("sd-boot") || !t.includes("site.js")) return r;
+    const m = /<meta\s+charset=[^>]*>/i.exec(t.slice(0, 2048)) || /<head(\s[^>]*)?>/i.exec(t);
+    if (!m) return r;
+    const i = m.index + m[0].length, h = new Headers(r.headers); h.delete("content-length"); h.delete("content-encoding");
+    return new Response(t.slice(0, i) + BOOT + t.slice(i), { status: r.status, statusText: r.statusText, headers: h });
+  } catch (e) { return r }
+}
+
 async function netFirst(req) {
-  const c = await caches.open(VER);
+  const c = await caches.open(VER), nav = req.mode === "navigate";
   try {
     const r = await fetch(req);
     if (okRes(r)) c.put(req, r.clone()).then(() => trim(c)).catch(() => { });
-    return r;
+    return nav ? boot(r) : r;
   } catch (e) {
     const hit = await c.match(req) || await c.match(req, { ignoreSearch: true });
-    if (hit) return hit;
+    if (hit) return nav ? boot(hit) : hit;
     if (req.mode === "navigate") {
       const u = new URL(req.url), sc = self.registration.scope;
       if (u.href === sc || u.href === sc + "index.html") { const h = await c.match(sc) || await c.match(sc + "index.html"); if (h) return h }
