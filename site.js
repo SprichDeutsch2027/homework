@@ -26,14 +26,14 @@
   if (APP) document.documentElement.classList.add("sd-app");
   const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } };
   const lang = () => { const dl = document.documentElement.lang;                      // тесты ДЗ — на своём языке страницы
-    if (!/\/words\//.test(location.pathname) && (dl === "ru" || dl === "uk") && (/\/lessons\//.test(location.pathname) || !/\/((index|stats|basket|notes|archive)\.html)?$/.test(location.pathname))) return dl;   // тест ДЗ — на языке теста
+    if (!/\/words\//.test(location.pathname) && (dl === "ru" || dl === "uk") && (/\/lessons\//.test(location.pathname) || !/\/((index|stats|basket|notes|retell|archive)\.html)?$/.test(location.pathname))) return dl;   // тест ДЗ — на языке теста
     return LS("wr_ui_l") === "ru" ? "ru" : "uk" };
   const T = {
-    uk: { langC: "УКР", langS: "Мова: українська", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", meet: "Відеоурок", basket: "Кошик", notes: "Нотатки", pad: "Блокнот", mn: "Помітки на полях", train: "Тренажер", tx: "Тексти", read: "Чтиво", arch: "Архів", goethe: "Іспити", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка", drill: "💪 Потренуватися" },
-    ru: { langC: "РУС", langS: "Язык: русский", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", meet: "Видеоурок", basket: "Корзинка", notes: "Заметки", pad: "Блокнот", mn: "Пометки на полях", train: "Тренажёр", tx: "Тексты", read: "Чтиво", arch: "Архив", goethe: "Экзамены", gram: "Грамматика", hw: "Уроки", hide: "Скрыть", more: "Ещё подсказка", drill: "💪 Потренироваться" } };
-  const SEC = [["train", "words/#/"], ["arch", "archive.html"], ["goethe", "words/#/goethe"], ["hw", "index.html#hw"], ["meet", "meet.html"], ["basket", "basket.html"], ["notes", "notes.html"], ["stats", "stats.html"]];
+    uk: { langC: "УКР", langS: "Мова: українська", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", meet: "Відеоурок", basket: "Кошик", retell: "Перекази", notes: "Нотатки", pad: "Блокнот", mn: "Помітки на полях", train: "Тренажер", tx: "Тексти", read: "Чтиво", arch: "Архів", goethe: "Іспити", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка", drill: "💪 Потренуватися" },
+    ru: { langC: "РУС", langS: "Язык: русский", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", meet: "Видеоурок", basket: "Корзинка", retell: "Пересказы", notes: "Заметки", pad: "Блокнот", mn: "Пометки на полях", train: "Тренажёр", tx: "Тексты", read: "Чтиво", arch: "Архив", goethe: "Экзамены", gram: "Грамматика", hw: "Уроки", hide: "Скрыть", more: "Ещё подсказка", drill: "💪 Потренироваться" } };
+  const SEC = [["train", "words/#/"], ["arch", "archive.html"], ["goethe", "words/#/goethe"], ["hw", "index.html#hw"], ["meet", "meet.html"], ["basket", "basket.html"], ["retell", "retell.html"], ["notes", "notes.html"], ["stats", "stats.html"]];
   /* цвет раздела = цвет уровня A1…C2; значки — линии 24×24 */
-  const COL = { train: "#0E9F78", tx: "#0B8FD0", read: "#B87500", arch: "#B87500", goethe: "#E8641B", gram: "#DC3F5B", hw: "#7357F6", meet: "#2F6BD8", basket: "#0F8B8D", notes: "#C2367F", stats: "#1C2238" };
+  const COL = { train: "#0E9F78", tx: "#0B8FD0", read: "#B87500", arch: "#B87500", goethe: "#E8641B", gram: "#DC3F5B", hw: "#7357F6", meet: "#2F6BD8", basket: "#0F8B8D", retell: "#0B8FD0", notes: "#C2367F", stats: "#1C2238" };
   const ICO = {
     train: '<rect x="3" y="7" width="13" height="14" rx="2.5"/><path d="M8 3.5h10.5A2.5 2.5 0 0 1 21 6v11"/><path d="M7 12.5h5M7 16h3"/>',
     tx: '<path d="M4 6a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 6v8a2.5 2.5 0 0 1-2.5 2.5H10L5.5 20.5v-4A1.5 1.5 0 0 1 4 15z"/><path d="M8 8.5h8M8 12h5"/>',
@@ -45,6 +45,7 @@
     meet: '<rect x="2.5" y="6.5" width="13" height="11" rx="2.5"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/>',
     basket: '<path d="M3.5 9.5h17l-1.6 9.2a2 2 0 0 1-2 1.8H7.1a2 2 0 0 1-2-1.8z"/><path d="m8 9.5 3-6M16 9.5l-3-6M9.5 13.5v3.5M14.5 13.5v3.5"/>',
     notes: '<path d="M6.5 3.5h11A2.5 2.5 0 0 1 20 6v12.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18.5V6a2.5 2.5 0 0 1 2.5-2.5z"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/><path d="M8 1.8v3.4M12 1.8v3.4M16 1.8v3.4"/>',
+    retell: '<path d="M5 3.5h9.5L19 8v6"/><path d="M14.5 3.5V8H19"/><path d="M5 3.5v16h6.5"/><path d="M8 9h4M8 12.5h7"/><path d="M14 16h6.5v4h-2.6L16 21.8V20H14z"/>',
     pad: '<path d="M4.5 19.5 5.6 15 15.8 4.8a2.1 2.1 0 0 1 3 3L8.6 18z"/><path d="m13.8 6.8 3 3"/><path d="M4 21.5h7"/>',
     mn: '<path d="M5 4.5h14v10.2L14.2 19.5H5z"/><path d="M14 19.4v-4.9h4.9"/><path d="M8.5 9h7M8.5 12.4h4"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.8 4-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/>',
@@ -153,7 +154,7 @@
   function crDoodles() {
     let box = document.querySelector(".sd-doodles");
     const W = innerWidth, H = innerHeight, mx = (W - 1100) / 2;
-    if (mx < 70 || document.documentElement.classList.contains("sd-shell") || !/\bsd-(kid|lkid)\b/.test(document.documentElement.className) || !/^(hub|hw|train|arch|gram|goethe|stats|basket|notes)$/.test(document.documentElement.dataset.sec || "")) { if (box) box.remove(); return }
+    if (mx < 70 || document.documentElement.classList.contains("sd-shell") || !/\bsd-(kid|lkid)\b/.test(document.documentElement.className) || !/^(hub|hw|train|arch|gram|goethe|stats|basket|retell|notes)$/.test(document.documentElement.dataset.sec || "")) { if (box) box.remove(); return }
     if (!box) { box = document.createElement("div"); box.className = "sd-doodles"; box.setAttribute("aria-hidden", "true"); document.body.prepend(box);
       const R = document.documentElement, bg = getComputedStyle(document.body).backgroundColor;        // рисунки лежат под страницей: фон — у html
       if (bg && !/rgba\(0, 0, 0, 0\)|transparent/.test(bg)) { R.style.backgroundColor = bg; document.body.style.background = "transparent" } }
@@ -295,18 +296,20 @@
     if (/\/basket\.html$/.test(p)) return { sec: "basket", key: "basket" };
     if (/\/archive\.html$/.test(p)) return { sec: "arch", key: "arch" };          // Архив упражнений (11.12, вместо «Школы»)
     if (/\/notes\.html$/.test(p)) return { sec: "notes", key: "notes" };          // на странице свои герои
+    if (/\/retell\.html$/.test(p)) return { sec: "retell", key: "retell" };       // 14.12: «Перекази» — свои тексты, слова из них → Корзинка
     if (/\/lessons\//.test(p)) return { sec: /\/lessons\/(dtz|epd|msa|rsa|gb2t|goethe)/i.test(p) ? "goethe" : "hw", key: /\/lessons\/[^/]+\/(index\.html)?$/.test(p) ? "lesson" : "lpart" };   // уроки: страница урока и его части
     if (/\/(index\.html)?$/.test(p) || p.endsWith("/homework")) return { sec: location.hash === "#hw" ? "hw" : "", key: location.hash === "#hw" ? "hw" : "hub" };
     return { sec: "hw", key: "test" };
   }
   /* персонаж раздела и его реплики (коротко, по-человечески) */
-  const WHO = { notes: "irina", basket: "lyuda", train: "lyuda", tx: "rosa", read: "irina", arch: "irina", goethe: "igor", gram: "nika", hw: "vitya", hub: "danya" };
+  const WHO = { notes: "irina", basket: "lyuda", retell: "rosa", train: "lyuda", tx: "rosa", read: "irina", arch: "irina", goethe: "igor", gram: "nika", hw: "vitya", hub: "danya" };
   const TIPS = {
     uk: {
       hub: ["Привіт! Я Даня. Нагорі — усі розділи, звідки завгодно можна перейти в будь-який.", "Почни з Тренажера: слова теми — з малюнками й озвучкою.", "Двічі клацни чи торкнись будь-якого німецького слова на сайті — воно ляже в кошик унизу, а звідти — у тренажер."],
       train: ["Я Люда. Тут вчимо слова тем: знайомство, вибір з трьох, «скажи», «напиши».", "Одна велика кнопка — і йдемо далі. Рівень можна підкрутити перемикачем."],
       map: ["Це карта тем. Зелене — пройдено, далі — наступна тема."],
       own: ["Тут твої слова з Чтива й фрази з текстів — тренуються так само, як слова тем."],
+      retell: ["Я Роза. Сюди встав або завантаж текст для переказу — і торкнись незнайомого слова: воно ляже в Кошик з перекладом.", "Текстом можна поділитися посиланням — учень відкриє його й збере слова сам."],
       notes: ["Тут твої нотатки з Блокнота ✏️ — він відкривається олівцем угорі на будь-якій сторінці.", "Можна писати самому або вставити скопійоване. Нотатки бачиш тільки ти — після входу, на будь-якому пристрої."],
       basket: ["Це твій Кошик: у кожного слова — рівень, синоніми, антоніми й приклади з перекладом.", "Згрупуй слова за темами чи рівнем і натисни «Учи тут і зараз» — потренуємо групу просто тут."],
       pick: ["Тут слова, які ти зібрав подвійним дотиком на сторінках сайту.", "Немає перекладу? Впиши його сам — і слово піде в тренування."],
@@ -330,6 +333,7 @@
       train: ["Я Люда. Здесь учим слова тем: знакомство, выбор из трёх, «скажи», «напиши».", "Одна большая кнопка — и идём дальше. Уровень можно подкрутить переключателем."],
       map: ["Это карта тем. Зелёное — пройдено, дальше — следующая тема."],
       own: ["Здесь твои слова из Чтива и фразы из текстов — тренируются так же, как слова тем."],
+      retell: ["Я Роза. Сюда вставь или загрузи текст для пересказа — и тапни незнакомое слово: оно ляжет в Корзинку с переводом.", "Текстом можно поделиться ссылкой — ученик откроет его и соберёт слова сам."],
       notes: ["Здесь твои заметки из Блокнота ✏️ — он открывается карандашом наверху на любой странице.", "Можно писать самому или вставить скопированное. Заметки видишь только ты — после входа, на любом устройстве."],
       basket: ["Это твоя Корзинка: у каждого слова — уровень, синонимы, антонимы и примеры с переводом.", "Сгруппируй слова по темам или уровню и нажми «Учи здесь и сейчас» — потренируем группу прямо тут."],
       pick: ["Здесь слова, которые ты собрал двойным тапом на страницах сайта.", "Нет перевода? Впиши его сам — и слово пойдёт в тренировку."],
@@ -640,6 +644,8 @@
   const pageKey = () => location.pathname + (/\/words\//.test(location.pathname) ? location.hash.split("?")[0] : "");
   let curPage = pageKey();
   /* язык слова: тренажёр знает сам, уроки и тесты — по имени файла (de…/en…), иначе по буквам */
+  /* 14.12: язык слова задаёт блок с data-sdtl (свои тексты в «Переказах»: немецкий или английский) */
+  function nodeTL(n) { try { const e = n && (n.nodeType === 1 ? n : n.parentElement), c = e && e.closest("[data-sdtl]"); return c && /^(de|en)$/.test(c.dataset.sdtl) ? c.dataset.sdtl : "" } catch (e) { return "" } }
   function pageTL(w) {
     if (/[äöüßÄÖÜ]/.test(w)) return "de";
     try { if (/\/words\//.test(location.pathname)) {
@@ -930,7 +936,7 @@
 
   /* ---- добавить слово ---- */
   async function bkAdd(h) {
-    const t = BK[lang()], ex = sentenceOf(h.node, h.w), it = { w: h.w, tl: pageTL(h.w), ex, at: Date.now(), pg: curPage, pid: PGID, ask: 1 };
+    const t = BK[lang()], ex = sentenceOf(h.node, h.w), it = { w: h.w, tl: nodeTL(h.node) || pageTL(h.w), ex, at: Date.now(), pg: curPage, pid: PGID, ask: 1 };
     let full = "";
     try { const el = h.node.parentElement && h.node.parentElement.closest("p,li,td,div,section,article") ; full = el ? (el.innerText || "").replace(/\s+/g, " ") : "" } catch (e) { }
     const ctx = (full.split(/(?<=[.!?…])\s+/).find(s => s.includes(h.w)) || ex || "").slice(0, 400);
@@ -1080,6 +1086,7 @@
     if (k && accGet() && jget("sd_basket").length) setTimeout(() => { let only = null; try { only = JSON.parse(k) } catch (e) { }
       bkKeep(Array.isArray(only) ? jget("sd_basket").filter(o => only.includes(o.w.toLowerCase() + "|" + o.tl)) : undefined) }, 300);
     document.addEventListener("dblclick", e => pickAt(e.clientX, e.clientY, e.target));
+    window.siteBkPick = (x, y, el) => pickAt(x, y, el);          // 14.12: «Перекази» — слово в Кошик одним дотиком
     document.addEventListener("touchend", e => {
       if (e.touches.length || e.changedTouches.length !== 1) { lastTap = null; return }
       const p = e.changedTouches[0], now = Date.now();
@@ -1577,7 +1584,7 @@
   /* 05.12: копії Заметок і помітки уроків на пристрої належать тому, хто увійшов (sd_own). Інший нік або вихід не через «Вийти» —
      стираємо їх, щоб чужі помітки, дошка й AI-нотатки уроку не показувалися іншій людині (гість → вхід — лишаються: вхід після уроку) */
   (function ownCheck() { try { const a = accGet(), n = a ? String(a.nick).toLowerCase() : "", o = localStorage.getItem("sd_own") || "";
-    if (o && o !== n) { ["sd_notes", "sd_pad", "sd_mn_inbox"].forEach(k => localStorage.removeItem(k)); Object.keys(localStorage).filter(k => k.startsWith("sd_mn:") && !k.includes("|")).forEach(k => localStorage.removeItem(k)) }
+    if (o && o !== n) { ["sd_notes", "sd_pad", "sd_mn_inbox", "sd_rt"].forEach(k => localStorage.removeItem(k)); Object.keys(localStorage).filter(k => k.startsWith("sd_mn:") && !k.includes("|")).forEach(k => localStorage.removeItem(k)) }
     if (n) localStorage.setItem("sd_own", n); else localStorage.removeItem("sd_own") } catch (e) { } })();
   /* сервер с учётными записями (Code.gs v8)? Старый v7 принял бы вход за результат теста — поэтому сначала спрашиваем версию */
   let accVer = null;
@@ -1625,7 +1632,7 @@
     const a = accGet(); if (a && !expired) accCall({ type: "logout", tok: a.tok }).catch(() => { });
     try {
       const nick = a && a.nick, hw = jget("sd_hwkeys");
-      ["sd_acc", "sd_basket", "sd_saved", "sd_lessons", "sd_lp", "sd_hwkeys", "wr_inbox", "sd_keep", "sd_notes", "sd_pad"].forEach(k => localStorage.removeItem(k));
+      ["sd_acc", "sd_basket", "sd_saved", "sd_lessons", "sd_lp", "sd_hwkeys", "wr_inbox", "sd_keep", "sd_notes", "sd_pad", "sd_rt"].forEach(k => localStorage.removeItem(k));
       hw.forEach(k => localStorage.removeItem(k));
       if (nick) { ["wr_" + nick, "wr_en_" + nick].forEach(k => localStorage.removeItem(k));
         Object.keys(localStorage).filter(k => k.startsWith(`wr_docs_${nick}_`) || k.startsWith("sd_hwat_") || k.startsWith("sd_lx_") || k.startsWith("sd_mn:") || k === "sd_mn_ok" || k === "sd_mn_inbox").forEach(k => localStorage.removeItem(k));
@@ -2644,7 +2651,7 @@
     LR.px = []; const items = lrMy();
     const none = document.querySelector("#mylessons .mynone"); if (none) { const b = none.querySelector("button"); items.push({ ttl: lrTxt(none).replace(lrTxt(b), "").trim() || lrTxt(none), sub: "", links: b ? [{ t: lrTxt(b), href: lrPx(b) }] : [] }) }
     lrLsn("#mylessons").forEach(x => items.push(x));
-    const ICO = { train: "🧠", arch: "📦", goethe: "🎓", hw: "📚" };
+    const ICO = { train: "🧠", arch: "📦", goethe: "🎓", hw: "📚", retell: "🗣" };
     document.querySelectorAll(".secs .sec").forEach(a => items.push({ ttl: (ICO[(a.querySelector("[data-ico]") || {}).dataset ? a.querySelector("[data-ico]").dataset.ico : ""] || "") + " " + lrTxt(a.querySelector("b")), sub: lrTxt(a.querySelector("small")), href: a.getAttribute("href"),
       act: a.getAttribute("href") === "#hw" ? () => { location.hash = "#hw" } : null }));
     return { label: L.home, items, ch: 1.2, info: `<p>${escH(lrTxt(hero && hero.querySelector("p")))}</p>` + (many ? `<p><a href="${escA(many.getAttribute("href"))}">${escH(lrTxt(many))}</a></p>` : "") };
@@ -2710,7 +2717,7 @@
   }
   function lrInit() {
     const k = where().key;
-    if (["basket", "notes"].includes(k) || where().sec === "stats") return lrPages();
+    if (["basket", "notes", "retell"].includes(k) || where().sec === "stats") return lrPages();
     if (k === "goethe" || /\/words\//.test(location.pathname)) return lrWords();
     if (!["hub", "hw", "lesson"].includes(k) || EMBED) return;
     const spec = () => k === "lesson" ? lrLesson() : location.hash === "#hw" ? lrHw() : lrHub();
@@ -2809,6 +2816,7 @@
   function lensUnits(el) { const L = [...el.querySelectorAll("li")].filter(li => !li.parentElement.closest("li") && !li.closest(".ru-mv")); return L.length >= 4 ? L : null }
   function lensPages(el, g) {
     const U = lensUnits(el); el._lp = null; if (!U) return 1;
+    document.documentElement.classList.add("ru-lens"); el.classList.add("ru-lens-el");      // 14.12: при первом рисовании main ещё display:none (ar-ring без ru-lens) — высота 0, листания не было
     U.forEach(u => u.classList.remove("ru-lp-off")); el.querySelectorAll(".ru-lp-hid").forEach(x => x.classList.remove("ru-lp-hid"));
     const Rr = g.R - 18, w = Math.min(820, Math.round(Rr * 1.42)), z0 = .9; el.style.zoom = 1; el.style.width = w + "px";
     const hs = U.map(u => u.getBoundingClientRect().height + 8), tot = el.scrollHeight, hd = l => { const p = l && l.previousElementSibling; return p && !p.matches("ul,ol") ? p.getBoundingClientRect().height + 14 : 0 };

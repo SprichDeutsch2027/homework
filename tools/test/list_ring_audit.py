@@ -36,7 +36,7 @@ LENS = r"""()=>{const a=document.querySelector('.ru-lens-el')||document.getEleme
    if(![[r.left,r.top],[r.right,r.top],[r.left,r.bottom],[r.right,r.bottom]].every(([x,y])=>(x-cx)**2+(y-cy)**2<=(R-1)**2)) out.push((e.className||e.tagName)+':'+(e.textContent||'').trim().slice(0,20)) }
  const z=+getComputedStyle(a).zoom||1; return {lens:1, out:out.slice(0,4), z:+z.toFixed(2)}}"""
 probs = 0
-PAGES = ["basket.html", "notes.html", "stats.html", "index.html", "index.html#hw", "lessons/de9_U3_Starter_2026-12-12/index.html", "lessons/epd2_B2_2026-12-12/index.html", "words/#/goethe"]
+PAGES = ["basket.html", "notes.html", "retell.html", "stats.html", "index.html", "index.html#hw", "lessons/de9_U3_Starter_2026-12-12/index.html", "lessons/epd2_B2_2026-12-12/index.html", "words/#/goethe"]
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
     for W, H in SIZES:

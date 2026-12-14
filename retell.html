@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><!--sd-boot--><style>html.sd-wait body{opacity:0!important}html.sd-wait.sd-wbg{background:#E4EEF6!important}@media print{html.sd-wait body{opacity:1!important}}</style><script>(function(R){R.classList.add("sd-wait");if(!/[?&]embed=1\b/.test(location.search))R.classList.add("sd-wbg");var t=setTimeout(function(){R.classList.remove("sd-wait","sd-wbg")},2500);window.sdShow=function(){clearTimeout(t);R.classList.remove("sd-wait","sd-wbg")}})(document.documentElement)</script><!--/sd-boot--><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#F4F5F9"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="img/app/favicon-32.png?v=2"><link rel="apple-touch-icon" href="img/app/apple-touch-icon.png?v=2"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Sprich"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Перекази · Sprich Deutsch</title>
+<link rel="stylesheet" href="fonts/fonts.css?v=2">
+<style>
+/* «Перекази» (14.12): свои тексты для пересказа — вставить, набрать или загрузить файл (.txt, .md, .docx, .pdf).
+   В тексте торкнись слова — оно ложится в Корзинку с переводом (site.js: window.siteBkPick; язык слова — data-sdtl у текста).
+   Данные: localStorage sd_rt = {items:[{id, t, tl, x, at, up}], del:{id: время}}; после входа — облако, ключ lx_sd_retell (те же правила слияния).
+   Поделиться: ссылка retell.html#s=<текст, сжатый deflate, base64url> — сервер не нужен, ученик сохраняет текст себе. */
+:root{--ink:#1C2238;--mute:#636A82;--paper:#F4F5F9;--line:#E2E5EE;--c:#0B8FD0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.5 'Onest',system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:820px;margin:0 auto;padding:18px 18px 140px}
+@media (max-width:760px){main{padding-bottom:300px}}          /* текст можно прокрутить выше панели Корзинки */
+h1{font:700 clamp(30px,5vw,44px)/1.05 'Unbounded','Onest',sans-serif;letter-spacing:-.03em;margin:22px 0 8px}
+.sub{color:var(--mute);margin:0 0 18px;max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;padding:0 15px;border-radius:13px;border:1px solid var(--line);background:#fff;color:var(--ink);
+  font:600 15px 'Onest',sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--ink)}.btn.main{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 10px 22px -12px var(--c)}.btn:disabled{opacity:.55;cursor:default}
+.btn.on{border-color:var(--c);background:#E6F4FC;color:#075C88}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.msg{min-height:22px;color:#0B7A5C;font-weight:600;margin:4px 0 8px}.msg.bad{color:#C42638}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px 18px}
+.gate{margin:0 0 14px;color:var(--mute);font-size:14.5px}.gate button{border:0;background:none;color:var(--c);font:600 14.5px 'Onest',sans-serif;cursor:pointer;padding:0;text-decoration:underline}
+/* список текстов */
+.rt-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.rt-it{position:relative;background:#fff;border:1px solid var(--line);border-left:5px solid color-mix(in srgb,var(--c) 60%,#fff);border-radius:22px 18px 24px 16px/16px 24px 18px 22px;padding:13px 16px 11px;cursor:pointer}
+.rt-it:hover{border-color:color-mix(in srgb,var(--c) 55%,var(--line))}
+.rt-it b{display:block;font-size:17px;line-height:1.3;padding-right:84px;overflow-wrap:anywhere}
+.rt-it .pv{display:block;color:var(--mute);font-size:14.5px;margin-top:3px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.rt-it .mt{display:block;color:var(--mute);font-size:12.5px;margin-top:6px}
+.rt-it .act{position:absolute;top:10px;right:10px;display:flex;gap:4px}
+.act button{height:32px;min-width:34px;padding:0 8px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font:600 13px 'Onest',sans-serif;color:var(--mute)}
+.act button:hover{border-color:var(--ink);color:var(--ink)}.act .sure{background:#DC3F5B;border-color:#DC3F5B;color:#fff}
+.empty{padding:28px 18px;text-align:center;color:var(--mute)}
+/* новый текст / правка */
+.ed{display:grid;gap:10px}
+.ed input[type=text]{height:46px;padding:0 14px;border:1px solid var(--line);border-radius:14px;font:600 17px 'Onest',sans-serif;color:var(--ink);background:#fff;width:100%}
+.ed textarea{display:block;width:100%;min-height:280px;resize:vertical;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:#fff;font:16.5px/1.6 'Onest',sans-serif;color:var(--ink)}
+.ed input:focus,.ed textarea:focus{outline:2px solid var(--c);border-color:transparent}
+.ed textarea.drop{outline:3px dashed var(--c);background:#F1F9FE}
+.ed .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.ed .row .sp{flex:1}.ed small{color:var(--mute);font-size:13px}
+/* чтение */
+.rt-read h2{font:700 clamp(21px,3.2vw,27px)/1.2 'Unbounded','Onest',sans-serif;letter-spacing:-.02em;margin:4px 0 6px;overflow-wrap:anywhere}
+.rt-hint{margin:0 0 12px;color:var(--mute);font-size:14.5px}
+.rt-got{margin:0 0 12px;font-size:14.5px;color:#075C88;font-weight:600}.rt-got a{color:inherit}
+.rt-tx{list-style:none;margin:0;padding:0}
+.rt-tx li{margin:0 0 .75em;font-size:19px;line-height:1.75;overflow-wrap:anywhere}
+.rt-tx .w{cursor:pointer;border-radius:5px;transition:background .15s}
+.rt-tx .w:hover{background:#E1F1FB}
+.rt-tx .w.got{background:#FDE7E8}
+@media (max-width:520px){.rt-tx li{font-size:18px}}
+@media print{.sitebar,.bar,.act,.sguide,.rt-hint,.rt-got,.gate{display:none!important}.rt-tx .w.got{background:none}}
+</style></head>
+<body><main>
+<h1 id="h1">Перекази</h1><p class="sub" id="sub"></p>
+<div class="bar" id="bar"></div><div class="msg" id="msg" role="status"></div>
+<div id="out"></div>
+</main>
+<input type="file" id="file" accept=".txt,.md,.text,.docx,.pdf,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+<script src="site.js?v=77" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const ru = () => { try { return localStorage.getItem("wr_ui_l") === "ru" } catch (e) { return false } };
+  const T = ru() ? { t: "Пересказы", sub: "Тексты для пересказа: вставь, набери или загрузи файл (.txt, .docx, .pdf). Тапни незнакомое слово в тексте — оно ляжет в Корзинку с переводом.",
+      add: "➕ Новый текст", file: "📄 Из файла", back: "⬅️ Все тексты", edit: "✏️ Изменить", share: "🔗 Ссылка", del: "🗑 Удалить", sure: "Точно удалить?", keep: "💾 Сохранить себе",
+      ttl: "Название (можно не писать)", ph: "Вставь сюда текст для пересказа… (или перетащи файл)", save: "Сохранить", cancel: "Отмена", de: "🇩🇪 Немецкий", en: "🇬🇧 Английский",
+      hint: "👆 Тапни слово — оно ляжет в Корзинку с переводом. Убрать — крестик в подсказке.", got: n => `🧺 Из этого текста в Корзинке: ${n} ${pl(n, "слово", "слова", "слов")}`, open: "открыть Корзинку",
+      empty: "Пока пусто. Добавь текст для пересказа — и собирай из него слова.", words: n => `${n} ${pl(n, "слово", "слова", "слов")}`,
+      gate: "Тексты сохраняются на этом устройстве.", gateIn: "Войди", gate2: " — и они будут на любом устройстве.",
+      saved: "✓ Текст сохранён", deleted: "Текст удалён", copied: "✓ Ссылка скопирована — отправь её ученику", noCopy: "Не удалось скопировать — вот ссылка:", longLink: "Текст слишком длинный для ссылки (до ~12 000 знаков)",
+      kept: "✓ Текст сохранён в твои Пересказы", badLink: "Ссылка повреждена — попроси прислать её ещё раз", shared: "Текст по ссылке",
+      reading: "Читаю файл…", fileBad: "Этот файл не прочитался. Подойдут .txt, .docx и .pdf с текстом.", pdfScan: "В PDF нет текста (это скан). Сфотографируй страницу в Чтиве или вставь текст сам.",
+      noText: "Сначала вставь текст", tooLong: "Слишком длинно: до 30 000 знаков", full: "Уже 100 текстов — удали старые", untitled: "Без названия", nf: "Такого текста нет — может, его удалили" }
+    : { t: "Перекази", sub: "Тексти для переказу: встав, набери або завантаж файл (.txt, .docx, .pdf). Торкнись незнайомого слова в тексті — воно ляже в Кошик з перекладом.",
+      add: "➕ Новий текст", file: "📄 З файлу", back: "⬅️ Усі тексти", edit: "✏️ Змінити", share: "🔗 Посилання", del: "🗑 Видалити", sure: "Точно видалити?", keep: "💾 Зберегти собі",
+      ttl: "Назва (можна не писати)", ph: "Встав сюди текст для переказу… (або перетягни файл)", save: "Зберегти", cancel: "Скасувати", de: "🇩🇪 Німецька", en: "🇬🇧 Англійська",
+      hint: "👆 Торкнись слова — воно ляже в Кошик з перекладом. Хрестик у підказці — прибрати.", got: n => `🧺 З цього тексту в Кошику: ${n} ${pl(n, "слово", "слова", "слів")}`, open: "відкрити Кошик",
+      empty: "Поки порожньо. Додай текст для переказу — і збирай із нього слова.", words: n => `${n} ${pl(n, "слово", "слова", "слів")}`,
+      gate: "Тексти зберігаються на цьому пристрої.", gateIn: "Увійди", gate2: " — і вони будуть на будь-якому пристрої.",
+      saved: "✓ Текст збережено", deleted: "Текст видалено", copied: "✓ Посилання скопійовано — надішли його учню", noCopy: "Не вдалося скопіювати — ось посилання:", longLink: "Текст задовгий для посилання (до ~12 000 знаків)",
+      kept: "✓ Текст збережено у твої Перекази", badLink: "Посилання пошкоджене — попроси надіслати його ще раз", shared: "Текст за посиланням",
+      reading: "Читаю файл…", fileBad: "Цей файл не прочитався. Підійдуть .txt, .docx і .pdf з текстом.", pdfScan: "У PDF немає тексту (це скан). Сфотографуй сторінку в Чтиві або встав текст сам.",
+      noText: "Спершу встав текст", tooLong: "Задовго: до 30 000 знаків", full: "Уже 100 текстів — видали старі", untitled: "Без назви", nf: "Такого тексту немає — може, його видалили" };
+  function pl(n, a, b, c) { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 10 || h >= 20) ? b : c }
+  const $ = id => document.getElementById(id), esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const A = window.siteAcc, K = "sd_rt", CK = "lx_sd_retell", MAXX = 30000, MAXN = 100;
+  document.title = T.t + " · Sprich Deutsch"; $("h1").textContent = T.t; $("sub").textContent = T.sub;
+  const say = (m, bad) => { $("msg").textContent = m; $("msg").classList.toggle("bad", !!bad); clearTimeout(say.t); say.t = setTimeout(() => { $("msg").textContent = "" }, 6000) };
+
+  /* ---- данные: устройство + облако (после входа) ---- */
+  const get = () => { try { const o = JSON.parse(localStorage.getItem(K) || "null"); return o && Array.isArray(o.items) ? Object.assign({ del: {} }, o) : { items: [], del: {} } } catch (e) { return { items: [], del: {} } } };
+  const set = o => { try { localStorage.setItem(K, JSON.stringify(o)) } catch (e) { } };
+  function merge(a, b) {               // по id — новее (up); удалённое (del) не возвращается
+    const del = Object.assign({}, a.del || {}); Object.entries((b && b.del) || {}).forEach(([k, v]) => { if (!del[k] || del[k] < v) del[k] = v });
+    const m = {}; [...(a.items || []), ...((b && b.items) || [])].forEach(x => { if (!x || !x.id) return; if (!m[x.id] || (m[x.id].up || 0) < (x.up || 0)) m[x.id] = x });
+    const items = Object.values(m).filter(x => !del[x.id] || del[x.id] < (x.up || 0)).sort((x, y) => (y.at || 0) - (x.at || 0));
+    const keep = Object.entries(del).sort((x, y) => y[1] - x[1]).slice(0, 300); return { items, del: Object.fromEntries(keep) }
+  }
+  const push = o => { if (A && A.get()) A.put(CK, o) };
+  const save = o => { set(o); push(o) };
+  async function pull() {
+    if (!A || !A.get()) return; const d = await A.data([CK]).catch(() => null); if (!d) return;
+    let r = null; try { r = d[CK] ? JSON.parse(d[CK]) : null } catch (e) { }
+    const loc = get(), m = merge(loc, r || { items: [] });
+    if (JSON.stringify(m) !== JSON.stringify(loc)) { set(m); draw() }
+    if (JSON.stringify(m) !== JSON.stringify(r)) push(m);
+  }
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const nWords = x => (String(x).match(/[\p{L}’'-]+/gu) || []).length;
+  const when = ms => { try { return new Date(ms).toLocaleDateString(ru() ? "ru-RU" : "uk-UA", { day: "2-digit", month: "2-digit", year: "numeric" }) } catch (e) { return "" } };
+  function guessTL(x) {                // немецкий или английский — по буквам и частым словам
+    const s = " " + String(x).toLowerCase().replace(/[^a-zäöüß]+/g, " ") + " ";
+    if (/[äöüß]/.test(s)) return "de";
+    const c = re => (s.match(re) || []).length;
+    return c(/ (the|and|is|are|was|of|to|you|it|that|with|have|this) /g) > c(/ (der|die|das|und|ist|ich|nicht|ein|eine|mit|zu|sie|wir|auch) /g) ? "en" : "de";
+  }
+  const titleOf = x => { const l = String(x).trim().split(/\n/)[0].trim(); return l.length > 60 ? l.slice(0, 58).replace(/\s+\S*$/, "") + "…" : l };
+
+  /* ---- ссылка «поделиться»: deflate + base64url в адресе после # (на сервер не уходит) ---- */
+  const b64u = u8 => { let s = ""; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "") };
+  const ub64 = s => { const b = atob(s.replace(/-/g, "+").replace(/_/g, "/")); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u };
+  const pipe = async (u8, S) => new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(S)).arrayBuffer());
+  async function pack(o) { const u = new TextEncoder().encode(JSON.stringify(o)); return window.CompressionStream ? "z" + b64u(await pipe(u, new CompressionStream("deflate-raw"))) : "u" + b64u(u) }
+  async function unpack(s) { const u = ub64(s.slice(1)); return JSON.parse(new TextDecoder().decode(s[0] === "z" ? await pipe(u, new DecompressionStream("deflate-raw")) : u)) }
+
+  /* ---- файлы: .txt / .md, .docx (свой разбор zip), .pdf (pdf.js из lib/pdfjs) ---- */
+  async function zipFile(buf, name) {
+    const dv = new DataView(buf), n = buf.byteLength; let e = -1;
+    for (let i = n - 22; i >= Math.max(0, n - 66000); i--) if (dv.getUint32(i, true) === 0x06054b50) { e = i; break }
+    if (e < 0) throw new Error("zip"); let p = dv.getUint32(e + 16, true); const cnt = dv.getUint16(e + 10, true), td = new TextDecoder();
+    for (let k = 0; k < cnt && dv.getUint32(p, true) === 0x02014b50; k++) {
+      const meth = dv.getUint16(p + 10, true), cs = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), el = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), lo = dv.getUint32(p + 42, true);
+      if (td.decode(new Uint8Array(buf, p + 46, nl)) === name) {
+        const d = new Uint8Array(buf, lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true), cs);
+        return td.decode(meth === 0 ? d : await pipe(d, new DecompressionStream("deflate-raw"))) }
+      p += 46 + nl + el + cl }
+    throw new Error("nofile");
+  }
+  const unx = s => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, (m, d) => String.fromCodePoint(+d)).replace(/&#x([\da-f]+);/gi, (m, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&amp;/g, "&");
+  async function readDocx(buf) {
+    const x = await zipFile(buf, "word/document.xml"), body = x.replace(/<w:(del|instrText)\b[\s\S]*?<\/w:\1>/g, "");
+    return (body.match(/<w:p[ >][\s\S]*?<\/w:p>|<w:p\/>/g) || []).map(p => unx(p.replace(/<w:tab\/>/g, "\t").replace(/<w:br[^>]*\/>/g, "\n").replace(/<w:t(?: [^>]*)?>([\s\S]*?)<\/w:t>|<[^>]+>/g, (m, t) => t || ""))).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  }
+  async function readPdf(buf) {
+    const pj = await import("./lib/pdfjs/pdf.min.mjs"); pj.GlobalWorkerOptions.workerSrc = new URL("lib/pdfjs/pdf.worker.min.mjs", location.href).href;
+    const doc = await pj.getDocument({ data: new Uint8Array(buf) }).promise, lines = [];
+    for (let i = 1; i <= Math.min(doc.numPages, 60); i++) { const tc = await (await doc.getPage(i)).getTextContent(); let cur = "";
+      tc.items.forEach(it => { cur += it.str || ""; if (it.hasEOL) { lines.push(cur); cur = "" } }); if (cur) lines.push(cur); lines.push("") }
+    /* строки страницы → абзацы: перенос «Wort-» + «teil», строка без точки в конце продолжается */
+    const out = []; let par = "";
+    lines.map(l => l.replace(/\s+/g, " ").trim()).forEach(l => { if (!l) { if (par) out.push(par); par = ""; return }
+      if (!par) par = l; else if (/[a-zäöüß]-$/i.test(par) && /^[a-zäöüß]/.test(l)) par = par.slice(0, -1) + l; else par += " " + l;
+      if (/[.!?…:»"]$/.test(l) && l.length < 45) { out.push(par); par = "" } });
+    if (par) out.push(par); return out.join("\n\n").trim();
+  }
+  async function readFile(f) {
+    const nm = f.name.toLowerCase(), buf = await f.arrayBuffer();
+    if (/\.docx$/.test(nm)) return readDocx(buf);
+    if (/\.pdf$/.test(nm) || f.type === "application/pdf") { const t = await readPdf(buf); if (nWords(t) < 3) throw new Error("scan"); return t }
+    let t = new TextDecoder("utf-8").decode(buf); if (/\uFFFD/.test(t)) t = new TextDecoder("windows-1251").decode(buf);
+    return t.replace(/^\uFEFF/, "");
+  }
+  let fileTo = null;                     // куда положить прочитанный файл: в открытую форму или в новую
+  $("file").onchange = async e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) await takeFile(f) };
+  async function takeFile(f) {
+    say(T.reading);
+    try { const x = (await readFile(f)).replace(/\r\n?/g, "\n").trim(); if (!x) throw new Error("empty");
+      const t = f.name.replace(/\.[^.]+$/, "").replace(/[_]+/g, " ").trim();
+      if (fileTo) fileTo(x, t); else { DRAFT = { x, t, tl: guessTL(x) }; go("new") } say("") }
+    catch (err) { say(String(err && err.message) === "scan" ? T.pdfScan : T.fileBad, true) }
+  }
+  const pickFile = () => $("file").click();
+
+  /* ---- текст → абзацы-пункты (в круге длинный текст листается по пунктам) и слова-кнопки ---- */
+  function chunks(x) {
+    const out = [];
+    String(x).split(/\n/).map(s => s.trim()).filter(Boolean).forEach(p => {
+      if (p.length <= 360) { out.push(p); return }
+      let cur = ""; p.split(/(?<=[.!?…»"])\s+(?=[„"«A-ZÄÖÜ0-9])/).forEach(s => { if (cur && (cur + " " + s).length > 320) { out.push(cur); cur = s } else cur = cur ? cur + " " + s : s }); if (cur) out.push(cur) });
+    return out;
+  }
+  const WRE = /([A-Za-zÀ-ÖØ-öø-ÿĀ-ž]+(?:['’-][A-Za-zÀ-ÖØ-öø-ÿĀ-ž]+)*)/g;
+  const wordsHtml = s => esc(s).replace(WRE, '<span class="w">$1</span>');
+  const marks = () => { try { return JSON.parse(localStorage.getItem("sd_marks") || "[]") || [] } catch (e) { return [] } };
+  function gotMark(root, tl) {           // слова текста, уже взятые в Корзинку (пометки site.js sd_marks)
+    const box = root.querySelector(".rt-read"); if (!box) return;
+    const ks = new Set(marks().filter(m => m.tl === tl).map(m => String(m.k || "").toLowerCase()));
+    let n = new Set(); box.querySelectorAll(".rt-tx .w").forEach(w => { const k = w.textContent.toLowerCase(), on = ks.has(k); w.classList.toggle("got", on); if (on) n.add(k) });
+    const g = root.querySelector(".rt-got"); if (g) { g.hidden = !n.size; g.innerHTML = `${esc(T.got(n.size))} · <a href="basket.html">${T.open}</a>` }
+  }
+
+  /* ---- виды: список · новый/правка · чтение · по ссылке ---- */
+  let VIEW = "list", CUR = null, DRAFT = null, SH = null, sure = null;
+  const bar = h => { $("bar").innerHTML = h; $("bar").hidden = !h };
+  function go(v, id) { VIEW = v; CUR = id || null; sure = null; const h = v === "read" ? "#r=" + id : v === "edit" ? "#e=" + id : v === "new" ? "#new" : "";
+    if (location.hash !== h && !(v === "shared")) history.replaceState(null, "", location.pathname + location.search + h); draw(); scrollTo(0, 0) }
+  function draw() {
+    fileTo = null; const o = get(), out = $("out");
+    if (VIEW === "read" || VIEW === "edit") { CUR = o.items.find(x => x.id === CUR) ? CUR : null; if (!CUR) { VIEW = "list"; say(T.nf, true) } }
+    if (VIEW === "list") {
+      bar(`<button class="btn main" type="button" data-a="new">${T.add}</button><button class="btn" type="button" data-a="file">${T.file}</button>`);
+      const gate = A && !A.get() ? `<p class="gate">${T.gate} <button type="button" data-a="in">${T.gateIn}</button>${T.gate2}</p>` : "";
+      out.innerHTML = gate + (o.items.length ? `<ul class="rt-list">${o.items.map(x => `<li class="rt-it" data-id="${esc(x.id)}" tabindex="0">
+        <b>${x.tl === "en" ? "🇬🇧" : "🇩🇪"} ${esc(x.t || T.untitled)}</b><span class="pv" lang="${x.tl}">${esc(String(x.x).slice(0, 220))}</span>
+        <span class="mt">${T.words(nWords(x.x))} · ${when(x.at)}</span>
+        <span class="act"><button type="button" data-a="share" title="${T.share}" aria-label="${T.share}">🔗</button><button type="button" data-a="del" class="${sure === x.id ? "sure" : ""}" title="${T.del}" aria-label="${T.del}">${sure === x.id ? T.sure : "✕"}</button></span></li>`).join("")}</ul>`
+        : `<div class="card empty">${T.empty}</div>`);
+    } else if (VIEW === "new" || VIEW === "edit") {
+      const it = VIEW === "edit" ? o.items.find(x => x.id === CUR) : null, d = it ? { t: it.t, x: it.x, tl: it.tl } : DRAFT || { t: "", x: "", tl: "" }; DRAFT = null;
+      let tl = d.tl || "", touched = !!it;
+      bar(`<button class="btn" type="button" data-a="${it ? "read" : "list"}">${it ? "←" : T.back}</button><button class="btn" type="button" data-a="file">${T.file}</button>`);
+      out.innerHTML = `<form class="ed card" id="ed"><input type="text" id="ti" maxlength="120" placeholder="${esc(T.ttl)}" value="${esc(d.t)}">
+        <div class="row"><button class="btn" type="button" data-tl="de">${T.de}</button><button class="btn" type="button" data-tl="en">${T.en}</button><span class="sp"></span><small id="cnt"></small></div>
+        <textarea id="tx" placeholder="${esc(T.ph)}" spellcheck="false">${esc(d.x)}</textarea>
+        <div class="row"><span class="sp"></span><button class="btn" type="button" data-a="${it ? "read" : "list"}">${T.cancel}</button><button class="btn main" type="submit">${T.save}</button></div></form>`;
+      const tx = $("tx"), ti = $("ti"), f = $("ed");
+      const paint = () => { f.querySelectorAll("[data-tl]").forEach(b => b.classList.toggle("on", b.dataset.tl === tl)); $("cnt").textContent = tx.value.trim() ? T.words(nWords(tx.value)) : "" };
+      tx.oninput = () => { if (!touched && tx.value.trim().length > 20) tl = guessTL(tx.value); paint() };
+      f.querySelectorAll("[data-tl]").forEach(b => b.onclick = () => { tl = b.dataset.tl; touched = true; paint() });
+      fileTo = (x, t) => { tx.value = tx.value.trim() ? tx.value.trim() + "\n\n" + x : x; if (!ti.value.trim()) ti.value = t; if (!touched) tl = guessTL(tx.value); paint() };
+      ["dragenter", "dragover"].forEach(k => tx.addEventListener(k, e => { e.preventDefault(); tx.classList.add("drop") }));
+      ["dragleave", "drop"].forEach(k => tx.addEventListener(k, () => tx.classList.remove("drop")));
+      tx.addEventListener("drop", e => { const fl = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (fl) { e.preventDefault(); takeFile(fl) } });
+      f.onsubmit = e => { e.preventDefault(); const x = tx.value.replace(/\r\n?/g, "\n").replace(/[ \t]+\n/g, "\n").trim();
+        if (!x) { say(T.noText, true); tx.focus(); return } if (x.length > MAXX) { say(T.tooLong, true); return }
+        const o2 = get(), now = Date.now(); if (!tl) tl = guessTL(x);
+        if (it) { const y = o2.items.find(z => z.id === it.id); if (y) Object.assign(y, { t: ti.value.trim() || titleOf(x), x, tl, up: now }); save(o2); say(T.saved); go("read", it.id); return }
+        if (o2.items.length >= MAXN) { say(T.full, true); return }
+        const id = uid(); o2.items.unshift({ id, t: ti.value.trim() || titleOf(x), x, tl, at: now, up: now }); save(o2); say(T.saved); go("read", id) };
+      paint(); if (!it && !d.x && matchMedia("(pointer:fine)").matches) setTimeout(() => tx.focus(), 60);
+    } else {                               // чтение своего текста или текста по ссылке
+      const it = VIEW === "shared" ? SH : o.items.find(x => x.id === CUR);
+      bar(VIEW === "shared" ? `<button class="btn" type="button" data-a="list">${T.back}</button><button class="btn main" type="button" data-a="keep">${T.keep}</button>`
+        : `<button class="btn" type="button" data-a="list">${T.back}</button><button class="btn" type="button" data-a="edit">${T.edit}</button><button class="btn" type="button" data-a="share">${T.share}</button><button class="btn" type="button" data-a="del">${sure === it.id ? T.sure : T.del}</button>`);
+      out.innerHTML = `<div class="rt-read" data-sdtl="${it.tl === "en" ? "en" : "de"}" lang="${it.tl === "en" ? "en" : "de"}"><h2>${it.tl === "en" ? "🇬🇧" : "🇩🇪"} <span class="rt-tx">${wordsHtml(it.t || T.untitled)}</span></h2>
+        <p class="rt-hint" lang="${ru() ? "ru" : "uk"}">${T.hint}</p><p class="rt-got" lang="${ru() ? "ru" : "uk"}" hidden></p>
+        <ol class="rt-tx">${chunks(it.x).filter((c, i) => !(i === 0 && c === String(it.t).trim())).map(c => `<li>${wordsHtml(c)}</li>`).join("")}</ol></div>`;
+      gotMark(out, it.tl === "en" ? "en" : "de");
+    }
+  }
+
+  /* ---- нажатия ---- */
+  async function share(it) {
+    if (it.x.length > 12000) { say(T.longLink, true); return }
+    const url = location.origin + location.pathname + "#s=" + await pack({ t: it.t, tl: it.tl, x: it.x });
+    try { await navigator.clipboard.writeText(url); say(T.copied) }
+    catch (e) { const ok = window.siteWordsExport && await Promise.resolve(window.siteWordsExport.copy(url)).catch(() => false); if (ok !== false && window.siteWordsExport) say(T.copied); else say(T.noCopy + " " + url, true) }
+  }
+  function del(id) {
+    if (sure !== id) { sure = id; clearTimeout(del.t); del.t = setTimeout(() => { sure = null; draw() }, 4000); draw(); return }
+    const o = get(); o.items = o.items.filter(x => x.id !== id); o.del[id] = Date.now(); save(o); say(T.deleted); go("list");
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-a]");
+    if (b && (b.closest("#bar") || b.closest("#out"))) { const a = b.dataset.a, li = b.closest(".rt-it"), id = li ? li.dataset.id : CUR; e.preventDefault();
+      if (a === "new") { DRAFT = null; go("new") } else if (a === "file") pickFile(); else if (a === "list") go("list"); else if (a === "read") go("read", id);
+      else if (a === "edit") go("edit", id); else if (a === "in") { if (A) A.open("login") }
+      else if (a === "share") { const it = get().items.find(x => x.id === id); if (it) share(it) } else if (a === "del") del(id);
+      else if (a === "keep" && SH) { const o = get(), same = o.items.find(x => x.x === SH.x);
+        if (same) { go("read", same.id); return } if (o.items.length >= MAXN) { say(T.full, true); return }
+        const now = Date.now(), id2 = uid(); o.items.unshift({ id: id2, t: SH.t || titleOf(SH.x), x: SH.x, tl: SH.tl === "en" ? "en" : "de", at: now, up: now }); save(o); SH = null; say(T.kept); go("read", id2) }
+      return }
+    const li = e.target.closest(".rt-it"); if (li && !e.target.closest(".act")) { go("read", li.dataset.id); return }
+    const w = e.target.closest(".rt-tx .w"); if (w && window.siteBkPick) { window.siteBkPick(e.clientX, e.clientY, w); [300, 900, 1800].forEach(ms => setTimeout(() => gotMark($("out"), (w.closest("[data-sdtl]") || {}).dataset.sdtl), ms)) }
+  });
+  document.addEventListener("keydown", e => { const li = e.target.closest && e.target.closest(".rt-it"); if (li && e.key === "Enter") go("read", li.dataset.id) });
+  addEventListener("storage", e => { if (e.key === "sd_marks" && (VIEW === "read" || VIEW === "shared")) { const r = $("out").querySelector("[data-sdtl]"); if (r) gotMark($("out"), r.dataset.sdtl) } if (e.key === K && VIEW === "list") draw() });
+  document.addEventListener("pointerdown", e => { if (e.target.closest(".stt-x") && (VIEW === "read" || VIEW === "shared")) setTimeout(() => { const r = $("out").querySelector("[data-sdtl]"); if (r) gotMark($("out"), r.dataset.sdtl) }, 400) }, true);
+
+  /* ---- старт: адрес #r=, #e=, #new, #s= ---- */
+  async function route() {
+    const h = location.hash;
+    if (h.startsWith("#s=")) { try { const o = await unpack(h.slice(3)); if (!o || !o.x) throw 0; SH = { t: String(o.t || "").slice(0, 120), tl: o.tl === "en" ? "en" : "de", x: String(o.x).slice(0, MAXX) }; VIEW = "shared"; draw() }
+      catch (e) { VIEW = "list"; draw(); say(T.badLink, true) } return }
+    const m = h.match(/^#([re])=([\w-]+)/); if (m) { VIEW = m[1] === "r" ? "read" : "edit"; CUR = m[2] } else VIEW = h === "#new" ? "new" : "list";
+    draw();
+  }
+  addEventListener("hashchange", () => route());          // свои переходы — replaceState (без hashchange); сюда — адрес, набранный или открытый извне
+  route(); pull().catch(() => { });
+  addEventListener("sd-acc-data", () => pull().catch(() => { }));
+});
+</script>
+</body></html>
