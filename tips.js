@@ -1,0 +1,127 @@
+/* 📋 Таблицы-подсказки на среднем ободке круга (15.12, по просьбе преподавателя).
+   Средний ободок (ring.js SDR.orb: ti…to) — между ободком урока (инструменты, навигация) и внешним ободком с разделами сайта.
+   На нём маленькие значки (меньше навигационных): слева — таблицы A1, справа — A2; изучаемый язык страницы — немецкий или английский.
+   Нажатие — небольшая табличка ВНЕ круга (рядом со значком, наружу; на бумагу круга не заходит, пока есть место); ✕ / Esc / щелчок мимо — закрыть.
+   Данные — words/data/tips/<de|en>.json (tools/tips_build.py). Раскладывает site.js orbLay → window.sdTips.lay(g), g = {cx, cy, R, band, top}. */
+(function () {
+  "use strict";
+  if (window.sdTips) return;
+  const me = document.currentScript, BASE = me && me.src ? me.src.replace(/tips\.js(\?.*)?$/, "") : "/homework/";
+  const D = 57.2958, RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const lang = () => { try { const l = window.siteLang && window.siteLang(); if (l === "uk" || l === "ru") return l } catch (e) { } return document.documentElement.lang === "ru" ? "ru" : "uk" };
+  const tl = () => { try { const t = window.sdTipsTL && window.sdTipsTL(); if (t === "de" || t === "en") return t } catch (e) { } return "de" };
+  const TX = { uk: { more: "Детальніше в Граматиці", close: "Закрити", title: "Таблиці-підказки" }, ru: { more: "Подробнее в Грамматике", close: "Закрыть", title: "Таблицы-подсказки" } };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const loc = s => esc(String(s)).replace(/\{([^{}]*)\|\|([^{}]*)\}/g, (_, ru, uk) => lang() === "ru" ? ru : uk).replace(/\n/g, "<br>");
+  const LV = { A1: "#0E9F78", A2: "#0B8FD0" };
+  const DATA = {};
+  function data(t) { return DATA[t] || (DATA[t] = fetch(BASE + "words/data/tips/" + t + ".json?v=1").then(r => r.ok ? r.json() : []).catch(() => [])) }
+
+  const st = document.createElement("style"); st.id = "sd-tp-css";
+  st.textContent = `.sd-tp{position:fixed;left:0;top:0;width:0;height:0;z-index:870}
+html:not(.sd-orb) .sd-tp,html:not(.sd-orb) .sd-tp-pop{display:none!important}
+.sd-tp-b{position:fixed;transform:translate(-50%,-50%);width:28px;height:28px;padding:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+ background:radial-gradient(circle at 50% 32%,#FFFFFF,#E6ECF3);border:1px solid rgba(120,142,170,.55);box-shadow:0 1px 0 #fff inset,0 3px 7px -3px rgba(20,35,60,.45);
+ font:700 9.5px/1 "Onest",system-ui,sans-serif;color:#2C4566;letter-spacing:-.02em;transition:transform .15s,box-shadow .15s,background .15s;white-space:nowrap;overflow:hidden}
+.sd-tp-b::after{content:"";position:absolute;right:1px;top:1px;width:6px;height:6px;border-radius:50%;background:var(--lv);box-shadow:0 0 0 1.5px #fff}
+.sd-tp-b:hover,.sd-tp-b:focus-visible{transform:translate(-50%,-50%) scale(1.18);box-shadow:0 1px 0 #fff inset,0 0 0 3px rgba(150,180,215,.38),0 5px 12px -4px rgba(20,35,60,.5);outline:none;z-index:2}
+.sd-tp-b.on{background:radial-gradient(circle at 50% 32%,#5577A3,#2F4766);color:#fff;border-color:#2C4566}
+.sd-tp-b.in{animation:sdTpIn .4s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:var(--d,0s)}
+@keyframes sdTpIn{from{opacity:0;transform:translate(-50%,-50%) scale(.5)}}
+.sd-tp-tip{position:fixed;z-index:965;pointer-events:none;transform:translate(-50%,-140%);padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.97);border:1px solid #D5DEE9;
+ color:#22344C;font:600 12.5px/1.2 "Onest",system-ui,sans-serif;white-space:nowrap;box-shadow:0 6px 16px -8px rgba(20,40,70,.5)}
+.sd-tp-pop{position:fixed;z-index:960;max-width:min(640px,calc(100vw - 20px));max-height:calc(100vh - 24px);overflow:auto;box-sizing:border-box;padding:12px 14px 12px;border-radius:16px;
+ background:linear-gradient(#FFFFFF,#F6F9FC);border:1px solid #CFD9E6;box-shadow:0 18px 40px -14px rgba(20,40,70,.45),0 1px 0 #fff inset;color:#1C2A40;font:14px/1.35 "Onest",system-ui,sans-serif}
+.sd-tp-pop.in{animation:sdTpPop .22s ease-out}
+@keyframes sdTpPop{from{opacity:0;transform:scale(.96)}}
+.sd-tp-pop h4{margin:0 26px 2px 0;font:650 15px/1.25 "Unbounded","Onest",system-ui,sans-serif;color:#22344C}
+.sd-tp-pop .sd-tp-sub{margin:0 26px 8px 0;font-size:12.5px;color:#5B6B82}
+.sd-tp-pop .sd-tp-lv{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;color:#fff;font:700 10.5px/1.5 "Onest",system-ui,sans-serif;vertical-align:1px}
+.sd-tp-pop table{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px}
+.sd-tp-pop th,.sd-tp-pop td{padding:4px 8px;text-align:left;vertical-align:top;border-bottom:1px solid #E5EBF2}
+.sd-tp-pop th,.sd-tp-pop td{font-family:"Onest",system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+.sd-tp-pop th{font-size:11.5px;font-weight:700;color:#5B6B82;background:#EEF3F8}
+.sd-tp-pop th:first-child{border-radius:8px 0 0 0}.sd-tp-pop th:last-child{border-radius:0 8px 0 0}
+.sd-tp-pop td:first-child{font-weight:650;color:#2C4566;white-space:nowrap}
+.sd-tp-pop tr:last-child td{border-bottom:0}
+.sd-tp-pop tbody tr:nth-child(even) td{background:rgba(238,243,248,.55)}
+.sd-tp-pop .sd-tp-x{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;border:1px solid #D5DEE9;background:#fff;color:#3D5068;cursor:pointer;font:16px/1 system-ui;display:grid;place-items:center;padding:0}
+.sd-tp-pop .sd-tp-x:hover{background:#EEF3F8}
+.sd-tp-pop .sd-tp-more{display:inline-block;margin-top:9px;font-size:12.5px;font-weight:600;color:#2C5B95;text-decoration:none}
+.sd-tp-pop .sd-tp-more:hover{text-decoration:underline}
+@media print{.sd-tp,.sd-tp-pop,.sd-tp-tip{display:none!important}}
+@media (prefers-reduced-motion:reduce){.sd-tp-b.in,.sd-tp-pop.in{animation:none}}`;
+  (document.head || document.documentElement).appendChild(st);
+
+  const box = document.createElement("div"); box.className = "sd-tp"; box.setAttribute("role", "toolbar");
+  let pop = null, tip = null, G = null, items = [], key = "", openId = "";
+  function mount() { if (!box.parentNode) document.body.appendChild(box) }
+
+  /* раскладка: A1 — слева, A2 — справа, вокруг экватора; только видимая часть ободка (верх и низ среднего ободка могут уходить за экран, окна видео сверху) */
+  function place(g) {
+    const o = window.SDR.orb(g.R, g.band), r = o.tm, H = innerHeight, W = innerWidth, top = Math.max(16, (g.top || 0) + 18);
+    const yOk = y => y > top && y < H - 16, side = { l: items.filter(x => x.lv === "A1"), r: items.filter(x => x.lv !== "A1") };
+    const tmin = Math.acos(Math.max(-1, Math.min(1, (g.cy - top) / r))) * D, tmax = 180 - Math.acos(Math.max(-1, Math.min(1, (H - 16 - g.cy) / r))) * D;
+    const want = 33 / r * D, minS = 29 / r * D;
+    ["l", "r"].forEach(sd => { const L = side[sd], n = L.length; if (!n) return;
+      const span = tmax - tmin, step = n > 1 ? Math.max(minS, Math.min(want, span / (n - 1))) : 0, mid = (tmin + tmax) / 2;
+      L.forEach((x, i) => { const deg = mid + (i - (n - 1) / 2) * step, a = (sd === "l" ? -deg : deg) / D, X = g.cx + Math.sin(a) * r, Y = g.cy - Math.cos(a) * r;
+        const b = x.btn; b.style.left = Math.round(X) + "px"; b.style.top = Math.round(Y) + "px"; b.hidden = !(yOk(Y) && X > 14 && X < W - 14); b.dataset.sd = sd }) });
+  }
+  function build(list) {
+    box.innerHTML = ""; items = list.map((x, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "sd-tp-b" + (RM ? "" : " in"); b.textContent = x.ic;
+      const nm = lang() === "ru" ? x.ru : x.uk; b.setAttribute("aria-label", nm + " · " + x.lv); b.style.setProperty("--lv", LV[x.lv] || "#7A93B5"); b.style.setProperty("--d", (i * .012).toFixed(3) + "s");
+      b.dataset.id = x.id; box.appendChild(b); return Object.assign({}, x, { btn: b }) });
+  }
+  async function lay(g) {
+    G = g || null; if (!g || !window.SDR || !window.SDR.orb) { popClose(); box.hidden = true; return }
+    const t = tl(), k = t + "|" + lang(); mount(); box.hidden = false;
+    if (k !== key) { key = k; popClose(); const list = await data(t); if (key !== k) return; build(list) }
+    if (G) place(G); if (pop && openId) popPlace();
+  }
+
+  /* подпись при наведении */
+  box.addEventListener("pointerover", e => { const b = e.target.closest(".sd-tp-b"); if (!b || b.classList.contains("on")) return; const x = items.find(y => y.btn === b); if (!x) return;
+    if (!tip) { tip = document.createElement("div"); tip.className = "sd-tp-tip"; document.body.appendChild(tip) }
+    tip.textContent = (lang() === "ru" ? x.ru : x.uk); const r = b.getBoundingClientRect(); tip.style.left = (r.left + r.width / 2) + "px"; tip.style.top = r.top + "px"; tip.hidden = false });
+  box.addEventListener("pointerout", e => { if (tip && e.target.closest(".sd-tp-b")) tip.hidden = true });
+
+  function popClose() { if (pop) { pop.remove(); pop = null } openId = ""; items.forEach(x => x.btn.classList.remove("on")) }
+  function popOpen(x) {
+    popClose(); if (tip) tip.hidden = true; openId = x.id; x.btn.classList.add("on");
+    const L = lang(), T = TX[L], head = x.h ? `<thead><tr>${x.h.map(c => `<th>${loc(c)}</th>`).join("")}</tr></thead>` : "";
+    const cols = Math.max(...x.rows.map(r => r.length), x.h ? x.h.length : 0);
+    const body = x.rows.map(r => { const cells = r.slice(); const filled = cells.filter(c => c !== "").length;
+      if (filled === 2 && cells.length > 2 && cells.slice(2).every(c => c === "")) return `<tr><td>${loc(cells[0])}</td><td colspan="${cols - 1}">${loc(cells[1])}</td></tr>`;      // строка-пояснение на всю ширину
+      while (cells.length < cols) cells.push(""); return `<tr>${cells.map(c => `<td>${loc(c)}</td>`).join("")}</tr>` }).join("");
+    pop = document.createElement("div"); pop.className = "sd-tp-pop" + (RM ? "" : " in"); pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", L === "ru" ? x.ru : x.uk);
+    pop.innerHTML = `<button type="button" class="sd-tp-x" aria-label="${esc(T.close)}" title="${esc(T.close)}">✕</button>
+      <h4><span class="sd-tp-lv" style="background:${LV[x.lv] || "#7A93B5"}">${esc(x.lv)}</span>${esc(L === "ru" ? x.ru : x.uk)}</h4><p class="sd-tp-sub" lang="${tl()}">${esc(x.t)}</p>
+      <table lang="${tl()}">${head}<tbody>${body}</tbody></table>` +
+      (x.g ? `<a class="sd-tp-more" href="${esc(BASE + "words/#/gram/" + x.g)}" target="_blank" rel="noopener">💡 ${esc(T.more)} →</a>` : "");
+    document.body.appendChild(pop); pop.querySelector(".sd-tp-x").addEventListener("click", popClose); popPlace();
+  }
+  /* табличка — вне круга: к краю экрана со стороны значка; бумагу круга (радиус R) не задевает, пока места хватает */
+  function popPlace() {
+    const x = items.find(y => y.id === openId); if (!pop || !x || !G) return;
+    const b = x.btn.getBoundingClientRect(), W = innerWidth, H = innerHeight, bx = b.left + b.width / 2, by = b.top + b.height / 2, left = x.btn.dataset.sd === "l";
+    const paper = (y0, y1) => { const far = Math.min(Math.abs(y0 - G.cy), Math.abs(y1 - G.cy)), k = y0 < G.cy && y1 > G.cy ? 0 : far; return k >= G.R ? 0 : Math.sqrt(G.R * G.R - k * k) };
+    /* ширина — сколько есть снаружи бумаги (не уже 250 px; таблица переносит строки) */
+    pop.style.maxWidth = ""; let w = pop.offsetWidth, h = pop.offsetHeight, y = Math.max(12, Math.min(H - h - 12, by - h / 2));
+    for (let it = 0; it < 2; it++) { const half0 = paper(y, y + h) + 6, room = left ? G.cx - half0 - 10 : W - 10 - (G.cx + half0);
+      if (room < w) { pop.style.maxWidth = Math.max(250, Math.floor(room)) + "px"; w = pop.offsetWidth; h = pop.offsetHeight; y = Math.max(12, Math.min(H - h - 12, by - h / 2)) } }
+    if (pop.scrollWidth > pop.clientWidth + 2) { pop.style.maxWidth = ""; w = pop.offsetWidth; h = pop.offsetHeight; y = Math.max(12, Math.min(H - h - 12, by - h / 2)) }      // широкая таблица — читаемость важнее: пусть заходит на круг
+    let X = left ? bx - 22 - w : bx + 22;
+    const half = paper(y, y + h) + 6;          // половина ширины бумаги на высоте таблички
+    if (left) { if (X < 10) X = 10; if (X + w > G.cx - half && 10 + w <= G.cx - half) X = G.cx - half - w } else { if (X + w > W - 10) X = W - 10 - w; if (X < G.cx + half && G.cx + half + w <= W - 10) X = G.cx + half }
+    X = Math.max(10, Math.min(W - 10 - w, X)); pop.style.left = Math.round(X) + "px"; pop.style.top = Math.round(y) + "px";
+  }
+  box.addEventListener("click", e => { const b = e.target.closest(".sd-tp-b"); if (!b) return; const x = items.find(y => y.btn === b); if (!x) return;
+    if (openId === x.id) popClose(); else popOpen(x) });
+  document.addEventListener("pointerdown", e => { if (pop && !pop.contains(e.target) && !box.contains(e.target)) popClose() }, true);
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && pop) popClose() });
+  addEventListener("resize", () => { if (pop) popPlace() });
+
+  window.sdTips = { lay, close: popClose };
+  if (window.sdOrbGeo) lay(window.sdOrbGeo);
+})();

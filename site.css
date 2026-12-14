@@ -898,7 +898,7 @@ div.arr-card{justify-content:flex-start;padding-top:10px}
 .arr-card .arr-lk a{font-size:.74em;padding:2px 8px}
 html.ar-ring:not(.ru-lens) #app{visibility:hidden}
 /* ⭕ меню сайта иконками на внешнем ободке (13.12, site.js orbLay) */
-html.sd-orb .sitebar [data-gs^="o"]{width:44px!important;height:44px!important;min-width:0!important;padding:0!important;border-radius:50%!important;justify-content:center!important;
+html.sd-orb .sitebar [data-gs^="o"]{width:40px!important;height:40px!important;min-width:0!important;padding:0!important;border-radius:50%!important;justify-content:center!important;
  transform:translate(-50%,-50%)!important;background:radial-gradient(circle at 50% 35%,#FFFFFF,#E7EDF4)!important;border:1px solid rgba(120,142,170,.5)!important;
  box-shadow:0 1px 0 #fff inset,0 4px 10px -4px rgba(20,35,60,.45)!important;overflow:visible!important;font-size:12px!important}
 html.sd-orb .sitebar [data-gs^="o"]:hover{transform:translate(-50%,-50%) scale(1.1)!important;box-shadow:0 1px 0 #fff inset,0 0 0 4px rgba(150,180,215,.35),0 6px 14px -4px rgba(20,35,60,.5)!important}
@@ -928,11 +928,11 @@ html.ru-lens .ru-lp-off,html.ru-lens .ru-lp-hid{display:none!important}
 .arr-card b{font-size:1.06em}
 .arr-card.sel{border-color:#6F8FB8;box-shadow:0 0 0 3px rgba(111,143,184,.22),0 1px 0 #fff inset,0 8px 18px -10px rgba(20,40,70,.5)}
 .arr-card.arr-ok::after{content:"";position:absolute;right:9px;top:9px;width:7px;height:7px;border-radius:50%;background:#3FA37E;box-shadow:0 0 0 2px #E3F6EE}
-.arr-rb.ico{width:38px;min-width:38px;height:38px;border-radius:50%}
+.arr-rb.ico{width:40px;min-width:40px;height:40px;border-radius:50%}
 .arr-rb .arr-ico{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .arr-pgl .arr-ico{width:15px;height:15px}
 a.arr-rb{text-decoration:none;box-sizing:border-box}
-.arr-rb.arr-cl{min-width:38px;height:38px;border-radius:50%;font:650 14px/1 "Onest",system-ui,sans-serif;color:#2C4566}
+.arr-rb.arr-cl{min-width:40px;height:40px;border-radius:50%;font:650 14px/1 "Onest",system-ui,sans-serif;color:#2C4566}
 .arr-rb.arr-cl.ok{background:radial-gradient(circle at 50% 35%,#F2FBF6,#D5F0E3);color:#0B7A5C;border-color:#9ED9BF}
 .arr-rb.arr-cl.ok::after{content:"";position:absolute;right:-1px;top:-1px;width:12px;height:12px;border-radius:50%;background:#2E9E73 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M3 6.2l2 2 4-4.3' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/12px no-repeat}
 .arr-rb.arr-cl.nx{background:radial-gradient(circle at 50% 35%,#5577A3,#2F4766);color:#fff;border-color:#2C4566}

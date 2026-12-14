@@ -28,18 +28,28 @@
     [FAC[1], FAC[2]].forEach(k => { s += `<path d="${ellD(c, d, Rx + BAND * k + 1.4, R + BAND * k + 1.4)}" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width=".9"/>` });
     return s;
   }
-  /* 13.12: второй, внешний ободок (меню сайта иконками, инструменты, доп. сведения) — отделён от основного утопленным желобом */
-  const orb = (R, band) => { const g2 = Math.round(band * .16), b2 = Math.round(Math.max(48, band * .72)), ri = R + band + g2; return { g2, b2, ri, ro: ri + b2, rm: ri + b2 / 2 } };
-  function orbArt(c, d, Rx, R) {
-    const o = orb(R, BAND), dx = Rx - R, E = r => ellD(c, d, r + dx, r), n = Math.round(o.b2 / 2), w = o.b2 / n; let s = "";
-    s += `<path d="${E(o.ro)}${E(R + BAND)}" fill="#D9E2EC" fill-rule="evenodd" filter="url(#sd-gm-sh)"/>`;
-    s += `<path d="${E(R + BAND + o.g2 / 2)}" fill="none" stroke="#5D7290" stroke-opacity=".5" stroke-width="${o.g2 + 3}"/>`;           // желоб между ободками
-    s += `<path d="${E(R + BAND + o.g2 / 2)}" fill="none" stroke="#22324D" stroke-opacity=".35" stroke-width="${o.g2 * .6}" filter="url(#sd-gm-gr2)"/>`;
+  /* 13.12: второй, внешний ободок (меню сайта иконками, инструменты, доп. сведения) — отделён от основного утопленным желобом.
+     15.12: между ними — средний ободок с таблицами-подсказками (tips.js): ti…to; меню сайта ушло на самый внешний (ri…ro) — по краям экрана его верх и низ уходят за экран, круг не сплющивается */
+  const orb = (R, band) => { const g2 = Math.round(band * .16), tb = Math.round(Math.max(32, band * .46)), b2 = Math.round(Math.max(48, band * .72)), ti = R + band + g2, to = ti + tb, ri = to + g2;
+    return { g2, b2, tb, ti, to, tm: ti + tb / 2, ri, ro: ri + b2, rm: ri + b2 / 2 } };
+  function ringBand(E, r0, w, tint) {          // одна «лента» ободка: чуть выпуклая лицевая грань, свет сверху, светлая кромка внутри и тёмная снаружи
+    const n = Math.max(8, Math.round(w / 2)), ww = w / n; let s = "";
     for (let i = 0; i < n; i++) { const k = (i + .5) / n, L = Math.min(1, .80 + .15 * Math.sin(Math.PI * k) - .06 * k), m = (a, b) => Math.round(a + (b - a) * L);
-      s += `<path d="${E(o.ri + o.b2 * k)}" fill="none" stroke="rgb(${m(86, 250)},${m(104, 252)},${m(134, 255)})" stroke-width="${(w + .7).toFixed(2)}"/>` }
-    s += `<path d="${E(o.rm)}" fill="none" stroke="url(#sd-gm-lt)" stroke-width="${o.b2}"/>`;
+      s += `<path d="${E(r0 + w * k)}" fill="none" stroke="rgb(${m(tint[0], 250)},${m(tint[1], 252)},${m(tint[2], 255)})" stroke-width="${(ww + .7).toFixed(2)}"/>` }
+    s += `<path d="${E(r0 + w / 2)}" fill="none" stroke="url(#sd-gm-lt)" stroke-width="${w}"/>`;
+    s += `<path d="${E(r0 + 1)}" fill="none" stroke="#FFFFFF" stroke-opacity=".65" stroke-width="1"/><path d="${E(r0 + w - .6)}" fill="none" stroke="#6F84A0" stroke-opacity=".55" stroke-width="1.2"/>`;
+    return s;
+  }
+  function orbArt(c, d, Rx, R) {
+    const o = orb(R, BAND), dx = Rx - R, E = r => ellD(c, d, r + dx, r); let s = "";
+    s += `<path d="${E(o.ro)}${E(R + BAND)}" fill="#D9E2EC" fill-rule="evenodd" filter="url(#sd-gm-sh)"/>`;
+    [R + BAND + o.g2 / 2, o.to + o.g2 / 2].forEach(r => {          // желоба между ободками
+      s += `<path d="${E(r)}" fill="none" stroke="#5D7290" stroke-opacity=".5" stroke-width="${o.g2 + 3}"/>`;
+      s += `<path d="${E(r)}" fill="none" stroke="#22324D" stroke-opacity=".35" stroke-width="${o.g2 * .6}" filter="url(#sd-gm-gr2)"/>` });
+    s += ringBand(E, o.ti, o.tb, [92, 112, 140]);                                        // средний ободок — таблицы-подсказки
+    s += `<path d="${E(o.tm)}" fill="none" stroke="#5D7290" stroke-opacity=".08" stroke-width="${(o.tb * .5).toFixed(1)}" stroke-dasharray=".9 4.6"/>`;
+    s += ringBand(E, o.ri, o.b2, [86, 104, 134]);                                         // внешний — меню сайта
     s += `<path d="${E(o.rm)}" fill="none" stroke="#5D7290" stroke-opacity=".10" stroke-width="${(o.b2 * .46).toFixed(1)}" stroke-dasharray="1.4 6.2"/>`;      // 14.12: насечка, как на кольце фокуса
-    s += `<path d="${E(o.ri + 1)}" fill="none" stroke="#FFFFFF" stroke-opacity=".65" stroke-width="1"/><path d="${E(o.ro - .6)}" fill="none" stroke="#6F84A0" stroke-opacity=".55" stroke-width="1.2"/>`;
     return s;
   }
   function art(Rx, R, O2x, O2y, band) {

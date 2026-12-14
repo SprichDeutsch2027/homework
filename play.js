@@ -249,7 +249,11 @@
     if (K.kind === "fc") return [6, 5, 4, 3].filter((p, i, a) => i === 0 || Math.ceil(n / p) !== Math.ceil(n / a[i - 1])).map(even);
     if (K.kind === "match") { if (!mKeyOk(g, U)) return [null];
       const UL = U.filter(r_ => txt(r_[0]).trim()), nl = UL.length, evL = per => { const k = Math.ceil(nl / per), p = Math.ceil(nl / k), out = []; for (let i = 0; i < nl; i += p) out.push(UL.slice(i, i + p)); return out };
-      return [4, 3, 2, 1].filter(p => p < nl || p === 4).map(evL) }      // 13.12: в столбце не больше 4 пар — крупнее      // 13.12: круг ровный — при нужде и по одной паре
+      /* 15.12: страницы — поровну (размеры отличаются не больше чем на 1) и не меньше 2 пар на странице: по одной паре ответ виден сразу,
+         а «4, потом 1–2» ломало упражнение. Деление одно на всё упражнение (ringFit: apPi — все страницы вписываются) */
+      const evB = k => { const out = [], b = Math.floor(nl / k), x = nl % k; let i = 0; for (let j = 0; j < k; j++) { const c = b + (j < x ? 1 : 0); out.push(UL.slice(i, i + c)); i += c } return out };
+      const ks = [...new Set([4, 3, 2].map(p => Math.max(1, Math.min(Math.ceil(nl / p), Math.floor(nl / 2)))))];
+      return ks.map(evB) }
     if (K.kind === "list") return g.fx ? [even(1)] : [3, 2, 1].map(even);
     /* 13.12: единица без текста (строки для ответа, пустые поля) не начинает новый кусок — остаётся с текстом, к которому относится (иначе «пустая страница») */
     const blank = U.map(u => !txt(u).trim()), len = U.map(u => txt(u).length), byBudget = b => { const out = []; let c_ = [], s = 0; U.forEach((u, i) => { const w = K.kind === "memo" && u.tagName === "TABLE" ? Math.max(len[i], 160) : len[i];
@@ -849,10 +853,26 @@
         O[0].forEach((_, k) => { g.ck = k; ckApply(g, 0, O[0]); RG.Rx = R; for (const z of Zs) { if (z > best) continue; if (lensFit(g, 1, z)) { best = z; break } if (z === Zs[Zs.length - 1]) best = z } });
         g.fxZ = best; g.fxZk = fzK; g.ck = ckFor(O[0]); ckApply(g, 0, O[0]); g.pi = 0 }
       if (g.fx && g.fxZ) { const zf = g.fxZ; Zs.splice(0, Zs.length, ...Zs.filter(z => z <= zf)); if (!Zs.length) Zs.push(zf); rgZ = Math.min(rgZ || zf, zf); if (keepPlan && g.pi != null) rgZ = zf }
+      /* 15.12: одно деление на всё упражнение — самое крупное, при котором вписывается КАЖДАЯ страница (раньше выбирали по текущей странице:
+         «4 пары, потом по 1–2», а в видеоуроке у собеседника — другое деление и другая страница). У сопоставлений и шрифт один на все страницы */
+      const apK = W + "x" + H + "|" + vidK() + "|" + O.length + "|" + (g.ckK ? g.ckK.U.length : 0);
+      if (!g.fx && O.length > 1 && g.apK !== apK) { g.apK = apK; g.apPi = O.length - 1; g.apZ = null;
+        plans: for (let pi = 0; pi < O.length; pi++) { const P = O[pi]; if (!P) continue; let zm = Zs[0];
+          const ord = P.map((ch, k) => [k, ch.reduce((a, u) => a + txt(ukU(u)).length + (Array.isArray(u) ? txt(u[2]).length : 0), 0)]).sort((a, b) => b[1] - a[1]).map(x => x[0]);      // самые длинные страницы — первыми: неподходящее деление отсеивается сразу
+          for (const k of ord) { g.ck = k; ckApply(g, 0, P); RG.Rx = R; let ok = false;
+            for (const z of Zs) { if (z > zm) continue; if (lensFit(g, 1, z)) { zm = z; ok = true; break } }
+            if (!ok) continue plans }
+          g.apPi = pi; g.apZ = zm; break }
+        g.ck = ckFor(O[g.apPi]); ckApply(g, 0, O[g.apPi]); g.pi = null }
+      const pAll = g.fx ? 0 : Math.min(O.length - 1, g.apPi || 0);
+      if (g.ckK && g.ckK.kind === "match" && g.apZ) { const zf = g.apZ; Zs.splice(0, Zs.length, ...Zs.filter(z => z <= zf)); if (!Zs.length) Zs.push(zf) }
       if (keepPlan && g.pi != null) pick = tryOne(g.pi, rgQ, rgZ) || null;
+      /* 15.12: та же страница не влезла — сначала тот же план мельче шрифтом, и никогда не крупнее деление (иначе страница «уезжала» к другим пунктам) */
+      if (!pick && keepPlan && g.pi != null) for (const z of Zs) { if (z >= rgZ) continue; pick = tryOne(g.pi, 1, z); if (pick) break }
       /* 14.12: с самыми крупными окнами видео — только если текст остаётся крупным; иначе окна на ступень меньше */
       const zMinV = vidK() === 0 && vidC().length > 1 ? (g.fx ? 1.45 : 1.14) : 0;
-      if (!pick) search: for (let pi = pMin; pi < (zMinV ? Math.min(O.length, pMin + 2) : O.length); pi++) for (const q of Qs) for (const z of Zs) { if (z < zMinV) continue; pick = tryOne(pi, q, z); if (pick) break search }
+      const pS = Math.min(O.length - 1, Math.max(pMin, pAll, keepPlan && g.pi != null && !g.fx ? g.pi : 0));
+      if (!pick) search: for (let pi = pS; pi < (zMinV ? Math.min(O.length, pS + 2) : O.length); pi++) for (const q of Qs) for (const z of Zs) { if (z < zMinV) continue; pick = tryOne(pi, q, z); if (pick) break search }
       if (!pick && !(vidK() >= 0 && vidK() < vidC().length - 1)) { const pi = O.length - 1, q = Qs[Qs.length - 1]; for (const z of [.86, .8]) { pick = tryOne(pi, q, z); if (pick) break } }
       if (!pick && vidK() >= 0 && vidK() < vidC().length - 1) {      /* 14.12: окна видео отняли место — окна поменьше (но в круге) и вписать ещё раз */
         AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
@@ -1200,7 +1220,7 @@
         sv.setAttribute("width", R.width * k); sv.setAttribute("height", R.height * k); sv.setAttribute("viewBox", `0 0 ${R.width} ${R.height}`);
         const L = [...m.querySelectorAll(".ia-ml.ia-c")], Rr = [...m.querySelectorAll(".ia-mr.ia-c")], now = {}; let h = "";
         L.forEach(l => { const c = l.style.getPropertyValue("--ia-bd"), r = Rr.find(x => x.style.getPropertyValue("--ia-bd") === c); if (!r || !l.offsetParent || !r.offsetParent) return;
-          const cb = l.nextElementSibling && l.nextElementSibling.classList.contains("cb") ? l.nextElementSibling : l, a = cb.getBoundingClientRect(), b = r.getBoundingClientRect(), x1 = a.right - R.left + 1, y1 = a.top + a.height / 2 - R.top, x2 = b.left - R.left + 2, y2 = b.top + b.height / 2 - R.top, k = txt(l).slice(0, 20) + ">" + txt(r).slice(0, 20), dx = Math.max(24, (x2 - x1) * .5);
+          const cb = l.nextElementSibling && l.nextElementSibling.classList.contains("cb") && getComputedStyle(l.nextElementSibling).visibility !== "hidden" ? l.nextElementSibling : l /* 15.12: квадратик в круге спрятан — нитка от самого варианта */, a = cb.getBoundingClientRect(), b = r.getBoundingClientRect(), x1 = a.right - R.left + 1, y1 = a.top + a.height / 2 - R.top, x2 = b.left - R.left + 2, y2 = b.top + b.height / 2 - R.top, k = txt(l).slice(0, 20) + ">" + txt(r).slice(0, 20), dx = Math.max(24, (x2 - x1) * .5);
           now[k] = 1; h += `<path class="${seen[k] ? "" : "nw"}" d="M${x1.toFixed(1)} ${y1.toFixed(1)} C${(x1 + dx).toFixed(1)} ${y1.toFixed(1)} ${(x2 - dx).toFixed(1)} ${y2.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${c}"/>` +
             `<circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="3.6" fill="${c}"/><circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="3.6" fill="${c}"/>` });
         sv.innerHTML = h; seen = now;
@@ -1472,7 +1492,8 @@
     { if (ON && G[cur]) { mech(G[cur]); const g = G[cur], cp = +st.cp || 0, au = Number.isInteger(st.au) ? st.au : -1;
       /* сцена / список — как у собеседника (иначе один видит пункт, другой — три, и страницы «прыгают») */
       if (RG.on && g.ckK && (st.fx === 0 || st.fx === 1) && fxCan(g, g.ckK) && !!st.fx !== !!g.fx) { LSs("sd_fx", st.fx ? "1" : "0"); fxOut(); ckReset(g); g.pi = null; g.piMin = 0; ringFit(true) }
-      if (RG.on && !g.fx && cp > (g.pi || 0)) { g.piMin = cp; ringFit(true) }      // деление — по более мелкому из двух экранов
+      if (!g.fx && cp > 0) g.piMin = Math.max(g.piMin || 0, cp);      // 15.12: запоминаем всегда — и после смены страницы деление не станет крупнее, чем у собеседника
+      if (RG.on && !g.fx && cp > (g.pi || 0)) ringFit(true);      // деление — по более мелкому из двух экранов
       let k2 = au >= 0 ? ckOfUnit(g, au) : -1; if (k2 < 0 && cp === (g.pi || 0) && st.rg !== 0) k2 = ck;
       if (st.rg === 0) { k2 = -1; const ae = anchorEl(g, st.an);      // у собеседника нет круга (телефон, маленькое окно) — идём к пункту, где он сейчас
         if (ae && g.cks) k2 = g.cks.findIndex(ch => ch.some(u => (Array.isArray(u) ? u : [u]).some(x => x && x.contains && x.contains(ae)))) }
@@ -1891,6 +1912,13 @@ html.gm-ring .gm-show .reading.gm-sit{background:linear-gradient(180deg,rgba(226
 html.gm-ring .gm-show .reading.gm-sit p{font-family:inherit!important;color:inherit!important}
 html.gm-ring .gm-show .it .hint{font-family:"Lora","Georgia",serif;font-style:italic;color:#46617F;background:rgba(226,236,247,.6);border-radius:8px;padding:1px 8px}
 html.gm-ring .match .gm-mL{grid-column:1}html.gm-ring .match .gm-mC{grid-column:2}html.gm-ring .match .gm-mR{grid-column:3}
+/* 15.12: сопоставление в круге — без квадратиков посередине, без номеров и букв, без рамок у вариантов: пары соединяются нитками (буквы остаются в разметке — для ключа и печати) */
+html.gm-ring .match:is(.gm-m,.lx-mline)>:is(.cb,.cb1){visibility:hidden!important}
+html.gm-ring .match:is(.gm-m,.lx-mline)>div>.n{display:none!important}
+html.gm-ring .ex:not(.gm-puz) .match :is(.ia-ml,.ia-mr,.lx-ml,.lx-mr){border-color:transparent!important;border-style:solid!important;border-radius:12px!important;padding:3px 10px!important;margin:0!important;box-shadow:none}
+html.gm-ring .ex:not(.gm-puz) .match :is(.ia-ml,.ia-mr):hover{background:#EAF0F7}
+html.gm-ring .ex:not(.gm-puz) .match :is(.ia-ml,.ia-mr).ia-c{background:color-mix(in srgb,var(--ia-bd,#7A93B5) 14%,transparent)}
+html.gm-ring .ex:not(.gm-puz) .match :is(.ia-ml,.ia-mr).ia-sel{background:#E3ECF8;box-shadow:0 0 0 2px #4E78B0!important}
 .gm-ck-in{animation:gm-ck .45s cubic-bezier(.2,.9,.3,1) both}
 @keyframes gm-ck{from{opacity:0;transform:translateX(var(--ckd,26px))}}
 .sd-gm-fcap{display:none!important}
@@ -1917,7 +1945,7 @@ html:not(.gm-ring) .sd-gm-nav,html:not(.gm-ring) .sd-gm-ck,html:not(.gm-ring) .s
 .sd-gm-o3 svg{display:block}
 .sd-gm-rtx{font:600 13px/1 "Unbounded","Onest",system-ui,sans-serif;fill:#4A5F7A;letter-spacing:.16em;text-transform:uppercase}
 .sd-gm-rimb{position:fixed;left:0;top:0;width:0;height:0;z-index:850}
-.sd-gm-rb{position:fixed;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;border:1px solid rgba(120,142,170,.45);background:linear-gradient(#FFFFFF,#EDF1F6);color:#3D5068;
+.sd-gm-rb{position:fixed;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;border:1px solid rgba(120,142,170,.45);background:linear-gradient(#FFFFFF,#EDF1F6);color:#3D5068;
  font:600 16px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 0 #fff inset,0 3px 8px -3px rgba(20,35,60,.35)}
 .sd-gm-rb:hover:not(:disabled){transform:translate(-50%,-50%) scale(1.1)}
 .sd-gm-rb.on{background:linear-gradient(#EAF6F1,#D5EDE3);color:#1F6E5C;border-color:rgba(46,139,122,.6)}
@@ -2017,8 +2045,8 @@ html.gm-ring .page .gm-show .ia-w{min-width:3.2em}
 html.gm-ring .sd-gm-bar{display:contents!important}
 html.gm-ring .sd-gm-bar>button{position:fixed!important;transform:translate(-50%,-50%)!important;z-index:850;margin:0!important}
 html.gm-ring .sd-gm-bar>button[hidden],html.gm-ring .sd-gm-bar>.sd-gm-memob{display:none!important}
-html.gm-ring .sd-gm-bar>.sd-gm-prev{width:42px;height:42px;border-radius:50%;padding:0;background:linear-gradient(#FFFFFF,#EDF1F6);border:1px solid rgba(120,142,170,.45);color:#3D5068;box-shadow:0 3px 8px -3px rgba(20,35,60,.35)}
-html.gm-ring .sd-gm-bar>.sd-gm-skip{width:42px;height:42px;padding:0;display:grid;place-items:center;background:linear-gradient(#FFFFFF,#EDF1F6);border:1px solid rgba(120,142,170,.45);color:#3D5068;border-radius:50%;box-shadow:0 3px 8px -3px rgba(20,35,60,.35)}
+html.gm-ring .sd-gm-bar>.sd-gm-prev{width:40px;height:40px;border-radius:50%;padding:0;background:linear-gradient(#FFFFFF,#EDF1F6);border:1px solid rgba(120,142,170,.45);color:#3D5068;box-shadow:0 3px 8px -3px rgba(20,35,60,.35)}
+html.gm-ring .sd-gm-bar>.sd-gm-skip{width:40px;height:40px;padding:0;display:grid;place-items:center;background:linear-gradient(#FFFFFF,#EDF1F6);border:1px solid rgba(120,142,170,.45);color:#3D5068;border-radius:50%;box-shadow:0 3px 8px -3px rgba(20,35,60,.35)}
 .sd-gm-i,.sd-gm-okr{display:none}
 .sd-gm-i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 html.gm-ring .sd-gm-skip .sd-gm-i{display:block}

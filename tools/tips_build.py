@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""📋 Таблицы-подсказки на среднем ободке круга (15.12): самые простые таблицы немецкого и английского, A1–A2.
+Сначала — свои базовые таблицы с переводом (местоимения, артикли, глаголы-«кирпичики», предлоги…),
+потом таблицы тем Грамматики уровней A1–A2 из words/data/gram/<язык>.json (их шпаргалки, ссылка «Детальніше» — на тему).
+Кириллица в ячейках — только как {ru||uk}. Результат: words/data/tips/<язык>.json —
+[{id, lv, ic (значок 1–4 знака), t (заголовок на изучаемом языке), ru, uk, h (строка-шапка или null), rows, g (id темы Грамматики или null)}].
+Запуск: python3 tools/tips_build.py"""
+import json, os, re
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GRAM = os.path.join(ROOT, "words", "data", "gram")
+OUT = os.path.join(ROOT, "words", "data", "tips")
+
+def T(id, lv, ic, t, ru, uk, h, rows, g=None):
+    return {"id": id, "lv": lv, "ic": ic, "t": t, "ru": ru, "uk": uk, "h": h, "rows": rows, "g": g}
+
+DE_BASE = [
+    T("pron", "A1", "ich", "Personalpronomen", "Личные местоимения", "Особові займенники",
+      ["Nom.", "{перевод||переклад}", "Akk.", "Dat."],
+      [["ich", "{я||я}", "mich", "mir"], ["du", "{ты||ти}", "dich", "dir"], ["er", "{он||він}", "ihn", "ihm"], ["sie", "{она||вона}", "sie", "ihr"],
+       ["es", "{оно||воно}", "es", "ihm"], ["wir", "{мы||ми}", "uns", "uns"], ["ihr", "{вы (все вы)||ви (усі ви)}", "euch", "euch"],
+       ["sie", "{они||вони}", "sie", "ihnen"], ["Sie", "{Вы (вежливо)||Ви (ввічливо)}", "Sie", "Ihnen"]], "pronomen"),
+    T("art", "A1", "der", "Artikel: der, die, das", "Определённый артикль по падежам", "Означений артикль за відмінками",
+      ["", "m", "f", "n", "Pl."],
+      [["Nom.", "der", "die", "das", "die"], ["Akk.", "den", "die", "das", "die"], ["Dat.", "dem", "der", "dem", "den (+n)"], ["Gen.", "des (+s)", "der", "des (+s)", "der"]], "artikel"),
+    T("ein", "A1", "ein", "ein, kein, mein …", "Неопределённый артикль и kein", "Неозначений артикль і kein",
+      ["", "m", "f", "n", "Pl."],
+      [["Nom.", "ein", "eine", "ein", "keine"], ["Akk.", "einen", "eine", "ein", "keine"], ["Dat.", "einem", "einer", "einem", "keinen (+n)"],
+       ["{так же||так само}", "kein · mein · dein · sein · ihr · unser · euer", "", "", ""]], "akkusativ"),
+    T("verbs", "A1", "bin", "sein · haben · werden", "Глаголы sein, haben, werden", "Дієслова sein, haben, werden",
+      ["", "sein {(быть)||(бути)}", "haben {(иметь)||(мати)}", "werden {(становиться)||(ставати)}"],
+      [["ich", "bin", "habe", "werde"], ["du", "bist", "hast", "wirst"], ["er / sie / es", "ist", "hat", "wird"],
+       ["wir", "sind", "haben", "werden"], ["ihr", "seid", "habt", "werdet"], ["sie / Sie", "sind", "haben", "werden"],
+       ["{прошедшее||минулий}", "war", "hatte", "wurde"]], "sein"),
+    T("modal", "A1", "kann", "Modalverben", "Модальные глаголы", "Модальні дієслова",
+      ["", "können", "müssen", "wollen", "dürfen", "sollen", "möchten"],
+      [["{значит||означає}", "{могу, умею||можу, вмію}", "{должен||мушу}", "{хочу||хочу}", "{можно||можна}", "{следует||слід}", "{хотел бы||хотів би}"],
+       ["ich", "kann", "muss", "will", "darf", "soll", "möchte"], ["du", "kannst", "musst", "willst", "darfst", "sollst", "möchtest"],
+       ["er / sie / es", "kann", "muss", "will", "darf", "soll", "möchte"], ["wir", "können", "müssen", "wollen", "dürfen", "sollen", "möchten"],
+       ["ihr", "könnt", "müsst", "wollt", "dürft", "sollt", "möchtet"], ["sie / Sie", "können", "müssen", "wollen", "dürfen", "sollen", "möchten"]], "modal"),
+    T("prep", "A1", "mit", "Präpositionen: Akk. · Dat. · Wechsel", "Предлоги и падеж", "Прийменники і відмінок",
+      ["", "{предлоги||прийменники}"],
+      [["+ Akk.", "durch {через||через} · für {для||для} · gegen {против||проти} · ohne {без||без} · um {вокруг, в (время)||навколо, о (час)}"],
+       ["+ Dat.", "aus {из||з} · bei {у, при||у, біля} · mit {с||з} · nach {после, в (город)||після, до (міста)} · seit {с (времени)||з (часу)} · von {от||від} · zu {к||до}"],
+       ["wo? + Dat.\nwohin? + Akk.", "in · an · auf · über · unter · vor · hinter · neben · zwischen"],
+       ["{слитно||злито}", "im = in dem · ins = in das · am = an dem · zum = zu dem · zur = zu der · vom = von dem · beim = bei dem"]], "wechselpraep"),
+    T("tage", "A1", "Mo", "Tage · Monate · Jahreszeiten", "Дни, месяцы, времена года", "Дні, місяці, пори року",
+      ["", "{перевод||переклад}"],
+      [["Montag · Dienstag · Mittwoch", "{понедельник · вторник · среда||понеділок · вівторок · середа}"],
+       ["Donnerstag · Freitag", "{четверг · пятница||четвер · пʼятниця}"], ["Samstag · Sonntag", "{суббота · воскресенье||субота · неділя}"],
+       ["Januar · Februar · März · April", "{январь · февраль · март · апрель||січень · лютий · березень · квітень}"],
+       ["Mai · Juni · Juli · August", "{май · июнь · июль · август||травень · червень · липень · серпень}"],
+       ["September · Oktober · November · Dezember", "{сентябрь · октябрь · ноябрь · декабрь||вересень · жовтень · листопад · грудень}"],
+       ["Frühling · Sommer · Herbst · Winter", "{весна · лето · осень · зима||весна · літо · осінь · зима}"],
+       ["am Montag · im Mai · im Winter · um 8 Uhr", "{в понедельник · в мае · зимой · в 8 часов||у понеділок · у травні · взимку · о 8-й}"]], "zeit"),
+    T("uhr", "A1", "Uhr", "Die Uhrzeit", "Который час", "Котра година",
+      ["", "{как сказать||як сказати}"],
+      [["8:00", "acht Uhr"], ["8:15", "Viertel nach acht"], ["8:30", "halb neun ({половина девятого||пів на девʼяту})"],
+       ["8:45", "Viertel vor neun"], ["8:10 · 8:50", "zehn nach acht · zehn vor neun"], ["20:30", "zwanzig Uhr dreißig ({официально||офіційно})"],
+       ["?", "Wie spät ist es? · Um wie viel Uhr?"]], "zeit"),
+]
+DE_GRAM = ["fragen", "praesens", "plural", "akkusativ", "negation", "possessiv", "trennbar", "zeit", "imperativ", "vokalwechsel", "zahlen",
+           "dativ", "perfekt", "weil", "reflexiv", "wechselpraep", "war_hatte", "komparativ", "adj_ein", "konnektoren", "wortstellung", "dieser", "hin_her", "indefinit"]
+DE_IC = {"fragen": "wer?", "praesens": "-st", "plural": "-en", "akkusativ": "den", "negation": "kein", "possessiv": "mein", "trennbar": "auf|", "zeit": "um",
+         "imperativ": "!", "vokalwechsel": "ä", "zahlen": "21", "dativ": "dem", "perfekt": "ge-", "weil": "weil", "reflexiv": "sich", "wechselpraep": "in",
+         "war_hatte": "war", "komparativ": "-er", "adj_ein": "gut-", "konnektoren": "denn", "wortstellung": "V2", "dieser": "dies", "hin_her": "hin", "indefinit": "man"}
+
+EN_BASE = [
+    T("pron", "A1", "I", "Pronouns", "Местоимения", "Займенники",
+      ["{кто||хто}", "{перевод||переклад}", "{кого/кому||кого/кому}", "{чей||чий}", "{мой (без сущ.)||мій (без імен.)}"],
+      [["I", "{я||я}", "me", "my", "mine"], ["you", "{ты, вы||ти, ви}", "you", "your", "yours"], ["he", "{он||він}", "him", "his", "his"],
+       ["she", "{она||вона}", "her", "her", "hers"], ["it", "{оно (вещь)||воно (річ)}", "it", "its", "—"], ["we", "{мы||ми}", "us", "our", "ours"],
+       ["they", "{они||вони}", "them", "their", "theirs"]], "pronouns"),
+    T("verbs", "A1", "am", "be · have · do", "Глаголы be, have, do", "Дієслова be, have, do",
+      ["", "be", "have", "do"],
+      [["I", "am", "have", "do"], ["he / she / it", "is", "has", "does"], ["we / you / they", "are", "have", "do"],
+       ["{прошедшее||минуле}", "was / were", "had", "did"], ["{3-я форма||3-я форма}", "been", "had", "done"],
+       ["{не||не}", "isn't · aren't", "don't have", "don't · doesn't · didn't"]], "tobe"),
+    T("tenses", "A2", "V", "Tenses A1–A2", "Времена A1–A2", "Часи A1–A2",
+      ["", "{как строится||як будується}", "{пример||приклад}"],
+      [["Present Simple", "V / V+s", "She works every day."], ["Present Continuous", "am/is/are + V-ing", "She is working now."],
+       ["Past Simple", "V-ed / {2-я форма||2-а форма}", "She worked yesterday."], ["Present Perfect", "have/has + {3-я форма||3-я форма}", "She has already worked."],
+       ["Future (will)", "will + V", "She will work tomorrow."], ["be going to", "am/is/are going to + V", "She is going to work."]], "presentsimple"),
+    T("irr", "A2", "go", "Irregular verbs", "Неправильные глаголы", "Неправильні дієслова",
+      ["V", "Past", "V3", "{перевод||переклад}"],
+      [["be", "was / were", "been", "{быть||бути}"], ["go", "went", "gone", "{идти, ехать||йти, їхати}"], ["have", "had", "had", "{иметь||мати}"],
+       ["do", "did", "done", "{делать||робити}"], ["make", "made", "made", "{делать, создавать||робити, створювати}"], ["get", "got", "got", "{получать||отримувати}"],
+       ["see", "saw", "seen", "{видеть||бачити}"], ["come", "came", "come", "{приходить||приходити}"], ["take", "took", "taken", "{брать||брати}"],
+       ["give", "gave", "given", "{давать||давати}"], ["know", "knew", "known", "{знать||знати}"], ["think", "thought", "thought", "{думать||думати}"],
+       ["eat", "ate", "eaten", "{есть||їсти}"], ["buy", "bought", "bought", "{покупать||купувати}"], ["write", "wrote", "written", "{писать||писати}"],
+       ["say", "said", "said", "{сказать||сказати}"]], "pastirr"),
+    T("days", "A1", "Mon", "Days · months · seasons", "Дни, месяцы, времена года", "Дні, місяці, пори року",
+      ["", "{перевод||переклад}"],
+      [["Monday · Tuesday · Wednesday", "{понедельник · вторник · среда||понеділок · вівторок · середа}"],
+       ["Thursday · Friday", "{четверг · пятница||четвер · пʼятниця}"], ["Saturday · Sunday", "{суббота · воскресенье||субота · неділя}"],
+       ["January · February · March · April", "{январь · февраль · март · апрель||січень · лютий · березень · квітень}"],
+       ["May · June · July · August", "{май · июнь · июль · август||травень · червень · липень · серпень}"],
+       ["September · October · November · December", "{сентябрь · октябрь · ноябрь · декабрь||вересень · жовтень · листопад · грудень}"],
+       ["spring · summer · autumn · winter", "{весна · лето · осень · зима||весна · літо · осінь · зима}"],
+       ["on Monday · in May · in winter · at 8", "{в понедельник · в мае · зимой · в 8||у понеділок · у травні · взимку · о 8-й}"]], "time"),
+    T("wh", "A1", "who?", "Question words", "Вопросительные слова", "Питальні слова",
+      ["", "{перевод||переклад}"],
+      [["who?", "{кто?||хто?}"], ["what?", "{что?||що?}"], ["where?", "{где? куда?||де? куди?}"], ["when?", "{когда?||коли?}"], ["why?", "{почему?||чому?}"],
+       ["how?", "{как?||як?}"], ["which?", "{который?||який?}"], ["whose?", "{чей?||чий?}"], ["how much / many?", "{сколько?||скільки?}"],
+       ["how old / long / often?", "{сколько лет / как долго / как часто?||скільки років / як довго / як часто?}"]], "questions"),
+]
+EN_GRAM = ["presentsimple", "do", "articles", "plurals", "can", "thereis", "possess", "continuous", "time", "past", "compare", "future", "quant", "freq", "place",
+           "presperf", "adverbs", "make_do", "permission", "too_enough"]
+EN_IC = {"presentsimple": "-s", "do": "do?", "articles": "a/an", "plurals": "-es", "can": "can", "thereis": "there", "possess": "'s", "continuous": "-ing", "time": "at",
+         "past": "-ed", "compare": "-er", "future": "will", "quant": "some", "freq": "often", "place": "on", "presperf": "has", "adverbs": "-ly", "make_do": "make",
+         "permission": "may", "too_enough": "too"}
+
+CYR = re.compile(r"[а-яёіїєґ]", re.I)
+def check(items, lang):
+    ids = set()
+    for x in items:
+        assert x["id"] not in ids, x["id"]; ids.add(x["id"])
+        assert 1 <= len(x["ic"]) <= 5, x["ic"]
+        for row in ([x["h"]] if x["h"] else []) + x["rows"]:
+            for c in row:
+                bare = re.sub(r"\{[^{}]*\|\|[^{}]*\}", "", c)
+                assert not CYR.search(bare), f"{lang} {x['id']}: кириллица без {{ru||uk}}: {c}"
+                for m in re.finditer(r"\{([^{}]*)\|\|([^{}]*)\}", c): assert m.group(1).strip() and m.group(2).strip(), c
+
+def build(lang, base, order, icons):
+    gram = {x["id"]: x for x in json.load(open(os.path.join(GRAM, lang + ".json"), encoding="utf-8"))}
+    out = list(base)
+    for gid in order:
+        x = gram.get(gid)
+        if not x or x["lv"] not in ("A1", "A2") or not x.get("table"): print("  нет темы", lang, gid); continue
+        rows = [[str(c) for c in r] for r in x["table"]]
+        h = None
+        if rows and (rows[0][0] == "" or all(re.fullmatch(r"[A-Z][a-z]{0,3}\.|m|f|n|Pl\.|", c) for c in rows[0])): h, rows = rows[0], rows[1:]
+        out.append(T("g-" + gid, x["lv"], icons.get(gid, gid[:3]), x["t"], x["ru"], x["uk"], h, rows, gid))
+    out.sort(key=lambda x: x["lv"])          # сначала A1, потом A2 (порядок внутри уровня сохраняется)
+    check(out, lang)
+    os.makedirs(OUT, exist_ok=True)
+    with open(os.path.join(OUT, lang + ".json"), "w", encoding="utf-8") as f: json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"{lang}: {len(out)} таблиц (A1 {sum(x['lv'] == 'A1' for x in out)}, A2 {sum(x['lv'] == 'A2' for x in out)})")
+
+build("de", DE_BASE, DE_GRAM, DE_IC)
+build("en", EN_BASE, EN_GRAM, EN_IC)
