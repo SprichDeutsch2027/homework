@@ -99,13 +99,15 @@
   bar.innerHTML = `<button type="button" class="sd-gm-cmp" aria-label="${esc(T.menu)}" title="${esc(T.menu)}">${compassSvg()}<b class="sd-gm-cnt"></b></button>
     <button type="button" class="sd-gm-prev" aria-label="${esc(T.back)}" title="${esc(T.back)}">‹</button>
     ${memoG ? `<button type="button" class="sd-gm-memob" title="${esc(T.memo)}" aria-label="${esc(T.memo)}">📌</button>` : ""}
-    <button type="button" class="sd-gm-skip">${esc(T.skip)}</button>
-    <button type="button" class="sd-gm-ok"><span class="sd-gm-okt">✓ ${esc(T.done)}</span><small class="sd-gm-okn"></small><span class="sd-gm-okm">${esc(T.more)} ›</span></button>`;
+    <button type="button" class="sd-gm-skip" title="${esc(T.skip)}" aria-label="${esc(T.skip)}"><svg class="sd-gm-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 6.5 5.5 5.5-5.5 5.5M12 6.5l5.5 5.5-5.5 5.5M19.5 6v12"/></svg><span class="sd-gm-skt">${esc(T.skip)}</span></button>
+    <button type="button" class="sd-gm-ok"><svg class="sd-gm-okr" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25.5"/><circle class="fg" cx="28" cy="28" r="25.5" stroke-dasharray="0 161" transform="rotate(-90 28 28)"/></svg><svg class="sd-gm-i sd-gm-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 12.5 4.3 4.3 8.7-9.3"/></svg><svg class="sd-gm-i sd-gm-in" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg><span class="sd-gm-okt">✓ ${esc(T.done)}</span><small class="sd-gm-okn"></small><span class="sd-gm-okm">${esc(T.more)} ›</span></button>`;
   const pill = document.createElement("button"); pill.type = "button"; pill.className = "sd-gm-pill"; pill.textContent = T.game;
   bar.querySelector(".sd-gm-cmp").onclick = () => menuOpen();
   bar.querySelector(".sd-gm-prev").onclick = () => { const g = G[cur]; if (g && g.cks && g.ck > 0) return ckGo(g.ck - 1); if (cur > 0) go(cur - 1, -1) };
   bar.querySelector(".sd-gm-skip").onclick = () => { if (cur < N - 1) go(cur + 1, 1); else endScreen() };
-  bar.querySelector(".sd-gm-ok").onclick = () => { const g = G[cur]; if (g && g.cks && g.ck < g.cks.length - 1) return ckGo(g.ck + 1); doneCur() };
+  /* 14.12 (вечер): на последней странице упражнения кнопка активна всегда: всё сделано — «✓ Готово», нет — «Дальше ›» (к следующему упражнению, без отметки «сделано») */
+  bar.querySelector(".sd-gm-ok").onclick = () => { const g = G[cur]; if (g && g.cks && g.ck < g.cks.length - 1) return ckGo(g.ck + 1);
+    const p = prog(g); if (p.need && p.have < p.need && !S.done[cur]) { if (cur < N - 1) go(cur + 1, 1); else endScreen(); return } doneCur() };
   if (memoG) bar.querySelector(".sd-gm-memob").onclick = () => memoPop();
   pill.onclick = () => setMode(true);
 
@@ -517,7 +519,7 @@
       const st = P[k][0]._fxs !== undefined ? P[k][0]._fxs : fxItem(g, P[k][0]); b.className = "sd-fx-bd" + (k === g.ck ? " cur" : "") + (st ? " s-" + st : ""); b.title = `${k + 1} / ${n}` });
   }
   function fxChips(g) {                    // слова — на концентрических дугах под пунктом, от середины к краям; не заходят на кнопки ободка и друг на друга
-    const bank = FX.bank, s = fxSent(g); if (!bank || !s) return; const chips = [...bank.querySelectorAll(".ia-chip")]; if (!chips.length) return;
+    const bank = FX.bank, s = fxSent(g); if (!bank || !s) return; const chips = [...bank.querySelectorAll(".ia-chip:not(.ia-used)")]; FX.chipSig = chips.map(c => c.textContent).join("|"); if (!chips.length) return;      /* 14.12: использованные слова исчезают — места больше оставшимся */
     const { cx, cy, R } = RG, Rx = RG.Rx, kx = Math.min(Rx / R, 1.2);
     const obst = [...document.querySelectorAll(".sd-gm-bar>button,.sd-gm-rimb button,.sd-gm-nav .sd-gm-b,.smn-tabs,.smn-tab")].filter(o => o.getClientRects().length).map(o => o.getBoundingClientRect()).filter(o => o.width);
     const inE = (x, y) => ((x - cx) / (Rx - 16)) ** 2 + ((y - cy) / (R - 16)) ** 2 <= 1;
@@ -591,6 +593,7 @@
     setTimeout(fin, 1400);
   }
   document.addEventListener("keydown", e => {
+    if (e.key === "Enter" && FX.wait && Date.now() - (FX.waitAt || 0) > 250 && !(e.target.closest && e.target.closest(".gap.ia-w,input,textarea,[contenteditable],button,a"))) { e.preventDefault(); FX.wait(); return }
     if (e.key !== "Enter" || e.shiftKey || e.isComposing || !ON) return; const gap = e.target.closest && e.target.closest(".gap.ia-w"), g = G[cur]; if (!gap || !g || !g.el.contains(gap)) return;
     e.preventDefault(); e.stopPropagation();
     const next = () => { const all = [...g.el.querySelectorAll(".gap.ia-w")].filter(x => x.getClientRects().length && !x.closest(".gm-ck-off")), n = all[all.indexOf(gap) + 1]; if (n) n.focus(); else gap.blur() };
@@ -604,6 +607,10 @@
   }, true);
   document.addEventListener("input", e => { const gap = e.target.closest && e.target.closest(".gap.ia-w"); if (gap && !gap._fx && !(FX.on && FX.g && FX.g.el.contains(gap))) gap.classList.remove("fx-ok", "fx-wr") }, true);
   function fxJudge(g, gap, anim) { if (FX.on && FX.g === g) fxEval(g, anim, gap) }
+  /* 14.12 (вечер): слово использовано / освободилось — орбиты перекладываются (без «прыжков» при простом выборе слова) */
+  let fxChT = 0; new MutationObserver(() => { if (!FX.on || !FX.bank || !FX.g) return; clearTimeout(fxChT); fxChT = setTimeout(() => {
+    if (!FX.on || !FX.bank || !FX.g) return; const sig = [...FX.bank.querySelectorAll(".ia-chip:not(.ia-used)")].map(c => c.textContent).join("|"); if (sig !== FX.chipSig) fxChips(FX.g) }, 160) })
+    .observe(fxEl, { subtree: true, attributes: true, attributeFilter: ["class"], childList: true });
   const fxPulse = (el, cls, ms) => { if (!el || RM) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), ms) };
   /* состояние всех пунктов: переходы → анимация (верно — вспышка и снежинки, неверно — вздрагивает); пункт с курсором ввода ждёт выхода из поля */
   function fxEval(g, anim, gapNow) {
@@ -619,8 +626,10 @@
       fxPulse(it, "fx-win", 1300); fxSnow(it); cheer();
       if (P.every(c_ => c_[0]._fxs === "ok")) return fxAurora(g);
       if (Date.now() - FX.local > 8000 || k !== g.ck) return;
-      const k0 = g.ck; setTimeout(() => { if (G[cur] !== g || g.ck !== k0 || !FX.on) return;
-        let n = P.findIndex((c_, j) => j > k0 && c_[0]._fxs !== "ok"); if (n < 0) n = P.findIndex(c_ => c_[0]._fxs !== "ok"); if (n >= 0) { FX.local = Date.now(); ckGo(n) } }, 1050);
+      /* 14.12 (вечер): верный ответ остаётся на экране ~2,6 с (было ~1 с); Enter ещё раз — дальше сразу */
+      const k0 = g.ck, adv = () => { clearTimeout(FX.waitT); FX.wait = null; if (G[cur] !== g || g.ck !== k0 || !FX.on) return;
+        let n = P.findIndex((c_, j) => j > k0 && c_[0]._fxs !== "ok"); if (n < 0) n = P.findIndex(c_ => c_[0]._fxs !== "ok"); if (n >= 0) { FX.local = Date.now(); ckGo(n) } };
+      clearTimeout(FX.waitT); FX.wait = adv; FX.waitAt = Date.now(); FX.waitT = setTimeout(adv, 2600);
     });
     fxBeads(g);
   }
@@ -825,7 +834,7 @@
     if (g) {
       const uk = ukU; let anchor = g.cks && g.cks[g.ck] ? uk(g.cks[g.ck][0]) : null; const ck0 = g.ck || 0;
       if (!keepPlan || g.ckK === undefined) { const pU = (g.ckK || g.ckPrev || {}).U, ai = pU && anchor ? pU.findIndex(u => uk(u) === anchor) : -1;
-        g.ckK = ckSeen(g, ckUnits(g)); g.fx = fxWant(g, g.ckK); g.fxBank = !!(g.fx && fxBankOf(g)); g.ckO = ckOpts(g, g.ckK); g.ckPrev = null;
+        g.ckK = ckSeen(g, ckUnits(g)); g.fx = fxWant(g, g.ckK); g.fxBank = !!(g.fx && fxBankOf(g)); g.ckO = ckOpts(g, g.ckK); g.ckPrev = null; g.fxZ = undefined;
         /* упражнение перестроено (правка собеседника, ↺): старые узлы отцепились — то же место ищем по номеру единицы */
         if (anchor && !g.ckK.U.some(u => uk(u) === anchor)) anchor = ai >= 0 && g.ckK.U[Math.min(ai, g.ckK.U.length - 1)] ? uk(g.ckK.U[Math.min(ai, g.ckK.U.length - 1)]) : null }
       R_.classList.toggle("fx", !!g.fx);
@@ -833,6 +842,13 @@
       /* 13.12: при смене деления остаёмся на том же месте упражнения (кусок с первой единицей текущего куска) и мерим именно его — раньше мерили один кусок, а показывали первый */
       const ckFor = P => { if (!P) return 0; if (!anchor) return Math.min(ck0, P.length - 1); const k = P.findIndex(ch => ch.some(u => uk(u) === anchor)); return k >= 0 ? k : 0 };
       const tryOne = (pi, q, z) => { if (!keepPlan || pi !== g.pi) { g.ck = ckFor(O[pi]); ckApply(g, 0, O[pi]) } RG.Rx = R * q; return lensFit(g, q, z) ? { pi, q, z } : null };
+      /* 14.12 (вечер): в сцене у всех пунктов упражнения один и тот же шрифт — наибольший zoom, при котором вписывается КАЖДЫЙ пункт (раньше — свой у каждого пункта,
+         и после длинного пункта короткие оставались мелкими) */
+      const fzK = W + "x" + H + "|" + vidK() + "|" + (g.cks ? g.cks.length : 0);
+      if (g.fx && O.length === 1 && O[0] && O[0].length > 1 && (g.fxZ === undefined || g.fxZk !== fzK)) { let best = Zs[0];
+        O[0].forEach((_, k) => { g.ck = k; ckApply(g, 0, O[0]); RG.Rx = R; for (const z of Zs) { if (z > best) continue; if (lensFit(g, 1, z)) { best = z; break } if (z === Zs[Zs.length - 1]) best = z } });
+        g.fxZ = best; g.fxZk = fzK; g.ck = ckFor(O[0]); ckApply(g, 0, O[0]); g.pi = 0 }
+      if (g.fx && g.fxZ) { const zf = g.fxZ; Zs.splice(0, Zs.length, ...Zs.filter(z => z <= zf)); if (!Zs.length) Zs.push(zf); rgZ = Math.min(rgZ || zf, zf); if (keepPlan && g.pi != null) rgZ = zf }
       if (keepPlan && g.pi != null) pick = tryOne(g.pi, rgQ, rgZ) || null;
       /* 14.12: с самыми крупными окнами видео — только если текст остаётся крупным; иначе окна на ступень меньше */
       const zMinV = vidK() === 0 && vidC().length > 1 ? (g.fx ? 1.45 : 1.14) : 0;
@@ -931,9 +947,11 @@
     clearTimeout(updT); updT = setTimeout(() => {
       if (!ON) return;
       const g = G[cur], p = prog(g), full = !p.need || p.have >= p.need, ok = bar.querySelector(".sd-gm-ok");
-      const more = !!(g.cks && g.ck < g.cks.length - 1); ok.disabled = !more && !full && !S.done[cur]; ok.classList.toggle("more", more && RG.on);
+      const more = !!(g.cks && g.ck < g.cks.length - 1), nxt = !more && !full && !S.done[cur]; ok.disabled = false; ok.classList.toggle("more", (more && RG.on) || nxt); ok.classList.toggle("nx", nxt);
       ok.querySelector(".sd-gm-okt").textContent = S.done[cur] ? "✓ " + T.did : "✓ " + T.done;
       ok.querySelector(".sd-gm-okn").textContent = !full && p.need ? `${p.have}/${p.need}` : "";
+      { const ttl = (more || nxt ? T.more : S.done[cur] ? T.did : T.done) + (p.need ? ` · ${p.have}/${p.need}` : ""); ok.title = ttl; ok.setAttribute("aria-label", ttl);
+        ok.querySelector(".sd-gm-okr .fg").setAttribute("stroke-dasharray", `${(160.2 * (p.need ? Math.min(1, p.have / p.need) : 1)).toFixed(1)} 161`) }
       ok.classList.toggle("ready", full && !S.done[cur]);
       bar.querySelector(".sd-gm-prev").disabled = cur === 0 && !(g.cks && g.ck > 0); navPaint();
       const d = Object.keys(S.done).filter(k => S.done[k] && +k < N).length;
@@ -1955,7 +1973,8 @@ html.fx .page .gm-show .gm-ck-in{animation:fxWheel .62s cubic-bezier(.2,.8,.2,1)
  border:1.5px solid #B9C8DA;background:#fff;color:#22344C;border-radius:999px!important;box-shadow:0 7px 16px -9px rgba(27,42,68,.5),inset 0 1px 0 #fff;rotate:var(--fr,0deg);
  animation:fxBob 5.2s ease-in-out var(--fd,0s) infinite;transition:left .5s cubic-bezier(.3,.9,.3,1),top .5s cubic-bezier(.3,.9,.3,1),box-shadow .2s,opacity .3s,scale .2s}
 .sd-fx .sd-fx-bk .ia-chip:hover{scale:1.07;box-shadow:0 10px 20px -9px rgba(27,42,68,.6),0 0 0 3px rgba(150,175,210,.35)}
-.sd-fx .sd-fx-bk .ia-chip.ia-used{opacity:.55}
+.sd-fx .sd-fx-bk .ia-chip.ia-used{display:none!important}
+.sd-fx .sd-fx-bk .ia-chip{transition:left .4s cubic-bezier(.3,.7,.3,1),top .4s cubic-bezier(.3,.7,.3,1)}
 .sd-fx .sd-fx-bk .ia-chip.ia-sel{scale:1.12;animation-play-state:paused;box-shadow:0 0 0 3px #6D7FD8,0 12px 24px -8px rgba(80,90,200,.55)!important}
 @keyframes fxBob{0%,100%{translate:0 0}50%{translate:0 -5px}}
 .sd-fx-bd{position:absolute;pointer-events:auto;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:0;padding:0;background:#D3DCE7;box-shadow:inset 0 1px 2px rgba(0,0,0,.14);cursor:pointer;
@@ -1998,14 +2017,25 @@ html.gm-ring .sd-gm-bar{display:contents!important}
 html.gm-ring .sd-gm-bar>button{position:fixed!important;transform:translate(-50%,-50%)!important;z-index:850;margin:0!important}
 html.gm-ring .sd-gm-bar>button[hidden],html.gm-ring .sd-gm-bar>.sd-gm-memob{display:none!important}
 html.gm-ring .sd-gm-bar>.sd-gm-prev{width:42px;height:42px;border-radius:50%;padding:0;background:linear-gradient(#FFFFFF,#EDF1F6);border:1px solid rgba(120,142,170,.45);color:#3D5068;box-shadow:0 3px 8px -3px rgba(20,35,60,.35)}
-html.gm-ring .sd-gm-bar>.sd-gm-skip{background:linear-gradient(#FFFFFF,#EDF1F6);border:1px solid rgba(120,142,170,.45);color:#3D5068;border-radius:20px;padding:8px 14px;box-shadow:0 3px 8px -3px rgba(20,35,60,.35)}
+html.gm-ring .sd-gm-bar>.sd-gm-skip{width:42px;height:42px;padding:0;display:grid;place-items:center;background:linear-gradient(#FFFFFF,#EDF1F6);border:1px solid rgba(120,142,170,.45);color:#3D5068;border-radius:50%;box-shadow:0 3px 8px -3px rgba(20,35,60,.35)}
+.sd-gm-i,.sd-gm-okr{display:none}
+.sd-gm-i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html.gm-ring .sd-gm-skip .sd-gm-i{display:block}
+html.gm-ring .sd-gm-skt,html.gm-ring .sd-gm-ok .sd-gm-okt,html.gm-ring .sd-gm-ok .sd-gm-okn,html.gm-ring .sd-gm-ok .sd-gm-okm{display:none!important}
+html.gm-ring .sd-gm-bar>.sd-gm-ok{width:56px;height:56px;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center;gap:0}
+html.gm-ring .sd-gm-ok .sd-gm-okr{display:block;position:absolute;inset:-5px;width:66px;height:66px;fill:none;stroke-width:3.4;overflow:visible}
+html.gm-ring .sd-gm-ok .sd-gm-okr circle{stroke:rgba(255,255,255,.55)}
+html.gm-ring .sd-gm-ok .sd-gm-okr circle.fg{stroke:#7FD1B3;stroke-linecap:round;transition:stroke-dasharray .4s}
+html.gm-ring .sd-gm-ok .sd-gm-ic{display:block;width:26px;height:26px;stroke-width:2.6}
+html.gm-ring .sd-gm-ok.more .sd-gm-ic{display:none}
+html.gm-ring .sd-gm-ok.more .sd-gm-in{display:block;width:26px;height:26px;stroke-width:2.6}
 html.gm-ring .sd-gm-bar>.sd-gm-cmp{width:50px;height:50px;background:#fff;border-radius:50%;box-shadow:0 3px 10px -3px rgba(20,35,60,.4)}
 html.gm-ring .sd-gm-bar>.sd-gm-ok{background:linear-gradient(#3F8E78,#2D6F5D)!important;border-color:#255E4F!important;color:#fff!important;box-shadow:0 8px 18px -8px rgba(20,70,55,.7)}
 .sd-gm-okm{display:none}
 .sd-gm-cb2{margin-top:6px}.sd-gm-lnk{font:600 13px/1 "Onest",system-ui,sans-serif;color:#2F5784;text-decoration:none;border:1px solid #C9D6E5;background:#fff;border-radius:16px;padding:7px 11px;white-space:nowrap}
 .sd-gm-lnk:hover{background:#EEF3F9}
-html.gm-ring .sd-gm-ok.more .sd-gm-okm{display:inline}
-html.gm-ring .sd-gm-ok.more .sd-gm-okt,html.gm-ring .sd-gm-ok.more .sd-gm-okn{display:none}
+.sd-gm-ok.nx .sd-gm-okm{display:inline}
+.sd-gm-ok.nx .sd-gm-okt,.sd-gm-ok.nx .sd-gm-okn{display:none}
 html.gm-ring .sd-gm-ok.more{background:linear-gradient(#4C77A6,#2F5784)!important;border-color:#24476E!important}
 html.gm-ring .sitebar{position:fixed!important;top:auto!important;bottom:var(--rsb,6px)!important;left:0;right:0;padding:0 14px!important;z-index:860}
 html.gm-ring .sitebar .sb-dock{max-width:max-content}

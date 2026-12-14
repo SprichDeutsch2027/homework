@@ -22,8 +22,8 @@
     if (!/\/words\//.test(location.pathname) && (dl === "ru" || dl === "uk") && (/\/lessons\//.test(location.pathname) || !/\/((index|stats|basket|notes|archive)\.html)?$/.test(location.pathname))) return dl;   // тест ДЗ — на языке теста
     return LS("wr_ui_l") === "ru" ? "ru" : "uk" };
   const T = {
-    uk: { langC: "УКР", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", meet: "Відеоурок", basket: "Кошик", notes: "Нотатки", pad: "Блокнот", mn: "Помітки на полях", train: "Тренажер", tx: "Тексти", read: "Чтиво", arch: "Архів", goethe: "Іспити", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка", drill: "💪 Потренуватися" },
-    ru: { langC: "РУС", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", meet: "Видеоурок", basket: "Корзинка", notes: "Заметки", pad: "Блокнот", mn: "Пометки на полях", train: "Тренажёр", tx: "Тексты", read: "Чтиво", arch: "Архив", goethe: "Экзамены", gram: "Грамматика", hw: "Уроки", hide: "Скрыть", more: "Ещё подсказка", drill: "💪 Потренироваться" } };
+    uk: { langC: "УКР", langS: "Мова: українська", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", meet: "Відеоурок", basket: "Кошик", notes: "Нотатки", pad: "Блокнот", mn: "Помітки на полях", train: "Тренажер", tx: "Тексти", read: "Чтиво", arch: "Архів", goethe: "Іспити", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка", drill: "💪 Потренуватися" },
+    ru: { langC: "РУС", langS: "Язык: русский", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", meet: "Видеоурок", basket: "Корзинка", notes: "Заметки", pad: "Блокнот", mn: "Пометки на полях", train: "Тренажёр", tx: "Тексты", read: "Чтиво", arch: "Архив", goethe: "Экзамены", gram: "Грамматика", hw: "Уроки", hide: "Скрыть", more: "Ещё подсказка", drill: "💪 Потренироваться" } };
   const SEC = [["train", "words/#/"], ["arch", "archive.html"], ["goethe", "words/#/goethe"], ["hw", "index.html#hw"], ["meet", "meet.html"], ["basket", "basket.html"], ["notes", "notes.html"], ["stats", "stats.html"]];
   /* цвет раздела = цвет уровня A1…C2; значки — линии 24×24 */
   const COL = { train: "#0E9F78", tx: "#0B8FD0", read: "#B87500", arch: "#B87500", goethe: "#E8641B", gram: "#DC3F5B", hw: "#7357F6", meet: "#2F6BD8", basket: "#0F8B8D", notes: "#C2367F", stats: "#1C2238" };
@@ -41,7 +41,8 @@
     pad: '<path d="M4.5 19.5 5.6 15 15.8 4.8a2.1 2.1 0 0 1 3 3L8.6 18z"/><path d="m13.8 6.8 3 3"/><path d="M4 21.5h7"/>',
     mn: '<path d="M5 4.5h14v10.2L14.2 19.5H5z"/><path d="M14 19.4v-4.9h4.9"/><path d="M8.5 9h7M8.5 12.4h4"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.8 4-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/>',
-    stats: '<path d="M3.5 20.5h17"/><path d="M6.5 17v-5M11 17V6.5M15.5 17v-7.5M20 17v-3"/>' };
+    stats: '<path d="M3.5 20.5h17"/><path d="M6.5 17v-5M11 17V6.5M15.5 17v-7.5M20 17v-3"/>',
+    globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z"/>' };
   /* значки нарисованы мелком: фильтр #sd-cri (дрожь линии + зерно воска) из crDefs() */
   const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true"><g filter="url(#sd-cri)">${ICO[k]}</g></svg>`;
   /* 14.12: логотип — круг урока в миниатюре (ободок, бумага, синяя кнопка на ободке); то же — значок вкладки (img/app/logo-small.svg) и значки приложения (img/app/) */
@@ -164,27 +165,45 @@
      меню разделов — пилюлями по обе стороны экрана, по дуге большого круга (середина дальше от центра, края ближе); логотип — слева вверху,
      «Заметки · Доска · Войти · язык» — справа вверху. Узкий / низкий экран — меню как было. В круге урока меню раскладывает play.js (вдоль ободка). */
   function sceneSvg() {
-    let sd = 11; const r = () => (sd = sd * 16807 % 2147483647) / 2147483647;
-    const fir = (x, b, h, c1, c2, snow) => { const w = h * .42; let d = "", sn = "";
-      for (let k = 0; k < 4; k++) { const t = b - h * (.12 + k * .2), ww = w * (1 - k * .2), top = t - h * .34;
-        d += `M${(x - ww).toFixed(1)} ${t.toFixed(1)}L${x.toFixed(1)} ${top.toFixed(1)}L${(x + ww).toFixed(1)} ${t.toFixed(1)}Z`;
-        if (snow) sn += `M${(x - ww * .55).toFixed(1)} ${(t - h * .1).toFixed(1)}Q${x.toFixed(1)} ${(top + h * .04).toFixed(1)} ${(x + ww * .6).toFixed(1)} ${(t - h * .12).toFixed(1)}Q${x.toFixed(1)} ${(t - h * .03).toFixed(1)} ${(x - ww * .55).toFixed(1)} ${(t - h * .1).toFixed(1)}Z` }
-      return `<rect x="${(x - h * .03).toFixed(1)}" y="${(b - h * .14).toFixed(1)}" width="${(h * .06).toFixed(1)}" height="${(h * .14).toFixed(1)}" fill="#6B5444"/><path d="${d}" fill="${c1}" stroke="${c2}" stroke-width="1.2"/>${snow ? `<path d="${sn}" fill="#FDFEFF" opacity=".92"/>` : ""}` };
-    let far = "", mid = "", near = "";
-    for (let x = -20; x < 1640; x += 14 + r() * 16) far += fir(x, 478 + r() * 10, 38 + r() * 34, "#9DB4C2", "#8AA3B3", false);
-    for (let x = -30; x < 1640; x += 26 + r() * 30) { if (x > 560 && x < 1040 && r() < .55) continue; mid += fir(x, 540 + r() * 26, 70 + r() * 60, "#4E7C6B", "#3D6657", true) }
-    for (const [x, h] of [[40, 330], [150, 260], [-20, 220], [1560, 340], [1450, 270], [1640, 230], [300, 170], [1320, 180]]) near += fir(x, 905 + r() * 10, h, "#2F5E4E", "#244D40", true);
-    const river = `M-40 900C160 820 300 760 520 700C700 650 760 610 820 575C850 558 880 552 930 548L960 552C900 566 860 590 820 625C760 680 640 760 470 830C380 870 320 890 300 905Z`;
-    let ice = ""; for (let i = 0; i < 9; i++) { const t = .15 + i * .09, x = -40 + t * 900, y = 900 - t * 330; ice += `<path d="M${(x + 40).toFixed(0)} ${(y - 10).toFixed(0)}q${(30 + r() * 30).toFixed(0)} ${(-8 - r() * 8).toFixed(0)} ${(70 + r() * 30).toFixed(0)} ${(-20 - r() * 6).toFixed(0)}" stroke="#FFFFFF" stroke-width="${(2 + r() * 2).toFixed(1)}" opacity=".7" fill="none" stroke-linecap="round"/>` }
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><defs>
-      <linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFD6E8"/><stop offset=".55" stop-color="#E4EEF6"/><stop offset="1" stop-color="#F4F8FB"/></linearGradient>
-      <linearGradient id="i" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B9DAEB"/><stop offset="1" stop-color="#DDEFF8"/></linearGradient>
-      <filter id="c" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
-      <rect width="1600" height="900" fill="url(#k)"/><circle cx="1290" cy="170" r="150" fill="#FFF5DC" opacity=".55"/><circle cx="1290" cy="170" r="70" fill="#FFF9EC" opacity=".8"/>
-      <g filter="url(#c)"><path d="M-20 470C200 420 380 445 560 430C760 412 920 448 1120 425C1300 405 1450 440 1620 420V560H-20Z" fill="#DCE7F0"/>${far}
-      <path d="M-20 520C300 505 600 530 900 515C1200 500 1400 525 1620 512V905H-20Z" fill="#F2F7FB"/>${mid}
-      <path d="${river}" fill="url(#i)" stroke="#9EC4D8" stroke-width="2"/>${ice}
-      <path d="M-20 760C200 730 320 790 500 800C700 812 1000 760 1200 790C1380 815 1500 770 1620 780V905H-20Z" fill="#FFFFFF" opacity=".7"/>${near}</g></svg>`;
+      let sd = 7; const r = () => (sd = sd * 16807 % 2147483647) / 2147483647, f1 = v => v.toFixed(1);
+      /* 14.12 (вечер): фон — зимний лес за окном: несколько планов узких елей, туман между ними, снег; всё чуть размыто (глубина резкости), спокойные холодные тона */
+      const tree = (x, b, h, w) => { const n = 3 + Math.floor(h / 22), L = [], R = [], t = b - h;
+        for (let i = 1; i <= n; i++) { const k = i / n, yy = t + h * k * .96, ww = w / 2 * Math.pow(k, .85) * (1 + (r() - .5) * .3);
+          L.push(`${f1(x - ww)} ${f1(yy)}`, `${f1(x - ww * .45)} ${f1(yy - h * .035)}`); R.push(`${f1(x + ww * .45)} ${f1(yy - h * .035)}`, `${f1(x + ww)} ${f1(yy)}`) }
+        return `M${f1(x)} ${f1(t)}L${R.join("L")}L${f1(x + w * .06)} ${f1(b + 6)}L${f1(x - w * .06)} ${f1(b + 6)}L${L.reverse().join("L")}Z` };
+      const base = (x, y0, amp, ph) => y0 + Math.sin(x / 260 + ph) * amp + Math.sin(x / 97 + ph * 2) * amp * .35;
+      const layer = (y0, amp, ph, hMin, hMax, wMin, wMax, gMin, gMax, band, skip) => { let d = "";
+        if (band) { d += `M-60 ${f1(base(-60, y0, amp, ph) - band)}`; for (let x = -40; x <= 1660; x += 20) d += `L${x} ${f1(base(x, y0, amp, ph) - band)}`; d += `L1660 ${f1(base(1660, y0, amp, ph) + 12)}`; for (let x = 1660; x >= -60; x -= 20) d += `L${x} ${f1(base(x, y0, amp, ph) + 12)}`; d += "Z" }
+        for (let x = -60; x < 1660; x += gMin + r() * (gMax - gMin)) { if (skip && skip(x)) continue; const tall = r() < .14 ? 1.35 : 1;
+          d += tree(x, base(x, y0, amp, ph) + r() * 6, (hMin + r() * (hMax - hMin)) * tall, wMin + r() * (wMax - wMin)) }
+        return d };
+      const snow = (y0, amp, ph) => { let d = `M-60 900L-60 ${f1(base(-60, y0, amp, ph))}`; for (let x = -40; x <= 1660; x += 20) d += `L${x} ${f1(base(x, y0, amp, ph))}`; return d + "L1660 900Z" };
+      const L1 = layer(456, 8, .4, 20, 44, 12, 18, 6, 11, 10), L2 = layer(508, 12, 2.1, 34, 72, 16, 24, 9, 17, 14),
+        L3 = layer(574, 14, 4, 66, 128, 24, 36, 15, 30, 5, x => x > 600 && x < 1000 && r() < .7),
+        L4 = layer(668, 16, 1.3, 170, 290, 46, 66, 30, 58, 0, x => x > 330 && x < 1270);
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><defs>
+        <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9BBCB"/><stop offset=".38" stop-color="#CBD7E1"/><stop offset=".54" stop-color="#E6ECF1"/><stop offset="1" stop-color="#F3F6F8"/></linearGradient>
+        <radialGradient id="hz" cx="70%" cy="34%" r="34%"><stop offset="0" stop-color="#FCF7EE" stop-opacity=".8"/><stop offset="1" stop-color="#FCF7EE" stop-opacity="0"/></radialGradient>
+        <linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF2F6" stop-opacity="0"/><stop offset=".7" stop-color="#EEF2F6" stop-opacity=".85"/><stop offset="1" stop-color="#EEF2F6" stop-opacity="0"/></linearGradient>
+        <linearGradient id="sn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9EEF3"/><stop offset=".25" stop-color="#F4F7F9"/><stop offset="1" stop-color="#FBFCFD"/></linearGradient>
+        <radialGradient id="vg" cx="50%" cy="46%" r="72%"><stop offset=".6" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".5"/></radialGradient>
+        <filter id="b1" x="-2%" y="-30%" width="104%" height="160%"><feGaussianBlur stdDeviation="2.6"/></filter>
+        <filter id="b2" x="-2%" y="-30%" width="104%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
+        <filter id="b3" x="-2%" y="-30%" width="104%" height="160%"><feGaussianBlur stdDeviation="1.6"/></filter>
+        <filter id="b4" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="12"/></filter>
+        <filter id="b5" x="-4%" y="-20%" width="108%" height="140%"><feGaussianBlur stdDeviation="3.4"/></filter></defs>
+        <rect width="1600" height="900" fill="url(#sk)"/><rect width="1600" height="900" fill="url(#hz)"/>
+        <path d="${L1}" fill="#B6C4D1" filter="url(#b1)"/><rect x="-60" y="436" width="1720" height="64" fill="url(#fg)"/>
+        <path d="${snow(462, 8, .4)}" fill="url(#sn)" filter="url(#b1)"/>
+        <path d="${L2}" fill="#9DAEBE" filter="url(#b2)"/><rect x="-60" y="486" width="1720" height="76" fill="url(#fg)" opacity=".8"/>
+        <path d="${snow(515, 12, 2.1)}" fill="url(#sn)" filter="url(#b2)"/>
+        <path d="${L3}" fill="#8297AA" filter="url(#b3)"/><rect x="-60" y="540" width="1720" height="90" fill="url(#fg)" opacity=".5"/>
+        <path d="${snow(582, 14, 4)}" fill="url(#sn)" filter="url(#b3)"/>
+        <path d="${L4}" fill="#687D91" opacity=".8" filter="url(#b5)"/>
+        <path d="${snow(676, 16, 1.3)}" fill="#F7F9FB" filter="url(#b5)"/>
+        <path d="M-60 760C180 730 360 770 560 790C700 804 820 800 900 780V900H-60Z" fill="#DCE4EC" opacity=".55" filter="url(#b4)"/>
+        <path d="M760 820C980 790 1200 800 1380 770C1480 754 1560 760 1660 770V900H760Z" fill="#DCE4EC" opacity=".5" filter="url(#b4)"/>
+        <rect width="1600" height="900" fill="url(#vg)"/></svg>`;
   }
   window.sdSceneSvg = sceneSvg;
   function shellOn() {
@@ -323,7 +342,7 @@
       lpart: ["Работай на странице урока — все разделы сайта на панели с разделами, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=46"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=47"].forEach(h => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h;
     l.onload = () => { fitBar(); crBar() }; document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -335,7 +354,7 @@
     const w = where(), t = T[lang()];
     bar.innerHTML = `<div class="sb-dock"><a class="sb-brand" href="${BASE}" aria-label="Sprich Deutsch">${LOGO}<b>Sprich<br>Deutsch</b></a><div class="sb-tabs">${SEC.map(([k, href]) =>
       `<a class="sb-tab${w.sec === k ? " on" : ""}" data-k="${k}" style="--c:${COL[k]}" href="${BASE}${href}"${k === "meet" ? ' target="_top"' : ""} title="${t[k]}"${w.sec === k ? ' aria-current="page"' : ""}>${svg(k)}<span>${t[k]}</span></a>`).join("")}</div>${w.key === "lpart" && !EMBED ? `<button class="sb-mn" type="button" title="${t.mn}" aria-label="${t.mn}">${svg("mn")}</button>` : ""}${padBtn()}${accBtn()}${/^(test|lesson|lpart)$/.test(w.key) ? "" :
-      `<button class="sb-lang" type="button" title="${t.langT}" aria-label="${t.langT}">${t.langC}</button>`}</div>`;
+      `<button class="sb-lang" type="button" title="${t.langT}" aria-label="${t.langT}">${svg("globe")}<i>${t.langC}</i><b>${t.langS}</b></button>`}</div>`;
     const ab = bar.querySelector(".sb-acc"); if (ab) ab.onclick = () => accOpen();
     const mb = bar.querySelector(".sb-mn"); if (mb) mb.onclick = () => { if (window.siteMN) window.siteMN.menu(mb) };      // 📌 помітки на полях уроку (mn.js, §46)
     const pb = bar.querySelector(".sb-pad"); if (pb) { pb.onpointerdown = () => { try { padGrab = String(getSelection() || "").trim() } catch (e) { } }; pb.onclick = () => padToggle() }
@@ -1936,7 +1955,15 @@
       pk[0].classList.toggle("sd-pk-solved", on === r);
     });
   }
+  /* 14.12 (вечер): выбор [A / B] — без квадратных скобок и косой черты: варианты — сегментами одной «капсулы» (site.css .ia-seg); текст скобок остаётся в <i> (для печати и ключа) */
+  function pkSeg(root) {
+    (root || document).querySelectorAll(".ia-pick:not(.ia-seg)").forEach(w => { [...w.childNodes].forEach(n => { if (n.nodeType === 3 && /^\s*[\[\]]\s*$/.test(n.data)) { const i = document.createElement("i"); i.className = "ia-brk"; i.textContent = n.data; n.replaceWith(i) } }); w.classList.add("ia-seg") });
+  }
+  function pkSegInit() { const pg = document.querySelector(".page"); if (!pg) return; pkSeg(pg);
+    try { let t = 0; new MutationObserver(ms => { if (!ms.some(m => [...m.addedNodes].some(n => n.nodeType === 1 && (n.matches(".ia-pick") || n.querySelector && n.querySelector(".ia-pick:not(.ia-seg)"))))) return; clearTimeout(t); t = setTimeout(() => pkSeg(pg), 0) }).observe(pg, { childList: true, subtree: true }) } catch (e) { }
+    document.addEventListener("ia:ready", () => pkSeg(pg)) }
   function pkInit() {
+    pkSegInit();
     document.querySelectorAll(".page>.ex[data-lx]").forEach(ex => {
       if (!ex.querySelector(".it .ia-pick")) return; const go = () => { clearTimeout(ex._pkT); ex._pkT = setTimeout(() => pkPaint(ex), 0) };
       ex.addEventListener("click", e => { if (e.target.closest(".ia-opt")) go() });
@@ -2414,7 +2441,13 @@
     if (!RU.el) {
       const el = document.createElement("div"); el.className = "arr"; el.innerHTML = `<div class="arr-art"><div class="sd-gm-o1"></div><div class="sd-gm-o2"></div><svg class="arr-lab"></svg></div><div class="arr-in" role="list"></div><div class="arr-rim"></div><div class="arr-pop" hidden></div>`;
       document.body.appendChild(el); RU.el = el; R_.classList.add("ar-ring");
-      el.addEventListener("click", ruClick); el.querySelector(".arr-in").addEventListener("wheel", e => { if (Math.abs(e.deltaY) < 8 || Date.now() - (RU.wt || 0) < 450) return; RU.wt = Date.now(); ruPage(e.deltaY > 0 ? 1 : -1) }, { passive: true });
+      el.addEventListener("click", ruClick);
+      { const inn = el.querySelector(".arr-in"); let ht = 0;
+        inn.addEventListener("pointerdown", e => { RU.touch = e.pointerType === "touch" || e.pointerType === "pen" });
+        inn.addEventListener("pointerover", e => { if (e.pointerType !== "mouse") return; const c = e.target.closest(".arr-card"); clearTimeout(ht); if (c) ht = setTimeout(() => ruSel(+c.dataset.i), 230) });
+        inn.addEventListener("pointerout", e => { if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest(".arr-card")) clearTimeout(ht) });
+        inn.addEventListener("focusin", e => { const c = e.target.closest(".arr-card"); if (c) ruSel(+c.dataset.i) }) }
+      el.querySelector(".arr-in").addEventListener("wheel", e => { if (Math.abs(e.deltaY) < 8 || Date.now() - (RU.wt || 0) < 450) return; RU.wt = Date.now(); ruPage(e.deltaY > 0 ? 1 : -1) }, { passive: true });
       document.addEventListener("keydown", ruKey);
     }
     const el = RU.el, art = el.querySelector(".arr-art"), key = [g.W, g.H, g.Rx, g.R].join("|");
@@ -2425,33 +2458,26 @@
     lab.innerHTML = `<path id="arr-lp" d="M${x0} ${y0}A${ax.toFixed(1)} ${ay.toFixed(1)} 0 0 1 ${x1} ${y1}" fill="none"/><text class="sd-gm-rtx"><textPath href="#arr-lp" startOffset="50%" text-anchor="middle">${escH(ttl.length > 44 ? ttl.slice(0, 43) + "…" : ttl)}</textPath></text>`;
     lab.style.visibility = RU.find ? "hidden" : "";
     /* карточки */
-    const items = sp.items || [], S0 = ruSlots(g, null, sp.ch, sp.cw), per = Math.max(1, S0.per); let np = sp.lens ? lensPages(sp.lens, g) : Math.max(1, Math.ceil(items.length / per)); RU.pg = Math.max(0, Math.min(np - 1, RU.pg || 0)); RU.np = np;
-    const show = items.slice(RU.pg * per, RU.pg * per + per), S = ruSlots(g, show.length, sp.ch, sp.cw), box = el.querySelector(".arr-in");
+    const chT = Math.min(1, sp.ch || 1) * .74, items = sp.items || [], S0 = ruSlots(g, null, chT, sp.cw), per = Math.max(1, S0.per); let np = sp.lens ? lensPages(sp.lens, g) : Math.max(1, Math.ceil(items.length / per)); RU.pg = Math.max(0, Math.min(np - 1, RU.pg || 0)); RU.np = np;
+    const show = items.slice(RU.pg * per, RU.pg * per + per), S = ruSlots(g, show.length, chT, sp.cw), box = el.querySelector(".arr-in");
+    if (!(RU.sel >= RU.pg * per && RU.sel < RU.pg * per + show.length) || RU.selKey !== RU.pgKey + "|" + items.length) { RU.sel = show.length ? RU.pg * per : -1; RU.selKey = RU.pgKey + "|" + items.length }
     let h = "", j = 0;
     S.rows.forEach(r => { const n = Math.min(r.n, show.length - j); if (n <= 0) return; const w = n * S.CW + (n - 1) * S.GX, xa = g.cx - w / 2;
-      for (let q = 0; q < n; q++, j++) { const it = show[j], i = RU.pg * per + j, tag = it.links && it.links.length ? "div" : "button";
-        h += `<${tag}${tag === "button" ? ` type="button"` : ` tabindex="0"`} class="arr-card${it.cls ? " " + it.cls : ""}" role="listitem" data-i="${i}" style="left:${Math.round(xa + q * (S.CW + S.GX))}px;top:${Math.round(r.top)}px;width:${S.CW}px;height:${S.CH}px;--arz:${S.s.toFixed(3)};--ard:${(j * .035).toFixed(3)}s">` +
-          `<b${it.tl ? ` lang="${escA(it.tl)}"` : ""}>${escH(it.ttl)}</b>${it.sub ? `<small>${escH(it.sub)}</small>` : ""}${it.chip ? `<span${it.tlc ? ` lang="${escA(it.tlc)}"` : ""}>${escH(it.chip)}</span>` : ""}` +
-          (it.links && it.links.length ? `<i class="arr-lk">${it.links.map(L => `<a href="${escA(L.href)}"${L.cls ? ` class="${escA(L.cls)}"` : ""}${L.title ? ` title="${escA(L.title)}"` : ""}>${escH(L.t)}</a>`).join("")}</i>` : "") + `</${tag}>` } });
+      /* 14.12 (вечер): внутри круга — только название карточки; подзаголовок, дата, уровень, части урока, домашка, 🔗 — иконками на ободке (ruCl) для выбранной карточки */
+      for (let q = 0; q < n; q++, j++) { const it = show[j], i = RU.pg * per + j;
+        h += `<button type="button" class="arr-card${it.cls ? " " + it.cls : ""}${i === RU.sel ? " sel" : ""}" role="listitem" data-i="${i}" style="left:${Math.round(xa + q * (S.CW + S.GX))}px;top:${Math.round(r.top)}px;width:${S.CW}px;height:${S.CH}px;--arz:${S.s.toFixed(3)};--ard:${(j * .035).toFixed(3)}s">` +
+          `<b${it.tl ? ` lang="${escA(it.tl)}"` : ""}>${escH(it.ttl)}</b></button>` } });
     if (sp.lens) { h = ""; lensShowPage(sp.lens, RU.pg); lensFitApp(sp.lens, g) } else { lensOff(); if (!items.length) h = `<p class="arr-none" style="left:${g.cx - 180}px;top:${g.cy - 30}px">${escH(sp.none || t.none)}</p>`;
     }
     box.className = "arr-in" + (dir ? " arr-go" + (dir > 0 ? "n" : "p") : ""); box.innerHTML = h; RU.items = items;
     /* ободок */
+    RU.g = g; RU.sp = sp;
     const B = (sp.rim || []).slice();
     if (sp.back) B.push({ deg: -44, ico: "←", t: k.back, fn: sp.back });
     if (sp.info) B.push({ deg: 44, ico: "ℹ️", t: k.info, info: 1 });
     if (sp.search) B.push({ deg: 54, ico: "🔍", t: k.search, on: !!sp.search.q, find: 1 });
     if (np > 1) B.push({ deg: -158, ico: "‹", t: k.prev, pg: -1, dis: RU.pg === 0 }, { deg: 180, ico: `${RU.pg + 1} / ${np}`, lab: 1 }, { deg: 158, ico: "›", t: k.next, pg: 1, dis: RU.pg >= np - 1 });
-    /* ничего на ободке не налезает: по каждой стороне — от верха вниз, налезающее сдвигаем дальше по дуге (ширину подписи оцениваем по длине текста) */
-    { const rm = g.R + g.band / 2, half = b => ((b.lab || b.wide ? Math.max(36, [...String(b.ico)].length * 7 + 24) : 38) / 2 + 3) / rm * 57.2958;
-      [1, -1].forEach(sd => { const S = B.filter(b => b.deg * sd > 0 && Math.abs(b.deg) < 180 && !b.pg).sort((x, y) => Math.abs(x.deg) - Math.abs(y.deg)), F = B.filter(b => b.deg * sd > 0 && b.pg); let last = null;
-        S.forEach(b => { if (last) { const need = Math.abs(last.deg) + half(last) + half(b); if (Math.abs(b.deg) < need) b.deg = sd * need }
-          F.forEach(f => { if (Math.abs(Math.abs(b.deg) - Math.abs(f.deg)) < half(f) + half(b)) b.deg = sd * (Math.abs(f.deg) - half(f) - half(b)) });      // листание внизу — неподвижно: налезающее встаёт перед ним
-          last = b }) }) }
-    RU.rim = B;
-    el.querySelector(".arr-rim").innerHTML = B.map((b, i) => { const [x, y] = ruOn(g, b.deg); return b.lab ? `<span class="arr-rb arr-pgl${b.step !== undefined ? " arr-st " + b.step : ""}"${b.t ? ` title="${escA(b.t)}"` : ""} style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px">${escH(b.ico)}</span>`
-      : `<button type="button" class="arr-rb${b.wide ? " wide" : ""}${b.on ? " on" : ""}${b.main ? " main" : ""}" data-b="${i}"${b.pg ? ` data-pg="${b.pg}"` : ""}${b.m ? ` data-m="${escA(b.m)}"` : ""} title="${escA(b.t || "")}" aria-label="${escA(b.t || b.ico)}"${b.dis ? " disabled" : ""} style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px">${escH(b.ico)}</button>` }).join("") +
-      (RU.find && sp.search ? (() => { const [x, y] = ruOn(g, 0); return `<input type="search" class="arr-find" placeholder="${escA(sp.search.ph || t.find)}" value="${escA(sp.search.q || "")}" autocomplete="off" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${Math.round(Math.min(420, g.Rx * .9))}px">` })() : "");
+    RU.base = B; ruRimPaint();
     if (RU.find && sp.search) { const f = el.querySelector(".arr-find"); if (f && document.activeElement !== f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length) }
       f.oninput = () => { sp.search.set(f.value); RU.pg = 0; clearTimeout(RU.ft); RU.ft = setTimeout(() => ruDraw(0), 160) } }
     if (dir) { RU.rot += dir * 9; art.children[1].style.setProperty("--bzo", RU.rot * 4 + "px"); if (window.SDR && window.SDR.lens) window.SDR.lens(dir); const gl = art.querySelector(".sd-gm-gl"); if (gl) { gl.classList.remove("go"); void gl.getBoundingClientRect(); gl.classList.add("go") } }
@@ -2459,6 +2485,84 @@
     if (IN_MEET) { const was = window.sdRing; window.sdRing = { on: true, ru: 1, cx: g.cx, cy: g.cy, R: g.R, Rx: g.Rx, Ro: g.R + g.band, vin: true, vk: 1 };
       if (!was || !was.on || was.R !== g.R || was.cx !== g.cx) try { document.dispatchEvent(new CustomEvent("gm:ring", { detail: window.sdRing })) } catch (e) { } }
     if (sp.after) sp.after();
+  }
+  /* 14.12 (вечер): кнопки ободка — без слов. Слово на кнопке → значок (RIM_SVG), подпись со словами → только цифры (слова — в подсказке) или значок ⓘ */
+  function ruIco(b) {
+    if (b.svg) return b;
+    const tx = String(b.ico == null ? "" : b.ico).trim(), Lt = LRT[lang()], At = ART[lang()];
+    if (!tx) return b;
+    const allW = [Lt.all, At.all, "Усі", "Все", "Alle", "All"];
+    if (allW.includes(tx)) return Object.assign({}, b, { svg: "all", ico: "", t: b.t || tx, wide: 0 });
+    if (tx === "Starter") return Object.assign({}, b, { ico: "St", t: b.t || tx });
+    const words = tx.match(/[\p{L}]{3,}/gu) || [];
+    if (!words.length || /^(Lvl|DTZ|MSA|RSA|ЕПД)\b/.test(tx) || /^(Goethe)$/.test(tx)) return b;
+    const num = tx.match(/[\d…][\d\s.,:\/…]*/), emo = [...tx].find(c => /\p{Extended_Pictographic}/u.test(c)), tip = [b.t, tx].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).join(" · ");
+    if (b.lab) return Object.assign({}, b, num && num[0].replace(/[\s.,:]+$/, "") ? { ico: (emo ? emo + " " : "") + num[0].trim(), t: tip } : emo ? { ico: emo, t: tip, wide: 0 } : { svg: "info", ico: "", t: tip, wide: 0, lab: 0, tip: 1 });
+    return Object.assign({}, b, emo ? { ico: emo, wide: 0, t: b.t || tx } : { svg: "dot", ico: "", wide: 0, t: b.t || tx });
+  }
+  const RIM_SVG = {
+    all: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>',
+    info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/>',
+    card: '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M7.5 10h9M7.5 13.8h5.5"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/>',
+    home: '<path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.2 9.5v9.5h11.6V9.5"/><path d="m9.4 14.3 1.9 1.9 3.4-3.6"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.8 4-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/>',
+    dot: '<circle cx="12" cy="12" r="3"/>',
+    globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z"/>' };
+  window.sdRimSvg = RIM_SVG;
+  const rimSvgH = k => `<svg class="arr-ico" viewBox="0 0 24 24" aria-hidden="true">${RIM_SVG[k] || RIM_SVG.dot}</svg>`;
+  /* ссылки выбранной карточки → значки: часть урока — её номер, домашка — домик, 🔗 — цепочка, вход — человечек */
+  function ruClIco(L) {
+    const tx = String(L.t || "").trim(), n = tx.match(/\d+/);
+    if (tx === "🔗" || /копі|копир|copy/i.test(L.title || "")) return { svg: "link" };
+    if (/\bhw\b/.test(L.cls || "") || /домаш|homework|hausauf|^дз$/i.test(tx)) return { svg: "home" };
+    if (n) return { ico: n[0] };
+    if (/увій|войти|вход|login|sign/i.test(tx)) return { svg: "user" };
+    const emo = [...tx].find(c => /\p{Extended_Pictographic}/u.test(c)); return emo ? { ico: emo } : { svg: "dot" };
+  }
+  function ruCl() {                   // кластер выбранной карточки: слева внизу ободка, от −112° вниз
+    const it = RU.items && RU.items[RU.sel]; if (!it) return [];
+    const out = [], k = ARK[lang()]; let d = -112;
+    if (it.sub || it.chip) out.push({ deg: d, svg: "card", t: [it.ttl, it.sub, it.chip].filter(Boolean).join(" · "), cinfo: 1, cl: 1 });
+    (it.links || []).forEach(L => { d -= 1; const ic = ruClIco(L); out.push(Object.assign({ deg: d, t: L.title || (L.t && !/^🔗$/.test(L.t) ? it.ttl + " · " + String(L.t).replace(/^✓\s*/, "") : it.ttl), href: L.href, ok: /\bok\b/.test(L.cls || ""), nx: /\bnx\b/.test(L.cls || ""), hwk: /\bhw\b/.test(L.cls || ""), cl: 1 }, ic)) });
+    out.forEach((b, i) => b.deg = -112 - i * 1);      // раскладка — общая «не налезает» ниже
+    return out;
+  }
+  function ruSel(i, quiet) {
+    if (i === RU.sel || !RU.el) return; RU.sel = i;
+    RU.el.querySelectorAll(".arr-card").forEach(c => c.classList.toggle("sel", +c.dataset.i === i));
+    if (!quiet) ruRimPaint(true);
+  }
+  function ruRimPaint(flash) {
+    const el = RU.el, g = RU.g, sp = RU.sp; if (!el || !g || !sp) return; const t = ART[lang()];
+    const B = RU.base.concat(ruCl()).map(b => Object.assign({}, ruIco(b)));
+    /* ничего на ободке не налезает: по каждой стороне — от верха вниз, налезающее сдвигаем дальше по дуге (ширину подписи оцениваем по длине текста) */
+    { const rm = g.R + g.band / 2, half = b => ((b.lab || b.wide ? Math.max(36, [...String(b.ico)].length * 7 + 24) : 38) / 2 + 3) / rm * 57.2958;
+      [1, -1].forEach(sd => { const S = B.filter(b => !b.cl && b.deg * sd > 0 && Math.abs(b.deg) < 180 && !b.pg).sort((x, y) => Math.abs(x.deg) - Math.abs(y.deg)), F = B.filter(b => b.deg * sd > 0 && b.pg); let last = null;
+        S.forEach(b => { if (last) { const need = Math.abs(last.deg) + half(last) + half(b); if (Math.abs(b.deg) < need) b.deg = sd * need }
+          F.forEach(f => { if (Math.abs(Math.abs(b.deg) - Math.abs(f.deg)) < half(f) + half(b)) b.deg = sd * (Math.abs(f.deg) - half(f) - half(b)) });      // листание внизу — неподвижно: налезающее встаёт перед ним
+          last = b }) });
+      /* 14.12 (вечер): подробности выбранной карточки — одним рядом в свободном месте слева внизу (между кнопками стороны и листанием); не влезли — остаток справа внизу */
+      const C = B.filter(b => b.cl);
+      if (C.length) { const room = sd => { const S = B.filter(b => !b.cl && b.deg * sd > 0 && Math.abs(b.deg) < 175 && !b.pg && !(b.lab && Math.abs(b.deg) >= 175)), P = B.filter(b => b.deg * sd > 0 && b.pg);
+          const a = Math.max(sd < 0 ? 104 : 96, ...S.map(b => Math.abs(b.deg) + half(b))), z = P.length ? Math.min(...P.map(f => Math.abs(f.deg) - half(f))) : 168; return [a, z] };
+        const cs = 56 / rm * 57.2958, put = (L, sd, a0) => L.forEach((b, i) => { b.deg = sd * (a0 + cs * (i + .5)) });      // шаг 56 px: по диагонали значки не налезают и рамками
+        const [a1, z1] = room(-1), need = L => L.length * cs; let k = C.length;
+        while (k > 0 && need(C.slice(0, k)) > z1 - a1 + .5) k--;
+        const A = C.slice(0, k), Rr = C.slice(k); put(A, -1, Math.max(a1, Math.min(112 - cs / 2, z1 - need(A))));
+        if (Rr.length) { const [a2, z2] = room(1); put(Rr, 1, Math.max(a2, z2 - need(Rr))) } } }
+    RU.rim = B;
+    const fe = el.querySelector(".arr-find"), fq = fe && document.activeElement === fe;
+    const cl = B.filter(b => b.cl), clArc = cl.length ? (() => { const a0 = Math.max(...cl.map(b => b.deg)) + 3.2, a1 = Math.min(...cl.map(b => b.deg)) - 3.2, rr = g.R + g.band * .5, P = a => [g.cx + Math.sin(a / 57.2958) * (g.Rx + g.band * .5), g.cy - Math.cos(a / 57.2958) * rr];
+      const [x0, y0] = P(a0), [x1, y1] = P(a1); return `<svg class="arr-clarc${flash ? " go" : ""}" width="${g.W}" height="${g.H}" aria-hidden="true"><path d="M${x0.toFixed(1)} ${y0.toFixed(1)}A${(g.Rx + g.band * .5).toFixed(1)} ${rr.toFixed(1)} 0 0 0 ${x1.toFixed(1)} ${y1.toFixed(1)}"/></svg>` })() : "";
+    el.querySelector(".arr-rim").innerHTML = clArc + B.map((b, i) => { const [x, y] = ruOn(g, b.deg), st = `left:${x.toFixed(0)}px;top:${y.toFixed(0)}px`, inner = b.svg ? rimSvgH(b.svg) : escH(b.ico);
+      if (b.lab) return `<span class="arr-rb arr-pgl${b.step !== undefined ? " arr-st " + b.step : ""}${b.t ? " arr-tip" : ""}"${b.t ? ` title="${escA(b.t)}"` : ""} style="${st}">${inner}</span>`;
+      const cls = `arr-rb${b.wide ? " wide" : ""}${b.on ? " on" : ""}${b.main ? " main" : ""}${b.svg ? " ico" : ""}${b.cl ? " arr-cl" + (flash ? " go" : "") : ""}${b.ok ? " ok" : ""}${b.nx ? " nx" : ""}${b.hwk ? " hwk" : ""}`;
+      if (b.href) return `<a class="${cls}" href="${escA(b.href)}" data-b="${i}" title="${escA(b.t || "")}" aria-label="${escA(b.t || b.ico || "")}" style="${st};--cld:${(cl.indexOf(b) * .05).toFixed(2)}s">${inner}</a>`;
+      return `<button type="button" class="${cls}" data-b="${i}"${b.pg ? ` data-pg="${b.pg}"` : ""}${b.m ? ` data-m="${escA(b.m)}"` : ""} title="${escA(b.t || "")}" aria-label="${escA(b.t || b.ico || "")}"${b.dis ? " disabled" : ""} style="${st}${b.cl ? `;--cld:${(cl.indexOf(b) * .05).toFixed(2)}s` : ""}">${inner}</button>` }).join("") +
+      (RU.find && sp.search ? (() => { const [x, y] = ruOn(g, 0); return `<input type="search" class="arr-find" placeholder="${escA(sp.search.ph || t.find)}" value="${escA(sp.search.q || "")}" autocomplete="off" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${Math.round(Math.min(420, g.Rx * .9))}px">` })() : "");
+    if (fq) { const f = el.querySelector(".arr-find"); if (f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); f.oninput = () => { sp.search.set(f.value); RU.pg = 0; clearTimeout(RU.ft); RU.ft = setTimeout(() => ruDraw(0), 160) } } }
+    const pop = el.querySelector(".arr-pop"); if (pop && !pop.hidden && pop._cl) pop.hidden = true;
   }
   function ruPage(d) { if (!RU.el) return; const np = Math.max(1, RU.np || 1), p = Math.max(0, Math.min(np - 1, RU.pg + d)); if (p === RU.pg) return; RU.pg = p; ruDraw(d) }
   function ruKey(e) { if (!RU.el) return; const sp = RU.spec && RU.spec();
@@ -2469,8 +2573,14 @@
     if (e.target.closest(".arr-pop")) { if (e.target.closest(".arr-popx")) pop.hidden = true; return }
     if (e.target.closest(".arr-lk a")) return;                         // ссылка внутри карточки (часть урока, домашка) — сама
     const c = e.target.closest(".arr-card");
-    if (c) { const it = RU.items[+c.dataset.i]; if (!it) return; pop.hidden = true; if (it.act) return it.act(); if (it.href) location.href = it.href; return }
+    if (c) { const i = +c.dataset.i, it = RU.items[i]; if (!it) return; pop.hidden = true;
+      if (RU.touch && i !== RU.sel && (it.links || []).length) { RU.touch = false; ruSel(i); return }      // сенсорный экран: первое касание — подробности на ободке, второе — открыть
+      RU.touch = false; if (it.act) return it.act(); if (it.href) location.href = it.href; return }
     const b = e.target.closest(".arr-rb"); if (!b || b.disabled) return; const o = RU.rim[+b.dataset.b]; if (!o) return; const sp = RU.spec();
+    if (o.href) { if (/^#px/.test(o.href)) { e.preventDefault(); const el_ = LR.px[+o.href.slice(3)]; if (el_) el_.click() } return }
+    if (o.cinfo || o.tip) { if (!pop.hidden && pop._b === o.t) { pop.hidden = true; pop._b = ""; return } const it = RU.items[RU.sel] || {};
+      pop.innerHTML = `<button type="button" class="arr-popx" aria-label="✕">✕</button>` + (o.cinfo ? `<p><b${it.tl ? ` lang="${escA(it.tl)}"` : ""}>${escH(it.ttl || "")}</b></p>${it.sub ? `<p>${escH(it.sub)}</p>` : ""}${it.chip ? `<p class="arr-popc"${it.tlc ? ` lang="${escA(it.tlc)}"` : ""}>${escH(it.chip)}</p>` : ""}` : `<p>${escH(o.t || "")}</p>`);
+      pop.hidden = false; pop._cl = !!o.cinfo; pop._b = o.t; const r = b.getBoundingClientRect(); pop.style.left = Math.max(10, Math.min(innerWidth - 330, r.left < innerWidth / 2 ? r.right + 12 : r.left - 322)) + "px"; pop.style.top = Math.max(10, Math.min(innerHeight - 160, r.top - 10)) + "px"; return }
     if (o.info) { if (!pop.hidden) { pop.hidden = true; return } pop.innerHTML = `<button type="button" class="arr-popx" aria-label="✕">✕</button>${sp.info}`; pop.hidden = false;
       const r = b.getBoundingClientRect(); pop.style.left = Math.min(innerWidth - 330, r.right + 12) + "px"; pop.style.top = Math.max(10, r.top - 10) + "px"; return }
     pop.hidden = true;
@@ -3266,7 +3376,7 @@
   if (IN_MEET) { }                                                      // во время видеоурока — без реакций героя и сцены над уроками
   else if (/^(test|lpart)$/.test(where().key)) setTimeout(testReact, 1500);   // сохранённые ответы при загрузке — не реакция
   else hwStage();
-  bkInit(); lkid(); arInit().catch(() => { }); lrInit(); mkInit().catch(() => { }); lxInit().catch(() => { }).then(() => { lpTrack(); lkStickers() }).catch(() => { }); xLock().catch(() => { }); lpNag(); refresh(); xmas(); hats(); figInit(); hwSync(); padInit(); ptsInit(); accSync().catch(() => { });
+  bkInit(); lkid(); arInit().catch(() => { }); lrInit(); try { pkSegInit() } catch (e) { } mkInit().catch(() => { }); lxInit().catch(() => { }).then(() => { lpTrack(); lkStickers() }).catch(() => { }); xLock().catch(() => { }); lpNag(); refresh(); xmas(); hats(); figInit(); hwSync(); padInit(); ptsInit(); accSync().catch(() => { });
   /* 📌 помітки на полях уроку і їх синхронізація викладач ↔ учень — окремий файл, лише на частинах уроку (HANDOFF §46) */
   /* ---- 📲 Приложение (PWA, 07.12; HANDOFF §64) ----
      Манифест и значки: на главных страницах они стоят в <head>, а на уроках и тестах ДЗ (их делают навыки) — добавляются отсюда.
@@ -3468,7 +3578,7 @@
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     const reg = () => navigator.serviceWorker.register(BASE + "sw.js", { scope: BASE }).catch(() => { });
     document.readyState === "complete" ? setTimeout(reg, 1500) : addEventListener("load", () => setTimeout(reg, 1500), { once: true }) }
-  if (where().key === "lpart" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mn.js?v=18"; s.defer = true; document.body.appendChild(s) }
+  if (where().key === "lpart" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mn.js?v=19"; s.defer = true; document.body.appendChild(s) }
   /* самопроверка ЕПД (.sc-bar, 13.12): после «Проверить» кнопка становится «Скрыть ответы» — повторное нажатие прячет ключ (раньше ответы раскрывались и не закрывались) */
   document.addEventListener("click", e => {
     const c = e.target.closest && e.target.closest(".sc-chk"); if (!c || c.disabled) return; const bar = c.closest(".sc-bar"), k = bar && bar.querySelector(".sc-key");
@@ -3483,5 +3593,5 @@
   if (where().key === "test" && !EMBED && document.querySelector(".page>.chap") && document.querySelector(".page>.ex") && !window.__gm) gmLoad();
   /* ⭕ круг: ring.js (рисунок ободка, общий) — раньше play.js; порядок держим async=false */
   function gmLoad() { if (window.__gmLoaded) return; window.__gmLoaded = 1;
-    ["ring.js?v=3", "play.js?v=26"].forEach(f => { const s = document.createElement("script"); s.src = BASE + f; s.async = false; document.body.appendChild(s) }) }
+    ["ring.js?v=3", "play.js?v=27"].forEach(f => { const s = document.createElement("script"); s.src = BASE + f; s.async = false; document.body.appendChild(s) }) }
 })();

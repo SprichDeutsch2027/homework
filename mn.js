@@ -382,7 +382,12 @@
   const HWW = () => Math.max(240, Math.min(440, R.clientWidth - 24));                 // 14.12: ✍ перевірка ДЗ
   const BD = { ed: null, el: null, ta: null, drag: null, lT: 0, gh: new Map(), col: Math.max(0, Math.min(MARK.length - 1, +LS("sd_mn_bdc") || 0)) };
   const bdL = document.createElement("div"); bdL.className = "smn-layer smn-bdl";
-  bdL.innerHTML = `<button type="button" class="smn-bdt"><span class="smn-bdtw" aria-hidden="true"></span><span class="smn-bdtl"></span></button><div class="smn-wbs"></div>`;
+  /* 14.12 (вечер): в круге язычки — круглыми значками на ободке (без слов, подпись — в подсказке): svg .smn-bdi видно только в круге (mn.css) */
+  const BDI = { b: '<rect x="3.5" y="4.5" width="17" height="11.5" rx="1.8"/><path d="M12 16v3.5M8.5 20h7M7 8.5h6M7 11.8h4"/>',
+    ai: '<path d="M10 3.5l1.6 4.6 4.6 1.6-4.6 1.6L10 16l-1.6-4.7-4.6-1.6 4.6-1.6z"/><path d="M17.5 13.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',
+    hw: '<path d="M4.5 19.5l1-4L15.8 5.2a2 2 0 0 1 2.9 2.9L8.5 18.4z"/><path d="M13.8 7.2l2.9 2.9"/><path d="M13.5 19.5l2 2 4-4.3"/>' };
+  const bdi = k => `<svg class="smn-bdi" viewBox="0 0 24 24" aria-hidden="true">${BDI[k]}</svg>`;
+  bdL.innerHTML = `<button type="button" class="smn-bdt">${bdi("b")}<span class="smn-bdtw" aria-hidden="true"></span><span class="smn-bdtl"></span></button><div class="smn-wbs"></div>`;
   const bTab = bdL.querySelector(".smn-bdt"), bWrap = bdL.querySelector(".smn-wbs");
   const EXS = () => { const l = TOP().filter(e => e.classList.contains("ex")); return l.length ? l : TOP().filter(e => e.offsetHeight > 80) };
   function curEx() {                                       // вправа посередині екрана (або найближча до середини)
@@ -638,7 +643,7 @@
   /* 05.12: спершу швидкі «lite»-моделі (переклад і 2 приклади їм під силу, відповідь у кілька разів швидша), потім звичайні Flash; робоча — sd_ai_m2 */
   const AIM = ["gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite", "gemini-flash-latest", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-2.5-flash"];
   const AIC = jp(LS("sd_ai_cache"), {});
-  const aTab = document.createElement("button"); aTab.type = "button"; aTab.className = "smn-bdt smn-ait"; aTab.innerHTML = `<span class="smn-aiz" aria-hidden="true">✨</span><span class="smn-bdtl">AI</span>`;
+  const aTab = document.createElement("button"); aTab.type = "button"; aTab.className = "smn-bdt smn-ait"; aTab.innerHTML = `${bdi("ai")}<span class="smn-aiz" aria-hidden="true">✨</span><span class="smn-bdtl">AI</span>`;
   bdL.insertBefore(aTab, bWrap);
   const L1 = () => { const m = META && META.lang, h = (document.documentElement.lang || "").slice(0, 2); return m === "uk" || m === "ru" ? m : h === "uk" || h === "ru" ? h : L() };
   const LNG = { de: "German", en: "English", uk: "Ukrainian", ru: "Russian" };
@@ -796,7 +801,7 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
      ✓ — зберегти на сторінці: запис w:3, hw {s — текст, m — [[від, до, «правильно»], …]}; t — те саме простим текстом «[помилка → правильно]» (файл, Нотатки, старий mn.js).
      Як усі дошки — тягнеться за верхню планку куди завгодно і лежить там, де поклали (rp). */
   const HWMAX = 6000;
-  const hTab = document.createElement("button"); hTab.type = "button"; hTab.className = "smn-bdt smn-hwtab"; hTab.innerHTML = `<span class="smn-hwz" aria-hidden="true">✍</span><span class="smn-bdtl">ДЗ</span>`;
+  const hTab = document.createElement("button"); hTab.type = "button"; hTab.className = "smn-bdt smn-hwtab"; hTab.innerHTML = `${bdi("hw")}<span class="smn-hwz" aria-hidden="true">✍</span><span class="smn-bdtl">ДЗ</span>`;
   bdL.insertBefore(hTab, bWrap);
   function hwClean(o) {
     if (!o || typeof o !== "object" || typeof o.s !== "string") return null; const s = o.s.slice(0, HWMAX); if (!s.trim()) return null;
@@ -1475,7 +1480,7 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
     saveProfile: async lessons => { if (!NICK() || !window.siteNotes) return false; (lessons && lessons.length ? lessons : [LESSON]).forEach(les => lessonPages(les).forEach(p => mirP.add(p)));
       clearTimeout(mirT); return await doMirror() }, net: () => ({ mode: NET.mode, st: NET.st, links: [...NET.links.values()].filter(l => l.ok).map(l => l.who || l.skey || l.id) })
   };
-  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=7"; document.head.appendChild(css);
+  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=8"; document.head.appendChild(css);
   document.body.appendChild(layer); document.body.appendChild(plus); document.body.appendChild(bdL);
   css.onload = () => render();
   const ro = window.ResizeObserver ? new ResizeObserver(relayout) : null; if (ro && PG()) ro.observe(PG());

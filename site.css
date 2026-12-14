@@ -923,3 +923,51 @@ html.ru-lens .ru-lens-el>*:not(.ru-mv){margin-left:auto!important;margin-right:a
 html.ru-lens .ru-lens-el h2,html.ru-lens .ru-lens-el h3,html.ru-lens .ru-lens-el>p{text-align:center}
 html.ru-lens .ru-lens-el .row{justify-content:center}
 html.ru-lens .ru-lp-off,html.ru-lens .ru-lp-hid{display:none!important}
+/* 14.12 (вечер): в круге — только название карточки; подробности выбранной карточки — значками на ободке слева внизу (site.js ruCl); на ободке — значки, не слова */
+.arr-card{align-items:center;justify-content:center!important;text-align:center;padding:8px 16px!important}
+.arr-card b{font-size:1.06em}
+.arr-card.sel{border-color:#6F8FB8;box-shadow:0 0 0 3px rgba(111,143,184,.22),0 1px 0 #fff inset,0 8px 18px -10px rgba(20,40,70,.5)}
+.arr-card.arr-ok::after{content:"";position:absolute;right:9px;top:9px;width:7px;height:7px;border-radius:50%;background:#3FA37E;box-shadow:0 0 0 2px #E3F6EE}
+.arr-rb.ico{width:38px;min-width:38px;height:38px;border-radius:50%}
+.arr-rb .arr-ico{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.arr-pgl .arr-ico{width:15px;height:15px}
+a.arr-rb{text-decoration:none;box-sizing:border-box}
+.arr-rb.arr-cl{min-width:38px;height:38px;border-radius:50%;font:650 14px/1 "Onest",system-ui,sans-serif;color:#2C4566}
+.arr-rb.arr-cl.ok{background:radial-gradient(circle at 50% 35%,#F2FBF6,#D5F0E3);color:#0B7A5C;border-color:#9ED9BF}
+.arr-rb.arr-cl.ok::after{content:"";position:absolute;right:-1px;top:-1px;width:12px;height:12px;border-radius:50%;background:#2E9E73 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M3 6.2l2 2 4-4.3' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/12px no-repeat}
+.arr-rb.arr-cl.nx{background:radial-gradient(circle at 50% 35%,#5577A3,#2F4766);color:#fff;border-color:#2C4566}
+.arr-rb.arr-cl.hwk{background:radial-gradient(circle at 50% 35%,#7C66EA,#5B41D9);color:#fff;border-color:#5B41D9}
+.arr-rb.arr-cl.go{animation:arClIn .38s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:var(--cld,0s)}
+@keyframes arClIn{from{opacity:0;transform:translate(-50%,-50%) scale(.6)}}
+.arr-clarc{position:fixed;left:0;top:0;pointer-events:none;overflow:visible}
+.arr-clarc path{fill:none;stroke:#7E9CC2;stroke-width:44;stroke-linecap:round;opacity:.16}
+.arr-clarc.go path{animation:arClA .5s ease-out}
+@keyframes arClA{from{opacity:.42}}
+.arr-pop .arr-popc{color:#2E6E8E;font-size:13px;margin-top:4px}
+.arr-pop p+p{margin-top:4px}
+@media (prefers-reduced-motion:reduce){.arr-rb.arr-cl.go,.arr-clarc.go path{animation:none}}
+.sb-lang>svg,.sb-lang>b{display:none}.sb-lang>i{font-style:normal}
+html.sd-orb .sitebar .sb-lang[data-gs^="o"]>svg{display:block}
+html.sd-orb .sitebar .sb-lang[data-gs^="o"]>i{display:none}
+html.sd-orb .sitebar .sb-lang[data-gs^="o"]>b{position:absolute!important;display:block!important;top:50%;transform:translateY(-50%);white-space:nowrap;padding:5px 11px;border-radius:999px;
+ background:rgba(255,255,255,.96);border:1px solid #D5DEE9;color:#22344C;font:600 13px/1.2 "Onest",system-ui,sans-serif;box-shadow:0 6px 16px -8px rgba(20,40,70,.5);opacity:0;pointer-events:none;transition:opacity .15s;left:calc(100% + 10px)}
+html.sd-orb .sitebar [data-gs="ol"].sb-lang>b{left:auto;right:calc(100% + 10px)}
+html.sd-orb .sitebar .sb-lang[data-gs^="o"]:hover>b,html.sd-orb .sitebar .sb-lang[data-gs^="o"]:focus-visible>b{opacity:1}
+html.sd-orb .sitebar .sb-lang[data-gs^="o"] svg{stroke:#3D5068;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* 14.12 (вечер): выбор [A / B] — капсула-переключатель без скобок и косой черты (site.js pkSeg) */
+.page .ia-pick.ia-seg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px;padding:2px;margin:0 2px;border-radius:999px;vertical-align:middle;line-height:1.3;
+ background:linear-gradient(#EDF1F6,#E2E8F0);border:1px solid #CBD5E2;box-shadow:inset 0 1px 2px rgba(20,40,70,.12)}
+.page .ia-pick.ia-seg>i{display:none!important}
+.page .ia-pick.ia-seg .ia-opt{margin:0!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#2C4566!important;padding:.12em .8em!important;
+ font-weight:550;line-height:1.35;box-shadow:none!important;transition:background .18s,color .18s,box-shadow .18s,transform .18s,opacity .18s}
+.page .ia-pick.ia-seg .ia-opt:hover{background:rgba(255,255,255,.75)!important}
+.page .ia-pick.ia-seg .ia-opt+.ia-opt,.page .ia-pick.ia-seg .ia-opt+i+.ia-opt{box-shadow:inset 1px 0 0 rgba(120,142,170,.28)!important}
+.page .ia-pick.ia-seg .ia-opt.on{background:linear-gradient(#FFFFFF,#F2F6FB)!important;color:#1C2A40!important;font-weight:650;box-shadow:0 1px 3px rgba(20,40,70,.28),0 0 0 1px #9FB4D6!important}
+.page .ia-pick.ia-seg.ia-done .ia-opt:not(.on){opacity:.5}
+.page .ex p.sd-pk-bad .ia-pick.ia-seg .ia-opt.on{background:linear-gradient(#FFF4F4,#FFE1E1)!important;color:#A12828!important;box-shadow:0 1px 3px rgba(150,30,30,.25),0 0 0 1px #E28A8A!important}
+.page .ex .ia-pick.ia-seg.sd-pk-solved{background:none;border-color:transparent;box-shadow:none;padding:0}
+.page .ex .ia-pick.ia-seg.sd-pk-solved .ia-opt.on{background:linear-gradient(#EAF8EF,#CFEFDA)!important;color:#0B6B47!important;box-shadow:0 0 0 1px #7FCB95!important}
+@media print{.page .ia-pick.ia-seg{display:inline;background:none;border:0;box-shadow:none;padding:0}.page .ia-pick.ia-seg>i{display:inline!important}.page .ia-pick.ia-seg .ia-opt{padding:0 2px!important;box-shadow:none!important}}
+/* 14.12 (вечер): фон-пейзаж «за окном» — без ёлочки с игрушками в углу */
+html.sd-shell .sx-fir,html.gm-ring .sx-fir{display:none!important}
+.arr-pgl.arr-tip{pointer-events:auto;cursor:help}

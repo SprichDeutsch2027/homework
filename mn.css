@@ -244,3 +244,12 @@ html.sd-mn-pick .page :is(p,li,tr,.ex,.sec,.chap):hover{outline:2px dashed #7357
 
 /* 14.12: дошка, на якій пишуть, і та, яку тягнуть, — над меню сайту на кольці (860), під шапкою (900) */
 .smn-wbe{z-index:895}.smn-wb.drag{z-index:896}
+/* 14.12 (вечер): в круге «Доска», «AI», «ДЗ» — круглыми значками на ободке, без слов (подпись — в подсказке title) */
+.smn-bdi{display:none}
+html.gm-ring .smn-bdt{width:40px;height:40px;padding:0;gap:0;justify-content:center;border-radius:50%!important;border:1px solid rgba(120,142,170,.5);
+ background:radial-gradient(circle at 50% 35%,#FFFFFF,#E7EDF4);box-shadow:0 1px 0 #fff inset,0 4px 10px -4px rgba(20,35,60,.45);color:#3D5068}
+html.gm-ring .smn-bdt:hover{transform:scale(1.08);border-color:#7E9CC2;color:#2C4566;box-shadow:0 1px 0 #fff inset,0 0 0 4px rgba(150,180,215,.35),0 6px 14px -4px rgba(20,35,60,.5)}
+html.gm-ring .smn-bdt .smn-bdtl,html.gm-ring .smn-bdt .smn-bdtw,html.gm-ring .smn-bdt .smn-aiz,html.gm-ring .smn-bdt .smn-hwz{display:none}
+html.gm-ring .smn-bdt .smn-bdi{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html.gm-ring .smn-ait .smn-bdi{color:#7357F6}
+html.gm-ring .smn-hwtab.has::after{right:2px;top:2px}
