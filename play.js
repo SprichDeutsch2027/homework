@@ -1916,6 +1916,7 @@ html.gm-ring .match .gm-mL{grid-column:1}html.gm-ring .match .gm-mC{grid-column:
 html.gm-ring .match:is(.gm-m,.lx-mline)>:is(.cb,.cb1){visibility:hidden!important}
 html.gm-ring .match:is(.gm-m,.lx-mline)>div>.n{display:none!important}
 html.gm-ring .ex:not(.gm-puz) .match :is(.ia-ml,.ia-mr,.lx-ml,.lx-mr){border-color:transparent!important;border-style:solid!important;border-radius:12px!important;padding:3px 10px!important;margin:0!important;box-shadow:none}
+html.gm-ring .ex:not(.gm-puz) .match>:is(.ia-ml,.ia-mr){align-self:center}
 html.gm-ring .ex:not(.gm-puz) .match :is(.ia-ml,.ia-mr):hover{background:#EAF0F7}
 html.gm-ring .ex:not(.gm-puz) .match :is(.ia-ml,.ia-mr).ia-c{background:color-mix(in srgb,var(--ia-bd,#7A93B5) 14%,transparent)}
 html.gm-ring .ex:not(.gm-puz) .match :is(.ia-ml,.ia-mr).ia-sel{background:#E3ECF8;box-shadow:0 0 0 2px #4E78B0!important}
