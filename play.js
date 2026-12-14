@@ -46,9 +46,11 @@
   if (window.sdGmForce) ON = true;      // 📦 подборка Архива — всегда кругом (на маленьком экране круг сам уступит карточке)
   else if (/[?&]play=1\b/.test(location.search)) { ON = true; LSs("sd_gm", "1") }
   else if (/[?&]play=0\b/.test(location.search)) { ON = false; LSs("sd_gm", "0") }
-  else ON = LSg("sd_gm") === "1" || (LSg("sd_gm") !== "0" && (() => { try { return window.parent !== window && /\/meet\.html$/.test(window.parent.location.pathname) } catch (e) { return false } })());   // 12.12: в видеоуроке — сразу круг
+  else ON = LSg("sd_gm") !== "0";      // 14.12: всё — в круге (и части уроков, и тест ДЗ); «📄 Лист» в меню запоминается (sd_gm = 0)
 
   /* ---------- карточки: упражнения и памятка; заголовки разделов — подписью над карточкой ---------- */
+  const HWT = !/\/lessons\//.test(location.pathname) && !/\/archive\.html$/.test(location.pathname);      // 14.12: тест домашнего задания (страница в корне сайта)
+  if (HWT) document.documentElement.classList.add("gm-hwt");
   const G = [], INFO = []; let sec = null, lvl = null, pics = [];
   [...page.children].forEach(el => {
     const c = el.classList;
@@ -74,11 +76,12 @@
     g.stars = (txt(h && h.querySelector(".stars")).match(/★/g) || []).length;
     const e = h && h.querySelector(":scope>span:not(.stars):not(.num)"); g.emo = txt(e) || "✏️";
     g.name = h ? [...h.childNodes].filter(n => n.nodeType === 3).map(n => n.data).join(" ").replace(/\s+/g, " ").trim() : "";
-    g.oral = /^3\./.test(g.num);
+    g.oral = HWT ? /🎤/.test(g.emo) : /^3\./.test(g.num);
+    if (HWT && !g.num) g.num = g.emo;          // «Перед началом» — без номера
   });
   const N = G.length;
   /* игровой режим — только для страниц, где каждое упражнение с номером (части уроков навыков); страницы-тесты с полем имени и «Отправить» (DTZ 3) — листом, 🎤 остаётся */
-  const GAME_OK = G.every(g => g.kind === "memo" || /^(П|\d+\.\d+|[A-ZÄÖÜ]{1,2}\d{1,2})$/.test(g.num));
+  const GAME_OK = HWT || G.every(g => g.kind === "memo" || /^(П|\d+\.\d+|[A-ZÄÖÜ]{1,2}\d{1,2})$/.test(g.num));      // 14.12: тест ДЗ — тоже кругом
   const partNo = txt(page.querySelector(".chap .bubble")) || "";
   const footT = txt(page.querySelector(".foot span")); const partName = footT.split(" · ").slice(1).join(" · ") || "";
   const nav = page.querySelector(".lnav"), navNext = nav && nav.querySelector("a.next"), navHome = nav && nav.querySelector("a:not(.next)");
@@ -176,8 +179,12 @@
   const ckEl = document.createElement("div"); ckEl.className = "sd-gm-ck";
   let RG = { on: false }, rgT = 0, rgBusy = false, rgNat = 0, rgPend = false, rot = 0, rgQ = 1, rgZ = 1;
   const ringWant = () => ON && !(G[cur] && (G[cur].sheet || G[cur].noRing === innerWidth + "x" + innerHeight)) && innerWidth >= 960 && innerHeight >= 600 && !(window.matchMedia && matchMedia("print").matches);
-  const vidIn = () => !!(IN_MEET && +window.sdRingInTop > 0 && G[cur] && G[cur].fx && G[cur].vidOut !== innerWidth + "x" + innerHeight);      // сцена в видеоуроке: окна — внутри круга, вверху (meet.js)
-  const ringTop = () => IN_MEET ? (vidIn() ? +window.sdRingInTop : +window.sdRingTop > 0 ? +window.sdRingTop : 150) : 0;
+  /* 14.12: окна видео — всегда внутри круга, вверху (любое упражнение); meet.js даёт варианты размера sdRingInC «низ окон:ширина,…» от больших к меньшим,
+     упражнение берёт самый крупный, с которым вписывается (g.vk → sdRing.vk) */
+  const vidC = () => { const s = IN_MEET && typeof window.sdRingInC === "string" ? window.sdRingInC : ""; return s ? s.split(",").map(x => x.split(":").map(Number)).filter(x => x[0] > 0) : [] };
+  const vidK = () => { const C = vidC(), g = G[cur]; return C.length && !(g && g.vidOut === innerWidth + "x" + innerHeight) ? Math.max(0, Math.min(C.length - 1, (g && g.vk) || 0)) : -1 };
+  const vidIn = () => !!(G[cur] && vidK() >= 0) || !!(IN_MEET && +window.sdRingInTop > 0 && G[cur] && G[cur].fx && !vidC().length && G[cur].vidOut !== innerWidth + "x" + innerHeight);      // сцена в видеоуроке: окна — внутри круга, вверху (meet.js)
+  const ringTop = () => IN_MEET ? (vidK() >= 0 ? vidC()[vidK()][0] : vidIn() ? +window.sdRingInTop : +window.sdRingTop > 0 ? +window.sdRingTop : 150) : 0;
   let rnS = 7; const rn = () => (rnS = rnS * 16807 % 2147483647) / 2147483647;
   const RTX = { uk: { goal: "Мета уроку", rep: "Повторення", chk: "Перевірити себе", lex: "Лексика", gram: "Граматика", speak: "Говоріння", task: "Завдання", hints: "Підказки", mic: "Відповісти голосом", flip: "Перевернути всі", page: "📘 Сторінка уроку", mine: "📚 Мої уроки", close: "Закрити" },
                ru: { goal: "Цель урока", rep: "Повторение", chk: "Проверить себя", lex: "Лексика", gram: "Грамматика", speak: "Говорение", task: "Задание", hints: "Подсказки", mic: "Ответить голосом", flip: "Перевернуть все", page: "📘 Страница урока", mine: "📚 Мои уроки", close: "Закрыть" } }[lang()] ;
@@ -223,6 +230,8 @@
     const sit = c => c.matches(".reading") && secShort(g) === RTX.speak && c.nextElementSibling && c.nextElementSibling.matches(".it") && c.nextElementSibling.querySelector(".n");
     const walk = box => [...box.children].forEach(c => {
       if (/^(SCRIPT|STYLE|svg|H2|H3)$/i.test(c.tagName) || c.matches(skip)) return;
+      if (HWT && c.matches("p.it") && c.querySelector("button")) return;      // 14.12: «Проверить» теста ДЗ — на каждом куске, не отдельной страницей
+      if (HWT && c.matches(".it") && c.querySelector("textarea")) return U.push(c);      // поле письма со счётчиком слов — одной единицей
       if (sit(c)) return U.push(c);
       if (/^(OL|UL)$/.test(c.tagName) && c.children.length > 1) return [...c.children].forEach(li => U.push(li));
       if (c.tagName === "TABLE") { const rows = [...c.querySelectorAll("tr")].filter(r => r.querySelector("td")); return rows.length >= 4 ? rows.forEach(r => U.push(r)) : U.push(c) }
@@ -385,9 +394,33 @@
   function bankOut() { if (bankEl && bankPh && bankPh.parentNode) { bankPh.replaceWith(bankEl); bankEl.classList.remove("sd-gm-bankpop") } bankEl = bankPh = null }
   const fNorm = x => String(x || "").toLowerCase().normalize("NFC").replace(/ß/g, "ss").replace(/^(der|die|das|den|dem|des|ein|eine|einen|einem|einer)\s+/, "").replace(/[.,!?;:()]/g, "").trim();
   const pfx = (a, b) => { let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++; return i };
-  function sameWord(w, f) {               // то же слово в другой форме: общее начало (у глаголов — и без «ge»: einbringen ~ eingebracht)
-    const a = fNorm(w), B = fNorm(f); if (!a || !B) return false; const need = Math.min(5, Math.max(3, a.length - 2));
-    return B.split(/\s+/).some(b => pfx(a, b) >= need || pfx(a, b.replace(/^([a-zäöü]{1,5}?)ge/, "$1")) >= need || pfx(a.replace(/en$|n$/, ""), b) >= need);
+  /* 14.12: «то же слово» — по словам выражения (go for a run → goes for a run, call a friend → called a friend, a sofa → sofa, sich gut verstehen → versteht);
+     раньше всё выражение сравнивалось с каждым словом ответа, и у выражений и коротких слов форма не ставилась. Проверено на всех рамках уроков: 288 из 288 — одно своё слово. */
+  const SW_STOP = new Set("a an the to der die das den dem des ein eine einen einem einer sich".split(" "));
+  const SW_IRR = (() => { const m = {}; ("be:was,were,been,am,is,are|go:went,gone,goes|get:got,gotten,gets|take:took,taken|have:had,has|do:did,done,does|make:made|say:said|come:came|see:saw,seen|know:knew,known|give:gave,given|find:found|think:thought|tell:told|become:became|leave:left|feel:felt|bring:brought|begin:began,begun|keep:kept|hold:held|write:wrote,written|stand:stood|hear:heard|let:let|mean:meant|set:set|meet:met|run:ran|pay:paid|sit:sat|speak:spoke,spoken|lie:lay,lain,lying|lead:led|read:read|grow:grew,grown|lose:lost|fall:fell,fallen|send:sent|build:built|understand:understood|draw:drew,drawn|break:broke,broken|spend:spent|cut:cut|rise:rose,risen|drive:drove,driven|buy:bought|wear:wore,worn|choose:chose,chosen|eat:ate,eaten|drink:drank,drunk|sleep:slept|wake:woke,woken|swim:swam,swum|sing:sang,sung|fly:flew,flown|forget:forgot,forgotten|catch:caught|teach:taught|sell:sold|win:won|throw:threw,thrown|put:put|shut:shut|hurt:hurt|ride:rode,ridden|hang:hung|feed:fed|fight:fought|lend:lent|shake:shook,shaken|steal:stole,stolen|tear:tore,torn|hide:hid,hidden|bite:bit,bitten|blow:blew,blown|dig:dug|light:lit|stick:stuck|sweep:swept|bear:bore,born|scheiden:schied,schieden,geschieden|stehen:stand,gestanden|gehen:ging,gegangen|ring:rang,rung|shine:shone|spin:spun|show:shown|freeze:froze,frozen|forgive:forgave,forgiven|lay:laid|bend:bent|deal:dealt|dream:dreamt|learn:learnt|smell:smelt|spell:spelt" +
+    "|sein:war,waren,gewesen,ist,bin,bist,sind,seid|haben:hatte,hatten,gehabt,hat,hast|werden:wurde,wurden,geworden,wird,wirst|gehen:ging,gingen,gegangen|kommen:kam,kamen,gekommen|nehmen:nahm,genommen,nimmt|geben:gab,gegeben,gibt|sehen:sah,gesehen,sieht|essen:aß,gegessen,isst|trinken:trank,getrunken|schlafen:schlief,geschlafen,schläft|fahren:fuhr,gefahren,fährt|lesen:las,gelesen,liest|schreiben:schrieb,geschrieben|finden:fand,gefunden|bleiben:blieb,geblieben|stehen:stand,gestanden|liegen:lag,gelegen|sitzen:saß,gesessen|helfen:half,geholfen,hilft|sprechen:sprach,gesprochen,spricht|treffen:traf,getroffen,trifft|denken:dachte,gedacht|bringen:brachte,gebracht|wissen:wusste,gewusst,weiß|tun:tat,getan|laufen:lief,gelaufen,läuft|ziehen:zog,gezogen|rufen:rief,gerufen|waschen:wusch,gewaschen,wäscht|tragen:trug,getragen,trägt|halten:hielt,gehalten,hält|lassen:ließ,gelassen,lässt|fallen:fiel,gefallen,fällt|vergessen:vergaß,vergessen,vergisst|beginnen:begann,begonnen|verlieren:verlor,verloren")
+    .split("|").forEach(r => { const [b, fs] = r.split(":"); m[b] = fs.split(",").map(x => x.replace(/ß/g, "ss")) }); return m })();
+  const SW_END = /^(s|es|d|ed|ing|n|en|er|ers|est|e|r|st|t|te|ten|tet|et|em|es|ung|in|innen|n|ies|ied|y|ly)$/;
+  function tokSame(x, y) {
+    if (x === y) return true;
+    const yu = y.replace(/äu/g, "au").replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u"); if (yu === x) return true;    // Sandkasten → Sandkästen
+    for (const b in SW_IRR) if (x.endsWith(b) && x.length - b.length <= 6) { const p = x.slice(0, x.length - b.length); if (SW_IRR[b].some(f => y === p + f || y === p + f.replace(/^ge/, "") || (p && y === p + "ge" + f.replace(/^ge/, "")))) return true }   // entscheiden → entschieden, aufstehen → aufgestanden
+    if ((y.startsWith(x) && SW_END.test(y.slice(x.length))) || (yu !== y && yu.startsWith(x) && /^(e|er|en|n)$/.test(yu.slice(x.length)))) return true;   // go → goes, call → called, Rang → Ränge
+    if (/e$/.test(x) && y.startsWith(x.slice(0, -1)) && /^(ing|ed|er|est)$/.test(y.slice(x.length - 1))) return true;    // make → making
+    if (/[^aeiou]y$/.test(x) && y.startsWith(x.slice(0, -1)) && /^(ies|ied|ier|iest)$/.test(y.slice(x.length - 1))) return true;   // study → studies
+    if (y.startsWith(x + x.slice(-1)) && /^(ing|ed|er|est)$/.test(y.slice(x.length + 1))) return true;                // stop → stopped, run → running
+    const yg = y.replace(/^([a-zäöü]{0,8}?)ge(?=[a-zäöü]{3})/, "$1"), yz = y.replace(/^([a-zäöü]{1,8}?)zu(?=[a-zäöü]{3})/, "$1"), st = x.replace(/e?n$/, ""), ok_ = (z, t) => z.startsWith(t) && SW_END.test(z.slice(t.length));
+    if (/[a-zäöü]{2}e?n$/.test(x) && st.length >= 3) for (const z of [y, yu, yg, yz, yg.replace(/äu/g, "au").replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u")]) if (z === x || ok_(z, st) || ok_(z, x)) return true;   // sagen → gesagt, stören → stört, runterkommen → runterzukommen
+    if (x.length >= 5) { const need = Math.max(5, Math.ceil(x.length * .6));
+      if (pfx(x, y) >= need || (yg !== y && pfx(x, yg) >= 5) || pfx(st, y) >= need) return true }
+    return false;
+  }
+  function sameWord(w, f) {      // то же слово (выражение) в другой форме: каждое значимое слово выбранного есть в ответе (в своей форме)
+    const tk = s => fNorm(s).replace(/[«»"„“”]/g, "").split(/\s+/).filter(Boolean), A = tk(w), B = tk(f); if (!A.length || !B.length) return false;
+    const C = A.filter(x => !SW_STOP.has(x)), use = C.length ? C : A;
+    if (use.every(x => B.some(y => tokSame(x, y)))) return true;
+    const D = B.filter(y => !SW_STOP.has(y) && y.length >= 3);          // в пропуске — только часть выражения: «sich gut verstehen» → «versteht», «frei haben» → «frei»
+    return D.length > 0 && D.length < use.length && D.every(y => use.some(x => tokSame(x, y)));
   }
   function keyForm(g, gap) {
     const E = window.siteLX && window.siteLX.ex(g.num); if (!E || !Array.isArray(E.a)) return null;
@@ -641,7 +674,7 @@
     const h = g.el.querySelector("h2,h3"), tp = ringEl.querySelector(".sd-gm-rtx textPath"); if (tp) tp.textContent = secShort(g);
     const hb = h ? [...h.querySelectorAll("button")].filter(b => !b.hidden) : [];
     if (rimFor !== h) { if (rimObs) rimObs.disconnect(); rimFor = h; if (h && window.MutationObserver) { rimObs = new MutationObserver(() => { clearTimeout(rimObs._t); rimObs._t = setTimeout(rimSync, 40) }); rimObs.observe(h, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class", "title", "disabled", "hidden"] }) } }
-    const task = g.el.querySelector(".task:not(.sd-gm-msg)"), hints = (() => { const L = [...g.el.querySelectorAll(".box,.side:not(:empty),.lk-stks")].filter(x => txt(x).trim()), seen = new Set();   // без повторов: вложенные и одинаковые — один раз
+    const task = g.el.querySelector(".task:not(.sd-gm-msg)"), hints = (() => { const L = [...g.el.querySelectorAll(".box,.side:not(:empty),.lk-stks")].filter(x => txt(x).trim() && !(HWT && x.matches(".box.bank"))), seen = new Set();   // без повторов: вложенные и одинаковые — один раз
       return L.filter(x => !L.some(y => y !== x && y.contains(x))).filter(x => { const k = txt(x).replace(/\s+/g, " ").trim(); if (seen.has(k)) return false; seen.add(k); return true }) })(), fall = g.el.querySelector(".sd-gm-fall");
     const tools = [];
     const ttl = () => { if (!h) return ""; const k = h.cloneNode(true); k.querySelectorAll("button,.stars,.num,.gm-rim-x").forEach(x => x.remove());
@@ -706,7 +739,7 @@
     box.innerHTML = h; document.body.appendChild(box); setTimeout(() => box.remove(), 20000);
   }
   window.sdSnow = snowBurst;
-  function spin(deg) { rot += deg; ringEl.style.setProperty("--bzo", (rot * 4) + "px") }      // вперёд — по часовой (контур эллипса идёт против часовой)
+  function spin(deg) { rot += deg; ringEl.style.setProperty("--bzo", (rot * 4) + "px"); if (!RM && window.SDR && window.SDR.lens) window.SDR.lens(deg < -1 ? -1 : null) }      // 14.12: + «объектив» (ободки в разные стороны)      // вперёд — по часовой (контур эллипса идёт против часовой)
   /* 13.12: «колесо» отмечает верный ответ / переход: ободок поворачивается по часовой, по нему пробегает блик, снег на миг идёт гуще и быстрее */
   let cheerT = 0;
   function cheer() {
@@ -734,7 +767,7 @@
   /* блоки «линзы»: пункты, абзацы, пары, карточки — каждый получает ширину хорды круга на своей высоте */
   function lensBlocks(g) {
     const out = [], skip = ".lk-fr,.lk-stks,.lk-stkrow,.box,.task,.pic,.side,.sd-gm-head,.dc-layer,h2,h3,.sd-gm-rec,script,style";
-    const walk = box => [...box.children].forEach(c => { if (c.matches(skip) || c.offsetParent === null) return;
+    const walk = box => [...box.children].forEach(c => { if ((c.matches(skip) && !(HWT && c.matches(".box.bank"))) || c.offsetParent === null) return;      // 14.12: рамка слов теста ДЗ — в круге, мерится
       if (c.matches(".reading") && secShort(g) === RTX.speak && c.nextElementSibling && c.nextElementSibling.matches(".it") && c.nextElementSibling.querySelector(".n")) { c.classList.add("gm-sit"); out.push(c); return }
       if (c.matches(".it,.reading") || (c.tagName === "DIV" && !c.className && c.children.length && ![...c.childNodes].some(n => n.nodeType === 3 && n.data.trim()))) walk(c); else out.push(c) });
     walk(g.el); return out;
@@ -742,7 +775,7 @@
   function lensFit(g, q, z) {               // true — кусок вписан в круг (овал Rx = R·q) при zoom z
     const R_ = document.documentElement, { cx, cy, R } = RG, Ax = R * q, Ay = R, H = innerHeight, sb = document.querySelector(".sitebar .sb-dock");
     let ytop = Math.max(cy - R + 26, ringTop() ? ringTop() + 12 : 0), ybot = Math.min(cy + R - (g && g.cks ? 46 : 26), H - (sb ? sb.offsetHeight + 22 : 64));
-    if (g && g.fx) { ytop = Math.max(ytop + 50, cy - R * .62); if (g.fxBank) ybot = Math.min(ybot, cy + R * .1) }     // сцена: над пунктом — бусины, под ним — орбиты слов
+    if (g && g.fx) { ytop = Math.max(ytop + 50, cy - R * .62); if (g.fxBank) ybot = Math.min(ybot, cy + R * (vidK() >= 0 ? .26 : .1)) }     // 14.12: окна в круге — пункт чуть ниже, орбиты уже     // сцена: над пунктом — бусины, под ним — орбиты слов
     const chord = y => { const k = (y - cy) / Ay; return Math.abs(k) >= 1 ? 0 : 2 * Ax * Math.sqrt(1 - k * k) }, pad = 26, W0 = Math.min(chord(cy) - 2 * pad, 1100);
     R_.style.setProperty("--rz", z.toFixed(4)); R_.style.setProperty("--rl", (W0 / z).toFixed(1) + "px"); R_.style.setProperty("--rx", ((cx - W0 / 2) / z).toFixed(2) + "px");
     const B = g ? lensBlocks(g) : []; B.forEach(b => { b.classList.add("gm-lens"); b.style.maxWidth = "" });
@@ -796,14 +829,20 @@
         /* упражнение перестроено (правка собеседника, ↺): старые узлы отцепились — то же место ищем по номеру единицы */
         if (anchor && !g.ckK.U.some(u => uk(u) === anchor)) anchor = ai >= 0 && g.ckK.U[Math.min(ai, g.ckK.U.length - 1)] ? uk(g.ckK.U[Math.min(ai, g.ckK.U.length - 1)]) : null }
       R_.classList.toggle("fx", !!g.fx);
-      const O = g.ckO, pMin = Math.min(O.length - 1, g.piMin || 0), Qs = [1]      /* 13.12: круг не растягиваем в овал — всё лишнее на ободки */, Zs = g.fx ? [1.75, 1.6, 1.45, 1.32, 1.2, 1.1, 1, .92] : [1.34, 1.24, 1.14, 1.04, .95];      /* 13.12: где есть место — крупнее */
+      const O = g.ckO, pMin = Math.min(O.length - 1, g.piMin || 0), Qs = [1]      /* 13.12: круг не растягиваем в овал — всё лишнее на ободки */, Zs = g.fx ? [2, 1.88, 1.75, 1.6, 1.45, 1.32, 1.2, 1.1, 1, .92] : [1.6, 1.48, 1.34, 1.24, 1.14, 1.04, .95];      /* 14.12: шрифт крупнее, где есть место */      /* 13.12: где есть место — крупнее */
       /* 13.12: при смене деления остаёмся на том же месте упражнения (кусок с первой единицей текущего куска) и мерим именно его — раньше мерили один кусок, а показывали первый */
       const ckFor = P => { if (!P) return 0; if (!anchor) return Math.min(ck0, P.length - 1); const k = P.findIndex(ch => ch.some(u => uk(u) === anchor)); return k >= 0 ? k : 0 };
       const tryOne = (pi, q, z) => { if (!keepPlan || pi !== g.pi) { g.ck = ckFor(O[pi]); ckApply(g, 0, O[pi]) } RG.Rx = R * q; return lensFit(g, q, z) ? { pi, q, z } : null };
       if (keepPlan && g.pi != null) pick = tryOne(g.pi, rgQ, rgZ) || null;
-      if (!pick) search: for (let pi = pMin; pi < O.length; pi++) for (const q of Qs) for (const z of Zs) { pick = tryOne(pi, q, z); if (pick) break search }
-      if (!pick) { const pi = O.length - 1, q = Qs[Qs.length - 1]; for (const z of [.86, .8]) { pick = tryOne(pi, q, z); if (pick) break } }
-      if (!pick && vidIn()) {      /* окна видео внутри круга отняли место — вернуть их на полосу над кругом и вписать ещё раз */
+      /* 14.12: с самыми крупными окнами видео — только если текст остаётся крупным; иначе окна на ступень меньше */
+      const zMinV = vidK() === 0 && vidC().length > 1 ? (g.fx ? 1.45 : 1.14) : 0;
+      if (!pick) search: for (let pi = pMin; pi < (zMinV ? Math.min(O.length, pMin + 2) : O.length); pi++) for (const q of Qs) for (const z of Zs) { if (z < zMinV) continue; pick = tryOne(pi, q, z); if (pick) break search }
+      if (!pick && !(vidK() >= 0 && vidK() < vidC().length - 1)) { const pi = O.length - 1, q = Qs[Qs.length - 1]; for (const z of [.86, .8]) { pick = tryOne(pi, q, z); if (pick) break } }
+      if (!pick && vidK() >= 0 && vidK() < vidC().length - 1) {      /* 14.12: окна видео отняли место — окна поменьше (но в круге) и вписать ещё раз */
+        AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
+        g.vk = vidK() + 1; rgBusy = false; return ringFit(true, false);
+      }
+      if (!pick && vidK() >= 0) {          /* и с самыми маленькими окнами не вписалось — последнее средство: окна на полосу над кругом */
         AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
         g.vidOut = innerWidth + "x" + innerHeight; rgBusy = false; return ringFit(true, false);
       }
@@ -822,10 +861,10 @@
     if (ringEl._R !== key) { ringEl._R = key; Object.assign(RG, { Rx, R }); const [b0, b1, b2] = ringArt(Rx, R, O2x, O2y); ringEl.children[0].innerHTML = b0; ringEl.children[1].innerHTML = b1; ringEl.children[2].innerHTML = b2 }
     ringEl.style.left = cx - O2x - 20 + "px"; ringEl.style.top = cy - O2y - 20 + "px"; ringEl.style.width = 2 * O2x + 40 + "px"; ringEl.style.height = 2 * O2y + 40 + "px";
     ckEl.style.left = cx + "px"; ckEl.style.top = (Math.min(cy + R - 24, H - 86)) + "px"; R_.style.setProperty("--rsb", "6px");
-    rgNat = page.offsetHeight; const was = RG; RG = { on: true, cx, cy, R, Rx, Ro: R + BAND, Rox: Ox, Ro2: O2y, Ro2x: O2x, top: ringTop(), z: rgZ, card: g ? g.el : null, fx: !!(g && g.fx), vin: vidIn() }; window.sdRing = RG;
+    rgNat = page.offsetHeight; const was = RG; RG = { on: true, cx, cy, R, Rx, Ro: R + BAND, Rox: Ox, Ro2: O2y, Ro2x: O2x, top: ringTop(), z: rgZ, card: g ? g.el : null, fx: !!(g && g.fx), vin: vidIn(), vk: Math.max(0, vidK()) }; window.sdRing = RG;
     sideMenu(); navPaint(); barPlace(); paintCk(g); rimSync(); sceneOn(); fxLayout(g); if (g) seeWatch(g);
     if (g && !popEl.hidden && popEl._b && popEl.querySelector(".sd-gm-pic")) picPlace(g, popEl._b);       // картинка 💡 — заново по новому кругу / куску
-    if (first || !was.card || was.card !== RG.card || was.Rx !== Rx || was.fx !== RG.fx || was.vin !== RG.vin) try { document.dispatchEvent(new CustomEvent("gm:ring", { detail: RG })) } catch (e) { }
+    if (first || !was.card || was.card !== RG.card || was.Rx !== Rx || was.fx !== RG.fx || was.vin !== RG.vin || was.vk !== RG.vk) { try { document.dispatchEvent(new CustomEvent("gm:ring", { detail: RG })) } catch (e) { } if (IN_MEET) try { window.parent.sdMeetSize && window.parent.sdMeetSize() } catch (e) { } }
     rgBusy = false;
   }
   /* 13.12: страховка — содержимое не должно оставаться невидимым из-за анимации появления (её могли перезапускать замеры, синхронизация, фон):
@@ -1024,7 +1063,10 @@
     if (g.kind === "memo") { memoAnim(g.el); return }
     const ex = g.el;
     if (!ex._gmObs) {                 // ↺ и изменения собеседника перестраивают упражнение (interact.py) — механики ставим заново
-      ex._gmObs = new MutationObserver(() => { clearTimeout(ex._gmT); ex._gmT = setTimeout(() => { if (ON && G[cur] === g) { mech(g); if (RG.on) { ckReset(g); ringLater(60, true, true) } } }, 60) });
+      /* 14.12: в круге — сразу, в том же кадре (наблюдатель срабатывает до отрисовки): раньше через 60+60 мс, и на кадр были видны все пункты упражнения */
+      ex._gmObs = new MutationObserver(() => { clearTimeout(ex._gmT);
+        if (ON && G[cur] === g && RG.on && !rgBusy && Date.now() - (ex._gmNow || 0) > 250) { ex._gmNow = Date.now(); try { mech(g); ckReset(g); ringFit(true, true) } catch (e) { } return }
+        ex._gmT = setTimeout(() => { if (ON && G[cur] === g) { mech(g); if (RG.on) { ckReset(g); ringLater(60, true, true) } } }, 60) });
       ex._gmObs.observe(ex, { childList: true });
     }
     mech(g);
@@ -1805,6 +1847,10 @@ html.gm-ring .page{position:fixed!important;left:var(--rx)!important;top:var(--r
 html.gm-ring .page>.chap,html.gm-ring .page .lk-stkrow,html.gm-ring .page .lk-stks,html.gm-ring .page .sd-gm-head,html.gm-ring .page .dc-layer,html.gm-ring .page>.pic,
 html.gm-ring .page .gm-show h2,html.gm-ring .page .gm-show h3,html.gm-ring .page .gm-show .task:not(.sd-gm-msg),html.gm-ring .page .gm-show .pic,html.gm-ring .page .gm-show .box,html.gm-ring .page .gm-show .side,
 html.gm-ring .page .gm-show .sd-va-b,html.gm-ring .page .gm-show .sd-gm-dmic,html.gm-ring .page .gm-show .sd-gm-fbar,html.gm-ring .page .gm-show .sd-gm-rec,html.gm-ring .page .gm-show .lx-ihint{display:none!important}
+html.gm-ring.gm-hwt .page .gm-show .box.bank{display:flex!important;flex-wrap:wrap;justify-content:center;gap:6px;background:none!important;border:0!important;box-shadow:none!important;margin:0 auto 14px!important;max-width:620px}
+html.gm-ring.gm-hwt .page .gm-show p.it:has(button){text-align:center;margin-top:16px!important}
+html.gm-ring.gm-hwt .page .gm-show textarea{width:100%!important;box-sizing:border-box;max-height:30vh}
+html.gm-ring.gm-hwt .page .gm-show .it:has(textarea){width:min(600px,100%)}
 html.gm-ring .page>.ex.gm-card,html.gm-ring .page>.rule.gm-card{display:block!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
 html.gm-ring .page>.ex.gm-card>.lk-fr,html.gm-ring .page .reading>.lk-fr,html.gm-ring .page .reading::before,html.gm-ring .page .reading::after{display:none!important}
 html.gm-ring .page .reading{margin:0!important;background:none!important;box-shadow:none!important;border:0!important;padding:0!important}

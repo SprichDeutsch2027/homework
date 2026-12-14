@@ -181,8 +181,8 @@ table.loto tr.ia-row td{background:#FFE6A8;box-shadow:inset 0 0 0 2px #D99A00}
   // 12.12: пропуски (g, b) и выбор (p) собеседника — на месте, без перестройки упражнения (иначе у второго текст «мигал» на каждую букву)
   function soft(ex, k) {
     if (!ex || !k) return false; var ks = Object.keys(k);
-    if (!ks.length || !ks.every(function (x) { return (x === "g" || x === "b") ? !!ex._iaSoftG : x === "p" ? !!(ex._iaSoftP && ex._iaSoftP.length) : false })) return false;
-    try { if (k.g || k.b) ex._iaSoftG(); if (k.p) ex._iaSoftP.forEach(function (f) { f() }) } catch (e) { return false }
+    if (!ks.length || !ks.every(function (x) { return (x === "g" || x === "b") ? !!ex._iaSoftG : x === "p" ? !!(ex._iaSoftP && ex._iaSoftP.length) : !!(ex._iaSoftK && ex._iaSoftK[x]) })) return false;
+    try { if (k.g || k.b) ex._iaSoftG(); if (k.p) ex._iaSoftP.forEach(function (f) { f() }); ks.forEach(function (x) { if (ex._iaSoftK && ex._iaSoftK[x]) ex._iaSoftK[x]() }) } catch (e) { return false }
     return true;
   }
   function after(list, keys) { list.forEach(function (ei) { SNAP[ei] = flat(ST[ei]); if (soft(EXL[ei], keys && keys[ei])) return; if (!keepFocus(EXL[ei], ei)) rebuild(ei) }); if (list.length) save() }
@@ -295,7 +295,9 @@ table.loto tr.ia-row td{background:#FFE6A8;box-shadow:inset 0 0 0 2px #D99A00}
         });
       });
       (S.a[pi] || []).forEach(function (k) { if (chips[k]) build.appendChild(chips[k]) });
+      (ex._iaSoftA = ex._iaSoftA || []).push(function () { var o = (S.a || {})[pi] || []; chips.forEach(function (ch) { if (ch.parentNode === build && o.indexOf(+ch.dataset.k) < 0) home(ch) }); o.forEach(function (k) { if (chips[k]) build.appendChild(chips[k]) }) });
     });
+    if (found) { var sa = ex._iaSoftA; ex._iaSoftA = null; (ex._iaSoftK = ex._iaSoftK || {}).a = function () { S.a = S.a || {}; sa.forEach(function (f) { f() }) } }
     return found;
   }
 
@@ -339,7 +341,7 @@ table.loto tr.ia-row td{background:#FFE6A8;box-shadow:inset 0 0 0 2px #D99A00}
           drop: function (t) { var c = t.closest && t.closest(side === "l" ? ".ia-mr" : ".ia-ml"), j = other.indexOf(c); if (j < 0) return; side === "l" ? pair(i, j) : pair(j, i) } });
       }
       L.forEach(function (l, i) { hook(l, "l", i) }); R.forEach(function (r, i) { hook(r, "r", i) });
-      paint();
+      paint(); (ex._iaSoftK = ex._iaSoftK || {})["m" + mi] = function () { st = S["m" + mi] = S["m" + mi] || {}; sel = null; paint() };
     });
     return found;
   }
@@ -358,8 +360,9 @@ table.loto tr.ia-row td{background:#FFE6A8;box-shadow:inset 0 0 0 2px #D99A00}
       if (put) { put.classList.add("ia-put"); var cur = null;
         draggable(put, { over: function (t) { if (cur) cur.classList.remove("ia-over"); cur = null; var c = t && t.closest && t.closest(".ia-slot"); if (c && sl.indexOf(c) >= 0) { cur = c; c.classList.add("ia-over") } },
           drop: function (t) { var c = t.closest && t.closest(".ia-slot"), j = sl.indexOf(c); if (j >= 0) { S.s[pi] = j; paint() } } }) }
-      paint();
+      paint(); (ex._iaSoftS = ex._iaSoftS || []).push(paint);
     });
+    if (found) { var ss = ex._iaSoftS; ex._iaSoftS = null; (ex._iaSoftK = ex._iaSoftK || {}).s = function () { S.s = S.s || {}; ss.forEach(function (f) { f() }) } }
     return found;
   }
 
@@ -373,7 +376,7 @@ table.loto tr.ia-row td{background:#FFE6A8;box-shadow:inset 0 0 0 2px #D99A00}
       r.classList.toggle("ia-row", all); if (all) any = true }); badge.hidden = !any; save() }
     rows.forEach(function (r, ri) { each(r.querySelectorAll("td"), function (td, ci) { td.tabIndex = 0; td.classList.add("ia-cell");
       tap(td, function () { var k = ri + "-" + ci; if (S.l[k]) delete S.l[k]; else S.l[k] = 1; paint() }) }) });
-    paint(); return true;
+    paint(); (ex._iaSoftK = ex._iaSoftK || {}).l = function () { S.l = S.l || {}; paint() }; return true;
   }
 
   // 5. Выбор «[вариант / вариант]» — кнопки
@@ -474,7 +477,7 @@ table.loto tr.ia-row td{background:#FFE6A8;box-shadow:inset 0 0 0 2px #D99A00}
   // исходная разметка снимается сразу, пока страница читается, — до скриптов сайта (defer), которые потом добавляют рамки и стикеры
   each(document.querySelectorAll(".page .ex"), function (ex) { if (!ex._iaPre) { ex._iaPre = pristine(ex); ex._iaOwn = own(ex) } });
   function setup(ex, ei) {
-    var S = ST[ei] = ST[ei] || {}; ex._iaSoftP = []; ex._iaSoftG = null;
+    var S = ST[ei] = ST[ei] || {}; ex._iaSoftP = []; ex._iaSoftG = null; ex._iaSoftK = {};
     var any = assembly(ex, S); any = match(ex, S) || any; any = slots(ex, S) || any; any = loto(ex, S) || any; any = choices(ex, S) || any; any = gaps(ex, S) || any;
     if (any) addReset(ex, ei);
   }
@@ -489,4 +492,4 @@ table.loto tr.ia-row td{background:#FFE6A8;box-shadow:inset 0 0 0 2px #D99A00}
   document.addEventListener("dragstart", function (e) { var t = e.target; if (t && t.nodeType !== 1) t = t.parentElement;
     if (t && t.closest && t.closest(".page .ex")) e.preventDefault() }, true);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
-})();</script><!--/ia-layer--><script src="../../site.js?v=73" defer></script></body></html>
+})();</script><!--/ia-layer--><script src="../../site.js?v=74" defer></script></body></html>

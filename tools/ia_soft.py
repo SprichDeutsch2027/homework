@@ -60,14 +60,66 @@ R2 = [
 ]
 
 
+# 14.12 (R3): «лишний кадр» — места (s), пары (m0, m1…), кирпичики (a) и лото (l) собеседника тоже на месте, без перестройки упражнения.
+# Перестройка вставляла новые узлы, и на кадр в круге появлялись все пункты упражнения (деление на куски ставилось позже). Ключи — ex._iaSoftK.
+R3 = [
+('''    var S = ST[ei] = ST[ei] || {}; ex._iaSoftP = []; ex._iaSoftG = null;''',
+ '''    var S = ST[ei] = ST[ei] || {}; ex._iaSoftP = []; ex._iaSoftG = null; ex._iaSoftK = {};'''),
+('''return (x === "g" || x === "b") ? !!ex._iaSoftG : x === "p" ? !!(ex._iaSoftP && ex._iaSoftP.length) : false })) return false;''',
+ '''return (x === "g" || x === "b") ? !!ex._iaSoftG : x === "p" ? !!(ex._iaSoftP && ex._iaSoftP.length) : !!(ex._iaSoftK && ex._iaSoftK[x]) })) return false;'''),
+('''try { if (k.g || k.b) ex._iaSoftG(); if (k.p) ex._iaSoftP.forEach(function (f) { f() }) } catch (e) { return false }''',
+ '''try { if (k.g || k.b) ex._iaSoftG(); if (k.p) ex._iaSoftP.forEach(function (f) { f() }); ks.forEach(function (x) { if (ex._iaSoftK && ex._iaSoftK[x]) ex._iaSoftK[x]() }) } catch (e) { return false }'''),
+('''      (S.a[pi] || []).forEach(function (k) { if (chips[k]) build.appendChild(chips[k]) });
+    });
+    return found;''',
+ '''      (S.a[pi] || []).forEach(function (k) { if (chips[k]) build.appendChild(chips[k]) });
+      (ex._iaSoftA = ex._iaSoftA || []).push(function () { var o = (S.a || {})[pi] || []; chips.forEach(function (ch) { if (ch.parentNode === build && o.indexOf(+ch.dataset.k) < 0) home(ch) }); o.forEach(function (k) { if (chips[k]) build.appendChild(chips[k]) }) });
+    });
+    if (found) { var sa = ex._iaSoftA; ex._iaSoftA = null; (ex._iaSoftK = ex._iaSoftK || {}).a = function () { S.a = S.a || {}; sa.forEach(function (f) { f() }) } }
+    return found;'''),
+('''      L.forEach(function (l, i) { hook(l, "l", i) }); R.forEach(function (r, i) { hook(r, "r", i) });
+      paint();''',
+ '''      L.forEach(function (l, i) { hook(l, "l", i) }); R.forEach(function (r, i) { hook(r, "r", i) });
+      paint(); (ex._iaSoftK = ex._iaSoftK || {})["m" + mi] = function () { st = S["m" + mi] = S["m" + mi] || {}; sel = null; paint() };'''),
+('''          drop: function (t) { var c = t.closest && t.closest(".ia-slot"), j = sl.indexOf(c); if (j >= 0) { S.s[pi] = j; paint() } } }) }
+      paint();
+    });
+    return found;''',
+ '''          drop: function (t) { var c = t.closest && t.closest(".ia-slot"), j = sl.indexOf(c); if (j >= 0) { S.s[pi] = j; paint() } } }) }
+      paint(); (ex._iaSoftS = ex._iaSoftS || []).push(paint);
+    });
+    if (found) { var ss = ex._iaSoftS; ex._iaSoftS = null; (ex._iaSoftK = ex._iaSoftK || {}).s = function () { S.s = S.s || {}; ss.forEach(function (f) { f() }) } }
+    return found;'''),
+('''    paint(); return true;
+  }
+
+  // 5.''',
+ '''    paint(); (ex._iaSoftK = ex._iaSoftK || {}).l = function () { S.l = S.l || {}; paint() }; return true;
+  }
+
+  // 5.'''),
+]
+
+
+def k_fix(h):
+    """14.12 (R3): места, пары, кирпичики, лото собеседника — без перестройки. Уже исправленный слой не трогает; незнакомый — тоже."""
+    if "_iaSoftG" not in h or "ex._iaSoftK = {}" in h: return h
+    out = h
+    for a, b in R3:
+        if out.count(a) != 1: return h
+        out = out.replace(a, b)
+    return out
+
+
 def late_fix(h):
     """14.12 (R2): правка собеседника — и в пропуск с курсором. Уже исправленный слой не трогает."""
-    if "_iaSoftG" not in h or "function iaLate(" in h: return h
+    if "_iaSoftG" not in h: return h
+    if "function iaLate(" in h: return k_fix(h)
     out = h
     for a, b in R2:
         if out.count(a) != 1: return h
         out = out.replace(a, b)
-    return out
+    return k_fix(out)
 
 
 def soft_fix(h):

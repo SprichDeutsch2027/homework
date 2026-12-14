@@ -1299,19 +1299,23 @@
     /* 13.12: сцена (по одному пункту в середине круга) — окна рядом в верхней части круга, целиком внутри ободка;
        не влезают своим размером — уменьшаем, пока нижний край выше середины верхней половины круга.
        В рамку уходят оба варианта: sdRingTop (полоса над кругом) и sdRingInTop (низ окон внутри круга) — play.js берёт нужный по режиму упражнения */
-    let inn = null;
-    { const m = 12, Ai = rg.Rx - m, Bi = rg.R - m, cx = fr.left + rg.cx, cy = fr.top + rg.cy, hIn = (r, ww) => Math.round(Math.min(ww * r, innerHeight * .24));
-      for (let ww = w; ww >= 130; ww -= 10) { const k = (ww + gap / 2) / Ai; if (k >= .96) continue;
+    /* 14.12: окна — всегда внутри круга, вверху (любое упражнение, не только сцена) и крупнее: варианты от больших к меньшим
+       (нижний край — не ниже cy − f·R); play.js берёт самый крупный, с которым упражнение вписывается (sdRing.vk), и сообщает номер */
+    const IC = [];
+    { const m = 12, Ai = rg.Rx - m, Bi = rg.R - m, cx = fr.left + rg.cx, cy = fr.top + rg.cy, hIn = (r, ww) => Math.round(Math.min(ww * r, innerHeight * .3)), wMax = Math.round(w * 1.3);
+      for (const f of [.04, .14, .26, .38]) for (let ww = wMax; ww >= 120; ww -= 6) { const k = (ww + gap / 2) / Ai; if (k >= .96) continue;
         const yT = Math.round(cy - Bi * Math.sqrt(1 - k * k) + 6), hL = hIn(rL, ww), hR = hIn(rR, ww);
-        if (yT + Math.max(hL, hR) <= cy - rg.R * .3) { inn = { w: ww, y: yT, mid: cx, hL, hR }; break } } }
-    const out = { w, y: 8, mid: W / 2, hL: hOf(rL, w), hR: hOf(rR, w) }, P = rg.vin && inn ? inn : out;
+        if (yT + Math.max(hL, hR) <= cy - rg.R * f) { if (!IC.length || IC[IC.length - 1].w - ww >= 12) IC.push({ w: ww, y: yT, mid: cx, hL, hR }); break } } }
+    const inn = IC.length ? IC[Math.max(0, Math.min(IC.length - 1, +rg.vk || 0))] : null;
+    const out = { w, y: 8, mid: W / 2, hL: hOf(rL, w), hR: hOf(rR, w) }, P = rg.vin !== false && inn ? inn : out;
     const lx = Math.round(P.mid - P.w - gap / 2), rx = Math.round(P.mid + gap / 2);
     const L_ = { x: lx, y: P.y, h: P.hL }, R_ = { x: rx, y: P.y, h: P.hR }, me = T_ ? L_ : R_, th = T_ ? R_ : L_, band = P.y + Math.max(P.hL, P.hR) + 8;
     const v = { "--w": P.w + "px", "--cw": (2 * P.w + gap) + "px", "--tx": th.x + "px", "--ty": th.y + "px", "--th": th.h + "px", "--mx": me.x + "px", "--my": me.y + "px", "--mh": me.h + "px", "--sx": lx + "px", "--sy": (band) + "px" };
     for (const k in v) if (d.style.getPropertyValue(k) !== v[k]) d.style.setProperty(k, v[k]);
     d.classList.toggle("in", P === inn);
     try { const fw = frame.contentWindow, oT = Math.round(out.y + Math.max(out.hL, out.hR) + 8 - fr.top), iT = inn ? Math.round(inn.y + Math.max(inn.hL, inn.hR) + 8 - fr.top) : 0, oW = 2 * out.w + gap, iW = inn ? 2 * inn.w + gap : 0;
-      if (fw && (fw.sdRingTop !== oT || fw.sdRingTopW !== oW || (fw.sdRingInTop || 0) !== iT || (fw.sdRingInW || 0) !== iW)) { fw.sdRingTop = oT; fw.sdRingTopW = oW; fw.sdRingInTop = iT; fw.sdRingInW = iW; fw.document.dispatchEvent(new CustomEvent("mt:top")) } } catch (e) { }
+      const iC = IC.map(c => Math.round(c.y + Math.max(c.hL, c.hR) + 8 - fr.top) + ":" + (2 * c.w + gap)).join(",");
+      if (fw && (fw.sdRingTop !== oT || fw.sdRingTopW !== oW || (fw.sdRingInTop || 0) !== iT || (fw.sdRingInW || 0) !== iW || (fw.sdRingInC || "") !== iC)) { fw.sdRingTop = oT; fw.sdRingTopW = oW; fw.sdRingInTop = iT; fw.sdRingInW = iW; fw.sdRingInC = iC; fw.document.dispatchEvent(new CustomEvent("mt:top")) } } catch (e) { }
     return true;
   }
   function sideUpd(d) {                                                // true — вигляд «обабіч» увімкнено і розставлено
@@ -1328,7 +1332,8 @@
     for (const k in v) if (d.style.getPropertyValue(k) !== v[k]) d.style.setProperty(k, v[k]);
     return true;
   }
-  setInterval(() => { const d = $(".mt-dock"); if (d && (sideWant() || d.classList.contains("side") || ringGeo())) sizeUpd() }, 1000);   // сторінка в рамці змінилася, відео змінило розмір
+  setInterval(() => { const d = $(".mt-dock"); if (d && (sideWant() || d.classList.contains("side") || ringGeo())) sizeUpd() }, 1000);
+  window.sdMeetSize = () => { const d = $(".mt-dock"); if (d) sizeUpd() };           // 14.12: круг в рамке сменил размер окон (sdRing.vk) — сразу   // сторінка в рамці змінилася, відео змінило розмір
   frame.addEventListener("load", () => { setTimeout(() => { const d = $(".mt-dock"); if (d) sizeUpd() }, 60);
     try { frame.contentDocument.addEventListener("gm:ring", () => { const d = $(".mt-dock"); if (d) sizeUpd() }) } catch (e) { } });
   function dragOn(d) {
