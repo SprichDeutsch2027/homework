@@ -72,7 +72,12 @@
       aiKeySave: "Зберегти й перевірити", aiKeyDel: "Видалити ключ", aiKeyNote: "Ключ зберігається лише на цьому комп'ютері й учню не передається.", aiCheck: "Перевіряю ключ…",
       aiBad: "Ключ не підійшов — перевірте, що скопіювали його повністю", aiLimit: "Gemini просить зачекати (ліміт запитів) — спробуйте за хвилину", aiNet: "Браузер не достукався до Gemini — перевірте інтернет; блокувальник реклами може заважати",
       aiSlow: "Gemini не встиг відповісти за хвилину — спробуйте ще раз",
-      aiParse: "Gemini відповів незрозуміло — натисніть Enter ще раз", aiErr: "Gemini не відповів — спробуйте ще раз" },
+      aiParse: "Gemini відповів незрозуміло — натисніть Enter ще раз", aiErr: "Gemini не відповів — спробуйте ще раз",
+      hw: "ДЗ", hwOpen: "✍ Перевірка ДЗ: встав текст учня, виділи помилку — впиши правильно", hwMenu: "✍ Перевірка ДЗ", hwHead: "✍ Перевірка ДЗ", hwPh: "Встав або набери текст учня…",
+      hwGo: "Перевіряти →", hwGoHint: "Ctrl+Enter — перевіряти · Esc — згорнути", hwHint: "Виділи помилку → впиши правильно → Enter. Порожньо — лише червоним. Клацни на позначку — змінити.",
+      hwFix: "Правильно…", hwFixOk: "Виправити (Enter)", hwFixDel: "Прибрати позначку", hwEditT: "Змінити текст учня", hwMin: "Згорнути (Esc) — продовжиш потім", hwSave: "Зберегти перевірку на сторінці",
+      hwN: n => `${n} ${n % 10 === 1 && n % 100 !== 11 ? "помилка" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "помилки" : "помилок"}`, hwNone: "без помилок",
+      hwDraft: "Перевірка ДЗ згорнута — натисни, щоб продовжити", hwChecks: w => `${w} перевіряє ДЗ…`, hwSure: "Стерти всю перевірку? Натисни ✕ ще раз", hwFree: "Потягни за верхню планку — дошка залишиться там, де відпустиш" },
     ru: { btn: "Пометки", title: "Пометки на полях", add: "＋ Новая пометка", pick: "Щёлкни там, где писать пометку — у строки или на упражнении (Esc — отмена)", drag: "Потяни, чтобы перенести", plus: "Пометка к этой строке",
       ph: "Пометка… Строки на языке урока переведу сам", save: "Сохранить", cancel: "Отмена", edit: "Изменить", del: "Удалить", more: "＋ Ещё пометка",
       me: "Я", teacher: "Преподаватель", student: "Ученик", hide: "🙈 Скрыть пометки", show: "👁 Показать пометки",
@@ -97,7 +102,12 @@
       aiKeySave: "Сохранить и проверить", aiKeyDel: "Удалить ключ", aiKeyNote: "Ключ хранится только на этом компьютере и ученику не передаётся.", aiCheck: "Проверяю ключ…",
       aiBad: "Ключ не подошёл — проверьте, что скопировали его целиком", aiLimit: "Gemini просит подождать (лимит запросов) — попробуйте через минуту", aiNet: "Браузер не достучался до Gemini — проверьте интернет; блокировщик рекламы может мешать",
       aiSlow: "Gemini не успел ответить за минуту — попробуйте ещё раз",
-      aiParse: "Gemini ответил непонятно — нажмите Enter ещё раз", aiErr: "Gemini не ответил — попробуйте ещё раз" } };
+      aiParse: "Gemini ответил непонятно — нажмите Enter ещё раз", aiErr: "Gemini не ответил — попробуйте ещё раз",
+      hw: "ДЗ", hwOpen: "✍ Проверка ДЗ: вставь текст ученика, выдели ошибку — впиши правильно", hwMenu: "✍ Проверка ДЗ", hwHead: "✍ Проверка ДЗ", hwPh: "Вставь или набери текст ученика…",
+      hwGo: "Проверять →", hwGoHint: "Ctrl+Enter — проверять · Esc — свернуть", hwHint: "Выдели ошибку → впиши правильно → Enter. Пусто — только красным. Щёлкни на пометку — изменить.",
+      hwFix: "Правильно…", hwFixOk: "Исправить (Enter)", hwFixDel: "Убрать пометку", hwEditT: "Изменить текст ученика", hwMin: "Свернуть (Esc) — продолжишь потом", hwSave: "Сохранить проверку на странице",
+      hwN: n => `${n} ${n % 10 === 1 && n % 100 !== 11 ? "ошибка" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "ошибки" : "ошибок"}`, hwNone: "без ошибок",
+      hwDraft: "Проверка ДЗ свёрнута — нажми, чтобы продолжить", hwChecks: w => `${w} проверяет ДЗ…`, hwSure: "Стереть всю проверку? Нажми ✕ ещё раз", hwFree: "Потяни за верхнюю планку — доска останется там, где отпустишь" } };
   const t = () => T[L()] || T.uk;
   const FINE = () => matchMedia("(pointer:fine)").matches;
   const hhmm = ms => { try { return new Date(ms).toLocaleTimeString(L() === "ru" ? "ru-RU" : "uk-UA", { hour: "2-digit", minute: "2-digit" }) } catch (e) { return "" } };
@@ -122,6 +132,9 @@
     if (typeof it.r === "string" && it.r.trim()) o.r = clip(it.r, 600);
     if (it.w) { o.w = it.w === 2 ? 2 : 1; o.px = Math.max(0, Math.min(980, +it.px | 0)); o.py = Math.max(0, Math.min(980, +it.py | 0)) }
     if (o.w === 2 && it.ai) { const r = aiClean(it.ai); if (r) o.ai = r; else o.w = 1 }   // 05.12: ✨ AI-нотатка (переклад і 2 приклади)
+    if (it.w === 3 && it.hw) { const h = hwClean(it.hw); if (h) { o.w = 3; o.hw = h } }   // 14.12: ✍ перевірка ДЗ (текст учня + позначки)
+    if (o.w && it.rp && typeof it.rp === "object" && isFinite(+it.rp.x) && isFinite(+it.rp.y))         // 14.12: місце дошки біля круга (покладена вручну)
+      o.rp = { x: Math.round(Math.max(-4000, Math.min(4000, +it.rp.x))), y: Math.round(Math.max(-4000, Math.min(4000, +it.rp.y))) };
     return o;
   }
   /* злити список b у сховище k: новіше (ed / at) перемагає; повертає {ch — у нас змінилося, lack — у них чогось немає} */
@@ -366,6 +379,7 @@
      Записи старої великої дошки (px/py без a.x) лягають на те саме місце вправи. */
   const MARK = ["#1C2238", "#1F5FD1", "#D2353F", "#12875A", "#8A3FD1"];
   const BW = () => Math.max(220, Math.min(300, R.clientWidth - 24));
+  const HWW = () => Math.max(240, Math.min(440, R.clientWidth - 24));                 // 14.12: ✍ перевірка ДЗ
   const BD = { ed: null, el: null, ta: null, drag: null, lT: 0, gh: new Map(), col: Math.max(0, Math.min(MARK.length - 1, +LS("sd_mn_bdc") || 0)) };
   const bdL = document.createElement("div"); bdL.className = "smn-layer smn-bdl";
   bdL.innerHTML = `<button type="button" class="smn-bdt"><span class="smn-bdtw" aria-hidden="true"></span><span class="smn-bdtl"></span></button><div class="smn-wbs"></div>`;
@@ -385,14 +399,15 @@
     const el = resolve(it.a); if (!el || !el.isConnected || !el.getClientRects().length) return null; const er = el.getBoundingClientRect();
     return { el, er, x: it.a.x != null ? it.a.x : (it.px || 0) / 1000 * er.width, y: it.a.y != null ? it.a.y : (it.py || 0) / 1000 * Math.max(er.height, 380) };
   }
-  function bdSpot(it) {
-    const p = bdXY(it); if (!p) return null; const o = bdL.getBoundingClientRect(), w = BW();
+  function bdSpot(it, w) {
+    const p = bdXY(it); if (!p) return null; const o = bdL.getBoundingClientRect(); w = w || BW();
     return { left: Math.max(4, Math.min(R.scrollWidth - w - 6, p.er.left - o.left + p.x)), top: Math.max(4, p.er.top - o.top + p.y) };
   }
   const bdPx = a => { const el = resolve(a), r = el && el.getBoundingClientRect(); if (!r || !r.width) return { px: 0, py: 0 };
     return { px: ci(a.x / r.width * 1000, 0, 980), py: ci(a.y / Math.max(r.height, 380) * 1000, 0, 980) } };
   function wbHtml(it, ghost) {
     if (it.ai || it.k === "ai") return aiHtml(it, ghost);
+    if (it.hw || it.k === "hw") return hwHtml(it, ghost);
     const tt = t(), m = !ghost && mine(it), del = !ghost && canDelB(it);
     return `<div class="smn-wb${ghost ? " ghost" : ""}${m ? " mine" : ""}" data-id="${esc(it.id)}" style="--mk:${mkOf(it)};--tilt:${ghost ? 0 : (tilt(it.id) * .5).toFixed(2)}deg"${m ? ` title="${esc(tt.bdEdit)}"` : ""}>
       <div class="smn-wbh"><b>${esc(ghost ? tt.bdWrites(whoOf(it)) : whoOf(it))}</b>${ghost ? "" : `<small>${hhmm(it.at)}</small>`}<span class="smn-sp"></span>${del ? `<button type="button" data-b="del" title="${esc(tt.bdDel)}" aria-label="${esc(tt.bdDel)}">✕</button>` : ""}</div>
@@ -402,6 +417,8 @@
     const tt = t(), p = PG(); bdL.hidden = !p; if (!p) return;
     bTab.hidden = !EXS().length; bTab.querySelector(".smn-bdtl").textContent = tt.bd; bTab.title = tt.bdOpen; bTab.setAttribute("aria-label", tt.bdOpen);
     aTab.hidden = bTab.hidden || ROLE !== "t"; aTab.title = tt.aiOpen; aTab.setAttribute("aria-label", tt.aiOpen);
+    const hk = hwHas(); hTab.hidden = aTab.hidden; hTab.querySelector(".smn-bdtl").textContent = tt.hw; hTab.classList.toggle("has", hk);
+    { const ht = hk ? tt.hwDraft : tt.hwOpen; hTab.title = ht; hTab.setAttribute("aria-label", ht) }
     const edId = BD.ed && BD.ed.id, gh = [...BD.gh.values()].filter(g => g.p === PAGE);
     const its = hidden ? [] : bview().filter(x => x.id !== edId && !BD.gh.has(x.id));
     if (!BD.drag) bWrap.innerHTML = its.map(it => wbHtml(it)).join("") + gh.map(g => wbHtml(g, true)).join("");
@@ -413,23 +430,44 @@
   function RING() { const r = window.sdRing; return r && r.on && r.card && r.card.isConnected ? r : null }
   const ringX = (rg, y, r) => { const k = (y - rg.cy) / r; return Math.abs(k) >= 1 ? 0 : r * Math.sqrt(1 - k * k) };
   let ringCard = null;
+  /* 14.12: язычки «Дошка», «AI», «ДЗ» — стовпчиком, посередині на висоті yc */
+  function tabsAt(x, yc, edge) {
+    const L_ = [bTab, aTab, hTab].filter(b => !b.hidden), hs = L_.map(b => b.offsetHeight || 60), tot = hs.reduce((a, b) => a + b, 0) + 8 * (L_.length - 1);
+    let y = yc - tot / 2; L_.forEach((b, i) => { b.style.opacity = ""; Object.assign(b.style, { left: x + "px", top: y + "px" }); b.classList.toggle("edge", !!edge); y += hs[i] + 8 });
+  }
+  /* 14.12 («відкріпити дошку»): у крузі дошку можна покласти куди завгодно — rp = місце лівого верхнього кута від центру круга
+     в тисячних частках півосей зовнішнього кільця (x — Rox, y — Ro), тож на іншому екрані вона ляже туди ж відносно круга */
+  const rpOf = (x, y, rg) => ({ x: ci((x - rg.cx) / (rg.Rox || rg.Ro || rg.R) * 1000, -4000, 4000), y: ci((y - rg.cy) / (rg.Ro || rg.R) * 1000, -4000, 4000) });
+  function rpPlace(el, rp, rg) {
+    const o = bdL.getBoundingClientRect(), w = el.offsetWidth || 240, h = Math.min(el.offsetHeight || 80, innerHeight * .6);
+    const x = Math.max(4, Math.min(R.clientWidth - w - 4, rg.cx + rp.x / 1000 * (rg.Rox || rg.Ro || rg.R))), y = Math.max(4, Math.min(innerHeight - h - 4, rg.cy + rp.y / 1000 * (rg.Ro || rg.R)));
+    Object.assign(el.style, { left: (x - o.left) + "px", top: (y - o.top) + "px" });
+  }
+  /* поклали дошку, на якій пишемо: у крузі — вільне місце (і наступна нова відкриється там же), на аркуші — до вправи під кутом */
+  function edDrop(el, x, y) {
+    const ed = BD.ed; if (!ed) return; const rg = RING();
+    if (rg) { ed.rp = rpOf(x, y, rg); ed.rpD = true; LS("sd_mn_rp_" + (ed.k || "b"), JSON.stringify(ed.rp)) } else ed.a = dropAnchor(el, x, y, ed.a);
+    bdPos(); liveSend();
+  }
+  const rpLast = k => { const v = jp(LS("sd_mn_rp_" + k), null); return v && isFinite(+v.x) && isFinite(+v.y) ? { x: +v.x, y: +v.y } : null };
   function ringPos(rg) {                  // v3 (12.12): дошечки, ✨ AI и 📌 пометки — карточками на полупрозрачном внешнем круге (sdRing.Ro … Ro2), центром на его средней линии
     const W = R.clientWidth, H = innerHeight, Ro = rg.Ro || rg.R + 58, Ro2 = rg.Ro2 || Ro + 220, Rm2 = (Ro + Ro2) / 2, Rox = rg.Rox || Ro, Ro2x = rg.Ro2x || Ro2, Rmx = (Rox + Ro2x) / 2,   // v4: овал — своя полуось по x
       sw = Math.round(Math.max(170, Math.min(240, Ro2x - Rox - 14)));
     const top0 = Math.max(rg.cy - Rm2 * .62, (rg.top || 0) > 30 ? rg.top + 8 : 8), bot = H - 64;
-    const hb = bTab.offsetHeight || 90, two = !aTab.hidden, tw = bTab.offsetWidth || 30, tx = rg.cx + (rg.Rx || rg.R) + Math.max(2, ((Ro - rg.R) - tw) / 2), ty = rg.cy + 6 - (hb + (two ? (aTab.offsetHeight || 60) + 8 : 0)) / 2;
-    bTab.style.opacity = ""; aTab.style.opacity = ""; Object.assign(bTab.style, { left: tx + "px", top: ty + "px" }); bTab.classList.remove("edge");
-    if (two) Object.assign(aTab.style, { left: tx + "px", top: (ty + hb + 8) + "px" });
+    const tw = bTab.offsetWidth || 30, tx = rg.cx + (rg.Rx || rg.R) + Math.max(2, ((Ro - rg.R) - tw) / 2);
+    tabsAt(tx, rg.cy + 6, false);
+    const hwW = Math.round(Math.max(sw, Math.min(440, rg.cx - Rox - 16)));          // 14.12: ✍ перевірка ДЗ — ширша (текст учня)
     const its = [...bWrap.querySelectorAll(".smn-wb")].filter(b => !b.classList.contains("drag")).map(b => { const id = b.dataset.id, gh = b.classList.contains("ghost"),
-      it = gh ? BD.gh.get(id) : bview().find(x => x.id === id), el = it && resolve(it.a); return { b, it, gh, mine: el === rg.card, at: (it && it.at) || 0, L: bdL } });
-    its.forEach(x => { x.b.hidden = !x.mine; if (x.mine) x.b.style.width = sw + "px" });
+      it = gh ? BD.gh.get(id) : bview().find(x => x.id === id), el = it && resolve(it.a); return { b, it, gh, mine: el === rg.card, at: (it && it.at) || 0, L: bdL, rp: it && it.rp } });
+    its.forEach(x => { x.b.hidden = !x.mine; if (x.mine) x.b.style.width = (x.b.classList.contains("smn-hw") ? hwW : sw) + "px" });
     const notes = [];
     if (layer._g) layer.querySelectorAll(".smn-ln").forEach(x => x.remove());
     if (layer._g) layer._g.forEach((L_, el) => { const box = layer.querySelector(`.smn-g[data-k="${anchorKey(el)}"]`); if (!box) return;
       const vis = rg.card.contains(el) && el.getClientRects().length > 0 && (L_.length || (draft && !draft.id && draftEl() === el)); box.style.display = vis ? "" : "none";
       if (vis) { box.style.width = sw + "px"; notes.push({ b: box, at: Math.min(...L_.map(x => x.at || 9e15), draft && !draft.id && draftEl() === el ? Date.now() : 9e15), L: layer }) } });
     const fresh = ringCard !== rg.card; ringCard = rg.card;
-    const on = its.filter(x => x.mine && !x.gh).concat(notes).sort((a, b) => a.at - b.at), col = { r: top0, l: top0 };
+    const on = its.filter(x => x.mine && !x.gh && !x.rp).concat(notes).sort((a, b) => a.at - b.at), col = { r: top0, l: top0 };
+    its.filter(x => x.mine && !x.gh && x.rp).forEach(x => rpPlace(x.b, x.rp, rg));                // 14.12: поклали вручну — лежить там, де поклали
     let n = 0; const place = (x, side) => { const b = x.b, h = b.offsetHeight || 80, o = x.L.getBoundingClientRect(); let y = col[side];
       const botS = sd => Math.min(bot, window.sdSideMenu && window.sdSideMenu[sd] ? window.sdSideMenu[sd] - 10 : 1e9);     // 13.12: снизу по бокам — меню сайта
       if (y + h > botS(side) && col[side === "r" ? "l" : "r"] + h <= botS(side === "r" ? "l" : "r")) { side = side === "r" ? "l" : "r"; y = col[side] }
@@ -440,25 +478,25 @@
     on.forEach((x, i) => { place(x, n++ % 2 ? "l" : "r"); if (fresh) { x.b.classList.remove("smn-orb"); void x.b.offsetWidth; x.b.style.setProperty("--od", (i * 70) + "ms"); x.b.classList.add("smn-orb") } });
     /* новая / изменяемая дошечка и «живая» чужая — на внешнем круге сбоку, посередине; сторона — где меньше карточек */
     const fr = col.r <= col.l ? "r" : "l", ob = bdL.getBoundingClientRect(), fx = fr === "r" ? Math.min(W - sw - 6, Math.max(rg.cx + Rox + 8, rg.cx + Rmx - sw / 2)) : Math.max(6, Math.min(rg.cx - Rox - 8 - sw, rg.cx - Rmx - sw / 2)), fy = rg.cy - 90;
-    its.filter(x => x.mine && x.gh).forEach((x, i) => Object.assign(x.b.style, { left: (fx - ob.left) + "px", top: (fy + 20 + i * 30 - ob.top) + "px" }));
-    if (BD.el && BD.ed && !BD.el.classList.contains("drag")) Object.assign(BD.el.style, { left: (fx - ob.left) + "px", top: (fy - ob.top) + "px", width: Math.max(sw, 220) + "px" });
+    its.filter(x => x.mine && x.gh).forEach((x, i) => x.rp ? rpPlace(x.b, x.rp, rg) : Object.assign(x.b.style, { left: (fx - ob.left) + "px", top: (fy + 20 + i * 30 - ob.top) + "px" }));
+    if (BD.el && BD.ed && !BD.el.classList.contains("drag")) {
+      const hw = BD.ed.k === "hw", w = hw ? hwW : Math.max(sw, 220); BD.el.style.width = w + "px";
+      if (BD.ed.rp) rpPlace(BD.el, BD.ed.rp, rg);
+      else { const x = hw ? (fr === "r" ? Math.min(W - w - 6, rg.cx + Rox + 8) : Math.max(6, rg.cx - Rox - 8 - w)) : fx, h = BD.el.offsetHeight || 200;
+        Object.assign(BD.el.style, { left: (x - ob.left) + "px", top: (Math.max(8, Math.min(fy, H - h - 12)) - ob.top) + "px" }) } }
   }
   document.addEventListener("gm:ring", () => { try { render() } catch (e) { bdPos() } });
   function bdPos() {
-    if (bdL.hidden) return; const W = R.clientWidth; { const rg = RING(); if (rg) { bTab.classList.toggle("off", !!BD.ed); aTab.classList.toggle("off", !!BD.ed); return ringPos(rg) } }
+    if (bdL.hidden) return; const W = R.clientWidth; { const rg = RING(); if (rg) { [bTab, aTab, hTab].forEach(b => b.classList.toggle("off", !!BD.ed)); return ringPos(rg) } }
     /* язичок: біля правого краю вправи, посередині її видимої частини */
-    const ex = curEx(); bTab.classList.toggle("off", !!BD.ed); aTab.classList.toggle("off", !!BD.ed);
+    const ex = curEx(); [bTab, aTab, hTab].forEach(b => b.classList.toggle("off", !!BD.ed));
     if (ex) { const er = ex.getBoundingClientRect(), pr = PG().getBoundingClientRect(), top = Math.max(er.top, 64), bot = Math.min(er.bottom, innerHeight - 10);
-      const two = !aTab.hidden, hb = bTab.offsetHeight, ha = two ? aTab.offsetHeight + 8 : 0;
-      if (bot - top < 40) { bTab.style.opacity = "0"; aTab.style.opacity = "0" }
-      else { bTab.style.opacity = ""; aTab.style.opacity = ""; const w = bTab.offsetWidth || 30, x = Math.min(W - w, Math.max(er.right + 2, pr.right - w - 2)), y = (top + bot) / 2 - (hb + ha) / 2;
-        Object.assign(bTab.style, { left: x + "px", top: y + "px" }); bTab.classList.toggle("edge", x >= W - w);
-        if (two) { Object.assign(aTab.style, { left: x + "px", top: (y + hb + 8) + "px" }); aTab.classList.toggle("edge", x >= W - w) } } }
-    const w = BW() + "px";
+      if (bot - top < 40) [bTab, aTab, hTab].forEach(b => b.style.opacity = "0");
+      else { const w = bTab.offsetWidth || 30, x = Math.min(W - w, Math.max(er.right + 2, pr.right - w - 2)); tabsAt(x, (top + bot) / 2, x >= W - w) } }
     bWrap.querySelectorAll(".smn-wb").forEach(b => { if (b.classList.contains("drag")) return;
-      const id = b.dataset.id, it = b.classList.contains("ghost") ? BD.gh.get(id) : bview().find(x => x.id === id), s = it && bdSpot(it);
-      b.hidden = !s; if (s) Object.assign(b.style, { left: s.left + "px", top: s.top + "px", width: w }) });
-    if (BD.el && BD.ed && !BD.el.classList.contains("drag")) { const s = bdSpot(BD.ed); if (s) Object.assign(BD.el.style, { left: s.left + "px", top: s.top + "px", width: w }) }
+      const id = b.dataset.id, it = b.classList.contains("ghost") ? BD.gh.get(id) : bview().find(x => x.id === id), hw = b.classList.contains("smn-hw"), s = it && bdSpot(it, hw ? HWW() : BW());
+      b.hidden = !s; if (s) Object.assign(b.style, { left: s.left + "px", top: s.top + "px", width: (hw ? HWW() : BW()) + "px" }) });
+    if (BD.el && BD.ed && !BD.el.classList.contains("drag")) { const ww = BD.ed.k === "hw" ? HWW() : BW(), s = bdSpot(BD.ed, ww); if (s) Object.assign(BD.el.style, { left: s.left + "px", top: s.top + "px", width: ww + "px" }) }
   }
   /* дошка, на якій зараз пишемо */
   function bdEd() {
@@ -467,6 +505,7 @@
     if (BD.el && BD.el._ed === ed) { BD.el.style.setProperty("--mk", MARK[ed.c] || MARK[0]); return }
     if (BD.el) BD.el.remove();
     if (ed.k === "ai") return aiEd(ed);
+    if (ed.k === "hw") return hwEd(ed);
     const tt = t(), el = BD.el = document.createElement("div"); el._ed = ed; el.className = "smn-wb smn-wbe"; el.style.setProperty("--mk", MARK[ed.c] || MARK[0]);
     el.setAttribute("role", "group"); el.setAttribute("aria-label", tt.bdEx);
     el.innerHTML = `<div class="smn-wbh smn-wbbar" title="${esc(tt.drag)}"><span class="smn-bdmk" role="group" aria-label="${esc(tt.bdMark)}">${MARK.map((c, i) =>
@@ -492,7 +531,7 @@
     bar.addEventListener("pointermove", e => { const D = BD.edrag; if (!D || e.pointerId !== D.pid) return; const o = bdL.getBoundingClientRect();
       el.style.left = (e.clientX - D.dx - o.left) + "px"; el.style.top = (e.clientY - D.dy - o.top) + "px" });
     const up = e => { const D = BD.edrag; if (!D || e.pointerId !== D.pid) return; BD.edrag = null; el.classList.remove("drag");
-      ed.a = dropAnchor(el, e.clientX - D.dx, e.clientY - D.dy, ed.a); bdPos(); liveSend(); ta.focus({ preventScroll: true }) };
+      edDrop(el, e.clientX - D.dx, e.clientY - D.dy); ta.focus({ preventScroll: true }) };
     bar.addEventListener("pointerup", up); bar.addEventListener("pointercancel", up);
     bdL.appendChild(el); grow();
     setTimeout(() => { if (BD.ta === ta) { ta.focus({ preventScroll: true }); ta.setSelectionRange(ta.value.length, ta.value.length) } }, 30);
@@ -505,35 +544,40 @@
     const a = (ex && ex !== el0 && anchorOf(ex)) || Object.assign({}, a0), r = tg.getBoundingClientRect();
     a.x = ci(cx - r.left, -600, 1600); a.y = ci(cy - r.top, -400, 6000); return a;
   }
+  function bdAway() { if (!BD.ed) return; if (BD.ed.k === "hw") hwMin(); else bdSave() }      // 14.12: перевірку ДЗ не зберігаємо мимохідь — згортаємо
   function bdNew(ex) {
-    ex = ex || curEx(); if (!ex) return; if (BD.ed) bdSave();
+    ex = ex || curEx(); if (!ex) return; bdAway();
     const a = anchorOf(ex); if (!a) return; const er = ex.getBoundingClientRect(), w = BW();
     a.x = ci(er.width - w - 12, 0, 1600); a.y = ci(Math.max(er.top, 70) - er.top + 10, 0, Math.max(0, er.height - 90));   // праворуч угорі видимої частини вправи
     if (hidden) { hidden = false; LS("sd_mn_hide", null) }
-    BD.ed = { id: null, nid: nid(), a, c: BD.col, v: "" }; bdRender(); liveSend(true);
+    BD.ed = { id: null, nid: nid(), a, c: BD.col, v: "", rp: rpLast("b") }; bdRender(); liveSend(true);
   }
   function bdOpen(it) {
-    if (it.ai) return aiOpen(it);
-    if (BD.ed) bdSave(); const p = bdXY(it); if (!p) return;
+    if (it.ai) return aiOpen(it); if (it.hw) return hwOpen(it);
+    bdAway(); const p = bdXY(it); if (!p) return;
     const a = Object.assign({}, it.a, { x: Math.round(p.x), y: Math.round(p.y) }), c = it.c != null ? it.c : 0;
-    BD.ed = { id: it.id, nid: it.id, a, c, v: it.t, t0: it.t, c0: c, a0: JSON.stringify(it.a) }; bdRender(); liveSend(true);
+    BD.ed = { id: it.id, nid: it.id, a, c, v: it.t, t0: it.t, c0: c, a0: JSON.stringify(it.a), rp: it.rp || null, rpD: !!it.rp, rp0: JSON.stringify(it.rp || null) }; bdRender(); liveSend(true);
   }
   function bdSave() {
     if (BD.ed && BD.ed.k === "ai") return aiSave();
+    if (BD.ed && BD.ed.k === "hw") return hwSave();
     const ed = BD.ed; if (!ed) return; BD.ed = null; const v = String(ed.v || "").replace(/\s+$/, "").replace(/^\n+/, "");
     if (ed.id) {
       if (!v.trim()) delNote(ed.id);
-      else if (v !== ed.t0 || ed.c !== ed.c0 || JSON.stringify(ed.a) !== ed.a0) touch(ed.id, x => { x.t = clip(v, MAXT); x.c = ed.c; x.a = ed.a; Object.assign(x, bdPx(ed.a)) });
+      else if (v !== ed.t0 || ed.c !== ed.c0 || JSON.stringify(ed.a) !== ed.a0 || rpCh(ed)) touch(ed.id, x => { x.t = clip(v, MAXT); x.c = ed.c; x.a = ed.a; Object.assign(x, bdPx(ed.a)); rpSet(x, ed) });
       else bdRender();
-    } else if (v.trim()) addNote(ed.a, v, Object.assign({ id: ed.nid, w: 1, c: ed.c }, bdPx(ed.a)));
+    } else if (v.trim()) addNote(ed.a, v, Object.assign({ id: ed.nid, w: 1, c: ed.c }, bdPx(ed.a), ed.rpD && ed.rp ? { rp: ed.rp } : {}));
     else bdRender();
     liveEnd(ed);
   }
+  const rpCh = ed => !!ed.rpD && JSON.stringify(ed.rp || null) !== (ed.rp0 || "null");
+  const rpSet = (x, ed) => { if (ed.rpD && ed.rp) x.rp = ed.rp };
   function bdCancel() { const ed = BD.ed; if (!ed) return; BD.ed = null; bdRender(); liveEnd(ed) }
   /* живий текст: співрозмовник бачить, що пишемо (не зберігається) */
   function liveMsg(ed, end) {
     const m = { op: "live", p: PAGE, lv: end ? { id: ed.nid, end: 1 } : ed.k === "ai" ? { id: ed.nid, by: ROLE, k: "ai", a: ed.a, t: aiNorm(ed.q), st: ed.st || "", ai: ed.res && ed.resQ === aiNorm(ed.q) ? ed.res : null }
-      : { id: ed.nid, by: ROLE, a: ed.a, c: ed.c, t: clip(ed.v || "", MAXT) } };
+      : ed.k === "hw" ? { id: ed.nid, by: ROLE, k: "hw", a: ed.a, t: "", hw: { s: ed.s || "", m: ed.m || [] }, rp: ed.rpD ? ed.rp : null }
+      : { id: ed.nid, by: ROLE, a: ed.a, c: ed.c, t: clip(ed.v || "", MAXT), rp: ed.rpD ? ed.rp : null } };
     if (ROLE === "s") { m.dev = DEV; m.who = NICK() } return m;
   }
   function liveSend(now) {
@@ -545,8 +589,12 @@
   function liveRecv(m) {
     const v = m.lv; if (!v || typeof v !== "object" || !/^[\w-]{4,40}$/.test(v.id || "")) return;
     if (v.end) { if (BD.gh.delete(v.id) && m.p === PAGE) bdRender(); return }
-    const it = clean({ id: v.id, by: v.by, dev: m.dev, who: m.who, a: v.a, t: v.t, c: v.c, at: Date.now() });
+    const it = clean({ id: v.id, by: v.by, dev: m.dev, who: m.who, a: v.a, t: v.t, c: v.c, at: Date.now(), w: 1, rp: v.rp });
     if (!it || it.a.x == null) return; it.p = m.p; it.seen = Date.now();
+    if (v.k === "hw") { if (it.by !== "t") return; it.k = "hw"; it.hw = hwClean(v.hw) || { s: "", m: [] };                      // 14.12: ✍ перевірка ДЗ — лише викладач
+      const had2 = BD.gh.has(v.id); BD.gh.set(v.id, it); if (m.p !== PAGE) return;
+      const b2 = had2 && [...bWrap.querySelectorAll(".smn-wb.ghost")].find(x => x.dataset.id === v.id);
+      if (!b2) return bdRender(); b2.querySelector(".smn-hwbody").innerHTML = hwBody(it.hw, true); b2.querySelector(".smn-hwn").textContent = hwCount(it.hw); return bdPos() }
     if (v.k === "ai") { if (it.by !== "t") return; it.k = "ai"; it.ai = aiClean(v.ai); it.st = ["wait", "err"].includes(v.st) ? v.st : "";       // AI — лише викладач
       BD.gh.set(v.id, it); if (m.p === PAGE) bdRender(); return }
     const had = BD.gh.has(v.id); BD.gh.set(v.id, it); if (m.p !== PAGE) return;
@@ -566,13 +614,14 @@
     try { b.setPointerCapture(e.pointerId) } catch (x) { }
   });
   bWrap.addEventListener("pointermove", e => {
-    const D = BD.drag; if (!D || e.pointerId !== D.pid) return; if (RING()) return;              // в круге дошечки лежат по дуге сами
+    const D = BD.drag; if (!D || e.pointerId !== D.pid) return;                                   // 14.12: и в круге — куда положили, там и лежит
     if (!D.moved && Math.hypot(e.clientX - D.x0, e.clientY - D.y0) < 5) return; D.moved = true; D.el.classList.add("drag");
     const o = bdL.getBoundingClientRect(); D.el.style.left = (e.clientX - D.dx - o.left) + "px"; D.el.style.top = (e.clientY - D.dy - o.top) + "px";
   });
   const bdUp = e => {
     const D = BD.drag; if (!D || e.pointerId !== D.pid) return; BD.drag = null;
     if (!D.moved) return e.type === "pointerup" ? bdOpen(D.it) : undefined;
+    const rg = RING(); if (rg) { const rp = rpOf(e.clientX - D.dx, e.clientY - D.dy, rg); D.el.classList.remove("drag"); return touch(D.it.id, x => { x.rp = rp }) }
     const a = dropAnchor(D.el, e.clientX - D.dx, e.clientY - D.dy, D.it.a); D.el.classList.remove("drag");
     touch(D.it.id, x => { x.a = a; Object.assign(x, bdPx(a)) });
   };
@@ -657,16 +706,16 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
       <div class="smn-air">${aiResHtml(r, ghost ? it.st : "", ghost && it.st === "err" ? tt.aiErr : "")}</div></div>`;
   }
   function aiNew(ex) {
-    if (ROLE !== "t") return; ex = ex || curEx(); if (!ex) return; if (BD.ed) bdSave();
+    if (ROLE !== "t") return; ex = ex || curEx(); if (!ex) return; bdAway();
     const a = anchorOf(ex); if (!a) return; const er = ex.getBoundingClientRect(), w = BW();
     a.x = ci(er.width - w - 12, 0, 1600); a.y = ci(Math.max(er.top, 70) - er.top + 10, 0, Math.max(0, er.height - 90));
     if (hidden) { hidden = false; LS("sd_mn_hide", null) }
-    BD.ed = { k: "ai", id: null, nid: nid(), a, q: "", res: null, resQ: "", st: "", n: 0 }; bdRender(); liveSend(true);
+    BD.ed = { k: "ai", id: null, nid: nid(), a, q: "", res: null, resQ: "", st: "", n: 0, rp: rpLast("ai") }; bdRender(); liveSend(true);
   }
   function aiOpen(it) {
-    if (ROLE !== "t") return; if (BD.ed) bdSave(); const p = bdXY(it); if (!p) return;
+    if (ROLE !== "t") return; bdAway(); const p = bdXY(it); if (!p) return;
     const a = Object.assign({}, it.a, { x: Math.round(p.x), y: Math.round(p.y) }), q = it.ai.q || it.ai.w;
-    BD.ed = { k: "ai", id: it.id, nid: it.id, a, q, res: it.ai, resQ: aiNorm(q), st: "ok", n: 0, a0: JSON.stringify(it.a) }; bdRender(); liveSend(true);
+    BD.ed = { k: "ai", id: it.id, nid: it.id, a, q, res: it.ai, resQ: aiNorm(q), st: "ok", n: 0, a0: JSON.stringify(it.a), rp: it.rp || null, rpD: !!it.rp, rp0: JSON.stringify(it.rp || null) }; bdRender(); liveSend(true);
   }
   function aiAsk(ed, thenSave) {
     const q = aiNorm(ed.q); if (q.length < 2) return;
@@ -721,7 +770,7 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
     bar.addEventListener("pointermove", e => { const D = BD.edrag; if (!D || e.pointerId !== D.pid) return; const o = bdL.getBoundingClientRect();
       el.style.left = (e.clientX - D.dx - o.left) + "px"; el.style.top = (e.clientY - D.dy - o.top) + "px" });
     const up = e => { const D = BD.edrag; if (!D || e.pointerId !== D.pid) return; BD.edrag = null; el.classList.remove("drag");
-      ed.a = dropAnchor(el, e.clientX - D.dx, e.clientY - D.dy, ed.a); bdPos(); liveSend(); inp.focus({ preventScroll: true }) };
+      edDrop(el, e.clientX - D.dx, e.clientY - D.dy); inp.focus({ preventScroll: true }) };
     bar.addEventListener("pointerup", up); bar.addEventListener("pointercancel", up);
     bdL.appendChild(el); aiShow(ed);
     if (!LS("sd_ai_key")) aiKeyShow(true);
@@ -732,11 +781,185 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
     if (!q) return bdCancel();
     if (!ed.res || ed.resQ !== q) return aiAsk(ed, true);                            // відповіді ще немає — спершу спитати
     BD.ed = null; const ai = Object.assign({}, ed.res, { q }), ext = bdPx(ed.a);
-    if (ed.id) touch(ed.id, x => { x.t = clip(aiText(ai), MAXT); x.ai = ai; x.a = ed.a; Object.assign(x, ext) });
-    else addNote(ed.a, aiText(ai), Object.assign({ id: ed.nid, w: 2, ai }, ext));
+    if (ed.id) touch(ed.id, x => { x.t = clip(aiText(ai), MAXT); x.ai = ai; x.a = ed.a; Object.assign(x, ext); rpSet(x, ed) });
+    else addNote(ed.a, aiText(ai), Object.assign({ id: ed.nid, w: 2, ai }, ext, ed.rpD && ed.rp ? { rp: ed.rp } : {}));
     liveEnd(ed);
   }
   aTab.onclick = () => aiNew();
+
+  /* ---------- ✍ Перевірка ДЗ (14.12, за побажанням викладача) ----------
+     Язичок «ДЗ» — під «Дошка» й «AI» (на ободку круга або біля вправи), лише у викладача; учень бачить, як викладач перевіряє, і збережену перевірку.
+     Вставити (набрати) текст учня → «Перевіряти →» → виділити помилку мишею → біля виділеного поле «Правильно…» → Enter:
+     помилка — червоним і закреслено, поруч — правильний варіант зеленим «від руки» зі стрілочкою; порожньо + Enter — лише червоним хвилькою (хай знайде сам).
+     Клацнути позначку — змінити або 🗑 прибрати; виділити поверх старих позначок — вони замінюються. ✏️ — змінити текст (позначки переїжджають за своїми словами).
+     «–» / Esc — згорнути в язичок (червона крапка; чернетка — BD.hwKeep і localStorage sd_mn_hwd:<сторінка>, не губиться й після перезавантаження),
+     ✓ — зберегти на сторінці: запис w:3, hw {s — текст, m — [[від, до, «правильно»], …]}; t — те саме простим текстом «[помилка → правильно]» (файл, Нотатки, старий mn.js).
+     Як усі дошки — тягнеться за верхню планку куди завгодно і лежить там, де поклали (rp). */
+  const HWMAX = 6000;
+  const hTab = document.createElement("button"); hTab.type = "button"; hTab.className = "smn-bdt smn-hwtab"; hTab.innerHTML = `<span class="smn-hwz" aria-hidden="true">✍</span><span class="smn-bdtl">ДЗ</span>`;
+  bdL.insertBefore(hTab, bWrap);
+  function hwClean(o) {
+    if (!o || typeof o !== "object" || typeof o.s !== "string") return null; const s = o.s.slice(0, HWMAX); if (!s.trim()) return null;
+    let last = 0; const m = (Array.isArray(o.m) ? o.m : []).map(x => Array.isArray(x) && isFinite(+x[0]) && isFinite(+x[1]) ? [Math.round(+x[0]), Math.round(+x[1]), clip(typeof x[2] === "string" ? x[2] : "", 300)] : null)
+      .filter(x => x && x[0] >= 0 && x[1] > x[0] && x[1] <= s.length).sort((a, b) => a[0] - b[0]).filter(x => { if (x[0] < last) return false; last = x[1]; return true }).slice(0, 400);
+    return { s, m };
+  }
+  const hwText = h => { let o = 0, out = "✍ "; h.m.forEach(([a, b, r]) => { out += h.s.slice(o, a) + (r ? `[${h.s.slice(a, b)} → ${r}]` : `[${h.s.slice(a, b)} ✗]`); o = b }); return clip(out + h.s.slice(o), MAXT) };
+  const hwCount = h => !h || !String(h.s || "").trim() ? "" : h.m.length ? t().hwN(h.m.length) : t().hwNone;
+  const HWD = () => "sd_mn_hwd:" + PAGE;
+  const hwHas = () => !!BD.hwKeep || (ROLE === "t" && !!LS(HWD()));
+  const hwKeepLS = ed => LS(HWD(), JSON.stringify({ id: ed.id, nid: ed.nid, a: ed.a, s: ed.s || "", s0: ed.s0, m: ed.m || [], mode: ed.mode, rp: ed.rp, rpD: !!ed.rpD, rp0: ed.rp0 }));
+  function hwLoadLS() {
+    const o = jp(LS(HWD()), null); if (!o || typeof o !== "object" || !o.a || typeof o.s !== "string" || !/^[\w-]{4,40}$/.test(o.nid || "")) return null;
+    return { k: "hw", id: o.id || null, nid: o.nid, a: o.a, s: o.s.slice(0, HWMAX), s0: typeof o.s0 === "string" ? o.s0 : o.s, m: (hwClean({ s: o.s, m: o.m }) || { m: [] }).m, mode: o.mode === "chk" ? "chk" : "txt",
+      rp: o.rp && isFinite(+o.rp.x) ? o.rp : null, rpD: !!o.rpD, rp0: o.rp0 };
+  }
+  const ARW = `<svg class="smn-hwa" viewBox="0 0 22 14" aria-hidden="true"><path d="M2 11 C6 3 12 2 19 7"/><path d="M13.6 7.3 L19.4 7.4 L17.3 2.2"/></svg>`;
+  /* текст із позначками; pend — виділене зараз (ще без «правильно»): старі позначки під ним не показуємо — їх замінить нова */
+  function hwBody(h, ro, pend) {
+    const s = h.s || "", seg = (a, b) => b > a ? `<span data-o="${a}">${esc(s.slice(a, b))}</span>` : "";
+    let ms = (h.m || []).map((x, i) => ({ a: x[0], b: x[1], r: x[2], i }));
+    if (pend && pend.i < 0) { ms = ms.filter(x => x.b <= pend.a || x.a >= pend.b); ms.push({ a: pend.a, b: pend.b, p: 1 }); ms.sort((x, y) => x.a - y.a) }
+    let o = 0, out = "";
+    ms.forEach(x => { out += seg(o, x.a);
+      out += x.p ? `<span class="smn-hwp">${seg(x.a, x.b)}</span>`
+        : `<span class="smn-hwx${x.r ? "" : " solo"}${pend && pend.i === x.i ? " on" : ""}" data-m="${x.i}">${seg(x.a, x.b)}</span>${x.r ? `<span class="smn-hwf" data-m="${x.i}">${ARW}<b>${esc(x.r)}</b></span>` : ""}`;
+      o = x.b });
+    return out + seg(o, s.length);
+  }
+  /* місце в тексті учня для точки виділення (вузол, зсув): лише шматки з data-o; «правильно» — не текст учня */
+  function hwPos(root, node, off) {
+    const L_ = [...root.querySelectorAll("[data-o]")], r = document.createRange();
+    for (const e of L_) { const tn = e.firstChild; if (!tn) continue; const o = +e.dataset.o; r.setStart(tn, 0); r.setEnd(tn, tn.length);
+      let c; try { c = r.comparePoint(node, off) } catch (x) { return null }
+      if (c < 0) return o; if (c === 0) return node === tn ? o + off : o }
+    return -1;
+  }
+  function hwSel(ed, body) {
+    const sel = getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount) return false; const g = sel.getRangeAt(0);
+    if (!body.contains(g.startContainer) || !body.contains(g.endContainer)) return false;
+    const s = ed.s || "", fx = v => v == null ? null : v < 0 ? s.length : v;
+    let a = fx(hwPos(body, g.startContainer, g.startOffset)), b = fx(hwPos(body, g.endContainer, g.endOffset)); if (a == null || b == null) return false;
+    if (b < a) [a, b] = [b, a];
+    while (a < b && /\s/.test(s[a])) a++; while (b > a && /\s/.test(s[b - 1])) b--;
+    if (b <= a) return false;
+    sel.removeAllRanges(); ed.pend = { a, b, i: -1, v: "" }; hwDraw(ed); return true;
+  }
+  function hwPop(ed) {
+    const el = BD.el; if (!el || el._ed !== ed) return; const pop = el.querySelector(".smn-hwpop"), inp = pop.querySelector("input");
+    if (!ed.pend || ed.mode !== "chk") { pop.hidden = true; return }
+    pop.hidden = false; pop.querySelector('[data-e="pdel"]').hidden = ed.pend.i < 0; inp.value = ed.pend.v || "";
+    const tg = el.querySelector(".smn-hwp, .smn-hwx.on"), er = el.getBoundingClientRect(), r = (tg || el.querySelector(".smn-hwbody")).getBoundingClientRect(), pw = Math.min(280, er.width - 16);
+    pop.style.width = pw + "px"; pop.style.left = Math.max(8, Math.min(er.width - pw - 8, r.left - er.left - 6)) + "px"; pop.style.top = (r.bottom - er.top + 9) + "px";
+    pop.style.setProperty("--px", Math.max(12, Math.min(pw - 24, r.left - er.left - parseFloat(pop.style.left) + 6)) + "px");
+    setTimeout(() => { if (BD.el === el && !pop.hidden) { inp.focus({ preventScroll: true }); inp.select() } }, 20);
+  }
+  function hwDraw(ed) {
+    const el = BD.el; if (!el || el._ed !== ed) return; const tt = t(), chk = ed.mode === "chk", body = el.querySelector(".smn-hwbody");
+    el.querySelector(".smn-hwta").hidden = chk; el.querySelector(".smn-hwgo").hidden = chk; body.hidden = !chk;
+    if (chk) { const sc = body.scrollTop; body.innerHTML = hwBody(ed, false, ed.pend); body.scrollTop = sc }
+    el.querySelector(".smn-hwn").textContent = chk ? hwCount(ed) : "";
+    el.querySelector('[data-e="txt"]').hidden = !chk;
+    el.querySelector(".smn-wbhint").textContent = ed.sure ? tt.hwSure : chk ? tt.hwHint : tt.hwGoHint;
+    hwPop(ed); bdPos();
+  }
+  /* текст змінили — позначки шукають свої слова поруч зі старим місцем */
+  function hwRemap(m, s0, s) {
+    if (s0 === s) return m; const out = []; let from = 0;
+    m.forEach(([a, b, r]) => { const w = s0.slice(a, b); let best = -1, bd = 1e9, k = s.indexOf(w, from);
+      while (k >= 0) { const d = Math.abs(k - a); if (d < bd) { bd = d; best = k } else break; k = s.indexOf(w, k + 1) }
+      if (best >= 0) { out.push([best, best + w.length, r]); from = best + w.length } });
+    return out;
+  }
+  function hwGo(ed) { ed.s = clip(ed.s || "", HWMAX); ed.m = hwRemap(ed.m || [], ed.s0 != null ? ed.s0 : ed.s, ed.s); ed.s0 = ed.s; if (!ed.s.trim()) return false; ed.mode = "chk"; ed.pend = null; return true }
+  function hwFix(ed, r) {
+    const p = ed.pend; if (!p) return; r = clip(String(r || "").replace(/\s+/g, " ").trim(), 300);
+    if (p.i >= 0 && ed.m[p.i]) ed.m[p.i][2] = r;
+    else { ed.m = ed.m.filter(x => x[1] <= p.a || x[0] >= p.b); ed.m.push([p.a, p.b, r]); ed.m.sort((x, y) => x[0] - y[0]) }
+    ed.pend = null; hwDraw(ed); hwKeepLS(ed); liveSend();
+  }
+  function hwEd(ed) {
+    const tt = t(), el = BD.el = document.createElement("div"); el._ed = ed; el.className = "smn-wb smn-wbe smn-hw"; el.setAttribute("role", "group"); el.setAttribute("aria-label", tt.hwHead);
+    el.innerHTML = `<div class="smn-wbh smn-wbbar" title="${esc(tt.hwFree)}"><b class="smn-hwb">${esc(tt.hwHead)}</b><span class="smn-hwn"></span><span class="smn-sp"></span>
+      <button type="button" data-e="txt" title="${esc(tt.hwEditT)}" aria-label="${esc(tt.hwEditT)}">✏️</button><button type="button" class="smn-hwmin" data-e="min" title="${esc(tt.hwMin)}" aria-label="${esc(tt.hwMin)}">–</button>
+      <button type="button" class="smn-wbok" data-e="ok" title="${esc(tt.hwSave)}" aria-label="${esc(tt.hwSave)}">✓</button><button type="button" data-e="x" title="${esc(tt.bdClose)}" aria-label="${esc(tt.bdClose)}">✕</button></div>
+      <textarea class="smn-hwta" rows="7" maxlength="${HWMAX}" spellcheck="false" lang="${TL}" placeholder="${esc(tt.hwPh)}" aria-label="${esc(tt.hwPh)}"></textarea>
+      <div class="smn-hwgo"><button type="button" class="smn-b pri" data-e="go">${esc(tt.hwGo)}</button></div>
+      <div class="smn-hwbody" lang="${TL}" hidden></div><div class="smn-wbhint"></div>
+      <div class="smn-hwpop" hidden><input type="text" maxlength="300" spellcheck="false" autocomplete="off" lang="${TL}" placeholder="${esc(tt.hwFix)}" aria-label="${esc(tt.hwFix)}"><button type="button" class="smn-hwok" data-e="pok" title="${esc(tt.hwFixOk)}" aria-label="${esc(tt.hwFixOk)}">✓</button><button type="button" data-e="pdel" title="${esc(tt.hwFixDel)}" aria-label="${esc(tt.hwFixDel)}">🗑</button></div>`;
+    const ta = el.querySelector(".smn-hwta"), body = el.querySelector(".smn-hwbody"), pop = el.querySelector(".smn-hwpop"), inp = pop.querySelector("input");
+    ta.value = ed.s || "";
+    ta.oninput = () => { ed.s = ta.value; ed.sure = 0; hwKeepLS(ed); liveSend() };
+    ta.onkeydown = e => { e.stopPropagation(); if (e.key === "Escape") { e.preventDefault(); hwMin() } else if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); el.querySelector('[data-e="go"]').click() } };
+    inp.oninput = () => { if (ed.pend) ed.pend.v = inp.value };
+    inp.onkeydown = e => { e.stopPropagation();
+      if (e.key === "Escape") { e.preventDefault(); ed.pend = null; hwDraw(ed) }
+      else if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); hwFix(ed, inp.value) } };
+    const pick = () => setTimeout(() => { if (BD.ed === ed && ed.mode === "chk") hwSel(ed, body) }, 0);
+    body.addEventListener("mouseup", pick); body.addEventListener("touchend", pick); body.addEventListener("keyup", pick);
+    body.addEventListener("click", e => { const sel = getSelection(); if (sel && !sel.isCollapsed) return; const x = e.target.closest("[data-m]"); if (!x) { if (ed.pend) { ed.pend = null; hwDraw(ed) } return }
+      const i = +x.dataset.m, m = ed.m[i]; if (!m) return; ed.pend = { a: m[0], b: m[1], i, v: m[2] }; hwDraw(ed) });
+    el.addEventListener("mousedown", e => { if (e.target.closest(".smn-wbbar button,.smn-hwpop button")) e.preventDefault() });
+    el.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const k = b.dataset.e;
+      if (k !== "x" && ed.sure) { ed.sure = 0; hwDraw(ed) }
+      if (k === "go") { ed.s = ta.value; if (!hwGo(ed)) { ta.focus(); return } hwDraw(ed); hwKeepLS(ed); liveSend(); return }
+      if (k === "txt") { ed.mode = "txt"; ed.pend = null; ta.value = ed.s || ""; hwDraw(ed); hwKeepLS(ed); setTimeout(() => ta.focus({ preventScroll: true }), 20); return }
+      if (k === "min") return hwMin();
+      if (k === "ok") return hwSave();
+      if (k === "x") { if (!ed.id && (ed.s || "").trim() && !ed.sure) { ed.sure = 1; hwDraw(ed); clearTimeout(ed.sT); ed.sT = setTimeout(() => { if (ed.sure) { ed.sure = 0; hwDraw(ed) } }, 3500); return }
+        return hwDrop(ed) }
+      if (k === "pok") return hwFix(ed, inp.value);
+      if (k === "pdel") { const p = ed.pend; if (p && p.i >= 0) { ed.m.splice(p.i, 1); ed.pend = null; hwDraw(ed); hwKeepLS(ed); liveSend() } } });
+    const bar = el.querySelector(".smn-wbbar");                                        // перетягнути за верхню планку — лежить, де відпустили
+    bar.addEventListener("pointerdown", e => { if (e.button || e.target.closest("button")) return; e.preventDefault(); const r = el.getBoundingClientRect();
+      BD.edrag = { dx: e.clientX - r.left, dy: e.clientY - r.top, pid: e.pointerId }; el.classList.add("drag"); pop.hidden = true; try { bar.setPointerCapture(e.pointerId) } catch (x) { } });
+    bar.addEventListener("pointermove", e => { const D = BD.edrag; if (!D || e.pointerId !== D.pid) return; const o = bdL.getBoundingClientRect();
+      el.style.left = (e.clientX - D.dx - o.left) + "px"; el.style.top = (e.clientY - D.dy - o.top) + "px" });
+    const up = e => { const D = BD.edrag; if (!D || e.pointerId !== D.pid) return; BD.edrag = null; el.classList.remove("drag");
+      edDrop(el, e.clientX - D.dx, e.clientY - D.dy); hwKeepLS(ed); hwPop(ed) };
+    bar.addEventListener("pointerup", up); bar.addEventListener("pointercancel", up);
+    bdL.appendChild(el); hwDraw(ed);
+    if (ed.mode !== "chk") setTimeout(() => { if (BD.el === el) ta.focus({ preventScroll: true }) }, 30);
+  }
+  function hwNew(ex) {
+    if (ROLE !== "t") return; if (BD.ed && BD.ed.k === "hw") return;
+    const keep = BD.hwKeep || hwLoadLS();
+    if (keep) { bdAway(); BD.hwKeep = null; if (hidden) { hidden = false; LS("sd_mn_hide", null) } BD.ed = keep; bdRender(); liveSend(true); return }
+    ex = ex || curEx(); if (!ex) return; bdAway();
+    const a = anchorOf(ex); if (!a) return; const er = ex.getBoundingClientRect(), w = HWW();
+    a.x = ci(er.width - w - 12, 0, 1600); a.y = ci(Math.max(er.top, 70) - er.top + 10, 0, Math.max(0, er.height - 90));
+    if (hidden) { hidden = false; LS("sd_mn_hide", null) }
+    BD.ed = { k: "hw", id: null, nid: nid(), a, s: "", s0: "", m: [], mode: "txt", rp: rpLast("hw") }; bdRender(); liveSend(true);
+  }
+  function hwOpen(it) {
+    if (ROLE !== "t" || !it.hw) return; bdAway(); BD.hwKeep = null; LS(HWD(), null); const p = bdXY(it); if (!p) return;
+    const a = Object.assign({}, it.a, { x: Math.round(p.x), y: Math.round(p.y) });
+    BD.ed = { k: "hw", id: it.id, nid: it.id, a, s: it.hw.s, s0: it.hw.s, m: it.hw.m.map(x => x.slice()), mode: "chk", rp: it.rp || null, rpD: !!it.rp, rp0: JSON.stringify(it.rp || null) };
+    bdRender(); liveSend(true);
+  }
+  function hwMin() {                                       // згорнути в язичок — чернетка лишається
+    const ed = BD.ed; if (!ed || ed.k !== "hw") return; ed.pend = null; ed.sure = 0; BD.ed = null;
+    if ((ed.s || "").trim() || ed.id) { BD.hwKeep = ed; hwKeepLS(ed) } else LS(HWD(), null);
+    bdRender(); liveEnd(ed);
+  }
+  function hwDrop(ed) { if (BD.ed === ed) BD.ed = null; BD.hwKeep = null; LS(HWD(), null); bdRender(); liveEnd(ed) }
+  function hwSave() {
+    const ed = BD.ed; if (!ed || ed.k !== "hw") return; if (ed.mode !== "chk") { if (BD.el && BD.el._ed === ed) ed.s = BD.el.querySelector(".smn-hwta").value; hwGo(ed) }
+    const h = hwClean({ s: ed.s, m: ed.m }); if (!h) return hwDrop(ed);
+    const rg = RING(); if (rg && rg.card && resolve(ed.a) !== rg.card) { const a2 = anchorOf(rg.card); if (a2) { a2.x = ed.a.x || 0; a2.y = ed.a.y || 0; ed.a = a2 } }   // у крузі — до вправи, яка зараз у колі
+    BD.ed = null; BD.hwKeep = null; LS(HWD(), null); const ext = bdPx(ed.a), tx = hwText(h);
+    if (ed.id) touch(ed.id, x => { x.t = tx; x.w = 3; x.hw = h; x.a = ed.a; Object.assign(x, ext); rpSet(x, ed) });
+    else addNote(ed.a, tx, Object.assign({ id: ed.nid, w: 3, hw: h }, ext, ed.rpD && ed.rp ? { rp: ed.rp } : {}));
+    liveEnd(ed);
+  }
+  /* збережена перевірка (у учня — і «привид», поки викладач перевіряє) */
+  function hwHtml(it, ghost) {
+    const tt = t(), m = !ghost && mine(it), del = !ghost && canDelB(it), h = it.hw || { s: "", m: [] };
+    return `<div class="smn-wb smn-hw${ghost ? " ghost" : ""}${m ? " mine" : ""}" data-id="${esc(it.id)}" style="--tilt:${ghost ? 0 : (tilt(it.id) * .25).toFixed(2)}deg"${m ? ` title="${esc(tt.bdEdit)}"` : ""}>
+      <div class="smn-wbh"><b class="smn-hwb">${esc(ghost ? tt.hwChecks(whoOf(it)) : tt.hwHead)}</b><span class="smn-hwn">${esc(hwCount(h))}</span>${ghost ? "" : `<small>${hhmm(it.at)}</small>`}<span class="smn-sp"></span>${del ? `<button type="button" data-b="del" title="${esc(tt.bdDel)}" aria-label="${esc(tt.bdDel)}">✕</button>` : ""}</div>
+      <div class="smn-hwbody" lang="${TL}">${hwBody(h, true)}</div></div>`;
+  }
+  hTab.onclick = () => hwNew();
 
   /* ---------- редагування ---------- */
   function wireEd(root) {
@@ -886,7 +1109,7 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
     const tt = t(), n = view().length, acc = !!NICK();
     return `<div class="smn-m"><b class="smn-mt">📌 ${esc(tt.title)}${n ? ` · ${esc(tt.n(n))}` : ""}</b><div class="smn-st">${esc(status())}</div>
       <button type="button" class="smn-b pri" data-m="add">${esc(tt.add)}</button>
-      ${EXS().length ? `<button type="button" class="smn-b" data-m="bd">${esc(tt.bdMenu)}</button>` : ""}${EXS().length && ROLE === "t" ? `<button type="button" class="smn-b" data-m="ai">${esc(tt.aiMenu)}</button>` : ""}
+      ${EXS().length ? `<button type="button" class="smn-b" data-m="bd">${esc(tt.bdMenu)}</button>` : ""}${EXS().length && ROLE === "t" ? `<button type="button" class="smn-b" data-m="ai">${esc(tt.aiMenu)}</button><button type="button" class="smn-b" data-m="hw">${esc(tt.hwMenu)}</button>` : ""}
       ${n ? `<button type="button" class="smn-b" data-m="hide">${esc(hidden ? tt.show : tt.hide)}</button>` : `<div class="smn-st">${esc(FINE() ? tt.none : tt.noneTouch)}</div>`}
       <div class="smn-mr"><button type="button" class="smn-b" data-m="file">${esc(tt.file)}</button><button type="button" class="smn-b" data-m="share">${esc(tt.share)}</button></div>
       <div class="smn-shr" hidden></div>
@@ -909,6 +1132,7 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
       if (k === "add") { const P = menuP; menuP = null; window.sitePop.close(P); if (hidden) { hidden = false; LS("sd_mn_hide", null); render() } return pickStart() }
       if (k === "bd") { const P = menuP; menuP = null; window.sitePop.close(P); return bdNew() }
       if (k === "ai") { const P = menuP; menuP = null; window.sitePop.close(P); return aiNew() }
+      if (k === "hw") { const P = menuP; menuP = null; window.sitePop.close(P); return hwNew() }
       if (k === "hide") { hidden = !hidden; LS("sd_mn_hide", hidden ? "1" : null); render(); return menuRefresh() }
       if (k === "tpl") {                                    // 05.12: прибрати заготовки уроку (sd_mn:<сторінка>|t) — без «видалено», у кого вони вже є, у тих лишаються
         if (sureId !== "tpl") { sureId = "tpl"; clearTimeout(sureT); sureT = setTimeout(() => { if (sureId === "tpl") { sureId = ""; menuRefresh() } }, 3500); return menuRefresh() }
@@ -980,7 +1204,7 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
       if (o.del.includes(id)) return;
       const n = { id, t: it.t, at: it.at, src: src(p), url: p, q: it.a.q, tr,
         mn: Object.assign({ p, a: it.a, by: it.by, dev: it.dev, who: it.who }, it.c != null ? { c: it.c } : {}, it.r ? { r: it.r } : {},
-          it.w ? { w: it.w, px: it.px || 0, py: it.py || 0 } : {}, it.ai ? { ai: it.ai } : {}) };
+          it.w ? { w: it.w, px: it.px || 0, py: it.py || 0 } : {}, it.ai ? { ai: it.ai } : {}, it.hw ? { hw: it.hw } : {}, it.rp ? { rp: it.rp } : {}) };
       if (it.ed) n.ed = it.ed;
       if (!cur) o.items.push(n); else if (stamp(it) >= stamp(cur) && (cur.t !== n.t || cur.tr !== n.tr || JSON.stringify(cur.mn) !== JSON.stringify(n.mn))) Object.assign(cur, n);
     })).then(r => r !== false).catch(() => false);
@@ -989,7 +1213,7 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
     if (ROLE !== "s" || !window.siteNotes) return; const o = window.siteNotes.get(); let ch = false;
     const mine_ = o.items.filter(n => n.mn && n.mn.p && n.mn.p.startsWith(LESSON));
     const byP = {}; mine_.forEach(n => { (byP[n.mn.p] = byP[n.mn.p] || []).push({ id: n.id.slice(3), by: n.mn.by, dev: n.mn.dev, who: n.mn.who, a: n.mn.a, t: n.t, at: n.at, ed: n.ed, c: n.mn.c, r: n.mn.r,
-      w: n.mn.w, px: n.mn.px, py: n.mn.py, ai: n.mn.ai }) });
+      w: n.mn.w, px: n.mn.px, py: n.mn.py, ai: n.mn.ai, hw: n.mn.hw, rp: n.mn.rp }) });
     Object.keys(byP).forEach(p => { if (mergeInto(KEY(p), byP[p]).ch) ch = true });
     /* видалив у Нотатках — зникає й з уроку; викладачеві йде лише видалення своїх (учнівських) записів, його власні в нього лишаються */
     (o.del || []).filter(id => /^mn_/.test(id)).forEach(id => { lessonPages().forEach(p => { const st = load(KEY(p)), x = st.items.find(y => y.id === id.slice(3));
@@ -1251,7 +1475,7 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
     saveProfile: async lessons => { if (!NICK() || !window.siteNotes) return false; (lessons && lessons.length ? lessons : [LESSON]).forEach(les => lessonPages(les).forEach(p => mirP.add(p)));
       clearTimeout(mirT); return await doMirror() }, net: () => ({ mode: NET.mode, st: NET.st, links: [...NET.links.values()].filter(l => l.ok).map(l => l.who || l.skey || l.id) })
   };
-  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=6"; document.head.appendChild(css);
+  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=7"; document.head.appendChild(css);
   document.body.appendChild(layer); document.body.appendChild(plus); document.body.appendChild(bdL);
   css.onload = () => render();
   const ro = window.ResizeObserver ? new ResizeObserver(relayout) : null; if (ro && PG()) ro.observe(PG());

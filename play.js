@@ -293,7 +293,7 @@
   ckEl.addEventListener("click", e => { const b = e.target.closest("button[data-k]"); if (b) ckGo(+b.dataset.k) });
   /* 13.12: колесо мыши — страницы (куски) упражнения; к следующему упражнению — стрелкой «Дальше» */
   let whT = 0; addEventListener("wheel", e => { if (!ON || !RG.on || Math.abs(e.deltaY) < 6) return; const g = G[cur]; if (!g || !g.cks || g.cks.length < 2) return;
-    if (e.target.closest && e.target.closest(".sd-gm-pop,textarea,.sd-gm-menu,.mt-dock,select")) return; if (Date.now() - whT < 420) return;
+    if (e.target.closest && e.target.closest(".sd-gm-pop,textarea,.sd-gm-menu,.mt-dock,select,.smn-layer")) return; if (Date.now() - whT < 420) return;
     const k = g.ck + (e.deltaY > 0 ? 1 : -1); if (k < 0 || k >= g.cks.length) return; whT = Date.now(); ckGo(k) }, { passive: true });
   /* 13.12: место в упражнении — номер первой единицы текущего куска (не номер куска): так два экрана с разным делением
      (сцена / список, 3 или 2 пункта на страницу) и упражнение, перестроенное после правки собеседника, остаются на том же месте */
