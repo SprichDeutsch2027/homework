@@ -976,7 +976,8 @@
     /* 15.12 (просьба преподавателя): слово из упражнения урока — перевод только из ключей урока (lkOwnTr); слова нет в ключах — без перевода
        (в Корзинке его потом переведёт словарь сайта — это уже не подсказка к упражнению) */
     const inLes = where().key === "lpart" && h.node.parentElement && h.node.parentElement.closest(".ex,.page");
-    const r = inLes ? (await lkOwnTr(h.w, it.tl, ctx).catch(() => null)) || { lem: "", tr: { ru: "", uk: "" }, nokey: 1 } : await trLook(h.w, it.tl, ctx).catch(() => null);
+    /* 15.12 (вечер, просьба преподавателя): слова нет в ключах урока — сразу перевод из общего словаря сайта (plant в уроке en9_U9 был без перевода) */
+    const r = (inLes ? await lkOwnTr(h.w, it.tl, ctx).catch(() => null) : null) || await trLook(h.w, it.tl, ctx).catch(() => null);
     tipShow(it, r, h.rg.getBoundingClientRect());
     mkAdd(it, r && !r.nokey ? r : null);
     const list = jget("sd_basket"), was = list.findIndex(o => same(o, it));
