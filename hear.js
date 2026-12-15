@@ -4,7 +4,9 @@
    Звук ученика (тот, что приходит в звонке) → 16 кГц → паузы делят его на фразы (VAD по громкости с подстройкой под шум) → «слух» распознаёт
    (Whisper на Mac, бесплатно, звук никуда не уходит) → урок в рамке (play.js, window.sdHearRes) сверяет фразу с ключом пункта,
    вписывает верное и отмечает «✓ сказано» у обоих → оценка возвращается в дневник «слуха». Что было на экране, когда ученик заговорил,
-   берётся из window.sdHearCtx (упражнение, пункты, ключи). Поправки «слуха», которые выучил вечерний разбор, — /model (hear_model.json). */
+   берётся из window.sdHearCtx (упражнение, пункты, ключи). Поправки «слуха», которые выучил вечерний разбор, — /model (hear_model.json).
+   v6 (15.12, «слух учится сам»): к фразе прикладываются слова урока (siteLkInfo — начальные формы, не ключ) — Whisper получает их подсказкой;
+   конец фразы — после паузы, которую выучил «слух» для этого ученика (model.stu.end_ms: тем, кого урок часто режет на обрывки, — дольше). */
 (() => {
   "use strict";
   const API = "http://127.0.0.1:9010";
@@ -50,6 +52,15 @@
   const WL = `class K extends AudioWorkletProcessor{process(i){const c=i[0]&&i[0][0];if(c)this.port.postMessage(c.slice(0));return true}}registerProcessor("kern-cap",K)`;
   const FR = 320, PRE = 15, END = 36, MAXF = 750, MINS = 18;        // 20 мс; предзахват 0,3 с; конец фразы — 0,72 с тишины; не длиннее 15 с; речи не меньше 0,36 с
   let buf = new Float32Array(0), pre = [], seg = null, quiet = 0, loud = 0, nf = 0.004, segCtx = null;
+  const endF = () => { const ms = +((((H.model || {}).stu || {})[stuKey()] || {}).end_ms) || 720; return Math.max(END, Math.min(70, Math.round(ms / 20))) };
+  /* слова урока (из рамки сайта) — подсказка Whisper; берутся один раз на страницу */
+  const VOC = { page: "", list: [], busy: false };
+  function vocab() {
+    const w = frameWin(); if (!w || !w.siteLkInfo || VOC.busy) return; let pg = ""; try { pg = w.location.pathname } catch (e) { return }
+    if (pg === VOC.page) return; VOC.busy = true;
+    Promise.resolve(w.siteLkInfo()).then(I => { VOC.page = pg; VOC.list = I && I.list ? I.list.map(x => { try { return w.siteLkShow ? w.siteLkShow(x.w) : x.w } catch (e) { return x.w } }).filter(Boolean).map(String).slice(0, 40) : [] })
+      .catch(() => { }).finally(() => { VOC.busy = false });
+  }
   function frame(f) {
     let e = 0; for (let i = 0; i < f.length; i++) e += f[i] * f[i]; const rms = Math.sqrt(e / f.length);
     const thr = Math.max(0.008, nf * 3.2), sp = rms > thr;
@@ -61,7 +72,7 @@
       return;
     }
     seg.push(f); if (sp) { quiet = 0; seg.voiced = (seg.voiced || 0) + 1 } else quiet++;
-    if (quiet >= END || seg.length >= MAXF) { const s = seg, c = segCtx; if (c) c.t1 = Date.now(); seg = null; loud = 0; H.speaking = false; badge(); if ((s.voiced || 0) + 3 >= MINS) ship(s, c) }
+    if (quiet >= endF() || seg.length >= MAXF) { const s = seg, c = segCtx; if (c) c.t1 = Date.now(); seg = null; loud = 0; H.speaking = false; badge(); if ((s.voiced || 0) + 3 >= MINS) ship(s, c) }
   }
   function onSamples(x) {
     const b = new Float32Array(buf.length + x.length); b.set(buf); b.set(x, buf.length); buf = b;
@@ -69,8 +80,9 @@
   }
   function ctxNow() {
     const w = frameWin(); let c = null; try { c = w && w.sdHearCtx ? w.sdHearCtx() : null } catch (e) { }
-    const r = (window.sdMeetRoom && window.sdMeetRoom()) || {};
-    return Object.assign({ stu: stuKey(), room: r.lb || r.code || "", l: "de" }, c || {});
+    const r = (window.sdMeetRoom && window.sdMeetRoom()) || {}; vocab();
+    let pg = ""; try { pg = w.location.pathname } catch (e) { }
+    return Object.assign({ stu: stuKey(), room: r.lb || r.code || "", l: "de" }, c || {}, VOC.page && VOC.page === pg && VOC.list.length ? { words: VOC.list } : {});
   }
   async function ship(frames, c) {
     const n = frames.reduce((a, f) => a + f.length, 0), pcm = new Int16Array(n); let o = 0;
@@ -111,6 +123,7 @@
     if (want && (!H.run || H.track !== tr)) { stop(); await start(tr) }
     else if (!want && H.run) stop();
     if (H.run && H.ac && H.ac.state === "suspended") H.ac.resume().catch(() => { });
+    if (H.run) vocab();
     badge();
   }
   setInterval(tick, 2000);

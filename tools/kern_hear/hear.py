@@ -14,14 +14,28 @@
   GET  /model                  → model/hear_model.json — что Sprich-Kern выучил (поправки «слуха», профили учеников)
 
 Письмо с вечерним отчётом: файл reports/<день>/mail.json (пишет вечерний разбор) — этот сервер отправляет его через Code.gs (type kernmail, v25).
+
+v7 (15.12, «слух учится сам, без ручных поправок»):
+  • подсказка Whisper — слова урока (начальные формы из ctx.words, их шлёт hear.js), не ключ: лучше слышит слова темы и не «причёсывает» ошибки ученика;
+  • ночной переслух (night_loop): когда Mac свободен ≥ 20 мин, фразы дня распознаются заново — моделью покрупнее (night_model), с подсказкой,
+    с перебором температур; соседние обрывки одной фразы склеиваются; фраза на русском / украинском распознаётся как есть.
+    Результат — data/<день>/<ученик>.night; kernlib.decide выбирает верный текст (урок / ночь / 📖 браузер) → train.py, digest.py, finetune.py;
+  • дообучение (ft_loop): ночью (22–07), когда Mac свободен ≥ 60 мин и накопилось достаточно фраз, — tools/finetune.py (LoRA, MLX);
+    новая модель принимается, только если на отложенных фразах ошибается реже (model/asr_active.json), урок начался — обучение останавливается;
+  • клипы с надёжной меткой хранятся 180 дней (keep_train_days) — на них учится модель.
 """
 import base64, datetime, http.server, io, json, os, queue, re, shutil, socketserver, subprocess, sys, threading, time, traceback, urllib.parse, urllib.request, uuid, wave
 
-V = 6
+V = 7
 BASE = os.path.dirname(os.path.abspath(__file__))
+for _p in (os.path.join(BASE, "tools"), BASE):
+    if os.path.isfile(os.path.join(_p, "kernlib.py")) and _p not in sys.path: sys.path.insert(0, _p)
+try: import kernlib as KL
+except Exception: KL = None
 DATA, CLIPS, REP, MODEL = (os.path.join(BASE, d) for d in ("data", "clips", "reports", "model"))
 for d in (DATA, CLIPS, REP, MODEL): os.makedirs(d, exist_ok=True)
-CFG = {"port": 9010, "model": "mlx-community/whisper-large-v3-turbo", "llm": "mlx-community/Qwen2.5-1.5B-Instruct-4bit", "llm_idle_min": 20, "origins": ["https://sprichdeutsch2027.github.io"], "keep_days": 60, "queue_max": 8}
+CFG = {"port": 9010, "model": "mlx-community/whisper-large-v3-turbo", "llm": "mlx-community/Qwen2.5-1.5B-Instruct-4bit", "llm_idle_min": 20, "origins": ["https://sprichdeutsch2027.github.io"], "keep_days": 60, "queue_max": 8,
+       "night_model": "mlx-community/whisper-large-v3-mlx", "night_idle_min": 20, "ft_idle_min": 60, "ft": True, "keep_train_days": 180, "prompt": True}
 try: CFG.update(json.load(open(os.path.join(BASE, "kern.json"))))
 except Exception: pass
 SIG = {}
@@ -33,7 +47,27 @@ def today(): return now().strftime("%Y-%m-%d")
 def log(*a):
     print(now().strftime("%Y-%m-%d %H:%M:%S"), *a, flush=True)
 
+ACT = {"at": time.time()}                     # последняя активность урока (/hear, /warm, /hint, /rdlog) — ночные дела ждут тишины
+def busy_now(sec=120): return time.time() - ACT["at"] < sec
+def touch():
+    ACT["at"] = time.time()
+    if FT_PID(): ft_stop("урок")
+
 # ---------------- распознаватель ----------------
+AM = {"mt": None, "path": "", "info": {}}
+def active_model():
+    """Дообученная модель (model/asr_active.json, её пишет finetune.py), если есть и цела; иначе исходная."""
+    p = os.path.join(MODEL, "asr_active.json")
+    try: mt = os.path.getmtime(p)
+    except OSError: AM.update(mt=None, path="", info={}); return CFG["model"]
+    if mt != AM["mt"]:
+        AM["mt"] = mt
+        try:
+            a = json.load(open(p, encoding="utf-8")); ok = a.get("path") and os.path.isfile(os.path.join(a["path"], "config.json"))
+            AM.update(path=a["path"] if ok else "", info=a if ok else {})
+            if ok: log("распознаю дообученной моделью:", a["path"])
+        except Exception: AM.update(path="", info={})
+    return AM["path"] or CFG["model"]
 ENGINE = {"name": "", "ready": False, "err": ""}
 def load_engine():
     try:
@@ -49,40 +83,61 @@ def load_engine():
 
 # v3 (15.12): «слух» не держит модель в памяти весь день — грузит при первой фразе урока (или /warm, когда видеоурок включает слушание)
 # и выгружает после простоя (whisper_idle_min, 20 мин): на Mac с 8 ГБ памяти в остальное время он почти ничего не занимает.
-WH = {"loaded": False, "at": 0.0}
+WH = {"loaded": False, "at": 0.0, "path": ""}
 def warm():
     if WH["loaded"] or not ENGINE["ready"]: return
     import numpy as np
     with MLX:
         if WH["loaded"]: return
-        t0 = time.time(); transcribe(np.zeros(16000, dtype=np.float32), "de"); WH["loaded"] = True; WH["at"] = time.time()
+        t0 = time.time(); transcribe(np.zeros(16000, dtype=np.float32), "de"); WH["loaded"] = True; WH["at"] = time.time(); WH["path"] = active_model()
     log(f"модель распознавания загружена за {time.time() - t0:.1f} с")
 def whisper_janitor():
     while True:
         time.sleep(60)
         if WH["loaded"] and ENGINE["name"] == "mlx" and time.time() - WH["at"] > 60 * float(CFG.get("whisper_idle_min", 20)) and JOBS.empty():
-            with MLX:
-                try:
-                    from mlx_whisper.transcribe import ModelHolder; ModelHolder.model = None; ModelHolder.model_path = None
-                    import gc, mlx.core as mx; gc.collect(); (getattr(mx, "clear_cache", None) or mx.metal.clear_cache)()
-                except Exception: traceback.print_exc()
-                WH["loaded"] = False
+            with MLX: unload_whisper()
             log("модель распознавания выгружена (простой) — память свободна")
+def unload_whisper():
+    try:
+        from mlx_whisper.transcribe import ModelHolder; ModelHolder.model = None; ModelHolder.model_path = None
+        import gc, mlx.core as mx; gc.collect(); (getattr(mx, "clear_cache", None) or mx.metal.clear_cache)()
+    except Exception: traceback.print_exc()
+    WH["loaded"] = False
 
 HALLU = re.compile(r"untertitel|amara\.org|vielen dank (fürs|für's) zuschauen|thank(s| you) for watching|subscribe|copyright|www\.|\.com\b|♪", re.I)
 FILL = re.compile(r"^(äh+m*|ähm+|öhm|ehm+|hm+|mhm|uh+m*|um+|er+m*|erm|aha)$", re.I)
-def transcribe(a, lang):
+def transcribe(a, lang, prompt=None, path=None, night=False, info=None):
+    """→ (текст, слова [[w, нач, кон, увер.]], no_speech). info (dict) получает язык (при lang=None) и модель."""
     if ENGINE["name"] == "mlx":
-        r = ENGINE["mod"].transcribe(a, path_or_hf_repo=CFG["model"], language=lang, word_timestamps=True, temperature=0.0,
-                                     condition_on_previous_text=False, no_speech_threshold=0.6, verbose=None)
+        p = path or active_model()
+        kw = dict(path_or_hf_repo=p, language=lang, word_timestamps=True, condition_on_previous_text=False, no_speech_threshold=0.6, verbose=None,
+                  initial_prompt=prompt or None, temperature=(0.0, 0.2, 0.4, 0.6) if night else 0.0)
+        try: r = ENGINE["mod"].transcribe(a, **kw)
+        except Exception as e:
+            if p == CFG["model"] or path: raise
+            log("⚠ дообученная модель не загрузилась — возвращаюсь к исходной:", str(e)[:150])          # не ломаем урок: исходная модель надёжна
+            try: os.replace(os.path.join(MODEL, "asr_active.json"), os.path.join(MODEL, "asr_active.bad.json"))
+            except Exception: pass
+            AM.update(mt=None, path=""); kw["path_or_hf_repo"] = CFG["model"]; r = ENGINE["mod"].transcribe(a, **kw)
         segs = r.get("segments", [])
         W = [[w["word"].strip(), round(w["start"], 2), round(w["end"], 2), round(float(w.get("probability", 1)), 3)] for s in segs for w in s.get("words", [])]
         ns = max([s.get("no_speech_prob", 0) for s in segs] or [0])
+        if info is not None: info.update(lang=r.get("language") or lang, model=kw["path_or_hf_repo"])
         return (r.get("text") or "").strip(), W, ns
-    m = ENGINE["mod"]; segs, info = m.transcribe(a, language=lang, word_timestamps=True, beam_size=5, temperature=0.0, condition_on_previous_text=False, vad_filter=False)
+    m = ENGINE["mod"]; segs, inf = m.transcribe(a, language=lang, word_timestamps=True, beam_size=5, temperature=0.0, condition_on_previous_text=False, vad_filter=False,
+                                                initial_prompt=prompt or None)
     segs = list(segs)
+    if info is not None: info.update(lang=getattr(inf, "language", lang), model="faster")
     W = [[w.word.strip(), round(w.start, 2), round(w.end, 2), round(float(w.probability), 3)] for s in segs for w in (s.words or [])]
     return " ".join(s.text.strip() for s in segs).strip(), W, max([s.no_speech_prob for s in segs] or [0])
+def prompt_for(ctx):
+    if not CFG.get("prompt") or not KL: return None
+    return KL.prompt_of((ctx or {}).get("words") or [], (ctx or {}).get("l") or "de")
+def only_prompt(W, prompt):
+    """Whisper в тишине иногда «читает» подсказку — фраза только из слов подсказки при слабом голосе считается пустой."""
+    if not prompt or not W: return False
+    P = {re.sub(r"[^\wäöüß]", "", x.lower()) for x in prompt.replace(",", " ").split()}
+    return all(re.sub(r"[^\wäöüß]", "", w[0].lower()) in P for w in W)
 
 def features(W, dur):
     pauses, fillers, low, reps = [], [], [], []
@@ -183,14 +238,15 @@ def worker():
             pcm, ctx = job["pcm"], job["ctx"]; dur = len(pcm) / 32000
             a = np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768.0
             warm()
-            with MLX: t0 = time.time(); text, W, ns = transcribe(a, ctx.get("l") or "de"); ms = int((time.time() - t0) * 1000); WH["at"] = time.time()
-            if not W or ns > 0.6 and all(w[3] < 0.5 for w in W) or HALLU.search(text):
+            pr = prompt_for(ctx)
+            with MLX: t0 = time.time(); text, W, ns = transcribe(a, ctx.get("l") or "de", prompt=pr); ms = int((time.time() - t0) * 1000); WH["at"] = time.time()
+            if not W or ns > 0.6 and all(w[3] < 0.5 for w in W) or HALLU.search(text) or (ns > 0.3 and only_prompt(W, pr)):
                 log(f"пропуск ({dur:.1f} с, тишина {ns:.2f}): {text[:60]!r}"); job["res"] = {"ok": True, "id": "", "text": "", "skip": 1, "ms": ms}; continue
             cid = now().strftime("%Y-%m-%d_%H%M%S_") + uuid.uuid4().hex[:6]
             F = features(W, dur)
             rec = {"id": cid, "t": now().isoformat(timespec="seconds"), "stu": ctx.get("stu") or "", "room": ctx.get("room") or "", "l": ctx.get("l") or "de",
-                   "ctx": {k: ctx.get(k) for k in ("page", "les", "ex", "kind", "items", "key", "task", "mode", "t0", "t1") if ctx.get(k) not in (None, "", [])},
-                   "text": text, "words": W, "dur": round(dur, 2), "ms": ms, "f": F, "eng": ENGINE["name"]}
+                   "ctx": {k: ctx.get(k) for k in ("page", "les", "ex", "kind", "items", "key", "task", "mode", "t0", "t1", "words") if ctx.get(k) not in (None, "", [])},
+                   "text": text, "words": W, "dur": round(dur, 2), "ms": ms, "f": F, "eng": ENGINE["name"], "mdl": "ft" if AM["path"] else "base", "pr": 1 if pr else 0}
             jl_write(cid[:10], rec["stu"], rec); clip_save(cid, pcm)
             if STATS["day"] != today(): STATS.update(day=today(), sec=0.0, n=0)
             STATS["sec"] += dur; STATS["n"] += 1
@@ -252,14 +308,158 @@ def janitor():                       # клипы старше keep_days уда�
     while True:
         try:
             FX = side_read("fixes.jsonl"); lim = (now() - datetime.timedelta(days=int(CFG["keep_days"]))).strftime("%Y-%m-%d")
+            lim2 = (now() - datetime.timedelta(days=int(CFG.get("keep_train_days", 180)))).strftime("%Y-%m-%d")
             for day in os.listdir(CLIPS):
                 if day >= lim: continue
                 dd = os.path.join(CLIPS, day)
+                keep = set()                                  # v7: клипы с надёжной меткой (ночной переслух) — для дообучения, до keep_train_days
+                if KL and day >= lim2:
+                    try: keep = {s["clip"] for s in KL.samples(BASE, days={day})}
+                    except Exception: keep = set()
                 for fn in os.listdir(dd):
-                    if fn.split(".")[0] not in FX: os.remove(os.path.join(dd, fn))
+                    if fn.split(".")[0] not in FX and fn.split(".")[0] not in keep: os.remove(os.path.join(dd, fn))
                 if not os.listdir(dd): os.rmdir(dd)
         except Exception: traceback.print_exc()
         time.sleep(6 * 3600)
+
+# ---------------- v7: ночной переслух — «слух» учится сам, без ручных поправок ----------------
+NIGHT = {"busy": False, "pending": 0, "done": 0, "err": "", "model": "", "last": "", "dl": 0.0, "dlp": None}
+def hf_local(repo):
+    if os.path.isdir(repo): return repo
+    try:
+        from huggingface_hub import snapshot_download
+        p = snapshot_download(repo, local_files_only=True)
+        return p if os.path.isfile(os.path.join(p, "config.json")) else None
+    except Exception: return None
+def night_model():
+    """Модель ночного прохода (крупнее и медленнее дневной). Нет на диске — один раз скачивается в фоне (≈ 3 ГБ); пока — дневная."""
+    m = CFG.get("night_model") or ""
+    if not m or m == CFG["model"]: return CFG["model"]
+    p = hf_local(m)
+    if p: return p
+    dp = NIGHT["dlp"]
+    if (dp is None or dp.poll() is not None) and time.time() - NIGHT["dl"] > 12 * 3600:
+        NIGHT["dl"] = time.time(); env = dict(os.environ, HF_HUB_OFFLINE="0")
+        try:
+            NIGHT["dlp"] = subprocess.Popen([sys.executable, "-c", f"from huggingface_hub import snapshot_download as s; s({m!r})"], env=env,
+                                            stdout=open(os.path.join(BASE, "logs", "night_download.log"), "a"), stderr=subprocess.STDOUT)
+            log("скачиваю модель для ночного переслуха:", m)
+        except Exception as e: log("⚠ не скачать", m, e)
+    return CFG["model"]
+def clip_pcm(cid):
+    p = clip_path(cid)
+    if not p: return None
+    tmp = None
+    try:
+        if p.endswith(".m4a"):
+            tmp = p[:-4] + ".night.wav"
+            subprocess.run(["afconvert", "-f", "WAVE", "-d", "LEI16@16000", "-c", "1", p, tmp], check=True, capture_output=True, timeout=60); p = tmp
+        with wave.open(p) as w: return w.readframes(w.getnframes()) if w.getframerate() == 16000 and w.getsampwidth() == 2 else None
+    except Exception: return None
+    finally:
+        if tmp and os.path.exists(tmp): os.remove(tmp)
+def rd_text(day, stu, recs):
+    c0, c1 = (recs[0].get("ctx") or {}).get("t0"), (recs[-1].get("ctx") or {}).get("t1")
+    if not c0 or not c1: return ""
+    p = os.path.join(DATA, day, slug(stu) + ".rdlog")
+    if not os.path.isfile(p) or not KL: return ""
+    return " ".join(o.get("text", "") for o in sorted(KL.jl(p), key=lambda o: o.get("at", 0)) if c0 - 1500 <= o.get("at", 0) <= c1 + 5000)[:600]
+def night_todo(max_days=7):
+    days = sorted([d for d in os.listdir(DATA) if re.match(r"\d{4}-\d\d-\d\d$", d)], reverse=True)[:max_days] if os.path.isdir(DATA) else []
+    out = []
+    for day in days:                                         # сначала сегодня — к вечернему разбору
+        dd = os.path.join(DATA, day)
+        for fn in sorted(os.listdir(dd)):
+            if not fn.endswith(".jsonl"): continue
+            done = set()
+            for o in KL.jl(os.path.join(dd, fn[:-6] + ".night")): done.update(o.get("ids") or [o.get("id")])
+            R = [r for r in KL.jl(os.path.join(dd, fn)) if r.get("id") and r["id"] not in done and r.get("eng", "mlx") == "mlx"]
+            if R: out += [(day, fn[:-6], g) for g in KL.groups(R)]
+    return out
+def night_one(day, stu_f, G, path):
+    import numpy as np
+    gid = G[0]["id"]; PCM = []
+    for i, r in enumerate(G):
+        b = clip_pcm(r["id"])
+        if b is None:
+            jl_night(day, stu_f, {"id": gid, "ids": [x["id"] for x in G], "skip": "noclip"}); return
+        if i:                                                # пауза между обрывками — как была, но не длиннее 0,6 с
+            gap = max(0.15, min(0.6, KL.start_end(r)[0] - KL.start_end(G[i - 1])[1])); PCM.append(b"\x00\x00" * int(16000 * gap))
+        PCM.append(b)
+    pcm = b"".join(PCM); a = np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768.0
+    l = G[0].get("l") or "de"; ctx = dict(G[0].get("ctx") or {}, l=l); pr = prompt_for(ctx); inf = {}
+    with MLX: text, W, ns = transcribe(a, l, prompt=pr, path=path, night=True, info=inf)
+    if pr and only_prompt(W, pr): text, W = "", []
+    off = 0.0; DW = []
+    for i, r in enumerate(G):                                # слова урока по всей склейке (время — от начала склейки)
+        if i: off += max(0.15, min(0.6, KL.start_end(r)[0] - KL.start_end(G[i - 1])[1])) + G[i - 1].get("dur", 0)
+        DW += [[w[0], round(w[1] + off, 2), round(w[2] + off, 2), w[3]] for w in r.get("words") or []]
+    o = {"id": gid, "ids": [x["id"] for x in G], "t": now().isoformat(timespec="seconds"), "stu": G[0].get("stu", ""), "l": l, "ex": ctx.get("ex", ""), "les": ctx.get("les", ""),
+         "dur": round(len(a) / 16000, 2), "day": " ".join(x.get("text", "") for x in G), "dw": DW, "night": text, "nw": W, "ns": round(ns, 3),
+         "m": os.path.basename(str(inf.get("model", ""))) or "", "pw": len(ctx.get("words") or []), "pw_list": (ctx.get("words") or [])[:40], "rd": rd_text(day, G[0].get("stu", ""), G)}
+    pn = KL.mean_p(W)
+    if len(a) >= 16000 * 0.6 and (pn < 0.5 or not W):        # может, это по-русски / по-украински? — распознать без языка
+        i2 = {}
+        with MLX: t2, W2, _ = transcribe(a, None, path=path, night=True, info=i2)
+        if i2.get("lang") in KL.SLAV and i2.get("lang") != l and KL.mean_p(W2) > pn: o.update(lang=i2["lang"], l1=t2, pl1=KL.mean_p(W2))
+    if len(G) > 1: clip_save(gid + "_g", pcm); o["clip"] = gid + "_g"
+    jl_night(day, stu_f, o)
+def jl_night(day, stu_f, o):
+    with LOCK, open(os.path.join(DATA, day, stu_f + ".night"), "a", encoding="utf-8") as f: f.write(json.dumps(o, ensure_ascii=False) + "\n")
+def night_loop():
+    while True:
+        time.sleep(60)
+        if NIGHT["busy"] or not KL or not ENGINE["ready"] or ENGINE["name"] != "mlx" or FT_PID() or busy_now(60 * float(CFG.get("night_idle_min", 20))): continue
+        try:
+            todo = night_todo(); NIGHT["pending"] = sum(len(g) for _, _, g in todo)
+            if not todo: continue
+            path = night_model()
+            if path == CFG["model"] and NIGHT["dlp"] is not None and NIGHT["dlp"].poll() is None: continue      # ночная модель ещё качается — подождём её
+            NIGHT["busy"] = True; NIGHT["model"] = os.path.basename(path.rstrip("/")) if os.path.isdir(path) else path
+            log(f"ночной переслух: {NIGHT['pending']} фраз, модель {NIGHT['model']}"); n = 0; t0 = time.time()
+            for day, stu_f, G in todo:
+                if busy_now(90): log("ночной переслух: урок — пауза"); break
+                try: night_one(day, stu_f, G, path); n += len(G)
+                except Exception as e: NIGHT["err"] = str(e)[:200]; traceback.print_exc(); jl_night(day, stu_f, {"id": G[0]["id"], "ids": [x["id"] for x in G], "skip": "err"})
+                NIGHT["pending"] -= len(G)
+            NIGHT["done"] += n; NIGHT["last"] = now().isoformat(timespec="seconds")
+            log(f"ночной переслух: готово {n} фраз за {int(time.time() - t0)} с")
+        except Exception as e: NIGHT["err"] = str(e)[:200]; traceback.print_exc()
+        finally:
+            NIGHT["busy"] = False
+            if not busy_now(90):
+                with MLX: unload_whisper()                   # ночная модель большая — память освобождается сразу
+
+# ---------------- v7: дообучение Whisper (tools/finetune.py, отдельный процесс) ----------------
+FTL = os.path.join(MODEL, "ft.lock"); FT = {"at": 0.0, "p": None}
+def FT_PID():
+    try: pid = int(open(FTL).read().strip() or 0)
+    except Exception: return 0
+    try: os.kill(pid, 0); return pid
+    except Exception:
+        try: os.remove(FTL)
+        except Exception: pass
+        return 0
+def ft_stop(why):
+    pid = FT_PID()
+    if pid:
+        try: os.kill(pid, 15); log("дообучение остановлено:", why)
+        except Exception: pass
+def ft_loop():
+    script = next((p for p in (os.path.join(BASE, "tools", "finetune.py"), os.path.join(BASE, "finetune.py")) if os.path.isfile(p)), None)
+    while True:
+        time.sleep(300)
+        try:
+            if not script or not CFG.get("ft") or ENGINE["name"] != "mlx" or FT_PID() or NIGHT["busy"] or NIGHT["pending"]: continue
+            h = now().hour
+            if not (h >= 22 or h < 7) or busy_now(60 * float(CFG.get("ft_idle_min", 60))) or time.time() - FT["at"] < 6 * 3600: continue
+            FT["at"] = time.time()
+            with MLX: unload_whisper()
+            if LLM["m"] is not None:
+                with MLX: LLM["m"] = LLM["tok"] = None
+            FT["p"] = subprocess.Popen([sys.executable, script, BASE], cwd=BASE, stdout=open(os.path.join(BASE, "logs", "finetune.log"), "a"), stderr=subprocess.STDOUT)
+            log("дообучение: запущено (решит само, хватает ли фраз) — журнал logs/finetune.log")
+        except Exception: traceback.print_exc()
 
 # ---------------- HTTP ----------------
 class H(http.server.BaseHTTPRequestHandler):
@@ -288,6 +488,7 @@ class H(http.server.BaseHTTPRequestHandler):
         if u.path in ("/", "/health"):
             if STATS["day"] != today(): STATS.update(day=today(), sec=0.0, n=0)
             return self.send(200, {"v": V, "engine": ENGINE["name"], "model": CFG["model"], "ready": ENGINE["ready"], "err": ENGINE["err"], "queue": JOBS.qsize(), "llm": CFG.get("llm") if LLM["m"] is not None else "", "loaded": WH["loaded"],
+                                   "night": {k: NIGHT[k] for k in ("busy", "pending", "done", "err", "model", "last")}, "ft": {"run": bool(FT_PID()), "active": AM["info"].get("path", ""), "since": AM["info"].get("since", ""), "wer": AM["info"].get("wer")},
                                    "today": {"min": round(STATS["sec"] / 60, 1), "n": STATS["n"]}})
         if u.path == "/kern": return self.send(200, open(os.path.join(BASE, "review.html"), encoding="utf-8").read(), "text/html; charset=utf-8")
         if u.path == "/days": return self.send(200, sorted([d for d in os.listdir(DATA) if re.match(r"\d{4}-\d\d-\d\d$", d)], reverse=True)[:60])
@@ -304,6 +505,7 @@ class H(http.server.BaseHTTPRequestHandler):
         if not self.ok_origin(): return self.send(403, {"ok": False, "err": "origin"})
         u = urllib.parse.urlparse(self.path)
         try:
+            if u.path in ("/hear", "/warm", "/hint", "/rdlog"): touch()
             if u.path == "/hear":
                 if not ENGINE["ready"]: return self.send(503, {"ok": False, "err": ENGINE["err"] or "loading"})
                 pcm = self.body()
@@ -352,12 +554,14 @@ if __name__ == "__main__":
     threading.Thread(target=janitor, daemon=True).start()
     threading.Thread(target=llm_janitor, daemon=True).start()
     threading.Thread(target=whisper_janitor, daemon=True).start()
+    threading.Thread(target=night_loop, daemon=True).start()
+    threading.Thread(target=ft_loop, daemon=True).start()
     def self_reload():            # v4: обновили hear.py (Claude кладёт новый файл в папку) — выходим, launchd запускает новую версию сам
         me = os.path.abspath(__file__); t0 = os.path.getmtime(me)
         while True:
             time.sleep(30)
             try:
-                if os.path.getmtime(me) != t0 and JOBS.empty() and not LLM["busy"]:
+                if os.path.getmtime(me) != t0 and JOBS.empty() and not LLM["busy"] and not NIGHT["busy"]:
                     compile(open(me, encoding="utf-8").read(), me, "exec")      # битый файл — не перезапускаемся
                     log("hear.py обновлён — перезапуск"); os._exit(0)
             except SyntaxError as e: log("⚠ новый hear.py с ошибкой, остаюсь на старом:", e); t0 = os.path.getmtime(me)
