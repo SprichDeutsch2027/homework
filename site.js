@@ -1291,7 +1291,7 @@
       const w2 = Array.isArray(m.words2) ? m.words2 : [], w2f = w => w2.find(o => lkKey(o.w) === lkKey(w)), L0 = m.lang === "ru" || m.lang === "uk" ? m.lang : "";
       const trs = (w, t) => { const o = w2f(w), T = { ru: "", uk: "" }; if (o) { T.ru = o.ru || ""; T.uk = o.uk || "" } if (t) { if (L0) T[L0] = T[L0] || t; else { T.ru = T.ru || t; T.uk = T.uk || t } } return T };
       if (Array.isArray(m.words) && m.words.length) {
-        const list = m.words.map(x => { const T = trs(x.w, pick(x.tr)); return { w: x.w, f: x.f || "", tr: T[lang()] || pick(x.tr), trs: T, ex: x.ex || "", ext: pick(x.ext) } }).filter(x => x.w && x.tr);
+        const list = m.words.map(x => { const T = trs(x.w, pick(x.tr)); return { w: x.w, f: x.f || "", k: x.k || "", tr: T[lang()] || pick(x.tr), trs: T, ex: x.ex || "", ext: pick(x.ext) } }).filter(x => x.w && x.tr);
         w2.forEach(o => { if (o.w && !list.some(x => lkKey(x.w) === lkKey(o.w))) { const T = trs(o.w, ""); if (T[lang()]) list.push({ w: o.w, f: "", tr: T[lang()], trs: T, ex: "", ext: "" }) } });
         return { rank, tl, slug, src: "lesson", list };
       }
@@ -3457,7 +3457,9 @@
     if (!x) { const r = await trLook(w, tl, sent).catch(() => null), lem = r && r.lem && !/[+/]/.test(r.lem) ? lkKey(r.lem) : ""; if (lem) x = I.list.find(y => lkForms(y).has(lem)) }
     return x ? { lem: lkShow(x.w), tr: x.trs || { ru: x.tr, uk: x.tr } } : null;
   }
-  window.siteLkTr = (w, tl, sent) => lkOwnTr(w, tl || pageTL(w), sent); window.siteLkStick = ex => lkStick(ex);      // проверка: перевод слова / стикеры упражнения
+  window.siteLkTr = (w, tl, sent) => lkOwnTr(w, tl || pageTL(w), sent); window.siteLkStick = ex => lkStick(ex);
+  /* 15.12: 💡 в круге (play.js) — ключевые слова урока и «новые слова» упражнения: слова урока (k: c — коллаж, s — второй ярус), поиск слова по формам, вид слова */
+  window.siteLkInfo = () => lkInfo(); window.siteLkHit = (t, x, sent) => lkHit(t, x, sent); window.siteLkShow = s => lkShow(s);      // проверка: перевод слова / стикеры упражнения
   async function lkStick(ex) {
     if (ex.querySelector(".lk-stks")) return;
     const I = await lkInfo(); if (!I || I.src !== "lesson" || !I.list.length) return;           // 15.12: нет слов в ключах урока — нет стикеров
@@ -3703,7 +3705,7 @@
   function gmLoad() { if (window.__gmLoaded) return; window.__gmLoaded = 1;
     /* 14.12: страницу показываем, когда play.js разложил урок по карточкам и (на большом экране) собрал круг — событие gm:ring; не дольше 0,9 с после play.js */
     hold("gm"); let ringed = false; document.addEventListener("gm:ring", () => { ringed = true; rel("gm") }, { once: true });
-    ["ring.js?v=5", "play.js?v=31"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
+    ["ring.js?v=5", "play.js?v=32"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
       if (i) s.onload = s.onerror = () => { const t0 = Date.now(), R_ = document.documentElement;
         const chk = () => { if (ringed) return; const g = window.__gm;
           if (g && !g.started && Date.now() - t0 < 1500) return requestAnimationFrame(chk);      // play.js ждёт слой упражнений (ia:ready) или load

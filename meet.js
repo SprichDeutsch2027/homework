@@ -23,6 +23,7 @@
   const ABC = "abcdefghjkmnpqrstuvwxyz23456789";
   const newCode = () => { const a = new Uint32Array(8); crypto.getRandomValues(a); return [...a].map(x => ABC[x % ABC.length]).join("") };
   const PHONE = () => innerWidth < 700;
+  const VR = .75;                                                   // 15.12: форма окон видео (высота / ширина) — одна для всех
 
   const T = {
     uk: {
@@ -1229,8 +1230,7 @@
   function sizeUpd() {
     const d = $(".mt-dock"); if (!d) return; if (sideUpd(d)) return; const v = $(".mt-rem video", d);
     const W = { s: PHONE() ? 118 : 160, m: PHONE() ? 170 : 300, l: Math.min(innerWidth - 24, PHONE() ? innerWidth - 24 : 720) }[S.size] || 160;
-    let r = v.videoWidth && v.videoHeight ? v.videoHeight / v.videoWidth : (S.role === "t" ? 4 / 3 : 3 / 4);
-    r = Math.max(.56, Math.min(1.4, r));
+    let r = VR;          // 15.12: окна одной формы (4 : 3) на любом устройстве — камера телефона «стоя» больше не вытягивает окно (лишнее обрезается, object-fit: cover)
     const split = d.classList.contains("split"); let w1 = W;
     if (split) { const cap = innerWidth - 24; if (W * 2 + 6 > cap) w1 = Math.floor((cap - 6) / 2) }   // два окна рядом: каждое шириной W
     if (d.classList.contains("short")) r = Math.min(r, .56);            // низкое окно: 16 : 9, лишнее обрезается
@@ -1283,7 +1283,9 @@
     const y = Math.round(Math.max(SGAP, sb ? sb.getBoundingClientRect().bottom + 10 : SGAP));
     return { w: Math.round(w), M: Math.round(M), y, Lx: Math.round(Math.max(SGAP, tl - SGAP - w)), Rx: Math.round(Math.min(W - w - SGAP, tr + SGAP)) };
   }
-  const vr = (v, dflt) => { const r = v && v.videoWidth && v.videoHeight ? v.videoHeight / v.videoWidth : dflt; return Math.max(.56, Math.min(1.4, r)) };
+  /* 15.12 (просьба преподавателя): окна преподавателя и ученика всегда одинаковые — одна форма 4 : 3 (высота = 3/4 ширины), какой бы ни была камера
+     (ноутбук 16 : 9, телефон или планшет «стоя» 3 : 4); видео заполняет окно (object-fit: cover), лишнее по краям обрезается. Раньше высота окна шла за камерой собеседника. */
+  const vr = () => VR;
   /* ⭕ 12.12: частина уроку в режимі «круг» (play.js, window.sdRing у рамці) — вікна стають угорі кола, на його «плечах»: викладач ліворуч, учень праворуч */
   const ringGeo = () => { try { const r = frame.contentWindow && frame.contentWindow.sdRing; return r && r.on && r.R > 100 ? r : null } catch (e) { return null } };
   /* v2 (12.12): два небольших окна рядом вверху посередине (размер — кнопкой «размер» / двойным касанием: s / m / l), круг урока — ниже них:

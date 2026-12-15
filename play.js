@@ -135,9 +135,9 @@
     head.innerHTML = `<span class="sd-gm-sec">${esc(g.secT || "")}</span>${g.lvlT ? `<span class="sd-gm-lvl">${esc(g.lvlT)}</span>` : ""}` +
       `${S.done[i] ? `<span class="sd-gm-dn">✓</span>` : ""}<span class="sd-gm-pos">${i + 1} / ${N}</span>`;
     page.insertBefore(head, g.els[0]);
-    enhance(g);
+    enhance(g); if (g.mir) mirOff(g);
     g.ck = (S.ck && +S.ck[i]) || 0; g.ckK = undefined; g.pi = null; if (typeof popHide === "function") popHide();
-    upd(); gmPush(); ringFit(true); try { khEx(g) } catch (e) { }          // 15.12: таблички тем упражнения (Sprich-Kern)
+    upd(); gmPush(!stAfter); ringFit(true); try { khEx(g) } catch (e) { }          // 15.12: своя смена упражнения уходит всегда (не глушится «тишиной» после чужого сообщения — иначе собеседник оставался на старом)          // 15.12: таблички тем упражнения (Sprich-Kern)
     if (stAfter) { const x = stAfter; stAfter = null; if (+x.cur === i) alignSt(x) }
   }
   function scrollToCard() {
@@ -188,8 +188,8 @@
   const vidIn = () => !!(G[cur] && vidK() >= 0) || !!(IN_MEET && +window.sdRingInTop > 0 && G[cur] && G[cur].fx && !vidC().length && G[cur].vidOut !== innerWidth + "x" + innerHeight);      // сцена в видеоуроке: окна — внутри круга, вверху (meet.js)
   const ringTop = () => IN_MEET ? (vidK() >= 0 ? vidC()[vidK()][0] : vidIn() ? +window.sdRingInTop : +window.sdRingTop > 0 ? +window.sdRingTop : 150) : 0;
   let rnS = 7; const rn = () => (rnS = rnS * 16807 % 2147483647) / 2147483647;
-  const RTX = { uk: { goal: "Мета уроку", rep: "Повторення", chk: "Перевірити себе", lex: "Лексика", gram: "Граматика", speak: "Говоріння", task: "Завдання", hints: "Підказки", mic: "Відповісти голосом", flip: "Перевернути всі", page: "📘 Сторінка уроку", mine: "📚 Мої уроки", close: "Закрити" },
-               ru: { goal: "Цель урока", rep: "Повторение", chk: "Проверить себя", lex: "Лексика", gram: "Грамматика", speak: "Говорение", task: "Задание", hints: "Подсказки", mic: "Ответить голосом", flip: "Перевернуть все", page: "📘 Страница урока", mine: "📚 Мои уроки", close: "Закрыть" } }[lang()] ;
+  const RTX = { uk: { goal: "Мета уроку", rep: "Повторення", chk: "Перевірити себе", lex: "Лексика", gram: "Граматика", speak: "Говоріння", task: "Завдання", hints: "Підказки", kw: "Ключові слова уроку", nw: "Нові слова у цій вправі", nwNo: "Нових слів немає — усі вже траплялися в уроці", nwLd: "Sprich-Kern шукає нові слова…", mic: "Відповісти голосом", flip: "Перевернути всі", page: "📘 Сторінка уроку", mine: "📚 Мої уроки", close: "Закрити" },
+               ru: { goal: "Цель урока", rep: "Повторение", chk: "Проверить себя", lex: "Лексика", gram: "Грамматика", speak: "Говорение", task: "Задание", hints: "Подсказки", kw: "Ключевые слова урока", nw: "Новые слова в этом упражнении", nwNo: "Новых слов нет — все уже встречались в уроке", nwLd: "Sprich-Kern ищет новые слова…", mic: "Ответить голосом", flip: "Перевернуть все", page: "📘 Страница урока", mine: "📚 Мои уроки", close: "Закрыть" } }[lang()] ;
   const secShort = g => { const s = String(g.secT || "").toLowerCase();
     if (/повтор|wiederh|review|repeat/.test(s) || g.num === "П") return RTX.rep;
     if (/лекси|слов|vocab|wort/.test(s)) return RTX.lex; if (/грам|правил|gramm/.test(s)) return RTX.gram; if (/говор|мовл|розмов|разгов|speak|sprech/.test(s)) return RTX.speak;
@@ -275,7 +275,7 @@
     g.el.querySelectorAll(".gm-ck-off,.gm-ck-in").forEach(x => x.classList.remove("gm-ck-off", "gm-ck-in"));
     g.el.querySelectorAll(".gm-mL,.gm-mC,.gm-mR").forEach(x => x.classList.remove("gm-mL", "gm-mC", "gm-mR"));
     if (plan === undefined) plan = g.cks || null; g.cks = null;
-    if (!RG.on && !ringWant()) return paintCk(g);
+    if (!RG.on && !ringWant()) { if (g.mir) { g.cks = g.mir.P; g.ck = Math.max(0, Math.min(g.cks.length - 1, g.ck || 0)); mirApply(g) } return paintCk(g) }      // 15.12: экран без круга в видеоуроке — тот же кусок, что у собеседника
     const K = g.ckK; if (!plan || plan.length < 2) return paintCk(g);
     g.cks = plan; g.ck = Math.max(0, Math.min(plan.length - 1, g.ck || 0));
     if (K && K.kind === "match") {
@@ -302,7 +302,7 @@
   }
   function ckGo(k, push) {
     const g = G[cur]; if (!g || !g.cks || k < 0 || k >= g.cks.length || k === g.ck) return false;
-    const dir = k > g.ck ? 1 : -1; g.ck = k; S.ck = S.ck || {}; S.ck[cur] = k; save();
+    const dir = k > g.ck ? 1 : -1; g.ck = k; S.ck = S.ck || {}; S.ck[cur] = k; save(); clearTimeout(FX.waitT); FX.wait = null; clearTimeout(mtT);
     ckApply(g, dir); ringFit(true, true); upd(); spin(dir * 6); if (dir > 0) glint(); if (push !== false) gmPush(true); return true;
   }
   ckEl.addEventListener("click", e => { const b = e.target.closest("button[data-k]"); if (b) ckGo(+b.dataset.k) });
@@ -486,16 +486,70 @@
     it.querySelectorAll(".gap.ia-w").forEach(x => st.push(fxState(g, x)));
     const sl = it.querySelectorAll(".ia-slot"); if (sl.length) { const on = it.querySelector(".ia-slot.ia-c"), K = itemKey(g, it);
       st.push(!on ? "" : !K ? "fill" : K.some(k => k.trim() === (on.dataset.lab || txt(on)).trim()) ? "ok" : "bad") }
-    it.querySelectorAll(".ia-build").forEach(b => { const left = b.parentNode && b.parentNode.querySelector(".ia-parts .ia-chip:not(.ia-used)"), t = sNorm(txt(b)), K = itemKey(g, it);
-      st.push(!t ? "" : left ? "part" : !K ? "fill" : K.map(sNorm).includes(t) ? "ok" : "bad") });
+    it.querySelectorAll(".ia-build").forEach(b => st.push(bkState(g, it, b)));
     it.querySelectorAll("input:not([type=checkbox]):not([type=radio]),textarea").forEach(x => st.push(x.value.trim() ? "fill" : ""));
     if (!st.length) return it._seen ? "seen" : "";
     return st.every(x => x === "ok") ? "ok" : st.includes("bad") ? "bad" : st.every(Boolean) ? "fill" : st.some(Boolean) ? "part" : "";
   }
+  /* 15.12 (просьба преподавателя): 🧩 кирпичики — реакция «верно / неверно». Раньше собранное сравнивалось с ключом как textContent строки,
+     а кирпичики в ней стоят без пробелов («whereisthe light…») — верный ответ никогда не совпадал: ни зелёного, ни «колеса», ни перехода дальше,
+     а Sprich-Kern ещё и зажигал таблички ошибки. Теперь: части — через пробел, знаки препинания прилипают; совпало с ключом (без регистра и знаков) — верно;
+     не совпало — Sprich-Kern (sdcheck.js + разборщик parse.js) смотрит, не другой ли это верный порядок частей (Every evening my son sits…), пока он думает — нейтрально.
+     Цвет строки (fx-ok / fx-wr) считается из самих кирпичиков — одинаков у преподавателя и ученика в видеоуроке и после перезагрузки. */
+  const bkText = b => [...b.querySelectorAll(".ia-chip")].map(c => txt(c)).filter(Boolean).join(" ").replace(/\s+([,.!?;:…])/g, "$1").replace(/([¿¡„«])\s+/g, "$1");
+  var BKP = null;
+  function bkLoad() { return BKP || (BKP = Promise.all([["sdcheck.js?v=1", "sdCheck"], ["parse.js?v=2", "sdParse"]].map(([src, nm]) => new Promise(res => { if (window[nm]) return res(window[nm]);
+    const sc = document.createElement("script"); sc.src = PBASE + src; sc.onload = () => res(window[nm] || null); sc.onerror = () => res(null); document.head.appendChild(sc) })))) }
+  function bkState(g, it, b) {                // "" | part | chk (Sprich-Kern думает) | fill (ключа нет) | ok | bad
+    const left = b.parentNode && b.parentNode.querySelector(".ia-parts .ia-chip:not(.ia-used)"), t = bkText(b);
+    if (!sNorm(t)) return ""; if (left) return "part";
+    const K = itemKey(g, it); if (!K) return "fill";
+    if (K.map(sNorm).includes(sNorm(t))) return "ok";
+    const C = b._bkC; if (C && C.t === t) return C.st;
+    b._bkC = { t, st: "chk" };
+    bkLoad().then(([CK, P]) => { let st = "bad";
+      try { if (CK) { const r = CK.cmp(t, K, { tl: khTL() }); if (r && r.res === "ok" && !r.pend) st = "ok";
+          else if (r && r.pend && P) return Promise.resolve(CK.order(r, P)).then(r2 => r2 && r2.res === "ok" ? "ok" : "bad") } } catch (e) { }
+      return st }).catch(() => "bad").then(st => { if (!b._bkC || b._bkC.t !== t) return; b._bkC.st = st; bkPaint(); if (FX.on && FX.g === g) fxEval(g, true) });
+    return "chk";
+  }
+  /* цвет и реакция для всех строк кирпичиков страницы (лист, круг, сцена). Реакция — только на смену состояния пункта (номер упражнения + пункта),
+     поэтому перестройка упражнения слоем interact.py при синхронизации не даёт ложных «колёс»; в сцене реакцию делает fxEval */
+  const BKS = new Map();
+  function bkPaint() {
+    page.querySelectorAll(".ia-build").forEach(b => { const ex = b.closest(".ex"), g = G.find(x => x.el === ex); if (!g) return;
+      const it = b.closest("p,li") || b.parentNode, st = bkState(g, it, b), k = g.num + "|" + [...ex.querySelectorAll(".ia-build")].indexOf(b), was = BKS.get(k); BKS.set(k, st);
+      b.classList.toggle("fx-ok", st === "ok"); b.classList.toggle("fx-wr", st === "bad");
+      if (was === undefined || was === st || g !== G[cur] || (FX.on && FX.g === g)) return;
+      if (st === "ok") { if (RG.on) cheer(); fxPulse(b, "fx-win", 1300) }
+      else if (st === "bad") { fxPulse(b, "fx-shake", 600); oops(g, it) } });
+  }
+  let bkT = 0; new MutationObserver(ms => { if (!ms.some(m => m.target.closest && m.target.closest(".ia-build,.ia-parts"))) return; clearTimeout(bkT); bkT = setTimeout(bkPaint, 120) })
+    .observe(page, { subtree: true, childList: true });
+  setTimeout(bkPaint, 400);
+  /* 15.12: сопоставления в круге — все пары страницы соединены верно (по ключу check.json) → «колесо» и через 1,6 с следующая страница (у обоих экранов:
+     решение одно и то же, поэтому переход тоже; кто уже перешёл по синхронизации — у того ничего не происходит). Цвета пар не меняем — ответ не подсвечиваем. */
+  var mtT = 0;
+  const mtLetter = c => ((c && c.querySelector(".n") || {}).textContent || "").trim().replace(/[.)]/g, "").toLowerCase();
+  function mtEval() {
+    const g = G[cur]; if (!RG.on || !g || !g.ckK || g.ckK.kind !== "match" || !g.cks || !g.cks[g.ck]) return;
+    const key = mKey(g), m = g.el.querySelector(".match"); if (!key || !m) return; const U = g.ckK.U;
+    /* строки берём из разметки заново: ответ собеседника приходит перестройкой упражнения, а g.ckK может ещё держать старые узлы */
+    const cells = [...m.children].filter(x => !/^(svg)$/i.test(x.tagName) && !x.classList.contains("sd-gm-thr") && !x.classList.contains("lx-lines")), L = [];
+    for (let i = 0; i + 2 < cells.length; i += 3) L.push(cells[i]);
+    const R_ = [...m.querySelectorAll(".ia-mr.ia-c")], idx = g.cks[g.ck].map(r_ => U.indexOf(r_)).filter(i => i >= 0 && L[i] && txt(L[i]).trim()); if (!idx.length) return;
+    const ok = idx.every(i => { const l = L[i]; if (!l.classList.contains("ia-c")) return false;
+      const c = l.style.getPropertyValue("--ia-bd"), r = R_.find(x => x.style.getPropertyValue("--ia-bd") === c); return !!r && mtLetter(r) === key[i] });
+    g.mtOk = g.mtOk || {}; const was = g.mtOk[g.ck]; g.mtOk[g.ck] = ok; if (!ok || was !== false) return;      // уже было верно / первый взгляд (после перезагрузки) — без реакции
+    cheer(); const k0 = g.ck; clearTimeout(mtT);
+    if (k0 < g.cks.length - 1) mtT = setTimeout(() => { if (G[cur] === g && g.ck === k0 && g.cks && g.mtOk[k0]) ckGo(k0 + 1) }, 1600);
+  }
+  let mtQ = 0; new MutationObserver(ms => { if (!RG.on || !ms.some(m => m.target.closest && m.target.closest(".match"))) return; clearTimeout(mtQ); mtQ = setTimeout(mtEval, 260) })
+    .observe(page, { subtree: true, attributes: true, attributeFilter: ["class", "style"], childList: true });
   function fxOut() {
     if (FX.bank) { if (FX.ph && FX.ph.parentNode) FX.ph.replaceWith(FX.bank); else FX.bank.remove();
       FX.bank.classList.remove("sd-fx-bk"); FX.bank.style.removeProperty("--fxs"); FX.bank.querySelectorAll(".ia-chip").forEach(c => { c.style.left = c.style.top = ""; c.style.removeProperty("--fr"); c.style.removeProperty("--fd") }) }
-    if (FX.g) FX.g.el.querySelectorAll(".fx-ok,.fx-wr,.fx-win").forEach(x => x.classList.remove("fx-ok", "fx-wr", "fx-win"));
+    if (FX.g) FX.g.el.querySelectorAll(".fx-ok:not(.ia-build),.fx-wr:not(.ia-build),.fx-win").forEach(x => x.classList.remove("fx-ok", "fx-wr", "fx-win"));      // цвет кирпичиков — свой (bkPaint)
     FX.bank = FX.ph = FX.g = null; FX.on = false; fxEl.remove(); document.documentElement.classList.remove("fx-sel", "fx-bk");
     if (!(RG.on && G[cur] && G[cur].fx)) document.documentElement.classList.remove("fx");
   }
@@ -623,17 +677,23 @@
     P.forEach((ch, k) => { const it = ch[0];
       if (ae && ae !== gapNow && it.contains(ae) && ae.matches(".gap.ia-w,input,textarea,[contenteditable]")) return;
       if (it.querySelector(".gap.ia-w") && [...it.querySelectorAll(".gap.ia-w")].some(x => x._fx)) return;
-      const st = fxItem(g, it), was = it._fxs; if (st === was) return; it._fxs = st;
+      /* 15.12: прежнее состояние — и по номеру пункта (g.fxSt): ответ собеседника приходит перестройкой упражнения (новые узлы), и без этого
+         у второго экрана не было ни вспышки, ни перехода дальше */
+      g.fxSt = g.fxSt || []; const st = fxItem(g, it), was = it._fxs !== undefined ? it._fxs : g.fxSt[k]; it._fxs = st; g.fxSt[k] = st; if (st === was) return;
       if (!anim || was === undefined) return;
       if (st === "bad") { const b = it.querySelector(".gap.ia-w.fx-wr,.ia-slot.ia-c,.ia-build") || it; fxPulse(b.matches(".gap.ia-w") ? b : it, "fx-shake", 600); oops(g, it, b.matches(".gap.ia-w") ? b : null) }
       if (st !== "ok") return;
       fxPulse(it, "fx-win", 1300); fxSnow(it); cheer();
       if (P.every(c_ => c_[0]._fxs === "ok")) return fxAurora(g);
-      if (Date.now() - FX.local > 8000 || k !== g.ck) return;
-      /* 14.12 (вечер): верный ответ остаётся на экране ~2,6 с (было ~1 с); Enter ещё раз — дальше сразу */
+      if (k !== g.ck) return;
+      /* 14.12 (вечер): верный ответ остаётся на экране ~2,6 с (было ~1 с); Enter ещё раз — дальше сразу.
+         15.12 (просьба преподавателя): дальше идут ОБА экрана, а не только тот, кто ответил (у ученика бывает лист без круга — тогда у преподавателя
+         пункт так и стоял решённым). Кто ответил — через 2,6 с, второй экран — на 0,9 с позже (обычно его уже перевела синхронизация: тот же пункт, ничего не происходит) */
+      const mine = Date.now() - FX.local < 8000;
       const k0 = g.ck, adv = () => { clearTimeout(FX.waitT); FX.wait = null; if (G[cur] !== g || g.ck !== k0 || !FX.on) return;
-        let n = P.findIndex((c_, j) => j > k0 && c_[0]._fxs !== "ok"); if (n < 0) n = P.findIndex(c_ => c_[0]._fxs !== "ok"); if (n >= 0) { FX.local = Date.now(); ckGo(n) } };
-      clearTimeout(FX.waitT); FX.wait = adv; FX.waitAt = Date.now(); FX.waitT = setTimeout(adv, 2600);
+        const Q = g.cks || P, sx = (c_, j) => c_[0]._fxs !== undefined ? c_[0]._fxs : (g.fxSt || [])[j];
+        let n = Q.findIndex((c_, j) => j > k0 && sx(c_, j) !== "ok"); if (n < 0) n = Q.findIndex((c_, j) => sx(c_, j) !== "ok"); if (n >= 0) { FX.local = Date.now(); ckGo(n) } };
+      clearTimeout(FX.waitT); FX.wait = mine ? adv : null; FX.waitAt = Date.now(); FX.waitT = setTimeout(adv, mine ? 2600 : 3500);
     });
     fxBeads(g);
   }
@@ -682,6 +742,77 @@
     const free = all.find(b => { const h = b.closest("p,li,div"); return h && !h.querySelector(".sd-va-r,.sd-va-s") });
     const b = near || free || all[0]; b.click(); rb.classList.add("on"); clearTimeout(rb._t); rb._t = setTimeout(() => rb.classList.remove("on"), 9000);
   }
+  /* ---------- 💡 ключевые слова урока и новые слова упражнения (15.12) ---------- */
+  const LESSON = /\/lessons\/[^/]+\/part\d+\.html$/.test(location.pathname);
+  const LW_SKIP = "h2,.task,.hint,.n,.emo,.stars,.num,.lvl,script,style,.gap,textarea,input,select,.lk-stks,.lk-stkrow,.sd-va-b,.sd-va-r,.sd-va-s,.sd-va-x,.sd-gm-said,.ia-slot,.smn-layer,.lx-go,.lx-why,.lx-sc,.goal,.subt,.note,.sd-gm-head,.sd-gm-dh";
+  const LW_STOP = {
+    en: new Set(("a an the and or but so if then than as of to in on at by for with from up down out off into onto about over under after before again also too very not no yes " +
+      "i you he she it we they me him her us them my your his its our their mine yours ours theirs this that these those there here what where when who whom whose which how why " +
+      "is are am was were be been being do does did done have has had will would shall should can could may might must let lets ok okay oh hi hello bye please thanks yes " +
+      "one two three four five six seven eight nine ten s t d ll re ve m").split(" ")),
+    de: new Set(("der die das den dem des ein eine einen einem einer eines kein keine keinen keinem keiner und oder aber denn sondern doch ich du er sie es wir ihr mich dich sich uns euch " +
+      "mir dir ihm ihn ihnen mein meine meinen meinem meiner dein deine deinen deinem deiner sein seine seinen seinem seiner ihre ihren ihrem ihrer unser unsere unseren unserem euer eure " +
+      "ist sind bin bist seid war waren warst hat habe hast haben habt hatte wird werden wirst wurde nicht nein ja zu im in an am auf aus bei mit nach von vom zum zur für um über unter vor " +
+      "hinter neben zwischen ins ans auch noch schon so wie was wer wen wem wo wann warum woher wohin dass wenn als ob da dort hier man nur sehr dann jetzt bitte danke hallo " +
+      "bis ab seit durch gegen ohne bei mal viel viele mehr alle alles etwas nichts").split(" ")) };
+  const LW_NUM = { en: /^(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\w+teen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)$/,
+    de: /^(null|eins|zwei|drei|vier|fünf|fuenf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwoelf|[a-zäöüß]+zehn|[a-zäöüß]*zig|[a-zäöüß]*ßig|[a-zäöüß]*hundert[a-zäöüß]*|[a-zäöüß]*tausend[a-zäöüß]*)$/ };
+  /* слова текста (изучаемый язык): [{w, sent}] — без заданий на родном языке, номеров, ответов в пропусках */
+  function lwToks(roots) {
+    const out = [];
+    roots.filter(Boolean).forEach(root => { const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: t => !/[A-Za-zÄÖÜäöüß]{2}/.test(t.data) || (t.parentElement && t.parentElement.closest(LW_SKIP)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+      let t; while ((t = tw.nextNode())) { const host = t.parentElement && t.parentElement.closest("p,li,td,th,.ia-build,.ia-parts,.ia-bank,div"), sent = host ? txt(host).slice(0, 220) : t.data;
+        (t.data.match(/[A-Za-zÄÖÜäöüß]+(?:['’][A-Za-z]+)?/g) || []).forEach(w => out.push({ w, sent })) } });
+    return out;
+  }
+  const lwLow = (w, tl) => { let k = String(w).toLowerCase().replace(/’/g, "'"); if (tl === "en") { if (/n't$/.test(k)) return ""; k = k.replace(/'(s|re|ve|ll|d|m)$/, "") } return k };
+  const lwStem = (k, tl) => tl === "en" ? k.replace(/(ies)$/, "y").replace(/(sses|ches|shes|xes)$/, m_ => m_.slice(0, -2)).replace(/(ing|ed|s)$/, "").replace(/(.)\1$/, "$1").replace(/e$/, "")
+    : k.replace(/ß/g, "ss").replace(/(ungen|ung|en|em|er|es|st|te|ten|e|n|s|t)$/, "");
+  var LWP = null;
+  function lwPrevParts() {             // текст предыдущих частей урока (part1 … part(N−1)) — один раз
+    if (LWP) return LWP; const m = location.pathname.match(/part(\d+)\.html$/), n = m ? +m[1] : 0, U = [];
+    for (let k = 1; k < n; k++) U.push(location.pathname.replace(/part\d+\.html$/, "part" + k + ".html"));
+    return LWP = Promise.all(U.map(u => fetch(u).then(r => r.ok ? r.text() : "").catch(() => ""))).then(H => H.map(h => { if (!h) return [];
+      const d = new DOMParser().parseFromString(h, "text/html"), pg = d.querySelector(".page"); if (!pg) return []; pg.querySelectorAll(LW_SKIP + ",.chap,.sec,.foot,.lnav").forEach(x => x.remove());
+      return (pg.textContent.match(/[A-Za-zÄÖÜäöüß]+(?:['’][A-Za-z]+)?/g) || []) }).flat());
+  }
+  /* новые слова упражнения: слова, которых не было ни в предыдущих частях, ни в предыдущих упражнениях этой части (с учётом форм: начальная форма — словарь
+     Sprich-Kern, siteSX.trLook), кроме служебных, имён и ключевых слов (они — в списке сверху). Перевод — из ключей урока (второй ярус), иначе словарь сайта */
+  function lwNew(g, I, tl) {
+    const K = tl + "|" + cur; if (g.nwP && g.nwK === K) return g.nwP; g.nwK = K;
+    return g.nwP = (async () => {
+      const prevW = (await lwPrevParts()).concat(G.slice(0, g.i).flatMap(x => lwToks([x.el]).map(o => o.w)));
+      const P = new Set(), PS = new Set(); prevW.forEach(w => { const k = lwLow(w, tl); if (k) { P.add(k); PS.add(lwStem(k, tl)) } });
+      const seen = k => P.has(k) || PS.has(lwStem(k, tl));
+      const toks = lwToks([g.el, fxBankOf(g), bankEl && g.el.contains(bankPh) ? bankEl : null]), out = [], have = new Set(), L = lang(), ST = LW_STOP[tl] || LW_STOP.de;
+      const keyOf = t => (I.list || []).find(x => { try { return window.siteLkHit(t.w, x, t.sent) } catch (e) { return false } });
+      for (const t of toks) {
+        if (out.length >= 12) break; const k = lwLow(t.w, tl); if (!k || k.length < 3 || ST.has(k) || (LW_NUM[tl] || LW_NUM.de).test(k) || have.has(k) || seen(k) || /^[A-ZÄÖÜ]{2,}$/.test(t.w)) continue; have.add(k);
+        const kx = keyOf(t); if (kx && kx.k !== "s") continue;
+        let lem = "", tr = "";
+        if (kx) { lem = window.siteLkShow(kx.w); tr = (kx.trs && kx.trs[L]) || kx.tr }
+        else { const r = window.siteSX && window.siteSX.trLook ? await window.siteSX.trLook(t.w, tl, t.sent).catch(() => null) : null;
+          if (!r || r.name || !r.tr) continue; lem = r.lem && !/[+/]/.test(r.lem) ? r.lem : t.w; const lk = lwLow(lem, tl);
+          if (lk && (ST.has(lk) || seen(lk))) continue; tr = String(r.tr[L] || r.tr.ru || "").split(";")[0].replace(/\([^)]*\)/g, "").split(",")[0].trim(); /* главный смысл — словарь ставит его первым */ if (tr.length > 46) tr = tr.slice(0, 44) + "…" }
+        if (!tr) continue; const lk = lem.toLowerCase(); if (out.some(o => o.lem.toLowerCase() === lk)) continue;
+        out.push({ w: t.w, lem, tr });
+      }
+      return out;
+    })();
+  }
+  async function lwFill(g, box, rb, pic) {
+    if (!box) return; const I = window.siteLkInfo ? await window.siteLkInfo().catch(() => null) : null; if (!box.isConnected) return;
+    const tl = (I && I.tl) || khTL(), L = lang(), keys = I && I.src === "lesson" ? I.list.filter(x => x.k !== "s") : [];
+    const toks = lwToks([g.el, fxBankOf(g)]), inEx = x => toks.some(t => { try { return window.siteLkHit(t.w, x, t.sent) } catch (e) { return false } });
+    const kh = keys.length ? `<b class="sd-gm-lwh">🔑 ${esc(RTX.kw)}</b><div class="sd-gm-lwk">${keys.map(x => [x, inEx(x)]).sort((a, b) => b[1] - a[1])
+      .map(([x, on]) => `<button type="button" class="${on ? "on" : ""}" data-w="${esc(window.siteLkShow(x.w))}"><b lang="${tl}">${esc(window.siteLkShow(x.w))}</b> <span>${esc(String((x.trs && x.trs[L]) || x.tr || "").split(";")[0])}</span></button>`).join("")}</div>` : "";
+    box.innerHTML = kh + `<b class="sd-gm-lwh">🆕 ${esc(RTX.nw)} <small>🧠 Sprich-Kern</small></b><div class="sd-gm-lwn"><i>${esc(RTX.nwLd)}</i></div>`;
+    const re = () => { if (pic) picPlace(g, rb); else if (popEl._b === rb) popPlace(rb) }; re();
+    box.onclick = e => { const b = e.target.closest("[data-w]"); if (b && window.siteSX && window.siteSX.playW) try { window.siteSX.playW(b.dataset.w, tl) } catch (x) { } };
+    const N_ = I ? await lwNew(g, I, tl).catch(() => []) : []; if (!box.isConnected) return;
+    box.querySelector(".sd-gm-lwn").innerHTML = N_.length ? N_.map(o => `<button type="button" data-w="${esc(o.lem)}"><b lang="${tl}">${esc(o.lem)}</b> <span>${esc(o.tr)}</span></button>`).join("") : `<i>${esc(RTX.nwNo)}</i>`;
+    re();
+  }
   function rimSync() {
     if (!RG.on) return; const g = G[cur]; if (!g) return; if (!rimB.parentNode) document.body.appendChild(rimB);
     const h = g.el.querySelector("h2,h3"), tp = ringEl.querySelector(".sd-gm-rtx textPath"); if (tp) tp.textContent = secShort(g);
@@ -696,10 +827,13 @@
     if (h || task || notes.length) tools.push({ ico: "ℹ️", t: RTX.task, fn: rb => popShow(rb, `<b class="sd-gm-pt">${esc(ttl())}</b>${task ? `<p>${esc(txt(task))}</p>` : ""}` + notes.map(x => `<div class="sd-gm-ph">${x.innerHTML}</div>`).join("")) });
     if (INFO.length) tools.push({ ico: "🎯", t: RTX.goal, fn: rb => popShow(rb, INFO.map(x => `<div class="sd-gm-ph">${x.innerHTML}</div>`).join("")) });
     const bank = g.el.querySelector(".box.ia-bank");
-    const H2 = hints.map(x => { if (!bank || !x.contains(bank)) return x.innerHTML; const k = x.cloneNode(true); k.querySelectorAll(".box.ia-bank").forEach(b => b.remove()); return k.innerHTML }).filter(h_ => h_.replace(/<[^>]*>/g, "").trim());
+    const H2 = (LESSON ? hints.filter(x => !x.matches(".lk-stks,.lk-stkrow")) : hints).map(x => { if (!bank || !x.contains(bank)) return x.innerHTML; const k = x.cloneNode(true); k.querySelectorAll(".box.ia-bank").forEach(b => b.remove()); return k.innerHTML }).filter(h_ => h_.replace(/<[^>]*>/g, "").trim());
     const pics = g.els.flatMap(e => e.matches(".pic") ? [e] : [...e.querySelectorAll(".pic")]).filter(x => x.querySelector("img,svg"));     // картинка и внутри упражнения, и отдельным блоком перед ним     // картинка к заданию (описание картинки) — под 💡
-    if (hints.length || bank || pics.length) tools.push({ ico: "💡", t: RTX.hints, fn: rb => { popShow(rb, (pics.length ? `<div class="sd-gm-picslot"></div>` : "") + (bank ? `<div class="sd-gm-bankslot"></div>` : "") + H2.map(h_ => `<div class="sd-gm-ph">${h_}</div>`).join(""), pics.length ? 640 : 0);
-      if (popEl.hidden) return; popEl._keep = true; const ps = popEl.querySelector(".sd-gm-picslot"); if (ps) pics.forEach(x => { const k = x.cloneNode(true); k.removeAttribute("style"); k.className = "sd-gm-pic"; ps.appendChild(k) });
+    /* 15.12 (просьба преподавателя): под 💡 сверху — ключевые слова урока (Словарь коллажа, со своим переводом из ключей; слова этого упражнения выделены),
+       ниже — новые слова этого упражнения, которых раньше в уроке не было (Sprich-Kern, lwNew); дальше — как было: картинка, рамка слов, подсказки упражнения.
+       Стикеры (.lk-stks) — те же ключевые слова, второй раз не показываем. В уроке 💡 есть всегда. */
+    if (hints.length || bank || pics.length || LESSON) tools.push({ ico: "💡", t: RTX.hints, fn: rb => { popShow(rb, (LESSON ? `<div class="sd-gm-lw"></div>` : "") + (pics.length ? `<div class="sd-gm-picslot"></div>` : "") + (bank ? `<div class="sd-gm-bankslot"></div>` : "") + H2.map(h_ => `<div class="sd-gm-ph">${h_}</div>`).join(""), pics.length ? 640 : 420);
+      if (popEl.hidden) return; popEl._keep = true; if (LESSON) lwFill(g, popEl.querySelector(".sd-gm-lw"), rb, pics.length); const ps = popEl.querySelector(".sd-gm-picslot"); if (ps) pics.forEach(x => { const k = x.cloneNode(true); k.removeAttribute("style"); k.className = "sd-gm-pic"; ps.appendChild(k) });
       if (bank) bankIn(bank); if (pics.length) { picPlace(g, rb); popEl.querySelectorAll(".sd-gm-pic img").forEach(im => { if (!im.complete) im.onload = () => picPlace(g, rb) }) } } });
     if (g.el.querySelector(".sd-va-b,.sd-gm-dmic")) tools.push({ ico: "🎤", t: RTX.mic, fn: micGo });
     const scb = [...page.querySelectorAll(":scope>.sc-bar")].find(b => b.dataset.ex === g.num), scc = scb && scb.querySelector(".sc-chk");
@@ -799,7 +933,7 @@
     let u = "", k = String(e.a || "").split(/\s+\/\s+/)[0].replace(/\s*\([^)]*\)\s*/g, " ").trim();
     if (gap) { u = txt(gap); const f = keyForm(g, gap); if (f) k = f.replace(/\s*\([^)]*\)\s*/g, " ").trim() }
     else if (item) { const on = item.querySelector(".ia-opt.on"), sl = item.querySelector(".ia-slot.ia-c"), b = item.querySelector(".ia-build"), inp = item.querySelector(".gap.ia-w.fx-wr");
-      u = on ? txt(on) : sl ? (sl.dataset.lab || txt(sl)) : b ? txt(b) : inp ? txt(inp) : "";
+      u = on ? txt(on) : sl ? (sl.dataset.lab || txt(sl)) : b ? bkText(b) : inp ? txt(inp) : "";
       if (inp && !on && !sl && !b) { const f = keyForm(g, inp); if (f) k = f.replace(/\s*\([^)]*\)\s*/g, " ").trim(); gap = inp } }
     if (!u || !k) return; const sig = g.num + "|" + u + "|" + k; if (sig === khLast && now - khAt < 4000) return; khLast = sig;
     if (RG.on && now - khAt > 450) spin(-5, "bad"); khAt = now;
@@ -873,7 +1007,7 @@
   }
   function ringFit(force, keepPlan) {
     if (!ringWant()) return ringOff();
-    if (rgBusy) return; const a = document.activeElement, g = G[cur];
+    if (rgBusy) return; const a = document.activeElement, g = G[cur]; if (g && g.mir) mirOff(g);
     if (!force && RG.on && a && a.isContentEditable && g && g.el.contains(a)) { rgPend = true; return }     // пока пишут — шрифт не прыгает; подгоним после
     rgBusy = true; rgPend = false;
     const R_ = document.documentElement, W = innerWidth, H = innerHeight, first = !RG.on; R_.classList.add("gm-ring");
@@ -1020,7 +1154,7 @@
     clearTimeout(updT); updT = setTimeout(() => {
       if (!ON) return;
       const g = G[cur], p = prog(g), full = !p.need || p.have >= p.need, ok = bar.querySelector(".sd-gm-ok");
-      const more = !!(g.cks && g.ck < g.cks.length - 1), nxt = !more && !full && !S.done[cur]; ok.disabled = false; ok.classList.toggle("more", (more && RG.on) || nxt); ok.classList.toggle("nx", nxt);
+      const more = !!(g.cks && g.ck < g.cks.length - 1), nxt = !more && !full && !S.done[cur]; ok.disabled = false; ok.classList.toggle("more", (more && (RG.on || !!g.mir)) || nxt); ok.classList.toggle("nx", nxt);
       ok.querySelector(".sd-gm-okt").textContent = S.done[cur] ? "✓ " + T.did : "✓ " + T.done;
       ok.querySelector(".sd-gm-okn").textContent = !full && p.need ? `${p.have}/${p.need}` : "";
       { const ttl = (more || nxt ? T.more : S.done[cur] ? T.did : T.done) + (p.need ? ` · ${p.have}/${p.need}` : ""); ok.title = ttl; ok.setAttribute("aria-label", ttl);
@@ -1503,7 +1637,7 @@
   let gmT = 0;
   function gmPush(force) {
     if (!GAME_OK || (!force && Date.now() < QUIET)) return;
-    clearTimeout(gmT); gmT = setTimeout(() => { try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { st: { on: ON, cur, ck: (G[cur] && G[cur].ck) || 0, cp: (G[cur] && G[cur].pi) || 0, au: unitAt(G[cur]), rg: RG.on ? 1 : 0, an: anchorNow(), fx: G[cur] && G[cur].ckK && fxCan(G[cur], G[cur].ckK) ? (G[cur].fx ? 1 : 0) : -1, done: S.done, said: S.said, flip: S.flip || [], dk: S.dk || {}, t: Date.now() } } })) } catch (e) { } }, force ? 0 : 80);
+    clearTimeout(gmT); gmT = setTimeout(() => { try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { st: { on: ON, cur, ck: (G[cur] && G[cur].ck) || 0, cp: (G[cur] && G[cur].pi) || 0, au: unitAt(G[cur]), rg: RG.on ? 1 : 0, an: anchorNow(), pl: plOf(G[cur]), nu: G[cur] && G[cur].ckK ? G[cur].ckK.U.length : 0, mr: G[cur] && G[cur].mir ? 1 : 0, fx: G[cur] && G[cur].ckK && !G[cur].mir && RG.on && fxCan(G[cur], G[cur].ckK) ? (G[cur].fx ? 1 : 0) : -1, done: S.done, said: S.said, flip: S.flip || [], dk: S.dk || {}, t: Date.now() } } })) } catch (e) { } }, force ? 0 : 80);
   }
   /* 14.12: «где я в упражнении» для экрана БЕЗ круга (телефон, маленькое окно): номер пропуска (fg) и пункта p/li/tr (fp) — одинаковы на обоих экранах.
      Раньше такой экран слал только ck: 0 — у собеседника в круге страница возвращалась к первому пункту, а куда ученик ушёл, не было видно. */
@@ -1521,11 +1655,39 @@
     if (Number.isInteger(a.fp) && a.fp >= 0) return anList(g)[a.fp] || null; return null;
   }
   function anchorNow() { const g = G[cur]; if (!g) return null;
-    if (RG.on) return g.cks && g.cks[g.ck] ? anchorOf(g, g.cks[g.ck][0]) : null;
+    if (RG.on || (g.mir && g.cks)) return g.cks && g.cks[g.ck] ? anchorOf(g, g.cks[g.ck][0]) : null;
     return anLast && anLast.g === g ? anLast.a : null }
   ["focusin", "pointerdown"].forEach(ev => document.addEventListener(ev, e => { const g = G[cur]; if (!ON || RG.on || !g || !g.el.contains(e.target)) return;
     const t = e.target.closest(".gap.ia-w,p,li,tr"); if (!t || !g.el.contains(t)) return; const a = anchorOf(g, t); if (!a || (a.fg < 0 && a.fp < 0)) return;
     if (anLast && anLast.g === g && anLast.a.fg === a.fg && anLast.a.fp === a.fp) return; anLast = { g, a }; gmPush(true) }, true));
+  /* 15.12 (просьба преподавателя: «ученик видел не то, что я»): экран БЕЗ круга (планшет или телефон «стоя», окно ниже 600 px) в видеоуроке
+     показывал всё упражнение целиком, а у собеседника в круге — один пункт (сцена) или страницу из 2–3 пунктов. Теперь экран с кругом шлёт своё деление
+     (pl — номера первых единиц кусков, nu — сколько единиц), и экран без круга показывает в карточке ровно тот же кусок; ‹ › и «Дальше» листают куски
+     у обоих. Пары (match) и карточки — как раньше, целиком. Разметка не совпала (другое число единиц) — как раньше: прокрутка к пункту и подсветка. */
+  function plOf(g) {
+    if (!RG.on || !g || !g.cks || !g.ckK || g.ckK.kind === "match" || g.ckK.kind === "fc") return null;
+    const U = g.ckK.U, a = g.cks.map(ch => U.findIndex(u => ukU(u) === ukU(ch[0]))); return a.every(i => i >= 0) ? a : null;
+  }
+  function mirSet(g, st) {
+    const pl = Array.isArray(st.pl) ? st.pl : null;
+    if (!(IN_MEET && ON && !RG.on && st.rg === 1 && pl && pl.length >= 2 && pl.length <= 80)) return mirOff(g);
+    const K = ckSeen(g, ckUnits(g)); if (!K || K.kind === "match" || K.kind === "fc" || K.U.length !== +st.nu) return mirOff(g);
+    if (pl[0] !== 0 || pl.some((x, i) => !Number.isInteger(x) || x >= K.U.length || (i && x <= pl[i - 1]))) return mirOff(g);
+    const P = pl.map((a, i) => K.U.slice(a, i + 1 < pl.length ? pl[i + 1] : K.U.length)), au = Number.isInteger(st.au) && st.au >= 0 ? st.au : 0;
+    let k = P.findIndex(ch => ch.some(u => ukU(u) === ukU(K.U[Math.min(au, K.U.length - 1)]))); if (k < 0) k = 0;
+    g.mir = { P }; g.ckK = K; g.cks = P; g.ck = k; S.ck = S.ck || {}; S.ck[cur] = k; save(); mirApply(g); upd(); return true;
+  }
+  function mirApply(g) {
+    if (!g.mir) return; document.documentElement.classList.add("gm-mir");
+    g.el.querySelectorAll(".gm-ck-off").forEach(x => x.classList.remove("gm-ck-off"));
+    g.mir.P.forEach((ch, k) => ch.forEach(u => (Array.isArray(u) ? u : [u]).forEach(x => x && x.classList && x.classList.toggle("gm-ck-off", k !== g.ck))));
+    let m = head.querySelector(".sd-gm-mp"); if (!m) { m = document.createElement("span"); m.className = "sd-gm-mp"; head.appendChild(m) }
+    m.textContent = `${FXT.item} ${g.ck + 1} / ${g.mir.P.length}`;
+  }
+  function mirOff(g) {
+    if (!g || !g.mir) return false; g.mir = null; g.el.querySelectorAll(".gm-ck-off").forEach(x => x.classList.remove("gm-ck-off"));
+    if (!RG.on) g.cks = null; document.documentElement.classList.remove("gm-mir"); const m = head.querySelector(".sd-gm-mp"); if (m) m.remove(); upd(); return false;
+  }
   const okMap = o => { const r = {}; if (o && typeof o === "object" && !Array.isArray(o)) Object.keys(o).slice(0, 200).forEach(k => { if (/^[\w.]{1,12}$/.test(k) && (typeof o[k] === "number" || o[k] === 1 || o[k] === true)) r[k] = o[k] }); return r };
   function applySt(st) {
     if (!st || typeof st !== "object" || !GAME_OK) return; QUIET = Date.now() + 700;
@@ -1547,11 +1709,13 @@
       let k2 = au >= 0 ? ckOfUnit(g, au) : -1; if (k2 < 0 && cp === (g.pi || 0) && st.rg !== 0) k2 = ck;
       if (st.rg === 0) { k2 = -1; const ae = anchorEl(g, st.an);      // у собеседника нет круга (телефон, маленькое окно) — идём к пункту, где он сейчас
         if (ae && g.cks) k2 = g.cks.findIndex(ch => ch.some(u => (Array.isArray(u) ? u : [u]).some(x => x && x.contains && x.contains(ae)))) }
-      if (!RG.on && st.rg === 1 && st.an) { const ae = anchorEl(G[cur], st.an), a = document.activeElement;      // у меня нет круга: показать пункт, который у собеседника в круге
+      const mir = !RG.on && mirSet(g, st);
+      if (!RG.on && !mir && st.rg === 1 && st.an) { const ae = anchorEl(G[cur], st.an), a = document.activeElement;      // у меня нет круга: показать пункт, который у собеседника в круге
         if (ae && !(a && G[cur].el.contains(a) && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))) { const it = ae.closest("p,li,tr") || ae;
           try { it.scrollIntoView({ block: "center", behavior: RM ? "auto" : "smooth" }) } catch (e) { } it.classList.remove("gm-peer"); void it.offsetWidth; it.classList.add("gm-peer"); setTimeout(() => it.classList.remove("gm-peer"), 1800) } }
-      if (g.cks && k2 >= 0 && k2 !== g.ck) ckGo(k2, false);
-      if (RG.on && !g.fx && g.cks && cp < (g.pi || 0)) gmPush(true);      // у меня мельче — сообщить своё (force: «тишина» после приёма глушила ответ)
+      if (!mir && g.cks && k2 >= 0 && k2 !== g.ck) ckGo(k2, false);
+      if (RG.on && !g.fx && g.cks && cp < (g.pi || 0)) gmPush(true);
+      else if (RG.on && st.rg === 0 && !st.mr && Number.isInteger(st.cur) && st.cur === cur && plOf(g)) gmPush(true);      // 15.12: у собеседника нет круга и ещё нет моего деления — прислать      // у меня мельче — сообщить своё (force: «тишина» после приёма глушила ответ)
       upd(); if (MENU) { menuClose() } } }
   }
   document.addEventListener("gm:recv", e => {
@@ -1949,7 +2113,18 @@ html.gm-ring .page>.ex.gm-card *{scrollbar-width:none}
 html.gm-ring .page>.ex.gm-card ::-webkit-scrollbar{display:none}
 html.gm-ring .gm-lens{margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
 html.gm-ring .page,html.gm-ring .page .gm-show{color:#22303F}
-html.gm-ring .gm-ck-off{display:none!important}
+html.gm-ring .gm-ck-off,html.gm-mir .gm-ck-off{display:none!important}
+/* 15.12: 💡 ключевые слова урока и новые слова упражнения */
+.sd-gm-lw{margin:0 0 10px}
+.sd-gm-lwh{display:block;margin:6px 0 5px;font-size:13px;color:#3B4A63}.sd-gm-lwh small{font-weight:500;color:#7A8AA3;font-size:11px;margin-left:4px}
+.sd-gm-lwk,.sd-gm-lwn{display:flex;flex-wrap:wrap;gap:5px}
+.sd-gm-lwk button,.sd-gm-lwn button{border:1px solid #DDE4EE;background:#F6F8FB;border-radius:9px;padding:3px 8px;font:inherit;font-size:13px;line-height:1.25;cursor:pointer;color:#1C2238;text-align:left}
+.sd-gm-lwk button span,.sd-gm-lwn button span{color:#5A6B84}
+.sd-gm-lwk button.on{background:#FFF4D6;border-color:#F0C86A;box-shadow:0 1px 0 #E9B949}
+.sd-gm-lwn button{background:#EEF7F2;border-color:#CBE6D7}
+.sd-gm-lwn i{font-size:12.5px;color:#7A8AA3}
+.sd-gm-lwk button:hover,.sd-gm-lwn button:hover{filter:brightness(.97)}
+.sd-gm-mp{margin-left:8px;padding:1px 9px;border-radius:999px;background:#E8EEF6;color:#3B4A63;font-size:.86em;font-weight:600}
 html.gm-ring .match.gm-m{grid-auto-flow:row dense}
 html.gm-ring .gm-show .match{margin-left:auto!important;margin-right:auto!important}
 html.gm-ring .gm-show .match:not(:has(>.cb,>.cb1)){grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)!important;column-gap:22px!important;width:auto!important}
@@ -2038,6 +2213,14 @@ html.gm-ring .gm-lens{width:fit-content!important}
 html.fx .page .gm-show .gap.ia-w.fx-ok{color:#1F6E4E!important;background:rgba(63,163,120,.12)!important;box-shadow:inset 0 -2px 0 rgba(63,163,120,.55)!important}
 html.fx .page .gm-show .gap.ia-w.fx-wr{color:#A93E2C!important;background:rgba(214,90,60,.10)!important;box-shadow:inset 0 -2px 0 rgba(214,90,60,.55)!important}
 .gap.ia-w.fx-shake{animation:fxShake .5s}
+/* 15.12: кирпичики — собрано верно / неверно (bkPaint) */
+.page .ia-build.fx-ok,html.gm .gm-bricks .ia-build.fx-ok{border-bottom-color:#3FA378!important;background:rgba(63,163,120,.13)!important;box-shadow:0 0 0 2px rgba(63,163,120,.4);border-radius:8px}
+.page .ia-build.fx-wr,html.gm .gm-bricks .ia-build.fx-wr{border-bottom-color:#D65A3C!important;background:rgba(214,90,60,.09)!important;box-shadow:0 0 0 2px rgba(214,90,60,.35);border-radius:8px}
+.page .ia-build{position:relative}
+.page .ia-build.fx-ok::after{content:"✓";position:absolute;right:-12px;top:-12px;width:24px;height:24px;border-radius:50%;background:#3FA378;color:#fff;font:700 14px/24px system-ui,sans-serif;text-align:center;box-shadow:0 2px 6px rgba(31,110,78,.35)}
+.ia-build.fx-shake{animation:fxShake .5s}
+.ia-build.fx-win{animation:bkWin 1.2s ease-out}
+@keyframes bkWin{0%{box-shadow:0 0 0 2px rgba(63,163,120,.4)}30%{box-shadow:0 0 0 2px rgba(63,163,120,.4),0 0 26px 8px rgba(90,200,180,.55)}100%{box-shadow:0 0 0 2px rgba(63,163,120,.4)}}
 @keyframes fxShake{0%,100%{translate:0}20%{translate:-7px}40%{translate:6px}60%{translate:-4px}80%{translate:3px}}
 .fx-o{display:inline-block;max-width:14em;overflow:hidden;vertical-align:bottom;white-space:pre;transition:max-width .24s ease,opacity .24s ease}
 .fx-o.go{max-width:0;opacity:0}
