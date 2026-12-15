@@ -1,0 +1,156 @@
+{
+ "slug": "a2_3_A2_2026-12-15",
+ "date": "2026-12-15",
+ "date_h": "15.12.2026",
+ "id": "a2_3",
+ "level": "A2",
+ "title": "Geburtstag, Party & Erinnerungen · Goethe A2 · урок 3",
+ "stufe": "Goethe A2 · S1",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "die Party",
+   "f": "-s",
+   "tr": "вечеринка",
+   "ex": "Die Party war super!",
+   "ext": "Вечеринка была супер!",
+   "k": "c"
+  },
+  {
+   "w": "feiern (hat gefeiert)",
+   "tr": "праздновать",
+   "ex": "Wir feiern im Hof.",
+   "ext": "Мы празднуем во дворе.",
+   "k": "c"
+  },
+  {
+   "w": "die Einladung",
+   "f": "-en",
+   "tr": "приглашение",
+   "ex": "Danke für die Einladung!",
+   "ext": "Спасибо за приглашение!",
+   "k": "c"
+  },
+  {
+   "w": "der Gast",
+   "f": "-¨e",
+   "tr": "гость",
+   "ex": "Zwanzig Gäste kommen.",
+   "ext": "Придут двадцать гостей.",
+   "k": "c"
+  },
+  {
+   "w": "das Geschenk",
+   "f": "-e",
+   "tr": "подарок",
+   "ex": "Das Geschenk ist für dich.",
+   "ext": "Подарок для тебя.",
+   "k": "c"
+  },
+  {
+   "w": "gratulieren + Dat. (hat gratuliert)",
+   "tr": "поздравлять",
+   "ex": "Ich gratuliere dir zum Geburtstag!",
+   "ext": "Поздравляю тебя с днём рождения!",
+   "k": "c"
+  },
+  {
+   "w": "die Torte",
+   "f": "-n",
+   "tr": "торт",
+   "ex": "Die Torte ist mit Erdbeeren.",
+   "ext": "Торт с клубникой.",
+   "k": "c"
+  },
+  {
+   "w": "backen (hat gebacken)",
+   "tr": "печь",
+   "ex": "Paul hat eine Torte gebacken.",
+   "ext": "Пауль испёк торт.",
+   "k": "c"
+  },
+  {
+   "w": "mitbringen (hat mitgebracht)",
+   "tr": "приносить с собой",
+   "ex": "Bringst du Getränke mit?",
+   "ext": "Принесёшь напитки?",
+   "k": "c"
+  },
+  {
+   "w": "vorbereiten (hat vorbereitet)",
+   "tr": "готовить, подготавливать",
+   "ex": "Wir bereiten die Party vor.",
+   "ext": "Мы готовим вечеринку.",
+   "k": "c"
+  },
+  {
+   "w": "sich bedanken für + Akk. (hat sich bedankt)",
+   "tr": "благодарить",
+   "ex": "Ich bedanke mich für das Geschenk.",
+   "ext": "Благодарю за подарок.",
+   "k": "c"
+  },
+  {
+   "w": "ein Foto machen (hat gemacht)",
+   "tr": "сфотографировать",
+   "ex": "Machst du ein Foto von uns?",
+   "ext": "Сфотографируешь нас?",
+   "k": "c"
+  },
+  {
+   "w": "sich erinnern an + Akk. (hat sich erinnert)",
+   "tr": "вспоминать, помнить",
+   "ex": "Erinnerst du dich an Lena?",
+   "ext": "Ты помнишь Лену?",
+   "k": "c"
+  },
+  {
+   "w": "damals",
+   "tr": "тогда (в прошлом)",
+   "ex": "Damals hatte ich lange Haare.",
+   "ext": "Тогда у меня были длинные волосы.",
+   "k": "c"
+  },
+  {
+   "w": "verschicken (hat verschickt)",
+   "tr": "рассылать, отправлять",
+   "ex": "Ich verschicke die Fotos.",
+   "ext": "Я разошлю фотографии.",
+   "k": "c"
+  },
+  {
+   "w": "die Getränke (Pl.)",
+   "tr": "напитки",
+   "k": "s"
+  },
+  {
+   "w": "Bescheid sagen + Dat.",
+   "tr": "предупредить, сообщить",
+   "k": "s"
+  },
+  {
+   "w": "aufräumen (hat aufgeräumt)",
+   "tr": "убирать",
+   "k": "s"
+  },
+  {
+   "w": "organisieren (hat organisiert)",
+   "tr": "организовать",
+   "k": "s"
+  },
+  {
+   "w": "tanzen (hat getanzt)",
+   "tr": "танцевать",
+   "k": "s"
+  },
+  {
+   "w": "speichern (hat gespeichert)",
+   "tr": "сохранять",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "sec": "goethe"
+}
