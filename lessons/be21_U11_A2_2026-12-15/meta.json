@@ -1,0 +1,176 @@
+{
+ "slug": "be21_U11_A2_2026-12-15",
+ "date": "2026-12-15",
+ "date_h": "15.12.2026",
+ "id": "be21_U11",
+ "level": "A2",
+ "title": "First Work Emails: Thanks & Attachments · lesson 11",
+ "stufe": "Business English · A2",
+ "lang": "uk",
+ "part1": true,
+ "words": [
+  {
+   "w": "an attachment /əˈtætʃmənt/",
+   "tr": "вкладення (у листі)",
+   "ex": "The attachment is a PDF.",
+   "ext": "Вкладення — це PDF.",
+   "k": "c"
+  },
+  {
+   "w": "a file /faɪl/",
+   "tr": "файл",
+   "ex": "I can't open the file.",
+   "ext": "Я не можу відкрити файл.",
+   "k": "c"
+  },
+  {
+   "w": "a price list /ˈpraɪs lɪst/",
+   "tr": "прайс-лист",
+   "ex": "Here is our new price list.",
+   "ext": "Ось наш новий прайс-лист.",
+   "k": "c"
+  },
+  {
+   "w": "an inbox /ˈɪnbɒks/",
+   "tr": "вхідні (поштова скринька)",
+   "ex": "My inbox is full.",
+   "ext": "Моя скринька вхідних переповнена.",
+   "k": "c"
+  },
+  {
+   "w": "forward /ˈfɔːwəd/ (forward sth to sb)",
+   "tr": "пересилати",
+   "ex": "Please forward it to Tom.",
+   "ext": "Будь ласка, перешли це Тому.",
+   "k": "c"
+  },
+  {
+   "w": "reply to /rɪˈplaɪ tə/ (replied – replied)",
+   "tr": "відповідати (на лист, комусь)",
+   "ex": "I always reply to clients quickly.",
+   "ext": "Я завжди швидко відповідаю клієнтам.",
+   "k": "c"
+  },
+  {
+   "w": "look at /ˈlʊk ət/ (look at it)",
+   "tr": "дивитися на, переглянути",
+   "ex": "Please look at page two.",
+   "ext": "Будь ласка, подивіться на другу сторінку.",
+   "k": "c"
+  },
+  {
+   "w": "Best wishes /ˌbest ˈwɪʃɪz/",
+   "tr": "З найкращими побажаннями",
+   "ex": "Best wishes, Chloé",
+   "ext": "З найкращими побажаннями, Хлоя",
+   "k": "c"
+  },
+  {
+   "w": "a subject /ˈsʌbdʒɪkt/",
+   "tr": "тема (листа)",
+   "ex": "The subject is “New order”.",
+   "ext": "Тема — «Нове замовлення».",
+   "k": "c"
+  },
+  {
+   "w": "a link /lɪŋk/",
+   "tr": "посилання",
+   "ex": "Click the link, please.",
+   "ext": "Натисніть, будь ласка, на посилання.",
+   "k": "c"
+  },
+  {
+   "w": "a folder /ˈfəʊldə/",
+   "tr": "папка",
+   "ex": "Save it in this folder.",
+   "ext": "Збережи це в цій папці.",
+   "k": "c"
+  },
+  {
+   "w": "Thanks for your email. /θæŋks fər jɔːr ˈiːmeɪl/",
+   "tr": "Дякую за ваш лист.",
+   "ex": "Thanks for your email, Anna.",
+   "ext": "Дякую за ваш лист, Анно.",
+   "k": "c"
+  },
+  {
+   "w": "a spreadsheet /ˈspredʃiːt/",
+   "tr": "електронна таблиця",
+   "ex": "The prices are in the spreadsheet.",
+   "ext": "Ціни — в таблиці.",
+   "k": "c"
+  },
+  {
+   "w": "a PDF /ˌpiː diː ˈef/",
+   "tr": "PDF-файл",
+   "ex": "I'm sending you a PDF.",
+   "ext": "Я надсилаю вам PDF.",
+   "k": "c"
+  },
+  {
+   "w": "delete /dɪˈliːt/",
+   "tr": "видаляти",
+   "ex": "Don't delete this email.",
+   "ext": "Не видаляй цей лист.",
+   "k": "c"
+  },
+  {
+   "w": "confirm /kənˈfɜːm/",
+   "tr": "підтверджувати",
+   "ex": "Please confirm the order.",
+   "ext": "Будь ласка, підтвердіть замовлення.",
+   "k": "s"
+  },
+  {
+   "w": "follow up on /ˌfɒləʊ ˈʌp ɒn/",
+   "tr": "нагадати, повернутися до (питання)",
+   "ex": "I'll follow up on it tomorrow.",
+   "ext": "Я повернуся до цього завтра.",
+   "k": "s"
+  },
+  {
+   "w": "Let me know. /let mi ˈnəʊ/",
+   "tr": "Дай(те) знати.",
+   "ex": "Let me know, please.",
+   "ext": "Дайте, будь ласка, знати.",
+   "k": "s"
+  },
+  {
+   "w": "a quick question /ə ˌkwɪk ˈkwestʃən/",
+   "tr": "коротке запитання",
+   "ex": "I have a quick question.",
+   "ext": "У мене коротке запитання.",
+   "k": "s"
+  },
+  {
+   "w": "Hope you're well. /ˌhəʊp jɔː ˈwel/",
+   "tr": "Сподіваюся, у вас усе добре.",
+   "ex": "Hi Tom, hope you're well.",
+   "ext": "Привіт, Томе, сподіваюся, у тебе все добре.",
+   "k": "s"
+  },
+  {
+   "w": "I'm writing about… /aɪm ˈraɪtɪŋ əˈbaʊt/",
+   "tr": "Я пишу щодо…",
+   "ex": "I'm writing about the samples.",
+   "ext": "Я пишу щодо зразків.",
+   "k": "s"
+  },
+  {
+   "w": "a photo /ˈfəʊtəʊ/",
+   "tr": "фото",
+   "ex": "Thanks for the photos.",
+   "ext": "Дякую за фото.",
+   "k": "s"
+  },
+  {
+   "w": "open /ˈəʊpən/",
+   "tr": "відкривати",
+   "ex": "I can't open it.",
+   "ext": "Я не можу це відкрити.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2
+}
