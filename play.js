@@ -131,7 +131,7 @@
   }
 
   function render(i) {
-    recStopAll(); if (RD.on && RD.g !== G[i]) rdStop();
+    recStopAll(); if (RD.on && RD.g !== G[i]) rdStop(); setTimeout(() => { try { rdAutoTick() } catch (e) { } }, 900);
     G.forEach((g, k) => g.els.forEach(e => { e.classList.toggle("gm-show", k === i); e.classList.toggle("gm-card", k === i && e === g.el) }));
     page.querySelectorAll(":scope>.sc-bar").forEach(b => b.classList.toggle("gm-show", !!G[i] && b.dataset.ex === G[i].num));      // самопроверка ЕПД — только у своего упражнения
     cur = i; S.cur = i; save();
@@ -858,9 +858,8 @@
   }
   /* 📖 есть, где есть что читать и проверять: текст, пропуски, выбор [A / B] или пункты с ключом (кирпичики, перевод, ответы с образцом); нет — у пар, правил и открытого говорения */
   function rdCan(g) {
-    if (g.kind !== "ex" || (g.ckK && g.ckK.kind === "match") || g.el.querySelector(".match")) return false;
-    if (!g.oral && g.el.querySelector(".reading .gap, .it .gap, .ia-pick, .reading p")) return true;
-    try { return hvItems(g).some(it => (itemKey(g, it) || []).length) } catch (e) { return false }
+    if (g.kind !== "ex" || (g.ckK && g.ckK.kind === "match") || g.el.querySelector(".match, img.collage")) return false;
+    return true;                                     // текст, пропуски, выбор, пункты с ключом — проверка; говорение — наводящие слова (15.12)
   }
   function rimSync() {
     if (!RG.on) return; const g = G[cur]; if (!g) return; if (!rimB.parentNode) document.body.appendChild(rimB);
@@ -1992,7 +1991,7 @@
      сказал верный вариант [A / B] — он нажимается; неверное — не вписывается. Всё уходит собеседнику обычной синхронизацией (слой interact.py),
      а место чтения и «слушаю» — сообщением gm {rd}. Пока слушает — по внутреннему краю круга «изморозь» с бликом солнца (у обоих).
      В видеоуроке 📖 преподавателя включает чтение у ученика (слушается голос ученика). */
-  var RD = { on: false, g: null, seq: null, sr: null, base: [], pos: 0, anchor: 0, fills: new Set(), sentAt: 0, peer: null, peerAt: 0 };
+  var RD = { auto: true, autoFail: false, isAuto: false, on: false, g: null, seq: null, sr: null, base: [], pos: 0, anchor: 0, fills: new Set(), sentAt: 0, peer: null, peerAt: 0 };
   const RDT = { ru: { btn: "Читать вслух — Sprich-Kern слушает", stop: "Остановить чтение вслух", unsup: "Этот браузер не умеет слушать речь — открой урок в Chrome, Edge или Safari",
       mic: "Нет доступа к микрофону — разреши его в браузере", stu: "Sprich-Kern слушает ученика…", me: "Sprich-Kern слушает — читай вслух", sErr: "У ученика не включилось чтение вслух: ",
       deny: "Браузер не дал микрофон этой странице: нажмите значок слева от адреса → «Микрофон» → «Разрешить» и обновите страницу",
@@ -2049,7 +2048,8 @@
     return { pos, fills };
   }
   function rdHeard(H) {
-    const g = RD.g; if (!RD.on || !g || G[cur] !== g) return; const seq = rdLive(); if (!seq || !seq.length) return;
+    const g = RD.g; if (!RD.on || !g || G[cur] !== g) return;
+    if (rdSpeak(g)) { hnFeed(g, H); return }      /* говорение: наводящие слова (💭), без ведения по тексту */ const seq = rdLive(); if (!seq || !seq.length) return;
     const r = rdAlign(seq, H, RD.anchor);
     r.fills.forEach(({ t, opt }) => { if (RD.fills.has(t.el)) return; RD.fills.add(t.el);
       if (t.t === "g") { const ae = document.activeElement; if (ae === t.el || !t.f) return; const now = rdWords(txt(t.el)).join(" ");
@@ -2074,11 +2074,11 @@
   }
   function rdSend(force) { const now = Date.now(); if (!force && now - RD.sentAt < 220) { clearTimeout(RD.sendT); RD.sendT = setTimeout(() => rdSend(true), 240); return } RD.sentAt = now;
     try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { on: RD.on ? 1 : 0, n: RD.g ? RD.g.num : "", i: RD.pos } } })) } catch (e) { } }
-  function rdStart(g) {
+  function rdStart(g, auto) {
     if (!SRC) { rdToast(RDT.svc); rdSend(true); try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { err: "unsup" } } })) } catch (e) { } return }
-    rdStop(true); RD.on = true; RD.heardAny = false; RD.g = g; RD.seq = rdSeq(g); RD.base = []; RD.fills = new Set();
+    rdStop(true); RD.on = true; RD.isAuto = !!auto; RD.heardAny = false; RD.g = g; HN.aiUntil = 0; RD.seq = rdSeq(g); RD.base = []; RD.fills = new Set();
     const first = g.cks && g.cks[g.ck] && g.ckK ? RD.seq.findIndex(t => t.u >= 0 && g.cks[g.ck].some(x => ukU(x) === ukU(g.ckK.U[t.u]))) : 0;
-    RD.anchor = Math.max(0, first); RD.pos = RD.anchor; rdSession(); frost(true); rdToast(ROLE === "t" ? RDT.me : RDT.me); rimSync(); rdSend(true);
+    RD.anchor = Math.max(0, first); RD.pos = RD.anchor; rdSession(); frost(true); if (!auto) rdToast(RDT.me); rimSync(); rdSend(true);
   }
   function rdSession() {
     let r; try { r = new SRC() } catch (e) { return rdStop(false, "unsup") }
@@ -2096,21 +2096,33 @@
   }
   function rdStop(quiet, err) {
     const was = RD.on; RD.on = false; const r = RD.sr; RD.sr = null; if (r) try { r.abort() } catch (e) { }
-    if (!was) return; frost(false); if (err) { rdToast(rdErrText(err)); try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { err } } })) } catch (e) { } }
+    if (!was) return; frost(false); if (err && RD.isAuto) RD.autoFail = true; if (err) { rdToast(rdErrText(err)); try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { err } } })) } catch (e) { } }
     if (!quiet) { page.querySelectorAll(".gm-rd-p").forEach(x => x.classList.remove("gm-rd-p")); if (HLOK) { HLS.delete("sd-rd"); HLS.delete("sd-rdd") } }
     rdSend(true); if (RG.on) rimSync();
   }
   /* в видеоуроке у преподавателя 📖 всегда включает чтение у УЧЕНИКА (слушается его голос), а не свой микрофон */
   function meetRole() { try { const M = window.parent.sdMeet; return M && M.role || "" } catch (e) { return "" } }
+  /* 15.12: 📖 по умолчанию включён у ученика в видеоуроке (компьютер с Chrome / Edge): в каждом упражнении, где он есть, слушание начинается само.
+     Преподаватель выключает 📖 — до конца урока (RD.auto), включает — снова само. На телефоне и планшете — только кнопкой (распознавание мешает звонку). */
+  function rdAutoTick() {
+    if (!IN_MEET || !RD.auto || RD.autoFail || RD.on || !SRC || meetRole() === "t" || ROLE === "t") return;
+    try { const M = window.parent.sdMeet; if (!(M && M.live && M.verified)) return } catch (e) { return }
+    try { if (matchMedia("(pointer: coarse)").matches) return } catch (e) { }
+    const g = G[cur]; if (g && ON && rdCan(g)) rdStart(g, true);
+  }
+  setInterval(rdAutoTick, 3000);
   function rdRemoteOn() { return IN_MEET && (ROLE === "t" || meetRole() === "t") }
   function rdToggle(g) {
     if (rdRemoteOn()) { let live = true; try { const M = window.parent.sdMeet; live = !!(M && M.live) } catch (e) { }
-      if (!live) { rdToast(RDT.off); return } const on = !(RD.peer && RD.peer.on); try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { go: on ? 1 : 0, n: g.num } } })) } catch (e) { } return }
-    if (RD.on && RD.g === g) rdStop(); else rdStart(g);
+      if (!live) { rdToast(RDT.off); return } const on = !(RD.peer && RD.peer.on); RD.auto = on; try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { go: on ? 1 : 0, auto: on ? 1 : 0, n: g.num } } })) } catch (e) { } return }
+    if (RD.on && RD.g === g) { RD.auto = false; rdStop() } else { RD.auto = true; rdStart(g) }
   }
   function rdRecv(m) {
     if (!m || typeof m !== "object") return;
     if (m.err) { if (ROLE === "t" || meetRole() === "t") rdToast(RDT.sErr + rdErrText(m.err)); return }
+    if ("auto" in m) RD.auto = !!m.auto;
+    if (Array.isArray(m.hw)) { if (G[cur] && G[cur].num === m.n && (m.src === "ai" || Date.now() > HN.aiUntil)) { if (m.src === "ai") HN.aiUntil = Date.now() + 8000; hnShow(m.hw.filter(x => x && typeof x.w === "string").slice(0, 6).map(x => ({ w: String(x.w).slice(0, 40), tr: String(x.tr || "").slice(0, 40) })), m.src) } return }
+    if (typeof m.tx === "string") { const g = G[cur]; if (g && g.num === m.n) hnAsk(g, { tx: m.tx.slice(0, 600), it: String(m.it || "").slice(0, 300) }); return }
     if (m.go === 1 || m.go === 0) { const g = G[cur]; if (m.go === 1 && g && (!m.n || g.num === m.n)) rdStart(g); else if (m.go === 0) rdStop(); return }
     RD.peer = { on: !!m.on, n: m.n, i: +m.i || 0 };
     if (RD.on) return;                       // слушаю сам — место рисую своё
@@ -2124,16 +2136,104 @@
   frEl.innerHTML = `<i class="fr-c"></i><i class="fr-s"></i>` + Array.from({ length: 16 }, (_, k) => `<b style="--a:${(k * 22.5 + (k % 3) * 7).toFixed(1)}deg;--d:${(k * .37 % 2.6).toFixed(2)}s;--z:${(.6 + (k * 7 % 5) / 10).toFixed(2)}"></b>`).join("");
   function frost(on, peer) {
     document.documentElement.classList.toggle("gm-rd", !!on); document.documentElement.classList.toggle("gm-rd-peer", !!(on && peer));
-    if (!on) { frEl.classList.remove("on"); return }
+    if (!on) { frEl.classList.remove("on"); if (typeof hnShow === "function") hnShow([]); return }
     if (!frEl.parentNode) ringEl.after(frEl); frPlace(); requestAnimationFrame(() => frEl.classList.add("on"));
   }
   function frPlace() { if (!RG.on) { frEl.style.display = "none"; return } frEl.style.display = "";
     const w = 2 * (RG.Rx || RG.R), h = 2 * RG.R, fw = Math.round(RG.R * .2); Object.assign(frEl.style, { left: RG.cx - w / 2 + "px", top: RG.cy - h / 2 + "px", width: w + "px", height: h + "px" }); frEl.style.setProperty("--fw", fw + "px");
     frEl.querySelectorAll("b").forEach((b, k) => { const a = (k * 22.5 + (k % 3) * 7) / DEG, rr = 1 - (fw * (.12 + (k % 4) * .07)) / RG.R;     // искры — в изморози, по кругу
-      b.style.left = (w / 2 + Math.sin(a) * w / 2 * rr).toFixed(1) + "px"; b.style.top = (h / 2 - Math.cos(a) * h / 2 * rr).toFixed(1) + "px" }) }
+      b.style.left = (w / 2 + Math.sin(a) * w / 2 * rr).toFixed(1) + "px"; b.style.top = (h / 2 - Math.cos(a) * h / 2 * rr).toFixed(1) + "px" }); hnPlace() }
   document.addEventListener("gm:ring", () => { if (frEl.parentNode) frPlace() }); addEventListener("resize", () => { if (frEl.parentNode) setTimeout(frPlace, 120) });
   function rdToast(s) { let t = document.querySelector(".sd-gm-toast"); if (!t) { t = document.createElement("div"); t.className = "sd-gm-toast"; t.setAttribute("role", "status"); document.body.appendChild(t) }
     t.textContent = s; t.classList.add("on"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("on"), 3200) }
+  /* =================== 💭 Наводящие слова при говорении (15.12, просьба преподавателя) ===================
+     В упражнениях на говорение (ключа нет: рассказ, ответы о себе) 📖 не ведёт по тексту, а слушает, о чём рассказывает ученик:
+     Sprich-Kern подбирает 5–6 слов, которые помогут продолжить мысль, — они проступают полупрозрачно под «изморозью» у края круга, с переводом, у обоих.
+     1) Сразу, на странице (hnRules): слова урока (Словарь коллажа, второй ярус, рамка слов упражнения), которые в текстах урока стоят рядом
+        со сказанным учеником и с вопросом пункта (совместная встречаемость в предложениях всех частей урока); сказанное — не повторяем.
+     2) Если на Mac преподавателя работает «слух» — маленькая языковая модель там же (hear.py /hint, mlx-lm, бесплатно): по заданию, вопросу
+        и сказанному угадывает, куда идёт мысль; перевод — из ключей урока или словаря сайта. Ответ модели держится 8 с поверх подсказок по правилам.
+     Сказанное идёт к преподавателю ({rd: {tx}}) — у него и спрашивается модель; слова — обоим ({rd: {hw}}). */
+  var HN = { g: null, words: [], src: "", aiAt: 0, aiUntil: 0, busy: false, sentAt: 0, sents: null, said: [] };
+  function rdSpeak(g) {
+    if (!g || g.kind !== "ex") return false; if (g.oral) return true;
+    if (g.el.querySelector(".gap, .ia-pick, .ia-parts, .reading")) return false;
+    try { return !hvItems(g).some(it => (itemKey(g, it) || []).length) } catch (e) { return false }
+  }
+  const hnStem = w => lwStem(lwLow(w, khTL()), khTL());
+  function hnSents() {                     // предложения всех частей урока (для «что с чем стоит рядом»)
+    if (HN.sents) return HN.sents;
+    const m = location.pathname.match(/part(\d+)\.html$/), U = [];
+    for (let k = 1; k <= 3; k++) U.push(location.pathname.replace(/part\d+\.html$/, "part" + k + ".html"));
+    return HN.sents = Promise.all(U.map(u => fetch(u).then(r => r.ok ? r.text() : "").catch(() => ""))).then(H => {
+      const S = [];
+      H.forEach(h => { if (!h) return; const d = new DOMParser().parseFromString(h, "text/html"), pg = d.querySelector(".page"); if (!pg) return;
+        pg.querySelectorAll(LW_SKIP + ",.chap,.sec,.foot,.lnav").forEach(x => x.remove());
+        pg.textContent.split(/[.!?;:\n]+/).forEach(s => { const W = (s.match(/[A-Za-zÄÖÜäöüß]+/g) || []).filter(w => w.length > 2).map(hnStem); if (W.length >= 2) S.push(new Set(W)) }) });
+      return S }).catch(() => []);
+  }
+  async function hnRules(g, said) {
+    const I = window.siteLkInfo ? await window.siteLkInfo().catch(() => null) : null; if (!I || !I.list) return [];
+    const L = lang(), tl = khTL(), ST = LW_STOP[tl] || LW_STOP.de, S = await hnSents();
+    const content = W => W.map(w => lwLow(w, tl)).filter(k => k && k.length > 2 && !ST.has(k)).map(k => lwStem(k, tl));
+    const its = hvItems(g), q = content((its.length ? its.map(txt).join(" ") : txt(g.el)).match(/[A-Za-zÄÖÜäöüß]+/g) || []);
+    const s = content(said), sSet = new Set(s), recent = new Set(s.slice(-12));
+    const bank = [...g.el.querySelectorAll(".box .ia-chip, .box b, .box li")].map(txt).filter(x => x && x.length < 40 && !/[а-яіїє]/i.test(x));
+    const C = I.list.map(x => ({ w: window.siteLkShow(x.w), tr: String((x.trs && x.trs[L]) || x.tr || "").split(";")[0], k: x.k })).concat(bank.map(b => ({ w: b, tr: "", k: "b" })));
+    const out = [];
+    C.forEach(c => { const st = (c.w.match(/[A-Za-zÄÖÜäöüß]+/g) || []).filter(w => w.length > 2 && !ST.has(lwLow(w, tl))).map(hnStem); if (!st.length) return;
+      if (st.some(x => sSet.has(x))) return;                                   // уже сказал
+      let sc = 0; S.forEach(se => { if (!st.some(x => se.has(x))) return; let r = 0, qq = 0; se.forEach(x => { if (recent.has(x)) r++; else if (sSet.has(x)) r += .4; if (q.includes(x)) qq++ }); sc += r + qq * .5 });
+      if (q.some(x => st.includes(x))) sc *= .6;                               // слово уже стоит в вопросе — ниже
+      sc += c.k === "c" ? .3 : c.k === "b" ? .5 : .1;
+      out.push({ w: c.w, tr: c.tr, sc }) });
+    out.sort((a, b) => b.sc - a.sc); return out.slice(0, 6).map(({ w, tr }) => ({ w, tr }));
+  }
+  async function hnTr(words) {             // перевод для слов модели: ключи урока → словарь сайта
+    const I = window.siteLkInfo ? await window.siteLkInfo().catch(() => null) : null, L = lang(), tl = khTL();
+    return Promise.all(words.slice(0, 6).map(async w => { const x = I && I.list && I.list.find(x => { try { return window.siteLkHit(w.split(" ").pop(), x, w) } catch (e) { return false } });
+      if (x) return { w, tr: String((x.trs && x.trs[L]) || x.tr || "").split(";")[0] };
+      let tr = ""; try { const r = await window.siteSX.trLook(w.split(" ").pop(), tl, w); tr = r && r.tr ? String(r.tr[L] || r.tr.ru || "").split(";")[0].split(",")[0] : "" } catch (e) { }
+      return { w, tr } }));
+  }
+  const hnSend = m => { try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: m } })) } catch (e) { } };
+  async function hnFeed(g, H) {            // на устройстве, где слышно ученика (📖)
+    HN.g = g; HN.said = H.slice(-60); const now = Date.now(); if (now - HN.sentAt < 1500) return; HN.sentAt = now;
+    if (now > HN.aiUntil) { const R = await hnRules(g, HN.said); if (R.length && G[cur] === g) { hnShow(R, "k"); hnSend({ hw: R, n: g.num, src: "k" }) } }
+    const its = hvItems(g), ctx = { n: g.num, tx: HN.said.slice(-40).join(" "), it: (its.length ? its.map(txt).join(" / ") : "").replace(/\s+/g, " ").slice(0, 300) };
+    if (meetRole() === "t" || !IN_MEET) hnAsk(g, ctx); else hnSend(ctx);     // модель — у преподавателя (его Mac)
+  }
+  async function hnAsk(g, c) {             // у преподавателя: «слух» на Mac → языковая модель
+    let H_ = null; try { H_ = window.parent && window.parent.sdHear } catch (e) { } if (!H_ || !H_.hint || HN.busy || Date.now() - HN.aiAt < 3500 || !c.tx) return;
+    HN.busy = true; HN.aiAt = Date.now();
+    try {
+      const I = window.siteLkInfo ? await window.siteLkInfo().catch(() => null) : null;
+      const r = await H_.hint({ l: khTL(), lvl: ((location.pathname.match(/_(A1|A2|B1|B2|C1)_/) || [])[1]) || "A2", task: txt(g.el.querySelector("h2") || g.el).replace(/\s+/g, " ").slice(0, 300),
+        item: c.it || "", said: c.tx, words: I && I.list ? I.list.map(x => window.siteLkShow(x.w)).slice(0, 40) : [] });
+      if (r && r.ok && r.words && r.words.length && G[cur] === g) { const W = await hnTr(r.words); HN.aiUntil = Date.now() + 8000; hnShow(W, "ai"); hnSend({ hw: W, n: g.num, src: "ai" }) }
+    } catch (e) { } finally { HN.busy = false }
+  }
+  /* показ: слова — в полосе изморози у края круга (под инеем), без круга — бледной строкой под карточкой */
+  const hnEl = document.createElement("div"); hnEl.className = "fr-w"; frEl.prepend(hnEl);
+  function hnShow(W, src) {
+    HN.words = W || []; HN.src = src || "";
+    if (!W || !W.length) { hnEl.innerHTML = ""; hnBar(); return }
+    const A = [-64, -38, 38, 64, 102, 258];         // по бокам у края: сверху окна видео и номера, снизу кнопки
+    hnEl.innerHTML = W.slice(0, 6).map((x, i) => `<span class="fr-h${src === "ai" ? " ai" : ""}" style="--a:${A[i]}deg;--d:${(i * .12).toFixed(2)}s"><em lang="${khTL()}">${esc(x.w)}</em>${x.tr ? `<small>${esc(x.tr)}</small>` : ""}</span>`).join("");
+    hnPlace(); hnBar();
+  }
+  function hnPlace() {
+    if (!frEl.parentNode || !RG.on) return; const w = parseFloat(frEl.style.width) || 0, h = parseFloat(frEl.style.height) || 0, fw = RG.R * .2;
+    hnEl.querySelectorAll(".fr-h").forEach(s => { const a = parseFloat(s.style.getPropertyValue("--a")) / DEG, sn = Math.sin(a), cs = Math.cos(a);
+      const sw = s.offsetWidth || 90, sh = s.offsetHeight || 34, pad = fw * .22;            // слово целиком внутри круга: отступ от края — на половину его ширины/высоты
+      s.style.left = (w / 2 + sn * (w / 2 - pad - Math.abs(sn) * sw / 2)).toFixed(1) + "px"; s.style.top = (h / 2 - cs * (h / 2 - pad - Math.abs(cs) * sh / 2)).toFixed(1) + "px" });
+  }
+  function hnBar() {
+    let b = document.querySelector(".sd-gm-hnbar"); const show = !RG.on && HN.words.length && document.documentElement.classList.contains("gm-rd");
+    if (!show) { if (b) b.remove(); return }
+    if (!b) { b = document.createElement("div"); b.className = "sd-gm-hnbar"; document.body.appendChild(b) }
+    b.innerHTML = HN.words.map(x => `<span><b>${esc(x.w)}</b>${x.tr ? ` <small>${esc(x.tr)}</small>` : ""}</span>`).join("");
+  }
   window.__rd = { seq: g => rdSeq(g || G[cur]), heard: H => rdHeard(H.map(rdN)), st: () => RD, start: () => rdStart(G[cur]), stop: () => rdStop() };      // для проверки
   /* =================== 🧠 Sprich-Kern · Слух: ответ ученика голосом в видеоуроке (15.12, просьба преподавателя) ===================
      hear.js (Meet, у преподавателя) шлёт фразы ученика «слуху» на Mac (Whisper) и отдаёт результат сюда:
@@ -2554,8 +2654,17 @@ html.fx .page .gm-show .gap.ia-w.fx-wr{color:#A93E2C!important;background:rgba(2
   background:conic-gradient(from 0deg,transparent 0 292deg,rgba(255,248,214,.0) 296deg,rgba(255,250,226,.95) 312deg,rgba(255,255,255,.55) 318deg,transparent 334deg 360deg);filter:blur(3px);
   -webkit-mask:radial-gradient(closest-side,transparent calc(100% - var(--fw) * .5),#000 calc(100% - var(--fw) * .2));mask:radial-gradient(closest-side,transparent calc(100% - var(--fw) * .5),#000 calc(100% - var(--fw) * .2));
   animation:frSun 11s linear infinite;mix-blend-mode:screen}
-.sd-gm-frost b{position:absolute;width:10px;height:10px;margin:-5px}
-.sd-gm-frost b::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fff 0 22%,rgba(255,255,255,.0) 60%);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);
+.sd-gm-frost>b{position:absolute;width:10px;height:10px;margin:-5px}
+.sd-gm-frost .fr-w{position:absolute;inset:0}
+.sd-gm-frost .fr-h{position:absolute;translate:-50% -50%;display:flex;flex-direction:column;align-items:center;white-space:nowrap;opacity:0;animation:frHin 1.1s ease forwards;animation-delay:var(--d)}
+.sd-gm-frost .fr-h em{font:600 17px/1.15 "Onest",system-ui,sans-serif;font-style:normal;color:rgba(28,58,104,.42);letter-spacing:.01em;text-shadow:0 0 8px rgba(255,255,255,.95)}
+.sd-gm-frost .fr-h small{font:500 11.5px/1.2 "Onest",system-ui,sans-serif;color:rgba(60,84,120,.36);text-shadow:0 0 6px rgba(255,255,255,.95)}
+.sd-gm-frost .fr-h.ai em{color:rgba(64,42,150,.45)}
+@keyframes frHin{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:blur(0)}}
+.sd-gm-hnbar{position:fixed;left:50%;bottom:74px;translate:-50% 0;z-index:900;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;max-width:min(680px,94vw);padding:8px 14px;border-radius:14px;
+  background:rgba(232,242,252,.82);backdrop-filter:blur(6px);box-shadow:inset 0 0 12px rgba(200,225,248,.9);pointer-events:none;color:rgba(28,58,104,.75);font-size:14px}
+.sd-gm-hnbar small{color:rgba(60,84,120,.6)}
+.sd-gm-frost>b::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fff 0 22%,rgba(255,255,255,.0) 60%);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);
   scale:var(--z);animation:frTw 2.8s ease-in-out infinite;animation-delay:var(--d)}
 @keyframes frIn{from{--fw:0px;opacity:0}to{opacity:1}}
 @keyframes frSun{to{rotate:360deg}}
@@ -2564,7 +2673,7 @@ html.gm-rd:not(.gm-ring) .page .gm-card{box-shadow:inset 0 0 0 2px rgba(190,220,
 .sd-gm-toast{position:fixed;left:50%;top:18px;translate:-50% -12px;z-index:1200;max-width:min(520px,92vw);padding:9px 16px;border-radius:14px;background:rgba(28,34,56,.9);color:#fff;font-size:14px;
   box-shadow:0 10px 24px -8px rgba(28,34,56,.5);opacity:0;pointer-events:none;transition:opacity .25s,translate .25s}
 .sd-gm-toast.on{opacity:1;translate:-50% 0}
-@media (prefers-reduced-motion:reduce){.sd-gm-frost .fr-s,.sd-gm-frost b::before{animation:none}}
+@media (prefers-reduced-motion:reduce){.sd-gm-frost .fr-s,.sd-gm-frost>b::before{animation:none}}
 /* 15.12: кирпичики — собрано верно / неверно (bkPaint) */
 .page .ia-build.fx-ok,html.gm .gm-bricks .ia-build.fx-ok{border-bottom-color:#3FA378!important;background:rgba(63,163,120,.13)!important;box-shadow:0 0 0 2px rgba(63,163,120,.4);border-radius:8px}
 .page .ia-build.fx-wr,html.gm .gm-bricks .ia-build.fx-wr{border-bottom-color:#D65A3C!important;background:rgba(214,90,60,.09)!important;box-shadow:0 0 0 2px rgba(214,90,60,.35);border-radius:8px}

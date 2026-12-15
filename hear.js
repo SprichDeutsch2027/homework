@@ -142,6 +142,12 @@
       const e = document.querySelector("[data-kst]"); if (!e) return; const h = await health(true);
       e.innerHTML = (h ? (h.ready ? t("ok", h.today.min) : t("load")) : t("no")) + (h ? ` · <a href="${API}/kern" target="_blank" rel="noopener">${t("rev")}</a>` : "") + `<br>${t("hint")}`;
     },
+    /* 💭 наводящие слова при говорении (play.js hnAsk): маленькая языковая модель на этом Mac (hear.py /hint). Не зависит от переключателя 🧠:
+       сюда приходит только текст, который распознал 📖 у ученика. «Слуха» нет — тихо null, остаются подсказки по правилам. */
+    async hint(p) {
+      const h = await health(); if (!h) return null;
+      try { return await (await fetch(API + "/hint", { method: "POST", body: JSON.stringify(p), signal: AbortSignal.timeout(20000) })).json() } catch (e) { return null }
+    },
     st: () => H, key: stuKey, tick
   };
 })();

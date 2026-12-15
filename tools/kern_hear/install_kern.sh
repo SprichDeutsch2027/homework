@@ -27,11 +27,20 @@ if [ ! -x bin/uv ]; then
 else echo "1/4 uv уже есть"; fi
 echo "2/4 Python и Whisper для Apple (mlx-whisper)…"
 [ -x venv/bin/python ] || bin/uv venv --python 3.12 venv
-bin/uv pip install --python venv/bin/python -q -U mlx-whisper numpy
+bin/uv pip install --python venv/bin/python -q -U mlx-whisper mlx-lm numpy
 MODEL="mlx-community/whisper-large-v3-turbo"
 [ -f kern.json ] && MODEL=$(venv/bin/python -c 'import json;print(json.load(open("kern.json")).get("model","mlx-community/whisper-large-v3-turbo"))')
 echo "3/4 модель $MODEL (≈1,6 ГБ, один раз)…"
 venv/bin/python -c "from huggingface_hub import snapshot_download as s; s('$MODEL')"
+# 💭 наводящие слова: маленькая языковая модель (8 ГБ памяти — 1,5B, ≈ 0,9 ГБ; от 16 ГБ — 3B, ≈ 1,8 ГБ)
+LLM="mlx-community/Qwen2.5-1.5B-Instruct-4bit"; [ "$MEM" -ge 16 ] && LLM="mlx-community/Qwen2.5-3B-Instruct-4bit"
+venv/bin/python - "$LLM" <<'PY'
+import json, os, sys
+p = "kern.json"; c = json.load(open(p)) if os.path.exists(p) else {}
+c.setdefault("llm", sys.argv[1]); json.dump(c, open(p, "w"), ensure_ascii=False, indent=1); print("   модель подсказок:", c["llm"])
+PY
+LLM=$(venv/bin/python -c 'import json;print(json.load(open("kern.json")).get("llm",""))')
+[ -n "$LLM" ] && { echo "   скачиваю модель подсказок (один раз)…"; venv/bin/python -c "from huggingface_hub import snapshot_download as s; s('$LLM')"; }
 echo "4/4 автозапуск…"
 cat > "$PLIST" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
@@ -60,6 +69,10 @@ r = json.loads(urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:9
 print(("✅ Распознано за %.1f с: «%s»" % (r.get("ms", 0) / 1000, r.get("text", ""))) if r.get("ok") and r.get("text") else "⚠️  Не распознано: %s" % r)
 PY
 rm -f /tmp/kern_test.wav; rm -rf "$K/data/"*/_проверка.jsonl 2>/dev/null || true
+echo "Проверка наводящих слов (первый раз модель грузится ~10–20 с)…"
+curl -fsS --max-time 90 -X POST http://127.0.0.1:9010/hint -H "Origin: http://127.0.0.1:9010" \
+  -d '{"l":"de","lvl":"A1","task":"Erzähl über deine Wohnung.","item":"Wie ist dein Wohnzimmer?","said":"Mein Wohnzimmer ist groß und","words":["das Sofa","das Fenster","hell","gemütlich"]}' \
+  | venv/bin/python -c 'import json,sys; r=json.load(sys.stdin); print(("✅ Подсказки: " + ", ".join(r["words"]) + " (%.1f с)" % (r.get("ms",0)/1000)) if r.get("ok") else "⚠️  Подсказки не работают: %s" % r)' || echo "⚠️  Подсказки не ответили"
 SPL="$HOME/Library/LaunchAgents/com.sprichdeutsch.signal.plist"
 if [ -f "$SPL" ] && ! curl -fsS http://127.0.0.1:9000/ >/dev/null 2>&1; then echo "Sprich Signal не отвечает — запускаю заново…"; lc_start com.sprichdeutsch.signal "$SPL" || true; sleep 3
   curl -fsS http://127.0.0.1:9000/ >/dev/null 2>&1 && echo "✅ Sprich Signal работает" || echo "⚠️  Sprich Signal ещё не ответил — проверьте позже: bash ~/SprichSignal/status.sh"; fi

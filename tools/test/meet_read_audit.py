@@ -78,6 +78,16 @@ try:
         i = tp.evaluate(f"() => {F}.__gm.groups.findIndex(g => g.num === {json.dumps(EX)})")
         tp.evaluate(f"() => {F}.__gm.go({i})"); tp.wait_for_timeout(3500)
         print(f"== {LES} {EX} · учитель {TW}x{TH} · ученик {SW}x{SH}")
+        if EX.startswith("3."):          # 💭 говорение: ученик рассказывает — наводящие слова у края круга у обоих
+            sp.wait_for_function(f"() => {F}.__rd.st().on", timeout=12000) if True else None
+            ok(sp.evaluate(f"() => {F}.__rd.st().on"), "📖 сам включился у ученика в говорении")
+            sp.evaluate(f"() => {F}.__say('I think every kid does not need their own room because the children can share', true)"); sp.wait_for_timeout(3500)
+            hs = sp.evaluate(f"() => [...{F}.document.querySelectorAll('.sd-gm-frost .fr-h em')].map(x => x.textContent)")
+            ht = tp.evaluate(f"() => [...{F}.document.querySelectorAll('.sd-gm-frost .fr-h em')].map(x => x.textContent)")
+            ok(len(hs) >= 3 and hs == ht, f"наводящие слова у ученика {hs} и у учителя {ht}")
+            if SHOT: tp.screenshot(path="/tmp/hn_t.png"); sp.screenshot(path="/tmp/hn_s.png")
+            if errs: ok(False, "JS: " + "; ".join(errs[:3]))
+            tc.close(); sc.close(); br.close(); raise SystemExit
         # подсказка в ячейке, номеров не видно
         for nm, pg in (("учитель", tp), ("ученик", sp)):
             r = pg.evaluate(f"""() => {{ const d = {F}.document, c = d.querySelector('.gm-card'); const vis = e => e.getClientRects().length;
@@ -98,10 +108,14 @@ try:
         ok(gaps(tp)[1] == "living rom", f"правка ученика видна учителю: {gaps(tp)[:2]}")
         typein(sp, 1, "living room"); sp.evaluate(f"() => {F}.document.activeElement.blur()"); sp.wait_for_timeout(2500)
         ok(gaps(tp)[1] == "living room", f"исправление ученика видно учителю: {gaps(tp)[:2]}")
-        # 📖: учитель включает — у ученика слушает распознаватель
+        # 📖 по умолчанию включён у ученика (15.12); учитель выключает и включает снова
+        on0 = sp.evaluate(f"() => {F}.__rd.st().on")
+        ok(on0, "📖 сам включился у ученика (по умолчанию)")
+        tp.evaluate(f"() => {{ const b = [...{F}.document.querySelectorAll('.sd-gm-rb')].find(x => x.textContent === '📖'); b.click() }}"); tp.wait_for_timeout(4500)
+        ok(not sp.evaluate(f"() => {F}.__rd.st().on"), "📖 учителя выключил у ученика (и само больше не включается)")
         tp.evaluate(f"() => {{ const b = [...{F}.document.querySelectorAll('.sd-gm-rb')].find(x => x.textContent === '📖'); b.click() }}"); tp.wait_for_timeout(1500)
         on = sp.evaluate(f"() => {F}.__rd.st().on")
-        ok(on, "📖 учителя включил слушание у ученика")
+        ok(on, "📖 учителя снова включил слушание у ученика")
         ok(tp.evaluate(f"() => {F}.document.documentElement.classList.contains('gm-rd')"), "у учителя — «изморозь» (идёт слушание)")
         sp.evaluate(f"() => {F}.__say('Jessica is in her new apartment she is showing it to Grandma Rose on the phone this is the living room Jessica says there is a big window', true)")
         sp.wait_for_timeout(3500)
@@ -115,6 +129,7 @@ try:
         ok(not sp.evaluate(f"() => {F}.__rd.st().on") and not tp.evaluate(f"() => {F}.document.documentElement.classList.contains('gm-rd')"), "второе нажатие 📖 — слушание выключено у обоих")
         if errs: bad("JS: " + "; ".join(errs[:3]))
         tc.close(); sc.close(); br.close()
+except SystemExit: pass
 finally:
     own.terminate(); pub.terminate()
 print(f"\nпроблем: {probs}"); sys.exit(1 if probs else 0)

@@ -17,11 +17,11 @@
 """
 import base64, datetime, http.server, io, json, os, queue, re, shutil, socketserver, subprocess, sys, threading, time, traceback, urllib.parse, urllib.request, uuid, wave
 
-V = 1
+V = 2
 BASE = os.path.dirname(os.path.abspath(__file__))
 DATA, CLIPS, REP, MODEL = (os.path.join(BASE, d) for d in ("data", "clips", "reports", "model"))
 for d in (DATA, CLIPS, REP, MODEL): os.makedirs(d, exist_ok=True)
-CFG = {"port": 9010, "model": "mlx-community/whisper-large-v3-turbo", "origins": ["https://sprichdeutsch2027.github.io"], "keep_days": 60, "queue_max": 8}
+CFG = {"port": 9010, "model": "mlx-community/whisper-large-v3-turbo", "llm": "mlx-community/Qwen2.5-1.5B-Instruct-4bit", "llm_idle_min": 20, "origins": ["https://sprichdeutsch2027.github.io"], "keep_days": 60, "queue_max": 8}
 try: CFG.update(json.load(open(os.path.join(BASE, "kern.json"))))
 except Exception: pass
 SIG = {}
@@ -78,6 +78,53 @@ def features(W, dur):
     nw = len([1 for i, w in enumerate(W) if i not in fillers])
     return {"pauses": pauses, "fillers": fillers, "low": low, "reps": reps, "wps": round(nw / dur, 2) if dur > 0 else 0}
 
+# ---------------- 💭 наводящие слова: маленькая языковая модель на этом Mac (mlx-lm), грузится при первом запросе, выгружается после простоя ----------------
+MLX = threading.Lock()          # распознавание и модель — по очереди (одна видеокарта)
+LLM = {"m": None, "tok": None, "at": 0.0, "err": "", "busy": False}
+HSYS = ("You are Sprich-Kern, a helper in a {L} lesson for adult learners (native language Ukrainian or Russian), level {lvl}. "
+        "The learner is answering a speaking task aloud. Guess where the learner's thought is going and suggest 6 words or very short phrases in {L} "
+        "that would help them continue. Simple words of their level; prefer words from the lesson list when they fit; German nouns with article. "
+        "Never repeat words the learner already said. Answer ONLY with a JSON array of strings.")
+def llm_hint(d):
+    if not CFG.get("llm"): return {"ok": False, "err": "off"}
+    if LLM["busy"]: return {"ok": False, "err": "busy"}
+    LLM["busy"] = True
+    try:
+        with MLX:
+            if LLM["m"] is None:
+                from mlx_lm import load
+                t0 = time.time(); LLM["m"], LLM["tok"] = load(CFG["llm"]); log(f"модель подсказок загружена за {time.time() - t0:.1f} с: {CFG['llm']}")
+            from mlx_lm import generate
+            L = {"de": "German", "en": "English"}.get(d.get("l"), "German")
+            user = (f"Task: {str(d.get('task', ''))[:300]}\nQuestion: {str(d.get('item', ''))[:300]}\n"
+                    f"Lesson words: {', '.join(map(str, (d.get('words') or [])[:40]))}\nLearner said so far: \"{str(d.get('said', ''))[-500:]}\"\nSuggestions (JSON array):")
+            msgs = [{"role": "system", "content": HSYS.format(L=L, lvl=str(d.get("lvl") or "A2")[:3])}, {"role": "user", "content": user}]
+            prompt = LLM["tok"].apply_chat_template(msgs, add_generation_prompt=True, tokenize=False)
+            t0 = time.time(); out = generate(LLM["m"], LLM["tok"], prompt=prompt, max_tokens=90, verbose=False); ms = int((time.time() - t0) * 1000)
+            LLM["at"] = time.time()
+        m = re.search(r"\[.*?\]", out, re.S); W = []
+        if m:
+            try: W = [str(x).strip() for x in json.loads(m.group(0)) if isinstance(x, (str, int))]
+            except Exception: W = []
+        if not W: W = [x.strip(" \"'-•*") for x in re.split(r"[\n,]", out) if 1 < len(x.strip()) < 40][:6]
+        said = str(d.get("said", "")).lower()
+        W = [w for w in W if 0 < len(w) <= 40 and w.lower() not in said][:6]
+        return {"ok": bool(W), "words": W, "ms": ms}
+    except Exception as e:
+        LLM["err"] = str(e)[:200]; return {"ok": False, "err": LLM["err"]}
+    finally:
+        LLM["busy"] = False
+def llm_janitor():
+    while True:
+        time.sleep(60)
+        if LLM["m"] is not None and time.time() - LLM["at"] > 60 * float(CFG.get("llm_idle_min", 20)) and not LLM["busy"]:
+            with MLX:
+                LLM["m"] = LLM["tok"] = None
+                try:
+                    import gc, mlx.core as mx; gc.collect(); (getattr(mx, "clear_cache", None) or mx.metal.clear_cache)()
+                except Exception: pass
+            log("модель подсказок выгружена (простой)")
+
 # ---------------- дневник ----------------
 LOCK = threading.Lock()
 def slug(s): return re.sub(r"[^\w.-]+", "_", str(s or "ученик"), flags=re.U).strip("_")[:40] or "uchenik"
@@ -110,7 +157,7 @@ def worker():
             if time.time() - job["at"] > 25: job["res"] = {"ok": False, "err": "late"}; continue          # слишком старая фраза — пропускаем, урок ушёл дальше
             pcm, ctx = job["pcm"], job["ctx"]; dur = len(pcm) / 32000
             a = np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768.0
-            t0 = time.time(); text, W, ns = transcribe(a, ctx.get("l") or "de"); ms = int((time.time() - t0) * 1000)
+            with MLX: t0 = time.time(); text, W, ns = transcribe(a, ctx.get("l") or "de"); ms = int((time.time() - t0) * 1000)
             if not W or ns > 0.6 and all(w[3] < 0.5 for w in W) or HALLU.search(text):
                 log(f"пропуск ({dur:.1f} с, тишина {ns:.2f}): {text[:60]!r}"); job["res"] = {"ok": True, "id": "", "text": "", "skip": 1, "ms": ms}; continue
             cid = now().strftime("%Y-%m-%d_%H%M%S_") + uuid.uuid4().hex[:6]
@@ -214,7 +261,7 @@ class H(http.server.BaseHTTPRequestHandler):
         u = urllib.parse.urlparse(self.path); q = urllib.parse.parse_qs(u.query)
         if u.path in ("/", "/health"):
             if STATS["day"] != today(): STATS.update(day=today(), sec=0.0, n=0)
-            return self.send(200, {"v": V, "engine": ENGINE["name"], "model": CFG["model"], "ready": ENGINE["ready"], "err": ENGINE["err"], "queue": JOBS.qsize(),
+            return self.send(200, {"v": V, "engine": ENGINE["name"], "model": CFG["model"], "ready": ENGINE["ready"], "err": ENGINE["err"], "queue": JOBS.qsize(), "llm": CFG.get("llm") if LLM["m"] is not None else "",
                                    "today": {"min": round(STATS["sec"] / 60, 1), "n": STATS["n"]}})
         if u.path == "/kern": return self.send(200, open(os.path.join(BASE, "review.html"), encoding="utf-8").read(), "text/html; charset=utf-8")
         if u.path == "/days": return self.send(200, sorted([d for d in os.listdir(DATA) if re.match(r"\d{4}-\d\d-\d\d$", d)], reverse=True)[:60])
@@ -243,6 +290,7 @@ class H(http.server.BaseHTTPRequestHandler):
                 JOBS.put(job); job["ev"].wait(40)
                 return self.send(200, job["res"] or {"ok": False, "err": "timeout"})
             d = json.loads(self.body(200_000) or b"{}")
+            if u.path == "/hint": return self.send(200, llm_hint(d))
             if u.path == "/verdict" and d.get("id"):
                 side_write("verdicts.jsonl", {k: d[k] for k in ("id", "v", "ex", "item", "key", "fill", "near", "said") if k in d}); return self.send(200, {"ok": True})
             if u.path == "/fix" and d.get("id"):
@@ -263,4 +311,5 @@ if __name__ == "__main__":
     threading.Thread(target=worker, daemon=True).start()
     threading.Thread(target=mailer, daemon=True).start()
     threading.Thread(target=janitor, daemon=True).start()
+    threading.Thread(target=llm_janitor, daemon=True).start()
     TS(("127.0.0.1", int(CFG["port"])), H).serve_forever()
