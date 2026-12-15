@@ -1,5 +1,18 @@
 [
 {
+"slug": "en11_U7_A1_2026-12-15",
+"title": "My Apartment: Rooms · lesson 7",
+"stufe": "A1",
+"level": "A1",
+"date": "2026-12-15",
+"date_h": "15.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/en11_U7_A1_2026-12-15.html"
+},
+{
 "slug": "a2_3_A2_2026-12-15",
 "title": "Geburtstag, Party & Erinnerungen · Goethe A2 · урок 3",
 "stufe": "Goethe A2 · S1",
@@ -34,18 +47,6 @@
 "part2": true,
 "part3": true,
 "hw": "https://sprichdeutsch2027.github.io/homework/de86_U9_A2_2026-12-15.html"
-},
-{
-"slug": "en11_U7_A1_2026-12-15",
-"title": "My Apartment: Rooms · lesson 7",
-"stufe": "A1",
-"level": "A1",
-"date": "2026-12-15",
-"date_h": "15.12.2026",
-"lang": "ru",
-"part1": true,
-"part2": true,
-"part3": true
 },
 {
 "slug": "msa4_MSA_2026-12-14",
