@@ -1988,9 +1988,17 @@
      В видеоуроке 📖 преподавателя включает чтение у ученика (слушается голос ученика). */
   var RD = { on: false, g: null, seq: null, sr: null, base: [], pos: 0, anchor: 0, fills: new Set(), sentAt: 0, peer: null, peerAt: 0 };
   const RDT = { ru: { btn: "Читать вслух — Sprich-Kern слушает", stop: "Остановить чтение вслух", unsup: "Этот браузер не умеет слушать речь — открой урок в Chrome, Edge или Safari",
-      mic: "Нет доступа к микрофону — разреши его в браузере", stu: "Sprich-Kern слушает ученика…", me: "Sprich-Kern слушает — читай вслух", sErr: "У ученика не включилось чтение вслух: " },
+      mic: "Нет доступа к микрофону — разреши его в браузере", stu: "Sprich-Kern слушает ученика…", me: "Sprich-Kern слушает — читай вслух", sErr: "У ученика не включилось чтение вслух: ",
+      deny: "Браузер не дал микрофон этой странице: нажмите значок слева от адреса → «Микрофон» → «Разрешить» и обновите страницу",
+      svc: "Этот браузер не даёт распознавание речи — откройте урок в Google Chrome или Microsoft Edge", cap: "Микрофон не найден или занят другой программой",
+      net: "Нет связи со службой распознавания речи браузера — проверьте интернет", off: "Ученик ещё не на связи — 📖 включится у ученика, когда он подключится" },
     uk: { btn: "Читати вголос — Sprich-Kern слухає", stop: "Зупинити читання вголос", unsup: "Цей браузер не вміє слухати мову — відкрий урок у Chrome, Edge чи Safari",
-      mic: "Немає доступу до мікрофона — дозволь його в браузері", stu: "Sprich-Kern слухає учня…", me: "Sprich-Kern слухає — читай уголос", sErr: "В учня не ввімкнулося читання вголос: " } }[lang()];
+      mic: "Немає доступу до мікрофона — дозволь його в браузері", stu: "Sprich-Kern слухає учня…", me: "Sprich-Kern слухає — читай уголос", sErr: "В учня не ввімкнулося читання вголос: ",
+      deny: "Браузер не дав мікрофон цій сторінці: натисніть значок ліворуч від адреси → «Мікрофон» → «Дозволити» й оновіть сторінку",
+      svc: "Цей браузер не дає розпізнавання мовлення — відкрийте урок у Google Chrome або Microsoft Edge", cap: "Мікрофон не знайдено або він зайнятий іншою програмою",
+      net: "Немає зв'язку зі службою розпізнавання мовлення браузера — перевірте інтернет", off: "Учень ще не на зв'язку — 📖 увімкнеться в учня, коли він під'єднається" } }[lang()];
+  /* 15.12 (вечер): понятная причина вместо общего «нет доступа к микрофону» — по коду ошибки распознавания */
+  const rdErrText = e => /^service-not-allowed$|^unsup$|language-not-supported/.test(e) ? RDT.svc : e === "not-allowed" ? RDT.deny : e === "audio-capture" ? RDT.cap : e === "network" ? RDT.net : RDT.mic;
   const RD_SKIP = ".sn,.hint,.n,.emo,.stars,.num,h2,h3,.task,button,script,style,.box,.pic,.side,.lk-stks,.lk-stkrow,.lk-fr,.sd-va-r,.sd-va-s,.sd-va-x,.goal,.subt,.note,.ia-parts,.ia-bank,svg,.sd-gm-head";
   const RD_NUM = { en: ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"], de: ["null", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"] };
   const rdN = w => String(w || "").toLowerCase().normalize("NFC").replace(/[’'`´]/g, "").replace(/ß/g, "ss").replace(/[^a-z0-9äöüàâçéèêëîïôûùüÿñ-]+/g, "").replace(/^-+|-+$/g, "");
@@ -2061,8 +2069,8 @@
   function rdSend(force) { const now = Date.now(); if (!force && now - RD.sentAt < 220) { clearTimeout(RD.sendT); RD.sendT = setTimeout(() => rdSend(true), 240); return } RD.sentAt = now;
     try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { on: RD.on ? 1 : 0, n: RD.g ? RD.g.num : "", i: RD.pos } } })) } catch (e) { } }
   function rdStart(g) {
-    if (!SRC) { rdToast(RDT.unsup); rdSend(true); try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { err: "unsup" } } })) } catch (e) { } return }
-    rdStop(true); RD.on = true; RD.g = g; RD.seq = rdSeq(g); RD.base = []; RD.fills = new Set();
+    if (!SRC) { rdToast(RDT.svc); rdSend(true); try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { err: "unsup" } } })) } catch (e) { } return }
+    rdStop(true); RD.on = true; RD.heardAny = false; RD.g = g; RD.seq = rdSeq(g); RD.base = []; RD.fills = new Set();
     const first = g.cks && g.cks[g.ck] && g.ckK ? RD.seq.findIndex(t => t.u >= 0 && g.cks[g.ck].some(x => ukU(x) === ukU(g.ckK.U[t.u]))) : 0;
     RD.anchor = Math.max(0, first); RD.pos = RD.anchor; rdSession(); frost(true); rdToast(ROLE === "t" ? RDT.me : RDT.me); rimSync(); rdSend(true);
   }
@@ -2071,25 +2079,28 @@
     r.lang = srLang(khTL()); r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
     let fin = "";
     r.onresult = e => { let f = "", it = ""; for (let i = 0; i < e.results.length; i++) { const x = e.results[i]; if (x.isFinal) f += " " + x[0].transcript; else it += " " + x[0].transcript }
-      fin = f; rdHeard(RD.base.concat(rdWords(f), rdWords(it))) };
-    r.onerror = e => { if (/not-allowed|service-not-allowed|audio-capture|language-not-supported/.test(e.error || "")) rdStop(false, e.error) };
+      fin = f; RD.heardAny = true; rdHeard(RD.base.concat(rdWords(f), rdWords(it))) };
+    r.onerror = e => { if (/not-allowed|service-not-allowed|audio-capture|language-not-supported/.test(e.error || "") || (e.error === "network" && !RD.heardAny)) rdStop(false, e.error) };
     r.onend = () => { if (RD.sr !== r) return; RD.base = RD.base.concat(rdWords(fin)).slice(-600); if (RD.on) setTimeout(() => { if (RD.on && RD.sr === r) rdSession() }, 120) };
     RD.sr = r; try { r.start() } catch (e) { rdStop(false, "start") }
   }
   function rdStop(quiet, err) {
     const was = RD.on; RD.on = false; const r = RD.sr; RD.sr = null; if (r) try { r.abort() } catch (e) { }
-    if (!was) return; frost(false); if (err) { rdToast(/allowed|capture/.test(err) ? RDT.mic : RDT.unsup); try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { err } } })) } catch (e) { } }
+    if (!was) return; frost(false); if (err) { rdToast(rdErrText(err)); try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { err } } })) } catch (e) { } }
     if (!quiet) { page.querySelectorAll(".gm-rd-p").forEach(x => x.classList.remove("gm-rd-p")); if (HLOK) { HLS.delete("sd-rd"); HLS.delete("sd-rdd") } }
     rdSend(true); if (RG.on) rimSync();
   }
-  function rdRemoteOn() { return IN_MEET && ROLE === "t" && Date.now() - (RD.peerAt || 0) < 180000 }
+  /* в видеоуроке у преподавателя 📖 всегда включает чтение у УЧЕНИКА (слушается его голос), а не свой микрофон */
+  function meetRole() { try { const M = window.parent.sdMeet; return M && M.role || "" } catch (e) { return "" } }
+  function rdRemoteOn() { return IN_MEET && (ROLE === "t" || meetRole() === "t") }
   function rdToggle(g) {
-    if (rdRemoteOn()) { const on = !(RD.peer && RD.peer.on); try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { go: on ? 1 : 0, n: g.num } } })) } catch (e) { } return }
+    if (rdRemoteOn()) { let live = true; try { const M = window.parent.sdMeet; live = !!(M && M.live) } catch (e) { }
+      if (!live) { rdToast(RDT.off); return } const on = !(RD.peer && RD.peer.on); try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { go: on ? 1 : 0, n: g.num } } })) } catch (e) { } return }
     if (RD.on && RD.g === g) rdStop(); else rdStart(g);
   }
   function rdRecv(m) {
     if (!m || typeof m !== "object") return;
-    if (m.err) { if (ROLE === "t") rdToast(RDT.sErr + (/allowed|capture/.test(m.err) ? RDT.mic : RDT.unsup)); return }
+    if (m.err) { if (ROLE === "t" || meetRole() === "t") rdToast(RDT.sErr + rdErrText(m.err)); return }
     if (m.go === 1 || m.go === 0) { const g = G[cur]; if (m.go === 1 && g && (!m.n || g.num === m.n)) rdStart(g); else if (m.go === 0) rdStop(); return }
     RD.peer = { on: !!m.on, n: m.n, i: +m.i || 0 };
     if (RD.on) return;                       // слушаю сам — место рисую своё
