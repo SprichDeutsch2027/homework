@@ -137,7 +137,7 @@
     page.insertBefore(head, g.els[0]);
     enhance(g);
     g.ck = (S.ck && +S.ck[i]) || 0; g.ckK = undefined; g.pi = null; if (typeof popHide === "function") popHide();
-    upd(); gmPush(); ringFit(true);
+    upd(); gmPush(); ringFit(true); try { khEx(g) } catch (e) { }          // 15.12: таблички тем упражнения (Sprich-Kern)
     if (stAfter) { const x = stAfter; stAfter = null; if (+x.cur === i) alignSt(x) }
   }
   function scrollToCard() {
@@ -150,7 +150,7 @@
     dir = dir || (i > cur ? 1 : -1);
     const old = G[cur];
     if (RM) { render(i); scrollToCard(); return }
-    busy = true; if (RG.on) { spin(dir * 34); document.documentElement.classList.add(dir > 0 ? "gm-sw-l" : "gm-sw-r"); setTimeout(() => document.documentElement.classList.remove("gm-sw-l", "gm-sw-r"), 900) }
+    busy = true; if (RG.on) { spin(dir * 34, dir > 0 ? "next" : "prev", G[i]); document.documentElement.classList.add(dir > 0 ? "gm-sw-l" : "gm-sw-r"); setTimeout(() => document.documentElement.classList.remove("gm-sw-l", "gm-sw-r"), 900) }
     old.els.forEach(e => e.classList.add(dir > 0 ? "gm-out-l" : "gm-out-r"));
     setTimeout(() => {
       old.els.forEach(e => e.classList.remove("gm-out-l", "gm-out-r"));
@@ -606,7 +606,7 @@
     const f = f0.replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim(), K = keyAll(g, gap) || [];
     if (t === f || K.includes(fNorm(t))) { gap.classList.add("fx-ok"); cheer(); return next() }
     const r = levMark(t, f), lim = Math.max(1, Math.round([...f].length * .4));
-    if (t.length < 2 || r.d > lim) { gap.classList.remove("fx-ok"); fxPulse(gap, "fx-shake", 600); return }
+    if (t.length < 2 || r.d > lim) { gap.classList.remove("fx-ok"); fxPulse(gap, "fx-shake", 600); oops(g, null, gap); return }
     fxFix(g, gap, f, r.mark); next();
   }, true);
   document.addEventListener("input", e => { const gap = e.target.closest && e.target.closest(".gap.ia-w"); if (gap && !gap._fx && !(FX.on && FX.g && FX.g.el.contains(gap))) gap.classList.remove("fx-ok", "fx-wr") }, true);
@@ -625,7 +625,7 @@
       if (it.querySelector(".gap.ia-w") && [...it.querySelectorAll(".gap.ia-w")].some(x => x._fx)) return;
       const st = fxItem(g, it), was = it._fxs; if (st === was) return; it._fxs = st;
       if (!anim || was === undefined) return;
-      if (st === "bad") { const b = it.querySelector(".gap.ia-w.fx-wr,.ia-slot.ia-c,.ia-build") || it; fxPulse(b.matches(".gap.ia-w") ? b : it, "fx-shake", 600) }
+      if (st === "bad") { const b = it.querySelector(".gap.ia-w.fx-wr,.ia-slot.ia-c,.ia-build") || it; fxPulse(b.matches(".gap.ia-w") ? b : it, "fx-shake", 600); oops(g, it, b.matches(".gap.ia-w") ? b : null) }
       if (st !== "ok") return;
       fxPulse(it, "fx-win", 1300); fxSnow(it); cheer();
       if (P.every(c_ => c_[0]._fxs === "ok")) return fxAurora(g);
@@ -752,12 +752,65 @@
     box.innerHTML = h; document.body.appendChild(box); setTimeout(() => box.remove(), 20000);
   }
   window.sdSnow = snowBurst;
-  function spin(deg) { rot += deg; ringEl.style.setProperty("--bzo", (rot * 4) + "px"); if (!RM && window.SDR && window.SDR.lens) window.SDR.lens(deg < -1 ? -1 : null) }      // 14.12: + «объектив» (ободки в разные стороны)      // вперёд — по часовой (контур эллипса идёт против часовой)
+  /* 15.12: вид упражнения — от него зависит, какие ободки и куда поворачиваются (ring.js SDR.turn) */
+  const exKind = g => !g || !g.el ? "def" : g.fx ? "scene" : g.el.querySelector(".sd-gm-fg") ? "cards" : g.el.querySelector(".match") ? "match" :
+    g.el.querySelector(".ia-seg,.ia-pick,.sd-pk,.ia-slot") ? "pick" : g.el.querySelector(".gap") ? "gap" : g.el.querySelector(".reading") ? "text" : "def";
+  function spin(deg, ev, g) {
+    if (window.SDR && window.SDR.turn) window.SDR.turn(ev || (deg < 0 ? "pageb" : "page"), exKind(g || G[cur]));        // 15.12: ободки поворачиваются и остаются на месте
+    else { rot += deg; ringEl.style.setProperty("--bzo", (rot * 4) + "px") }
+    if (!RM && window.SDR && window.SDR.lens) window.SDR.lens(deg < -1 ? -1 : null) }      // 14.12: + «объектив» (ободки в разные стороны)      // вперёд — по часовой (контур эллипса идёт против часовой)
   /* 13.12: «колесо» отмечает верный ответ / переход: ободок поворачивается по часовой, по нему пробегает блик, снег на миг идёт гуще и быстрее */
   let cheerT = 0;
   function cheer() {
-    if (!RG.on || RM || Date.now() - cheerT < 450) return; cheerT = Date.now(); spin(9); glint(); snowRush();
+    if (!RG.on || RM || Date.now() - cheerT < 450) return; cheerT = Date.now(); spin(9, "ok"); glint(); snowRush(); khHint(2, []);
   }
+  /* ---------- 15.12: Sprich-Kern подсказывает таблички на среднем ободке (kernhint.js → tips.js) ----------
+     упражнение на экране — таблички его тем слегка подсвечены; ошибка — ободки дёргаются назад, таблички, которые могут подсказать, зажигаются;
+     таблички под ошибку нет — kernhint.js сам отправляет запрос с примером (tools/tips_gaps.py) */
+  var KHp = null, khCur = null, khAt = 0, khLast = "";          // var / function — render() может позвать khEx раньше, чем выполнится этот блок
+  function khGet() { return KHp || (KHp = new Promise(res => { if (window.sdKernHint) return res(window.sdKernHint); const sc = document.createElement("script"); sc.src = PBASE + "kernhint.js?v=1";
+    sc.onload = () => res(window.sdKernHint || null); sc.onerror = () => res(null); document.head.appendChild(sc) })) }
+  function khTL() { try { return window.siteLX && window.siteLX.ready() ? window.siteLX.tl() : (window.sdTipsTL && window.sdTipsTL()) || "de" } catch (e) { return "de" } }
+  function khLes() { return location.pathname.split("/").filter(Boolean).slice(-2).join("/") }
+  function khHint(lv, ids, w) { try { if (window.sdTips && window.sdTips.hint) window.sdTips.hint(lv, ids, w) } catch (e) { } }
+  function khEx(g) {
+    khHint(2, []); khCur = g; if (!g || !g.el) return khHint(1, []);
+    const h = g.el.querySelector("h2,h3"), E = window.siteLX && window.siteLX.ex(g.num), kg = (() => { try { return (window.siteLX && window.siteLX.kg && window.siteLX.kg()) || [] } catch (e) { return [] } })();
+    const ctx = { tl: khTL(), num: g.num, E, kg, les: khLes(), title: h ? txt(h) : "", task: txt(g.el.querySelector(".task")), keys: E && Array.isArray(E.a) && E.m !== "open" ? E.a.slice(0, 3).map(x => String(x.a || "")).filter(s => s.split(" ").length > 2) : [] };
+    khGet().then(K => K && K.ex(ctx)).then(r => { if (r && khCur === g) khHint(1, r.tips) }).catch(() => { });
+  }
+  function khEntry(g, it, gap) {                 // строка ключа пункта (ответ, тема пункта)
+    const E = window.siteLX && window.siteLX.ex(g.num); if (!E || !Array.isArray(E.a) || E.m === "open") return null;
+    if (gap) { const all = [...g.el.querySelectorAll(".gap.ia-w")], gi = all.indexOf(gap); if (gi >= 0 && E.a.length === all.length) return E.a[gi] }
+    const n = it ? parseInt(((it.querySelector(".n") || {}).textContent || ""), 10) : 0, U = (g.ckK && g.ckK.U) || [];
+    return n > 0 ? E.a[n - 1] || null : it && U.indexOf(it) >= 0 ? E.a[U.indexOf(it)] || null : null;
+  }
+  function khSent(g, it, K1) {                   // предложение пункта с ответами ключа на месте пропусков / выбора
+    if (!it) return K1 || ""; const c = it.cloneNode(true);
+    const og = [...it.querySelectorAll(".gap.ia-w")], cg = [...c.querySelectorAll(".gap.ia-w")];
+    cg.forEach((x, i) => { const f = keyForm(g, og[i]); x.textContent = " " + (f ? f.replace(/\s*\([^)]*\)\s*/g, " ") : txt(og[i])) + " " });
+    c.querySelectorAll(".ia-pick,.ia-seg").forEach(x => x.replaceWith(document.createTextNode(" " + (K1 || "") + " ")));
+    c.querySelectorAll(".n,.emo,.sn,.hint,.sd-va-b,.sd-va-x,button,.ia-brk,.ia-parts,.lk-fr").forEach(x => x.remove());
+    const s = txt(c); return s.split(" ").length >= 2 ? s : K1 || "";
+  }
+  function oops(g, it, gap) {
+    if (!g || !g.el) return; const now = Date.now();
+    const item = it || (gap && gap.closest("p,li")) || null, e = khEntry(g, item, gap); if (!e) { if (RG.on && now - khAt > 450) spin(-5, "bad"); khAt = now; return }
+    let u = "", k = String(e.a || "").split(/\s+\/\s+/)[0].replace(/\s*\([^)]*\)\s*/g, " ").trim();
+    if (gap) { u = txt(gap); const f = keyForm(g, gap); if (f) k = f.replace(/\s*\([^)]*\)\s*/g, " ").trim() }
+    else if (item) { const on = item.querySelector(".ia-opt.on"), sl = item.querySelector(".ia-slot.ia-c"), b = item.querySelector(".ia-build"), inp = item.querySelector(".gap.ia-w.fx-wr");
+      u = on ? txt(on) : sl ? (sl.dataset.lab || txt(sl)) : b ? txt(b) : inp ? txt(inp) : "";
+      if (inp && !on && !sl && !b) { const f = keyForm(g, inp); if (f) k = f.replace(/\s*\([^)]*\)\s*/g, " ").trim(); gap = inp } }
+    if (!u || !k) return; const sig = g.num + "|" + u + "|" + k; if (sig === khLast && now - khAt < 4000) return; khLast = sig;
+    if (RG.on && now - khAt > 450) spin(-5, "bad"); khAt = now;
+    const n = item ? parseInt(((item.querySelector(".n") || {}).textContent || ""), 10) || 0 : 0;
+    const ctx = { tl: khTL(), u, k, s: khSent(g, item, k), ig: e.g || "", E: window.siteLX && window.siteLX.ex(g.num), num: g.num, item: n, les: khLes() };
+    const paint = r => { if (r && khCur === g && !r.lexical) khHint(2, r.tips, r.words) }; ctx.cb = paint;
+    khGet().then(K => K && K.err(ctx)).then(paint).catch(() => { });
+  }
+  /* неверный выбор в списке и в сцене (site.js красит пункт sd-pk-bad) */
+  new MutationObserver(ms => { if (!G[cur]) return; const m = ms.find(m => m.target.classList && m.target.classList.contains("sd-pk-bad") && !/\bsd-pk-bad\b/.test(m.oldValue || "") && G[cur].el.contains(m.target)); if (m) oops(G[cur], m.target) })
+    .observe(page, { subtree: true, attributes: true, attributeFilter: ["class"], attributeOldValue: true });
   function glint() { if (RM) return; const gl = ringEl.querySelector(".sd-gm-gl"); if (gl) { gl.classList.remove("go"); void gl.getBoundingClientRect(); gl.classList.add("go") } }
   /* верный выбор в списке (не сцена) — тоже отмечаем */
   new MutationObserver(ms => { if (!RG.on || !G[cur]) return; if (ms.some(m => m.target.classList && m.target.classList.contains("sd-pk-ok") && !/\bsd-pk-ok\b/.test(m.oldValue || "") && G[cur].el.contains(m.target))) cheer() })
@@ -1175,13 +1228,10 @@
     if (!words.length) {      /* 13.12: нет списка слов в meta.json (ЕПД, MSA…) — слова из подписи коллажа (alt «Коллаж: w1, w2, …»), чтобы коллаж везде был карточками */
       const a = String(im.getAttribute("alt") || "").replace(/^[^:]*:\s*/, ""), L_ = a.split(/\s*[,;·]\s*/).map(x => x.trim()).filter(Boolean);
       if (L_.length >= 4) words = L_.map(w => ({ w, tr: "", ex: "" }));
-      /* 14.12: на обороте был пустой перевод — берём из meta.words2 (uk/ru), иначе из словаря сайта (siteSX.trLook) */
-      if (words.length) { const M = await meta(), L = lang(), w2 = M && Array.isArray(M.words2) ? M.words2 : [], SX = window.siteSX;
-        const tl = (M && M.tl) || (/^(the|a|an|to)\s/i.test(words[0].w) ? "en" : "de");
-        await Promise.all(words.map(async W => { const k = clean(W.w).toLowerCase(), o = w2.find(x => clean(x.w).toLowerCase() === k);
-          if (o) W.tr = o[L] || o[M.lang || "ru"] || "";
-          if (!W.tr && SX && SX.trLook) try { const bare = W.w.replace(/^\s*(der|die|das|the|a|an|to)\s+/i, "").trim(), r = await SX.trLook(bare, tl, W.w);
-            if (r && r.tr && !r.part) W.tr = String(r.tr[L] || r.tr.ru || "").split(/\s*[;|]\s*/)[0] } catch (e) { } })) }
+      /* 14.12: на обороте был пустой перевод — берём из meta.words2 (uk/ru).
+         15.12 (просьба преподавателя): перевод слов — только из ключей урока, словарь сайта (siteSX.trLook) здесь больше не спрашиваем */
+      if (words.length) { const M = await meta(), L = lang(), w2 = M && Array.isArray(M.words2) ? M.words2 : [];
+        words.forEach(W => { const k = clean(W.w).toLowerCase(), o = w2.find(x => clean(x.w).toLowerCase() === k); if (o) W.tr = o[L] || o[M.lang || "ru"] || "" }) }
     }
     if (!words.length || ex.querySelector(".sd-gm-flip") || !im.naturalWidth) return;
     const cols = 5, rows = Math.ceil(words.length / cols), n = Math.min(words.length, cols * rows);

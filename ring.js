@@ -49,8 +49,41 @@
     s += ringBand(E, o.ti, o.tb, [92, 112, 140]);                                        // средний ободок — таблицы-подсказки
     s += `<path d="${E(o.tm)}" fill="none" stroke="#5D7290" stroke-opacity=".08" stroke-width="${(o.tb * .5).toFixed(1)}" stroke-dasharray=".9 4.6"/>`;
     s += ringBand(E, o.ri, o.b2, [86, 104, 134]);                                         // внешний — меню сайта
-    s += `<path d="${E(o.rm)}" fill="none" stroke="#5D7290" stroke-opacity=".10" stroke-width="${(o.b2 * .46).toFixed(1)}" stroke-dasharray="1.4 6.2"/>`;      // 14.12: насечка, как на кольце фокуса
     return s;
+  }
+  /* 15.12: насечки и метки каждого ободка — отдельным слоем, который поворачивается (SDR.turn) и остаётся там, где остановился.
+     Насечки неровные (как шкала на кольце объектива) и 2–3 «камешка»-метки — по ним видно, на сколько ободок повернулся. */
+  function ticks(c, d, r0, w, step, a0, a1, b0, b1, longEvery, irr) {
+    let p = "", q = "";
+    for (let i = 0, n = Math.round(360 / step); i < n; i++) {
+      const L = i % longEvery === 0 || (irr && irr.includes(i)), A = i * step / 57.2958, s = Math.sin(A), co = -Math.cos(A);
+      const r1 = r0 + w * (L ? b0 : a0), r2 = r0 + w * (L ? b1 : a1), seg = `M${(c + s * r1).toFixed(1)} ${(d + co * r1).toFixed(1)}L${(c + s * r2).toFixed(1)} ${(d + co * r2).toFixed(1)}`;
+      if (L) q += seg; else p += seg }
+    return [p, q];
+  }
+  function gem(c, d, r, deg, col, sz) {
+    const A = deg / 57.2958, x = c + Math.sin(A) * r, y = d - Math.cos(A) * r;
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${sz}" fill="${col}" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity=".9"/>` +
+      `<circle cx="${(x - sz * .3).toFixed(1)}" cy="${(y - sz * .35).toFixed(1)}" r="${(sz * .38).toFixed(1)}" fill="#FFFFFF" fill-opacity=".75"/>`;
+  }
+  function texArt(which, c, d, R) {            // which: n — ободок урока, m — средний (таблицы), x — внешний (разделы)
+    const o = orb(R, BAND); let s = "", p, q;
+    if (which === "m") {
+      [p, q] = ticks(c, d, o.ti, o.tb, 3, .34, .66, .16, .84, 10, [4, 17, 23, 47, 61, 73, 88, 101, 109]);
+      s += `<path d="${p}" stroke="#4E6585" stroke-opacity=".26" stroke-width="1.1"/><path d="${q}" stroke="#3E5677" stroke-opacity=".42" stroke-width="1.5"/>`;
+      s += `<path d="${q}" stroke="#FFFFFF" stroke-opacity=".55" stroke-width=".8" transform="translate(.9 .9)"/>`;
+      [8, 128, 248].forEach(a => { s += gem(c, d, o.tm, a, "#E3A33A", Math.max(2.6, o.tb * .11)) });
+    } else if (which === "x") {
+      [p, q] = ticks(c, d, o.ri, o.b2, 2.5, .40, .60, .24, .76, 12, [5, 19, 31, 50, 67, 83, 98, 115, 133]);
+      s += `<path d="${p}" stroke="#4E6585" stroke-opacity=".22" stroke-width="1"/><path d="${q}" stroke="#3E5677" stroke-opacity=".36" stroke-width="1.6"/>`;
+      s += `<path d="${q}" stroke="#FFFFFF" stroke-opacity=".5" stroke-width=".8" transform="translate(.9 .9)"/>`;
+      [52, 172, 292].forEach(a => { s += gem(c, d, o.rm, a, "#3FA7B5", Math.max(2.8, o.b2 * .07)) });
+    } else {
+      [p, q] = ticks(c, d, R, BAND, 6, .58, .70, .52, .78, 5, [3, 11, 22, 37, 44, 52]);
+      s += `<path d="${q}" stroke="#4E6585" stroke-opacity=".30" stroke-width="1.4"/><path d="${q}" stroke="#FFFFFF" stroke-opacity=".6" stroke-width=".8" transform="translate(.8 .8)"/>`;
+      [100, 260].forEach(a => { s += gem(c, d, R + BAND * .62, a, "#D9625E", Math.max(2.8, BAND * .042)) });
+    }
+    return `<g fill="none" stroke-linecap="round">${s}</g>`;
   }
   function art(Rx, R, O2x, O2y, band) {
     BAND = band || BAND;   // неподвижное: полупрозрачный внешний круг, ободок со светом и тенью, бумага, иней; безель — отдельно (сдвиг штрихов = поворот)
@@ -64,6 +97,7 @@
     for (let i = 0; i < 64; i++) { const t = rn() * 6.2832, inner = i % 3 === 0, ax = inner ? Rx + 2 + rn() * 7 : Ox - 3 - rn() * 9, ay = inner ? R + 2 + rn() * 7 : Oy - 3 - rn() * 9;
       ice += crystal(c + Math.sin(t) * ax, d - Math.cos(t) * ay, 3 + rn() * (inner ? 4 : 7), rn() * 6) }
     const SV = cls => `<svg class="sd-l${cls ? " " + cls : ""}" width="${W_}" height="${H_}" viewBox="0 0 ${W_} ${H_}">`;
+    const round = Math.abs(Rx - R) < 1, NR = round ? " sd-l-n sd-l-r" : "";      // 15.12: ровный круг — насечки и метки ободков поворачиваются (SDR.turn)
     /* 14.12: четыре слоя вместо одного рисунка — внешний ободок (sd-l-o), основной ободок (sd-l-i), бумага, иней (sd-l-i):
        при переходах ободки слегка поворачиваются и «дышат» в разные стороны, как кольца объектива, который наводит резкость (SDR.lens) */
     const base = `${SV("sd-l-o")}<defs>
@@ -80,16 +114,16 @@
       <filter id="sd-gm-gr2" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.2"/></filter><clipPath id="sd-gm-pc"><path d="${ellD(c, d, Rx, R)}"/></clipPath></defs>
       <path d="${ellD(c, d, O2x, O2y)}${ellD(c, d, Ox + 2, Oy + 2)}" fill="#FFFFFF" fill-opacity=".2" fill-rule="evenodd"/>
       <path d="${ellD(c, d, O2x, O2y)}" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1.2"/>
-      ${orbArt(c, d, Rx, R)}</svg>${SV("sd-l-i")}
+      ${orbArt(c, d, Rx, R)}</svg>${round ? `${SV("sd-l-o sd-l-m sd-l-r")}${texArt("m", c, d, R)}</svg>${SV("sd-l-o sd-l-x sd-l-r")}${texArt("x", c, d, R)}</svg>` : ""}${SV("sd-l-i")}
       <path d="${ellD(c, d, Ox, Oy)}" fill="url(#sd-gm-bd)" filter="url(#sd-gm-sh)"/>
       ${facets(c, d, Rx, R)}
       <path d="${ellD(c, d, Ox - .5, Oy - .5)}" fill="none" stroke="url(#sd-gm-hl)" stroke-width="2"/>
       <path d="${ellD(c, d, Rx + 1.5, R + 1.5)}" fill="none" stroke="#6F84A0" stroke-opacity=".75" stroke-width="1.4"/></svg>${SV("")}
       <path d="${ellD(c, d, Rx, R)}" fill="url(#sd-gm-pp)"/>
       <g clip-path="url(#sd-gm-pc)"><path d="${ellD(c, d, Rx + 3, R + 3)}" fill="none" stroke="#3E5677" stroke-opacity=".16" stroke-width="10" filter="url(#sd-gm-in)"/></g>
-      <rect width="${W_}" height="${H_}" filter="url(#sd-gm-fr)" mask="url(#sd-gm-fm)" opacity=".6"/></svg>${SV("sd-l-i")}
-      <g fill="none" stroke="#FFFFFF" stroke-width=".9" stroke-linecap="round" opacity=".85">${ice}</g></svg>`;
-    const bz = `${SV("sd-l-i")}<g fill="none">
+      <rect width="${W_}" height="${H_}" filter="url(#sd-gm-fr)" mask="url(#sd-gm-fm)" opacity=".6"/></svg>${SV("sd-l-i" + NR)}
+      <g fill="none" stroke="#FFFFFF" stroke-width=".9" stroke-linecap="round" opacity=".85">${ice}</g>${round ? texArt("n", c, d, R) : ""}</svg>`;
+    const bz = `${SV("sd-l-i" + NR)}<g fill="none">
       <path class="sd-gm-bz" d="${ellD(c, d, Rx + BAND * .25, R + BAND * .25)}" stroke="#5D7390" stroke-opacity=".42" stroke-width="5" stroke-dasharray="1.2 9.5"/>
       <path class="sd-gm-bz sd-gm-bz2" d="${ellD(c, d, Rx + BAND * .25, R + BAND * .25)}" stroke="#4E6585" stroke-opacity=".5" stroke-width="8" stroke-dasharray="1.6 105.3"/>
       <path class="sd-gm-bz" d="${ellD(c, d, Rx + BAND * .9, R + BAND * .9)}" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="2.4" stroke-dasharray="0 21" stroke-linecap="round"/>
@@ -107,10 +141,14 @@ html.sd-lens .sd-l-i{animation:sd-lens-i .95s cubic-bezier(.3,.62,.25,1)}
 html.sd-lens .sd-l-o{animation:sd-lens-o .95s cubic-bezier(.3,.62,.25,1)}
 html.sd-lens2 .sd-l-i{animation:sd-lens-i2 .95s cubic-bezier(.3,.62,.25,1)}
 html.sd-lens2 .sd-l-o{animation:sd-lens-o2 .95s cubic-bezier(.3,.62,.25,1)}
-@keyframes sd-lens-i{0%{transform:none}28%{transform:rotate(2.4deg) scale(1.008)}60%{transform:rotate(-.8deg) scale(.997)}82%{transform:rotate(.25deg) scale(1.001)}100%{transform:none}}
-@keyframes sd-lens-o{0%{transform:none}28%{transform:rotate(-3.2deg) scale(.995)}60%{transform:rotate(1.1deg) scale(1.003)}82%{transform:rotate(-.3deg)}100%{transform:none}}
-@keyframes sd-lens-i2{0%{transform:none}28%{transform:rotate(-2.4deg) scale(1.008)}60%{transform:rotate(.8deg) scale(.997)}82%{transform:rotate(-.25deg) scale(1.001)}100%{transform:none}}
-@keyframes sd-lens-o2{0%{transform:none}28%{transform:rotate(3.2deg) scale(.995)}60%{transform:rotate(-1.1deg) scale(1.003)}82%{transform:rotate(.3deg)}100%{transform:none}}
+@keyframes sd-lens-i{0%{transform:none}28%{transform:scale(1.008)}60%{transform:scale(.997)}82%{transform:scale(1.001)}100%{transform:none}}
+@keyframes sd-lens-o{0%{transform:none}28%{transform:scale(.995)}60%{transform:scale(1.003)}100%{transform:none}}
+@keyframes sd-lens-i2{0%{transform:none}28%{transform:scale(.993)}60%{transform:scale(1.004)}100%{transform:none}}
+@keyframes sd-lens-o2{0%{transform:none}28%{transform:scale(1.005)}60%{transform:scale(.998)}100%{transform:none}}
+.sd-l-n{rotate:var(--sdr-n,0deg)}.sd-l-m{rotate:var(--sdr-m,0deg)}.sd-l-x{rotate:var(--sdr-x,0deg)}
+.sd-l-r{transition:rotate 1.25s cubic-bezier(.2,1.25,.35,1)}
+html.sd-r-fast .sd-l-r{transition-duration:.7s}
+@media (prefers-reduced-motion:reduce){.sd-l-r{transition:none}}
 @media (prefers-reduced-motion:reduce){html.sd-lens .sd-l,html.sd-lens2 .sd-l{animation:none}}`;
     (document.head || document.documentElement).appendChild(st) })();
   let lensT = 0, lensD = 1;
@@ -118,5 +156,29 @@ html.sd-lens2 .sd-l-o{animation:sd-lens-o2 .95s cubic-bezier(.3,.62,.25,1)}
     const R_ = document.documentElement, k = (dir == null ? (lensD = -lensD) : dir) < 0 ? "sd-lens2" : "sd-lens";
     R_.classList.remove("sd-lens", "sd-lens2"); void R_.offsetWidth; R_.classList.add(k); clearTimeout(lensT); lensT = setTimeout(() => R_.classList.remove(k), 1000);
   }
-  window.SDR = { art, ellD, bandFor, orb, lens };
+  /* 15.12 (просьба преподавателя): ободки поворачиваются на переходы и на ответы — каждый по-своему (по часовой «+» / против «−»),
+     заметно, но не сильно, и остаются там, где остановились (угол помнится и между страницами — localStorage sd_rr).
+     Какие два (или все три) ободка двигаются и куда — зависит от события и от вида упражнения: [ободок урока n, средний m, внешний x], градусы. */
+  const TURN = {
+    ok:    { gap: [14, -8, 0], pick: [12, 0, -6], match: [0, 10, -7], scene: [-14, 9, 0], cards: [0, -10, 6], text: [10, 0, -5], list: [9, -6, 0], def: [12, -7, 0] },
+    bad:   { gap: [-5, 0, 4], pick: [0, -5, 4], match: [-5, 4, 0], scene: [5, 0, -4], cards: [4, -4, 0], text: [-4, 4, 0], list: [-4, 0, 3], def: [-5, 0, 4] },
+    next:  { gap: [24, -14, 0], pick: [22, 0, -12], match: [0, -16, 10], scene: [-22, 0, 12], cards: [20, 12, 0], text: [18, -10, 6], list: [16, 0, -9], def: [24, -14, 9] },
+    prev:  { def: [-20, 12, -7] },
+    page:  { gap: [7, 0, -4], pick: [0, 6, -4], match: [6, -4, 0], scene: [-6, 4, 0], cards: [0, -6, 4], list: [7, 0, -4], def: [7, 0, -4] },
+    pageb: { def: [-7, 0, 4] },
+    done:  { def: [36, -20, 12] }
+  };
+  const RR = (() => { try { const o = JSON.parse(localStorage.getItem("sd_rr") || "{}"); return { n: (+o.n || 0) % 360, m: (+o.m || 0) % 360, x: (+o.x || 0) % 360 } } catch (e) { return { n: 0, m: 0, x: 0 } } })();
+  const RMQ = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)");
+  function rrPaint() { const s = document.documentElement.style; s.setProperty("--sdr-n", RR.n.toFixed(1) + "deg"); s.setProperty("--sdr-m", RR.m.toFixed(1) + "deg"); s.setProperty("--sdr-x", RR.x.toFixed(1) + "deg") }
+  rrPaint();
+  let rrT = 0, rrAt = 0;
+  function turn(ev, kind) {
+    if (RMQ && RMQ.matches) return; const T = TURN[ev]; if (!T) return; const D = T[kind] || T.def; if (!D) return;
+    const now = Date.now(), fast = now - rrAt < 600; rrAt = now;          // частые события (быстрые ответы подряд) — короче и мягче, чтобы не «разматывало»
+    const k = fast ? .6 : 1; RR.n += D[0] * k; RR.m += D[1] * k; RR.x += D[2] * k;
+    document.documentElement.classList.toggle("sd-r-fast", fast); rrPaint();
+    clearTimeout(rrT); rrT = setTimeout(() => { try { localStorage.setItem("sd_rr", JSON.stringify({ n: +(RR.n % 360).toFixed(1), m: +(RR.m % 360).toFixed(1), x: +(RR.x % 360).toFixed(1) })) } catch (e) { } }, 400);
+  }
+  window.SDR = { art, ellD, bandFor, orb, lens, turn, rr: () => Object.assign({}, RR) };
 })();

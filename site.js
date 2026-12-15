@@ -247,7 +247,7 @@
     const q = (location.search.match(/[?&]tl=(de|en)\b/) || [])[1]; return q || pageTL("") };
   let tipsP = null;
   function tipsLay(g) { if (window.sdTips) return window.sdTips.lay(g); if (!g) return;
-    if (!tipsP) tipsP = new Promise(res => { const s = document.createElement("script"); s.src = BASE + "tips.js?v=1"; s.onload = s.onerror = res; document.body.appendChild(s) });
+    if (!tipsP) tipsP = new Promise(res => { const s = document.createElement("script"); s.src = BASE + "tips.js?v=2"; s.onload = s.onerror = res; document.body.appendChild(s) });
     tipsP.then(() => window.sdTips && window.sdTips.lay(window.sdOrbGeo || null)) }
   function sideLay() {
     const R_ = document.documentElement, dock = bar.querySelector(".sb-dock"); if (!dock) return;
@@ -623,7 +623,7 @@
           keep: "Залишити в кошику", kept: n => `✓ У Кошику: ${n}`, openB: "Відкрити →",
           sent: n => `✓ У тренажері: ${n}`, sentWait: "✓ Слова чекають у тренажері", login: "Увійди в тренажер під своїм ніком — слова підтягнуться самі.",
           go: "Вчити →", have: "вже в кошику", other: "англійські — у профілі з англійською", full: "Кошик повний (60)",
-          noTr: "перекладу поки немає", name: "ім'я чи назва", part: "складне слово:", sep: "дієслово з відокремлюваною частиною",
+          noTr: "перекладу поки немає", noKey: "цього слова немає в ключах уроку", name: "ім'я чи назва", part: "складне слово:", sep: "дієслово з відокремлюваною частиною",
           say: "Послухати", unmark: "Стерти позначку", rem: "Повторюємо", know: "Знаю — прибрати", forms: "📋 Усі форми", formsT: "Форми слова", close: "Закрити", guess: "слова немає в словнику — форми за правилами, можуть бути неточні",
           askT: n => `Слова з цієї сторінки: ${n}`, askPrev: n => `Слова з минулої сторінки: ${n}`, askQ: "Що з ними зробити?",
           keepL: "Залишити в Кошику", pdfL: "Зберегти на комп'ютер (PDF)", copyL: "Скопіювати", prnL: "Роздрукувати",
@@ -632,7 +632,7 @@
           keep: "Оставить в корзине", kept: n => `✓ В Корзинке: ${n}`, openB: "Открыть →",
           sent: n => `✓ В тренажёре: ${n}`, sentWait: "✓ Слова ждут в тренажёре", login: "Войди в тренажёр под своим ником — слова подтянутся сами.",
           go: "Учить →", have: "уже в корзинке", other: "английские — в профиле с английским", full: "Корзинка полна (60)",
-          noTr: "перевода пока нет", name: "имя или название", part: "сложное слово:", sep: "глагол с отделяемой частью",
+          noTr: "перевода пока нет", noKey: "этого слова нет в ключах урока", name: "имя или название", part: "сложное слово:", sep: "глагол с отделяемой частью",
           say: "Послушать", unmark: "Стереть пометку", forms: "📋 Все формы", formsT: "Формы слова", close: "Закрыть", guess: "слова нет в словаре — формы по правилам, могут быть неточны", rem: "Повторяем", know: "Знаю — убрать",
           askT: n => `Слова с этой страницы: ${n}`, askPrev: n => `Слова с прошлой страницы: ${n}`, askQ: "Что с ними сделать?",
           keepL: "Оставить в Корзинке", pdfL: "Сохранить на компьютер (PDF)", copyL: "Скопировать", prnL: "Распечатать",
@@ -832,7 +832,7 @@
     const t = BK[lang()], L = lang(), tr = r && r.tr ? r.tr[L] : "", lem = r && r.lem && r.lem.toLowerCase() !== it.w.toLowerCase() ? r.lem : "";
     tip.innerHTML = `<div class="stt-w" lang="${it.tl}"><b>${escH(it.w)}</b>${lem ? ` <span>→ ${escH(lem)}</span>` : ""}<button class="stt-say" type="button" title="${t.say}" aria-label="${t.say}">🔊</button></div>
       ${r && r.sep ? `<small class="stt-n">${escH(r.sep)} · ${t.sep}</small>` : ""}${r && r.part && lem ? `<small class="stt-n">${t.part} ${escH(r.lem)}</small>` : ""}
-      <div class="stt-tr">${tr ? escH(tr) : `<i>${r && r.name ? t.name : t.noTr}</i>`}</div>
+      <div class="stt-tr">${tr ? escH(tr) : `<i>${r && r.nokey ? t.noKey : r && r.name ? t.name : t.noTr}</i>`}</div>
       <div class="stt-g" hidden></div>
       <button class="stt-x" type="button" title="${t.unmark}" aria-label="${t.unmark}">✕</button>`;
     tip.hidden = false; tip.style.visibility = "hidden";
@@ -948,13 +948,16 @@
     let full = "";
     try { const el = h.node.parentElement && h.node.parentElement.closest("p,li,td,div,section,article") ; full = el ? (el.innerText || "").replace(/\s+/g, " ") : "" } catch (e) { }
     const ctx = (full.split(/(?<=[.!?…])\s+/).find(s => s.includes(h.w)) || ex || "").slice(0, 400);
-    const r = await trLook(h.w, it.tl, ctx).catch(() => null);
+    /* 15.12 (просьба преподавателя): слово из упражнения урока — перевод только из ключей урока (lkOwnTr); слова нет в ключах — без перевода
+       (в Корзинке его потом переведёт словарь сайта — это уже не подсказка к упражнению) */
+    const inLes = where().key === "lpart" && h.node.parentElement && h.node.parentElement.closest(".ex,.page");
+    const r = inLes ? (await lkOwnTr(h.w, it.tl, ctx).catch(() => null)) || { lem: "", tr: { ru: "", uk: "" }, nokey: 1 } : await trLook(h.w, it.tl, ctx).catch(() => null);
     tipShow(it, r, h.rg.getBoundingClientRect());
-    mkAdd(it, r);
+    mkAdd(it, r && !r.nokey ? r : null);
     const list = jget("sd_basket"), was = list.findIndex(o => same(o, it));
     if (was >= 0) { list[was].ask = 1; list[was].pg = curPage; list[was].pid = PGID; jset("sd_basket", list); bkDraw(); const c = bk.querySelector(`.sbk-chip[data-i="${was}"]`); if (c) { c.classList.remove("blink"); c.offsetWidth; c.classList.add("blink") } return }
     if (list.length >= BMAX) { bkSay(t.full); return }
-    Object.assign(it, r ? { tr: r.tr, lem: r.lem || "", v: 2 } : { tr: { ru: "", uk: "" }, v: 2 });
+    Object.assign(it, r && !r.nokey ? { tr: r.tr, lem: r.lem || "", v: 2 } : { tr: { ru: "", uk: "" }, v: r && r.nokey ? 1 : 2 });
     list.push(it); jset("sd_basket", list); bkDraw();
     fly(it.w, h.rect);
   }
@@ -1236,8 +1239,15 @@
       const L = m.lang === "ru" || m.lang === "uk" ? m.lang : lang(), rank = lvRank(m.level || m.stufe), slug = m.slug || location.pathname.split("/").slice(-2)[0];
       const tl = /^(en|be|gb)/i.test(m.id || slug) ? "en" : "de", pick = t => t == null ? "" : typeof t === "string" ? t : (t[L] || "");
       const clean = s => escH(String(s || "").replace(/<(?!\/?u>)[^>]*>/g, "")).replace(/&lt;(\/?)u&gt;/g, "<$1u>");
-      if (Array.isArray(m.words) && m.words.length)
-        return { rank, tl, slug, src: "lesson", list: m.words.map(x => ({ w: x.w, f: x.f || "", tr: pick(x.tr), ex: x.ex || "", ext: pick(x.ext) })).filter(x => x.w && x.tr) };
+      /* 15.12: слова из ключей урока — meta.words (Словарь коллажа и второго яруса, перевод на языке урока) + meta.words2 (uk и ru, «На сайт») */
+      const w2 = Array.isArray(m.words2) ? m.words2 : [], w2f = w => w2.find(o => lkKey(o.w) === lkKey(w)), L0 = m.lang === "ru" || m.lang === "uk" ? m.lang : "";
+      const trs = (w, t) => { const o = w2f(w), T = { ru: "", uk: "" }; if (o) { T.ru = o.ru || ""; T.uk = o.uk || "" } if (t) { if (L0) T[L0] = T[L0] || t; else { T.ru = T.ru || t; T.uk = T.uk || t } } return T };
+      if (Array.isArray(m.words) && m.words.length) {
+        const list = m.words.map(x => { const T = trs(x.w, pick(x.tr)); return { w: x.w, f: x.f || "", tr: T[lang()] || pick(x.tr), trs: T, ex: x.ex || "", ext: pick(x.ext) } }).filter(x => x.w && x.tr);
+        w2.forEach(o => { if (o.w && !list.some(x => lkKey(x.w) === lkKey(o.w))) { const T = trs(o.w, ""); if (T[lang()]) list.push({ w: o.w, f: "", tr: T[lang()], trs: T, ex: "", ext: "" }) } });
+        return { rank, tl, slug, src: "lesson", list };
+      }
+      if (w2.length) return { rank, tl, slug, src: "lesson", list: w2.map(o => { const T = trs(o.w, ""); return { w: o.w, f: "", tr: T[lang()], trs: T, ex: "", ext: "" } }).filter(x => x.w && x.tr) };
       const none = { rank, tl, slug, src: "", list: [] };                       // урок не из курса: слова — с экрана, подача — по уровню урока
       const id = String(m.id || slug).match(/^(de|en)(\d+)/i); if (!id) return none;
       const dir = BASE + (id[1].toLowerCase() === "en" ? "words/data_en/" : "words/data/") + "topics/", file = n => `${dir}T${String(n).padStart(3, "0")}.json`;
@@ -1940,7 +1950,7 @@
   }
   /* 12.12: ключи урока для 🎤 «Ответить голосом» (play.js, HANDOFF §72) — правило то же, что у «🔑 Ключ»: ответ и пояснение — после сданной домашки
      (или преподавателю), до неё — только ✓ / ✗ */
-  window.siteLX = { ex: n => LX && LX.C && LX.C.ex ? LX.C.ex[n] || null : null, tl: () => (LX && LX.C && LX.C.tl) || "de", ready: () => !!LX,
+  window.siteLX = { ex: n => LX && LX.C && LX.C.ex ? LX.C.ex[n] || null : null, tl: () => (LX && LX.C && LX.C.tl) || "de", ready: () => !!LX, kg: () => (LX && LX.C && LX.C.kg) || [],
     unlocked: () => lxUnlocked(), teacher: () => mkIsT().catch(() => false), cmp: (v, a) => lxCmp(v, a), norm: s => lxN(s) };
   /* ---- ✅ Выбор [A / B] (12.12, просьба преподавателя): верный вариант — предложение зелёное, второй вариант пропадает;
      неверный — предложение красное, оба варианта остаются, пока ученик не нажмёт верный. Цвет считается из того, что нажато (класс .on слоя interact.py),
@@ -2221,7 +2231,7 @@
     root.oninput = ev => { if (!ev.target.classList.contains("arx-find")) return; AR.q = ev.target.value; arGrid() };
     const go = () => { arShow(); addEventListener("resize", () => { clearTimeout(arShow._t); arShow._t = setTimeout(arShow, 120) }) };
     hold("ring"); const go1 = () => { try { go() } finally { rel("ring") } };      // 14.12: страницу показываем, когда круг собран
-    if (window.SDR) go1(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=4"; r.onload = r.onerror = go1; document.body.appendChild(r) }
+    if (window.SDR) go1(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=5"; r.onload = r.onerror = go1; document.body.appendChild(r) }
   }
   function arLessons() { return AR.I.L.filter(l => l.tl === AR.tl && (!AR.lv || arLv(l) === AR.lv)) }
   /* ---- 📌 Таблицы правил (12.12, просьба преподавателя): памятки-таблицы «📌 Правило урока» всех навыков (div.rule, table.rt) — по теме грамматики.
@@ -2503,7 +2513,7 @@
     RU.base = B; ruRimPaint();
     if (RU.find && sp.search) { const f = el.querySelector(".arr-find"); if (f && document.activeElement !== f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length) }
       f.oninput = () => { sp.search.set(f.value); RU.pg = 0; clearTimeout(RU.ft); RU.ft = setTimeout(() => ruDraw(0), 160) } }
-    if (dir) { RU.rot += dir * 9; art.children[1].style.setProperty("--bzo", RU.rot * 4 + "px"); if (window.SDR && window.SDR.lens) window.SDR.lens(dir); const gl = art.querySelector(".sd-gm-gl"); if (gl) { gl.classList.remove("go"); void gl.getBoundingClientRect(); gl.classList.add("go") } }
+    if (dir) { if (window.SDR && window.SDR.turn) window.SDR.turn(dir > 0 ? "page" : "pageb", "list"); else { RU.rot += dir * 9; art.children[1].style.setProperty("--bzo", RU.rot * 4 + "px") } if (window.SDR && window.SDR.lens) window.SDR.lens(dir); const gl = art.querySelector(".sd-gm-gl"); if (gl) { gl.classList.remove("go"); void gl.getBoundingClientRect(); gl.classList.add("go") } }
     orbLay({ cx: g.cx, cy: g.cy, R: g.R, band: g.band });
     if (IN_MEET) { const was = window.sdRing; window.sdRing = { on: true, ru: 1, cx: g.cx, cy: g.cy, R: g.R, Rx: g.Rx, Ro: g.R + g.band, vin: true, vk: 1 };
       if (!was || !was.on || was.R !== g.R || was.cx !== g.cx) try { document.dispatchEvent(new CustomEvent("gm:ring", { detail: window.sdRing })) } catch (e) { } }
@@ -2721,7 +2731,7 @@
       new MutationObserver(ms => { if (ms.every(x => x.type === "attributes" && x.attributeName === "class" && /ru-mv|ru-lens-el|ru-lp-/.test(x.target.className || ""))) return; clearTimeout(go._m); go._m = setTimeout(() => { if (RU.el) ruDraw(0) }, 120) })
         .observe(m, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["class", "hidden"] }) };
     hold("ring"); const go1 = () => { try { go() } finally { rel("ring") } };      // 14.12: страницу показываем, когда круг собран
-    if (window.SDR) go1(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=4"; r.onload = r.onerror = go1; document.body.appendChild(r) }
+    if (window.SDR) go1(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=5"; r.onload = r.onerror = go1; document.body.appendChild(r) }
   }
   function lrInit() {
     const k = where().key;
@@ -2733,7 +2743,7 @@
     const go = () => { try { show() } catch (e) { } addEventListener("resize", () => { clearTimeout(go._t); go._t = setTimeout(show, 120) }); addEventListener("hashchange", () => { RU.pg = 0; RU.find = false; show() });
       ["mylessons", "lessons"].forEach(id => { const el = document.getElementById(id); if (el) new MutationObserver(() => { clearTimeout(go._m); go._m = setTimeout(() => { if (RU.el) ruDraw(0) }, 120) }).observe(el, { childList: true, subtree: true }) }) };
     hold("ring"); const go1 = () => { try { go() } finally { rel("ring") } };      // 14.12: страницу показываем, когда круг собран
-    if (window.SDR) go1(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=4"; r.onload = r.onerror = go1; document.body.appendChild(r) }
+    if (window.SDR) go1(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=5"; r.onload = r.onerror = go1; document.body.appendChild(r) }
   }
   /* ===== 🧠 Тренажёр в круге (13.12, итерация B). Одностраничное приложение words/: на каждом экране — круг.
      Карта тем и «Экзамены» — карточками; остальные экраны (главная тренажёра, тема, эпизод: знакомство / выбор / «скажи» / «напиши», профиль, Чтиво…) —
@@ -2816,7 +2826,7 @@
       reShow._f = requestAnimationFrame(() => { try { show() } catch (e) { } R_.classList.remove("sd-rehold"); if (obs) obs.takeRecords() }) };
     const go = () => { watch(); try { show() } catch (e) { } addEventListener("hashchange", () => { RU.pg = 0; RU.find = false; setTimeout(show, 60) }); addEventListener("resize", () => { clearTimeout(go._t); go._t = setTimeout(show, 120) }) };
     hold("ring"); const go1 = () => { try { go() } finally { rel("ring") } };      // 14.12: страницу показываем, когда круг собран
-    if (window.SDR) go1(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=4"; r.onload = r.onerror = go1; document.body.appendChild(r) }
+    if (window.SDR) go1(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=5"; r.onload = r.onerror = go1; document.body.appendChild(r) }
   }
   /* линза: экран приложения вписан в круг — ширину подбираем так, чтобы при наибольшем масштабе углы были внутри круга */
   function lensOff() { const R_ = document.documentElement; document.querySelectorAll(".ru-lp-off,.ru-lp-hid").forEach(x => x.classList.remove("ru-lp-off", "ru-lp-hid")); if (!R_.classList.contains("ru-lens")) return; R_.classList.remove("ru-lens"); document.querySelectorAll(".ru-lens-el").forEach(a => { a.classList.remove("ru-lens-el"); ["left", "top", "width", "zoom"].forEach(k => a.style.removeProperty(k)) }) }
@@ -3383,16 +3393,34 @@
     document.querySelectorAll(".page>.ex").forEach(ex => { const n = ((ex.querySelector("h2 .num") || {}).textContent || "").trim();
       if (/^1\.[12]$/.test(n) || ex.querySelector(".match,.cb") || ex.classList.contains("lx-ghost")) return; io.observe(ex) });
   }
+  /* 15.12 (просьба преподавателя): перевод слов в подсказках к упражнению — только из ключей урока (meta.words / meta.words2);
+     словарь сайта переводом не служит — он лишь подсказывает начальную форму слова из текста (fährt → fahren), чтобы найти его в ключах */
+  const lkForms = x => { const F = new Set([lkKey(x.w)]); String(x.f || "").split(/[,;]/).forEach(f => { const k = lkKey(f.replace(/^\s*(ist|hat|sind|haben|has|have|was|were)\s+/i, "")); if (k) F.add(k) }); F.delete(""); return F };
+  function lkHit(t, x, sent) {
+    t = String(t || "").toLowerCase(); const S = String(sent || "").toLowerCase();
+    for (const f of lkForms(x)) { const p = f.split(" ").filter(q => q.length > 1);
+      if (p.length > 1) { if (p.includes(t) && p.every(q => q.length < 4 || S.includes(q.slice(0, Math.max(3, q.length - 2))))) return true; continue }
+      if (t === f) return true; const st = f.replace(/(en|n|e|s)$/, ""); if (st.length >= 4 && t.startsWith(st) && t.length - st.length <= 3) return true }
+    return false;
+  }
+  async function lkOwnTr(w, tl, sent) {
+    const I = await lkInfo().catch(() => null); if (!I || I.src !== "lesson" || !I.list.length) return null;
+    let x = I.list.find(y => lkHit(w, y, sent));
+    if (!x) { const r = await trLook(w, tl, sent).catch(() => null), lem = r && r.lem && !/[+/]/.test(r.lem) ? lkKey(r.lem) : ""; if (lem) x = I.list.find(y => lkForms(y).has(lem)) }
+    return x ? { lem: lkShow(x.w), tr: x.trs || { ru: x.tr, uk: x.tr } } : null;
+  }
+  window.siteLkTr = (w, tl, sent) => lkOwnTr(w, tl || pageTL(w), sent); window.siteLkStick = ex => lkStick(ex);      // проверка: перевод слова / стикеры упражнения
   async function lkStick(ex) {
     if (ex.querySelector(".lk-stks")) return;
-    const I = await lkInfo(), cands = await exCands(ex, I.tl); if (!cands.length) return;
+    const I = await lkInfo(); if (!I || I.src !== "lesson" || !I.list.length) return;           // 15.12: нет слов в ключах урока — нет стикеров
+    const cands = await exCands(ex, I.tl);
     const txt = ex.innerText, opts = new Set(((txt.match(/\[[^\]]*\]/g) || []).join(" ").match(/[A-Za-zÄÖÜäöüß]{2,}/g) || []).map(w => w.toLowerCase()));
     const pick = [], have = new Set(), add = (w, tr) => { const k = lkKey(w); if (!tr || have.has(k) || pick.length >= 4) return; have.add(k); pick.push({ w: lkShow(w).trim(), tr: firstM2(tr) }) };
     const free = cands.filter(o => !opts.has(o.w.toLowerCase()) && !opts.has(o.k)), ks = new Set(free.map(o => o.k)), ws = new Set(free.map(o => o.w.toLowerCase()));
-    for (const x of I.list) { const k = lkKey(x.w); if (ks.has(k) || ws.has(k)) add(x.w, x.tr) }
-    const hi = Math.max(1, Math.round(I.rank)) + 1, lo = Math.max(1, Math.round(I.rank) - 1);
-    for (const o of free) { if (pick.length >= 4) break; if (!o.tr[lang()] || have.has(o.k)) continue;
-      const e = await wkGet(I.tl, o.k), v = e && LVN[e.v]; if (v && v >= lo && v <= hi) add(o.lem, o.tr[lang()]) }
+    const raw = [], tw = document.createTreeWalker(ex, NodeFilter.SHOW_TEXT, { acceptNode: t => t.parentElement && t.parentElement.closest(EXSKIP + ",.lk-stks") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    let tn; while ((tn = tw.nextNode())) (tn.data.match(/[A-Za-zÄÖÜäöüß][a-zäöüß]{2,}/g) || []).forEach(w => { if (!opts.has(w.toLowerCase())) raw.push(w) });
+    const body = raw.join(" ");
+    for (const x of I.list) { if (pick.length >= 4) break; const k = lkKey(x.w); if (ks.has(k) || ws.has(k) || raw.some(t => lkHit(t, x, body))) add(x.w, (x.trs && x.trs[lang()]) || x.tr) }
     if (!pick.length) return;
     const html = `<div class="lk-stks">${pick.map((x, i) => `<button type="button" class="lk-stk" style="--rt:${[-2.2, 1.6, -1, 2.4][i]}deg" title="🔊"><b lang="${I.tl}">${escH(x.w)}</b><span>${escH(x.tr)}</span></button>`).join("")}</div>`;
     let side = ex.querySelector(":scope>.side");
@@ -3627,7 +3655,7 @@
   function gmLoad() { if (window.__gmLoaded) return; window.__gmLoaded = 1;
     /* 14.12: страницу показываем, когда play.js разложил урок по карточкам и (на большом экране) собрал круг — событие gm:ring; не дольше 0,9 с после play.js */
     hold("gm"); let ringed = false; document.addEventListener("gm:ring", () => { ringed = true; rel("gm") }, { once: true });
-    ["ring.js?v=4", "play.js?v=29"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
+    ["ring.js?v=5", "play.js?v=30"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
       if (i) s.onload = s.onerror = () => { const t0 = Date.now(), R_ = document.documentElement;
         const chk = () => { if (ringed) return; const g = window.__gm;
           if (g && !g.started && Date.now() - t0 < 1500) return requestAnimationFrame(chk);      // play.js ждёт слой упражнений (ia:ready) или load

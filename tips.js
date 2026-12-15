@@ -27,6 +27,11 @@ html:not(.sd-orb) .sd-tp,html:not(.sd-orb) .sd-tp-pop{display:none!important}
 .sd-tp-b:hover,.sd-tp-b:focus-visible{transform:translate(-50%,-50%) scale(1.18);box-shadow:0 1px 0 #fff inset,0 0 0 3px rgba(150,180,215,.38),0 5px 12px -4px rgba(20,35,60,.5);outline:none;z-index:2}
 .sd-tp-b.on{background:radial-gradient(circle at 50% 32%,#5577A3,#2F4766);color:#fff;border-color:#2C4566}
 .sd-tp-b.in{animation:sdTpIn .4s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:var(--d,0s)}
+.sd-tp-b.k1{background:radial-gradient(circle at 50% 32%,#FFFFFF,#FFF1D2);border-color:rgba(214,160,60,.75);box-shadow:0 1px 0 #fff inset,0 0 0 2px rgba(255,205,110,.45),0 0 12px 1px rgba(255,190,80,.38)}
+.sd-tp-b.k2{background:radial-gradient(circle at 50% 32%,#FFF8E6,#FFCF6E);border-color:#C98A1E;color:#5A3A00;box-shadow:0 1px 0 #fff inset,0 0 0 3px rgba(255,180,50,.55),0 0 18px 4px rgba(255,170,40,.55);animation:sdTpHot 1.1s ease-in-out 3}
+.sd-tp-b.k2.on{color:#fff}
+@keyframes sdTpHot{50%{transform:translate(-50%,-50%) scale(1.22);box-shadow:0 1px 0 #fff inset,0 0 0 6px rgba(255,180,50,.35),0 0 26px 8px rgba(255,170,40,.6)}}
+.sd-tp-pop td.hl{background:#FFF1CC!important;box-shadow:inset 0 0 0 1.5px #E3A33A;border-radius:6px}
 @keyframes sdTpIn{from{opacity:0;transform:translate(-50%,-50%) scale(.5)}}
 .sd-tp-tip{position:fixed;z-index:965;pointer-events:none;transform:translate(-50%,-140%);padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.97);border:1px solid #D5DEE9;
  color:#22344C;font:600 12.5px/1.2 "Onest",system-ui,sans-serif;white-space:nowrap;box-shadow:0 6px 16px -8px rgba(20,40,70,.5)}
@@ -50,7 +55,7 @@ html:not(.sd-orb) .sd-tp,html:not(.sd-orb) .sd-tp-pop{display:none!important}
 .sd-tp-pop .sd-tp-more{display:inline-block;margin-top:9px;font-size:12.5px;font-weight:600;color:#2C5B95;text-decoration:none}
 .sd-tp-pop .sd-tp-more:hover{text-decoration:underline}
 @media print{.sd-tp,.sd-tp-pop,.sd-tp-tip{display:none!important}}
-@media (prefers-reduced-motion:reduce){.sd-tp-b.in,.sd-tp-pop.in{animation:none}}`;
+@media (prefers-reduced-motion:reduce){.sd-tp-b.in,.sd-tp-pop.in,.sd-tp-b.k2{animation:none}}`;
   (document.head || document.documentElement).appendChild(st);
 
   const box = document.createElement("div"); box.className = "sd-tp"; box.setAttribute("role", "toolbar");
@@ -68,10 +73,17 @@ html:not(.sd-orb) .sd-tp,html:not(.sd-orb) .sd-tp-pop{display:none!important}
       L.forEach((x, i) => { const deg = mid + (i - (n - 1) / 2) * step, a = (sd === "l" ? -deg : deg) / D, X = g.cx + Math.sin(a) * r, Y = g.cy - Math.cos(a) * r;
         const b = x.btn; b.style.left = Math.round(X) + "px"; b.style.top = Math.round(Y) + "px"; b.hidden = !(yOk(Y) && X > 14 && X < W - 14); b.dataset.sd = sd }) });
   }
+  /* 15.12: Sprich-Kern подсвечивает таблицы — k1 «пригодится в этом упражнении» (слегка), k2 «подскажет при этой ошибке» (зажигается);
+     words — слова ответа: в открытой табличке их клетки отмечены. kernhint.js → window.sdTips.hint(level, ids, words) */
+  const HINT = { 1: new Set(), 2: new Set(), w: [] };
+  function hintPaint() { items.forEach(x => { x.btn.classList.toggle("k1", HINT[1].has(x.id) && !HINT[2].has(x.id)); const h = HINT[2].has(x.id), was = x.btn.classList.contains("k2");
+    if (h && !was && !RM) { x.btn.classList.remove("k2"); void x.btn.offsetWidth } x.btn.classList.toggle("k2", h) }) }
+  function hint(level, ids, words) { const L = level === 2 || level === "hot" ? 2 : 1; HINT[L] = new Set(ids || []); if (L === 2) HINT.w = (words || []).map(w => String(w).toLowerCase()).filter(Boolean); hintPaint() }
   function build(list) {
     box.innerHTML = ""; items = list.map((x, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "sd-tp-b" + (RM ? "" : " in"); b.textContent = x.ic;
       const nm = lang() === "ru" ? x.ru : x.uk; b.setAttribute("aria-label", nm + " · " + x.lv); b.style.setProperty("--lv", LV[x.lv] || "#7A93B5"); b.style.setProperty("--d", (i * .012).toFixed(3) + "s");
       b.dataset.id = x.id; box.appendChild(b); return Object.assign({}, x, { btn: b }) });
+    hintPaint();
   }
   async function lay(g) {
     G = g || null; if (!g || !window.SDR || !window.SDR.orb) { popClose(); box.hidden = true; return }
@@ -99,6 +111,8 @@ html:not(.sd-orb) .sd-tp,html:not(.sd-orb) .sd-tp-pop{display:none!important}
       <h4><span class="sd-tp-lv" style="background:${LV[x.lv] || "#7A93B5"}">${esc(x.lv)}</span>${esc(L === "ru" ? x.ru : x.uk)}</h4><p class="sd-tp-sub" lang="${tl()}">${esc(x.t)}</p>
       <table lang="${tl()}">${head}<tbody>${body}</tbody></table>` +
       (x.g ? `<a class="sd-tp-more" href="${esc(BASE + "words/#/gram/" + x.g)}" target="_blank" rel="noopener">💡 ${esc(T.more)} →</a>` : "");
+    if (HINT[2].has(x.id) && HINT.w.length) { const W = new Set(HINT.w), tok = t => String(t || "").toLowerCase().split(/[^a-zäöüß'’-]+/).filter(Boolean);
+      pop.querySelectorAll("tbody td").forEach(td => { if (tok(td.textContent).some(w => W.has(w))) td.classList.add("hl") }) }
     document.body.appendChild(pop); pop.querySelector(".sd-tp-x").addEventListener("click", popClose); popPlace();
   }
   /* табличка — вне круга: к краю экрана со стороны значка; бумагу круга (радиус R) не задевает, пока места хватает */
@@ -122,6 +136,6 @@ html:not(.sd-orb) .sd-tp,html:not(.sd-orb) .sd-tp-pop{display:none!important}
   document.addEventListener("keydown", e => { if (e.key === "Escape" && pop) popClose() });
   addEventListener("resize", () => { if (pop) popPlace() });
 
-  window.sdTips = { lay, close: popClose };
+  window.sdTips = { lay, close: popClose, hint, list: () => items.map(x => ({ id: x.id, g: x.g, lv: x.lv, hidden: x.btn.hidden })), data: t => data(t || tl()) };
   if (window.sdOrbGeo) lay(window.sdOrbGeo);
 })();
