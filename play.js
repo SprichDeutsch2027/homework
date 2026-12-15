@@ -87,6 +87,10 @@
   const nav = page.querySelector(".lnav"), navNext = nav && nav.querySelector("a.next"), navHome = nav && nav.querySelector("a:not(.next)");
   const memoG = G.find(g => g.kind === "memo");
   const PBASE = ((document.currentScript && document.currentScript.src) || "").replace(/play\.js(\?.*)?$/, "") || "/homework/";
+  /* 15.12 (рассинхрон во время урока): номер версии play.js — уходит собеседнику в состоянии «gm» (pv). Выложили новую версию посреди урока —
+     у двоих разный код синхронизации, и один «бросает» другого между пунктами. Кто старее — перезагружает страницу урока сам (см. pvSeen). */
+  const PV = +((((document.currentScript && document.currentScript.src) || "").match(/[?&]v=(\d+)/) || [])[1] || 0);
+  if (/[?&]sdr=\d+/.test(location.search)) try { const u = new URL(location.href); u.searchParams.delete("sdr"); history.replaceState(history.state, "", u.pathname + u.search + u.hash) } catch (e) { }
   let ROLE = "s", QUIET = 0;
   let cur = Math.min(Math.max(0, +S.cur || 0), N - 1), busy = false;
 
@@ -1653,7 +1657,7 @@
   let gmT = 0;
   function gmPush(force) {
     if (!GAME_OK || (!force && Date.now() < QUIET)) return;
-    clearTimeout(gmT); gmT = setTimeout(() => { try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { st: { on: ON, cur, ck: (G[cur] && G[cur].ck) || 0, cp: (G[cur] && G[cur].pi) || 0, au: unitAt(G[cur]), rg: RG.on ? 1 : 0, an: anchorNow(), pl: plOf(G[cur]), nu: G[cur] && G[cur].ckK ? G[cur].ckK.U.length : 0, mr: G[cur] && G[cur].mir ? 1 : 0, fx: G[cur] && G[cur].ckK && !G[cur].mir && RG.on && fxCan(G[cur], G[cur].ckK) ? (G[cur].fx ? 1 : 0) : -1, done: S.done, said: S.said, flip: S.flip || [], dk: S.dk || {}, t: Date.now() } } })) } catch (e) { } }, force ? 0 : 80);
+    clearTimeout(gmT); gmT = setTimeout(() => { try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { st: { pv: PV, on: ON, cur, ck: (G[cur] && G[cur].ck) || 0, cp: (G[cur] && G[cur].pi) || 0, au: unitAt(G[cur]), rg: RG.on ? 1 : 0, an: anchorNow(), pl: plOf(G[cur]), nu: G[cur] && G[cur].ckK ? G[cur].ckK.U.length : 0, mr: G[cur] && G[cur].mir ? 1 : 0, fx: G[cur] && G[cur].ckK && !G[cur].mir && RG.on && fxCan(G[cur], G[cur].ckK) ? (G[cur].fx ? 1 : 0) : -1, done: S.done, said: S.said, flip: S.flip || [], dk: S.dk || {}, t: Date.now() } } })) } catch (e) { } }, force ? 0 : 80);
   }
   /* 14.12: «где я в упражнении» для экрана БЕЗ круга (телефон, маленькое окно): номер пропуска (fg) и пункта p/li/tr (fp) — одинаковы на обоих экранах.
      Раньше такой экран слал только ck: 0 — у собеседника в круге страница возвращалась к первому пункту, а куда ученик ушёл, не было видно. */
@@ -1734,8 +1738,22 @@
       else if (RG.on && st.rg === 0 && !st.mr && Number.isInteger(st.cur) && st.cur === cur && plOf(g)) gmPush(true);      // 15.12: у собеседника нет круга и ещё нет моего деления — прислать      // у меня мельче — сообщить своё (force: «тишина» после приёма глушила ответ)
       upd(); if (MENU) { menuClose() } } }
   }
+  /* версия собеседника: у него новее — перезагрузить свою страницу урока (один раз на версию; если пишут в поле — после выхода из поля);
+     у ученика код ещё без номера версии (сам перезагрузиться не умеет), а я преподаватель в видеоуроке — попросить meet.js открыть ему ту же страницу заново (раз в 10 минут) */
+  function pvSeen(raw) {
+    if (!PV || !IN_MEET) return; const pv = +raw || 0;
+    if (pv > PV) { let was = ""; try { was = sessionStorage.getItem("sd_pv_rl") || "" } catch (e) { } if (was === String(pv)) return;
+      try { sessionStorage.setItem("sd_pv_rl", String(pv)) } catch (e) { }
+      const go = () => { try { location.reload() } catch (e) { } }, a = document.activeElement;
+      if (a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) a.addEventListener("blur", () => setTimeout(go, 300), { once: true }); else setTimeout(go, 400); return }
+    if (raw == null && ROLE === "t") {      // старый код без номера версии (новый, если старее, перезагрузится сам)
+      let was = 0; try { was = +sessionStorage.getItem("sd_pv_peer") || 0 } catch (e) { } if (Date.now() - was < 600000) return;
+      try { sessionStorage.setItem("sd_pv_peer", String(Date.now())) } catch (e) { }
+      try { window.parent.sdMeetReloadPeer && window.parent.sdMeetReloadPeer() } catch (e) { } }
+  }
   document.addEventListener("gm:recv", e => {
     const m = e.detail || {}; if (m.role) ROLE = m.role;
+    if (m.st) pvSeen(m.st.pv);
     if (m.q) { if (ROLE !== "t") gmPush(true); return }
     if (m.st) applySt(m.st);
     if (m.va) vShowRemote(m.va);

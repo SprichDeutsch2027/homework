@@ -233,6 +233,10 @@
   }
   window.sdMeetPos = { get: () => posGet(), set: (p, sm) => posSet(p, sm) };   // для проверки
   const leadNow = () => { const p = framePath(); if (p && S.live) send({ t: "go", u: p, pos: posGet(), lead: 1 }) };
+  /* 15.12: у ученика старая версия урока (выложили новую во время звонка) — открыть ему ту же страницу заново (play.js pvSeen); метка sdr — чтобы его старый meet.js
+     счёл страницу другой и перезагрузил рамку; новая страница метку сразу убирает */
+  window.sdMeetReloadPeer = () => { if (S.role !== "t" || !S.live) return; const x = okPath(framePath()); if (!x) return;
+    x.searchParams.set("sdr", String(Date.now())); send({ t: "go", u: x.pathname + x.search + x.hash, pos: posGet(), lead: 1 }) };
 
   /* ---------- выделение текста во время звонка — мелком у обоих (04.12) ----------
      Выделил текст в рамке → вместо окна «Структура» (sx.js) это место закрашивается мелком (у преподавателя — оранжевым, у ученика — зелёным)
