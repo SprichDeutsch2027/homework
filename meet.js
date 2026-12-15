@@ -1111,9 +1111,12 @@
       <label class="mt-dvc"><input type="checkbox" data-d="split"${LS("sd_meet_split") === "1" ? " checked" : ""}> ${esc(t("split"))}</label>
       ${PHONE() ? "" : `<label class="mt-dvc"><input type="checkbox" data-d="side"${LS("sd_meet_side") === "1" ? " checked" : ""}> ${esc(t("side"))}</label>`}
       <label class="mt-dvc"><input type="checkbox" data-d="short"${LS("sd_meet_short") === "1" ? " checked" : ""}> ${esc(t("short"))}</label>
-      ${S.role === "t" ? `<b class="mt-dvv">${esc(t("pronT"))}</b><label class="mt-dvc"><input type="checkbox" data-d="pron"${S.pron ? " checked" : ""}> ${esc(t("pron"))}</label><small class="mt-lvh">${esc(t("pronHow"))}</small>` : ""}`;
+      ${S.role === "t" ? `<b class="mt-dvv">${esc(t("pronT"))}</b><label class="mt-dvc"><input type="checkbox" data-d="pron"${S.pron ? " checked" : ""}> ${esc(t("pron"))}</label><small class="mt-lvh">${esc(t("pronHow"))}</small>` : ""}
+      ${S.role === "t" && window.sdHear ? window.sdHear.panel() : ""}`;
+    if (S.role === "t" && window.sdHear) window.sdHear.status();
     m.onchange = e => { const x = e.target, k = x.dataset.d;
       if (k === "mic") swapMic(x.value); else if (k === "cam") swapCam(x.value);
+      else if (k === "hear") { if (window.sdHear) window.sdHear.set(x.checked) }       // 15.12: 🧠 Sprich-Kern слушает ученика (hear.js)
       else if (k === "pron") { LS("sd_meet_pron", x.checked ? "1" : "0"); pronApply(x.checked); send({ t: "pron", on: x.checked }) }
       else if (k === "spk") { LS("sd_meet_spk", x.value); document.querySelectorAll(".mt-rem video").forEach(rv => { if (rv.setSinkId && !rv.muted) rv.setSinkId(x.value).catch(() => { }) }) }
       else if (k === "split" || k === "short" || k === "side") { LS("sd_meet_" + k, x.checked ? "1" : "0"); if (k !== "side") $(".mt-dock").classList.toggle(k, x.checked);
@@ -1736,5 +1739,6 @@
     const two = S.role === "t" ? S.B && S.B.live && S.B.call && S.B.call.remoteStream : S.mate && S.mate.remoteStream; if (two) twoShow(two) } });
 
   window.sdMeet = S;                                                 // для проверки
+  window.sdMeetRoom = () => { const r = roomOf(S.code) || {}; return { code: S.code || "", lb: r.lb || "", who: r.who || "" } };     // 15.12: hear.js — чей это урок
   route();
 })();

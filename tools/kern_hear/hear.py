@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+"""Sprich-Kern · Слух — распознавание речи ученика на Mac преподавателя (15.12.2026, по просьбе преподавателя).
+
+Только этот компьютер: слушает 127.0.0.1:9010. Звук сюда шлёт страница видеоурока преподавателя (hear.js в Sprich Meet):
+фразы ученика (по паузам), 16 кГц моно, 16 бит. Распознаёт Whisper large-v3-turbo на Apple Silicon (mlx-whisper; без интернета,
+бесплатно, звук никуда не уходит). Пишет дневник: data/ГГГГ-ММ-ДД/<ученик>.jsonl (текст, слова с уверенностью и временем,
+паузы, «äh», что было на экране — упражнение, пункт, ключ) и клипы фраз (clips/…m4a) — для спорных моментов и будущего обучения «слуха».
+
+  GET  /health                 → {v, engine, model, ready, today}
+  POST /hear?…                 → распознать фразу (тело — PCM s16le 16 кГц; заголовок X-Kern — base64(JSON) контекста)
+  POST /verdict                → {id, v, …} — как Sprich-Kern на странице оценил фразу (верно / не по ключу / свободная речь)
+  GET  /kern                   → страница «Спорные моменты»: прослушать и вписать, что ученик сказал на самом деле
+  GET  /clip/<id>              → звук фразы;   GET /items?d=ГГГГ-ММ-ДД  → фразы дня;   POST /fix {id, actual|ok}
+  GET  /model                  → model/hear_model.json — что Sprich-Kern выучил (поправки «слуха», профили учеников)
+
+Письмо с вечерним отчётом: файл reports/<день>/mail.json (пишет вечерний разбор) — этот сервер отправляет его через Code.gs (type kernmail, v25).
+"""
+import base64, datetime, http.server, io, json, os, queue, re, shutil, socketserver, subprocess, sys, threading, time, traceback, urllib.parse, urllib.request, uuid, wave
+
+V = 1
+BASE = os.path.dirname(os.path.abspath(__file__))
+DATA, CLIPS, REP, MODEL = (os.path.join(BASE, d) for d in ("data", "clips", "reports", "model"))
+for d in (DATA, CLIPS, REP, MODEL): os.makedirs(d, exist_ok=True)
+CFG = {"port": 9010, "model": "mlx-community/whisper-large-v3-turbo", "origins": ["https://sprichdeutsch2027.github.io"], "keep_days": 60, "queue_max": 8}
+try: CFG.update(json.load(open(os.path.join(BASE, "kern.json"))))
+except Exception: pass
+SIG = {}
+try: SIG = json.load(open(os.path.join(os.path.dirname(BASE), "config.json")))      # Sprich Signal: адрес Code.gs, токен, ключ
+except Exception: pass
+TZ = datetime.timezone(datetime.timedelta(hours=2))
+def now(): return datetime.datetime.now(datetime.timezone.utc).astimezone()
+def today(): return now().strftime("%Y-%m-%d")
+def log(*a):
+    print(now().strftime("%Y-%m-%d %H:%M:%S"), *a, flush=True)
+
+# ---------------- распознаватель ----------------
+ENGINE = {"name": "", "ready": False, "err": ""}
+def load_engine():
+    try:
+        import mlx_whisper  # Apple Silicon
+        ENGINE.update(name="mlx", mod=mlx_whisper)
+    except Exception as e1:
+        try:
+            from faster_whisper import WhisperModel   # запасной (Intel / Linux, для проверки)
+            ENGINE.update(name="faster", mod=WhisperModel(CFG.get("fw_model", "small"), device="cpu", compute_type="int8"))
+        except Exception as e2:
+            ENGINE.update(err=f"нет распознавателя: {e1}; {e2}"); log("⚠", ENGINE["err"]); return
+    try:
+        import numpy as np
+        transcribe(np.zeros(16000, dtype=np.float32), "de")         # прогрев: модель грузится в память один раз
+        ENGINE["ready"] = True; log("слух готов:", ENGINE["name"], CFG["model"] if ENGINE["name"] == "mlx" else CFG.get("fw_model", "small"))
+    except Exception as e:
+        ENGINE["err"] = str(e); log("⚠ прогрев:", e); traceback.print_exc()
+
+HALLU = re.compile(r"untertitel|amara\.org|vielen dank (fürs|für's) zuschauen|thank(s| you) for watching|subscribe|copyright|www\.|\.com\b|♪", re.I)
+FILL = re.compile(r"^(äh+m*|ähm+|öhm|ehm+|hm+|mhm|uh+m*|um+|er+m*|erm|aha)$", re.I)
+def transcribe(a, lang):
+    if ENGINE["name"] == "mlx":
+        r = ENGINE["mod"].transcribe(a, path_or_hf_repo=CFG["model"], language=lang, word_timestamps=True, temperature=0.0,
+                                     condition_on_previous_text=False, no_speech_threshold=0.6, verbose=None)
+        segs = r.get("segments", [])
+        W = [[w["word"].strip(), round(w["start"], 2), round(w["end"], 2), round(float(w.get("probability", 1)), 3)] for s in segs for w in s.get("words", [])]
+        ns = max([s.get("no_speech_prob", 0) for s in segs] or [0])
+        return (r.get("text") or "").strip(), W, ns
+    m = ENGINE["mod"]; segs, info = m.transcribe(a, language=lang, word_timestamps=True, beam_size=5, temperature=0.0, condition_on_previous_text=False, vad_filter=False)
+    segs = list(segs)
+    W = [[w.word.strip(), round(w.start, 2), round(w.end, 2), round(float(w.probability), 3)] for s in segs for w in (s.words or [])]
+    return " ".join(s.text.strip() for s in segs).strip(), W, max([s.no_speech_prob for s in segs] or [0])
+
+def features(W, dur):
+    pauses, fillers, low, reps = [], [], [], []
+    for i, (w, s, e, p) in enumerate(W):
+        k = re.sub(r"[^\wäöüß']", "", w.lower())
+        if FILL.match(k): fillers.append(i)
+        elif p < 0.45: low.append(i)
+        if i and s - W[i - 1][2] >= 0.8: pauses.append([i, round(s - W[i - 1][2], 2)])        # пауза перед словом i
+        if i and k and k == re.sub(r"[^\wäöüß']", "", W[i - 1][0].lower()): reps.append(i)
+    nw = len([1 for i, w in enumerate(W) if i not in fillers])
+    return {"pauses": pauses, "fillers": fillers, "low": low, "reps": reps, "wps": round(nw / dur, 2) if dur > 0 else 0}
+
+# ---------------- дневник ----------------
+LOCK = threading.Lock()
+def slug(s): return re.sub(r"[^\w.-]+", "_", str(s or "ученик"), flags=re.U).strip("_")[:40] or "uchenik"
+def jl_write(day, stu, rec):
+    d = os.path.join(DATA, day); os.makedirs(d, exist_ok=True)
+    with LOCK, open(os.path.join(d, slug(stu) + ".jsonl"), "a", encoding="utf-8") as f: f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+def clip_save(cid, pcm):
+    day = cid[:10]; d = os.path.join(CLIPS, day); os.makedirs(d, exist_ok=True); wav = os.path.join(d, cid + ".wav")
+    with wave.open(wav, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000); w.writeframes(pcm)
+    if shutil.which("afconvert"):                                   # macOS: AAC 24 кбит/с — в ~10 раз меньше
+        m4a = wav[:-4] + ".m4a"
+        try:
+            subprocess.run(["afconvert", "-f", "m4af", "-d", "aac", "-b", "24000", wav, m4a], check=True, capture_output=True, timeout=30); os.remove(wav)
+        except Exception: pass
+def clip_path(cid):
+    d = os.path.join(CLIPS, cid[:10])
+    for ext in (".m4a", ".wav"):
+        p = os.path.join(d, cid + ext)
+        if os.path.isfile(p): return p
+    return None
+STATS = {"day": today(), "sec": 0.0, "n": 0}
+
+# ---------------- очередь распознавания (одна фраза за раз — Mac не перегружается во время звонка) ----------------
+JOBS = queue.Queue()
+def worker():
+    import numpy as np
+    while True:
+        job = JOBS.get()
+        try:
+            if time.time() - job["at"] > 25: job["res"] = {"ok": False, "err": "late"}; continue          # слишком старая фраза — пропускаем, урок ушёл дальше
+            pcm, ctx = job["pcm"], job["ctx"]; dur = len(pcm) / 32000
+            a = np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768.0
+            t0 = time.time(); text, W, ns = transcribe(a, ctx.get("l") or "de"); ms = int((time.time() - t0) * 1000)
+            if not W or ns > 0.6 and all(w[3] < 0.5 for w in W) or HALLU.search(text):
+                log(f"пропуск ({dur:.1f} с, тишина {ns:.2f}): {text[:60]!r}"); job["res"] = {"ok": True, "id": "", "text": "", "skip": 1, "ms": ms}; continue
+            cid = now().strftime("%Y-%m-%d_%H%M%S_") + uuid.uuid4().hex[:6]
+            F = features(W, dur)
+            rec = {"id": cid, "t": now().isoformat(timespec="seconds"), "stu": ctx.get("stu") or "", "room": ctx.get("room") or "", "l": ctx.get("l") or "de",
+                   "ctx": {k: ctx.get(k) for k in ("page", "les", "ex", "kind", "items", "key", "task", "mode") if ctx.get(k) not in (None, "", [])},
+                   "text": text, "words": W, "dur": round(dur, 2), "ms": ms, "f": F, "eng": ENGINE["name"]}
+            jl_write(cid[:10], rec["stu"], rec); clip_save(cid, pcm)
+            if STATS["day"] != today(): STATS.update(day=today(), sec=0.0, n=0)
+            STATS["sec"] += dur; STATS["n"] += 1
+            job["res"] = {"ok": True, "id": cid, "text": text, "words": W, "f": F, "ms": ms, "dur": round(dur, 2)}
+            log(f"фраза {rec['stu'] or '?'} {dur:.1f} с → {ms} мс: {text[:80]}")
+        except Exception as e:
+            job["res"] = {"ok": False, "err": str(e)[:200]}; traceback.print_exc()
+        finally:
+            job["ev"].set()
+
+# ---------------- поправки преподавателя и оценки страницы ----------------
+def side_write(name, obj):
+    with LOCK, open(os.path.join(BASE, name), "a", encoding="utf-8") as f: f.write(json.dumps(obj, ensure_ascii=False) + "\n")
+def side_read(name):
+    out = {}
+    try:
+        for line in open(os.path.join(BASE, name), encoding="utf-8"):
+            try: o = json.loads(line); out[o["id"]] = {**out.get(o["id"], {}), **o}
+            except Exception: pass
+    except FileNotFoundError: pass
+    return out
+def day_items(day):
+    d = os.path.join(DATA, day); R = []
+    if not os.path.isdir(d): return R
+    V_ = side_read("verdicts.jsonl"); FX = side_read("fixes.jsonl")
+    for fn in sorted(os.listdir(d)):
+        if not fn.endswith(".jsonl"): continue
+        for line in open(os.path.join(d, fn), encoding="utf-8"):
+            try: r = json.loads(line)
+            except Exception: continue
+            r["verdict"] = V_.get(r["id"]); r["fix"] = FX.get(r["id"]); r["clip"] = bool(clip_path(r["id"])); R.append(r)
+    R.sort(key=lambda r: r["t"]); return R
+
+# ---------------- письмо с вечерним отчётом (через Code.gs v25) ----------------
+def mailer():
+    while True:
+        try:
+            for day in sorted(os.listdir(REP))[-14:]:
+                p = os.path.join(REP, day, "mail.json")
+                if not os.path.isfile(p): continue
+                m = json.load(open(p, encoding="utf-8"))
+                if m.get("sent") or m.get("tries", 0) >= 60 or time.time() < m.get("next", 0): continue      # не ушло — повтор: 6 раз через 2 мин, дальше раз в час, до 60 раз
+                if not SIG.get("endpoint") or not SIG.get("publishKey"): continue
+                body = json.dumps({"token": SIG.get("token", ""), "type": "kernmail", "key": SIG["publishKey"], "day": day,
+                                   "subject": m.get("subject", ""), "text": m.get("text", ""), "files": m.get("files", [])[:20]}).encode()
+                ok, err = False, ""
+                try:
+                    with urllib.request.urlopen(urllib.request.Request(SIG["endpoint"], data=body, headers={"Content-Type": "text/plain;charset=utf-8"}), timeout=90) as r:
+                        res = json.loads(r.read().decode() or "{}"); ok = bool(res.get("ok")); err = res.get("err", "")
+                except Exception as e: err = str(e)[:120]
+                m["tries"] = m.get("tries", 0) + 1; m["next"] = time.time() + (120 if m["tries"] < 6 else 3600)
+                if ok: m["sent"] = now().isoformat(timespec="seconds"); log("письмо с отчётом за", day, "отправлено")
+                else: m["err"] = err; log("⚠ письмо за", day, "не ушло:", err)
+                json.dump(m, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+        except Exception: traceback.print_exc()
+        time.sleep(120)
+
+def janitor():                       # клипы старше keep_days удаляются (кроме тех, где преподаватель вписал поправку — они для обучения)
+    while True:
+        try:
+            FX = side_read("fixes.jsonl"); lim = (now() - datetime.timedelta(days=int(CFG["keep_days"]))).strftime("%Y-%m-%d")
+            for day in os.listdir(CLIPS):
+                if day >= lim: continue
+                dd = os.path.join(CLIPS, day)
+                for fn in os.listdir(dd):
+                    if fn.split(".")[0] not in FX: os.remove(os.path.join(dd, fn))
+                if not os.listdir(dd): os.rmdir(dd)
+        except Exception: traceback.print_exc()
+        time.sleep(6 * 3600)
+
+# ---------------- HTTP ----------------
+class H(http.server.BaseHTTPRequestHandler):
+    server_version = "SprichKern/1"
+    def log_message(self, *a): pass
+    def cors(self):
+        o = self.headers.get("Origin", "")
+        if o in CFG["origins"] or o.startswith("http://127.0.0.1") or o.startswith("http://localhost"):
+            self.send_header("Access-Control-Allow-Origin", o); self.send_header("Vary", "Origin")
+        self.send_header("Access-Control-Allow-Private-Network", "true")
+    def ok_origin(self):
+        o = self.headers.get("Origin", "")
+        return not o or o in CFG["origins"] or o.startswith("http://127.0.0.1:%d" % CFG["port"]) or o.startswith("http://localhost:%d" % CFG["port"])
+    def send(self, code, obj, ctype="application/json; charset=utf-8"):
+        b = obj if isinstance(obj, bytes) else (obj.encode() if isinstance(obj, str) else json.dumps(obj, ensure_ascii=False).encode())
+        self.send_response(code); self.cors(); self.send_header("Content-Type", ctype); self.send_header("Content-Length", str(len(b))); self.send_header("Cache-Control", "no-store"); self.end_headers(); self.wfile.write(b)
+    def do_OPTIONS(self):
+        self.send_response(204); self.cors(); self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, X-Kern"); self.send_header("Access-Control-Max-Age", "600"); self.end_headers()
+    def body(self, limit=4_000_000):
+        n = int(self.headers.get("Content-Length") or 0)
+        if n > limit: raise ValueError("big")
+        return self.rfile.read(n)
+    def do_GET(self):
+        u = urllib.parse.urlparse(self.path); q = urllib.parse.parse_qs(u.query)
+        if u.path in ("/", "/health"):
+            if STATS["day"] != today(): STATS.update(day=today(), sec=0.0, n=0)
+            return self.send(200, {"v": V, "engine": ENGINE["name"], "model": CFG["model"], "ready": ENGINE["ready"], "err": ENGINE["err"], "queue": JOBS.qsize(),
+                                   "today": {"min": round(STATS["sec"] / 60, 1), "n": STATS["n"]}})
+        if u.path == "/kern": return self.send(200, open(os.path.join(BASE, "review.html"), encoding="utf-8").read(), "text/html; charset=utf-8")
+        if u.path == "/days": return self.send(200, sorted([d for d in os.listdir(DATA) if re.match(r"\d{4}-\d\d-\d\d$", d)], reverse=True)[:60])
+        if u.path == "/items": return self.send(200, day_items((q.get("d") or [today()])[0][:10]))
+        if u.path.startswith("/clip/"):
+            p = clip_path(re.sub(r"[^\w-]", "", u.path[6:]))
+            if not p: return self.send(404, {"ok": False})
+            return self.send(200, open(p, "rb").read(), "audio/mp4" if p.endswith(".m4a") else "audio/wav")
+        if u.path == "/model":
+            p = os.path.join(MODEL, "hear_model.json")
+            return self.send(200, open(p, encoding="utf-8").read() if os.path.isfile(p) else "{}")
+        self.send(404, {"ok": False})
+    def do_POST(self):
+        if not self.ok_origin(): return self.send(403, {"ok": False, "err": "origin"})
+        u = urllib.parse.urlparse(self.path)
+        try:
+            if u.path == "/hear":
+                if not ENGINE["ready"]: return self.send(503, {"ok": False, "err": ENGINE["err"] or "loading"})
+                pcm = self.body()
+                if len(pcm) < 16000 * 2 * 0.3 or len(pcm) > 16000 * 2 * 30: return self.send(400, {"ok": False, "err": "len"})
+                ctx = {}
+                try: ctx = json.loads(base64.b64decode(self.headers.get("X-Kern", "")).decode("utf-8") or "{}")
+                except Exception: pass
+                if JOBS.qsize() >= CFG["queue_max"]: return self.send(429, {"ok": False, "err": "busy"})
+                job = {"pcm": pcm, "ctx": ctx, "at": time.time(), "ev": threading.Event(), "res": None}
+                JOBS.put(job); job["ev"].wait(40)
+                return self.send(200, job["res"] or {"ok": False, "err": "timeout"})
+            d = json.loads(self.body(200_000) or b"{}")
+            if u.path == "/verdict" and d.get("id"):
+                side_write("verdicts.jsonl", {k: d[k] for k in ("id", "v", "ex", "item", "key", "fill", "near", "said") if k in d}); return self.send(200, {"ok": True})
+            if u.path == "/fix" and d.get("id"):
+                o = {"id": re.sub(r"[^\w-]", "", d["id"]), "at": now().isoformat(timespec="seconds")}
+                if "actual" in d: o["actual"] = str(d["actual"])[:400]
+                if "ok" in d: o["ok"] = bool(d["ok"])
+                if "note" in d: o["note"] = str(d["note"])[:300]
+                side_write("fixes.jsonl", o); return self.send(200, {"ok": True})
+        except Exception as e:
+            return self.send(400, {"ok": False, "err": str(e)[:120]})
+        self.send(404, {"ok": False})
+
+class TS(socketserver.ThreadingMixIn, http.server.HTTPServer): daemon_threads = True; allow_reuse_address = True
+
+if __name__ == "__main__":
+    log(f"Sprich-Kern · Слух v{V}: 127.0.0.1:{CFG['port']}, папка {BASE}")
+    threading.Thread(target=load_engine, daemon=True).start()
+    threading.Thread(target=worker, daemon=True).start()
+    threading.Thread(target=mailer, daemon=True).start()
+    threading.Thread(target=janitor, daemon=True).start()
+    TS(("127.0.0.1", int(CFG["port"])), H).serve_forever()

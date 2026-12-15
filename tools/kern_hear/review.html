@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sprich-Kern · Спорные моменты</title>
+<style>
+:root{--bg:#F4F5F9;--ink:#1C2238;--mut:#6B7790;--line:#E2E5EE;--acc:#7357F6;--ok:#2F9E6E;--bad:#D65A3C;--low:#F3B33D}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:2;background:rgba(244,245,249,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 22px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+h1{font-size:18px;margin:0 12px 0 0}h1 small{font-weight:500;color:var(--mut);font-size:13px;margin-left:6px}
+select,button,input{font:inherit}select{padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}.seg button{border:0;background:none;padding:6px 12px;cursor:pointer;color:var(--mut)}.seg button.on{background:var(--acc);color:#fff}
+.st{margin-left:auto;color:var(--mut);font-size:13px}
+main{max-width:980px;margin:0 auto;padding:18px 22px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.card.done{opacity:.62}.card.done:hover{opacity:1}
+.play{grid-row:span 4;width:46px;height:46px;border-radius:50%;border:0;background:#EEEAFE;color:var(--acc);font-size:18px;cursor:pointer;align-self:start}
+.play:disabled{opacity:.35;cursor:default}
+.meta{font-size:12.5px;color:var(--mut)}.meta b{color:var(--ink);font-weight:600}
+.heard{font-size:17px}.heard i{font-style:normal;background:rgba(243,179,61,.28);border-radius:4px;padding:0 2px}.heard u{text-decoration:none;color:var(--mut)}
+.heard .pz{display:inline-block;margin:0 3px;padding:0 5px;border-radius:6px;background:#F1F3F8;color:var(--mut);font-size:12px}
+.key{font-size:13.5px;color:var(--mut)}.key b{color:var(--ok);font-weight:600}
+.tag{display:inline-block;font-size:12px;border-radius:999px;padding:1px 8px;margin-right:6px}.tag.ok{background:#E3F4EC;color:var(--ok)}.tag.bad{background:#FBE7E1;color:var(--bad)}.tag.free{background:#EEF1F7;color:var(--mut)}.tag.low{background:#FDF1D8;color:#9A6A00}
+.fix{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.fix input{flex:1 1 320px;padding:7px 10px;border:1px solid var(--line);border-radius:10px}
+.fix button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;cursor:pointer}.fix button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.fixed{font-size:13px;color:var(--ok)}
+.empty{color:var(--mut);text-align:center;padding:60px 0}
+.help{font-size:13px;color:var(--mut);margin:0 0 14px}
+</style></head><body>
+<header><h1>🧠 Sprich-Kern · Спорные моменты<small id="eng"></small></h1>
+<select id="day"></select><select id="stu"><option value="">все ученики</option></select>
+<span class="seg" id="flt"><button data-f="dis" class="on">спорные</button><button data-f="all">все фразы</button><button data-f="done">исправленные</button></span>
+<span class="st" id="st"></span></header>
+<main><p class="help">Здесь фразы ученика, в которых Sprich-Kern не уверен: Whisper расслышал слово плохо (жёлтое), фраза не совпала с ключом или пауза была длинной.
+Прослушайте ▶. Если услышано верно — «✓ Так и сказал» (ошибка ученика настоящая). Если «слух» ошибся — впишите, что ученик сказал на самом деле, и «Сохранить».
+Вечерний разбор учит Sprich-Kern на этих поправках.</p><div id="list"></div></main>
+<script>
+const $ = s => document.querySelector(s), esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let ITEMS = [], F = "dis", AU = null;
+const get = u => fetch(u, { cache: "no-store" }).then(r => r.json()), post = (u, o) => fetch(u, { method: "POST", body: JSON.stringify(o) }).then(r => r.json());
+const disputed = r => { const v = r.verdict && r.verdict.v; return !r.fix && ((r.f && r.f.low && r.f.low.length) || v === "bad" || (v !== "ok" && r.ctx && r.ctx.key && r.ctx.key.length) || (r.f && r.f.pauses && r.f.pauses.some(p => p[1] >= 1.5))) };
+function heardHtml(r) {
+  const W = r.words || [], low = new Set((r.f && r.f.low) || []), fil = new Set((r.f && r.f.fillers) || []), pz = new Map(((r.f && r.f.pauses) || []).map(p => [p[0], p[1]]));
+  return W.map((w, i) => (pz.has(i) ? `<span class="pz">⏸ ${pz.get(i)} с</span>` : "") + (low.has(i) ? `<i title="уверенность ${Math.round(w[3] * 100)}%">${esc(w[0])}</i>` : fil.has(i) ? `<u>${esc(w[0])}</u>` : esc(w[0]))).join(" ") || esc(r.text);
+}
+function card(r) {
+  const v = r.verdict && r.verdict.v, c = r.ctx || {}, t = (r.t || "").slice(11, 16);
+  const tag = v === "ok" ? `<span class="tag ok">верно по ключу</span>` : v === "bad" ? `<span class="tag bad">не по ключу</span>` : v === "free" ? `<span class="tag free">свободная речь</span>` : "";
+  const low = r.f && r.f.low && r.f.low.length ? `<span class="tag low">не уверен: ${r.f.low.length}</span>` : "";
+  const fx = r.fix ? `<div class="fixed">${r.fix.ok ? "✓ Услышано верно" : "✎ На самом деле: «" + esc(r.fix.actual) + "»"}</div>` : "";
+  return `<div class="card${r.fix ? " done" : ""}" data-id="${esc(r.id)}">
+    <button class="play" ${r.clip ? "" : "disabled"} title="Прослушать">▶</button>
+    <div class="meta"><b>${esc(r.stu || "ученик")}</b> · ${esc(t)} · ${esc(c.les || "")} ${c.ex ? "упр. " + esc(c.ex) : ""}${c.items && c.items.length ? " · п. " + esc(c.items.join(", ")) : ""} · ${r.dur} с ${tag}${low}</div>
+    <div class="heard">${heardHtml(r)}</div>
+    ${c.key && c.key.length ? `<div class="key">ключ: <b>${c.key.slice(0, 3).map(esc).join("</b> · <b>")}</b></div>` : `<div class="key">${esc(c.task || "")}</div>`}
+    <div>${fx}<div class="fix"><input value="${esc(r.fix && r.fix.actual || r.text)}" aria-label="Что ученик сказал на самом деле"><button class="pri" data-a="save">Сохранить</button><button data-a="ok">✓ Так и сказал</button></div></div></div>`;
+}
+function draw() {
+  const s = $("#stu").value, L = ITEMS.filter(r => (!s || r.stu === s) && (F === "all" || (F === "dis" ? disputed(r) : !!r.fix)));
+  $("#list").innerHTML = L.length ? L.map(card).join("") : `<div class="empty">${F === "dis" ? "Спорных моментов нет 🎉" : "Пусто"}</div>`;
+  $("#st").textContent = `фраз за день: ${ITEMS.length} · спорных: ${ITEMS.filter(disputed).length} · исправлено: ${ITEMS.filter(r => r.fix).length}`;
+}
+async function load() {
+  ITEMS = await get("/items?d=" + $("#day").value);
+  const S = [...new Set(ITEMS.map(r => r.stu).filter(Boolean))], cur = $("#stu").value;
+  $("#stu").innerHTML = `<option value="">все ученики</option>` + S.map(x => `<option${x === cur ? " selected" : ""}>${esc(x)}</option>`).join(""); draw();
+}
+$("#list").onclick = async e => {
+  const c = e.target.closest(".card"); if (!c) return; const id = c.dataset.id, r = ITEMS.find(x => x.id === id);
+  if (e.target.closest(".play")) { if (AU) AU.pause(); AU = new Audio("/clip/" + id); AU.play(); return }
+  const a = e.target.dataset.a; if (!a) return;
+  const o = a === "ok" ? { id, ok: true } : { id, actual: c.querySelector("input").value.trim(), ok: false };
+  const res = await post("/fix", o); if (res.ok) { r.fix = o; draw() }
+};
+$("#list").onkeydown = e => { if (e.key === "Enter" && e.target.matches(".fix input")) e.target.closest(".fix").querySelector("[data-a=save]").click() };
+$("#flt").onclick = e => { const b = e.target.closest("button"); if (!b) return; F = b.dataset.f; document.querySelectorAll("#flt button").forEach(x => x.classList.toggle("on", x === b)); draw() };
+$("#stu").onchange = draw; $("#day").onchange = load;
+(async () => {
+  const h = await get("/health").catch(() => ({})); $("#eng").textContent = h.engine ? `слух: ${h.engine === "mlx" ? "Whisper turbo (Apple)" : h.engine} · сегодня ${h.today.min} мин` : "слух не запущен";
+  const D = await get("/days").catch(() => []), t = new Date().toISOString().slice(0, 10), all = D.includes(t) ? D : [t].concat(D);
+  $("#day").innerHTML = all.map(d => `<option>${d}</option>`).join(""); load();
+})();
+</script></body></html>

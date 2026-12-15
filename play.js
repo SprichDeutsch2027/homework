@@ -1758,6 +1758,7 @@
     if (m.st) applySt(m.st);
     if (m.va) vShowRemote(m.va);
     if (m.rd) rdRecv(m.rd);
+    if (m.hv && typeof m.hv === "object") hvRecv(m.hv);
   });
   document.addEventListener("gm:link", e => { const r = e.detail && e.detail.role; if (r) ROLE = r;
     if (ROLE === "t") try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { q: 1 } })) } catch (x) { } else gmPush(true) });
@@ -2068,6 +2069,70 @@
   function rdToast(s) { let t = document.querySelector(".sd-gm-toast"); if (!t) { t = document.createElement("div"); t.className = "sd-gm-toast"; t.setAttribute("role", "status"); document.body.appendChild(t) }
     t.textContent = s; t.classList.add("on"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("on"), 3200) }
   window.__rd = { seq: g => rdSeq(g || G[cur]), heard: H => rdHeard(H.map(rdN)), st: () => RD, start: () => rdStart(G[cur]), stop: () => rdStop() };      // для проверки
+  /* =================== 🧠 Sprich-Kern · Слух: ответ ученика голосом в видеоуроке (15.12, просьба преподавателя) ===================
+     hear.js (Meet, у преподавателя) шлёт фразы ученика «слуху» на Mac (Whisper) и отдаёт результат сюда:
+     sdHearCtx() — что на экране, когда ученик заговорил (упражнение, пункты текущего куска, ключи); sdHearRes(r, ctx) — что сделать со сказанным:
+     1) пропуски и выборы [A / B] текущего куска — как при чтении вслух (rdAlign): верное слово встаёт само, верный вариант нажимается;
+     2) кирпичики — сказал предложение по ключу → кирпичики встают по порядку; 3) пункт целиком совпал с ключом (перевод, говорение с ключом) — «✓ сказано».
+     Верно — «колесо» и значок ✓ у пункта у обоих (gm {hv}); в сцене — дальше, как после верного ответа. Неверное ничем не отмечается
+     (Whisper может ослышаться) — только записывается в дневник для вечернего разбора. Ответ — оценка для дневника: ok | bad (похоже на попытку ответа) | free. */
+  const HV_FILL = /^(äh+m*|ähm+|öhm|ehm+|hm+|mhm|uh+m*|um+|er+m*|erm)$/;
+  function hvItems(g) {
+    let U = g.cks && g.cks[g.ck] ? g.cks[g.ck].flat() : null;
+    if (!U) U = [...g.el.querySelectorAll(".it > p, .it > li, ol > li, ul > li")];
+    return U.filter(x => x && x.nodeType === 1 && x.matches("p,li") && !x.closest(".box,.side,.task"));
+  }
+  const hvNum = it => ((it.querySelector(".n") || {}).textContent || "").trim().replace(/[.)]$/, "");
+  window.sdHearCtx = () => {
+    const g = G[cur]; if (!g) return null; const its = hvItems(g);
+    return { page: location.pathname.split("/").slice(-2).join("/"), les: (location.pathname.match(/lessons\/([^/]+)/) || [])[1] || "", ex: g.num, kind: g.ckK ? g.ckK.kind : "",
+      l: khTL(), task: txt(g.el.querySelector("h2") || g.el).replace(/\s+/g, " ").slice(0, 140), items: its.map(hvNum).filter(Boolean).slice(0, 12),
+      key: its.flatMap(it => itemKey(g, it) || []).slice(0, 12), mode: RG.on ? (g.fx ? "scene" : "ring") : (g.mir ? "mirror" : "sheet") };
+  };
+  function hvSim(H, K) {                       // доля слов ключа, сказанных по порядку (с допуском на 1–2 буквы)
+    let j = 0, m = 0; for (const k of K) { const i = H.slice(j).findIndex(h => rdEq(k, h)); if (i >= 0) { m++; j += i + 1 } } return K.length ? m / Math.max(K.length, H.length) : 0;
+  }
+  function hvMark(g, it, peer) {
+    if (!it || it.querySelector(".sd-gm-hv")) return; const b = document.createElement("span"); b.className = "sd-gm-hv"; b.textContent = "✓🎤";
+    b.title = lang() === "ru" ? "Сказано верно" : "Сказано правильно"; it.appendChild(b); fxPulse(it, "fx-win", 1300);
+    if (!peer) try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { hv: { ex: g.num, it: hvNum(it) } } })) } catch (e) { }
+  }
+  function hvBricks(it, key) {                 // кирпичики по порядку ключа (жадно, длинные куски первыми)
+    const ch = [...it.querySelectorAll(".ia-parts .ia-chip:not(.ia-used)")]; if (!ch.length) return false;
+    let rest = rdWords(key).join(" "); const out = [];
+    while (rest) { const free = ch.filter(c => !out.includes(c)).sort((a, b) => txt(b).length - txt(a).length), c = free.find(c => { const t = rdWords(txt(c)).join(" "); return t && (rest === t || rest.startsWith(t + " ")) });
+      if (!c) break; out.push(c); rest = rest.slice(rdWords(txt(c)).join(" ").length).trim() }
+    ch.filter(c => !out.includes(c) && !rdWords(txt(c)).length).sort((a, b) => key.lastIndexOf(txt(a).trim()) - key.lastIndexOf(txt(b).trim())).forEach(c => out.push(c));   // «?», «.», «,» — по месту в ключе
+    if (rest || out.length !== ch.length) return false;
+    out.forEach((c, i) => setTimeout(() => { c.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true })); c.click() }, i * 140)); return true;
+  }
+  window.sdHearRes = (r, c0) => {
+    const g = G[cur]; if (!g || !r) return { v: "none" };
+    if (c0 && c0.ex && c0.ex !== g.num) return { v: "late", ex: c0.ex };
+    const H = rdWords(r.fixed || r.text).filter(w => !HV_FILL.test(w)); if (!H.length) return { v: "none" };
+    /* слово, которое этот ученик обычно говорит с ошибкой, а Whisper «причёсывает» (вечернее обучение, model.stu.sus), прозвучало неуверенно — сами не засчитываем */
+    if (Array.isArray(r.sus) && r.sus.length && (r.words || []).some(w => r.sus.includes(rdN(w[0])) && +w[3] < .9)) return { v: "unsure", ex: g.num, said: (r.fixed || r.text).slice(0, 300) };
+    const its = hvItems(g); let fills = 0, okIt = null, near = 0, keyed = false;
+    // 1) пропуски и выборы текущего куска
+    const inCk = t => { const el = t.n ? t.n.parentElement : t.el; return its.some(it => it.contains(el)) };
+    const seq = rdSeq(g).filter(inCk);
+    if (seq.length) { const a = rdAlign(seq, H, 0);
+      a.fills.forEach(({ t, opt }) => {
+        if (t.t === "g") { if (document.activeElement === t.el || !t.f || t.A.some(A => A.join(" ") === rdWords(txt(t.el)).join(" "))) return; t.el.classList.remove("fx-ok", "fx-wr"); fxFix(g, t.el, t.f, [...t.f].map(() => true)); fills++ }
+        else if (opt && !opt.classList.contains("on")) { opt.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true })); opt.click(); fills++ } }) }
+    // 2–3) пункт целиком
+    for (const it of its) {
+      const K = itemKey(g, it) || []; if (!K.length) continue; keyed = true;
+      for (const k of K) { const kw = rdWords(k.replace(/\s*\([^)]*\)\s*/g, " ")), s = hvSim(H, kw); near = Math.max(near, s);
+        if (s >= .999 || (kw.length >= 5 && s >= .86)) { okIt = it; if (it.querySelector(".ia-parts .ia-chip:not(.ia-used)")) hvBricks(it, k); break } }
+      if (okIt) break;
+    }
+    const v = fills || okIt ? "ok" : keyed && near >= .34 ? "bad" : "free";
+    if (v === "ok") { cheer(); const it = okIt || its.find(x => seq.some(t => x.contains(t.n ? t.n.parentElement : t.el))); if (it && (okIt || !it.querySelector(".gap.ia-w,.ia-pick"))) hvMark(g, it);
+      if (okIt && g.fx && g.cks && RG.on) { const k0 = g.ck; setTimeout(() => { if (G[cur] === g && g.ck === k0 && g.cks && k0 < g.cks.length - 1) ckGo(k0 + 1) }, 2600) } }
+    return { v, ex: g.num, item: okIt ? hvNum(okIt) : (its.length === 1 ? hvNum(its[0]) : ""), fill: fills, near: +near.toFixed(2), said: (r.fixed || r.text).slice(0, 300) };
+  };
+  function hvRecv(m) { const g = G.find(x => x.num === m.ex); if (!g) return; const it = [...g.el.querySelectorAll("p,li")].find(x => hvNum(x) === String(m.it)); if (it) { hvMark(g, it, true); if (g === G[cur]) cheer() } }
 
   async function listen(l, onInt, onProg, onRec) {
     if (SRC && !useW) { const r = await listenSR(l, onInt);
@@ -2394,6 +2459,7 @@ html.fx .page .gm-show .gap.ia-w.fx-wr{color:#A93E2C!important;background:rgba(2
 .page .gap[data-ph].gm-phe:focus::before{color:rgba(70,92,125,.26)}
 }
 /* 15.12: 📖 чтение вслух — место чтения, «изморозь» по краю круга с бликом солнца */
+.sd-gm-hv{display:inline-block;margin-left:6px;padding:0 6px;border-radius:999px;background:#E3F4EC;color:#2F9E6E;font-size:.78em;font-weight:700;vertical-align:middle}
 ::highlight(sd-rd){background-color:rgba(255,206,84,.55)}
 ::highlight(sd-rdd){background-color:rgba(118,168,224,.16)}
 .gm-rd-p{box-shadow:-6px 0 0 -2px rgba(118,168,224,.55);transition:box-shadow .3s}
