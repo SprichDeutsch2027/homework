@@ -9,7 +9,7 @@
  "lang": "ru",
  "part1": true,
  "check": true,
- "nparts": 2,
+ "nparts": 3,
  "words2": [
   {
    "w": "an apartment",
@@ -117,5 +117,6 @@
    "ru": "светлый"
   }
  ],
- "part2": true
+ "part2": true,
+ "part3": true
 }
