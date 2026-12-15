@@ -2149,9 +2149,10 @@
     if (m.err) { if (ROLE === "t" || meetRole() === "t") rdToast(RDT.sErr + rdErrText(m.err)); return }
     if ("auto" in m) RD.auto = !!m.auto;
     if (Array.isArray(m.map)) { RD.map = m.map.filter(x => Array.isArray(x) && x.length >= 2).slice(0, 80).map(([h, a]) => [rdWords(h), rdWords(a)]).filter(([h, a]) => h.length && a.length && h.length <= 3 && a.length <= 3); return }
-    if (typeof m.ft === "string") { try { const H = window.parent.sdHear; if (H && H.rdLog) H.rdLog({ text: m.ft.slice(0, 400), c: +m.c || 0, ex: String(m.n || ""), at: +m.at || Date.now() }) } catch (e) { } return }
-    if (Array.isArray(m.hw)) { if (G[cur] && G[cur].num === m.n && (m.src === "ai" || Date.now() > HN.aiUntil)) { if (m.src === "ai") HN.aiUntil = Date.now() + 8000; hnShow(m.hw.filter(x => x && typeof x.w === "string").slice(0, 6).map(x => ({ w: String(x.w).slice(0, 40), tr: String(x.tr || "").slice(0, 40) })), m.src) } return }
-    if (typeof m.tx === "string") { const g = G[cur]; if (g && g.num === m.n) hnAsk(g, { tx: m.tx.slice(0, 600), it: String(m.it || "").slice(0, 300) }); return }
+    if (typeof m.ft === "string") { hnHitCheck(m.ft); try { const H = window.parent.sdHear; if (H && H.rdLog) H.rdLog({ text: m.ft.slice(0, 400), c: +m.c || 0, ex: String(m.n || ""), at: +m.at || Date.now() }) } catch (e) { } return }
+    if (Array.isArray(m.hw)) { if (G[cur] && G[cur].num === m.n && (m.src === "ai" || Date.now() > HN.aiUntil)) { if (m.src === "ai") HN.aiUntil = Date.now() + 8000; hnShow(m.hw.filter(x => x && typeof x.w === "string").slice(0, 6).map(x => ({ w: String(x.w).slice(0, 40), tr: String(x.tr || "").slice(0, 40), s: /^(ai|k|both)$/.test(x.s) ? x.s : "" })), m.src) } return }
+    if (typeof m.hh === "string") { hnHitMark(m.hh); return }
+    if (typeof m.tx === "string") { const g = G[cur]; if (g && g.num === m.n) hnBrain(g, { n: m.n, tx: m.tx.slice(0, 600), it: String(m.it || "").slice(0, 300) }); return }
     if (m.go === 1 || m.go === 0) { const g = G[cur]; if (m.go === 1 && g && (!m.n || g.num === m.n)) rdStart(g); else if (m.go === 0) rdStop(); return }
     RD.peer = { on: !!m.on, n: m.n, i: +m.i || 0 };
     if (m.on && rdRemoteOn() && Date.now() - RD.mapAt > 5 * 60e3) { RD.mapAt = Date.now(); rdMapSend() }
@@ -2184,7 +2185,8 @@
      2) Если на Mac преподавателя работает «слух» — маленькая языковая модель там же (hear.py /hint, mlx-lm, бесплатно): по заданию, вопросу
         и сказанному угадывает, куда идёт мысль; перевод — из ключей урока или словаря сайта. Ответ модели держится 8 с поверх подсказок по правилам.
      Сказанное идёт к преподавателю ({rd: {tx}}) — у него и спрашивается модель; слова — обоим ({rd: {hw}}). */
-  var HN = { g: null, words: [], src: "", aiAt: 0, aiUntil: 0, busy: false, sentAt: 0, sents: null, said: [] };
+  var HN = { g: null, words: [], src: "", aiAt: 0, aiUntil: 0, busy: false, sentAt: 0, sents: null, said: [],
+    R: [], tsaid: [], tAt: 0, tv: null, tvOff: false, lastCtx: null, good: new Set(), goodL: [], shown: new Map(), st: { ai: [0, 0], k: [0, 0], both: [0, 0] }, wk: null, hitAt: new Map(), recent: new Map() };
   function rdSpeak(g) {
     if (!g || g.kind !== "ex") return false; if (g.oral) return true;
     if (g.el.querySelector(".gap, .ia-pick, .ia-parts, .reading")) return false;
@@ -2202,12 +2204,13 @@
         pg.textContent.split(/[.!?;:\n]+/).forEach(s => { const W = (s.match(/[A-Za-zÄÖÜäöüß]+/g) || []).filter(w => w.length > 2).map(hnStem); if (W.length >= 2) S.push(new Set(W)) }) });
       return S }).catch(() => []);
   }
-  async function hnRules(g, said) {
+  async function hnRules(g, said, tw) {
     const I = window.siteLkInfo ? await window.siteLkInfo().catch(() => null) : null; if (!I || !I.list) return [];
     const L = lang(), tl = khTL(), ST = LW_STOP[tl] || LW_STOP.de, S = await hnSents();
     const content = W => W.map(w => lwLow(w, tl)).filter(k => k && k.length > 2 && !ST.has(k)).map(k => lwStem(k, tl));
     const its = hvItems(g), q = content((its.length ? its.map(txt).join(" ") : txt(g.el)).match(/[A-Za-zÄÖÜäöüß]+/g) || []);
     const s = content(said), sSet = new Set(s), recent = new Set(s.slice(-12));
+    content(tw || []).forEach(x => { if (!q.includes(x)) q.push(x) });          /* 15.12 (вечер, 6): о чём спросил / заговорил преподаватель — тоже тема ответа */
     const bank = [...g.el.querySelectorAll(".box .ia-chip, .box b, .box li")].map(txt).filter(x => x && x.length < 40 && !/[а-яіїє]/i.test(x));
     const C = I.list.map(x => ({ w: window.siteLkShow(x.w), tr: String((x.trs && x.trs[L]) || x.tr || "").split(";")[0], k: x.k })).concat(bank.map(b => ({ w: b, tr: "", k: "b" })));
     const out = [];
@@ -2216,6 +2219,7 @@
       let sc = 0; S.forEach(se => { if (!st.some(x => se.has(x))) return; let r = 0, qq = 0; se.forEach(x => { if (recent.has(x)) r++; else if (sSet.has(x)) r += .4; if (q.includes(x)) qq++ }); sc += r + qq * .5 });
       if (q.some(x => st.includes(x))) sc *= .6;                               // слово уже стоит в вопросе — ниже
       sc += c.k === "c" ? .3 : c.k === "b" ? .5 : .1;
+      if (st.some(x => HN.good.has(x))) sc += .8;                              // слово уже помогало ученикам в этом задании (выучено вечером)
       out.push({ w: c.w, tr: c.tr, sc }) });
     out.sort((a, b) => b.sc - a.sc); return out.slice(0, 6).map(({ w, tr }) => ({ w, tr }));
   }
@@ -2229,12 +2233,13 @@
   const hnSend = m => { try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: m } })) } catch (e) { } };
   async function hnFeed(g, H) {            // на устройстве, где слышно ученика (📖)
     HN.g = g; HN.said = H.slice(-60); const now = Date.now(); if (now - HN.sentAt < 1500) return; HN.sentAt = now;
-    if (now > HN.aiUntil) { const R = await hnRules(g, HN.said); if (R.length && G[cur] === g) { hnShow(R, "k"); hnSend({ hw: R, n: g.num, src: "k" }) } }
+    const solo = meetRole() === "t" || !IN_MEET;
+    if (now > HN.aiUntil) { const R = await hnRules(g, HN.said); if (R.length && G[cur] === g) { hnShow(R, "k"); } }
     const its = hvItems(g), ctx = { n: g.num, tx: HN.said.slice(-40).join(" "), it: (its.length ? its.map(txt).join(" / ") : "").replace(/\s+/g, " ").slice(0, 300) };
-    if (meetRole() === "t" || !IN_MEET) hnAsk(g, ctx); else hnSend(ctx);     // модель — у преподавателя (его Mac)
+    if (solo) hnBrain(g, ctx); else hnSend(ctx);     // «мозг» подсказок — у преподавателя (его Mac): правила сайта + модель + речь преподавателя
   }
   async function hnAsk(g, c) {             // у преподавателя: «слух» на Mac → языковая модель
-    let H_ = null; try { H_ = window.parent && window.parent.sdHear } catch (e) { } if (!H_ || !H_.hint || HN.busy || Date.now() - HN.aiAt < 3500 || !c.tx) return;
+    let H_ = null; try { H_ = window.parent && window.parent.sdHear } catch (e) { } if (!H_ || !H_.hint || HN.busy || Date.now() - HN.aiAt < 3500 || !(c.tx || (HN.tsaid.length && Date.now() - HN.tAt < 40000))) return;
     HN.busy = true; HN.aiAt = Date.now();
     try {
       const I = window.siteLkInfo ? await window.siteLkInfo().catch(() => null) : null;
@@ -2242,20 +2247,25 @@
       /* 15.12: модель любит длинные обороты («mit schöner Ausstattung») — просим короткие слова уровня урока, в основном из слов урока; лишнее отсекаем ниже */
       const r = await H_.hint({ l: khTL(), lvl, task: txt(g.el.querySelector("h2") || g.el).replace(/\s+/g, " ").slice(0, 300) +
           ` (Give ONE word or a two-word chunk per item — noun with article, verb, adjective. Only very common ${lvl} words; at least 4 items from the lesson words if they fit. No phrases, no sentences.)`,
-        item: c.it || "", said: c.tx, words: I && I.list ? I.list.map(x => window.siteLkShow(x.w)).slice(0, 40) : [] });
+        item: c.it || "", said: c.tx, words: I && I.list ? I.list.map(x => window.siteLkShow(x.w)).slice(0, 40) : [],
+        tch: Date.now() - HN.tAt < 40000 ? HN.tsaid.slice(-25).join(" ") : "", site: HN.R.map(x => x.w).slice(0, 6), good: HN.goodL.slice(0, 10) });
       const short = (r && r.words || []).map(w => String(w).replace(/[.!?"„“«»]/g, "").trim()).filter(w => w && w.split(/\s+/).length <= (/^(der|die|das|the|a|an|to)\s/i.test(w) ? 3 : 2) && !/^(mit|with|in|auf|an|und|and)\s/i.test(w));
       if (short.length < 4 && G[cur] === g) { const R = await hnRules(g, HN.said); R.forEach(x => { if (short.length < 6 && !short.some(w => w.toLowerCase() === x.w.toLowerCase())) short.push(x.w) }) }
-      if (r && r.ok && short.length && G[cur] === g) { const W = await hnTr(short); HN.aiUntil = Date.now() + 8000; hnShow(W, "ai"); hnSend({ hw: W, n: g.num, src: "ai" }) }
+      if (r && r.ok && short.length && G[cur] === g) { const W = await hnTr(short); HN.aiUntil = Date.now() + 8000; const M = hnMix(HN.R, W); hnShow(M, "ai"); hnSend({ hw: M, n: g.num, src: "ai" }) }
     } catch (e) { } finally { HN.busy = false }
   }
   /* показ: слова — в полосе изморози у края круга (под инеем), без круга — бледной строкой под карточкой */
   const hnEl = document.createElement("div"); hnEl.className = "fr-w"; frEl.prepend(hnEl);
   function hnShow(W, src) {
-    HN.words = W || []; HN.src = src || "";
+    /* слово, которое ученик только что сказал сам, ещё 5 с стоит зелёным (иначе оно сразу уходит — сказанное не подсказывают) */
+    const now = Date.now(), keep = HN.words.filter(x => now - (HN.hitAt.get(hnKey(x.w)) || 0) < 5000 && !(W || []).some(y => hnKey(y.w) === hnKey(x.w)));
+    if (W && W.length && keep.length) W = keep.concat(W).slice(0, 6);
+    HN.words = W || []; HN.src = src || ""; HN.words.forEach(x => HN.recent.set(hnKey(x.w), x));
     if (!W || !W.length) { hnEl.innerHTML = ""; hnBar(); return }
     const A = [-64, -38, 38, 64, 102, 258];         // по бокам у края: сверху окна видео и номера, снизу кнопки
-    hnEl.innerHTML = W.slice(0, 6).map((x, i) => `<span class="fr-h${src === "ai" ? " ai" : ""}" style="--a:${A[i]}deg;--d:${(i * .12).toFixed(2)}s"><em lang="${khTL()}">${esc(x.w)}</em>${x.tr ? `<small>${esc(x.tr)}</small>` : ""}</span>`).join("");
-    hnPlace(); hnBar();
+    const T = hnIsT(); if (T) hnLogShow(W, src);
+    hnEl.innerHTML = W.slice(0, 6).map((x, i) => `<span class="fr-h${T ? " s-" + (x.s || src || "k") : ""}${hnHitNow(x.w) ? " hit" : ""}" data-k="${esc(hnKey(x.w))}" style="--a:${A[i]}deg;--d:${(i * .12).toFixed(2)}s"><em lang="${khTL()}">${esc(x.w)}</em>${x.tr ? `<small>${esc(x.tr)}</small>` : ""}</span>`).join("");
+    hnPlace(); hnBar(); hnStat();
   }
   function hnPlace() {
     if (!frEl.parentNode || !RG.on) return; const w = parseFloat(frEl.style.width) || 0, h = parseFloat(frEl.style.height) || 0, fw = RG.R * .2;
@@ -2267,9 +2277,74 @@
     let b = document.querySelector(".sd-gm-hnbar"); const show = !RG.on && HN.words.length && document.documentElement.classList.contains("gm-rd");
     if (!show) { if (b) b.remove(); return }
     if (!b) { b = document.createElement("div"); b.className = "sd-gm-hnbar"; document.body.appendChild(b) }
-    b.innerHTML = HN.words.map(x => `<span><b>${esc(x.w)}</b>${x.tr ? ` <small>${esc(x.tr)}</small>` : ""}</span>`).join("");
+    const T = hnIsT(); b.innerHTML = HN.words.map(x => `<span class="${T ? "s-" + (x.s || HN.src || "k") : ""}${hnHitNow(x.w) ? " hit" : ""}" data-k="${esc(hnKey(x.w))}"><b>${esc(x.w)}</b>${x.tr ? ` <small>${esc(x.tr)}</small>` : ""}</span>`).join("");
   }
-  window.__rd = { seq: g => rdSeq(g || G[cur]), heard: H => rdHeard(H.map(rdN)), st: () => RD, start: () => rdStart(G[cur]), stop: () => rdStop(), mapSend: () => rdMapSend() };      // для проверки
+  /* ---------- 15.12 (вечер, 6): «мозг» подсказок у преподавателя — правила сайта + модель Sprich-Kern + речь преподавателя;
+     что из подсказанного ученик потом сказал сам (так видно, насколько хорошо учится модель) ---------- */
+  const hnIsT = () => ROLE === "t" || meetRole() === "t";
+  function hnKey(w) { const tl = khTL(), ST = LW_STOP[tl] || LW_STOP.de; return (String(w).match(/[A-Za-zÄÖÜäöüß]+/g) || []).filter(x => x.length > 2 && !ST.has(lwLow(x, tl))).map(hnStem).join(" ") }
+  function hnMix(R, A) {                     // вместе: сначала то, что предложили и сайт, и модель; дальше — по очереди модель и сайт
+    const out = [], seen = new Set(), Rk = new Map((R || []).map(x => [hnKey(x.w), x]));
+    const add = (x, s) => { const k = hnKey(x.w); if (!k || seen.has(k)) return; seen.add(k); out.push({ w: x.w, tr: x.tr || (Rk.get(k) || {}).tr || "", s }) };
+    (A || []).forEach(x => { if (Rk.has(hnKey(x.w))) add(x, "both") });
+    for (let i = 0; i < 6; i++) { if (A && A[i]) add(A[i], "ai"); if (R && R[i]) add(R[i], "k") }
+    return out.slice(0, 6);
+  }
+  async function hnBrain(g, c) {             // у преподавателя: что сказал ученик (📖) → правила (+ речь преподавателя, + выученное) → модель → вместе
+    if (!g || G[cur] !== g) return; HN.g = g; HN.lastCtx = c; HN.said = String(c.tx || "").split(/\s+/).filter(Boolean).slice(-60); hnGood(g);
+    const R = await hnRules(g, HN.said, Date.now() - HN.tAt < 40000 ? HN.tsaid : []); HN.R = R;
+    if (R.length && G[cur] === g && Date.now() > HN.aiUntil) { const M = hnMix(R, []); hnShow(M, "k"); if (IN_MEET) hnSend({ hw: M, n: g.num, src: "k" }) }
+    hnAsk(g, c);
+  }
+  async function hnGood(g) {                 // выученное вечером: слова, которые ученики потом говорили в этом задании
+    try { const H_ = window.parent.sdHear; if (!H_ || !H_.hintGood) return; const L = await H_.hintGood(hnTask(g)); HN.goodL = L || []; HN.good = new Set(HN.goodL.map(hnKey).filter(Boolean)) } catch (e) { }
+  }
+  const hnTask = g => (location.pathname.split("/").slice(-2).join("/").replace(/_\d{4}-\d\d-\d\d/, "") + "|" + (g ? g.num : "")).slice(0, 120);
+  function hnLogShow(W, src) {
+    const g = G[cur], now = Date.now(); if (!g) return;
+    (W || []).forEach(x => { const k = g.num + "|" + hnKey(x.w); if (!hnKey(x.w)) return; const o = HN.shown.get(k);
+      if (o && now - o.at < 90000) { o.at = now; return }
+      const s = x.s || src || "k"; HN.shown.set(k, { w: x.w, s, at: now, hit: false, ex: g.num }); (HN.st[s] || HN.st.k)[0]++;
+      hnLog({ ev: "show", w: x.w, s, task: hnTask(g) }) });
+  }
+  const hnHitNow = w => Date.now() - (HN.hitAt.get(hnKey(w)) || 0) < 5000;
+  function hnHitCheck(text) {                // законченная фраза ученика: какие из недавно подсказанных слов он сказал сам
+    if (!hnIsT()) return; const g = G[cur]; if (!g) return; const S = new Set((String(text).match(/[A-Za-zÄÖÜäöüß]+/g) || []).map(hnStem)), now = Date.now();
+    HN.shown.forEach(o => { if (o.hit || o.ex !== g.num || now - o.at > 120000) return; const K = hnKey(o.w).split(" ").filter(Boolean);
+      if (!K.length || !K.every(x => S.has(x))) return; o.hit = true; (HN.st[o.s] || HN.st.k)[1]++;
+      hnLog({ ev: "hit", w: o.w, s: o.s, task: hnTask(g) }); hnHitMark(o.w); hnSend({ hh: o.w }) });
+    hnStat();
+  }
+  function hnHitMark(w) { const k = hnKey(w); HN.hitAt.set(k, Date.now());
+    if (!HN.words.some(x => hnKey(x.w) === k) && HN.recent.has(k)) { hnShow([HN.recent.get(k)].concat(HN.words).slice(0, 6), HN.src); return } document.querySelectorAll(".sd-gm-frost .fr-h, .sd-gm-hnbar span").forEach(e => { if (e.dataset.k === k) { e.classList.remove("hit"); void e.offsetWidth; e.classList.add("hit") } }) }
+  function hnLog(o) { try { const H_ = window.parent.sdHear; if (H_ && H_.hintLog) H_.hintLog(o) } catch (e) { } }
+  function hnStat() {                        // у преподавателя: сколько подсказанного ученик сказал сам (за урок) и за 7 дней по вечернему разбору
+    let b = document.querySelector(".sd-gm-hnst"); const S = HN.st, any = S.ai[0] + S.k[0] + S.both[0];
+    if (!hnIsT() || !any) { if (b) b.remove(); return }
+    if (!b) { b = document.createElement("div"); b.className = "sd-gm-hnst"; document.body.appendChild(b); try { const H_ = window.parent.sdHear; if (H_ && H_.hintStat) H_.hintStat().then(w => { HN.wk = w; hnStat() }) } catch (e) { } }
+    const L = lang() === "uk" ? { ai: "модель", k: "сайт", both: "разом", t: "Підказки: скільки з показаних слів учень потім сказав сам (за урок)", w: "за 7 днів", me: "враховує й вашу мову" }
+      : { ai: "модель", k: "сайт", both: "вместе", t: "Подсказки: сколько из показанных слов ученик потом сказал сам (за урок)", w: "за 7 дней", me: "учитывает и вашу речь" };
+    const f = k => `<span class="s-${k}"><b>${L[k]}</b> ${S[k][1]}/${S[k][0]}</span>`, W = HN.wk, pc = a => a && a[0] ? Math.round(100 * a[1] / a[0]) + "%" : "—";
+    b.innerHTML = `💭 ${f("both")}${f("ai")}${f("k")}${HN.tv ? ` <i title="${L.me}">🎙</i>` : ""}${W ? `<small>${L.w}: ${L.ai} ${pc(W.ai)} · ${L.k} ${pc(W.k)}</small>` : ""}`; b.title = L.t;
+  }
+  /* речь преподавателя в говорении — тоже подсказка «о чём речь» (его компьютер, распознавание браузера; только когда у ученика идёт 📖) */
+  function tvTick() {
+    const g = G[cur], want = IN_MEET && hnIsT() && !HN.tvOff && SRC && g && ON && rdSpeak(g) && RD.peer && RD.peer.on && RD.peer.n === g.num;
+    if (want && !HN.tv) tvStart(); else if (!want && HN.tv) tvStop();
+  }
+  function tvStart() {
+    let r; try { r = new SRC() } catch (e) { HN.tvOff = true; return }
+    r.lang = srLang(khTL()); r.continuous = true; r.interimResults = false; r.maxAlternatives = 1; HN.tv = r; hnStat();
+    r.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) { const W = String(e.results[i][0].transcript).split(/\s+/).filter(Boolean);
+      if (!W.length) continue; HN.tsaid = HN.tsaid.concat(W).slice(-30); HN.tAt = Date.now(); const g = G[cur]; if (g && HN.lastCtx && HN.lastCtx.n === g.num) hnBrain(g, HN.lastCtx);
+      else if (g) hnBrain(g, { n: g.num, tx: "", it: (hvItems(g).map(txt).join(" / ") || "").replace(/\s+/g, " ").slice(0, 300) }) } };
+    r.onerror = e => { if (/not-allowed|service-not-allowed|audio-capture|language-not-supported/.test(e.error || "")) { HN.tvOff = true; tvStop() } };
+    r.onend = () => { if (HN.tv !== r) return; HN.tv = null; setTimeout(tvTick, 300) };
+    try { r.start() } catch (e) { HN.tv = null }
+  }
+  function tvStop() { const r = HN.tv; HN.tv = null; if (r) try { r.abort() } catch (e) { } hnStat() }
+  setInterval(tvTick, 2500);
+  window.__rd = { seq: g => rdSeq(g || G[cur]), heard: H => rdHeard(H.map(rdN)), st: () => RD, start: () => rdStart(G[cur]), stop: () => rdStop(), mapSend: () => rdMapSend(), hn: () => HN };      // для проверки
   /* =================== 🧠 Sprich-Kern · Слух: ответ ученика голосом в видеоуроке (15.12, просьба преподавателя) ===================
      hear.js (Meet, у преподавателя) шлёт фразы ученика «слуху» на Mac (Whisper) и отдаёт результат сюда:
      sdHearCtx() — что на экране, когда ученик заговорил (упражнение, пункты текущего куска, ключи); sdHearRes(r, ctx) — что сделать со сказанным:
@@ -2694,7 +2769,14 @@ html.fx .page .gm-show .gap.ia-w.fx-wr{color:#A93E2C!important;background:rgba(2
 .sd-gm-frost .fr-h{position:absolute;translate:-50% -50%;display:flex;flex-direction:column;align-items:center;white-space:nowrap;opacity:0;animation:frHin 1.1s ease forwards;animation-delay:var(--d)}
 .sd-gm-frost .fr-h em{font:600 17px/1.15 "Onest",system-ui,sans-serif;font-style:normal;color:rgba(28,58,104,.42);letter-spacing:.01em;text-shadow:0 0 8px rgba(255,255,255,.95)}
 .sd-gm-frost .fr-h small{font:500 11.5px/1.2 "Onest",system-ui,sans-serif;color:rgba(60,84,120,.36);text-shadow:0 0 6px rgba(255,255,255,.95)}
-.sd-gm-frost .fr-h.ai em{color:rgba(64,42,150,.45)}
+.sd-gm-frost .fr-h.s-ai em{color:rgba(84,52,190,.5)}.sd-gm-frost .fr-h.s-both em{color:rgba(150,96,10,.55)}
+.sd-gm-frost .fr-h.hit em,.sd-gm-hnbar span.hit b{color:rgba(22,128,70,.75);animation:hnHit 1.6s ease}
+@keyframes hnHit{0%{text-shadow:0 0 0 rgba(40,200,110,0)}30%{text-shadow:0 0 14px rgba(40,200,110,.9),0 0 4px #fff}100%{text-shadow:0 0 8px rgba(255,255,255,.95)}}
+.sd-gm-hnbar span.s-ai b{color:rgba(84,52,190,.75)}.sd-gm-hnbar span.s-both b{color:rgba(150,96,10,.8)}
+.sd-gm-hnst{position:fixed;left:12px;bottom:12px;z-index:900;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;max-width:min(520px,60vw);padding:6px 12px;border-radius:12px;
+  background:rgba(255,255,255,.88);box-shadow:0 2px 10px rgba(30,50,90,.15);font:500 12.5px/1.3 "Onest",system-ui,sans-serif;color:#4A5672;pointer-events:auto}
+.sd-gm-hnst b{font-weight:600}.sd-gm-hnst .s-ai b{color:#5434BE}.sd-gm-hnst .s-both b{color:#96600A}.sd-gm-hnst .s-k b{color:#3C5478}.sd-gm-hnst small{flex-basis:100%;color:#8A93A8}.sd-gm-hnst i{font-style:normal}
+html:not(.gm-rd) .sd-gm-hnst{display:none}@media print{.sd-gm-hnst{display:none!important}}
 @keyframes frHin{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:blur(0)}}
 .sd-gm-hnbar{position:fixed;left:50%;bottom:74px;translate:-50% 0;z-index:900;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;max-width:min(680px,94vw);padding:8px 14px;border-radius:14px;
   background:rgba(232,242,252,.82);backdrop-filter:blur(6px);box-shadow:inset 0 0 12px rgba(200,225,248,.9);pointer-events:none;color:rgba(28,58,104,.75);font-size:14px}

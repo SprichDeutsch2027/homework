@@ -160,6 +160,13 @@
       const seen = new Set(), out = []; st.concat(gl).forEach(p => { if (p && p[0] && p[1] && p[0] !== p[1] && !seen.has(p[0])) { seen.add(p[0]); out.push([p[0], p[1]]) } });
       return out.slice(0, 80);
     },
+    /* 15.12 (вечер, 6): подсказки 💭 — что показано и что ученик потом сказал сам (дневник: data/<день>/<ученик>.hint), выученное вечером и итог за 7 дней */
+    hintLog(o) {
+      if (!o || !o.w) return; health().then(h => { if (!h) return; const r = (window.sdMeetRoom && window.sdMeetRoom()) || {};
+        fetch(API + "/hintlog", { method: "POST", body: JSON.stringify(Object.assign({ stu: stuKey(), room: r.lb || r.code || "", at: Date.now() }, o)) }).catch(() => { }) });
+    },
+    async hintGood(task) { const h = await health(); if (!h) return []; const M = await model(); return ((M.hints || {})[task] || []).concat(M.hint_good || []).slice(0, 14) },
+    async hintStat() { const h = await health(); if (!h) return null; const M = await model(); return (M.hint_stat || {})["7d"] || null },
     st: () => H, key: stuKey, tick
   };
 })();

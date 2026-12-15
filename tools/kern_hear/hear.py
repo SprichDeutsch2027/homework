@@ -17,7 +17,7 @@
 """
 import base64, datetime, http.server, io, json, os, queue, re, shutil, socketserver, subprocess, sys, threading, time, traceback, urllib.parse, urllib.request, uuid, wave
 
-V = 5
+V = 6
 BASE = os.path.dirname(os.path.abspath(__file__))
 DATA, CLIPS, REP, MODEL = (os.path.join(BASE, d) for d in ("data", "clips", "reports", "model"))
 for d in (DATA, CLIPS, REP, MODEL): os.makedirs(d, exist_ok=True)
@@ -102,7 +102,9 @@ HSYS = ("You are Sprich-Kern, a helper in a {L} lesson for adult learners (nativ
         "The learner is answering a speaking task aloud. Guess where the learner's thought is going and give 6 words that help them continue. "
         "Each item is ONE word or a two-word chunk: a noun with article, a verb, an adjective. Only very common words of level {lvl}. "
         "At least 4 items must come from the lesson words if they fit the topic. No phrases with prepositions, no sentences. "
-        "Never repeat words the learner already said. Answer ONLY with a JSON array of strings.\n"
+        "Never repeat words the learner already said. If the teacher just asked or said something, help the learner answer the teacher. "
+        "Site guesses are words the lesson page thinks fit; Helped before are words that earlier learners really used after such hints — prefer them when they fit. "
+        "Answer ONLY with a JSON array of strings.\n"
         "Example — learner said: \"Mein Wohnzimmer ist groß und\" → [\"hell\", \"das Sofa\", \"gemütlich\", \"das Fenster\", \"der Teppich\", \"schön\"]")
 def llm_hint(d):
     if not CFG.get("llm"): return {"ok": False, "err": "off"}
@@ -116,7 +118,11 @@ def llm_hint(d):
             from mlx_lm import generate
             L = {"de": "German", "en": "English"}.get(d.get("l"), "German")
             user = (f"Task: {str(d.get('task', ''))[:300]}\nQuestion: {str(d.get('item', ''))[:300]}\n"
-                    f"Lesson words: {', '.join(map(str, (d.get('words') or [])[:40]))}\nLearner said so far: \"{str(d.get('said', ''))[-500:]}\"\nSuggestions (JSON array):")
+                    f"Lesson words: {', '.join(map(str, (d.get('words') or [])[:40]))}\n"
+                    + (f"Teacher said: \"{str(d.get('tch', ''))[-300:]}\"\n" if d.get("tch") else "")
+                    + (f"Site guesses: {', '.join(map(str, (d.get('site') or [])[:6]))}\n" if d.get("site") else "")
+                    + (f"Helped before: {', '.join(map(str, (d.get('good') or [])[:10]))}\n" if d.get("good") else "")
+                    + f"Learner said so far: \"{str(d.get('said', ''))[-500:]}\"\nSuggestions (JSON array):")
             msgs = [{"role": "system", "content": HSYS.format(L=L, lvl=str(d.get("lvl") or "A2")[:3])}, {"role": "user", "content": user}]
             prompt = LLM["tok"].apply_chat_template(msgs, add_generation_prompt=True, tokenize=False)
             t0 = time.time(); out = generate(LLM["m"], LLM["tok"], prompt=prompt, max_tokens=70, verbose=False); ms = int((time.time() - t0) * 1000)
@@ -317,6 +323,12 @@ class H(http.server.BaseHTTPRequestHandler):
                      "ex": str(d.get("ex") or "")[:20], "text": str(d["text"])[:400], "c": round(float(d.get("c") or 0), 3)}
                 dd = os.path.join(DATA, today()); os.makedirs(dd, exist_ok=True)
                 with LOCK, open(os.path.join(dd, slug(o["stu"]) + ".rdlog"), "a", encoding="utf-8") as f: f.write(json.dumps(o, ensure_ascii=False) + "\n")
+                return self.send(200, {"ok": True})
+            if u.path == "/hintlog" and d.get("w"):                  # v6: подсказки 💭 — показано / ученик потом сказал сам (train.py → выученное и итог)
+                o = {"t": now().isoformat(timespec="seconds"), "at": int(d.get("at") or time.time() * 1000), "stu": str(d.get("stu") or "")[:40], "ev": "hit" if d.get("ev") == "hit" else "show",
+                     "w": str(d["w"])[:40], "s": d.get("s") if d.get("s") in ("ai", "k", "both") else "k", "task": str(d.get("task") or "")[:120]}
+                dd = os.path.join(DATA, today()); os.makedirs(dd, exist_ok=True)
+                with LOCK, open(os.path.join(dd, slug(o["stu"]) + ".hint"), "a", encoding="utf-8") as f: f.write(json.dumps(o, ensure_ascii=False) + "\n")
                 return self.send(200, {"ok": True})
             if u.path == "/verdict" and d.get("id"):
                 side_write("verdicts.jsonl", {k: d[k] for k in ("id", "v", "ex", "item", "key", "fill", "near", "said") if k in d}); return self.send(200, {"ok": True})

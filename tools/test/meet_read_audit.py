@@ -47,7 +47,7 @@ def mk(browser, W, H, les, nick=None):
     ctx.route(lambda u: not u.startswith("http://localhost:8123") and not u.startswith("https://script.google.com") and "127.0.0.1" not in u, lambda r: r.abort())
     init = f"localStorage.setItem('wr_ui_l', 'ru'); localStorage.setItem('sd_meet_pub', '127.0.0.1:9002'); sessionStorage.setItem('sd_meet_page', '{SITE}{les}');"
     if nick: init += f"localStorage.setItem('sd_acc', JSON.stringify({{nick: '{nick}', tok: 'tok1'}}));"
-    if not nick: init += FAKESR
+    init += FAKESR          # 15.12 (вечер, 6): и у учителя — его речь в говорении
     ctx.add_init_script(init); return ctx
 W_ = "document.querySelector('#mt-site').contentWindow"
 
@@ -85,6 +85,21 @@ try:
             hs = sp.evaluate(f"() => [...{F}.document.querySelectorAll('.sd-gm-frost .fr-h em, .sd-gm-hnbar b')].map(x => x.textContent)")      # без круга (зеркало) — полоской
             ht = tp.evaluate(f"() => [...{F}.document.querySelectorAll('.sd-gm-frost .fr-h em')].map(x => x.textContent)")
             ok(len(hs) >= 3 and hs == ht, f"наводящие слова у ученика {hs} и у учителя {ht}")
+            # 15.12 (вечер, 6): у учителя — источник слова (сайт / модель / вместе) и счёт «сказал сам»; у ученика — без пометок
+            srcT = tp.evaluate(f"() => [...{F}.document.querySelectorAll('.sd-gm-frost .fr-h')].map(x => [...x.classList].filter(c => c.startsWith('s-')).join(''))")
+            srcS = sp.evaluate(f"() => [...{F}.document.querySelectorAll('.sd-gm-frost .fr-h, .sd-gm-hnbar span')].map(x => [...x.classList].filter(c => c.startsWith('s-')).join(''))")
+            ok(srcT and all(srcT) and not any(srcS), f"источник слова виден только учителю: учитель {srcT} · ученик {srcS}")
+            w0 = ht[0] if ht else "bedroom"
+            sp.evaluate(f"() => {F}.__say('and the children can play in the ' + {json.dumps(w0)}, true)"); sp.wait_for_timeout(2500)
+            hitT = tp.evaluate(f"() => [...{F}.document.querySelectorAll('.sd-gm-frost .fr-h.hit em')].map(x => x.textContent)")
+            hitS = sp.evaluate(f"() => [...{F}.document.querySelectorAll('.sd-gm-frost .fr-h.hit em, .sd-gm-hnbar span.hit b')].map(x => x.textContent)")
+            pill = tp.evaluate(f"() => {{ const b = {F}.document.querySelector('.sd-gm-hnst'); return b ? b.textContent : '' }}")
+            ok(w0 in hitT and w0 in hitS and "1/" in pill, f"слово «{w0}» ученик сказал сам — отмечено у обоих: {hitT} / {hitS}; счёт: {pill!r}")
+            tv = tp.evaluate(f"() => !!{F}.__rd.hn().tv")
+            ok(tv, "у учителя слушается и его речь (в говорении, пока у ученика 📖)")
+            tp.evaluate(f"() => {F}.__say('what can you see from your window', true)"); tp.wait_for_timeout(2500)
+            ts = tp.evaluate(f"() => {F}.__rd.hn().tsaid.join(' ')")
+            ok("window" in ts, f"речь учителя учтена в подсказках: {ts!r}")
             if SHOT: tp.screenshot(path="/tmp/hn_t.png"); sp.screenshot(path="/tmp/hn_s.png")
             if errs: ok(False, "JS: " + "; ".join(errs[:3]))
             tc.close(); sc.close(); br.close(); raise SystemExit
