@@ -856,6 +856,12 @@
     box.querySelector(".sd-gm-lwn").innerHTML = N_.length ? N_.map(o => `<button type="button" data-w="${esc(o.lem)}"><b lang="${tl}">${esc(o.lem)}</b> <span>${esc(o.tr)}</span></button>`).join("") : `<i>${esc(RTX.nwNo)}</i>`;
     re();
   }
+  /* 📖 есть, где есть что читать и проверять: текст, пропуски, выбор [A / B] или пункты с ключом (кирпичики, перевод, ответы с образцом); нет — у пар, правил и открытого говорения */
+  function rdCan(g) {
+    if (g.kind !== "ex" || (g.ckK && g.ckK.kind === "match") || g.el.querySelector(".match")) return false;
+    if (!g.oral && g.el.querySelector(".reading .gap, .it .gap, .ia-pick, .reading p")) return true;
+    try { return hvItems(g).some(it => (itemKey(g, it) || []).length) } catch (e) { return false }
+  }
   function rimSync() {
     if (!RG.on) return; const g = G[cur]; if (!g) return; if (!rimB.parentNode) document.body.appendChild(rimB);
     const h = g.el.querySelector("h2,h3"), tp = ringEl.querySelector(".sd-gm-rtx textPath"); if (tp) tp.textContent = secShort(g);
@@ -879,7 +885,7 @@
       if (popEl.hidden) return; popEl._keep = true; if (LESSON) lwFill(g, popEl.querySelector(".sd-gm-lw"), rb, pics.length); const ps = popEl.querySelector(".sd-gm-picslot"); if (ps) pics.forEach(x => { const k = x.cloneNode(true); k.removeAttribute("style"); k.className = "sd-gm-pic"; ps.appendChild(k) });
       if (bank) bankIn(bank); if (pics.length) { picPlace(g, rb); popEl.querySelectorAll(".sd-gm-pic img").forEach(im => { if (!im.complete) im.onload = () => picPlace(g, rb) }) } } });
     if (g.el.querySelector(".sd-va-b,.sd-gm-dmic")) tools.push({ ico: "🎤", t: RTX.mic, fn: micGo });
-    if (g.kind === "ex" && !g.oral && g.el.querySelector(".reading .gap, .it .gap, .ia-pick, .reading p")) { const on = (RD.on && RD.g === g) || !!(RD.peer && RD.peer.on && RD.peer.n === g.num);
+    if (rdCan(g)) { const on = (RD.on && RD.g === g) || !!(RD.peer && RD.peer.on && RD.peer.n === g.num);
       tools.push({ ico: "📖", t: on ? RDT.stop : RDT.btn, on, fn: () => rdToggle(g) }) }      // 15.12: чтение вслух под присмотром Sprich-Kern
     const scb = [...page.querySelectorAll(":scope>.sc-bar")].find(b => b.dataset.ex === g.num), scc = scb && scb.querySelector(".sc-chk");
     if (scc) tools.push({ ico: "✔️", t: RTX.chk, fn: rb => {       // самопроверка ЕПД: результат и ключ — во всплывашке (второе нажатие закрывает)
@@ -2077,9 +2083,13 @@
   function rdSession() {
     let r; try { r = new SRC() } catch (e) { return rdStop(false, "unsup") }
     r.lang = srLang(khTL()); r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
-    let fin = "";
+    let fin = "", nf = 0;
     r.onresult = e => { let f = "", it = ""; for (let i = 0; i < e.results.length; i++) { const x = e.results[i]; if (x.isFinal) f += " " + x[0].transcript; else it += " " + x[0].transcript }
-      fin = f; RD.heardAny = true; rdHeard(RD.base.concat(rdWords(f), rdWords(it))) };
+      fin = f; RD.heardAny = true; rdHeard(RD.base.concat(rdWords(f), rdWords(it)));
+      /* 15.12: законченная фраза — ещё и ответ на пункт целиком: кирпичики, перевод, пункт с ключом (как у 🧠 «слуха») */
+      for (; nf < e.results.length && e.results[nf].isFinal; nf++) { const g = RD.g; if (!RD.on || !g || G[cur] !== g) break;
+        const H = rdWords(e.results[nf][0].transcript).filter(w => !HV_FILL.test(w)); if (H.length < 2) continue;
+        const w = hvWhole(g, H); if (w.okIt && !w.okIt.querySelector(".sd-gm-hv")) hvOk(g, w.okIt, true) } };
     r.onerror = e => { if (/not-allowed|service-not-allowed|audio-capture|language-not-supported/.test(e.error || "") || (e.error === "network" && !RD.heardAny)) rdStop(false, e.error) };
     r.onend = () => { if (RD.sr !== r) return; RD.base = RD.base.concat(rdWords(fin)).slice(-600); if (RD.on) setTimeout(() => { if (RD.on && RD.sr === r) rdSession() }, 120) };
     RD.sr = r; try { r.start() } catch (e) { rdStop(false, "start") }
@@ -2177,17 +2187,26 @@
         if (t.t === "g") { if (document.activeElement === t.el || !t.f || t.A.some(A => A.join(" ") === rdWords(txt(t.el)).join(" "))) return; t.el.classList.remove("fx-ok", "fx-wr"); fxFix(g, t.el, t.f, [...t.f].map(() => true)); fills++ }
         else if (opt && !opt.classList.contains("on")) { opt.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true })); opt.click(); fills++ } }) }
     // 2–3) пункт целиком
-    for (const it of its) {
+    const W_ = hvWhole(g, H, its); okIt = W_.okIt; near = W_.near; keyed = W_.keyed;
+    const v = fills || okIt ? "ok" : keyed && near >= .34 ? "bad" : "free";
+    if (v === "ok") hvOk(g, okIt || its.find(x => seq.some(t => x.contains(t.n ? t.n.parentElement : t.el))), !!okIt);
+    return { v, ex: g.num, item: okIt ? hvNum(okIt) : (its.length === 1 ? hvNum(its[0]) : ""), fill: fills, near: +near.toFixed(2), said: (r.fixed || r.text).slice(0, 300) };
+  };
+  /* пункт целиком совпал с ключом (кирпичики встают сами) — общее для 🧠 «слуха» и 📖 чтения вслух */
+  function hvWhole(g, H, its) {
+    let okIt = null, near = 0, keyed = false;
+    for (const it of its || hvItems(g)) {
       const K = itemKey(g, it) || []; if (!K.length) continue; keyed = true;
       for (const k of K) { const kw = rdWords(k.replace(/\s*\([^)]*\)\s*/g, " ")), s = hvSim(H, kw); near = Math.max(near, s);
         if (s >= .999 || (kw.length >= 5 && s >= .86)) { okIt = it; if (it.querySelector(".ia-parts .ia-chip:not(.ia-used)")) hvBricks(it, k); break } }
       if (okIt) break;
     }
-    const v = fills || okIt ? "ok" : keyed && near >= .34 ? "bad" : "free";
-    if (v === "ok") { cheer(); const it = okIt || its.find(x => seq.some(t => x.contains(t.n ? t.n.parentElement : t.el))); if (it && (okIt || !it.querySelector(".gap.ia-w,.ia-pick"))) hvMark(g, it);
-      if (okIt && g.fx && g.cks && RG.on) { const k0 = g.ck; setTimeout(() => { if (G[cur] === g && g.ck === k0 && g.cks && k0 < g.cks.length - 1) ckGo(k0 + 1) }, 2600) } }
-    return { v, ex: g.num, item: okIt ? hvNum(okIt) : (its.length === 1 ? hvNum(its[0]) : ""), fill: fills, near: +near.toFixed(2), said: (r.fixed || r.text).slice(0, 300) };
-  };
+    return { okIt, near, keyed };
+  }
+  function hvOk(g, it, whole) {
+    cheer(); if (it && (whole || !it.querySelector(".gap.ia-w,.ia-pick"))) hvMark(g, it);
+    if (whole && g.fx && g.cks && RG.on) { const k0 = g.ck; setTimeout(() => { if (G[cur] === g && g.ck === k0 && g.cks && k0 < g.cks.length - 1) ckGo(k0 + 1) }, 2600) }
+  }
   function hvRecv(m) { const g = G.find(x => x.num === m.ex); if (!g) return; const it = [...g.el.querySelectorAll("p,li")].find(x => hvNum(x) === String(m.it)); if (it) { hvMark(g, it, true); if (g === G[cur]) cheer() } }
 
   async function listen(l, onInt, onProg, onRec) {
