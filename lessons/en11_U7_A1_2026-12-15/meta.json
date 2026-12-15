@@ -118,5 +118,154 @@
   }
  ],
  "part2": true,
- "part3": true
+ "part3": true,
+ "words": [
+  {
+   "w": "an apartment /əˈpɑrtmənt/",
+   "tr": "квартира",
+   "ex": "Our apartment is small but nice.",
+   "ext": "Наша квартира маленькая, но уютная.",
+   "k": "c"
+  },
+  {
+   "w": "a house /haʊs/ (houses)",
+   "tr": "дом (частный)",
+   "ex": "They live in a white house.",
+   "ext": "Они живут в белом доме.",
+   "k": "c"
+  },
+  {
+   "w": "a kitchen /ˈkɪtʃən/",
+   "tr": "кухня",
+   "ex": "Dad cooks in the kitchen.",
+   "ext": "Папа готовит на кухне.",
+   "k": "c"
+  },
+  {
+   "w": "a bathroom /ˈbæθˌrum/",
+   "tr": "ванная (комната)",
+   "ex": "Our bathroom has a big mirror.",
+   "ext": "В нашей ванной большое зеркало.",
+   "k": "c"
+  },
+  {
+   "w": "a bedroom /ˈbɛdˌrum/",
+   "tr": "спальня",
+   "ex": "My bedroom is quiet.",
+   "ext": "Моя спальня тихая.",
+   "k": "c"
+  },
+  {
+   "w": "a living room /ˈlɪvɪŋ ˌrum/",
+   "tr": "гостиная",
+   "ex": "We watch TV in the living room.",
+   "ext": "Мы смотрим телевизор в гостиной.",
+   "k": "c"
+  },
+  {
+   "w": "a toilet /ˈtɔɪlət/",
+   "tr": "унитаз (в США комната — the bathroom)",
+   "ex": "The toilet is new.",
+   "ext": "Унитаз новый.",
+   "k": "c"
+  },
+  {
+   "w": "an elevator /ˈɛləˌveɪtər/",
+   "tr": "лифт",
+   "ex": "Our building has an elevator.",
+   "ext": "В нашем доме есть лифт.",
+   "k": "c"
+  },
+  {
+   "w": "a yard /jɑrd/",
+   "tr": "двор (у дома)",
+   "ex": "The yard is green in May.",
+   "ext": "В мае во дворе всё зелёное.",
+   "k": "c"
+  },
+  {
+   "w": "a front door /ˌfrʌnt ˈdɔr/",
+   "tr": "входная дверь",
+   "ex": "Our front door is red.",
+   "ext": "Наша входная дверь красная.",
+   "k": "c"
+  },
+  {
+   "w": "a window /ˈwɪndoʊ/",
+   "tr": "окно",
+   "ex": "Open the window, please.",
+   "ext": "Открой окно, пожалуйста.",
+   "k": "c"
+  },
+  {
+   "w": "a cabinet /ˈkæbənət/",
+   "tr": "шкаф (с дверцами)",
+   "ex": "The glasses are in the cabinet.",
+   "ext": "Стаканы в шкафу.",
+   "k": "c"
+  },
+  {
+   "w": "a shower /ˈʃaʊər/",
+   "tr": "душ",
+   "ex": "I take a shower every morning.",
+   "ext": "Я принимаю душ каждое утро.",
+   "k": "c"
+  },
+  {
+   "w": "a key /ki/ (keys)",
+   "tr": "ключ",
+   "ex": "Here's your key!",
+   "ext": "Вот твой ключ!",
+   "k": "c"
+  },
+  {
+   "w": "a light /laɪt/",
+   "tr": "свет; лампа",
+   "ex": "Turn on the light, please.",
+   "ext": "Включи свет, пожалуйста.",
+   "k": "c"
+  },
+  {
+   "w": "the stairs /stɛrz/",
+   "tr": "лестница",
+   "ex": "The stairs are very old.",
+   "ext": "Лестница очень старая.",
+   "k": "s"
+  },
+  {
+   "w": "a shelf /ʃɛlf/ (shelves)",
+   "tr": "полка",
+   "ex": "The shelf is full of books.",
+   "ext": "Полка полна книг.",
+   "k": "s"
+  },
+  {
+   "w": "a corner /ˈkɔrnər/",
+   "tr": "угол",
+   "ex": "The lamp is in the corner.",
+   "ext": "Лампа в углу.",
+   "k": "s"
+  },
+  {
+   "w": "the hall /hɔl/",
+   "tr": "коридор, прихожая",
+   "ex": "Leave your coat in the hall.",
+   "ext": "Оставь пальто в прихожей.",
+   "k": "s"
+  },
+  {
+   "w": "look for /ˈlʊk ˌfɔr/",
+   "tr": "искать",
+   "ex": "I'm looking for my phone.",
+   "ext": "Я ищу свой телефон.",
+   "k": "s"
+  },
+  {
+   "w": "bright /braɪt/",
+   "tr": "светлый, яркий",
+   "ex": "The room is bright and warm.",
+   "ext": "Комната светлая и тёплая.",
+   "k": "s"
+  }
+ ]
 }
