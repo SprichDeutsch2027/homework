@@ -17,7 +17,7 @@
 """
 import base64, datetime, http.server, io, json, os, queue, re, shutil, socketserver, subprocess, sys, threading, time, traceback, urllib.parse, urllib.request, uuid, wave
 
-V = 2
+V = 3
 BASE = os.path.dirname(os.path.abspath(__file__))
 DATA, CLIPS, REP, MODEL = (os.path.join(BASE, d) for d in ("data", "clips", "reports", "model"))
 for d in (DATA, CLIPS, REP, MODEL): os.makedirs(d, exist_ok=True)
@@ -45,12 +45,29 @@ def load_engine():
             ENGINE.update(name="faster", mod=WhisperModel(CFG.get("fw_model", "small"), device="cpu", compute_type="int8"))
         except Exception as e2:
             ENGINE.update(err=f"нет распознавателя: {e1}; {e2}"); log("⚠", ENGINE["err"]); return
-    try:
-        import numpy as np
-        transcribe(np.zeros(16000, dtype=np.float32), "de")         # прогрев: модель грузится в память один раз
-        ENGINE["ready"] = True; log("слух готов:", ENGINE["name"], CFG["model"] if ENGINE["name"] == "mlx" else CFG.get("fw_model", "small"))
-    except Exception as e:
-        ENGINE["err"] = str(e); log("⚠ прогрев:", e); traceback.print_exc()
+    ENGINE["ready"] = True; log("слух готов:", ENGINE["name"], CFG["model"] if ENGINE["name"] == "mlx" else CFG.get("fw_model", "small"), "(модель грузится при первой фразе / /warm)")
+
+# v3 (15.12): «слух» не держит модель в памяти весь день — грузит при первой фразе урока (или /warm, когда видеоурок включает слушание)
+# и выгружает после простоя (whisper_idle_min, 20 мин): на Mac с 8 ГБ памяти в остальное время он почти ничего не занимает.
+WH = {"loaded": False, "at": 0.0}
+def warm():
+    if WH["loaded"] or not ENGINE["ready"]: return
+    import numpy as np
+    with MLX:
+        if WH["loaded"]: return
+        t0 = time.time(); transcribe(np.zeros(16000, dtype=np.float32), "de"); WH["loaded"] = True; WH["at"] = time.time()
+    log(f"модель распознавания загружена за {time.time() - t0:.1f} с")
+def whisper_janitor():
+    while True:
+        time.sleep(60)
+        if WH["loaded"] and ENGINE["name"] == "mlx" and time.time() - WH["at"] > 60 * float(CFG.get("whisper_idle_min", 20)) and JOBS.empty():
+            with MLX:
+                try:
+                    from mlx_whisper.transcribe import ModelHolder; ModelHolder.model = None; ModelHolder.model_path = None
+                    import gc, mlx.core as mx; gc.collect(); (getattr(mx, "clear_cache", None) or mx.metal.clear_cache)()
+                except Exception: traceback.print_exc()
+                WH["loaded"] = False
+            log("модель распознавания выгружена (простой) — память свободна")
 
 HALLU = re.compile(r"untertitel|amara\.org|vielen dank (fürs|für's) zuschauen|thank(s| you) for watching|subscribe|copyright|www\.|\.com\b|♪", re.I)
 FILL = re.compile(r"^(äh+m*|ähm+|öhm|ehm+|hm+|mhm|uh+m*|um+|er+m*|erm|aha)$", re.I)
@@ -157,7 +174,8 @@ def worker():
             if time.time() - job["at"] > 25: job["res"] = {"ok": False, "err": "late"}; continue          # слишком старая фраза — пропускаем, урок ушёл дальше
             pcm, ctx = job["pcm"], job["ctx"]; dur = len(pcm) / 32000
             a = np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768.0
-            with MLX: t0 = time.time(); text, W, ns = transcribe(a, ctx.get("l") or "de"); ms = int((time.time() - t0) * 1000)
+            warm()
+            with MLX: t0 = time.time(); text, W, ns = transcribe(a, ctx.get("l") or "de"); ms = int((time.time() - t0) * 1000); WH["at"] = time.time()
             if not W or ns > 0.6 and all(w[3] < 0.5 for w in W) or HALLU.search(text):
                 log(f"пропуск ({dur:.1f} с, тишина {ns:.2f}): {text[:60]!r}"); job["res"] = {"ok": True, "id": "", "text": "", "skip": 1, "ms": ms}; continue
             cid = now().strftime("%Y-%m-%d_%H%M%S_") + uuid.uuid4().hex[:6]
@@ -261,7 +279,7 @@ class H(http.server.BaseHTTPRequestHandler):
         u = urllib.parse.urlparse(self.path); q = urllib.parse.parse_qs(u.query)
         if u.path in ("/", "/health"):
             if STATS["day"] != today(): STATS.update(day=today(), sec=0.0, n=0)
-            return self.send(200, {"v": V, "engine": ENGINE["name"], "model": CFG["model"], "ready": ENGINE["ready"], "err": ENGINE["err"], "queue": JOBS.qsize(), "llm": CFG.get("llm") if LLM["m"] is not None else "",
+            return self.send(200, {"v": V, "engine": ENGINE["name"], "model": CFG["model"], "ready": ENGINE["ready"], "err": ENGINE["err"], "queue": JOBS.qsize(), "llm": CFG.get("llm") if LLM["m"] is not None else "", "loaded": WH["loaded"],
                                    "today": {"min": round(STATS["sec"] / 60, 1), "n": STATS["n"]}})
         if u.path == "/kern": return self.send(200, open(os.path.join(BASE, "review.html"), encoding="utf-8").read(), "text/html; charset=utf-8")
         if u.path == "/days": return self.send(200, sorted([d for d in os.listdir(DATA) if re.match(r"\d{4}-\d\d-\d\d$", d)], reverse=True)[:60])
@@ -291,6 +309,7 @@ class H(http.server.BaseHTTPRequestHandler):
                 return self.send(200, job["res"] or {"ok": False, "err": "timeout"})
             d = json.loads(self.body(200_000) or b"{}")
             if u.path == "/hint": return self.send(200, llm_hint(d))
+            if u.path == "/warm": threading.Thread(target=warm, daemon=True).start(); return self.send(200, {"ok": True, "loaded": WH["loaded"]})
             if u.path == "/verdict" and d.get("id"):
                 side_write("verdicts.jsonl", {k: d[k] for k in ("id", "v", "ex", "item", "key", "fill", "near", "said") if k in d}); return self.send(200, {"ok": True})
             if u.path == "/fix" and d.get("id"):
@@ -312,4 +331,5 @@ if __name__ == "__main__":
     threading.Thread(target=mailer, daemon=True).start()
     threading.Thread(target=janitor, daemon=True).start()
     threading.Thread(target=llm_janitor, daemon=True).start()
+    threading.Thread(target=whisper_janitor, daemon=True).start()
     TS(("127.0.0.1", int(CFG["port"])), H).serve_forever()

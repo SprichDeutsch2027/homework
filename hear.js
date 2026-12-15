@@ -95,6 +95,7 @@
       const z = H.ac.createGain(); z.gain.value = 0; H.src.connect(H.node); H.node.connect(z); z.connect(H.ac.destination);
       if (H.ac.state !== "running") await H.ac.resume().catch(() => { });
       H.track = track; H.run = true; buf = new Float32Array(0); pre = []; seg = null; badge();
+      fetch(API + "/warm", { method: "POST", body: "{}" }).catch(() => { });        // «слух» грузит модель заранее (в остальное время она не держится в памяти)
     } catch (e) { stop(); H.err = "cap" }
   }
   function stop() {
