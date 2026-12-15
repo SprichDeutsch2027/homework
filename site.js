@@ -714,7 +714,7 @@
   const TRB = 1024, TRD = "words/data/tr2/";
   const trH = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0 } return h };
   const trC = {};
-  const trGet = (tl, f) => trC[tl + f] || (trC[tl + f] = fetch(BASE + TRD + tl + "/" + f + ".json?v=4").then(r => r.ok ? r.json() : {}).catch(() => { delete trC[tl + f]; return {} }));
+  const trGet = (tl, f) => trC[tl + f] || (trC[tl + f] = fetch(BASE + TRD + tl + "/" + f + ".json?v=5").then(r => r.ok ? r.json() : {}).catch(() => { delete trC[tl + f]; return {} }));
   /* значение в словаре: номер леммы; [сущ., другое] — по большой букве; [сущ. или -1, прилагательное, глагол] — причастие: глагол, если рядом haben / sein / werden */
   const AUX = /(^|[^a-zäöüß])(habe|hast|hat|haben|habt|hatte|hattest|hatten|hättest|hätte|hätten|bin|bist|ist|sind|seid|war|warst|waren|wäre|wird|wirst|werden|wurde|wurden|worden)([^a-zäöüß]|$)/i;
   const trId = async (tl, k, noun, sent) => { const v = (await trGet(tl, "f" + (trH(k) % TRB).toString(16).padStart(3, "0")))[k];
