@@ -35,6 +35,7 @@
     num: /^(null|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|\w*zehn|\w*zig|\w*ßig|hundert|tausend|(erst|zweit|dritt|viert|fünft|sechst|siebt|acht|neunt|zehnt|elft|zwölft|\w+zehnt|\w+zigst|\w+ßigst|hundertst)e[nmrs]?|\d+\.?)$/,
     poss: /^(mein|dein|sein|ihr|unser|euer|eur)(e|en|em|er|es)?$/
   };
+  const ORD = /^(erst|zweit|dritt|viert|fünft|sechst|sieb(en)?t|acht|neunt|zehnt|elft|zwölft|\w+zehnt|\w+zigst|\w+ßigst|hundertst|tausendst)e[nmrs]?$/;   // 15.12: порядковые (am zehnten Mai)
   const isArt = w => DE.artD.has(w) || DE.artI.has(w) || DE.kein.has(w);
   const isPrep = w => DE.pA.has(w) || DE.pD.has(w) || DE.pW.has(w) || DE.contr.has(w) || DE.pG.has(w);
   const isAux = w => DE.sein.has(w) || DE.haben.has(w) || DE.werden.has(w);
@@ -45,6 +46,7 @@
   /* одна пара «у ученика — в ключе» (слово может отсутствовать: "") → темы {g, t?: предпочтительные таблички}; prev / next — соседи в ключе */
   function clsDE(A, B, prevK, nextK, keyCase) {
     const a = lo(A), b = lo(B), r = [], add = (g, t) => r.push({ g, t });
+    if (ORD.test(b) || (ORD.test(a) && /^\d|^(\w+zehn|\w+zig|\w+ßig)/.test(b))) { add("zahlen", ["g-zahlen"]); if (DE.time.has(nextK)) add("zeit", ["tage"]); return r }
     if (isArt(a) || isArt(b)) {
       if ((DE.kein.has(a) || DE.kein.has(b)) && (a === "nicht" || b === "nicht" || !isArt(a) || !isArt(b))) add("negation");
       if (DE.artD.has(a) || DE.artD.has(b)) add("artikel", ["art"]);
@@ -231,8 +233,8 @@
         const T = await kernTopics(c.s, tl, 5000), bad = new Set(pairs.map(p => lo(p[1])).filter(Boolean));
         if (T && T.cand) for (const [g, o] of Object.entries(T.cand)) { if (g[0] === "_" || !o) continue; if (evWords(o.ev).some(w => bad.has(w)) && !H.some(h => h.g === g)) H = H.concat({ g, kern: 1 }) }
       }
-      const r = fin(H);
-      if (!r.own.length || r.miss.length) report({ tl, why: r.own.length ? "no-table" : r.gram.length ? "no-table" : "no-topic", g: r.miss.length ? r.miss : r.gram.length ? r.gram : exG,
+      const r = fin(H), ruleMiss = r.miss.filter(g => hits.some(h => h.g === g)), partial = U.length * 3 < K.length;     // ответ — обрывок (собери предложение) — не запрос
+      if (!partial && (!r.own.length || ruleMiss.length)) report({ tl, why: r.own.length ? "no-table" : r.gram.length ? "no-table" : "no-topic", g: r.own.length ? ruleMiss : r.miss.length ? r.miss : r.gram.length ? r.gram : exG,
         u: c.u, k: c.k, s: c.s, num: c.num, item: c.item, les: c.les, d: pairs.slice(0, 4).map(p => [p[0], p[1]]) });
       return r;
     })();
@@ -244,10 +246,11 @@
   const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } };
   const h32 = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0 } return h.toString(36) };
   const cut = (s, n) => String(s || "").replace(/\s+/g, " ").trim().slice(0, n);
+  const SENT = new Set();
   function report(o) {
     const api = window.siteSX && window.siteSX.api && window.siteSX.api(); if (!api || !o.k) return;
-    const key = h32([o.tl, o.why, (o.g || []).join(","), lo(o.k), lo(o.u)].join("|")), sent = (LS("sd_kh_sent") || "").split(",").filter(Boolean);
-    if (sent.includes(key)) return;
+    const key = h32([o.tl, lo(o.k), lo(o.u)].join("|")), sent = (LS("sd_kh_sent") || "").split(",").filter(Boolean);
+    if (SENT.has(key) || sent.includes(key)) return; SENT.add(key);
     const day = new Date().toISOString().slice(0, 10), dc = (LS("sd_kh_day") || "").split("|"), n = dc[0] === day ? +dc[1] || 0 : 0; if (n >= 25) return;
     LS("sd_kh_sent", sent.concat(key).slice(-400).join(",")); LS("sd_kh_day", day + "|" + (n + 1));
     const note = JSON.stringify({ w: o.why, g: o.g || [], u: cut(o.u, 80), k: cut(o.k, 80), ex: o.num || "", i: o.item || 0, les: cut(o.les, 60), d: (o.d || []).map(p => [cut(p[0], 30), cut(p[1], 30)]) }).slice(0, 495);

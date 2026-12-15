@@ -768,7 +768,7 @@
      упражнение на экране — таблички его тем слегка подсвечены; ошибка — ободки дёргаются назад, таблички, которые могут подсказать, зажигаются;
      таблички под ошибку нет — kernhint.js сам отправляет запрос с примером (tools/tips_gaps.py) */
   var KHp = null, khCur = null, khAt = 0, khLast = "";          // var / function — render() может позвать khEx раньше, чем выполнится этот блок
-  function khGet() { return KHp || (KHp = new Promise(res => { if (window.sdKernHint) return res(window.sdKernHint); const sc = document.createElement("script"); sc.src = PBASE + "kernhint.js?v=1";
+  function khGet() { return KHp || (KHp = new Promise(res => { if (window.sdKernHint) return res(window.sdKernHint); const sc = document.createElement("script"); sc.src = PBASE + "kernhint.js?v=2";
     sc.onload = () => res(window.sdKernHint || null); sc.onerror = () => res(null); document.head.appendChild(sc) })) }
   function khTL() { try { return window.siteLX && window.siteLX.ready() ? window.siteLX.tl() : (window.sdTipsTL && window.sdTipsTL()) || "de" } catch (e) { return "de" } }
   function khLes() { return location.pathname.split("/").filter(Boolean).slice(-2).join("/") }

@@ -12,8 +12,9 @@ function gapsDaily() {
   try { raw = JSON.parse(UrlFetchApp.fetch(GAPS_API + '?flags=' + encodeURIComponent(key), { muteHttpExceptions: true }).getContentText()) || []; } catch (e) { return; }
   const L = raw.filter(r => r && r.part === 'tips' && String(r.at || '') > last).sort((a, b) => String(a.at).localeCompare(String(b.at)));
   if (!L.length) return;
-  const G = {};
+  const G = {}, seen = {};
   L.forEach(r => { let n = {}; try { n = JSON.parse(r.note || '{}'); } catch (e) { }
+    const sk = [r.tl, n.u, n.k, n.les, n.ex].join('|'); if (seen[sk]) return; seen[sk] = 1;      // один и тот же пробел дважды подряд — один раз
     (n.g && n.g.length ? n.g : ['?']).forEach(g => { const k = (r.tl || 'de').toUpperCase() + ' · ' + g + ' · ' + (n.w || '?'); (G[k] = G[k] || []).push({ r: r, n: n }); }); });
   const keys = Object.keys(G).sort((a, b) => G[b].length - G[a].length), day = Utilities.formatDate(new Date(), 'Europe/Kiev', 'dd.MM.yyyy');
   const WHY = { 'no-table': 'тема найдена, таблички нет', 'no-topic': 'правило не распознано' };
