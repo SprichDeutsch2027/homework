@@ -714,7 +714,7 @@
   const TRB = 1024, TRD = "words/data/tr2/";
   const trH = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0 } return h };
   const trC = {};
-  const trGet = (tl, f) => trC[tl + f] || (trC[tl + f] = fetch(BASE + TRD + tl + "/" + f + ".json?v=6").then(r => r.ok ? r.json() : {}).catch(() => { delete trC[tl + f]; return {} }));
+  const trGet = (tl, f) => trC[tl + f] || (trC[tl + f] = fetch(BASE + TRD + tl + "/" + f + ".json?v=7").then(r => r.ok ? r.json() : {}).catch(() => { delete trC[tl + f]; return {} }));
   /* значение в словаре: номер леммы; [сущ., другое] — по большой букве; [сущ. или -1, прилагательное, глагол] — причастие: глагол, если рядом haben / sein / werden */
   const AUX = /(^|[^a-zäöüß])(habe|hast|hat|haben|habt|hatte|hattest|hatten|hättest|hätte|hätten|bin|bist|ist|sind|seid|war|warst|waren|wäre|wird|wirst|werden|wurde|wurden|worden)([^a-zäöüß]|$)/i;
   const trId = async (tl, k, noun, sent) => { const v = (await trGet(tl, "f" + (trH(k) % TRB).toString(16).padStart(3, "0")))[k];
@@ -794,6 +794,13 @@
           const v = await trEnt(tl, await trId(tl, t.toLowerCase())); if (!v || !VERB.test(v[0])) continue;
           const c = k + v[0], x = await trEnt(tl, await trId(tl, c)); if (x && x[0].toLowerCase() === c) return R(x, { sep: `${t} … ${w}` }) }
       }
+    }
+    if (tl === "de" && start) {                                   // 15.12: в начале предложения (или без предложения) Leben / leben, Essen / essen не различить — перевод обоих: «жизнь · жить»
+      const v = (await trGet(tl, "f" + (trH(k) % TRB).toString(16).padStart(3, "0")))[k];
+      if (Array.isArray(v) && v.length === 2 && v[0] >= 0 && v[1] >= 0 && v.includes(id)) {
+        const o = await trEnt(tl, v[0] === id ? v[1] : v[0]), one = s => String(s || "").split(";")[0].trim();
+        if (o && o[0].toLowerCase() === e[0].toLowerCase() && o[0] !== e[0] && VERB.test(e[0] === e[0].toLowerCase() ? e[0] : o[0]) && one(o[1]) && one(o[1]) !== one(e[1]))
+          return R(e, { tr: { ru: `${one(e[1])} · ${one(o[1])}`, uk: e[2] && o[2] ? `${one(e[2])} · ${one(o[2])}` : e[2] || "" } }) }
     }
     return R(e);
   }
