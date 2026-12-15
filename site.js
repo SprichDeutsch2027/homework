@@ -684,6 +684,21 @@
     if (!hit) return null;
     return { w, node, a, rg, rect: rg.getBoundingClientRect() };
   }
+  /* 15.12: слово под точкой внутри элемента по рамкам самих слов (Range), а не по курсору — так находятся слова в кнопках,
+     кирпичиках, плитках, карточках (там caretPositionFromPoint часто ничего не даёт) */
+  function wordIn(x, y, root) {
+    if (!root) return null; const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let nd;
+    while ((nd = tw.nextNode())) {
+      const s = nd.data, re = /[A-Za-zÄÖÜäöüßÀ-ÖØ-öø-ÿ][A-Za-zÄÖÜäöüßÀ-ÖØ-öø-ÿ'’-]*/g; let m;
+      while ((m = re.exec(s))) {
+        let a = m.index, b = a + m[0].length; while (b > a && /['’-]/.test(s[b - 1])) b--; const w = s.slice(a, b);
+        if (w.length < 2 || /[Ѐ-ӿ]/.test(s.slice(Math.max(0, a - 1), b + 1))) continue;
+        const rg = document.createRange(); rg.setStart(nd, a); rg.setEnd(nd, b);
+        if ([...rg.getClientRects()].some(r => x >= r.left - 3 && x <= r.right + 3 && y >= r.top - 3 && y <= r.bottom + 3)) return { w, node: nd, a, rg, rect: rg.getBoundingClientRect() };
+      }
+    }
+    return null;
+  }
   /* предложение вокруг слова — пример для карточки (только латиница, до 160 знаков) и контекст для перевода */
   function sentenceOf(node, w) {
     let el = node.parentElement;
@@ -1082,12 +1097,19 @@
   /* двойной клик (мышь) и двойной тап (палец) */
   let lastTap = null, lastPick = 0;
   const skip = el => !el || !el.closest || el.closest("input,textarea,select,[contenteditable=''],[contenteditable=true],[data-nobk],.sitebar,.sguide,.sbk,.sbk-fly,.snp,.stt,.srm,.sask,.sacc,.toast,svg,canvas") || el.isContentEditable;
-  function pickAt(x, y, el) {
-    if (skip(el) || Date.now() - lastPick < 600) return;
-    const h = wordAt(x, y); if (!h) return;
+  /* 15.12 (просьба преподавателя): на уроке в Корзинку — любое слово, и в кирпичиках, плитках, вариантах, карточках:
+     - двойной щелчок / тап: первый щелчок по кирпичику уже унёс его в строку — слово берём из запомненного нажатия (DOWN);
+     - долгое нажатие (~0,55 с, без сдвига) на слове — сразу в Корзинку, а кирпичик не двигается (щелчок после него гасится). */
+  const WEL = ".ia-chip,.ia-opt,.ia-slot,.lx-tile,.lx-ml,.lx-mr,.lx-tag,.sd-pk,.sd-gm-fc,.sd-gm-dcard,.sd-gm-msg,.sd-gm-bankslot,.ia-bank,.ia-parts,.ia-build,.match>div,button,label,[role=button]";
+  let DOWN = null, PREV = null;
+  const chipPick = () => PREV && Date.now() - PREV.t < 800 && PREV.chip ? PREV.h : null;     // двойное нажатие на кирпичик: слово первого нажатия
+  const hitAt = (x, y, el) => wordAt(x, y) || (el && el.closest ? wordIn(x, y, el.closest(WEL) || el) : null);
+  function pickAt(x, y, el, h0) {
+    if (skip(el) || Date.now() - lastPick < 600) return false;
+    const h = h0 || hitAt(x, y, el); if (!h) return false;
     lastPick = Date.now();
     try { const s = getSelection(); if (s && String(s).trim() === h.w) s.removeAllRanges() } catch (e) { }
-    bkAdd(h);
+    bkAdd(h); return true;
   }
   function bkInit() {
     document.body.appendChild(pad); document.body.appendChild(bk); document.body.appendChild(mkLayer); document.body.appendChild(tip);
@@ -1096,15 +1118,31 @@
     let k = null; try { k = sessionStorage.getItem("sd_keep") } catch (e) { }
     if (k && accGet() && jget("sd_basket").length) setTimeout(() => { let only = null; try { only = JSON.parse(k) } catch (e) { }
       bkKeep(Array.isArray(only) ? jget("sd_basket").filter(o => only.includes(o.w.toLowerCase() + "|" + o.tl)) : undefined) }, 300);
-    document.addEventListener("dblclick", e => pickAt(e.clientX, e.clientY, e.target));
+    document.addEventListener("dblclick", e => pickAt(e.clientX, e.clientY, e.target, chipPick()));
     window.siteBkPick = (x, y, el) => pickAt(x, y, el);          // 14.12: «Перекази» — слово в Кошик одним дотиком
     document.addEventListener("touchend", e => {
       if (e.touches.length || e.changedTouches.length !== 1) { lastTap = null; return }
       const p = e.changedTouches[0], now = Date.now();
-      if (lastTap && now - lastTap.t < 380 && Math.hypot(p.clientX - lastTap.x, p.clientY - lastTap.y) < 30) { lastTap = null; pickAt(p.clientX, p.clientY, e.target) }
+      if (lastTap && now - lastTap.t < 380 && Math.hypot(p.clientX - lastTap.x, p.clientY - lastTap.y) < 30) { lastTap = null; pickAt(p.clientX, p.clientY, e.target, chipPick()) }
       else lastTap = { t: now, x: p.clientX, y: p.clientY };
     }, { passive: true });
     document.addEventListener("touchmove", () => { lastTap = null }, { passive: true });
+    /* 15.12: запоминаем слово под первым нажатием (кирпичик после щелчка уезжает) + долгое нажатие */
+    let lp = null, lpDone = 0;
+    document.addEventListener("pointerdown", e => {
+      if (e.button || skip(e.target)) { DOWN = null; return }
+      const h = hitAt(e.clientX, e.clientY, e.target); PREV = DOWN;
+      DOWN = h ? { t: Date.now(), x: e.clientX, y: e.clientY, h, chip: !!(e.target.closest && e.target.closest(WEL)) } : null;
+      if (PREV && PREV.chip && Date.now() - PREV.t < 450 && Math.hypot(e.clientX - PREV.x, e.clientY - PREV.y) < 14) { pickAt(e.clientX, e.clientY, e.target, PREV.h); PREV = null }      // двойное нажатие на кирпичик (dblclick не приходит: кирпичик уехал)
+      if (lp) clearTimeout(lp.tm); lp = null;
+      if (h && e.target.closest && e.target.closest(".page,.ex,.sd-gm,.lx,.tx-read,.gr-pg,main")) {
+        lp = { x: e.clientX, y: e.clientY, tm: setTimeout(() => { if (lp && pickAt(lp.x, lp.y, e.target, h)) { lpDone = Date.now(); try { navigator.vibrate && navigator.vibrate(15) } catch (x) { } } lp = null }, 550) };
+      }
+    }, true);
+    const lpStop = e => { if (lp && (e.type !== "pointermove" || Math.hypot(e.clientX - lp.x, e.clientY - lp.y) > 8)) { clearTimeout(lp.tm); lp = null } };
+    ["pointermove", "pointerup", "pointercancel"].forEach(t => document.addEventListener(t, lpStop, true));
+    document.addEventListener("click", e => { if (Date.now() - lpDone < 800) { e.preventDefault(); e.stopPropagation(); lpDone = 0 } }, true);      // кирпичик после долгого нажатия не двигается
+    document.addEventListener("contextmenu", e => { if (Date.now() - lpDone < 800) e.preventDefault() }, true);
     document.addEventListener("pointerdown", e => { if (!tip.hidden && !tip.contains(e.target)) tipHide() }, true);
     addEventListener("storage", e => { if (e.key === "sd_basket") bkDraw(); if (e.key === "sd_marks") { mkDirty(); rmDraw() } });     // другая вкладка
     document.addEventListener("click", askOnLink, true);
