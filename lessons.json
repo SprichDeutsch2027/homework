@@ -1,5 +1,16 @@
 [
 {
+"slug": "en11_U7_A1_2026-12-15",
+"title": "My Apartment: Rooms · lesson 7",
+"stufe": "A1",
+"level": "A1",
+"date": "2026-12-15",
+"date_h": "15.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true
+},
+{
 "slug": "de86_U9_A2_2026-12-15",
 "title": "Städtereise & Museum · урок 9",
 "stufe": "A2",
@@ -9,16 +20,6 @@
 "lang": "uk",
 "part1": true,
 "part2": true
-},
-{
-"slug": "en11_U7_A1_2026-12-15",
-"title": "My Apartment: Rooms · lesson 7",
-"stufe": "A1",
-"level": "A1",
-"date": "2026-12-15",
-"date_h": "15.12.2026",
-"lang": "ru",
-"part1": true
 },
 {
 "slug": "msa4_MSA_2026-12-14",
