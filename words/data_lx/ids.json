@@ -41,7 +41,8 @@
 "Zug: Verspätung & Umbuchung": 39,
 "Fernsehen & Streaming": 40,
 "Flohmarkt & Secondhand": 41,
-"Secondhand ist das neue Neu · MSA Deutsch": 42
+"Secondhand ist das neue Neu · MSA Deutsch": 42,
+"Städtereise & Museum": 43
 },
 "en": {
 "At the Café: Ordering Drinks": 1,
@@ -56,6 +57,7 @@
 "The Weather Today": 10,
 "Weekend Plans": 11,
 "Checkout, Bags & Receipt": 12,
-"After Work: Winding Down": 13
+"After Work: Winding Down": 13,
+"My Apartment: Rooms": 14
 }
 }
