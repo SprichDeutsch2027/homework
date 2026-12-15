@@ -2003,7 +2003,9 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
   - **Нет таблички под ошибку** (тема без таблицы — чаще всего B1+, или правило не распознано) → kernhint.js сам шлёт запрос с примером на языковой сервер: POST `{type: "flag", part: "tips", tl, s, note, src}`
     (`note` — JSON {w: no-table | no-topic, g: [темы], u: ответ ученика, k: ключ, ex, i, les, d: [[было, надо]]}); один и тот же пробел — один раз на браузер (`sd_kh_sent`), не больше 25 в день (`sd_kh_day`).
     **Читать:** `FLAG_KEY=… python3 tools/tips_gaps.py [--since 2026-12-15] [--json gaps.json]` (ключ — у владельца) → дописать таблицы в `tools/tips_build.py` (`DE_BASE`/`EN_BASE` или темы B1 в раскладку `place`), `python3 tools/tips_build.py`.
-    Почты пока нет: письмо преподавателю потребует новой версии Code.gs (тип `gap` → лист + письмо раз в день) — по команде.
+    **Письмо преподавателю** — Code.gs **v24** (развёрнут 15.12, развёртывание «Версия 20», адрес /exec прежний, `?v=1` → `{v: 24}`; блок — `tools/report/gs/v24_gaps.js`):
+    `gapsDaily` (триггер ежедневно 20–21 ч, создан `setupV24`) забирает новые запросы part = tips с сервера (`?flags=` + свойство скрипта `FLAG_KEY`, последний — `GAPS_LAST`)
+    и шлёт письмо: темы, примеры «ответ → ключ», файл .md для нового чата («Дострой таблицы-подсказки по этому файлу»). Нет новых — письма нет. Без свойства `FLAG_KEY` молчит.
   - tips.js: `sdTips.hint(1|2, ids, words)`, `sdTips.list()`, `sdTips.data(tl)`; site.js `siteLX.kg()` (ключевая грамматика урока).
   - Проверено Playwright (1600×900, в круге): de94_U12 2.1 «Wie viel» вместо «Wie viele» → зажглась «Как задать вопрос», ушёл запрос no-topic (в таблице нет wie viel/viele);
     dtz3 2.1 «kannt» → «Модальные», клетки kann отмечены; en27_U12 2.1 «cook» вместо «cooking» → Present Continuous, разбор нашёл **gerund** (love + -ing, B1) → запрос no-table.
