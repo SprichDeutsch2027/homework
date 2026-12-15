@@ -17,7 +17,7 @@
 """
 import base64, datetime, http.server, io, json, os, queue, re, shutil, socketserver, subprocess, sys, threading, time, traceback, urllib.parse, urllib.request, uuid, wave
 
-V = 3
+V = 4
 BASE = os.path.dirname(os.path.abspath(__file__))
 DATA, CLIPS, REP, MODEL = (os.path.join(BASE, d) for d in ("data", "clips", "reports", "model"))
 for d in (DATA, CLIPS, REP, MODEL): os.makedirs(d, exist_ok=True)
@@ -99,9 +99,11 @@ def features(W, dur):
 MLX = threading.Lock()          # распознавание и модель — по очереди (одна видеокарта)
 LLM = {"m": None, "tok": None, "at": 0.0, "err": "", "busy": False}
 HSYS = ("You are Sprich-Kern, a helper in a {L} lesson for adult learners (native language Ukrainian or Russian), level {lvl}. "
-        "The learner is answering a speaking task aloud. Guess where the learner's thought is going and suggest 6 words or very short phrases in {L} "
-        "that would help them continue. Simple words of their level; prefer words from the lesson list when they fit; German nouns with article. "
-        "Never repeat words the learner already said. Answer ONLY with a JSON array of strings.")
+        "The learner is answering a speaking task aloud. Guess where the learner's thought is going and give 6 words that help them continue. "
+        "Each item is ONE word or a two-word chunk: a noun with article, a verb, an adjective. Only very common words of level {lvl}. "
+        "At least 4 items must come from the lesson words if they fit the topic. No phrases with prepositions, no sentences. "
+        "Never repeat words the learner already said. Answer ONLY with a JSON array of strings.\n"
+        "Example — learner said: \"Mein Wohnzimmer ist groß und\" → [\"hell\", \"das Sofa\", \"gemütlich\", \"das Fenster\", \"der Teppich\", \"schön\"]")
 def llm_hint(d):
     if not CFG.get("llm"): return {"ok": False, "err": "off"}
     if LLM["busy"]: return {"ok": False, "err": "busy"}
@@ -117,7 +119,7 @@ def llm_hint(d):
                     f"Lesson words: {', '.join(map(str, (d.get('words') or [])[:40]))}\nLearner said so far: \"{str(d.get('said', ''))[-500:]}\"\nSuggestions (JSON array):")
             msgs = [{"role": "system", "content": HSYS.format(L=L, lvl=str(d.get("lvl") or "A2")[:3])}, {"role": "user", "content": user}]
             prompt = LLM["tok"].apply_chat_template(msgs, add_generation_prompt=True, tokenize=False)
-            t0 = time.time(); out = generate(LLM["m"], LLM["tok"], prompt=prompt, max_tokens=90, verbose=False); ms = int((time.time() - t0) * 1000)
+            t0 = time.time(); out = generate(LLM["m"], LLM["tok"], prompt=prompt, max_tokens=70, verbose=False); ms = int((time.time() - t0) * 1000)
             LLM["at"] = time.time()
         m = re.search(r"\[.*?\]", out, re.S); W = []
         if m:
@@ -125,7 +127,7 @@ def llm_hint(d):
             except Exception: W = []
         if not W: W = [x.strip(" \"'-•*") for x in re.split(r"[\n,]", out) if 1 < len(x.strip()) < 40][:6]
         said = str(d.get("said", "")).lower()
-        W = [w for w in W if 0 < len(w) <= 40 and w.lower() not in said][:6]
+        W = [w for w in W if 0 < len(w) <= 40 and w.lower() not in said and len(w.split()) <= 3 and not re.match(r"(?i)(mit|with|in|auf|und|and)\s", w)][:6]
         return {"ok": bool(W), "words": W, "ms": ms}
     except Exception as e:
         LLM["err"] = str(e)[:200]; return {"ok": False, "err": LLM["err"]}
@@ -332,4 +334,15 @@ if __name__ == "__main__":
     threading.Thread(target=janitor, daemon=True).start()
     threading.Thread(target=llm_janitor, daemon=True).start()
     threading.Thread(target=whisper_janitor, daemon=True).start()
+    def self_reload():            # v4: обновили hear.py (Claude кладёт новый файл в папку) — выходим, launchd запускает новую версию сам
+        me = os.path.abspath(__file__); t0 = os.path.getmtime(me)
+        while True:
+            time.sleep(30)
+            try:
+                if os.path.getmtime(me) != t0 and JOBS.empty() and not LLM["busy"]:
+                    compile(open(me, encoding="utf-8").read(), me, "exec")      # битый файл — не перезапускаемся
+                    log("hear.py обновлён — перезапуск"); os._exit(0)
+            except SyntaxError as e: log("⚠ новый hear.py с ошибкой, остаюсь на старом:", e); t0 = os.path.getmtime(me)
+            except Exception: pass
+    threading.Thread(target=self_reload, daemon=True).start()
     TS(("127.0.0.1", int(CFG["port"])), H).serve_forever()

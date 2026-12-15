@@ -2208,9 +2208,14 @@
     HN.busy = true; HN.aiAt = Date.now();
     try {
       const I = window.siteLkInfo ? await window.siteLkInfo().catch(() => null) : null;
-      const r = await H_.hint({ l: khTL(), lvl: ((location.pathname.match(/_(A1|A2|B1|B2|C1)_/) || [])[1]) || "A2", task: txt(g.el.querySelector("h2") || g.el).replace(/\s+/g, " ").slice(0, 300),
+      const lvl = ((location.pathname.match(/_(A1|A2|B1|B2|C1)_/) || [])[1]) || "A2";
+      /* 15.12: модель любит длинные обороты («mit schöner Ausstattung») — просим короткие слова уровня урока, в основном из слов урока; лишнее отсекаем ниже */
+      const r = await H_.hint({ l: khTL(), lvl, task: txt(g.el.querySelector("h2") || g.el).replace(/\s+/g, " ").slice(0, 300) +
+          ` (Give ONE word or a two-word chunk per item — noun with article, verb, adjective. Only very common ${lvl} words; at least 4 items from the lesson words if they fit. No phrases, no sentences.)`,
         item: c.it || "", said: c.tx, words: I && I.list ? I.list.map(x => window.siteLkShow(x.w)).slice(0, 40) : [] });
-      if (r && r.ok && r.words && r.words.length && G[cur] === g) { const W = await hnTr(r.words); HN.aiUntil = Date.now() + 8000; hnShow(W, "ai"); hnSend({ hw: W, n: g.num, src: "ai" }) }
+      const short = (r && r.words || []).map(w => String(w).replace(/[.!?"„“«»]/g, "").trim()).filter(w => w && w.split(/\s+/).length <= (/^(der|die|das|the|a|an|to)\s/i.test(w) ? 3 : 2) && !/^(mit|with|in|auf|an|und|and)\s/i.test(w));
+      if (short.length < 4 && G[cur] === g) { const R = await hnRules(g, HN.said); R.forEach(x => { if (short.length < 6 && !short.some(w => w.toLowerCase() === x.w.toLowerCase())) short.push(x.w) }) }
+      if (r && r.ok && short.length && G[cur] === g) { const W = await hnTr(short); HN.aiUntil = Date.now() + 8000; hnShow(W, "ai"); hnSend({ hw: W, n: g.num, src: "ai" }) }
     } catch (e) { } finally { HN.busy = false }
   }
   /* показ: слова — в полосе изморози у края круга (под инеем), без круга — бледной строкой под карточкой */

@@ -206,4 +206,4 @@ function mkTTS(lines){var S=window.speechSynthesis,i=0,on=false,rate=1,t0=0,done
  if(skip){skip.hidden=true;skip.onclick=function(){if(phase!=="lesen")return;clearInterval(timer);go.disabled=false;skip.hidden=true;listen()}}
  P.querySelector(".hp-bar").onclick=function(e){if(phase!=="free")return;var r=this.getBoundingClientRect();src.seek((e.clientX-r.left)/r.width)};
  [].forEach.call(P.querySelectorAll(".hp-sp button"),function(b){b.onclick=function(){[].forEach.call(P.querySelectorAll(".hp-sp button"),function(x){x.classList.remove("on")});b.classList.add("on");rate=+b.dataset.r;src.setRate(rate)}});
-});})();</script><script src="site.js?v=92" defer></script></body></html>
+});})();</script><script src="site.js?v=93" defer></script></body></html>
