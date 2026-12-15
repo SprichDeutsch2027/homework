@@ -714,7 +714,7 @@
   const TRB = 1024, TRD = "words/data/tr2/";
   const trH = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0 } return h };
   const trC = {};
-  const trGet = (tl, f) => trC[tl + f] || (trC[tl + f] = fetch(BASE + TRD + tl + "/" + f + ".json").then(r => r.ok ? r.json() : {}).catch(() => { delete trC[tl + f]; return {} }));
+  const trGet = (tl, f) => trC[tl + f] || (trC[tl + f] = fetch(BASE + TRD + tl + "/" + f + ".json?v=2").then(r => r.ok ? r.json() : {}).catch(() => { delete trC[tl + f]; return {} }));
   /* значение в словаре: номер леммы; [сущ., другое] — по большой букве; [сущ. или -1, прилагательное, глагол] — причастие: глагол, если рядом haben / sein / werden */
   const AUX = /(^|[^a-zäöüß])(habe|hast|hat|haben|habt|hatte|hattest|hatten|hättest|hätte|hätten|bin|bist|ist|sind|seid|war|warst|waren|wäre|wird|wirst|werden|wurde|wurden|worden)([^a-zäöüß]|$)/i;
   const trId = async (tl, k, noun, sent) => { const v = (await trGet(tl, "f" + (trH(k) % TRB).toString(16).padStart(3, "0")))[k];
@@ -729,7 +729,7 @@
   async function trLook(w, tl, sent) {
     const k = w.toLowerCase().replace(/’/g, "'"), T = sent ? sent.match(TOK) || [] : [], at = T.indexOf(w);
     const start = at <= 0 || /^[.!?…:–—]$/.test(T[at - 1]), prev = (T[at - 1] || "").toLowerCase(), next = (T[at + 1] || "").toLowerCase();
-    const up = /^[A-ZÄÖÜ]/.test(w), noun = up && (!start || !/^(sie|du|ihr|wir|ich|er|es|man)$/.test(next));
+    const up = /^[A-ZÄÖÜ]/.test(w), noun = tl === "en" ? up && !start : up && (!start || !/^(sie|du|ihr|wir|ich|er|es|man)$/.test(next));     // 15.12: в английском большая буква в начале предложения — не существительное («It» ≠ IT)
     const R = (e, x) => e ? Object.assign({ lem: e[0], tr: { ru: e[1] || "", uk: e[2] || "" }, z: e[3] || 0 }, x || {}) : null;
     if (tl === "de" && at >= 0) {
       if (w === "Sie" && !start) return { lem: "Sie", tr: { ru: "Вы (вежливо)", uk: "Ви (ввічливо)" } };
@@ -738,7 +738,14 @@
       if (/^(gibt|gab|gäbe|geben)$/.test(k) && (prev === "es" || next === "es")) return { lem: "es gibt", tr: { ru: "есть, имеется", uk: "є, існує" } };
     }
     let id = await trId(tl, k, noun, sent);
-    if (id !== null && noun && start) { const e0 = await trEnt(tl, id); if (e0 && e0[0].toLowerCase() !== k) { const o = await trId(tl, k, false, sent); if (o !== null) id = o } }
+    const start2 = at <= 0 || /^[.!?…]$/.test(T[at - 1]);          // 15.12: после «:» и «–» идут списки и заголовки — большая буква там значит существительное
+    if (id !== null && noun && start) { const e0 = await trEnt(tl, id);
+      if (e0 && e0[0].toLowerCase() !== k && start2) { const o = await trId(tl, k, false, sent), eo = o !== null ? await trEnt(tl, o) : null; if (o !== null && eo && /^[a-zäöüß]/.test(eo[0]) && !/^[a-zäöüß]+st$/.test(next) && !/^(ist|sind|war|waren|hat|haben|wird|werden|kann|können|muss|müssen)$/.test(next)) id = o }     // «Tage arbeitest du?» — Tag
+      else if (tl === "de" && (start2 || isP(T[at + 1]))) {      // «Erna: Gut!» — тоже не существительное                     // 15.12: в начале предложения большая буква ничего не говорит: «Gut!», «Bitte nimm…», «Es tut…» — не существительные
+        const o = await trId(tl, k, false, sent);
+        if (o !== null && o !== id && !/^(ist|sind|war|waren|hat|hatte|haben|wird|wurde|kann|muss|soll|darf|macht|kostet|beginnt|dauert|gibt|fängt|steht|liegt|bringt|braucht)$/.test(next)) {
+          const e1 = await trEnt(tl, o), verb = e1 && /^[a-zäöüß]+(en|ern|eln)$/.test(e1[0]);       // «Kleid,» — не kleiden, «Tage arbeitest» — не tagen
+          if (e1 && !verb && /^[a-zäöüß]/.test(e1[0]) && (isP(T[at + 1]) || !T[at + 1] || /^[a-zäöüß]+$/.test(T[at + 1] || "") && !/^(der|die|das|des|dem|den)$/.test(next))) id = o } } }
     if (id === null && tl === "en") {
       const c = k.replace(/'(s|d|ll|re|ve|m)$/, ""); if (c !== k) id = await trId(tl, c);
       for (const [re, to] of [[/ies$/, "y"], [/ied$/, "y"], [/(.)\1(ed|ing)$/, "$1"], [/(ed|ing)$/, "e"], [/(ed|ing|es|s)$/, ""]]) { if (id !== null) break; if (re.test(k)) id = await trId(tl, k.replace(re, to)) }
@@ -768,6 +775,9 @@
     }
     if (id === null) return up && !start ? { lem: "", name: 1, tr: { ru: "", uk: "" } } : null;
     const e = await trEnt(tl, id); if (!e) return null;
+    if (up && !start && /^[a-zäöüß]/.test(e[0]) && (e[3] || 0) < 50 && !/^(Sie|Ihr|Ihnen|Ihre[mnrs]?)$/.test(w)) return { lem: "", name: 1, tr: { ru: "", uk: "" } };   // 15.12: «Tim», «Jonas» — имя, не «чувства» и не «ион»
+    if (tl === "en" && up && start && /^[a-z]/.test(e[0]) && ((e[3] || 0) < 42 || T[at + 1] === ":")) return { lem: "", name: 1, tr: { ru: "", uk: "" } };     // «Tom:», «Ben is tall» — имя
+    if (/^[A-ZÄÖÜ]{2,}$/.test(w) && /^[a-zäöüß]/.test(e[0])) return { lem: "", name: 1, tr: { ru: "", uk: "" } };     // «II», «BE» — сокращение
     if (tl === "en" && at >= 0) {                                 // фразовый глагол: gave up, look it up
       for (let j = at + 1; j <= at + 3 && j < T.length && !isP(T[j]); j++) { const p = T[j].toLowerCase();
         if (!/^(up|out|off|on|in|down|back|away|over|around|through|after|into|along|about|forward|apart)$/.test(p)) continue;

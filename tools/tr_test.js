@@ -3,7 +3,7 @@
 //   node tools/tr_test.js corpus.json     — ещё и замер по текстам: {"de": [[предложение, источник], …], "en": […]}
 const fs = require("fs"), path = require("path"), R = path.join(__dirname, "..");
 const src = fs.readFileSync(path.join(R, "site.js"), "utf8"), code = src.slice(src.indexOf("/*TR{"), src.indexOf("/*}TR*/"));
-const fetch = async u => { const p = path.join(R, u.replace(/^\/homework\//, "")); return fs.existsSync(p) ? { ok: true, json: async () => JSON.parse(fs.readFileSync(p, "utf8")) } : { ok: false } };
+const fetch = async u => { const p = path.join(R, u.replace(/^\/homework\//, "").split("?")[0]); return fs.existsSync(p) ? { ok: true, json: async () => JSON.parse(fs.readFileSync(p, "utf8")) } : { ok: false } };
 const trLook = new Function("BASE", "fetch", code + "\nreturn trLook;")("/homework/", fetch);
 const CASES = [
   ["heißt", "de", "Wie heißt du?", "heißen", "называться"],
