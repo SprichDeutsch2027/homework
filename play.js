@@ -449,6 +449,28 @@
       if (FX.on && FX.g === g && !RM) return fxMorph(g, gap, t, f);
       gap.textContent = f; gap.dispatchEvent(new Event("input", { bubbles: true })); if (FX.on && FX.g === g) fxJudge(g, gap, true) });
   }
+  /* 15.12 (вечер, просьба преподавателя): ответ верный, но написан не так, как в ключе — маленькая буква (april → April), ss вместо ß, лишняя точка,
+     другие кавычки или пробелы — после выхода из поля (Enter, Tab, клик мимо) текст сам становится формой из ключа. Неверный ответ не трогаем
+     (ключ до сданной домашки не показываем). Исправление идёт как обычный ввод — его подхватывают сохранение и синхронизация урока (interact.py). */
+  const cfN = s => String(s || "").normalize("NFC").toLowerCase().replace(/ß/g, "ss").replace(/[.,!?;:«»"„“”'’`´]/g, "").replace(/\s+/g, " ").trim();
+  function keyRaw(g, gap) {
+    const E = window.siteLX && window.siteLX.ex(g.num); if (!E || !Array.isArray(E.a)) return [];
+    const all = [...g.el.querySelectorAll(".gap.ia-w")], gi = all.indexOf(gap); if (gi < 0) return []; let e = null;
+    if (E.a.length === all.length) e = E.a[gi];
+    else { const p = gap.closest("p,li"), n = p && parseInt(((p.querySelector(".n") || {}).textContent || ""), 10); if (p && n > 0 && p.querySelectorAll(".gap.ia-w").length === 1) e = E.a[n - 1] }
+    if (!e) return []; const out = [];
+    [e.a].concat(e.alt == null ? [] : e.alt).forEach(x => String(x || "").split(/\s+\/\s+|\(|\)/).forEach(y => { y = y.replace(/\s+/g, " ").trim().replace(/[.!?]+$/, ""); if (y) out.push(y) }));
+    return out;
+  }
+  function caseFix(gap) {
+    if (!gap || !gap.isConnected || gap._fx || document.activeElement === gap) return;
+    const g = G.find(x => x.el && x.el.contains(gap)); if (!g) return; const t = txt(gap); if (!t) return;
+    const K = keyRaw(g, gap); if (!K.length || K.includes(t)) return;
+    const k = K.find(x => cfN(x) === cfN(t)); if (!k) return;
+    gap.textContent = k; gap.dispatchEvent(new Event("input", { bubbles: true }));
+    if (FX.on && FX.g === g) fxJudge(g, gap, true);
+  }
+  document.addEventListener("focusout", e => { const gap = e.target.closest && e.target.closest(".gap.ia-w"); if (gap) setTimeout(() => caseFix(gap), 0) }, true);
   let ffT = 0; new MutationObserver(ms => { if (!RG.on) return; if (ms.some(m => { const t = m.target.nodeType === 3 ? m.target.parentElement : m.target; return t && t.closest && t.closest(".gap.ia-w") })) { clearTimeout(ffT); ffT = setTimeout(fixForms, 30) } })
     .observe(page, { subtree: true, childList: true, characterData: true });
   /* =================== 🎯 Сцена (13.12, прототип по просьбе преподавателя: «не кусок текста, а игра») ===================

@@ -988,7 +988,9 @@
     tipShow(it, r, h.rg.getBoundingClientRect());
     mkAdd(it, r && !r.nokey ? r : null);
     const list = jget("sd_basket"), was = list.findIndex(o => same(o, it));
-    if (was >= 0) { list[was].ask = 1; list[was].pg = curPage; list[was].pid = PGID; jset("sd_basket", list); bkDraw(); const c = bk.querySelector(`.sbk-chip[data-i="${was}"]`); if (c) { c.classList.remove("blink"); c.offsetWidth; c.classList.add("blink") } return }
+    if (was >= 0) { list[was].ask = 1; list[was].pg = curPage; list[was].pid = PGID;
+      if (r && r.tr && (r.tr.ru || r.tr.uk) && !(list[was].tr && (list[was].tr.ru || list[was].tr.uk))) Object.assign(list[was], { tr: r.tr, lem: r.lem || "", v: 2 });     // 15.12: слово уже было в корзинке без перевода — дописываем сразу
+      jset("sd_basket", list); bkDraw(); const c = bk.querySelector(`.sbk-chip[data-i="${was}"]`); if (c) { c.classList.remove("blink"); c.offsetWidth; c.classList.add("blink") } return }
     if (list.length >= BMAX) { bkSay(t.full); return }
     Object.assign(it, r && !r.nokey ? { tr: r.tr, lem: r.lem || "", v: 2 } : { tr: { ru: "", uk: "" }, v: r && r.nokey ? 1 : 2 });
     list.push(it); jset("sd_basket", list); bkDraw();
@@ -3713,7 +3715,7 @@
   function gmLoad() { if (window.__gmLoaded) return; window.__gmLoaded = 1;
     /* 14.12: страницу показываем, когда play.js разложил урок по карточкам и (на большом экране) собрал круг — событие gm:ring; не дольше 0,9 с после play.js */
     hold("gm"); let ringed = false; document.addEventListener("gm:ring", () => { ringed = true; rel("gm") }, { once: true });
-    ["ring.js?v=5", "play.js?v=35"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
+    ["ring.js?v=5", "play.js?v=36"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
       if (i) s.onload = s.onerror = () => { const t0 = Date.now(), R_ = document.documentElement;
         const chk = () => { if (ringed) return; const g = window.__gm;
           if (g && !g.started && Date.now() - t0 < 1500) return requestAnimationFrame(chk);      // play.js ждёт слой упражнений (ia:ready) или load
