@@ -50,7 +50,7 @@ SEE = r"""(()=>{const w=document.querySelector('#mt-site').contentWindow, d=w.do
    const cs=w.getComputedStyle(e); const v=[...e.childNodes].some(n=>n.nodeType===3&&n.data.trim())||/^(IMG|INPUT|TEXTAREA)$/.test(e.tagName)||(cs.backgroundImage!=='none'&&r.width>40);
    if(v&&cs.visibility!=='hidden'&&op(e)>.5){seen++; if(seen>2) break} }
  const gg=w.__gm&&w.__gm.groups.find(x=>x.el===g);
- return {O:gg&&gg.ckO?gg.ckO.map(p=>p?p.length:0).join(','):'', fcn:g.querySelectorAll('.sd-gm-fc').length, nU:gg&&gg.ckK?gg.ckK.U.length:0, kind:gg&&gg.ckK?gg.ckK.kind:'', n:h?h.textContent:'?', ring:!!R.on, z:R.z, ck:gg?gg.ck:null, nck:gg&&gg.cks?gg.cks.length:1, pi:gg?gg.pi:null, items:leaf.sort(), empty:seen===0}})()"""
+ return {mir:!!(gg&&gg.mir), O:gg&&gg.ckO?gg.ckO.map(p=>p?p.length:0).join(','):'', fcn:g.querySelectorAll('.sd-gm-fc').length, nU:gg&&gg.ckK?gg.ckK.U.length:0, kind:gg&&gg.ckK?gg.ckK.kind:'', n:h?h.textContent:'?', ring:!!R.on, z:R.z, ck:gg?gg.ck:null, nck:gg&&gg.cks?gg.cks.length:1, pi:gg?gg.pi:null, items:leaf.sort(), empty:seen===0}})()"""
 WAIT = r"""(async()=>{const w=document.querySelector('#mt-site').contentWindow; for(let k=0;k<30;k++){const A=w.document.getAnimations().filter(a=>{const t=a.effect&&a.effect.getComputedTiming();return t&&isFinite(t.endTime)&&a.playState==='running'}); if(!A.length)break; await new Promise(r=>setTimeout(r,120))} await new Promise(r=>setTimeout(r,250))})()"""
 probs = 0
 pub = subprocess.Popen(["node", "-e", 'require("peer").PeerServer({port: 9002, host: "127.0.0.1", path: "/"})'], cwd="/tmp/ref", stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -85,8 +85,9 @@ try:
                         if a["n"] != b["n"]: iss.append(f"разные упражнения {a['n']} / {b['n']}")
                         if a["empty"]: iss.append("ПУСТО у учителя")
                         if b["empty"]: iss.append("ПУСТО у ученика")
-                        if a["ring"] and b["ring"] and a["items"] != b["items"]:
+                        if a["ring"] and (b["ring"] or (b.get("mir") and a["kind"] == "match")) and a["items"] != b["items"]:      # 15.12: пары — одинаково и на экране без круга
                             iss.append(f"разное [{a['kind']} {a['nU']}u O{a['O']} / {b['kind']} {b['nU']}u O{b['O']}]: учитель {a['ck']}/{a['nck']} pi{a['pi']} {a['items'][:3]} · ученик {b['ck']}/{b['nck']} pi{b['pi']} {b['items'][:3]}")
+                        if a["ring"] and not b["ring"] and a["kind"] == "match" and not b.get("mir"): iss.append("пары: у ученика без круга — не тот же кусок (нет зеркала)")
                         if a["ring"] != b["ring"]: print(f"   {a['n']}: у {'ученика' if a['ring'] else 'учителя'} обычной карточкой (не влезло в круг) — видно всё упражнение")
                     if iss: probs += 1; print(f"✗ {a.get('n')} кусок {k+1}/{nck}: " + " · ".join(iss))
                     else: print(f"✓ {a.get('n')} кусок {k+1}/{nck}")

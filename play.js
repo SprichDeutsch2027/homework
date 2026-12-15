@@ -275,14 +275,8 @@
   function mKeyOk(g, rows) { const key = mKey(g), letter = c => ((c.querySelector(".n") || {}).textContent || "").trim().replace(/[.)]/g, "").toLowerCase(), rights = rows.map(r_ => r_[2]);
     const L = rows.filter(r_ => txt(r_[0]).trim()).length;
     return !!(key && key.length >= L && key.slice(0, L).every(Boolean) && new Set(key.slice(0, L)).size === L && key.slice(0, L).every(k => rights.some(r => letter(r) === k))) }
-  function ckApply(g, anim, plan) {          // показать кусок g.ck выбранного деления; вне круга — всё
-    g.el.querySelectorAll(".gm-ck-off,.gm-ck-in").forEach(x => x.classList.remove("gm-ck-off", "gm-ck-in"));
-    g.el.querySelectorAll(".gm-mL,.gm-mC,.gm-mR").forEach(x => x.classList.remove("gm-mL", "gm-mC", "gm-mR"));
-    if (plan === undefined) plan = g.cks || null; g.cks = null;
-    if (!RG.on && !ringWant()) { if (g.mir) { g.cks = g.mir.P; g.ck = Math.max(0, Math.min(g.cks.length - 1, g.ck || 0)); mirApply(g) } return paintCk(g) }      // 15.12: экран без круга в видеоуроке — тот же кусок, что у собеседника
-    const K = g.ckK; if (!plan || plan.length < 2) return paintCk(g);
-    g.cks = plan; g.ck = Math.max(0, Math.min(plan.length - 1, g.ck || 0));
-    if (K && K.kind === "match") {
+  /* кусок пар (слева — строки куска, справа — их ответы по ключу и по одному лишнему концу); тот же и на экране без круга в видеоуроке (mirApply) */
+  function mChunk(g, K, plan, anim) {
       const rows = K.U, letter = c => ((c.querySelector(".n") || {}).textContent || "").trim().replace(/[.)]/g, "").toLowerCase(), key = mKey(g);
       rows.forEach(([l, cb, r]) => { l.classList.add("gm-mL"); cb.classList.add("gm-mC"); r.classList.add("gm-mR"); if (!txt(l).trim()) { l.classList.add("gm-ck-off"); cb.classList.add("gm-ck-off") } });
       const pos = new Map(rows.map((r_, i) => [r_, i])), rights = rows.map(r_ => r_[2]);
@@ -294,7 +288,16 @@
         /* 13.12: лишние правые («два конца лишние») — по одному в кусок, по кругу (слева 4 — справа 5), а не все сразу */
         if (ok) rights.filter(r => !key.includes(letter(r))).forEach((r, j) => { const mine = j % plan.length === k; if (mine) { r.classList.toggle("gm-ck-off", !on); if (on) R_.push(r) } });
         if (on && anim) ch.flat().concat(R_).forEach(u => { if (u) { u.classList.add("gm-ck-in"); u.style.setProperty("--ckd", anim > 0 ? "26px" : "-26px") } }) });
-    } else plan.forEach((ch, k) => ch.forEach(u => { u.classList.toggle("gm-ck-off", k !== g.ck); if (k === g.ck && anim) { u.classList.add("gm-ck-in"); u.style.setProperty("--ckd", anim > 0 ? "26px" : "-26px"); u.style.setProperty("--ckr", anim > 0 ? "7deg" : "-7deg") } }));
+  }
+  function ckApply(g, anim, plan) {          // показать кусок g.ck выбранного деления; вне круга — всё
+    g.el.querySelectorAll(".gm-ck-off,.gm-ck-in").forEach(x => x.classList.remove("gm-ck-off", "gm-ck-in"));
+    g.el.querySelectorAll(".gm-mL,.gm-mC,.gm-mR").forEach(x => x.classList.remove("gm-mL", "gm-mC", "gm-mR"));
+    if (plan === undefined) plan = g.cks || null; g.cks = null;
+    if (!RG.on && !ringWant()) { if (g.mir) { g.cks = g.mir.P; g.ck = Math.max(0, Math.min(g.cks.length - 1, g.ck || 0)); mirApply(g) } return paintCk(g) }      // 15.12: экран без круга в видеоуроке — тот же кусок, что у собеседника
+    const K = g.ckK; if (!plan || plan.length < 2) return paintCk(g);
+    g.cks = plan; g.ck = Math.max(0, Math.min(plan.length - 1, g.ck || 0));
+    if (K && K.kind === "match") mChunk(g, K, plan, anim);
+    else plan.forEach((ch, k) => ch.forEach(u => { u.classList.toggle("gm-ck-off", k !== g.ck); if (k === g.ck && anim) { u.classList.add("gm-ck-in"); u.style.setProperty("--ckd", anim > 0 ? "26px" : "-26px"); u.style.setProperty("--ckr", anim > 0 ? "7deg" : "-7deg") } }));
     if (anim) setTimeout(() => g.el.querySelectorAll(".gm-ck-in").forEach(x => x.classList.remove("gm-ck-in")), 520);
     const m = g.el.querySelector(".match"); if (m && m._gmDraw) setTimeout(m._gmDraw, 30);
     paintCk(g);
@@ -1707,13 +1710,13 @@
      (pl — номера первых единиц кусков, nu — сколько единиц), и экран без круга показывает в карточке ровно тот же кусок; ‹ › и «Дальше» листают куски
      у обоих. Пары (match) и карточки — как раньше, целиком. Разметка не совпала (другое число единиц) — как раньше: прокрутка к пункту и подсветка. */
   function plOf(g) {
-    if (!RG.on || !g || !g.cks || !g.ckK || g.ckK.kind === "match" || g.ckK.kind === "fc") return null;
+    if (!RG.on || !g || !g.cks || !g.ckK || g.ckK.kind === "fc") return null;
     const U = g.ckK.U, a = g.cks.map(ch => U.findIndex(u => ukU(u) === ukU(ch[0]))); return a.every(i => i >= 0) ? a : null;
   }
   function mirSet(g, st) {
     const pl = Array.isArray(st.pl) ? st.pl : null;
     if (!(IN_MEET && ON && !RG.on && st.rg === 1 && pl && pl.length >= 2 && pl.length <= 80)) return mirOff(g);
-    const K = ckSeen(g, ckUnits(g)); if (!K || K.kind === "match" || K.kind === "fc" || K.U.length !== +st.nu) return mirOff(g);
+    const K = ckSeen(g, ckUnits(g)); if (!K || K.kind === "fc" || K.U.length !== +st.nu) return mirOff(g);
     if (pl[0] !== 0 || pl.some((x, i) => !Number.isInteger(x) || x >= K.U.length || (i && x <= pl[i - 1]))) return mirOff(g);
     const P = pl.map((a, i) => K.U.slice(a, i + 1 < pl.length ? pl[i + 1] : K.U.length)), au = Number.isInteger(st.au) && st.au >= 0 ? st.au : 0;
     let k = P.findIndex(ch => ch.some(u => ukU(u) === ukU(K.U[Math.min(au, K.U.length - 1)]))); if (k < 0) k = 0;
@@ -1722,12 +1725,13 @@
   function mirApply(g) {
     if (!g.mir) return; document.documentElement.classList.add("gm-mir");
     g.el.querySelectorAll(".gm-ck-off").forEach(x => x.classList.remove("gm-ck-off"));
-    g.mir.P.forEach((ch, k) => ch.forEach(u => (Array.isArray(u) ? u : [u]).forEach(x => x && x.classList && x.classList.toggle("gm-ck-off", k !== g.ck))));
+    if (g.ckK && g.ckK.kind === "match") { mChunk(g, g.ckK, g.mir.P, 0); const mm = g.el.querySelector(".match"); if (mm && mm._gmDraw) setTimeout(mm._gmDraw, 30) }      // 15.12: пары — те же 4 + 4, что у собеседника в круге
+    else g.mir.P.forEach((ch, k) => ch.forEach(u => (Array.isArray(u) ? u : [u]).forEach(x => x && x.classList && x.classList.toggle("gm-ck-off", k !== g.ck))));
     let m = head.querySelector(".sd-gm-mp"); if (!m) { m = document.createElement("span"); m.className = "sd-gm-mp"; head.appendChild(m) }
     m.textContent = `${FXT.item} ${g.ck + 1} / ${g.mir.P.length}`;
   }
   function mirOff(g) {
-    if (!g || !g.mir) return false; g.mir = null; g.el.querySelectorAll(".gm-ck-off").forEach(x => x.classList.remove("gm-ck-off"));
+    if (!g || !g.mir) return false; g.mir = null; g.el.querySelectorAll(".gm-ck-off").forEach(x => x.classList.remove("gm-ck-off")); g.el.querySelectorAll(".gm-mL,.gm-mC,.gm-mR").forEach(x => x.classList.remove("gm-mL", "gm-mC", "gm-mR"));
     if (!RG.on) g.cks = null; document.documentElement.classList.remove("gm-mir"); const m = head.querySelector(".sd-gm-mp"); if (m) m.remove(); upd(); return false;
   }
   const okMap = o => { const r = {}; if (o && typeof o === "object" && !Array.isArray(o)) Object.keys(o).slice(0, 200).forEach(k => { if (/^[\w.]{1,12}$/.test(k) && (typeof o[k] === "number" || o[k] === 1 || o[k] === true)) r[k] = o[k] }); return r };
@@ -2396,14 +2400,17 @@ html.gm-ring .gm-show .reading.gm-sit{background:linear-gradient(180deg,rgba(226
 html.gm-ring .gm-show .reading.gm-sit p{font-family:inherit!important;color:inherit!important}
 html.gm-ring .gm-show .it .hint{font-family:"Lora","Georgia",serif;font-style:italic;color:#46617F;background:rgba(226,236,247,.6);border-radius:8px;padding:1px 8px}
 html.gm-ring .match .gm-mL{grid-column:1}html.gm-ring .match .gm-mC{grid-column:2}html.gm-ring .match .gm-mR{grid-column:3}
+html.gm-mir .match .gm-mL{grid-column:1}html.gm-mir .match .gm-mC{grid-column:2}html.gm-mir .match .gm-mR{grid-column:3}html.gm-mir .match.gm-m{grid-auto-flow:row dense}
 /* 15.12: сопоставление в круге — без квадратиков посередине, без номеров и букв, без рамок у вариантов: пары соединяются нитками (буквы остаются в разметке — для ключа и печати) */
-html.gm-ring .match:is(.gm-m,.lx-mline)>:is(.cb,.cb1){visibility:hidden!important}
-html.gm-ring .match:is(.gm-m,.lx-mline)>div>.n{display:none!important}
-html.gm-ring .ex:not(.gm-puz) .match :is(.ia-ml,.ia-mr,.lx-ml,.lx-mr){border-color:transparent!important;border-style:solid!important;border-radius:12px!important;padding:3px 10px!important;margin:0!important;box-shadow:none}
-html.gm-ring .ex:not(.gm-puz) .match>:is(.ia-ml,.ia-mr){align-self:center}
-html.gm-ring .ex:not(.gm-puz) .match :is(.ia-ml,.ia-mr):hover{background:#EAF0F7}
-html.gm-ring .ex:not(.gm-puz) .match :is(.ia-ml,.ia-mr).ia-c{background:color-mix(in srgb,var(--ia-bd,#7A93B5) 14%,transparent)}
-html.gm-ring .ex:not(.gm-puz) .match :is(.ia-ml,.ia-mr).ia-sel{background:#E3ECF8;box-shadow:0 0 0 2px #4E78B0!important}
+/* 15.12 (вечер): и «Половинки» (.gm-puz) — без рамок и «замочков»; экран без круга в видеоуроке (html.gm-mir) — так же, как у собеседника в круге */
+:is(html.gm-ring,html.gm-mir) .match:is(.gm-m,.lx-mline)>:is(.cb,.cb1){visibility:hidden!important}
+:is(html.gm-ring,html.gm-mir) .match:is(.gm-m,.lx-mline)>div>.n{display:none!important}
+:is(html.gm-ring,html.gm-mir) .ex .match :is(.ia-ml,.ia-mr,.lx-ml,.lx-mr){border-color:transparent!important;border-style:solid!important;border-radius:12px!important;padding:3px 10px!important;margin:0!important;box-shadow:none}
+:is(html.gm-ring,html.gm-mir) .ex .match>:is(.ia-ml,.ia-mr){align-self:center}
+:is(html.gm-ring,html.gm-mir) .ex .match :is(.ia-ml,.ia-mr):hover{background:#EAF0F7}
+:is(html.gm-ring,html.gm-mir) .ex .match :is(.ia-ml,.ia-mr).ia-c{background:color-mix(in srgb,var(--ia-bd,#7A93B5) 14%,transparent)}
+:is(html.gm-ring,html.gm-mir) .ex .match :is(.ia-ml,.ia-mr).ia-sel{background:#E3ECF8;box-shadow:0 0 0 2px #4E78B0!important}
+:is(html.gm-ring,html.gm-mir) .gm-puz .match .ia-ml::after{display:none}
 .gm-ck-in{animation:gm-ck .45s cubic-bezier(.2,.9,.3,1) both}
 @keyframes gm-ck{from{opacity:0;transform:translateX(var(--ckd,26px))}}
 .sd-gm-fcap{display:none!important}
