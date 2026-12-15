@@ -127,7 +127,7 @@
   }
 
   function render(i) {
-    recStopAll();
+    recStopAll(); if (RD.on && RD.g !== G[i]) rdStop();
     G.forEach((g, k) => g.els.forEach(e => { e.classList.toggle("gm-show", k === i); e.classList.toggle("gm-card", k === i && e === g.el) }));
     page.querySelectorAll(":scope>.sc-bar").forEach(b => b.classList.toggle("gm-show", !!G[i] && b.dataset.ex === G[i].num));      // самопроверка ЕПД — только у своего упражнения
     cur = i; S.cur = i; save();
@@ -527,6 +527,20 @@
   let bkT = 0; new MutationObserver(ms => { if (!ms.some(m => m.target.closest && m.target.closest(".ia-build,.ia-parts"))) return; clearTimeout(bkT); bkT = setTimeout(bkPaint, 120) })
     .observe(page, { subtree: true, childList: true });
   setTimeout(bkPaint, 400);
+  /* 15.12 (просьба преподавателя): «new (1) (квартира) [   ]» → «new [квартира]»: номер пропуска (.sn) убран, подсказка на родном языке (.hint) —
+     полупрозрачным шрифтом внутри самой ячейки, пока ячейка пуста. Только подсказки кириллицей (значение слова); «(kaufen)» и т. п. остаются как были.
+     Номер и подсказку прячет CSS по data-ph у ячейки; слой interact.py при синхронизации перестраивает упражнение — phSet ставит data-ph заново. */
+  function phSet() {
+    page.querySelectorAll(".gap").forEach(gp => {
+      if (gp.dataset.ph == null) { let h = gp.previousSibling; while (h && h.nodeType === 3 && !h.data.trim()) h = h.previousSibling;
+        const t = h && h.nodeType === 1 && h.classList.contains("hint") ? txt(h).replace(/^\(\s*|\s*\)$/g, "").trim() : "";
+        if (!t || !/[а-яёіїєґ]/i.test(t) || /[a-zäöüß]/i.test(t)) return; gp.dataset.ph = t; gp.style.setProperty("--phw", Math.min(16, t.length * .62 + 1.6).toFixed(2) + "em") }
+      gp.classList.toggle("gm-phe", !txt(gp).trim());
+    });
+  }
+  let phT = 0; new MutationObserver(() => { clearTimeout(phT); phT = setTimeout(phSet, 60) }).observe(page, { subtree: true, childList: true, characterData: true });
+  page.addEventListener("input", e => { const gp = e.target.closest && e.target.closest(".gap[data-ph]"); if (gp) gp.classList.toggle("gm-phe", !txt(gp).trim()) }, true);
+  phSet();
   /* 15.12: сопоставления в круге — все пары страницы соединены верно (по ключу check.json) → «колесо» и через 1,6 с следующая страница (у обоих экранов:
      решение одно и то же, поэтому переход тоже; кто уже перешёл по синхронизации — у того ничего не происходит). Цвета пар не меняем — ответ не подсвечиваем. */
   var mtT = 0;
@@ -836,6 +850,8 @@
       if (popEl.hidden) return; popEl._keep = true; if (LESSON) lwFill(g, popEl.querySelector(".sd-gm-lw"), rb, pics.length); const ps = popEl.querySelector(".sd-gm-picslot"); if (ps) pics.forEach(x => { const k = x.cloneNode(true); k.removeAttribute("style"); k.className = "sd-gm-pic"; ps.appendChild(k) });
       if (bank) bankIn(bank); if (pics.length) { picPlace(g, rb); popEl.querySelectorAll(".sd-gm-pic img").forEach(im => { if (!im.complete) im.onload = () => picPlace(g, rb) }) } } });
     if (g.el.querySelector(".sd-va-b,.sd-gm-dmic")) tools.push({ ico: "🎤", t: RTX.mic, fn: micGo });
+    if (g.kind === "ex" && !g.oral && g.el.querySelector(".reading .gap, .it .gap, .ia-pick, .reading p")) { const on = (RD.on && RD.g === g) || !!(RD.peer && RD.peer.on && RD.peer.n === g.num);
+      tools.push({ ico: "📖", t: on ? RDT.stop : RDT.btn, on, fn: () => rdToggle(g) }) }      // 15.12: чтение вслух под присмотром Sprich-Kern
     const scb = [...page.querySelectorAll(":scope>.sc-bar")].find(b => b.dataset.ex === g.num), scc = scb && scb.querySelector(".sc-chk");
     if (scc) tools.push({ ico: "✔️", t: RTX.chk, fn: rb => {       // самопроверка ЕПД: результат и ключ — во всплывашке (второе нажатие закрывает)
       if (!popEl.hidden && (popEl._b === rb || popEl._key === (rb.title || "") + "|" + rb.textContent)) return popHide();
@@ -1723,6 +1739,7 @@
     if (m.q) { if (ROLE !== "t") gmPush(true); return }
     if (m.st) applySt(m.st);
     if (m.va) vShowRemote(m.va);
+    if (m.rd) rdRecv(m.rd);
   });
   document.addEventListener("gm:link", e => { const r = e.detail && e.detail.role; if (r) ROLE = r;
     if (ROLE === "t") try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { q: 1 } })) } catch (x) { } else gmPush(true) });
@@ -1897,6 +1914,143 @@
     const id = ++wid, res = await new Promise(ok => { wwait[id] = ok; const w = wworker(); if (!w) ok({ err: "unsup" }); else w.postMessage({ type: "run", id, audio, lang: l, chunks: [], vars: [] }) });
     delete wwait.prog; return res.err ? { err: res.err } : { text: res.hyp || "", alts: [] };
   }
+  /* =================== 📖 Чтение вслух под присмотром Sprich-Kern (15.12, просьба преподавателя) ===================
+     📖 на ободке: распознавание речи браузера слушает непрерывно (SpeechRecognition, continuous; Chrome, Edge, Safari — сайту сервер не нужен),
+     Sprich-Kern сопоставляет сказанное с текстом упражнения (rdSeq — слова текста, пропуски и выборы [A / B] по порядку; rdAlign — жадно вперёд с окном 9,
+     после двух промахов — поиск пары слов по всему тексту: ученик вернулся или пропустил кусок). Где ученик читает — подсветка слова (CSS Highlight API,
+     разметку не трогаем) и абзаца; страница круга листается сама. Сказал верное слово на месте пропуска — оно само вписывается (как Enter: буквы проявляются),
+     сказал верный вариант [A / B] — он нажимается; неверное — не вписывается. Всё уходит собеседнику обычной синхронизацией (слой interact.py),
+     а место чтения и «слушаю» — сообщением gm {rd}. Пока слушает — по внутреннему краю круга «изморозь» с бликом солнца (у обоих).
+     В видеоуроке 📖 преподавателя включает чтение у ученика (слушается голос ученика). */
+  var RD = { on: false, g: null, seq: null, sr: null, base: [], pos: 0, anchor: 0, fills: new Set(), sentAt: 0, peer: null, peerAt: 0 };
+  const RDT = { ru: { btn: "Читать вслух — Sprich-Kern слушает", stop: "Остановить чтение вслух", unsup: "Этот браузер не умеет слушать речь — открой урок в Chrome, Edge или Safari",
+      mic: "Нет доступа к микрофону — разреши его в браузере", stu: "Sprich-Kern слушает ученика…", me: "Sprich-Kern слушает — читай вслух", sErr: "У ученика не включилось чтение вслух: " },
+    uk: { btn: "Читати вголос — Sprich-Kern слухає", stop: "Зупинити читання вголос", unsup: "Цей браузер не вміє слухати мову — відкрий урок у Chrome, Edge чи Safari",
+      mic: "Немає доступу до мікрофона — дозволь його в браузері", stu: "Sprich-Kern слухає учня…", me: "Sprich-Kern слухає — читай уголос", sErr: "В учня не ввімкнулося читання вголос: " } }[lang()];
+  const RD_SKIP = ".sn,.hint,.n,.emo,.stars,.num,h2,h3,.task,button,script,style,.box,.pic,.side,.lk-stks,.lk-stkrow,.lk-fr,.sd-va-r,.sd-va-s,.sd-va-x,.goal,.subt,.note,.ia-parts,.ia-bank,svg,.sd-gm-head";
+  const RD_NUM = { en: ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"], de: ["null", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"] };
+  const rdN = w => String(w || "").toLowerCase().normalize("NFC").replace(/[’'`´]/g, "").replace(/ß/g, "ss").replace(/[^a-z0-9äöüàâçéèêëîïôûùüÿñ-]+/g, "").replace(/^-+|-+$/g, "");
+  const rdWords = s => String(s || "").split(/[\s—–]+/).map(rdN).filter(Boolean).map(w => /^\d{1,2}$/.test(w) && +w <= 12 ? (RD_NUM[khTL()] || RD_NUM.de)[+w] : w);
+  function rdLev(a, b) { if (Math.abs(a.length - b.length) > 2) return 9; const d = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i;
+    for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t } } return d[b.length] }
+  const rdEq = (a, b) => !!a && !!b && (a === b || (Math.min(a.length, b.length) >= 4 && rdLev(a, b) <= 1) || (Math.min(a.length, b.length) >= 7 && rdLev(a, b) <= 2));
+  /* текст упражнения по порядку: слова (узел, начало, конец), пропуски (варианты ответа из ключа), выборы [A / B] (варианты и верный) */
+  function rdSeq(g) {
+    const out = [], U = (g.ckK && g.ckK.U) || [], unitOf = el => U.findIndex(u => (Array.isArray(u) ? u : [u]).some(x => x && x.contains && x.contains(el)));
+    const walk = nd => { for (const c of [...nd.childNodes]) {
+      if (c.nodeType === 3) { const re = /[A-Za-zÄÖÜäöüßÀ-ÿ0-9]+(?:['’-][A-Za-zÄÖÜäöüßÀ-ÿ]+)*/g; let m; while ((m = re.exec(c.data))) { if (/[а-яёіїєґ]/i.test(m[0])) continue;
+          const w = rdWords(m[0])[0]; if (w) out.push({ t: "w", n: c, a: m.index, b: m.index + m[0].length, w, u: -2 }) } continue }
+      if (c.nodeType !== 1 || c.matches(RD_SKIP) || (c.closest && c.closest(".gm-phx"))) continue;
+      if (c.matches(".gap.ia-w")) { const K = (keyAll(g, c) || []).concat(keyForm(g, c) ? [keyForm(g, c).replace(/\s*\([^)]*\)\s*/g, " ")] : []);
+        const A = []; K.forEach(k => { const W = rdWords(k); if (W.length) { A.push(W); if (/^(a|an|the)$/.test(W[0]) && W.length > 1) A.push(W.slice(1)) } });
+        out.push({ t: "g", el: c, A, f: (keyForm(g, c) || "").replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim(), u: -2 }); continue }
+      if (c.matches(".ia-pick")) { const it = c.closest("p,li"), K = it ? (itemKey(g, it) || []).map(k => rdWords(k).join(" ")) : [];
+        out.push({ t: "p", el: c, O: [...c.querySelectorAll(".ia-opt")].map(o => ({ el: o, W: rdWords(txt(o)), ok: K.includes(rdWords(txt(o)).join(" ")) })), u: -2 }); continue }
+      walk(c) } };
+    walk(g.el); out.forEach(t => { t.u = unitOf(t.n ? t.n.parentElement : t.el) }); return out;
+  }
+  const rdLive = () => RD.seq && RD.seq.every(t => (t.n || t.el).isConnected) ? RD.seq : (RD.seq = RD.g ? rdSeq(RD.g) : null);
+  function rdMatch(t, H, i) {
+    if (t.t === "w") return rdEq(t.w, H[i]) ? { n: 1 } : null;
+    if (t.t === "g") { for (const A of t.A) if (A.every((a, k) => rdEq(a, H[i + k]))) return { n: A.length, fill: true };
+      const C = rdWords(txt(t.el)); if (C.length && C.every((a, k) => rdEq(a, H[i + k]))) return { n: C.length }; return null }
+    if (t.t === "p") { for (const o of t.O) if (o.W.length && o.W.every((a, k) => rdEq(a, H[i + k]))) return { n: o.W.length, fill: o.ok, opt: o.el }; return null }
+    return null;
+  }
+  function rdAlign(seq, H, start) {
+    let pos = start, miss = 0; const fills = [];
+    for (let i = 0; i < H.length;) {
+      let hit = false;
+      for (let j = pos; j < Math.min(seq.length, pos + 9); j++) { const m = rdMatch(seq[j], H, i); if (!m) continue;
+        if (m.fill) fills.push({ t: seq[j], opt: m.opt }); pos = j + 1; i += m.n; hit = true; miss = 0; break }
+      if (hit) continue; miss++;
+      if (miss >= 2 && i >= 1) { const a = H[i - 1], b = H[i]; const j = seq.findIndex((t, k) => k + 1 < seq.length && t.t === "w" && seq[k + 1].t === "w" && rdEq(t.w, a) && rdEq(seq[k + 1].w, b));
+        if (j >= 0) { pos = j + 2; miss = 0 } }
+      i++;
+    }
+    return { pos, fills };
+  }
+  function rdHeard(H) {
+    const g = RD.g; if (!RD.on || !g || G[cur] !== g) return; const seq = rdLive(); if (!seq || !seq.length) return;
+    const r = rdAlign(seq, H, RD.anchor);
+    r.fills.forEach(({ t, opt }) => { if (RD.fills.has(t.el)) return; RD.fills.add(t.el);
+      if (t.t === "g") { const ae = document.activeElement; if (ae === t.el || !t.f) return; const now = rdWords(txt(t.el)).join(" ");
+        if (t.A.some(A => A.join(" ") === now)) return; t.el.classList.remove("fx-ok", "fx-wr"); fxFix(g, t.el, t.f, [...t.f].map(() => true)); cheer() }
+      else if (opt && !opt.classList.contains("on")) { opt.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true })); opt.click() } });
+    if (r.pos !== RD.pos) { RD.pos = r.pos; rdPaint(g, r.pos); rdFollow(g, r.pos); rdSend() }
+  }
+  /* место чтения: прочитанное в абзаце — бледно, последнее слово — ярко */
+  const HLS = window.CSS && window.CSS.highlights, HLOK = !!(HLS && window.Highlight);      // CSS здесь — своя функция стилей, поэтому window.CSS
+  function rdPaint(g, pos) {
+    page.querySelectorAll(".gm-rd-p").forEach(x => x.classList.remove("gm-rd-p")); if (HLOK) { HLS.delete("sd-rd"); HLS.delete("sd-rdd") }
+    const seq = RD.g === g ? rdLive() : rdSeq(g); if (!seq || pos <= 0) return; const t = seq[Math.min(pos, seq.length) - 1]; if (!t) return;
+    const host = (t.n ? t.n.parentElement : t.el).closest("p,li,td,.reading>div") || (t.n ? t.n.parentElement : t.el); host.classList.add("gm-rd-p");
+    if (!HLOK) return;
+    try { const r = new Range(); if (t.n) { r.setStart(t.n, t.a); r.setEnd(t.n, t.b) } else r.selectNode(t.el); HLS.set("sd-rd", new Highlight(r));
+      const f = seq.find(x => (x.n ? x.n.parentElement : x.el).closest("p,li,td,.reading>div") === host), d = new Range();
+      if (f && f !== t) { if (f.n) d.setStart(f.n, f.a); else d.setStartBefore(f.el); if (t.n) d.setEnd(t.n, t.a); else d.setEndBefore(t.el); HLS.set("sd-rdd", new Highlight(d)) } } catch (e) { }
+  }
+  function rdFollow(g, pos) {               // читает уже на другой странице круга — страница листается сама
+    const seq = rdLive(), t = seq && seq[pos - 1]; if (!t || t.u < 0 || !g.cks || !g.ckK) return; const u = g.ckK.U[t.u]; if (!u) return;
+    const k = g.cks.findIndex(ch => ch.some(x => ukU(x) === ukU(u))); if (k >= 0 && k !== g.ck) ckGo(k);
+  }
+  function rdSend(force) { const now = Date.now(); if (!force && now - RD.sentAt < 220) { clearTimeout(RD.sendT); RD.sendT = setTimeout(() => rdSend(true), 240); return } RD.sentAt = now;
+    try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { on: RD.on ? 1 : 0, n: RD.g ? RD.g.num : "", i: RD.pos } } })) } catch (e) { } }
+  function rdStart(g) {
+    if (!SRC) { rdToast(RDT.unsup); rdSend(true); try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { err: "unsup" } } })) } catch (e) { } return }
+    rdStop(true); RD.on = true; RD.g = g; RD.seq = rdSeq(g); RD.base = []; RD.fills = new Set();
+    const first = g.cks && g.cks[g.ck] && g.ckK ? RD.seq.findIndex(t => t.u >= 0 && g.cks[g.ck].some(x => ukU(x) === ukU(g.ckK.U[t.u]))) : 0;
+    RD.anchor = Math.max(0, first); RD.pos = RD.anchor; rdSession(); frost(true); rdToast(ROLE === "t" ? RDT.me : RDT.me); rimSync(); rdSend(true);
+  }
+  function rdSession() {
+    let r; try { r = new SRC() } catch (e) { return rdStop(false, "unsup") }
+    r.lang = srLang(khTL()); r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
+    let fin = "";
+    r.onresult = e => { let f = "", it = ""; for (let i = 0; i < e.results.length; i++) { const x = e.results[i]; if (x.isFinal) f += " " + x[0].transcript; else it += " " + x[0].transcript }
+      fin = f; rdHeard(RD.base.concat(rdWords(f), rdWords(it))) };
+    r.onerror = e => { if (/not-allowed|service-not-allowed|audio-capture|language-not-supported/.test(e.error || "")) rdStop(false, e.error) };
+    r.onend = () => { if (RD.sr !== r) return; RD.base = RD.base.concat(rdWords(fin)).slice(-600); if (RD.on) setTimeout(() => { if (RD.on && RD.sr === r) rdSession() }, 120) };
+    RD.sr = r; try { r.start() } catch (e) { rdStop(false, "start") }
+  }
+  function rdStop(quiet, err) {
+    const was = RD.on; RD.on = false; const r = RD.sr; RD.sr = null; if (r) try { r.abort() } catch (e) { }
+    if (!was) return; frost(false); if (err) { rdToast(/allowed|capture/.test(err) ? RDT.mic : RDT.unsup); try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { err } } })) } catch (e) { } }
+    if (!quiet) { page.querySelectorAll(".gm-rd-p").forEach(x => x.classList.remove("gm-rd-p")); if (HLOK) { HLS.delete("sd-rd"); HLS.delete("sd-rdd") } }
+    rdSend(true); if (RG.on) rimSync();
+  }
+  function rdRemoteOn() { return IN_MEET && ROLE === "t" && Date.now() - (RD.peerAt || 0) < 180000 }
+  function rdToggle(g) {
+    if (rdRemoteOn()) { const on = !(RD.peer && RD.peer.on); try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { go: on ? 1 : 0, n: g.num } } })) } catch (e) { } return }
+    if (RD.on && RD.g === g) rdStop(); else rdStart(g);
+  }
+  function rdRecv(m) {
+    if (!m || typeof m !== "object") return;
+    if (m.err) { if (ROLE === "t") rdToast(RDT.sErr + (/allowed|capture/.test(m.err) ? RDT.mic : RDT.unsup)); return }
+    if (m.go === 1 || m.go === 0) { const g = G[cur]; if (m.go === 1 && g && (!m.n || g.num === m.n)) rdStart(g); else if (m.go === 0) rdStop(); return }
+    RD.peer = { on: !!m.on, n: m.n, i: +m.i || 0 };
+    if (RD.on) return;                       // слушаю сам — место рисую своё
+    frost(!!m.on, true); const g = G[cur];
+    if (m.on && g && g.num === m.n) rdPaint(g, RD.peer.i); else rdPaint(g || G[0], 0);
+    if (RG.on) rimSync();
+  }
+  document.addEventListener("gm:recv", () => { RD.peerAt = Date.now() });
+  /* «изморозь» по внутреннему краю круга, по ней скользит блик солнца; без круга — морозная кайма у карточки */
+  const frEl = document.createElement("div"); frEl.className = "sd-gm-frost"; frEl.setAttribute("aria-hidden", "true");
+  frEl.innerHTML = `<i class="fr-c"></i><i class="fr-s"></i>` + Array.from({ length: 16 }, (_, k) => `<b style="--a:${(k * 22.5 + (k % 3) * 7).toFixed(1)}deg;--d:${(k * .37 % 2.6).toFixed(2)}s;--z:${(.6 + (k * 7 % 5) / 10).toFixed(2)}"></b>`).join("");
+  function frost(on, peer) {
+    document.documentElement.classList.toggle("gm-rd", !!on); document.documentElement.classList.toggle("gm-rd-peer", !!(on && peer));
+    if (!on) { frEl.classList.remove("on"); return }
+    if (!frEl.parentNode) ringEl.after(frEl); frPlace(); requestAnimationFrame(() => frEl.classList.add("on"));
+  }
+  function frPlace() { if (!RG.on) { frEl.style.display = "none"; return } frEl.style.display = "";
+    const w = 2 * (RG.Rx || RG.R), h = 2 * RG.R, fw = Math.round(RG.R * .2); Object.assign(frEl.style, { left: RG.cx - w / 2 + "px", top: RG.cy - h / 2 + "px", width: w + "px", height: h + "px" }); frEl.style.setProperty("--fw", fw + "px");
+    frEl.querySelectorAll("b").forEach((b, k) => { const a = (k * 22.5 + (k % 3) * 7) / DEG, rr = 1 - (fw * (.12 + (k % 4) * .07)) / RG.R;     // искры — в изморози, по кругу
+      b.style.left = (w / 2 + Math.sin(a) * w / 2 * rr).toFixed(1) + "px"; b.style.top = (h / 2 - Math.cos(a) * h / 2 * rr).toFixed(1) + "px" }) }
+  document.addEventListener("gm:ring", () => { if (frEl.parentNode) frPlace() }); addEventListener("resize", () => { if (frEl.parentNode) setTimeout(frPlace, 120) });
+  function rdToast(s) { let t = document.querySelector(".sd-gm-toast"); if (!t) { t = document.createElement("div"); t.className = "sd-gm-toast"; t.setAttribute("role", "status"); document.body.appendChild(t) }
+    t.textContent = s; t.classList.add("on"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("on"), 3200) }
+  window.__rd = { seq: g => rdSeq(g || G[cur]), heard: H => rdHeard(H.map(rdN)), st: () => RD, start: () => rdStart(G[cur]), stop: () => rdStop() };      // для проверки
+
   async function listen(l, onInt, onProg, onRec) {
     if (SRC && !useW) { const r = await listenSR(l, onInt);
       if (r.err === "network" || r.err === "service-not-allowed" || r.err === "language-not-supported" || r.err === "unsup") { useW = true; LSs("sd_va_w", "1"); onRec && onRec(); return listenW(l, onInt, onProg) }
@@ -2213,6 +2367,42 @@ html.gm-ring .gm-lens{width:fit-content!important}
 html.fx .page .gm-show .gap.ia-w.fx-ok{color:#1F6E4E!important;background:rgba(63,163,120,.12)!important;box-shadow:inset 0 -2px 0 rgba(63,163,120,.55)!important}
 html.fx .page .gm-show .gap.ia-w.fx-wr{color:#A93E2C!important;background:rgba(214,90,60,.10)!important;box-shadow:inset 0 -2px 0 rgba(214,90,60,.55)!important}
 .gap.ia-w.fx-shake{animation:fxShake .5s}
+/* 15.12: подсказка перевода — внутри пустой ячейки; номер и подсказка в скобках рядом — спрятаны */
+@media screen{
+.page .hint:has(+ .gap[data-ph]),.page .sn:has(+ .hint + .gap[data-ph]){display:none!important}
+.page .gap[data-ph]{position:relative;min-width:max(4.6em,var(--phw,0em))!important}
+.page .gap[data-ph].gm-phe::before{content:attr(data-ph);position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font:italic 400 .8em/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;color:rgba(70,92,125,.42);pointer-events:none;padding:0 .3em}
+.page .gap[data-ph].gm-phe:focus::before{color:rgba(70,92,125,.26)}
+}
+/* 15.12: 📖 чтение вслух — место чтения, «изморозь» по краю круга с бликом солнца */
+::highlight(sd-rd){background-color:rgba(255,206,84,.55)}
+::highlight(sd-rdd){background-color:rgba(118,168,224,.16)}
+.gm-rd-p{box-shadow:-6px 0 0 -2px rgba(118,168,224,.55);transition:box-shadow .3s}
+@property --fw{syntax:"<length>";inherits:true;initial-value:0px}
+.sd-gm-frost{position:fixed;z-index:0;pointer-events:none;border-radius:50%;opacity:0;--fw0:0px;transition:opacity 1.1s ease;overflow:hidden}
+.sd-gm-frost.on{opacity:1}
+.sd-gm-frost .fr-c{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(closest-side,transparent calc(100% - var(--fw)),rgba(196,224,246,.22) calc(100% - var(--fw) * .72),rgba(186,218,244,.5) calc(100% - var(--fw) * .4),rgba(226,242,255,.9) calc(100% - 10px),#fff 100%);
+  -webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045 .09' numOctaves='4' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2.6 -.55'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23f)'/%3E%3C/svg%3E") 0 0/180px 180px,radial-gradient(closest-side,transparent calc(100% - var(--fw)),#000 calc(100% - var(--fw) * .3));
+  -webkit-mask-composite:source-in;mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045 .09' numOctaves='4' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2.6 -.55'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23f)'/%3E%3C/svg%3E") 0 0/180px 180px,radial-gradient(closest-side,transparent calc(100% - var(--fw)),#000 calc(100% - var(--fw) * .3));mask-composite:intersect;
+  animation:frIn 1.6s cubic-bezier(.2,.8,.2,1) both}
+.sd-gm-frost::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 calc(var(--fw) * .35) calc(var(--fw) * .08) rgba(206,230,250,.75),inset 0 0 0 2px rgba(255,255,255,.9)}
+.sd-gm-frost .fr-s{position:absolute;inset:-2%;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0 292deg,rgba(255,248,214,.0) 296deg,rgba(255,250,226,.95) 312deg,rgba(255,255,255,.55) 318deg,transparent 334deg 360deg);filter:blur(3px);
+  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - var(--fw) * .5),#000 calc(100% - var(--fw) * .2));mask:radial-gradient(closest-side,transparent calc(100% - var(--fw) * .5),#000 calc(100% - var(--fw) * .2));
+  animation:frSun 11s linear infinite;mix-blend-mode:screen}
+.sd-gm-frost b{position:absolute;width:10px;height:10px;margin:-5px}
+.sd-gm-frost b::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fff 0 22%,rgba(255,255,255,.0) 60%);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);
+  scale:var(--z);animation:frTw 2.8s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes frIn{from{--fw:0px;opacity:0}to{opacity:1}}
+@keyframes frSun{to{rotate:360deg}}
+@keyframes frTw{0%,100%{opacity:0;scale:calc(var(--z) * .4)}45%{opacity:1;scale:calc(var(--z) * 1.25)}}
+html.gm-rd:not(.gm-ring) .page .gm-card{box-shadow:inset 0 0 0 2px rgba(190,220,246,.9),inset 0 0 22px 6px rgba(214,234,250,.85)!important}
+.sd-gm-toast{position:fixed;left:50%;top:18px;translate:-50% -12px;z-index:1200;max-width:min(520px,92vw);padding:9px 16px;border-radius:14px;background:rgba(28,34,56,.9);color:#fff;font-size:14px;
+  box-shadow:0 10px 24px -8px rgba(28,34,56,.5);opacity:0;pointer-events:none;transition:opacity .25s,translate .25s}
+.sd-gm-toast.on{opacity:1;translate:-50% 0}
+@media (prefers-reduced-motion:reduce){.sd-gm-frost .fr-s,.sd-gm-frost b::before{animation:none}}
 /* 15.12: кирпичики — собрано верно / неверно (bkPaint) */
 .page .ia-build.fx-ok,html.gm .gm-bricks .ia-build.fx-ok{border-bottom-color:#3FA378!important;background:rgba(63,163,120,.13)!important;box-shadow:0 0 0 2px rgba(63,163,120,.4);border-radius:8px}
 .page .ia-build.fx-wr,html.gm .gm-bricks .ia-build.fx-wr{border-bottom-color:#D65A3C!important;background:rgba(214,90,60,.09)!important;box-shadow:0 0 0 2px rgba(214,90,60,.35);border-radius:8px}
