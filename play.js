@@ -1991,7 +1991,7 @@
      сказал верный вариант [A / B] — он нажимается; неверное — не вписывается. Всё уходит собеседнику обычной синхронизацией (слой interact.py),
      а место чтения и «слушаю» — сообщением gm {rd}. Пока слушает — по внутреннему краю круга «изморозь» с бликом солнца (у обоих).
      В видеоуроке 📖 преподавателя включает чтение у ученика (слушается голос ученика). */
-  var RD = { auto: true, autoFail: false, isAuto: false, on: false, g: null, seq: null, sr: null, base: [], pos: 0, anchor: 0, fills: new Set(), sentAt: 0, peer: null, peerAt: 0 };
+  var RD = { auto: true, autoFail: false, isAuto: false, on: false, g: null, seq: null, sr: null, base: [], pos: 0, anchor: 0, fills: new Set(), sentAt: 0, peer: null, peerAt: 0, map: [], prevI: [], mapAt: 0 };
   const RDT = { ru: { btn: "Читать вслух — Sprich-Kern слушает", stop: "Остановить чтение вслух", unsup: "Этот браузер не умеет слушать речь — открой урок в Chrome, Edge или Safari",
       mic: "Нет доступа к микрофону — разреши его в браузере", stu: "Sprich-Kern слушает ученика…", me: "Sprich-Kern слушает — читай вслух", sErr: "У ученика не включилось чтение вслух: ",
       deny: "Браузер не дал микрофон этой странице: нажмите значок слева от адреса → «Микрофон» → «Разрешить» и обновите страницу",
@@ -2011,6 +2011,17 @@
   function rdLev(a, b) { if (Math.abs(a.length - b.length) > 2) return 9; const d = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i;
     for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t } } return d[b.length] }
   const rdEq = (a, b) => !!a && !!b && (a === b || (Math.min(a.length, b.length) >= 4 && rdLev(a, b) <= 1) || (Math.min(a.length, b.length) >= 7 && rdLev(a, b) <= 2));
+  /* 15.12 (вечер, 5): вписывать слово — только при точном совпадении (einen ≠ einem, sein ≠ mein); похожее лишь ведёт место чтения.
+     В длинных словах (от 6 букв) прощается одна буква не в окончании (Kuhlschrank → Kühlschrank) */
+  const rdEqS = (a, b) => !!a && !!b && (a === b || (Math.min(a.length, b.length) >= 6 && a.slice(-2) === b.slice(-2) && rdLev(a, b) <= 1));
+  /* поправки 📖, которые выучил Sprich-Kern (вечерний разбор: что расслышал браузер ↔ что сказал ученик по Whisper и ключу); присылает преподаватель */
+  function rdFixW(W) {
+    if (!RD.map.length || !W.length) return W; const out = [];
+    for (let i = 0; i < W.length;) { let hit = null;
+      for (const [h, a] of RD.map) if (h.length && h.every((x, k) => W[i + k] === x)) { hit = [h, a]; break }
+      if (hit) { out.push(...hit[1]); i += hit[0].length } else out.push(W[i++]) }
+    return out;
+  }
   /* текст упражнения по порядку: слова (узел, начало, конец), пропуски (варианты ответа из ключа), выборы [A / B] (варианты и верный) */
   function rdSeq(g) {
     const out = [], U = (g.ckK && g.ckK.U) || [], unitOf = el => U.findIndex(u => (Array.isArray(u) ? u : [u]).some(x => x && x.contains && x.contains(el)));
@@ -2029,17 +2040,19 @@
   const rdLive = () => RD.seq && RD.seq.every(t => (t.n || t.el).isConnected) ? RD.seq : (RD.seq = RD.g ? rdSeq(RD.g) : null);
   function rdMatch(t, H, i) {
     if (t.t === "w") return rdEq(t.w, H[i]) ? { n: 1 } : null;
-    if (t.t === "g") { for (const A of t.A) if (A.every((a, k) => rdEq(a, H[i + k]))) return { n: A.length, fill: true };
+    if (t.t === "g") { for (const A of t.A) if (A.every((a, k) => rdEqS(a, H[i + k]))) return { n: A.length, fill: true };
+      for (const A of t.A) if (A.every((a, k) => rdEq(a, H[i + k]))) return { n: A.length };
       const C = rdWords(txt(t.el)); if (C.length && C.every((a, k) => rdEq(a, H[i + k]))) return { n: C.length }; return null }
-    if (t.t === "p") { for (const o of t.O) if (o.W.length && o.W.every((a, k) => rdEq(a, H[i + k]))) return { n: o.W.length, fill: o.ok, opt: o.el }; return null }
+    if (t.t === "p") { for (const o of t.O) if (o.W.length && o.W.every((a, k) => rdEqS(a, H[i + k]))) return { n: o.W.length, fill: o.ok, opt: o.el };
+      for (const o of t.O) if (o.W.length && o.W.every((a, k) => rdEq(a, H[i + k]))) return { n: o.W.length }; return null }
     return null;
   }
-  function rdAlign(seq, H, start) {
-    let pos = start, miss = 0; const fills = [];
+  function rdAlign(seq, H, start, lim) {
+    let pos = start, miss = 0; const fills = []; if (lim == null) lim = H.length;
     for (let i = 0; i < H.length;) {
       let hit = false;
       for (let j = pos; j < Math.min(seq.length, pos + 9); j++) { const m = rdMatch(seq[j], H, i); if (!m) continue;
-        if (m.fill) fills.push({ t: seq[j], opt: m.opt }); pos = j + 1; i += m.n; hit = true; miss = 0; break }
+        if (m.fill && i + m.n <= lim) fills.push({ t: seq[j], opt: m.opt }); pos = j + 1; i += m.n; hit = true; miss = 0; break }
       if (hit) continue; miss++;
       if (miss >= 2 && i >= 1) { const a = H[i - 1], b = H[i]; const j = seq.findIndex((t, k) => k + 1 < seq.length && t.t === "w" && seq[k + 1].t === "w" && rdEq(t.w, a) && rdEq(seq[k + 1].w, b));
         if (j >= 0) { pos = j + 2; miss = 0 } }
@@ -2047,10 +2060,10 @@
     }
     return { pos, fills };
   }
-  function rdHeard(H) {
+  function rdHeard(H, lim) {
     const g = RD.g; if (!RD.on || !g || G[cur] !== g) return;
     if (rdSpeak(g)) { hnFeed(g, H); return }      /* говорение: наводящие слова (💭), без ведения по тексту */ const seq = rdLive(); if (!seq || !seq.length) return;
-    const r = rdAlign(seq, H, RD.anchor);
+    const r = rdAlign(seq, H, RD.anchor, lim);
     r.fills.forEach(({ t, opt }) => { if (RD.fills.has(t.el)) return; RD.fills.add(t.el);
       if (t.t === "g") { const ae = document.activeElement; if (ae === t.el || !t.f) return; const now = rdWords(txt(t.el)).join(" ");
         if (t.A.some(A => A.join(" ") === now)) return; t.el.classList.remove("fx-ok", "fx-wr"); fxFix(g, t.el, t.f, [...t.f].map(() => true)); cheer() }
@@ -2083,17 +2096,27 @@
   function rdSession() {
     let r; try { r = new SRC() } catch (e) { return rdStop(false, "unsup") }
     r.lang = srLang(khTL()); r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
-    let fin = "", nf = 0;
+    let fin = "", tail = "", nf = 0; RD.prevI = [];
     r.onresult = e => { let f = "", it = ""; for (let i = 0; i < e.results.length; i++) { const x = e.results[i]; if (x.isFinal) f += " " + x[0].transcript; else it += " " + x[0].transcript }
-      fin = f; RD.heardAny = true; rdHeard(RD.base.concat(rdWords(f), rdWords(it)));
+      fin = f; tail = it; RD.heardAny = true;
+      /* 15.12 (вечер, 5): вписывается только «устоявшееся» — законченная фраза или черновые слова, не изменившиеся с прошлого раза;
+         место чтения ведётся и по свежему черновику */
+      const Wf = rdFixW(rdWords(f)), Wi = rdFixW(rdWords(it)); let k = 0; while (k < Wi.length && k < RD.prevI.length && Wi[k] === RD.prevI[k]) k++; RD.prevI = Wi;
+      const H = RD.base.concat(Wf, Wi); rdHeard(H, RD.base.length + Wf.length + k);
       /* 15.12: законченная фраза — ещё и ответ на пункт целиком: кирпичики, перевод, пункт с ключом (как у 🧠 «слуха») */
-      for (; nf < e.results.length && e.results[nf].isFinal; nf++) { const g = RD.g; if (!RD.on || !g || G[cur] !== g) break;
-        const H = rdWords(e.results[nf][0].transcript).filter(w => !HV_FILL.test(w)); if (H.length < 2) continue;
-        const w = hvWhole(g, H); if (w.okIt && !w.okIt.querySelector(".sd-gm-hv")) hvOk(g, w.okIt, true) } };
+      for (; nf < e.results.length && e.results[nf].isFinal; nf++) { const tx = e.results[nf][0].transcript; rdLog(tx, e.results[nf][0].confidence); const g = RD.g; if (!RD.on || !g || G[cur] !== g) continue;
+        const Hp = rdFixW(rdWords(tx)).filter(w => !HV_FILL.test(w)); if (Hp.length < 2) continue;
+        const w = hvWhole(g, Hp); if (w.okIt && !w.okIt.querySelector(".sd-gm-hv")) hvOk(g, w.okIt, true) } };
     r.onerror = e => { if (/not-allowed|service-not-allowed|audio-capture|language-not-supported/.test(e.error || "") || (e.error === "network" && !RD.heardAny)) rdStop(false, e.error) };
-    r.onend = () => { if (RD.sr !== r) return; RD.base = RD.base.concat(rdWords(fin)).slice(-600); if (RD.on) setTimeout(() => { if (RD.on && RD.sr === r) rdSession() }, 120) };
-    RD.sr = r; try { r.start() } catch (e) { rdStop(false, "start") }
+    /* сессия браузера кончилась (пауза, минута речи) — недописанный хвост не теряется, слушание продолжается сразу */
+    r.onend = () => { if (RD.sr !== r) return; RD.base = RD.base.concat(rdFixW(rdWords(fin)), rdFixW(rdWords(tail))).slice(-600); RD.prevI = [];
+      if (tail.trim()) rdLog(tail, 0); if (RD.on) { if (RD.sr === r) rdSession() } };
+    RD.sr = r; try { r.start() } catch (e) { setTimeout(() => { if (RD.on && RD.sr === r) { try { r.start() } catch (e2) { rdStop(false, "start") } } }, 250) }
   }
+  /* что расслышал 📖 — преподавателю, а у него в дневник «слуха» (если 🧠 включён): вечером Sprich-Kern сравнивает с Whisper и ключом и учит поправки */
+  function rdLog(tx, conf) { const t = String(tx || "").trim(); if (!t || !IN_MEET) return;
+    try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { ft: t.slice(0, 400), c: +conf || 0, n: RD.g ? RD.g.num : "", at: Date.now() } } })) } catch (e) { } }
+  window.sdRdMap = () => RD.map.map(([h, a]) => [h.join(" "), a.join(" ")]);
   function rdStop(quiet, err) {
     const was = RD.on; RD.on = false; const r = RD.sr; RD.sr = null; if (r) try { r.abort() } catch (e) { }
     if (!was) return; frost(false); if (err && RD.isAuto) RD.autoFail = true; if (err) { rdToast(rdErrText(err)); try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { err } } })) } catch (e) { } }
@@ -2111,6 +2134,10 @@
     const g = G[cur]; if (g && ON && rdCan(g)) rdStart(g, true);
   }
   setInterval(rdAutoTick, 3000);
+  /* преподаватель: поправки 📖 этого ученика из модели Sprich-Kern (hear.js → /model) — ученику */
+  async function rdMapSend() { let L = null; try { const H = window.parent.sdHear; L = H && H.rdMap ? await H.rdMap() : null } catch (e) { }
+    if (!Array.isArray(L) || !L.length) { RD.mapAt = Date.now() - 4 * 60e3; return }
+    try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { map: L.slice(0, 80) } } })) } catch (e) { } }
   function rdRemoteOn() { return IN_MEET && (ROLE === "t" || meetRole() === "t") }
   function rdToggle(g) {
     if (rdRemoteOn()) { let live = true; try { const M = window.parent.sdMeet; live = !!(M && M.live) } catch (e) { }
@@ -2121,10 +2148,13 @@
     if (!m || typeof m !== "object") return;
     if (m.err) { if (ROLE === "t" || meetRole() === "t") rdToast(RDT.sErr + rdErrText(m.err)); return }
     if ("auto" in m) RD.auto = !!m.auto;
+    if (Array.isArray(m.map)) { RD.map = m.map.filter(x => Array.isArray(x) && x.length >= 2).slice(0, 80).map(([h, a]) => [rdWords(h), rdWords(a)]).filter(([h, a]) => h.length && a.length && h.length <= 3 && a.length <= 3); return }
+    if (typeof m.ft === "string") { try { const H = window.parent.sdHear; if (H && H.rdLog) H.rdLog({ text: m.ft.slice(0, 400), c: +m.c || 0, ex: String(m.n || ""), at: +m.at || Date.now() }) } catch (e) { } return }
     if (Array.isArray(m.hw)) { if (G[cur] && G[cur].num === m.n && (m.src === "ai" || Date.now() > HN.aiUntil)) { if (m.src === "ai") HN.aiUntil = Date.now() + 8000; hnShow(m.hw.filter(x => x && typeof x.w === "string").slice(0, 6).map(x => ({ w: String(x.w).slice(0, 40), tr: String(x.tr || "").slice(0, 40) })), m.src) } return }
     if (typeof m.tx === "string") { const g = G[cur]; if (g && g.num === m.n) hnAsk(g, { tx: m.tx.slice(0, 600), it: String(m.it || "").slice(0, 300) }); return }
     if (m.go === 1 || m.go === 0) { const g = G[cur]; if (m.go === 1 && g && (!m.n || g.num === m.n)) rdStart(g); else if (m.go === 0) rdStop(); return }
     RD.peer = { on: !!m.on, n: m.n, i: +m.i || 0 };
+    if (m.on && rdRemoteOn() && Date.now() - RD.mapAt > 5 * 60e3) { RD.mapAt = Date.now(); rdMapSend() }
     if (RD.on) return;                       // слушаю сам — место рисую своё
     frost(!!m.on, true); const g = G[cur];
     if (m.on && g && g.num === m.n) rdPaint(g, RD.peer.i); else rdPaint(g || G[0], 0);
@@ -2239,7 +2269,7 @@
     if (!b) { b = document.createElement("div"); b.className = "sd-gm-hnbar"; document.body.appendChild(b) }
     b.innerHTML = HN.words.map(x => `<span><b>${esc(x.w)}</b>${x.tr ? ` <small>${esc(x.tr)}</small>` : ""}</span>`).join("");
   }
-  window.__rd = { seq: g => rdSeq(g || G[cur]), heard: H => rdHeard(H.map(rdN)), st: () => RD, start: () => rdStart(G[cur]), stop: () => rdStop() };      // для проверки
+  window.__rd = { seq: g => rdSeq(g || G[cur]), heard: H => rdHeard(H.map(rdN)), st: () => RD, start: () => rdStart(G[cur]), stop: () => rdStop(), mapSend: () => rdMapSend() };      // для проверки
   /* =================== 🧠 Sprich-Kern · Слух: ответ ученика голосом в видеоуроке (15.12, просьба преподавателя) ===================
      hear.js (Meet, у преподавателя) шлёт фразы ученика «слуху» на Mac (Whisper) и отдаёт результат сюда:
      sdHearCtx() — что на экране, когда ученик заговорил (упражнение, пункты текущего куска, ключи); sdHearRes(r, ctx) — что сделать со сказанным:

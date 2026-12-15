@@ -7,6 +7,10 @@ python3 train.py [папка kern] → model/hear_model.json (его берёт 
     общая для языка — когда та же пара подтверждена хотя бы 2 раза, у этого ученика — сразу;
   • ученик сказал С ОШИБКОЙ, а Whisper «причесал» её до правильного — слово попадает в «подозрительные» (sus) этого ученика:
     если оно же снова прозвучит неуверенно, сайт не засчитает ответ сам (только запишет).
+Поправки 📖 (rd) — 📖 у ученика слушает распознаванием браузера; что он расслышал, пишется рядом (data/<день>/<ученик>.rdlog, при включённом 🧠).
+  Та же фраза у Whisper (или ваша поправка): где браузер записал иначе, а Whisper / вы — слово из ключа, получается пара «браузер слышит → сказано»;
+  у ученика — с 2 раз, общая — с 3 раз (ваша поправка считается за 2). Слова, в которых ученик сам ошибается (sus), не трогаются.
+  Точность 📖 (prof.rd_acc) — доля слов, в которых браузер совпал с Whisper / вами.
 Профиль ученика (prof) — за 30 дней: фраз, минут речи, доля верных, частые ошибки (по сводкам), слова с запинкой и неуверенные (произношение).
 Закономерности ошибок учащихся (patterns.json) дописывает вечерний разбор Claude — здесь они только переносятся в модель (счётчики).
 """
@@ -45,6 +49,35 @@ for i, f in FX.items():
         h, a = " ".join(heard[i1:i2]), " ".join(actual[j1:j2])
         if correct: asr_all[(l, h, a)] += 1; asr_stu[stu][(h, a)] += 1
         else: sus[stu][h] += 1
+# ---- поправки 📖: браузер ученика ↔ Whisper (или поправка преподавателя) по той же фразе ----
+RDL = defaultdict(list)
+for day in sorted(os.listdir(DATA)) if os.path.isdir(DATA) else []:
+    for fn in os.listdir(os.path.join(DATA, day)):
+        if fn.endswith(".rdlog"):
+            for o in jl(os.path.join(DATA, day, fn)): RDL[o.get("stu", "")].append(o)
+rd_stu, rd_all, rd_acc = defaultdict(Counter), Counter(), defaultdict(lambda: [0, 0])
+GRAM = set("der die das den dem des ein eine einen einem einer eines kein keine keinen keinem keiner mein meine meinen meinem meiner sein seine seinen seinem seiner ihr ihre ihren ihrem ihrer".split())
+def rdn(w): return norm(w).replace("ß", "ss")
+for i, r in REC.items():
+    c = r.get("ctx", {}); t0, t1, stu = c.get("t0"), c.get("t1"), r.get("stu", "")
+    if not t0 or not t1 or stu not in RDL: continue
+    br = [o for o in RDL[stu] if t0 - 1500 <= o.get("at", 0) <= t1 + 5000]
+    if not br: continue
+    f = FX.get(i, {}); ref = f.get("actual") if f.get("actual") and not f.get("ok") else r.get("text", ""); w8 = 2 if f.get("actual") or f.get("ok") else 1
+    hb = [rdn(w) for w in " ".join(o["text"] for o in sorted(br, key=lambda o: o["at"])).split() if rdn(w)]
+    ha = [rdn(w) for w in str(ref).split() if rdn(w)]
+    if not hb or not ha: continue
+    kw = {rdn(w) for k in (c.get("key") or []) for w in re.sub(r"\([^)]*\)", " ", k).split()}
+    sm = difflib.SequenceMatcher(a=hb, b=ha, autojunk=False)
+    if sm.ratio() < 0.4: continue                             # не та фраза
+    same = sum(b - a for tag, a, b, _, _ in sm.get_opcodes() if tag == "equal"); rd_acc[stu][0] += same; rd_acc[stu][1] += max(len(ha), 1)
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag != "replace" or i2 - i1 > 3 or j2 - j1 > 3: continue
+        h, a = " ".join(hb[i1:i2]), " ".join(ha[j1:j2])
+        if h == a or (w8 == 1 and not all(x in kw for x in ha[j1:j2])): continue     # без вашей поправки — только если Whisper услышал слово из ключа
+        if any(x in sus[stu] for x in ha[j1:j2]): continue
+        if w8 == 1 and (set(hb[i1:i2]) <= GRAM or (i2 - i1 == 1 and j2 - j1 == 1 and min(len(h), len(a)) >= 5 and h[:-2] == a[:-2])): continue   # артикль / окончание — это грамматика ученика, не «слух»: только с вашей поправкой
+        rd_stu[stu][(h, a)] += w8; rd_all[(h, a)] += w8
 M = {"v": 1, "updated": datetime.datetime.now().isoformat(timespec="seconds"), "asr": defaultdict(list), "stu": {}}
 for (l, h, a), n in asr_all.items():
     if n >= 2: M["asr"][l].append([h, a, n])
@@ -59,14 +92,18 @@ for day in sorted(os.listdir(REP)) if os.path.isdir(REP) else []:
         for o in s.get("top_ops", []): p["ops"][f"{o['said'] or '∅'} → {o['key'] or '∅'}" + (f" [{o['facet']}]" if o.get("facet") else "")] += o["n"]
         for h in s.get("hesitations", []): p["hes"][norm(h["after"])] += 1
         for u in s.get("unsure_words", []): p["low"][norm(u["w"])] += u["n"]
-for stu in set(P) | set(asr_stu) | set(sus):
+M["rd"] = {"de": [[h, a, n] for (h, a), n in rd_all.most_common(60) if n >= 3]}
+for stu in set(P) | set(asr_stu) | set(sus) | set(rd_stu) | set(rd_acc):
     p = P[stu]
-    M["stu"][stu] = {"asr": [[h, a, n] for (h, a), n in asr_stu[stu].most_common(40)], "sus": [h for h, n in sus[stu].most_common(40)],
+    M["stu"][stu] = {"rd": [[h, a, n] for (h, a), n in rd_stu[stu].most_common(60) if n >= 2],
+                     "asr": [[h, a, n] for (h, a), n in asr_stu[stu].most_common(40)], "sus": [h for h, n in sus[stu].most_common(40)],
                      "prof": {"days": len(p["days"]), "phrases": p["phrases"], "speak_min": round(p["sec"] / 60), "ok_rate": round(p["ok"] / p["keyed"], 2) if p["keyed"] else None,
-                              "top_errors": [k for k, n in p["ops"].most_common(12)], "hesitate_on": [k for k, n in p["hes"].most_common(10)], "unsure": [k for k, n in p["low"].most_common(12)]}}
+                              "top_errors": [k for k, n in p["ops"].most_common(12)], "hesitate_on": [k for k, n in p["hes"].most_common(10)], "unsure": [k for k, n in p["low"].most_common(12)],
+                              "rd_acc": round(rd_acc[stu][0] / rd_acc[stu][1], 2) if rd_acc[stu][1] >= 20 else None}}
 pp = os.path.join(MODEL, "patterns.json")
 M["patterns"] = len(json.load(open(pp, encoding="utf-8"))) if os.path.isfile(pp) else 0
 M["asr"] = dict(M["asr"])
 json.dump(M, open(os.path.join(MODEL, "hear_model.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(f"модель: поправок слуха общих {sum(len(v) for v in M['asr'].values())}, по ученикам {sum(len(s['asr']) for s in M['stu'].values())}, "
+      f"поправок 📖 {len(M['rd']['de'])} общих / {sum(len(s['rd']) for s in M['stu'].values())} по ученикам, "
       f"подозрительных слов {sum(len(s['sus']) for s in M['stu'].values())}, профилей {len(M['stu'])}, закономерностей {M['patterns']}")

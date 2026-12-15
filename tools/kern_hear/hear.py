@@ -17,7 +17,7 @@
 """
 import base64, datetime, http.server, io, json, os, queue, re, shutil, socketserver, subprocess, sys, threading, time, traceback, urllib.parse, urllib.request, uuid, wave
 
-V = 4
+V = 5
 BASE = os.path.dirname(os.path.abspath(__file__))
 DATA, CLIPS, REP, MODEL = (os.path.join(BASE, d) for d in ("data", "clips", "reports", "model"))
 for d in (DATA, CLIPS, REP, MODEL): os.makedirs(d, exist_ok=True)
@@ -183,7 +183,7 @@ def worker():
             cid = now().strftime("%Y-%m-%d_%H%M%S_") + uuid.uuid4().hex[:6]
             F = features(W, dur)
             rec = {"id": cid, "t": now().isoformat(timespec="seconds"), "stu": ctx.get("stu") or "", "room": ctx.get("room") or "", "l": ctx.get("l") or "de",
-                   "ctx": {k: ctx.get(k) for k in ("page", "les", "ex", "kind", "items", "key", "task", "mode") if ctx.get(k) not in (None, "", [])},
+                   "ctx": {k: ctx.get(k) for k in ("page", "les", "ex", "kind", "items", "key", "task", "mode", "t0", "t1") if ctx.get(k) not in (None, "", [])},
                    "text": text, "words": W, "dur": round(dur, 2), "ms": ms, "f": F, "eng": ENGINE["name"]}
             jl_write(cid[:10], rec["stu"], rec); clip_save(cid, pcm)
             if STATS["day"] != today(): STATS.update(day=today(), sec=0.0, n=0)
@@ -312,6 +312,12 @@ class H(http.server.BaseHTTPRequestHandler):
             d = json.loads(self.body(200_000) or b"{}")
             if u.path == "/hint": return self.send(200, llm_hint(d))
             if u.path == "/warm": threading.Thread(target=warm, daemon=True).start(); return self.send(200, {"ok": True, "loaded": WH["loaded"]})
+            if u.path == "/rdlog" and d.get("text"):                 # v5: что расслышал 📖 (браузер ученика) — для поправок 📖 (train.py)
+                o = {"t": now().isoformat(timespec="seconds"), "at": int(d.get("at") or time.time() * 1000), "stu": str(d.get("stu") or "")[:40], "l": str(d.get("l") or "de")[:5],
+                     "ex": str(d.get("ex") or "")[:20], "text": str(d["text"])[:400], "c": round(float(d.get("c") or 0), 3)}
+                dd = os.path.join(DATA, today()); os.makedirs(dd, exist_ok=True)
+                with LOCK, open(os.path.join(dd, slug(o["stu"]) + ".rdlog"), "a", encoding="utf-8") as f: f.write(json.dumps(o, ensure_ascii=False) + "\n")
+                return self.send(200, {"ok": True})
             if u.path == "/verdict" and d.get("id"):
                 side_write("verdicts.jsonl", {k: d[k] for k in ("id", "v", "ex", "item", "key", "fill", "near", "said") if k in d}); return self.send(200, {"ok": True})
             if u.path == "/fix" and d.get("id"):

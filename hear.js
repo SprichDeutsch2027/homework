@@ -57,11 +57,11 @@
     if (!seg) {
       pre.push(f); if (pre.length > PRE) pre.shift();
       loud = sp ? loud + 1 : 0;
-      if (loud >= 3) { seg = pre.slice(); pre = []; quiet = 0; H.speaking = true; segCtx = ctxNow(); badge() }
+      if (loud >= 3) { seg = pre.slice(); pre = []; quiet = 0; H.speaking = true; segCtx = Object.assign(ctxNow(), { t0: Date.now() - seg.length * 20 }); badge() }
       return;
     }
     seg.push(f); if (sp) { quiet = 0; seg.voiced = (seg.voiced || 0) + 1 } else quiet++;
-    if (quiet >= END || seg.length >= MAXF) { const s = seg, c = segCtx; seg = null; loud = 0; H.speaking = false; badge(); if ((s.voiced || 0) + 3 >= MINS) ship(s, c) }
+    if (quiet >= END || seg.length >= MAXF) { const s = seg, c = segCtx; if (c) c.t1 = Date.now(); seg = null; loud = 0; H.speaking = false; badge(); if ((s.voiced || 0) + 3 >= MINS) ship(s, c) }
   }
   function onSamples(x) {
     const b = new Float32Array(buf.length + x.length); b.set(buf); b.set(x, buf.length); buf = b;
@@ -148,6 +148,17 @@
     async hint(p) {
       const h = await health(); if (!h) return null;
       try { return await (await fetch(API + "/hint", { method: "POST", body: JSON.stringify(p), signal: AbortSignal.timeout(20000) })).json() } catch (e) { return null }
+    },
+    /* 15.12 (вечер, 5): 📖 у ученика (распознавание браузера) — что он расслышал, в дневник «слуха» рядом с Whisper (только при включённом 🧠):
+       вечером train.py сравнивает и учит поправки для 📖. И обратно: выученные поправки 📖 этого ученика (play.js отправляет их ученику) */
+    rdLog(o) {
+      if (!H.run || !enabled() || !o || !o.text) return; const r = (window.sdMeetRoom && window.sdMeetRoom()) || {};
+      fetch(API + "/rdlog", { method: "POST", body: JSON.stringify({ stu: stuKey(), room: r.lb || r.code || "", l: "de", ex: o.ex || "", text: o.text, c: o.c || 0, at: o.at || Date.now() }) }).catch(() => { });
+    },
+    async rdMap() {
+      const h = await health(); if (!h) return null; const M = await model(), st = ((M.stu || {})[stuKey()] || {}).rd || [], gl = ((M.rd || {}).de) || [];
+      const seen = new Set(), out = []; st.concat(gl).forEach(p => { if (p && p[0] && p[1] && p[0] !== p[1] && !seen.has(p[0])) { seen.add(p[0]); out.push([p[0], p[1]]) } });
+      return out.slice(0, 80);
     },
     st: () => H, key: stuKey, tick
   };

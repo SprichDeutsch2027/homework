@@ -82,7 +82,7 @@ try:
             sp.wait_for_function(f"() => {F}.__rd.st().on", timeout=12000) if True else None
             ok(sp.evaluate(f"() => {F}.__rd.st().on"), "📖 сам включился у ученика в говорении")
             sp.evaluate(f"() => {F}.__say('I think every kid does not need their own room because the children can share', true)"); sp.wait_for_timeout(3500)
-            hs = sp.evaluate(f"() => [...{F}.document.querySelectorAll('.sd-gm-frost .fr-h em')].map(x => x.textContent)")
+            hs = sp.evaluate(f"() => [...{F}.document.querySelectorAll('.sd-gm-frost .fr-h em, .sd-gm-hnbar b')].map(x => x.textContent)")      # без круга (зеркало) — полоской
             ht = tp.evaluate(f"() => [...{F}.document.querySelectorAll('.sd-gm-frost .fr-h em')].map(x => x.textContent)")
             ok(len(hs) >= 3 and hs == ht, f"наводящие слова у ученика {hs} и у учителя {ht}")
             if SHOT: tp.screenshot(path="/tmp/hn_t.png"); sp.screenshot(path="/tmp/hn_s.png")
@@ -125,6 +125,17 @@ try:
         if SHOT: tp.screenshot(path="/tmp/rd_t.png"); sp.screenshot(path="/tmp/rd_s.png")
         sp.evaluate(f"() => {F}.__say('Nice what is that Grandma Rose asks that is the bathroom', true)"); sp.wait_for_timeout(2500)
         ok(gaps(tp)[3] == "", f"неверное слово (bathroom вместо kitchen) не вписано: {gaps(tp)[:4]}")
+        # 15.12 (вечер, 5): черновое слово вписывается, только когда устоялось; поправки 📖 от Sprich-Kern; что расслышал 📖 — в дневник у учителя
+        tp.evaluate("() => { window.__rdl = []; window.sdHear.rdLog = o => window.__rdl.push(o); window.sdHear.rdMap = async () => [['kitten', 'kitchen']] }")
+        tp.evaluate(f"() => {F}.__rd.mapSend()"); tp.wait_for_timeout(1500)
+        ok(sp.evaluate(f"() => {F}.__rd.st().map.length") == 1, "поправки 📖 от учителя дошли до ученика")
+        sp.evaluate(f"() => {F}.__say('nice whats that Grandma Rose asks thats the kitten', false)"); sp.wait_for_timeout(1200)
+        g1 = gaps(sp)[3]
+        sp.evaluate(f"() => {F}.__say('nice whats that Grandma Rose asks thats the kitten its', false)"); sp.wait_for_timeout(2500)
+        ok(g1 == "" and gaps(sp)[3] == "kitchen" and gaps(tp)[3] == "kitchen", f"черновое «kitten» (поправка → kitchen) вписано только со второго раза: {g1!r} → {gaps(sp)[3]!r} / у учителя {gaps(tp)[3]!r}")
+        sp.evaluate(f"() => {F}.__say('nice whats that Grandma Rose asks thats the kitten its small but I like it and the bedroom', true)"); sp.wait_for_timeout(1500)
+        rl = tp.evaluate("() => window.__rdl")
+        ok(any("bedroom" in o.get("text", "") for o in rl), f"законченная фраза 📖 ушла в дневник учителя: {[o.get('text') for o in rl][-2:]}")
         tp.evaluate(f"() => {{ const b = [...{F}.document.querySelectorAll('.sd-gm-rb')].find(x => x.textContent === '📖'); b.click() }}"); tp.wait_for_timeout(2000)
         ok(not sp.evaluate(f"() => {F}.__rd.st().on") and not tp.evaluate(f"() => {F}.document.documentElement.classList.contains('gm-rd')"), "второе нажатие 📖 — слушание выключено у обоих")
         if errs: bad("JS: " + "; ".join(errs[:3]))
