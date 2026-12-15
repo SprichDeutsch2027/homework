@@ -1377,15 +1377,31 @@
     });
   }
   const imgReady = im => im.complete && im.naturalWidth ? Promise.resolve() : new Promise(r => { im.addEventListener("load", r, { once: true }); im.addEventListener("error", r, { once: true }) });
-  function bands(prof, k, size) {         // полосы «есть рисунок» между пустыми промежутками фона
+  function bands(prof, k, size, pair) {         // полосы «есть рисунок» между пустыми промежутками фона
     let mx = 0; prof.forEach(v => { if (v > mx) mx = v }); if (!mx) return null;
     const t = mx * .06; let runs = [], s = -1;
     prof.forEach((v, i) => { if (v > t) { if (s < 0) s = i } else if (s >= 0) { runs.push([s, i]); s = -1 } }); if (s >= 0) runs.push([s, prof.length]);
     runs = runs.filter(r => r[1] - r[0] > size * .012);
+    /* 15.12: «картинка — подпись» чередуются (2k полос, каждая подпись заметно ниже картинки над ней) — подпись приклеивается к своей картинке,
+       а не к следующей: промежутки там по 1–2 px, и склейка по самому узкому промежутку путала ряды (Goethe B2 · Kultur & Reisen) */
+    if (pair && runs.length === 2 * k && runs.every((r, i) => i % 2 || r[1] - r[0] > (runs[i + 1][1] - runs[i + 1][0]) * 1.8))
+      runs = runs.filter((r, i) => !(i % 2)).map((r, j) => [r[0], runs[2 * j + 1][1]]);
     while (runs.length > k) { let bi = 0, bg = 1e9; for (let i = 0; i < runs.length - 1; i++) { const gp = runs[i + 1][0] - runs[i][1]; if (gp < bg) { bg = gp; bi = i } } runs.splice(bi, 2, [runs[bi][0], runs[bi + 1][1]]) }
     if (runs.length !== k) return null;
     const len = runs.map(r => r[1] - r[0]), avg = len.reduce((a, b) => a + b, 0) / k; if (len.some(l => l < avg * .6 || l > avg * 1.5)) return null;
     return runs.map(r => [Math.max(0, r[0] - size * .004) / size, Math.min(size, r[1] + size * .004) / size]);
+  }
+  /* 15.12 (урок Goethe A2 · 3): генератор нарисовал над сеткой заголовок «Wortschatz: Feste und Feiern (5 × 3)» — он считался лишним рядом,
+     сетка не находилась, ровная нарезка начиналась с заголовка, и в карточках первого ряда были куски надписи. Теперь заголовок над сеткой
+     (первая полоса — низкая, не линия, выше четверти листа; за ней пустой промежуток и высокий ряд миниатюр) отбрасывается до поиска рядов и столбцов,
+     ровная нарезка — тоже ниже него. */
+  function headCut(rp, W, H) {
+    let mx = 0; rp.forEach(v => { if (v > mx) mx = v }); if (!mx) return 0;
+    const t = mx * .06, rr = []; let s = -1;
+    rp.forEach((v, i) => { if (v > t) { if (s < 0) s = i } else if (s >= 0) { rr.push([s, i]); s = -1 } }); if (s >= 0) rr.push([s, rp.length]);
+    const R = rr.filter(r => r[1] - r[0] > H * .012); if (R.length < 2) return 0;
+    const [a, b] = R, ah = a[1] - a[0]; let dens = 0; for (let y = a[0]; y < a[1]; y++) dens += rp[y]; dens /= ah * W;
+    return ah < H * .13 && dens < .5 && a[1] < H * .25 && b[1] - b[0] > H * .12 ? Math.round((a[1] + b[0]) / 2) : 0;
   }
   function detectGrid(im, cols, rows) {
     try {
@@ -1394,9 +1410,11 @@
       const br = [], bgc = [], bb = []; for (let i = 0; i < W; i += 4) [1, H - 2].forEach(y => { const o = (y * W + i) * 4; br.push(d[o]); bgc.push(d[o + 1]); bb.push(d[o + 2]) });
       for (let y = 0; y < H; y += 4) [1, W - 2].forEach(i => { const o = (y * W + i) * 4; br.push(d[o]); bgc.push(d[o + 1]); bb.push(d[o + 2]) });
       const med = a => a.sort((p, q) => p - q)[a.length >> 1], R = med(br), Gc = med(bgc), B = med(bb);
-      const cp = new Float32Array(W), rp = new Float32Array(H);
-      for (let y = 0; y < H; y++) for (let i = 0; i < W; i++) { const o = (y * W + i) * 4; if (Math.abs(d[o] - R) + Math.abs(d[o + 1] - Gc) + Math.abs(d[o + 2] - B) > 70) { cp[i]++; rp[y]++ } }
-      const X = bands(cp, cols, W), Y = bands(rp, rows, H); return X && Y ? { X, Y } : null;
+      const ink = (i, y) => { const o = (y * W + i) * 4; return Math.abs(d[o] - R) + Math.abs(d[o + 1] - Gc) + Math.abs(d[o + 2] - B) > 70 };
+      const rp = new Float32Array(H); for (let y = 0; y < H; y++) for (let i = 0; i < W; i++) if (ink(i, y)) rp[y]++;
+      const top = headCut(rp, W, H); for (let y = 0; y < top; y++) rp[y] = 0;
+      const cp = new Float32Array(W); for (let y = top; y < H; y++) for (let i = 0; i < W; i++) if (ink(i, y)) cp[i]++;
+      return { X: bands(cp, cols, W), Y: bands(rp, rows, H, true), top: top / H };
     } catch (e) { return null }
   }
   async function mCollage(g) {
@@ -1414,7 +1432,8 @@
     }
     if (!words.length || ex.querySelector(".sd-gm-flip") || !im.naturalWidth) return;
     const cols = 5, rows = Math.ceil(words.length / cols), n = Math.min(words.length, cols * rows);
-    const gr = detectGrid(im, cols, rows) || { X: [...Array(cols)].map((_, i) => [i / cols, (i + 1) / cols]), Y: [...Array(rows)].map((_, i) => [i / rows, (i + 1) / rows]) };
+    const dg = detectGrid(im, cols, rows) || {}, t0 = dg.top || 0;      // 15.12: ровная нарезка — ниже заголовка над сеткой
+    const gr = { X: dg.X || [...Array(cols)].map((_, i) => [i / cols, (i + 1) / cols]), Y: dg.Y || [...Array(rows)].map((_, i) => [t0 + i * (1 - t0) / rows, t0 + (i + 1) * (1 - t0) / rows]) };
     const wrap = document.createElement("div"); wrap.className = "sd-gm-flip"; wrap.style.setProperty("--gm-src", `url("${im.src}")`);
     let html = `<div class="sd-gm-fbar"><span>${esc(T.flipHint)}</span><button type="button" class="sd-gm-fall">🔄 ${esc(T.flipAll)}</button></div><div class="sd-gm-fg">`;
     for (let i = 0; i < n; i++) {
