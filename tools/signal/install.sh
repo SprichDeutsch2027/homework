@@ -3,6 +3,17 @@
 # сервер запускается сам при входе в систему и перезапускается после сбоя (launchd, только для этого пользователя).
 # Запуск: открыть «Терминал» и вставить:  bash ~/Downloads/SprichSignal/install.sh   (путь — где лежит эта папка)
 set -euo pipefail
+# Надёжный (пере)запуск службы launchd: «Bootstrap failed: 5» бывает, когда старая служба ещё не успела выгрузиться —
+# ждём выгрузки, пробуем несколько раз, в конце — kickstart / load (15.12).
+lc_start() {
+  local L="$1" P="$2" U; U="gui/$(id -u)"
+  launchctl bootout "$U/$L" 2>/dev/null || true
+  for i in $(seq 1 20); do launchctl print "$U/$L" >/dev/null 2>&1 || break; sleep 0.5; done
+  for i in 1 2 3 4 5; do launchctl bootstrap "$U" "$P" 2>/dev/null && return 0; sleep 2; done
+  launchctl kickstart -k "$U/$L" 2>/dev/null && return 0
+  launchctl load -w "$P" 2>/dev/null && return 0
+  echo "⚠️  Не удалось запустить службу $L — перезагрузите Mac (она запустится сама при входе)"; return 1
+}
 SRC="$(cd "$(dirname "$0")" && pwd)"
 DST="$HOME/SprichSignal"
 LABEL="com.sprichdeutsch.signal"
@@ -48,9 +59,7 @@ cat > "$PLIST" <<EOF
   <key>StandardErrorPath</key><string>$DST/logs/signal.log</string>
 </dict></plist>
 EOF
-launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
-sleep 1
-launchctl bootstrap "gui/$(id -u)" "$PLIST"
+lc_start "$LABEL" "$PLIST" || true
 
 echo -n "Жду, пока сервер получит адрес в интернете"
 for i in $(seq 1 40); do

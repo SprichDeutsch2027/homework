@@ -2,6 +2,17 @@
 # Sprich-Kern · Слух — установка на Mac (Apple Silicon). Пароль администратора не нужен: всё ставится в эту папку (~/SprichSignal/kern),
 # «слух» запускается сам при входе в систему (launchd, только для этого пользователя). Повторный запуск — обновление и проверка.
 set -euo pipefail
+# Надёжный (пере)запуск службы launchd: «Bootstrap failed: 5» бывает, когда старая служба ещё не успела выгрузиться —
+# ждём выгрузки, пробуем несколько раз, в конце — kickstart / load (15.12).
+lc_start() {
+  local L="$1" P="$2" U; U="gui/$(id -u)"
+  launchctl bootout "$U/$L" 2>/dev/null || true
+  for i in $(seq 1 20); do launchctl print "$U/$L" >/dev/null 2>&1 || break; sleep 0.5; done
+  for i in 1 2 3 4 5; do launchctl bootstrap "$U" "$P" 2>/dev/null && return 0; sleep 2; done
+  launchctl kickstart -k "$U/$L" 2>/dev/null && return 0
+  launchctl load -w "$P" 2>/dev/null && return 0
+  echo "⚠️  Не удалось запустить службу $L — перезагрузите Mac (она запустится сама при входе)"; return 1
+}
 K="$(cd "$(dirname "$0")" && pwd)"; LABEL="com.sprichdeutsch.kern"; PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 cd "$K"; mkdir -p bin logs data clips reports model "$HOME/Library/LaunchAgents"
 echo "🧠 Sprich-Kern · Слух → $K"
@@ -35,7 +46,7 @@ cat > "$PLIST" <<EOF
   <key>StandardOutPath</key><string>$K/logs/kern.log</string><key>StandardErrorPath</key><string>$K/logs/kern.log</string>
 </dict></plist>
 EOF
-launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true; sleep 1; launchctl bootstrap "gui/$(id -u)" "$PLIST"
+lc_start "$LABEL" "$PLIST" || true
 echo -n "Жду, пока «слух» загрузит модель"
 for i in $(seq 1 90); do R=$(curl -fsS http://127.0.0.1:9010/health 2>/dev/null || true); case "$R" in *'"ready": true'*) break;; esac; echo -n "."; sleep 2; done; echo
 case "${R:-}" in *'"ready": true'*) ;; *) echo "⚠️  «слух» не ответил. Журнал:"; tail -n 20 logs/kern.log; exit 1;; esac
@@ -49,5 +60,8 @@ r = json.loads(urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:9
 print(("✅ Распознано за %.1f с: «%s»" % (r.get("ms", 0) / 1000, r.get("text", ""))) if r.get("ok") and r.get("text") else "⚠️  Не распознано: %s" % r)
 PY
 rm -f /tmp/kern_test.wav; rm -rf "$K/data/"*/_проверка.jsonl 2>/dev/null || true
+SPL="$HOME/Library/LaunchAgents/com.sprichdeutsch.signal.plist"
+if [ -f "$SPL" ] && ! curl -fsS http://127.0.0.1:9000/ >/dev/null 2>&1; then echo "Sprich Signal не отвечает — запускаю заново…"; lc_start com.sprichdeutsch.signal "$SPL" || true; sleep 3
+  curl -fsS http://127.0.0.1:9000/ >/dev/null 2>&1 && echo "✅ Sprich Signal работает" || echo "⚠️  Sprich Signal ещё не ответил — проверьте позже: bash ~/SprichSignal/status.sh"; fi
 echo; echo "✅ Готово. «Спорные моменты»: http://127.0.0.1:9010/kern"
 echo "В видеоуроке: ⚙ → «🧠 Sprich-Kern слушает ученика» (для каждого ученика отдельно)."
