@@ -1690,6 +1690,41 @@
   const jparse = (s, d) => { try { return s ? JSON.parse(s) : d } catch (e) { return d } };
   const saved = () => jget("sd_saved");                 // «Корзинка» вошедшего ученика (копия облака)
   const lessonsDone = () => jparse(LS("sd_lessons"), {}) || {};
+  /* 15.12: «Пройденные уроки» — слияние, а не замена. Раньше устройство со старой копией (вкладка на компьютере открыта до сдачи с iPad)
+     затирало облачный список целиком, а домашка, сданная без входа, в список не попадала вовсе. Теперь: облако ∪ устройство по id (новее — по at),
+     одна домашка (file) — одна запись; сданные домашки из 📌 sd_lp (H[file].d — сдана, и без входа) дописываются в список. */
+  function lsOne(x, y) { const n = (y.at || 0) > (x.at || 0), o = Object.assign({}, n ? x : y, n ? y : x);
+    o.full = !(x.full === false && y.full === false); return o }          // full: нет поля = сдана до 3.12, считаем целой
+  function lsMerge(a, b) {
+    const o = Object.assign({}, a || {});
+    for (const k in b || {}) { const y = b[k]; if (!y || typeof y !== "object") continue; o[k] = o[k] ? lsOne(o[k], y) : y }
+    const byF = {};
+    for (const k of Object.keys(o)) { const f = o[k] && o[k].file; if (!f) continue; const j = byF[f]; if (j === undefined) { byF[f] = k; continue }
+      const keep = /^f:/.test(j) ? k : j, drop = keep === k ? j : k;      // настоящий id теста важнее «f:<файл>» из sd_lp
+      o[keep] = Object.assign(lsOne(o[j], o[k]), { id: o[keep].id || keep }); delete o[drop]; byF[f] = keep }
+    return o;
+  }
+  const lsSig = o => Object.keys(o || {}).sort().map(k => k + ":" + ((o[k] || {}).at || 0) + ":" + (o[k] || {}).full).join("|");
+  async function lsFill(L) {                     // домашки, сданные на этом или другом устройстве (sd_lp), которых нет в списке
+    const lp = lpGet(), have = new Set(Object.values(L).map(x => x && x.file).filter(Boolean));
+    const miss = Object.entries(lp.H).filter(([f, h]) => f && h && h.d && !have.has(f)); if (!miss.length) return L;
+    const tl = {}; Object.values(lp.L).forEach(x => { if (x && x.hw && x.t) tl[x.hw] = x.t });
+    if (miss.some(([f]) => !tl[f])) { const J = await jfetch(BASE + "lessons.json");
+      (Array.isArray(J) ? J : []).forEach(x => { if (x && x.hw && x.title) { const f = lpBase(x.hw); if (!tl[f]) tl[f] = x.title } }) }
+    const o = Object.assign({}, L), loc = lang() === "ru" ? "ru-RU" : "uk-UA";
+    miss.forEach(([f, h]) => { const at = h.at || Date.now();
+      o["f:" + f] = { id: "f:" + f, file: f, full: !!h.full, title: tl[f] || f.replace(/\.html$/, ""), score: h.d === "✓" ? "" : h.d, date: new Date(at).toLocaleDateString(loc), at } });
+    return o;
+  }
+  /* сдача домашки: сразу (без склейки 400 мс — на iPad вкладку закрывают сразу после «Отправить») берём облачный список, сливаем, пишем.
+     Не вышло (сеть) — не беда: локальная копия и sd_lp сольются при следующем заходе (accSync). */
+  async function lsPush(L) {
+    const a = accGet(); if (!a) return;
+    const d = await accData(["lessons"]).catch(() => null); if (!d) return;
+    const m = lsMerge(jparse(d.lessons, {}) || {}, L); LS("sd_lessons", JSON.stringify(m));
+    await fetchT(ACC_EP, { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ token: ACC_TK, type: "put", tok: a.tok, key: "lessons", data: JSON.stringify(m) }) }).catch(() => { });
+  }
   async function accSync() {                             // при загрузке страницы (не чаще раза в минуту): корзинка и уроки из облака
     const a = accGet(); if (!a) return;
     let t0 = 0; try { t0 = +sessionStorage.getItem("sd_acc_sync") || 0 } catch (e) { }
@@ -1700,7 +1735,8 @@
     const b = jparse(d.basket, null), l = jparse(d.lessons, null);
     if (b) jset("sd_saved", b);
     if (d.notes) ntSet(ntMerge(ntGet(), jparse(d.notes, null)));
-    if (l) LS("sd_lessons", JSON.stringify(l));
+    { let m = lsMerge(l || {}, lessonsDone()); m = await lsFill(m).catch(() => m);      // 15.12: слияние + сданные домашки из sd_lp
+      LS("sd_lessons", JSON.stringify(m)); if (lsSig(m) !== lsSig(l || {})) accPut("lessons", m) }
     window.dispatchEvent(new CustomEvent("sd-acc-data"));
   }
   /* выход: на этом устройстве не остаётся ничего от ученика (общий компьютер в классе) */
@@ -1812,7 +1848,7 @@
         if (ac) { p.acc_tok = ac.tok; if (ac.nick) p.name = ac.nick; o = Object.assign({}, o, { body: JSON.stringify(p) });     // результат — под ником учётной записи
           const L = lessonsDone();
           L[id] = { id, file, full, title: p.lesson || document.title, score: sc, date: new Date().toLocaleDateString(lang() === "ru" ? "ru-RU" : "uk-UA"), at: Date.now() };
-          LS("sd_lessons", JSON.stringify(L)); accPut("lessons", L) }
+          LS("sd_lessons", JSON.stringify(L)); lsPush(L).catch(() => { }) }
         const right = ["v1", "v2", "g1", "g2"].map(k => +(String(p[k] || "").match(/^(\d+)\s*\//) || [0, 0])[1]).reduce((x, y) => x + y, 0);
         ptsAdd("hw:" + id, 5 + right, p.lesson || document.title) }      // ⭐ домашний тест: 5 + верные ответы (раз на тест)
       } catch (e) { }
