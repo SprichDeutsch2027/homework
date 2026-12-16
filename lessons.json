@@ -1,5 +1,16 @@
 [
 {
+"slug": "de80_U13_B1_2026-12-16",
+"title": "Am Flughafen · урок 13",
+"stufe": "B1",
+"level": "B1",
+"date": "2026-12-16",
+"date_h": "16.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true
+},
+{
 "slug": "de12_U10_Starter_2026-12-16",
 "title": "Möbel & Einrichtung · урок 10",
 "stufe": "Starter",
@@ -11,16 +22,6 @@
 "part2": true,
 "part3": true,
 "hw": "https://sprichdeutsch2027.github.io/homework/de12_U10_Starter_2026-12-16.html"
-},
-{
-"slug": "de80_U13_B1_2026-12-16",
-"title": "Am Flughafen · урок 13",
-"stufe": "B1",
-"level": "B1",
-"date": "2026-12-16",
-"date_h": "16.12.2026",
-"lang": "ru",
-"part1": true
 },
 {
 "slug": "de10_U4_Starter_2026-12-16",
