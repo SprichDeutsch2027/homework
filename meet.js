@@ -779,8 +779,8 @@
      • соединение не устанавливается (после обрыва TCP повторяет попытку через 1, 3, 7 с…) — новая попытка через 2,5 с, потом 3,25 и дальше каждые 4 с. */
   setInterval(() => {
     if (!S.peers || S.ended) return; const now = Date.now();
-    Object.values(S.peers).forEach(p => { try {
-      if (p && p.open && !p.destroyed && !p.disconnected) { p._ws0 = p._ws1 = 0; p._wsN = 0; return probe(p, now) }
+    Object.entries(S.peers).forEach(([k, p]) => { try {
+      if (p && p.open && !p.destroyed && !p.disconnected) { p._ws0 = p._ws1 = 0; p._wsN = 0; if (k === "o") probe(p, now); return }   // проверка — только свой сервер: общий 0.peerjs.com рвёт соединение на любое нестандартное сообщение
       if (!p || p.destroyed || p.disconnected) { if (p) { p._ws0 = p._ws1 = 0; p._prAt = p._prOk = 0 } return }
       p._prAt = p._prOk = 0;
       const w = p.socket && p.socket._socket, rs = w ? w.readyState : -1;
@@ -790,7 +790,9 @@
   }, 400);
   /* Слышит ли нас сервер знакомства (16.12): после смены сети сервер мог запомнить не то соединение — мы шлём, а нам ничего не приходит
      (звонок ученика не доходит / ответ преподавателя теряется). Раз в 3 с (и сразу после открытия) шлём себе пустой LEAVE через сервер:
-     PeerJS на LEAVE от самого себя ничего не делает, а мы видим, что он вернулся. Не вернулся за 1,5 с — соединение заново. */
+     PeerJS на LEAVE от самого себя ничего не делает, а мы видим, что он вернулся. Не вернулся за 1,5 с — соединение заново.
+     ТОЛЬКО свой сервер (Sprich Signal): общий 0.peerjs.com на любое сообщение не по протоколу звонка (LEAVE себе или чужому, EXPIRE, CANDIDATE себе)
+     сразу закрывает соединение — проверено на живом сервере 16.12; на нём «глухоту» лечат повторный звонок и обновление при тишине. */
   function probe(p, now) {
     if (!p._prL && p.socket) { p._prL = true; p.socket.on("message", m => { if (m && m.type === "LEAVE" && m.src && m.src === p.id) { p._prAt = 0; p._prOk = Date.now() } }) }
     if (p._prAt) { if (now - p._prAt > 1500) { p._prAt = p._prOk = 0; p.disconnect(); p.reconnect() } return }
