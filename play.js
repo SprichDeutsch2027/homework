@@ -649,6 +649,7 @@
   /* 16.12 (вечер, 2-я просьба преподавателя на уроке Starter: «снова автоматические переходы мешают — после правильного ответа»):
      автопереход после верного ответа ВЫКЛЮЧЕН ВЕЗДЕ — пары, короткие пропуски, выбор, страницы, конец упражнения, ответ голосом.
      Верный ответ так же вспыхивает, сыплет снежинки, у пар — зелёный ободок; дальше — только «→» / «Готово» (или Enter вне поля).
+     Позже в тот же вечер («отмени автопереходы вообще везде»): и чтение вслух 📖 страницу само не листает (rdFollow, «дочитал страницу»).
      Вернуть прежнее поведение — AUTO = true (тогда снова действует noAuto для упражнений-предложений). */
   const AUTO = false;
   function noAuto(el) { return !AUTO || !!(el && el.nodeType === 1 && (el.matches(".gap.l,.ia-build") || el.querySelector(".gap.l,.ia-build"))) }
@@ -2208,7 +2209,7 @@
     const seq = rdLive(), t = seq && seq[pos - 1]; if (!t || t.u < 0 || !g.cks || !g.ckK) return; const u = g.ckK.U[t.u]; if (!u) return;
     const k = g.cks.findIndex(ch => ch.some(x => ukU(x) === ukU(u)));
     /* 16.12: страница листается только вперёд и только когда место чтения уверенно там: 3 обновления подряд на новой странице */
-    if (k < 0 || k <= g.ck) { RD.flw = null; return }
+    if (!AUTO || k < 0 || k <= g.ck) { RD.flw = null; return }      // 16.12: без автоперехода — страница не листается сама
     RD.flw = RD.flw && RD.flw.k === k ? { k, n: RD.flw.n + 1 } : { k, n: 1 };
     if (RD.flw.n >= 3) { RD.flw = null; ckGo(k) }
   }
@@ -2640,7 +2641,7 @@
     const W_ = hvWhole(g, H, its); okIt = W_.okIt; near = W_.near; keyed = W_.keyed;
     const v = fills || okIt ? "ok" : keyed && near >= .34 ? "bad" : "free";
     /* 16.12: 📖 включён (у ученика) — дочитал страницу до конца → через 1,5 с аккуратно следующая страница (листает 🧠, не браузер) */
-    if (!rdSpeak(g) && RD.peer && RD.peer.on && RD.peer.n === g.num && g.cks && g.ck < g.cks.length - 1 && Date.now() - (RD.kTurn || 0) > 4000 && ckEnd(g, H)) {
+    if (AUTO && !rdSpeak(g) && RD.peer && RD.peer.on && RD.peer.n === g.num && g.cks && g.ck < g.cks.length - 1 && Date.now() - (RD.kTurn || 0) > 4000 && ckEnd(g, H)) {
       const k0 = g.ck; RD.kTurn = Date.now(); jr({ ev: "turn", ex: g.num, ck: k0 });
       setTimeout(() => { if (G[cur] === g && g.ck === k0) { FX.local = Date.now(); ckGo(k0 + 1) } }, 1500) }
     if (v === "ok") hvOk(g, okIt || its.find(x => seq.some(t => x.contains(t.n ? t.n.parentElement : t.el))), !!okIt);

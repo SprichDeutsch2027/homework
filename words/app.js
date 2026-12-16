@@ -980,7 +980,8 @@ function runLoc(host, c, p, meta, res) {
     Object.values(S.actors).forEach(a => animActor(a, restAnim(a), faceIn(a))); sceneBg(S, "k_hold");
     S.cnt = (S.cnt === undefined ? 2 : S.cnt) - 1; if (S.cnt <= 0) S.due = true;       // каждые 2–3 слова — новый состав (меняется, пока ученик думает)
     if (alive() && !S.due && Math.random() < 0.2) randomEvent();
-    go();
+    /* 16.12 (просьба преподавателя: «отмени автопереходы вообще везде во всех упражнениях»): дальше — только ▶ (фокус на ней: Enter / пробел). */
+    if (alive()) { const nb = Q("#nx"); if (nb) try { nb.focus({ preventScroll: true }) } catch (e) { } }
   };
   // ---------- выбор из трёх ----------
   // ровно три варианта, и правильный среди них всегда (вариантов в карточке бывает 4–5 на высоких уровнях)
@@ -1086,7 +1087,7 @@ function runLoc(host, c, p, meta, res) {
       answered = true; okRes = true;
       if (!await wait(1700 + (hint ? Math.min(1600, hint.length*22) : 0))) return;
       if (lead && S.actors[lead.who]) animActor(lead, restAnim(lead), faceIn(lead));
-      go(); return;
+      { const nb = Q("#nx"); if (nb) try { nb.focus({ preventScroll: true }) } catch (e) { } } return;      // 16.12: без автоперехода — дальше ▶
     }
     // ---------- отработка: рисунок уже в руках, задание — сразу ----------
     if (it.img) picBox.innerHTML = `<img src="${it.img}" alt="">`;
@@ -1139,11 +1140,12 @@ function runPlain(host, c, p, meta, res) {
   Q("#nx").onclick = () => { if (answered) go() };
   if (Q("#dw")) Q("#dw").onclick = () => { if (leaving || !alive()) return; leaving = true; clearTimeout(timer); res({ ok: okRes, draw: true, skipped: !answered }) };
   const sentence = () => strip(gform((it.ex || {}).de || "")).replace(/[„“”"«»]/g, "");
-  // итог: слово вслух и сразу дальше (▶ — не ждать)
+  // итог: слово вслух; дальше — ▶
+  /* 16.12 (просьба преподавателя: «отмени автопереходы вообще везде во всех упражнениях»): дальше — только ▶ (фокус на ней: Enter / пробел). */
   const outro = ok => {
     okRes = ok; famAnswer(ok, true);
     say(mode === "build" ? sentence() : it.w);
-    timer = setTimeout(() => { if (alive()) go() }, ok ? 1100 : 2400);
+    const nb = Q("#nx"); if (nb) try { nb.focus({ preventScroll: true }) } catch (e) { }
   };
   // ---------- новое слово: рисунок, слово, перевод и подсказка — сразу ----------
   if (learn) {
@@ -1469,7 +1471,7 @@ async function showStep(E) {
     $("#nx").onclick = () => move(1); $("#pv").onclick = () => { if (i > 0) move(-1) };
     bindSlow();
     say(it.w);
-    nap(2600 + (hint ? Math.min(2400, hint.length*30) : 0), alive).then(ok => { if (ok) move(1) });
+    try { $("#nx").focus({ preventScroll: true }) } catch (e) { }      // 16.12: знакомство само не листается (было 2,6 с) — только ▶ / ◀
   };
   draw();
 }
@@ -1500,10 +1502,10 @@ function stageDone(E) {
   if (E.si >= E.seq.length) return finish(E);
   const M = ML(), nx = E.seq[E.si], ico = { show: "👆", lwrite: "✍️", lsay: "🎤", build: "🧩", mix: "⚡" }[nx] || "▶", more = E.plan.more > 0;
   app().innerHTML = head() + stepsBar(2) + blockBar(E) + `<div class="card between"><div class="bigico">${ico}</div><button class="main big" id="go">${ico} ${M[nx]}</button>
-    <div class="row2">${more ? `<button class="ghost" id="nb">🔁 ${M.block}</button>` : `<button class="ghost" id="nt">⏭ ${M.topic}</button>`}</div><div class="bar"><i></i></div></div>`;
+    <div class="row2">${more ? `<button class="ghost" id="nb">🔁 ${M.block}</button>` : `<button class="ghost" id="nt">⏭ ${M.topic}</button>`}</div></div>`;
   let gone = false; const go = f => () => { if (gone) return; gone = true; f() };
   bindBlockBar(E); $("#go").onclick = go(() => runStage(E)); if ($("#nb")) $("#nb").onclick = go(() => nextBlock(E)); if ($("#nt")) $("#nt").onclick = go(() => nextTopic(E));
-  const card = $(".between"); nap(3200, () => card.isConnected).then(ok => { if (ok) go(() => runStage(E))() });
+  try { $("#go").focus({ preventScroll: true }) } catch (e) { }      // 16.12: экран между этапами сам дальше не идёт (было 3,2 с) — только кнопкой
 }
 /* «Го!» — микс в темпе: задания чередуются (выбор из трёх, написать, сказать в микрофон, собрать пример со словом).
    Новые слова — по одному: после каждых 3 повторений появляется кнопка 🖍 «нарисовать слово»; рисуют его в 3 раза быстрее.
