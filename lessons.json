@@ -1,15 +1,5 @@
 [
 {
-"slug": "rsa5_B2_2026-12-16",
-"title": "RSA Deutsch · Übungsarbeit 5",
-"stufe": "RSA Sachsen",
-"level": "B2",
-"date": "2026-12-16",
-"date_h": "16.12.2026",
-"lang": "ru",
-"part1": true
-},
-{
 "slug": "de46_U6_B1_2026-12-16",
 "title": "Im Hotel · урок 6",
 "stufe": "B1",
@@ -19,7 +9,18 @@
 "lang": "ru",
 "part1": true,
 "part2": true,
-"part3": true
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/de46_U6_B1_2026-12-16.html"
+},
+{
+"slug": "rsa5_B2_2026-12-16",
+"title": "RSA Deutsch · Übungsarbeit 5",
+"stufe": "RSA Sachsen",
+"level": "B2",
+"date": "2026-12-16",
+"date_h": "16.12.2026",
+"lang": "ru",
+"part1": true
 },
 {
 "slug": "dtz4_B1_2026-12-16",
