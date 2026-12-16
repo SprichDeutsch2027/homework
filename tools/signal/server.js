@@ -106,14 +106,18 @@ function upgrade(req, sock) {
 }
 
 /* ===================== PeerJS: клиенты и сообщения ===================== */
-const clients = new Map();                       // id → {id, token, ws, ping}
+const clients = new Map();                       // id → {id, token, wss: Set открытых соединений, ping}
+/* 16.12: у одного номера может быть несколько соединений сразу — после смены сети браузер переподключается, а старое соединение
+   ещё не закрылось (или новая попытка пришла позже другой). Раньше сервер помнил одно — и не всегда то, что осталось у браузера:
+   тот мог слать, но ничего не получал. Теперь сообщения идут во все живые соединения номера; номер забывается, когда закрылось последнее. */
 const queues = new Map();                        // id получателя → {read: время, list: [сообщения]}
 const stat = { conn: 0, msg: 0, since: Date.now() };
 
 function deliver(m) {                            // как TransmissionHandler PeerJS
   const dst = clients.get(m.dst);
   if (dst) {
-    if (dst.ws && dst.ws.open) { dst.ws.send(JSON.stringify(m)); stat.msg++; return; }
+    const live = [...dst.wss].filter(w => w.open);
+    if (live.length) { const s = JSON.stringify(m); live.forEach(w => { try { w.send(s); } catch (e) { } }); stat.msg++; return; }
     clients.delete(m.dst);                       // получатель «мёртв» — сообщим отправителю
     if (m.src) deliver({ type: "LEAVE", src: m.dst, dst: m.src });
     return;
@@ -137,14 +141,14 @@ function onSocket(req, sock) {
   let c = clients.get(id);
   if (c) {
     if (c.token !== token) { ws.send(JSON.stringify({ type: "ID-TAKEN", payload: { msg: "ID is taken" } })); ws.close(1000); return; }
-    if (c.ws && c.ws !== ws) try { c.ws.close(1000); } catch (e) { }
+    ws.send(JSON.stringify({ type: "OPEN" }));                       // 16.12: тот же номер с новым соединением (сменилась сеть) — тоже «открыто», иначе PeerJS ждёт вечно
   } else {
     if (clients.size >= CFG.maxPeers) return fail("Server has reached its concurrent user limit");
-    c = { id, token, ws: null, ping: Date.now() }; clients.set(id, c);
+    c = { id, token, wss: new Set(), ping: Date.now() }; clients.set(id, c);
     ws.send(JSON.stringify({ type: "OPEN" }));
   }
-  c.ws = ws; c.ping = Date.now(); stat.conn++;
-  ws.on("close", () => { if (c.ws === ws) { clients.delete(id); } });
+  c.wss.add(ws); c.ping = Date.now(); stat.conn++;
+  ws.on("close", () => { c.wss.delete(ws); if (!c.wss.size && clients.get(id) === c) clients.delete(id); });
   ws.on("message", s => {
     let m; try { m = JSON.parse(s); } catch (e) { return; }
     if (!m || typeof m !== "object") return;
@@ -158,7 +162,7 @@ function onSocket(req, sock) {
 }
 setInterval(() => {                              // ушедшие без закрытия сокета
   const now = Date.now();
-  for (const [id, c] of clients) if (now - c.ping > CFG.aliveMs) { try { c.ws && c.ws.close(1000); } catch (e) { } clients.delete(id); queues.delete(id); }
+  for (const [id, c] of clients) if (now - c.ping > CFG.aliveMs) { c.wss.forEach(w => { try { w.close(1000); } catch (e) { } }); clients.delete(id); queues.delete(id); }
 }, 3000).unref();
 setInterval(() => {                              // неотвеченные сообщения → EXPIRE отправителю
   const now = Date.now();

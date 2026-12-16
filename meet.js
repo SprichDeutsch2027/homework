@@ -617,9 +617,11 @@
      поэтому ученик, пришедший раньше, спрашивает ещё раз перед звонком (refreshIce). Преподаватель получает пароль в ответе на live. */
   const hasTurn = ice => Array.isArray(ice) && ice.some(x => [].concat(x.urls || []).some(u => /^turns?:/.test(u)));
   const iceKey = () => "sd_meet_ice_" + S.code;
-  function iceKeep(ice) { SS(iceKey(), JSON.stringify({ ice, exp: Date.now() + 100 * 60e3 })); return ice }
+  /* Пароль TURN живёт 2 часа: помним его 60 минут и обновляем заранее (refreshIce) — переподключение на втором часу урока получит свежий,
+     а звонок через TURN не останется со старым паролем. S.iceExp — когда пора обновить. */
+  function iceKeep(ice) { const exp = Date.now() + 60 * 60e3; SS(iceKey(), JSON.stringify({ ice, exp })); S.iceExp = exp; return ice }
   async function iceServers() {
-    const c = jp(SS(iceKey()), null); if (c && c.exp > Date.now()) return c.ice;
+    const c = jp(SS(iceKey()), null); if (c && c.exp > Date.now()) { S.iceExp = c.exp; return c.ice }
     if (S.role === "t" && acc()) {                                   // преподаватель: «я в комнате» + пароль
       try { const r = await api({ type: "meet", act: "live", tok: acc().tok, code: S.code });
         if (r && r.ok) return Array.isArray(r.ice) && r.ice.length ? iceKeep(STUN.concat(r.ice)) : STUN } catch (e) { }
@@ -636,9 +638,10 @@
     api(off ? { type: "meet", act: "live", tok: a.tok, code: S.code, off: true } : { type: "meet", act: "live", tok: a.tok, code: S.code, ice: false }).catch(() => { });
   }
   setInterval(() => { if (S.role === "t" && S.peers && !S.ended) liveBeat() }, 4 * 60e3);
-  setInterval(() => { if (S.role === "s" && S.peers && !S.ended) refreshIce() }, 15000);   // ученик уже на связи без TURN — получить его заранее, на случай переподключения
-  async function refreshIce() {                                      // ученик без TURN: преподаватель мог появиться — спросить ещё раз (не чаще раза в 12 с)
-    if (S.role !== "s" || hasTurn(S.ice) || S.iceBusy || Date.now() - (S.iceAt || 0) < 12000) return;
+  setInterval(() => { if (S.peers && !S.ended) refreshIce() }, 15000);   // ученик без TURN — получить его заранее; у всех — свежий пароль раз в час
+  async function refreshIce() {                                      // ученик без TURN: преподаватель мог появиться — спросить ещё раз (не чаще раза в 12 с); пароль устарел — новый
+    const old = hasTurn(S.ice) && Date.now() > (S.iceExp || 0);
+    if (!(old || (S.role === "s" && !hasTurn(S.ice))) || S.iceBusy || Date.now() - (S.iceAt || 0) < 12000) return;
     S.iceBusy = true; S.iceAt = Date.now();
     try { const ice = await iceServers(); if (hasTurn(ice)) { S.ice = ice; Object.values(S.peers || {}).forEach(p => { try { p.options.config.iceServers = ice } catch (e) { } }) } }
     finally { S.iceBusy = false }
@@ -725,7 +728,7 @@
   }
   /* В урок входит одно устройство ученика — то, что пришло первым (номер — sessionStorage sd_meet_lock_<код>). Другое устройство —
      только если преподаватель нажмёт «Пустити»; «Ні» — устройству приходит deny, и оно больше не звонит. */
-  const takeCall = c => { if (S.call && S.call !== c) { const o = S.call; S.call = null; try { o.close() } catch (e) { } } S.call = c; c.answer(S.local, VO); wireCall(c); status("connecting") };
+  const takeCall = c => { if (S.call && S.call !== c) { const o = S.call; S.call = null; try { o.close() } catch (e) { } } S.call = c; c.answer(S.local, VO); wireCall(c); warn(""); if (!S.live) status("connecting") };
   const takeConn = d => { if (S.conn && S.conn !== d) { const o = S.conn; S.conn = null; try { o.close() } catch (e) { } } S.conn = d; wireConn(d) };
   const denyX = x => { try { if (x.type === "data" || x.send) { const go = () => { try { x.send({ t: "deny" }) } catch (e) { } setTimeout(() => { try { x.close() } catch (e) { } }, 400) }; x.open ? go() : x.on("open", go) } else x.close() } catch (e) { } };
   S.deny = new Set();
@@ -760,6 +763,36 @@
     const pol = S.relay ? "relay" : "all";
     Object.values(S.peers || {}).forEach(p => { try { p.options.config.iceTransportPolicy = pol } catch (e) { } });
   }
+  /* Новое соединение с сервером знакомства (тот же номер — сервер узнаёт по токену; звонки PeerJS это не трогает). Старое после смены сети
+     «висит»: браузер узнаёт о его смерти не скоро, и звонок через него уходит в пустоту. Не чаще раза в 5 с. */
+  function sigRefresh(force) {
+    if (!S.peers || S.ended || (!force && Date.now() - (S.sigAt || 0) < 5000)) return; S.sigAt = Date.now();
+    Object.values(S.peers).forEach(p => { try { if (p.destroyed) return; if (!p.disconnected) p.disconnect(); p.reconnect() } catch (e) { } });
+  }
+  /* Сторож соединения со знакомством (16.12; всем, раз в 0,4 с):
+     • сервер принял новое соединение, но «OPEN» не прислал — так и PeerJS, и Sprich Signal делают, когда ещё помнят наш номер по старому
+       соединению (после смены сети они не знают, что оно умерло): сам номер и токен прежние, сервер уже шлёт нам сообщения — считаем открытым через 0,8 с
+       (как делает сам PeerJS на «OPEN»). Без этого после смены сети ученик ждал бы «открытия» вечно.
+     • соединение не устанавливается (после обрыва TCP повторяет попытку через 1, 3, 7 с…) — новая попытка через 2,5 с, потом 3,25 и дальше каждые 4 с. */
+  setInterval(() => {
+    if (!S.peers || S.ended) return; const now = Date.now();
+    Object.values(S.peers).forEach(p => { try {
+      if (p && p.open && !p.destroyed && !p.disconnected) { p._ws0 = p._ws1 = 0; p._wsN = 0; return probe(p, now) }
+      if (!p || p.destroyed || p.disconnected) { if (p) { p._ws0 = p._ws1 = 0; p._prAt = p._prOk = 0 } return }
+      p._prAt = p._prOk = 0;
+      const w = p.socket && p.socket._socket, rs = w ? w.readyState : -1;
+      if (rs === 1) { p._ws0 = 0; if (!p._ws1) p._ws1 = now; else if (now - p._ws1 > 800 && p.id) { p._ws1 = 0; p._lastServerId = p.id; p._open = true; p.emit("open", p.id) } }
+      else { p._ws1 = 0; if (!p._ws0) p._ws0 = now; else if (now - p._ws0 > Math.min(4000, 2500 + 750 * (p._wsN || 0))) { p._ws0 = 0; p._wsN = (p._wsN || 0) + 1; p.disconnect(); p.reconnect() } }
+    } catch (e) { } });
+  }, 400);
+  /* Слышит ли нас сервер знакомства (16.12): после смены сети сервер мог запомнить не то соединение — мы шлём, а нам ничего не приходит
+     (звонок ученика не доходит / ответ преподавателя теряется). Раз в 3 с (и сразу после открытия) шлём себе пустой LEAVE через сервер:
+     PeerJS на LEAVE от самого себя ничего не делает, а мы видим, что он вернулся. Не вернулся за 1,5 с — соединение заново. */
+  function probe(p, now) {
+    if (!p._prL && p.socket) { p._prL = true; p.socket.on("message", m => { if (m && m.type === "LEAVE" && m.src && m.src === p.id) { p._prAt = 0; p._prOk = Date.now() } }) }
+    if (p._prAt) { if (now - p._prAt > 1500) { p._prAt = p._prOk = 0; p.disconnect(); p.reconnect() } return }
+    if (now - (p._prOk || 0) > (p._prOk ? 3000 : 300)) { p._prAt = now; p.socket.send({ type: "LEAVE", dst: p.id }) }
+  }
   function stopPeer() { const a = S.peers; S.peers = null; S.peer = null; clearTimeout(S.fbT); if (a) Object.values(a).forEach(p => { try { p.destroy() } catch (e) { } }) }
   function dial() {
     clearTimeout(S.dialT);
@@ -777,8 +810,8 @@
     relayPick(); S.dialAt = Date.now();
     const c = S.call = P.call(TID(), S.local, VO); if (!c) { S.dialT = setTimeout(dial, 3000); return }
     wireCall(c);
-    S.conn = P.connect(TID(), { reliable: true }); if (S.conn) wireConn(S.conn);
-    S.dialT = setTimeout(() => { if (S.call === c && !(c.peerConnection && okState(c.peerConnection))) { S.failN = (S.failN || 0) + 1;   // не соединилось за 15 с — заново
+    S.conn = P.connect(TID(), { reliable: true }); if (S.conn) { S.conn._at = Date.now(); wireConn(S.conn) }
+    S.dialT = setTimeout(() => { if (S.call === c && !(c.peerConnection && okState(c.peerConnection))) { if (navigator.onLine !== false) S.failN = (S.failN || 0) + 1;   // не соединилось за 15 с — заново
       if (S.live) { S.failCnt = true; lost(); S.failCnt = false } else dial() } }, 15000);                    // (S.live ставит уже приход описания видео, а путь мог так и не подняться)
   }
 
@@ -787,17 +820,22 @@
     c.on("stream", rs => { if (S.call !== c) return; const v = $(".mt-rem video");
       if (S.role === "s" && !S.verified) { v.muted = true; v.style.visibility = "hidden" }               // до проверки — ни звука, ни картинки
       const sk = LS("sd_meet_spk"); if (sk && v.setSinkId && v.sinkId !== sk) v.setSinkId(sk).catch(() => { });
-      if (v.srcObject !== rs) { v.srcObject = rs; play(v) } live(true); tryVerify(); relayUpd() });
+      v.classList.remove("mt-stale"); clearTimeout(S.staleT);
+      if (v.srcObject !== rs) { v.srcObject = rs; play(v) } live(true); if (stKey === "connecting") status(""); tryVerify(); relayUpd() });
     c.on("close", () => { if (S.call === c) lost() });
     c.on("error", () => { if (S.call === c) lost() });
     clearInterval(S.watchT); S.discAt = 0;
     S.watchT = setInterval(() => {                                   // PeerJS не всегда сообщает об обрыве — следим за соединением сами
       if (S.call !== c) return; const pc = c.peerConnection; if (!pc) return;
       const st = pc.connectionState || pc.iceConnectionState;
-      if (st === "connected" || st === "completed") { S.discAt = 0; if (!S.live && c.remoteStream) live(true) }
+      if (st === "connected" || st === "completed") { S.discAt = 0; if (!S.live && c.remoteStream) live(true); if (stKey === "connecting" && S.live) status("");
+        const w = $(".mt-warn"); if (w && !w.hidden && w.textContent === t("lost") && !c._rxOff) warn("") }
       else if (st === "failed" || st === "closed") lost();
       else if (st === "disconnected") { if (!S.discAt) S.discAt = Date.now(); else if (Date.now() - S.discAt > 7000) lost(); if (S.live) warn(t("lost")) }
-      if (S.role === "s") rxWatch(c);
+      rxWatch(c); if (S.role === "s") dataWatch(c);
+      if (S.role === "s" && !S.live && !pc.remoteDescription && S.dialAt && Date.now() - S.dialAt > Math.min(6000, 2000 + 1000 * (S.reoN || 0))) {   // ответа нет 2 с (обычно < 1 с):
+        S.reoN = (S.reoN || 0) + 1; S.dialAt = 0; S.call = null; try { c.close() } catch (e) { }          // предложение ушло в «висящее» соединение — ещё раз (ждём 2, 3, 4… 6 с)
+        if (S.conn) { const d = S.conn; S.conn = null; try { d.close() } catch (e) { } } dial() }
     }, 500);
     setTimeout(() => capBitrate(c), 3000);
   }
@@ -807,16 +845,36 @@
   async function rxCount(c) {
     try { const r = await c.peerConnection.getStats(); let n = 0; r.forEach(x => { if (x.type === "inbound-rtp") n += x.packetsReceived || 0 }); return n } catch (e) { return -1 }
   }
+  /* Канал урока (страница, мелок, часы, пометки) — отдельное соединение. Умер, а видео живо — через 3 с открываем новый (не чаще раза в 6 с).
+     Новый канал «непроверенный» (_unv): пока преподаватель не подпишет вызов заново, по нему ничего не принимаем и не шлём, кроме проверки. */
+  function dataWatch(c) {
+    if (!S.live || !S.verified || S.ended || S.call !== c || !okState(c.peerConnection)) return;
+    const d = S.conn, now = Date.now();
+    if (d && (d.open || now - (d._at || 0) < 8000)) { if (d.open) S.dataOkAt = now; return }
+    if (now - (S.dataOkAt || now) < 3000 || now - (S.dataAt || 0) < 6000) return;
+    const P = c.provider; if (!P || !P.open || P.destroyed) return sigRefresh();
+    S.dataAt = now; if (d) { S.conn = null; try { d.close() } catch (e) { } }
+    const n = S.conn = P.connect(TID(), { reliable: true }); if (!n) return; n._at = now; n._unv = true; wireConn(n);
+  }
+  function reVerify(d) {
+    if (!S.hostKey) { d._unv = false; return }
+    const a = new Uint8Array(16); crypto.getRandomValues(a); S.chal = [...a].map(x => x.toString(16).padStart(2, "0")).join("");
+    sendTo(d, { t: "chal", n: S.chal });
+    setTimeout(() => { if (S.conn === d && d._unv) { S.conn = null; try { d.close() } catch (e) { } } }, 10000);   // молчит — закроем, dataWatch откроет ещё раз
+  }
   async function rxWatch(c) {
     if (c._rxBusy) return; c._rxBusy = true; const n = await rxCount(c); c._rxBusy = false;
-    if (S.call !== c || n < 0) return; const now = Date.now();
-    if (n > (c._rx || 0)) { c._rx = n; c._rxAt = now; return }
-    if (c._rx > 0 && now - c._rxAt > (+LS("sd_meet_rxms") || 2000)) { c._rx = 0; lost(true) }   // sd_meet_rxms — только для проверки
+    if (n < 0 || (S.call !== c && !(S.B && S.B.call === c))) return; const now = Date.now();
+    if (n > (c._rx || 0)) { c._rx = n; c._rxAt = now; if (c._rxOff) { c._rxOff = false; if (S.call === c) warn("") } return }
+    if (c._rx > 0 && now - c._rxAt > (+LS("sd_meet_rxms") || (S.role === "s" ? 2000 : 1200))) {   // sd_meet_rxms — только для проверки; преподаватель — раньше:
+                                                                     // новое соединение со знакомством звонок не трогает, а пришедшее в эти доли секунды сервер придержит
+      if (S.role === "s") { c._rx = 0; sigRefresh(); lost(true) }
+      else if (!c._rxOff) { c._rxOff = true; sigRefresh(); if (S.call === c) warn(t("lost")) } }   // преподаватель: ученик замолчал — готовим новое соединение, он перезвонит
   }
 
   /* Автоподстройка (05.12): у каждого исходящего звонка свой уровень c._ad.lv — по тому, как его принимает собеседник (remote-inbound-rtp:
      потери, задержка; оценка канала availableOutgoingBitrate). Потолок — выбранное качество; 0 — полностью, 1–3 — меньше бит/с, размер и кадры,
-     4 — видео на паузе, звук идёт. Вниз — после 2 плохих замеров подряд (4 с), вверх — после 10 хороших (20 с). Так слабый интернет одного
+     4 — видео на паузе, звук идёт. Вниз — после 2 плохих замеров подряд (4 с), вверх — после 10 хороших (20 с; с 3 и 4 — после 5, 10 с). Так слабый интернет одного
      собеседника не портит звонок остальным, а звук не рвётся. Звук всегда с высоким приоритетом. Пересылка видео между учениками — не выше «Эконома». */
   const AD = [{ b: 1, s: 1, f: 1 }, { b: .6, s: 1, f: 1 }, { b: .35, s: 1.5, f: .8 }, { b: .18, s: 2, f: .6 }, { b: 0, s: 2, f: .6 }];
   const isRel = c => !!(c && c._src);
@@ -861,7 +919,7 @@
     if (warm && !bad) return;
     const was = ad.lv;
     if (bad) { ad.good = 0; ad.bad++; if ((ad.lv < 3 && ad.bad >= 2) || (ad.lv === 3 && ad.bad >= 5)) { ad.lv++; ad.bad = 0 } }
-    else if (good) { ad.bad = 0; ad.good++; if (ad.lv > 0 && ad.good >= 10) { ad.lv--; ad.good = 0 } }
+    else if (good) { ad.bad = 0; ad.good++; if (ad.lv > 0 && ad.good >= (ad.lv >= 3 ? 5 : 10)) { ad.lv--; ad.good = 0 } }   // с паузы и нижней ступени — через 10 с, выше — через 20 с
     else { ad.bad = 0; ad.good = 0 }
     if (ad.lv !== was) { capBitrate(c); adSave(c); qUpd(); if ((ad.lv === 4) !== (was === 4) && !isRel(c)) sendState() }
   }
@@ -893,11 +951,12 @@
     B.watchT = setInterval(() => {
       if (B.call !== c) return clearInterval(B.watchT); const pc = c.peerConnection; if (!pc) return; const st = pc.connectionState || pc.iceConnectionState;
       if (st === "connected" || st === "completed") B.discAt = 0; else if (st === "failed" || st === "closed") lost2();
-      else if (st === "disconnected") { if (!B.discAt) B.discAt = Date.now(); else if (Date.now() - B.discAt > 7000) lost2() } }, 1000);
+      else if (st === "disconnected") { if (!B.discAt) B.discAt = Date.now(); else if (Date.now() - B.discAt > 7000) lost2() }
+      rxWatch(c) }, 1000);
     setTimeout(() => capBitrate(c), 3000);
   }
   function lost2(all) {
-    const B = S.B; if (!B) return; clearInterval(B.watchT);
+    const B = S.B; if (!B) return; clearInterval(B.watchT); if (!all && B.call) sigRefresh();
     const c = B.call; B.call = null; if (c) try { c.close() } catch (e) { }
     const d = B.conn; B.conn = null; if (d) try { d.close() } catch (e) { }
     B.live = false; B.rMic = true; B.rCam = true; if (S.role === "t") twoShow(null); if (!all) relayUpd();
@@ -1019,6 +1078,7 @@
     let ok = false;
     try { ok = m.fm === fpOf(S.call.peerConnection.remoteDescription) && m.fd === fpOf(S.conn.peerConnection.remoteDescription) &&
       await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, S.hostKey, unb64(m.s), enc([S.code, m.n, m.fm, m.fd].join("|"))) } catch (e) { ok = false }
+    if (ok && S.conn && S.conn._unv) { S.conn._unv = false; S.chal = ""; sendState(); lastPg = ""; pgTick(); clkSend(); return }   // канал урока открыт заново — проверен
     ok ? trusted() : fake();
   }
   function trusted() {
@@ -1037,7 +1097,7 @@
       sendTo(X.conn, { t: "sig", n, fm, fd, s: b64(sig) }) } catch (e) { }
   }
   function live(on) {
-    if (on && !S.live) { S.live = true; S.liveAt = Date.now(); ckSent = 0; status(S.role === "s" && !S.verified ? "verifying" : ""); sendState(); statsOn(); $(".mt-dock").classList.add("on"); tryVerify() }
+    if (on && !S.live) { S.live = true; S.liveAt = Date.now(); S.reoN = 0; ckSent = 0; status(S.role === "s" && !S.verified ? "verifying" : ""); sendState(); statsOn(); $(".mt-dock").classList.add("on"); tryVerify() }
     if (!on) { S.live = false; clearInterval(S.statT); if (REC && REC.cur) recStop(); if (REC) recS(false) }
     dot();
   }
@@ -1046,10 +1106,11 @@
     if (S.role === "s" && S.live && !S.failCnt) { if (Date.now() - (S.liveAt || 0) < 20000) S.failN = (S.failN || 0) + 1; else S.failN = 0 }   // рвётся сразу — считаем неудачей
     const c = S.call; S.call = null; if (c) try { c.close() } catch (e) { }
     if (S.conn) { const d = S.conn; S.conn = null; try { d.close() } catch (e) { } }
-    clearInterval(S.watchT); live(false); const v = $(".mt-rem video"); if (v) v.srcObject = null;
+    clearInterval(S.watchT); live(false); const v = $(".mt-rem video");
+    if (v && v.srcObject) { v.classList.add("mt-stale"); clearTimeout(S.staleT); S.staleT = setTimeout(() => { if (!S.live && v.classList.contains("mt-stale")) { v.srcObject = null; v.classList.remove("mt-stale") } }, 12000) }
     if (S.role === "s") { S.verified = false; S.chal = ""; clearTimeout(S.verT); sendOn(false) }
     S.rCam = true; S.rMic = true; S.rPz = false; tagUpd(); relayUpd(); mateOff();
-    status(S.role === "s" ? "lost" : "waitT"); if (S.role === "t") warn("");
+    status(S.role === "s" ? "lost" : "waitT"); if (S.role === "t") { warn(""); sigRefresh() }   // преподаватель: ученик сейчас перезвонит — пусть звонок дойдёт
     if (S.role === "s") { clearTimeout(S.dialT); if (fast === true) dial(); else S.dialT = setTimeout(dial, 1500) }
   }
   function play(v) { const p = v.play(); if (p && p.catch) p.catch(() => soundBtn(v)) }
@@ -1060,12 +1121,12 @@
 
   /* ---------- канал данных ---------- */
   function wireConn(d) {
-    d.on("open", () => { if (S.conn !== d) return; sendState(); if (S.role === "s") { if (S.verified) { lastPg = ""; pgTick() } else tryVerify() } });
-    d.on("data", m => { if (S.conn === d) onMsg(m) });
+    d.on("open", () => { if (S.conn !== d) return; if (d._unv) return reVerify(d); sendState(); if (S.role === "s") { if (S.verified) { lastPg = ""; pgTick() } else tryVerify() } });
+    d.on("data", m => { if (S.conn !== d) return; if (d._unv && !(m && m.t === "sig")) return; onMsg(m) });
     d.on("close", () => { if (S.conn === d) S.conn = null });
     d.on("error", () => { });
   }
-  function sendTo(d, m) { try { if (d && d.open) d.send(m) } catch (e) { } }
+  function sendTo(d, m) { try { if (d && d.open && !(d._unv && !(m && m.t === "chal"))) d.send(m) } catch (e) { } }
   function send(m) { sendTo(S.conn, m); if (S.role === "t" && S.B) sendTo(S.B.conn, m) }        // преподаватель говорит сразу обоим ученикам
   const sendState = () => { sendTo(S.conn, { t: "st", mic: S.mic, cam: S.cam, pz: lvOf(S.call) >= 4 });       // pz — моё видео на паузе (слабый интернет)
     if (S.role === "t" && S.B) sendTo(S.B.conn, { t: "st", mic: S.mic, cam: S.cam, pz: lvOf(S.B.call) >= 4 }) };
@@ -1818,7 +1879,7 @@
   function netChanged(ev) {
     if (ev && ev.type === "change") { const ty = (navigator.connection && navigator.connection.type) || ""; if (!ty || ty === netType) return; netType = ty }
     if (S.ended || !S.local || !S.peers) return;
-    Object.values(S.peers).forEach(p => { try { if (p.destroyed) return; if (!p.disconnected) p.disconnect(); p.reconnect() } catch (e) { } });
+    sigRefresh(true);
     if (S.role !== "s") return;
     const c = S.call; clearTimeout(S.netT);
     if (!c || !S.live) { if (c) lost(true); else dial(); return }    // ещё не на связи — дозваниваемся заново через новое соединение
