@@ -128,5 +128,175 @@
   }
  ],
  "part2": true,
- "part3": true
+ "part3": true,
+ "words": [
+  {
+   "w": "der Bart",
+   "f": "die Bärte",
+   "tr": "борода",
+   "ex": "Mein Opa trägt einen langen Bart.",
+   "ext": "Мой дедушка носит длинную бороду.",
+   "k": "c"
+  },
+  {
+   "w": "schlank",
+   "tr": "стройный",
+   "ex": "Meine Schwester ist groß und schlank.",
+   "ext": "Моя сестра высокая и стройная.",
+   "k": "c"
+  },
+  {
+   "w": "kräftig",
+   "tr": "крепкий, сильный",
+   "ex": "Der Gärtner hat kräftige Arme.",
+   "ext": "У садовника сильные руки.",
+   "k": "c"
+  },
+  {
+   "w": "glatt",
+   "tr": "гладкий; прямой (о волосах)",
+   "ex": "Sie hat lange, glatte Haare.",
+   "ext": "У неё длинные прямые волосы.",
+   "k": "c"
+  },
+  {
+   "w": "die Frisur",
+   "f": "die Frisuren",
+   "tr": "причёска",
+   "ex": "Deine neue Frisur gefällt mir.",
+   "ext": "Мне нравится твоя новая причёска.",
+   "k": "c"
+  },
+  {
+   "w": "die Figur",
+   "f": "die Figuren",
+   "tr": "фигура",
+   "ex": "Er hat eine sportliche Figur.",
+   "ext": "У него спортивная фигура.",
+   "k": "c"
+  },
+  {
+   "w": "erkennen (hat erkannt)",
+   "tr": "узнать",
+   "ex": "Ich habe dich sofort erkannt.",
+   "ext": "Я сразу тебя узнал.",
+   "k": "c"
+  },
+  {
+   "w": "jemandem ähnlich sehen (hat ähnlich gesehen) + Dativ",
+   "tr": "быть похожим на кого-то",
+   "ex": "Du siehst deiner Mutter ähnlich.",
+   "ext": "Ты похож на маму.",
+   "k": "c"
+  },
+  {
+   "w": "wirken",
+   "tr": "производить впечатление, казаться",
+   "ex": "Er wirkt heute sehr müde.",
+   "ext": "Он сегодня кажется очень уставшим.",
+   "k": "c"
+  },
+  {
+   "w": "attraktiv",
+   "tr": "привлекательный",
+   "ex": "Sie findet ihn sehr attraktiv.",
+   "ext": "Она находит его очень привлекательным.",
+   "k": "c"
+  },
+  {
+   "w": "gepflegt",
+   "tr": "ухоженный, опрятный",
+   "ex": "Der Kellner sieht immer gepflegt aus.",
+   "ext": "Официант всегда выглядит опрятно.",
+   "k": "c"
+  },
+  {
+   "w": "blass",
+   "tr": "бледный",
+   "ex": "Du bist heute so blass.",
+   "ext": "Ты сегодня такой бледный.",
+   "k": "c"
+  },
+  {
+   "w": "die Narbe",
+   "f": "die Narben",
+   "tr": "шрам",
+   "ex": "Er hat eine Narbe am Kinn.",
+   "ext": "У него шрам на подбородке.",
+   "k": "c"
+  },
+  {
+   "w": "zunehmen (hat zugenommen)",
+   "tr": "поправиться, набрать вес",
+   "ex": "Im Urlaub habe ich zugenommen.",
+   "ext": "В отпуске я поправился.",
+   "k": "c"
+  },
+  {
+   "w": "abnehmen (hat abgenommen)",
+   "tr": "похудеть",
+   "ex": "Mein Vater will abnehmen.",
+   "ext": "Мой папа хочет похудеть.",
+   "k": "c"
+  },
+  {
+   "w": "der Pferdeschwanz",
+   "f": "die Pferdeschwänze",
+   "tr": "хвост (причёска)",
+   "ex": "Beim Sport trägt sie einen Pferdeschwanz.",
+   "ext": "На спорте она носит хвост.",
+   "k": "s"
+  },
+  {
+   "w": "die Ausstrahlung",
+   "tr": "обаяние, харизма",
+   "ex": "Unsere Lehrerin hat eine tolle Ausstrahlung.",
+   "ext": "У нашей учительницы потрясающее обаяние.",
+   "k": "s"
+  },
+  {
+   "w": "markant",
+   "tr": "выразительный, характерный",
+   "ex": "Er hat ein markantes Gesicht.",
+   "ext": "У него выразительное лицо.",
+   "k": "s"
+  },
+  {
+   "w": "zierlich",
+   "tr": "хрупкий, миниатюрный",
+   "ex": "Meine Oma ist klein und zierlich.",
+   "ext": "Моя бабушка маленькая и хрупкая.",
+   "k": "s"
+  },
+  {
+   "w": "die Falte",
+   "f": "die Falten",
+   "tr": "морщина",
+   "ex": "Mein Opa hat viele Falten.",
+   "ext": "У моего дедушки много морщин.",
+   "k": "s"
+  },
+  {
+   "w": "mollig",
+   "tr": "полненький",
+   "ex": "Das Baby ist süß und mollig.",
+   "ext": "Малыш милый и пухленький.",
+   "k": "s"
+  },
+  {
+   "w": "die Glatze",
+   "f": "die Glatzen",
+   "tr": "лысина",
+   "ex": "Mein Onkel hat eine Glatze.",
+   "ext": "У моего дяди лысина.",
+   "k": "s"
+  },
+  {
+   "w": "die Sommersprossen (nur Plural)",
+   "tr": "веснушки",
+   "ex": "Im Sommer bekomme ich Sommersprossen.",
+   "ext": "Летом у меня появляются веснушки.",
+   "k": "s"
+  }
+ ]
 }
