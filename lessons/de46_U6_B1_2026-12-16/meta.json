@@ -1,0 +1,250 @@
+{
+ "slug": "de46_U6_B1_2026-12-16",
+ "date": "2026-12-16",
+ "date_h": "16.12.2026",
+ "id": "de46_U6",
+ "level": "B1",
+ "title": "Im Hotel · урок 6",
+ "stufe": "B1",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "die Reservierung",
+   "f": "die Reservierungen",
+   "tr": "бронирование, бронь",
+   "ex": "Ich habe eine Reservierung für zwei Nächte.",
+   "ext": "У меня бронь на две ночи.",
+   "k": "c"
+  },
+  {
+   "w": "das Frühstücksbuffet",
+   "f": "die Frühstücksbuffets",
+   "tr": "завтрак «шведский стол»",
+   "ex": "Das Frühstücksbuffet ist sehr groß.",
+   "ext": "Шведский стол на завтрак очень большой.",
+   "k": "c"
+  },
+  {
+   "w": "inklusive",
+   "tr": "включено (в цену)",
+   "ex": "Das WLAN ist inklusive.",
+   "ext": "Wi-Fi включён в цену.",
+   "k": "c"
+  },
+  {
+   "w": "die Klimaanlage",
+   "f": "die Klimaanlagen",
+   "tr": "кондиционер",
+   "ex": "Die Klimaanlage ist zu laut.",
+   "ext": "Кондиционер слишком шумный.",
+   "k": "c"
+  },
+  {
+   "w": "die Aussicht",
+   "f": "die Aussichten",
+   "tr": "вид (из окна)",
+   "ex": "Das Zimmer hat eine tolle Aussicht.",
+   "ext": "Из номера потрясающий вид.",
+   "k": "c"
+  },
+  {
+   "w": "die Anreise",
+   "f": "die Anreisen",
+   "tr": "приезд, заезд",
+   "ex": "Die Anreise ist am Freitag.",
+   "ext": "Заезд в пятницу.",
+   "k": "c"
+  },
+  {
+   "w": "die Abreise",
+   "f": "die Abreisen",
+   "tr": "отъезд, выезд",
+   "ex": "Am Tag der Abreise regnet es.",
+   "ext": "В день отъезда идёт дождь.",
+   "k": "c"
+  },
+  {
+   "w": "die Minibar",
+   "f": "die Minibars",
+   "tr": "мини-бар",
+   "ex": "Die Minibar ist leer.",
+   "ext": "Мини-бар пустой.",
+   "k": "c"
+  },
+  {
+   "w": "die Bewertung",
+   "f": "die Bewertungen",
+   "tr": "отзыв, оценка",
+   "ex": "Ich lese immer die Bewertungen.",
+   "ext": "Я всегда читаю отзывы.",
+   "k": "c"
+  },
+  {
+   "w": "stornieren",
+   "f": "hat storniert",
+   "tr": "отменить (бронь)",
+   "ex": "Wir müssen das Zimmer stornieren.",
+   "ext": "Нам нужно отменить номер.",
+   "k": "c"
+  },
+  {
+   "w": "verlängern",
+   "f": "hat verlängert",
+   "tr": "продлить",
+   "ex": "Ich möchte um eine Nacht verlängern.",
+   "ext": "Я хочу продлить на одну ночь.",
+   "k": "c"
+  },
+  {
+   "w": "sich wecken lassen",
+   "f": "hat sich wecken lassen",
+   "tr": "попросить разбудить",
+   "ex": "Ich lasse mich um sieben wecken.",
+   "ext": "Я прошу разбудить меня в семь.",
+   "k": "c"
+  },
+  {
+   "w": "der Zimmerservice",
+   "tr": "обслуживание номеров, рум-сервис",
+   "ex": "Der Zimmerservice bringt das Essen.",
+   "ext": "Рум-сервис приносит еду.",
+   "k": "c"
+  },
+  {
+   "w": "der Zuschlag",
+   "f": "die Zuschläge",
+   "tr": "доплата, надбавка",
+   "ex": "Der Zuschlag kostet zehn Euro.",
+   "ext": "Доплата стоит десять евро.",
+   "k": "c"
+  },
+  {
+   "w": "der Safe",
+   "f": "die Safes",
+   "tr": "сейф",
+   "ex": "Der Safe ist leider zu klein.",
+   "ext": "Сейф, к сожалению, слишком маленький.",
+   "k": "c"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "die Reservierung",
+   "uk": "бронювання",
+   "ru": "бронирование"
+  },
+  {
+   "w": "das Frühstücksbuffet",
+   "uk": "шведський стіл на сніданок",
+   "ru": "завтрак «шведский стол»"
+  },
+  {
+   "w": "inklusive",
+   "uk": "включено (у ціну)",
+   "ru": "включено (в цену)"
+  },
+  {
+   "w": "die Klimaanlage",
+   "uk": "кондиціонер",
+   "ru": "кондиционер"
+  },
+  {
+   "w": "die Aussicht",
+   "uk": "вид (з вікна)",
+   "ru": "вид (из окна)"
+  },
+  {
+   "w": "die Anreise",
+   "uk": "приїзд, заїзд",
+   "ru": "приезд, заезд"
+  },
+  {
+   "w": "die Abreise",
+   "uk": "від'їзд, виїзд",
+   "ru": "отъезд, выезд"
+  },
+  {
+   "w": "die Minibar",
+   "uk": "мінібар",
+   "ru": "мини-бар"
+  },
+  {
+   "w": "die Bewertung",
+   "uk": "відгук, оцінка",
+   "ru": "отзыв, оценка"
+  },
+  {
+   "w": "stornieren",
+   "uk": "скасувати (бронювання)",
+   "ru": "отменить (бронь)"
+  },
+  {
+   "w": "verlängern",
+   "uk": "продовжити",
+   "ru": "продлить"
+  },
+  {
+   "w": "sich wecken lassen",
+   "uk": "попросити розбудити",
+   "ru": "попросить разбудить"
+  },
+  {
+   "w": "der Zimmerservice",
+   "uk": "обслуговування номерів",
+   "ru": "обслуживание номеров"
+  },
+  {
+   "w": "der Zuschlag",
+   "uk": "доплата",
+   "ru": "доплата"
+  },
+  {
+   "w": "der Safe",
+   "uk": "сейф",
+   "ru": "сейф"
+  },
+  {
+   "w": "das Zustellbett",
+   "uk": "додаткове ліжко",
+   "ru": "дополнительная кровать"
+  },
+  {
+   "w": "der Check-out",
+   "uk": "виселення",
+   "ru": "выселение, выезд из номера"
+  },
+  {
+   "w": "die Kurtaxe",
+   "uk": "курортний збір",
+   "ru": "курортный сбор"
+  },
+  {
+   "w": "ausgebucht",
+   "uk": "усе заброньовано",
+   "ru": "всё забронировано, мест нет"
+  },
+  {
+   "w": "hellhörig",
+   "uk": "з поганою звукоізоляцією",
+   "ru": "с плохой звукоизоляцией"
+  },
+  {
+   "w": "umbuchen",
+   "uk": "змінити бронювання",
+   "ru": "изменить бронь"
+  },
+  {
+   "w": "die Schlüsselkarte",
+   "uk": "ключ-картка",
+   "ru": "ключ-карта"
+  },
+  {
+   "w": "das Handtuch",
+   "uk": "рушник",
+   "ru": "полотенце"
+  }
+ ]
+}
