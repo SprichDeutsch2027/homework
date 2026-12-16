@@ -361,7 +361,7 @@
       lpart: ["Работай на странице урока — все разделы сайта на панели с разделами, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=51"].forEach((h, i) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; hold("css" + i);
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=52"].forEach((h, i) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; hold("css" + i);
     l.onload = () => { fitBar(); crBar(); rel("css" + i) }; l.onerror = () => rel("css" + i); document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -2562,23 +2562,6 @@
   /* 14.12: в видеоуроке окна видео — внутри круга, вверху (meet.js читает window.sdRing); карточки — только ниже окон (второй по величине вариант окон) */
   const ruVidTop = () => { if (!IN_MEET || typeof window.sdRingInC !== "string" || !window.sdRingInC) return 0; const C = window.sdRingInC.split(",").map(x => +x.split(":")[0]).filter(x => x > 0); return C.length ? C[Math.min(1, C.length - 1)] + 8 : 0 };
   if (IN_MEET) document.addEventListener("mt:top", () => { if (RU.el) { RU.key = ""; ruDraw(0) } });
-  /* 16.12: оглавление значками. Места значков: ряды по хорде круга (до 6 в ряд, до 4 рядов), под рядами — подпись выбранного (capTop);
-     мало значков — поровну в нужное число рядов, блок с подписью по центру круга */
-  function ruSlotsIc(g, m) {
-    const s = Math.max(.86, Math.min(1.22, g.R / 360)), D = Math.round(82 * s), GX = Math.round(30 * s), GY = Math.round(26 * s), CAP = Math.round(70 * s), A = g.Rx - 34, B = g.R - 34, vT = ruVidTop();
-    const mk = k => { const tot = k * (D + GY) - GY + CAP, y0 = Math.max(vT, g.cy - tot / 2), rows = [];
-      for (let i = 0; i < k; i++) { const top = y0 + i * (D + GY), far = Math.max(Math.abs(top - g.cy), Math.abs(top + D - g.cy)), ch = far >= B ? 0 : 2 * A * Math.sqrt(1 - (far / B) ** 2);
-        rows.push({ top, n: Math.min(6, Math.max(0, Math.floor((ch + GX) / (D + GX)))) }) }
-      const capTop = y0 + k * (D + GY) - GY + Math.round(16 * s), far = Math.abs(capTop + 24 * s - g.cy), cw = far >= B ? 260 : 2 * A * Math.sqrt(1 - (far / B) ** 2);
-      return { rows, capTop, capW: Math.round(Math.max(240, Math.min(560, cw * .86))) } };
-    const nR = Math.max(1, Math.min(4, Math.floor((2 * B - 2 * Math.max(0, vT - (g.cy - B)) - CAP + GY) / (D + GY)))), full = mk(nR), per = Math.max(1, full.rows.reduce((a, r) => a + r.n, 0));
-    if (m == null || m >= per) return Object.assign(full, { rows: full.rows.filter(r => r.n), D, GX, per, s });
-    for (let k = 1; k <= nR; k++) { const L = mk(k); if (L.rows.reduce((a, r) => a + r.n, 0) < m) continue;
-      let left = m; L.rows.forEach((r, i) => { const v = Math.min(r.n, Math.ceil(left / (k - i))); r.n = v; left -= v });
-      if (left > 0) L.rows.forEach(r => { const room = Math.min(6, Math.floor((2 * A + GX) / (D + GX))) - r.n; const v = Math.max(0, Math.min(room, left)); r.n += v; left -= v });
-      return Object.assign(L, { rows: L.rows.filter(r => r.n), D, GX, per, s }) }
-    return Object.assign(full, { rows: full.rows.filter(r => r.n), D, GX, per, s });
-  }
   /* значок пункта: свой (it.glyph) → домашка — домик → номер части / урока / темы / работы → эмодзи в начале названия → номер по порядку.
      Метка в углу: экзамен (DTZ, MSA…) или уровень; 📌 — «мой урок» */
   function ruGlyph(it, i) {
@@ -2623,17 +2606,38 @@
     lab.innerHTML = `<path id="arr-lp" d="M${x0} ${y0}A${ax.toFixed(1)} ${ay.toFixed(1)} 0 0 1 ${x1} ${y1}" fill="none"/><text class="sd-gm-rtx"><textPath href="#arr-lp" startOffset="50%" text-anchor="middle">${escH(ttl.length > 44 ? ttl.slice(0, 43) + "…" : ttl)}</textPath></text>`;
     lab.style.visibility = RU.find ? "hidden" : "";
     /* карточки */
-    const IC = !sp.cards, chT = Math.min(1, sp.ch || 1) * .74, items = sp.items || [], S0 = IC ? ruSlotsIc(g, null) : ruSlots(g, null, chT, sp.cw), per = Math.max(1, S0.per); let np = sp.lens ? lensPages(sp.lens, g) : Math.max(1, Math.ceil(items.length / per)); RU.pg = Math.max(0, Math.min(np - 1, RU.pg || 0)); RU.np = np;
-    const show = items.slice(RU.pg * per, RU.pg * per + per), S = IC ? ruSlotsIc(g, show.length) : ruSlots(g, show.length, chT, sp.cw), box = el.querySelector(".arr-in");
+    /* 16.12: оглавление — значками на ободке, на ближней к центру дорожке (там же, где ← ℹ️ 🔍), внизу по дуге; в круге значков нет — только подпись выбранного (ruCap).
+       Место на дуге — между кнопками сторон (с запасом под подробности выбранного слева, ruCl); не влезли — страницами: ‹ значки › 1/N */
+    const IC = !sp.cards && !sp.lens, chT = Math.min(1, sp.ch || 1) * .74, items = sp.items || [], box = el.querySelector(".arr-in");
+    const B = (sp.rim || []).slice();
+    if (sp.back) B.push({ deg: -44, ico: "←", t: k.back, fn: sp.back });
+    if (sp.info) B.push({ deg: 44, ico: "ℹ️", t: k.info, info: 1 });
+    if (sp.search) B.push({ deg: 54, ico: "🔍", t: k.search, on: !!sp.search.q, find: 1 });
+    let per, np, S, show, h = "", j = 0, TL = null;
+    if (IC) {
+      const rm = g.R + g.band / 2, D2R = 57.2958, st = 48 / rm * D2R, cs = 56 / rm * D2R;
+      const hd = b => { const x = ruIco(b); return ((x.lab || x.wide ? Math.max(36, [...String(x.ico)].length * 7 + 24) : 40) / 2 + 3) / rm * D2R };
+      let aR = 96, aL = 104; B.forEach(b => { if (Math.abs(b.deg) >= 175) return; const e = Math.abs(b.deg) + hd(b); if (b.deg > 0) aR = Math.max(aR, e); else aL = Math.max(aL, e) });
+      const ncl = Math.min(2, Math.max(0, ...items.slice(0, 80).map(it => (it.sub || it.chip ? 1 : 0) + (it.links || []).length)));      // запас слева под 2 значка подробностей; больше — уходят направо (ruRimPaint)
+      const uR = 180 - aR - 1.5, uL = 180 - aL - 1.5 - ncl * cs, nS = Math.max(4, Math.floor((uR + uL) / st));
+      per = items.length <= nS ? nS : Math.max(1, nS - 3); np = Math.max(1, Math.ceil(items.length / per));
+      RU.pg = Math.max(0, Math.min(np - 1, RU.pg || 0)); RU.np = np; show = items.slice(RU.pg * per, RU.pg * per + per);
+      const m = show.length + (np > 1 ? 3 : 0), W = m * st, c0 = Math.max(-uR + W / 2, Math.min(uL - W / 2, 0)), U = q => { let d = 180 + c0 + W / 2 - st * (q + .5); if (d > 180) d -= 360; return d };
+      TL = { U, off: np > 1 ? 1 : 0, st };
+    } else {
+      const S0 = ruSlots(g, null, chT, sp.cw); per = Math.max(1, S0.per); np = sp.lens ? lensPages(sp.lens, g) : Math.max(1, Math.ceil(items.length / per)); RU.pg = Math.max(0, Math.min(np - 1, RU.pg || 0)); RU.np = np;
+      show = items.slice(RU.pg * per, RU.pg * per + per); S = ruSlots(g, show.length, chT, sp.cw);
+    }
     if (!(RU.sel >= RU.pg * per && RU.sel < RU.pg * per + show.length) || RU.selKey !== RU.pgKey + "|" + items.length) { RU.sel = show.length ? RU.pg * per : -1; RU.selKey = RU.pgKey + "|" + items.length }
-    let h = "", j = 0;
-    /* 16.12: оглавление — значками: в круге номер (части, урока, темы) или условный значок; название выбранного — подписью под значками (ruCap) */
-    if (IC) S.rows.forEach(r => { const n = Math.min(r.n, show.length - j); if (n <= 0) return; const w = n * S.D + (n - 1) * S.GX, xa = g.cx - w / 2;
-      for (let q = 0; q < n; q++, j++) { const it = show[j], i = RU.pg * per + j, gl = ruGlyph(it, i), tip = [it.ttl, it.sub].filter(Boolean).join(" · ");
-        h += `<button type="button" class="arr-card arr-ic${it.cls ? " " + it.cls : ""}${gl.hw ? " arr-hw" : ""}${i === RU.sel ? " sel" : ""}" role="listitem" data-i="${i}" title="${escA(tip)}" aria-label="${escA(tip)}" style="left:${Math.round(xa + q * (S.D + S.GX))}px;top:${Math.round(r.top)}px;width:${S.D}px;height:${S.D}px;--arz:${S.s.toFixed(3)};--ard:${(j * .035).toFixed(3)}s">` +
+    if (IC) { const D = 42;
+      show.forEach((it, q) => { const i = RU.pg * per + q, gl = ruGlyph(it, i), tip = [it.ttl, it.sub].filter(Boolean).join(" · "), deg = TL.U(q + TL.off), [x, y] = ruOn(g, deg);
+        B.push({ deg, pg: 1, ghost: 1 });
+        h += `<button type="button" class="arr-card arr-ic${it.cls ? " " + it.cls : ""}${gl.hw ? " arr-hw" : ""}${i === RU.sel ? " sel" : ""}" role="listitem" data-i="${i}" title="${escA(tip)}" aria-label="${escA(tip)}" style="left:${Math.round(x - D / 2)}px;top:${Math.round(y - D / 2)}px;width:${D}px;height:${D}px;--ard:${(q * .03).toFixed(3)}s">` +
           `<i class="arr-g${gl.emo ? " emo" : gl.svg ? " svg" : ""}${gl.t && [...gl.t].length > 2 ? " l3" : ""}" aria-hidden="true">${gl.svg ? `<svg viewBox="0 0 24 24">${RIM_SVG[gl.svg] || RIM_SVG.dot}</svg>` : escH(gl.t)}</i>` +
-          (gl.bd ? `<em class="arr-bd" aria-hidden="true">${escH(gl.bd)}</em>` : "") + (gl.pin ? `<em class="arr-pin" aria-hidden="true">📌</em>` : "") + `</button>` } });
-    if (IC && show.length) h += `<div class="arr-cap" style="left:${Math.round(g.cx - S.capW / 2)}px;top:${Math.round(S.capTop)}px;width:${S.capW}px;--arz:${S.s.toFixed(3)}" aria-live="polite"></div>`;
+          (gl.bd ? `<em class="arr-bd" aria-hidden="true">${escH(gl.bd)}</em>` : "") + (gl.pin ? `<em class="arr-pin" aria-hidden="true">📌</em>` : "") + `</button>` });
+      if (show.length) { const s = Math.max(.86, Math.min(1.22, g.R / 360)), cw = Math.round(Math.min(560, g.Rx * 1.3)); h += `<div class="arr-cap" style="left:${Math.round(g.cx - cw / 2)}px;top:${Math.round(g.cy - 34 * s)}px;width:${cw}px;--arz:${s.toFixed(3)}" aria-live="polite"></div>` }
+      if (np > 1) B.push({ deg: TL.U(0), ico: "‹", t: k.prev, pg: -1, dis: RU.pg === 0 }, { deg: TL.U(show.length + 1), ico: "›", t: k.next, pg: 1, dis: RU.pg >= np - 1 }, { deg: TL.U(show.length + 2), ico: `${RU.pg + 1}/${np}`, lab: 1, pg: 2 });
+    }
     if (!IC) S.rows.forEach(r => { const n = Math.min(r.n, show.length - j); if (n <= 0) return; const w = n * S.CW + (n - 1) * S.GX, xa = g.cx - w / 2;
       /* 14.12 (вечер): внутри круга — только название карточки; подзаголовок, дата, уровень, части урока, домашка, 🔗 — иконками на ободке (ruCl) для выбранной карточки */
       for (let q = 0; q < n; q++, j++) { const it = show[j], i = RU.pg * per + j;
@@ -2644,11 +2648,7 @@
     box.className = "arr-in" + (dir ? " arr-go" + (dir > 0 ? "n" : "p") : ""); box.innerHTML = h; RU.items = items; ruCap();
     /* ободок */
     RU.g = g; RU.sp = sp;
-    const B = (sp.rim || []).slice();
-    if (sp.back) B.push({ deg: -44, ico: "←", t: k.back, fn: sp.back });
-    if (sp.info) B.push({ deg: 44, ico: "ℹ️", t: k.info, info: 1 });
-    if (sp.search) B.push({ deg: 54, ico: "🔍", t: k.search, on: !!sp.search.q, find: 1 });
-    if (np > 1) B.push({ deg: -158, ico: "‹", t: k.prev, pg: -1, dis: RU.pg === 0 }, { deg: 180, ico: `${RU.pg + 1} / ${np}`, lab: 1 }, { deg: 158, ico: "›", t: k.next, pg: 1, dis: RU.pg >= np - 1 });
+    if (!IC && np > 1) B.push({ deg: -158, ico: "‹", t: k.prev, pg: -1, dis: RU.pg === 0 }, { deg: 180, ico: `${RU.pg + 1} / ${np}`, lab: 1 }, { deg: 158, ico: "›", t: k.next, pg: 1, dis: RU.pg >= np - 1 });
     RU.base = B; ruRimPaint();
     if (RU.find && sp.search) { const f = el.querySelector(".arr-find"); if (f && document.activeElement !== f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length) }
       f.oninput = () => { sp.search.set(f.value); RU.pg = 0; clearTimeout(RU.ft); RU.ft = setTimeout(() => ruDraw(0), 160) } }
@@ -2727,7 +2727,7 @@
     const fe = el.querySelector(".arr-find"), fq = fe && document.activeElement === fe;
     const cl = B.filter(b => b.cl), clArc = cl.length ? (() => { const a0 = Math.max(...cl.map(b => b.deg)) + 3.2, a1 = Math.min(...cl.map(b => b.deg)) - 3.2, rr = g.R + g.band * .5, P = a => [g.cx + Math.sin(a / 57.2958) * (g.Rx + g.band * .5), g.cy - Math.cos(a / 57.2958) * rr];
       const [x0, y0] = P(a0), [x1, y1] = P(a1); return `<svg class="arr-clarc${flash ? " go" : ""}" width="${g.W}" height="${g.H}" aria-hidden="true"><path d="M${x0.toFixed(1)} ${y0.toFixed(1)}A${(g.Rx + g.band * .5).toFixed(1)} ${rr.toFixed(1)} 0 0 0 ${x1.toFixed(1)} ${y1.toFixed(1)}"/></svg>` })() : "";
-    el.querySelector(".arr-rim").innerHTML = clArc + B.map((b, i) => { const [x, y] = ruOn(g, b.deg), st = `left:${x.toFixed(0)}px;top:${y.toFixed(0)}px`, inner = b.svg ? rimSvgH(b.svg) : escH(b.ico);
+    el.querySelector(".arr-rim").innerHTML = clArc + B.map((b, i) => { if (b.ghost) return ""; const [x, y] = ruOn(g, b.deg), st = `left:${x.toFixed(0)}px;top:${y.toFixed(0)}px`, inner = b.svg ? rimSvgH(b.svg) : escH(b.ico);
       if (b.lab) return `<span class="arr-rb arr-pgl${b.step !== undefined ? " arr-st " + b.step : ""}${b.t ? " arr-tip" : ""}"${b.t ? ` title="${escA(b.t)}"` : ""} style="${st}">${inner}</span>`;
       const cls = `arr-rb${b.wide ? " wide" : ""}${b.on ? " on" : ""}${b.main ? " main" : ""}${b.svg ? " ico" : ""}${b.cl ? " arr-cl" + (flash ? " go" : "") : ""}${b.ok ? " ok" : ""}${b.nx ? " nx" : ""}${b.hwk ? " hwk" : ""}`;
       if (b.href) return `<a class="${cls}" href="${escA(b.href)}" data-b="${i}" title="${escA(b.t || "")}" aria-label="${escA(b.t || b.ico || "")}" style="${st};--cld:${(cl.indexOf(b) * .05).toFixed(2)}s">${inner}</a>`;
