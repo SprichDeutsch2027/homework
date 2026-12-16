@@ -24,13 +24,15 @@
       again: "Пройти заново", lessonPage: "Страница урока", flipAll: "Перевернуть все", flipHint: "Нажми на карточку — увидишь перевод и пример.",
       swipe: "Тяни карточку вправо или влево — или нажми кнопку.", deckAgain: "🃏 Карточками ещё раз", rec: "Запиши себя", recStop: "Стоп", noMic: "Нет доступа к микрофону — разреши его в браузере.",
       take: "Запись", goal: "цель: 40–60 секунд", said: "сказано", side: "твоя сторона", pro: "ЗА", con: "ПРОТИВ", say: "Послушать", memo: "📌 Правило урока", close: "Закрыть",
-      agree: ["совсем нет", "полностью"], cur: "сейчас здесь", tap: "Выбери упражнение", go: "Перейти" },
+      agree: ["совсем нет", "полностью"], cur: "сейчас здесь", tap: "Выбери упражнение", go: "Перейти",
+      hwSend: "📤 Отправить преподавателю", hwBusy: "Отправляю…", hwOk: "✓ Отправлено", hwRetry: "📤 Попробовать ещё раз", hwToSend: "Открыть раздел «Отправить»", hwRemind: "Домашка ещё не у преподавателя — нажми кнопку ниже." },
     uk: { more: "Далі", part: "Частина", menu: "Вправи частини", done: "Готово", did: "Зроблено — далі", skip: "Пропустити", back: "Назад", sheet: "📄 Аркуш", game: "🎮 Режим гри",
       of: (d, n) => `${d} з ${n}`, left: n => `ще ${n}`, fin: "Частину пройдено!", finSome: (d, n) => `Зроблено ${d} з ${n} вправ`, toSkipped: n => `Повернутися до пропущених (${n})`,
       again: "Пройти знову", lessonPage: "Сторінка уроку", flipAll: "Перевернути всі", flipHint: "Натисни на картку — побачиш переклад і приклад.",
       swipe: "Тягни картку вправо чи вліво — або натисни кнопку.", deckAgain: "🃏 Картками ще раз", rec: "Запиши себе", recStop: "Стоп", noMic: "Немає доступу до мікрофона — дозволь його в браузері.",
       take: "Запис", goal: "мета: 40–60 секунд", said: "сказано", side: "твій бік", pro: "ЗА", con: "ПРОТИ", say: "Послухати", memo: "📌 Правило уроку", close: "Закрити",
-      agree: ["зовсім ні", "повністю"], cur: "зараз тут", tap: "Обери вправу", go: "Перейти" } };
+      agree: ["зовсім ні", "повністю"], cur: "зараз тут", tap: "Обери вправу", go: "Перейти",
+      hwSend: "📤 Надіслати викладачу", hwBusy: "Надсилаю…", hwOk: "✓ Надіслано", hwRetry: "📤 Спробувати ще раз", hwToSend: "Відкрити розділ «Надіслати»", hwRemind: "Домашка ще не у викладача — натисни кнопку нижче." } };
   const T = TT[lang()];
   const txt = e => (e ? e.textContent || "" : "").replace(/\s+/g, " ").trim();
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -1430,11 +1432,16 @@
   let endBox = null;
   function endScreen() {
     if (endBox) return; const d = Object.keys(S.done).filter(k => S.done[k] && +k < N).length, all = d >= N, miss = G.filter(g => !S.done[g.i]);
+    /* 16.12 (просьба преподавателя): на странице домашки окно «Часть пройдена» само ничего не отправляло — ученики думали, что сдали.
+       Теперь в окне есть «📤 Отправить преподавателю»: нажимает ту же кнопку #send страницы (подпись ником, проверка sid) и показывает её ответ здесь. */
+    const hw = document.getElementById("send"), hwMsg = document.getElementById("msg");
+    const hwDone = !!(hw && hw.disabled && hwMsg && /✓/.test(hwMsg.textContent));
     const b = document.createElement("div"); b.className = "sd-gm-end";
     b.innerHTML = `<div class="sd-gm-eb"></div><div class="sd-gm-ec" role="dialog"><div class="sd-gm-ee">${all ? "🎉" : "🧭"}</div>
-      <h3>${esc(all ? T.fin : T.finSome(d, N))}</h3><p>${esc(partName)}</p><div class="sd-gm-ebt">
-      ${!all ? `<button type="button" class="sd-gm-e1 main">${esc(T.toSkipped(miss.length))}</button>` : ""}
-      ${navNext ? `<a class="sd-gm-e2${all ? " main" : ""}" href="${esc(navNext.getAttribute("href"))}">${esc(txt(navNext))}</a>` : ""}
+      <h3>${esc(all ? T.fin : T.finSome(d, N))}</h3><p>${esc(partName)}</p>${hw ? `<p class="sd-gm-ehw">${esc(hwDone ? T.hwOk : T.hwRemind)}</p>` : ""}<div class="sd-gm-ebt">
+      ${hw ? `<button type="button" class="sd-gm-e6 main"${hwDone ? " disabled" : ""}>${esc(hwDone ? T.hwOk : T.hwSend)}</button>` : ""}
+      ${!all ? `<button type="button" class="sd-gm-e1${hw ? "" : " main"}">${esc(T.toSkipped(miss.length))}</button>` : ""}
+      ${navNext ? `<a class="sd-gm-e2${all && !hw ? " main" : ""}" href="${esc(navNext.getAttribute("href"))}">${esc(txt(navNext))}</a>` : ""}
       ${navHome ? `<a class="sd-gm-e3" href="${esc(navHome.getAttribute("href"))}">${esc(T.lessonPage)}</a>` : ""}
       <button type="button" class="sd-gm-e4">🧭 ${esc(T.menu)}</button>${all ? `<button type="button" class="sd-gm-e5">↺ ${esc(T.again)}</button>` : ""}</div></div>`;
     document.body.appendChild(b); endBox = b; requestAnimationFrame(() => b.classList.add("in")); if (all) rain();
@@ -1442,6 +1449,27 @@
     const e1 = b.querySelector(".sd-gm-e1"); if (e1) e1.onclick = () => { endClose(); go(miss[0].i) };
     b.querySelector(".sd-gm-e4").onclick = () => { endClose(); setTimeout(menuOpen, 120) };
     const e5 = b.querySelector(".sd-gm-e5"); if (e5) e5.onclick = () => { S.done = {}; save(); gmPush(); endClose(); render(0); window.scrollTo(0, 0) };
+    const e6 = b.querySelector(".sd-gm-e6"); if (e6 && !hwDone) e6.onclick = () => hwGo(b, e6);
+  }
+  function hwGo(b, btn) {
+    const hw = document.getElementById("send"), msg = document.getElementById("msg"), fb = document.getElementById("fallback"), err = document.getElementById("err");
+    const note = b.querySelector(".sd-gm-ehw"); if (!hw) return;
+    const toSend = () => { endClose(); const g = G.find(x => x.el.contains(hw)); if (g && g.i !== cur) go(g.i); setTimeout(() => { try { hw.scrollIntoView({ block: "center" }) } catch (e) { } }, 300) };
+    btn.disabled = true; btn.textContent = T.hwBusy; if (note) note.textContent = T.hwBusy;
+    if (!hw.disabled) hw.click();
+    const t0 = Date.now();
+    (function look() {
+      if (!document.body.contains(b)) return;                        // окно закрыли — отправка идёт дальше сама
+      const m = (msg && msg.textContent || "").trim(), bad = fb && !fb.hidden;
+      if (hw.disabled && /✓/.test(m)) { btn.textContent = T.hwOk; if (note) note.textContent = m; return }
+      if (bad || (!hw.disabled && Date.now() - t0 > 600)) {           // ошибка, или страница не начала отправку (нет имени и т. п.)
+        if (bad) { if (note) note.textContent = [fb.querySelector(".hint") ? fb.querySelector(".hint").textContent : "", err ? err.textContent : ""].filter(Boolean).join(" ");
+          btn.textContent = T.hwToSend; btn.disabled = false; btn.onclick = toSend; return }
+        if (m) { if (note) note.textContent = m; btn.textContent = T.hwToSend; btn.disabled = false; btn.onclick = toSend; return }
+      }
+      if (Date.now() - t0 > 45000) { btn.textContent = T.hwToSend; btn.disabled = false; btn.onclick = toSend; return }
+      setTimeout(look, 300);
+    })();
   }
   function endClose() { if (!endBox) return; const b = endBox; endBox = null; b.classList.remove("in"); setTimeout(() => b.remove(), RM ? 0 : 220) }
 
@@ -3226,6 +3254,8 @@ html.gm .page>.rule.gm-card{background:#fff;border:2px solid #F2CF8E;border-radi
 .sd-gm-ebt{display:flex;flex-direction:column;gap:8px}
 .sd-gm-ebt a,.sd-gm-ebt button{font-weight:600;font-size:15.5px;line-height:1.2;font-family:inherit;padding:12px 16px;border-radius:22px;border:2px solid #F2CF8E;background:#fff;color:#7A5200;text-decoration:none;cursor:pointer}
 .sd-gm-ebt .main{background:#3FA35B;border-color:#3FA35B;color:#fff}
+.sd-gm-ebt button:disabled{opacity:.85;cursor:default}
+.sd-gm-ehw{margin:-2px 0 12px;font-size:14px;line-height:1.35;color:#9A5B00;font-weight:600}
 /* памятка: строки и блоки собираются */
 html.gm .rule.gm-show table.rt tr{animation:gm-row .45s both;animation-delay:calc(var(--i,0) * 70ms + .15s)}
 html.gm .rule.gm-show .rs>*{animation:gm-blk .5s cubic-bezier(.2,.9,.25,1.3) both;animation-delay:calc(var(--i,0) * 120ms + .5s)}
