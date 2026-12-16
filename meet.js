@@ -17,6 +17,15 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const $ = (s, r) => (r || document).querySelector(s);
   const lang = () => LS("wr_ui_l") === "ru" ? "ru" : "uk";
+  /* Журнал связи (16.12): последние события соединения — открылся/закрылся сервер знакомства, ошибки, переподключения, звонок, статус.
+     В окошке качества (SD/HD) — номер версии и «Скопировать журнал»: если что-то не так, преподаватель присылает его — видно, что было. */
+  const MVER = ((document.currentScript && /[?&]v=(\d+)/.exec(document.currentScript.src || "")) || [])[1] || "?";
+  window.sdMeetLog = () => MLOG.join("\n");                         // журнал связи — и из консоли браузера
+  const MLOG = (() => { try { const a = JSON.parse(sessionStorage.getItem("sd_meet_log") || "[]"); return Array.isArray(a) ? a.slice(-300) : [] } catch (e) { return [] } })();
+  let mlogT = 0;
+  function mlog(s) { const d = new Date(); MLOG.push(`${d.toTimeString().slice(0, 8)} ${s}`); if (MLOG.length > 400) MLOG.splice(0, MLOG.length - 400);
+    clearTimeout(mlogT); mlogT = setTimeout(() => { try { sessionStorage.setItem("sd_meet_log", JSON.stringify(MLOG.slice(-300))) } catch (e) { } }, 500) }
+  mlog(`— страница, v${MVER}, ${navigator.userAgent.replace(/^Mozilla\/5\.0 /, "").slice(0, 90)}`);
   const BASE = location.pathname.replace(/[^/]*$/, "");                          // /homework/
   const EP = "https://script.google.com/macros/s/AKfycbyZrV1bz35yxbLZMEaNNCXC7BvaMmYV6dFYiTEX8qKbhrqB3rgSpaUmAg2FnjohKwxO/exec";
   const PFX = "sprichdeutsch-meet-";
@@ -52,7 +61,7 @@
       mic: "Мікрофон", cam: "Камера", flip: "Інша камера", size: "Розмір вікна", mini: "Згорнути", q: "Якість зображення", qEco: "Економ", qStd: "Звичайна", qHd: "HD", qHow: "Одна на двох: змінюється і у вас, і у співрозмовника. Якщо інтернет не встигає, якість знижується сама (↓) і повертається, коли зв'язок покращиться; звук завжди важливіший за відео.", qSend: "Відправляю", qAuto: "авто ↓{n}", qPause: "відео на паузі", pronT: "Звук", pron: "🗣 Режим вимови: без шумозаглушення — чути ü, ö, ch, s/z як є", pronHow: "Вмикається у вас і в учня. Краще в тихій кімнаті: фоновий шум теж буде чути.", pronOn: "Викладач увімкнув режим вимови", pronOff: "Режим вимови вимкнено",
       dev: "Камера, мікрофон, вигляд", spk: "Динамік", lvl: "Скажіть щось — смужка має рухатися.", micMuted: "Мікрофон вимкнено кнопкою внизу.", testSnd: "🔊 Перевірити звук",
       view: "Вигляд", split: "Два вікна поруч: викладач ліворуч, учень праворуч", short: "Низьке вікно", mnN: "📌 Помітки й дошка з уроку: {n}", mnAccHow: "Збережіть їх у свій профіль — вони будуть на цьому уроці й у «Нотатках» на будь-якому пристрої.", mnFileHow: "Збережіть їх на комп'ютер, щоб не загубити: зараз вони є тільки в цьому браузері.", mnAcc: "💾 Зберегти в профіль", mnFile: "⬇ Зберегти на комп'ютер", mnOr: "Є акаунт на сайті?", mnLogin: "Увійти", mnOkAcc: "✓ Збережено в профілі: відкриєш урок — усе на своїх місцях; і в «Нотатках»", mnOkFile: "✓ Файл збережено", mnErr: "Не вдалося зберегти — спробуйте ще раз", mnAsk: "Зберегти помітки з уроку, перш ніж закрити?", mnSaveClose: "Зберегти й закрити", mnNoClose: "Закрити без збереження", mnPill: "📌 Зберегти помітки з уроку", mnWait: "Зберігаю…", side: "Обабіч вправи: викладач ліворуч, учень праворуч — текст не закривають", sideNo: "Замало місця, щоб вікна стали обабіч тексту, — вигляд звичайний", fold: "Згорнути кнопки", unfold: "Розгорнути кнопки", pgFold: "Згорнути", pgOpen: "Розгорнути", devN: "Пристрій {n}", noDev: "Не знайдено",
-      qGet: "Отримую", qFps: "к/с", qKb: "кбіт/с", qRtt: "затримка", qMs: "мс", qDirect: "напряму", qRelay: "через сервер-посередник", qWeak: "Зв'язок слабкий — спробуйте «Економ».", qWait: "Ще немає з'єднання.", qSet: "Якість: {q}", end: "Завершити урок",
+      qGet: "Отримую", qFps: "к/с", qKb: "кбіт/с", qRtt: "затримка", qMs: "мс", qDirect: "напряму", qRelay: "через сервер-посередник", qWeak: "Зв'язок слабкий — спробуйте «Економ».", qWait: "Ще немає з'єднання.", logCopy: "Скопіювати журнал зв'язку", logCopied: "Журнал скопійовано — вставте його в чат", upd: "Є нова версія відеоуроку — оновіть сторінку, коли буде зручно", updBtn: "Оновити", qSet: "Якість: {q}", end: "Завершити урок",
       send: "📍 Показати учню, де я", follow: "👁 Перейти до учня", stOn: "Учень зараз:", sent: "Учень бачить те саме місце",
       opened: "Викладач показав тобі місце на сторінці", lead: "Вести учня за собою (він бачить те саме місце)",
       hlDel: "✕ Стерти", hlAll: "Стерти все на сторінці", sendLink: "🔗 Посилання для учня",
@@ -88,7 +97,7 @@
       mic: "Микрофон", cam: "Камера", flip: "Другая камера", size: "Размер окна", mini: "Свернуть", q: "Качество изображения", qEco: "Эконом", qStd: "Обычное", qHd: "HD", qHow: "Одно на двоих: меняется и у вас, и у собеседника. Если интернет не успевает, качество снижается само (↓) и возвращается, когда связь улучшится; звук всегда важнее видео.", qSend: "Отправляю", qAuto: "авто ↓{n}", qPause: "видео на паузе", pronT: "Звук", pron: "🗣 Режим произношения: без шумоподавления — слышно ü, ö, ch, s/z как есть", pronHow: "Включается у вас и у ученика. Лучше в тихой комнате: фоновый шум тоже будет слышен.", pronOn: "Преподаватель включил режим произношения", pronOff: "Режим произношения выключен",
       dev: "Камера, микрофон, вид", spk: "Динамик", lvl: "Скажите что-нибудь — полоска должна двигаться.", micMuted: "Микрофон выключен кнопкой внизу.", testSnd: "🔊 Проверить звук",
       view: "Вид", split: "Два окна рядом: преподаватель слева, ученик справа", short: "Низкое окно", mnN: "📌 Пометки и доска с урока: {n}", mnAccHow: "Сохраните их в свой профиль — они будут на этом уроке и в «Заметках» на любом устройстве.", mnFileHow: "Сохраните их на компьютер, чтобы не потерять: сейчас они есть только в этом браузере.", mnAcc: "💾 Сохранить в профиль", mnFile: "⬇ Сохранить на компьютер", mnOr: "Есть аккаунт на сайте?", mnLogin: "Войти", mnOkAcc: "✓ Сохранено в профиле: откроешь урок — всё на своих местах; и в «Заметках»", mnOkFile: "✓ Файл сохранён", mnErr: "Не удалось сохранить — попробуйте ещё раз", mnAsk: "Сохранить пометки с урока, прежде чем закрыть?", mnSaveClose: "Сохранить и закрыть", mnNoClose: "Закрыть без сохранения", mnPill: "📌 Сохранить пометки с урока", mnWait: "Сохраняю…", side: "По бокам упражнения: преподаватель слева, ученик справа — текст не закрывают", sideNo: "Мало места, чтобы окна встали по бокам текста, — вид обычный", fold: "Свернуть кнопки", unfold: "Развернуть кнопки", pgFold: "Свернуть", pgOpen: "Развернуть", devN: "Устройство {n}", noDev: "Не найдено",
-      qGet: "Получаю", qFps: "к/с", qKb: "кбит/с", qRtt: "задержка", qMs: "мс", qDirect: "напрямую", qRelay: "через сервер-посредник", qWeak: "Связь слабая — попробуйте «Эконом».", qWait: "Ещё нет соединения.", qSet: "Качество: {q}", end: "Завершить урок",
+      qGet: "Получаю", qFps: "к/с", qKb: "кбит/с", qRtt: "задержка", qMs: "мс", qDirect: "напрямую", qRelay: "через сервер-посредник", qWeak: "Связь слабая — попробуйте «Эконом».", qWait: "Ещё нет соединения.", logCopy: "Скопировать журнал связи", logCopied: "Журнал скопирован — вставьте его в чат", upd: "Есть новая версия видеоурока — обновите страницу, когда будет удобно", updBtn: "Обновить", qSet: "Качество: {q}", end: "Завершить урок",
       send: "📍 Показать ученику, где я", follow: "👁 Перейти к ученику", stOn: "Ученик сейчас:", sent: "Ученик видит то же место",
       opened: "Преподаватель показал тебе место на странице", lead: "Вести ученика за собой (он видит то же место)",
       hlDel: "✕ Стереть", hlAll: "Стереть всё на странице", sendLink: "🔗 Ссылка для ученика",
@@ -694,9 +703,10 @@
     const p = S.peers[k] = new window.Peer(S.id, opts);
     if (!S.peer || S.peer.destroyed) S.peer = p;
     const mine = () => S.peers && S.peers[k] === p && !S.ended;
-    const drop = (ms) => { if (S.peers[k] === p) delete S.peers[k]; try { p.destroy() } catch (e) { } if (S.peer === p) S.peer = openPeers()[0] || Object.values(S.peers)[0] || null;
+    const drop = (ms) => { if (S.peers[k] === p) delete S.peers[k]; retire(p); if (S.peer === p) S.peer = openPeers()[0] || Object.values(S.peers)[0] || null;
       if (ms) setTimeout(() => { if (S.peers && !S.ended) mkPeer(k) }, ms) };
-    p.on("open", () => { if (!mine()) return; S.busyN = 0; if (k === "o") S.oFail = 0;
+    mlog(`${k}: новое подключение (${k === "o" ? (opts.host || "") : "0.peerjs.com"})`);
+    p.on("open", () => { if (!mine()) return; mlog(`${k}: открыт`); S.busyN = 0; if (k === "o") S.oFail = 0;
       if (S.role !== "s") { if (!S.live) status("waitT"); return }
       if (S.live) return;
       if (k === S.via) { clearTimeout(S.fbT); dial(); return }
@@ -708,9 +718,9 @@
         if (S.verified) return mateCall(c); if (S.matePend) try { S.matePend.close() } catch (e) { } S.matePend = c; return }
       c.close() });
     p.on("connection", d => { if (S.role !== "t") return; incoming("conn", d) });
-    p.on("disconnected", () => { if (mine() && !p.destroyed) setTimeout(() => { try { if (mine() && p.disconnected && !p.destroyed) p.reconnect() } catch (e) { } }, 2000) });
+    p.on("disconnected", () => { if (mine() && !p.destroyed) { mlog(`${k}: отключён`); setTimeout(() => { try { if (mine() && p.disconnected && !p.destroyed) { mlog(`${k}: переподключаю`); p.reconnect() } } catch (e) { } }, 2000) } });
     p.on("error", e => {
-      if (!mine()) return; const ty = e && e.type;
+      if (!mine()) return; const ty = e && e.type; mlog(`${k}: ошибка ${ty || "?"}${e && e.message ? " — " + String(e.message).slice(0, 60) : ""}`);
       if (ty === "peer-unavailable") {                               // через этот сервер преподавателя нет — в следующий раз через другой
         if (S.role !== "s") return;
         if (!S.live) status("waitS");
@@ -721,8 +731,9 @@
         if (++S.busyN > 6) { stopPeer(); return card(`<h1><i>!</i>${esc(roomLabel(S.code))}</h1><p class="mt-lead">${esc(t("busy"))}</p><button class="mt-big" data-a="r">${esc(t("retry"))}</button>`).onclick = e2 => { if (e2.target.closest("[data-a]")) { ui.innerHTML = ""; dock(); setLocal(); S.busyN = 0; start() } } }
         drop(2500); return }
       if (/network|server-error|socket-error|socket-closed/.test(ty || "")) {
-        if (k === "o" && ++S.oFail > 3) { drop(0); S.kinds = S.kinds.filter(x => x !== "o"); S.via = "p"; mkPeer("p"); if (S.role === "s" && !S.live) dial(); return }   // свой сервер молчит — дальше только общий
-        drop(k === "o" ? 6000 : 4000);
+        if (k === "o" && ++S.oFail > 3) { drop(0); S.kinds = S.kinds.filter(x => x !== "o"); S.via = "p"; mkPeer("p"); srvRefresh(); if (S.role === "s" && !S.live) dial(); return }   // свой сервер молчит — дальше только общий (и спросить его новый адрес)
+        if (!(ty !== "server-error" && p._lastServerId && !p.destroyed)) drop(k === "o" ? 6000 : 4000);   // 16.12: соединение уже было — PeerJS сам отключился;
+                                                                     // переподключимся тем же номером и токеном («disconnected» выше): с новым токеном общий сервер говорит «номер занят», пока помнит старое
         if (S.via === k) { const o2 = openPeers()[0]; if (o2) S.via = S.kinds.find(x => S.peers[x] === o2) }
         if (!openPeers().length && !S.live) status("noSrv");
         if (S.role === "s" && !S.live && openPeers().length) { clearTimeout(S.dialT); S.dialT = setTimeout(dial, 500) }
@@ -769,7 +780,7 @@
   /* Новое соединение с сервером знакомства (тот же номер — сервер узнаёт по токену; звонки PeerJS это не трогает). Старое после смены сети
      «висит»: браузер узнаёт о его смерти не скоро, и звонок через него уходит в пустоту. Не чаще раза в 5 с. */
   function sigRefresh(force) {
-    if (!S.peers || S.ended || (!force && Date.now() - (S.sigAt || 0) < 5000)) return; S.sigAt = Date.now();
+    if (!S.peers || S.ended || (!force && Date.now() - (S.sigAt || 0) < 5000)) return; S.sigAt = Date.now(); mlog("знакомство: новое соединение (" + (force ? "сменилась сеть" : "тишина/обрыв") + ")");
     Object.values(S.peers).forEach(p => { try { if (p.destroyed) return; if (!p.disconnected) p.disconnect(); p.reconnect() } catch (e) { } });
   }
   /* Сторож соединения со знакомством (16.12; всем, раз в 0,4 с):
@@ -779,13 +790,14 @@
      • соединение не устанавливается (после обрыва TCP повторяет попытку через 1, 3, 7 с…) — новая попытка через 2,5 с, потом 3,25 и дальше каждые 4 с. */
   setInterval(() => {
     if (!S.peers || S.ended) return; const now = Date.now();
+    if (!openPeers().length) { if (!S.noPeerAt) S.noPeerAt = now; else if (now - S.noPeerAt > 10000) { S.noPeerAt = now; heal() } } else S.noPeerAt = 0;
     Object.entries(S.peers).forEach(([k, p]) => { try {
       if (p && p.open && !p.destroyed && !p.disconnected) { p._ws0 = p._ws1 = 0; p._wsN = 0; if (k === "o") probe(p, now); return }   // проверка — только свой сервер: общий 0.peerjs.com рвёт соединение на любое нестандартное сообщение
       if (!p || p.destroyed || p.disconnected) { if (p) { p._ws0 = p._ws1 = 0; p._prAt = p._prOk = 0 } return }
       p._prAt = p._prOk = 0;
       const w = p.socket && p.socket._socket, rs = w ? w.readyState : -1;
-      if (rs === 1) { p._ws0 = 0; if (!p._ws1) p._ws1 = now; else if (now - p._ws1 > 800 && p.id) { p._ws1 = 0; p._lastServerId = p.id; p._open = true; p.emit("open", p.id) } }
-      else { p._ws1 = 0; if (!p._ws0) p._ws0 = now; else if (now - p._ws0 > Math.min(4000, 2500 + 750 * (p._wsN || 0))) { p._ws0 = 0; p._wsN = (p._wsN || 0) + 1; p.disconnect(); p.reconnect() } }
+      if (rs === 1) { p._ws0 = 0; if (!p._ws1) p._ws1 = now; else if (now - p._ws1 > 800 && p.id) { p._ws1 = 0; mlog(`${k}: «OPEN» не пришёл — считаю открытым`); p._lastServerId = p.id; p._open = true; p.emit("open", p.id) } }
+      else { p._ws1 = 0; if (!p._ws0) p._ws0 = now; else if (now - p._ws0 > Math.min(4000, 2500 + 750 * (p._wsN || 0))) { p._ws0 = 0; p._wsN = (p._wsN || 0) + 1; mlog(`${k}: не соединяется — новая попытка`); p.disconnect(); p.reconnect() } }
     } catch (e) { } });
   }, 400);
   /* Слышит ли нас сервер знакомства (16.12): после смены сети сервер мог запомнить не то соединение — мы шлём, а нам ничего не приходит
@@ -795,10 +807,63 @@
      сразу закрывает соединение — проверено на живом сервере 16.12; на нём «глухоту» лечат повторный звонок и обновление при тишине. */
   function probe(p, now) {
     if (!p._prL && p.socket) { p._prL = true; p.socket.on("message", m => { if (m && m.type === "LEAVE" && m.src && m.src === p.id) { p._prAt = 0; p._prOk = Date.now() } }) }
-    if (p._prAt) { if (now - p._prAt > 1500) { p._prAt = p._prOk = 0; p.disconnect(); p.reconnect() } return }
+    if (p._prAt) { if (now - p._prAt > 1500) { p._prAt = p._prOk = 0; mlog("o: сервер не ответил на проверку — соединение заново"); p.disconnect(); p.reconnect() } return }
     if (now - (p._prOk || 0) > (p._prOk ? 3000 : 300)) { p._prAt = now; p.socket.send({ type: "LEAVE", dst: p.id }) }
   }
-  function stopPeer() { const a = S.peers; S.peers = null; S.peer = null; clearTimeout(S.fbT); if (a) Object.values(a).forEach(p => { try { p.destroy() } catch (e) { } }) }
+  /* Самовосстановление (16.12): 10 с нет ни одного сервера знакомства — то, что раньше лечилось только перезагрузкой страницы:
+     спросить свежий адрес своего сервера (туннель мог смениться), вернуть общий в список, переподключить всех тем же номером и токеном,
+     пропавших — создать заново. Повторяется каждые 10 с, пока не откроется хоть один. */
+  function heal() {
+    if (!S.peers || S.ended) return; mlog("нет связи со знакомством 10 с — восстанавливаю");
+    srvRefresh(true);
+    if (!S.kinds.includes("p")) S.kinds.push("p");
+    S.kinds.forEach(k => { const p = S.peers[k];
+      try { if (!p || p.destroyed) { delete S.peers[k]; mkPeer(k) } else if (!p.open) { if (!p.disconnected) p.disconnect(); p.reconnect() } } catch (e) { } });
+  }
+  /* Свежий адрес своего сервера (16.12): Sprich Signal меняет адрес туннеля при перезапуске (и сам, если проверка адреса не прошла),
+     а страница узнавала его только при входе в комнату. Теперь — каждые 5 минут, если свой сервер не открыт, и когда он перестал отвечать.
+     Преподаватель — act: host (только чтение), ученик — GET ?room=. Новый адрес — свой сервер снова первым. */
+  async function srvRefresh(force) {
+    if (!S.peers || S.ended || S.srvBusy || (!force && Date.now() - (S.srvAt || 0) < 20000)) return;
+    S.srvBusy = true; S.srvAt = Date.now();
+    try {
+      let srv = null;
+      if (S.role === "t") { const a = acc(); if (a) { const r = await api({ type: "meet", act: "host", tok: a.tok, code: S.code }); if (r && r.ok) srv = r.srv || "" } }
+      else { const g = await getJ("?room=" + encodeURIComponent(S.code)); if (g && g.room) srv = g.srv || "" }
+      if (srv === null || !S.peers || S.ended || LS("sd_meet_srv")) return;
+      const o = S.peers.o;
+      if (srv && (srv !== S.srv || !o || o.destroyed || !S.kinds.includes("o"))) {
+        if (srv !== S.srv) mlog("свой сервер: новый адрес " + srv.replace(/^https?:\/\//, ""));
+        S.srv = srv; if (o) { delete S.peers.o; retire(o) }
+        S.kinds = ["o"].concat(S.kinds.filter(x => x !== "o")); S.oFail = 0; mkPeer("o");
+      } else if (!srv && S.srv) mlog("свой сервер: выключен");
+    } catch (e) { } finally { S.srvBusy = false }
+  }
+  setInterval(() => { if (S.peers && !S.ended && !(S.peers.o && S.peers.o.open)) srvRefresh() }, 5 * 60e3);
+  /* Новая версия видеоурока (16.12): GitHub отдаёт meet.html с разрешением хранить его 10 минут, и, открыв комнату по ссылке, можно получить
+     старую версию. Раз в 3 минуты сверяем номер meet.js на сайте со своим; новее — плашка «обновите страницу» (сама страница не перезагружается). */
+  async function updCheck() {
+    if (MVER === "?" || $(".mt-upd")) return;
+    try { const h = await (await fetch(BASE + "meet.html?ts=" + Date.now(), { cache: "no-store" })).text(), m = /meet\.js\?v=(\d+)/.exec(h);
+      if (!m || +m[1] <= +MVER) return; mlog(`есть новая версия v${m[1]}`);
+      const b = document.createElement("div"); b.className = "mt-upd"; b.innerHTML = `<span>${esc(t("upd"))}</span><button class="mt-btn pri">${esc(t("updBtn"))}</button><button class="mt-btn" aria-label="✕">✕</button>`;
+      b.onclick = e => { const x = e.target.closest("button"); if (!x) return; if (x.classList.contains("pri")) location.reload(); else b.remove() };
+      document.body.appendChild(b) } catch (e) { }
+  }
+  setInterval(updCheck, 3 * 60e3); setTimeout(updCheck, 20000);
+  /* 16.12: сервер знакомства пропал — его объект PeerJS убирали целиком (destroy), а с ним закрывались и все звонки, начатые через него,
+     хотя видео и звук идут напрямую и сервер им не нужен: сбой знакомства рвал урок. Теперь объект, через который идёт звонок или канал урока,
+     только отключается от сервера (disconnect) и ждёт в S.retired, пока звонок не закончится; остальные — destroy, как раньше. */
+  const usesPeer = p => [S.call, S.conn, S.B && S.B.call, S.B && S.B.conn, S.mate, S.rel && S.rel.a, S.rel && S.rel.b].some(c => c && c.provider === p);
+  function retire(p) {
+    if (!p || p.destroyed) return;
+    if (usesPeer(p)) { try { if (!p.disconnected) p.disconnect() } catch (e) { } (S.retired = S.retired || []).includes(p) || S.retired.push(p); mlog("знакомство убрано, звонок через него идёт дальше") }
+    else try { p.destroy() } catch (e) { }
+  }
+  function retiredSweep() { if (!S.retired) return; S.retired = S.retired.filter(p => { if (p.destroyed) return false; if (usesPeer(p)) return true; try { p.destroy() } catch (e) { } return false }) }
+  setInterval(retiredSweep, 5000);
+  function stopPeer() { const a = S.peers; S.peers = null; S.peer = null; clearTimeout(S.fbT); if (a) Object.values(a).forEach(p => { try { p.destroy() } catch (e) { } });
+    (S.retired || []).forEach(p => { try { p.destroy() } catch (e) { } }); S.retired = [] }
   function dial() {
     clearTimeout(S.dialT);
     if (S.ended || S.role !== "s" || !S.peers) return;
@@ -812,7 +877,7 @@
       S.dialT = setTimeout(dial, 4000 - (Date.now() - S.dialAt)); return }
     if (S.call) { const o = S.call; S.call = null; try { o.close() } catch (e) { } }
     if (S.conn) { const o = S.conn; S.conn = null; try { o.close() } catch (e) { } }
-    relayPick(); S.dialAt = Date.now();
+    relayPick(); S.dialAt = Date.now(); mlog(`звоню через ${S.via}${S.relay ? " (только TURN)" : ""}`);
     const c = S.call = P.call(TID(), S.local, VOC); if (!c) { S.dialT = setTimeout(dial, 3000); return }
     wireCall(c);
     S.conn = P.connect(TID(), { reliable: true }); if (S.conn) { S.conn._at = Date.now(); wireConn(S.conn) }
@@ -1102,12 +1167,12 @@
       sendTo(X.conn, { t: "sig", n, fm, fd, s: b64(sig) }) } catch (e) { }
   }
   function live(on) {
-    if (on && !S.live) { S.live = true; S.liveAt = Date.now(); S.reoN = 0; ckSent = 0; status(S.role === "s" && !S.verified ? "verifying" : ""); sendState(); statsOn(); $(".mt-dock").classList.add("on"); tryVerify() }
+    if (on && !S.live) { mlog("звонок: на связи"); S.live = true; S.liveAt = Date.now(); S.reoN = 0; ckSent = 0; status(S.role === "s" && !S.verified ? "verifying" : ""); sendState(); statsOn(); $(".mt-dock").classList.add("on"); tryVerify() }
     if (!on) { S.live = false; clearInterval(S.statT); if (REC && REC.cur) recStop(); if (REC) recS(false) }
     dot();
   }
   function lost(fast) {                                              // fast — путь точно умер (смена сети, нет пакетов): перезвон сразу, без 1,5 с
-    if (S.ended) return;
+    if (S.ended) return; mlog("звонок прервался" + (fast === true ? " (путь умер)" : ""));
     if (S.role === "s" && S.live && !S.failCnt) { if (Date.now() - (S.liveAt || 0) < 20000) S.failN = (S.failN || 0) + 1; else S.failN = 0 }   // рвётся сразу — считаем неудачей
     const c = S.call; S.call = null; if (c) try { c.close() } catch (e) { }
     if (S.conn) { const d = S.conn; S.conn = null; try { d.close() } catch (e) { } }
@@ -1195,7 +1260,7 @@
         <button data-a="mini" title="${esc(t("mini"))}" aria-label="${esc(t("mini"))}">${ico("mini")}</button>
         <button data-a="end" class="end" title="${esc(t("end"))}" aria-label="${esc(t("end"))}">${ico("end")}</button></div>
       <div class="mt-qm" hidden><b>${esc(t("q"))}</b><div class="mt-row">${["eco", "std", "hd"].map(q => `<button class="mt-btn" data-q="${q}">${esc(QN(q))}</button>`).join("")}</div>
-        <div class="mt-qs"></div><small>${esc(t("qHow"))}</small></div>
+        <div class="mt-qs"></div><small>${esc(t("qHow"))}</small><div class="mt-qv"><button class="mt-btn" data-a="mlog">📋 ${esc(t("logCopy"))}</button><small>v${esc(MVER)}</small></div></div>
       <div class="mt-qm mt-dv" hidden></div>
       ${T_ ? `<div class="mt-wait" hidden><span></span><br><button class="mt-btn" data-a="link">${esc(t("sendLink"))}</button></div>
       <div class="mt-pg" hidden><button class="mt-fold" data-a="pgfold" title="${esc(t("pgFold"))}" aria-label="${esc(t("pgFold"))}">${ico("up")}</button><button class="mt-pgc" data-a="pgfold" title="${esc(t("pgOpen"))}" aria-label="${esc(t("pgOpen"))}">📍 ${esc(t("student"))}${ico("down")}</button><span>${esc(t("stOn"))}</span><b></b><div class="mt-row"><button class="mt-btn" data-a="send">${esc(t("send"))}</button><button class="mt-btn" data-a="follow">${esc(t("follow"))}</button></div>
@@ -1211,7 +1276,7 @@
     d.querySelectorAll(".mt-wait,.mt-pg").forEach(x => x.onclick = e => { const b = e.target.closest("[data-a]"); if (b) act(b.dataset.a) });
     $(".mt-rem video", d).addEventListener("loadedmetadata", sizeUpd);
     $(".mt-rem video", d).addEventListener("resize", sizeUpd);
-    d.querySelector(".mt-qm").onclick = e => { const b = e.target.closest("[data-q]"); if (b) applyQ(b.dataset.q, true) };
+    d.querySelector(".mt-qm").onclick = e => { const b = e.target.closest("[data-q]"); if (b) return applyQ(b.dataset.q, true); const m = e.target.closest('[data-a="mlog"]'); if (m) act("mlog") };
     dragOn(d); tagUpd(); btnUpd(); qUpd();
     if (T_) $(".mt-pg b", d).onclick = () => act("follow");
   }
@@ -1230,6 +1295,8 @@
     else if (a === "mini") { $(".mt-dock").classList.add("mini"); sizeUpd(); place() }
     else if (a === "fold") uiShow(false, true)
     else if (a === "pgfold") { const e = $(".mt-pg"); if (!e) return; const f = !e.classList.contains("fold"); e.classList.toggle("fold", f); LS("sd_meet_fpg", f ? "1" : "0"); place() }
+    else if (a === "mlog") { const txt = MLOG.join("\n"), ok = () => toast(t("logCopied"));
+      try { navigator.clipboard.writeText(txt).then(ok, () => { prompt("", txt) }) } catch (x) { prompt("", txt) } }
     else if (a === "q") { const m = $(".mt-qm"); m.hidden = !m.hidden; qPrev = null; qPrevO = null; qUpd(); qStats(); place() }
     else if (a === "dev") dvToggle();
     else if (a === "end") hangup();
@@ -1373,7 +1440,7 @@
   }
   let stKey = "";
   function status(k) {
-    stKey = k; const d = $(".mt-dock"); if (!d) return;
+    if (k !== stKey) mlog("статус: " + (k || "—")); stKey = k; const d = $(".mt-dock"); if (!d) return;
     const txt = k ? t(k) : "";
     d.querySelector(".mt-stx").textContent = txt; d.querySelector(".mt-spin").hidden = !k || k === "waitT";
     const w = d.querySelector(".mt-wait"); if (w) { w.hidden = !(k === "waitT" || k === "waitS" || k === "noSrv"); w.querySelector("span").textContent = txt }
@@ -1891,6 +1958,7 @@
   let netType = (navigator.connection && navigator.connection.type) || "";
   function netChanged(ev) {
     if (ev && ev.type === "change") { const ty = (navigator.connection && navigator.connection.type) || ""; if (!ty || ty === netType) return; netType = ty }
+    mlog("сеть: " + (ev && ev.type === "change" ? "сменилась (" + netType + ")" : "снова есть"));
     if (S.ended || !S.local || !S.peers) return;
     sigRefresh(true);
     if (S.role !== "s") return;

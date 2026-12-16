@@ -264,3 +264,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* 16.12: переподключение — последний кадр собеседника остаётся притушенным, а не чёрный экран */
 .mt-rem video.mt-stale{filter:grayscale(.6) brightness(.7);transition:filter .3s}
+
+/* 16.12: версия и журнал связи в окошке качества; плашка «есть новая версия» */
+.mt-qv{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.mt-qv small{opacity:.55}
+.mt-upd{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483000;display:flex;align-items:center;gap:8px;max-width:min(92vw,560px);padding:8px 10px 8px 14px;border-radius:14px;background:#fff;color:#2A3150;box-shadow:0 6px 24px rgba(0,0,0,.18);font:14px/1.35 system-ui,sans-serif}
+.mt-upd span{flex:1}
