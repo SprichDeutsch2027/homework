@@ -2366,6 +2366,8 @@
   }
   function jrTick() {
     if (!jrOn()) return; const g = G[cur]; if (!g) return;
+    if (JR.outl !== location.pathname) { JR.outl = location.pathname;          // состав страницы урока — чтобы видеть, до каких упражнений дошли
+      jr({ ev: "outline", ex: G.map(x => ({ num: x.num, kind: x.kind, name: String(x.name || "").slice(0, 60), n: x.el ? [...x.el.querySelectorAll("p,li")].filter(y => y.querySelector(".gap.ia-w,.ia-slot,.ia-build,.sd-pk") && !y.parentNode.closest("p,li")).length : 0, oral: !!x.oral })) }) }
     const sig = location.pathname + "|" + cur + "|" + (g.ck || 0) + "|" + (FX.on ? 1 : 0);
     if (sig !== JR.sig) { JR.sig = sig; jr({ ev: "view", ex: g.num, kind: g.kind, name: String(g.name || "").slice(0, 80), ck: g.ck || 0, n: g.cks ? g.cks.length : 0, u: unitAt(g), scene: !!FX.on }) }
     if (g.kind !== "ex") return;
