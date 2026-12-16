@@ -1,0 +1,274 @@
+{
+ "slug": "dtz4_B1_2026-12-16",
+ "date": "2026-12-16",
+ "date_h": "16.12.2026",
+ "id": "dtz4",
+ "level": "B1",
+ "title": "Einkaufen & Umtausch · DTZ урок 4",
+ "stufe": "DTZ B1 · S1",
+ "lang": "uk",
+ "part1": true,
+ "words": [
+  {
+   "w": "der Einkaufswagen",
+   "f": "-",
+   "tr": "візок для покупок",
+   "ex": "Für den Einkaufswagen brauche ich eine Münze.",
+   "ext": "Для візка мені потрібна монета.",
+   "k": "c"
+  },
+  {
+   "w": "der Einkaufszettel",
+   "f": "-",
+   "tr": "список покупок",
+   "ex": "Hast du den Einkaufszettel?",
+   "ext": "У тебе є список покупок?",
+   "k": "c"
+  },
+  {
+   "w": "das Regal",
+   "f": "-e",
+   "tr": "полиця, стелаж",
+   "ex": "Der Reis steht oben im Regal.",
+   "ext": "Рис стоїть угорі на полиці.",
+   "k": "c"
+  },
+  {
+   "w": "der Gang",
+   "f": "¨-e",
+   "tr": "прохід (між полицями)",
+   "ex": "Die Nudeln sind im Gang vier.",
+   "ext": "Макарони в четвертому проході.",
+   "k": "c"
+  },
+  {
+   "w": "das Kühlregal",
+   "f": "-e",
+   "tr": "холодильна вітрина",
+   "ex": "Joghurt findest du im Kühlregal.",
+   "ext": "Йогурт знайдеш у холодильній вітрині.",
+   "k": "c"
+  },
+  {
+   "w": "die Packung",
+   "f": "-en",
+   "tr": "пачка, упаковка",
+   "ex": "Ich nehme eine Packung Tee.",
+   "ext": "Я візьму пачку чаю.",
+   "k": "c"
+  },
+  {
+   "w": "frisch",
+   "tr": "свіжий",
+   "ex": "Das Brot ist ganz frisch.",
+   "ext": "Хліб зовсім свіжий.",
+   "k": "c"
+  },
+  {
+   "w": "der Mitarbeiter",
+   "f": "- / die Mitarbeiterin, -nen",
+   "tr": "працівник / працівниця",
+   "ex": "Fragen Sie bitte einen Mitarbeiter.",
+   "ext": "Запитайте, будь ласка, працівника.",
+   "k": "c"
+  },
+  {
+   "w": "ausverkauft",
+   "tr": "розпроданий, закінчився",
+   "ex": "Das Mehl ist leider ausverkauft.",
+   "ext": "Борошна, на жаль, немає — розкупили.",
+   "k": "c"
+  },
+  {
+   "w": "die Abteilung",
+   "f": "-en",
+   "tr": "відділ",
+   "ex": "Die Getränkeabteilung ist hinten.",
+   "ext": "Відділ напоїв — у глибині.",
+   "k": "c"
+  },
+  {
+   "w": "passen (+ Dat.)",
+   "f": "passt, hat gepasst",
+   "tr": "підходити (за розміром)",
+   "ex": "Die Jacke passt mir gut.",
+   "ext": "Куртка мені добре підходить.",
+   "k": "c"
+  },
+  {
+   "w": "umtauschen",
+   "f": "tauscht um, hat umgetauscht",
+   "tr": "обміняти",
+   "ex": "Ich möchte die Hose umtauschen.",
+   "ext": "Я хочу обміняти штани.",
+   "k": "c"
+  },
+  {
+   "w": "zurückgeben",
+   "f": "gibt zurück, hat zurückgegeben",
+   "tr": "повернути",
+   "ex": "Ich gebe das Kleid zurück.",
+   "ext": "Я повертаю сукню.",
+   "k": "c"
+  },
+  {
+   "w": "der Kassenbon",
+   "f": "-s",
+   "tr": "касовий чек",
+   "ex": "Ohne Kassenbon kein Umtausch.",
+   "ext": "Без чека обміну немає.",
+   "k": "c"
+  },
+  {
+   "w": "im Angebot (sein)",
+   "tr": "(бути) в акції, зі знижкою",
+   "ex": "Butter ist heute im Angebot.",
+   "ext": "Масло сьогодні в акції.",
+   "k": "c"
+  },
+  {
+   "w": "sich anstellen",
+   "f": "stellt sich an, hat sich angestellt",
+   "tr": "ставати в чергу",
+   "k": "s"
+  },
+  {
+   "w": "hinten",
+   "tr": "позаду, у глибині",
+   "k": "s"
+  },
+  {
+   "w": "die Dose",
+   "f": "-n",
+   "tr": "бляшанка",
+   "k": "s"
+  },
+  {
+   "w": "anprobieren",
+   "f": "probiert an, hat anprobiert",
+   "tr": "приміряти",
+   "k": "s"
+  },
+  {
+   "w": "zu eng",
+   "tr": "затісний",
+   "k": "s"
+  },
+  {
+   "w": "die Größe",
+   "f": "-n",
+   "tr": "розмір",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "sec": "goethe",
+ "words2": [
+  {
+   "w": "der Einkaufswagen",
+   "uk": "візок для покупок",
+   "ru": "тележка для покупок"
+  },
+  {
+   "w": "der Einkaufszettel",
+   "uk": "список покупок",
+   "ru": "список покупок"
+  },
+  {
+   "w": "das Regal",
+   "uk": "полиця, стелаж",
+   "ru": "полка, стеллаж"
+  },
+  {
+   "w": "der Gang",
+   "uk": "прохід між полицями",
+   "ru": "проход между полками"
+  },
+  {
+   "w": "das Kühlregal",
+   "uk": "холодильна вітрина",
+   "ru": "холодильная витрина"
+  },
+  {
+   "w": "die Packung",
+   "uk": "пачка, упаковка",
+   "ru": "пачка, упаковка"
+  },
+  {
+   "w": "frisch",
+   "uk": "свіжий",
+   "ru": "свежий"
+  },
+  {
+   "w": "der Mitarbeiter",
+   "uk": "працівник",
+   "ru": "сотрудник"
+  },
+  {
+   "w": "ausverkauft",
+   "uk": "розпроданий",
+   "ru": "распродан"
+  },
+  {
+   "w": "die Abteilung",
+   "uk": "відділ",
+   "ru": "отдел"
+  },
+  {
+   "w": "passen",
+   "uk": "підходити (за розміром)",
+   "ru": "подходить (по размеру)"
+  },
+  {
+   "w": "umtauschen",
+   "uk": "обміняти",
+   "ru": "обменять"
+  },
+  {
+   "w": "zurückgeben",
+   "uk": "повернути",
+   "ru": "вернуть"
+  },
+  {
+   "w": "der Kassenbon",
+   "uk": "касовий чек",
+   "ru": "кассовый чек"
+  },
+  {
+   "w": "im Angebot",
+   "uk": "в акції, зі знижкою",
+   "ru": "по акции, со скидкой"
+  },
+  {
+   "w": "sich anstellen",
+   "uk": "ставати в чергу",
+   "ru": "становиться в очередь"
+  },
+  {
+   "w": "hinten",
+   "uk": "позаду, у глибині",
+   "ru": "сзади, в глубине"
+  },
+  {
+   "w": "die Dose",
+   "uk": "бляшанка",
+   "ru": "банка (жестяная)"
+  },
+  {
+   "w": "anprobieren",
+   "uk": "приміряти",
+   "ru": "примерять"
+  },
+  {
+   "w": "zu eng",
+   "uk": "затісний",
+   "ru": "тесный"
+  },
+  {
+   "w": "die Größe",
+   "uk": "розмір",
+   "ru": "размер"
+  }
+ ]
+}
