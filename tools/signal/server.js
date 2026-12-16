@@ -19,7 +19,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { spawn } = require("node:child_process");
 
-const V = 2;
+const V = 3;                                     // 3 — 16.12: несколько соединений на номер, «OPEN» при замене
 const DIR = __dirname;
 const TEST = process.argv.includes("--test");
 const CFG = Object.assign({
