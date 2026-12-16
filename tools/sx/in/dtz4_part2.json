@@ -1,0 +1,55 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "dtz4_part2_0",
+   "s": "Da ist es billiger.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz4_part2_1",
+   "s": "Sie hat 30 Euro bezahlt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz4_part2_2",
+   "s": "Ja, letztes Jahr eine Jacke.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz4_part2_3",
+   "s": "Sie war zu klein.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz4_part2_4",
+   "s": "Nein, keinen Kuchen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz4_part2_5",
+   "s": "Wir backen selbst.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz4_part2_6",
+   "s": "Er liegt noch zu Hause.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz4_part2_7",
+   "s": "Sie hat nicht gepasst.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz4_part2_8",
+   "s": "Leider war sie zu eng.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz4_part2_9",
+   "s": "Die Tomaten waren im Angebot.",
+   "src": "part2.html"
+  }
+ ]
+}
