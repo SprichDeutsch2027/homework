@@ -610,6 +610,9 @@
     } catch (e) { return sdp }
   }
   const VO = { sdpTransform: sdpVoice };
+  /* 🎥 16.12 (жалоба преподавателя: у ученика окно «Викладач» пустое): ученик без камеры (нет, занята, запрещена) звонил только со звуком —
+     в описании звонка не было строки видео, и преподаватель не мог прислать своё изображение. Теперь звонящий всегда просит видео собеседника. */
+  const VOC = { sdpTransform: sdpVoice, constraints: { offerToReceiveAudio: true, offerToReceiveVideo: true } };
 
   /* ---------- серверы для соединения ---------- */
   const STUN = [{ urls: ["stun:stun.cloudflare.com:3478", "stun:stun.l.google.com:19302"] }];
@@ -808,7 +811,7 @@
     if (S.call) { const o = S.call; S.call = null; try { o.close() } catch (e) { } }
     if (S.conn) { const o = S.conn; S.conn = null; try { o.close() } catch (e) { } }
     relayPick(); S.dialAt = Date.now();
-    const c = S.call = P.call(TID(), S.local, VO); if (!c) { S.dialT = setTimeout(dial, 3000); return }
+    const c = S.call = P.call(TID(), S.local, VOC); if (!c) { S.dialT = setTimeout(dial, 3000); return }
     wireCall(c);
     S.conn = P.connect(TID(), { reliable: true }); if (S.conn) { S.conn._at = Date.now(); wireConn(S.conn) }
     S.dialT = setTimeout(() => { if (S.call === c && !(c.peerConnection && okState(c.peerConnection))) { if (navigator.onLine !== false) S.failN = (S.failN || 0) + 1;   // не соединилось за 15 с — заново
@@ -821,7 +824,7 @@
       if (S.role === "s" && !S.verified) { v.muted = true; v.style.visibility = "hidden" }               // до проверки — ни звука, ни картинки
       const sk = LS("sd_meet_spk"); if (sk && v.setSinkId && v.sinkId !== sk) v.setSinkId(sk).catch(() => { });
       v.classList.remove("mt-stale"); clearTimeout(S.staleT);
-      if (v.srcObject !== rs) { v.srcObject = rs; play(v) } live(true); if (stKey === "connecting") status(""); tryVerify(); relayUpd() });
+      if (v.srcObject !== rs) { v.srcObject = rs; play(v) } live(true); tagUpd(); if (stKey === "connecting") status(""); tryVerify(); relayUpd() });
     c.on("close", () => { if (S.call === c) lost() });
     c.on("error", () => { if (S.call === c) lost() });
     clearInterval(S.watchT); S.discAt = 0;
@@ -1210,9 +1213,16 @@
     dragOn(d); tagUpd(); btnUpd(); qUpd();
     if (T_) $(".mt-pg b", d).onclick = () => act("follow");
   }
+  async function camGain() {                                         // при входе камеры не было, теперь включают: взять её и перезвонить, чтобы видео пошло
+    let s; try { s = await navigator.mediaDevices.getUserMedia({ video: VID(S.facing) }) } catch (e) { S.cam = false; btnUpd(); toast(t("noCamMic")); return }
+    const nt = s.getVideoTracks()[0]; if (!nt) return; nt.enabled = S.cam && canSend(); S.local.addTrack(nt); countCams();
+    const v = $(".mt-me video"); if (v) { v.srcObject = null; v.srcObject = S.local; v.play().catch(() => { }) } setLocal(); btnUpd(); sendState();
+    if (S.call) { S.failCnt = true; lost(S.role === "s" ? true : undefined); S.failCnt = false }
+  }
   function act(a) {
     if (a === "mic") { S.mic = !S.mic; S.local.getAudioTracks().forEach(x => x.enabled = S.mic && canSend()); btnUpd(); sendState() }
-    else if (a === "cam") { S.cam = !S.cam; S.local.getVideoTracks().forEach(x => x.enabled = S.cam && canSend()); btnUpd(); sendState(); setLocal() }
+    else if (a === "cam") { S.cam = !S.cam; if (S.cam && S.local && !S.local.getVideoTracks().length) { btnUpd(); camGain(); return }
+      S.local.getVideoTracks().forEach(x => x.enabled = S.cam && canSend()); btnUpd(); sendState(); setLocal() }
     else if (a === "flip") flip();
     else if (a === "size") { S.size = { s: "m", m: "l", l: "s" }[S.size] || "m"; LS("sd_meet_size", S.size); sizeUpd() }
     else if (a === "mini") { $(".mt-dock").classList.add("mini"); sizeUpd(); place() }
@@ -1306,7 +1316,7 @@
     b("mic").innerHTML = ico(S.mic ? "mic" : "micOff"); b("mic").classList.toggle("off", !S.mic); b("mic").setAttribute("aria-pressed", String(!S.mic));
     b("cam").innerHTML = ico(S.cam ? "cam" : "camOff"); b("cam").classList.toggle("off", !S.cam); b("cam").setAttribute("aria-pressed", String(!S.cam));
     b("flip").hidden = !(S.cams > 1 && S.cam && PHONE());
-    b("cam").disabled = !S.local.getVideoTracks().length; b("mic").disabled = !S.local.getAudioTracks().length;
+    b("cam").disabled = false; b("mic").disabled = !S.local.getAudioTracks().length;
     foldUpd();
   }
   function foldUpd() {                                                 // 12.12: ˄ прячет всё под видео; спрятано и выключен микрофон — красная точка на своём видео
@@ -1355,8 +1365,9 @@
   function tagUpd() {
     const d = $(".mt-dock"); if (!d) return; const T_ = S.role === "t";
     d.querySelector(".mt-tag").textContent = (T_ ? t("student") : t("teacher") + (S.verified ? " ✓" : "")) + (S.rMic ? "" : " 🔇");
-    d.querySelector(".mt-ph").hidden = S.live && S.rCam && !S.rPz && canSend();
-    const stx = d.querySelector(".mt-stx"); if (S.live && (!S.rCam || S.rPz)) { stx.textContent = t(S.rCam ? "paused" : "camOff"); d.querySelector(".mt-spin").hidden = true }
+    const rv = d.querySelector(".mt-them > video"), hasV = !!(rv && rv.srcObject && rv.srcObject.getVideoTracks && rv.srcObject.getVideoTracks().length);
+    d.querySelector(".mt-ph").hidden = S.live && S.rCam && !S.rPz && canSend() && hasV;          // видео не пришло — не пустое окно, а буква и подпись
+    const stx = d.querySelector(".mt-stx"); if (S.live && (!S.rCam || S.rPz || !hasV)) { stx.textContent = t(S.rCam && hasV ? "paused" : "camOff"); d.querySelector(".mt-spin").hidden = true }
   }
   let stKey = "";
   function status(k) {
