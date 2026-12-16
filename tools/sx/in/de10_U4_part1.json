@@ -1,0 +1,75 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de10_U4_part1_0",
+   "s": "Der Bus ist noch nicht da.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U4_part1_1",
+   "s": "Bastian hat das Handy.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U4_part1_2",
+   "s": "Wie ist das Wetter? — sagt Markus.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U4_part1_3",
+   "s": "Naja, das ist nicht neu.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U4_part1_4",
+   "s": "Jetzt ist der Bus da.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U4_part1_5",
+   "s": "Minus zehn Grad, und es .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U4_part1_6",
+   "s": "Das in Rom ist schön.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U4_part1_7",
+   "s": "Es ist warm, aber es .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U4_part1_8",
+   "s": "Der ist heute sehr stark.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U4_part1_9",
+   "s": "In Hamburg geht heute Schnee.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U4_part1_10",
+   "s": "Oh, der Wind!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U4_part1_11",
+   "s": "Ich bin kalt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U4_part1_12",
+   "s": "Es regnet, Papa ist in Hause.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de10_U4_part1_13",
+   "s": "Welches Wetter ist in Wien?",
+   "src": "part1.html"
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de10_U4_part2_0",
+   "s": "Ich bin hier.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de10_U4_part2_1",
+   "s": "Du bist müde.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de10_U4_part2_2",
+   "s": "Er ist da.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de10_U4_part2_3",
+   "s": "Wir sind da.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de10_U4_part2_4",
+   "s": "Sie sind hier.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de10_U4_part2_5",
+   "s": "Es ist kalt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de10_U4_part2_6",
+   "s": "Es ist warm.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de10_U4_part2_7",
+   "s": "Es sind drei Grad.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de10_U4_part2_8",
+   "s": "Es ist drei Grad.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de10_U4_part2_9",
+   "s": "Minus drei Grad.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de10_U4_part2_10",
+   "s": "Nein, ich bin im Büro.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de10_U4_part2_11",
+   "s": "Es sind zwanzig Grad.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de10_U4_part2_12",
+   "s": "Nein, morgen gibt es Schnee.",
+   "src": "part2.html"
+  }
+ ]
+}
