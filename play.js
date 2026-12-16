@@ -93,6 +93,12 @@
   if (/[?&]sdr=\d+/.test(location.search)) try { const u = new URL(location.href); u.searchParams.delete("sdr"); history.replaceState(history.state, "", u.pathname + u.search + u.hash) } catch (e) { }
   let ROLE = "s", QUIET = 0;
   let cur = Math.min(Math.max(0, +S.cur || 0), N - 1), busy = false;
+  /* 16.12 (жалоба преподавателя: «у меня перелистывается на одну страницу, а у ученика на другую»): порядок переходов в видеоуроке.
+     NS — номер последнего перехода (упражнение или страница), растёт при каждом СВОЁМ переходе и уходит в состоянии (st.ns).
+     Сообщение собеседника со старым номером — устаревшее (пришло позже моего перехода): не возвращает меня назад, а я заново шлю своё место.
+     Одинаковые номера и разные упражнения (оба нажали одновременно) — ведёт преподаватель. Переход по сообщению собеседника номер не увеличивает (NAV_R). */
+  let NS = 0, NAV_R = 0, pendSt = null, pendT = 0;
+  const navMine = () => { if (!NAV_R) NS++ };
 
   /* ---------- стили ---------- */
   const css = document.createElement("style"); css.id = "sd-gm-css"; css.textContent = CSS(); document.head.appendChild(css);
@@ -140,7 +146,7 @@
       `${S.done[i] ? `<span class="sd-gm-dn">✓</span>` : ""}<span class="sd-gm-pos">${i + 1} / ${N}</span>`;
     page.insertBefore(head, g.els[0]);
     enhance(g); if (g.mir) mirOff(g);
-    g.ck = (S.ck && +S.ck[i]) || 0; g.ckK = undefined; g.pi = null; if (typeof popHide === "function") popHide();
+    g.ck = (S.ck && +S.ck[i]) || 0; g.ckK = undefined; g.pi = null; g.piSent = null; if (typeof popHide === "function") popHide();      // 16.12: при каждом входе своё деление сообщается заново (иначе у собеседника 4 пары на странице, у меня 2)
     upd(); gmPush(!stAfter); ringFit(true); try { khEx(g) } catch (e) { }          // 15.12: своя смена упражнения уходит всегда (не глушится «тишиной» после чужого сообщения — иначе собеседник оставался на старом)          // 15.12: таблички тем упражнения (Sprich-Kern)
     if (stAfter) { const x = stAfter; stAfter = null; if (+x.cur === i) alignSt(x) }
   }
@@ -151,7 +157,7 @@
   }
   function go(i, dir) {
     if (i === cur || i < 0 || i >= N || busy) return;
-    dir = dir || (i > cur ? 1 : -1);
+    navMine(); dir = dir || (i > cur ? 1 : -1);
     const old = G[cur];
     if (RM) { render(i); scrollToCard(); return }
     busy = true; if (RG.on) { spin(dir * 34, dir > 0 ? "next" : "prev", G[i]); document.documentElement.classList.add(dir > 0 ? "gm-sw-l" : "gm-sw-r"); setTimeout(() => document.documentElement.classList.remove("gm-sw-l", "gm-sw-r"), 900) }
@@ -309,7 +315,7 @@
   }
   function ckGo(k, push) {
     const g = G[cur]; if (!g || !g.cks || k < 0 || k >= g.cks.length || k === g.ck) return false;
-    const dir = k > g.ck ? 1 : -1; g.ck = k; S.ck = S.ck || {}; S.ck[cur] = k; save(); clearTimeout(FX.waitT); FX.wait = null; clearTimeout(mtT);
+    const dir = k > g.ck ? 1 : -1; if (push !== false) navMine(); g.ck = k; S.ck = S.ck || {}; S.ck[cur] = k; save(); clearTimeout(FX.waitT); FX.wait = null; clearTimeout(mtT);
     ckApply(g, dir); ringFit(true, true); upd(); spin(dir * 6); if (dir > 0) glint(); if (push !== false) gmPush(true); return true;
   }
   ckEl.addEventListener("click", e => { const b = e.target.closest("button[data-k]"); if (b) ckGo(+b.dataset.k) });
@@ -612,6 +618,53 @@
   }
   let mtQ = 0; new MutationObserver(ms => { if (!RG.on || !ms.some(m => m.target.closest && m.target.closest(".match"))) return; clearTimeout(mtQ); mtQ = setTimeout(mtEval, 260) })
     .observe(page, { subtree: true, attributes: true, attributeFilter: ["class", "style"], childList: true });
+  /* 16.12 (просьба преподавателя: «многие упражнения не переходят дальше после верного ответа, некоторые переходят»):
+     автопереход для ВСЕХ упражнений с проверкой по ключу, у обоих экранов видеоурока.
+     Раньше дальше шли только сцена (по одному пункту, fxEval) и страницы пар (mtEval); страница из нескольких пунктов, текст с пропусками (1.3, 1.6…)
+     и последний пункт упражнения стояли, пока не нажмёшь «Готово».
+     Теперь: страница решена верно (все поля её пунктов — «верно») → следующая нерешённая страница; всё упражнение решено → «Готово» само
+     (отметка ✓ и следующее упражнение; в конце части — экран конца). Кто ответил — через 2,6 с (упражнение — 3,2 с), второй экран — на 1,2 с позже
+     (обычно его уже перевела синхронизация — тогда ничего не делает). Уже решённое при входе (повторный заход) — без автоперехода.
+     Свободные ответы (перевод, говорение, длинные фразы — «fill») автоматически не судятся: дальше — кнопкой. */
+  const AU = { t: 0, T: 0, k: "" };
+  ["pointerdown", "keydown", "input"].forEach(ev => document.addEventListener(ev, e => { const g = G[cur]; if (ON && g && e.target && g.el.contains(e.target)) AU.t = Date.now() }, true));
+  const auField = el => !!(el && el.querySelector && (el.classList.contains("sd-pk") || el.querySelector(".gap.ia-w,.ia-slot,.ia-build,.sd-pk")));
+  function auUnits(g, ch) { return (ch || []).map(u => ukU(u)).filter(el => el && el.nodeType === 1 && auField(el)) }
+  function auSolved(g, els) { if (!els.length) return null; for (const el of els) if (fxItem(g, el) !== "ok") return false; return true }
+  function auMatch(g, rows) {               // пары: все эти левые строки соединены верно по ключу
+    const key = mKey(g), m = g.el.querySelector(".match"); if (!key || !m) return null;
+    const cells = [...m.children].filter(x => !/^(svg)$/i.test(x.tagName) && !x.classList.contains("sd-gm-thr") && !x.classList.contains("lx-lines")), L = [];
+    for (let i = 0; i + 2 < cells.length; i += 3) L.push(cells[i]);
+    const R_ = [...m.querySelectorAll(".ia-mr.ia-c")], idx = rows == null ? L.map((_, i) => i).filter(i => txt(L[i]).trim()) : rows; if (!idx.length) return null;
+    return idx.every(i => { const l = L[i]; if (!l || !l.classList.contains("ia-c")) return false; const c = l.style.getPropertyValue("--ia-bd"), r = R_.find(x => x.style.getPropertyValue("--ia-bd") === c); return !!r && mtLetter(r) === key[i] });
+  }
+  function auEval() {
+    const g = G[cur]; if (!ON || !g || busy || g.kind === "memo" || g.oral) return;
+    const mine = Date.now() - AU.t < 8000, isM = !!(g.ckK && g.ckK.kind === "match") || !!g.el.querySelector(".match .ia-ml");
+    let all, page = null;
+    if (isM) { all = auMatch(g, null) }
+    else { let all0 = [...g.el.querySelectorAll(".it > p, .it > li")]; if (!all0.some(auField)) all0 = [...g.el.querySelectorAll("p, li")].filter(auField);      // Ралли и тексты с пропусками — вне .it
+      const P = g.cks && g.cks.length ? g.cks : [all0];
+      const per = P.map(ch => auSolved(g, auUnits(g, ch))); if (per.every(x => x === null)) return;
+      all = per.every(x => x !== false);
+      if (!g.fx && g.cks && g.cks.length > 1) page = per[g.ck] }
+    g.auW = g.auW || {}; const kA = "all", kP = "p" + (g.ck || 0), wasA = g.auW[kA], wasP = g.auW[kP]; g.auW[kA] = all; if (page !== null) g.auW[kP] = page;
+    const k0 = g.ck || 0, n0 = cur, ns0 = NS;
+    if (all && wasA === false && !S.done[cur]) {          // всё упражнение решено верно → «Готово» само: ✓ и СЛЕДУЮЩЕЕ по порядку (не назад к пропущенным и не к памятке); после последнего — экран конца у обоих
+      clearTimeout(AU.T); AU.T = setTimeout(() => { if (cur !== n0 || G[cur] !== g || busy || (!mine && NS !== ns0)) return; auNext(g) }, mine ? 3200 : 4400); return }
+    if (page && wasP === false && g.cks && k0 < g.cks.length - 1 && !isM) {      // страница из нескольких пунктов решена → следующая нерешённая
+      const P = g.cks; let n = P.findIndex((ch, j) => j > k0 && auSolved(g, auUnits(g, ch)) !== true); if (n < 0) n = P.findIndex(ch => auSolved(g, auUnits(g, ch)) === false); if (n < 0 || n === k0) return;
+      cheer(); clearTimeout(AU.T); AU.T = setTimeout(() => { if (cur !== n0 || G[cur] !== g || g.ck !== k0 || busy || (!mine && NS !== ns0)) return; ckGo(n) }, mine ? 2600 : 3800) }
+  }
+  function auNext(g) {
+    if (!S.done[cur]) { S.done[cur] = 1; save(); gmPush(); stamp(g.el); burst(bar.querySelector(".sd-gm-ok")); upd() }
+    let nx = -1; for (let k = cur + 1; k < N; k++) if (G[k].kind !== "memo" && !S.done[k]) { nx = k; break }
+    setTimeout(() => { if (G[cur] !== g || busy) return; if (nx < 0) endScreen(); else go(nx, 1) }, 420);
+  }
+  let auQ = 0; const auKick = () => { clearTimeout(auQ); auQ = setTimeout(() => { try { auEval() } catch (e) { window.__gmErr = "auEval: " + String(e && e.stack || e).slice(0, 300) } }, 320) };
+  new MutationObserver(ms => { if (!ON || !G[cur] || !ms.some(m => m.target.closest && G[cur].el.contains(m.target))) return; auKick() })
+    .observe(page, { subtree: true, attributes: true, attributeFilter: ["class", "style"], childList: true, characterData: true });
+  document.addEventListener("ia:change", auKick); document.addEventListener("input", auKick, true);
   function fxOut() {
     if (FX.bank) { if (FX.ph && FX.ph.parentNode) FX.ph.replaceWith(FX.bank); else FX.bank.remove();
       FX.bank.classList.remove("sd-fx-bk"); FX.bank.style.removeProperty("--fxs"); FX.bank.querySelectorAll(".ia-chip").forEach(c => { c.style.left = c.style.top = ""; c.style.removeProperty("--fr"); c.style.removeProperty("--fd") }) }
@@ -1281,7 +1334,10 @@
     }
   }
 
-  /* ---------- 🧭 круговое меню ---------- */
+  /* ---------- 🧭 круговое меню ----------
+     16.12 (просьба преподавателя): переходы «Часть N →», «📄 Лист», «Страница урока», «Мои уроки» в центре — сразу и всегда.
+     Раньше через 0,38 с после открытия фокус вставал на текущее упражнение, и центр переключался на его описание — переходы пропадали до ухода мыши.
+     Теперь при наведении на упражнение меняется только верх центра (название), кнопки переходов остаются. */
   let MENU = null;
   function menuOpen() {
     if (MENU) return menuClose();
@@ -1297,10 +1353,10 @@
     }).join("");
     m.innerHTML = `<div class="sd-gm-mback"></div><div class="sd-gm-wheel" style="--R:${R}px"><div class="sd-gm-disc"></div>${it}
       <div class="sd-gm-ctr"><div class="sd-gm-cdef"><b class="sd-gm-cp">${esc(partNo)}</b><span class="sd-gm-cn">${esc(partName)}</span>
-        <span class="sd-gm-cd">✓ ${esc(T.of(d, N))}</span>
-        <span class="sd-gm-cb"><button type="button" class="sd-gm-sheet">${esc(T.sheet)}</button>${navNext ? `<a class="sd-gm-nx" href="${esc(navNext.getAttribute("href"))}">${esc(txt(navNext))}</a>` : ""}</span>
+        <span class="sd-gm-cd">✓ ${esc(T.of(d, N))}</span></div>
+        <div class="sd-gm-chov" hidden></div>
+        <span class="sd-gm-cb">${navNext ? `<a class="sd-gm-nx" href="${esc(navNext.getAttribute("href"))}">${esc(txt(navNext))}</a>` : ""}<button type="button" class="sd-gm-sheet">${esc(T.sheet)}</button></span>
         <span class="sd-gm-cb sd-gm-cb2"><a class="sd-gm-lnk" href="index.html">${esc(RTX.page)}</a><a class="sd-gm-lnk" href="../../index.html#mylessons">${esc(RTX.mine)}</a></span></div>
-        <div class="sd-gm-chov" hidden></div></div>
       <button type="button" class="sd-gm-mx" aria-label="${esc(T.close)}">✕</button></div>`;
     document.body.appendChild(m); MENU = m;
     const cr = bar.querySelector(".sd-gm-cmp").getBoundingClientRect();
@@ -1313,7 +1369,7 @@
       const show = () => { hov.innerHTML = `<span class="sd-gm-he">${esc(g.emo)}</span><b>${esc(g.kind === "memo" ? "" : g.num)} ${esc(g.name)}</b>` +
         `<span class="sd-gm-hs">${g.stars ? "★".repeat(g.stars) : ""}${S.done[g.i] ? " · ✓" : ""}${g.i === cur ? " · " + esc(T.cur) : ""}</span>`; hov.hidden = false; def.hidden = true };
       const hide = () => { hov.hidden = true; def.hidden = false };
-      b.addEventListener("mouseenter", show); b.addEventListener("focus", show); b.addEventListener("mouseleave", hide); b.addEventListener("blur", hide);
+      b.addEventListener("mouseenter", show); b.addEventListener("focus", () => { if (b.matches(":focus-visible")) show() });      // 16.12: фокус при открытии меню не прячет переходы в центре b.addEventListener("mouseleave", hide); b.addEventListener("blur", hide);
       b.onclick = () => { menuClose(); if (g.i !== cur) setTimeout(() => go(g.i), RM ? 0 : 180) };
     });
     m.querySelector(".sd-gm-mback").onclick = menuClose; m.querySelector(".sd-gm-mx").onclick = menuClose;
@@ -1736,7 +1792,8 @@
   let gmT = 0;
   function gmPush(force) {
     if (!GAME_OK || (!force && Date.now() < QUIET)) return;
-    clearTimeout(gmT); gmT = setTimeout(() => { try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { st: { pv: PV, on: ON, cur, ck: (G[cur] && G[cur].ck) || 0, cp: (G[cur] && G[cur].pi) || 0, au: unitAt(G[cur]), rg: RG.on ? 1 : 0, an: anchorNow(), pl: plOf(G[cur]), nu: G[cur] && G[cur].ckK ? G[cur].ckK.U.length : 0, mr: G[cur] && G[cur].mir ? 1 : 0, fx: G[cur] && G[cur].ckK && !G[cur].mir && RG.on && fxCan(G[cur], G[cur].ckK) ? (G[cur].fx ? 1 : 0) : -1, done: S.done, said: S.said, flip: S.flip || [], dk: S.dk || {}, t: Date.now() } } })) } catch (e) { } }, force ? 0 : 80);
+    /* 16.12: во время своей анимации смены упражнения (busy) не слать — номер перехода уже новый, а cur ещё старый: собеседник вернулся бы назад */
+    clearTimeout(gmT); const fire = () => { if (busy) { gmT = setTimeout(fire, 120); return } try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { st: { pv: PV, ns: NS, on: ON, cur, ck: (G[cur] && G[cur].ck) || 0, cp: (G[cur] && G[cur].pi) || 0, au: unitAt(G[cur]), rg: RG.on ? 1 : 0, an: anchorNow(), pl: plOf(G[cur]), nu: G[cur] && G[cur].ckK ? G[cur].ckK.U.length : 0, mr: G[cur] && G[cur].mir ? 1 : 0, fx: G[cur] && G[cur].ckK && !G[cur].mir && RG.on && fxCan(G[cur], G[cur].ckK) ? (G[cur].fx ? 1 : 0) : -1, done: S.done, said: S.said, flip: S.flip || [], dk: S.dk || {}, t: Date.now() } } })) } catch (e) { window.__gmErr = String(e && e.stack || e).slice(0, 400) } }; gmT = setTimeout(fire, force ? 0 : 80);
   }
   /* 14.12: «где я в упражнении» для экрана БЕЗ круга (телефон, маленькое окно): номер пропуска (fg) и пункта p/li/tr (fp) — одинаковы на обоих экранах.
      Раньше такой экран слал только ck: 0 — у собеседника в круге страница возвращалась к первому пункту, а куда ученик ушёл, не было видно. */
@@ -1789,13 +1846,20 @@
     if (!RG.on) g.cks = null; document.documentElement.classList.remove("gm-mir"); const m = head.querySelector(".sd-gm-mp"); if (m) m.remove(); upd(); return false;
   }
   const okMap = o => { const r = {}; if (o && typeof o === "object" && !Array.isArray(o)) Object.keys(o).slice(0, 200).forEach(k => { if (/^[\w.]{1,12}$/.test(k) && (typeof o[k] === "number" || o[k] === 1 || o[k] === true)) r[k] = o[k] }); return r };
-  function applySt(st) {
-    if (!st || typeof st !== "object" || !GAME_OK) return; QUIET = Date.now() + 700;
+  function applySt(st, ordered) {
+    if (!st || typeof st !== "object" || !GAME_OK) return;
+    if (!ordered && st.ns != null && Number.isFinite(+st.ns)) { const ns = +st.ns;      // 16.12: порядок переходов (см. NS)
+      if (ns < NS) { gmPush(true); return }
+      if (ns === NS && ROLE === "t" && Number.isInteger(st.cur) && st.cur !== cur && !!st.on === ON) { gmPush(true); return }
+      NS = ns }
+    /* идёт своя анимация смены упражнения — применить после неё (раньше переход собеседника терялся); порядок уже проверен — второй раз не проверять */
+    if (busy) { pendSt = st; clearTimeout(pendT); const wt = () => { if (busy) { pendT = setTimeout(wt, 90); return } const x = pendSt; pendSt = null; if (x) applySt(x, true) }; pendT = setTimeout(wt, 90); return }      // 16.12: идёт своя анимация смены упражнения — применить после неё (раньше переход собеседника терялся)
+    QUIET = Date.now() + 700;
     S.done = okMap(st.done); S.said = okMap(st.said); S.flip = Array.isArray(st.flip) ? st.flip.filter(x => Number.isInteger(x)).slice(0, 40) : []; S.dk = okMap(st.dk); save();
     const c = Number.isInteger(st.cur) && st.cur >= 0 && st.cur < N ? st.cur : cur;
     const ck = Number.isInteger(st.ck) && st.ck >= 0 && st.ck < 40 ? st.ck : 0; S.ck = S.ck || {}; S.ck[c] = ck; save();
     if (!!st.on !== ON) { cur = c; stAfter = st.on ? st : null; setMode(!!st.on, true) }
-    else if (ON && c !== cur) { stAfter = st; go(c) }      // упражнение сменится с анимацией — место и режим выровняем после неё (render)
+    else if (ON && c !== cur) { stAfter = st; NAV_R++; try { go(c) } finally { NAV_R-- } }      // упражнение сменится с анимацией — место и режим выровняем после неё (render)
     else alignSt(st);
   }
   let stAfter = null;

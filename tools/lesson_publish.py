@@ -206,6 +206,7 @@ def main():
     a.add_argument("--nav", choices=["on", "off"], help="кнопки перехода между частями и к домашнему (по умолчанию on у всех уроков)")
     a.add_argument("--sec", choices=["lessons", "goethe"], help="раздел сайта: уроки DTZ (id на dtz) — сами в «Goethe»")
     a.add_argument("--keys1", help="«Ключи 1» урока (keys1.md): ключевые слова (Словарь коллажа и второго яруса) → meta.json для героя-подсказчика; без флага ищем keys1.md рядом с --part1 и в текущей папке")
+    a.add_argument("--allow-bad-pairs", dest="allow_bad_pairs", action="store_true", help="выложить, даже если у сопоставления нет пар «номер — буква» (в видеоуроке пары не будут листаться)")
     a.add_argument("--keys2", help="«Ключи 2» (keys2.md): ответы упражнений части 2 → check.json для онлайн-проверки; без флага ищем рядом с частью и в текущей папке")
     a.add_argument("--keys3", help="ключи части 3 (keys3.md): у урока из двух частей — «Тренировка правил»"); a.add_argument("--keys4", help="ключи части 4 (keys4.md)")
     a.add_argument("--grammar", default="", help="ключевая грамматика урока для панели «Грамматика задания», если нет plan.md: «G09»")
@@ -276,6 +277,12 @@ def main():
         json.dump(LC.encode(obj, slug), open(cp, "w", encoding="utf-8")); meta["check"] = True
         print(f"Онлайн-проверка: {len(obj['ex'])} упражнений (check.json); грамматика урока: {', '.join(obj['kg']) or '—'}")
         for w in warn: print("  ⚠", w)
+        # 16.12 (просьба преподавателя): сопоставление без пар «номер → буква» в видеоуроке не делится на страницы и не листается дальше — не выкладываем
+        badp = [w for w in warn if w.startswith("⚠⚠ ПАРЫ")]
+        if badp and not getattr(x, "allow_bad_pairs", False):
+            sys.exit("СТОП: ключ сопоставления без пар «номер — буква» (" + "; ".join(w.split(":")[0].replace("⚠⚠ ПАРЫ ", "") for w in badp) + ").\n"
+                     "Допиши в keysN.md у этого упражнения первой строкой «1d, 2a, 3h, …» (и «Лишние: …») и повтори команду. "
+                     "Выложить как есть: --allow-bad-pairs.")
     meta["nparts"] = max([2] + [int(k[-1]) for k in ("part1", "part2", "part3", "part4") if meta.get(k)])
     if x.hw_url:
         if not x.hw_url.startswith(site): sys.exit(f"адрес теста {x.hw_url} не на сайте {site}")

@@ -13,6 +13,7 @@
 05.12: «Тренировка правил» (упражнения 5.x, keys3.md/keys4.md) — как грамматика 2.x; «Словарь коллажа» из keys1.md → поле col
 (слово, немецкий/английский пример, перевод примера): на сайте клик по клетке коллажа показывает пример (перевод — после домашки)."""
 import argparse, base64, hashlib, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 # G-коды каталога промта (German 2.9 / 10 Stufen) → id темы раздела «Грамматика» сайта (как в навыке homework-test-builder)
 GMAP = {"G01": "praesens", "G02": "trennbar", "G03": "modal", "G04": "imperativ", "G05": "perfekt", "G06": "war_hatte", "G07": "reflexiv",
@@ -60,9 +61,11 @@ def kw_gram(text, tl, ok):
 def split_item(t):
     """строка ключа → ответ, варианты, пояснение, тема спирали"""
     t = t.replace("°", "").strip(); g = ""
-    m = re.match(r"\[([GE]\d\d)\s*·\s*([^\]]*)\]\s*", t)
+    m = re.match(r"\[([GES]\d\d)\s*·\s*([^\]]*)\]\s*", t)          # 16.12: и метки спирали Starter [S01 · …] (раньше ключ становился «[S01 · er»)
     if m: g = m.group(1) + "|" + m.group(2); t = t[m.end():]
-    t = re.sub(r"^\+R\s+.*?\s(?=[A-ZÄÖÜ][a-zäöüß])", "", t)          # «+R am/um Am Sonntag …»: метка повторения перед ответом
+    # «+R am/um Am Sonntag …»: метка повторения перед ответом. 16.12: снимаем только «+R» и метку из строчных слов через «/»;
+    # прежнее правило резало ответ до первого слова с заглавной («+R Kommst du nach dem Training …» → «Training …»), и верный ответ не засчитывался
+    t = re.sub(r"^\+R\s+(?:[a-zäöüß']+(?:\s*/\s*[a-zäöüß']+)+\s+)?", "", t)
     alt = []
     for m in re.finditer(r"\((?:также|також|ещё|ще|или|або)\s*:?\s*([^)]*)\)", t, re.I):
         alt += [a.strip(" .") for a in re.split(r"\s+/\s+|;\s*", m.group(1)) if a.strip() and "…" not in a and "..." not in a and not CYR.search(a)]
@@ -79,9 +82,11 @@ def split_item(t):
         if not CYR.search(note): note = ""
     vs = [v.strip() for v in re.split(r"\s+/\s+", main) if v.strip()]
     a = vs[0] if vs else main
+    # 16.12: «What is / What's the email about?», «Könnten Sie / Könntest du … reservieren?» — первый вариант лишь начало фразы: ответ — полный вариант (раньше ключ был «What is»)
+    if len(vs) > 1 and len(a.split()) < 3 and not re.search(r"[.?!]$", a) and max(len(v.split()) for v in vs) >= 3: a = max(vs, key=lambda v: len(v.split()))
     low = a.lower()
-    alt = [v for v in vs[1:] if low in v.lower() or v.lower() in low] + alt   # «Vorfreude / die Vorfreude» — оба; «abgestimmt / abstimmen» — только первое
-    if len(vs) > 1 and len(a.split()) >= 3: alt = vs[1:] + alt                  # целые предложения через « / » — равноправные варианты
+    alt = [v for v in vs if v != a and (low in v.lower() or v.lower() in low)] + alt   # «Vorfreude / die Vorfreude» — оба; «abgestimmt / abstimmen» — только первое
+    if len(vs) > 1 and len(a.split()) >= 3: alt = [v for v in vs if v != a] + alt      # целые предложения через « / » — равноправные варианты
     if len(a.split()) >= 3: alt = [x for x in alt if len(x.split()) >= .6 * len(a.split())]   # «also», «darum» — обрывки, не ответ
     return {k: v for k, v in (("a", a), ("alt", list(dict.fromkeys(x for x in alt if x and x != a))), ("n", note[:220]), ("g", g)) if v}
 
@@ -183,7 +188,14 @@ def build(keys, tl="de", plan="", pages=()):
     meta = {g: {"t": G[g].get("t", ""), "ru": G[g].get("ru", ""), "uk": G[g].get("uk", ""), "lv": G[g].get("lv", ""),
                 "f": [f[:3] for f in (G[g].get("facets") or [])][:6]} for g in used if g in G}
     col = collage(keys)
-    return dict({"v": 1, "tl": tl, "kg": kg, "ex": res, "G": meta}, **({"col": col} if col else {})), warn
+    out = dict({"v": 1, "tl": tl, "kg": kg, "ex": res, "G": meta}, **({"col": col} if col else {}))
+    # 16.12: сопоставления (div.match) — пары «номер → буква»: без них в видеоуроке пары не делятся на страницы, у двоих разные страницы, дальше не листается
+    try:
+        import match_keys
+        for r in match_keys.fix_obj(out, pages): warn.append(r)
+        for r in match_keys.bricks_check(out, pages): warn.append(r)
+    except Exception as e: warn.append(f"проверка пар: {e}")
+    return out, warn
 
 
 def keystream(slug, n):

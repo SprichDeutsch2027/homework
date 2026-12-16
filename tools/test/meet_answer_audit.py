@@ -126,9 +126,10 @@ try:
             if num == "2.6":
                 # пары: ученик соединяет верно пары первой страницы учителя
                 rows = tp.evaluate(f"() => {{ const w = {W_}, g = w.__gm.groups.find(x => x.el.classList.contains('gm-card')); return g.cks ? g.cks[g.ck].map(r => g.ckK.U.indexOf(r)) : [] }}")
-                key = sp.evaluate(f"() => {W_}.siteLX.ex('2.6').a[0].a")
+                A = sp.evaluate(f"() => {W_}.siteLX.ex('2.6').a.map(x => String(x.a))")
                 import re
-                pr = {int(m.group(1)) - 1: m.group(2) for m in re.finditer(r"(\d)([a-j])", key)}
+                if all(re.fullmatch(r"[a-j]", x.strip()) for x in A): pr = {i: x.strip() for i, x in enumerate(A)}      # 16.12: ключ пар — буква на пункт (tools/match_keys.py)
+                else: pr = {int(m.group(1)) - 1: m.group(2) for m in re.finditer(r"(\d)([a-j])", ", ".join(A))}
                 for r in rows:
                     sp.evaluate(f"""([i, l]) => {{ const w = {W_}, m = w.document.querySelector('.gm-card .match'), tap = e => {{ e.dispatchEvent(new w.PointerEvent('pointerdown', {{bubbles: true}})); e.click() }};
                       const L = [...m.querySelectorAll('.ia-ml')], R = [...m.querySelectorAll('.ia-mr')].find(x => (x.querySelector('.n') || {{}}).textContent.trim().replace('.', '') === l);
