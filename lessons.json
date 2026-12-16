@@ -1,5 +1,17 @@
 [
 {
+"slug": "de54_U8_B1_2026-12-16",
+"title": "Aussehen beschreiben · урок 8",
+"stufe": "B1",
+"level": "B1",
+"date": "2026-12-16",
+"date_h": "16.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true
+},
+{
 "slug": "dtz4_B1_2026-12-16",
 "title": "Einkaufen & Umtausch · DTZ урок 4",
 "stufe": "DTZ B1 · S1",
@@ -10,17 +22,6 @@
 "part1": true,
 "part2": true,
 "sec": "goethe"
-},
-{
-"slug": "de54_U8_B1_2026-12-16",
-"title": "Aussehen beschreiben · урок 8",
-"stufe": "B1",
-"level": "B1",
-"date": "2026-12-16",
-"date_h": "16.12.2026",
-"lang": "ru",
-"part1": true,
-"part2": true
 },
 {
 "slug": "be21_U11_A2_2026-12-15",
