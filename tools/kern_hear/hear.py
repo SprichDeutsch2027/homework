@@ -36,7 +36,7 @@ v8 (16.12, «чёрный ящик» урока — план «Sprich-Kern на 
 """
 import base64, datetime, http.server, io, json, os, queue, re, shutil, socketserver, subprocess, sys, threading, time, traceback, urllib.parse, urllib.request, uuid, wave
 
-V = 11
+V = 12
 BASE = os.path.dirname(os.path.abspath(__file__))
 for _p in (os.path.join(BASE, "tools"), BASE):
     if os.path.isfile(os.path.join(_p, "kernlib.py")) and _p not in sys.path: sys.path.insert(0, _p)
@@ -654,6 +654,29 @@ def st_save(l, sid, pcm, sr):
         except Exception: pass
     return sid + ".wav"
 
+def stimme_loop():
+    """v12 (16.12, просьба преподавателя): напоминание о начитке — письмом на тот же адрес, что и отчёты (через mailer), в 21:00,
+    только если сегодня начитано меньше 5 минут. Mac спал в 21:00 — письмо уйдёт, когда проснётся (до полуночи). kern.json: stimme_remind (true/false), stimme_remind_at (час)."""
+    time.sleep(20)
+    while True:
+        try:
+            if CFG.get("stimme_remind", True) and now().hour >= int(CFG.get("stimme_remind_at", 21)) and st_lines("de"):
+                d = os.path.join(REP, today() + "-stimme"); mp = os.path.join(d, "mail.json")
+                S = {l: st_state(l) for l in ("de", "en")}; tsec = sum(x["today"] for x in S.values())
+                if not os.path.exists(mp) and tsec < 300:
+                    mm = lambda x: f"{int(x // 60)}:{int(x % 60):02d}"
+                    L = [f"Сегодня начитано {mm(tsec)} из 5:00.", "", "Откройте на Mac (Safari или Chrome): http://127.0.0.1:9010/stimme",
+                         "Пробел — начать и закончить фразу; запись сохраняется сама.", ""]
+                    for l, nm in (("de", "Немецкий"), ("en", "Английский")):
+                        x = S[l]; left = max(0, x["goal_try"] - x["sec"])
+                        L.append(f"{nm}: всего {round(x['sec'] / 60)} мин, фраз {x['done']} из {x['lines']}" +
+                                 (f"; до первой пробы голоса — ещё ≈ {int(-(-left // 60))} мин" if left else "; на первую пробу голоса уже хватает"))
+                    os.makedirs(d, exist_ok=True)
+                    json.dump({"subject": "🎙 5 минут начитки", "text": "\n".join(L), "files": [], "sent": False}, open(mp, "w", encoding="utf-8"), ensure_ascii=False)
+                    log("начитка: напоминание — письмом")
+        except Exception: traceback.print_exc()
+        time.sleep(300)
+
 # ---------------- HTTP ----------------
 class H(http.server.BaseHTTPRequestHandler):
     server_version = "SprichKern/1"
@@ -799,6 +822,7 @@ if __name__ == "__main__":
     threading.Thread(target=ft_loop, daemon=True).start()
     threading.Thread(target=tape_loop, daemon=True).start()
     threading.Thread(target=pron_loop, daemon=True).start()
+    threading.Thread(target=stimme_loop, daemon=True).start()
     def self_reload():            # v4: обновили hear.py (Claude кладёт новый файл в папку) — выходим, launchd запускает новую версию сам
         me = os.path.abspath(__file__); t0 = os.path.getmtime(me)
         while True:
