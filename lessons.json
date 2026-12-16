@@ -1,15 +1,5 @@
 [
 {
-"slug": "de46_U6_B1_2026-12-16",
-"title": "Im Hotel · урок 6",
-"stufe": "B1",
-"level": "B1",
-"date": "2026-12-16",
-"date_h": "16.12.2026",
-"lang": "ru",
-"part1": true
-},
-{
 "slug": "dtz4_B1_2026-12-16",
 "title": "Einkaufen & Umtausch · DTZ урок 4",
 "stufe": "DTZ B1 · S1",
@@ -22,6 +12,16 @@
 "part3": true,
 "hw": "https://sprichdeutsch2027.github.io/homework/dtz_U4_B1_2026-12-16.html",
 "sec": "goethe"
+},
+{
+"slug": "de46_U6_B1_2026-12-16",
+"title": "Im Hotel · урок 6",
+"stufe": "B1",
+"level": "B1",
+"date": "2026-12-16",
+"date_h": "16.12.2026",
+"lang": "ru",
+"part1": true
 },
 {
 "slug": "de54_U8_B1_2026-12-16",
