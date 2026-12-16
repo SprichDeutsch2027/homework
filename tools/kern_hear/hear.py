@@ -34,7 +34,7 @@ v8 (16.12, «чёрный ящик» урока — план «Sprich-Kern на 
 """
 import base64, datetime, http.server, io, json, os, queue, re, shutil, socketserver, subprocess, sys, threading, time, traceback, urllib.parse, urllib.request, uuid, wave
 
-V = 9
+V = 10
 BASE = os.path.dirname(os.path.abspath(__file__))
 for _p in (os.path.join(BASE, "tools"), BASE):
     if os.path.isfile(os.path.join(_p, "kernlib.py")) and _p not in sys.path: sys.path.insert(0, _p)
@@ -582,6 +582,44 @@ def ft_loop():
             log("дообучение: запущено (решит само, хватает ли фраз) — журнал logs/finetune.log")
         except Exception: traceback.print_exc()
 
+# ---------------- v10 (16.12): произношение по звукам (tools/pron.py, отдельный процесс; этап 6 плана, шаг 1) ----------------
+# Ночью (22–07), когда Mac свободен (как ночной переслух) и не идут переслух / расшифровка / дообучение: pron.py оценивает слова учеников по звукам.
+# Нужны torch и transformers — ставятся сами один раз (bin/uv в venv), модель звуков качается сама (≈1,2 ГБ). Урок начался — процесс останавливается.
+PR = {"p": None, "at": 0.0, "inst": 0.0, "ok": None, "err": ""}
+def pron_deps():
+    if PR["ok"]: return True
+    r = subprocess.run([sys.executable, "-c", "import torch, transformers"], capture_output=True)
+    PR["ok"] = r.returncode == 0
+    if PR["ok"] or time.time() - PR["inst"] < 24 * 3600: return PR["ok"]
+    PR["inst"] = time.time(); uv = os.path.join(BASE, "bin", "uv")
+    cmd = [uv, "pip", "install", "--python", sys.executable, "-q", "torch", "transformers"] if os.path.isfile(uv) else [sys.executable, "-m", "pip", "install", "-q", "torch", "transformers"]
+    log("произношение: ставлю torch и transformers (один раз)…")
+    env = dict(os.environ, UV_CACHE_DIR=os.path.join(BASE, ".uvcache"))
+    try: r = subprocess.run(cmd, capture_output=True, timeout=3600, env=env); PR["err"] = r.stderr.decode(errors="ignore")[-300:] if r.returncode else ""
+    except Exception as e: PR["err"] = str(e)[:200]
+    PR["ok"] = subprocess.run([sys.executable, "-c", "import torch, transformers"], capture_output=True).returncode == 0
+    log("произношение: библиотеки", "готовы" if PR["ok"] else "не встали: " + PR["err"][-160:]); return PR["ok"]
+def pron_loop():
+    script = next((p for p in (os.path.join(BASE, "tools", "pron.py"), os.path.join(BASE, "pron.py")) if os.path.isfile(p)), None)
+    while True:
+        time.sleep(300)
+        try:
+            p = PR["p"]
+            if p is not None and p.poll() is None:
+                if busy_now(90): p.terminate(); log("произношение: урок — остановлено")
+                continue
+            if not script or not CFG.get("pron", True) or FT_PID() or NIGHT["busy"] or BOX["busy"] or NIGHT["pending"] or BOX["pending"]: continue
+            h = now().hour
+            if not (h >= 22 or h < 7) or busy_now(60 * float(CFG.get("night_idle_min", 20))) or time.time() - PR["at"] < 3 * 3600: continue
+            if disk_check()["level"] != "ok" or not pron_deps(): continue
+            PR["at"] = time.time()
+            if ENGINE["name"] == "mlx":
+                with MLX: unload_whisper()
+            env = dict(os.environ, HF_HUB_OFFLINE="0")
+            PR["p"] = subprocess.Popen([sys.executable, script, BASE], cwd=BASE, env=env, stdout=open(os.path.join(BASE, "logs", "pron.log"), "a"), stderr=subprocess.STDOUT)
+            log("произношение: запущено — журнал logs/pron.log")
+        except Exception: traceback.print_exc()
+
 # ---------------- HTTP ----------------
 class H(http.server.BaseHTTPRequestHandler):
     server_version = "SprichKern/1"
@@ -611,6 +649,7 @@ class H(http.server.BaseHTTPRequestHandler):
             return self.send(200, {"v": V, "engine": ENGINE["name"], "model": CFG["model"], "ready": ENGINE["ready"], "err": ENGINE["err"], "queue": JOBS.qsize(), "llm": CFG.get("llm") if LLM["m"] is not None else "", "loaded": WH["loaded"],
                                    "night": {k: NIGHT[k] for k in ("busy", "pending", "done", "err", "model", "last")}, "ft": {"run": bool(FT_PID()), "active": AM["info"].get("path", ""), "since": AM["info"].get("since", ""), "wer": AM["info"].get("wer")},
                                    "today": {"min": round(STATS["sec"] / 60, 1), "n": STATS["n"]}, "disk": {k: disk_check()[k] for k in ("free", "level")},
+                                   "pron": {"run": bool(PR["p"] is not None and PR["p"].poll() is None), "deps": PR["ok"], "last": PR["at"] and datetime.datetime.fromtimestamp(PR["at"]).isoformat(timespec="minutes"), "err": PR["err"][-120:]},
                                    "box": (box_day() or {"ev": BOX["ev"], "min": round(BOX["sec"] / 60, 1), "tapes": BOX["tapes"], "pending": BOX["pending"], "done": BOX["done"], "busy": BOX["busy"], "err": BOX["err"]})})
         if u.path == "/kern": return self.send(200, open(os.path.join(BASE, "review.html"), encoding="utf-8").read(), "text/html; charset=utf-8")
         if u.path == "/days": return self.send(200, sorted([d for d in os.listdir(DATA) if re.match(r"\d{4}-\d\d-\d\d$", d)], reverse=True)[:60])
@@ -705,6 +744,7 @@ if __name__ == "__main__":
     threading.Thread(target=night_loop, daemon=True).start()
     threading.Thread(target=ft_loop, daemon=True).start()
     threading.Thread(target=tape_loop, daemon=True).start()
+    threading.Thread(target=pron_loop, daemon=True).start()
     def self_reload():            # v4: обновили hear.py (Claude кладёт новый файл в папку) — выходим, launchd запускает новую версию сам
         me = os.path.abspath(__file__); t0 = os.path.getmtime(me)
         while True:
