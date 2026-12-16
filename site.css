@@ -973,3 +973,21 @@ html.sd-shell .sx-fir,html.gm-ring .sx-fir{display:none!important}
 .arr-pgl.arr-tip{pointer-events:auto;cursor:help}
 /* 14.12 (ночь): тренажёр — новый экран прячем до кадра, в котором он уже вписан в круг (site.js lrWords → reShow) */
 html.sd-rehold #app{visibility:hidden}
+/* 16.12: единый вид — Goethe B2 (Prüfungstraining, body[data-key^="b2t-"]) в цветах и шрифтах уроков сайта (круга у них нет);
+   у листов-экзаменов MSA (Часть 2) и RSA меняется только верхняя полоса, сам лист A4 — как настоящий экзамен. Тёмная тема Goethe и печать — как были. */
+@media screen{
+html:not([data-theme=dark]) body[data-key^="b2t-"]{--paper:#FFFDF8;--ink:#2F2C28;--muted:#857E73;--line:#EEDFC2;--soft:#FBF4E4;--head:#FFFDF8;--head-ink:#2F2C28;--accent:#E39A2D;--accent-ink:#fff;--accent-soft:#FBF0D6;--chip:#FFF8EA}
+body[data-key^="b2t-"],body[data-key^="b2t-"] :is(.read,.article h2,.gap,.op .author,.para h4,textarea,textarea.notes,.btn,.abtn){font-family:'Onest',"Segoe UI",system-ui,sans-serif}
+body[data-key^="b2t-"] :is(.brand,.cover h1,.th .time,.theme h3,.question,.ex h3,.card h3){font-family:var(--sd-kid);font-weight:760;letter-spacing:0}
+body[data-key^="b2t-"] .brand small{font-family:'Onest',"Segoe UI",system-ui,sans-serif;font-weight:400}
+body[data-key^="b2t-"] :is(.teil,.cover){border-radius:24px 18px 26px 16px/18px 26px 16px 24px}
+body[data-key^="b2t-"] .pill{font-family:var(--sd-kid);font-weight:800}
+html:not([data-theme=dark]) body[data-key^="b2t-"] .bar{box-shadow:none;border-bottom:2px solid #F2CF8E}
+html:not([data-theme=dark]) body[data-key^="b2t-"] .bar .btn{border-color:#F2CF8E}
+html:not([data-theme=dark]) body[data-key^="b2t-"] .bar .btn:hover{background:#FBF0D6}
+html:not([data-theme=dark]) body[data-key^="b2t-"] .timer{background:#FBF0D6}
+html:not([data-theme=dark]) body[data-key^="b2t-"] :is(.pill,.card h3 .let){background:var(--accent);color:#fff}
+.bar:is(:has(#bM),:has(#bMark)){background:#FFFDF8;color:#2F2C28;border-bottom:2px solid #F2CF8E;font-family:'Onest',Arial,sans-serif}
+.bar:is(:has(#bM),:has(#bMark)) button{font-family:'Onest',Arial,sans-serif}
+.bar:is(:has(#bM),:has(#bMark)) button.alt{background:#FBF0D6;color:#2F2C28}
+}
