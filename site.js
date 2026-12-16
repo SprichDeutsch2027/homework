@@ -361,7 +361,7 @@
       lpart: ["Работай на странице урока — все разделы сайта на панели с разделами, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=50"].forEach((h, i) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; hold("css" + i);
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=51"].forEach((h, i) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; hold("css" + i);
     l.onload = () => { fitBar(); crBar(); rel("css" + i) }; l.onerror = () => rel("css" + i); document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -2562,6 +2562,44 @@
   /* 14.12: в видеоуроке окна видео — внутри круга, вверху (meet.js читает window.sdRing); карточки — только ниже окон (второй по величине вариант окон) */
   const ruVidTop = () => { if (!IN_MEET || typeof window.sdRingInC !== "string" || !window.sdRingInC) return 0; const C = window.sdRingInC.split(",").map(x => +x.split(":")[0]).filter(x => x > 0); return C.length ? C[Math.min(1, C.length - 1)] + 8 : 0 };
   if (IN_MEET) document.addEventListener("mt:top", () => { if (RU.el) { RU.key = ""; ruDraw(0) } });
+  /* 16.12: оглавление значками. Места значков: ряды по хорде круга (до 6 в ряд, до 4 рядов), под рядами — подпись выбранного (capTop);
+     мало значков — поровну в нужное число рядов, блок с подписью по центру круга */
+  function ruSlotsIc(g, m) {
+    const s = Math.max(.86, Math.min(1.22, g.R / 360)), D = Math.round(82 * s), GX = Math.round(30 * s), GY = Math.round(26 * s), CAP = Math.round(70 * s), A = g.Rx - 34, B = g.R - 34, vT = ruVidTop();
+    const mk = k => { const tot = k * (D + GY) - GY + CAP, y0 = Math.max(vT, g.cy - tot / 2), rows = [];
+      for (let i = 0; i < k; i++) { const top = y0 + i * (D + GY), far = Math.max(Math.abs(top - g.cy), Math.abs(top + D - g.cy)), ch = far >= B ? 0 : 2 * A * Math.sqrt(1 - (far / B) ** 2);
+        rows.push({ top, n: Math.min(6, Math.max(0, Math.floor((ch + GX) / (D + GX)))) }) }
+      const capTop = y0 + k * (D + GY) - GY + Math.round(16 * s), far = Math.abs(capTop + 24 * s - g.cy), cw = far >= B ? 260 : 2 * A * Math.sqrt(1 - (far / B) ** 2);
+      return { rows, capTop, capW: Math.round(Math.max(240, Math.min(560, cw * .86))) } };
+    const nR = Math.max(1, Math.min(4, Math.floor((2 * B - 2 * Math.max(0, vT - (g.cy - B)) - CAP + GY) / (D + GY)))), full = mk(nR), per = Math.max(1, full.rows.reduce((a, r) => a + r.n, 0));
+    if (m == null || m >= per) return Object.assign(full, { rows: full.rows.filter(r => r.n), D, GX, per, s });
+    for (let k = 1; k <= nR; k++) { const L = mk(k); if (L.rows.reduce((a, r) => a + r.n, 0) < m) continue;
+      let left = m; L.rows.forEach((r, i) => { const v = Math.min(r.n, Math.ceil(left / (k - i))); r.n = v; left -= v });
+      if (left > 0) L.rows.forEach(r => { const room = Math.min(6, Math.floor((2 * A + GX) / (D + GX))) - r.n; const v = Math.max(0, Math.min(room, left)); r.n += v; left -= v });
+      return Object.assign(L, { rows: L.rows.filter(r => r.n), D, GX, per, s }) }
+    return Object.assign(full, { rows: full.rows.filter(r => r.n), D, GX, per, s });
+  }
+  /* значок пункта: свой (it.glyph) → домашка — домик → номер части / урока / темы / работы → эмодзи в начале названия → номер по порядку.
+     Метка в углу: экзамен (DTZ, MSA…) или уровень; 📌 — «мой урок» */
+  function ruGlyph(it, i) {
+    if (it.glyph) return it.glyph;
+    const tx = String(it.ttl || "").trim(), sub = String(it.sub || ""), emo = (tx.match(/^(\p{Extended_Pictographic}|\p{Regional_Indicator}{2})️?/u) || [])[0], pin = emo === "📌" || /\barr-my\b/.test(it.cls || "");
+    const ex = it.ty || (tx.match(/(?<![\p{L}])(DTZ|MSA|RSA|ЕПД|Interview)(?![\p{L}])/u) || [])[1] || (/\bGoethe\b/.test(tx) ? "Goethe" : "");
+    const lv = (String(it.lv || "").match(/^(Starter|[ABC][12])/) || sub.match(/^(Starter|[ABC][12])\b/) || tx.match(/\b(Starter|[ABC][12])\+?$/) || [])[1] || "";
+    const bd = ex ? (ex === "Goethe" && lv ? "G " + lv : ex) : lv === "Starter" ? "St" : lv;
+    if (/\barr-hw\b/.test(it.cls || "") || /^(домашн|homework|hausaufgabe)/i.test(tx)) return { svg: "home", hw: 1, bd: "" };
+    const n = (tx.match(/(?:^|[\s·])(?:урок|частина|часть|lesson|part|übungsarbeit|lektion|interview|тема|topic)\s*(\d{1,3})\b/iu) || [])[1] || (String(it.no || "").match(/\d+/) || [])[0];
+    if (n) return { t: n, bd, pin };
+    if (emo && !pin) return { t: emo.replace(/️/g, ""), emo: 1, bd };
+    return { t: String(i + 1), bd, pin };
+  }
+  function ruCap() {                         // подпись выбранного значка: название (и строка пояснения) под рядами
+    const c = RU.el && RU.el.querySelector(".arr-cap"), it = RU.items && RU.items[RU.sel]; if (!c) return;
+    if (!it) { c.innerHTML = ""; return }
+    const tl = (it.ttl || "").replace(/^(\p{Extended_Pictographic}|\p{Regional_Indicator}{2})️?\s*/u, "");
+    c.innerHTML = `<b${it.tl ? ` lang="${escA(it.tl)}"` : ""}>${escH(tl)}</b>${it.sub ? `<small>${escH(it.sub)}</small>` : ""}`;
+    c.classList.remove("go"); void c.offsetWidth; c.classList.add("go");
+  }
   function ruShow(spec, pgKey) { RU.spec = spec; if (pgKey !== undefined && pgKey !== RU.pgKey) { RU.pgKey = pgKey; RU.pg = 0 } ruDraw(0) }
   function ruDraw(dir) {
     if (!RU.spec) return; const sp = RU.spec(), g = ruGeo(), t = ART[lang()], k = ARK[lang()], R_ = document.documentElement;
@@ -2585,18 +2623,25 @@
     lab.innerHTML = `<path id="arr-lp" d="M${x0} ${y0}A${ax.toFixed(1)} ${ay.toFixed(1)} 0 0 1 ${x1} ${y1}" fill="none"/><text class="sd-gm-rtx"><textPath href="#arr-lp" startOffset="50%" text-anchor="middle">${escH(ttl.length > 44 ? ttl.slice(0, 43) + "…" : ttl)}</textPath></text>`;
     lab.style.visibility = RU.find ? "hidden" : "";
     /* карточки */
-    const chT = Math.min(1, sp.ch || 1) * .74, items = sp.items || [], S0 = ruSlots(g, null, chT, sp.cw), per = Math.max(1, S0.per); let np = sp.lens ? lensPages(sp.lens, g) : Math.max(1, Math.ceil(items.length / per)); RU.pg = Math.max(0, Math.min(np - 1, RU.pg || 0)); RU.np = np;
-    const show = items.slice(RU.pg * per, RU.pg * per + per), S = ruSlots(g, show.length, chT, sp.cw), box = el.querySelector(".arr-in");
+    const IC = !sp.cards, chT = Math.min(1, sp.ch || 1) * .74, items = sp.items || [], S0 = IC ? ruSlotsIc(g, null) : ruSlots(g, null, chT, sp.cw), per = Math.max(1, S0.per); let np = sp.lens ? lensPages(sp.lens, g) : Math.max(1, Math.ceil(items.length / per)); RU.pg = Math.max(0, Math.min(np - 1, RU.pg || 0)); RU.np = np;
+    const show = items.slice(RU.pg * per, RU.pg * per + per), S = IC ? ruSlotsIc(g, show.length) : ruSlots(g, show.length, chT, sp.cw), box = el.querySelector(".arr-in");
     if (!(RU.sel >= RU.pg * per && RU.sel < RU.pg * per + show.length) || RU.selKey !== RU.pgKey + "|" + items.length) { RU.sel = show.length ? RU.pg * per : -1; RU.selKey = RU.pgKey + "|" + items.length }
     let h = "", j = 0;
-    S.rows.forEach(r => { const n = Math.min(r.n, show.length - j); if (n <= 0) return; const w = n * S.CW + (n - 1) * S.GX, xa = g.cx - w / 2;
+    /* 16.12: оглавление — значками: в круге номер (части, урока, темы) или условный значок; название выбранного — подписью под значками (ruCap) */
+    if (IC) S.rows.forEach(r => { const n = Math.min(r.n, show.length - j); if (n <= 0) return; const w = n * S.D + (n - 1) * S.GX, xa = g.cx - w / 2;
+      for (let q = 0; q < n; q++, j++) { const it = show[j], i = RU.pg * per + j, gl = ruGlyph(it, i), tip = [it.ttl, it.sub].filter(Boolean).join(" · ");
+        h += `<button type="button" class="arr-card arr-ic${it.cls ? " " + it.cls : ""}${gl.hw ? " arr-hw" : ""}${i === RU.sel ? " sel" : ""}" role="listitem" data-i="${i}" title="${escA(tip)}" aria-label="${escA(tip)}" style="left:${Math.round(xa + q * (S.D + S.GX))}px;top:${Math.round(r.top)}px;width:${S.D}px;height:${S.D}px;--arz:${S.s.toFixed(3)};--ard:${(j * .035).toFixed(3)}s">` +
+          `<i class="arr-g${gl.emo ? " emo" : gl.svg ? " svg" : ""}${gl.t && [...gl.t].length > 2 ? " l3" : ""}" aria-hidden="true">${gl.svg ? `<svg viewBox="0 0 24 24">${RIM_SVG[gl.svg] || RIM_SVG.dot}</svg>` : escH(gl.t)}</i>` +
+          (gl.bd ? `<em class="arr-bd" aria-hidden="true">${escH(gl.bd)}</em>` : "") + (gl.pin ? `<em class="arr-pin" aria-hidden="true">📌</em>` : "") + `</button>` } });
+    if (IC && show.length) h += `<div class="arr-cap" style="left:${Math.round(g.cx - S.capW / 2)}px;top:${Math.round(S.capTop)}px;width:${S.capW}px;--arz:${S.s.toFixed(3)}" aria-live="polite"></div>`;
+    if (!IC) S.rows.forEach(r => { const n = Math.min(r.n, show.length - j); if (n <= 0) return; const w = n * S.CW + (n - 1) * S.GX, xa = g.cx - w / 2;
       /* 14.12 (вечер): внутри круга — только название карточки; подзаголовок, дата, уровень, части урока, домашка, 🔗 — иконками на ободке (ruCl) для выбранной карточки */
       for (let q = 0; q < n; q++, j++) { const it = show[j], i = RU.pg * per + j;
         h += `<button type="button" class="arr-card${it.cls ? " " + it.cls : ""}${i === RU.sel ? " sel" : ""}" role="listitem" data-i="${i}" style="left:${Math.round(xa + q * (S.CW + S.GX))}px;top:${Math.round(r.top)}px;width:${S.CW}px;height:${S.CH}px;--arz:${S.s.toFixed(3)};--ard:${(j * .035).toFixed(3)}s">` +
           `<b${it.tl ? ` lang="${escA(it.tl)}"` : ""}>${escH(it.ttl)}</b></button>` } });
     if (sp.lens) { h = ""; lensShowPage(sp.lens, RU.pg); lensFitApp(sp.lens, g) } else { lensOff(); if (!items.length) h = `<p class="arr-none" style="left:${g.cx - 180}px;top:${g.cy - 30}px">${escH(sp.none || t.none)}</p>`;
     }
-    box.className = "arr-in" + (dir ? " arr-go" + (dir > 0 ? "n" : "p") : ""); box.innerHTML = h; RU.items = items;
+    box.className = "arr-in" + (dir ? " arr-go" + (dir > 0 ? "n" : "p") : ""); box.innerHTML = h; RU.items = items; ruCap();
     /* ободок */
     RU.g = g; RU.sp = sp;
     const B = (sp.rim || []).slice();
@@ -2622,7 +2667,7 @@
     if (allW.includes(tx)) return Object.assign({}, b, { svg: "all", ico: "", t: b.t || tx, wide: 0 });
     if (tx === "Starter") return Object.assign({}, b, { ico: "St", t: b.t || tx });
     const words = tx.match(/[\p{L}]{3,}/gu) || [];
-    if (!words.length || /^(Lvl|DTZ|MSA|RSA|ЕПД)\b/.test(tx) || /^(Goethe)$/.test(tx)) return b;
+    if (!words.length || /^(Lvl|DTZ|MSA|RSA|ЕПД)(?![\p{L}])/u.test(tx) || /^(Goethe)$/.test(tx)) return b;
     const num = tx.match(/[\d…][\d\s.,:\/…]*/), emo = [...tx].find(c => /\p{Extended_Pictographic}/u.test(c)), tip = [b.t, tx].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).join(" · ");
     if (b.lab) return Object.assign({}, b, num && num[0].replace(/[\s.,:]+$/, "") ? { ico: (emo ? emo + " " : "") + num[0].trim(), t: tip } : emo ? { ico: emo, t: tip, wide: 0 } : { svg: "info", ico: "", t: tip, wide: 0, lab: 0, tip: 1 });
     return Object.assign({}, b, emo ? { ico: emo, wide: 0, t: b.t || tx } : { svg: "dot", ico: "", wide: 0, t: b.t || tx });
@@ -2658,7 +2703,7 @@
   function ruSel(i, quiet) {
     if (i === RU.sel || !RU.el) return; RU.sel = i;
     RU.el.querySelectorAll(".arr-card").forEach(c => c.classList.toggle("sel", +c.dataset.i === i));
-    if (!quiet) ruRimPaint(true);
+    ruCap(); if (!quiet) ruRimPaint(true);
   }
   function ruRimPaint(flash) {
     const el = RU.el, g = RU.g, sp = RU.sp; if (!el || !g || !sp) return; const t = ART[lang()];
@@ -2701,7 +2746,7 @@
     if (e.target.closest(".arr-lk a")) return;                         // ссылка внутри карточки (часть урока, домашка) — сама
     const c = e.target.closest(".arr-card");
     if (c) { const i = +c.dataset.i, it = RU.items[i]; if (!it) return; pop.hidden = true;
-      if (RU.touch && i !== RU.sel && (it.links || []).length) { RU.touch = false; ruSel(i); return }      // сенсорный экран: первое касание — подробности на ободке, второе — открыть
+      if (RU.touch && i !== RU.sel && ((it.links || []).length || c.classList.contains("arr-ic"))) { RU.touch = false; ruSel(i); return }      // сенсорный экран: первое касание — подробности на ободке, второе — открыть
       RU.touch = false; if (it.act) return it.act(); if (it.href) location.href = it.href; return }
     const b = e.target.closest(".arr-rb"); if (!b || b.disabled) return; const o = RU.rim[+b.dataset.b]; if (!o) return; const sp = RU.spec();
     if (o.href) { if (/^#px/.test(o.href)) { e.preventDefault(); const el_ = LR.px[+o.href.slice(3)]; if (el_) el_.click() } return }
@@ -2897,7 +2942,7 @@
     const app = document.getElementById("app"), L = LRT[lang()]; LR.px = []; const items = [], lvs = []; let lv = "";
     app.querySelectorAll("h2,.tile").forEach(e => { if (e.matches("h2")) { lv = lrTxt(e); lvs.push(lv); return }
       const sp = e.querySelectorAll("span"), name = lrTxt(sp[sp.length - 1]), no = lrTxt(e.querySelector(".no"));
-      items.push({ ttl: name, tl: "de", sub: [lv, no].filter(Boolean).join(" · "), lv, cls: /done|ok/.test(e.className) ? "arr-ok" : /cur|now|next/.test(e.className) ? "arr-my" : "", act: () => e.click() }) });
+      items.push({ ttl: name, tl: "de", sub: [lv, no].filter(Boolean).join(" · "), lv, no, cls: /done|ok/.test(e.className) ? "arr-ok" : /cur|now|next/.test(e.className) ? "arr-my" : "", act: () => e.click() }) });
     if (LR.mlv && !lvs.includes(LR.mlv)) LR.mlv = "";
     const rim = lvs.length > 1 ? [""].concat(lvs).map((v, i) => ({ deg: 66 + i * 10, ico: v || L.all, t: v || L.all, wide: 1, on: (LR.mlv || "") === v, fn: () => { LR.mlv = v; RU.pg = 0; ruDraw(0) } })) : [];
     const home = app.querySelector("header.top a.home"); if (home) rim.push({ deg: -44, ico: "⌂", t: home.title || "", fn: () => home.click() });
