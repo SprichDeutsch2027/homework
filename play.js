@@ -600,7 +600,23 @@
   page.addEventListener("input", e => { const gp = e.target.closest && e.target.closest(".gap[data-ph]"); if (gp) gp.classList.toggle("gm-phe", !txt(gp).trim()) }, true);
   phSet();
   /* 15.12: сопоставления в круге — все пары страницы соединены верно (по ключу check.json) → «колесо» и через 1,6 с следующая страница (у обоих экранов:
-     решение одно и то же, поэтому переход тоже; кто уже перешёл по синхронизации — у того ничего не происходит). Цвета пар не меняем — ответ не подсвечиваем. */
+     решение одно и то же, поэтому переход тоже; кто уже перешёл по синхронизации — у того ничего не происходит). Цвета пар не меняем.
+     16.12 (вечер, просьба преподавателя): верно соединённая пара (по ключу) — зелёный ободок у обеих половинок (класс gm-mok, mtPaint);
+     неверную не помечаем, пару разъединили — ободок уходит. В круге и на листе. */
+  function mtPaint() {
+    page.querySelectorAll(":scope>.ex").forEach(ex => { const m = ex.querySelector(".match"); if (!m) return;
+      const g = G.find(x => x.el === ex), key = g && mKey(g), good = new Set();
+      if (key) { const cells = [...m.children].filter(x => !/^(svg)$/i.test(x.tagName) && !x.classList.contains("sd-gm-thr") && !x.classList.contains("lx-lines")), L = [];
+        for (let i = 0; i + 2 < cells.length; i += 3) L.push(cells[i]);
+        const R_ = [...m.querySelectorAll(".ia-mr.ia-c")];
+        L.forEach((l, i) => { if (!key[i] || !l.classList.contains("ia-c")) return; const c = l.style.getPropertyValue("--ia-bd"); if (!c) return;
+          const r = R_.find(x => x.style.getPropertyValue("--ia-bd") === c); if (r && mtLetter(r) === key[i]) { good.add(l); good.add(r) } }) }
+      m.querySelectorAll(".ia-ml,.ia-mr").forEach(x => { const on = good.has(x); if (x.classList.contains("gm-mok") !== on) x.classList.toggle("gm-mok", on) }) });
+  }
+  let mpT = 0; new MutationObserver(ms => { if (!ms.some(m => m.target.closest && m.target.closest(".match") && !(m.type === "attributes" && m.attributeName === "class" && m.oldValue != null && m.oldValue.replace(/\s*gm-mok/g, "") === String(m.target.className).replace(/\s*gm-mok/g, "")))) return;
+    clearTimeout(mpT); mpT = setTimeout(() => { try { mtPaint() } catch (e) { } }, 200) })
+    .observe(page, { subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ["class", "style"], childList: true });
+  setTimeout(() => { try { mtPaint() } catch (e) { } }, 1500);
   var mtT = 0;
   const mtLetter = c => ((c && c.querySelector(".n") || {}).textContent || "").trim().replace(/[.)]/g, "").toLowerCase();
   function mtEval() {
@@ -2851,6 +2867,7 @@ html.gm-mir .match .gm-mL{grid-column:1}html.gm-mir .match .gm-mC{grid-column:2}
 :is(html.gm-ring,html.gm-mir) .ex .match :is(.ia-ml,.ia-mr):hover{background:#EAF0F7}
 :is(html.gm-ring,html.gm-mir) .ex .match :is(.ia-ml,.ia-mr).ia-c{background:color-mix(in srgb,var(--ia-bd,#7A93B5) 14%,transparent)}
 :is(html.gm-ring,html.gm-mir) .ex .match :is(.ia-ml,.ia-mr).ia-sel{background:#E3ECF8;box-shadow:0 0 0 2px #4E78B0!important}
+:is(html.gm-ring,html.gm-mir,html) .ex .match :is(.ia-ml,.ia-mr,.lx-ml,.lx-mr).gm-mok{box-shadow:0 0 0 3px #2FA35A!important;transition:box-shadow .2s}
 :is(html.gm-ring,html.gm-mir) .gm-puz .match .ia-ml::after{display:none}
 .gm-ck-in{animation:gm-ck .45s cubic-bezier(.2,.9,.3,1) both}
 @keyframes gm-ck{from{opacity:0;transform:translateX(var(--ckd,26px))}}
