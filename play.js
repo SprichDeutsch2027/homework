@@ -490,19 +490,42 @@
   const fxBankOf = g => g.el.querySelector(".box.ia-bank") || (FX.g === g && FX.bank ? FX.bank : null);
   const fxCan = (g, K) => !!(K && K.kind === "list" && K.U.length >= 2);       // 13.12: сцена — для всех упражнений-списков (пункты)
   const fxWant = (g, K) => fxPref() && fxCan(g, K);
-  function keyAll(g, gap) {
+  function keyEntry(g, gap) {               // строка ключа (check.json) для пропуска: по порядку пропусков, иначе по номеру пункта
     const E = window.siteLX && window.siteLX.ex(g.num); if (!E || !Array.isArray(E.a)) return null;
     const all = [...g.el.querySelectorAll(".gap.ia-w")], gi = all.indexOf(gap); if (gi < 0) return null; let e = null;
     if (E.a.length === all.length) e = E.a[gi];
     else { const p = gap.closest("p,li"), n = p && parseInt(((p.querySelector(".n") || {}).textContent || ""), 10); if (p && n > 0 && p.querySelectorAll(".gap.ia-w").length === 1) e = E.a[n - 1] }
-    if (!e) return null; const out = [];
+    return e || null;
+  }
+  function keyAll(g, gap) {
+    const e = keyEntry(g, gap); if (!e) return null; const out = [];
     [e.a].concat(e.alt == null ? [] : e.alt).forEach(x => String(x || "").split(/\s+\/\s+|\(|\)/).forEach(y => { y = fNorm(y); if (y) out.push(y) }));
     return out.length ? out : null;
   }
   const sNorm = x => fNorm(x).replace(/[«»"„“”'’–—-]/g, " ").replace(/\s+/g, " ").trim();
   const longKey = K => K.some(k => k.split(" ").length > 3);       // длинный ответ (фраза, перевод): «верно» — только при точном совпадении, иначе нейтрально
+  /* 16.12 (просьба преподавателя): неполный ответ в пропуске части урока засчитывается. Ответ по ключу — выражение или предложение (3+ слова),
+     вписано меньше слов (одно слово или пару букв), и всё вписанное — из ответа: слово целиком, его начало от 2 букв или слово с одной опечаткой (от 4 букв).
+     Тогда пропуск зелёный, а по Enter или при выходе из поля в нём проявляется полный ответ (дописанное подсвечено, как у опечатки).
+     Слово, которого в ответе нет, — как раньше (не засчитано). Короткие ответы (1–2 слова: формы, окончания, ins Kino) — строго, как раньше.
+     Только части урока (lessons/<урок>/partN.html), не Архив и не доп. упражнения. Проверка — node tools/part_ok_test.js */
+  const PART_PG = /\/lessons\/[^/]+\/part\d+\.html$/.test(location.pathname), PART_MIN = 3;
+  const pN = s => String(s || "").toLowerCase().normalize("NFC").replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue")
+    .replace(/['’`´]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim().split(" ").filter(Boolean);
+  const pLev1 = (a, b) => { if (Math.abs(a.length - b.length) > 1) return false; let i = 0; while (i < a.length && a[i] === b[i]) i++;
+    return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) };
+  function partOf(t, k) {                   // t — вписанное, k — ответ ключа: верный кусок?
+    const S = pN(t), W = pN(k); if (W.length < PART_MIN || !S.length || S.length >= W.length || S.join("").length < 2) return false;
+    const used = W.map(() => false), fit = (s, w) => s === w ? 3 : s.length >= 2 && w.startsWith(s) ? 2 : s.length >= 4 && pLev1(s, w) ? 1 : 0;
+    return S.every(s => { let bj = -1, bv = 0; W.forEach((w, j) => { if (!used[j]) { const v = fit(s, w); if (v > bv) { bv = v; bj = j } } }); if (bj < 0) return false; used[bj] = true; return true });
+  }
+  function partFull(g, gap, t) {            // полный ответ ключа, кусок которого вписан, или null
+    if (!PART_PG || !t) return null; const e = keyEntry(g, gap); if (!e) return null; const A = [];
+    [e.a].concat(e.alt == null ? [] : e.alt).forEach(x => String(x || "").split(/\s+\/\s+/).forEach(y => { y = y.replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim(); if (y && !/…|\.\.\./.test(y)) A.push(y) }));
+    return A.find(a => partOf(t, a)) || null;
+  }
   const fxState = (g, gap) => { const t = sNorm(txt(gap)); if (!t) return ""; const K = keyAll(g, gap); if (!K) return "fill"; const KK = K.map(sNorm);
-    return KK.includes(t) ? "ok" : longKey(KK) ? "fill" : "bad" };
+    return KK.includes(t) || partFull(g, gap, txt(gap)) ? "ok" : longKey(KK) ? "fill" : "bad" };
   function itemKey(g, it) {                 // ответ пункта из ключа: по номеру пункта, иначе по порядку
     const E = window.siteLX && window.siteLX.ex(g.num); if (!E || E.m === "open" || !Array.isArray(E.a)) return null;
     const n = parseInt(((it.querySelector(".n") || {}).textContent || ""), 10), U = (g.ckK && g.ckK.U) || [], e = n > 0 ? E.a[n - 1] : E.a[U.indexOf(it)];
@@ -703,10 +726,16 @@
     const f = f0.replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim(), K = keyAll(g, gap) || [];
     if (t === f || K.includes(fNorm(t))) { gap.classList.add("fx-ok"); cheer(); return next() }
     const r = levMark(t, f), lim = Math.max(1, Math.round([...f].length * .4));
-    if (t.length < 2 || r.d > lim) { gap.classList.remove("fx-ok"); fxPulse(gap, "fx-shake", 600); oops(g, null, gap); return }
-    fxFix(g, gap, f, r.mark); next();
+    if (t.length >= 2 && r.d <= lim) { fxFix(g, gap, f, r.mark); return next() }
+    const pf = partFull(g, gap, t); if (pf) { gap._typed = false; fxFix(g, gap, pf, levMark(t, pf).mark); return next() }       // 16.12: верный кусок → полный ответ
+    gap.classList.remove("fx-ok"); fxPulse(gap, "fx-shake", 600); oops(g, null, gap);
   }, true);
-  document.addEventListener("input", e => { const gap = e.target.closest && e.target.closest(".gap.ia-w"); if (gap && !gap._fx && !(FX.on && FX.g && FX.g.el.contains(gap))) gap.classList.remove("fx-ok", "fx-wr") }, true);
+  document.addEventListener("input", e => { const gap = e.target.closest && e.target.closest(".gap.ia-w"); if (gap && e.isTrusted) gap._typed = true;
+    if (gap && !gap._fx && !(FX.on && FX.g && FX.g.el.contains(gap))) gap.classList.remove("fx-ok", "fx-wr") }, true);
+  /* 16.12: вышли из пропуска, где вписан верный кусок ответа (своей рукой, не синхронизацией) — в нём проявляется полный ответ */
+  document.addEventListener("focusout", e => { const gap = e.target.closest && e.target.closest(".gap.ia-w"); if (!gap || !gap._typed || gap._fx || !PART_PG) return; gap._typed = false;
+    const g = G.find(x => x.el && x.el.contains(gap)), t = txt(gap); if (!g || !t) return; const pf = partFull(g, gap, t);
+    if (pf && sNorm(pf) !== sNorm(t)) setTimeout(() => { if (!gap._fx && gap.isConnected && txt(gap) === t) fxFix(g, gap, pf, levMark(t, pf).mark) }, 0) }, true);
   function fxJudge(g, gap, anim) { if (FX.on && FX.g === g) fxEval(g, anim, gap) }
   /* 14.12 (вечер): слово использовано / освободилось — орбиты перекладываются (без «прыжков» при простом выборе слова) */
   let fxChT = 0; new MutationObserver(() => { if (!FX.on || !FX.bank || !FX.g) return; clearTimeout(fxChT); fxChT = setTimeout(() => {
