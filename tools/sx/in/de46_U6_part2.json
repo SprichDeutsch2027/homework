@@ -1,0 +1,70 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de46_U6_part2_0",
+   "s": "Wo? oder Wohin?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de46_U6_part2_1",
+   "s": "Meer und schwimmen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de46_U6_part2_2",
+   "s": "Lobby vor dem Eingang.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de46_U6_part2_3",
+   "s": "Erdgeschoss neben der Bar.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de46_U6_part2_4",
+   "s": "Ja, unten im Wintergarten, gleich hinter der Treppe.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de46_U6_part2_5",
+   "s": "Ganz oben unter dem Dach.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de46_U6_part2_6",
+   "s": "Nein, der ist auf der anderen Straßenseite.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de46_U6_part2_7",
+   "s": "Frag doch mal an der Rezeption.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de46_U6_part2_8",
+   "s": "Im Speisesaal, auf dem Tisch am Fenster.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de46_U6_part2_9",
+   "s": "Ja, er ist in meiner Jacke.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de46_U6_part2_10",
+   "s": "An die Garderobe, bitte.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de46_U6_part2_11",
+   "s": "Da trocknet sie schneller.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de46_U6_part2_12",
+   "s": "Auf der ruhigen Seite sind wir komplett ausgebucht.",
+   "src": "part2.html"
+  }
+ ]
+}
