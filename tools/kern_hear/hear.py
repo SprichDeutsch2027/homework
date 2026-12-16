@@ -209,9 +209,40 @@ def llm_janitor():
 LOCK = threading.Lock()
 def slug(s): return re.sub(r"[^\w.-]+", "_", str(s or "ученик"), flags=re.U).strip("_")[:40] or "uchenik"
 def jl_write(day, stu, rec):
+    if disk_check()["level"] == "stop": return
     d = os.path.join(DATA, day); os.makedirs(d, exist_ok=True)
     with LOCK, open(os.path.join(d, slug(stu) + ".jsonl"), "a", encoding="utf-8") as f: f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+# ---------------- место на диске (страховка, 16.12) ----------------
+# свободно < disk_audio_gb (20 ГБ) — звук больше не сохраняется (текст, разбор и обучение идут дальше); < disk_min_gb (3 ГБ) — не пишется и дневник.
+# При переходе в тревогу — письмо преподавателю (reports/<день>-disk/mail.json → mailer). Проверка раз в 10 минут и перед каждым сохранением звука.
+DISK = {"free": None, "level": "ok", "at": 0.0}
+def disk_check(force=False):
+    if not force and time.time() - DISK["at"] < 600: return DISK
+    try: free = shutil.disk_usage(BASE).free / 1e9
+    except Exception: return DISK
+    lvl = "ok" if free >= float(CFG.get("disk_audio_gb", 20)) else ("noaudio" if free >= float(CFG.get("disk_min_gb", 3)) else "stop")
+    if lvl != "ok" and lvl != DISK["level"]:
+        try:
+            d = os.path.join(REP, today() + "-disk"); os.makedirs(d, exist_ok=True); mp = os.path.join(d, "mail.json")
+            if not os.path.isfile(mp):
+                du = {}
+                for n in ("clips", "data", "model", "hf", "reports", "audio"):
+                    pth = os.path.join(BASE, n); tot = 0
+                    for r_, _, fs in os.walk(pth):
+                        for f_ in fs:
+                            try: tot += os.path.getsize(os.path.join(r_, f_))
+                            except OSError: pass
+                    du[n] = round(tot / 1e9, 2)
+                txt = (f"На Mac свободно {free:.1f} ГБ. " + ("«Слух» перестал сохранять звук (текст и разбор продолжаются)." if lvl == "noaudio" else "«Слух» перестал сохранять и звук, и дневник.")
+                       + "\nСколько занимает папка kern, ГБ: " + ", ".join(f"{k} {v}" for k, v in du.items())
+                       + "\nЧто сделать: освободить место на Mac (Корзина, Загрузки, старые видео) или уменьшить keep_days / keep_train_days в kern.json. Звук снова сохраняется сам, когда свободно больше " + str(CFG.get("disk_audio_gb", 20)) + " ГБ.")
+                json.dump({"subject": f"⚠️ Sprich-Kern: на Mac мало места — {free:.0f} ГБ", "text": txt, "files": [], "sent": False}, open(mp, "w", encoding="utf-8"), ensure_ascii=False)
+            log("⚠ место на диске:", round(free, 1), "ГБ —", lvl)
+        except Exception: traceback.print_exc()
+    elif lvl == "ok" and DISK["level"] != "ok": log("место на диске снова в норме:", round(free, 1), "ГБ")
+    DISK.update(free=round(free, 1), level=lvl, at=time.time()); return DISK
 def clip_save(cid, pcm):
+    if disk_check()["level"] != "ok": return
     day = cid[:10]; d = os.path.join(CLIPS, day); os.makedirs(d, exist_ok=True); wav = os.path.join(d, cid + ".wav")
     with wave.open(wav, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000); w.writeframes(pcm)
     if shutil.which("afconvert"):                                   # macOS: AAC 24 кбит/с — в ~10 раз меньше
@@ -489,7 +520,7 @@ class H(http.server.BaseHTTPRequestHandler):
             if STATS["day"] != today(): STATS.update(day=today(), sec=0.0, n=0)
             return self.send(200, {"v": V, "engine": ENGINE["name"], "model": CFG["model"], "ready": ENGINE["ready"], "err": ENGINE["err"], "queue": JOBS.qsize(), "llm": CFG.get("llm") if LLM["m"] is not None else "", "loaded": WH["loaded"],
                                    "night": {k: NIGHT[k] for k in ("busy", "pending", "done", "err", "model", "last")}, "ft": {"run": bool(FT_PID()), "active": AM["info"].get("path", ""), "since": AM["info"].get("since", ""), "wer": AM["info"].get("wer")},
-                                   "today": {"min": round(STATS["sec"] / 60, 1), "n": STATS["n"]}})
+                                   "today": {"min": round(STATS["sec"] / 60, 1), "n": STATS["n"]}, "disk": {k: disk_check()[k] for k in ("free", "level")}})
         if u.path == "/kern": return self.send(200, open(os.path.join(BASE, "review.html"), encoding="utf-8").read(), "text/html; charset=utf-8")
         if u.path == "/days": return self.send(200, sorted([d for d in os.listdir(DATA) if re.match(r"\d{4}-\d\d-\d\d$", d)], reverse=True)[:60])
         if u.path == "/items": return self.send(200, day_items((q.get("d") or [today()])[0][:10]))
