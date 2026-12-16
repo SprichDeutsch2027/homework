@@ -576,6 +576,33 @@
   }
   async function countCams() { try { S.cams = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "videoinput").length } catch (e) { S.cams = 0 } }
 
+  /* ---------- голос не рвётся (16.12) ----------
+     sdpVoice — правка описания звонка (PeerJS sdpTransform, у обоих: и в call, и в answer): у Opus включено восстановление потерянных
+     кусочков (useinbandfec=1), DTX выключен, а дублирование звука RED (red/48000/2, Chrome, Edge, Safari) ставится первым — каждый
+     пакет несёт копию предыдущего, и потеря одного пакета не слышна. Браузер без RED его просто не предложит — останется Opus с FEC.
+     Подпись преподавателя (отпечаток DTLS) не трогаем: меняются только строки звука. */
+  function sdpVoice(sdp) {
+    try {
+      if (typeof sdp !== "string") return sdp;
+      const L = sdp.split("\r\n"), opus = new Set(), red = new Set(); let au = false;
+      L.forEach(l => { if (/^m=/.test(l)) au = /^m=audio /.test(l); if (!au) return;
+        let m = l.match(/^a=rtpmap:(\d+) opus\/48000/i); if (m) opus.add(m[1]); m = l.match(/^a=rtpmap:(\d+) red\/48000/i); if (m) red.add(m[1]) });
+      if (!opus.size) return sdp;
+      const noRed = LS("sd_meet_nored") === "1";                     // только для проверки: без RED
+      let first = true; au = false;
+      const out = L.map(l => {
+        if (/^m=/.test(l)) { au = /^m=audio /.test(l);
+          if (au && first && red.size && !noRed) { first = false; const p = l.split(" "), pt = p.slice(3); return p.slice(0, 3).concat(pt.filter(x => red.has(x)), pt.filter(x => !red.has(x))).join(" ") }
+          if (au) first = false; return l }
+        if (!au) return l;
+        const m = l.match(/^a=fmtp:(\d+) (.*)$/); if (!m || !opus.has(m[1])) return l;
+        let f = m[2].split(";").map(x => x.trim()).filter(x => x && !/^(useinbandfec|usedtx)=/i.test(x));
+        f.push("useinbandfec=1", "usedtx=0"); return "a=fmtp:" + m[1] + " " + f.join(";") });
+      return out.join("\r\n");
+    } catch (e) { return sdp }
+  }
+  const VO = { sdpTransform: sdpVoice };
+
   /* ---------- серверы для соединения ---------- */
   const STUN = [{ urls: ["stun:stun.cloudflare.com:3478", "stun:stun.l.google.com:19302"] }];
   /* TURN (Code.gs v19): пароль на 2 часа, свой на каждый вход. Ученику выдаётся, только пока преподаватель в комнате (он шлёт act: live раз в 4 минуты),
@@ -622,7 +649,7 @@
 
   /* ---------- вход в звонок ---------- */
   async function join() {
-    S.ended = false; S.busyN = 0; S.two = S.role === "t" && twoGet(S.code); S.B = null; S.rel = {}; S.mate = null;
+    S.ended = false; S.busyN = 0; S.failN = 0; S.relay = false; S.two = S.role === "t" && twoGet(S.code); S.B = null; S.rel = {}; S.mate = null;
     S.pron = S.role === "t" && LS("sd_meet_pron") === "1"; S.rPz = false;   // 🗣 режим произношения: у преподавателя — как в прошлый раз, ученику его включит преподаватель
     try { S.local = await getMedia() }
     catch (e) {
@@ -690,7 +717,7 @@
   }
   /* В урок входит одно устройство ученика — то, что пришло первым (номер — sessionStorage sd_meet_lock_<код>). Другое устройство —
      только если преподаватель нажмёт «Пустити»; «Ні» — устройству приходит deny, и оно больше не звонит. */
-  const takeCall = c => { if (S.call && S.call !== c) { const o = S.call; S.call = null; try { o.close() } catch (e) { } } S.call = c; c.answer(S.local); wireCall(c); status("connecting") };
+  const takeCall = c => { if (S.call && S.call !== c) { const o = S.call; S.call = null; try { o.close() } catch (e) { } } S.call = c; c.answer(S.local, VO); wireCall(c); status("connecting") };
   const takeConn = d => { if (S.conn && S.conn !== d) { const o = S.conn; S.conn = null; try { o.close() } catch (e) { } } S.conn = d; wireConn(d) };
   const denyX = x => { try { if (x.type === "data" || x.send) { const go = () => { try { x.send({ t: "deny" }) } catch (e) { } setTimeout(() => { try { x.close() } catch (e) { } }, 400) }; x.open ? go() : x.on("open", go) } else x.close() } catch (e) { } };
   S.deny = new Set();
@@ -716,6 +743,15 @@
         else { SS("sd_meet_lock_" + S.code, P.peer); if (P.conn) takeConn(P.conn); if (P.call) takeCall(P.call) } }
       else { S.deny.add(P.peer); P.call && denyX(P.call); P.conn && denyX(P.conn) } };
   }
+  /* Запасной путь (16.12): прямое соединение дважды подряд не поднялось (или рвалось в первые 20 с) — следующие звонки ученика
+     только через TURN (iceTransportPolicy "relay"; у Cloudflare есть и TCP/TLS на порту 443 — проходит там, где UDP режут). Через TURN тоже
+     дважды не вышло — снова все пути. Так до конца урока; преподавателю ничего менять не нужно. */
+  function relayPick() {
+    if ((S.failN || 0) >= 2 && hasTurn(S.ice)) { S.relay = !S.relay; S.failN = 0 }
+    if (!hasTurn(S.ice)) S.relay = false;
+    const pol = S.relay ? "relay" : "all";
+    Object.values(S.peers || {}).forEach(p => { try { p.options.config.iceTransportPolicy = pol } catch (e) { } });
+  }
   function stopPeer() { const a = S.peers; S.peers = null; S.peer = null; clearTimeout(S.fbT); if (a) Object.values(a).forEach(p => { try { p.destroy() } catch (e) { } }) }
   function dial() {
     clearTimeout(S.dialT);
@@ -727,10 +763,12 @@
     if (S.call && S.live) return;
     if (S.call) { const o = S.call; S.call = null; try { o.close() } catch (e) { } }
     if (S.conn) { const o = S.conn; S.conn = null; try { o.close() } catch (e) { } }
-    const c = S.call = P.call(TID(), S.local); if (!c) { S.dialT = setTimeout(dial, 3000); return }
+    relayPick();
+    const c = S.call = P.call(TID(), S.local, VO); if (!c) { S.dialT = setTimeout(dial, 3000); return }
     wireCall(c);
     S.conn = P.connect(TID(), { reliable: true }); if (S.conn) wireConn(S.conn);
-    S.dialT = setTimeout(() => { if (!S.live && S.call === c) dial() }, 15000);      // не соединилось за 15 с — заново
+    S.dialT = setTimeout(() => { if (S.call === c && !(c.peerConnection && okState(c.peerConnection))) { S.failN = (S.failN || 0) + 1;   // не соединилось за 15 с — заново
+      if (S.live) { S.failCnt = true; lost(); S.failCnt = false } else dial() } }, 15000);                    // (S.live ставит уже приход описания видео, а путь мог так и не подняться)
   }
 
   /* ---------- звонок ---------- */
@@ -762,8 +800,19 @@
     let h = 0; try { h = (tr.getSettings() || {}).height || 0 } catch (e) { }
     if (!h) return 1; return Math.max(1, +(h / Math.max(120, L.h / k)).toFixed(2));
   }
+  /* Память ступени (16.12): переподключились — начинаем не с полного качества (оно только что не шло), а на ступень выше последней,
+     и поднимаемся сами, если стало лучше. Помним 10 минут, по собеседнику (c.peer), в sessionStorage — и после перезагрузки страницы.
+     Свой интернет явно слабый (navigator.connection: 2g/3g, «экономия трафика», < 1 Мбит/с) — сразу со ступени 2. */
+  const adMem = () => jp(SS("sd_meet_ad_" + S.code), {});
+  function adSave(c) { if (!c || !c.peer || !c._ad || isRel(c)) return; const m = adMem(); m[c.peer] = { lv: c._ad.lv, at: Date.now() }; SS("sd_meet_ad_" + S.code, JSON.stringify(m)) }
+  function netGuess() { try { const n = navigator.connection; if (!n) return 0; if (n.saveData || /(^|-)(2g|3g)$/.test(n.effectiveType || "")) return 2; if (n.downlink && n.downlink < 1) return 1 } catch (e) { } return 0 }
+  function adOf(c) {
+    if (c._ad) return c._ad;
+    const r = adMem()[c.peer], mem = r && Date.now() - r.at < 10 * 60e3 ? Math.max(0, Math.min(3, r.lv - 1)) : 0;
+    return (c._ad = { lv: isRel(c) ? 0 : Math.max(mem, netGuess()), bad: 0, good: 0, t0: Date.now() });
+  }
   function capBitrate(c) {
-    try { const pc = c.peerConnection; if (!pc) return; const L = ceilOf(c), lv = AD[Math.min((c._ad && c._ad.lv) || 0, AD.length - 1)];
+    try { const pc = c.peerConnection; if (!pc) return; const L = ceilOf(c), lv = AD[Math.min(adOf(c).lv, AD.length - 1)];
       pc.getSenders().forEach(s => { if (!s.track) return; const p = s.getParameters(); if (!p.encodings || !p.encodings.length) p.encodings = [{}]; const e = p.encodings[0];
         if (s.track.kind === "audio") { e.priority = "high"; e.networkPriority = "high"; if (S.pron) e.maxBitrate = 64000; else delete e.maxBitrate }
         else if (!lv.b) e.active = false;
@@ -774,20 +823,22 @@
   const okState = pc => /^(connected|completed)$/.test(pc.connectionState || pc.iceConnectionState || "");
   async function adaptOne(c) {
     const pc = c.peerConnection; if (!okState(pc)) return; let r; try { r = await pc.getStats() } catch (e) { return }
-    const ad = c._ad || (c._ad = { lv: 0, bad: 0, good: 0, t0: Date.now() });
+    const ad = adOf(c);
     let fl = -1, rtt = 0, aob = 0, selId = "";
     r.forEach(x => { if (x.type === "remote-inbound-rtp") { if (x.fractionLost != null) fl = Math.max(fl, x.fractionLost); if (x.roundTripTime) rtt = Math.max(rtt, x.roundTripTime) }
       if (x.type === "transport" && x.selectedCandidatePairId) selId = x.selectedCandidatePairId });
     r.forEach(x => { if (x.type === "candidate-pair" && ((selId && x.id === selId) || (!selId && x.nominated && x.state === "succeeded"))) { aob = x.availableOutgoingBitrate || 0; if (!rtt && x.currentRoundTripTime) rtt = x.currentRoundTripTime } });
     ad.fl = fl; ad.rtt = rtt;
-    if (Date.now() - ad.t0 < 15000 || fl < 0) return;                // первые 15 с канал только разгоняется
+    if (fl < 0) return;
+    const warm = Date.now() - ad.t0 < 15000;                          // первые 15 с канал только разгоняется — вниз только при явных потерях
     const want = Math.round(ceilOf(c).br * AD[Math.min(ad.lv, 3)].b);
-    const bad = fl > .05 || rtt > .45 || (ad.lv < 4 && aob > 0 && aob < want * .5), good = fl < .02 && rtt < .3;
+    const bad = warm ? (fl > .12 || rtt > .8) : (fl > .05 || rtt > .45 || (ad.lv < 4 && aob > 0 && aob < want * .5)), good = !warm && fl < .02 && rtt < .3;
+    if (warm && !bad) return;
     const was = ad.lv;
     if (bad) { ad.good = 0; ad.bad++; if ((ad.lv < 3 && ad.bad >= 2) || (ad.lv === 3 && ad.bad >= 5)) { ad.lv++; ad.bad = 0 } }
     else if (good) { ad.bad = 0; ad.good++; if (ad.lv > 0 && ad.good >= 10) { ad.lv--; ad.good = 0 } }
     else { ad.bad = 0; ad.good = 0 }
-    if (ad.lv !== was) { capBitrate(c); qUpd(); if ((ad.lv === 4) !== (was === 4) && !isRel(c)) sendState() }
+    if (ad.lv !== was) { capBitrate(c); adSave(c); qUpd(); if ((ad.lv === 4) !== (was === 4) && !isRel(c)) sendState() }
   }
   setInterval(() => { if (!S.ended) outCalls().forEach(adaptOne) }, 2000);
   const lvOf = c => (c && c._ad && c._ad.lv) || 0;
@@ -803,7 +854,7 @@
   }
   function tag2Upd() { const e = $(".mt-two .mt-tag2"); if (e) e.textContent = S.role === "t" ? t("student2") + (S.B && !S.B.rMic ? " 🔇" : "") : t("mate") }
   const slotB = () => S.B || (S.B = { call: null, conn: null, live: false, rMic: true, rCam: true, watchT: 0, discAt: 0 });
-  function takeCall2(c) { const B = slotB(); if (B.call && B.call !== c) { const o = B.call; B.call = null; try { o.close() } catch (e) { } } B.call = c; c.answer(S.local); wireCall2(c) }
+  function takeCall2(c) { const B = slotB(); if (B.call && B.call !== c) { const o = B.call; B.call = null; try { o.close() } catch (e) { } } B.call = c; c.answer(S.local, VO); wireCall2(c) }
   function takeConn2(d) {
     const B = slotB(); if (B.conn && B.conn !== d) { const o = B.conn; B.conn = null; try { o.close() } catch (e) { } } B.conn = d;
     d.on("open", () => { if (B.conn === d) sendTo(d, { t: "st", mic: S.mic, cam: S.cam }) });
@@ -846,7 +897,7 @@
     if (cur && cur.peer === to.peer && cur._src === rs && (cur.open || Date.now() - cur._at < 10000)) return;   // уже идёт (или ещё соединяется)
     relayStop(k);
     const prov = to.provider; if (!prov || prov.destroyed || !prov.open) return;
-    let c = null; try { c = prov.call(to.peer, rs, { metadata: { rel: 1 } }) } catch (e) { c = null }
+    let c = null; try { c = prov.call(to.peer, rs, { metadata: { rel: 1 }, sdpTransform: sdpVoice }) } catch (e) { c = null }
     if (!c) return; c._src = rs; c._at = Date.now(); S.rel[k] = c;
     c.on("close", () => { if (S.rel[k] === c) S.rel[k] = null }); c.on("error", () => { if (S.rel[k] === c) S.rel[k] = null });
     setTimeout(() => capBitrate(c), 3000);
@@ -863,7 +914,7 @@
     if (S.mate && S.mate !== c) { try { S.mate.close() } catch (e) { } } S.mate = c;
     const off = () => { if (S.mate === c) { S.mate = null; twoShow(null) } };
     c.on("stream", rs => { if (S.mate === c) twoShow(rs) }); c.on("close", off); c.on("error", off);
-    c.answer();                                                      // сами ничего не шлём — только смотрим
+    c.answer(undefined, VO);                                         // сами ничего не шлём — только смотрим
   }
   function mateOff() { const p = S.matePend; S.matePend = null; if (p) try { p.close() } catch (e) { }
     const c = S.mate; S.mate = null; if (c) try { c.close() } catch (e) { } if (S.role === "s") twoShow(null) }
@@ -961,12 +1012,13 @@
       sendTo(X.conn, { t: "sig", n, fm, fd, s: b64(sig) }) } catch (e) { }
   }
   function live(on) {
-    if (on && !S.live) { S.live = true; ckSent = 0; status(S.role === "s" && !S.verified ? "verifying" : ""); sendState(); statsOn(); $(".mt-dock").classList.add("on"); tryVerify() }
+    if (on && !S.live) { S.live = true; S.liveAt = Date.now(); ckSent = 0; status(S.role === "s" && !S.verified ? "verifying" : ""); sendState(); statsOn(); $(".mt-dock").classList.add("on"); tryVerify() }
     if (!on) { S.live = false; clearInterval(S.statT); if (REC && REC.cur) recStop(); if (REC) recS(false) }
     dot();
   }
   function lost() {
     if (S.ended) return;
+    if (S.role === "s" && S.live && !S.failCnt) { if (Date.now() - (S.liveAt || 0) < 20000) S.failN = (S.failN || 0) + 1; else S.failN = 0 }   // рвётся сразу — считаем неудачей
     const c = S.call; S.call = null; if (c) try { c.close() } catch (e) { }
     if (S.conn) { const d = S.conn; S.conn = null; try { d.close() } catch (e) { } }
     clearInterval(S.watchT); live(false); const v = $(".mt-rem video"); if (v) v.srcObject = null;
@@ -1731,6 +1783,24 @@
   async function wakeOn() { try { if (navigator.wakeLock && !S.wake && !S.ended) { S.wake = await navigator.wakeLock.request("screen"); S.wake.addEventListener("release", () => S.wake = null) } } catch (e) { } }
   function wakeOff() { try { if (S.wake) S.wake.release() } catch (e) { } S.wake = null }
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && S.local && !S.ended) { wakeOn(); refreshCam(); const v = $(".mt-rem video"); if (v && v.srcObject && v.paused) v.play().catch(() => { }) } });
+
+  /* ---------- сменилась сеть (16.12) ----------
+     Ученик перешёл с Wi-Fi на мобильный интернет (или интернет вернулся): старый путь звонка умер, а браузер замечает это только через 7+ с.
+     Сразу переподключаем серверы знакомства, а через 2,5 с, если звонок не на связи, — звоним заново (ученик) без перезагрузки страницы.
+     navigator.connection.change срабатывает и от изменения скорости — реагируем, только если сменился тип сети. */
+  let netType = (navigator.connection && navigator.connection.type) || "";
+  function netChanged(ev) {
+    if (ev && ev.type === "change") { const ty = (navigator.connection && navigator.connection.type) || ""; if (!ty || ty === netType) return; netType = ty }
+    if (S.ended || !S.local || !S.peers) return;
+    Object.values(S.peers).forEach(p => { try { if (p.disconnected && !p.destroyed) p.reconnect() } catch (e) { } });
+    if (S.role !== "s") return;
+    clearTimeout(S.netT); S.netT = setTimeout(() => {
+      if (S.ended || !S.peers) return; const pc = S.call && S.call.peerConnection;
+      if (pc && okState(pc)) return;
+      if (S.call) lost(); else dial() }, 2500);
+  }
+  addEventListener("online", netChanged);
+  try { if (navigator.connection && navigator.connection.addEventListener) navigator.connection.addEventListener("change", netChanged) } catch (e) { }
 
   /* язык сайта сменили в рамке (кнопка УКР/РУС) — подписи окна звонка тоже */
   addEventListener("storage", e => { if (e.key === "sd_acc" && S.ended && S.endMsg && S.role === "s") { S.mnLogin = false; return setTimeout(() => endCard(true), 300) }   // ученик вошёл после урока — «сохранить в профиль»

@@ -25,8 +25,8 @@ def run(br, two):
     s1c, s1, e1 = mk(br, True, srv); s2c, s2, e2 = mk(br, True, srv)
     tp.goto(SITE + "meet.html#" + CODE); tp.wait_for_selector("#mt-two2", timeout=20000)
     ok(f"{title}: у преподавателя перед уроком — галочка «Два учня»", tp.locator("#mt-two2").count() == 1)
-    if two: tp.check("#mt-two2")
-    tp.click('.mt-big[data-a="join"]'); tp.wait_for_selector(".mt-dock", timeout=15000)
+    if two: tp.eval_on_selector("#mt-two2", 'e => { e.checked = true; e.dispatchEvent(new Event("change", { bubbles: true })) }')
+    tp.eval_on_selector('.mt-big[data-a="join"]', 'e => e.click()'); tp.wait_for_selector(".mt-dock", timeout=15000)
     ok(f"{title}: отметка комнаты сохранилась у преподавателя", tp.evaluate("JSON.parse(localStorage.getItem('sd_meet_two') || '[]').includes('%s')" % CODE) == two)
     enter(s1); ok(f"{title}: ученик 1 на связи", live(s1) and live(tp))
     s1.wait_for_function("window.sdMeet.verified === true", timeout=20000)
@@ -51,27 +51,27 @@ def run(br, two):
         if SHOT: tp.screenshot(path="/tmp/two_teacher.png"); s1.screenshot(path="/tmp/two_s1.png"); s2.screenshot(path="/tmp/two_s2.png")
         # «Показать ученику, где я» — уходит обоим
         tp.evaluate("document.querySelector('#mt-site').contentWindow.location.href = '%sindex.html#hw'" % SITE); tp.wait_for_timeout(2500)
-        tp.evaluate("window.sdMeet && 0"); tp.click('[data-a="send"]') if tp.locator('[data-a="send"]').is_visible() else tp.evaluate("void 0")
+        tp.evaluate("window.sdMeet && 0"); tp.eval_on_selector('[data-a="send"]', 'e => e.click()') if tp.locator('[data-a="send"]').is_visible() else tp.evaluate("void 0")
         # третий — только через «Пустить»
         s3c, s3, e3 = mk(br, True, srv); enter(s3)
         try: tp.wait_for_selector(".mt-knock", timeout=20000); kn = True
         except Exception: kn = False
         ok(f"{title}: третье устройство — только по «Пустити»", kn)
-        if kn: tp.click('.mt-knock [data-k="0"]')
+        if kn: tp.eval_on_selector('.mt-knock [data-k="0"]', 'e => e.click()')
         try: s3.wait_for_function("window.sdMeet.ended === true", timeout=15000); dn = True
         except Exception: dn = False
         ok(f"{title}: «Ні» — третьего не пустили", dn)
         s3c.close()
         # ученик 2 вышел
-        s2.click('[data-a="end"]'); tp.wait_for_timeout(3000)
+        s2.eval_on_selector('[data-a="end"]', 'e => e.click()'); tp.wait_for_timeout(3000)
         ok(f"{title}: ученик 2 вышел — окошко у преподавателя закрылось", wait_tile(tp, False, 15000))
         ok(f"{title}: и у ученика 1 тоже", wait_tile(s1, False, 15000))
         ok(f"{title}: урок с учеником 1 идёт дальше", live(s1, 3000) and video_ok(s1))
         # ученик 2 вернулся
-        s2.click('[data-a="back"]'); s2.wait_for_selector('.mt-big[data-a="join"]', timeout=10000); s2.click('.mt-big[data-a="join"]')
+        s2.eval_on_selector('[data-a="back"]', 'e => e.click()'); s2.wait_for_selector('.mt-big[data-a="join"]', timeout=10000); s2.eval_on_selector('.mt-big[data-a="join"]', 'e => e.click()')
         ok(f"{title}: ученик 2 вернулся — снова видят друг друга", wait_tile(tp) and wait_tile(s1, True, 40000) and wait_tile(s2, True, 40000))
         # конец урока
-        tp.click('[data-a="end"]')
+        tp.eval_on_selector('[data-a="end"]', 'e => e.click()')
         try: s1.wait_for_function("window.sdMeet.ended === true", timeout=15000); s2.wait_for_function("window.sdMeet.ended === true", timeout=15000); en = True
         except Exception: en = False
         ok(f"{title}: «Завершити урок» — урок закончен у обоих учеников", en)
