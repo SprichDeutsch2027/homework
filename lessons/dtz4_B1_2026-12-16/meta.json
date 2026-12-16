@@ -162,7 +162,7 @@
   }
  ],
  "check": true,
- "nparts": 2,
+ "nparts": 3,
  "sec": "goethe",
  "words2": [
   {
@@ -271,5 +271,6 @@
    "ru": "размер"
   }
  ],
- "part2": true
+ "part2": true,
+ "part3": true
 }
