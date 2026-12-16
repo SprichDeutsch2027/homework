@@ -34,7 +34,7 @@ v8 (16.12, «чёрный ящик» урока — план «Sprich-Kern на 
 """
 import base64, datetime, http.server, io, json, os, queue, re, shutil, socketserver, subprocess, sys, threading, time, traceback, urllib.parse, urllib.request, uuid, wave
 
-V = 8
+V = 9
 BASE = os.path.dirname(os.path.abspath(__file__))
 for _p in (os.path.join(BASE, "tools"), BASE):
     if os.path.isfile(os.path.join(_p, "kernlib.py")) and _p not in sys.path: sys.path.insert(0, _p)
@@ -138,8 +138,10 @@ def transcribe(a, lang, prompt=None, path=None, night=False, info=None):
     if info is not None: info.update(lang=getattr(inf, "language", lang), model="faster")
     W = [[w.word.strip(), round(w.start, 2), round(w.end, 2), round(float(w.probability), 3)] for s in segs for w in (s.words or [])]
     return " ".join(s.text.strip() for s in segs).strip(), W, max([s.no_speech_prob for s in segs] or [0])
-def prompt_for(ctx):
+def prompt_for(ctx, live=False):
     if not CFG.get("prompt") or not KL: return None
+    rt = str((ctx or {}).get("rtext") or "").strip()
+    if live and rt and len(rt.split()) >= 4: return rt[:700]          # v8.1 (16.12): 📖 по ожидаемому тексту — текст страницы урока (пропуски «…», ключей нет)
     return KL.prompt_of((ctx or {}).get("words") or [], (ctx or {}).get("l") or "de")
 def only_prompt(W, prompt):
     """Whisper в тишине иногда «читает» подсказку — фраза только из слов подсказки при слабом голосе считается пустой."""
@@ -354,7 +356,7 @@ def worker():
             pcm, ctx = job["pcm"], job["ctx"]; dur = len(pcm) / 32000
             a = np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768.0
             warm()
-            pr = prompt_for(ctx)
+            pr = prompt_for(ctx, live=True)
             with MLX: t0 = time.time(); text, W, ns = transcribe(a, ctx.get("l") or "de", prompt=pr); ms = int((time.time() - t0) * 1000); WH["at"] = time.time()
             if not W or ns > 0.6 and all(w[3] < 0.5 for w in W) or HALLU.search(text) or (ns > 0.3 and only_prompt(W, pr)):
                 log(f"пропуск ({dur:.1f} с, тишина {ns:.2f}): {text[:60]!r}"); job["res"] = {"ok": True, "id": "", "text": "", "skip": 1, "ms": ms}; continue

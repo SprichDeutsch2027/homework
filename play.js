@@ -2092,7 +2092,9 @@
   }
   function rdHeard(H, lim) {
     const g = RD.g; if (!RD.on || RD.shadow || !g || G[cur] !== g) return;
-    if (rdSpeak(g)) { hnFeed(g, H); return }      /* говорение: наводящие слова (💭), без ведения по тексту */ const seq = rdLive(); if (!seq || !seq.length) return;
+    if (rdSpeak(g)) { hnFeed(g, H); return }      /* говорение: наводящие слова (💭), без ведения по тексту */
+    if (kmOn()) return;                            /* 16.12: идёт 🧠 — вписывает и листает он (по ожидаемому тексту, точнее браузера) */
+    const seq = rdLive(); if (!seq || !seq.length) return;
     const r = rdAlign(seq, H, RD.anchor, lim);
     r.fills.forEach(({ t, opt }) => { if (RD.fills.has(t.el)) return; RD.fills.add(t.el);
       if (t.t === "g") { const ae = document.activeElement; if (ae === t.el || !t.f) return; const now = rdWords(txt(t.el)).join(" ");
@@ -2142,7 +2144,7 @@
       const Wf = rdFixW(rdWords(f)), Wi = rdFixW(rdWords(it)); let k = 0; while (k < Wi.length && k < RD.prevI.length && Wi[k] === RD.prevI[k]) k++; RD.prevI = Wi;
       const H = RD.base.concat(Wf, Wi); rdHeard(H, RD.base.length + Wf.length + k);
       /* 15.12: законченная фраза — ещё и ответ на пункт целиком: кирпичики, перевод, пункт с ключом (как у 🧠 «слуха») */
-      for (; nf < e.results.length && e.results[nf].isFinal; nf++) { const tx = e.results[nf][0].transcript; rdLog(tx, e.results[nf][0].confidence); const g = RD.g; if (!RD.on || RD.shadow || !g || G[cur] !== g) continue;
+      for (; nf < e.results.length && e.results[nf].isFinal; nf++) { const tx = e.results[nf][0].transcript; rdLog(tx, e.results[nf][0].confidence); const g = RD.g; if (!RD.on || RD.shadow || kmOn() || !g || G[cur] !== g) continue;
         const Hp = rdFixW(rdWords(tx)).filter(w => !HV_FILL.test(w)); if (Hp.length < 2) continue;
         const w = hvWhole(g, Hp); if (w.okIt && !w.okIt.querySelector(".sd-gm-hv")) hvOk(g, w.okIt, true) } };
     r.onerror = e => { if (/not-allowed|service-not-allowed|audio-capture|language-not-supported/.test(e.error || "") || (e.error === "network" && !RD.heardAny)) rdStop(false, e.error) };
@@ -2178,7 +2180,7 @@
     if (RD.shadow && g) RD.g = g;
   }
   setInterval(() => { if (!rdRemoteOn()) return; let run = false; try { const H_ = window.parent.sdHear; run = !!(H_ && H_.st && H_.st().run) } catch (e) { }
-    if (run) try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { sh: 1 } } })) } catch (e) { } }, 30000);
+    if (run) try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { sh: 1 } } })) } catch (e) { } }, 20000);
   setInterval(rdAutoTick, 3000);
   /* преподаватель: поправки 📖 этого ученика из модели Sprich-Kern (hear.js → /model) — ученику */
   async function rdMapSend() { let L = null; try { const H = window.parent.sdHear; L = H && H.rdMap ? await H.rdMap() : null } catch (e) { }
@@ -2432,7 +2434,7 @@
     if (popEl.hidden) return;
     popEl.querySelectorAll(".sd-gm-rate button").forEach(b => b.onclick = () => { jr({ ev: "rate", ex: g.num, v: +b.dataset.v }); JR.rated.add(location.pathname + "|" + g.num); popHide(); rdToast(L.saved); rimSync() });
   }
-  window.__rd = { seq: g => rdSeq(g || G[cur]), heard: H => rdHeard(H.map(rdN)), st: () => RD, start: () => rdStart(G[cur]), stop: () => rdStop(), mapSend: () => rdMapSend(), hn: () => HN };      // для проверки
+  window.__rd = { seq: g => rdSeq(g || G[cur]), heard: H => rdHeard(H.map(rdN)), st: () => RD, start: () => rdStart(G[cur]), stop: () => rdStop(), mapSend: () => rdMapSend(), hn: () => HN, ckEnd: t => ckEnd(G[cur], rdWords(t)), ckWords: () => ckWords(G[cur]) };      // для проверки
   /* =================== 🧠 Sprich-Kern · Слух: ответ ученика голосом в видеоуроке (15.12, просьба преподавателя) ===================
      hear.js (Meet, у преподавателя) шлёт фразы ученика «слуху» на Mac (Whisper) и отдаёт результат сюда:
      sdHearCtx() — что на экране, когда ученик заговорил (упражнение, пункты текущего куска, ключи); sdHearRes(r, ctx) — что сделать со сказанным:
@@ -2451,8 +2453,23 @@
     const g = G[cur]; if (!g) return null; const its = hvItems(g);
     return { page: location.pathname.split("/").slice(-2).join("/"), les: (location.pathname.match(/lessons\/([^/]+)/) || [])[1] || "", ex: g.num, kind: g.ckK ? g.ckK.kind : "",
       l: khTL(), task: txt(g.el.querySelector("h2") || g.el).replace(/\s+/g, " ").slice(0, 140), items: its.map(hvNum).filter(Boolean).slice(0, 12),
-      key: its.flatMap(it => itemKey(g, it) || []).slice(0, 12), mode: RG.on ? (g.fx ? "scene" : "ring") : (g.mir ? "mirror" : "sheet") };
+      key: its.flatMap(it => itemKey(g, it) || []).slice(0, 12), mode: RG.on ? (g.fx ? "scene" : "ring") : (g.mir ? "mirror" : "sheet"), rtext: ckText(g) };
   };
+  /* 16.12 (📖 по ожидаемому тексту): текст текущей страницы круга — подсказка Whisper (пропуски — «…», выбор — варианты через «/»; ключей нет) */
+  function ckIn(g) { const its = hvItems(g); return t => { const el = t.n ? t.n.parentElement : t.el; return its.some(it => it.contains(el)) } }
+  function ckText(g) {
+    if (!g || g.kind !== "ex" || rdSpeak(g)) return ""; let out = [];
+    try { rdSeq(g).filter(ckIn(g)).forEach(t => out.push(t.t === "w" ? t.n.data.slice(t.a, t.b) : t.t === "g" ? "…" : t.O.map(o => o.W.join(" ")).join(" / "))) } catch (e) { return "" }
+    return out.join(" ").replace(/\s+/g, " ").slice(0, 700);
+  }
+  /* слова текущей страницы по порядку, как их прочтёт ученик: текст, ответы пропусков (ключ), верный вариант выбора */
+  function ckWords(g) { const W = [];
+    rdSeq(g).filter(ckIn(g)).forEach(t => { if (t.t === "w") W.push(t.w); else if (t.t === "g" && t.A[0]) W.push(...t.A[0]); else if (t.t === "p") { const o = t.O.find(o_ => o_.ok) || t.O[0]; if (o) W.push(...o.W) } });
+    return W }
+  /* дочитал ли ученик страницу: из 4 последних слов страницы в конце фразы прозвучали по порядку хотя бы 3 */
+  function ckEnd(g, H) { const W = ckWords(g); if (W.length < 3) return false; const tail = W.slice(-4), Ht = H.slice(-12); let j = 0, m = 0;
+    for (const w of tail) { const i = Ht.slice(j).findIndex(h => rdEq(w, h)); if (i >= 0) { m++; j += i + 1 } } return m >= Math.min(3, tail.length) }
+  const kmOn = () => RD.sh && Date.now() - RD.shAt < 75e3;     // у преподавателя идёт 🧠 — вписывает и листает он, браузер ученика только «указатель»
   function hvSim(H, K) {                       // доля слов ключа, сказанных по порядку (с допуском на 1–2 буквы)
     let j = 0, m = 0; for (const k of K) { const i = H.slice(j).findIndex(h => rdEq(k, h)); if (i >= 0) { m++; j += i + 1 } } return K.length ? m / Math.max(K.length, H.length) : 0;
   }
@@ -2491,6 +2508,10 @@
     // 2–3) пункт целиком
     const W_ = hvWhole(g, H, its); okIt = W_.okIt; near = W_.near; keyed = W_.keyed;
     const v = fills || okIt ? "ok" : keyed && near >= .34 ? "bad" : "free";
+    /* 16.12: 📖 включён (у ученика) — дочитал страницу до конца → через 1,5 с аккуратно следующая страница (листает 🧠, не браузер) */
+    if (!rdSpeak(g) && RD.peer && RD.peer.on && RD.peer.n === g.num && g.cks && g.ck < g.cks.length - 1 && Date.now() - (RD.kTurn || 0) > 4000 && ckEnd(g, H)) {
+      const k0 = g.ck; RD.kTurn = Date.now(); jr({ ev: "turn", ex: g.num, ck: k0 });
+      setTimeout(() => { if (G[cur] === g && g.ck === k0) { FX.local = Date.now(); ckGo(k0 + 1) } }, 1500) }
     if (v === "ok") hvOk(g, okIt || its.find(x => seq.some(t => x.contains(t.n ? t.n.parentElement : t.el))), !!okIt);
     return { v, ex: g.num, item: okIt ? hvNum(okIt) : (its.length === 1 ? hvNum(its[0]) : ""), fill: fills, near: +near.toFixed(2), said: (r.fixed || r.text).slice(0, 300) };
   };
