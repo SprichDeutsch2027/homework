@@ -626,6 +626,11 @@
      (отметка ✓ и следующее упражнение; в конце части — экран конца). Кто ответил — через 2,6 с (упражнение — 3,2 с), второй экран — на 1,2 с позже
      (обычно его уже перевела синхронизация — тогда ничего не делает). Уже решённое при входе (повторный заход) — без автоперехода.
      Свободные ответы (перевод, говорение, длинные фразы — «fill») автоматически не судятся: дальше — кнопкой. */
+  /* 16.12 (вечер, просьба преподавателя: «слишком быстро переключает — не успеваю объяснить, почему такой перевод или структура»):
+     упражнения, где пункт — целое предложение (перевод, «составь вопрос/реплику», мессенджер, «собери предложение» — длинное поле .gap.l
+     или линейка .ia-build), сами дальше НЕ идут: ни на следующую страницу, ни на следующее упражнение, ни после ответа голосом.
+     Верный ответ так же вспыхивает и сыплет снежинки; дальше — «→» / «Готово» (или Enter вне поля). Пары и короткие пропуски — как раньше. */
+  function noAuto(el) { return !!(el && el.nodeType === 1 && (el.matches(".gap.l,.ia-build") || el.querySelector(".gap.l,.ia-build"))) }
   const AU = { t: 0, T: 0, k: "" };
   ["pointerdown", "keydown", "input"].forEach(ev => document.addEventListener(ev, e => { const g = G[cur]; if (ON && g && e.target && g.el.contains(e.target)) AU.t = Date.now() }, true));
   const auField = el => !!(el && el.querySelector && (el.classList.contains("sd-pk") || el.querySelector(".gap.ia-w,.ia-slot,.ia-build,.sd-pk")));
@@ -639,7 +644,7 @@
     return idx.every(i => { const l = L[i]; if (!l || !l.classList.contains("ia-c")) return false; const c = l.style.getPropertyValue("--ia-bd"), r = R_.find(x => x.style.getPropertyValue("--ia-bd") === c); return !!r && mtLetter(r) === key[i] });
   }
   function auEval() {
-    const g = G[cur]; if (!ON || !g || busy || g.kind === "memo" || g.oral) return;
+    const g = G[cur]; if (!ON || !g || busy || g.kind === "memo" || g.oral || noAuto(g.el)) return;
     const mine = Date.now() - AU.t < 8000, isM = !!(g.ckK && g.ckK.kind === "match") || !!g.el.querySelector(".match .ia-ml");
     let all, page = null;
     if (isM) { all = auMatch(g, null) }
@@ -818,7 +823,7 @@
       const k0 = g.ck, adv = () => { clearTimeout(FX.waitT); FX.wait = null; if (G[cur] !== g || g.ck !== k0 || !FX.on) return;
         const Q = g.cks || P, sx = (c_, j) => c_[0]._fxs !== undefined ? c_[0]._fxs : (g.fxSt || [])[j];
         let n = Q.findIndex((c_, j) => j > k0 && sx(c_, j) !== "ok"); if (n < 0) n = Q.findIndex((c_, j) => sx(c_, j) !== "ok"); if (n >= 0) { FX.local = Date.now(); ckGo(n) } };
-      clearTimeout(FX.waitT); FX.wait = mine ? adv : null; FX.waitAt = Date.now(); FX.waitT = setTimeout(adv, mine ? 2600 : 3500);
+      clearTimeout(FX.waitT); FX.wait = mine ? adv : null; FX.waitAt = Date.now(); if (!noAuto(it)) FX.waitT = setTimeout(adv, mine ? 2600 : 3500);
     });
     fxBeads(g);
   }
@@ -2592,7 +2597,7 @@
   }
   function hvOk(g, it, whole) {
     cheer(); if (it && (whole || !it.querySelector(".gap.ia-w,.ia-pick"))) hvMark(g, it);
-    if (whole && g.fx && g.cks && RG.on) { const k0 = g.ck; setTimeout(() => { if (G[cur] === g && g.ck === k0 && g.cks && k0 < g.cks.length - 1) ckGo(k0 + 1) }, 2600) }
+    if (whole && g.fx && g.cks && RG.on && !noAuto(it)) { const k0 = g.ck; setTimeout(() => { if (G[cur] === g && g.ck === k0 && g.cks && k0 < g.cks.length - 1) ckGo(k0 + 1) }, 2600) }
   }
   function hvRecv(m) { const g = G.find(x => x.num === m.ex); if (!g) return; const it = [...g.el.querySelectorAll("p,li")].find(x => hvNum(x) === String(m.it)); if (it) { hvMark(g, it, true); if (g === G[cur]) cheer() } }
 
