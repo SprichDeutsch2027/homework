@@ -234,10 +234,12 @@ const LV=["Starter","A1","A2","B1","B2","C1","C2"],lvOf=(...xs)=>{for(const x of
 const key=(name,sec,title,level)=>{const n=String(name||""),g=sec==="goethe"||/^dtz/i.test(n)?"goethe":/^en/i.test(n)?"en":"de",
   lv=lvOf(level,n,title)||(g==="goethe"?"B1":""),d=(n.match(/(\d{4}-\d{2}-\d{2})/)||[])[1]||"";return{g,lv,li:lv?LV.indexOf(lv):99,tp:topic(title).toLocaleLowerCase("de"),d}};
 const cmp=(a,b)=>a.k.li-b.k.li||a.k.tp.localeCompare(b.k.tp,"de")||(a.k.d<b.k.d?-1:a.k.d>b.k.d?1:0);
+/* уровни старых домашек без уровня в имени файла (из "level" на их страницах) — чтобы главная их не скачивала */
+const LVK={"de74_U7.html":"B1","de43_U3.html":"B1","de5_U1.html":"A2","de772_U3.html":"B1","de51_U5.html":"B1","de108_U1_uk.html":"B1","de108_U1_ru.html":"B1","de80_U3.html":"A2","en20_U6.html":"A2"};
 let MYH="",IST=false,ls=[],solo=[],cur=(()=>{try{return sessionStorage.getItem("sd_lgrp")||""}catch(e){return""}})();
 document.querySelectorAll("#list li").forEach(li=>{const a=li.querySelector("a");if(!a)return;const h=a.getAttribute("href"),sm=a.querySelector("small");
   const ti=(a.childNodes[0]&&a.childNodes[0].textContent||a.textContent).trim(),dt=sm?sm.textContent:"";
-  solo.push({href:h,title:ti,date:dt,k:key(base(h),"",ti,"")})});
+  solo.push({href:h,title:ti,date:dt,k:key(base(h),"",ti,LVK[base(h)]||"")})});
 const done=()=>{let L={};try{L=JSON.parse(localStorage.getItem("sd_lessons")||"{}")||{}}catch(e){}const m={};Object.values(L).forEach(x=>{if(x&&x.file)m[x.file]=x});return m};
 const lp=()=>{let o={};try{o=JSON.parse(localStorage.getItem("sd_lp")||"{}")||{}}catch(e){}return{L:o.L||{},H:o.H||{}}};
 const when=t=>{const d=Math.floor((new Date().setHours(0,0,0,0)-new Date(t).setHours(0,0,0,0))/864e5);return d<=0?T.today:d===1?T.yest:T.ago(d)};
@@ -293,7 +295,11 @@ const reH=()=>Promise.all([myHash(),isT()]).then(([h,t])=>{if(h!==MYH||t!==IST){
 fetch("lessons.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(x=>{ls=Array.isArray(x)?x:[];draw();reH();
   /* старые домашки без уровня в имени файла: уровень — из настроек теста на его странице ("level": "B1") */
   const hws=new Set(ls.map(l=>base(l.hw)).filter(Boolean)),need=solo.filter(x=>!x.k.lv&&!hws.has(base(x.href)));
-  Promise.all(need.map(x=>fetch(x.href).then(r=>r.ok?r.text():"").then(t=>{const m=t.match(/"level"\s*:\s*"(Starter|A1|A2|B1|B2|C1|C2)"/i);if(m){x.k.lv=lvOf(m[1]);x.k.li=LV.indexOf(x.k.lv)}}).catch(()=>{}))).then(()=>{if(need.length)draw()})});
+  /* 16.12: страница скачивается один раз — уровень запоминается в браузере (sd_lvk), а не каждый заход (было ~3 МБ на главной) */
+  let C={};try{C=JSON.parse(localStorage.getItem("sd_lvk")||"{}")||{}}catch(e){}
+  const setLv=(x,v)=>{x.k.lv=lvOf(v);x.k.li=x.k.lv?LV.indexOf(x.k.lv):99},need2=[];
+  need.forEach(x=>{const f=base(x.href);if(f in C){if(C[f])setLv(x,C[f])}else need2.push(x)});if(need.length>need2.length)draw();
+  Promise.all(need2.map(x=>fetch(x.href).then(r=>r.ok?r.text():"").then(t=>{const m=t.match(/"level"\s*:\s*"(Starter|A1|A2|B1|B2|C1|C2)"/i);C[base(x.href)]=m?m[1]:"";if(m)setLv(x,m[1])}).catch(()=>{}))).then(()=>{if(need2.length){try{localStorage.setItem("sd_lvk",JSON.stringify(C))}catch(e){}draw()}})});
 addEventListener("sd-acc-data",()=>{draw();reH()});addEventListener("pageshow",ev=>{if(ev.persisted)draw()})})()</script>
 <script>document.querySelectorAll(".step img").forEach(i=>{const w=i.dataset.w,s=i.src;i.closest(".step").addEventListener("mouseenter",()=>i.src=s.replace("_idle","_wup"));i.closest(".step").addEventListener("mouseleave",()=>i.src=s)})</script>
 <script>fetch("https://abacus.jasoncameron.dev/get/sprichdeutsch2027/people").then(r=>r.ok?r.json():null).then(x=>{if(x&&x.value>0){document.getElementById("manyN").textContent=x.value;document.querySelector(".many").hidden=false}}).catch(()=>{})</script>
