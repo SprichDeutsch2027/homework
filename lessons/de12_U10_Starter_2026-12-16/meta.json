@@ -1,0 +1,195 @@
+{
+ "slug": "de12_U10_Starter_2026-12-16",
+ "date": "2026-12-16",
+ "date_h": "16.12.2026",
+ "id": "de12_U10",
+ "level": "Starter",
+ "title": "Möbel & Einrichtung · урок 10",
+ "stufe": "Starter",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "das Bett",
+   "f": "die Betten",
+   "tr": "кровать",
+   "ex": "Das Bett ist neu.",
+   "ext": "Кровать новая.",
+   "k": "c"
+  },
+  {
+   "w": "der Schrank",
+   "f": "die Schränke",
+   "tr": "шкаф",
+   "ex": "Der Schrank ist groß.",
+   "ext": "Шкаф большой.",
+   "k": "c"
+  },
+  {
+   "w": "bequem",
+   "tr": "удобный, удобно",
+   "ex": "Das Sofa ist bequem.",
+   "ext": "Диван удобный.",
+   "k": "c"
+  },
+  {
+   "w": "der Tisch",
+   "f": "die Tische",
+   "tr": "стол",
+   "ex": "Der Tisch ist frei.",
+   "ext": "Стол свободен.",
+   "k": "c"
+  },
+  {
+   "w": "die Lampe",
+   "f": "die Lampen",
+   "tr": "лампа",
+   "ex": "Die Lampe ist schön.",
+   "ext": "Лампа красивая.",
+   "k": "c"
+  },
+  {
+   "w": "stehen",
+   "f": "er steht",
+   "tr": "стоять",
+   "ex": "Der Stuhl steht hier.",
+   "ext": "Стул стоит здесь.",
+   "k": "c"
+  },
+  {
+   "w": "das Regal",
+   "f": "die Regale",
+   "tr": "стеллаж, полка",
+   "ex": "Das Regal ist alt.",
+   "ext": "Стеллаж старый.",
+   "k": "c"
+  },
+  {
+   "w": "das Bild",
+   "f": "die Bilder",
+   "tr": "картина",
+   "ex": "Das Bild ist teuer.",
+   "ext": "Картина дорогая.",
+   "k": "c"
+  },
+  {
+   "w": "das Sofa",
+   "f": "die Sofas",
+   "tr": "диван",
+   "ex": "Das Sofa ist billig.",
+   "ext": "Диван дешёвый.",
+   "k": "c"
+  },
+  {
+   "w": "der Stuhl",
+   "f": "die Stühle",
+   "tr": "стул",
+   "ex": "Der Stuhl ist bequem.",
+   "ext": "Стул удобный.",
+   "k": "c"
+  },
+  {
+   "w": "der Platz (Platz haben)",
+   "tr": "место (для чего-то)",
+   "ex": "Wir haben keinen Platz.",
+   "ext": "У нас нет места.",
+   "k": "s"
+  },
+  {
+   "w": "die Möbel (nur Plural)",
+   "tr": "мебель",
+   "ex": "Die Möbel sind neu.",
+   "ext": "Мебель новая.",
+   "k": "s"
+  },
+  {
+   "w": "fehlen",
+   "f": "er fehlt",
+   "tr": "не хватать, отсутствовать",
+   "ex": "Ein Stuhl fehlt.",
+   "ext": "Не хватает одного стула.",
+   "k": "s"
+  },
+  {
+   "w": "breit",
+   "tr": "широкий",
+   "ex": "Das Sofa ist breit.",
+   "ext": "Диван широкий.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "das Bett",
+   "uk": "ліжко",
+   "ru": "кровать"
+  },
+  {
+   "w": "der Schrank",
+   "uk": "шафа",
+   "ru": "шкаф"
+  },
+  {
+   "w": "bequem",
+   "uk": "зручний",
+   "ru": "удобный"
+  },
+  {
+   "w": "der Tisch",
+   "uk": "стіл",
+   "ru": "стол"
+  },
+  {
+   "w": "die Lampe",
+   "uk": "лампа",
+   "ru": "лампа"
+  },
+  {
+   "w": "stehen",
+   "uk": "стояти",
+   "ru": "стоять"
+  },
+  {
+   "w": "das Regal",
+   "uk": "стелаж, полиця",
+   "ru": "стеллаж, полка"
+  },
+  {
+   "w": "das Bild",
+   "uk": "картина",
+   "ru": "картина"
+  },
+  {
+   "w": "das Sofa",
+   "uk": "диван",
+   "ru": "диван"
+  },
+  {
+   "w": "der Stuhl",
+   "uk": "стілець",
+   "ru": "стул"
+  },
+  {
+   "w": "der Platz",
+   "uk": "місце",
+   "ru": "место"
+  },
+  {
+   "w": "die Möbel",
+   "uk": "меблі",
+   "ru": "мебель"
+  },
+  {
+   "w": "fehlen",
+   "uk": "бракувати",
+   "ru": "не хватать"
+  },
+  {
+   "w": "breit",
+   "uk": "широкий",
+   "ru": "широкий"
+  }
+ ]
+}
