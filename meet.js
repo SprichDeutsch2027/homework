@@ -163,9 +163,14 @@
     return k;
   }
   async function deviceMine() {                                     // этот компьютер — тот, что записан на сервере?
-    const k = await devKey(); if (SS("sd_meet_mine") === k.jwk.x) return true;
-    const r = await api({ type: "meet", act: "key", tok: acc().tok, jwk: k.jwk });
-    if (r && r.ok && r.mine) { SS("sd_meet_mine", k.jwk.x); return true }
+    // 16.12: отметка «мой компьютер» — постоянная (localStorage, раньше — до закрытия вкладки): страница не ждёт сервер,
+    // а проверка идёт в фоне — если на сервере записан другой компьютер (сменили MEET_KEY), отметка снимается. Защиту урока это не меняет:
+    // ученик всё равно проверяет подпись преподавателя ключом с сервера.
+    const k = await devKey(), tok = acc().tok;
+    const ask = () => api({ type: "meet", act: "key", tok, jwk: k.jwk });
+    if (LS("sd_meet_mine") === k.jwk.x) { ask().then(r => { if (r && r.ok && !r.mine) LS("sd_meet_mine", null) }).catch(() => { }); return true }
+    const r = await ask();
+    if (r && r.ok && r.mine) { LS("sd_meet_mine", k.jwk.x); return true }
     return false;
   }
   const notMineCard = () => card(`<h1><i>!</i>${esc(t("title"))}</h1><p class="mt-lead">${esc(t("notMine"))}</p><p class="mt-note">${esc(t("notMineHow"))}</p>`);
@@ -466,17 +471,20 @@
       return el };
     if (!a) { const sl = await slotsPub(); if (n !== routeN) return; return wire(visitor(sl, null, err)) }
     card(`<h1><i>▶</i>${esc(t("title"))}</h1><p class="mt-lead">${esc(t("checking"))}</p>`);
+    // 16.12: на компьютере, где этот аккаунт уже входил преподавателем (sd_meet_host), три запроса — комнаты, «мой компьютер», ученики — идут одновременно
+    const wasHost = LS("sd_meet_host") === a.nick;
+    const pMine = wasHost ? deviceMine().catch(() => false) : null, pSt = wasHost ? students(a.tok) : null;
     let r; try { r = await api({ type: "meet", act: "list", tok: a.tok }) } catch (e) { if (n === routeN) netErr(home); return }
     if (n !== routeN) return;
     if (r && r.err === "session") return wire(card(`<h1><i>▶</i>${esc(t("title"))}</h1><p class="mt-lead">${esc(t("relogin"))}</p><button class="mt-big" data-a="login">${esc(t("loginT"))}</button>${codeBox()}`));
     if (!r || !r.ok) {                                                // ученик с аккаунтом: расписание + свои уроки
+      if (wasHost) LS("sd_meet_host", null);
       const [sl, m] = await Promise.all([slotsPub(), api({ type: "meet", act: "mine", tok: a.tok }).catch(() => null)]); if (n !== routeN) return;
       return wire(visitor(sl, m && m.ok ? m.rooms || [] : [], err));
     }
-    ROOMS = r.rooms || [];
-    let mine = false; try { mine = await deviceMine() } catch (e) { } if (n !== routeN) return;
+    ROOMS = r.rooms || []; LS("sd_meet_host", a.nick);
+    const [mine, st] = await Promise.all([pMine || deviceMine().catch(() => false), pSt || students(a.tok)]); if (n !== routeN) return;
     if (!mine) return notMineCard();
-    const st = await students(a.tok); if (n !== routeN) return;
     const P = ROOMS.filter(x => x.t), R = ROOMS.filter(x => !x.t).sort((x, y) => (y.at || 0) - (x.at || 0));
     const lt = LS("sd_meet_lt") || "15:00", lm = LS("sd_meet_lm") || "60", dflt = Date.now() + 86400e3;
     const el = wire(card(`<h1><i>▶</i>${esc(t("title"))}</h1><p class="mt-lead">${esc(t("lead"))}</p>
