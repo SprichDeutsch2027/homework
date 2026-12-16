@@ -135,8 +135,10 @@ try:
         sp.evaluate(f"() => {F}.__say('Jessica is in her new apartment she is showing it to Grandma Rose on the phone this is the living room Jessica says there is a big window', true)")
         sp.wait_for_timeout(3500)
         ok(gaps(sp)[2] == "window" and gaps(tp)[2] == "window", f"сказанное «window» встало в пропуск у обоих: ученик {gaps(sp)[:3]} · учитель {gaps(tp)[:3]}")
+        # 16.12 (просьба преподавателя): прочитанное не подсвечивается; что 📖 слушает — мерцание изморози
         hl = tp.evaluate(f"() => {{ const H = {F}.CSS.highlights.get('sd-rd'); return H ? [...H].map(r => r.toString()) : [] }}")
-        ok(bool(hl), f"у учителя подсвечено место чтения: {hl}")
+        an = tp.evaluate(f"() => {{ const c = {F}.document.querySelector('.sd-gm-frost.on .fr-c'); return c ? getComputedStyle(c).animationName : '' }}")
+        ok(not hl and "frGlim" in an, f"место чтения не подсвечено ({hl}), изморозь мерцает ({an})")
         if SHOT: tp.screenshot(path="/tmp/rd_t.png"); sp.screenshot(path="/tmp/rd_s.png")
         sp.evaluate(f"() => {F}.__say('Nice what is that Grandma Rose asks that is the bathroom', true)"); sp.wait_for_timeout(2500)
         ok(gaps(tp)[3] == "", f"неверное слово (bathroom вместо kitchen) не вписано: {gaps(tp)[:4]}")
@@ -153,6 +155,14 @@ try:
         ok(any("bedroom" in o.get("text", "") for o in rl), f"законченная фраза 📖 ушла в дневник учителя: {[o.get('text') for o in rl][-2:]}")
         tp.evaluate(f"() => {{ const b = [...{F}.document.querySelectorAll('.sd-gm-rb')].find(x => x.textContent === '📖'); b.click() }}"); tp.wait_for_timeout(2000)
         ok(not sp.evaluate(f"() => {F}.__rd.st().on") and not tp.evaluate(f"() => {F}.document.documentElement.classList.contains('gm-rd')"), "второе нажатие 📖 — слушание выключено у обоих")
+        # 16.12: 📖 выключен, у учителя идёт 🧠 — у ученика «тень»: браузер тихо слушает (для обучения 📖), ничего не вписывает и не показывает
+        tp.evaluate(f"() => {F}.document.dispatchEvent(new CustomEvent('gm:send', {{ detail: {{ rd: {{ sh: 1 }} }} }}))"); sp.wait_for_timeout(4500)
+        stS = sp.evaluate(f"() => ({{ on: {F}.__rd.st().on, sh: {F}.__rd.st().shadow }})")
+        g0 = gaps(sp)[:5]; n0 = len(tp.evaluate("() => window.__rdl || []"))
+        sp.evaluate(f"() => {F}.__say('nice whats that Grandma Rose asks thats the bathroom', true)"); sp.wait_for_timeout(2500)
+        rl = tp.evaluate("() => window.__rdl || []")
+        ok(stS["on"] and stS["sh"] and gaps(sp)[:5] == g0 and not tp.evaluate(f"() => {F}.document.documentElement.classList.contains('gm-rd')") and len(rl) > n0,
+           f"«тень» 📖: слушает {stS}, ничего не вписано ({gaps(sp)[:5]}), у учителя изморози нет, фраза ушла в дневник ({len(rl) - n0})")
         if errs: bad("JS: " + "; ".join(errs[:3]))
         tc.close(); sc.close(); br.close()
 except SystemExit: pass

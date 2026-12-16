@@ -2021,7 +2021,7 @@
      сказал верный вариант [A / B] — он нажимается; неверное — не вписывается. Всё уходит собеседнику обычной синхронизацией (слой interact.py),
      а место чтения и «слушаю» — сообщением gm {rd}. Пока слушает — по внутреннему краю круга «изморозь» с бликом солнца (у обоих).
      В видеоуроке 📖 преподавателя включает чтение у ученика (слушается голос ученика). */
-  var RD = { auto: true, autoFail: false, isAuto: false, on: false, g: null, seq: null, sr: null, base: [], pos: 0, anchor: 0, fills: new Set(), sentAt: 0, peer: null, peerAt: 0, map: [], prevI: [], mapAt: 0 };
+  var RD = { auto: true, autoFail: false, isAuto: false, on: false, g: null, seq: null, sr: null, base: [], pos: 0, anchor: 0, fills: new Set(), sentAt: 0, peer: null, peerAt: 0, map: [], prevI: [], mapAt: 0, shadow: false, sh: false, shAt: 0, shFail: false, flw: null };
   const RDT = { ru: { btn: "Читать вслух — Sprich-Kern слушает", stop: "Остановить чтение вслух", unsup: "Этот браузер не умеет слушать речь — открой урок в Chrome, Edge или Safari",
       mic: "Нет доступа к микрофону — разреши его в браузере", stu: "Sprich-Kern слушает ученика…", me: "Sprich-Kern слушает — читай вслух", sErr: "У ученика не включилось чтение вслух: ",
       deny: "Браузер не дал микрофон этой странице: нажмите значок слева от адреса → «Микрофон» → «Разрешить» и обновите страницу",
@@ -2091,7 +2091,7 @@
     return { pos, fills };
   }
   function rdHeard(H, lim) {
-    const g = RD.g; if (!RD.on || !g || G[cur] !== g) return;
+    const g = RD.g; if (!RD.on || RD.shadow || !g || G[cur] !== g) return;
     if (rdSpeak(g)) { hnFeed(g, H); return }      /* говорение: наводящие слова (💭), без ведения по тексту */ const seq = rdLive(); if (!seq || !seq.length) return;
     const r = rdAlign(seq, H, RD.anchor, lim);
     r.fills.forEach(({ t, opt }) => { if (RD.fills.has(t.el)) return; RD.fills.add(t.el);
@@ -2104,6 +2104,7 @@
   const HLS = window.CSS && window.CSS.highlights, HLOK = !!(HLS && window.Highlight);      // CSS здесь — своя функция стилей, поэтому window.CSS
   function rdPaint(g, pos) {
     page.querySelectorAll(".gm-rd-p").forEach(x => x.classList.remove("gm-rd-p")); if (HLOK) { HLS.delete("sd-rd"); HLS.delete("sd-rdd") }
+    return;                                  /* 16.12 (просьба преподавателя): прочитанное больше не подсвечивается — что 📖 слушает, видно по мерцанию изморози */
     const seq = RD.g === g ? rdLive() : rdSeq(g); if (!seq || pos <= 0) return; const t = seq[Math.min(pos, seq.length) - 1]; if (!t) return;
     const host = (t.n ? t.n.parentElement : t.el).closest("p,li,td,.reading>div") || (t.n ? t.n.parentElement : t.el); host.classList.add("gm-rd-p");
     if (!HLOK) return;
@@ -2113,11 +2114,18 @@
   }
   function rdFollow(g, pos) {               // читает уже на другой странице круга — страница листается сама
     const seq = rdLive(), t = seq && seq[pos - 1]; if (!t || t.u < 0 || !g.cks || !g.ckK) return; const u = g.ckK.U[t.u]; if (!u) return;
-    const k = g.cks.findIndex(ch => ch.some(x => ukU(x) === ukU(u))); if (k >= 0 && k !== g.ck) ckGo(k);
+    const k = g.cks.findIndex(ch => ch.some(x => ukU(x) === ukU(u)));
+    /* 16.12: страница листается только вперёд и только когда место чтения уверенно там: 3 обновления подряд на новой странице */
+    if (k < 0 || k <= g.ck) { RD.flw = null; return }
+    RD.flw = RD.flw && RD.flw.k === k ? { k, n: RD.flw.n + 1 } : { k, n: 1 };
+    if (RD.flw.n >= 3) { RD.flw = null; ckGo(k) }
   }
   function rdSend(force) { const now = Date.now(); if (!force && now - RD.sentAt < 220) { clearTimeout(RD.sendT); RD.sendT = setTimeout(() => rdSend(true), 240); return } RD.sentAt = now;
-    try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { on: RD.on ? 1 : 0, n: RD.g ? RD.g.num : "", i: RD.pos } } })) } catch (e) { } }
-  function rdStart(g, auto) {
+    try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { on: RD.on && !RD.shadow ? 1 : 0, n: RD.g ? RD.g.num : "", i: RD.pos } } })) } catch (e) { } }
+  function rdStart(g, auto, shadow) {
+    if (shadow) {                            /* 16.12: «тень» — 📖 выключен, но браузер ученика тихо слушает: что он расслышал, сверяется вечером с 🧠 Whisper → поправки 📖. Ничего не вписывает и не показывает */
+      if (!SRC) return; rdStop(true); RD.on = true; RD.shadow = true; RD.isAuto = true; RD.heardAny = false; RD.g = g; RD.seq = null; RD.base = []; RD.fills = new Set(); rdSession(); return }
+    RD.shadow = false;
     if (!SRC) { rdToast(RDT.svc); rdSend(true); try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { err: "unsup" } } })) } catch (e) { } return }
     rdStop(true); RD.on = true; RD.isAuto = !!auto; RD.heardAny = false; RD.g = g; HN.aiUntil = 0; RD.seq = rdSeq(g); RD.base = []; RD.fills = new Set();
     const first = g.cks && g.cks[g.ck] && g.ckK ? RD.seq.findIndex(t => t.u >= 0 && g.cks[g.ck].some(x => ukU(x) === ukU(g.ckK.U[t.u]))) : 0;
@@ -2134,7 +2142,7 @@
       const Wf = rdFixW(rdWords(f)), Wi = rdFixW(rdWords(it)); let k = 0; while (k < Wi.length && k < RD.prevI.length && Wi[k] === RD.prevI[k]) k++; RD.prevI = Wi;
       const H = RD.base.concat(Wf, Wi); rdHeard(H, RD.base.length + Wf.length + k);
       /* 15.12: законченная фраза — ещё и ответ на пункт целиком: кирпичики, перевод, пункт с ключом (как у 🧠 «слуха») */
-      for (; nf < e.results.length && e.results[nf].isFinal; nf++) { const tx = e.results[nf][0].transcript; rdLog(tx, e.results[nf][0].confidence); const g = RD.g; if (!RD.on || !g || G[cur] !== g) continue;
+      for (; nf < e.results.length && e.results[nf].isFinal; nf++) { const tx = e.results[nf][0].transcript; rdLog(tx, e.results[nf][0].confidence); const g = RD.g; if (!RD.on || RD.shadow || !g || G[cur] !== g) continue;
         const Hp = rdFixW(rdWords(tx)).filter(w => !HV_FILL.test(w)); if (Hp.length < 2) continue;
         const w = hvWhole(g, Hp); if (w.okIt && !w.okIt.querySelector(".sd-gm-hv")) hvOk(g, w.okIt, true) } };
     r.onerror = e => { if (/not-allowed|service-not-allowed|audio-capture|language-not-supported/.test(e.error || "") || (e.error === "network" && !RD.heardAny)) rdStop(false, e.error) };
@@ -2148,8 +2156,9 @@
     try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { ft: t.slice(0, 400), c: +conf || 0, n: RD.g ? RD.g.num : "", at: Date.now() } } })) } catch (e) { } }
   window.sdRdMap = () => RD.map.map(([h, a]) => [h.join(" "), a.join(" ")]);
   function rdStop(quiet, err) {
-    const was = RD.on; RD.on = false; const r = RD.sr; RD.sr = null; if (r) try { r.abort() } catch (e) { }
-    if (!was) return; frost(false); if (err && RD.isAuto) RD.autoFail = true; if (err) { rdToast(rdErrText(err)); try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { err } } })) } catch (e) { } }
+    const was = RD.on, sh = RD.shadow; RD.on = false; RD.shadow = false; RD.flw = null; const r = RD.sr; RD.sr = null; if (r) try { r.abort() } catch (e) { }
+    if (!was) return;
+    if (sh) { if (err) RD.shFail = true; return } frost(false); if (err && RD.isAuto) RD.autoFail = true; if (err) { rdToast(rdErrText(err)); try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { err } } })) } catch (e) { } }
     if (!quiet) { page.querySelectorAll(".gm-rd-p").forEach(x => x.classList.remove("gm-rd-p")); if (HLOK) { HLS.delete("sd-rd"); HLS.delete("sd-rdd") } }
     rdSend(true); if (RG.on) rimSync();
   }
@@ -2158,11 +2167,18 @@
   /* 15.12: 📖 по умолчанию включён у ученика в видеоуроке (компьютер с Chrome / Edge): в каждом упражнении, где он есть, слушание начинается само.
      Преподаватель выключает 📖 — до конца урока (RD.auto), включает — снова само. На телефоне и планшете — только кнопкой (распознавание мешает звонку). */
   function rdAutoTick() {
-    if (!IN_MEET || !RD.auto || RD.autoFail || RD.on || !SRC || meetRole() === "t" || ROLE === "t") return;
-    try { const M = window.parent.sdMeet; if (!(M && M.live && M.verified)) return } catch (e) { return }
+    if (!IN_MEET || (RD.on && !RD.shadow) || !SRC || meetRole() === "t" || ROLE === "t") return;
+    try { const M = window.parent.sdMeet; if (!(M && M.live && M.verified)) { if (RD.shadow) rdStop(true); return } } catch (e) { return }
     try { if (matchMedia("(pointer: coarse)").matches) return } catch (e) { }
-    const g = G[cur]; if (g && ON && rdCan(g)) rdStart(g, true);
+    const g = G[cur];
+    if (RD.auto && !RD.autoFail && g && ON && rdCan(g)) { rdStart(g, true); return }
+    /* 16.12: 📖 выключен — «тень», если у преподавателя идёт 🧠 (он присылает sh раз в 30 с) */
+    const want = RD.sh && Date.now() - RD.shAt < 150e3 && !RD.shFail && !!g;
+    if (want && !RD.on) rdStart(g, true, true); else if (!want && RD.shadow) rdStop(true);
+    if (RD.shadow && g) RD.g = g;
   }
+  setInterval(() => { if (!rdRemoteOn()) return; let run = false; try { const H_ = window.parent.sdHear; run = !!(H_ && H_.st && H_.st().run) } catch (e) { }
+    if (run) try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { sh: 1 } } })) } catch (e) { } }, 30000);
   setInterval(rdAutoTick, 3000);
   /* преподаватель: поправки 📖 этого ученика из модели Sprich-Kern (hear.js → /model) — ученику */
   async function rdMapSend() { let L = null; try { const H = window.parent.sdHear; L = H && H.rdMap ? await H.rdMap() : null } catch (e) { }
@@ -2178,6 +2194,7 @@
     if (!m || typeof m !== "object") return;
     if (m.err) { if (ROLE === "t" || meetRole() === "t") rdToast(RDT.sErr + rdErrText(m.err)); return }
     if ("auto" in m) RD.auto = !!m.auto;
+    if (m.sh === 1) { RD.sh = true; RD.shAt = Date.now(); return }
     if (Array.isArray(m.map)) { RD.map = m.map.filter(x => Array.isArray(x) && x.length >= 2).slice(0, 80).map(([h, a]) => [rdWords(h), rdWords(a)]).filter(([h, a]) => h.length && a.length && h.length <= 3 && a.length <= 3); return }
     if (typeof m.ft === "string") { hnHitCheck(m.ft); jr({ ev: "say", ex: String(m.n || ""), text: m.ft.slice(0, 400) }); try { const H = window.parent.sdHear; if (H && H.rdLog) H.rdLog({ text: m.ft.slice(0, 400), c: +m.c || 0, ex: String(m.n || ""), at: +m.at || Date.now() }) } catch (e) { } return }
     if (Array.isArray(m.hw)) { if (G[cur] && G[cur].num === m.n && (m.src === "ai" || Date.now() > HN.aiUntil)) { if (m.src === "ai") HN.aiUntil = Date.now() + 8000; hnShow(m.hw.filter(x => x && typeof x.w === "string").slice(0, 6).map(x => ({ w: String(x.w).slice(0, 40), tr: String(x.tr || "").slice(0, 40), s: /^(ai|k|both)$/.test(x.s) ? x.s : "" })), m.src) } return }
@@ -2457,6 +2474,10 @@
     const g = G[cur]; if (!g || !r) return { v: "none" };
     if (c0 && c0.ex && c0.ex !== g.num) return { v: "late", ex: c0.ex };
     const H = rdWords(r.fixed || r.text).filter(w => !HV_FILL.test(w)); if (!H.length) return { v: "none" };
+    /* 16.12 (просьба преподавателя): обучение — от 🧠, он включён всегда: «сказал сам» для 💭, журнал урока; в говорении при 📖 — и контекст подсказок */
+    try { hnHitCheck(r.fixed || r.text); jr({ ev: "hsay", ex: g.num, text: String(r.fixed || r.text).slice(0, 400) });
+      if (rdSpeak(g) && RD.peer && RD.peer.on && RD.peer.n === g.num) { const W = String(r.fixed || r.text).split(/\s+/).filter(Boolean);
+        const said = HN.said.concat(W).slice(-60), its = hvItems(g); hnBrain(g, { n: g.num, tx: said.join(" "), it: (its.length ? its.map(txt).join(" / ") : "").replace(/\s+/g, " ").slice(0, 300) }) } } catch (e) { }
     /* слово, которое этот ученик обычно говорит с ошибкой, а Whisper «причёсывает» (вечернее обучение, model.stu.sus), прозвучало неуверенно — сами не засчитываем */
     if (Array.isArray(r.sus) && r.sus.length && (r.words || []).some(w => r.sus.includes(rdN(w[0])) && +w[3] < .9)) return { v: "unsure", ex: g.num, said: (r.fixed || r.text).slice(0, 300) };
     const its = hvItems(g); let fills = 0, okIt = null, near = 0, keyed = false;
@@ -2819,9 +2840,11 @@ html.fx .page .gm-show .gap.ia-w.fx-wr{color:#A93E2C!important;background:rgba(2
 }
 /* 15.12: 📖 чтение вслух — место чтения, «изморозь» по краю круга с бликом солнца */
 .sd-gm-hv{display:inline-block;margin-left:6px;padding:0 6px;border-radius:999px;background:#E3F4EC;color:#2F9E6E;font-size:.78em;font-weight:700;vertical-align:middle}
-::highlight(sd-rd){background-color:rgba(255,206,84,.55)}
-::highlight(sd-rdd){background-color:rgba(118,168,224,.16)}
-.gm-rd-p{box-shadow:-6px 0 0 -2px rgba(118,168,224,.55);transition:box-shadow .3s}
+/* 16.12: прочитанное не подсвечивается; 📖 активен — изморозь круга мягко мерцает */
+.sd-gm-frost.on .fr-c{animation:frIn 1.6s cubic-bezier(.2,.8,.2,1) both,frGlim 3.4s ease-in-out 1.6s infinite}
+.sd-gm-frost.on::before{animation:frGlim2 3.4s ease-in-out 1.6s infinite}
+@keyframes frGlim{0%,100%{opacity:.82;filter:brightness(1)}50%{opacity:1;filter:brightness(1.14) saturate(1.15)}}
+@keyframes frGlim2{0%,100%{opacity:.75}50%{opacity:1}}
 @property --fw{syntax:"<length>";inherits:true;initial-value:0px}
 .sd-gm-frost{position:fixed;z-index:0;pointer-events:none;border-radius:50%;opacity:0;--fw0:0px;transition:opacity 1.1s ease;overflow:hidden}
 .sd-gm-frost.on{opacity:1}
@@ -2859,11 +2882,12 @@ html:not(.gm-rd) .sd-gm-hnst{display:none}@media print{.sd-gm-hnst{display:none!
 @keyframes frIn{from{--fw:0px;opacity:0}to{opacity:1}}
 @keyframes frSun{to{rotate:360deg}}
 @keyframes frTw{0%,100%{opacity:0;scale:calc(var(--z) * .4)}45%{opacity:1;scale:calc(var(--z) * 1.25)}}
-html.gm-rd:not(.gm-ring) .page .gm-card{box-shadow:inset 0 0 0 2px rgba(190,220,246,.9),inset 0 0 22px 6px rgba(214,234,250,.85)!important}
+html.gm-rd:not(.gm-ring) .page .gm-card{box-shadow:inset 0 0 0 2px rgba(190,220,246,.9),inset 0 0 22px 6px rgba(214,234,250,.85)!important;animation:frCard 3.4s ease-in-out infinite}
+@keyframes frCard{50%{box-shadow:inset 0 0 0 2px rgba(206,232,252,1),inset 0 0 30px 9px rgba(224,240,252,.95)}}
 .sd-gm-toast{position:fixed;left:50%;top:18px;translate:-50% -12px;z-index:1200;max-width:min(520px,92vw);padding:9px 16px;border-radius:14px;background:rgba(28,34,56,.9);color:#fff;font-size:14px;
   box-shadow:0 10px 24px -8px rgba(28,34,56,.5);opacity:0;pointer-events:none;transition:opacity .25s,translate .25s}
 .sd-gm-toast.on{opacity:1;translate:-50% 0}
-@media (prefers-reduced-motion:reduce){.sd-gm-frost .fr-s,.sd-gm-frost>b::before{animation:none}}
+@media (prefers-reduced-motion:reduce){.sd-gm-frost .fr-s,.sd-gm-frost>b::before,.sd-gm-frost.on::before{animation:none}.sd-gm-frost.on .fr-c{animation:frIn 1.6s both}}
 /* 15.12: кирпичики — собрано верно / неверно (bkPaint) */
 .page .ia-build.fx-ok,html.gm .gm-bricks .ia-build.fx-ok{border-bottom-color:#3FA378!important;background:rgba(63,163,120,.13)!important;box-shadow:0 0 0 2px rgba(63,163,120,.4);border-radius:8px}
 .page .ia-build.fx-wr,html.gm .gm-bricks .ia-build.fx-wr{border-bottom-color:#D65A3C!important;background:rgba(214,90,60,.09)!important;box-shadow:0 0 0 2px rgba(214,90,60,.35);border-radius:8px}
