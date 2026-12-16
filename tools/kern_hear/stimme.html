@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Начитка · Sprich-Stimme</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d2433;--mut:#6b7385;--acc:#2d6cdf;--rec:#d6453d;--ok:#2f9e63;--line:#e3dfd6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.w{max-width:860px;margin:0 auto;padding:22px 18px 40px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}h1{font-size:20px;margin:0;flex:1}
+.tabs button{border:1px solid var(--line);background:var(--card);padding:6px 14px;border-radius:20px;font:inherit;cursor:pointer}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.box b{font-size:22px}.box small{color:var(--mut);display:block}
+.bar{height:8px;background:#ece8df;border-radius:4px;overflow:hidden;margin-top:8px;position:relative}.bar i{display:block;height:100%;background:var(--ok);width:0}
+.bar em{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px 28px;text-align:center;min-height:190px;display:flex;flex-direction:column;justify-content:center}
+.txt{font-size:30px;line-height:1.35;font-weight:500}.id{color:var(--mut);font-size:12px;margin-top:10px}
+.card.rec{border-color:var(--rec);box-shadow:0 0 0 3px #d6453d22}
+.lv{height:6px;background:#ece8df;border-radius:3px;margin:14px auto 0;width:60%;overflow:hidden}.lv i{display:block;height:100%;width:0;background:var(--acc);transition:width .06s}
+.btns{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.btns button{font:inherit;font-size:17px;padding:12px 22px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+#go{background:var(--rec);color:#fff;border-color:var(--rec);min-width:220px;font-weight:600}#go.stop{background:var(--ink);border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+.msg{min-height:24px;text-align:center;margin-top:12px;color:var(--mut)}.msg.bad{color:var(--rec)}.msg.good{color:var(--ok)}
+.tips{color:var(--mut);font-size:14px;margin-top:22px}.tips li{margin:3px 0}
+kbd{background:#fff;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;font-size:13px}
+</style></head><body><div class="w">
+<header><h1>🎙 Начитка голоса · Sprich-Stimme</h1><div class="tabs"><button data-l="de">Deutsch</button> <button data-l="en">English</button></div></header>
+<div class="st">
+  <div class="box"><small>Сегодня</small><b id="tday">0:00</b> <span style="color:var(--mut)">из 5:00</span><div class="bar"><i id="btday"></i></div></div>
+  <div class="box"><small>Всего на этом языке</small><b id="tall">0 мин</b> <span id="tlines" style="color:var(--mut)"></span>
+    <div class="bar"><i id="ball"></i><em style="left:33.3%" title="первая проба голоса"></em></div><small id="tgoal"></small></div>
+</div>
+<div class="card" id="card"><div class="txt" id="txt">…</div><div class="id" id="sid"></div><div class="lv"><i id="lv"></i></div></div>
+<div class="btns">
+  <button id="back" title="Переписать предыдущую фразу">↺ Переписать прошлую</button>
+  <button id="go">● Записать</button>
+  <button id="skip" title="Фраза трудная или с ошибкой — не читать">Пропустить</button>
+</div>
+<div class="msg" id="msg"></div>
+<ul class="tips">
+  <li><kbd>Пробел</kbd> — начать / закончить фразу. После «закончить» запись сохраняется сама и появляется следующая фраза.</li>
+  <li>Читайте спокойно и чётко, как объясняете на уроке. Ошиблись — просто нажмите «↺ Переписать прошлую».</li>
+  <li>Лучше тихая комната, тот же микрофон и то же расстояние до него каждый день.</li>
+  <li>Записи остаются только на этом Mac (папка SprichSignal/kern/stimme).</li>
+</ul>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+let L = localStorage.sd_st_l || "de", S = null, cur = null, prev = null, ctx = null, src = null, node = null, stream = null, rec = false, buf = [], t0 = 0, peak = 0, busy = false;
+const mm = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
+function msg(t, c) { $("msg").textContent = t || ""; $("msg").className = "msg " + (c || "") }
+function tabs() { document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.l === L)) }
+function show(st) {
+  S = st; cur = (S.next || [])[0] || null;
+  $("txt").textContent = cur ? cur.text : "Все фразы начитаны — спасибо!"; $("sid").textContent = cur ? cur.id : "";
+  $("tday").textContent = mm(S.today); $("btday").style.width = Math.min(100, S.today / 300 * 100) + "%";
+  $("tall").textContent = S.sec < 3600 ? Math.round(S.sec / 60) + " мин" : (S.sec / 3600).toFixed(1).replace(".", ",") + " ч";
+  $("tlines").textContent = `· фраз ${S.done} из ${S.lines}`;
+  $("ball").style.width = Math.min(100, S.sec / S.goal_good * 100) + "%";
+  $("tgoal").textContent = S.sec < S.goal_try ? `первая проба голоса — после ${S.goal_try / 60} мин (ещё ≈ ${Math.ceil((S.goal_try - S.sec) / 60)} мин)`
+    : S.sec < S.goal_good ? `проба возможна; хороший голос — после ${S.goal_good / 3600} ч` : "хватает для хорошего голоса — дальше только лучше";
+  $("go").disabled = !cur; $("skip").disabled = !cur; $("back").disabled = !prev;
+}
+async function load() { tabs(); try { show(await (await fetch("/stimme/state?l=" + L)).json()) } catch (e) { msg("Sprich-Kern не отвечает — запущен ли «слух» на этом Mac?", "bad") } }
+async function mic() {
+  if (stream) return true;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    ctx = new AudioContext(); src = ctx.createMediaStreamSource(stream); node = ctx.createScriptProcessor(4096, 1, 1);
+    node.onaudioprocess = e => {
+      const x = e.inputBuffer.getChannelData(0); let m = 0; for (let i = 0; i < x.length; i++) { const a = Math.abs(x[i]); if (a > m) m = a }
+      $("lv").style.width = Math.min(100, m * 140) + "%";
+      if (rec) { buf.push(new Float32Array(x)); if (m > peak) peak = m; if (performance.now() - t0 > 30000) stop() }
+    };
+    src.connect(node); node.connect(ctx.destination); return true;
+  } catch (e) { msg("Нет доступа к микрофону: разрешите его для этой страницы в браузере.", "bad"); return false }
+}
+async function start() {
+  if (!cur || busy || !await mic()) return;
+  if (ctx.state === "suspended") await ctx.resume();
+  buf = []; peak = 0; rec = true; t0 = performance.now(); $("card").classList.add("rec"); $("go").textContent = "■ Готово"; $("go").classList.add("stop"); msg("Идёт запись… прочитайте фразу и нажмите «Готово» (или пробел).");
+}
+async function stop() {
+  if (!rec) return; rec = false; $("card").classList.remove("rec"); $("go").textContent = "● Записать"; $("go").classList.remove("stop");
+  const n = buf.reduce((a, b) => a + b.length, 0), sr = ctx.sampleRate;
+  if (n < sr * 0.6) { msg("Слишком коротко — попробуйте ещё раз.", "bad"); return }
+  if (peak < 0.04) { msg("Очень тихо — проверьте микрофон и запишите ещё раз.", "bad"); return }
+  const pcm = new Int16Array(n); let o = 0; for (const b of buf) { for (let i = 0; i < b.length; i++) pcm[o++] = Math.max(-1, Math.min(1, b[i])) * 32767 }
+  busy = true; $("go").disabled = true; msg("Сохраняю…");
+  try {
+    const r = await fetch(`/stimme/rec?l=${L}&id=${cur.id}`, { method: "POST", headers: { "Content-Type": "application/octet-stream", "X-SR": String(sr), "X-Peak": peak.toFixed(3) }, body: pcm.buffer });
+    const st = await r.json(); if (!st.ok) throw new Error(st.err || r.status);
+    prev = cur; show(st); msg(peak > 0.985 ? "Сохранено, но было громковато (зашкал) — можно «↺ Переписать прошлую»." : "Сохранено ✓", peak > 0.985 ? "bad" : "good");
+  } catch (e) { msg("Не сохранилось: " + e.message + " — попробуйте ещё раз.", "bad") }
+  busy = false; $("go").disabled = !cur;
+}
+$("go").onclick = () => rec ? stop() : start();
+$("skip").onclick = async () => { if (!cur || rec) return; const st = await (await fetch(`/stimme/skip?l=${L}&id=${cur.id}`, { method: "POST" })).json(); if (st.ok) { show(st); msg("Пропущено") } };
+$("back").onclick = () => { if (!prev || rec) return; S.next.unshift(prev); cur = prev; prev = null; $("txt").textContent = cur.text; $("sid").textContent = cur.id; $("back").disabled = true; msg("Запишите эту фразу ещё раз — новая запись заменит старую.") };
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { if (rec) return; L = localStorage.sd_st_l = b.dataset.l; prev = null; msg(""); load() });
+addEventListener("keydown", e => { if (e.code === "Space" && !e.repeat) { e.preventDefault(); rec ? stop() : start() } });
+load();
+</script></body></html>

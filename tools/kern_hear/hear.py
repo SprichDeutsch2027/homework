@@ -10,6 +10,8 @@
   POST /hear?…                 → распознать фразу (тело — PCM s16le 16 кГц; заголовок X-Kern — base64(JSON) контекста)
   POST /verdict                → {id, v, …} — как Sprich-Kern на странице оценил фразу (верно / не по ключу / свободная речь)
   GET  /kern                   → страница «Спорные моменты»: прослушать и вписать, что ученик сказал на самом деле
+  GET  /stimme                 → v11: страница «Начитка» — голос преподавателя для своего голосового движка (Sprich-Stimme)
+  GET  /stimme/state?l=de      → следующие фразы, сколько начитано; POST /stimme/rec?l=&id= (PCM s16le, X-SR) / /stimme/skip?l=&id=
   GET  /clip/<id>              → звук фразы;   GET /items?d=ГГГГ-ММ-ДД  → фразы дня;   POST /fix {id, actual|ok}
   GET  /model                  → model/hear_model.json — что Sprich-Kern выучил (поправки «слуха», профили учеников)
 
@@ -34,7 +36,7 @@ v8 (16.12, «чёрный ящик» урока — план «Sprich-Kern на 
 """
 import base64, datetime, http.server, io, json, os, queue, re, shutil, socketserver, subprocess, sys, threading, time, traceback, urllib.parse, urllib.request, uuid, wave
 
-V = 10
+V = 11
 BASE = os.path.dirname(os.path.abspath(__file__))
 for _p in (os.path.join(BASE, "tools"), BASE):
     if os.path.isfile(os.path.join(_p, "kernlib.py")) and _p not in sys.path: sys.path.insert(0, _p)
@@ -620,6 +622,38 @@ def pron_loop():
             log("произношение: запущено — журнал logs/pron.log")
         except Exception: traceback.print_exc()
 
+# ---------------- v11 (16.12): «Начитка» — голос преподавателя для Sprich-Stimme ----------------
+# Фразы — stimme/lines_<язык>.txt («id<TAB>фраза», подобраны по звукам: tools/kern_hear/stimme_lines.py). Запись — без шумодава и автогромкости,
+# с частотой микрофона (обычно 48 кГц), без потерь: stimme/<язык>/<id>.m4a (ALAC; без afconvert — .wav) + stimme/<язык>/meta.jsonl.
+# Решение преподавателя 16.12: по 5 минут в день; голос дообучается из открытой модели (проба — ~30 мин речи, хороший — 1–2 ч).
+STIMME = os.path.join(BASE, "stimme")
+def st_lines(l):
+    try: return [ln.rstrip("\n").split("\t", 1) for ln in open(os.path.join(STIMME, f"lines_{l}.txt"), encoding="utf-8") if "\t" in ln]
+    except OSError: return []
+def st_meta(l):
+    out = {}
+    try:
+        for ln in open(os.path.join(STIMME, l, "meta.jsonl"), encoding="utf-8"):
+            try: o = json.loads(ln); out[o["id"]] = o
+            except Exception: pass
+    except OSError: pass
+    return out
+def st_state(l):
+    M = st_meta(l); L = st_lines(l); d = today()
+    rec = [o for o in M.values() if not o.get("skip")]
+    nxt = [{"id": i, "text": t} for i, t in L if i not in M][:12]
+    return {"ok": True, "l": l, "next": nxt, "lines": len(L), "done": len(rec), "skip": sum(1 for o in M.values() if o.get("skip")),
+            "sec": round(sum(o.get("sec", 0) for o in rec)), "today": round(sum(o.get("sec", 0) for o in rec if str(o.get("t", "")).startswith(d))),
+            "days": len({str(o.get("t", ""))[:10] for o in rec}), "goal_try": 1800, "goal_good": 5400}
+def st_save(l, sid, pcm, sr):
+    import wave
+    d = os.path.join(STIMME, l); os.makedirs(d, exist_ok=True); wav = os.path.join(d, sid + ".wav")
+    with wave.open(wav, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm)
+    if shutil.which("afconvert"):
+        try: subprocess.run(["afconvert", "-f", "m4af", "-d", "alac", wav, wav[:-4] + ".m4a"], check=True, capture_output=True, timeout=60); os.remove(wav); return sid + ".m4a"
+        except Exception: pass
+    return sid + ".wav"
+
 # ---------------- HTTP ----------------
 class H(http.server.BaseHTTPRequestHandler):
     server_version = "SprichKern/1"
@@ -652,6 +686,10 @@ class H(http.server.BaseHTTPRequestHandler):
                                    "pron": {"run": bool(PR["p"] is not None and PR["p"].poll() is None), "deps": PR["ok"], "last": PR["at"] and datetime.datetime.fromtimestamp(PR["at"]).isoformat(timespec="minutes"), "err": PR["err"][-120:]},
                                    "box": (box_day() or {"ev": BOX["ev"], "min": round(BOX["sec"] / 60, 1), "tapes": BOX["tapes"], "pending": BOX["pending"], "done": BOX["done"], "busy": BOX["busy"], "err": BOX["err"]})})
         if u.path == "/kern": return self.send(200, open(os.path.join(BASE, "review.html"), encoding="utf-8").read(), "text/html; charset=utf-8")
+        if u.path == "/stimme":
+            p = os.path.join(BASE, "stimme.html")
+            return self.send(200, open(p, encoding="utf-8").read() if os.path.isfile(p) else "<p>stimme.html нет</p>", "text/html; charset=utf-8")
+        if u.path == "/stimme/state": return self.send(200, st_state("en" if (q.get("l") or ["de"])[0] == "en" else "de"))
         if u.path == "/days": return self.send(200, sorted([d for d in os.listdir(DATA) if re.match(r"\d{4}-\d\d-\d\d$", d)], reverse=True)[:60])
         if u.path == "/items": return self.send(200, day_items((q.get("d") or [today()])[0][:10]))
         if u.path.startswith("/clip/"):
@@ -667,6 +705,22 @@ class H(http.server.BaseHTTPRequestHandler):
         u = urllib.parse.urlparse(self.path)
         try:
             if u.path in ("/hear", "/warm", "/hint", "/rdlog", "/journal"): touch()
+            if u.path in ("/stimme/rec", "/stimme/skip"):            # v11: начитка голоса преподавателя
+                q = urllib.parse.parse_qs(u.query); l = "en" if (q.get("l") or ["de"])[0] == "en" else "de"; sid = re.sub(r"[^\w-]", "", (q.get("id") or [""])[0])[:20]
+                text = dict((i, t) for i, t in st_lines(l)).get(sid)
+                if not text: return self.send(400, {"ok": False, "err": "id"})
+                o = {"id": sid, "text": text, "t": now().isoformat(timespec="seconds")}
+                if u.path == "/stimme/skip": o["skip"] = True
+                else:
+                    if disk_check()["level"] == "stop": return self.send(507, {"ok": False, "err": "disk"})
+                    sr = int(self.headers.get("X-SR") or 48000)
+                    if not 16000 <= sr <= 96000: return self.send(400, {"ok": False, "err": "sr"})
+                    pcm = self.body(sr * 2 * 31)
+                    if len(pcm) < sr * 2 * 0.5: return self.send(400, {"ok": False, "err": "len"})
+                    o.update(file=st_save(l, sid, pcm, sr), sec=round(len(pcm) / (2 * sr), 2), sr=sr, peak=float(self.headers.get("X-Peak") or 0))
+                os.makedirs(os.path.join(STIMME, l), exist_ok=True)
+                with LOCK, open(os.path.join(STIMME, l, "meta.jsonl"), "a", encoding="utf-8") as f: f.write(json.dumps(o, ensure_ascii=False) + "\n")
+                return self.send(200, st_state(l))
             if u.path == "/tape":                                    # v8: речь преподавателя / «Итог урока» — сохранить, расшифровать ночью
                 pcm = self.body(16000 * 2 * 200)
                 ctx = {}

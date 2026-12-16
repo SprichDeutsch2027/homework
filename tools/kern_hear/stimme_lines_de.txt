@@ -1,0 +1,1500 @@
+de0001	Lass uns kurz die Schreibweise klären, damit im Vertrag nichts falsch ist.
+de0002	Im Nachbarhaus gibt es eine teure Maisonette mit Treppe in der Wohnung.
+de0003	Wenn man lange am Computer arbeitet, braucht man jede Stunde eine Pause.
+de0004	Sie suchen ein billiges Wörterbuch für Deutsch und Arabisch.
+de0005	Welche Kaffeespezialität können Sie mir empfehlen?
+de0006	Ich habe leider nur einen Geldschein über fünfzig Euro.
+de0007	Nach dem Test nächste Woche bekommt Sami ein Zertifikat.
+de0008	Ich kaufe Obst lieber regional.
+de0009	Packt ihr bei euch die Geschenke abends oder morgens aus?
+de0010	Bei einer Zugdurchfahrt gehe ich immer einen Schritt zurück.
+de0011	Um sechs ruft Rosa: Schönen Feierabend!
+de0012	Meine Erkältung war verschleppt, deshalb dauert es so lange.
+de0013	Auf dem Cappuccino ist viel Milchschaum.
+de0014	Ich probiere gern neue Hobbys aus.
+de0015	Tim schlägt eine Radtour am Fluss vor.
+de0016	Klaus’ Blutdruck ist zu hoch.
+de0017	Welche Symptome sind typisch für Grippe?
+de0018	Wie viel Schokolade isst du im Dezember?
+de0019	Ich möchte dich nicht hinhalten – ich sage lieber ehrlich ab.
+de0020	Der Pullover ist sehr weich.
+de0021	Gibt es den Kaffee auch im Mehrwegbecher?
+de0022	Müsli mit Joghurt ist mein Frühstück.
+de0023	Tiefkühlkost ist für mich eine Notlösung, keine Regel.
+de0024	Abends hört Mara die Mailbox ab.
+de0025	Gute Vorsätze für das neue Jahr hält sowieso niemand.
+de0026	Okay, Samstag. Wann treffen wir uns?
+de0027	Ich will zum Museum. Wo muss ich aussteigen?
+de0028	Die Kirschen sehen toll aus! Was kostet das Kilo?
+de0029	Südfrüchte wie Mangos sind hier ziemlich teuer.
+de0030	Erzähl von einer Person, der du oft hilfst.
+de0031	Im Abstellraum stehen ein Staubsauger und ein Bügelbrett.
+de0032	Im Dachgeschoss wohnt ein junger Musiker.
+de0033	Er arbeitet als Ingenieur.
+de0034	Ich bin um Viertel nach neun da.
+de0035	Ja, und dein Plakat ist super!
+de0036	Ohne guten Nahverkehr bräuchte ich unbedingt ein Auto.
+de0037	Ein Mineralwasser ohne Kohlensäure, bitte.
+de0038	Das Regal baue ich heute noch auf.
+de0039	Als Kind habe ich zuerst Ukrainisch gelernt.
+de0040	Die Schale der Orange ist dick.
+de0041	Das T-Shirt ist weiß.
+de0042	Mein Budget ist heute höchstens zweistellig.
+de0043	Servus, wir sehen uns!
+de0044	Im Januar fahre ich Ski.
+de0045	Mein Abo läuft Ende des Monats aus.
+de0046	Ich mag moderne Möbel.
+de0047	Die Raumaufteilung ist praktisch: Küche und Bad liegen nebeneinander.
+de0048	Haben Sie auch vegetarischen Aufstrich?
+de0049	Die neue Straßenbahn ist barrierefrei.
+de0050	Ein kleiner Tapetenwechsel würde mir jetzt guttun.
+de0051	Im Frühling blühen die Bäume.
+de0052	Ich gehe morgens früh mit dem Hund Gassi.
+de0053	Spielst du ein Instrument?
+de0054	Ein Direktflug ist schneller, aber oft teurer.
+de0055	Die Sekretärin notiert die Telefonnummer.
+de0056	Der Knoblauch riecht sehr stark.
+de0057	Eine Schuluniform ist für Kinder eine gute Idee.
+de0058	Der Befund der Blutabnahme ist zum Glück gut.
+de0059	Die Entfernung zum Bahnhof ist nur zwei Kilometer.
+de0060	Der Verkäufer rundet auf fünf Euro ab.
+de0061	Das Brötchen schmeckt gut.
+de0062	Die Wegbeschreibung von Klaus ist sehr genau.
+de0063	Für Studenten sind die Bücher hier erschwinglich.
+de0064	Entschuldigung, das ist mein reservierter Platz.
+de0065	Mein Cousin heiratet am Samstag.
+de0066	Ruf mich lieber auf dem Festnetz an.
+de0067	Am Sonntag muss ich alle Uhren umstellen, sogar die am Herd.
+de0068	Ich suche eine dunkelgrüne Mütze, haben Sie eine gesehen?
+de0069	Du klingst abgehackt, ich rufe neu an.
+de0070	Ich esse keine Wurst.
+de0071	Gibt es noch Löffel?
+de0072	Mein Halbbruder lebt bei seinem Vater.
+de0073	Meine Strumpfhose hat schon wieder ein Loch.
+de0074	Zu Hause trägt Jonas eine Jogginghose.
+de0075	Klaus liest die Inhaltsstoffe auf jeder Packung.
+de0076	Das Baby schläft endlich!
+de0077	Aber am Donnerstag fährst du!
+de0078	Der Zug kommt pünktlich an.
+de0079	Ich muss jetzt auflegen, tschüss!
+de0080	Mara sagt: Hallo, hier ist Mara.
+de0081	Viele Zuschauer lieben diese Show.
+de0082	Du bist mir sofort sympathisch.
+de0083	Klaus soll sich erst richtig auskurieren, bevor er Schach spielt.
+de0084	Im Korb liegt ein altes Feuerzeug.
+de0085	Bei Frost lasse ich das Auto stehen.
+de0086	Mein Handy hat eine hellblaue Hülle.
+de0087	Ich habe eine Entzündung am Zahn.
+de0088	Der Husten wird jeden Tag schlimmer.
+de0089	Morgens trödle ich gern ein bisschen.
+de0090	In zwei Jahren ziehe ich nach Altstadt.
+de0091	Das Öl ist leer.
+de0092	Wie oft gehst du auf den Weihnachtsmarkt?
+de0093	Das Aquarium mache ich jede Woche sauber.
+de0094	Sie hören jetzt Ansagen aus dem Radio.
+de0095	Mein Hund liebt es, wenn ich ihn am Bauch kraule.
+de0096	Die Jacke lege ich oben in die Gepäckablage.
+de0097	Heute? Ach, es geht so.
+de0098	Die Bäckerei ist neu.
+de0099	Eine Wohnung im Souterrain wäre mir zu dunkel.
+de0100	Bei Hitze hat Klaus oft Kreislaufprobleme.
+de0101	Für den Anfang suche ich ein möbliertes Zimmer.
+de0102	Mit dieser Diagnose habe ich nicht gerechnet.
+de0103	Zu jedem Gespräch lösen Sie zwei Aufgaben.
+de0104	Was für eine Situation zeigt dieses Bild?
+de0105	Hallo! Ich bin neu hier.
+de0106	Nach der langen Woche ist Klaus völlig erschöpft.
+de0107	Die Ärztin verordnet Klaus drei Tage Bettruhe.
+de0108	Ich öffne das Fenster.
+de0109	Er sagte, er sei müde.
+de0110	Zu unserem Jubiläum machen wir eine kleine Reise.
+de0111	Wo speicherst du deine wichtigen Dateien für die Schule?
+de0112	Ella ist sehr kreativ.
+de0113	Machst du heute Sport?
+de0114	Zwei Onkel auf dem Foto sind seit Jahren zerstritten.
+de0115	Ist das Gemüse hier bio?
+de0116	Das Display ist kaputt.
+de0117	Das Hotel ist günstig.
+de0118	Woher kommt Ihr Vorname?
+de0119	Am Nachmittag habe ich Zeit.
+de0120	Klaus nimmt ein Medikament.
+de0121	Ich bin in Altstadt geboren.
+de0122	Darf ich den Kuchen probieren?
+de0123	Ben ist ein typischer Langschläfer.
+de0124	Ich füttere im Winter die Vögel.
+de0125	Was ist neu in der Bibliothek?
+de0126	Deine Oma bestellt ein Kännchen.
+de0127	Bei uns kommt im Winter Nachwuchs!
+de0128	Das ist ja eine schöne Überraschung!
+de0129	Ich fotografiere gern Blumen.
+de0130	Es kommt erst nach Heiligabend.
+de0131	Haben Sie den Eistee auch ungesüßt?
+de0132	Heute will Jonas früh ins Bett gehen.
+de0133	Mara spricht Leo auf die Mailbox.
+de0134	Bitte fahren Sie an Zapfsäule drei.
+de0135	Ich überprüfe immer das Wechselgeld.
+de0136	Ich bin telefonscheu und schreibe lieber.
+de0137	Die Familie isst um sieben zu Abend.
+de0138	Eine Schildkröte wäre für mich ideal.
+de0139	Durch die Unterführung geht es zum Fluss.
+de0140	Für die Brühe brauche ich noch Suppengrün.
+de0141	Im Formular kreuze ich verwitwet an.
+de0142	So ausgelaugt war ich schon lange nicht mehr.
+de0143	Meiner ist im Mai. Wann hast du Geburtstag?
+de0144	Die Marke ist mir egal, Hauptsache billig.
+de0145	Eine Böe hat meinen Schirm komplett umgedreht.
+de0146	Ich habe nur noch ein paar Münzen im Portemonnaie.
+de0147	Ich muss morgen eine Rede halten – ich bin nervös!
+de0148	Zehn Minuten Fußweg sind für mich kein Problem.
+de0149	Bei Anzügen ist die Passform wichtiger als die Marke.
+de0150	Der neue Besucher wirkt am Anfang etwas distanziert.
+de0151	Obwohl es bequem ist, gehört das Tablet nicht ins Bett.
+de0152	Mit dem kleinen Balkon wirkt die Wohnung richtig gemütlich.
+de0153	Sachen aus Baumwolle sind immer besser als Sachen aus Polyester.
+de0154	Die Uhr ist teuer.
+de0155	Da ist es kalt.
+de0156	Ich buche immer früh.
+de0157	Mir war so kalt.
+de0158	Ja, er ist links.
+de0159	Der Kaffee ist heiß.
+de0160	Mir ist zu warm.
+de0161	Klaus steht früh auf.
+de0162	Tee hilft mir immer.
+de0163	Ein Apfel ist faul.
+de0164	Die Hose ist zu eng.
+de0165	Ich habe hohes Fieber.
+de0166	So, hier ist Ihr Kaffee.
+de0167	Das Handy ist voll.
+de0168	Blau ist meine Farbe.
+de0169	Meine Schuhe sind braun.
+de0170	Der Schal ist sehr dünn.
+de0171	Ein Kilo Äpfel, bitte.
+de0172	Ein Mann sagt nur Moin!.
+de0173	Ich möchte Kaffee, bitte.
+de0174	Rosa winkt: Bis bald!
+de0175	Geht es auch übermorgen?
+de0176	Ich möchte einen Balkon.
+de0177	Die Jeans ist zu lang.
+de0178	Euer Gast isst kein Fleisch.
+de0179	Ich gebe Ihnen zwei Euro.
+de0180	Kino um acht? Klingt gut!
+de0181	Auf Wiedersehen und danke!
+de0182	Die Nummer hat elf Ziffern.
+de0183	Der Parkplatz ist voll.
+de0184	Sie einigen sich auf beides.
+de0185	Ich möchte Kaffee mit Milch.
+de0186	Im Juni gibt es Kirschen.
+de0187	Ende Juli habe ich Urlaub.
+de0188	Der Balkon ist geradeaus.
+de0189	Der Tisch steht in der Küche.
+de0190	Im Zentrum ist viel los.
+de0191	Muss ich hier links abbiegen?
+de0192	Der Rock ist lang und bunt.
+de0193	Die Katze miaut an der Tür.
+de0194	Komm, geh zu deinem Frauchen!
+de0195	Ich spreche nur Ukrainisch.
+de0196	Tschau, wir schreiben uns später!
+de0197	Meine Frau spricht gut Deutsch.
+de0198	Auf dem Markt kaufe ich Obst.
+de0199	Schreiben Sie ihm eine Nachricht.
+de0200	Ich habe Kaffee verstanden.
+de0201	Was machst du am Wochenende?
+de0202	Ihr Wagen ist ganz hinten.
+de0203	Mein Hund ist lieb, keine Angst!
+de0204	Mein Akku hält nicht mehr lange.
+de0205	Plötzlich ist die Leitung tot.
+de0206	Wir haben eine neue Schülerin.
+de0207	Am Sonntag klingelt er bei ihm.
+de0208	Das ist ja sehr interessant.
+de0209	Meine Jacke hat eine Kapuze.
+de0210	Die Kinder üben die neuen Wörter.
+de0211	Meine Schwester ist jünger als ich.
+de0212	Im Korb liegt ein lila Handschuh.
+de0213	In welche Richtung muss ich gehen?
+de0214	Der Mantel ist grau und warm.
+de0215	Er bekommt aber einen Espresso.
+de0216	Am Telefon bin ich immer höflich.
+de0217	Der Kaffee hier ist richtig lecker!
+de0218	Das Material fühlt sich weich an.
+de0219	Haben Sie auch Joghurt ohne Zucker?
+de0220	Ben ist ein echter Morgenmuffel.
+de0221	Schreiben Sie hier Ihren Nachnamen.
+de0222	Rosa umarmt ihre alte Freundin.
+de0223	Vor dem Gewitter ist es sehr schwül.
+de0224	Wo und wie haben Sie früher gewohnt?
+de0225	Die Übersetzung steht an der Tafel.
+de0226	Mein Akzent stört mich manchmal.
+de0227	Wir zahlen zehn Euro pro Person.
+de0228	Bei so einem Sturm gehe ich nicht raus.
+de0229	Der Betrag auf dem Bon stimmt nicht.
+de0230	Ohne Routine bin ich total chaotisch.
+de0231	Am Samstag ist das Stadion voll.
+de0232	Vanessa empfiehlt einen roten Schal.
+de0233	Heute will ich mal elegant aussehen.
+de0234	Für Kuchen sind saure Äpfel besser.
+de0235	Mett roh essen? Das traue ich mich nicht.
+de0236	Vor dem Abwasch drücke ich mich gern.
+de0237	Wenn du Zeit hast, schreib mir später.
+de0238	Hier liegt ein Handy. Wem gehört das?
+de0239	Mein Zahnfleisch blutet beim Putzen.
+de0240	Können Sie bitte meine Lunge abhören?
+de0241	Kartoffeln schälen mag ich gar nicht.
+de0242	An Silvester sind die Böller sehr laut.
+de0243	Dein Bruder hat morgen ein Interview.
+de0244	Der Schreibtisch passt genau ans Fenster.
+de0245	Den Couchtisch habe ich selbst gebaut.
+de0246	Ich möchte nicht so abgelegen wohnen.
+de0247	Mein Kaninchen frisst gern Karotten.
+de0248	Am Tisch sitzen vier Generationen.
+de0249	Jetzt ist Ben pünktlich – na ja, fast!
+de0250	Sie haben sich gestern wieder versöhnt.
+de0251	Habt ihr zu Hause einen Weihnachtsbaum?
+de0252	Wartest du oder trinkst du sofort?
+de0253	Ich möchte euch alle herzlich begrüßen!
+de0254	Schau mal, mein neues Schnäppchen: nur drei Euro!
+de0255	Ich liebe den Geruch von frischem Holz.
+de0256	Ich habe immer eine Dose Bohnen zu Hause.
+de0257	Diese Tasse habe ich selbst getöpfert.
+de0258	Beim Abtasten tut es mir genau hier weh.
+de0259	Nach dem Essen macht Jonas ein Nickerchen.
+de0260	In der Sonne döse ich gern vor mich hin.
+de0261	Als Nesthäkchen durfte ich fast alles.
+de0262	Ich lüfte jeden Morgen zehn Minuten.
+de0263	Ich trage eine Bandage am Handgelenk.
+de0264	Die Arzthelferin nimmt Klaus Blut ab.
+de0265	Mit dem ICE bin ich in drei Stunden da.
+de0266	Das Restaurant war am Samstag ausgebucht.
+de0267	Am Telefon wird Mara oft abgewimmelt.
+de0268	Ursprünglich wollte ich nur ein Jahr bleiben.
+de0269	Tim ist von seinem neuen Sport begeistert.
+de0270	Die Vorfreude auf das Wochenende ist groß.
+de0271	Ich bedanke mich manchmal zu überschwänglich.
+de0272	Entschuldigung, da habe ich mich wohl verhört.
+de0273	Zur Eröffnung ist der erste Kaffee aufs Haus.
+de0274	An der Frischetheke muss ich immer lange warten.
+de0275	Nach dem Sturz schwillt der Knöchel schnell an.
+de0276	Mit der Behandlung bin ich sehr zufrieden.
+de0277	Zur Blutabnahme muss Klaus nüchtern kommen.
+de0278	Zwei Bücher? Das macht zusammen sechs Euro, oder?
+de0279	Für den Schrank fehlt am Ende genau eine Schraube.
+de0280	Neue Unterwäsche kaufe ich meistens im Internet.
+de0281	Das Röntgenbild ist zum Glück unauffällig.
+de0282	Können wir das Meeting auf neun Uhr vorverlegen?
+de0283	Die Wände im Salon sind blassgelb gestrichen.
+de0284	Nach dem Projekt brauche ich eine kleine Auszeit.
+de0285	Bei der Abzweigung nach dem Wald bin ich unsicher.
+de0286	In Straße schreibt man ein scharfes S, nicht zwei S.
+de0287	Heute gönne ich mir mal einen Cappuccino mit Sahne.
+de0288	Beim Empfang im Rathaus gilt eine strenge Etikette.
+de0289	Ich kaufe möglichst saisonales Obst auf dem Markt.
+de0290	Mein Geburtsname steht noch in alten Dokumenten.
+de0291	Die Unwetterwarnung kam per Handy, mitten in der Nacht.
+de0292	Ehrlich gesagt mag ich einfachen Filterkaffee am liebsten.
+de0293	Meine Hausarztpraxis hat jetzt auch Online-Termine.
+de0294	Bei Schmuddelwetter bleibe ich am liebsten mit Tee auf dem Sofa.
+de0295	Mit der Groß- und Kleinschreibung habe ich immer noch Probleme.
+de0296	Sie hören jetzt Ansagen am Telefon oder per Lautsprecher.
+de0297	Im Formular muss die Mutter auch ihren Geburtsnamen angeben.
+de0298	Neben der Arbeit habe ich kaum Zeit, einem Hobby nachzugehen.
+de0299	Kaputte Geräte sollte man reparieren und nicht wegwerfen.
+de0300	Diesmal will ich mich richtig auskurieren und nicht zu früh arbeiten.
+de0301	Die Öffnungszeiten der Behörden passen leider gar nicht zu meiner Arbeit.
+de0302	Schau mal, es schneit!
+de0303	Wo ist das Bad?
+de0304	Wo ist die Kasse?
+de0305	Ich bin so müde!
+de0306	Mein Bein tut weh.
+de0307	Mein Auge tut weh.
+de0308	Wo ist die Leine?
+de0309	Leo geht nie ran.
+de0310	Wie geht es Ihnen?
+de0311	Er wohnt in Kiel.
+de0312	Ich habe ein Auto.
+de0313	Wie spät ist es?
+de0314	Der Tag ist lang.
+de0315	Wie ist dein Name?
+de0316	Ich bin auch neu hier.
+de0317	Die Nummer ist lang.
+de0318	Die Woche ist voll.
+de0319	Die Tasse ist blau.
+de0320	Die Tasche ist rot.
+de0321	Mein Auto ist blau.
+de0322	Der Hut ist grau.
+de0323	Die Sonne ist hell.
+de0324	Ich liebe die Sonne.
+de0325	Die Tür ist offen.
+de0326	Ich esse kein Fleisch.
+de0327	Ich esse gern Reis.
+de0328	Es ist schon spät!
+de0329	Ich laufe im Park.
+de0330	Ich sehe kein Schild.
+de0331	Mein Kopf tut weh.
+de0332	Mein Bauch ist voll.
+de0333	Der Arm ist rot.
+de0334	Das Auge ist rot.
+de0335	Ich steige hier ein.
+de0336	Ich steige hier aus.
+de0337	Ich esse viel Obst.
+de0338	Hallo? Wer ist da?
+de0339	Aber sie geht nicht!
+de0340	Ich nehme einen Tee.
+de0341	Wo ist die Treppe?
+de0342	Es ist sehr breit.
+de0343	Wo steht das Bett?
+de0344	Da trinke ich Tee.
+de0345	Wo steht er bei euch?
+de0346	Ich nehme den Bus.
+de0347	Und wer ist das?
+de0348	Es hat eine Schule.
+de0349	Er ist zu klein.
+de0350	Das tut mir leid.
+de0351	Die Hand ist warm.
+de0352	Englisch kann ich schon.
+de0353	Ich lebe gern hier.
+de0354	Meine Nummer ist neu.
+de0355	Wie ist die Vorwahl?
+de0356	Der Preis ist gut.
+de0357	Wie lange dauert das?
+de0358	Mein Sohn ist zehn.
+de0359	Ich bin noch ledig.
+de0360	Ich nehme das Wasser.
+de0361	Ich möchte einen Tee.
+de0362	Die Tasse ist klein.
+de0363	Das Glas ist voll.
+de0364	Das Buch ist grün.
+de0365	Der Schirm ist blau.
+de0366	Wie sieht die Tasche aus?
+de0367	Heute ist es warm.
+de0368	Die Wohnung ist schön.
+de0369	Das Bad ist klein.
+de0370	Ich gehe nach links.
+de0371	Wo ist der Eingang?
+de0372	Die Treppe ist alt.
+de0373	Ich nehme die Treppe.
+de0374	Der Hof ist ruhig.
+de0375	Der Tisch ist rund.
+de0376	Das Bett ist groß.
+de0377	Die Lampe ist hell.
+de0378	Der Fisch ist frisch.
+de0379	Heute koche ich Fisch.
+de0380	Tim kauft viel Reis.
+de0381	Der Korb ist voll.
+de0382	Ist der Fisch frisch?
+de0383	Ben steht nicht auf.
+de0384	Ich gehe jetzt los!
+de0385	Die Musik ist laut.
+de0386	Das Kino ist alt.
+de0387	Ich gehe zur Bank.
+de0388	Hier ist die Ampel.
+de0389	Ich bin hier fremd.
+de0390	Die Bluse ist blau.
+de0391	Das Bein ist müde.
+de0392	Mein Fuß ist kalt.
+de0393	Mein Knie tut so weh!
+de0394	Hält der Bus hier?
+de0395	Ich komme um acht an.
+de0396	Die Birne ist süß.
+de0397	Ich nehme drei Stück.
+de0398	Die Gurke ist lang.
+de0399	Der Napf ist leer.
+de0400	Mein Hund bellt nie.
+de0401	Mara ruft Leo an.
+de0402	Wo ist die Rakete?
+de0403	Es gibt aber Ente.
+de0404	Wo ist die Toilette?
+de0405	Wie schreibt man das?
+de0406	Was sollen Sie tun?
+de0407	Die Lampe ist alt.
+de0408	Ben ist ihr Bruder.
+de0409	Nein, das ist falsch!
+de0410	Das Sofa ist weich.
+de0411	Ist das Bad groß?
+de0412	Du ist eine Anrede.
+de0413	Rosa sagt: Tee? Bitte!
+de0414	Darf ich Sie duzen?
+de0415	Ein Junge ist neu hier.
+de0416	Ist das so richtig?
+de0417	Der Name ist falsch.
+de0418	Es ist halb sieben.
+de0419	Das Wasser ist kalt.
+de0420	Ein Glas Wasser, bitte.
+de0421	Noch eine Tasse, bitte!
+de0422	Ein Glas Saft, bitte.
+de0423	Wo ist mein Schlüssel?
+de0424	Meine Tasche ist weg!
+de0425	Die Flasche ist gelb.
+de0426	Das Kabel ist weiß.
+de0427	Heute ist alles grau.
+de0428	Ich komme Mitte Juni.
+de0429	Meine Schuhe sind nass.
+de0430	Mein Zimmer ist hell.
+de0431	Die Küche ist links.
+de0432	Das Bad ist rechts.
+de0433	Ich mag helle Zimmer.
+de0434	Die Straße ist laut.
+de0435	Das Sofa ist grün.
+de0436	Der Schrank ist voll.
+de0437	Das Bild hängt schief.
+de0438	Nimm dir einen Stuhl!
+de0439	Das Kissen ist weich.
+de0440	Ich mag weiche Betten.
+de0441	Der Stuhl ist hart.
+de0442	Ich hole schnell Milch.
+de0443	Das Brot ist frisch.
+de0444	Ich warte schon lange.
+de0445	Ich zahle bar, bitte.
+de0446	Alle stehen lange an.
+de0447	Ich stehe um sechs auf.
+de0448	Ich dusche am Morgen.
+de0449	Ich gehe früh ins Bett.
+de0450	Die Straße ist lang.
+de0451	Wo ist der Bahnhof?
+de0452	Gehen wir ins Kino?
+de0453	Ich muss zur Post.
+de0454	Ist der Markt weit?
+de0455	Ich wohne in der Nähe.
+de0456	Die Brücke ist dort.
+de0457	Meine Größe ist M.
+de0458	Diese Hose nehme ich.
+de0459	Die Mütze ist warm.
+de0460	Wo ist meine Mütze?
+de0461	Ich bin heute krank.
+de0462	Ich muss zum Arzt.
+de0463	Der Bus kommt gleich.
+de0464	Ich habe kein Ticket!
+de0465	Ich frage den Fahrer.
+de0466	Wann ist die Abfahrt?
+de0467	Das Obst ist frisch.
+de0468	Der Apfel ist rot.
+de0469	Die Tomate ist reif.
+de0470	Ich nehme zwei Kilo.
+de0471	Ich möchte ein Ei, bitte.
+de0472	Ich schneide den Käse.
+de0473	Das Messer ist scharf.
+de0474	Tim hat einen Plan.
+de0475	Ich gehe nicht oft aus.
+de0476	Ich kaufe neues Futter.
+de0477	Wo treffen wir uns?
+de0478	Leo legt einfach auf.
+de0479	Der ist so langsam.
+de0480	Das ist ein Laptop.
+de0481	Brauchen wir die alle?
+de0482	Die Kommode ist alt.
+de0483	Komm doch mal vorbei!.
+de0484	Das ist deine Mutter!
+de0485	Du bist so weit weg.
+de0486	Seine Woche ist voll.
+de0487	Das ist das Zimmer.
+de0488	Wo ist der Aufzug?
+de0489	Ist der Keller kalt?
+de0490	Das ist mein Freund.
+de0491	Wie viel kostet das?
+de0492	Das ist mein Ehemann.
+de0493	Ich esse heute Wurst.
+de0494	Das Bild hängt hier.
+de0495	Ich zeige die neue App.
+de0496	Ich brauche einen Tisch.
+de0497	Ja, das ist richtig.
+de0498	Das Bad ist links.
+de0499	Aber es ist sehr hell!
+de0500	Wo lernen Sie Deutsch?
+de0501	Ich bleibe zu Hause.
+de0502	Was ist am Mittwoch?
+de0503	Bis bald, es war schön!
+de0504	Ich gebe dir die Hand.
+de0505	Klaus sagt: Es geht so.
+de0506	Der Morgen ist schön.
+de0507	Die Nacht ist dunkel.
+de0508	Meine Hand ist kalt.
+de0509	Danke, gut. Und Ihnen?
+de0510	Ich lerne jeden Tag.
+de0511	Ich frage noch einmal.
+de0512	Die Nummer ist richtig.
+de0513	Ich schreibe es auf Deutsch.
+de0514	Das ist mir zu teuer.
+de0515	Der Stuhl ist billig.
+de0516	Das ist viel zu teuer.
+de0517	Ich bin fast fertig.
+de0518	Am Mittwoch kommt Oma.
+de0519	Ich komme um halb acht.
+de0520	Das Essen dauert lange.
+de0521	Mein Vater kocht gern.
+de0522	Mein Bruder ist älter.
+de0523	Nur einen kleinen Tee.
+de0524	Der Kuchen ist super!
+de0525	Das Buch gehört mir.
+de0526	Meine Flasche ist leer.
+de0527	Meine Jacke ist grün.
+de0528	Ich trage gern gelb.
+de0529	Ich mag bunte Socken.
+de0530	Ich mag lila Blumen.
+de0531	Im Juni ist es warm.
+de0532	Ich liebe den Frühling.
+de0533	Heute ist ein Feiertag.
+de0534	Die Torte sieht toll aus!
+de0535	Der Wind ist stark.
+de0536	Der Morgen ist kühl.
+de0537	Die Erde ist trocken.
+de0538	Das Zimmer ist groß.
+de0539	Mach bitte die Tür zu.
+de0540	Hier ist es schön ruhig.
+de0541	Die Treppe ist sehr eng.
+de0542	Wann kann ich einziehen?
+de0543	Ich brauche neue Möbel.
+de0544	Der Schrank ist schwer.
+de0545	Das Produkt ist neu.
+de0546	Der Joghurt ist weg.
+de0547	Klaus zahlt immer bar.
+de0548	Ich ziehe mich schnell an.
+de0549	Ich habe es sehr eilig!
+de0550	Ben muss sich beeilen.
+de0551	Wo ist mein Handtuch?
+de0552	Mein Hobby ist Lesen.
+de0553	Ich höre jede Musik.
+de0554	Das Schwimmbad ist neu.
+de0555	Ich warte an der Ecke.
+de0556	Ich gehe gern zu Fuß.
+de0557	Ich ziehe mich schnell um.
+de0558	Meine Jacke ist warm.
+de0559	Ich mag kurze Haare.
+de0560	Der Schuh ist zu klein.
+de0561	Mein linker Schuh drückt.
+de0562	Mein Schal ist sehr lang.
+de0563	Ich bügle nicht gern.
+de0564	Der Bauch tut Klaus weh.
+de0565	Mir geht es schon besser.
+de0566	Mein Zahn ist kaputt.
+de0567	Komm her, wo tut es weh?
+de0568	Die Praxis ist voll.
+de0569	Ich bin wieder gesund!
+de0570	Ich fahre mit dem Bus.
+de0571	Ich warte auf den Bus.
+de0572	Die Bahn fällt heute aus.
+de0573	Die Banane ist gelb.
+de0574	Der Salat ist grün.
+de0575	Ich gehe in die Bäckerei.
+de0576	Bist du morgen frei?
+de0577	Ich habe keinen Hund.
+de0578	Ich möchte eine Katze.
+de0579	Mara ruft später an.
+de0580	Ich schreibe dir später.
+de0581	Er ist noch schön warm!
+de0582	Der Geldschein ist neu.
+de0583	Ich spreche nur Deutsch.
+de0584	Wir schauen es gern an.
+de0585	Das Bad ist dunkel.
+de0586	Ich verstehe schon viel.
+de0587	Lernst du oft Deutsch?
+de0588	Hier ist der Schlüssel.
+de0589	Nehmen Sie doch welche!
+de0590	Die Heizung ist kalt.
+de0591	Klaus kommt am Abend.
+de0592	Ist dein Bett bequem?
+de0593	Ich habe einen Bruder.
+de0594	Wo kaufst du Lampen?
+de0595	Die Treppe ist rechts.
+de0596	Ich habe zwei Zimmer.
+de0597	Ist deine Küche groß?
+de0598	Ich wohne in der Stadt.
+de0599	Was ist dort anders?
+de0600	Das ist ein Problem.
+de0601	In der Nacht schlafe ich.
+de0602	Moin! Alles klar bei dir?
+de0603	Mein Land ist weit weg.
+de0604	Meine Heimat fehlt mir.
+de0605	Ich komme morgen wieder.
+de0606	In Müller ist ein Umlaut.
+de0607	Die Jacke ist günstig.
+de0608	Ich habe kein Geld mehr.
+de0609	Nur eine Minute, bitte!
+de0610	Gestern war ich krank.
+de0611	Hast du morgen Zeit?
+de0612	Eine Sekunde, ich komme!
+de0613	Ich esse nur ein Viertel.
+de0614	Mein Mann arbeitet viel.
+de0615	Der Tisch ist besetzt.
+de0616	Eine Cola mit Eis, bitte.
+de0617	Ich hätte gern ein Wasser.
+de0618	Meine Brille sieht so aus.
+de0619	Im August habe ich frei.
+de0620	Im Oktober ziehe ich um.
+de0621	Im Dezember schneit es.
+de0622	Heute ist es unter null.
+de0623	Am Abend wird es kühl.
+de0624	Meine Wohnung ist klein.
+de0625	Das Fenster ist groß.
+de0626	Mein Zimmer ist rechts.
+de0627	Ich gehe immer geradeaus.
+de0628	Gibt es einen Aufzug?
+de0629	Die Möbel kommen heute.
+de0630	Mir fehlt noch ein Stuhl.
+de0631	Wo sind die Getränke?
+de0632	Mein Pass läuft bald ab.
+de0633	Ich stehe nicht gern an.
+de0634	Ich frage den Kassierer.
+de0635	Ben ist noch sehr müde.
+de0636	Ich komme gleich zurück.
+de0637	Ich bin in einem Verein.
+de0638	Im Bus höre ich Musik.
+de0639	Meine Gitarre ist alt.
+de0640	Der Bahnhof ist groß.
+de0641	Ich suche eine Apotheke.
+de0642	Ich kenne den Weg nicht.
+de0643	Wir gehen einfach weiter.
+de0644	Die Jacke ist zu groß.
+de0645	Das Hemd ist zu weit.
+de0646	Mein linker Arm tut weh.
+de0647	Ich huste seit gestern.
+de0648	Der Kopf tut Klaus weh.
+de0649	Klaus fühlt sich schlecht.
+de0650	Klaus geht zum Arzt.
+de0651	Der Anschluss ist knapp.
+de0652	Der Zug kommt um neun.
+de0653	Ich warte an Gleis drei.
+de0654	Der Bahnsteig ist voll.
+de0655	Wann fährt mein Zug ab?
+de0656	Mein Ziel ist das Meer.
+de0657	Bitte nehmen Sie Platz!
+de0658	Die Zitrone ist sauer.
+de0659	Ich esse Brot mit Butter.
+de0660	Ich esse keinen Schinken.
+de0661	Ich mag Eier weich gekocht.
+de0662	Ich schmiere dir ein Brot.
+de0663	Tim ist gern draußen.
+de0664	Hast du Lust auf Kino?
+de0665	Das ist eine gute Idee!
+de0666	Die Katze ist sehr lieb.
+de0667	Mein Hund läuft nie weg.
+de0668	Sie machen sieben Uhr aus.
+de0669	Komm doch später vorbei!
+de0670	Die Nummer ist vertippt.
+de0671	Wie oft haben Sie Kurs?
+de0672	Dein Freund hat Durst.
+de0673	Kaufst du gern online?
+de0674	Die Küche hat ein Taxi.
+de0675	Das Angebot ist gut.
+de0676	Meine Finger sind kalt.
+de0677	Er findet ihn zu lang.
+de0678	Wer hat einen Schlüssel?
+de0679	Ich möchte es wechseln.
+de0680	Er hat keinen Anzug.
+de0681	Welche Größe hast du?
+de0682	Was machst du denn hier?
+de0683	Was kostet die Lampe?
+de0684	Und das Hemd war dünn.
+de0685	Wohnst du in der Stadt?
+de0686	Der Vorhang ist grün.
+de0687	Sie haben keine Kinder.
+de0688	Am Hals ist mir kalt.
+de0689	Das ist mein Kalender.
+de0690	Abends trinke ich Tee.
+de0691	Das weiß ich nicht genau.
+de0692	Wir haben sie gekauft.
+de0693	Mir ist am Kopf kalt.
+de0694	Ich bin müde. Gute Nacht!
+de0695	Sie ist formell, du nicht.
+de0696	Komm her, ich umarme dich!
+de0697	Ein Junge kommt aus Polen.
+de0698	Die Kinder lernen Deutsch.
+de0699	Ich bin neu hier. Freut mich!
+de0700	Wie viel kostet das Buch?
+de0701	Hier ist alles so billig!
+de0702	Mein Alter sage ich nicht!
+de0703	Mein Handy ist schon alt.
+de0704	Ich runde einfach auf, okay?
+de0705	Am Samstag kaufe ich ein.
+de0706	Es ist Viertel vor acht.
+de0707	Ich bin heute pünktlich!
+de0708	Meine Tochter malt gern.
+de0709	Was bist du von Beruf?
+de0710	Ich bin ein Einzelkind.
+de0711	Klaus bestellt einen Tee.
+de0712	Ich bestelle einen Kaffee.
+de0713	Mein Getränk fehlt noch.
+de0714	Der Kaffee ist schon kalt.
+de0715	Ich trinke keinen Kaffee.
+de0716	Klaus bekommt seinen Tee.
+de0717	Ich nehme den Kuchen mit.
+de0718	Ben bestellt eine Cola.
+de0719	Mein Handy ist schwarz.
+de0720	Das Handy ist schwarz.
+de0721	Meine Tasche ist schwarz.
+de0722	Ich suche meinen Schlüssel.
+de0723	Was ist das für ein Ding?
+de0724	Im Januar ist es kalt.
+de0725	Im November ist es grau.
+de0726	Der Winter hier ist lang.
+de0727	Am Ende gibt es Torte.
+de0728	Das war ein schönes Fest!
+de0729	Das Wetter ist heute schön.
+de0730	Wie ist das Wetter bei dir?
+de0731	Ich mag den Regen nicht.
+de0732	Morgen wird es sonnig.
+de0733	Der Eingang ist hinten.
+de0734	Der Aufzug ist kaputt.
+de0735	Das Wohnzimmer ist hell.
+de0736	Meine Küche ist leider eng.
+de0737	Das Sofa steht im Flur.
+de0738	Das Sofa ist zu breit.
+de0739	Der Stuhl ist aus Holz.
+de0740	Mein Stil ist eher schlicht.
+de0741	Ich kaufe Brot und Milch.
+de0742	Ich nehme nur einen Korb.
+de0743	Moment, ich packe noch ein.
+de0744	Hier ist mein Pfandbon.
+de0745	Ich frühstücke um sieben.
+de0746	Ich komme spät nach Hause.
+de0747	Ich esse spät zu Abend.
+de0748	Morgen muss ich früh raus.
+de0749	Weck mich bitte um sieben!
+de0750	Ich kann nicht einschlafen.
+de0751	Beeil dich, der Bus kommt!
+de0752	Ich tanze nicht so gut.
+de0753	Ich gehe oft spazieren.
+de0754	Ich spiele gern Karten.
+de0755	Ich warte auf dem Platz.
+de0756	Die Post ist am Markt.
+de0757	Ich wohne gleich um die Ecke.
+de0758	Die alte Brücke ist schön.
+de0759	Ich warte an der Brücke.
+de0760	Ich muss noch mal zurück.
+de0761	Eine Frau zeigt den Weg.
+de0762	Die Brücke ist ganz nah.
+de0763	Die Brücke ist da vorne!
+de0764	Welche Größe haben Sie?
+de0765	Die Hose ist zu kurz.
+de0766	Ich trage gern Pullover.
+de0767	Ohne Handschuhe friere ich.
+de0768	Das Hemd ist zu klein.
+de0769	Die Jacke ist mir zu eng.
+de0770	Heute geht es Klaus besser.
+de0771	Der Schmerz ist im Knie.
+de0772	Klaus soll viel trinken.
+de0773	Bei Fieber trinke ich viel.
+de0774	Heute ruhe ich mich nur aus.
+de0775	Bin ich noch ansteckend?
+de0776	Wann soll ich wiederkommen?
+de0777	Der Automat ist kaputt.
+de0778	Der Bus hält am Markt.
+de0779	Die Abfahrt ist um zehn.
+de0780	Der Zug fährt gleich ab.
+de0781	Mein Koffer ist zu groß.
+de0782	Ich frage den Verkäufer.
+de0783	Im Mai gibt es Spargel.
+de0784	Die Erdbeeren sind süß.
+de0785	Die Tomate hier ist faul.
+de0786	Das Brötchen ist warm.
+de0787	Wie schmeckt dir der Käse?
+de0788	Auf dem Tisch liegt Wurst.
+de0789	Ich esse kein Schweinefleisch.
+de0790	Vielleicht komme ich später.
+de0791	Heute essen wir draußen.
+de0792	Am Sonntag ist Tim frei.
+de0793	Ich sehe heute nicht fern.
+de0794	Ich lege mich kurz hin.
+de0795	Das Futter ist im Schrank.
+de0796	Meine Katze kratzt nie.
+de0797	Danke für die Einladung!
+de0798	Leider kann ich heute nicht.
+de0799	Wartet, ich bin gleich da!
+de0800	Ich rufe dich morgen an.
+de0801	Ich antworte dir gleich.
+de0802	Das Handy ist lautlos.
+de0803	Warum lernen Sie Deutsch?
+de0804	Ich habe zwei Paar dabei.
+de0805	Die Gäste kommen um acht.
+de0806	Das Sofa ist gebraucht.
+de0807	Hier ist ein Trinkgeld.
+de0808	Nein, sie hat keine Kinder.
+de0809	Der Bus kommt zu spät.
+de0810	Das Zimmer ist sehr laut.
+de0811	Kostet das viel Strom?
+de0812	Er hat immer wenig Geld.
+de0813	Jetzt ist er zu klein.
+de0814	Er ist fünf Jahre älter.
+de0815	Sie gehört meiner Tante.
+de0816	Sie hat nur dünne Sachen.
+de0817	Ich zeige dir das Foto.
+de0818	Wo ist dein Schlafzimmer?
+de0819	Den wollte ich auch kaufen!
+de0820	Ich rufe meine Tante an.
+de0821	Der Kuchen ist für Oma.
+de0822	Und wo wohnst du jetzt?
+de0823	Ich winke dir vom Bus aus!
+de0824	Mein Name ist nicht schwer.
+de0825	Meine Stadt ist sehr groß.
+de0826	Und Deutsch – groß oder klein?
+de0827	Was ist Ihr letzter Preis?
+de0828	Ich habe noch zehn Cent.
+de0829	Ich bin seit einem Jahr hier.
+de0830	Danke für das Angebot!
+de0831	Das Fahrrad ist sehr alt.
+de0832	Welche Uhrzeit passt dir?
+de0833	Es ist Viertel nach fünf.
+de0834	Ben kommt kurz vor acht.
+de0835	Heute habe ich keine Zeit.
+de0836	Zu Mittag esse ich wenig.
+de0837	Ben kommt wieder zu spät.
+de0838	Abends bin ich immer müde.
+de0839	Okay, morgen. Um wie viel Uhr?
+de0840	Meine Familie ist klein.
+de0841	Ich habe zwei Geschwister.
+de0842	Ich will im Sommer heiraten.
+de0843	Mein Partner wohnt bei mir.
+de0844	Ich arbeite als Verkäufer.
+de0845	Klaus ruft: Zahlen bitte!
+de0846	Ist der Platz besetzt?
+de0847	Klaus nimmt keinen Zucker.
+de0848	Vorsicht, der Tee ist heiß!
+de0849	Ich trinke Kaffee nur heiß.
+de0850	Ohne Brille sehe ich nichts.
+de0851	Der Kamm ist aus Plastik.
+de0852	Der Februar ist kurz.
+de0853	Im April regnet es oft.
+de0854	Im August ist es sehr heiß.
+de0855	Welches Datum ist heute?
+de0856	Am Anfang war alles schwer.
+de0857	Mitte Mai gehen sie zum See.
+de0858	Das Fest beginnt um drei.
+de0859	Was schenke ich meiner Mutter?
+de0860	Der Wind ist heute kalt.
+de0861	Heute ist es sehr windig.
+de0862	Der Himmel ist bewölkt.
+de0863	Der Balkon geht zum Hof.
+de0864	Ich wohne im ersten Stock.
+de0865	Meine Nachbarn sind laut.
+de0866	Die Wand im Flur ist weiß.
+de0867	Der Boden ist aus Holz.
+de0868	Mein Bett ist sehr bequem.
+de0869	Mein Bett steht am Fenster.
+de0870	Das Sofa ist so bequem!
+de0871	Die Kommode steht im Flur.
+de0872	Ich brauche noch Waschmittel.
+de0873	Ich esse morgens Joghurt.
+de0874	Auf der Flasche ist Pfand.
+de0875	Ich muss den Schein wechseln.
+de0876	Nehmen Sie auch Münzen an?
+de0877	Ben zieht sich langsam an.
+de0878	Ich esse um eins zu Mittag.
+de0879	Mein Wecker ist mein Handy.
+de0880	Ich zeichne gern im Park.
+de0881	Ich gehe selten ins Kino.
+de0882	Das Geschäft gefällt mir.
+de0883	Meine Arbeit ist weit weg.
+de0884	Der Weg ist mir zu weit.
+de0885	Das Rathaus ist sehr alt.
+de0886	Ist die Brücke in der Nähe?
+de0887	Zur Brücke? Ist das weit?
+de0888	Du siehst heute aber schick aus!
+de0889	Die Ärztin hilft Klaus.
+de0890	Klaus nimmt eine Tablette.
+de0891	Du hustest? Seit wann denn?
+de0892	Die Straßenbahn ist voll.
+de0893	Ich nehme die Straßenbahn.
+de0894	Ich fahre heute in die Stadt.
+de0895	Der Fahrer ist freundlich.
+de0896	Am Rathaus steigen sie um.
+de0897	Ich habe die Bahn verpasst!
+de0898	Mit der App geht es schneller.
+de0899	Sie fahren zweite Klasse.
+de0900	Am Schalter ist eine Schlange.
+de0901	Ich esse gern Kartoffeln.
+de0902	Ich esse Gurken im Salat.
+de0903	Hast du ein Messer für mich?
+de0904	Am Samstag hat Tim frei.
+de0905	Ich plane gern im Voraus.
+de0906	Ich gehe heute früh ins Bett.
+de0907	Der Käfig ist zu klein.
+de0908	Mein Telefon ist kaputt.
+de0909	Ich schicke dir eine SMS.
+de0910	Warum nimmst du nicht ab?
+de0911	Hier habe ich kaum Empfang.
+de0912	Ist der auch für die Kinder?
+de0913	In welchen Stock gehen Sie?
+de0914	Meine Familie ist groß!
+de0915	Stellen Sie sich bitte vor.
+de0916	Wie oft hast du Jeans an?
+de0917	Wie oft trinkst du Kaffee?
+de0918	Der Kuchen ist sehr lecker.
+de0919	Mein Sohn hat eine Schwester.
+de0920	Das Regal ist praktisch.
+de0921	Das Wohnzimmer ist groß.
+de0922	Gut, ich bestelle für uns.
+de0923	Wie viel Kaffee trinkst du?
+de0924	Ich habe nur zwölf Euro.
+de0925	Hast du Bilder zu Hause?
+de0926	Wie viele Zimmer haben Sie?
+de0927	Der Kurs kostet nichts.
+de0928	Das Auto kommt um zwölf.
+de0929	Es wird kälter als heute.
+de0930	Mein Schlafzimmer ist hell.
+de0931	Meine Wohnung hat einen Tee.
+de0932	Ich muss zu Hause bleiben.
+de0933	Danke, ich esse nichts mehr.
+de0934	Ich habe keine Kopfhörer.
+de0935	Jetzt ist alles richtig.
+de0936	Jetzt tut ihm der Bauch weh.
+de0937	Wie viele Schränke hast du?
+de0938	Wie viele Fenster hast du?
+de0939	Ich muss das Handy laden.
+de0940	Der Bus fährt stündlich.
+de0941	Rosa sagt: Guten Morgen!
+de0942	Bis morgen, ich komme wieder!
+de0943	Hallo zusammen! Ich bin neu.
+de0944	Am Abend bin ich zu Hause.
+de0945	Aus welchem Land kommst du?
+de0946	Ich komme aus der Hauptstadt.
+de0947	Soll ich das buchstabieren?
+de0948	Bitte sprechen Sie langsam!
+de0949	Ich habe heute wenig Zeit.
+de0950	Können Sie bitte abrunden?
+de0951	Am Dienstag habe ich Zeit.
+de0952	Am Sonntag mache ich nichts.
+de0953	Die Uhr in der Küche geht vor.
+de0954	Ich brauche noch eine Stunde.
+de0955	Es ist kurz vor zwölf!
+de0956	Gestern war Ben zu spät.
+de0957	Können wir das verschieben?
+de0958	Meine Ehefrau ist Ärztin.
+de0959	Kann ich mit Karte zahlen?
+de0960	Ein Kaffee. Sonst noch etwas?
+de0961	Welche Farbe hat die Tasche?
+de0962	Der Geldbeutel ist braun.
+de0963	Ich finde mein Handy nicht.
+de0964	Mein Rucksack ist sehr schwer.
+de0965	Dieses Ding brauche ich nicht.
+de0966	Vanessas Haare sind rosa.
+de0967	Der Anhänger ist aus Metall.
+de0968	Im April kommt meine Mutter.
+de0969	Den November mag ich nicht.
+de0970	Jeder Monat hat einen Weg.
+de0971	Am Feiertag schlafe ich lange.
+de0972	Es sind zwanzig Grad.
+de0973	Im Dezember schneit es oft.
+de0974	Am Meer ist es oft windig.
+de0975	Ich ziehe mich heute warm an.
+de0976	Am Abend kommt ein Gewitter.
+de0977	Am Morgen ist es neblig.
+de0978	Ich koche gern in der Küche.
+de0979	Das Bad ist neu renoviert.
+de0980	Ich liege gern auf dem Sofa.
+de0981	Ich habe keinen Platz mehr!
+de0982	Das Regal ist voller Bücher.
+de0983	Die Lampe gefällt mir sehr.
+de0984	Die Lampe ist sehr modern.
+de0985	Ich gehe in den Supermarkt.
+de0986	Der Kassierer ist sehr schnell.
+de0987	Das Frühstück ist fertig.
+de0988	Ben kommt um vier nach Hause.
+de0989	Heute arbeite ich bis spät.
+de0990	Am Sonntag schlafe ich lange.
+de0991	Ben hat wieder verschlafen.
+de0992	Ich koche gern für Freunde.
+de0993	Das Instrument ist teuer.
+de0994	Die Apotheke ist um die Ecke.
+de0995	Haben Sie einen Stadtplan?
+de0996	Dort ist der Bahnhof, oder?
+de0997	Gehen Sie den Fluss entlang!
+de0998	Ich folge einfach dem Fluss.
+de0999	Ohne Navi finde ich nichts.
+de1000	Ich trage fast immer Jeans.
+de1001	Der Mantel ist zu groß.
+de1002	Die Schuhe sind mir zu groß.
+de1003	Meine Socken sind nie gleich.
+de1004	Am Mantel fehlt ein Knopf.
+de1005	Der Schal ist aus weicher Wolle.
+de1006	Wolle kratzt auf meiner Haut.
+de1007	Dieser Schnitt steht mir nicht.
+de1008	Klaus sagt: Mir ist schlecht.
+de1009	Der Schmerz kommt und geht.
+de1010	Wann ist die Praxis offen?
+de1011	Die Tablette ist sehr groß.
+de1012	Wann ist die Sprechstunde?
+de1013	Die Grippe ist ansteckend.
+de1014	Mein Bus fällt schon wieder aus!
+de1015	Ich warte auf dem Bahnsteig.
+de1016	Wo ist die Information?
+de1017	Ich kaufe ein Kilo Tomaten.
+de1018	Die Kartoffeln sind groß.
+de1019	Heute mache ich einen Salat.
+de1020	Ein Pfund Erdbeeren, bitte.
+de1021	Der Verkäufer ist sehr laut.
+de1022	Auf dem Teller liegt Schinken.
+de1023	Das Brot bitte geschnitten.
+de1024	Am Sonntag backe ich Kuchen.
+de1025	Ich mag knuspriges Brot.
+de1026	Tim isst Quark mit Beeren.
+de1027	Ich lade dich zum Essen ein.
+de1028	Hast du Zeit am Samstag?
+de1029	Jonas sieht am Abend fern.
+de1030	Heute tue ich einfach nichts.
+de1031	Die Musik ist ganz leise.
+de1032	Ich schalte den Fernseher aus.
+de1033	Die Sendung beginnt um acht.
+de1034	Der Hamster schläft am Tag.
+de1035	Die Katze kratzt am Sofa.
+de1036	Wir feiern heute zusammen!
+de1037	Der Quark schmeckt sehr gut.
+de1038	Wie wird das Wetter morgen?
+de1039	Wer hat am Freitag Dienst?
+de1040	Aber er muss gleich zum Bus.
+de1041	Es ist Viertel nach sieben!
+de1042	Und was bekomme ich dafür?
+de1043	Wir treffen uns halb acht.
+de1044	Ich fahre zu meinen Eltern.
+de1045	Lernst du zu Hause Deutsch?
+de1046	Um Mitternacht bin ich müde.
+de1047	Wir haben sie eingeladen.
+de1048	Das Wasser ist kostenlos.
+de1049	Er feiert Silvester bei mir.
+de1050	Es gibt keinen Unterricht.
+de1051	Morgen geht es leider nicht.
+de1052	Oma, wer ist das Baby hier?
+de1053	Ich kann mich nicht einloggen.
+de1054	Die Bananen sind schon reif.
+de1055	Die Birne ist sehr saftig.
+de1056	Sie haben aber wenig Geld.
+de1057	Rosa sagt leise: Gute Nacht!
+de1058	Am Morgen trinke ich Kaffee.
+de1059	Hier sind alle so freundlich!
+de1060	Das ist nett von dir, danke!
+de1061	Ich mag keinen langen Abschied.
+de1062	Zur Begrüßung gibt es Tee.
+de1063	Ich spreche ein bisschen Deutsch.
+de1064	Welche Sprache sprichst du?
+de1065	Ich verstehe nur ein bisschen.
+de1066	Mein Geburtsort ist klein.
+de1067	Ich brauche keine Übersetzung.
+de1068	Ich bin am Meer aufgewachsen.
+de1069	Darf ich kurz nachfragen?
+de1070	Die Lampe kostet fünf Euro.
+de1071	Das finde ich sehr günstig.
+de1072	Das ist ein gutes Angebot.
+de1073	Ich möchte mehr Geld sparen.
+de1074	Hast du vielleicht Kleingeld?
+de1075	Am Montag arbeite ich lange.
+de1076	Am Freitag essen alle Pizza.
+de1077	Diese Woche bin ich sehr müde.
+de1078	Das Essen ist um Punkt acht.
+de1079	Tagsüber ist die Wohnung leer.
+de1080	Meine Eltern wohnen weit weg.
+de1081	Ben wohnt noch bei den Eltern.
+de1082	Ben hat keinen Halbbruder.
+de1083	Welches Getränk ist kalt?
+de1084	Können wir draußen sitzen?
+de1085	Ich bekomme einen Kaffee, bitte.
+de1086	Im Korb liegt ein bunter Schal.
+de1087	Im Korb liegen viele Sachen.
+de1088	Ein rosa Pullover? Nein, danke!
+de1089	Der Schal ist aus weichem Stoff.
+de1090	Dieser Stoff ist mir zu dünn.
+de1091	Entschuldigung, was ist das?
+de1092	Im Februar habe ich Urlaub.
+de1093	Im Juli fliege ich nach Hause.
+de1094	Ich bin seit einem Monat hier.
+de1095	Im Sommer bin ich viel draußen.
+de1096	Heute scheint endlich die Sonne!
+de1097	Der Schnee liegt auf den Beeten.
+de1098	Heute nehme ich den Schirm mit.
+de1099	Ich habe Angst vor Blitzen.
+de1100	Hallo! Wie ist das Wetter bei euch?
+de1101	Das Schlafzimmer ist rechts.
+de1102	Im Schlafzimmer ist es ruhig.
+de1103	Mein Flur ist voll mit Schuhen.
+de1104	Das Bild ist von meiner Oma.
+de1105	Der Sessel ist sehr bequem.
+de1106	Das finde ich sehr praktisch.
+de1107	Der Vorhang ist zu kurz.
+de1108	Der Tisch wackelt ein bisschen.
+de1109	Die Küche räume ich morgen ein.
+de1110	Das Mehl ist hinten links.
+de1111	Die Getränke sind hinten.
+de1112	In welchem Gang ist der Reis?
+de1113	Ich frage einen Mitarbeiter.
+de1114	Ist der Käse noch haltbar?
+de1115	Ich gebe heute die Flaschen ab.
+de1116	Nehmen Sie auch Kreditkarte?
+de1117	Ich beeile mich, warte kurz!
+de1118	Der Wecker klingelt um sechs.
+de1119	Am Wochenende wandere ich.
+de1120	Unter der Dusche singe ich laut.
+de1121	Tim hört beim Laufen Musik.
+de1122	Manchmal male ich am Abend.
+de1123	Für Tim ist Schach langweilig.
+de1124	Tim spielt nur selten Schach.
+de1125	In welcher Straße wohnst du?
+de1126	Das Geschäft ist geschlossen.
+de1127	Meine Wohnung liegt sehr ruhig.
+de1128	Ich wohne nicht im Zentrum.
+de1129	Ich muss morgen ins Rathaus.
+de1130	Der Markt ist am Samstag.
+de1131	Das Schild zeigt nach links.
+de1132	Nur noch zweihundert Meter!
+de1133	Ich frage mal den Mann dort.
+de1134	Ich wohne direkt gegenüber.
+de1135	Ich laufe immer am Ufer entlang.
+de1136	Ich trage selten einen Rock.
+de1137	Mein Stil ist eher sportlich.
+de1138	Mein Rücken ist ganz steif.
+de1139	Auf diesem Ohr höre ich schlecht.
+de1140	Ich fühle mich heute nicht gut.
+de1141	Ich messe gleich noch mal Fieber.
+de1142	Die Wunde heilt sehr langsam.
+de1143	Meine Stirn ist ganz heiß.
+de1144	Meine Ärztin ist sehr nett.
+de1145	Ich brauche ein neues Rezept.
+de1146	Der Bus fährt zum Bahnhof.
+de1147	Das Ticket kostet drei Euro.
+de1148	Ist mein Ticket noch gültig?
+de1149	Ich verpasse meinen Anschluss!
+de1150	Kann ich beim Fahrer nachlösen?
+de1151	Ich fahre gern mit dem Zug.
+de1152	Die Ankunft ist um zwölf.
+de1153	Ich fahre immer zweite Klasse.
+de1154	Der Platz ist reserviert.
+de1155	Mein Wagen ist die Nummer acht.
+de1156	Die Rückfahrt ist am Sonntag.
+de1157	Bohnen mag ich nicht so gern.
+de1158	Ich kaufe nur Obst der Saison.
+de1159	Ich mag saftige Pfirsiche.
+de1160	Ich esse gern dunkles Brot.
+de1161	Der Käse ist sehr salzig.
+de1162	Vielleicht regnet es morgen.
+de1163	Tim plant das Wochenende.
+de1164	Was ist das Programm heute?
+de1165	Tim schlägt eine Radtour vor.
+de1166	Endlich ist die Woche vorbei.
+de1167	Heute bin ich echt erledigt.
+de1168	Ich spiele gern mit Hunden.
+de1169	Ich fülle den Napf mit Wasser.
+de1170	Der Vogel singt am Fenster.
+de1171	Mein Vogel ist ganz zahm.
+de1172	Die Katze ist weggelaufen!
+de1173	Schön, dass wir uns wiedersehen!
+de1174	Die Stimmung ist sehr fröhlich.
+de1175	Ich bin unterwegs, bis gleich!
+de1176	Ich sage dir morgen Bescheid.
+de1177	Das ist keine gute Ausrede!
+de1178	Mara bekommt eine Nachricht.
+de1179	Mein Handy ist immer lautlos.
+de1180	Klaus hat noch ein Festnetz.
+de1181	Das ist schön: Berge und Meer!
+de1182	Ich habe es gestern gemacht.
+de1183	Ja, ich hole einen Anzug ab.
+de1184	Die Gruppe schreibt einen Test.
+de1185	Möchten Sie etwas in den Tee?
+de1186	Nehmen Sie die Straße rechts.
+de1187	Der Kurs beginnt um neun Uhr.
+de1188	Arbeitest du oft zu Hause?
+de1189	Der Tee ist nur noch lauwarm.
+de1190	Nein, der ist von meinem Mann.
+de1191	Aber das Internet geht nicht.
+de1192	Der Kalender hängt im Büro.
+de1193	Sie ist fünfzig Jahre alt.
+de1194	Er hat keinen Schlafanzug.
+de1195	Dort liegt eine graue Katze.
+de1196	Meine Eltern sind geschieden.
+de1197	Ich mag Frischkäse auf Toast.
+de1198	Ich nehme nur eine Scheibe Brot.
+de1199	Am Nachmittag scheint die Sonne.
+de1200	Guten Morgen! Ich bin schon da.
+de1201	Ich gehe kurz weg. Bis später!
+de1202	Heute ist mein erster Tag hier.
+de1203	Herzlich willkommen bei uns!
+de1204	Im Büro bin ich lieber formell.
+de1205	Ich melde mich morgen bei dir.
+de1206	Deutsch ist eine schwere Sprache.
+de1207	Was ist typisch für dein Land?
+de1208	Hier ist meine Telefonnummer.
+de1209	In der Adresse ist ein Punkt.
+de1210	Das macht zusammen acht Euro.
+de1211	Wie viel kostet das pro Stück?
+de1212	Was kostet das insgesamt?
+de1213	Die Summe ist für mich zu hoch.
+de1214	Am Samstag schläft Ben lange.
+de1215	Um sieben Uhr bin ich zu Hause.
+de1216	Am Vormittag bin ich nicht da.
+de1217	Morgen um drei. Passt dir das?
+de1218	Meine Schwester wohnt in Polen.
+de1219	Als Kind war ich oft draußen.
+de1220	Mein Ehemann kommt aus Italien.
+de1221	Der Schlüssel liegt auf dem Tisch.
+de1222	Vanessa findet den Schlüssel.
+de1223	Kannst du die Tasche beschreiben?
+de1224	Meine Sachen sind noch im Auto.
+de1225	Im Juni mache ich eine Prüfung.
+de1226	Der Herbst ist sehr schön hier.
+de1227	Danke für deinen Glückwunsch!
+de1228	Es regnet den ganzen Tag.
+de1229	Bei Gewitter bleibe ich drinnen.
+de1230	Die Vorhersage sagt Regen.
+de1231	Meine Wetter-App stimmt fast nie.
+de1232	Mach bitte die Tür zu, es zieht!
+de1233	Die Heizung ist alt, aber warm.
+de1234	An diese Wand kommt mein Bild.
+de1235	Ich lege den Schlüssel hier hin.
+de1236	Wie sind die Maße von dem Tisch?
+de1237	Die Tür ist nicht breit genug.
+de1238	Mein Regal ist schon wieder voll.
+de1239	Das Bild hängt über dem Sofa.
+de1240	Ich warte hinten an der Tür.
+de1241	Das Kühlregal ist leer, schade.
+de1242	Der Joghurt ist ausverkauft.
+de1243	In der Kühltruhe liegt das Eis.
+de1244	Der Joghurt läuft morgen ab.
+de1245	Haben Sie eine Kundenkarte?
+de1246	Ich möchte das zurückgeben.
+de1247	Bekomme ich das Geld zurück?
+de1248	Haben Sie es vielleicht passend?
+de1249	Ich arbeite von neun bis fünf.
+de1250	Wegen Stau komme ich zu spät.
+de1251	Mit Kindern bastle ich gern.
+de1252	Ohne Hobby ist mir langweilig.
+de1253	Ich sammle alte Postkarten.
+de1254	Ich habe mir eine Tasche genäht.
+de1255	Kochen ist meine Leidenschaft.
+de1256	Der Park ist grün und ruhig.
+de1257	Die Schule ist neben dem Park.
+de1258	Im Sommer gehe ich ins Schwimmbad.
+de1259	Gibt es in der Nähe eine Bank?
+de1260	Ich finde keinen Parkplatz.
+de1261	An der Ampel gehen sie links.
+de1262	Sie gehen zu Fuß zur Brücke.
+de1263	Sie gehen in die falsche Richtung.
+de1264	Sie gehen an der Kirche vorbei.
+de1265	Ich kaufe Kleidung lieber online.
+de1266	Der Pullover ist mir zu weit.
+de1267	Ich brauche gefütterte Stiefel.
+de1268	Mein Reißverschluss ist kaputt.
+de1269	Klaus hat Schmerzen im Kopf.
+de1270	Klaus hat Schmerzen im Hals.
+de1271	Klaus hat starke Schmerzen.
+de1272	Mein Husten wird nicht besser.
+de1273	Ich habe überall blaue Flecken.
+de1274	Im Bus habe ich oft Übelkeit.
+de1275	Die Ärztin untersucht Klaus.
+de1276	Bald ist Klaus wieder gesund.
+de1277	Ella reibt die Salbe auf die Haut.
+de1278	Die Salbe hilft mir sehr gut.
+de1279	Die Fahrt dauert zehn Minuten.
+de1280	Muss ich das Ticket stempeln?
+de1281	Meine Ankunft ist am Abend.
+de1282	Ich kaufe das Ticket am Schalter.
+de1283	Ich schaue auf die Anzeigetafel.
+de1284	Am Sonntag fahren sie zurück.
+de1285	Ich fahre morgen früh zurück.
+de1286	Die Birnen sind sehr saftig.
+de1287	Kohl erinnert mich an meine Oma.
+de1288	Der Käse ist aus der Region.
+de1289	Das Brot ist schon geschnitten.
+de1290	Reichst du mir bitte den Käse?
+de1291	Morgen habe ich endlich frei.
+de1292	Ich habe eine Idee für Sonntag.
+de1293	Tim organisiert die Radtour.
+de1294	Ich habe leider keinen Garten.
+de1295	Das Katzenklo steht im Bad.
+de1296	Die Katze ist noch nicht zahm.
+de1297	Die Familie feiert im Garten.
+de1298	Die Einladung liegt auf dem Tisch.
+de1299	Ich bin heute richtig fröhlich.
+de1300	Der Grund ist immer die Arbeit.
+de1301	Ich möchte zuverlässig sein.
+de1302	Hallo? Ich verstehe dich schlecht!
+de1303	Hallo? Hallo? Die Leitung ist tot.
+de1304	Leo klingelt Mara kurz an.
+de1305	Hi, ich bin’s. Passt es gerade?
+de1306	Meine Kinder wachsen so schnell!
+de1307	Was ziehst du zu einer Feier an?
+de1308	Sami sein Wörterbuch bringen.
+de1309	Der Kuchen heute geht aufs Haus.
+de1310	Ich muss noch das Hemd bügeln.
+de1311	Ich nehme Kaffee mit Hafermilch.
+de1312	Ihre Tochter ist drei Jahre alt.
+de1313	Welche Sprachen sprichst du?
+de1314	Deine Hände sind ganz rot.
+de1315	Trägst du im Bus Kopfhörer?
+de1316	Ihre Hose wird oft schmutzig.
+de1317	An der Bluse fehlt ein Knopf.
+de1318	Die Verkäuferin ist sehr nett.
+de1319	Ein Freund schläft heute bei dir.
+de1320	Die ist erst morgen fertig.
+de1321	Guten Tag! Ich komme zum Kurs.
+de1322	Rosa sagt: Guten Abend, Klaus!
+de1323	Guten Abend! Ist hier noch frei?
+de1324	Rosa sagt: Schönes Wochenende!
+de1325	Der Geburtsort steht im Pass.
+de1326	Ich möchte mein Deutsch verbessern.
+de1327	Mein Name hat vier Buchstaben.
+de1328	Hast du meine Handynummer schon?
+de1329	Ich diktiere dir meine Adresse.
+de1330	Das kostet fünfzig Cent.
+de1331	Die Zahl Dreizehn mag ich nicht.
+de1332	Ist das wirklich kostenlos?
+de1333	Ich rechne lieber mit dem Handy.
+de1334	Das reicht knapp für einen Kaffee.
+de1335	Am Donnerstag gehe ich ins Kino.
+de1336	Das Schwimmen dauert eine Stunde.
+de1337	Ich warte bis Viertel vor drei.
+de1338	Ich habe morgen einen Termin.
+de1339	Wann findet das Treffen statt?
+de1340	Ich lerne täglich zehn Wörter.
+de1341	Vorgestern war ich beim Arzt.
+de1342	Entschuldigung, wie spät ist es?
+de1343	Meine Mutter ruft jeden Tag an.
+de1344	Einen Tee zum Mitnehmen, bitte.
+de1345	Ich hätte gern einen Milchkaffee.
+de1346	Die Kellnerin bringt das Wasser.
+de1347	Kann ich meinen Becher benutzen?
+de1348	Bitte ohne Sahne, ich bin auf Diät.
+de1349	Wirklich aufs Haus? Vielen Dank!
+de1350	Die Brille liegt unter dem Stuhl.
+de1351	Mein Geldbeutel ist fast leer.
+de1352	Im September beginnt die Schule.
+de1353	Morgen ist mein Geburtstag.
+de1354	Ich schreibe dir eine Postkarte.
+de1355	Bei unter null fahre ich nicht Rad.
+de1356	Im Bus schwitze ich im Sommer immer.
+de1357	Diese Hitze halte ich nicht aus!
+de1358	Nach dem Blitz kommt der Donner.
+de1359	Die Toilette ist neben dem Bad.
+de1360	Die Wohnung ist im dritten Stock.
+de1361	Im Keller stehen alte Fahrräder.
+de1362	Ich hänge die Jacke an den Haken.
+de1363	Der Tisch ist gebraucht, aber gut.
+de1364	Ich kaufe Möbel lieber gebraucht.
+de1365	Ich brauche einen Einkaufswagen.
+de1366	Der Joghurt ist im Kühlregal.
+de1367	Dieses Produkt kenne ich nicht.
+de1368	Schade, das ist schon ausverkauft.
+de1369	Den Kassenbon brauche ich nicht.
+de1370	Ich bekomme das Pfand zurück.
+de1371	Die Schlange an der Kasse ist lang.
+de1372	Moment, ich gebe noch die PIN ein.
+de1373	Ich wasche mich mit kaltem Wasser.
+de1374	Ohne Frühstück gehe ich nicht los.
+de1375	Das Abendessen ist um sieben.
+de1376	Mein Alltag ist ziemlich ruhig.
+de1377	Die Bank ist neben der Post.
+de1378	Das Krankenhaus ist weit weg.
+de1379	Die Kirche hat einen hohen Turm.
+de1380	Wie komme ich zum Krankenhaus?
+de1381	Auf welcher Seite ist der Eingang?
+de1382	Die Ampel ist rot, wir warten.
+de1383	Hier kenne ich mich leider nicht aus.
+de1384	Mein Pullover ist von meiner Oma.
+de1385	Der Pullover ist mir zu klein.
+de1386	Darf ich die Hose anprobieren?
+de1387	Die Ärztin reinigt die Wunde.
+de1388	Können Sie mein Knie untersuchen?
+de1389	Klaus sagt: Es wird nicht besser.
+de1390	Mein Blutdruck ist eher niedrig.
+de1391	Die Diagnose ist klar: Grippe.
+de1392	Guten Tag! Was fehlt Ihnen denn?
+de1393	Die Haltestelle ist am Markt.
+de1394	Bitte halten Sie sich gut fest!
+de1395	Ich nehme hier am Fenster Platz.
+de1396	Der Zug fährt auf Gleis neun ein.
+de1397	Im Großraumwagen ist es laut.
+de1398	Gemüse kaufe ich auf dem Markt.
+de1399	Ich esse jeden Tag einen Apfel.
+de1400	Zweihundert Gramm Käse, bitte.
+de1401	Im Juni esse ich nur Erdbeeren.
+de1402	Die Paprika ist rot und gelb.
+de1403	Können Sie mir das bitte wiegen?
+de1404	Jetzt ist Saison für Spargel.
+de1405	Diese Kiste ist mir zu schwer.
+de1406	Der Pfirsich ist weich und süß.
+de1407	Guten Appetit, alle zusammen!
+de1408	Tim isst jeden Morgen Müsli.
+de1409	Die Brötchen sind schon belegt.
+de1410	Was ist dein Plan für morgen?
+de1411	Am Samstagabend gehen sie aus.
+de1412	Diese Stille am Abend liebe ich.
+de1413	Das warme Bad ist wohltuend.
+de1414	Die Katze kommt aus dem Tierheim.
+de1415	Der Opa ist leider nicht mehr da.
+de1416	Meine Freundin wohnt um die Ecke.
+de1417	Können Sie bitte lauter sprechen?
+de1418	Ich ändere meinen Klingelton.
+de1419	Leo ist heute nicht erreichbar.
+de1420	Bitte bleiben Sie in der Leitung.
+de1421	Sie hören jeden Text einmal.
+de1422	Ich kann auch schnell einen Tee holen.
+de1423	Die Firma ist schnell, sie ist teuer.
+de1424	Das ist nur ein kleiner Eingriff.
+de1425	Ich helfe Ihnen gern mit Deutsch.
+de1426	Nächstes Mal bestellen Sie, ja?
+de1427	Darf ich Ihnen Wasser einschenken?
+de1428	Das ist ein Notfall, bitte schnell!
+de1429	Wir brauchen Internet im Büro.
+de1430	Das Wasser kostet zehn Cent.
+de1431	Auf dem Tisch steht ein Brotkorb.
+de1432	Um sieben gibt es Abendbrot.
+de1433	Sie arbeiten den ganzen Tag.
+de1434	Welche Anrede ist hier richtig?
+de1435	Der Abschied am Abend dauert lange.
+de1436	Darf ich mich kurz vorstellen?
+de1437	Im Formular fehlt der Wohnort.
+de1438	Können Sie das bitte wiederholen?
+de1439	Mein Name ist mit Bindestrich.
+de1440	Ich brauche ungefähr eine Stunde.
+de1441	Entschuldigung, was kostet das?
+de1442	Am Donnerstag ist Ben im Sport.
+de1443	Meine Partnerin kocht sehr gut.
+de1444	Ich wohne nicht mehr bei den Eltern.
+de1445	Meine Enkelin ruft mich oft an.
+de1446	Mein Cousin ist mein bester Freund.
+de1447	Wir sind seit gestern verlobt!
+de1448	Entschuldigung, ist hier noch frei?
+de1449	Im März ist mein Geburtstag.
+de1450	Im September beginnt mein Kurs.
+de1451	Im Oktober sind die Blätter bunt.
+de1452	Mein Geburtsjahr sage ich nicht!
+de1453	Am liebsten mag ich den Herbst.
+de1454	Ich bezahle die Miete monatlich.
+de1455	Die Vorhersage war wieder falsch!
+de1456	Der Flur ist ziemlich dunkel.
+de1457	Ich suche eine renovierte Wohnung.
+de1458	Der Teppich passt gut zum Sofa.
+de1459	Die Matratze ist mir zu hart.
+de1460	Der Supermarkt ist am Bahnhof.
+de1461	Das Gewicht steht auf der Packung.
+de1462	Die Nudeln sind im dritten Gang.
+de1463	Ich hätte gern eine Quittung, bitte.
+de1464	Mein Balkon ist voll mit Leergut.
+de1465	Zuerst trinke ich einen Kaffee.
+de1466	Unser Badezimmer ist sehr klein.
+de1467	Ich kämme mich nur mit den Fingern.
+de1468	Ich schminke mich nur für Partys.
+de1469	Erst duschen, danach frühstücken.
+de1470	Ich brauche eine neue Zahnbürste.
+de1471	In meiner Freizeit koche ich gern.
+de1472	Vanessa näht ihre Kleider selbst.
+de1473	Der Platz ist vor dem Rathaus.
+de1474	Der Bahnhof liegt im Zentrum.
+de1475	Die Apotheke ist gleich um die Ecke.
+de1476	Die Bibliothek ist ganz still.
+de1477	Meine Wohnung ist gut erreichbar.
+de1478	Der Weg zur Brücke ist kurz.
+de1479	Die Brücke ist hundert Meter weit.
+de1480	Im Sommer trage ich nur T-Shirts.
+de1481	Das Hemd ist aus reiner Baumwolle.
+de1482	Im Sommer trage ich nur Baumwolle.
+de1483	Der Schnitt der Jacke ist modern.
+de1484	Schönes Hemd! Haben Sie das in M?
+de1485	Mir ist ein bisschen schwindelig.
+de1486	Die Ärztin schreibt ein Rezept.
+de1487	Klaus soll sich zu Hause ausruhen.
+de1488	Klaus braucht eine Krankschreibung.
+de1489	Die Ärztin hört Klaus’ Lunge ab.
+de1490	Meine Allergie ist leider chronisch.
+de1491	Wo ist die nächste Haltestelle?
+de1492	Der Automat nimmt keine Karten.
+de1493	Die Bahn fährt alle zehn Minuten.
+de1494	Die Fahrerin hat mir geholfen.
+de1495	Ein Mann kontrolliert die Tickets.
+de1496	An welcher Station muss ich raus?
+de1497	Am Morgen ist die Bahn überfüllt.
+de1498	Der Zug fährt von Gleis sieben.
+de1499	Die Durchsage verstehe ich nicht.
+de1500	Die Hinfahrt dauert drei Stunden.

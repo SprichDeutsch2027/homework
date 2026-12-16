@@ -1,0 +1,795 @@
+en0001	Without a common language the kids make themselves understood with gestures.
+en0002	Two uncles in the photo have been on bad terms for years.
+en0003	English is still hard, but she learns every day.
+en0004	Max counts his money: he has exactly ten euros!
+en0005	Shared custody was very important to both of us.
+en0006	My sister-in-law and I often go jogging together.
+en0007	Let me calculate it quickly.
+en0008	I hug my mom when I come home.
+en0009	The camera is about thirty years old.
+en0010	Amir is friendly and says Good afternoon.
+en0011	My grandparents raised me while my parents were working.
+en0012	Put your phone on speaker, please.
+en0013	How much does the book cost?
+en0014	Finn reads out the number from the paper.
+en0015	Can we move it up an hour?
+en0016	Do you exercise regularly?
+en0017	My nephew is already taller than me.
+en0018	On Saturday, Ben rides his bike.
+en0019	Max looks for loose change in all his pockets.
+en0020	The baby has a rash on her face.
+en0021	You tap For here!
+en0022	A third of the things are broken.
+en0023	Hey! Long time no see!
+en0024	If you need help, give me a shout.
+en0025	I walk the dog twice daily.
+en0026	Are you of legal age?
+en0027	Passengers can board the train now.
+en0028	Good evening! Is this seat free?
+en0029	I don't go out during the week.
+en0030	I'm looking for something affordable.
+en0031	I grew up in a foster family myself.
+en0032	The seller rounds down to five euros.
+en0033	Everything here is so cheap!
+en0034	Sorry for the typo!
+en0035	Not bad, thanks. A bit tired.
+en0036	I always forget my zip code.
+en0037	After a few weeks the new boy feels at home.
+en0038	Orange juice is a good morning drink.
+en0039	I'm OK. And you?
+en0040	Ben comes home too late for dinner.
+en0041	My first name is short.
+en0042	My daughter likes to draw.
+en0043	In an email to my boss I'm formal.
+en0044	Do I write it as one word?
+en0045	Hi! I am new here.
+en0046	On Thursday, he does math with Grandma.
+en0047	I only have coins.
+en0048	My mother tongue is Ukrainian.
+en0049	Who in your family takes sugar?
+en0050	My kids love pizza.
+en0051	My in-laws are very nice.
+en0052	Lea already speaks English fluently.
+en0053	Lea has a big vocabulary.
+en0054	The office is open on weekdays.
+en0055	We do all the housework together.
+en0056	Now I have a bruise.
+en0057	Her father is Tom.
+en0058	The old camera is a real bargain.
+en0059	Show your ticket to the conductor.
+en0060	This bike is good value for money.
+en0061	I have two siblings.
+en0062	Max converts the price into dollars.
+en0063	I say my email slowly.
+en0064	Oops, I misspelled it.
+en0065	Thank you, Mrs. Smith!
+en0066	What are your business hours?
+en0067	Sorry, I'm going to be late.
+en0068	The comics are one euro each.
+en0069	We got engaged yesterday!
+en0070	With my friends I'm informal.
+en0071	Our family is multilingual.
+en0072	The records are from three decades.
+en0073	The buses are very full at rush hour.
+en0074	The number has eleven digits.
+en0075	I want to get married in the summer.
+en0076	My brother-in-law is helping me move.
+en0077	On weekends we just hang out at home.
+en0078	Appointments are every fifteen minutes.
+en0079	Is it paid hourly?
+en0080	The yard cleanup takes place on Saturday.
+en0081	I'm tired. Good night!
+en0082	I grew up by the sea.
+en0083	Maya waves: Hi, Amir!
+en0084	My nickname is funny.
+en0085	Are you at the entrance?
+en0086	I ate too much pizza.
+en0087	At work we shake hands.
+en0088	My neighbor always says hi.
+en0089	I've lived here for a year.
+en0090	Which country are you from?
+en0091	The alphabet is on the wall.
+en0092	Let me check my calendar.
+en0093	Can I have your extension?
+en0094	It's rude to leave without a word.
+en0095	I understand a lot already.
+en0096	Lea speaks loudly and clearly.
+en0097	I saw her the day before yesterday.
+en0098	My girlfriend cooks very well.
+en0099	No, I work until five on Monday.
+en0100	Ben has math tutoring on Thursday.
+en0101	A farewell is always a little sad.
+en0102	The children practise new words.
+en0103	Tom can come at eight at the earliest.
+en0104	My half-brother lives with his dad.
+en0105	I get a cappuccino at the counter.
+en0106	At the town hall English is formal.
+en0107	Names start with a capital letter.
+en0108	Can you change a fifty-euro bill?
+en0109	Swimming starts at half past three.
+en0110	The woman next door is very nice.
+en0111	My stepmother is like a friend to me.
+en0112	On average, Max pays one euro a book.
+en0113	In the evening, the family eats dinner together.
+en0114	Max gets a jacket dirt cheap for two euros.
+en0115	Despite the distance, my sister and I are very close.
+en0116	The price range goes from one to a hundred euros.
+en0117	He has a dog.
+en0118	Where are you from?
+en0119	See you on Monday!
+en0120	I'm busy all week.
+en0121	Please be on time!
+en0122	Lee has a boy, Tom.
+en0123	One boy is new here.
+en0124	What time do we meet?
+en0125	How long does it take?
+en0126	Be here at eight sharp!
+en0127	I'm an only child.
+en0128	He works at a school.
+en0129	Please say it clearly.
+en0130	The bike is very old.
+en0131	Now everything is right.
+en0132	Does that work for you?
+en0133	Can I have tap water?
+en0134	I don't like to haggle.
+en0135	I've already paid a third.
+en0136	Is there an age limit?
+en0137	These books are dirt cheap!
+en0138	Amir calls: See you later!
+en0139	See you soon, it was great!
+en0140	My name has a double L.
+en0141	Which vintage is this?
+en0142	Swimming lasts one hour.
+en0143	My budget is a bit tight.
+en0144	Your order has a wrong name.
+en0145	They don't have children.
+en0146	I know the alphabet by heart.
+en0147	I have not much time today.
+en0148	My parents live far away.
+en0149	Finn has a new email address.
+en0150	The new boy has a light accent.
+en0151	The business hours are on the door.
+en0152	The train runs every half hour.
+en0153	My sister is younger than me.
+en0154	Good morning! I'm already here.
+en0155	Please speak slowly — I'm writing.
+en0156	Max has only one big bill.
+en0157	It's about ten euros, I think.
+en0158	When does the party take place?
+en0159	I've been married for five years.
+en0160	I have headaches in the morning.
+en0161	Grandma, who is the baby here?
+en0162	Finn translates for the new boy.
+en0163	Can you estimate how old it is?
+en0164	The man with the glasses is Tom.
+en0165	I have a stiff neck this morning.
+en0166	My ankle is red and swollen.
+en0167	Now Ben is on time – well, almost!
+en0168	Bye, everyone! Have a nice weekend!
+en0169	A as in Alpha, N as in November.
+en0170	Max has not much money left.
+en0171	The sum is higher than Max thinks.
+en0172	I try to be polite with everyone.
+en0173	I want to thank you for your help.
+en0174	Max pays the whole amount in coins.
+en0175	On Friday, the family has pizza.
+en0176	Sorry, we have to call off the party.
+en0177	The new boy speaks a strong dialect.
+en0178	Sorry, the last digit is unclear.
+en0179	I always make transposed digits.
+en0180	The boy at the stall is still underage.
+en0181	I get along really well with my sister.
+en0182	We have lived together for three years.
+en0183	I just nod when I don't understand.
+en0184	My grandparents come from the south.
+en0185	On average, I spend ten euros a week.
+en0186	During the week, Ben gets up at seven.
+en0187	We are expecting a baby in the winter!
+en0188	Don't forget to tap out when you get off.
+en0189	Max points at the lamp: How much is it?
+en0190	The wine is a good vintage, says the seller.
+en0191	A quarter of an hour is fifteen minutes.
+en0192	My grandson visits me every Sunday.
+en0193	Hi is informal, Good afternoon is formal.
+en0194	Max has been of legal age for a long time.
+en0195	If Max takes two plates, he gets a discount.
+en0196	I only met my half-sister when I was twenty.
+en0197	I bring up my kids to speak two languages.
+en0198	You have a cough.
+en0199	Then I take her.
+en0200	Bye! I have to go.
+en0201	I love my city.
+en0202	My son is ten.
+en0203	He has a card.
+en0204	And who is that?
+en0205	Nice to meet you.
+en0206	How much is it?
+en0207	Hello! I'm new here.
+en0208	I'm fine, thank you!
+en0209	How are you? — Not bad.
+en0210	Bye, Mom. Take care!
+en0211	Is my answer right?
+en0212	The price is good.
+en0213	Look at the clock!
+en0214	Sorry, I'm too late!
+en0215	I made it in time!
+en0216	The lamp is old.
+en0217	And this is Maya.
+en0218	I'm fine, thank you.
+en0219	His week is full.
+en0220	I hit the table.
+en0221	Yes, that is right.
+en0222	I write it all down.
+en0223	Maya says: Tea, please.
+en0224	I learn German too.
+en0225	Nice to meet you too!
+en0226	My surname is long.
+en0227	Here I feel at home.
+en0228	The chair is cheap.
+en0229	Is this really free?
+en0230	Do you have time now?
+en0231	Ben is her brother.
+en0232	Can I call you back?
+en0233	You have the number.
+en0234	The button is here.
+en0235	Here is some coffee.
+en0236	We get along well.
+en0237	A man has no cash.
+en0238	Thank you for the tea!
+en0239	Lea is very polite.
+en0240	Finn is a first name.
+en0241	My country is big.
+en0242	Thanks for the offer!
+en0243	Are you free on Tuesday?
+en0244	I work during the day.
+en0245	My wife is a doctor.
+en0246	Have a nice weekend!
+en0247	You go to the party.
+en0248	A man only says Hi!.
+en0249	Dinner is at seven.
+en0250	He is my relative.
+en0251	How do you spell that?
+en0252	My family is big!
+en0253	Goodbye and thank you!
+en0254	Thanks! Have a nice day!
+en0255	Lea says: My name is Lea.
+en0256	My name is … and I'm new.
+en0257	I live in a small town.
+en0258	My phone number is new.
+en0259	I spent all my money!
+en0260	Can you round it down?
+en0261	I'm home all day Sunday.
+en0262	I called you yesterday.
+en0263	Dinner is at eight sharp.
+en0264	What time zone are you in?
+en0265	My family is small.
+en0266	That man is my neighbor.
+en0267	Is the app on your phone?
+en0268	Are you free on Saturday?
+en0269	The bus is slow today.
+en0270	This coffee is decaf.
+en0271	I don't like sweet tea.
+en0272	Max is a student.
+en0273	My name is on the badge.
+en0274	I was born in winter.
+en0275	I need a translation.
+en0276	Can I spell it for you?
+en0277	Oops, the number is wrong.
+en0278	I dictate, you write, OK?
+en0279	Is that a slash or a one?
+en0280	I have no money with me.
+en0281	Can I get a discount?
+en0282	It's a quarter to four.
+en0283	My father likes to cook.
+en0284	It hurts when I swallow.
+en0285	I only speak German.
+en0286	Can I have a lid, please?
+en0287	Is it a one-way ticket?
+en0288	He is five years older.
+en0289	You pay cash on this bus.
+en0290	Can I take a rain check?
+en0291	And where do you live now?
+en0292	We have a new student.
+en0293	Maya asks Amir: How are you?
+en0294	I'm Amir. Nice to meet you!
+en0295	Lea speaks good English.
+en0296	English is easy for me.
+en0297	I understand a little.
+en0298	I learn new words every day.
+en0299	I still have an accent.
+en0300	Lea spells her name: L-E-A.
+en0301	My name has five letters.
+en0302	My email address is long.
+en0303	My surname has a hyphen.
+en0304	Please check the spelling.
+en0305	One digit is missing.
+en0306	Can you read it out to me?
+en0307	I still have ten cents.
+en0308	Max counts his money.
+en0309	My phone is already old.
+en0310	Money is tight this month.
+en0311	Wednesday is fine for me.
+en0312	The week has seven days.
+en0313	Just a minute, please!
+en0314	Tom has time on Sunday.
+en0315	I hate the clock change!
+en0316	My mother calls every day.
+en0317	I work as a salesperson.
+en0318	Do you want to sit down?
+en0319	It is fifty years old.
+en0320	Can I get a free refill?
+en0321	Your phone has no battery.
+en0322	There is a bag on a chair.
+en0323	Do you like window seats?
+en0324	Does she have children?
+en0325	Maya comes in the evening.
+en0326	Amir greets every guest.
+en0327	I speak a little English.
+en0328	Finn asks: Where are you from?
+en0329	My hometown is near the sea.
+en0330	I practise every evening.
+en0331	I repeat the number twice.
+en0332	Finn says the number again.
+en0333	I write my name on the list.
+en0334	After lea comes the at sign.
+en0335	Finn writes down the number.
+en0336	Is my writing legible?
+en0337	It costs fifty cents.
+en0338	The watch is expensive.
+en0339	How much is it in total?
+en0340	The seller has no change.
+en0341	Ben is ten minutes late.
+en0342	It's a quarter past three.
+en0343	I'm free tomorrow morning.
+en0344	It's a quarter after four.
+en0345	My workday starts at eight.
+en0346	My mother-in-law cooks well.
+en0347	The two sisters look alike.
+en0348	She works in a hospital.
+en0349	Can you speak more slowly?
+en0350	But you have a cheap lamp!
+en0351	Tickets are cheaper off-peak.
+en0352	Can I have orange juice?
+en0353	Do you have a favorite cup?
+en0354	But on Thursday you take her!
+en0355	Amir is tired but happy.
+en0356	Sorry, can you repeat that?
+en0357	I'm fine. And you? asks Amir.
+en0358	My new colleagues are friendly.
+en0359	Can I introduce myself?
+en0360	I want to meet new friends.
+en0361	The new girl is bilingual.
+en0362	My cousin is bilingual.
+en0363	Can you confirm the number?
+en0364	Max has only one euro.
+en0365	Max is saving for a bike.
+en0366	I save a little every month.
+en0367	I've lived here for a decade.
+en0368	Can you convert it for me?
+en0369	What are you doing on Saturday?
+en0370	It's just before seven.
+en0371	At what time does it start?
+en0372	What time of day works best?
+en0373	Which calendar week is it?
+en0374	Did you change the clocks?
+en0375	My brother is older than me.
+en0376	My boyfriend lives with me.
+en0377	I take care of my sick mother.
+en0378	On the form, I check widowed.
+en0379	He works as an engineer.
+en0380	It's quarter past seven!
+en0381	The cat is on the poster too!
+en0382	Do you have any children?
+en0383	I only have twelve euros.
+en0384	It's twenty minutes late.
+en0385	Who makes coffee in your home?
+en0386	Amir smiles: I'm fine, thanks.
+en0387	The cashier says: Have a nice day!
+en0388	Maya is friendly and open.
+en0389	The children learn English.
+en0390	Lea wants to meet everyone.
+en0391	Can you translate this word?
+en0392	Lea shows the paper: Is that right?
+en0393	I forgot the capital letter!
+en0394	My email is in small letters.
+en0395	No space in an email address!
+en0396	My dictation was error-free!
+en0397	The lamp costs five euros.
+en0398	Nice jacket! How much is it?
+en0399	Is it ten euros per person?
+en0400	The coffee at the stall is free.
+en0401	The jacket is reasonable.
+en0402	Do you have any loose change?
+en0403	Is it good value for money?
+en0404	Excuse me, what time is it?
+en0405	Can we postpone the meeting?
+en0406	It's not a good point in time.
+en0407	Sorry, I already have plans.
+en0408	Ben is late for dinner again.
+en0409	I check my phone every half hour.
+en0410	It gets cooler toward evening.
+en0411	The baby is finally asleep!
+en0412	Tom works as an engineer.
+en0413	My aunt bakes the best cakes.
+en0414	We don't need paper receipts.
+en0415	Is this ticket still valid?
+en0416	Your hot chocolate is cold.
+en0417	The barista makes my coffee.
+en0418	Please dial the number again.
+en0419	He never has a lot of money.
+en0420	He is twenty-two years old.
+en0421	Maya says: Nice to meet you, Amir!
+en0422	Sorry if I was curt on the phone.
+en0423	Lea says: Nice to meet you, Amira!
+en0424	My roots are in a small village.
+en0425	Where is the at sign on this phone?
+en0426	I note down the time of the trip.
+en0427	I write the two words separately.
+en0428	The seller is in her mid-thirties.
+en0429	Yesterday, Ben was late again.
+en0430	I have an appointment at ten.
+en0431	The clock ticks every second.
+en0432	I only have time in the evening.
+en0433	During the day, nobody is home.
+en0434	The train left to the minute.
+en0435	My granddaughter often calls me.
+en0436	My cousin is my best friend.
+en0437	Do you take photos of drinks?
+en0438	Who buys milk in your family?
+en0439	My phone is on silent at work.
+en0440	Yes, and your poster is great!
+en0441	English is a world language.
+en0442	I want to improve my English.
+en0443	Is my email understandable?
+en0444	Weekend is written as one word.
+en0445	Ice cream is written separately.
+en0446	The lamp is twenty years old.
+en0447	So, that comes to twelve euros?
+en0448	Max has almost ten euros.
+en0449	The plates cost two euros each.
+en0450	My sister is in her mid-thirties.
+en0451	The average is two euros a book.
+en0452	On Monday, Tom goes back to work.
+en0453	Ben is still awake at midnight.
+en0454	When does standard time start?
+en0455	The bus runs hourly on Sundays.
+en0456	As a child, I was often outside.
+en0457	My marital status? Single!
+en0458	I've been divorced for two years.
+en0459	My uncle tells funny stories.
+en0460	I don't answer an unknown number.
+en0461	Can I buy a coffee from the cart?
+en0462	On the weekend, Ben sleeps late.
+en0463	What languages do you speak?
+en0464	When I'm tired, I can be distant.
+en0465	The caretaker is a bit curt today.
+en0466	Amira speaks a little German.
+en0467	The translation is on the board.
+en0468	My grandma speaks a dialect.
+en0469	The first letter — capital or small?
+en0470	On the phone Finn says: A as in Alpha.
+en0471	Is that an underscore or a hyphen?
+en0472	Is there a space between the words?
+en0473	I'm twenty-four. And how old are you?
+en0474	I always compare prices first.
+en0475	The clock in the kitchen is fast.
+en0476	At noon, the family eats together.
+en0477	The trip takes twenty minutes.
+en0478	I can do it the day after tomorrow.
+en0479	I have a twin, and we look the same.
+en0480	Who sits at your kitchen table?
+en0481	I wave to my friends from the bus.
+en0482	Fine, thanks is a set phrase for me.
+en0483	The new guest seems a bit distant.
+en0484	Lea wants to improve her German.
+en0485	First the area code, then the number.
+en0486	What are your plans for the weekend?
+en0487	The store is open until midnight.
+en0488	Do you have any brothers or sisters?
+en0489	Good afternoon! I'm here for the class.
+en0490	How are you? is often just a set phrase.
+en0491	My favourite language is English.
+en0492	Everyone in class speaks German.
+en0493	I visited the capital last year.
+en0494	My vocabulary grows every week.
+en0495	Entry costs one euro per person.
+en0496	Max counts the coins in his hand.
+en0497	Ben still lives with his parents.
+en0498	My brother is two years older than me.
+en0499	My stepfather taught me to ride a bike.
+en0500	Everyone says I take after my mother.
+en0501	My grandma still has a landline.
+en0502	That comes to eight euros, says the seller.
+en0503	Max finds an old coin in the box.
+en0504	The price is already double-digit.
+en0505	The bus comes at a quarter past nine.
+en0506	Friday at six — does that work for you?
+en0507	Monday is a normal workday for Tom.
+en0508	At this point in time, nobody is home.
+en0509	Toward evening, the kitchen gets busy.
+en0510	The bus comes every fifteen minutes.
+en0511	I'm going out for a minute. See you later!
+en0512	Small talk in English is hard for me.
+en0513	The form asks for your nationality.
+en0514	On the weekend, the whole family is home.
+en0515	In March, daylight saving time begins.
+en0516	The coach moves practice up to Monday.
+en0517	My brother and I don't look alike at all.
+en0518	He always comes home too late for dinner.
+en0519	English is my first foreign language.
+en0520	In total, Max spends twelve euros.
+en0521	Ben was late the day before yesterday, too.
+en0522	In November, we are back on standard time.
+en0523	I have two daughters. And you? Do you have kids?
+en0524	She is making a poster about her family.
+en0525	I'm busy, but I can fit you in on Friday.
+en0526	On Monday and on Wednesday, he has soccer.
+en0527	On Friday, the family has pizza – great!
+en0528	Finn introduces himself to the class.
+en0529	Monday at three thirty — does that work for you?
+en0530	On Sunday, Tom has to change the clocks.
+en0531	In the old photo, Tom is already grown-up.
+en0532	A long line is OK because the coffee is good.
+en0533	I can make myself understood in English.
+en0534	In the store, the lamp costs twice as much.
+en0535	The coach postpones practice to Wednesday.
+en0536	The form asks for your marital status.
+en0537	My father has been retired since last year.
+en0538	My niece is coming to visit on the weekend.
+en0539	Ben takes after his father: tall and quiet.
+en0540	You can get a free transfer to the light rail.
+en0541	The books here are affordable for students.
+en0542	Does daylight saving time start this weekend?
+en0543	Ben has to be home by seven at the latest.
+en0544	My children are grown-up and live on their own.
+en0545	Every family member has a chore at our house.
+en0546	But every day he comes home too late for dinner.
+en0547	Being a single parent means little free time.
+en0548	My partner and I have lived together for years.
+en0549	My relatives live in three different countries.
+en0550	Business etiquette is different in every country.
+en0551	The children learn a foreign language at school.
+en0552	The bus company asks for the customer number.
+en0553	The unit price goes down if you take ten glasses.
+en0554	I don't want to be on bad terms with my family.
+en0555	I have a brother. Do you have any brothers or sisters?
+en0556	On the train I sometimes strike up a conversation.
+en0557	Klaus rarely drops by the center.
+en0558	My shoe doesn't fit.
+en0559	Jana is a teacher, and she loves her job.
+en0560	Finn's voice on the phone is unclear.
+en0561	Jana schedules the vet for Friday.
+en0562	Malik shouts: Bye, guys!
+en0563	Can I use your charger?
+en0564	What's the amount, please?
+en0565	I can't eat on this side.
+en0566	That's a big sum for me.
+en0567	Do you like café music?
+en0568	Klaus and Maya shake hands.
+en0569	Amira's mother tongue is Arabic.
+en0570	No, she doesn't have children.
+en0571	Lea doesn't understand the word.
+en0572	Rosa says: See you tomorrow, Amir!
+en0573	Jule arrives right to the minute.
+en0574	Lilli is the baby of the family.
+en0575	Now she lives in Lindenbrück with her mom.
+en0576	Tim says: Good morning, everyone!
+en0577	That's twice as much as yesterday!
+en0578	There's no signal in the basement.
+en0579	Lea's mum mentions her maiden name.
+en0580	I'll drop by next week, I promise!
+en0581	The school's zip code has five digits.
+en0582	Meier or Mayer? The spelling is different.
+en0583	Lisa asks about the age of the clock.
+en0584	Lilli and Ben usually get along well.
+en0585	Let's meet in the concourse by the big clock.
+en0586	After the clock change, Lilli wakes up too early.
+en0587	Grandma Gisela raised three kids almost on her own.
+en0588	Jana and Tom bring up their kids without being strict.
+en0589	There's an age limit of sixteen for the wheel of fortune.
+en0590	Living under one roof with my parents would be hard for me.
+en0591	In the morning, he says Good morning and shakes hands with Rosa.
+en0592	I live in Lindenbrück.
+en0593	Hi, Rosa! How are you?
+en0594	I am from Ukraine.
+en0595	Sorry, I misheard you.
+en0596	That's a good offer.
+en0597	My name is Sofia.
+en0598	Emily is new here.
+en0599	My grandad is eighty.
+en0600	They live in Hamburg.
+en0601	Sofia is new here.
+en0602	Anna is my wife.
+en0603	Lea lives in Lindenbrück.
+en0604	Hi! What's your name?
+en0605	Let's meet at noon.
+en0606	Ben is Jana's son.
+en0607	Dad can't talk now.
+en0608	But it doesn't work!
+en0609	She is from Ukraine.
+en0610	She's in a meeting.
+en0611	There's no Tom here.
+en0612	She is from Canada.
+en0613	We're in the park!
+en0614	Lilli waves to Maya.
+en0615	Lea grew up in Lindenbrück.
+en0616	I can't come tonight.
+en0617	Lee has a girl, Kate.
+en0618	Rosa says: Hello, Maya!
+en0619	L-E-A? Yes, that's right!
+en0620	Let's meet on Thursday.
+en0621	Ben is Lilli's brother.
+en0622	Ben is Lisa's nephew.
+en0623	Her hometown is Kyiv.
+en0624	Rosa waves: See you soon!
+en0625	Maya is Rosa's new neighbor.
+en0626	Lindenbrück is a small city.
+en0627	Lea was born in Lindenbrück.
+en0628	Wait, I'll write it down.
+en0629	Anna — with a double N.
+en0630	What's your best price?
+en0631	What's the unit price?
+en0632	I'll be back in an hour.
+en0633	Let's schedule a call.
+en0634	Lilli's family is big.
+en0635	Aunt Lisa is single.
+en0636	Is there a café nearby?
+en0637	What's on the screen now?
+en0638	Klaus nods and smiles.
+en0639	Lea asks: What's your name?
+en0640	Finn's nickname is Fox.
+en0641	Is it a dot or a hyphen?
+en0642	Lea's list is error-free.
+en0643	I'll give you two euros.
+en0644	What's your price range?
+en0645	Sorry, but this is overpriced.
+en0646	Jule is always on time.
+en0647	What's the time difference?
+en0648	Lilli is a happy child.
+en0649	Jana and Tom are married.
+en0650	Tom is Jana's husband.
+en0651	Ben doesn't like housework.
+en0652	But the email doesn't come.
+en0653	Mrs Koch writes fast.
+en0654	Here's my cell phone number.
+en0655	Let's round it up to five.
+en0656	Lilli's father is called Tom.
+en0657	My sister lives in Poland.
+en0658	Ben is Gisela's grandson.
+en0659	This wool sweater is itchy.
+en0660	This tongue twister is too hard!
+en0661	That's a reasonable price.
+en0662	Jana works in the morning.
+en0663	Lilli has swimming weekly.
+en0664	Lilli and Ben are siblings.
+en0665	Lilli's teacher is divorced.
+en0666	Her mother, Jana, is a teacher.
+en0667	Lea practices with Sofia.
+en0668	I'll get in touch tomorrow.
+en0669	koch is all in small letters.
+en0670	On Sunday, Jana sleeps late.
+en0671	Lilli can already tell time.
+en0672	My husband is from Italy.
+en0673	In the photo, Jana is a baby.
+en0674	Ben doesn't have a half-brother.
+en0675	Let's meet Saturday morning.
+en0676	Grandma Gisela is retired.
+en0677	Cafés can give free water.
+en0678	Do you read books in cafés?
+en0679	Rosa says quietly: Good night!
+en0680	Sorry, I didn't want to be rude.
+en0681	Amir thanks Rosa for the tea.
+en0682	Where are you from? I'm from Kyiv.
+en0683	That's too expensive for me.
+en0684	That's a lot for an old chair.
+en0685	Lisa asks the boy: How old are you?
+en0686	Lilli has swimming on Tuesday.
+en0687	On Wednesday, Klaus plays chess.
+en0688	Let's meet at half past six.
+en0689	Lilli gets to the pool in time.
+en0690	I like talking to café workers.
+en0691	Amir says: Goodbye, Mrs. Brandl!
+en0692	See you tomorrow, I'll come again!
+en0693	I greet my neighbors every morning.
+en0694	Yusuf says goodbye to everyone.
+en0695	I always say goodbye to my neighbors.
+en0696	Get in touch! Rosa says to Maya.
+en0697	One day I'll speak fluently.
+en0698	Finn knows his mum's phone number.
+en0699	Max doesn't have a lot of money.
+en0700	Lisa rounds up to ten euros.
+en0701	Paul goes running regularly.
+en0702	Tim's girlfriend is a coach too.
+en0703	Aunt Lisa is still childless.
+en0704	Lisa, now I don't have any money.
+en0705	Do you meet friends in cafés?
+en0706	What is important in a café?
+en0707	An old man can't see the menu.
+en0708	Mrs. Brandl knows all the etiquette.
+en0709	I'll be there at a quarter to eight.
+en0710	Jana checks the schedule daily.
+en0711	The woman with red hair is Jana.
+en0712	Grandma Gisela got married young.
+en0713	Lilli's friend is an only child.
+en0714	I'm a little under the weather today.
+en0715	Sofia speaks three languages.
+en0716	Small kids can come to cafés.
+en0717	Mrs Koch notes down every name.
+en0718	I can't find my customer number.
+en0719	Max doesn't want to spend a lot.
+en0720	I'll call you just before I leave.
+en0721	Lilli asks her dad: What time is it?
+en0722	At what time? Jana asks on the phone.
+en0723	Let's make plans for next week.
+en0724	Hannah has been engaged since May.
+en0725	Ben is five years older than Lilli.
+en0726	Tom, Lilli has swimming on Monday.
+en0727	There's a detour because of road work.
+en0728	Sofia learns English and German.
+en0729	Let me introduce my friend Malik.
+en0730	Amir says: Good evening, Mrs. Brandl.
+en0731	Maya's farewell party is on Friday.
+en0732	New York is in a different time zone.
+en0733	I'll be there in a quarter of an hour.
+en0734	Lisa's boyfriend is a police officer.
+en0735	I don't live with my parents anymore.
+en0736	Lilli is five years younger than Ben.
+en0737	The neighbors are expecting a baby soon.
+en0738	On Sunday, Jana visits her in-laws.
+en0739	For Tom, Lisa is his sister-in-law.
+en0740	Lilli is proud: her family is great.
+en0741	I need a round-trip ticket to Boston.
+en0742	Your favorite café is closed today.
+en0743	People can bring dogs to cafés.
+en0744	Mrs Koch writes the first letter: L.
+en0745	Lisa calculates fast in her head.
+en0746	Klaus is coming the day after tomorrow.
+en0747	Lilli is very close to her grandma.
+en0748	I send my godchild a package every year.
+en0749	Emily writes it slowly, letter by letter.
+en0750	Now Sofia has two friends in the city.
+en0751	Rosa introduces Maya to everyone.
+en0752	One day I'll speak without an accent.
+en0753	Mrs Koch asks: How do you spell that?
+en0754	I'll call you by Friday at the latest.
+en0755	I'll be done on Monday at the earliest.
+en0756	Lilli's friend has a little half-sister.
+en0757	We're childless, but we have two cats.
+en0758	People can use laptops in cafés.
+en0759	On Friday Rosa says: Have a nice weekend!
+en0760	Mrs Koch writes down the email address.
+en0761	K — capital or small? asks Mrs Koch.
+en0762	Lea's handwriting is very legible.
+en0763	Let me clarify the spelling: M-A-Y.
+en0764	The family calendar hangs on the fridge.
+en0765	Yusuf works at the bookstore on weekdays.
+en0766	In the photo, there are two twins from Vienna.
+en0767	I'm outside the cinema, but you're not here.
+en0768	Today Jana buys an alarm clock for Ben.
+en0769	Paul strikes up a conversation with Maya.
+en0770	Mrs Koch confirms the name: Yes, correct.
+en0771	Lisa compares the prices at three stalls.
+en0772	The time difference to New York is six hours.
+en0773	The parents of Lilli's friend are separated.
+en0774	Maya and Paul make small talk about the weather.
+en0775	For fun the kids learn an English tongue twister.
+en0776	Can you repeat that, please? asks Mrs Koch.
+en0777	Mrs Koch calls to clarify the spelling.
+en0778	In the afternoon, Lilli comes home from school.
+en0779	Jana needs a quarter of an hour at the salon.
+en0780	Lisa estimates the price at twenty euros.
+en0781	For Lilli, the cat is a real family member too.
+en0782	Today is Amir's first day at the English Corner.
+en0783	The concert starts at eight, so let's meet at eight.
+en0784	The mother of Lilli's friend is a single parent.
+en0785	Grandma Gisela has been widowed for ten years.
+en0786	Jana sees Ben at every time of day except dinner.
+en0787	Grandma Gisela has been retired for a long time.
+en0788	Lilli's friend gets along well with her stepfather.
+en0789	At the flea market, Lisa haggles over every euro.
+en0790	We're a typical blended family, and it works.
+en0791	On Saturday, Max and Lisa go to the flea market.
+en0792	Max doesn't want to spend a double-digit amount.
+en0793	We have been separated for a year, but we're friends.
+en0794	The boy from Canada speaks German almost without an accent.
+en0795	After the separation, the parents of Lilli's friend share custody.
