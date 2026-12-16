@@ -53,15 +53,32 @@ def run(browser):
     ok(f"{title}: после обрыва — сразу пониже (было {lv0}, стало {lv1}, {br1} бит/с)", lv1 == lv0 - 1 and 0 < br1 < 700000)
     ok(f"{title}: у преподавателя качество своё (полное)", tp.evaluate(LV) == 0)
 
-    # смена сети: путь умер (состояние disconnected), пришло «online» — новый звонок через 2,5 с, а не через 7+ с
-    sp.evaluate("sdMeet.failN = 0"); old = sp.evaluate("sdMeet.call.connectionId")
-    sp.evaluate("""(() => { const pc = sdMeet.call.peerConnection; ['connectionState', 'iceConnectionState'].forEach(k => Object.defineProperty(pc, k, { get: () => 'disconnected', configurable: true })) })()""")
+    # смена сети: путь умер (пакеты перестали приходить), пришло «online» — новое соединение с сервером знакомства и перезвон сразу
+    FREEZE = """(() => { const pc = sdMeet.call.peerConnection, g = pc.getStats.bind(pc); let fz = null;
+      pc.getStats = async (...a) => { const r = await g(...a), m = new Map(); r.forEach((v, k) => { const x = Object.assign({}, v);
+        if (x.type === 'inbound-rtp') { fz = fz || {}; if (fz[k] === undefined) fz[k] = x.packetsReceived; x.packetsReceived = fz[k] } m.set(k, x) }); return m } })()"""
+    UP = "window.sdMeet && sdMeet.live && sdMeet.call && sdMeet.call.connectionId !== '%s' && sdMeet.call.peerConnection && sdMeet.call.peerConnection.connectionState === 'connected'"
+    sp.evaluate("sdMeet.failN = 0"); old = sp.evaluate("sdMeet.call.connectionId"); sp.evaluate(FREEZE)
     t0 = time.time(); sp.evaluate("dispatchEvent(new Event('online'))")
-    sp.wait_for_function(f"sdMeet.call && sdMeet.call.connectionId !== '{old}'", timeout=15000); dt = time.time() - t0
-    ok(f"{title}: сеть сменилась — перезвонил за {dt:.1f} с без перезагрузки", dt < 5)
-    ok(f"{title}: и снова на связи", conn(sp) and live(tp))
+    sp.wait_for_function(f"sdMeet.call && sdMeet.call.connectionId !== '{old}'", timeout=15000); d1 = time.time() - t0
+    sp.wait_for_function(UP % old, timeout=15000); d2 = time.time() - t0
+    ok(f"{title}: сеть сменилась — обрыв замечен за {d1:.1f} с, связь снова есть через {d2:.1f} с без перезагрузки", d1 < 1.2 and d2 < 2.5)
+    sp.wait_for_function("window.sdMeet.verified === true", timeout=20000); dv = time.time() - t0
+    ok(f"{title}: и преподаватель снова проверен ({dv:.1f} с)", conn(sp) and live(tp))
+    ok(f"{title}: серверы знакомства переподключены, номер тот же", sp.evaluate("Object.values(sdMeet.peers).every(p => p.open && p.id === sdMeet.id)"))
     old = sp.evaluate("sdMeet.call.connectionId"); sp.evaluate("dispatchEvent(new Event('online'))"); time.sleep(4)
     ok(f"{title}: здоровый звонок «online» не рвёт", sp.evaluate("sdMeet.call.connectionId") == old and sp.evaluate("sdMeet.live"))
+
+    # тихий обрыв (без события сети, как на iPhone): пакетов нет 2 с — перезвон, не дожидаясь «disconnected» + 7 с
+    sp.evaluate("sdMeet.failN = 0"); old = sp.evaluate("sdMeet.call.connectionId"); sp.evaluate(FREEZE); t0 = time.time()
+    sp.wait_for_function(UP % old, timeout=20000); d = time.time() - t0
+    ok(f"{title}: тихий обрыв — связь снова есть через {d:.1f} с", d < 3.2)
+    sp.wait_for_function("window.sdMeet.verified === true", timeout=20000)
+
+    # ложных обрывов нет: у преподавателя выключены и микрофон, и камера — тишина и чёрная картинка всё равно идут пакетами
+    old = sp.evaluate("sdMeet.call.connectionId"); tp.evaluate("sdMeet.local.getTracks().forEach(x => x.enabled = false)"); time.sleep(6)
+    ok(f"{title}: преподаватель выключил микрофон и камеру — звонок не рвётся", sp.evaluate("sdMeet.call.connectionId") == old and sp.evaluate("sdMeet.live"))
+    tp.evaluate("sdMeet.local.getTracks().forEach(x => x.enabled = true)")
 
     # запасной путь: две неудачи подряд → только через TURN (у стенда TURN ненастоящий — не соединится) → ещё две → снова все пути → на связи
     sp.wait_for_function("window.sdMeet.verified === true", timeout=20000)

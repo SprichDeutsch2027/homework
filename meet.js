@@ -758,12 +758,15 @@
     if (S.ended || S.role !== "s" || !S.peers) return;
     refreshIce();
     const P = (S.peers[S.via] && S.peers[S.via].open && !S.peers[S.via].destroyed) ? S.peers[S.via] : openPeers()[0];
-    if (!P) { S.dialT = setTimeout(dial, 2000); return }
+    if (!P) { const re = Object.values(S.peers).some(p => p && !p.destroyed && !p.open && !p.disconnected);   // сервер как раз переподключается — проверим скоро
+      S.dialT = setTimeout(dial, re ? 300 : 2000); return }
     S.via = S.kinds.find(x => S.peers[x] === P) || S.via;
     if (S.call && S.live) return;
+    if (S.call && Date.now() - (S.dialAt || 0) < 4000 && S.call.provider && S.call.provider.open && !S.call.provider.disconnected) {   // дозвон уже идёт — не начинать заново
+      S.dialT = setTimeout(dial, 4000 - (Date.now() - S.dialAt)); return }
     if (S.call) { const o = S.call; S.call = null; try { o.close() } catch (e) { } }
     if (S.conn) { const o = S.conn; S.conn = null; try { o.close() } catch (e) { } }
-    relayPick();
+    relayPick(); S.dialAt = Date.now();
     const c = S.call = P.call(TID(), S.local, VO); if (!c) { S.dialT = setTimeout(dial, 3000); return }
     wireCall(c);
     S.conn = P.connect(TID(), { reliable: true }); if (S.conn) wireConn(S.conn);
@@ -786,9 +789,23 @@
       if (st === "connected" || st === "completed") { S.discAt = 0; if (!S.live && c.remoteStream) live(true) }
       else if (st === "failed" || st === "closed") lost();
       else if (st === "disconnected") { if (!S.discAt) S.discAt = Date.now(); else if (Date.now() - S.discAt > 7000) lost(); if (S.live) warn(t("lost")) }
-    }, 1000);
+      if (S.role === "s") rxWatch(c);
+    }, 500);
     setTimeout(() => capBitrate(c), 3000);
   }
+  /* Сторож пакетов (16.12, у ученика): звук идёт без пауз (DTX выключен) — около 50 пакетов в секунду даже при выключенном микрофоне
+     (выключенный трек шлёт тишину). Смотрим дважды в секунду: пакеты от преподавателя были, а 2 с не приходит ни одного — путь умер (сеть пропала тихо, iPhone не сообщает
+     о смене сети): перезвон сразу, не дожидаясь, пока браузер объявит «disconnected» и пройдут ещё 7 с. */
+  async function rxCount(c) {
+    try { const r = await c.peerConnection.getStats(); let n = 0; r.forEach(x => { if (x.type === "inbound-rtp") n += x.packetsReceived || 0 }); return n } catch (e) { return -1 }
+  }
+  async function rxWatch(c) {
+    if (c._rxBusy) return; c._rxBusy = true; const n = await rxCount(c); c._rxBusy = false;
+    if (S.call !== c || n < 0) return; const now = Date.now();
+    if (n > (c._rx || 0)) { c._rx = n; c._rxAt = now; return }
+    if (c._rx > 0 && now - c._rxAt > (+LS("sd_meet_rxms") || 2000)) { c._rx = 0; lost(true) }   // sd_meet_rxms — только для проверки
+  }
+
   /* Автоподстройка (05.12): у каждого исходящего звонка свой уровень c._ad.lv — по тому, как его принимает собеседник (remote-inbound-rtp:
      потери, задержка; оценка канала availableOutgoingBitrate). Потолок — выбранное качество; 0 — полностью, 1–3 — меньше бит/с, размер и кадры,
      4 — видео на паузе, звук идёт. Вниз — после 2 плохих замеров подряд (4 с), вверх — после 10 хороших (20 с). Так слабый интернет одного
@@ -1016,7 +1033,7 @@
     if (!on) { S.live = false; clearInterval(S.statT); if (REC && REC.cur) recStop(); if (REC) recS(false) }
     dot();
   }
-  function lost() {
+  function lost(fast) {                                              // fast — путь точно умер (смена сети, нет пакетов): перезвон сразу, без 1,5 с
     if (S.ended) return;
     if (S.role === "s" && S.live && !S.failCnt) { if (Date.now() - (S.liveAt || 0) < 20000) S.failN = (S.failN || 0) + 1; else S.failN = 0 }   // рвётся сразу — считаем неудачей
     const c = S.call; S.call = null; if (c) try { c.close() } catch (e) { }
@@ -1025,7 +1042,7 @@
     if (S.role === "s") { S.verified = false; S.chal = ""; clearTimeout(S.verT); sendOn(false) }
     S.rCam = true; S.rMic = true; S.rPz = false; tagUpd(); relayUpd(); mateOff();
     status(S.role === "s" ? "lost" : "waitT"); if (S.role === "t") warn("");
-    if (S.role === "s") { clearTimeout(S.dialT); S.dialT = setTimeout(dial, 1500) }
+    if (S.role === "s") { clearTimeout(S.dialT); if (fast === true) dial(); else S.dialT = setTimeout(dial, 1500) }
   }
   function play(v) { const p = v.play(); if (p && p.catch) p.catch(() => soundBtn(v)) }
   function soundBtn(v) {                                             // браузер не дал включить звук сам — одна кнопка
@@ -1785,19 +1802,22 @@
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && S.local && !S.ended) { wakeOn(); refreshCam(); const v = $(".mt-rem video"); if (v && v.srcObject && v.paused) v.play().catch(() => { }) } });
 
   /* ---------- сменилась сеть (16.12) ----------
-     Ученик перешёл с Wi-Fi на мобильный интернет (или интернет вернулся): старый путь звонка умер, а браузер замечает это только через 7+ с.
-     Сразу переподключаем серверы знакомства, а через 2,5 с, если звонок не на связи, — звоним заново (ученик) без перезагрузки страницы.
+     Ученик перешёл с Wi-Fi на мобильный интернет (или интернет вернулся). Старое соединение с сервером знакомства умерло, но браузер узнаёт
+     об этом не скоро (дозвон через него ушёл бы в пустоту) — сразу открываем новое с тем же номером (сервер узнаёт нас по токену).
+     Ученик через 0,6 с смотрит, приходят ли пакеты звонка: приходят — путь жив, ничего не трогаем; нет — перезвон сразу (lost(true)).
      navigator.connection.change срабатывает и от изменения скорости — реагируем, только если сменился тип сети. */
   let netType = (navigator.connection && navigator.connection.type) || "";
   function netChanged(ev) {
     if (ev && ev.type === "change") { const ty = (navigator.connection && navigator.connection.type) || ""; if (!ty || ty === netType) return; netType = ty }
     if (S.ended || !S.local || !S.peers) return;
-    Object.values(S.peers).forEach(p => { try { if (p.disconnected && !p.destroyed) p.reconnect() } catch (e) { } });
+    Object.values(S.peers).forEach(p => { try { if (p.destroyed) return; if (!p.disconnected) p.disconnect(); p.reconnect() } catch (e) { } });
     if (S.role !== "s") return;
-    clearTimeout(S.netT); S.netT = setTimeout(() => {
-      if (S.ended || !S.peers) return; const pc = S.call && S.call.peerConnection;
-      if (pc && okState(pc)) return;
-      if (S.call) lost(); else dial() }, 2500);
+    const c = S.call; clearTimeout(S.netT);
+    if (!c || !S.live) { if (c) lost(true); else dial(); return }    // ещё не на связи — дозваниваемся заново через новое соединение
+    rxCount(c).then(n0 => { S.netT = setTimeout(async () => {
+      if (S.ended || S.call !== c) return;
+      const n1 = await rxCount(c), pc = c.peerConnection;
+      if (S.call === c && (n1 <= n0 || !pc || /^(failed|closed|disconnected)$/.test(pc.connectionState || pc.iceConnectionState || ""))) lost(true) }, 600) });
   }
   addEventListener("online", netChanged);
   try { if (navigator.connection && navigator.connection.addEventListener) navigator.connection.addEventListener("change", netChanged) } catch (e) { }
