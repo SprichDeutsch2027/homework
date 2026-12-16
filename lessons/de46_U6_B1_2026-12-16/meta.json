@@ -126,6 +126,67 @@
    "ex": "Der Safe ist leider zu klein.",
    "ext": "Сейф, к сожалению, слишком маленький.",
    "k": "c"
+  },
+  {
+   "w": "das Zustellbett",
+   "f": "die Zustellbetten",
+   "tr": "дополнительная кровать",
+   "ex": "Wir brauchen ein Zustellbett.",
+   "ext": "Нам нужна дополнительная кровать.",
+   "k": "s"
+  },
+  {
+   "w": "der Check-out",
+   "tr": "выезд из номера, выселение",
+   "ex": "Der Check-out ist bis elf Uhr.",
+   "ext": "Выселение до одиннадцати.",
+   "k": "s"
+  },
+  {
+   "w": "die Kurtaxe",
+   "f": "die Kurtaxen",
+   "tr": "курортный сбор",
+   "ex": "Die Kurtaxe zahlt man extra.",
+   "ext": "Курортный сбор платят отдельно.",
+   "k": "s"
+  },
+  {
+   "w": "ausgebucht",
+   "tr": "всё забронировано, мест нет",
+   "ex": "Das Hotel ist ausgebucht.",
+   "ext": "В отеле нет свободных мест.",
+   "k": "s"
+  },
+  {
+   "w": "hellhörig",
+   "tr": "с плохой звукоизоляцией",
+   "ex": "Die Wände sind sehr hellhörig.",
+   "ext": "Стены пропускают каждый звук.",
+   "k": "s"
+  },
+  {
+   "w": "umbuchen",
+   "f": "hat umgebucht",
+   "tr": "изменить бронь",
+   "ex": "Ich möchte meinen Flug umbuchen.",
+   "ext": "Я хочу перебронировать свой рейс.",
+   "k": "s"
+  },
+  {
+   "w": "die Schlüsselkarte",
+   "f": "die Schlüsselkarten",
+   "tr": "ключ-карта",
+   "ex": "Meine Schlüsselkarte geht nicht.",
+   "ext": "Моя ключ-карта не работает.",
+   "k": "s"
+  },
+  {
+   "w": "das Handtuch",
+   "f": "die Handtücher",
+   "tr": "полотенце",
+   "ex": "Ich brauche ein neues Handtuch.",
+   "ext": "Мне нужно новое полотенце.",
+   "k": "s"
   }
  ],
  "check": true,
