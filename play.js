@@ -2284,7 +2284,7 @@
     if (m.sh === 1) { RD.sh = true; RD.shAt = Date.now(); return }
     if (Array.isArray(m.map)) { RD.map = m.map.filter(x => Array.isArray(x) && x.length >= 2).slice(0, 80).map(([h, a]) => [rdWords(h), rdWords(a)]).filter(([h, a]) => h.length && a.length && h.length <= 3 && a.length <= 3); return }
     if (typeof m.ft === "string") { hnHitCheck(m.ft); jr({ ev: "say", ex: String(m.n || ""), text: m.ft.slice(0, 400) }); try { const H = window.parent.sdHear; if (H && H.rdLog) H.rdLog({ text: m.ft.slice(0, 400), c: +m.c || 0, ex: String(m.n || ""), at: +m.at || Date.now() }) } catch (e) { } return }
-    if (Array.isArray(m.hw)) { if (G[cur] && G[cur].num === m.n && (m.src === "ai" || Date.now() > HN.aiUntil)) { if (m.src === "ai") HN.aiUntil = Date.now() + 8000; hnShow(m.hw.filter(x => x && typeof x.w === "string").slice(0, 6).map(x => ({ w: String(x.w).slice(0, 40), tr: String(x.tr || "").slice(0, 40), s: /^(ai|k|both)$/.test(x.s) ? x.s : "" })), m.src) } return }
+    if (Array.isArray(m.hw)) { HN.remAt = Date.now(); if (G[cur] && G[cur].num === m.n && (m.src === "ai" || Date.now() > HN.aiUntil)) { if (m.src === "ai") HN.aiUntil = Date.now() + 8000; hnShow(m.hw.filter(x => x && typeof x.w === "string").slice(0, 6).map(x => ({ w: String(x.w).slice(0, 40), tr: String(x.tr || "").slice(0, 40), s: /^(ai|k|both)$/.test(x.s) ? x.s : "" })), m.src) } return }
     if (typeof m.hh === "string") { hnHitMark(m.hh); return }
     if (typeof m.tx === "string") { const g = G[cur]; if (g && g.num === m.n) hnBrain(g, { n: m.n, tx: m.tx.slice(0, 600), it: String(m.it || "").slice(0, 300) }); return }
     if (m.go === 1 || m.go === 0) { const g = G[cur]; if (m.go === 1 && g && (!m.n || g.num === m.n)) rdStart(g); else if (m.go === 0) rdStop(); return }
@@ -2368,7 +2368,7 @@
   async function hnFeed(g, H) {            // на устройстве, где слышно ученика (📖)
     HN.g = g; HN.said = H.slice(-60); const now = Date.now(); if (now - HN.sentAt < 1500) return; HN.sentAt = now;
     const solo = meetRole() === "t" || !IN_MEET;
-    if (now > HN.aiUntil) { const R = await hnRules(g, HN.said); if (R.length && G[cur] === g) { hnShow(R, "k"); } }
+    if (now > HN.aiUntil && (solo || now - HN.remAt > 15000)) { const R = await hnRules(g, HN.said); if (R.length && G[cur] === g) { hnShow(R, "k"); } }   // у ученика список преподавателя главнее — свои правила только если его давно нет
     const its = hvItems(g), ctx = { n: g.num, tx: HN.said.slice(-40).join(" "), it: (its.length ? its.map(txt).join(" / ") : "").replace(/\s+/g, " ").slice(0, 300) };
     if (solo) hnBrain(g, ctx); else hnSend(ctx);     // «мозг» подсказок — у преподавателя (его Mac): правила сайта + модель + речь преподавателя
   }
@@ -2390,20 +2390,61 @@
   }
   /* показ: слова — в полосе изморози у края круга (под инеем), без круга — бледной строкой под карточкой */
   const hnEl = document.createElement("div"); hnEl.className = "fr-w"; frEl.prepend(hnEl);
+  /* 16.12 (просьба преподавателя): слова не перерисовываются целиком при каждом обновлении (было — каждые 1,5 с, и старые исчезали сразу).
+     Теперь у каждого слова своё место у края: слово стоит не меньше HN_MIN, за раз меняется не больше HN_SWAP слов и не чаще HN_STEP,
+     уходит плавно (тает), новое проступает на освободившемся месте после него; ушедшее слово не возвращается HN_BACK (не «моргает» туда-сюда),
+     одинаковые слова (с артиклем и без, из словаря и из рамки) — одно. Новое упражнение — прежние слова тают сразу. */
+  const HN_MIN = 8000, HN_STEP = 3000, HN_SWAP = 2, HN_BACK = 20000, HN_A = [-64, -38, 38, 64, 102, 258];   // по бокам у края: сверху окна видео и номера, снизу кнопки
+  HN.slots = [null, null, null, null, null, null]; HN.gone = new Map(); HN.tgt = null; HN.lastSw = 0; HN.swT = 0; HN.ex = ""; HN.remAt = 0;
+  function hnUniq(W) { const seen = new Set(), out = []; (W || []).forEach(x => { if (!x || !x.w) return; const k = hnKey(x.w) || String(x.w).toLowerCase(); if (seen.has(k)) return; seen.add(k); out.push(x) }); return out }
   function hnShow(W, src) {
-    /* слово, которое ученик только что сказал сам, ещё 5 с стоит зелёным (иначе оно сразу уходит — сказанное не подсказывают) */
-    const now = Date.now(), keep = HN.words.filter(x => now - (HN.hitAt.get(hnKey(x.w)) || 0) < 5000 && !(W || []).some(y => hnKey(y.w) === hnKey(x.w)));
-    if (W && W.length && keep.length) W = keep.concat(W).slice(0, 6);
-    HN.words = W || []; HN.src = src || ""; HN.words.forEach(x => HN.recent.set(hnKey(x.w), x));
-    if (!W || !W.length) { hnEl.innerHTML = ""; hnBar(); return }
-    const A = [-64, -38, 38, 64, 102, 258];         // по бокам у края: сверху окна видео и номера, снизу кнопки
-    const T = hnIsT(); if (T) hnLogShow(W, src);
-    hnEl.innerHTML = W.slice(0, 6).map((x, i) => `<span class="fr-h${T ? " s-" + (x.s || src || "k") : ""}${hnHitNow(x.w) ? " hit" : ""}" data-k="${esc(hnKey(x.w))}" style="--a:${A[i]}deg;--d:${(i * .12).toFixed(2)}s"><em lang="${khTL()}">${esc(x.w)}</em>${x.tr ? `<small>${esc(x.tr)}</small>` : ""}</span>`).join("");
-    hnPlace(); hnBar(); hnStat();
+    const ex = G[cur] ? String(G[cur].num) : "";
+    W = hnUniq(W);
+    if (!W.length || ex !== HN.ex) {                                           // круг погас или другое упражнение — всё тает сразу
+      HN.slots.forEach((s, i) => { if (s) hnOut(i) }); HN.ex = ex; HN.lastSw = 0;
+      if (!W.length) { HN.tgt = null; clearTimeout(HN.swT); HN.words = []; hnBar(); return }
+    }
+    HN.tgt = { W, src: src || "" }; hnApply();
+  }
+  function hnOut(i) { const s = HN.slots[i]; if (!s) return; HN.slots[i] = null; HN.gone.set(s.k, Date.now());
+    const el = s.el; el.classList.remove("in"); el.classList.add("out"); setTimeout(() => el.remove(), 1700) }
+  function hnEl1(x, src, i, d) {
+    const T = hnIsT(), el = document.createElement("span"), k = hnKey(x.w) || String(x.w).toLowerCase();
+    el.className = "fr-h" + (T ? " s-" + (x.s || src || "k") : "") + (hnHitNow(x.w) ? " hit" : ""); el.dataset.k = hnKey(x.w);
+    el.style.setProperty("--a", HN_A[i] + "deg"); el.style.setProperty("--d", d.toFixed(2) + "s");
+    el.innerHTML = `<em lang="${khTL()}">${esc(x.w)}</em>${x.tr ? `<small>${esc(x.tr)}</small>` : ""}`;
+    hnEl.appendChild(el); HN.slots[i] = { k, x, el, at: Date.now() };
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("in")));
+  }
+  function hnApply() {
+    clearTimeout(HN.swT); const t = HN.tgt; if (!t) return;
+    const now = Date.now(), wait = HN.lastSw + HN_STEP - now; if (wait > 0) { HN.swT = setTimeout(hnApply, wait); return }
+    const T = hnIsT(), key = x => hnKey(x.w) || String(x.w).toLowerCase(), want = t.W.slice(0, 6), wantK = new Map(want.map(x => [key(x), x]));
+    for (const [k, at] of HN.gone) if (now - at > HN_BACK) HN.gone.delete(k);
+    HN.slots.forEach(s => { if (!s || !wantK.has(s.k)) return; const x = wantK.get(s.k);   // слово остаётся — обновить перевод и цвет, без новой анимации
+      if ((x.tr || "") !== (s.x.tr || "")) { const sm = s.el.querySelector("small"); if (x.tr) { if (sm) sm.textContent = x.tr; else s.el.insertAdjacentHTML("beforeend", `<small>${esc(x.tr)}</small>`) } }
+      s.x = Object.assign({}, x, { tr: x.tr || s.x.tr }); if (T) { s.el.classList.remove("s-ai", "s-k", "s-both"); s.el.classList.add("s-" + (x.s || t.src || "k")) } });
+    const shown = new Set(HN.slots.filter(Boolean).map(s => s.k));
+    const fresh = want.filter(x => !shown.has(key(x)) && (!HN.gone.has(key(x)) || hnHitNow(x.w)));
+    const stale = HN.slots.map((s, i) => ({ s, i })).filter(o => o.s && !wantK.has(o.s.k) && !hnHitNow(o.s.x.w)).sort((a, b) => a.s.at - b.s.at);
+    let n = 0, d = 0;
+    HN.slots.forEach((s, i) => { if (s || !fresh.length) return; hnEl1(fresh.shift(), t.src, i, d); d += .45; n++ });          // пустые места — сразу, по очереди
+    const ripe = stale.filter(o => now - o.s.at >= HN_MIN);
+    let sw = 0; ripe.forEach(o => { if (sw >= HN_SWAP) return;
+      const said = now - (HN.hitAt.get(o.s.k) || 0) < 120000;                  // ученик сказал его сам — уходит, даже если заменить нечем
+      if (!fresh.length && !said && HN.slots.filter(Boolean).length <= Math.max(want.length, 3)) return;
+      hnOut(o.i); sw++; if (fresh.length) { hnEl1(fresh.shift(), t.src, o.i, 1.1 + d); d += .45 } });   // новое — когда старое почти растаяло
+    if (n || sw) { HN.lastSw = now; hnPlace() }
+    HN.words = HN.slots.filter(Boolean).map(s => s.x);
+    if (T && (n || sw)) hnLogShow(HN.words, t.src);
+    hnBar(); hnStat();
+    const left = stale.filter(o => HN.slots[o.i] === o.s);                     // что ещё не по списку — дойти позже, плавно
+    if (left.length || (fresh.length && HN.slots.some(s => !s))) {
+      const nx = Math.max(HN_STEP, ...left.map(o => HN_MIN - (Date.now() - o.s.at)), 500); HN.swT = setTimeout(hnApply, nx) }
   }
   function hnPlace() {
     if (!frEl.parentNode || !RG.on) return; const w = parseFloat(frEl.style.width) || 0, h = parseFloat(frEl.style.height) || 0, fw = RG.R * .2;
-    hnEl.querySelectorAll(".fr-h").forEach(s => { const a = parseFloat(s.style.getPropertyValue("--a")) / DEG, sn = Math.sin(a), cs = Math.cos(a);
+    hnEl.querySelectorAll(".fr-h:not(.out)").forEach(s => { const a = parseFloat(s.style.getPropertyValue("--a")) / DEG, sn = Math.sin(a), cs = Math.cos(a);
       const sw = s.offsetWidth || 90, sh = s.offsetHeight || 34, pad = fw * .22;            // слово целиком внутри круга: отступ от края — на половину его ширины/высоты
       s.style.left = (w / 2 + sn * (w / 2 - pad - Math.abs(sn) * sw / 2)).toFixed(1) + "px"; s.style.top = (h / 2 - cs * (h / 2 - pad - Math.abs(cs) * sh / 2)).toFixed(1) + "px" });
   }
@@ -2967,7 +3008,9 @@ html.fx .page .gm-show .gap.ia-w.fx-wr{color:#A93E2C!important;background:rgba(2
   animation:frSun 11s linear infinite;mix-blend-mode:screen}
 .sd-gm-frost>b{position:absolute;width:10px;height:10px;margin:-5px}
 .sd-gm-frost .fr-w{position:absolute;inset:0}
-.sd-gm-frost .fr-h{position:absolute;translate:-50% -50%;display:flex;flex-direction:column;align-items:center;white-space:nowrap;opacity:0;animation:frHin 1.1s ease forwards;animation-delay:var(--d)}
+.sd-gm-frost .fr-h{position:absolute;translate:-50% -50%;display:flex;flex-direction:column;align-items:center;white-space:nowrap;opacity:0;filter:blur(5px);transition:opacity 1.6s ease,filter 1.6s ease;transition-delay:var(--d)}
+.sd-gm-frost .fr-h.in{opacity:1;filter:blur(0)}
+.sd-gm-frost .fr-h.out{opacity:0;filter:blur(6px);transition-duration:1.5s;transition-delay:0s}
 .sd-gm-frost .fr-h em{font:600 17px/1.15 "Onest",system-ui,sans-serif;font-style:normal;color:rgba(28,58,104,.42);letter-spacing:.01em;text-shadow:0 0 8px rgba(255,255,255,.95)}
 .sd-gm-frost .fr-h small{font:500 11.5px/1.2 "Onest",system-ui,sans-serif;color:rgba(60,84,120,.36);text-shadow:0 0 6px rgba(255,255,255,.95)}
 .sd-gm-frost .fr-h.s-ai em{color:rgba(84,52,190,.5)}.sd-gm-frost .fr-h.s-both em{color:rgba(150,96,10,.55)}
