@@ -2,6 +2,8 @@
 """Sprich-Kern · произношение по звукам (план «Sprich-Kern на уроках», этап 6).
 
 Шаг 1 (16.12.2026): слова ученика → звуки (фонемы) моделью wav2vec2 (facebook/wav2vec2-xlsr-53-espeak-cv-ft, ≈1,2 ГБ) → сравнение с эталоном.
+Шаг 1в (16.12.2026): оценка по вероятностям звуков (GOP) — замена, которую модель сама допускала (P(ожидаемый)/P(услышанный) ≥ порога,
+порог подобран по голосу преподавателя: 80 % его «ошибок модели» прощаются), не считается ошибкой ученика — так видно, где ученик правда говорит u вместо ü.
 Шаг 1б (16.12.2026, решение преподавателя): ЭТАЛОН — то, как слово произносит ПРЕПОДАВАТЕЛЬ, и улучшенный голосовой движок Sprich-Stimme;
 запись слова из словаря сайта — только запас, когда нет ни того, ни другого.
   • голос преподавателя: его речь с уроков («чёрный ящик»: audio/<день>/<id>.m4a + расшифровка data/<день>/<ученик>.tchx) — слова немецкого /
@@ -74,6 +76,7 @@ ALLA = sorted({a for v in ATOMS.values() for a in v}, key=len, reverse=True)
 TOKMAP = {"ai": "aɪ", "au": "aʊ", "ɔø": "ɔʏ", "ɔy": "ɔʏ", "øi": "ɔʏ", "y:": "yː"}
 SUBS = [("ɡ", "g"), ("ɹ", "R"), ("ʁ", "R"), ("ʀ", "R"), ("ɾ", "R"), ("r", "R"), ("ɕ", "ç"), ("ʏ", "y"), ("ɝ", "ɚ"), ("ɜː", "ɚ"), ("ɜ", "ə"),
         ("ɑː", "aː"), ("ɛː", "eː"), ("eɪ", "eː"), ("oʊ", "oː"), ("əʊ", "oː"), ("ɔɪ", "ɔʏ"), ("n̩", "ən"), ("l̩", "əl"), ("m̩", "əm"), (":", "ː")]
+MERGE = {("a", "ɪ"): "aɪ", ("a", "ʊ"): "aʊ", ("ɔ", "y"): "ɔʏ", ("ɔ", "ɪ"): "ɔʏ", ("ɔ", "ø"): "ɔʏ", ("e", "ɪ"): "eː", ("o", "ʊ"): "oː", ("ə", "ʊ"): "oː"}
 def canon(x):
     """строка IPA или список звуков модели → список звуков одного набора (ATOMS)"""
     if isinstance(x, (list, tuple)): x = "".join(TOKMAP.get(t, t) for t in x)
@@ -126,6 +129,37 @@ class Phon:
         with self.torch.no_grad(): lg = self.m(iv).logits[0]
         ids = (lg + self.lmask(l)).argmax(-1)
         return canon([p for p in self.tok.decode(ids).split() if p])
+    def amap(self, l):
+        """матрица «токен модели → звук набора» (только токены из одного звука): вероятность звука = сумма вероятностей его токенов"""
+        if ("A", l) not in self.mask:
+            at = ATOMS.get(l, ATOMS["de"]); n = self.m.config.vocab_size; M = self.torch.zeros((len(at), n))
+            for k, i in self.tok.get_vocab().items():
+                if i >= n or k.startswith("<") or k == "|" or any(c.isdigit() or c == "." for c in k): continue
+                c = canon([k])
+                if len(c) == 1 and c[0] in at: M[at.index(c[0]), i] = 1
+            self.mask[("A", l)] = (at, M)
+        return self.mask[("A", l)]
+    def run(self, a, l="de"):
+        """звуки + для каждого звука средние вероятности звуков набора на его кадрах (для оценки по вероятностям, GOP)"""
+        if a is None or len(a) < 16000 * 0.12: return [], []
+        iv = self.fe(a, sampling_rate=16000, return_tensors="pt").input_values
+        with self.torch.no_grad(): pr = (self.m(iv).logits[0] + self.lmask(l)).softmax(-1)
+        at, M = self.amap(l); pa = pr @ M.T; ids = pr.argmax(-1).tolist(); vocab = self.tok.convert_ids_to_tokens(list(range(pr.shape[-1])))
+        segs, prev = [], None
+        for t, i in enumerate(ids):
+            tk = vocab[i] if i < len(vocab) else "<pad>"
+            if tk.startswith("<") or tk == "|": prev = None; continue
+            if i == prev: segs[-1][2] = t + 1
+            else: segs.append([tk, t, t + 1])
+            prev = i
+        G, PO = [], []
+        for tk, t1, t2 in segs:
+            v = pa[t1:t2].mean(0).tolist(); d = {at[j]: round(x, 3) for j, x in enumerate(v) if x >= .01}
+            for c in canon([tk]):
+                if G and (G[-1], c) in MERGE:                                   # два токена подряд = дифтонг (как в canon по строке)
+                    m = MERGE[(G[-1], c)]; q = PO[-1]; G[-1] = m; PO[-1] = {k: max(q.get(k, 0), d.get(k, 0)) for k in set(q) | set(d)}
+                else: G.append(c); PO.append(d)
+        return G, PO
 
 def norm(w): return re.sub(r"[^\wäöüß'-]", "", str(w).lower()).strip("'-")
 
@@ -171,14 +205,47 @@ def teacher_refs(l, w):
     v = (TEA.get(f"{l}|{w}") or {}).get("v") or {}
     return [x.split() for x, _ in sorted(v.items(), key=lambda kv: -kv[1])[:4]]
 
-def ed_ops(ref, got):
+def gop_thr(l, ph):
+    """порог «модель просто не уверена»: P(ожидаемый звук) / P(услышанный) — подобран по голосу преподавателя (80 % его «ошибок модели» прощаются)"""
+    c = TCAL.get(f"{l}|{ph}") or {}; r = sorted(c.get("r") or [])
+    if len(r) >= 10: return min(.6, max(.03, r[int(len(r) * .2)]))
+    return float(CFG.get("gop_k", .1))
+def ratio(po, r, g):
+    """P(ожидаемый) / P(услышанный); у разных звуков долгий и краткий считаются вместе (y + yː против u + uː)"""
+    po = po or {}; br, bg = r.rstrip("ː"), g.rstrip("ː")
+    if br == bg: pr, pg = po.get(r, 0), po.get(g, 0)
+    else: pr, pg = po.get(br, 0) + po.get(br + "ː", 0), po.get(bg, 0) + po.get(bg + "ː", 0)
+    return round(pr / max(pg, 1e-3), 3)
+def ed_ops(ref, got, post=None, l="de", sr=None):
+    """разница эталон → услышанное. С post (вероятности звуков): замена звука, который модель тоже допускала
+    (P(ожидаемый)/P(услышанный) ≥ порога), — не ошибка ученика, а неуверенность модели. sr — сюда пишутся такие пары (для калибровки)"""
     ops, ed = [], 0
     for t, i1, i2, j1, j2 in difflib.SequenceMatcher(a=ref, b=got, autojunk=False).get_opcodes():
-        if t != "equal": ops.append([t, " ".join(ref[i1:i2]), " ".join(got[j1:j2])]); ed += max(i2 - i1, j2 - j1)
+        if t == "equal": continue
+        if t == "replace" and post is not None and i2 - i1 == j2 - j1:
+            for k in range(i2 - i1):
+                rp, gp = ref[i1 + k], got[j1 + k]; q = ratio(post[j1 + k] if j1 + k < len(post) else None, rp, gp)
+                if sr is not None: sr.append([rp, gp, q])
+                if q >= gop_thr(l, rp): continue
+                ops.append([t, rp, gp]); ed += 1
+            continue
+        if t == "replace" and post is not None:
+            # разной длины (лишний звук на стыке слов и т. п.): каждому ожидаемому звуку — услышанный, где модель его больше всего допускала
+            ur, used, last = [], set(), j1 - 1
+            for k in range(i1, i2):
+                rp = ref[k]; cand = [(ratio(post[j] if j < len(post) else None, rp, got[j]), j) for j in range(last + 1, j2)]
+                q, j = max(cand) if cand else (0.0, None)
+                if j is not None and sr is not None: sr.append([rp, got[j], q])
+                if j is not None and q >= gop_thr(l, rp): used.add(j); last = j
+                else: ur.append(rp)
+            ug = [got[j] for j in range(j1, j2) if j not in used]
+            if ur or ug: ops.append(["replace" if ur and ug else "delete" if ur else "insert", " ".join(ur), " ".join(ug)]); ed += max(len(ur), len(ug))
+            continue
+        ops.append([t, " ".join(ref[i1:i2]), " ".join(got[j1:j2])]); ed += max(i2 - i1, j2 - j1)
     return ops, ed
 
 def split_run(prim, got):
-    """звуки всего пробега → по словам: выравнивание с эталонами слов подряд"""
+    """звуки всего пробега → по словам (номера звуков): выравнивание с эталонами слов подряд"""
     R, owner = [], []
     for wi, ref in enumerate(prim): R += ref; owner += [wi] * len(ref)
     per = [[] for _ in prim]
@@ -186,9 +253,9 @@ def split_run(prim, got):
         if t == "insert": wi = owner[i1 - 1] if i1 else 0
         else: wi = owner[i1] if i1 < len(owner) else owner[-1]
         if t in ("replace", "equal") and i2 - i1 > 1 and owner[i2 - 1] != owner[i1] and (j2 - j1) == (i2 - i1):
-            for k in range(i2 - i1): per[owner[i1 + k]].append(got[j1 + k])     # равные куски через границу — звук к своему слову
-        else: per[wi] += got[j1:j2]
-    return per
+            for k in range(i2 - i1): per[owner[i1 + k]].append(j1 + k)     # равные куски через границу — звук к своему слову
+        else: per[wi] += list(range(j1, j2))
+    return per                                                                   # номера звуков пробега по словам
 
 def runs_of(words, l, pmin, P=None, need_ref=True):
     """слова подряд, у которых есть эталон, — «пробеги»: звуки распознаются на всём пробеге (точнее, чем резать по словам)"""
@@ -230,17 +297,23 @@ def teacher_pass(P):
                     prim = [x[3][0] if x[3] else x[4][0] for x in run]
                     seg = a[max(0, int((run[0][1] - .08) * 16000)): int((run[-1][2] + .08) * 16000)]
                     if len(seg) < 16000 * .3: continue
-                    got = P(seg, l); n_w += len(run)
+                    got, post = P.run(seg, l); n_w += len(run)
                     if not got: continue
-                    for (k, _, _, ipa, _), g in zip(run, split_run(prim, got)):
+                    for (k, _, _, ipa, _), ix in zip(run, split_run(prim, got)):
+                        g = [got[i] for i in ix]; po = [post[i] for i in ix]
                         if not ipa or not g: continue
                         best = min(ipa, key=lambda ref: ed_ops(ref, g)[1]); ops, ed = ed_ops(best, g)
                         if ed > .5 * max(len(best), 1): continue                       # слишком далеко — скорее ослышка, не вариант
+                        sr = []; ed_ops(best, g, po, l, sr)                            # как модель «сомневается» на голосе преподавателя
+                        for rp, gp, q in sr:
+                            c = TCAL.setdefault(f"{l}|{rp}", {"n": 0, "err": 0, "as": {}}); c["r"] = (c.get("r") or [])[-299:] + [q]
                         e = TEA.setdefault(f"{l}|{k}", {"v": {}, "last": day}); key = " ".join(g)
                         e["v"][key] = e["v"].get(key, 0) + 1; e["last"] = max(e.get("last", day), day)
                         if len(e["v"]) > 6: e["v"] = dict(sorted(e["v"].items(), key=lambda kv: -kv[1])[:6])
                         bad = collections.Counter()
                         for t, x, y in ops:
+                            for ph in x.split():
+                                c = TCAL.setdefault(f"{l}|{ph}", {"n": 0, "err": 0, "as": {}}); c["ops"] = c.get("ops", 0) + 1; c["sub"] = c.get("sub", 0) + (t == "replace" and len(x.split()) == len(y.split()))
                             for ph in x.split(): bad[ph] += 1; c = TCAL.setdefault(f"{l}|{ph}", {"n": 0, "err": 0, "as": {}}); c["as"][y or "∅"] = c["as"].get(y or "∅", 0) + 1
                         for ph in best:
                             c = TCAL.setdefault(f"{l}|{ph}", {"n": 0, "err": 0, "as": {}}); c["n"] += 1
@@ -297,15 +370,15 @@ def main():
                 for part in parts:
                     seg = a[max(0, int((run[part[0]][1] - .08) * 16000)): int((run[part[-1]][2] + .08) * 16000)]
                     if len(seg) < 16000 * .3: continue
-                    got = P(seg, l); n_w += len(part)
+                    got, post = P.run(seg, l); n_w += len(part)
                     if not got: continue
-                    for i, g in zip(part, split_run([cands[i][0][1] for i in part], got)):
-                        best = None
+                    for i, ix in zip(part, split_run([cands[i][0][1] for i in part], got)):
+                        g = [got[j] for j in ix]; po = [post[j] for j in ix]; best = None
                         for pri, (src, ref) in enumerate(cands[i]):
-                            ops, ed = ed_ops(ref, g)
-                            if best is None or ed < best[0]: best = (ed, src, ref, ops)
-                        ed, src, ref, ops = best; src_n[src] += 1
-                        out.append({"w": run[i][0], "src": src, "ref": ref, "got": g, "ops": ops, "score": round(max(0.0, 1 - ed / max(len(ref), 1)), 2)})
+                            sr = []; ops, ed = ed_ops(ref, g, po, l, sr)
+                            if best is None or ed < best[0]: best = (ed, src, ref, ops, sr)
+                        ed, src, ref, ops, sr = best; src_n[src] += 1
+                        out.append({"w": run[i][0], "src": src, "ref": ref, "got": g, "ops": ops, "sr": sr, "score": round(max(0.0, 1 - ed / max(len(ref), 1)), 2)})
         with open(os.path.join(DATA, day, stu_f + ".pron"), "a", encoding="utf-8") as f:
             f.write(json.dumps({"id": r["id"], "stu": r.get("stu", ""), "l": l, "words": out, "skip": "" if a is not None else "noclip"}, ensure_ascii=False) + "\n")
     jsave(SITEP, SITE); jsave(STP, STA)
@@ -317,8 +390,12 @@ def summarize():
     S = collections.defaultdict(lambda: collections.defaultdict(lambda: {"n": 0, "err": 0, "exp": 0.0, "as": collections.Counter(), "ex": collections.Counter()}))
     W = collections.defaultdict(lambda: [0, 0.0]); SRC = collections.Counter()
     def cal(l, ph):
+        """сколько «ошибок модели» на этом звуке остаётся у преподавателя и после оценки по вероятностям"""
         c = TCAL.get(f"{l}|{ph}")
-        return c["err"] / c["n"] if c and c.get("n", 0) >= 8 else 0.0
+        if not c or c.get("n", 0) < 8: return 0.0
+        raw = c["err"] / c["n"]; r = c.get("r") or []; t = gop_thr(l, ph)
+        forgiven = (sum(1 for q in r if q >= t) / len(r)) * (c.get("sub", 0) / max(c.get("ops", 0), 1)) if r else 0.0
+        return max(0.0, raw * (1 - forgiven))
     for day in sorted(os.listdir(DATA)) if os.path.isdir(DATA) else []:
         if day < lim or not os.path.isdir(os.path.join(DATA, day)): continue
         for fn in os.listdir(os.path.join(DATA, day)):
