@@ -630,7 +630,7 @@
       const c = l.style.getPropertyValue("--ia-bd"), r = R_.find(x => x.style.getPropertyValue("--ia-bd") === c); return !!r && mtLetter(r) === key[i] });
     g.mtOk = g.mtOk || {}; const was = g.mtOk[g.ck]; g.mtOk[g.ck] = ok; if (!ok || was !== false) return;      // уже было верно / первый взгляд (после перезагрузки) — без реакции
     cheer(); const k0 = g.ck; clearTimeout(mtT);
-    if (k0 < g.cks.length - 1) mtT = setTimeout(() => { if (G[cur] === g && g.ck === k0 && g.cks && g.mtOk[k0]) ckGo(k0 + 1) }, 1600);
+    if (AUTO && k0 < g.cks.length - 1) mtT = setTimeout(() => { if (G[cur] === g && g.ck === k0 && g.cks && g.mtOk[k0]) ckGo(k0 + 1) }, 1600);
   }
   let mtQ = 0; new MutationObserver(ms => { if (!RG.on || !ms.some(m => m.target.closest && m.target.closest(".match"))) return; clearTimeout(mtQ); mtQ = setTimeout(mtEval, 260) })
     .observe(page, { subtree: true, attributes: true, attributeFilter: ["class", "style"], childList: true });
@@ -646,7 +646,12 @@
      упражнения, где пункт — целое предложение (перевод, «составь вопрос/реплику», мессенджер, «собери предложение» — длинное поле .gap.l
      или линейка .ia-build), сами дальше НЕ идут: ни на следующую страницу, ни на следующее упражнение, ни после ответа голосом.
      Верный ответ так же вспыхивает и сыплет снежинки; дальше — «→» / «Готово» (или Enter вне поля). Пары и короткие пропуски — как раньше. */
-  function noAuto(el) { return !!(el && el.nodeType === 1 && (el.matches(".gap.l,.ia-build") || el.querySelector(".gap.l,.ia-build"))) }
+  /* 16.12 (вечер, 2-я просьба преподавателя на уроке Starter: «снова автоматические переходы мешают — после правильного ответа»):
+     автопереход после верного ответа ВЫКЛЮЧЕН ВЕЗДЕ — пары, короткие пропуски, выбор, страницы, конец упражнения, ответ голосом.
+     Верный ответ так же вспыхивает, сыплет снежинки, у пар — зелёный ободок; дальше — только «→» / «Готово» (или Enter вне поля).
+     Вернуть прежнее поведение — AUTO = true (тогда снова действует noAuto для упражнений-предложений). */
+  const AUTO = false;
+  function noAuto(el) { return !AUTO || !!(el && el.nodeType === 1 && (el.matches(".gap.l,.ia-build") || el.querySelector(".gap.l,.ia-build"))) }
   const AU = { t: 0, T: 0, k: "" };
   ["pointerdown", "keydown", "input"].forEach(ev => document.addEventListener(ev, e => { const g = G[cur]; if (ON && g && e.target && g.el.contains(e.target)) AU.t = Date.now() }, true));
   const auField = el => !!(el && el.querySelector && (el.classList.contains("sd-pk") || el.querySelector(".gap.ia-w,.ia-slot,.ia-build,.sd-pk")));
