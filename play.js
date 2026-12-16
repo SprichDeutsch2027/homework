@@ -844,7 +844,7 @@
     })();
   }
   async function lwFill(g, box, rb, pic) {
-    if (!box) return; const I = window.siteLkInfo ? await window.siteLkInfo().catch(() => null) : null; if (!box.isConnected) return;
+    if (!box) return; jr({ ev: "lamp", ex: g.num }); const I = window.siteLkInfo ? await window.siteLkInfo().catch(() => null) : null; if (!box.isConnected) return;
     const tl = (I && I.tl) || khTL(), L = lang(), keys = I && I.src === "lesson" ? I.list.filter(x => x.k !== "s") : [];
     const toks = lwToks([g.el, fxBankOf(g)]), inEx = x => toks.some(t => { try { return window.siteLkHit(t.w, x, t.sent) } catch (e) { return false } });
     const kh = keys.length ? `<b class="sd-gm-lwh">🔑 ${esc(RTX.kw)}</b><div class="sd-gm-lwk">${keys.map(x => [x, inEx(x)]).sort((a, b) => b[1] - a[1])
@@ -884,6 +884,7 @@
       if (popEl.hidden) return; popEl._keep = true; if (LESSON) lwFill(g, popEl.querySelector(".sd-gm-lw"), rb, pics.length); const ps = popEl.querySelector(".sd-gm-picslot"); if (ps) pics.forEach(x => { const k = x.cloneNode(true); k.removeAttribute("style"); k.className = "sd-gm-pic"; ps.appendChild(k) });
       if (bank) bankIn(bank); if (pics.length) { picPlace(g, rb); popEl.querySelectorAll(".sd-gm-pic img").forEach(im => { if (!im.complete) im.onload = () => picPlace(g, rb) }) } } });
     if (g.el.querySelector(".sd-va-b,.sd-gm-dmic")) tools.push({ ico: "🎤", t: RTX.mic, fn: micGo });
+    if (jrOn() && g.kind !== "memo") tools.push({ ico: "👍", t: JRT().rate, on: !!(JR && JR.rated.has(location.pathname + "|" + g.num)), fn: rb => jrRate(g, rb) });      // 16.12: оценка упражнения преподавателем — в «чёрный ящик»
     if (rdCan(g)) { const on = (RD.on && RD.g === g) || !!(RD.peer && RD.peer.on && RD.peer.n === g.num);
       tools.push({ ico: "📖", t: on ? RDT.stop : RDT.btn, on, fn: () => rdToggle(g) }) }      // 15.12: чтение вслух под присмотром Sprich-Kern
     const scb = [...page.querySelectorAll(":scope>.sc-bar")].find(b => b.dataset.ex === g.num), scc = scb && scb.querySelector(".sc-chk");
@@ -978,7 +979,7 @@
     const s = txt(c); return s.split(" ").length >= 2 ? s : K1 || "";
   }
   function oops(g, it, gap) {
-    if (!g || !g.el) return; const now = Date.now();
+    if (!g || !g.el) return; const now = Date.now(); jr({ ev: "oops", ex: g.num });
     const item = it || (gap && gap.closest("p,li")) || null, e = khEntry(g, item, gap); if (!e) { if (RG.on && now - khAt > 450) spin(-5, "bad"); khAt = now; return }
     let u = "", k = String(e.a || "").split(/\s+\/\s+/)[0].replace(/\s*\([^)]*\)\s*/g, " ").trim();
     if (gap) { u = txt(gap); const f = keyForm(g, gap); if (f) k = f.replace(/\s*\([^)]*\)\s*/g, " ").trim() }
@@ -2149,7 +2150,7 @@
     if (m.err) { if (ROLE === "t" || meetRole() === "t") rdToast(RDT.sErr + rdErrText(m.err)); return }
     if ("auto" in m) RD.auto = !!m.auto;
     if (Array.isArray(m.map)) { RD.map = m.map.filter(x => Array.isArray(x) && x.length >= 2).slice(0, 80).map(([h, a]) => [rdWords(h), rdWords(a)]).filter(([h, a]) => h.length && a.length && h.length <= 3 && a.length <= 3); return }
-    if (typeof m.ft === "string") { hnHitCheck(m.ft); try { const H = window.parent.sdHear; if (H && H.rdLog) H.rdLog({ text: m.ft.slice(0, 400), c: +m.c || 0, ex: String(m.n || ""), at: +m.at || Date.now() }) } catch (e) { } return }
+    if (typeof m.ft === "string") { hnHitCheck(m.ft); jr({ ev: "say", ex: String(m.n || ""), text: m.ft.slice(0, 400) }); try { const H = window.parent.sdHear; if (H && H.rdLog) H.rdLog({ text: m.ft.slice(0, 400), c: +m.c || 0, ex: String(m.n || ""), at: +m.at || Date.now() }) } catch (e) { } return }
     if (Array.isArray(m.hw)) { if (G[cur] && G[cur].num === m.n && (m.src === "ai" || Date.now() > HN.aiUntil)) { if (m.src === "ai") HN.aiUntil = Date.now() + 8000; hnShow(m.hw.filter(x => x && typeof x.w === "string").slice(0, 6).map(x => ({ w: String(x.w).slice(0, 40), tr: String(x.tr || "").slice(0, 40), s: /^(ai|k|both)$/.test(x.s) ? x.s : "" })), m.src) } return }
     if (typeof m.hh === "string") { hnHitMark(m.hh); return }
     if (typeof m.tx === "string") { const g = G[cur]; if (g && g.num === m.n) hnBrain(g, { n: m.n, tx: m.tx.slice(0, 600), it: String(m.it || "").slice(0, 300) }); return }
@@ -2305,14 +2306,14 @@
     (W || []).forEach(x => { const k = g.num + "|" + hnKey(x.w); if (!hnKey(x.w)) return; const o = HN.shown.get(k);
       if (o && now - o.at < 90000) { o.at = now; return }
       const s = x.s || src || "k"; HN.shown.set(k, { w: x.w, s, at: now, hit: false, ex: g.num }); (HN.st[s] || HN.st.k)[0]++;
-      hnLog({ ev: "show", w: x.w, s, task: hnTask(g) }) });
+      hnLog({ ev: "show", w: x.w, s, task: hnTask(g) }); jr({ ev: "hint", ex: g.num, w: x.w, s }) });
   }
   const hnHitNow = w => Date.now() - (HN.hitAt.get(hnKey(w)) || 0) < 5000;
   function hnHitCheck(text) {                // законченная фраза ученика: какие из недавно подсказанных слов он сказал сам
     if (!hnIsT()) return; const g = G[cur]; if (!g) return; const S = new Set((String(text).match(/[A-Za-zÄÖÜäöüß]+/g) || []).map(hnStem)), now = Date.now();
     HN.shown.forEach(o => { if (o.hit || o.ex !== g.num || now - o.at > 120000) return; const K = hnKey(o.w).split(" ").filter(Boolean);
       if (!K.length || !K.every(x => S.has(x))) return; o.hit = true; (HN.st[o.s] || HN.st.k)[1]++;
-      hnLog({ ev: "hit", w: o.w, s: o.s, task: hnTask(g) }); hnHitMark(o.w); hnSend({ hh: o.w }) });
+      hnLog({ ev: "hit", w: o.w, s: o.s, task: hnTask(g) }); jr({ ev: "hit", ex: g.num, w: o.w, s: o.s }); hnHitMark(o.w); hnSend({ hh: o.w }) });
     hnStat();
   }
   function hnHitMark(w) { const k = hnKey(w); HN.hitAt.set(k, Date.now());
@@ -2336,7 +2337,7 @@
     let r; try { r = new SRC() } catch (e) { HN.tvOff = true; return }
     r.lang = srLang(khTL()); r.continuous = true; r.interimResults = false; r.maxAlternatives = 1; HN.tv = r; hnStat();
     r.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) { const W = String(e.results[i][0].transcript).split(/\s+/).filter(Boolean);
-      if (!W.length) continue; HN.tsaid = HN.tsaid.concat(W).slice(-30); HN.tAt = Date.now(); const g = G[cur]; if (g && HN.lastCtx && HN.lastCtx.n === g.num) hnBrain(g, HN.lastCtx);
+      if (!W.length) continue; jr({ ev: "tsay", ex: (G[cur] || {}).num || "", text: W.join(" ").slice(0, 400) }); HN.tsaid = HN.tsaid.concat(W).slice(-30); HN.tAt = Date.now(); const g = G[cur]; if (g && HN.lastCtx && HN.lastCtx.n === g.num) hnBrain(g, HN.lastCtx);
       else if (g) hnBrain(g, { n: g.num, tx: "", it: (hvItems(g).map(txt).join(" / ") || "").replace(/\s+/g, " ").slice(0, 300) }) } };
     r.onerror = e => { if (/not-allowed|service-not-allowed|audio-capture|language-not-supported/.test(e.error || "")) { HN.tvOff = true; tvStop() } };
     r.onend = () => { if (HN.tv !== r) return; HN.tv = null; setTimeout(tvTick, 300) };
@@ -2344,6 +2345,45 @@
   }
   function tvStop() { const r = HN.tv; HN.tv = null; if (r) try { r.abort() } catch (e) { } hnStat() }
   setInterval(tvTick, 2500);
+  /* ---------- 16.12 (просьба преподавателя): «чёрный ящик» урока для Sprich-Kern — только у преподавателя в видеоуроке ----------
+     Что было на экране (упражнение, пункт), ответы в пунктах (что вписано / выбрано / собрано, верно ли, кто — преподаватель или ученик, сколько раз неверно),
+     помощь (💡, таблички Sprich-Kern, 💭 слова и «сказал сам»), что сказал ученик (📖) и преподаватель (браузер), оценка упражнения 👍 / 👎.
+     Всё уходит в parent.sdBox (box.js) → «слух» на Mac (data/<день>/<ученик>.jrnl). Ученику ничего не показывается и не отправляется. */
+  var JR = { sig: "", it: new Map(), bad: new Map(), localAt: 0, rated: new Set() };
+  function jrOn() { try { return IN_MEET && hnIsT() && !!(window.parent && window.parent !== window && window.parent.sdBox && window.parent.sdBox.on()) } catch (e) { return false } }
+  function jr(o) { if (!jrOn()) return; try { window.parent.sdBox.ev(Object.assign({ t: Date.now(), page: location.pathname.split("/").slice(-2).join("/") }, o)) } catch (e) { } }
+  function JRT() { return lang() === "uk" ? { rate: "Оцінити вправу (для Sprich-Kern)", ok: "Вдала вправа", bad: "Невдала вправа", saved: "Оцінку збережено" }
+    : { rate: "Оценить упражнение (для Sprich-Kern)", ok: "Удачное упражнение", bad: "Неудачное упражнение", saved: "Оценка сохранена" } }
+  ["pointerdown", "keydown", "input"].forEach(e_ => document.addEventListener(e_, () => { JR.localAt = Date.now() }, true));
+  function jrAns(it) {
+    const A = [];
+    it.querySelectorAll(".gap.ia-w").forEach(x => A.push(txt(x).trim()));
+    const sl = it.querySelector(".ia-slot.ia-c"); if (sl) A.push((sl.dataset.lab || txt(sl)).trim());
+    it.querySelectorAll(".sd-pk-ok,.sd-pk-bad").forEach(x => A.push(txt(x).trim()));
+    it.querySelectorAll(".ia-build").forEach(b => A.push(bkText(b)));
+    it.querySelectorAll("input:not([type=checkbox]):not([type=radio]),textarea").forEach(x => A.push(x.value.trim()));
+    return A.join(" ‖ ").slice(0, 400);
+  }
+  function jrTick() {
+    if (!jrOn()) return; const g = G[cur]; if (!g) return;
+    const sig = location.pathname + "|" + cur + "|" + (g.ck || 0) + "|" + (FX.on ? 1 : 0);
+    if (sig !== JR.sig) { JR.sig = sig; jr({ ev: "view", ex: g.num, kind: g.kind, name: String(g.name || "").slice(0, 80), ck: g.ck || 0, n: g.cks ? g.cks.length : 0, u: unitAt(g), scene: !!FX.on }) }
+    if (g.kind !== "ex") return;
+    const U = g.ckK && g.ckK.U ? g.ckK.U.map(ukU) : [...g.el.querySelectorAll("p,li")].filter(x => x.querySelector(".gap.ia-w,.ia-slot,.ia-build,.sd-pk") && !x.parentNode.closest("p,li"));
+    U.forEach((it, i) => { if (!it || !it.isConnected) return; let st = "", a = "";
+      try { st = fxItem(g, it); a = jrAns(it) } catch (e) { return }
+      const k = location.pathname + "|" + g.num + "#" + i, was = JR.it.get(k), sg = st + "|" + a; if (was === sg) return; JR.it.set(k, sg);
+      if (was === undefined && !a) return;                       // пустые пункты при первом взгляде — не событие
+      if (st === "bad") JR.bad.set(k, (JR.bad.get(k) || 0) + 1);
+      let key = ""; try { const K = itemKey(g, it); key = K ? K[0] : "" } catch (e) { }
+      jr({ ev: "ans", ex: g.num, i, st, a, key: String(key).slice(0, 200), bad: JR.bad.get(k) || 0, by: Date.now() - JR.localAt < 4000 ? "t" : "s" }) });
+  }
+  setInterval(jrTick, 1500);
+  function jrRate(g, rb) {
+    const L = JRT(); popShow(rb, `<div class="sd-gm-rate"><button type="button" data-v="1" title="${esc(L.ok)}">👍</button><button type="button" data-v="-1" title="${esc(L.bad)}">👎</button></div>`);
+    if (popEl.hidden) return;
+    popEl.querySelectorAll(".sd-gm-rate button").forEach(b => b.onclick = () => { jr({ ev: "rate", ex: g.num, v: +b.dataset.v }); JR.rated.add(location.pathname + "|" + g.num); popHide(); rdToast(L.saved); rimSync() });
+  }
   window.__rd = { seq: g => rdSeq(g || G[cur]), heard: H => rdHeard(H.map(rdN)), st: () => RD, start: () => rdStart(G[cur]), stop: () => rdStop(), mapSend: () => rdMapSend(), hn: () => HN };      // для проверки
   /* =================== 🧠 Sprich-Kern · Слух: ответ ученика голосом в видеоуроке (15.12, просьба преподавателя) ===================
      hear.js (Meet, у преподавателя) шлёт фразы ученика «слуху» на Mac (Whisper) и отдаёт результат сюда:
@@ -2775,6 +2815,8 @@ html.fx .page .gm-show .gap.ia-w.fx-wr{color:#A93E2C!important;background:rgba(2
 .sd-gm-hnbar span.s-ai b{color:rgba(84,52,190,.75)}.sd-gm-hnbar span.s-both b{color:rgba(150,96,10,.8)}
 .sd-gm-hnst{position:fixed;left:12px;bottom:12px;z-index:900;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;max-width:min(520px,60vw);padding:6px 12px;border-radius:12px;
   background:rgba(255,255,255,.88);box-shadow:0 2px 10px rgba(30,50,90,.15);font:500 12.5px/1.3 "Onest",system-ui,sans-serif;color:#4A5672;pointer-events:auto}
+.sd-gm-rate{display:flex;gap:14px;justify-content:center;padding:4px 6px}.sd-gm-rate button{font-size:30px;line-height:1;border:0;background:rgba(255,255,255,.7);border-radius:14px;padding:8px 14px;cursor:pointer;box-shadow:0 1px 4px rgba(30,50,90,.15)}
+.sd-gm-rate button:hover{transform:scale(1.08)}
 .sd-gm-hnst b{font-weight:600}.sd-gm-hnst .s-ai b{color:#5434BE}.sd-gm-hnst .s-both b{color:#96600A}.sd-gm-hnst .s-k b{color:#3C5478}.sd-gm-hnst small{flex-basis:100%;color:#8A93A8}.sd-gm-hnst i{font-style:normal}
 html:not(.gm-rd) .sd-gm-hnst{display:none}@media print{.sd-gm-hnst{display:none!important}}
 @keyframes frHin{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:blur(0)}}

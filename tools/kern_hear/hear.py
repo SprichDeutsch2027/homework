@@ -23,17 +23,25 @@ v7 (15.12, «слух учится сам, без ручных поправок�
   • дообучение (ft_loop): ночью (22–07), когда Mac свободен ≥ 60 мин и накопилось достаточно фраз, — tools/finetune.py (LoRA, MLX);
     новая модель принимается, только если на отложенных фразах ошибается реже (model/asr_active.json), урок начался — обучение останавливается;
   • клипы с надёжной меткой хранятся 180 дней (keep_train_days) — на них учится модель.
+
+v8 (16.12, «чёрный ящик» урока — план «Sprich-Kern на уроках», этап 0; box.js в Sprich Meet у преподавателя):
+  POST /journal {stu, room, sess, ev:[…]}  → data/<день>/<ученик>.jrnl — что было на экране, ответы в пунктах (что, верно ли, кто, сколько раз неверно),
+                                             помощь (💡, таблички, 💭), что сказано (📖, браузер преподавателя), 👍/👎 упражнению, начало и конец урока;
+  POST /tape (PCM, X-Kern)                 → audio/<день>/<id>.m4a + data/<день>/<ученик>.tch — речь преподавателя кусками по паузам (kind speech)
+                                             и «Итог урока» после звонка (kind debrief); звук — tape_keep_days (60) дней;
+  ночная расшифровка (tape_loop)           → data/<день>/<ученик>.tchx {id, text, lang, words} — когда Mac свободен (как ночной переслух),
+                                             язык определяется сам (преподаватель говорит по-русски, по-украински и по-немецки вперемешку).
 """
 import base64, datetime, http.server, io, json, os, queue, re, shutil, socketserver, subprocess, sys, threading, time, traceback, urllib.parse, urllib.request, uuid, wave
 
-V = 7
+V = 8
 BASE = os.path.dirname(os.path.abspath(__file__))
 for _p in (os.path.join(BASE, "tools"), BASE):
     if os.path.isfile(os.path.join(_p, "kernlib.py")) and _p not in sys.path: sys.path.insert(0, _p)
 try: import kernlib as KL
 except Exception: KL = None
-DATA, CLIPS, REP, MODEL = (os.path.join(BASE, d) for d in ("data", "clips", "reports", "model"))
-for d in (DATA, CLIPS, REP, MODEL): os.makedirs(d, exist_ok=True)
+DATA, CLIPS, REP, MODEL, AUDIO = (os.path.join(BASE, d) for d in ("data", "clips", "reports", "model", "audio"))
+for d in (DATA, CLIPS, REP, MODEL, AUDIO): os.makedirs(d, exist_ok=True)
 CFG = {"port": 9010, "model": "mlx-community/whisper-large-v3-turbo", "llm": "mlx-community/Qwen2.5-1.5B-Instruct-4bit", "llm_idle_min": 20, "origins": ["https://sprichdeutsch2027.github.io"], "keep_days": 60, "queue_max": 8,
        "night_model": "mlx-community/whisper-large-v3-mlx", "night_idle_min": 20, "ft_idle_min": 60, "ft": True, "keep_train_days": 180, "prompt": True}
 try: CFG.update(json.load(open(os.path.join(BASE, "kern.json"))))
@@ -256,6 +264,83 @@ def clip_path(cid):
         p = os.path.join(d, cid + ext)
         if os.path.isfile(p): return p
     return None
+# ---------------- v8: «чёрный ящик» урока — речь преподавателя и журнал ----------------
+BOX = {"day": today(), "ev": 0, "sec": 0.0, "tapes": 0, "busy": False, "pending": 0, "done": 0, "err": ""}
+def box_day():
+    if BOX["day"] != today(): BOX.update(day=today(), ev=0, sec=0.0, tapes=0)
+def tape_save(tid, pcm):
+    if disk_check()["level"] != "ok": return False
+    d = os.path.join(AUDIO, tid[:10]); os.makedirs(d, exist_ok=True); wav = os.path.join(d, tid + ".wav")
+    with wave.open(wav, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000); w.writeframes(pcm)
+    if shutil.which("afconvert"):
+        try: subprocess.run(["afconvert", "-f", "m4af", "-d", "aac", "-b", "24000", wav, wav[:-4] + ".m4a"], check=True, capture_output=True, timeout=60); os.remove(wav)
+        except Exception: pass
+    return True
+def tape_pcm(tid):
+    d = os.path.join(AUDIO, tid[:10])
+    for ext in (".m4a", ".wav"):
+        p = os.path.join(d, tid + ext)
+        if not os.path.isfile(p): continue
+        tmp = None
+        try:
+            if ext == ".m4a":
+                tmp = p[:-4] + ".tmp.wav"; subprocess.run(["afconvert", "-f", "WAVE", "-d", "LEI16@16000", "-c", "1", p, tmp], check=True, capture_output=True, timeout=120); p = tmp
+            with wave.open(p) as w: return w.readframes(w.getnframes()) if w.getframerate() == 16000 and w.getsampwidth() == 2 else None
+        except Exception: return None
+        finally:
+            if tmp and os.path.exists(tmp): os.remove(tmp)
+    return None
+def tape_todo(max_days=7):
+    days = sorted([d for d in os.listdir(DATA) if re.match(r"\d{4}-\d\d-\d\d$", d)], reverse=True)[:max_days]
+    out = []
+    for day in days:
+        dd = os.path.join(DATA, day)
+        for fn in sorted(os.listdir(dd)):
+            if not fn.endswith(".tch"): continue
+            done = {o.get("id") for o in side_jl(os.path.join(dd, fn + "x"))}
+            out += [(day, fn[:-4], r) for r in side_jl(os.path.join(dd, fn)) if r.get("id") and r["id"] not in done]
+    out.sort(key=lambda x: (x[2].get("kind") != "debrief", x[0]), reverse=False)       # «Итог урока» — первым
+    return out
+def side_jl(p):
+    out = []
+    try:
+        for ln in open(p, encoding="utf-8"):
+            try: out.append(json.loads(ln))
+            except Exception: pass
+    except OSError: pass
+    return out
+def tape_one(day, stu_f, r, path):
+    import numpy as np
+    b = tape_pcm(r["id"]); o = {"id": r["id"], "t": now().isoformat(timespec="seconds"), "kind": r.get("kind", "speech")}
+    if b is None: o["skip"] = "noaudio"
+    else:
+        a = np.frombuffer(b, dtype=np.int16).astype(np.float32) / 32768.0; inf = {}
+        with MLX: text, W, ns = transcribe(a, None, path=path, night=True, info=inf)          # язык — сам: ру / укр / нем вперемешку
+        if HALLU.search(text or "") or ns > 0.85: text, W = "", []
+        o.update(text=text, lang=inf.get("lang", ""), w=W, ns=round(ns, 3), dur=round(len(a) / 16000, 2), m=os.path.basename(str(inf.get("model", ""))))
+    with LOCK, open(os.path.join(DATA, day, stu_f + ".tchx"), "a", encoding="utf-8") as f: f.write(json.dumps(o, ensure_ascii=False) + "\n")
+def tape_loop():
+    while True:
+        time.sleep(90)
+        if BOX["busy"] or NIGHT["busy"] or not ENGINE["ready"] or FT_PID() or busy_now(60 * float(CFG.get("night_idle_min", 20))): continue
+        try:
+            todo = tape_todo(); BOX["pending"] = len(todo)
+            if not todo: continue
+            BOX["busy"] = True; path = active_model() if ENGINE["name"] == "mlx" else None; n = 0; t0 = time.time()
+            log(f"расшифровка речи преподавателя: {len(todo)} кусков")
+            for day, stu_f, r in todo:
+                if busy_now(90): log("расшифровка речи преподавателя: урок — пауза"); break
+                try: tape_one(day, stu_f, r, path); n += 1
+                except Exception as e:
+                    BOX["err"] = str(e)[:200]; traceback.print_exc()
+                    with LOCK, open(os.path.join(DATA, day, stu_f + ".tchx"), "a", encoding="utf-8") as f: f.write(json.dumps({"id": r["id"], "skip": "err"}) + "\n")
+                BOX["pending"] -= 1
+            BOX["done"] += n; log(f"расшифровка речи преподавателя: готово {n} за {int(time.time() - t0)} с")
+        except Exception as e: BOX["err"] = str(e)[:200]; traceback.print_exc()
+        finally:
+            BOX["busy"] = False
+            if not busy_now(90) and ENGINE["name"] == "mlx":
+                with MLX: unload_whisper()
 STATS = {"day": today(), "sec": 0.0, "n": 0}
 
 # ---------------- очередь распознавания (одна фраза за раз — Mac не перегружается во время звонка) ----------------
@@ -340,6 +425,9 @@ def janitor():                       # клипы старше keep_days уда�
         try:
             FX = side_read("fixes.jsonl"); lim = (now() - datetime.timedelta(days=int(CFG["keep_days"]))).strftime("%Y-%m-%d")
             lim2 = (now() - datetime.timedelta(days=int(CFG.get("keep_train_days", 180)))).strftime("%Y-%m-%d")
+            limt = (now() - datetime.timedelta(days=int(CFG.get("tape_keep_days", 60)))).strftime("%Y-%m-%d")
+            for day in os.listdir(AUDIO):                     # v8: речь преподавателя — tape_keep_days (расшифровки остаются навсегда)
+                if day < limt: shutil.rmtree(os.path.join(AUDIO, day), ignore_errors=True)
             for day in os.listdir(CLIPS):
                 if day >= lim: continue
                 dd = os.path.join(CLIPS, day)
@@ -520,7 +608,8 @@ class H(http.server.BaseHTTPRequestHandler):
             if STATS["day"] != today(): STATS.update(day=today(), sec=0.0, n=0)
             return self.send(200, {"v": V, "engine": ENGINE["name"], "model": CFG["model"], "ready": ENGINE["ready"], "err": ENGINE["err"], "queue": JOBS.qsize(), "llm": CFG.get("llm") if LLM["m"] is not None else "", "loaded": WH["loaded"],
                                    "night": {k: NIGHT[k] for k in ("busy", "pending", "done", "err", "model", "last")}, "ft": {"run": bool(FT_PID()), "active": AM["info"].get("path", ""), "since": AM["info"].get("since", ""), "wer": AM["info"].get("wer")},
-                                   "today": {"min": round(STATS["sec"] / 60, 1), "n": STATS["n"]}, "disk": {k: disk_check()[k] for k in ("free", "level")}})
+                                   "today": {"min": round(STATS["sec"] / 60, 1), "n": STATS["n"]}, "disk": {k: disk_check()[k] for k in ("free", "level")},
+                                   "box": (box_day() or {"ev": BOX["ev"], "min": round(BOX["sec"] / 60, 1), "tapes": BOX["tapes"], "pending": BOX["pending"], "done": BOX["done"], "busy": BOX["busy"], "err": BOX["err"]})})
         if u.path == "/kern": return self.send(200, open(os.path.join(BASE, "review.html"), encoding="utf-8").read(), "text/html; charset=utf-8")
         if u.path == "/days": return self.send(200, sorted([d for d in os.listdir(DATA) if re.match(r"\d{4}-\d\d-\d\d$", d)], reverse=True)[:60])
         if u.path == "/items": return self.send(200, day_items((q.get("d") or [today()])[0][:10]))
@@ -536,7 +625,33 @@ class H(http.server.BaseHTTPRequestHandler):
         if not self.ok_origin(): return self.send(403, {"ok": False, "err": "origin"})
         u = urllib.parse.urlparse(self.path)
         try:
-            if u.path in ("/hear", "/warm", "/hint", "/rdlog"): touch()
+            if u.path in ("/hear", "/warm", "/hint", "/rdlog", "/journal"): touch()
+            if u.path == "/tape":                                    # v8: речь преподавателя / «Итог урока» — сохранить, расшифровать ночью
+                pcm = self.body(16000 * 2 * 200)
+                ctx = {}
+                try: ctx = json.loads(base64.b64decode(self.headers.get("X-Kern", "")).decode("utf-8") or "{}")
+                except Exception: pass
+                kind = "debrief" if ctx.get("kind") == "debrief" else "speech"
+                if kind == "speech": touch()
+                if len(pcm) < 16000 * 2 * 0.3 or len(pcm) > 16000 * 2 * 190: return self.send(400, {"ok": False, "err": "len"})
+                tid = now().strftime("%Y-%m-%d_%H%M%S") + "_t" + uuid.uuid4().hex[:6]; stu = str(ctx.get("stu") or "")[:40]
+                if not tape_save(tid, pcm): return self.send(507, {"ok": False, "err": "disk"})
+                rec = {"id": tid, "t": now().isoformat(timespec="seconds"), "at": int(time.time() * 1000), "stu": stu, "kind": kind, "dur": round(len(pcm) / 32000, 2),
+                       "ctx": {k: ctx[k] for k in ("room", "sess", "page", "ex", "les", "kind", "t0", "t1", "pages", "min", "item", "mode") if k in ctx}}
+                dd = os.path.join(DATA, today()); os.makedirs(dd, exist_ok=True)
+                with LOCK, open(os.path.join(dd, slug(stu) + ".tch"), "a", encoding="utf-8") as f: f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                box_day(); BOX["sec"] += rec["dur"]; BOX["tapes"] += 1
+                return self.send(200, {"ok": True, "id": tid})
+            if u.path == "/journal":                                 # v8: журнал урока (box.js) — события пачкой
+                if disk_check()["level"] == "stop": return self.send(507, {"ok": False, "err": "disk"})
+                d = json.loads(self.body(2_000_000) or b"{}"); stu = str(d.get("stu") or "")[:40]; L = d.get("ev") or []
+                if not isinstance(L, list): return self.send(400, {"ok": False})
+                dd = os.path.join(DATA, today()); os.makedirs(dd, exist_ok=True); base = {"stu": stu, "room": str(d.get("room") or "")[:40], "sess": str(d.get("sess") or "")[:60]}
+                with LOCK, open(os.path.join(dd, slug(stu) + ".jrnl"), "a", encoding="utf-8") as f:
+                    for e in L[:600]:
+                        if isinstance(e, dict): f.write(json.dumps(dict(base, **{k: v for k, v in e.items() if isinstance(k, str) and len(k) < 20}), ensure_ascii=False)[:3000] + "\n")
+                box_day(); BOX["ev"] += min(len(L), 600)
+                return self.send(200, {"ok": True, "n": min(len(L), 600)})
             if u.path == "/hear":
                 if not ENGINE["ready"]: return self.send(503, {"ok": False, "err": ENGINE["err"] or "loading"})
                 pcm = self.body()
@@ -587,6 +702,7 @@ if __name__ == "__main__":
     threading.Thread(target=whisper_janitor, daemon=True).start()
     threading.Thread(target=night_loop, daemon=True).start()
     threading.Thread(target=ft_loop, daemon=True).start()
+    threading.Thread(target=tape_loop, daemon=True).start()
     def self_reload():            # v4: обновили hear.py (Claude кладёт новый файл в папку) — выходим, launchd запускает новую версию сам
         me = os.path.abspath(__file__); t0 = os.path.getmtime(me)
         while True:
