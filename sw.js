@@ -4,6 +4,7 @@
    - страницы (переходы): сначала сеть — всегда свежая версия; без сети — сохранённая копия;
    - скрипты, стили, шрифты, картинки, данные JSON: сразу из кэша, а в фоне — свежая копия для следующего раза
      (stale-while-revalidate). Файлы с ?v= меняют адрес при обновлении, поэтому старое не залипает;
+   - site.js (16.12) — сначала сеть с проверкой свежести: его адрес site.js?v=101 на страницах не меняется, а он сам грузит play.js?v=…;
    - запрос с cache: "no-cache" (список уроков и т. п.) — сначала сеть;
    - не трогаем: видеоурок (meet.*, mn.*, PeerJS), озвучку (запросы audio/Range), чужие сайты (Apps Script, счётчик, модели), POST.
    📲 Приложение (07.12, §64): при установке service worker сразу кладёт в отдельный кэш SHELL запасную страницу offline.html,
@@ -77,6 +78,10 @@ self.addEventListener("fetch", e => {
   if (SKIP.test(u.pathname) || req.headers.has("range") || req.destination === "audio" || req.destination === "video") return;
   if (req.mode === "navigate" || req.destination === "document" || req.destination === "iframe") return e.respondWith(netFirst(req));
   if (req.cache === "no-cache" || req.cache === "no-store" || req.cache === "reload") return e.respondWith(netFirst(req));
+  /* 16.12 (вечер): site.js — сначала сеть (с проверкой свежести, без 10 минут кэша браузера). На всех страницах он подключён как site.js?v=101
+     и номер не поднимается, а уже сам site.js грузит play.js?v=… — из кэша первый заход после правки запускал СТАРЫЙ play.js
+     (преподаватель: «нашёл автоматический переход, хотя их сегодня отменили» — это был play.js до AUTO = false). Без сети — копия из кэша. */
+  if (/\/site\.js$/.test(u.pathname)) return e.respondWith(netFirst(new Request(req, { cache: "no-cache" })));
   e.respondWith(swr(e));
 });
 
