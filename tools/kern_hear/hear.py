@@ -22,7 +22,7 @@ v7 (15.12, «слух учится сам, без ручных поправок�
   • ночной переслух (night_loop): когда Mac свободен ≥ 20 мин, фразы дня распознаются заново — моделью покрупнее (night_model), с подсказкой,
     с перебором температур; соседние обрывки одной фразы склеиваются; фраза на русском / украинском распознаётся как есть.
     Результат — data/<день>/<ученик>.night; kernlib.decide выбирает верный текст (урок / ночь / 📖 браузер) → train.py, digest.py, finetune.py;
-  • дообучение (ft_loop): ночью (22–07), когда Mac свободен ≥ 60 мин и накопилось достаточно фраз, — tools/finetune.py (LoRA, MLX);
+  • дообучение (ft_loop): ночью (22–07; с v13 — 22–9), когда Mac свободен ≥ 60 мин и накопилось достаточно фраз, — tools/finetune.py (LoRA, MLX);
     новая модель принимается, только если на отложенных фразах ошибается реже (model/asr_active.json), урок начался — обучение останавливается;
   • клипы с надёжной меткой хранятся 180 дней (keep_train_days) — на них учится модель.
 
@@ -33,10 +33,14 @@ v8 (16.12, «чёрный ящик» урока — план «Sprich-Kern на 
                                              и «Итог урока» после звонка (kind debrief); звук — tape_keep_days (60) дней;
   ночная расшифровка (tape_loop)           → data/<день>/<ученик>.tchx {id, text, lang, words} — когда Mac свободен (как ночной переслух),
                                              язык определяется сам (преподаватель говорит по-русски, по-украински и по-немецки вперемешку).
+
+v13 (17.12, просьба преподавателя «днём Mac не грузить»): вся тяжёлая работа — только ночью, с night_from до night_to (22–9, kern.json):
+  ночной переслух и расшифровка речи преподавателя больше не начинаются в паузах между уроками днём; дообучение и произношение — 22–9 (было 22–07);
+  в night_to всё, что ещё идёт, останавливается (доделывается следующей ночью). Днём — только то, что нужно на уроке (🧠 и подсказки).
 """
 import base64, datetime, http.server, io, json, os, queue, re, shutil, socketserver, subprocess, sys, threading, time, traceback, urllib.parse, urllib.request, uuid, wave
 
-V = 12
+V = 13
 BASE = os.path.dirname(os.path.abspath(__file__))
 for _p in (os.path.join(BASE, "tools"), BASE):
     if os.path.isfile(os.path.join(_p, "kernlib.py")) and _p not in sys.path: sys.path.insert(0, _p)
@@ -45,7 +49,8 @@ except Exception: KL = None
 DATA, CLIPS, REP, MODEL, AUDIO = (os.path.join(BASE, d) for d in ("data", "clips", "reports", "model", "audio"))
 for d in (DATA, CLIPS, REP, MODEL, AUDIO): os.makedirs(d, exist_ok=True)
 CFG = {"port": 9010, "model": "mlx-community/whisper-large-v3-turbo", "llm": "mlx-community/Qwen2.5-1.5B-Instruct-4bit", "llm_idle_min": 20, "origins": ["https://sprichdeutsch2027.github.io"], "keep_days": 60, "queue_max": 8,
-       "night_model": "mlx-community/whisper-large-v3-mlx", "night_idle_min": 20, "ft_idle_min": 60, "ft": True, "keep_train_days": 180, "prompt": True}
+       "night_model": "mlx-community/whisper-large-v3-mlx", "night_idle_min": 20, "ft_idle_min": 60, "ft": True, "keep_train_days": 180, "prompt": True,
+       "night_from": 22, "night_to": 9}
 try: CFG.update(json.load(open(os.path.join(BASE, "kern.json"))))
 except Exception: pass
 SIG = {}
@@ -59,6 +64,10 @@ def log(*a):
 
 ACT = {"at": time.time()}                     # последняя активность урока (/hear, /warm, /hint, /rdlog) — ночные дела ждут тишины
 def busy_now(sec=120): return time.time() - ACT["at"] < sec
+def night_hours():
+    """v13: тяжёлая работа (переслух, расшифровка, дообучение, произношение) — только в эти часы (22–9)."""
+    h = now().hour; a, b = int(CFG.get("night_from", 22)), int(CFG.get("night_to", 9))
+    return (h >= a or h < b) if a > b else (a <= h < b)
 def touch():
     ACT["at"] = time.time()
     if FT_PID(): ft_stop("урок")
@@ -326,7 +335,7 @@ def tape_one(day, stu_f, r, path):
 def tape_loop():
     while True:
         time.sleep(90)
-        if BOX["busy"] or NIGHT["busy"] or not ENGINE["ready"] or FT_PID() or busy_now(60 * float(CFG.get("night_idle_min", 20))): continue
+        if not night_hours() or BOX["busy"] or NIGHT["busy"] or not ENGINE["ready"] or FT_PID() or busy_now(60 * float(CFG.get("night_idle_min", 20))): continue
         try:
             todo = tape_todo(); BOX["pending"] = len(todo)
             if not todo: continue
@@ -334,6 +343,7 @@ def tape_loop():
             log(f"расшифровка речи преподавателя: {len(todo)} кусков")
             for day, stu_f, r in todo:
                 if busy_now(90): log("расшифровка речи преподавателя: урок — пауза"); break
+                if not night_hours(): log("расшифровка речи преподавателя: утро — продолжу ночью"); break
                 try: tape_one(day, stu_f, r, path); n += 1
                 except Exception as e:
                     BOX["err"] = str(e)[:200]; traceback.print_exc()
@@ -532,7 +542,7 @@ def jl_night(day, stu_f, o):
 def night_loop():
     while True:
         time.sleep(60)
-        if NIGHT["busy"] or not KL or not ENGINE["ready"] or ENGINE["name"] != "mlx" or FT_PID() or busy_now(60 * float(CFG.get("night_idle_min", 20))): continue
+        if not night_hours() or NIGHT["busy"] or not KL or not ENGINE["ready"] or ENGINE["name"] != "mlx" or FT_PID() or busy_now(60 * float(CFG.get("night_idle_min", 20))): continue
         try:
             todo = night_todo(); NIGHT["pending"] = sum(len(g) for _, _, g in todo)
             if not todo: continue
@@ -542,6 +552,7 @@ def night_loop():
             log(f"ночной переслух: {NIGHT['pending']} фраз, модель {NIGHT['model']}"); n = 0; t0 = time.time()
             for day, stu_f, G in todo:
                 if busy_now(90): log("ночной переслух: урок — пауза"); break
+                if not night_hours(): log("ночной переслух: утро — продолжу ночью"); break
                 try: night_one(day, stu_f, G, path); n += len(G)
                 except Exception as e: NIGHT["err"] = str(e)[:200]; traceback.print_exc(); jl_night(day, stu_f, {"id": G[0]["id"], "ids": [x["id"] for x in G], "skip": "err"})
                 NIGHT["pending"] -= len(G)
@@ -573,9 +584,9 @@ def ft_loop():
     while True:
         time.sleep(300)
         try:
+            if FT_PID() and not night_hours(): ft_stop("утро"); continue
             if not script or not CFG.get("ft") or ENGINE["name"] != "mlx" or FT_PID() or NIGHT["busy"] or NIGHT["pending"]: continue
-            h = now().hour
-            if not (h >= 22 or h < 7) or busy_now(60 * float(CFG.get("ft_idle_min", 60))) or time.time() - FT["at"] < 6 * 3600: continue
+            if not night_hours() or busy_now(60 * float(CFG.get("ft_idle_min", 60))) or time.time() - FT["at"] < 6 * 3600: continue
             FT["at"] = time.time()
             with MLX: unload_whisper()
             if LLM["m"] is not None:
@@ -585,7 +596,7 @@ def ft_loop():
         except Exception: traceback.print_exc()
 
 # ---------------- v10 (16.12): произношение по звукам (tools/pron.py, отдельный процесс; этап 6 плана, шаг 1) ----------------
-# Ночью (22–07), когда Mac свободен (как ночной переслух) и не идут переслух / расшифровка / дообучение: pron.py оценивает слова учеников по звукам.
+# Ночью (22–9, night_hours), когда Mac свободен (как ночной переслух) и не идут переслух / расшифровка / дообучение: pron.py оценивает слова учеников по звукам.
 # Нужны torch и transformers — ставятся сами один раз (bin/uv в venv), модель звуков качается сама (≈1,2 ГБ). Урок начался — процесс останавливается.
 PR = {"p": None, "at": 0.0, "inst": 0.0, "ok": None, "err": ""}
 def pron_deps():
@@ -609,10 +620,10 @@ def pron_loop():
             p = PR["p"]
             if p is not None and p.poll() is None:
                 if busy_now(90): p.terminate(); log("произношение: урок — остановлено")
+                elif not night_hours(): p.terminate(); log("произношение: утро — остановлено, продолжу ночью")
                 continue
             if not script or not CFG.get("pron", True) or FT_PID() or NIGHT["busy"] or BOX["busy"] or NIGHT["pending"] or BOX["pending"]: continue
-            h = now().hour
-            if not (h >= 22 or h < 7) or busy_now(60 * float(CFG.get("night_idle_min", 20))) or time.time() - PR["at"] < 3 * 3600: continue
+            if not night_hours() or busy_now(60 * float(CFG.get("night_idle_min", 20))) or time.time() - PR["at"] < 3 * 3600: continue
             if disk_check()["level"] != "ok" or not pron_deps(): continue
             PR["at"] = time.time()
             if ENGINE["name"] == "mlx":
