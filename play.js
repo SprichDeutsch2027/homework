@@ -1576,6 +1576,13 @@
       if (words.length) { const M = await meta(), L = lang(), w2 = M && Array.isArray(M.words2) ? M.words2 : [];
         words.forEach(W => { const k = clean(W.w).toLowerCase(), o = w2.find(x => clean(x.w).toLowerCase() === k); if (o) W.tr = o[L] || o[M.lang || "ru"] || "" }) }
     }
+    if (!words.length) {      /* 16.12 (урок «Am Flughafen · 13»): «Словарь коллажа» не попал в meta.words, а в подписи коллажа нет списка слов — коллаж оставался
+                                 целой картинкой. Берём слова из списка «На сайт» (meta.words2: сначала 15 слов коллажа по порядку, потом второй ярус) без слов второго яруса */
+      const M = await meta(), L = lang(), w2 = M && Array.isArray(M.words2) ? M.words2 : [];
+      const sec = new Set((M && Array.isArray(M.words) ? M.words : []).filter(x => x.k === "s").map(x => clean(x.w).toLowerCase()));
+      const L2 = w2.filter(x => x && x.w && !sec.has(clean(x.w).toLowerCase())).slice(0, 15);
+      if (L2.length >= 4) words = L2.map(x => ({ w: x.w, tr: x[L] || x[(M && M.lang) || "ru"] || "", ex: "" }));
+    }
     if (!words.length || ex.querySelector(".sd-gm-flip") || !im.naturalWidth) return;
     const cols = 5, rows = Math.ceil(words.length / cols), n = Math.min(words.length, cols * rows);
     const dg = detectGrid(im, cols, rows) || {}, t0 = dg.top || 0;      // 15.12: ровная нарезка — ниже заголовка над сеткой

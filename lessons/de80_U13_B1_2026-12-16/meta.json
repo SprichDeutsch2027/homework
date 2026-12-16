@@ -10,6 +10,86 @@
  "part1": true,
  "words": [
   {
+   "w": "die Bordkarte",
+   "tr": "посадочный талон",
+   "k": "c"
+  },
+  {
+   "w": "wiegen",
+   "tr": "весить; взвешивать",
+   "k": "c"
+  },
+  {
+   "w": "aufgeben",
+   "tr": "сдать в багаж",
+   "k": "c"
+  },
+  {
+   "w": "die Sicherheitskontrolle",
+   "tr": "контроль безопасности",
+   "k": "c"
+  },
+  {
+   "w": "die Flüssigkeit",
+   "tr": "жидкость",
+   "k": "c"
+  },
+  {
+   "w": "die Passkontrolle",
+   "tr": "паспортный контроль",
+   "k": "c"
+  },
+  {
+   "w": "das Terminal",
+   "tr": "терминал",
+   "k": "c"
+  },
+  {
+   "w": "boarden",
+   "tr": "садиться в самолёт",
+   "k": "c"
+  },
+  {
+   "w": "die Sitzreihe",
+   "tr": "ряд кресел",
+   "k": "c"
+  },
+  {
+   "w": "der Fensterplatz",
+   "tr": "место у окна",
+   "k": "c"
+  },
+  {
+   "w": "der Gangplatz",
+   "tr": "место у прохода",
+   "k": "c"
+  },
+  {
+   "w": "landen",
+   "tr": "приземляться",
+   "k": "c"
+  },
+  {
+   "w": "ausrufen",
+   "tr": "объявлять (по громкой связи)",
+   "k": "c"
+  },
+  {
+   "w": "der Zwischenstopp",
+   "tr": "промежуточная посадка",
+   "k": "c"
+  },
+  {
+   "w": "das Gepäckband",
+   "tr": "багажная лента",
+   "k": "c"
+  },
+  {
+   "w": "das Übergepäck",
+   "tr": "перевес багажа",
+   "k": "s"
+  },
+  {
    "w": "durchleuchten",
    "f": "hat durchgeleuchtet",
    "tr": "просвечивать",
