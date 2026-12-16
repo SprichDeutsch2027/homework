@@ -1,0 +1,25 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de12_U10_part2_0",
+   "s": "Ich habe vier.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de12_U10_part2_1",
+   "s": "Sie kosten zwanzig Euro.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de12_U10_part2_2",
+   "s": "Ja, sie sind sehr bequem.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de12_U10_part2_3",
+   "s": "Nein, wir brauchen keine.",
+   "src": "part2.html"
+  }
+ ]
+}
