@@ -361,7 +361,7 @@
       lpart: ["Работай на странице урока — все разделы сайта на панели с разделами, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=52"].forEach((h, i) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; hold("css" + i);
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=53"].forEach((h, i) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; hold("css" + i);
     l.onload = () => { fitBar(); crBar(); rel("css" + i) }; l.onerror = () => rel("css" + i); document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -824,14 +824,24 @@
   const bkRow = o => { const tr = o.tr ? o.tr[lang()] || "" : "", lem = o.lem && o.lem.toLowerCase() !== o.w.toLowerCase() ? o.lem : "";
     return { w: lem ? `${o.w} (${lem})` : o.w, tr, ex: o.ex, tl: o.tl } };
 
-  /* ---- 🖍 пометки красным мелком (sd_marks): рисуем поверх страницы, сам текст не трогаем ---- */
+  /* ---- 🖍 пометки мелком: рисуем поверх страницы, сам текст не трогаем ----
+     17.12 (просьба преподавателя): мелок мягче; каждое слово на странице — своим цветом; пометки только на своей странице —
+     при переходе на другую страницу (другой адрес, раздел тренажёра) стираются сами. Пометки страницы — sessionStorage sd_pm {pg, l:[{k, tl, c}]};
+     общий список sd_marks (для напоминалок по бокам) остаётся как был. */
   const mkGet = () => jget("sd_marks"), mkSet = a => { jset("sd_marks", a.slice(-MMAX)); mkDirty() };
+  const MKC = ["#F2777A", "#F2B84B", "#5CC796", "#64A8EE", "#AE8CF0", "#EE86BE", "#7FC8C8"];     // мягкие мелки: коралл, янтарь, мята, небо, сирень, роза, бирюза
+  const pmGet = () => { try { const o = JSON.parse(sessionStorage.getItem("sd_pm") || "null"); return o && o.pg === curPage && Array.isArray(o.l) ? o.l : [] } catch (e) { return [] } };
+  const pmSet = l => { try { sessionStorage.setItem("sd_pm", JSON.stringify({ pg: curPage, l })) } catch (e) { } mkDirty() };
+  function pmAdd(k, tl) { const l = pmGet(); if (l.some(m => m.k === k && m.tl === tl)) return;
+    const used = new Set(l.map(m => m.c)); let c = 0; while (used.has(c) && c < MKC.length) c++; if (c >= MKC.length) c = l.length % MKC.length;
+    l.push({ k, tl, c }); pmSet(l) }
+  const pmDel = (k, tl) => pmSet(pmGet().filter(m => !(m.k === k && m.tl === tl)));
   const mkLayer = document.createElement("div"); mkLayer.className = "smk-layer"; mkLayer.setAttribute("aria-hidden", "true");
   const SKIPT = "script,style,noscript,textarea,input,select,option,svg,canvas,.sitebar,.sguide,.sbk,.sbk-fly,.snp,.smk-layer,.srm,.stt,.sask,.sacc,#sd-print,.smn-layer,.smn-plus,.smn-toast,.smn-knocks";
   let mkT = null, mkSig = "";
   const mkDirty = () => { clearTimeout(mkT); mkT = setTimeout(mkDraw, 120) };
   function mkDraw() {
-    const marks = mkGet(), set = new Map(); marks.forEach(m => set.set(m.k, m));
+    const marks = pmGet(), set = new Map(); marks.forEach(m => { if (!set.has(m.k)) set.set(m.k, m) });
     const old = mkLayer.children.length; let html = "", n = 0;
     if (set.size && document.body) {
       const re = new RegExp(`(^|[^A-Za-zÄÖÜäöüßÀ-ÖØ-öø-ÿ'’-])(${[...set.keys()].sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![A-Za-zÄÖÜäöüßÀ-ÖØ-öø-ÿ])`, "gi");
@@ -843,7 +853,8 @@
           const a = m.index + m[1].length, rg = document.createRange(); rg.setStart(t, a); rg.setEnd(t, a + m[2].length);
           for (const r of rg.getClientRects()) { if (r.width < 2 || r.height < 2) continue;
             const rot = ((a * 7 + n * 13) % 5 - 2) * .6;
-            html += `<i style="left:${(r.left + sx - 3).toFixed(1)}px;top:${(r.top + sy + r.height * .08).toFixed(1)}px;width:${(r.width + 6).toFixed(1)}px;height:${(r.height * .9).toFixed(1)}px;transform:rotate(${rot}deg)"></i>`; n++ }
+            const mk = set.get(m[2].toLowerCase()), col = MKC[(mk ? mk.c : 0) % MKC.length];
+            html += `<i style="background:${col};left:${(r.left + sx - 3).toFixed(1)}px;top:${(r.top + sy + r.height * .08).toFixed(1)}px;width:${(r.width + 6).toFixed(1)}px;height:${(r.height * .9).toFixed(1)}px;transform:rotate(${rot}deg)"></i>`; n++ }
         }
       }
     }
@@ -853,9 +864,9 @@
     const k = it.w.toLowerCase(), L = mkGet(), o = L.find(m => m.k === k && m.tl === it.tl);
     if (o) { o.n = (o.n || 1) + 1; o.at = Date.now(); if (r) Object.assign(o, { lem: r.lem || o.lem, tr: r.tr || o.tr }) }
     else L.push({ k, w: it.w, tl: it.tl, lem: r ? r.lem || "" : "", tr: r ? r.tr : { ru: "", uk: "" }, n: 1, at: Date.now(), seen: 0 });
-    mkSet(L); rmDraw();
+    mkSet(L); pmAdd(k, it.tl); rmDraw();
   }
-  function mkDel(k, tl) { mkSet(mkGet().filter(m => !(m.k === k && m.tl === tl))); rmDraw() }
+  function mkDel(k, tl) { pmDel(k, tl); mkSet(mkGet().filter(m => !(m.k === k && m.tl === tl))); rmDraw() }
 
   /* ---- перевод рядом со словом ---- */
   const tip = document.createElement("div"); tip.className = "stt"; tip.hidden = true; tip.setAttribute("role", "status");
