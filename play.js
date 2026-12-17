@@ -1688,7 +1688,12 @@
     let dk = box.querySelector(".sd-gm-deck");
     if (!dk) { dk = document.createElement("div"); dk.className = "sd-gm-deck"; box.insertBefore(dk, it.nextSibling) }
     const answered = p => p.querySelector(".ia-pick").classList.contains("ia-done");
-    const first = () => items.findIndex(p => !answered(p));
+    /* 17.12 (просьба преподавателя): зелёная подсветка верного варианта. Верность — по ключу check.json: site.js (pkPaint) ставит пункту sd-pk-ok / sd-pk-bad.
+       Верно — карточка и кнопка зелёные, через 0,7 с карточка улетает; неверно — карточка красная и вздрагивает, нажатая кнопка красная, верная — зелёная,
+       карточка остаётся, пока не нажат верный вариант. Ключа нет — как раньше: карточка сразу улетает. Неверно отвеченные пункты колода показывает снова. */
+    const verdict = p => p.classList.contains("sd-pk-ok") ? "ok" : p.classList.contains("sd-pk-bad") ? "bad" : "";
+    const solved = p => p.classList.contains("sd-pk") ? p.classList.contains("sd-pk-ok") : answered(p);
+    const first = () => items.findIndex(p => !solved(p));
     S.dk = S.dk || {};
     if (S.dk[g.i] !== undefined && S.dk[g.i] !== dk._s) { dk._i = S.dk[g.i]; dk._s = S.dk[g.i] }
     if (dk._i === undefined || dk._i < -1 || dk._i >= items.length) dk._i = first();
@@ -1703,17 +1708,34 @@
       dk.innerHTML = `<div class="sd-gm-dh"></div><div class="sd-gm-dstage"><div class="sd-gm-dcard${on >= 0 ? " ans" : ""}" tabindex="0">` +
         `<span class="sd-gm-dn">${i + 1} / ${items.length}</span><span class="sd-gm-dde" lang="de">${esc(de)}</span><span class="sd-gm-dq">${esc(qq)}</span>` +
         `<span class="sd-gm-dl">← ${esc(txt(opts[1]))}</span><span class="sd-gm-dr">${esc(txt(opts[0]))} →</span></div></div>` +
-        `<div class="sd-gm-dbt"><button type="button" class="sd-gm-db l${on === 1 ? " on" : ""}">← ${esc(txt(opts[1]))}</button><span class="sd-gm-ddots">${items.map((q, j) => `<i class="${answered(q) ? "a" : ""}${j === i ? " c" : ""}"></i>`).join("")}</span><button type="button" class="sd-gm-db r${on === 0 ? " on" : ""}">${esc(txt(opts[0]))} →</button></div>`;
+        `<div class="sd-gm-dbt"><button type="button" class="sd-gm-db l${on === 1 ? " on" : ""}">← ${esc(txt(opts[1]))}</button><span class="sd-gm-ddots">${items.map((q, j) => `<i class="${answered(q) ? "a" + (verdict(q) ? " " + verdict(q) : "") : ""}${j === i ? " c" : ""}"></i>`).join("")}</span><button type="button" class="sd-gm-db r${on === 0 ? " on" : ""}">${esc(txt(opts[0]))} →</button></div>`;
       dk.querySelector(".sd-gm-dh").textContent = T.swipe;           // span/p внутри .ex: служебная строка, без номера — пометкам не мешает
       const card = dk.querySelector(".sd-gm-dcard");
-      const answer = j => { if (!opts[j].classList.contains("on")) opts[j].click(); fly(j === 0 ? 1 : -1) };
+      const bL = dk.querySelector(".sd-gm-db.l"), bR = dk.querySelector(".sd-gm-db.r"), btnOf = j => j === 0 ? bR : bL;
+      function paint() {                       // цвет карточки, кнопок и точки текущего пункта — из пометки site.js
+        const v = verdict(p), on_ = opts.findIndex(o => o.classList.contains("on"));
+        card.classList.toggle("ok", v === "ok"); card.classList.toggle("bad", v === "bad");
+        [bR, bL].forEach((b, j) => { b.classList.toggle("ok", (v === "ok" && on_ === j) || (v === "bad" && on_ >= 0 && on_ !== j)); b.classList.toggle("bad", v === "bad" && on_ === j) });
+        const dt = dk.querySelectorAll(".sd-gm-ddots i")[i]; if (dt) { dt.classList.toggle("a", on_ >= 0); dt.classList.toggle("ok", v === "ok"); dt.classList.toggle("bad", v === "bad") }
+        return v;
+      }
+      let busy = false;
+      function judge(j) {                      // после выбора: pkPaint (site.js) красит пункт в setTimeout 0 — ждём его
+        busy = true;
+        setTimeout(() => { busy = false; if (!card.isConnected) return; const v = paint();
+          if (v === "bad") { card.style.transition = RM ? "none" : "transform .25s"; card.style.transform = ""; card.classList.remove("fx-shake"); void card.offsetWidth; if (!RM) card.classList.add("fx-shake"); upd(); return }
+          if (v === "ok") { card.style.transition = RM ? "none" : "transform .25s"; card.style.transform = ""; setTimeout(() => { if (card.isConnected) fly(j === 0 ? 1 : -1) }, RM ? 300 : 700); return }
+          fly(j === 0 ? 1 : -1) }, 60);
+      }
+      const answer = j => { if (busy) return; if (!opts[j].classList.contains("on")) opts[j].click(); judge(j) };
       function fly(dir) {
         card.style.transition = RM ? "none" : "transform .32s ease-in, opacity .32s"; card.style.transform = `translateX(${dir * 140}%) rotate(${dir * 18}deg)`; card.style.opacity = "0";
-        setTimeout(() => { const nx = items.findIndex((q, j) => j > i && !answered(q)); dk._i = nx >= 0 ? nx : first(); if (dk._i < 0) dk._i = -1; show(); upd() }, RM ? 0 : 300);
+        setTimeout(() => { const nx = items.findIndex((q, j) => j > i && !solved(q)); dk._i = nx >= 0 ? nx : first(); if (dk._i < 0) dk._i = -1; show(); upd() }, RM ? 0 : 300);
       }
-      dk.querySelector(".sd-gm-db.l").onclick = () => answer(1); dk.querySelector(".sd-gm-db.r").onclick = () => answer(0);
+      paint();
+      bL.onclick = () => answer(1); bR.onclick = () => answer(0);
       dk.querySelector(".sd-gm-dbt").insertBefore(vb, dk.querySelector(".sd-gm-db.r"));
-      vb.onclick = () => { const d = vDescOf(p); if (!d) return; vRun(d, { out: dk.querySelector(".sd-gm-dh"), btn: vb }).then(r => { if (r && r.j >= 0) setTimeout(() => fly(r.j === 0 ? 1 : -1), 1400) }) };
+      vb.onclick = () => { const d = vDescOf(p); if (!d) return; vRun(d, { out: dk.querySelector(".sd-gm-dh"), btn: vb }).then(r => { if (r && r.j >= 0) setTimeout(() => { if (card.isConnected && !busy) judge(r.j) }, 900) }) };
       card.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { e.preventDefault(); e.stopPropagation(); answer(1) } else if (e.key === "ArrowRight") { e.preventDefault(); e.stopPropagation(); answer(0) } });
       card.addEventListener("pointerdown", e => {
         if (e.button) return; const sx = e.clientX; let dx = 0; card.setPointerCapture(e.pointerId); card.style.transition = "none";
@@ -3372,7 +3394,9 @@ html.gm .gm-deck-on .it{display:none}
 .sd-gm-dbt{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}
 .sd-gm-db{font:600 15px var(--sd-font,inherit);padding:10px 16px;border-radius:20px;border:2px solid #F2CF8E;background:#fff;cursor:pointer;color:#5B4A2E}
 .sd-gm-db.l:hover,.sd-gm-db.l.on{border-color:#D9712A;background:#FFE9DA}.sd-gm-db.r:hover,.sd-gm-db.r.on{border-color:#2F7FC8;background:#E3F0FF}
-.sd-gm-ddots{display:flex;gap:4px}.sd-gm-ddots i{width:8px;height:8px;border-radius:50%;background:#EDE3CF}.sd-gm-ddots i.a{background:#E39A2D}.sd-gm-ddots i.c{outline:2px solid #7357F6;outline-offset:1px}
+.sd-gm-ddots{display:flex;gap:4px}.sd-gm-ddots i{width:8px;height:8px;border-radius:50%;background:#EDE3CF}.sd-gm-ddots i.a{background:#E39A2D}.sd-gm-ddots i.a.ok{background:#3FA35B}.sd-gm-ddots i.a.bad{background:#D9577A}
+.sd-gm-dcard{transition:border-color .2s,background-color .2s}.sd-gm-dcard.ok{border-color:#3FA35B;background:#E9F7EC}.sd-gm-dcard.bad{border-color:#D9577A;background:#FFF1F3}.sd-gm-dcard.fx-shake{animation:fxShake .5s}
+.sd-gm-db.ok,.sd-gm-db.l.ok,.sd-gm-db.r.ok{border-color:#3FA35B;background:#E9F7EC;color:#22663A;box-shadow:0 0 0 3px rgba(63,163,91,.25)}.sd-gm-db.bad,.sd-gm-db.l.bad,.sd-gm-db.r.bad{border-color:#D9577A;background:#FFF1F3;color:#9A2342}.sd-gm-ddots i.c{outline:2px solid #7357F6;outline-offset:1px}
 .sd-gm-dagain{font:600 14px var(--sd-font,inherit);border:1.5px solid #F2CF8E;background:#fff;color:#7A5200;border-radius:16px;padding:7px 14px;cursor:pointer;margin-top:8px}
 @media (max-width:700px){html.gm .sd-gm-deck{margin-left:0}.sd-gm-dde{font-size:17px}}
 /* 2.5 кирпичики */
