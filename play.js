@@ -1218,6 +1218,16 @@
           AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
           g.vk = vidK() + 1; g.apK = null; rgBusy = false; return ringFit(true, false) }
         g.ck = ckFor(O[g.apPi]); ckApply(g, 0, O[g.apPi]); g.pi = null }
+      /* 17.12 (жалоба преподавателя, de87_U10 ч.1, 1.3): текст с крупными окнами видео делился по одному предложению на страницу (бюджет ≤ 200 знаков) при самом крупном шрифте.
+         Для текста кусок важнее размера окон: окна на ступень меньше, пока текст не встанет кусками (деление 0–1); не помогло и с самыми маленькими — вернуть прежние окна */
+      const WH = W + "x" + H;
+      if (!g.fx && O.length > 2 && g.apPi >= 2 && g.el.querySelector(".reading") && vidK() >= 0) {
+        const V = g.vkRd && g.vkRd.k === WH ? g.vkRd : (g.vkRd = { k: WH, from: vidK(), done: false });
+        if (!V.done && vidK() < vidC().length - 1) { AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
+          g.vk = vidK() + 1; rgBusy = false; return ringFit(true, false) }
+        if (!V.done && vidK() !== V.from) { V.done = true; AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
+          g.vk = V.from; rgBusy = false; return ringFit(true, false) }
+      }
       const pAll = g.fx ? 0 : Math.min(O.length - 1, g.apPi || 0);
       if (g.ckK && g.ckK.kind === "match" && g.apZ) { const zf = g.apZ; Zs.splice(0, Zs.length, ...Zs.filter(z => z <= zf)); if (!Zs.length) Zs.push(zf) }
       if (keepPlan && g.pi != null) pick = tryOne(g.pi, rgQ, rgZ) || null;

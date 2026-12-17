@@ -69,4 +69,4 @@ document.querySelectorAll('button.zt-b').forEach(function(b){b.addEventListener(
  var hd=pop.querySelector('.zt-h');if(hd){hd.style.cursor='move';hd.onpointerdown=function(e){var sx=e.clientX-pop.offsetLeft,sy=e.clientY-pop.offsetTop;hd.setPointerCapture(e.pointerId);
   hd.onpointermove=function(m){pop.style.left=(m.clientX-sx)+'px';pop.style.top=(m.clientY-sy)+'px'};hd.onpointerup=function(){hd.onpointermove=null}}}
  var a=rim(b)||b,r=a.getBoundingClientRect(),w=Math.min(W,innerWidth-24),x=r.right+12;pop.style.width=w+'px';if(x+w>innerWidth-10)x=r.left-w-12;
- pop.style.left=Math.max(10,x)+'px';pop.style.top=Math.max(10,Math.min(innerHeight-pop.offsetHeight-10,r.top-10))+'px'})})})();</script><script src="../../site.js?v=101" defer></script></body></html>
+ pop.style.left=Math.max(10,x)+'px';pop.style.top=Math.max(10,Math.min(innerHeight-pop.offsetHeight-10,r.top-10))+'px'})})})();</script><script src="../../site.js?v=102" defer></script></body></html>
