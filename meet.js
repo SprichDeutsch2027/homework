@@ -247,6 +247,19 @@
   }
   window.sdMeetPos = { get: () => posGet(), set: (p, sm) => posSet(p, sm) };   // для проверки
   const leadNow = () => { const p = framePath(); if (p && S.live) send({ t: "go", u: p, pos: posGet(), lead: 1 }) };
+  /* 17.12 (просьба преподавателя): начало видеоурока — ученик сразу видит страницу и место преподавателя, без «📍 Показать ученику».
+     Срабатывает на первое «pg» ученика по каждому соединению (ученик шлёт его, только убедившись, что на связи преподаватель) —
+     и в начале урока, и после переподключения. Главная сайта у преподавателя — показывать нечего, ученика не трогаем.
+     Та же страница — только место, тихо (lead); другая — открыть и сказать ученику «Преподаватель показал тебе место». */
+  const isHome = p => { const x = okPath(p); return !x || x.pathname === BASE || x.pathname === BASE + "index.html" };
+  function autoShow(d, su, n) {
+    if (S.role !== "t" || !d || d._shown || S.ended) return; const p = framePath(), fd = fdoc();
+    if (!p || p[0] !== "/" || !fd || fd.readyState === "loading") { if ((n || 0) < 10) setTimeout(() => autoShow(d, su, (n || 0) + 1), 800); return }   // своя страница ещё грузится
+    if (isHome(p)) return; d._shown = 1;
+    const same = (() => { const a = okPath(su || ""), b = okPath(p); return !!(a && b && a.pathname + a.search + a.hash === b.pathname + b.search + b.hash) })();
+    sendTo(d, same ? { t: "go", u: p, pos: posGet(), lead: 1 } : { t: "go", u: p, pos: posGet() });
+    mlog("ученику — моя страница" + (same ? " (уже там)" : "")); if (!same) toast(t("sent"));
+  }
   /* 15.12: у ученика старая версия урока (выложили новую во время звонка) — открыть ему ту же страницу заново (play.js pvSeen); метка sdr — чтобы его старый meet.js
      счёл страницу другой и перезагрузил рамку; новая страница метку сразу убирает */
   window.sdMeetReloadPeer = () => { if (S.role !== "t" || !S.live) return; const x = okPath(framePath()); if (!x) return;
@@ -1036,6 +1049,7 @@
     if (m.t === "chal") return signChal(String(m.n || "").slice(0, 64), 0, B);
     if (m.t === "st") { B.rMic = m.mic !== false; B.rCam = m.cam !== false; tag2Upd() }
     else if (m.t === "clk") clkRecv(m)
+    else if (m.t === "pg") autoShow(B.conn, String(m.u || ""))         // 17.12: второй ученик в начале урока — тоже на страницу преподавателя
     else if (m.t === "qreq") { sendTo(B.conn, { t: "q", q: qNow() }); if (S.pron) sendTo(B.conn, { t: "pron", on: true }) }
     else if (m.t === "hl" || m.t === "hlx" || m.t === "mn") {         // мелок и пометки — себе и первому ученику
       sendTo(S.conn, m);
@@ -1211,7 +1225,7 @@
     else if (m.t === "q") { if (QL[m.q] && m.q !== qNow()) { applyQ(m.q, false); toast(t("qSet").replace("{q}", QN(m.q))) } }
     else if (m.t === "qreq" && S.role === "t") { send({ t: "q", q: qNow() }); if (S.pron) send({ t: "pron", on: true }) }
     else if (m.t === "pron" && S.role === "s") { if (!!m.on !== !!S.pron) { pronApply(!!m.on); toast(t(m.on ? "pronOn" : "pronOff")) } }
-    else if (m.t === "pg" && S.role === "t") { S.sPage = { u: String(m.u || ""), ti: String(m.ti || "").slice(0, 120), pos: m.pos || null }; pgUpd() }
+    else if (m.t === "pg" && S.role === "t") { S.sPage = { u: String(m.u || ""), ti: String(m.ti || "").slice(0, 120), pos: m.pos || null }; pgUpd(); autoShow(S.conn, S.sPage.u) }
     else if (m.t === "rec" && S.role === "s") recS(!!m.on)                // 🎙 преподаватель записывает голос ученика
     else if (m.t === "clk") clkRecv(m)                               // ⏱ часы урока
     else if (m.t === "net" && S.role === "t") { const n = netClean(m.n); if (n) { NM.peer = n; NM.peerAt = Date.now() } }      // 🩺 замеры связи ученика
