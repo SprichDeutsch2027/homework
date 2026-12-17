@@ -2632,6 +2632,7 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
 - Почему: be22_U12_A2 1.5 п.8 — ученик перенёс из рамки «Would you like…?», ключ «Would you like»; `fNorm` убирает «.,!?;:()», но не «…» → «неверно» (site.js `lxN` «…» уже убирает). Данные этого урока исправлены раньше (da7b4abb); правка — чтобы не повторилось в новых уроках.
 - Проверка: node (fxState из play.js, до/после): «Would you like…?» bad → ok; «Would you», «Do you like», «…», «a lift» — bad; ключ «es gibt …»: «es gibt» — bad, как было. meet_bug_audit (be22 part1, 1.5) — 0; meet_sync_audit be22 part1 1440x900 и 1366x768 — 0; node --check.
 - Откатить: `git revert <этот коммит>` (или скажите «откати исправление <коммит>»).
+- ⚠ Ветка fix/bugs-2026-12-17 (6f41ab23) уже влита в main как 0b886dff (выложено 22:00 вместе с этой правкой, play.js?v=61) — повторно не вливать; удалить её не дал auto mode, удалить вручную.
 ## 🐞 исправлено автоматически 17.12.2026 (21:45) — be22_U12_A2 1.3 п.4 и 1.5 п.8: слово из рамки «Would you like…?» не засчитывалось
 - Что: lessons/be22_U12_A2_2026-12-17/check.json — в 1.3 п.4 и 1.5 п.8 добавлен alt «Would you like…?» (ключ «Would you like» не менялся).
 - Почему: ученик (cf3qxj78) перенёс слово из рамки как есть; play.js `fNorm` убирает «.,!?;:()», но не «…» → «would you like…» ≠ «would you like» → «неверно» (site.js `lxN` «…» убирает — там ok). Других уроков с таким словом в рамке нет (скан всех check.json).
