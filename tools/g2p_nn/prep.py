@@ -4,6 +4,10 @@
 #   <язык>_forms.tsv (те же 2000 скрытых форм). Строка: слово \t звуки через пробел (canon, ударение на гласной) [\t другие чтения через |].
 # Из обучения убраны скрытые слова, все их формы и близкие слова (то же правило exclude, что в ipa_test.py: word+4 буквы, word−3 буквы).
 # DE — de.wiktionary (основное чтение, ~0,8 млн слов и форм); EN — CMUdict (единый американский стандарт) + слова en.wiktionary с пометкой «амер.», которых нет в CMUdict.
+# PSEUDO=en2,en3 — псевдоразметка (дистилляция, как в arXiv 1904.03446): слова en.wiktionary без американской транскрипции (в основном формы)
+#   читают учителя — веса tools/g2p_nn/ckpt/<имя>_model.pt; берём только слова, где все учителя прочли одинаково; дописываем в <язык>_train.tsv
+#   (dev и скрытые — только настоящие транскрипции; скрытые слова и их соседей не берём). PSEUDO_N=150000 — сколько слов дать учителям.
+# EN_WIKT=0 — EN только CMUdict, без слов en.wiktionary (у них другой стиль записи: на эталоне из Викисловаря модель 52 % против 72 % на CMUdict, замер 07.12).
 import json, os, random, re, sys, collections
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, ".."))
 from ipa_g2p import canon
@@ -27,6 +31,36 @@ def test_sets(rng):
         F = [f for f in d["F"] if f in out and isinstance(out[f], str) and not out[f].startswith("~") and re.fullmatch(r"[A-Za-zÄÖÜäöüß'-]+", f)]
         F = rng.sample(F, 2000)
         R[tl] = (out, S, F, forms_of)
+    return R
+
+def pseudo(tl, rows, excluded, rng):
+    """слова без транскрипции → чтение учителей (ансамбль весов из ckpt/); только где все учителя согласны."""
+    import torch; sys.path.insert(0, HERE); from model import G2PModel, pad_batch
+    torch.set_num_threads(os.cpu_count() or 2)
+    T = []
+    for n in [n for n in os.environ["PSEUDO"].split(",") if n.startswith(tl)]:     # учителя своего языка (en2, en3 …)
+        S = torch.load(os.path.join(os.environ.get("PSEUDO_DIR") or os.path.join(HERE, "ckpt"), f"{n}_model.pt"), map_location="cpu", weights_only=False)
+        m = G2PModel(**S["cfg"]); m.load_state_dict(S["model"]); m.eval(); T.append((m, S["vin"], S["vout"]))
+    vin = T[0][1]; low = {w.lower() for w in rows}; cand = set()
+    src = os.path.join(WD, f"{tl}_wikt.jsonl")
+    for l in open(src):
+        o = json.loads(l); w = o["w"]
+        if tl == "en" and any(x.lower() in ("general-american", "us") for _, t in o["i"] for x in t): continue
+        if tl == "de" and o["i"]: continue                 # DE: только слова без транскрипции
+        if w.lower() in low or not WORD[tl].fullmatch(w) or (tl == "en" and w.isupper() and len(w) > 1): continue
+        if any(c not in vin.s2i for c in w.lower()) or excluded(w): continue
+        cand.add(w)
+    cand = sorted(cand); rng.seed(13); rng.shuffle(cand); cand = cand[:int(os.environ.get("PSEUDO_N", "150000"))]
+    cand.sort(key=len)                                   # пакеты из слов одной длины — быстрее
+    R, t0 = [], __import__("time").time()
+    for k in range(0, len(cand), 500):
+        ch = cand[k:k + 500]; outs = []
+        for m, vi, vo in T:
+            outs.append([tuple(vo.dec_ph(y)) for y in m.greedy(pad_batch([vi.enc_word(w) for w in ch]))])
+        for i, w in enumerate(ch):
+            if all(o[i] == outs[0][i] for o in outs) and outs[0][i]: R.append((w, list(outs[0][i]), None))
+        if k % 20000 == 0: print(f"  псевдоразметка {tl}: {k + len(ch)}/{len(cand)}, согласны {len(R)}, {(__import__('time').time() - t0) / 60:.1f} мин", flush=True)
+    print(f"  псевдоразметка {tl}: учителей {len(T)}, слов {len(cand)}, согласны {len(R)} ({100 * len(R) / max(1, len(cand)):.1f} %)", flush=True)
     return R
 
 def main():
@@ -55,7 +89,7 @@ def main():
             if excluded(w): st["скрыто"] += 1; continue
             if tl == "en" and w.isupper() and len(w) > 1: st["сокращение"] += 1; continue
             rows[w] = c
-        if tl == "en":      # слова en.wiktionary (амер.), которых нет в CMUdict — уже не в base; добавить
+        if tl == "en" and os.environ.get("EN_WIKT", "1") != "0":      # слова en.wiktionary (амер.), которых нет в CMUdict — уже не в base; добавить
             for l in open(os.path.join(WD, "en_wikt.jsonl")):
                 o = json.loads(l); w = o["w"]
                 if w in rows or w.lower() in rows or not o["i"] or not WORD[tl].fullmatch(w) or excluded(w): continue
@@ -65,11 +99,13 @@ def main():
                 if c and len(c) <= 40: rows[w] = c; st["wikt"] += 1
         keys = sorted(rows); rng.seed(11); rng.shuffle(keys)
         nd = max(2000, len(keys) // 100)
+        ps = pseudo(tl, rows, excluded, rng) if any(n.startswith(tl) for n in os.environ.get("PSEUDO", "").split(",") if n) else []
+        if ps: st["псевдо"] = len(ps)
         def wr(name, items):
             with open(os.path.join(OUT, f"{tl}_{name}.tsv"), "w") as f:
                 for w, c, alts in items: f.write(w + "\t" + " ".join(c) + ("\t" + "|".join(" ".join(a) for a in alts) if alts else "") + "\n")
         wr("dev", [(w, rows[w], None) for w in keys[:nd]])
-        wr("train", [(w, rows[w], None) for w in keys[nd:]])
+        wr("train", [(w, rows[w], None) for w in keys[nd:]] + ps)
         def gold(w):
             v = out[w]; V = v if isinstance(v, list) else [v]
             V = [canon(tl, x.lstrip("~")) for x in V]

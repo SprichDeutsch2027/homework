@@ -89,3 +89,22 @@ class G2PModel(nn.Module):
 
 def pad_batch(seqs, val=PAD):
     L = max(len(s) for s in seqs); return torch.tensor([s + [val] * (L - len(s)) for s in seqs], dtype=torch.long)
+
+class Ensemble:
+    """несколько моделей с одинаковыми словарями букв и звуков: на каждом шаге — среднее вероятностей (жадно).
+    Учитель для псевдоразметки (pseudo.py) и замер ансамбля (eval.py, CKPT=a.pt,b.pt)."""
+    def __init__(self, models): self.ms = models
+    def parameters(self): return (p for m in self.ms for p in m.parameters())
+    @torch.no_grad()
+    def greedy(self, src, maxlen=48, with_conf=False):
+        mems = [m.encode(src) for m in self.ms]; pad = src == PAD
+        ys = torch.full((src.size(0), 1), BOS, dtype=torch.long)
+        done = torch.zeros(src.size(0), dtype=torch.bool); conf = torch.zeros(src.size(0))
+        for _ in range(maxlen):
+            lp = torch.stack([torch.log_softmax(m.decode(mem, pad, ys)[:, -1], -1) for m, mem in zip(self.ms, mems)]).exp().mean(0).log()
+            v, nxt = lp.max(-1)
+            conf = torch.where(done, conf, torch.minimum(conf, v) if _ else v)
+            nxt = torch.where(done, torch.full_like(nxt, PAD), nxt)
+            ys = torch.cat([ys, nxt.unsqueeze(1)], 1); done |= nxt == EOS
+            if done.all(): break
+        return (ys[:, 1:].tolist(), conf.exp().tolist()) if with_conf else ys[:, 1:].tolist()

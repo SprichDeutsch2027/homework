@@ -138,6 +138,14 @@ def main():
                 if k in A: return k, A[k]
             return None, None
         recorded = recorded_keys(tl)
+        # KEEP_DICT=1 — словарные транскрипции как в уже выложенной базе (words/data/ipa): новые веса модели меняют только посчитанные (~),
+        # а обновление дампа Викисловаря (другое ударение, новые статьи) — отдельным шагом. Слово, у которого в выложенной базе или сейчас
+        # словарная транскрипция и они разные, берётся из выложенной базы.
+        prev, kept = {}, collections.Counter()
+        if os.environ.get("KEEP_DICT") == "1":
+            pd = os.path.join(W, "data", "ipa", tl)
+            for f in os.listdir(pd) if os.path.isdir(pd) else []:
+                if f.startswith("p") and f.endswith(".json"): prev.update(json.load(open(os.path.join(pd, f))))
         for w, e in lemmas + [(f, None) for f in forms]:
             if not w or w in out or len(w) > 40: continue
             if re.search(r"\d", w) and tl == "de": continue
@@ -189,6 +197,12 @@ def main():
                     if p: ipa, how = display(tl, p), "nn"
                 if not ipa: src["нет"] += 1; (srcL.update(["нет " + e[1]]) if e else None); continue
                 vals = ["~" + clean(ipa)]
+            if w in prev:
+                pv = prev[w] if isinstance(prev[w], list) else [prev[w]]
+                if pv != vals and (not pv[0].startswith("~") or not vals[0].startswith("~")):
+                    kept["словарная" if not pv[0].startswith("~") else "посчитанная"] += 1
+                    how = ("wikt" if how in ("nn", "rules", "comp", "lex", "spell") else how) if not pv[0].startswith("~") else "nn"
+                    vals = pv
             src[how] += 1
             if e is not None: srcL[how + " " + e[1]] += 1
             out[w] = vals[0] if len(vals) == 1 else vals
@@ -215,6 +229,7 @@ def main():
         json.dump({"base": base, "out": out}, open(os.path.join(WD, f"{tl}_lex.json"), "w"), ensure_ascii=False)
         sz = sum(os.path.getsize(os.path.join(od, f)) for f in os.listdir(od) if f.startswith("p"))
         print(tl, "слов:", len(out), "источники:", dict(src), "размер %.1f МБ" % (sz / 1e6))
+        if prev: print("  KEEP_DICT: оставлено как в выложенной базе:", dict(kept))
         for lv in ["A1", "A2", "B1", "B2", "C1", "C2"]:
             print("  ", lv, {k.split()[0]: v for k, v in srcL.items() if k.endswith(lv)})
         rc = collections.Counter(x for r in risk for x in r["r"]); rr = collections.Counter(x for r in risk if r["rec"] for x in r["r"])
