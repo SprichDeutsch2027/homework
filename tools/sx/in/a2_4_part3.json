@@ -1,0 +1,275 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "a2_4_part3_0",
+   "s": "Sie wollen am Samstag zusammen eine Führung durch die Altstadt machen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_1",
+   "s": "Die Führung dauert 90 Minuten.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_2",
+   "s": "Wann haben Sie beide Zeit?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_3",
+   "s": "Wir wollen am Samstag eine Führung machen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_4",
+   "s": "Wann hast du Zeit?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_5",
+   "s": "Das passt gut. · Super, das geht!",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_6",
+   "s": "Wohin? · Wie? · Wo übernachtet? · Was gesehen?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_7",
+   "s": "Ich erzähle von meiner letzten Reise.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_8",
+   "s": "Die Reise war super!",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_9",
+   "s": "Sechs Personen suchen im Internet Angebote für einen Kurzurlaub in Lindenfeld und Umgebung.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_10",
+   "s": "Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_11",
+   "s": "Welche Anzeige passt zu welcher Person?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_12",
+   "s": "Für eine Aufgabe gibt es keine passende Anzeige.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_13",
+   "s": "Markieren Sie dann X.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_14",
+   "s": "Die Anzeige aus dem Beispiel können Sie nicht mehr wählen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_15",
+   "s": "Jeden Freitag und Samstag um 20 Uhr.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_16",
+   "s": "Treffpunkt: vor dem Rathaus.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_17",
+   "s": "Erwachsene 12 €, Kinder bis 12 Jahre frei.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_18",
+   "s": "Sie haben kein Fahrrad?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_19",
+   "s": "Kein Problem: Bei uns kostet ein Rad 15 € pro Tag.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_20",
+   "s": "Ab 45 € pro Person und Nacht.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_21",
+   "s": "Haustiere sind bei uns willkommen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_22",
+   "s": "Öffnungszeiten: Dienstag bis Sonntag 10 bis 18 Uhr.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_23",
+   "s": "Eintritt 8 €, Schüler und Studenten bezahlen nur die Hälfte.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_24",
+   "s": "Auf der Insel: ein alter Schlosspark mit Blumen und ein kleines Café.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_25",
+   "s": "Hin und zurück 18 €.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_26",
+   "s": "Ruhig, ideal zum Wandern.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_27",
+   "s": "Wir vermieten nur von Samstag bis Samstag: 490 € pro Woche.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_28",
+   "s": "Familie Keller möchte am Wochenende mit dem Fahrrad zum See fahren.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_29",
+   "s": "Herr Romano kommt mit seinem Hund.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_30",
+   "s": "Er sucht für zwei Nächte ein Zimmer am Wasser.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_31",
+   "s": "Sara ist Studentin und hat nicht viel Geld.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_32",
+   "s": "Sie möchte alte Fotos von der Stadt sehen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_33",
+   "s": "Julia arbeitet bis 18 Uhr.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_34",
+   "s": "Am Freitag möchte sie danach mit einer Gruppe durch das alte Zentrum gehen und viel über die Stadt hören.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_35",
+   "s": "Karim hat am Montagvormittag frei.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_36",
+   "s": "Er möchte aufs Wasser und dann in einem Park einen Kaffee trinken.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_37",
+   "s": "Familie Schulz möchte von Donnerstag bis Sonntag in den Bergen wohnen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_38",
+   "s": "Sie hören fünf kurze Texte.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_39",
+   "s": "Sie hören jeden Text zweimal.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_40",
+   "s": "Wählen Sie die richtige Lösung a, b oder c.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_41",
+   "s": "Was soll Tim machen?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_42",
+   "s": "Von welchem Gleis fährt der Zug nach Salzburg?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_43",
+   "s": "Wo bekommt Herr Novak den Schlüssel?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_44",
+   "s": "Was empfiehlt Lena?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_45",
+   "s": "Wie wird das Wetter am Sonntag?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_46",
+   "s": "Sie waren eine Woche verreist und waren nicht im Deutschkurs.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_47",
+   "s": "Schreiben Sie Ihrer Kursleiterin, Frau Hoffmann, eine E-Mail (30–40 Wörter).",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_48",
+   "s": "Warum waren Sie nicht im Kurs?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_49",
+   "s": "Fragen Sie nach den Hausaufgaben.",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_50",
+   "s": "Wann kommen Sie wieder?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_51",
+   "s": "Schluss + Gruß: Vielen Dank!",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_52",
+   "s": "Punkt 2: Was sind die Hausaufgaben? · Können Sie mir bitte die Hausaufgaben schicken?",
+   "src": "part3.html"
+  },
+  {
+   "id": "a2_4_part3_53",
+   "s": "Punkt 3: Am Montag komme ich wieder. · Ab nächster Woche bin ich wieder da.",
+   "src": "part3.html"
+  }
+ ]
+}

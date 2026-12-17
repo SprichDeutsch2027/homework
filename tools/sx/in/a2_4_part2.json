@@ -1,0 +1,40 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "a2_4_part2_0",
+   "s": "Ich bin früh aufgestanden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_4_part2_1",
+   "s": "Wir hatten ein schönes Zimmer.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_4_part2_2",
+   "s": "Ans Meer, nach Kroatien.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_4_part2_3",
+   "s": "Um elf Uhr abends.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_4_part2_4",
+   "s": "Nein, wir sind mit dem Auto gefahren.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_4_part2_5",
+   "s": "Super, jeden Tag Sonne!",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_4_part2_6",
+   "s": "Ja, mit Balkon und Blick aufs Meer.",
+   "src": "part2.html"
+  }
+ ]
+}
