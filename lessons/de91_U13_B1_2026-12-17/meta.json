@@ -126,5 +126,186 @@
    "uk": "чергуватися",
    "ru": "чередоваться"
   }
+ ],
+ "words": [
+  {
+   "w": "die WG",
+   "f": "die WGs",
+   "tr": "спільна квартира (житло кількох людей)",
+   "ex": "Ich wohne in einer WG.",
+   "ext": "Я живу в спільній квартирі.",
+   "k": "c"
+  },
+  {
+   "w": "das WG-Casting",
+   "f": "die WG-Castings",
+   "tr": "співбесіда з кандидатом у сусіди",
+   "ex": "Morgen ist ein WG-Casting.",
+   "ext": "Завтра співбесіда з кандидатом у сусіди.",
+   "k": "c"
+  },
+  {
+   "w": "die Zwischenmiete",
+   "f": "die Zwischenmieten",
+   "tr": "тимчасова суборенда",
+   "ex": "Ich suche eine Zwischenmiete.",
+   "ext": "Я шукаю тимчасову суборенду.",
+   "k": "c"
+  },
+  {
+   "w": "der Gruppenchat",
+   "f": "die Gruppenchats",
+   "tr": "груповий чат",
+   "ex": "Schreib es in den Gruppenchat!",
+   "ext": "Напиши це в груповий чат!",
+   "k": "c"
+  },
+  {
+   "w": "dran sein (war dran",
+   "f": "ist dran gewesen)",
+   "tr": "бути на черзі",
+   "ex": "Heute bist du dran.",
+   "ext": "Сьогодні твоя черга.",
+   "k": "c"
+  },
+  {
+   "w": "die Spülmaschine",
+   "f": "die Spülmaschinen",
+   "tr": "посудомийна машина",
+   "ex": "Die Spülmaschine ist voll.",
+   "ext": "Посудомийна машина повна.",
+   "k": "c"
+  },
+  {
+   "w": "die Gemeinschaftskasse",
+   "f": "die Gemeinschaftskassen",
+   "tr": "спільна каса",
+   "ex": "Das zahlen wir aus der Gemeinschaftskasse.",
+   "ext": "Це ми оплатимо зі спільної каси.",
+   "k": "c"
+  },
+  {
+   "w": "die Einkaufsliste",
+   "f": "die Einkaufslisten",
+   "tr": "список покупок",
+   "ex": "Milch steht auf der Einkaufsliste.",
+   "ext": "Молоко є в списку покупок.",
+   "k": "c"
+  },
+  {
+   "w": "sich einigen (auf + Akk)",
+   "f": "hat sich geeinigt",
+   "tr": "домовитися (про щось)",
+   "ex": "Wir haben uns schnell geeinigt.",
+   "ext": "Ми швидко домовилися.",
+   "k": "c"
+  },
+  {
+   "w": "der Kompromiss",
+   "f": "die Kompromisse",
+   "tr": "компроміс",
+   "ex": "Wir finden einen Kompromiss.",
+   "ext": "Ми знайдемо компроміс.",
+   "k": "c"
+  },
+  {
+   "w": "ordentlich",
+   "tr": "охайний, акуратний",
+   "ex": "Mein Zimmer ist ordentlich.",
+   "ext": "Моя кімната охайна.",
+   "k": "c"
+  },
+  {
+   "w": "rücksichtsvoll",
+   "tr": "уважний до інших, тактовний",
+   "ex": "Er ist sehr rücksichtsvoll.",
+   "ext": "Він дуже уважний до інших.",
+   "k": "c"
+  },
+  {
+   "w": "ansprechen",
+   "f": "hat angesprochen (+ Akk)",
+   "tr": "заговорити про щось, звернутися до когось",
+   "ex": "Ich spreche das Problem an.",
+   "ext": "Я заговорю про цю проблему.",
+   "k": "c"
+  },
+  {
+   "w": "sich ärgern über (+ Akk)",
+   "f": "hat sich geärgert",
+   "tr": "сердитися на",
+   "ex": "Sie ärgert sich über den Müll.",
+   "ext": "Вона сердиться через сміття.",
+   "k": "c"
+  },
+  {
+   "w": "ausleihen",
+   "f": "hat ausgeliehen",
+   "tr": "позичати",
+   "ex": "Ich leihe mir ein Buch aus.",
+   "ext": "Я позичаю собі книжку.",
+   "k": "c"
+  },
+  {
+   "w": "der Mietanteil",
+   "f": "die Mietanteile",
+   "tr": "частка орендної плати",
+   "ex": "Mein Mietanteil ist 350 Euro.",
+   "ext": "Моя частка оренди — 350 євро.",
+   "k": "s"
+  },
+  {
+   "w": "der Übernachtungsgast",
+   "f": "die Übernachtungsgäste",
+   "tr": "гість із ночівлею",
+   "ex": "Am Freitag kommt ein Übernachtungsgast.",
+   "ext": "У п'ятницю приїде гість із ночівлею.",
+   "k": "s"
+  },
+  {
+   "w": "chaotisch",
+   "tr": "хаотичний",
+   "ex": "Die Küche ist chaotisch.",
+   "ext": "Кухня в безладі.",
+   "k": "s"
+  },
+  {
+   "w": "das Zusammenleben",
+   "tr": "спільне життя",
+   "ex": "Das Zusammenleben klappt gut.",
+   "ext": "Спільне життя йде добре.",
+   "k": "s"
+  },
+  {
+   "w": "der Untermieter",
+   "f": "die Untermieter",
+   "tr": "суборендар",
+   "ex": "Unser Untermieter ist nett.",
+   "ext": "Наш суборендар приємний.",
+   "k": "s"
+  },
+  {
+   "w": "harmonisch",
+   "tr": "гармонійний, дружній",
+   "ex": "Bei uns ist es harmonisch.",
+   "ext": "У нас усе дружньо.",
+   "k": "s"
+  },
+  {
+   "w": "der Putzplan",
+   "f": "die Putzpläne",
+   "tr": "графік прибирання",
+   "ex": "Der Putzplan hängt am Kühlschrank.",
+   "ext": "Графік прибирання висить на холодильнику.",
+   "k": "s"
+  },
+  {
+   "w": "sich abwechseln",
+   "f": "hat sich abgewechselt",
+   "tr": "чергуватися",
+   "ex": "Wir wechseln uns ab.",
+   "ext": "Ми чергуємося.",
+   "k": "s"
+  }
  ]
 }
