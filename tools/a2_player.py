@@ -10,7 +10,10 @@
   тогда глох бы в беззвучном режиме), время «0:12 / 0:57» и полоса;
 - прослушивание засчитывается, только когда запись реально прозвучала 3 секунды; ■ в последнем прослушивании не гаснет;
   счётчик новый (старые «сгоревшие» нажатия не учитываются);
-- перед первым плеером — «🔈 Проверка звука»: короткий сигнал (прослушивания не тратит) и «Слышу ✓ / Не слышу»;
+- перед первым плеером — «🔈 Проверка звука»: короткая фраза тем же голосом, что и Hören (tools/a2_player_check.mp3,
+  прослушивания не тратит; 17.12 вечером заменила писклявый сигнал), и «Слышу ✓ / Не слышу»;
+- под каждой записью — «⬇ Скачать запись», если в странице не играет: с --mp3-dir/--mp3-url это обычный mp3-файл на сайте
+  (открывается и во встроенных браузерах Telegram/Instagram), без них — файл из самой страницы; в отчёт — «скачана N»;
   «Не слышу» и ошибка запуска показывают, что проверить; страница внутри Telegram / Instagram предупреждает;
   если браузер знает, куда идёт звук (Chrome на компьютере), — пишет устройство;
 - в отчёт — строка «Звук: …» и по каждой части Hören: сколько раз запись звучала, до конца ли, ошибки запуска;
@@ -18,9 +21,10 @@
 
 Чего страница знать не может: громкость телефона и в динамик или в наушники идёт звук — поэтому проверка «Слышу».
 
-Запуск: python3 tools/a2_player.py <страница.html> [ещё …]   (нужен ffmpeg)
+Запуск: python3 tools/a2_player.py <страница.html> [ещё …] [--mp3-dir homework_site/audio/a2 --mp3-url https://sprichdeutsch2027.github.io/homework/audio/a2/]
+(нужен ffmpeg; mp3 кладутся в клон сайта и уходят на сайт вместе со страницей — site_publish.py делает git add -A)
 """
-import base64, re, subprocess, sys, tempfile, os, math, struct
+import argparse, base64, hashlib, re, subprocess, sys, tempfile, os, math, struct
 
 START = 'Q(".player").forEach(p=>{'
 END = 'else tts(C.lines[id]||[],end)}});'
@@ -30,26 +34,26 @@ CSS_MS, CSS_ME = "/*A2P2css>*/", "/*<A2P2css*/"
 JS = r"""
 /* 17.12: плеер с проверкой звука (tools/a2_player.py) — состояние, индикатор громкости записи, честный счёт прослушиваний, строки в отчёт и профиль */
 const SND=(()=>{const uk=/[іїєґ]/i.test(U.left||"");const T=uk?{
- chk:"🔈 Перевірка звуку",chkTxt:"Перед аудіюванням натисни кнопку — прозвучить короткий сигнал. Прослуховування на це не витрачаються.",
- play:"▶ Перевірити звук",again:"перевірити ще раз",yes:"Чую ✓",no:"Не чую",ask:"Чуєш сигнал?",ok:"✓ Звук перевірено",
- help:"Що перевірити: ① гучність кнопками збоку телефона (гучність медіа, а не дзвінка); ② чи не підключені Bluetooth-навушники до іншого пристрою; ③ на комп'ютері — значок динаміка і вихід звуку; ④ відкрий сторінку в Chrome або Safari, а не всередині Telegram чи Instagram. Потім натисни «Перевірити звук» ще раз.",
+ chk:"🔈 Перевірка звуку",chkTxt:"Перед аудіюванням натисни кнопку — прозвучить коротка фраза німецькою. Прослуховування на це не витрачаються.",
+ play:"▶ Перевірити звук",again:"перевірити ще раз",yes:"Чую ✓",no:"Не чую",ask:"Чуєш голос?",ok:"✓ Звук перевірено",
+ help:"Що перевірити: ① гучність кнопками збоку телефона (гучність медіа, а не дзвінка); ② чи не підключені Bluetooth-навушники до іншого пристрою; ③ на комп'ютері — значок динаміка і вихід звуку; ④ відкрий сторінку в Chrome або Safari, а не всередині Telegram чи Instagram. Потім натисни «Перевірити звук» ще раз. Якщо нічого не допомагає — завантаж запис (⬇ під плеєром) і ввімкни її в плеєрі телефона.",
  inapp:"⚠️ Сторінка відкрита всередині застосунку (Telegram, Instagram…). Там звук іноді не працює — відкрий її в Chrome або Safari (⋮ або ··· → «Відкрити в браузері»).",
  load:"⏳ Запис завантажується…",on:"🔊 Звук іде",onSub:"зараз має бути чути голос",tts:"читає голос браузера",wait:"⏳ Підвантажується…",
  stop:"■ Зупинено",sys:"⏸ Зупинено системою (дзвінок, блокування екрана)",sysSub:"натисни ▶",done:"✓ Прослухано до кінця",
- fail:"⚠️ Звук не запустився",failSub:"прослуховування не зараховано, перевір звук угорі",short:"не зараховано: менше 3 секунд",
+ fail:"⚠️ Звук не запустився",failSub:"прослуховування не зараховано. Перевір звук угорі або завантаж запис ⬇ і послухай її в плеєрі телефона",short:"не зараховано: менше 3 секунд",
  dev:"звук іде на: ",first:"Спочатку перевір звук ↑",
  rep:"Звук",rcOk:"перевірка — чую ✓",rcNo:"перевірка — «не чую»",rcNone:"перевірку не робили",heard:"звучав",times:"раз",of:"з",full:"до кінця",
- never:"запис не звучав",err:"помилок запуску",nh:" (запис не звучав — не зараховувати)",md:"Звук Hören: "}:{
- chk:"🔈 Проверка звука",chkTxt:"Перед аудированием нажми кнопку — прозвучит короткий сигнал. Прослушивания на это не тратятся.",
- play:"▶ Проверить звук",again:"проверить ещё раз",yes:"Слышу ✓",no:"Не слышу",ask:"Слышишь сигнал?",ok:"✓ Звук проверен",
- help:"Что проверить: ① громкость кнопками сбоку телефона (громкость медиа, а не звонка); ② не подключены ли Bluetooth-наушники к другому устройству; ③ на компьютере — значок динамика и выход звука; ④ открой страницу в Chrome или Safari, а не внутри Telegram или Instagram. Потом нажми «Проверить звук» ещё раз.",
+ never:"запис не звучав",err:"помилок запуску",dl:"⬇ Завантажити запис",dlr:"завантажено",nh:" (запис не звучав — не зараховувати)",md:"Звук Hören: "}:{
+ chk:"🔈 Проверка звука",chkTxt:"Перед аудированием нажми кнопку — прозвучит короткая фраза по-немецки. Прослушивания на это не тратятся.",
+ play:"▶ Проверить звук",again:"проверить ещё раз",yes:"Слышу ✓",no:"Не слышу",ask:"Слышишь голос?",ok:"✓ Звук проверен",
+ help:"Что проверить: ① громкость кнопками сбоку телефона (громкость медиа, а не звонка); ② не подключены ли Bluetooth-наушники к другому устройству; ③ на компьютере — значок динамика и выход звука; ④ открой страницу в Chrome или Safari, а не внутри Telegram или Instagram. Потом нажми «Проверить звук» ещё раз. Если ничего не помогает — скачай запись (⬇ под плеером) и включи её в плеере телефона.",
  inapp:"⚠️ Страница открыта внутри приложения (Telegram, Instagram…). Там звук иногда не работает — открой её в Chrome или Safari (⋮ или ··· → «Открыть в браузере»).",
  load:"⏳ Запись загружается…",on:"🔊 Звук идёт",onSub:"сейчас должен быть слышен голос",tts:"читает голос браузера",wait:"⏳ Подгружается…",
  stop:"■ Остановлено",sys:"⏸ Остановлено системой (звонок, блокировка экрана)",sysSub:"нажми ▶",done:"✓ Прослушано до конца",
- fail:"⚠️ Звук не запустился",failSub:"прослушивание не засчитано, проверь звук вверху",short:"не засчитано: меньше 3 секунд",
+ fail:"⚠️ Звук не запустился",failSub:"прослушивание не засчитано. Проверь звук вверху или скачай запись ⬇ и послушай её в плеере телефона",short:"не засчитано: меньше 3 секунд",
  dev:"звук идёт на: ",first:"Сначала проверь звук ↑",
  rep:"Звук",rcOk:"проверка — слышу ✓",rcNo:"проверка — «не слышу»",rcNone:"проверку не делали",heard:"звучала",times:"раз",of:"из",full:"до конца",
- never:"запись не звучала",err:"ошибок запуска",nh:" (запись не звучала — не засчитывать)",md:"Звук Hören: "};
+ never:"запись не звучала",err:"ошибок запуска",dl:"⬇ Скачать запись",dlr:"скачана",nh:" (запись не звучала — не засчитывать)",md:"Звук Hören: "};
  ST.s=ST.s&&typeof ST.s==="object"?ST.s:{};ST.s.p=ST.s.p||{};
  const rec=id=>ST.s.p[id]=ST.s.p[id]||{n:0,f:0,e:0,mx:0},hm=()=>{const d=new Date();return d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")};
  const fmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"),esc=s=>String(s).replace(/[<&]/g,c=>c==="<"?"&lt;":"&amp;");
@@ -62,10 +66,10 @@ const SND=(()=>{const uk=/[іїєґ]/i.test(U.left||"");const T=uk?{
  const players=Q(".player"),secOf=p=>{const s=p.closest(".sheet"),q=s&&s.querySelector("[data-q]");return q?q.dataset.q.split("-")[0]:""};
  /* проверка звука — перед первым плеером */
  let box=null;const sync=()=>{players.forEach(p=>{const st=p.querySelector(".a2st");if(st&&st.dataset.idle==="1")st.textContent=ST.s.ok==="yes"?"":T.first})};
- if(players.length&&C.chime){const first=players[0],at=first.closest(".sheet")||first;at.insertAdjacentHTML("beforebegin",
+ if(players.length&&C.voicechk){const first=players[0],at=first.closest(".sheet")||first;at.insertAdjacentHTML("beforebegin",
   '<div class="a2snd"><div class="a2sh"><b>'+T.chk+'</b> <span class="a2sx">'+T.chkTxt+'</span></div>'+(inapp?'<div class="a2warn">'+T.inapp+'</div>':'')+
   '<div class="a2sr"><button class="a2sb">'+T.play+'</button>'+BARS+'<span class="a2sq" hidden>'+T.ask+' <button class="a2y">'+T.yes+'</button> <button class="a2n">'+T.no+'</button></span></div><div class="a2sm"></div></div>');
-  box=at.previousElementSibling;const sb=box.querySelector(".a2sb"),sq=box.querySelector(".a2sq"),sm=box.querySelector(".a2sm"),ch=new Audio(C.chime);let raf=0;
+  box=at.previousElementSibling;const sb=box.querySelector(".a2sb"),sq=box.querySelector(".a2sq"),sm=box.querySelector(".a2sm"),ch=new Audio(C.voicechk);let raf=0;
   const done=()=>{if(ST.s.ok==="yes"){box.classList.add("ok");box.querySelector(".a2sh").innerHTML='<b>'+T.ok+'</b> <span class="a2sx">('+ST.s.at+')</span> <a href="#" class="a2re">'+T.again+'</a>';
     box.querySelector(".a2re").onclick=e=>{e.preventDefault();box.classList.remove("ok");box.querySelector(".a2sh").innerHTML='<b>'+T.chk+'</b> <span class="a2sx">'+T.chkTxt+'</span>'}}};
   const anim=()=>{meter(box,ch.paused?0:0.9);if(!ch.paused)raf=requestAnimationFrame(anim)};
@@ -78,7 +82,10 @@ const SND=(()=>{const uk=/[іїєґ]/i.test(U.left||"");const T=uk?{
   done()}
  /* плееры */
  players.forEach(p=>{const id=p.dataset.id,btn=p.querySelector(".pb"),pc=p.querySelector(".pc"),au=p.querySelector("audio"),env=p.dataset.env||"",S=rec(id);ST.t[id]=S.n;
-  p.insertAdjacentHTML("beforeend",BARS+'<span class="a2tm"></span><span class="a2bar"><b></b></span><div class="a2st" data-idle="1"></div>');
+  p.insertAdjacentHTML("beforeend",BARS+'<span class="a2tm"></span><span class="a2bar"><b></b></span>'+(au?'<a class="a2dl" target="_blank" rel="noopener">'+T.dl+'</a>':'')+'<div class="a2st" data-idle="1"></div>');
+  const dl=p.querySelector(".a2dl");if(dl){const nm=()=>"Goethe A2 - Lektion "+C.lesson+" - "+name(secOf(p)||id)+".mp3";dl.href=p.dataset.mp3||au.src;
+   dl.onclick=e=>{S.d=(S.d||0)+1;save();dl.download=nm();if(p.dataset.mp3)return;e.preventDefault();
+    fetch(au.src).then(r=>r.blob()).then(b=>{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=nm();document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},5000)}).catch(()=>{location.href=au.src})}}
   const tm=p.querySelector(".a2tm"),bar=p.querySelector(".a2bar b"),st=p.querySelector(".a2st");
   const lim=()=>{const ex=$("a2-exam")&&$("a2-exam").checked;return ex?+p.dataset.exam:+p.dataset.plays};
   let on=false,counted=false,user=false,raf=0;
@@ -109,7 +116,7 @@ const SND=(()=>{const uk=/[іїєґ]/i.test(U.left||"");const T=uk?{
   show()});
  sync();
  const heard=sec=>{const ps=players.filter(p=>secOf(p)===sec);return !ps.length||ps.every(p=>rec(p.dataset.id).n>0)};
- const one=p=>{const r=rec(p.dataset.id),L=+p.dataset.plays||0;return r.n?T.heard+" "+r.n+(L?" "+T.of+" "+L:" "+T.times)+(r.f?", "+T.full+" "+r.f:""):T.never};
+ const one=p=>{const r=rec(p.dataset.id),L=+p.dataset.plays||0;return (r.n?T.heard+" "+r.n+(L?" "+T.of+" "+L:" "+T.times)+(r.f?", "+T.full+" "+r.f:""):T.never)+(r.d?", "+T.dlr+" "+r.d:"")};
  const parts=()=>{const o=[],m={};players.forEach(p=>{const s=secOf(p)||p.dataset.id;if(!m[s]){m[s]=[];o.push(s)}m[s].push(p)});return o.map(s=>[s,m[s]])};
  const name=s=>{try{return /^[HL]\d/.test(s)?lab(s):s}catch(e){return s}};
  const chk=()=>ST.s.ok==="yes"?T.rcOk+" ("+ST.s.at+")":ST.s.ok==="no"?T.rcNo+" ("+ST.s.at+(ST.s.ce?", "+ST.s.ce:"")+")":T.rcNone;
@@ -125,6 +132,7 @@ CSS = """
 .a2x .a2m i{display:block;width:3px;height:3px;border-radius:2px;background:#CFCAC0;transition:height .09s}.a2x .a2m i.on{background:#3E9B5F}
 .a2x .a2tm{font:13px ui-monospace,Menlo,monospace;color:#857E73;min-width:82px}
 .a2x .a2bar{flex:1 1 110px;max-width:240px;height:6px;border-radius:3px;background:#ECE7DC;overflow:hidden}.a2x .a2bar b{display:block;height:100%;width:0;background:#E39A2D}
+.a2x .a2dl{font-size:13px;color:#857E73;text-decoration:underline;white-space:nowrap}.a2x .a2dl:hover{color:#E39A2D}
 .a2x .a2st{flex-basis:100%;min-height:18px;font-size:13.5px;color:#857E73}.a2x .a2st small{font-size:12.5px;font-weight:400}
 .a2x .a2st.on{color:#2E7D4F;font-weight:600}.a2x .a2st.ok{color:#2E7D4F}.a2x .a2st.bad{color:#B03A2E;font-weight:600}
 .a2x .a2snd{margin:8px 0 10px;padding:9px 12px;border:1px solid #D8D3C8;border-left:4px solid #E39A2D;border-radius:6px;background:#FFFDF8;font-size:14.5px}
@@ -163,18 +171,7 @@ def envelope(mp3: bytes):
     return env, round(len(s) / rate, 1)
 
 
-def chime_uri():
-    with tempfile.TemporaryDirectory() as d:
-        out = os.path.join(d, "c.mp3")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-filter_complex",
-                        "sine=f=660:d=0.45,afade=t=in:d=0.02,afade=t=out:st=0.25:d=0.2[a];"
-                        "sine=f=880:d=0.8,afade=t=in:d=0.02,afade=t=out:st=0.35:d=0.45[b];"
-                        "[a][b]concat=n=2:v=0:a=1,volume=0.55",
-                        "-ac", "1", "-ar", "24000", "-b:a", "48k", out], check=True)
-        return "data:audio/mpeg;base64," + base64.b64encode(open(out, "rb").read()).decode()
-
-
-def patch(path, chime):
+def patch(path, chime, mp3_dir=None, mp3_url=None):
     t = open(path, encoding="utf-8").read()
     # 1) скрипт плеера
     if MS in t:
@@ -188,7 +185,7 @@ def patch(path, chime):
     t = t[:i] + MS + JS.strip() + ME + t[j:]
     # 2) сигнал проверки — в конфиг страницы (C.chime): объявляется сразу после C
     t = re.sub(r'/\*A2P2c>\*/.*?/\*<A2P2c\*/', '', t, flags=re.S)
-    t = t.replace(MS, '/*A2P2c>*/C.chime="' + chime + '";/*<A2P2c*/' + MS, 1)
+    t = t.replace(MS, '/*A2P2c>*/C.voicechk="' + chime + '";/*<A2P2c*/' + MS, 1)
     # 3) отчёт и профиль
     rep_old = 'wrong(sec).forEach(q=>L.push("  ✗ "+qname(q)+": "+(ST.a[q]||"—")+ot(q,ST.a[q])+" → "+K.keys[q]+ot(q,K.keys[q])))});'
     if "L.push(...SND.lines());" not in t:
@@ -207,12 +204,20 @@ def patch(path, chime):
     # 4) огибающая каждой записи
     out, pos = [], 0
     for m in re.finditer(r'<div class="player"[^>]*>', t):
-        head = re.sub(r'\s+data-(env|dur)="[^"]*"', "", m.group(0))
+        head = re.sub(r'\s+data-(env|dur|mp3)="[^"]*"', "", m.group(0))
         body = t[m.end():t.find("</div>", m.end())]          # внутри плеера нет вложенных div
         a = re.search(r'<audio[^>]*src="data:audio/mpeg;base64,([A-Za-z0-9+/=]+)"', body)
         if a:
-            env, dur = envelope(base64.b64decode(a.group(1)))
-            head = head[:-1] + f' data-env="{env}" data-dur="{dur}">'
+            mp3 = base64.b64decode(a.group(1))
+            env, dur = envelope(mp3)
+            extra = ""
+            if mp3_dir and mp3_url:
+                pid = re.search(r'data-id="([^"]+)"', head)
+                fn = f"{pid.group(1) if pid else 'rec'}-{hashlib.md5(mp3).hexdigest()[:8]}.mp3"
+                os.makedirs(mp3_dir, exist_ok=True)
+                open(os.path.join(mp3_dir, fn), "wb").write(mp3)
+                extra = f' data-mp3="{mp3_url.rstrip("/")}/{fn}"'
+            head = head[:-1] + f' data-env="{env}" data-dur="{dur}"{extra}>'
         out += [t[pos:m.start()], head]
         pos = m.end()
     t = "".join(out) + t[pos:]
@@ -221,13 +226,23 @@ def patch(path, chime):
     k = t.find("</style>")
     t = t[:k] + CSS_MS + CSS.strip() + CSS_ME + t[k:]
     open(path, "w", encoding="utf-8").write(t)
-    n_pl, n_env = t.count('class="player"'), t.count("data-env=")
-    print(f"{path}: плееров {n_pl}, огибающих {n_env}")
+    n_pl, n_env, n_mp3 = t.count('class="player"'), t.count("data-env="), t.count("data-mp3=")
+    print(f"{path}: плееров {n_pl}, огибающих {n_env}, mp3 на сайте {n_mp3}")
+
+
+def check_uri():
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "a2_player_check.mp3")
+    if not os.path.isfile(f):
+        raise SystemExit("нет tools/a2_player_check.mp3 (проверочная фраза) — git pull клона сайта")
+    return "data:audio/mpeg;base64," + base64.b64encode(open(f, "rb").read()).decode()
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        raise SystemExit(__doc__)
-    c = chime_uri()
-    for f in sys.argv[1:]:
-        patch(f, c)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("pages", nargs="+")
+    ap.add_argument("--mp3-dir", help="куда положить mp3 для «Скачать запись» (папка в клоне сайта)")
+    ap.add_argument("--mp3-url", help="адрес этой папки на сайте")
+    x = ap.parse_args()
+    c = check_uri()
+    for f in x.pages:
+        patch(f, c, x.mp3_dir, x.mp3_url)
