@@ -98,7 +98,7 @@ try:
         sp.evaluate(f"() => {{ {F}.eval(\"setTimeout(() => {{ throw new Error('bugtest-s') }}, 0); const i = document.createElement('img'); i.src = 'img/nope_bugtest.png'; document.body.appendChild(i)\") }}")
         sp.evaluate("() => setTimeout(() => { throw new Error('bugtest-meet-s') }, 0)")
         tp.evaluate(f"() => {{ {F}.eval(\"setTimeout(() => {{ throw new Error('bugtest-t') }}, 0)\") }}")
-        tp.wait_for_timeout(7000)
+        tp.wait_for_timeout(16000)                              # 17.12: журнал (box.js) копит события и пишет через 4 с тишины — 7 с не хватало
         print("   рамка ученика:", sp.evaluate(f"() => {{ const b = {F}.__gmBug; return b ? [b.n, b.last, [...b.seen]] : 'нет __gmBug' }}"))
         J = jrnl(); B = [e for e in J if e.get("ev") == "bug"]
         print("   bug:", [(e.get("side"), e.get("k"), e.get("m"), e.get("page"), e.get("ex")) for e in B])

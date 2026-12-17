@@ -539,6 +539,13 @@
     const n = parseInt(((it.querySelector(".n") || {}).textContent || ""), 10), U = (g.ckK && g.ckK.U) || [], e = n > 0 ? E.a[n - 1] : E.a[U.indexOf(it)];
     return e ? [e.a].concat(e.alt == null ? [] : e.alt).map(String) : null;
   }
+  /* 17.12 (сбои: «нет ключа, а проверено»): в тексте с пропусками (1.3) пункт — абзац без номера, и itemKey брал ключ по номеру абзаца
+     (абзацы без пропусков сдвигают номер, у абзаца с двумя пропусками — один ключ). Для журнала и «слуха» — ключи его пропусков (проверка их не меняется) */
+  function gapKeys(g, it, all) {             // null — пункт не такой; [] — абзац текста без пропусков; all — с вариантами (alt)
+    if (parseInt(((it.querySelector(".n") || {}).textContent || ""), 10) > 0 || it.querySelector(".ia-slot,.ia-build,.sd-pk,.ia-pick")) return null;
+    const gs = [...it.querySelectorAll(".gap.ia-w")]; if (!gs.length) return it.closest(".reading") ? [] : null;
+    return gs.flatMap(x => { const k = keyEntry(g, x); return !k ? [""] : all ? [k.a].concat(k.alt == null ? [] : k.alt).map(String) : [String(k.a)] });
+  }
   function fxItem(g, it) {                  // "" | ok | bad | fill | part | seen
     const st = [];
     const pk = it.classList.contains("sd-pk") ? [it] : [...it.querySelectorAll(".sd-pk")];
@@ -2654,7 +2661,7 @@
       const k = location.pathname + "|" + g.num + "#" + i, was = JR.it.get(k), sg = st + "|" + a; if (was === sg) return; JR.it.set(k, sg);
       if (was === undefined && !a) return;                       // пустые пункты при первом взгляде — не событие
       if (st === "bad") JR.bad.set(k, (JR.bad.get(k) || 0) + 1);
-      let key = ""; try { const K = itemKey(g, it); key = K ? K[0] : "" } catch (e) { }
+      let key = ""; try { const GK = gapKeys(g, it), K = GK ? [GK.some(Boolean) ? GK.join(" ‖ ") : ""] : itemKey(g, it); key = K ? K[0] : "" } catch (e) { }
       jr({ ev: "ans", ex: g.num, i, st, a, key: String(key).slice(0, 200), bad: JR.bad.get(k) || 0, by: Date.now() - JR.localAt < 4000 ? "t" : "s" }) });
   }
   setInterval(jrTick, 1500);
@@ -2682,7 +2689,7 @@
     const g = G[cur]; if (!g) return null; const its = hvItems(g);
     return { page: location.pathname.split("/").slice(-2).join("/"), les: (location.pathname.match(/lessons\/([^/]+)/) || [])[1] || "", ex: g.num, kind: g.ckK ? g.ckK.kind : "",
       l: khTL(), task: txt(g.el.querySelector("h2") || g.el).replace(/\s+/g, " ").slice(0, 140), items: its.map(hvNum).filter(Boolean).slice(0, 12),
-      key: its.flatMap(it => itemKey(g, it) || []).slice(0, 12), mode: RG.on ? (g.fx ? "scene" : "ring") : (g.mir ? "mirror" : "sheet"), rtext: ckText(g) };
+      key: its.flatMap(it => { const GK = gapKeys(g, it, 1); return GK ? GK.filter(Boolean) : itemKey(g, it) || [] }).slice(0, 12), mode: RG.on ? (g.fx ? "scene" : "ring") : (g.mir ? "mirror" : "sheet"), rtext: ckText(g) };
   };
   /* 16.12 (📖 по ожидаемому тексту): текст текущей страницы круга — подсказка Whisper (пропуски — «…», выбор — варианты через «/»; ключей нет) */
   function ckIn(g) { const its = hvItems(g); return t => { const el = t.n ? t.n.parentElement : t.el; return its.some(it => it.contains(el)) } }
