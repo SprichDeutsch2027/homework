@@ -1,0 +1,313 @@
+{
+ "slug": "de95_U13_A2_2026-12-17",
+ "date": "2026-12-17",
+ "date_h": "17.12.2026",
+ "id": "de95_U13",
+ "level": "A2",
+ "title": "Handwerker & Reparatur in der Wohnung · урок 13",
+ "stufe": "A2",
+ "lang": "uk",
+ "part1": true,
+ "words": [
+  {
+   "w": "der Wasserhahn",
+   "f": "die Wasserhähne",
+   "tr": "кран (водопровідний)",
+   "ex": "Der Wasserhahn ist neu.",
+   "ext": "Кран новий.",
+   "k": "c"
+  },
+  {
+   "w": "der Elektriker",
+   "f": "die Elektriker",
+   "tr": "електрик",
+   "ex": "Der Elektriker kommt heute.",
+   "ext": "Електрик приходить сьогодні.",
+   "k": "c"
+  },
+  {
+   "w": "die Heizung",
+   "f": "die Heizungen",
+   "tr": "опалення; батарея",
+   "ex": "Die Heizung ist warm.",
+   "ext": "Батарея тепла.",
+   "k": "c"
+  },
+  {
+   "w": "tropfen",
+   "f": "hat getropft",
+   "tr": "капати",
+   "ex": "Der Wasserhahn tropft.",
+   "ext": "Кран капає.",
+   "k": "c"
+  },
+  {
+   "w": "der Hausmeister",
+   "f": "die Hausmeister",
+   "tr": "двірник, доглядач будинку",
+   "ex": "Der Hausmeister hat den Schlüssel.",
+   "ext": "Ключ у доглядача будинку.",
+   "k": "c"
+  },
+  {
+   "w": "die Lampe",
+   "f": "die Lampen",
+   "tr": "лампа",
+   "ex": "Die Lampe im Flur ist hell.",
+   "ext": "Лампа в коридорі яскрава.",
+   "k": "c"
+  },
+  {
+   "w": "austauschen",
+   "f": "hat ausgetauscht",
+   "tr": "замінити (деталь)",
+   "ex": "Er tauscht die Lampe aus.",
+   "ext": "Він замінює лампу.",
+   "k": "c"
+  },
+  {
+   "w": "dringend",
+   "tr": "терміновий, терміново",
+   "ex": "Das ist sehr dringend.",
+   "ext": "Це дуже терміново.",
+   "k": "c"
+  },
+  {
+   "w": "der Vermieter",
+   "f": "die Vermieter",
+   "tr": "орендодавець",
+   "ex": "Ich rufe den Vermieter an.",
+   "ext": "Я телефоную орендодавцю.",
+   "k": "c"
+  },
+  {
+   "w": "die Sicherung",
+   "f": "die Sicherungen",
+   "tr": "запобіжник, «пробка»",
+   "ex": "Die Sicherung ist im Keller.",
+   "ext": "Запобіжник у підвалі.",
+   "k": "c"
+  },
+  {
+   "w": "vorbeikommen",
+   "f": "ist vorbeigekommen",
+   "tr": "зайти, заскочити",
+   "ex": "Kommst du heute vorbei?",
+   "ext": "Зайдеш сьогодні?",
+   "k": "c"
+  },
+  {
+   "w": "der Strom (nur Singular)",
+   "tr": "електрика, струм",
+   "ex": "Wir haben wieder Strom.",
+   "ext": "У нас знову є світло (електрика).",
+   "k": "c"
+  },
+  {
+   "w": "Bescheid geben (+ Dativ)",
+   "f": "hat Bescheid gegeben",
+   "tr": "повідомити, дати знати",
+   "ex": "Gib mir bitte Bescheid!",
+   "ext": "Дай мені, будь ласка, знати!",
+   "k": "c"
+  },
+  {
+   "w": "der Handwerker",
+   "f": "die Handwerker",
+   "tr": "майстер",
+   "ex": "Der Handwerker ist schon da.",
+   "ext": "Майстер уже тут.",
+   "k": "c"
+  },
+  {
+   "w": "einen Termin ausmachen (mit + Dativ)",
+   "f": "hat ausgemacht",
+   "tr": "домовитися про час",
+   "ex": "Wir machen einen Termin aus.",
+   "ext": "Ми домовляємося про час.",
+   "k": "c"
+  },
+  {
+   "w": "nachsehen",
+   "f": "hat nachgesehen",
+   "tr": "перевірити, подивитися",
+   "ex": "Ich sehe mal nach.",
+   "ext": "Я подивлюся.",
+   "k": "s"
+  },
+  {
+   "w": "die Steckdose",
+   "f": "die Steckdosen",
+   "tr": "розетка",
+   "ex": "Die Steckdose ist hinter dem Sofa.",
+   "ext": "Розетка за диваном.",
+   "k": "s"
+  },
+  {
+   "w": "undicht",
+   "tr": "негерметичний, що протікає",
+   "ex": "Das Rohr ist undicht.",
+   "ext": "Труба протікає.",
+   "k": "s"
+  },
+  {
+   "w": "die Hausverwaltung",
+   "f": "die Hausverwaltungen",
+   "tr": "керуюча компанія будинку",
+   "ex": "Ich schreibe der Hausverwaltung.",
+   "ext": "Я пишу керуючій компанії.",
+   "k": "s"
+  },
+  {
+   "w": "ausfallen",
+   "f": "ist ausgefallen",
+   "tr": "вимкнутися, зникнути (світло, опалення)",
+   "ex": "Der Strom ist ausgefallen.",
+   "ext": "Зникло світло.",
+   "k": "s"
+  },
+  {
+   "w": "der Schaden",
+   "f": "die Schäden",
+   "tr": "пошкодження, шкода",
+   "ex": "Der Schaden ist klein.",
+   "ext": "Пошкодження невелике.",
+   "k": "s"
+  },
+  {
+   "w": "die Rechnung",
+   "f": "die Rechnungen",
+   "tr": "рахунок",
+   "ex": "Die Rechnung liegt auf dem Tisch.",
+   "ext": "Рахунок лежить на столі.",
+   "k": "s"
+  },
+  {
+   "w": "das Foto schicken",
+   "f": "hat geschickt",
+   "tr": "надіслати фото",
+   "ex": "Schick mir ein Foto!",
+   "ext": "Надішли мені фото!",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "der Wasserhahn",
+   "uk": "кран",
+   "ru": "кран"
+  },
+  {
+   "w": "der Elektriker",
+   "uk": "електрик",
+   "ru": "электрик"
+  },
+  {
+   "w": "die Heizung",
+   "uk": "опалення, батарея",
+   "ru": "отопление, батарея"
+  },
+  {
+   "w": "tropfen",
+   "uk": "капати",
+   "ru": "капать"
+  },
+  {
+   "w": "der Hausmeister",
+   "uk": "доглядач будинку, двірник",
+   "ru": "завхоз, дворник"
+  },
+  {
+   "w": "die Lampe",
+   "uk": "лампа",
+   "ru": "лампа"
+  },
+  {
+   "w": "austauschen",
+   "uk": "замінити",
+   "ru": "заменить"
+  },
+  {
+   "w": "dringend",
+   "uk": "терміновий, терміново",
+   "ru": "срочный, срочно"
+  },
+  {
+   "w": "der Vermieter",
+   "uk": "орендодавець",
+   "ru": "арендодатель"
+  },
+  {
+   "w": "die Sicherung",
+   "uk": "запобіжник, пробка",
+   "ru": "предохранитель, пробка"
+  },
+  {
+   "w": "vorbeikommen",
+   "uk": "зайти, заскочити",
+   "ru": "зайти, заглянуть"
+  },
+  {
+   "w": "der Strom",
+   "uk": "електрика, струм",
+   "ru": "электричество, ток"
+  },
+  {
+   "w": "Bescheid geben",
+   "uk": "повідомити, дати знати",
+   "ru": "сообщить, дать знать"
+  },
+  {
+   "w": "der Handwerker",
+   "uk": "майстер",
+   "ru": "мастер"
+  },
+  {
+   "w": "einen Termin ausmachen",
+   "uk": "домовитися про час",
+   "ru": "договориться о времени"
+  },
+  {
+   "w": "nachsehen",
+   "uk": "перевірити, подивитися",
+   "ru": "проверить, посмотреть"
+  },
+  {
+   "w": "die Steckdose",
+   "uk": "розетка",
+   "ru": "розетка"
+  },
+  {
+   "w": "undicht",
+   "uk": "що протікає",
+   "ru": "протекающий, негерметичный"
+  },
+  {
+   "w": "die Hausverwaltung",
+   "uk": "керуюча компанія будинку",
+   "ru": "управляющая компания"
+  },
+  {
+   "w": "ausfallen",
+   "uk": "вимкнутися, зникнути",
+   "ru": "отключиться, пропасть"
+  },
+  {
+   "w": "der Schaden",
+   "uk": "пошкодження",
+   "ru": "повреждение, ущерб"
+  },
+  {
+   "w": "die Rechnung",
+   "uk": "рахунок",
+   "ru": "счёт"
+  },
+  {
+   "w": "das Foto schicken",
+   "uk": "надіслати фото",
+   "ru": "отправить фото"
+  }
+ ]
+}
