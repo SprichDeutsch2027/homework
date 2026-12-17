@@ -337,6 +337,7 @@ def main():
     except Exception as ex: print("⚠ архив / тренажёр не обновлены:", ex)
     if x.push:
         git(x.repo, "add", "lessons", "lessons.json", "archive", "words/data_lx", "words/data_lx_en", "words/img/lx")
+        if os.path.isdir(os.path.join(x.repo, "audio", "a2")): git(x.repo, "add", "audio/a2")   # 17.12: mp3 «Скачать запись» плеера Goethe A2 (tools/a2_player.py)
         r = git(x.repo, "-c", "user.name=Claude", "-c", "user.email=noreply@anthropic.com", "commit", "-qm", f"Урок: {meta.get('title', slug)}")
         if r.returncode and "nothing to commit" not in r.stdout + r.stderr: sys.exit(r.stderr)
         br = git(x.repo, "rev-parse", "--abbrev-ref", "HEAD").stdout.strip() or "main"

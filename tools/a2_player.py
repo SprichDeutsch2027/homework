@@ -21,8 +21,9 @@
 
 Чего страница знать не может: громкость телефона и в динамик или в наушники идёт звук — поэтому проверка «Слышу».
 
-Запуск: python3 tools/a2_player.py <страница.html> [ещё …] [--mp3-dir homework_site/audio/a2 --mp3-url https://sprichdeutsch2027.github.io/homework/audio/a2/]
-(нужен ffmpeg; mp3 кладутся в клон сайта и уходят на сайт вместе со страницей — site_publish.py делает git add -A)
+Запуск: python3 homework_site/tools/a2_player.py <страница.html> [ещё …]   (нужен ffmpeg)
+mp3 записей кладутся в audio/a2 этого клона сайта и уходят на сайт вместе со страницей (site_publish.py — git add -A,
+lesson_publish.py — add audio/a2); --no-mp3 — без файлов на сайте.
 """
 import argparse, base64, hashlib, re, subprocess, sys, tempfile, os, math, struct
 
@@ -240,9 +241,13 @@ def check_uri():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("pages", nargs="+")
-    ap.add_argument("--mp3-dir", help="куда положить mp3 для «Скачать запись» (папка в клоне сайта)")
-    ap.add_argument("--mp3-url", help="адрес этой папки на сайте")
+    here = os.path.dirname(os.path.abspath(__file__))
+    ap.add_argument("--mp3-dir", default=os.path.join(here, "..", "audio", "a2"),
+                    help="куда положить mp3 для «Скачать запись» (по умолчанию audio/a2 этого клона сайта)")
+    ap.add_argument("--mp3-url", default="https://sprichdeutsch2027.github.io/homework/audio/a2/", help="адрес этой папки на сайте")
+    ap.add_argument("--no-mp3", action="store_true", help="не класть mp3 на сайт: «Скачать запись» отдаёт файл из самой страницы")
     x = ap.parse_args()
+    if x.no_mp3: x.mp3_dir = x.mp3_url = None
     c = check_uri()
     for f in x.pages:
         patch(f, c, x.mp3_dir, x.mp3_url)
