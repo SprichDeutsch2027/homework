@@ -1,0 +1,90 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de95_U13_part2_0",
+   "s": "Ich habe keinen Termin.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U13_part2_1",
+   "s": "Es geht nicht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U13_part2_2",
+   "s": "Er kommt nicht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U13_part2_3",
+   "s": "Der Handwerker kommt erst morgen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U13_part2_4",
+   "s": "Wir ① kennen ihn ② gut ③, er ④ ist neu.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U13_part2_5",
+   "s": "Nein, noch nicht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U13_part2_6",
+   "s": "Ich mache es gleich.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U13_part2_7",
+   "s": "Nein, leider nicht mehr.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U13_part2_8",
+   "s": "Sie ist seit Montag kaputt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U13_part2_9",
+   "s": "Doch, er kommt um zwei.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U13_part2_10",
+   "s": "Nein, ich habe keins.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U13_part2_11",
+   "s": "Frag doch die Nachbarn.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U13_part2_12",
+   "s": "Weil die Heizung nicht warm wird.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U13_part2_13",
+   "s": "Heute hat er keine Zeit.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U13_part2_14",
+   "s": "Am Wochenende ist das Büro nicht offen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U13_part2_15",
+   "s": "Das weiß ich noch nicht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U13_part2_16",
+   "s": "Es gibt noch keine Rechnung.",
+   "src": "part2.html"
+  }
+ ]
+}
