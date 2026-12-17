@@ -38,9 +38,9 @@
   const PRON = /^(ich|du|er|sie|es|wir|ihr|man|Sie)$/;
   const SAYV = /^(glaub|denk|mein|hoff|find|sag|dacht|weiss|wuss|erzaehl|schreib|fuerchte|vermut|ahne)/;
 
-  function tok(s) {
+  function tok(s, tl) {                // 17.12: «um» — немецкое слово (zieht sich um, um acht), паузой-«эээ» оно только в английском
     const out = [], re = /[\p{L}\p{N}]+(?:['’][\p{L}]+)*(?:-[\p{L}\p{N}]+)*/gu; let m;
-    while ((m = re.exec(String(s || "")))) { const w = nw(m[0]); if (FILL.has(w)) continue; out.push({ o: m[0], w, at: m.index, end: m.index + m[0].length }) }
+    while ((m = re.exec(String(s || "")))) { const w = nw(m[0]); if (FILL.has(w) && !(w === "um" && tl !== "en")) continue; out.push({ o: m[0], w, at: m.index, end: m.index + m[0].length }) }
     return out;
   }
   function lev(a, b) { const d = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i;
@@ -154,7 +154,7 @@
   }
   K.variants = function (ans, o) {
     o = o || {}; const tl = o.tl || "de", out = [], seen = new Set();
-    const add = (s, why) => { const k = tok(s).map(t => t.w).join(" "); if (!k || seen.has(k)) return; seen.add(k); out.push({ s, why }) };
+    const add = (s, why) => { const k = tok(s, tl).map(t => t.w).join(" "); if (!k || seen.has(k)) return; seen.add(k); out.push({ s, why }) };
     (Array.isArray(ans) ? ans : [ans]).forEach(a => add(String(a || "").trim(), "key"));
     if (tl === "de") {
       const vy = !!(o.src && RE_VY.test(o.src));
@@ -182,12 +182,12 @@
   const mapOf = A => { if (A.map) return A.map; const m = {}; A.ops.forEach(x => { if (x.t === "m" && !x.mv && x.st !== "bad") m[x.s] = x.k; else if (x.mv && x.s !== undefined && x.to !== undefined) m[x.s] = x.to }); return m };
   K.cmp = function (said, answers, o) {
     o = Object.assign({ tl: "de" }, o || {});
-    const S = tok(said), V = K.variants(answers, o);
+    const S = tok(said, o.tl), V = K.variants(answers, o);
     if (!V.length) return { res: "open", toks: S.map(t => ({ o: t.o, st: "ok" })), miss: [], fixes: [], best: "" };
     if (!S.length) return { res: "bad", toks: [], miss: [], fixes: [], best: V[0].s, vars: V };
     const bag = W => W.map(t => hc(t.w, o.tl)).sort().join(" "), seq = W => W.map(t => hc(t.w, o.tl)).join(" ");
     let B = null;
-    V.forEach((v, vi) => { const T = tok(v.s), A = bag(S) === bag(T) && seq(S) !== seq(T) ? reorder(S, T, o) : align(S, T, o);
+    V.forEach((v, vi) => { const T = tok(v.s, o.tl), A = bag(S) === bag(T) && seq(S) !== seq(T) ? reorder(S, T, o) : align(S, T, o);
       A.T = T; A.v = v; A.vi = vi; if (!B || A.cost < B.cost - 1e-9) B = A });
     const T = B.T, toks = S.map(t => ({ o: t.o, st: "ok" })), miss = [], fixes = [];
     let lastS = -1;
@@ -205,11 +205,133 @@
   };
 
   /* порядок слов: ответ — та же фраза, но части переставлены. Каркас (спрягаемый глагол, вторая часть сказуемого, союзы) — на тех же местах */
+  /* 17.12: наречие, переставленное без разборщика, не переходит через nicht / kein и не встаёт перед коротким местоимением («ich kann heute ihn …») */
+  function advSafe(r, Y) {
+    const S = r._S, M = r._map, T = r._B.T, neg = w => /^(nicht|kein\w*|nie|niemals|not|never)$/.test(w);
+    // спрягаемый глагол — на том же месте, что в ключе (иначе «hat Oma leider kein Geld», «ich oft verliere Schlüssel»)
+    const V = Y && Y.find(c => c.r === "V" && !c.c);
+    if (V) { const vT = T.findIndex(z => z.w === V.w.split(" ")[0]), vS = S.findIndex(z => z.w === V.w.split(" ")[0]); if (vT < 0 || vS !== vT) return false }
+    // частица (schon, noch, doch…) не уходит в самый конец, если в ключе она стояла не там
+    const lastS = S.length - 1, lastT = T.length - 1;
+    if (S[lastS] && PART.has(S[lastS].w) && !(T[lastT] && T[lastT].w === S[lastS].w)) return false;
+    return r.toks.every((t, i) => { if (t.st !== "mv") return true;
+      const k = M[i]; if (k === undefined || k < 0) return false;
+      const nS = S.findIndex(z => neg(z.w)), nT = T.findIndex(z => neg(z.w));
+      if (nS >= 0 && nT >= 0 && (i < nS) !== (k < nT)) return false;
+      const nx = S[i + 1]; if (nx && PRON1.has(nx.w) && !(T[k + 1] && T[k + 1].w === nx.w)) return false;
+      return true });
+  }
   function advOnly(r) {                                            // без разборщика: переставлены только наречия и внутри той же части предложения
     const S = r._S, T = r._B.T, M = r._map, seg = (W, i) => W.slice(0, i).filter(t => CONJ.has(t.w)).length;
     const mv = r.toks.map((t, i) => t.st === "mv" ? i : -1).filter(i => i >= 0);
     const segEnd = (W, i) => i === W.length - 1 || CONJ.has(W[i + 1].w), segStart = (W, i) => i === 0 || CONJ.has(W[i - 1].w);
     return mv.length > 0 && mv.every(i => ADV.has(S[i].w) && M[i] !== undefined && M[i] >= 0 && seg(S, i) === seg(T, M[i]) && !segEnd(S, i) && (!segStart(S, i) || segStart(T, M[i])));
+  }
+  /* 17.12 (просьба преподавателя: «учитывались все возможные варианты»). Другой верный порядок частей, которого нет в ключе.
+     X, Y — части предложения ученика и ключа от разборщика ({r: роль, t: слова, c: 1 — придаточное}). Верно, если:
+     — те же части с теми же ролями (подлежащее осталось подлежащим: «Lena lädt Paul» ≠ «Paul lädt Lena»);
+     — придаточное (weil, wenn, dass…) целиком и без изменений — в начале или в конце;
+     DE: спрягаемый глагол — второй: перед ним одна часть (не nicht, не частица, не возвратное местоимение, не вторая часть сказуемого) или придаточное;
+         вторые части сказуемого (an, anrufen, gegeben) — в конце, в том же порядке; середина — в порядке ключа, а бывшая первая часть ключа
+         встаёт в середину перед nicht и не раньше коротких местоимений (Heute dusche ich nicht → Ich dusche heute nicht);
+     EN: порядок ключа, только придаточное или слово времени (today, on Monday) — из начала в конец или наоборот. */
+  const PRON1 = new Set("ich du er sie es wir ihr man mich dich ihn uns euch mir dir ihm ihnen sich i you he she it we they me him her us them".split(" "));
+  const PART = new Set("schon noch doch ja mal eben halt wohl denn auch nur leider sehr".split(" "));      // не уходят в конец
+  const FOC = new Set("auch nur sogar erst fast gar selbst even only just".split(" "));        // частицы, которые держатся за следующую часть
+  const REFL = { ich: ["mich", "mir"], du: ["dich", "dir"], wir: ["uns"], ihr: ["euch"] };
+  function topo(X, Y, tl, end) {
+    const key = c => c.r + ":" + c.t, bag = L => L.map(key).sort().join("|");
+    // определение в родительном падеже или с von — вместе со своим существительным («die Schwester meiner Freundin», «das Schloss des Königs»):
+    // разборщик иногда делит их на две части, и тогда «die Schwester … meiner Freundin» проходило бы как перестановка
+    const GEN = /^(des|der|eines|einer|meines|meiner|deines|deiner|seines|seiner|ihres|ihrer|unseres|unserer|eures|eurer|dieses|dieser|von|vom) /;
+    const glue = L => L.reduce((A, c) => { const p = A[A.length - 1];
+      if (p && tl !== "en" && /^[SO]$/.test(p.r) && p.c === c.c && !PRON1.has(p.w) && /^[SOLX]$/.test(c.r) && GEN.test(c.w)) A[A.length - 1] = { r: p.r, t: p.t + " " + c.t, w: p.w + " " + c.w, c: p.c };
+      else A.push(c); return A }, []);
+    X = glue(X); Y = glue(Y);
+    if (X.length !== Y.length || bag(X) !== bag(Y)) return null;                       // разборщик поделил по-разному — решает advOnly
+    // два главных (und, aber, oder): первое — по этим правилам, всё начиная с союза — как в ключе («… und gratuliere ihr», «…, aber sehr hilfsbereit»)
+    const ky = Y.findIndex(c => c.r === "K" && !c.c);
+    if (ky >= 0) { const kx = X.findIndex(c => c.r === "K" && !c.c);
+      if (kx < 0 || X.slice(kx).map(key).join("|") !== Y.slice(ky).map(key).join("|")) return false;
+      if (X.slice(0, kx).map(key).join("|") === Y.slice(0, ky).map(key).join("|")) return true;
+      return topo(X.slice(0, kx), Y.slice(0, ky), tl, /[?]/.test(end || "") ? "?" : ".") }
+    const split = L => { const s = L.map((c, i) => c.c ? i : -1).filter(i => i >= 0);
+      if (!s.length) return { sub: [], main: L, at: 0 };
+      if (s[s.length - 1] - s[0] + 1 !== s.length) return null;                        // придаточное разорвано
+      if (s[0] !== 0 && s[s.length - 1] !== L.length - 1) return null;                 // придаточное — только в начале или в конце
+      return { sub: L.slice(s[0], s[s.length - 1] + 1), main: L.filter(c => !c.c), at: s[0] === 0 ? -1 : 1 } };
+    const x = split(X), y = split(Y); if (!x || !y) return false;
+    if (x.sub.map(key).join("|") !== y.sub.map(key).join("|")) return false;
+    if (tl === "en") {
+      if (/[?!]/.test(end || "")) return false;                                          // английский вопрос / просьба — только порядок ключа
+      if (Y.some(c => c.r === "V" && /^(is|are|was|were|am|be|s|re|m)$/.test(c.w)) && !x.sub.length) return false;
+      const strip = L => { const m = L.slice(); if (m.length > 2 && m[0].r === "T") m.push(m.shift()); return m.map(key).join("|") };
+      return strip(x.main) === strip(y.main) || x.main.map(key).join("|") === y.main.map(key).join("|");
+    }
+    const vi = L => L.findIndex(c => c.r === "V");
+    const yv = vi(y.main), xv = vi(x.main); if (yv < 0 || xv < 0 || key(x.main[xv]) !== key(y.main[yv])) return false;
+    // сколько частей перед глаголом: 1 — повествовательное (V2), 0 — вопрос «да / нет» и повелительное (глагол первый), W — вопрос со словом (Wann rufst du …)
+    const pre = y.at === -1 ? 0 : yv;
+    if (pre > 1) return false;
+    const wq = pre === 1 && (y.main[0].r === "W" || /[?]/.test(end || ""));         // вопрос со словом: первая часть (Wann, Mit welchem Bus) — на месте
+    if (x.at !== y.at && (pre !== 1 || wq)) return false;                                  // придаточное двигается только в повествовательном
+    if (x.at === -1 ? xv !== 0 : xv !== pre) return false;
+    if (wq && key(x.main[0]) !== key(y.main[0])) return false;
+    if (pre === 0 && y.at !== -1 && xv !== 0) return false;
+    // вторая часть сказуемого в конце: E, второй глагол — и одно слово в конце ключа (schön, warm, gefahren, um), если это не наречие и не местоимение
+    const tail = L => { let k = L.length; while (k > 0 && (L[k - 1].r === "E" || (L[k - 1].r === "V" && k - 1 > vi(L)))) k--; return k };
+    let ye = tail(y.main); const lastW = ye > yv + 1 ? y.main[ye - 1] : null;
+    if (lastW && lastW.w.split(" ").length === 1 && /^\p{Ll}/u.test(lastW.w) && !ADV.has(lastW.t) && !PRON1.has(lastW.w) && !/^(nicht|kein\w*)$/.test(lastW.w) && !FOC.has(lastW.w)) ye--;
+    else if (lastW && /(^| )(als|wie) /.test(lastW.w)) ye--;
+    else if (lastW && /^(zum|zur|nach|ins|ans|aufs|in den|in die|an den|an die|auf den|auf die) /.test(lastW.w + " ") && ye - 1 > yv + 1) ye--;
+    const xe = x.main.length - (y.main.length - ye);
+    if (xe < 0 || x.main.slice(xe).map(key).join("|") !== y.main.slice(ye).map(key).join("|")) return false;   // вторые части сказуемого — в конце, как в ключе
+    if (x.main.slice(0, xe).some(c => c.r === "E") || y.main.slice(0, ye).some(c => c.r === "E")) return false;
+    const F = x.at === -1 || pre === 0 ? null : x.main[0], v0 = y.at === -1 || pre === 0 ? null : y.main[0];
+    if (wq && F) { /* вопросительное слово на месте */ }
+    const S = y.main.find(c => c.r === "S"), sp = S ? S.w : "";
+    const bad1 = c => c.r === "N" || c.r === "V" || c.r === "E" || (c.w.split(" ").length === 1 && FOC.has(c.w)) || /\b(nicht|kein\w*|nie|niemals)\b/.test(c.w) ||
+      c.w === "sich" || (REFL[sp] || []).includes(c.w);
+    if (F && key(F) !== (v0 ? key(v0) : "") && bad1(F)) return false;
+    const MY = y.main.slice(yv + 1, ye), MX = x.main.slice(xv + 1, xe);
+    const isN = c => c.r === "N" || /\b(nicht|kein\w*|nie|niemals)\b/.test(c.w), pr = c => c.w.split(" ").length === 1 && PRON1.has(c.w);
+    if (F && v0 && key(F) !== key(v0)) { const nY = MY.findIndex(isN), fY = MY.findIndex(c => key(c) === key(F)); if (nY >= 0 && fY > nY) return false }   // «nicht am Montag» — не вперёд
+    const want = (v0 && (!F || key(F) !== key(v0)) ? [v0] : []).concat(MY.filter(c => !F || key(c) !== key(F) || (v0 && key(F) === key(v0))));
+    if (F && v0 && key(F) === key(v0)) { /* та же первая часть */ }
+    if (MX.length !== want.length || bag(MX) !== bag(want)) return false;
+    // середина: местами можно менять, но (а) ничего не переходит через nicht, (б) короткие местоимения — раньше остальных (кроме подлежащего),
+    // (в) частица (sogar, auch, nur…) — прямо перед той же частью, что в ключе
+    const side = (L, c) => { const n = L.findIndex(isN); return n < 0 ? 0 : L.indexOf(c) < n ? -1 : L.indexOf(c) > n ? 1 : 0 };
+    const byKey = (L, c) => L.find(z => key(z) === key(c));
+    for (const c of MX) { if (isN(c)) continue; const w = byKey(want, c); if (side(MX, c) !== side(want, w)) return false }
+    for (let i = 0; i < MX.length; i++) if (pr(MX[i]) && MX.slice(0, i).some(c => !pr(c) && c.r !== "S")) {     // бывшая первая часть ключа — не раньше местоимения
+      const wi = MY.findIndex(z => key(z) === key(MX[i])); if (wi < 0 || !MY.slice(0, wi).some(c => !pr(c) && c.r !== "S")) return false }
+    // короткие местоимения — в том же порядке, что в ключе, подлежащее-местоимение — первым из них (zieht sie sich, не zieht sich sie)
+    const prs = L => L.filter(pr).map(key).join("|"), wantP = want.filter(pr);
+    if (prs(MX) !== prs(want) && !(S && pr(S) && prs(MX) === [S].concat(wantP.filter(c => key(c) !== key(S))).map(key).join("|"))) return false;
+    if (S && !pr(S)) { const sx = MX.findIndex(c => key(c) === key(S));
+      if (sx >= 0) { const sy = MY.findIndex(c => key(c) === key(S));
+        if (sy >= 0) { for (let i = 0; i < MX.length; i++) { const c = MX[i]; if (i === sx || !MY.some(z => key(z) === key(c))) continue;
+            const j = MY.findIndex(z => key(z) === key(c)); if ((i < sx) !== (j < sy)) return false } }
+        else if (MX.slice(0, sx).some(c => !pr(c))) return false } }
+    // бывшая первая часть ключа (Seit zehn Minuten) — после подлежащего (Unter dem Bett sucht mein Bruder seit zehn Minuten …)
+    if (v0 && F && key(F) !== key(v0) && S && !pr(S) && key(S) !== key(v0) && key(S) !== key(F)) {
+      const kv = MX.findIndex(c => key(c) === key(v0)), ks = MX.findIndex(c => key(c) === key(S)); if (ks >= 0 && kv >= 0 && kv < ks) return false }
+    if (MX.length && PART.has(MX[MX.length - 1].w) && !(MY.length && key(MY[MY.length - 1]) === key(MX[MX.length - 1])) && MX.length > 1) return false;
+    const foc = L => L.map((c, i) => c.w.split(" ").length === 1 && FOC.has(c.w) ? c.w + ">" + (L[i + 1] ? key(L[i + 1]) : "") : null).filter(Boolean).sort().join("|");
+    if (foc(MX) !== foc(want)) return false;
+    return true;
+  }
+  K.topo = topo;
+  /* 17.12: запятые на границах придаточных — как в ключе: кусок ключа между запятыми ищется в ответе целиком, по краям ставится запятая */
+  function commas(s, ref) {
+    const W = x => x.toLowerCase().replace(/[.,!?;:]/g, " ").split(/\s+/).filter(Boolean);
+    const w = s.replace(/[.!?]\s*$/, "").replace(/,/g, " ").split(/\s+/).filter(Boolean), lw = w.map(x => W(x)[0] || ""), end = (/[.!?]\s*$/.exec(s) || [""])[0];
+    const cut = new Set();
+    String(ref).replace(/[.!?]\s*$/, "").split(",").map(W).filter(g => g.length && g.length < lw.length).forEach(g => {
+      for (let i = 0; i + g.length <= lw.length; i++) if (g.every((z, k) => lw[i + k] === z)) { if (i > 0) cut.add(i - 1); if (i + g.length < lw.length) cut.add(i + g.length - 1); break }
+    });
+    return w.map((x, i) => cut.has(i) ? x + "," : x).join(" ") + end;
   }
   K.order = async function (r, P) {
     if (!r || !r.pend) return r;
@@ -217,17 +339,49 @@
     let good = false, kern = false;
     if (P && P.analyze) try {
       const end = (/[?!]\s*$/.exec(r.best) || ["."])[0].trim();
-      const sS = S.map((t, i) => M[i] !== undefined && M[i] >= 0 ? T[M[i]].o : t.o).join(" ").replace(/^./, c => c.toUpperCase()) + end, sT = T.map(t => t.o).join(" ") + end;
+      let sS = S.map((t, i) => M[i] !== undefined && M[i] >= 0 && !(M[i] === 0 && i > 0) ? T[M[i]].o : M[i] === 0 && i > 0 && /^\p{Lu}/u.test(T[0].o) && !/^\p{Lu}/u.test(t.o) ? T[0].o.toLowerCase() : t.o).join(" ").replace(/^./, c => c.toUpperCase()) + end, sT = T.map(t => t.o).join(" ") + end;
+      sS = commas(sS, r.best || sT); sT = commas(sT, r.best || sT);
       const [a, b] = await Promise.all([P.analyze(sS, o.tl), P.analyze(sT, o.tl)]);
       if (a && b && a.ch && b.ch) { kern = true;
-        const bl = x => x.ch.filter(c => c.r !== "P").map(c => ({ r: c.r, t: tok(c.t).map(z => hc(z.w, o.tl)).join(" ") }));
+        // 17.12: часть, которая по разбору зависит от существительного соседней части (nmod: «einen Paten aus der Oberstufe», «die Schwester meiner Freundin»;
+        // сравнение «besser als die Stadt»), склеивается с ней — переставлять их по отдельности нельзя
+        const dep = an => { try {
+          const p = an.p, W = p.w, T = p.toks, s = an.s; let cur = 0;
+          const spans = an.ch.map(c => { const i = s.indexOf(c.t, cur); if (i < 0) return null; cur = i + c.t.length; return [i, cur] });
+          if (spans.some(x => !x)) return an.ch;
+          const at = W.map(x => { const t = T[x.tok]; return t ? t.a : -1 });
+          const blk = W.map((x, k) => spans.findIndex(([a, b]) => at[k] >= a && at[k] < b));
+          const out = []; an.ch.forEach((c, ci) => {
+            const mine = W.map((x, k) => k).filter(k => blk[k] === ci), root = mine.filter(k => blk[W[k].h - 1] !== ci);
+            const prev = out[out.length - 1], pi = prev ? prev._i : -1;
+            const first = W[mine[0]], startsOk = first && (first.up === "ADP" || /^(als|wie)$/i.test(first.f) || /^(des|der|eines|einer|meines|meiner|deines|deiner|seines|seiner|ihres|ihrer|unseres|unserer|eures|eurer|dieses|dieser)$/i.test(first.f));
+            const glue = startsOk && prev && c.r !== "P" && prev.r !== "P" && !/^[VEKBN]$/.test(c.r) && !/^[VEKBNP]$/.test(prev.r) && root.length === 1 &&
+              blk[W[root[0]].h - 1] === pi && /^(nmod|appos|obl|advmod|amod|acl)/.test(W[root[0]].rel) &&
+              (/^nmod|^appos|^acl/.test(W[root[0]].rel) || /^(als|wie)\b/i.test(c.t)) && W[W[root[0]].h - 1] && /^(NOUN|PROPN|ADJ|PRON)$/.test(W[W[root[0]].h - 1].up);
+            if (glue) { prev.t += " " + c.t; prev._j = ci }
+            else out.push(Object.assign({}, c, { _i: ci }));
+            if (glue) prev._i = ci;
+          });
+          return out } catch (e) { return an.ch } };
+        a.ch = dep(a); b.ch = dep(b);
+        const bl = x => x.ch.filter(c => c.r !== "P").map(c => ({ r: c.r, t: tok(c.t, o.tl).map(z => hc(z.w, o.tl)).join(" "), w: tok(c.t, o.tl).map(z => z.w).join(" "), c: c.c ? 1 : 0 }));
         const X = bl(a), Y = bl(b), sk = c => /^[VEKB]$/.test(c.r) || CONJ.has(c.t);
-        if (X.length === Y.length && X.every((c, i) => sk(c) === sk(Y[i]) && (!sk(c) || c.t === Y[i].t))) {
+        const ques = false;                                                  // 17.12: прежнее правило («каркас на месте, остальное как угодно») больше не нужно
+        if (ques && X.length === Y.length && X.every((c, i) => sk(c) === sk(Y[i]) && (!sk(c) || c.t === Y[i].t))) {
           const ms = L => L.filter(c => !sk(c)).map(c => c.t).sort().join("|"); good = ms(X) === ms(Y);
         }
+        // 17.12: немецкое повествовательное — по правилам порядка (topo): другие верные порядки — да («Weil …, ruft …», «Den Techniker ruft …»),
+        // «nicht kommt der Elektriker …», «Mich ziehe ich …», «… nicht am Montag …» — нет (раньше проходили: каркас на месте, остальное — как угодно)
+        let tp = null;
+        // разбор, которому нельзя верить: существительное с большой буквы помечено прилагательным («Meine Schwester Geburtstag» как одна часть)
+        const shaky = an => an.p && an.p.w.some((x, k) => k > 0 && x.xp === "ADJA" && /^\p{Lu}/u.test(x.f));
+        if (!good && !ques && !shaky(a) && !shaky(b)) { tp = topo(X, Y, o.tl, end); good = !!tp }
+        if (!good && tp === null) good = o.tl !== "en" && advOnly(r) && advSafe(r, Y);
+        if (K.dbg) K.dbg({ sS, sT, X, Y, good, tp });
+        kern = "topo";                                                     // при разборщике решают правила порядка; «наречие куда угодно» (advOnly) — только без него
       }
     } catch (e) { good = false; kern = false }
-    if (!good) good = advOnly(r);                                 // наречие (schon, auch, heute…) внутри той же части — место свободное; разборщик тут бывает строже, чем нужно
+    if (!good && kern !== "topo") good = advOnly(r);              // наречие (schon, auch, heute…) внутри той же части — место свободное; разборщик тут бывает строже, чем нужно
     const q = Object.assign({}, r, { pend: 0, toks: r.toks.map(t => Object.assign({}, t)) });
     if (good) { q.toks.forEach(t => { if (t.st === "mv") { t.st = "ok"; t.why = "order" } }); q.order = 1; q.res = q.toks.some(t => t.st === "near") ? "near" : "ok" }
     else { q.res = kern ? "bad" : "near"; q.order = -1 }               // разборщик видит, что сдвинут глагол или союз, — это ошибка порядка

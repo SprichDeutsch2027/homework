@@ -190,6 +190,8 @@ def build(keys, tl="de", plan="", pages=()):
         res[num] = o
         if num in pi and o["m"] in ("items", "match") and pi[num] and len(o["a"]) != pi[num]:
             warn.append(f"{num}: в ключе {len(o['a'])} пунктов, на странице {pi[num]}")
+    import key_variants                            # 17.12: метки «weil:», «+R:» перед ответом снимаются, варианты с «…» достраиваются
+    key_variants.fix({"ex": res})
     for r in bank_warn(res, pages): warn.append(r)
     G, used = gram_all(tl), []                     # темы Грамматики сайта, что встречаются в уроке: название, уровень, грани (для панели сбоку)
     for o in res.values():

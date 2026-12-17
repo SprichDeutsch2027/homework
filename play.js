@@ -558,12 +558,15 @@
      Цвет строки (fx-ok / fx-wr) считается из самих кирпичиков — одинаков у преподавателя и ученика в видеоуроке и после перезагрузки. */
   const bkText = b => [...b.querySelectorAll(".ia-chip")].map(c => txt(c)).filter(Boolean).join(" ").replace(/\s+([,.!?;:…])/g, "$1").replace(/([¿¡„«])\s+/g, "$1");
   var BKP = null;
-  function bkLoad() { return BKP || (BKP = Promise.all([["sdcheck.js?v=1", "sdCheck"], ["parse.js?v=2", "sdParse"]].map(([src, nm]) => new Promise(res => { if (window[nm]) return res(window[nm]);
+  function bkLoad() { return BKP || (BKP = Promise.all([["sdcheck.js?v=2", "sdCheck"], ["parse.js?v=2", "sdParse"]].map(([src, nm]) => new Promise(res => { if (window[nm]) return res(window[nm]);
     const sc = document.createElement("script"); sc.src = PBASE + src; sc.onload = () => res(window[nm] || null); sc.onerror = () => res(null); document.head.appendChild(sc) })))) }
   function bkState(g, it, b) {                // "" | part | chk (Sprich-Kern думает) | fill (ключа нет) | ok | bad
     const left = b.parentNode && b.parentNode.querySelector(".ia-parts .ia-chip:not(.ia-used)"), t = bkText(b);
     if (!sNorm(t)) return ""; if (left) return "part";
     const K = itemKey(g, it); if (!K) return "fill";
+    // 17.12: кирпичик-знак («?», «!», «.») — только последним (раньше «hast Zeit du ? jetzt» засчитывалось: знаки при сравнении не видны)
+    const cs = [...b.querySelectorAll(".ia-chip")].map(c => txt(c).trim()).filter(Boolean);
+    if (cs.slice(0, -1).some(c => /^[?!.…]+$/.test(c))) return "bad";
     if (K.map(sNorm).includes(sNorm(t))) return "ok";
     const C = b._bkC; if (C && C.t === t) return C.st;
     b._bkC = { t, st: "chk" };
@@ -2039,7 +2042,7 @@
   const vScript = (src, name) => new Promise(res => { if (window[name]) return res(window[name]);
     const sc = document.createElement("script"); sc.src = PBASE + src; sc.onload = () => res(window[name] || null); sc.onerror = () => res(null); document.head.appendChild(sc) });
   let CKp = null, PRp = null;
-  const ckGet = () => CKp || (CKp = vScript("sdcheck.js?v=1", "sdCheck"));
+  const ckGet = () => CKp || (CKp = vScript("sdcheck.js?v=2", "sdCheck"));
   const prGet = () => PRp || (PRp = vScript("parse.js?v=2", "sdParse"));
   const srcOf = d => { const p = d.host.closest ? (d.host.matches && d.host.matches("p") ? d.host : d.host.closest("p")) : null; if (!p) return "";
     let s = ""; for (const nd of p.childNodes) { if (nd.nodeType === 1 && nd.tagName === "BR") break; if (nd.nodeType === 3 || (nd.nodeType === 1 && !nd.classList.contains("n"))) s += nd.textContent } return s };

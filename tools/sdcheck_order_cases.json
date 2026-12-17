@@ -1,0 +1,371 @@
+[
+[
+"ok",
+"mein Mitbewohner ruft den Techniker an weil der Fernseher nicht geht",
+[
+"Mein Mitbewohner ruft den Techniker an, weil der Fernseher nicht geht."
+]
+],
+[
+"ok",
+"weil der Fernseher nicht geht ruft mein Mitbewohner den Techniker an",
+[
+"Mein Mitbewohner ruft den Techniker an, weil der Fernseher nicht geht."
+]
+],
+[
+"ok",
+"den Techniker ruft mein Mitbewohner an weil der Fernseher nicht geht",
+[
+"Mein Mitbewohner ruft den Techniker an, weil der Fernseher nicht geht."
+]
+],
+[
+"bad",
+"mein Mitbewohner ruft an den Techniker weil der Fernseher nicht geht",
+[
+"Mein Mitbewohner ruft den Techniker an, weil der Fernseher nicht geht."
+]
+],
+[
+"bad",
+"mein Mitbewohner ruft den Techniker an weil der Fernseher geht nicht",
+[
+"Mein Mitbewohner ruft den Techniker an, weil der Fernseher nicht geht."
+]
+],
+[
+"bad",
+"weil der Fernseher nicht geht mein Mitbewohner ruft den Techniker an",
+[
+"Mein Mitbewohner ruft den Techniker an, weil der Fernseher nicht geht."
+]
+],
+[
+"bad",
+"der Fernseher weil nicht geht ruft mein Mitbewohner den Techniker an",
+[
+"Mein Mitbewohner ruft den Techniker an, weil der Fernseher nicht geht."
+]
+],
+[
+"ok",
+"der Elektriker kommt am Montag nicht vorbei",
+[
+"Am Montag kommt der Elektriker nicht vorbei."
+]
+],
+[
+"bad",
+"der Elektriker kommt nicht am Montag vorbei",
+[
+"Am Montag kommt der Elektriker nicht vorbei."
+]
+],
+[
+"bad",
+"nicht kommt der Elektriker am Montag vorbei",
+[
+"Am Montag kommt der Elektriker nicht vorbei."
+]
+],
+[
+"bad",
+"vorbei kommt der Elektriker am Montag nicht",
+[
+"Am Montag kommt der Elektriker nicht vorbei."
+]
+],
+[
+"ok",
+"heute kann ich ihn nicht anrufen",
+[
+"Ich kann ihn heute nicht anrufen."
+]
+],
+[
+"bad",
+"ich kann heute ihn nicht anrufen",
+[
+"Heute kann ich ihn nicht anrufen."
+]
+],
+[
+"bad",
+"ich kann ihn nicht heute anrufen",
+[
+"Ich kann ihn heute nicht anrufen."
+]
+],
+[
+"ok",
+"weil die Dusche undicht ist dusche ich heute nicht",
+[
+"Heute dusche ich nicht, weil die Dusche undicht ist."
+]
+],
+[
+"ok",
+"ich dusche heute nicht weil die Dusche undicht ist",
+[
+"Heute dusche ich nicht, weil die Dusche undicht ist."
+]
+],
+[
+"bad",
+"heute ich dusche nicht weil die Dusche undicht ist",
+[
+"Heute dusche ich nicht, weil die Dusche undicht ist."
+]
+],
+[
+"bad",
+"heute dusche ich nicht weil die Dusche ist undicht",
+[
+"Heute dusche ich nicht, weil die Dusche undicht ist."
+]
+],
+[
+"ok",
+"den Schlüssel hat mir der Hausmeister nicht gegeben",
+[
+"Der Hausmeister hat mir den Schlüssel nicht gegeben."
+]
+],
+[
+"ok",
+"den Schlüssel hat der Hausmeister mir nicht gegeben",
+[
+"Der Hausmeister hat mir den Schlüssel nicht gegeben."
+]
+],
+[
+"bad",
+"der Hausmeister hat mir nicht den Schlüssel gegeben",
+[
+"Der Hausmeister hat mir den Schlüssel nicht gegeben."
+]
+],
+[
+"bad",
+"der Hausmeister hat gegeben mir den Schlüssel nicht",
+[
+"Der Hausmeister hat mir den Schlüssel nicht gegeben."
+]
+],
+[
+"bad",
+"Lena lädt Paul am Sonntag zum Essen ein",
+[
+"Am Sonntag lädt Paul Lena zum Essen ein."
+]
+],
+[
+"ok",
+"die Schwester meiner Freundin zeigt mir heute die Altstadt",
+[
+"Heute zeigt mir die Schwester meiner Freundin die Altstadt."
+]
+],
+[
+"bad",
+"die Schwester zeigt mir heute meiner Freundin die Altstadt",
+[
+"Heute zeigt mir die Schwester meiner Freundin die Altstadt."
+]
+],
+[
+"bad",
+"mich ziehe ich am Morgen schnell an",
+[
+"Am Morgen ziehe ich mich schnell an."
+]
+],
+[
+"ok",
+"ich ziehe mich am Morgen schnell an",
+[
+"Am Morgen ziehe ich mich schnell an."
+]
+],
+[
+"bad",
+"sogar tut mir bei dieser Kälte die Nase weh",
+[
+"Bei dieser Kälte tut mir sogar die Nase weh."
+]
+],
+[
+"ok",
+"wir sind am Wochenende nicht zu Hause",
+[
+"Am Wochenende sind wir nicht zu Hause."
+]
+],
+[
+"ok",
+"leider gibt es im Keller keinen Strom mehr",
+[
+"Im Keller gibt es leider keinen Strom mehr."
+]
+],
+[
+"ok",
+"jetzt braucht meine Oma keinen neuen Kühlschrank mehr",
+[
+"Meine Oma braucht jetzt keinen neuen Kühlschrank mehr."
+]
+],
+[
+"ok",
+"Because it rains we stay at home",
+[
+"We stay at home because it rains."
+],
+"en"
+],
+[
+"ok",
+"Today I can't find the milk",
+[
+"I can't find the milk today."
+],
+"en"
+],
+[
+"bad",
+"In April Ben's birthday is",
+[
+"Ben's birthday is in April."
+],
+"en"
+],
+[
+"bad",
+"Home we stay because it rains",
+[
+"We stay at home because it rains."
+],
+"en"
+],
+[
+"bad",
+"nach dem Spielplatz zieht sich sie um schnell",
+[
+"Nach dem Spielplatz zieht sie sich schnell um."
+]
+],
+[
+"ok",
+"schnell zieht sie sich nach dem Spielplatz um",
+[
+"Nach dem Spielplatz zieht sie sich schnell um."
+]
+],
+[
+"bad",
+"nach der Prüfung sind gefahren ans Meer meine Freunde",
+[
+"Nach der Prüfung sind meine Freunde ans Meer gefahren."
+]
+],
+[
+"ok",
+"meine Freunde sind nach der Prüfung ans Meer gefahren",
+[
+"Nach der Prüfung sind meine Freunde ans Meer gefahren."
+]
+],
+[
+"bad",
+"das Wetter ist schön am Montag",
+[
+"Am Montag ist das Wetter schön."
+]
+],
+[
+"ok",
+"das Wetter ist am Montag schön",
+[
+"Am Montag ist das Wetter schön."
+]
+],
+[
+"bad",
+"hast Zeit du jetzt",
+[
+"Hast du jetzt Zeit?"
+]
+],
+[
+"bad",
+"hast jetzt du Zeit",
+[
+"Hast du jetzt Zeit?"
+]
+],
+[
+"bad",
+"hast du Zeit jetzt",
+[
+"Hast du jetzt Zeit?"
+]
+],
+[
+"bad",
+"die Einladungen habt wann ihr verschickt",
+[
+"Wann habt ihr die Einladungen verschickt?"
+]
+],
+[
+"bad",
+"wann ihr habt die Einladungen verschickt",
+[
+"Wann habt ihr die Einladungen verschickt?"
+]
+],
+[
+"bad",
+"Ihnen tut heute was weh",
+[
+"Was tut Ihnen heute weh?"
+]
+],
+[
+"bad",
+"laden zuerst Sie den Akku bitte",
+[
+"Laden Sie bitte zuerst den Akku!"
+]
+],
+[
+"ok",
+"laden Sie zuerst bitte den Akku",
+[
+"Laden Sie bitte zuerst den Akku!"
+]
+],
+[
+"ok",
+"ich fahre am Sonntag zu meiner Tante und gratuliere ihr",
+[
+"Am Sonntag fahre ich zu meiner Tante und gratuliere ihr."
+]
+],
+[
+"bad",
+"yesterday did you write to the Italian distributor",
+[
+"Did you write to the Italian distributor yesterday?"
+],
+"en"
+],
+[
+"ok",
+"die Party fängt um acht am Freitag an",
+[
+"Die Party fängt am Freitag um acht an."
+]
+]
+]
