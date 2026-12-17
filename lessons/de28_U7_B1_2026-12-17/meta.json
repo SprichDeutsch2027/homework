@@ -1,0 +1,309 @@
+{
+ "slug": "de28_U7_B1_2026-12-17",
+ "date": "2026-12-17",
+ "date_h": "17.12.2026",
+ "id": "de28_U7",
+ "level": "B1",
+ "title": "Haustiere · урок 7",
+ "stufe": "B1",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "das Haustier",
+   "f": "die Haustiere",
+   "tr": "домашнее животное",
+   "ex": "Habt ihr ein Haustier?",
+   "ext": "У вас есть домашнее животное?",
+   "k": "c"
+  },
+  {
+   "w": "füttern",
+   "tr": "кормить (животное)",
+   "ex": "Ich füttere die Katze morgens.",
+   "ext": "Я кормлю кошку утром.",
+   "k": "c"
+  },
+  {
+   "w": "der Welpe",
+   "f": "die Welpen (n-Dekl.: den Welpen)",
+   "tr": "щенок",
+   "ex": "Der Welpe schläft im Korb.",
+   "ext": "Щенок спит в корзинке.",
+   "k": "c"
+  },
+  {
+   "w": "beißen",
+   "f": "hat gebissen",
+   "tr": "кусать(ся)",
+   "ex": "Beißt dein Hund?",
+   "ext": "Твоя собака кусается?",
+   "k": "c"
+  },
+  {
+   "w": "das Halsband",
+   "f": "die Halsbänder",
+   "tr": "ошейник",
+   "ex": "Das Halsband ist zu eng.",
+   "ext": "Ошейник слишком тесный.",
+   "k": "c"
+  },
+  {
+   "w": "das Herrchen",
+   "f": "die Herrchen",
+   "tr": "хозяин (собаки)",
+   "ex": "Der Hund wartet auf sein Herrchen.",
+   "ext": "Собака ждёт своего хозяина.",
+   "k": "c"
+  },
+  {
+   "w": "das Frauchen",
+   "f": "die Frauchen",
+   "tr": "хозяйка (собаки)",
+   "ex": "Sein Frauchen ruft ihn.",
+   "ext": "Его хозяйка зовёт его.",
+   "k": "c"
+  },
+  {
+   "w": "erziehen",
+   "f": "hat erzogen",
+   "tr": "воспитывать",
+   "ex": "Wir erziehen den Hund ohne Stress.",
+   "ext": "Мы воспитываем собаку без стресса.",
+   "k": "c"
+  },
+  {
+   "w": "sich (Dat.) anschaffen",
+   "f": "hat angeschafft",
+   "tr": "завести (животное), приобрести",
+   "ex": "Wir schaffen uns einen Hund an.",
+   "ext": "Мы заводим собаку.",
+   "k": "c"
+  },
+  {
+   "w": "treu",
+   "tr": "верный",
+   "ex": "Mein Hund ist sehr treu.",
+   "ext": "Моя собака очень верная.",
+   "k": "c"
+  },
+  {
+   "w": "weglaufen",
+   "f": "ist weggelaufen",
+   "tr": "убежать",
+   "ex": "Unsere Katze ist weggelaufen.",
+   "ext": "Наша кошка убежала.",
+   "k": "c"
+  },
+  {
+   "w": "das Fell",
+   "f": "die Felle",
+   "tr": "шерсть (животного)",
+   "ex": "Die Katze hat weiches Fell.",
+   "ext": "У кошки мягкая шерсть.",
+   "k": "c"
+  },
+  {
+   "w": "die Pfote",
+   "f": "die Pfoten",
+   "tr": "лапа",
+   "ex": "Der Hund hat nasse Pfoten.",
+   "ext": "У собаки мокрые лапы.",
+   "k": "c"
+  },
+  {
+   "w": "das Leckerli",
+   "f": "die Leckerlis",
+   "tr": "лакомство для животного",
+   "ex": "Er bekommt ein Leckerli.",
+   "ext": "Он получает лакомство.",
+   "k": "c"
+  },
+  {
+   "w": "stubenrein",
+   "tr": "приученный к туалету",
+   "ex": "Der Welpe ist noch nicht stubenrein.",
+   "ext": "Щенок ещё не приучен к туалету.",
+   "k": "c"
+  },
+  {
+   "w": "versorgen",
+   "f": "hat versorgt",
+   "tr": "ухаживать, обеспечивать всем нужным",
+   "ex": "Wer versorgt die Katze im Urlaub?",
+   "ext": "Кто присмотрит за кошкой в отпуске?",
+   "k": "s"
+  },
+  {
+   "w": "verspielt",
+   "tr": "игривый",
+   "ex": "Der junge Kater ist sehr verspielt.",
+   "ext": "Молодой кот очень игривый.",
+   "k": "s"
+  },
+  {
+   "w": "zutraulich",
+   "tr": "доверчивый (к людям)",
+   "ex": "Die Katze ist sehr zutraulich.",
+   "ext": "Кошка очень доверчивая.",
+   "k": "s"
+  },
+  {
+   "w": "der Kotbeutel",
+   "f": "die Kotbeutel",
+   "tr": "пакет для уборки за собакой",
+   "ex": "Hast du einen Kotbeutel dabei?",
+   "ext": "У тебя есть с собой пакет?",
+   "k": "s"
+  },
+  {
+   "w": "anhänglich",
+   "tr": "привязчивый, ласковый",
+   "ex": "Unser Hund ist sehr anhänglich.",
+   "ext": "Наша собака очень привязчивая.",
+   "k": "s"
+  },
+  {
+   "w": "die Leinenpflicht",
+   "tr": "обязанность водить на поводке",
+   "ex": "Im Park gilt Leinenpflicht.",
+   "ext": "В парке собак водят на поводке.",
+   "k": "s"
+  },
+  {
+   "w": "Gassi gehen",
+   "f": "ist Gassi gegangen",
+   "tr": "гулять с собакой",
+   "ex": "Ich gehe mit dem Hund Gassi.",
+   "ext": "Я гуляю с собакой.",
+   "k": "s"
+  },
+  {
+   "w": "das Katzenklo",
+   "f": "die Katzenklos",
+   "tr": "кошачий лоток",
+   "ex": "Das Katzenklo steht im Bad.",
+   "ext": "Кошачий лоток стоит в ванной.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "das Haustier",
+   "uk": "домашня тварина",
+   "ru": "домашнее животное"
+  },
+  {
+   "w": "füttern",
+   "uk": "годувати",
+   "ru": "кормить"
+  },
+  {
+   "w": "der Welpe",
+   "uk": "цуценя",
+   "ru": "щенок"
+  },
+  {
+   "w": "beißen",
+   "uk": "кусати",
+   "ru": "кусать(ся)"
+  },
+  {
+   "w": "das Halsband",
+   "uk": "нашийник",
+   "ru": "ошейник"
+  },
+  {
+   "w": "das Herrchen",
+   "uk": "господар (собаки)",
+   "ru": "хозяин (собаки)"
+  },
+  {
+   "w": "das Frauchen",
+   "uk": "господиня (собаки)",
+   "ru": "хозяйка (собаки)"
+  },
+  {
+   "w": "erziehen",
+   "uk": "виховувати",
+   "ru": "воспитывать"
+  },
+  {
+   "w": "anschaffen",
+   "uk": "завести (тварину), придбати",
+   "ru": "завести (животное), приобрести"
+  },
+  {
+   "w": "treu",
+   "uk": "вірний",
+   "ru": "верный"
+  },
+  {
+   "w": "weglaufen",
+   "uk": "втекти",
+   "ru": "убежать"
+  },
+  {
+   "w": "das Fell",
+   "uk": "шерсть (тварини)",
+   "ru": "шерсть (животного)"
+  },
+  {
+   "w": "die Pfote",
+   "uk": "лапа",
+   "ru": "лапа"
+  },
+  {
+   "w": "das Leckerli",
+   "uk": "ласощі для тварини",
+   "ru": "лакомство для животного"
+  },
+  {
+   "w": "stubenrein",
+   "uk": "привчений до туалету",
+   "ru": "приученный к туалету"
+  },
+  {
+   "w": "versorgen",
+   "uk": "доглядати, забезпечувати",
+   "ru": "ухаживать, обеспечивать"
+  },
+  {
+   "w": "verspielt",
+   "uk": "грайливий",
+   "ru": "игривый"
+  },
+  {
+   "w": "zutraulich",
+   "uk": "довірливий",
+   "ru": "доверчивый"
+  },
+  {
+   "w": "der Kotbeutel",
+   "uk": "пакет для собачих екскрементів",
+   "ru": "пакет для уборки за собакой"
+  },
+  {
+   "w": "anhänglich",
+   "uk": "прив'язливий",
+   "ru": "привязчивый, ласковый"
+  },
+  {
+   "w": "die Leinenpflicht",
+   "uk": "обов'язковий повідець",
+   "ru": "обязанность водить на поводке"
+  },
+  {
+   "w": "Gassi gehen",
+   "uk": "вигулювати собаку",
+   "ru": "выгуливать собаку"
+  },
+  {
+   "w": "das Katzenklo",
+   "uk": "котячий лоток",
+   "ru": "кошачий лоток"
+  }
+ ]
+}
