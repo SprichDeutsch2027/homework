@@ -1060,6 +1060,22 @@
     bkSay(msg, link);
   }
 
+  /* 17.12 (просьба преподавателя): слова из пометок и доски урока — сами, без вопросов, в Корзинку и в тренажёр (mn.js, когда пометка «сложилась» в значок).
+     Вошёл — в Корзинку учётной записи (облако, страница «Корзинка»); без входа — в корзинку внизу без окна «что сделать со словами» (ask: 0).
+     И всегда — во «входящие» тренажёра (wr_inbox): тренажёр заберёт их сам при следующем входе. Возвращает, сколько слов новых. */
+  window.siteBkAuto = async (words, src) => {
+    const W = (words || []).filter(o => o && typeof o.w === "string" && o.w.trim() && (o.tl === "de" || o.tl === "en")).slice(0, 12).map(o => ({ w: o.w.trim().slice(0, 60), tl: o.tl, ex: String(o.ex || "").slice(0, 300), tr: o.tr && (o.tr.ru || o.tr.uk) ? o.tr : null, lem: "" }));
+    if (!W.length) return 0;
+    for (const o of W) if (!o.tr) { const r = await trLook(o.w, o.tl, o.ex || o.w).catch(() => null); if (r && r.tr && (r.tr.ru || r.tr.uk)) { o.tr = r.tr; o.lem = r.lem || "" } }
+    const at = Date.now(), mk = o => ({ w: o.w, lem: o.lem || "", tr: o.tr || { ru: "", uk: "" }, ex: o.ex, tl: o.tl, at, src: String(src || document.title).slice(0, 80) });
+    let n = 0;
+    if (accGet()) { const sv = saved(); W.forEach(o => { if (!sv.some(x => same(x, o))) { sv.push(mk(o)); n++ } });
+      if (n) { jset("sd_saved", sv); accPut("basket", sv); window.dispatchEvent(new CustomEvent("sd-acc-data")) } }
+    else { const l = jget("sd_basket"); W.forEach(o => { if (l.length < BMAX && !l.some(x => same(x, o))) { l.push(Object.assign(mk(o), { pg: curPage, pid: PGID, ask: 0, v: 2 })); n++ } }); if (n) { jset("sd_basket", l); bkFold(true); bkDraw() } }      // свёрнутой «🧺 N» — не закрывает урок
+    const box = jget("wr_inbox"); let m = 0; W.forEach(o => { if (!box.some(b => same(b, o))) { box.push(mk(o)); m++ } }); if (m) jset("wr_inbox", box);
+    return Math.max(n, m);
+  };
+
   /* ---- окно «что сделать со словами» при уходе со страницы ---- */
   const ask = document.createElement("div"); ask.className = "sask"; ask.hidden = true; ask.setAttribute("role", "dialog"); ask.setAttribute("aria-modal", "true");
   let askGo = null;
@@ -3779,7 +3795,7 @@
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     const reg = () => navigator.serviceWorker.register(BASE + "sw.js", { scope: BASE }).catch(() => { });
     document.readyState === "complete" ? setTimeout(reg, 1500) : addEventListener("load", () => setTimeout(reg, 1500), { once: true }) }
-  if (where().key === "lpart" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mn.js?v=19"; s.defer = true; document.body.appendChild(s) }
+  if (where().key === "lpart" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mn.js?v=20"; s.defer = true; document.body.appendChild(s) }
   /* самопроверка ЕПД (.sc-bar, 13.12): после «Проверить» кнопка становится «Скрыть ответы» — повторное нажатие прячет ключ (раньше ответы раскрывались и не закрывались) */
   document.addEventListener("click", e => {
     const c = e.target.closest && e.target.closest(".sc-chk"); if (!c || c.disabled) return; const bar = c.closest(".sc-bar"), k = bar && bar.querySelector(".sc-key");
@@ -3794,7 +3810,7 @@
   function gmLoad() { if (window.__gmLoaded) return; window.__gmLoaded = 1;
     /* 14.12: страницу показываем, когда play.js разложил урок по карточкам и (на большом экране) собрал круг — событие gm:ring; не дольше 0,9 с после play.js */
     hold("gm"); let ringed = false; document.addEventListener("gm:ring", () => { ringed = true; rel("gm") }, { once: true });
-    ["ring.js?v=5", "play.js?v=59"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
+    ["ring.js?v=5", "play.js?v=60"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
       if (i) s.onload = s.onerror = () => { const t0 = Date.now(), R_ = document.documentElement;
         const chk = () => { if (ringed) return; const g = window.__gm;
           if (g && !g.started && Date.now() - t0 < 1500) return requestAnimationFrame(chk);      // play.js ждёт слой упражнений (ia:ready) или load
