@@ -661,7 +661,7 @@
       if (typeof P !== "undefined" && P && P.tl) return P.tl;
       return LS("wr_cur_tl") || "de" } } catch (e) { }
     const p = decodeURIComponent(location.pathname);
-    if (/\/en\d|\/en_|\/english/i.test(p)) return "en";
+    if (/\/(en|be)\d|\/en_|\/english/i.test(p)) return "en";   // 17.12: be… — Business English
     if (/\/de\d|\/de_|\/dtz/i.test(p)) return "de";
     return document.documentElement.lang === "en" ? "en" : "de";
   }
