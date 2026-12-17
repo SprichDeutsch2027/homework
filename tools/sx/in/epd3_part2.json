@@ -1,0 +1,60 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "epd3_part2_0",
+   "s": "Die Mail wird gesendet.",
+   "src": "part2.html"
+  },
+  {
+   "id": "epd3_part2_1",
+   "s": "Die Mail wurde gesendet.",
+   "src": "part2.html"
+  },
+  {
+   "id": "epd3_part2_2",
+   "s": "Die Mail ist gesendet worden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "epd3_part2_3",
+   "s": "Die Mail muss gesendet werden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "epd3_part2_4",
+   "s": "Das ist leicht zu lösen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "epd3_part2_5",
+   "s": "Das lässt sich lösen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "epd3_part2_6",
+   "s": "Das ist lösbar.",
+   "src": "part2.html"
+  },
+  {
+   "id": "epd3_part2_7",
+   "s": "Man löst das.",
+   "src": "part2.html"
+  },
+  {
+   "id": "epd3_part2_8",
+   "s": "Wer? · Was sagt man?",
+   "src": "part2.html"
+  },
+  {
+   "id": "epd3_part2_9",
+   "s": "Er soll krank sein.",
+   "src": "part2.html"
+  },
+  {
+   "id": "epd3_part2_10",
+   "s": "Sie will nichts gesehen haben.",
+   "src": "part2.html"
+  }
+ ]
+}
