@@ -35,6 +35,9 @@ v8 (16.12, «чёрный ящик» урока — план «Sprich-Kern на 
   ночная расшифровка (tape_loop)           → data/<день>/<ученик>.tchx {id, text, lang, words} — когда Mac свободен (как ночной переслух),
                                              язык определяется сам (преподаватель говорит по-русски, по-украински и по-немецки вперемешку).
 
+v15 (17.12, замер на уроке: «слух» держал 5,5 ГБ из 8, Mac уходил в своп 4 ГБ, распознавание ×1,9 от длины фразы): запас памяти MLX
+  ограничен (kern.json mlx_cache_mb, 512 МБ) — раньше после каждой фразы временные буферы копились без предела; модель (~1,6 ГБ) остаётся в памяти как была.
+
 v14 (17.12, этап 5 плана «Sprich-Kern на уроках»): GET /facet?said=…&key=…[&ex=2.5&lvl=B1] → {facet, p, top} — грань ошибки
   (tools/facet_train.py, лёгкий классификатор model/facet_model.json; модели нет — ok:false); ночью раз в сутки, когда Mac свободен, переобучается сам
   (принимается, только если на отложенных ≥ 70 % и не хуже прежней; журнал model/facet_log.jsonl).
@@ -45,7 +48,7 @@ v13 (17.12, просьба преподавателя «днём Mac не гру
 """
 import base64, datetime, http.server, io, json, os, queue, re, shutil, socketserver, subprocess, sys, threading, time, traceback, urllib.parse, urllib.request, uuid, wave
 
-V = 14
+V = 15
 BASE = os.path.dirname(os.path.abspath(__file__))
 for _p in (os.path.join(BASE, "tools"), BASE):
     if os.path.isfile(os.path.join(_p, "kernlib.py")) and _p not in sys.path: sys.path.insert(0, _p)
@@ -95,10 +98,18 @@ def active_model():
         except Exception: AM.update(path="", info={})
     return AM["path"] or CFG["model"]
 ENGINE = {"name": "", "ready": False, "err": ""}
+def mlx_cache_limit():
+    """v15: MLX держит освободившиеся буферы «про запас» без предела — за урок это несколько ГБ на Mac с 8 ГБ. Ограничиваем запас."""
+    try:
+        import mlx.core as mx; mb = int(CFG.get("mlx_cache_mb", 512))
+        (getattr(mx, "set_cache_limit", None) or mx.metal.set_cache_limit)(mb * 1024 * 1024)
+        log(f"запас памяти MLX ограничен: {mb} МБ")
+    except Exception as e: log("⚠ запас памяти MLX не ограничен:", str(e)[:150])
 def load_engine():
     try:
         import mlx_whisper  # Apple Silicon
         ENGINE.update(name="mlx", mod=mlx_whisper)
+        mlx_cache_limit()
     except Exception as e1:
         try:
             from faster_whisper import WhisperModel   # запасной (Intel / Linux, для проверки)
