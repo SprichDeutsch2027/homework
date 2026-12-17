@@ -3786,17 +3786,15 @@
     if (k && !k.hidden) { k.hidden = true; if (c.dataset.scT) { c.textContent = c.dataset.scT; delete c.dataset.scT } e.stopImmediatePropagation(); e.preventDefault(); return }
     setTimeout(() => { const k2 = bar && bar.querySelector(".sc-key"); if (k2 && !k2.hidden && !c.dataset.scT) { c.dataset.scT = c.textContent; c.textContent = lang() === "uk" ? "Сховати відповіді" : "Скрыть ответы" } }, 0);
   }, true);
-  /* 🎮 игровой режим и 🎤 ответ голосом (play.js, HANDOFF §71–72) — на частях уроков с 12.12.2026 (дата — из адреса урока) */
-  if (where().key === "lpart" && !EMBED && document.querySelector(".page>.chap") && !window.__gm) {
-    const dm = location.pathname.match(/_(\d{4}-\d{2}-\d{2})\/[^/]*$/);
-    if (dm && dm[1] >= "2026-12-12") gmLoad() }
+  /* 🎮 игровой режим и 🎤 ответ голосом (play.js, HANDOFF §71–72) — на всех частях уроков (17.12: и до 12.12 — весь сайт в одном виде; раньше — только с даты 12.12 в адресе) */
+  if (where().key === "lpart" && !EMBED && document.querySelector(".page>.chap") && !window.__gm) gmLoad();
   /* 14.12: тест домашнего задания — тоже в круге (по одному заданию; «Перед началом» и «Отправить» — свои карточки) */
   if (where().key === "test" && !EMBED && document.querySelector(".page>.chap") && document.querySelector(".page>.ex") && !window.__gm) gmLoad();
   /* ⭕ круг: ring.js (рисунок ободка, общий) — раньше play.js; порядок держим async=false */
   function gmLoad() { if (window.__gmLoaded) return; window.__gmLoaded = 1;
     /* 14.12: страницу показываем, когда play.js разложил урок по карточкам и (на большом экране) собрал круг — событие gm:ring; не дольше 0,9 с после play.js */
     hold("gm"); let ringed = false; document.addEventListener("gm:ring", () => { ringed = true; rel("gm") }, { once: true });
-    ["ring.js?v=5", "play.js?v=55"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
+    ["ring.js?v=5", "play.js?v=56"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
       if (i) s.onload = s.onerror = () => { const t0 = Date.now(), R_ = document.documentElement;
         const chk = () => { if (ringed) return; const g = window.__gm;
           if (g && !g.started && Date.now() - t0 < 1500) return requestAnimationFrame(chk);      // play.js ждёт слой упражнений (ia:ready) или load

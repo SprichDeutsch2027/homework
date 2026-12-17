@@ -83,7 +83,7 @@
   });
   const N = G.length;
   /* игровой режим — только для страниц, где каждое упражнение с номером (части уроков навыков); страницы-тесты с полем имени и «Отправить» (DTZ 3) — листом, 🎤 остаётся */
-  const GAME_OK = HWT || G.every(g => g.kind === "memo" || /^(П|\d+\.\d+|[A-ZÄÖÜ]{1,2}\d{1,2})$/.test(g.num));      // 14.12: тест ДЗ — тоже кругом
+  const GAME_OK = HWT || G.every(g => g.kind === "memo" || /^(П|\d+\.\d+|[A-ZÄÖÜ]{1,2}\d{1,2}|\+\d{1,2})$/.test(g.num));      // 14.12: тест ДЗ — тоже кругом; 17.12: «+1…» — доп. упражнения (extra1.html)
   const partNo = txt(page.querySelector(".chap .bubble")) || "";
   const footT = txt(page.querySelector(".foot span")); const partName = footT.split(" · ").slice(1).join(" · ") || "";
   const nav = page.querySelector(".lnav"), navNext = nav && nav.querySelector("a.next"), navHome = nav && nav.querySelector("a:not(.next)");
