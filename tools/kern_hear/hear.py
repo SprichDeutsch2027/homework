@@ -35,6 +35,11 @@ v8 (16.12, «чёрный ящик» урока — план «Sprich-Kern на 
   ночная расшифровка (tape_loop)           → data/<день>/<ученик>.tchx {id, text, lang, words} — когда Mac свободен (как ночной переслух),
                                              язык определяется сам (преподаватель говорит по-русски, по-украински и по-немецки вперемешку).
 
+v17 (17.12, замер 17:32: Mac перегрет, kernel_task 58 %): зацикленные фразы стоили дорого — Whisper генерировал по 165–219 слов, фраза ≈ 9,9 с против 3,9
+  (17 фраз за полдня ≈ 3 мин работы видеокарты впустую; unloop() убирал текст, но не работу). Теперь предел генерации по длине фразы:
+  sample_len = min(224, 10 токенов/с × длина + 30) (kern.json tok_per_s, tok_extra) — обычная речь ≈ 4–6 токенов/с влезает с запасом, зацикливание обрывается сразу.
+  Для файлов (расшифровка речи преподавателя) — как было: длина неизвестна, окно Whisper 30 с.
+
 v16 (17.12, просьба преподавателя): зацикливание Whisper — «auf Krimi auf Krimi auf Krimi…», «schleim, schleim, schleim…» (у Марии 30 фраз из 440):
   unloop() оставляет один раз кусок из 1–6 слов, повторённый подряд 3+ раза; после этого фраза из одних слов подсказки при слабом голосе — пропуск, как раньше.
   На уроке (worker), в ночном переслухе (night_one) и в расшифровке речи преподавателя (tape_one). В записи фразы — "loop": сколько слов убрано.
@@ -52,7 +57,7 @@ v13 (17.12, просьба преподавателя «днём Mac не гру
 """
 import base64, datetime, http.server, io, json, os, queue, re, shutil, socketserver, subprocess, sys, threading, time, traceback, urllib.parse, urllib.request, uuid, wave
 
-V = 16
+V = 17
 BASE = os.path.dirname(os.path.abspath(__file__))
 for _p in (os.path.join(BASE, "tools"), BASE):
     if os.path.isfile(os.path.join(_p, "kernlib.py")) and _p not in sys.path: sys.path.insert(0, _p)
@@ -153,6 +158,8 @@ def transcribe(a, lang, prompt=None, path=None, night=False, info=None):
         p = path or active_model()
         kw = dict(path_or_hf_repo=p, language=lang, word_timestamps=True, condition_on_previous_text=False, no_speech_threshold=0.6, verbose=None,
                   initial_prompt=prompt or None, temperature=(0.0, 0.2, 0.4, 0.6) if night else 0.0)
+        if not isinstance(a, str) and hasattr(a, "__len__"):        # v17: предел генерации по длине фразы — зацикливание не тратит секунды
+            dur = min(30.0, len(a) / 16000); kw["sample_len"] = int(min(224, float(CFG.get("tok_per_s", 10)) * dur + float(CFG.get("tok_extra", 30))))
         try: r = ENGINE["mod"].transcribe(a, **kw)
         except Exception as e:
             if p == CFG["model"] or path: raise
