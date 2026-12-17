@@ -2626,3 +2626,9 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
   Помощник `kbox` (tips.js, kernhint.js) зовёт `parent.sdBox.ev`, если ящик включён; у ученика и вне видеоурока — ничего.
 - Аудит `meet_bug_audit.py` дополнен: открытая таблица и пробел попадают в журнал (0 проблем); регрессия meet_sync_audit de95 ч.2 — 0.
 - Дописывает и правит таблицы ежедневная задача Claude «Sprich: таблицы-подсказки среднего ободка» (Mac kern: `plan/tips_<день>.md`, `plan/tips_log.jsonl`; проект — `claude/Таблицы_круга.md`).
+
+## 🐞 исправлено автоматически 17.12.2026 (19:07) — de91_U13_B1 2.5 п.7: второй верный порядок
+- Что: lessons/de91_U13_B1_2026-12-17/check.json, «Збери речення» 2.5 п.7 — добавлен alt «Nach dem Einkaufen gib sie mir bitte zurück» (ключ и прежние варианты не менялись).
+- Почему: верный немецкий (императив с обстоятельством впереди), проверка его отклоняла; на уроке g3e3cyze (журнал Mac, reports/2026-12-17/bugs.md).
+- Проверка: node (sdcheck.js v2 + parse.js): этот порядок — ok; «gib mir sie …», «gib nach dem Einkaufen mir sie …» — по-прежнему bad; tools/sdcheck_order_test.js 52/52.
+- Откатить: `git revert <этот коммит>` (или скажите «откати исправление <коммит>»).
