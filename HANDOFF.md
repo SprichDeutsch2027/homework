@@ -2627,6 +2627,11 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
 - Аудит `meet_bug_audit.py` дополнен: открытая таблица и пробел попадают в журнал (0 проблем); регрессия meet_sync_audit de95 ч.2 — 0.
 - Дописывает и правит таблицы ежедневная задача Claude «Sprich: таблицы-подсказки среднего ободка» (Mac kern: `plan/tips_<день>.md`, `plan/tips_log.jsonl`; проект — `claude/Таблицы_круга.md`).
 
+## 🐞 исправлено автоматически 17.12.2026 (21:45) — be22_U12_A2 1.3 п.4 и 1.5 п.8: слово из рамки «Would you like…?» не засчитывалось
+- Что: lessons/be22_U12_A2_2026-12-17/check.json — в 1.3 п.4 и 1.5 п.8 добавлен alt «Would you like…?» (ключ «Would you like» не менялся).
+- Почему: ученик (cf3qxj78) перенёс слово из рамки как есть; play.js `fNorm` убирает «.,!?;:()», но не «…» → «would you like…» ≠ «would you like» → «неверно» (site.js `lxN` «…» убирает — там ok). Других уроков с таким словом в рамке нет (скан всех check.json).
+- Проверка: node (fNorm/sNorm/keyAll из play.js): «Would you like…?», «Would you like» — ok; «Would you», «Do you like» — bad.
+- Откатить: `git revert <этот коммит>` (или скажите «откати исправление <коммит>»).
 ## 🐞 исправлено автоматически 17.12.2026 (19:07) — de91_U13_B1 2.5 п.7: второй верный порядок
 - Что: lessons/de91_U13_B1_2026-12-17/check.json, «Збери речення» 2.5 п.7 — добавлен alt «Nach dem Einkaufen gib sie mir bitte zurück» (ключ и прежние варианты не менялись).
 - Почему: верный немецкий (императив с обстоятельством впереди), проверка его отклоняла; на уроке g3e3cyze (журнал Mac, reports/2026-12-17/bugs.md).
