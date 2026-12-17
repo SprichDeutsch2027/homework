@@ -1,0 +1,165 @@
+{
+ "slug": "a2_4_A2_2026-12-17_2",
+ "date": "2026-12-17",
+ "date_h": "17.12.2026",
+ "id": "a2_4",
+ "level": "A2",
+ "title": "Städtereise & Urlaub · Goethe A2 · урок 4",
+ "stufe": "Goethe A2 · S1",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "die Sehenswürdigkeit",
+   "f": "-en",
+   "tr": "достопримечательность",
+   "ex": "Der Dom ist die größte Sehenswürdigkeit hier.",
+   "ext": "Собор — главная достопримечательность здесь.",
+   "k": "c"
+  },
+  {
+   "w": "besichtigen (hat besichtigt)",
+   "tr": "осматривать (город, замок)",
+   "ex": "Wir haben die Altstadt besichtigt.",
+   "ext": "Мы осмотрели старый город.",
+   "k": "c"
+  },
+  {
+   "w": "die Führung",
+   "f": "-en",
+   "tr": "экскурсия с гидом",
+   "ex": "Die Führung beginnt um zehn.",
+   "ext": "Экскурсия начинается в десять.",
+   "k": "c"
+  },
+  {
+   "w": "die Ausstellung",
+   "f": "-en",
+   "tr": "выставка",
+   "ex": "Die Ausstellung war super.",
+   "ext": "Выставка была супер.",
+   "k": "c"
+  },
+  {
+   "w": "die Ermäßigung",
+   "f": "-en",
+   "tr": "скидка (на билет)",
+   "ex": "Gibt es eine Ermäßigung für Studenten?",
+   "ext": "Есть скидка для студентов?",
+   "k": "c"
+  },
+  {
+   "w": "die Öffnungszeiten (Pl.)",
+   "tr": "часы работы",
+   "ex": "Wie sind die Öffnungszeiten?",
+   "ext": "Какие часы работы?",
+   "k": "c"
+  },
+  {
+   "w": "die Altstadt",
+   "f": "-¨e",
+   "tr": "старый город",
+   "ex": "Wir sind durch die Altstadt gelaufen.",
+   "ext": "Мы гуляли по старому городу.",
+   "k": "c"
+  },
+  {
+   "w": "das Schloss",
+   "f": "-¨er",
+   "tr": "замок, дворец",
+   "ex": "Das Schloss ist 300 Jahre alt.",
+   "ext": "Замку 300 лет.",
+   "k": "c"
+  },
+  {
+   "w": "sich (D) etwas ansehen (sieht an; hat sich angesehen)",
+   "tr": "посмотреть, рассмотреть",
+   "ex": "Ich habe mir das Museum angesehen.",
+   "ext": "Я посмотрел музей.",
+   "k": "c"
+  },
+  {
+   "w": "berühmt",
+   "tr": "знаменитый",
+   "ex": "Das Bild ist sehr berühmt.",
+   "ext": "Эта картина очень знаменита.",
+   "k": "c"
+  },
+  {
+   "w": "verreisen (ist verreist)",
+   "tr": "уехать (в поездку)",
+   "ex": "Herr Krause ist verreist.",
+   "ext": "Господин Краузе уехал.",
+   "k": "c"
+  },
+  {
+   "w": "die Unterkunft",
+   "f": "-¨e",
+   "tr": "жильё (в поездке)",
+   "ex": "Die Unterkunft war billig.",
+   "ext": "Жильё было дешёвое.",
+   "k": "c"
+  },
+  {
+   "w": "der Strand",
+   "f": "-¨e",
+   "tr": "пляж",
+   "ex": "Wir waren jeden Tag am Strand.",
+   "ext": "Мы каждый день были на пляже.",
+   "k": "c"
+  },
+  {
+   "w": "der Flug",
+   "f": "-¨e",
+   "tr": "перелёт, рейс",
+   "ex": "Der Flug hatte Verspätung.",
+   "ext": "Рейс задержался.",
+   "k": "c"
+  },
+  {
+   "w": "packen (hat gepackt)",
+   "tr": "упаковывать, собирать (вещи)",
+   "ex": "Hast du schon gepackt?",
+   "ext": "Ты уже собрал вещи?",
+   "k": "c"
+  },
+  {
+   "w": "der Stadtplan",
+   "f": "-¨e",
+   "tr": "карта города",
+   "k": "s"
+  },
+  {
+   "w": "übernachten (hat übernachtet)",
+   "tr": "ночевать, останавливаться",
+   "k": "s"
+  },
+  {
+   "w": "das Rathaus",
+   "f": "-¨er",
+   "tr": "ратуша",
+   "k": "s"
+  },
+  {
+   "w": "der Rundgang",
+   "f": "-¨e",
+   "tr": "прогулка-обход",
+   "k": "s"
+  },
+  {
+   "w": "die Insel",
+   "f": "-n",
+   "tr": "остров",
+   "k": "s"
+  },
+  {
+   "w": "das Reiseziel",
+   "f": "-e",
+   "tr": "цель поездки",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "sec": "goethe"
+}
