@@ -98,9 +98,11 @@ html:not(.sd-orb) .sd-tp,html:not(.sd-orb) .sd-tp-pop{display:none!important}
     tip.textContent = (lang() === "ru" ? x.ru : x.uk); const r = b.getBoundingClientRect(); tip.style.left = (r.left + r.width / 2) + "px"; tip.style.top = r.top + "px"; tip.hidden = false });
   box.addEventListener("pointerout", e => { if (tip && e.target.closest(".sd-tp-b")) tip.hidden = true });
 
+  /* 17.12: какую таблицу открыли на уроке (ev "tipopen") — в журнал урока на Mac (только у преподавателя в видеоуроке) */
+  const kbox = o => { try { const b = window.parent !== window && window.parent.sdBox; if (b && b.on && b.on()) b.ev(Object.assign({ t: Date.now(), page: location.pathname.split("/").slice(-2).join("/") }, o)) } catch (e) { } };
   function popClose() { if (pop) { pop.remove(); pop = null } openId = ""; items.forEach(x => x.btn.classList.remove("on")) }
   function popOpen(x) {
-    popClose(); if (tip) tip.hidden = true; openId = x.id; x.btn.classList.add("on");
+    popClose(); if (tip) tip.hidden = true; openId = x.id; x.btn.classList.add("on"); kbox({ ev: "tipopen", id: x.id, lv: x.lv || "", lit: x.btn.classList.contains("k2") ? 2 : x.btn.classList.contains("k1") ? 1 : 0 });
     const L = lang(), T = TX[L], head = x.h ? `<thead><tr>${x.h.map(c => `<th>${loc(c)}</th>`).join("")}</tr></thead>` : "";
     const cols = Math.max(...x.rows.map(r => r.length), x.h ? x.h.length : 0);
     const body = x.rows.map(r => { const cells = r.slice(); const filled = cells.filter(c => c !== "").length;

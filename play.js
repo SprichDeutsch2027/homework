@@ -1067,11 +1067,11 @@
      упражнение на экране — таблички его тем слегка подсвечены; ошибка — ободки дёргаются назад, таблички, которые могут подсказать, зажигаются;
      таблички под ошибку нет — kernhint.js сам отправляет запрос с примером (tools/tips_gaps.py) */
   var KHp = null, khCur = null, khAt = 0, khLast = "";          // var / function — render() может позвать khEx раньше, чем выполнится этот блок
-  function khGet() { return KHp || (KHp = new Promise(res => { if (window.sdKernHint) return res(window.sdKernHint); const sc = document.createElement("script"); sc.src = PBASE + "kernhint.js?v=2";
+  function khGet() { return KHp || (KHp = new Promise(res => { if (window.sdKernHint) return res(window.sdKernHint); const sc = document.createElement("script"); sc.src = PBASE + "kernhint.js?v=3";
     sc.onload = () => res(window.sdKernHint || null); sc.onerror = () => res(null); document.head.appendChild(sc) })) }
   function khTL() { try { return window.siteLX && window.siteLX.ready() ? window.siteLX.tl() : (window.sdTipsTL && window.sdTipsTL()) || "de" } catch (e) { return "de" } }
   function khLes() { return location.pathname.split("/").filter(Boolean).slice(-2).join("/") }
-  function khHint(lv, ids, w) { try { if (window.sdTips && window.sdTips.hint) window.sdTips.hint(lv, ids, w) } catch (e) { } }
+  function khHint(lv, ids, w) { try { if (window.sdTips && window.sdTips.hint) window.sdTips.hint(lv, ids, w); if (lv === 2 && ids && ids.length) jr({ ev: "tiplit", ex: String((G[cur] || {}).num || ""), ids: ids.slice(0, 4) }) } catch (e) { } }   // 17.12: tiplit — в журнал
   function khEx(g) {
     khHint(2, []); khCur = g; if (!g || !g.el) return khHint(1, []);
     const h = g.el.querySelector("h2,h3"), E = window.siteLX && window.siteLX.ex(g.num), kg = (() => { try { return (window.siteLX && window.siteLX.kg && window.siteLX.kg()) || [] } catch (e) { return [] } })();

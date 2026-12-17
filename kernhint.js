@@ -247,7 +247,11 @@
   const h32 = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0 } return h.toString(36) };
   const cut = (s, n) => String(s || "").replace(/\s+/g, " ").trim().slice(0, n);
   const SENT = new Set();
+  /* 17.12 (просьба преподавателя): пробел «нет таблички» — ещё и в журнал урока на Mac (ev "tipgap", только у преподавателя в видеоуроке; box.js сам проверяет роль) —
+     по нему ежедневная задача «таблицы-подсказки» дописывает таблицы среднего ободка. */
+  const kbox = o => { try { const b = window.parent !== window && window.parent.sdBox; if (b && b.on && b.on()) b.ev(Object.assign({ t: Date.now(), page: location.pathname.split("/").slice(-2).join("/") }, o)) } catch (e) { } };
   function report(o) {
+    kbox({ ev: "tipgap", w: o.why, g: (o.g || []).slice(0, 6), u: cut(o.u, 80), k: cut(o.k, 80), ex: o.num || "", i: o.item || 0, d: (o.d || []).slice(0, 4).map(p => [cut(p[0], 30), cut(p[1], 30)]) });
     const api = window.siteSX && window.siteSX.api && window.siteSX.api(); if (!api || !o.k) return;
     const key = h32([o.tl, lo(o.k), lo(o.u)].join("|")), sent = (LS("sd_kh_sent") || "").split(",").filter(Boolean);
     if (SENT.has(key) || sent.includes(key)) return; SENT.add(key);

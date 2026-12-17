@@ -110,6 +110,15 @@ try:
         other = LES.replace("part2", "part1") if "part2" in LES else LES.replace("part1", "part2")
         sp.evaluate(f"() => {{ document.querySelector('#mt-site').src = {json.dumps(SITE + other)} }}"); sp.wait_for_timeout(6000)
         J = jrnl(); ok(any(e.get("ev") == "spg" and other.split("/")[-1] in (e.get("u") or "") for e in J), f"переход ученика на {other.split('/')[-1]} — в журнале (spg)")
+        # 17.12: таблицы-подсказки среднего ободка — открыли таблицу (tipopen), пробел «нет таблички» (tipgap) — в журнале урока
+        tp.evaluate(f"() => {{ const w = {F}; w.location.href = {json.dumps(SITE + LES)} }}"); tp.wait_for_timeout(6000)
+        nb = tp.evaluate(f"() => {F}.document.querySelectorAll('.sd-tp-b').length")
+        tp.evaluate(f"() => {{ const b = {F}.document.querySelector('.sd-tp-b'); b && b.click() }}"); tp.wait_for_timeout(600)
+        tp.evaluate(f"() => {{ const K = {F}.sdKernHint; K && K._.report({{ tl: 'de', why: 'no-table', g: ['bugtest_gram'], u: 'xx', k: 'yy', s: 'yy', num: '2.1', item: 1, les: 'test', d: [['xx', 'yy']] }}) }}")
+        tp.wait_for_timeout(6000)
+        J = jrnl()
+        ok(nb > 0 and any(e.get("ev") == "tipopen" and e.get("id") for e in J), f"открытая таблица среднего ободка — в журнале (значков {nb})")
+        ok(any(e.get("ev") == "tipgap" and "bugtest_gram" in (e.get("g") or []) for e in J), "пробел «нет таблички» — в журнале (tipgap)")
         real = [e for e in errs if "bugtest" not in e]
         ok(not real, "других ошибок JS нет" + ("" if not real else ": " + "; ".join(real[:3])))
         tc.close(); sc.close(); br.close()

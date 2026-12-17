@@ -247,7 +247,7 @@
     const q = (location.search.match(/[?&]tl=(de|en)\b/) || [])[1]; return q || pageTL("") };
   let tipsP = null;
   function tipsLay(g) { if (window.sdTips) return window.sdTips.lay(g); if (!g) return;
-    if (!tipsP) tipsP = new Promise(res => { const s = document.createElement("script"); s.src = BASE + "tips.js?v=2"; s.onload = s.onerror = res; document.body.appendChild(s) });
+    if (!tipsP) tipsP = new Promise(res => { const s = document.createElement("script"); s.src = BASE + "tips.js?v=3"; s.onload = s.onerror = res; document.body.appendChild(s) });
     tipsP.then(() => window.sdTips && window.sdTips.lay(window.sdOrbGeo || null)) }
   function sideLay() {
     const R_ = document.documentElement, dock = bar.querySelector(".sb-dock"); if (!dock) return;
