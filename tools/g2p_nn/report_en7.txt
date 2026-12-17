@@ -1,0 +1,11 @@
+
+=== EN · модель: шаг 36086, параметров 5.61 млн, 17.12 05:27 ===
+  скрытые слова словаря (2000), модель одна: верно 71.0 %; ударение 91.0 %; PER 7.4 %; 8.7 мс на слово (пакетом)
+  разложение Г0 + модель: верно 69.5 %; разложение 209 слов — верно 56.5 % (модель на них же 71.8 %); модель на остальных 1791 — 71.0 %
+  то же, засчитывая любое принятое чтение (все варианты Викисловаря/CMUdict): верно 78.0 %
+  для голоса (+ безударные ə/ɪ/ɛ не различаются, двойное главное ударение эталона — любое из двух): верно 82.1 %
+  по источнику эталона: CMUdict (1809) — 73.0 %; Викисловарь (191) — 52.9 %
+  длинные ≥ 9 букв (744): верно 66.0 %; PER 6.3 %
+  скрытые формы (2000): верно 77.7 %; PER 5.5 %
+  dev (случайные слова Викисловаря/CMUdict, 2000): верно 71.9 %; PER 8.2 %
+  ошибки: capybara [ˌkæpiˈbɛɹə] → [ˌkæpiˈbɑɹə]; sadism [ˈseɪdɪzəm] → [ˈsædɪzəm]; celluloid [ˈsɛləˌlɔɪd] → [ˈsɛljəˌlɔɪd]; perestroika [ˌpɛɹəˈstɹɔɪkə] → [ˌpɛɹɛˈstɹɔɪkə]; nudity [ˈnudɪti] → [ˈnudəti]; hullabaloo [ˌhʌləbəˈlu] → [hulɑˈbɑloʊ]; login [ˈlɔˌɡɪn] → [ˈloʊɡɪn]; unsurprising [ənsɚˈpɹaɪzɪŋ] → [ənˈsɝˌpɹaɪzɪŋ]; echolocation [ˌɛkoʊloʊˈkeɪʃən] → [ɪˌkɑləˈkeɪʃən]; pint [ˈpaɪnt] → [ˈpɪnt]; troth [ˈtɹoʊθ] → [ˈtɹɔθ]; nuptials [ˈnʌptʃəlz] → [ˈnʌpʃəlz]; Anglophone [ˈænɡləˌfoʊn] → [ˈæŋɡləˌfoʊn]; anatomically [ˌænəˈtɑməkli] → [ˌænəˈtɑmɪkli]; henceforth [ˈhɛnsˈfɔɹθ] → [ˈhɛnsˌfɔɹθ]; enthusiastic [ɪnˌθuziˈæstɪk] → [ɛnˌθuziˈæstɪk]; roommate [ˈɹuˌmeɪt] → [ˈɹumˌmeɪt]; fortuitous [fɔɹˈtuɪtəs] → [fɔɹˈtuətəs]; oleander [ˈoʊliˌændɚ] → [ˌoʊliˈændɚ]; vignette [vɪnˈjɛt] → [vɪɡˈnɛt]; ingenue [ˈɪnˌdʒɛnˌju] → [ˈɪŋɡənu]; interpreter [ˌɪnˈtɝpɹətɚ] → [ˌɪntɚˈpɹitɚ]; Mozambican [ˌmoʊzæmˈbikən] → [moʊˈzæmbɪkən]; transference [tɹænsˈfɝəns] → [tɹænsˈfɪəɹəns]; soporific [ˌsɑpəˈɹɪfɪk] → [ˌsoʊpoʊˈɹɪfɪk]
