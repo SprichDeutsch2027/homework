@@ -1,15 +1,5 @@
 [
 {
-"slug": "de95_U13_A2_2026-12-17",
-"title": "Handwerker & Reparatur in der Wohnung · урок 13",
-"stufe": "A2",
-"level": "A2",
-"date": "2026-12-17",
-"date_h": "17.12.2026",
-"lang": "uk",
-"part1": true
-},
-{
 "slug": "de91_U13_B1_2026-12-17",
 "title": "WG-Leben & Putzplan · урок 13",
 "stufe": "B1",
@@ -18,7 +8,18 @@
 "date_h": "17.12.2026",
 "lang": "uk",
 "part1": true,
-"part2": true
+"part2": true,
+"part3": true
+},
+{
+"slug": "de95_U13_A2_2026-12-17",
+"title": "Handwerker & Reparatur in der Wohnung · урок 13",
+"stufe": "A2",
+"level": "A2",
+"date": "2026-12-17",
+"date_h": "17.12.2026",
+"lang": "uk",
+"part1": true
 },
 {
 "slug": "de87_U10_A2_2026-12-17",
