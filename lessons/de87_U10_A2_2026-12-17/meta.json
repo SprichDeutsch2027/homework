@@ -1,0 +1,313 @@
+{
+ "slug": "de87_U10_A2_2026-12-17",
+ "date": "2026-12-17",
+ "date_h": "17.12.2026",
+ "id": "de87_U10",
+ "level": "A2",
+ "title": "Erster Arbeitstag & Kollegen · урок 10",
+ "stufe": "A2",
+ "lang": "uk",
+ "part1": true,
+ "words": [
+  {
+   "w": "das Team",
+   "f": "die Teams",
+   "tr": "команда",
+   "ex": "Unser Team ist sehr nett.",
+   "ext": "Наша команда дуже приємна.",
+   "k": "c"
+  },
+  {
+   "w": "der erste Arbeitstag",
+   "f": "die ersten Arbeitstage",
+   "tr": "перший робочий день",
+   "ex": "Heute ist mein erster Arbeitstag.",
+   "ext": "Сьогодні мій перший робочий день.",
+   "k": "c"
+  },
+  {
+   "w": "der Ausweis",
+   "f": "die Ausweise",
+   "tr": "перепустка, посвідчення",
+   "ex": "Ich zeige meinen Ausweis.",
+   "ext": "Я показую свою перепустку.",
+   "k": "c"
+  },
+  {
+   "w": "das Großraumbüro",
+   "f": "die Großraumbüros",
+   "tr": "офіс відкритого типу (великий спільний зал)",
+   "ex": "Das Großraumbüro ist hell.",
+   "ext": "Офіс відкритого типу світлий.",
+   "k": "c"
+  },
+  {
+   "w": "der Rundgang",
+   "f": "die Rundgänge",
+   "tr": "обхід, екскурсія (приміщенням)",
+   "ex": "Wir machen einen Rundgang.",
+   "ext": "Ми робимо обхід офісом.",
+   "k": "c"
+  },
+  {
+   "w": "zeigen",
+   "f": "hat gezeigt (+ Dat + Akk)",
+   "tr": "показувати",
+   "ex": "Ich zeige dir die Küche.",
+   "ext": "Я покажу тобі кухню.",
+   "k": "c"
+  },
+  {
+   "w": "der Laptop",
+   "f": "die Laptops",
+   "tr": "ноутбук",
+   "ex": "Mein Laptop ist neu.",
+   "ext": "Мій ноутбук новий.",
+   "k": "c"
+  },
+  {
+   "w": "das Passwort",
+   "f": "die Passwörter",
+   "tr": "пароль",
+   "ex": "Ich vergesse oft das Passwort.",
+   "ext": "Я часто забуваю пароль.",
+   "k": "c"
+  },
+  {
+   "w": "sich kümmern um + Akk",
+   "f": "hat sich gekümmert",
+   "tr": "дбати про, займатися чимось",
+   "ex": "Ich kümmere mich um die Pflanzen.",
+   "ext": "Я доглядаю за рослинами.",
+   "k": "c"
+  },
+  {
+   "w": "freundlich",
+   "tr": "привітний, доброзичливий",
+   "ex": "Die Kollegen sind freundlich.",
+   "ext": "Колеги привітні.",
+   "k": "c"
+  },
+  {
+   "w": "die Mittagspause",
+   "f": "die Mittagspausen",
+   "tr": "обідня перерва",
+   "ex": "Die Mittagspause ist um zwölf.",
+   "ext": "Обідня перерва о дванадцятій.",
+   "k": "c"
+  },
+  {
+   "w": "sich vorstellen (bei + Dat)",
+   "f": "hat sich vorgestellt",
+   "tr": "представлятися (комусь)",
+   "ex": "Ich stelle mich kurz vor.",
+   "ext": "Я коротко представлюся.",
+   "k": "c"
+  },
+  {
+   "w": "der Schreibtisch",
+   "f": "die Schreibtische",
+   "tr": "письмовий (робочий) стіл",
+   "ex": "Mein Schreibtisch steht am Fenster.",
+   "ext": "Мій стіл стоїть біля вікна.",
+   "k": "c"
+  },
+  {
+   "w": "zuständig sein für + Akk",
+   "tr": "відповідати за, бути відповідальним",
+   "ex": "Er ist für den Drucker zuständig.",
+   "ext": "Він відповідає за принтер.",
+   "k": "c"
+  },
+  {
+   "w": "die Teeküche",
+   "f": "die Teeküchen",
+   "tr": "кухня для працівників в офісі",
+   "ex": "Die Tassen sind in der Teeküche.",
+   "ext": "Чашки — на офісній кухні.",
+   "k": "c"
+  },
+  {
+   "w": "die Kantine",
+   "f": "die Kantinen",
+   "tr": "їдальня (на роботі)",
+   "ex": "Die Kantine ist im Keller.",
+   "ext": "Їдальня в підвалі.",
+   "k": "s"
+  },
+  {
+   "w": "duzen",
+   "f": "hat geduzt (sich duzen)",
+   "tr": "звертатися на «ти»",
+   "ex": "Wir duzen uns.",
+   "ext": "Ми на «ти».",
+   "k": "s"
+  },
+  {
+   "w": "sich melden bei + Dat",
+   "f": "hat sich gemeldet",
+   "tr": "звернутися до, зголоситися",
+   "ex": "Melde dich bei Frau Kaya.",
+   "ext": "Звернися до пані Кайї.",
+   "k": "s"
+  },
+  {
+   "w": "der Ansprechpartner",
+   "f": "die Ansprechpartnerin",
+   "tr": "контактна особа",
+   "ex": "Sie ist meine Ansprechpartnerin.",
+   "ext": "Вона — моя контактна особа.",
+   "k": "s"
+  },
+  {
+   "w": "die Abteilung",
+   "f": "die Abteilungen",
+   "tr": "відділ",
+   "ex": "Ich arbeite in der Abteilung Marketing.",
+   "ext": "Я працюю у відділі маркетингу.",
+   "k": "s"
+  },
+  {
+   "w": "hilfsbereit",
+   "tr": "готовий допомогти, послужливий",
+   "ex": "Mein Kollege ist sehr hilfsbereit.",
+   "ext": "Мій колега завжди готовий допомогти.",
+   "k": "s"
+  },
+  {
+   "w": "die Chefin",
+   "f": "die Chefinnen",
+   "tr": "начальниця",
+   "ex": "Die Chefin ist heute nicht da.",
+   "ext": "Начальниці сьогодні немає.",
+   "k": "s"
+  },
+  {
+   "w": "die Aufgabe",
+   "f": "die Aufgaben",
+   "tr": "завдання",
+   "ex": "Das ist meine erste Aufgabe.",
+   "ext": "Це моє перше завдання.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "das Team",
+   "uk": "команда",
+   "ru": "команда"
+  },
+  {
+   "w": "der erste Arbeitstag",
+   "uk": "перший робочий день",
+   "ru": "первый рабочий день"
+  },
+  {
+   "w": "der Ausweis",
+   "uk": "перепустка",
+   "ru": "пропуск"
+  },
+  {
+   "w": "das Großraumbüro",
+   "uk": "офіс відкритого типу",
+   "ru": "офис открытого типа"
+  },
+  {
+   "w": "der Rundgang",
+   "uk": "обхід, екскурсія приміщенням",
+   "ru": "обход, экскурсия по помещению"
+  },
+  {
+   "w": "zeigen",
+   "uk": "показувати",
+   "ru": "показывать"
+  },
+  {
+   "w": "der Laptop",
+   "uk": "ноутбук",
+   "ru": "ноутбук"
+  },
+  {
+   "w": "das Passwort",
+   "uk": "пароль",
+   "ru": "пароль"
+  },
+  {
+   "w": "sich kümmern um",
+   "uk": "дбати про, займатися",
+   "ru": "заботиться о, заниматься"
+  },
+  {
+   "w": "freundlich",
+   "uk": "привітний",
+   "ru": "приветливый"
+  },
+  {
+   "w": "die Mittagspause",
+   "uk": "обідня перерва",
+   "ru": "обеденный перерыв"
+  },
+  {
+   "w": "sich vorstellen",
+   "uk": "представлятися",
+   "ru": "представляться"
+  },
+  {
+   "w": "der Schreibtisch",
+   "uk": "письмовий стіл",
+   "ru": "письменный стол"
+  },
+  {
+   "w": "zuständig sein für",
+   "uk": "відповідати за",
+   "ru": "отвечать за"
+  },
+  {
+   "w": "die Teeküche",
+   "uk": "офісна кухня",
+   "ru": "офисная кухня"
+  },
+  {
+   "w": "die Kantine",
+   "uk": "їдальня на роботі",
+   "ru": "столовая на работе"
+  },
+  {
+   "w": "duzen",
+   "uk": "звертатися на «ти»",
+   "ru": "обращаться на «ты»"
+  },
+  {
+   "w": "sich melden bei",
+   "uk": "звернутися до",
+   "ru": "обратиться к"
+  },
+  {
+   "w": "der Ansprechpartner",
+   "uk": "контактна особа",
+   "ru": "контактное лицо"
+  },
+  {
+   "w": "die Abteilung",
+   "uk": "відділ",
+   "ru": "отдел"
+  },
+  {
+   "w": "hilfsbereit",
+   "uk": "готовий допомогти",
+   "ru": "отзывчивый"
+  },
+  {
+   "w": "die Chefin",
+   "uk": "начальниця",
+   "ru": "начальница"
+  },
+  {
+   "w": "die Aufgabe",
+   "uk": "завдання",
+   "ru": "задание"
+  }
+ ]
+}
