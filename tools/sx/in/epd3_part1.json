@@ -1,0 +1,15 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "epd3_part1_0",
+   "s": "Lisa, 23, studiert Publizistik in Wien und betreibt nebenbei einen Kanal über nachhaltige Mode.",
+   "src": "part1.html"
+  },
+  {
+   "id": "epd3_part1_1",
+   "s": "Inzwischen verdient Lisa mit Kooperationen etwas Geld, achtet aber darauf, dass Werbung immer klar gekennzeichnet ist.",
+   "src": "part1.html"
+  }
+ ]
+}
