@@ -3,7 +3,7 @@
 #   язык минуты [fresh] [name=имя] [ПЕРЕМЕННАЯ=значение …]
 #   например: «de 300»  ·  «en 300 fresh name=en2 SCALE=0 SCHED=cos AVG=5»  ·  «en 300 fresh name=en3 ENC=4 DEC=4»  ·  «en 300 name=en4 from=en2 EN_WIKT=0»
 # Без fresh продолжает с tools/g2p_nn/ckpt/<имя>_model.pt (имя по умолчанию = язык), если он есть; from=<другое имя> — начать с его весов
-# (если своих ещё нет). Переменные строки идут и в prep.py (EN_WIKT=0 — EN только CMUdict). В конце кладёт туда новые веса
+# (если своих ещё нет). Переменные строки идут и в prep.py (EN_WIKT=0 — EN только CMUdict; PSEUDO=en2,en3 — псевдоразметка учителями из ckpt/). В конце кладёт туда новые веса
 # и отчёт report_<имя>.txt (коммит в ту же ветку). Переменные — как в шапке train.py (D, ENC, DEC, FF, BS, LR, WARM, SCALE, SCHED, AVG, SNAP_MIN).
 name: Модель чтения (обучение)
 on:
@@ -73,5 +73,7 @@ jobs:
           mkdir -p tools/g2p_nn/ckpt && cp ~/g2p/${TL}_model.pt tools/g2p_nn/ckpt/${NAME}_model.pt || exit 0
           git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
           git add tools/g2p_nn/ckpt/${NAME}_model.pt; git add tools/g2p_nn/report_${NAME}.txt 2>/dev/null || true
-          git commit -m "Модель чтения $NAME: веса и замер (Actions)"
-          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep $((RANDOM % 20 + 5)); done
+          git commit -m "Модель чтения $NAME: веса и замер (Actions)" || exit 0
+          # ipa_build.py в шаге «Данные» переписывает words/data/ipa и tools/voice — без сброса pull --rebase отказывался (07.12 веса третьего раунда пропали)
+          git reset -q --hard HEAD && git clean -fdq
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase && git push && break; sleep $((RANDOM % 30 + 5)); done
