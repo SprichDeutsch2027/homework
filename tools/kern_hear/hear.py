@@ -35,6 +35,10 @@ v8 (16.12, «чёрный ящик» урока — план «Sprich-Kern на 
   ночная расшифровка (tape_loop)           → data/<день>/<ученик>.tchx {id, text, lang, words} — когда Mac свободен (как ночной переслух),
                                              язык определяется сам (преподаватель говорит по-русски, по-украински и по-немецки вперемешку).
 
+v16 (17.12, просьба преподавателя): зацикливание Whisper — «auf Krimi auf Krimi auf Krimi…», «schleim, schleim, schleim…» (у Марии 30 фраз из 440):
+  unloop() оставляет один раз кусок из 1–6 слов, повторённый подряд 3+ раза; после этого фраза из одних слов подсказки при слабом голосе — пропуск, как раньше.
+  На уроке (worker), в ночном переслухе (night_one) и в расшифровке речи преподавателя (tape_one). В записи фразы — "loop": сколько слов убрано.
+
 v15 (17.12, замер на уроке: «слух» держал 5,5 ГБ из 8, Mac уходил в своп 4 ГБ, распознавание ×1,9 от длины фразы): запас памяти MLX
   ограничен (kern.json mlx_cache_mb, 512 МБ) — раньше после каждой фразы временные буферы копились без предела; модель (~1,6 ГБ) остаётся в памяти как была.
 
@@ -48,7 +52,7 @@ v13 (17.12, просьба преподавателя «днём Mac не гру
 """
 import base64, datetime, http.server, io, json, os, queue, re, shutil, socketserver, subprocess, sys, threading, time, traceback, urllib.parse, urllib.request, uuid, wave
 
-V = 15
+V = 16
 BASE = os.path.dirname(os.path.abspath(__file__))
 for _p in (os.path.join(BASE, "tools"), BASE):
     if os.path.isfile(os.path.join(_p, "kernlib.py")) and _p not in sys.path: sys.path.insert(0, _p)
@@ -172,6 +176,31 @@ def prompt_for(ctx, live=False):
     rt = str((ctx or {}).get("rtext") or "").strip()
     if live and rt and len(rt.split()) >= 4: return rt[:700]          # v8.1 (16.12): 📖 по ожидаемому тексту — текст страницы урока (пропуски «…», ключей нет)
     return KL.prompt_of((ctx or {}).get("words") or [], (ctx or {}).get("l") or "de")
+_NW = lambda w: re.sub(r"[^\wäöüß']", "", str(w).lower())
+def unloop(W, k_min=3, n_max=6):
+    """v16: Whisper иногда зацикливается — кусок из 1–6 слов повторён подряд k_min+ раз. Оставляем его один раз. → (слова, сколько убрано)."""
+    if not W or len(W) < k_min: return W, 0
+    out, i, cut = [], 0, 0
+    while i < len(W):
+        best = (0, 0)                                        # (n, повторов)
+        for n in range(1, n_max + 1):
+            if i + n * k_min > len(W): break
+            g = [_NW(w[0]) for w in W[i:i + n]]
+            if not any(g): continue
+            k = 1
+            while i + (k + 1) * n <= len(W) and [_NW(w[0]) for w in W[i + k * n:i + (k + 1) * n]] == g: k += 1
+            if k >= k_min and k * n > best[0] * best[1]: best = (n, k)
+        if best[0]:
+            n, k = best; g = [_NW(w[0]) for w in W[i:i + n]]; out += W[i:i + n]; cut += n * (k - 1); i += n * k
+            j = 0                                            # недоговорённый повтор в конце («Begründung, Begründung, Begr») — тоже убираем
+            while i + j < len(W) and j < n and _NW(W[i + j][0]) and g[j].startswith(_NW(W[i + j][0])) and (j < n - 1 or g[j] != _NW(W[i + j][0])): j += 1
+            if i + j == len(W) or (j and j < n and not g[j].startswith(_NW(W[i + j][0]) or "\0")): cut += j; i += j
+        else: out.append(W[i]); i += 1
+    return out, cut
+def unloop_text(text, W):
+    W2, cut = unloop(W)
+    if not cut: return text, W, 0
+    return " ".join(str(w[0]).strip() for w in W2).strip(), W2, cut
 def only_prompt(W, prompt):
     """Whisper в тишине иногда «читает» подсказку — фраза только из слов подсказки при слабом голосе считается пустой."""
     if not prompt or not W: return False
@@ -347,6 +376,7 @@ def tape_one(day, stu_f, r, path):
     else:
         a = np.frombuffer(b, dtype=np.int16).astype(np.float32) / 32768.0; inf = {}
         with MLX: text, W, ns = transcribe(a, None, path=path, night=True, info=inf)          # язык — сам: ру / укр / нем вперемешку
+        text, W, _lp = unloop_text(text, W)
         if HALLU.search(text or "") or ns > 0.85: text, W = "", []
         o.update(text=text, lang=inf.get("lang", ""), w=W, ns=round(ns, 3), dur=round(len(a) / 16000, 2), m=os.path.basename(str(inf.get("model", ""))))
     with LOCK, open(os.path.join(DATA, day, stu_f + ".tchx"), "a", encoding="utf-8") as f: f.write(json.dumps(o, ensure_ascii=False) + "\n")
@@ -388,6 +418,8 @@ def worker():
             warm()
             pr = prompt_for(ctx, live=True)
             with MLX: t0 = time.time(); text, W, ns = transcribe(a, ctx.get("l") or "de", prompt=pr); ms = int((time.time() - t0) * 1000); WH["at"] = time.time()
+            text, W, loop = unloop_text(text, W)
+            if loop: log(f"зацикливание: убрано {loop} слов")
             if not W or ns > 0.6 and all(w[3] < 0.5 for w in W) or HALLU.search(text) or (ns > 0.3 and only_prompt(W, pr)):
                 log(f"пропуск ({dur:.1f} с, тишина {ns:.2f}): {text[:60]!r}"); job["res"] = {"ok": True, "id": "", "text": "", "skip": 1, "ms": ms}; continue
             cid = now().strftime("%Y-%m-%d_%H%M%S_") + uuid.uuid4().hex[:6]
@@ -395,6 +427,7 @@ def worker():
             rec = {"id": cid, "t": now().isoformat(timespec="seconds"), "stu": ctx.get("stu") or "", "room": ctx.get("room") or "", "l": ctx.get("l") or "de",
                    "ctx": {k: ctx.get(k) for k in ("page", "les", "ex", "kind", "items", "key", "task", "mode", "t0", "t1", "words") if ctx.get(k) not in (None, "", [])},
                    "text": text, "words": W, "dur": round(dur, 2), "ms": ms, "f": F, "eng": ENGINE["name"], "mdl": "ft" if AM["path"] else "base", "pr": 1 if pr else 0}
+            if loop: rec["loop"] = loop
             jl_write(cid[:10], rec["stu"], rec); clip_save(cid, pcm)
             if STATS["day"] != today(): STATS.update(day=today(), sec=0.0, n=0)
             STATS["sec"] += dur; STATS["n"] += 1
@@ -540,6 +573,7 @@ def night_one(day, stu_f, G, path):
     pcm = b"".join(PCM); a = np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768.0
     l = G[0].get("l") or "de"; ctx = dict(G[0].get("ctx") or {}, l=l); pr = prompt_for(ctx); inf = {}
     with MLX: text, W, ns = transcribe(a, l, prompt=pr, path=path, night=True, info=inf)
+    text, W, loop = unloop_text(text, W)
     if pr and only_prompt(W, pr): text, W = "", []
     off = 0.0; DW = []
     for i, r in enumerate(G):                                # слова урока по всей склейке (время — от начала склейки)

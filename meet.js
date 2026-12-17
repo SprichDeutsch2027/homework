@@ -420,8 +420,8 @@
     requestAnimationFrame(fit); new MutationObserver(() => { clearTimeout(fit._t); fit._t = setTimeout(fit, 60) }).observe(c, { childList: true, subtree: true, characterData: true });
     addEventListener("resize", () => { clearTimeout(fit._r); fit._r = setTimeout(fit, 120) });
   }
-  function toast(s) { let e = $(".mt-toast"); if (!e) { e = document.createElement("div"); e.className = "mt-toast"; document.body.appendChild(e) }
-    e.textContent = s; e.classList.add("on"); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove("on"), 2600) }
+  function toast(s, ms) { let e = $(".mt-toast"); if (!e) { e = document.createElement("div"); e.className = "mt-toast"; document.body.appendChild(e) }
+    e.textContent = s; e.classList.add("on"); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove("on"), ms || 2600) }
   async function copyLink(c, quiet) {                                // quiet — без тоста; true/false — скопировалось ли
     const u = roomUrl(c); let ok = true;
     try { await navigator.clipboard.writeText(u) } catch (e) { const a = document.createElement("textarea"); a.value = u; document.body.appendChild(a); a.select(); try { ok = document.execCommand("copy") } catch (x) { ok = false } a.remove() }
@@ -1127,6 +1127,8 @@
     if (pair) { rtt = Math.round((pair.currentRoundTripTime || 0) * 1000); const lc = cands[pair.localCandidateId] || {}, rc = cands[pair.remoteCandidateId] || {};
       lines.push(`${rtt ? `${t("qRtt")} ${rtt} ${t("qMs")} · ` : ""}${lc.candidateType === "relay" || rc.candidateType === "relay" ? t("qRelay") : t("qDirect")}`) }
     if ((qPrev && qPrev.loss > 0.05) || rtt > 400) { if (S.q !== "eco") lines.push(t("qWeak")) }
+    if (S.role === "t" && NM.me) { lines.push(`🩺 ${nt("qMe")}: ${netFmt(NM.me)}`); if (NM.peer && Date.now() - NM.peerAt < 15000) lines.push(`🩺 ${nt("qS")}: ${netFmt(NM.peer)}`) }
+    if (S.role === "t" && NM.why.length) lines.push("⚠ " + NM.why.map(k => nt("w_" + k)).join(" · "));
     el.textContent = lines.join("\n") || t("qWait");
   }
   setInterval(() => {                                                // ученик после проверки преподавателя спрашивает его качество (раньше сообщения не принимаются)
@@ -1172,7 +1174,7 @@
     dot();
   }
   function lost(fast) {                                              // fast — путь точно умер (смена сети, нет пакетов): перезвон сразу, без 1,5 с
-    if (S.ended) return; mlog("звонок прервался" + (fast === true ? " (путь умер)" : ""));
+    if (S.ended) return; mlog("звонок прервался" + (fast === true ? " (путь умер)" : "")); netLost();
     if (S.role === "s" && S.live && !S.failCnt) { if (Date.now() - (S.liveAt || 0) < 20000) S.failN = (S.failN || 0) + 1; else S.failN = 0 }   // рвётся сразу — считаем неудачей
     const c = S.call; S.call = null; if (c) try { c.close() } catch (e) { }
     if (S.conn) { const d = S.conn; S.conn = null; try { d.close() } catch (e) { } }
@@ -1212,6 +1214,8 @@
     else if (m.t === "pg" && S.role === "t") { S.sPage = { u: String(m.u || ""), ti: String(m.ti || "").slice(0, 120), pos: m.pos || null }; pgUpd() }
     else if (m.t === "rec" && S.role === "s") recS(!!m.on)                // 🎙 преподаватель записывает голос ученика
     else if (m.t === "clk") clkRecv(m)                               // ⏱ часы урока
+    else if (m.t === "net" && S.role === "t") { const n = netClean(m.n); if (n) { NM.peer = n; NM.peerAt = Date.now() } }      // 🩺 замеры связи ученика
+    else if (m.t === "netd" && S.role === "t") { const d = m.d && typeof m.d === "object" ? m.d : {}; boxEv({ ev: "drop_s", ago: Math.round((Date.now() - (+d.at || Date.now())) / 1000), st: String(d.st || "").slice(0, 16), on: d.on !== false, nev: d.ev && typeof d.ev === "object" ? { ty: String(d.ev.ty || "").slice(0, 12), ago: Math.round((Date.now() - (+d.ev.at || 0)) / 1000) } : null, me: netClean(d.me) }) }
     else if (m.t === "pos" && S.role === "t") { if (S.sPage && m.u) { S.sPage.u = String(m.u); S.sPage.pos = m.pos || null } }
     else if (m.t === "go" && S.role === "s") { const x = okPath(m.u); if (x) { goPos(x.pathname + x.search + x.hash, m.pos, true); if (!m.lead) toast(t("opened")) } }
     if (S.role === "t" && S.B && /^(hl|hlx|mn)$/.test(m.t)) sendTo(S.B.conn, m);       // 👥 мелок и пометки первого ученика — второму
@@ -1596,6 +1600,134 @@
     }, 3000);
   }
 
+  /* ---------- 🩺 проверка интернета у обоих во время урока (17.12, просьба преподавателя) ----------
+     Раз в 5 с каждый браузер меряет свою сторону звонка (getStats + navigator.connection): задержка, потери в обе стороны, скорость приёма и отправки,
+     сколько браузер может отправить (availableOutgoingBitrate), «додуманный» звук, зависания видео, чем ограничено сжатие видео
+     (qualityLimitationReason: bandwidth — интернет, cpu — компьютер перегружен), путь (напрямую / через посредника), тип сети, свёрнута ли вкладка.
+     Ученик шлёт свои цифры преподавателю ({t: "net", n}); преподаватель сводит обе стороны в диагноз — чья сторона и что сделать:
+     подсказка всплывает на 9 с (одна причина — не чаще раза в 3 мин), цифры обеих сторон и диагноз — в окошке качества (SD/HD);
+     в «чёрный ящик» урока (box.js → «слух» на Mac) — ev "net" раз в 30 с и при смене диагноза, ev "drop" при обрыве (что было перед ним),
+     ev "drop_s" — что было у ученика перед обрывом (он присылает после перезвона: был ли офлайн, сменилась ли сеть).
+     Ученику — только своя подсказка на его языке (слабый интернет на отправку, устройство перегружено). Само снижение качества — как раньше (adaptOne). */
+  const NT = {
+    uk: { qS: "Учень", qMe: "Ви", up: "↑", dn: "↓", relay: "через посередника", bg: "вкладку згорнуто",
+      "w_s:gone": "від учня 15+ с нічого не приходить — у нього пропадає інтернет", "w_s:up": "інтернет учня погано відправляє", "w_s:net": "слабка мережа в учня",
+      "w_s:cpu": "пристрій учня перевантажений", "w_s:bg": "в учня згорнуто вкладку уроку", "w_t:up": "ваш інтернет погано відправляє", "w_t:cpu": "ваш комп'ютер перевантажений",
+      "w_both": "погано в обидва боки", "w_rtt": "велика затримка",
+      "tip_s:gone": "🩺 Від учня нічого не приходить — у нього пропадає інтернет. Якщо не повернеться за пів хвилини — хай перезайде за посиланням.",
+      "tip_s:up": "🩺 Слабкий інтернет у учня (відправлення). Попросіть: ближче до Wi‑Fi або мобільний інтернет, закрити інші вкладки й завантаження. Якість уже знижено автоматично.",
+      "tip_s:net": "🩺 Слабка мережа в учня. Попросіть: ближче до роутера або інша мережа; закрити інші вкладки й відео.",
+      "tip_s:cpu": "🩺 Пристрій учня перевантажений — хай закриє інші програми й вкладки.",
+      "tip_s:bg": "🩺 В учня згорнуто вкладку уроку — відео в нього гальмує. Хай повернеться на вкладку.",
+      "tip_t:up": "🩺 Ваш інтернет погано відправляє. Зупиніть завантаження й синхронізацію (iCloud, Dropbox), ближче до роутера або кабель.",
+      "tip_t:cpu": "🩺 Ваш Mac перевантажений — відео стискається гірше. Закрийте зайві програми й вкладки (Музика, месенджери).",
+      "tip_both": "🩺 Погано в обидва боки — ймовірно, інтернет в одного з вас. Спробуйте «Економ».",
+      "tip_rtt": "🩺 Велика затримка зв'язку. Якщо заважає — «Економ» або перезайти.",
+      "my_up": "🩺 Твій інтернет погано відправляє: підійди ближче до Wi‑Fi або увімкни мобільний інтернет, закрий інші вкладки.",
+      "my_cpu": "🩺 Пристрій перевантажений — закрий інші програми й вкладки." },
+    ru: { qS: "Ученик", qMe: "Вы", up: "↑", dn: "↓", relay: "через посредника", bg: "вкладка свёрнута",
+      "w_s:gone": "от ученика 15+ с ничего не приходит — у него пропадает интернет", "w_s:up": "интернет ученика плохо отправляет", "w_s:net": "слабая сеть у ученика",
+      "w_s:cpu": "устройство ученика перегружено", "w_s:bg": "у ученика свёрнута вкладка урока", "w_t:up": "ваш интернет плохо отправляет", "w_t:cpu": "ваш компьютер перегружен",
+      "w_both": "плохо в обе стороны", "w_rtt": "большая задержка",
+      "tip_s:gone": "🩺 От ученика ничего не приходит — у него пропадает интернет. Если не вернётся за полминуты — пусть перезайдёт по ссылке.",
+      "tip_s:up": "🩺 Слабый интернет у ученика (отправка). Попросите: ближе к Wi‑Fi или мобильный интернет, закрыть другие вкладки и загрузки. Качество уже снижено автоматически.",
+      "tip_s:net": "🩺 Слабая сеть у ученика. Попросите: ближе к роутеру или другая сеть; закрыть другие вкладки и видео.",
+      "tip_s:cpu": "🩺 Устройство ученика перегружено — пусть закроет другие программы и вкладки.",
+      "tip_s:bg": "🩺 У ученика свёрнута вкладка урока — видео у него тормозит. Пусть вернётся на вкладку.",
+      "tip_t:up": "🩺 Ваш интернет плохо отправляет. Остановите загрузки и синхронизацию (iCloud, Dropbox), ближе к роутеру или кабель.",
+      "tip_t:cpu": "🩺 Ваш Mac перегружен — видео сжимается хуже. Закройте лишние программы и вкладки (Музыка, мессенджеры).",
+      "tip_both": "🩺 Плохо в обе стороны — вероятно, интернет у одного из вас. Попробуйте «Эконом».",
+      "tip_rtt": "🩺 Большая задержка связи. Если мешает — «Эконом» или перезайти.",
+      "my_up": "🩺 Твой интернет плохо отправляет: подойди ближе к Wi‑Fi или включи мобильный интернет, закрой другие вкладки.",
+      "my_cpu": "🩺 Устройство перегружено — закрой другие программы и вкладки." } };
+  const nt = k => (NT[lang()] || NT.uk)[k] || k;
+  const NM = { prev: null, me: null, peer: null, peerAt: 0, why: [], whyN: {}, logAt: 0, logWhy: "", tipAt: {}, drop: null, netEv: null };
+  const NK = { r: 1, li: 1, lo: 1, ki: 1, ko: 1, ab: 1, j: 1, fz: 1, cc: 1, lv: 1, dl: 1, p: 1, h: 1, off: 1 };
+  function netClean(n) {                                             // от ученика — только известные поля, числа и короткие строки
+    if (!n || typeof n !== "object") return null; const o = {};
+    for (const k in NK) if (typeof n[k] === "number" && isFinite(n[k])) o[k] = Math.max(-1, Math.min(1e6, Math.round(n[k] * 100) / 100));
+    ["q", "et", "ty"].forEach(k => { if (typeof n[k] === "string") o[k] = n[k].slice(0, 12) }); return o;
+  }
+  async function netSnap(c) {
+    const pc = c && c.peerConnection; if (!pc || !okState(pc)) return null;
+    let r; try { r = await pc.getStats() } catch (e) { return null }
+    let selId = "", pair = null, rtt = 0, fl = -1, recv = 0, lost = 0, bIn = 0, bOut = 0, jit = 0, fz = 0, conc = 0, tot = 0, qlr = ""; const cands = {};
+    r.forEach(x => {
+      if (x.type === "transport" && x.selectedCandidatePairId) selId = x.selectedCandidatePairId;
+      if (x.type === "local-candidate" || x.type === "remote-candidate") cands[x.id] = x;
+      if (x.type === "remote-inbound-rtp") { if (x.fractionLost != null) fl = Math.max(fl, x.fractionLost); if (x.roundTripTime) rtt = Math.max(rtt, x.roundTripTime) }
+      if (x.type === "inbound-rtp") { recv += x.packetsReceived || 0; lost += Math.max(0, x.packetsLost || 0); bIn += x.bytesReceived || 0;
+        if ((x.kind || x.mediaType) === "audio") { jit = Math.max(jit, x.jitter || 0); conc += x.concealedSamples || 0; tot += x.totalSamplesReceived || 0 } else fz += x.freezeCount || 0 }
+      if (x.type === "outbound-rtp") { bOut += x.bytesSent || 0; if ((x.kind || x.mediaType) === "video" && x.qualityLimitationReason && x.qualityLimitationReason !== "none") qlr = x.qualityLimitationReason } });
+    r.forEach(x => { if (x.type === "candidate-pair" && ((selId && x.id === selId) || (!selId && x.nominated && x.state === "succeeded"))) pair = x });
+    const now = Date.now(), p = NM.prev && NM.prev.cid === c.connectionId ? NM.prev : null;
+    NM.prev = { cid: c.connectionId, at: now, recv, lost, bIn, bOut, fz, conc, tot };
+    if (!p || now - p.at < 1000) return null;                        // первый замер звонка — только отсчёт
+    const dt = (now - p.at) / 1000, dr = recv - p.recv, dl = lost - p.lost;
+    const n = { r: Math.round(1000 * ((pair && pair.currentRoundTripTime) || rtt || 0)), li: dl > 0 ? Math.round(100 * dl / (dl + Math.max(dr, 0))) : 0, lo: fl < 0 ? -1 : Math.round(100 * fl),
+      ki: Math.max(0, Math.round((bIn - p.bIn) * 8 / dt / 1000)), ko: Math.max(0, Math.round((bOut - p.bOut) * 8 / dt / 1000)),
+      ab: pair && pair.availableOutgoingBitrate ? Math.round(pair.availableOutgoingBitrate / 1000) : 0, j: Math.round(jit * 1000), fz: Math.max(0, fz - p.fz),
+      cc: tot - p.tot > 0 ? Math.round(100 * Math.max(0, conc - p.conc) / (tot - p.tot)) : 0, q: qlr, lv: lvOf(c) };
+    if (pair) { const lc = cands[pair.localCandidateId] || {}, rc = cands[pair.remoteCandidateId] || {}; if (lc.candidateType === "relay" || rc.candidateType === "relay") n.p = 1 }
+    try { const nc = navigator.connection; if (nc) { if (nc.effectiveType) n.et = nc.effectiveType; if (nc.type) n.ty = nc.type; if (nc.downlink) n.dl = nc.downlink } } catch (e) { }
+    if (document.visibilityState === "hidden") n.h = 1; if (!navigator.onLine) n.off = 1;
+    return n;
+  }
+  const slowNet = n => !!n && (/(^|-)(2g|3g)$/.test(n.et || "") || (n.dl > 0 && n.dl < 1));
+  function netWhy(me, s, sAge) {                                     // у преподавателя: чья сторона виновата
+    const w = []; if (!me) return w;
+    if (sAge > 15) w.push("s:gone");
+    const sUp = me.li > 8 || (s && s.lo > 8) || (s && s.ab > 0 && s.ab < 250 && s.lv >= 2), tUp = me.lo > 8 || (s && s.li > 8) || (me.ab > 0 && me.ab < 250 && me.lv >= 2);
+    if (sUp && tUp) w.push(slowNet(s) ? "s:net" : slowNet(me) ? "t:up" : "both");
+    else if (sUp) w.push(slowNet(s) ? "s:net" : "s:up");
+    else if (tUp) w.push("t:up");
+    else if (slowNet(s)) w.push("s:net");
+    if (me.q === "cpu") w.push("t:cpu");
+    if (s && s.q === "cpu") w.push("s:cpu");
+    if (s && s.h) w.push("s:bg");
+    if (!w.length && Math.max(me.r, (s && s.r) || 0) > 600) w.push("rtt");
+    return w;
+  }
+  function tip(k, txt) {                                             // подсказка — после двух замеров подряд (10 с) и не чаще раза в 3 мин на одну причину
+    const now = Date.now(); if (now - (NM.tipAt[k] || 0) < 180000) return; NM.tipAt[k] = now; toast(txt, 9000); mlog("🩺 " + k);
+  }
+  const boxEv = o => { try { if (window.sdBox && S.role === "t") window.sdBox.ev(Object.assign({ t: Date.now() }, o)) } catch (e) { } };   // ev сам проверяет: включено, «слух» отвечает
+  window.sdMeetNet = NM;                                             // для проверки
+  async function netTick() {
+    if (S.ended || !S.live || !S.call) return;
+    const n = await netSnap(S.call); if (!n || !S.live) return; NM.me = n;
+    if (S.role === "s") {
+      if (!S.verified) return;
+      send({ t: "net", n });
+      if (NM.drop) { send({ t: "netd", d: NM.drop }); NM.drop = null }
+      const mine = (n.lo > 8 || (n.ab > 0 && n.ab < 250 && n.lv >= 2) || slowNet(n)) ? "my_up" : n.q === "cpu" ? "my_cpu" : "";
+      NM.whyN = mine ? { [mine]: (NM.whyN[mine] || 0) + 1 } : {};
+      if (mine && NM.whyN[mine] >= 2) tip(mine, nt(mine));
+      return;
+    }
+    const sAge = NM.peerAt ? (Date.now() - NM.peerAt) / 1000 : (Date.now() - (S.liveAt || 0)) / 1000 > 30 ? 99 : 0;
+    const s = sAge <= 15 ? NM.peer : null, why = netWhy(n, s, NM.peerAt ? sAge : 0);
+    NM.hist = (NM.hist || []).concat([why]).slice(-3); NM.why = why;     // подсказка — если причина была в 2 из 3 последних замеров (15 с): потери скачут
+    why.forEach(k => { if (NM.hist.filter(w => w.includes(k)).length >= 2) tip(k, nt("tip_" + k)) });
+    const key = why.join(","), now = Date.now();
+    if (!NM.peerAt && now - (S.liveAt || 0) < 25000) return;        // первые секунды звонка: ждём замеров ученика (старая страница ученика их не шлёт — тогда пишем без них)
+    if (now - NM.logAt >= 30000 || key !== NM.logWhy) { NM.logAt = now; NM.logWhy = key; boxEv({ ev: "net", me: n, s, sa: Math.round(sAge), why }) }
+  }
+  setInterval(netTick, 5000);
+  function netLost() {                                               // звонок прервался: что было перед этим
+    const pc = S.call && S.call.peerConnection, st = pc ? (pc.connectionState || pc.iceConnectionState || "") : "";
+    const sAge = NM.peerAt ? Math.round((Date.now() - NM.peerAt) / 1000) : -1;
+    if (S.role === "t") boxEv({ ev: "drop", st, on: navigator.onLine, sa: sAge, why: NM.why, me: NM.me, s: NM.peer });
+    else NM.drop = { at: Date.now(), st, on: navigator.onLine, ev: NM.netEv && Date.now() - NM.netEv.at < 60000 ? NM.netEv : null, me: NM.me };
+    NM.prev = null; NM.peerAt = 0; NM.peer = null; NM.whyN = {}; NM.hist = [];
+  }
+  function netFmt(n) {
+    if (!n) return ""; const a = [`${n.r} ${t("qMs")}`];
+    if (n.li > 0 || n.lo > 0) a.push(`${nt("dn")}${Math.max(0, n.li)}% ${nt("up")}${Math.max(0, n.lo)}%`);
+    a.push(`${nt("dn")}${n.ki} ${nt("up")}${n.ko} ${t("qKb")}`); if (n.et || n.ty) a.push([n.ty, n.et].filter(Boolean).join("/"));
+    if (n.p) a.push(nt("relay")); if (n.h) a.push(nt("bg")); if (n.q === "cpu") a.push("CPU"); return a.join(" · ");
+  }
+
   /* ---------- ⏱ часы урока мелом (07.12, по просьбе преподавателя) ----------
      Под видео — электронные часы, нарисованные мелом: чистое время урока — только пока собеседники на связи (у ученика — после проверки преподавателя).
      Вышел и вернулся, перезагрузил страницу, оборвалась связь — время на паузе и потом копится дальше. За 5 минут до конца урока минуты красные,
@@ -1958,7 +2090,7 @@
   let netType = (navigator.connection && navigator.connection.type) || "";
   function netChanged(ev) {
     if (ev && ev.type === "change") { const ty = (navigator.connection && navigator.connection.type) || ""; if (!ty || ty === netType) return; netType = ty }
-    mlog("сеть: " + (ev && ev.type === "change" ? "сменилась (" + netType + ")" : "снова есть"));
+    mlog("сеть: " + (ev && ev.type === "change" ? "сменилась (" + netType + ")" : "снова есть")); NM.netEv = { at: Date.now(), ty: ev && ev.type === "change" ? netType : "online" };
     if (S.ended || !S.local || !S.peers) return;
     sigRefresh(true);
     if (S.role !== "s") return;

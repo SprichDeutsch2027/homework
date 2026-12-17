@@ -8,6 +8,7 @@
 
   python3 tools/lessons.py <папка kern> [ГГГГ-ММ-ДД …]      (без дней — последние 7 дней с журналом)
 Пишет: reports/<день>/lessons.json (подробно) и reports/<день>/lessons.md (коротко, по-русски) — их читает вечерний разбор и kb_build.py.
+17.12: в конце lessons.md — «Связь (🩺 видеоурок)» по ученикам (обрывы, слабая связь и чья сторона — из ev net / drop / drop_s meet.js v39); подробно — reports/<день>/net.json.
 Только стандартная библиотека; ничего не отправляет.
 """
 import collections, datetime, json, os, re, sys
@@ -156,6 +157,42 @@ def md(day, L):
         out.append("")
     return "\n".join(out)
 
+WHY = {"s:gone": "у ученика пропадал интернет", "s:up": "интернет ученика плохо отправлял", "s:net": "слабая сеть у ученика", "s:cpu": "устройство ученика перегружено",
+       "s:bg": "у ученика была свёрнута вкладка", "t:up": "ваш интернет плохо отправлял", "t:cpu": "ваш компьютер был перегружен", "both": "плохо в обе стороны", "rtt": "большая задержка"}
+def netsum(day):
+    """17.12: связь за день по ученикам — из журнала урока: обрывы (end → start), 🩺 замеры meet.js (ev net / drop / drop_s)."""
+    dd = os.path.join(DATA, day); R = []
+    if not os.path.isdir(dd): return R
+    for fn in sorted(os.listdir(dd)):
+        if not fn.endswith(".jrnl"): continue
+        E = sorted(jl(os.path.join(dd, fn)), key=lambda e: e.get("t", 0)); stu = next((e.get("stu") for e in E if e.get("stu")), fn[:-5])
+        gaps, last_end = [], None
+        for e in E:
+            if e.get("ev") == "end": last_end = e.get("t", 0)
+            elif e.get("ev") == "start" and last_end:
+                g = (e.get("t", 0) - last_end) / 1000
+                if g < 1800: gaps.append((last_end, round(g)))
+                last_end = None
+        N = [e for e in E if e.get("ev") == "net"]; why = collections.Counter(w for e in N for w in e.get("why") or [])
+        rtt = [max((e.get("me") or {}).get("r", 0), (e.get("s") or {}).get("r", 0)) for e in N]
+        ds = [e for e in E if e.get("ev") == "drop_s"]; off = sum(1 for e in ds if e.get("on") is False or e.get("nev"))
+        if not gaps and not N: continue
+        R.append({"stu": stu, "drops": len(gaps), "drop_s": sum(g for _, g in gaps), "drop_max": max([g for _, g in gaps] or [0]),
+                  "drops_at": [datetime.datetime.fromtimestamp(t / 1000).strftime("%H:%M") + f"+{g}с" for t, g in gaps][:12],
+                  "net_n": len(N), "bad_n": sum(1 for e in N if e.get("why")), "why": dict(why.most_common()), "rtt_med": sorted(rtt)[len(rtt) // 2] if rtt else None,
+                  "s_offline": off})
+    return R
+def net_md(R):
+    if not R: return ""
+    out = ["## Связь (🩺 видеоурок)"]
+    for r in R:
+        a = [f"обрывов {r['drops']}" + (f" (всего {r['drop_s']} с, самый долгий {r['drop_max']} с: {', '.join(r['drops_at'])})" if r["drops"] else "")]
+        if r["net_n"]: a.append(f"замеров со слабой связью {r['bad_n']} из {r['net_n']}" + (": " + "; ".join(f"{WHY.get(k, k)} — {v}" for k, v in r["why"].items()) if r["why"] else ""))
+        if r["rtt_med"]: a.append(f"задержка ~{r['rtt_med']} мс")
+        if r["s_offline"]: a.append(f"у ученика перед обрывом пропадала или менялась сеть — {r['s_offline']} раз")
+        out.append(f"- {r['stu']}: " + "; ".join(a))
+    return "\n".join(out) + "\n"
+
 def main():
     days = [a for a in sys.argv[2:] if re.match(r"\d{4}-\d\d-\d\d$", a)]
     if not days:
@@ -169,7 +206,9 @@ def main():
         if not L: continue
         d = os.path.join(REP, day); os.makedirs(d, exist_ok=True)
         json.dump(L, open(os.path.join(d, "lessons.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        open(os.path.join(d, "lessons.md"), "w", encoding="utf-8").write(md(day, L)); n += len(L)
+        NS = netsum(day)
+        if NS: json.dump(NS, open(os.path.join(d, "net.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        open(os.path.join(d, "lessons.md"), "w", encoding="utf-8").write(md(day, L) + net_md(NS)); n += len(L)
         print(f"{day}: уроков {len(L)} → reports/{day}/lessons.md")
     if not n: print("уроков с журналом нет")
 
