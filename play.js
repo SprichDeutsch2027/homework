@@ -1073,6 +1073,7 @@
   function khLes() { return location.pathname.split("/").filter(Boolean).slice(-2).join("/") }
   function khHint(lv, ids, w) { try { if (window.sdTips && window.sdTips.hint) window.sdTips.hint(lv, ids, w); if (lv === 2 && ids && ids.length) jr({ ev: "tiplit", ex: String((G[cur] || {}).num || ""), ids: ids.slice(0, 4) }) } catch (e) { } }   // 17.12: tiplit — в журнал
   function khEx(g) {
+    try { if (g && window.sdTips && window.sdTips.exStart) window.sdTips.exStart(g.num) } catch (e) { }      // 17.12: конец упражнения — таблички его ошибок краснеют
     khHint(2, []); khCur = g; if (!g || !g.el) return khHint(1, []);
     const h = g.el.querySelector("h2,h3"), E = window.siteLX && window.siteLX.ex(g.num), kg = (() => { try { return (window.siteLX && window.siteLX.kg && window.siteLX.kg()) || [] } catch (e) { return [] } })();
     const ctx = { tl: khTL(), num: g.num, E, kg, les: khLes(), title: h ? txt(h) : "", task: txt(g.el.querySelector(".task")), keys: E && Array.isArray(E.a) && E.m !== "open" ? E.a.slice(0, 3).map(x => String(x.a || "")).filter(s => s.split(" ").length > 2) : [] };

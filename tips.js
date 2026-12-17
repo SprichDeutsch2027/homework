@@ -31,6 +31,12 @@ html:not(.sd-orb) .sd-tp,html:not(.sd-orb) .sd-tp-pop{display:none!important}
 .sd-tp-b.k2{background:radial-gradient(circle at 50% 32%,#FFF8E6,#FFCF6E);border-color:#C98A1E;color:#5A3A00;box-shadow:0 1px 0 #fff inset,0 0 0 3px rgba(255,180,50,.55),0 0 18px 4px rgba(255,170,40,.55);animation:sdTpHot 1.1s ease-in-out 3}
 .sd-tp-b.k2.on{color:#fff}
 @keyframes sdTpHot{50%{transform:translate(-50%,-50%) scale(1.22);box-shadow:0 1px 0 #fff inset,0 0 0 6px rgba(255,180,50,.35),0 0 26px 8px rgba(255,170,40,.6)}}
+/* 17.12: табличка зажглась при ошибке — горит ровно (k2), ошибка повторилась — пульсирует (k2p), упражнение кончилось — красная напоминалка (k3), пока её не откроют */
+.sd-tp-b.k2.k2s{animation:none}
+.sd-tp-b.k2.k2p{animation:sdTpHot .9s ease-in-out 4}
+.sd-tp-b.k3{background:radial-gradient(circle at 50% 32%,#FFF1F1,#FF8A8A);border-color:#C62E3B;color:#5E0A12;box-shadow:0 1px 0 #fff inset,0 0 0 3px rgba(230,60,70,.5),0 0 18px 4px rgba(230,50,60,.55);animation:sdTpRed 1.2s ease-in-out 2}
+.sd-tp-b.k3.on{color:#fff}
+@keyframes sdTpRed{50%{transform:translate(-50%,-50%) scale(1.2);box-shadow:0 1px 0 #fff inset,0 0 0 6px rgba(230,60,70,.3),0 0 26px 8px rgba(230,50,60,.6)}}
 .sd-tp-pop td.hl{background:#FFF1CC!important;box-shadow:inset 0 0 0 1.5px #E3A33A;border-radius:6px}
 @keyframes sdTpIn{from{opacity:0;transform:translate(-50%,-50%) scale(.5)}}
 .sd-tp-tip{position:fixed;z-index:965;pointer-events:none;transform:translate(-50%,-140%);padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.97);border:1px solid #D5DEE9;
@@ -55,7 +61,7 @@ html:not(.sd-orb) .sd-tp,html:not(.sd-orb) .sd-tp-pop{display:none!important}
 .sd-tp-pop .sd-tp-more{display:inline-block;margin-top:9px;font-size:12.5px;font-weight:600;color:#2C5B95;text-decoration:none}
 .sd-tp-pop .sd-tp-more:hover{text-decoration:underline}
 @media print{.sd-tp,.sd-tp-pop,.sd-tp-tip{display:none!important}}
-@media (prefers-reduced-motion:reduce){.sd-tp-b.in,.sd-tp-pop.in,.sd-tp-b.k2{animation:none}}`;
+@media (prefers-reduced-motion:reduce){.sd-tp-b.in,.sd-tp-pop.in,.sd-tp-b.k2,.sd-tp-b.k3{animation:none}}`;
   (document.head || document.documentElement).appendChild(st);
 
   const box = document.createElement("div"); box.className = "sd-tp"; box.setAttribute("role", "toolbar");
@@ -76,9 +82,31 @@ html:not(.sd-orb) .sd-tp,html:not(.sd-orb) .sd-tp-pop{display:none!important}
   /* 15.12: Sprich-Kern подсвечивает таблицы — k1 «пригодится в этом упражнении» (слегка), k2 «подскажет при этой ошибке» (зажигается);
      words — слова ответа: в открытой табличке их клетки отмечены. kernhint.js → window.sdTips.hint(level, ids, words) */
   const HINT = { 1: new Set(), 2: new Set(), w: [] };
-  function hintPaint() { items.forEach(x => { x.btn.classList.toggle("k1", HINT[1].has(x.id) && !HINT[2].has(x.id)); const h = HINT[2].has(x.id), was = x.btn.classList.contains("k2");
-    if (h && !was && !RM) { x.btn.classList.remove("k2"); void x.btn.offsetWidth } x.btn.classList.toggle("k2", h) }) }
-  function hint(level, ids, words) { const L = level === 2 || level === "hot" ? 2 : 1; HINT[L] = new Set(ids || []); if (L === 2) HINT.w = (words || []).map(w => String(w).toLowerCase()).filter(Boolean); hintPaint() }
+  /* 17.12 (просьба преподавателя): табличка загорается, когда есть ошибка (до ошибки ничего не подсвечено — k1 больше не рисуется);
+     ошибка той же темы повторилась — пульсирует; верный ответ — горит ровно; конец упражнения (переход к другому) — все таблички, где были ошибки,
+     становятся красными — напоминалка, что на них надо посмотреть; красная гаснет, когда табличку открыли или через одно упражнение без её ошибок.
+     ERR — таблички ошибок этого упражнения {n — сколько раз, at}; RED — красные напоминалки {id → номер упражнения}. */
+  const ERR = new Map(), RED = new Map(); let EXN = "", exK = 0;
+  function hintPaint(rep) { items.forEach(x => { const b = x.btn, e = ERR.get(x.id), hot = !!e, red = RED.has(x.id) && !hot, was = b.classList.contains("k2"), rw = b.classList.contains("k3");
+    b.classList.remove("k1");
+    if (hot && (!was || (rep && rep.has(x.id))) && !RM) { b.classList.remove("k2", "k2p", "k2s"); void b.offsetWidth }
+    b.classList.toggle("k2", hot); b.classList.toggle("k2p", hot && e.n > 1 && !e.calm); b.classList.toggle("k2s", hot && (e.n === 1 || e.calm));
+    if (red && !rw && !RM) { void b.offsetWidth } b.classList.toggle("k3", red) }) }
+  function hint(level, ids, words) {
+    const L = level === 2 || level === "hot" ? 2 : 1; HINT[L] = new Set(ids || []);
+    if (L !== 2) return;
+    HINT.w = (words || []).map(w => String(w).toLowerCase()).filter(Boolean);
+    const now = Date.now(), rep = new Set();
+    if (!ids || !ids.length) { ERR.forEach(e => { e.calm = true }); hintPaint(); return }       // верный ответ — не пульсирует, но горит
+    ids.forEach(id => { const e = ERR.get(id); if (!e) { ERR.set(id, { n: 1, at: now }); return }
+      if (now - e.at > 1800) { e.n++; rep.add(id) } e.at = now; e.calm = false });              // один и тот же ответ (быстрый разбор + уточнение) — одна ошибка
+    hintPaint(rep);
+  }
+  function exStart(num) {                                  // play.js: другое упражнение — ошибки прошлого становятся красными напоминалками
+    num = String(num || ""); if (num === EXN) return; exK++;
+    RED.forEach((k, id) => { if (exK - k > 1) RED.delete(id) });
+    ERR.forEach((e, id) => RED.set(id, exK)); ERR.clear(); EXN = num; HINT[2] = new Set(); hintPaint();
+  }
   function build(list) {
     box.innerHTML = ""; items = list.map((x, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "sd-tp-b" + (RM ? "" : " in"); b.textContent = x.ic;
       const nm = lang() === "ru" ? x.ru : x.uk; b.setAttribute("aria-label", nm + " · " + x.lv); b.style.setProperty("--lv", LV[x.lv] || "#7A93B5"); b.style.setProperty("--d", (i * .012).toFixed(3) + "s");
@@ -102,7 +130,8 @@ html:not(.sd-orb) .sd-tp,html:not(.sd-orb) .sd-tp-pop{display:none!important}
   const kbox = o => { try { const b = window.parent !== window && window.parent.sdBox; if (b && b.on && b.on()) b.ev(Object.assign({ t: Date.now(), page: location.pathname.split("/").slice(-2).join("/") }, o)) } catch (e) { } };
   function popClose() { if (pop) { pop.remove(); pop = null } openId = ""; items.forEach(x => x.btn.classList.remove("on")) }
   function popOpen(x) {
-    popClose(); if (tip) tip.hidden = true; openId = x.id; x.btn.classList.add("on"); kbox({ ev: "tipopen", id: x.id, lv: x.lv || "", lit: x.btn.classList.contains("k2") ? 2 : x.btn.classList.contains("k1") ? 1 : 0 });
+    popClose(); if (tip) tip.hidden = true; openId = x.id; x.btn.classList.add("on"); kbox({ ev: "tipopen", id: x.id, lv: x.lv || "", lit: x.btn.classList.contains("k3") ? 3 : x.btn.classList.contains("k2") ? 2 : x.btn.classList.contains("k1") ? 1 : 0 });
+    if (RED.delete(x.id)) hintPaint();                     // 17.12: посмотрели — красная напоминалка гаснет
     const L = lang(), T = TX[L], head = x.h ? `<thead><tr>${x.h.map(c => `<th>${loc(c)}</th>`).join("")}</tr></thead>` : "";
     const cols = Math.max(...x.rows.map(r => r.length), x.h ? x.h.length : 0);
     const body = x.rows.map(r => { const cells = r.slice(); const filled = cells.filter(c => c !== "").length;
@@ -138,6 +167,6 @@ html:not(.sd-orb) .sd-tp,html:not(.sd-orb) .sd-tp-pop{display:none!important}
   document.addEventListener("keydown", e => { if (e.key === "Escape" && pop) popClose() });
   addEventListener("resize", () => { if (pop) popPlace() });
 
-  window.sdTips = { lay, close: popClose, hint, list: () => items.map(x => ({ id: x.id, g: x.g, lv: x.lv, hidden: x.btn.hidden })), data: t => data(t || tl()) };
+  window.sdTips = { lay, close: popClose, hint, exStart, st: () => ({ err: [...ERR].map(([id, e]) => [id, e.n]), red: [...RED.keys()] }), list: () => items.map(x => ({ id: x.id, g: x.g, lv: x.lv, hidden: x.btn.hidden })), data: t => data(t || tl()) };
   if (window.sdOrbGeo) lay(window.sdOrbGeo);
 })();
