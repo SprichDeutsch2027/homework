@@ -13,6 +13,7 @@
   GET  /stimme                 → v11: страница «Начитка» — голос преподавателя для своего голосового движка (Sprich-Stimme)
   GET  /stimme/state?l=de      → следующие фразы, сколько начитано; POST /stimme/rec?l=&id= (PCM s16le, X-SR) / /stimme/skip?l=&id=
   GET  /clip/<id>              → звук фразы;   GET /items?d=ГГГГ-ММ-ДД  → фразы дня;   POST /fix {id, actual|ok}
+  GET  /facet?said=&key=       → v14: грань ошибки (предварительная, для вечернего разбора и подсказок)
   GET  /model                  → model/hear_model.json — что Sprich-Kern выучил (поправки «слуха», профили учеников)
 
 Письмо с вечерним отчётом: файл reports/<день>/mail.json (пишет вечерний разбор) — этот сервер отправляет его через Code.gs (type kernmail, v25).
@@ -34,18 +35,24 @@ v8 (16.12, «чёрный ящик» урока — план «Sprich-Kern на 
   ночная расшифровка (tape_loop)           → data/<день>/<ученик>.tchx {id, text, lang, words} — когда Mac свободен (как ночной переслух),
                                              язык определяется сам (преподаватель говорит по-русски, по-украински и по-немецки вперемешку).
 
+v14 (17.12, этап 5 плана «Sprich-Kern на уроках»): GET /facet?said=…&key=…[&ex=2.5&lvl=B1] → {facet, p, top} — грань ошибки
+  (tools/facet_train.py, лёгкий классификатор model/facet_model.json; модели нет — ok:false); ночью раз в сутки, когда Mac свободен, переобучается сам
+  (принимается, только если на отложенных ≥ 70 % и не хуже прежней; журнал model/facet_log.jsonl).
+
 v13 (17.12, просьба преподавателя «днём Mac не грузить»): вся тяжёлая работа — только ночью, с night_from до night_to (22–9, kern.json):
   ночной переслух и расшифровка речи преподавателя больше не начинаются в паузах между уроками днём; дообучение и произношение — 22–9 (было 22–07);
   в night_to всё, что ещё идёт, останавливается (доделывается следующей ночью). Днём — только то, что нужно на уроке (🧠 и подсказки).
 """
 import base64, datetime, http.server, io, json, os, queue, re, shutil, socketserver, subprocess, sys, threading, time, traceback, urllib.parse, urllib.request, uuid, wave
 
-V = 13
+V = 14
 BASE = os.path.dirname(os.path.abspath(__file__))
 for _p in (os.path.join(BASE, "tools"), BASE):
     if os.path.isfile(os.path.join(_p, "kernlib.py")) and _p not in sys.path: sys.path.insert(0, _p)
 try: import kernlib as KL
 except Exception: KL = None
+try: import facet_train as KF            # v14: грань ошибки (stdlib, без MLX)
+except Exception: KF = None
 DATA, CLIPS, REP, MODEL, AUDIO = (os.path.join(BASE, d) for d in ("data", "clips", "reports", "model", "audio"))
 for d in (DATA, CLIPS, REP, MODEL, AUDIO): os.makedirs(d, exist_ok=True)
 CFG = {"port": 9010, "model": "mlx-community/whisper-large-v3-turbo", "llm": "mlx-community/Qwen2.5-1.5B-Instruct-4bit", "llm_idle_min": 20, "origins": ["https://sprichdeutsch2027.github.io"], "keep_days": 60, "queue_max": 8,
@@ -595,6 +602,19 @@ def ft_loop():
             log("дообучение: запущено (решит само, хватает ли фраз) — журнал logs/finetune.log")
         except Exception: traceback.print_exc()
 
+# ---------------- v14 (17.12): грань ошибки — переобучение раз в сутки ночью (секунды, stdlib, отдельный процесс) ----------------
+def facet_loop():
+    script = next((p for p in (os.path.join(BASE, "tools", "facet_train.py"), os.path.join(BASE, "facet_train.py")) if os.path.isfile(p)), None)
+    last = 0.0
+    while True:
+        time.sleep(900)
+        try:
+            if not script or not night_hours() or busy_now(60 * 30) or time.time() - last < 20 * 3600: continue
+            last = time.time()
+            r = subprocess.run([sys.executable, script, BASE], cwd=BASE, capture_output=True, text=True, timeout=600)
+            out = (r.stdout or r.stderr or "").strip().splitlines(); log(out[-1] if out else "грань ошибки: —")
+        except Exception: traceback.print_exc()
+
 # ---------------- v10 (16.12): произношение по звукам (tools/pron.py, отдельный процесс; этап 6 плана, шаг 1) ----------------
 # Ночью (22–9, night_hours), когда Mac свободен (как ночной переслух) и не идут переслух / расшифровка / дообучение: pron.py оценивает слова учеников по звукам.
 # Нужны torch и transformers — ставятся сами один раз (bin/uv в venv), модель звуков качается сама (≈1,2 ГБ). Урок начался — процесс останавливается.
@@ -730,6 +750,11 @@ class H(http.server.BaseHTTPRequestHandler):
             p = clip_path(re.sub(r"[^\w-]", "", u.path[6:]))
             if not p: return self.send(404, {"ok": False})
             return self.send(200, open(p, "rb").read(), "audio/mp4" if p.endswith(".m4a") else "audio/wav")
+        if u.path == "/facet":
+            if KF is None: return self.send(200, {"ok": False, "err": "нет facet_train.py"})
+            g = lambda n: (q.get(n) or [""])[0][:600]
+            try: return self.send(200, KF.guess(BASE, g("said"), g("key"), g("ex"), g("lvl")))
+            except Exception as e: return self.send(200, {"ok": False, "err": str(e)[:200]})
         if u.path == "/model":
             p = os.path.join(MODEL, "hear_model.json")
             return self.send(200, open(p, encoding="utf-8").read() if os.path.isfile(p) else "{}")
@@ -831,6 +856,7 @@ if __name__ == "__main__":
     threading.Thread(target=whisper_janitor, daemon=True).start()
     threading.Thread(target=night_loop, daemon=True).start()
     threading.Thread(target=ft_loop, daemon=True).start()
+    threading.Thread(target=facet_loop, daemon=True).start()
     threading.Thread(target=tape_loop, daemon=True).start()
     threading.Thread(target=pron_loop, daemon=True).start()
     threading.Thread(target=stimme_loop, daemon=True).start()

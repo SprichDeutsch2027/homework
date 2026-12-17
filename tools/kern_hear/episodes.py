@@ -11,6 +11,7 @@
 
   python3 tools/episodes.py <папка kern> [ГГГГ-ММ-ДД …]   (без дней — дни с журналом, у которых ещё нет kb/raw/<день>.jsonl, и сегодня)
 Пишет kb/raw/<день>.jsonl (кандидаты, по одному на строку, с id). Повторный запуск за день — перезаписывает (подписи в kb/ep не трогает).
+facet_guess / facet_p — предварительная грань (tools/facet_train.py, если модель принята): только подсказка разбору.
 pending_text: true — речь преподавателя в этом эпизоде ещё не расшифрована (Mac расшифровывает, когда свободен): подписывать позже.
 """
 import collections, datetime, json, os, re, sys
@@ -87,9 +88,18 @@ def main():
         days = [d for d in J if not os.path.isfile(os.path.join(RAW, d + ".jsonl"))] + J[-3:]      # и последние 3 дня заново: ночью дорасшифровывается речь
         days = sorted(set(days))
     os.makedirs(RAW, exist_ok=True); tot = 0
+    try: import facet_train as KF       # этап 5: предварительная грань ошибки — подсказка вечернему разбору (подпись решает разбор)
+    except Exception: KF = None
     for day in days:
         L = run(day)
         if not L: continue
+        if KF is not None:
+            for o in L:
+                if o["type"] != "error": continue
+                try:
+                    g = KF.guess(K, o.get("said", ""), o.get("key", ""), o.get("ex", ""), o.get("level", ""))
+                    if g.get("ok"): o["facet_guess"] = g["facet"]; o["facet_p"] = g["p"]
+                except Exception: pass
         with open(os.path.join(RAW, day + ".jsonl"), "w", encoding="utf-8") as f:
             for o in L: f.write(json.dumps(o, ensure_ascii=False) + "\n")
         c = collections.Counter(o["type"] for o in L); tot += len(L)
