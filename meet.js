@@ -1225,7 +1225,8 @@
     else if (m.t === "q") { if (QL[m.q] && m.q !== qNow()) { applyQ(m.q, false); toast(t("qSet").replace("{q}", QN(m.q))) } }
     else if (m.t === "qreq" && S.role === "t") { send({ t: "q", q: qNow() }); if (S.pron) send({ t: "pron", on: true }) }
     else if (m.t === "pron" && S.role === "s") { if (!!m.on !== !!S.pron) { pronApply(!!m.on); toast(t(m.on ? "pronOn" : "pronOff")) } }
-    else if (m.t === "pg" && S.role === "t") { S.sPage = { u: String(m.u || ""), ti: String(m.ti || "").slice(0, 120), pos: m.pos || null }; pgUpd(); autoShow(S.conn, S.sPage.u) }
+    else if (m.t === "pg" && S.role === "t") { S.sPage = { u: String(m.u || ""), ti: String(m.ti || "").slice(0, 120), pos: m.pos || null }; pgUpd(); autoShow(S.conn, S.sPage.u); boxEv({ ev: "spg", u: S.sPage.u.slice(0, 160) }) }      // 17.12: на какой странице ученик — для поиска расхождений (задача «сбои упражнений»)
+    else if (m.t === "bug" && S.role === "t") boxEv(bugClean(m.d, "s"))      // 17.12: 🐞 сбой у ученика
     else if (m.t === "rec" && S.role === "s") recS(!!m.on)                // 🎙 преподаватель записывает голос ученика
     else if (m.t === "clk") clkRecv(m)                               // ⏱ часы урока
     else if (m.t === "net" && S.role === "t") { const n = netClean(m.n); if (n) { NM.peer = n; NM.peerAt = Date.now() } }      // 🩺 замеры связи ученика
@@ -1706,6 +1707,25 @@
     const now = Date.now(); if (now - (NM.tipAt[k] || 0) < 180000) return; NM.tipAt[k] = now; toast(txt, 9000); mlog("🩺 " + k);
   }
   const boxEv = o => { try { if (window.sdBox && S.role === "t") window.sdBox.ev(Object.assign({ t: Date.now() }, o)) } catch (e) { } };   // ev сам проверяет: включено, «слух» отвечает
+  /* 17.12 (просьба преподавателя): 🐞 сбои на уроке у обеих сторон → журнал урока (ev "bug"; у ученика — по каналу звонка, {t: "bug"}).
+     Источники: страница урока в рамке (play.js bugRep → window.sdMeetBug) и сам видеоурок (ошибки скриптов meet.html). Не больше 60 за звонок. */
+  const BUGN = { n: 0, seen: new Set() };
+  function bugClean(d, side) {
+    const o = { ev: "bug", side, t: +d.t || Date.now() }; if (!d || typeof d !== "object") return o;
+    ["k", "m", "src", "ln", "ex", "page", "vw", "ua"].forEach(k => { if (d[k] != null) o[k] = String(d[k]).slice(0, k === "m" ? 200 : 160) });
+    if (d.pv != null) o.pv = +d.pv || 0; return o;
+  }
+  window.sdMeetBug = d => { try {
+    if (!d || typeof d !== "object" || BUGN.n >= 60) return; BUGN.n++;
+    d = JSON.parse(JSON.stringify(d));                                // объект из рамки урока (другое окно) — в обычный, иначе канал звонка его не упакует
+    if (S.role === "t") boxEv(bugClean(d, "t")); else if (S.role === "s" && S.verified) send({ t: "bug", d: bugClean(d, "s") });
+  } catch (e) { } };
+  addEventListener("error", e => { try {
+    const x = e.target, k = x && x !== window && x.tagName ? "load|" + (x.src || x.href || "") : "js|" + e.message + "|" + e.lineno;
+    if (BUGN.seen.has(k) || BUGN.seen.size > 30) return; BUGN.seen.add(k);
+    window.sdMeetBug(x && x !== window && x.tagName ? { k: "load", m: x.tagName.toLowerCase(), src: String(x.src || x.href || "").replace(/^https?:\/\/[^/]+/, ""), page: "meet" }
+      : { k: "js", m: String(e.message || ""), src: String(e.filename || "").replace(/^https?:\/\/[^/]+/, ""), ln: (e.lineno || 0) + ":" + (e.colno || 0), page: "meet", vw: innerWidth + "x" + innerHeight });
+  } catch (er) { } }, true);
   window.sdMeetNet = NM;                                             // для проверки
   async function netTick() {
     if (S.ended || !S.live || !S.call) return;

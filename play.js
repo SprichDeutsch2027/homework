@@ -2582,6 +2582,28 @@
   var JR = { sig: "", it: new Map(), bad: new Map(), localAt: 0, rated: new Set() };
   function jrOn() { try { return IN_MEET && hnIsT() && !!(window.parent && window.parent !== window && window.parent.sdBox && window.parent.sdBox.on()) } catch (e) { return false } }
   function jr(o) { if (!jrOn()) return; try { window.parent.sdBox.ev(Object.assign({ t: Date.now(), page: location.pathname.split("/").slice(-2).join("/") }, o)) } catch (e) { } }
+  /* 17.12 (просьба преподавателя): 🐞 сбои упражнений у ОБЕИХ сторон видеоурока → журнал урока (ev "bug"): ошибка скрипта (k js),
+     не загрузилась картинка / скрипт / стиль (k load), необработанный отказ промиса (k rej). У преподавателя — сразу в журнал (jr);
+     у ученика — через meet.js (window.parent.sdMeetBug → канал звонка → журнал преподавателя). Не больше 30 разных за страницу.
+     Разбирает задача «Sprich: сбои упражнений на уроках» (Mac kern, plan/bugs_*.md). Ученику ничего не показывается. */
+  const BUG = { seen: new Set(), n: 0, last: "" }; try { window.__gmBug = BUG } catch (e) { }       // __gmBug — для аудита meet_bug_audit
+  const bugSrc = s => String(s || "").replace(/^https?:\/\/[^/]+/, "").slice(0, 160);
+  function bugRep(o) {
+    if (!IN_MEET || BUG.n >= 30) return;
+    try {
+      const k = [o.k, o.m, o.src, o.ln].join("|"); if (BUG.seen.has(k)) return; BUG.seen.add(k); BUG.n++;
+      const g = G[cur] || {}, b = Object.assign({ ev: "bug", side: hnIsT() ? "t" : "s", ex: String(g.num || ""), pv: PV, vw: innerWidth + "x" + innerHeight, ua: navigator.userAgent.slice(0, 120) }, o);
+      BUG.last = b.side + (window.parent.sdMeetBug ? "+" : "-");
+      if (b.side === "t") jr(b);
+      else if (window.parent.sdMeetBug) window.parent.sdMeetBug(Object.assign({ t: Date.now(), page: location.pathname.split("/").slice(-2).join("/") }, b));
+    } catch (e) { }
+  }
+  addEventListener("error", e => {
+    const x = e.target;
+    if (x && x !== window && x.tagName) bugRep({ k: "load", m: x.tagName.toLowerCase(), src: bugSrc(x.currentSrc || x.src || x.href) });
+    else bugRep({ k: "js", m: String(e.message || "").slice(0, 200), src: bugSrc(e.filename), ln: (e.lineno || 0) + ":" + (e.colno || 0) });
+  }, true);
+  addEventListener("unhandledrejection", e => { const r = e.reason; bugRep({ k: "rej", m: String((r && (r.message || r)) || "").slice(0, 200), src: bugSrc(r && r.stack && (String(r.stack).match(/https?:\/\/\S+?\.js/) || [])[0]) }) });
   function JRT() { return lang() === "uk" ? { rate: "Оцінити вправу (для Sprich-Kern)", ok: "Вдала вправа", bad: "Невдала вправа", saved: "Оцінку збережено" }
     : { rate: "Оценить упражнение (для Sprich-Kern)", ok: "Удачное упражнение", bad: "Неудачное упражнение", saved: "Оценка сохранена" } }
   ["pointerdown", "keydown", "input"].forEach(e_ => document.addEventListener(e_, () => { JR.localAt = Date.now() }, true));
