@@ -1,0 +1,10 @@
+
+=== DE · модель: шаг 33628, параметров 5.69 млн, 17.12 06:15 ===
+  скрытые слова словаря (2000), модель одна: верно 90.8 %; ударение 95.3 %; PER 2.2 %; 20.3 мс на слово (пакетом)
+  разложение Г0 + модель: верно 85.0 %; разложение 1094 слов — верно 84.4 % (модель на них же 94.9 %); модель на остальных 906 — 85.8 %
+  то же, засчитывая любое принятое чтение (все варианты Викисловаря/CMUdict): верно 91.5 %
+  для голоса (+ двойное главное ударение эталона — любое из двух): верно 91.6 %
+  длинные ≥ 9 букв (1103): верно 92.8 %; PER 1.4 %
+  скрытые формы (2000): верно 94.3 %; PER 1.1 %
+  dev (случайные слова Викисловаря/CMUdict, 4000): верно 96.4 %; PER 0.6 %
+  ошибки: Kohlenmonoxid [ˌkoːlənˈmoːnɔksiːt] → [ˈkoːlənˌmoːnɔksiːt]; Infrastruktur [ˈɪnfʁastʁʊkˌtuːɐ] → [ˈɪnfʁaʃtʁʊkˌtuːɐ]; abgefuckt [ˈapɡəˌfakt] → [ˈapɡəˌfʊkt]; Apfelmus [ˈapfl̩ˌmuːs] → [ˈapfl̩ˌmʊs]; proton [ˈpʁoːtɔn] → [pʁoˈtoːn]; Registrierung [ʁeɡisˈtʁiːʁʊŋ] → [ʁeɡɪsˈtʁiːʁʊŋ]; Curling [ˈkøːɐlɪŋ] → [ˈkœʁlɪŋ]; Vibe [vaɪ̯p] → [ˈviːbə]; asozial [ˈazoˌtsi̯aːl] → [azoˈtsi̯aːl]; Peer [piːɐ] → [peːɐ]; Spalier [ʃpaˈliːɐ] → [ˈʃpaːli̯ɐ]; Engine [ˈɛndʒɪn] → [ɛŋˈɡiːnə]; Interception [ɪntɐˈsɛptʃn̩] → [ɪntɐsɛpˈtsi̯oːn]; Vierteljahr [fɪʁtl̩ˈjaːɐ] → [ˈfɪʁtl̩ˌjaːɐ]; Gehorsam [ɡeˈhoːɐzaːm] → [ɡəˈhoːɐzaːm]; Barmherzigkeit [baʁmˈhɛʁtsɪçkaɪ̯t] → [ˈbaʁmˌhɛʁtsɪçkaɪ̯t]; Paperback [ˈpeːpɐˌbɛk] → [ˈpaːpɐˌbak]; daraufhin [daʁaʊ̯fˈhɪn] → [daˈʁaʊ̯fˌhɪn]; gera [ˈɡeːʁa] → [ɡəˈʁaː]; Äthiopier [ɛˈti̯oːpi̯ɐ] → [ɛti̯oˈpiːɐ]; Ninja [ˈnɪndʒa] → [ˈnɪnja]; entlarven [ɛntˈlaʁfn̩] → [ɛntˈlaʁvn̩]; unterkommen [ˈʊntɐˌkɔmən] → [ˌʊntɐˈkɔmən]; Squaw [skvoː] → [skvɔf]; Gros [ɡʁɔs] → [ɡʁoːs]
