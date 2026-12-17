@@ -35,6 +35,10 @@ v8 (16.12, «чёрный ящик» урока — план «Sprich-Kern на 
   ночная расшифровка (tape_loop)           → data/<день>/<ученик>.tchx {id, text, lang, words} — когда Mac свободен (как ночной переслух),
                                              язык определяется сам (преподаватель говорит по-русски, по-украински и по-немецки вперемешку).
 
+v18 (18.12, контроль связи 17.12: фразы 2–6 с распознаются всё дольше — медиана 3,2 → 3,55 → 4,1 с за 15–17.12, и почти не зависят от длины):
+  в строке «фраза …» после «мс» — откуда время: [очередь N мс · модель N мс (загрузка перед фразой, 0 — уже была) · ждал MLX N мс · подсказка N зн · base|ft].
+  То же в записи фразы: "tm": {q, load, lock, pr}. Только замер — распознавание не меняется. Строку по-прежнему читает «фраза <ученик> <длина> с → <мс> мс».
+
 v17 (17.12, замер 17:32: Mac перегрет, kernel_task 58 %): зацикленные фразы стоили дорого — Whisper генерировал по 165–219 слов, фраза ≈ 9,9 с против 3,9
   (17 фраз за полдня ≈ 3 мин работы видеокарты впустую; unloop() убирал текст, но не работу). Теперь предел генерации по длине фразы:
   sample_len = min(224, 10 токенов/с × длина + 30) (kern.json tok_per_s, tok_extra) — обычная речь ≈ 4–6 токенов/с влезает с запасом, зацикливание обрывается сразу.
@@ -57,7 +61,7 @@ v13 (17.12, просьба преподавателя «днём Mac не гру
 """
 import base64, datetime, http.server, io, json, os, queue, re, shutil, socketserver, subprocess, sys, threading, time, traceback, urllib.parse, urllib.request, uuid, wave
 
-V = 17
+V = 18
 BASE = os.path.dirname(os.path.abspath(__file__))
 for _p in (os.path.join(BASE, "tools"), BASE):
     if os.path.isfile(os.path.join(_p, "kernlib.py")) and _p not in sys.path: sys.path.insert(0, _p)
@@ -421,10 +425,13 @@ def worker():
         try:
             if time.time() - job["at"] > 25: job["res"] = {"ok": False, "err": "late"}; continue          # слишком старая фраза — пропускаем, урок ушёл дальше
             pcm, ctx = job["pcm"], job["ctx"]; dur = len(pcm) / 32000
+            tq = time.time(); q_ms = int((tq - job["at"]) * 1000)                                  # v18: сколько фраза ждала в очереди
             a = np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768.0
-            warm()
+            warm(); load_ms = int((time.time() - tq) * 1000)                                       # v18: загрузка модели перед фразой (≈0 — уже в памяти)
             pr = prompt_for(ctx, live=True)
+            tl = time.time()
             with MLX: t0 = time.time(); text, W, ns = transcribe(a, ctx.get("l") or "de", prompt=pr); ms = int((time.time() - t0) * 1000); WH["at"] = time.time()
+            TM = {"q": q_ms, "load": load_ms, "lock": int((t0 - tl) * 1000), "pr": len(pr or "")}
             text, W, loop = unloop_text(text, W)
             if loop: log(f"зацикливание: убрано {loop} слов")
             if not W or ns > 0.6 and all(w[3] < 0.5 for w in W) or HALLU.search(text) or (ns > 0.3 and only_prompt(W, pr)):
@@ -435,11 +442,12 @@ def worker():
                    "ctx": {k: ctx.get(k) for k in ("page", "les", "ex", "kind", "items", "key", "task", "mode", "t0", "t1", "words") if ctx.get(k) not in (None, "", [])},
                    "text": text, "words": W, "dur": round(dur, 2), "ms": ms, "f": F, "eng": ENGINE["name"], "mdl": "ft" if AM["path"] else "base", "pr": 1 if pr else 0}
             if loop: rec["loop"] = loop
+            rec["tm"] = TM
             jl_write(cid[:10], rec["stu"], rec); clip_save(cid, pcm)
             if STATS["day"] != today(): STATS.update(day=today(), sec=0.0, n=0)
             STATS["sec"] += dur; STATS["n"] += 1
             job["res"] = {"ok": True, "id": cid, "text": text, "words": W, "f": F, "ms": ms, "dur": round(dur, 2)}
-            log(f"фраза {rec['stu'] or '?'} {dur:.1f} с → {ms} мс: {text[:80]}")
+            log(f"фраза {rec['stu'] or '?'} {dur:.1f} с → {ms} мс [очередь {TM['q']} мс · модель {TM['load']} мс · ждал MLX {TM['lock']} мс · подсказка {TM['pr']} зн · {rec['mdl']}]: {text[:80]}")
         except Exception as e:
             job["res"] = {"ok": False, "err": str(e)[:200]}; traceback.print_exc()
         finally:
