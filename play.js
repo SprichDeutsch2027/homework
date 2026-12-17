@@ -1212,6 +1212,11 @@
             for (const z of Zs) { if (z > zm) continue; if (lensFit(g, 1, z)) { zm = z; ok = true; break } }
             if (!ok) continue plans }
           g.apPi = pi; g.apZ = zm; break }
+        /* 17.12 (преподаватель: «снова по 2, а не по 4»): у пар число пар на странице важнее размера окон видео — если с этими окнами
+           не влезает самое крупное деление (4 пары), сначала окна видео на ступень меньше, и только с самыми маленькими окнами — по 3 и по 2 */
+        if (g.ckK && g.ckK.kind === "match" && g.apPi > 0 && vidK() >= 0 && vidK() < vidC().length - 1) {
+          AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
+          g.vk = vidK() + 1; g.apK = null; rgBusy = false; return ringFit(true, false) }
         g.ck = ckFor(O[g.apPi]); ckApply(g, 0, O[g.apPi]); g.pi = null }
       const pAll = g.fx ? 0 : Math.min(O.length - 1, g.apPi || 0);
       if (g.ckK && g.ckK.kind === "match" && g.apZ) { const zf = g.apZ; Zs.splice(0, Zs.length, ...Zs.filter(z => z <= zf)); if (!Zs.length) Zs.push(zf) }
