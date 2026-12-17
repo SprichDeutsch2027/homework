@@ -12,6 +12,9 @@
 Только стандартная библиотека; ничего не отправляет.
 """
 import collections, datetime, json, os, re, sys
+try:
+    from zoneinfo import ZoneInfo; TZK = ZoneInfo("Europe/Kyiv")
+except Exception: TZK = datetime.timezone(datetime.timedelta(hours=2))
 
 K = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 DATA, REP = os.path.join(K, "data"), os.path.join(K, "reports")
@@ -130,7 +133,7 @@ def one(sess, E):
     for r in rows:
         P = parts.setdefault(r["part"], {"part": r["part"], "min": 0, "n": 0, "done": 0, "partial": 0, "skipped": 0, "not_reached": 0})
         P["min"] = round(P["min"] + r["min"], 1); P["n"] += 1; P[r["status"]] += 1
-    return {"sess": sess, "stu": stu, "start": datetime.datetime.fromtimestamp(t0 / 1000).isoformat(timespec="minutes"), "min": round((t1 - t0) / 60000, 1),
+    return {"sess": sess, "stu": stu, "start": datetime.datetime.fromtimestamp(t0 / 1000, TZK).isoformat(timespec="minutes"), "min": round((t1 - t0) / 60000, 1),
             "les": meta["les"], "course": meta["course"] + meta["cn"], "level": meta["level"], "unit": meta["unit"], "parts": list(parts.values()), "ex": rows,
             "rates": {r["ex"]: r["rate"] for r in rows if r.get("rate")}}
 
@@ -138,7 +141,7 @@ def _num(ex):
     try: return tuple(int(p) for p in re.findall(r"\d+", str(ex))[:3])
     except Exception: return (0,)
 
-def day_of(ms): return datetime.datetime.fromtimestamp((ms or 0) / 1000).strftime("%Y-%m-%d")
+def day_of(ms): return datetime.datetime.fromtimestamp((ms or 0) / 1000, TZK).strftime("%Y-%m-%d")
 
 ST = {"done": "сделано", "partial": "частично", "skipped": "пропущено", "not_reached": "не дошли"}
 def md(day, L):
@@ -178,7 +181,7 @@ def netsum(day):
         ds = [e for e in E if e.get("ev") == "drop_s"]; off = sum(1 for e in ds if e.get("on") is False or e.get("nev"))
         if not gaps and not N: continue
         R.append({"stu": stu, "drops": len(gaps), "drop_s": sum(g for _, g in gaps), "drop_max": max([g for _, g in gaps] or [0]),
-                  "drops_at": [datetime.datetime.fromtimestamp(t / 1000).strftime("%H:%M") + f"+{g}с" for t, g in gaps][:12],
+                  "drops_at": [datetime.datetime.fromtimestamp(t / 1000, TZK).strftime("%H:%M") + f"+{g}с" for t, g in gaps][:12],
                   "net_n": len(N), "bad_n": sum(1 for e in N if e.get("why")), "why": dict(why.most_common()), "rtt_med": sorted(rtt)[len(rtt) // 2] if rtt else None,
                   "s_offline": off})
     return R
