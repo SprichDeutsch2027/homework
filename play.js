@@ -532,8 +532,9 @@
     [e.a].concat(e.alt == null ? [] : e.alt).forEach(x => String(x || "").split(/\s+\/\s+/).forEach(y => { y = y.replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim(); if (y && !/…|\.\.\./.test(y)) A.push(y) }));
     return A.find(a => partOf(t, a)) || null;
   }
-  const fxState = (g, gap) => { const t = sNorm(txt(gap)); if (!t) return ""; const K = keyAll(g, gap); if (!K) return "fill"; const KK = K.map(sNorm);
-    return KK.includes(t) || partFull(g, gap, txt(gap)) ? "ok" : longKey(KK) ? "fill" : "bad" };
+  /* 17.12 (журнал be22 1.5): слово из рамки с «…» («Would you like…?») — то же, что ключ без «…» (как lxN в site.js); ключ с «…» — по-прежнему строго */
+  const fxState = (g, gap) => { const t = sNorm(txt(gap)); if (!t) return ""; const K = keyAll(g, gap); if (!K) return "fill"; const KK = K.map(sNorm), t2 = t.replace(/…|\.\.\./g, " ").replace(/\s+/g, " ").trim();
+    return KK.includes(t) || (t2 && KK.includes(t2)) || partFull(g, gap, txt(gap)) ? "ok" : longKey(KK) ? "fill" : "bad" };
   function itemKey(g, it) {                 // ответ пункта из ключа: по номеру пункта, иначе по порядку
     const E = window.siteLX && window.siteLX.ex(g.num); if (!E || E.m === "open" || !Array.isArray(E.a)) return null;
     const n = parseInt(((it.querySelector(".n") || {}).textContent || ""), 10), U = (g.ckK && g.ckK.U) || [], e = n > 0 ? E.a[n - 1] : E.a[U.indexOf(it)];
