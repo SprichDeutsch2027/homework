@@ -1,0 +1,11 @@
+
+=== EN · модель: шаг 38441, параметров 5.61 млн, 17.12 05:24 ===
+  скрытые слова словаря (2000), модель одна: верно 70.2 %; ударение 90.8 %; PER 7.6 %; 7.1 мс на слово (пакетом)
+  разложение Г0 + модель: верно 69.0 %; разложение 209 слов — верно 56.5 % (модель на них же 67.5 %); модель на остальных 1791 — 70.5 %
+  то же, засчитывая любое принятое чтение (все варианты Викисловаря/CMUdict): верно 77.7 %
+  для голоса (+ безударные ə/ɪ/ɛ не различаются, двойное главное ударение эталона — любое из двух): верно 81.5 %
+  по источнику эталона: CMUdict (1809) — 72.1 %; Викисловарь (191) — 51.3 %
+  длинные ≥ 9 букв (744): верно 64.5 %; PER 6.6 %
+  скрытые формы (2000): верно 77.6 %; PER 5.6 %
+  dev (случайные слова Викисловаря/CMUdict, 2000): верно 70.7 %; PER 8.5 %
+  ошибки: capybara [ˌkæpiˈbɛɹə] → [ˌkæpiˈbɑɹə]; sadism [ˈseɪdɪzəm] → [ˈsædɪzəm]; celluloid [ˈsɛləˌlɔɪd] → [ˈsɛljəˌlɔɪd]; flower [ˈflaʊɚ] → [ˈfloʊɚ]; nudity [ˈnudɪti] → [ˈnudəti]; hullabaloo [ˌhʌləbəˈlu] → [ˌhuləˈbɑloʊ]; login [ˈlɔˌɡɪn] → [ˈloʊɡɪn]; unsurprising [ənsɚˈpɹaɪzɪŋ] → [ənˈsɝˌpɹaɪzɪŋ]; echolocation [ˌɛkoʊloʊˈkeɪʃən] → [ɪˌkɑləˈkeɪʃən]; pint [ˈpaɪnt] → [ˈpɪnt]; troth [ˈtɹoʊθ] → [ˈtɹɔθ]; gaseous [ˈɡæsiəs] → [ˈɡeɪsiəs]; nuptials [ˈnʌptʃəlz] → [ˈnʌpʃəlz]; Anglophone [ˈænɡləˌfoʊn] → [ˈæŋɡləˌfoʊn]; anatomically [ˌænəˈtɑməkli] → [ˌænəˈtɑmɪkli]; henceforth [ˈhɛnsˈfɔɹθ] → [ˈhɛnsˌfɔɹθ]; enthusiastic [ɪnˌθuziˈæstɪk] → [ɛnˌθuziˈæstɪk]; roommate [ˈɹuˌmeɪt] → [ˈɹumˌmeɪt]; fortuitous [fɔɹˈtuɪtəs] → [fɔɹˈtuətəs]; oleander [ˈoʊliˌændɚ] → [ˌoʊliˈændɚ]; vignette [vɪnˈjɛt] → [vɪɡˈnɛt]; ingenue [ˈɪnˌdʒɛnˌju] → [ˈɪŋɡənu]; interpreter [ˌɪnˈtɝpɹətɚ] → [ˌɪnˈtɝpɹɪtɚ]; Mozambican [ˌmoʊzæmˈbikən] → [moʊˈzæmbɪkən]; transference [tɹænsˈfɝəns] → [tɹænsˈfɪɹəns]
