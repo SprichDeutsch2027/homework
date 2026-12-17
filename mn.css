@@ -12,8 +12,8 @@ html.sd-mn-shift .page{margin-left:var(--mn-ml)!important;margin-right:var(--mn-
   box-shadow:0 10px 22px -15px rgba(28,34,56,.55);padding:11px 20px 13px 21px;font:14px/1.42 Onest,system-ui,sans-serif;color:#1C2238;text-align:left}
 .smn-c::before{content:"";position:absolute;inset:-1px;border:2.6px solid var(--mc);border-radius:inherit;filter:url(#smn-crayon);opacity:.85;pointer-events:none}
 .smn-c::after{content:"";position:absolute;inset:4px -3px -3px 4px;border:1.6px solid var(--mc);border-radius:inherit;filter:url(#smn-crayon);opacity:.32;pointer-events:none}
-:is(.smn-c,.smn-dot).k0{--mc:#13A07A;--ink:#0B6A4F;--bg:#E8FAF1}:is(.smn-c,.smn-dot).k1{--mc:#E0475E;--ink:#A3203A;--bg:#FFEDF1}:is(.smn-c,.smn-dot).k2{--mc:#2F8BDB;--ink:#0F5A9C;--bg:#E7F2FF}:is(.smn-c,.smn-dot).k3{--mc:#D9A300;--ink:#6E4E00;--bg:#FFF6CC}
-:is(.smn-c,.smn-dot).k4{--mc:#7357F6;--ink:#4A2DB5;--bg:#F0EBFF}:is(.smn-c,.smn-dot).k5{--mc:#EE7A2C;--ink:#9C3F0A;--bg:#FFEBDD}:is(.smn-c,.smn-dot).k6{--mc:#17A2AE;--ink:#0A5F69;--bg:#E0F7F6}:is(.smn-c,.smn-dot).k7{--mc:#CF41BC;--ink:#85197A;--bg:#FBE9F9}
+:is(.smn-c,.smn-dot,.smn-ic).k0{--mc:#13A07A;--ink:#0B6A4F;--bg:#E8FAF1}:is(.smn-c,.smn-dot,.smn-ic).k1{--mc:#E0475E;--ink:#A3203A;--bg:#FFEDF1}:is(.smn-c,.smn-dot,.smn-ic).k2{--mc:#2F8BDB;--ink:#0F5A9C;--bg:#E7F2FF}:is(.smn-c,.smn-dot,.smn-ic).k3{--mc:#D9A300;--ink:#6E4E00;--bg:#FFF6CC}
+:is(.smn-c,.smn-dot,.smn-ic).k4{--mc:#7357F6;--ink:#4A2DB5;--bg:#F0EBFF}:is(.smn-c,.smn-dot,.smn-ic).k5{--mc:#EE7A2C;--ink:#9C3F0A;--bg:#FFEBDD}:is(.smn-c,.smn-dot,.smn-ic).k6{--mc:#17A2AE;--ink:#0A5F69;--bg:#E0F7F6}:is(.smn-c,.smn-dot,.smn-ic).k7{--mc:#CF41BC;--ink:#85197A;--bg:#FBE9F9}
 .smn-defs{position:absolute;width:0;height:0;overflow:hidden}
 .smn-c:focus-visible{outline:2px dashed var(--mc);outline-offset:2px}
 .smn-h{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#6A7187;margin-bottom:0;position:relative;z-index:1}
@@ -253,3 +253,30 @@ html.gm-ring .smn-bdt .smn-bdtl,html.gm-ring .smn-bdt .smn-bdtw,html.gm-ring .sm
 html.gm-ring .smn-bdt .smn-bdi{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 html.gm-ring .smn-ait .smn-bdi{color:#7357F6}
 html.gm-ring .smn-hwtab.has::after{right:2px;top:2px}
+
+/* 17.12 🧊 помітки й дошка через хвилину — значками на зовнішньому примарному колі (mn.js icDraw) */
+.smn-c.smn-fold{display:none!important}
+.smn-icl{position:fixed;inset:0;pointer-events:none;z-index:41}
+.smn-ic{position:fixed;translate:-50% -50%;pointer-events:auto;width:48px;height:48px;padding:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.97),color-mix(in srgb,var(--bg,#E8FAF1) 80%,rgba(214,228,242,.7)) 72%);border:1.6px solid rgba(255,255,255,.95);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--mc,#13A07A) 45%,transparent),0 6px 16px -6px rgba(28,46,80,.45),inset 0 -3px 8px rgba(120,150,190,.18);
+  transition:opacity .35s ease,scale .25s ease,box-shadow .25s ease,left .5s ease,top .5s ease;backdrop-filter:blur(2px)}
+.smn-ic .smn-icp{font:26px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;filter:drop-shadow(0 1px 1px rgba(30,40,70,.2))}
+.smn-ic .smn-icm{font:700 22px/1 Unbounded,Onest,system-ui,sans-serif;color:var(--ink,#0B6A4F)}
+.smn-ic .smn-icb{position:absolute;right:-5px;bottom:-3px;font:12px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-style:normal;
+  width:19px;height:19px;display:grid;place-items:center;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(28,46,80,.3)}
+.smn-ic small{position:absolute;top:calc(100% + 3px);left:50%;translate:-50% 0;max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font:600 11px/1.15 Onest,system-ui,sans-serif;color:var(--ink,#3E5677);text-shadow:0 0 4px #fff,0 0 2px #fff;pointer-events:none}
+.smn-ic.far{opacity:.55;scale:.84}.smn-ic.far small{opacity:.8}
+.smn-ic:hover,.smn-ic:focus-visible{opacity:1;scale:1.1;outline:none;box-shadow:0 0 0 3px var(--mc,#13A07A),0 8px 20px -6px rgba(28,46,80,.5)}
+.smn-ic.pop{animation:smnIcPop .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes smnIcPop{0%{scale:.3;opacity:0}60%{scale:1.18;opacity:1}100%{scale:1}}
+.smn-flyc{z-index:5100;pointer-events:none;transform-origin:50% 50%;overflow:hidden}
+.smn-icpop{position:fixed;z-index:5150;box-sizing:border-box;max-height:min(60vh,420px);overflow:auto;padding:11px 16px 12px;border-radius:22px;background:#FFFDF7;color:#1C2238;
+  box-shadow:0 14px 34px -14px rgba(28,34,56,.55),0 0 0 1px rgba(28,46,80,.08);font:14px/1.42 Onest,system-ui,sans-serif}
+.smn-icpop[hidden]{display:none}
+.smn-icpop .smn-iph{display:flex;gap:8px;align-items:baseline;margin-bottom:4px}.smn-icpop .smn-iph small{color:#7A849C;font-size:12px}
+.smn-icpop .smn-t{white-space:pre-wrap;font:19px/1.3 "SD Caveat",Caveat,cursive}.smn-icpop .smn-tr{color:#59647E;font-size:13px;margin-top:4px}
+.smn-icpop .smn-icq{font-weight:600}.smn-icpop .smn-ipf{margin-top:7px;font-size:12px;color:#7A849C}
+@media print{.smn-icl,.smn-icpop{display:none!important}}
+@media (prefers-reduced-motion:reduce){.smn-ic{transition:none}.smn-ic.pop{animation:none}}

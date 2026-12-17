@@ -280,6 +280,7 @@ async function inboxImport() {       // входящие слова своего
     const has = P.own.find(o => o.lemma === lem || (!e && o.lemma.toLowerCase() === lem.toLowerCase()));
     if (has) { if (!has.pick) { has.pick = 1; n++ } return }
     if (e) { P.own.push({ lemma: lem, lv: e[1], tr: { ru: e[2] || e[3] || e[4], uk: e[3] || e[2] || e[4] }, ex: x.ex || "", at: Date.now(), pick: 1, src: "pick" }); n++ }
+    else if (x.tr && (x.tr.ru || x.tr.uk)) { P.own.push({ lemma: x.w, lv: "B1", tr: { ru: x.tr.ru || x.tr.uk, uk: x.tr.uk || x.tr.ru }, ex: x.ex || "", at: Date.now(), pick: 1, src: "pick" }); n++ }   // 17.12: перевод пришёл с пометкой урока
     else { P.own.push({ lemma: lem, lv: "B1", tr: { ru: "", uk: "" }, ex: x.ex || "", at: Date.now(), pick: 1, src: "pick", need: 1,
       hint: r.e ? { ru: r.e[2] || r.e[4], uk: r.e[3] || r.e[4] } : null }); need++ }
   });

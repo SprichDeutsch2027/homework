@@ -352,6 +352,7 @@
     const o = layer.getBoundingClientRect(), r = p.getBoundingClientRect(), sx = -o.left, sy = -o.top, W = R.clientWidth;
     layoutFree(sx, sy);
     { const rg = RING(); if (rg && !bdL.hidden) return ringPos(rg); if (rg) { layer.querySelectorAll(".smn-ln").forEach(x => x.remove()); return } }
+    icDraw(null);
     if (wide) {
       const left = r.right + sx + 16, w = Math.min(300, W - r.right - 30); let last = -1e9;
       const rows = [...layer._g.keys()].map(el => ({ el, y: el.getBoundingClientRect().top + sy, box: layer.querySelector(`.smn-g[data-k="${anchorKey(el)}"]`) })).filter(x => x.box).sort((a, b) => a.y - b.y);
@@ -464,15 +465,17 @@
     const hwW = Math.round(Math.max(sw, Math.min(440, rg.cx - Rox - 16)));          // 14.12: ✍ перевірка ДЗ — ширша (текст учня)
     const its = [...bWrap.querySelectorAll(".smn-wb")].filter(b => !b.classList.contains("drag")).map(b => { const id = b.dataset.id, gh = b.classList.contains("ghost"),
       it = gh ? BD.gh.get(id) : bview().find(x => x.id === id), el = it && resolve(it.a); return { b, it, gh, mine: el === rg.card, at: (it && it.at) || 0, L: bdL, rp: it && it.rp } });
-    its.forEach(x => { x.b.hidden = !x.mine; if (x.mine) x.b.style.width = (x.b.classList.contains("smn-hw") ? hwW : sw) + "px" });
+    its.forEach(x => { x.b.hidden = !x.mine || (!x.gh && folded(x.it)); if (!x.b.hidden) x.b.style.width = (x.b.classList.contains("smn-hw") ? hwW : sw) + "px" });   // 17.12: через минуту — значком на призрачном круге
     const notes = [];
     if (layer._g) layer.querySelectorAll(".smn-ln").forEach(x => x.remove());
     if (layer._g) layer._g.forEach((L_, el) => { const box = layer.querySelector(`.smn-g[data-k="${anchorKey(el)}"]`); if (!box) return;
+      box.querySelectorAll(".smn-c[data-id]").forEach(c => { const it = L_.find(x => x.id === c.dataset.id); c.classList.toggle("smn-fold", !!it && folded(it)) });   // 17.12
+      L_ = L_.filter(x => !folded(x));
       const vis = rg.card.contains(el) && el.getClientRects().length > 0 && (L_.length || (draft && !draft.id && draftEl() === el)); box.style.display = vis ? "" : "none";
       if (vis) { box.style.width = sw + "px"; notes.push({ b: box, at: Math.min(...L_.map(x => x.at || 9e15), draft && !draft.id && draftEl() === el ? Date.now() : 9e15), L: layer }) } });
     const fresh = ringCard !== rg.card; ringCard = rg.card;
-    const on = its.filter(x => x.mine && !x.gh && !x.rp).concat(notes).sort((a, b) => a.at - b.at), col = { r: top0, l: top0 };
-    its.filter(x => x.mine && !x.gh && x.rp).forEach(x => rpPlace(x.b, x.rp, rg));                // 14.12: поклали вручну — лежить там, де поклали
+    const on = its.filter(x => x.mine && !x.gh && !x.rp && !x.b.hidden).concat(notes).sort((a, b) => a.at - b.at), col = { r: top0, l: top0 };
+    its.filter(x => x.mine && !x.gh && x.rp && !x.b.hidden).forEach(x => rpPlace(x.b, x.rp, rg));                // 14.12: поклали вручну — лежить там, де поклали
     let n = 0; const place = (x, side) => { const b = x.b, h = b.offsetHeight || 80, o = x.L.getBoundingClientRect(); let y = col[side];
       const botS = sd => Math.min(bot, window.sdSideMenu && window.sdSideMenu[sd] ? window.sdSideMenu[sd] - 10 : 1e9);     // 13.12: снизу по бокам — меню сайта
       if (y + h > botS(side) && col[side === "r" ? "l" : "r"] + h <= botS(side === "r" ? "l" : "r")) { side = side === "r" ? "l" : "r"; y = col[side] }
@@ -489,6 +492,7 @@
       if (BD.ed.rp) rpPlace(BD.el, BD.ed.rp, rg);
       else { const x = hw ? (fr === "r" ? Math.min(W - w - 6, rg.cx + Rox + 8) : Math.max(6, rg.cx - Rox - 8 - w)) : fx, h = BD.el.offsetHeight || 200;
         Object.assign(BD.el.style, { left: (x - ob.left) + "px", top: (Math.max(8, Math.min(fy, H - h - 12)) - ob.top) + "px" }) } }
+    icDraw(rg);
   }
   document.addEventListener("gm:ring", () => { try { render() } catch (e) { bdPos() } });
   function bdPos() {
@@ -1470,6 +1474,205 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
     studStart().catch(() => { });
   }
 
+  /* =================== 🧊 17.12 (просьба преподавателя): помітки й дошка вкладаються у значки на зовнішньому примарному колі ===================
+     У крузі (play.js) помітка, запис дошки чи ✨ AI через хвилину після останньої правки акуратно «складається» в круглий значок на зовнішньому
+     напівпрозорому колі (між меню сайту й краєм екрана). У значку — картинка-емодзі, що коротко показує, про що підказка (своя емодзі в тексті →
+     слово уроку з емодзі пункту → тема: відмінок, час, множина, ціна, їжа… → перша літера), під ним — головне слово; маленька позначка — що це (📌, 🧑‍🏫, ✨).
+     Значки лишаються в уроці (усі частини уроку; інші вправи й частини — блідіше): викладач бачить їх лише разом із тим самим учнем
+     (сховище sd_mn:<сторінка>|<учень>), учень — у своєму (і в профілі, якщо увійшов). Наведення — підказка повністю з перекладом;
+     натиск — розгорнути картку ще на хвилину (інша вправа — перейти до неї). Перевірка ДЗ (w:3) не складається.
+     В учня слова підказки (рядки мовою уроку: «Wort — переклад», короткі вирази, слова уроку з речень) самі, без питань ідуть у Кошик і в тренажер
+     (site.js window.siteBkAuto) — один раз на помітку (sd_mn_bk). */
+  const FOLD = 60000, IC_FROM = Date.parse("2026-12-17T00:00:00+02:00");
+  const UNF = new Map();                                   // id → до якого часу розгорнута (натиснули значок)
+  const foldOk = it => !!it && !it.x && it.w !== 3 && !!(String(it.t || "").trim() || it.ai);
+  const foldAt = it => (it.ed || it.at || 0) + FOLD;
+  const folded = it => foldOk(it) && Date.now() >= foldAt(it) && !((UNF.get(it.id) || 0) > Date.now()) && !(draft && draft.id === it.id) && !(BD.ed && BD.ed.id === it.id) && !BD.gh.has(it.id);
+  const icL = document.createElement("div"); icL.className = "smn-icl"; icL.setAttribute("aria-label", "📌");
+  const icPop = document.createElement("div"); icPop.className = "smn-icpop"; icPop.hidden = true; icPop.setAttribute("role", "tooltip");
+  const IT = () => L() === "ru" ? { note: "Пометка", board: "Доска", ai: "AI", open: "Нажми — развернуть", go: "Нажми — к упражнению", part: n => `Часть ${n}`, ex: n => `упр. ${n}`,
+      bk: n => `🧺 +${n} — в Корзинку и тренажёр` }
+    : { note: "Помітка", board: "Дошка", ai: "AI", open: "Натисни — розгорнути", go: "Натисни — до вправи", part: n => `Частина ${n}`, ex: n => `впр. ${n}`, bk: n => `🧺 +${n} — у Кошик і тренажер` };
+  /* картинка підказки: емодзі */
+  const EMO_RE = /\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*/u;
+  const KW = [
+    [/akkusativ|accusative|винит|знахідн/, "🎯"], [/dativ|dative|дател|давальн/, "🎁"], [/genitiv|genitive|родител|родов/, "🔗"], [/nominativ|nominative|именит|називн/, "🧍"],
+    [/kasus|падеж|відмінок|відмінк/, "🧩"], [/artikel|article|артикл/, "🏷️"],
+    [/plusquam|past perfect|perfekt|present perfect|partizip/, "⏮️"], [/präteritum|prateritum|past simple|прошедш|минул/, "📜"], [/futur|future|будущ|майбутн/, "🔮"],
+    [/präsens|prasens|present simple|настоящ|теперішн/, "▶️"], [/konjunktiv|conditional|würde|would|условн|умовн/, "💭"], [/imperativ|imperative|повелит|наказов/, "📣"],
+    [/passiv|passive|пассив|пасив/, "🔄"], [/modal|können|müssen|dürfen|sollen|wollen|модальн/, "🔑"], [/trennbar|phrasal|отделяем|відокремлюв|приставк|префікс/, "✂️"],
+    [/reflexiv|reflexive|возвратн|зворотн|\bsich\b/, "🪞"], [/plural|множеств|множин|мн\. ?ч/, "👥"],
+    [/komparativ|superlativ|comparative|superlative|сравнит|порівнян|превосход|найвищ/, "📏"], [/negation|отрицан|заперечен|\bnicht\b|\bkein/, "🚫"],
+    [/wortstellung|word order|порядок слов|порядок/, "🔀"], [/nebensatz|придаточн|підрядн|\bweil\b|\bdass\b|\bbecause\b/, "🧷"], [/präposition|preposition|предлог|прийменник/, "📍"],
+    [/adjektiv|adjective|прилагат|прикметник|endung|окончан|закінчен/, "🎨"], [/pronomen|pronoun|местоим|займенник/, "👉"],
+    [/aussprache|pronunciation|произнош|вимов|ударени|наголос/, "🗣️"], [/schreib|spelling|орфограф|правопис|с большой|з великої/, "✍️"], [/frage|question|вопрос|питанн/, "❓"],
+    [/fehler|mistake|ошибк|помилк|\bfalsch\b|wrong/, "⚠️"], [/regel|rule|правил/, "📐"], [/beispiel|example|пример|приклад|z\. ?b\./, "💡"],
+    [/synonym|синоним|синонім/, "🔁"], [/antonym|антоним|антонім|gegenteil|opposite/, "↔️"], [/redewendung|idiom|выражени|вираз|фразеол/, "💬"],
+    [/uhr\b|uhrzeit|o'clock|время|годин|часу/, "🕒"], [/datum|monat|wochentag|\bdate\b|month|weekday|дата|месяц|місяц|день недел|день тижн/, "📅"],
+    [/zahl|number|числ|цифр/, "🔢"], [/preis|euro|geld|price|money|cost|цена|цін|деньг|грош|€|\$/, "💶"],
+    [/kaffee|coffee|\btee\b|\btea\b|getränk|drink|напит|напо/, "☕"], [/essen|lebensmittel|food|kochen|cook|еда|їжа|блюд|страв/, "🍽️"],
+    [/wohnung|zimmer|haus\b|miete|home|house|apartment|room|квартир|комнат|кімнат|дом\b|будинок/, "🏠"], [/arbeit|beruf|büro|\bjob\b|work|office|работ|робот|офіс|офис/, "💼"],
+    [/arzt|krank|schmerz|apotheke|doctor|ill|pain|врач|лікар|боль|біль|аптек/, "🩺"], [/schule|kurs|lernen|school|learn|lesson|учеб|навчан|урок/, "📚"],
+    [/reise|urlaub|travel|trip|holiday|путеше|подорож|отпуск|відпуст/, "🧳"], [/bahn|\bzug\b|bus\b|train|ticket|поезд|потяг|билет|квиток/, "🚆"],
+    [/wetter|regen|sonne|weather|rain|погод|дожд|дощ/, "🌦️"], [/familie|family|семь|сім'|родствен|родич/, "👨‍👩‍👧"],
+    [/einkauf|kaufen|laden|supermarkt|shop|buy|покуп|магазин|купит|купува/, "🛒"], [/telefon|anruf|phone|call|звон|дзвін|дзвон/, "📞"],
+    [/brief|e-?mail|\bmail\b|letter|письм|лист\b/, "✉️"], [/auto\b|verkehr|\bcar\b|traffic|машин|авто/, "🚗"], [/freund|friend|друг|друз/, "🤝"],
+    [/gefühl|feeling|emotion|чувств|почутт|емоці|эмоци/, "💛"], [/sport|fußball|football|спорт/, "⚽"], [/musik|music|музык|музик/, "🎵"],
+    [/kleid|kleidung|hose|clothes|shirt|одежд|одяг/, "👕"], [/tier|hund|katze|animal|\bdog\b|\bcat\b|животн|тварин/, "🐾"],
+    [/stadt|straße|city|street|город|місто|вулиц|улиц/, "🏙️"], [/übersetz|translat|перевод|переклад/, "🌐"], [/verb|глагол|дієсл/, "⚙️"]
+  ];
+  const LKE = new Map(); let lkeAt = 0;                    // слово уроку → емодзі пункту, де воно стоїть
+  async function lkEmoji() {
+    if (Date.now() - lkeAt < 60000) return LKE; lkeAt = Date.now();
+    try { const I = window.siteLkInfo ? await window.siteLkInfo().catch(() => null) : null; if (!I || !I.list) return LKE;
+      document.querySelectorAll(".page .emo").forEach(e => { const it = e.closest("p,li,tr,.match>div"); if (!it) return; const em = (e.textContent.match(EMO_RE) || [])[0]; if (!em) return; const s = txt(it);
+        I.list.forEach(x => { const w = String(window.siteLkShow ? window.siteLkShow(x.w) : x.w); const k = w.toLowerCase(); if (LKE.has(k)) return;
+          try { if ((s.match(/[A-Za-zÄÖÜäöüß'’-]+/g) || []).some(t => window.siteLkHit && window.siteLkHit(t, x, s))) LKE.set(k, em) } catch (er) { } }) }) } catch (e) { }
+    return LKE;
+  }
+  const STOPW = /^(der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines|und|oder|aber|mit|von|zu|zum|zur|im|in|an|am|auf|für|ist|sind|bin|bist|hat|habe|haben|ich|du|er|sie|es|wir|ihr|nicht|the|a|an|and|or|of|to|in|on|at|is|are|be|it|i|you|he|she|we|they|for|with|not)$/i;
+  const LAT = /[A-Za-zÄÖÜäöüß]/, CYR = /[А-Яа-яЁёІіЇїЄєҐґ]/;
+  const GLAB = /^(akkusativ|dativ|genitiv|nominativ|kasus|perfekt|präteritum|plusquamperfekt|futur|präsens|plural|singular|artikel|verb|verben|nomen|adjektiv|adverb|präposition|präpositionen|konjunktiv|imperativ|passiv|infinitiv|partizip|komparativ|superlativ|negation|regel|beispiel|achtung|tipp|grammar|vocabulary|example|rule|note|past|present|future|tense|noun|adjective|preposition)$/i;
+  /* одиниці підказки: «Wort — переклад» (пари), короткі рядки мовою уроку (до 4 слів), у довших реченнях — слова уроку і (нім.) іменники */
+  function icUnits(it) {
+    const out = [], seen = new Set(), add = (w, tr, ex) => { w = String(w || "").replace(/^[\s•·\-–—*:,;.!?"„“«»()]+|[\s•·\-–—*:,;.!?"„“«»()]+$/g, "").trim(); if (!w || w.length > 48 || !LAT.test(w) || CYR.test(w)) return;
+      const k = w.toLowerCase(); if (seen.has(k)) return; seen.add(k); out.push({ w, tr: tr || "", ex: ex || "" }) };
+    const text = it.ai && it.ai.q ? it.ai.q + (it.ai.tr ? " — " + it.ai.tr : "") + "\n" + String(it.t || "") : String(it.t || "");
+    text.split("\n").map(x => x.trim()).filter(Boolean).forEach(line => {
+      const m = line.match(/^(.*?)\s*(?:—|–|->|→|=|:|\s-\s)\s*(.+)$/);
+      if (m && LAT.test(m[1]) && !CYR.test(m[1]) && CYR.test(m[2])) { add(m[1], m[2].replace(/[.;]+$/, "")); return }
+      if (m && LAT.test(m[2]) && !CYR.test(m[2]) && CYR.test(m[1])) { add(m[2], m[1].replace(/[.;]+$/, "")); return }
+      if (CYR.test(line) || !LAT.test(line)) return;
+      const long = (line.match(/[A-Za-zÄÖÜäöüß'’-]+/g) || []).length > 6;                // довге речення — не різати комами, а брати з нього слова
+      (long ? [line.replace(/^\s*[A-Za-zÄÖÜäöü]+\s*:\s*/, "")] : line.split(/\s*[:;,|/]\s*|\s+(?:—|–|->|→|=)\s+/)).map(x => x.trim()).filter(x => LAT.test(x)).forEach(ch => {      // «Akkusativ: den Schlüssel, die Tür» → кусками
+        const ws = ch.match(/[A-Za-zÄÖÜäöüß'’-]+/g) || [];
+        if (ws.length === 1 && GLAB.test(ws[0])) return;                                  // назва правила — не слово для тренажера
+        if (ws.length <= 4) { add(ch, "", line); return }
+        ws.forEach((w, i) => { if (STOPW.test(w) || w.length < 3) return;
+          const art = i > 0 && /^(der|die|das)$/i.test(ws[i - 1]) ? ws[i - 1].toLowerCase() + " " : "";
+          if (TL === "de" && i > 0 && /^[A-ZÄÖÜ]/.test(w)) add(art + w, "", line) }) });
+    });
+    return out.slice(0, 6);
+  }
+  const ART = /^(der|die|das|den|dem|des|ein|eine|einen|einem|the|a|an|to)\s+/i;
+  function icPickSync(it) {                                 // одразу: своя емодзі в тексті → тема (KW) → перша літера; підпис — головне слово
+    const raw = it.ai && it.ai.q ? it.ai.q + " " + (it.t || "") : String(it.t || ""), U = icUnits(it);
+    const cap = ((U[0] && U[0].w) || (raw.match(/[\p{L}][\p{L}'’-]*/u) || [""])[0]).replace(ART, "").split(/\s+/).slice(0, 2).join(" ");
+    const own = (raw.match(EMO_RE) || [])[0] || "", f = own ? null : KW.find(([re]) => re.test(raw.toLowerCase()));
+    return { e: own || (f ? f[1] : ""), w: cap.slice(0, 18), own: !!own, U };
+  }
+  async function icPick(it) {                               // + слово уроку з емодзі пункту (важливіше за тему)
+    const v = icPickSync(it); if (v.own) return { e: v.e, w: v.w };
+    const M = await lkEmoji();
+    for (const u of v.U) { const k = u.w.toLowerCase().replace(ART, ""); for (const [w, em] of M) if (w.replace(ART, "") === k) return { e: em, w: v.w } }
+    return { e: v.e, w: v.w };
+  }
+  const ICC = new Map();                                    // id|ed → картинка
+  function icOf(it) { const k = it.id + "|" + (it.ed || it.at); if (ICC.has(k)) return ICC.get(k); const s0 = icPickSync(it), v = { e: s0.e, w: s0.w }; ICC.set(k, v);
+    if (!s0.own) icPick(it).then(r => { if (r.e === v.e && r.w === v.w) return; Object.assign(v, r); clearTimeout(icT); icT = setTimeout(() => icDraw(RING()), 30) }).catch(() => { }); return v }
+  let icT = 0, icLast = "", icFold = new Set(), icOpen = "", icPin = false, icHideT = 0;
+  const partOf = p => +((String(p).match(/part(\d+)\.html$/) || [])[1] || 0);
+  function exNum(it, p) { if (p !== PAGE) return ""; const el = resolve(it.a); const ex = el && el.closest && el.closest(".ex"); const n = ex && ex.querySelector("h2 .num"); return n ? txt(n) : "" }
+  /* місця значків: середня лінія зовнішнього примарного кола (між меню сайту — SDR.orb(...).ro — і краєм кола Ro2), праворуч і ліворуч, згори вниз */
+  function icSlots(rg) {
+    const W = R.clientWidth, H = innerHeight, band = Math.max(40, (rg.Ro || rg.R + 78) - rg.R), o = window.SDR && window.SDR.orb ? window.SDR.orb(rg.R, band) : { ro: rg.R + band + 116 };
+    const dx = (rg.Rx || rg.R) - rg.R, gi = o.ro + 4, b = (gi + (rg.Ro2 || gi + 80)) / 2, a = (gi + dx + (rg.Ro2x || rg.Ro2 || gi + 80)) / 2, step = 58, S = { r: [], l: [] };
+    const free = (x, y) => x > 26 && x < W - 26 && y > 70 && y < H - 58 && !(x < 150 && y < 80) && !(x < 560 && y > H - 64);
+    ["r", "l"].forEach(sd => { let last = null;
+      for (let th = 12; th <= 168; th += .5) { const A = th / 57.2958 * (sd === "r" ? 1 : -1), x = rg.cx + a * Math.sin(A), y = rg.cy - b * Math.cos(A);
+        if (!free(x, y)) continue; if (last && Math.hypot(x - last[0], y - last[1]) < step) continue; last = [x, y]; S[sd].push(last) } });
+    const out = []; for (let i = 0; i < Math.max(S.r.length, S.l.length); i++) { if (S.r[i]) out.push(S.r[i]); if (S.l[i]) out.push(S.l[i]) }
+    return out;
+  }
+  function icList(rg) {
+    const L_ = [];
+    lessonPages().forEach(p => itemsOf(viewKeys(p)).forEach(it => { if (!foldOk(it)) return;
+      if (p === PAGE) { const el = resolve(it.a), here = !!(el && rg && rg.card && rg.card.contains(el));
+        if (here && !folded(it)) return; L_.push({ it, p, cur: here }) }
+      else L_.push({ it, p, cur: false }) }));
+    return L_.sort((x, y) => x.it.at - y.it.at);
+  }
+  function icDraw(rg) {
+    if (!icL.isConnected) { document.body.appendChild(icL); document.body.appendChild(icPop) }
+    if (!rg || hidden) { if (icL.childElementCount) icL.innerHTML = ""; icLast = ""; icHide(true); return }
+    const S = icSlots(rg), L_ = icList(rg).slice(-S.length), tt = IT();
+    const sig = L_.map(x => x.it.id + (x.it.ed || x.it.at) + (x.cur ? 1 : 0) + icOf(x.it).e + icOf(x.it).w).join() + "|" + S.map(s => s.map(Math.round).join(",")).join(";");
+    if (sig === icLast) return; icLast = sig;
+    const have = new Map([...icL.children].map(b => [b.dataset.id, b]));
+    L_.forEach((x, i) => { const it = x.it, s = S[i], v = icOf(it), kind = it.w === 2 || it.ai ? "ai" : it.w ? "board" : "note";
+      let b = have.get(it.id); have.delete(it.id);
+      if (!b) { b = document.createElement("button"); b.type = "button"; b.dataset.id = it.id; icL.appendChild(b); if (icFold.has(it.id)) { b.classList.add("pop"); icFold.delete(it.id) } }
+      b.dataset.p = x.p; b.className = `smn-ic k${colOf(it)} ${it.by === "t" ? "bt" : "bs"} ${x.cur || x.p === PAGE && exNum(it, x.p) === icCurNum() ? "cur" : "far"}${b.classList.contains("pop") ? " pop" : ""}`;
+      b.innerHTML = `<span class="smn-icp">${v.e ? esc(v.e) : `<b class="smn-icm">${esc((v.w || "•").slice(0, 1).toUpperCase())}</b>`}</span><i class="smn-icb">${kind === "ai" ? "✨" : kind === "board" ? "🧑‍🏫" : "📌"}</i>${v.w ? `<small lang="${LAT.test(v.w) ? TL : ""}">${esc(v.w)}</small>` : ""}`;
+      b.setAttribute("aria-label", (kind === "ai" ? tt.ai : kind === "board" ? tt.board : tt.note) + ": " + String(it.t || (it.ai && it.ai.q) || "").slice(0, 80));
+      b.style.left = s[0].toFixed(0) + "px"; b.style.top = s[1].toFixed(0) + "px" });
+    have.forEach(b => b.remove());
+  }
+  const icCurNum = () => { const rg = RING(); const n = rg && rg.card && rg.card.querySelector && rg.card.querySelector("h2 .num"); return n ? txt(n) : "" };
+  function icFind(id) { for (const p of lessonPages()) { const it = itemsOf(viewKeys(p)).find(x => x.id === id); if (it) return { it, p } } return null }
+  function icShow(b, pin) {
+    const f = icFind(b.dataset.id); if (!f) return; clearTimeout(icHideT); icOpen = f.it.id; icPin = !!pin;
+    const it = f.it, tt = IT(), n = exNum(it, f.p), part = partOf(f.p), where = [f.p !== PAGE && part ? tt.part(part) : "", n ? tt.ex(n) : ""].filter(Boolean).join(" · ");
+    const here = f.p === PAGE && (() => { const el = resolve(it.a), rg = RING(); return !!(el && rg && rg.card && rg.card.contains(el)) })();
+    const body = it.ai ? `<div class="smn-icq" lang="${TL}">${esc(it.ai.q || it.t || "")}</div>${aiResHtml(it.ai, "", "")}` : `<div class="smn-t" lang="${foreign(it.t).length ? TL : ""}">${esc(it.t)}</div><div class="smn-tr" data-tr="${esc(it.id)}"></div>`;
+    icPop.innerHTML = `<div class="smn-iph"><b>${esc(whoOf(it))}</b><small>${hhmm(it.at)}${where ? " · " + esc(where) : ""}</small></div>${body}${f.p === PAGE ? `<div class="smn-ipf">${esc(here ? tt.open : tt.go)}</div>` : ""}`;
+    if (!it.ai) fillTr(icPop.querySelector(".smn-tr"), it.t, it);
+    icPop.hidden = false; const r = b.getBoundingClientRect(), W = R.clientWidth, H = innerHeight, w = Math.min(320, W - 20); icPop.style.width = w + "px";
+    const h = icPop.offsetHeight, left = r.left + r.width / 2 < W / 2 ? r.right + 10 : r.left - w - 10;
+    Object.assign(icPop.style, { left: Math.max(8, Math.min(W - w - 8, left)) + "px", top: Math.max(8, Math.min(H - h - 8, r.top + r.height / 2 - h / 2)) + "px" });
+  }
+  function icHide(now) { clearTimeout(icHideT); const go = () => { icPop.hidden = true; icOpen = ""; icPin = false }; if (now) go(); else icHideT = setTimeout(() => { if (!icPin) go() }, 260) }
+  icL.addEventListener("pointerover", e => { const b = e.target.closest(".smn-ic"); if (b && !icPin) icShow(b) });
+  icL.addEventListener("pointerout", e => { const b = e.target.closest(".smn-ic"); if (b && !(e.relatedTarget && (b.contains(e.relatedTarget) || icPop.contains(e.relatedTarget)))) icHide() });
+  icPop.addEventListener("pointerenter", () => clearTimeout(icHideT)); icPop.addEventListener("pointerleave", () => icHide());
+  icL.addEventListener("focusin", e => { const b = e.target.closest(".smn-ic"); if (b) icShow(b) }); icL.addEventListener("focusout", () => icHide());
+  icL.addEventListener("click", e => {
+    const b = e.target.closest(".smn-ic"); if (!b) return; const f = icFind(b.dataset.id); if (!f) return;
+    if (f.p !== PAGE) { icShow(b, true); return }
+    const el = resolve(f.it.a), rg = RING();
+    if (el && rg && rg.card && !rg.card.contains(el)) { try { const G_ = window.__gm && window.__gm.groups, i = G_ ? G_.findIndex(g => g && g.el && (g.el === el || g.el.contains(el))) : -1; if (i >= 0) window.__gm.go(i) } catch (er) { } }
+    UNF.set(f.it.id, Date.now() + FOLD); icHide(true); icLast = ""; setTimeout(render, 60); setTimeout(() => icDraw(RING()), 400);
+  });
+  document.addEventListener("pointerdown", e => { if (icPin && !icPop.contains(e.target) && !icL.contains(e.target)) icHide(true) }, true);
+  /* раз на 2 с: що вже пора скласти — картка «злітає» у свій значок; в учня — слова підказки в Кошик і тренажер */
+  const BKD = new Set(jp(LS("sd_mn_bk"), []));
+  async function bkAuto() {
+    if (ROLE !== "s" || !window.siteBkAuto) return; const now = Date.now(), todo = [];
+    lessonPages().forEach(p => itemsOf(viewKeys(p)).forEach(it => { if (foldOk(it) && (it.at || 0) >= IC_FROM && now >= foldAt(it) && !BKD.has(it.id) && !(draft && draft.id === it.id)) todo.push(it) }));
+    if (!todo.length) return; let n = 0;
+    for (const it of todo) { BKD.add(it.id);
+      const U = icUnits(it);
+      await Promise.all(U.filter(u => !u.tr).map(u => within(trLine(u.w), 4000).then(r => { if (r && !/^≈/.test(r)) u.tr = String(r) }).catch(() => { })));
+      const W = U.map(u => ({ w: u.w, tl: TL, ex: u.ex || "", tr: u.tr ? { ru: u.tr, uk: u.tr } : null }));
+      if (W.length) n += await window.siteBkAuto(W, (META && META.title) || document.title).catch(() => 0) || 0 }
+    LS("sd_mn_bk", JSON.stringify([...BKD].slice(-600)));
+    if (n) toast(IT().bk(n), 3500);
+  }
+  function icTick() {
+    const rg = RING();
+    if (rg && !hidden) {
+      const now = new Set(); lessonPages().forEach(p => { if (p === PAGE) itemsOf(viewKeys(p)).forEach(it => { if (folded(it)) now.add(it.id) }) });
+      const fresh = [...now].filter(id => !icPrev.has(id)); icPrev = now;
+      if (fresh.length && icInit) {
+        const ghosts = fresh.map(id => { const c = layer.querySelector(`.smn-c[data-id="${id}"]`) || bWrap.querySelector(`.smn-wb[data-id="${id}"]`);
+          if (!c || !c.getClientRects().length || c.closest("[style*='display: none']") || c.hidden) return null; const r = c.getBoundingClientRect(), g = c.cloneNode(true);
+          g.classList.add("smn-flyc"); Object.assign(g.style, { position: "fixed", left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", margin: 0 }); document.body.appendChild(g); return { id, g, r } }).filter(Boolean);
+        fresh.forEach(id => icFold.add(id)); icLast = ""; render(); icDraw(RING());
+        ghosts.forEach(({ id, g, r }) => { const b = icL.querySelector(`.smn-ic[data-id="${id}"]`); if (!b || !g.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) { g.remove(); return }
+          const t = b.getBoundingClientRect(), dx = t.left + t.width / 2 - (r.left + r.width / 2), dy = t.top + t.height / 2 - (r.top + r.height / 2), k = Math.max(.08, t.width / Math.max(r.width, r.height));
+          b.style.opacity = "0";
+          g.animate([{ transform: "none", opacity: 1, borderRadius: "18px" }, { transform: `translate(${dx * .55}px,${dy * .55}px) scale(${Math.max(k, .45)})`, opacity: .9, offset: .55 }, { transform: `translate(${dx}px,${dy}px) scale(${k})`, opacity: .15, borderRadius: "50%" }],
+            { duration: 820, easing: "cubic-bezier(.45,.05,.3,1)" }).onfinish = () => { g.remove(); b.style.opacity = ""; b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop") } });
+      } else if (fresh.length) icInit = true;
+      icInit = true;
+      if (!fresh.length) icDraw(rg);
+    } else icDraw(null);
+    bkAuto().catch(() => { });
+  }
+  let icPrev = new Set(), icInit = false;
+  window.__mnIc = { pick: it => icPick(it), units: it => icUnits(it), list: () => icList(RING()).map(x => x.it.id), unf: UNF };      // для проверки (tools/test/meet_ice_audit.py)
+  setInterval(icTick, 2000); setTimeout(icTick, 900);
+
   /* ---------- старт ---------- */
   window.siteMN = {
     menu, link: on => meetLink(!!on), recv: m => { try { m = JSON.parse(JSON.stringify(m)) } catch (e) { return } const l = NET.links.get("meet"); if (l) recv(m, l); else if (m && m.op !== "live" && m.op !== "gm") { const q = jp(LS("sd_mn_inbox"), []); q.push(m); LS("sd_mn_inbox", JSON.stringify(q.slice(-200))) } },
@@ -1480,7 +1683,7 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
     saveProfile: async lessons => { if (!NICK() || !window.siteNotes) return false; (lessons && lessons.length ? lessons : [LESSON]).forEach(les => lessonPages(les).forEach(p => mirP.add(p)));
       clearTimeout(mirT); return await doMirror() }, net: () => ({ mode: NET.mode, st: NET.st, links: [...NET.links.values()].filter(l => l.ok).map(l => l.who || l.skey || l.id) })
   };
-  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=8"; document.head.appendChild(css);
+  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=9"; document.head.appendChild(css);
   document.body.appendChild(layer); document.body.appendChild(plus); document.body.appendChild(bdL);
   css.onload = () => render();
   const ro = window.ResizeObserver ? new ResizeObserver(relayout) : null; if (ro && PG()) ro.observe(PG());
