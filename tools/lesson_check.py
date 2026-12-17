@@ -58,6 +58,10 @@ def kw_gram(text, tl, ok):
     return out
 
 
+def _noart(x):
+    return re.sub(r"^(der|die|das|den|dem|des|ein|eine|einen|einem|einer|a|an|the)\s+", "", x.strip().lower()).strip()
+
+
 def split_item(t):
     """строка ключа → ответ, варианты, пояснение, тема спирали"""
     t = t.replace("°", "").strip(); g = ""
@@ -83,9 +87,14 @@ def split_item(t):
     vs = [v.strip() for v in re.split(r"\s+/\s+", main) if v.strip()]
     a = vs[0] if vs else main
     # 16.12: «What is / What's the email about?», «Könnten Sie / Könntest du … reservieren?» — первый вариант лишь начало фразы: ответ — полный вариант (раньше ключ был «What is»)
-    if len(vs) > 1 and len(a.split()) < 3 and not re.search(r"[.?!]$", a) and max(len(v.split()) for v in vs) >= 3: a = max(vs, key=lambda v: len(v.split()))
-    low = a.lower()
-    alt = [v for v in vs if v != a and (low in v.lower() or v.lower() in low)] + alt   # «Vorfreude / die Vorfreude» — оба; «abgestimmt / abstimmen» — только первое
+    # 17.12: только если длинный вариант — целая фраза (кончается на . ? !). Иначе «форма / словарная форма» из ключа («kümmert / sich kümmern um»,
+    # «zuständig / zuständig sein für») давала ответом словарную форму из 3 слов, и в пропуске засчитывалось слово рамки как есть (de87_U10, de91_U13 1.5)
+    if len(vs) > 1 and len(a.split()) < 3 and not re.search(r"[.?!]$", a):
+        lv = max(vs, key=lambda v: len(v.split()))
+        if len(lv.split()) >= 3 and re.search(r"[.?!]$", lv): a = lv
+    # «Vorfreude / die Vorfreude» — оба (разница только в артикле); «abgestimmt / abstimmen», «freundliche / freundlich», «eggs / egg» — только первое:
+    # 17.12: раньше вариантом шла и словарная форма, если она — начало ответа («freundlich» в «eine sehr ___ Ärztin», «egg» вместо «eggs»)
+    alt = [v for v in vs if v != a and _noart(v) == _noart(a)] + alt
     if len(vs) > 1 and len(a.split()) >= 3: alt = [v for v in vs if v != a] + alt      # целые предложения через « / » — равноправные варианты
     if len(a.split()) >= 3: alt = [x for x in alt if len(x.split()) >= .6 * len(a.split())]   # «also», «darum» — обрывки, не ответ
     return {k: v for k, v in (("a", a), ("alt", list(dict.fromkeys(x for x in alt if x and x != a))), ("n", note[:220]), ("g", g)) if v}
@@ -181,6 +190,7 @@ def build(keys, tl="de", plan="", pages=()):
         res[num] = o
         if num in pi and o["m"] in ("items", "match") and pi[num] and len(o["a"]) != pi[num]:
             warn.append(f"{num}: в ключе {len(o['a'])} пунктов, на странице {pi[num]}")
+    for r in bank_warn(res, pages): warn.append(r)
     G, used = gram_all(tl), []                     # темы Грамматики сайта, что встречаются в уроке: название, уровень, грани (для панели сбоку)
     for o in res.values():
         for g in o.get("gram", []) + [i.get("g") for i in o["a"] if i.get("g")]:
@@ -196,6 +206,25 @@ def build(keys, tl="de", plan="", pages=()):
         for r in match_keys.bricks_check(out, pages): warn.append(r)
     except Exception as e: warn.append(f"проверка пар: {e}")
     return out, warn
+
+
+def bank_warn(res, pages):
+    """17.12: ответ пропуска — выражение из рамки как есть («sich kümmern um»), а часть его слов уже стоит в предложении
+    («Meine Nachbarin ___ sich im Hotel um die Gäste») — значит, в ключе словарная форма вместо нужной («kümmert»)."""
+    import html as H
+    out, body = [], "".join(pages)
+    for num, o in res.items():
+        m = re.search(r'<span class="num">' + re.escape(num) + r'</span>(.*?)(?=<span class="num">|$)', body, re.S)
+        if not m or o.get("m") != "items": continue
+        b = re.search(r'class="box bank"><p>(.*?)</p>', m.group(1), re.S)
+        if not b: continue
+        bank = {H.unescape(re.sub("<[^>]+>", "", x)).strip() for x in b.group(1).split(" · ")}
+        its = dict((int(n), H.unescape(re.sub("<[^>]+>", " ", t))) for n, t in re.findall(r'<span class="n">(\d+)\.</span>(.*?)</p>', m.group(1), re.S))
+        for i, it in enumerate(o["a"]):
+            a = it.get("a", ""); w = _noart(a).split()
+            if a in bank and len(w) >= 2 and any(x in its.get(i + 1, "").lower().split() for x in w):
+                out.append(f"{num}.{i + 1}: в ключе словарная форма «{a}», а часть её уже стоит в предложении — нужна форма для пропуска")
+    return out
 
 
 def keystream(slug, n):
