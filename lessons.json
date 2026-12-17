@@ -1,16 +1,5 @@
 [
 {
-"slug": "de87_U10_A2_2026-12-17",
-"title": "Erster Arbeitstag & Kollegen · урок 10",
-"stufe": "A2",
-"level": "A2",
-"date": "2026-12-17",
-"date_h": "17.12.2026",
-"lang": "uk",
-"part1": true,
-"part2": true
-},
-{
 "slug": "epd3_B2_2026-12-17",
 "title": "Medien und KI · ЕПД B2+ · урок 3",
 "stufe": "ЕПД B2+ · VWU Wien",
@@ -20,10 +9,22 @@
 "lang": "ru",
 "part1": true,
 "part2": true,
+"part3": true,
 "sec": "goethe",
 "for": [
 "936879737107"
 ]
+},
+{
+"slug": "de87_U10_A2_2026-12-17",
+"title": "Erster Arbeitstag & Kollegen · урок 10",
+"stufe": "A2",
+"level": "A2",
+"date": "2026-12-17",
+"date_h": "17.12.2026",
+"lang": "uk",
+"part1": true,
+"part2": true
 },
 {
 "slug": "de80_U13_B1_2026-12-16",

@@ -8,7 +8,7 @@
  "stufe": "ЕПД B2+ · VWU Wien",
  "lang": "ru",
  "part1": true,
- "nparts": 2,
+ "nparts": 3,
  "sec": "goethe",
  "words2": [
   {
@@ -120,5 +120,6 @@
  "part2": true,
  "for": [
   "936879737107"
- ]
+ ],
+ "part3": true
 }
