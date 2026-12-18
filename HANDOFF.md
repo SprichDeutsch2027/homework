@@ -2619,6 +2619,17 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
   из случайных перестановок кирпичиков засчитываются только верные (просмотрено ~100). Известное: часть редких, но верных порядков не засчитывается
   («Im Museum arbeitet seit Mai ein Nachbar von mir») — проверка строже, чем можно. Версии: sdcheck.js?v=2, play.js?v=59.
 
+## 18.12.2026 — 📋 таблицы-подсказки: + «Satzklammer» (satz, A2), ✎ Perfekt (ежедневная задача «таблицы круга»)
+- **+ satz** (DE_BASE, A2, значок «V…V», g = wortstellung — зажигается на ошибках порядка слов вместе с g-wortstellung): схема «1 · 2 (глагол) · середина · конец» и 5 предложений с уроков,
+  где ошибались: Im Probemonat kannst du alles testen (de90) · Für den Anschlussflug müssen wir … sein (de80) · … größer geworden als ihre Mutter (de54) · Can hat … gestern nicht erklärt (de91) · Heute Abend schaltet Can den Fernseher ein.
+  Почему: подписанные эпизоды Mac за 7 дней — «порядок слов: V2» ×26 (5 уроков), «место слова» ×17 (4), «модальный + инфинитив в конце» ×13, «Partizip II перед als» ×4, «место nicht» ×2;
+  объяснения преподавателя: «меняем местами глагол и подлежащее», «sein — в конец», «Partizip тоже перед als», «nicht — перед erklärt». g-wortstellung (список правил) зажигался ×2, но схемы позиций с примерами не было.
+- **✎ g-perfekt**: в tips_build.py новый словарь `DE_ADD` / `EN_ADD` — строки, дописываемые в конец шпаргалки темы Грамматики (саму тему gram/de.json не трогаем):
+  «trennbar — eingeschaltet, zugenommen, ausgeliehen» и «{в конце||у кінці} — Ich habe den Fernseher eingeschaltet.». Почему: «Perfekt: Partizip II» ×21 (6 уроков), einschalten → eingeschaltet, zugenommen, ausgeliehen; отделяемых глаголов в таблице не было.
+- Проверка: tips_build.py (кириллица), Playwright de91_U13_B1 (uk) и a2_4_A2 (ru) ?play=1, 1440x900 и 1366x768 — 33 значка, справа не налезают, обе таблицы открываются целиком без прокрутки, язык один.
+  ⚠ Было и раньше (левая сторона не менялась): при 1366x768 налезают A1-значки pron/art и g-vokalwechsel/g-zahlen (19 значков слева) — кандидат на правку tips.js (показ по уровню урока).
+- Откатить: убрать `T("satz", …)` из DE_BASE и/или ключ "perfekt" из DE_ADD, `python3 tools/tips_build.py` (или скажите «убери таблицу satz»).
+
 ## 17.12.2026 — таблицы-подсказки среднего ободка → журнал урока (play.js?v=59, kernhint.js?v=3, tips.js?v=3; просьба преподавателя)
 - Чтобы по ходу уроков видеть, каких таблиц на среднем ободке не хватает и какие пригодились, «чёрный ящик» (только у преподавателя в видеоуроке) пишет:
   `tipopen` {id, lv, lit: 0|1|2 — была ли таблица подсвечена} — tips.js `popOpen`; `tiplit` {ex, ids} — play.js `khHint` (зажглись таблицы ошибки, k2);

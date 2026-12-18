@@ -57,12 +57,22 @@ DE_BASE = [
       [["8:00", "acht Uhr"], ["8:15", "Viertel nach acht"], ["8:30", "halb neun ({половина девятого||пів на девʼяту})"],
        ["8:45", "Viertel vor neun"], ["8:10 · 8:50", "zehn nach acht · zehn vor neun"], ["20:30", "zwanzig Uhr dreißig ({официально||офіційно})"],
        ["?", "Wie spät ist es? · Um wie viel Uhr?"]], "zeit"),
+    T("satz", "A2", "V…V", "Satzklammer: Verb 2 … Ende", "Рамка: глагол 2-м, вторая часть — в конце", "Рамка: дієслово 2-м, друга частина — в кінці",
+      ["1", "2", "{середина||середина}", "{конец||кінець}"],
+      [["{одно: время, место или подлежащее||одне: час, місце або підмет}", "{глагол — всегда 2-й||дієслово — завжди 2-ге}", "{подлежащее — сразу после глагола; nicht — перед концом||підмет — одразу після дієслова; nicht — перед кінцем}", "{инфинитив, Partizip II, приставка||інфінітив, Partizip II, префікс}"],
+       ["Im Probemonat", "kannst", "du alles", "testen."], ["Für den Anschlussflug", "müssen", "wir bis 14 Uhr am Gate", "sein."],
+       ["Unsere Nachbarin", "ist", "in einem Jahr größer", "geworden als ihre Mutter."], ["Can", "hat", "ihr die Spülmaschine gestern nicht", "erklärt."],
+       ["Heute Abend", "schaltet", "Can den Fernseher", "ein."]], "wortstellung"),
 ]
 DE_GRAM = ["fragen", "praesens", "plural", "akkusativ", "negation", "possessiv", "trennbar", "zeit", "imperativ", "vokalwechsel", "zahlen",
            "dativ", "perfekt", "weil", "reflexiv", "wechselpraep", "war_hatte", "komparativ", "adj_ein", "konnektoren", "wortstellung", "dieser", "hin_her", "indefinit"]
 DE_IC = {"fragen": "wer?", "praesens": "-st", "plural": "-en", "akkusativ": "den", "negation": "kein", "possessiv": "mein", "trennbar": "auf|", "zeit": "um",
          "imperativ": "!", "vokalwechsel": "ä", "zahlen": "21", "dativ": "dem", "perfekt": "ge-", "weil": "weil", "reflexiv": "sich", "wechselpraep": "in",
          "war_hatte": "war", "komparativ": "-er", "adj_ein": "gut-", "konnektoren": "denn", "wortstellung": "V2", "dieser": "dies", "hin_her": "hin", "indefinit": "man"}
+
+# 18.12: дополнительные строки к шпаргалкам тем Грамматики (по ошибкам на уроках) — дописываются в конец таблицы темы
+DE_ADD = {"perfekt": [["trennbar", "eingeschaltet, zugenommen, ausgeliehen"], ["{в конце||у кінці}", "Ich habe den Fernseher eingeschaltet."]]}
+EN_ADD = {}
 
 EN_BASE = [
     T("pron", "A1", "I", "Pronouns", "Местоимения", "Займенники",
@@ -121,7 +131,7 @@ def check(items, lang):
                 assert not CYR.search(bare), f"{lang} {x['id']}: кириллица без {{ru||uk}}: {c}"
                 for m in re.finditer(r"\{([^{}]*)\|\|([^{}]*)\}", c): assert m.group(1).strip() and m.group(2).strip(), c
 
-def build(lang, base, order, icons):
+def build(lang, base, order, icons, add=None):
     gram = {x["id"]: x for x in json.load(open(os.path.join(GRAM, lang + ".json"), encoding="utf-8"))}
     out = list(base)
     for gid in order:
@@ -130,6 +140,7 @@ def build(lang, base, order, icons):
         rows = [[str(c) for c in r] for r in x["table"]]
         h = None
         if rows and (rows[0][0] == "" or all(re.fullmatch(r"[A-Z][a-z]{0,3}\.|m|f|n|Pl\.|", c) for c in rows[0])): h, rows = rows[0], rows[1:]
+        rows += (add or {}).get(gid, [])
         out.append(T("g-" + gid, x["lv"], icons.get(gid, gid[:3]), x["t"], x["ru"], x["uk"], h, rows, gid))
     out.sort(key=lambda x: x["lv"])          # сначала A1, потом A2 (порядок внутри уровня сохраняется)
     check(out, lang)
@@ -137,5 +148,5 @@ def build(lang, base, order, icons):
     with open(os.path.join(OUT, lang + ".json"), "w", encoding="utf-8") as f: json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
     print(f"{lang}: {len(out)} таблиц (A1 {sum(x['lv'] == 'A1' for x in out)}, A2 {sum(x['lv'] == 'A2' for x in out)})")
 
-build("de", DE_BASE, DE_GRAM, DE_IC)
-build("en", EN_BASE, EN_GRAM, EN_IC)
+build("de", DE_BASE, DE_GRAM, DE_IC, DE_ADD)
+build("en", EN_BASE, EN_GRAM, EN_IC, EN_ADD)
