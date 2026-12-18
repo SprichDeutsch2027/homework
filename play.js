@@ -846,7 +846,7 @@
          у второго экрана не было ни вспышки, ни перехода дальше */
       g.fxSt = g.fxSt || []; const st = fxItem(g, it), was = it._fxs !== undefined ? it._fxs : g.fxSt[k]; it._fxs = st; g.fxSt[k] = st; if (st === was) return;
       if (!anim || was === undefined) return;
-      if (st === "bad") { const b = it.querySelector(".gap.ia-w.fx-wr,.ia-slot.ia-c,.ia-build") || it; fxPulse(b.matches(".gap.ia-w") ? b : it, "fx-shake", 600); oops(g, it, b.matches(".gap.ia-w") ? b : null) }
+      if (st === "bad") { const b = it.querySelector(".gap.ia-w.fx-wr,.ia-slot.ia-c,.ia-build") || it; fxPulse(b.matches(".gap.ia-w") ? b : it, "fx-shake", 600); oops(g, it, b.matches(".gap.ia-w") ? b : null); chipBack(g, it) }
       if (st !== "ok") return;
       fxPulse(it, "fx-win", 1300); fxSnow(it); cheer();
       if (P.every(c_ => c_[0]._fxs === "ok")) return fxAurora(g);
@@ -861,6 +861,17 @@
       clearTimeout(FX.waitT); FX.wait = mine ? adv : null; FX.waitAt = Date.now(); if (!noAuto(it)) FX.waitT = setTimeout(adv, mine ? 2600 : 3500);
     });
     fxBeads(g);
+  }
+  /* 18.12 (просьба преподавателя, de10_U7 1.5): неверное слово из рамки не «съедается» — через 1,4 с само возвращается в рамку (пропуск пустеет).
+     Возвращает тот экран, где ответили (у второго придёт синхронизацией); слово, которое вписали руками, не трогаем. */
+  function chipBack(g, it) {
+    if (Date.now() - FX.local > 8000) return;
+    it.querySelectorAll(".gap.ia-w").forEach(gp => { const w = txt(gp).trim(); if (!w || fxState(g, gp) !== "bad") return;
+      setTimeout(() => { if (!gp.isConnected || txt(gp).trim() !== w || fxState(g, gp) !== "bad" || document.activeElement === gp) return;
+        const bank = fxBankOf(g) || g.el.querySelector(".ia-bank"); if (!bank) return;
+        if (!gp.classList.contains("ia-c")) return; const bg = gp.style.getPropertyValue("--ia-bg");      // пропуск, куда положили слово рамки (свой цвет пары)
+        const c = [...bank.querySelectorAll(".ia-chip.ia-used")].find(x => txt(x).trim() === w && x.style.getPropertyValue("--ia-bg") === bg); if (!c) return;
+        FX.local = Date.now(); c.click(); gp.classList.remove("fx-wr") }, 1400) });
   }
   function fxSnow(it) {                     // горсть снежинок из пункта
     if (RM) return; const r = it.getBoundingClientRect(), b = document.createElement("div"); b.className = "sd-fx-snow"; b.setAttribute("aria-hidden", "true");
