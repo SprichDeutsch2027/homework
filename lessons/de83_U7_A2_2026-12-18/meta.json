@@ -1,0 +1,307 @@
+{
+ "slug": "de83_U7_A2_2026-12-18",
+ "date": "2026-12-18",
+ "date_h": "18.12.2026",
+ "id": "de83_U7",
+ "level": "A2",
+ "title": "Beziehung: verliebt, verlobt, verheiratet · урок 7",
+ "stufe": "A2",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "der Ring",
+   "f": "die Ringe",
+   "tr": "кольцо",
+   "ex": "Der Ring ist aus Gold.",
+   "ext": "Кольцо из золота.",
+   "k": "c"
+  },
+  {
+   "w": "verlobt (mit + D)",
+   "tr": "помолвлен(а)",
+   "ex": "Anna und Tim sind verlobt.",
+   "ext": "Анна и Тим помолвлены.",
+   "k": "c"
+  },
+  {
+   "w": "sich verloben (mit + D)",
+   "f": "hat sich verlobt",
+   "tr": "обручиться",
+   "ex": "Sie verloben sich im Mai.",
+   "ext": "Они обручатся в мае.",
+   "k": "c"
+  },
+  {
+   "w": "die Gefühle (Pl.)",
+   "f": "das Gefühl",
+   "tr": "чувства",
+   "ex": "Er zeigt seine Gefühle nicht.",
+   "ext": "Он не показывает свои чувства.",
+   "k": "c"
+  },
+  {
+   "w": "geschieden (von + D)",
+   "tr": "разведён(а)",
+   "ex": "Mein Kollege ist geschieden.",
+   "ext": "Мой коллега разведён.",
+   "k": "c"
+  },
+  {
+   "w": "zusammenleben",
+   "f": "hat zusammengelebt",
+   "tr": "жить вместе",
+   "ex": "Sie leben schon lange zusammen.",
+   "ext": "Они уже давно живут вместе.",
+   "k": "c"
+  },
+  {
+   "w": "der Schatz",
+   "f": "die Schätze",
+   "tr": "дорогой / дорогая (обращение); сокровище",
+   "ex": "Danke, Schatz!",
+   "ext": "Спасибо, дорогая!",
+   "k": "c"
+  },
+  {
+   "w": "sich verlieben (in + A)",
+   "f": "hat sich verliebt",
+   "tr": "влюбиться",
+   "ex": "Er verliebt sich schnell.",
+   "ext": "Он быстро влюбляется.",
+   "k": "c"
+  },
+  {
+   "w": "verliebt (in + A)",
+   "tr": "влюблён(а)",
+   "ex": "Sie ist total verliebt.",
+   "ext": "Она совсем влюблена.",
+   "k": "c"
+  },
+  {
+   "w": "romantisch",
+   "tr": "романтичный",
+   "ex": "Das Café ist sehr romantisch.",
+   "ext": "Кафе очень романтичное.",
+   "k": "c"
+  },
+  {
+   "w": "getrennt",
+   "tr": "в разводе / расстались (живут отдельно); отдельно",
+   "ex": "Sie sind seit März getrennt.",
+   "ext": "Они расстались в марте.",
+   "k": "c"
+  },
+  {
+   "w": "verheiratet (mit + D)",
+   "tr": "женат / замужем",
+   "ex": "Ich bin nicht verheiratet.",
+   "ext": "Я не женат.",
+   "k": "c"
+  },
+  {
+   "w": "ledig",
+   "tr": "холост / не замужем",
+   "ex": "Er ist noch ledig.",
+   "ext": "Он ещё холост.",
+   "k": "c"
+  },
+  {
+   "w": "das Paar",
+   "f": "die Paare",
+   "tr": "пара",
+   "ex": "Sie sind ein schönes Paar.",
+   "ext": "Они красивая пара.",
+   "k": "c"
+  },
+  {
+   "w": "die Beziehung",
+   "f": "die Beziehungen",
+   "tr": "отношения",
+   "ex": "Die Beziehung ist neu.",
+   "ext": "Отношения новые.",
+   "k": "c"
+  },
+  {
+   "w": "vermissen",
+   "f": "hat vermisst",
+   "tr": "скучать по",
+   "ex": "Ich vermisse dich.",
+   "ext": "Я скучаю по тебе.",
+   "k": "s"
+  },
+  {
+   "w": "der Kuss",
+   "f": "die Küsse",
+   "tr": "поцелуй",
+   "ex": "Sie gibt ihm einen Kuss.",
+   "ext": "Она его целует.",
+   "k": "s"
+  },
+  {
+   "w": "zusammen sein (mit + D)",
+   "f": "ist zusammen gewesen",
+   "tr": "встречаться, быть парой",
+   "ex": "Sie sind seit Mai zusammen.",
+   "ext": "Они вместе с мая.",
+   "k": "s"
+  },
+  {
+   "w": "die Fernbeziehung",
+   "f": "die Fernbeziehungen",
+   "tr": "отношения на расстоянии",
+   "ex": "Wir haben eine Fernbeziehung.",
+   "ext": "У нас отношения на расстоянии.",
+   "k": "s"
+  },
+  {
+   "w": "treu",
+   "tr": "верный",
+   "ex": "Er ist ihr treu.",
+   "ext": "Он ей верен.",
+   "k": "s"
+  },
+  {
+   "w": "das Vertrauen",
+   "tr": "доверие",
+   "ex": "Vertrauen ist wichtig.",
+   "ext": "Доверие важно.",
+   "k": "s"
+  },
+  {
+   "w": "kennenlernen",
+   "f": "hat kennengelernt",
+   "tr": "познакомиться",
+   "ex": "Wir lernen neue Leute kennen.",
+   "ext": "Мы знакомимся с новыми людьми.",
+   "k": "s"
+  },
+  {
+   "w": "sich verstehen",
+   "f": "hat sich verstanden",
+   "tr": "понимать друг друга, ладить",
+   "ex": "Wir verstehen uns gut.",
+   "ext": "Мы хорошо ладим.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "der Ring",
+   "uk": "каблучка",
+   "ru": "кольцо"
+  },
+  {
+   "w": "verlobt",
+   "uk": "заручений",
+   "ru": "помолвлен"
+  },
+  {
+   "w": "sich verloben",
+   "uk": "заручитися",
+   "ru": "обручиться"
+  },
+  {
+   "w": "die Gefühle",
+   "uk": "почуття",
+   "ru": "чувства"
+  },
+  {
+   "w": "geschieden",
+   "uk": "розлучений",
+   "ru": "разведён"
+  },
+  {
+   "w": "zusammenleben",
+   "uk": "жити разом",
+   "ru": "жить вместе"
+  },
+  {
+   "w": "der Schatz",
+   "uk": "любий / люба (звертання); скарб",
+   "ru": "дорогой / дорогая (обращение); сокровище"
+  },
+  {
+   "w": "sich verlieben",
+   "uk": "закохатися",
+   "ru": "влюбиться"
+  },
+  {
+   "w": "verliebt",
+   "uk": "закоханий",
+   "ru": "влюблён"
+  },
+  {
+   "w": "romantisch",
+   "uk": "романтичний",
+   "ru": "романтичный"
+  },
+  {
+   "w": "getrennt",
+   "uk": "розлучилися, живуть окремо; окремо",
+   "ru": "расстались, живут отдельно; отдельно"
+  },
+  {
+   "w": "verheiratet",
+   "uk": "одружений / заміжня",
+   "ru": "женат / замужем"
+  },
+  {
+   "w": "ledig",
+   "uk": "неодружений / незаміжня",
+   "ru": "холост / не замужем"
+  },
+  {
+   "w": "das Paar",
+   "uk": "пара",
+   "ru": "пара"
+  },
+  {
+   "w": "die Beziehung",
+   "uk": "стосунки",
+   "ru": "отношения"
+  },
+  {
+   "w": "vermissen",
+   "uk": "сумувати за",
+   "ru": "скучать по"
+  },
+  {
+   "w": "der Kuss",
+   "uk": "поцілунок",
+   "ru": "поцелуй"
+  },
+  {
+   "w": "zusammen sein",
+   "uk": "зустрічатися, бути парою",
+   "ru": "встречаться, быть парой"
+  },
+  {
+   "w": "die Fernbeziehung",
+   "uk": "стосунки на відстані",
+   "ru": "отношения на расстоянии"
+  },
+  {
+   "w": "treu",
+   "uk": "вірний",
+   "ru": "верный"
+  },
+  {
+   "w": "das Vertrauen",
+   "uk": "довіра",
+   "ru": "доверие"
+  },
+  {
+   "w": "kennenlernen",
+   "uk": "познайомитися",
+   "ru": "познакомиться"
+  },
+  {
+   "w": "sich verstehen",
+   "uk": "ладнати, розуміти одне одного",
+   "ru": "ладить, понимать друг друга"
+  }
+ ]
+}
