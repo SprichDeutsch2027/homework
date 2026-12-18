@@ -289,6 +289,22 @@
 "hw": "https://sprichdeutsch2027.github.io/homework/msa_L4_MSA_2026-12-14.html"
 },
 {
+"slug": "de9_U6_A1_2026-12-13",
+"title": "Monate, Jahreszeiten & Geburtstag · урок 6",
+"stufe": "A1",
+"level": "A1",
+"date": "2026-12-13",
+"date_h": "13.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/de9_U6_A1_2026-12-13.html",
+"for": [
+"d5e13be62022"
+]
+},
+{
 "slug": "de90_U12_B1_2026-12-13",
 "title": "Fernsehen & Streaming · урок 12",
 "stufe": "B1",
@@ -352,19 +368,6 @@
 "part2": true,
 "part3": true,
 "hw": "https://sprichdeutsch2027.github.io/homework/de94_U12_A2_2026-12-13.html"
-},
-{
-"slug": "de9_U6_A1_2026-12-13",
-"title": "Monate, Jahreszeiten & Geburtstag · урок 6",
-"stufe": "A1",
-"level": "A1",
-"date": "2026-12-13",
-"date_h": "13.12.2026",
-"lang": "ru",
-"part1": true,
-"part2": true,
-"part3": true,
-"hw": "https://sprichdeutsch2027.github.io/homework/de9_U6_A1_2026-12-13.html"
 },
 {
 "slug": "de9_U3_Starter_2026-12-12",
