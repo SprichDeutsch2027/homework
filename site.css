@@ -230,6 +230,20 @@ html.sd-kid :is(.secs,ul#list){border-radius:28px 22px 30px 20px/22px 30px 20px 
 .sb-pad:focus-visible{outline:2px dashed #C2367F;outline-offset:3px}
 @media(max-width:420px){.sb-pad{width:32px;height:32px;margin-left:2px}.sb-pad svg{width:18px;height:18px}}
 /* 📌 Помітки на полях уроку (mn.js, HANDOFF §46): кнопка в шапці частин уроку */
+/* ⚡ 18.12: Слова-спринт — кнопка на панели / ободке; светится, пока слова ждут */
+.sb-wd{position:relative;flex:none;display:grid;place-items:center;width:36px;height:36px;margin-left:6px;padding:0;border-radius:999px 920px 999px 880px;border:1.6px solid #F3D39A;background:#FFF8EA;color:#B86A00;cursor:pointer;text-decoration:none;font-size:18px;line-height:1}
+.sb-wd:hover{border-color:#E08A00;background:#FFEFD0}
+.sb-wd i{position:absolute;top:-6px;right:-8px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#E08A00;color:#fff;font:700 11px/19px 'Onest',sans-serif;font-style:normal;border:2px solid #fff;text-align:center}
+.sb-wd.glow{animation:sbWd 2.4s ease-in-out infinite}
+@keyframes sbWd{0%,100%{box-shadow:0 0 0 0 rgba(242,184,75,.0),0 0 0 0 rgba(242,184,75,0)}50%{box-shadow:0 0 0 5px rgba(242,184,75,.28),0 0 18px 4px rgba(242,184,75,.45)}}
+@media(prefers-reduced-motion:reduce){.sb-wd.glow{animation:none;box-shadow:0 0 0 4px rgba(242,184,75,.35)}}
+
+/* ⚡ на ободке круга: своя «тёплая» кнопка и пульс-ореол (box-shadow кнопок ободка закреплён !important — ореол рисует ::before) */
+html.sd-orb .sitebar .sb-wd[data-gs^="o"]{background:radial-gradient(circle at 50% 35%,#FFF8E8,#FBDFA6)!important;border-color:#E9B95A!important;font-size:19px!important;color:#9A5A00!important}
+.sb-wd.glow::before{content:"";position:absolute;inset:-5px;border-radius:50%;pointer-events:none;box-shadow:0 0 0 0 rgba(242,184,75,.55);animation:sbWdR 2.4s ease-out infinite}
+@keyframes sbWdR{0%{box-shadow:0 0 0 0 rgba(242,184,75,.55)}70%{box-shadow:0 0 0 12px rgba(242,184,75,0)}100%{box-shadow:0 0 0 0 rgba(242,184,75,0)}}
+@media(prefers-reduced-motion:reduce){.sb-wd.glow::before{animation:none}}
+@media(max-width:420px){.sb-wd{width:32px;height:32px;margin-left:2px;font-size:16px}}
 .sb-mn{position:relative;flex:none;display:grid;place-items:center;width:36px;height:36px;margin-left:6px;padding:0;border-radius:920px 999px 880px 999px;border:1.6px solid #C3C8D6;background:#fff;color:#7357F6;cursor:pointer}
 .sb-mn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .sb-mn:hover{border-color:#7357F6;background:#F2EEFF}
@@ -264,7 +278,7 @@ html.sd-kid :is(.secs,ul#list){border-radius:28px 22px 30px 20px/22px 30px 20px 
 .smk-layer{position:absolute;left:0;top:0;width:0;height:0;z-index:880;pointer-events:none}
 .smk-layer i{position:absolute;display:block;background:#F2777A;opacity:.26;mix-blend-mode:multiply;border-radius:3px;
   -webkit-mask:var(--sd-grain) 0 0/90px 90px,var(--sd-scrib) center/100% 100% no-repeat;-webkit-mask-composite:source-in;
-  mask:var(--sd-grain) 0 0/90px 90px,var(--sd-scrib) center/100% 100% no-repeat;mask-composite:intersect;animation:smkIn .45s ease-out}
+  mask:var(--sd-grain) 0 0/90px 90px,var(--sd-scrib) center/100% 100% no-repeat;mask-composite:intersect;animation:smkIn .45s ease-out;transition:left .35s ease-out,top .35s ease-out,width .35s,height .35s}
 @keyframes smkIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @media(prefers-reduced-motion:reduce){.smk-layer i{animation:none}}
 

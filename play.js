@@ -422,8 +422,10 @@
     "|sein:war,waren,gewesen,ist,bin,bist,sind,seid|haben:hatte,hatten,gehabt,hat,hast|werden:wurde,wurden,geworden,wird,wirst|gehen:ging,gingen,gegangen|kommen:kam,kamen,gekommen|nehmen:nahm,genommen,nimmt|geben:gab,gegeben,gibt|sehen:sah,gesehen,sieht|essen:aß,gegessen,isst|trinken:trank,getrunken|schlafen:schlief,geschlafen,schläft|fahren:fuhr,gefahren,fährt|lesen:las,gelesen,liest|schreiben:schrieb,geschrieben|finden:fand,gefunden|bleiben:blieb,geblieben|stehen:stand,gestanden|liegen:lag,gelegen|sitzen:saß,gesessen|helfen:half,geholfen,hilft|sprechen:sprach,gesprochen,spricht|treffen:traf,getroffen,trifft|denken:dachte,gedacht|bringen:brachte,gebracht|wissen:wusste,gewusst,weiß|tun:tat,getan|laufen:lief,gelaufen,läuft|ziehen:zog,gezogen|rufen:rief,gerufen|waschen:wusch,gewaschen,wäscht|tragen:trug,getragen,trägt|halten:hielt,gehalten,hält|lassen:ließ,gelassen,lässt|fallen:fiel,gefallen,fällt|vergessen:vergaß,vergessen,vergisst|beginnen:begann,begonnen|verlieren:verlor,verloren")
     .split("|").forEach(r => { const [b, fs] = r.split(":"); m[b] = fs.split(",").map(x => x.replace(/ß/g, "ss")) }); return m })();
   const SW_END = /^(s|es|d|ed|ing|n|en|er|ers|est|e|r|st|t|te|ten|tet|et|em|es|ung|in|innen|n|ies|ied|y|ly)$/;
+  const PRO = /^(he|she|it|they|we|you|i|er|sie|es|wir|ihr)(?:['’](s|re|m|ve|ll|d))?$/;      // 18.12 (be22 1.5): «She's coming» из рамки → ответ «He's coming»
   function tokSame(x, y) {
     if (x === y) return true;
+    { const a = x.match(PRO), b = y.match(PRO); if (a && b && (a[2] || "") === (b[2] || "")) return true }
     const yu = y.replace(/äu/g, "au").replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u"); if (yu === x) return true;    // Sandkasten → Sandkästen
     for (const b in SW_IRR) if (x.endsWith(b) && x.length - b.length <= 6) { const p = x.slice(0, x.length - b.length); if (SW_IRR[b].some(f => y === p + f || y === p + f.replace(/^ge/, "") || (p && y === p + "ge" + f.replace(/^ge/, "")))) return true }   // entscheiden → entschieden, aufstehen → aufgestanden
     if ((y.startsWith(x) && SW_END.test(y.slice(x.length))) || (yu !== y && yu.startsWith(x) && /^(e|er|en|n)$/.test(yu.slice(x.length)))) return true;   // go → goes, call → called, Rang → Ränge
@@ -436,27 +438,64 @@
       if (pfx(x, y) >= need || (yg !== y && pfx(x, yg) >= 5) || pfx(st, y) >= need) return true }
     return false;
   }
-  function sameWord(w, f) {      // то же слово (выражение) в другой форме: каждое значимое слово выбранного есть в ответе (в своей форме)
+  /* 18.12 (скриншоты преподавателя): 1) отделяемый глагол — приставка уже стоит в предложении («Meine Nachbarn ___ schon lange zusammen»):
+     слово рамки «zusammenleben» = ответ «leben»; 2) слова выражения уже есть рядом с пропуском («sie ___ sich gut.»): «sich gut verstehen» → «verstehen».
+     gapCtx(gap) — слова предложения до и после пропуска (другие пропуски — граница), ctxTrim — выражение без слов, которые уже стоят рядом. */
+  const SEPV = "zusammen zurück weiter vorbei heraus herein hinaus hinein heraus herunter hinunter herum hinauf herauf voraus voran fern fest frei kennen statt teil weg los nach mit vor auf aus ein ab an zu bei her hin um durch wieder spazieren sauber kaputt fertig hoch heim entgegen nieder zurecht bereit bekannt dabei dazu davon fort".split(" ").sort((a, b) => b.length - a.length);
+  const ctN = x => String(x || "").toLowerCase().normalize("NFC").replace(/ß/g, "ss").replace(/[«»"„“”]/g, " ");
+  function gapCtx(gap) {
+    const it = gap && (gap.closest("p,li") || gap.parentNode); if (!it) return null; let pre = "", post = "";
+    const tw = document.createTreeWalker(it, NodeFilter.SHOW_TEXT); let t;
+    while ((t = tw.nextNode())) { const el = t.parentElement; if (!el || gap.contains(t) || el.closest(".n,.hint,.sn,.emo,.sd-fx-fly")) continue;
+      const og = el.closest(".gap"), d = og ? " | " : " " + t.data + " ";
+      if (gap.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING) post += d; else pre += d }
+    const cut = (s_, back) => { const parts = ctN(s_).split(/[.!?;:|]/); return back ? parts[parts.length - 1] : parts[0] };
+    const tok = s_ => s_.split(/[^a-zäöüa-z0-9'’-]+/i).filter(Boolean);
+    const P = tok(cut(pre, true)), Q = tok(cut(post, false)), Q2 = tok(ctN(post).split(/[,.!?;:|–—]/)[0]);
+    return { pre: P, post: Q, end: Q2[Q2.length - 1] || "", near: new Set(P.slice(-3).concat(Q.slice(0, 3))) };      // end — последнее слово части предложения: там стоит отделяемая приставка
+  }
+  function ctxTrim(w, c) {          // выражение без слов, что уже стоят рядом с пропуском; отделяемая приставка, что уже стоит после, — тоже
+    if (!c) return w; let A = ctN(w).split(/\s+/).filter(Boolean); if (A.length < 1) return w;
+    if (A.length > 1) { const B = A.filter(x => !c.near.has(x)); if (B.length && B.length < A.length) A = B }
+    A = A.map(x => { if (x.length < 6) return x; const p = SEPV.find(p_ => x.startsWith(p_) && x.length - p_.length >= 3); return p && c.end === p ? x.slice(p.length) : x });
+    return A.join(" ");
+  }
+  function sameWord(w, f, c) {   // то же слово (выражение) в другой форме: каждое значимое слово выбранного есть в ответе (в своей форме)
+    if (c) { const w2 = ctxTrim(w, c); if (w2 !== ctN(w).split(/\s+/).filter(Boolean).join(" ") && sameWord(w2, f)) return true }
     const tk = s => fNorm(s).replace(/[«»"„“”]/g, "").split(/\s+/).filter(Boolean), A = tk(w), B = tk(f); if (!A.length || !B.length) return false;
     const C = A.filter(x => !SW_STOP.has(x)), use = C.length ? C : A;
     if (use.every(x => B.some(y => tokSame(x, y)))) return true;
     const D = B.filter(y => !SW_STOP.has(y) && y.length >= 3);          // в пропуске — только часть выражения: «sich gut verstehen» → «versteht», «frei haben» → «frei»
     return D.length > 0 && D.length < use.length && D.every(y => use.some(x => tokSame(x, y)));
   }
+  /* 18.12 (скриншот преподавателя, de86_U7 1.3: «ответ не проверяется»): строка ключа для пропуска — общая для всех проверок.
+     1) пропусков столько же, сколько ответов — по порядку; 2) у пункта номер и один пропуск — по номеру; 3) у пропуска своя метка «(5)» (текст с подсказками) —
+     по ней; отделяемый глагол разбит на два пропуска с одной меткой («(5) sehe … (5) an») — каждому своя часть ответа «sehe … an».
+     Раньше в тексте, где пропусков на один больше, чем ответов, не проверялся ни один пропуск. */
+  function gapKey(g, gap) {
+    const E = window.siteLX && window.siteLX.ex(g.num); if (!E || !Array.isArray(E.a) || !gap) return null;
+    const all = [...g.el.querySelectorAll(".gap.ia-w")], gi = all.indexOf(gap); if (gi < 0) return null;
+    if (E.a.length === all.length) return E.a[gi] || null;
+    const p = gap.closest("p,li"), n = p && parseInt(((p.querySelector(".n") || {}).textContent || ""), 10);
+    if (p && n > 0 && p.querySelectorAll(".gap.ia-w").length === 1) return E.a[n - 1] || null;
+    const lab = x => { let h = x.previousSibling, k = 0; while (h && k++ < 4) { if (h.nodeType === 1 && h.classList.contains("sn")) { const m = txt(h).match(/^\(?(\d+)\)?$/); return m ? +m[1] : 0 }
+      if (h.nodeType === 1 && (h.classList.contains("gap") || h.matches("p,li,br"))) return 0; h = h.previousSibling } return 0 };
+    const sn = lab(gap); if (!sn || !E.a[sn - 1]) return null;
+    const same = all.filter(x => lab(x) === sn); if (same.length < 2) return E.a[sn - 1];
+    const e = E.a[sn - 1], parts = String(e.a || "").split(/\s*(?:…|\.\.\.)\s*/).map(x => x.trim()).filter(Boolean);
+    if (parts.length !== same.length) return null;
+    return { a: parts[same.indexOf(gap)], alt: [], n: e.n };
+  }
   function keyForm(g, gap) {
     const E = window.siteLX && window.siteLX.ex(g.num); if (!E || !Array.isArray(E.a)) return null;
-    const all = [...g.el.querySelectorAll(".gap.ia-w")], gi = all.indexOf(gap); if (gi < 0) return null;
-    const one = s_ => String(s_ || "").split(/\s+\/\s+/)[0].trim();
-    if (E.a.length === all.length) return one(E.a[gi].a);
-    const p = gap.closest("p,li"), n = p && parseInt(((p.querySelector(".n") || {}).textContent || ""), 10);
-    if (p && n > 0 && E.a[n - 1] && p.querySelectorAll(".gap.ia-w").length === 1) return one(E.a[n - 1].a);
-    return null;
+    const one = s_ => String(s_ || "").split(/\s+\/\s+/)[0].trim(), e = gapKey(g, gap);
+    return e ? one(e.a) : null;
   }
   function fixForms() {
     const g = G[cur]; if (!RG.on || !g) return; const bank = fxBankOf(g) || (bankEl && bankEl.isConnected ? bankEl : null); if (!bank) return;
     const words = [...bank.querySelectorAll(".ia-chip")].map(c => txt(c).trim());
     g.el.querySelectorAll(".gap.ia-w").forEach(gap => { if (gap._fx || document.activeElement === gap) return; const t = txt(gap).trim(); if (!t || !words.some(w => w.toLowerCase() === t.toLowerCase())) return;
-      const f = keyForm(g, gap); if (!f || f === t || !sameWord(t, f)) { if (FX.on && FX.g === g) fxJudge(g, gap, Date.now() - FX.local < 3000); return }
+      const f = keyForm(g, gap); if (!f || f === t || !sameWord(t, f, gapCtx(gap))) { if (FX.on && FX.g === g) fxJudge(g, gap, Date.now() - FX.local < 3000); return }
       if (FX.on && FX.g === g && !RM) return fxMorph(g, gap, t, f);
       gap.textContent = f; gap.dispatchEvent(new Event("input", { bubbles: true })); if (FX.on && FX.g === g) fxJudge(g, gap, true) });
   }
@@ -466,18 +505,18 @@
   const cfN = s => String(s || "").normalize("NFC").toLowerCase().replace(/ß/g, "ss").replace(/[.,!?;:«»"„“”'’`´]/g, "").replace(/\s+/g, " ").trim();
   function keyRaw(g, gap) {
     const E = window.siteLX && window.siteLX.ex(g.num); if (!E || !Array.isArray(E.a)) return [];
-    const all = [...g.el.querySelectorAll(".gap.ia-w")], gi = all.indexOf(gap); if (gi < 0) return []; let e = null;
-    if (E.a.length === all.length) e = E.a[gi];
-    else { const p = gap.closest("p,li"), n = p && parseInt(((p.querySelector(".n") || {}).textContent || ""), 10); if (p && n > 0 && p.querySelectorAll(".gap.ia-w").length === 1) e = E.a[n - 1] }
-    if (!e) return []; const out = [];
+    const e = gapKey(g, gap); if (!e) return []; const out = [];
     [e.a].concat(e.alt == null ? [] : e.alt).forEach(x => String(x || "").split(/\s+\/\s+|\(|\)/).forEach(y => { y = y.replace(/\s+/g, " ").trim().replace(/[.!?]+$/, ""); if (y) out.push(y) }));
     return out;
   }
   function caseFix(gap) {
     if (!gap || !gap.isConnected || gap._fx || document.activeElement === gap) return;
     const g = G.find(x => x.el && x.el.contains(gap)); if (!g) return; const t = txt(gap); if (!t) return;
-    const K = keyRaw(g, gap); if (!K.length || K.includes(t)) return;
-    const k = K.find(x => cfN(x) === cfN(t)); if (!k) return;
+    const K = keyRaw(g, gap); if (!K.length || t === K[0]) return;
+    let k = K.find(x => cfN(x) === cfN(t));
+    if (!k) { const t2 = ctxTrim(t, gapCtx(gap)); if (cfN(t2) !== cfN(t)) k = K.find(x => cfN(x) === cfN(t2)) }       // 18.12: «sich gut verstehen» + «sich gut» → «verstehen»
+    else if (K[0] && k !== K[0] && cfN(ctxTrim(k, gapCtx(gap))) === cfN(K[0])) k = K[0];         // вариант ключа с теми же словами, что уже рядом, — форма без них
+    if (!k || k === t) return;
     gap.textContent = k; gap.dispatchEvent(new Event("input", { bubbles: true }));
     if (FX.on && FX.g === g) fxJudge(g, gap, true);
   }
@@ -500,10 +539,7 @@
   const fxWant = (g, K) => fxPref() && fxCan(g, K);
   function keyEntry(g, gap) {               // строка ключа (check.json) для пропуска: по порядку пропусков, иначе по номеру пункта
     const E = window.siteLX && window.siteLX.ex(g.num); if (!E || !Array.isArray(E.a)) return null;
-    const all = [...g.el.querySelectorAll(".gap.ia-w")], gi = all.indexOf(gap); if (gi < 0) return null; let e = null;
-    if (E.a.length === all.length) e = E.a[gi];
-    else { const p = gap.closest("p,li"), n = p && parseInt(((p.querySelector(".n") || {}).textContent || ""), 10); if (p && n > 0 && p.querySelectorAll(".gap.ia-w").length === 1) e = E.a[n - 1] }
-    return e || null;
+    return gapKey(g, gap);
   }
   function keyAll(g, gap) {
     const e = keyEntry(g, gap); if (!e) return null; const out = [];
@@ -553,7 +589,8 @@
     pk.forEach(p_ => st.push(p_.classList.contains("sd-pk-ok") ? "ok" : p_.classList.contains("sd-pk-bad") ? "bad" : ""));
     it.querySelectorAll(".gap.ia-w").forEach(x => st.push(fxState(g, x)));
     const sl = it.querySelectorAll(".ia-slot"); if (sl.length) { const on = it.querySelector(".ia-slot.ia-c"), K = itemKey(g, it);
-      st.push(!on ? "" : !K ? "fill" : K.some(k => k.trim() === (on.dataset.lab || txt(on)).trim()) ? "ok" : "bad") }
+      const lab = (on && (on.dataset.lab || txt(on)) || "").trim(), slotK = k => { k = k.trim(); const m = k.match(/^([①-⑳❶-❿])(?:\s|$)/); return m ? m[1] : k };     // 18.12: ключ «③ The lift is slow…» — это ③
+      st.push(!on ? "" : !K ? "fill" : K.some(k => k.trim() === lab || slotK(k) === lab) ? "ok" : "bad") }
     it.querySelectorAll(".ia-build").forEach(b => st.push(bkState(g, it, b)));
     it.querySelectorAll("input:not([type=checkbox]):not([type=radio]),textarea").forEach(x => st.push(x.value.trim() ? "fill" : ""));
     if (!st.length) return it._seen ? "seen" : "";
@@ -568,6 +605,11 @@
   var BKP = null;
   function bkLoad() { return BKP || (BKP = Promise.all([["sdcheck.js?v=2", "sdCheck"], ["parse.js?v=2", "sdParse"]].map(([src, nm]) => new Promise(res => { if (window[nm]) return res(window[nm]);
     const sc = document.createElement("script"); sc.src = PBASE + src; sc.onload = () => res(window[nm] || null); sc.onerror = () => res(null); document.head.appendChild(sc) })))) }
+  /* 18.12 (прогон be22 2.5): английские кирпичики «do | not», «they | are» и ключ «Don't …, They're …» — одно и то же; раньше верная сборка была «неверно» */
+  const EN_C = [[/\bwon[’']t\b/gi, "will not"], [/\bcan[’']t\b/gi, "can not"], [/\bcannot\b/gi, "can not"], [/\bshan[’']t\b/gi, "shall not"], [/\b(\w+)n[’']t\b/gi, "$1 not"],
+    [/\b(i)[’']m\b/gi, "$1 am"], [/\b(\w+)[’']re\b/gi, "$1 are"], [/\b(\w+)[’']ve\b/gi, "$1 have"], [/\b(\w+)[’']ll\b/gi, "$1 will"], [/\b(\w+)[’']d\b/gi, "$1 would"],
+    [/\b(he|she|it|that|there|what|where|who|how|here|this)[’']s\b/gi, "$1 is"]];
+  const enX = s_ => khTL() === "en" ? EN_C.reduce((a, [r, t]) => a.replace(r, t), String(s_ || "")) : String(s_ || "");
   function bkState(g, it, b) {                // "" | part | chk (Sprich-Kern думает) | fill (ключа нет) | ok | bad
     const left = b.parentNode && b.parentNode.querySelector(".ia-parts .ia-chip:not(.ia-used)"), t = bkText(b);
     if (!sNorm(t)) return ""; if (left) return "part";
@@ -575,7 +617,7 @@
     // 17.12: кирпичик-знак («?», «!», «.») — только последним (раньше «hast Zeit du ? jetzt» засчитывалось: знаки при сравнении не видны)
     const cs = [...b.querySelectorAll(".ia-chip")].map(c => txt(c).trim()).filter(Boolean);
     if (cs.slice(0, -1).some(c => /^[?!.…]+$/.test(c))) return "bad";
-    if (K.map(sNorm).includes(sNorm(t))) return "ok";
+    if (K.map(sNorm).includes(sNorm(t)) || K.map(k => sNorm(enX(k))).includes(sNorm(enX(t)))) return "ok";
     const C = b._bkC; if (C && C.t === t) return C.st;
     b._bkC = { t, st: "chk" };
     bkLoad().then(([CK, P]) => { let st = "bad";
@@ -1102,7 +1144,7 @@
   }
   function khEntry(g, it, gap) {                 // строка ключа пункта (ответ, тема пункта)
     const E = window.siteLX && window.siteLX.ex(g.num); if (!E || !Array.isArray(E.a) || E.m === "open") return null;
-    if (gap) { const all = [...g.el.querySelectorAll(".gap.ia-w")], gi = all.indexOf(gap); if (gi >= 0 && E.a.length === all.length) return E.a[gi] }
+    if (gap) { const e = gapKey(g, gap); if (e) return e }
     const n = it ? parseInt(((it.querySelector(".n") || {}).textContent || ""), 10) : 0, U = (g.ckK && g.ckK.U) || [];
     return n > 0 ? E.a[n - 1] || null : it && U.indexOf(it) >= 0 ? E.a[U.indexOf(it)] || null : null;
   }
@@ -3073,6 +3115,8 @@
     if (ON) setMode(true); else document.body.appendChild(pill);
     window.addEventListener("resize", () => { if (MENU) { menuClose() } });
     window.__gm.go = go; window.__gm.ck = k => ckGo(k); window.__gm.groups = G; window.__gm.mode = setMode; window.__gm.menu = menuOpen;
+    /* 18.12: для прогона урока перед занятием (tools/test/lesson_run.py) — те же функции проверки, что видит ученик */
+    window.__gm.t = { sameWord, gapCtx, ctxTrim, keyEntry, keyForm, keyAll, fxState, fxItem, bkState, itemKey, bkText, enX, gapKey };
   }
   { let did = false; const s = () => { if (!did) { did = true; start(); vInit() } };
     if ((window.__ia && window.__ia.ready) || (!window.__iaLayer && document.readyState === "complete")) s();

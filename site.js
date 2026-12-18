@@ -229,7 +229,7 @@
     const R_ = document.documentElement, dock = bar.querySelector(".sb-dock"); window.sdOrbGeo = g || null;
     tipsLay(g && dock && window.SDR && !EMBED ? g : null);      // 15.12: средний ободок — таблицы-подсказки (tips.js)
     if (!g || !dock || !window.SDR || EMBED) { R_.classList.remove("sd-orb"); return sideOff() }      // 13.12: и в Видеоуроке — меню иконками на внешнем ободке (ниже окон видео)
-    const tabs = [...dock.querySelectorAll(".sb-tabs>.sb-tab")], tools = [...dock.querySelectorAll(":scope>.sb-lang,:scope>.sb-mn,:scope>.sb-pad,:scope>.sb-acc")], brand = dock.querySelector(".sb-brand");
+    const tabs = [...dock.querySelectorAll(".sb-tabs>.sb-tab")], tools = [...dock.querySelectorAll(":scope>.sb-lang,:scope>.sb-mn,:scope>.sb-wd,:scope>.sb-pad,:scope>.sb-acc")], brand = dock.querySelector(".sb-brand");
     const o = window.SDR.orb(g.R, g.band), H = innerHeight, D = 57.2958;
     const tmin = Math.max(Math.acos(Math.min(1, (g.cy - 34) / o.rm)) * D + 3, g.top > 0 ? Math.acos(Math.max(-1, Math.min(1, (g.cy - g.top - 28) / o.rm))) * D + 3 : 0), tmax = 180 - (Math.acos(Math.min(1, (H - g.cy - 34) / o.rm)) * D + 3);
     R_.classList.add("sd-side", "sd-orb"); R_.style.removeProperty("--sd-sl");
@@ -254,7 +254,7 @@
     if (window.sdOrbGeo) return orbLay(window.sdOrbGeo);
     if (R_.classList.contains("gm-ring")) return;                                     // в круге урока — play.js
     const W = innerWidth, H = innerHeight, tabs = [...dock.querySelectorAll(".sb-tabs>.sb-tab")], brand = dock.querySelector(".sb-brand"),
-      tools = [...dock.querySelectorAll(":scope>.sb-lang,:scope>.sb-mn,:scope>.sb-pad,:scope>.sb-acc")];
+      tools = [...dock.querySelectorAll(":scope>.sb-lang,:scope>.sb-mn,:scope>.sb-wd,:scope>.sb-pad,:scope>.sb-acc")];
     if (EMBED || IN_MEET || W < 1180 || H < 560 || tabs.length < 2) return sideOff();
     R_.classList.add("sd-side"); tabs.concat(tools).forEach(e => { if (!e.hasAttribute("data-gs")) e.setAttribute("data-gs", "m") });
     const nL = Math.ceil(tabs.length / 2), cols = { l: tabs.slice(0, nL), r: tabs.slice(nL) }, wMax = Math.max(...tabs.map(e => e.offsetWidth)), edge = 22;
@@ -302,6 +302,7 @@
     if (/\/stats\.html$/.test(p)) return { sec: "stats", key: null };
     if (/\/meet\.html$/.test(p)) return { sec: "meet", key: null };              // Sprich Meet (04.12): site.js там не подключён, но пусть будет
     if (/\/basket\.html$/.test(p)) return { sec: "basket", key: "basket" };
+    if (/\/sprint\.html$/.test(p)) return { sec: "train", key: "sprint" };           // 18.12: ⚡ Слова-спринт
     if (/\/archive\.html$/.test(p)) return { sec: "arch", key: "arch" };          // Архив упражнений (11.12, вместо «Школы»)
     if (/\/notes\.html$/.test(p)) return { sec: "notes", key: "notes" };          // на странице свои герои
     if (/\/retell\.html$/.test(p)) return { sec: "retell", key: "retell" };       // 14.12: «Перекази» — свои тексты, слова из них → Корзинка
@@ -361,7 +362,7 @@
       lpart: ["Работай на странице урока — все разделы сайта на панели с разделами, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=54"].forEach((h, i) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; hold("css" + i);
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=55"].forEach((h, i) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; hold("css" + i);
     l.onload = () => { fitBar(); crBar(); rel("css" + i) }; l.onerror = () => rel("css" + i); document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -369,10 +370,24 @@
   const accBtn = () => { const a = (() => { try { return JSON.parse(localStorage.getItem("sd_acc") || "null") } catch (e) { return null } })(), t = lang() === "ru" ? "Войти" : "Увійти";
     return a && a.nick ? `<button class="sb-acc on" type="button" title="${escH(a.nick)}" aria-label="${escH(a.nick)}"><span>${escH(a.nick.slice(0, 1).toUpperCase())}</span><b>${escH(a.nick)}</b></button>`
       : `<button class="sb-acc" type="button" title="${t}" aria-label="${t}">${svg("user")}<b>${t}</b></button>` };
+  /* ⚡ 18.12 (просьба преподавателя): «Слова-спринт» (sprint.html) — кнопка на панели и на ободке круга у каждого урока; светится, пока есть что повторить
+     или не набрана дневная норма новых слов; число — сколько слов ждут сейчас. На странице урока ведёт к словам этого урока (?l=<адрес>). */
+  function wdCount() {
+    let n = 0, any = false; const now = Date.now(), d = new Date(), dk = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    ["de", "en"].forEach(l => { let S = null; try { S = JSON.parse(localStorage.getItem("sd_wd_" + l) || "null") } catch (e) { } if (!S || !S.w) return; any = true;
+      for (const k in S.w) { const r = S.w[k]; if (r && r.b > 0 && r.due <= now) n++ }
+      if (l === (localStorage.getItem("sd_wd_tl") || "de")) { const g = S.goal || {}, per = Math.max(5, Math.ceil((g.n || 100) / Math.max(1, g.d || 2))); n += Math.max(0, per - ((S.day || {})[dk] || 0)) } });
+    return { n, any };
+  }
+  const wdBtn = () => { const c = wdCount(), w = where(), m = location.pathname.match(/\/lessons\/([^/]+)\//), ru_ = lang() === "ru", t = ru_ ? "Слова-спринт: учить слова" : "Слова-спринт: вчити слова";
+    const href = BASE + "sprint.html" + (m && /^(lesson|lpart)$/.test(w.key) ? "?l=" + encodeURIComponent(m[1]) : "");
+    return `<a class="sb-wd${c.n > 0 || !c.any ? " glow" : ""}" href="${href}" title="${t}" aria-label="${t}"><span aria-hidden="true">⚡</span>${c.n > 0 ? `<i>${c.n > 99 ? "99+" : c.n}</i>` : ""}</a>` };
+  addEventListener("sd-wd", () => { const b = bar.querySelector(".sb-wd"); if (b) b.outerHTML = wdBtn() });
+  addEventListener("storage", e => { if (e.key && e.key.startsWith("sd_wd_")) { const b = bar.querySelector(".sb-wd"); if (b) b.outerHTML = wdBtn() } });
   function drawBar() {
     const w = where(), t = T[lang()];
     bar.innerHTML = `<div class="sb-dock"><a class="sb-brand" href="${BASE}" aria-label="Sprich Deutsch">${LOGO}<b>Sprich<br>Deutsch</b></a><div class="sb-tabs">${SEC.map(([k, href]) =>
-      `<a class="sb-tab${w.sec === k ? " on" : ""}" data-k="${k}" style="--c:${COL[k]}" href="${BASE}${href}"${k === "meet" ? ' target="_top"' : ""} title="${t[k]}"${w.sec === k ? ' aria-current="page"' : ""}>${svg(k)}<span>${t[k]}</span></a>`).join("")}</div>${w.key === "lpart" && !EMBED ? `<button class="sb-mn" type="button" title="${t.mn}" aria-label="${t.mn}">${svg("mn")}</button>` : ""}${padBtn()}${accBtn()}${/^(test|lesson|lpart)$/.test(w.key) ? "" :
+      `<a class="sb-tab${w.sec === k ? " on" : ""}" data-k="${k}" style="--c:${COL[k]}" href="${BASE}${href}"${k === "meet" ? ' target="_top"' : ""} title="${t[k]}"${w.sec === k ? ' aria-current="page"' : ""}>${svg(k)}<span>${t[k]}</span></a>`).join("")}</div>${w.key === "lpart" && !EMBED ? `<button class="sb-mn" type="button" title="${t.mn}" aria-label="${t.mn}">${svg("mn")}</button>` : ""}${EMBED ? "" : wdBtn()}${padBtn()}${accBtn()}${/^(test|lesson|lpart)$/.test(w.key) ? "" :
       `<button class="sb-lang" type="button" title="${t.langT}" aria-label="${t.langT}">${svg("globe")}<i>${t.langC}</i><b>${t.langS}</b></button>`}</div>`;
     const ab = bar.querySelector(".sb-acc"); if (ab) ab.onclick = () => accOpen();
     const mb = bar.querySelector(".sb-mn"); if (mb) mb.onclick = () => { if (window.siteMN) window.siteMN.menu(mb) };      // 📌 помітки на полях уроку (mn.js, §46)
@@ -840,7 +855,21 @@
   const SKIPT = "script,style,noscript,textarea,input,select,option,svg,canvas,.sitebar,.sguide,.sbk,.sbk-fly,.snp,.smk-layer,.srm,.stt,.sask,.sacc,#sd-print,.smn-layer,.smn-plus,.smn-toast,.smn-knocks";
   let mkT = null, mkSig = "";
   const mkDirty = () => { clearTimeout(mkT); mkT = setTimeout(mkDraw, 120) };
+  /* 18.12 (скриншоты преподавателя: янтарное и голубое пятно мелка в круге без слова под ним): мелок только на тексте, который видно —
+     не на спрятанных карточках круга (прозрачность, visibility, другой слайд) и не там, где слово закрыто другим слоем; пока на странице есть пометки,
+     слой перерисовывается и после анимаций круга (раньше — только при изменении страницы, и пятно оставалось там, где слово было в середине анимации). */
+  function mkSeen(el, vis) {
+    if (!el) return false; if (vis.has(el)) return vis.get(el); let ok = true;
+    for (let x = el, i = 0; x && x !== document.body && i < 14; x = x.parentElement, i++) { const cs = getComputedStyle(x);
+      if (cs.visibility === "hidden" || cs.display === "none" || +cs.opacity < .25 || x.hidden) { ok = false; break } }
+    vis.set(el, ok); return ok;
+  }
+  function mkTop(el, r) {           // слово на экране — сверху ли оно (не закрыто ли другим слоем)
+    const x = r.left + r.width / 2, y = r.top + r.height / 2; if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) return true;
+    const h = document.elementFromPoint(x, y); return !!h && (h === el || el.contains(h) || h.contains(el));
+  }
   function mkDraw() {
+    const vis = new Map(), out = [], seenN = {};
     const marks = pmGet(), set = new Map(); marks.forEach(m => { if (!set.has(m.k)) set.set(m.k, m) });
     const old = mkLayer.children.length; let html = "", n = 0;
     if (set.size && document.body) {
@@ -851,14 +880,22 @@
         re.lastIndex = 0; let m;
         while ((m = re.exec(t.data)) && n < 400) {
           const a = m.index + m[1].length, rg = document.createRange(); rg.setStart(t, a); rg.setEnd(t, a + m[2].length);
-          for (const r of rg.getClientRects()) { if (r.width < 2 || r.height < 2) continue;
+          if (!mkSeen(t.parentElement, vis)) continue;
+          for (const r of rg.getClientRects()) { if (r.width < 2 || r.height < 2 || !mkTop(t.parentElement, r)) continue;
             const rot = ((a * 7 + n * 13) % 5 - 2) * .6;
             const mk = set.get(m[2].toLowerCase()), col = MKC[(mk ? mk.c : 0) % MKC.length];
-            html += `<i style="background:${col};left:${(r.left + sx - 3).toFixed(1)}px;top:${(r.top + sy + r.height * .08).toFixed(1)}px;width:${(r.width + 6).toFixed(1)}px;height:${(r.height * .9).toFixed(1)}px;transform:rotate(${rot}deg)"></i>`; n++ }
+            const id = m[2].toLowerCase() + "#" + (seenN[m[2].toLowerCase()] = (seenN[m[2].toLowerCase()] || 0) + 1);
+            out.push({ id, st: `background:${col};left:${(r.left + sx - 3).toFixed(0)}px;top:${(r.top + sy + r.height * .08).toFixed(0)}px;width:${(r.width + 6).toFixed(0)}px;height:${(r.height * .9).toFixed(0)}px;transform:rotate(${rot}deg)` });
+            html += id + out[out.length - 1].st; n++ }
         }
       }
     }
-    if (html !== mkSig) { mkLayer.innerHTML = html; mkSig = html }
+    if (html === mkSig) return; mkSig = html;
+    /* 18.12: пятна не пересоздаются — двигаются на место слова; «рисуется» (анимация smkIn) только новое */
+    const have = new Map([...mkLayer.children].map(e => [e.dataset.id, e]));
+    out.forEach(o => { let e = have.get(o.id); if (e) { have.delete(o.id); if (e.getAttribute("style") !== o.st) e.setAttribute("style", o.st) }
+      else { e = document.createElement("i"); e.dataset.id = o.id; e.setAttribute("style", o.st); mkLayer.appendChild(e) } });
+    have.forEach(e => e.remove());
   }
   function mkAdd(it, r) {
     const k = it.w.toLowerCase(), L = mkGet(), o = L.find(m => m.k === k && m.tl === it.tl);
@@ -1202,6 +1239,8 @@
     let mo = null; try { mo = new MutationObserver(ms => { if (ms.some(m => !(m.target.closest && m.target.closest(".smk-layer,.srm,.stt,.sbk,.sask,.sx-snow")))) { mkDirty(); rmDraw() } });
       mo.observe(document.body, { childList: true, subtree: true, characterData: true }) } catch (e) { }
     addEventListener("resize", () => { mkDirty(); rmDraw() });
+    addEventListener("scroll", () => { if (pmGet().length) mkDirty() }, { passive: true });
+    setInterval(() => { if (!document.hidden && pmGet().length) mkDirty() }, 900);     // 18.12: круг двигается анимациями — пятна догоняют слово
     document.addEventListener("scroll", e => { if (e.target !== document) mkDirty() }, true);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { mkDirty(); rmDraw() });
     addEventListener("load", () => { mkDirty(); rmDraw() });
@@ -3181,7 +3220,10 @@
   }
   const bkTok = s => String(s || "").toLowerCase().replace(/[„“”"«»]/g, "").replace(/([,.!?;:])/g, " $1 ").split(/\s+/).filter(Boolean);
   function bkSentence(parts) { let s = parts.join(" ").replace(/\s+([,.!?;:])/g, "$1").trim(); return s ? s[0].toUpperCase() + s.slice(1) : "" }
-  function lxBkCmp(v, alts) {
+  const EN_C2 = [[/\bwon[’']t\b/gi, "will not"], [/\bcan[’']t\b/gi, "can not"], [/\bcannot\b/gi, "can not"], [/\b(\w+)n[’']t\b/gi, "$1 not"], [/\b(i)[’']m\b/gi, "$1 am"],
+    [/\b(\w+)[’']re\b/gi, "$1 are"], [/\b(\w+)[’']ve\b/gi, "$1 have"], [/\b(\w+)[’']ll\b/gi, "$1 will"], [/\b(he|she|it|that|there|what|where|who|how|here|this)[’']s\b/gi, "$1 is"]];
+  function lxBkCmp(v, alts) {             // 18.12: в английском «do not» = «don't», «they are» = «they're» (кирпичики и ключ пишут по-разному)
+    if (LX && LX.C && LX.C.tl === "en") { const x = s_ => EN_C2.reduce((a, [r, t_]) => a.replace(r, t_), String(s_ || "")); v = x(v); alts = alts.map(x) }
     const n = x => lxN(x).replace(/[,;:]/g, " ").replace(/\s+/g, " ").trim(), lo = x => x ? x[0].toLowerCase() + x.slice(1) : x, a = lo(n(v)); if (!a) return "empty";
     return alts.filter(Boolean).some(b => lo(n(b)) === a) ? "ok" : "bad";
   }
@@ -3833,7 +3875,7 @@
   function gmLoad() { if (window.__gmLoaded) return; window.__gmLoaded = 1;
     /* 14.12: страницу показываем, когда play.js разложил урок по карточкам и (на большом экране) собрал круг — событие gm:ring; не дольше 0,9 с после play.js */
     hold("gm"); let ringed = false; document.addEventListener("gm:ring", () => { ringed = true; rel("gm") }, { once: true });
-    ["ring.js?v=5", "play.js?v=64"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
+    ["ring.js?v=5", "play.js?v=65"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
       if (i) s.onload = s.onerror = () => { const t0 = Date.now(), R_ = document.documentElement;
         const chk = () => { if (ringed) return; const g = window.__gm;
           if (g && !g.started && Date.now() - t0 < 1500) return requestAnimationFrame(chk);      // play.js ждёт слой упражнений (ia:ready) или load

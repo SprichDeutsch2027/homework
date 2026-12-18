@@ -55,6 +55,7 @@ a.t:focus-visible{outline:3px solid var(--c-hw);outline-offset:-3px}
 .lsn>a.lt:hover b{color:var(--c-hw)}.lchips{display:flex;gap:6px;flex-wrap:wrap}
 .lchips a{padding:6px 11px;border-radius:999px;background:#F1EEFE;color:#5B41D9;text-decoration:none;font-size:13.5px;font-weight:600}.lchips a:hover{background:#E4DEFD}
 .lchips a.hwc{background:var(--c-hw);color:#fff}
+.lchips a.wdc{background:#FFF4DF;color:#B86A00;border-color:#F3D39A}   /* 18.12: ⚡ слова урока → Слова-спринт */
 .lgtabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}.lgtabs button{height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 14.5px 'Onest',sans-serif;color:var(--ink);cursor:pointer}
 .lgtabs button small{color:var(--mute);font-weight:600;margin-left:2px}.lgtabs button.on{background:var(--c-hw);border-color:var(--c-hw);color:#fff}.lgtabs button.on small{color:#fff;opacity:.8}
 .lgrp h3{font:760 21px/1.3 'Shantell Kid','Onest',sans-serif;font-variation-settings:'BNCE' 50;margin:20px 0 10px}.lgrp h3 small{font:600 13px 'Onest',sans-serif;color:var(--mute);margin-left:4px}
@@ -72,6 +73,7 @@ a.t:focus-visible{outline:3px solid var(--c-hw);outline-offset:-3px}
 .mygo.ok{background:#E3F6EE;color:#0B7A5C}
 .mypath{grid-column:1/-1;display:flex;list-style:none;margin:2px 0 0;padding:0;gap:0}
 .mypath li{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.mypath li.wd .mydot{background:#FFF4DF;color:#B86A00;border-color:#F3D39A}.mypath li.wd::before{background:repeating-linear-gradient(90deg,#F3D39A 0 5px,transparent 5px 9px)!important}
 .mypath li+li::before{content:"";position:absolute;top:15px;right:calc(50% + 17px);left:calc(-50% + 17px);height:3px;border-radius:2px;background:#E6E1F7}
 .mypath li.ok+li::before,.mypath li.ok::before{background:#9ED9C0}
 .mypath a{display:contents;color:inherit;text-decoration:none}
@@ -235,8 +237,8 @@ a.t:focus-visible{outline:3px solid var(--c-hw);outline-offset:-3px}
    по группам Немецкий · Английский · Гёте (DTZ, sec:"goethe"), внутри — по уровню ученика (Starter, A1…C2) и теме урока, не по номеру. Открыты всем.
    ✓ — урок пройден (вошедший ученик отправил домашку; site.js → localStorage sd_lessons). */
 (()=>{const ru=(()=>{try{return localStorage.getItem("wr_ui_l")==="ru"}catch(e){return false}})(),
-T=ru?{my:"📌 Мои уроки",mysub:"продолжай с того же места",asg:"назначено преподавателем",rest:"Все уроки",todayL:"🆕 Выложены сегодня",login:"Войди, чтобы увидеть свои уроки",loginB:"Войти",noMine:"Здесь появятся уроки, которые вы прошли с преподавателем.",cont:"Продолжить",hwgo:"Сделать домашку",doneL:"✓ Урок пройден",min:"мин",hwd:"сдано",hws:"начато",hwn:"не начато",today:"сегодня",yest:"вчера",ago:n=>n+" дн. назад",ex:(a,b)=>a+"/"+b+" упр.",p1:"Часть 1",p2:"Часть 2",p3:"Часть 3",hw:"Домашка",all:"Все",de:"Немецкий",en:"Английский",go:"Экзамены",done:"сдано",solo:"Домашнее задание",nolv:"Уровень не указан"}
-    :{my:"📌 Мої уроки",mysub:"продовжуй з того самого місця",asg:"призначено викладачем",rest:"Усі уроки",todayL:"🆕 Викладено сьогодні",login:"Увійди, щоб побачити свої уроки",loginB:"Увійти",noMine:"Тут з’являться уроки, які ви пройшли з викладачем.",cont:"Продовжити",hwgo:"Зробити домашку",doneL:"✓ Урок пройдено",min:"хв",hwd:"здано",hws:"почато",hwn:"не почато",today:"сьогодні",yest:"вчора",ago:n=>n+" дн. тому",ex:(a,b)=>a+"/"+b+" впр.",p1:"Частина 1",p2:"Частина 2",p3:"Частина 3",hw:"Домашка",all:"Усі",de:"Німецька",en:"Англійська",go:"Іспити",done:"здано",solo:"Домашнє завдання",nolv:"Рівень не вказано"},
+T=ru?{wd:"⚡ Слова",wds:"выучить слова урока",my:"📌 Мои уроки",mysub:"продолжай с того же места",asg:"назначено преподавателем",rest:"Все уроки",todayL:"🆕 Выложены сегодня",login:"Войди, чтобы увидеть свои уроки",loginB:"Войти",noMine:"Здесь появятся уроки, которые вы прошли с преподавателем.",cont:"Продолжить",hwgo:"Сделать домашку",doneL:"✓ Урок пройден",min:"мин",hwd:"сдано",hws:"начато",hwn:"не начато",today:"сегодня",yest:"вчера",ago:n=>n+" дн. назад",ex:(a,b)=>a+"/"+b+" упр.",p1:"Часть 1",p2:"Часть 2",p3:"Часть 3",hw:"Домашка",all:"Все",de:"Немецкий",en:"Английский",go:"Экзамены",done:"сдано",solo:"Домашнее задание",nolv:"Уровень не указан"}
+    :{wd:"⚡ Слова",wds:"вивчити слова уроку",my:"📌 Мої уроки",mysub:"продовжуй з того самого місця",asg:"призначено викладачем",rest:"Усі уроки",todayL:"🆕 Викладено сьогодні",login:"Увійди, щоб побачити свої уроки",loginB:"Увійти",noMine:"Тут з’являться уроки, які ви пройшли з викладачем.",cont:"Продовжити",hwgo:"Зробити домашку",doneL:"✓ Урок пройдено",min:"хв",hwd:"здано",hws:"почато",hwn:"не почато",today:"сьогодні",yest:"вчора",ago:n=>n+" дн. тому",ex:(a,b)=>a+"/"+b+" впр.",p1:"Частина 1",p2:"Частина 2",p3:"Частина 3",hw:"Домашка",all:"Усі",de:"Німецька",en:"Англійська",go:"Іспити",done:"здано",solo:"Домашнє завдання",nolv:"Рівень не вказано"},
 e=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]),
 G=[["de","🇩🇪",T.de],["en","🇬🇧",T.en],["goethe","🎓",T.go]],base=u=>decodeURIComponent(String(u||"").split("#")[0].split("?")[0].split("/").pop());
 /* порядок: уровень ученика (Starter → A1 → … → C2, без уровня — в конце), потом тема урока по алфавиту, потом дата */
@@ -271,6 +273,7 @@ function myCard(m){const u=m.l?"lessons/"+encodeURIComponent(m.l.slug)+"/":"",hw
     steps.push({k:"p",href:u+"part"+i+".html",name:T["p"+i],cls:full?"ok":ms>0||x&&x[0]?"go":"",dot:full?"✓":i,pc:Math.min(100,Math.round(min/15*100)),sub:(min?min+" "+T.min:"")+(x&&x[1]?(min?" · ":"")+T.ex(x[0],x[1]):"")||"—"})}}
   if(hwu)steps.push({k:"h",href:hwu,name:T.hw,cls:"hw "+(m.d?"ok":m.H&&m.H.s?"part":""),dot:m.d?"✓":"✎",sub:m.d?T.hwd+(m.d.score?" · "+m.d.score:""):m.H&&m.H.s?T.hws:T.hwn});
   const hs=steps.findIndex(s=>/part/.test(s.cls)),nx=hs>=0?hs:steps.findIndex(s=>!/ok/.test(s.cls));   // начатая домашка — дальше еёif(nx>=0)steps[nx].cls+=" next";
+  if(m.l)steps.push({k:"w",href:"sprint.html?l="+encodeURIComponent(m.l.slug),name:T.wd,cls:"wd",dot:"⚡",sub:T.wds});   // 18.12: ⚡ слова урока — в «Слова-спринт»
   const all=nx<0,go=all?`<span class="mygo ok">${T.doneL}</span>`:`<a class="mygo" href="${e(steps[nx].href)}">${steps[nx].k==="h"?(/part/.test(steps[nx].cls)?T.cont+": "+T.hw:T.hwgo):T.cont+": "+steps[nx].name} →</a>`;
   const title=m.l?m.l.title:m.x.title,sub=[m.l?m.l.stufe:T.solo,m.asg?"📌 "+T.asg:when(m.at)].filter(Boolean).join(" · ");
   return `<div class="myl${all?" full":""}"><a class="lt" href="${e(u||hwu)}"><b>${e(title)}</b><small>${e(sub)}</small></a>${go}
@@ -278,7 +281,7 @@ function myCard(m){const u=m.l?"lessons/"+encodeURIComponent(m.l.slug)+"/":"",hw
 function draw(){const D=done(),MY=mine(D),hws=new Set(ls.map(l=>base(l.hw)).filter(Boolean)),items=[...ls.filter(l=>!MY.used.has(l.slug)).map(l=>({l,k:key(l.slug,l.sec,l.title,l.level||l.stufe)})),...solo.filter(x=>!hws.has(base(x.href))&&!MY.used.has(base(x.href))).map(x=>({x,k:x.k}))];
   const tick=f=>{const d=f&&D[f];return d?`<span class="ldone" title="${e(d.score||"")}">✓ ${T.done}${d.score?` · ${e(d.score)}`:""}</span>`:""};
   const card=it=>{if(it.l){const l=it.l,u="lessons/"+encodeURIComponent(l.slug)+"/";
-      return `<div class="lsn${D[base(l.hw)]?" ok":""}"><a class="lt" href="${u}"><b>${e(l.title)}</b><small>${e([l.stufe,l.date_h].filter(Boolean).join(" · "))}</small></a>${tick(base(l.hw))}<span class="lchips">${l.part1?`<a href="${u}part1.html">${T.p1}</a>`:""}${l.part2?`<a href="${u}part2.html">${T.p2}</a>`:""}${l.part3?`<a href="${u}part3.html">${T.p3}</a>`:""}${l.hw?`<a class="hwc" href="${e(l.hw)}">${T.hw}</a>`:""}</span></div>`}
+      return `<div class="lsn${D[base(l.hw)]?" ok":""}"><a class="lt" href="${u}"><b>${e(l.title)}</b><small>${e([l.stufe,l.date_h].filter(Boolean).join(" · "))}</small></a>${tick(base(l.hw))}<span class="lchips">${l.part1?`<a href="${u}part1.html">${T.p1}</a>`:""}${l.part2?`<a href="${u}part2.html">${T.p2}</a>`:""}${l.part3?`<a href="${u}part3.html">${T.p3}</a>`:""}${l.hw?`<a class="hwc" href="${e(l.hw)}">${T.hw}</a>`:""}<a class="wdc" href="sprint.html?l=${encodeURIComponent(l.slug)}" title="${T.wds}">⚡</a></span></div>`}
     const x=it.x;return `<div class="lsn solo${D[base(x.href)]?" ok":""}"><a class="lt" href="${e(x.href)}"><b>${e(x.title)}</b><small>${e([T.solo,x.date].filter(Boolean).join(" · "))}</small></a>${tick(base(x.href))}<span class="lchips"><a class="hwc" href="${e(x.href)}">${T.hw}</a></span></div>`};
   const by={};items.forEach(it=>(by[it.k.g]=by[it.k.g]||[]).push(it));Object.values(by).forEach(a=>a.sort(cmp));
   const gs=G.filter(([g])=>by[g]&&by[g].length);if(cur&&!by[cur])cur="";

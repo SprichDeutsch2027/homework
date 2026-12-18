@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><!--sd-boot--><style>html.sd-wait body{opacity:0!important}html.sd-wait.sd-wbg{background:#E4EEF6!important}@media print{html.sd-wait body{opacity:1!important}}</style><script>(function(R){R.classList.add("sd-wait");if(!/[?&]embed=1\b/.test(location.search))R.classList.add("sd-wbg");var t=setTimeout(function(){R.classList.remove("sd-wait","sd-wbg")},2500);window.sdShow=function(){clearTimeout(t);R.classList.remove("sd-wait","sd-wbg")}})(document.documentElement)</script><!--/sd-boot--><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#F4F5F9"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="img/app/favicon-32.png?v=2"><link rel="apple-touch-icon" href="img/app/apple-touch-icon.png?v=2"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Sprich"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Слова-спринт · Sprich Deutsch</title>
+<link rel="stylesheet" href="fonts/fonts.css?v=2">
+<style>
+/* ⚡ Слова-спринт (18.12.2026, просьба преподавателя: «учить слова очень быстро — 100 слов за пару дней»).
+   Слова: доска и заметки урока, Корзинка, мелок, слова пройденных уроков, весь словарь уровня (немецкий — план курса «10 ступеней», английский — словарь уровней);
+   данные уровня — words/data/sprint (tools/sprint_build.py). Метод: отсев знакомых → пятёрки новых слов → каждое слово 3 раза достать из памяти
+   разными способами (узнать, выбрать, написать) с паузами из других слов → повторения через 10 мин, 1 ч, 5 ч, 1, 3, 7, 21, 60 дней.
+   Прогресс — localStorage sd_wd_<de|en>; вошедшему ученику — ещё и в облаке (ключ lx_wd_<язык>, как прогресс уроков). */
+:root{--ink:#1C2238;--mute:#636A82;--paper:#F4F5F9;--line:#E2E5EE;--c:#E08A00;--c2:#FFF4DF;--ok:#0E9F78;--bad:#E5484D;--blue:#34507A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.5 'Onest',system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:860px;margin:0 auto;padding:18px 18px 120px}
+h1{font:700 clamp(28px,5vw,42px)/1.05 'Unbounded','Onest',sans-serif;letter-spacing:-.03em;margin:22px 0 6px}
+.sub{color:var(--mute);margin:0 0 18px;max-width:64ch}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;margin:0 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:15px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 15.5px 'Onest',sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--ink)}.btn:disabled{opacity:.5;cursor:default}
+.btn.main{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 12px 24px -14px var(--c);font-size:17px;min-height:54px;padding:0 24px}
+.btn.big{flex:1 1 200px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:#fff;gap:2px}
+.seg button{border:0;background:none;height:34px;padding:0 13px;border-radius:999px;font:600 14px 'Onest',sans-serif;color:var(--mute);cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff}
+.lab{color:var(--mute);font-size:14px;font-weight:600;margin-right:4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.st{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.st b{display:block;font:700 30px/1.1 'Unbounded','Onest',sans-serif;letter-spacing:-.02em}
+.st span{color:var(--mute);font-size:14px;font-weight:600}
+.st.hot{background:var(--c2);border-color:#F3D39A}.st.hot b{color:#B86A00}
+.meter{height:10px;border-radius:99px;background:#EEF0F5;overflow:hidden;margin:10px 0 4px}.meter i{display:block;height:100%;background:linear-gradient(90deg,#F2B84B,var(--c));border-radius:99px}
+.src{display:grid;gap:8px}
+.src label{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;cursor:pointer;background:#fff}
+.src label small{margin-left:auto;color:var(--mute);font-weight:600}
+.src input{width:18px;height:18px;accent-color:var(--c)}
+.plan{font-size:15px;color:var(--mute)}.plan b{color:var(--ink)}
+.tip{font-size:14px;color:var(--mute);margin:8px 0 0}
+/* тренировка */
+#run{position:fixed;inset:0;z-index:950;background:var(--paper);display:flex;flex-direction:column;align-items:center;overflow:auto}
+#run[hidden]{display:none}
+.rtop{width:100%;max-width:760px;display:flex;align-items:center;gap:12px;padding:14px 18px 0}
+.rtop .x{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer}
+.rprog{flex:1;height:10px;border-radius:99px;background:#E6E9F0;overflow:hidden}.rprog i{display:block;height:100%;background:var(--c);transition:width .3s}
+.rcnt{font-weight:700;color:var(--mute);font-size:14px;min-width:64px;text-align:right}
+.stage{width:100%;max-width:760px;padding:26px 18px 40px;flex:1;display:flex;flex-direction:column;justify-content:center}
+.q{background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px 22px;text-align:center;box-shadow:0 20px 40px -30px rgba(28,34,56,.35)}
+.kind{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c);margin:0 0 10px}
+.w{font:700 clamp(30px,6vw,46px)/1.15 'Unbounded','Onest',sans-serif;letter-spacing:-.02em;margin:4px 0 6px;word-break:break-word}
+.tr{font-size:22px;font-weight:600;margin:4px 0}
+.ex{color:var(--mute);margin:12px 0 0;font-size:16px}.ex i{display:block;font-style:normal;font-size:14.5px;opacity:.85}
+.say{border:0;background:#F1F3F8;border-radius:50%;width:46px;height:46px;font-size:21px;cursor:pointer;margin:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 0}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{min-height:58px;padding:10px 14px;border-radius:16px;border:1.5px solid var(--line);background:#fff;font:600 17px 'Onest',sans-serif;color:var(--ink);cursor:pointer;text-align:left;display:flex;gap:10px;align-items:center}
+.opt kbd{font:600 12px 'Onest',sans-serif;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.opt:hover{border-color:var(--ink)}.opt.good{border-color:var(--ok);background:#E8F8F1}.opt.wrong{border-color:var(--bad);background:#FDECEC}
+.inp{width:100%;font:600 24px 'Onest',sans-serif;padding:12px 16px;border-radius:16px;border:1.5px solid var(--line);text-align:center;margin:16px 0 8px;outline:none}
+.inp:focus{border-color:var(--blue)}.inp.good{border-color:var(--ok);background:#E8F8F1}.inp.wrong{border-color:var(--bad);background:#FDECEC}
+.uml{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.uml button{width:40px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;font:600 17px 'Onest',sans-serif;cursor:pointer}
+.fb{min-height:28px;margin:12px 0 0;font-weight:700}.fb.good{color:var(--ok)}.fb.wrong{color:var(--bad)}.fb small{display:block;font-weight:600;color:var(--mute)}
+.timer{height:5px;border-radius:9px;background:#EEF0F5;overflow:hidden;margin:16px 0 0}.timer i{display:block;height:100%;background:#F2B84B;width:100%}
+.next{margin:18px auto 0}
+.end h2{font:700 30px/1.1 'Unbounded','Onest',sans-serif;margin:0 0 10px}
+.bolt{font-size:54px;line-height:1}
+.hl{background:#FFE6A8;border-radius:5px;padding:0 3px}
+.flash .w{font-size:clamp(34px,7vw,52px)}
+.mini{font-size:13.5px;color:var(--mute)}
+</style>
+</head>
+<body><main data-nobk>
+<h1 id="h1">⚡ Слова-спринт</h1><p class="sub" id="sub"></p>
+<div class="card row" id="cfg"></div>
+<div class="stats" id="stats"></div>
+<div class="card" id="plan"></div>
+<div class="row" id="acts" style="margin:0 0 16px"></div>
+<div class="card" id="srcs"></div>
+<p class="tip" id="tip"></p>
+</main>
+<section id="run" hidden aria-live="polite" data-nobk><div class="rtop"><button class="x" id="rx" type="button" aria-label="×">✕</button><div class="rprog"><i id="rp"></i></div><div class="rcnt" id="rc"></div></div><div class="stage" id="stage"></div></section>
+<script src="site.js?v=107" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  "use strict";
+  const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v) } catch (e) { return null } };
+  const jp = (s, d) => { try { const v = JSON.parse(s); return v == null ? d : v } catch (e) { return d } };
+  const L1 = () => (window.siteLang ? window.siteLang() : LS("wr_ui_l")) === "ru" ? "ru" : "uk";
+  const ru = () => L1() === "ru";
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const $ = id => document.getElementById(id);
+  const Q = new URLSearchParams(location.search);
+  const T = () => ru() ? {
+    sub: "Быстро учим слова: сначала отсеиваем знакомые, потом новые — пятёрками, и каждое слово три раза достаём из памяти. Повторения приходят сами, когда слово начинает забываться.",
+    lang: "Язык", lvl: "Уровень", due: "повторить сейчас", today: "новых сегодня", known: "выучено", lvlw: "слов уровня", plan: "Цель",
+    planT: (n, d) => `${n} слов за ${d} ${d === 1 ? "день" : d < 5 ? "дня" : "дней"}`, per: (n) => `в день — <b>${n}</b> новых слов: 3 забега по 10–12 минут (утром, днём, вечером). Повторения — в начале каждого забега.`,
+    go: "▶ Забег · 10 минут", blitz: "⚡ Молния · 60 с", sieve: "🔍 Отсеять знакомые", rev: "↻ Только повторить",
+    srcT: "Откуда слова (по порядку)", sBoard: "📌 Доска и заметки уроков", sBasket: "🧺 Корзинка и слова, отмеченные мелком", sLess: "📚 Слова моих уроков", sLevel: lv => `🎯 Все слова уровня ${lv}`, sThis: "Слова этого урока",
+    tip: "Совет: лучше три коротких забега в день, чем один длинный. Ошибиться — нормально: ошибка ставит слово в очередь ещё раз.",
+    k1: "Что значит?", k2: "Как сказать?", k3: "Послушай", k4: "Напиши", k5: "Вставь слово", kNew: "Новое слово", kSieve: "Знаешь это слово?",
+    next: "Дальше →", know: "Уже знаю", yes: "Знаю", no: "Не знаю", check: "Проверить", show: "Не помню", right: "Верно!", fast: "Верно — и быстро ⚡", almost: "Почти!", wrong: "Правильно:",
+    art: a => `не забудь артикль: ${a}`, typo: "одна опечатка — засчитано", endT: "Забег окончен", endB: "Молния!", again: "Ещё забег", home: "Готово",
+    res: (n, r, a) => `Новых слов: <b>${n}</b> · повторено: <b>${r}</b> · верно с первого раза: <b>${a}%</b>`, nextRev: t => `Следующее повторение — ${t}.`,
+    blitzRes: (n, k) => `Верно: <b>${n}</b> из ${k}`, sieveRes: (k, u) => `Знакомых: <b>${k}</b> — их не учим, только проверим позже. В очередь на изучение: <b>${u}</b>.`,
+    none: "Сейчас повторять нечего — можно взять новые слова.", noWords: "Слов пока нет: выбери уровень или источник.", min: "мин", h: "ч", d: "дн.", now: "сейчас", inT: "через",
+    login: "Войди на сайт — прогресс сохранится и на других устройствах.", loading: "Загружаю слова…", of: "из" }
+  : {
+    sub: "Швидко вчимо слова: спершу відсіюємо знайомі, далі нові — п'ятірками, і кожне слово тричі дістаємо з пам'яті. Повторення приходять самі, коли слово починає забуватися.",
+    lang: "Мова", lvl: "Рівень", due: "повторити зараз", today: "нових сьогодні", known: "вивчено", lvlw: "слів рівня", plan: "Мета",
+    planT: (n, d) => `${n} слів за ${d} ${d === 1 ? "день" : d < 5 ? "дні" : "днів"}`, per: (n) => `на день — <b>${n}</b> нових слів: 3 забіги по 10–12 хвилин (вранці, вдень, увечері). Повторення — на початку кожного забігу.`,
+    go: "▶ Забіг · 10 хвилин", blitz: "⚡ Блискавка · 60 с", sieve: "🔍 Відсіяти знайомі", rev: "↻ Лише повторити",
+    srcT: "Звідки слова (за порядком)", sBoard: "📌 Дошка й нотатки уроків", sBasket: "🧺 Кошик і слова, позначені крейдою", sLess: "📚 Слова моїх уроків", sLevel: lv => `🎯 Усі слова рівня ${lv}`, sThis: "Слова цього уроку",
+    tip: "Порада: краще три короткі забіги на день, ніж один довгий. Помилитися — нормально: помилка ставить слово в чергу ще раз.",
+    k1: "Що означає?", k2: "Як сказати?", k3: "Послухай", k4: "Напиши", k5: "Встав слово", kNew: "Нове слово", kSieve: "Знаєш це слово?",
+    next: "Далі →", know: "Уже знаю", yes: "Знаю", no: "Не знаю", check: "Перевірити", show: "Не пам'ятаю", right: "Правильно!", fast: "Правильно — і швидко ⚡", almost: "Майже!", wrong: "Правильно:",
+    art: a => `не забудь артикль: ${a}`, typo: "одна описка — зараховано", endT: "Забіг закінчено", endB: "Блискавка!", again: "Ще забіг", home: "Готово",
+    res: (n, r, a) => `Нових слів: <b>${n}</b> · повторено: <b>${r}</b> · правильно з першого разу: <b>${a}%</b>`, nextRev: t => `Наступне повторення — ${t}.`,
+    blitzRes: (n, k) => `Правильно: <b>${n}</b> з ${k}`, sieveRes: (k, u) => `Знайомих: <b>${k}</b> — їх не вчимо, лише перевіримо згодом. У чергу на вивчення: <b>${u}</b>.`,
+    none: "Зараз повторювати нічого — можна взяти нові слова.", noWords: "Слів поки немає: обери рівень або джерело.", min: "хв", h: "год", d: "дн.", now: "зараз", inT: "через",
+    login: "Увійди на сайт — прогрес збережеться й на інших пристроях.", loading: "Завантажую слова…", of: "з" };
+
+  /* ---------- состояние ---------- */
+  const LVS = ["A1", "A2", "B1", "B2"], BOX = [0, 10, 60, 300, 1440, 4320, 10080, 30240, 86400];      // минуты до повторения для ступени 1…8
+  const slug = Q.get("l") || "";
+  let tl = Q.get("tl") || (/^(en|be)\d|^en_/.test(slug) ? "en" : slug ? "de" : LS("sd_wd_tl") || "de"); if (!/^(de|en)$/.test(tl)) tl = "de";
+  let S = null;
+  const load = () => { S = jp(LS("sd_wd_" + tl), null) || { v: 1, w: {}, goal: { n: 100, d: 2, at: Date.now(), lv: "A2" }, day: {}, src: { board: 1, basket: 1, less: 1, level: 1 } };
+    S.w = S.w || {}; S.day = S.day || {}; S.goal = S.goal || { n: 100, d: 2, at: Date.now(), lv: "A2" }; S.src = S.src || { board: 1, basket: 1, less: 1, level: 1 } };
+  let putT = 0;
+  const save = () => { S.at = Date.now(); LS("sd_wd_" + tl, JSON.stringify(S)); LS("sd_wd_tl", tl);
+    clearTimeout(putT); putT = setTimeout(() => { try { if (window.siteAcc && window.siteAcc.get()) window.siteAcc.put("lx_wd_" + tl, S) } catch (e) { } }, 1500) };
+  async function pull() {       // вошёл — берём облако и сливаем по словам (у слова — последнее изменение)
+    try { const A = window.siteAcc; if (!A || !A.get()) return; const d = await A.data(["lx_wd_" + tl]); const C = d && jp(d["lx_wd_" + tl], null); if (!C || !C.w) return;
+      for (const k in C.w) { const a = S.w[k], b = C.w[k]; if (!a || (b.t || 0) > (a.t || 0)) S.w[k] = b }
+      for (const k in C.day || {}) S.day[k] = Math.max(S.day[k] || 0, C.day[k] || 0);
+      if ((C.at || 0) > (S.at || 0)) { S.goal = C.goal || S.goal; S.src = C.src || S.src }
+      LS("sd_wd_" + tl, JSON.stringify(S)) } catch (e) { }
+  }
+  const dayKey = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` };
+  const keyOf = w => w.toLowerCase().replace(/\s+/g, " ").trim();
+  const isDue = r => r && r.b > 0 && r.due <= Date.now();
+  const learned = () => Object.values(S.w).filter(r => r.b > 0).length;
+  const dueList = () => Object.entries(S.w).filter(([, r]) => isDue(r)).sort((a, b) => a[1].due - b[1].due);
+  const perDay = () => Math.max(5, Math.ceil(S.goal.n / Math.max(1, S.goal.d)));
+
+  /* ---------- слова: источники ---------- */
+  const INFO = new Map();          // ключ → {w, uk, ru, ex, exT:{uk,ru}, s: источник}
+  const add = (w, uk, ru_, s, ex, exUk, exRu) => { w = String(w || "").trim(); if (!w || w.length > 60) return; const k = keyOf(w); const o = INFO.get(k);
+    if (o) { if (!o.uk && uk) o.uk = uk; if (!o.ru && ru_) o.ru = ru_; if (!o.ex && ex) Object.assign(o, { ex, exUk, exRu }); return }
+    INFO.set(k, { w, uk: uk || "", ru: ru_ || "", s, ex: ex || "", exUk: exUk || "", exRu: exRu || "" }) };
+  const order = { board: [], basket: [], less: [], level: [], this: [] };
+  const push = (src, w) => { const k = keyOf(w); if (INFO.has(k) && !order[src].includes(k)) order[src].push(k) };
+  const isTL = (s, l) => l === "en" ? !/[äöüßÄÖÜ]/.test(s) : true;
+  const latin = s => /^[A-Za-zÄÖÜäöüß'’ .,!?-]+$/.test(s) && /[A-Za-zÄÖÜäöüß]/.test(s);
+  async function collect() {
+    for (const k in order) order[k] = [];
+    // доска и заметки урока: пометки на полях (sd_mn:<страница>), записи доски — короткие строки на изучаемом языке
+    const lines = [];
+    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!k || !k.startsWith("sd_mn:lessons/")) continue;
+      const pg = k.slice(6).split("|")[0], ptl = /lessons\/(en|be)\d|lessons\/en_/.test(pg) ? "en" : "de"; if (ptl !== tl) continue;
+      (jp(LS(k), {}).items || []).forEach(it => { if (it && it.t && !it.del) lines.push(...String(it.t).split(/\n|;|•|·/)) }) } } catch (e) { }
+    try { const N = window.siteNotes && window.siteNotes.get(); (N || []).forEach(n => { if (n && n.t && (!n.tl || n.tl === tl)) lines.push(...String(n.t).split(/\n|;|•|·/)) }) } catch (e) { }
+    const cand = [...new Set(lines.map(x => x.replace(/^[-–—*\d.)\s]+/, "").replace(/\s*[-–—=:]\s*[а-яёіїєґ].*$/i, "").trim()).filter(x => latin(x) && x.split(/\s+/).length <= 4 && isTL(x, tl)))].slice(0, 150);
+    for (const c of cand) { let tr = ""; try { const r = window.siteTr ? await window.siteTr(c, tl) : null; tr = r && r.x || "" } catch (e) { }
+      if (tr) { add(c, ru() ? "" : tr, ru() ? tr : "", "board"); push("board", c) } }
+    // Корзинка и мелок
+    const bk = jp(LS("sd_saved"), []).concat(jp(LS("sd_basket"), []), jp(LS("sd_marks"), []));
+    bk.forEach(o => { if (!o || (o.tl && o.tl !== tl)) return; const w = o.lem && !/[+/]|\s/.test(o.lem) ? o.lem : o.w; if (!w || !o.tr) return; add(w, o.tr.uk, o.tr.ru, "basket", o.ex || ""); push("basket", w) });
+    // слова уроков: этот урок (?l=), пройденные и открытые (sd_lessons)
+    const L = jp(LS("sd_lessons"), {}) || {}; const slugs = [...new Set([slug].concat(Object.keys(L).sort((a, b) => (L[b].at || 0) - (L[a].at || 0))).filter(Boolean))].slice(0, 30);
+    await Promise.all(slugs.map(async s_ => { const stl = /^(en|be)\d|^en_/.test(s_) ? "en" : "de"; if (stl !== tl) return;
+      const M = await fetch(`lessons/${encodeURIComponent(s_)}/meta.json`).then(r => r.ok ? r.json() : null).catch(() => null); if (!M) return;
+      const w2 = new Map((M.words2 || []).map(x => [keyOf(x.w), x]));
+      (M.words || []).concat((M.words2 || []).filter(x => !(M.words || []).some(y => keyOf(y.w) === keyOf(x.w)))).forEach(x => {
+        const t2 = w2.get(keyOf(x.w)) || {}, uk = t2.uk || (M.lang === "uk" ? x.tr : ""), ru_ = t2.ru || (M.lang === "ru" ? x.tr : "");
+        const w = String(x.w).replace(/\s*\((?:mit|von|für|auf|an|über|zu|in|um|aus|bei|nach|vor)?\s*\+?\s*[AD]\w*\.?\)\s*/g, " ").replace(/\s*\(Pl\.\)/, "").trim();
+        if (!uk && !ru_) return; add(w, uk, ru_, s_ === slug ? "this" : "less", x.ex, M.lang === "uk" ? x.ext : "", M.lang === "ru" ? x.ext : "");
+        push(s_ === slug ? "this" : "less", w) }) }));
+    // уровень
+    const lv = S.goal.lv || "A2";
+    const D = await fetch(`words/data/sprint/${tl}_${lv}.json`).then(r => r.ok ? r.json() : null).catch(() => null);
+    (D && D.w || []).forEach(r => { add(r[0], r[1], r[2], "level", r[4], r[5], r[6]); push("level", r[0]) });
+  }
+  const trOf = o => (o && (ru() ? o.ru || o.uk : o.uk || o.ru)) || "";
+  const exTr = o => (o && (ru() ? o.exRu : o.exUk)) || "";
+  const pool = () => { const p = []; const on = S.src; ["this", "board", "basket", "less", "level"].forEach(k => { if (k === "this" || on[k]) order[k].forEach(x => { if (!p.includes(x)) p.push(x) }) }); return p };
+  const newOnes = n => { const p = pool().filter(k => !S.w[k] || (!S.w[k].b && !S.w[k].k));     // сначала — отмеченные «не знаю» при отсеве
+    return p.filter(k => S.w[k] && S.w[k].q).concat(p.filter(k => !(S.w[k] && S.w[k].q))).slice(0, n) };
+
+  /* ---------- озвучка (как в Корзинке: запись словаря words/audio/<язык>/lex, иначе голос браузера) ---------- */
+  function voH(str) { let h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677) }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36) }
+  function speak(text) { try { speechSynthesis.cancel(); const vs = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith(tl));
+    const sc = v => (/natural|neural|online/i.test(v.name) ? 50 : 0) + (/premium|enhanced/i.test(v.name) ? 40 : 0) + (/google/i.test(v.name) ? 30 : 0) - (/espeak|compact|fred|albert/i.test(v.name) ? 60 : 0);
+    const u = new SpeechSynthesisUtterance(text); u.lang = tl === "en" ? "en-US" : "de-DE"; const v = vs.sort((a, b) => sc(b) - sc(a))[0]; if (v) u.voice = v; u.rate = .9; speechSynthesis.speak(u) } catch (e) { } }
+  let au = null;
+  function play(w) { try { if (au) au.pause() } catch (e) { } const k = w.toLowerCase().replace(/[„“”"«»]/g, "").replace(/\s+/g, " ").trim(); au = new Audio(`words/audio/${tl}/lex/${voH(k)}.mp3`);
+    let ok = false; au.onplaying = () => ok = true; au.onerror = () => { if (!ok) speak(w) }; au.play().catch(() => { if (!ok) speak(w) }) }
+
+  /* ---------- проверка написанного ---------- */
+  const ART = /^(der|die|das|to|the|a|an)\s+/i;
+  const nrm = s => String(s || "").toLowerCase().normalize("NFC").replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/[.,!?;:„“"«»'’()]/g, "").replace(/\s+/g, " ").trim();
+  const lev = (a, b) => { const m = a.length, n = b.length; if (Math.abs(m - n) > 1) return 2; const d = Array.from({ length: m + 1 }, (_, i) => [i]); for (let j = 1; j <= n; j++) d[0][j] = j;
+    for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[m][n] };
+  function judge(typed, w) {        // "ok" | "typo" | "art" (без артикля) | "bad"
+    const a = nrm(typed), b = nrm(w.replace(/\s*\(.*?\)\s*/g, " ")); if (!a) return "bad"; if (a === b) return "ok";
+    const bn = b.replace(ART, ""), an = a.replace(ART, "");
+    if (tl === "de" && /^(der|die|das)\s/i.test(w) && a === bn) return "art";
+    if (an === bn && tl === "en") return "ok";
+    if (b.length >= 5 && lev(a, b) <= 1) return "typo";
+    if (bn.length >= 5 && lev(an, bn) <= 1 && (tl === "en" || !/^(der|die|das)\s/i.test(w) || /^(der|die|das)\s/.test(a))) return "typo";
+    return "bad";
+  }
+
+  /* ---------- главная ---------- */
+  const lvFile = {};
+  function drawHome() {
+    const t = T(); $("sub").textContent = t.sub;
+    $("cfg").innerHTML = `<span class="lab">${t.lang}</span><span class="seg" id="sl">${["de", "en"].map(x => `<button data-tl="${x}" class="${x === tl ? "on" : ""}">${x === "de" ? "🇩🇪 Deutsch" : "🇬🇧 English"}</button>`).join("")}</span>
+      <span style="flex:1"></span><span class="lab">${t.lvl}</span><span class="seg" id="slv">${LVS.map(x => `<button data-lv="${x}" class="${x === S.goal.lv ? "on" : ""}">${x}</button>`).join("")}</span>`;
+    const due = dueList().length, today = S.day[dayKey()] || 0, lw = order.level.length, lk = order.level.filter(k => S.w[k] && S.w[k].b > 0).length;
+    $("stats").innerHTML = `<div class="st${due ? " hot" : ""}"><b>${due}</b><span>${t.due}</span></div><div class="st"><b>${today}<small style="font-size:16px;color:var(--mute)"> / ${perDay()}</small></b><span>${t.today}</span></div>
+      <div class="st"><b>${learned()}</b><span>${t.known}</span></div><div class="st"><b>${lk}<small style="font-size:16px;color:var(--mute)"> / ${lw}</small></b><span>${t.lvlw} ${S.goal.lv}</span><div class="meter"><i style="width:${lw ? Math.round(lk / lw * 100) : 0}%"></i></div></div>`;
+    $("plan").innerHTML = `<div class="row"><span class="lab">${t.plan}</span><span class="seg" id="sg">${[[50, 1], [100, 2], [200, 4], [300, 7]].map(([n, d]) => `<button data-n="${n}" data-d="${d}" class="${S.goal.n === n && S.goal.d === d ? "on" : ""}">${t.planT(n, d)}</button>`).join("")}</span></div><p class="plan">${t.per(perDay())}</p>`;
+    $("acts").innerHTML = `<button class="btn main big" id="go">${due ? t.go : t.go}</button><button class="btn" id="bz">${t.blitz}</button><button class="btn" id="sv">${t.sieve}</button>${due ? `<button class="btn" id="rv">${t.rev} · ${due}</button>` : ""}`;
+    const cnt = k => order[k].length, srcRow = (k, lab) => `<label><input type="checkbox" data-s="${k}"${S.src[k] ? " checked" : ""}> ${lab} <small>${cnt(k)}</small></label>`;
+    $("srcs").innerHTML = `<div class="lab" style="margin:0 0 8px">${t.srcT}</div><div class="src">${slug && cnt("this") ? `<label><input type="checkbox" checked disabled> ⭐ ${t.sThis} <small>${cnt("this")}</small></label>` : ""}${srcRow("board", t.sBoard)}${srcRow("basket", t.sBasket)}${srcRow("less", t.sLess)}${srcRow("level", t.sLevel(S.goal.lv))}</div>`;
+    $("tip").innerHTML = t.tip + (window.siteAcc && !window.siteAcc.get() ? " " + t.login : "");
+    $("sl").onclick = e => { const b = e.target.closest("button"); if (!b || b.dataset.tl === tl) return; tl = b.dataset.tl; boot() };
+    $("slv").onclick = e => { const b = e.target.closest("button"); if (!b) return; S.goal.lv = b.dataset.lv; save(); boot(true) };
+    $("sg").onclick = e => { const b = e.target.closest("button"); if (!b) return; S.goal.n = +b.dataset.n; S.goal.d = +b.dataset.d; S.goal.at = Date.now(); save(); drawHome() };
+    $("srcs").onchange = e => { const c = e.target.closest("input[data-s]"); if (!c) return; S.src[c.dataset.s] = c.checked ? 1 : 0; save(); drawHome() };
+    $("go").onclick = () => startRun("run"); $("bz").onclick = () => startRun("blitz"); $("sv").onclick = () => startRun("sieve"); if ($("rv")) $("rv").onclick = () => startRun("rev");
+  }
+
+  /* ---------- тренировка ---------- */
+  const R = { mode: "", q: [], i: 0, tot: 0, done: 0, nNew: 0, nRev: 0, first: 0, firstOk: 0, t0: 0, end: 0, seen: new Set(), sieveV: 4, sk: 0, su: 0, sc: 0, bOk: 0, bN: 0 };
+  const stage = () => $("stage");
+  const rec = k => S.w[k] || (S.w[k] = { b: 0, due: 0, ok: 0, bad: 0 });
+  function startRun(mode) {
+    const t = T(); Object.assign(R, { mode, q: [], i: 0, done: 0, nNew: 0, nRev: 0, first: 0, firstOk: 0, t0: Date.now(), seen: new Set(), sk: 0, su: 0, sc: 0, bOk: 0, bN: 0, sieveV: 4 });
+    if (mode === "sieve") { R.list = pool().filter(k => !S.w[k]).slice(0, 60); if (!R.list.length) return; R.tot = R.list.length; $("run").hidden = false; return sieveCard() }
+    if (mode === "blitz") { const ks = Object.keys(S.w).filter(k => S.w[k].b > 0 && INFO.has(k)); R.list = (ks.length >= 8 ? ks : ks.concat(newOnes(12))).sort(() => Math.random() - .5); R.end = Date.now() + 60000; R.tot = 0; $("run").hidden = false; return blitzCard() }
+    const due = dueList().map(([k]) => k).filter(k => INFO.has(k)).slice(0, 40);
+    due.forEach(k => R.q.push({ k, step: 3, rev: 1 }));                                  // повторение: сразу «напиши», ошибка — слово снова учим
+    if (mode === "run") { const left = Math.max(0, perDay() - (S.day[dayKey()] || 0)), n = Math.min(left || 10, 15);
+      const fresh = newOnes(n); R.nNewPlan = fresh.length; const packs = [];
+      for (let i = 0; i < fresh.length; i += 5) packs.push(fresh.slice(i, i + 5));
+      // пятёрка: знакомство с каждым словом, потом его задания вперемешку с другими словами
+      packs.forEach(p => { p.forEach(k => R.q.push({ k, step: 0, intro: 1 })) }) }
+    if (!R.q.length) { stage().innerHTML = `<div class="q"><p>${due.length ? "" : t.none}</p><button class="btn main next" id="hm">${t.home}</button></div>`; $("run").hidden = false; $("hm").onclick = close; return }
+    R.tot = R.q.length; R.need = R.q.reduce((n, x) => n + (x.rev ? 1 : 3), 0); R.pts = 0; $("run").hidden = false; nextCard();
+  }
+  function close() { $("run").hidden = true; try { speechSynthesis.cancel() } catch (e) { } drawHome(); window.dispatchEvent(new Event("sd-wd")) }
+  $("rx").onclick = close;
+  const prog = () => { const all = R.mode === "blitz" ? 1 : Math.max(1, R.tot); $("rp").style.width = (R.mode === "blitz" ? Math.min(100, (Date.now() - R.t0) / 600) : R.mode === "sieve" ? Math.min(100, R.done / all * 100) : Math.min(100, (R.pts || 0) / Math.max(1, R.need || 1) * 100)) + "%";
+    $("rc").textContent = R.mode === "blitz" ? Math.max(0, Math.ceil((R.end - Date.now()) / 1000)) + " s" : `${R.done} / ${R.tot}` };
+  const GAP = [0, 2, 4, 6];                 // через сколько карточек слово вернётся после верного ответа на ступени 1, 2, 3
+  function requeue(it, gap) { R.q.splice(Math.min(R.q.length, R.i + 1 + gap), 0, it) }
+  function nextCard() {
+    if (R.i >= R.q.length) return finish();
+    const it = R.q[R.i]; prog();
+    if (it.intro) return introCard(it);
+    const o = INFO.get(it.k); if (!o) { R.i++; return nextCard() }
+    const kinds = it.step === 0 ? ["pick_tr", "listen"] : it.step === 1 ? ["pick_w"] : o.ex && nrm(o.ex).includes(nrm(o.w.replace(ART, ""))) && Math.random() < .4 ? ["cloze"] : ["type"];
+    const kind = kinds[Math.floor(Math.random() * kinds.length)];
+    if (kind === "type" || kind === "cloze") typeCard(it, o, kind); else pickCard(it, o, kind);
+  }
+  function introCard(it) {
+    const t = T(), o = INFO.get(it.k); if (!o) { R.i++; return nextCard() }
+    stage().innerHTML = `<div class="q"><p class="kind">${t.kNew}</p><div class="w">${esc(o.w)}</div><button class="say" id="sy" aria-label="🔊">🔊</button>
+      <div class="tr">${esc(trOf(o))}</div>${o.ex ? `<p class="ex">${esc(o.ex)}${exTr(o) ? `<i>${esc(exTr(o))}</i>` : ""}</p>` : ""}
+      <div class="row" style="justify-content:center;margin-top:18px"><button class="btn" id="kn">${t.know}</button><button class="btn main" id="nx">${t.next}</button></div></div>`;
+    play(o.w); $("sy").onclick = () => play(o.w);
+    $("nx").onclick = () => { it.intro = 0; it.step = 0; R.q.splice(R.i, 1); requeue(it, 1); R.i--; R.i++; nextCard() };
+    $("kn").onclick = () => { it.intro = 0; it.step = 2; it.claim = 1; R.q.splice(R.i, 1); R.q.splice(R.i, 0, it); nextCard() };    // «уже знаю» — сразу «напиши»: подтвердить
+    $("nx").focus();
+  }
+  function distract(o, field, n = 3) {
+    const keyT = v => nrm(v).split(/[,;]/)[0];
+    const me = field === "w" ? keyT(o.w) : keyT(trOf(o)), pickFrom = pool().concat([...INFO.keys()]).filter(k => k !== keyOf(o.w)), out = [], seen = new Set([me]);
+    const near = pickFrom.slice(0, 400).sort(() => Math.random() - .5);
+    for (const k of near) { const x = INFO.get(k); if (!x) continue; const v = field === "w" ? x.w : trOf(x), kv = keyT(v); if (!v || seen.has(kv)) continue;
+      if (field === "w" && tl === "de" && /^(der|die|das)\s/.test(o.w) !== /^(der|die|das)\s/.test(x.w)) continue;   // существительное — среди существительных
+      seen.add(kv); out.push(v); if (out.length >= n) break }
+    return out;
+  }
+  function pickCard(it, o, kind) {
+    const t = T(), ask = kind === "pick_w" ? trOf(o) : o.w, right = kind === "pick_w" ? o.w : trOf(o), opts = distract(o, kind === "pick_w" ? "w" : "tr").concat([right]).sort(() => Math.random() - .5);
+    const lab = kind === "pick_w" ? t.k2 : kind === "listen" ? t.k3 : t.k1;
+    stage().innerHTML = `<div class="q"><p class="kind">${lab}</p>${kind === "listen" ? `<button class="say" id="sy" style="width:76px;height:76px;font-size:32px">🔊</button>` : `<div class="w">${esc(ask)}</div>${kind !== "pick_w" ? `<button class="say" id="sy">🔊</button>` : ""}`}
+      <div class="opts">${opts.map((x, i) => `<button class="opt" data-i="${i}"><kbd>${i + 1}</kbd>${esc(x)}</button>`).join("")}</div><div class="fb" id="fb"></div></div>`;
+    if (kind !== "pick_w") { play(o.w); $("sy").onclick = () => play(o.w) }
+    const t0 = Date.now();
+    const pick = i => { if (stage()._done) return; stage()._done = 1; const ok = opts[i] === right, ms = Date.now() - t0;
+      stage().querySelectorAll(".opt").forEach((b, j) => { if (opts[j] === right) b.classList.add("good"); else if (j === i) b.classList.add("wrong") });
+      if (kind === "pick_w" || !ok) play(o.w);
+      answer(it, o, ok, ms, ok ? (ms < 2500 ? t.fast : t.right) : `${t.wrong} ${esc(right)}`, ok ? 700 : 1700) };
+    stage()._done = 0; stage().querySelectorAll(".opt").forEach(b => b.onclick = () => pick(+b.dataset.i));
+    keyH = e => { const n = +e.key; if (n >= 1 && n <= opts.length) pick(n - 1) };
+  }
+  function typeCard(it, o, kind) {
+    const t = T(), cloze = kind === "cloze", core = o.w.replace(ART, ""), exBl = cloze ? esc(o.ex).replace(new RegExp(core.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"), "<span class=\"hl\">_____</span>") : "";
+    stage().innerHTML = `<div class="q"><p class="kind">${cloze ? t.k5 : t.k4}</p>${cloze ? `<p class="ex" style="font-size:20px;color:var(--ink)">${exBl}</p><div class="tr" style="font-size:18px">${esc(trOf(o))}</div>` : `<div class="tr" style="font-size:28px">${esc(trOf(o))}</div>`}
+      <input class="inp" id="in" autocomplete="off" autocapitalize="off" spellcheck="false" lang="${tl}">${tl === "de" ? `<div class="uml">${["ä", "ö", "ü", "ß"].map(c => `<button data-c="${c}">${c}</button>`).join("")}</div>` : ""}
+      <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="sh">${t.show}</button><button class="btn main" id="ck">${t.check}</button></div><div class="fb" id="fb"></div></div>`;
+    const inp = $("in"), t0 = Date.now(); inp.focus();
+    stage().querySelectorAll(".uml button").forEach(b => b.onclick = () => { const s = inp.selectionStart || inp.value.length; inp.value = inp.value.slice(0, s) + b.dataset.c + inp.value.slice(s); inp.focus(); inp.setSelectionRange(s + 1, s + 1) });
+    let hintT = setTimeout(() => { if (!inp.value) inp.placeholder = core.slice(0, 1) + "…" }, 5000);
+    const go = give => { if (stage()._done) return; clearTimeout(hintT); const target = cloze ? core : o.w, j = give ? "bad" : judge(inp.value, target), ms = Date.now() - t0;
+      if (!give && !inp.value.trim()) return inp.focus();
+      stage()._done = 1; const ok = j !== "bad"; inp.classList.add(ok ? "good" : "wrong"); if (!ok || j !== "ok") inp.value = target; play(o.w);
+      const msg = j === "ok" ? (ms < 6000 ? t.fast : t.right) : j === "typo" ? `${t.right} <small>${t.typo}</small>` : j === "art" ? `${t.almost} <small>${t.art(o.w.split(" ")[0])}</small>` : `${t.wrong} ${esc(target)}`;
+      answer(it, o, ok, ms, msg, ok && j === "ok" ? 800 : 1900, j === "art" || j === "typo") };
+    stage()._done = 0; $("ck").onclick = () => go(false); $("sh").onclick = () => go(true);
+    keyH = e => { if (e.key === "Enter" && document.activeElement === inp) go(false) };
+  }
+  let keyH = null;
+  document.addEventListener("keydown", e => { if ($("run").hidden) return; if (e.key === "Escape") return close(); if (keyH && !(e.target.matches && e.target.matches("input") && e.key !== "Enter")) keyH(e) });
+  function answer(it, o, ok, ms, msg, wait, soft) {
+    keyH = null; const fb = $("fb"); fb.className = "fb " + (ok ? "good" : "wrong"); fb.innerHTML = msg;
+    const r = rec(it.k); r.t = Date.now(); if (!it.tried) { it.tried = 1; R.first++; if (ok) R.firstOk++ }
+    if (ok) r.ok = (r.ok || 0) + 1; else r.bad = (r.bad || 0) + 1;
+    if (ok && !soft) R.pts = (R.pts || 0) + (it.claim ? 3 : 1);
+    if (it.rev) {                                // повторение выученного слова
+      if (ok && !soft) { r.b = Math.min(8, (r.b || 1) + 1); r.due = Date.now() + BOX[r.b] * 6e4; R.done++; R.nRev++ }
+      else { r.b = 1; r.due = Date.now() + BOX[1] * 6e4; it.rev = 0; it.step = 1; requeue(it, 2) } }
+    else if (it.claim && ok && !soft) { r.b = 4; r.k = 1; r.due = Date.now() + BOX[4] * 6e4; R.done++ }       // «уже знаю» подтверждено — повторим через сутки
+    else {
+      if (it.claim) it.claim = 0;
+      if (ok && !soft) it.step++; else if (!ok) it.step = Math.max(0, it.step - 1);
+      if (it.step >= 3) { const fresh = !r.b; r.b = Math.max(1, r.b || 0); r.due = Date.now() + BOX[r.b] * 6e4; R.done++; if (fresh) { R.nNew++; S.day[dayKey()] = (S.day[dayKey()] || 0) + 1 } }
+      else requeue(it, ok ? GAP[it.step] : 2) }
+    save(); setTimeout(() => { R.i++; nextCard() }, wait);
+  }
+  function when(ts) { const t = T(), m = Math.round((ts - Date.now()) / 6e4); if (m <= 0) return t.now; if (m < 60) return `${t.inT} ${m} ${t.min}`; if (m < 1440) return `${t.inT} ${Math.round(m / 60)} ${t.h}`; return `${t.inT} ${Math.round(m / 1440)} ${t.d}` }
+  function finish() {
+    const t = T(); prog(); const acc = R.first ? Math.round(R.firstOk / R.first * 100) : 100;
+    const nx = Object.values(S.w).filter(r => r.b > 0 && r.due > Date.now()).sort((a, b) => a.due - b.due)[0];
+    stage().innerHTML = `<div class="q end"><div class="bolt">⚡</div><h2>${t.endT}</h2><p>${t.res(R.nNew, R.nRev, acc)}</p>${nx ? `<p class="mini">${t.nextRev(when(nx.due))}</p>` : ""}
+      <div class="row" style="justify-content:center;margin-top:16px"><button class="btn" id="hm">${t.home}</button><button class="btn main" id="ag">${t.again}</button></div></div>`;
+    $("hm").onclick = close; $("ag").onclick = () => startRun("run");
+  }
+  /* молния: 60 секунд узнавания — слово → перевод, быстро */
+  function blitzCard() {
+    const t = T(); prog(); if (Date.now() >= R.end || !R.list.length) return blitzEnd();
+    const k = R.list[R.bN % R.list.length], o = INFO.get(k); if (!o) { R.bN++; return blitzCard() }
+    const right = trOf(o), opts = distract(o, "tr").concat([right]).sort(() => Math.random() - .5), t0 = Date.now();
+    stage().innerHTML = `<div class="q flash"><p class="kind">${t.k1}</p><div class="w">${esc(o.w)}</div><div class="opts">${opts.map((x, i) => `<button class="opt" data-i="${i}"><kbd>${i + 1}</kbd>${esc(x)}</button>`).join("")}</div></div>`;
+    let done = 0; const pick = i => { if (done) return; done = 1; const ok = opts[i] === right; R.bN++; if (ok) R.bOk++;
+      stage().querySelectorAll(".opt").forEach((b, j) => { if (opts[j] === right) b.classList.add("good"); else if (j === i) b.classList.add("wrong") });
+      const r = S.w[k]; if (r && r.b > 0) { r.t = Date.now(); if (!ok) { r.b = Math.max(1, r.b - 1); r.due = Date.now() } else if (Date.now() - t0 < 2500 && r.due <= Date.now()) { r.b = Math.min(8, r.b + 1); r.due = Date.now() + BOX[r.b] * 6e4 } save() }
+      setTimeout(blitzCard, ok ? 250 : 1100) };
+    stage().querySelectorAll(".opt").forEach(b => b.onclick = () => pick(+b.dataset.i)); keyH = e => { const n = +e.key; if (n >= 1 && n <= 4) pick(n - 1) };
+    clearInterval(R.tick); R.tick = setInterval(() => { prog(); if (Date.now() >= R.end) { clearInterval(R.tick); if (!done) { done = 1; blitzEnd() } } }, 250);
+  }
+  function blitzEnd() { clearInterval(R.tick); keyH = null; const t = T();
+    stage().innerHTML = `<div class="q end"><div class="bolt">⚡</div><h2>${t.endB}</h2><p>${t.blitzRes(R.bOk, R.bN)}</p><div class="row" style="justify-content:center;margin-top:16px"><button class="btn" id="hm">${t.home}</button><button class="btn main" id="ag">${t.blitz}</button></div></div>`;
+    $("hm").onclick = close; $("ag").onclick = () => startRun("blitz") }
+  /* отсев знакомых: «знаю / не знаю» за 2–3 секунды; каждое 4-е «знаю» проверяем выбором перевода (ошибся — проверяем чаще) */
+  function sieveCard() {
+    const t = T(); R.done = R.sk + R.su; prog(); if (!R.list.length) return sieveEnd();
+    const k = R.list.shift(), o = INFO.get(k); if (!o) return sieveCard();
+    stage().innerHTML = `<div class="q flash"><p class="kind">${t.kSieve}</p><div class="w">${esc(o.w)}</div><div class="row" style="justify-content:center;margin-top:20px">
+      <button class="btn big" id="no">← ${t.no}</button><button class="btn main big" id="ys">${t.yes} →</button></div><p class="mini" style="margin-top:12px">${t.of === "из" ? "Клавиши ← и →" : "Клавіші ← і →"}</p></div>`;
+    const no = () => { const r = rec(k); r.t = Date.now(); r.b = 0; r.q = 1; R.su++; save(); sieveCard() };
+    const yes = () => { R.sc++; if (R.sc % R.sieveV === 0) return verify(k, o); const r = rec(k); r.t = Date.now(); r.b = 4; r.k = 1; r.due = Date.now() + BOX[5] * 6e4; R.sk++; save(); sieveCard() };
+    $("no").onclick = no; $("ys").onclick = yes; keyH = e => { if (e.key === "ArrowLeft") no(); if (e.key === "ArrowRight") yes() };
+  }
+  function verify(k, o) {
+    const t = T(), right = trOf(o), opts = distract(o, "tr").concat([right]).sort(() => Math.random() - .5);
+    stage().innerHTML = `<div class="q"><p class="kind">${t.k1}</p><div class="w">${esc(o.w)}</div><div class="opts">${opts.map((x, i) => `<button class="opt" data-i="${i}"><kbd>${i + 1}</kbd>${esc(x)}</button>`).join("")}</div></div>`;
+    let done = 0; const pick = i => { if (done) return; done = 1; const ok = opts[i] === right, r = rec(k); r.t = Date.now();
+      stage().querySelectorAll(".opt").forEach((b, j) => { if (opts[j] === right) b.classList.add("good"); else if (j === i) b.classList.add("wrong") });
+      if (ok) { r.b = 4; r.k = 1; r.due = Date.now() + BOX[5] * 6e4; R.sk++ } else { r.b = 0; r.q = 1; R.su++; R.sieveV = 2; play(o.w) }
+      save(); setTimeout(sieveCard, ok ? 450 : 1500) };
+    stage().querySelectorAll(".opt").forEach(b => b.onclick = () => pick(+b.dataset.i)); keyH = e => { const n = +e.key; if (n >= 1 && n <= 4) pick(n - 1) };
+  }
+  function sieveEnd() { keyH = null; const t = T();
+    stage().innerHTML = `<div class="q end"><div class="bolt">🔍</div><h2>${t.sieve.replace(/^\S+\s/, "")}</h2><p>${t.sieveRes(R.sk, R.su)}</p><div class="row" style="justify-content:center;margin-top:16px"><button class="btn" id="hm">${t.home}</button><button class="btn main" id="ag">${t.go}</button></div></div>`;
+    $("hm").onclick = close; $("ag").onclick = () => startRun("run") }
+
+  /* ---------- запуск ---------- */
+  async function boot(keepSrc) {
+    load(); $("h1").textContent = "⚡ " + (ru() ? "Слова-спринт" : "Слова-спринт"); $("stats").innerHTML = `<div class="st"><span>${T().loading}</span></div>`;
+    INFO.clear(); await pull(); await collect(); drawHome();
+  }
+  const wait = () => new Promise(res => { let n = 0; const t = setInterval(() => { if (window.siteLang || ++n > 40) { clearInterval(t); res() } }, 50) });
+  wait().then(() => boot());
+});
+</script>
+</body></html>

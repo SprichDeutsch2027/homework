@@ -22,6 +22,9 @@ part1.html, part2.html (part3.html — у уроков из трёх часте�
 выполняет упражнения прямо на странице (панель «Грамматика задания» убрана 03.12; --grammar ни на что не влияет).
 Ключевые слова урока (3.12): из keys1.md («Словарь коллажа» и «второго яруса») — в meta.json, поле words; по ним герой-подсказчик
 на частях урока раз в 3 минуты показывает слово (site.js). keys1.md ищется рядом с --part1 и в текущей папке; другой файл — --keys1.
+Прогон урока (18.12): после выкладки части скрипт сам открывает её в оболочке сайта (tools/test/lesson_run.py) и решает упражнения ответами ключа;
+✗ (верный ответ не засчитается / в рамке нет нужного слова / из кирпичиков не собрать ключ) — СТОП до исправления, --allow-run — выложить как есть, --no-run — без прогона.
+Пол ученика не указан (нет --sex f|m) — «ты забронировала» в заданиях само становится «забронировал(а)».
 Тренировка правил (05.12): страница «одно упражнение — одно правило» идёт после последней части урока перед домашним — --part3 drill.html --drill
 (у уроков из трёх частей — --part4 drill.html --drill); её ключи — keys3.md (keys4.md) или --keys3/--keys4. На странице урока у этой части подпись
 «🎯 Тренировка правил». Доп. упражнения (интерактив, после сданной домашки) — --extra extra.html --extra-title "…" (страницу собирает tools/extra_build.py)."""
@@ -215,6 +218,9 @@ def main():
     a.add_argument("--for", dest="for_nicks", default="", help="ники учеников через запятую: урок встаёт у них в «Мои уроки» с пометкой «назначено» (в lessons.json — только хеши ников); добавляется к прежним")
     a.add_argument("--for-clear", action="store_true", help="снять все назначения урока (можно вместе с --for: заменить список)")
     a.add_argument("--words2", help="слова урока для тренажёра: строки «слово | перевод на украинский | перевод на русский» (сокращённый сценарий 11.12) → meta.words2")
+    a.add_argument("--sex", choices=["f", "m"], help="пол ученика (если известен): тогда «ты забронировала» в заданиях не исправляется на «забронировал(а)»")
+    a.add_argument("--allow-run", dest="allow_run", action="store_true", help="выложить, даже если прогон урока в оболочке нашёл ✗ (18.12, tools/test/lesson_run.py)")
+    a.add_argument("--no-run", dest="no_run", action="store_true", help="не запускать прогон урока в оболочке")
     a.add_argument("--push", action="store_true")
     x = a.parse_args()
     site = x.site.rstrip("/") + "/"
@@ -238,10 +244,18 @@ def main():
     for k in ("id", "level", "title", "stufe", "lang"):
         if getattr(x, k): meta[k] = getattr(x, k)
     meta.setdefault("lang", "uk")
+    if x.sex: meta["sex"] = x.sex
     for part in ("part1", "part2", "part3", "part4"):
         src = getattr(x, part)
         if src:
-            open(os.path.join(d, part + ".html"), "w", encoding="utf-8").write(prep_page(src, x.repo)); meta[part] = True
+            pg_ = prep_page(src, x.repo)
+            if not meta.get("sex"):         # 18.12 (скриншот преподавателя): пол ученика не указан — «ты забронировала» → «ты забронировал(а)»
+                try:
+                    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "test")); from lesson_run import fix_gender
+                    pg_, fx_ = fix_gender(pg_, meta.get("lang", "uk"))
+                    if fx_: print(f"Род в заданиях ({part}, пол ученика не указан): " + "; ".join(fx_))
+                except Exception as e: print("род:", e)
+            open(os.path.join(d, part + ".html"), "w", encoding="utf-8").write(pg_); meta[part] = True
             if x.drill and part in ("part3", "part4"): meta["drill"] = int(part[-1])
     if x.extra:
         ex = meta.setdefault("extra", [])
@@ -342,6 +356,20 @@ def main():
         subprocess.run([sys.executable, os.path.join(x.repo, "tools", "archive_build.py"), "--only", slug], check=False, timeout=300)
         if meta.get("hw"): subprocess.run([sys.executable, os.path.join(x.repo, "tools", "lx_trainer_build.py")], check=False, timeout=900)
     except Exception as ex: print("⚠ архив / тренажёр не обновлены:", ex)
+    # 🧪 18.12 (просьба преподавателя): прогон выложенных частей в настоящей оболочке сайта — ответы ключа должны засчитываться
+    # (рамка → пропуск, кирпичики, варианты), язык и род в заданиях, раскладка круга. ✗ — СТОП до исправления (выложить как есть: --allow-run)
+    run_parts = [p for p in ("part1", "part2", "part3", "part4") if getattr(x, p)]
+    if run_parts and not x.no_run:
+        try:
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "test")); import lesson_run
+            res = lesson_run.run(slug, run_parts, quiet=True, repo=os.path.abspath(x.repo))
+            errs = [o for o in res if o[1] == "err"]
+            if errs and not x.allow_run:
+                sys.exit("СТОП: прогон урока в оболочке — ученик ответит верно, а сайт не засчитает (✗ выше).\n"
+                         "Поправь страницу части или ключ (keysN.md) и повтори команду. Выложить как есть: --allow-run.")
+        except SystemExit: raise
+        except ImportError as e: print(f"🧪 прогон урока пропущен (нет playwright: {e})")
+        except Exception as e: print(f"🧪 прогон урока не удался: {e}")
     if x.push:
         git(x.repo, "add", "lessons", "lessons.json", "archive", "words/data_lx", "words/data_lx_en", "words/img/lx")
         if os.path.isdir(os.path.join(x.repo, "audio", "a2")): git(x.repo, "add", "audio/a2")   # 17.12: mp3 «Скачать запись» плеера Goethe A2 (tools/a2_player.py)
