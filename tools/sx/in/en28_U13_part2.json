@@ -1,0 +1,110 @@
+{
+ "tl": "en",
+ "items": [
+  {
+   "id": "en28_U13_part2_0",
+   "s": "I have to go.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en28_U13_part2_1",
+   "s": "I don't have to go.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en28_U13_part2_2",
+   "s": "Do you have to go?",
+   "src": "part2.html"
+  },
+  {
+   "id": "en28_U13_part2_3",
+   "s": "She has to go.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en28_U13_part2_4",
+   "s": "She doesn't have to go.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en28_U13_part2_5",
+   "s": "Does she have to go?",
+   "src": "part2.html"
+  },
+  {
+   "id": "en28_U13_part2_6",
+   "s": "You must stop.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en28_U13_part2_7",
+   "s": "You mustn't run.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en28_U13_part2_8",
+   "s": "We had to stop.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en28_U13_part2_9",
+   "s": "It’s bad for them.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en28_U13_part2_10",
+   "s": "No, I don’t.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en28_U13_part2_11",
+   "s": "My kitten sleeps until morning.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en28_U13_part2_12",
+   "s": "Yes, she does.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en28_U13_part2_13",
+   "s": "Before school and after dinner.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en28_U13_part2_14",
+   "s": "The kittens make a real mess.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en28_U13_part2_15",
+   "s": "After every meal.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en28_U13_part2_16",
+   "s": "He isn’t house-trained yet.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en28_U13_part2_17",
+   "s": "A wheel, a little house and some seeds.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en28_U13_part2_18",
+   "s": "Our cat ran away, and we looked for her all day.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en28_U13_part2_19",
+   "s": "She sleeps on my bed, of course.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en28_U13_part2_20",
+   "s": "He eats seeds, carrots and a little apple.",
+   "src": "part2.html"
+  }
+ ]
+}
