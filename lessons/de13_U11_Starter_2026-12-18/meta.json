@@ -81,5 +81,112 @@
    "uk": "полиця",
    "ru": "полка"
   }
+ ],
+ "words": [
+  {
+   "w": "der Supermarkt",
+   "f": "die Supermärkte",
+   "tr": "супермаркет",
+   "ex": "Der Supermarkt ist groß.",
+   "ext": "Супермаркет большой.",
+   "k": "c"
+  },
+  {
+   "w": "der Einkaufswagen",
+   "f": "die Einkaufswagen",
+   "tr": "тележка для покупок",
+   "ex": "Ich nehme einen Einkaufswagen.",
+   "ext": "Я беру тележку.",
+   "k": "c"
+  },
+  {
+   "w": "der Korb",
+   "f": "die Körbe",
+   "tr": "корзина",
+   "ex": "Der Korb ist rot.",
+   "ext": "Корзина красная.",
+   "k": "c"
+  },
+  {
+   "w": "die Milch",
+   "tr": "молоко",
+   "ex": "Ich möchte Milch.",
+   "ext": "Я хочу молоко.",
+   "k": "c"
+  },
+  {
+   "w": "das Fleisch",
+   "tr": "мясо",
+   "ex": "Das Fleisch ist teuer.",
+   "ext": "Мясо дорогое.",
+   "k": "c"
+  },
+  {
+   "w": "der Fisch",
+   "f": "die Fische",
+   "tr": "рыба",
+   "ex": "Der Fisch ist da.",
+   "ext": "Рыба там.",
+   "k": "c"
+  },
+  {
+   "w": "der Reis",
+   "tr": "рис",
+   "ex": "Ich kaufe Reis.",
+   "ext": "Я покупаю рис.",
+   "k": "c"
+  },
+  {
+   "w": "die Nudeln (мн. ч.)",
+   "tr": "макароны",
+   "ex": "Die Nudeln sind hier.",
+   "ext": "Макароны здесь.",
+   "k": "c"
+  },
+  {
+   "w": "die Getränke (мн. ч.)",
+   "tr": "напитки",
+   "ex": "Die Getränke sind kalt.",
+   "ext": "Напитки холодные.",
+   "k": "c"
+  },
+  {
+   "w": "suchen",
+   "f": "er sucht",
+   "tr": "искать",
+   "ex": "Ich suche den Reis.",
+   "ext": "Я ищу рис.",
+   "k": "c"
+  },
+  {
+   "w": "holen",
+   "f": "er holt",
+   "tr": "сходить и принести",
+   "ex": "Ich hole Milch.",
+   "ext": "Я схожу за молоком.",
+   "k": "s"
+  },
+  {
+   "w": "das Öl",
+   "tr": "масло (растительное)",
+   "ex": "Ich brauche Öl.",
+   "ext": "Мне нужно масло.",
+   "k": "s"
+  },
+  {
+   "w": "hinten",
+   "tr": "сзади, в глубине",
+   "ex": "Der Reis ist hinten.",
+   "ext": "Рис сзади.",
+   "k": "s"
+  },
+  {
+   "w": "das Regal",
+   "f": "die Regale",
+   "tr": "полка, стеллаж",
+   "ex": "Das Regal ist leer.",
+   "ext": "Полка пустая.",
+   "k": "s"
+  }
  ]
 }
