@@ -54,47 +54,48 @@
   addEventListener("pagehide", () => { if (!B.q.length) return; try { navigator.sendBeacon && navigator.sendBeacon(API + "/journal", JSON.stringify({ stu: stuKey(), room: room(), sess: B.sess || "", ev: B.q.splice(0) })) } catch (e) { } });
 
   /* ---------- 2. речь преподавателя: микрофон из звонка → куски по паузам → /tape ---------- */
-  const WL = `class K extends AudioWorkletProcessor{process(i){const c=i[0]&&i[0][0];if(c)this.port.postMessage(c.slice(0));return true}}registerProcessor("box-cap",K)`;
-  const FR = 320, PRE = 15, END = 45, MAXF = 1500, MINS = 20;          // 20 мс; предзахват 0,3 с; конец куска — 0,9 с тишины; не длиннее 30 с; речи не меньше 0,4 с
-  let buf = new Float32Array(0), pre = [], seg = null, quiet = 0, loud = 0, nf = 0.004, segCtx = null, busy = 0;
+  const WL = `class K extends AudioWorkletProcessor{process(i){const c=i[0]&&i[0][0];if(c)this.port.postMessage(c.slice(0));return true}}registerProcessor("box-cap",K)`;   // только «Итог урока» (после звонка)
+  const PRE = 15, END = 45, MAXF = 1500, MINS = 20;          // 20 мс; предзахват 0,3 с; конец куска — 0,9 с тишины; не длиннее 30 с; речи не меньше 0,4 с
+  let segCtx = null, busy = 0;
+  /* 18.12 (v2): нарезка речи — в звуковом потоке (общий код window.sdVadSrc из hear.js), основной поток получает только готовый кусок */
   function ctxNow() {
-    const w = frameWin(); let c = null, pg = ""; try { c = w && w.sdHearCtx ? w.sdHearCtx() : null; pg = w.location.pathname.split("/").slice(-2).join("/") } catch (e) { }
-    const o = Object.assign({}, c || {}); delete o.items; delete o.key;  // ключи и пункты — уже в журнале; здесь достаточно, где были
+    const w = frameWin(); let c = null, pg = ""; try { c = window.sdHearCtxCached ? window.sdHearCtxCached() : w && w.sdHearCtx ? w.sdHearCtx() : null; pg = w.location.pathname.split("/").slice(-2).join("/") } catch (e) { }
+    const o = Object.assign({}, c || {}); delete o.items; delete o.key; delete o.rtext;  // ключи и пункты — уже в журнале; здесь достаточно, где были
     return Object.assign(o, { stu: stuKey(), room: room(), sess: B.sess || "", page: pg, who: "t", kind: "speech" });
   }
-  function frame(f) {
-    let e = 0; for (let i = 0; i < f.length; i++) e += f[i] * f[i]; const rms = Math.sqrt(e / f.length);
-    const sp = rms > Math.max(0.01, nf * 3.2);
-    if (!seg) { nf = nf * 0.995 + Math.min(rms, nf * 4) * 0.005; pre.push(f); if (pre.length > PRE) pre.shift(); loud = sp ? loud + 1 : 0;
-      if (loud >= 3) { seg = pre.slice(); pre = []; quiet = 0; segCtx = Object.assign(ctxNow(), { t0: Date.now() - seg.length * 20 }) } return }
-    seg.push(f); if (sp) { quiet = 0; seg.voiced = (seg.voiced || 0) + 1 } else quiet++;
-    if (quiet >= END || seg.length >= MAXF) { const s_ = seg, c = segCtx; c.t1 = Date.now(); seg = null; loud = 0; if ((s_.voiced || 0) + 3 >= MINS) ship(s_, c) }
+  function onVad(d) {
+    if (!d) return;
+    if (d.t === "start") { segCtx = Object.assign(ctxNow(), { t0: Date.now() - d.n * 20 }); return }
+    const c = segCtx; segCtx = null;
+    if (d.t === "seg" && c) { c.t1 = Date.now(); ship(new Int16Array(d.pcm), c) }
   }
-  function onSamples(x) { const b = new Float32Array(buf.length + x.length); b.set(buf); b.set(x, buf.length); buf = b; while (buf.length >= FR) { frame(buf.slice(0, FR)); buf = buf.slice(FR) } }
   function pcm16(frames) {
     const n = frames.reduce((a, f) => a + f.length, 0), p = new Int16Array(n); let o = 0;
     frames.forEach(f => { for (let i = 0; i < f.length; i++) { const v = Math.max(-1, Math.min(1, f[i])); p[o++] = v < 0 ? v * 32768 : v * 32767 } }); return p;
   }
-  async function ship(frames, c) {
+  async function ship(pcm, c) {
     if (busy >= 4) return; busy++;
     try { const hdr = btoa(unescape(encodeURIComponent(JSON.stringify(c))));
-      await fetch(API + "/tape", { method: "POST", body: pcm16(frames).buffer, headers: { "Content-Type": "application/octet-stream", "X-Kern": hdr }, signal: AbortSignal.timeout(20000) }) }
+      await fetch(API + "/tape", { method: "POST", body: pcm.buffer, headers: { "Content-Type": "application/octet-stream", "X-Kern": hdr }, signal: AbortSignal.timeout(20000) }) }
     catch (e) { } finally { busy-- }
   }
   async function capStart(track) {
     try {
-      B.ac = new AudioContext({ sampleRate: 16000 });
-      await B.ac.audioWorklet.addModule(URL.createObjectURL(new Blob([WL], { type: "text/javascript" })));
-      B.src = B.ac.createMediaStreamSource(new MediaStream([track])); B.node = new AudioWorkletNode(B.ac, "box-cap"); B.node.port.onmessage = e => onSamples(e.data);
+      if (!window.sdVadSrc) throw 0;
+      B.ac = new AudioContext({ sampleRate: 16000, latencyHint: "playback" });
+      await B.ac.audioWorklet.addModule(URL.createObjectURL(new Blob([window.sdVadSrc("box-vad")], { type: "text/javascript" })));
+      B.src = B.ac.createMediaStreamSource(new MediaStream([track])); B.node = new AudioWorkletNode(B.ac, "box-vad", { processorOptions: { pre: PRE, end: END, maxf: MAXF, mins: MINS, thr: 0.01 } });
+      B.node.port.onmessage = e => onVad(e.data);
       const z = B.ac.createGain(); z.gain.value = 0; B.src.connect(B.node); B.node.connect(z); z.connect(B.ac.destination);
       if (B.ac.state !== "running") await B.ac.resume().catch(() => { });
-      B.track = track; B.run = true; buf = new Float32Array(0); pre = []; seg = null;
+      B.track = track; B.run = true; segCtx = null;
     } catch (e) { capStop() }
   }
   function capStop() {
-    if (seg && segCtx && (seg.voiced || 0) + 3 >= MINS) { segCtx.t1 = Date.now(); ship(seg, segCtx) } seg = null;
-    B.run = false; try { B.src && B.src.disconnect(); B.node && B.node.disconnect() } catch (e) { } try { B.ac && B.ac.close() } catch (e) { }
-    B.ac = B.node = B.src = B.track = null;
+    const ac = B.ac, node = B.node, src = B.src;
+    B.run = false; B.ac = B.node = B.src = B.track = null;
+    if (node && segCtx) { try { node.port.postMessage({ flush: 1 }) } catch (e) { } }      // недоговорённый кусок — дослать (звуковой поток ответит готовым куском)
+    setTimeout(() => { try { src && src.disconnect(); node && node.disconnect() } catch (e) { } try { ac && ac.close() } catch (e) { } }, segCtx ? 400 : 0);
   }
 
   /* ---------- урок начался / кончился ---------- */

@@ -61,6 +61,11 @@ def speech(day, stu_f):
         if r.get("kind") != "speech": continue
         c = r.get("ctx") or {}; T.append((c.get("t0") or r.get("at") or ms_of(r.get("t", "")), float(r.get("dur") or 0), str(c.get("ex") or ""), c.get("page") or "", c.get("sess") or ""))
     for r in jl(os.path.join(dd, stu_f + ".jsonl")):
+        if r.get("rec"): continue                                  # «слух» v20: эта фраза уже посчитана из .pend
+        c = r.get("ctx") or {}; U.append((c.get("t0") or ms_of(r.get("t", "")), float(r.get("dur") or 0), str(c.get("ex") or ""), "", ""))
+    skip = {o.get("id") for o in jl(os.path.join(dd, stu_f + ".pendx")) if o.get("skip")}        # ночь сочла пустой (шум)
+    for r in jl(os.path.join(dd, stu_f + ".pend")):                # «слух» v20: на уроке только запись — речь ученика видна сразу, текст — после ночи
+        if r.get("id") in skip: continue
         c = r.get("ctx") or {}; U.append((c.get("t0") or ms_of(r.get("t", "")), float(r.get("dur") or 0), str(c.get("ex") or ""), "", ""))
     return T, U
 
