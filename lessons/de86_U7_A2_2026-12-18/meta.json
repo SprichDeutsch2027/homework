@@ -1,0 +1,312 @@
+{
+ "slug": "de86_U7_A2_2026-12-18",
+ "date": "2026-12-18",
+ "date_h": "18.12.2026",
+ "id": "de86_U7",
+ "level": "A2",
+ "title": "Städtereise & Museum · урок 7",
+ "stufe": "A2",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "die Sehenswürdigkeit",
+   "f": "die Sehenswürdigkeiten",
+   "tr": "достопримечательность",
+   "ex": "In Bonn gibt es viele Sehenswürdigkeiten.",
+   "ext": "В Бонне много достопримечательностей.",
+   "k": "c"
+  },
+  {
+   "w": "besichtigen",
+   "f": "hat besichtigt",
+   "tr": "осматривать (город, здание)",
+   "ex": "Heute besichtigen wir das Schloss.",
+   "ext": "Сегодня мы осматриваем замок.",
+   "k": "c"
+  },
+  {
+   "w": "die Ausstellung",
+   "f": "die Ausstellungen",
+   "tr": "выставка",
+   "ex": "Die Ausstellung ist im ersten Stock.",
+   "ext": "Выставка на втором этаже.",
+   "k": "c"
+  },
+  {
+   "w": "der Eintritt (nur Singular)",
+   "tr": "вход, плата за вход",
+   "ex": "Der Eintritt kostet acht Euro.",
+   "ext": "Вход стоит восемь евро.",
+   "k": "c"
+  },
+  {
+   "w": "die Öffnungszeiten (nur Plural)",
+   "tr": "часы работы",
+   "ex": "Die Öffnungszeiten stehen an der Tür.",
+   "ext": "Часы работы написаны на двери.",
+   "k": "c"
+  },
+  {
+   "w": "die Ermäßigung",
+   "f": "die Ermäßigungen",
+   "tr": "скидка, льгота",
+   "ex": "Studenten bekommen eine Ermäßigung.",
+   "ext": "Студенты получают скидку.",
+   "k": "c"
+  },
+  {
+   "w": "die Führung",
+   "f": "die Führungen",
+   "tr": "экскурсия с гидом",
+   "ex": "Die Führung beginnt um zehn.",
+   "ext": "Экскурсия начинается в десять.",
+   "k": "c"
+  },
+  {
+   "w": "die Altstadt",
+   "f": "die Altstädte",
+   "tr": "старый город, исторический центр",
+   "ex": "Die Altstadt ist sehr schön.",
+   "ext": "Старый город очень красивый.",
+   "k": "c"
+  },
+  {
+   "w": "das Schloss",
+   "f": "die Schlösser",
+   "tr": "замок, дворец",
+   "ex": "Das Schloss hat einen großen Park.",
+   "ext": "У замка большой парк.",
+   "k": "c"
+  },
+  {
+   "w": "das Rathaus",
+   "f": "die Rathäuser",
+   "tr": "ратуша",
+   "ex": "Das Rathaus steht am Marktplatz.",
+   "ext": "Ратуша стоит на рыночной площади.",
+   "k": "c"
+  },
+  {
+   "w": "fotografieren",
+   "f": "hat fotografiert",
+   "tr": "фотографировать",
+   "ex": "Hier darf man nicht fotografieren.",
+   "ext": "Здесь нельзя фотографировать.",
+   "k": "c"
+  },
+  {
+   "w": "sich (Dativ) etwas ansehen",
+   "f": "hat sich angesehen",
+   "tr": "(внимательно) смотреть, рассматривать",
+   "ex": "Ich sehe mir die alten Fotos an.",
+   "ext": "Я рассматриваю старые фото.",
+   "k": "c"
+  },
+  {
+   "w": "der Rundgang",
+   "f": "die Rundgänge",
+   "tr": "обход, прогулка-экскурсия (по залам, по городу)",
+   "ex": "Der Rundgang dauert eine Stunde.",
+   "ext": "Обход длится час.",
+   "k": "c"
+  },
+  {
+   "w": "online buchen",
+   "f": "hat online gebucht",
+   "tr": "забронировать онлайн",
+   "ex": "Ich buche die Tickets online.",
+   "ext": "Я бронирую билеты онлайн.",
+   "k": "c"
+  },
+  {
+   "w": "berühmt (für + Akkusativ)",
+   "tr": "знаменитый, известный",
+   "ex": "Die Brücke ist sehr berühmt.",
+   "ext": "Этот мост очень известный.",
+   "k": "c"
+  },
+  {
+   "w": "der Turm",
+   "f": "die Türme",
+   "tr": "башня",
+   "ex": "Der Turm ist 90 Meter hoch.",
+   "ext": "Башня высотой 90 метров.",
+   "k": "s"
+  },
+  {
+   "w": "die Schlange",
+   "f": "die Schlangen",
+   "tr": "очередь (а также змея)",
+   "ex": "An der Kasse ist eine lange Schlange.",
+   "ext": "У кассы длинная очередь.",
+   "k": "s"
+  },
+  {
+   "w": "der Stadtplan",
+   "f": "die Stadtpläne",
+   "tr": "карта города",
+   "ex": "Hast du einen Stadtplan?",
+   "ext": "У тебя есть карта города?",
+   "k": "s"
+  },
+  {
+   "w": "das Denkmal",
+   "f": "die Denkmäler",
+   "tr": "памятник",
+   "ex": "Wir treffen uns am Denkmal.",
+   "ext": "Встречаемся у памятника.",
+   "k": "s"
+  },
+  {
+   "w": "historisch",
+   "tr": "исторический",
+   "ex": "Das Rathaus ist ein historisches Gebäude.",
+   "ext": "Ратуша — историческое здание.",
+   "k": "s"
+  },
+  {
+   "w": "empfehlen",
+   "f": "hat empfohlen (+ Dativ)",
+   "tr": "советовать, рекомендовать",
+   "ex": "Ich empfehle dir das Museum.",
+   "ext": "Советую тебе этот музей.",
+   "k": "s"
+  },
+  {
+   "w": "die Touristeninformation",
+   "f": "die Touristeninformationen",
+   "tr": "туристический информационный центр",
+   "ex": "Die Touristeninformation ist am Markt.",
+   "ext": "Турцентр на рыночной площади.",
+   "k": "s"
+  },
+  {
+   "w": "die Fußgängerzone",
+   "f": "die Fußgängerzonen",
+   "tr": "пешеходная зона",
+   "ex": "In der Fußgängerzone gibt es viele Geschäfte.",
+   "ext": "В пешеходной зоне много магазинов.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "die Sehenswürdigkeit",
+   "uk": "визначна пам’ятка",
+   "ru": "достопримечательность"
+  },
+  {
+   "w": "besichtigen",
+   "uk": "оглядати (місто, будівлю)",
+   "ru": "осматривать (город, здание)"
+  },
+  {
+   "w": "die Ausstellung",
+   "uk": "виставка",
+   "ru": "выставка"
+  },
+  {
+   "w": "der Eintritt",
+   "uk": "вхід, плата за вхід",
+   "ru": "вход, плата за вход"
+  },
+  {
+   "w": "die Öffnungszeiten",
+   "uk": "години роботи",
+   "ru": "часы работы"
+  },
+  {
+   "w": "die Ermäßigung",
+   "uk": "знижка, пільга",
+   "ru": "скидка, льгота"
+  },
+  {
+   "w": "die Führung",
+   "uk": "екскурсія з гідом",
+   "ru": "экскурсия с гидом"
+  },
+  {
+   "w": "die Altstadt",
+   "uk": "старе місто",
+   "ru": "старый город"
+  },
+  {
+   "w": "das Schloss",
+   "uk": "замок, палац",
+   "ru": "замок, дворец"
+  },
+  {
+   "w": "das Rathaus",
+   "uk": "ратуша",
+   "ru": "ратуша"
+  },
+  {
+   "w": "fotografieren",
+   "uk": "фотографувати",
+   "ru": "фотографировать"
+  },
+  {
+   "w": "sich ansehen",
+   "uk": "роздивлятися, дивитися",
+   "ru": "рассматривать, смотреть"
+  },
+  {
+   "w": "der Rundgang",
+   "uk": "обхід, прогулянка-екскурсія",
+   "ru": "обход, прогулка-экскурсия"
+  },
+  {
+   "w": "online buchen",
+   "uk": "забронювати онлайн",
+   "ru": "забронировать онлайн"
+  },
+  {
+   "w": "berühmt",
+   "uk": "відомий, знаменитий",
+   "ru": "знаменитый, известный"
+  },
+  {
+   "w": "der Turm",
+   "uk": "вежа",
+   "ru": "башня"
+  },
+  {
+   "w": "die Schlange",
+   "uk": "черга",
+   "ru": "очередь"
+  },
+  {
+   "w": "der Stadtplan",
+   "uk": "мапа міста",
+   "ru": "карта города"
+  },
+  {
+   "w": "das Denkmal",
+   "uk": "пам’ятник",
+   "ru": "памятник"
+  },
+  {
+   "w": "historisch",
+   "uk": "історичний",
+   "ru": "исторический"
+  },
+  {
+   "w": "empfehlen",
+   "uk": "радити, рекомендувати",
+   "ru": "советовать, рекомендовать"
+  },
+  {
+   "w": "die Touristeninformation",
+   "uk": "туристичний інформаційний центр",
+   "ru": "туристический информационный центр"
+  },
+  {
+   "w": "die Fußgängerzone",
+   "uk": "пішохідна зона",
+   "ru": "пешеходная зона"
+  }
+ ]
+}
