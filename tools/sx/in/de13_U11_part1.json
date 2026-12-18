@@ -1,0 +1,60 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de13_U11_part1_0",
+   "s": "Da ist Frau Schmidt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de13_U11_part1_1",
+   "s": "Kann ich Ihnen helfen, Frau Schmidt?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de13_U11_part1_2",
+   "s": "Möchten Sie morgen Kaffee?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de13_U11_part1_3",
+   "s": "Das Kind die Mutter.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de13_U11_part1_4",
+   "s": "Der Einkaufswagen ist kaputt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de13_U11_part1_5",
+   "s": "Papa grillt heute.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de13_U11_part1_6",
+   "s": "Wasser und Tee sind .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de13_U11_part1_7",
+   "s": "Wir haben Nudeln in Hause.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de13_U11_part1_8",
+   "s": "Ich gehe für Milch.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de13_U11_part1_9",
+   "s": "Der Reis ist leider fertig.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de13_U11_part1_10",
+   "s": "Ich kaufe Getränke im Magazin.",
+   "src": "part1.html"
+  }
+ ]
+}

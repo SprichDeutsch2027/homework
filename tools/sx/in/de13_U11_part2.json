@@ -1,0 +1,50 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de13_U11_part2_0",
+   "s": "Ich möchte Tee.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de13_U11_part2_1",
+   "s": "Möchtest du Wasser?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de13_U11_part2_2",
+   "s": "Sie möchte Brot.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de13_U11_part2_3",
+   "s": "Wir möchten Kaffee.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de13_U11_part2_4",
+   "s": "Ich möchte einen Tee.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de13_U11_part2_5",
+   "s": "Ich möchte eine Pizza.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de13_U11_part2_6",
+   "s": "Ich möchte ein Brot.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de13_U11_part2_7",
+   "s": "Nudeln und Öl.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de13_U11_part2_8",
+   "s": "Ein Kilo, bitte.",
+   "src": "part2.html"
+  }
+ ]
+}
