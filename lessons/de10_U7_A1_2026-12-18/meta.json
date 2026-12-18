@@ -1,0 +1,282 @@
+{
+ "slug": "de10_U7_A1_2026-12-18",
+ "date": "2026-12-18",
+ "date_h": "18.12.2026",
+ "id": "de10_U7",
+ "level": "A1",
+ "title": "Das Wetter heute · урок 7",
+ "stufe": "A1",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "das Wetter",
+   "f": "—",
+   "tr": "погода",
+   "ex": "Das Wetter ist heute schön.",
+   "ext": "Погода сегодня хорошая.",
+   "k": "c"
+  },
+  {
+   "w": "die Sonne",
+   "f": "die Sonnen",
+   "tr": "солнце",
+   "ex": "Die Sonne ist hell.",
+   "ext": "Солнце яркое.",
+   "k": "c"
+  },
+  {
+   "w": "scheinen",
+   "f": "hat geschienen",
+   "tr": "светить",
+   "ex": "Die Sonne scheint.",
+   "ext": "Светит солнце.",
+   "k": "c"
+  },
+  {
+   "w": "der Regen",
+   "f": "—",
+   "tr": "дождь",
+   "ex": "Der Regen ist kalt.",
+   "ext": "Дождь холодный.",
+   "k": "c"
+  },
+  {
+   "w": "regnen",
+   "f": "hat geregnet",
+   "tr": "идёт дождь",
+   "ex": "Es regnet.",
+   "ext": "Идёт дождь.",
+   "k": "c"
+  },
+  {
+   "w": "der Wind",
+   "f": "die Winde",
+   "tr": "ветер",
+   "ex": "Der Wind ist stark.",
+   "ext": "Ветер сильный.",
+   "k": "c"
+  },
+  {
+   "w": "der Grad",
+   "f": "die Grad",
+   "tr": "градус",
+   "ex": "Es sind zehn Grad.",
+   "ext": "Десять градусов.",
+   "k": "c"
+  },
+  {
+   "w": "kalt",
+   "tr": "холодный, холодно",
+   "ex": "Es ist kalt.",
+   "ext": "Холодно.",
+   "k": "c"
+  },
+  {
+   "w": "warm",
+   "tr": "тёплый, тепло",
+   "ex": "Es ist warm.",
+   "ext": "Тепло.",
+   "k": "c"
+  },
+  {
+   "w": "unter null",
+   "tr": "ниже нуля",
+   "ex": "Es ist unter null.",
+   "ext": "Ниже нуля.",
+   "k": "c"
+  },
+  {
+   "w": "der Schnee",
+   "f": "—",
+   "tr": "снег",
+   "ex": "Der Schnee ist weiß.",
+   "ext": "Снег белый.",
+   "k": "c"
+  },
+  {
+   "w": "schneien",
+   "f": "hat geschneit",
+   "tr": "идёт снег",
+   "ex": "Es schneit.",
+   "ext": "Идёт снег.",
+   "k": "c"
+  },
+  {
+   "w": "die Wolke",
+   "f": "die Wolken",
+   "tr": "облако",
+   "ex": "Die Wolke ist grau.",
+   "ext": "Облако серое.",
+   "k": "c"
+  },
+  {
+   "w": "der Schirm",
+   "f": "die Schirme",
+   "tr": "зонт",
+   "ex": "Der Schirm ist neu.",
+   "ext": "Зонт новый.",
+   "k": "c"
+  },
+  {
+   "w": "die Jacke",
+   "f": "die Jacken",
+   "tr": "куртка",
+   "ex": "Die Jacke ist warm.",
+   "ext": "Куртка тёплая.",
+   "k": "c"
+  },
+  {
+   "w": "nass",
+   "tr": "мокрый",
+   "ex": "Die Straße ist nass.",
+   "ext": "Улица мокрая.",
+   "k": "s"
+  },
+  {
+   "w": "heiß",
+   "tr": "жаркий, горячий; жарко",
+   "ex": "Es ist heiß.",
+   "ext": "Жарко.",
+   "k": "s"
+  },
+  {
+   "w": "kühl",
+   "tr": "прохладный, прохладно",
+   "ex": "Es ist kühl.",
+   "ext": "Прохладно.",
+   "k": "s"
+  },
+  {
+   "w": "das Gewitter",
+   "f": "die Gewitter",
+   "tr": "гроза",
+   "ex": "Das Gewitter kommt.",
+   "ext": "Приближается гроза.",
+   "k": "s"
+  },
+  {
+   "w": "neblig",
+   "tr": "туманный, туманно",
+   "ex": "Es ist neblig.",
+   "ext": "Туманно.",
+   "k": "s"
+  },
+  {
+   "w": "trocken",
+   "tr": "сухой, сухо",
+   "ex": "Es ist trocken.",
+   "ext": "Сухо.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "das Wetter",
+   "uk": "погода",
+   "ru": "погода"
+  },
+  {
+   "w": "die Sonne",
+   "uk": "сонце",
+   "ru": "солнце"
+  },
+  {
+   "w": "scheinen",
+   "uk": "світити (про сонце)",
+   "ru": "светить (о солнце)"
+  },
+  {
+   "w": "der Regen",
+   "uk": "дощ",
+   "ru": "дождь"
+  },
+  {
+   "w": "regnen",
+   "uk": "іде дощ",
+   "ru": "идёт дождь"
+  },
+  {
+   "w": "der Wind",
+   "uk": "вітер",
+   "ru": "ветер"
+  },
+  {
+   "w": "der Grad",
+   "uk": "градус",
+   "ru": "градус"
+  },
+  {
+   "w": "kalt",
+   "uk": "холодний, холодно",
+   "ru": "холодный, холодно"
+  },
+  {
+   "w": "warm",
+   "uk": "теплий, тепло",
+   "ru": "тёплый, тепло"
+  },
+  {
+   "w": "unter null",
+   "uk": "нижче нуля",
+   "ru": "ниже нуля"
+  },
+  {
+   "w": "der Schnee",
+   "uk": "сніг",
+   "ru": "снег"
+  },
+  {
+   "w": "schneien",
+   "uk": "іде сніг",
+   "ru": "идёт снег"
+  },
+  {
+   "w": "die Wolke",
+   "uk": "хмара",
+   "ru": "облако"
+  },
+  {
+   "w": "der Schirm",
+   "uk": "парасолька",
+   "ru": "зонт"
+  },
+  {
+   "w": "die Jacke",
+   "uk": "куртка",
+   "ru": "куртка"
+  },
+  {
+   "w": "nass",
+   "uk": "мокрий",
+   "ru": "мокрый"
+  },
+  {
+   "w": "heiß",
+   "uk": "спекотно, гарячий",
+   "ru": "жарко, горячий"
+  },
+  {
+   "w": "kühl",
+   "uk": "прохолодно",
+   "ru": "прохладно"
+  },
+  {
+   "w": "das Gewitter",
+   "uk": "гроза",
+   "ru": "гроза"
+  },
+  {
+   "w": "neblig",
+   "uk": "туманно",
+   "ru": "туманно"
+  },
+  {
+   "w": "trocken",
+   "uk": "сухий, сухо",
+   "ru": "сухой, сухо"
+  }
+ ]
+}
