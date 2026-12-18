@@ -293,3 +293,10 @@ html.gm-ring .smn-hwtab.has::after{right:2px;top:2px}
 /* ✨ 18.12: что исправил ИИ в заметке (+ ↩ вернуть) */
 .smn-ai{margin-top:4px;font-size:11.5px;line-height:1.35;color:#6A5BC7;position:relative;z-index:1}
 .smn-ai button{border:0;background:#EFEBFF;color:#5B41D9;border-radius:8px;padding:0 6px;margin-left:4px;font:600 11.5px inherit;cursor:pointer}
+/* 18.12: метка ✨ AI — есть ли ключ / работает ли проверка заметок */
+.smn-ait{position:relative}
+.smn-ait[data-st]::after{content:"";position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.smn-ait[data-st="ok"]::after,.smn-ait[data-st="on"]::after{background:#2FB37A}
+.smn-ait[data-st="err"]::after{background:#E5484D}
+.smn-ait[data-st="nokey"]::after{content:"!";width:15px;height:15px;top:-4px;right:-4px;background:#8A8FA3;color:#fff;font:800 10px/15px 'Onest',sans-serif;text-align:center;animation:smnKey 2s ease-in-out infinite}
+@keyframes smnKey{50%{transform:scale(1.18)}}

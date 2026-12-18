@@ -278,6 +278,7 @@
     return `${v(0)}px ${v(1)}px ${v(2)}px ${v(3)}px / ${v(4)}px ${v(5)}px ${v(6)}px ${v(7)}px`;
   }
   const canTr = it => mine(it) || ROLE === "t";
+  const aiUndo = id => touch(id, x => { if (x.v0) { x.t = x.v0; delete x.v0 } x.v = Object.assign({}, x.v || { l: [] }, { h: vh(x.t), keep: 1 }) });
   function aiNote(it) {                                   // ✨ что исправил ИИ (+ ↩ вернуть, у преподавателя)
     const ns = it.v && it.v.l ? it.v.l.filter(e => e.n).map(e => e.n) : []; if (!ns.length && !it.v0) return "";
     const tt = L() === "ru" ? { t: "Проверено ИИ", u: "Вернуть, как было написано" } : { t: "Перевірено ШІ", u: "Повернути, як було написано" };
@@ -436,7 +437,7 @@
   function bdRender() {
     const tt = t(), p = PG(); bdL.hidden = !p; if (!p) return;
     bTab.hidden = !EXS().length; bTab.querySelector(".smn-bdtl").textContent = tt.bd; bTab.title = tt.bdOpen; bTab.setAttribute("aria-label", tt.bdOpen);
-    aTab.hidden = bTab.hidden || ROLE !== "t"; aTab.title = tt.aiOpen; aTab.setAttribute("aria-label", tt.aiOpen);
+    aTab.hidden = bTab.hidden || ROLE !== "t"; aiDot(); aTab.setAttribute("aria-label", tt.aiOpen);
     const hk = hwHas(); hTab.hidden = aTab.hidden; hTab.querySelector(".smn-bdtl").textContent = tt.hw; hTab.classList.toggle("has", hk);
     { const ht = hk ? tt.hwDraft : tt.hwOpen; hTab.title = ht; hTab.setAttribute("aria-label", ht) }
     const edId = BD.ed && BD.ed.id, gh = [...BD.gh.values()].filter(g => g.p === PAGE);
@@ -659,8 +660,20 @@
      Enter, коли відповідь уже є, — AI-нотатка лишається на сторінці (запис w:2, ai {q, w, tr, ex:[{s,t}×2]}; t — те саме простим текстом: файл і старий mn.js).
      Її можна перетягти куди завгодно (як дошечку); клацнути — змінити; ✕ — стерти. Готові відповіді — localStorage sd_ai_cache (до 300). */
   /* 05.12: спершу швидкі «lite»-моделі (переклад і 2 приклади їм під силу, відповідь у кілька разів швидша), потім звичайні Flash; робоча — sd_ai_m2 */
-  const AIM = ["gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite", "gemini-flash-latest", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-2.5-flash"];
+  /* 19.12: список по ai.google.dev/gemini-api/docs/models — lite 3.5 и 3.1 стабильные, 2.5 выведены; несуществующая модель (404) просто пропускается */
+  const AIM = ["gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-flash-latest", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-2.5-flash-lite"];
   const AIC = jp(LS("sd_ai_cache"), {});
+  /* 18.12: метка на язычке ✨ AI (только у преподавателя) — работает ли ИИ-проверка заметок и доски на этом компьютере:
+     серая «!» — ключа Gemini нет (проверки нет), красная — ключ не принят / лимит / нет связи, зелёная — проверка работает (последний ответ ИИ пришёл) */
+  const AIST = { st: "", why: "" };
+  function aiDot(st, why) {
+    if (st !== undefined) { AIST.st = st; AIST.why = why || "" }
+    const key = !!LS("sd_ai_key"), s_ = !key ? "nokey" : AIST.st, ru_ = L() === "ru", tt = t();
+    const msg = s_ === "nokey" ? (ru_ ? "Ключ Gemini не введён — ✨ проверка заметок и доски выключена. Нажмите и введите ключ (⚙)." : "Ключ Gemini не введено — ✨ перевірка нотаток і дошки вимкнена. Натисніть і введіть ключ (⚙).")
+      : s_ === "err" ? (ru_ ? "✨ Проверка заметок не работает: " : "✨ Перевірка нотаток не працює: ") + AIST.why
+      : s_ === "ok" ? (ru_ ? "✨ ИИ проверяет заметки и доску" : "✨ ШІ перевіряє нотатки й дошку") : (ru_ ? "✨ Ключ Gemini есть — проверка заметок включена" : "✨ Ключ Gemini є — перевірка нотаток увімкнена");
+    aTab.dataset.st = s_ || "on"; aTab.title = tt.aiOpen + " · " + msg;
+  }
   const aTab = document.createElement("button"); aTab.type = "button"; aTab.className = "smn-bdt smn-ait"; aTab.innerHTML = `${bdi("ai")}<span class="smn-aiz" aria-hidden="true">✨</span><span class="smn-bdtl">AI</span>`;
   bdL.insertBefore(aTab, bWrap);
   const L1 = () => { const m = META && META.lang, h = (document.documentElement.lang || "").slice(0, 2); return m === "uk" || m === "ru" ? m : h === "uk" || h === "ru" ? h : L() };
@@ -757,7 +770,8 @@ ${ls.map((x, i) => `${i + 1}. ${x.f}${x.tr ? " → " + x.tr : ""}`).join("\n")}`
         VET.q.delete(id); if (!vetOn()) break;
         const it = itemsOf(allKeys(PAGE), true).find(x => x.id === id); if (!it || it.x) continue;
         const ls = vetLines(it.t); if (!ls.length) continue; const h0 = vh(it.t);
-        let o = null; try { o = await gemJSON(vetPrompt(ls), vetClean) } catch (e) { if (e.code === "key" || e.code === "nokey" || e.code === "limit") VET.off = Date.now() + 10 * 60e3; continue }
+        let o = null; try { o = await gemJSON(vetPrompt(ls), vetClean); aiDot("ok") }
+        catch (e) { if (e.code === "key" || e.code === "nokey" || e.code === "limit") VET.off = Date.now() + 10 * 60e3; aiDot(e.code === "nokey" ? "" : "err", aiWhy(e)); continue }
         const l = ls.map((x, i) => { const r = o.l.find(y => +y.i === i + 1) || o.l[i] || {}, w = String(r.w || x.f).replace(/\s+/g, " ").trim().slice(0, 160);
           return { s: x.f, w, uk: String(r.uk || "").trim().slice(0, 200), ru: String(r.ru || "").trim().slice(0, 200), n: String(r.fix || "").trim().slice(0, 160), tr: x.tr, bad: !!r.trbad } });
         touch(id, x => {
@@ -843,10 +857,10 @@ ${ls.map((x, i) => `${i + 1}. ${x.f}${x.tr ? " → " + x.tr : ""}`).join("\n")}`
     el.addEventListener("click", async e => { const b = e.target.closest("button"); if (!b) return; const k = b.dataset.e;
       if (k === "ok") { clearTimeout(pt); return aiAsk(ed, true) } if (k === "x") return bdCancel();
       if (k === "key") return aiKeyShow(el.querySelector(".smn-aik").hidden);
-      if (k === "kdel") { LS("sd_ai_key", null); LS("sd_ai_m2", null); kin.value = ""; msg.textContent = ""; return aiKeyShow(true) }
+      if (k === "kdel") { LS("sd_ai_key", null); LS("sd_ai_m2", null); kin.value = ""; msg.textContent = ""; aiDot(""); return aiKeyShow(true) }
       if (k === "ksave") { const v = kin.value.trim(); if (!/^[\w.~+/=-]{20,300}$/.test(v)) { msg.textContent = t().aiBad; return }
         const old = LS("sd_ai_key"); LS("sd_ai_key", v); b.disabled = true; msg.textContent = t().aiCheck;
-        try { await gemini("Haus"); kin.value = ""; msg.textContent = ""; aiKeyShow(false); if (aiNorm(ed.q).length >= 2) aiAsk(ed) }
+        try { await gemini("Haus"); kin.value = ""; msg.textContent = ""; aiKeyShow(false); VET.off = 0; aiDot("ok"); render(); if (aiNorm(ed.q).length >= 2) aiAsk(ed) }
         catch (x) { if (x.code === "key") { if (old) LS("sd_ai_key", old); else LS("sd_ai_key", null) }
           msg.textContent = aiWhy(x) }
         b.disabled = false } });
@@ -1087,7 +1101,7 @@ ${ls.map((x, i) => `${i + 1}. ${x.f}${x.tr ? " → " + x.tr : ""}`).join("\n")}`
   function act(b) {
     const a = b.dataset.mn, c = b.closest("[data-id]"), id = c && c.dataset.id;
     if (a === "save") return saveDraft(b.closest(".smn-ed").querySelector("textarea").value);
-    if (a === "aiundo" && id) return touch(id, x => { if (x.v0) { x.t = x.v0; delete x.v0 } x.v = Object.assign({}, x.v || { l: [] }, { h: vh(x.t), keep: 1 }) });
+    if (a === "aiundo" && id) return aiUndo(id);
     if (a === "cancel") return cancelDraft();
     if (a === "edit" && id) { const it = view().find(x => x.id === id); if (it) startDraft(it.a, id); return }
     if (a === "tred" && id) { const it = view().find(x => x.id === id); if (it && canTr(it)) startDraft(it.a, id, true); return }
@@ -1771,7 +1785,7 @@ ${ls.map((x, i) => `${i + 1}. ${x.f}${x.tr ? " → " + x.tr : ""}`).join("\n")}`
     const f = icFind(b.dataset.id); if (!f) return; clearTimeout(icHideT); icOpen = f.it.id; icPin = !!pin;
     const it = f.it, tt = IT(), n = exNum(it, f.p), part = partOf(f.p), where = [f.p !== PAGE && part ? tt.part(part) : "", n ? tt.ex(n) : ""].filter(Boolean).join(" · ");
     const here = f.p === PAGE && (() => { const el = resolve(it.a), rg = RING(); return !!(el && rg && rg.card && rg.card.contains(el)) })();
-    const body = it.ai ? `<div class="smn-icq" lang="${TL}">${esc(it.ai.q || it.t || "")}</div>${aiResHtml(it.ai, "", "")}` : `<div class="smn-t" lang="${foreign(it.t).length ? TL : ""}">${esc(it.t)}</div><div class="smn-tr" data-tr="${esc(it.id)}"></div>`;
+    const body = it.ai ? `<div class="smn-icq" lang="${TL}">${esc(it.ai.q || it.t || "")}</div>${aiResHtml(it.ai, "", "")}` : `<div class="smn-t" lang="${foreign(it.t).length ? TL : ""}">${esc(it.t)}</div><div class="smn-tr" data-tr="${esc(it.id)}"></div>${aiNote(it)}`;
     icPop.innerHTML = `<div class="smn-iph"><b>${esc(whoOf(it))}</b><small>${hhmm(it.at)}${where ? " · " + esc(where) : ""}</small></div>${body}${f.p === PAGE ? `<div class="smn-ipf">${esc(here ? tt.open : tt.go)}</div>` : ""}`;
     if (!it.ai) fillTr(icPop.querySelector(".smn-tr"), it.t, it);
     icPop.hidden = false; const r = b.getBoundingClientRect(), W = R.clientWidth, H = innerHeight, w = Math.min(320, W - 20); icPop.style.width = w + "px";
@@ -1781,6 +1795,7 @@ ${ls.map((x, i) => `${i + 1}. ${x.f}${x.tr ? " → " + x.tr : ""}`).join("\n")}`
   function icHide(now) { clearTimeout(icHideT); const go = () => { icPop.hidden = true; icOpen = ""; icPin = false }; if (now) go(); else icHideT = setTimeout(() => { if (!icPin) go() }, 260) }
   icL.addEventListener("pointerover", e => { const b = e.target.closest(".smn-ic,.smn-rg"); if (b && !icPin) icShow(b) });
   icL.addEventListener("pointerout", e => { const b = e.target.closest(".smn-ic,.smn-rg"); if (b && !(e.relatedTarget && (b.contains(e.relatedTarget) || icPop.contains(e.relatedTarget)))) icHide() });
+  icPop.addEventListener("click", e => { const b = e.target.closest('[data-mn="aiundo"]'); if (!b || !icOpen) return; e.preventDefault(); e.stopPropagation(); const id = icOpen; icHide(true); aiUndo(id) }, true);   // 18.12: ↩ во всплывашке заметки на ободке
   icPop.addEventListener("pointerenter", () => clearTimeout(icHideT)); icPop.addEventListener("pointerleave", () => icHide());
   icL.addEventListener("focusin", e => { const b = e.target.closest(".smn-ic,.smn-rg"); if (b) icShow(b) }); icL.addEventListener("focusout", () => icHide());
   icL.addEventListener("click", e => {
@@ -1834,14 +1849,14 @@ ${ls.map((x, i) => `${i + 1}. ${x.f}${x.tr ? " → " + x.tr : ""}`).join("\n")}`
   window.siteMN = {
     menu, link: on => meetLink(!!on), recv: m => { try { m = JSON.parse(JSON.stringify(m)) } catch (e) { return } const l = NET.links.get("meet"); if (l) recv(m, l); else if (m && m.op !== "live" && m.op !== "gm") { const q = jp(LS("sd_mn_inbox"), []); q.push(m); LS("sd_mn_inbox", JSON.stringify(q.slice(-200))) } },
     view, add: (el, s) => { const a = anchorOf(el); return a ? addNote(a, s) : null }, export: exportText, role: () => ROLE,
-    _vet: { lines: vetLines, role: r => { ROLE = r; render() }, items: () => itemsOf(allKeys(PAGE), true), tr: l => trLine(l) },      // 18.12: для проверки ✨ ИИ-контроля
+    _vet: { lines: vetLines, items: () => itemsOf(allKeys(PAGE), true), tr: l => trLine(l), st: () => [aTab.dataset.st, aTab.title] },      // 18.12: проверка ✨ ИИ-контроля (в консоли)      // 18.12: для проверки ✨ ИИ-контроля
     /* Sprich Meet (04.12): після відеоуроку — зберегти помітки уроку(ів) учня: файл або профіль («Нотатки») */
     saveFile: async lessons => { const L_ = (lessons && lessons.length ? lessons : [LESSON]); const parts = []; for (const les of L_) parts.push(await exportText(les));
       download(parts.join("\n"), L_[0].replace(/^lessons\//, "").replace(/\/$/, "")); return true },
     saveProfile: async lessons => { if (!NICK() || !window.siteNotes) return false; (lessons && lessons.length ? lessons : [LESSON]).forEach(les => lessonPages(les).forEach(p => mirP.add(p)));
       clearTimeout(mirT); return await doMirror() }, net: () => ({ mode: NET.mode, st: NET.st, links: [...NET.links.values()].filter(l => l.ok).map(l => l.who || l.skey || l.id) })
   };
-  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=11"; document.head.appendChild(css);
+  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=12"; document.head.appendChild(css);
   document.body.appendChild(layer); document.body.appendChild(plus); document.body.appendChild(bdL);
   css.onload = () => render();
   const ro = window.ResizeObserver ? new ResizeObserver(relayout) : null; if (ro && PG()) ro.observe(PG());
