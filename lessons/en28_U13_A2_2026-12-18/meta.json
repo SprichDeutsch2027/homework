@@ -1,0 +1,295 @@
+{
+ "slug": "en28_U13_A2_2026-12-18",
+ "date": "2026-12-18",
+ "date_h": "18.12.2026",
+ "id": "en28_U13",
+ "level": "A2",
+ "title": "Pets · lesson 13",
+ "stufe": "A2",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "a pet /pɛt/",
+   "tr": "домашнее животное",
+   "ex": "Do you have a pet?",
+   "ext": "У тебя есть домашнее животное?",
+   "k": "c"
+  },
+  {
+   "w": "a puppy /ˈpʌpi/; puppies",
+   "tr": "щенок",
+   "ex": "The puppy is sleeping.",
+   "ext": "Щенок спит.",
+   "k": "c"
+  },
+  {
+   "w": "a kitten /ˈkɪtn/",
+   "tr": "котёнок",
+   "ex": "The kitten is very small.",
+   "ext": "Котёнок очень маленький.",
+   "k": "c"
+  },
+  {
+   "w": "a hamster /ˈhæmstər/",
+   "tr": "хомяк",
+   "ex": "My hamster eats seeds.",
+   "ext": "Мой хомяк ест семечки.",
+   "k": "c"
+  },
+  {
+   "w": "a guinea pig /ˈɡɪni pɪɡ/",
+   "tr": "морская свинка",
+   "ex": "A guinea pig has no tail.",
+   "ext": "У морской свинки нет хвоста.",
+   "k": "c"
+  },
+  {
+   "w": "a cage /keɪdʒ/",
+   "tr": "клетка (для животного)",
+   "ex": "The cage is clean.",
+   "ext": "Клетка чистая.",
+   "k": "c"
+  },
+  {
+   "w": "a bowl /boʊl/",
+   "tr": "миска",
+   "ex": "Put water in the bowl.",
+   "ext": "Налей воды в миску.",
+   "k": "c"
+  },
+  {
+   "w": "dry food /draɪ fuːd/",
+   "f": "uncountable",
+   "tr": "сухой корм",
+   "ex": "I buy dry food for my cat.",
+   "ext": "Я покупаю сухой корм для кота.",
+   "k": "c"
+  },
+  {
+   "w": "fur /fɝː/",
+   "f": "uncountable",
+   "tr": "шерсть (животного), мех",
+   "ex": "Her cat has soft fur.",
+   "ext": "У её кота мягкая шерсть.",
+   "k": "c"
+  },
+  {
+   "w": "a leash /liːʃ/",
+   "tr": "поводок",
+   "ex": "The dog is on a leash.",
+   "ext": "Собака на поводке.",
+   "k": "c"
+  },
+  {
+   "w": "a collar /ˈkɑːlər/",
+   "tr": "ошейник",
+   "ex": "The collar is red.",
+   "ext": "Ошейник красный.",
+   "k": "c"
+  },
+  {
+   "w": "a treat /triːt/",
+   "tr": "лакомство",
+   "ex": "Give him a treat.",
+   "ext": "Дай ему лакомство.",
+   "k": "c"
+  },
+  {
+   "w": "feed /fiːd/ – fed – fed",
+   "tr": "кормить",
+   "ex": "I feed my cat at home.",
+   "ext": "Я кормлю кота дома.",
+   "k": "c"
+  },
+  {
+   "w": "stroke /stroʊk/",
+   "tr": "гладить (животное)",
+   "ex": "She strokes the kitten.",
+   "ext": "Она гладит котёнка.",
+   "k": "c"
+  },
+  {
+   "w": "bark /bɑːrk/; bark at",
+   "tr": "лаять",
+   "ex": "The dog barks at cars.",
+   "ext": "Собака лает на машины.",
+   "k": "c"
+  },
+  {
+   "w": "look after /lʊk ˈæftər/ (look after him)",
+   "tr": "присматривать за",
+   "ex": "I look after her cat.",
+   "ext": "Я присматриваю за её котом.",
+   "k": "s"
+  },
+  {
+   "w": "a litter box /ˈlɪtər bɑːks/",
+   "tr": "кошачий лоток",
+   "ex": "Clean the litter box.",
+   "ext": "Почисти лоток.",
+   "k": "s"
+  },
+  {
+   "w": "house-trained /ˈhaʊs treɪnd/",
+   "tr": "приученный к туалету",
+   "ex": "Our puppy is house-trained.",
+   "ext": "Наш щенок приучен к туалету.",
+   "k": "s"
+  },
+  {
+   "w": "fetch /fɛtʃ/",
+   "tr": "приносить (брошенный предмет)",
+   "ex": "My dog loves to fetch.",
+   "ext": "Моя собака любит приносить палку.",
+   "k": "s"
+  },
+  {
+   "w": "bite /baɪt/ – bit – bitten",
+   "tr": "кусать(ся)",
+   "ex": "The puppy bites my shoes.",
+   "ext": "Щенок кусает мою обувь.",
+   "k": "s"
+  },
+  {
+   "w": "a cat door /kæt dɔːr/",
+   "tr": "дверца для кошки",
+   "ex": "Our cat uses the cat door.",
+   "ext": "Наш кот пользуется дверцей для кошки.",
+   "k": "s"
+  },
+  {
+   "w": "clean up after /kliːn ʌp ˈæftər/",
+   "tr": "убирать за",
+   "ex": "Clean up after your dog.",
+   "ext": "Убирай за своей собакой.",
+   "k": "s"
+  },
+  {
+   "w": "run away /rʌn əˈweɪ/ – ran – run",
+   "tr": "убегать",
+   "ex": "My cat ran away once.",
+   "ext": "Мой кот однажды убежал.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "a pet",
+   "uk": "домашня тварина",
+   "ru": "домашнее животное"
+  },
+  {
+   "w": "a puppy",
+   "uk": "цуценя",
+   "ru": "щенок"
+  },
+  {
+   "w": "a kitten",
+   "uk": "кошеня",
+   "ru": "котёнок"
+  },
+  {
+   "w": "a hamster",
+   "uk": "хом'як",
+   "ru": "хомяк"
+  },
+  {
+   "w": "a guinea pig",
+   "uk": "морська свинка",
+   "ru": "морская свинка"
+  },
+  {
+   "w": "a cage",
+   "uk": "клітка",
+   "ru": "клетка"
+  },
+  {
+   "w": "a bowl",
+   "uk": "миска",
+   "ru": "миска"
+  },
+  {
+   "w": "dry food",
+   "uk": "сухий корм",
+   "ru": "сухой корм"
+  },
+  {
+   "w": "fur",
+   "uk": "шерсть, хутро",
+   "ru": "шерсть, мех"
+  },
+  {
+   "w": "a leash",
+   "uk": "повідець",
+   "ru": "поводок"
+  },
+  {
+   "w": "a collar",
+   "uk": "нашийник",
+   "ru": "ошейник"
+  },
+  {
+   "w": "a treat",
+   "uk": "ласощі",
+   "ru": "лакомство"
+  },
+  {
+   "w": "feed",
+   "uk": "годувати",
+   "ru": "кормить"
+  },
+  {
+   "w": "stroke",
+   "uk": "гладити",
+   "ru": "гладить"
+  },
+  {
+   "w": "bark",
+   "uk": "гавкати",
+   "ru": "лаять"
+  },
+  {
+   "w": "look after",
+   "uk": "доглядати за",
+   "ru": "присматривать за"
+  },
+  {
+   "w": "a litter box",
+   "uk": "котячий лоток",
+   "ru": "кошачий лоток"
+  },
+  {
+   "w": "house-trained",
+   "uk": "привчений до туалету",
+   "ru": "приученный к туалету"
+  },
+  {
+   "w": "fetch",
+   "uk": "приносити (кинутий предмет)",
+   "ru": "приносить (брошенный предмет)"
+  },
+  {
+   "w": "bite",
+   "uk": "кусати",
+   "ru": "кусать"
+  },
+  {
+   "w": "a cat door",
+   "uk": "дверцята для кота",
+   "ru": "дверца для кошки"
+  },
+  {
+   "w": "clean up after",
+   "uk": "прибирати за",
+   "ru": "убирать за"
+  },
+  {
+   "w": "run away",
+   "uk": "тікати",
+   "ru": "убегать"
+  }
+ ]
+}
