@@ -71,7 +71,16 @@ DE_IC = {"fragen": "wer?", "praesens": "-st", "plural": "-en", "akkusativ": "den
          "war_hatte": "war", "komparativ": "-er", "adj_ein": "gut-", "konnektoren": "denn", "wortstellung": "V2", "dieser": "dies", "hin_her": "hin", "indefinit": "man"}
 
 # 18.12: дополнительные строки к шпаргалкам тем Грамматики (по ошибкам на уроках) — дописываются в конец таблицы темы
-DE_ADD = {"perfekt": [["trennbar", "eingeschaltet, zugenommen, ausgeliehen"], ["{в конце||у кінці}", "Ich habe den Fernseher eingeschaltet."]]}
+DE_ADD = {"perfekt": [["trennbar", "eingeschaltet, zugenommen, ausgeliehen"], ["{в конце||у кінці}", "Ich habe den Fernseher eingeschaltet."]],
+          # 18.12 (вечер): порядок Dat/Akk ×7 (de91) + Dativ Pl. -n ×3 (de90, de91) — по объяснению преподавателя
+          "dativ": [["Pl. + -n", "mit den Zuschauern, den Freunden"],
+                    ["{сначала Dat., потом Akk.||спочатку Dat., потім Akk.}", "Can erklärt ihr die Spülmaschine."],
+                    ["{Akk. — местоимение → он раньше||Akk. — займенник → він раніше}", "Can erklärt sie ihr. · Ich gebe es dir."]],
+          # 18.12 (вечер): отделяемая приставка в длинном предложении ×7 (de90, de91, de54)
+          "trennbar": [["rausbringen", "Bei uns bringt ihn jeder einmal pro Woche raus."], ["aussehen", "Er sieht fast wie ein Student aus."],
+                       ["{приставка — в самый конец||префікс — у самий кінець}", "Ich schaue die Serie weiter."]],
+          # 18.12 (вечер): wenig/weniger ×10 (a2_4) + so … wie / als ×3 (de54)
+          "komparativ": [["wenig", "weniger", "am wenigsten"], ["{так же, как / чем||так само, як / ніж}", "so groß wie ihre Mutter", "größer als ihre Mutter"]]}
 EN_ADD = {}
 
 EN_BASE = [

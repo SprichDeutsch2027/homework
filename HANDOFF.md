@@ -2619,6 +2619,17 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
   из случайных перестановок кирпичиков засчитываются только верные (просмотрено ~100). Известное: часть редких, но верных порядков не засчитывается
   («Im Museum arbeitet seit Mai ein Nachbar von mir») — проверка строже, чем можно. Версии: sdcheck.js?v=2, play.js?v=59.
 
+## 18.12.2026 (вечер) — 📋 таблицы-подсказки: ✎ Dativ, ✎ Trennbare Verben, ✎ Komparativ (ежедневная задача «таблицы круга», 21:36)
+- Только данные (идёт урок — js не трогали): строки в `DE_ADD` (tools/tips_build.py) → words/data/tips/de.json. Новых значков нет (DE 33, EN 26).
+- **✎ g-dativ** (A2): «Pl. + -n — mit den Zuschauern, den Freunden» · «{сначала Dat., потом Akk.} — Can erklärt ihr die Spülmaschine.» · «{Akk. — местоимение → он раньше} — Can erklärt sie ihr. · Ich gebe es dir.»
+  Почему: «порядок слов: местоимения (Akk/Dat)» ×7 (de91, сам исправил 1) — объяснение преподавателя «обычно сначала Dativ, потом Akkusativ; но если Akkusativ — местоимение, то наоборот»; «Dativ» ×3 в 2 уроках (der Zuschauer → den Zuschauern).
+- **✎ g-trennbar** (A1): rausbringen — Bei uns bringt ihn jeder einmal pro Woche raus. · aussehen — Er sieht fast wie ein Student aus. · {приставка — в самый конец} — Ich schaue die Serie weiter.
+  Почему: «отделяемая приставка» ×7 в 3 уроках (de90, de91, de54), ни разу не исправлено самим; объяснения «raus в конец», «aus уходит в конец». В таблице были только короткие фразы.
+- **✎ g-komparativ** (A2): wenig — weniger — am wenigsten · {так же, как / чем} — so groß wie ihre Mutter — größer als ihre Mutter.
+  Почему: «wenig/weniger» ×10 (a2_4, «мало — wenig; меньше — weniger»), «so … wie / als» ×3 (de54).
+- Проверка: tips_build.py (кириллица), Playwright de91_U13_B1 (uk) и a2_4_A2 (ru) ?play=1, 1440x900 и 1366x768 — три таблицы открываются целиком в окне, без прокрутки, язык один; значки как утром.
+- Откатить: убрать ключ "dativ" / "trennbar" / "komparativ" из DE_ADD и `python3 tools/tips_build.py` (или скажите «убери строки из таблицы g-dativ»).
+
 ## 18.12.2026 — 📋 таблицы-подсказки: + «Satzklammer» (satz, A2), ✎ Perfekt (ежедневная задача «таблицы круга»)
 - **+ satz** (DE_BASE, A2, значок «V…V», g = wortstellung — зажигается на ошибках порядка слов вместе с g-wortstellung): схема «1 · 2 (глагол) · середина · конец» и 5 предложений с уроков,
   где ошибались: Im Probemonat kannst du alles testen (de90) · Für den Anschlussflug müssen wir … sein (de80) · … größer geworden als ihre Mutter (de54) · Can hat … gestern nicht erklärt (de91) · Heute Abend schaltet Can den Fernseher ein.
