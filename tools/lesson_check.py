@@ -274,6 +274,7 @@ def _same(a, b, tl):
             if 2 <= k <= 5 and len(x) - k > 4: A2.add(x[:k] + x[k + 2:])
         A |= A2
     if any(len(x) >= 6 and len(y) >= 6 and _lev(x, y) <= 2 for x in A for y in B): return True
+    if any(len(x) >= 4 and len(y) > len(x) + 1 and y.endswith(x) for x in A for y in B): return True      # отделяемая приставка в предложении: «Wir ___ zusammen» → leben (zusammenleben)
     for x in A:
         for y in B:
             n = min(len(x), len(y), 4)
