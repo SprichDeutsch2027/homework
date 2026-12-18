@@ -2878,9 +2878,23 @@
   function hvSim(H, K) {                       // доля слов ключа, сказанных по порядку (с допуском на 1–2 буквы)
     let j = 0, m = 0; for (const k of K) { const i = H.slice(j).findIndex(h => rdEq(k, h)); if (i >= 0) { m++; j += i + 1 } } return K.length ? m / Math.max(K.length, H.length) : 0;
   }
+  /* 18.12 (просьба преподавателя): вместо значка «✓🎤» у пункта — лёгкая изморозь по внутреннему краю круга (у обоих экранов: hvMark идёт и собеседнику).
+     Изморозь нарастает от края бумаги внутрь (~1 с), держится и тает (~5 с всего). Без круга (телефон, лист) — иней по краю самого пункта.
+     Метка .sd-gm-hv у пункта остаётся (невидимая): по ней урок знает, что пункт уже сказан. */
+  let hvFr = null, hvFrT = 0;
+  function hvFrost(it) {
+    const R_ = window.sdRing;
+    if (!R_ || !R_.on || !R_.R) { if (!it) return; it.classList.remove("sd-hv-ice"); void it.offsetWidth; it.classList.add("sd-hv-ice"); setTimeout(() => it.classList.remove("sd-hv-ice"), 4300); return }
+    if (!hvFr) { hvFr = document.createElement("div"); hvFr.className = "sd-hv-frost"; hvFr.setAttribute("aria-hidden", "true"); document.body.appendChild(hvFr) }
+    const rx = R_.Rx || R_.R, ry = R_.R;
+    Object.assign(hvFr.style, { left: Math.round(R_.cx - rx) + "px", top: Math.round(R_.cy - ry) + "px", width: Math.round(2 * rx) + "px", height: Math.round(2 * ry) + "px" });
+    hvFr.style.setProperty("--fw", Math.round(Math.max(26, ry * .13)) + "px");
+    hvFr.classList.remove("on"); void hvFr.offsetWidth; hvFr.classList.add("on");
+    clearTimeout(hvFrT); hvFrT = setTimeout(() => hvFr && hvFr.classList.remove("on"), 5400);
+  }
   function hvMark(g, it, peer) {
-    if (!it || it.querySelector(".sd-gm-hv")) return; const b = document.createElement("span"); b.className = "sd-gm-hv"; b.textContent = "✓🎤";
-    b.title = lang() === "ru" ? "Сказано верно" : "Сказано правильно"; it.appendChild(b); fxPulse(it, "fx-win", 1300);
+    if (!it || it.querySelector(".sd-gm-hv")) return; const b = document.createElement("span"); b.className = "sd-gm-hv"; b.hidden = true;
+    b.title = lang() === "ru" ? "Сказано верно" : "Сказано правильно"; it.appendChild(b); fxPulse(it, "fx-win", 1300); if (g === G[cur]) hvFrost(it);
     if (!peer) try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { hv: { ex: g.num, it: hvNum(it) } } })) } catch (e) { }
   }
   function hvBricks(it, key) {                 // кирпичики по порядку ключа (жадно, длинные куски первыми)
@@ -3116,7 +3130,7 @@
     window.addEventListener("resize", () => { if (MENU) { menuClose() } });
     window.__gm.go = go; window.__gm.ck = k => ckGo(k); window.__gm.groups = G; window.__gm.mode = setMode; window.__gm.menu = menuOpen;
     /* 18.12: для прогона урока перед занятием (tools/test/lesson_run.py) — те же функции проверки, что видит ученик */
-    window.__gm.t = { sameWord, gapCtx, ctxTrim, keyEntry, keyForm, keyAll, fxState, fxItem, bkState, itemKey, bkText, enX, gapKey };
+    window.__gm.t = { sameWord, gapCtx, ctxTrim, keyEntry, keyForm, keyAll, fxState, fxItem, bkState, itemKey, bkText, enX, gapKey, hvFrost };
   }
   { let did = false; const s = () => { if (!did) { did = true; start(); vInit() } };
     if ((window.__ia && window.__ia.ready) || (!window.__iaLayer && document.readyState === "complete")) s();
@@ -3268,7 +3282,17 @@ html.fx .page .gm-show .gap.ia-w.fx-wr{color:#A93E2C!important;background:rgba(2
 .page .gap[data-ph].gm-phe:focus::before{color:rgba(70,92,125,.26)}
 }
 /* 15.12: 📖 чтение вслух — место чтения, «изморозь» по краю круга с бликом солнца */
-.sd-gm-hv{display:inline-block;margin-left:6px;padding:0 6px;border-radius:999px;background:#E3F4EC;color:#2F9E6E;font-size:.78em;font-weight:700;vertical-align:middle}
+.sd-gm-hv{display:none!important}
+@property --fk{syntax:"<number>";inherits:false;initial-value:0}
+.sd-hv-frost{position:fixed;z-index:60;pointer-events:none;border-radius:50%;opacity:0;--fw:40px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .68 0 0 0 0 .86 0 0 0 3.6 -1.72'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.025 .5' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .56 0 0 0 0 .73 0 0 0 0 .9 0 0 0 3 -1.3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23a)'/%3E%3Cg transform='rotate(38 100 100)'%3E%3Crect x='-60' y='-60' width='320' height='320' filter='url(%23b)' opacity='.95'/%3E%3C/g%3E%3C/svg%3E") 0 0/200px 200px,radial-gradient(closest-side,rgba(205,226,245,0) 72%,rgba(196,221,243,.55) 94%,rgba(232,243,252,.9) 100%);
+  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - var(--fw) * var(--fk) - 1px),#000 calc(100% - 1px),transparent 100%);
+  mask:radial-gradient(closest-side,transparent calc(100% - var(--fw) * var(--fk) - 1px),#000 calc(100% - 1px),transparent 100%);filter:drop-shadow(0 0 1px rgba(150,190,225,.6))}
+.sd-hv-frost.on{animation:sdHvFr 5.4s cubic-bezier(.25,.7,.3,1) forwards}
+@keyframes sdHvFr{0%{opacity:0;--fk:0}20%{opacity:1;--fk:1}62%{opacity:.95;--fk:1}100%{opacity:0;--fk:.55}}
+.sd-hv-ice{animation:sdHvIce 4.3s ease-out}
+@keyframes sdHvIce{0%{box-shadow:inset 0 0 0 0 rgba(170,205,235,0)}20%,60%{box-shadow:inset 0 0 0 1px rgba(160,198,232,.75),inset 0 0 16px 2px rgba(196,222,245,.95)}100%{box-shadow:inset 0 0 0 0 rgba(170,205,235,0)}}
+@media (prefers-reduced-motion:reduce){.sd-hv-frost.on{animation-duration:3s}}
 /* 16.12: прочитанное не подсвечивается; 📖 активен — изморозь круга мягко мерцает */
 .sd-gm-frost.on .fr-c{animation:frIn 1.6s cubic-bezier(.2,.8,.2,1) both,frGlim 3.4s ease-in-out 1.6s infinite}
 .sd-gm-frost.on::before{animation:frGlim2 3.4s ease-in-out 1.6s infinite}
