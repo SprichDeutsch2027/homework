@@ -2196,7 +2196,7 @@
      сказал верный вариант [A / B] — он нажимается; неверное — не вписывается. Всё уходит собеседнику обычной синхронизацией (слой interact.py),
      а место чтения и «слушаю» — сообщением gm {rd}. Пока слушает — по внутреннему краю круга «изморозь» с бликом солнца (у обоих).
      В видеоуроке 📖 преподавателя включает чтение у ученика (слушается голос ученика). */
-  var RD = { auto: true, autoFail: false, isAuto: false, on: false, g: null, seq: null, sr: null, base: [], pos: 0, anchor: 0, fills: new Set(), sentAt: 0, peer: null, peerAt: 0, map: [], prevI: [], mapAt: 0, shadow: false, sh: false, shAt: 0, shFail: false, flw: null };
+  var RD = { auto: false, autoFail: false, isAuto: false, on: false, g: null, seq: null, sr: null, base: [], pos: 0, anchor: 0, fills: new Set(), sentAt: 0, peer: null, peerAt: 0, map: [], prevI: [], mapAt: 0, shadow: false, sh: false, shAt: 0, shFail: false, flw: null };
   const RDT = { ru: { btn: "Читать вслух — Sprich-Kern слушает", stop: "Остановить чтение вслух", unsup: "Этот браузер не умеет слушать речь — открой урок в Chrome, Edge или Safari",
       mic: "Нет доступа к микрофону — разреши его в браузере", stu: "Sprich-Kern слушает ученика…", me: "Sprich-Kern слушает — читай вслух", sErr: "У ученика не включилось чтение вслух: ",
       deny: "Браузер не дал микрофон этой странице: нажмите значок слева от адреса → «Микрофон» → «Разрешить» и обновите страницу",
@@ -2345,7 +2345,8 @@
   }
   /* в видеоуроке у преподавателя 📖 всегда включает чтение у УЧЕНИКА (слушается его голос), а не свой микрофон */
   function meetRole() { try { const M = window.parent.sdMeet; return M && M.role || "" } catch (e) { return "" } }
-  /* 15.12: 📖 по умолчанию включён у ученика в видеоуроке (компьютер с Chrome / Edge): в каждом упражнении, где он есть, слушание начинается само.
+  /* 18.12 (решение преподавателя): 📖 по умолчанию ВЫКЛЮЧЕН и «тени» нет — включается кнопкой 📖 у преподавателя (дальше — как раньше: само в каждом упражнении до выключения).
+     15.12–17.12 было: 📖 по умолчанию включён у ученика в видеоуроке (компьютер с Chrome / Edge): в каждом упражнении, где он есть, слушание начинается само.
      Преподаватель выключает 📖 — до конца урока (RD.auto), включает — снова само. На телефоне и планшете — только кнопкой (распознавание мешает звонку). */
   function rdAutoTick() {
     if (!IN_MEET || (RD.on && !RD.shadow) || !SRC || meetRole() === "t" || ROLE === "t") return;
@@ -2354,7 +2355,7 @@
     const g = G[cur];
     if (RD.auto && !RD.autoFail && g && ON && rdCan(g)) { rdStart(g, true); return }
     /* 16.12: 📖 выключен — «тень», если у преподавателя идёт 🧠 (он присылает sh раз в 30 с) */
-    const want = RD.sh && Date.now() - RD.shAt < 150e3 && !RD.shFail && !!g;
+    const want = false && RD.sh && Date.now() - RD.shAt < 150e3 && !RD.shFail && !!g;      // 18.12: «тень» выключена (решение преподавателя)
     if (want && !RD.on) rdStart(g, true, true); else if (!want && RD.shadow) rdStop(true);
     if (RD.shadow && g) RD.g = g;
   }

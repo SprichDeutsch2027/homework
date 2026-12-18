@@ -26,7 +26,7 @@
     let who = ""; try { const m = JSON.parse(sessionStorage.getItem("sd_mn_mskey") || "null"); who = (m && m.who) || "" } catch (e) { }
     const r = (window.sdMeetRoom && window.sdMeetRoom()) || {}; return String(who || r.who || r.lb || S().code || "").slice(0, 40);
   }
-  const enabled = () => { const k = stuKey(); return !!k && LS("sd_hear_" + k) === "1" };      // 18.12 (решение преподавателя): снова выключен по умолчанию (Mac тормозил на уроках); включить — в ⚙ для этого ученика (16–17.12 был включён у всех)
+  const enabled = () => { const k = stuKey(); return !!k && LS("sd_hear_" + k) !== "0" };      // 🧠 включён у всех по умолчанию (16.12; 18.12 преподаватель подтвердил: «слух включи обязательно»); выключить — в ⚙ для этого ученика
 
   async function health(force) {
     if (!force && Date.now() - H.hAt < 30000) return H.health;

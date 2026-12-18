@@ -123,9 +123,11 @@ try:
         ok(gaps(tp)[1] == "living rom", f"правка ученика видна учителю: {gaps(tp)[:2]}")
         typein(sp, 1, "living room"); sp.evaluate(f"() => {F}.document.activeElement.blur()"); sp.wait_for_timeout(2500)
         ok(gaps(tp)[1] == "living room", f"исправление ученика видно учителю: {gaps(tp)[:2]}")
-        # 📖 по умолчанию включён у ученика (15.12); учитель выключает и включает снова
-        on0 = sp.evaluate(f"() => {F}.__rd.st().on")
-        ok(on0, "📖 сам включился у ученика (по умолчанию)")
+        # 18.12 (решение преподавателя): 📖 по умолчанию ВЫКЛЮЧЕН у ученика; учитель включает, выключает и включает снова
+        tp.wait_for_timeout(4000)
+        ok(not sp.evaluate(f"() => {F}.__rd.st().on"), "📖 сам НЕ включился у ученика (по умолчанию выключен)")
+        tp.evaluate(f"() => {{ const b = [...{F}.document.querySelectorAll('.sd-gm-rb')].find(x => x.textContent === '📖'); b.click() }}"); tp.wait_for_timeout(1500)
+        ok(sp.evaluate(f"() => {F}.__rd.st().on"), "📖 учителя включил слушание у ученика")
         tp.evaluate(f"() => {{ const b = [...{F}.document.querySelectorAll('.sd-gm-rb')].find(x => x.textContent === '📖'); b.click() }}"); tp.wait_for_timeout(4500)
         ok(not sp.evaluate(f"() => {F}.__rd.st().on"), "📖 учителя выключил у ученика (и само больше не включается)")
         tp.evaluate(f"() => {{ const b = [...{F}.document.querySelectorAll('.sd-gm-rb')].find(x => x.textContent === '📖'); b.click() }}"); tp.wait_for_timeout(1500)
@@ -161,8 +163,9 @@ try:
         g0 = gaps(sp)[:5]; n0 = len(tp.evaluate("() => window.__rdl || []"))
         sp.evaluate(f"() => {F}.__say('nice whats that Grandma Rose asks thats the bathroom', true)"); sp.wait_for_timeout(2500)
         rl = tp.evaluate("() => window.__rdl || []")
-        ok(stS["on"] and stS["sh"] and gaps(sp)[:5] == g0 and not tp.evaluate(f"() => {F}.document.documentElement.classList.contains('gm-rd')") and len(rl) > n0,
-           f"«тень» 📖: слушает {stS}, ничего не вписано ({gaps(sp)[:5]}), у учителя изморози нет, фраза ушла в дневник ({len(rl) - n0})")
+        # 18.12 (решение преподавателя): «тени» больше нет — при выключенном 📖 браузер ученика не слушает
+        ok(not stS["on"] and not stS["sh"] and gaps(sp)[:5] == g0 and not tp.evaluate(f"() => {F}.document.documentElement.classList.contains('gm-rd')"),
+           f"«тень» 📖 выключена: не слушает {stS}, ничего не вписано ({gaps(sp)[:5]}), у учителя изморози нет")
         if errs: bad("JS: " + "; ".join(errs[:3]))
         tc.close(); sc.close(); br.close()
 except SystemExit: pass
