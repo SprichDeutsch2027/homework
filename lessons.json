@@ -1,5 +1,16 @@
 [
 {
+"slug": "de13_U11_Starter_2026-12-18",
+"title": "Im Supermarkt: Abteilungen & Produkte · урок 11",
+"stufe": "Starter",
+"level": "Starter",
+"date": "2026-12-18",
+"date_h": "18.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true
+},
+{
 "slug": "de86_U7_A2_2026-12-18",
 "title": "Städtereise & Museum · урок 7",
 "stufe": "A2",
@@ -22,16 +33,6 @@
 "part1": true,
 "part2": true,
 "part3": true
-},
-{
-"slug": "de13_U11_Starter_2026-12-18",
-"title": "Im Supermarkt: Abteilungen & Produkte · урок 11",
-"stufe": "Starter",
-"level": "Starter",
-"date": "2026-12-18",
-"date_h": "18.12.2026",
-"lang": "ru",
-"part1": true
 },
 {
 "slug": "de10_U7_A1_2026-12-18",
