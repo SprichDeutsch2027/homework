@@ -948,10 +948,13 @@
   async function rxWatch(c) {
     if (c._rxBusy) return; c._rxBusy = true; const n = await rxCount(c); c._rxBusy = false;
     if (n < 0 || (S.call !== c && !(S.B && S.B.call === c))) return; const now = Date.now();
-    if (n > (c._rx || 0)) { c._rx = n; c._rxAt = now; if (c._rxOff) { c._rxOff = false; if (S.call === c) warn("") } return }
+    if (n > (c._rx || 0)) { if (c._rxG) { c._rxG = 0; if (S.call === c) send({ t: "rxg", ms: now - c._rxAt }) }   // 19.12: пауза прошла сама — в журнал (ev rx_gap)
+      c._rx = n; c._rxAt = now; if (c._rxOff) { c._rxOff = false; if (S.call === c) warn("") } return }
     if (c._rx > 0 && now - c._rxAt > (+LS("sd_meet_rxms") || (S.role === "s" ? 2000 : 1200))) {   // sd_meet_rxms — только для проверки; преподаватель — раньше:
                                                                      // новое соединение со знакомством звонок не трогает, а пришедшее в эти доли секунды сервер придержит
-      if (S.role === "s") { c._rx = 0; sigRefresh(); lost(true, "rx") }
+      /* 19.12 (контроль связи 18.12: 13 из 13 перезвонов ученика — «2 с без пакетов» при живом ICE, у преподавателя приём шёл; каждый — 2–10 с тишины):
+         ученик на 2 с только готовит новое соединение, перезванивает — если пакетов нет 4 с (sd_meet_rxms2 — для проверки) */
+      if (S.role === "s") { if (now - c._rxAt > (+LS("sd_meet_rxms2") || 4000)) { c._rx = 0; c._rxG = 0; sigRefresh(); lost(true, "rx") } else if (!c._rxG) { c._rxG = 1; sigRefresh() } }
       else if (!c._rxOff) { c._rxOff = true; sigRefresh(); if (S.call === c) warn(t("lost")) } }   // преподаватель: ученик замолчал — готовим новое соединение, он перезвонит
   }
 
@@ -1236,6 +1239,7 @@
     else if (m.t === "net" && S.role === "t") { const n = netClean(m.n); if (n) { NM.peer = n; NM.peerAt = Date.now() } }      // 🩺 замеры связи ученика
     else if (m.t === "netd" && S.role === "t") { const d = m.d && typeof m.d === "object" ? m.d : {}; boxEv({ ev: "drop_s", ago: Math.round((Date.now() - (+d.at || Date.now())) / 1000), st: String(d.st || "").slice(0, 16), on: d.on !== false, nev: d.ev && typeof d.ev === "object" ? { ty: String(d.ev.ty || "").slice(0, 12), ago: Math.round((Date.now() - (+d.ev.at || 0)) / 1000) } : null, me: netClean(d.me),
       cause: String(d.cause || "").slice(0, 16), ice: String(d.ice || "").slice(0, 16), rxs: isFinite(+d.rxs) ? Math.max(-1, Math.min(3600, +d.rxs)) : -1 }) }
+    else if (m.t === "rxg" && S.role === "t") boxEv({ ev: "rx_gap", ms: Math.max(0, Math.min(60000, Math.round(+m.ms) || 0)) })   // 19.12: у ученика 2–4 с не было пакетов, но связь вернулась сама
     else if (m.t === "pos" && S.role === "t") { if (S.sPage && m.u) { S.sPage.u = String(m.u); S.sPage.pos = m.pos || null } }
     else if (m.t === "go" && S.role === "s") { const x = okPath(m.u); if (x) { goPos(x.pathname + x.search + x.hash, m.pos, true); if (!m.lead) toast(t("opened")) } }
     if (S.role === "t" && S.B && /^(hl|hlx|mn)$/.test(m.t)) sendTo(S.B.conn, m);       // 👥 мелок и пометки первого ученика — второму
@@ -1628,6 +1632,7 @@
      подсказка всплывает на 9 с (одна причина — не чаще раза в 3 мин), цифры обеих сторон и диагноз — в окошке качества (SD/HD);
      в «чёрный ящик» урока (box.js → «слух» на Mac) — ev "net" раз в 30 с и при смене диагноза, ev "drop" при обрыве (что было перед ним),
      ev "drop_s" — что было у ученика перед обрывом (он присылает после перезвона: был ли офлайн, сменилась ли сеть).
+     ev "rx_gap" {ms} (19.12) — у ученика 2–4 с не было пакетов, но связь вернулась без перезвона.
      Ученику — только своя подсказка на его языке (слабый интернет на отправку, устройство перегружено). Само снижение качества — как раньше (adaptOne). */
   const NT = {
     uk: { qS: "Учень", qMe: "Ви", up: "↑", dn: "↓", relay: "через посередника", bg: "вкладку згорнуто",
