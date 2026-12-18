@@ -1018,3 +1018,5 @@ html:not([data-theme=dark]) body[data-key^="b2t-"] :is(.pill,.card h3 .let){back
 .arr-cap.go{animation:arCap .3s ease-out}
 @keyframes arCap{from{opacity:0;transform:translateY(4px)}}
 @media (prefers-reduced-motion:reduce){.arr-cap.go,.arr-card.arr-ic{animation:none}}
+
+.sacc-outq{margin-top:18px;padding:12px;border:1px solid var(--sd-line);border-radius:14px;background:#FFF7F8}.sacc-outq p{margin:0 0 6px;font-size:14px;line-height:1.45}.sacc-outq .sacc-out{margin-top:6px}

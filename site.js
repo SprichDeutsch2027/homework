@@ -361,7 +361,7 @@
       lpart: ["Работай на странице урока — все разделы сайта на панели с разделами, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=53"].forEach((h, i) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; hold("css" + i);
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=54"].forEach((h, i) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; hold("css" + i);
     l.onload = () => { fitBar(); crBar(); rel("css" + i) }; l.onerror = () => rel("css" + i); document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -1669,7 +1669,7 @@
   const AT = {
     uk: { btn: "Увійти", login: "Вхід", reg: "Реєстрація", nick: "Нік", pass: "Пароль", pass2: "Пароль ще раз", go: "Увійти", make: "Зареєструватися",
           toReg: "Немає облікового запису? Зареєструватися", toLogin: "Вже є обліковий запис? Увійти", why: "Увійди — і прогрес, слова в Кошику й домашки збережуться на будь-якому пристрої.",
-          note: "Пароль зберігається зашифрованим. Забув пароль — напиши викладачу.", out: "Вийти", hi: n => `Привіт, ${n}!`, me: "Мій прогрес",
+          note: "Пароль зберігається зашифрованим. Забув пароль — напиши викладачу.", out: "Вийти з акаунта", outQ: "Вийти з акаунта на цьому пристрої? Уроки, Кошик і нотатки зникнуть з екрана до наступного входу.", outYes: "Так, вийти", stay: "Ні, залишитися", hi: n => `Привіт, ${n}!`, me: "Мій прогрес",
           lessons: "Пройдені уроки (надіслано домашку)", noLessons: "Поки немає — надішли домашку уроку, і він з'явиться тут.", basket: "Кошик", train: "Тренажер", words: "слів",
           wait: "Зачекай…", close: "Закрити", same: "Паролі не збігаються",
           err: { nick: "Нік: 2–30 літер або цифр", pass: "Пароль: щонайменше 6 символів", taken: "Цей нік уже зайнятий — увійди або обери інший", nouser: "Такого ніка немає — зареєструйся",
@@ -1677,7 +1677,7 @@
           needKeep: "Увійди, щоб слова залишилися у твоєму Кошику", needNote: "Увійди, щоб нотатка збереглася в Нотатках" },
     ru: { btn: "Войти", login: "Вход", reg: "Регистрация", nick: "Ник", pass: "Пароль", pass2: "Пароль ещё раз", go: "Войти", make: "Зарегистрироваться",
           toReg: "Нет учётной записи? Зарегистрироваться", toLogin: "Уже есть учётная запись? Войти", why: "Войди — и прогресс, слова в Корзинке и домашки сохранятся на любом устройстве.",
-          note: "Пароль хранится зашифрованным. Забыл пароль — напиши преподавателю.", out: "Выйти", hi: n => `Привет, ${n}!`, me: "Мой прогресс",
+          note: "Пароль хранится зашифрованным. Забыл пароль — напиши преподавателю.", out: "Выйти из аккаунта", outQ: "Выйти из аккаунта на этом устройстве? Уроки, Корзинка и заметки пропадут с экрана до следующего входа.", outYes: "Да, выйти", stay: "Нет, остаться", hi: n => `Привет, ${n}!`, me: "Мой прогресс",
           lessons: "Пройденные уроки (отправлена домашка)", noLessons: "Пока нет — отправь домашку урока, и он появится здесь.", basket: "Корзинка", train: "Тренажёр", words: "слов",
           wait: "Подожди…", close: "Закрыть", same: "Пароли не совпадают",
           err: { nick: "Ник: 2–30 букв или цифр", pass: "Пароль: минимум 6 символов", taken: "Этот ник уже занят — войди или выбери другой", nouser: "Такого ника нет — зарегистрируйся",
@@ -1703,7 +1703,7 @@
   async function accData(keys) {
     const a = accGet(); if (!a) return null;
     const r = await accCall({ type: "get", tok: a.tok, keys });
-    if (!r.ok) { if (r.err === "session") accDrop(true); return null }
+    if (!r.ok) { if (r.err === "session") sessLost(); return null }
     return r.data || {};
   }
   const putQ = {};
@@ -1712,7 +1712,7 @@
     const body = typeof val === "string" ? val : JSON.stringify(val);
     clearTimeout(putQ[key]);
     return new Promise(res => { putQ[key] = setTimeout(() => accCall(Object.assign({ type: "put", tok: a.tok, key, data: body }, extra || {}))
-      .then(r => { if (r && r.err === "session") accDrop(true); res(!!(r && r.ok)) }).catch(() => res(false)), 400) });
+      .then(r => { if (r && r.err === "session") sessLost(); res(!!(r && r.ok)) }).catch(() => res(false)), 400) });
   }
   const jparse = (s, d) => { try { return s ? JSON.parse(s) : d } catch (e) { return d } };
   const saved = () => jget("sd_saved");                 // «Корзинка» вошедшего ученика (копия облака)
@@ -1766,6 +1766,14 @@
       LS("sd_lessons", JSON.stringify(m)); if (lsSig(m) !== lsSig(l || {})) accPut("lessons", m) }
     window.dispatchEvent(new CustomEvent("sd-acc-data"));
   }
+  /* 18.12: ответ «session» мог быть случайным — переспрашиваем сервер через 1,5 с и выходим, только если вход правда недействителен */
+  let sessChk = null;
+  function sessLost() {
+    if (sessChk) return sessChk;
+    return sessChk = new Promise(res => setTimeout(res, 1500)).then(async () => { const a = accGet(); if (!a) return;
+      const r = await accCall({ type: "me", tok: a.tok }).catch(() => null); if (r && r.err === "session" && accGet() && accGet().tok === a.tok) accDrop(true) })
+      .finally(() => { sessChk = null });
+  }
   /* выход: на этом устройстве не остаётся ничего от ученика (общий компьютер в классе) */
   function accDrop(expired) {
     const a = accGet(); if (a && !expired) accCall({ type: "logout", tok: a.tok }).catch(() => { });
@@ -1797,7 +1805,11 @@
         <div class="sacc-links"><a href="${BASE}basket.html">🧺 ${t.basket} <b>${sv}</b></a><a href="${BASE}notes.html">${svg("notes")} ${T[lang()].notes} <b>${ntGet().items.length}</b></a></div>
         <h3>${t.lessons}</h3>${ls.length ? `<ul class="sacc-ls">${ls.map(x => `<li><a href="${BASE}${escH(x.file || "")}">${escH(x.title || x.id)}</a><small>${escH([x.score, x.date].filter(Boolean).join(" · "))}</small></li>`).join("")}</ul>` : `<p class="sacc-mute">${t.noLessons}</p>`}
         <button class="sacc-out" type="button">${t.out}</button></div>`;
-      mod.querySelector(".sacc-out").onclick = () => accDrop(false);
+      mod.querySelector(".sacc-out").onclick = e => {      // 18.12: «Вийти» путали с «закрыть» — сначала спрашиваем
+        const b = e.currentTarget, box = document.createElement("div"); box.className = "sacc-outq";
+        box.innerHTML = `<p>${t.outQ}</p><button class="sacc-go" type="button" data-a="stay">${t.stay}</button><button class="sacc-out" type="button" data-a="out">${t.outYes}</button>`;
+        box.onclick = ev => { const x = ev.target.closest("[data-a]"); if (!x) return; if (x.dataset.a === "out") accDrop(false); else { box.replaceWith(b); close() } };
+        b.replaceWith(box); box.querySelector("[data-a=stay]").focus() };
       ptsBoard(mod.querySelector(".spt-board"), true);
       mod.querySelector(".spt-hide input").onchange = async e => { const h = e.target.checked; if (!(await ptsReady())) return;
         const r = await accCall({ type: "ptsopt", tok: a.tok, hide: h }).catch(() => null); if (r && r.ok) { const o = ptsGet(); o.srv = Object.assign(o.srv || {}, { hide: h }); ptsSet(o); ptsBoard(mod.querySelector(".spt-board"), true) } };
@@ -1968,7 +1980,7 @@
     ptsBusy = true; const send = o.q.slice(0, 60);
     try { const r = await accCall({ type: "pts", tok: a.tok, ev: send });
       if (r && r.ok) { o = ptsGet(); const sent = new Set(send.map(e => e.k)); o.q = o.q.filter(e => !sent.has(e.k)); o.srv = { tot: r.tot, wk: r.wk, rank: r.rank, n: r.n, hide: !!r.hide, at: Date.now() }; ptsSet(o); ptsBadge() }
-      else if (r && r.err === "session") accDrop(true) } catch (e) { }
+      else if (r && r.err === "session") sessLost() } catch (e) { }
     ptsBusy = false; if (ptsGet().q.length) setTimeout(ptsFlush, 4000);
   }
   function ptsBadge() {
