@@ -35,6 +35,11 @@ v8 (16.12, «чёрный ящик» урока — план «Sprich-Kern на 
   ночная расшифровка (tape_loop)           → data/<день>/<ученик>.tchx {id, text, lang, words} — когда Mac свободен (как ночной переслух),
                                              язык определяется сам (преподаватель говорит по-русски, по-украински и по-немецки вперемешку).
 
+v19 (18.12, решение преподавателя): модель подсказок (Qwen, /hint) выключена — на уроке 18.12 она давала ~3 подсказки в минуту и держала видеокарту:
+  распознавание ждало её по 3–6,5 с, очередь фраз доходила до 25 с; ученица сама сказала подсказанное ИИ слово 10 раз из 52.
+  CFG "hints_ai": False → /hint сразу {"ok": false, "err": "off"}, модель не грузится. Включить обратно — "hints_ai": true в kern.json.
+  На сайте (hear.js v8) 🧠 снова выключен по умолчанию — включается в ⚙ для ученика.
+
 v18 (18.12, контроль связи 17.12: фразы 2–6 с распознаются всё дольше — медиана 3,2 → 3,55 → 4,1 с за 15–17.12, и почти не зависят от длины):
   в строке «фраза …» после «мс» — откуда время: [очередь N мс · модель N мс (загрузка перед фразой, 0 — уже была) · ждал MLX N мс · подсказка N зн · base|ft].
   То же в записи фразы: "tm": {q, load, lock, pr}. Только замер — распознавание не меняется. Строку по-прежнему читает «фраза <ученик> <длина> с → <мс> мс».
@@ -61,7 +66,7 @@ v13 (17.12, просьба преподавателя «днём Mac не гру
 """
 import base64, datetime, http.server, io, json, os, queue, re, shutil, socketserver, subprocess, sys, threading, time, traceback, urllib.parse, urllib.request, uuid, wave
 
-V = 18
+V = 19
 BASE = os.path.dirname(os.path.abspath(__file__))
 for _p in (os.path.join(BASE, "tools"), BASE):
     if os.path.isfile(os.path.join(_p, "kernlib.py")) and _p not in sys.path: sys.path.insert(0, _p)
@@ -241,7 +246,7 @@ HSYS = ("You are Sprich-Kern, a helper in a {L} lesson for adult learners (nativ
         "Answer ONLY with a JSON array of strings.\n"
         "Example — learner said: \"Mein Wohnzimmer ist groß und\" → [\"hell\", \"das Sofa\", \"gemütlich\", \"das Fenster\", \"der Teppich\", \"schön\"]")
 def llm_hint(d):
-    if not CFG.get("llm"): return {"ok": False, "err": "off"}
+    if not CFG.get("llm") or not CFG.get("hints_ai", False): return {"ok": False, "err": "off"}      # v19: подсказки ИИ выключены (решение преподавателя 18.12)
     if LLM["busy"]: return {"ok": False, "err": "busy"}
     LLM["busy"] = True
     try:

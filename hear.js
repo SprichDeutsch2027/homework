@@ -26,7 +26,7 @@
     let who = ""; try { const m = JSON.parse(sessionStorage.getItem("sd_mn_mskey") || "null"); who = (m && m.who) || "" } catch (e) { }
     const r = (window.sdMeetRoom && window.sdMeetRoom()) || {}; return String(who || r.who || r.lb || S().code || "").slice(0, 40);
   }
-  const enabled = () => { const k = stuKey(); return !!k && LS("sd_hear_" + k) !== "0" };      // 16.12 (просьба преподавателя): включён у всех по умолчанию; выключить — в ⚙ для этого ученика
+  const enabled = () => { const k = stuKey(); return !!k && LS("sd_hear_" + k) === "1" };      // 18.12 (решение преподавателя): снова выключен по умолчанию (Mac тормозил на уроках); включить — в ⚙ для этого ученика (16–17.12 был включён у всех)
 
   async function health(force) {
     if (!force && Date.now() - H.hAt < 30000) return H.health;
@@ -159,6 +159,7 @@
     /* 💭 наводящие слова при говорении (play.js hnAsk): маленькая языковая модель на этом Mac (hear.py /hint). Не зависит от переключателя 🧠:
        сюда приходит только текст, который распознал 📖 у ученика. «Слуха» нет — тихо null, остаются подсказки по правилам. */
     async hint(p) {
+      return null;                                                     // 18.12 (решение преподавателя): подсказки ИИ выключены — остаются подсказки по правилам и ключу
       const h = await health(); if (!h) return null;
       try { return await (await fetch(API + "/hint", { method: "POST", body: JSON.stringify(p), signal: AbortSignal.timeout(20000) })).json() } catch (e) { return null }
     },
