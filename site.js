@@ -376,7 +376,7 @@
     let n = 0, any = false; const now = Date.now(), d = new Date(), dk = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     ["de", "en"].forEach(l => { let S = null; try { S = JSON.parse(localStorage.getItem("sd_wd_" + l) || "null") } catch (e) { } if (!S || !S.w) return; any = true;
       for (const k in S.w) { const r = S.w[k]; if (r && r.b > 0 && r.due <= now) n++ }
-      if (l === (localStorage.getItem("sd_wd_tl") || "de")) { const g = S.goal || {}, per = Math.max(5, Math.ceil((g.n || 100) / Math.max(1, g.d || 2))); n += Math.max(0, per - ((S.day || {})[dk] || 0)) } });
+      if (l === (localStorage.getItem("sd_wd_tl") || "de")) { const g = S.goal || {}, per = g.pd || Math.max(5, Math.ceil((g.n || 100) / Math.max(1, g.d || 2))); n += Math.max(0, per - ((S.day || {})[dk] || 0)) } });
     return { n, any };
   }
   const wdBtn = () => { const c = wdCount(), w = where(), m = location.pathname.match(/\/lessons\/([^/]+)\//), ru_ = lang() === "ru", t = ru_ ? "Слова-спринт: учить слова" : "Слова-спринт: вчити слова";
@@ -3860,7 +3860,7 @@
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     const reg = () => navigator.serviceWorker.register(BASE + "sw.js", { scope: BASE }).catch(() => { });
     document.readyState === "complete" ? setTimeout(reg, 1500) : addEventListener("load", () => setTimeout(reg, 1500), { once: true }) }
-  if (where().key === "lpart" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mn.js?v=21"; s.defer = true; document.body.appendChild(s) }
+  if (where().key === "lpart" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mn.js?v=22"; s.defer = true; document.body.appendChild(s) }
   /* самопроверка ЕПД (.sc-bar, 13.12): после «Проверить» кнопка становится «Скрыть ответы» — повторное нажатие прячет ключ (раньше ответы раскрывались и не закрывались) */
   document.addEventListener("click", e => {
     const c = e.target.closest && e.target.closest(".sc-chk"); if (!c || c.disabled) return; const bar = c.closest(".sc-bar"), k = bar && bar.querySelector(".sc-key");

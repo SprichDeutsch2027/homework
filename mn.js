@@ -116,7 +116,10 @@
   /* ---------- сховище ---------- */
   let ROLE = "s";                                         // "t" — викладач, "s" — учень (і будь-хто без ролі)
   const KEY = (p, sk) => "sd_mn:" + p + (sk ? "|" + sk : "");
-  const load = k => { const o = jp(LS(k), null); return o && Array.isArray(o.items) ? o : { items: [] } };
+  const AIL = new Map();                                  // 18.12: строка (исходная и исправленная) → перевод, проверенный ИИ
+  const ailK = s_ => String(s_ || "").toLowerCase().replace(/\s+/g, " ").trim();
+  const aiLearn = it => { if (it && it.v && Array.isArray(it.v.l)) it.v.l.forEach(e => { if (e && e.w && (e.uk || e.ru)) { AIL.set(ailK(e.w), e); if (e.s) AIL.set(ailK(e.s), e) } }) };
+  const load = k => { const o = jp(LS(k), null); if (o && Array.isArray(o.items)) { o.items.forEach(aiLearn); return o } return { items: [] } };
   const store = (k, o) => { o.items = o.items.slice(-MAXN); LS(k, JSON.stringify(o)) };
   const stamp = it => it.ed || it.at || 0;
   const clip = (s, n) => String(s == null ? "" : s).slice(0, n);
@@ -129,6 +132,10 @@
     if (a.x != null && a.y != null && isFinite(+a.x) && isFinite(+a.y)) { o.a.x = Math.round(Math.max(-600, Math.min(1600, +a.x))); o.a.y = Math.round(Math.max(-400, Math.min(6000, +a.y))) }   // 04.12: место, где написали (от левого верхнего угла строки)
     /* 05.12: c — колір помітки (0…7) або маркера дошки; r — переклад, виправлений вручну; w — запис на дошці вправи (px, py — місце в тисячних частках дошки) */
     if (it.c != null && isFinite(+it.c)) o.c = Math.max(0, Math.min(7, +it.c | 0));
+    /* 18.12: v — проверка ИИ (✨ Gemini у преподавателя): h — отпечаток проверенного текста, l — строки {s исходное, w исправленное, uk, ru, n — что исправлено}, keep — правку текста отменили; v0 — текст до правки ИИ */
+    if (it.v && typeof it.v === "object" && Array.isArray(it.v.l)) { const l = it.v.l.slice(0, 8).map(e => ({ s: clip(e && e.s, 160), w: clip(e && e.w, 160), uk: clip(e && e.uk, 200), ru: clip(e && e.ru, 200), n: clip(e && e.n, 160) })).filter(e => e.w);
+      o.v = { h: clip(it.v.h, 16), at: +it.v.at || 0, l }; if (it.v.keep) o.v.keep = 1 }
+    if (typeof it.v0 === "string" && it.v0) o.v0 = clip(it.v0, MAXT);
     if (typeof it.r === "string" && it.r.trim()) o.r = clip(it.r, 600);
     if (it.w) { o.w = it.w === 2 ? 2 : 1; o.px = Math.max(0, Math.min(980, +it.px | 0)); o.py = Math.max(0, Math.min(980, +it.py | 0)) }
     if (o.w === 2 && it.ai) { const r = aiClean(it.ai); if (r) o.ai = r; else o.w = 1 }   // 05.12: ✨ AI-нотатка (переклад і 2 приклади)
@@ -226,6 +233,7 @@
   const rLines = it => String(it.r || "").split("\n").map(x => x.replace(/^\s*(→|->)\s*/, "").trim()).filter(Boolean);
   function trLine(line) {
     if (FIX[fixK(line)]) return Promise.resolve(FIX[fixK(line)]);
+    { const e = AIL.get(ailK(line)); const v = e && (e[L()] || e.uk || e.ru); if (v) return Promise.resolve(v) }      // 18.12: проверено ИИ — важнее автоматического
     const k = L() + "|" + TL + "|" + line; if (TRC.has(k)) return TRC.get(k);
     if (TRD[k]) { const v = Promise.resolve(TRD[k]); TRC.set(k, v);
       if (TRD[k].startsWith("≈")) tr1(line, 20000).then(r => { if (r && r.x) trdPut(k, String(r.x)) });   // по словах — спробуємо ще раз цілим реченням на наступний раз
@@ -270,6 +278,11 @@
     return `${v(0)}px ${v(1)}px ${v(2)}px ${v(3)}px / ${v(4)}px ${v(5)}px ${v(6)}px ${v(7)}px`;
   }
   const canTr = it => mine(it) || ROLE === "t";
+  function aiNote(it) {                                   // ✨ что исправил ИИ (+ ↩ вернуть, у преподавателя)
+    const ns = it.v && it.v.l ? it.v.l.filter(e => e.n).map(e => e.n) : []; if (!ns.length && !it.v0) return "";
+    const tt = L() === "ru" ? { t: "Проверено ИИ", u: "Вернуть, как было написано" } : { t: "Перевірено ШІ", u: "Повернути, як було написано" };
+    return `<div class="smn-ai" title="${esc(tt.t)}">✨ ${esc(ns.join(" · ") || tt.t)}${it.v0 && ROLE === "t" ? ` <button type="button" data-mn="aiundo" title="${esc(tt.u)}" aria-label="${esc(tt.u)}">↩</button>` : ""}</div>`;
+  }
   function card(it) {
     const tt = t(), m = mine(it), del = m || ROLE === "t", ed = m, k = ` k${colOf(it)}`, sh = ` style="--shape:${shapeOf(it.id)}"`;
     if (sureId === it.id) return `<div class="smn-c${k} ${it.by === "t" ? "bt" : "bs"}" data-id="${esc(it.id)}"${sh}><div class="smn-t">${esc(tt.del)}?</div><div class="smn-row"><button class="smn-b" data-mn="nosure">${esc(tt.cancel)}</button><button class="smn-b dan" data-mn="del">${esc(tt.sure)}</button></div></div>`;
@@ -277,7 +290,7 @@
     const trEd = canTr(it) && foreign(it.t).length ? ` data-mn="tred" role="button" tabindex="0" title="${esc(tt.trEdit)}"` : "";
     return `<div class="smn-c${k} ${it.by === "t" ? "bt" : "bs"}${m ? " mine" : ""}" data-id="${esc(it.id)}" tabindex="0"${sh}>
       <div class="smn-h"${m ? ` title="${esc(tt.drag)}"` : ""}><b>${esc(whoOf(it))}</b><small>${hhmm(it.at)}</small><span class="smn-sp"></span>${ed ? `<button type="button" data-mn="edit" title="${esc(tt.edit)}" aria-label="${esc(tt.edit)}">✏️</button>` : ""}${del ? `<button type="button" data-mn="ask" title="${esc(tt.del)}" aria-label="${esc(tt.del)}">🗑</button>` : ""}</div>
-      <div class="smn-t" lang="${foreign(it.t).length ? TL : ""}">${esc(it.t)}</div><div class="smn-tr${trEd ? " can" : ""}" data-tr="${esc(it.id)}"${trEd}></div></div>`;
+      <div class="smn-t" lang="${foreign(it.t).length ? TL : ""}">${esc(it.t)}</div><div class="smn-tr${trEd ? " can" : ""}" data-tr="${esc(it.id)}"${trEd}></div>${aiNote(it)}</div>`;
   }
   function edBox(v, by, it) {
     const tt = t(), c = draft && draft.c != null ? draft.c : colOf(it || { id: (draft && draft.nid) || "new" }), id0 = (it && it.id) || (draft && draft.nid) || "new";
@@ -316,6 +329,7 @@
   let rT = 0;
   const relayout = () => { cancelAnimationFrame(rT); rT = requestAnimationFrame(() => { layout(); bdPos() }) };
   function render() {
+    try { if (ROLE === "t") { clearTimeout(VET.rq); VET.rq = setTimeout(() => { try { vetQueue(itemsOf(allKeys(PAGE), false)) } catch (e) { } }, 600) } } catch (e) { }      // 18.12: ✨ проверка ИИ новых и изменённых заметок
     badge();
     shift(); bdRender();
     if (!active()) { layer.innerHTML = ""; R.classList.remove("sd-mn-wide"); if (popP) popRefresh(); return }
@@ -668,7 +682,8 @@ The input is in ${tl} or in ${l1}. Return ONLY JSON: {"w": "...", "tr": "...", "
 - "ex": exactly 2 short, natural ${tl} example sentences (A2–B1) that use "w", the most typical uses first; "t" is the ${l1} translation of each sentence.
 ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : ""}Input: """${q}"""`;
   }
-  async function gemini(q) {
+  const gemini = q => gemJSON(aiPrompt(q), aiClean);
+  async function gemJSON(P, cleanF) {
     const key = LS("sd_ai_key"); if (!key) { const e = new Error("nokey"); e.code = "nokey"; throw e }
     const ms = [...new Set([LS("sd_ai_m2"), ...AIM].filter(Boolean))]; let last = null;
     const ask = async (m, think) => {                        // think — просимо модель думати якнайменше (швидше); не приймає — без цього
@@ -676,7 +691,7 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
       if (think) gc.thinkingConfig = /gemini-2\./.test(m) ? { thinkingBudget: 0 } : { thinkingLevel: /lite/.test(m) ? "minimal" : "low" };
       try { const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, { method: "POST", signal: ac.signal,
           headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-          body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: aiPrompt(q) }] }], generationConfig: gc }) });
+          body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: P }] }], generationConfig: gc }) });
         return { r, j: await r.json().catch(() => null) } }
       catch (e) { const x = new Error((e && e.name) + ": " + (e && e.message)); x.code = e && e.name === "AbortError" ? "slow" : "net"; throw x }
       finally { clearTimeout(tm) }
@@ -692,9 +707,71 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
       if (LS("sd_ai_m2") !== m) LS("sd_ai_m2", m);
       const s = ((j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || []).filter(p => !p.thought).map(p => p.text || "").join("").replace(/^\s*```(?:json)?|```\s*$/g, "");
       let o = null; try { o = JSON.parse(s) } catch (e) { const k = s.match(/\{[\s\S]*\}/); if (k) try { o = JSON.parse(k[0]) } catch (x) { } }
-      const res = aiClean(o); if (!res) { const e = new Error("parse"); e.code = "parse"; throw e } return res;
+      const res = cleanF(o); if (!res) { const e = new Error("parse"); e.code = "parse"; throw e } return res;
     }
     const e = new Error("model " + last); e.code = "err"; throw e;
+  }
+  /* ---------- ✨ 18.12: ИИ проверяет заметки и доску (просьба преподавателя: «автоматический перевод лагает или не находит перевода») ----------
+     На компьютере преподавателя с ключом Gemini (тот же, что у ✨ AI-нотаток): каждая строка заметки или доски на языке урока — слово, выражение
+     или «слово — перевод» — уходит лёгкой модели (lite). Она исправляет ошибку в самом слове (опечатка, большая буква, артикль, sich, предлог),
+     даёт перевод на украинский и русский и коротко пишет, что исправлено. Перевод ИИ показывается вместо автоматического у обоих (поле v синхронизируется),
+     исправленное слово заменяет написанное в заметке преподавателя (↩ — вернуть как было), заметки ученика не переписываются — только перевод.
+     Слова с переводом ИИ идут в «⚡ Слова-спринт» (sprint.html) без автоматического словаря. */
+  const VET = { q: new Set(), busy: false, t: 0, off: 0 };
+  const vetOn = () => ROLE === "t" && !!LS("sd_ai_key") && Date.now() > VET.off;
+  const vh = s_ => fnv(String(s_ || "").trim());
+  const CYRX = /[А-Яа-яЁёІіЇїЄєҐґ]/, LATX = /[A-Za-zÄÖÜäöüß]{2}/;
+  function vetLines(text) {
+    return String(text || "").split("\n").map(x => x.trim().replace(/^[-–—•*·\d.)\s]+(?=[A-Za-zÄÖÜäöüß])/, "")).filter(Boolean).map(x => {
+      const m = x.match(/^([^А-Яа-яЁёІіЇїЄєҐґ]*?[A-Za-zÄÖÜäöüß][^А-Яа-яЁёІіЇїЄєҐґ]*?)\s+[—–=:-]\s+([А-Яа-яЁёІіЇїЄєҐґ'’(].*)$/);
+      if (m) return { f: m[1].trim(), tr: m[2].trim() };
+      return LATX.test(x) && !CYRX.test(x) && x.length <= 160 ? { f: x, tr: "" } : null }).filter(Boolean).slice(0, 8);
+  }
+  function vetQueue(items) {
+    if (!vetOn()) return;
+    (items || []).forEach(it => { if (!it || it.x || it.w === 2 || it.w === 3 || !it.t) return; if (it.v && it.v.h === vh(it.t)) return; if (!vetLines(it.t).length) return; VET.q.add(it.id) });
+    if (VET.q.size) { clearTimeout(VET.t); VET.t = setTimeout(vetRun, 1500) }
+  }
+  const vetClean = o => o && Array.isArray(o.l) ? o : null;
+  function vetPrompt(ls) {
+    const tl = LNG[TL] || "German", l1 = LNG[L1()] || "Ukrainian";
+    return `You check vocabulary notes that a ${tl} teacher wrote on the lesson board for adult students whose native language is ${l1}.
+Each numbered line is a ${tl} word or expression, sometimes with the teacher's translation after "→".
+Return ONLY JSON: {"l": [{"i": 1, "w": "...", "uk": "...", "ru": "...", "fix": "...", "trbad": false}, ...]} — one object per line, same numbers.
+- "w": the same ${tl} word or expression, corrected ONLY if it contains a mistake: spelling, umlaut, capital letters${TL === "de" ? ", wrong or missing article or gender of a noun (a single noun always with der/die/das), missing \"sich\", wrong preposition or case after it" : ", wrong verb form or spelling (British or American spelling is fine)"}. Keep the teacher's wording, word order and form when it is correct. Never translate it, never add comments or brackets to it.
+- "uk": a short natural Ukrainian translation as in a good dictionary (1–3 meanings, comma separated). Only Ukrainian, never Russian words.
+- "ru": the same translation in Russian.
+- "fix": "" if the line was correct; otherwise 2–6 words in ${l1} saying what was corrected (e.g. "артикль: die", "опечатка", "з великої літери").
+- "trbad": true only if the teacher's own translation is wrong for this word or expression.
+Lines:
+${ls.map((x, i) => `${i + 1}. ${x.f}${x.tr ? " → " + x.tr : ""}`).join("\n")}`;
+  }
+  const vlev = (a, b) => { a = a.toLowerCase(); b = b.toLowerCase(); const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length] };
+  const vArt = s_ => s_.replace(/^(der|die|das|sich|to|the|a|an)\s+/i, "").replace(/\s+sich$/i, "");
+  const vSmall = (a, b) => { const x = vArt(a), y = vArt(b); return vlev(x, y) <= Math.max(2, Math.round(Math.max(x.length, y.length) * .34)) };   // правка, а не другое слово
+  async function vetRun() {
+    if (VET.busy) return; VET.busy = true;
+    try {
+      for (const id of [...VET.q]) {
+        VET.q.delete(id); if (!vetOn()) break;
+        const it = itemsOf(allKeys(PAGE), true).find(x => x.id === id); if (!it || it.x) continue;
+        const ls = vetLines(it.t); if (!ls.length) continue; const h0 = vh(it.t);
+        let o = null; try { o = await gemJSON(vetPrompt(ls), vetClean) } catch (e) { if (e.code === "key" || e.code === "nokey" || e.code === "limit") VET.off = Date.now() + 10 * 60e3; continue }
+        const l = ls.map((x, i) => { const r = o.l.find(y => +y.i === i + 1) || o.l[i] || {}, w = String(r.w || x.f).replace(/\s+/g, " ").trim().slice(0, 160);
+          return { s: x.f, w, uk: String(r.uk || "").trim().slice(0, 200), ru: String(r.ru || "").trim().slice(0, 200), n: String(r.fix || "").trim().slice(0, 160), tr: x.tr, bad: !!r.trbad } });
+        touch(id, x => {
+          if (vh(x.t) !== h0) return; const keep = !!(x.v && x.v.keep);                                    // пока ИИ думал, заметку изменили — проверим заново
+          let t2 = x.t;
+          if (x.by === "t" && !keep) l.forEach(e => {
+            if (e.w && e.w !== e.s && vSmall(e.w, e.s)) t2 = t2.replace(e.s, e.w);
+            if (e.tr && e.bad) { const nt = L1() === "ru" ? e.ru : e.uk; if (nt) t2 = t2.replace(e.tr, nt) } });
+          if (t2 !== x.t) { if (!x.v0) x.v0 = x.t; x.t = clip(t2, MAXT) }
+          x.v = { h: vh(x.t), at: Date.now(), l: l.map(e => ({ s: e.s, w: vSmall(e.w, e.s) ? e.w : e.s, uk: e.uk, ru: e.ru, n: e.n })) }; if (keep) x.v.keep = 1;
+          aiLearn(x);
+        });
+      }
+    } finally { VET.busy = false; if (VET.q.size) { clearTimeout(VET.t); VET.t = setTimeout(vetRun, 800) } }
   }
   const aiWhy = e => { const tt = t(), m = { key: tt.aiBad, limit: tt.aiLimit, net: tt.aiNet, slow: tt.aiSlow, parse: tt.aiParse }[e && e.code] || tt.aiErr;
     const d = e && e.message && !["parse", "nokey"].includes(e.message) ? String(e.message).slice(0, 160) : ""; return d ? m + " (" + d + ")" : m };
@@ -1010,6 +1087,7 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
   function act(b) {
     const a = b.dataset.mn, c = b.closest("[data-id]"), id = c && c.dataset.id;
     if (a === "save") return saveDraft(b.closest(".smn-ed").querySelector("textarea").value);
+    if (a === "aiundo" && id) return touch(id, x => { if (x.v0) { x.t = x.v0; delete x.v0 } x.v = Object.assign({}, x.v || { l: [] }, { h: vh(x.t), keep: 1 }) });
     if (a === "cancel") return cancelDraft();
     if (a === "edit" && id) { const it = view().find(x => x.id === id); if (it) startDraft(it.a, id); return }
     if (a === "tred" && id) { const it = view().find(x => x.id === id); if (it && canTr(it)) startDraft(it.a, id, true); return }
@@ -1626,11 +1704,21 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
     const out = []; if (!rg.card) return out;
     const L_ = itemsOf(viewKeys(PAGE)).filter(it => { if (!rimIn(it)) return false; const el = resolve(it.a); return !!(el && rg.card.contains(el)) }).sort((x, y) => x.at - y.at);
     if (!L_.length) return out;
-    const HALF = 60, rows = [0, 1, 2].map(k => ({ a: (rg.Rx || rg.R) - 24 - k * 27, b: rg.R - 24 - k * 27, used: 0, L: [] }));
-    L_.slice(-6).forEach(it => { const r0 = rows[0], span = arcLen(r0.a, r0.b, 180 - HALF, 180 + HALF), t = rimFit(rimTxt(it), "in", span * .96), w = rimLen(t, "in") + 26;
-      const row = rows.find(r => r.used + w <= arcLen(r.a, r.b, 180 - HALF, 180 + HALF)) || null; if (!row) return; row.L.push({ it, t, w }); row.used += w });
-    rows.forEach(r => { if (!r.L.length) return; let th = arcTo(r.a, r.b, 180, r.used / 2, 1);      // ліворуч від низу на половину ряду
-      r.L.forEach(x => { const t1 = arcTo(r.a, r.b, th, x.w, -1); out.push({ it: x.it, t: x.t, d: arcD(rg.cx, rg.cy, r.a, r.b, th, t1), cls: "in", cur: true }); th = t1 }) });
+    /* 18.12 (скриншот преподавателя «wie ist dei▬Urlaub»): надпись не ложится под точки страниц упражнения и кнопки внизу круга — эти места пропускаются */
+    const obs = [...document.querySelectorAll(".sd-gm-ck,.sd-gm-prev,.sd-gm-ok,.sd-fx-beads,.sd-gm-gauge")].filter(e => !e.hidden && e.getClientRects().length && getComputedStyle(e).visibility !== "hidden")
+      .map(e => e.getBoundingClientRect()).filter(r => r.width > 2 && r.height > 2).map(r => [r.left - 10, r.top - 8, r.right + 10, r.bottom + 8]);
+    const hit = (a, b, th) => [0, 10, 20].some(k => { const [x, y] = ePt(rg.cx, rg.cy, a - k, b - k, th); return obs.some(o => x > o[0] && x < o[2] && y > o[1] && y < o[3]) });
+    const HALF = 60, rows = [0, 1, 2].map(k => { const r = { a: (rg.Rx || rg.R) - 24 - k * 27, b: rg.R - 24 - k * 27, segs: [], si: 0, th: 0 };
+      let s0 = null; for (let th = 180 + HALF; th >= 180 - HALF; th -= .5) { const ok = !hit(r.a, r.b, th);           // слева направо по низу круга
+        if (ok && s0 === null) s0 = th; if ((!ok || th <= 180 - HALF) && s0 !== null) { const e = ok ? th : th + .5; if (s0 - e > 4) r.segs.push([s0, e]); s0 = null } }
+      r.th = r.segs.length ? r.segs[0][0] : 0; return r });
+    L_.slice(-6).forEach(it => {
+      for (const r of rows) {
+        while (r.si < r.segs.length) { const [s0, e0] = r.segs[r.si]; if (r.th > s0) r.th = s0;
+          const room = arcLen(r.a, r.b, r.th, e0), t = rimFit(rimTxt(it), "in", room - 10), w = rimLen(t, "in") + 26;
+          if (t.length > 6 && w <= room) { const t1 = arcTo(r.a, r.b, r.th, w, -1); out.push({ it, t, d: arcD(rg.cx, rg.cy, r.a, r.b, r.th, t1), cls: "in", cur: true }); r.th = t1; return }
+          r.si++; if (r.si < r.segs.length) r.th = r.segs[r.si][0] }
+      } });
     return out;
   }
   /* складені (і з інших вправ / частин) — по ободку зовнішнього кола: середня лінія між меню сайту й краєм примарного кола; праворуч, потім ліворуч, згори вниз */
@@ -1746,13 +1834,14 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
   window.siteMN = {
     menu, link: on => meetLink(!!on), recv: m => { try { m = JSON.parse(JSON.stringify(m)) } catch (e) { return } const l = NET.links.get("meet"); if (l) recv(m, l); else if (m && m.op !== "live" && m.op !== "gm") { const q = jp(LS("sd_mn_inbox"), []); q.push(m); LS("sd_mn_inbox", JSON.stringify(q.slice(-200))) } },
     view, add: (el, s) => { const a = anchorOf(el); return a ? addNote(a, s) : null }, export: exportText, role: () => ROLE,
+    _vet: { lines: vetLines, role: r => { ROLE = r; render() }, items: () => itemsOf(allKeys(PAGE), true), tr: l => trLine(l) },      // 18.12: для проверки ✨ ИИ-контроля
     /* Sprich Meet (04.12): після відеоуроку — зберегти помітки уроку(ів) учня: файл або профіль («Нотатки») */
     saveFile: async lessons => { const L_ = (lessons && lessons.length ? lessons : [LESSON]); const parts = []; for (const les of L_) parts.push(await exportText(les));
       download(parts.join("\n"), L_[0].replace(/^lessons\//, "").replace(/\/$/, "")); return true },
     saveProfile: async lessons => { if (!NICK() || !window.siteNotes) return false; (lessons && lessons.length ? lessons : [LESSON]).forEach(les => lessonPages(les).forEach(p => mirP.add(p)));
       clearTimeout(mirT); return await doMirror() }, net: () => ({ mode: NET.mode, st: NET.st, links: [...NET.links.values()].filter(l => l.ok).map(l => l.who || l.skey || l.id) })
   };
-  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=10"; document.head.appendChild(css);
+  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=11"; document.head.appendChild(css);
   document.body.appendChild(layer); document.body.appendChild(plus); document.body.appendChild(bdL);
   css.onload = () => render();
   const ro = window.ResizeObserver ? new ResizeObserver(relayout) : null; if (ro && PG()) ro.observe(PG());
