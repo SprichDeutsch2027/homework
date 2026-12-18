@@ -193,6 +193,7 @@ def build(keys, tl="de", plan="", pages=()):
     import key_variants                            # 17.12: метки «weil:», «+R:» перед ответом снимаются, варианты с «…» достраиваются
     key_variants.fix({"ex": res})
     for r in bank_warn(res, pages): warn.append(r)
+    for r in bank_miss(res, pages, tl): warn.append(r)
     G, used = gram_all(tl), []                     # темы Грамматики сайта, что встречаются в уроке: название, уровень, грани (для панели сбоку)
     for o in res.values():
         for g in o.get("gram", []) + [i.get("g") for i in o["a"] if i.get("g")]:
@@ -226,6 +227,81 @@ def bank_warn(res, pages):
             a = it.get("a", ""); w = _noart(a).split()
             if a in bank and len(w) >= 2 and any(x in its.get(i + 1, "").lower().split() for x in w):
                 out.append(f"{num}.{i + 1}: в ключе словарная форма «{a}», а часть её уже стоит в предложении — нужна форма для пропуска")
+    return out
+
+
+_LEM = {}
+def _lemma_db(tl):
+    """словарь «Чтива» (words/data/read/<язык>.json): форма → лемма; F[форма] — номер строки L (L[i][0] — лемма)"""
+    if tl not in _LEM:
+        f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "words", "data", "read", f"{tl}.json")
+        try: d = json.load(open(f, encoding="utf-8")); _LEM[tl] = (d["F"], d["L"])
+        except Exception: _LEM[tl] = ({}, [])
+    return _LEM[tl]
+
+
+def _fold(w):
+    return w.lower().replace("ä", "a").replace("ö", "o").replace("ü", "u").replace("ß", "ss").replace("’", "'")
+
+
+def _lems(w, tl):
+    F, L = _lemma_db(tl); out = {_fold(w)}
+    for v in (w, w.lower(), w[:1].upper() + w[1:]):
+        i = F.get(v)
+        if isinstance(i, int) and 0 <= i < len(L): out.add(_fold(L[i][0]))
+    return out
+
+
+def _lev(a, b):
+    p = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        c = [i]
+        for j, y in enumerate(b, 1): c.append(min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (x != y)))
+        p = c
+    return p[-1]
+
+
+def _same(a, b, tl):
+    """одно слово рамки → форма в ответе: та же лемма или общая основа (≥ 4 букв; у коротких — целиком);
+    причастие с ge- (gebissen ← beißen, angestellt ← anstellen) — без ge- и с разницей до 2 букв"""
+    A, B = _lems(a, tl), _lems(b, tl)
+    if A & B: return True
+    if tl == "de":
+        A2 = set()
+        for x in A:
+            if x.startswith("ge") and len(x) > 5: A2.add(x[2:])
+            k = x.find("ge", 2)
+            if 2 <= k <= 5 and len(x) - k > 4: A2.add(x[:k] + x[k + 2:])
+        A |= A2
+    if any(len(x) >= 6 and len(y) >= 6 and _lev(x, y) <= 2 for x in A for y in B): return True
+    for x in A:
+        for y in B:
+            n = min(len(x), len(y), 4)
+            if len(x) >= 3 and len(y) >= 3 and x[:n] == y[:n] and (n >= 4 or x == y): return True
+    return False
+
+
+ART_W = {"der", "die", "das", "den", "dem", "des", "ein", "eine", "einen", "einem", "einer", "eines", "the", "a", "an", "to", "sich", "etw.", "jdn.", "jdm.", "sb", "sth"}
+
+
+def bank_miss(res, pages, tl="de"):
+    """18.12 (скриншот преподавателя, de10_U7 1.5 п.5): ответ пропуска не из рамки — «Im Park ___ die Sonne» → scheint, а в рамке вместо scheinen стоит
+    die Sonne. Ученик не может ответить; в видеоуроке слово рамки уходит не туда, и дальше не хватает нужных слов. Ответ должен быть формой слова рамки."""
+    import html as H
+    out, body = [], "".join(pages)
+    for num, o in res.items():
+        m = re.search(r'<span class="num">' + re.escape(num) + r'</span>(.*?)(?=<span class="num">|$)', body, re.S)
+        if not m or o.get("m") != "items": continue
+        b = re.search(r'class="box bank"><p>(.*?)</p>', m.group(1), re.S)
+        if not b: continue
+        bank = [H.unescape(re.sub("<[^>]+>", "", x)).strip() for x in b.group(1).split(" · ") if x.strip()]
+        bw = [[w for w in re.findall(r"[\wÄÖÜäöüß'’-]+", x) if w.lower() not in ART_W] for x in bank]
+        for i, it in enumerate(o["a"]):
+            a = it.get("a", "")
+            if not a or re.search(r"[.?!]$", a) and len(a.split()) > 4: continue          # целое предложение — не слово из рамки
+            vs = [a] + list(it.get("alt", []))
+            ok = any(any(_same(w, x, tl) for w in re.findall(r"[\wÄÖÜäöüß'’-]+", v) if w.lower() not in ART_W for ws in bw for x in ws) for v in vs)
+            if not ok: out.append(f"⚠⚠ РАМКА {num}.{i + 1}: ответ «{a}» не из рамки ({' · '.join(bank)}) — в рамке нет нужного слова")
     return out
 
 

@@ -20,11 +20,21 @@ def strip_label(s):
     m = re.match(r"^([^:«»\"]{1,40}):\s+(?=\S)", t)
     if m:
         lab = m.group(1).strip()
-        if (lab.startswith(("+", "⬆", "↺")) or (lab[:1].islower() or re.fullmatch(GRAM + r"(?:\s.*)?", lab)) and not CYR.search(lab)) \
+        if (lab.startswith(("+", "⬆", "↺", "-")) or (lab[:1].islower() or re.fullmatch(GRAM + r"(?:\s.*)?", lab)) and not CYR.search(lab)) \
                 and not re.fullmatch(r"[A-Z]", lab) and len(lab.split()) <= 6:
             t = t[m.end():].strip()
     t = re.sub(r"^" + GRAM + r"\s+(?=[A-ZÄÖÜ])", "", t)            # «Dativ Mein Kollege …» — метка без двоеточия
-    return t
+    # 18.12 (скриншот преподавателя, en28_U13 2.5 п.5–6: верно собранное «Our puppy barks a lot, so I have to stay home.» — «неверно»):
+    # пометки без двоеточия перед ответом — «-s Our puppy…» (грань), «+R Siehst du…», «⬆ Ich habe…», «↺ G03 Muss ich…», «⬆ B1 · Relativsatz (…) — Und was…»
+    for _ in range(3):
+        t0 = t
+        m = re.match(r"^(?:\+R|⬆|↺)(?:\s+(?:[GES]\d{2}|[ABC][12](?:-[ABC][12])?))?\s*·\s*[^—:.?!]{1,90}?(?:\s+—\s+|:\s+)(?=\S)", t)
+        if m: t = t[m.end():]
+        t = re.sub(r"^(?:\+R|⬆|↺)(?:\s+[GES]\d{2})?\s+(?![ABC][12]\b|[GES]\d{2}\b)(?=[A-ZÄÖÜ„“\"'¿¡])", "", t)
+        t = re.sub(r"^-[a-zäöüß]{1,4}\s+(?=[A-ZÄÖÜ])", "", t)
+        t = re.sub(r"^[-•]\s+(?=[A-ZÄÖÜ])", "", t)
+        if t == t0: break
+    return t.strip()
 
 
 # ---------- «…» в варианте ----------

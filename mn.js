@@ -465,12 +465,12 @@
     const hwW = Math.round(Math.max(sw, Math.min(440, rg.cx - Rox - 16)));          // 14.12: ✍ перевірка ДЗ — ширша (текст учня)
     const its = [...bWrap.querySelectorAll(".smn-wb")].filter(b => !b.classList.contains("drag")).map(b => { const id = b.dataset.id, gh = b.classList.contains("ghost"),
       it = gh ? BD.gh.get(id) : bview().find(x => x.id === id), el = it && resolve(it.a); return { b, it, gh, mine: el === rg.card, at: (it && it.at) || 0, L: bdL, rp: it && it.rp } });
-    its.forEach(x => { x.b.hidden = !x.mine || (!x.gh && folded(x.it)); if (!x.b.hidden) x.b.style.width = (x.b.classList.contains("smn-hw") ? hwW : sw) + "px" });   // 17.12: через минуту — значком на призрачном круге
+    its.forEach(x => { x.b.hidden = !x.mine || (!x.gh && (folded(x.it) || rimIn(x.it))); if (!x.b.hidden) x.b.style.width = (x.b.classList.contains("smn-hw") ? hwW : sw) + "px" });   // 17.12: через минуту — значком на призрачном круге
     const notes = [];
     if (layer._g) layer.querySelectorAll(".smn-ln").forEach(x => x.remove());
     if (layer._g) layer._g.forEach((L_, el) => { const box = layer.querySelector(`.smn-g[data-k="${anchorKey(el)}"]`); if (!box) return;
-      box.querySelectorAll(".smn-c[data-id]").forEach(c => { const it = L_.find(x => x.id === c.dataset.id); c.classList.toggle("smn-fold", !!it && folded(it)) });   // 17.12
-      L_ = L_.filter(x => !folded(x));
+      box.querySelectorAll(".smn-c[data-id]").forEach(c => { const it = L_.find(x => x.id === c.dataset.id); c.classList.toggle("smn-fold", !!it && (folded(it) || rimIn(it))) });   // 17.12; 18.12 — и свежая: надписью по краю круга
+      L_ = L_.filter(x => !folded(x) && !rimIn(x));
       const vis = rg.card.contains(el) && el.getClientRects().length > 0 && (L_.length || (draft && !draft.id && draftEl() === el)); box.style.display = vis ? "" : "none";
       if (vis) { box.style.width = sw + "px"; notes.push({ b: box, at: Math.min(...L_.map(x => x.at || 9e15), draft && !draft.id && draftEl() === el ? Date.now() : 9e15), L: layer }) } });
     const fresh = ringCard !== rg.card; ringCard = rg.card;
@@ -1488,6 +1488,9 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
   const foldOk = it => !!it && !it.x && it.w !== 3 && !!(String(it.t || "").trim() || it.ai);
   const foldAt = it => (it.ed || it.at || 0) + FOLD;
   const folded = it => foldOk(it) && Date.now() >= foldAt(it) && !((UNF.get(it.id) || 0) > Date.now()) && !(draft && draft.id === it.id) && !(BD.ed && BD.ed.id === it.id) && !BD.gh.has(it.id);
+  /* 18.12 (просьба преподавателя): свежая помітка / запис дошки (ще не минула хвилина, не редагується, не розгорнута) — не карткою, а написом
+     м'яким («трохи розмитим») рукописним шрифтом по краю внутрішнього кола; через хвилину — тим самим шрифтом по ободку зовнішнього кола (замість значка) і лишається там. */
+  const rimIn = it => foldOk(it) && !folded(it) && !((UNF.get(it.id) || 0) > Date.now()) && !(draft && draft.id === it.id) && !(BD.ed && BD.ed.id === it.id) && !BD.gh.has(it.id);
   const icL = document.createElement("div"); icL.className = "smn-icl"; icL.setAttribute("aria-label", "📌");
   const icPop = document.createElement("div"); icPop.className = "smn-icpop"; icPop.hidden = true; icPop.setAttribute("role", "tooltip");
   const IT = () => L() === "ru" ? { note: "Пометка", board: "Доска", ai: "AI", open: "Нажми — развернуть", go: "Нажми — к упражнению", part: n => `Часть ${n}`, ex: n => `упр. ${n}`,
@@ -1592,21 +1595,87 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
       else L_.push({ it, p, cur: false }) }));
     return L_.sort((x, y) => x.it.at - y.it.at);
   }
+  /* 18.12: напис по дузі. SVG: шлях-дуга еліпса + textPath; θ — кут від верху за годинниковою стрілкою (x = cx + a·sinθ, y = cy − b·cosθ) */
+  const SVGNS = "http://www.w3.org/2000/svg", DEG = Math.PI / 180;
+  const rimSvg = document.createElementNS(SVGNS, "svg"); rimSvg.setAttribute("class", "smn-rim"); rimSvg.setAttribute("aria-hidden", "false");
+  const rimDefs = document.createElementNS(SVGNS, "defs"); rimSvg.appendChild(rimDefs);
+  const rimMeas = document.createElementNS(SVGNS, "text"); rimMeas.setAttribute("class", "smn-rt smn-rtm"); rimSvg.appendChild(rimMeas);
+  const rimTxt = it => { const kind = it.w === 2 || it.ai ? "✨" : it.w ? "🧑‍🏫" : "📌";
+    const s = it.ai && it.ai.q ? it.ai.q + (it.ai.tr ? " — " + it.ai.tr : "") : String(it.t || "");
+    return kind + " " + s.replace(/\s*\n+\s*/g, " · ").replace(/\s+/g, " ").trim() };
+  const RML = new Map();                                    // текст|клас → довжина в px (шрифт довантажився — переміряти)
+  if (document.fonts) { document.fonts.addEventListener && document.fonts.addEventListener("loadingdone", () => { RML.clear(); icLast = ""; try { icDraw(RING()) } catch (e) { } });
+    document.fonts.load && document.fonts.load('21px "SD Caveat"', "Aa Яя Üü").then(() => { RML.clear(); icLast = ""; try { icDraw(RING()) } catch (e) { } }).catch(() => { }) }
+  function rimLen(t, cls) { const k = cls + "|" + t; if (RML.has(k)) return RML.get(k); rimMeas.setAttribute("class", "smn-rt smn-rtm " + cls); rimMeas.textContent = t;
+    let w = 0; try { w = rimMeas.getComputedTextLength() } catch (e) { } if (!w) w = t.length * (cls === "in" ? 10 : 8.6); if (RML.size > 400) RML.clear(); RML.set(k, w); return w }
+  function rimFit(t, cls, max) {                            // обрізати до max px з «…»
+    if (rimLen(t, cls) <= max) return t; let lo = 1, hi = t.length;
+    while (lo < hi) { const m = (lo + hi + 1) >> 1; if (rimLen(t.slice(0, m).trimEnd() + "…", cls) <= max) lo = m; else hi = m - 1 }
+    return t.slice(0, lo).trimEnd() + "…";
+  }
+  const ePt = (cx, cy, a, b, th) => [cx + a * Math.sin(th * DEG), cy - b * Math.cos(th * DEG)];
+  const eDs = (a, b, th) => Math.hypot(a * Math.cos(th * DEG), b * Math.sin(th * DEG)) * DEG;      // px на 1° дуги
+  function arcD(cx, cy, a, b, t0, t1) {                     // від t0 до t1 (t1 > t0 — за годинниковою, інакше — проти)
+    const p0 = ePt(cx, cy, a, b, t0), p1 = ePt(cx, cy, a, b, t1), big = Math.abs(t1 - t0) > 180 ? 1 : 0, sw = t1 > t0 ? 1 : 0;
+    return `M${p0[0].toFixed(1)} ${p0[1].toFixed(1)}A${a.toFixed(1)} ${b.toFixed(1)} 0 ${big} ${sw} ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`;
+  }
+  function arcLen(a, b, t0, t1) { let L_ = 0; const st = t1 > t0 ? .5 : -.5; for (let th = t0; st > 0 ? th < t1 : th > t1; th += st) L_ += eDs(a, b, th) * .5; return L_ }
+  function arcTo(a, b, t0, len, dir) { let L_ = 0, th = t0; while (L_ < len && Math.abs(th - t0) < 360) { L_ += eDs(a, b, th) * .5; th += dir * .5 } return th }
+  /* свіжі — по краю внутрішнього кола, знизу (читається зліва направо, верх літер — до центру), рядами всередину */
+  function rimInner(rg) {
+    const out = []; if (!rg.card) return out;
+    const L_ = itemsOf(viewKeys(PAGE)).filter(it => { if (!rimIn(it)) return false; const el = resolve(it.a); return !!(el && rg.card.contains(el)) }).sort((x, y) => x.at - y.at);
+    if (!L_.length) return out;
+    const HALF = 60, rows = [0, 1, 2].map(k => ({ a: (rg.Rx || rg.R) - 24 - k * 27, b: rg.R - 24 - k * 27, used: 0, L: [] }));
+    L_.slice(-6).forEach(it => { const r0 = rows[0], span = arcLen(r0.a, r0.b, 180 - HALF, 180 + HALF), t = rimFit(rimTxt(it), "in", span * .96), w = rimLen(t, "in") + 26;
+      const row = rows.find(r => r.used + w <= arcLen(r.a, r.b, 180 - HALF, 180 + HALF)) || null; if (!row) return; row.L.push({ it, t, w }); row.used += w });
+    rows.forEach(r => { if (!r.L.length) return; let th = arcTo(r.a, r.b, 180, r.used / 2, 1);      // ліворуч від низу на половину ряду
+      r.L.forEach(x => { const t1 = arcTo(r.a, r.b, th, x.w, -1); out.push({ it: x.it, t: x.t, d: arcD(rg.cx, rg.cy, r.a, r.b, th, t1), cls: "in", cur: true }); th = t1 }) });
+    return out;
+  }
+  /* складені (і з інших вправ / частин) — по ободку зовнішнього кола: середня лінія між меню сайту й краєм примарного кола; праворуч, потім ліворуч, згори вниз */
+  function rimOuter(rg) {
+    const W = R.clientWidth, H = innerHeight, band = Math.max(40, (rg.Ro || rg.R + 78) - rg.R), o = window.SDR && window.SDR.orb ? window.SDR.orb(rg.R, band) : { ro: rg.R + band + 116 };
+    const dx = (rg.Rx || rg.R) - rg.R, gi = o.ro + 4, b = (gi + (rg.Ro2 || gi + 80)) / 2, a = (gi + dx + (rg.Ro2x || rg.Ro2 || gi + 80)) / 2;
+    const free = th => { const [x, y] = ePt(rg.cx, rg.cy, a, b, th); return x > 18 && x < W - 18 && y > 74 && y < H - 60 && !(x < 160 && y < 84) && !(x < 560 && y > H - 66) };
+    const segs = [];                                        // вільні проміжки: праворуч 8…172°, ліворуч −8…−172° (згори вниз)
+    [[8, 172, .5], [-8, -172, -.5]].forEach(([f, t, st]) => { let s0 = null; for (let th = f; st > 0 ? th <= t : th >= t; th += st) { const ok = free(th);
+      if (ok && s0 === null) s0 = th; if ((!ok || th === t) && s0 !== null) { const e = ok ? th : th - st; if (Math.abs(e - s0) > 6) segs.push([s0, e]); s0 = null } } });
+    let L_ = icList(rg); const out = [];
+    for (let tries = 0; tries < 30; tries++) {
+      out.length = 0; let si = 0, th = segs.length ? segs[0][0] : 0, ok = true;
+      for (const x of L_) { const t0 = rimTxt(x.it);
+        let placed = false;
+        while (si < segs.length && !placed) { const [s0, e0] = segs[si], dir = e0 > s0 ? 1 : -1; if (Math.abs(th - s0) > 0 && (dir > 0 ? th < s0 : th > s0)) th = s0;
+          const room = arcLen(a, b, th, e0), t = rimFit(t0, "out", Math.min(room - 8, 560)), w = rimLen(t, "out") + 22;
+          if (room >= Math.min(160, rimLen(t0, "out") + 22) && t.length > 6) { const t1 = arcTo(a, b, th, w, dir);
+            /* праворуч шлях за годинниковою (згори вниз), ліворуч — знизу вгору (теж за годинниковою): верх літер — назовні */
+            const d = dir > 0 ? arcD(rg.cx, rg.cy, a, b, th, t1) : arcD(rg.cx, rg.cy, a, b, t1, th);
+            out.push({ it: x.it, t, d, cls: "out", cur: x.cur || x.p === PAGE && exNum(x.it, x.p) === icCurNum(), p: x.p }); th = t1; placed = true }
+          else { si++; th = si < segs.length ? segs[si][0] : th } }
+        if (!placed) { ok = false; break } }
+      if (ok || !L_.length) break; L_ = L_.slice(1);         // не влазить — найстаріший іде (він є в Нотатках і на сторінці)
+    }
+    return out;
+  }
   function icDraw(rg) {
     if (!icL.isConnected) { document.body.appendChild(icL); document.body.appendChild(icPop) }
-    if (!rg || hidden) { if (icL.childElementCount) icL.innerHTML = ""; icLast = ""; icHide(true); return }
-    const S = icSlots(rg), L_ = icList(rg).slice(-S.length), tt = IT();
-    const sig = L_.map(x => x.it.id + (x.it.ed || x.it.at) + (x.cur ? 1 : 0) + icOf(x.it).e + icOf(x.it).w).join() + "|" + S.map(s => s.map(Math.round).join(",")).join(";");
+    if (!rimSvg.isConnected) icL.appendChild(rimSvg);
+    if (!rg || hidden) { [...rimSvg.querySelectorAll(".smn-rg")].forEach(x => x.remove()); rimDefs.innerHTML = ""; icLast = ""; icHide(true); return }
+    const P = rimInner(rg).concat(rimOuter(rg)), tt = IT();
+    const sig = P.map(x => x.it.id + "|" + x.cls + "|" + x.t + "|" + x.d + "|" + (x.cur ? 1 : 0)).join(";") + "|" + innerWidth + "x" + innerHeight;
     if (sig === icLast) return; icLast = sig;
-    const have = new Map([...icL.children].map(b => [b.dataset.id, b]));
-    L_.forEach((x, i) => { const it = x.it, s = S[i], v = icOf(it), kind = it.w === 2 || it.ai ? "ai" : it.w ? "board" : "note";
-      let b = have.get(it.id); have.delete(it.id);
-      if (!b) { b = document.createElement("button"); b.type = "button"; b.dataset.id = it.id; icL.appendChild(b); if (icFold.has(it.id)) { b.classList.add("pop"); icFold.delete(it.id) } }
-      b.dataset.p = x.p; b.className = `smn-ic k${colOf(it)} ${it.by === "t" ? "bt" : "bs"} ${x.cur || x.p === PAGE && exNum(it, x.p) === icCurNum() ? "cur" : "far"}${b.classList.contains("pop") ? " pop" : ""}`;
-      b.innerHTML = `<span class="smn-icp">${v.e ? esc(v.e) : `<b class="smn-icm">${esc((v.w || "•").slice(0, 1).toUpperCase())}</b>`}</span><i class="smn-icb">${kind === "ai" ? "✨" : kind === "board" ? "🧑‍🏫" : "📌"}</i>${v.w ? `<small lang="${LAT.test(v.w) ? TL : ""}">${esc(v.w)}</small>` : ""}`;
-      b.setAttribute("aria-label", (kind === "ai" ? tt.ai : kind === "board" ? tt.board : tt.note) + ": " + String(it.t || (it.ai && it.ai.q) || "").slice(0, 80));
-      b.style.left = s[0].toFixed(0) + "px"; b.style.top = s[1].toFixed(0) + "px" });
-    have.forEach(b => b.remove());
+    const have = new Map([...rimSvg.querySelectorAll(".smn-rg")].map(g => [g.dataset.id, g])); rimDefs.innerHTML = "";
+    P.forEach((x, i) => { const it = x.it, pid = "smn-rp-" + i, kind = it.w === 2 || it.ai ? "ai" : it.w ? "board" : "note";
+      const path = document.createElementNS(SVGNS, "path"); path.id = pid; path.setAttribute("d", x.d); rimDefs.appendChild(path);
+      let g = have.get(it.id); have.delete(it.id); const was = g && g.dataset.c;
+      if (!g) { g = document.createElementNS(SVGNS, "g"); g.dataset.id = it.id; const tx = document.createElementNS(SVGNS, "text"), tp = document.createElementNS(SVGNS, "textPath"); tx.appendChild(tp); g.appendChild(tx); rimSvg.appendChild(g) }
+      const tx = g.firstChild, tp = tx.firstChild; tp.setAttribute("href", "#" + pid); tp.setAttribute("startOffset", "50%"); tp.textContent = x.t;
+      g.dataset.p = x.p || PAGE; g.dataset.c = x.cls;
+      g.setAttribute("class", `smn-rg smn-rt k${colOf(it)} ${it.by === "t" ? "bt" : "bs"} ${x.cls} ${x.cur ? "cur" : "far"}`); tx.setAttribute("lang", LAT.test(x.t) && !CYR.test(x.t) ? TL : "");
+      g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-label", (kind === "ai" ? tt.ai : kind === "board" ? tt.board : tt.note) + ": " + x.t.slice(2, 120));
+      if (was !== x.cls || icFold.has(it.id)) { icFold.delete(it.id); g.classList.remove("pop"); void g.getBoundingClientRect(); g.classList.add("pop") } });
+    have.forEach(g => g.remove());
   }
   const icCurNum = () => { const rg = RING(); const n = rg && rg.card && rg.card.querySelector && rg.card.querySelector("h2 .num"); return n ? txt(n) : "" };
   function icFind(id) { for (const p of lessonPages()) { const it = itemsOf(viewKeys(p)).find(x => x.id === id); if (it) return { it, p } } return null }
@@ -1622,12 +1691,12 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
     Object.assign(icPop.style, { left: Math.max(8, Math.min(W - w - 8, left)) + "px", top: Math.max(8, Math.min(H - h - 8, r.top + r.height / 2 - h / 2)) + "px" });
   }
   function icHide(now) { clearTimeout(icHideT); const go = () => { icPop.hidden = true; icOpen = ""; icPin = false }; if (now) go(); else icHideT = setTimeout(() => { if (!icPin) go() }, 260) }
-  icL.addEventListener("pointerover", e => { const b = e.target.closest(".smn-ic"); if (b && !icPin) icShow(b) });
-  icL.addEventListener("pointerout", e => { const b = e.target.closest(".smn-ic"); if (b && !(e.relatedTarget && (b.contains(e.relatedTarget) || icPop.contains(e.relatedTarget)))) icHide() });
+  icL.addEventListener("pointerover", e => { const b = e.target.closest(".smn-ic,.smn-rg"); if (b && !icPin) icShow(b) });
+  icL.addEventListener("pointerout", e => { const b = e.target.closest(".smn-ic,.smn-rg"); if (b && !(e.relatedTarget && (b.contains(e.relatedTarget) || icPop.contains(e.relatedTarget)))) icHide() });
   icPop.addEventListener("pointerenter", () => clearTimeout(icHideT)); icPop.addEventListener("pointerleave", () => icHide());
-  icL.addEventListener("focusin", e => { const b = e.target.closest(".smn-ic"); if (b) icShow(b) }); icL.addEventListener("focusout", () => icHide());
+  icL.addEventListener("focusin", e => { const b = e.target.closest(".smn-ic,.smn-rg"); if (b) icShow(b) }); icL.addEventListener("focusout", () => icHide());
   icL.addEventListener("click", e => {
-    const b = e.target.closest(".smn-ic"); if (!b) return; const f = icFind(b.dataset.id); if (!f) return;
+    const b = e.target.closest(".smn-ic,.smn-rg"); if (!b) return; const f = icFind(b.dataset.id); if (!f) return;
     if (f.p !== PAGE) { icShow(b, true); return }
     const el = resolve(f.it.a), rg = RING();
     if (el && rg && rg.card && !rg.card.contains(el)) { try { const G_ = window.__gm && window.__gm.groups, i = G_ ? G_.findIndex(g => g && g.el && (g.el === el || g.el.contains(el))) : -1; if (i >= 0) window.__gm.go(i) } catch (er) { } }
@@ -1683,7 +1752,7 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
     saveProfile: async lessons => { if (!NICK() || !window.siteNotes) return false; (lessons && lessons.length ? lessons : [LESSON]).forEach(les => lessonPages(les).forEach(p => mirP.add(p)));
       clearTimeout(mirT); return await doMirror() }, net: () => ({ mode: NET.mode, st: NET.st, links: [...NET.links.values()].filter(l => l.ok).map(l => l.who || l.skey || l.id) })
   };
-  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=9"; document.head.appendChild(css);
+  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=10"; document.head.appendChild(css);
   document.body.appendChild(layer); document.body.appendChild(plus); document.body.appendChild(bdL);
   css.onload = () => render();
   const ro = window.ResizeObserver ? new ResizeObserver(relayout) : null; if (ro && PG()) ro.observe(PG());

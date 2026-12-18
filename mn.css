@@ -12,8 +12,8 @@ html.sd-mn-shift .page{margin-left:var(--mn-ml)!important;margin-right:var(--mn-
   box-shadow:0 10px 22px -15px rgba(28,34,56,.55);padding:11px 20px 13px 21px;font:14px/1.42 Onest,system-ui,sans-serif;color:#1C2238;text-align:left}
 .smn-c::before{content:"";position:absolute;inset:-1px;border:2.6px solid var(--mc);border-radius:inherit;filter:url(#smn-crayon);opacity:.85;pointer-events:none}
 .smn-c::after{content:"";position:absolute;inset:4px -3px -3px 4px;border:1.6px solid var(--mc);border-radius:inherit;filter:url(#smn-crayon);opacity:.32;pointer-events:none}
-:is(.smn-c,.smn-dot,.smn-ic).k0{--mc:#13A07A;--ink:#0B6A4F;--bg:#E8FAF1}:is(.smn-c,.smn-dot,.smn-ic).k1{--mc:#E0475E;--ink:#A3203A;--bg:#FFEDF1}:is(.smn-c,.smn-dot,.smn-ic).k2{--mc:#2F8BDB;--ink:#0F5A9C;--bg:#E7F2FF}:is(.smn-c,.smn-dot,.smn-ic).k3{--mc:#D9A300;--ink:#6E4E00;--bg:#FFF6CC}
-:is(.smn-c,.smn-dot,.smn-ic).k4{--mc:#7357F6;--ink:#4A2DB5;--bg:#F0EBFF}:is(.smn-c,.smn-dot,.smn-ic).k5{--mc:#EE7A2C;--ink:#9C3F0A;--bg:#FFEBDD}:is(.smn-c,.smn-dot,.smn-ic).k6{--mc:#17A2AE;--ink:#0A5F69;--bg:#E0F7F6}:is(.smn-c,.smn-dot,.smn-ic).k7{--mc:#CF41BC;--ink:#85197A;--bg:#FBE9F9}
+:is(.smn-c,.smn-dot,.smn-ic,.smn-rt).k0{--mc:#13A07A;--ink:#0B6A4F;--bg:#E8FAF1}:is(.smn-c,.smn-dot,.smn-ic,.smn-rt).k1{--mc:#E0475E;--ink:#A3203A;--bg:#FFEDF1}:is(.smn-c,.smn-dot,.smn-ic,.smn-rt).k2{--mc:#2F8BDB;--ink:#0F5A9C;--bg:#E7F2FF}:is(.smn-c,.smn-dot,.smn-ic,.smn-rt).k3{--mc:#D9A300;--ink:#6E4E00;--bg:#FFF6CC}
+:is(.smn-c,.smn-dot,.smn-ic,.smn-rt).k4{--mc:#7357F6;--ink:#4A2DB5;--bg:#F0EBFF}:is(.smn-c,.smn-dot,.smn-ic,.smn-rt).k5{--mc:#EE7A2C;--ink:#9C3F0A;--bg:#FFEBDD}:is(.smn-c,.smn-dot,.smn-ic,.smn-rt).k6{--mc:#17A2AE;--ink:#0A5F69;--bg:#E0F7F6}:is(.smn-c,.smn-dot,.smn-ic,.smn-rt).k7{--mc:#CF41BC;--ink:#85197A;--bg:#FBE9F9}
 .smn-defs{position:absolute;width:0;height:0;overflow:hidden}
 .smn-c:focus-visible{outline:2px dashed var(--mc);outline-offset:2px}
 .smn-h{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#6A7187;margin-bottom:0;position:relative;z-index:1}
@@ -278,5 +278,15 @@ html.gm-ring .smn-hwtab.has::after{right:2px;top:2px}
 .smn-icpop .smn-iph{display:flex;gap:8px;align-items:baseline;margin-bottom:4px}.smn-icpop .smn-iph small{color:#7A849C;font-size:12px}
 .smn-icpop .smn-t{white-space:pre-wrap;font:19px/1.3 "SD Caveat",Caveat,cursive}.smn-icpop .smn-tr{color:#59647E;font-size:13px;margin-top:4px}
 .smn-icpop .smn-icq{font-weight:600}.smn-icpop .smn-ipf{margin-top:7px;font-size:12px;color:#7A849C}
+/* 18.12 помітки й дошка — написом по краю кола: свіжі — по краю внутрішнього (знизу), через хвилину — по ободку зовнішнього (mn.js rimInner / rimOuter) */
+.smn-rim{position:fixed;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.smn-rt text{font:400 21px "SD Caveat",Caveat,cursive;fill:var(--ink,#2F4F78);text-anchor:middle;dominant-baseline:middle;paint-order:stroke;stroke:rgba(255,255,255,.78);stroke-width:3.4px;stroke-linejoin:round}
+.smn-rt.out text{font-size:19px}
+.smn-rtm{visibility:hidden;font:400 21px "SD Caveat",Caveat,cursive}.smn-rtm.out{font-size:19px}
+.smn-rg{pointer-events:visiblePainted;cursor:pointer;filter:blur(.45px) drop-shadow(0 0 3px rgba(255,255,255,.9));opacity:.82;transition:opacity .4s ease,filter .3s ease}
+.smn-rg.far{opacity:.55}.smn-rg.out.cur{opacity:.8}
+.smn-rg:hover,.smn-rg:focus-visible{opacity:1;filter:none;outline:none}
+.smn-rg.pop{animation:smnRimIn 1.1s ease both}
+@keyframes smnRimIn{0%{opacity:0;filter:blur(5px)}100%{}}
 @media print{.smn-icl,.smn-icpop{display:none!important}}
-@media (prefers-reduced-motion:reduce){.smn-ic{transition:none}.smn-ic.pop{animation:none}}
+@media (prefers-reduced-motion:reduce){.smn-ic{transition:none}.smn-ic.pop,.smn-rg.pop{animation:none}}

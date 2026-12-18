@@ -998,11 +998,13 @@
     if (INFO.length) tools.push({ ico: "🎯", t: RTX.goal, fn: rb => popShow(rb, INFO.map(x => `<div class="sd-gm-ph">${x.innerHTML}</div>`).join("")) });
     const bank = g.el.querySelector(".box.ia-bank");
     const H2 = (LESSON ? hints.filter(x => !x.matches(".lk-stks,.lk-stkrow")) : hints).map(x => { if (!bank || !x.contains(bank)) return x.innerHTML; const k = x.cloneNode(true); k.querySelectorAll(".box.ia-bank").forEach(b => b.remove()); return k.innerHTML }).filter(h_ => h_.replace(/<[^>]*>/g, "").trim());
-    const pics = g.els.flatMap(e => e.matches(".pic") ? [e] : [...e.querySelectorAll(".pic")]).filter(x => x.querySelector("img,svg"));     // картинка и внутри упражнения, и отдельным блоком перед ним     // картинка к заданию (описание картинки) — под 💡
+    const pX = g.el.classList.contains("gm-picx") && RG.on, pics = pX ? [] : g.els.flatMap(e => e.matches(".pic") ? [e] : [...e.querySelectorAll(".pic")]).filter(x => x.querySelector("img,svg"));
+    let qH = "";      // 18.12: картинка — в круге, наводящие вопросы — под 💡 (первыми)
+    if (pX) { const q = g.el.querySelector(".it"); if (q && txt(q).trim()) { const k = q.cloneNode(true); k.querySelectorAll("button,.sd-va-b,.sd-va-r,.sd-va-s,.sd-va-x,.sd-gm-dmic").forEach(x => x.remove()); qH = `<div class="sd-gm-ph sd-gm-picq">${k.innerHTML}</div>` } }     // картинка и внутри упражнения, и отдельным блоком перед ним     // картинка к заданию (описание картинки) — под 💡
     /* 15.12 (просьба преподавателя): под 💡 сверху — ключевые слова урока (Словарь коллажа, со своим переводом из ключей; слова этого упражнения выделены),
        ниже — новые слова этого упражнения, которых раньше в уроке не было (Sprich-Kern, lwNew); дальше — как было: картинка, рамка слов, подсказки упражнения.
        Стикеры (.lk-stks) — те же ключевые слова, второй раз не показываем. В уроке 💡 есть всегда. */
-    if (hints.length || bank || pics.length || LESSON) tools.push({ ico: "💡", t: RTX.hints, fn: rb => { popShow(rb, (LESSON ? `<div class="sd-gm-lw"></div>` : "") + (pics.length ? `<div class="sd-gm-picslot"></div>` : "") + (bank ? `<div class="sd-gm-bankslot"></div>` : "") + H2.map(h_ => `<div class="sd-gm-ph">${h_}</div>`).join(""), pics.length ? 640 : 420);
+    if (hints.length || bank || pics.length || LESSON || qH) tools.push({ ico: "💡", t: RTX.hints, fn: rb => { popShow(rb, qH + (LESSON ? `<div class="sd-gm-lw"></div>` : "") + (pics.length ? `<div class="sd-gm-picslot"></div>` : "") + (bank ? `<div class="sd-gm-bankslot"></div>` : "") + H2.map(h_ => `<div class="sd-gm-ph">${h_}</div>`).join(""), pics.length ? 640 : 420);
       if (popEl.hidden) return; popEl._keep = true; if (LESSON) lwFill(g, popEl.querySelector(".sd-gm-lw"), rb, pics.length); const ps = popEl.querySelector(".sd-gm-picslot"); if (ps) pics.forEach(x => { const k = x.cloneNode(true); k.removeAttribute("style"); k.className = "sd-gm-pic"; ps.appendChild(k) });
       if (bank) bankIn(bank); if (pics.length) { picPlace(g, rb); popEl.querySelectorAll(".sd-gm-pic img").forEach(im => { if (!im.complete) im.onload = () => picPlace(g, rb) }) } } });
     if (g.el.querySelector(".sd-va-b,.sd-gm-dmic")) tools.push({ ico: "🎤", t: RTX.mic, fn: micGo });
@@ -1514,8 +1516,22 @@
     }
     mech(g);
   }
+  /* 18.12 (скриншот преподавателя, en28 1.3): знак после пропуска («tiny [kitten], and…») не отрывается от него на новую строку —
+     пропуск (inline-block) со своей подсказкой и знаком препинания — в одной обёртке без переноса (.gm-nw); подсказка и пропуск остаются соседями (.hint + .gap) */
+  function glue(ex) {
+    ex.querySelectorAll(".gap").forEach(gp => {
+      if (gp.parentElement && gp.parentElement.classList.contains("gm-nw")) return;
+      let t = gp.nextSibling; while (t && t.nodeType === 1 && t.matches(".sd-va-b")) t = t.nextSibling;
+      if (!t || t.nodeType !== 3) return; const m = /^[,.;:!?…)»“”"'’]+/.exec(t.data); if (!m) return;
+      let s0 = gp; for (let p = gp.previousSibling; p; p = p.previousSibling) { if ((p.nodeType === 3 && !p.data.trim()) || (p.nodeType === 1 && p.matches(".hint,.sn"))) s0 = p; else break }
+      const w = document.createElement("span"); w.className = "gm-nw"; gp.parentNode.insertBefore(w, s0);
+      for (let x = s0; x && x !== t;) { const nx = x.nextSibling; w.appendChild(x); x = nx }
+      t.data = t.data.slice(m[0].length); w.appendChild(document.createTextNode(m[0]));
+    });
+  }
   function mech(g) {
     const ex = g.el, n = g.num;
+    try { glue(ex) } catch (e) { }
     try {
       if (ex.querySelector("img.collage")) mCollage(g);
       if (ex.querySelector(".match")) mMatch(g);
@@ -1524,7 +1540,7 @@
       if (n === "2.2") mDeck(g);
       if (ex.querySelector(".ia-build")) mBricks(g);
       if (n === "2.7" || n === "3.1") mChat(g);
-      if (ex.querySelector(".pic img")) mPic(g);
+      if (ex.querySelector(".pic img") || picX(g)) mPic(g);
       /* 12.12: «Запиши себе» убрано по просьбе преподавателя (mRec остаётся в коде, не вызывается) */
       mGauge(g);
       if (n === "3.11") mScales(g);
@@ -1804,8 +1820,20 @@
   }
 
   /* --- 3.4 картинка: камера медленно ездит по сцене --- */
+  /* 18.12 (просьба преподавателя): «Расскажи по картинке» в говорении — в круге сразу картинка (вместо текста пунктов), наводящие вопросы — под 💡.
+     Копия картинки — .gm-picin в начале упражнения (видна только в круге); пункты .it в круге скрыты (CSS gm-picx), в куски и линзу не идут. */
+  const picX = g => !!g && g.kind !== "memo" && secShort(g) === RTX.speak && !/^3\.11$/.test(g.num) && g.els.some(e => (e.matches(".pic") ? e : e.querySelector(".pic")) && (e.matches(".pic") ? e : e.querySelector(".pic")).querySelector("img,svg"))
+    && /🖼|картин|bild|picture/i.test(txt(g.el.querySelector("h2,h3") || g.el) + " " + txt(g.el.querySelector(".task") || g.el)) && !!g.el.querySelector(".it .n,.it p,.it li");
+  function mPicX(g) {
+    const ex = g.el; if (ex.querySelector(".gm-picin")) return;
+    const src = g.els.map(e => e.matches(".pic") ? e : e.querySelector(".pic")).find(x => x && x.querySelector("img,svg")); if (!src) return;
+    const k = document.createElement("div"); k.className = "gm-picin"; const im = src.querySelector("img,svg").cloneNode(true); im.removeAttribute("style"); k.appendChild(im);
+    const it = ex.querySelector(".it"), host = it ? it.parentElement : content(ex); host.insertBefore(k, it && it.parentElement === host ? (src.parentElement === host ? src : it) : host.firstChild);
+    ex.classList.add("gm-picx");
+  }
   function mPic(g) {
-    g.el.querySelectorAll(".pic img").forEach(im => {
+    if (picX(g)) mPicX(g);
+    g.el.querySelectorAll(".pic img,.gm-picin img").forEach(im => {
       if (im.parentElement.classList.contains("sd-gm-kb")) return;
       const w = document.createElement("span"); w.className = "sd-gm-kb"; im.parentElement.insertBefore(w, im); w.appendChild(im);
       w.onclick = () => w.classList.toggle("stop");
@@ -3524,6 +3552,11 @@ html:not(.gm) .sd-gm-say{display:none}
 html:not(.gm) .sd-gm-msg,html:not(.gm) .sd-gm-kw{display:block}
 /* 3.4 камера */
 .sd-gm-kb{display:block;overflow:hidden;border-radius:4px}
+.gm-nw{white-space:nowrap}.gm-nw .gap{white-space:normal}
+.gm-picin{display:none}html.gm-ring .page .gm-show.gm-picx .gm-picin{display:block;margin:0 auto;text-align:center}
+html.gm-ring .page .gm-show.gm-picx .gm-picin img,html.gm-ring .page .gm-show.gm-picx .gm-picin svg{display:block;width:100%;height:auto;max-height:calc(var(--gmpx,560px) / var(--rz,1));object-fit:contain;border-radius:14px;margin:0 auto;box-shadow:0 14px 34px -18px rgba(27,42,68,.55)}
+html.gm-ring .page .gm-show.gm-picx .it{display:none!important}
+.sd-gm-picq{font-size:1.06em;line-height:1.5;margin-bottom:10px!important}.sd-gm-picq p{margin:2px 0}
 html.gm .gm-show .sd-gm-kb img{animation:gm-kb 26s ease-in-out infinite alternate;transform-origin:30% 40%}
 html.gm .gm-show .sd-gm-kb.stop img{animation-play-state:paused}
 @keyframes gm-kb{0%{transform:scale(1)}35%{transform:scale(1.22) translate(4%,2%)}70%{transform:scale(1.18) translate(-5%,-2%)}100%{transform:scale(1.05) translate(1%,1%)}}
