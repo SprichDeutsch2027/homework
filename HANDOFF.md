@@ -2638,6 +2638,11 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
 - Аудит `meet_bug_audit.py` дополнен: открытая таблица и пробел попадают в журнал (0 проблем); регрессия meet_sync_audit de95 ч.2 — 0.
 - Дописывает и правит таблицы ежедневная задача Claude «Sprich: таблицы-подсказки среднего ободка» (Mac kern: `plan/tips_<день>.md`, `plan/tips_log.jsonl`; проект — `claude/Таблицы_круга.md`).
 
+## 🐞 исправлено автоматически 18.12.2026 (21:40) — de86_U7_A2 2.5 п.3: верные порядки слов не засчитывались
+- Что: lessons/de86_U7_A2_2026-12-18/check.json — в 2.5 п.3 (индекс 2) добавлены alt «Der Marktplatz gefällt mir im Zentrum am besten.», «Der Marktplatz im Zentrum gefällt mir am besten.», «Mir gefällt der Marktplatz im Zentrum am besten.», «Am besten gefällt mir der Marktplatz im Zentrum.» (ключ и прежние alt не менялись).
+- Почему: ученица (Ksenia) собрала верные предложения — «неверно» ×9, преподаватель вписал ответ сам; sdcheck topo по ключу и двум alt эти порядки не выводит.
+- Проверка: node + sdcheck.js/parse.js (как tools/sdcheck_order_test.js): 4 добавленных и «der Marktplatz gefällt mir am besten im Zentrum» — ok; V1-порядки («gefällt mir … am besten»), «der Marktplatz mir gefällt …», «am besten mir gefällt …» — bad; sdcheck_order_test 52/52.
+- Откатить: `git revert <этот коммит>`.
 ## 🐞 исправлено автоматически 17.12.2026 (22:00) — play.js v61: слово из рамки с «…» засчитывается, как ключ без «…»
 - Что: play.js `fxState` — если ответ в пропуске после удаления «…» / «...» совпадает с ключом, это «верно» (ключ с «…» — по-прежнему строго; ключи не менялись).
 - Почему: be22_U12_A2 1.5 п.8 — ученик перенёс из рамки «Would you like…?», ключ «Would you like»; `fNorm` убирает «.,!?;:()», но не «…» → «неверно» (site.js `lxN` «…» уже убирает). Данные этого урока исправлены раньше (da7b4abb); правка — чтобы не повторилось в новых уроках.
