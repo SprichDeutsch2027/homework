@@ -3,62 +3,97 @@
  "items": [
   {
    "id": "de83_U7_part2_0",
-   "s": "Sie ist Lehrerin geworden.",
+   "s": "Ich habe getanzt.",
    "src": "part2.html"
   },
   {
    "id": "de83_U7_part2_1",
-   "s": "Wir haben bezahlt.",
+   "s": "Ich bin gelaufen.",
    "src": "part2.html"
   },
   {
    "id": "de83_U7_part2_2",
-   "s": "Er hat studiert.",
+   "s": "Er hat sich gefreut.",
    "src": "part2.html"
   },
   {
    "id": "de83_U7_part2_3",
-   "s": "Nach Dresden, zu einem alten Schulfreund.",
+   "s": "Er ist eingeschlafen.",
    "src": "part2.html"
   },
   {
    "id": "de83_U7_part2_4",
-   "s": "Der Zug war spät.",
+   "s": "Wir haben gekocht.",
    "src": "part2.html"
   },
   {
    "id": "de83_U7_part2_5",
-   "s": "Nein, noch nicht.",
+   "s": "Wir sind zu Hause geblieben.",
    "src": "part2.html"
   },
   {
    "id": "de83_U7_part2_6",
-   "s": "Ich suche noch.",
+   "s": "Er hat damals eine Stelle in Wien bekommen.",
    "src": "part2.html"
   },
   {
    "id": "de83_U7_part2_7",
-   "s": "Wir haben im gleichen Hotel gewohnt.",
+   "s": "Bei einem Freund.",
    "src": "part2.html"
   },
   {
    "id": "de83_U7_part2_8",
-   "s": "Seit zwei Jahren.",
+   "s": "Er hatte Geburtstag.",
    "src": "part2.html"
   },
   {
    "id": "de83_U7_part2_9",
-   "s": "Und wir sind sehr glücklich.",
+   "s": "Seit dem Sommer.",
    "src": "part2.html"
   },
   {
    "id": "de83_U7_part2_10",
-   "s": "Schon sieben Jahre, aber ohne Ehe.",
+   "s": "Er wohnt jetzt in Spanien.",
    "src": "part2.html"
   },
   {
    "id": "de83_U7_part2_11",
-   "s": "Seit einem Jahr haben sie eine Fernbeziehung.",
+   "s": "Nein, noch nicht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U7_part2_12",
+   "s": "Ich warte auf einen guten Moment.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U7_part2_13",
+   "s": "Es war sehr romantisch.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U7_part2_14",
+   "s": "Er lag im Treppenhaus.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U7_part2_15",
+   "s": "Dann haben sie geheiratet.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U7_part2_16",
+   "s": "Der Bus ist nicht gekommen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U7_part2_17",
+   "s": "Tut mir leid!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de83_U7_part2_18",
+   "s": "Die Partner wohnen in verschiedenen Städten.",
    "src": "part2.html"
   }
  ]
