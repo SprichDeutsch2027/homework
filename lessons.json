@@ -1,19 +1,20 @@
 [
 {
-"slug": "de10_U7_A1_2026-12-18",
-"title": "Das Wetter heute · урок 7",
-"stufe": "A1",
-"level": "A1",
-"date": "2026-12-18",
-"date_h": "18.12.2026",
-"lang": "ru",
-"part1": true
-},
-{
 "slug": "en28_U13_A2_2026-12-18",
 "title": "Pets · lesson 13",
 "stufe": "A2",
 "level": "A2",
+"date": "2026-12-18",
+"date_h": "18.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true
+},
+{
+"slug": "de10_U7_A1_2026-12-18",
+"title": "Das Wetter heute · урок 7",
+"stufe": "A1",
+"level": "A1",
 "date": "2026-12-18",
 "date_h": "18.12.2026",
 "lang": "ru",
