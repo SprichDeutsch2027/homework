@@ -174,7 +174,7 @@
   }
  ],
  "check": true,
- "nparts": 2,
+ "nparts": 3,
  "words2": [
   {
    "w": "a pet",
@@ -292,5 +292,6 @@
    "ru": "убегать"
   }
  ],
- "part2": true
+ "part2": true,
+ "part3": true
 }
