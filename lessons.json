@@ -1,5 +1,16 @@
 [
 {
+"slug": "msa5_MSA_2026-12-19",
+"title": "Letzter Sommer an der Elbe · MSA Deutsch · урок 5",
+"stufe": "MSA Hamburg · Stufe 1",
+"level": "MSA",
+"date": "2026-12-19",
+"date_h": "19.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true
+},
+{
 "slug": "dtz5_B1_2026-12-19",
 "title": "Beim Arzt · DTZ урок 5",
 "stufe": "DTZ B1 · S1",
@@ -9,16 +20,6 @@
 "lang": "uk",
 "part1": true,
 "sec": "goethe"
-},
-{
-"slug": "msa5_MSA_2026-12-19",
-"title": "Letzter Sommer an der Elbe · MSA Deutsch · урок 5",
-"stufe": "MSA Hamburg · Stufe 1",
-"level": "MSA",
-"date": "2026-12-19",
-"date_h": "19.12.2026",
-"lang": "ru",
-"part1": true
 },
 {
 "slug": "de86_U7_A2_2026-12-18",
