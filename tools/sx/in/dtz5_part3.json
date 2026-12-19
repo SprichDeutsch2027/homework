@@ -1,0 +1,170 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "dtz5_part3_0",
+   "s": "Wann sind Sie nach Deutschland gekommen?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_1",
+   "s": "Wo sind Sie aufgewachsen?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_2",
+   "s": "Wie war das?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_3",
+   "s": "Wie haben Sie Ihren Beruf gelernt?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_4",
+   "s": "Waren Sie in Deutschland schon einmal beim Arzt?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_5",
+   "s": "Wann waren Sie zuletzt beim Arzt?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_6",
+   "s": "Was ist passiert?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_7",
+   "s": "Sind Sie schon einmal mit einem Kind zum Arzt gegangen?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_8",
+   "s": "Wie bekommt man in Ihrem Heimatland einen Termin beim Arzt?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_9",
+   "s": "Wie finden Sie das System mit dem Hausarzt in Deutschland?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_10",
+   "s": "Situation: Das Bild zeigt eine Arztpraxis. · Ich glaube, es ist Winter, draußen schneit es.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_11",
+   "s": "Vermutung: Vielleicht hat die Frau Fieber oder Husten. · Ich glaube, sie hat einen Termin vereinbart.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_12",
+   "s": "Welche Wörter passen hier?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_13",
+   "s": "Bitte kreuzen Sie die richtige Lösung an: a, b oder c.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_14",
+   "s": "Gestern (21) ich noch bei der Arbeit, aber am Abend bin ich krank geworden.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_15",
+   "s": "Seit heute Nacht (22) ich hohes Fieber und starken Husten.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_16",
+   "s": "Heute Morgen (23) ich deshalb in die Sprechstunde von meinem Hausarzt gegangen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_17",
+   "s": "Er hat mich untersucht: Ich habe eine Grippe.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_18",
+   "s": "Ich bin bis Freitag krankgeschrieben.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_19",
+   "s": "Die Krankmeldung vom Arzt schicke ich Ihnen heute (24) Post.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_20",
+   "s": "Bitte informieren Sie auch (25) Teamleiterin, Frau Wagner.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_21",
+   "s": "Sie möchten einen Termin.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_22",
+   "s": "Welche Taste drücken Sie?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_23",
+   "s": "Sie brauchen heute Nachmittag ein Medikament.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_24",
+   "s": "Ihr Sohn ist heute krank.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_25",
+   "s": "Was müssen Sie machen?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_26",
+   "s": "Sie haben einen Kinderwagen und brauchen Hilfe.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_27",
+   "s": "Wohin gehen Sie?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_28",
+   "s": "Was soll Frau Kovalenko tun?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_29",
+   "s": "Sie besuchen einen Deutschkurs an der Volkshochschule.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_30",
+   "s": "Sie waren letzte Woche krank und sind nicht in den Kurs gekommen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_31",
+   "s": "Deshalb schreiben Sie an Ihre Kursleiterin, Frau Demir.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz5_part3_32",
+   "s": "Punkt 3 · Hausaufgaben: Können Sie mir bitte die Hausaufgaben schicken? · Welche Seiten müssen wir machen?",
+   "src": "part3.html"
+  }
+ ]
+}
