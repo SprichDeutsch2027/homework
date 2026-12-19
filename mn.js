@@ -696,6 +696,19 @@ The input is in ${tl} or in ${l1}. Return ONLY JSON: {"w": "...", "tr": "...", "
 ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : ""}Input: """${q}"""`;
   }
   const gemini = q => gemJSON(aiPrompt(q), aiClean);
+  /* 19.12: JSON из ответа Gemini — целиком; иначе первый уравновешенный {…} или […] (модель иногда дописывает второй объект или текст).
+     Массив вместо объекта → {l: массив}; объект без «l», но с одним списком → этот список как «l» (ИИ-проверка ждёт {"l": [...]}) */
+  function aiJSON(s, loose) {
+    let o = null; s = String(s || "").trim();
+    if (!loose) { try { o = JSON.parse(s) } catch (e) { } }
+    else { const i = s.search(/[\[{]/); if (i < 0) return null; let d = 0, q = false, b = false;
+      for (let k = i; k < s.length; k++) { const ch = s[k];
+        if (q) { if (b) b = false; else if (ch === "\\") b = true; else if (ch === '"') q = false; continue }
+        if (ch === '"') q = true; else if (ch === "{" || ch === "[") d++; else if (ch === "}" || ch === "]") { if (!--d) { try { o = JSON.parse(s.slice(i, k + 1)) } catch (e) { } break } } } }
+    if (Array.isArray(o)) return { l: o };
+    if (o && typeof o === "object" && !Array.isArray(o.l) && !o.w && !o.tr) { const a = Object.values(o).filter(Array.isArray); if (a.length === 1) o = { ...o, l: a[0] } }
+    return o;
+  }
   async function gemJSON(P, cleanF) {
     const key = LS("sd_ai_key"); if (!key) { const e = new Error("nokey"); e.code = "nokey"; throw e }
     const ms = [...new Set([LS("sd_ai_m2"), ...AIM].filter(Boolean))]; let last = null;
@@ -717,12 +730,16 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
       if (r.status === 404) { last = 404; continue }                                   // такої моделі вже немає — наступна
       if (!r.ok) { const msg = (j && j.error && j.error.message) || ""; const e = new Error(r.status + " " + msg);
         e.code = r.status === 429 ? "limit" : (r.status === 400 && /api.?key/i.test(msg)) || r.status === 401 || r.status === 403 ? "key" : "err"; throw e }
-      if (LS("sd_ai_m2") !== m) LS("sd_ai_m2", m);
-      const s = ((j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || []).filter(p => !p.thought).map(p => p.text || "").join("").replace(/^\s*```(?:json)?|```\s*$/g, "");
-      let o = null; try { o = JSON.parse(s) } catch (e) { const k = s.match(/\{[\s\S]*\}/); if (k) try { o = JSON.parse(k[0]) } catch (x) { } }
-      const res = cleanF(o); if (!res) { const e = new Error("parse"); e.code = "parse"; throw e } return res;
+      const c0 = j && j.candidates && j.candidates[0], fin = (c0 && c0.finishReason) || (j && j.promptFeedback && j.promptFeedback.blockReason) || "";
+      const s = ((c0 && c0.content && c0.content.parts) || []).filter(p => !p.thought).map(p => p.text || "").join("").replace(/^\s*```(?:json)?|```\s*$/g, "");
+      const res = cleanF(aiJSON(s)) || cleanF(aiJSON(s, 1));
+      if (res) { if (LS("sd_ai_m2") !== m) LS("sd_ai_m2", m); return res }
+      /* 19.12: ответ пришёл (ключ рабочий), но разобрать нельзя — пробуем следующую модель, а в подсказку метки — причину */
+      try { console.warn("✨ Gemini", m, fin, s.slice(0, 600)) } catch (x) { }
+      last = "parse: " + m + (fin && fin !== "STOP" ? " " + fin : "") + (s ? " · " + s.replace(/\s+/g, " ").slice(0, 60) : " · пусто");
+      if (LS("sd_ai_m2") === m) LS("sd_ai_m2", null);
     }
-    const e = new Error("model " + last); e.code = "err"; throw e;
+    const e = new Error(typeof last === "string" ? last : "model " + last); e.code = typeof last === "string" ? "parse" : "err"; throw e;
   }
   /* ---------- ✨ 18.12: ИИ проверяет заметки и доску (просьба преподавателя: «автоматический перевод лагает или не находит перевода») ----------
      На компьютере преподавателя с ключом Gemini (тот же, что у ✨ AI-нотаток): каждая строка заметки или доски на языке урока — слово, выражение
