@@ -82,5 +82,117 @@
    "uk": "тихий, спокійний",
    "ru": "тихий, спокойный"
   }
+ ],
+ "part2": true,
+ "words": [
+  {
+   "w": "die Wohnung",
+   "f": "die Wohnungen",
+   "tr": "квартира",
+   "ex": "Meine Wohnung ist klein.",
+   "ext": "Моя квартира маленькая.",
+   "k": "c"
+  },
+  {
+   "w": "das Zimmer",
+   "f": "die Zimmer",
+   "tr": "комната",
+   "ex": "Das Zimmer ist groß.",
+   "ext": "Комната большая.",
+   "k": "c"
+  },
+  {
+   "w": "die Küche",
+   "f": "die Küchen",
+   "tr": "кухня",
+   "ex": "Die Küche ist warm.",
+   "ext": "На кухне тепло.",
+   "k": "c"
+  },
+  {
+   "w": "das Bad",
+   "f": "die Bäder",
+   "tr": "ванная",
+   "ex": "Das Bad ist neu.",
+   "ext": "Ванная новая.",
+   "k": "c"
+  },
+  {
+   "w": "das Schlafzimmer",
+   "f": "die Schlafzimmer",
+   "tr": "спальня",
+   "ex": "Mein Schlafzimmer ist schön.",
+   "ext": "Моя спальня красивая.",
+   "k": "c"
+  },
+  {
+   "w": "der Balkon",
+   "f": "die Balkone",
+   "tr": "балкон",
+   "ex": "Es gibt einen Balkon.",
+   "ext": "Есть балкон.",
+   "k": "c"
+  },
+  {
+   "w": "das Fenster",
+   "f": "die Fenster",
+   "tr": "окно",
+   "ex": "Das Fenster ist alt.",
+   "ext": "Окно старое.",
+   "k": "c"
+  },
+  {
+   "w": "die Tür",
+   "f": "die Türen",
+   "tr": "дверь",
+   "ex": "Wo ist die Tür?",
+   "ext": "Где дверь?",
+   "k": "c"
+  },
+  {
+   "w": "rechts",
+   "tr": "справа",
+   "ex": "Rechts ist die Küche.",
+   "ext": "Справа кухня.",
+   "k": "c"
+  },
+  {
+   "w": "die Treppe",
+   "f": "die Treppen",
+   "tr": "лестница",
+   "ex": "Ich nehme die Treppe.",
+   "ext": "Я иду по лестнице.",
+   "k": "c"
+  },
+  {
+   "w": "der Aufzug",
+   "f": "die Aufzüge",
+   "tr": "лифт",
+   "ex": "Ich nehme den Aufzug.",
+   "ext": "Я еду на лифте.",
+   "k": "s"
+  },
+  {
+   "w": "links",
+   "tr": "слева",
+   "ex": "Links ist das Bad.",
+   "ext": "Слева ванная.",
+   "k": "s"
+  },
+  {
+   "w": "der Eingang",
+   "f": "die Eingänge",
+   "tr": "вход",
+   "ex": "Wo ist der Eingang?",
+   "ext": "Где вход?",
+   "k": "s"
+  },
+  {
+   "w": "ruhig",
+   "tr": "тихий, спокойный",
+   "ex": "Die Straße ist ruhig.",
+   "ext": "Улица тихая.",
+   "k": "s"
+  }
  ]
 }
