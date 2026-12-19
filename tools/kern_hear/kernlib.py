@@ -181,4 +181,4 @@ def prompt_of(words_list, l):
         w = re.sub(r"\s+", " ", str(w)).strip(" ,;.")
         if 1 < len(w) <= 40 and w.lower() not in seen: seen.add(w.lower()); W.append(w)
     if not W: return None
-    return ("Wortschatz: " if l == "de" else "Vocabulary: ") + ", ".join(W[:40]) + "."
+    return ", ".join(W[:40]) + "."          # 19.12: без «Wortschatz: » / «Vocabulary: » — на неразборчивом звуке Whisper продолжал заголовок списком (122 фразы из 1907 за 18.12)

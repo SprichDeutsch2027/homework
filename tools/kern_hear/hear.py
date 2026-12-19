@@ -35,6 +35,12 @@ v8 (16.12, «чёрный ящик» урока — план «Sprich-Kern на 
   ночная расшифровка (tape_loop)           → data/<день>/<ученик>.tchx {id, text, lang, words} — когда Mac свободен (как ночной переслух),
                                              язык определяется сам (преподаватель говорит по-русски, по-украински и по-немецки вперемешку).
 
+v21 (19.12, просьба преподавателя «не распознавать куски без голоса»): 18.12 — 1907 фраз, из них 122 начинались с «Wortschatz» (Whisper продолжал подсказку
+  «Wortschatz: слово, слово…» на неразборчивом звуке; 59 из них зациклились). Подсказка теперь без заголовка (kernlib.prompt_of), а заголовок в начале фразы
+  (старые записи / переслух) срезается — dehead(). Перед дневным проходом — Silero VAD (model/silero_vad.onnx, onnxruntime на ЦП — «слух» ставит его сам один раз, как библиотеки произношения):
+  меньше vad_min_s (0,15 с) речи — фраза не распознаётся ("skip": "novoice", клип остаётся). Замер 18.12: VAD отсеял бы ~4 % явного мусора при 0,3 % потерь
+  чистых фраз — почти весь «мусор» на самом деле речь (неуверенная речь учеников), её не трогаем. Нет файла модели или ошибка — VAD молча выключен.
+
 v20 (18.12, решение преподавателя: «на уроке подтормаживает — Mac 8 ГБ не справляется; модель должна развиваться, как прежде»):
   на уроке «слух» только ЗАПИСЫВАЕТ (kern.json "live_asr": false — по умолчанию): /hear сохраняет фразу ученика (clips/<день>/<id>.wav)
   и что было на экране (data/<день>/<ученик>.pend) и сразу отвечает — Whisper днём не загружается вовсе (≈ 2,4 ГБ памяти и видеокарта свободны).
@@ -76,7 +82,7 @@ v13 (17.12, просьба преподавателя «днём Mac не гру
 """
 import base64, datetime, http.server, io, json, os, queue, re, shutil, socketserver, subprocess, sys, threading, time, traceback, urllib.parse, urllib.request, uuid, wave
 
-V = 20
+V = 21
 BASE = os.path.dirname(os.path.abspath(__file__))
 for _p in (os.path.join(BASE, "tools"), BASE):
     if os.path.isfile(os.path.join(_p, "kernlib.py")) and _p not in sys.path: sys.path.insert(0, _p)
@@ -203,6 +209,44 @@ def prompt_for(ctx, live=False):
     if live and rt and len(rt.split()) >= 4: return rt[:700]          # v8.1 (16.12): 📖 по ожидаемому тексту — текст страницы урока (пропуски «…», ключей нет)
     return KL.prompt_of((ctx or {}).get("words") or [], (ctx or {}).get("l") or "de")
 _NW = lambda w: re.sub(r"[^\wäöüß']", "", str(w).lower())
+_HEAD = {"wortschatz", "vocabulary"}
+def dehead(text, W):
+    """v21: «Wortschatz, …» в начале — эхо старой подсказки Whisper, а не речь ученика: срезаем."""
+    k = 0
+    while k < len(W) and _NW(W[k][0]) in _HEAD: k += 1
+    if not k: return text, W
+    W = W[k:]; return " ".join(str(w[0]).strip() for w in W).strip(), W
+VAD = {"s": None, "err": "", "skip": 0, "ok": None, "chk": 0.0, "inst": 0.0}
+def vad_deps():
+    """v21: onnxruntime в venv «слуха» — ставится сам один раз (как библиотеки произношения), попытка не чаще раза в сутки."""
+    if VAD["ok"]: return True
+    if VAD["ok"] is False and time.time() - VAD["chk"] < 3600: return False
+    VAD["chk"] = time.time(); VAD["ok"] = subprocess.run([sys.executable, "-c", "import onnxruntime"], capture_output=True).returncode == 0
+    if VAD["ok"] or time.time() - VAD["inst"] < 24 * 3600: return VAD["ok"]
+    VAD["inst"] = time.time(); uv = os.path.join(BASE, "bin", "uv")
+    cmd = [uv, "pip", "install", "--python", sys.executable, "-q", "onnxruntime"] if os.path.isfile(uv) else [sys.executable, "-m", "pip", "install", "-q", "onnxruntime"]
+    log("VAD: ставлю onnxruntime (один раз)…"); err = ""
+    try: r = subprocess.run(cmd, capture_output=True, timeout=1800, env=dict(os.environ, UV_CACHE_DIR=os.path.join(BASE, ".uvcache"))); err = r.stderr.decode(errors="ignore")[-200:] if r.returncode else ""
+    except Exception as e: err = str(e)[:200]
+    VAD["chk"] = time.time(); VAD["ok"] = subprocess.run([sys.executable, "-c", "import onnxruntime"], capture_output=True).returncode == 0
+    log("VAD: onnxruntime " + ("готов" if VAD["ok"] else "не встал: " + err[-160:])); return VAD["ok"]
+def vad_speech(a):
+    """v21: секунды речи по Silero VAD (model/silero_vad.onnx, onnxruntime на ЦП). Нет файла, библиотеки или ошибка — None (тогда ничего не отсеиваем)."""
+    p = os.path.join(BASE, "model", "silero_vad.onnx")
+    if VAD["err"] or not os.path.exists(p) or not vad_deps(): return None
+    try:
+        import numpy as np, onnxruntime as ort
+        if VAD["s"] is None:
+            so = ort.SessionOptions(); so.intra_op_num_threads = 1; so.inter_op_num_threads = 1
+            VAD["s"] = ort.InferenceSession(p, so, providers=["CPUExecutionProvider"]); log("VAD загружен")
+        s = VAD["s"]; st = np.zeros((2, 1, 128), np.float32); ctx = np.zeros((1, 64), np.float32); sr = np.array(16000, dtype=np.int64); n = 0
+        a = np.ascontiguousarray(a, dtype=np.float32)
+        for i in range(0, len(a) - 511, 512):
+            x = np.concatenate([ctx, a[None, i:i + 512]], 1); o, st = s.run(None, {"input": x, "state": st, "sr": sr}); ctx = x[:, -64:]
+            if float(o[0][0]) > 0.5: n += 1
+        return n * 512 / 16000
+    except Exception as e:
+        VAD["err"] = str(e)[:150]; log("⚠ VAD выключен: " + VAD["err"]); return None
 def unloop(W, k_min=3, n_max=6):
     """v16: Whisper иногда зацикливается — кусок из 1–6 слов повторён подряд k_min+ раз. Оставляем его один раз. → (слова, сколько убрано)."""
     if not W or len(W) < k_min: return W, 0
@@ -621,9 +665,12 @@ def pend_one(day, stu_f, p):
     if b is None: pend_mark(day, stu_f, {"id": p["id"], "skip": "noclip"}); return "noclip"
     ctx = dict(p.get("ctx") or {}); ctx.setdefault("l", p.get("l") or "de"); dur = len(b) / 32000
     a = np.frombuffer(b, dtype=np.int16).astype(np.float32) / 32768.0
+    sp = vad_speech(a)                                       # v21: нет голоса — не распознаём (клип остаётся)
+    if sp is not None and sp < float(CFG.get("vad_min_s", 0.15)):
+        VAD["skip"] += 1; pend_mark(day, stu_f, {"id": p["id"], "skip": "novoice", "sp": round(sp, 2)}); return "novoice"
     pr = prompt_for(ctx, live=True)
     with MLX: t0 = time.time(); text, W, ns = transcribe(a, ctx.get("l") or "de", prompt=pr, path=active_model()); ms = int((time.time() - t0) * 1000)
-    text, W, loop = unloop_text(text, W)
+    text, W, loop = unloop_text(text, W); text, W = dehead(text, W)
     if not W or ns > 0.6 and all(w[3] < 0.5 for w in W) or HALLU.search(text) or (ns > 0.3 and only_prompt(W, pr)):
         pend_mark(day, stu_f, {"id": p["id"], "skip": "empty", "ns": round(ns, 3)})
         cp = clip_path(p["id"])                              # как на уроке раньше: пустая фраза не хранится
@@ -655,7 +702,7 @@ def pend_pass():
         try: R[pend_one(day, stu_f, p)] += 1; n += 1
         except Exception as e: NIGHT["err"] = str(e)[:200]; traceback.print_exc(); pend_mark(day, stu_f, {"id": p["id"], "skip": "err"})
         NIGHT["pending"] -= 1
-    TODAY["at"] = 0
+    TODAY["at"] = 0; VAD["s"] = None                         # v21: VAD — только на время прохода
     log(f"дневной проход: готово {n} за {int(time.time() - t0)} с ({dict(R)})"); return n
 def collections_counter():
     import collections; return collections.Counter()
@@ -795,7 +842,7 @@ def night_one(day, stu_f, G, path):
     pcm = b"".join(PCM); a = np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768.0
     l = G[0].get("l") or "de"; ctx = dict(G[0].get("ctx") or {}, l=l); pr = prompt_for(ctx); inf = {}
     with MLX: text, W, ns = transcribe(a, l, prompt=pr, path=path, night=True, info=inf)
-    text, W, loop = unloop_text(text, W)
+    text, W, loop = unloop_text(text, W); text, W = dehead(text, W)
     if pr and only_prompt(W, pr): text, W = "", []
     off = 0.0; DW = []
     for i, r in enumerate(G):                                # слова урока по всей склейке (время — от начала склейки)

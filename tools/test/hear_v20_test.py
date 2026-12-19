@@ -33,7 +33,7 @@ def post(path, body, ctx=None):
 def get(path):
     return json.loads(urllib.request.urlopen(urllib.request.Request(API + path, headers={"Origin": "https://sprichdeutsch2027.github.io"}), timeout=10).read())
 
-h = get("/health"); assert h["mode"] == "rec" and h["ready"] and h["v"] == 20, h
+h = get("/health"); assert h["mode"] == "rec" and h["ready"] and h["v"] >= 20, h
 assert post("/warm", b"{}")["mode"] == "rec"
 
 now_ms = int(time.time() * 1000)
