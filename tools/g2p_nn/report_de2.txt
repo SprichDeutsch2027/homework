@@ -26,3 +26,13 @@
   скрытые формы (2000): верно 94.3 %; PER 1.1 %
   dev (случайные слова Викисловаря/CMUdict, 4000): верно 97.1 %; PER 0.5 %
   ошибки: Kohlenmonoxid [ˌkoːlənˈmoːnɔksiːt] → [ˈkoːlənˌmoːnɔksiːt]; Infrastruktur [ˈɪnfʁastʁʊkˌtuːɐ] → [ˈɪnfʁaʃtʁʊkˌtuːɐ]; abgefuckt [ˈapɡəˌfakt] → [ˈapɡəˌfʊkt]; Apfelmus [ˈapfl̩ˌmuːs] → [ˈapfl̩ˌmʊs]; Registrierung [ʁeɡisˈtʁiːʁʊŋ] → [ʁeɡɪsˈtʁiːʁʊŋ]; Vibe [vaɪ̯p] → [ˈfiːbə]; asozial [ˈazoˌtsi̯aːl] → [azoˈtsi̯aːl]; Peer [piːɐ] → [peːɐ]; Spalier [ʃpaˈliːɐ] → [ˈʃpaːli̯ɐ]; Engine [ˈɛndʒɪn] → [ɛnˈʒiːnə]; Interception [ɪntɐˈsɛptʃn̩] → [ɪntɐsɛpˈtsi̯oːn]; Vierteljahr [fɪʁtl̩ˈjaːɐ] → [ˈfɪʁtl̩ˌjaːɐ]; Zöliakie [tsøli̯aˈkiː] → [tsøˈli̯aːki̯ə]; Gehorsam [ɡeˈhoːɐzaːm] → [ɡəˈhoːɐzaːm]; Barmherzigkeit [baʁmˈhɛʁtsɪçkaɪ̯t] → [ˈbaʁmˌhɛʁtsɪçkaɪ̯t]; informell [ˈɪnfɔʁmɛl] → [ɪnfɔʁˈmɛl]; Paperback [ˈpeːpɐˌbɛk] → [ˈpaːpɐˌbak]; daraufhin [daʁaʊ̯fˈhɪn] → [daˈʁaʊ̯fˌhɪn]; gera [ˈɡeːʁa] → [ɡəˈʁaː]; Äthiopier [ɛˈti̯oːpi̯ɐ] → [ɛti̯oˈpiːɐ]; Ninja [ˈnɪndʒa] → [ˈnɪnja]; Kaliber [ˌkaˈliːbɐ] → [ˈkaːlibɐ]; entlarven [ɛntˈlaʁfn̩] → [ɛntˈlaʁvn̩]; unterkommen [ˈʊntɐˌkɔmən] → [ˌʊntɐˈkɔmən]; Squaw [skvoː] → [skvɔf]
+
+=== DE · модель: шаг 67465, параметров 5.69 млн, 19.12 06:06 ===
+  скрытые слова словаря (2000), модель одна: верно 91.9 %; ударение 95.6 %; PER 2.0 %; 8.3 мс на слово (пакетом)
+  разложение Г0 + модель: верно 85.9 %; разложение 1094 слов — верно 84.4 % (модель на них же 95.3 %); модель на остальных 906 — 87.7 %
+  то же, засчитывая любое принятое чтение (все варианты Викисловаря/CMUdict): верно 92.5 %
+  для голоса (+ двойное главное ударение эталона — любое из двух): верно 92.5 %
+  длинные ≥ 9 букв (1103): верно 93.7 %; PER 1.3 %
+  скрытые формы (2000): верно 94.5 %; PER 1.1 %
+  dev (случайные слова Викисловаря/CMUdict, 4000): верно 97.4 %; PER 0.5 %
+  ошибки: abgefuckt [ˈapɡəˌfakt] → [ˈapɡəˌfʊkt]; Apfelmus [ˈapfl̩ˌmuːs] → [ˈapfl̩ˌmʊs]; Registrierung [ʁeɡisˈtʁiːʁʊŋ] → [ʁeɡɪsˈtʁiːʁʊŋ]; Vibe [vaɪ̯p] → [ˈfiːbə]; asozial [ˈazoˌtsi̯aːl] → [azoˈtsi̯aːl]; Peer [piːɐ] → [peːɐ]; Spalier [ʃpaˈliːɐ] → [ˈʃpaːli̯ɐ]; Engine [ˈɛndʒɪn] → [ɛŋˈɡiːnə]; Interception [ɪntɐˈsɛptʃn̩] → [ɪntɐtsɛpˈtsi̯oːn]; Vierteljahr [fɪʁtl̩ˈjaːɐ] → [ˈfɪʁtl̩ˌjaːɐ]; Zöliakie [tsøli̯aˈkiː] → [tsøˈli̯aːki̯ə]; Gehorsam [ɡeˈhoːɐzaːm] → [ɡəˈhoːɐzaːm]; Barmherzigkeit [baʁmˈhɛʁtsɪçkaɪ̯t] → [ˈbaʁmˌhɛʁtsɪçkaɪ̯t]; informell [ˈɪnfɔʁmɛl] → [ɪnfɔʁˈmɛl]; Paperback [ˈpeːpɐˌbɛk] → [ˈpaːpɐˌbak]; daraufhin [daʁaʊ̯fˈhɪn] → [daˈʁaʊ̯fˌhɪn]; Äthiopier [ɛˈti̯oːpi̯ɐ] → [ɛti̯oˈpiːɐ]; Ninja [ˈnɪndʒa] → [ˈnɪnja]; unterkommen [ˈʊntɐˌkɔmən] → [ˌʊntɐˈkɔmən]; Squaw [skvoː] → [skvɔf]; Gros [ɡʁɔs] → [ɡʁoːs]; Ekstase [ɛkˈstaːzə] → [ˈɛkˌstaːzə]; Keyboard [ˈkiːˌboːɐt] → [ˈkiːˌbɔːɐt]; Audit [ˈaʊ̯dɪt] → [aʊ̯ˈdiːt]; Over [ˈɔʊ̯vɐ] → [oˈveːɐ]
