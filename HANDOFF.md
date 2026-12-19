@@ -2939,3 +2939,13 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
 - **Наведение** на надпись (вверху и на ободке) — написанное крупно + перевод зелёным (пояснение `ex`/`ai`, иначе перевод сайта `fillTr`), без «кто, когда».
 - Проверка: Playwright без видео (3 ряда вверху, старшие — на ободке, наведение с переводом), настоящий Sprich Meet с локальными серверами (обвязка `tools/test/meet_ice_audit.py`):
   надпись над окнами видео, не на ободке и не на окнах; учитель + ученик (`sdMeetBus`) — ✓; телефон 420×860 — без изменений; `ring_audit de86_U7 1366x768` — 0.
+
+## 19.12.2026 — таблицы-подсказки: + EN must (A2), ✎ DE g-plural, ✎ EN g-plurals (ежедневная доводка, 21:36)
+- + **must** (EN, A2, значок «must», g=obligation): have to / don't have to / Do you have to? по лицам, had to, must · mustn't · don't have to, «must + V без to».
+  Доказательства: правило урока en28_U13_A2 (have to / must, 3 пункта грамматики), ошибки «have to: отрицание» ×2 + объяснение преподавателя «После so: I do not have to.»; примеры — из урока (puppy on a leash, pets mustn't eat chocolate).
+  Уровень A2 (по уроку), хотя тема Грамматики obligation — B1: B1 в сборку пока не берём (ждёт показа по уровню урока в tips.js).
+- ✎ **g-plural** (DE, DE_ADD): «много → без ein: eine Jacke → Jacken · ein Gang → Gänge», «Pl. → die: das Passwort → die Passwörter · das Leckerli → die Leckerlis».
+  Доказательства: единственное число вместо множественного ×4 в 4 уроках (de10 A1, de87 A2, de28 B1, 16.12 Gänge) + объяснение «их много — без eine: Jacken».
+- ✎ **g-plurals** (EN, EN_ADD): «два и больше → -s: two lifts · three kittens · some treats». Доказательства: ×3 в 2 уроках (en28, be21) + объяснение «у него два лифта: lifts».
+- Только данные (tools/tips_build.py → words/data/tips/*.json), js не менялся. Проверка: Playwright en28 (ч.1–2) и de10 (ч.1), 1440x900 и 1366x768 — must открывается целиком, без прокрутки, язык один; справа EN 14 значков, не налезают (слева DE A1 при 1366x768 по-прежнему касаются pron/art и ä/21 — в очереди).
+- Откатить: убрать `EN_BASE.append(T("must", …))` и ключи "plural" из DE_ADD / "plurals" из EN_ADD, `python3 tools/tips_build.py` (или скажите «убери таблицу must»).

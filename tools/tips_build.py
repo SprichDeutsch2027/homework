@@ -80,8 +80,12 @@ DE_ADD = {"perfekt": [["trennbar", "eingeschaltet, zugenommen, ausgeliehen"], ["
           "trennbar": [["rausbringen", "Bei uns bringt ihn jeder einmal pro Woche raus."], ["aussehen", "Er sieht fast wie ein Student aus."],
                        ["{приставка — в самый конец||префікс — у самий кінець}", "Ich schaue die Serie weiter."]],
           # 18.12 (вечер): wenig/weniger ×10 (a2_4) + so … wie / als ×3 (de54)
-          "komparativ": [["wenig", "weniger", "am wenigsten"], ["{так же, как / чем||так само, як / ніж}", "so groß wie ihre Mutter", "größer als ihre Mutter"]]}
-EN_ADD = {}
+          "komparativ": [["wenig", "weniger", "am wenigsten"], ["{так же, как / чем||так само, як / ніж}", "so groß wie ihre Mutter", "größer als ihre Mutter"]],
+          # 19.12: оставляют единственное число, где нужно множественное, ×4 в 4 уроках (de10, de87, de28, Gänge — 16.12) + объяснение «их много — без eine: Jacken»
+          "plural": [["{много → без ein||багато → без ein}", "eine Jacke → Jacken · ein Gang → Gänge"],
+                     ["Pl. → die", "das Passwort → die Passwörter · das Leckerli → die Leckerlis"]]}
+# 19.12: kittens, treats, lifts — ×3 в 2 уроках (en28, be21) + объяснение «у него два лифта: lifts»
+EN_ADD = {"plurals": [["{два и больше → -s||два і більше → -s}", "two lifts · three kittens · some treats"]]}
 
 EN_BASE = [
     T("pron", "A1", "I", "Pronouns", "Местоимения", "Займенники",
@@ -122,6 +126,16 @@ EN_BASE = [
        ["how?", "{как?||як?}"], ["which?", "{который?||який?}"], ["whose?", "{чей?||чий?}"], ["how much / many?", "{сколько?||скільки?}"],
        ["how old / long / often?", "{сколько лет / как долго / как часто?||скільки років / як довго / як часто?}"]], "questions"),
 ]
+# 19.12: have to / must — правило урока en28_U13 (A2, 3 пункта), ошибки «have to: отрицание» ×2 + объяснение «После so: I do not have to.»
+EN_BASE.append(T("must", "A2", "must", "have to · must", "have to и must: нужно, нельзя, не нужно", "have to і must: треба, не можна, не треба",
+      ["", "{да||так}", "{нет||ні}", "{вопрос||питання}"],
+      [["I / you / we / they", "I have to go.", "I don't have to go.", "Do you have to go?"],
+       ["he / she / it", "She has to feed the kitten.", "She doesn't have to go.", "Does she have to go?"],
+       ["{вчера — все лица||учора — усі особи}", "We had to wash the dog.", "We didn't have to pay.", "Did you have to wait?"],
+       ["must {— надо, правило||— треба, правило}", "You must keep the puppy on a leash.", "", ""],
+       ["mustn't {— нельзя||— не можна}", "Pets mustn't eat chocolate.", "", ""],
+       ["don't have to {— не нужно||— не треба}", "Cats don't go for walks, so you don't have to buy a leash.", "", ""],
+       ["must + V {(без to)||(без to)}", "must go · must keep ({не||не} must to go)", "", ""]], "obligation"))
 EN_GRAM = ["presentsimple", "do", "articles", "plurals", "can", "thereis", "possess", "continuous", "time", "past", "compare", "future", "quant", "freq", "place",
            "presperf", "adverbs", "make_do", "permission", "too_enough"]
 EN_IC = {"presentsimple": "-s", "do": "do?", "articles": "a/an", "plurals": "-es", "can": "can", "thereis": "there", "possess": "'s", "continuous": "-ing", "time": "at",
