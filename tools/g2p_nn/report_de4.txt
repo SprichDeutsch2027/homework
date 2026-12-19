@@ -1,0 +1,10 @@
+
+=== DE · модель: шаг 52932, параметров 5.69 млн, 19.12 06:06 ===
+  скрытые слова словаря (2000), модель одна: верно 91.3 %; ударение 95.3 %; PER 2.1 %; 15.1 мс на слово (пакетом)
+  разложение Г0 + модель: верно 85.5 %; разложение 1094 слов — верно 84.4 % (модель на них же 95.1 %); модель на остальных 906 — 86.8 %
+  то же, засчитывая любое принятое чтение (все варианты Викисловаря/CMUdict): верно 92.0 %
+  для голоса (+ двойное главное ударение эталона — любое из двух): верно 92.0 %
+  длинные ≥ 9 букв (1103): верно 93.2 %; PER 1.3 %
+  скрытые формы (2000): верно 94.6 %; PER 1.1 %
+  dev (случайные слова Викисловаря/CMUdict, 4000): верно 97.2 %; PER 0.5 %
+  ошибки: Kohlenmonoxid [ˌkoːlənˈmoːnɔksiːt] → [ˈkoːlənˌmoːnɔksiːt]; Infrastruktur [ˈɪnfʁastʁʊkˌtuːɐ] → [ˈɪnfʁaʃtʁʊkˌtuːɐ]; abgefuckt [ˈapɡəˌfakt] → [ˈapɡəˌfʊkt]; Apfelmus [ˈapfl̩ˌmuːs] → [ˈapfl̩ˌmʊs]; Registrierung [ʁeɡisˈtʁiːʁʊŋ] → [ʁeɡɪsˈtʁiːʁʊŋ]; Vibe [vaɪ̯p] → [ˈfiːbə]; asozial [ˈazoˌtsi̯aːl] → [azoˈtsi̯aːl]; Peer [piːɐ] → [peːɐ]; Spalier [ʃpaˈliːɐ] → [ˈʃpaːli̯ɐ]; Engine [ˈɛndʒɪn] → [ɛŋˈɡiːnə]; Interception [ɪntɐˈsɛptʃn̩] → [ɪntɐtsɛpˈtsi̯oːn]; Vierteljahr [fɪʁtl̩ˈjaːɐ] → [ˈfɪʁtl̩ˌjaːɐ]; Zöliakie [tsøli̯aˈkiː] → [tsøˈli̯aːki̯ə]; Gehorsam [ɡeˈhoːɐzaːm] → [ɡəˈhoːɐzaːm]; Barmherzigkeit [baʁmˈhɛʁtsɪçkaɪ̯t] → [ˈbaʁmˌhɛʁtsɪçkaɪ̯t]; informell [ˈɪnfɔʁmɛl] → [ɪnfɔʁˈmɛl]; Paperback [ˈpeːpɐˌbɛk] → [ˈpɛɪ̯pɐˌbɛk]; daraufhin [daʁaʊ̯fˈhɪn] → [daˈʁaʊ̯fˌhɪn]; gera [ˈɡeːʁa] → [ɡəˈʁaː]; Äthiopier [ɛˈti̯oːpi̯ɐ] → [ɛti̯oˈpiːɐ]; Ninja [ˈnɪndʒa] → [ˈnɪnja]; unterkommen [ˈʊntɐˌkɔmən] → [ˌʊntɐˈkɔmən]; Squaw [skvoː] → [skvɔf]; Gros [ɡʁɔs] → [ɡʁoːs]; Keyboard [ˈkiːˌboːɐt] → [ˈkiːˌbɔːɐt]
