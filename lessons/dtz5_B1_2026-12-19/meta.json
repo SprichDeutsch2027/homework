@@ -1,0 +1,273 @@
+{
+ "slug": "dtz5_B1_2026-12-19",
+ "date": "2026-12-19",
+ "date_h": "19.12.2026",
+ "id": "dtz5",
+ "level": "B1",
+ "title": "Beim Arzt · DTZ урок 5",
+ "stufe": "DTZ B1 · S1",
+ "lang": "uk",
+ "part1": true,
+ "words": [
+  {
+   "w": "der Hausarzt",
+   "f": "¨-e / die Hausärztin, -nen",
+   "tr": "сімейний лікар / сімейна лікарка",
+   "ex": "Mein Hausarzt kennt die ganze Familie.",
+   "ext": "Мій сімейний лікар знає всю родину.",
+   "k": "c"
+  },
+  {
+   "w": "einen Termin vereinbaren (vereinbart",
+   "f": "hat vereinbart)",
+   "tr": "домовитися про прийом, записатися",
+   "ex": "Ich möchte einen Termin vereinbaren.",
+   "ext": "Я хочу записатися на прийом.",
+   "k": "c"
+  },
+  {
+   "w": "die Sprechstunde",
+   "f": "-n",
+   "tr": "години прийому",
+   "ex": "Die Sprechstunde beginnt um acht.",
+   "ext": "Прийом починається о восьмій.",
+   "k": "c"
+  },
+  {
+   "w": "die Versichertenkarte",
+   "f": "-n",
+   "tr": "картка медичного страхування",
+   "ex": "Haben Sie Ihre Versichertenkarte dabei?",
+   "ext": "У вас є з собою страхова картка?",
+   "k": "c"
+  },
+  {
+   "w": "das Wartezimmer",
+   "f": "-",
+   "tr": "кімната очікування",
+   "ex": "Bitte warten Sie im Wartezimmer.",
+   "ext": "Зачекайте, будь ласка, у кімнаті очікування.",
+   "k": "c"
+  },
+  {
+   "w": "dringend",
+   "tr": "терміново, терміновий",
+   "ex": "Ich brauche dringend einen Termin.",
+   "ext": "Мені терміново потрібен прийом.",
+   "k": "c"
+  },
+  {
+   "w": "die Beschwerden (Pl.)",
+   "tr": "скарги (на здоров’я)",
+   "ex": "Was für Beschwerden haben Sie?",
+   "ext": "На що ви скаржитеся?",
+   "k": "c"
+  },
+  {
+   "w": "der Husten (nur Sg.)",
+   "tr": "кашель",
+   "ex": "Ich habe seit Tagen Husten.",
+   "ext": "У мене вже кілька днів кашель.",
+   "k": "c"
+  },
+  {
+   "w": "die Grippe (nur Sg.)",
+   "tr": "грип",
+   "ex": "Er hat Grippe und liegt im Bett.",
+   "ext": "У нього грип, він лежить у ліжку.",
+   "k": "c"
+  },
+  {
+   "w": "untersuchen (untersucht",
+   "f": "hat untersucht)",
+   "tr": "оглядати, обстежувати",
+   "ex": "Die Ärztin untersucht das Kind.",
+   "ext": "Лікарка оглядає дитину.",
+   "k": "c"
+  },
+  {
+   "w": "Blutdruck messen (misst",
+   "f": "hat gemessen)",
+   "tr": "міряти тиск",
+   "ex": "Ich messe jetzt Ihren Blutdruck.",
+   "ext": "Зараз я поміряю вам тиск.",
+   "k": "c"
+  },
+  {
+   "w": "das Rezept",
+   "f": "-e",
+   "tr": "рецепт",
+   "ex": "Dieses Medikament gibt es nur mit Rezept.",
+   "ext": "Ці ліки продаються лише за рецептом.",
+   "k": "c"
+  },
+  {
+   "w": "die Tablette",
+   "f": "-n",
+   "tr": "пігулка, таблетка",
+   "ex": "Nehmen Sie eine Tablette nach dem Essen.",
+   "ext": "Прийміть одну таблетку після їди.",
+   "k": "c"
+  },
+  {
+   "w": "krankgeschrieben sein",
+   "tr": "бути на лікарняному",
+   "ex": "Ich bin bis Freitag krankgeschrieben.",
+   "ext": "Я на лікарняному до п’ятниці.",
+   "k": "c"
+  },
+  {
+   "w": "sich ausruhen (ruht sich aus",
+   "f": "hat sich ausgeruht)",
+   "tr": "відпочивати",
+   "ex": "Ruhen Sie sich ein paar Tage aus.",
+   "ext": "Відпочиньте кілька днів.",
+   "k": "c"
+  },
+  {
+   "w": "der Notfall",
+   "f": "¨-e",
+   "tr": "невідкладний випадок",
+   "k": "s"
+  },
+  {
+   "w": "absagen (sagt ab",
+   "f": "hat abgesagt)",
+   "tr": "скасувати (прийом)",
+   "k": "s"
+  },
+  {
+   "w": "die Überweisung",
+   "f": "-en",
+   "tr": "направлення (до іншого лікаря)",
+   "k": "s"
+  },
+  {
+   "w": "drankommen (kommt dran",
+   "f": "ist drangekommen)",
+   "tr": "бути наступним у черзі",
+   "k": "s"
+  },
+  {
+   "w": "ausfüllen (füllt aus",
+   "f": "hat ausgefüllt)",
+   "tr": "заповнювати (анкету)",
+   "k": "s"
+  },
+  {
+   "w": "pünktlich",
+   "tr": "вчасно",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "sec": "goethe",
+ "words2": [
+  {
+   "w": "der Hausarzt",
+   "uk": "сімейний лікар",
+   "ru": "семейный врач"
+  },
+  {
+   "w": "einen Termin vereinbaren",
+   "uk": "записатися на прийом",
+   "ru": "записаться на приём"
+  },
+  {
+   "w": "die Sprechstunde",
+   "uk": "години прийому",
+   "ru": "часы приёма"
+  },
+  {
+   "w": "die Versichertenkarte",
+   "uk": "картка медичного страхування",
+   "ru": "карточка медицинского страхования"
+  },
+  {
+   "w": "das Wartezimmer",
+   "uk": "кімната очікування",
+   "ru": "комната ожидания"
+  },
+  {
+   "w": "dringend",
+   "uk": "терміново",
+   "ru": "срочно"
+  },
+  {
+   "w": "die Beschwerden",
+   "uk": "скарги (на здоров’я)",
+   "ru": "жалобы (на здоровье)"
+  },
+  {
+   "w": "der Husten",
+   "uk": "кашель",
+   "ru": "кашель"
+  },
+  {
+   "w": "die Grippe",
+   "uk": "грип",
+   "ru": "грипп"
+  },
+  {
+   "w": "untersuchen",
+   "uk": "оглядати, обстежувати",
+   "ru": "осматривать, обследовать"
+  },
+  {
+   "w": "Blutdruck messen",
+   "uk": "міряти тиск",
+   "ru": "измерять давление"
+  },
+  {
+   "w": "das Rezept",
+   "uk": "рецепт",
+   "ru": "рецепт"
+  },
+  {
+   "w": "die Tablette",
+   "uk": "пігулка, таблетка",
+   "ru": "таблетка"
+  },
+  {
+   "w": "krankgeschrieben sein",
+   "uk": "бути на лікарняному",
+   "ru": "быть на больничном"
+  },
+  {
+   "w": "sich ausruhen",
+   "uk": "відпочивати",
+   "ru": "отдыхать"
+  },
+  {
+   "w": "der Notfall",
+   "uk": "невідкладний випадок",
+   "ru": "экстренный случай"
+  },
+  {
+   "w": "absagen",
+   "uk": "скасувати",
+   "ru": "отменить"
+  },
+  {
+   "w": "die Überweisung",
+   "uk": "направлення (до лікаря)",
+   "ru": "направление (к врачу)"
+  },
+  {
+   "w": "drankommen",
+   "uk": "бути наступним у черзі",
+   "ru": "подойти (об очереди)"
+  },
+  {
+   "w": "ausfüllen",
+   "uk": "заповнювати",
+   "ru": "заполнять"
+  },
+  {
+   "w": "pünktlich",
+   "uk": "вчасно",
+   "ru": "вовремя"
+  }
+ ]
+}
