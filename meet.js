@@ -66,7 +66,27 @@
       opened: "Викладач показав тобі місце на сторінці", lead: "Вести учня за собою (він бачить те саме місце)",
       hlDel: "✕ Стерти", hlAll: "Стерти все на сторінці", sendLink: "🔗 Посилання для учня",
       ended: "Урок завершено", endedBy: "Викладач завершив урок", endedByS: "Учень вийшов з уроку", back: "Повернутися в урок", close: "Закрити",
-      deny: "Немає доступу до камери й мікрофона", denyHow: ["Натисни 🔒 або ⓘ ліворуч від адреси сайту.", "Дозволь «Камера» і «Мікрофон».", "Натисни «Спробувати ще»."],
+      deny: "Немає доступу до камери й мікрофона",
+      /* 🎥 чому не вмикається камера (19.12): назва помилки браузера → що не так і що робити (mediaWhy) */
+      dCam: "камери", dMic: "мікрофона", dBoth: "камери й мікрофона", nCam: "Камера", nMic: "Мікрофон",
+      wSite: "Браузер не дає сайту доступ до {d}", wSys: "{os} не пускає браузер до {d}", wBusy: "Камеру або мікрофон зайняла інша програма",
+      wNone: "Не знайшли камеру або мікрофон", wApp: "Вбудований браузер застосунку не дає доступ до камери",
+      hSiteDesk: ["Натисни значок ліворуч від адреси сайту (🔒, ⓘ або ⚙).", "Увімкни «Камера» і «Мікрофон».", "Онови сторінку (F5) і натисни «Увійти в урок»."],
+      hSiteAnd: ["Натисни значок ліворуч від адреси (🔒 або ⓘ) → «Дозволи».", "Дозволь «Камера» і «Мікрофон».", "Онови сторінку і натисни «Увійти в урок»."],
+      hSiteIos: ["Натисни «аА» ліворуч від адреси → «Параметри вебсайту».", "Камера і Мікрофон: «Дозволити».", "Онови сторінку і натисни «Увійти в урок»."],
+      hSiteSaf: ["У меню Safari → «Параметри для цього вебсайту…».", "Камера і Мікрофон: «Дозволити».", "Онови сторінку і натисни «Увійти в урок»."],
+      hWin: "Пуск → Параметри → Конфіденційність (у Windows 11 — «Конфіденційність і захист») → {N}: увімкни всі перемикачі — загальний угорі, «Дозволити програмам доступ до {d}» і внизу «Дозволити класичним програмам доступ до {d}».",
+      hWinAv: "Якщо є антивірус (Kaspersky, ESET, Avast…), перевір у ньому «Захист вебкамери»: браузер не має бути заблокований.",
+      hRestart: "Повністю закрий браузер (якщо біля годинника внизу лишився його значок — правою кнопкою → «Вийти») і відкрий посилання знову.",
+      hMac: ["Меню  → Системні параметри → Приватність і безпека → «Камера», потім «Мікрофон».", "Увімкни перемикач біля свого браузера (Google Chrome, Safari…).", "Браузер попросить перезапуститися — погодься й відкрий посилання знову."],
+      hAnd: ["Налаштування телефона → Застосунки → твій браузер (Chrome) → Дозволи.", "Камера і Мікрофон: «Дозволити».", "Повернися сюди, онови сторінку й натисни «Увійти в урок»."],
+      hIos: ["Параметри iPhone → Safari (або Chrome) → Камера і Мікрофон: «Дозволити».", "Повернися сюди, онови сторінку й натисни «Увійти в урок»."],
+      hSysX: ["У налаштуваннях системи (Конфіденційність → Камера / Мікрофон) дозволь доступ браузеру.", "Перевір антивірус: у ньому може бути «Захист вебкамери».", "Перезапусти браузер і відкрий посилання знову."],
+      hBusy: ["Закрий програми, які можуть тримати камеру: Zoom, Skype, Teams, Viber, Discord, OBS, «Камера».", "Закрий інші вкладки з відеодзвінками.", "Якщо камера на дроті — вийми її з USB і встав знову.", "Натисни «Увійти в урок» ще раз."],
+      hBusyM: ["Закрий інші застосунки з дзвінками й камерою (Viber, Telegram, WhatsApp, Zoom).", "Натисни «Увійти в урок» ще раз."],
+      hNone: ["Перевір, що камера й мікрофон (або навушники з мікрофоном) підключені.", "Натисни значок ліворуч від адреси сайту й перевір, яка камера і який мікрофон вибрані.", "Натисни «Увійти в урок» ще раз."],
+      hApp: ["Натисни ⋮ або «…» угорі й вибери «Відкрити в браузері».", "Або скопіюй посилання й відкрий його в Chrome чи Safari."],
+      errCode: "Код помилки (можна показати викладачеві)", partCam: "Камера не ввімкнулася — урок іде тільки зі звуком. {w}", partMic: "Мікрофон не ввімкнувся — тебе не чути. {w}",
       noCamMic: "Не знайшли ні камери, ні мікрофона. Перевір, чи їх не зайняла інша програма.", retry: "Спробувати ще",
       oldBr: "Цей браузер не вміє відеодзвінки. Відкрий посилання в Chrome або Safari (не всередині Telegram, Instagram чи Viber).",
       sound: "🔊 Увімкнути звук", leaveQ: "Урок ще йде. Вийти?", invite: "Урок · Sprich Deutsch",
@@ -102,7 +122,26 @@
       opened: "Преподаватель показал тебе место на странице", lead: "Вести ученика за собой (он видит то же место)",
       hlDel: "✕ Стереть", hlAll: "Стереть всё на странице", sendLink: "🔗 Ссылка для ученика",
       ended: "Урок завершён", endedBy: "Преподаватель завершил урок", endedByS: "Ученик вышел из урока", back: "Вернуться в урок", close: "Закрыть",
-      deny: "Нет доступа к камере и микрофону", denyHow: ["Нажми 🔒 или ⓘ слева от адреса сайта.", "Разреши «Камера» и «Микрофон».", "Нажми «Попробовать ещё»."],
+      deny: "Нет доступа к камере и микрофону",
+      dCam: "камере", dMic: "микрофону", dBoth: "камере и микрофону", nCam: "Камера", nMic: "Микрофон",
+      wSite: "Браузер не даёт сайту доступ к {d}", wSys: "{os} не пускает браузер к {d}", wBusy: "Камеру или микрофон заняла другая программа",
+      wNone: "Не нашли камеру или микрофон", wApp: "Встроенный браузер приложения не даёт доступ к камере",
+      hSiteDesk: ["Нажми значок слева от адреса сайта (🔒, ⓘ или ⚙).", "Включи «Камера» и «Микрофон».", "Обнови страницу (F5) и нажми «Войти в урок»."],
+      hSiteAnd: ["Нажми значок слева от адреса (🔒 или ⓘ) → «Разрешения».", "Разреши «Камера» и «Микрофон».", "Обнови страницу и нажми «Войти в урок»."],
+      hSiteIos: ["Нажми «аА» слева от адреса → «Настройки веб-сайта».", "Камера и Микрофон: «Разрешить».", "Обнови страницу и нажми «Войти в урок»."],
+      hSiteSaf: ["В меню Safari → «Настройки для этого веб-сайта…».", "Камера и Микрофон: «Разрешить».", "Обнови страницу и нажми «Войти в урок»."],
+      hWin: "Пуск → Параметры → Конфиденциальность (в Windows 11 — «Конфиденциальность и защита») → {N}: включи все переключатели — общий вверху, «Разрешить приложениям доступ к {d}» и внизу «Разрешить классическим приложениям доступ к {d}».",
+      hWinAv: "Если стоит антивирус (Kaspersky, ESET, Avast…), проверь в нём «Защиту веб-камеры»: браузер не должен быть заблокирован.",
+      hRestart: "Полностью закрой браузер (если у часов внизу остался его значок — правой кнопкой → «Выход») и открой ссылку снова.",
+      hMac: ["Меню  → Системные настройки → Конфиденциальность и безопасность → «Камера», потом «Микрофон».", "Включи переключатель у своего браузера (Google Chrome, Safari…).", "Браузер попросит перезапуститься — согласись и открой ссылку снова."],
+      hAnd: ["Настройки телефона → Приложения → твой браузер (Chrome) → Разрешения.", "Камера и Микрофон: «Разрешить».", "Вернись сюда, обнови страницу и нажми «Войти в урок»."],
+      hIos: ["Настройки iPhone → Safari (или Chrome) → Камера и Микрофон: «Разрешить».", "Вернись сюда, обнови страницу и нажми «Войти в урок»."],
+      hSysX: ["В настройках системы (Конфиденциальность → Камера / Микрофон) разреши доступ браузеру.", "Проверь антивирус: в нём может быть «Защита веб-камеры».", "Перезапусти браузер и открой ссылку снова."],
+      hBusy: ["Закрой программы, которые могут держать камеру: Zoom, Skype, Teams, Viber, Discord, OBS, «Камера».", "Закрой другие вкладки с видеозвонками.", "Если камера на проводе — вынь её из USB и вставь снова.", "Нажми «Войти в урок» ещё раз."],
+      hBusyM: ["Закрой другие приложения со звонками и камерой (Viber, Telegram, WhatsApp, Zoom).", "Нажми «Войти в урок» ещё раз."],
+      hNone: ["Проверь, что камера и микрофон (или наушники с микрофоном) подключены.", "Нажми значок слева от адреса сайта и проверь, какая камера и какой микрофон выбраны.", "Нажми «Войти в урок» ещё раз."],
+      hApp: ["Нажми ⋮ или «…» вверху и выбери «Открыть в браузере».", "Или скопируй ссылку и открой её в Chrome или Safari."],
+      errCode: "Код ошибки (можно показать преподавателю)", partCam: "Камера не включилась — урок идёт только со звуком. {w}", partMic: "Микрофон не включился — тебя не слышно. {w}",
       noCamMic: "Не нашли ни камеры, ни микрофона. Проверь, не заняты ли они другой программой.", retry: "Попробовать ещё",
       oldBr: "Этот браузер не умеет видеозвонки. Открой ссылку в Chrome или Safari (не внутри Telegram, Instagram или Viber).",
       sound: "🔊 Включить звук", leaveQ: "Урок ещё идёт. Выйти?", invite: "Урок · Sprich Deutsch",
@@ -596,14 +635,59 @@
   const AUDP = { echoCancellation: true, noiseSuppression: false, autoGainControl: false };
   const AUDx = () => S.pron ? AUDP : AUD0;
   const AUDc = () => { const id = LS("sd_meet_micid"); return id ? Object.assign({ deviceId: { ideal: id } }, AUDx()) : AUDx() };   // выбранный в ⚙ микрофон
+  /* 🎥 чому не вмикається камера (19.12): при отказе — состояние разрешений сайта (camera / microphone) кладём в ошибку (e.pc, e.pm).
+     Запрет — по отдельности пробуем только то, что сайту разрешено (запрет системы: Windows не пускает к камере, а микрофон работает — урок со звуком);
+     иначе (занято, не найдено) — как раньше: звук, потом видео. Не вышло — mediaWhy(e) пишет, что не так и что делать. */
+  const permOf = async n => { try { return (await navigator.permissions.query({ name: n })).state || "" } catch (e) { return "" } };
+  const isDeny = e => !!e && /^(NotAllowedError|SecurityError|PermissionDeniedError)$/.test(e.name);
   async function getMedia() {
+    S.mErr = null;
     try { return await navigator.mediaDevices.getUserMedia({ audio: AUDc(), video: VID(S.facing) }) }
     catch (e) {
-      if (e && (e.name === "NotAllowedError" || e.name === "SecurityError")) throw e;
-      try { const s = await navigator.mediaDevices.getUserMedia({ audio: AUDc() }); S.cam = false; return s }          // нет камеры — хотя бы звук
-      catch (e2) { try { const s = await navigator.mediaDevices.getUserMedia({ video: VID(S.facing) }); S.mic = false; return s } catch (e3) { throw e } }
+      const deny = isDeny(e); let eA = null;
+      if (e && typeof e === "object") { e.pc = await permOf("camera"); e.pm = await permOf("microphone") }
+      mlog(`камера/микрофон: ${e && e.name}: ${e && e.message} · сайт: камера ${e && e.pc || "?"}, микрофон ${e && e.pm || "?"}`);
+      if (!deny || e.pm === "granted") {
+        try { const s = await navigator.mediaDevices.getUserMedia({ audio: AUDc() }); S.cam = false; S.mErr = { e, dev: "cam" }; return s }   // нет камеры — хотя бы звук
+        catch (e2) { eA = e2 } }
+      if (!deny || e.pc === "granted") {
+        try { const s = await navigator.mediaDevices.getUserMedia({ video: VID(S.facing) }); S.mic = false; S.mErr = { e: eA || e, dev: "mic" }; return s }
+        catch (e3) { } }
+      throw e;
     }
   }
+  const UA = navigator.userAgent || "";
+  const osOf = () => /Windows/.test(UA) ? "win" : /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1) ? "ios"
+    : /Android/.test(UA) ? "and" : /Macintosh/.test(UA) ? "mac" : "";
+  const OSN = { win: "Windows", mac: "macOS", ios: "iPhone", and: "Android" };
+  const INAPP = /Viber|Telegram|Instagram|FBAN|FBAV|FB_IAB|Line\/|MicroMessenger|; wv\)/i;
+  function mediaWhy(e, dev) {                                         // → {w: что не так, st: [что делать], tech}
+    const n = e && e.name || "", m = e && e.message || "", pc = e && e.pc || "", pm = e && e.pm || "", os = osOf(), mob = os === "ios" || os === "and";
+    let w = t("noCamMic"), st = [];
+    if (isDeny(e)) {
+      const dc = pc === "denied", dm = pm === "denied";
+      dev = dev || (dc && !dm ? "cam" : dm && !dc ? "mic" : "both");
+      const D = t({ cam: "dCam", mic: "dMic", both: "dBoth" }[dev]);
+      const sys = /system/i.test(m) || (!dc && !dm && (pc === "granted" || pm === "granted"));   // сайту разрешено, а браузер всё равно «запрещено» — запрет системы или антивируса
+      if (INAPP.test(UA)) { w = t("wApp"); st = t("hApp") }
+      else if (sys) {
+        w = t("wSys").replace("{os}", OSN[os] || "Система").replace("{d}", D);
+        const devs = dev === "both" ? ["cam", "mic"] : [dev];
+        st = os === "win" ? devs.map(x => t("hWin").replace("{N}", t(x === "cam" ? "nCam" : "nMic")).replace(/\{d\}/g, t(x === "cam" ? "dCam" : "dMic"))).concat(t("hWinAv"), t("hRestart"))
+          : os === "mac" ? t("hMac") : os === "and" ? t("hAnd") : os === "ios" ? t("hIos") : t("hSysX");
+      } else {
+        w = t("wSite").replace("{d}", D);
+        st = os === "ios" ? t("hSiteIos") : os === "and" ? t("hSiteAnd") : os === "mac" && /Safari/.test(UA) && !/Chrome|Chromium|Edg|OPR|Firefox|YaBrowser/.test(UA) ? t("hSiteSaf") : t("hSiteDesk");
+      }
+    } else if (/^(NotReadableError|TrackStartError|AbortError)$/.test(n)) { w = t("wBusy"); st = mob ? t("hBusyM") : t("hBusy") }
+    else if (/^(NotFoundError|DevicesNotFoundError|OverconstrainedError|ConstraintNotSatisfiedError)$/.test(n)) {
+      LS("sd_meet_camid", null); LS("sd_meet_micid", null);          // выбранная раньше камера/микрофон могла пропасть — в следующий раз берём любые
+      w = t("wNone"); st = t("hNone") }
+    const tech = `${n || "?"}${m ? " — " + m : ""} · ${OSN[os] || "?"} · 📷 ${pc || "?"} · 🎤 ${pm || "?"}`;
+    return { w, st, tech };
+  }
+  const mediaWhyHtml = e => { const r = mediaWhy(e);
+    return `<p class="mt-note mt-err"><b>${esc(r.w)}</b></p>${r.st.length ? `<ol class="mt-steps">${r.st.map(s => `<li>${esc(s)}</li>`).join("")}</ol>` : ""}<p class="mt-tech">${esc(t("errCode"))}: ${esc(r.tech)}</p>` };
   async function countCams() { try { S.cams = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "videoinput").length } catch (e) { S.cams = 0 } }
 
   /* ---------- голос не рвётся (16.12) ----------
@@ -688,11 +772,8 @@
     S.ended = false; S.busyN = 0; S.failN = 0; S.relay = false; S.two = S.role === "t" && twoGet(S.code); S.B = null; S.rel = {}; S.mate = null;
     S.pron = S.role === "t" && LS("sd_meet_pron") === "1"; S.rPz = false;   // 🗣 режим произношения: у преподавателя — как в прошлый раз, ученику его включит преподаватель
     try { S.local = await getMedia() }
-    catch (e) {
-      const deny = e && (e.name === "NotAllowedError" || e.name === "SecurityError");
-      return prejoin(deny ? `<p class="mt-note mt-err"><b>${esc(t("deny"))}</b></p><ol class="mt-steps">${t("denyHow").map(s => `<li>${esc(s)}</li>`).join("")}</ol>`
-        : `<p class="mt-note mt-err">${esc(t("noCamMic"))}</p>`);
-    }
+    catch (e) { return prejoin(mediaWhyHtml(e)) }                     // 🎥 что не так и что делать (19.12)
+    if (S.mErr) { const r = mediaWhy(S.mErr.e, S.mErr.dev); toast(t(S.mErr.dev === "cam" ? "partCam" : "partMic").replace("{w}", r.w), 12000) }
     countCams();
     S.verified = false; S.chal = ""; sendOn(S.role !== "s");          // ученик ничего не передаёт, пока не убедится, что на связи преподаватель
     S.ice = await iceServers();

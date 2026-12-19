@@ -40,6 +40,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mt-close{float:right;margin:-8px -6px 0 0;width:36px;height:36px;border:0;border-radius:50%;background:var(--paper);font-size:18px;line-height:1}
 .mt-steps{margin:10px 0 0;padding-left:20px;color:var(--ink)}
 .mt-steps li{margin:4px 0}
+.mt-tech{font-size:11px;line-height:1.35;color:var(--ink);opacity:.55;margin-top:10px!important;word-break:break-word}
 
 /* ---- окно звонка ---- */
 .mt-dock{position:fixed;z-index:40;left:0;top:0;width:var(--w,132px);display:flex;flex-direction:column;align-items:flex-end;touch-action:none;user-select:none;-webkit-user-select:none;
