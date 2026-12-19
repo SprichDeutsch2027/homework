@@ -1,17 +1,5 @@
 [
 {
-"slug": "de11_U5_Starter_2026-12-19",
-"title": "Meine Wohnung: Zimmer · урок 5",
-"stufe": "Starter",
-"level": "Starter",
-"date": "2026-12-19",
-"date_h": "19.12.2026",
-"lang": "ru",
-"part1": true,
-"part2": true,
-"part3": true
-},
-{
 "slug": "dtz5_B1_2026-12-19",
 "title": "Beim Arzt · DTZ урок 5",
 "stufe": "DTZ B1 · S1",
@@ -24,6 +12,18 @@
 "part3": true,
 "hw": "https://sprichdeutsch2027.github.io/homework/dtz_U5_B1_2026-12-19.html",
 "sec": "goethe"
+},
+{
+"slug": "de11_U5_Starter_2026-12-19",
+"title": "Meine Wohnung: Zimmer · урок 5",
+"stufe": "Starter",
+"level": "Starter",
+"date": "2026-12-19",
+"date_h": "19.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true
 },
 {
 "slug": "msa5_MSA_2026-12-19",
