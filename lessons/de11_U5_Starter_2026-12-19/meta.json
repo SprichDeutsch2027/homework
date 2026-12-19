@@ -10,7 +10,7 @@
  "sex": "m",
  "part1": true,
  "check": true,
- "nparts": 2,
+ "nparts": 3,
  "words2": [
   {
    "w": "die Wohnung",
@@ -194,5 +194,6 @@
    "ext": "Улица тихая.",
    "k": "s"
   }
- ]
+ ],
+ "part3": true
 }
