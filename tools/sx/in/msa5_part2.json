@@ -1,0 +1,610 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "msa5_part2_0",
+   "s": "Bearbeitungszeit: 175 Minuten (Trainingszeit; in der Prüfung: 155 Minuten).",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_1",
+   "s": "Die mit * gekennzeichnete Aufgabe muss nicht bearbeitet werden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_2",
+   "s": "Sie ermöglicht zusätzliche Punkte; für die Note E 1 muss sie richtig gelöst werden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_3",
+   "s": "Im Bereich III fließt die sprachliche Gestaltung zu 50 % in die Bewertung ein.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_4",
+   "s": "Lies zuerst den Text genau.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_5",
+   "s": "Du darfst im Text markieren.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_6",
+   "s": "Geschafft hatten wir es nie.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_7",
+   "s": "Ich hatte es zuerst nicht geglaubt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_8",
+   "s": "Strand gewesen, als wollten wir alles nachholen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_9",
+   "s": "Ein letztes Mal zählen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_10",
+   "s": "Wir fuhren mit den Rädern hinunter an die Elbe.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_11",
+   "s": "Platz neben dem großen Stein.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_12",
+   "s": "Sommer jedes Schiff notiert hatte, und machte einen Strich.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_13",
+   "s": "„Siebenundneunzig“, sagte sie.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_14",
+   "s": "Kurz darauf kam das achtundneunzigste Schiff.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_15",
+   "s": "Ganz von vorne – das hieß: ohne mich.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_16",
+   "s": "„Dann viel Spaß mit deinen neuen Freunden“, sagte ich.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_17",
+   "s": "Das war gemein, und ich wusste es.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_18",
+   "s": "Mila antwortete nicht mehr.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_19",
+   "s": "In der Nacht konnte ich nicht schlafen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_20",
+   "s": "Zweimal nahm ich mein Handy in die Hand, um Mila zu schreiben.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_21",
+   "s": "Zweimal legte ich es wieder weg.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_22",
+   "s": "Sie war es doch, die wegging, nicht ich.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_23",
+   "s": "Zimmer hinter der Gardine und sah zu.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_24",
+   "s": "Kapuzenjacke, die sie immer am Strand anhatte.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_25",
+   "s": "Ich winkte nicht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_26",
+   "s": "Auto bog hinter dem Umzugswagen um die Ecke.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_27",
+   "s": "Rechnung ein gefalteter Zettel.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_28",
+   "s": "Ich faltete sie auseinander.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_29",
+   "s": "Stunden lang, bis zum hundertsten Schiff.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_30",
+   "s": "Für uns beide.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_31",
+   "s": "Häusern tutete ein Schiff.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_32",
+   "s": "Originaltext für Übungszwecke.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_33",
+   "s": "Personen und Ereignisse sind frei erfunden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_34",
+   "s": "Lies die folgenden Aussagen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_35",
+   "s": "Kreuze an, ob sie richtig oder falsch sind.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_36",
+   "s": "Belege deine Entscheidung jeweils mit einem passenden Zitat aus dem Text.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_37",
+   "s": "Jonas und Mila haben ihr Ziel von hundert Schiffen in einem früheren Sommer schon einmal erreicht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_38",
+   "s": "Mila erzählt Jonas am Strand, dass sie sich auf das Leben in München freut.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_39",
+   "s": "Jonas winkt Mila am Morgen des Umzugs vom Fenster aus zu.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_40",
+   "s": "Nach dem Streit fährt Jonas ohne Mila nach Hause.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_41",
+   "s": "Die Geschichte lässt sich in neun Abschnitte gliedern.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_42",
+   "s": "Die Spannungskurve zeigt, wie sich die Spannung im Verlauf der Geschichte verändert.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_43",
+   "s": "Fünf Abschnitte haben schon eine Überschrift.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_44",
+   "s": "Formuliere passende Überschriften für die Abschnitte 4 (Z. 31–37), 5 (Z. 38–48), 7 (Z. 55–67) und 8 (Z. 68–78).",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_45",
+   "s": "Beschreibe die beiden Figuren Jonas und Mila.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_46",
+   "s": "Nenne für jede Figur zwei Eigenschaften und erläutere jeweils, woran man diese Eigenschaft am Verhalten der Figur in der Geschichte erkennt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_47",
+   "s": "Belege die folgende These mit vier passenden Textstellen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_48",
+   "s": "Zitiere richtig und gib jeweils die Zeilen an.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_49",
+   "s": "Jonas vermisst Mila schon vor ihrem Umzug – mehr, als er zugeben will.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_50",
+   "s": "Am Morgen des Umzugs steht Jonas in seinem Zimmer hinter der Gardine (Z. 57–58).",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_51",
+   "s": "Im Text wird nicht gesagt, ob Mila ihn dort gesehen hat.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_52",
+   "s": "Erläutere mit eigenen Worten einen Hinweis aus dem Text, der dafür spricht, dass Mila Jonas gesehen hat.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_53",
+   "s": "Erläutere mit eigenen Worten einen Hinweis aus dem Text, der dagegen spricht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_54",
+   "s": "Lea, 15: Wenn eine Freundschaft echt ist, hält sie auch 800 Kilometer aus.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_55",
+   "s": "Wichtig ist nur, dass man dem anderen ehrlich sagt, dass man ihn vermissen wird.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_56",
+   "s": "Can, 16: Als mein bester Freund weggezogen ist, war ich total sauer auf ihn – als ob er schuld wäre.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_57",
+   "s": "Heute weiß ich: Hinter meiner Wut war einfach Traurigkeit.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_58",
+   "s": "Mareike, 17: Macht vor dem Abschied noch einmal etwas, das nur euch beiden gehört.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_59",
+   "s": "So ein Ritual verbindet und bleibt als schöne Erinnerung.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_60",
+   "s": "Nenne zwei Aspekte aus den Beiträgen, die auf Jonas’ Situation zutreffen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_61",
+   "s": "Erläutere an zwei weiteren Aspekten aus den Beiträgen, warum sie auf Jonas’ Verhalten nicht zutreffen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_62",
+   "s": "Am Nachmittag findet Jonas Milas Liste im Briefkasten (Z. 69–71).",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_63",
+   "s": "Die Liste kann man als Symbol verstehen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_64",
+   "s": "Die Liste ist ein Versöhnungsangebot: Mila zeigt Jonas, dass die Freundschaft für sie trotz des Streits weiterbesteht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_65",
+   "s": "Mit der Liste will Mila Jonas zeigen, dass sie das Spiel auch ohne ihn gewinnen kann und ihn nicht mehr braucht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_66",
+   "s": "Die Liste ist ein Andenken an die gemeinsame Kindheit, die mit dem Umzug zu Ende geht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_67",
+   "s": "Mit der Liste wirft Mila Jonas vor, dass sie ohne ihn schon viel früher bei hundert Schiffen gewesen wäre.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_68",
+   "s": "Wähle eine Deutung, die zum Text passt, und begründe deine Wahl.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_69",
+   "s": "Wähle eine Deutung, die nicht zum Text passt, und begründe deine Wahl.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_70",
+   "s": "Im Abschnitt Z. 38–67 hätte Jonas sich in mehreren Situationen anders entscheiden können.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_71",
+   "s": "Nenne zwei dieser Situationen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_72",
+   "s": "Hinweis: Diese Aufgabe muss nicht bearbeitet werden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_73",
+   "s": "Sie ermöglicht es jedoch, zusätzliche Punkte zu erhalten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_74",
+   "s": "Das Erreichen der Note E 1 erfordert, dass auch diese Aufgabe richtig gelöst wird.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_75",
+   "s": "Die sprachliche Gestaltung (Textaufbau, Ausdruck, Grammatik, Rechtschreibung, Zeichensetzung) fließt in die Bewertung mit ein.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_76",
+   "s": "Lies den folgenden Auszug aus einem Lexikon.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_77",
+   "s": "Freundschaft, die: frei gewählte, auf gegenseitiger Zuneigung und Vertrauen beruhende Beziehung zwischen Menschen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_78",
+   "s": "Nur die letzte Form gilt als „wahre“ Freundschaft; sie hält oft auch Entfernung und Veränderungen aus.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_79",
+   "s": "Kennzeichen einer guten Freundschaft sind Ehrlichkeit, Verlässlichkeit und die Fähigkeit, sich über das Glück des anderen zu freuen – auch dann, wenn es für einen selbst einen Verlust bedeutet.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_80",
+   "s": "Streit schließt Freundschaft nicht aus.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_81",
+   "s": "Entscheidend ist, ob beide bereit sind, eigene Fehler einzugestehen und sich wieder zu versöhnen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_82",
+   "s": "Nimm Stellung zu der Frage, ob Jonas im Sinne dieses Lexikonauszugs ein guter Freund ist.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_83",
+   "s": "Beziehe dich dabei auf den Lexikonauszug und auf die Geschichte.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_84",
+   "s": "Ersetze die unterstrichenen Wörter jeweils durch ein Synonym (ein Wort mit gleicher Bedeutung).",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_85",
+   "s": "Der Satz muss grammatisch richtig bleiben.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_86",
+   "s": "Formuliere die Sätze so um, dass die unterstrichenen Wörter nicht mehr vorkommen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_87",
+   "s": "Der Sinn muss erhalten bleiben.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_88",
+   "s": "Auf welches Wort beziehen sich die unterstrichenen Pronomen?",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_89",
+   "s": "Notiere jeweils das Bezugswort.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_90",
+   "s": "Bestimme das Tempus bzw. den Modus der unterstrichenen Verbformen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_91",
+   "s": "Erkläre, warum sie an dieser Stelle verwendet werden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_92",
+   "s": "In den folgenden Sätzen ist jeweils „das“ oder „dass“ unterstrichen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_93",
+   "s": "Bestimme die Wortart (Artikel, Relativpronomen, Demonstrativpronomen oder Konjunktion) und begründe deine Entscheidung, z.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_94",
+   "s": "B. mit einer Ersatzprobe.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_95",
+   "s": "Ein Schüler hat eine Zusammenfassung der Geschichte geschrieben.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_96",
+   "s": "Sein Text enthält 24 Fehler in Rechtschreibung, Zeichensetzung, Grammatik und Ausdruck.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_97",
+   "s": "Überarbeite den Text: Schreibe die korrigierte Fassung jeweils in die Zeile darunter.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_98",
+   "s": "Containerschiffe, aber ihr Ziel von hundert Schiffen haben sie nie ereicht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_99",
+   "s": "Milas Umzug nach München fahren sie ein letztes mal an dem Strand.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_100",
+   "s": "Dann fährt er, allein zu Hause.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_101",
+   "s": "Mila schaut zu seinen Fenster hinauf, aber Jonas winkt nicht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_102",
+   "s": "Nachmitag findet er im Briefkasten eine Liste, auf der Mila alle Schiffe notiert hat.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_103",
+   "s": "Sie hat allein am Strand geblieben und bis hundert gezählt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_104",
+   "s": "Ich glaube, dass er Mila wider schreiben wird, denn er vermisst sie sehr.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_105",
+   "s": "Hinweis: Die sprachliche Gestaltung (Textaufbau, Ausdruck, Grammatik, Rechtschreibung, Zeichensetzung) fließt in diesem Bereich zu 50 % in die Bewertung ein.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_106",
+   "s": "Wähle eine der beiden Aufgaben aus.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_107",
+   "s": "Am Abend nach dem Streit sitzt Mila noch allein am Strand.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_108",
+   "s": "Erst kurz vor elf zählt sie das hundertste Schiff.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_109",
+   "s": "Zu Hause schreibt sie in ihr Tagebuch.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_110",
+   "s": "Schreibe Milas Tagebucheintrag an diesem Abend in der Ich-Form.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_111",
+   "s": "Stelle dar, wie Mila den Streit und Jonas’ Worte erlebt hat.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_112",
+   "s": "Beschreibe ihre widersprüchlichen Gefühle: die Vorfreude auf München und die Traurigkeit über den Abschied.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_113",
+   "s": "Erkläre, warum sie allein weitergezählt hat und was sie mit der Liste vorhat.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_114",
+   "s": "Beachte die Merkmale eines Tagebucheintrags.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_115",
+   "s": "Eure Schülerzeitung plant eine Ausgabe zum Thema „Freundschaft“.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_116",
+   "s": "Du schreibst dafür einen Artikel mit dem Titel „Freundschaft auf Distanz – geht das?“.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_117",
+   "s": "Formuliere eine Einleitung, die das Interesse deiner Mitschülerinnen und Mitschüler weckt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_118",
+   "s": "Stelle dar, welche Schwierigkeiten entstehen können, wenn Freunde weit voneinander entfernt wohnen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_119",
+   "s": "Erläutere Möglichkeiten, wie eine Freundschaft trotz der Entfernung bestehen bleiben kann.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa5_part2_120",
+   "s": "Beziehe am Ende begründet Stellung zu der Frage im Titel.",
+   "src": "part2.html"
+  }
+ ]
+}
