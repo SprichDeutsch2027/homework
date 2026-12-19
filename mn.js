@@ -1364,7 +1364,7 @@ ${ls.map((x, i) => `${i + 1}. ${x.f}${x.tr ? " → " + x.tr : ""}`).join("\n")}`
     const ia = IA(); if (!ia || m.p !== PAGE) return;
     if (m.q) { if (ROLE !== "t") l.send(iaMsg({ op: "ia", full: ia.full() })); return }
     if (m.full && typeof m.full === "object") { if (ROLE === "t") { ia.mem(true); ia.setAll(m.full) } return }
-    if (m.x && typeof m.x === "object") { if (ROLE === "t") ia.mem(true); ia.patch(m.x) }
+    if (m.x && typeof m.x === "object") { if (ROLE === "t") ia.mem(true); ia.patch(m.x); try { document.dispatchEvent(new CustomEvent("ia:peer")) } catch (e) { } }      // 19.12: собеседник отвечает — play.js снимает ограничение «Далі»
   }
   document.addEventListener("ia:change", e => { const x = e.detail && e.detail.x; if (x && NET.links.size) send({ op: "ia", p: PAGE, x }) });
   document.addEventListener("ia:ready", () => NET.links.forEach(l => iaLink(l)));
