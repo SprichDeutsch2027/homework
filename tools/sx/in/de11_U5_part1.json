@@ -1,0 +1,70 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de11_U5_part1_0",
+   "s": "Oma Erna: Hallo Lena!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de11_U5_part1_1",
+   "s": "Oma Erna: Schön!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de11_U5_part1_2",
+   "s": "Aber wo ist die Toilette?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de11_U5_part1_3",
+   "s": "Oma Erna: Ich komme jetzt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de11_U5_part1_4",
+   "s": "Ich wohne auch hier!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de11_U5_part1_5",
+   "s": "Das Kind schläft im .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de11_U5_part1_6",
+   "s": "Es gibt keinen Aufzug.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de11_U5_part1_7",
+   "s": "Wir nehmen die .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de11_U5_part1_8",
+   "s": "Hier ist mit Dusche.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de11_U5_part1_9",
+   "s": "Das Schlafzimmer ist nach rechts.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de11_U5_part1_10",
+   "s": "Am Fenster bin ich kalt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de11_U5_part1_11",
+   "s": "Entschuldigung, wo ist hier Bad?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de11_U5_part1_12",
+   "s": "In Hause habe ich ein Zimmer.",
+   "src": "part1.html"
+  }
+ ]
+}

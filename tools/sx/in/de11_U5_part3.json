@@ -1,0 +1,50 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de11_U5_part3_0",
+   "s": "Kommen Sie rein!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de11_U5_part3_1",
+   "s": "Das ist die Küche.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de11_U5_part3_2",
+   "s": "Tom schläft in der Küche.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de11_U5_part3_3",
+   "s": "Es ist nicht ruhig.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de11_U5_part3_4",
+   "s": "Oma Lisa ist achtzig.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de11_U5_part3_5",
+   "s": "Es gibt keinen Aufzug.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de11_U5_part3_6",
+   "s": "Ein Freund sucht den Eingang.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de11_U5_part3_7",
+   "s": "Es gibt zwei Türen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de11_U5_part3_8",
+   "s": "Was gibt es im Bad?",
+   "src": "part3.html"
+  }
+ ]
+}

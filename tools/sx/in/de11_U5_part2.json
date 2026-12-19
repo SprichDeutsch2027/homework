@@ -1,0 +1,25 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de11_U5_part2_0",
+   "s": "Es gibt einen Bus.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de11_U5_part2_1",
+   "s": "Es gibt eine Schule.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de11_U5_part2_2",
+   "s": "Es gibt ein Hotel.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de11_U5_part2_3",
+   "s": "Es gibt zwei Hotels.",
+   "src": "part2.html"
+  }
+ ]
+}
