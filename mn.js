@@ -139,6 +139,7 @@
     if (typeof it.r === "string" && it.r.trim()) o.r = clip(it.r, 600);
     if (it.w) { o.w = it.w === 2 ? 2 : 1; o.px = Math.max(0, Math.min(980, +it.px | 0)); o.py = Math.max(0, Math.min(980, +it.py | 0)) }
     if (o.w === 2 && it.ai) { const r = aiClean(it.ai); if (r) o.ai = r; else o.w = 1 }   // 05.12: ✨ AI-нотатка (переклад і 2 приклади)
+    if (o.w === 1 && it.ex) { const r = aiClean(it.ex); if (r) o.ex = r }                  // 19.12: 💬 пояснення з полотна (переклад мовою учня, приклад, множина)
     if (it.w === 3 && it.hw) { const h = hwClean(it.hw); if (h) { o.w = 3; o.hw = h } }   // 14.12: ✍ перевірка ДЗ (текст учня + позначки)
     if (o.w && it.rp && typeof it.rp === "object" && isFinite(+it.rp.x) && isFinite(+it.rp.y))         // 14.12: місце дошки біля круга (покладена вручну)
       o.rp = { x: Math.round(Math.max(-4000, Math.min(4000, +it.rp.x))), y: Math.round(Math.max(-4000, Math.min(4000, +it.rp.y))) };
@@ -280,6 +281,7 @@
   const canTr = it => mine(it) || ROLE === "t";
   const aiUndo = id => touch(id, x => { if (x.v0) { x.t = x.v0; delete x.v0 } x.v = Object.assign({}, x.v || { l: [] }, { h: vh(x.t), keep: 1 }) });
   function aiNote(it) {                                   // ✨ что исправил ИИ (+ ↩ вернуть, у преподавателя)
+    if (it) return "";                                    // 19.12 (просьба преподавателя): правка ИИ — незаметно, без строки «✨ …» и ↩
     const ns = it.v && it.v.l ? it.v.l.filter(e => e.n).map(e => e.n) : []; if (!ns.length && !it.v0) return "";
     const tt = L() === "ru" ? { t: "Проверено ИИ", u: "Вернуть, как было написано" } : { t: "Перевірено ШІ", u: "Повернути, як було написано" };
     return `<div class="smn-ai" title="${esc(tt.t)}">✨ ${esc(ns.join(" · ") || tt.t)}${it.v0 && ROLE === "t" ? ` <button type="button" data-mn="aiundo" title="${esc(tt.u)}" aria-label="${esc(tt.u)}">↩</button>` : ""}</div>`;
@@ -401,7 +403,11 @@
   /* 14.12 (вечер): в круге язычки — круглыми значками на ободке (без слов, подпись — в подсказке): svg .smn-bdi видно только в круге (mn.css) */
   const BDI = { b: '<rect x="3.5" y="4.5" width="17" height="11.5" rx="1.8"/><path d="M12 16v3.5M8.5 20h7M7 8.5h6M7 11.8h4"/>',
     ai: '<path d="M10 3.5l1.6 4.6 4.6 1.6-4.6 1.6L10 16l-1.6-4.7-4.6-1.6 4.6-1.6z"/><path d="M17.5 13.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',
-    hw: '<path d="M4.5 19.5l1-4L15.8 5.2a2 2 0 0 1 2.9 2.9L8.5 18.4z"/><path d="M13.8 7.2l2.9 2.9"/><path d="M13.5 19.5l2 2 4-4.3"/>' };
+    hw: '<path d="M4.5 19.5l1-4L15.8 5.2a2 2 0 0 1 2.9 2.9L8.5 18.4z"/><path d="M13.8 7.2l2.9 2.9"/><path d="M13.5 19.5l2 2 4-4.3"/>',
+    /* 19.12: ✎ одна кнопка в круге (полотно), опции полотна — ✍ ДЗ, 💬 пояснение, ☰ все пометки */
+    pen: '<path d="M5 19l1.1-4.3L16 4.8a2.1 2.1 0 0 1 3 3L9.1 17.7z"/><path d="M14.3 6.6l3 3"/><path d="M5 19l4.1-1.3"/>',
+    ex: '<path d="M3.8 5.5h10v6.8H8.6l-3.2 2.8v-2.8H3.8z"/><path d="M15.8 9.2h4.4v6.6h-1.4v2.6l-3-2.6h-4.6v-1.9"/><path d="M6.6 9.1h4.4"/>',
+    mn: '<path d="M5.5 7h13M5.5 12h13M5.5 17h8.5"/>' };
   const bdi = k => `<svg class="smn-bdi" viewBox="0 0 24 24" aria-hidden="true">${BDI[k]}</svg>`;
   bdL.innerHTML = `<button type="button" class="smn-bdt">${bdi("b")}<span class="smn-bdtw" aria-hidden="true"></span><span class="smn-bdtl"></span></button><div class="smn-wbs"></div>`;
   const bTab = bdL.querySelector(".smn-bdt"), bWrap = bdL.querySelector(".smn-wbs");
@@ -429,16 +435,19 @@
   function wbHtml(it, ghost) {
     if (it.ai || it.k === "ai") return aiHtml(it, ghost);
     if (it.hw || it.k === "hw") return hwHtml(it, ghost);
+    if (ghost && it.k === "pen" && RING()) return penGhost(it);
     const tt = t(), m = !ghost && mine(it), del = !ghost && canDelB(it);
     return `<div class="smn-wb${ghost ? " ghost" : ""}${m ? " mine" : ""}" data-id="${esc(it.id)}" style="--mk:${mkOf(it)};--tilt:${ghost ? 0 : (tilt(it.id) * .5).toFixed(2)}deg"${m ? ` title="${esc(tt.bdEdit)}"` : ""}>
       <div class="smn-wbh"><b>${esc(ghost ? tt.bdWrites(whoOf(it)) : whoOf(it))}</b>${ghost ? "" : `<small>${hhmm(it.at)}</small>`}<span class="smn-sp"></span>${del ? `<button type="button" data-b="del" title="${esc(tt.bdDel)}" aria-label="${esc(tt.bdDel)}">✕</button>` : ""}</div>
-      <div class="smn-wbt" lang="${foreign(it.t).length ? TL : ""}">${esc(it.t)}${ghost ? `<i class="smn-caret" aria-hidden="true"></i>` : ""}</div></div>`;
+      <div class="smn-wbt" lang="${foreign(it.t).length ? TL : ""}">${esc(it.t)}${ghost ? `<i class="smn-caret" aria-hidden="true"></i>` : ""}</div>${it.ex || (ghost && it.ai) ? `<div class="smn-air">${aiResHtml(it.ex || it.ai, "", "")}</div>` : ""}</div>`;
   }
   function bdRender() {
     const tt = t(), p = PG(); bdL.hidden = !p; if (!p) return;
     bTab.hidden = !EXS().length; bTab.querySelector(".smn-bdtl").textContent = tt.bd; bTab.title = tt.bdOpen; bTab.setAttribute("aria-label", tt.bdOpen);
     aTab.hidden = bTab.hidden || ROLE !== "t"; aiDot(); aTab.setAttribute("aria-label", tt.aiOpen);
     const hk = hwHas(); hTab.hidden = aTab.hidden; hTab.querySelector(".smn-bdtl").textContent = tt.hw; hTab.classList.toggle("has", hk);
+    { const inR = !!RING(); if (inR) bTab.hidden = aTab.hidden = hTab.hidden = true; pTab.hidden = !inR || !EXS().length;      // 19.12: у колі — один ✎ (полотно)
+      pTab.classList.toggle("has", hk && ROLE === "t"); const pt_ = hk && ROLE === "t" ? tt.hwDraft : PT().open; pTab.title = pt_; pTab.setAttribute("aria-label", pt_); pTab.classList.toggle("on", !!(BD.ed && BD.ed.k === "pen")) }
     { const ht = hk ? tt.hwDraft : tt.hwOpen; hTab.title = ht; hTab.setAttribute("aria-label", ht) }
     const edId = BD.ed && BD.ed.id, gh = [...BD.gh.values()].filter(g => g.p === PAGE);
     const its = hidden ? [] : bview().filter(x => x.id !== edId && !BD.gh.has(x.id));
@@ -453,7 +462,7 @@
   let ringCard = null;
   /* 14.12: язычки «Дошка», «AI», «ДЗ» — стовпчиком, посередині на висоті yc */
   function tabsAt(x, yc, edge) {
-    const L_ = [bTab, aTab, hTab].filter(b => !b.hidden), hs = L_.map(b => b.offsetHeight || 60), tot = hs.reduce((a, b) => a + b, 0) + 8 * (L_.length - 1);
+    const L_ = [bTab, aTab, hTab, pTab].filter(b => !b.hidden), hs = L_.map(b => b.offsetHeight || 60), tot = hs.reduce((a, b) => a + b, 0) + 8 * (L_.length - 1);
     let y = yc - tot / 2; L_.forEach((b, i) => { b.style.opacity = ""; Object.assign(b.style, { left: x + "px", top: y + "px" }); b.classList.toggle("edge", !!edge); y += hs[i] + 8 });
   }
   /* 14.12 («відкріпити дошку»): у крузі дошку можна покласти куди завгодно — rp = місце лівого верхнього кута від центру круга
@@ -501,8 +510,9 @@
     on.forEach((x, i) => { place(x, n++ % 2 ? "l" : "r"); if (fresh) { x.b.classList.remove("smn-orb"); void x.b.offsetWidth; x.b.style.setProperty("--od", (i * 70) + "ms"); x.b.classList.add("smn-orb") } });
     /* новая / изменяемая дошечка и «живая» чужая — на внешнем круге сбоку, посередине; сторона — где меньше карточек */
     const fr = col.r <= col.l ? "r" : "l", ob = bdL.getBoundingClientRect(), fx = fr === "r" ? Math.min(W - sw - 6, Math.max(rg.cx + Rox + 8, rg.cx + Rmx - sw / 2)) : Math.max(6, Math.min(rg.cx - Rox - 8 - sw, rg.cx - Rmx - sw / 2)), fy = rg.cy - 90;
-    its.filter(x => x.mine && x.gh).forEach((x, i) => x.rp ? rpPlace(x.b, x.rp, rg) : Object.assign(x.b.style, { left: (fx - ob.left) + "px", top: (fy + 20 + i * 30 - ob.top) + "px" }));
-    if (BD.el && BD.ed && !BD.el.classList.contains("drag")) {
+    its.filter(x => x.mine && x.gh).forEach((x, i) => x.b.classList.contains("smn-pg") && !(BD.ed && BD.ed.k === "pen") ? penPlace(x.b, rg) : x.rp ? rpPlace(x.b, x.rp, rg) : Object.assign(x.b.style, { left: (fx - ob.left) + "px", top: (fy + 20 + i * 30 - ob.top) + "px" }));
+    if (BD.el && BD.ed && BD.ed.k === "pen") penPlace(BD.el, rg);
+    else if (BD.el && BD.ed && !BD.el.classList.contains("drag")) {
       const hw = BD.ed.k === "hw", w = hw ? hwW : Math.max(sw, 220); BD.el.style.width = w + "px";
       if (BD.ed.rp) rpPlace(BD.el, BD.ed.rp, rg);
       else { const x = hw ? (fr === "r" ? Math.min(W - w - 6, rg.cx + Rox + 8) : Math.max(6, rg.cx - Rox - 8 - w)) : fx, h = BD.el.offsetHeight || 200;
@@ -511,7 +521,7 @@
   }
   document.addEventListener("gm:ring", () => { try { render() } catch (e) { bdPos() } });
   function bdPos() {
-    if (bdL.hidden) return; const W = R.clientWidth; { const rg = RING(); if (rg) { [bTab, aTab, hTab].forEach(b => b.classList.toggle("off", !!BD.ed)); return ringPos(rg) } }
+    if (bdL.hidden) return; const W = R.clientWidth; { const rg = RING(); if (rg) { [bTab, aTab, hTab].forEach(b => b.classList.toggle("off", !!BD.ed)); pTab.classList.toggle("off", !!BD.ed && BD.ed.k !== "pen"); return ringPos(rg) } }
     /* язичок: біля правого краю вправи, посередині її видимої частини */
     const ex = curEx(); [bTab, aTab, hTab].forEach(b => b.classList.toggle("off", !!BD.ed));
     if (ex) { const er = ex.getBoundingClientRect(), pr = PG().getBoundingClientRect(), top = Math.max(er.top, 64), bot = Math.min(er.bottom, innerHeight - 10);
@@ -530,6 +540,7 @@
     if (BD.el) BD.el.remove();
     if (ed.k === "ai") return aiEd(ed);
     if (ed.k === "hw") return hwEd(ed);
+    if (ed.k === "pen") return penEd(ed);
     const tt = t(), el = BD.el = document.createElement("div"); el._ed = ed; el.className = "smn-wb smn-wbe"; el.style.setProperty("--mk", MARK[ed.c] || MARK[0]);
     el.setAttribute("role", "group"); el.setAttribute("aria-label", tt.bdEx);
     el.innerHTML = `<div class="smn-wbh smn-wbbar" title="${esc(tt.drag)}"><span class="smn-bdmk" role="group" aria-label="${esc(tt.bdMark)}">${MARK.map((c, i) =>
@@ -578,6 +589,7 @@
   }
   function bdOpen(it) {
     if (it.ai) return aiOpen(it); if (it.hw) return hwOpen(it);
+    if (RING()) return penOpen(it);                                                  // 19.12: у колі — на полотні
     bdAway(); const p = bdXY(it); if (!p) return;
     const a = Object.assign({}, it.a, { x: Math.round(p.x), y: Math.round(p.y) }), c = it.c != null ? it.c : 0;
     BD.ed = { id: it.id, nid: it.id, a, c, v: it.t, t0: it.t, c0: c, a0: JSON.stringify(it.a), rp: it.rp || null, rpD: !!it.rp, rp0: JSON.stringify(it.rp || null) }; bdRender(); liveSend(true);
@@ -585,6 +597,7 @@
   function bdSave() {
     if (BD.ed && BD.ed.k === "ai") return aiSave();
     if (BD.ed && BD.ed.k === "hw") return hwSave();
+    if (BD.ed && BD.ed.k === "pen") return penSave();
     const ed = BD.ed; if (!ed) return; BD.ed = null; const v = String(ed.v || "").replace(/\s+$/, "").replace(/^\n+/, "");
     if (ed.id) {
       if (!v.trim()) delNote(ed.id);
@@ -601,6 +614,7 @@
   function liveMsg(ed, end) {
     const m = { op: "live", p: PAGE, lv: end ? { id: ed.nid, end: 1 } : ed.k === "ai" ? { id: ed.nid, by: ROLE, k: "ai", a: ed.a, t: aiNorm(ed.q), st: ed.st || "", ai: ed.res && ed.resQ === aiNorm(ed.q) ? ed.res : null }
       : ed.k === "hw" ? { id: ed.nid, by: ROLE, k: "hw", a: ed.a, t: "", hw: { s: ed.s || "", m: ed.m || [] }, rp: ed.rpD ? ed.rp : null }
+      : ed.k === "pen" ? { id: ed.nid, by: ROLE, k: "pen", a: ed.a, c: ed.c || 0, t: clip(ed.v || "", MAXT), x: ed.x ? 1 : 0, st: ed.x ? ed.st || "" : "", ai: ed.x && ed.res && ed.resQ === aiNorm(ed.v) ? ed.res : null }
       : { id: ed.nid, by: ROLE, a: ed.a, c: ed.c, t: clip(ed.v || "", MAXT), rp: ed.rpD ? ed.rp : null } };
     if (ROLE === "s") { m.dev = DEV; m.who = NICK() } return m;
   }
@@ -619,6 +633,14 @@
       const had2 = BD.gh.has(v.id); BD.gh.set(v.id, it); if (m.p !== PAGE) return;
       const b2 = had2 && [...bWrap.querySelectorAll(".smn-wb.ghost")].find(x => x.dataset.id === v.id);
       if (!b2) return bdRender(); b2.querySelector(".smn-hwbody").innerHTML = hwBody(it.hw, true); b2.querySelector(".smn-hwn").textContent = hwCount(it.hw); return bdPos() }
+    if (v.k === "pen") { it.k = "pen"; it.x = v.x ? 1 : 0; it.ai = v.x && v.ai ? aiClean(v.ai) : null; it.st = v.st === "wait" ? "wait" : "";      // 19.12: полотно
+      const had3 = BD.gh.has(v.id); BD.gh.set(v.id, it); if (m.p !== PAGE) return;
+      const b3 = had3 && [...bWrap.querySelectorAll(".smn-wb.ghost")].find(x => x.dataset.id === v.id);
+      if (!b3 || !b3.classList.contains("smn-pg") !== !RING()) return bdRender();
+      const t3 = b3.querySelector(".smn-pgt,.smn-wbt"); if (t3) { t3.textContent = it.t; t3.insertAdjacentHTML("beforeend", `<i class="smn-caret" aria-hidden="true"></i>`) }
+      const x3 = b3.querySelector(".smn-pex"); if (x3) x3.innerHTML = it.x ? penExHtml(it.ai, it.st, true, true) : "";
+      else if (it.ai) { let a3 = b3.querySelector(".smn-air"); if (!a3) { a3 = document.createElement("div"); a3.className = "smn-air"; b3.appendChild(a3) } a3.innerHTML = aiResHtml(it.ai, "", "") }
+      return bdPos() }
     if (v.k === "ai") { if (it.by !== "t") return; it.k = "ai"; it.ai = aiClean(v.ai); it.st = ["wait", "err"].includes(v.st) ? v.st : "";       // AI — лише викладач
       BD.gh.set(v.id, it); if (m.p === PAGE) bdRender(); return }
     const had = BD.gh.has(v.id); BD.gh.set(v.id, it); if (m.p !== PAGE) return;
@@ -673,6 +695,7 @@
       : s_ === "err" ? (ru_ ? "✨ Проверка заметок не работает: " : "✨ Перевірка нотаток не працює: ") + AIST.why
       : s_ === "ok" ? (ru_ ? "✨ ИИ проверяет заметки и доску" : "✨ ШІ перевіряє нотатки й дошку") : (ru_ ? "✨ Ключ Gemini есть — проверка заметок включена" : "✨ Ключ Gemini є — перевірка нотаток увімкнена");
     aTab.dataset.st = s_ || "on"; aTab.title = tt.aiOpen + " · " + msg;
+    document.querySelectorAll('.smn-po[data-o="ex"]').forEach(b => { b.dataset.st = s_ || "on"; b.title = PT().ex + " · " + msg });
   }
   const aTab = document.createElement("button"); aTab.type = "button"; aTab.className = "smn-bdt smn-ait"; aTab.innerHTML = `${bdi("ai")}<span class="smn-aiz" aria-hidden="true">✨</span><span class="smn-bdtl">AI</span>`;
   bdL.insertBefore(aTab, bWrap);
@@ -683,7 +706,7 @@
   function aiClean(o) {                                    // відповідь Gemini / чужі дані — лише відомі поля
     if (!o || typeof o !== "object") return null; const s = (v, n) => clip(typeof v === "string" ? v : "", n).trim();
     const ex = (Array.isArray(o.ex) ? o.ex : []).slice(0, 2).map(e => ({ s: s(e && e.s, 240), t: s(e && e.t, 240) })).filter(e => e.s);
-    const r = { q: s(o.q, 120), w: s(o.w, 120), tr: s(o.tr, 200), ex }; return r.w || r.tr ? r : null;
+    const r = { q: s(o.q, 120), w: s(o.w, 120), tr: s(o.tr, 200), ex }; { const pl = s(o.pl, 80); if (pl && pl !== "-") r.pl = pl } return r.w || r.tr ? r : null;
   }
   const aiText = r => [`${r.w}${r.tr ? " — " + r.tr : ""}`, ...r.ex.map((e, i) => `${i + 1}) ${e.s}${e.t ? " — " + e.t : ""}`)].join("\n");
   function aiPrompt(q) {
@@ -811,7 +834,7 @@ ${ls.map((x, i) => `${i + 1}. ${x.f}${x.tr ? " → " + x.tr : ""}`).join("\n")}`
     if (st === "wait") return `<div class="smn-aiwait">${esc(tt.aiWait)}</div>`;
     if (st === "err") return `<div class="smn-aierr">${esc(err || tt.aiErr)}</div>`;
     if (!r) return "";
-    return `<div class="smn-aiw" lang="${TL}">${esc(r.w)}</div>${r.tr ? `<div class="smn-aitr">→ ${esc(r.tr)}</div>` : ""}
+    return `<div class="smn-aiw" lang="${TL}">${esc(r.w)}</div>${r.tr ? `<div class="smn-aitr">→ ${esc(r.tr)}</div>` : ""}${r.pl ? `<div class="smn-aitr">${esc(PT().pl)} <span lang="${TL}">${esc(r.pl)}</span></div>` : ""}
       ${r.ex.length ? `<ol class="smn-aiex">${r.ex.map(e => `<li><span lang="${TL}">${esc(e.s)}</span>${e.t ? `<i>${esc(e.t)}</i>` : ""}</li>`).join("")}</ol>` : ""}`;
   }
   /* збережена AI-нотатка і те, що викладач зараз питає (у учня — «привид») */
@@ -1077,6 +1100,142 @@ ${ls.map((x, i) => `${i + 1}. ${x.f}${x.tr ? " → " + x.tr : ""}`).join("\n")}`
       <div class="smn-hwbody" lang="${TL}">${hwBody(h, true)}</div></div>`;
   }
   hTab.onclick = () => hwNew();
+
+  /* ---------- ✎ Полотно (19.12, просьба преподавателя) ----------
+     У колі замість «Дошка», «AI», «ДЗ» і «Помітки» — один олівець ✎ на ободку. Натиснули — у нижній частині кола, поверх тексту вправи,
+     з'являється напівпрозоре полотно (як найзовнішнє коло), пишемо рукописним шрифтом з легкою обводкою; співрозмовник бачить кожну літеру (op "live", k "pen").
+     По боках полотна — опції: ✍ перевірка ДЗ (як раніше), 💬 пояснення (лише викладач: переклад мовою учня, приклад, множина — Gemini; без ключа — переклад сайту),
+     ☰ усі помітки (меню: файл, переслати, сховати). Enter — написане «відлітає» вбік і лягає написом на ободок зовнішнього кола (по боках, не згори й знизу),
+     без картинок і без перекладу; наведення — збільшено лише написане. Запис — w:1 (як дошка) + ex — пояснення, якщо воно було. Esc / ✕ — закрити без збереження. */
+  const PT = () => L() === "ru"
+    ? { open: "Написать — собеседник видит сразу", ph: "Пиши…", hint: "Enter — на ободок · Shift+Enter — новая строка · Esc — закрыть", hw: "✍ Проверка ДЗ",
+        ex: "💬 Пояснение: перевод для ученика, пример и мн. число", menu: "Все пометки урока", close: "Закрыть (Esc)", pl: "мн. ч.:", key: "⚙ ключ Gemini — для примера и мн. числа", wait: "…", err: "пояснение не пришло — напиши ещё букву" }
+    : { open: "Написати — співрозмовник бачить одразу", ph: "Пиши…", hint: "Enter — на ободок · Shift+Enter — новий рядок · Esc — закрити", hw: "✍ Перевірка ДЗ",
+        ex: "💬 Пояснення: переклад для учня, приклад і множина", menu: "Усі помітки уроку", close: "Закрити (Esc)", pl: "мн.:", key: "⚙ ключ Gemini — для прикладу й множини", wait: "…", err: "пояснення не прийшло — допиши ще літеру" };
+  const pTab = document.createElement("button"); pTab.type = "button"; pTab.className = "smn-bdt smn-pentab"; pTab.hidden = true;
+  pTab.innerHTML = `${bdi("pen")}<span class="smn-bdtl">✎</span>`; bdL.insertBefore(pTab, bWrap);
+  pTab.onclick = () => { if (BD.ed && BD.ed.k === "pen") return penSave(); penNew() };
+  /* місце полотна: нижня частина паперу кола, обрізана по колу (clip-path), верхній край — хорда трохи нижче центру */
+  function penGeo(rg) {
+    const Rx = (rg.Rx || rg.R) - 4, Ry = rg.R - 4, top = Math.round(rg.cy + rg.R * .14), h = Math.round(rg.cy + Ry - top);
+    return { Rx, Ry, top, h, left: Math.round(rg.cx - Rx), w: Math.round(2 * Rx), cy: rg.cy, half: dy => Rx * Math.sqrt(Math.max(0, 1 - (dy / Ry) * (dy / Ry))) };
+  }
+  function penPlace(el, rg) {
+    const o = bdL.getBoundingClientRect(), G = penGeo(rg), ccy = G.cy - G.top;
+    Object.assign(el.style, { left: (G.left - o.left) + "px", top: (G.top - o.top) + "px", width: G.w + "px", height: G.h + "px" });
+    el.style.setProperty("--rx", G.Rx + "px"); el.style.setProperty("--ry", G.Ry + "px"); el.style.setProperty("--ccy", ccy + "px");
+    el.style.setProperty("--cw", Math.round(Math.max(220, Math.min(640, 2 * G.half(G.top - G.cy + 120) - 140))) + "px");
+    el.querySelectorAll(".smn-po").forEach(b => { const y = 36 + (+b.dataset.i || 0) * 50, x = G.half(G.top - G.cy + y) - 34;
+      b.style.left = (G.Rx + (b.dataset.s === "r" ? x : -x)) + "px"; b.style.top = y + "px" });
+  }
+  function penAnchor() {
+    const rg = RING(), ex = rg && rg.card ? rg.card : curEx(); const a = ex && anchorOf(ex); if (!a) return null;
+    const er = ex.getBoundingClientRect(); a.x = ci(er.width / 2 - 120, 0, 1600); a.y = ci(Math.max(er.top, 70) - er.top + 10, 0, Math.max(0, er.height - 90)); return a;
+  }
+  function penNew() {
+    bdAway(); const a = penAnchor(); if (!a) return;
+    if (hidden) { hidden = false; LS("sd_mn_hide", null) }
+    BD.ed = { k: "pen", id: null, nid: nid(), a, c: ROLE === "t" ? 2 : 4, v: "", x: ROLE === "t" && LS("sd_mn_pex") === "1", res: null, resQ: "", st: "", n: 0 }; bdRender(); liveSend(true);
+  }
+  function penOpen(it) {
+    bdAway(); const p = bdXY(it); const a = Object.assign({}, it.a, p ? { x: Math.round(p.x), y: Math.round(p.y) } : {});
+    const ex = it.ex || null;
+    BD.ed = { k: "pen", id: it.id, nid: it.id, a, c: it.c || 0, v: it.t, t0: it.t, x: !!ex && ROLE === "t", res: ex, resQ: ex ? aiNorm(ex.q || it.t) : "", st: ex ? "ok" : "", n: 0 }; bdRender(); liveSend(true);
+  }
+  const PINK = ["#0B6A4F", "#A3203A", "#0F5A9C", "#6E4E00", "#4A2DB5", "#9C3F0A", "#0A5F69", "#85197A"];      // = --ink k0…k7 (mn.css): той самий колір, що й напис на ободку
+  function penPrompt(q) {
+    const tl = LNG[TL], l1 = LNG[L1()] || "Ukrainian", rg = RING(), ctx = rg && rg.card ? txt(rg.card).slice(0, 400) : "";
+    return `You help a ${tl} teacher whose student is a native ${l1} speaker. The teacher wrote the word or expression below during a lesson.
+Return ONLY JSON: {"w": "...", "tr": "...", "pl": "...", "ex": [{"s": "...", "t": "..."}]}
+- "w": the ${tl} word or expression in dictionary form${TL === "de" ? " (nouns with article, e.g. \"der Termin\"; verbs in the infinitive; reflexive verbs with \"sich\")" : " (verbs as \"to ...\", phrasal verbs complete)"}. If the input is in ${l1}, give its ${tl} equivalent.
+- "tr": the ${l1} translation: 1–3 most common meanings, comma separated, short. Write only in ${l1}${l1 === "Ukrainian" ? " (never Russian)" : ""}.
+- "pl": if "w" is a noun — its plural${TL === "de" ? " with article (e.g. \"die Termine\"; \"-\" if there is no plural)" : ""}; otherwise "".
+- "ex": exactly 1 short, natural ${tl} example sentence (A2–B1) that uses "w"; "t" is its ${l1} translation.
+${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : ""}Input: """${q}"""`;
+  }
+  function penAsk(ed) {
+    clearTimeout(ed.pt); const q = aiNorm(ed.v);
+    if (q.length < 2 || q.length > 80) { ed.st = ""; return penShow(ed) }
+    if (ed.resQ === q && ed.res) { ed.st = "ok"; return penShow(ed) }
+    const n = ++ed.n, k = "pen|" + aiKeyOf(q);
+    const done = (res, st) => { if (BD.ed !== ed || ed.n !== n) return; ed.st = st; if (res) { ed.res = res; ed.resQ = q } penShow(ed); liveSend(true) };
+    if (AIC[k]) return done(Object.assign({}, AIC[k], { q }), "ok");
+    const own = () => within(trLine(q), 8000).then(tr => { tr = String(tr || "").replace(/^≈\s*/, "").trim(); done(tr ? { q, w: q, tr, ex: [] } : null, tr ? "ok" : "err") }).catch(() => done(null, "err"));
+    ed.st = "wait"; penShow(ed); liveSend(true);
+    if (!LS("sd_ai_key") || VET.off > Date.now()) return own();                       // без ключа (чи ІІ на паузі) — переклад сайту
+    gemJSON(penPrompt(q), aiClean).then(res => { res.q = q; AIC[k] = res; const ks = Object.keys(AIC); ks.slice(0, Math.max(0, ks.length - 300)).forEach(x => delete AIC[x]); LS("sd_ai_cache", JSON.stringify(AIC)); aiDot("ok"); done(res, "ok") })
+      .catch(() => own());
+  }
+  function penExHtml(r, st, fresh, ghost) {
+    const P = PT(), nokey = !ghost && ROLE === "t" && !LS("sd_ai_key");
+    if (!r) return st === "wait" ? `<div class="smn-pxw">${P.wait}</div>` : st === "err" && !ghost ? `<div class="smn-pxw">${esc(P.err)}</div>` : nokey ? `<button type="button" class="smn-pxk" data-o="key">${esc(P.key)}</button>` : "";
+    const e = r.ex && r.ex[0];
+    return `<div class="smn-px${fresh ? "" : " old"}"><div class="smn-pxt"><span lang="${TL}">${esc(r.w || r.q)}</span>${r.tr ? ` — ${esc(r.tr)}` : ""}</div>${r.pl ? `<div class="smn-pxp">${esc(P.pl)} <span lang="${TL}">${esc(r.pl)}</span></div>` : ""}`
+      + `${e ? `<div class="smn-pxe" lang="${TL}">${esc(e.s)}</div>${e.t ? `<div class="smn-pxet">${esc(e.t)}</div>` : ""}` : ""}</div>${nokey ? `<button type="button" class="smn-pxk" data-o="key">${esc(P.key)}</button>` : ""}`;
+  }
+  function penShow(ed) {
+    const el = BD.el; if (!el || el._ed !== ed) return; const x = el.querySelector(".smn-pex"), q = aiNorm(ed.v);
+    x.innerHTML = ed.x && q.length >= 2 ? penExHtml(ed.res && (ed.resQ === q || ed.st === "wait") ? ed.res : null, ed.st, ed.resQ === q) : "";
+    const b = el.querySelector('.smn-po[data-o="ex"]'); if (b) { b.classList.toggle("on", !!ed.x); b.setAttribute("aria-pressed", ed.x ? "true" : "false") }
+  }
+  function penGhost(it) {
+    return `<div class="smn-wb ghost smn-pg" data-id="${esc(it.id)}" style="--pk:${PINK[it.c] || PINK[it.by === "t" ? 2 : 4]}"><div class="smn-pcol"><div class="smn-pgt" lang="${foreign(it.t).length ? TL : ""}">${esc(it.t)}<i class="smn-caret" aria-hidden="true"></i></div>
+      <div class="smn-pex">${it.x ? penExHtml(it.ai, it.st, true, true) : ""}</div></div></div>`;
+  }
+  function penEd(ed) {
+    const P = PT(), el = BD.el = document.createElement("div"); el._ed = ed; el.className = "smn-wb smn-wbe smn-pen"; el.setAttribute("role", "group"); el.setAttribute("aria-label", P.open);
+    el.style.setProperty("--pk", PINK[ed.c] || PINK[2]);
+    const ops = { l: [], r: [] };
+    if (ROLE === "t") { ops.l.push(["hw", P.hw, bdi("hw")]); ops.r.push(["ex", P.ex, bdi("ex")]) }
+    ops.l.push(["mn", P.menu, bdi("mn")]); ops.r.push(["x", P.close, "✕"]);
+    el.innerHTML = `<div class="smn-pcol"><textarea class="smn-pta" rows="1" maxlength="${MAXT}" spellcheck="false" placeholder="${esc(P.ph)}" aria-label="${esc(P.open)}" title="${esc(P.hint)}"></textarea><div class="smn-pex" aria-live="polite"></div></div>`
+      + ["l", "r"].map(sd => ops[sd].map(([k, tl, ic], i) => `<button type="button" class="smn-po${k === "hw" && hwHas() ? " has" : ""}" data-o="${k}" data-s="${sd}" data-i="${i}" title="${esc(tl)}" aria-label="${esc(tl)}"${k === "ex" ? ` aria-pressed="${ed.x ? "true" : "false"}"` : ""}>${ic}</button>`).join("")).join("");
+    const ta = BD.ta = el.querySelector("textarea"); ta.value = ed.v || "";
+    const grow = () => { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight + 2, 160) + "px" };
+    ta.oninput = () => { ed.v = ta.value; grow(); liveSend(); if (ed.x) { clearTimeout(ed.pt); penShow(ed); ed.pt = setTimeout(() => { if (BD.ed === ed) penAsk(ed) }, 550) } };
+    ta.onkeydown = e => { e.stopPropagation();
+      if (e.key === "Escape") { e.preventDefault(); bdCancel() }
+      else if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); penSave() } };
+    el.addEventListener("mousedown", e => { if (e.target.closest("button")) e.preventDefault() });
+    el.addEventListener("click", e => { const b = e.target.closest("button[data-o]"); if (!b) return; const k = b.dataset.o;
+      if (k === "x") return bdCancel();
+      if (k === "mn") return menu(b);
+      if (k === "hw") { bdAway(); return hwNew() }
+      if (k === "key") { bdAway(); return aiNew() }
+      if (k === "ex") { ed.x = !ed.x; LS("sd_mn_pex", ed.x ? "1" : null); penShow(ed); if (ed.x) penAsk(ed); liveSend(true); ta.focus({ preventScroll: true }) } });
+    bdL.appendChild(el); grow(); penShow(ed); aiDot();
+    { const rg = RING(); if (rg) penPlace(el, rg) }
+    if (ed.x && aiNorm(ed.v).length >= 2 && !(ed.res && ed.resQ === aiNorm(ed.v))) penAsk(ed);
+    setTimeout(() => { if (BD.ta === ta) { ta.focus({ preventScroll: true }); ta.setSelectionRange(ta.value.length, ta.value.length) } }, 30);
+  }
+  function penSave() {
+    const ed = BD.ed; if (!ed || ed.k !== "pen") return; const v = String(ed.v || "").replace(/\s+$/, "").replace(/^\n+/, ""), q = aiNorm(v);
+    const ex = ed.x && ed.res && ed.resQ === q ? Object.assign({}, ed.res, { q }) : null;
+    const fly = v.trim() && RING() && BD.el ? flyFrom(BD.el.querySelector(".smn-pta"), v) : null;
+    BD.ed = null; let id = null;
+    if (ed.id) { if (!v.trim()) delNote(ed.id); else { id = ed.id; touch(ed.id, x => { x.t = clip(v, MAXT); if (ex) x.ex = ex; else if (aiNorm(x.t) !== aiNorm(ed.t0)) delete x.ex }) } }
+    else if (v.trim()) { id = ed.nid; try { icPrev.add(id) } catch (e) { } addNote(ed.a, v, Object.assign({ id: ed.nid, w: 1, c: ed.c || 0 }, bdPx(ed.a), ex ? { ex } : {})) }
+    else bdRender();
+    liveEnd(ed);
+    if (fly) { if (id) setTimeout(() => flyTo(id, fly), 20); else fly.remove() }
+  }
+  /* «відлітає» вбік: копія написаного з полотна летить до свого місця на ободку і повертається, як там лежить напис (праворуч — униз, ліворуч — угору) */
+  function flyFrom(ta, v) {
+    if (!ta) return null; const r = ta.getBoundingClientRect(), f = document.createElement("div"); f.className = "smn-fly"; f.style.color = getComputedStyle(ta).color; f.textContent = v.replace(/\s*\n+\s*/g, " · ");
+    Object.assign(f.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px" }); document.body.appendChild(f); return f;
+  }
+  function flyTo(id, f) {
+    try { icLast = ""; icDraw(RING()) } catch (e) { }
+    const g = rimSvg.querySelector(`.smn-rg[data-id="${CSS.escape(id)}"]`), RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!g || !f.animate || RM) { f.remove(); return }
+    const t = g.getBoundingClientRect(), r = f.getBoundingClientRect(), rg = RING(), right = rg ? t.left + t.width / 2 > rg.cx : true;
+    const dx = t.left + t.width / 2 - (r.left + r.width / 2), dy = t.top + t.height / 2 - (r.top + r.height / 2), k = Math.max(.45, Math.min(1, Math.max(t.width, t.height) / Math.max(60, r.width)));
+    g.classList.remove("pop"); g.style.opacity = "0";
+    f.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${dx * .5}px,${dy * .5 - 24}px) rotate(${right ? 40 : -40}deg) scale(${(1 + k) / 2})`, opacity: .95, offset: .5 },
+      { transform: `translate(${dx}px,${dy}px) rotate(${right ? 90 : -90}deg) scale(${k})`, opacity: 0 }], { duration: 760, easing: "cubic-bezier(.4,.05,.25,1)" })
+      .onfinish = () => { f.remove(); g.style.opacity = ""; void g.getBoundingClientRect(); g.classList.add("pop") };
+    setTimeout(() => { if (f.isConnected) { f.remove(); g.style.opacity = "" } }, 1600);
+  }
 
   /* ---------- редагування ---------- */
   function wireEd(root) {
@@ -1596,7 +1755,8 @@ ${ls.map((x, i) => `${i + 1}. ${x.f}${x.tr ? " → " + x.tr : ""}`).join("\n")}`
   const UNF = new Map();                                   // id → до якого часу розгорнута (натиснули значок)
   const foldOk = it => !!it && !it.x && it.w !== 3 && !!(String(it.t || "").trim() || it.ai);
   const foldAt = it => (it.ed || it.at || 0) + FOLD;
-  const folded = it => foldOk(it) && Date.now() >= foldAt(it) && !((UNF.get(it.id) || 0) > Date.now()) && !(draft && draft.id === it.id) && !(BD.ed && BD.ed.id === it.id) && !BD.gh.has(it.id);
+  /* 19.12 (просьба преподавателя): після Enter — одразу на ободок зовнішнього кола (без хвилини знизу внутрішнього); foldAt лишився для Кошика */
+  const folded = it => foldOk(it) && !((UNF.get(it.id) || 0) > Date.now()) && !(draft && draft.id === it.id) && !(BD.ed && BD.ed.id === it.id) && !BD.gh.has(it.id);
   /* 18.12 (просьба преподавателя): свежая помітка / запис дошки (ще не минула хвилина, не редагується, не розгорнута) — не карткою, а написом
      м'яким («трохи розмитим») рукописним шрифтом по краю внутрішнього кола; через хвилину — тим самим шрифтом по ободку зовнішнього кола (замість значка) і лишається там. */
   const rimIn = it => foldOk(it) && !folded(it) && !((UNF.get(it.id) || 0) > Date.now()) && !(draft && draft.id === it.id) && !(BD.ed && BD.ed.id === it.id) && !BD.gh.has(it.id);
@@ -1709,9 +1869,9 @@ ${ls.map((x, i) => `${i + 1}. ${x.f}${x.tr ? " → " + x.tr : ""}`).join("\n")}`
   const rimSvg = document.createElementNS(SVGNS, "svg"); rimSvg.setAttribute("class", "smn-rim"); rimSvg.setAttribute("aria-hidden", "false");
   const rimDefs = document.createElementNS(SVGNS, "defs"); rimSvg.appendChild(rimDefs);
   const rimMeas = document.createElementNS(SVGNS, "text"); rimMeas.setAttribute("class", "smn-rt smn-rtm"); rimSvg.appendChild(rimMeas);
-  const rimTxt = it => { const kind = it.w === 2 || it.ai ? "✨" : it.w ? "🧑‍🏫" : "📌";
-    const s = it.ai && it.ai.q ? it.ai.q + (it.ai.tr ? " — " + it.ai.tr : "") : String(it.t || "");
-    return kind + " " + s.replace(/\s*\n+\s*/g, " · ").replace(/\s+/g, " ").trim() };
+  /* 19.12: на ободку — лише написане: без значка-картинки й без перекладу */
+  const rimRaw = it => it.ai && it.ai.q ? it.ai.q : String(it.t || "");
+  const rimTxt = it => rimRaw(it).replace(/\s*\n+\s*/g, " · ").replace(/\s+/g, " ").trim();
   const RML = new Map();                                    // текст|клас → довжина в px (шрифт довантажився — переміряти)
   if (document.fonts) { document.fonts.addEventListener && document.fonts.addEventListener("loadingdone", () => { RML.clear(); icLast = ""; try { icDraw(RING()) } catch (e) { } });
     document.fonts.load && document.fonts.load('21px "SD Caveat"', "Aa Яя Üü").then(() => { RML.clear(); icLast = ""; try { icDraw(RING()) } catch (e) { } }).catch(() => { }) }
@@ -1756,18 +1916,21 @@ ${ls.map((x, i) => `${i + 1}. ${x.f}${x.tr ? " → " + x.tr : ""}`).join("\n")}`
   function rimOuter(rg) {
     const W = R.clientWidth, H = innerHeight, band = Math.max(40, (rg.Ro || rg.R + 78) - rg.R), o = window.SDR && window.SDR.orb ? window.SDR.orb(rg.R, band) : { ro: rg.R + band + 116 };
     const dx = (rg.Rx || rg.R) - rg.R, gi = o.ro + 4, b = (gi + (rg.Ro2 || gi + 80)) / 2, a = (gi + dx + (rg.Ro2x || rg.Ro2 || gi + 80)) / 2;
-    const free = th => { const [x, y] = ePt(rg.cx, rg.cy, a, b, th); return x > 18 && x < W - 18 && y > 74 && y < H - 60 && !(x < 160 && y < 84) && !(x < 560 && y > H - 66) };
-    const segs = [];                                        // вільні проміжки: праворуч 8…172°, ліворуч −8…−172° (згори вниз)
-    [[8, 172, .5], [-8, -172, -.5]].forEach(([f, t, st]) => { let s0 = null; for (let th = f; st > 0 ? th <= t : th >= t; th += st) { const ok = free(th);
-      if (ok && s0 === null) s0 = th; if ((!ok || th === t) && s0 !== null) { const e = ok ? th : th - st; if (Math.abs(e - s0) > 6) segs.push([s0, e]); s0 = null } } });
+    /* 19.12 (просьба преподавателя): лише по боках (35…145° праворуч і ліворуч) — верх і низ кола на ноутбуці часто за краєм екрана;
+       не влазить у середню лінію — ще ряд ближче до центру й ряд ззовні (у межах примарного кола) */
+    const bw = ((rg.Ro2 || gi + 80) - gi) / 2, off = Math.max(0, Math.min(26, bw - 13)), rows = [0].concat(off >= 14 ? [-off, off] : []).map(k => ({ a: a + k, b: b + k }));
+    const free = (th, A, B) => { const [x, y] = ePt(rg.cx, rg.cy, A, B, th); return x > 18 && x < W - 18 && y > 74 && y < H - 60 && !(x < 160 && y < 84) && !(x < 560 && y > H - 66) };
+    const segs = [];                                        // вільні проміжки: праворуч 35…145°, ліворуч −35…−145° (згори вниз), ряд за рядом
+    rows.forEach(rw => [[35, 145, .5], [-35, -145, -.5]].forEach(([f, t, st]) => { let s0 = null; for (let th = f; st > 0 ? th <= t : th >= t; th += st) { const ok = free(th, rw.a, rw.b);
+      if (ok && s0 === null) s0 = th; if ((!ok || th === t) && s0 !== null) { const e = ok ? th : th - st; if (Math.abs(e - s0) > 6) segs.push([s0, e, rw.a, rw.b]); s0 = null } } }));
     let L_ = icList(rg); const out = [];
     for (let tries = 0; tries < 30; tries++) {
       out.length = 0; let si = 0, th = segs.length ? segs[0][0] : 0, ok = true;
       for (const x of L_) { const t0 = rimTxt(x.it);
         let placed = false;
-        while (si < segs.length && !placed) { const [s0, e0] = segs[si], dir = e0 > s0 ? 1 : -1; if (Math.abs(th - s0) > 0 && (dir > 0 ? th < s0 : th > s0)) th = s0;
+        while (si < segs.length && !placed) { const [s0, e0, a, b] = segs[si], dir = e0 > s0 ? 1 : -1; if (Math.abs(th - s0) > 0 && (dir > 0 ? th < s0 : th > s0)) th = s0;
           const room = arcLen(a, b, th, e0), t = rimFit(t0, "out", Math.min(room - 8, 560)), w = rimLen(t, "out") + 22;
-          if (room >= Math.min(160, rimLen(t0, "out") + 22) && t.length > 6) { const t1 = arcTo(a, b, th, w, dir);
+          if (room >= Math.min(160, rimLen(t0, "out") + 22) && t.length > 1) { const t1 = arcTo(a, b, th, w, dir);
             /* праворуч шлях за годинниковою (згори вниз), ліворуч — знизу вгору (теж за годинниковою): верх літер — назовні */
             const d = dir > 0 ? arcD(rg.cx, rg.cy, a, b, th, t1) : arcD(rg.cx, rg.cy, a, b, t1, th);
             out.push({ it: x.it, t, d, cls: "out", cur: x.cur || x.p === PAGE && exNum(x.it, x.p) === icCurNum(), p: x.p }); th = t1; placed = true }
@@ -1792,7 +1955,7 @@ ${ls.map((x, i) => `${i + 1}. ${x.f}${x.tr ? " → " + x.tr : ""}`).join("\n")}`
       const tx = g.firstChild, tp = tx.firstChild; tp.setAttribute("href", "#" + pid); tp.setAttribute("startOffset", "50%"); tp.textContent = x.t;
       g.dataset.p = x.p || PAGE; g.dataset.c = x.cls;
       g.setAttribute("class", `smn-rg smn-rt k${colOf(it)} ${it.by === "t" ? "bt" : "bs"} ${x.cls} ${x.cur ? "cur" : "far"}`); tx.setAttribute("lang", LAT.test(x.t) && !CYR.test(x.t) ? TL : "");
-      g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-label", (kind === "ai" ? tt.ai : kind === "board" ? tt.board : tt.note) + ": " + x.t.slice(2, 120));
+      g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-label", x.t.slice(0, 120));
       if (was !== x.cls || icFold.has(it.id)) { icFold.delete(it.id); g.classList.remove("pop"); void g.getBoundingClientRect(); g.classList.add("pop") } });
     have.forEach(g => g.remove());
   }
@@ -1802,12 +1965,16 @@ ${ls.map((x, i) => `${i + 1}. ${x.f}${x.tr ? " → " + x.tr : ""}`).join("\n")}`
     const f = icFind(b.dataset.id); if (!f) return; clearTimeout(icHideT); icOpen = f.it.id; icPin = !!pin;
     const it = f.it, tt = IT(), n = exNum(it, f.p), part = partOf(f.p), where = [f.p !== PAGE && part ? tt.part(part) : "", n ? tt.ex(n) : ""].filter(Boolean).join(" · ");
     const here = f.p === PAGE && (() => { const el = resolve(it.a), rg = RING(); return !!(el && rg && rg.card && rg.card.contains(el)) })();
+    const big = !!b.closest(".smn-rg");                     // 19.12: напис на ободку — збільшено лише написане, без «хто, коли», перекладу й підказок
+    icPop.classList.toggle("smn-icbig", big);
+    if (big) { const s0 = rimRaw(it); icPop.style.setProperty("--pk", PINK[colOf(it)] || PINK[2]); icPop.innerHTML = `<div class="smn-big" lang="${foreign(s0).length ? TL : ""}">${esc(s0)}</div>` }
+    else {
     const body = it.ai ? `<div class="smn-icq" lang="${TL}">${esc(it.ai.q || it.t || "")}</div>${aiResHtml(it.ai, "", "")}` : `<div class="smn-t" lang="${foreign(it.t).length ? TL : ""}">${esc(it.t)}</div><div class="smn-tr" data-tr="${esc(it.id)}"></div>${aiNote(it)}`;
     icPop.innerHTML = `<div class="smn-iph"><b>${esc(whoOf(it))}</b><small>${hhmm(it.at)}${where ? " · " + esc(where) : ""}</small></div>${body}${f.p === PAGE ? `<div class="smn-ipf">${esc(here ? tt.open : tt.go)}</div>` : ""}`;
-    if (!it.ai) fillTr(icPop.querySelector(".smn-tr"), it.t, it);
-    icPop.hidden = false; const r = b.getBoundingClientRect(), W = R.clientWidth, H = innerHeight, w = Math.min(320, W - 20); icPop.style.width = w + "px";
-    const h = icPop.offsetHeight, left = r.left + r.width / 2 < W / 2 ? r.right + 10 : r.left - w - 10;
-    Object.assign(icPop.style, { left: Math.max(8, Math.min(W - w - 8, left)) + "px", top: Math.max(8, Math.min(H - h - 8, r.top + r.height / 2 - h / 2)) + "px" });
+    if (!it.ai) fillTr(icPop.querySelector(".smn-tr"), it.t, it); }
+    icPop.hidden = false; const r = b.getBoundingClientRect(), W = R.clientWidth, H = innerHeight, w = Math.min(big ? 460 : 320, W - 20); icPop.style.width = big ? "auto" : w + "px"; icPop.style.maxWidth = w + "px";
+    const h = icPop.offsetHeight, pw = icPop.offsetWidth || w, left = r.left + r.width / 2 < W / 2 ? r.right + 10 : r.left - pw - 10;
+    Object.assign(icPop.style, { left: Math.max(8, Math.min(W - pw - 8, left)) + "px", top: Math.max(8, Math.min(H - h - 8, r.top + r.height / 2 - h / 2)) + "px" });
   }
   function icHide(now) { clearTimeout(icHideT); const go = () => { icPop.hidden = true; icOpen = ""; icPin = false }; if (now) go(); else icHideT = setTimeout(() => { if (!icPin) go() }, 260) }
   icL.addEventListener("pointerover", e => { const b = e.target.closest(".smn-ic,.smn-rg"); if (b && !icPin) icShow(b) });
@@ -1819,6 +1986,7 @@ ${ls.map((x, i) => `${i + 1}. ${x.f}${x.tr ? " → " + x.tr : ""}`).join("\n")}`
     const b = e.target.closest(".smn-ic,.smn-rg"); if (!b) return; const f = icFind(b.dataset.id); if (!f) return;
     if (f.p !== PAGE) { icShow(b, true); return }
     const el = resolve(f.it.a), rg = RING();
+    if (rg && rg.card && el && rg.card.contains(el) && f.it.w === 1 && !f.it.ai && !f.it.hw && mine(f.it)) { icHide(true); return penOpen(f.it) }      // 19.12: своє — знову на полотно
     if (el && rg && rg.card && !rg.card.contains(el)) { try { const G_ = window.__gm && window.__gm.groups, i = G_ ? G_.findIndex(g => g && g.el && (g.el === el || g.el.contains(el))) : -1; if (i >= 0) window.__gm.go(i) } catch (er) { } }
     UNF.set(f.it.id, Date.now() + FOLD); icHide(true); icLast = ""; setTimeout(render, 60); setTimeout(() => icDraw(RING()), 400);
   });
@@ -1846,7 +2014,7 @@ ${ls.map((x, i) => `${i + 1}. ${x.f}${x.tr ? " → " + x.tr : ""}`).join("\n")}`
         const ghosts = fresh.map(id => { const c = layer.querySelector(`.smn-c[data-id="${id}"]`) || bWrap.querySelector(`.smn-wb[data-id="${id}"]`);
           if (!c || !c.getClientRects().length || c.closest("[style*='display: none']") || c.hidden) return null; const r = c.getBoundingClientRect(), g = c.cloneNode(true);
           g.classList.add("smn-flyc"); Object.assign(g.style, { position: "fixed", left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", margin: 0 }); document.body.appendChild(g); return { id, g, r } }).filter(Boolean);
-        fresh.forEach(id => icFold.add(id)); icLast = ""; render(); icDraw(RING());
+        fresh.forEach(id => { if (!rimSvg.querySelector(`.smn-rg[data-id="${CSS.escape(id)}"]`)) icFold.add(id) }); icLast = ""; render(); icDraw(RING());
         ghosts.forEach(({ id, g, r }) => { const b = icL.querySelector(`.smn-ic[data-id="${id}"]`); if (!b || !g.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) { g.remove(); return }
           const t = b.getBoundingClientRect(), dx = t.left + t.width / 2 - (r.left + r.width / 2), dy = t.top + t.height / 2 - (r.top + r.height / 2), k = Math.max(.08, t.width / Math.max(r.width, r.height));
           b.style.opacity = "0";
@@ -1873,7 +2041,7 @@ ${ls.map((x, i) => `${i + 1}. ${x.f}${x.tr ? " → " + x.tr : ""}`).join("\n")}`
     saveProfile: async lessons => { if (!NICK() || !window.siteNotes) return false; (lessons && lessons.length ? lessons : [LESSON]).forEach(les => lessonPages(les).forEach(p => mirP.add(p)));
       clearTimeout(mirT); return await doMirror() }, net: () => ({ mode: NET.mode, st: NET.st, links: [...NET.links.values()].filter(l => l.ok).map(l => l.who || l.skey || l.id) })
   };
-  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=12"; document.head.appendChild(css);
+  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=13"; document.head.appendChild(css);
   document.body.appendChild(layer); document.body.appendChild(plus); document.body.appendChild(bdL);
   css.onload = () => render();
   const ro = window.ResizeObserver ? new ResizeObserver(relayout) : null; if (ro && PG()) ro.observe(PG());

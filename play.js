@@ -1101,7 +1101,7 @@
     if (hints.length || bank || pics.length || LESSON || qH) tools.push({ ico: "💡", t: RTX.hints, fn: rb => { popShow(rb, qH + (LESSON ? `<div class="sd-gm-lw"></div>` : "") + (pics.length ? `<div class="sd-gm-picslot"></div>` : "") + (bank ? `<div class="sd-gm-bankslot"></div>` : "") + H2.map(h_ => `<div class="sd-gm-ph">${h_}</div>`).join(""), pics.length ? 640 : 420);
       if (popEl.hidden) return; popEl._keep = true; if (LESSON) lwFill(g, popEl.querySelector(".sd-gm-lw"), rb, pics.length); const ps = popEl.querySelector(".sd-gm-picslot"); if (ps) pics.forEach(x => { const k = x.cloneNode(true); k.removeAttribute("style"); k.className = "sd-gm-pic"; ps.appendChild(k) });
       if (bank) bankIn(bank); if (pics.length) { picPlace(g, rb); popEl.querySelectorAll(".sd-gm-pic img").forEach(im => { if (!im.complete) im.onload = () => picPlace(g, rb) }) } } });
-    if (g.el.querySelector(".sd-va-b,.sd-gm-dmic")) tools.push({ ico: "🎤", t: RTX.mic, fn: micGo });
+    /* 19.12 (просьба преподавателя): 🎤 «записать голос» и ☐ «пройдено» на ободке убраны */
     if (jrOn() && g.kind !== "memo") tools.push({ ico: "👍", t: JRT().rate, on: !!(JR && JR.rated.has(location.pathname + "|" + g.num)), fn: rb => jrRate(g, rb) });      // 16.12: оценка упражнения преподавателем — в «чёрный ящик»
     if (rdCan(g)) { const on = (RD.on && RD.g === g) || !!(RD.peer && RD.peer.on && RD.peer.n === g.num);
       tools.push({ ico: "📖", t: on ? RDT.stop : RDT.btn, on, fn: () => rdToggle(g) }) }      // 15.12: чтение вслух под присмотром Sprich-Kern
@@ -1112,7 +1112,7 @@
       popShow(rb, scc.disabled ? `<div class="sd-gm-ph">${esc(scc.textContent)}</div>` : (res && txt(res).trim() ? `<div class="sd-gm-ph"><b>${esc(txt(res))}</b></div>` : "") + (key ? `<div class="sd-gm-ph">${key.innerHTML}</div>` : ""), key ? 480 : 0) } });
     if (fxCan(g, g.ckK)) tools.push({ ico: g.fx ? "☰" : "◎", t: g.fx ? FXT.list : FXT.stage, fn: () => { LSs("sd_fx", g.fx ? "0" : "1"); fxOut(); ckReset(g); g.pi = null; g.piMin = 0; ringFit(true); gmPush(true) } });
     if (fall) tools.push({ ico: "🔄", t: RTX.flip, fn: () => fall.click() });
-    hb.forEach(b => tools.push({ ico: RIM_ICO(b), t: (b.title || b.textContent || "").trim(), on: b.classList.contains("on"), dis: b.disabled, fn: () => b.click() }));
+    hb.filter(b => !b.classList.contains("mk-b") && !/^\s*🎤/.test(b.textContent || "")).forEach(b => tools.push({ ico: RIM_ICO(b), t: (b.title || b.textContent || "").trim(), on: b.classList.contains("on"), dis: b.disabled, fn: () => b.click() }));
     rimB.innerHTML = ""; tools.forEach((o, i) => { const x = document.createElement("button"); x.type = "button"; x.className = "sd-gm-rb" + (o.on ? " on" : ""); x.textContent = o.ico; x.title = o.t; x.setAttribute("aria-label", o.t); x.disabled = !!o.dis;
       const n1 = Math.max(1, tools.length - 1), p1 = 43 * DEG / ((RG.Rx || RG.R) + BAND / 2), a0 = Math.max(vidA() + 5, Math.min(34, Math.max(18, 82 - n1 * p1))), st = Math.max(5, Math.min(Math.max(6.6, p1), (82 - a0) / n1)), [px, py] = onRim(a0 + i * st);      /* 19.12: кнопки 40 px не налезают — тесно, начинаем выше (не выше 18° и окон видео) */ /* до «Доски» (90°) не доходим */ x.style.left = px + "px"; x.style.top = py + "px"; x.onclick = e => { e.stopPropagation(); o.fn(x) }; rimB.appendChild(x) });
   }
