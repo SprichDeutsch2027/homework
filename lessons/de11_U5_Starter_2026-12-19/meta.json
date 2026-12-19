@@ -1,0 +1,86 @@
+{
+ "slug": "de11_U5_Starter_2026-12-19",
+ "date": "2026-12-19",
+ "date_h": "19.12.2026",
+ "id": "de11_U5",
+ "level": "Starter",
+ "title": "Meine Wohnung: Zimmer · урок 5",
+ "stufe": "Starter",
+ "lang": "ru",
+ "sex": "m",
+ "part1": true,
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "die Wohnung",
+   "uk": "квартира",
+   "ru": "квартира"
+  },
+  {
+   "w": "das Zimmer",
+   "uk": "кімната",
+   "ru": "комната"
+  },
+  {
+   "w": "die Küche",
+   "uk": "кухня",
+   "ru": "кухня"
+  },
+  {
+   "w": "das Bad",
+   "uk": "ванна кімната",
+   "ru": "ванная"
+  },
+  {
+   "w": "das Schlafzimmer",
+   "uk": "спальня",
+   "ru": "спальня"
+  },
+  {
+   "w": "der Balkon",
+   "uk": "балкон",
+   "ru": "балкон"
+  },
+  {
+   "w": "das Fenster",
+   "uk": "вікно",
+   "ru": "окно"
+  },
+  {
+   "w": "die Tür",
+   "uk": "двері",
+   "ru": "дверь"
+  },
+  {
+   "w": "rechts",
+   "uk": "праворуч",
+   "ru": "справа"
+  },
+  {
+   "w": "die Treppe",
+   "uk": "сходи",
+   "ru": "лестница"
+  },
+  {
+   "w": "der Aufzug",
+   "uk": "ліфт",
+   "ru": "лифт"
+  },
+  {
+   "w": "links",
+   "uk": "ліворуч",
+   "ru": "слева"
+  },
+  {
+   "w": "der Eingang",
+   "uk": "вхід",
+   "ru": "вход"
+  },
+  {
+   "w": "ruhig",
+   "uk": "тихий, спокійний",
+   "ru": "тихий, спокойный"
+  }
+ ]
+}
