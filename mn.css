@@ -282,7 +282,7 @@ html.gm-ring .smn-hwtab.has::after{right:2px;top:2px}
 .smn-rim{position:fixed;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .smn-rt text{font:400 21px "SD Caveat",Caveat,cursive;fill:var(--ink,#2F4F78);text-anchor:middle;dominant-baseline:middle;paint-order:stroke;stroke:rgba(255,255,255,.78);stroke-width:3.4px;stroke-linejoin:round}
 .smn-rt.out text{font-size:19px}
-.smn-rtm{visibility:hidden;font:400 21px "SD Caveat",Caveat,cursive}.smn-rtm.out{font-size:19px}
+.smn-rtm{visibility:hidden;font:400 21px "SD Caveat",Caveat,cursive}.smn-rtm.out{font-size:19px}.smn-rtm.in{font-size:23px}
 .smn-rg{pointer-events:visiblePainted;cursor:pointer;filter:blur(.45px) drop-shadow(0 0 3px rgba(255,255,255,.9));opacity:.82;transition:opacity .4s ease,filter .3s ease}
 .smn-rg.far{opacity:.55}.smn-rg.out.cur{opacity:.8}
 .smn-rg:hover,.smn-rg:focus-visible{opacity:1;filter:none;outline:none}
@@ -317,18 +317,20 @@ html.gm-ring .smn-pentab.on{border-color:#7E9CC2;box-shadow:0 1px 0 #fff inset,0
 @keyframes smnPenIn{from{opacity:0;translate:0 26px}}
 .smn-pcol{position:absolute;left:50%;top:16px;translate:-50% 0;width:var(--cw,440px);max-height:calc(100% - 46px);overflow:auto;scrollbar-width:none;text-align:center}
 .smn-pta,.smn-pgt{display:block;width:100%;box-sizing:border-box;margin:0;padding:2px 4px;border:0;outline:none;resize:none;overflow:hidden;background:transparent;text-align:center;
-  font:400 31px/1.18 "SD Caveat",Caveat,cursive;color:var(--pk,#0F5A9C);caret-color:var(--pk,#0F5A9C);white-space:pre-wrap;word-break:break-word;
+  font:400 52px/1.12 "SD Caveat",Caveat,cursive;color:var(--pk,#0F5A9C);caret-color:var(--pk,#0F5A9C);white-space:pre-wrap;word-break:break-word;
   text-shadow:1.4px 0 rgba(255,255,255,.88),-1.4px 0 rgba(255,255,255,.88),0 1.4px rgba(255,255,255,.88),0 -1.4px rgba(255,255,255,.88),1px 1px rgba(255,255,255,.7),-1px -1px rgba(255,255,255,.7),1px -1px rgba(255,255,255,.7),-1px 1px rgba(255,255,255,.7)}
 .smn-pta::placeholder{color:rgba(47,79,120,.42);text-shadow:none}
 .smn-pgt .smn-caret{background:var(--pk,#0F5A9C)}
-.smn-pex{margin-top:4px;font:400 22px/1.2 "SD Caveat",Caveat,cursive;color:#3C5B86;
+.smn-pex{margin-top:2px;font:400 36px/1.14 "SD Caveat",Caveat,cursive;color:var(--pk,#0F5A9C);
   text-shadow:1.2px 0 rgba(255,255,255,.85),-1.2px 0 rgba(255,255,255,.85),0 1.2px rgba(255,255,255,.85),0 -1.2px rgba(255,255,255,.85)}
 .smn-px{transition:opacity .25s}.smn-px.old{opacity:.45}
-.smn-pxt span,.smn-pxp span,.smn-pxe{color:#1E3F6B}
-.smn-pxp{font-size:20px;color:#55709A}
-.smn-pxe{margin-top:3px;font-size:21px}
-.smn-pxet{font-size:18px;color:#6A80A3}
-.smn-pxw{font-size:20px;color:#7D92B2;letter-spacing:.1em}
+/* 19.12 (вечір): слово — кольором написаного, переклад — зеленим, приклад — бузковим, переклад прикладу — світліше */
+.smn-pxt span,.smn-pxp span{color:var(--pk,#0F5A9C)}
+.smn-pxtr{color:#13845C;font-weight:inherit}
+.smn-pxp{font-size:31px;color:#13845C}
+.smn-pxe{margin-top:4px;font-size:33px;color:#7A3FC0}
+.smn-pxet{font-size:27px;color:#3FA27C}
+.smn-pxw{font-size:32px;color:#7D92B2;letter-spacing:.1em}
 .smn-pxk{margin-top:4px;border:0;background:none;cursor:pointer;font:500 12.5px/1.3 Onest,system-ui,sans-serif;color:#6A5BC7;text-shadow:none;pointer-events:auto}
 .smn-pxk:hover{text-decoration:underline}
 .smn-po{position:absolute;translate:-50% -50%;width:38px;height:38px;padding:0;display:grid;place-items:center;border-radius:50%;cursor:pointer;color:#3D5068;
@@ -344,10 +346,18 @@ html.gm-ring .smn-pentab.on{border-color:#7E9CC2;box-shadow:0 1px 0 #fff inset,0
 .smn-po[data-st="ok"]::after,.smn-po[data-st="on"]::after{background:#2FB37A}.smn-po[data-st="err"]::after{background:#E5484D}.smn-po[data-st="nokey"]::after{background:#8A8FA3}
 /* «відлітає» вбік на ободок */
 .smn-fly{position:fixed;z-index:5200;pointer-events:none;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform-origin:50% 50%;
-  font:400 31px/1.18 "SD Caveat",Caveat,cursive;color:#2F4F78;text-shadow:1.4px 0 rgba(255,255,255,.88),-1.4px 0 rgba(255,255,255,.88),0 1.4px rgba(255,255,255,.88),0 -1.4px rgba(255,255,255,.88)}
+  font:400 52px/1.12 "SD Caveat",Caveat,cursive;color:#2F4F78;text-shadow:1.4px 0 rgba(255,255,255,.88),-1.4px 0 rgba(255,255,255,.88),0 1.4px rgba(255,255,255,.88),0 -1.4px rgba(255,255,255,.88)}
 /* наведення на напис ободка — лише написане, крупно, на склі */
 .smn-icpop.smn-icbig{padding:10px 20px 12px;border-radius:24px;background:rgba(246,250,255,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(255,255,255,.7),0 14px 30px -16px rgba(28,46,80,.5);pointer-events:none}
 .smn-big{white-space:pre-wrap;font:400 36px/1.15 "SD Caveat",Caveat,cursive;color:var(--pk,#0F5A9C);
   text-shadow:1.5px 0 rgba(255,255,255,.9),-1.5px 0 rgba(255,255,255,.9),0 1.5px rgba(255,255,255,.9),0 -1.5px rgba(255,255,255,.9)}
-@media (prefers-reduced-motion:reduce){.smn-wb.smn-pen,.smn-wb.smn-pg,.smn-pentab.has::after{animation:none}}
+.smn-bigtr{margin-top:2px;font:400 26px/1.2 "SD Caveat",Caveat,cursive;color:#13845C;text-shadow:1.2px 0 rgba(255,255,255,.9),-1.2px 0 rgba(255,255,255,.9),0 1.2px rgba(255,255,255,.9),0 -1.2px rgba(255,255,255,.9)}
+.smn-bigtr:empty{display:none}.smn-bigtr i{font-style:normal;color:var(--pk,#0F5A9C);opacity:.7}.smn-bigtr.fix{color:#13845C}
+.smn-bigpl{font-size:22px}.smn-bigpl span{color:var(--pk,#0F5A9C)}
+/* 19.12 (вечір): свіже — угорі внутрішнього кола, напівпрозоро, з м'яким світінням (не на ободку) */
+.smn-rg.in{opacity:.66;filter:drop-shadow(0 0 2px rgba(255,255,255,.95)) drop-shadow(0 0 7px color-mix(in srgb,var(--mc,#2F8BDB) 45%,transparent))}
+.smn-rg.in text{font-size:23px;animation:smnGlow 5s ease-in-out infinite}
+.smn-rg.in:hover,.smn-rg.in:focus-visible{opacity:1}
+@keyframes smnGlow{0%,100%{opacity:.82}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.smn-wb.smn-pen,.smn-wb.smn-pg,.smn-pentab.has::after,.smn-rg.in text{animation:none}}

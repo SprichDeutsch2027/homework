@@ -1121,10 +1121,14 @@ ${ls.map((x, i) => `${i + 1}. ${x.f}${x.tr ? " → " + x.tr : ""}`).join("\n")}`
     return { Rx, Ry, top, h, left: Math.round(rg.cx - Rx), w: Math.round(2 * Rx), cy: rg.cy, half: dy => Rx * Math.sqrt(Math.max(0, 1 - (dy / Ry) * (dy / Ry))) };
   }
   function penPlace(el, rg) {
-    const o = bdL.getBoundingClientRect(), G = penGeo(rg), ccy = G.cy - G.top;
+    const o = bdL.getBoundingClientRect(), G = penGeo(rg);
+    /* 19.12 (вечір): шрифт більший — колонка ширша; не влазить пояснення — полотно піднімається (не вище 0,3 R над центром) */
+    { const cw = Math.round(Math.max(240, Math.min(700, G.Rx * 1.36))), col = el.querySelector(".smn-pcol"); el.style.setProperty("--cw", cw + "px");
+      const ch = col ? col.scrollHeight : 80, yb = G.cy + G.Ry * Math.sqrt(Math.max(0, 1 - ((cw / 2 + 14) / G.Rx) ** 2));
+      const top = Math.round(Math.max(G.cy - G.Ry * .3, Math.min(G.top, yb - 18 - ch))); if (top !== G.top) { G.top = top; G.h = Math.round(G.cy + G.Ry - top) } }
+    const ccy = G.cy - G.top;
     Object.assign(el.style, { left: (G.left - o.left) + "px", top: (G.top - o.top) + "px", width: G.w + "px", height: G.h + "px" });
     el.style.setProperty("--rx", G.Rx + "px"); el.style.setProperty("--ry", G.Ry + "px"); el.style.setProperty("--ccy", ccy + "px");
-    el.style.setProperty("--cw", Math.round(Math.max(220, Math.min(640, 2 * G.half(G.top - G.cy + 120) - 140))) + "px");
     el.querySelectorAll(".smn-po").forEach(b => { const y = 36 + (+b.dataset.i || 0) * 50, x = G.half(G.top - G.cy + y) - 34;
       b.style.left = (G.Rx + (b.dataset.s === "r" ? x : -x)) + "px"; b.style.top = y + "px" });
   }
@@ -1170,13 +1174,14 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
     const P = PT(), nokey = !ghost && ROLE === "t" && !LS("sd_ai_key");
     if (!r) return st === "wait" ? `<div class="smn-pxw">${P.wait}</div>` : st === "err" && !ghost ? `<div class="smn-pxw">${esc(P.err)}</div>` : nokey ? `<button type="button" class="smn-pxk" data-o="key">${esc(P.key)}</button>` : "";
     const e = r.ex && r.ex[0];
-    return `<div class="smn-px${fresh ? "" : " old"}"><div class="smn-pxt"><span lang="${TL}">${esc(r.w || r.q)}</span>${r.tr ? ` — ${esc(r.tr)}` : ""}</div>${r.pl ? `<div class="smn-pxp">${esc(P.pl)} <span lang="${TL}">${esc(r.pl)}</span></div>` : ""}`
+    return `<div class="smn-px${fresh ? "" : " old"}"><div class="smn-pxt"><span lang="${TL}">${esc(r.w || r.q)}</span>${r.tr ? ` <b class="smn-pxtr">— ${esc(r.tr)}</b>` : ""}</div>${r.pl ? `<div class="smn-pxp">${esc(P.pl)} <span lang="${TL}">${esc(r.pl)}</span></div>` : ""}`
       + `${e ? `<div class="smn-pxe" lang="${TL}">${esc(e.s)}</div>${e.t ? `<div class="smn-pxet">${esc(e.t)}</div>` : ""}` : ""}</div>${nokey ? `<button type="button" class="smn-pxk" data-o="key">${esc(P.key)}</button>` : ""}`;
   }
   function penShow(ed) {
     const el = BD.el; if (!el || el._ed !== ed) return; const x = el.querySelector(".smn-pex"), q = aiNorm(ed.v);
     x.innerHTML = ed.x && q.length >= 2 ? penExHtml(ed.res && (ed.resQ === q || ed.st === "wait") ? ed.res : null, ed.st, ed.resQ === q) : "";
     const b = el.querySelector('.smn-po[data-o="ex"]'); if (b) { b.classList.toggle("on", !!ed.x); b.setAttribute("aria-pressed", ed.x ? "true" : "false") }
+    { const rg = RING(); if (rg) penPlace(el, rg) }
   }
   function penGhost(it) {
     return `<div class="smn-wb ghost smn-pg" data-id="${esc(it.id)}" style="--pk:${PINK[it.c] || PINK[it.by === "t" ? 2 : 4]}"><div class="smn-pcol"><div class="smn-pgt" lang="${foreign(it.t).length ? TL : ""}">${esc(it.t)}<i class="smn-caret" aria-hidden="true"></i></div>
@@ -1191,7 +1196,7 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
     el.innerHTML = `<div class="smn-pcol"><textarea class="smn-pta" rows="1" maxlength="${MAXT}" spellcheck="false" placeholder="${esc(P.ph)}" aria-label="${esc(P.open)}" title="${esc(P.hint)}"></textarea><div class="smn-pex" aria-live="polite"></div></div>`
       + ["l", "r"].map(sd => ops[sd].map(([k, tl, ic], i) => `<button type="button" class="smn-po${k === "hw" && hwHas() ? " has" : ""}" data-o="${k}" data-s="${sd}" data-i="${i}" title="${esc(tl)}" aria-label="${esc(tl)}"${k === "ex" ? ` aria-pressed="${ed.x ? "true" : "false"}"` : ""}>${ic}</button>`).join("")).join("");
     const ta = BD.ta = el.querySelector("textarea"); ta.value = ed.v || "";
-    const grow = () => { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight + 2, 160) + "px" };
+    const grow = () => { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight + 2, 200) + "px"; const rg = RING(); if (rg && el.isConnected) penPlace(el, rg) };
     ta.oninput = () => { ed.v = ta.value; grow(); liveSend(); if (ed.x) { clearTimeout(ed.pt); penShow(ed); ed.pt = setTimeout(() => { if (BD.ed === ed) penAsk(ed) }, 550) } };
     ta.onkeydown = e => { e.stopPropagation();
       if (e.key === "Escape") { e.preventDefault(); bdCancel() }
@@ -1222,17 +1227,17 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
   /* «відлітає» вбік: копія написаного з полотна летить до свого місця на ободку і повертається, як там лежить напис (праворуч — униз, ліворуч — угору) */
   function flyFrom(ta, v) {
     if (!ta) return null; const r = ta.getBoundingClientRect(), f = document.createElement("div"); f.className = "smn-fly"; f.style.color = getComputedStyle(ta).color; f.textContent = v.replace(/\s*\n+\s*/g, " · ");
-    Object.assign(f.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px" }); document.body.appendChild(f); return f;
+    document.body.appendChild(f); const w = Math.min(f.offsetWidth, innerWidth - 20); Object.assign(f.style, { left: (r.left + r.width / 2 - w / 2) + "px", top: r.top + "px", maxWidth: w + "px" }); return f;
   }
   function flyTo(id, f) {
     try { icLast = ""; icDraw(RING()) } catch (e) { }
     const g = rimSvg.querySelector(`.smn-rg[data-id="${CSS.escape(id)}"]`), RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!g || !f.animate || RM) { f.remove(); return }
-    const t = g.getBoundingClientRect(), r = f.getBoundingClientRect(), rg = RING(), right = rg ? t.left + t.width / 2 > rg.cx : true;
-    const dx = t.left + t.width / 2 - (r.left + r.width / 2), dy = t.top + t.height / 2 - (r.top + r.height / 2), k = Math.max(.45, Math.min(1, Math.max(t.width, t.height) / Math.max(60, r.width)));
+    const t = g.getBoundingClientRect(), r = f.getBoundingClientRect(), rg = RING(), cap = g.classList.contains("in"), right = rg ? t.left + t.width / 2 > rg.cx : true, rot = cap ? 0 : right ? 90 : -90;
+    const dx = t.left + t.width / 2 - (r.left + r.width / 2), dy = t.top + t.height / 2 - (r.top + r.height / 2), k = Math.max(.35, Math.min(1, Math.max(t.width, t.height) / Math.max(60, r.width)));
     g.classList.remove("pop"); g.style.opacity = "0";
-    f.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${dx * .5}px,${dy * .5 - 24}px) rotate(${right ? 40 : -40}deg) scale(${(1 + k) / 2})`, opacity: .95, offset: .5 },
-      { transform: `translate(${dx}px,${dy}px) rotate(${right ? 90 : -90}deg) scale(${k})`, opacity: 0 }], { duration: 760, easing: "cubic-bezier(.4,.05,.25,1)" })
+    f.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${dx * .5}px,${dy * .5}px) rotate(${rot * .45}deg) scale(${(1 + k) / 2})`, opacity: .6, offset: .5 },
+      { transform: `translate(${dx}px,${dy}px) rotate(${rot}deg) scale(${k})`, opacity: .15 }], { duration: cap ? 900 : 760, easing: "cubic-bezier(.4,.05,.25,1)" })
       .onfinish = () => { f.remove(); g.style.opacity = ""; void g.getBoundingClientRect(); g.classList.add("pop") };
     setTimeout(() => { if (f.isConnected) { f.remove(); g.style.opacity = "" } }, 1600);
   }
@@ -1755,8 +1760,10 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
   const UNF = new Map();                                   // id → до якого часу розгорнута (натиснули значок)
   const foldOk = it => !!it && !it.x && it.w !== 3 && !!(String(it.t || "").trim() || it.ai);
   const foldAt = it => (it.ed || it.at || 0) + FOLD;
-  /* 19.12 (просьба преподавателя): після Enter — одразу на ободок зовнішнього кола (без хвилини знизу внутрішнього); foldAt лишився для Кошика */
-  const folded = it => foldOk(it) && !((UNF.get(it.id) || 0) > Date.now()) && !(draft && draft.id === it.id) && !(BD.ed && BD.ed.id === it.id) && !BD.gh.has(it.id);
+  /* 19.12 (вечір, просьба преподавателя): після Enter — напівпрозорим написом угорі внутрішнього кола (між верхнім краєм вікон відео й верхом кола, не на ободку);
+     через хвилину — на ободок зовнішнього кола (по боках). Не влазить угорі — одразу на ободок (CAPOUT) */
+  const CAPOUT = new Set();
+  const folded = it => foldOk(it) && (Date.now() >= foldAt(it) || CAPOUT.has(it.id)) && !((UNF.get(it.id) || 0) > Date.now()) && !(draft && draft.id === it.id) && !(BD.ed && BD.ed.id === it.id) && !BD.gh.has(it.id);
   /* 18.12 (просьба преподавателя): свежая помітка / запис дошки (ще не минула хвилина, не редагується, не розгорнута) — не карткою, а написом
      м'яким («трохи розмитим») рукописним шрифтом по краю внутрішнього кола; через хвилину — тим самим шрифтом по ободку зовнішнього кола (замість значка) і лишається там. */
   const rimIn = it => foldOk(it) && !folded(it) && !((UNF.get(it.id) || 0) > Date.now()) && !(draft && draft.id === it.id) && !(BD.ed && BD.ed.id === it.id) && !BD.gh.has(it.id);
@@ -1890,26 +1897,47 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
   }
   function arcLen(a, b, t0, t1) { let L_ = 0; const st = t1 > t0 ? .5 : -.5; for (let th = t0; st > 0 ? th < t1 : th > t1; th += st) L_ += eDs(a, b, th) * .5; return L_ }
   function arcTo(a, b, t0, len, dir) { let L_ = 0, th = t0; while (L_ < len && Math.abs(th - t0) < 360) { L_ += eDs(a, b, th) * .5; th += dir * .5 } return th }
-  /* свіжі — по краю внутрішнього кола, знизу (читається зліва направо, верх літер — до центру), рядами всередину */
+  /* 19.12 (вечір): свіжі — угорі внутрішнього кола, дугою (читається зліва направо): між верхом паперу кола і верхнім краєм вікон відео
+     (у Sprich Meet вікна стоять у колі вгорі) або, без відео, верхом вмісту вправи. Ряди — від краю кола всередину, кожен ряд — по центру. */
+  function vidTops(rg) {                                    // вікна відео (meet.html — батьківська сторінка), у координатах цієї сторінки
+    try { const P = window.parent, fe = window.frameElement; if (!fe || P === window) return [];
+      const fr = fe.getBoundingClientRect();
+      return [...P.document.querySelectorAll(".mt-them,.mt-me")].filter(e => e.getClientRects().length && P.getComputedStyle(e).visibility !== "hidden")
+        .map(e => { const r = e.getBoundingClientRect(); return { l: r.left - fr.left, r: r.right - fr.left, t: r.top - fr.top, b: r.bottom - fr.top } })
+        .filter(r => r.r - r.l > 40 && r.b > rg.cy - rg.R + 14 && r.t < rg.cy && r.r > rg.cx - (rg.Rx || rg.R) && r.l < rg.cx + (rg.Rx || rg.R)) } catch (e) { return [] }
+  }
+  let ctC = { k: "", v: 0, at: 0 };
+  function contentTop(rg) {                                 // верх видимого вмісту вправи в колі
+    const k = innerWidth + "x" + innerHeight + "|" + rg.cy + "|" + rg.R + "|" + (rg.card ? rg.card.childElementCount + ":" + (rg.card.textContent || "").length : "");
+    if (ctC.k === k && Date.now() - ctC.at < 1500) return ctC.v;
+    let top = 1e9; const y0 = rg.cy - rg.R + 6, xs = (rg.Rx || rg.R) * .92;
+    if (rg.card) { let n = 0; for (const e of rg.card.querySelectorAll("img,svg,canvas,video,input,textarea,button,p,li,td,th,span,b,i,em,strong,label,h2,h3,h4,div")) {
+      if (++n > 1500) break; if (e.closest(".smn-layer,.smn-icl,svg svg")) continue; const r = e.getBoundingClientRect(); if (r.height < 4 || r.width < 4 || r.bottom < y0 || r.top >= top) continue;
+      if (r.right < rg.cx - xs || r.left > rg.cx + xs) continue;
+      if (!/^(IMG|SVG|CANVAS|VIDEO|INPUT|TEXTAREA|BUTTON)$/i.test(e.tagName) && ![...e.childNodes].some(c => c.nodeType === 3 && c.data.trim()) && !e.classList.contains("gap")) continue;
+      const cs = getComputedStyle(e); if (cs.visibility === "hidden" || +cs.opacity === 0 || cs.display === "none") continue; top = r.top } }
+    ctC = { k, v: top, at: Date.now() }; return top;
+  }
   function rimInner(rg) {
-    const out = []; if (!rg.card) return out;
-    const L_ = itemsOf(viewKeys(PAGE)).filter(it => { if (!rimIn(it)) return false; const el = resolve(it.a); return !!(el && rg.card.contains(el)) }).sort((x, y) => x.at - y.at);
+    const out = []; CAPOUT.clear(); if (!rg.card) return out;
+    const L_ = itemsOf(viewKeys(PAGE)).filter(it => { if (!(foldOk(it) && Date.now() < foldAt(it) && !((UNF.get(it.id) || 0) > Date.now()) && !(draft && draft.id === it.id) && !(BD.ed && BD.ed.id === it.id) && !BD.gh.has(it.id))) return false;
+      const el = resolve(it.a); return !!(el && rg.card.contains(el)) }).sort((x, y) => x.at - y.at);
     if (!L_.length) return out;
-    /* 18.12 (скриншот преподавателя «wie ist dei▬Urlaub»): надпись не ложится под точки страниц упражнения и кнопки внизу круга — эти места пропускаются */
-    const obs = [...document.querySelectorAll(".sd-gm-ck,.sd-gm-prev,.sd-gm-ok,.sd-fx-beads,.sd-gm-gauge")].filter(e => !e.hidden && e.getClientRects().length && getComputedStyle(e).visibility !== "hidden")
-      .map(e => e.getBoundingClientRect()).filter(r => r.width > 2 && r.height > 2).map(r => [r.left - 10, r.top - 8, r.right + 10, r.bottom + 8]);
-    const hit = (a, b, th) => [0, 10, 20].some(k => { const [x, y] = ePt(rg.cx, rg.cy, a - k, b - k, th); return obs.some(o => x > o[0] && x < o[2] && y > o[1] && y < o[3]) });
-    const HALF = 60, rows = [0, 1, 2].map(k => { const r = { a: (rg.Rx || rg.R) - 24 - k * 27, b: rg.R - 24 - k * 27, segs: [], si: 0, th: 0 };
-      let s0 = null; for (let th = 180 + HALF; th >= 180 - HALF; th -= .5) { const ok = !hit(r.a, r.b, th);           // слева направо по низу круга
-        if (ok && s0 === null) s0 = th; if ((!ok || th <= 180 - HALF) && s0 !== null) { const e = ok ? th : th + .5; if (s0 - e > 4) r.segs.push([s0, e]); s0 = null } }
-      r.th = r.segs.length ? r.segs[0][0] : 0; return r });
-    L_.slice(-6).forEach(it => {
-      for (const r of rows) {
-        while (r.si < r.segs.length) { const [s0, e0] = r.segs[r.si]; if (r.th > s0) r.th = s0;
-          const room = arcLen(r.a, r.b, r.th, e0), t = rimFit(rimTxt(it), "in", room - 10), w = rimLen(t, "in") + 26;
-          if (t.length > 6 && w <= room) { const t1 = arcTo(r.a, r.b, r.th, w, -1); out.push({ it, t, d: arcD(rg.cx, rg.cy, r.a, r.b, r.th, t1), cls: "in", cur: true }); r.th = t1; return }
-          r.si++; if (r.si < r.segs.length) r.th = r.segs[r.si][0] }
-      } });
+    const V = vidTops(rg), yLim = Math.min(contentTop(rg) - 6, rg.cy - rg.R * .2);
+    /* місце рядка вільне: вище за вміст вправи і не на вікнах відео (з запасом на висоту літер) */
+    const free = (a, b, th) => { const [x, y] = ePt(rg.cx, rg.cy, a, b, th); return y + 12 <= yLim && !V.some(r => x > r.l - 10 && x < r.r + 10 && y + 13 > r.t - 3 && y - 13 < r.b + 3) };
+    const Rx = rg.Rx || rg.R, rows = [];
+    for (let k = 0; k < 4; k++) { const a = Rx - 21 - k * 26, b = rg.R - 21 - k * 26; if (!free(a, b, 0)) break;
+      let Th = 0; while (Th < 68 && free(a, b, Th + .5) && free(a, b, -Th - .5)) Th += .5;
+      Th -= 1; if (Th < 7) continue; rows.push({ a, b, Th, len: arcLen(a, b, -Th, Th), its: [], used: 0 }) }
+    if (!rows.length) { L_.forEach(it => CAPOUT.add(it.id)); return out }
+    for (const it of L_.slice().reverse()) {                // найновіші — точно вгорі; старші, що не влазять, — одразу на ободок
+      const t0 = rimTxt(it); let ok = false;
+      for (const r of rows) { const t = rimFit(t0, "in", Math.min(r.len - 12, 520)), w = rimLen(t, "in") + 24;
+        if (t.length > 1 && r.used + w <= r.len) { r.its.push({ it, t, w }); r.used += w; ok = true; break } }
+      if (!ok) CAPOUT.add(it.id) }
+    rows.forEach(r => { r.its.sort((x, y) => x.it.at - y.it.at); let th = arcTo(r.a, r.b, -r.Th, (r.len - r.used) / 2, 1);
+      r.its.forEach(x => { const t1 = arcTo(r.a, r.b, th, x.w, 1); out.push({ it: x.it, t: x.t, d: arcD(rg.cx, rg.cy, r.a, r.b, th, t1), cls: "in", cur: true }); th = t1 }) });
     return out;
   }
   /* складені (і з інших вправ / частин) — по ободку зовнішнього кола: середня лінія між меню сайту й краєм примарного кола; праворуч, потім ліворуч, згори вниз */
@@ -1967,7 +1995,10 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
     const here = f.p === PAGE && (() => { const el = resolve(it.a), rg = RING(); return !!(el && rg && rg.card && rg.card.contains(el)) })();
     const big = !!b.closest(".smn-rg");                     // 19.12: напис на ободку — збільшено лише написане, без «хто, коли», перекладу й підказок
     icPop.classList.toggle("smn-icbig", big);
-    if (big) { const s0 = rimRaw(it); icPop.style.setProperty("--pk", PINK[colOf(it)] || PINK[2]); icPop.innerHTML = `<div class="smn-big" lang="${foreign(s0).length ? TL : ""}">${esc(s0)}</div>` }
+    if (big) { const s0 = rimRaw(it); icPop.style.setProperty("--pk", PINK[colOf(it)] || PINK[2]);      // 19.12 (вечір): написане + переклад
+      const ex = it.ex || it.ai, trx = ex && ex.tr ? `${esc(ex.tr)}${ex.pl ? `<div class="smn-bigpl">${esc(PT().pl)} <span lang="${TL}">${esc(ex.pl)}</span></div>` : ""}` : "";
+      icPop.innerHTML = `<div class="smn-big" lang="${foreign(s0).length ? TL : ""}">${esc(s0)}</div><div class="smn-bigtr">${trx}</div>`;
+      if (!trx) fillTr(icPop.querySelector(".smn-bigtr"), s0, it) }
     else {
     const body = it.ai ? `<div class="smn-icq" lang="${TL}">${esc(it.ai.q || it.t || "")}</div>${aiResHtml(it.ai, "", "")}` : `<div class="smn-t" lang="${foreign(it.t).length ? TL : ""}">${esc(it.t)}</div><div class="smn-tr" data-tr="${esc(it.id)}"></div>${aiNote(it)}`;
     icPop.innerHTML = `<div class="smn-iph"><b>${esc(whoOf(it))}</b><small>${hhmm(it.at)}${where ? " · " + esc(where) : ""}</small></div>${body}${f.p === PAGE ? `<div class="smn-ipf">${esc(here ? tt.open : tt.go)}</div>` : ""}`;
@@ -2041,7 +2072,7 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
     saveProfile: async lessons => { if (!NICK() || !window.siteNotes) return false; (lessons && lessons.length ? lessons : [LESSON]).forEach(les => lessonPages(les).forEach(p => mirP.add(p)));
       clearTimeout(mirT); return await doMirror() }, net: () => ({ mode: NET.mode, st: NET.st, links: [...NET.links.values()].filter(l => l.ok).map(l => l.who || l.skey || l.id) })
   };
-  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=13"; document.head.appendChild(css);
+  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=14"; document.head.appendChild(css);
   document.body.appendChild(layer); document.body.appendChild(plus); document.body.appendChild(bdL);
   css.onload = () => render();
   const ro = window.ResizeObserver ? new ResizeObserver(relayout) : null; if (ro && PG()) ro.observe(PG());
