@@ -1,0 +1,30 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de81_U14_part2_0",
+   "s": "Welches Handy nimmst du? — Das hier.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de81_U14_part2_1",
+   "s": "Was für ein Handy ist das? — Ein altes.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de81_U14_part2_2",
+   "s": "Welches schöne Foto!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de81_U14_part2_3",
+   "s": "Was für ein schönes Foto!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de81_U14_part2_4",
+   "s": "Hier liegen zwei Ladekabel.",
+   "src": "part2.html"
+  }
+ ]
+}
