@@ -172,7 +172,7 @@
   }
  ],
  "check": true,
- "nparts": 2,
+ "nparts": 3,
  "words2": [
   {
    "w": "a niece",
@@ -291,5 +291,6 @@
   }
  ],
  "part2": true,
- "sex": "f"
+ "sex": "f",
+ "part3": true
 }
