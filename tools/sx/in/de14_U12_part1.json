@@ -1,0 +1,25 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de14_U12_part1_0",
+   "s": "Die Kinder kaufen zwei Wasser.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de14_U12_part1_1",
+   "s": "Meine Mutter im Supermarkt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de14_U12_part1_2",
+   "s": "Mein Freund sucht den .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de14_U12_part1_3",
+   "s": "Der Mann zahlt immer .",
+   "src": "part1.html"
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de14_U12_part3_0",
+   "s": "Der Nächste, bitte!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de14_U12_part3_1",
+   "s": "Mit Karte oder bar?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de14_U12_part3_2",
+   "s": "Brauchen Sie eine Tüte?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de14_U12_part3_3",
+   "s": "Oh, kontaktlos geht nicht.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de14_U12_part3_4",
+   "s": "Was mache ich?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de14_U12_part3_5",
+   "s": "Dein Freund hat viele Tüten.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de14_U12_part3_6",
+   "s": "Sie sind zu Hause.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de14_U12_part3_7",
+   "s": "Deine Mutter möchte Flaschen abgeben.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de14_U12_part3_8",
+   "s": "Es gibt eine Schlange.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de14_U12_part3_9",
+   "s": "Dein Freund ist sehr müde.",
+   "src": "part3.html"
+  }
+ ]
+}
