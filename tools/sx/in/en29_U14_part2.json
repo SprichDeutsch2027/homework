@@ -1,0 +1,20 @@
+{
+ "tl": "en",
+ "items": [
+  {
+   "id": "en29_U14_part2_0",
+   "s": "She went home.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en29_U14_part2_1",
+   "s": "She didn't go home.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en29_U14_part2_2",
+   "s": "No, they weren't.",
+   "src": "part2.html"
+  }
+ ]
+}
