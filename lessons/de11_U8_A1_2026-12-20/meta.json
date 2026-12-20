@@ -1,0 +1,287 @@
+{
+ "slug": "de11_U8_A1_2026-12-20",
+ "date": "2026-12-20",
+ "date_h": "20.12.2026",
+ "id": "de11_U8",
+ "level": "A1",
+ "title": "Meine Wohnung: Zimmer · урок 8",
+ "stufe": "A1",
+ "lang": "ru",
+ "sex": "f",
+ "part1": true,
+ "words": [
+  {
+   "w": "die Wohnung",
+   "f": "die Wohnungen",
+   "tr": "квартира",
+   "ex": "Die Wohnung ist hell.",
+   "ext": "Квартира светлая.",
+   "k": "c"
+  },
+  {
+   "w": "das Wohnzimmer",
+   "f": "die Wohnzimmer",
+   "tr": "гостиная",
+   "ex": "Das Wohnzimmer ist groß.",
+   "ext": "Гостиная большая.",
+   "k": "c"
+  },
+  {
+   "w": "das Schlafzimmer",
+   "f": "die Schlafzimmer",
+   "tr": "спальня",
+   "ex": "Das Schlafzimmer ist ruhig.",
+   "ext": "Спальня тихая.",
+   "k": "c"
+  },
+  {
+   "w": "die Küche",
+   "f": "die Küchen",
+   "tr": "кухня",
+   "ex": "Die Küche ist links.",
+   "ext": "Кухня слева.",
+   "k": "c"
+  },
+  {
+   "w": "das Bad",
+   "f": "die Bäder",
+   "tr": "ванная",
+   "ex": "Das Bad hat ein Fenster.",
+   "ext": "В ванной есть окно.",
+   "k": "c"
+  },
+  {
+   "w": "die Toilette",
+   "f": "die Toiletten",
+   "tr": "туалет",
+   "ex": "Wo ist die Toilette?",
+   "ext": "Где туалет?",
+   "k": "c"
+  },
+  {
+   "w": "der Balkon",
+   "f": "die Balkone",
+   "tr": "балкон",
+   "ex": "Wir haben einen Balkon.",
+   "ext": "У нас есть балкон.",
+   "k": "c"
+  },
+  {
+   "w": "der Keller",
+   "f": "die Keller",
+   "tr": "подвал",
+   "ex": "Das Rad steht im Keller.",
+   "ext": "Велосипед стоит в подвале.",
+   "k": "c"
+  },
+  {
+   "w": "die Tür",
+   "f": "die Türen",
+   "tr": "дверь",
+   "ex": "Die Tür ist offen.",
+   "ext": "Дверь открыта.",
+   "k": "c"
+  },
+  {
+   "w": "das Fenster",
+   "f": "die Fenster",
+   "tr": "окно",
+   "ex": "Mach das Fenster auf!",
+   "ext": "Открой окно!",
+   "k": "c"
+  },
+  {
+   "w": "links",
+   "tr": "слева, налево",
+   "ex": "Das Bad ist links.",
+   "ext": "Ванная слева.",
+   "k": "c"
+  },
+  {
+   "w": "rechts",
+   "tr": "справа, направо",
+   "ex": "Gehen Sie nach rechts.",
+   "ext": "Идите направо.",
+   "k": "c"
+  },
+  {
+   "w": "der Stock",
+   "f": "die Stockwerke",
+   "tr": "этаж (над первым)",
+   "ex": "Ich wohne im ersten Stock.",
+   "ext": "Я живу на втором этаже.",
+   "k": "c"
+  },
+  {
+   "w": "das Erdgeschoss",
+   "f": "die Erdgeschosse",
+   "tr": "первый этаж (на уровне улицы)",
+   "ex": "Oma wohnt im Erdgeschoss.",
+   "ext": "Бабушка живёт на первом этаже.",
+   "k": "c"
+  },
+  {
+   "w": "die Treppe",
+   "f": "die Treppen",
+   "tr": "лестница",
+   "ex": "Wir nehmen die Treppe.",
+   "ext": "Мы идём по лестнице.",
+   "k": "c"
+  },
+  {
+   "w": "die Heizung",
+   "f": "die Heizungen",
+   "tr": "отопление, батарея",
+   "ex": "Die Heizung ist warm.",
+   "ext": "Батарея тёплая.",
+   "k": "s"
+  },
+  {
+   "w": "abschließen",
+   "f": "hat abgeschlossen",
+   "tr": "запирать на ключ",
+   "ex": "Ich schließe die Tür ab.",
+   "ext": "Я запираю дверь на ключ.",
+   "k": "s"
+  },
+  {
+   "w": "einziehen",
+   "f": "ist eingezogen",
+   "tr": "въезжать (в квартиру)",
+   "ex": "Wir ziehen morgen ein.",
+   "ext": "Мы въезжаем завтра.",
+   "k": "s"
+  },
+  {
+   "w": "das Arbeitszimmer",
+   "f": "die Arbeitszimmer",
+   "tr": "кабинет",
+   "ex": "Mein Arbeitszimmer ist klein.",
+   "ext": "Мой кабинет маленький.",
+   "k": "s"
+  },
+  {
+   "w": "eng",
+   "tr": "тесный",
+   "ex": "Der Flur ist eng.",
+   "ext": "Коридор тесный.",
+   "k": "s"
+  },
+  {
+   "w": "dunkel",
+   "tr": "тёмный",
+   "ex": "Der Keller ist dunkel.",
+   "ext": "Подвал тёмный.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "die Wohnung",
+   "uk": "квартира",
+   "ru": "квартира"
+  },
+  {
+   "w": "das Wohnzimmer",
+   "uk": "вітальня",
+   "ru": "гостиная"
+  },
+  {
+   "w": "das Schlafzimmer",
+   "uk": "спальня",
+   "ru": "спальня"
+  },
+  {
+   "w": "die Küche",
+   "uk": "кухня",
+   "ru": "кухня"
+  },
+  {
+   "w": "das Bad",
+   "uk": "ванна кімната",
+   "ru": "ванная"
+  },
+  {
+   "w": "die Toilette",
+   "uk": "туалет",
+   "ru": "туалет"
+  },
+  {
+   "w": "der Balkon",
+   "uk": "балкон",
+   "ru": "балкон"
+  },
+  {
+   "w": "der Keller",
+   "uk": "підвал",
+   "ru": "подвал"
+  },
+  {
+   "w": "die Tür",
+   "uk": "двері",
+   "ru": "дверь"
+  },
+  {
+   "w": "das Fenster",
+   "uk": "вікно",
+   "ru": "окно"
+  },
+  {
+   "w": "links",
+   "uk": "ліворуч, зліва",
+   "ru": "слева, налево"
+  },
+  {
+   "w": "rechts",
+   "uk": "праворуч, справа",
+   "ru": "справа, направо"
+  },
+  {
+   "w": "der Stock",
+   "uk": "поверх",
+   "ru": "этаж"
+  },
+  {
+   "w": "das Erdgeschoss",
+   "uk": "перший поверх",
+   "ru": "первый этаж"
+  },
+  {
+   "w": "die Treppe",
+   "uk": "сходи",
+   "ru": "лестница"
+  },
+  {
+   "w": "die Heizung",
+   "uk": "опалення, батарея",
+   "ru": "отопление, батарея"
+  },
+  {
+   "w": "abschließen",
+   "uk": "замикати на ключ",
+   "ru": "запирать на ключ"
+  },
+  {
+   "w": "einziehen",
+   "uk": "в'їжджати, заселятися",
+   "ru": "въезжать, заселяться"
+  },
+  {
+   "w": "das Arbeitszimmer",
+   "uk": "кабінет",
+   "ru": "кабинет"
+  },
+  {
+   "w": "eng",
+   "uk": "тісний",
+   "ru": "тесный"
+  },
+  {
+   "w": "dunkel",
+   "uk": "темний",
+   "ru": "тёмный"
+  }
+ ]
+}
