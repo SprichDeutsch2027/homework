@@ -1,0 +1,199 @@
+{
+ "slug": "de5_U1_Starter_2026-12-20",
+ "date": "2026-12-20",
+ "date_h": "20.12.2026",
+ "id": "de5_U1",
+ "level": "Starter",
+ "title": "Wochentage & Uhrzeit · урок 1",
+ "stufe": "Starter",
+ "lang": "ru",
+ "sex": "m",
+ "part1": true,
+ "words": [
+  {
+   "w": "der Montag",
+   "f": "die Montage",
+   "tr": "понедельник",
+   "ex": "Der Termin ist am Montag.",
+   "ext": "Запись в понедельник.",
+   "k": "c"
+  },
+  {
+   "w": "der Samstag",
+   "f": "die Samstage",
+   "tr": "суббота",
+   "ex": "Ich habe am Samstag Zeit.",
+   "ext": "В субботу у меня есть время.",
+   "k": "c"
+  },
+  {
+   "w": "der Sonntag",
+   "f": "die Sonntage",
+   "tr": "воскресенье",
+   "ex": "Der Sonntag ist frei.",
+   "ext": "Воскресенье свободно.",
+   "k": "c"
+  },
+  {
+   "w": "das Wochenende",
+   "f": "die Wochenenden",
+   "tr": "выходные",
+   "ex": "Das Wochenende ist schön.",
+   "ext": "Выходные — это прекрасно.",
+   "k": "c"
+  },
+  {
+   "w": "die Woche",
+   "f": "die Wochen",
+   "tr": "неделя",
+   "ex": "Die Woche hat sieben Tage.",
+   "ext": "В неделе семь дней.",
+   "k": "c"
+  },
+  {
+   "w": "die Uhr",
+   "f": "die Uhren",
+   "tr": "часы; час (во времени)",
+   "ex": "Es ist zehn Uhr.",
+   "ext": "Сейчас десять часов.",
+   "k": "c"
+  },
+  {
+   "w": "die Stunde",
+   "f": "die Stunden",
+   "tr": "час (60 минут)",
+   "ex": "Wir haben eine Stunde Zeit.",
+   "ext": "У нас есть час времени.",
+   "k": "c"
+  },
+  {
+   "w": "die Minute",
+   "f": "die Minuten",
+   "tr": "минута",
+   "ex": "Noch eine Minute, bitte!",
+   "ext": "Ещё минуту, пожалуйста!",
+   "k": "c"
+  },
+  {
+   "w": "der Termin",
+   "f": "die Termine",
+   "tr": "запись, назначенная встреча",
+   "ex": "Ich habe einen Termin.",
+   "ext": "У меня запись.",
+   "k": "c"
+  },
+  {
+   "w": "der Nachmittag",
+   "f": "die Nachmittage",
+   "tr": "вторая половина дня, после обеда",
+   "ex": "Ich bin am Nachmittag frei.",
+   "ext": "После обеда я свободен.",
+   "k": "c"
+  },
+  {
+   "w": "pünktlich",
+   "tr": "вовремя, пунктуальный",
+   "ex": "Ich bin immer pünktlich.",
+   "ext": "Я всегда пунктуален.",
+   "k": "s"
+  },
+  {
+   "w": "dauern",
+   "f": "er dauert",
+   "tr": "длиться",
+   "ex": "Der Film dauert lange.",
+   "ext": "Фильм идёт долго.",
+   "k": "s"
+  },
+  {
+   "w": "die Sekunde",
+   "f": "die Sekunden",
+   "tr": "секунда",
+   "ex": "Eine Sekunde, bitte!",
+   "ext": "Секунду, пожалуйста!",
+   "k": "s"
+  },
+  {
+   "w": "der Vormittag",
+   "f": "die Vormittage",
+   "tr": "первая половина дня, до обеда",
+   "ex": "Ich habe am Vormittag Deutsch.",
+   "ext": "До обеда у меня немецкий.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "der Montag",
+   "uk": "понеділок",
+   "ru": "понедельник"
+  },
+  {
+   "w": "der Samstag",
+   "uk": "субота",
+   "ru": "суббота"
+  },
+  {
+   "w": "der Sonntag",
+   "uk": "неділя",
+   "ru": "воскресенье"
+  },
+  {
+   "w": "das Wochenende",
+   "uk": "вихідні",
+   "ru": "выходные"
+  },
+  {
+   "w": "die Woche",
+   "uk": "тиждень",
+   "ru": "неделя"
+  },
+  {
+   "w": "die Uhr",
+   "uk": "годинник; година (о котрій)",
+   "ru": "часы; час (который час)"
+  },
+  {
+   "w": "die Stunde",
+   "uk": "година (60 хвилин)",
+   "ru": "час (60 минут)"
+  },
+  {
+   "w": "die Minute",
+   "uk": "хвилина",
+   "ru": "минута"
+  },
+  {
+   "w": "der Termin",
+   "uk": "запис, призначена зустріч",
+   "ru": "запись, назначенная встреча"
+  },
+  {
+   "w": "der Nachmittag",
+   "uk": "після обіду",
+   "ru": "после обеда, вторая половина дня"
+  },
+  {
+   "w": "pünktlich",
+   "uk": "вчасно, пунктуальний",
+   "ru": "вовремя, пунктуальный"
+  },
+  {
+   "w": "dauern",
+   "uk": "тривати",
+   "ru": "длиться"
+  },
+  {
+   "w": "die Sekunde",
+   "uk": "секунда",
+   "ru": "секунда"
+  },
+  {
+   "w": "der Vormittag",
+   "uk": "перша половина дня, до обіду",
+   "ru": "первая половина дня, до обеда"
+  }
+ ]
+}
