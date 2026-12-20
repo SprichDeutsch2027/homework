@@ -186,7 +186,7 @@
   }
  ],
  "check": true,
- "nparts": 2,
+ "nparts": 3,
  "words2": [
   {
    "w": "die Beratung",
@@ -304,5 +304,6 @@
    "ru": "общий, в целом"
   }
  ],
- "part2": true
+ "part2": true,
+ "part3": true
 }
