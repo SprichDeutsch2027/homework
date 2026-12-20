@@ -1,0 +1,293 @@
+{
+ "slug": "en29_U14_A2_2026-12-20",
+ "date": "2026-12-20",
+ "date_h": "20.12.2026",
+ "id": "en29_U14",
+ "level": "A2",
+ "title": "Relatives & Family Gatherings · lesson 14",
+ "stufe": "A2",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "a niece /nis/",
+   "tr": "племянница",
+   "ex": "My niece is five.",
+   "ext": "Моей племяннице пять лет.",
+   "k": "c"
+  },
+  {
+   "w": "get together /ɡɛt təˈɡɛðɚ/ (got – gotten)",
+   "tr": "собираться вместе, встречаться",
+   "ex": "Let's get together on Saturday.",
+   "ext": "Давай встретимся в субботу.",
+   "k": "c"
+  },
+  {
+   "w": "hug /hʌɡ/ (hugged; также сущ. a hug)",
+   "tr": "обнимать",
+   "ex": "Grandma hugs everyone at the door.",
+   "ext": "Бабушка обнимает всех у двери.",
+   "k": "c"
+  },
+  {
+   "w": "a mother-in-law /ˈmʌðɚ ɪn ˌlɔ/ (pl. mothers-in-law)",
+   "tr": "свекровь / тёща",
+   "ex": "Her mother-in-law cooks very well.",
+   "ext": "Её свекровь очень хорошо готовит.",
+   "k": "c"
+  },
+  {
+   "w": "Sunday lunch /ˈsʌndeɪ lʌntʃ/",
+   "tr": "воскресный обед",
+   "ex": "Sunday lunch is at noon.",
+   "ext": "Воскресный обед в полдень.",
+   "k": "c"
+  },
+  {
+   "w": "on my mom's side /ɑn maɪ mɑmz saɪd/",
+   "tr": "по маминой линии",
+   "ex": "My cousins are on my mom's side.",
+   "ext": "Мои двоюродные — по маминой линии.",
+   "k": "c"
+  },
+  {
+   "w": "grandpa /ˈɡrænpɑ/",
+   "tr": "дедушка",
+   "ex": "Grandpa likes long walks.",
+   "ext": "Дедушка любит долгие прогулки.",
+   "k": "c"
+  },
+  {
+   "w": "invite /ɪnˈvaɪt/ (invite to / invite over)",
+   "tr": "приглашать",
+   "ex": "They invite us every summer.",
+   "ext": "Они приглашают нас каждое лето.",
+   "k": "c"
+  },
+  {
+   "w": "an anniversary /ˌænəˈvɝsəri/ (pl. anniversaries)",
+   "tr": "годовщина",
+   "ex": "Happy anniversary, Mom and Dad!",
+   "ext": "С годовщиной, мама и папа!",
+   "k": "c"
+  },
+  {
+   "w": "stay the night /steɪ ðə naɪt/",
+   "tr": "остаться на ночь",
+   "ex": "You can stay the night here.",
+   "ext": "Ты можешь остаться здесь на ночь.",
+   "k": "c"
+  },
+  {
+   "w": "Congratulations! /kənˌɡrætʃəˈleɪʃənz/ (on …)",
+   "tr": "Поздравляю!",
+   "ex": "Congratulations on your new job!",
+   "ext": "Поздравляю с новой работой!",
+   "k": "c"
+  },
+  {
+   "w": "in-laws /ˈɪn ˌlɔz/ (plural)",
+   "tr": "родители мужа / жены, родня по браку",
+   "ex": "My in-laws live in Ohio.",
+   "ext": "Родители мужа живут в Огайо.",
+   "k": "c"
+  },
+  {
+   "w": "bring a dish /brɪŋ ə dɪʃ/ (bring – brought – brought)",
+   "tr": "принести блюдо (к общему столу)",
+   "ex": "Everyone brings a dish.",
+   "ext": "Каждый приносит блюдо.",
+   "k": "c"
+  },
+  {
+   "w": "a nephew /ˈnɛfju/",
+   "tr": "племянник",
+   "ex": "My nephew plays soccer.",
+   "ext": "Мой племянник играет в футбол.",
+   "k": "c"
+  },
+  {
+   "w": "grandma /ˈɡrænmɑ/",
+   "tr": "бабушка",
+   "ex": "Grandma makes great pies.",
+   "ext": "Бабушка печёт отличные пироги.",
+   "k": "c"
+  },
+  {
+   "w": "stop by /stɑp baɪ/ (stopped by; stop by a place)",
+   "tr": "заскочить, зайти ненадолго",
+   "ex": "Stop by after work!",
+   "ext": "Заскочи после работы!",
+   "k": "s"
+  },
+  {
+   "w": "the whole family /ðə hoʊl ˈfæməli/",
+   "tr": "вся семья",
+   "ex": "The whole family came.",
+   "ext": "Пришла вся семья.",
+   "k": "s"
+  },
+  {
+   "w": "a cousin /ˈkʌzən/",
+   "tr": "двоюродный брат / сестра",
+   "ex": "My cousin lives in Denver.",
+   "ext": "Мой двоюродный брат живёт в Денвере.",
+   "k": "s"
+  },
+  {
+   "w": "a card /kɑrd/",
+   "tr": "открытка",
+   "ex": "I wrote a card for Mom.",
+   "ext": "Я написала открытку маме.",
+   "k": "s"
+  },
+  {
+   "w": "get along with /ɡɛt əˈlɔŋ wɪð/ (got along with)",
+   "tr": "ладить с кем-то",
+   "ex": "She gets along with her in-laws.",
+   "ext": "Она ладит с родителями мужа.",
+   "k": "s"
+  },
+  {
+   "w": "raise a glass /reɪz ə ɡlæs/",
+   "tr": "поднять бокал (за кого-то)",
+   "ex": "Let's raise a glass to Grandma!",
+   "ext": "Поднимем бокалы за бабушку!",
+   "k": "s"
+  },
+  {
+   "w": "a relative /ˈrɛlətɪv/",
+   "tr": "родственник",
+   "ex": "We have relatives in Florida.",
+   "ext": "У нас есть родственники во Флориде.",
+   "k": "s"
+  },
+  {
+   "w": "Mother's Day /ˈmʌðɚz deɪ/",
+   "tr": "День матери",
+   "ex": "I call Mom on Mother's Day.",
+   "ext": "Я звоню маме в День матери.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "a niece",
+   "uk": "племінниця",
+   "ru": "племянница"
+  },
+  {
+   "w": "get together",
+   "uk": "збиратися разом",
+   "ru": "собираться вместе"
+  },
+  {
+   "w": "hug",
+   "uk": "обіймати",
+   "ru": "обнимать"
+  },
+  {
+   "w": "a mother-in-law",
+   "uk": "свекруха / теща",
+   "ru": "свекровь / тёща"
+  },
+  {
+   "w": "Sunday lunch",
+   "uk": "недільний обід",
+   "ru": "воскресный обед"
+  },
+  {
+   "w": "on my mom's side",
+   "uk": "по маминій лінії",
+   "ru": "по маминой линии"
+  },
+  {
+   "w": "grandpa",
+   "uk": "дідусь",
+   "ru": "дедушка"
+  },
+  {
+   "w": "invite",
+   "uk": "запрошувати",
+   "ru": "приглашать"
+  },
+  {
+   "w": "an anniversary",
+   "uk": "річниця",
+   "ru": "годовщина"
+  },
+  {
+   "w": "stay the night",
+   "uk": "залишитися на ніч",
+   "ru": "остаться на ночь"
+  },
+  {
+   "w": "Congratulations!",
+   "uk": "Вітаю!",
+   "ru": "Поздравляю!"
+  },
+  {
+   "w": "in-laws",
+   "uk": "родичі чоловіка / дружини",
+   "ru": "родители мужа / жены"
+  },
+  {
+   "w": "bring a dish",
+   "uk": "принести страву",
+   "ru": "принести блюдо"
+  },
+  {
+   "w": "a nephew",
+   "uk": "племінник",
+   "ru": "племянник"
+  },
+  {
+   "w": "grandma",
+   "uk": "бабуся",
+   "ru": "бабушка"
+  },
+  {
+   "w": "stop by",
+   "uk": "заскочити, зайти ненадовго",
+   "ru": "заскочить, зайти ненадолго"
+  },
+  {
+   "w": "the whole family",
+   "uk": "уся родина",
+   "ru": "вся семья"
+  },
+  {
+   "w": "a cousin",
+   "uk": "двоюрідний брат / сестра",
+   "ru": "двоюродный брат / сестра"
+  },
+  {
+   "w": "a card",
+   "uk": "листівка",
+   "ru": "открытка"
+  },
+  {
+   "w": "get along with",
+   "uk": "ладнати з кимось",
+   "ru": "ладить с кем-то"
+  },
+  {
+   "w": "raise a glass",
+   "uk": "підняти келих",
+   "ru": "поднять бокал"
+  },
+  {
+   "w": "a relative",
+   "uk": "родич",
+   "ru": "родственник"
+  },
+  {
+   "w": "Mother's Day",
+   "uk": "День матері",
+   "ru": "День матери"
+  }
+ ]
+}
