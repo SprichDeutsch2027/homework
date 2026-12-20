@@ -1,0 +1,314 @@
+{
+ "slug": "de92_U14_B1_2026-12-20",
+ "date": "2026-12-20",
+ "date_h": "20.12.2026",
+ "id": "de92_U14",
+ "level": "B1",
+ "title": "Hausordnung & Ruhezeiten · урок 14",
+ "stufe": "B1",
+ "lang": "uk",
+ "sex": "m",
+ "part1": true,
+ "words": [
+  {
+   "w": "die Hausordnung",
+   "f": "die Hausordnungen",
+   "tr": "правила будинку",
+   "ex": "Die Hausordnung hängt im Flur.",
+   "ext": "Правила будинку висять у коридорі.",
+   "k": "c"
+  },
+  {
+   "w": "der Lärm (nur Singular)",
+   "tr": "шум",
+   "ex": "Der Lärm kommt von oben.",
+   "ext": "Шум іде згори.",
+   "k": "c"
+  },
+  {
+   "w": "sich halten an + Akk.",
+   "f": "hat sich gehalten",
+   "tr": "дотримуватися",
+   "ex": "Wir halten uns an die Regeln.",
+   "ext": "Ми дотримуємося правил.",
+   "k": "c"
+  },
+  {
+   "w": "Rücksicht nehmen auf + Akk.",
+   "f": "hat Rücksicht genommen",
+   "tr": "зважати на когось",
+   "ex": "Bitte nimm Rücksicht auf die Kinder.",
+   "ext": "Будь ласка, зважай на дітей.",
+   "k": "c"
+  },
+  {
+   "w": "klingeln",
+   "f": "hat geklingelt",
+   "tr": "дзвонити (у дзвінок)",
+   "ex": "Der Nachbar klingelt an der Tür.",
+   "ext": "Сусід дзвонить у двері.",
+   "k": "c"
+  },
+  {
+   "w": "der Flur",
+   "f": "die Flure",
+   "tr": "коридор, під'їзд",
+   "ex": "Im Flur ist es dunkel.",
+   "ext": "У коридорі темно.",
+   "k": "c"
+  },
+  {
+   "w": "der Fahrradkeller",
+   "f": "die Fahrradkeller",
+   "tr": "підвал для велосипедів",
+   "ex": "Mein Rad steht im Fahrradkeller.",
+   "ext": "Мій велосипед стоїть у підвалі для велосипедів.",
+   "k": "c"
+  },
+  {
+   "w": "der Kinderwagen",
+   "f": "die Kinderwagen",
+   "tr": "дитяча коляска",
+   "ex": "Der Kinderwagen ist neu.",
+   "ext": "Дитяча коляска нова.",
+   "k": "c"
+  },
+  {
+   "w": "der Mieter",
+   "f": "die Mieter",
+   "tr": "орендар, мешканець",
+   "ex": "Der neue Mieter ist sehr nett.",
+   "ext": "Новий орендар дуже приємний.",
+   "k": "c"
+  },
+  {
+   "w": "runterdrehen",
+   "f": "hat runtergedreht",
+   "tr": "зробити тихіше (гучність)",
+   "ex": "Dreh bitte die Musik runter!",
+   "ext": "Зроби, будь ласка, музику тихіше!",
+   "k": "c"
+  },
+  {
+   "w": "abstellen",
+   "f": "hat abgestellt",
+   "tr": "поставити, залишити (річ)",
+   "ex": "Wo kann ich mein Rad abstellen?",
+   "ext": "Де я можу поставити велосипед?",
+   "k": "c"
+  },
+  {
+   "w": "die Kehrwoche",
+   "f": "die Kehrwochen",
+   "tr": "тиждень чергування з прибирання",
+   "ex": "Diese Woche habe ich Kehrwoche.",
+   "ext": "Цього тижня я чергую з прибирання.",
+   "k": "c"
+  },
+  {
+   "w": "Schnee räumen",
+   "f": "hat Schnee geräumt",
+   "tr": "прибирати сніг",
+   "ex": "Wer räumt heute Schnee?",
+   "ext": "Хто сьогодні прибирає сніг?",
+   "k": "c"
+  },
+  {
+   "w": "die Zimmerlautstärke (nur Singular)",
+   "tr": "кімнатна гучність",
+   "ex": "Musik nur auf Zimmerlautstärke!",
+   "ext": "Музика лише на кімнатній гучності!",
+   "k": "c"
+  },
+  {
+   "w": "die Abmahnung",
+   "f": "die Abmahnungen",
+   "tr": "офіційне попередження",
+   "ex": "Er hat eine Abmahnung bekommen.",
+   "ext": "Він отримав офіційне попередження.",
+   "k": "c"
+  },
+  {
+   "w": "der Aushang",
+   "f": "die Aushänge",
+   "tr": "оголошення (на дошці)",
+   "ex": "Hast du den Aushang gelesen?",
+   "ext": "Ти читав оголошення?",
+   "k": "s"
+  },
+  {
+   "w": "die Hausverwaltung",
+   "f": "die Hausverwaltungen",
+   "tr": "керуюча компанія будинку",
+   "ex": "Ruf bitte die Hausverwaltung an.",
+   "ext": "Зателефонуй, будь ласка, в керуючу компанію.",
+   "k": "s"
+  },
+  {
+   "w": "die Bohrmaschine",
+   "f": "die Bohrmaschinen",
+   "tr": "дриль",
+   "ex": "Leihst du mir deine Bohrmaschine?",
+   "ext": "Позичиш мені свій дриль?",
+   "k": "s"
+  },
+  {
+   "w": "das Grillverbot",
+   "f": "die Grillverbote",
+   "tr": "заборона гриля",
+   "ex": "Im Hof gilt ein Grillverbot.",
+   "ext": "У дворі діє заборона на гриль.",
+   "k": "s"
+  },
+  {
+   "w": "die Ohrstöpsel (Plural; der Ohrstöpsel)",
+   "tr": "беруші",
+   "ex": "Ich schlafe mit Ohrstöpseln.",
+   "ext": "Я сплю з берушами.",
+   "k": "s"
+  },
+  {
+   "w": "der Gemeinschaftsraum",
+   "f": "die Gemeinschaftsräume",
+   "tr": "спільне приміщення",
+   "ex": "Wir feiern im Gemeinschaftsraum.",
+   "ext": "Ми святкуємо в спільному приміщенні.",
+   "k": "s"
+  },
+  {
+   "w": "die Ruhezeit",
+   "f": "die Ruhezeiten",
+   "tr": "години тиші",
+   "ex": "Die Ruhezeit beginnt um 22 Uhr.",
+   "ext": "Години тиші починаються о 22-й.",
+   "k": "s"
+  },
+  {
+   "w": "sich beschweren über + Akk.",
+   "f": "hat sich beschwert",
+   "tr": "скаржитися",
+   "ex": "Sie beschwert sich über den Lärm.",
+   "ext": "Вона скаржиться на шум.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "die Hausordnung",
+   "uk": "правила будинку",
+   "ru": "правила дома"
+  },
+  {
+   "w": "der Lärm",
+   "uk": "шум",
+   "ru": "шум"
+  },
+  {
+   "w": "sich halten an",
+   "uk": "дотримуватися",
+   "ru": "соблюдать, придерживаться"
+  },
+  {
+   "w": "Rücksicht nehmen auf",
+   "uk": "зважати на когось",
+   "ru": "считаться с кем-то"
+  },
+  {
+   "w": "klingeln",
+   "uk": "дзвонити (у дзвінок)",
+   "ru": "звонить (в звонок)"
+  },
+  {
+   "w": "der Flur",
+   "uk": "коридор, під'їзд",
+   "ru": "коридор, подъезд"
+  },
+  {
+   "w": "der Fahrradkeller",
+   "uk": "підвал для велосипедів",
+   "ru": "подвал для велосипедов"
+  },
+  {
+   "w": "der Kinderwagen",
+   "uk": "дитяча коляска",
+   "ru": "детская коляска"
+  },
+  {
+   "w": "der Mieter",
+   "uk": "орендар",
+   "ru": "арендатор, жилец"
+  },
+  {
+   "w": "runterdrehen",
+   "uk": "зробити тихіше",
+   "ru": "сделать тише (громкость)"
+  },
+  {
+   "w": "abstellen",
+   "uk": "поставити, залишити (річ)",
+   "ru": "поставить, оставить (вещь)"
+  },
+  {
+   "w": "die Kehrwoche",
+   "uk": "тиждень чергування з прибирання",
+   "ru": "неделя дежурства по уборке"
+  },
+  {
+   "w": "Schnee räumen",
+   "uk": "прибирати сніг",
+   "ru": "убирать снег"
+  },
+  {
+   "w": "die Zimmerlautstärke",
+   "uk": "кімнатна гучність",
+   "ru": "комнатная громкость"
+  },
+  {
+   "w": "die Abmahnung",
+   "uk": "офіційне попередження",
+   "ru": "официальное предупреждение"
+  },
+  {
+   "w": "der Aushang",
+   "uk": "оголошення (на дошці)",
+   "ru": "объявление (на доске)"
+  },
+  {
+   "w": "die Hausverwaltung",
+   "uk": "керуюча компанія будинку",
+   "ru": "управляющая компания дома"
+  },
+  {
+   "w": "die Bohrmaschine",
+   "uk": "дриль",
+   "ru": "дрель"
+  },
+  {
+   "w": "das Grillverbot",
+   "uk": "заборона гриля",
+   "ru": "запрет на гриль"
+  },
+  {
+   "w": "die Ohrstöpsel",
+   "uk": "беруші",
+   "ru": "беруши"
+  },
+  {
+   "w": "der Gemeinschaftsraum",
+   "uk": "спільне приміщення",
+   "ru": "общее помещение"
+  },
+  {
+   "w": "die Ruhezeit",
+   "uk": "години тиші",
+   "ru": "часы тишины"
+  },
+  {
+   "w": "sich beschweren über",
+   "uk": "скаржитися",
+   "ru": "жаловаться"
+  }
+ ]
+}
