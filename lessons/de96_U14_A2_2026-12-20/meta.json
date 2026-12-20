@@ -1,0 +1,312 @@
+{
+ "slug": "de96_U14_A2_2026-12-20",
+ "date": "2026-12-20",
+ "date_h": "20.12.2026",
+ "id": "de96_U14",
+ "level": "A2",
+ "title": "Schwimmbad & See · урок 14",
+ "stufe": "A2",
+ "lang": "uk",
+ "part1": true,
+ "words": [
+  {
+   "w": "das Freibad",
+   "f": "die Freibäder",
+   "tr": "відкритий басейн",
+   "ex": "Im Sommer gehen wir oft ins Freibad.",
+   "ext": "Улітку ми часто ходимо у відкритий басейн.",
+   "k": "c"
+  },
+  {
+   "w": "die Tageskarte",
+   "f": "die Tageskarten",
+   "tr": "квиток на весь день",
+   "ex": "Die Tageskarte kostet fünf Euro.",
+   "ext": "Квиток на день коштує п'ять євро.",
+   "k": "c"
+  },
+  {
+   "w": "der Spind",
+   "f": "die Spinde",
+   "tr": "шафка (у роздягальні)",
+   "ex": "Mein Spind hat die Nummer 12.",
+   "ext": "У моєї шафки номер 12.",
+   "k": "c"
+  },
+  {
+   "w": "die Umkleide",
+   "f": "die Umkleiden",
+   "tr": "роздягальня",
+   "ex": "Die Umkleide ist links.",
+   "ext": "Роздягальня ліворуч.",
+   "k": "c"
+  },
+  {
+   "w": "die Badehose",
+   "f": "die Badehosen",
+   "tr": "плавки",
+   "ex": "Meine Badehose ist blau.",
+   "ext": "Мої плавки сині.",
+   "k": "c"
+  },
+  {
+   "w": "das Handtuch",
+   "f": "die Handtücher",
+   "tr": "рушник",
+   "ex": "Ich habe zwei Handtücher dabei.",
+   "ext": "У мене з собою два рушники.",
+   "k": "c"
+  },
+  {
+   "w": "das Becken",
+   "f": "die Becken",
+   "tr": "басейн, ванна басейну",
+   "ex": "Das Becken ist sehr groß.",
+   "ext": "Басейн дуже великий.",
+   "k": "c"
+  },
+  {
+   "w": "das Kinderbecken",
+   "f": "die Kinderbecken",
+   "tr": "дитячий басейн",
+   "ex": "Im Kinderbecken ist das Wasser warm.",
+   "ext": "У дитячому басейні вода тепла.",
+   "k": "c"
+  },
+  {
+   "w": "tief",
+   "tr": "глибокий",
+   "ex": "Das Wasser ist hier sehr tief.",
+   "ext": "Тут вода дуже глибока.",
+   "k": "c"
+  },
+  {
+   "w": "aufpassen (auf + Akk)",
+   "f": "hat aufgepasst",
+   "tr": "стежити (за кимось), бути уважним",
+   "ex": "Ich passe auf meinen Bruder auf.",
+   "ext": "Я стежу за братом.",
+   "k": "c"
+  },
+  {
+   "w": "sich abkühlen",
+   "f": "hat sich abgekühlt",
+   "tr": "освіжитися, охолонути",
+   "ex": "Ich will mich im See abkühlen.",
+   "ext": "Я хочу освіжитися в озері.",
+   "k": "c"
+  },
+  {
+   "w": "die Sonnencreme",
+   "f": "die Sonnencremes",
+   "tr": "крем від сонця",
+   "ex": "Hast du Sonnencreme?",
+   "ext": "У тебе є крем від сонця?",
+   "k": "c"
+  },
+  {
+   "w": "sich eincremen",
+   "f": "hat sich eingecremt",
+   "tr": "намазатися кремом",
+   "ex": "Ich creme mich am Strand ein.",
+   "ext": "Я мажуся кремом на пляжі.",
+   "k": "c"
+  },
+  {
+   "w": "sich abtrocknen",
+   "f": "hat sich abgetrocknet",
+   "tr": "витертися",
+   "ex": "Er trocknet sich schnell ab.",
+   "ext": "Він швидко витирається.",
+   "k": "c"
+  },
+  {
+   "w": "nass",
+   "tr": "мокрий",
+   "ex": "Mein T-Shirt ist nass.",
+   "ext": "Моя футболка мокра.",
+   "k": "c"
+  },
+  {
+   "w": "der Bademeister",
+   "f": "die Bademeister",
+   "tr": "рятувальник у басейні",
+   "ex": "Der Bademeister sitzt am Becken.",
+   "ext": "Рятувальник сидить біля басейну.",
+   "k": "s"
+  },
+  {
+   "w": "der Schatten",
+   "tr": "тінь",
+   "ex": "Wir liegen im Schatten.",
+   "ext": "Ми лежимо в тіні.",
+   "k": "s"
+  },
+  {
+   "w": "springen",
+   "f": "ist gesprungen",
+   "tr": "стрибати",
+   "ex": "Er springt ins Wasser.",
+   "ext": "Він стрибає у воду.",
+   "k": "s"
+  },
+  {
+   "w": "rennen",
+   "f": "ist gerannt",
+   "tr": "бігати, мчати",
+   "ex": "Die Kinder rennen zum Wasser.",
+   "ext": "Діти біжать до води.",
+   "k": "s"
+  },
+  {
+   "w": "flach",
+   "tr": "мілкий",
+   "ex": "Hier ist das Wasser flach.",
+   "ext": "Тут вода мілка.",
+   "k": "s"
+  },
+  {
+   "w": "tauchen",
+   "f": "ist / hat getaucht",
+   "tr": "пірнати",
+   "ex": "Ich tauche gern.",
+   "ext": "Я люблю пірнати.",
+   "k": "s"
+  },
+  {
+   "w": "der See",
+   "f": "die Seen",
+   "tr": "озеро",
+   "ex": "Der See ist heute kalt.",
+   "ext": "Озеро сьогодні холодне.",
+   "k": "s"
+  },
+  {
+   "w": "duschen",
+   "f": "hat geduscht",
+   "tr": "приймати душ",
+   "ex": "Ich dusche vor dem Schwimmen.",
+   "ext": "Я приймаю душ перед плаванням.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "das Freibad",
+   "uk": "відкритий басейн",
+   "ru": "открытый бассейн"
+  },
+  {
+   "w": "die Tageskarte",
+   "uk": "квиток на весь день",
+   "ru": "билет на весь день"
+  },
+  {
+   "w": "der Spind",
+   "uk": "шафка (у роздягальні)",
+   "ru": "шкафчик (в раздевалке)"
+  },
+  {
+   "w": "die Umkleide",
+   "uk": "роздягальня",
+   "ru": "раздевалка"
+  },
+  {
+   "w": "die Badehose",
+   "uk": "плавки",
+   "ru": "плавки"
+  },
+  {
+   "w": "das Handtuch",
+   "uk": "рушник",
+   "ru": "полотенце"
+  },
+  {
+   "w": "das Becken",
+   "uk": "басейн, чаша басейну",
+   "ru": "бассейн, чаша бассейна"
+  },
+  {
+   "w": "das Kinderbecken",
+   "uk": "дитячий басейн",
+   "ru": "детский бассейн"
+  },
+  {
+   "w": "tief",
+   "uk": "глибокий",
+   "ru": "глубокий"
+  },
+  {
+   "w": "aufpassen",
+   "uk": "стежити, бути уважним",
+   "ru": "следить, быть внимательным"
+  },
+  {
+   "w": "sich abkühlen",
+   "uk": "освіжитися, охолонути",
+   "ru": "освежиться, остыть"
+  },
+  {
+   "w": "die Sonnencreme",
+   "uk": "крем від сонця",
+   "ru": "солнцезащитный крем"
+  },
+  {
+   "w": "sich eincremen",
+   "uk": "намазатися кремом",
+   "ru": "намазаться кремом"
+  },
+  {
+   "w": "sich abtrocknen",
+   "uk": "витертися",
+   "ru": "вытереться"
+  },
+  {
+   "w": "nass",
+   "uk": "мокрий",
+   "ru": "мокрый"
+  },
+  {
+   "w": "der Bademeister",
+   "uk": "рятувальник у басейні",
+   "ru": "спасатель в бассейне"
+  },
+  {
+   "w": "der Schatten",
+   "uk": "тінь",
+   "ru": "тень"
+  },
+  {
+   "w": "springen",
+   "uk": "стрибати",
+   "ru": "прыгать"
+  },
+  {
+   "w": "rennen",
+   "uk": "бігати, мчати",
+   "ru": "бегать, мчаться"
+  },
+  {
+   "w": "flach",
+   "uk": "мілкий",
+   "ru": "мелкий"
+  },
+  {
+   "w": "tauchen",
+   "uk": "пірнати",
+   "ru": "нырять"
+  },
+  {
+   "w": "der See",
+   "uk": "озеро",
+   "ru": "озеро"
+  },
+  {
+   "w": "duschen",
+   "uk": "приймати душ",
+   "ru": "принимать душ"
+  }
+ ]
+}
