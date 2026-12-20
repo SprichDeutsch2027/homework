@@ -1,5 +1,17 @@
 [
 {
+"slug": "de92_U14_B1_2026-12-20",
+"title": "Hausordnung & Ruhezeiten · урок 14",
+"stufe": "B1",
+"level": "B1",
+"date": "2026-12-20",
+"date_h": "20.12.2026",
+"lang": "uk",
+"part1": true,
+"part2": true,
+"part3": true
+},
+{
 "slug": "de11_U8_A1_2026-12-20",
 "title": "Meine Wohnung: Zimmer · урок 8",
 "stufe": "A1",
@@ -24,18 +36,6 @@
 "part2": true,
 "part3": true,
 "hw": "https://sprichdeutsch2027.github.io/homework/de96_U14_A2_2026-12-20.html"
-},
-{
-"slug": "de92_U14_B1_2026-12-20",
-"title": "Hausordnung & Ruhezeiten · урок 14",
-"stufe": "B1",
-"level": "B1",
-"date": "2026-12-20",
-"date_h": "20.12.2026",
-"lang": "uk",
-"part1": true,
-"part2": true,
-"part3": true
 },
 {
 "slug": "de81_U14_B1_2026-12-20",
