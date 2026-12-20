@@ -1,5 +1,16 @@
 [
 {
+"slug": "de92_U14_B1_2026-12-20",
+"title": "Hausordnung & Ruhezeiten · урок 14",
+"stufe": "B1",
+"level": "B1",
+"date": "2026-12-20",
+"date_h": "20.12.2026",
+"lang": "uk",
+"part1": true,
+"part2": true
+},
+{
 "slug": "de96_U14_A2_2026-12-20",
 "title": "Schwimmbad & See · урок 14",
 "stufe": "A2",
@@ -30,16 +41,6 @@
 "date": "2026-12-20",
 "date_h": "20.12.2026",
 "lang": "ru",
-"part1": true
-},
-{
-"slug": "de92_U14_B1_2026-12-20",
-"title": "Hausordnung & Ruhezeiten · урок 14",
-"stufe": "B1",
-"level": "B1",
-"date": "2026-12-20",
-"date_h": "20.12.2026",
-"lang": "uk",
 "part1": true
 },
 {
