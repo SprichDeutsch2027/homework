@@ -1,5 +1,16 @@
 [
 {
+"slug": "de14_U12_Starter_2026-12-20",
+"title": "Kasse, Pfand & Kassenbon · урок 12",
+"stufe": "Starter",
+"level": "Starter",
+"date": "2026-12-20",
+"date_h": "20.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true
+},
+{
 "slug": "msa6_MSA_2026-12-20",
 "title": "Ausbildung statt Abitur? · MSA Deutsch · урок 6",
 "stufe": "MSA Hamburg · Stufe 1",
@@ -10,16 +21,6 @@
 "part1": true,
 "part2": true,
 "hw": "https://sprichdeutsch2027.github.io/homework/msa_L6_MSA_2026-12-20.html"
-},
-{
-"slug": "de14_U12_Starter_2026-12-20",
-"title": "Kasse, Pfand & Kassenbon · урок 12",
-"stufe": "Starter",
-"level": "Starter",
-"date": "2026-12-20",
-"date_h": "20.12.2026",
-"lang": "ru",
-"part1": true
 },
 {
 "slug": "de81_U14_B1_2026-12-20",
