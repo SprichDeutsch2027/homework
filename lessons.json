@@ -1,5 +1,17 @@
 [
 {
+"slug": "de5_U1_Starter_2026-12-20",
+"title": "Wochentage & Uhrzeit · урок 1",
+"stufe": "Starter",
+"level": "Starter",
+"date": "2026-12-20",
+"date_h": "20.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true
+},
+{
 "slug": "en29_U14_A2_2026-12-20",
 "title": "Relatives & Family Gatherings · lesson 14",
 "stufe": "A2",
@@ -11,17 +23,6 @@
 "part2": true,
 "part3": true,
 "hw": "https://sprichdeutsch2027.github.io/homework/en29_U14_A2_2026-12-20.html"
-},
-{
-"slug": "de5_U1_Starter_2026-12-20",
-"title": "Wochentage & Uhrzeit · урок 1",
-"stufe": "Starter",
-"level": "Starter",
-"date": "2026-12-20",
-"date_h": "20.12.2026",
-"lang": "ru",
-"part1": true,
-"part2": true
 },
 {
 "slug": "de902_U2_B1_2026-12-20",
