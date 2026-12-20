@@ -188,7 +188,7 @@
   }
  ],
  "check": true,
- "nparts": 2,
+ "nparts": 3,
  "words2": [
   {
    "w": "der Empfang",
@@ -306,5 +306,6 @@
    "ru": "карта с предоплатой"
   }
  ],
- "part2": true
+ "part2": true,
+ "part3": true
 }
