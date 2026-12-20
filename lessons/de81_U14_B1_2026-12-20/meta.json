@@ -1,0 +1,309 @@
+{
+ "slug": "de81_U14_B1_2026-12-20",
+ "date": "2026-12-20",
+ "date_h": "20.12.2026",
+ "id": "de81_U14",
+ "level": "B1",
+ "title": "Handy: Tarif & Einstellungen · урок 14",
+ "stufe": "B1",
+ "lang": "ru",
+ "sex": "m",
+ "part1": true,
+ "words": [
+  {
+   "w": "der Empfang (nur Sg.)",
+   "tr": "приём (сигнала)",
+   "ex": "Hier ist der Empfang gut.",
+   "ext": "Здесь хороший приём.",
+   "k": "c"
+  },
+  {
+   "w": "die PIN",
+   "f": "die PINs",
+   "tr": "ПИН-код",
+   "ex": "Gib bitte die PIN ein.",
+   "ext": "Введи, пожалуйста, ПИН-код.",
+   "k": "c"
+  },
+  {
+   "w": "der Speicherplatz (nur Sg.)",
+   "tr": "место в памяти",
+   "ex": "Mein Handy hat wenig Speicherplatz.",
+   "ext": "У моего телефона мало памяти.",
+   "k": "c"
+  },
+  {
+   "w": "das Guthaben (nur Sg.)",
+   "tr": "баланс, деньги на счёте",
+   "ex": "Ich habe kein Guthaben mehr.",
+   "ext": "У меня больше нет денег на счёте.",
+   "k": "c"
+  },
+  {
+   "w": "die Helligkeit (nur Sg.)",
+   "tr": "яркость",
+   "ex": "Die Helligkeit ist zu hoch.",
+   "ext": "Яркость слишком высокая.",
+   "k": "c"
+  },
+  {
+   "w": "der Akku",
+   "f": "die Akkus",
+   "tr": "аккумулятор",
+   "ex": "Mein Akku ist fast leer.",
+   "ext": "Мой аккумулятор почти сел.",
+   "k": "c"
+  },
+  {
+   "w": "die Laufzeit",
+   "f": "die Laufzeiten",
+   "tr": "срок действия (договора)",
+   "ex": "Die Laufzeit ist zwei Jahre.",
+   "ext": "Срок договора — два года.",
+   "k": "c"
+  },
+  {
+   "w": "kein Netz (haben)",
+   "tr": "нет сети",
+   "ex": "Im Keller habe ich kein Netz.",
+   "ext": "В подвале у меня нет сети.",
+   "k": "c"
+  },
+  {
+   "w": "das Update",
+   "f": "die Updates",
+   "tr": "обновление",
+   "ex": "Das Update dauert nicht lange.",
+   "ext": "Обновление недолгое.",
+   "k": "c"
+  },
+  {
+   "w": "die Grundgebühr",
+   "f": "die Grundgebühren",
+   "tr": "абонентская плата",
+   "ex": "Die Grundgebühr ist niedrig.",
+   "ext": "Абонентская плата низкая.",
+   "k": "c"
+  },
+  {
+   "w": "aufladen",
+   "f": "hat aufgeladen",
+   "tr": "заряжать; пополнять (счёт)",
+   "ex": "Ich lade das Handy auf.",
+   "ext": "Я заряжаю телефон.",
+   "k": "c"
+  },
+  {
+   "w": "der Anbieter",
+   "f": "die Anbieter",
+   "tr": "оператор, провайдер",
+   "ex": "Welchen Anbieter hast du?",
+   "ext": "Какой у тебя оператор?",
+   "k": "c"
+  },
+  {
+   "w": "die Flatrate",
+   "f": "die Flatrates",
+   "tr": "безлимитный тариф",
+   "ex": "Ich habe eine Flatrate.",
+   "ext": "У меня безлимитный тариф.",
+   "k": "c"
+  },
+  {
+   "w": "verbraucht (verbrauchen",
+   "f": "hat verbraucht)",
+   "tr": "израсходованный",
+   "ex": "Mein Datenvolumen ist verbraucht.",
+   "ext": "Мой трафик израсходован.",
+   "k": "c"
+  },
+  {
+   "w": "das Ladekabel",
+   "f": "die Ladekabel",
+   "tr": "зарядный кабель",
+   "ex": "Hast du ein Ladekabel?",
+   "ext": "У тебя есть зарядный кабель?",
+   "k": "c"
+  },
+  {
+   "w": "der Flugmodus (nur Sg.)",
+   "tr": "режим полёта",
+   "ex": "Im Kino schalte ich den Flugmodus ein.",
+   "ext": "В кино я включаю режим полёта.",
+   "k": "s"
+  },
+  {
+   "w": "nachbuchen",
+   "f": "hat nachgebucht",
+   "tr": "докупить (пакет)",
+   "ex": "Ich buche ein Gigabyte nach.",
+   "ext": "Я докупаю гигабайт.",
+   "k": "s"
+  },
+  {
+   "w": "die Benachrichtigung",
+   "f": "die Benachrichtigungen",
+   "tr": "уведомление",
+   "ex": "Die Benachrichtigung ist laut.",
+   "ext": "Уведомление громкое.",
+   "k": "s"
+  },
+  {
+   "w": "entsperren",
+   "f": "hat entsperrt",
+   "tr": "разблокировать",
+   "ex": "Ich entsperre das Handy.",
+   "ext": "Я разблокирую телефон.",
+   "k": "s"
+  },
+  {
+   "w": "der Stromsparmodus (nur Sg.)",
+   "tr": "режим энергосбережения",
+   "ex": "Der Stromsparmodus ist an.",
+   "ext": "Режим энергосбережения включён.",
+   "k": "s"
+  },
+  {
+   "w": "drosseln",
+   "f": "hat gedrosselt",
+   "tr": "замедлять (скорость)",
+   "ex": "Der Anbieter drosselt das Internet.",
+   "ext": "Оператор замедляет интернет.",
+   "k": "s"
+  },
+  {
+   "w": "das Datenvolumen (nur Sg.)",
+   "tr": "объём трафика",
+   "ex": "Mein Datenvolumen ist klein.",
+   "ext": "У меня маленький объём трафика.",
+   "k": "s"
+  },
+  {
+   "w": "die Prepaid-Karte",
+   "f": "die Prepaid-Karten",
+   "tr": "карта с предоплатой",
+   "ex": "Ich habe eine Prepaid-Karte.",
+   "ext": "У меня карта с предоплатой.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "der Empfang",
+   "uk": "прийом (сигналу)",
+   "ru": "приём (сигнала)"
+  },
+  {
+   "w": "die PIN",
+   "uk": "PIN-код",
+   "ru": "ПИН-код"
+  },
+  {
+   "w": "der Speicherplatz",
+   "uk": "місце в пам'яті",
+   "ru": "место в памяти"
+  },
+  {
+   "w": "das Guthaben",
+   "uk": "баланс, гроші на рахунку",
+   "ru": "баланс, деньги на счёте"
+  },
+  {
+   "w": "die Helligkeit",
+   "uk": "яскравість",
+   "ru": "яркость"
+  },
+  {
+   "w": "der Akku",
+   "uk": "акумулятор",
+   "ru": "аккумулятор"
+  },
+  {
+   "w": "die Laufzeit",
+   "uk": "термін дії (договору)",
+   "ru": "срок действия (договора)"
+  },
+  {
+   "w": "kein Netz",
+   "uk": "немає мережі",
+   "ru": "нет сети"
+  },
+  {
+   "w": "das Update",
+   "uk": "оновлення",
+   "ru": "обновление"
+  },
+  {
+   "w": "die Grundgebühr",
+   "uk": "абонентська плата",
+   "ru": "абонентская плата"
+  },
+  {
+   "w": "aufladen",
+   "uk": "заряджати; поповнювати (рахунок)",
+   "ru": "заряжать; пополнять (счёт)"
+  },
+  {
+   "w": "der Anbieter",
+   "uk": "оператор, провайдер",
+   "ru": "оператор, провайдер"
+  },
+  {
+   "w": "die Flatrate",
+   "uk": "безлімітний тариф",
+   "ru": "безлимитный тариф"
+  },
+  {
+   "w": "verbraucht",
+   "uk": "витрачений",
+   "ru": "израсходованный"
+  },
+  {
+   "w": "das Ladekabel",
+   "uk": "зарядний кабель",
+   "ru": "зарядный кабель"
+  },
+  {
+   "w": "der Flugmodus",
+   "uk": "режим польоту",
+   "ru": "режим полёта"
+  },
+  {
+   "w": "nachbuchen",
+   "uk": "докупити (пакет)",
+   "ru": "докупить (пакет)"
+  },
+  {
+   "w": "die Benachrichtigung",
+   "uk": "сповіщення",
+   "ru": "уведомление"
+  },
+  {
+   "w": "entsperren",
+   "uk": "розблокувати",
+   "ru": "разблокировать"
+  },
+  {
+   "w": "der Stromsparmodus",
+   "uk": "режим енергозбереження",
+   "ru": "режим энергосбережения"
+  },
+  {
+   "w": "drosseln",
+   "uk": "сповільнювати (швидкість)",
+   "ru": "замедлять (скорость)"
+  },
+  {
+   "w": "das Datenvolumen",
+   "uk": "обсяг трафіку",
+   "ru": "объём трафика"
+  },
+  {
+   "w": "die Prepaid-Karte",
+   "uk": "картка з передоплатою",
+   "ru": "карта с предоплатой"
+  }
+ ]
+}
