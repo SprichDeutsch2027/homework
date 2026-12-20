@@ -1,0 +1,197 @@
+{
+ "slug": "de14_U12_Starter_2026-12-20",
+ "date": "2026-12-20",
+ "date_h": "20.12.2026",
+ "id": "de14_U12",
+ "level": "Starter",
+ "title": "Kasse, Pfand & Kassenbon · урок 12",
+ "stufe": "Starter",
+ "lang": "ru",
+ "sex": "m",
+ "part1": true,
+ "words": [
+  {
+   "w": "die Kasse",
+   "f": "die Kassen",
+   "tr": "касса",
+   "ex": "Wo ist die Kasse?",
+   "ext": "Где касса?",
+   "k": "c"
+  },
+  {
+   "w": "die Karte",
+   "f": "die Karten",
+   "tr": "карта (банковская)",
+   "ex": "Hast du eine Karte?",
+   "ext": "У тебя есть карта?",
+   "k": "c"
+  },
+  {
+   "w": "die Tüte",
+   "f": "die Tüten",
+   "tr": "пакет",
+   "ex": "Die Tüte ist klein.",
+   "ext": "Пакет маленький.",
+   "k": "c"
+  },
+  {
+   "w": "die Flasche",
+   "f": "die Flaschen",
+   "tr": "бутылка",
+   "ex": "Ich kaufe eine Flasche Wasser.",
+   "ext": "Я покупаю бутылку воды.",
+   "k": "c"
+  },
+  {
+   "w": "das Pfand",
+   "tr": "залог (за бутылку)",
+   "ex": "Die Flasche hat Pfand.",
+   "ext": "За бутылку есть залог.",
+   "k": "c"
+  },
+  {
+   "w": "der Kassenbon",
+   "f": "die Kassenbons",
+   "tr": "чек (кассовый)",
+   "ex": "Hier ist der Kassenbon.",
+   "ext": "Вот чек.",
+   "k": "c"
+  },
+  {
+   "w": "zahlen",
+   "f": "er zahlt",
+   "tr": "платить",
+   "ex": "Ich zahle mit Karte.",
+   "ext": "Я плачу картой.",
+   "k": "c"
+  },
+  {
+   "w": "bar",
+   "tr": "наличными",
+   "ex": "Zahlen Sie bar?",
+   "ext": "Вы платите наличными?",
+   "k": "c"
+  },
+  {
+   "w": "warten",
+   "f": "er wartet",
+   "tr": "ждать",
+   "ex": "Wir warten hier.",
+   "ext": "Мы ждём здесь.",
+   "k": "c"
+  },
+  {
+   "w": "der Warentrenner",
+   "f": "die Warentrenner",
+   "tr": "разделитель товаров на ленте",
+   "ex": "Der Warentrenner ist da.",
+   "ext": "Разделитель здесь.",
+   "k": "c"
+  },
+  {
+   "w": "die Schlange",
+   "f": "die Schlangen",
+   "tr": "очередь",
+   "ex": "Die Schlange ist lang.",
+   "ext": "Очередь длинная.",
+   "k": "s"
+  },
+  {
+   "w": "die Kundenkarte",
+   "f": "die Kundenkarten",
+   "tr": "карта покупателя (скидочная)",
+   "ex": "Haben Sie eine Kundenkarte?",
+   "ext": "У вас есть карта покупателя?",
+   "k": "s"
+  },
+  {
+   "w": "kontaktlos",
+   "tr": "бесконтактно",
+   "ex": "Ich zahle kontaktlos.",
+   "ext": "Я плачу бесконтактно.",
+   "k": "s"
+  },
+  {
+   "w": "abgeben",
+   "f": "er gibt … ab",
+   "tr": "сдавать (бутылки), отдавать",
+   "ex": "Ich möchte Flaschen abgeben.",
+   "ext": "Я хочу сдать бутылки.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "die Kasse",
+   "uk": "каса",
+   "ru": "касса"
+  },
+  {
+   "w": "die Karte",
+   "uk": "картка",
+   "ru": "карта"
+  },
+  {
+   "w": "die Tüte",
+   "uk": "пакет",
+   "ru": "пакет"
+  },
+  {
+   "w": "die Flasche",
+   "uk": "пляшка",
+   "ru": "бутылка"
+  },
+  {
+   "w": "das Pfand",
+   "uk": "застава (за пляшку)",
+   "ru": "залог (за бутылку)"
+  },
+  {
+   "w": "der Kassenbon",
+   "uk": "чек",
+   "ru": "чек"
+  },
+  {
+   "w": "zahlen",
+   "uk": "платити",
+   "ru": "платить"
+  },
+  {
+   "w": "bar",
+   "uk": "готівкою",
+   "ru": "наличными"
+  },
+  {
+   "w": "warten",
+   "uk": "чекати",
+   "ru": "ждать"
+  },
+  {
+   "w": "der Warentrenner",
+   "uk": "розділювач товарів",
+   "ru": "разделитель товаров"
+  },
+  {
+   "w": "die Schlange",
+   "uk": "черга",
+   "ru": "очередь"
+  },
+  {
+   "w": "die Kundenkarte",
+   "uk": "картка покупця",
+   "ru": "карта покупателя"
+  },
+  {
+   "w": "kontaktlos",
+   "uk": "безконтактно",
+   "ru": "бесконтактно"
+  },
+  {
+   "w": "abgeben",
+   "uk": "здавати",
+   "ru": "сдавать"
+  }
+ ]
+}
