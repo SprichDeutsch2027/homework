@@ -1,0 +1,75 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de92_U14_part3_0",
+   "s": "Sie planen einen Grillabend im Hof?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de92_U14_part3_1",
+   "s": "Leider gilt hier ein Grillverbot.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de92_U14_part3_2",
+   "s": "So steht es in der Hausordnung.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de92_U14_part3_3",
+   "s": "Aber ab 22 Uhr ist Nachtruhe.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de92_U14_part3_4",
+   "s": "Wie lange bleiben Ihre Gäste?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de92_U14_part3_5",
+   "s": "Prima, Sie nehmen Rücksicht!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de92_U14_part3_6",
+   "s": "Sagen Sie aber Frau Novak unten Bescheid.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de92_U14_part3_7",
+   "s": "Sie hat ein Baby.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de92_U14_part3_8",
+   "s": "Dein Freund hat morgen eine Prüfung.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de92_U14_part3_9",
+   "s": "Nebenan ist eine Baustelle, und Ohrstöpsel helfen kaum.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de92_U14_part3_10",
+   "s": "Deine Nachbarin fliegt am Freitag in den Urlaub.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de92_U14_part3_11",
+   "s": "Aber nächste Woche hat sie Kehrwoche.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de92_U14_part3_12",
+   "s": "Der neue Nachbar stellt sein Rad immer im Flur ab.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de92_U14_part3_13",
+   "s": "Er kennt den Fahrradkeller nicht.",
+   "src": "part3.html"
+  }
+ ]
+}
