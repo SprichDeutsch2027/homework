@@ -75,12 +75,16 @@ DE_ADD = {"perfekt": [["trennbar", "eingeschaltet, zugenommen, ausgeliehen"], ["
           # 18.12 (вечер): порядок Dat/Akk ×7 (de91) + Dativ Pl. -n ×3 (de90, de91) — по объяснению преподавателя
           "dativ": [["Pl. + -n", "mit den Zuschauern, den Freunden"],
                     ["{сначала Dat., потом Akk.||спочатку Dat., потім Akk.}", "Can erklärt ihr die Spülmaschine."],
-                    ["{Akk. — местоимение → он раньше||Akk. — займенник → він раніше}", "Can erklärt sie ihr. · Ich gebe es dir."]],
+                    ["{Akk. — местоимение → он раньше||Akk. — займенник → він раніше}", "Can erklärt sie ihr. · Sie hat es mir erzählt."]],
           # 18.12 (вечер): отделяемая приставка в длинном предложении ×7 (de90, de91, de54)
           "trennbar": [["rausbringen", "Bei uns bringt ihn jeder einmal pro Woche raus."], ["aussehen", "Er sieht fast wie ein Student aus."],
                        ["{приставка — в самый конец||префікс — у самий кінець}", "Ich schaue die Serie weiter."]],
           # 18.12 (вечер): wenig/weniger ×10 (a2_4) + so … wie / als ×3 (de54)
           "komparativ": [["wenig", "weniger", "am wenigsten"], ["{так же, как / чем||так само, як / ніж}", "so groß wie ihre Mutter", "größer als ihre Mutter"]],
+          # 20.12: V2 после обстоятельства ×47 в 9 уроках (Starter–B1, сам исправил 2) — по объяснениям преподавателя «начинаем с Am Montag — сразу ist, потом das Wetter»
+          # и «если начинаем с es — es gibt; если с другого слова — наоборот, gibt es» (de10_U4, de11_U5 «Links gibt es einen Aufzug»; es regnet ×3 — de10_U4, de10_U7)
+          "wortstellung": [["{не с подлежащего||не з підмета}", "Am Montag ist das Wetter schön. ({глагол, сразу за ним подлежащее||дієслово, одразу за ним підмет})"],
+                           ["es gibt → gibt es", "Es gibt links einen Aufzug. → Links gibt es einen Aufzug. · Heute regnet es."]],
           # 19.12: оставляют единственное число, где нужно множественное, ×4 в 4 уроках (de10, de87, de28, Gänge — 16.12) + объяснение «их много — без eine: Jacken»
           "plural": [["{много → без ein||багато → без ein}", "eine Jacke → Jacken · ein Gang → Gänge"],
                      ["Pl. → die", "das Passwort → die Passwörter · das Leckerli → die Leckerlis"]]}
