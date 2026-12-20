@@ -9,7 +9,7 @@
  "lang": "ru",
  "sex": "f",
  "part1": true,
- "nparts": 2,
+ "nparts": 3,
  "sec": "goethe",
  "words2": [
   {
@@ -118,5 +118,6 @@
    "ru": "переходить на"
   }
  ],
- "part2": true
+ "part2": true,
+ "part3": true
 }
