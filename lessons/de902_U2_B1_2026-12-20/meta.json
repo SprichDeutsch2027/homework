@@ -1,0 +1,307 @@
+{
+ "slug": "de902_U2_B1_2026-12-20",
+ "date": "2026-12-20",
+ "date_h": "20.12.2026",
+ "id": "de902_U2",
+ "level": "B1",
+ "title": "Interview 2 · Lebenslauf: berufliche Stationen erzählen",
+ "stufe": "Interview 2/8 · B1→B2",
+ "lang": "uk",
+ "part1": true,
+ "words": [
+  {
+   "w": "die Beratung",
+   "f": "die Beratungen",
+   "tr": "консультування, консультація",
+   "ex": "Die Beratung von Kunden war meine erste Aufgabe.",
+   "ext": "Консультування клієнтів було моїм першим завданням.",
+   "k": "c"
+  },
+  {
+   "w": "die Prüfung",
+   "f": "die Prüfungen",
+   "tr": "перевірка (також: іспит)",
+   "ex": "Die Prüfung der Unterlagen dauert zwei Tage.",
+   "ext": "Перевірка документів триває два дні.",
+   "k": "c"
+  },
+  {
+   "w": "die Bearbeitung (nur Singular)",
+   "tr": "опрацювання, обробка",
+   "ex": "Ihr Antrag ist noch in Bearbeitung.",
+   "ext": "Ваша заява ще в опрацюванні.",
+   "k": "c"
+  },
+  {
+   "w": "der Antrag",
+   "f": "die Anträge",
+   "tr": "заява, запит",
+   "ex": "Ich habe einen Antrag gestellt.",
+   "ext": "Я подала заяву.",
+   "k": "c"
+  },
+  {
+   "w": "die Unterlagen (Pl.)",
+   "tr": "документи",
+   "ex": "Bitte bringen Sie alle Unterlagen mit.",
+   "ext": "Будь ласка, принесіть усі документи.",
+   "k": "c"
+  },
+  {
+   "w": "die Unterstützung (nur Singular)",
+   "tr": "підтримка, допомога",
+   "ex": "Danke für Ihre Unterstützung!",
+   "ext": "Дякую за вашу підтримку!",
+   "k": "c"
+  },
+  {
+   "w": "die Vorbereitung",
+   "f": "die Vorbereitungen",
+   "tr": "підготовка",
+   "ex": "Die Vorbereitung hat eine Stunde gedauert.",
+   "ext": "Підготовка тривала годину.",
+   "k": "c"
+  },
+  {
+   "w": "die Sitzung",
+   "f": "die Sitzungen",
+   "tr": "засідання, нарада",
+   "ex": "Die Sitzung beginnt gleich.",
+   "ext": "Нарада зараз почнеться.",
+   "k": "c"
+  },
+  {
+   "w": "die Organisation",
+   "f": "die Organisationen",
+   "tr": "організація (процес; також: установа)",
+   "ex": "Die Organisation hat gut geklappt.",
+   "ext": "Організація вдалася.",
+   "k": "c"
+  },
+  {
+   "w": "die Führungskraft",
+   "f": "die Führungskräfte",
+   "tr": "керівник, керівниця",
+   "ex": "Ich habe Führungskräfte beraten.",
+   "ext": "Я консультувала керівників.",
+   "k": "c"
+  },
+  {
+   "w": "die Richtlinie",
+   "f": "die Richtlinien",
+   "tr": "настанова, внутрішнє правило",
+   "ex": "Wir arbeiten nach internen Richtlinien.",
+   "ext": "Ми працюємо за внутрішніми правилами.",
+   "k": "c"
+  },
+  {
+   "w": "das Kriterium",
+   "f": "die Kriterien",
+   "tr": "критерій",
+   "ex": "Nach welchen Kriterien wählen Sie aus?",
+   "ext": "За якими критеріями ви обираєте?",
+   "k": "c"
+  },
+  {
+   "w": "eigenständig",
+   "tr": "самостійно, самостійний",
+   "ex": "Ich habe die Veranstaltungen eigenständig organisiert.",
+   "ext": "Я самостійно організовувала заходи.",
+   "k": "c"
+  },
+  {
+   "w": "die Vergütung",
+   "f": "die Vergütungen",
+   "tr": "оплата праці, винагорода",
+   "ex": "Die Vergütung besteht aus Gehalt und Bonus.",
+   "ext": "Оплата складається з окладу й бонусу.",
+   "k": "c"
+  },
+  {
+   "w": "die Terminplanung (nur Singular)",
+   "tr": "планування зустрічей",
+   "ex": "Ich war für die Terminplanung zuständig.",
+   "ext": "Я відповідала за планування зустрічей.",
+   "k": "c"
+  },
+  {
+   "w": "der Personalleiter",
+   "f": "die Personalleiter",
+   "tr": "керівник відділу персоналу",
+   "ex": "Ich war Assistentin des Personalleiters.",
+   "ext": "Я була асистенткою керівника відділу персоналу.",
+   "k": "s"
+  },
+  {
+   "w": "die Fachberaterin",
+   "f": "die Fachberaterinnen",
+   "tr": "консультантка-фахівчиня",
+   "ex": "Ich habe als Fachberaterin angefangen.",
+   "ext": "Я почала як консультантка.",
+   "k": "s"
+  },
+  {
+   "w": "die Privatkunden (Pl.)",
+   "tr": "приватні клієнти",
+   "ex": "Ich habe Privatkunden beraten.",
+   "ext": "Я консультувала приватних клієнтів.",
+   "k": "s"
+  },
+  {
+   "w": "die Sozialleistungen (Pl.)",
+   "tr": "соціальні виплати й пільги",
+   "ex": "Ich habe Unterlagen zu Sozialleistungen geprüft.",
+   "ext": "Я перевіряла документи щодо соціальних пільг.",
+   "k": "s"
+  },
+  {
+   "w": "das Controlling (nur Singular)",
+   "tr": "контролінг",
+   "ex": "Im HR-Controlling habe ich Daten analysiert.",
+   "ext": "У HR-контролінгу я аналізувала дані.",
+   "k": "s"
+  },
+  {
+   "w": "die Entscheidungsgrundlage",
+   "f": "die Entscheidungsgrundlagen",
+   "tr": "основа для рішення",
+   "ex": "Die Zahlen waren eine Entscheidungsgrundlage für die HR-Leitung.",
+   "ext": "Цифри були основою для рішень керівництва HR.",
+   "k": "s"
+  },
+  {
+   "w": "die Reise",
+   "f": "die Reisen",
+   "tr": "поїздка, подорож",
+   "ex": "Ich habe auch Reisen organisiert.",
+   "ext": "Я також організовувала поїздки.",
+   "k": "s"
+  },
+  {
+   "w": "allgemein",
+   "tr": "загальний, загалом",
+   "ex": "Ich habe Kunden zu allgemeinen Bankdienstleistungen beraten.",
+   "ext": "Я консультувала клієнтів щодо загальних банківських послуг.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "die Beratung",
+   "uk": "консультування, консультація",
+   "ru": "консультирование, консультация"
+  },
+  {
+   "w": "die Prüfung",
+   "uk": "перевірка",
+   "ru": "проверка"
+  },
+  {
+   "w": "die Bearbeitung",
+   "uk": "опрацювання, обробка",
+   "ru": "обработка, рассмотрение"
+  },
+  {
+   "w": "der Antrag",
+   "uk": "заява, запит",
+   "ru": "заявление, запрос"
+  },
+  {
+   "w": "die Unterlagen",
+   "uk": "документи",
+   "ru": "документы"
+  },
+  {
+   "w": "die Unterstützung",
+   "uk": "підтримка, допомога",
+   "ru": "поддержка, помощь"
+  },
+  {
+   "w": "die Vorbereitung",
+   "uk": "підготовка",
+   "ru": "подготовка"
+  },
+  {
+   "w": "die Sitzung",
+   "uk": "засідання, нарада",
+   "ru": "заседание, совещание"
+  },
+  {
+   "w": "die Organisation",
+   "uk": "організація",
+   "ru": "организация"
+  },
+  {
+   "w": "die Führungskraft",
+   "uk": "керівник, керівниця",
+   "ru": "руководитель"
+  },
+  {
+   "w": "die Richtlinie",
+   "uk": "настанова, внутрішнє правило",
+   "ru": "директива, внутреннее правило"
+  },
+  {
+   "w": "das Kriterium",
+   "uk": "критерій",
+   "ru": "критерий"
+  },
+  {
+   "w": "eigenständig",
+   "uk": "самостійно, самостійний",
+   "ru": "самостоятельно, самостоятельный"
+  },
+  {
+   "w": "die Vergütung",
+   "uk": "оплата праці, винагорода",
+   "ru": "оплата труда, вознаграждение"
+  },
+  {
+   "w": "die Terminplanung",
+   "uk": "планування зустрічей",
+   "ru": "планирование встреч"
+  },
+  {
+   "w": "der Personalleiter",
+   "uk": "керівник відділу персоналу",
+   "ru": "руководитель отдела персонала"
+  },
+  {
+   "w": "die Fachberaterin",
+   "uk": "консультантка-фахівчиня",
+   "ru": "консультант-специалист (о женщине)"
+  },
+  {
+   "w": "die Privatkunden",
+   "uk": "приватні клієнти",
+   "ru": "частные клиенты"
+  },
+  {
+   "w": "die Sozialleistungen",
+   "uk": "соціальні виплати й пільги",
+   "ru": "социальные выплаты и льготы"
+  },
+  {
+   "w": "das Controlling",
+   "uk": "контролінг",
+   "ru": "контроллинг"
+  },
+  {
+   "w": "die Entscheidungsgrundlage",
+   "uk": "основа для рішення",
+   "ru": "основа для решения"
+  },
+  {
+   "w": "die Reise",
+   "uk": "поїздка, подорож",
+   "ru": "поездка, путешествие"
+  },
+  {
+   "w": "allgemein",
+   "uk": "загальний, загалом",
+   "ru": "общий, в целом"
+  }
+ ]
+}
