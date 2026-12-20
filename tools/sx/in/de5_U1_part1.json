@@ -1,0 +1,25 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de5_U1_part1_0",
+   "s": "Eine Stunde hat sechzig .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de5_U1_part1_1",
+   "s": "Er ist eine in Rom.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de5_U1_part1_2",
+   "s": "Der beim Arzt ist morgen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de5_U1_part1_3",
+   "s": "Sie ist am zu Hause.",
+   "src": "part1.html"
+  }
+ ]
+}

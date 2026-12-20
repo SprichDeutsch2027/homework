@@ -1,0 +1,40 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de5_U1_part3_0",
+   "s": "Eine Sekunde, bitte.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de5_U1_part3_1",
+   "s": "Der Bus ist nicht da.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de5_U1_part3_2",
+   "s": "Es ist acht Uhr.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de5_U1_part3_3",
+   "s": "Das Training ist am Vormittag.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de5_U1_part3_4",
+   "s": "Er ist immer müde.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de5_U1_part3_5",
+   "s": "Es ist Sonntag.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de5_U1_part3_6",
+   "s": "Der Supermarkt ist zu.",
+   "src": "part3.html"
+  }
+ ]
+}
