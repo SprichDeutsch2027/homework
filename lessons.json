@@ -1,5 +1,17 @@
 [
 {
+"slug": "de11_U8_A1_2026-12-20",
+"title": "Meine Wohnung: Zimmer · урок 8",
+"stufe": "A1",
+"level": "A1",
+"date": "2026-12-20",
+"date_h": "20.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true
+},
+{
 "slug": "de92_U14_B1_2026-12-20",
 "title": "Hausordnung & Ruhezeiten · урок 14",
 "stufe": "B1",
@@ -21,17 +33,6 @@
 "part1": true,
 "part2": true,
 "part3": true
-},
-{
-"slug": "de11_U8_A1_2026-12-20",
-"title": "Meine Wohnung: Zimmer · урок 8",
-"stufe": "A1",
-"level": "A1",
-"date": "2026-12-20",
-"date_h": "20.12.2026",
-"lang": "ru",
-"part1": true,
-"part2": true
 },
 {
 "slug": "de81_U14_B1_2026-12-20",
