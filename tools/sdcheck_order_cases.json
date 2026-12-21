@@ -367,5 +367,68 @@
 [
 "Die Party fängt am Freitag um acht an."
 ]
+],
+[
+"ok",
+"bitte legt eure nassen Handtücher nicht auf meine Liege",
+[
+"Legt eure nassen Handtücher bitte nicht auf meine Liege!"
+]
+],
+[
+"bad",
+"bitte legt eure nassen Handtücher auf meine Liege nicht",
+[
+"Legt eure nassen Handtücher bitte nicht auf meine Liege!"
+]
+],
+[
+"bad",
+"bitte eure nassen Handtücher legt nicht auf meine Liege",
+[
+"Legt eure nassen Handtücher bitte nicht auf meine Liege!"
+]
+],
+[
+"ok",
+"bitte springt nur im tiefen Becken ins Wasser",
+[
+"Springt bitte nur im tiefen Becken ins Wasser!"
+]
+],
+[
+"bad",
+"bitte ins Wasser springt nur im tiefen Becken",
+[
+"Springt bitte nur im tiefen Becken ins Wasser!"
+]
+],
+[
+"ok",
+"bitte laden Sie zuerst den Akku",
+[
+"Laden Sie bitte zuerst den Akku!"
+]
+],
+[
+"bad",
+"bitte Sie laden zuerst den Akku",
+[
+"Laden Sie bitte zuerst den Akku!"
+]
+],
+[
+"bad",
+"bitte kannst du mir helfen",
+[
+"Kannst du mir bitte helfen?"
+]
+],
+[
+"bad",
+"bitte ich möchte einen Kaffee",
+[
+"Ich möchte bitte einen Kaffee."
+]
 ]
 ]

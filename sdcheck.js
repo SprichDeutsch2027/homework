@@ -377,6 +377,11 @@
         const shaky = an => an.p && an.p.w.some((x, k) => k > 0 && x.xp === "ADJA" && /^\p{Lu}/u.test(x.f));
         if (!good && !ques && !shaky(a) && !shaky(b)) { tp = topo(X, Y, o.tl, end); good = !!tp }
         if (!good && tp === null) good = o.tl !== "en" && advOnly(r) && advSafe(r, Y);
+        // 21.12 (de96_U14 2.5: «Bitte legt eure nassen Handtücher nicht auf meine Liege» — «неверно»): bitte перед немецким наказом — тоже верно.
+        // Сравниваем обе фразы без bitte: остальные части — по тем же правилам
+        const bt = L => L.filter(t => t.w === "bitte").length, noB = L => L.filter(t => t.w !== "bitte").map(t => t.o).join(" ");
+        if (!good && o.tl !== "en" && end !== "?" && S[0].w === "bitte" && bt(S) === 1 && bt(T) === 1 && T[0].w !== "bitte" && Y[0] && Y[0].r === "V") {
+          const r1 = K.cmp(noB(S), [noB(T) + end], o), r2 = r1 && r1.pend ? await K.order(r1, P) : r1; good = !!(r2 && r2.res === "ok") }
         if (K.dbg) K.dbg({ sS, sT, X, Y, good, tp });
         kern = "topo";                                                     // при разборщике решают правила порядка; «наречие куда угодно» (advOnly) — только без него
       }

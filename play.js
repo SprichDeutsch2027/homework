@@ -644,7 +644,7 @@
      Цвет строки (fx-ok / fx-wr) считается из самих кирпичиков — одинаков у преподавателя и ученика в видеоуроке и после перезагрузки. */
   const bkText = b => [...b.querySelectorAll(".ia-chip")].map(c => txt(c)).filter(Boolean).join(" ").replace(/\s+([,.!?;:…])/g, "$1").replace(/([¿¡„«])\s+/g, "$1");
   var BKP = null;
-  function bkLoad() { return BKP || (BKP = Promise.all([["sdcheck.js?v=2", "sdCheck"], ["parse.js?v=2", "sdParse"]].map(([src, nm]) => new Promise(res => { if (window[nm]) return res(window[nm]);
+  function bkLoad() { return BKP || (BKP = Promise.all([["sdcheck.js?v=3", "sdCheck"], ["parse.js?v=2", "sdParse"]].map(([src, nm]) => new Promise(res => { if (window[nm]) return res(window[nm]);
     const sc = document.createElement("script"); sc.src = PBASE + src; sc.onload = () => res(window[nm] || null); sc.onerror = () => res(null); document.head.appendChild(sc) })))) }
   /* 18.12 (прогон be22 2.5): английские кирпичики «do | not», «they | are» и ключ «Don't …, They're …» — одно и то же; раньше верная сборка была «неверно» */
   const EN_C = [[/\bwon[’']t\b/gi, "will not"], [/\bcan[’']t\b/gi, "can not"], [/\bcannot\b/gi, "can not"], [/\bshan[’']t\b/gi, "shall not"], [/\b(\w+)n[’']t\b/gi, "$1 not"],
@@ -2222,7 +2222,7 @@
   const vScript = (src, name) => new Promise(res => { if (window[name]) return res(window[name]);
     const sc = document.createElement("script"); sc.src = PBASE + src; sc.onload = () => res(window[name] || null); sc.onerror = () => res(null); document.head.appendChild(sc) });
   let CKp = null, PRp = null;
-  const ckGet = () => CKp || (CKp = vScript("sdcheck.js?v=2", "sdCheck"));
+  const ckGet = () => CKp || (CKp = vScript("sdcheck.js?v=3", "sdCheck"));
   const prGet = () => PRp || (PRp = vScript("parse.js?v=2", "sdParse"));
   const srcOf = d => { const p = d.host.closest ? (d.host.matches && d.host.matches("p") ? d.host : d.host.closest("p")) : null; if (!p) return "";
     let s = ""; for (const nd of p.childNodes) { if (nd.nodeType === 1 && nd.tagName === "BR") break; if (nd.nodeType === 3 || (nd.nodeType === 1 && !nd.classList.contains("n"))) s += nd.textContent } return s };

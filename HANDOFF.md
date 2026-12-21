@@ -2989,3 +2989,12 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
 - ✎ **g-weil** (DE_ADD "weil", A2, 5 → 8 строк): примеры «dass … V», «weil … V», «welche, wo, wann … V» (были только переводы союзов). Доказательства: «глагол в конце (dass/weil)» ×21 в 5 уроках, сам исправил 0; de81_U14 2.5 — косвенный вопрос ×5; объяснение «в придаточном с dass hat уходит в самый конец» (de28); tiplit g-weil ×16.
 - Проверено Playwright: de96_U14_A2 (uk), de81_U14_B1 и de14_U12_Starter (ru), 1440x900 и 1366x768 — целиком без прокрутки, язык один, значки не налезают.
 - Откатить: убрать строку «+ Gen.» в T("prep"), ключи "fragen" / "weil" в DE_ADD → `python3 tools/tips_build.py`.
+
+## 🐞 21.12.2026 — исправлено автоматически: 🧩 «Собери предложение» — верный порядок слов был «неверно»
+- **Что:** на уроках 21.12 ученики собирали верные предложения, а строка краснела: «Bitte legt eure nassen Handtücher nicht auf meine Liege», «Bitte springt nur …» (de96_U14 2.5);
+  «Sie laden Ihr Guthaben … auf», «Jeden Monat laden Sie …» (de81_U14 2.5 п.6 — из частей без «!» выходит и повествовательное); «bearbeitet und geprüft», «für die HR-Leitung Daten gesammelt, um …» (de902_U2 2.5 п.1, 5).
+- **Почему:** topo (sdcheck.js) для наказа ждёт глагол первым — «Bitte» перед ним считалось ошибкой порядка; остальных порядков не было в ключе.
+- **Правка:** sdcheck.js, `K.order`: немецкий ключ-наказ (глагол первый, не вопрос) и ответ с «bitte» в начале → обе фразы сравниваются без bitte по тем же правилам (sdcheck.js v3, play.js v70);
+  варианты (alt) — в check.json трёх уроков. Ключ en29_U14 1.3 п.6: убран вариант «stay the night» (словарная форма: «so he stay the night» — ошибка).
+- **Проверка:** `node tools/sdcheck_order_test.js` 61/61 (+9 случаев, в том числе неверные «Bitte legt … auf meine Liege nicht», «Bitte Sie laden …»); страница de96 ч.2 в браузере до / после; meet_sync_audit 1440x900 и 1366x768, meet_bug_audit.
+- **Откатить:** `git revert` коммитов «🐞 …» от 21.12 (код — отдельным коммитом, ключи — по одному на урок).
