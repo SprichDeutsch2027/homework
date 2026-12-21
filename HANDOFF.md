@@ -2981,3 +2981,11 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
   Проверено: две страницы с ретрансляцией ia:change (Playwright), `tools/test/lesson_run.py` с 1.7 (лото) / 2.12 (выбор) / 2.13 (сборка) — ✗ 0, круг в порядке.
 - ДЗ: раздел 1.3 🎧 «Аудирование» в build_test.py навыка homework-test-builder (3–4 записи, выбор ответа, число прослушиваний — в отчёт и профиль).
 - Навыки уроков: автоправка №12 (1.7, 1.8, 2.12, 2.13 по дням недели). Проба — до 25.12, наблюдения — проект «Сайт · Deutsch 10 Stufen», `claude/Проба_Часть3_22-25.12.md`.
+
+## 21.12.2026 — таблицы-подсказки: ✎ DE prep (+ Gen.: statt, wegen …), ✎ DE g-fragen (wohin, wen, welcher), ✎ DE g-weil (глагол в конце — примеры) (ежедневная доводка, 21:36)
+Только данные (tools/tips_build.py → words/data/tips/de.json), js не менялся, значков столько же (слева 19, справа 14).
+- ✎ **prep** (DE_BASE, A1): строка «+ Gen.: statt · wegen · trotz · während; statt meines Freundes (разг. statt meinem Freund)». Доказательство: de14_U12 (Starter) 3.3 — «Ich kann stehen statt mein Freund», через 11 с преподаватель открыл prep, а statt там не было; затем «statt meinem Freund».
+- ✎ **g-fragen** (DE_ADD "fragen", A1, 6 → 8 строк): «wohin? · wen? · wem?» и «welcher? · welche? · welches?». Доказательства: a2_1 2.1 — wohin / wen с объяснениями преподавателя; de81_U14 2.1 — ошибка «Welchen», табличка загорелась, преподаватель её открыл (tipopen lit 3), welcher в ней не было.
+- ✎ **g-weil** (DE_ADD "weil", A2, 5 → 8 строк): примеры «dass … V», «weil … V», «welche, wo, wann … V» (были только переводы союзов). Доказательства: «глагол в конце (dass/weil)» ×21 в 5 уроках, сам исправил 0; de81_U14 2.5 — косвенный вопрос ×5; объяснение «в придаточном с dass hat уходит в самый конец» (de28); tiplit g-weil ×16.
+- Проверено Playwright: de96_U14_A2 (uk), de81_U14_B1 и de14_U12_Starter (ru), 1440x900 и 1366x768 — целиком без прокрутки, язык один, значки не налезают.
+- Откатить: убрать строку «+ Gen.» в T("prep"), ключи "fragen" / "weil" в DE_ADD → `python3 tools/tips_build.py`.

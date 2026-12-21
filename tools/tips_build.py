@@ -37,11 +37,13 @@ DE_BASE = [
        ["ich", "kann", "muss", "will", "darf", "soll", "möchte"], ["du", "kannst", "musst", "willst", "darfst", "sollst", "möchtest"],
        ["er / sie / es", "kann", "muss", "will", "darf", "soll", "möchte"], ["wir", "können", "müssen", "wollen", "dürfen", "sollen", "möchten"],
        ["ihr", "könnt", "müsst", "wollt", "dürft", "sollt", "möchtet"], ["sie / Sie", "können", "müssen", "wollen", "dürfen", "sollen", "möchten"]], "modal"),
-    T("prep", "A1", "mit", "Präpositionen: Akk. · Dat. · Wechsel", "Предлоги и падеж", "Прийменники і відмінок",
+    T("prep", "A1", "mit", "Präpositionen: Akk. · Dat. · Wechsel · Gen.", "Предлоги и падеж", "Прийменники і відмінок",
       ["", "{предлоги||прийменники}"],
       [["+ Akk.", "durch {через||через} · für {для||для} · gegen {против||проти} · ohne {без||без} · um {вокруг, в (время)||навколо, о (час)}"],
        ["+ Dat.", "aus {из||з} · bei {у, при||у, біля} · mit {с||з} · nach {после, в (город)||після, до (міста)} · seit {с (времени)||з (часу)} · von {от||від} · zu {к||до}"],
        ["wo? + Dat.\nwohin? + Akk.", "in · an · auf · über · unter · vor · hinter · neben · zwischen"],
+       # 21.12: на «statt mein Freund» (de14_U12, 3.3) преподаватель открыл эту таблицу, а statt в ней не было; рядом wegen (epd4 2.3), trotz, während
+       ["+ Gen.", "statt {вместо||замість} · wegen {из-за||через} · trotz {несмотря на||попри} · während {во время||під час}\nstatt meines Freundes ({разг.||розм.} statt meinem Freund)"],
        ["{слитно||злито}", "im = in dem · ins = in das · am = an dem · zum = zu dem · zur = zu der · vom = von dem · beim = bei dem"]], "wechselpraep"),
     T("tage", "A1", "Mo", "Tage · Monate · Jahreszeiten", "Дни, месяцы, времена года", "Дні, місяці, пори року",
       ["", "{перевод||переклад}"],
@@ -85,6 +87,11 @@ DE_ADD = {"perfekt": [["trennbar", "eingeschaltet, zugenommen, ausgeliehen"], ["
           # и «если начинаем с es — es gibt; если с другого слова — наоборот, gibt es» (de10_U4, de11_U5 «Links gibt es einen Aufzug»; es regnet ×3 — de10_U4, de10_U7)
           "wortstellung": [["{не с подлежащего||не з підмета}", "Am Montag ist das Wetter schön. ({глагол, сразу за ним подлежащее||дієслово, одразу за ним підмет})"],
                            ["es gibt → gibt es", "Es gibt links einen Aufzug. → Links gibt es einen Aufzug. · Heute regnet es."]],
+          # 21.12: табличку открыли на ошибке «welchen» (de81_U14 2.1), wohin / wen — ошибки и объяснения «откуда — woher, куда — wohin», «Кого? — wen» (a2_1 2.1)
+          "fragen": [["wohin? · wen? · wem?", "{куда? · кого? · кому?||куди? · кого? · кому?}"], ["welcher? · welche? · welches?", "{какой? какая? какое? (из этих)||який? яка? яке? (з цих)}"]],
+          # 21.12: глагол в конце ×21 в 5 уроках (de28, de54, de80, de91, de95; сам исправил 0) + косвенный вопрос ×6 (de81_U14) — по объяснению «в придаточном с dass hat уходит в самый конец»
+          "weil": [["dass … V", "Ich glaube, dass Frau Lange den Käfig schon sauber gemacht hat."], ["weil … V", "Heute dusche ich nicht, weil die Dusche undicht ist."],
+                   ["welche, wo, wann … V", "Er erklärt mir, welche Flatrate am günstigsten ist."]],
           # 19.12: оставляют единственное число, где нужно множественное, ×4 в 4 уроках (de10, de87, de28, Gänge — 16.12) + объяснение «их много — без eine: Jacken»
           "plural": [["{много → без ein||багато → без ein}", "eine Jacke → Jacken · ein Gang → Gänge"],
                      ["Pl. → die", "das Passwort → die Passwörter · das Leckerli → die Leckerlis"]]}
