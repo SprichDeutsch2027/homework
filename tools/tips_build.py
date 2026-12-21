@@ -87,9 +87,9 @@ DE_ADD = {"perfekt": [["trennbar", "eingeschaltet, zugenommen, ausgeliehen"], ["
           # и «если начинаем с es — es gibt; если с другого слова — наоборот, gibt es» (de10_U4, de11_U5 «Links gibt es einen Aufzug»; es regnet ×3 — de10_U4, de10_U7)
           "wortstellung": [["{не с подлежащего||не з підмета}", "Am Montag ist das Wetter schön. ({глагол, сразу за ним подлежащее||дієслово, одразу за ним підмет})"],
                            ["es gibt → gibt es", "Es gibt links einen Aufzug. → Links gibt es einen Aufzug. · Heute regnet es."]],
-          # 21.12: табличку открыли на ошибке «welchen» (de81_U14 2.1), wohin / wen — ошибки и объяснения «откуда — woher, куда — wohin», «Кого? — wen» (a2_1 2.1)
+          # 21.12: табличка зажглась на ошибке «Welchen» (de81_U14 2.1), её открыли красной напоминалкой, wohin / wen — ошибки и объяснения «откуда — woher, куда — wohin», «Кого? — wen» (a2_1 2.1)
           "fragen": [["wohin? · wen? · wem?", "{куда? · кого? · кому?||куди? · кого? · кому?}"], ["welcher? · welche? · welches?", "{какой? какая? какое? (из этих)||який? яка? яке? (з цих)}"]],
-          # 21.12: глагол в конце ×21 в 5 уроках (de28, de54, de80, de91, de95; сам исправил 0) + косвенный вопрос ×6 (de81_U14) — по объяснению «в придаточном с dass hat уходит в самый конец»
+          # 21.12: глагол в конце ×21 в 5 уроках (de28, de54, de80, de91, de95; сам исправил 0) + косвенный вопрос ×5 (de81_U14) — по объяснению «в придаточном с dass hat уходит в самый конец»
           "weil": [["dass … V", "Ich glaube, dass Frau Lange den Käfig schon sauber gemacht hat."], ["weil … V", "Heute dusche ich nicht, weil die Dusche undicht ist."],
                    ["welche, wo, wann … V", "Er erklärt mir, welche Flatrate am günstigsten ist."]],
           # 19.12: оставляют единственное число, где нужно множественное, ×4 в 4 уроках (de10, de87, de28, Gänge — 16.12) + объяснение «их много — без eine: Jacken»
