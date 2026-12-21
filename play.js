@@ -1665,6 +1665,20 @@
     const t = mx * .06; let runs = [], s = -1;
     prof.forEach((v, i) => { if (v > t) { if (s < 0) s = i } else if (s >= 0) { runs.push([s, i]); s = -1 } }); if (s >= 0) runs.push([s, prof.length]);
     runs = runs.filter(r => r[1] - r[0] > size * .012);
+    /* 21.12 (ЕПД B2+ · урок 4): под рисунком две строки подписи (слово + «Pl.: …») — по 3 полосы на ряд, и промежуток «подпись → следующий ряд»
+       был не шире, чем «рисунок → подпись». Склейка по самому узкому промежутку соединяла ряды, сетка не находилась, ровная нарезка резала карточки
+       (в карточке — низ соседнего ряда, без своей подписи). Теперь: если высоких полос (рисунков) ровно k, низкие полосы (строки подписи, сколько бы их ни было)
+       приклеиваются к своему рисунку — снизу, а если подписи стоят над рисунками, то сверху. */
+    if (pair && runs.length > k) {
+      const mL = Math.max(...runs.map(r => r[1] - r[0])), tall = runs.map(r => r[1] - r[0] > mL * .4);
+      if (tall.filter(Boolean).length === k) {
+        const out = [];
+        if (tall[0]) runs.forEach((r, i) => { if (tall[i]) out.push(r.slice()); else out[out.length - 1][1] = r[1] });
+        else { let st = null; runs.forEach((r, i) => { if (st === null) st = r[0]; if (tall[i]) { out.push([st, r[1]]); st = null } });
+          if (st !== null && out.length) out[out.length - 1][1] = runs[runs.length - 1][1] }
+        runs = out;
+      }
+    }
     /* 15.12: «картинка — подпись» чередуются (2k полос, каждая подпись заметно ниже картинки над ней) — подпись приклеивается к своей картинке,
        а не к следующей: промежутки там по 1–2 px, и склейка по самому узкому промежутку путала ряды (Goethe B2 · Kultur & Reisen) */
     if (pair && runs.length === 2 * k && runs.every((r, i) => i % 2 || r[1] - r[0] > (runs[i + 1][1] - runs[i + 1][0]) * 1.8))
@@ -1706,7 +1720,13 @@
     if (!im || ex._gmCol) return; ex._gmCol = 1;
     let words = colWords(await meta()); await imgReady(im); ex._gmCol = 0;
     if (!words.length) {      /* 13.12: нет списка слов в meta.json (ЕПД, MSA…) — слова из подписи коллажа (alt «Коллаж: w1, w2, …»), чтобы коллаж везде был карточками */
-      const a = String(im.getAttribute("alt") || "").replace(/^[^:]*:\s*/, ""), L_ = a.split(/\s*[,;·]\s*/).map(x => x.trim()).filter(Boolean);
+      const a = String(im.getAttribute("alt") || "").replace(/^[^:]*:\s*/, "");
+      /* 21.12 (ЕПД B2+ · урок 4): в подписи коллажа стояли формы мн. ч. («der Abfall, Abfälle», «die Verpackung, -en», «der Verbraucher, - · die Verbraucherin»),
+         запятые давали лишние «слова» («-en», «-», «Abfälle»): слов стало 23, рядов — 5 вместо 3, и каждая карточка резалась пополам.
+         Обрывки мн. ч. и пометки («-en», «¨-e», «Pl.», «ohne Pl.») выбрасываем; если слов всё равно больше 15 (больше, чем клеток коллажа), подписи не верим —
+         слова берутся из списка «На сайт» (meta.words2, ниже). */
+      let L_ = a.split(/\s*[,;·]\s*/).map(x => x.trim()).filter(x => x && /^\p{L}/u.test(x) && !/^(Pl\.?|ohne Pl)/i.test(x));
+      if (L_.length > 15) L_ = [];
       if (L_.length >= 4) words = L_.map(w => ({ w, tr: "", ex: "" }));
       /* 14.12: на обороте был пустой перевод — берём из meta.words2 (uk/ru).
          15.12 (просьба преподавателя): перевод слов — только из ключей урока, словарь сайта (siteSX.trLook) здесь больше не спрашиваем */
