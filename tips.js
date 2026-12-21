@@ -13,7 +13,13 @@
   const TX = { uk: { more: "Детальніше в Граматиці", close: "Закрити", title: "Таблиці-підказки" }, ru: { more: "Подробнее в Грамматике", close: "Закрыть", title: "Таблицы-подсказки" } };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const loc = s => esc(String(s)).replace(/\{([^{}]*)\|\|([^{}]*)\}/g, (_, ru, uk) => lang() === "ru" ? ru : uk).replace(/\n/g, "<br>");
-  const LV = { A1: "#0E9F78", A2: "#0B8FD0" };
+  const LV = { A1: "#0E9F78", A2: "#0B8FD0", B1: "#7B55C7", B2: "#C24E83", C1: "#B5651D" };
+  /* 22.12: показ по уровню урока — A1–A2 видны всегда (их открывают и на Starter), таблицы B1 и выше — на уроках этого уровня и выше,
+     на страницах без уровня (Архив, тренажёр) — все; таблица выше уровня, которая зажглась на ошибке, показывается, пока горит или красная */
+  const RK = { Starter: 1, A1: 1, A2: 2, B1: 3, B2: 4, C1: 5 };
+  const pageRk = () => { const m = location.pathname.match(/_(Starter|A1|A2|B1|B2|C1)(?=[_\/.]|$)/); return m ? RK[m[1]] : 9 };
+  const shown = x => (RK[x.lv] || 1) <= Math.max(2, pageRk()) || ERR.has(x.id) || RED.has(x.id);
+  let shownKey = "";
   const DATA = {};
   function data(t) { return DATA[t] || (DATA[t] = fetch(BASE + "words/data/tips/" + t + ".json?v=1").then(r => r.ok ? r.json() : []).catch(() => [])) }
 
@@ -71,7 +77,8 @@ html:not(.sd-orb) .sd-tp,html:not(.sd-orb) .sd-tp-pop{display:none!important}
   /* раскладка: A1 — слева, A2 — справа, вокруг экватора; только видимая часть ободка (верх и низ среднего ободка могут уходить за экран, окна видео сверху) */
   function place(g) {
     const o = window.SDR.orb(g.R, g.band), r = o.tm, H = innerHeight, W = innerWidth, top = Math.max(16, (g.top || 0) + 18);
-    const yOk = y => y > top && y < H - 16, side = { l: items.filter(x => x.lv === "A1"), r: items.filter(x => x.lv !== "A1") };
+    const vis = items.filter(shown); shownKey = vis.map(x => x.id).join(); items.forEach(x => { if (!shown(x)) x.btn.hidden = true });
+    const yOk = y => y > top && y < H - 16, side = { l: vis.filter(x => x.lv === "A1"), r: vis.filter(x => x.lv !== "A1") };
     const tmin = Math.acos(Math.max(-1, Math.min(1, (g.cy - top) / r))) * D, tmax = 180 - Math.acos(Math.max(-1, Math.min(1, (H - 16 - g.cy) / r))) * D;
     const want = 33 / r * D, minS = 29 / r * D;
     ["l", "r"].forEach(sd => { const L = side[sd], n = L.length; if (!n) return;
@@ -91,7 +98,8 @@ html:not(.sd-orb) .sd-tp,html:not(.sd-orb) .sd-tp-pop{display:none!important}
     b.classList.remove("k1");
     if (hot && (!was || (rep && rep.has(x.id))) && !RM) { b.classList.remove("k2", "k2p", "k2s"); void b.offsetWidth }
     b.classList.toggle("k2", hot); b.classList.toggle("k2p", hot && e.n > 1 && !e.calm); b.classList.toggle("k2s", hot && (e.n === 1 || e.calm));
-    if (red && !rw && !RM) { void b.offsetWidth } b.classList.toggle("k3", red) }) }
+    if (red && !rw && !RM) { void b.offsetWidth } b.classList.toggle("k3", red) });
+    if (G && items.filter(shown).map(x => x.id).join() !== shownKey) place(G) }
   function hint(level, ids, words) {
     const L = level === 2 || level === "hot" ? 2 : 1; HINT[L] = new Set(ids || []);
     if (L !== 2) return;

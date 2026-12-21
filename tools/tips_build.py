@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """📋 Таблицы-подсказки на среднем ободке круга (15.12): самые простые таблицы немецкого и английского, A1–A2.
+22.12: + темы B1 (на ободке — только на уроках B1 и выше или когда зажглись; tips.js по уровню урока). DE_ROWS / EN_ROWS — строки темы целиком.
 Сначала — свои базовые таблицы с переводом (местоимения, артикли, глаголы-«кирпичики», предлоги…),
 потом таблицы тем Грамматики уровней A1–A2 из words/data/gram/<язык>.json (их шпаргалки, ссылка «Детальніше» — на тему).
 Кириллица в ячейках — только как {ru||uk}. Результат: words/data/tips/<язык>.json —
@@ -67,10 +68,13 @@ DE_BASE = [
        ["Heute Abend", "schaltet", "Can den Fernseher", "ein."]], "wortstellung"),
 ]
 DE_GRAM = ["fragen", "praesens", "plural", "akkusativ", "negation", "possessiv", "trennbar", "zeit", "imperativ", "vokalwechsel", "zahlen",
-           "dativ", "perfekt", "weil", "reflexiv", "wechselpraep", "war_hatte", "komparativ", "adj_ein", "konnektoren", "wortstellung", "dieser", "hin_her", "indefinit"]
+           "dativ", "perfekt", "weil", "reflexiv", "wechselpraep", "war_hatte", "komparativ", "adj_ein", "konnektoren", "wortstellung", "dieser", "hin_her", "indefinit",
+           # 22.12: B1 — темы уроков без таблицы (futur, zu_inf, genitiv, wenn_als) и ошибки/объяснения (verb_praep, indirekt, adj_der, relativ)
+           "futur", "wenn_als", "zu_inf", "genitiv", "verb_praep", "indirekt", "adj_der", "relativ"]
 DE_IC = {"fragen": "wer?", "praesens": "-st", "plural": "-en", "akkusativ": "den", "negation": "kein", "possessiv": "mein", "trennbar": "auf|", "zeit": "um",
          "imperativ": "!", "vokalwechsel": "ä", "zahlen": "21", "dativ": "dem", "perfekt": "ge-", "weil": "weil", "reflexiv": "sich", "wechselpraep": "in",
-         "war_hatte": "war", "komparativ": "-er", "adj_ein": "gut-", "konnektoren": "denn", "wortstellung": "V2", "dieser": "dies", "hin_her": "hin", "indefinit": "man"}
+         "war_hatte": "war", "komparativ": "-er", "adj_ein": "gut-", "konnektoren": "denn", "wortstellung": "V2", "dieser": "dies", "hin_her": "hin", "indefinit": "man",
+         "futur": "wird", "wenn_als": "als", "zu_inf": "zu", "genitiv": "des", "verb_praep": "auf+", "indirekt": "ob", "adj_der": "-es", "relativ": ",der"}
 
 # 18.12: дополнительные строки к шпаргалкам тем Грамматики (по ошибкам на уроках) — дописываются в конец таблицы темы
 DE_ADD = {"perfekt": [["trennbar", "eingeschaltet, zugenommen, ausgeliehen"], ["{в конце||у кінці}", "Ich habe den Fernseher eingeschaltet."]],
@@ -87,16 +91,74 @@ DE_ADD = {"perfekt": [["trennbar", "eingeschaltet, zugenommen, ausgeliehen"], ["
           # и «если начинаем с es — es gibt; если с другого слова — наоборот, gibt es» (de10_U4, de11_U5 «Links gibt es einen Aufzug»; es regnet ×3 — de10_U4, de10_U7)
           "wortstellung": [["{не с подлежащего||не з підмета}", "Am Montag ist das Wetter schön. ({глагол, сразу за ним подлежащее||дієслово, одразу за ним підмет})"],
                            ["es gibt → gibt es", "Es gibt links einen Aufzug. → Links gibt es einen Aufzug. · Heute regnet es."]],
-          # 21.12: табличка зажглась на ошибке «Welchen» (de81_U14 2.1), её открыли красной напоминалкой, wohin / wen — ошибки и объяснения «откуда — woher, куда — wohin», «Кого? — wen» (a2_1 2.1)
-          "fragen": [["wohin? · wen? · wem?", "{куда? · кого? · кому?||куди? · кого? · кому?}"], ["welcher? · welche? · welches?", "{какой? какая? какое? (из этих)||який? яка? яке? (з цих)}"]],
           # 21.12: глагол в конце ×21 в 5 уроках (de28, de54, de80, de91, de95; сам исправил 0) + косвенный вопрос ×5 (de81_U14) — по объяснению «в придаточном с dass hat уходит в самый конец»
           "weil": [["dass … V", "Ich glaube, dass Frau Lange den Käfig schon sauber gemacht hat."], ["weil … V", "Heute dusche ich nicht, weil die Dusche undicht ist."],
                    ["welche, wo, wann … V", "Er erklärt mir, welche Flatrate am günstigsten ist."]],
           # 19.12: оставляют единственное число, где нужно множественное, ×4 в 4 уроках (de10, de87, de28, Gänge — 16.12) + объяснение «их много — без eine: Jacken»
           "plural": [["{много → без ein||багато → без ein}", "eine Jacke → Jacken · ein Gang → Gänge"],
                      ["Pl. → die", "das Passwort → die Passwörter · das Leckerli → die Leckerlis"]]}
+# 22.12 (просьба преподавателя «вноси изменения по всем таблицам, которые считаешь нужным»): дополнения к существующим и к новым темам B1
+DE_ADD.update({
+    # императив: приставка, sich, bitte/nicht — de96_U14 2.5 («leg doch dich…», «cremt euch ein in der Sonne»), de81_U14 2.5 («am Abend schalt … aus»), de91 «в императиве глагол первым»
+    "imperativ": [["{приставка — в конец||префікс — у кінець}", "Schalt das Handy aus! · Laden Sie Ihr Guthaben auf!"],
+                  ["sich {— сразу после глагола||— одразу після дієслова}", "Leg dich doch in den Schatten! · Cremt euch ein!"],
+                  ["bitte · nicht", "Vergiss deine Badehose bitte nicht!"]],
+    # Akkusativ: «eine → einen Schrank» (de12) + объяснение «Schrank мужского рода»
+    "akkusativ": [["{после||після} haben, brauchen, es gibt", "Ich brauche einen Schrank. · Es gibt einen Aufzug."]],
+    # sich freuen (de87 и др.) — пример с местоимением
+    "reflexiv": [["{пример||приклад}", "Ich freue mich. · Ich putze mir die Zähne.", ""]],
+    # welcher — правило урока de81_U14, ошибка «Welchen» (2.1)
+    "dieser": [["welcher", "welcher", "welche", "welches", "welche"]],
+    # B1
+    "futur": [["werden … {инфинитив в конце||інфінітив у кінці}", "Ich werde dich morgen anrufen.", ""]],
+    "wenn_als": [["als … V, V …", "Als ich 18 war, bin ich nach Wien gezogen.", ""],
+                 ["immer wenn", "{каждый раз, когда||щоразу, коли}", "Immer wenn es regnet, bleibe ich zu Hause."]],
+    "genitiv": [["{примеры||приклади}", "wegen des Regens · statt meines Freundes · während der Arbeit"]],
+    # объяснение преподавателя: «sich freuen auf — тому, что только будет; über — тому, что уже есть/было»
+    "verb_praep": [["sich freuen auf + Akk.", "{то, что будет||те, що буде}: Ich freue mich auf den Urlaub."],
+                   ["sich freuen über + Akk.", "{то, что есть или было||те, що є або було}: Ich freue mich über das Geschenk."]],
+    # косвенный вопрос ×5 (de81_U14 2.5)
+    "indirekt": [["{глагол в конце||дієслово в кінці}", "Weißt du, welches Spiel deine Schwester gerade herunterlädt?"],
+                 ["{сначала главное||спочатку головне}", "Der Verkäufer erklärt mir, welche Flatrate am günstigsten ist."]],
+    # окончания после der: eigenständig → eigenständige (de902), Partizip как прилагательное (epd4 — открывали g-adj_ein)
+    "adj_der": [["Pl.", "die guten Leute · mit den guten Leuten", "", ""],
+                ["Partizip {как прил.||як прикм.}", "die gestiegenen Preise · in der erwähnten Studie · das gespendete Sofa", "", ""]],
+    "relativ": [["{пример||приклад}", "das Sofa, das gespendet wurde · die Preise, die gestiegen sind", "", "", ""],
+                ["{глагол в конце||дієслово в кінці}", "Der Mann, dem ich helfe, wohnt hier.", "", "", ""]],
+})
+# 22.12: таблицы, которые лучше пересобрать целиком (строки шпаргалки темы заменяются)
+DE_ROWS = {
+    # вопросы: wohin/wen (a2_1 + объяснения), welcher (de81), wie viel / wie viele, «глагол первым» ×14 в 4 уроках + объяснения «в вопросе ist ставим перед подлежащим», «Gibt es …?»
+    "fragen": [["wer? · wen? · wem?", "{кто? · кого? · кому?||хто? · кого? · кому?}"], ["was?", "{что?||що?}"],
+               ["wo? · wohin? · woher?", "{где? · куда? · откуда?||де? · куди? · звідки?}"],
+               ["wie? · wie viel? · wie viele?", "{как? · сколько? (wie viel Geld, wie viele Äpfel)||як? · скільки? (wie viel Geld, wie viele Äpfel)}"],
+               ["wann? · um wie viel Uhr?", "{когда? · во сколько?||коли? · о котрій?}"], ["warum?", "{почему?||чому?}"],
+               ["welcher? · welche? · welches?", "{какой? какая? какое? (из этих)||який? яка? яке? (з цих)}"],
+               ["{да/нет: глагол первым||так/ні: дієслово першим}", "Hast du Zeit? · Ist es dort kalt? · Gibt es hier einen Aufzug?"]],
+    # отрицание: место nicht (de91 + объяснение «nicht — перед erklärt»), keine Betten (de12), doch (объяснение), урок de14_U12 (kein/nicht)
+    "negation": [["kein + {сущ.||імен.}", "ein Auto → kein Auto · Zeit → keine Zeit"], ["keinen · keine", "Nimmst du keinen Kassenbon? · Wir brauchen keine Betten."],
+                 ["nicht + {глагол, прил.||дієслово, прикм.}", "Ich komme nicht. · Das ist nicht gut."], ["nicht + der, mein …", "Ich brauche den Kassenbon nicht."],
+                 ["nicht {— перед концом||— перед кінцем}", "Can hat ihr die Spülmaschine gestern nicht erklärt."],
+                 ["doch", "Kommst du nicht? — Doch! ({возражаем на отрицание||заперечуємо заперечення})"]],
+    # «ohne zu» читалось как конструкция ohne … zu — переписано
+    "zu_inf": [["Lust haben · versuchen", "Ich habe Lust, ins Kino zu gehen."], ["trennbar", "anzurufen · einzukaufen · aufzustehen"],
+               ["um … zu", "Ich spare, um ein Auto zu kaufen."], ["{без zu||без zu}", "können, müssen, möchten: Ich kann schwimmen."],
+               ["{пример||приклад}", "Ich habe Daten gesammelt, um Entscheidungsgrundlagen zu erstellen."]],
+}
+EN_ROWS = {
+    # курс — American English: on the weekend, June 5; без предлога — today, next week
+    "time": [["at", "7 o'clock · noon · night"], ["on", "Monday · my birthday · June 5 · the weekend"], ["in", "July · winter · 1999 · the evening"],
+             ["{без предлога||без прийменника}", "today · tomorrow · next week · last year · every day"]],
+    # артикли зажигаются чаще всех EN (×15) — добавлены a → the и «без артикля»
+    "articles": [["a", "a book · a university {(звук ju)||(звук ju)}"], ["an", "an egg · an hour {(h не читается)||(h не читається)}"],
+                 ["the", "{известное, единственное||відоме, єдине}: the sun · the door"], ["a → the", "I have a cat. The cat is black."],
+                 ["{без артикля||без артикля}", "I love dogs. · Milk is good. · at home · by bus"], ["the + …", "the USA · the Alps · play the piano"]],
+}
 # 19.12: kittens, treats, lifts — ×3 в 2 уроках (en28, be21) + объяснение «у него два лифта: lifts»
-EN_ADD = {"plurals": [["{два и больше → -s||два і більше → -s}", "two lifts · three kittens · some treats"]]}
+EN_ADD = {"plurals": [["{два и больше → -s||два і більше → -s}", "two lifts · three kittens · some treats"]],
+          # 22.12: место наречия частоты (зажигается ×13; «our puppy a lot barks» ×2 + объяснение «сначала действие: barks a lot»)
+          "freq": [["{место||місце}", "She usually walks the dog. · He is always late."], ["a lot · every day", "Our puppy barks a lot."]],
+          "do": [["{короткий ответ||коротка відповідь}", "Yes, I do. · No, she doesn't."], ["{прошлое||минуле}", "Did you …? · I didn't …"]]}
 
 EN_BASE = [
     T("pron", "A1", "I", "Pronouns", "Местоимения", "Займенники",
@@ -165,22 +227,23 @@ def check(items, lang):
                 assert not CYR.search(bare), f"{lang} {x['id']}: кириллица без {{ru||uk}}: {c}"
                 for m in re.finditer(r"\{([^{}]*)\|\|([^{}]*)\}", c): assert m.group(1).strip() and m.group(2).strip(), c
 
-def build(lang, base, order, icons, add=None):
+def build(lang, base, order, icons, add=None, over=None):
     gram = {x["id"]: x for x in json.load(open(os.path.join(GRAM, lang + ".json"), encoding="utf-8"))}
     out = list(base)
     for gid in order:
         x = gram.get(gid)
-        if not x or x["lv"] not in ("A1", "A2") or not x.get("table"): print("  нет темы", lang, gid); continue
+        if not x or x["lv"] not in ("A1", "A2", "B1") or not x.get("table"): print("  нет темы", lang, gid); continue
         rows = [[str(c) for c in r] for r in x["table"]]
         h = None
         if rows and (rows[0][0] == "" or all(re.fullmatch(r"[A-Z][a-z]{0,3}\.|m|f|n|Pl\.|", c) for c in rows[0])): h, rows = rows[0], rows[1:]
+        if gid in (over or {}): rows = [list(r) for r in over[gid]]
         rows += (add or {}).get(gid, [])
         out.append(T("g-" + gid, x["lv"], icons.get(gid, gid[:3]), x["t"], x["ru"], x["uk"], h, rows, gid))
     out.sort(key=lambda x: x["lv"])          # сначала A1, потом A2 (порядок внутри уровня сохраняется)
     check(out, lang)
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, lang + ".json"), "w", encoding="utf-8") as f: json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
-    print(f"{lang}: {len(out)} таблиц (A1 {sum(x['lv'] == 'A1' for x in out)}, A2 {sum(x['lv'] == 'A2' for x in out)})")
+    print(f"{lang}: {len(out)} таблиц (A1 {sum(x['lv'] == 'A1' for x in out)}, A2 {sum(x['lv'] == 'A2' for x in out)}, B1 {sum(x['lv'] == 'B1' for x in out)})")
 
-build("de", DE_BASE, DE_GRAM, DE_IC, DE_ADD)
-build("en", EN_BASE, EN_GRAM, EN_IC, EN_ADD)
+build("de", DE_BASE, DE_GRAM, DE_IC, DE_ADD, DE_ROWS)
+build("en", EN_BASE, EN_GRAM, EN_IC, EN_ADD, EN_ROWS)
