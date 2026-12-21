@@ -312,7 +312,8 @@
  "extra": [
   {
    "file": "extra1.html",
-   "title": "Handy: Tarif & Einstellungen · дополнительные упражнения"
+   "title": "Handy: Tarif & Einstellungen · дополнительные упражнения",
+   "open": true
   }
  ]
 }
