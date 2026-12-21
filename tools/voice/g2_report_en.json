@@ -1,0 +1,6553 @@
+[
+{
+"w": "a",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈeɪ",
+"ə"
+],
+"f": "words/audio/en/f/86f7e437faa5.mp3",
+"dur": 0.5,
+"heard": "eɪ",
+"ref_l": "eɪ",
+"heard_l": "eɪ",
+"best": "ˈeɪ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "a",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈeɪ",
+"ə"
+],
+"f": "words/audio/en/m/86f7e437faa5.mp3",
+"dur": 0.51,
+"heard": "eɪ",
+"ref_l": "eɪ",
+"heard_l": "eɪ",
+"best": "ˈeɪ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "be",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈbi",
+"bi"
+],
+"f": "words/audio/en/lex/khrgrdsaa7.mp3",
+"dur": 0.42,
+"heard": "b iː",
+"ref_l": "bi",
+"heard_l": "bi",
+"best": "ˈbi",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "close",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈkloʊz",
+"ˈkloʊs"
+],
+"f": "words/audio/en/f/da38860cb875.mp3",
+"dur": 0.75,
+"heard": "k l oʊ s",
+"ref_l": "kloʊs",
+"heard_l": "kloʊs",
+"best": "ˈkloʊs",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "close",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈkloʊz",
+"ˈkloʊs"
+],
+"f": "words/audio/en/m/da38860cb875.mp3",
+"dur": 1.03,
+"heard": "k l oʊ s",
+"ref_l": "kloʊs",
+"heard_l": "kloʊs",
+"best": "ˈkloʊs",
+"err": 0,
+"per": 0.0,
+"tail": [
+0.54,
+0.06
+],
+"heard_head": "kloʊs",
+"per_head": 0.0,
+"tail_ph": 0
+},
+{
+"w": "close",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈkloʊz",
+"ˈkloʊs"
+],
+"f": "words/audio/en/lex/1n4vgi352ya.mp3",
+"dur": 0.7,
+"heard": "k l oʊ s",
+"ref_l": "kloʊs",
+"heard_l": "kloʊs",
+"best": "ˈkloʊs",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "contest",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈkɑntɛst",
+"kənˈtɛst"
+],
+"f": "words/audio/en/lex/1614h4i2i51.mp3",
+"dur": 0.84,
+"heard": "k ɔ n t ɛ s t",
+"ref_l": "kɑntɛst",
+"heard_l": "kɑntɛst",
+"best": "ˈkɑntɛst",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "excuse",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ɪksˈkjus",
+"ɪksˈkjuz"
+],
+"f": "words/audio/en/lex/1dneok7xugl.mp3",
+"dur": 0.87,
+"heard": "ɛ k s k j uː z",
+"ref_l": "ɪkskjuz",
+"heard_l": "ɛkskjuz",
+"best": "ɪksˈkjuz",
+"err": 1,
+"per": 0.143
+},
+{
+"w": "fire",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈfaɪɚ",
+"ˈfaɪɹ"
+],
+"f": "words/audio/en/lex/n8z0j3sgcy.mp3",
+"dur": 0.57,
+"heard": "f aɪ ɚ",
+"ref_l": "fæiɹ",
+"heard_l": "fæiɹ",
+"best": "ˈfaɪɚ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "get up",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈɡɛtiˌʌp"
+],
+"f": "words/audio/en/lex/gbcym0bium.mp3",
+"dur": 0.63,
+"heard": "ɡ ɛ ɾ a p",
+"ref_l": "ɡɛtiʌp",
+"heard_l": "ɡɛtæp",
+"best": "~ˈɡɛtiˌʌp",
+"err": 2,
+"per": 0.333
+},
+{
+"w": "getup",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈɡɛˌtʌp"
+],
+"f": "words/audio/en/lex/20gruqw2b6r.mp3",
+"dur": 0.46,
+"heard": "ɡ ɛ r a",
+"ref_l": "ɡɛtʌp",
+"heard_l": "ɡeɹæ",
+"best": "~ˈɡɛˌtʌp",
+"err": 4,
+"per": 0.8
+},
+{
+"w": "her",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈhɝ",
+"hɚ"
+],
+"f": "words/audio/en/f/999400659233.mp3",
+"dur": 0.53,
+"heard": "i.5",
+"ref_l": "həɹ",
+"heard_l": "i",
+"best": "ˈhɝ",
+"err": 3,
+"per": 1.0
+},
+{
+"w": "her",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈhɝ",
+"hɚ"
+],
+"f": "words/audio/en/m/999400659233.mp3",
+"dur": 0.53,
+"heard": "x i.5",
+"ref_l": "həɹ",
+"heard_l": "xi",
+"best": "ˈhɝ",
+"err": 3,
+"per": 1.0
+},
+{
+"w": "her",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈhɝ",
+"hɚ"
+],
+"f": "words/audio/en/lex/xt2dvyzaaj.mp3",
+"dur": 0.41,
+"heard": "x əɜ",
+"ref_l": "həɹ",
+"heard_l": "xəɹ",
+"best": "ˈhɝ",
+"err": 1,
+"per": 0.333
+},
+{
+"w": "hers",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"hɚz",
+"ˈhɝz"
+],
+"f": "words/audio/en/lex/229ocqcfk1d.mp3",
+"dur": 0.62,
+"heard": "h ɚ z",
+"ref_l": "həɹz",
+"heard_l": "həɹz",
+"best": "hɚz",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "his",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈhɪz",
+"hɪz"
+],
+"f": "words/audio/en/lex/z9veis4q0t.mp3",
+"dur": 0.63,
+"heard": "h ɪ z",
+"ref_l": "hɪz",
+"heard_l": "hɪz",
+"best": "ˈhɪz",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "hour",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈaʊɚ",
+"ˈaʊɹ"
+],
+"f": "words/audio/en/f/52ab86a87214.mp3",
+"dur": 0.59,
+"heard": "aʊ w ɚ",
+"ref_l": "æuɹ",
+"heard_l": "æʊwəɹ",
+"best": "ˈaʊɚ",
+"err": 3,
+"per": 1.0
+},
+{
+"w": "hour",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈaʊɚ",
+"ˈaʊɹ"
+],
+"f": "words/audio/en/m/52ab86a87214.mp3",
+"dur": 0.57,
+"heard": "ɑː ɚ",
+"ref_l": "æuɹ",
+"heard_l": "ɑɹ",
+"best": "ˈaʊɹ",
+"err": 2,
+"per": 0.667
+},
+{
+"w": "if",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈɪf",
+"ɪf"
+],
+"f": "words/audio/en/lex/ogwev9j8it.mp3",
+"dur": 0.39,
+"heard": "ɛ f",
+"ref_l": "ɪf",
+"heard_l": "ɛf",
+"best": "ˈɪf",
+"err": 1,
+"per": 0.5
+},
+{
+"w": "is",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈɪz",
+"ɪz"
+],
+"f": "words/audio/en/f/b47f363e2b43.mp3",
+"dur": 0.59,
+"heard": "ɪ z",
+"ref_l": "ɪz",
+"heard_l": "ɪz",
+"best": "ˈɪz",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "is",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈɪz",
+"ɪz"
+],
+"f": "words/audio/en/m/b47f363e2b43.mp3",
+"dur": 0.54,
+"heard": "ɪ z",
+"ref_l": "ɪz",
+"heard_l": "ɪz",
+"best": "ˈɪz",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "it",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈɪt",
+"ɪt"
+],
+"f": "words/audio/en/lex/sm1coxml9f.mp3",
+"dur": 0.53,
+"heard": "ɛ t",
+"ref_l": "ɪt",
+"heard_l": "ɛt",
+"best": "ˈɪt",
+"err": 1,
+"per": 0.5
+},
+{
+"w": "it's",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈɪts",
+"ɪts"
+],
+"f": "words/audio/en/lex/1sy4ny3nru7.mp3",
+"dur": 0.65,
+"heard": "ɪ t s",
+"ref_l": "ɪts",
+"heard_l": "ɪts",
+"best": "ˈɪts",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "live",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈlɪv",
+"ˈlaɪv"
+],
+"f": "words/audio/en/lex/1fu1463nyn2.mp3",
+"dur": 0.52,
+"heard": "l ɪ v",
+"ref_l": "lɪv",
+"heard_l": "lɪv",
+"best": "ˈlɪv",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "maths",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈmæθs"
+],
+"f": "words/audio/en/lex/21s185h7cbc.mp3",
+"dur": 0.78,
+"heard": "m æ f s",
+"ref_l": "mæθs",
+"heard_l": "mæfs",
+"best": "~ˈmæθs",
+"err": 1,
+"per": 0.25
+},
+{
+"w": "or",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ɚ",
+"ˈɔɹ"
+],
+"f": "words/audio/en/lex/12xf1t8bvxf.mp3",
+"dur": 0.48,
+"heard": "oː",
+"ref_l": "əɹ",
+"heard_l": "o",
+"best": "ɚ",
+"err": 2,
+"per": 1.0
+},
+{
+"w": "our",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈaʊɚ",
+"ˈaʊɹ"
+],
+"f": "words/audio/en/lex/r9i0quemg5.mp3",
+"dur": 0.5,
+"heard": "aʊ",
+"ref_l": "æuɹ",
+"heard_l": "æʊ",
+"best": "ˈaʊɹ",
+"err": 2,
+"per": 0.667
+},
+{
+"w": "ours",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈaʊɚz",
+"ˈaʊɹz"
+],
+"f": "words/audio/en/lex/92stpim9am.mp3",
+"dur": 0.7,
+"heard": "aʊ ɚ z",
+"ref_l": "æuɹz",
+"heard_l": "æuɹz",
+"best": "ˈaʊɚz",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "read",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈɹid",
+"ˈɹɛd"
+],
+"f": "words/audio/en/lex/1avcsdmq11w.mp3",
+"dur": 0.62,
+"heard": "ɹ iː d",
+"ref_l": "ɹid",
+"heard_l": "ɹid",
+"best": "ˈɹid",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "survey",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈsɝˌveɪ",
+"sɚˈveɪ"
+],
+"f": "words/audio/en/lex/23g8bm2dvjp.mp3",
+"dur": 0.72,
+"heard": "s ɚ v eɪ",
+"ref_l": "səɹveɪ",
+"heard_l": "səɹveɪ",
+"best": "ˈsɝˌveɪ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "this",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈðɪs",
+"ðɪs"
+],
+"f": "words/audio/en/lex/cb5tkpxx5o.mp3",
+"dur": 0.68,
+"heard": "ð e s",
+"ref_l": "ðɪs",
+"heard_l": "ðes",
+"best": "ˈðɪs",
+"err": 1,
+"per": 0.333
+},
+{
+"w": "use",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈjuz",
+"ˈjus"
+],
+"f": "words/audio/en/lex/lr66cz7066.mp3",
+"dur": 0.71,
+"heard": "j uː s",
+"ref_l": "jus",
+"heard_l": "jus",
+"best": "ˈjus",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "wind",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈwɪnd",
+"ˈwaɪnd"
+],
+"f": "words/audio/en/lex/yh79tetosn.mp3",
+"dur": 0.57,
+"heard": "w ɪ n d",
+"ref_l": "wɪnd",
+"heard_l": "wɪnd",
+"best": "ˈwɪnd",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "with",
+"lv": "A1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈwɪθ",
+"wɪθ"
+],
+"f": "words/audio/en/lex/1hpkgp1wrpk.mp3",
+"dur": 0.42,
+"heard": "w ɪ ð",
+"ref_l": "wɪθ",
+"heard_l": "wɪð",
+"best": "ˈwɪθ",
+"err": 1,
+"per": 0.333
+},
+{
+"w": "desert",
+"lv": "A2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈdɛzɚt",
+"dɪˈzɝt"
+],
+"f": "words/audio/en/lex/1qrdubkus4y.mp3",
+"dur": 0.53,
+"heard": "d ɛ z ɚ t",
+"ref_l": "dɛzəɹt",
+"heard_l": "dɛzəɹt",
+"best": "ˈdɛzɚt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "detail",
+"lv": "A2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈditeɪl",
+"dɪˈteɪl"
+],
+"f": "words/audio/en/lex/1rruqrzmbue.mp3",
+"dur": 0.65,
+"heard": "d iː t eɪ l",
+"ref_l": "diteɪl",
+"heard_l": "diteɪl",
+"best": "ˈditeɪl",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "essay",
+"lv": "A2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈɛˌseɪ",
+"ɛˈseɪ"
+],
+"f": "words/audio/en/lex/cjc9ftn5ux.mp3",
+"dur": 0.57,
+"heard": "ɛ s eɪ",
+"ref_l": "ɛseɪ",
+"heard_l": "ɛseɪ",
+"best": "ˈɛˌseɪ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "flour",
+"lv": "A2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈflaʊɚ",
+"ˈflaʊɹ"
+],
+"f": "words/audio/en/lex/225dirnaqj4.mp3",
+"dur": 0.65,
+"heard": "f l ɑː ɚ",
+"ref_l": "flæuɹ",
+"heard_l": "flɑɹ",
+"best": "ˈflaʊɚ",
+"err": 2,
+"per": 0.4
+},
+{
+"w": "groupthink",
+"lv": "A2",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈɡɹupˌθɪŋk"
+],
+"f": "words/audio/en/lex/2lfevidb3l.mp3",
+"dur": 0.75,
+"heard": "ɡ ɹ uː p θ ɪ ŋ k",
+"ref_l": "ɡɹupθɪŋk",
+"heard_l": "ɡɹupθɪŋk",
+"best": "~ˈɡɹupˌθɪŋk",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "impact",
+"lv": "A2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈɪmpækt",
+"ˌɪmˈpækt"
+],
+"f": "words/audio/en/lex/1cbq4zuzau0.mp3",
+"dur": 0.72,
+"heard": "ɪ m p æ k t",
+"ref_l": "ɪmpækt",
+"heard_l": "ɪmpækt",
+"best": "ˈɪmpækt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "impress",
+"lv": "A2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˌɪmˈpɹɛs",
+"ˈɪmˌpɹɛs"
+],
+"f": "words/audio/en/lex/1s8p828e2vx.mp3",
+"dur": 0.72,
+"heard": "ɪ n p ɹ ɛ s",
+"ref_l": "ɪmpɹɛs",
+"heard_l": "ɪnpɹɛs",
+"best": "ˈɪmˌpɹɛs",
+"err": 1,
+"per": 0.167
+},
+{
+"w": "increase",
+"lv": "A2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˌɪnˈkɹis",
+"ˈɪnˌkɹis"
+],
+"f": "words/audio/en/lex/285o6xkoxih.mp3",
+"dur": 0.74,
+"heard": "ɪ n k ɹ iː s",
+"ref_l": "ɪnkɹis",
+"heard_l": "ɪnkɹis",
+"best": "ˌɪnˈkɹis",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "motorway",
+"lv": "A2",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈmoʊtɚˌweɪ"
+],
+"f": "words/audio/en/lex/1pxw444qh2q.mp3",
+"dur": 0.71,
+"heard": "m oʊ ɾ ɚ w eɪ",
+"ref_l": "moʊtəɹweɪ",
+"heard_l": "moʊtəɹweɪ",
+"best": "~ˈmoʊtɚˌweɪ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "perfect",
+"lv": "A2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈpɝˌfɪkt",
+"pɚˈfɛkt"
+],
+"f": "words/audio/en/lex/1eq54e8hzl0.mp3",
+"dur": 0.65,
+"heard": "p ɚ f ɛ k t",
+"ref_l": "pəɹfɛkt",
+"heard_l": "pəɹfɛkt",
+"best": "pɚˈfɛkt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "produce",
+"lv": "A2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"pɹəˈdus",
+"ˈpɹoʊdus"
+],
+"f": "words/audio/en/lex/2b65cdko7y1.mp3",
+"dur": 0.75,
+"heard": "p ɹ ɚ d ɪ s",
+"ref_l": "pɹədus",
+"heard_l": "pɹəɹdɪs",
+"best": "pɹəˈdus",
+"err": 2,
+"per": 0.333
+},
+{
+"w": "re",
+"lv": "A2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈɹi",
+"ˈɹeɪ"
+],
+"f": "words/audio/en/lex/8xj4h25wqm.mp3",
+"dur": 0.53,
+"heard": "ɹ iː",
+"ref_l": "ɹi",
+"heard_l": "ɹi",
+"best": "ˈɹi",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "record",
+"lv": "A2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈɹɛkɚd",
+"ɹɪˈkɔɹd"
+],
+"f": "words/audio/en/lex/pxyktesdxw.mp3",
+"dur": 0.57,
+"heard": "ɹ ɛ k ɚ d",
+"ref_l": "ɹɛkəɹd",
+"heard_l": "ɹɛkəɹd",
+"best": "ˈɹɛkɚd",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "retire",
+"lv": "A2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ɹiˈtaɪɹ",
+"ˌɹiˈtaɪɚ"
+],
+"f": "words/audio/en/lex/1obxkty0xjf.mp3",
+"dur": 0.74,
+"heard": "ɹ ɪ t aɪ ɚ",
+"ref_l": "ɹitæiɹ",
+"heard_l": "ɹɪtæiɹ",
+"best": "ˌɹiˈtaɪɚ",
+"err": 1,
+"per": 0.167
+},
+{
+"w": "tear",
+"lv": "A2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈtɪɹ",
+"ˈtɛɹ"
+],
+"f": "words/audio/en/lex/fnb2cjnjx5.mp3",
+"dur": 0.52,
+"heard": "t iː",
+"ref_l": "tiɹ",
+"heard_l": "ti",
+"best": "ˈtɪɹ",
+"err": 1,
+"per": 0.333
+},
+{
+"w": "windy",
+"lv": "A2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈwɪndi",
+"ˈwaɪndi"
+],
+"f": "words/audio/en/lex/1k2kvpkxlnj.mp3",
+"dur": 0.64,
+"heard": "w ɪ n d i",
+"ref_l": "wɪndi",
+"heard_l": "wɪndi",
+"best": "ˈwɪndi",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "won",
+"lv": "A2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈwɑn",
+"ˈwʌn"
+],
+"f": "words/audio/en/lex/f1c3r69lsu.mp3",
+"dur": 0.56,
+"heard": "w ʌ n",
+"ref_l": "wʌn",
+"heard_l": "wʌn",
+"best": "ˈwʌn",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "DC",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"правила"
+],
+"ipa": [
+"~ˌdiˈsi"
+],
+"f": "words/audio/en/lex/16gk4q8vq0h.mp3",
+"dur": 0.61,
+"heard": "d iː s iː",
+"ref_l": "disi",
+"heard_l": "disi",
+"best": "~ˌdiˈsi",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "Progress",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈpɹɑˌɡɹɛs",
+"pɹəˈɡɹɛs"
+],
+"f": "words/audio/en/lex/2ahrnkk5lsh.mp3",
+"dur": 0.79,
+"heard": "p ɹ ɑː ɡ ɹ ɛ s",
+"ref_l": "pɹɑɡɹɛs",
+"heard_l": "pɹɑɡɹɛs",
+"best": "ˈpɹɑˌɡɹɛs",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "Thu",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈθu"
+],
+"f": "words/audio/en/lex/15kdsd9xtlo.mp3",
+"dur": 0.45,
+"heard": "θ ɪ l",
+"ref_l": "θu",
+"heard_l": "θɪl",
+"best": "~ˈθu",
+"err": 2,
+"per": 1.0
+},
+{
+"w": "associate",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"əˈsoʊʃiət",
+"əˈsoʊʃiˌeɪt"
+],
+"f": "words/audio/en/lex/kiichzbijw.mp3",
+"dur": 0.72,
+"heard": "ɐ s oʊ ʃ i ə t",
+"ref_l": "əsoʊʃiət",
+"heard_l": "əsoʊʃiət",
+"best": "əˈsoʊʃiət",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "bass",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈbæs",
+"ˈbeɪs"
+],
+"f": "words/audio/en/lex/5yldkumjdp.mp3",
+"dur": 0.66,
+"heard": "b æ",
+"ref_l": "bæs",
+"heard_l": "bæ",
+"best": "ˈbæs",
+"err": 1,
+"per": 0.333
+},
+{
+"w": "bow",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈbaʊ",
+"ˈboʊ"
+],
+"f": "words/audio/en/lex/15yon9r0ffg.mp3",
+"dur": 0.53,
+"heard": "b aʊ",
+"ref_l": "bæʊ",
+"heard_l": "bæʊ",
+"best": "ˈbaʊ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "closer",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈkloʊzɚ",
+"ˈkloʊsɚ"
+],
+"f": "words/audio/en/lex/1johgysizr7.mp3",
+"dur": 0.68,
+"heard": "k l oʊ s ɚ",
+"ref_l": "kloʊsəɹ",
+"heard_l": "kloʊsəɹ",
+"best": "ˈkloʊsɚ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "combine",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"kəmˈbaɪn",
+"ˈkɑmbaɪn"
+],
+"f": "words/audio/en/lex/2f9hwsqsty1.mp3",
+"dur": 0.76,
+"heard": "k ɑː m b aɪ n",
+"ref_l": "kɑmbæɪn",
+"heard_l": "kɑmbæɪn",
+"best": "ˈkɑmbaɪn",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "conflict",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈkɑnflɪkt",
+"kənˈflɪkt"
+],
+"f": "words/audio/en/lex/1dvt7vqf1si.mp3",
+"dur": 0.78,
+"heard": "k ɑː n f l ɛ k t",
+"ref_l": "kɑnflɪkt",
+"heard_l": "kɑnflɛkt",
+"best": "ˈkɑnflɪkt",
+"err": 1,
+"per": 0.125
+},
+{
+"w": "content",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"kənˈtɛnt",
+"ˈkɑntɛnt"
+],
+"f": "words/audio/en/lex/2cjoc3nhttn.mp3",
+"dur": 0.73,
+"heard": "k ɑː n t ɛ n t",
+"ref_l": "kɑntɛnt",
+"heard_l": "kɑntɛnt",
+"best": "ˈkɑntɛnt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "discovery",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"dɪˈskʌvɹi",
+"ˌdɪˈskʌvɹi"
+],
+"f": "words/audio/en/lex/bvrmk1ex4g.mp3",
+"dur": 0.76,
+"heard": "d ɪ s k ʌ v ɹ i",
+"ref_l": "dɪskʌvɹi",
+"heard_l": "dɪskʌvɹi",
+"best": "dɪˈskʌvɹi",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "duty-free",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈdutiˌfɹi"
+],
+"f": "words/audio/en/lex/19xsy1g045d.mp3",
+"dur": 0.76,
+"heard": "d uː ɾ i f ɹ iː",
+"ref_l": "dutifɹi",
+"heard_l": "dutifɹi",
+"best": "~ˈdutiˌfɹi",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "estimate",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈɛstəˌmeɪt",
+"ˈɛstəmət"
+],
+"f": "words/audio/en/lex/2ai585wuf45.mp3",
+"dur": 0.63,
+"heard": "ɛ s t ɪ m ɪ",
+"ref_l": "ɛstəmeɪt",
+"heard_l": "ɛstɪmɪ",
+"best": "ˈɛstəˌmeɪt",
+"err": 3,
+"per": 0.375
+},
+{
+"w": "haha",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈhɑhə"
+],
+"f": "words/audio/en/lex/23p8hma89nf.mp3",
+"dur": 0.65,
+"heard": "x ɑ5 x ɑ5",
+"ref_l": "hɑhə",
+"heard_l": "xɑxɑ",
+"best": "~ˈhɑhə",
+"err": 3,
+"per": 0.75
+},
+{
+"w": "hairdryer",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈhɛɹˌdɹaɪɚ"
+],
+"f": "words/audio/en/lex/4xnr8dspju.mp3",
+"dur": 0.76,
+"heard": "h ɛ d ɹ aɪ ɚ",
+"ref_l": "heɹdɹæiɹ",
+"heard_l": "hɛdɹæiɹ",
+"best": "~ˈhɛɹˌdɹaɪɚ",
+"err": 2,
+"per": 0.25
+},
+{
+"w": "hire",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈhaɪɚ",
+"ˈhaɪɹ"
+],
+"f": "words/audio/en/lex/16dtzb54e9k.mp3",
+"dur": 0.58,
+"heard": "h aɪ ɚ",
+"ref_l": "hæiɹ",
+"heard_l": "hæiɹ",
+"best": "ˈhaɪɚ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "learned",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈlɝnɪd",
+"ˈlɝnd"
+],
+"f": "words/audio/en/lex/ngdmlyeygb.mp3",
+"dur": 0.62,
+"heard": "l ɚ n d",
+"ref_l": "ləɹnd",
+"heard_l": "ləɹnd",
+"best": "ˈlɝnd",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "moderate",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈmɑdɚət",
+"ˈmɑdɚˌeɪt"
+],
+"f": "words/audio/en/lex/kxe6zg5omw.mp3",
+"dur": 0.79,
+"heard": "m ɑː ɾ ɚ ɹ ɪ t",
+"ref_l": "mɑdəɹeɪt",
+"heard_l": "mɑtəɹɪt",
+"best": "ˈmɑdɚˌeɪt",
+"err": 2,
+"per": 0.25
+},
+{
+"w": "object",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"əbˈdʒɛkt",
+"ˈɑbdʒɛkt"
+],
+"f": "words/audio/en/lex/22cgndj55f4.mp3",
+"dur": 0.57,
+"heard": "ɑː b dʒ ɛ k t",
+"ref_l": "ɑbdʒɛkt",
+"heard_l": "ɑbdʒɛkt",
+"best": "ˈɑbdʒɛkt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "offscreen",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˌɔfˈskɹin"
+],
+"f": "words/audio/en/lex/1prvmlkvaag.mp3",
+"dur": 0.78,
+"heard": "ɑː f s k ɹ iː n",
+"ref_l": "ɑfskɹin",
+"heard_l": "ɑfskɹin",
+"best": "~ˌɔfˈskɹin",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "permit",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"pɚˈmɪt",
+"ˈpɝˌmɪt"
+],
+"f": "words/audio/en/lex/pr7fw1uv0d.mp3",
+"dur": 0.67,
+"heard": "p ɚ m ɪ t",
+"ref_l": "pəɹmɪt",
+"heard_l": "pəɹmɪt",
+"best": "pɚˈmɪt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "prayer",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈpɹɛɹ",
+"ˈpɹeɪɚ"
+],
+"f": "words/audio/en/lex/42udffu9s4.mp3",
+"dur": 0.53,
+"heard": "p ɹ eɪ",
+"ref_l": "pɹeɹ",
+"heard_l": "pɹeɪ",
+"best": "ˈpɹɛɹ",
+"err": 1,
+"per": 0.25
+},
+{
+"w": "prehistory",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈpɹɛhɪˌstɔɹi"
+],
+"f": "words/audio/en/lex/2atxeyjev7y.mp3",
+"dur": 0.84,
+"heard": "p ɹ iː h ɪ s t ɚ ɹ i",
+"ref_l": "pɹɛhɪstɑɹi",
+"heard_l": "pɹihɪstəɹi",
+"best": "~ˈpɹɛhɪˌstɔɹi",
+"err": 2,
+"per": 0.2
+},
+{
+"w": "progress",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈpɹɑˌɡɹɛs",
+"pɹəˈɡɹɛs"
+],
+"f": "words/audio/en/lex/2ahrnkk5lsh.mp3",
+"dur": 0.79,
+"heard": "p ɹ ɑː ɡ ɹ ɛ s",
+"ref_l": "pɹɑɡɹɛs",
+"heard_l": "pɹɑɡɹɛs",
+"best": "ˈpɹɑˌɡɹɛs",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "recall",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ɹɪˈkɔl",
+"ˈɹiˌkɔl"
+],
+"f": "words/audio/en/lex/uflou022ky.mp3",
+"dur": 0.67,
+"heard": "ɹ iː k ɑː l",
+"ref_l": "ɹikɑl",
+"heard_l": "ɹikɑl",
+"best": "ˈɹiˌkɔl",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "reject",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ɹɪˈdʒɛkt",
+"ˈɹidʒɛkt"
+],
+"f": "words/audio/en/lex/23dm2eysjr1.mp3",
+"dur": 0.5,
+"heard": "ɹ ɪ dʒ ɛ k",
+"ref_l": "ɹɪdʒɛkt",
+"heard_l": "ɹɪdʒɛk",
+"best": "ɹɪˈdʒɛkt",
+"err": 1,
+"per": 0.143
+},
+{
+"w": "remark",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ɹɪˈmɑɹk",
+"ɹiˈmɑɹk"
+],
+"f": "words/audio/en/lex/r1cs3c27ec.mp3",
+"dur": 0.65,
+"heard": "ɹ ɪ m ɑː k",
+"ref_l": "ɹɪmɑɹk",
+"heard_l": "ɹɪmɑk",
+"best": "ɹɪˈmɑɹk",
+"err": 1,
+"per": 0.167
+},
+{
+"w": "resort",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ɹɪˈzɔɹt",
+"ɹiˈsɔɹt"
+],
+"f": "words/audio/en/lex/dc0hp1w113.mp3",
+"dur": 0.68,
+"heard": "ɹ ɪ z oː t",
+"ref_l": "ɹɪzɑɹt",
+"heard_l": "ɹɪzot",
+"best": "ɹɪˈzɔɹt",
+"err": 2,
+"per": 0.333
+},
+{
+"w": "rewrite",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ɹiˈɹaɪt",
+"ˈɹiˌɹaɪt"
+],
+"f": "words/audio/en/lex/20jrtb10c5g.mp3",
+"dur": 0.76,
+"heard": "ɹ iː ɹ aɪ t",
+"ref_l": "ɹiɹæɪt",
+"heard_l": "ɹiɹæɪt",
+"best": "ɹiˈɹaɪt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "sendoff",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈsɛnˌdɔf"
+],
+"f": "words/audio/en/lex/an97l0sryb.mp3",
+"dur": 0.65,
+"heard": "s ɛ n d ɔ f",
+"ref_l": "sɛndɑf",
+"heard_l": "sɛndɑf",
+"best": "~ˈsɛnˌdɔf",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "sour",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈsaʊɚ",
+"ˈsaʊɹ"
+],
+"f": "words/audio/en/lex/s3l7f8sh5p.mp3",
+"dur": 0.64,
+"heard": "s aʊ ɚ",
+"ref_l": "sæuɹ",
+"heard_l": "sæuɹ",
+"best": "ˈsaʊɚ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "stepbrother",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈstɛpˌbɹɔðɚ"
+],
+"f": "words/audio/en/lex/l7wj5xbip4.mp3",
+"dur": 0.8,
+"heard": "s t ɛ p b ɹ ʌ ð ɚ",
+"ref_l": "stɛpbɹɑðəɹ",
+"heard_l": "stɛpbɹʌðəɹ",
+"best": "~ˈstɛpˌbɹɔðɚ",
+"err": 1,
+"per": 0.1
+},
+{
+"w": "summerhouse",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈsʌmɚˌhaʊs"
+],
+"f": "words/audio/en/lex/swbodwor0o.mp3",
+"dur": 0.87,
+"heard": "s ʌ m ɚ h aʊ s",
+"ref_l": "sʌməɹhæʊs",
+"heard_l": "sʌməɹhæʊs",
+"best": "~ˈsʌmɚˌhaʊs",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "summit",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈsʌmət",
+"ˈsʌmɪt"
+],
+"f": "words/audio/en/lex/qx9ywqhv0j.mp3",
+"dur": 0.7,
+"heard": "s a m ɪ t",
+"ref_l": "sʌmɪt",
+"heard_l": "sæmɪt",
+"best": "ˈsʌmɪt",
+"err": 1,
+"per": 0.2
+},
+{
+"w": "suspect",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈsʌˌspɛkt",
+"səˈspɛkt"
+],
+"f": "words/audio/en/lex/1fjrdg25ucp.mp3",
+"dur": 0.75,
+"heard": "s a s p ɛ k t",
+"ref_l": "səspɛkt",
+"heard_l": "sæspɛkt",
+"best": "səˈspɛkt",
+"err": 1,
+"per": 0.143
+},
+{
+"w": "tableland",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈteɪbəˌlænd"
+],
+"f": "words/audio/en/lex/1c1rzqvnduf.mp3",
+"dur": 0.79,
+"heard": "t eɪ b ɚ l æ n d",
+"ref_l": "teɪbəlænd",
+"heard_l": "teɪbəɹlænd",
+"best": "~ˈteɪbəˌlænd",
+"err": 1,
+"per": 0.111
+},
+{
+"w": "transfer",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"tɹænsˈfɝ",
+"ˈtɹænsfɚ"
+],
+"f": "words/audio/en/lex/bqq1fxlzhr.mp3",
+"dur": 0.75,
+"heard": "t ɹ æ n s f ɚ",
+"ref_l": "tɹænsfəɹ",
+"heard_l": "tɹænsfəɹ",
+"best": "tɹænsˈfɝ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "transform",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"tɹænsˈfɔɹm",
+"ˈtɹænsfɔɹm"
+],
+"f": "words/audio/en/lex/2gfa4k6i927.mp3",
+"dur": 0.85,
+"heard": "t ɹ æ n s f oː m",
+"ref_l": "tɹænsfɑɹm",
+"heard_l": "tɹænsfom",
+"best": "tɹænsˈfɔɹm",
+"err": 2,
+"per": 0.222
+},
+{
+"w": "transport",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"tɹænˈspɔɹt",
+"ˈtɹænspɔɹt"
+],
+"f": "words/audio/en/lex/ntbcul38rx.mp3",
+"dur": 0.84,
+"heard": "t ɹ æ n s p oʊ t",
+"ref_l": "tɹænspɑɹt",
+"heard_l": "tɹænspoʊt",
+"best": "tɹænˈspɔɹt",
+"err": 2,
+"per": 0.222
+},
+{
+"w": "walkover",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈwɔˌkoʊvɚ"
+],
+"f": "words/audio/en/lex/1smi6y5nqwl.mp3",
+"dur": 0.73,
+"heard": "w ɑː k oː v ɚ",
+"ref_l": "wɑkoʊvəɹ",
+"heard_l": "wɑkovəɹ",
+"best": "~ˈwɔˌkoʊvɚ",
+"err": 1,
+"per": 0.125
+},
+{
+"w": "windsurfing",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈwɪndˌsɝfɪŋ"
+],
+"f": "words/audio/en/lex/185l00lo1tv.mp3",
+"dur": 0.84,
+"heard": "w ɪ n z ɚ f ɪ ŋ",
+"ref_l": "wɪndsəɹfɪŋ",
+"heard_l": "wɪnzəɹfɪŋ",
+"best": "~ˈwɪndˌsɝfɪŋ",
+"err": 2,
+"per": 0.2
+},
+{
+"w": "wire",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈwaɪɚ",
+"ˈwaɪɹ"
+],
+"f": "words/audio/en/lex/1tmwmfqwfvq.mp3",
+"dur": 0.56,
+"heard": "w aɪ ɚ",
+"ref_l": "wæiɹ",
+"heard_l": "wæiɹ",
+"best": "ˈwaɪɚ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "worldbuilding",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈwɝldˌbɪldɪŋ"
+],
+"f": "words/audio/en/lex/suvhi6tc72.mp3",
+"dur": 0.88,
+"heard": "w ɚ d b ɪ l d ɪ ŋ",
+"ref_l": "wəɹldbɪldɪŋ",
+"heard_l": "wəɹdbɪldɪŋ",
+"best": "~ˈwɝldˌbɪldɪŋ",
+"err": 1,
+"per": 0.091
+},
+{
+"w": "wound",
+"lv": "B1",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈwund",
+"ˈwaʊnd"
+],
+"f": "words/audio/en/lex/24232bxxbqf.mp3",
+"dur": 0.65,
+"heard": "w ɚ n d",
+"ref_l": "wæʊnd",
+"heard_l": "wəɹnd",
+"best": "ˈwaʊnd",
+"err": 2,
+"per": 0.4
+},
+{
+"w": "AC",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"правила"
+],
+"ipa": [
+"~ˈeɪˈsi"
+],
+"f": "words/audio/en/lex/28nyh0rpz3f.mp3",
+"dur": 0.58,
+"heard": "eɪ s iː",
+"ref_l": "eɪsi",
+"heard_l": "eɪsi",
+"best": "~ˈeɪˈsi",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "BTW",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"правила"
+],
+"ipa": [
+"~ˌbiˌtiˈdʌbəlju"
+],
+"f": "words/audio/en/lex/vem8a5h380.mp3",
+"dur": 0.86,
+"heard": "b iː t i d ʌ b j uː",
+"ref_l": "bitidʌbəlju",
+"heard_l": "bitidʌbju",
+"best": "~ˌbiˌtiˈdʌbəlju",
+"err": 2,
+"per": 0.182
+},
+{
+"w": "CEO",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"правила"
+],
+"ipa": [
+"~ˈsiˌiˈoʊ"
+],
+"f": "words/audio/en/lex/21y8e4y8cez.mp3",
+"dur": 0.72,
+"heard": "s i5 j ɑu5",
+"ref_l": "siioʊ",
+"heard_l": "sijɑu",
+"best": "~ˈsiˌiˈoʊ",
+"err": 3,
+"per": 0.6
+},
+{
+"w": "FC",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"правила"
+],
+"ipa": [
+"~ˌɛfˈsi"
+],
+"f": "words/audio/en/lex/1tuf4a0jyri.mp3",
+"dur": 0.62,
+"heard": "ɛ f s iː",
+"ref_l": "ɛfsi",
+"heard_l": "ɛfsi",
+"best": "~ˌɛfˈsi",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "IDK",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"правила"
+],
+"ipa": [
+"~ˌaɪˌdiˈkeɪ"
+],
+"f": "words/audio/en/lex/2ff9g40i9ra.mp3",
+"dur": 0.62,
+"heard": "aɪ d iː k eː",
+"ref_l": "æɪdikeɪ",
+"heard_l": "æɪdike",
+"best": "~ˌaɪˌdiˈkeɪ",
+"err": 1,
+"per": 0.143
+},
+{
+"w": "MP",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"правила"
+],
+"ipa": [
+"~ˌɛmˈpi"
+],
+"f": "words/audio/en/lex/1iwj49b2te4.mp3",
+"dur": 0.58,
+"heard": "ɛ m p i",
+"ref_l": "ɛmpi",
+"heard_l": "ɛmpi",
+"best": "~ˌɛmˈpi",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "NBC",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"правила"
+],
+"ipa": [
+"~ˈɛnˌbiˈsi"
+],
+"f": "words/audio/en/lex/2h6lf34ue9.mp3",
+"dur": 0.83,
+"heard": "ɛ n b iː s iː",
+"ref_l": "ɛnbisi",
+"heard_l": "ɛnbisi",
+"best": "~ˈɛnˌbiˈsi",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "OL",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"правила"
+],
+"ipa": [
+"~ˌoʊˈɛl"
+],
+"f": "words/audio/en/lex/n62t0c7rbr.mp3",
+"dur": 0.55,
+"heard": "oʊ ɛ l",
+"ref_l": "oʊɛl",
+"heard_l": "oʊɛl",
+"best": "~ˌoʊˈɛl",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "PS",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"правила"
+],
+"ipa": [
+"~ˌpiˈɛs"
+],
+"f": "words/audio/en/lex/1jqkmvavo1j.mp3",
+"dur": 0.73,
+"heard": "p i e s s",
+"ref_l": "piɛs",
+"heard_l": "piess",
+"best": "~ˌpiˈɛs",
+"err": 2,
+"per": 0.5
+},
+{
+"w": "WTF",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"правила"
+],
+"ipa": [
+"~ˌdʌbəljuˌtiˈɛf"
+],
+"f": "words/audio/en/lex/1zbzfft2yj9.mp3",
+"dur": 0.9,
+"heard": "d ʌ b iː j uː t iː æ f",
+"ref_l": "dʌbəljutiɛf",
+"heard_l": "dʌbijutiæf",
+"best": "~ˌdʌbəljuˌtiˈɛf",
+"err": 3,
+"per": 0.273
+},
+{
+"w": "abuse",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"əˈbjuz",
+"əˈbjus"
+],
+"f": "words/audio/en/lex/1tdy48l601.mp3",
+"dur": 0.77,
+"heard": "ɐ b j uː s",
+"ref_l": "əbjus",
+"heard_l": "əbjus",
+"best": "əˈbjus",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "addict",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈæˌdɪkt",
+"əˈdɪkt"
+],
+"f": "words/audio/en/lex/29wpra4qfrv.mp3",
+"dur": 0.68,
+"heard": "a d ɛ k t",
+"ref_l": "ædɪkt",
+"heard_l": "ædɛkt",
+"best": "ˈæˌdɪkt",
+"err": 1,
+"per": 0.2
+},
+{
+"w": "advocate",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈædvəkət",
+"ˈædvəˌkeɪt"
+],
+"f": "words/audio/en/lex/1vrg04xa8x9.mp3",
+"dur": 0.74,
+"heard": "a d v ə k ɛ t",
+"ref_l": "ædvəkət",
+"heard_l": "ædvəkɛt",
+"best": "ˈædvəkət",
+"err": 1,
+"per": 0.143
+},
+{
+"w": "affiliate",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"əˈfɪliˌeɪt",
+"əˈfɪliət"
+],
+"f": "words/audio/en/lex/1piowoiocyt.mp3",
+"dur": 0.75,
+"heard": "ɐ f ɪ l ɪ ə t",
+"ref_l": "əfɪliət",
+"heard_l": "əfɪlɪət",
+"best": "əˈfɪliət",
+"err": 1,
+"per": 0.143
+},
+{
+"w": "allied",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈæˌlaɪd",
+"əˈlaɪd"
+],
+"f": "words/audio/en/lex/o7rs3r5xl2.mp3",
+"dur": 0.65,
+"heard": "æ l aɪ d",
+"ref_l": "ælæɪd",
+"heard_l": "ælæɪd",
+"best": "ˈæˌlaɪd",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "alternate",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈɔltɚnət",
+"ˈɔltɚˌneɪt"
+],
+"f": "words/audio/en/lex/dlzgxrlw75.mp3",
+"dur": 0.82,
+"heard": "ɑː l t ɚ n eɪ t",
+"ref_l": "ɑltəɹneɪt",
+"heard_l": "ɑltəɹneɪt",
+"best": "ˈɔltɚˌneɪt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "animate",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈænəmət",
+"ˈænəˌmeɪt"
+],
+"f": "words/audio/en/lex/acyn35i10x.mp3",
+"dur": 0.7,
+"heard": "æ n ɪ m ɪ t",
+"ref_l": "ænəmeɪt",
+"heard_l": "ænɪmɪt",
+"best": "ˈænəˌmeɪt",
+"err": 2,
+"per": 0.286
+},
+{
+"w": "anticipation",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ænˌtɪsəˈpeɪʃən",
+"æntɪsəˈpeɪʃən"
+],
+"f": "words/audio/en/lex/1ltkh4ey6o8.mp3",
+"dur": 1.02,
+"heard": "æ n t ɪ s ɪ p eɪ ʃ ə n",
+"ref_l": "æntɪsəpeɪʃən",
+"heard_l": "æntɪsɪpeɪʃən",
+"best": "ænˌtɪsəˈpeɪʃən",
+"err": 1,
+"per": 0.083
+},
+{
+"w": "approximate",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"əˈpɹɑksəmət",
+"əˈpɹɑksəˌmeɪt"
+],
+"f": "words/audio/en/lex/5dima46egp.mp3",
+"dur": 0.83,
+"heard": "ɐ p ɹ ɑː k s ɪ m ɪ t",
+"ref_l": "əpɹɑksəmeɪt",
+"heard_l": "əpɹɑksɪmɪt",
+"best": "əˈpɹɑksəˌmeɪt",
+"err": 2,
+"per": 0.182
+},
+{
+"w": "articulate",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ɑɹˈtɪkjələt",
+"ɑɹˈtɪkjəˌleɪt"
+],
+"f": "words/audio/en/lex/fflha47wkr.mp3",
+"dur": 0.73,
+"heard": "aɪ t ɪ k j l ə t",
+"ref_l": "ɑɹtɪkjələt",
+"heard_l": "æɪtɪkjlət",
+"best": "ɑɹˈtɪkjələt",
+"err": 3,
+"per": 0.3
+},
+{
+"w": "bedsheet",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈbɛdˌʃit"
+],
+"f": "words/audio/en/lex/2a33gla7j8y.mp3",
+"dur": 0.72,
+"heard": "b ɛ d ʃ ʃ iː t",
+"ref_l": "bɛdʃit",
+"heard_l": "bɛdʃʃit",
+"best": "~ˈbɛdˌʃit",
+"err": 1,
+"per": 0.167
+},
+{
+"w": "breakdancing",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈbɹeɪkˌdænsɪŋ"
+],
+"f": "words/audio/en/lex/e2kzsy41rp.mp3",
+"dur": 0.91,
+"heard": "b ɹ eɪ k d æ n s ɪ ŋ",
+"ref_l": "bɹeɪkdænsɪŋ",
+"heard_l": "bɹeɪkdænsɪŋ",
+"best": "~ˈbɹeɪkˌdænsɪŋ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "catchphrase",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈkætʃˌfɹeɪz"
+],
+"f": "words/audio/en/lex/y4fe8g8vnx.mp3",
+"dur": 0.84,
+"heard": "k æ tʃ ɹ eɪ z",
+"ref_l": "kætʃfɹeɪz",
+"heard_l": "kætʃɹeɪz",
+"best": "~ˈkætʃˌfɹeɪz",
+"err": 1,
+"per": 0.111
+},
+{
+"w": "chickenshit",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈtʃɪkənˌʃɪt"
+],
+"f": "words/audio/en/lex/12nsk5ii7jm.mp3",
+"dur": 0.68,
+"heard": "tʃ ɪ k ə n ʃ ɛ",
+"ref_l": "tʃɪkənʃɪt",
+"heard_l": "tʃɪkənʃɛ",
+"best": "~ˈtʃɪkənˌʃɪt",
+"err": 2,
+"per": 0.222
+},
+{
+"w": "cocksure",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈkɑkʃɚ"
+],
+"f": "words/audio/en/lex/18rb7m5xg4d.mp3",
+"dur": 0.66,
+"heard": "k ɑː k ʃ ɚ",
+"ref_l": "kɑkʃəɹ",
+"heard_l": "kɑkʃəɹ",
+"best": "~ˈkɑkʃɚ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "compact",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈkɑmpækt",
+"kəmˈpækt"
+],
+"f": "words/audio/en/lex/25ddg4aiavz.mp3",
+"dur": 0.79,
+"heard": "k ɑː m p æ k t",
+"ref_l": "kɑmpækt",
+"heard_l": "kɑmpækt",
+"best": "ˈkɑmpækt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "compress",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"kəmˈpɹɛs",
+"ˈkɑmpɹɛs"
+],
+"f": "words/audio/en/lex/2bqb813k1jo.mp3",
+"dur": 0.77,
+"heard": "k ə m p ɹ ɛ s",
+"ref_l": "kəmpɹɛs",
+"heard_l": "kəmpɹɛs",
+"best": "kəmˈpɹɛs",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "conman",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈkɑnmən"
+],
+"f": "words/audio/en/lex/1uwolm2c41w.mp3",
+"dur": 0.71,
+"heard": "k ɑː m ɪ n n",
+"ref_l": "kɑnmən",
+"heard_l": "kɑmɪnn",
+"best": "~ˈkɑnmən",
+"err": 3,
+"per": 0.5
+},
+{
+"w": "console",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"kənˈsoʊl",
+"ˈkɑnsoʊl"
+],
+"f": "words/audio/en/lex/ymp463zjwj.mp3",
+"dur": 0.68,
+"heard": "k a5 n ts onɡ5",
+"ref_l": "kənsoʊl",
+"heard_l": "kæntsonɡ",
+"best": "kənˈsoʊl",
+"err": 4,
+"per": 0.571
+},
+{
+"w": "contract",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈkɑnˌtɹækt",
+"kənˈtɹækt"
+],
+"f": "words/audio/en/lex/1exzi9mpb2p.mp3",
+"dur": 0.78,
+"heard": "k ɑː n t ɹ æ k t",
+"ref_l": "kɑntɹækt",
+"heard_l": "kɑntɹækt",
+"best": "ˈkɑnˌtɹækt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "converse",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"kənˈvɝs",
+"ˈkɑnvɚs"
+],
+"f": "words/audio/en/lex/z7jgfl3knp.mp3",
+"dur": 0.85,
+"heard": "k ɑː n v ɚ s",
+"ref_l": "kɑnvəɹs",
+"heard_l": "kɑnvəɹs",
+"best": "ˈkɑnvɚs",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "convert",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈkɑnvɚt",
+"kənˈvɝt"
+],
+"f": "words/audio/en/lex/1vl7pmvjqj9.mp3",
+"dur": 0.7,
+"heard": "k ə n v ɚ t",
+"ref_l": "kənvəɹt",
+"heard_l": "kənvəɹt",
+"best": "kənˈvɝt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "cybercafé",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈsaɪbɚˌkeɪfəl"
+],
+"f": "words/audio/en/lex/1phnnnixdrm.mp3",
+"dur": 0.99,
+"heard": "s aɪ b ɚ k æ f eɪ",
+"ref_l": "sæɪbəɹkeɪfəl",
+"heard_l": "sæɪbəɹkæfeɪ",
+"best": "~ˈsaɪbɚˌkeɪfəl",
+"err": 4,
+"per": 0.333
+},
+{
+"w": "cybercrime",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈsaɪbɚˌkɹaɪm"
+],
+"f": "words/audio/en/lex/1ipo6swq1z9.mp3",
+"dur": 0.87,
+"heard": "s aɪ b ɚ k ɹ aɪ m",
+"ref_l": "sæɪbəɹkɹæɪm",
+"heard_l": "sæɪbəɹkɹæɪm",
+"best": "~ˈsaɪbɚˌkɹaɪm",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "desirable",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"dɪˈzaɪɹəbəl",
+"dɪˈzaɪɚəbəl"
+],
+"f": "words/audio/en/lex/198eje7xawq.mp3",
+"dur": 0.82,
+"heard": "d ɪ z aɪ ɹ ə b ɚ",
+"ref_l": "dɪzæiɹəbəl",
+"heard_l": "dɪzæiɹəbəɹ",
+"best": "dɪˈzaɪɹəbəl",
+"err": 1,
+"per": 0.1
+},
+{
+"w": "digest",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"daɪˈdʒɛst",
+"ˈdaɪdʒɛst"
+],
+"f": "words/audio/en/lex/1oebzgfz05k.mp3",
+"dur": 0.81,
+"heard": "d aɪ dʒ ɛ s t",
+"ref_l": "dæɪdʒɛst",
+"heard_l": "dæɪdʒɛst",
+"best": "daɪˈdʒɛst",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "dove",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈdʌv",
+"ˈdoʊv"
+],
+"f": "words/audio/en/lex/17za4fh24nv.mp3",
+"dur": 0.46,
+"heard": "d a v",
+"ref_l": "dʌv",
+"heard_l": "dæv",
+"best": "ˈdʌv",
+"err": 1,
+"per": 0.333
+},
+{
+"w": "exactness",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ɪɡˈzæktnəs"
+],
+"f": "words/audio/en/lex/1ucwcgygw5z.mp3",
+"dur": 0.97,
+"heard": "ɛ ɡ z æ k t n ɪ s",
+"ref_l": "ɪɡzæktnəs",
+"heard_l": "ɛɡzæktnɪs",
+"best": "~ɪɡˈzæktnəs",
+"err": 2,
+"per": 0.222
+},
+{
+"w": "extract",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ɪkˈstɹækt",
+"ˈɛkˌstɹækt"
+],
+"f": "words/audio/en/lex/l449qdnvw9.mp3",
+"dur": 0.83,
+"heard": "ɛ k s t ɹ æ k t",
+"ref_l": "ɛkstɹækt",
+"heard_l": "ɛkstɹækt",
+"best": "ˈɛkˌstɹækt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "generalisation",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˌdʒɛnɚəlɪˈzeɪʃən"
+],
+"f": "words/audio/en/lex/2428lrciahb.mp3",
+"dur": 1.09,
+"heard": "dʒ ɛ n ɹ ə l ɪ z eɪ ʃ ə n",
+"ref_l": "dʒɛnəɹəlɪzeɪʃən",
+"heard_l": "dʒɛnɹəlɪzeɪʃən",
+"best": "~ˌdʒɛnɚəlɪˈzeɪʃən",
+"err": 1,
+"per": 0.067
+},
+{
+"w": "import",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˌɪmˈpɔɹt",
+"ˈɪmˌpɔɹt"
+],
+"f": "words/audio/en/lex/amc8sqnnuo.mp3",
+"dur": 0.69,
+"heard": "ɪ m p oː t",
+"ref_l": "ɪmpɑɹt",
+"heard_l": "ɪmpot",
+"best": "ˌɪmˈpɔɹt",
+"err": 2,
+"per": 0.333
+},
+{
+"w": "insert",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˌɪnˈsɝt",
+"ˈɪnˌsɝt"
+],
+"f": "words/audio/en/lex/gxpcirwqjn.mp3",
+"dur": 0.66,
+"heard": "ɪ n s ɚ t",
+"ref_l": "ɪnsəɹt",
+"heard_l": "ɪnsəɹt",
+"best": "ˌɪnˈsɝt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "inspiring",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˌɪnˈspaɪɹɪŋ",
+"ˌɪnˈspaɪɚɪŋ"
+],
+"f": "words/audio/en/lex/5pm7x45bt2.mp3",
+"dur": 0.85,
+"heard": "ɪ n s p aɪ ɹ ɪ ŋ",
+"ref_l": "ɪnspæiɹɪŋ",
+"heard_l": "ɪnspæiɹɪŋ",
+"best": "ˌɪnˈspaɪɹɪŋ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "insult",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˌɪnˈsʌlt",
+"ˈɪnˌsʌlt"
+],
+"f": "words/audio/en/lex/k0m063r250.mp3",
+"dur": 0.73,
+"heard": "ɪ n s ɔ l t",
+"ref_l": "ɪnsʌlt",
+"heard_l": "ɪnsɑlt",
+"best": "ˈɪnˌsʌlt",
+"err": 1,
+"per": 0.167
+},
+{
+"w": "nonexistence",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~nɑnɪɡˈzɪstəns"
+],
+"f": "words/audio/en/lex/193v9w02cl9.mp3",
+"dur": 1.07,
+"heard": "n ɔ n ɛ ɡ z ɪ s t ə n s",
+"ref_l": "nɑnɪɡzɪstəns",
+"heard_l": "nɑnɛɡzɪstəns",
+"best": "~nɑnɪɡˈzɪstəns",
+"err": 1,
+"per": 0.083
+},
+{
+"w": "nonzero",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~nɑnˈzɛɹoʊ"
+],
+"f": "words/audio/en/lex/129wbkt99r3.mp3",
+"dur": 0.83,
+"heard": "n ɑː n z ɪ ɹ oʊ",
+"ref_l": "nɑnzeɹoʊ",
+"heard_l": "nɑnziɹoʊ",
+"best": "~nɑnˈzɛɹoʊ",
+"err": 1,
+"per": 0.125
+},
+{
+"w": "octal",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈɑktəl"
+],
+"f": "words/audio/en/lex/1boc8fq91i.mp3",
+"dur": 0.66,
+"heard": "a k t ɔ l",
+"ref_l": "ɑktəl",
+"heard_l": "æktɑl",
+"best": "~ˈɑktəl",
+"err": 2,
+"per": 0.4
+},
+{
+"w": "pawnbroker",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈpɔnˌbɹoʊkɚ"
+],
+"f": "words/audio/en/lex/cer6jfd7sm.mp3",
+"dur": 0.82,
+"heard": "p ɑː n b ɹ oː k ɚ",
+"ref_l": "pɑnbɹoʊkəɹ",
+"heard_l": "pɑnbɹokəɹ",
+"best": "~ˈpɔnˌbɹoʊkɚ",
+"err": 1,
+"per": 0.1
+},
+{
+"w": "project",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈpɹɑdʒɛkt",
+"pɹəˈdʒɛkt"
+],
+"f": "words/audio/en/lex/2bupf85j3zx.mp3",
+"dur": 0.55,
+"heard": "p ɹ ɑː dʒ ɛ k t",
+"ref_l": "pɹɑdʒɛkt",
+"heard_l": "pɹɑdʒɛkt",
+"best": "ˈpɹɑdʒɛkt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "quarterfinal",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈkwɔɹtɚfɪnəl"
+],
+"f": "words/audio/en/lex/1je5d32hv7f.mp3",
+"dur": 0.82,
+"heard": "k w oː ɾ ɚ f aɪ n ə",
+"ref_l": "kwɑɹtəɹfɪnəl",
+"heard_l": "kwotəɹfæɪnə",
+"best": "~ˈkwɔɹtɚfɪnəl",
+"err": 4,
+"per": 0.333
+},
+{
+"w": "rebel",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˈɹɛbəl",
+"ɹɪˈbɛl"
+],
+"f": "words/audio/en/lex/2akkrk9e679.mp3",
+"dur": 0.6,
+"heard": "ɹ ɛ b ɚ",
+"ref_l": "ɹɛbəl",
+"heard_l": "ɹɛbəɹ",
+"best": "ˈɹɛbəl",
+"err": 1,
+"per": 0.2
+},
+{
+"w": "recollect",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ˌɹɛkəˈlɛkt",
+"ˌɹikəˈlɛkt"
+],
+"f": "words/audio/en/lex/1pg0z7rvwms.mp3",
+"dur": 0.83,
+"heard": "ɹ ɛ k ə l ɛ k t",
+"ref_l": "ɹɛkəlɛkt",
+"heard_l": "ɹɛkəlɛkt",
+"best": "ˌɹɛkəˈlɛkt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "reprove",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ɹiˈpɹuv"
+],
+"f": "words/audio/en/lex/19wp805jciu.mp3",
+"dur": 0.64,
+"heard": "ɹ ɪ p ɹ uː v",
+"ref_l": "ɹipɹuv",
+"heard_l": "ɹɪpɹuv",
+"best": "~ɹiˈpɹuv",
+"err": 1,
+"per": 0.167
+},
+{
+"w": "resume",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"омограф"
+],
+"ipa": [
+"ɹɪˈzum",
+"ˈɹɛzəˌmeɪ"
+],
+"f": "words/audio/en/lex/bafiyhcsiy.mp3",
+"dur": 0.66,
+"heard": "ɹ ɛ z ɪ l",
+"ref_l": "ɹɛzəmeɪ",
+"heard_l": "ɹɛzɪl",
+"best": "ˈɹɛzəˌmeɪ",
+"err": 4,
+"per": 0.571
+},
+{
+"w": "smallmouth",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈsmɔlˌmaʊθ"
+],
+"f": "words/audio/en/lex/h9j3i2v7er.mp3",
+"dur": 0.66,
+"heard": "s m ɔ l m ɛ θ",
+"ref_l": "smɑlmæʊθ",
+"heard_l": "smɑlmɛθ",
+"best": "~ˈsmɔlˌmaʊθ",
+"err": 2,
+"per": 0.25
+},
+{
+"w": "stillbirth",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈstɪlˌbɝθ"
+],
+"f": "words/audio/en/lex/1ipgjsnf3qy.mp3",
+"dur": 0.75,
+"heard": "s t ɪ l b ɚ θ",
+"ref_l": "stɪlbəɹθ",
+"heard_l": "stɪlbəɹθ",
+"best": "~ˈstɪlˌbɝθ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "subcategory",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~səbˈkætəˌɡɔɹi"
+],
+"f": "words/audio/en/lex/2a52vfsl7it.mp3",
+"dur": 0.96,
+"heard": "s ʌ b k ɾ ɛ ɡ oː ɹ i",
+"ref_l": "səbkætəɡɑɹi",
+"heard_l": "sʌbktɛɡɑɹi",
+"best": "~səbˈkætəˌɡɔɹi",
+"err": 3,
+"per": 0.273
+},
+{
+"w": "supermoon",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈsupɚˌmun"
+],
+"f": "words/audio/en/lex/1egvumo0yib.mp3",
+"dur": 0.81,
+"heard": "s iː p ɚ m ɪ l n",
+"ref_l": "supəɹmun",
+"heard_l": "sipəɹmɪln",
+"best": "~ˈsupɚˌmun",
+"err": 3,
+"per": 0.375
+},
+{
+"w": "taillight",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈteɪˌlaɪt"
+],
+"f": "words/audio/en/lex/11811bqn0qr.mp3",
+"dur": 0.76,
+"heard": "t eɪ l aɪ t",
+"ref_l": "teɪlæɪt",
+"heard_l": "teɪlæɪt",
+"best": "~ˈteɪˌlaɪt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "unselfish",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ənˈsɛlfɪʃ"
+],
+"f": "words/audio/en/lex/1us818380ap.mp3",
+"dur": 0.94,
+"heard": "a n s ɛ l f ɪ ʃ",
+"ref_l": "ənsɛlfɪʃ",
+"heard_l": "ænsɛlfɪʃ",
+"best": "~ənˈsɛlfɪʃ",
+"err": 1,
+"per": 0.125
+},
+{
+"w": "untalented",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˌʌntəˈlɛntɪd"
+],
+"f": "words/audio/en/lex/1dc1z5jk486.mp3",
+"dur": 0.9,
+"heard": "ʌ n t æ l ɪ t ɪ d",
+"ref_l": "ʌntəlɛntɪd",
+"heard_l": "ʌntælɪtɪd",
+"best": "~ˌʌntəˈlɛntɪd",
+"err": 3,
+"per": 0.3
+},
+{
+"w": "uppercase",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈʌpɚˌkeɪs"
+],
+"f": "words/audio/en/lex/7nhomwia0f.mp3",
+"dur": 0.85,
+"heard": "ʌ p ɚ k eɪ s",
+"ref_l": "ʌpəɹkeɪs",
+"heard_l": "ʌpəɹkeɪs",
+"best": "~ˈʌpɚˌkeɪs",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "waistcoat",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈweɪstˌkoʊt"
+],
+"f": "words/audio/en/lex/tl31d50hg3.mp3",
+"dur": 0.7,
+"heard": "w eɪ t k oʊ t",
+"ref_l": "weɪstkoʊt",
+"heard_l": "weɪtkoʊt",
+"best": "~ˈweɪstˌkoʊt",
+"err": 1,
+"per": 0.111
+},
+{
+"w": "watchtower",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈwɑtʃˌtaʊɚ"
+],
+"f": "words/audio/en/lex/t02r0xtlx8.mp3",
+"dur": 0.87,
+"heard": "w ɑː tʃ t aʊ ɚ",
+"ref_l": "wɑtʃtæuɹ",
+"heard_l": "wɑtʃtæuɹ",
+"best": "~ˈwɑtʃˌtaʊɚ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "waterhole",
+"lv": "B2",
+"grp": "риск",
+"r": [
+"модель"
+],
+"ipa": [
+"~ˈwɔtɚˌhoʊl"
+],
+"f": "words/audio/en/lex/m6skkzbpkc.mp3",
+"dur": 0.74,
+"heard": "w ɑː ɾ ɚ h oː l",
+"ref_l": "wɑtəɹhoʊl",
+"heard_l": "wɑtəɹhol",
+"best": "~ˈwɔtɚˌhoʊl",
+"err": 1,
+"per": 0.111
+},
+{
+"w": "consistent",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"kənˈsɪstənt"
+],
+"f": "words/audio/en/lex/1eb420wcegd.mp3",
+"dur": 0.74,
+"heard": "k ə n s ɪ s t ə n t",
+"ref_l": "kənsɪstənt",
+"heard_l": "kənsɪstənt",
+"best": "kənˈsɪstənt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "affect",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"əˈfɛkt"
+],
+"f": "words/audio/en/lex/vrgoslifli.mp3",
+"dur": 0.64,
+"heard": "ə f ɛ k t",
+"ref_l": "əfɛkt",
+"heard_l": "əfɛkt",
+"best": "əˈfɛkt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "frog",
+"lv": "A1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈfɹɑɡ"
+],
+"f": "words/audio/en/lex/23x5tku6h17.mp3",
+"dur": 0.51,
+"heard": "f ɹ ɑː ɡ",
+"ref_l": "fɹɑɡ",
+"heard_l": "fɹɑɡ",
+"best": "ˈfɹɑɡ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "preference",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈpɹɛfɚəns"
+],
+"f": "words/audio/en/lex/e5o7ulsl4t.mp3",
+"dur": 0.8,
+"heard": "p ɹ ɛ f ɹ ə n s",
+"ref_l": "pɹɛfəɹəns",
+"heard_l": "pɹɛfɹəns",
+"best": "ˈpɹɛfɚəns",
+"err": 1,
+"per": 0.111
+},
+{
+"w": "hear",
+"lv": "A1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈhiɹ"
+],
+"f": "words/audio/en/lex/25c65pqmqm9.mp3",
+"dur": 0.51,
+"heard": "x i5",
+"ref_l": "hiɹ",
+"heard_l": "xi",
+"best": "ˈhiɹ",
+"err": 2,
+"per": 0.667
+},
+{
+"w": "quarrelsome",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈkwɔɹəlsəm"
+],
+"f": "words/audio/en/lex/1wk0yl8pq8t.mp3",
+"dur": 0.72,
+"heard": "k w ʌ ɹ l s ə m",
+"ref_l": "kwɑɹəlsəm",
+"heard_l": "kwʌɹlsəm",
+"best": "ˈkwɔɹəlsəm",
+"err": 2,
+"per": 0.222
+},
+{
+"w": "curiosity",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˌkjʊɹiˈɑsəti"
+],
+"f": "words/audio/en/lex/q3j8jrjws7.mp3",
+"dur": 0.91,
+"heard": "k uː ɹ i ɑː s ɪ ɾ i",
+"ref_l": "kjuɹiɑsəti",
+"heard_l": "kuɹiɑsɪti",
+"best": "ˌkjʊɹiˈɑsəti",
+"err": 2,
+"per": 0.2
+},
+{
+"w": "jealous",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈdʒɛləs"
+],
+"f": "words/audio/en/lex/1jzyd6a29s0.mp3",
+"dur": 0.67,
+"heard": "dʒ ɛ l ɪ s",
+"ref_l": "dʒɛləs",
+"heard_l": "dʒɛlɪs",
+"best": "ˈdʒɛləs",
+"err": 1,
+"per": 0.167
+},
+{
+"w": "lap",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈlæp"
+],
+"f": "words/audio/en/lex/1ld3fn3wq7p.mp3",
+"dur": 0.42,
+"heard": "l a",
+"ref_l": "læp",
+"heard_l": "læ",
+"best": "ˈlæp",
+"err": 1,
+"per": 0.333
+},
+{
+"w": "curtain",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈkɝtən"
+],
+"f": "words/audio/en/lex/vc15uy9bcv.mp3",
+"dur": 0.58,
+"heard": "k i.5 t ə n",
+"ref_l": "kəɹtən",
+"heard_l": "kitən",
+"best": "ˈkɝtən",
+"err": 2,
+"per": 0.333
+},
+{
+"w": "mausoleum",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˌmɔsəˈliəm"
+],
+"f": "words/audio/en/lex/q2uvjxjkmq.mp3",
+"dur": 0.85,
+"heard": "m ɑː z ə l i ə m",
+"ref_l": "mɑsəliəm",
+"heard_l": "mɑzəliəm",
+"best": "ˌmɔsəˈliəm",
+"err": 1,
+"per": 0.125
+},
+{
+"w": "teacup",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈtiˌkʌp"
+],
+"f": "words/audio/en/lex/1bj0sngg0xh.mp3",
+"dur": 0.52,
+"heard": "tɕ i5 k ɑ5",
+"ref_l": "tikʌp",
+"heard_l": "tɕikɑ",
+"best": "ˈtiˌkʌp",
+"err": 3,
+"per": 0.6
+},
+{
+"w": "consume",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"kənˈsum"
+],
+"f": "words/audio/en/lex/2cnyt19pqd1.mp3",
+"dur": 0.77,
+"heard": "k ə n s j uː m",
+"ref_l": "kənsum",
+"heard_l": "kənsjum",
+"best": "kənˈsum",
+"err": 1,
+"per": 0.167
+},
+{
+"w": "rotten",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈɹɑtən"
+],
+"f": "words/audio/en/lex/1jiapbhr0k5.mp3",
+"dur": 0.61,
+"heard": "ɹ ɑː t ə n",
+"ref_l": "ɹɑtən",
+"heard_l": "ɹɑtən",
+"best": "ˈɹɑtən",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "silent",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈsaɪlənt"
+],
+"f": "words/audio/en/lex/1dukdqgwntp.mp3",
+"dur": 0.74,
+"heard": "s aɪ l ə n t",
+"ref_l": "sæɪlənt",
+"heard_l": "sæɪlənt",
+"best": "ˈsaɪlənt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "multiply",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈmʌltəˌplaɪ"
+],
+"f": "words/audio/en/lex/2ca2ww3t550.mp3",
+"dur": 0.77,
+"heard": "m ʌ l t ɪ p l aɪ",
+"ref_l": "mʌltəplæɪ",
+"heard_l": "mʌltɪplæɪ",
+"best": "ˈmʌltəˌplaɪ",
+"err": 1,
+"per": 0.111
+},
+{
+"w": "destiny",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈdɛstəni"
+],
+"f": "words/audio/en/lex/8pqxtpps2.mp3",
+"dur": 0.67,
+"heard": "d ɛ s t ə n i",
+"ref_l": "dɛstəni",
+"heard_l": "dɛstəni",
+"best": "ˈdɛstəni",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "eyesight",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈaɪˌsaɪt"
+],
+"f": "words/audio/en/lex/omgscanket.mp3",
+"dur": 0.73,
+"heard": "aɪ s aɪ t",
+"ref_l": "æɪsæɪt",
+"heard_l": "æɪsæɪt",
+"best": "ˈaɪˌsaɪt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "sexually",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈsɛkʃuəli"
+],
+"f": "words/audio/en/lex/2f19eql9if3.mp3",
+"dur": 0.76,
+"heard": "s ɛ k ʃ w ʊ l i",
+"ref_l": "sɛkʃuəli",
+"heard_l": "sɛkʃwʊli",
+"best": "ˈsɛkʃuəli",
+"err": 2,
+"per": 0.25
+},
+{
+"w": "certificate",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"sɚˈtɪfɪkət"
+],
+"f": "words/audio/en/lex/20tbt6n08ua.mp3",
+"dur": 0.87,
+"heard": "s ɚ t ɪ f ɪ k ə t",
+"ref_l": "səɹtɪfɪkət",
+"heard_l": "səɹtɪfɪkət",
+"best": "sɚˈtɪfɪkət",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "miniature",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈmɪniəˌtʃʊɹ"
+],
+"f": "words/audio/en/lex/2dht6tmcxvi.mp3",
+"dur": 0.66,
+"heard": "m ɪ n ɪ tʃ ɚ",
+"ref_l": "mɪniətʃuɹ",
+"heard_l": "mɪnɪtʃəɹ",
+"best": "ˈmɪniəˌtʃʊɹ",
+"err": 3,
+"per": 0.333
+},
+{
+"w": "Cancer",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈkænsɚ"
+],
+"f": "words/audio/en/lex/wxm66ayicn.mp3",
+"dur": 0.64,
+"heard": "k æ n s ɚ",
+"ref_l": "kænsəɹ",
+"heard_l": "kænsəɹ",
+"best": "ˈkænsɚ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "Nazi",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈnɑtsi"
+],
+"f": "words/audio/en/lex/16xp3io8zkw.mp3",
+"dur": 0.69,
+"heard": "n aː ts i",
+"ref_l": "nɑtsi",
+"heard_l": "nætsi",
+"best": "ˈnɑtsi",
+"err": 1,
+"per": 0.2
+},
+{
+"w": "agreement",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"əˈɡɹimənt"
+],
+"f": "words/audio/en/lex/1bq5b2ik676.mp3",
+"dur": 0.77,
+"heard": "ɐ ɡ ɹ iː m ə n t",
+"ref_l": "əɡɹimənt",
+"heard_l": "əɡɹimənt",
+"best": "əˈɡɹimənt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "genocide",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈdʒɛnəˌsaɪd"
+],
+"f": "words/audio/en/lex/wz74ylecb7.mp3",
+"dur": 0.74,
+"heard": "dʒ ɛ n ə s aɪ d",
+"ref_l": "dʒɛnəsæɪd",
+"heard_l": "dʒɛnəsæɪd",
+"best": "ˈdʒɛnəˌsaɪd",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "investor",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˌɪnˈvɛstɚ"
+],
+"f": "words/audio/en/lex/ncmesl9zsr.mp3",
+"dur": 0.77,
+"heard": "ɪ n v ɛ s t ɚ",
+"ref_l": "ɪnvɛstəɹ",
+"heard_l": "ɪnvɛstəɹ",
+"best": "ˌɪnˈvɛstɚ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "feast",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈfist"
+],
+"f": "words/audio/en/lex/gef734wuso.mp3",
+"dur": 0.59,
+"heard": "f iː s s t",
+"ref_l": "fist",
+"heard_l": "fisst",
+"best": "ˈfist",
+"err": 1,
+"per": 0.25
+},
+{
+"w": "specially",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈspɛʃəli"
+],
+"f": "words/audio/en/lex/185z1gmeyvz.mp3",
+"dur": 0.7,
+"heard": "s p ɛ ʃ ə l i",
+"ref_l": "spɛʃəli",
+"heard_l": "spɛʃəli",
+"best": "ˈspɛʃəli",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "generate",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈdʒɛnɚˌeɪt"
+],
+"f": "words/audio/en/lex/ltejxmj7bg.mp3",
+"dur": 0.71,
+"heard": "dʒ ɛ n ɚ ɹ eɪ t",
+"ref_l": "dʒɛnəɹeɪt",
+"heard_l": "dʒɛnəɹeɪt",
+"best": "ˈdʒɛnɚˌeɪt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "shopping",
+"lv": "A1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈʃɑpɪŋ"
+],
+"f": "words/audio/en/lex/1aftx59shdp.mp3",
+"dur": 0.65,
+"heard": "ʃ ɑː p ɪ ŋ",
+"ref_l": "ʃɑpɪŋ",
+"heard_l": "ʃɑpɪŋ",
+"best": "ˈʃɑpɪŋ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "trade",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈtɹeɪd"
+],
+"f": "words/audio/en/lex/24r53wk6l8k.mp3",
+"dur": 0.59,
+"heard": "t ɹ eɪ d",
+"ref_l": "tɹeɪd",
+"heard_l": "tɹeɪd",
+"best": "ˈtɹeɪd",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "suck",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈsʌk"
+],
+"f": "words/audio/en/lex/212z10vv81l.mp3",
+"dur": 0.67,
+"heard": "s a k",
+"ref_l": "sʌk",
+"heard_l": "sæk",
+"best": "ˈsʌk",
+"err": 1,
+"per": 0.333
+},
+{
+"w": "describe",
+"lv": "A1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"dɪˈskɹaɪb"
+],
+"f": "words/audio/en/lex/2bpn9gaelxo.mp3",
+"dur": 0.69,
+"heard": "d ɪ s k ɹ aɪ b",
+"ref_l": "dɪskɹæɪb",
+"heard_l": "dɪskɹæɪb",
+"best": "dɪˈskɹaɪb",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "brief",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈbɹif"
+],
+"f": "words/audio/en/lex/3e9tavksg4.mp3",
+"dur": 0.44,
+"heard": "b ɹ iː f",
+"ref_l": "bɹif",
+"heard_l": "bɹif",
+"best": "ˈbɹif",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "disgusting",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"dɪsˈɡʌstɪŋ"
+],
+"f": "words/audio/en/lex/27rbybv416u.mp3",
+"dur": 0.79,
+"heard": "d ɪ ɡ a s t ɪ ŋ",
+"ref_l": "dɪsɡʌstɪŋ",
+"heard_l": "dɪɡæstɪŋ",
+"best": "dɪsˈɡʌstɪŋ",
+"err": 2,
+"per": 0.222
+},
+{
+"w": "awful",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈɔfəl"
+],
+"f": "words/audio/en/lex/221t0ml0w6h.mp3",
+"dur": 0.59,
+"heard": "a f oː",
+"ref_l": "ɑfəl",
+"heard_l": "æfo",
+"best": "ˈɔfəl",
+"err": 3,
+"per": 0.75
+},
+{
+"w": "trivial",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈtɹɪviəl"
+],
+"f": "words/audio/en/lex/257nkjrjff2.mp3",
+"dur": 0.6,
+"heard": "ts. ɹ ɪ v iː ɚ",
+"ref_l": "tɹɪviəl",
+"heard_l": "tsɹɪviɹ",
+"best": "ˈtɹɪviəl",
+"err": 3,
+"per": 0.429
+},
+{
+"w": "the",
+"lv": "A1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ðə"
+],
+"f": "words/audio/en/lex/1o4uuyec5zm.mp3",
+"dur": 0.49,
+"heard": "ð a",
+"ref_l": "ðə",
+"heard_l": "ðæ",
+"best": "ðə",
+"err": 1,
+"per": 0.5
+},
+{
+"w": "plant",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈplænt"
+],
+"f": "words/audio/en/lex/8hw91zusy.mp3",
+"dur": 0.6,
+"heard": "p l æ t",
+"ref_l": "plænt",
+"heard_l": "plæt",
+"best": "ˈplænt",
+"err": 1,
+"per": 0.2
+},
+{
+"w": "ninety",
+"lv": "A1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈnaɪnti"
+],
+"f": "words/audio/en/lex/25bajjabrqf.mp3",
+"dur": 0.62,
+"heard": "n aɪ n d iː",
+"ref_l": "næɪnti",
+"heard_l": "næɪndi",
+"best": "ˈnaɪnti",
+"err": 1,
+"per": 0.167
+},
+{
+"w": "ambulance",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈæmbjələns"
+],
+"f": "words/audio/en/lex/2bd49vk2d7f.mp3",
+"dur": 0.82,
+"heard": "æ m b j ʊ l ə n s",
+"ref_l": "æmbjələns",
+"heard_l": "æmbjʊləns",
+"best": "ˈæmbjələns",
+"err": 1,
+"per": 0.111
+},
+{
+"w": "infinite",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈɪnfənət"
+],
+"f": "words/audio/en/lex/q1efwzkkwb.mp3",
+"dur": 0.61,
+"heard": "ɪ n f ɪ n ə t",
+"ref_l": "ɪnfənət",
+"heard_l": "ɪnfɪnət",
+"best": "ˈɪnfənət",
+"err": 1,
+"per": 0.143
+},
+{
+"w": "popcorn",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈpɑpˌkɔɹn"
+],
+"f": "words/audio/en/lex/tlm1fu7g6.mp3",
+"dur": 0.74,
+"heard": "p a p k oː n",
+"ref_l": "pɑpkɑɹn",
+"heard_l": "pæpkon",
+"best": "ˈpɑpˌkɔɹn",
+"err": 3,
+"per": 0.429
+},
+{
+"w": "dandelion",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈdændəˌlaɪən"
+],
+"f": "words/audio/en/lex/25fc54xqkg.mp3",
+"dur": 0.88,
+"heard": "d æ n d ɪ l aɪ ə n",
+"ref_l": "dændəlæɪən",
+"heard_l": "dændɪlæɪən",
+"best": "ˈdændəˌlaɪən",
+"err": 1,
+"per": 0.1
+},
+{
+"w": "pan",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈpæn"
+],
+"f": "words/audio/en/lex/1p3052edw4a.mp3",
+"dur": 0.59,
+"heard": "p ɛ n",
+"ref_l": "pæn",
+"heard_l": "pɛn",
+"best": "ˈpæn",
+"err": 1,
+"per": 0.333
+},
+{
+"w": "religion",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ɹɪˈlɪdʒən"
+],
+"f": "words/audio/en/lex/3sa2ydukus.mp3",
+"dur": 0.75,
+"heard": "ɹ ɪ l ɪ dʒ ə n",
+"ref_l": "ɹɪlɪdʒən",
+"heard_l": "ɹɪlɪdʒən",
+"best": "ɹɪˈlɪdʒən",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "nontraditional",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˌnɑntɹəˈdɪʃənəl"
+],
+"f": "words/audio/en/lex/7yp5zkz0ak.mp3",
+"dur": 0.89,
+"heard": "n ɑː n t ɹ ɚ d ɪ ʃ ə n ə",
+"ref_l": "nɑntɹədɪʃənəl",
+"heard_l": "nɑntɹəɹdɪʃənə",
+"best": "ˌnɑntɹəˈdɪʃənəl",
+"err": 2,
+"per": 0.154
+},
+{
+"w": "chamber",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈtʃeɪmbɚ"
+],
+"f": "words/audio/en/lex/1ue1uk4pwqe.mp3",
+"dur": 0.57,
+"heard": "tʃ eɪ m b ɚ",
+"ref_l": "tʃeɪmbəɹ",
+"heard_l": "tʃeɪmbəɹ",
+"best": "ˈtʃeɪmbɚ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "administration",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ædˌmɪnɪˈstɹeɪʃən"
+],
+"f": "words/audio/en/lex/dsur6seja6.mp3",
+"dur": 1.07,
+"heard": "æ d m ɪ n ɪ s t ɹ eɪ ʃ ə n",
+"ref_l": "ædmɪnɪstɹeɪʃən",
+"heard_l": "ædmɪnɪstɹeɪʃən",
+"best": "ædˌmɪnɪˈstɹeɪʃən",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "creator",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"kɹiˈeɪtɚ"
+],
+"f": "words/audio/en/lex/14gc3fye9y.mp3",
+"dur": 0.68,
+"heard": "k ɹ iː eɪ ɾ ɚ",
+"ref_l": "kɹieɪtəɹ",
+"heard_l": "kɹieɪtəɹ",
+"best": "kɹiˈeɪtɚ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "Palestinian",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˌpælɪˈstɪniən"
+],
+"f": "words/audio/en/lex/ou5wbp5r36.mp3",
+"dur": 0.99,
+"heard": "p ɑː l ə s t ɪ n ɪ ə n",
+"ref_l": "pælɪstɪniən",
+"heard_l": "pɑləstɪnɪən",
+"best": "ˌpælɪˈstɪniən",
+"err": 3,
+"per": 0.273
+},
+{
+"w": "justified",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈdʒʌstəˌfaɪd"
+],
+"f": "words/audio/en/lex/15q97g6mxpu.mp3",
+"dur": 0.75,
+"heard": "dʒ a s t ɪ f aɪ d d",
+"ref_l": "dʒʌstəfæɪd",
+"heard_l": "dʒæstɪfæɪdd",
+"best": "ˈdʒʌstəˌfaɪd",
+"err": 3,
+"per": 0.3
+},
+{
+"w": "schoolwork",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈskulˌwɝk"
+],
+"f": "words/audio/en/lex/98bpm1dtt.mp3",
+"dur": 0.77,
+"heard": "s k uː l w ɚ k",
+"ref_l": "skulwəɹk",
+"heard_l": "skulwəɹk",
+"best": "ˈskulˌwɝk",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "farmer",
+"lv": "A1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈfɑɹmɚ"
+],
+"f": "words/audio/en/lex/1z2bp8u0tgs.mp3",
+"dur": 0.55,
+"heard": "f ɑː m ɚ",
+"ref_l": "fɑɹməɹ",
+"heard_l": "fɑməɹ",
+"best": "ˈfɑɹmɚ",
+"err": 1,
+"per": 0.167
+},
+{
+"w": "that",
+"lv": "A1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ðət"
+],
+"f": "words/audio/en/lex/257kjujfxcx.mp3",
+"dur": 0.62,
+"heard": "ð æ t",
+"ref_l": "ðət",
+"heard_l": "ðæt",
+"best": "ðət",
+"err": 1,
+"per": 0.333
+},
+{
+"w": "Lincoln",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈlɪŋkən"
+],
+"f": "words/audio/en/lex/1n1t7h6olxk.mp3",
+"dur": 0.63,
+"heard": "l ɪ ŋ k ə n",
+"ref_l": "lɪŋkən",
+"heard_l": "lɪŋkən",
+"best": "ˈlɪŋkən",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "written",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈɹɪtən"
+],
+"f": "words/audio/en/lex/czp8ra7hoh.mp3",
+"dur": 0.58,
+"heard": "ɹ ɪ t ə n",
+"ref_l": "ɹɪtən",
+"heard_l": "ɹɪtən",
+"best": "ˈɹɪtən",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "possessed",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"pəˈzɛst"
+],
+"f": "words/audio/en/lex/kyaj5wzgfq.mp3",
+"dur": 0.72,
+"heard": "p ə z ɛ s t",
+"ref_l": "pəzɛst",
+"heard_l": "pəzɛst",
+"best": "pəˈzɛst",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "contrast",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈkɑntɹæst"
+],
+"f": "words/audio/en/lex/dznibnf5xb.mp3",
+"dur": 0.84,
+"heard": "k ɑː n t ɹ æ s t",
+"ref_l": "kɑntɹæst",
+"heard_l": "kɑntɹæst",
+"best": "ˈkɑntɹæst",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "vanish",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈvænɪʃ"
+],
+"f": "words/audio/en/lex/bzle66lz50.mp3",
+"dur": 0.78,
+"heard": "v ɛ n ɪ ʃ",
+"ref_l": "vænɪʃ",
+"heard_l": "vɛnɪʃ",
+"best": "ˈvænɪʃ",
+"err": 1,
+"per": 0.2
+},
+{
+"w": "urgent",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈɝdʒənt"
+],
+"f": "words/audio/en/lex/sfpqtkf7lh.mp3",
+"dur": 0.67,
+"heard": "ɚ dʒ ə n t",
+"ref_l": "əɹdʒənt",
+"heard_l": "əɹdʒənt",
+"best": "ˈɝdʒənt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "stagger",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈstæɡɚ"
+],
+"f": "words/audio/en/lex/4slwk9pny1.mp3",
+"dur": 0.74,
+"heard": "s t æ ɡ ɚ",
+"ref_l": "stæɡəɹ",
+"heard_l": "stæɡəɹ",
+"best": "ˈstæɡɚ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "survive",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"sɚˈvaɪv"
+],
+"f": "words/audio/en/lex/od1iwva3di.mp3",
+"dur": 0.66,
+"heard": "s ɚ v aɪ v",
+"ref_l": "səɹvæɪv",
+"heard_l": "səɹvæɪv",
+"best": "sɚˈvaɪv",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "tolerant",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈtɑlɚənt"
+],
+"f": "words/audio/en/lex/1to8cknw6r7.mp3",
+"dur": 0.75,
+"heard": "t ɑː l ə ɹ ə n t",
+"ref_l": "tɑləɹənt",
+"heard_l": "tɑləɹənt",
+"best": "ˈtɑlɚənt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "black",
+"lv": "A1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈblæk"
+],
+"f": "words/audio/en/lex/2139axqa1un.mp3",
+"dur": 0.58,
+"heard": "b l æ k",
+"ref_l": "blæk",
+"heard_l": "blæk",
+"best": "ˈblæk",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "pumpkin",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈpʌmpkɪn"
+],
+"f": "words/audio/en/lex/1nxhy1hypnb.mp3",
+"dur": 0.69,
+"heard": "p ʌ m p k ɪ n",
+"ref_l": "pʌmpkɪn",
+"heard_l": "pʌmpkɪn",
+"best": "ˈpʌmpkɪn",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "catching",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈkætʃɪŋ"
+],
+"f": "words/audio/en/lex/zkec1qqyww.mp3",
+"dur": 0.69,
+"heard": "k ɛ tʃ ɪ ŋ",
+"ref_l": "kætʃɪŋ",
+"heard_l": "kɛtʃɪŋ",
+"best": "ˈkætʃɪŋ",
+"err": 1,
+"per": 0.167
+},
+{
+"w": "artillery",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ɑɹˈtɪlɚi"
+],
+"f": "words/audio/en/lex/1xhxbt5xs6u.mp3",
+"dur": 0.78,
+"heard": "aɪ t ɪ l ɚ ɹ i",
+"ref_l": "ɑɹtɪləɹi",
+"heard_l": "æɪtɪləɹi",
+"best": "ɑɹˈtɪlɚi",
+"err": 2,
+"per": 0.25
+},
+{
+"w": "respiratory",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈɹɛspɚəˌtɔɹi"
+],
+"f": "words/audio/en/lex/1nmk3kw9f3j.mp3",
+"dur": 0.8,
+"heard": "ɹ ɛ s p ɪ t oː ɹ i",
+"ref_l": "ɹɛspəɹətɑɹi",
+"heard_l": "ɹɛspɪtɑɹi",
+"best": "ˈɹɛspɚəˌtɔɹi",
+"err": 3,
+"per": 0.273
+},
+{
+"w": "apparent",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"əˈpɛɹənt"
+],
+"f": "words/audio/en/lex/kcoalrf5h6.mp3",
+"dur": 0.73,
+"heard": "ɐ p ɛ ɹ ə n t",
+"ref_l": "əpeɹənt",
+"heard_l": "əpeɹənt",
+"best": "əˈpɛɹənt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "drink",
+"lv": "A1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈdɹɪŋk"
+],
+"f": "words/audio/en/lex/1b9pr457l5s.mp3",
+"dur": 0.52,
+"heard": "d ɹ ɪ ŋ k",
+"ref_l": "dɹɪŋk",
+"heard_l": "dɹɪŋk",
+"best": "ˈdɹɪŋk",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "predict",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"pɹɪˈdɪkt"
+],
+"f": "words/audio/en/lex/22js9324nfl.mp3",
+"dur": 0.66,
+"heard": "p ɹ ɚ d ɛ k t",
+"ref_l": "pɹɪdɪkt",
+"heard_l": "pɹəɹdɛkt",
+"best": "pɹɪˈdɪkt",
+"err": 3,
+"per": 0.429
+},
+{
+"w": "helpless",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈhɛlpləs"
+],
+"f": "words/audio/en/lex/ga98tqqgcn.mp3",
+"dur": 0.73,
+"heard": "h ɛ l p l ə s",
+"ref_l": "hɛlpləs",
+"heard_l": "hɛlpləs",
+"best": "ˈhɛlpləs",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "OP",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ɑp"
+],
+"f": "words/audio/en/lex/7rj0p60wv4.mp3",
+"dur": 0.64,
+"heard": "oː p i",
+"ref_l": "ɑp",
+"heard_l": "opi",
+"best": "ɑp",
+"err": 2,
+"per": 1.0
+},
+{
+"w": "merchant",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈmɝtʃənt"
+],
+"f": "words/audio/en/lex/ucys333ve0.mp3",
+"dur": 0.68,
+"heard": "m ɚ tʃ ə n t",
+"ref_l": "məɹtʃənt",
+"heard_l": "məɹtʃənt",
+"best": "ˈmɝtʃənt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "stink",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈstɪŋk"
+],
+"f": "words/audio/en/lex/440xp6t544.mp3",
+"dur": 0.56,
+"heard": "s t ɪ ŋ k",
+"ref_l": "stɪŋk",
+"heard_l": "stɪŋk",
+"best": "ˈstɪŋk",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "chief",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈtʃif"
+],
+"f": "words/audio/en/lex/22wkw60pry8.mp3",
+"dur": 0.44,
+"heard": "tʃ iː f",
+"ref_l": "tʃif",
+"heard_l": "tʃif",
+"best": "ˈtʃif",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "independently",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˌɪndɪˈpɛndəntli"
+],
+"f": "words/audio/en/lex/13y75g7kdln.mp3",
+"dur": 0.96,
+"heard": "ɪ n d ɪ p ɛ n d ə n t l i",
+"ref_l": "ɪndɪpɛndəntli",
+"heard_l": "ɪndɪpɛndəntli",
+"best": "ˌɪndɪˈpɛndəntli",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "control",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"kənˈtɹoʊl"
+],
+"f": "words/audio/en/lex/2401z1m3671.mp3",
+"dur": 0.65,
+"heard": "k ə n t ɹ oʊ l",
+"ref_l": "kəntɹoʊl",
+"heard_l": "kəntɹoʊl",
+"best": "kənˈtɹoʊl",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "overtake",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈoʊvɚˌteɪk"
+],
+"f": "words/audio/en/lex/1peljrfqlyp.mp3",
+"dur": 0.62,
+"heard": "oʊ v ɚ t eɪ k",
+"ref_l": "oʊvəɹteɪk",
+"heard_l": "oʊvəɹteɪk",
+"best": "ˈoʊvɚˌteɪk",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "gaze",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈɡeɪz"
+],
+"f": "words/audio/en/lex/13dlq1yl2sg.mp3",
+"dur": 0.67,
+"heard": "ɡ eɪ z",
+"ref_l": "ɡeɪz",
+"heard_l": "ɡeɪz",
+"best": "ˈɡeɪz",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "guy",
+"lv": "A1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈɡaɪ"
+],
+"f": "words/audio/en/lex/263gb2fcvqr.mp3",
+"dur": 0.54,
+"heard": "ɡ aɪ",
+"ref_l": "ɡæɪ",
+"heard_l": "ɡæɪ",
+"best": "ˈɡaɪ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "napkin",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈnæpkɪn"
+],
+"f": "words/audio/en/lex/1k0pls3u6hj.mp3",
+"dur": 0.73,
+"heard": "n aː p k ɪ n",
+"ref_l": "næpkɪn",
+"heard_l": "næpkɪn",
+"best": "ˈnæpkɪn",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "meaning",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈminɪŋ"
+],
+"f": "words/audio/en/lex/x3a0fv0yot.mp3",
+"dur": 0.63,
+"heard": "m iː n ɪ ŋ",
+"ref_l": "minɪŋ",
+"heard_l": "minɪŋ",
+"best": "ˈminɪŋ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "pole",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈpoʊl"
+],
+"f": "words/audio/en/lex/wycfjf9a9x.mp3",
+"dur": 0.5,
+"heard": "onɡ5",
+"ref_l": "poʊl",
+"heard_l": "onɡ",
+"best": "ˈpoʊl",
+"err": 3,
+"per": 0.75
+},
+{
+"w": "remember",
+"lv": "A1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ɹɪˈmɛmbɚ"
+],
+"f": "words/audio/en/lex/11a2cz54ygc.mp3",
+"dur": 0.64,
+"heard": "ɹ ɪ m ɛ m b ɚ",
+"ref_l": "ɹɪmɛmbəɹ",
+"heard_l": "ɹɪmɛmbəɹ",
+"best": "ɹɪˈmɛmbɚ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "relief",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ɹɪˈlif"
+],
+"f": "words/audio/en/lex/20fclpepckd.mp3",
+"dur": 0.55,
+"heard": "ɹ ɪ l iː f",
+"ref_l": "ɹɪlif",
+"heard_l": "ɹɪlif",
+"best": "ɹɪˈlif",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "name",
+"lv": "A1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈneɪm"
+],
+"f": "words/audio/en/m/6ae999552a0d.mp3",
+"dur": 0.52,
+"heard": "n eɪ m",
+"ref_l": "neɪm",
+"heard_l": "neɪm",
+"best": "ˈneɪm",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "neighbour",
+"lv": "A1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈneɪbɚ"
+],
+"f": "words/audio/en/lex/2ftspgz0pg5.mp3",
+"dur": 0.61,
+"heard": "n eɪ b ɚ",
+"ref_l": "neɪbəɹ",
+"heard_l": "neɪbəɹ",
+"best": "ˈneɪbɚ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "burn",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈbɝn"
+],
+"f": "words/audio/en/lex/21f6tbq8oa8.mp3",
+"dur": 0.57,
+"heard": "b ɚ n",
+"ref_l": "bəɹn",
+"heard_l": "bəɹn",
+"best": "ˈbɝn",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "recorded",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ɹəˈkɔɹdɪd"
+],
+"f": "words/audio/en/lex/13pw28rs9pc.mp3",
+"dur": 0.67,
+"heard": "ɹ ɪ k oː ɾ ɪ d",
+"ref_l": "ɹəkɑɹdɪd",
+"heard_l": "ɹɪkotɪd",
+"best": "ɹəˈkɔɹdɪd",
+"err": 4,
+"per": 0.5
+},
+{
+"w": "disaster",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"dɪˈzæstɚ"
+],
+"f": "words/audio/en/lex/1sfu33v0jp2.mp3",
+"dur": 0.78,
+"heard": "d ɪ z æ s t ɚ",
+"ref_l": "dɪzæstəɹ",
+"heard_l": "dɪzæstəɹ",
+"best": "dɪˈzæstɚ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "landlocked",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈlændˌlɑkt"
+],
+"f": "words/audio/en/lex/y0urfs8xfx.mp3",
+"dur": 0.78,
+"heard": "l æ m l ɑː k t",
+"ref_l": "lændlɑkt",
+"heard_l": "læmlɑkt",
+"best": "ˈlændˌlɑkt",
+"err": 2,
+"per": 0.25
+},
+{
+"w": "bustle",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈbʌsəl"
+],
+"f": "words/audio/en/lex/1qgds50m007.mp3",
+"dur": 0.57,
+"heard": "p a s o",
+"ref_l": "bʌsəl",
+"heard_l": "pæso",
+"best": "ˈbʌsəl",
+"err": 4,
+"per": 0.8
+},
+{
+"w": "carpet",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈkɑɹpət"
+],
+"f": "words/audio/en/lex/1b6gtl4160x.mp3",
+"dur": 0.51,
+"heard": "k ɑː p ɪ t",
+"ref_l": "kɑɹpət",
+"heard_l": "kɑpɪt",
+"best": "ˈkɑɹpət",
+"err": 2,
+"per": 0.333
+},
+{
+"w": "diet",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈdaɪət"
+],
+"f": "words/audio/en/lex/139ahlvcw0b.mp3",
+"dur": 0.67,
+"heard": "d aɪ ə t",
+"ref_l": "dæɪət",
+"heard_l": "dæɪət",
+"best": "ˈdaɪət",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "argument",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈɑɹɡjəmənt"
+],
+"f": "words/audio/en/lex/bwc21tgljj.mp3",
+"dur": 0.7,
+"heard": "ɑː ɡ j ʊ m ə n t",
+"ref_l": "ɑɹɡjəmənt",
+"heard_l": "ɑɡjʊmənt",
+"best": "ˈɑɹɡjəmənt",
+"err": 2,
+"per": 0.222
+},
+{
+"w": "coffee",
+"lv": "A1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈkɔfi"
+],
+"f": "words/audio/en/lex/r0b7wz9smm.mp3",
+"dur": 0.55,
+"heard": "k ɔ f i",
+"ref_l": "kɑfi",
+"heard_l": "kɑfi",
+"best": "ˈkɔfi",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "subsidiary",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"səbˈsɪdiˌɛɹi"
+],
+"f": "words/audio/en/lex/1tx97ryrmt4.mp3",
+"dur": 0.9,
+"heard": "s ʌ b s ɪ d i ɛ ɹ i",
+"ref_l": "səbsɪdieɹi",
+"heard_l": "sʌbsɪdieɹi",
+"best": "səbˈsɪdiˌɛɹi",
+"err": 1,
+"per": 0.1
+},
+{
+"w": "simultaneously",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˌsaɪməlˈteɪniəsli"
+],
+"f": "words/audio/en/lex/ho5xdb41mc.mp3",
+"dur": 1.13,
+"heard": "s aɪ m ʊ l t eɪ n i ə s l i",
+"ref_l": "sæɪməlteɪniəsli",
+"heard_l": "sæɪmʊlteɪniəsli",
+"best": "ˌsaɪməlˈteɪniəsli",
+"err": 1,
+"per": 0.067
+},
+{
+"w": "nomination",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˌnɑməˈneɪʃən"
+],
+"f": "words/audio/en/lex/1cujkg96e8.mp3",
+"dur": 0.89,
+"heard": "n ɑː m ɪ n eɪ ʃ ə n",
+"ref_l": "nɑməneɪʃən",
+"heard_l": "nɑmɪneɪʃən",
+"best": "ˌnɑməˈneɪʃən",
+"err": 1,
+"per": 0.1
+},
+{
+"w": "rugby",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈɹʌɡbi"
+],
+"f": "words/audio/en/lex/24akuagd5tz.mp3",
+"dur": 0.64,
+"heard": "ɹ ʌ b b i",
+"ref_l": "ɹʌɡbi",
+"heard_l": "ɹʌbbi",
+"best": "ˈɹʌɡbi",
+"err": 1,
+"per": 0.2
+},
+{
+"w": "ought",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈɔt"
+],
+"f": "words/audio/en/lex/1s8u5y4z6w8.mp3",
+"dur": 0.52,
+"heard": "ɑː t",
+"ref_l": "ɑt",
+"heard_l": "ɑt",
+"best": "ˈɔt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "elimination",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ɪˌlɪməˈneɪʃən"
+],
+"f": "words/audio/en/lex/7waruwzcof.mp3",
+"dur": 0.9,
+"heard": "ə l ɪ m ɪ n eɪ ʃ ə n n",
+"ref_l": "ɪlɪməneɪʃən",
+"heard_l": "əlɪmɪneɪʃənn",
+"best": "ɪˌlɪməˈneɪʃən",
+"err": 3,
+"per": 0.273
+},
+{
+"w": "pin",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈpɪn"
+],
+"f": "words/audio/en/lex/x7d8d3mube.mp3",
+"dur": 0.57,
+"heard": "p ɪ n",
+"ref_l": "pɪn",
+"heard_l": "pɪn",
+"best": "ˈpɪn",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "graceful",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈɡɹeɪsfəl"
+],
+"f": "words/audio/en/lex/pun7sm1cc9.mp3",
+"dur": 0.61,
+"heard": "ɡ ɹ eɪ s f ʊ",
+"ref_l": "ɡɹeɪsfəl",
+"heard_l": "ɡɹeɪsfʊ",
+"best": "ˈɡɹeɪsfəl",
+"err": 2,
+"per": 0.25
+},
+{
+"w": "risk",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈɹɪsk"
+],
+"f": "words/audio/en/lex/1ghrmt1fn2y.mp3",
+"dur": 0.59,
+"heard": "ɹ ɪ s k",
+"ref_l": "ɹɪsk",
+"heard_l": "ɹɪsk",
+"best": "ˈɹɪsk",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "zip",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈzɪp"
+],
+"f": "words/audio/en/lex/v9vbfd18hr.mp3",
+"dur": 0.57,
+"heard": "z ɛ p",
+"ref_l": "zɪp",
+"heard_l": "zɛp",
+"best": "ˈzɪp",
+"err": 1,
+"per": 0.333
+},
+{
+"w": "catchy",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈkæˌtʃi"
+],
+"f": "words/audio/en/lex/8aco1qawig.mp3",
+"dur": 0.62,
+"heard": "k a tʃ i",
+"ref_l": "kætʃi",
+"heard_l": "kætʃi",
+"best": "ˈkæˌtʃi",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "handball",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈhændˌbɔl"
+],
+"f": "words/audio/en/lex/1iceux6thmf.mp3",
+"dur": 0.6,
+"heard": "h ɛ n d b ɑː l",
+"ref_l": "hændbɑl",
+"heard_l": "hɛndbɑl",
+"best": "ˈhændˌbɔl",
+"err": 1,
+"per": 0.143
+},
+{
+"w": "danger",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈdeɪndʒɚ"
+],
+"f": "words/audio/en/lex/2tdrq4owkr.mp3",
+"dur": 0.6,
+"heard": "d eɪ n dʒ ɚ",
+"ref_l": "deɪndʒəɹ",
+"heard_l": "deɪndʒəɹ",
+"best": "ˈdeɪndʒɚ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "herself",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"hɚˈsɛlf"
+],
+"f": "words/audio/en/lex/so9eu1evha.mp3",
+"dur": 0.55,
+"heard": "h ɚ s ɛ l f",
+"ref_l": "həɹsɛlf",
+"heard_l": "həɹsɛlf",
+"best": "hɚˈsɛlf",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "portion",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈpɔɹʃən"
+],
+"f": "words/audio/en/lex/23sjvr2b4od.mp3",
+"dur": 0.66,
+"heard": "p oː ʃ ə n",
+"ref_l": "pɑɹʃən",
+"heard_l": "poʃən",
+"best": "ˈpɔɹʃən",
+"err": 2,
+"per": 0.333
+},
+{
+"w": "agreed",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"əˈɡɹid"
+],
+"f": "words/audio/en/lex/2cdlh1mqi2m.mp3",
+"dur": 0.58,
+"heard": "ɐ ɡ ɹ iː d",
+"ref_l": "əɡɹid",
+"heard_l": "əɡɹid",
+"best": "əˈɡɹid",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "disagreement",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"dɪsəˈɡɹimənt"
+],
+"f": "words/audio/en/lex/1vkt09oy3sx.mp3",
+"dur": 0.88,
+"heard": "d ɪ s ɐ ɡ ɹ iː m ə n t",
+"ref_l": "dɪsəɡɹimənt",
+"heard_l": "dɪsəɡɹimənt",
+"best": "dɪsəˈɡɹimənt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "dioxide",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"daɪˈɑkˌsaɪd"
+],
+"f": "words/audio/en/lex/12b865cfhd2.mp3",
+"dur": 0.84,
+"heard": "d aɪ ɑː k s aɪ d",
+"ref_l": "dæɪɑksæɪd",
+"heard_l": "dæɪɑksæɪd",
+"best": "daɪˈɑkˌsaɪd",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "paradise",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈpɛɹəˌdaɪs"
+],
+"f": "words/audio/en/lex/2e089d9a31c.mp3",
+"dur": 0.82,
+"heard": "p ɛ ɹ ə d aɪ s",
+"ref_l": "peɹədæɪs",
+"heard_l": "peɹədæɪs",
+"best": "ˈpɛɹəˌdaɪs",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "support",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"səˈpɔɹt"
+],
+"f": "words/audio/en/lex/je31hggjyp.mp3",
+"dur": 0.73,
+"heard": "s ə p oː t",
+"ref_l": "səpɑɹt",
+"heard_l": "səpot",
+"best": "səˈpɔɹt",
+"err": 2,
+"per": 0.333
+},
+{
+"w": "apply",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"əˈplaɪ"
+],
+"f": "words/audio/en/lex/1jm5j8p7gas.mp3",
+"dur": 0.69,
+"heard": "ɐ p l aɪ",
+"ref_l": "əplæɪ",
+"heard_l": "əplæɪ",
+"best": "əˈplaɪ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "preorder",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈpɹiˌoɹdɚ"
+],
+"f": "words/audio/en/lex/1ly1cjwbhc8.mp3",
+"dur": 0.69,
+"heard": "p ɹ iː oː d ɚ",
+"ref_l": "pɹiɑɹdəɹ",
+"heard_l": "pɹiodəɹ",
+"best": "ˈpɹiˌoɹdɚ",
+"err": 2,
+"per": 0.25
+},
+{
+"w": "ABC",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"eɪ biː ˈsiː"
+],
+"f": "words/audio/en/lex/1dtlchkfkb1.mp3",
+"dur": 0.75,
+"heard": "eɪ b iː s i",
+"ref_l": "eɪbisi",
+"heard_l": "eɪbisi",
+"best": "eɪ biː ˈsiː",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "technique",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"tɛkˈnik"
+],
+"f": "words/audio/en/lex/28wtv1klc1h.mp3",
+"dur": 0.69,
+"heard": "t ɛ ɡ n iː k",
+"ref_l": "tɛknik",
+"heard_l": "tɛɡnik",
+"best": "tɛkˈnik",
+"err": 1,
+"per": 0.167
+},
+{
+"w": "extent",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ɪkˈstɛnt"
+],
+"f": "words/audio/en/lex/d9vrhvcbpi.mp3",
+"dur": 0.72,
+"heard": "ɛ k s t ɛ n t",
+"ref_l": "ɪkstɛnt",
+"heard_l": "ɛkstɛnt",
+"best": "ɪkˈstɛnt",
+"err": 1,
+"per": 0.143
+},
+{
+"w": "advanced",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ədˈvænst"
+],
+"f": "words/audio/en/lex/1y4o8hmpoio.mp3",
+"dur": 0.8,
+"heard": "ɛ d v æ n s t",
+"ref_l": "ədvænst",
+"heard_l": "ɛdvænst",
+"best": "ədˈvænst",
+"err": 1,
+"per": 0.143
+},
+{
+"w": "butcher",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈbʊtʃɚ"
+],
+"f": "words/audio/en/lex/3cq46hilw7.mp3",
+"dur": 0.54,
+"heard": "b ʊ tʃ ɚ",
+"ref_l": "bʊtʃəɹ",
+"heard_l": "bʊtʃəɹ",
+"best": "ˈbʊtʃɚ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "excursion",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ɪkˈskɝʒən"
+],
+"f": "words/audio/en/lex/1s5qx9nivsn.mp3",
+"dur": 0.82,
+"heard": "ɛ k s k ɚ ʒ ə n",
+"ref_l": "ɪkskəɹʒən",
+"heard_l": "ɛkskəɹʒən",
+"best": "ɪkˈskɝʒən",
+"err": 1,
+"per": 0.111
+},
+{
+"w": "expand",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ɪkˈspænd"
+],
+"f": "words/audio/en/lex/z0o3e92c0.mp3",
+"dur": 0.77,
+"heard": "ɛ k s p æ n d",
+"ref_l": "ɪkspænd",
+"heard_l": "ɛkspænd",
+"best": "ɪkˈspænd",
+"err": 1,
+"per": 0.143
+},
+{
+"w": "encyclopedia",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ɪnˌsaɪkləˈpidiə"
+],
+"f": "words/audio/en/lex/61kbysqgqn.mp3",
+"dur": 1.07,
+"heard": "ɪ n s aɪ k l ʊ p iː d iː a",
+"ref_l": "ɪnsæɪkləpidiə",
+"heard_l": "ɪnsæɪklʊpidiæ",
+"best": "ɪnˌsaɪkləˈpidiə",
+"err": 2,
+"per": 0.154
+},
+{
+"w": "cocoa",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈkoʊkoʊ"
+],
+"f": "words/audio/en/lex/25ux0oda3io.mp3",
+"dur": 0.63,
+"heard": "k oː k aʊ",
+"ref_l": "koʊkoʊ",
+"heard_l": "kokæʊ",
+"best": "ˈkoʊkoʊ",
+"err": 2,
+"per": 0.333
+},
+{
+"w": "taxis",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈtæksiz"
+],
+"f": "words/audio/en/lex/evs59v8oy9.mp3",
+"dur": 0.84,
+"heard": "t k s ɪ s",
+"ref_l": "tæksiz",
+"heard_l": "tksɪs",
+"best": "ˈtæksiz",
+"err": 3,
+"per": 0.5
+},
+{
+"w": "haste",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈheɪst"
+],
+"f": "words/audio/en/lex/gaptkk7cx0.mp3",
+"dur": 0.6,
+"heard": "h eɪ s t",
+"ref_l": "heɪst",
+"heard_l": "heɪst",
+"best": "ˈheɪst",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "neck",
+"lv": "A1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈnɛk"
+],
+"f": "words/audio/en/lex/112az7qfwmj.mp3",
+"dur": 0.55,
+"heard": "n ɛ k",
+"ref_l": "nɛk",
+"heard_l": "nɛk",
+"best": "ˈnɛk",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "sally",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈsæli"
+],
+"f": "words/audio/en/lex/w3w4a1n08m.mp3",
+"dur": 0.6,
+"heard": "s aː l i",
+"ref_l": "sæli",
+"heard_l": "sæli",
+"best": "ˈsæli",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "n",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈɛn"
+],
+"f": "words/audio/en/lex/257sgfskeci.mp3",
+"dur": 0.53,
+"heard": "ɛ n",
+"ref_l": "ɛn",
+"heard_l": "ɛn",
+"best": "ˈɛn",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "faith",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈfeɪθ"
+],
+"f": "words/audio/en/lex/4178o1uzq.mp3",
+"dur": 0.43,
+"heard": "f eɪ θ",
+"ref_l": "feɪθ",
+"heard_l": "feɪθ",
+"best": "ˈfeɪθ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "identify",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"aɪˈdɛntəˌfaɪ"
+],
+"f": "words/audio/en/lex/fbcxaurx0d.mp3",
+"dur": 0.91,
+"heard": "aɪ d ɛ n t ɪ f aɪ",
+"ref_l": "æɪdɛntəfæɪ",
+"heard_l": "æɪdɛntɪfæɪ",
+"best": "aɪˈdɛntəˌfaɪ",
+"err": 1,
+"per": 0.1
+},
+{
+"w": "loving",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈlʌvɪŋ"
+],
+"f": "words/audio/en/lex/57c525qx2h.mp3",
+"dur": 0.65,
+"heard": "l ʌ v ɪ ŋ",
+"ref_l": "lʌvɪŋ",
+"heard_l": "lʌvɪŋ",
+"best": "ˈlʌvɪŋ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "shelf",
+"lv": "A1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈʃɛlf"
+],
+"f": "words/audio/en/lex/wpgijpsbpq.mp3",
+"dur": 0.49,
+"heard": "ʃ ɛ l f",
+"ref_l": "ʃɛlf",
+"heard_l": "ʃɛlf",
+"best": "ˈʃɛlf",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "child",
+"lv": "A1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈtʃaɪld"
+],
+"f": "words/audio/en/m/0e93069c4011.mp3",
+"dur": 0.62,
+"heard": "tʃ aɪ l d",
+"ref_l": "tʃæɪld",
+"heard_l": "tʃæɪld",
+"best": "ˈtʃaɪld",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "bore",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈbɔɹ"
+],
+"f": "words/audio/en/lex/1dotoe5ony5.mp3",
+"dur": 0.6,
+"heard": "b oː",
+"ref_l": "bɑɹ",
+"heard_l": "bo",
+"best": "ˈbɔɹ",
+"err": 2,
+"per": 0.667
+},
+{
+"w": "overthrow",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈoʊvɚˌθɹoʊ"
+],
+"f": "words/audio/en/lex/dg69jglx0m.mp3",
+"dur": 0.83,
+"heard": "oː v ɚ θ ɹ oʊ",
+"ref_l": "oʊvəɹθɹoʊ",
+"heard_l": "ovəɹθɹoʊ",
+"best": "ˈoʊvɚˌθɹoʊ",
+"err": 1,
+"per": 0.111
+},
+{
+"w": "offense",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"əˈfɛns"
+],
+"f": "words/audio/en/lex/27dsndyyvkw.mp3",
+"dur": 0.76,
+"heard": "ɔ f ɛ n",
+"ref_l": "əfɛns",
+"heard_l": "ɑfɛn",
+"best": "əˈfɛns",
+"err": 2,
+"per": 0.4
+},
+{
+"w": "airplane",
+"lv": "A1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈɛɹˌpleɪn"
+],
+"f": "words/audio/en/lex/1dm67ng3ook.mp3",
+"dur": 0.72,
+"heard": "eɪ ɹ p l eɪ n",
+"ref_l": "eɹpleɪn",
+"heard_l": "eiɹpleɪn",
+"best": "ˈɛɹˌpleɪn",
+"err": 1,
+"per": 0.143
+},
+{
+"w": "ago",
+"lv": "A1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"əˈɡoʊ"
+],
+"f": "words/audio/en/lex/3lyi0jjx9i.mp3",
+"dur": 0.61,
+"heard": "eɪ ɡ oː",
+"ref_l": "əɡoʊ",
+"heard_l": "eɪɡo",
+"best": "əˈɡoʊ",
+"err": 3,
+"per": 0.75
+},
+{
+"w": "originality",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ɚˌɪdʒəˈnælɪti"
+],
+"f": "words/audio/en/lex/2c2xyp04ewt.mp3",
+"dur": 0.95,
+"heard": "ɐ ɹ ɪ dʒ ɪ n æ l ə ɾ i",
+"ref_l": "əɹɪdʒənælɪti",
+"heard_l": "əɹɪdʒɪnæləti",
+"best": "ɚˌɪdʒəˈnælɪti",
+"err": 2,
+"per": 0.167
+},
+{
+"w": "cure",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈkjʊɹ"
+],
+"f": "words/audio/en/lex/xq3ii5q204.mp3",
+"dur": 0.61,
+"heard": "k",
+"ref_l": "kjuɹ",
+"heard_l": "k",
+"best": "ˈkjʊɹ",
+"err": 3,
+"per": 0.75
+},
+{
+"w": "self-confident",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˌsɛlfˈkɑnfədənt"
+],
+"f": "words/audio/en/lex/c4zwehbh7d.mp3",
+"dur": 0.93,
+"heard": "s ɛ l f k ɑː n f ɪ d ə n t",
+"ref_l": "sɛlfkɑnfədənt",
+"heard_l": "sɛlfkɑnfɪdənt",
+"best": "ˌsɛlfˈkɑnfədənt",
+"err": 1,
+"per": 0.077
+},
+{
+"w": "Saudi",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈsaʊdi"
+],
+"f": "words/audio/en/lex/yw0uve88vl.mp3",
+"dur": 0.68,
+"heard": "s ɑː ɾ i",
+"ref_l": "sæʊdi",
+"heard_l": "sɑti",
+"best": "ˈsaʊdi",
+"err": 3,
+"per": 0.6
+},
+{
+"w": "midnight",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈmɪdˌnaɪt"
+],
+"f": "words/audio/en/m/62b487bc8482.mp3",
+"dur": 0.66,
+"heard": "m ɪ d n aɪ t",
+"ref_l": "mɪdnæɪt",
+"heard_l": "mɪdnæɪt",
+"best": "ˈmɪdˌnaɪt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "basement",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈbeɪsmənt"
+],
+"f": "words/audio/en/lex/xdx8kdfriw.mp3",
+"dur": 0.69,
+"heard": "b eɪ s m ə n t",
+"ref_l": "beɪsmənt",
+"heard_l": "beɪsmənt",
+"best": "ˈbeɪsmənt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "elemental",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˌɛləˈmɛntəl"
+],
+"f": "words/audio/en/lex/bbpp5w8y3c.mp3",
+"dur": 0.75,
+"heard": "ɛ l ə m ɛ n t ʊ",
+"ref_l": "ɛləmɛntəl",
+"heard_l": "ɛləmɛntʊ",
+"best": "ˌɛləˈmɛntəl",
+"err": 2,
+"per": 0.222
+},
+{
+"w": "outdoor",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈaʊtˌdɔɹ"
+],
+"f": "words/audio/en/lex/1ssffyeteqi.mp3",
+"dur": 0.69,
+"heard": "aʊ t d oː",
+"ref_l": "æʊtdɑɹ",
+"heard_l": "æʊtdo",
+"best": "ˈaʊtˌdɔɹ",
+"err": 2,
+"per": 0.333
+},
+{
+"w": "intravenous",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˌɪntɹəˈvinəs"
+],
+"f": "words/audio/en/lex/29o8vbjyoq3.mp3",
+"dur": 0.97,
+"heard": "ɪ n t ɚ v iː n ə s",
+"ref_l": "ɪntɹəvinəs",
+"heard_l": "ɪntəɹvinəs",
+"best": "ˌɪntɹəˈvinəs",
+"err": 2,
+"per": 0.2
+},
+{
+"w": "proportion",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"pɹəˈpɔɹʃən"
+],
+"f": "words/audio/en/lex/1nbj3h5frq.mp3",
+"dur": 0.77,
+"heard": "p ɹ ɚ p oː ʃ ə n",
+"ref_l": "pɹəpɑɹʃən",
+"heard_l": "pɹəɹpoʃən",
+"best": "pɹəˈpɔɹʃən",
+"err": 3,
+"per": 0.333
+},
+{
+"w": "paste",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈpeɪst"
+],
+"f": "words/audio/en/lex/llyrizs706.mp3",
+"dur": 0.64,
+"heard": "p eɪ s t",
+"ref_l": "peɪst",
+"heard_l": "peɪst",
+"best": "ˈpeɪst",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "patron",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈpeɪtɹən"
+],
+"f": "words/audio/en/lex/6xtqo9njw1.mp3",
+"dur": 0.61,
+"heard": "h eɪ t ɹ ɪ n",
+"ref_l": "peɪtɹən",
+"heard_l": "heɪtɹɪn",
+"best": "ˈpeɪtɹən",
+"err": 2,
+"per": 0.286
+},
+{
+"w": "confusion",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"kənˈfjuʒən"
+],
+"f": "words/audio/en/lex/1ywzox6h3q2.mp3",
+"dur": 0.77,
+"heard": "k ə n f j uː ʃ ə n",
+"ref_l": "kənfjuʒən",
+"heard_l": "kənfjuʃən",
+"best": "kənˈfjuʒən",
+"err": 1,
+"per": 0.111
+},
+{
+"w": "scribble",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈskɹɪbəl"
+],
+"f": "words/audio/en/lex/3rgbcrrdlp.mp3",
+"dur": 0.59,
+"heard": "s k ɹ ɪ b ə",
+"ref_l": "skɹɪbəl",
+"heard_l": "skɹɪbə",
+"best": "ˈskɹɪbəl",
+"err": 1,
+"per": 0.143
+},
+{
+"w": "gender",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈdʒɛndɚ"
+],
+"f": "words/audio/en/lex/2a53npwypoq.mp3",
+"dur": 0.63,
+"heard": "dʒ ɛ n d ɚ",
+"ref_l": "dʒɛndəɹ",
+"heard_l": "dʒɛndəɹ",
+"best": "ˈdʒɛndɚ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "allowed",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"əˈlaʊd"
+],
+"f": "words/audio/en/lex/sbqdo35ulu.mp3",
+"dur": 0.64,
+"heard": "ɐ l ɑː d",
+"ref_l": "əlæʊd",
+"heard_l": "əlɑd",
+"best": "əˈlaʊd",
+"err": 2,
+"per": 0.4
+},
+{
+"w": "bombard",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"bɑmˈbɑɹd"
+],
+"f": "words/audio/en/lex/1srhxj00b67.mp3",
+"dur": 0.65,
+"heard": "b ɑː m b ɑː d",
+"ref_l": "bɑmbɑɹd",
+"heard_l": "bɑmbɑd",
+"best": "bɑmˈbɑɹd",
+"err": 1,
+"per": 0.143
+},
+{
+"w": "ill",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈɪl"
+],
+"f": "words/audio/en/lex/btepoprzqg.mp3",
+"dur": 0.52,
+"heard": "ɪ l",
+"ref_l": "ɪl",
+"heard_l": "ɪl",
+"best": "ˈɪl",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "equation",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ɪˈkweɪʒən"
+],
+"f": "words/audio/en/lex/3rl65i70z4.mp3",
+"dur": 0.78,
+"heard": "iː k w eɪ ʃ ə n",
+"ref_l": "ɪkweɪʒən",
+"heard_l": "ikweɪʃən",
+"best": "ɪˈkweɪʒən",
+"err": 2,
+"per": 0.25
+},
+{
+"w": "encourage",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ɛnˈkɝɪdʒ"
+],
+"f": "words/audio/en/lex/1yfnv828f5e.mp3",
+"dur": 0.78,
+"heard": "æ n k ɚ ɹ ɪ dʒ",
+"ref_l": "ɛnkəɹɪdʒ",
+"heard_l": "ænkəɹɪdʒ",
+"best": "ɛnˈkɝɪdʒ",
+"err": 1,
+"per": 0.125
+},
+{
+"w": "geography",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"dʒiˈɑɡɹəfi"
+],
+"f": "words/audio/en/lex/sh1qkbqvjp.mp3",
+"dur": 0.84,
+"heard": "dʒ iː ɑː ɡ ɹ ɚ f i",
+"ref_l": "dʒiɑɡɹəfi",
+"heard_l": "dʒiɑɡɹəɹfi",
+"best": "dʒiˈɑɡɹəfi",
+"err": 1,
+"per": 0.111
+},
+{
+"w": "attain",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"əˈteɪn"
+],
+"f": "words/audio/en/lex/2emjc2u67cw.mp3",
+"dur": 0.71,
+"heard": "ɐ t eɪ n",
+"ref_l": "əteɪn",
+"heard_l": "əteɪn",
+"best": "əˈteɪn",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "predictive",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"pɹɪˈdɪktɪv"
+],
+"f": "words/audio/en/lex/1f9ixfvdipm.mp3",
+"dur": 0.64,
+"heard": "p ɹ ɪ d ɪ k t ɪ v",
+"ref_l": "pɹɪdɪktɪv",
+"heard_l": "pɹɪdɪktɪv",
+"best": "pɹɪˈdɪktɪv",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "unbearable",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ənˈbɛɹəbəl"
+],
+"f": "words/audio/en/lex/caxz1ws7lk.mp3",
+"dur": 0.85,
+"heard": "ʌ n b ɛ ɹ ə b ɚ",
+"ref_l": "ənbeɹəbəl",
+"heard_l": "ʌnbeɹəbəɹ",
+"best": "ənˈbɛɹəbəl",
+"err": 2,
+"per": 0.222
+},
+{
+"w": "occupy",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈɑkjəˌpaɪ"
+],
+"f": "words/audio/en/lex/1zis72yx2ae.mp3",
+"dur": 0.76,
+"heard": "ɔ k j ʊ p aɪ",
+"ref_l": "ɑkjəpæɪ",
+"heard_l": "ɑkjʊpæɪ",
+"best": "ˈɑkjəˌpaɪ",
+"err": 1,
+"per": 0.143
+},
+{
+"w": "toilet",
+"lv": "A1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈtɔɪlət"
+],
+"f": "words/audio/en/lex/290s7h0nedu.mp3",
+"dur": 0.63,
+"heard": "t oɪ l ɪ t",
+"ref_l": "tɑɪlət",
+"heard_l": "toɪlɪt",
+"best": "ˈtɔɪlət",
+"err": 2,
+"per": 0.333
+},
+{
+"w": "integrity",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˌɪnˈtɛɡɹəti"
+],
+"f": "words/audio/en/lex/kw5n7xakql.mp3",
+"dur": 0.84,
+"heard": "ɪ n t ɛ ɡ ɹ ə ɾ i",
+"ref_l": "ɪntɛɡɹəti",
+"heard_l": "ɪntɛɡɹəti",
+"best": "ˌɪnˈtɛɡɹəti",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "examiner",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ɪɡˈzæmənɚ"
+],
+"f": "words/audio/en/lex/1n6yw7a66nd.mp3",
+"dur": 0.79,
+"heard": "ɛ ɡ z æ m ɪ n ɚ",
+"ref_l": "ɪɡzæmənəɹ",
+"heard_l": "ɛɡzæmɪnəɹ",
+"best": "ɪɡˈzæmənɚ",
+"err": 2,
+"per": 0.222
+},
+{
+"w": "learner",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈlɝnɚ"
+],
+"f": "words/audio/en/lex/1xmyih6xbvu.mp3",
+"dur": 0.65,
+"heard": "l ɚ n ɚ",
+"ref_l": "ləɹnəɹ",
+"heard_l": "ləɹnəɹ",
+"best": "ˈlɝnɚ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "schedule",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈskɛdʒʊl"
+],
+"f": "words/audio/en/lex/lw3fxuzm3h.mp3",
+"dur": 0.64,
+"heard": "s k ɛ dʒ o",
+"ref_l": "skɛdʒʊl",
+"heard_l": "skɛdʒo",
+"best": "ˈskɛdʒʊl",
+"err": 2,
+"per": 0.286
+},
+{
+"w": "countertop",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈkaʊntɚˌtɑp"
+],
+"f": "words/audio/en/lex/25rd2janow8.mp3",
+"dur": 0.67,
+"heard": "k aʊ n t ɚ t ɑː p",
+"ref_l": "kæʊntəɹtɑp",
+"heard_l": "kæʊntəɹtɑp",
+"best": "ˈkaʊntɚˌtɑp",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "indirect",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˌɪndɚˈɛkt"
+],
+"f": "words/audio/en/lex/htgvey1j16.mp3",
+"dur": 0.77,
+"heard": "ɪ n d ɚ ɹ ɛ k t",
+"ref_l": "ɪndəɹɛkt",
+"heard_l": "ɪndəɹɛkt",
+"best": "ˌɪndɚˈɛkt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "unwilling",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ənˈwɪlɪŋ"
+],
+"f": "words/audio/en/lex/25gxez8r829.mp3",
+"dur": 0.78,
+"heard": "ʌ n w ɪ l ɪ ŋ",
+"ref_l": "ənwɪlɪŋ",
+"heard_l": "ʌnwɪlɪŋ",
+"best": "ənˈwɪlɪŋ",
+"err": 1,
+"per": 0.143
+},
+{
+"w": "aspire",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"əˈspaɪɹ"
+],
+"f": "words/audio/en/lex/dldrkkn31q.mp3",
+"dur": 0.65,
+"heard": "ɐ s p aɪ ɚ",
+"ref_l": "əspæiɹ",
+"heard_l": "əspæiɹ",
+"best": "əˈspaɪɹ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "style",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈstaɪl"
+],
+"f": "words/audio/en/lex/25qpsvsoeu7.mp3",
+"dur": 0.71,
+"heard": "s t aɪ l",
+"ref_l": "stæɪl",
+"heard_l": "stæɪl",
+"best": "ˈstaɪl",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "mar",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈmɑɹ"
+],
+"f": "words/audio/en/lex/fetlndsp9p.mp3",
+"dur": 0.55,
+"heard": "m ɑː",
+"ref_l": "mɑɹ",
+"heard_l": "mɑ",
+"best": "ˈmɑɹ",
+"err": 1,
+"per": 0.333
+},
+{
+"w": "sparkle",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈspɑɹkəl"
+],
+"f": "words/audio/en/lex/qfmcx721ij.mp3",
+"dur": 0.62,
+"heard": "s p a k ə",
+"ref_l": "spɑɹkəl",
+"heard_l": "spækə",
+"best": "ˈspɑɹkəl",
+"err": 3,
+"per": 0.429
+},
+{
+"w": "alone",
+"lv": "A1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"əˈloʊn"
+],
+"f": "words/audio/en/lex/27d5fqjeriw.mp3",
+"dur": 0.69,
+"heard": "ɐ l oʊ n",
+"ref_l": "əloʊn",
+"heard_l": "əloʊn",
+"best": "əˈloʊn",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "engineering",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈɛndʒəˈnɪɹɪŋ"
+],
+"f": "words/audio/en/lex/3vopbvt8bx.mp3",
+"dur": 0.83,
+"heard": "ɛ n dʒ ə n iː ɹ ɪ ŋ",
+"ref_l": "ɛndʒəniɹɪŋ",
+"heard_l": "ɛndʒəniɹɪŋ",
+"best": "ˈɛndʒəˈnɪɹɪŋ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "detective",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"dɪˈtɛktɪv"
+],
+"f": "words/audio/en/lex/xgq3lijrap.mp3",
+"dur": 0.72,
+"heard": "d ɪ t ɛ k t ɪ v",
+"ref_l": "dɪtɛktɪv",
+"heard_l": "dɪtɛktɪv",
+"best": "dɪˈtɛktɪv",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "after",
+"lv": "A1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈæftɚ"
+],
+"f": "words/audio/en/lex/je85qvhtch.mp3",
+"dur": 0.65,
+"heard": "æ f t ɚ",
+"ref_l": "æftəɹ",
+"heard_l": "æftəɹ",
+"best": "ˈæftɚ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "good-looking",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈɡʊdˌlʊkɪŋ"
+],
+"f": "words/audio/en/lex/16gwa7prkz1.mp3",
+"dur": 0.73,
+"heard": "ɡ ʊ d l ʊ k ɪ ŋ",
+"ref_l": "ɡʊdlʊkɪŋ",
+"heard_l": "ɡʊdlʊkɪŋ",
+"best": "ˈɡʊdˌlʊkɪŋ",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "setup",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈsɛˌtʌp"
+],
+"f": "words/audio/en/lex/1nawuk0h9er.mp3",
+"dur": 0.52,
+"heard": "s ɛ d a",
+"ref_l": "sɛtʌp",
+"heard_l": "sɛdæ",
+"best": "ˈsɛˌtʌp",
+"err": 3,
+"per": 0.6
+},
+{
+"w": "outline",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈaʊtˌlaɪn"
+],
+"f": "words/audio/en/lex/19zughc2zs0.mp3",
+"dur": 0.69,
+"heard": "aʊ t l aɪ n",
+"ref_l": "æʊtlæɪn",
+"heard_l": "æʊtlæɪn",
+"best": "ˈaʊtˌlaɪn",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "automatic",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˌɔtəˈmætɪk"
+],
+"f": "words/audio/en/lex/1jdhpqf0eq6.mp3",
+"dur": 0.8,
+"heard": "ɑː ɾ ə m æ ɾ ɪ k",
+"ref_l": "ɑtəmætɪk",
+"heard_l": "ɑtəmætɪk",
+"best": "ˌɔtəˈmætɪk",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "shortly",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈʃɔɹtli"
+],
+"f": "words/audio/en/lex/1ndu9zvcdj8.mp3",
+"dur": 0.7,
+"heard": "ʃ oʊ t l i",
+"ref_l": "ʃɑɹtli",
+"heard_l": "ʃoʊtli",
+"best": "ˈʃɔɹtli",
+"err": 2,
+"per": 0.333
+},
+{
+"w": "vividly",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈvɪvədli"
+],
+"f": "words/audio/en/lex/18sthngnpia.mp3",
+"dur": 0.74,
+"heard": "v ɪ v ɪ d l i",
+"ref_l": "vɪvədli",
+"heard_l": "vɪvɪdli",
+"best": "ˈvɪvədli",
+"err": 1,
+"per": 0.143
+},
+{
+"w": "drinkable",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈdɹɪnkəbəl"
+],
+"f": "words/audio/en/lex/23sttlgsa9i.mp3",
+"dur": 0.61,
+"heard": "d ɹ ɪ ŋ k ʌ b ɚ l",
+"ref_l": "dɹɪnkəbəl",
+"heard_l": "dɹɪŋkʌbəɹl",
+"best": "ˈdɹɪnkəbəl",
+"err": 3,
+"per": 0.333
+},
+{
+"w": "crow",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈkɹoʊ"
+],
+"f": "words/audio/en/lex/1rcwcid4z72.mp3",
+"dur": 0.62,
+"heard": "k ɹ æ l",
+"ref_l": "kɹoʊ",
+"heard_l": "kɹæl",
+"best": "ˈkɹoʊ",
+"err": 2,
+"per": 0.5
+},
+{
+"w": "abstract",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈæbˌstɹækt"
+],
+"f": "words/audio/en/lex/1s01gqkkoze.mp3",
+"dur": 0.8,
+"heard": "æ b s t ɹ æ k t",
+"ref_l": "æbstɹækt",
+"heard_l": "æbstɹækt",
+"best": "ˈæbˌstɹækt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "kindly",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈkaɪndli"
+],
+"f": "words/audio/en/lex/nf9ss1p9ma.mp3",
+"dur": 0.65,
+"heard": "k aɪ n d d l i",
+"ref_l": "kæɪndli",
+"heard_l": "kæɪnddli",
+"best": "ˈkaɪndli",
+"err": 1,
+"per": 0.143
+},
+{
+"w": "concern",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"kənˈsɝn"
+],
+"f": "words/audio/en/lex/flxxvng8zr.mp3",
+"dur": 0.67,
+"heard": "k ə n s ɚ n",
+"ref_l": "kənsəɹn",
+"heard_l": "kənsəɹn",
+"best": "kənˈsɝn",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "task",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈtæsk"
+],
+"f": "words/audio/en/lex/x1m8su81ni.mp3",
+"dur": 0.67,
+"heard": "t a s k",
+"ref_l": "tæsk",
+"heard_l": "tæsk",
+"best": "ˈtæsk",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "operational",
+"lv": "B2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˌɑpɚˈeɪʃənəl"
+],
+"f": "words/audio/en/lex/jp2wc4t0hj.mp3",
+"dur": 0.88,
+"heard": "ɑː p ɚ ɹ eɪ ʃ ə n ə",
+"ref_l": "ɑpəɹeɪʃənəl",
+"heard_l": "ɑpəɹeɪʃənə",
+"best": "ˌɑpɚˈeɪʃənəl",
+"err": 1,
+"per": 0.091
+},
+{
+"w": "irritate",
+"lv": "B1",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈɪɹɪˌteɪt"
+],
+"f": "words/audio/en/lex/1b3dz64sh6d.mp3",
+"dur": 0.75,
+"heard": "ɪ ɹ ɪ t eɪ t",
+"ref_l": "iɹɪteɪt",
+"heard_l": "iɹɪteɪt",
+"best": "ˈɪɹɪˌteɪt",
+"err": 0,
+"per": 0.0
+},
+{
+"w": "elderly",
+"lv": "A2",
+"grp": "калибровка",
+"r": [],
+"ipa": [
+"ˈɛldɚli"
+],
+"f": "words/audio/en/lex/hjs00air47.mp3",
+"dur": 0.67,
+"heard": "ɛ l d ɚ l i",
+"ref_l": "ɛldəɹli",
+"heard_l": "ɛldəɹli",
+"best": "ˈɛldɚli",
+"err": 0,
+"per": 0.0
+}
+]
