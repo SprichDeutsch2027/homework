@@ -120,5 +120,160 @@
  ],
  "part2": true,
  "part3": true,
- "hw": "https://sprichdeutsch2027.github.io/homework/epd_U4_hw_B2.html"
+ "hw": "https://sprichdeutsch2027.github.io/homework/epd_U4_hw_B2.html",
+ "words": [
+  {
+   "w": "das Konsumverhalten",
+   "tr": "поведение потребителей",
+   "ex": "Unser Konsumverhalten hat sich stark verändert.",
+   "ext": "Наше потребительское поведение сильно изменилось.",
+   "k": "c"
+  },
+  {
+   "w": "der Verbraucher",
+   "f": "-",
+   "tr": "потребитель",
+   "ex": "Viele Verbraucher lesen die Etiketten nicht.",
+   "ext": "Многие потребители не читают этикетки.",
+   "k": "c"
+  },
+  {
+   "w": "die Nachhaltigkeit",
+   "tr": "устойчивость, экологичность",
+   "ex": "Viele Firmen werben mit Nachhaltigkeit.",
+   "ext": "Многие фирмы рекламируют свою экологичность.",
+   "k": "c"
+  },
+  {
+   "w": "die Wegwerfgesellschaft",
+   "tr": "общество одноразового потребления",
+   "ex": "Wir leben in einer Wegwerfgesellschaft.",
+   "ext": "Мы живём в обществе одноразового потребления.",
+   "k": "c"
+  },
+  {
+   "w": "die Verpackung",
+   "f": "-en",
+   "tr": "упаковка",
+   "ex": "Die Gurke steckt in einer Verpackung aus Plastik.",
+   "ext": "Огурец лежит в пластиковой упаковке.",
+   "k": "c"
+  },
+  {
+   "w": "der Abfall",
+   "f": "Abfälle",
+   "tr": "отходы, мусор",
+   "ex": "Beim Einkaufen entsteht viel Abfall.",
+   "ext": "При покупках появляется много мусора.",
+   "k": "c"
+  },
+  {
+   "w": "die Mülltrennung",
+   "tr": "раздельный сбор мусора",
+   "ex": "In Österreich ist Mülltrennung selbstverständlich.",
+   "ext": "В Австрии раздельный сбор мусора — норма.",
+   "k": "c"
+  },
+  {
+   "w": "der Rohstoff",
+   "f": "-e",
+   "tr": "сырьё",
+   "ex": "Für ein Handy braucht man seltene Rohstoffe.",
+   "ext": "Для телефона нужно редкое сырьё.",
+   "k": "c"
+  },
+  {
+   "w": "der Klimawandel",
+   "tr": "изменение климата",
+   "ex": "Durch den Klimawandel gibt es mehr Hitzetage.",
+   "ext": "Из-за изменения климата больше жарких дней.",
+   "k": "c"
+  },
+  {
+   "w": "der CO₂-Ausstoß",
+   "tr": "выбросы CO₂",
+   "ex": "Der Zug hat einen geringeren CO₂-Ausstoß.",
+   "ext": "У поезда меньше выбросов CO₂.",
+   "k": "c"
+  },
+  {
+   "w": "der ökologische Fußabdruck",
+   "tr": "экологический след",
+   "ex": "Fliegen vergrößert den ökologischen Fußabdruck.",
+   "ext": "Перелёты увеличивают экологический след.",
+   "k": "c"
+  },
+  {
+   "w": "die Lebensmittelverschwendung",
+   "tr": "выбрасывание продуктов",
+   "ex": "Gegen Lebensmittelverschwendung hilft eine Einkaufsliste.",
+   "ext": "Против выбрасывания продуктов помогает список покупок.",
+   "k": "c"
+  },
+  {
+   "w": "die Billigmode",
+   "tr": "дешёвая «быстрая» мода",
+   "ex": "Ein T-Shirt aus der Billigmode hält nicht lange.",
+   "ext": "Футболка из дешёвой моды недолго служит.",
+   "k": "c"
+  },
+  {
+   "w": "die Reparatur",
+   "f": "-en",
+   "tr": "ремонт",
+   "ex": "Die Reparatur war billiger als ein neues Gerät.",
+   "ext": "Ремонт был дешевле нового прибора.",
+   "k": "c"
+  },
+  {
+   "w": "die Langlebigkeit",
+   "tr": "долговечность",
+   "ex": "Beim Kauf achte ich auf Langlebigkeit.",
+   "ext": "При покупке я смотрю на долговечность.",
+   "k": "c"
+  },
+  {
+   "w": "vermeiden",
+   "tr": "избегать",
+   "ex": "Wir versuchen, Plastik zu vermeiden.",
+   "ext": "Мы стараемся избегать пластика.",
+   "k": "s"
+  },
+  {
+   "w": "verschwenden",
+   "tr": "растрачивать, выбрасывать зря",
+   "ex": "Man sollte kein Essen verschwenden.",
+   "ext": "Не стоит выбрасывать еду зря.",
+   "k": "s"
+  },
+  {
+   "w": "schonen",
+   "tr": "беречь",
+   "ex": "Eine Reparatur schont Rohstoffe.",
+   "ext": "Ремонт бережёт сырьё.",
+   "k": "s"
+  },
+  {
+   "w": "wiederverwerten",
+   "tr": "повторно перерабатывать",
+   "ex": "Altglas wird wiederverwertet.",
+   "ext": "Стеклотару перерабатывают.",
+   "k": "s"
+  },
+  {
+   "w": "einen Beitrag leisten",
+   "tr": "вносить вклад",
+   "ex": "Jeder kann einen Beitrag leisten.",
+   "ext": "Каждый может внести вклад.",
+   "k": "s"
+  },
+  {
+   "w": "umsteigen",
+   "tr": "переходить (на другое)",
+   "ex": "Viele sind auf die Öffis umgestiegen.",
+   "ext": "Многие перешли на общественный транспорт.",
+   "k": "s"
+  }
+ ],
+ "check": true
 }
