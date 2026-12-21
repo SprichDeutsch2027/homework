@@ -57,6 +57,10 @@ def prep_page(src, repo):
         sys.exit(f"{src}: в странице есть комментарий с ключами — ключи на сайт не кладём; убери его")
     if 'name="robots"' not in page:
         page = re.sub(r"<head([^>]*)>", r'<head\1><meta name="robots" content="noindex, nofollow">', page, count=1)
+    # 21.12 (преподаватель: «почему 1.1 не в круге», en29_U14): у коллажа не было ширины — шаблон English US 3.0 стилизует только .pic img,
+    # картинка вставала в натуральную ширину 1344 px, ringFit считал блок «широким» и показывал 1.1 листом. Нет правила .collage — добавляем.
+    if 'class="collage"' in page and not re.search(r"\.collage\s*\{", page):
+        page = page.replace("</style>", "img.collage{display:block;width:100%;height:auto}</style>", 1)
     try:                                    # 12.12: слой interact.py — изменения собеседника на месте, без «мигания» (tools/ia_soft.py)
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from ia_soft import soft_fix; page = soft_fix(page)
     except Exception as e: print("ia_soft:", e)
