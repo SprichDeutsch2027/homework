@@ -2998,3 +2998,37 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
   варианты (alt) — в check.json трёх уроков. Ключ en29_U14 1.3 п.6: убран вариант «stay the night» (словарная форма: «so he stay the night» — ошибка).
 - **Проверка:** `node tools/sdcheck_order_test.js` 61/61 (+9 случаев, в том числе неверные «Bitte legt … auf meine Liege nicht», «Bitte Sie laden …»); страница de96 ч.2 в браузере до / после; meet_sync_audit 1440x900 и 1366x768, meet_bug_audit.
 - **Откатить:** `git revert` коммитов «🐞 …» от 21.12 (код — отдельным коммитом, ключи — по одному на урок).
+
+## 🐞 22.12.2026 — словарная форма выражения больше не идёт в ключ вторым ответом (предложение от 21.12, просьба преподавателя «реализовывай сразу»)
+- **Что:** в пропуске «в нужной форме» ключ принимал и словарную форму: «stay the night» вместо «stayed the night», «sich wiedersehen» после «können wir uns ___», «tanzen» после «Ich ___».
+- **Причина:** `tools/lesson_check.py`, `split_item`: варианты через « / » у ответа из 3+ слов шли в alt как равноправные.
+- **Правка:** `_dictform(v, a)` — вариант-словарная форма (служебные sich / to / sein / haben / your, другая форма того же слова, Partizip ge-, отделяемая приставка, «sich / haben + весь ответ») в alt не идёт.
+  Целые предложения (5+ слов) и вариант без артикля — по-прежнему равноправны. Ключи 23 выложенных уроков очищены (42 варианта, каждый сверен с предложением на странице):
+  - a2_1_A2_2026-12-08: 1.5 п.1 −«sich streiten», 1.3 п.5 −«sich gut verstehen», 1.5 п.6 −«sich gut verstehen»
+  - a2_2_A2_2026-12-10: 1.3 п.7 −«sich beeilen», 1.5 п.1 −«sich beeilen», 1.5 п.5 −«frei haben», 1.3 п.5 −«Lust haben auf», 1.5 п.8 −«Lust haben auf»
+  - a2_3_A2_2026-12-15: 1.3 п.2 −«backen», 1.5 п.1 −«backen»
+  - be20_U10_A2_2026-12-08: 1.5 п.7 −«mention»
+  - de27_U10_A1_2026-12-04: 1.3 п.2 −«sich umziehen»
+  - de27_U6_B1_2026-12-10: 1.3 п.6 −«sich zurücklehnen», 1.5 п.6 −«sich zurücklehnen»
+  - de28_U11_A1_2026-12-10: 1.3 п.7 −«schlafen»
+  - de29_U12_A1_2026-12-12: 1.3 п.3 −«weit weg wohnen», 1.3 п.4 −«sich wiedersehen», 1.3 п.8 −«tanzen»
+  - de45_U5_B1_2026-12-09: 1.3 п.6 −«faulenzen»
+  - de46_U6_B1_2026-12-16: 1.3 п.6 −«sich wecken lassen»
+  - de54_U8_B1_2026-12-16: 1.3 п.6 −«erkennen»
+  - de83_U6_A2_2026-12-03: 1.3 п.3 −«zusammen sein», 1.3 п.7 −«sich verstehen»
+  - de86_U7_A2_2026-12-18: 1.3 п.5 −«sich ansehen»
+  - de88_U10_B1_2026-12-07: 1.3 п.7 −«sich beraten lassen», 1.5 п.7 −«sich beraten lassen»
+  - de9_U6_A1_2026-12-13: 1.3 п.6 −«geboren sein»
+  - dtz2_B1_2026-12-08: 1.3 п.4 −«in Rente sein», 1.3 п.5 −«sich kümmern um», 1.5 п.2 −«in Rente sein»
+  - dtz4_B1_2026-12-16: 1.5 п.8 −«sich anstellen»
+  - dtz5_B1_2026-12-19: 1.3 п.2 −«einen Termin vereinbaren», 1.5 п.2 −«einen Termin vereinbaren»
+  - en14_U6_A1_2026-12-12: 1.3 п.1 −«wait», 1.5 п.7 −«wait»
+  - en24_U9_A2_2026-12-04: 1.3 п.5 −«weigh»
+  - en25_U10_A2_2026-12-07: 1.5 п.1 −«fried egg»
+  - en26_U11_A2_2026-12-11: 1.5 п.5 −«day trip»
+  - en27_U12_A2_2026-12-13: 1.3 п.2 −«put your feet up», 1.3 п.7 −«take a bath», 1.5 п.7 −«call a friend», 1.3 п.1 −«take the dog out»
+  - de87_U10_A2_2026-12-17: 1.3 п.1 «heute ist ihr ___» — ответ «erster Arbeitstag» (было «der erste Arbeitstag», верный был только вариантом).
+  Оставлены: «mach / mache … aus» (de27 2.5), «invite» (en26 1.5 п.2: «Our neighbors invite us» верно), лото, ЕПД 1.4, de902 3.5.
+- **Проверка:** `_dictform` на 34 парах (19 словарных форм, 15 равноправных вариантов); пересборка ключей — `python3 tools/lesson_check.py` как обычно.
+- **Mac, tools/bugs.py:** новая находка «order» — ответ из тех же слов, что ключ, в другом порядке, отмечен «неверно» (копия до правки — plan/bugs.py.bak_2026-12-22).
+- **Откатить:** `git revert` этого коммита.

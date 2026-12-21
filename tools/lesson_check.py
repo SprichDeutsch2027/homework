@@ -62,6 +62,32 @@ def _noart(x):
     return re.sub(r"^(der|die|das|den|dem|des|ein|eine|einen|einem|einer|a|an|the)\s+", "", x.strip().lower()).strip()
 
 
+DICTW = {"sich", "to", "sein", "haben", "werden", "your", "one's", "someone", "somebody", "sb", "jemanden", "jemandem", "etwas", "etw"}
+
+
+def _dictform(v, a):
+    """22.12: v — словарная форма ответа a («stay the night» ← «stayed the night», «weit weg wohnen» ← «wohnt weit weg», «backen» ← «gebacken»,
+    «sich umziehen» ← «zieht … um», «Lust haben auf» ← «Lust»): такой вариант в пропуске «в нужной форме» — ошибка, в ключ не идёт"""
+    W = lambda x: re.sub(r"[.,!?;:]|…|\.\.\.", " ", x.lower()).split()
+    vw, aw = W(v), W(a)
+    if not vw or vw == aw: return False
+    if (re.search(r"[.?!]$", v.strip()) or re.search(r"[.?!]$", a.strip())) and min(len(vw), len(aw)) >= 5: return False   # целые предложения — равноправны
+    if aw[0] in ("der", "die", "das", "the", "a", "an") and vw[0] != aw[0]: return False       # без артикля («ökologischer Fußabdruck») — как _noart
+    g = lambda x: x[2:] if x.startswith("ge") and len(x) > 5 else x
+    def pre(x, y):
+        for x_, y_ in ((x, y), (g(x), g(y))):
+            n = max(3, min(len(x_), len(y_)) - 3)
+            if len(x_) >= 3 and len(y_) >= 3 and x_[:n] == y_[:n]: return True
+        return False
+    def same(w, Z):                               # другая форма слова из Z, в том числе с приставкой из Z (umziehen ← zieht … um)
+        return any(pre(w, z) or any(w.startswith(p) and len(p) >= 2 and pre(w[len(p):], z) for p in Z if p != z) for z in Z)
+    vo, ao = [w for w in vw if w not in aw], [w for w in aw if w not in vw]
+    if vo and all(w in DICTW or same(w, ao) for w in vo): return True
+    # «sich gut verstehen» ← «verstehen», «Lust haben auf» ← «Lust»: словарная пометка (sich, to, haben, sein) + всё из ответа
+    if any(w in DICTW - {"your", "one's"} and w not in aw for w in vw) and all(w in vw or same(w, vw) or any(x.startswith(w) for x in vw) for w in aw): return True
+    return False
+
+
 def split_item(t):
     """строка ключа → ответ, варианты, пояснение, тема спирали"""
     t = t.replace("°", "").strip(); g = ""
@@ -95,7 +121,9 @@ def split_item(t):
     # «Vorfreude / die Vorfreude» — оба (разница только в артикле); «abgestimmt / abstimmen», «freundliche / freundlich», «eggs / egg» — только первое:
     # 17.12: раньше вариантом шла и словарная форма, если она — начало ответа («freundlich» в «eine sehr ___ Ärztin», «egg» вместо «eggs»)
     alt = [v for v in vs if v != a and _noart(v) == _noart(a)] + alt
-    if len(vs) > 1 and len(a.split()) >= 3: alt = [v for v in vs if v != a] + alt      # целые предложения через « / » — равноправные варианты
+    # целые предложения через « / » — равноправные варианты. 22.12 (сбои 21.12, en29_U14 1.3: «stayed the night / stay the night» — засчитывалось «stay the night»):
+    # словарная форма выражения (stay the night, einen Termin vereinbaren, in Rente sein, sich kümmern um) — не ответ, если пропуск «в нужной форме»
+    if len(vs) > 1 and len(a.split()) >= 3: alt = [v for v in vs if v != a and not _dictform(v, a)] + alt
     if len(a.split()) >= 3: alt = [x for x in alt if len(x.split()) >= .6 * len(a.split())]   # «also», «darum» — обрывки, не ответ
     return {k: v for k, v in (("a", a), ("alt", list(dict.fromkeys(x for x in alt if x and x != a))), ("n", note[:220]), ("g", g)) if v}
 
