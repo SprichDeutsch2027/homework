@@ -196,7 +196,7 @@ def build(keys, tl="de", plan="", pages=()):
     pi = {}
     for h in pages: pi.update(page_items(h))
     for num, e in K.items():
-        if e["see"] or num.startswith("1.1"): continue
+        if e["see"] or num == "1.1": continue   # 22.12: не startswith — иначе 1.10 и 1.11 выпадали из ключа
         o = {"t": e["title"]}
         if e["match"]: o["m"] = "match"; o["a"] = [{"a": e["match"][k]} for k in sorted(e["match"])]
         elif e["q"]: o["m"] = "open"; o["a"] = []                                  # вопросы преподавателю — образца нет, ученик просто пишет
