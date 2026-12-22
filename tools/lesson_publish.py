@@ -66,6 +66,11 @@ def prep_page(src, repo):
     page, n_, odd_ = join_answer_lines(page)
     if n_: print(f"Поле ответа перенесено в свой пункт: {n_} ({os.path.basename(src)})")
     if odd_: print(f"⚠ {os.path.basename(src)}: поля ответа стоят столбиком после пунктов — поставь каждое в <p> своего пункта: {odd_}")
+    # 22.12 (решение преподавателя): «Расскажи по картинке» в Части 3 — вопросы и варианты на изучаемом языке, на L1 только задание
+    for m_ in re.finditer(r'<span class="num">(3\.\d+)</span>(.*?)(?=<span class="num">|$)', re.sub(r"data:[^\"']{40,}", "", page), re.S):
+        if not re.search(r"картин|picture|Bild", m_.group(2)[:200], re.I): continue
+        cyr_ = [t_ for t_ in (re.sub(r"<[^>]+>", " ", x_).strip() for x_ in re.findall(r'<p[^>]*>\s*<span class="n">.*?</p>', m_.group(2), re.S)) if re.search(r"[а-яёіїєґ]", t_, re.I)]
+        if cyr_: print(f"⚠⚠ {os.path.basename(src)} {m_.group(1)}: вопросы к картинке не на изучаемом языке — переведи и выложи снова: " + " | ".join(re.sub(r"\s+", " ", t_)[:70] for t_ in cyr_))
     try:                                    # 12.12: слой interact.py — изменения собеседника на месте, без «мигания» (tools/ia_soft.py)
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from ia_soft import soft_fix; page = soft_fix(page)
     except Exception as e: print("ia_soft:", e)

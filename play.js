@@ -408,6 +408,16 @@
     popEl._key = key; popEl.innerHTML = `<button type="button" class="sd-gm-popx" aria-label="${esc(RTX.close)}">✕</button><div class="sd-gm-popb">${html}</div>`; popEl.hidden = false; popEl._b = btn;
     if (!popEl.parentNode) document.body.appendChild(popEl); popEl._w = wide || 340; popPlace(btn);
   }
+  /* 22.12: варианты продолжения в вопросах к картинке (под 💡) — нажимают настоящую кнопку упражнения, поэтому выбор хранится и виден собеседнику */
+  function picPick(g) {
+    const B = [...popEl.querySelectorAll(".sd-gm-pqo")]; if (!B.length) return; const it = g.el.querySelector(".it"), P = it ? [...it.querySelectorAll(".ia-pick")] : [];
+    const src = b => { const p = P[+b.dataset.i]; return p ? p.querySelectorAll(".ia-opt")[+b.dataset.j] : null };
+    const paint = () => B.forEach(b => { const o = src(b), on = !!(o && o.classList.contains("on")); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false") });
+    const hit = (b, e) => { e.preventDefault(); e.stopPropagation(); const o = src(b); if (o) o.click(); paint() };
+    B.forEach(b => { b.onclick = e => hit(b, e); b.onkeydown = e => { if (e.key === "Enter" || e.key === " ") hit(b, e) } });
+    if (window.MutationObserver) P.forEach(p => { const mo = new MutationObserver(() => { if (!B[0].isConnected) return mo.disconnect(); paint() }); mo.observe(p, { subtree: true, attributes: true, attributeFilter: ["class"] }) });
+    paint();
+  }
   function popPlace(btn) {
     const r = btn.getBoundingClientRect(), w = Math.min(popEl._w || 340, innerWidth - 24); popEl.style.width = w + "px";
     let x = r.right + 12, y = r.top - 10; if (x + w > innerWidth - 10) x = r.left - w - 12; popEl.style.left = Math.max(10, x) + "px";
@@ -1095,12 +1105,14 @@
     const H2 = (LESSON ? hints.filter(x => !x.matches(".lk-stks,.lk-stkrow")) : hints).map(x => { if (!bank || !x.contains(bank)) return x.innerHTML; const k = x.cloneNode(true); k.querySelectorAll(".box.ia-bank").forEach(b => b.remove()); return k.innerHTML }).filter(h_ => h_.replace(/<[^>]*>/g, "").trim());
     const pX = g.el.classList.contains("gm-picx") && RG.on, pics = pX ? [] : g.els.flatMap(e => e.matches(".pic") ? [e] : [...e.querySelectorAll(".pic")]).filter(x => x.querySelector("img,svg"));
     let qH = "";      // 18.12: картинка — в круге, наводящие вопросы — под 💡 (первыми)
-    if (pX) { const q = g.el.querySelector(".it"); if (q && txt(q).trim()) { const k = q.cloneNode(true); k.querySelectorAll("button,.sd-va-b,.sd-va-r,.sd-va-s,.sd-va-x,.sd-gm-dmic").forEach(x => x.remove()); qH = `<div class="sd-gm-ph sd-gm-picq">${k.innerHTML}</div>` } }     // картинка и внутри упражнения, и отдельным блоком перед ним     // картинка к заданию (описание картинки) — под 💡
+    if (pX) { const q = g.el.querySelector(".it"); if (q && txt(q).trim()) { const k = q.cloneNode(true);
+      k.querySelectorAll(".ia-pick").forEach((pk, i) => { const s = document.createElement("span"); s.className = "sd-gm-pqs"; s.innerHTML = [...pk.querySelectorAll(".ia-opt")].map((o, j) => `<span class="sd-gm-pqo" role="button" tabindex="0" data-i="${i}" data-j="${j}">${esc(txt(o))}</span>`).join(""); pk.replaceWith(s) });   // 22.12: выбор «[A / B]» — рабочие кнопки и под 💡 (было «[ / ]»: кнопки вырезались)
+      k.querySelectorAll("button,.sd-va-b,.sd-va-r,.sd-va-s,.sd-va-x,.sd-gm-dmic").forEach(x => x.remove()); qH = `<div class="sd-gm-ph sd-gm-picq">${k.innerHTML}</div>` } }     // картинка и внутри упражнения, и отдельным блоком перед ним     // картинка к заданию (описание картинки) — под 💡
     /* 15.12 (просьба преподавателя): под 💡 сверху — ключевые слова урока (Словарь коллажа, со своим переводом из ключей; слова этого упражнения выделены),
        ниже — новые слова этого упражнения, которых раньше в уроке не было (Sprich-Kern, lwNew); дальше — как было: картинка, рамка слов, подсказки упражнения.
        Стикеры (.lk-stks) — те же ключевые слова, второй раз не показываем. В уроке 💡 есть всегда. */
     if (hints.length || bank || pics.length || LESSON || qH) tools.push({ ico: "💡", t: RTX.hints, fn: rb => { popShow(rb, qH + (LESSON ? `<div class="sd-gm-lw"></div>` : "") + (pics.length ? `<div class="sd-gm-picslot"></div>` : "") + (bank ? `<div class="sd-gm-bankslot"></div>` : "") + H2.map(h_ => `<div class="sd-gm-ph">${h_}</div>`).join(""), pics.length ? 640 : 420);
-      if (popEl.hidden) return; popEl._keep = true; if (LESSON) lwFill(g, popEl.querySelector(".sd-gm-lw"), rb, pics.length); const ps = popEl.querySelector(".sd-gm-picslot"); if (ps) pics.forEach(x => { const k = x.cloneNode(true); k.removeAttribute("style"); k.className = "sd-gm-pic"; ps.appendChild(k) });
+      if (popEl.hidden) return; popEl._keep = true; picPick(g); if (LESSON) lwFill(g, popEl.querySelector(".sd-gm-lw"), rb, pics.length); const ps = popEl.querySelector(".sd-gm-picslot"); if (ps) pics.forEach(x => { const k = x.cloneNode(true); k.removeAttribute("style"); k.className = "sd-gm-pic"; ps.appendChild(k) });
       if (bank) bankIn(bank); if (pics.length) { picPlace(g, rb); popEl.querySelectorAll(".sd-gm-pic img").forEach(im => { if (!im.complete) im.onload = () => picPlace(g, rb) }) } } });
     /* 19.12 (просьба преподавателя): 🎤 «записать голос» и ☐ «пройдено» на ободке убраны */
     if (jrOn() && g.kind !== "memo") tools.push({ ico: "👍", t: JRT().rate, on: !!(JR && JR.rated.has(location.pathname + "|" + g.num)), fn: rb => jrRate(g, rb) });      // 16.12: оценка упражнения преподавателем — в «чёрный ящик»
@@ -3723,7 +3735,7 @@ html:not(.gm) .sd-gm-msg,html:not(.gm) .sd-gm-kw{display:block}
 .gm-picin{display:none}html.gm-ring .page .gm-show.gm-picx .gm-picin{display:block;margin:0 auto;text-align:center}
 html.gm-ring .page .gm-show.gm-picx .gm-picin img,html.gm-ring .page .gm-show.gm-picx .gm-picin svg{display:block;width:100%;height:auto;max-height:calc(var(--gmpx,560px) / var(--rz,1));object-fit:contain;border-radius:14px;margin:0 auto;box-shadow:0 14px 34px -18px rgba(27,42,68,.55)}
 html.gm-ring .page .gm-show.gm-picx .it{display:none!important}
-.sd-gm-picq{font-size:1.06em;line-height:1.5;margin-bottom:10px!important}.sd-gm-picq p{margin:2px 0}
+.sd-gm-picq{font-size:1.06em;line-height:1.5;margin-bottom:10px!important}.sd-gm-picq p{margin:2px 0}.sd-gm-pqs{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 2px}.sd-gm-pqo{display:inline-block;padding:4px 11px;border:1.5px solid #C3D0E3;border-radius:14px;background:#fff;color:#2C4566;font-weight:600;line-height:1.35;cursor:pointer;transition:background .15s,border-color .15s}.sd-gm-pqo:hover,.sd-gm-pqo:focus-visible{border-color:#7357F6}.sd-gm-pqo.on{background:#FFE6A8;border-color:#D99A00;color:#2F2C28}
 html.gm .gm-show .sd-gm-kb img{animation:gm-kb 26s ease-in-out infinite alternate;transform-origin:30% 40%}
 html.gm .gm-show .sd-gm-kb.stop img{animation-play-state:paused}
 @keyframes gm-kb{0%{transform:scale(1)}35%{transform:scale(1.22) translate(4%,2%)}70%{transform:scale(1.18) translate(-5%,-2%)}100%{transform:scale(1.05) translate(1%,1%)}}
