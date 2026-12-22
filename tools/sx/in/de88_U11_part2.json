@@ -1,0 +1,55 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de88_U11_part2_0",
+   "s": "Du musst nicht kochen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de88_U11_part2_1",
+   "s": "Du musst kein Brot kaufen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de88_U11_part2_2",
+   "s": "Du darfst hier nicht baden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de88_U11_part2_3",
+   "s": "Der Test ist vorbei.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de88_U11_part2_4",
+   "s": "Das ist kostenlos.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de88_U11_part2_5",
+   "s": "Hier schläft ein Baby.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de88_U11_part2_6",
+   "s": "Du ① musst ② ihn ③ kündigen ④.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de88_U11_part2_7",
+   "s": "Meine Großeltern diesen Schaden nicht selbst bezahlen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de88_U11_part2_8",
+   "s": "Im Stadtzentrum du sonntags kostenlos parken.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de88_U11_part2_9",
+   "s": "Meine Kollegin sagt, dass sie sonntags .",
+   "src": "part2.html"
+  }
+ ]
+}
