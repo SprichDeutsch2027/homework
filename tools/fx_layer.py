@@ -70,6 +70,25 @@ CSS = r'''.page .it>p.fx-say{width:470px;max-width:100%;box-sizing:border-box}
 .ia-chip[data-fxg],.fx-g[data-fxg]{box-shadow:inset 4px 0 0 var(--fxg)}
 .fx-pop{animation:fxPop .5s cubic-bezier(.2,.9,.3,1.3)}
 @keyframes fxPop{0%{transform:scale(.85);opacity:.2}100%{transform:scale(1);opacity:1}}
+.fx-msg{position:relative;max-width:min(560px,86%);margin:10px auto 10px 0!important;padding:10px 14px 11px!important;border-radius:18px 18px 18px 6px;background:linear-gradient(180deg,#F6F3FF,#EFEAFF);box-shadow:0 1px 0 rgba(115,87,246,.10),0 6px 16px rgba(60,40,140,.06);animation:fxMsgIn .5s cubic-bezier(.2,.9,.3,1.1) both}
+.fx-msg.fx-me{margin:10px 0 10px auto!important;border-radius:18px 18px 6px 18px;background:linear-gradient(180deg,#EAF6FF,#DDEFFF);box-shadow:0 1px 0 rgba(11,143,208,.12),0 6px 16px rgba(11,100,160,.07)}
+.fx-msg .who{display:block;margin:0 0 3px;font:700 11.5px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#7357F6}
+.fx-msg.fx-me .who{color:#0B7FC0;text-align:right}
+.fx-msg .tm{float:right;margin:6px 0 -4px 10px;font:11px system-ui,sans-serif;color:#9A97B0}
+@keyframes fxMsgIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.fx-mail{position:relative;margin:0 0 0 0!important;padding:9px 16px 9px 18px!important;background:#FFFDF8;border-left:3px solid #E7C98B;border-right:1px solid #F1E6CF}
+.fx-mail:first-of-type{border-top:1px solid #F1E6CF;border-radius:12px 12px 0 0;padding-top:12px!important}
+.fx-mail:last-of-type{border-bottom:1px solid #F1E6CF;border-radius:0 0 12px 12px;padding-bottom:13px!important;box-shadow:0 10px 24px rgba(120,90,30,.08)}
+.fx-mail .mh{display:block;margin:-2px 0 9px;padding:0 0 8px;border-bottom:1px dashed #EAD9B6;font:600 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:#9A7A3A}
+.fx-mail .mh b{color:#5E4A1E}
+.fx-mail .mail-l{font-family:Georgia,"Times New Roman",serif;font-size:1.02em}
+@media print{.fx-msg{animation:none;box-shadow:none;border:1px solid #DDD}}
+.fx-prev{display:block;margin:-2px 0 8px;padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.55);border:1px dashed rgba(115,87,246,.25);font-size:.78em;line-height:1.35;color:#6F6A8C;opacity:.85;text-align:left}
+.fx-prev b{font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#9C8FE8;margin-right:6px}
+.fx-mail .fx-prev{border-color:#EAD9B6;color:#8A7A58;font-family:Georgia,serif}
+.fx-prev i{font-style:normal;color:#7357F6;font-weight:600}
+@media print{.fx-prev{display:none!important}}
+@media (prefers-reduced-motion:reduce){.fx-msg{animation:none}}
 @media (prefers-reduced-motion:reduce){.fx-f,.fx-in,.fx-eye,.fx-k[data-k],.fx-3d{transition:none!important}.fx-pop,.fx-k[data-k]{animation:none!important}.fx-k[data-k]{background-size:100% 100%}.fx-3d.fx-rise{opacity:1;transform:none}.fx-sci{transition:none}}
 @media print{.fx-sc .fx-sci{transform:none!important}.fx-scb{display:none!important}.fx-say .fx-dim{opacity:1}.fx-k[data-k]{background-size:100% 100%!important;box-shadow:none!important}.fx-3d.fx-rise{opacity:1!important;transform:none!important}.fx-eye{display:none!important}.fx-f.fx-h{filter:none;opacity:1;color:inherit;background:none}.fx-3d .fx-in{box-shadow:none;transform:none!important}.fx-back{display:none}}'''
 
@@ -154,6 +173,27 @@ JS = r'''(function () {
       k.classList.toggle("fx-full", full); reveal(k, "fx-drawn") });
     Array.prototype.forEach.call(document.querySelectorAll(".fx-3d"), function (w, i) { if (!w.classList.contains("fx-rise")) { w.classList.add("fx-rise"); var it = w.closest(".it"), n = it ? Array.prototype.indexOf.call(it.querySelectorAll(".fx-3d"), w) : 0; w.style.setProperty("--fx-d", (n * .09).toFixed(2) + "s") } reveal(w, "fx-seen") }) }
   function gAll() { Array.prototype.forEach.call(document.querySelectorAll(".ia-chip,.fx-g"), function (c) { var a = gender(c.textContent); if (a) { c.setAttribute("data-fxg", a); c.style.setProperty("--fxg", GC[a]) } }) }
+
+  /* ---------- связная история в круге: предыдущая реплика / строка письма над текущей ---------- */
+  function plain(p) { var c = p.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll(".n,.fx-prev,.mh,.who,.fx-eye,.au,button"), function (x) { x.remove() });
+    var ml = p.classList.contains("fx-mail"), fix = "";
+    Array.prototype.forEach.call(c.querySelectorAll(".gap"), function (g, k) { var v = ((p.querySelectorAll(".gap")[k] || {}).textContent || "").trim();
+      if (ml && g.classList.contains("l")) { if (v) fix = v; g.remove(); return } g.replaceWith(v ? "\u0001" + v + "\u0002" : "…") });
+    if (fix) return "\u0001" + fix + "\u0002";
+    return (c.textContent || "").replace(/\s+/g, " ").trim() }
+  function esc(x) { return x.replace(/[&<>]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[m] }) }
+  function prevAll() { Array.prototype.forEach.call(document.querySelectorAll(".it"), function (it) {
+      var ps = Array.prototype.filter.call(it.children, function (x) { return x.matches && x.matches("p.fx-msg,p.fx-mail") });
+      ps.forEach(function (p, k) { var g = p.querySelector(":scope > .fx-prev"); if (!k) { if (g) g.remove(); return }
+        var pr = ps[k - 1], hid = !pr.offsetParent || getComputedStyle(pr).display === "none";
+        if (!hid) { if (g) g.remove(); return }
+        var who = pr.querySelector(".who"), txt = esc(plain(pr)).replace(/\u0001/g, "<i>").replace(/\u0002/g, "</i>");
+        var html = (who ? "<b>" + esc(who.textContent) + "</b>" : "↑ ") + txt;
+        if (!g) { g = document.createElement("span"); g.className = "fx-prev"; var n = p.querySelector(":scope > .n"); p.insertBefore(g, n ? n.nextSibling : p.firstChild) }
+        if (g.innerHTML !== html) g.innerHTML = html }) }) }
+  var pvT = 0; function prevSoon() { clearTimeout(pvT); pvT = setTimeout(prevAll, 120) }
+  ["click", "keyup", "input", "ia:change", "gm:recv"].forEach(function (ev) { document.addEventListener(ev, prevSoon, true) });
+  setInterval(function () { if (!document.hidden && document.querySelector(".fx-msg,.fx-mail")) prevAll() }, 900);
   /* ---------- клики ---------- */
   document.addEventListener("click", function (e) {
     var t = e.target; if (!t.closest) return;
