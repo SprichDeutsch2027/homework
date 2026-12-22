@@ -176,5 +176,6 @@
  ],
  "check": true,
  "nparts": 2,
- "sec": "goethe"
+ "sec": "goethe",
+ "part2": true
 }
