@@ -2,9 +2,12 @@
 #   python3 tools/voice/lex.py de 0 1            → все немецкие слова A1–B2 одним процессом
 #   python3 tools/voice/lex.py de 3 16 A1,A2,B1  → часть 3 из 16 (так работает GitHub Actions: .github/workflows/voice-lex.yml)
 #   python3 tools/voice/lex.py de list           → сколько слов осталось
+#   REDO=tools/voice/g2_tails.json python3 tools/voice/lex.py de 0 16   → перезаписать слова из списка (только по решению преподавателя)
 # Файл: words/audio/<язык>/lex/<cyrb53(ключ)>.mp3, ключ — как voKey() в words/voice.js (нижний регистр, без кавычек).
 # Индекса нет: voice.js пробует файл и, если его нет, говорит голосом браузера. Слова, уже записанные в темах (index.json), пропускаем.
 # Проверка: Whisper (faster-whisper base) слушает запись; не похоже на слово — до 3 попыток, берётся самая похожая.
+# «Хвост» (Г2, 21.12): немецкая модель Pocket TTS иногда добавляет после слова, через паузу, короткий лишний звук («ма», «да»; было у 20 % слов).
+#   tail() его находит; запись с хвостом — новая попытка; если хвост во всех трёх — он обрезается (затухание 30 мс).
 # Нужны: pip install pocket-tts soundfile faster-whisper; ffmpeg.
 import difflib, json, os, re, subprocess, sys, tempfile, time
 HERE = os.path.dirname(os.path.abspath(__file__)); W = os.path.join(HERE, "..", "..", "words")
@@ -32,6 +35,13 @@ def vkey(s):            # как voKey() в voice.js
     return re.sub(r"\s+", " ", s).strip().lower()
 
 def todo(tl, levels):
+    redo = os.environ.get("REDO")     # REDO=tools/voice/g2_tails.json — перезаписать слова из списка (хвосты), даже если файл есть
+    if redo:
+        seen, items = set(), []
+        for e in json.load(open(redo))[tl]:
+            k = vkey(e["w"])
+            if k not in seen: seen.add(k); items.append((k, e["w"]))
+        return items
     d = json.load(open(os.path.join(W, "data", "read", f"{tl}.json")))
     have = json.load(open(os.path.join(W, "audio", tl, "index.json")))
     out = os.path.join(W, "audio", tl, "lex"); seen, items = set(), []
@@ -44,6 +54,33 @@ def todo(tl, levels):
         if os.path.exists(os.path.join(out, cyrb53(k) + ".mp3")): continue
         items.append((k, lem))
     return items
+
+def tail(a, sr=16000, gap=0.2, rel_db=-30):
+    """«хвост»: звук после паузы ≥ gap с в конце записи (лишний слог/шум синтеза). → (начало хвоста, с; длина хвоста, с) или None."""
+    import numpy as np
+    a = np.asarray(a, np.float32); hop = int(sr * 0.02)          # 20 мс
+    e = np.array([np.sqrt((a[i:i + hop] ** 2).mean() + 1e-12) for i in range(0, len(a) - hop + 1, hop)])
+    if not len(e): return None
+    on = 20 * np.log10(e / e.max()) > rel_db
+    seg, i = [], 0
+    while i < len(on):
+        if on[i]:
+            j = i
+            while j < len(on) and on[j]: j += 1
+            seg.append((i, j)); i = j
+        else: i += 1
+    if len(seg) < 2: return None
+    (s0, e0), (s1, e1) = seg[-2], seg[-1]
+    if (s1 - e0) * hop / sr >= gap and (e1 - s1) * hop / sr >= 0.04:
+        return round(e0 * hop / sr + 0.02, 2), round((e1 - s1) * hop / sr, 2)
+    return None
+
+def cut_tail(audio, sr, t, fade=0.03):
+    """обрезать запись по началу хвоста t[0] с затуханием fade с."""
+    import numpy as np
+    a = np.array(audio[:int(t[0] * sr)], np.float32); n = min(len(a), int(fade * sr))
+    if n: a[-n:] *= np.linspace(1, 0, n, dtype=np.float32)
+    return a
 
 def norm(s): return re.sub(r"[^a-zäöüß]", "", s.lower().replace("ß", "ss"))
 
@@ -70,27 +107,34 @@ def main():
         segs, _ = m.transcribe(a16, language=tl, beam_size=1 if m is wm else 5, without_timestamps=True, vad_filter=False)
         return " ".join(x.text for x in segs)
     out = os.path.join(W, "audio", tl, "lex"); os.makedirs(out, exist_ok=True)
-    t0, bad = time.time(), []
+    import numpy as np, scipy.signal as ss
+    t0, bad, tails, cut = time.time(), [], 0, 0
     for i, (k, lem) in enumerate(items):
         best = None
         for _ in range(3):
             audio, sr = f(tts_text(lem))
             dur = len(audio) / sr
             if dur < .25 or dur > 4 + len(lem) * .15: continue
+            tl_ = tail(ss.resample_poly(np.asarray(audio, np.float32), 16000, sr) if sr != 16000 else audio)
+            if tl_: tails += 1
             sim = 1.0
             if wm:
                 sim = difflib.SequenceMatcher(None, norm(heard(wm, audio)), norm(lem)).ratio()
                 if sim < .75: sim = max(sim, difflib.SequenceMatcher(None, norm(heard(ws, audio)), norm(lem)).ratio())
-            if not best or sim > best[0]: best = (sim, audio, sr)
-            if sim >= .75: break
+            q = (sim >= .75, tl_ is None, sim)                      # сначала узнаваемое слово, затем — без хвоста
+            if not best or q > best[0]: best = (q, audio, sr, tl_)
+            if sim >= .75 and tl_ is None: break
         if not best: bad.append(lem); continue
+        if best[3]: best = (best[0], cut_tail(best[1], best[2], best[3]), best[2], None); cut += 1
+        best = (best[0][2],) + best[1:]
         if best[0] < .5: bad.append(f"{lem} ({best[0]:.2f})")
         with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
             sf.write(tmp.name, best[1], best[2])
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp.name, "-af", FILTER, "-ac", "1", "-ar", "24000",
                             "-c:a", "libmp3lame", "-b:a", "40k", os.path.join(out, cyrb53(k) + ".mp3")], check=True)
         if (i + 1) % 50 == 0: print(tl, shard, i + 1, "/", len(items), round(time.time() - t0), "с", flush=True)
-    print(tl, shard, "готово за", round(time.time() - t0), "с; сомнительные (Whisper не узнал):", len(bad), bad[:40], flush=True)
+    print(tl, shard, "готово за", round(time.time() - t0), "с; сомнительные (Whisper не узнал):", len(bad), bad[:40],
+          "; попыток с хвостом:", tails, ", обрезано:", cut, flush=True)
 
 if __name__ == "__main__":
     main()

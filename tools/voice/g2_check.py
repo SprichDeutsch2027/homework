@@ -10,7 +10,7 @@
 import argparse, json, os, random, re, subprocess, sys, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..", ".."); W = os.path.join(ROOT, "words")
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, "tools"))
-from lex import cyrb53, vkey
+from lex import cyrb53, vkey, tail      # tail() — «хвост» (живёт в lex.py: им же проверяются новые записи)
 import ipa_g2p
 
 MODEL = "facebook/wav2vec2-xlsr-53-espeak-cv-ft"
@@ -122,26 +122,6 @@ def load16(f):
     import numpy as np
     raw = subprocess.run(["ffmpeg", "-v", "quiet", "-i", f, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True).stdout
     return np.frombuffer(raw, np.float32)
-
-def tail(a, gap=0.2, rel_db=-30):
-    """«хвост»: звук после паузы ≥ gap с в конце записи (лишний слог/шум синтеза). → (начало хвоста, с; длина хвоста, с) или None."""
-    import numpy as np
-    hop = 320                                   # 20 мс
-    e = np.array([np.sqrt((a[i:i + hop] ** 2).mean() + 1e-12) for i in range(0, len(a) - hop + 1, hop)])
-    if not len(e): return None
-    on = 20 * np.log10(e / e.max()) > rel_db
-    seg, i = [], 0
-    while i < len(on):
-        if on[i]:
-            j = i
-            while j < len(on) and on[j]: j += 1
-            seg.append((i, j)); i = j
-        else: i += 1
-    if len(seg) < 2: return None
-    (s0, e0), (s1, e1) = seg[-2], seg[-1]
-    if (s1 - e0) * hop / 16000 >= gap and (e1 - s1) * hop / 16000 >= 0.04:
-        return round(e0 * hop / 16000 + 0.02, 2), round((e1 - s1) * hop / 16000, 2)
-    return None
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("tl"); ap.add_argument("--model"); ap.add_argument("--cal", type=int, default=200)
