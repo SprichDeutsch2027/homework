@@ -1,0 +1,294 @@
+{
+ "slug": "be23_U13_A2_2026-12-22",
+ "date": "2026-12-22",
+ "date_h": "22.12.2026",
+ "id": "be23_U13",
+ "level": "A2",
+ "title": "Our Brands & Product Lines · lesson 13",
+ "stufe": "Business English · A2",
+ "lang": "uk",
+ "sex": "m",
+ "part1": true,
+ "words": [
+  {
+   "w": "a department store /dɪˈpɑːtmənt stɔː/",
+   "tr": "універмаг",
+   "ex": "The department store has four floors.",
+   "ext": "В універмазі чотири поверхи.",
+   "k": "c"
+  },
+  {
+   "w": "include /ɪnˈkluːd/",
+   "tr": "містити, включати",
+   "ex": "The price includes delivery.",
+   "ext": "Ціна включає доставку.",
+   "k": "c"
+  },
+  {
+   "w": "a brand /brænd/",
+   "tr": "бренд",
+   "ex": "Our brand is ten years old.",
+   "ext": "Нашому бренду десять років.",
+   "k": "c"
+  },
+  {
+   "w": "How much is…? /ˌhaʊ ˈmʌtʃ ɪz/",
+   "tr": "Скільки коштує…?",
+   "ex": "How much is this brush?",
+   "ext": "Скільки коштує цей пензлик?",
+   "k": "c"
+  },
+  {
+   "w": "perfume /ˈpɜːfjuːm/",
+   "tr": "парфуми",
+   "ex": "This perfume smells of lemon.",
+   "ext": "Ці парфуми пахнуть лимоном.",
+   "k": "c"
+  },
+  {
+   "w": "a product line /ˈprɒdʌkt laɪn/",
+   "tr": "лінійка продуктів",
+   "ex": "We have three product lines.",
+   "ext": "У нас три лінійки продуктів.",
+   "k": "c"
+  },
+  {
+   "w": "online /ˌɒnˈlaɪn/",
+   "tr": "онлайн, в інтернеті",
+   "ex": "We sell the shampoo online.",
+   "ext": "Ми продаємо шампунь онлайн.",
+   "k": "c"
+  },
+  {
+   "w": "quality /ˈkwɒləti/ (uncountable)",
+   "tr": "якість",
+   "ex": "The quality is very good.",
+   "ext": "Якість дуже хороша.",
+   "k": "c"
+  },
+  {
+   "w": "a men's line /ˈmenz laɪn/",
+   "tr": "чоловіча лінійка",
+   "ex": "The men's line is blue.",
+   "ext": "Чоловіча лінійка — синя.",
+   "k": "c"
+  },
+  {
+   "w": "more expensive /mɔːr ɪkˈspensɪv/",
+   "tr": "дорожчий",
+   "ex": "This cream is more expensive.",
+   "ext": "Цей крем дорожчий.",
+   "k": "c"
+  },
+  {
+   "w": "a pharmacy /ˈfɑːməsi/ (pharmacies)",
+   "tr": "аптека",
+   "ex": "The pharmacy is next to the bank.",
+   "ext": "Аптека поруч із банком.",
+   "k": "c"
+  },
+  {
+   "w": "make-up /ˈmeɪk ʌp/ (uncountable)",
+   "tr": "макіяж, декоративна косметика",
+   "ex": "She sells make-up in Vienna.",
+   "ext": "Вона продає декоративну косметику у Відні.",
+   "k": "c"
+  },
+  {
+   "w": "original /əˈrɪdʒənl/",
+   "tr": "оригінальний, справжній",
+   "ex": "Is this bottle original?",
+   "ext": "Цей флакон оригінальний?",
+   "k": "c"
+  },
+  {
+   "w": "a collection /kəˈlekʃn/",
+   "tr": "колекція",
+   "ex": "I like the summer collection.",
+   "ext": "Мені подобається літня колекція.",
+   "k": "c"
+  },
+  {
+   "w": "a set /set/",
+   "tr": "набір",
+   "ex": "This set is a nice present.",
+   "ext": "Цей набір — гарний подарунок.",
+   "k": "c"
+  },
+  {
+   "w": "a travel size /ˈtrævl saɪz/",
+   "tr": "дорожній формат (маленький флакон)",
+   "ex": "I need a travel size for the plane.",
+   "ext": "Мені потрібен дорожній формат для літака.",
+   "k": "s"
+  },
+  {
+   "w": "a target customer /ˈtɑːɡɪt ˌkʌstəmə/",
+   "tr": "цільовий покупець",
+   "ex": "Who is your target customer?",
+   "ext": "Хто ваш цільовий покупець?",
+   "k": "s"
+  },
+  {
+   "w": "value for money /ˌvæljuː fə ˈmʌni/ (uncountable)",
+   "tr": "гарне співвідношення ціни і якості",
+   "ex": "The big bottle is good value for money.",
+   "ext": "Велика пляшка — вигідна покупка.",
+   "k": "s"
+  },
+  {
+   "w": "home care /ˌhəʊm ˈkeə/ (uncountable)",
+   "tr": "домашній догляд",
+   "ex": "This cream is for home care.",
+   "ext": "Цей крем — для домашнього догляду.",
+   "k": "s"
+  },
+  {
+   "w": "a best-seller /ˌbest ˈselə/",
+   "tr": "хіт продажів",
+   "ex": "The night cream is our best-seller.",
+   "ext": "Нічний крем — наш хіт продажів.",
+   "k": "s"
+  },
+  {
+   "w": "a sales channel /ˈseɪlz ˌtʃænl/",
+   "tr": "канал продажів",
+   "ex": "Pharmacies are our main sales channel.",
+   "ext": "Аптеки — наш головний канал продажів.",
+   "k": "s"
+  },
+  {
+   "w": "cost /kɒst/ (cost – cost – cost)",
+   "tr": "коштувати",
+   "ex": "The brush costs nine euros.",
+   "ext": "Пензлик коштує дев'ять євро.",
+   "k": "s"
+  },
+  {
+   "w": "cheap /tʃiːp/",
+   "tr": "дешевий",
+   "ex": "This shampoo is cheap.",
+   "ext": "Цей шампунь дешевий.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "a department store",
+   "uk": "універмаг",
+   "ru": "универмаг"
+  },
+  {
+   "w": "include",
+   "uk": "містити, включати",
+   "ru": "содержать, включать"
+  },
+  {
+   "w": "a brand",
+   "uk": "бренд",
+   "ru": "бренд"
+  },
+  {
+   "w": "How much is…?",
+   "uk": "Скільки коштує…?",
+   "ru": "Сколько стоит…?"
+  },
+  {
+   "w": "perfume",
+   "uk": "парфуми",
+   "ru": "духи"
+  },
+  {
+   "w": "a product line",
+   "uk": "лінійка продуктів",
+   "ru": "линейка продуктов"
+  },
+  {
+   "w": "online",
+   "uk": "онлайн, в інтернеті",
+   "ru": "онлайн, в интернете"
+  },
+  {
+   "w": "quality",
+   "uk": "якість",
+   "ru": "качество"
+  },
+  {
+   "w": "a men's line",
+   "uk": "чоловіча лінійка",
+   "ru": "мужская линейка"
+  },
+  {
+   "w": "more expensive",
+   "uk": "дорожчий",
+   "ru": "дороже"
+  },
+  {
+   "w": "a pharmacy",
+   "uk": "аптека",
+   "ru": "аптека"
+  },
+  {
+   "w": "make-up",
+   "uk": "макіяж, декоративна косметика",
+   "ru": "макияж, декоративная косметика"
+  },
+  {
+   "w": "original",
+   "uk": "оригінальний, справжній",
+   "ru": "оригинальный, подлинный"
+  },
+  {
+   "w": "a collection",
+   "uk": "колекція",
+   "ru": "коллекция"
+  },
+  {
+   "w": "a set",
+   "uk": "набір",
+   "ru": "набор"
+  },
+  {
+   "w": "a travel size",
+   "uk": "дорожній формат",
+   "ru": "дорожный формат"
+  },
+  {
+   "w": "a target customer",
+   "uk": "цільовий покупець",
+   "ru": "целевой покупатель"
+  },
+  {
+   "w": "value for money",
+   "uk": "гарне співвідношення ціни і якості",
+   "ru": "хорошее соотношение цены и качества"
+  },
+  {
+   "w": "home care",
+   "uk": "домашній догляд",
+   "ru": "домашний уход"
+  },
+  {
+   "w": "a best-seller",
+   "uk": "хіт продажів",
+   "ru": "хит продаж"
+  },
+  {
+   "w": "a sales channel",
+   "uk": "канал продажів",
+   "ru": "канал продаж"
+  },
+  {
+   "w": "cost",
+   "uk": "коштувати",
+   "ru": "стоить"
+  },
+  {
+   "w": "cheap",
+   "uk": "дешевий",
+   "ru": "дешёвый"
+  }
+ ]
+}
