@@ -1,5 +1,19 @@
 [
 {
+"slug": "a2_5_A2_2026-12-22",
+"title": "Wohnung suchen · Goethe A2 · урок 5",
+"stufe": "Goethe A2 · S1",
+"level": "A2",
+"date": "2026-12-22",
+"date_h": "22.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/a2_U5_hw_A2.html",
+"sec": "goethe"
+},
+{
 "slug": "de29_U8_B1_2026-12-22",
 "title": "Verwandte & Familienfest · урок 8",
 "stufe": "B1",
@@ -21,19 +35,6 @@
 "part2": true,
 "part3": true,
 "hw": "https://sprichdeutsch2027.github.io/homework/de88_U11_A2_2026-12-22.html"
-},
-{
-"slug": "a2_5_A2_2026-12-22",
-"title": "Wohnung suchen · Goethe A2 · урок 5",
-"stufe": "Goethe A2 · S1",
-"level": "A2",
-"date": "2026-12-22",
-"date_h": "22.12.2026",
-"lang": "ru",
-"part1": true,
-"part2": true,
-"part3": true,
-"sec": "goethe"
 },
 {
 "slug": "de96_U14_A2_2026-12-20",
