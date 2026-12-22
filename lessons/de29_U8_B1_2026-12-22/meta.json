@@ -1,0 +1,314 @@
+{
+ "slug": "de29_U8_B1_2026-12-22",
+ "date": "2026-12-22",
+ "date_h": "22.12.2026",
+ "id": "de29_U8",
+ "level": "B1",
+ "title": "Verwandte & Familienfest · урок 8",
+ "stufe": "B1",
+ "lang": "ru",
+ "sex": "f",
+ "part1": true,
+ "words": [
+  {
+   "w": "das Familientreffen",
+   "f": "die Familientreffen",
+   "tr": "встреча всей семьи",
+   "ex": "Unser Familientreffen ist im Juli.",
+   "ext": "Наша семейная встреча — в июле.",
+   "k": "c"
+  },
+  {
+   "w": "der Neffe",
+   "f": "die Neffen (n-Dekl.: den Neffen)",
+   "tr": "племянник",
+   "ex": "Mein Neffe ist erst drei.",
+   "ext": "Моему племяннику всего три года.",
+   "k": "c"
+  },
+  {
+   "w": "der Stammbaum",
+   "f": "die Stammbäume",
+   "tr": "генеалогическое древо",
+   "ex": "Der Stammbaum hängt im Flur.",
+   "ext": "Генеалогическое древо висит в коридоре.",
+   "k": "c"
+  },
+  {
+   "w": "umarmen",
+   "f": "hat umarmt",
+   "tr": "обнимать",
+   "ex": "Sie umarmt ihre Freundin.",
+   "ext": "Она обнимает свою подругу.",
+   "k": "c"
+  },
+  {
+   "w": "die Schwiegermutter",
+   "f": "die Schwiegermütter",
+   "tr": "свекровь; тёща",
+   "ex": "Seine Schwiegermutter kocht gut.",
+   "ext": "Его тёща хорошо готовит.",
+   "k": "c"
+  },
+  {
+   "w": "stammen aus + Dativ",
+   "f": "hat gestammt",
+   "tr": "происходить, быть родом из",
+   "ex": "Meine Oma stammt aus Bayern.",
+   "ext": "Моя бабушка родом из Баварии.",
+   "k": "c"
+  },
+  {
+   "w": "der Patenonkel",
+   "f": "die Patenonkel",
+   "tr": "крёстный",
+   "ex": "Mein Patenonkel wohnt in Bonn.",
+   "ext": "Мой крёстный живёт в Бонне.",
+   "k": "c"
+  },
+  {
+   "w": "die Generation",
+   "f": "die Generationen",
+   "tr": "поколение",
+   "ex": "Hier wohnen drei Generationen.",
+   "ext": "Здесь живут три поколения.",
+   "k": "c"
+  },
+  {
+   "w": "gesellig",
+   "tr": "общительный, компанейский",
+   "ex": "Opa ist sehr gesellig.",
+   "ext": "Дедушка очень общительный.",
+   "k": "c"
+  },
+  {
+   "w": "der Schwager",
+   "f": "die Schwäger",
+   "tr": "зять (муж сестры); деверь; шурин",
+   "ex": "Mein Schwager spielt Gitarre.",
+   "ext": "Мой зять играет на гитаре.",
+   "k": "c"
+  },
+  {
+   "w": "ausrichten + Dativ",
+   "f": "hat ausgerichtet",
+   "tr": "передать (привет, слова)",
+   "ex": "Richte ihm bitte Grüße aus!",
+   "ext": "Передай ему, пожалуйста, привет!",
+   "k": "c"
+  },
+  {
+   "w": "die Großfamilie",
+   "f": "die Großfamilien",
+   "tr": "большая семья (несколько поколений)",
+   "ex": "Sie kommt aus einer Großfamilie.",
+   "ext": "Она из большой семьи.",
+   "k": "c"
+  },
+  {
+   "w": "die Nichte",
+   "f": "die Nichten",
+   "tr": "племянница",
+   "ex": "Meine Nichte geht schon zur Schule.",
+   "ext": "Моя племянница уже ходит в школу.",
+   "k": "c"
+  },
+  {
+   "w": "der runde Geburtstag",
+   "f": "die runden Geburtstage",
+   "tr": "юбилей, круглая дата",
+   "ex": "Tante Rita hat einen runden Geburtstag.",
+   "ext": "У тёти Риты юбилей.",
+   "k": "c"
+  },
+  {
+   "w": "verwandt sein mit + Dativ",
+   "tr": "быть в родстве с",
+   "ex": "Bist du mit Tim verwandt?",
+   "ext": "Ты родственница Тима?",
+   "k": "c"
+  },
+  {
+   "w": "den Kontakt pflegen",
+   "f": "hat gepflegt",
+   "tr": "поддерживать связь",
+   "ex": "Wir pflegen den Kontakt.",
+   "ext": "Мы поддерживаем связь.",
+   "k": "s"
+  },
+  {
+   "w": "die Großtante",
+   "f": "die Großtanten",
+   "tr": "двоюродная бабушка",
+   "ex": "Meine Großtante ist achtzig.",
+   "ext": "Моей двоюродной бабушке восемьдесят.",
+   "k": "s"
+  },
+  {
+   "w": "die Urgroßmutter",
+   "f": "die Urgroßmütter",
+   "tr": "прабабушка",
+   "ex": "Seine Urgroßmutter war Lehrerin.",
+   "ext": "Его прабабушка была учительницей.",
+   "k": "s"
+  },
+  {
+   "w": "der Trinkspruch",
+   "f": "die Trinksprüche",
+   "tr": "тост",
+   "ex": "Opa kennt viele Trinksprüche.",
+   "ext": "Дедушка знает много тостов.",
+   "k": "s"
+  },
+  {
+   "w": "zerstritten",
+   "tr": "в ссоре, рассорившиеся",
+   "ex": "Die Brüder sind zerstritten.",
+   "ext": "Братья в ссоре.",
+   "k": "s"
+  },
+  {
+   "w": "zusammenhalten",
+   "f": "hat zusammengehalten",
+   "tr": "держаться вместе, стоять друг за друга",
+   "ex": "Wir halten immer zusammen.",
+   "ext": "Мы всегда держимся вместе.",
+   "k": "s"
+  },
+  {
+   "w": "anstoßen",
+   "f": "hat angestoßen (auf + Akk.)",
+   "tr": "чокаться (за что-то)",
+   "ex": "Wir stoßen auf Oma an.",
+   "ext": "Мы чокаемся за бабушку.",
+   "k": "s"
+  },
+  {
+   "w": "eine Rede halten",
+   "f": "hat gehalten",
+   "tr": "произносить речь",
+   "ex": "Mein Onkel hält eine Rede.",
+   "ext": "Мой дядя произносит речь.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "das Familientreffen",
+   "uk": "зустріч усієї родини",
+   "ru": "встреча всей семьи"
+  },
+  {
+   "w": "der Neffe",
+   "uk": "племінник",
+   "ru": "племянник"
+  },
+  {
+   "w": "der Stammbaum",
+   "uk": "родовідне дерево",
+   "ru": "генеалогическое древо"
+  },
+  {
+   "w": "umarmen",
+   "uk": "обіймати",
+   "ru": "обнимать"
+  },
+  {
+   "w": "die Schwiegermutter",
+   "uk": "свекруха; теща",
+   "ru": "свекровь; тёща"
+  },
+  {
+   "w": "stammen aus",
+   "uk": "походити з, бути родом з",
+   "ru": "происходить, быть родом из"
+  },
+  {
+   "w": "der Patenonkel",
+   "uk": "хрещений",
+   "ru": "крёстный"
+  },
+  {
+   "w": "die Generation",
+   "uk": "покоління",
+   "ru": "поколение"
+  },
+  {
+   "w": "gesellig",
+   "uk": "товариський",
+   "ru": "общительный, компанейский"
+  },
+  {
+   "w": "der Schwager",
+   "uk": "зять (чоловік сестри); дівер; шурин",
+   "ru": "зять (муж сестры); деверь; шурин"
+  },
+  {
+   "w": "ausrichten",
+   "uk": "передати (вітання)",
+   "ru": "передать (привет)"
+  },
+  {
+   "w": "die Großfamilie",
+   "uk": "велика родина",
+   "ru": "большая семья"
+  },
+  {
+   "w": "die Nichte",
+   "uk": "племінниця",
+   "ru": "племянница"
+  },
+  {
+   "w": "der runde Geburtstag",
+   "uk": "ювілей, кругла дата",
+   "ru": "юбилей, круглая дата"
+  },
+  {
+   "w": "verwandt sein mit",
+   "uk": "бути родичем",
+   "ru": "быть в родстве с"
+  },
+  {
+   "w": "den Kontakt pflegen",
+   "uk": "підтримувати зв'язок",
+   "ru": "поддерживать связь"
+  },
+  {
+   "w": "die Großtante",
+   "uk": "двоюрідна бабуся",
+   "ru": "двоюродная бабушка"
+  },
+  {
+   "w": "die Urgroßmutter",
+   "uk": "прабабуся",
+   "ru": "прабабушка"
+  },
+  {
+   "w": "der Trinkspruch",
+   "uk": "тост",
+   "ru": "тост"
+  },
+  {
+   "w": "zerstritten",
+   "uk": "у сварці, посварені",
+   "ru": "в ссоре, рассорившиеся"
+  },
+  {
+   "w": "zusammenhalten",
+   "uk": "триматися разом",
+   "ru": "держаться вместе"
+  },
+  {
+   "w": "anstoßen",
+   "uk": "цокатися",
+   "ru": "чокаться"
+  },
+  {
+   "w": "eine Rede halten",
+   "uk": "виголошувати промову",
+   "ru": "произносить речь"
+  }
+ ]
+}
