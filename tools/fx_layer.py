@@ -8,7 +8,9 @@
                                  (размываются и тают, на месте — пунктирный след нужной длины). Ступень по умолчанию — 1;
                                  кнопка 🫥 у пункта прячет / показывает опору этого пункта; нажатие на скрытое слово — подсмотреть на 1,5 с.
                                  Каркас «исчезает к 3-му пункту»: в пункте 1 data-l="3", в пункте 2 — "2", в пункте 3 — "1".
-  img.fx-card                 — 3D-карточка (1.10 «Згадай без підпису»): наклон за курсором, блик; когда в пропуск этого пункта
+  img.fx-card + span.fx-tr    — 1.10 «Згадай слово» (22.12, решение преподавателя: одной картинки мало): под карточкой — перевод слова на L1 (span.fx-tr),
+                                 дальше предложение на изучаемом языке с пропуском. Картинку без перевода и предложения не ставить.
+  img.fx-card                 — 3D-карточка (1.10): наклон за курсором, блик; когда в пропуск этого пункта
                                  вписано слово, карточка переворачивается и показывает написанное — цвет по артиклю
                                  (der — синий, die — красный, das — зелёный, мн. ч. — жёлтый); нажатие — перевернуть обратно.
   span.fx-k[data-k="…"]       — сочетание урока (1.2), которое возвращается в Тексте и Частях 2–3: только цветная лента (22.12, решение преподавателя:
@@ -54,6 +56,7 @@ CSS = r'''.page .it>p.fx-say{width:470px;max-width:100%;box-sizing:border-box}
 .fx-front,.fx-back{display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;overflow:hidden}
 .fx-front img{display:block;width:100%;height:auto;margin:0!important;border-radius:14px!important}
 .fx-front::after{content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;background:radial-gradient(circle at var(--fx-x,30%) var(--fx-y,20%),rgba(255,255,255,.45),rgba(255,255,255,0) 55%);opacity:var(--fx-sh,0);transition:opacity .3s}
+.fx-tr{display:block;width:fit-content;max-width:100%;margin:0 auto 10px;padding:3px 14px;border-radius:999px;background:#EFEAFF;color:#4A3FA0;font-weight:600;font-size:.92em;line-height:1.35;text-align:center}
 .fx-back{position:absolute;inset:0;transform:rotateY(180deg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;padding:12px;background:linear-gradient(150deg,#FFFDF8,#F6F1FF);border:2px solid var(--fx-c,#7357F6)}
 .fx-back b{font-family:"Caveat",cursive;font-size:30px;line-height:1.05;color:var(--fx-c,#3D6CB5);text-align:center;word-break:break-word}
 .fx-back i{font-style:normal;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--fx-c,#7357F6);opacity:.8}
