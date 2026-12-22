@@ -1,0 +1,314 @@
+{
+ "slug": "de88_U11_A2_2026-12-22",
+ "date": "2026-12-22",
+ "date_h": "22.12.2026",
+ "id": "de88_U11",
+ "level": "A2",
+ "title": "Versicherungen: Krankenkasse & Haftpflicht · урок 11",
+ "stufe": "A2",
+ "lang": "uk",
+ "sex": "f",
+ "part1": true,
+ "words": [
+  {
+   "w": "die Krankenkasse",
+   "f": "die Krankenkassen",
+   "tr": "лікарняна каса",
+   "ex": "Meine Krankenkasse hat eine gute App.",
+   "ext": "У моєї лікарняної каси хороший застосунок.",
+   "k": "c"
+  },
+  {
+   "w": "die Gesundheitskarte",
+   "f": "die Gesundheitskarten",
+   "tr": "картка медичного страхування",
+   "ex": "Haben Sie Ihre Gesundheitskarte dabei?",
+   "ext": "У вас із собою картка медичного страхування?",
+   "k": "c"
+  },
+  {
+   "w": "die Versicherung",
+   "f": "die Versicherungen",
+   "tr": "страхування, страховка",
+   "ex": "Diese Versicherung ist nicht teuer.",
+   "ext": "Ця страховка недорога.",
+   "k": "c"
+  },
+  {
+   "w": "die Haftpflichtversicherung",
+   "f": "die Haftpflichtversicherungen",
+   "tr": "страхування цивільної відповідальності",
+   "ex": "Ich habe eine Haftpflichtversicherung.",
+   "ext": "У мене є страхування цивільної відповідальності.",
+   "k": "c"
+  },
+  {
+   "w": "der Beitrag",
+   "f": "die Beiträge",
+   "tr": "внесок",
+   "ex": "Der Beitrag kostet zehn Euro im Monat.",
+   "ext": "Внесок коштує десять євро на місяць.",
+   "k": "c"
+  },
+  {
+   "w": "der Vertrag",
+   "f": "die Verträge",
+   "tr": "договір",
+   "ex": "Lies den Vertrag bitte genau!",
+   "ext": "Прочитай договір уважно!",
+   "k": "c"
+  },
+  {
+   "w": "der Schaden",
+   "f": "die Schäden",
+   "tr": "збиток, шкода",
+   "ex": "Der Schaden am Auto ist klein.",
+   "ext": "Збиток на авті невеликий.",
+   "k": "c"
+  },
+  {
+   "w": "die Zuzahlung",
+   "f": "die Zuzahlungen",
+   "tr": "доплата",
+   "ex": "Die Zuzahlung ist fünf Euro.",
+   "ext": "Доплата — п'ять євро.",
+   "k": "c"
+  },
+  {
+   "w": "die Krankheit",
+   "f": "die Krankheiten",
+   "tr": "хвороба",
+   "ex": "Diese Krankheit dauert eine Woche.",
+   "ext": "Ця хвороба триває тиждень.",
+   "k": "c"
+  },
+  {
+   "w": "privat",
+   "tr": "приватний, приватно",
+   "ex": "Mein Chef ist privat versichert.",
+   "ext": "Мій начальник застрахований приватно.",
+   "k": "c"
+  },
+  {
+   "w": "abschließen",
+   "f": "hat abgeschlossen",
+   "tr": "укласти (договір)",
+   "ex": "Wir schließen heute den Vertrag ab.",
+   "ext": "Ми сьогодні укладаємо договір.",
+   "k": "c"
+  },
+  {
+   "w": "wechseln",
+   "f": "hat gewechselt",
+   "tr": "змінити, поміняти",
+   "ex": "Er wechselt im Januar die Kasse.",
+   "ext": "Він у січні міняє касу.",
+   "k": "c"
+  },
+  {
+   "w": "kündigen",
+   "f": "hat gekündigt",
+   "tr": "розірвати (договір)",
+   "ex": "Ich kündige den alten Vertrag.",
+   "ext": "Я розриваю старий договір.",
+   "k": "c"
+  },
+  {
+   "w": "vergleichen",
+   "f": "hat verglichen",
+   "tr": "порівнювати",
+   "ex": "Wir vergleichen drei Angebote.",
+   "ext": "Ми порівнюємо три пропозиції.",
+   "k": "c"
+  },
+  {
+   "w": "melden",
+   "f": "hat gemeldet",
+   "tr": "повідомити, заявити",
+   "ex": "Sie meldet den Schaden online.",
+   "ext": "Вона заявляє про збиток онлайн.",
+   "k": "c"
+  },
+  {
+   "w": "übernehmen",
+   "f": "übernimmt, hat übernommen",
+   "tr": "брати на себе, покривати",
+   "ex": "Die Kasse übernimmt die Kosten.",
+   "ext": "Каса бере витрати на себе.",
+   "k": "s"
+  },
+  {
+   "w": "gesetzlich",
+   "tr": "за законом, державний",
+   "ex": "Ich bin gesetzlich versichert.",
+   "ext": "Я застрахована в державній касі.",
+   "k": "s"
+  },
+  {
+   "w": "das Mitglied",
+   "f": "die Mitglieder",
+   "tr": "член, учасник",
+   "ex": "Sie ist Mitglied im Sportverein.",
+   "ext": "Вона член спортивного клубу.",
+   "k": "s"
+  },
+  {
+   "w": "monatlich",
+   "tr": "щомісячний, щомісяця",
+   "ex": "Ich bezahle monatlich.",
+   "ext": "Я плачу щомісяця.",
+   "k": "s"
+  },
+  {
+   "w": "der Antrag",
+   "f": "die Anträge",
+   "tr": "заява",
+   "ex": "Der Antrag ist zwei Seiten lang.",
+   "ext": "Заява має дві сторінки.",
+   "k": "s"
+  },
+  {
+   "w": "der Einbruch",
+   "f": "die Einbrüche",
+   "tr": "крадіжка зі зломом",
+   "ex": "Im Keller war ein Einbruch.",
+   "ext": "У підвалі була крадіжка зі зломом.",
+   "k": "s"
+  },
+  {
+   "w": "das Formular",
+   "f": "die Formulare",
+   "tr": "бланк, формуляр",
+   "ex": "Das Formular ist auf dem Tisch.",
+   "ext": "Бланк лежить на столі.",
+   "k": "s"
+  },
+  {
+   "w": "kaputt machen",
+   "f": "hat kaputt gemacht",
+   "tr": "зламати, розбити",
+   "ex": "Der Hund macht alles kaputt.",
+   "ext": "Собака все ламає.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "die Krankenkasse",
+   "uk": "лікарняна каса",
+   "ru": "больничная касса"
+  },
+  {
+   "w": "die Gesundheitskarte",
+   "uk": "картка медичного страхування",
+   "ru": "карта медицинского страхования"
+  },
+  {
+   "w": "die Versicherung",
+   "uk": "страхування, страховка",
+   "ru": "страхование, страховка"
+  },
+  {
+   "w": "die Haftpflichtversicherung",
+   "uk": "страхування цивільної відповідальності",
+   "ru": "страхование гражданской ответственности"
+  },
+  {
+   "w": "der Beitrag",
+   "uk": "внесок",
+   "ru": "взнос"
+  },
+  {
+   "w": "der Vertrag",
+   "uk": "договір",
+   "ru": "договор"
+  },
+  {
+   "w": "der Schaden",
+   "uk": "збиток, шкода",
+   "ru": "ущерб"
+  },
+  {
+   "w": "die Zuzahlung",
+   "uk": "доплата",
+   "ru": "доплата"
+  },
+  {
+   "w": "die Krankheit",
+   "uk": "хвороба",
+   "ru": "болезнь"
+  },
+  {
+   "w": "privat",
+   "uk": "приватний, приватно",
+   "ru": "частный, частно"
+  },
+  {
+   "w": "abschließen",
+   "uk": "укласти (договір)",
+   "ru": "заключить (договор)"
+  },
+  {
+   "w": "wechseln",
+   "uk": "змінити, поміняти",
+   "ru": "сменить, поменять"
+  },
+  {
+   "w": "kündigen",
+   "uk": "розірвати (договір)",
+   "ru": "расторгнуть (договор)"
+  },
+  {
+   "w": "vergleichen",
+   "uk": "порівнювати",
+   "ru": "сравнивать"
+  },
+  {
+   "w": "melden",
+   "uk": "повідомити, заявити",
+   "ru": "сообщить, заявить"
+  },
+  {
+   "w": "übernehmen",
+   "uk": "брати на себе, покривати",
+   "ru": "брать на себя, покрывать"
+  },
+  {
+   "w": "gesetzlich",
+   "uk": "за законом, державний",
+   "ru": "по закону, государственный"
+  },
+  {
+   "w": "das Mitglied",
+   "uk": "член, учасник",
+   "ru": "член, участник"
+  },
+  {
+   "w": "monatlich",
+   "uk": "щомісячний, щомісяця",
+   "ru": "ежемесячный, ежемесячно"
+  },
+  {
+   "w": "der Antrag",
+   "uk": "заява",
+   "ru": "заявление"
+  },
+  {
+   "w": "der Einbruch",
+   "uk": "крадіжка зі зломом",
+   "ru": "кража со взломом"
+  },
+  {
+   "w": "das Formular",
+   "uk": "бланк, формуляр",
+   "ru": "бланк, формуляр"
+  },
+  {
+   "w": "kaputt machen",
+   "uk": "зламати, розбити",
+   "ru": "сломать, разбить"
+  }
+ ]
+}
