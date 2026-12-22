@@ -13,6 +13,10 @@
                                  (der — синий, die — красный, das — зелёный, мн. ч. — жёлтый); нажатие — перевернуть обратно.
   span.fx-k[data-k="…"]       — сочетание урока (1.2), которое возвращается в Тексте и Частях 2–3: мягкая подсветка, метка «1.2»;
                                  при наведении светятся все места урока с тем же data-k.
+  p.fx-say[data-h="…; …; …|…|…"] — карточки-ответы (1.9 «Слово про мене», просьба преподавателя 22.12): в пункте — начало фразы на изучаемом
+                                 языке и выбор [A / B / C] — её продолжения; кнопки становятся карточками, нажатая зажигается и
+                                 переворачивается: на обороте — 2–3 фразы, которые помогут продолжить рассказ (data-h: варианты через «|», фразы через «;»).
+                                 Повторное нажатие — обратно. Выбор хранит и пересылает собеседнику слой interact.py (S.p) — переворот общий.
   слова рамки (ia-chip) и слова с артиклем в .fx-g — цветная метка рода.
 Вместе (видеоурок, mn.js): состояние кнопок 🫥 и ручной переворот карточек идут каналом «gm:send» / «gm:recv» ({fx: {…}}).
 Пример: python3 fx_layer.py part1.html part2.html part3.html   (после interact.py, перед публикацией)
@@ -21,7 +25,25 @@
 import re, sys
 # 22.12: всюду .fx-k[data-k], не просто .fx-k — слой трогает только нитки из разметки урока, а не одноимённые классы оболочки (play.js)
 
-CSS = r'''.fx-f{position:relative;display:inline;border-radius:6px;transition:filter .45s cubic-bezier(.2,.8,.2,1),opacity .45s,color .45s,background .45s;cursor:default}
+CSS = r'''.page .it>p.fx-say{width:100%;box-sizing:border-box}
+.page .fx-say .ia-pick{display:grid!important;grid-template-columns:1fr 1fr 1fr;align-items:stretch;gap:9px;width:100%;max-width:470px;transition:grid-template-columns .55s cubic-bezier(.2,.9,.25,1);box-sizing:border-box;margin:12px auto 4px!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;white-space:normal;line-height:1.3;text-align:center}
+.page .fx-say .ia-pick[data-on="0"]{grid-template-columns:1fr 46px 46px}.page .fx-say .ia-pick[data-on="1"]{grid-template-columns:46px 1fr 46px}.page .fx-say .ia-pick[data-on="2"]{grid-template-columns:46px 46px 1fr}
+.page .fx-say .ia-pick>i{display:none!important}
+.fx-sc{display:grid;min-width:0;perspective:1000px}
+.fx-sci{position:relative;display:grid;min-width:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.9,.25,1.12)}
+.fx-sc.on .fx-sci{transform:rotateY(180deg)}
+.page .fx-say .fx-sci>.ia-opt,.fx-scb{grid-area:1/1;box-sizing:border-box;width:100%;min-width:0;min-height:122px;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin:0!important;padding:12px 10px!important;border-radius:16px!important;white-space:normal!important;overflow-wrap:break-word;backface-visibility:hidden;-webkit-backface-visibility:hidden;cursor:pointer}
+.page .fx-say .fx-sci>.ia-opt{font-size:1em!important;font-weight:600!important;line-height:1.3!important;color:#2C4566!important;background:linear-gradient(165deg,#FFFFFF,#EEF3FA)!important;border:1.5px solid #C3D0E3!important;box-shadow:0 6px 16px rgba(30,50,90,.13)!important;opacity:1!important;animation:none!important;transform:none!important;transition:border-color .2s,box-shadow .25s!important}
+.page .fx-say .fx-sci>.ia-opt:hover,.page .fx-say .fx-sci>.ia-opt:focus-visible{border-color:#7357F6!important;box-shadow:0 10px 24px rgba(115,87,246,.25)!important}
+.fx-say .fx-se{font-size:1.75em;line-height:1.1}
+.fx-scb{transform:rotateY(180deg);justify-content:flex-start!important;gap:5px!important;text-align:left;align-items:stretch!important;position:absolute;inset:0;overflow:hidden;color:#2B2840;background:linear-gradient(160deg,#FFFBEF,#FFF0C9);border:2px solid #E39A2D;box-shadow:0 0 0 4px rgba(227,154,45,.22),0 10px 26px rgba(227,154,45,.32)}
+.fx-scb,.fx-scb>*{visibility:hidden;transition:visibility 0s .3s}.fx-sc.on .fx-scb,.fx-sc.on .fx-scb>*{visibility:visible;transition:none}.fx-sc.on .fx-scb{position:static}.page .fx-say .fx-sc.on .fx-sci>.ia-opt{position:absolute;inset:0}.page .fx-say .fx-dim .ia-opt{padding:8px 2px!important}.fx-say .fx-dim .fx-se~span{display:none}
+.fx-scb b{font-size:.86em;line-height:1.25;color:#9A5B00;text-align:center;padding-bottom:4px;border-bottom:1.5px dashed rgba(227,154,45,.6)}
+.fx-scb u{display:block;text-decoration:none;font-size:.82em;line-height:1.28;font-weight:500}
+.fx-scb u::before{content:"＋ ";color:#D98A12;font-weight:700}
+.fx-say .fx-dim{opacity:.62;transition:opacity .3s}.fx-say .fx-dim:hover{opacity:1}
+@media(max-width:560px){.page .fx-say .ia-pick{grid-template-columns:minmax(0,1fr);width:100%;max-width:320px;gap:9px}.page .fx-say .ia-pick[data-on]{grid-template-columns:minmax(0,1fr)}.fx-say .fx-dim .fx-se~span{display:inline}.page .fx-say .fx-sci>.ia-opt{min-height:62px}.fx-scb{min-height:62px}}
+.fx-f{position:relative;display:inline;border-radius:6px;transition:filter .45s cubic-bezier(.2,.8,.2,1),opacity .45s,color .45s,background .45s;cursor:default}
 .fx-f.fx-h{filter:blur(2.6px);opacity:.9;color:#6E5FD0;background:rgba(115,87,246,.16);box-shadow:inset 0 -2px 0 rgba(115,87,246,.55);padding:0 3px;cursor:pointer;user-select:none;-webkit-user-select:none}
 .fx-f.fx-h.fx-peek{filter:none;opacity:1;color:inherit;background:rgba(115,87,246,.10)}
 .fx-eye{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-left:6px;border-radius:50%;border:1.5px solid var(--accline,#F2CF8E);background:#fff;font-size:14px;line-height:1;cursor:pointer;vertical-align:middle;transition:transform .25s,background .2s,border-color .2s}
@@ -58,8 +80,8 @@ CSS = r'''.fx-f{position:relative;display:inline;border-radius:6px;transition:fi
 .ia-chip[data-fxg],.fx-g[data-fxg]{box-shadow:inset 4px 0 0 var(--fxg)}
 .fx-pop{animation:fxPop .5s cubic-bezier(.2,.9,.3,1.3)}
 @keyframes fxPop{0%{transform:scale(.85);opacity:.2}100%{transform:scale(1);opacity:1}}
-@media (prefers-reduced-motion:reduce){.fx-f,.fx-in,.fx-eye,.fx-k[data-k],.fx-k[data-k]::after,.fx-tip,.fx-3d{transition:none!important}.fx-pop,.fx-k[data-k]{animation:none!important}.fx-k[data-k]{background-size:100% 100%}.fx-3d.fx-rise{opacity:1;transform:none}}
-@media print{.fx-tip{display:none!important}.fx-k[data-k]{background-size:100% 100%!important;box-shadow:none!important}.fx-3d.fx-rise{opacity:1!important;transform:none!important}.fx-eye{display:none!important}.fx-f.fx-h{filter:none;opacity:1;color:inherit;background:none}.fx-3d .fx-in{box-shadow:none;transform:none!important}.fx-back{display:none}}'''
+@media (prefers-reduced-motion:reduce){.fx-f,.fx-in,.fx-eye,.fx-k[data-k],.fx-k[data-k]::after,.fx-tip,.fx-3d{transition:none!important}.fx-pop,.fx-k[data-k]{animation:none!important}.fx-k[data-k]{background-size:100% 100%}.fx-3d.fx-rise{opacity:1;transform:none}.fx-sci{transition:none}}
+@media print{.fx-sc .fx-sci{transform:none!important}.fx-scb{display:none!important}.fx-say .fx-dim{opacity:1}.fx-tip{display:none!important}.fx-k[data-k]{background-size:100% 100%!important;box-shadow:none!important}.fx-3d.fx-rise{opacity:1!important;transform:none!important}.fx-eye{display:none!important}.fx-f.fx-h{filter:none;opacity:1;color:inherit;background:none}.fx-3d .fx-in{box-shadow:none;transform:none!important}.fx-back{display:none}}'''
 
 JS = r'''(function () {
   "use strict";
@@ -107,6 +129,26 @@ JS = r'''(function () {
     inn.style.setProperty("--fx-x", (x * 100).toFixed(0) + "%"); inn.style.setProperty("--fx-y", (y * 100).toFixed(0) + "%"); inn.style.setProperty("--fx-sh", "1") }, { passive: true });
   document.addEventListener("pointerout", function (e) { var w = e.target.closest && e.target.closest(".fx-3d"); if (!w || (e.relatedTarget && w.contains(e.relatedTarget))) return;
     var inn = w.querySelector(".fx-in"); inn.style.transform = ""; inn.style.setProperty("--fx-sh", "0") });
+  /* ---------- карточки-ответы с подсказками на обороте (p.fx-say) ---------- */
+  function sayPaint(pk) { var any = !!pk.querySelector(".ia-opt.on"), oi = Array.prototype.findIndex.call(pk.querySelectorAll(".ia-opt"), function (b) { return b.classList.contains("on") });
+    if (any) { if (pk.getAttribute("data-on") !== String(oi)) pk.setAttribute("data-on", oi) } else pk.removeAttribute("data-on");
+    Array.prototype.forEach.call(pk.querySelectorAll(".fx-sc"), function (w) { var b = w.querySelector(".ia-opt"), on = b.classList.contains("on");
+      if (w.classList.contains("on") !== on) w.classList.toggle("on", on); w.classList.toggle("fx-dim", any && !on); b.setAttribute("aria-pressed", on ? "true" : "false");
+      w.querySelector(".fx-scb").setAttribute("aria-hidden", on ? "false" : "true") }) }
+  function sayAll() { Array.prototype.forEach.call(document.querySelectorAll("p.fx-say[data-h]"), function (p) {
+      var pk = p.querySelector(".ia-pick"); if (!pk) return; var H = p.getAttribute("data-h").split("|");
+      if (!pk.querySelector(".fx-sc")) {
+        Array.prototype.forEach.call(pk.querySelectorAll(".ia-opt"), function (b, j) {
+          var s = (b.textContent || "").trim(), m = /^(\S+)\s+([\s\S]+)$/.exec(s), emo = m && !/[A-Za-zА-Яа-яЁёІіЇїЄєҐґÄÖÜäöüß0-9]/.test(m[1]) ? m[1] : "", say = emo ? m[2] : s;
+          if (emo) { b.textContent = ""; var e = document.createElement("span"); e.className = "fx-se"; e.textContent = emo; b.appendChild(e); b.appendChild(document.createTextNode(" ")); var q = document.createElement("span"); q.textContent = say; b.appendChild(q) }
+          var w = document.createElement("span"); w.className = "fx-sc"; var inn = document.createElement("span"); inn.className = "fx-sci"; var bk = document.createElement("span"); bk.className = "fx-scb"; bk.setAttribute("role", "button");
+          var h = document.createElement("b"); h.textContent = (emo ? emo + " " : "") + "… " + say; bk.appendChild(h);
+          (H[j] || "").split(";").forEach(function (x) { x = x.trim(); if (x) { var u = document.createElement("u"); u.textContent = x; bk.appendChild(u) } });
+          b.parentNode.insertBefore(w, b); w.appendChild(inn); inn.appendChild(b); inn.appendChild(bk); b.title = say;
+          bk.addEventListener("click", function (ev) { ev.stopPropagation(); b.click() }) });
+        try { new MutationObserver(function () { sayPaint(pk) }).observe(pk, { attributes: true, attributeFilter: ["class"], subtree: true }) } catch (e) { }
+      }
+      sayPaint(pk) }) }
   /* ---------- сочетания урока и род ---------- */
   var KC = ["#7357F6", "#E0457B", "#0B8FD0", "#E39A2D", "#2BA57A", "#B04FC4", "#3F6FD8", "#D2662B"];
   function rgba(h, a) { var n = parseInt(h.slice(1), 16); return "rgba(" + (n >> 16 & 255) + "," + (n >> 8 & 255) + "," + (n & 255) + "," + a + ")" }
@@ -157,7 +199,7 @@ JS = r'''(function () {
     if (m.fx.all) { } save(); paintAll(); cardsAll() });
   document.addEventListener("gm:link", function () { var o = {}; Object.keys(FS).forEach(function (k) { o[k] = FS[k] }); if (Object.keys(o).length) send(o) });
   /* ---------- запуск и слежение (круг сайта, слой interact.py) ---------- */
-  var busy = false; function all() { if (busy) return; busy = true; try { paintAll(); cardsAll(); kAll(); gAll() } finally { busy = false } }
+  var busy = false; function all() { if (busy) return; busy = true; try { paintAll(); cardsAll(); sayAll(); kAll(); gAll() } finally { busy = false } }
   var tm; try { new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(all, 120) }).observe(document.body, { childList: true, subtree: true, characterData: true }) } catch (e) { }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", all); else all();
   document.addEventListener("ia:ready", all);
@@ -181,6 +223,7 @@ def report(path):
     for m in re.finditer(r'<span class="num">([\d.]+)</span>(.*?)(?=<span class="num">|$)', t, re.S):
         b = m.group(2); k = []
         if 'class="fx-f' in b: k.append(f"исчезающая опора ({b.count('class=\"fx-f')})")
+        if 'class="fx-say' in b: k.append(f"карточки-ответы ({b.count('class=\"fx-say')})")
         if 'fx-card' in b: k.append(f"3D-карточки ({b.count('fx-card')})")
         if 'class="fx-k' in b: k.append(f"сочетания урока ({b.count('class=\"fx-k')})")
         if k: out.append(f"{m.group(1)}: " + ", ".join(k))
