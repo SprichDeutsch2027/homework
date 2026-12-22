@@ -730,7 +730,9 @@
   const TRB = 1024, TRD = "words/data/tr2/";
   const trH = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0 } return h };
   const trC = {};
-  const trGet = (tl, f) => trC[tl + f] || (trC[tl + f] = fetch(BASE + TRD + tl + "/" + f + ".json?v=7").then(r => r.ok ? r.json() : {}).catch(() => { delete trC[tl + f]; return {} }));
+  /* 22.12: файл словаря не загрузился (сеть) — trFail растёт: такое «перевода нет» не запоминаем навсегда, спросим ещё раз */
+  let trFail = 0;
+  const trGet = (tl, f) => trC[tl + f] || (trC[tl + f] = fetch(BASE + TRD + tl + "/" + f + ".json?v=8").then(r => { if (r.ok) return r.json(); if (r.status === 404) return {}; throw 0 }).catch(() => { trFail++; delete trC[tl + f]; return {} }));
   /* значение в словаре: номер леммы; [сущ., другое] — по большой букве; [сущ. или -1, прилагательное, глагол] — причастие: глагол, если рядом haben / sein / werden */
   const AUX = /(^|[^a-zäöüß])(habe|hast|hat|haben|habt|hatte|hattest|hatten|hättest|hätte|hätten|bin|bist|ist|sind|seid|war|warst|waren|wäre|wird|wirst|werden|wurde|wurden|worden)([^a-zäöüß]|$)/i;
   const trId = async (tl, k, noun, sent) => { const v = (await trGet(tl, "f" + (trH(k) % TRB).toString(16).padStart(3, "0")))[k];
@@ -830,10 +832,23 @@
       const u = new SpeechSynthesisUtterance(w); u.lang = l === "en" ? "en-US" : "de-DE"; const v = vs.sort((a, b) => sc(b) - sc(a))[0]; if (v) u.voice = v; u.rate = .9; speechSynthesis.speak(u) } catch (e) { } }
   function playW(w, l) { const k = w.toLowerCase().replace(/\s+/g, " ").trim(), a = new Audio(`${BASE}words/audio/${l}/lex/${voH(k)}.mp3`);
     let ok = false; a.onplaying = () => ok = true; a.onerror = () => { if (!ok) speakW(w, l) }; a.play().catch(() => { if (!ok) speakW(w, l) }) }
+  const TRV = 3;        // версия словаря перевода: слова с меткой старше проверяются заново (22.12: словарь дополнен украинскими переводами)
+  /* 22.12: слова Корзинки, у которых нет перевода на языке ученика, — ищем заново (раньше пустой перевод оставался навсегда). own — перевод вписал сам ученик */
+  async function bkRepair() {
+    const L = jget("sd_saved"), need = L.filter(o => o && o.w && !o.own && o.tv !== TRV && !(o.tr && o.tr.uk && o.tr.ru)); if (!need.length) return 0;
+    let n = 0; const got = await Promise.all(need.slice(0, 300).map(async o => { const f0 = trFail, r = await trLook(o.w, o.tl, o.ex).catch(() => null); return [o, r, trFail !== f0] }));
+    const now = jget("sd_saved");
+    got.forEach(([o, r, bad]) => { const x = now.find(y => same(y, o)); if (!x || x.own || bad) return; x.tv = TRV; n++;
+      if (r && r.tr) { x.tr = { ru: (x.tr && x.tr.ru) || r.tr.ru || "", uk: (x.tr && x.tr.uk) || r.tr.uk || "" }; if (!x.lem && r.lem) x.lem = r.lem } });
+    if (n) { jset("sd_saved", now); if (accGet()) accPut("basket", now) }
+    return n;
+  }
+  window.siteBkRepair = bkRepair;
   async function bkTr(it) {          // дописать перевод слову в корзинке (по ключу слова — корзинку могли поменять, пока ждали)
-    if (it.tr && it.v === 2) return it; const r = await trLook(it.w, it.tl, it.ex).catch(() => null);
+    if (it.tr && it.v === TRV) return it; const f0 = trFail, r = await trLook(it.w, it.tl, it.ex).catch(() => null);
+    if (trFail !== f0 && !(r && r.tr && r.tr[lang()])) return it;           // 22.12: словарь не загрузился — в другой раз
     const l = jget("sd_basket"), o = l.find(x => same(x, it));
-    const v = r ? { tr: r.tr, lem: r.lem || "", v: 2 } : { tr: { ru: "", uk: "" }, v: 2 };
+    const v = it.own ? { v: TRV } : r ? { tr: r.tr, lem: r.lem || "", v: TRV } : { tr: { ru: "", uk: "" }, v: TRV };
     Object.assign(it, v); if (o) { Object.assign(o, v); jset("sd_basket", l); bkDraw() }
     return it;
   }
@@ -1038,10 +1053,10 @@
     mkAdd(it, r && !r.nokey ? r : null);
     const list = jget("sd_basket"), was = list.findIndex(o => same(o, it));
     if (was >= 0) { list[was].ask = 1; list[was].pg = curPage; list[was].pid = PGID;
-      if (r && r.tr && (r.tr.ru || r.tr.uk) && !(list[was].tr && (list[was].tr.ru || list[was].tr.uk))) Object.assign(list[was], { tr: r.tr, lem: r.lem || "", v: 2 });     // 15.12: слово уже было в корзинке без перевода — дописываем сразу
+      if (r && r.tr && (r.tr.ru || r.tr.uk) && !(list[was].tr && (list[was].tr.ru || list[was].tr.uk))) Object.assign(list[was], { tr: r.tr, lem: r.lem || "", v: TRV });     // 15.12: слово уже было в корзинке без перевода — дописываем сразу
       jset("sd_basket", list); bkDraw(); const c = bk.querySelector(`.sbk-chip[data-i="${was}"]`); if (c) { c.classList.remove("blink"); c.offsetWidth; c.classList.add("blink") } return }
     if (list.length >= BMAX) { bkSay(t.full); return }
-    Object.assign(it, r && !r.nokey ? { tr: r.tr, lem: r.lem || "", v: 2 } : { tr: { ru: "", uk: "" }, v: r && r.nokey ? 1 : 2 });
+    Object.assign(it, r && !r.nokey ? { tr: r.tr, lem: r.lem || "", v: TRV } : { tr: { ru: "", uk: "" }, v: (r && r.nokey) || trFail ? 1 : TRV });
     list.push(it); jset("sd_basket", list); bkDraw();
     fly(it.w, h.rect);
   }
@@ -1076,7 +1091,7 @@
     if (q(".sbk-clr")) q(".sbk-clr").onclick = () => { jset("sd_basket", []); bkMsg = null; bkDraw() };
     if (q(".sbk-send")) q(".sbk-send").onclick = bkSend;
     if (q(".sbk-keep")) q(".sbk-keep").onclick = () => bkKeep();
-    const rows = async () => { const l = jget("sd_basket"); await Promise.all(l.filter(o => !o.tr || o.v !== 2).map(bkTr)); return jget("sd_basket").map(bkRow) };
+    const rows = async () => { const l = jget("sd_basket"); await Promise.all(l.filter(o => !o.tr || o.v !== TRV).map(bkTr)); return jget("sd_basket").map(bkRow) };
     if (q('[data-a="copy"]')) q('[data-a="copy"]').onclick = async () => { const e = EXT[lang()]; bkSay(await copyText(wordsText(e.title, await rows())) ? e.copied : e.noCopy) };
     if (q('[data-a="pdf"]')) q('[data-a="pdf"]').onclick = async () => { const e = EXT[lang()]; bkSay(e.making);
       try { await savePdf(e.title, await rows()); bkSay(e.saved) } catch (x) { bkSay(e.noPdf) } };
@@ -1120,7 +1135,7 @@
     let n = 0;
     if (accGet()) { const sv = saved(); W.forEach(o => { if (!sv.some(x => same(x, o))) { sv.push(mk(o)); n++ } });
       if (n) { jset("sd_saved", sv); accPut("basket", sv); window.dispatchEvent(new CustomEvent("sd-acc-data")) } }
-    else { const l = jget("sd_basket"); W.forEach(o => { if (l.length < BMAX && !l.some(x => same(x, o))) { l.push(Object.assign(mk(o), { pg: curPage, pid: PGID, ask: 0, v: 2 })); n++ } }); if (n) { jset("sd_basket", l); bkFold(true); bkDraw() } }      // свёрнутой «🧺 N» — не закрывает урок
+    else { const l = jget("sd_basket"); W.forEach(o => { if (l.length < BMAX && !l.some(x => same(x, o))) { l.push(Object.assign(mk(o), { pg: curPage, pid: PGID, ask: 0, v: TRV })); n++ } }); if (n) { jset("sd_basket", l); bkFold(true); bkDraw() } }      // свёрнутой «🧺 N» — не закрывает урок
     const box = jget("wr_inbox"); let m = 0; W.forEach(o => { if (!box.some(b => same(b, o))) { box.push(mk(o)); m++ } }); if (m) jset("wr_inbox", box);
     return Math.max(n, m);
   };
@@ -1199,7 +1214,7 @@
   function bkInit() {
     document.body.appendChild(pad); document.body.appendChild(bk); document.body.appendChild(mkLayer); document.body.appendChild(tip);
     document.body.appendChild(rmL); document.body.appendChild(rmR); document.body.appendChild(ask); rmL.hidden = rmR.hidden = true; bkDraw();
-    jget("sd_basket").filter(o => !o.tr || o.v !== 2).forEach(o => bkTr(o));
+    jget("sd_basket").filter(o => !o.tr || o.v !== TRV).forEach(o => bkTr(o));
     let k = null; try { k = sessionStorage.getItem("sd_keep") } catch (e) { }
     if (k && accGet() && jget("sd_basket").length) setTimeout(() => { let only = null; try { only = JSON.parse(k) } catch (e) { }
       bkKeep(Array.isArray(only) ? jget("sd_basket").filter(o => only.includes(o.w.toLowerCase() + "|" + o.tl)) : undefined) }, 300);

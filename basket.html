@@ -58,6 +58,7 @@ h1{font:700 clamp(30px,5vw,44px)/1.05 'Unbounded','Onest',sans-serif;letter-spac
 .ex button{flex:none;width:28px;height:28px;border-radius:50%;border:0;background:var(--paper);cursor:pointer;font-size:13px}
 .ex span{flex:1}.ex small{display:block;color:var(--mute);font-size:13.5px}
 .ex.own span{color:#4B5270;font-style:italic}
+.ntr{width:100%;max-width:360px;height:44px;border:1.5px dashed var(--line);border-radius:12px;padding:0 12px;font:500 16px 'Onest',sans-serif;color:var(--ink);background:#fff}.ntr:focus{outline:none;border-color:var(--ink)}
 /* Учи тут і зараз */
 .lrn{background:#fff;border:1px solid var(--line);border-radius:26px;padding:20px;max-width:640px;margin:0 auto 30px;box-shadow:0 24px 48px -30px rgba(28,34,56,.35)}
 .lrn[hidden]{display:none}
@@ -184,7 +185,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return `<li class="row" data-i="${i}"><div class="top"><b class="w" lang="${o.tl}">${esc(head(o))}</b>${head(o) !== o.w ? `<span class="lem" lang="${o.tl}">${esc(o.w)}</span>` : ""}
       ${I.v ? `<span class="lv ${I.v}">${I.v}</span>` : ""}${view !== "theme" && I.t && TH[I.t] ? `<span class="th">${TH[I.t][0]} ${TH[I.t][ru() ? 2 : 1]}</span>` : ""}${badge(o)}
       <span class="sp"></span><span class="act"><button data-say="${i}" title="${t.say}" aria-label="${t.say}">🔊</button><button class="del" data-del="${i}" title="${t.del}" aria-label="${t.del}">✕</button></span></div>
-      <div class="tr${tr(o) ? "" : " none"}">${esc(tr(o) || "—")}</div>
+      ${tr(o) ? `<div class="tr">${esc(tr(o))}</div>` : `<div class="tr none"><input class="ntr" data-ntr="${i}" autocomplete="off" placeholder="${ru() ? "перевода нет — впиши свой" : "перекладу немає — впиши свій"}" aria-label="${ru() ? "Перевод" : "Переклад"}: ${esc(head(o))}"></div>`}
       ${I.s && I.s.length ? `<div class="rel"><span class="lab">${t.syn}</span>${chips(I.s, "")}</div>` : ""}
       ${I.a && I.a.length ? `<div class="rel"><span class="lab">${t.ant}</span>${chips(I.a, " ant")}</div>` : ""}
       <div class="more"></div>${exs || own ? `<div class="exs">${exs}${own}</div>` : ""}</li>`;
@@ -217,6 +218,8 @@ document.addEventListener("DOMContentLoaded", () => {
         <ul class="list">${g.map(([o, i, I]) => rowHtml(o, i, I)).join("")}</ul></section>` }).join("");
     document.querySelectorAll("[data-say]").forEach(b => b.onclick = () => play(Lst[+b.dataset.say]));
     document.querySelectorAll("[data-sx]").forEach(b => b.onclick = () => speak(b.dataset.sx, b.dataset.tl));
+    document.querySelectorAll("[data-ntr]").forEach(inp => { inp.onchange = () => { const v = inp.value.trim(); if (!v) return; const l = list(), x = l[+inp.dataset.ntr]; if (!x) return;      // 22.12: свой перевод слова
+      x.tr = Object.assign({ uk: "", ru: "" }, x.tr); x.tr[L1()] = v; x.own = 1; setList(l); draw() }; inp.onkeydown = e => { if (e.key === "Enter") inp.blur() } });
     document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { const l = list(); l.splice(+b.dataset.del, 1); setList(l); draw() });
     document.querySelectorAll("[data-rel]").forEach(b => b.onclick = async () => {        // синоним / антоним → его пример
       const row = b.closest(".row"), o = Lst[+row.dataset.i], w = b.dataset.rel, I = await wkGet(o.tl, w.toLowerCase()), e = I && I.e && I.e[0], L = L1();
@@ -363,7 +366,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   draw();
   if (A.nick()) { $("msg").textContent = list().length ? "" : T().load;
-    A.data(["basket"]).then(d => { $("msg").textContent = ""; if (d && d.basket) localStorage.setItem("sd_saved", d.basket); if (!S) draw() }).catch(() => { $("msg").textContent = "" }) }
+    A.data(["basket"]).then(d => { $("msg").textContent = ""; if (d && d.basket) localStorage.setItem("sd_saved", d.basket); if (!S) draw(); fix() }).catch(() => { $("msg").textContent = "" }) }
+  /* 22.12: слова без перевода — ищем заново в словаре (site.js: siteBkRepair) */
+  function fix() { if (window.siteBkRepair) window.siteBkRepair().then(n => { const f = document.activeElement; if (n && !S && !(f && f.dataset && f.dataset.ntr)) draw() }).catch(() => { }) }
+  if (A.nick()) fix();
   addEventListener("sd-acc-data", () => { if (!S) draw() });
   addEventListener("storage", e => { if ((e.key === "sd_saved" || e.key === "sd_basket") && !S) draw() });
   try { speechSynthesis.getVoices() } catch (e) { }
