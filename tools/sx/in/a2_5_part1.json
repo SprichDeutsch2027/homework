@@ -1,0 +1,90 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "a2_5_part1_0",
+   "s": "Dein Bett kann hier nicht stehen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_5_part1_1",
+   "s": "Und was kostet die Wohnung?",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_5_part1_2",
+   "s": "Du musst mir helfen: Ich habe dreißig Kisten Bücher!",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_5_part1_3",
+   "s": "Zum Glück gibt es hier keine Treppe!",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_5_part1_4",
+   "s": "Frau Berger ist müde.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_5_part1_5",
+   "s": "Sie fährt mit dem nach oben.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_5_part1_6",
+   "s": "Das Bad war alt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_5_part1_7",
+   "s": "Jetzt ist es : Alles ist neu.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_5_part1_8",
+   "s": "Kaltmiete 500 Euro, Nebenkosten 150 Euro: Die ist 650 Euro.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_5_part1_9",
+   "s": "Wir gehen los.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_5_part1_10",
+   "s": "Kannst du bitte die Haustür ?",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_5_part1_11",
+   "s": "Es schneit, aber unser Auto steht zum Glück in der .",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_5_part1_12",
+   "s": "Herr Krause kauft nie sofort.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_5_part1_13",
+   "s": "Er zuerst die Preise.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_5_part1_14",
+   "s": "Hier sind nur zwölf Grad.",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_5_part1_15",
+   "s": "Ist die kaputt?",
+   "src": "part1.html"
+  },
+  {
+   "id": "a2_5_part1_16",
+   "s": "Meine Tante wohnt ganz oben, im sechsten .",
+   "src": "part1.html"
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "a2_5_part2_0",
+   "s": "Ich kann gut kochen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_5_part2_1",
+   "s": "Er muss heute arbeiten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_5_part2_2",
+   "s": "Darf ich hier sitzen?",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_5_part2_3",
+   "s": "Wir wollen umziehen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_5_part2_4",
+   "s": "Ich möchte ein Zimmer mieten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_5_part2_5",
+   "s": "Hier darf man nicht parken.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_5_part2_6",
+   "s": "Du musst heute nicht kochen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_5_part2_7",
+   "s": "Sara will mitkommen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_5_part2_8",
+   "s": "Tim arbeitet zu Hause.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_5_part2_9",
+   "s": "Im Keller ist kein Licht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_5_part2_10",
+   "s": "Die Heizung ist kaputt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "a2_5_part2_11",
+   "s": "Die Wohnung ist im Erdgeschoss.",
+   "src": "part2.html"
+  }
+ ]
+}
