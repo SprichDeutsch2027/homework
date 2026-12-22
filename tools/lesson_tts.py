@@ -3,7 +3,7 @@
 
 Голоса — те же, что в тренажёре сайта: tools/voice/voices.json (сейчас Pocket TTS от Kyutai: немецкий german_24l —
 alba (f) и juergen (m); английский — eve (f) и michael (m)). Обработка — как в tools/dtz/tts_dtz.py: тишина по краям
-обрезается, громкость выравнивается, mp3 48 кбит/с; тон и темп НЕ меняются (сдвиг тона звучит как робот).
+обрезается, громкость выравнивается, mp3 96 кбит/с (22.12: при 48 на «с», «ш», «ц» был слышен шум сжатия); тон и темп НЕ меняются (сдвиг тона звучит как робот).
 Каждый кусок слушает Whisper (faster-whisper), непохожий дубль пишется заново (до 4 попыток), потом проверяется вся
 запись: узнаваемость, темп, паузы, живость интонации; не прошедшая — пишется заново (до 3 раз), остаётся лучшая.
 
@@ -25,7 +25,8 @@ alba (f) и juergen (m); английский — eve (f) и michael (m)). Об�
 import argparse, difflib, hashlib, json, os, re, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSION = "lesson-tts-1"
+VERSION = "lesson-tts-2"
+BITRATE = "96k"   # 22.12: было 48k — запас голоса над шумом сжатия на 4–11 кГц ≈7 дБ, при 96k ≈19 дБ
 TRIES, GOOD = 4, 0.86
 ABBR = {"de": [(r"\bz\.\s?B\.", "zum Beispiel"), (r"\bca\.", "circa"), (r"\bNr\.", "Nummer"), (r"\bStr\.", "Straße"), (r"\bbzw\.", "beziehungsweise"),
                (r"€", " Euro"), (r"%", " Prozent"), (r"\bTel\.", "Telefon")],
@@ -227,7 +228,7 @@ def main():
         with tempfile.TemporaryDirectory() as d:
             sf.write(f"{d}/a.wav", w, sr)
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{d}/a.wav", "-af", "adelay=150,loudnorm=I=-18:TP=-2:LRA=11,apad=pad_dur=0.3",
-                            "-ac", "1", "-ar", "24000", "-c:a", "libmp3lame", "-b:a", "48k", os.path.join(a.out, it["id"] + ".mp3")], check=True)
+                            "-ac", "1", "-ar", "24000", "-c:a", "libmp3lame", "-b:a", BITRATE, os.path.join(a.out, it["id"] + ".mp3")], check=True)
         open(os.path.join(a.out, it["id"] + ".hash"), "w").write(h)
         print(f"[{i}/{len(todo)}] {it['id']}: {len(w) / sr:.1f} с", flush=True)
     if todo: print("Готово:", len(todo), "записей в", a.out, f"· перезаписано дублей кусков: {stats['retake']}")
