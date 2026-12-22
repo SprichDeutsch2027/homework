@@ -1,0 +1,25 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de29_U8_part2_0",
+   "s": "Sie sucht ihren Kater (❌ seinen).",
+   "src": "part2.html"
+  },
+  {
+   "id": "de29_U8_part2_1",
+   "s": "Telefonierst du regelmäßig mit Geschwistern?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de29_U8_part2_2",
+   "s": "Entschuldigung, habt ihr Fotoalben mitgebracht?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de29_U8_part2_3",
+   "s": "Frau Lorenz gratuliert Kollegen zum neuen Job.",
+   "src": "part2.html"
+  }
+ ]
+}
