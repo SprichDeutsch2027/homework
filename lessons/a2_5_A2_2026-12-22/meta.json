@@ -1,0 +1,180 @@
+{
+ "slug": "a2_5_A2_2026-12-22",
+ "date": "2026-12-22",
+ "date_h": "22.12.2026",
+ "id": "a2_5",
+ "level": "A2",
+ "title": "Wohnung suchen · Goethe A2 · урок 5",
+ "stufe": "Goethe A2 · S1",
+ "lang": "ru",
+ "sex": "m",
+ "part1": true,
+ "words": [
+  {
+   "w": "die Anzeige",
+   "f": "die Anzeigen",
+   "tr": "объявление",
+   "ex": "Ich lese jeden Tag Anzeigen.",
+   "ext": "Я каждый день читаю объявления.",
+   "k": "c"
+  },
+  {
+   "w": "die Kaltmiete",
+   "f": "die Kaltmieten",
+   "tr": "аренда без коммунальных услуг",
+   "ex": "Die Kaltmiete ist nur 450 Euro.",
+   "ext": "Аренда без коммунальных — всего 450 евро.",
+   "k": "c"
+  },
+  {
+   "w": "die Warmmiete",
+   "f": "die Warmmieten",
+   "tr": "аренда вместе с коммунальными услугами",
+   "ex": "Wie hoch ist die Warmmiete?",
+   "ext": "Сколько стоит аренда вместе с коммунальными?",
+   "k": "c"
+  },
+  {
+   "w": "die Nebenkosten",
+   "f": "nur Plural",
+   "tr": "коммунальные расходы",
+   "ex": "Die Nebenkosten sind sehr hoch.",
+   "ext": "Коммунальные расходы очень высокие.",
+   "k": "c"
+  },
+  {
+   "w": "das Erdgeschoss",
+   "f": "die Erdgeschosse",
+   "tr": "первый этаж (на уровне земли)",
+   "ex": "Wir wohnen im Erdgeschoss.",
+   "ext": "Мы живём на первом этаже.",
+   "k": "c"
+  },
+  {
+   "w": "der Aufzug",
+   "f": "die Aufzüge",
+   "tr": "лифт",
+   "ex": "Der Aufzug ist wieder kaputt.",
+   "ext": "Лифт опять сломан.",
+   "k": "c"
+  },
+  {
+   "w": "renoviert",
+   "tr": "отремонтированный, после ремонта",
+   "ex": "Die Wohnung ist frisch renoviert.",
+   "ext": "В квартире свежий ремонт.",
+   "k": "c"
+  },
+  {
+   "w": "vergleichen",
+   "f": "hat verglichen",
+   "tr": "сравнивать",
+   "ex": "Ich vergleiche immer die Preise.",
+   "ext": "Я всегда сравниваю цены.",
+   "k": "c"
+  },
+  {
+   "w": "die Garage",
+   "f": "die Garagen",
+   "tr": "гараж",
+   "ex": "Das Auto steht in der Garage.",
+   "ext": "Машина стоит в гараже.",
+   "k": "c"
+  },
+  {
+   "w": "die Einbauküche",
+   "f": "die Einbauküchen",
+   "tr": "встроенная кухня",
+   "ex": "Die Einbauküche ist ganz neu.",
+   "ext": "Встроенная кухня совсем новая.",
+   "k": "c"
+  },
+  {
+   "w": "der Keller",
+   "f": "die Keller",
+   "tr": "подвал",
+   "ex": "Mein Fahrrad steht im Keller.",
+   "ext": "Мой велосипед стоит в подвале.",
+   "k": "c"
+  },
+  {
+   "w": "die Heizung",
+   "f": "die Heizungen",
+   "tr": "отопление, батарея",
+   "ex": "Machst du bitte die Heizung an?",
+   "ext": "Включишь, пожалуйста, отопление?",
+   "k": "c"
+  },
+  {
+   "w": "eng",
+   "tr": "тесный, узкий",
+   "ex": "Das Bad ist sehr eng.",
+   "ext": "Ванная очень тесная.",
+   "k": "c"
+  },
+  {
+   "w": "einziehen",
+   "f": "ist eingezogen, in + Akk.",
+   "tr": "въезжать (в квартиру)",
+   "ex": "Wann ziehst du ein?",
+   "ext": "Когда ты въезжаешь?",
+   "k": "c"
+  },
+  {
+   "w": "abschließen",
+   "f": "hat abgeschlossen",
+   "tr": "запирать на ключ",
+   "ex": "Schließ bitte die Tür ab!",
+   "ext": "Запри, пожалуйста, дверь!",
+   "k": "c"
+  },
+  {
+   "w": "das Stockwerk",
+   "f": "die Stockwerke",
+   "tr": "этаж",
+   "ex": "Das Haus hat fünf Stockwerke.",
+   "ext": "В доме пять этажей.",
+   "k": "s"
+  },
+  {
+   "w": "das Arbeitszimmer",
+   "f": "die Arbeitszimmer",
+   "tr": "кабинет, рабочая комната",
+   "ex": "Mein Arbeitszimmer ist klein.",
+   "ext": "Мой кабинет маленький.",
+   "k": "s"
+  },
+  {
+   "w": "von privat",
+   "tr": "от частного лица, без посредника",
+   "ex": "Wir mieten von privat.",
+   "ext": "Мы снимаем у частного лица.",
+   "k": "s"
+  },
+  {
+   "w": "dunkel",
+   "tr": "тёмный",
+   "ex": "Das Zimmer ist zu dunkel.",
+   "ext": "Комната слишком тёмная.",
+   "k": "s"
+  },
+  {
+   "w": "günstig",
+   "tr": "недорогой, выгодный",
+   "ex": "Die Miete ist günstig.",
+   "ext": "Аренда недорогая.",
+   "k": "s"
+  },
+  {
+   "w": "der Vermieter",
+   "f": "die Vermieter",
+   "tr": "арендодатель, хозяин квартиры",
+   "ex": "Der Vermieter ist nett.",
+   "ext": "Хозяин квартиры приятный.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "sec": "goethe"
+}
