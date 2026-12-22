@@ -61,6 +61,11 @@ def prep_page(src, repo):
     # картинка вставала в натуральную ширину 1344 px, ringFit считал блок «широким» и показывал 1.1 листом. Нет правила .collage — добавляем.
     if 'class="collage"' in page and not re.search(r"\.collage\s*\{", page):
         page = page.replace("</style>", "img.collage{display:block;width:100%;height:auto}</style>", 1)
+    # 22.12 (скриншоты преподавателя, de96_U14 1.6): поле ответа отдельным абзацем — в круге пустая точка; ставим его в свой пункт
+    from answer_line import join_answer_lines
+    page, n_, odd_ = join_answer_lines(page)
+    if n_: print(f"Поле ответа перенесено в свой пункт: {n_} ({os.path.basename(src)})")
+    if odd_: print(f"⚠ {os.path.basename(src)}: поля ответа стоят столбиком после пунктов — поставь каждое в <p> своего пункта: {odd_}")
     try:                                    # 12.12: слой interact.py — изменения собеседника на месте, без «мигания» (tools/ia_soft.py)
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from ia_soft import soft_fix; page = soft_fix(page)
     except Exception as e: print("ia_soft:", e)
