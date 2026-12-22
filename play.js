@@ -274,10 +274,28 @@
       const ks = [...new Set([4, 3, 2].map(p => Math.max(1, Math.min(Math.ceil(nl / p), Math.floor(nl / 2)))))];
       return ks.map(evB) }
     if (K.kind === "list") return g.fx ? [even(1)] : [3, 2, 1].map(even);
+    if (ckText_(g, K)) return ckEven(U);
     /* 13.12: единица без текста (строки для ответа, пустые поля) не начинает новый кусок — остаётся с текстом, к которому относится (иначе «пустая страница») */
     const blank = U.map(u => !txt(u).trim()), len = U.map(u => txt(u).length), byBudget = b => { const out = []; let c_ = [], s = 0; U.forEach((u, i) => { const w = K.kind === "memo" && u.tagName === "TABLE" ? Math.max(len[i], 160) : len[i];
       if (c_.length && !blank[i] && (s + w > b || c_.length >= 4)) { out.push(c_); c_ = []; s = 0 } c_.push(u); s += w }); if (c_.length) out.push(c_); return out };
     return (K.kind === "memo" ? [320, 220, 140, 1] : [420, 300, 200, 1]).map(byBudget);
+  }
+  /* 22.12 (преподаватель: «режет текст на слишком много частей», be23_U13 1.3 в видеоуроке): связный текст делим на МИНИМУМ страниц и поровну.
+     Раньше набирали абзацы подряд до бюджета 420 / 300 / 200 знаков: на ноутбуке ученика не влезало 300 — сразу «по 200», одна фраза на странице, и то же у преподавателя.
+     Теперь варианты — k, k + 1, k + 2 … страниц (k — сколько нужно, чтобы страница была не длиннее ≈ 450–500 знаков); границы — где самая длинная страница короче всего.
+     Вес абзаца — без вписанного в пропуски (иначе у двух экранов деление разошлось бы) */
+  const ckText_ = (g, K) => !!(K && K.kind === "read" && K.U.length > 2 && K.U.every(u => u.tagName === "P" && u.closest(".reading") && !u.closest(".it")));
+  function ckEven(U) {
+    const n = U.length, w = U.map(u => { const gp = [...u.querySelectorAll(".gap")]; return Math.max(50, txt(u).length - gp.reduce((a, x) => a + txt(x).length, 0) + gp.length * 12) + 25 }), blank = U.map(u => !txt(u).trim() && !u.querySelector(".gap"));
+    const sum = [0]; w.forEach(x => sum.push(sum[sum.length - 1] + x));
+    const F = [[0].concat(Array(n).fill(1e9))], B = [[]];      // F[k][i] — самая длинная страница, если первые i абзацев разложить на k страниц
+    for (let k = 1; k <= n; k++) { F.push(Array(n + 1).fill(1e9)); B.push([]);
+      for (let i = k; i <= n; i++) for (let j = k - 1; j < i; j++) { if (j && blank[j]) continue; const v = Math.max(F[k - 1][j], sum[i] - sum[j]); if (v < F[k][i]) { F[k][i] = v; B[k][i] = j } } }
+    const cut = k => { const out = []; for (let i = n; k > 0; k--) { const j = B[k][i]; out.unshift(U.slice(j, i)); i = j } return out };
+    const lim = Math.max(600, ...w), K_ = []; let k0 = 1; while (k0 < n && F[k0][n] > lim) k0++;
+    for (let k = k0; k <= Math.min(n, k0 + 4); k++) if (F[k][n] < 1e9) K_.push(k);
+    let kn = n; while (kn > 1 && F[kn][n] >= 1e9) kn--; if (!K_.includes(kn)) K_.push(kn);
+    return K_.map(cut);
   }
   function mKey(g) {                        // пары: номер левого пункта → буква ответа (ключ check.json)
     try { const E = window.siteLX && window.siteLX.ex(g.num); if (!E || !Array.isArray(E.a)) return null;
@@ -1363,10 +1381,11 @@
       const WH = W + "x" + H;
       if (!g.fx && O.length > 2 && g.apPi >= 2 && g.el.querySelector(".reading") && vidK() >= 0) {
         const V = g.vkRd && g.vkRd.k === WH ? g.vkRd : (g.vkRd = { k: WH, from: vidK(), done: false });
+        if (!V.best || g.apPi < V.best.pi) V.best = { vk: vidK(), pi: g.apPi };      // 22.12: не «вернуть самые большие окна», а окна, с которыми страниц меньше всего
         if (!V.done && vidK() < vidC().length - 1) { AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
           g.vk = vidK() + 1; rgBusy = false; return ringFit(true, false) }
-        if (!V.done && vidK() !== V.from) { V.done = true; AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
-          g.vk = V.from; rgBusy = false; return ringFit(true, false) }
+        if (!V.done && vidK() !== V.best.vk) { V.done = true; AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
+          g.vk = V.best.vk; rgBusy = false; return ringFit(true, false) }
       }
       const pAll = g.fx ? 0 : Math.min(O.length - 1, g.apPi || 0);
       if (g.ckK && g.ckK.kind === "match" && g.apZ) { const zf = g.apZ; Zs.splice(0, Zs.length, ...Zs.filter(z => z <= zf)); if (!Zs.length) Zs.push(zf) }
@@ -1376,7 +1395,7 @@
       /* 14.12: с самыми крупными окнами видео — только если текст остаётся крупным; иначе окна на ступень меньше */
       const zMinV = vidK() === 0 && vidC().length > 1 ? (g.fx ? 1.45 : 1.14) : 0;
       const pS = Math.min(O.length - 1, Math.max(pMin, pAll, keepPlan && g.pi != null && !g.fx ? g.pi : 0));
-      if (!pick) search: for (let pi = pS; pi < (zMinV ? Math.min(O.length, pS + 2) : O.length); pi++) for (const q of Qs) for (const z of Zs) { if (z < zMinV) continue; pick = tryOne(pi, q, z); if (pick) break search }
+      if (!pick) search: for (let pi = pS; pi < (zMinV ? Math.min(O.length, pS + (ckText_(g, g.ckK) ? 1 : 2)) : O.length); pi++) for (const q of Qs) for (const z of Zs) { if (z < zMinV) continue; pick = tryOne(pi, q, z); if (pick) break search }
       if (!pick && !(vidK() >= 0 && vidK() < vidC().length - 1)) { const pi = O.length - 1, q = Qs[Qs.length - 1]; for (const z of [.86, .8]) { pick = tryOne(pi, q, z); if (pick) break } }
       if (!pick && vidK() >= 0 && vidK() < vidC().length - 1) {      /* 14.12: окна видео отняли место — окна поменьше (но в круге) и вписать ещё раз */
         AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
