@@ -11,7 +11,7 @@
   img.fx-card                 — 3D-карточка (1.10 «Згадай без підпису»): наклон за курсором, блик; когда в пропуск этого пункта
                                  вписано слово, карточка переворачивается и показывает написанное — цвет по артиклю
                                  (der — синий, die — красный, das — зелёный, мн. ч. — жёлтый); нажатие — перевернуть обратно.
-  span.fx-k[data-k="…"]       — сочетание урока (1.2), которое возвращается в Тексте и Частях 2–3: мягкая подсветка, метка «1.2»;
+  span.fx-k[data-k="…"]       — сочетание урока (1.2), которое возвращается в Тексте и Частях 2–3: цветная лента и подсказка, без цифр в тексте (22.12);
                                  при наведении светятся все места урока с тем же data-k.
   p.fx-say[data-h="…; …; …|…|…"] — карточки-ответы (1.9 «Слово про мене», просьба преподавателя 22.12): в пункте — начало фразы на изучаемом
                                  языке и выбор [A / B / C] — её продолжения; кнопки становятся карточками, нажатая зажигается и
@@ -59,8 +59,6 @@ CSS = r'''.page .it>p.fx-say{width:100%;box-sizing:border-box}
 .fx-back i{font-style:normal;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--fx-c,#7357F6);opacity:.8}
 .fx-k[data-k]{--kc:#7357F6;--kc2:rgba(115,87,246,.20);--kc3:rgba(115,87,246,.32);position:relative;border-radius:4px;padding:0 1px;background-image:linear-gradient(transparent 58%,var(--kc2) 58%,var(--kc2) 92%,transparent 92%);background-repeat:no-repeat;background-size:0% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size 1.1s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background-color .35s;cursor:help}
 .fx-k[data-k].fx-drawn{background-size:100% 100%}
-.fx-k[data-k]::after{content:attr(data-badge);display:inline-block;margin-left:3px;padding:1px 5px 0;border-radius:9px;font:700 9.5px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.02em;color:#fff;background:var(--kc);vertical-align:.55em;box-shadow:0 1px 3px var(--kc3);transform:scale(.6);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.4) .5s,opacity .3s .5s}
-.fx-k[data-k].fx-drawn::after{transform:scale(1);opacity:.92}
 .fx-k[data-k].fx-glow{background-color:var(--kc2);box-shadow:0 0 0 3px var(--kc2),0 6px 18px var(--kc3);animation:fxThread 1.6s ease-in-out infinite}
 .fx-k[data-k].fx-full{background-image:linear-gradient(var(--kc2),var(--kc2))}
 .fx-k[data-k].fx-spark{animation:fxSpark .9s cubic-bezier(.2,.8,.2,1)}
@@ -80,7 +78,7 @@ CSS = r'''.page .it>p.fx-say{width:100%;box-sizing:border-box}
 .ia-chip[data-fxg],.fx-g[data-fxg]{box-shadow:inset 4px 0 0 var(--fxg)}
 .fx-pop{animation:fxPop .5s cubic-bezier(.2,.9,.3,1.3)}
 @keyframes fxPop{0%{transform:scale(.85);opacity:.2}100%{transform:scale(1);opacity:1}}
-@media (prefers-reduced-motion:reduce){.fx-f,.fx-in,.fx-eye,.fx-k[data-k],.fx-k[data-k]::after,.fx-tip,.fx-3d{transition:none!important}.fx-pop,.fx-k[data-k]{animation:none!important}.fx-k[data-k]{background-size:100% 100%}.fx-3d.fx-rise{opacity:1;transform:none}.fx-sci{transition:none}}
+@media (prefers-reduced-motion:reduce){.fx-f,.fx-in,.fx-eye,.fx-k[data-k],.fx-tip,.fx-3d{transition:none!important}.fx-pop,.fx-k[data-k]{animation:none!important}.fx-k[data-k]{background-size:100% 100%}.fx-3d.fx-rise{opacity:1;transform:none}.fx-sci{transition:none}}
 @media print{.fx-sc .fx-sci{transform:none!important}.fx-scb{display:none!important}.fx-say .fx-dim{opacity:1}.fx-tip{display:none!important}.fx-k[data-k]{background-size:100% 100%!important;box-shadow:none!important}.fx-3d.fx-rise{opacity:1!important;transform:none!important}.fx-eye{display:none!important}.fx-f.fx-h{filter:none;opacity:1;color:inherit;background:none}.fx-3d .fx-in{box-shadow:none;transform:none!important}.fx-back{display:none}}'''
 
 JS = r'''(function () {
@@ -156,8 +154,7 @@ JS = r'''(function () {
   function reveal(el, cls) { if (el.__fxr) return; el.__fxr = 1; if (io) io.observe(el); else el.classList.add(cls) }
   function kAll() { Array.prototype.forEach.call(document.querySelectorAll(".fx-k[data-k]"), function (k) {
       var c = +k.getAttribute("data-c") || 0, col = KC[(c ? c - 1 : 0) % KC.length];
-      if (!k.__fxc) { k.__fxc = 1; k.style.setProperty("--kc", col); k.style.setProperty("--kc2", rgba(col, .2)); k.style.setProperty("--kc3", rgba(col, .34)); k.setAttribute("tabindex", "0");
-        k.setAttribute("data-badge", (k.getAttribute("data-src") || "1.2") + (c ? "·" + c : "")) }
+      if (!k.__fxc) { k.__fxc = 1; k.style.setProperty("--kc", col); k.style.setProperty("--kc2", rgba(col, .2)); k.style.setProperty("--kc3", rgba(col, .34)); k.setAttribute("tabindex", "0") }
       var gs = k.querySelectorAll(".gap"), full = gs.length > 0; Array.prototype.forEach.call(gs, function (g) { if (!(g.textContent || "").trim()) full = false });
       if (full && !k.classList.contains("fx-full")) { k.classList.add("fx-spark"); setTimeout(function () { k.classList.remove("fx-spark") }, 900) }
       k.classList.toggle("fx-full", full); reveal(k, "fx-drawn") });
