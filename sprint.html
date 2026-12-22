@@ -93,7 +93,7 @@ input[type=date]{height:38px;border:1px solid var(--line);border-radius:12px;pad
 </main>
 <section id="run" hidden aria-live="polite" data-nobk><div class="rtop"><button class="x" id="rx" type="button" aria-label="×">✕</button><div class="rprog"><i id="rp"></i></div><div class="rcnt" id="rc"></div></div><div class="stage" id="stage"></div></section>
 <script src="site.js?v=107" defer></script>
-<script src="thaw.js?v=1" defer></script>
+<script src="thaw.js?v=2" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   "use strict";
@@ -340,7 +340,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const b = o.w.replace(ART, "").trim(), out = [], seen = new Set(), put = async (s, uk, r) => { if (!s || out.length > 3) return; const f = await findForm(s, b); if (!f || seen.has(nrm(s))) return; seen.add(nrm(s)); f.uk = uk || ""; f.ru = r || ""; out.push(f) };
     await put(o.ex, o.exUk, o.exRu); const c = (coreOf(b) || b).toLowerCase(), f = "w" + (wkH(c) % 1024).toString(16).padStart(3, "0"), key = tl + f;
     const D = await (wkC[key] || (wkC[key] = fetch(`words/data/wk/${tl}/${f}.json`).then(r => r.ok ? r.json() : {}).catch(() => { delete wkC[key]; return {} }))); for (const e of ((D[c] || {}).e || [])) if (sense(o, e[2], e[1])) await put(e[0], e[2], e[1]);
-    const L = L1(); await Promise.all(out.map(async e => { e.t = e[L] || ""; if (!e.t && L === "uk" && e.ru && window.siteRuUk) e.t = await Promise.race([window.siteRuUk(e.ru), new Promise(x => setTimeout(() => x(""), 3500))]).catch(() => "") || ""; if (!e.t && window.siteTr) { const r = await Promise.race([window.siteTr(e.p + e.f + e.q, tl), new Promise(x => setTimeout(() => x(null), 3500))]).catch(() => null); if (r && r.x && r.how !== "w" && (!/\s/.test(b) || sense(o, r.x, ""))) e.t = r.x } })); return out;
+    /* перевод примера: готовый → из живого русского → движок сайта. На медленной сети забег его не ждёт дольше 1,8 с — перевод встанет в задание, когда придёт (e.late) */
+    const L = L1(), tOf = async e => { if (e[L]) return e[L]; let x = L === "uk" && e.ru && window.siteRuUk ? await window.siteRuUk(e.ru).catch(() => "") : ""; if (!x && window.siteTr) { const r = await window.siteTr(e.p + e.f + e.q, tl).catch(() => null); if (r && r.x && r.how !== "w" && (!/\s/.test(b) || sense(o, r.x, ""))) x = r.x } return x || "" };
+    await Promise.race([Promise.all(out.map(async e => { e.t = e[L] || ""; const x = await tOf(e).catch(() => ""); if (x) { e.t = x; if (e.late) e.late(x) } })), new Promise(x => setTimeout(x, 1800))]); return out;
   }
   let thSt = null;
   async function thawStory(W) {              // история складывается в фоне, пока идут станции; не вышла — в финале свои предложения

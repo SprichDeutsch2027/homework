@@ -1321,7 +1321,7 @@
   window.siteInMeetCall = inMeetCall;
   document.addEventListener("selectionchange", () => {
     if (sxLoad || inMeetCall()) return; const s = String(getSelection() || ""); if ((s.match(/[A-Za-zÄÖÜäöüß]{2,}/g) || []).length < 2) return;
-    sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=16"; document.head.appendChild(sxLoad);
+    sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=17"; document.head.appendChild(sxLoad);
   });
   /* ---- 👋 герой приходит со словом ----
      На частях урока (3.12) — раз в 3 минуты (первый раз — через минуту), и только КЛЮЧЕВЫЕ слова темы урока:
@@ -1682,7 +1682,7 @@
                 ru: { h: "Перевод", all: "＋ Дописать все", add: "Дописать перевод в строку", wait: "ищу…", none: "—", by: { sx: "разбор сайта", br: "переводчик браузера", tm: "память переводов", kt: "правила Sprich-Kern", api: "языковой сервер", w: "по словам" } } };
   const ptC = new Map(); let ptT = 0, ptN = 0, sxP = null;
   const sxReady = () => sxP || (sxP = new Promise(res => { if (window.sxTranslate) return res(true);
-    if (!sxLoad) { sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=16"; document.head.appendChild(sxLoad) }
+    if (!sxLoad) { sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=17"; document.head.appendChild(sxLoad) }
     let n = 0; const t = setInterval(() => { if (window.sxTranslate || ++n > 80) { clearInterval(t); res(!!window.sxTranslate) } }, 100) }));
   function ptTL(s) {
     const de = (s.match(/[äöüßÄÖÜ]|\b(der|die|das|und|ist|ich|nicht|ein|eine|mit|auf|wir|du|sie|zu|den|dem|bin|habe|hat|sind|auch|wie|was|mein|kein)\b/gi) || []).length,

@@ -407,8 +407,10 @@
   async function btr(text, tl) {
     const to = L();
     try { if (!("Translator" in self)) return "";
-      const key = tl + to; if (!trP[key]) trP[key] = (async () => { const av = await Translator.availability({ sourceLanguage: tl, targetLanguage: to }); if (av === "unavailable") return null; return Translator.create({ sourceLanguage: tl, targetLanguage: to }) })();
-      const tr = await trP[key]; if (!tr) return ""; return await tr.translate(text) } catch (e) { return "" }
+      const key = tl + to, o = { sourceLanguage: tl, targetLanguage: to }, cap = (p, ms) => Promise.race([Promise.resolve(p).catch(() => null), new Promise(x => setTimeout(x, ms, null))]);
+      /* 23.12: языкового пакета ещё нет — качаем в фоне (Chrome разрешает только по нажатию), а этот перевод делает движок сайта; Chrome молчит — тоже не ждём */
+      if (!trP[key]) { trP[key] = { at: Date.now(), t: null }; const me = trP[key]; me.p = (async () => { const av = await Translator.availability(o); if (av === "unavailable") return null; me.need = av !== "available"; if (me.need && !(navigator.userActivation && navigator.userActivation.isActive)) { delete trP[key]; return null } return me.t = await Translator.create(o) })().catch(() => { if (trP[key] === me) delete trP[key]; return null }) }
+      const S = trP[key], tr = S.t || (S.need || Date.now() - S.at > 2500 ? null : await cap(S.p, 2500)); if (!tr) return ""; return await cap(tr.translate(text), 6000) || "" } catch (e) { return "" }
   }
 
   /* ---------- панель ---------- */
