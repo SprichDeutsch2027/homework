@@ -19,6 +19,7 @@
         python3 fx_layer.py --report part2.html
 """
 import re, sys
+# 22.12: всюду .fx-k[data-k], не просто .fx-k — слой трогает только нитки из разметки урока, а не одноимённые классы оболочки (play.js)
 
 CSS = r'''.fx-f{position:relative;display:inline;border-radius:6px;transition:filter .45s cubic-bezier(.2,.8,.2,1),opacity .45s,color .45s,background .45s;cursor:default}
 .fx-f.fx-h{filter:blur(2.6px);opacity:.9;color:#6E5FD0;background:rgba(115,87,246,.16);box-shadow:inset 0 -2px 0 rgba(115,87,246,.55);padding:0 3px;cursor:pointer;user-select:none;-webkit-user-select:none}
@@ -34,13 +35,13 @@ CSS = r'''.fx-f{position:relative;display:inline;border-radius:6px;transition:fi
 .fx-back{position:absolute;inset:0;transform:rotateY(180deg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;padding:12px;background:linear-gradient(150deg,#FFFDF8,#F6F1FF);border:2px solid var(--fx-c,#7357F6)}
 .fx-back b{font-family:"Caveat",cursive;font-size:30px;line-height:1.05;color:var(--fx-c,#3D6CB5);text-align:center;word-break:break-word}
 .fx-back i{font-style:normal;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--fx-c,#7357F6);opacity:.8}
-.fx-k{--kc:#7357F6;--kc2:rgba(115,87,246,.20);--kc3:rgba(115,87,246,.32);position:relative;border-radius:4px;padding:0 1px;background-image:linear-gradient(transparent 58%,var(--kc2) 58%,var(--kc2) 92%,transparent 92%);background-repeat:no-repeat;background-size:0% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size 1.1s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background-color .35s;cursor:help}
-.fx-k.fx-drawn{background-size:100% 100%}
-.fx-k::after{content:attr(data-badge);display:inline-block;margin-left:3px;padding:1px 5px 0;border-radius:9px;font:700 9.5px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.02em;color:#fff;background:var(--kc);vertical-align:.55em;box-shadow:0 1px 3px var(--kc3);transform:scale(.6);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.4) .5s,opacity .3s .5s}
-.fx-k.fx-drawn::after{transform:scale(1);opacity:.92}
-.fx-k.fx-glow{background-color:var(--kc2);box-shadow:0 0 0 3px var(--kc2),0 6px 18px var(--kc3);animation:fxThread 1.6s ease-in-out infinite}
-.fx-k.fx-full{background-image:linear-gradient(var(--kc2),var(--kc2))}
-.fx-k.fx-spark{animation:fxSpark .9s cubic-bezier(.2,.8,.2,1)}
+.fx-k[data-k]{--kc:#7357F6;--kc2:rgba(115,87,246,.20);--kc3:rgba(115,87,246,.32);position:relative;border-radius:4px;padding:0 1px;background-image:linear-gradient(transparent 58%,var(--kc2) 58%,var(--kc2) 92%,transparent 92%);background-repeat:no-repeat;background-size:0% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size 1.1s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background-color .35s;cursor:help}
+.fx-k[data-k].fx-drawn{background-size:100% 100%}
+.fx-k[data-k]::after{content:attr(data-badge);display:inline-block;margin-left:3px;padding:1px 5px 0;border-radius:9px;font:700 9.5px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.02em;color:#fff;background:var(--kc);vertical-align:.55em;box-shadow:0 1px 3px var(--kc3);transform:scale(.6);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.4) .5s,opacity .3s .5s}
+.fx-k[data-k].fx-drawn::after{transform:scale(1);opacity:.92}
+.fx-k[data-k].fx-glow{background-color:var(--kc2);box-shadow:0 0 0 3px var(--kc2),0 6px 18px var(--kc3);animation:fxThread 1.6s ease-in-out infinite}
+.fx-k[data-k].fx-full{background-image:linear-gradient(var(--kc2),var(--kc2))}
+.fx-k[data-k].fx-spark{animation:fxSpark .9s cubic-bezier(.2,.8,.2,1)}
 @keyframes fxThread{0%,100%{box-shadow:0 0 0 3px var(--kc2),0 6px 18px var(--kc3)}50%{box-shadow:0 0 0 5px var(--kc2),0 8px 24px var(--kc3)}}
 @keyframes fxSpark{0%{box-shadow:0 0 0 0 var(--kc3)}60%{box-shadow:0 0 0 10px rgba(255,255,255,0)}100%{box-shadow:none}}
 .fx-tip{position:fixed;z-index:9999;max-width:290px;padding:10px 13px 11px;border-radius:14px;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1.5px solid var(--kc,#7357F6);box-shadow:0 14px 34px rgba(40,30,90,.18),0 2px 6px rgba(40,30,90,.08);font:14px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;color:#2B2840;pointer-events:none;opacity:0;transform:translateY(6px) scale(.96);transform-origin:50% 100%;transition:opacity .22s,transform .3s cubic-bezier(.2,.9,.3,1.2)}
@@ -57,8 +58,8 @@ CSS = r'''.fx-f{position:relative;display:inline;border-radius:6px;transition:fi
 .ia-chip[data-fxg],.fx-g[data-fxg]{box-shadow:inset 4px 0 0 var(--fxg)}
 .fx-pop{animation:fxPop .5s cubic-bezier(.2,.9,.3,1.3)}
 @keyframes fxPop{0%{transform:scale(.85);opacity:.2}100%{transform:scale(1);opacity:1}}
-@media (prefers-reduced-motion:reduce){.fx-f,.fx-in,.fx-eye,.fx-k,.fx-k::after,.fx-tip,.fx-3d{transition:none!important}.fx-pop,.fx-k{animation:none!important}.fx-k{background-size:100% 100%}.fx-3d.fx-rise{opacity:1;transform:none}}
-@media print{.fx-tip{display:none!important}.fx-k{background-size:100% 100%!important;box-shadow:none!important}.fx-3d.fx-rise{opacity:1!important;transform:none!important}.fx-eye{display:none!important}.fx-f.fx-h{filter:none;opacity:1;color:inherit;background:none}.fx-3d .fx-in{box-shadow:none;transform:none!important}.fx-back{display:none}}'''
+@media (prefers-reduced-motion:reduce){.fx-f,.fx-in,.fx-eye,.fx-k[data-k],.fx-k[data-k]::after,.fx-tip,.fx-3d{transition:none!important}.fx-pop,.fx-k[data-k]{animation:none!important}.fx-k[data-k]{background-size:100% 100%}.fx-3d.fx-rise{opacity:1;transform:none}}
+@media print{.fx-tip{display:none!important}.fx-k[data-k]{background-size:100% 100%!important;box-shadow:none!important}.fx-3d.fx-rise{opacity:1!important;transform:none!important}.fx-eye{display:none!important}.fx-f.fx-h{filter:none;opacity:1;color:inherit;background:none}.fx-3d .fx-in{box-shadow:none;transform:none!important}.fx-back{display:none}}'''
 
 JS = r'''(function () {
   "use strict";
@@ -111,7 +112,7 @@ JS = r'''(function () {
   function rgba(h, a) { var n = parseInt(h.slice(1), 16); return "rgba(" + (n >> 16 & 255) + "," + (n >> 8 & 255) + "," + (n & 255) + "," + a + ")" }
   var io = null; try { io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add(e.target.classList.contains("fx-k") ? "fx-drawn" : "fx-seen"); io.unobserve(e.target) } }) }, { threshold: .35 }) } catch (e) { io = null }
   function reveal(el, cls) { if (el.__fxr) return; el.__fxr = 1; if (io) io.observe(el); else el.classList.add(cls) }
-  function kAll() { Array.prototype.forEach.call(document.querySelectorAll(".fx-k"), function (k) {
+  function kAll() { Array.prototype.forEach.call(document.querySelectorAll(".fx-k[data-k]"), function (k) {
       var c = +k.getAttribute("data-c") || 0, col = KC[(c ? c - 1 : 0) % KC.length];
       if (!k.__fxc) { k.__fxc = 1; k.style.setProperty("--kc", col); k.style.setProperty("--kc2", rgba(col, .2)); k.style.setProperty("--kc3", rgba(col, .34)); k.setAttribute("tabindex", "0");
         k.setAttribute("data-badge", (k.getAttribute("data-src") || "1.2") + (c ? "·" + c : "")) }
@@ -132,11 +133,11 @@ JS = r'''(function () {
     var r = k.getBoundingClientRect(), tw = Math.min(290, window.innerWidth - 16); tip.style.maxWidth = tw + "px";
     var th = tip.offsetHeight || 90, x = Math.max(8, Math.min(window.innerWidth - tw - 8, r.left + r.width / 2 - tw / 2)), y = r.top - th - 12; if (y < 8) y = r.bottom + 12;
     tip.style.left = x + "px"; tip.style.top = y + "px"; tipFor = k; requestAnimationFrame(function () { tip && tip.classList.add("on") });
-    var v = k.getAttribute("data-k") || ""; Array.prototype.forEach.call(document.querySelectorAll(".fx-k"), function (z) { z.classList.toggle("fx-glow", z.getAttribute("data-k") === v) }) }
-  function tipHide() { if (tip) tip.classList.remove("on"); tipFor = null; Array.prototype.forEach.call(document.querySelectorAll(".fx-k.fx-glow"), function (z) { z.classList.remove("fx-glow") }) }
-  document.addEventListener("pointerover", function (e) { if (e.pointerType === "touch") return; var k = e.target.closest && e.target.closest(".fx-k"); if (k && k !== tipFor && !(e.target.closest(".gap"))) tipShow(k) });
-  document.addEventListener("pointerout", function (e) { var k = e.target.closest && e.target.closest(".fx-k"); if (!k || (e.relatedTarget && k.contains(e.relatedTarget))) return; tipHide() });
-  document.addEventListener("focusin", function (e) { var k = e.target.closest && e.target.closest(".fx-k"); if (k && e.target === k) tipShow(k) });
+    var v = k.getAttribute("data-k") || ""; Array.prototype.forEach.call(document.querySelectorAll(".fx-k[data-k]"), function (z) { z.classList.toggle("fx-glow", z.getAttribute("data-k") === v) }) }
+  function tipHide() { if (tip) tip.classList.remove("on"); tipFor = null; Array.prototype.forEach.call(document.querySelectorAll(".fx-k[data-k].fx-glow"), function (z) { z.classList.remove("fx-glow") }) }
+  document.addEventListener("pointerover", function (e) { if (e.pointerType === "touch") return; var k = e.target.closest && e.target.closest(".fx-k[data-k]"); if (k && k !== tipFor && !(e.target.closest(".gap"))) tipShow(k) });
+  document.addEventListener("pointerout", function (e) { var k = e.target.closest && e.target.closest(".fx-k[data-k]"); if (!k || (e.relatedTarget && k.contains(e.relatedTarget))) return; tipHide() });
+  document.addEventListener("focusin", function (e) { var k = e.target.closest && e.target.closest(".fx-k[data-k]"); if (k && e.target === k) tipShow(k) });
   document.addEventListener("focusout", function (e) { if (e.target.classList && e.target.classList.contains("fx-k")) tipHide() });
   window.addEventListener("scroll", function () { if (tipFor) tipHide() }, { passive: true });
   function gAll() { Array.prototype.forEach.call(document.querySelectorAll(".ia-chip,.fx-g"), function (c) { var a = gender(c.textContent); if (a) { c.setAttribute("data-fxg", a); c.style.setProperty("--fxg", GC[a]) } }) }
@@ -145,11 +146,11 @@ JS = r'''(function () {
     var t = e.target; if (!t.closest) return;
     var eye = t.closest(".fx-eye"); if (eye) { e.preventDefault(); e.stopPropagation(); var p = itemOf(eye), k = keyOf(p.querySelector(".fx-f") || eye); if (!k) return;
       var hidden = !!p.querySelector(".fx-f.fx-h"); FS["e" + k] = hidden ? 1 : 2; save(); paintItem(p); var o = {}; o["e" + k] = FS["e" + k]; send(o); return }
-    var kk = t.closest(".fx-k"); if (kk && !t.closest(".gap") && !t.closest(".fx-f") && !t.closest("button")) { if (tipFor === kk) tipHide(); else tipShow(kk) } else if (tipFor && !t.closest(".fx-tip")) tipHide();
+    var kk = t.closest(".fx-k[data-k]"); if (kk && !t.closest(".gap") && !t.closest(".fx-f") && !t.closest("button")) { if (tipFor === kk) tipHide(); else tipShow(kk) } else if (tipFor && !t.closest(".fx-tip")) tipHide();
     var f = t.closest(".fx-f.fx-h"); if (f) { e.preventDefault(); f.classList.add("fx-peek"); setTimeout(function () { f.classList.remove("fx-peek") }, 1500); return }
     var w = t.closest(".fx-3d"); if (w) { var k2 = keyOf(w); if (!k2) return; FS["f" + k2] = w.classList.contains("fx-flip") ? 0 : 1; save(); cardPaint(w); var o2 = {}; o2["f" + k2] = FS["f" + k2]; send(o2) }
   }, true);
-  document.addEventListener("input", function (e) { if (e.target.closest && e.target.closest(".fx-k")) kAll(); var w = e.target.closest && e.target.closest("p"); if (w && w.querySelector(".fx-3d")) { var k = keyOf(w.querySelector(".fx-3d")); delete FS["f" + k]; save(); cardPaint(w.querySelector(".fx-3d")) } });
+  document.addEventListener("input", function (e) { if (e.target.closest && e.target.closest(".fx-k[data-k]")) kAll(); var w = e.target.closest && e.target.closest("p"); if (w && w.querySelector(".fx-3d")) { var k = keyOf(w.querySelector(".fx-3d")); delete FS["f" + k]; save(); cardPaint(w.querySelector(".fx-3d")) } });
   /* ---------- вместе (mn.js) ---------- */
   document.addEventListener("gm:recv", function (e) { var m = e.detail || {}; if (!m.fx || typeof m.fx !== "object") return;
     Object.keys(m.fx).forEach(function (k) { if (/^[ef][\d.]+:\d+$/.test(k) && (m.fx[k] === null || typeof m.fx[k] === "number")) { if (m.fx[k] === null) delete FS[k]; else FS[k] = m.fx[k] } });

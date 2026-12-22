@@ -861,16 +861,17 @@
       c.style.setProperty("--fd", (-(k * 0.73) % 4.8).toFixed(2) + "s") });
   }
   function fxMorph(g, gap, from, to) {     // слово в пропуске становится нужной формой: лишнее тает, новое окончание печатается
+    // 22.12: неизменная часть слова — fx-stay, НЕ fx-k: fx-k — нитка сочетания из слоя страницы (tools/fx_layer.py), он дорисовывал в пропуске метку «1.2»
     const tok = gap._fx = {}, wait = Math.max(0, (gap._fly || 0) - Date.now()) + 170;
     const m = from.match(/^((?:der|die|das|den|dem|des|ein|eine|einen|einem|einer)\s+)?(.*)$/i), art = m[1] || "", core = m[2], lo = x => x.toLowerCase();
     let p = 0; while (p < core.length && p < to.length && lo(core[p]) === lo(to[p])) p++;
-    const alive = () => gap._fx === tok && gap.isConnected && !!gap.querySelector(".fx-k");
+    const alive = () => gap._fx === tok && gap.isConnected && !!gap.querySelector(".fx-stay");
     const bail = () => { if (gap._fx !== tok) return; gap._fx = null; setTimeout(fixForms, 0) };
     const fin = () => { gap._fx = null; if (txt(gap) !== to) gap.textContent = to; gap.dispatchEvent(new Event("input", { bubbles: true })); fxJudge(g, gap, true) };
     setTimeout(() => { if (gap._fx !== tok || !gap.isConnected || txt(gap) !== from) return bail();
-      gap.innerHTML = (art ? `<span class="fx-o">${esc(art)}</span>` : "") + `<span class="fx-k">${esc(core.slice(0, p))}</span>` + (core.slice(p) ? `<span class="fx-o">${esc(core.slice(p))}</span>` : "");
+      gap.innerHTML = (art ? `<span class="fx-o">${esc(art)}</span>` : "") + `<span class="fx-stay">${esc(core.slice(0, p))}</span>` + (core.slice(p) ? `<span class="fx-o">${esc(core.slice(p))}</span>` : "");
       setTimeout(() => { if (!alive()) return bail(); gap.querySelectorAll(".fx-o").forEach(x => x.classList.add("go"));
-        setTimeout(() => { if (!alive()) return bail(); gap.querySelectorAll(".fx-o").forEach(x => x.remove()); const k_ = gap.querySelector(".fx-k"); if (k_.textContent !== to.slice(0, p)) k_.textContent = to.slice(0, p);
+        setTimeout(() => { if (!alive()) return bail(); gap.querySelectorAll(".fx-o").forEach(x => x.remove()); const k_ = gap.querySelector(".fx-stay"); if (k_.textContent !== to.slice(0, p)) k_.textContent = to.slice(0, p);
           const tail = [...to.slice(p)]; let k = 0;
           const step = () => { if (!alive()) return bail(); if (k >= tail.length) return fin(); const sp = document.createElement("span"); sp.className = "fx-n"; sp.textContent = tail[k++]; gap.appendChild(sp); setTimeout(step, 60) };
           step() }, 240) }, 300) }, wait);

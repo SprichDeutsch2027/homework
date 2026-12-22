@@ -43,6 +43,9 @@ async function lrGroup(gi) {
         ch.click(); await sleep(60); gap.click(); let st = "";
         for (let w = 0; w < 24; w++) { await sleep(150); st = T.fxState(g, gap); if (st === "ok" && !gap._fx) break }      // слово летит, потом «перепечатывается» в форму
         const now = txt(gap);
+        await sleep(1100);                                              // 22.12: слой страницы дорисовывал в пропуске метку «1.2» (общий класс fx-k) — появлялась через ~1 с
+        const extra = [...gap.querySelectorAll("*")].map(x => getComputedStyle(x, "::after").content).find(x => /^"[^"]*[\p{L}\d]/u.test(x || ""));
+        if (extra) R("warn", it, `в пропуске после слова видна лишняя метка ${extra} — класс слоя страницы совпал с классом оболочки (play.js)`);
         if (st !== "ok") R("err", it, `слово рамки «${txt(ch)}» встаёт как «${now}», а ответ «${key}» — оболочка не засчитает (${st || "пусто"})`);
       } else {
         gap.focus(); gap.textContent = key; gap.dispatchEvent(new Event("input", { bubbles: true })); gap.blur(); await sleep(250);
