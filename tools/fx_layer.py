@@ -11,7 +11,7 @@
   img.fx-card + span.fx-tr    — 1.10 «Згадай слово» (22.12, решение преподавателя: одной картинки мало): под карточкой — перевод слова на L1 (span.fx-tr),
                                  дальше предложение на изучаемом языке с пропуском. Картинку без перевода и предложения не ставить.
   img.fx-card                 — 3D-карточка (1.10): наклон за курсором, блик; когда в пропуск этого пункта
-                                 вписано слово, карточка переворачивается и показывает написанное — цвет по артиклю
+                                 вписано слово, карточка переворачивается и показывает написанное; род и цвет — из ключа урока, если слово и артикль верны
                                  (der — синий, die — красный, das — зелёный, мн. ч. — жёлтый); нажатие — перевернуть обратно.
   span.fx-k[data-k="…"]       — сочетание урока (1.2), которое возвращается в Тексте и Частях 2–3: только цветная лента (22.12, решение преподавателя:
                                  никаких цифр в тексте и никакой информации при наведении — подсказку, маршрут и подсветку не возвращать).
@@ -122,12 +122,24 @@ JS = r'''(function () {
     w.innerHTML = '<span class="fx-in"><span class="fx-front"></span><span class="fx-back"><i></i><b></b></span></span>';
     img.parentNode.insertBefore(w, img); w.querySelector(".fx-front").appendChild(img); img.removeAttribute("style");
   }
+  /* 22.12 (решение преподавателя, скриншот a2_5: «der Garage» → карточка «DER»): род карточки — из ключа урока (siteLX, check.json), а не из того, что вписал ученик.
+     {a: род} — слово и артикль верны; {q: 1} — слово верное, а артикль неверный или пропущен: «der · die · das ?», серым; null — слово другое или ключа нет: род не показываем */
+  function keyGender(w, t) {
+    var L = window.siteLX, E = L && L.ex && L.ex(exNum(w)), p = itemOf(w), n = p && p.querySelector(".n"); if (!E || !Array.isArray(E.a)) return null;
+    var e = E.a[(parseInt(n && n.textContent, 10) || 0) - 1]; if (!e) return null;
+    var RX = /^(der|die|das|den|dem|des|ein|eine|einen|einem|einer|mein|meine|dein|deine|sein|seine|ihr|ihre|unser|unsere)\s+(.+)$/i;
+    function nm(x) { return String(x || "").toLowerCase().replace(/ß/g, "ss").replace(/[.,!?;:]/g, "").replace(/\s+/g, " ").trim() }
+    var V = [].concat(e.a, e.alt || []).join(" / ").replace(/\([^)]*\)/g, " ").split(/\s+\/\s+/).map(nm).filter(Boolean);
+    var a = null; V.forEach(function (x) { a = a || gender(x + " ") }); if (!a) return null;
+    var m = RX.exec(nm(t)), noun = m ? m[2] : nm(t), same = V.some(function (x) { var k = RX.exec(x); return (k ? k[2] : x) === noun }); if (!same) return null;
+    return V.indexOf(nm(t)) >= 0 && m ? { a: a } : { q: 1 };
+  }
   function gender(t) { var m = /^\s*(der|die|das)\s/i.exec(t || ""); return m ? m[1].toLowerCase() : null }
   function cardPaint(w) {
     var p = itemOf(w), g = p && p.querySelector(".gap"), t = g ? (g.textContent || "").trim() : "", k = keyOf(w), man = FS["f" + k];
     var back = w.querySelector(".fx-back"), b = back.querySelector("b"), i = back.querySelector("i");
     var flip = man != null ? !!man : !!t;
-    if (t) { var a = gender(t); back.style.setProperty("--fx-c", a ? GC[a] : "#7357F6"); b.textContent = t; i.textContent = a ? a : (UK ? "твоє слово" : "твоё слово") }
+    if (t) { var kg = keyGender(w, t), a = kg && kg.a; back.style.setProperty("--fx-c", a ? GC[a] : kg ? "#8A8FA3" : "#7357F6"); if (b.textContent !== t) b.textContent = t; var lb = a ? a : kg ? "der · die · das ?" : (UK ? "твоє слово" : "твоё слово"); if (i.textContent !== lb) i.textContent = lb }
     else { back.style.setProperty("--fx-c", "#7357F6"); b.textContent = "?"; i.textContent = UK ? "напиши слово" : "напиши слово" }
     if (w.classList.contains("fx-flip") !== flip) { w.classList.toggle("fx-flip", flip); if (flip) back.classList.add("fx-pop") }
   }
@@ -213,6 +225,7 @@ JS = r'''(function () {
   var tm; try { new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(all, 120) }).observe(document.body, { childList: true, subtree: true, characterData: true }) } catch (e) { }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", all); else all();
   document.addEventListener("ia:ready", all);
+  (function lx(n) { if (window.siteLX && window.siteLX.ready && window.siteLX.ready()) return cardsAll(); if (n < 60) setTimeout(function () { lx(n + 1) }, 500) })(0);      // ключ загрузился — род на карточках
 })();'''
 
 BLOCK = "<!--fx-layer--><style>" + CSS + "</style><script>" + JS + "</script><!--/fx-layer-->"

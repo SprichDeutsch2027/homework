@@ -597,6 +597,14 @@
     [e.a].concat(e.alt == null ? [] : e.alt).forEach(x => String(x || "").split(/\s+\/\s+|\(|\)/).forEach(y => { y = fNorm(y); if (y) out.push(y) }));
     return out.length ? out : null;
   }
+  /* 22.12 (скриншот преподавателя, a2_5 1.10: «der Garage» — зелёный): артикль перед сравнением отбрасывался, и неверный род засчитывался.
+     Слово вписано с артиклем, а в ключе у этого же слова артикль другой — это ошибка. Без артикля — как раньше; из рамки слов (артикль там словарный) — как раньше */
+  const ART_ = /^(der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines)\s+(.+)$/i;
+  function artBad(g, gap) {
+    const m = txt(gap).trim().match(ART_), e = m && keyEntry(g, gap); if (!e || g.el.querySelector(".ia-bank,.box.bank")) return false;
+    const w = sNorm(m[2]), V = [e.a].concat(e.alt == null ? [] : e.alt).flatMap(x => String(x || "").split(/\s+\/\s+|[()]/)).map(x => x.replace(/^\s*[а-яёіїєґ]+:\s*/i, "").trim().match(ART_)).filter(x => x && sNorm(x[2]) === w);
+    return V.length > 0 && !V.some(x => x[1].toLowerCase() === m[1].toLowerCase());
+  }
   const sNorm = x => fNorm(x).replace(/[«»"„“”'’–—-]/g, " ").replace(/\s+/g, " ").trim();
   const longKey = K => K.some(k => k.split(" ").length > 3);       // длинный ответ (фраза, перевод): «верно» — только при точном совпадении, иначе нейтрально
   /* 16.12 (просьба преподавателя): неполный ответ в пропуске части урока засчитывается. Ответ по ключу — выражение или предложение (3+ слова),
@@ -621,6 +629,7 @@
   }
   /* 17.12 (журнал be22 1.5): слово из рамки с «…» («Would you like…?») — то же, что ключ без «…» (как lxN в site.js); ключ с «…» — по-прежнему строго */
   const fxState = (g, gap) => { const t = sNorm(txt(gap)); if (!t) return ""; const K = keyAll(g, gap); if (!K) return "fill"; const KK = K.map(sNorm), t2 = t.replace(/…|\.\.\./g, " ").replace(/\s+/g, " ").trim();
+    if (artBad(g, gap)) return longKey(KK) ? "fill" : "bad";
     return KK.includes(t) || (t2 && KK.includes(t2)) || partFull(g, gap, txt(gap)) ? "ok" : longKey(KK) ? "fill" : "bad" };
   function itemKey(g, it) {                 // ответ пункта из ключа: по номеру пункта, иначе по порядку
     const E = window.siteLX && window.siteLX.ex(g.num); if (!E || E.m === "open" || !Array.isArray(E.a)) return null;
@@ -911,6 +920,7 @@
     const t = txt(gap).trim(), f0 = keyForm(g, gap);
     if (!t || !f0 || /…|\.\.\./.test(f0)) return next();
     const f = f0.replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim(), K = keyAll(g, gap) || [];
+    if (artBad(g, gap) && !longKey(K.map(sNorm))) { gap.classList.remove("fx-ok"); gap.classList.add("fx-wr"); fxPulse(gap, "fx-shake", 600); oops(g, null, gap); return }      // 22.12: слово верное, артикль нет
     if (t === f || K.includes(fNorm(t))) { gap.classList.add("fx-ok"); cheer(); return next() }
     const r = levMark(t, f), lim = Math.max(1, Math.round([...f].length * .4));
     if (t.length >= 2 && r.d <= lim) { fxFix(g, gap, f, r.mark); return next() }
@@ -1288,7 +1298,16 @@
     }
     return true;
   }
+  /* 22.12 (жалоба преподавателя, 1.9 с карточками-ответами: «карточки становятся маленькие и видеоокна вылезли»): подбор попадал на середину CSS-перехода —
+     прежняя карточка ещё закрывалась, её текст был сжат в узкую полоску, круг решал «не вписывается», брал самый мелкий шрифт (и запоминал его, g.fxZ),
+     уменьшал окна видео, а потом выносил их над кругом. Теперь на время замера идущие переходы упражнения стоят в конечном положении, после — идут дальше с того же места */
   function ringFit(force, keepPlan) {
+    const g = G[cur], T = [];
+    if (g && !rgBusy && window.CSSTransition) try { g.el.getAnimations({ subtree: true }).forEach(a => { if (!(a instanceof CSSTransition) || a.playState !== "running") return;
+      const e = a.effect && a.effect.getComputedTiming().endTime, t = a.currentTime; if (!isFinite(e)) return; a.pause(); a.currentTime = e; T.push([a, t]) }) } catch (e) { }
+    try { return ringFitDo(force, keepPlan) } finally { T.forEach(([a, t]) => { try { if (a.playState !== "idle") { a.currentTime = t || 0; a.play() } } catch (e) { } }) }
+  }
+  function ringFitDo(force, keepPlan) {
     if (!ringWant()) return ringOff();
     if (rgBusy) return; const a = document.activeElement, g = G[cur]; if (g && g.mir) mirOff(g);
     if (!force && RG.on && a && a.isContentEditable && g && g.el.contains(a)) { rgPend = true; return }     // пока пишут — шрифт не прыгает; подгоним после
@@ -1302,7 +1321,7 @@
     let pick = null;
     /* мерить без идущих анимаций (въезд карточки, поворот «колеса», появление реплик): на время замера их сдвиги/повороты гасим
        важным inline-стилем (анимация его не перебивает и не перезапускается), после замера — убираем */
-    const TF = ["transform", "rotate", "translate", "scale"], AN = (() => { try { return g ? [...new Set(g.el.getAnimations({ subtree: true }).filter(a => { const t = a.effect && a.effect.getComputedTiming(); return t && isFinite(t.endTime) && a.playState !== "finished" }).map(a => a.effect.target).filter(Boolean))] : [] } catch (e) { return [] } })();
+    const TF = ["transform", "rotate", "translate", "scale"], AN = (() => { try { return g ? [...new Set(g.el.getAnimations({ subtree: true }).filter(a => { const t = a.effect && a.effect.getComputedTiming(); return t && isFinite(t.endTime) && a.playState !== "finished" && !(window.CSSTransition && a instanceof CSSTransition) }).map(a => a.effect.target).filter(Boolean))] : [] } catch (e) { return [] } })();
     const AT = AN.map(el => TF.map(k => [el.style.getPropertyValue(k), el.style.getPropertyPriority(k)]));
     AN.forEach(el => TF.forEach(k => el.style.setProperty(k, "none", "important")));
     if (g) {
@@ -3211,7 +3230,7 @@
     window.addEventListener("resize", () => { if (MENU) { menuClose() } });
     window.__gm.go = go; window.__gm.ck = k => ckGo(k); window.__gm.groups = G; window.__gm.mode = setMode; window.__gm.menu = menuOpen;
     /* 18.12: для прогона урока перед занятием (tools/test/lesson_run.py) — те же функции проверки, что видит ученик */
-    window.__gm.t = { sameWord, gapCtx, ctxTrim, keyEntry, keyForm, keyAll, fxState, fxItem, bkState, itemKey, bkText, enX, gapKey, hvFrost };
+    window.__gm.t = { artBad, sameWord, gapCtx, ctxTrim, keyEntry, keyForm, keyAll, fxState, fxItem, bkState, itemKey, bkText, enX, gapKey, hvFrost };
   }
   { let did = false; const s = () => { if (!did) { did = true; start(); vInit() } };
     if ((window.__ia && window.__ia.ready) || (!window.__iaLayer && document.readyState === "complete")) s();
