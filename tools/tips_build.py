@@ -37,7 +37,9 @@ DE_BASE = [
       [["{значит||означає}", "{могу, умею||можу, вмію}", "{должен||мушу}", "{хочу||хочу}", "{можно||можна}", "{следует||слід}", "{хотел бы||хотів би}"],
        ["ich", "kann", "muss", "will", "darf", "soll", "möchte"], ["du", "kannst", "musst", "willst", "darfst", "sollst", "möchtest"],
        ["er / sie / es", "kann", "muss", "will", "darf", "soll", "möchte"], ["wir", "können", "müssen", "wollen", "dürfen", "sollen", "möchten"],
-       ["ihr", "könnt", "müsst", "wollt", "dürft", "sollt", "möchtet"], ["sie / Sie", "können", "müssen", "wollen", "dürfen", "sollen", "möchten"]], "modal"),
+       ["ihr", "könnt", "müsst", "wollt", "dürft", "sollt", "möchtet"], ["sie / Sie", "können", "müssen", "wollen", "dürfen", "sollen", "möchten"],
+       # 22.12 (вечер): «модальный + инфинитив в конце» ×14 в 2 уроках (de13, de80; сам 0) + 22.12 de88 (тема урока modal+weil) — таблица зажглась ×10, а порядка слов в ней не было
+       ["{порядок||порядок}", "Heute muss ich den Antrag ausfüllen. ({инфинитив — в конце||інфінітив — у кінці})\n…, weil ich den Schaden melden muss. ({модальный — последним||модальне — останнім})", "", "", "", "", ""]], "modal"),
     T("prep", "A1", "mit", "Präpositionen: Akk. · Dat. · Wechsel · Gen.", "Предлоги и падеж", "Прийменники і відмінок",
       ["", "{предлоги||прийменники}"],
       [["+ Akk.", "durch {через||через} · für {для||для} · gegen {против||проти} · ohne {без||без} · um {вокруг, в (время)||навколо, о (час)}"],
@@ -128,6 +130,15 @@ DE_ADD.update({
 })
 # 22.12: таблицы, которые лучше пересобрать целиком (строки шпаргалки темы заменяются)
 DE_ROWS = {
+    # 22.12 (вечер): de29_U8 (B1, тема урока — притяжательные в Akk./Dat., sein или ihr) — таблица зажглась ×12, а в ней были только формы Nom.;
+    # ошибки 2.0/2.1/2.12: meinen Bruder, unserer Nachbarin (helfen), seiner Schwiegermutter (danken), von deiner Großtante, ihre, unseren
+    "possessiv": [["ich → mein · du → dein", "{мой · твой||мій · твій}"], ["er, es → sein · sie → ihr", "{его · её||його · її}"],
+                  ["wir → unser · ihr → euer · sie → ihr · Sie → Ihr", "{наш · ваш · их · Ваш||наш · ваш · їхній · Ваш}"],
+                  ["Nom. (m · f · n · Pl.)", "mein Onkel · meine Tante · mein Kind · meine Enkel"],
+                  ["Akk.", "meinen Onkel · meine Tante · mein Kind · meine Enkel"],
+                  ["Dat. (mit, von, helfen, danken)", "meinem Onkel · meiner Tante · meinem Kind · meinen Enkeln"],
+                  ["sein {или||чи} ihr?", "Herr Wolf ruft seine Nichte an. · Frau Koch ruft ihren Neffen an. ({по хозяину: он — sein, она — ihr||за власником: він — sein, вона — ihr})"],
+                  ["unser · euer", "unseren Onkel · unserer Tante · eure Eltern ({не||не} euere)"]],
     # вопросы: wohin/wen (a2_1 + объяснения), welcher (de81), wie viel / wie viele, «глагол первым» ×14 в 4 уроках + объяснения «в вопросе ist ставим перед подлежащим», «Gibt es …?»
     "fragen": [["wer? · wen? · wem?", "{кто? · кого? · кому?||хто? · кого? · кому?}"], ["was?", "{что?||що?}"],
                ["wo? · wohin? · woher?", "{где? · куда? · откуда?||де? · куди? · звідки?}"],
