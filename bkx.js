@@ -58,6 +58,16 @@
         trP[k] = self.Translator.create(o).catch(() => { delete trP[k]; return null }) }
       const tr = await within(trP[k], quiet ? 3000 : 9000, null); return tr ? sp(await tr.translate(s)) : "" } catch (e) { return "" }
   }
+  /* подстрочник без переводчика предложений: «auf den Küchentisch» → «≈ на + кухонний стіл», «die alte Teekanne» → «≈ старий + чайник» — мгновенно; он же, если переводчик сайта ответил чепухой */
+  const PTR = { uk: { an: "на / біля", am: "на / біля", ans: "до", auf: "на", aus: "з", bei: "у / біля", beim: "у / біля", bis: "до", durch: "через", für: "для / за", gegen: "проти", hinter: "за", in: "в", im: "в", ins: "в", mit: "з", nach: "після / до", neben: "поруч із", ohne: "без", seit: "від", über: "над / про", um: "навколо / о", unter: "під", von: "від", vom: "від", vor: "перед", während: "під час", wegen: "через", zu: "до", zum: "до", zur: "до", zwischen: "між" },
+    ru: { an: "на / у", am: "на / у", ans: "к", auf: "на", aus: "из", bei: "у / возле", beim: "у / возле", bis: "до", durch: "через", für: "для / за", gegen: "против", hinter: "за", in: "в", im: "в", ins: "в", mit: "с", nach: "после / в", neben: "рядом с", ohne: "без", seit: "с", über: "над / о", um: "вокруг / в", unter: "под", von: "от", vom: "от", vor: "перед", während: "во время", wegen: "из-за", zu: "к", zum: "к", zur: "к", zwischen: "между" } };
+  async function gloss(b, l) {
+    const ws = words(b); if (ws.length < 2 || ws.length > 5) return ""; const out = [];
+    for (let i = 0; i < ws.length; i++) { const w = ws[i], p = PTR[l][w.toLowerCase()]; if (p && i === 0) { out.push(p); continue } if (DET.test(w) || /^sich$/i.test(w) || p && i === ws.length - 1) continue;
+      const r = await K.trLook(w, "de", b).catch(() => null), x = r && r.tr && !r.name && sp(String(r.tr[l] || "").replace(/^≈\s*/, "").replace(/^sich [^—]*—\s*/i, "").replace(/\([^)]*\)/g, "").split(/[;,·]/)[0]); if (!x) return ""; out.push(x) }
+    return out.length ? "≈ " + out.join(" + ") : "";
+  }
+  const PRN = /(^|\s)(я|ти|ты|він|вона|воно|ми|мы|ви|вы|вони|он|она|оно|они)(?=\s|$)/i, SUBJ = /\b(ich|du|er|sie|es|wir|ihr|man)\b/i;
   async function trOf(w, tl, ctx, quiet) {         // {tr: {uk, ru}, lem, ok}
     const b = bare(w).replace(/\s*\([^)]*\)/g, ""), ws = words(b), l = L(), out = { uk: "", ru: "" };
     if (ws.length === 1) { const r = await K.trLook(ws[0], tl, ctx || "").catch(() => null);
@@ -71,7 +81,8 @@
     let x = await chrTr(b, tl, l, quiet); if (x && !CYR.test(x)) x = "";
     if (!x && tl === "de") x = await verbPhr(b, l);
     if (!x && window.siteTr) { const r = await within(window.siteTr(b, tl), 9000, null).catch(() => null); if (r && r.x && CYR.test(r.x) && !/[а-яіїєґё][a-zäöüß]|[a-zäöüß][а-яіїєґё]/i.test(r.x)) x = (r.how === "w" ? "≈ " : "") + r.x }
-    if (x) { x = x.replace(/[.]$/, ""); if (/^[А-ЯІЇЄҐ][а-яіїєґё']/.test(x) && !/^[A-ZÄÖÜ][^\s]*[.!?]?$/.test(b) && !/[.!?]$/.test(w)) x = x[0].toLowerCase() + x.slice(1); out[l] = x }
+    if (tl === "de" && ws.length > 1 && (!x || PRN.test(x) && !SUBJ.test(b))) x = await gloss(b, l) || x;      // «bei der Nachbarin» — не «вони в сусідки»
+    if (x) { x = x.replace(/[.]$/, ""); if (!/!$/.test(w)) x = x.replace(/!$/, ""); if (/^[А-ЯІЇЄҐ][а-яіїєґё']/.test(x) && !/^[A-ZÄÖÜ][^\s]*[.!?]?$/.test(b) && !/[.!?]$/.test(w)) x = x[0].toLowerCase() + x.slice(1); out[l] = x }
     if (tl === "de" && ws.length > 1) { const z = l === "uk" ? "ru" : "uk"; out[z] = await verbPhr(b, z).catch(() => "") }      // второй язык — тоже: урок может быть на одном языке, а сайт у ученика на другом
     return { tr: out, lem: "", ok: !!x };
   }
@@ -83,7 +94,8 @@
     if (vi < 0) return ""; const rest = ws.filter((w, i) => i !== vi && !/^sich$/i.test(w)); while (rest.length && PREP.test(rest[rest.length - 1])) rest.pop();
     if (!rest.length) return "≈ " + one(v.tr[l]); const core = rest.filter(w => !DET.test(w)); let x = "";
     if (core.length === 1 || l !== L() && core.length === 2 && PREP.test(core[0])) { const r = await K.trLook(core[core.length - 1], "de", "").catch(() => null); x = r && r.tr && one(r.tr[l]) }
-    if (!x && window.siteTr && l === L()) { const r = await within(window.siteTr(rest.join(" "), "de"), 8000, null).catch(() => null); x = r && r.x && sp(r.x.replace(/[.]$/, "").split(" · ").join(" ")) }
+    if (!x && window.siteTr && l === L()) { const r = await within(window.siteTr(rest.join(" "), "de"), 8000, null).catch(() => null); x = r && r.x && !(PRN.test(r.x) && !SUBJ.test(b)) && sp(r.x.replace(/[.!]$/, "").split(" · ").join(" ")) }
+    if (!x) x = (await gloss(rest.join(" "), l)).replace(/^≈ /, "");
     return x ? `≈ ${one(v.tr[l])} + ${x[0].toLowerCase() + x.slice(1)}` : "";
   }
 
@@ -143,6 +155,18 @@ Write each item in dictionary form (${RULE(tl)}; verb expressions end with the i
 Return ONLY JSON: {"l": [{"w": "..."${g ? ', "uk": "Ukrainian translation", "ru": "Russian translation"' : ""}}]}`;
     const o = g ? await gem(p) : await nano(tl, p, { type: "object", properties: { l: { type: "array", items: { type: "object", properties: { w: { type: "string" } }, required: ["w"] } } }, required: ["l"] });
     return ((o && o.l) || []).map(x => ({ w: okS(x && x.w, 80).replace(/[.!?,;:]+$/, ""), uk: okS(x && x.uk, 160), ru: okS(x && x.ru, 160) })).filter(x => x.w && LAT.test(x.w) && !CYR.test(x.w) && words(x.w).length <= 8).slice(0, 8);
+  }
+
+  /* ❄ Розморозка (thaw.js): связная история из слов ученика. words: [«der Vertrag», …] → [{w: номер слова, s, uk, ru}] или null. Ученик — Gemini в его Chrome, преподаватель — Gemini по ключу */
+  async function story(list, tl, level) {
+    const kind = await aiKind(tl); if (!kind || kind === "nano?") return null; const g = kind === "gem", n = list.length;
+    const p = `Write a tiny coherent story in ${NM[tl]} for a language learner (level ${level || "A2"}). It has exactly ${n} sentences. Sentence number i must contain word number i, used once, naturally and in its usual meaning; no sentence may contain any other word from the list. 6–12 words per sentence, simple grammar, one main character, everyday situation, a small twist at the end. Do not split separable verbs: use them as an infinitive with a modal verb or in the perfect tense.
+Words:
+${list.map((w, i) => `${i + 1}. ${w}`).join("\n")}
+Return ONLY JSON: {"l": [{"i": 1, "s": "sentence"${g ? ', "uk": "Ukrainian translation", "ru": "Russian translation"' : ""}}]}`;
+    const o = g ? await gem(p) : await nano(tl, p, { type: "object", properties: { l: { type: "array", items: { type: "object", properties: { i: { type: "integer" }, s: { type: "string" } }, required: ["i", "s"] } } }, required: ["l"] });
+    const out = ((o && o.l) || []).map(x => ({ w: (+(x && x.i) || 0) - 1, s: okS(x && x.s, 160), uk: okS(x && x.uk, 200), ru: okS(x && x.ru, 200) })).filter(x => x.w >= 0 && x.w < n && x.s && !CYR.test(x.s)).sort((a, b) => a.w - b.w);
+    if (out.length !== n || new Set(out.map(x => x.w)).size !== n) return null; if (!g) for (const x of out) x[L()] = await chrTr(x.s, tl, L(), true); return out;
   }
 
   /* ---------- выражения по правилам сайта ---------- */
@@ -244,12 +268,13 @@ Return ONLY JSON: {"l": [{"w": "..."${g ? ', "uk": "Ukrainian translation", "ru"
     box.innerHTML = `<div class="sbq-b"><div class="sbq-h"><b>🧺 ${t().q}</b><button type="button" class="sbq-x" aria-label="${t().close}">✕</button></div><p class="sbq-s" lang="${tl}">${esc(sp(raw).slice(0, 220))}</p><div class="sbq-l" aria-live="polite"></div><div class="sbq-ai"></div><button type="button" class="sbq-go" disabled></button></div>`;
     document.body.appendChild(box); document.addEventListener("keydown", onKey, true); const q = c => me.querySelector(c), D = [], on = new Set(); let wait = true;
     box.onclick = e => { if (e.target === me) hide() }; q(".sbq-x").onclick = hide;
-    const draw = () => { if (box !== me) return; q(".sbq-l").innerHTML = D.length ? D.map((x, i) => `<button type="button" class="sbq-r${on.has(x.w) ? " on" : ""}" data-i="${i}" aria-pressed="${on.has(x.w)}"${x.have ? " disabled" : ""}><i aria-hidden="true"></i><span><b lang="${tl}">${esc(x.w)}</b><small>${esc(x.have ? t().have : (x.tr && x.tr[L()]) || (x.tr ? "—" : "…"))}</small></span>${x.ai ? `<em title="Gemini">✨</em>` : ""}</button>`).join("") : wait ? `<p class="sbq-w">…</p>` : `<p class="sbq-w">${t().none}</p>`;
+    const draw = () => { if (box !== me) return; q(".sbq-l").innerHTML = D.length ? D.map((x, i) => `<button type="button" class="sbq-r${on.has(x.w) ? " on" : ""}" data-i="${i}" aria-pressed="${on.has(x.w)}"${x.have ? " disabled" : ""}><i aria-hidden="true"></i><span><b lang="${tl}">${esc(x.w)}</b><small>${esc(x.have ? t().have : (x.tr && x.tr[L()]) || (x.tr ? "—" : x.q || "…"))}</small></span>${x.ai ? `<em title="Gemini">✨</em>` : ""}</button>`).join("") : wait ? `<p class="sbq-w">…</p>` : `<p class="sbq-w">${t().none}</p>`;
       const n = D.filter(x => on.has(x.w)).length; q(".sbq-go").textContent = t().add(n); q(".sbq-go").disabled = !n;
       q(".sbq-l").querySelectorAll("[data-i]").forEach(b => b.onclick = () => { const w = D[+b.dataset.i].w; on.has(w) ? on.delete(w) : on.add(w); draw() }) };
     const push = (l, ai) => { l.forEach(x => { const cw = s => words(s).filter(w => !DET.test(w)).join(" ").toLowerCase(), was = D.find(y => K.key(y.w) === K.key(x.w) || (ai || y.ai) && words(x.w).length > 1 && cw(y.w) === cw(x.w)); if (was) { if (ai && !on.has(was.w)) was.w = x.w; if (ai) was.ai = 1; if (x.uk || x.ru) was.tr = { uk: x.uk, ru: x.ru }; return }
         const o = { w: x.w, ai: ai ? 1 : 0, tr: x.uk || x.ru ? { uk: x.uk || "", ru: x.ru || "" } : null, lem: "", have: K.has({ w: x.w, tl }) }; D.push(o) });
       if (ai) D.sort((a, b) => b.ai - a.ai);
+      if (tl === "de") D.filter(o => !o.tr && !o.q).forEach(o => gloss(bare(o.w), L()).then(x => { if (x && !o.tr) { o.q = x; draw() } }).catch(() => { }));
       D.filter(o => !o.tr).forEach(o => trOf(o.w, tl, words(o.w).length === 1 ? s : "").then(r => { if (!o.tr) { o.tr = r.tr; o.lem = r.lem } draw() }).catch(() => { o.tr = o.tr || { uk: "", ru: "" }; draw() })); draw() };
     q(".sbq-go").onclick = async () => { const take = D.filter(x => on.has(x.w)); q(".sbq-go").disabled = true; await Promise.all(take.map(async x => { if (!x.tr) { const r = await trOf(x.w, tl); x.tr = r.tr; x.lem = r.lem } }));
       const n = await K.put(take.map(x => ({ w: x.w, lem: x.lem || "", tr: x.tr, ex: s && s.length <= 300 ? s : "", tl, at: Date.now(), src: src || document.title.slice(0, 80), q: nid() }))); hide(); try { getSelection().removeAllRanges() } catch (e) { } K.say(t().done(n)) };
@@ -310,5 +335,5 @@ Return ONLY JSON: {"l": [{"w": "..."${g ? ', "uk": "Ukrainian translation", "ru"
     return sum;
   }
 
-  window.siteBkx = { own, undo, phrases, status, sweep, units, trOf, wait: q => W.has(q), t, _: { parseOwn, siteFix, trOf, rules, aiKind, inSel, clean, artOf, nanoOk } };
+  window.siteBkx = { story, own, undo, phrases, status, sweep, units, trOf, wait: q => W.has(q), t, _: { parseOwn, siteFix, trOf, rules, aiKind, inSel, clean, artOf, nanoOk } };
 })();

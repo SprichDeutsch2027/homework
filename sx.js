@@ -369,6 +369,7 @@
     if (typeof DecompressionStream === "undefined") tmEnv.off = true;
     return tmEnv;
   }
+  window.siteRuUk = async ru => { const e = await tmenv().catch(() => null); return e && e.ruuk ? e.ruuk(ru).catch(() => null) : null };      // 22.12: ❄ Розморозка — украинский примера из живого русского перевода
   const tmC = {};
   async function tmtr(text, tl) {
     const k = tl + "|" + text; if (k in tmC) return tmC[k];
@@ -429,7 +430,7 @@
   function showBar(rect) {
     const tt = t(), test = isTest();
     /* 22.12 (просьба преподавателя): выделили два слова и больше — вопрос «Додати в Кошик?»; «Так» → выражения из выделенного (bkx.js) */
-    const ru = X.lang() === "ru"; bar.classList.add("q2");
+    const ru = X.lang() === "ru"; bar.classList.add("q2"); if (cur && cur.tl === "de") setTimeout(bkWarm, 60);
     bar.innerHTML = `<div class="sxb-q"><span>🧺 ${ru ? "Добавить в Корзинку?" : "Додати в Кошик?"}</span><button data-sx="bk" class="yes">${ru ? "Да" : "Так"}</button><button data-sx="no">${ru ? "Нет" : "Ні"}</button></div><button data-sx="st">🧩 ${tt.st}</button>${test ? "" : `<button data-sx="va">🔀 ${tt.va}</button>`}<button data-sx="tr">💪 ${tt.tr}</button>`;
     bar.hidden = false; bar.style.visibility = "hidden";
     const touch = matchMedia("(pointer:coarse)").matches, w = bar.offsetWidth, h = bar.offsetHeight;
@@ -439,6 +440,8 @@
     bar.querySelectorAll("[data-sx]").forEach(b => b.onmousedown = e => e.preventDefault());
     bar.querySelectorAll("[data-sx]").forEach(b => b.onclick = () => b.dataset.sx === "no" ? hideBar() : b.dataset.sx === "bk" ? bkAsk() : open(b.dataset.sx));
   }
+  let warm = 0;
+  function bkWarm() { if (warm || !window.siteBkxLoad) return; warm = 1; window.siteBkxLoad(); if (window.siteTr) window.siteTr("Er stellt die Tasse auf den Tisch.", "de").catch(() => { }) }      // 22.12: словари переводчика грузим, пока человек читает вопрос
   function bkAsk() { const c = cur; hideBar(); if (!c || !window.siteBkxLoad) return; window.siteBkxLoad().then(B => { if (B) B.phrases({ raw: c.raw, s: c.s, tl: c.tl }) }) }
   const hideBar = () => { bar.hidden = true };
   function onSel() {

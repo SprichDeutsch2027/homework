@@ -26,7 +26,7 @@
   if (APP) document.documentElement.classList.add("sd-app");
   const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } };
   const lang = () => { const dl = document.documentElement.lang;                      // тесты ДЗ — на своём языке страницы
-    if (!/\/words\//.test(location.pathname) && (dl === "ru" || dl === "uk") && (/\/lessons\//.test(location.pathname) || !/\/((index|stats|basket|notes|retell|archive)\.html)?$/.test(location.pathname))) return dl;   // тест ДЗ — на языке теста
+    if (!/\/words\//.test(location.pathname) && (dl === "ru" || dl === "uk") && (/\/lessons\//.test(location.pathname) || !/\/((index|stats|basket|notes|retell|archive|sprint)\.html)?$/.test(location.pathname))) return dl;   // тест ДЗ — на языке теста
     return LS("wr_ui_l") === "ru" ? "ru" : "uk" };
   const T = {
     uk: { langC: "УКР", langS: "Мова: українська", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", meet: "Відеоурок", basket: "Кошик", retell: "Перекази", notes: "Нотатки", pad: "Блокнот", mn: "Помітки на полях", train: "Тренажер", tx: "Тексти", read: "Чтиво", arch: "Архів", goethe: "Іспити", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка", drill: "💪 Потренуватися" },
@@ -735,7 +735,7 @@
   const trC = {};
   /* 22.12: файл словаря не загрузился (сеть) — trFail растёт: такое «перевода нет» не запоминаем навсегда, спросим ещё раз */
   let trFail = 0;
-  const trGet = (tl, f) => trC[tl + f] || (trC[tl + f] = fetch(BASE + TRD + tl + "/" + f + ".json?v=8").then(r => { if (r.ok) return r.json(); if (r.status === 404) return {}; throw 0 }).catch(() => { trFail++; delete trC[tl + f]; return {} }));
+  const trGet = (tl, f) => trC[tl + f] || (trC[tl + f] = fetch(BASE + TRD + tl + "/" + f + ".json?v=9").then(r => { if (r.ok) return r.json(); if (r.status === 404) return {}; throw 0 }).catch(() => { trFail++; delete trC[tl + f]; return {} }));
   /* значение в словаре: номер леммы; [сущ., другое] — по большой букве; [сущ. или -1, прилагательное, глагол] — причастие: глагол, если рядом haben / sein / werden */
   const AUX = /(^|[^a-zäöüß])(habe|hast|hat|haben|habt|hatte|hattest|hatten|hättest|hätte|hätten|bin|bist|ist|sind|seid|war|warst|waren|wäre|wird|wirst|werden|wurde|wurden|worden)([^a-zäöüß]|$)/i;
   const trId = async (tl, k, noun, sent) => { const v = (await trGet(tl, "f" + (trH(k) % TRB).toString(16).padStart(3, "0")))[k];
@@ -835,12 +835,12 @@
       const u = new SpeechSynthesisUtterance(w); u.lang = l === "en" ? "en-US" : "de-DE"; const v = vs.sort((a, b) => sc(b) - sc(a))[0]; if (v) u.voice = v; u.rate = .9; speechSynthesis.speak(u) } catch (e) { } }
   function playW(w, l) { const k = w.toLowerCase().replace(/\s+/g, " ").trim(), a = new Audio(`${BASE}words/audio/${l}/lex/${voH(k)}.mp3`);
     let ok = false; a.onplaying = () => ok = true; a.onerror = () => { if (!ok) speakW(w, l) }; a.play().catch(() => { if (!ok) speakW(w, l) }) }
-  const TRV = 3;        // версия словаря перевода: слова с меткой старше проверяются заново (22.12: словарь дополнен украинскими переводами)
+  const TRV = 4;        // версия словаря перевода: слова с меткой старше проверяются заново (22.12: словарь дополнен украинскими переводами)
   /* 22.12: слова Корзинки, у которых нет перевода на языке ученика, — ищем заново (раньше пустой перевод оставался навсегда). own — перевод вписал сам ученик */
   async function bkRepair() {
     const L = jget("sd_saved"), fresh = L.filter(o => o && o.w && !o.own && !o.me && !o.k && o.tv !== TRV), need = fresh.filter(o => !(o.tr && o.tr.uk && o.tr.ru)); if (!fresh.length) return 0;
     /* 22.12: неверные украинские переводы словаря исправлены по курсу (Kaution «стан» → «застава») — правим их и в сохранённых словах */
-    let OLD = null; if (fresh.some(o => o.tl === "de" && o.tr && o.tr.uk)) { const r0 = await fetch(BASE + TRD + "de/old.json").catch(() => null); if (!r0) return 0; OLD = r0.ok ? await r0.json().catch(() => null) : null }
+    let OLD = null; if (fresh.some(o => o.tl === "de" && o.tr && o.tr.uk)) { const r0 = await fetch(BASE + TRD + "de/old.json?v=2").catch(() => null); if (!r0) return 0; OLD = r0.ok ? await r0.json().catch(() => null) : null }
     const wrong = OLD ? await Promise.all(fresh.filter(o => o.tl === "de" && o.tr && o.tr.uk && [o.lem, o.w].some(k => k && OLD[k] && OLD[k][0] === o.tr.uk)).map(async o => [o, await trLook(o.lem || o.w, "de", "").catch(() => null)])) : [];
     let n = 0; const got = await Promise.all(need.slice(0, 300).map(async o => { const f0 = trFail, r = await trLook(o.w, o.tl, o.ex).catch(() => null); return [o, r, trFail !== f0] }));
     const now = jget("sd_saved");
@@ -1170,7 +1170,7 @@
     put: async items => { if (accGet()) return bkPut(items); const l = jget("sd_basket"); let n = 0; items.forEach(o => { if (l.length < BMAX && !l.some(x => same2(o, x))) { l.push(Object.assign({}, o, { pg: curPage, pid: PGID, ask: 0, v: TRV })); n++ } }); jset("sd_basket", l); bkDraw(); return n },
     patch: async m => { const f = l => l.forEach(x => { const u = x.q && m.get(x.q); if (typeof u === "function") u(x); else if (u) for (const k in u) if (u[k] !== undefined) x[k] = u[k] }); if (accGet()) bkPush(f); else { const l = jget("sd_basket"); f(l); jset("sd_basket", l); bkDraw() } } };
   let bkxP = null;
-  const bkxLoad = window.siteBkxLoad = () => bkxP || (bkxP = new Promise(res => { const s = document.createElement("script"); s.src = BASE + "bkx.js?v=1"; s.onload = () => res(window.siteBkx || null); s.onerror = () => { bkxP = null; res(null) }; document.head.appendChild(s) }));
+  const bkxLoad = window.siteBkxLoad = () => bkxP || (bkxP = new Promise(res => { const s = document.createElement("script"); s.src = BASE + "bkx.js?v=3"; s.onload = () => res(window.siteBkx || null); s.onerror = () => { bkxP = null; res(null) }; document.head.appendChild(s) }));
   /* после видеоурока: слова урока и заметки преподавателя → Корзинка (bkx.js: sweep). Во время звонка — нет; sd_vl пишет meet.js только у ученика */
   const bkSweep = () => { if (inMeetCall() || !LS("sd_vl") || LS("sd_vl") === "{}") return; bkxLoad().then(X => X && X.sweep()).catch(() => { }) };
   addEventListener("storage", e => { if (e.key === "sd_vl" && !document.hidden) setTimeout(bkSweep, 1500) });
@@ -1321,7 +1321,7 @@
   window.siteInMeetCall = inMeetCall;
   document.addEventListener("selectionchange", () => {
     if (sxLoad || inMeetCall()) return; const s = String(getSelection() || ""); if ((s.match(/[A-Za-zÄÖÜäöüß]{2,}/g) || []).length < 2) return;
-    sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=15"; document.head.appendChild(sxLoad);
+    sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=16"; document.head.appendChild(sxLoad);
   });
   /* ---- 👋 герой приходит со словом ----
      На частях урока (3.12) — раз в 3 минуты (первый раз — через минуту), и только КЛЮЧЕВЫЕ слова темы урока:
@@ -1682,7 +1682,7 @@
                 ru: { h: "Перевод", all: "＋ Дописать все", add: "Дописать перевод в строку", wait: "ищу…", none: "—", by: { sx: "разбор сайта", br: "переводчик браузера", tm: "память переводов", kt: "правила Sprich-Kern", api: "языковой сервер", w: "по словам" } } };
   const ptC = new Map(); let ptT = 0, ptN = 0, sxP = null;
   const sxReady = () => sxP || (sxP = new Promise(res => { if (window.sxTranslate) return res(true);
-    if (!sxLoad) { sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=15"; document.head.appendChild(sxLoad) }
+    if (!sxLoad) { sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=16"; document.head.appendChild(sxLoad) }
     let n = 0; const t = setInterval(() => { if (window.sxTranslate || ++n > 80) { clearInterval(t); res(!!window.sxTranslate) } }, 100) }));
   function ptTL(s) {
     const de = (s.match(/[äöüßÄÖÜ]|\b(der|die|das|und|ist|ich|nicht|ein|eine|mit|auf|wir|du|sie|zu|den|dem|bin|habe|hat|sind|auch|wie|was|mein|kein)\b/gi) || []).length,

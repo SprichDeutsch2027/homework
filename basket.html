@@ -212,7 +212,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const ex = X && X.L();
     $("bar").hidden = !Lst.length; $("bar2").hidden = !Lst.length;
     $("bar").innerHTML = `${langs.length > 1 ? `<div class="tabs"><button class="${tl ? "" : "on"}" data-tl="">${t.all} ${Lst.length}</button>${langs.map(l => `<button class="${tl === l ? "on" : ""}" data-tl="${l}">${l === "en" ? "🇬🇧" : "🇩🇪"} ${Lst.filter(o => o.tl === l).length}</button>`).join("")}</div>` : `<b>${Lst.length}</b>`}
-      <span class="sp"></span>${ex ? `<button class="btn" data-x="copy">📋 ${ex.copy}</button><button class="btn" data-x="pdf">⬇️ ${ex.pdf}</button><button class="btn" data-x="prn">🖨 ${ex.prn}</button>` : ""}<button class="btn" data-x="learn">🧭 ${t.learn}</button>`;
+      <span class="sp"></span>${ex ? `<button class="btn" data-x="copy">📋 ${ex.copy}</button><button class="btn" data-x="pdf">⬇️ ${ex.pdf}</button><button class="btn" data-x="prn">🖨 ${ex.prn}</button>` : ""}<button class="btn" data-x="learn">🧭 ${t.learn}</button>${Lst.filter(o => o.tl === (tl || Lst[0] && Lst[0].tl)).length >= 3 ? `<a class="btn main" href="sprint.html?go=thaw&src=basket&tl=${tl || Lst[0].tl}">❄ ${ru() ? "Разморозить" : "Розморозити"}</a>` : ""}`;
     $("bar2").innerHTML = `<span class="lab">${t.group}</span><div class="tabs">${[["list", t.gList], ["theme", t.gTheme], ["date", t.gDate], ["level", t.gLevel]].map(([k, n]) => `<button class="${view === k ? "on" : ""}" data-v="${k}">${n}</button>`).join("")}</div>`;
     document.querySelectorAll("[data-tl]").forEach(b => b.onclick = () => { tl = b.dataset.tl; draw() });
     document.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { view = b.dataset.v; LS("sd_bk_view", view); draw() });
