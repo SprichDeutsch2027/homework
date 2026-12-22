@@ -34,14 +34,31 @@ CSS = r'''.fx-f{position:relative;display:inline;border-radius:6px;transition:fi
 .fx-back{position:absolute;inset:0;transform:rotateY(180deg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;padding:12px;background:linear-gradient(150deg,#FFFDF8,#F6F1FF);border:2px solid var(--fx-c,#7357F6)}
 .fx-back b{font-family:"Caveat",cursive;font-size:30px;line-height:1.05;color:var(--fx-c,#3D6CB5);text-align:center;word-break:break-word}
 .fx-back i{font-style:normal;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--fx-c,#7357F6);opacity:.8}
-.fx-k{background:linear-gradient(transparent 62%,rgba(115,87,246,.16) 62%);border-radius:3px;transition:background .3s,box-shadow .3s}
-.fx-k::after{content:attr(data-src);font-size:10px;font-weight:700;color:#7357F6;vertical-align:super;margin-left:2px;opacity:.75}
-.fx-k.fx-glow{background:rgba(115,87,246,.18);box-shadow:0 0 0 3px rgba(115,87,246,.18)}
+.fx-k{--kc:#7357F6;--kc2:rgba(115,87,246,.20);--kc3:rgba(115,87,246,.32);position:relative;border-radius:4px;padding:0 1px;background-image:linear-gradient(transparent 58%,var(--kc2) 58%,var(--kc2) 92%,transparent 92%);background-repeat:no-repeat;background-size:0% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size 1.1s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background-color .35s;cursor:help}
+.fx-k.fx-drawn{background-size:100% 100%}
+.fx-k::after{content:attr(data-badge);display:inline-block;margin-left:3px;padding:1px 5px 0;border-radius:9px;font:700 9.5px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.02em;color:#fff;background:var(--kc);vertical-align:.55em;box-shadow:0 1px 3px var(--kc3);transform:scale(.6);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.4) .5s,opacity .3s .5s}
+.fx-k.fx-drawn::after{transform:scale(1);opacity:.92}
+.fx-k.fx-glow{background-color:var(--kc2);box-shadow:0 0 0 3px var(--kc2),0 6px 18px var(--kc3);animation:fxThread 1.6s ease-in-out infinite}
+.fx-k.fx-full{background-image:linear-gradient(var(--kc2),var(--kc2))}
+.fx-k.fx-spark{animation:fxSpark .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes fxThread{0%,100%{box-shadow:0 0 0 3px var(--kc2),0 6px 18px var(--kc3)}50%{box-shadow:0 0 0 5px var(--kc2),0 8px 24px var(--kc3)}}
+@keyframes fxSpark{0%{box-shadow:0 0 0 0 var(--kc3)}60%{box-shadow:0 0 0 10px rgba(255,255,255,0)}100%{box-shadow:none}}
+.fx-tip{position:fixed;z-index:9999;max-width:290px;padding:10px 13px 11px;border-radius:14px;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1.5px solid var(--kc,#7357F6);box-shadow:0 14px 34px rgba(40,30,90,.18),0 2px 6px rgba(40,30,90,.08);font:14px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;color:#2B2840;pointer-events:none;opacity:0;transform:translateY(6px) scale(.96);transform-origin:50% 100%;transition:opacity .22s,transform .3s cubic-bezier(.2,.9,.3,1.2)}
+.fx-tip.on{opacity:1;transform:none}
+.fx-tip .t{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--kc,#7357F6)}
+.fx-tip .t b{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;border-radius:10px;background:var(--kc,#7357F6);color:#fff;font-size:11px}
+.fx-tip .w{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:7px}
+.fx-tip .w span{padding:2px 8px;border-radius:9px;border:1.5px solid var(--kc2,#DDD5FF);font-size:12.5px;font-weight:600;color:#5A5577;background:#fff}
+.fx-tip .w span.me{background:var(--kc,#7357F6);border-color:var(--kc,#7357F6);color:#fff}
+.fx-tip .w i{font-style:normal;color:var(--kc,#7357F6);opacity:.7;font-size:12px}
+.fx-tip .h{margin-top:6px;font-size:12px;color:#77738F}
+.fx-3d.fx-rise{opacity:0;transform:translateY(22px) rotateX(24deg) scale(.94)}
+.fx-3d.fx-rise.fx-seen{opacity:1;transform:none;transition:opacity .7s ease var(--fx-d,0s),transform .9s cubic-bezier(.2,.9,.25,1.1) var(--fx-d,0s)}
 .ia-chip[data-fxg],.fx-g[data-fxg]{box-shadow:inset 4px 0 0 var(--fxg)}
 .fx-pop{animation:fxPop .5s cubic-bezier(.2,.9,.3,1.3)}
 @keyframes fxPop{0%{transform:scale(.85);opacity:.2}100%{transform:scale(1);opacity:1}}
-@media (prefers-reduced-motion:reduce){.fx-f,.fx-in,.fx-eye{transition:none!important}.fx-pop{animation:none}}
-@media print{.fx-eye{display:none!important}.fx-f.fx-h{filter:none;opacity:1;color:inherit;background:none}.fx-3d .fx-in{box-shadow:none;transform:none!important}.fx-back{display:none}}'''
+@media (prefers-reduced-motion:reduce){.fx-f,.fx-in,.fx-eye,.fx-k,.fx-k::after,.fx-tip,.fx-3d{transition:none!important}.fx-pop,.fx-k{animation:none!important}.fx-k{background-size:100% 100%}.fx-3d.fx-rise{opacity:1;transform:none}}
+@media print{.fx-tip{display:none!important}.fx-k{background-size:100% 100%!important;box-shadow:none!important}.fx-3d.fx-rise{opacity:1!important;transform:none!important}.fx-eye{display:none!important}.fx-f.fx-h{filter:none;opacity:1;color:inherit;background:none}.fx-3d .fx-in{box-shadow:none;transform:none!important}.fx-back{display:none}}'''
 
 JS = r'''(function () {
   "use strict";
@@ -90,21 +107,49 @@ JS = r'''(function () {
   document.addEventListener("pointerout", function (e) { var w = e.target.closest && e.target.closest(".fx-3d"); if (!w || (e.relatedTarget && w.contains(e.relatedTarget))) return;
     var inn = w.querySelector(".fx-in"); inn.style.transform = ""; inn.style.setProperty("--fx-sh", "0") });
   /* ---------- сочетания урока и род ---------- */
-  function kAll() { Array.prototype.forEach.call(document.querySelectorAll(".fx-k"), function (k) { if (!k.getAttribute("data-src")) k.setAttribute("data-src", "1.2") }) }
-  document.addEventListener("pointerover", function (e) { var k = e.target.closest && e.target.closest(".fx-k"); if (!k) return; var v = k.getAttribute("data-k");
-    Array.prototype.forEach.call(document.querySelectorAll('.fx-k[data-k="' + (v || "").replace(/"/g, "") + '"]'), function (z) { z.classList.add("fx-glow") }) });
-  document.addEventListener("pointerout", function (e) { var k = e.target.closest && e.target.closest(".fx-k"); if (!k) return;
-    Array.prototype.forEach.call(document.querySelectorAll(".fx-k.fx-glow"), function (z) { z.classList.remove("fx-glow") }) });
+  var KC = ["#7357F6", "#E0457B", "#0B8FD0", "#E39A2D", "#2BA57A", "#B04FC4", "#3F6FD8", "#D2662B"];
+  function rgba(h, a) { var n = parseInt(h.slice(1), 16); return "rgba(" + (n >> 16 & 255) + "," + (n >> 8 & 255) + "," + (n & 255) + "," + a + ")" }
+  var io = null; try { io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add(e.target.classList.contains("fx-k") ? "fx-drawn" : "fx-seen"); io.unobserve(e.target) } }) }, { threshold: .35 }) } catch (e) { io = null }
+  function reveal(el, cls) { if (el.__fxr) return; el.__fxr = 1; if (io) io.observe(el); else el.classList.add(cls) }
+  function kAll() { Array.prototype.forEach.call(document.querySelectorAll(".fx-k"), function (k) {
+      var c = +k.getAttribute("data-c") || 0, col = KC[(c ? c - 1 : 0) % KC.length];
+      if (!k.__fxc) { k.__fxc = 1; k.style.setProperty("--kc", col); k.style.setProperty("--kc2", rgba(col, .2)); k.style.setProperty("--kc3", rgba(col, .34)); k.setAttribute("tabindex", "0");
+        k.setAttribute("data-badge", (k.getAttribute("data-src") || "1.2") + (c ? "·" + c : "")) }
+      var gs = k.querySelectorAll(".gap"), full = gs.length > 0; Array.prototype.forEach.call(gs, function (g) { if (!(g.textContent || "").trim()) full = false });
+      if (full && !k.classList.contains("fx-full")) { k.classList.add("fx-spark"); setTimeout(function () { k.classList.remove("fx-spark") }, 900) }
+      k.classList.toggle("fx-full", full); reveal(k, "fx-drawn") });
+    Array.prototype.forEach.call(document.querySelectorAll(".fx-3d"), function (w, i) { if (!w.classList.contains("fx-rise")) { w.classList.add("fx-rise"); var it = w.closest(".it"), n = it ? Array.prototype.indexOf.call(it.querySelectorAll(".fx-3d"), w) : 0; w.style.setProperty("--fx-d", (n * .09).toFixed(2) + "s") } reveal(w, "fx-seen") }) }
+  var tip = null, tipFor = null;
+  function tipShow(k) {
+    if (!tip) { tip = document.createElement("div"); tip.className = "fx-tip"; tip.setAttribute("role", "tooltip"); document.body.appendChild(tip) }
+    var c = +k.getAttribute("data-c") || 0, me = exNum(k), ws = (k.getAttribute("data-w") || "").split(/\s*[·,]\s*/).filter(Boolean);
+    if (ws.indexOf(me) < 0) ws.push(me); var OR = { "1.9": 1.25, "1.11": 1.35, "1.10": 1.95 }; function ord(w) { if (OR[w]) return OR[w]; var x = w.split(".").map(Number); return x[0] + (x[1] || 0) / 100 } ws.sort(function (a, b) { return ord(a) - ord(b) });
+    var src = k.getAttribute("data-src") || "1.2";
+    tip.innerHTML = '<div class="t">🧵 ' + (UK ? "Сполучення з " : "Сочетание из ") + src + (c ? ' · <b>' + c + '</b>' : "") + '</div><div class="w">' +
+      ['<span>' + src + '</span>'].concat(ws.filter(function (w) { return w !== src }).map(function (w) { return '<span' + (w === me ? ' class="me"' : "") + '>' + w + '</span>' })).join("<i>→</i>") + '</div><div class="h">' +
+      (UK ? "Згадай пару з " + src + " — і скажи сполучення цілим." : "Вспомни пару из " + src + " — и скажи сочетание целиком.") + '</div>';
+    ["--kc", "--kc2"].forEach(function (v) { tip.style.setProperty(v, k.style.getPropertyValue(v)) });
+    var r = k.getBoundingClientRect(), tw = Math.min(290, window.innerWidth - 16); tip.style.maxWidth = tw + "px";
+    var th = tip.offsetHeight || 90, x = Math.max(8, Math.min(window.innerWidth - tw - 8, r.left + r.width / 2 - tw / 2)), y = r.top - th - 12; if (y < 8) y = r.bottom + 12;
+    tip.style.left = x + "px"; tip.style.top = y + "px"; tipFor = k; requestAnimationFrame(function () { tip && tip.classList.add("on") });
+    var v = k.getAttribute("data-k") || ""; Array.prototype.forEach.call(document.querySelectorAll(".fx-k"), function (z) { z.classList.toggle("fx-glow", z.getAttribute("data-k") === v) }) }
+  function tipHide() { if (tip) tip.classList.remove("on"); tipFor = null; Array.prototype.forEach.call(document.querySelectorAll(".fx-k.fx-glow"), function (z) { z.classList.remove("fx-glow") }) }
+  document.addEventListener("pointerover", function (e) { if (e.pointerType === "touch") return; var k = e.target.closest && e.target.closest(".fx-k"); if (k && k !== tipFor && !(e.target.closest(".gap"))) tipShow(k) });
+  document.addEventListener("pointerout", function (e) { var k = e.target.closest && e.target.closest(".fx-k"); if (!k || (e.relatedTarget && k.contains(e.relatedTarget))) return; tipHide() });
+  document.addEventListener("focusin", function (e) { var k = e.target.closest && e.target.closest(".fx-k"); if (k && e.target === k) tipShow(k) });
+  document.addEventListener("focusout", function (e) { if (e.target.classList && e.target.classList.contains("fx-k")) tipHide() });
+  window.addEventListener("scroll", function () { if (tipFor) tipHide() }, { passive: true });
   function gAll() { Array.prototype.forEach.call(document.querySelectorAll(".ia-chip,.fx-g"), function (c) { var a = gender(c.textContent); if (a) { c.setAttribute("data-fxg", a); c.style.setProperty("--fxg", GC[a]) } }) }
   /* ---------- клики ---------- */
   document.addEventListener("click", function (e) {
     var t = e.target; if (!t.closest) return;
     var eye = t.closest(".fx-eye"); if (eye) { e.preventDefault(); e.stopPropagation(); var p = itemOf(eye), k = keyOf(p.querySelector(".fx-f") || eye); if (!k) return;
       var hidden = !!p.querySelector(".fx-f.fx-h"); FS["e" + k] = hidden ? 1 : 2; save(); paintItem(p); var o = {}; o["e" + k] = FS["e" + k]; send(o); return }
+    var kk = t.closest(".fx-k"); if (kk && !t.closest(".gap") && !t.closest(".fx-f") && !t.closest("button")) { if (tipFor === kk) tipHide(); else tipShow(kk) } else if (tipFor && !t.closest(".fx-tip")) tipHide();
     var f = t.closest(".fx-f.fx-h"); if (f) { e.preventDefault(); f.classList.add("fx-peek"); setTimeout(function () { f.classList.remove("fx-peek") }, 1500); return }
     var w = t.closest(".fx-3d"); if (w) { var k2 = keyOf(w); if (!k2) return; FS["f" + k2] = w.classList.contains("fx-flip") ? 0 : 1; save(); cardPaint(w); var o2 = {}; o2["f" + k2] = FS["f" + k2]; send(o2) }
   }, true);
-  document.addEventListener("input", function (e) { var w = e.target.closest && e.target.closest("p"); if (w && w.querySelector(".fx-3d")) { var k = keyOf(w.querySelector(".fx-3d")); delete FS["f" + k]; save(); cardPaint(w.querySelector(".fx-3d")) } });
+  document.addEventListener("input", function (e) { if (e.target.closest && e.target.closest(".fx-k")) kAll(); var w = e.target.closest && e.target.closest("p"); if (w && w.querySelector(".fx-3d")) { var k = keyOf(w.querySelector(".fx-3d")); delete FS["f" + k]; save(); cardPaint(w.querySelector(".fx-3d")) } });
   /* ---------- вместе (mn.js) ---------- */
   document.addEventListener("gm:recv", function (e) { var m = e.detail || {}; if (!m.fx || typeof m.fx !== "object") return;
     Object.keys(m.fx).forEach(function (k) { if (/^[ef][\d.]+:\d+$/.test(k) && (m.fx[k] === null || typeof m.fx[k] === "number")) { if (m.fx[k] === null) delete FS[k]; else FS[k] = m.fx[k] } });
