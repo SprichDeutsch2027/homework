@@ -363,7 +363,7 @@
       lpart: ["Работай на странице урока — все разделы сайта на панели с разделами, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=55"].forEach((h, i) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; hold("css" + i);
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=56"].forEach((h, i) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; hold("css" + i);
     l.onload = () => { fitBar(); crBar(); rel("css" + i) }; l.onerror = () => rel("css" + i); document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -660,6 +660,9 @@
   const jget = k => { try { return JSON.parse(LS(k) || "[]") || [] } catch (e) { return [] } };
   const jset = (k, a) => LS(k, JSON.stringify(a));
   const same = (a, b) => a.tl === b.tl && a.w.toLowerCase() === b.w.toLowerCase();
+  /* 22.12: «der Vertrag» и «Vertrag» — одно слово (свои слова, слова урока и заметок приходят с артиклем) */
+  const bkKey = w => String(w || "").toLowerCase().replace(/\s+/g, " ").trim().replace(/^(der|die|das|the|a|an|to)\s+/, "");
+  const same2 = (a, b) => a.tl === b.tl && (bkKey(a.w) === bkKey(b.w) || !!b.lem && bkKey(a.w) === bkKey(b.lem));
   const bk = document.createElement("div"); bk.className = "sbk"; bk.setAttribute("role", "region");
   const pad = document.createElement("div"); pad.className = "sbk-pad";
   let bkMsg = null, bkMsgT = null;
@@ -835,12 +838,17 @@
   const TRV = 3;        // версия словаря перевода: слова с меткой старше проверяются заново (22.12: словарь дополнен украинскими переводами)
   /* 22.12: слова Корзинки, у которых нет перевода на языке ученика, — ищем заново (раньше пустой перевод оставался навсегда). own — перевод вписал сам ученик */
   async function bkRepair() {
-    const L = jget("sd_saved"), need = L.filter(o => o && o.w && !o.own && o.tv !== TRV && !(o.tr && o.tr.uk && o.tr.ru)); if (!need.length) return 0;
+    const L = jget("sd_saved"), fresh = L.filter(o => o && o.w && !o.own && !o.me && !o.k && o.tv !== TRV), need = fresh.filter(o => !(o.tr && o.tr.uk && o.tr.ru)); if (!fresh.length) return 0;
+    /* 22.12: неверные украинские переводы словаря исправлены по курсу (Kaution «стан» → «застава») — правим их и в сохранённых словах */
+    let OLD = null; if (fresh.some(o => o.tl === "de" && o.tr && o.tr.uk)) { const r0 = await fetch(BASE + TRD + "de/old.json").catch(() => null); if (!r0) return 0; OLD = r0.ok ? await r0.json().catch(() => null) : null }
+    const wrong = OLD ? await Promise.all(fresh.filter(o => o.tl === "de" && o.tr && o.tr.uk && [o.lem, o.w].some(k => k && OLD[k] && OLD[k][0] === o.tr.uk)).map(async o => [o, await trLook(o.lem || o.w, "de", "").catch(() => null)])) : [];
     let n = 0; const got = await Promise.all(need.slice(0, 300).map(async o => { const f0 = trFail, r = await trLook(o.w, o.tl, o.ex).catch(() => null); return [o, r, trFail !== f0] }));
     const now = jget("sd_saved");
     got.forEach(([o, r, bad]) => { const x = now.find(y => same(y, o)); if (!x || x.own || bad) return; x.tv = TRV; n++;
       if (r && r.tr) { x.tr = { ru: (x.tr && x.tr.ru) || r.tr.ru || "", uk: (x.tr && x.tr.uk) || r.tr.uk || "" }; if (!x.lem && r.lem) x.lem = r.lem } });
-    if (n) { jset("sd_saved", now); if (accGet()) accPut("basket", now) }
+    wrong.forEach(([o, r]) => { const x = now.find(y => same(y, o)); if (x && !x.own && r && r.tr && r.tr.uk) { x.tr = { ru: r.tr.ru || x.tr.ru, uk: r.tr.uk }; n++ } });
+    now.forEach(x => { if (x && !x.own && x.tr && x.tr.uk && x.tr.ru && fresh.some(o => same(o, x))) x.tv = TRV });
+    jset("sd_saved", now); if (n && accGet()) accPut("basket", now);
     return n;
   }
   window.siteBkRepair = bkRepair;
@@ -1127,18 +1135,45 @@
   /* 17.12 (просьба преподавателя): слова из пометок и доски урока — сами, без вопросов, в Корзинку и в тренажёр (mn.js, когда пометка «сложилась» в значок).
      Вошёл — в Корзинку учётной записи (облако, страница «Корзинка»); без входа — в корзинку внизу без окна «что сделать со словами» (ask: 0).
      И всегда — во «входящие» тренажёра (wr_inbox): тренажёр заберёт их сам при следующем входе. Возвращает, сколько слов новых. */
-  window.siteBkAuto = async (words, src) => {
-    const W = (words || []).filter(o => o && typeof o.w === "string" && o.w.trim() && (o.tl === "de" || o.tl === "en")).slice(0, 12).map(o => ({ w: o.w.trim().slice(0, 60), tl: o.tl, ex: String(o.ex || "").slice(0, 300), tr: o.tr && (o.tr.ru || o.tr.uk) ? o.tr : null, lem: "" }));
+  const bkAutoAdd = window.siteBkAuto = async (words, src, max) => {
+    const W = (words || []).filter(o => o && typeof o.w === "string" && o.w.trim() && (o.tl === "de" || o.tl === "en")).slice(0, max || 12).map(o => ({ w: o.w.trim().slice(0, 80), tl: o.tl, ex: String(o.ex || "").slice(0, 300), tr: o.tr && (o.tr.ru || o.tr.uk) ? { ru: o.tr.ru || "", uk: o.tr.uk || "" } : null, lem: "", k: o.k || "" }));
     if (!W.length) return 0;
-    for (const o of W) if (!o.tr) { const r = await trLook(o.w, o.tl, o.ex || o.w).catch(() => null); if (r && r.tr && (r.tr.ru || r.tr.uk)) { o.tr = r.tr; o.lem = r.lem || "" } }
-    const at = Date.now(), mk = o => ({ w: o.w, lem: o.lem || "", tr: o.tr || { ru: "", uk: "" }, ex: o.ex, tl: o.tl, at, src: String(src || document.title).slice(0, 80) });
+    /* 22.12: слово с артиклем — переводим само слово; выражение — предложением (siteTr), а не по первому слову; недостающий язык дописываем */
+    await Promise.all(W.map(async o => { const b = o.w.replace(/^(der|die|das|sich|the|a|an|to)\s+/i, ""), L_ = lang(); if (o.tr && o.tr.ru && o.tr.uk) { if (!/\s/.test(b) && b !== o.w) o.lem = b; return }
+      if (!/\s/.test(b)) { let r = await trLook(b, o.tl, o.ex || b).catch(() => null); if (r && r.part) { const X = await bkxLoad(); r = X ? await X.trOf(o.w, o.tl, "", true).catch(() => null) : null } if (r && r.tr && !r.name) { o.tr = { ru: (o.tr && o.tr.ru) || r.tr.ru || "", uk: (o.tr && o.tr.uk) || r.tr.uk || "" }; o.lem = r.lem && !/[+/]|\s/.test(r.lem) ? r.lem : "" } if (b !== o.w && !o.lem) o.lem = b }
+      else if (!(o.tr && o.tr[L_])) { const X = await bkxLoad(), r = X && await X.trOf(o.w, o.tl, "", true).catch(() => null); if (r) o.tr = { ru: (o.tr && o.tr.ru) || r.tr.ru || "", uk: (o.tr && o.tr.uk) || r.tr.uk || "" } } }));
+    const at = Date.now(), mk = o => Object.assign({ w: o.w, lem: o.lem || "", tr: o.tr || { ru: "", uk: "" }, ex: o.ex, tl: o.tl, at, src: String(src || document.title).slice(0, 80) }, o.k ? { k: o.k } : null);
     let n = 0;
-    if (accGet()) { const sv = saved(); W.forEach(o => { if (!sv.some(x => same(x, o))) { sv.push(mk(o)); n++ } });
-      if (n) { jset("sd_saved", sv); accPut("basket", sv); window.dispatchEvent(new CustomEvent("sd-acc-data")) } }
-    else { const l = jget("sd_basket"); W.forEach(o => { if (l.length < BMAX && !l.some(x => same(x, o))) { l.push(Object.assign(mk(o), { pg: curPage, pid: PGID, ask: 0, v: TRV })); n++ } }); if (n) { jset("sd_basket", l); bkFold(true); bkDraw() } }      // свёрнутой «🧺 N» — не закрывает урок
+    if (accGet()) n = bkPut(W.map(mk));
+    else { const l = jget("sd_basket"); W.forEach(o => { if (l.length < BMAX && !l.some(x => same2(o, x))) { l.push(Object.assign(mk(o), { pg: curPage, pid: PGID, ask: 0, v: TRV })); n++ } }); if (n) { jset("sd_basket", l); bkFold(true); bkDraw() } }      // свёрнутой «🧺 N» — не закрывает урок
     const box = jget("wr_inbox"); let m = 0; W.forEach(o => { if (!box.some(b => same(b, o))) { box.push(mk(o)); m++ } }); if (m) jset("wr_inbox", box);
     return Math.max(n, m);
   };
+
+  /* 22.12: изменения «Корзинки» учётной записи. Сразу — на устройстве; через 0,8 с одной пачкой — в облако: берём облачный список, повторяем на нём те же
+     изменения и записываем. Так слова, добавленные в это время на другом устройстве, не пропадают. siteBkAt — когда список меняли здесь (accSync и basket.html не затирают новее) */
+  let bkQ = [], bkQT = 0, bkBusy = Promise.resolve();
+  function bkPush(change) {
+    const l = saved(), r = change(l); jset("sd_saved", l); window.siteBkAt = Date.now(); window.dispatchEvent(new CustomEvent("sd-acc-data"));
+    if (accGet()) { bkQ.push(change); clearTimeout(bkQT); bkQT = setTimeout(() => { bkBusy = bkBusy.then(bkFlush).catch(() => { }) }, 800) }
+    return r;
+  }
+  async function bkFlush() {
+    if (!bkQ.length) return; const Q = bkQ; bkQ = [];
+    const d = Date.now() - (putAt.basket || 0) < 6000 ? null : await accData(["basket"]).catch(() => null), b = d && jparse(d.basket, null);      // только что записали сами — облако ещё может отдать старое
+    if (Array.isArray(b)) { Q.concat(bkQ).forEach(f => f(b)); jset("sd_saved", b) }
+    window.siteBkAt = Date.now(); await accPut("basket", saved()); window.dispatchEvent(new CustomEvent("sd-acc-data"));
+  }
+  function bkPut(items) { return bkPush(l => { let n = 0; items.forEach(o => { if (!l.some(x => same2(o, x))) { l.push(Object.assign({}, o)); n++ } }); return n }) }
+  window.siteBkCore = { BASE, esc: escH, LS, lang: () => lang(), key: bkKey, trLook: (w, tl, s) => trLook(w, tl, s), morph: () => moGet(), moLoad, isT: () => mkIsT(),
+    has: o => (accGet() ? saved() : jget("sd_basket")).some(x => same2(o, x)), auto: (w, s, m) => bkAutoAdd(w, s, m), say: (m, l) => bkSay(m, l),
+    put: async items => { if (accGet()) return bkPut(items); const l = jget("sd_basket"); let n = 0; items.forEach(o => { if (l.length < BMAX && !l.some(x => same2(o, x))) { l.push(Object.assign({}, o, { pg: curPage, pid: PGID, ask: 0, v: TRV })); n++ } }); jset("sd_basket", l); bkDraw(); return n },
+    patch: async m => { const f = l => l.forEach(x => { const u = x.q && m.get(x.q); if (typeof u === "function") u(x); else if (u) for (const k in u) if (u[k] !== undefined) x[k] = u[k] }); if (accGet()) bkPush(f); else { const l = jget("sd_basket"); f(l); jset("sd_basket", l); bkDraw() } } };
+  let bkxP = null;
+  const bkxLoad = window.siteBkxLoad = () => bkxP || (bkxP = new Promise(res => { const s = document.createElement("script"); s.src = BASE + "bkx.js?v=1"; s.onload = () => res(window.siteBkx || null); s.onerror = () => { bkxP = null; res(null) }; document.head.appendChild(s) }));
+  /* после видеоурока: слова урока и заметки преподавателя → Корзинка (bkx.js: sweep). Во время звонка — нет; sd_vl пишет meet.js только у ученика */
+  const bkSweep = () => { if (inMeetCall() || !LS("sd_vl") || LS("sd_vl") === "{}") return; bkxLoad().then(X => X && X.sweep()).catch(() => { }) };
+  addEventListener("storage", e => { if (e.key === "sd_vl" && !document.hidden) setTimeout(bkSweep, 1500) });
 
   /* ---- окно «что сделать со словами» при уходе со страницы ---- */
   const ask = document.createElement("div"); ask.className = "sask"; ask.hidden = true; ask.setAttribute("role", "dialog"); ask.setAttribute("aria-modal", "true");
@@ -1286,7 +1321,7 @@
   window.siteInMeetCall = inMeetCall;
   document.addEventListener("selectionchange", () => {
     if (sxLoad || inMeetCall()) return; const s = String(getSelection() || ""); if ((s.match(/[A-Za-zÄÖÜäöüß]{2,}/g) || []).length < 2) return;
-    sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=14"; document.head.appendChild(sxLoad);
+    sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=15"; document.head.appendChild(sxLoad);
   });
   /* ---- 👋 герой приходит со словом ----
      На частях урока (3.12) — раз в 3 минуты (первый раз — через минуту), и только КЛЮЧЕВЫЕ слова темы урока:
@@ -1647,7 +1682,7 @@
                 ru: { h: "Перевод", all: "＋ Дописать все", add: "Дописать перевод в строку", wait: "ищу…", none: "—", by: { sx: "разбор сайта", br: "переводчик браузера", tm: "память переводов", kt: "правила Sprich-Kern", api: "языковой сервер", w: "по словам" } } };
   const ptC = new Map(); let ptT = 0, ptN = 0, sxP = null;
   const sxReady = () => sxP || (sxP = new Promise(res => { if (window.sxTranslate) return res(true);
-    if (!sxLoad) { sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=14"; document.head.appendChild(sxLoad) }
+    if (!sxLoad) { sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=15"; document.head.appendChild(sxLoad) }
     let n = 0; const t = setInterval(() => { if (window.sxTranslate || ++n > 80) { clearInterval(t); res(!!window.sxTranslate) } }, 100) }));
   function ptTL(s) {
     const de = (s.match(/[äöüßÄÖÜ]|\b(der|die|das|und|ist|ich|nicht|ein|eine|mit|auf|wir|du|sie|zu|den|dem|bin|habe|hat|sind|auch|wie|was|mein|kein)\b/gi) || []).length,
@@ -1761,11 +1796,11 @@
     if (!r.ok) { if (r.err === "session") sessLost(); return null }
     return r.data || {};
   }
-  const putQ = {};
+  const putQ = {}, putAt = {};
   function accPut(key, val, extra) {          // запись без ожидания; подряд идущие записи одного ключа склеиваются
     const a = accGet(); if (!a) return Promise.resolve(false);
     const body = typeof val === "string" ? val : JSON.stringify(val);
-    clearTimeout(putQ[key]);
+    clearTimeout(putQ[key]); putAt[key] = Date.now(); if (key === "basket") window.siteBkAt = Date.now();
     return new Promise(res => { putQ[key] = setTimeout(() => accCall(Object.assign({ type: "put", tok: a.tok, key, data: body }, extra || {}))
       .then(r => { if (r && r.err === "session") sessLost(); res(!!(r && r.ok)) }).catch(() => res(false)), 400) });
   }
@@ -1812,10 +1847,10 @@
     let t0 = 0; try { t0 = +sessionStorage.getItem("sd_acc_sync") || 0 } catch (e) { }
     if (Date.now() - t0 < 60000) { lpReady(); return }          // слито меньше минуты назад в этом сеансе
     try { sessionStorage.setItem("sd_acc_sync", String(Date.now())) } catch (e) { }
-    const d = await accData(["basket", "lessons", "notes", "lx_sd_progress"]).catch(() => null); if (!d) return;
+    const tb = Date.now(), d = await accData(["basket", "lessons", "notes", "lx_sd_progress"]).catch(() => null); if (!d) return;
     const lp = jparse(d.lx_sd_progress, null); if (lp) { const m = lpMerge(lpGet(), lp); LS("sd_lp", JSON.stringify(m)); const ch = JSON.stringify(m) !== JSON.stringify(lpMerge(lp, { L: {}, H: {} })); if (ch) accPut("lx_sd_progress", m); lpReady(ch) } else { const has = Object.keys(lpGet().L).length + Object.keys(lpGet().H).length; if (has) accPut("lx_sd_progress", lpGet()); lpReady(!!has) }
     const b = jparse(d.basket, null), l = jparse(d.lessons, null);
-    if (b) jset("sd_saved", b);
+    if (b && !(window.siteBkAt >= tb)) jset("sd_saved", b);
     if (d.notes) ntSet(ntMerge(ntGet(), jparse(d.notes, null)));
     { let m = lsMerge(l || {}, lessonsDone()); m = await lsFill(m).catch(() => m);      // 15.12: слияние + сданные домашки из sd_lp
       LS("sd_lessons", JSON.stringify(m)); if (lsSig(m) !== lsSig(l || {})) accPut("lessons", m) }
@@ -3674,7 +3709,7 @@
   if (IN_MEET) { }                                                      // во время видеоурока — без реакций героя и сцены над уроками
   else if (/^(test|lpart)$/.test(where().key)) setTimeout(testReact, 1500);   // сохранённые ответы при загрузке — не реакция
   else hwStage();
-  bkInit(); lkid(); hold("arch"); arInit().catch(() => { }).then(() => rel("arch")); lrInit(); try { pkSegInit() } catch (e) { } mkInit().catch(() => { }); lxInit().catch(() => { }).then(() => { lpTrack(); lkStickers() }).catch(() => { }); xLock().catch(() => { }); lpNag(); refresh(); xmas(); hats(); figInit(); hwSync(); padInit(); ptsInit(); accSync().catch(() => { });
+  bkInit(); lkid(); hold("arch"); arInit().catch(() => { }).then(() => rel("arch")); lrInit(); try { pkSegInit() } catch (e) { } mkInit().catch(() => { }); lxInit().catch(() => { }).then(() => { lpTrack(); lkStickers() }).catch(() => { }); xLock().catch(() => { }); lpNag(); refresh(); xmas(); hats(); figInit(); hwSync(); padInit(); ptsInit(); accSync().catch(() => { }).then(() => setTimeout(bkSweep, 600));
   /* 📌 помітки на полях уроку і їх синхронізація викладач ↔ учень — окремий файл, лише на частинах уроку (HANDOFF §46) */
   /* ---- 📲 Приложение (PWA, 07.12; HANDOFF §64) ----
      Манифест и значки: на главных страницах они стоят в <head>, а на уроках и тестах ДЗ (их делают навыки) — добавляются отсюда.
@@ -3876,7 +3911,7 @@
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     const reg = () => navigator.serviceWorker.register(BASE + "sw.js", { scope: BASE }).catch(() => { });
     document.readyState === "complete" ? setTimeout(reg, 1500) : addEventListener("load", () => setTimeout(reg, 1500), { once: true }) }
-  if (where().key === "lpart" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mn.js?v=26"; s.defer = true; document.body.appendChild(s) }
+  if (where().key === "lpart" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mn.js?v=27"; s.defer = true; document.body.appendChild(s) }
   /* самопроверка ЕПД (.sc-bar, 13.12): после «Проверить» кнопка становится «Скрыть ответы» — повторное нажатие прячет ключ (раньше ответы раскрывались и не закрывались) */
   document.addEventListener("click", e => {
     const c = e.target.closest && e.target.closest(".sc-chk"); if (!c || c.disabled) return; const bar = c.closest(".sc-bar"), k = bar && bar.querySelector(".sc-key");

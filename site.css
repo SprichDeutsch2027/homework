@@ -1034,3 +1034,21 @@ html:not([data-theme=dark]) body[data-key^="b2t-"] :is(.pill,.card h3 .let){back
 @media (prefers-reduced-motion:reduce){.arr-cap.go,.arr-card.arr-ic{animation:none}}
 
 .sacc-outq{margin-top:18px;padding:12px;border:1px solid var(--sd-line);border-radius:14px;background:#FFF7F8}.sacc-outq p{margin:0 0 6px;font-size:14px;line-height:1.45}.sacc-outq .sacc-out{margin-top:6px}
+
+/* ---- 🧺 22.12: «Додати в Кошик?» при выделении и окно с выражениями (sx.js, bkx.js) ---- */
+.sxb.q2{flex-wrap:wrap;justify-content:center;border-radius:22px;max-width:min(430px,calc(100vw - 16px));box-sizing:border-box}
+.sxb-q{flex:1 0 100%;display:flex;align-items:center;gap:6px;padding:2px 2px 6px 12px;border-bottom:1px solid rgba(255,255,255,.18)}.sxb-q span{flex:1;color:#fff;font:700 15px/1.2 var(--sd-font)}
+.sxb-q button{min-width:52px;height:44px}.sxb-q button.yes{background:#E9FBF4;color:#0B5F47;font-weight:700}.sxb-q button.yes:hover{background:#fff}
+.sbq{position:fixed;inset:0;z-index:980;background:rgba(28,34,56,.34);display:grid;place-items:center;padding:16px;box-sizing:border-box}
+.sbq-b{width:min(460px,100%);max-height:min(640px,calc(100vh - 32px));max-height:min(640px,calc(100dvh - 32px));display:flex;flex-direction:column;background:#fff;border-radius:26px;padding:18px;box-sizing:border-box;color:var(--sd-ink);font:16px/1.4 var(--sd-font);box-shadow:0 30px 60px -20px rgba(28,34,56,.5);animation:sbkIn .2s ease}
+.sbq-h{display:flex;align-items:center;gap:8px}.sbq-h b{flex:1;font:700 17px/1.25 var(--sd-display)}.sbq-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--sd-line);background:#fff;color:var(--sd-mute);font-size:15px;cursor:pointer}
+.sbq-s{margin:4px 0 12px;color:var(--sd-mute)}.sbq-l{overflow:auto;display:flex;flex-direction:column;gap:7px;min-height:56px}
+.sbq-r{display:flex;align-items:center;gap:12px;text-align:left;min-height:54px;padding:8px 12px;border:1.5px solid var(--sd-line);border-radius:16px;background:#fff;color:inherit;font:inherit;cursor:pointer;flex:none}.sbq-r span{flex:1;min-width:0}.sbq-r b,.sbq-r small{display:block;overflow-wrap:anywhere}.sbq-r small{color:var(--sd-mute);font-size:14.5px}.sbq-r em{font-style:normal}
+.sbq-r i{width:22px;height:22px;border-radius:7px;border:2px solid var(--sd-line);flex:none;box-sizing:border-box}.sbq-r.on{border-color:#0F8B8D;background:#EEF9F9}.sbq-r.on i{border-color:#0F8B8D;background:#0F8B8D url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5l3.2 3.2L14 6'/%3E%3C/svg%3E") center/16px no-repeat}.sbq-r:disabled{opacity:.55;cursor:default}
+.sbq-ai{margin-top:8px}.sbq-ai small{display:block;color:var(--sd-mute);font-size:13.5px;margin-top:5px}.sbq-w{margin:4px 0;color:var(--sd-mute);font-weight:600}
+.sbq-on{min-height:44px;padding:0 16px;border-radius:14px;border:1.5px solid #B9AEF5;background:#F5F2FF;color:#4A3FA0;font:700 15px/1.2 var(--sd-font);cursor:pointer}
+.sbq-go{margin-top:12px;min-height:50px;border:0;border-radius:16px;background:#0F8B8D;color:#fff;font:700 16px/1 var(--sd-font);cursor:pointer;flex:none}.sbq-go:disabled{background:#E7EBF1;color:var(--sd-mute);cursor:default}
+.sbq button:focus-visible,.sxb-q button:focus-visible{outline:3px solid #0F8B8D;outline-offset:2px}
+@media(max-width:560px){.sbq{place-items:end center;padding:8px}}
+@media(prefers-reduced-motion:reduce){.sbq-b{animation:none}}
+@media print{.sbq{display:none}}

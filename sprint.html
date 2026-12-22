@@ -195,7 +195,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (tr) { add(c, ru() ? "" : tr, ru() ? tr : "", "board"); push("board", c) } }
     // Корзинка и мелок
     const bk = jp(LS("sd_saved"), []).concat(jp(LS("sd_basket"), []), jp(LS("sd_marks"), []));
-    bk.forEach(o => { if (!o || (o.tl && o.tl !== tl)) return; const w = o.lem && !/[+/]|\s/.test(o.lem) ? o.lem : o.w; if (!w) return;
+    bk.forEach(o => { if (!o || (o.tl && o.tl !== tl)) return; const w = o.lem && !/[+/]|\s/.test(o.lem) && !/^(der|die|das)\s+\S+$/.test(o.w) ? o.lem : o.w; if (!w) return;      // 22.12: «der Vertrag» — учим с артиклем
       if (!(o.tr && (o.tr.uk || o.tr.ru))) { if (!NOTR.some(x => keyOf(x.w) === keyOf(o.w))) NOTR.push(o); return }
       add(w, clean(o.tr.uk), clean(o.tr.ru), "basket", o.ex || ""); push("basket", w) });
     if (old()) return;

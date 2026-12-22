@@ -790,12 +790,13 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
     const tl = LNG[TL] || "German", l1 = LNG[L1()] || "Ukrainian";
     return `You check vocabulary notes that a ${tl} teacher wrote on the lesson board for adult students whose native language is ${l1}.
 Each numbered line is a ${tl} word or expression, sometimes with the teacher's translation after "→".
-Return ONLY JSON: {"l": [{"i": 1, "w": "...", "uk": "...", "ru": "...", "fix": "...", "trbad": false}, ...]} — one object per line, same numbers.
+Return ONLY JSON: {"l": [{"i": 1, "w": "...", "uk": "...", "ru": "...", "fix": "...", "trbad": false, "k": []}, ...]} — one object per line, same numbers.
 - "w": the same ${tl} word or expression, corrected ONLY if it contains a mistake: spelling, umlaut, capital letters${TL === "de" ? ", wrong or missing article or gender of a noun (a single noun always with der/die/das), missing \"sich\", wrong preposition or case after it" : ", wrong verb form or spelling (British or American spelling is fine)"}. Keep the teacher's wording, word order and form when it is correct. Never translate it, never add comments or brackets to it.
 - "uk": a short natural Ukrainian translation as in a good dictionary (1–3 meanings, comma separated). Only Ukrainian, never Russian words.
 - "ru": the same translation in Russian.
 - "fix": "" if the line was correct; otherwise 2–6 words in ${l1} saying what was corrected (e.g. "артикль: die", "опечатка", "з великої літери").
 - "trbad": true only if the teacher's own translation is wrong for this word or expression.
+- "k": [] for a word or a short expression. Only for a line of 7 or more words (a sentence): 1–5 expressions from it worth learning, in dictionary form, each {"w": "...", "uk": "...", "ru": "..."}.
 Lines:
 ${ls.map((x, i) => `${i + 1}. ${x.f}${x.tr ? " → " + x.tr : ""}`).join("\n")}`;
   }
@@ -813,7 +814,8 @@ ${ls.map((x, i) => `${i + 1}. ${x.f}${x.tr ? " → " + x.tr : ""}`).join("\n")}`
         let o = null; try { o = await gemJSON(vetPrompt(ls), vetClean); aiDot("ok") }
         catch (e) { if (e.code === "key" || e.code === "nokey" || e.code === "limit") VET.off = Date.now() + 10 * 60e3; aiDot(e.code === "nokey" ? "" : "err", aiWhy(e)); continue }
         const l = ls.map((x, i) => { const r = o.l.find(y => +y.i === i + 1) || o.l[i] || {}, w = String(r.w || x.f).replace(/\s+/g, " ").trim().slice(0, 160);
-          return { s: x.f, w, uk: String(r.uk || "").trim().slice(0, 200), ru: String(r.ru || "").trim().slice(0, 200), n: String(r.fix || "").trim().slice(0, 160), tr: x.tr, bad: !!r.trbad } });
+          return { s: x.f, w, uk: String(r.uk || "").trim().slice(0, 200), ru: String(r.ru || "").trim().slice(0, 200), n: String(r.fix || "").trim().slice(0, 160), tr: x.tr, bad: !!r.trbad,
+            k: (Array.isArray(r.k) ? r.k : []).filter(y => y && typeof y.w === "string" && y.w.trim()).slice(0, 5).map(y => ({ w: y.w.trim().slice(0, 80), uk: String(y.uk || "").trim().slice(0, 120), ru: String(y.ru || "").trim().slice(0, 120) })) } });
         touch(id, x => {
           if (vh(x.t) !== h0) return; const keep = !!(x.v && x.v.keep);                                    // пока ИИ думал, заметку изменили — проверим заново
           let t2 = x.t;
@@ -821,7 +823,7 @@ ${ls.map((x, i) => `${i + 1}. ${x.f}${x.tr ? " → " + x.tr : ""}`).join("\n")}`
             if (e.w && e.w !== e.s && vSmall(e.w, e.s)) t2 = t2.replace(e.s, e.w);
             if (e.tr && e.bad) { const nt = L1() === "ru" ? e.ru : e.uk; if (nt) t2 = t2.replace(e.tr, nt) } });
           if (t2 !== x.t) { if (!x.v0) x.v0 = x.t; x.t = clip(t2, MAXT) }
-          x.v = { h: vh(x.t), at: Date.now(), l: l.map(e => ({ s: e.s, w: vSmall(e.w, e.s) ? e.w : e.s, uk: e.uk, ru: e.ru, n: e.n })) }; if (keep) x.v.keep = 1;
+          x.v = { h: vh(x.t), at: Date.now(), l: l.map(e => ({ s: e.s, w: vSmall(e.w, e.s) ? e.w : e.s, uk: e.uk, ru: e.ru, n: e.n, ...(e.k.length ? { k: e.k } : {}) })) }; if (keep) x.v.keep = 1;
           aiLearn(x);
         });
       }
@@ -2024,15 +2026,15 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
   document.addEventListener("pointerdown", e => { if (icPin && !icPop.contains(e.target) && !icL.contains(e.target)) icHide(true) }, true);
   /* раз на 2 с: що вже пора скласти — картка «злітає» у свій значок; в учня — слова підказки в Кошик і тренажер */
   const BKD = new Set(jp(LS("sd_mn_bk"), []));
+  /* 22.12: разбор пометки — общий с «словами видеоурока» (bkx.js: units): AI-нотатка, слова, проверенные Gemini (v.l), «слово — перевод», выражения из длинных предложений */
   async function bkAuto() {
-    if (ROLE !== "s" || !window.siteBkAuto) return; const now = Date.now(), todo = [];
+    if (ROLE !== "s" || !window.siteBkAuto || !window.siteBkxLoad) return; const now = Date.now(), todo = [];
     lessonPages().forEach(p => itemsOf(viewKeys(p)).forEach(it => { if (foldOk(it) && (it.at || 0) >= IC_FROM && now >= foldAt(it) && !BKD.has(it.id) && !(draft && draft.id === it.id)) todo.push(it) }));
-    if (!todo.length) return; let n = 0;
-    for (const it of todo) { BKD.add(it.id);
-      const U = icUnits(it);
-      await Promise.all(U.filter(u => !u.tr).map(u => within(trLine(u.w), 4000).then(r => { if (r && !/^≈/.test(r)) u.tr = String(r) }).catch(() => { })));
-      const W = U.map(u => ({ w: u.w, tl: TL, ex: u.ex || "", tr: u.tr ? { ru: u.tr, uk: u.tr } : null }));
-      if (W.length) n += await window.siteBkAuto(W, (META && META.title) || document.title).catch(() => 0) || 0 }
+    if (!todo.length || bkAuto.on) return; bkAuto.on = 1; let n = 0;
+    try { const X = await window.siteBkxLoad(); if (!X) return; jp(LS("sd_mn_bk"), []).forEach(id => BKD.add(id));
+      for (const it of todo) { if (BKD.has(it.id)) continue; BKD.add(it.id);
+        const W = (await X.units(it, TL).catch(() => [])).map(u => Object.assign(u, { k: "note" }));
+        if (W.length) n += await window.siteBkAuto(W, (META && META.title) || document.title, 20).catch(() => 0) || 0 } } finally { bkAuto.on = 0 }
     LS("sd_mn_bk", JSON.stringify([...BKD].slice(-600)));
     if (n) toast(IT().bk(n), 3500);
   }

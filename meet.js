@@ -2125,7 +2125,7 @@
   }
   function over(msg, note) {
     HL.clear(); try { hlDraw() } catch (e) { } sideFrame(null);
-    S.ended = true; clearTimeout(S.dialT); clearInterval(S.watchT); live(false);
+    S.ended = true; clearTimeout(S.dialT); clearInterval(S.watchT); live(false); vlEnd();
     const c = S.call; S.call = null; if (c) try { c.close() } catch (e) { }
     const d = S.conn; S.conn = null; if (d) try { d.close() } catch (e) { }
     lost2(true); relayStop(); mateOff();
@@ -2160,6 +2160,12 @@
   S.les = new Set(jp(SS("sd_meet_les"), []));
   function mnSeen(p) { const m = /^(lessons\/[^/]+\/)part\d+\.html$/.exec((p || "").split(/[?#]/)[0].slice(BASE.length)); if (!m) return; SS("sd_meet_lpg", p.split("#")[0]);
     if (!S.les.has(m[1])) { S.les.add(m[1]); SS("sd_meet_les", JSON.stringify([...S.les])) } }
+  /* 22.12 (просьба преподавателя): слова прошедшего видеоурока — сами в Корзинку ученика. Здесь только отмечаем, на каком уроке он был вместе с преподавателем
+     и сколько (sd_vl, раз в 10 с); слова урока и заметки добавляет bkx.js (sweep) — в рамке сразу после конца звонка или при следующем заходе на сайт */
+  const vlSet = f => { try { const V = jp(localStorage.getItem("sd_vl"), {}) || {}; f(V); const ks = Object.keys(V).sort((a, b) => (V[b].at || 0) - (V[a].at || 0)).slice(0, 40), o = {}; ks.forEach(k => o[k] = V[k]); localStorage.setItem("sd_vl", JSON.stringify(o)) } catch (e) { } };
+  setInterval(() => { if (!S.live || S.role !== "s" || S.ended) return; const m = /^lessons\/([^/]+)\/part\d+\.html$/.exec(framePath().split(/[?#]/)[0].slice(BASE.length)); if (!m) return;
+    vlSet(V => { const v = V[m[1]] = V[m[1]] || { ms: 0 }; v.ms = (v.ms || 0) + 10000; v.at = Date.now() }) }, 10000);
+  const vlEnd = () => { if (S.role === "s") vlSet(V => S.les.forEach(l => { const v = V[l.replace(/^lessons\//, "").replace(/\/$/, "")]; if (v && v.at) v.end = Date.now() })) };
   function mnInfo() {
     let n = 0, last = 0; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!k.startsWith("sd_mn:") || k.includes("|")) continue;
       if (![...S.les].some(l => k.startsWith("sd_mn:" + l))) continue;

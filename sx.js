@@ -428,15 +428,18 @@
   }
   function showBar(rect) {
     const tt = t(), test = isTest();
-    bar.innerHTML = `<button data-sx="st">🧩 ${tt.st}</button>${test ? "" : `<button data-sx="va">🔀 ${tt.va}</button>`}<button data-sx="tr">💪 ${tt.tr}</button>`;
+    /* 22.12 (просьба преподавателя): выделили два слова и больше — вопрос «Додати в Кошик?»; «Так» → выражения из выделенного (bkx.js) */
+    const ru = X.lang() === "ru"; bar.classList.add("q2");
+    bar.innerHTML = `<div class="sxb-q"><span>🧺 ${ru ? "Добавить в Корзинку?" : "Додати в Кошик?"}</span><button data-sx="bk" class="yes">${ru ? "Да" : "Так"}</button><button data-sx="no">${ru ? "Нет" : "Ні"}</button></div><button data-sx="st">🧩 ${tt.st}</button>${test ? "" : `<button data-sx="va">🔀 ${tt.va}</button>`}<button data-sx="tr">💪 ${tt.tr}</button>`;
     bar.hidden = false; bar.style.visibility = "hidden";
     const touch = matchMedia("(pointer:coarse)").matches, w = bar.offsetWidth, h = bar.offsetHeight;
     let x = Math.max(8, Math.min(innerWidth - w - 8, rect.left + rect.width / 2 - w / 2)), y = touch ? rect.bottom + 12 : rect.top - h - 10;
     if (y < 70) y = rect.bottom + 10; if (y + h > innerHeight - 8) y = Math.max(70, rect.top - h - 10);
     bar.style.left = x + "px"; bar.style.top = y + "px"; bar.style.visibility = "";
     bar.querySelectorAll("[data-sx]").forEach(b => b.onmousedown = e => e.preventDefault());
-    bar.querySelectorAll("[data-sx]").forEach(b => b.onclick = () => open(b.dataset.sx));
+    bar.querySelectorAll("[data-sx]").forEach(b => b.onclick = () => b.dataset.sx === "no" ? hideBar() : b.dataset.sx === "bk" ? bkAsk() : open(b.dataset.sx));
   }
+  function bkAsk() { const c = cur; hideBar(); if (!c || !window.siteBkxLoad) return; window.siteBkxLoad().then(B => { if (B) B.phrases({ raw: c.raw, s: c.s, tl: c.tl }) }) }
   const hideBar = () => { bar.hidden = true };
   function onSel() {
     if (!pan.hidden) return;
@@ -445,10 +448,10 @@
     const raw = String(sel).trim(), words = raw.match(/[A-Za-zÄÖÜäöüß']+/g) || [];
     if (words.length < 2 || (raw.match(CYR) || []).length > raw.length * .3) return hideBar();
     let n = sel.anchorNode; n = n && (n.nodeType === 3 ? n.parentElement : n);
-    if (!n || n.closest("input,textarea,select,[contenteditable],.sitebar,.sguide,.sbk,.stt,.srm,.sask,.sacc,.snp,.sxp,.sxb,.sfig")) return hideBar();
+    if (!n || n.closest("input,textarea,select,[contenteditable],.sitebar,.sguide,.sbk,.stt,.srm,.sask,.sacc,.snp,.sxp,.sxb,.sbq,.sfig")) return hideBar();
     const s = sentenceAround(sel); if (!LAT.test(s) || (s.match(CYR) || []).length > 3) return hideBar();
     const r = sel.getRangeAt(0).getBoundingClientRect(); if (!r.width && !r.height) return hideBar();
-    cur = { s, tl: X.pageTL(s), rect: r }; showBar(r);
+    cur = { s, raw, tl: X.pageTL(s), rect: r }; showBar(r);
   }
   let selT = null;
   document.addEventListener("selectionchange", () => { clearTimeout(selT); selT = setTimeout(onSel, matchMedia("(pointer:coarse)").matches ? 450 : 220) });

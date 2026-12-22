@@ -59,6 +59,10 @@ h1{font:700 clamp(30px,5vw,44px)/1.05 'Unbounded','Onest',sans-serif;letter-spac
 .ex span{flex:1}.ex small{display:block;color:var(--mute);font-size:13.5px}
 .ex.own span{color:#4B5270;font-style:italic}
 .ntr{width:100%;max-width:360px;height:44px;border:1.5px dashed var(--line);border-radius:12px;padding:0 12px;font:500 16px 'Onest',sans-serif;color:var(--ink);background:#fff}.ntr:focus{outline:none;border-color:var(--ink)}
+.own-add{padding:16px;margin:0 0 16px}.own-add h2{font:700 18px/1.2 'Unbounded','Onest',sans-serif;margin:0 0 10px}.own-add textarea{width:100%;min-height:52px;max-height:220px;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font:500 17px/1.4 'Onest',sans-serif;color:var(--ink);resize:none;display:block;background:#fff}.own-add textarea:focus{outline:none;border-color:var(--ink)}
+.own-row{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}.own-row .seg2{display:inline-flex;border:1px solid var(--line);border-radius:14px;overflow:hidden}.own-row .seg2 button{height:44px;padding:0 14px;border:0;background:#fff;font:600 15px 'Onest',sans-serif;color:var(--mute);cursor:pointer}.own-row .seg2 button.on{background:var(--ink);color:#fff}
+.own-msg{font-weight:600;color:#0B7A5C}.own-msg.bad{color:#B4233A}.own-ai{margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--mute)}.own-ai small{font-size:14px;flex:1 1 220px}.own-ai p{margin:0;font-weight:600}
+.fx{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:#5B45C9}.fx button{height:32px;min-width:36px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-size:15px;color:var(--ink)}.fx.unk{color:#9A5A00}.fr{font-size:13.5px;font-weight:600;color:var(--mute)}
 /* Учи тут і зараз */
 .lrn{background:#fff;border:1px solid var(--line);border-radius:26px;padding:20px;max-width:640px;margin:0 auto 30px;box-shadow:0 24px 48px -30px rgba(28,34,56,.35)}
 .lrn[hidden]{display:none}
@@ -89,6 +93,7 @@ h1{font:700 clamp(30px,5vw,44px)/1.05 'Unbounded','Onest',sans-serif;letter-spac
 <body><main>
 <h1 id="h1">🧺 Кошик</h1><p class="sub" id="sub"></p>
 <div id="gate"></div><div id="pend"></div>
+<section class="card own-add" id="ownAdd" data-nobk></section>
 <section class="lrn" id="learn" hidden aria-live="polite" data-nobk></section>
 <div id="lib"><div class="bar" id="bar" hidden></div><div class="bar2" id="bar2" hidden></div><div class="msg" id="msg" role="status"></div>
 <div id="out"></div></div>
@@ -140,6 +145,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const setList = l => { localStorage.setItem("sd_saved", JSON.stringify(l)); A.put("basket", l) };
   const tr = o => (o.tr && o.tr[L1()]) || "";
   const label = o => o.lem && o.lem.toLowerCase() !== o.w.toLowerCase() ? `${o.w} (${o.lem})` : o.w;
+  const disp = o => /^(der|die|das|sich|to)\s+\S+$/i.test(o.w) && o.lem && o.w.toLowerCase().endsWith(" " + o.lem.toLowerCase()) ? o.w : head(o);      // 22.12: существительное показываем с артиклем
   const head = o => o.lem && !/[+/]|\s/.test(o.lem) ? o.lem : o.w;            // словарная форма — её и учим
   const first = s => String(s || "").replace(/\([^)]*\)/g, "").split(/[,;]/)[0].trim();
   /* данные к слову: words/data/wk/<язык>/w<fnv % 1024>.json */
@@ -178,12 +184,15 @@ document.addEventListener("DOMContentLoaded", () => {
     if (view === "level") return k ? `<span class="lv ${k}">${k}</span>` : t.noLv; return t.all };
   const chips = (arr, cls) => arr.map(s => `<button class="chip${cls}" data-rel="${esc(s[0])}" lang="${tl0}" title="${esc(s[L1() === "ru" ? 1 : 2] || s[1] || "")}">${esc(s[0])} <small>${esc(first(s[L1() === "ru" ? 1 : 2] || ""))}</small>${s[3] ? ` <i>${s[3]}</i>` : ""}</button>`).join("");
   let tl0 = "de";
+  /* 22.12: откуда слово (заметка / слова урока / своё) и что исправил сайт или Gemini, «↩» — как было написано */
+  function fxHtml(o, i) { const B = window.siteBkx, r = ru(); let h = o.k === "note" ? `<span class="fr">📌 ${r ? "из заметок" : "з нотаток"}</span>` : o.k === "les" ? `<span class="fr">🎥 ${r ? "слово урока" : "слово уроку"}</span>` : "";
+    if (B && o.q && B.wait(o.q)) h += `<span class="fx">✨ …</span>`; else if (o.fx && o.fx.n) h += `<span class="fx">✨ ${esc(o.fx.n)}${o.fx.w0 ? `<button data-undo="${i}" title="${esc(o.fx.w0)}" aria-label="↩ ${esc(o.fx.w0)}">↩</button>` : ""}</span>`; else if (o.nt && !tr(o)) h += `<span class="fx unk">${B ? esc(B.t().unk) : ""}</span>`; return h }
   function rowHtml(o, i, I) {
     const t = T(), L = L1(); tl0 = o.tl;
     const exs = (I.e || []).map(e => `<div class="ex" lang="${o.tl}"><button data-sx="${esc(e[0])}" data-tl="${o.tl}" title="${t.say}" aria-label="${t.say}">🔊</button><span>${esc(e[0])}${e[L === "ru" ? 1 : 2] ? `<small>${esc(e[L === "ru" ? 1 : 2])}</small>` : ""}</span></div>`).join("");
     const own = o.ex && !(I.e || []).some(e => e[0] === o.ex) ? `<div class="ex own" lang="${o.tl}"><button data-sx="${esc(o.ex)}" data-tl="${o.tl}" title="${t.say}" aria-label="${t.say}">🔊</button><span>${esc(o.ex)}<small>${t.fromText}</small></span></div>` : "";
-    return `<li class="row" data-i="${i}"><div class="top"><b class="w" lang="${o.tl}">${esc(head(o))}</b>${head(o) !== o.w ? `<span class="lem" lang="${o.tl}">${esc(o.w)}</span>` : ""}
-      ${I.v ? `<span class="lv ${I.v}">${I.v}</span>` : ""}${view !== "theme" && I.t && TH[I.t] ? `<span class="th">${TH[I.t][0]} ${TH[I.t][ru() ? 2 : 1]}</span>` : ""}${badge(o)}
+    return `<li class="row" data-i="${i}"><div class="top"><b class="w" lang="${o.tl}">${esc(disp(o))}</b>${disp(o) !== o.w ? `<span class="lem" lang="${o.tl}">${esc(o.w)}</span>` : ""}
+      ${I.v ? `<span class="lv ${I.v}">${I.v}</span>` : ""}${view !== "theme" && I.t && TH[I.t] ? `<span class="th">${TH[I.t][0]} ${TH[I.t][ru() ? 2 : 1]}</span>` : ""}${badge(o)}${fxHtml(o, i)}
       <span class="sp"></span><span class="act"><button data-say="${i}" title="${t.say}" aria-label="${t.say}">🔊</button><button class="del" data-del="${i}" title="${t.del}" aria-label="${t.del}">✕</button></span></div>
       ${tr(o) ? `<div class="tr">${esc(tr(o))}</div>` : `<div class="tr none"><input class="ntr" data-ntr="${i}" autocomplete="off" placeholder="${ru() ? "перевода нет — впиши свой" : "перекладу немає — впиши свій"}" aria-label="${ru() ? "Перевод" : "Переклад"}: ${esc(head(o))}"></div>`}
       ${I.s && I.s.length ? `<div class="rel"><span class="lab">${t.syn}</span>${chips(I.s, "")}</div>` : ""}
@@ -218,6 +227,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <ul class="list">${g.map(([o, i, I]) => rowHtml(o, i, I)).join("")}</ul></section>` }).join("");
     document.querySelectorAll("[data-say]").forEach(b => b.onclick = () => play(Lst[+b.dataset.say]));
     document.querySelectorAll("[data-sx]").forEach(b => b.onclick = () => speak(b.dataset.sx, b.dataset.tl));
+    document.querySelectorAll("[data-undo]").forEach(b => b.onclick = () => { const o = Lst[+b.dataset.undo]; if (window.siteBkx && o) window.siteBkx.undo(o.q) });
     document.querySelectorAll("[data-ntr]").forEach(inp => { inp.onchange = () => { const v = inp.value.trim(); if (!v) return; const l = list(), x = l[+inp.dataset.ntr]; if (!x) return;      // 22.12: свой перевод слова
       x.tr = Object.assign({ uk: "", ru: "" }, x.tr); x.tr[L1()] = v; x.own = 1; setList(l); draw() }; inp.onkeydown = e => { if (e.key === "Enter") inp.blur() } });
     document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { const l = list(); l.splice(+b.dataset.del, 1); setList(l); draw() });
@@ -366,13 +376,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
   draw();
   if (A.nick()) { $("msg").textContent = list().length ? "" : T().load;
-    A.data(["basket"]).then(d => { $("msg").textContent = ""; if (d && d.basket) localStorage.setItem("sd_saved", d.basket); if (!S) draw(); fix() }).catch(() => { $("msg").textContent = "" }) }
+    const t0 = Date.now(); A.data(["basket"]).then(d => { $("msg").textContent = ""; if (d && d.basket && !(window.siteBkAt >= t0)) localStorage.setItem("sd_saved", d.basket); if (!S) draw(); fix() }).catch(() => { $("msg").textContent = "" }) }
   /* 22.12: слова без перевода — ищем заново в словаре (site.js: siteBkRepair) */
   function fix() { if (window.siteBkRepair) window.siteBkRepair().then(n => { const f = document.activeElement; if (n && !S && !(f && f.dataset && f.dataset.ntr)) draw() }).catch(() => { }) }
   if (A.nick()) fix();
   addEventListener("sd-acc-data", () => { if (!S) draw() });
   addEventListener("storage", e => { if ((e.key === "sd_saved" || e.key === "sd_basket") && !S) draw() });
   try { speechSynthesis.getVoices() } catch (e) { }
+
+  /* ---------- ＋ Свои слова (22.12, просьба преподавателя) — bkx.js: own ---------- */
+  (function () {
+    const el = $("ownAdd"), r = ru(), X = { h: r ? "＋ Свои слова" : "＋ Свої слова", ph: r ? "Слово, выражение, список" : "Слово, вираз, список", add: r ? "Добавить" : "Додати", wait: r ? "Перевожу…" : "Перекладаю…",
+      ok: (n, d, f) => [n ? (r ? `✓ Добавлено: ${n}` : `✓ Додано: ${n}`) : "", d ? (r ? `уже были: ${d}` : `вже були: ${d}`) : ""].filter(Boolean).join(" · ") };
+    let otl = LS("sd_own_tl") === "en" ? "en" : "de", busy2 = false;
+    el.innerHTML = `<h2>${X.h}</h2><textarea id="ownT" rows="1" maxlength="3000" spellcheck="false" autocapitalize="off" placeholder="${X.ph}" aria-label="${X.h}"></textarea><div class="own-row"><span class="seg2">${["de", "en"].map(l => `<button type="button" data-otl="${l}">${l === "de" ? "🇩🇪 DE" : "🇬🇧 EN"}</button>`).join("")}</span><button type="button" class="btn main" id="ownB">${X.add}</button><span class="own-msg" id="ownM" role="status"></span></div><div class="own-ai" id="ownA"></div>`;
+    const ta = $("ownT"), m = $("ownM"), seg = () => el.querySelectorAll("[data-otl]").forEach(b => { b.classList.toggle("on", b.dataset.otl === otl); b.setAttribute("aria-pressed", b.dataset.otl === otl) });
+    const st = () => window.siteBkxLoad().then(B => B && B.status($("ownA"), otl)).catch(() => { });
+    seg(); st(); el.querySelectorAll("[data-otl]").forEach(b => b.onclick = () => { otl = b.dataset.otl; LS("sd_own_tl", otl); seg(); st() });
+    ta.oninput = () => { ta.style.height = "auto"; ta.style.height = Math.min(220, ta.scrollHeight + 3) + "px" };
+    ta.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !ta.value.includes("\n")) { e.preventDefault(); go() } };
+    const go = async () => { const v = ta.value.trim(); if (!v || busy2) return ta.focus(); busy2 = true; m.className = "own-msg"; m.textContent = X.wait; $("ownB").disabled = true;
+      try { const B = await window.siteBkxLoad(); if (!B) throw 0; const R = await B.own(v, otl, () => { if (!S) draw() }); m.textContent = X.ok(R.n, R.dup) + (R.fail ? (R.n || R.dup ? " · " : "") + B.t().noDe : ""); m.classList.toggle("bad", !!R.fail); if (!R.fail) { ta.value = ""; ta.oninput() } }
+      catch (e) { m.className = "own-msg bad"; m.textContent = r ? "Не получилось — попробуй ещё раз" : "Не вийшло — спробуй ще раз" } busy2 = false; $("ownB").disabled = false };
+    $("ownB").onclick = go;
+  })();
 });
 </script>
 </body></html>
