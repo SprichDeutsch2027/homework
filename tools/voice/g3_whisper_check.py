@@ -29,7 +29,7 @@ def main():
                 segs, _ = m.transcribe(a, language=tl, beam_size=5, without_timestamps=True, vad_filter=False,
                                        initial_prompt=None)
                 h = " ".join(s.text for s in segs); r = v["text"]
-                if "_w" in k: W.append(int(" ".join(norm(h)) == " ".join(norm(r))))
+                if "_w" in k or "_bw" in k: W.append(int(" ".join(norm(h)) == " ".join(norm(r))))
                 else: P.append(wer(norm(r), norm(h)))
             res[(md, tl)] = (sum(W), len(W), float(np.mean(P)))
             print(f"| {md} | {tl} | слова узнаны точно {sum(W)}/{len(W)} | WER фраз {np.mean(P):.3f} |", flush=True)

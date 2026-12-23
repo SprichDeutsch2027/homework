@@ -1,38 +1,74 @@
 [
  {
-  "name": "T001_de_0",
+  "name": "hold_de_0",
   "tl": "de",
   "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/de_T001_0.json",
+  "list": "tools/voice/g3_lists/de_hold_0.json",
   "dot": "",
   "takes": "3",
   "chunk": "20"
  },
  {
-  "name": "T001_de_1",
+  "name": "hold_de_1",
   "tl": "de",
   "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/de_T001_1.json",
+  "list": "tools/voice/g3_lists/de_hold_1.json",
   "dot": "",
   "takes": "3",
   "chunk": "20"
  },
  {
-  "name": "T001_de_2",
+  "name": "hold_de_2",
   "tl": "de",
   "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/de_T001_2.json",
+  "list": "tools/voice/g3_lists/de_hold_2.json",
   "dot": "",
   "takes": "3",
   "chunk": "20"
  },
  {
-  "name": "T001_de_3",
-  "tl": "de",
+  "name": "hold_en_0",
+  "tl": "en",
   "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/de_T001_3.json",
+  "list": "tools/voice/g3_lists/en_hold_0.json",
   "dot": "",
   "takes": "3",
+  "chunk": "20"
+ },
+ {
+  "name": "hold_en_1",
+  "tl": "en",
+  "refs": "tools/voice/g3_ref/v2",
+  "list": "tools/voice/g3_lists/en_hold_1.json",
+  "dot": "",
+  "takes": "3",
+  "chunk": "20"
+ },
+ {
+  "name": "hold_en_2",
+  "tl": "en",
+  "refs": "tools/voice/g3_ref/v2",
+  "list": "tools/voice/g3_lists/en_hold_2.json",
+  "dot": "",
+  "takes": "3",
+  "chunk": "20"
+ },
+ {
+  "name": "holdf_lj",
+  "tl": "en",
+  "refs": "tools/voice/g3_ref/v2",
+  "list": "tools/voice/g3_lists/en_hold_f.json",
+  "dot": "",
+  "takes": "1",
+  "chunk": "20"
+ },
+ {
+  "name": "holdf_1919",
+  "tl": "en",
+  "refs": "tools/voice/g3_ref/cand/en_ltts1919",
+  "list": "tools/voice/g3_lists/en_hold_f.json",
+  "dot": "",
+  "takes": "1",
   "chunk": "20"
  }
 ]

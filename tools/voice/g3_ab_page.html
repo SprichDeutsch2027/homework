@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Новый голос: было и стало</title>
+<meta name="claude:search" content="Страница сравнения озвучки одной темы курса немецкого: каждая реплика диалога, слово и пример звучат дважды — как сейчас на сайте и новым голосом. Слушатель отмечает ошибки нового голоса и решает, переводить ли сайт на новый голос. Кнопки воспроизведения, отметки сохраняются.">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1419);--ink:light-dark(#111,#eef2f5);--mut:light-dark(#5a6168,#a9b3bb);--ac:light-dark(#0b5cad,#5aa7f0);--hd:light-dark(#0b3d6e,#0b2a4a);--line:light-dark(#e3e7ea,#26313a);--new:light-dark(#127a4a,#4cc488);--bad:light-dark(#d23a1f,#ff7a5c);--card:light-dark(#f5f7f9,#17202a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--hd);color:#fff;padding:28px 16px 22px}
+header>div,main{max-width:960px;margin:0 auto}
+h1{font:800 clamp(32px,6vw,50px)/1.05 "Sofia Sans Condensed",sans-serif;margin:0 0 12px}
+header p{margin:0 0 8px;max-width:64ch;font-size:17px}
+main{padding:0 16px 110px}
+h2{font:800 30px/1.1 "Sofia Sans Condensed",sans-serif;margin:30px 0 4px}
+.lead{color:var(--mut);margin:0 0 12px;max-width:70ch}
+.dlg{background:var(--card);border-radius:14px;padding:14px;margin:12px 0}
+.dlg h3{margin:0 0 10px;font-size:18px}
+.big{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.t small{color:var(--mut);font-size:13px;margin-inline-end:6px}
+.ctl{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+button{font:600 15px/1 inherit;font-family:inherit;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+button.old{border-color:var(--mut)}
+button.nw{border-color:var(--new);color:var(--new)}
+button.now{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.er.on{background:var(--bad);border-color:var(--bad);color:#fff}
+.dec{background:var(--card);border-radius:14px;padding:16px;margin-top:26px}
+.dec .ctl{justify-content:flex-start;margin-top:10px}
+.dec button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+textarea{width:100%;min-height:70px;margin-top:10px;font:16px/1.4 inherit;font-family:inherit;padding:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+#bar{position:fixed;inset:auto 0 0 0;background:var(--bg);border-top:2px solid var(--ink);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}.ctl{justify-content:flex-start}}
+</style></head><body>
+<header><div><h1>Новый голос: было и стало</h1>
+<p id="sub"></p>
+<p>Каждая запись звучит дважды: <b>«сейчас»</b> — как на сайте сегодня, <b>«новый»</b> — новый голос (темп и паузы как у дикторов учебника для A1). Отметьте ✗, если новый голос сказал что-то неправильно. Внизу — главное решение.</p></div></header>
+<main>
+<h2>Диалоги темы</h2><p class="lead">Сначала послушайте диалог целиком в двух вариантах — так его слышит ученик.</p>
+<div id="dl"></div>
+<h2>Слова и примеры</h2><p class="lead">По желанию: можно прослушать выборочно.</p>
+<div id="rows"></div>
+<div class="dec" id="decision"><b>Переводить озвучку сайта на новый голос?</b>
+<div class="ctl"><button data-dec="yes">Да, переводить</button><button data-dec="better">Пока нет — нужно лучше</button><button data-dec="unsure">Не уверен</button></div>
+<textarea id="note" placeholder="Что не понравилось или что изменить (по желанию)"></textarea></div>
+</main>
+<div id="bar"><span id="cnt"></span><span id="sv"></span></div>
+<script id="data" type="application/json">/*DATA*/{}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),M={},au=new Audio();let db=null,cur=null,dec='',note='';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('sub').textContent='Тема «'+D.topic+'» ('+D.level+').';
+const two=(b,a,lab)=>`<button class="old" data-play="${esc(b)}">▶ сейчас${lab||''}</button><button class="nw" data-play="${esc(a)}">▶ новый${lab||''}</button>`;
+$('dl').innerHTML=D.dialogs.map(d=>`<div class="dlg"><h3>${esc(d.name)}</h3><div class="big">${two(d.b,d.a,' — весь диалог')}</div>${d.lines.map(l=>`<div class="row" data-id="${esc(l.id)}"><div class="t"><small>${l.v==='f'?'Ж':'М'}</small>${esc(l.t)}</div><div class="ctl">${two(l.b,l.a)}<button class="er" data-er="${esc(l.id)}" aria-label="ошибка нового голоса">✗</button></div></div>`).join('')}</div>`).join('');
+$('rows').innerHTML=D.rows.map(r=>`<div class="row" data-id="${esc(r.id)}"><div class="t"><small>${r.k==='w'?'слово':'пример'}</small>${esc(r.t)}</div><div class="ctl">${two(r.b,r.a)}<button class="er" data-er="${esc(r.id)}" aria-label="ошибка нового голоса">✗</button></div></div>`).join('');
+function paint(){document.querySelectorAll('[data-er]').forEach(b=>b.classList.toggle('on',!!(M[b.dataset.er]&&M[b.dataset.er].bad)));
+ document.querySelectorAll('[data-dec]').forEach(b=>b.classList.toggle('on',b.dataset.dec===dec));
+ const n=Object.values(M).filter(m=>m.bad).length;$('cnt').textContent=(dec?'Решение: '+({yes:'переводить',better:'нужно лучше',unsure:'не уверен'}[dec])+' · ':'Решение не выбрано · ')+'ошибок отмечено: '+n}
+async function put(id,o){if(!db){$('sv').textContent='не сохраняется';return}$('sv').textContent='сохраняю…';try{await db.doc('marks/'+id).set({...o,t:Date.now()});$('sv').textContent='сохранено ✓'}catch(e){$('sv').textContent='не сохранилось'}}
+function play(f,b){if(cur)cur.classList.remove('now');if(cur===b&&!au.paused){au.pause();cur=null;return}au.src='a/'+f+'.mp3';cur=b;b.classList.add('now');au.play().catch(()=>b.classList.remove('now'))}
+au.addEventListener('ended',()=>{if(cur)cur.classList.remove('now');cur=null});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.play){play(b.dataset.play,b);return}
+ if(b.dataset.er){const id=b.dataset.er;M[id]={bad:!(M[id]&&M[id].bad)};paint();put(id,M[id]);return}
+ if(b.dataset.dec){dec=dec===b.dataset.dec?'':b.dataset.dec;paint();put('decision',{v:dec,note});return}});
+let tm=null;$('note').addEventListener('input',e=>{note=e.target.value;clearTimeout(tm);tm=setTimeout(()=>put('decision',{v:dec,note}),800)});
+paint();
+(async()=>{try{db=await window.claude?.use?.('db');if(!db)return;const s=await db.collection('marks').get();s.docs.forEach(d=>{const x=d.data();if(d.id==='decision'){dec=x.v||'';note=x.note||'';$('note').value=note}else M[d.id]={bad:!!x.bad}});paint()}catch(e){}})();
+}
+</script></body></html>

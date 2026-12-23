@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); W = os.path.join(HERE, "..", 
 SIZE = {"de": {"lex": 9038, "f": 2446, "m": 2446}, "en": {"lex": 7597, "f": 2096, "m": 2096}}   # записей сейчас на сайте (HANDOFF 21.12–22.12)
 
 def make(tl, nw, np_, out):
-    rnd = random.Random(2312)
+    rnd = random.Random(int(os.environ.get("SEED", "2312")))      # другой SEED — свежие слова (не те, на которых подбирали образцы)
     L = json.load(open(os.path.join(W, "data", "read", f"{tl}.json")))["L"]
     words = sorted({e[0] for e in L if e[1] in ("A1", "A2", "B1", "B2") and (e[2] or e[3]) and re.fullmatch(r"[^\d\s]{2,30}", e[0])})
     T = json.load(open(os.path.join(HERE, f"texts_{tl}.json")))
@@ -40,8 +40,8 @@ def site(lst, d):
     items = json.load(open(lst)); tl = items[0][0][:2]
     idx = json.load(open(os.path.join(W, "audio", tl, "index.json")))
     od = os.path.join(d, "site"); os.makedirs(od, exist_ok=True); meta = {}
-    for iid, text, v in items:
-        k = vkey(text); cand = [os.path.join(W, "audio", tl, v, idx[k] + ".mp3")] if k in idx else []
+    for it in items:
+        iid, text, v = it[:3]; k = vkey(text); cand = [os.path.join(W, "audio", tl, v, idx[k] + ".mp3")] if k in idx else []
         cand.append(os.path.join(W, "audio", tl, "lex", cyrb53(k) + ".mp3"))
         f = next((c for c in cand if os.path.exists(c)), None)
         if not f: continue

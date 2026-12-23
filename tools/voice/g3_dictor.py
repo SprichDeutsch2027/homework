@@ -1,5 +1,6 @@
 # Sprich-Stimme, Г3+: «как диктор» — темп и паузы готовой озвучки под уровень (A1 / A2 / B1+), по целям prosody_targets.json (дикторы Menschen).
 #   python3 tools/voice/g3_dictor.py IN.wav OUT.wav --tl de --level A1 --voice f   → один файл
+#   python3 tools/voice/g3_dictor.py --dir DIR --to DIR_D --levels all --level A1      → список одной темы: уровень для всех записей
 #   python3 tools/voice/g3_dictor.py --dir OUT/qwen_cl --to OUT/qwen_cl_d --levels g3   → набор пробы (уровни фраз — из g3_set.json; C1/B2 → цель B1)
 # С 23.12 (по пробе): темп — постоянный множитель уровня TEMPO (A1 0,85, A2 0,90, B1+ 1,00): замер по одной фразе слишком шумный
 #   (у похожих реплик 3,1 и 6,0 слога/с), а множитель на каждую фразу делает речь рваной. PER_UTT=1 — прежний способ (по замеру).
@@ -80,9 +81,13 @@ def main():
             for k, v in meta.items():
                 if k.startswith("_") or "text" not in v: continue
                 kind = k.split("_")[1]
-                level = S[tl]["phrases"][int(kind[1:]) - 1][0] if kind[0] == "p" else ("A2" if kind[0] == "d" else "A2")
+                if a.levels == "all":                      # список одной темы (g3_topic.py): один уровень --level для всех записей
+                    level = a.level
+                else:
+                    level = S[tl]["phrases"][int(kind[1:]) - 1][0] if kind[0] == "p" else "A2"
+                word = kind[0] == "w" or len(v["text"].split()) <= 2
                 x, sr = sf.read(os.path.join(a.dir, k + ".wav"), dtype="float32")
-                y, info = (x, {"skip": "слово"}) if kind[0] == "w" else shape(x, sr, tl, level, v["voice"]); sf.write(os.path.join(a.to, k + ".wav"), y, sr)
+                y, info = (x, {"skip": "слово"}) if word else shape(x, sr, tl, level, v["voice"]); sf.write(os.path.join(a.to, k + ".wav"), y, sr)
                 new[k] = {**v, "audio_s": round(len(y) / sr, 2), "dictor": info}
                 print(k, info, flush=True)
             json.dump(new, open(os.path.join(a.to, f"meta_{tl}.json"), "w"), ensure_ascii=False, indent=0)
