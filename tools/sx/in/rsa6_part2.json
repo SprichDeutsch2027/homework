@@ -1,0 +1,390 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "rsa6_part2_0",
+   "s": "Die Übungsarbeit besteht aus zwei Teilen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_1",
+   "s": "Vor der Arbeitszeit haben Sie 15 Minuten Zeit, sich mit den Themen vertraut zu machen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_2",
+   "s": "Bearbeiten Sie beide Teile.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_3",
+   "s": "Die Arbeitszeit für beide Teile beträgt 240 Minuten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_4",
+   "s": "Im Teil II stehen Ihnen drei Themen zur Auswahl.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_5",
+   "s": "Entscheiden Sie sich für ein Thema und bearbeiten Sie nur dieses.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_6",
+   "s": "Werden mehrere Themen bearbeitet, wird nur das Thema mit der höchsten Anzahl an Bewertungseinheiten (BE) gewertet.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_7",
+   "s": "Für das Thema 1 des Wahlteils steht Ihnen der Roman „Bis die Sterne zittern“ von Johannes Herwig zur Verfügung.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_8",
+   "s": "Für Verstöße gegen die äußere Form kann Ihnen im Teil I eine Bewertungseinheit abgezogen werden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_9",
+   "s": "Erlaubt ist ein Wörterbuch der deutschen Rechtschreibung in gedruckter Form.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_10",
+   "s": "Wenn Ihre Herkunftssprache nicht oder nicht ausschließlich Deutsch ist, dürfen Sie zusätzlich ein zweisprachiges Wörterbuch in gedruckter Form benutzen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_11",
+   "s": "Schreiben Sie Ihre Lösungen auf gesondertes Papier.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_12",
+   "s": "Lesen Sie den Text.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_13",
+   "s": "Bearbeiten Sie anschließend die vorgegebenen Aufgaben.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_14",
+   "s": "Bewerbungen von Schulabgängern auf ihrem Schreibtisch.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_15",
+   "s": "Den Anstoß dazu gab ein Stapel Papier.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_16",
+   "s": "Wochenende alle Bewerbungen für das neue Ausbildungsjahr.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_17",
+   "s": "Anschreiben kam ihr bekannt vor.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_18",
+   "s": "Noch am Montag rief sie die erste Schule an.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_19",
+   "s": "„Die Bewerbung ist Ihre Visitenkarte“, erklärt sie.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_20",
+   "s": "Sie kennenlerne, habe ich nur dieses Papier.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_21",
+   "s": "Im zweiten Teil des Trainings wird es ernst.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_22",
+   "s": "Vorstellungsgespräch nach: Einer ist der Chef, der andere sitzt auf dem „heißen Stuhl“.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_23",
+   "s": "„Die meisten können stundenlang erklären, was sie nicht können“, sagt Mahler.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_24",
+   "s": "Schlechte Noten sind für Mahler dagegen kein Grund, eine Bewerbung sofort abzulehnen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_25",
+   "s": "Zwei Dinge findet sie wichtiger.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_26",
+   "s": "„Auf der Baustelle kann ich niemanden gebrauchen, der montags oft fehlt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_27",
+   "s": "Frau Mahler, erinnern Sie sich an Ihr erstes eigenes Vorstellungsgespräch?",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_28",
+   "s": "Vorbereitet hatte ich mich kaum.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_29",
+   "s": "Wie ging es weiter?",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_30",
+   "s": "Ich habe ein paar Tage geweint und mich geschämt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_31",
+   "s": "Glas Wasser hin und frage nach seinen Hobbys.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_32",
+   "s": "Was raten Sie Jugendlichen vor dem Vorstellungsgespräch?",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_33",
+   "s": "Viertens: Stellen Sie am Ende selbst eine Frage.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_34",
+   "s": "Viele Jugendliche möchten nach der Schule lieber studieren als ein Handwerk lernen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_35",
+   "s": "Maschinen, die sie selbst steuern.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_36",
+   "s": "Aber ganz egal sind Noten nicht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_37",
+   "s": "Tage auf der Baustelle zeigen mir mehr als jedes Zeugnis.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_38",
+   "s": "Text: Originaltext für Übungszwecke.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_39",
+   "s": "Personen, Einrichtungen und Zitate sind frei erfunden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_40",
+   "s": "Hinweis: Orthografie und Grammatik werden mit 2 BE bewertet.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_41",
+   "s": "Notieren Sie aus den Zeilen 1 – 7 vier Informationen über Kerstin Mahler oder ihren Betrieb.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_42",
+   "s": "Geben Sie an, was Kerstin Mahler dazu veranlasst hat, an Schulen ein Bewerbungstraining anzubieten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_43",
+   "s": "Im Text werden vier Unterlagen genannt, die nach Kerstin Mahler in eine vollständige Bewerbungsmappe gehören.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_44",
+   "s": "Markieren Sie diese.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_45",
+   "s": "Nennen und erläutern Sie die beiden Dinge, die für Kerstin Mahler wichtiger sind als Noten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_46",
+   "s": "Nutzen Sie dafür die Zeilen 35 – 41.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_47",
+   "s": "Erläutern Sie mit eigenen Worten, was mit dieser Aussage gemeint ist.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_48",
+   "s": "Erklären Sie die Redewendung im Textzusammenhang.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_49",
+   "s": "Kerstin Mahler gibt Jugendlichen vier Ratschläge für das Vorstellungsgespräch (Zeilen 61 – 66).",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_50",
+   "s": "Geben Sie diese Ratschläge mit eigenen Worten wieder.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_51",
+   "s": "Der Text trägt die Überschrift „Die Bewerbung als Visitenkarte“.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_52",
+   "s": "Erläutern Sie die Bedeutung der Überschrift im Zusammenhang mit dem Text.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_53",
+   "s": "Beurteilen Sie diese Aussage.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_54",
+   "s": "Inwiefern halten Sie diese Meinung für nachvollziehbar?",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_55",
+   "s": "Welche Grenzen hat diese Meinung, wenn ein Betrieb Auszubildende auswählt?",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_56",
+   "s": "In Johannes Herwigs Roman „Bis die Sterne zittern“ ist Karl Brand ein Mitschüler Harros.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_57",
+   "s": "Er ist ein überzeugter Anhänger des Nationalsozialismus.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_58",
+   "s": "In der Schule kommt es zwischen Karl und Harro zu Auseinandersetzungen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_59",
+   "s": "Charakterisieren Sie die Figur Karl Brand.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_60",
+   "s": "Gehen Sie dabei auf seine Lebensumstände, seine Einstellungen, sein Verhalten gegenüber Harro und anderen sowie auf sein Verhältnis zu Harro ein.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_61",
+   "s": "Belegen Sie Ihre Aussagen mit Hinweisen auf geeignete Textstellen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_62",
+   "s": "Schreiben Sie diese Figurencharakteristik.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_63",
+   "s": "Von ihm nun träumen müßt'.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_64",
+   "s": "So sternklar war die Nacht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_65",
+   "s": "Als flöge sie nach Haus.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_66",
+   "s": "Erfassen Sie die Stimmung des vorliegenden Gedichts.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_67",
+   "s": "Erzählen Sie von einer Nacht, in der sich eine Person nach langer Zeit wieder „zu Hause“ fühlt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_68",
+   "s": "Das Zuhause kann ein Ort, ein Mensch oder ein Gefühl sein.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_69",
+   "s": "Die Erzählung soll in der heutigen Zeit spielen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_70",
+   "s": "Schreiben Sie diese Erzählung.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_71",
+   "s": "Ihre Stadt plant, eine Brachfläche in der Nähe Ihrer Schule in einen Parkplatz umzuwandeln.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_72",
+   "s": "Jugendliche wünschen sich dort einen Skatepark.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_73",
+   "s": "Die Lokalzeitung hat unter der Überschrift „Parkplatz für die Innenstadt – Stadtrat entscheidet im März“ über die Pläne berichtet und ihre Leserinnen und Leser um ihre Meinung gebeten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_74",
+   "s": "Schreiben Sie einen Leserbrief an die Lokalzeitung, in dem Sie Stellung nehmen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_75",
+   "s": "Beziehen Sie sich auf den Artikel und begründen Sie Ihre Meinung mit überzeugenden Argumenten und Beispielen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "rsa6_part2_76",
+   "s": "Schreiben Sie diesen Leserbrief.",
+   "src": "part2.html"
+  }
+ ]
+}
