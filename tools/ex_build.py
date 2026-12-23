@@ -5,6 +5,7 @@
 Tatoeba из words/data/wk — только если перевод сошёлся со словарём tr2 почти по всем словам (вид "t"). Украинский в words/data_lx не берём: он машинный.
 Правка примера: добавить строку в tools/ex/*.txt или номер предложения в tools/ex/bad.txt (точный текст — исключить), собрать заново."""
 import collections, glob, json, os, re, shutil, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from decent import touchy
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 CYR = re.compile("[а-яёіїєґ]", re.I); TOK = re.compile(r"[A-Za-zÄÖÜäöüßÀ-ÖØ-öø-ÿ]+(?:['’-][A-Za-zÄÖÜäöüßÀ-ÖØ-öø-ÿ]+)*"); ART = re.compile(r"^(der|die|das|to|the|an?)\s+", re.I)
 def fnv(s):
@@ -110,7 +111,7 @@ for tl in ("de", "en"):
     for f in glob.glob(f"words/data/wk/{tl}/*.json"):
         for k, v in json.load(open(f)).items():
             for s, ru, uk in v.get("e") or []:
-                if s in B or s in BAD or not 3 <= len(s.split()) <= 11 or not re.search(r"[.!?]$", s) or re.search(r"\b(Sex|sex|Hure|töt|kill|shit|Scheiß|Arsch|nackt|Selbstmord|suicide|Nazi|Hitler)", s): continue
+                if s in B or s in BAD or not 3 <= len(s.split()) <= 11 or not re.search(r"[.!?]$", s) or touchy(s, ru, uk): continue
                 uk, ru = fix(uk), fix(ru); uk = uk if uk and ln(uk) != "ru" and agree(s, uk) >= .7 else ""; ru = ru if ru and ln(ru) != "uk" and agree(s, ru) >= .7 else ""
                 if uk or ru: tat += 1; index(s, uk, ru, "t", k)
     # отбор: оба перевода, средняя длина, разные начала, вопросы / прошедшее / реплики, не один и тот же герой

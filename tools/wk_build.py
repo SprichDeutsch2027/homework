@@ -10,6 +10,7 @@
 # Синонимы/антонимы: основное значение в de.wiktionary (DE) / WordNet (EN), иначе OpenThesaurus/WordNet из словаря Чтива; только частые и с переводом.
 # Примеры: Tatoeba (CC BY 2.0 FR) с переводом на русский/украинский, короткие и простые; иначе — пример из Викисловаря без перевода.
 import json, os, re, sys, glob, bz2, gzip, collections, shutil
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from decent import touchy
 HERE = os.path.dirname(os.path.abspath(__file__)); W = os.path.join(HERE, "..", "words")
 S = sys.argv[1] if len(sys.argv) > 1 else "/tmp/trsrc"
 from wordfreq import zipf_frequency as zipf
@@ -168,9 +169,9 @@ def build(tl):
             r = info(w)
             if r and r[0].lower() != k and r[0] not in [x[0] for x in an]: an.append(r)
             if len(an) >= 3: break
-        ex = [[c[3], c[4], c[5]] for c in sorted(EX.get(i, []))[:2]]
+        ex = [[c[3], c[4], c[5]] for c in [c for c in sorted(EX.get(i, [])) if not touchy(*c[3:6])][:2]]
         if len(ex) < 2:
-            for x in sa["e"]:
+            for x in [y for y in sa["e"] if not touchy(y)]:
                 if len(ex) >= 2: break
                 if x not in [y[0] for y in ex]: ex.append([x, "", ""])
         rec = {"v": v}
