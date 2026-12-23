@@ -3160,6 +3160,13 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
 - Проверка: Playwright de29_U8 part2 (B1), de88_U11 part2 (A2), de14_U12 (Starter), 1440x900 и 1366x768 — таблицы целиком, без прокрутки, язык один. Замечание: на уроках B1 при 1366x768 правый ряд значков (22) идёт вплотную (рамки касаются, кружки не налезают) — следить.
 - Откат: убрать `"possessiv"` из `DE_ROWS` и строку «порядок» у `modal` в `tools/tips_build.py`, `python3 tools/tips_build.py`.
 
+### 23.12.2026 (21:50) — 📋 Таблицы-подсказки: ✎ «Порядок слов» (TeKaMoLo с пояснением), ✎ «Отрицание» (место nicht)
+- `tools/tips_build.py` → `words/data/tips/de.json` (только данные; tips.js не менялся, значков столько же).
+- ✎ **g-wortstellung** (A2, `DE_ROWS["wortstellung"]`, 8 строк): строка TeKaMoLo была без пояснения — теперь «когда → почему → как → где/куда» + «Ich fahre morgen wegen der Arbeit mit dem Zug nach Berlin.» («когда» — сразу после действия, «где/куда» — ближе к концу). Доказательства: грань «место наречия» ×9 в 6 уроках + «место слова» ×27 в 10 уроках (сам исправил 2), объяснение преподавателя (a2_5 2.2); g-wortstellung зажигается чаще всех (×59 за 7 дней).
+- ✎ **g-negation** (A1, строка «nicht — перед концом»): «nicht — после «когда» и «кого», перед концом» + «Ich habe den Vertrag gestern nicht gekündigt. · Der Patient darf nachts nicht telefonieren.» Доказательства: «место nicht» ×15 в 4 уроках (de88_U11 2.5 и др.; сам исправил 1), объяснение «Nicht ставиться після об’єкта: коли, потім об’єкт, потім nicht»; 23.12 два Starter-урока с темой negation.
+- Проверка: Playwright a2_5 (A2), de15_U13 (Starter), de29_U8 (B1), de88_U11 (A2) part2, 1440x900 и 1366x768, ru и uk — таблицы целиком, без прокрутки, язык один.
+- Откат: убрать `"wortstellung"` из `DE_ROWS`, вернуть строку `["nicht {— перед концом||— перед кінцем}", "Can hat ihr die Spülmaschine gestern nicht erklärt."]` в `DE_ROWS["negation"]`, `python3 tools/tips_build.py`.
+
 ## 22.12.2026 (ночь) — ❄ «Розморозка» в ⚡ Слова-спринт (thaw.js?v=2, sprint.html, basket.html, bkx.js?v=3, sx.js?v=17; просьба преподавателя «реально крутой тренажёр»)
 
 - **Движок `thaw.js`** (`window.Thaw = {start, flake, syl, _cur}`), без зависимостей; страница отдаёт ему слова `{k, w, tr, sk, ex:[{p,f,q,t}]}` и колбэки (`play/say/onSkill/onWord/avaPool/story…`). Станции: іній · осколки · ліхтарик · магніт der/die/das · снігопад · нитки · відлуння · голос (SpeechRecognition; нет микрофона → «впиши») · капіж · історія; бонус — лавина 60 с (снеговик, половинки слов).

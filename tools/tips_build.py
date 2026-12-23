@@ -149,8 +149,17 @@ DE_ROWS = {
     # отрицание: место nicht (de91 + объяснение «nicht — перед erklärt»), keine Betten (de12), doch (объяснение), урок de14_U12 (kein/nicht)
     "negation": [["kein + {сущ.||імен.}", "ein Auto → kein Auto · Zeit → keine Zeit"], ["keinen · keine", "Nimmst du keinen Kassenbon? · Wir brauchen keine Betten."],
                  ["nicht + {глагол, прил.||дієслово, прикм.}", "Ich komme nicht. · Das ist nicht gut."], ["nicht + der, mein …", "Ich brauche den Kassenbon nicht."],
-                 ["nicht {— перед концом||— перед кінцем}", "Can hat ihr die Spülmaschine gestern nicht erklärt."],
+                 # 23.12: место nicht ×15 в 4 уроках (de88_U11, a2_5, de29 …; сам исправил 1) + объяснение «nicht — після об’єкта: коли, потім об’єкт, потім nicht»
+                 ["nicht {— после «когда» и «кого», перед концом||— після «коли» й «кого», перед кінцем}", "Ich habe den Vertrag gestern nicht gekündigt. · Der Patient darf nachts nicht telefonieren."],
                  ["doch", "Kommst du nicht? — Doch! ({возражаем на отрицание||заперечуємо заперечення})"]],
+    # 23.12: место «когда / где» ×9 в 6 уроках + «место слова» ×27 в 10 уроках (сам исправил 2); строка TeKaMoLo была без пояснения —
+    # по объяснению преподавателя (a2_5 2.2): «когда» — ближе всего к первому действию, «где / куда» — ближе всего к концу. Остальные строки — как в теме.
+    "wortstellung": [["Verb = 2", "Heute gehe ich ins Kino. · Ich gehe heute ins Kino."],
+                     ["{рамка||рамка}", "Ich kann heute nicht kommen. · Ich habe gestern gearbeitet."],
+                     ["Verb = 1", "Kommst du morgen? · Komm bitte!"],
+                     ["TeKaMoLo: {когда → почему → как → где/куда||коли → чому → як → де/куди}", "Ich fahre morgen wegen der Arbeit mit dem Zug nach Berlin. ({«когда» — сразу после действия, «где/куда» — ближе к концу||«коли» — одразу після дії, «де/куди» — ближче до кінця})"],
+                     ["Dat. + Akk.", "Ich gebe dem Kind den Ball. · Ich gebe ihn dem Kind. · Ich gebe ihn ihm."],
+                     ["Position 0", "und · aber · oder · denn · sondern + ich gehe"]],
     # «ohne zu» читалось как конструкция ohne … zu — переписано
     "zu_inf": [["Lust haben · versuchen", "Ich habe Lust, ins Kino zu gehen."], ["trennbar", "anzurufen · einzukaufen · aufzustehen"],
                ["um … zu", "Ich spare, um ein Auto zu kaufen."], ["{без zu||без zu}", "können, müssen, möchten: Ich kann schwimmen."],
