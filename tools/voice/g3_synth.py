@@ -70,14 +70,15 @@ def needs_rise(tl, text):
     return True
 
 def final_rise(a, sr):
-    """подъём высоты в конце, полутоны: p90 последних 25 звонких кадров против медианы остального (Praat)."""
+    """подъём высоты в конце, полутоны: медиана последних 12 звонких кадров (0,12 с) против медианы записи без последних 0,25 с (Praat).
+    Прежняя мера (p90 последних 25 кадров) «слышала» подъём ≥ 2 пт у 31 из 109 утверждений, эта — у 10 (тема 1, 23.12)."""
     import parselmouth
     from scipy.signal import resample_poly
     x = resample_poly(np.asarray(a, np.float64), 16000, sr) if sr != 16000 else np.asarray(a, np.float64)
     f0 = parselmouth.Sound(x, sampling_frequency=16000).to_pitch_ac(time_step=0.01, pitch_floor=70, pitch_ceiling=450).selected_array["frequency"]
     v = np.where(f0 > 0)[0]
     if len(v) < 30: return 0.0
-    return float(12 * np.log2(np.percentile(f0[v[-25:]], 90) / np.median(f0[v[:-25]])))
+    return float(12 * np.log2(np.median(f0[v[-12:]]) / np.median(f0[v[:-25]])))
 
 class Verifier:
     """распознаватель звуков Г2 (g2_check.Rec) + эталон: слово — наша транскрипция (words/data/ipa), фраза — espeak-ng."""

@@ -1,92 +1,29 @@
 [
  {
-  "name": "v3m_v2_0",
-  "tl": "de",
-  "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/de_v3m_0.json",
-  "dot": "",
-  "takes": "3",
-  "chunk": "20"
- },
- {
-  "name": "v3m_v3_0",
-  "tl": "de",
-  "refs": "tools/voice/g3_ref/v3",
-  "list": "tools/voice/g3_lists/de_v3m_0.json",
-  "dot": "",
-  "takes": "3",
-  "chunk": "20"
- },
- {
-  "name": "v3m_v2_1",
-  "tl": "de",
-  "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/de_v3m_1.json",
-  "dot": "",
-  "takes": "3",
-  "chunk": "20"
- },
- {
-  "name": "v3m_v3_1",
-  "tl": "de",
-  "refs": "tools/voice/g3_ref/v3",
-  "list": "tools/voice/g3_lists/de_v3m_1.json",
-  "dot": "",
-  "takes": "3",
-  "chunk": "20"
- },
- {
-  "name": "v3m_v2_2",
-  "tl": "de",
-  "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/de_v3m_2.json",
-  "dot": "",
-  "takes": "3",
-  "chunk": "20"
- },
- {
-  "name": "v3m_v3_2",
-  "tl": "de",
-  "refs": "tools/voice/g3_ref/v3",
-  "list": "tools/voice/g3_lists/de_v3m_2.json",
-  "dot": "",
-  "takes": "3",
-  "chunk": "20"
- },
- {
-  "name": "v3m_v2_3",
-  "tl": "de",
-  "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/de_v3m_3.json",
-  "dot": "",
-  "takes": "3",
-  "chunk": "20"
- },
- {
-  "name": "v3m_v3_3",
-  "tl": "de",
-  "refs": "tools/voice/g3_ref/v3",
-  "list": "tools/voice/g3_lists/de_v3m_3.json",
-  "dot": "",
-  "takes": "3",
-  "chunk": "20"
- },
- {
-  "name": "fq_v2_0",
+  "name": "fqb_v2_0",
   "tl": "de",
   "refs": "tools/voice/g3_ref/v2",
   "list": "tools/voice/g3_lists/de_fq_0.json",
   "dot": "",
   "takes": "3",
-  "chunk": "20"
+  "chunk": "6"
  },
  {
-  "name": "fq_v2_1",
+  "name": "fqb_v2_1",
   "tl": "de",
   "refs": "tools/voice/g3_ref/v2",
   "list": "tools/voice/g3_lists/de_fq_1.json",
   "dot": "",
   "takes": "3",
-  "chunk": "20"
+  "chunk": "6"
+ },
+ {
+  "name": "fqb_v2_2",
+  "tl": "de",
+  "refs": "tools/voice/g3_ref/v2",
+  "list": "tools/voice/g3_lists/de_fq_2.json",
+  "dot": "",
+  "takes": "3",
+  "chunk": "6"
  }
 ]
