@@ -25,3 +25,10 @@
 
 DE ж — de_mlsc8325 (MLS, CC-BY 4.0), DE м — de_th2 (Thorsten-Voice, CC-BY 4.0), EN ж — LJSpeech (общественное достояние), EN м — en_ltts3752a (LibriTTS-R, CC-BY 4.0).
 | en_ltts5895, en_ltts6313, en_ltts1919 | женский EN (кандидаты вместо LJSpeech) | LibriTTS-R (mythicinfinity/libritts_r, dev.clean), CC-BY 4.0 |
+| de_th3a, de_th3b, de_th3c | мужской DE, два спокойных предложения (≈ 120 Гц, размах ≈ 10 пт, медленнее прежнего образца) | Thorsten-Voice TV-24kHz-Neutral (Hugging Face Thorsten-Voice/TV-24kHz-Neutral, shard 3, микрофон good_rodePodcaster), CC-BY 4.0 (карточка сверена 23.12); 44,1 → 24 кГц |
+
+## v3 (кандидат 23.12, вечер; ещё не основной)
+
+Как v2, но DE м — de_th3c («Ein Telefongespräch über Nähe, Inszenierung und Intimität. Im Verlauf des ersten Heftes ging es immer mehr zur Sache.»).
+Проба 5 мужских фраз (1 дубль, среда Claude): высота 121 Гц (v2 128; цель 122), размах 10,7 пт (v2 11,5; цель ≈ 10), «до диктора» A2 2,55 (v2 4,71);
+произношение на уровне шума (PER 0,056 против 0,045 — один звук на 5 фраз; Whisper WER 0,018 = 0,018). Подтвердить на Actions с TAKES=3 и словами — потом сделать основным.

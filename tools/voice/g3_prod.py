@@ -1,0 +1,115 @@
+# Sprich-Stimme, Г6 (заготовка, 23.12): боевая озвучка сайта новым голосом (клон Qwen3-TTS 0.6B Base по образцам g3_ref/v2) — те же файлы, что сейчас:
+#   темы — words/audio/<язык>/<f|m>/<sha1(ключ)[:12]>.mp3 (texts_<язык>.json, каждая фраза обоими голосами, 48 кбит/с; как build.py),
+#   словарь — words/audio/<язык>/lex/<cyrb53(ключ)>.mp3 (женский голос, 40 кбит/с; как lex.py).
+# Сайт НЕ меняется: результат — папка-зеркало words/audio (артефакт Actions). Замена mp3 на сайте — только после «да» преподавателя (решение 3).
+#   python3 tools/voice/g3_prod.py plan de 20 OUTDIR [--only themes|lex] [--topics 1-5] [--max K]
+#        → OUTDIR/part_00.json … part_19.json: [[id, текст, f|m, уровень, путь, кбит/с], …] (уровень — по теме, где фраза встретилась впервые; словарь — уровень слова)
+#   python3 tools/voice/g3_prod.py pack WAVDIR LIST.json SITEDIR   → «как диктор» (g3_dictor: темп и паузы уровня; отдельные слова — без изменений)
+#        + mp3 (фильтр build.FILTER, 24 кГц моно) по путям сайта: SITEDIR/<язык>/<f|m|lex>/<имя>.mp3; сводка — SITEDIR/pack_<имя списка>.json
+#   python3 tools/voice/g3_prod.py cover SITEDIR de                → сколько записей готово против плана (темы — пары f+m, как index.json)
+# Озвучка между plan и pack — g3_synth.py qwen_cl … --list (TAKES=3, перезапуск процесса каждые 20 записей) — workflow voice-prod.yml (ветка voice-check).
+import hashlib, json, os, re, subprocess, sys, tempfile
+HERE = os.path.dirname(os.path.abspath(__file__)); W = os.path.join(HERE, "..", "..", "words"); sys.path.insert(0, HERE)
+vid = lambda k: hashlib.sha1(k.encode()).hexdigest()[:12]          # как build.py
+LEVELS_LEX = ["A1", "A2", "B1", "B2"]
+
+def flat(s):
+    s = re.sub(r"<[^>]+>", "", s); s = re.sub(r"[„“”\"«»\\]", "", s)
+    return re.sub(r"\s+", " ", s).lower()
+
+def theme_levels(tl, keys, topics=None):
+    """уровень каждой фразы — уровень первой темы, где она встречается (тема, тексты темы, грамматика темы); не нашлась — A2."""
+    base = "data" if tl == "de" else "data_en"; lv, left = {}, set(keys)
+    ns = sorted(int(f[1:4]) for f in os.listdir(os.path.join(W, base, "topics")) if re.match(r"T\d{3}\.json$", f))
+    for n in ns:
+        if not left: break
+        if topics and n not in topics: continue
+        t = json.load(open(os.path.join(W, base, "topics", f"T{n:03d}.json"))); blob = [json.dumps(t, ensure_ascii=False)]
+        for sub in (os.path.join(W, "data", "tx", tl, f"T{n:03d}.json"), os.path.join(W, base, "gram", f"T{n:03d}.json")):
+            if os.path.exists(sub): blob.append(open(sub).read())
+        b = flat(" ".join(blob)); level = (t.get("level") or "A2").split("-")[0]
+        for k in [k for k in left if k in b]: lv[k] = level; left.discard(k)
+    for k in left: lv[k] = "A2"
+    return lv
+
+def lex_items(tl):
+    """все слова словаря A1–B2, которые сейчас озвучены в lex/ (тот же отбор, что lex.todo(), но без пропуска готовых — это перезапись)."""
+    from lex import cyrb53, vkey
+    d = json.load(open(os.path.join(W, "data", "read", f"{tl}.json"))); have = json.load(open(os.path.join(W, "audio", tl, "index.json")))
+    seen, out = set(), []
+    for e in d["L"]:
+        lem, lv = e[0], e[1]
+        if lv not in LEVELS_LEX or not (e[2] or e[3]): continue
+        k = vkey(lem)
+        if not k or k in seen or k in have or len(k) > 40 or len(k.split()) > 3 or re.search(r"[0-9]", k): continue
+        seen.add(k); out.append((k, lem, lv, cyrb53(k)))
+    return out
+
+def plan(tl, n, outdir, only=None, topics=None, mx=None):
+    T = json.load(open(os.path.join(HERE, f"texts_{tl}.json"))); items = []
+    if only in (None, "themes"):
+        lv = theme_levels(tl, list(T), topics)
+        for k, text in T.items():
+            if topics and lv.get(k) is None: continue
+            for sx in ("f", "m"):
+                items.append([f"{tl}_{sx}_{vid(k)}", text, sx, lv[k], f"{tl}/{sx}/{vid(k)}.mp3", 48])
+    if only in (None, "lex"):
+        for k, lem, lv, h in lex_items(tl):
+            items.append([f"{tl}_lex_{h}", lem, "f", lv, f"{tl}/lex/{h}.mp3", 40])
+    if mx: items = items[:mx]
+    # части — по очереди (i::n): длинные фразы тем и короткие слова поровну на каждой машине
+    os.makedirs(outdir, exist_ok=True)
+    for i in range(n): json.dump(items[i::n], open(os.path.join(outdir, f"part_{i:02d}.json"), "w"), ensure_ascii=False)
+    from collections import Counter
+    print(tl, len(items), "записей:", dict(Counter(x[4].split("/")[1] for x in items)), "уровни:", dict(Counter(x[3] for x in items)), "→", n, "частей")
+    return items
+
+def pack(wavdir, lst, site):
+    import soundfile as sf
+    import g3_dictor
+    from build import FILTER
+    L = json.load(open(lst)); meta = {}
+    for f in os.listdir(wavdir):
+        if f.startswith("meta_") and f.endswith(".json"): meta.update(json.load(open(os.path.join(wavdir, f))))
+    rep = {"ok": 0, "missing": [], "error": []}
+    for iid, text, v, level, rel, kbps in L:
+        src = os.path.join(wavdir, iid + ".wav")
+        if not os.path.exists(src): rep["missing"].append(iid); continue
+        try:
+            a, sr = sf.read(src, dtype="float32")
+            if len(text.split()) > 2: a, _ = g3_dictor.shape(a, sr, iid[:2], level, v)
+            dst = os.path.join(site, rel); os.makedirs(os.path.dirname(dst), exist_ok=True)
+            with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
+                sf.write(tmp.name, a, sr)
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp.name, "-af", FILTER, "-ac", "1", "-ar", "24000",
+                                "-c:a", "libmp3lame", "-b:a", f"{kbps}k", dst], check=True)
+            rep["ok"] += 1
+        except Exception as e:
+            rep["error"].append([iid, str(e)[:200]])
+    m = [meta[i[0]] for i in L if i[0] in meta and "per" in meta[i[0]]]
+    rep["per_mean"] = round(sum(x["per"] for x in m) / len(m), 4) if m else None
+    rep["takes_mean"] = round(sum(len(x.get("takes", [1])) for x in m) / len(m), 2) if m else None
+    os.makedirs(site, exist_ok=True)
+    json.dump(rep, open(os.path.join(site, "pack_" + os.path.basename(lst)), "w"), ensure_ascii=False, indent=0)
+    print("готово", rep["ok"], "из", len(L), "; нет записи", len(rep["missing"]), "; ошибок", len(rep["error"]), "; PER", rep["per_mean"], "; дублей", rep["takes_mean"])
+
+def cover(site, tl):
+    T = json.load(open(os.path.join(HERE, f"texts_{tl}.json")))
+    ok = lambda rel: os.path.exists(os.path.join(site, rel))
+    pairs = sum(ok(f"{tl}/f/{vid(k)}.mp3") and ok(f"{tl}/m/{vid(k)}.mp3") for k in T)
+    lx = lex_items(tl); nl = sum(ok(f"{tl}/lex/{h}.mp3") for *_, h in lx)
+    print(f"{tl}: темы — пар f+m {pairs} из {len(T)}; словарь {nl} из {len(lx)}")
+
+def main():
+    a = sys.argv[1:]
+    opt = lambda k: a[a.index(k) + 1] if k in a else None
+    if a[0] == "plan":
+        tp = opt("--topics"); topics = None
+        if tp: lo, _, hi = tp.partition("-"); topics = set(range(int(lo), int(hi or lo) + 1))
+        plan(a[1], int(a[2]), a[3], opt("--only"), topics, int(opt("--max")) if opt("--max") else None)
+    elif a[0] == "pack": pack(a[1], a[2], a[3])
+    elif a[0] == "cover": cover(a[1], a[2])
+    else: raise SystemExit(__doc__)
+
+if __name__ == "__main__":
+    main()

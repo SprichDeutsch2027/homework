@@ -1,0 +1,127 @@
+# Sprich-Stimme, Г6 (заготовка 23.12): боевая озвучка сайта новым голосом (клон Qwen3-TTS 0.6B Base, образцы tools/voice/g3_ref/v2) на 20 машинах.
+# Сайт НЕ меняется: итог — артефакт prod-<язык> (папка-зеркало words/audio + сводки). Замена mp3 на сайте — только после «да» преподавателя.
+# Запуск: изменение tools/voice/prod_run.txt в ветке voice-check; первая строка — «язык части [only|all] [темы|-] [образцы]», например: «de 20», «de 20 themes 1-5», «en 20 lex», «de 20 all - v3».
+name: Голос — боевая озвучка (новый голос, без записи на сайт)
+on:
+  push:
+    branches: [voice-check]
+    paths: [tools/voice/prod_run.txt]
+permissions:
+  contents: read
+concurrency:
+  group: voice-prod
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      tl: ${{ steps.p.outputs.tl }}
+      parts: ${{ steps.p.outputs.parts }}
+      refs: ${{ steps.p.outputs.refs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/voice/
+            words/data/topics/
+            words/data/tx/
+            words/data/gram/
+            words/data/read/
+            words/data_en/topics/
+            words/audio/de/index.json
+            words/audio/en/index.json
+      - id: p
+        run: |
+          read TL N ONLY TOPICS REFS < tools/voice/prod_run.txt
+          ARGS=""; [ -n "$ONLY" ] && [ "$ONLY" != "all" ] && ARGS="--only $ONLY"; [ -n "$TOPICS" ] && [ "$TOPICS" != "-" ] && ARGS="$ARGS --topics $TOPICS"
+          echo "refs=tools/voice/g3_ref/${REFS:-v2}" >> "$GITHUB_OUTPUT"
+          python3 tools/voice/g3_prod.py plan $TL $N /tmp/plan $ARGS
+          echo "tl=$TL" >> "$GITHUB_OUTPUT"
+          echo "parts=$(python3 -c "import json;print(json.dumps(list(range($N))))")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prod-plan
+          path: /tmp/plan/
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
+    env:
+      TL: ${{ needs.plan.outputs.tl }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/voice/
+            tools/ipa_g2p.py
+            words/data/read/
+            words/data/ipa/
+      - uses: actions/download-artifact@v4
+        with:
+          name: prod-plan
+          path: /tmp/plan
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Зависимости
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox espeak-ng
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts soundfile scipy praat-parselmouth
+          python3 -c "from huggingface_hub import snapshot_download as s; s('Qwen/Qwen3-TTS-12Hz-0.6B-Base'); s('facebook/wav2vec2-xlsr-53-espeak-cv-ft')"
+      - name: Озвучка (лучший из 3 дублей, перезапуск процесса каждые 20 записей — память Qwen3 растёт)
+        env:
+          THREADS: "4"
+          TQDM_DISABLE: "1"
+          TAKES: "3"
+        run: |
+          P=/tmp/plan/part_$(printf %02d ${{ matrix.part }}).json
+          python3 -c "import json,sys;L=json.load(open('$P'));[json.dump([x[:4] for x in L[i:i+20]],open(f'/tmp/c{i//20:04d}.json','w'),ensure_ascii=False) for i in range(0,len(L),20)]"
+          # время машины ограничено (6 ч): за 20 мин до конца — останавливаемся, готовое уходит в артефакт; недоделанное — следующим запуском
+          END=$(( $(date +%s) + 320*60 ))
+          for c in /tmp/c*.json; do
+            [ $(date +%s) -gt $END ] && { echo "время вышло на $c"; break; }
+            python3 tools/voice/g3_synth.py qwen_cl $TL /tmp/out --refs ${{ needs.plan.outputs.refs }} --list $c 2>&1 | grep -v pad_token | tail -n 2 || true
+          done
+      - name: Упаковка (темп и паузы уровня, mp3 по путям сайта)
+        if: always()
+        run: |
+          P=/tmp/plan/part_$(printf %02d ${{ matrix.part }}).json
+          python3 tools/voice/g3_prod.py pack /tmp/out/qwen_cl $P /tmp/site || true
+          cp /tmp/out/qwen_cl/meta_*.json /tmp/site/meta_${{ matrix.part }}.json || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prod-${{ needs.plan.outputs.tl }}-${{ matrix.part }}
+          path: /tmp/site/
+  merge:
+    needs: [plan, run]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/voice/
+            words/data/read/
+            words/audio/${{ needs.plan.outputs.tl }}/index.json
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: prod-${{ needs.plan.outputs.tl }}-*
+          path: /tmp/site
+          merge-multiple: true
+      - run: python3 tools/voice/g3_prod.py cover /tmp/site ${{ needs.plan.outputs.tl }} | tee /tmp/site/cover.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prod-${{ needs.plan.outputs.tl }}
+          path: /tmp/site/
