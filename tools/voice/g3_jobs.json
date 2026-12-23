@@ -1,29 +1,20 @@
 [
  {
-  "name": "fqb_v2_0",
+  "name": "fs_v2_0",
   "tl": "de",
   "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/de_fq_0.json",
+  "list": "tools/voice/g3_lists/de_fs_0.json",
   "dot": "",
   "takes": "3",
-  "chunk": "6"
+  "chunk": "5"
  },
  {
-  "name": "fqb_v2_1",
+  "name": "fs_v2_1",
   "tl": "de",
   "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/de_fq_1.json",
+  "list": "tools/voice/g3_lists/de_fs_1.json",
   "dot": "",
   "takes": "3",
-  "chunk": "6"
- },
- {
-  "name": "fqb_v2_2",
-  "tl": "de",
-  "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/de_fq_2.json",
-  "dot": "",
-  "takes": "3",
-  "chunk": "6"
+  "chunk": "5"
  }
 ]

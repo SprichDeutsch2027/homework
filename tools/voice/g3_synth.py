@@ -159,7 +159,7 @@ def main():
     mp = os.path.join(od, f"meta_{tl}.json")
     meta = json.load(open(mp)) if os.path.exists(mp) else {}
     tries = int(os.environ.get("TRIES", "3")) if kind.startswith("qwen") else 1
-    takes = int(os.environ.get("TAKES", "1")); ver = Verifier(tl) if takes > 1 else None
+    takes = int(os.environ.get("TAKES", "1")); extra = int(os.environ.get("EXTRA_Q", "3")); ver = Verifier(tl) if takes > 1 else None
     for it in (lst or items(tl)):
         iid, text, v = it[:3]
         if only and iid not in only: continue
@@ -170,7 +170,9 @@ def main():
         say = tts_text(text); say = say + "." if kind in DOT and "_w" in iid else say      # отдельное слово с точкой: без неё Chatterbox «договаривает» чужие слова
         try:
             best, pers, rises = None, [], []
-            for take in range(takes):
+            asks = bool(ver) and len(text.split()) > 2 and needs_rise(tl, text)
+            for take in range(takes + (extra if asks else 0)):
+                if take >= takes and max(rises) >= 2.0: break      # запасные дубли (EXTRA_Q) — только если вопрос «да / нет» ни разу не поднялся
                 n_try, cut = 0, None
                 word = len(text.split()) <= 2
                 for n_try in range(1, tries + 1):
@@ -182,7 +184,7 @@ def main():
                     a = cut_tail(a, sr, tl_); cut = tl_[0]
                 per = ver.per(text, a, sr) if ver else 0.0; pers.append(round(per, 3))
                 if ver and not word and needs_rise(tl, text): rises.append(round(ver.last_rise, 1))      # подъём в конце каждого дубля
-                if best is None or per < best[0]: best = (per, a, sr, n_try, cut)
+                if best is None or per < best[0] - 1e-9: best = (per, a, sr, n_try, cut)
                 if per <= (0.0 if word else 0.02): break      # при штрафе за вопрос без подъёма per ≥ 0,10 — дубли продолжаются
             per, a, sr, n_try, cut = best
         except Exception as e:
