@@ -75,6 +75,8 @@ def main():
             asm = bool(re.search(r"(?: / [^<]*){2,}<br[^>]*><span class=\"gap l", b)); pair = 'class="match"' in b      # вид — по разметке: у курсов номера разные
             story = (num in ({"1.5", "2.1"} if exam else STORY) and num != "1.6" or num == "1.6" and "fx-mail" not in b and "fx-odd" not in b and not exam or asm or 'class="slot"' in b) and not pair
             if story and P and "data-scene=" not in b and not chat: X("нет истории: добавь data-scene (кто, где, что случилось) и свяжи пункты")
+            if chat and P and "data-scene=" not in b: X("чат или письмо без сцены: в круге видна одна реплика — добавь data-scene (кто, где, что случилось)")
+            if re.search(r"Слово в нов", b) and P and not chat: X("отдельные фразы, а не разговор: нужны реплики p.fx-msg одного-двух героев (REGELN, раздел 2)")
             m = re.search(r'data-scene="([^"]*)"', b)
             if m and len(html.unescape(m.group(1))) > 52: W(f"сцена длинная ({len(html.unescape(m.group(1)))} знаков, до 45)")
             for k, (at, x) in enumerate(P, 1):
