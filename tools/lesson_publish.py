@@ -271,6 +271,14 @@ def main():
                 except Exception as e: print("род:", e)
             open(os.path.join(d, part + ".html"), "w", encoding="utf-8").write(pg_); meta[part] = True
             if x.drill and part in ("part3", "part4"): meta["drill"] = int(part[-1])
+    # 23.12 (решение преподавателя «улучшай везде»): упражнения Частей 1–2 — по правилам учебников (tools/uebungen/REGELN.md); только подсказка, выкладку не останавливает
+    if (x.part1 or x.part2) and meta.get("date", "") >= "2026-12-24" and not re.match(r"(gb|msa|rsa)", str(meta.get("id", ""))):
+        ps_ = [os.path.join(d, q + ".html") for q in ("part1", "part2") if os.path.exists(os.path.join(d, q + ".html"))]
+        lv_ = "Starter" if "starter" in (str(meta.get("level", "")) + str(meta.get("stufe", ""))).lower() else str(meta.get("level") or "A2")
+        r_ = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "uebungen", "ex_lint.py"), *ps_, "--level", lv_]
+                            + (["--exam"] if re.match(r"(dtz|epd|a2_)", str(meta.get("id", ""))) else []), capture_output=True, text=True)
+        if "✗" in r_.stdout and not r_.stdout.rstrip().endswith("✗ 0 · ⚠ 0"):
+            print("Упражнения по правилам учебников (tools/uebungen/REGELN.md) — «✗» исправь на странице и в ключах и выложи снова той же командой:\n" + r_.stdout.rstrip())
     if x.extra:
         ex = meta.setdefault("extra", [])
         title = x.extra_title or os.path.splitext(os.path.basename(x.extra))[0]

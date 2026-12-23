@@ -25,6 +25,12 @@
                                  Раскрытая карточка идёт шагами: слова → «скажи целиком» → вопрос → вопрос; виден всегда ОДИН шаг, новый появляется, когда прежний исчез.
                                  Состояние — FS["b<упр>:<пункт>"] (биты: вариант*4 + сочетание) и FS["s<упр>:<пункт>"] (вариант*16 + шаг), канал gm:send.
                                  Повторное нажатие — обратно. Выбор хранит и пересылает собеседнику слой interact.py (S.p) — переворот общий.
+  .it[data-scene="📍 …"]      — история упражнения (23.12, правила — tools/uebungen/REGELN.md): в круге над пунктом — строка сцены (кто, где, что случилось),
+                                 потому что задание упражнения в круге не видно. На обычной странице — один раз, над первым пунктом.
+  p.fx-step                   — шаг истории (2.1, 2.3, 2.5): в круге над пунктом бледно видна предыдущая реплика или собранное предложение.
+  p.fx-find > span.fx-src     — 2.0 «Найди в тексте»: строка Текста 1.3 на «бумаге»; выбранный вариант подсвечивается маркером прямо в этой строке
+                                 (правильно или нет — слой не говорит).
+  p.fx-odd                    — «Что лишнее»: выбранный вариант зачёркивается.
   слова рамки (ia-chip) и слова с артиклем в .fx-g — цветная метка рода.
 Вместе (видеоурок, mn.js): состояние кнопок 🫥 и ручной переворот карточек идут каналом «gm:send» / «gm:recv» ({fx: {…}}).
 Пример: python3 fx_layer.py part1.html part2.html part3.html   (после interact.py, перед публикацией)
@@ -109,6 +115,15 @@ CSS = r'''.page .it>p.fx-say{width:470px;max-width:100%;box-sizing:border-box}
 .fx-mail .fx-prev{border-color:#EAD9B6;color:#8A7A58;font-family:Georgia,serif}
 .fx-prev i{font-style:normal;color:#7357F6;font-weight:600}
 @media print{.fx-prev{display:none!important}}
+.fx-scn{display:block;width:fit-content;max-width:100%;margin:0 auto 9px;padding:4px 13px;border-radius:999px;background:linear-gradient(180deg,#F6F3FF,#ECE7FF);color:#5B47C9;font:600 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;box-shadow:inset 0 0 0 1px rgba(115,87,246,.16)}
+.fx-scn:has(~.fx-prev){display:none}
+.fx-find{line-height:1.6}
+.fx-src{display:block;width:fit-content;max-width:100%;margin:2px 0 10px;padding:10px 16px;border-left:3px solid #E7C98B;border-radius:4px 12px 12px 4px;background:#FFFDF6;box-shadow:0 6px 18px rgba(120,90,30,.09);font-family:Georgia,"Times New Roman",serif;color:#3E382C}
+.fx-src mark{padding:1px 3px;margin:0 -3px;border-radius:5px;color:inherit;background:linear-gradient(100deg,rgba(255,214,94,.25),#FFDF7E 12%,#FFE79B 88%,rgba(255,214,94,.3)) no-repeat 0 0/0 100%;animation:fxMark .45s .05s cubic-bezier(.3,.8,.3,1) forwards}
+@keyframes fxMark{to{background-size:100% 100%}}
+.fx-odd .ia-opt.on{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#DC3F5B}
+@media (prefers-reduced-motion:reduce){.fx-src mark{animation:none;background-size:100% 100%}}
+@media print{.fx-src{box-shadow:none}.fx-src mark{background:none}}
 .fx-bc{position:relative;display:inline-flex;align-items:center;gap:6px;padding:4px 11px 4px 9px;border-radius:999px;border:1.5px solid #E7C98B;background:#fff;color:#3A3326;font:inherit;font-size:.9em;font-weight:500;line-height:1.35;text-align:left;cursor:pointer;box-shadow:0 3px 10px rgba(185,130,30,.13);opacity:0;transform:translateY(10px) scale(.92);animation:fxBcIn .5s cubic-bezier(.2,.9,.3,1.25) forwards;animation-delay:var(--d,0s);transition:border-color .2s,box-shadow .25s,background .3s}
 .fx-bc:hover,.fx-bc:focus-visible{border-color:#E39A2D;box-shadow:0 6px 16px rgba(227,154,45,.28);outline:none}
 .fx-bc .be{font-size:1.15em}
@@ -267,25 +282,39 @@ JS = r'''(function () {
   function gAll() { Array.prototype.forEach.call(document.querySelectorAll(".ia-chip,.fx-g"), function (c) { var a = gender(c.textContent); if (a) { c.setAttribute("data-fxg", a); c.style.setProperty("--fxg", GC[a]) } }) }
 
   /* ---------- связная история в круге: предыдущая реплика / строка письма над текущей ---------- */
-  function plain(p) { var c = p.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll(".n,.fx-prev,.mh,.who,.fx-eye,.au,button"), function (x) { x.remove() });
-    var ml = p.classList.contains("fx-mail"), fix = "";
+  function plain(p) { var c = p.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll(".ia-pick"), function (k) { var o = k.querySelector(".ia-opt.on"); k.replaceWith(o ? "\u0001" + o.textContent.trim() + "\u0002" : "…") });
+    Array.prototype.forEach.call(c.querySelectorAll(".n,.fx-prev,.fx-scn,.mh,.who,.fx-eye,.au,button"), function (x) { x.remove() });
+    var ml = p.classList.contains("fx-mail"), asm = p.classList.contains("fx-step") && p.querySelector(".gap.l"), fix = "";
+    if (asm) { var cs = asm.querySelectorAll(".ia-chip"), av = (cs.length ? Array.prototype.map.call(cs, function (x) { return x.textContent.trim() }).join(" ") : asm.textContent || "").replace(/\s+/g, " ").trim(); return av ? "\u0001" + av + "\u0002" : "" }
     Array.prototype.forEach.call(c.querySelectorAll(".gap"), function (g, k) { var v = ((p.querySelectorAll(".gap")[k] || {}).textContent || "").trim();
       if (ml && g.classList.contains("l")) { if (v) fix = v; g.remove(); return } g.replaceWith(v ? "\u0001" + v + "\u0002" : "…") });
     if (fix) return "\u0001" + fix + "\u0002";
     return (c.textContent || "").replace(/\s+/g, " ").trim() }
   function esc(x) { return x.replace(/[&<>]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[m] }) }
-  function prevAll() { Array.prototype.forEach.call(document.querySelectorAll(".it"), function (it) {
-      var ps = Array.prototype.filter.call(it.children, function (x) { return x.matches && x.matches("p.fx-msg,p.fx-mail") });
+  function scene(it) { var s = it.getAttribute("data-scene"); if (!s) return; var first = true;
+    Array.prototype.forEach.call(it.children, function (p) { if (p.tagName !== "P" || !p.querySelector(":scope > .n")) return;
+      var vis = p.offsetParent && getComputedStyle(p).display !== "none", c = p.querySelector(":scope > .fx-scn"), want = vis ? first : false; if (vis) first = false;
+      if (!want) { if (c) c.remove(); return }
+      if (!c) { c = document.createElement("span"); c.className = "fx-scn"; c.textContent = s; p.insertBefore(c, p.firstChild) } }) }
+  function srcAll() { Array.prototype.forEach.call(document.querySelectorAll("p.fx-find"), function (p) { var s = p.querySelector(".fx-src"), o = p.querySelector(".ia-opt.on"); if (!s) return;
+      if (s.__t == null) s.__t = s.textContent; var w = o ? o.textContent.replace(/^[^\p{L}\d]+/u, "").trim() : ""; if (s.__w === w) return; s.__w = w;
+      var i = -1; if (w) { var m = new RegExp("(^|[^\\p{L}])(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![\\p{L}])", "u").exec(s.__t); if (m) i = m.index + m[1].length }
+      if (i < 0) { s.textContent = s.__t; return }
+      s.textContent = ""; s.appendChild(document.createTextNode(s.__t.slice(0, i))); var k = document.createElement("mark"); k.textContent = w; s.appendChild(k); s.appendChild(document.createTextNode(s.__t.slice(i + w.length))) }) }
+  function prevAll() { srcAll();  Array.prototype.forEach.call(document.querySelectorAll(".it"), function (it) {
+      var ps = Array.prototype.filter.call(it.children, function (x) { return x.matches && x.matches("p.fx-msg,p.fx-mail,p.fx-step") });
+      scene(it);
       ps.forEach(function (p, k) { var g = p.querySelector(":scope > .fx-prev"); if (!k) { if (g) g.remove(); return }
         var pr = ps[k - 1], hid = !pr.offsetParent || getComputedStyle(pr).display === "none";
         if (!hid) { if (g) g.remove(); return }
         var who = pr.querySelector(".who"), txt = esc(plain(pr)).replace(/\u0001/g, "<i>").replace(/\u0002/g, "</i>");
+        if (!txt) { if (g) g.remove(); return }
         var html = (who ? "<b>" + esc(who.textContent) + "</b>" : "↑ ") + txt;
         if (!g) { g = document.createElement("span"); g.className = "fx-prev"; var n = p.querySelector(":scope > .n"); p.insertBefore(g, n ? n.nextSibling : p.firstChild) }
         if (g.innerHTML !== html) g.innerHTML = html }) }) }
   var pvT = 0; function prevSoon() { clearTimeout(pvT); pvT = setTimeout(prevAll, 120) }
   ["click", "keyup", "input", "ia:change", "gm:recv"].forEach(function (ev) { document.addEventListener(ev, prevSoon, true) });
-  setInterval(function () { if (!document.hidden && document.querySelector(".fx-msg,.fx-mail")) prevAll() }, 900);
+  setInterval(function () { if (!document.hidden && document.querySelector(".fx-msg,.fx-mail,.fx-step,.it[data-scene]")) prevAll() }, 900);
   /* ---------- клики ---------- */
   document.addEventListener("click", function (e) {
     var t = e.target; if (!t.closest) return;
@@ -301,7 +330,7 @@ JS = r'''(function () {
     if (m.fx.all) { } save(); paintAll(); cardsAll(); pickAll() });
   document.addEventListener("gm:link", function () { var o = {}; Object.keys(FS).forEach(function (k) { o[k] = FS[k] }); if (Object.keys(o).length) send(o) });
   /* ---------- запуск и слежение (круг сайта, слой interact.py) ---------- */
-  var busy = false; function all() { if (busy) return; busy = true; try { paintAll(); cardsAll(); pickAll(); kAll(); gAll() } finally { busy = false } }
+  var busy = false; function all() { if (busy) return; busy = true; try { paintAll(); cardsAll(); pickAll(); kAll(); gAll(); prevSoon() } finally { busy = false } }
   var tm; try { new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(all, 120) }).observe(document.body, { childList: true, subtree: true, characterData: true }) } catch (e) { }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", all); else all();
   document.addEventListener("ia:ready", all);
@@ -342,9 +371,11 @@ def report(path):
     out = []
     for m in re.finditer(r'<span class="num">([\d.]+)</span>(.*?)(?=<span class="num">|$)', t, re.S):
         b = m.group(2); k = []
-        if 'class="fx-f' in b: k.append(f"исчезающая опора ({b.count('class=\"fx-f')})")
+        if 'class="fx-f"' in b: k.append(f"исчезающая опора ({b.count('class=\"fx-f\"')})")
         if 'class="fx-say' in b: k.append(f"карточки-ответы ({b.count('class=\"fx-say')})")
         if 'data-b="' in b: k.append(f"ветки ({b.count('data-b=')})")
+        if 'data-scene="' in b: k.append("история")
+        if 'class="fx-find' in b: k.append(f"находка в тексте ({b.count('class=\"fx-find')})")
         nq = len(re.findall(r'<p\b[^>]*\sdata-q="', b))
         if nq: k.append(f"вопросы ({nq})")
         k += leaks(b)

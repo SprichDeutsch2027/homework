@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Проверка упражнений урока по правилам учебников (23.12.2026, решение преподавателя; правила — REGELN.md рядом).
+Смотрит только то, что видно программе: история, форма выдаёт ответ, длина, части, строка 2.0 из Текста, число пунктов.
+  python3 ex_lint.py part1.html [part2.html …] --level A1|A2|B1|B2|C1|Starter [--exam]
+--exam — курсы с форматом экзамена (Goethe, DTZ, ЕПД): число пунктов и порядок 2.0 / 📌 не проверяются.
+«✗» — исправить пункт и запустить снова (код выхода 1), «⚠» — посмотреть и решить.
+"""
+import re, sys, html
+
+STORY = {"1.5", "1.6", "2.1", "2.3", "2.4", "2.5"}
+N = {"1.5": 6, "1.6": 4, "2.0": 3, "2.1": 6, "2.3": 6, "2.4": 6, "2.5": 6, "2.6": 6, "2.8": 4}
+NS = {"1.5": 4, "2.0": 3, "2.1": 4, "2.4": 4, "2.5": 4, "2.6": 4, "2.8": 4}
+ART = set("der die das den dem des ein eine einen einem einer the a an my your his her our their this that mein meine meinen dein deine sein seine ihr ihre unser unsere".split())
+PREP = set("in im ins an am ans auf aus bei beim mit nach vor zu zum zur von vom für gegen über um unter neben at on for with to from of by into about".split())
+CONJ = set("und oder aber wenn weil dass ob als sonst trotzdem außerdem and or but because if when".split())
+
+
+def clean(t):
+    t = re.sub(r"<!--(ia|fx)-layer-->.*?<!--/\1-layer-->|<script.*?</script>|<style.*?</style>|<svg.*?</svg>|<!--.*?-->", "", t, flags=re.S)
+    return re.sub(r'data:image[^"]*', "", t)
+
+
+def txt(s):
+    s = re.sub(r"<span class=\"(?:n|emo|mh|who|sn|hint)\">.*?</span>", " ", s, flags=re.S)
+    s = re.sub(r'<span class="gap[^"]*"[^>]*></span>', " ___ ", s)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
+
+
+def words(s): return re.findall(r"[^\W\d_]+(?:['’-][^\W\d_]+)*", s)
+def norm(s): return " ".join(w.lower() for w in re.findall(r"[^\W_]+|___", s))
+
+
+def shape(e, lang):
+    w = words(e)
+    if not w: return "?"
+    a = w[0].lower()
+    if a in ART: return "артикль"
+    if a in PREP: return "предлог"
+    if a in CONJ: return "союз"
+    if lang == "de":
+        if len(w) == 1: return "одно слово"
+        return "с большой буквы" if w[0][0].isupper() else "глагол/прочее"
+    return "прочее"
+
+
+def exercises(t):
+    for m in re.finditer(r'<span class="num">([^<]+)</span>(.*?)(?=<div class="ex[ "]|<div class="(?:sec|lvl|rule|foot|lnav)[ "]|$)', t, re.S):
+        yield m.group(1).strip(), m.group(2), m.start()
+
+
+def items(b): return re.findall(r'<p\b([^>]*)>(.*?)</p>', b, re.S)
+
+
+def main():
+    a = sys.argv[1:]
+    if not a or a[0] in ("-h", "--help"): sys.exit(__doc__)
+    level, files, exam, i = "A2", [], False, 0
+    while i < len(a):
+        if a[i] == "--level": level = a[i + 1]; i += 2; continue
+        if a[i] == "--exam": exam = True; i += 1; continue
+        files.append(a[i]); i += 1
+    starter = level.lower().startswith("st"); lim = 9 if starter or level.upper().startswith("A1") else 13 if level.upper() in ("A2", "B1") else 16
+    want = NS if starter else N; bad = warn = 0; source = ""
+    for f in files:
+        t = clean(open(f, encoding="utf-8").read()); out = []
+        lang = "en" if len(re.findall(r"\b(?:the|is|are|you)\b", txt(t))) > len(re.findall(r"\b(?:der|die|das|ist|und)\b", txt(t))) else "de"
+        rule = t.find('<div class="rule')
+        for num, b, pos in exercises(t):
+            def X(s, num=num): out.append(("✗", num, s))
+            def W(s, num=num): out.append(("⚠", num, s))
+            P = [(at, x) for at, x in items(b) if 'class="n"' in x]
+            if num in ("1.3", "1.2", "П", "1.9", "1.1"): source += " " + txt(b)
+            if num in want and P and not exam and len(P) != want[num]: W(f"пунктов {len(P)}, по правилам {want[num]}")
+            chat = "fx-msg" in b or "fx-mail" in b
+            if num in STORY and P and "data-scene=" not in b and not chat: X("нет истории: добавь data-scene (кто, где, что случилось) и свяжи пункты")
+            m = re.search(r'data-scene="([^"]*)"', b)
+            if m and len(html.unescape(m.group(1))) > 52: W(f"сцена длинная ({len(html.unescape(m.group(1)))} знаков, до 45)")
+            for k, (at, x) in enumerate(P, 1):
+                s = txt(x); q = re.search(r"\[([^\[\]]*/[^\[\]]*)\]", s)
+                if q and num in ("2.0", "2.1", "1.6"):
+                    o = [z.strip() for z in q.group(1).split("/")]
+                    L = [len(z) for z in o]
+                    if num == "2.1" and max(L) > 2.6 * max(1, min(L)) and max(L) - min(L) > 6: W(f"п. {k}: варианты разной длины — {o}")
+                    if len(set(z.lower() for z in o)) < len(o): X(f"п. {k}: варианты повторяются")
+                    src = re.search(r'class="fx-src">(.*?)</span>', x, re.S)
+                    if num == "2.0" and src:
+                        line = norm(txt(src.group(1)))
+                        for z in o:
+                            if norm(z) not in line: X(f"п. {k}: варианта «{z}» нет в строке из Текста — маркер его не покажет")
+                        if source:
+                            pat = [re.escape(w) for w in line.split()]; S = norm(source).split(); L2 = line.split(); ok = False
+                            for j in range(len(S) - len(L2) + 1):
+                                if all(S[j + d] in (L2[d], "___") for d in range(len(L2))): ok = True; break
+                            if not ok: X(f"п. {k}: этой строки нет в Тексте 1.3 / Части 1 дословно")
+                if num == "2.5":
+                    body = re.split(r"<br", x)[0]; parts = [z.strip() for z in txt(body).split(" / ") if z.strip()]
+                    if len(parts) < 3: continue
+                    if any(re.search(r"[.!,]$", z) for z in parts): X(f"п. {k}: знак препинания у части выдаёт место")
+                    if len(parts) > (9 if level[:1] in "BC" else 7): W(f"п. {k}: частей {len(parts)} — много")
+                    continue
+                if num in STORY | {"2.0"} and not chat:
+                    s = txt(re.sub(r'<span class="fx-src">.*?</span>', " ", x, flags=re.S))      # цитата из Текста в длину пункта не входит
+                    for rep in re.split(r"[■▲●]", s):
+                        n = len(words(re.sub(r"\[[^\]]*\]", "x", rep)))
+                        if n > lim + 3: W(f"п. {k}: длинный ({n} слов, до {lim})")
+                if num == "2.4" and "class=\"slot\"" not in x: W(f"п. {k}: нет мест ①②③")
+            if num == "2.0" and not exam:
+                if "fx-src" not in b: X("нет строк из Текста: 2.0 — «Найди в тексте» (REGELN, раздел 2)")
+                if rule >= 0 and pos > rule: X("2.0 стоит после 📌, а должно быть до: сначала находка, потом таблица")
+            if num in ("1.2", "2.6"):
+                E = [txt(x) for x in re.findall(r'<div><span class="n">[a-l]\.</span>(.*?)</div>', b, re.S)]
+                G = len(re.findall(r'<div><span class="n">\d+\.</span>', b))
+                if E:
+                    qn = [e for e in E if e.endswith("?")]
+                    if len(qn) == 1: X(f"конец с «?» один — ответ виден по знаку: «{qn[0]}»")
+                    sh = [shape(e, lang) for e in E]
+                    one = [e for e, z in zip(E, sh) if sh.count(z) == 1]
+                    if one and len(set(sh)) > 1: W("другая форма, чем у остальных концов, — не видно ли ответ без смысла: " + "; ".join(f"«{e}»" for e in one[:4]))
+                    ln = sorted(len(e) for e in E); med = ln[len(ln) // 2]
+                    if ln[-1] > 2.3 * med and ln[-1] - med > 14: W(f"один конец намного длиннее остальных: «{max(E, key=len)}»")
+                    if num == "2.6" and not exam and G != want["2.6"]: W(f"начал {G}, по правилам {want['2.6']}")
+                    if num == "2.6" and not exam and G == len(E): W("нет лишнего конца-близнеца (тот же смысл, неверная форма)")
+        if not exam and rule >= 0 and '"num">2.0<' not in t: out.append(("⚠", "📌", "нет 2.0 «Найди в тексте»"))
+        print(f"{f}: " + ("чисто" if not out else ""))
+        for s, n, m in out: print(f"  {s} {n}: {m}"); bad += s == "✗"; warn += s == "⚠"
+    print(f"Итого: ✗ {bad} · ⚠ {warn}"); sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__": main()
