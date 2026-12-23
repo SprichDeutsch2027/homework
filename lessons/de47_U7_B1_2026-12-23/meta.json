@@ -1,0 +1,311 @@
+{
+ "slug": "de47_U7_B1_2026-12-23",
+ "date": "2026-12-23",
+ "date_h": "23.12.2026",
+ "id": "de47_U7",
+ "level": "B1",
+ "title": "Weihnachten & Silvester · урок 7",
+ "stufe": "B1",
+ "lang": "ru",
+ "sex": "m",
+ "part1": true,
+ "words": [
+  {
+   "w": "die Kerze",
+   "f": "die Kerzen",
+   "tr": "свеча",
+   "ex": "Die Kerze brennt noch.",
+   "ext": "Свеча ещё горит.",
+   "k": "c"
+  },
+  {
+   "w": "das Feuerwerk",
+   "f": "die Feuerwerke",
+   "tr": "фейерверк, салют",
+   "ex": "Das Feuerwerk beginnt um zwölf.",
+   "ext": "Салют начинается в двенадцать.",
+   "k": "c"
+  },
+  {
+   "w": "die Krippe",
+   "f": "die Krippen",
+   "tr": "рождественский вертеп",
+   "ex": "Die Krippe steht unter dem Baum.",
+   "ext": "Вертеп стоит под ёлкой.",
+   "k": "c"
+  },
+  {
+   "w": "gemütlich",
+   "tr": "уютный, уютно",
+   "ex": "Bei euch ist es so gemütlich!",
+   "ext": "У вас так уютно!",
+   "k": "c"
+  },
+  {
+   "w": "die Bescherung",
+   "f": "die Bescherungen",
+   "tr": "раздача подарков в сочельник",
+   "ex": "Die Bescherung ist um sechs.",
+   "ext": "Подарки раздают в шесть.",
+   "k": "c"
+  },
+  {
+   "w": "der Lebkuchen",
+   "f": "die Lebkuchen",
+   "tr": "(рождественский) пряник",
+   "ex": "Der Lebkuchen riecht nach Zimt.",
+   "ext": "Пряник пахнет корицей.",
+   "k": "c"
+  },
+  {
+   "w": "der Adventskranz",
+   "f": "die Adventskränze",
+   "tr": "адвент-венок с четырьмя свечами",
+   "ex": "Der Adventskranz hat vier Kerzen.",
+   "ext": "На адвент-венке четыре свечи.",
+   "k": "c"
+  },
+  {
+   "w": "das Christkind (nur Singular)",
+   "tr": "младенец Христос (приносит подарки)",
+   "ex": "Mia glaubt noch an das Christkind.",
+   "ext": "Миа ещё верит, что подарки приносит Христос.",
+   "k": "c"
+  },
+  {
+   "w": "der Böller",
+   "f": "die Böller",
+   "tr": "петарда",
+   "ex": "Der Böller war sehr laut.",
+   "ext": "Петарда была очень громкая.",
+   "k": "c"
+  },
+  {
+   "w": "knallen",
+   "f": "hat geknallt",
+   "tr": "громко хлопать, взрываться",
+   "ex": "An Silvester knallt es überall.",
+   "ext": "В новогоднюю ночь везде грохочет.",
+   "k": "c"
+  },
+  {
+   "w": "die Weihnachtsfeier",
+   "f": "die Weihnachtsfeiern",
+   "tr": "рождественский праздник, корпоратив",
+   "ex": "Unsere Weihnachtsfeier war lustig.",
+   "ext": "Наш рождественский праздник был весёлым.",
+   "k": "c"
+  },
+  {
+   "w": "gute Vorsätze (der Vorsatz)",
+   "tr": "хорошие намерения (на новый год)",
+   "ex": "Hast du gute Vorsätze?",
+   "ext": "У тебя есть планы на новый год?",
+   "k": "c"
+  },
+  {
+   "w": "der Stollen",
+   "f": "die Stollen",
+   "tr": "штоллен, рождественский кекс",
+   "ex": "Der Stollen schmeckt mit Butter.",
+   "ext": "Штоллен вкусен с маслом.",
+   "k": "c"
+  },
+  {
+   "w": "läuten",
+   "f": "hat geläutet",
+   "tr": "звонить (о колоколах)",
+   "ex": "Die Glocken läuten am Abend.",
+   "ext": "Колокола звонят вечером.",
+   "k": "c"
+  },
+  {
+   "w": "der Weihnachtsstern",
+   "f": "die Weihnachtssterne",
+   "tr": "пуансеттия, рождественская звезда",
+   "ex": "Der Weihnachtsstern braucht wenig Wasser.",
+   "ext": "Пуансеттии нужно мало воды.",
+   "k": "c"
+  },
+  {
+   "w": "der Teddybär",
+   "f": "die Teddybären (n-Dekl.: den Teddybären)",
+   "tr": "плюшевый мишка",
+   "ex": "Der Teddybär ist weich.",
+   "ext": "Плюшевый мишка мягкий.",
+   "k": "s"
+  },
+  {
+   "w": "die Weihnachtskarte",
+   "f": "die Weihnachtskarten",
+   "tr": "рождественская открытка",
+   "ex": "Ich schreibe eine Weihnachtskarte.",
+   "ext": "Я пишу рождественскую открытку.",
+   "k": "s"
+  },
+  {
+   "w": "die Silvesterparty",
+   "f": "die Silvesterpartys",
+   "tr": "новогодняя вечеринка",
+   "ex": "Die Silvesterparty ist bei Tim.",
+   "ext": "Новогодняя вечеринка у Тима.",
+   "k": "s"
+  },
+  {
+   "w": "wichteln",
+   "f": "hat gewichtelt",
+   "tr": "играть в «Тайного Санту»",
+   "ex": "Wir wichteln in der Klasse.",
+   "ext": "Мы играем в классе в «Тайного Санту».",
+   "k": "s"
+  },
+  {
+   "w": "das Raclette",
+   "f": "die Raclettes",
+   "tr": "раклет (сыр, который плавят за столом)",
+   "ex": "Heute gibt es Raclette.",
+   "ext": "Сегодня будет раклет.",
+   "k": "s"
+  },
+  {
+   "w": "der Weihnachtsstress (nur Singular)",
+   "tr": "предрождественская суета",
+   "ex": "Der Weihnachtsstress ist vorbei.",
+   "ext": "Предрождественская суета позади.",
+   "k": "s"
+  },
+  {
+   "w": "der Christbaumschmuck (nur Singular)",
+   "tr": "ёлочные украшения",
+   "ex": "Der Christbaumschmuck ist aus Holz.",
+   "ext": "Ёлочные украшения из дерева.",
+   "k": "s"
+  },
+  {
+   "w": "das Bleigießen (nur Singular)",
+   "tr": "гадание на расплавленном металле",
+   "ex": "Beim Bleigießen lachen alle.",
+   "ext": "Во время гадания все смеются.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "die Kerze",
+   "uk": "свічка",
+   "ru": "свеча"
+  },
+  {
+   "w": "das Feuerwerk",
+   "uk": "феєрверк, салют",
+   "ru": "фейерверк, салют"
+  },
+  {
+   "w": "die Krippe",
+   "uk": "різдвяний вертеп",
+   "ru": "рождественский вертеп"
+  },
+  {
+   "w": "gemütlich",
+   "uk": "затишний, затишно",
+   "ru": "уютный, уютно"
+  },
+  {
+   "w": "die Bescherung",
+   "uk": "роздавання подарунків на Святвечір",
+   "ru": "раздача подарков в сочельник"
+  },
+  {
+   "w": "der Lebkuchen",
+   "uk": "(різдвяний) пряник",
+   "ru": "(рождественский) пряник"
+  },
+  {
+   "w": "der Adventskranz",
+   "uk": "адвент-вінок",
+   "ru": "адвент-венок"
+  },
+  {
+   "w": "das Christkind",
+   "uk": "немовля Христос (приносить подарунки)",
+   "ru": "младенец Христос (приносит подарки)"
+  },
+  {
+   "w": "der Böller",
+   "uk": "петарда",
+   "ru": "петарда"
+  },
+  {
+   "w": "knallen",
+   "uk": "гучно бахкати",
+   "ru": "громко хлопать, взрываться"
+  },
+  {
+   "w": "die Weihnachtsfeier",
+   "uk": "різдвяне свято, корпоратив",
+   "ru": "рождественский праздник, корпоратив"
+  },
+  {
+   "w": "gute Vorsätze",
+   "uk": "добрі наміри (на новий рік)",
+   "ru": "хорошие намерения (на новый год)"
+  },
+  {
+   "w": "der Stollen",
+   "uk": "штолен, різдвяний кекс",
+   "ru": "штоллен, рождественский кекс"
+  },
+  {
+   "w": "läuten",
+   "uk": "дзвонити (про дзвони)",
+   "ru": "звонить (о колоколах)"
+  },
+  {
+   "w": "der Weihnachtsstern",
+   "uk": "пуансетія",
+   "ru": "пуансеттия"
+  },
+  {
+   "w": "der Teddybär",
+   "uk": "плюшевий ведмедик",
+   "ru": "плюшевый мишка"
+  },
+  {
+   "w": "die Weihnachtskarte",
+   "uk": "різдвяна листівка",
+   "ru": "рождественская открытка"
+  },
+  {
+   "w": "die Silvesterparty",
+   "uk": "новорічна вечірка",
+   "ru": "новогодняя вечеринка"
+  },
+  {
+   "w": "wichteln",
+   "uk": "грати в «Таємного Санту»",
+   "ru": "играть в «Тайного Санту»"
+  },
+  {
+   "w": "das Raclette",
+   "uk": "раклет",
+   "ru": "раклет"
+  },
+  {
+   "w": "der Weihnachtsstress",
+   "uk": "передріздвяна метушня",
+   "ru": "предрождественская суета"
+  },
+  {
+   "w": "der Christbaumschmuck",
+   "uk": "ялинкові прикраси",
+   "ru": "ёлочные украшения"
+  },
+  {
+   "w": "das Bleigießen",
+   "uk": "ворожіння на розплавленому металі",
+   "ru": "гадание на расплавленном металле"
+  }
+ ]
+}
