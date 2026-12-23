@@ -33,10 +33,10 @@ import hashlib, argparse, datetime, html, json, os, re, subprocess, sys
 SITE = "https://sprichdeutsch2027.github.io/homework/"
 L = {"uk": {"back": "Уроки", "part": "Частина", "parts": "Сторінка уроку",
             "hw": "Домашнє завдання", "hws": "Тест — результат одразу йде викладачеві", "soon": "скоро", "copy": "🔗 Копіювати", "copied": "Скопійовано ✓",
-            "open": "Відкрити", "page": "Сторінка уроку", "next": "Далі", "hw_next": "Далі: домашнє завдання →", "extra": "Додатково", "drill": "🎯 Тренування правил"},
+            "open": "Відкрити", "page": "Сторінка уроку", "next": "Далі", "hw_next": "Далі: домашнє завдання →", "extra": "Додатково", "read": "Читай далі: текст і слова до теми, 7–10 хвилин", "drill": "🎯 Тренування правил"},
      "ru": {"back": "Уроки", "part": "Часть", "parts": "Страница урока",
             "hw": "Домашнее задание", "hws": "Тест — результат сразу уходит преподавателю", "soon": "скоро", "copy": "🔗 Копировать", "copied": "Скопировано ✓",
-            "open": "Открыть", "page": "Страница урока", "next": "Дальше", "hw_next": "Дальше: домашнее задание →", "extra": "Дополнительно", "drill": "🎯 Тренировка правил"}}
+            "open": "Открыть", "page": "Страница урока", "next": "Дальше", "hw_next": "Дальше: домашнее задание →", "extra": "Дополнительно", "read": "Читай дальше: текст и слова к теме, 7–10 минут", "drill": "🎯 Тренировка правил"}}
 
 
 def git(repo, *a):
@@ -175,6 +175,7 @@ h1{{font:700 clamp(28px,5.6vw,44px)/1.08 'Unbounded','Onest',sans-serif;letter-s
 <h1>{e(meta['title'])}</h1><p class="meta">{e(sub)}</p>
 {"".join(card(i, f"p{i}", f"{t['part']} {i}", t["drill"] if meta.get("drill") == i else "", meta.get(f'part{i}') and f'part{i}.html') for i in range(1, meta.get('nparts', 2) + 1))}
 {"".join(card("+", "x", e(x["title"]), t["extra"], x["file"]) for x in meta.get("extra", []))}
+{card("📚", "r", e(meta["read"]["t"]), t["read"], "../../lesen.html?l=" + meta["slug"]) if meta.get("read") else ""}
 {card('✓', "hw", t['hw'], t['hws'], meta.get('hw'), 'hw')}
 </main>
 <script>document.querySelectorAll(".cp").forEach(b=>b.onclick=async()=>{{const u=new URL(b.dataset.href,location.href).href,t=b.textContent;
@@ -219,6 +220,7 @@ def main():
     a.add_argument("--drill", action="store_true", help="выкладываемая часть (--part3 или --part4) — страница «Тренировка правил»: подпись на странице урока")
     a.add_argument("--extra", help="дополнительная страница к уроку (доп. упражнения): на странице урока — карточка «+» после частей")
     a.add_argument("--extra-title", default="", help="название дополнительной страницы на карточке; та же — заменяет прежнюю")
+    a.add_argument("--read", help="📚 «Читай далі»: read.json (tools/read_build.py); mp3 — из папки read_audio рядом с ним")
     a.add_argument("--extra-open", action="store_true", help="дополнительная страница открыта всем, без замка «после домашки» (meta.extra[].open)")
     a.add_argument("--state", default="site_lesson.json", help="где запомнить адрес урока между частями (в текущей папке)")
     a.add_argument("--nav", choices=["on", "off"], help="кнопки перехода между частями и к домашнему (по умолчанию on у всех уроков)")
@@ -279,6 +281,19 @@ def main():
                             + (["--exam"] if re.match(r"(dtz|epd|a2_|bd)", str(meta.get("id", ""))) else []), capture_output=True, text=True)
         if "✗" in r_.stdout and not r_.stdout.rstrip().endswith("✗ 0 · ⚠ 0"):
             print("Упражнения по правилам учебников (tools/uebungen/REGELN.md) — «✗» исправь на странице и в ключах и выложи снова той же командой:\n" + r_.stdout.rstrip())
+    if x.read:      # 23.12: текст после урока — страница lesen.html?l=<slug>
+        import read_build, glob as g_, shutil
+        rd = json.load(open(x.read, encoding="utf-8")); E_, W_ = read_build.lint(rd, [w["w"] for w in meta.get("words") or []])
+        for m_ in E_ + W_: print("  ⚠ Читай далі:", m_)
+        if E_: sys.exit("Читай далі: исправь ошибки в " + x.read)
+        json.dump(rd, open(os.path.join(d, "read.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        for f_ in g_.glob(os.path.join(d, "read_*.mp3")): os.remove(f_)
+        A_ = [os.path.join(os.path.dirname(os.path.abspath(x.read)), "read_audio", f"read_{i}.mp3") for i in range(1, len(rd["p"]) + 1)]; n_ = 0
+        for f_ in A_:
+            if not os.path.exists(f_): break
+            shutil.copy(f_, d); n_ += 1
+        if n_ < len(A_): print(f"  ⚠ Читай далі: записей {n_} из {len(A_)} — остальное прочитает голос браузера")
+        meta["read"] = {"t": rd["title"], "a": n_, "v": (meta.get("read") or {}).get("v", 0) + 1}
     if x.extra:
         ex = meta.setdefault("extra", [])
         title = x.extra_title or os.path.splitext(os.path.basename(x.extra))[0]
@@ -355,7 +370,7 @@ def main():
     lp = os.path.join(x.repo, "lessons.json")
     ls = json.load(open(lp, encoding="utf-8")) if os.path.exists(lp) else []
     ls = [l for l in ls if l.get("slug") != slug]
-    ls.insert(0, {k: meta.get(k) for k in ("slug", "title", "stufe", "level", "date", "date_h", "lang", "part1", "part2", "part3", "part4", "hw", "sec", "for") if meta.get(k) is not None})
+    ls.insert(0, {k: meta.get(k) for k in ("slug", "title", "stufe", "level", "date", "date_h", "lang", "part1", "part2", "part3", "part4", "hw", "sec", "for", "read") if meta.get(k) is not None})
     ls.sort(key=lambda l: l.get("date", ""), reverse=True)
     json.dump(ls, open(lp, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     if meta.get("id"): json.dump({"id": meta["id"], "slug": slug}, open(x.state, "w", encoding="utf-8"))
@@ -371,12 +386,15 @@ def main():
             r_ = word_count.report(d)
             if r_: print("Встречи со словами (подсказка, в чат не выводить):\n  " + "\n  ".join(r_))
         except Exception as e: print("встречи со словами:", e)
+    if x.part3 and not meta.get("read") and meta.get("date", "") >= "2026-12-24" and meta.get("sec") != "goethe" and not re.match(r"(gb|msa|rsa)", str(meta.get("id", ""))):
+        print("📚 Ещё нет «Читай далі»: tools/uebungen/REGELN.md, раздел 5, «Словарный запас» — read.json, проверка, озвучка, --read read.json")
     print(f"Урок: {url}")
     if meta.get("part1"): print(f"  Часть 1: {url}part1.html")
     if meta.get("part2"): print(f"  Часть 2: {url}part2.html")
     for i in (3, 4):
         if meta.get(f"part{i}"): print(f"  Часть {i}: {url}part{i}.html" + (" · Тренировка правил" if meta.get("drill") == i else ""))
     for y in meta.get("extra", []): print(f"  Дополнительно: {url}{y['file']} · {y['title']}")
+    if meta.get("read"): print(f"  Читай далі: {site}lesen.html?l={slug}")
     if meta.get("hw"): print(f"  Домашнее: {meta['hw']}")
     if nav: print("  Кнопки перехода: части " + ", ".join(map(str, nav)))
     print(f"--slug {slug}")

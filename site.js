@@ -304,6 +304,7 @@
     if (/\/stats\.html$/.test(p)) return { sec: "stats", key: null };
     if (/\/meet\.html$/.test(p)) return { sec: "meet", key: null };              // Sprich Meet (04.12): site.js там не подключён, но пусть будет
     if (/\/basket\.html$/.test(p)) return { sec: "basket", key: "basket" };
+    if (/\/lesen\.html$/.test(p)) return { sec: "hw", key: "lesen" };             // 23.12: 📚 «Читай далі» — текст после урока
     if (/\/wortschatz\.html$/.test(p)) return { sec: "voc", key: "voc" };          // 23.12: 🎄 «Мій запас слів» — шкала и проверка
     if (/\/sprint\.html$/.test(p)) return { sec: "train", key: "sprint" };           // 18.12: ⚡ Слова-спринт
     if (/\/archive\.html$/.test(p)) return { sec: "arch", key: "arch" };          // Архив упражнений (11.12, вместо «Школы»)
@@ -1887,7 +1888,7 @@
       ["sd_acc", "sd_basket", "sd_saved", "sd_lessons", "sd_lp", "sd_hwkeys", "wr_inbox", "sd_keep", "sd_notes", "sd_pad", "sd_rt"].forEach(k => localStorage.removeItem(k));
       hw.forEach(k => localStorage.removeItem(k));
       if (nick) { ["wr_" + nick, "wr_en_" + nick].forEach(k => localStorage.removeItem(k));
-        Object.keys(localStorage).filter(k => k.startsWith(`wr_docs_${nick}_`) || k.startsWith("sd_hwat_") || k.startsWith("sd_lx_") || k.startsWith("sd_mn:") || k === "sd_mn_ok" || k === "sd_mn_inbox").forEach(k => localStorage.removeItem(k));
+        Object.keys(localStorage).filter(k => k.startsWith(`wr_docs_${nick}_`) || k.startsWith("sd_hwat_") || k.startsWith("sd_lx_") || k.startsWith("sd_voc_") || k.startsWith("sd_mn:") || k === "sd_mn_ok" || k === "sd_mn_inbox").forEach(k => localStorage.removeItem(k));
         localStorage.removeItem("sd_pts");
         if (localStorage.getItem("wr_cur") === nick) localStorage.removeItem("wr_cur") }
       sessionStorage.removeItem("sd_acc_sync");

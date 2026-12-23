@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><!--sd-boot--><style>html.sd-wait body{opacity:0!important}html.sd-wait.sd-wbg{background:#E4EEF6!important}@media print{html.sd-wait body{opacity:1!important}}</style><script>(function(R){R.classList.add("sd-wait");if(!/[?&]embed=1\b/.test(location.search))R.classList.add("sd-wbg");var t=setTimeout(function(){R.classList.remove("sd-wait","sd-wbg")},2500);window.sdShow=function(){clearTimeout(t);R.classList.remove("sd-wait","sd-wbg")}})(document.documentElement)</script><!--/sd-boot--><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#F4F5F9"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="img/app/favicon-32.png?v=2"><link rel="apple-touch-icon" href="img/app/apple-touch-icon.png?v=2"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Sprich"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Читай далі · Sprich Deutsch</title>
+<link rel="stylesheet" href="fonts/fonts.css?v=2">
+<style>
+:root{--ink:#1C2238;--mute:#5B637B;--line:#DDE5EE;--fir:#1F7A4D;--fird:#155A38;--gold:#F5B83D;--berry:#C2203F}
+*{box-sizing:border-box}
+body{margin:0;background:#F4F5F9;color:var(--ink);font:16.5px/1.5 'Onest',system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:800px;margin:0 auto;padding:18px 18px 120px}
+button{font:inherit;color:inherit;cursor:pointer}a{color:var(--fird)}
+.crumb{margin:18px 0 0;font-weight:600}.crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}
+.top{position:relative;overflow:hidden;border-radius:26px;margin:12px 0 16px;padding:52px 28px 26px;color:#fff;background:radial-gradient(circle 24px at calc(100% - 70px) 92px,#FFF6DC 0 92%,transparent 100%),radial-gradient(circle 110px at calc(100% - 70px) 92px,rgba(255,240,200,.3),transparent 100%),radial-gradient(120% 90% at 40% 0,#365C90 0,#1B355C 55%,#101F3A 100%)}
+.top h1{font:700 clamp(28px,5.4vw,46px)/1.06 'Unbounded','Onest',sans-serif!important;letter-spacing:-.035em!important;margin:0 70px 10px 0;color:#fff!important;text-wrap:balance}.top h1:after{display:none!important}.top p{margin:0;max-width:46ch;color:#D6E4F7}
+#gar{position:absolute;left:0;right:0;top:0;height:34px;display:flex;justify-content:space-around;padding:10px 14px 0;border-top:2px solid #2F4A3A}#gar i{width:10px;height:13px;border-radius:50%/38% 38% 62% 62%;background:#3A567E;border:1px solid #6E8BB3;translate:0 var(--y);transition:background .3s,box-shadow .3s}#gar i.on{background:var(--c);border-color:#fff;box-shadow:0 0 12px 2px var(--c)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 18px;border-radius:15px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:15.5px;text-decoration:none;color:var(--ink)}.btn:hover{border-color:var(--fir)}.btn.main{background:var(--fir);border-color:var(--fir);color:#fff}.btn.main:hover{background:var(--fird)}.btn.on{background:#E5F3EB;border-color:var(--fir)}
+:is(.btn,.op,.s,.w,.pl):focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bar{position:sticky;top:64px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px 28px;margin:0 0 16px}
+.pp{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;margin:0 0 18px;font-size:19.5px;line-height:1.7;border-radius:14px;transition:background .3s}.pp:last-child{margin:0}.pp.now{background:#FFF8E4;box-shadow:0 0 0 8px #FFF8E4}
+.pl{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:14px;color:var(--fird)}.pl:hover{border-color:var(--fir)}
+.s{cursor:pointer;border-radius:6px}.s:hover{background:#EEF5F0}.s.op_{background:#EEF5F0}.w{font-weight:650;border-bottom:2.5px solid var(--gold);cursor:help}
+.tr_{display:block;font-size:15.5px;line-height:1.45;color:var(--fird);margin:2px 0 8px}
+.pop{position:absolute;z-index:40;background:var(--ink);color:#fff;border-radius:14px;padding:10px 14px;font-size:15.5px;line-height:1.35;max-width:280px;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}.pop b{display:block;color:#FFE3A0}
+h2{font:700 21px/1.2 'Unbounded','Onest',sans-serif;letter-spacing:-.02em;margin:0 0 4px}.hint{color:var(--mute);margin:0 0 14px;font-size:15.5px}
+.qq{padding:14px 0;border-top:1px solid var(--line)}.qq:first-of-type{border-top:0;padding-top:0}.qq p{margin:0 0 10px;font-size:18px;font-weight:600}.qq p mark{background:#FFE9A6;color:inherit;border-radius:5px;padding:0 3px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}.op{min-height:46px;padding:8px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:16px;text-align:left}.op:hover{border-color:var(--ink)}.op.good{border-color:var(--fir);background:#E5F3EB}.op.bad{border-color:var(--berry);background:#FBE9EC}.op:disabled{cursor:default;color:inherit}
+.cw{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;font-weight:700;font-size:18px}.cw span{padding:6px 13px;border-radius:12px;background:#EEF5F0}.cw span:last-child{background:var(--ink);color:#fff}.cw i{font-style:normal;color:var(--mute)}
+.fl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.fc{border:1px solid var(--line);border-radius:18px;padding:14px;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;background:#fff}.fc>span{font-weight:600;font-size:16.5px;line-height:1.3}.fc b{display:block;color:var(--fird);font-size:17.5px;margin-top:4px}.fc .r{display:flex;gap:6px}.fc .btn{min-height:42px;padding:4px 12px;font-size:14.5px;flex:1}.fc.y{background:#E5F3EB;border-color:#B9DCC7}.fc.n{background:#FFF6DF;border-color:#F0D79B}
+.end{text-align:center;background:#1B355C;color:#fff;border:0}.end p{margin:6px auto 16px;color:#D6E4F7;max-width:50ch}.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.off{padding:60px 20px;text-align:center}
+@media(max-width:560px){.top{padding:50px 20px 22px}.card{padding:20px 16px}.pp{font-size:18px;grid-template-columns:1fr;gap:4px}.pl{width:44px;height:44px}.bar{top:72px}#gar i:nth-child(2n){display:none}.bar .btn{padding:6px 13px;font-size:14.5px}}
+</style>
+</head>
+<body><main id="m" data-nobk-title></main>
+<script src="site.js?v=107" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  "use strict";
+  /* 📚 «Читай далі» (23.12.2026): текст после урока. Данные — lessons/<slug>/read.json (tools/read_build.py), прогресс — localStorage sd_read_<slug> */
+  const $ = id => document.getElementById(id), LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } };
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const slug = (new URLSearchParams(location.search).get("l") || "").replace(/[^\w-]/g, ""), dir = `lessons/${slug}/`, M = $("m"), COLS = ["#E5484D", "#F5B83D", "#3D9BE0", "#E8641B", "#C2367F", "#8E7BF2"];
+  const get = f => fetch(dir + f, { cache: "no-cache" }).then(r => { if (!r.ok) throw 0; return r.json() });
+  let D, me; try { [D, me] = await Promise.all([get("read.json"), get("meta.json")]) } catch (e) { M.innerHTML = '<p class="off card">Тексту до цього уроку немає. <a href="index.html#hw">До уроків</a></p>'; return }
+  const RU = me.lang === "ru", T = RU ? { back: "Страница урока", all: "Слушать всё", stop: "Стоп", slow: "Медленнее", tr: "Перевод", tip: "Нажми на предложение — увидишь перевод. Подчёркнутое слово новое: попробуй понять его из текста, потом нажми.", q: "Что произошло?", w: "Догадайся по тексту", wh: "Что значит выделенное слово?", c: "Слово-конструктор", ch: "Обе части ты уже знаешь. Что значит целое?", a: "Закрой и вспомни", ah: "Скажи вслух по-" + (D.tl === "de" ? "немецки" : "английски") + ", потом проверь.", show: "Проверить", y: "👍 Помню", n: "🧺 Ещё нет", end: "Все огни горят", part: "Новые слова отправь в Корзинку: оттуда их возьмёт тренажёр, и они зажгутся на ёлке «Мой запас».", bk: n => `🧺 Забрать ${n}`, ok: "В Корзинке ✓", tree: "🎄 Мой запас слов", hw: "К домашнему заданию" }
+    : { back: "Сторінка уроку", all: "Слухати все", stop: "Стоп", slow: "Повільніше", tr: "Переклад", tip: "Натисни на речення — побачиш переклад. Підкреслене слово нове: спробуй зрозуміти його з тексту, потім натисни.", q: "Що сталося?", w: "Здогадайся за текстом", wh: "Що означає виділене слово?", c: "Слово-конструктор", ch: "Обидві частини ти вже знаєш. Що означає ціле?", a: "Закрий і згадай", ah: "Скажи вголос " + (D.tl === "de" ? "німецькою" : "англійською") + ", потім перевір.", show: "Перевірити", y: "👍 Пам'ятаю", n: "🧺 Ще ні", end: "Усі вогні горять", part: "Нові слова відправ у Кошик: звідти їх візьме тренажер, і вони засвітяться на ялинці «Мій запас».", bk: n => `🧺 Забрати ${n}`, ok: "У Кошику ✓", tree: "🎄 Мій запас слів", hw: "До домашнього завдання" };
+  document.documentElement.lang = RU ? "ru" : "uk"; document.title = D.title + " · Sprich Deutsch";
+  let S = {}; try { S = JSON.parse(LS("sd_read_" + slug) || "{}") || {} } catch (e) { } const sent = D.p.flatMap(p => p.s), wq = D.words.filter(w => w.length > 2).slice(0, 6);
+  const keys = ["t", ...D.q.map((_, i) => "q" + i), ...wq.map((_, i) => "w" + i), ...(D.comp || []).map((_, i) => "c" + i), ...D.act.map((_, i) => "a" + i)];
+  const lamps = () => { $("gar").innerHTML = keys.map((k, i) => `<i class="${S[k] != null ? "on" : ""}" style="--c:${COLS[i % 6]};--y:${(Math.sin(Math.PI * ((i % 6) + .5) / 6) * 8).toFixed(1)}px"></i>`).join(""); const f = keys.every(k => S[k] != null); $("end").hidden = !f; };
+  const put = (k, v) => { S[k] = v; S.at = Date.now(); LS("sd_read_" + slug, JSON.stringify(S)); lamps() };
+  /* порядок вариантов — от номера вопроса: одинаков у преподавателя и ученика */
+  const mix = (a, s) => a.map((x, i) => [x, i, (Math.sin((i + 1) * 91.7 + s * 37.3) * 1e4) % 1]).sort((p, q) => p[2] - q[2]);
+  const mark = (t, ws) => { let h = esc(t); ws.forEach(w => { const k = esc(w[2]), i = h.indexOf(k); if (i >= 0 && !/<[^>]*$/.test(h.slice(0, i))) h = h.slice(0, i) + `<span class="w" tabindex="0" role="button" data-w="${D.words.indexOf(w)}">${k}</span>` + h.slice(i + k.length) }); return h };
+  const seen = new Set(), body = D.p.map((p, i) => `<div class="pp" data-p="${i}"><button class="pl" type="button" data-play="${i}" aria-label="▶ ${i + 1}">▶</button><div lang="${D.tl}">${p.s.map((s, j) => { const ws = D.words.filter(w => w[2] && !seen.has(w[0]) && s[0].includes(w[2])); ws.forEach(w => seen.add(w[0])); return `<span class="s" data-s="${i}.${j}" tabindex="0">${mark(s[0], ws)}</span>` }).join(" ")}</div></div>`).join("");
+  const ask = (k, q, o, s, h) => `<div class="qq" data-k="${k}">${h}<div class="ops">${mix(o, s).map(([x, i]) => `<button class="op" type="button" data-i="${i}">${esc(x)}</button>`).join("")}</div></div>`;
+  M.innerHTML = `<p class="crumb"><a href="${dir}">← ${T.back}</a></p><header class="top"><div id="gar" aria-hidden="true"></div><h1 lang="${D.tl}">${esc(D.title)}</h1><p>${esc(D.sub)}</p></header>
+    <div class="bar"><button class="btn main" type="button" id="all">▶ ${T.all}</button><button class="btn" type="button" id="slow" aria-pressed="false">🐢 ${T.slow}</button><button class="btn" type="button" id="tr" aria-pressed="false">🌐 ${T.tr}</button></div>
+    <article class="card"><p class="hint">${T.tip}</p>${body}</article>
+    <section class="card"><h2>${T.q}</h2>${D.q.map((q, i) => ask("q" + i, q[0], q[1], i, `<p lang="${D.tl}">${esc(q[0])}</p>`)).join("")}</section>
+    <section class="card"><h2>${T.w}</h2><p class="hint">${T.wh}</p>${wq.map((w, i) => { const s = sent.find(x => x[0].includes(w[2]))[0], j = s.indexOf(w[2]), o = D.words.filter(x => x !== w), a = o[(i * 3 + 1) % o.length], b = o[(i * 3 + 4) % o.length] === a ? o[(i * 3 + 2) % o.length] : o[(i * 3 + 4) % o.length]; return ask("w" + i, "", [w[1], a[1], b[1]], i + 7, `<p lang="${D.tl}">${esc(s.slice(0, j))}<mark>${esc(w[2])}</mark>${esc(s.slice(j + w[2].length))}</p>`) }).join("")}</section>
+    ${(D.comp || []).length ? `<section class="card"><h2>🧩 ${T.c}</h2><p class="hint">${T.ch}</p>${D.comp.map((c, i) => ask("c" + i, "", [c[3], ...c[4]], i + 19, `<div class="cw" lang="${D.tl}"><span>${esc(c[0])}</span><i>+</i><span>${esc(c[1])}</span><i>→</i><span>${esc(c[2])}</span></div>`)).join("")}</section>` : ""}
+    <section class="card"><h2>🙈 ${T.a}</h2><p class="hint">${T.ah}</p><div class="fl">${D.act.map((a, i) => `<div class="fc" data-a="${i}"></div>`).join("")}</div></section>
+    <section class="card end" id="end" hidden><h2>${T.end}</h2><p>${T.part}</p><div class="row"><button class="btn" type="button" id="bk"></button><a class="btn" href="wortschatz.html?tl=${D.tl}">${T.tree}</a>${me.hw ? `<a class="btn" href="${esc(me.hw)}">${T.hw}</a>` : ""}</div></section>`;
+  const show = q => { const v = S[q.dataset.k]; if (v == null) return; q.querySelectorAll(".op").forEach(b => { b.disabled = true; b.classList.toggle("good", b.dataset.i === "0"); b.classList.toggle("bad", v !== 0 && +b.dataset.i === v) }) };
+  M.querySelectorAll(".qq").forEach(q => { show(q); q.querySelectorAll(".op").forEach(b => b.onclick = () => { put(q.dataset.k, +b.dataset.i); show(q) }) });
+  const nb = () => { const n = D.words.length + D.act.filter((_, i) => S["a" + i] === 0).length; $("bk").textContent = S.bk ? T.ok : T.bk(n); $("bk").disabled = !!S.bk };
+  const card = (c, open) => { const i = +c.dataset.a, a = D.act[i], v = S["a" + i]; c.className = "fc" + (v === 1 ? " y" : v === 0 ? " n" : ""); c.innerHTML = `<span>${esc(a[1])}${open || v != null ? `<b lang="${D.tl}">${esc(a[0])}</b>` : ""}</span>${v != null ? "" : `<div class="r">${open ? `<button class="btn" type="button" data-v="1">${T.y}</button><button class="btn" type="button" data-v="0">${T.n}</button>` : `<button class="btn" type="button" data-o>${T.show}</button>`}</div>`}`;
+    const o = c.querySelector("[data-o]"); if (o) o.onclick = () => { card(c, true); c.querySelector("[data-v]").focus({ preventScroll: true }) }; c.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { put("a" + i, +b.dataset.v); card(c); nb() }) };
+  M.querySelectorAll(".fc").forEach(c => card(c)); lamps(); nb();
+  $("bk").onclick = async () => { $("bk").disabled = true; try { const f = w => { const s = sent.find(x => w[2] && x[0].includes(w[2])); return { w: w[0], tl: D.tl, ex: s ? s[0] : "", tr: { [RU ? "ru" : "uk"]: w[1] } } }; await window.siteBkAuto(D.words.map(f).concat(D.act.filter((_, i) => S["a" + i] === 0).map(a => ({ w: a[0], tl: D.tl, tr: { [RU ? "ru" : "uk"]: a[1] } }))), "📚 " + D.title, 24); put("bk", 1); nb() } catch (e) { $("bk").disabled = false } };
+  /* перевод предложения и новое слово */
+  const trOf = el => { const [i, j] = el.dataset.s.split(".").map(Number), n = el.nextElementSibling; if (n && n.classList.contains("tr_")) { n.remove(); el.classList.remove("op_"); return } const x = document.createElement("span"); x.className = "tr_"; x.lang = RU ? "ru" : "uk"; x.textContent = D.p[i].s[j][1]; el.after(x); el.classList.add("op_") };
+  let pop = null; const popOff = () => { if (pop) { pop.remove(); pop = null } };
+  const word = el => { popOff(); const w = D.words[+el.dataset.w], r = el.getBoundingClientRect(); pop = document.createElement("div"); pop.className = "pop"; pop.setAttribute("role", "status"); pop.innerHTML = `<b lang="${D.tl}">${esc(w[0])}</b>${esc(w[1])}`; document.body.append(pop); pop.style.left = Math.max(10, Math.min(innerWidth - pop.offsetWidth - 10, r.left)) + scrollX + "px"; pop.style.top = r.bottom + scrollY + 8 + "px" };
+  document.addEventListener("click", e => { const w = e.target.closest(".w"); if (w) return word(w); popOff(); const s = e.target.closest(".s"); if (s && String(getSelection()).length < 2) trOf(s) });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") popOff(); if (e.key === "Enter" || e.key === " ") { const x = e.target; if (x.classList && x.classList.contains("w")) { e.preventDefault(); word(x) } else if (x.classList && x.classList.contains("s")) { e.preventDefault(); trOf(x) } } });
+  $("tr").onclick = e => { const on = e.currentTarget.classList.toggle("on"); e.currentTarget.setAttribute("aria-pressed", on); M.querySelectorAll(".s").forEach(s => { if (s.classList.contains("op_") !== on) trOf(s) }) };
+  /* озвучка: записи по абзацам; нет записи — голос браузера */
+  const A = new Audio(); let cur = -1, chain = false, slow = false; const nA = me.read && me.read.a || 0;
+  const paint = () => { M.querySelectorAll(".pp").forEach((p, i) => { p.classList.toggle("now", i === cur); p.querySelector(".pl").textContent = i === cur ? "■" : "▶" }); $("all").textContent = cur >= 0 && chain ? "■ " + T.stop : "▶ " + T.all };
+  const stop = () => { A.pause(); try { speechSynthesis.cancel() } catch (e) { } cur = -1; paint() };
+  const fin = () => { const i = cur; if (i < 0) return; if (i === D.p.length - 1) put("t", 1); if (chain && i + 1 < D.p.length) play(i + 1); else { cur = -1; paint() } };
+  const play = i => { A.pause(); try { speechSynthesis.cancel() } catch (e) { } cur = i; paint(); const r = slow ? .78 : /Starter|A1|A2/.test(D.level) ? .92 : 1;
+    if (i < nA) { A.src = `${dir}read_${i + 1}.mp3?v=${me.read.v || 1}`; A.preservesPitch = true; A.playbackRate = r; A.play().then(() => { A.playbackRate = r }).catch(() => { }); }
+    else try { const u = new SpeechSynthesisUtterance(D.p[i].s.map(s => s[0]).join(" ")); u.lang = D.tl === "de" ? "de-DE" : "en-US"; u.rate = r * .95; u.onend = fin; speechSynthesis.speak(u) } catch (e) { fin() }
+    const el = M.querySelectorAll(".pp")[i], b = el.getBoundingClientRect(); if (b.top < 120 || b.bottom > innerHeight - 40) scrollTo({ top: b.top + scrollY - 150, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }) };
+  A.onended = fin; $("all").onclick = () => { if (cur >= 0) { chain = false; return stop() } chain = true; play(0) }; $("slow").onclick = e => { slow = !slow; e.currentTarget.classList.toggle("on", slow); e.currentTarget.setAttribute("aria-pressed", slow); A.playbackRate = slow ? .78 : /Starter|A1|A2/.test(D.level) ? .92 : 1 };
+  M.querySelectorAll("[data-play]").forEach(b => b.onclick = () => { const i = +b.dataset.play; chain = false; i === cur ? stop() : play(i) });
+  /* дочитал до вопросов — первая лампочка */
+  new IntersectionObserver((en, o) => { if (en.some(x => x.isIntersecting) && S.t == null) { put("t", 1) } }, { threshold: .4 }).observe(M.querySelector(".qq"));
+});
+</script>
+</body></html>
