@@ -1,0 +1,4076 @@
+{
+"v2": {
+"de_bw002": {
+"kind": "слово",
+"text": "halbstündlich",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Halbstündlich.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw005": {
+"kind": "слово",
+"text": "Situation",
+"per": 0.1,
+"bad": false,
+"tail": false,
+"heard": "Situation.",
+"takes": [
+0.2,
+0.1,
+0.1
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw008": {
+"kind": "слово",
+"text": "Betroffener",
+"per": 0.111,
+"bad": false,
+"tail": false,
+"heard": "Betroffene?",
+"takes": [
+0.111,
+0.222,
+0.111
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": true
+},
+"de_bw011": {
+"kind": "слово",
+"text": "bit",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Bitt!",
+"takes": [
+0.333,
+0.333,
+0.0
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"de_bw014": {
+"kind": "слово",
+"text": "Gerücht",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Gerücht!",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw017": {
+"kind": "слово",
+"text": "Frühling",
+"per": 0.167,
+"bad": false,
+"tail": false,
+"heard": "Frühling.",
+"takes": [
+0.167,
+0.167,
+0.167
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw020": {
+"kind": "слово",
+"text": "Wochenmarkt",
+"per": 0.1,
+"bad": false,
+"tail": false,
+"heard": "Wochenmarkt?",
+"takes": [
+0.1,
+0.1,
+0.1
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true
+},
+"de_bw023": {
+"kind": "слово",
+"text": "Server",
+"per": 0.4,
+"bad": false,
+"tail": false,
+"heard": "Server.",
+"takes": [
+0.6,
+0.6,
+0.4
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw026": {
+"kind": "слово",
+"text": "Unwetterwarnung",
+"per": 0.167,
+"bad": false,
+"tail": false,
+"heard": "Unwetterwarnung",
+"takes": [
+0.5,
+0.167,
+0.25
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw029": {
+"kind": "слово",
+"text": "entspannen",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Entspannen.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw032": {
+"kind": "слово",
+"text": "Zusammenschluss",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Zusammenschluss.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw035": {
+"kind": "слово",
+"text": "stabil",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Stabil.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw038": {
+"kind": "слово",
+"text": "verabschieden",
+"per": 0.2,
+"bad": false,
+"tail": false,
+"heard": "verabschieden.",
+"takes": [
+0.2,
+0.2,
+0.2
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw041": {
+"kind": "слово",
+"text": "Feuerwerk",
+"per": 0.25,
+"bad": false,
+"tail": false,
+"heard": "Feuerwerk.",
+"takes": [
+0.25,
+0.5,
+0.375
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw045": {
+"kind": "слово",
+"text": "Angel",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Angel.",
+"takes": [
+0.5,
+0.5,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw048": {
+"kind": "слово",
+"text": "Pediküre",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "bei den Küren",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": false,
+"wer": 3.0,
+"q": false
+},
+"de_bw051": {
+"kind": "слово",
+"text": "Fahrtrichtung",
+"per": 0.2,
+"bad": false,
+"tail": false,
+"heard": "Fahrtrichtung",
+"takes": [
+0.2,
+0.2,
+0.2
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw054": {
+"kind": "слово",
+"text": "meinen",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "meinen",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw057": {
+"kind": "слово",
+"text": "charakter",
+"per": 0.143,
+"bad": false,
+"tail": false,
+"heard": "Charakter.",
+"takes": [
+0.286,
+0.143,
+0.286
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw060": {
+"kind": "слово",
+"text": "Turm",
+"per": 0.25,
+"bad": false,
+"tail": false,
+"heard": "Tuum.",
+"takes": [
+0.5,
+0.25,
+0.5
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"de_bw063": {
+"kind": "слово",
+"text": "Kündigung",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Kündigung.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw066": {
+"kind": "слово",
+"text": "züchten",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Züchten.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw069": {
+"kind": "слово",
+"text": "leasen",
+"per": 0.4,
+"bad": false,
+"tail": false,
+"heard": "Liasen.",
+"takes": [
+0.4,
+0.4,
+0.4
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"de_bw072": {
+"kind": "слово",
+"text": "Senke",
+"per": 0.2,
+"bad": false,
+"tail": false,
+"heard": "Senke!",
+"takes": [
+0.2,
+0.2,
+0.2
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw075": {
+"kind": "слово",
+"text": "Glücksbringer",
+"per": 0.1,
+"bad": false,
+"tail": false,
+"heard": "Glücksbringer.",
+"takes": [
+0.1,
+0.2,
+0.3
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw078": {
+"kind": "слово",
+"text": "HTML",
+"per": 0.125,
+"bad": false,
+"tail": false,
+"heard": "html",
+"takes": [
+0.75,
+0.125,
+0.25
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bp01": {
+"kind": "утверждение",
+"text": "Sie war schon nach Hause gefahren.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Sie war schon nach Hause gefahren.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -7.5,
+"f0": [
+182.8
+],
+"rng": [
+10.79
+],
+"speech": 1.51,
+"syl": 9
+},
+"de_bp04": {
+"kind": "утверждение",
+"text": "Heute ist mein erster Tag hier.",
+"per": 0.087,
+"bad": false,
+"tail": false,
+"heard": "Heute ist mein erster Tag hier.",
+"takes": [
+0.087,
+0.087,
+0.087
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -5.3,
+"f0": [
+161.8
+],
+"rng": [
+11.63
+],
+"speech": 2.06,
+"syl": 8
+},
+"de_bp07": {
+"kind": "утверждение",
+"text": "Der Kalender hängt am Kühlschrank.",
+"per": 0.042,
+"bad": false,
+"tail": false,
+"heard": "Der Kalender hängt am Kühlschrank.",
+"takes": [
+0.083,
+0.042,
+0.042
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -9.7,
+"f0": [
+209.6
+],
+"rng": [
+10.91
+],
+"speech": 1.8,
+"syl": 8
+},
+"de_bp10": {
+"kind": "утверждение",
+"text": "Toll! Meine Familie ist groß!",
+"per": 0.045,
+"bad": false,
+"tail": false,
+"heard": "Toll, meine Familie ist groß.",
+"takes": [
+0.091,
+0.045,
+0.045
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -2.3,
+"f0": [
+142.8
+],
+"rng": [
+9.16
+],
+"speech": 2.05,
+"syl": 8
+},
+"de_bp13": {
+"kind": "утверждение",
+"text": "Ich kümmere mich um meine kranke Mutter.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Ich kümmere mich um meine kranke Mutter.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -6.3,
+"f0": [
+183.7
+],
+"rng": [
+7.54
+],
+"speech": 2.23,
+"syl": 12
+},
+"de_bp16": {
+"kind": "утверждение",
+"text": "Leider kann ich nicht kommen.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Leider kann ich nicht kommen.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -2.7,
+"f0": [
+160.8
+],
+"rng": [
+8.15
+],
+"speech": 1.79,
+"syl": 7
+},
+"de_bp19": {
+"kind": "утверждение",
+"text": "du fährst, er fährt, sie schläft",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Du fährst, erfährt sie schläft.",
+"takes": [
+0.1,
+0.0
+],
+"rises": null,
+"ok": false,
+"wer": 0.3333333333333333,
+"q": false,
+"rise": 0.7,
+"f0": [
+195.1
+],
+"rng": [
+8.02
+],
+"speech": 2.13,
+"syl": 6
+},
+"de_bp22": {
+"kind": "утверждение",
+"text": "Ich duze meine Freunde.",
+"per": 0.105,
+"bad": false,
+"tail": false,
+"heard": "Ich duze meine Freunde.",
+"takes": [
+0.158,
+0.158,
+0.105
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -8.7,
+"f0": [
+176.2
+],
+"rng": [
+9.81
+],
+"speech": 1.52,
+"syl": 7
+},
+"de_bp25": {
+"kind": "утверждение",
+"text": "Am Samstag gehen Max und Lisa auf den Flohmarkt.",
+"per": 0.053,
+"bad": false,
+"tail": false,
+"heard": "Am Samstag gehen Max und Lisa auf den Flohmarkt.",
+"takes": [
+0.026,
+0.053,
+0.053
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -6.1,
+"f0": [
+175.4
+],
+"rng": [
+10.55
+],
+"speech": 3.17,
+"syl": 13
+},
+"de_bp28": {
+"kind": "утверждение",
+"text": "Die Stadt, in der ich lebe, ist klein.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Die Stadt in der ich lebe ist klein.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -7.6,
+"f0": [
+179.1
+],
+"rng": [
+12.1
+],
+"speech": 2.93,
+"syl": 9
+},
+"de_bw000": {
+"kind": "слово",
+"text": "Promotion",
+"per": 0.1,
+"bad": false,
+"tail": false,
+"heard": "Promotion",
+"takes": [
+0.1,
+0.1,
+0.1
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw003": {
+"kind": "слово",
+"text": "aufsteigen",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Aufsteigen.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw006": {
+"kind": "слово",
+"text": "Wilderei",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Wilderei.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw009": {
+"kind": "слово",
+"text": "hallo",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Hallo.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw012": {
+"kind": "слово",
+"text": "Stummfilm",
+"per": 0.125,
+"bad": false,
+"tail": false,
+"heard": "Stumpf filmen",
+"takes": [
+0.375,
+0.375,
+0.125
+],
+"rises": null,
+"ok": false,
+"wer": 2.0,
+"q": false
+},
+"de_bw015": {
+"kind": "слово",
+"text": "Engländerin",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Englanderin.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"de_bw018": {
+"kind": "слово",
+"text": "Abgeschiedenheit",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Abgeschiedenheit.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw021": {
+"kind": "слово",
+"text": "Streich",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Streich.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw024": {
+"kind": "слово",
+"text": "Gas",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Gas.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw027": {
+"kind": "слово",
+"text": "publikum",
+"per": 0.125,
+"bad": false,
+"tail": false,
+"heard": "Publikum.",
+"takes": [
+0.125,
+0.125,
+0.375
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw030": {
+"kind": "слово",
+"text": "überfüllt",
+"per": 0.143,
+"bad": false,
+"tail": false,
+"heard": "überfüllt.",
+"takes": [
+0.143,
+0.286,
+0.143
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw033": {
+"kind": "слово",
+"text": "Jugendliche",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Jugendliche?",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true
+},
+"de_bw036": {
+"kind": "слово",
+"text": "Ellbogen",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Elbogen",
+"takes": [
+0.143,
+0.0
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"de_bw039": {
+"kind": "слово",
+"text": "Speed",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Speed.",
+"takes": [
+0.25,
+0.25,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw042": {
+"kind": "слово",
+"text": "verderben",
+"per": 0.222,
+"bad": false,
+"tail": false,
+"heard": "Verderben.",
+"takes": [
+0.222,
+0.222,
+0.222
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw046": {
+"kind": "слово",
+"text": "geschieden",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Geschieden.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw049": {
+"kind": "слово",
+"text": "wahrnehmen",
+"per": 0.125,
+"bad": false,
+"tail": false,
+"heard": "Wahrnehmen?",
+"takes": [
+0.125,
+0.125,
+0.125
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true
+},
+"de_bw052": {
+"kind": "слово",
+"text": "bedrohen",
+"per": 0.143,
+"bad": false,
+"tail": false,
+"heard": "bedrohen.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw055": {
+"kind": "слово",
+"text": "Dirigent",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Dirigent",
+"takes": [
+0.125,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw058": {
+"kind": "слово",
+"text": "voneinander",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Voneinander?",
+"takes": [
+0.2,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true
+},
+"de_bw061": {
+"kind": "слово",
+"text": "Mark",
+"per": 0.25,
+"bad": false,
+"tail": false,
+"heard": "Mach.",
+"takes": [
+0.25,
+0.25,
+0.25
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"de_bw064": {
+"kind": "слово",
+"text": "Grünkohl",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Grünkohl",
+"takes": [
+0.286,
+0.143,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw067": {
+"kind": "слово",
+"text": "Behörde",
+"per": 0.143,
+"bad": false,
+"tail": false,
+"heard": "Behörde",
+"takes": [
+0.143,
+0.286,
+0.143
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw070": {
+"kind": "слово",
+"text": "überfliegen",
+"per": 0.222,
+"bad": false,
+"tail": false,
+"heard": "überfliegen.",
+"takes": [
+0.111,
+0.111,
+0.111
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw073": {
+"kind": "слово",
+"text": "Angehörige",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Angehörige.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw076": {
+"kind": "слово",
+"text": "pflichtbewusst",
+"per": 0.083,
+"bad": false,
+"tail": false,
+"heard": "Pflichtbewusst.",
+"takes": [
+0.167,
+0.167,
+0.083
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw079": {
+"kind": "слово",
+"text": "pilot",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Pilot.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bp02": {
+"kind": "утверждение",
+"text": "Die Polizei sucht einen Zeugen.",
+"per": 0.077,
+"bad": false,
+"tail": false,
+"heard": "Die Polizei sucht einen Zeugen.",
+"takes": [
+0.115,
+0.115,
+0.077
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -9.6,
+"f0": [
+217.4
+],
+"rng": [
+11.0
+],
+"speech": 1.88,
+"syl": 9
+},
+"de_bp05": {
+"kind": "утверждение",
+"text": "Ich lerne Deutsch, weil ich in Wien arbeite.",
+"per": 0.067,
+"bad": false,
+"tail": false,
+"heard": "Ich lerne Deutsch, weil ich in Wien arbeite.",
+"takes": [
+0.067,
+0.1,
+0.1
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -5.6,
+"f0": [
+186.6
+],
+"rng": [
+10.96
+],
+"speech": 2.46,
+"syl": 11
+},
+"de_bp08": {
+"kind": "утверждение",
+"text": "Seit letztem Jahr bin ich eingebürgert.",
+"per": 0.033,
+"bad": false,
+"tail": false,
+"heard": "Seit letztem Jahr bin ich eingebürgert.",
+"takes": [
+0.033,
+0.033,
+0.067
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -3.7,
+"f0": [
+160.0
+],
+"rng": [
+9.46
+],
+"speech": 2.12,
+"syl": 10
+},
+"de_bp11": {
+"kind": "утверждение",
+"text": "Herr Yılmaz schreibt den Namen.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Herr Jülmaz schreibt den Namen.",
+"takes": [
+0.083,
+0.0
+],
+"rises": null,
+"ok": false,
+"wer": 0.2,
+"q": false,
+"rise": -6.4,
+"f0": [
+173.9
+],
+"rng": [
+11.83
+],
+"speech": 1.94,
+"syl": 7
+},
+"de_bp14": {
+"kind": "утверждение",
+"text": "Wir treffen uns um acht. Setz dich!",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Wir treffen uns um acht. Setz dich!",
+"takes": [
+0.083,
+0.042,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -7.0,
+"f0": [
+187.3,
+255.4
+],
+"rng": [
+8.71,
+12.99
+],
+"speech": 2.42,
+"syl": 8
+},
+"de_bp17": {
+"kind": "утверждение",
+"text": "Ich hätte dir geholfen, aber ich war nicht da.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Ich hätte dir geholfen, aber ich war nicht da.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -7.1,
+"f0": [
+202.7,
+211.6
+],
+"rng": [
+10.98,
+9.25
+],
+"speech": 2.46,
+"syl": 13
+},
+"de_bp20": {
+"kind": "утверждение",
+"text": "Die Kinder, denen ich helfe, sind nett.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Die Kinder, denen ich helfe, sind nett.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -8.6,
+"f0": [
+221.0
+],
+"rng": [
+12.19
+],
+"speech": 2.35,
+"syl": 10
+},
+"de_bp23": {
+"kind": "утверждение",
+"text": "Ich komme mit dir.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Ich komme mit dir.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -5.2,
+"f0": [
+172.5
+],
+"rng": [
+6.35
+],
+"speech": 0.9,
+"syl": 5
+},
+"de_bp26": {
+"kind": "утверждение",
+"text": "Zu Weihnachten kommt die ganze Verwandtschaft zu den Beckers.",
+"per": 0.043,
+"bad": false,
+"tail": false,
+"heard": "Zu Weihnachten kommt die ganze Verwandtschaft zu den Bäckers.",
+"takes": [
+0.021,
+0.021,
+0.064
+],
+"rises": null,
+"ok": false,
+"wer": 0.1111111111111111,
+"q": false,
+"rise": -6.4,
+"f0": [
+188.4
+],
+"rng": [
+8.29
+],
+"speech": 3.49,
+"syl": 15
+},
+"de_bp29": {
+"kind": "утверждение",
+"text": "Das Geschäft ist geschlossen.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Das Geschäft ist geschlossen.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -2.3,
+"f0": [
+149.0
+],
+"rng": [
+9.52
+],
+"speech": 1.43,
+"syl": 7
+},
+"de_bw001": {
+"kind": "слово",
+"text": "haltbar",
+"per": 0.143,
+"bad": false,
+"tail": false,
+"heard": "...haltebar.",
+"takes": [
+0.143,
+0.143,
+0.143
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"de_bw004": {
+"kind": "слово",
+"text": "zerstören",
+"per": 0.2,
+"bad": false,
+"tail": false,
+"heard": "Zerstören.",
+"takes": [
+0.2,
+0.2,
+0.2
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw007": {
+"kind": "слово",
+"text": "tätowiert",
+"per": 0.25,
+"bad": false,
+"tail": false,
+"heard": "tätowiert",
+"takes": [
+0.375,
+0.375,
+0.25
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw010": {
+"kind": "слово",
+"text": "verbindlich",
+"per": 0.2,
+"bad": false,
+"tail": false,
+"heard": "Verbindlich?",
+"takes": [
+0.2,
+0.3,
+0.2
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true
+},
+"de_bw013": {
+"kind": "слово",
+"text": "Grab",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Grab.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw016": {
+"kind": "слово",
+"text": "Wende",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Wende.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw019": {
+"kind": "слово",
+"text": "zugreifen",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "zu greifen.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": false,
+"wer": 2.0,
+"q": false
+},
+"de_bw022": {
+"kind": "слово",
+"text": "Überschwemmung",
+"per": 0.222,
+"bad": false,
+"tail": false,
+"heard": "Überschwemmung",
+"takes": [
+0.222,
+0.222,
+0.222
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw025": {
+"kind": "слово",
+"text": "Null",
+"per": 0.333,
+"bad": false,
+"tail": false,
+"heard": "Null",
+"takes": [
+0.333,
+0.333,
+0.333
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw028": {
+"kind": "слово",
+"text": "Hagel",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Hagel?",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true
+},
+"de_bw031": {
+"kind": "слово",
+"text": "Beispiel",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Beispiel.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw034": {
+"kind": "слово",
+"text": "zufällig",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "zufällig.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw037": {
+"kind": "слово",
+"text": "veranstalten",
+"per": 0.167,
+"bad": false,
+"tail": false,
+"heard": "veranstalten.",
+"takes": [
+0.167,
+0.167,
+0.167
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw040": {
+"kind": "слово",
+"text": "passend",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Passend.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw043": {
+"kind": "слово",
+"text": "hinein",
+"per": 0.167,
+"bad": false,
+"tail": false,
+"heard": "Hinein.",
+"takes": [
+0.167,
+0.167,
+0.167
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw047": {
+"kind": "слово",
+"text": "Schlamm",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Schlamm.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw050": {
+"kind": "слово",
+"text": "bescheiden",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Bescheiden.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw053": {
+"kind": "слово",
+"text": "Lehrermangel",
+"per": 0.111,
+"bad": false,
+"tail": false,
+"heard": "Leermangel?",
+"takes": [
+0.111,
+0.111,
+0.111
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": true
+},
+"de_bw056": {
+"kind": "слово",
+"text": "trocken",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "trocken.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw059": {
+"kind": "слово",
+"text": "Vertrag",
+"per": 0.286,
+"bad": false,
+"tail": false,
+"heard": "Vertrag",
+"takes": [
+0.429,
+0.286,
+0.286
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw062": {
+"kind": "слово",
+"text": "Ficke",
+"per": 0.25,
+"bad": false,
+"tail": false,
+"heard": "Ficken?",
+"takes": [
+0.25,
+0.5,
+0.25
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": true
+},
+"de_bw065": {
+"kind": "слово",
+"text": "verschieben",
+"per": 0.25,
+"bad": false,
+"tail": false,
+"heard": "Verschieben.",
+"takes": [
+0.25,
+0.25,
+0.25
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw068": {
+"kind": "слово",
+"text": "Akkord",
+"per": 0.4,
+"bad": false,
+"tail": false,
+"heard": "Akkord.",
+"takes": [
+0.2,
+0.4,
+0.4
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw071": {
+"kind": "слово",
+"text": "Sech",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Sech.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw074": {
+"kind": "слово",
+"text": "Kuckuck",
+"per": 0.4,
+"bad": false,
+"tail": false,
+"heard": "Kukuk.",
+"takes": [
+0.4,
+0.4,
+0.4
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"de_bw077": {
+"kind": "слово",
+"text": "bestätigen",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Bestätigen?",
+"takes": [
+0.1,
+0.1,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true
+},
+"de_bp00": {
+"kind": "утверждение",
+"text": "Die Kinder sind abgeholt worden.",
+"per": 0.04,
+"bad": false,
+"tail": false,
+"heard": "Die Kinder sind abgeholt worden.",
+"takes": [
+0.04,
+0.04,
+0.04
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -6.8,
+"f0": [
+157.6
+],
+"rng": [
+10.01
+],
+"speech": 1.6,
+"syl": 9
+},
+"de_bp03": {
+"kind": "да/нет",
+"text": "Ist das Ihre Tasche, Frau Koch?",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Ist das Ihre Tasche, Frau Koch?",
+"takes": [
+0.2,
+0.1,
+0.1
+],
+"rises": [
+0.6,
+-4.8,
+1.2
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -4.8,
+"f0": [
+201.6
+],
+"rng": [
+16.8
+],
+"speech": 1.8,
+"syl": 8
+},
+"de_bp06": {
+"kind": "утверждение",
+"text": "Weil das Wetter schlecht war → wegen des schlechten Wetters",
+"per": 0.204,
+"bad": false,
+"tail": false,
+"heard": "weil das Wetter schlecht war wegen des schlechten Wetters.",
+"takes": [
+0.204,
+0.204,
+0.204
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -3.2,
+"f0": [
+183.9
+],
+"rng": [
+9.03
+],
+"speech": 3.15,
+"syl": 13
+},
+"de_bp09": {
+"kind": "утверждение",
+"text": "Meine Schwester wohnt in Polen.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Meine Schwester wohnt in Polen.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -7.2,
+"f0": [
+187.1
+],
+"rng": [
+13.24
+],
+"speech": 1.62,
+"syl": 8
+},
+"de_bp12": {
+"kind": "утверждение",
+"text": "Ich fahre mit dem Zug.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Ich fahre mit dem Zug.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -6.2,
+"f0": [
+202.8
+],
+"rng": [
+8.2
+],
+"speech": 1.42,
+"syl": 6
+},
+"de_bp15": {
+"kind": "утверждение",
+"text": "Ich gehe zum Markt, um Obst zu kaufen.",
+"per": 0.069,
+"bad": false,
+"tail": false,
+"heard": "Ich gehe zum Markt, um Obst zu kaufen.",
+"takes": [
+0.069,
+0.103,
+0.138
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -11.5,
+"f0": [
+227.8
+],
+"rng": [
+13.9
+],
+"speech": 2.57,
+"syl": 10
+},
+"de_bp18": {
+"kind": "утверждение",
+"text": "Ein neuer Morgen, ein neuer Tag.",
+"per": 0.13,
+"bad": false,
+"tail": false,
+"heard": "Ein neuer Morgen, ein neuer Tag.",
+"takes": [
+0.13,
+0.217,
+0.13
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -3.2,
+"f0": [
+159.3
+],
+"rng": [
+9.2
+],
+"speech": 2.28,
+"syl": 9
+},
+"de_bp21": {
+"kind": "утверждение",
+"text": "Finn diktiert die Nummer von Papa.",
+"per": 0.043,
+"bad": false,
+"tail": false,
+"heard": "Finn diktiert die Nummer von Papa.",
+"takes": [
+0.043,
+0.087,
+0.13
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -8.7,
+"f0": [
+211.1
+],
+"rng": [
+13.51
+],
+"speech": 1.85,
+"syl": 9
+},
+"de_bp24": {
+"kind": "утверждение",
+"text": "Das ist der Mann, den ich gestern gesehen habe.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Das ist der Mann, den ich gestern gesehen habe.",
+"takes": [
+0.03,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -5.8,
+"f0": [
+176.8
+],
+"rng": [
+9.04
+],
+"speech": 2.44,
+"syl": 13
+},
+"de_bp27": {
+"kind": "утверждение",
+"text": "Die Sekretärin fragt dreimal nach.",
+"per": 0.037,
+"bad": false,
+"tail": false,
+"heard": "Die Sekretärin fragt dreimal nach.",
+"takes": [
+0.037,
+0.074,
+0.074
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -3.0,
+"f0": [
+171.6
+],
+"rng": [
+8.77
+],
+"speech": 2.56,
+"syl": 9
+}
+},
+"big": {
+"de_bw002": {
+"kind": "слово",
+"text": "halbstündlich",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "halbstündlich",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw006": {
+"kind": "слово",
+"text": "Wilderei",
+"per": 0.125,
+"bad": false,
+"tail": false,
+"heard": "Wilderei",
+"takes": [
+0.125,
+0.25,
+0.125
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw010": {
+"kind": "слово",
+"text": "verbindlich",
+"per": 0.2,
+"bad": false,
+"tail": false,
+"heard": "Verbindlich.",
+"takes": [
+0.2,
+0.2,
+0.3
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw014": {
+"kind": "слово",
+"text": "Gerücht",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Gerüch!",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"de_bw018": {
+"kind": "слово",
+"text": "Abgeschiedenheit",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Abgeschiedenheit.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw022": {
+"kind": "слово",
+"text": "Überschwemmung",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Über Schwemmung.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": false,
+"wer": 2.0,
+"q": false
+},
+"de_bw026": {
+"kind": "слово",
+"text": "Unwetterwarnung",
+"per": 0.083,
+"bad": false,
+"tail": false,
+"heard": "Unwetterwarnung",
+"takes": [
+0.083,
+0.167,
+0.167
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw030": {
+"kind": "слово",
+"text": "überfüllt",
+"per": 0.143,
+"bad": false,
+"tail": false,
+"heard": "überfüllt.",
+"takes": [
+0.143,
+0.143,
+0.143
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw034": {
+"kind": "слово",
+"text": "zufällig",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "zufällig",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw038": {
+"kind": "слово",
+"text": "verabschieden",
+"per": 0.2,
+"bad": false,
+"tail": false,
+"heard": "verabschieden",
+"takes": [
+0.2,
+0.2,
+0.2
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw042": {
+"kind": "слово",
+"text": "verderben",
+"per": 0.222,
+"bad": false,
+"tail": false,
+"heard": "Verderben.",
+"takes": [
+0.333,
+0.222,
+0.222
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw047": {
+"kind": "слово",
+"text": "Schlamm",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Schlamm.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw051": {
+"kind": "слово",
+"text": "Fahrtrichtung",
+"per": 0.1,
+"bad": false,
+"tail": false,
+"heard": "Fahrtrichtung.",
+"takes": [
+0.1,
+0.1,
+0.2
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw055": {
+"kind": "слово",
+"text": "Dirigent",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Dirigent?",
+"takes": [
+0.125,
+0.125,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true
+},
+"de_bw059": {
+"kind": "слово",
+"text": "Vertrag",
+"per": 0.286,
+"bad": false,
+"tail": false,
+"heard": "Vertrag",
+"takes": [
+0.286,
+0.286,
+0.429
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw063": {
+"kind": "слово",
+"text": "Kündigung",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Gündigung?",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": true
+},
+"de_bw067": {
+"kind": "слово",
+"text": "Behörde",
+"per": 0.286,
+"bad": false,
+"tail": false,
+"heard": "Beheuer...",
+"takes": [
+0.286,
+0.429,
+0.286
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"de_bw071": {
+"kind": "слово",
+"text": "Sech",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "6.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"de_bw075": {
+"kind": "слово",
+"text": "Glücksbringer",
+"per": 0.2,
+"bad": false,
+"tail": false,
+"heard": "Glücksbringer.",
+"takes": [
+0.2,
+0.3,
+0.2
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw079": {
+"kind": "слово",
+"text": "pilot",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Pilot!",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bp03": {
+"kind": "да/нет",
+"text": "Ist das Ihre Tasche, Frau Koch?",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Ist das Ihre Tasche, Frau Koch?",
+"takes": [
+0.0
+],
+"rises": [
+4.0
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 4.0,
+"f0": [
+233.2
+],
+"rng": [
+7.67
+],
+"speech": 1.72,
+"syl": 8
+},
+"de_bp07": {
+"kind": "утверждение",
+"text": "Der Kalender hängt am Kühlschrank.",
+"per": 0.042,
+"bad": false,
+"tail": false,
+"heard": "Der Kalender hängt am Kühlschrank.",
+"takes": [
+0.042,
+0.042,
+0.042
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -0.4,
+"f0": [
+197.0
+],
+"rng": [
+13.39
+],
+"speech": 1.88,
+"syl": 8
+},
+"de_bp11": {
+"kind": "утверждение",
+"text": "Herr Yılmaz schreibt den Namen.",
+"per": 0.042,
+"bad": false,
+"tail": false,
+"heard": "Herr Jelmas schreibt den Namen.",
+"takes": [
+0.042,
+0.042,
+0.042
+],
+"rises": null,
+"ok": false,
+"wer": 0.2,
+"q": false,
+"rise": -4.1,
+"f0": [
+153.3
+],
+"rng": [
+11.27
+],
+"speech": 1.86,
+"syl": 7
+},
+"de_bp15": {
+"kind": "утверждение",
+"text": "Ich gehe zum Markt, um Obst zu kaufen.",
+"per": 0.069,
+"bad": false,
+"tail": false,
+"heard": "Ich gehe zum Markt, um Obst zu kaufen.",
+"takes": [
+0.069,
+0.103,
+0.069
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -5.5,
+"f0": [
+171.3
+],
+"rng": [
+10.07
+],
+"speech": 2.39,
+"syl": 10
+},
+"de_bp19": {
+"kind": "утверждение",
+"text": "du fährst, er fährt, sie schläft",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Du fährst, erfährt, sie schläft.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": false,
+"wer": 0.3333333333333333,
+"q": false,
+"rise": 5.2,
+"f0": [
+185.3
+],
+"rng": [
+13.22
+],
+"speech": 2.11,
+"syl": 6
+},
+"de_bp23": {
+"kind": "утверждение",
+"text": "Ich komme mit dir.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Ich komme mit dir.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -10.7,
+"f0": [
+229.2
+],
+"rng": [
+11.25
+],
+"speech": 1.11,
+"syl": 5
+},
+"de_bp27": {
+"kind": "утверждение",
+"text": "Die Sekretärin fragt dreimal nach.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Die Sekretärin fragt dreimal nach.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -8.2,
+"f0": [
+185.8
+],
+"rng": [
+12.1
+],
+"speech": 1.9,
+"syl": 9
+},
+"de_bw001": {
+"kind": "слово",
+"text": "haltbar",
+"per": 0.143,
+"bad": false,
+"tail": false,
+"heard": "Haltbar!",
+"takes": [
+0.143,
+0.143,
+0.143
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw005": {
+"kind": "слово",
+"text": "Situation",
+"per": 0.1,
+"bad": false,
+"tail": false,
+"heard": "Situation.",
+"takes": [
+0.2,
+0.2,
+0.1
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw009": {
+"kind": "слово",
+"text": "hallo",
+"per": 0.25,
+"bad": false,
+"tail": false,
+"heard": "Hallo?",
+"takes": [
+0.25,
+0.25,
+0.25
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true
+},
+"de_bw013": {
+"kind": "слово",
+"text": "Grab",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Grab!",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw017": {
+"kind": "слово",
+"text": "Frühling",
+"per": 0.167,
+"bad": false,
+"tail": false,
+"heard": "Frühling.",
+"takes": [
+0.167,
+0.167,
+0.333
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw021": {
+"kind": "слово",
+"text": "Streich",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Streich.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw025": {
+"kind": "слово",
+"text": "Null",
+"per": 0.333,
+"bad": false,
+"tail": false,
+"heard": "Null",
+"takes": [
+0.333,
+0.333,
+0.667
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw029": {
+"kind": "слово",
+"text": "entspannen",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "entspannen",
+"takes": [
+0.111,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw033": {
+"kind": "слово",
+"text": "Jugendliche",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Jugendliche...",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw037": {
+"kind": "слово",
+"text": "veranstalten",
+"per": 0.167,
+"bad": false,
+"tail": false,
+"heard": "veranstalten",
+"takes": [
+0.167,
+0.167,
+0.167
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw041": {
+"kind": "слово",
+"text": "Feuerwerk",
+"per": 0.25,
+"bad": false,
+"tail": false,
+"heard": "Feuerwerk!",
+"takes": [
+0.25,
+0.25,
+0.25
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw046": {
+"kind": "слово",
+"text": "geschieden",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Geschieden.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw050": {
+"kind": "слово",
+"text": "bescheiden",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Bescheiden.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw054": {
+"kind": "слово",
+"text": "meinen",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Mein...",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"de_bw058": {
+"kind": "слово",
+"text": "voneinander",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Voneinander.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw062": {
+"kind": "слово",
+"text": "Ficke",
+"per": 0.25,
+"bad": false,
+"tail": false,
+"heard": "Ficke.",
+"takes": [
+0.25,
+0.5,
+0.25
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw066": {
+"kind": "слово",
+"text": "züchten",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Züchten.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw070": {
+"kind": "слово",
+"text": "überfliegen",
+"per": 0.111,
+"bad": false,
+"tail": false,
+"heard": "überfliegen.",
+"takes": [
+0.111,
+0.222,
+0.222
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw074": {
+"kind": "слово",
+"text": "Kuckuck",
+"per": 0.4,
+"bad": false,
+"tail": false,
+"heard": "Kuckuck.",
+"takes": [
+0.6,
+0.4,
+0.6
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw078": {
+"kind": "слово",
+"text": "HTML",
+"per": 0.25,
+"bad": false,
+"tail": false,
+"heard": "html",
+"takes": [
+0.375,
+0.25,
+0.25
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bp02": {
+"kind": "утверждение",
+"text": "Die Polizei sucht einen Zeugen.",
+"per": 0.115,
+"bad": false,
+"tail": false,
+"heard": "Die Polizei sucht einen Zeugen.",
+"takes": [
+0.115,
+0.115,
+0.154
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -9.5,
+"f0": [
+184.7
+],
+"rng": [
+13.0
+],
+"speech": 1.82,
+"syl": 9
+},
+"de_bp06": {
+"kind": "утверждение",
+"text": "Weil das Wetter schlecht war → wegen des schlechten Wetters",
+"per": 0.204,
+"bad": false,
+"tail": false,
+"heard": "Weil das Wetter schlecht war wegen des schlechten Wetters?",
+"takes": [
+0.204,
+0.204,
+0.204
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 7.0,
+"f0": [
+179.2
+],
+"rng": [
+8.69
+],
+"speech": 2.79,
+"syl": 13
+},
+"de_bp10": {
+"kind": "утверждение",
+"text": "Toll! Meine Familie ist groß!",
+"per": 0.045,
+"bad": false,
+"tail": false,
+"heard": "Toll. Meine Familie ist groß.",
+"takes": [
+0.045,
+0.045,
+0.091
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -9.5,
+"f0": [
+205.9
+],
+"rng": [
+10.29
+],
+"speech": 2.1,
+"syl": 8
+},
+"de_bp14": {
+"kind": "утверждение",
+"text": "Wir treffen uns um acht. Setz dich!",
+"per": 0.042,
+"bad": false,
+"tail": false,
+"heard": "Wir treffen uns um acht. Setz dich!",
+"takes": [
+0.125,
+0.042,
+0.042
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -5.9,
+"f0": [
+177.5
+],
+"rng": [
+10.09
+],
+"speech": 1.89,
+"syl": 8
+},
+"de_bp18": {
+"kind": "утверждение",
+"text": "Ein neuer Morgen, ein neuer Tag.",
+"per": 0.087,
+"bad": false,
+"tail": false,
+"heard": "Ein neuer Morgen, ein neuer Tag.",
+"takes": [
+0.087,
+0.217,
+0.13
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -4.8,
+"f0": [
+156.4
+],
+"rng": [
+11.23
+],
+"speech": 2.1,
+"syl": 9
+},
+"de_bp22": {
+"kind": "утверждение",
+"text": "Ich duze meine Freunde.",
+"per": 0.158,
+"bad": false,
+"tail": false,
+"heard": "Ich duze meine Freunde.",
+"takes": [
+0.211,
+0.211,
+0.158
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -3.7,
+"f0": [
+153.8
+],
+"rng": [
+8.85
+],
+"speech": 1.39,
+"syl": 7
+},
+"de_bp26": {
+"kind": "утверждение",
+"text": "Zu Weihnachten kommt die ganze Verwandtschaft zu den Beckers.",
+"per": 0.043,
+"bad": false,
+"tail": false,
+"heard": "Zu Weihnachten kommt die ganze Verwandtschaft zu den Bäckers.",
+"takes": [
+0.085,
+0.043,
+0.043
+],
+"rises": null,
+"ok": false,
+"wer": 0.1111111111111111,
+"q": false,
+"rise": -7.0,
+"f0": [
+174.2
+],
+"rng": [
+7.5
+],
+"speech": 2.7,
+"syl": 15
+},
+"de_bw000": {
+"kind": "слово",
+"text": "Promotion",
+"per": 0.1,
+"bad": false,
+"tail": false,
+"heard": "Promotion.",
+"takes": [
+0.2,
+0.1,
+0.1
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw004": {
+"kind": "слово",
+"text": "zerstören",
+"per": 0.2,
+"bad": false,
+"tail": false,
+"heard": "Zerstören?",
+"takes": [
+0.2,
+0.2,
+0.2
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true
+},
+"de_bw008": {
+"kind": "слово",
+"text": "Betroffener",
+"per": 0.111,
+"bad": false,
+"tail": false,
+"heard": "Betroffene.",
+"takes": [
+0.111,
+0.111,
+0.222
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"de_bw012": {
+"kind": "слово",
+"text": "Stummfilm",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Stummfilm.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw016": {
+"kind": "слово",
+"text": "Wende",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Wende.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw020": {
+"kind": "слово",
+"text": "Wochenmarkt",
+"per": 0.1,
+"bad": false,
+"tail": false,
+"heard": "Wochenmarkt?",
+"takes": [
+0.2,
+0.1,
+0.1
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true
+},
+"de_bw024": {
+"kind": "слово",
+"text": "Gas",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Gas.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw028": {
+"kind": "слово",
+"text": "Hagel",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Habe.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"de_bw032": {
+"kind": "слово",
+"text": "Zusammenschluss",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Zusammenschluss.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw036": {
+"kind": "слово",
+"text": "Ellbogen",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Elbogen.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"de_bw040": {
+"kind": "слово",
+"text": "passend",
+"per": 0.167,
+"bad": false,
+"tail": false,
+"heard": "Passend!",
+"takes": [
+0.167,
+0.167,
+0.167
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw045": {
+"kind": "слово",
+"text": "Angel",
+"per": 0.25,
+"bad": false,
+"tail": false,
+"heard": "Angel.",
+"takes": [
+0.5,
+0.25,
+0.75
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw049": {
+"kind": "слово",
+"text": "wahrnehmen",
+"per": 0.125,
+"bad": false,
+"tail": false,
+"heard": "Wahrnehmen.",
+"takes": [
+0.125,
+0.125,
+0.25
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw053": {
+"kind": "слово",
+"text": "Lehrermangel",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Leeramangel.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"de_bw057": {
+"kind": "слово",
+"text": "charakter",
+"per": 0.143,
+"bad": false,
+"tail": false,
+"heard": "Charakter",
+"takes": [
+0.143,
+0.143,
+0.143
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw061": {
+"kind": "слово",
+"text": "Mark",
+"per": 0.25,
+"bad": false,
+"tail": false,
+"heard": "Mag?",
+"takes": [
+0.25,
+0.5,
+0.25
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": true
+},
+"de_bw065": {
+"kind": "слово",
+"text": "verschieben",
+"per": 0.25,
+"bad": false,
+"tail": false,
+"heard": "verschieben.",
+"takes": [
+0.25,
+0.25,
+0.25
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw069": {
+"kind": "слово",
+"text": "leasen",
+"per": 0.2,
+"bad": false,
+"tail": false,
+"heard": "Lesen.",
+"takes": [
+0.4,
+0.2,
+0.4
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"de_bw073": {
+"kind": "слово",
+"text": "Angehörige",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Angehörige.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw077": {
+"kind": "слово",
+"text": "bestätigen",
+"per": 0.1,
+"bad": false,
+"tail": false,
+"heard": "Bestätigen.",
+"takes": [
+0.1,
+0.1,
+0.1
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bp01": {
+"kind": "утверждение",
+"text": "Sie war schon nach Hause gefahren.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Sie war schon nach Hause gefahren.",
+"takes": [
+0.043,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -5.2,
+"f0": [
+167.2
+],
+"rng": [
+10.28
+],
+"speech": 1.69,
+"syl": 9
+},
+"de_bp05": {
+"kind": "утверждение",
+"text": "Ich lerne Deutsch, weil ich in Wien arbeite.",
+"per": 0.033,
+"bad": false,
+"tail": false,
+"heard": "Ich lerne Deutsch, weil ich in Wien arbeite.",
+"takes": [
+0.033,
+0.033,
+0.133
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -8.2,
+"f0": [
+203.5
+],
+"rng": [
+9.91
+],
+"speech": 2.38,
+"syl": 11
+},
+"de_bp09": {
+"kind": "утверждение",
+"text": "Meine Schwester wohnt in Polen.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Meine Schwester wohnt in Polen.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -4.1,
+"f0": [
+197.0
+],
+"rng": [
+9.74
+],
+"speech": 1.73,
+"syl": 8
+},
+"de_bp13": {
+"kind": "утверждение",
+"text": "Ich kümmere mich um meine kranke Mutter.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Ich kümmere mich um meine kranke Mutter.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -4.1,
+"f0": [
+168.1
+],
+"rng": [
+8.32
+],
+"speech": 2.03,
+"syl": 12
+},
+"de_bp17": {
+"kind": "утверждение",
+"text": "Ich hätte dir geholfen, aber ich war nicht da.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Ich hätte dir geholfen, aber ich war nicht da.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -3.2,
+"f0": [
+154.3,
+155.7
+],
+"rng": [
+13.27,
+13.1
+],
+"speech": 2.32,
+"syl": 13
+},
+"de_bp21": {
+"kind": "утверждение",
+"text": "Finn diktiert die Nummer von Papa.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Finn diktiert die Nummer von Papa.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -8.4,
+"f0": [
+179.7
+],
+"rng": [
+14.38
+],
+"speech": 1.96,
+"syl": 9
+},
+"de_bp25": {
+"kind": "утверждение",
+"text": "Am Samstag gehen Max und Lisa auf den Flohmarkt.",
+"per": 0.026,
+"bad": false,
+"tail": false,
+"heard": "Am Samstag gehen Max und Lisa auf den Flugmarkt.",
+"takes": [
+0.053,
+0.026,
+0.079
+],
+"rises": null,
+"ok": false,
+"wer": 0.1111111111111111,
+"q": false,
+"rise": -5.4,
+"f0": [
+176.8
+],
+"rng": [
+9.89
+],
+"speech": 2.94,
+"syl": 13
+},
+"de_bp29": {
+"kind": "утверждение",
+"text": "Das Geschäft ist geschlossen.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Das Geschäft ist geschlossen.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -5.0,
+"f0": [
+172.1
+],
+"rng": [
+10.92
+],
+"speech": 1.48,
+"syl": 7
+},
+"de_bw003": {
+"kind": "слово",
+"text": "aufsteigen",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Aufsteigen.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw007": {
+"kind": "слово",
+"text": "tätowiert",
+"per": 0.375,
+"bad": false,
+"tail": false,
+"heard": "Tätowiert.",
+"takes": [
+0.375,
+0.5,
+0.5
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw011": {
+"kind": "слово",
+"text": "bit",
+"per": 0.333,
+"bad": false,
+"tail": false,
+"heard": "",
+"takes": [
+1.0,
+0.667,
+0.333
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"de_bw015": {
+"kind": "слово",
+"text": "Engländerin",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Engländerin",
+"takes": [
+0.1,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw019": {
+"kind": "слово",
+"text": "zugreifen",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Zugreifen.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw023": {
+"kind": "слово",
+"text": "Server",
+"per": 0.6,
+"bad": true,
+"tail": false,
+"heard": "Servus.",
+"takes": [
+0.6,
+0.6,
+0.6
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"de_bw027": {
+"kind": "слово",
+"text": "publikum",
+"per": 0.125,
+"bad": false,
+"tail": false,
+"heard": "Publikum.",
+"takes": [
+0.125,
+0.125,
+0.25
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw031": {
+"kind": "слово",
+"text": "Beispiel",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Bye Spiel!",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": false,
+"wer": 2.0,
+"q": false
+},
+"de_bw035": {
+"kind": "слово",
+"text": "stabil",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Stabil.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw039": {
+"kind": "слово",
+"text": "Speed",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Speed.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw043": {
+"kind": "слово",
+"text": "hinein",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Hinein.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw048": {
+"kind": "слово",
+"text": "Pediküre",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Pedikure",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"de_bw052": {
+"kind": "слово",
+"text": "bedrohen",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Bedrohen.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw056": {
+"kind": "слово",
+"text": "trocken",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "trocken.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bw060": {
+"kind": "слово",
+"text": "Turm",
+"per": 0.5,
+"bad": false,
+"tail": false,
+"heard": "Tuum.",
+"takes": [
+0.5,
+0.5,
+0.5
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"de_bw064": {
+"kind": "слово",
+"text": "Grünkohl",
+"per": 0.286,
+"bad": false,
+"tail": false,
+"heard": "Grünkool.",
+"takes": [
+0.286,
+0.286,
+0.286
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"de_bw068": {
+"kind": "слово",
+"text": "Akkord",
+"per": 0.4,
+"bad": false,
+"tail": false,
+"heard": "Akkord?",
+"takes": [
+0.6,
+0.4,
+0.4
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true
+},
+"de_bw072": {
+"kind": "слово",
+"text": "Senke",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Zinke.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"de_bw076": {
+"kind": "слово",
+"text": "pflichtbewusst",
+"per": 0.083,
+"bad": false,
+"tail": false,
+"heard": "Pflichtbewusst.",
+"takes": [
+0.083,
+0.167,
+0.083
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"de_bp00": {
+"kind": "утверждение",
+"text": "Die Kinder sind abgeholt worden.",
+"per": 0.04,
+"bad": false,
+"tail": false,
+"heard": "Die Kinder sind abgeholt worden.",
+"takes": [
+0.04,
+0.04,
+0.04
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -8.3,
+"f0": [
+200.6
+],
+"rng": [
+10.89
+],
+"speech": 1.64,
+"syl": 9
+},
+"de_bp04": {
+"kind": "утверждение",
+"text": "Heute ist mein erster Tag hier.",
+"per": 0.043,
+"bad": false,
+"tail": false,
+"heard": "Heute ist mein erster Tag hier.",
+"takes": [
+0.087,
+0.087,
+0.043
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -5.7,
+"f0": [
+167.0
+],
+"rng": [
+11.57
+],
+"speech": 1.79,
+"syl": 8
+},
+"de_bp08": {
+"kind": "утверждение",
+"text": "Seit letztem Jahr bin ich eingebürgert.",
+"per": 0.033,
+"bad": false,
+"tail": false,
+"heard": "Seit letztem Jahr bin ich eingebürgert.",
+"takes": [
+0.067,
+0.033,
+0.033
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -2.6,
+"f0": [
+146.1
+],
+"rng": [
+11.52
+],
+"speech": 1.99,
+"syl": 10
+},
+"de_bp12": {
+"kind": "утверждение",
+"text": "Ich fahre mit dem Zug.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Ich fahre mit dem Zug.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -5.1,
+"f0": [
+201.1
+],
+"rng": [
+6.45
+],
+"speech": 1.08,
+"syl": 6
+},
+"de_bp16": {
+"kind": "утверждение",
+"text": "Leider kann ich nicht kommen.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Leider kann ich nicht kommen.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -6.0,
+"f0": [
+165.3
+],
+"rng": [
+8.23
+],
+"speech": 1.24,
+"syl": 7
+},
+"de_bp20": {
+"kind": "утверждение",
+"text": "Die Kinder, denen ich helfe, sind nett.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Die Kinder, denen ich helfe, sind nett.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -6.0,
+"f0": [
+177.3
+],
+"rng": [
+10.25
+],
+"speech": 2.61,
+"syl": 10
+},
+"de_bp24": {
+"kind": "утверждение",
+"text": "Das ist der Mann, den ich gestern gesehen habe.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Das ist der Mann, den ich gestern gesehen habe.",
+"takes": [
+0.03,
+0.03,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -6.1,
+"f0": [
+171.2
+],
+"rng": [
+9.79
+],
+"speech": 2.28,
+"syl": 13
+},
+"de_bp28": {
+"kind": "утверждение",
+"text": "Die Stadt, in der ich lebe, ist klein.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Die Stadt, in der ich lebe, ist klein.",
+"takes": [
+0.04,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -7.5,
+"f0": [
+201.6
+],
+"rng": [
+11.36
+],
+"speech": 2.08,
+"syl": 9
+}
+}
+}
