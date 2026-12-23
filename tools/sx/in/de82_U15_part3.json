@@ -1,0 +1,35 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de82_U15_part3_0",
+   "s": "Wie lange? · 💶 Kaution?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de82_U15_part3_1",
+   "s": "Super, das passt!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de82_U15_part3_2",
+   "s": "Mias Handy hängt.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de82_U15_part3_3",
+   "s": "Toms Router spinnt nach dem Update.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de82_U15_part3_4",
+   "s": "Bei Frau Kurz ist das Signal im Schlafzimmer schwach.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de82_U15_part3_5",
+   "s": "Was passiert als Nächstes?",
+   "src": "part3.html"
+  }
+ ]
+}
