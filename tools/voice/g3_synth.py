@@ -50,14 +50,24 @@ def norm(a):
     a = np.asarray(a, np.float32).squeeze()
     m = float(np.abs(a).max() or 1); return a / m * 0.89 if m > 0.89 else a
 
-WQ = {"de": r"^(wer|wen|wem|wessen|was|wo|wohin|woher|wann|warum|wieso|weshalb|wie|welch\w*|womit|wofür|worüber|wozu)\b",
-      "en": r"^(who|whom|whose|what|where|when|why|how|which)\b"}
+WQ = {"de": r"^(?:(?:aus|um|mit|in|von|für|bei|nach|auf|an|zu|seit|bis|über|ab|unter|vor|gegen|durch) )?(wer|wen|wem|wessen|was|wo|wohin|woher|wann|warum|wieso|weshalb|wie|welch\w*|womit|wofür|wozu|wovon|wovor|wobei|wonach|wodurch|wogegen|woran|worauf|woraus|worin|worüber|worum|worunter)\b",
+      "en": r"^(?:(?:at|in|on|from|for|to|with|by|about|since) )?(who|whom|whose|what|where|when|why|how|which)\b"}
+V1 = {"de": r"^\w+ (ich|du|er|sie|es|wir|ihr|man)\b", "en": r"^\w+ (i|you|he|she|it|we|they)\b"}      # «Weißt du, wo …?» — вопрос «да / нет»
+LEAD = {"de": r"^(und|aber|also|ah|oh|na|ach|ja|okay|sag mal|oder) ", "en": r"^(and|but|so|oh|well|okay|or) "}
 
 def needs_rise(tl, text):
-    """вопрос «да / нет» (последнее предложение кончается на «?» и не начинается с вопросительного слова) — в конце голос должен подниматься."""
+    """вопрос «да / нет» — в конце голос должен подниматься. Вопрос с вопросительным словом — нет, даже если слово не первое:
+    «Entschuldigung, wie spät ist es?», «Lea fragt: „Wie heißt du?“», «Aus welchem Land …?» (23.12 вечером; раньше они считались «да / нет»)."""
     import re
-    s = re.split(r"(?<=[.!?])\s+", text.strip())[-1].strip("„“\"' ")
-    return s.endswith("?") and not re.match(WQ[tl], s.lower()) and not s.lower().endswith(("oder?", "nicht?", "ja?", "right?"))
+    q = re.split(r"(?<=[.!?])[„“\"‚‘']*\s+", text.strip())[-1].strip("„“”\"‚‘»« ")
+    if not q.endswith("?") or re.search(r", (oder|nicht|ja|right)\?$", q.lower()): return False
+    q = re.split(r":\s*", q)[-1].strip("„“”\"‚‘»« ").lower().replace("’", "'")
+    parts = [x.strip() for x in re.split(r"[,–—…]\s*", q) if x.strip()]
+    for i, c in enumerate(parts):
+        while re.match(LEAD[tl], c): c = re.sub(LEAD[tl], "", c, count=1)
+        if re.match(WQ[tl], c): return False      # вопросительное слово в начале (после обращения, «Entschuldigung», «und»)
+        if re.match(V1[tl], c) or len(c.split()) > 3: return True       # глагол на первом месте или длинная часть — дальше не смотрим
+    return True
 
 def final_rise(a, sr):
     """подъём высоты в конце, полутоны: p90 последних 25 звонких кадров против медианы остального (Praat)."""
@@ -158,7 +168,7 @@ def main():
         from build import tts_text      # как на сайте: без кавычек (на ‚…‘ модели обрываются), многоточие и тире — запятая
         say = tts_text(text); say = say + "." if kind in DOT and "_w" in iid else say      # отдельное слово с точкой: без неё Chatterbox «договаривает» чужие слова
         try:
-            best, pers = None, []
+            best, pers, rises = None, [], []
             for take in range(takes):
                 n_try, cut = 0, None
                 word = len(text.split()) <= 2
@@ -170,6 +180,7 @@ def main():
                     from lex import cut_tail
                     a = cut_tail(a, sr, tl_); cut = tl_[0]
                 per = ver.per(text, a, sr) if ver else 0.0; pers.append(round(per, 3))
+                if ver and not word and needs_rise(tl, text): rises.append(round(ver.last_rise, 1))      # подъём в конце каждого дубля
                 if best is None or per < best[0]: best = (per, a, sr, n_try, cut)
                 if per <= (0.0 if word else 0.02): break      # при штрафе за вопрос без подъёма per ≥ 0,10 — дубли продолжаются
             per, a, sr, n_try, cut = best
@@ -179,6 +190,7 @@ def main():
         meta[iid] = {"text": text, "said": say, "voice": v, "synth_s": round(time.time() - t1, 1), "audio_s": round(len(a) / sr, 2), "tries": n_try}
         if cut is not None: meta[iid]["cut"] = cut
         if ver: meta[iid].update({"per": round(per, 3), "takes": pers})
+        if rises: meta[iid]["rises"] = rises
         print(iid, meta[iid], flush=True)
         json.dump(meta, open(mp, "w"), ensure_ascii=False, indent=0)
     meta["_load_s"] = round(load, 1); json.dump(meta, open(mp, "w"), ensure_ascii=False, indent=0)
