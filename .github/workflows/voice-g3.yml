@@ -38,13 +38,15 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             tools/voice/
+            tools/ipa_g2p.py
             words/data/read/${{ matrix.tl }}.json
+            words/data/ipa/${{ matrix.tl }}/
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - name: Зависимости
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox espeak-ng
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q qwen-tts soundfile scipy
       - name: Набор
@@ -55,8 +57,9 @@ jobs:
           THREADS: "4"
           TQDM_DISABLE: "1"
           DOT: ${{ matrix.dot }}
+          TAKES: ${{ matrix.takes || '1' }}
         run: |
-          python3 -c "from huggingface_hub import snapshot_download as s; s('Qwen/Qwen3-TTS-12Hz-0.6B-Base')"
+          python3 -c "from huggingface_hub import snapshot_download as s; s('Qwen/Qwen3-TTS-12Hz-0.6B-Base'); s('facebook/wav2vec2-xlsr-53-espeak-cv-ft')"
           /usr/bin/time -v python3 tools/voice/g3_synth.py qwen_cl ${{ matrix.tl }} /tmp/out --refs "${{ matrix.refs }}" --list /tmp/list.json 2> /tmp/time.txt | grep -v pad_token || true
           grep -E "Maximum resident|Elapsed" /tmp/time.txt || true
       - name: Итог

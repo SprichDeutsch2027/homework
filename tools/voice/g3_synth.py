@@ -9,6 +9,9 @@
 #   de f и en m — нынешний голос сайта (Pocket TTS alba / michael), чтобы новый движок звучал знакомо.
 #   python3 tools/voice/g3_synth.py qwen_cl de OUT --list LIST.json   → свой набор: [[id, текст, f|m], …] вместо g3_set.json (замер скорости, Г3+)
 # Хвост (лишний звук после паузы, Г2): у клона Qwen3 и готовых голосов — новая попытка (до TRIES, по умолчанию 3), иначе обрезка с затуханием 30 мс.
+#   Только для отдельных слов (≤ 2 слов): во фразе звук после паузы — это следующее предложение (23.12: «Gern geschehen. Gute Reise!» обрезалось до «Gern geschehen»).
+# Лучший из дублей (TAKES=N, 23.12): каждую запись озвучить до N раз и оставить ту, что распознаватель звуков (Г2) слышит ближе всего
+#   к нашей транскрипции (слова — words/data/ipa, фразы — espeak-ng); идеальный дубль — сразу дальше. В meta — per каждого дубля.
 # Выход: OUT/<модель>/<id>.wav (24 кГц моно) + OUT/<модель>/meta_<язык>.json (id, текст, голос, секунды синтеза, длина звука).
 import json, os, sys, time
 import numpy as np, soundfile as sf
@@ -45,6 +48,24 @@ def items(tl):
 def norm(a):
     a = np.asarray(a, np.float32).squeeze()
     m = float(np.abs(a).max() or 1); return a / m * 0.89 if m > 0.89 else a
+
+class Verifier:
+    """распознаватель звуков Г2 (g2_check.Rec) + эталон: слово — наша транскрипция (words/data/ipa), фраза — espeak-ng."""
+    def __init__(self, tl):
+        sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, ".."))
+        import g2_check, g2_phrase_tails
+        self.g, self.p, self.tl = g2_check, g2_phrase_tails, tl
+        self.rec = g2_check.Rec(None, THREADS); self.db = g2_check.ipa_db(tl)
+    def per(self, text, a, sr):
+        from scipy.signal import resample_poly
+        x = resample_poly(np.asarray(a, np.float32), 16000, sr).astype(np.float32) if sr != 16000 else np.asarray(a, np.float32)
+        heard = self.rec.phones(np.concatenate([x, np.zeros(4800, np.float32)]))
+        if len(text.split()) <= 2:
+            v = self.db.get(text) or self.db.get(text.lower())
+            ipas = ([str(z) for z in v] if isinstance(v, list) else [str(v)]) if v else [self.p.ref_ipa(self.tl, text).replace(" ", "")]
+            return self.g.score(self.tl, ipas, heard)[0][0]
+        r = self.p.seq(self.tl, self.p.ref_ipa(self.tl, text)); h = self.p.seq(self.tl, heard.replace(" ", ""))
+        return self.g.lev(r, h) / max(1, len(r))
 
 def tail16(a, sr):
     """хвост по tail() из lex.py (на 16 кГц)."""
@@ -103,6 +124,7 @@ def main():
     mp = os.path.join(od, f"meta_{tl}.json")
     meta = json.load(open(mp)) if os.path.exists(mp) else {}
     tries = int(os.environ.get("TRIES", "3")) if kind.startswith("qwen") else 1
+    takes = int(os.environ.get("TAKES", "1")); ver = Verifier(tl) if takes > 1 else None
     for iid, text, v in (lst or items(tl)):
         if only and iid not in only: continue
         p = os.path.join(od, iid + ".wav")
@@ -110,19 +132,27 @@ def main():
         t1 = time.time()
         say = text + "." if kind in DOT and "_w" in iid else text      # отдельное слово с точкой: без неё Chatterbox «договаривает» чужие слова
         try:
-            n_try, cut = 0, None
-            for n_try in range(1, tries + 1):
-                a, sr = f(say, v); a = norm(a)
-                tl_ = tail16(a, sr) if tries > 1 else None
-                if not tl_: break
-            if tries > 1 and tl_:
-                from lex import cut_tail
-                a = cut_tail(a, sr, tl_); cut = tl_[0]
+            best, pers = None, []
+            for take in range(takes):
+                n_try, cut = 0, None
+                word = len(text.split()) <= 2
+                for n_try in range(1, tries + 1):
+                    a, sr = f(say, v); a = norm(a)
+                    tl_ = tail16(a, sr) if tries > 1 and word else None
+                    if not tl_: break
+                if tl_:
+                    from lex import cut_tail
+                    a = cut_tail(a, sr, tl_); cut = tl_[0]
+                per = ver.per(text, a, sr) if ver else 0.0; pers.append(round(per, 3))
+                if best is None or per < best[0]: best = (per, a, sr, n_try, cut)
+                if per <= (0.0 if word else 0.02): break
+            per, a, sr, n_try, cut = best
         except Exception as e:
             print("ОШИБКА", iid, e, flush=True); meta[iid] = {"text": text, "voice": v, "error": str(e)[:300]}; continue
         sf.write(p, a, sr)
         meta[iid] = {"text": text, "said": say, "voice": v, "synth_s": round(time.time() - t1, 1), "audio_s": round(len(a) / sr, 2), "tries": n_try}
         if cut is not None: meta[iid]["cut"] = cut
+        if ver: meta[iid].update({"per": round(per, 3), "takes": pers})
         print(iid, meta[iid], flush=True)
         json.dump(meta, open(mp, "w"), ensure_ascii=False, indent=0)
     meta["_load_s"] = round(load, 1); json.dump(meta, open(mp, "w"), ensure_ascii=False, indent=0)
