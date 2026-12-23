@@ -1,74 +1,116 @@
 [
  {
-  "name": "f3_lj_0",
-  "tl": "en",
+  "name": "j2_nodot_0",
+  "tl": "de",
   "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/en_f3_0.json",
+  "list": "tools/voice/g3_lists/de_j2_0.json",
   "dot": "",
   "takes": "3",
   "chunk": "8"
  },
  {
-  "name": "f3_lj_1",
-  "tl": "en",
+  "name": "j2_nodot_1",
+  "tl": "de",
   "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/en_f3_1.json",
+  "list": "tools/voice/g3_lists/de_j2_1.json",
   "dot": "",
   "takes": "3",
   "chunk": "8"
  },
  {
-  "name": "f3_lj_2",
-  "tl": "en",
+  "name": "j2_nodot_2",
+  "tl": "de",
   "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/en_f3_2.json",
+  "list": "tools/voice/g3_lists/de_j2_2.json",
   "dot": "",
   "takes": "3",
   "chunk": "8"
  },
  {
-  "name": "f3_lj_3",
-  "tl": "en",
+  "name": "j2_dot_0",
+  "tl": "de",
   "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/en_f3_3.json",
-  "dot": "",
+  "list": "tools/voice/g3_lists/de_j2_0.json",
+  "dot": "qwen_cl",
   "takes": "3",
   "chunk": "8"
  },
  {
-  "name": "f3_l1919_0",
-  "tl": "en",
-  "refs": "tools/voice/g3_ref/cand/en_ltts1919",
-  "list": "tools/voice/g3_lists/en_f3_0.json",
-  "dot": "",
+  "name": "j2_dot_1",
+  "tl": "de",
+  "refs": "tools/voice/g3_ref/v2",
+  "list": "tools/voice/g3_lists/de_j2_1.json",
+  "dot": "qwen_cl",
   "takes": "3",
   "chunk": "8"
  },
  {
-  "name": "f3_l1919_1",
-  "tl": "en",
-  "refs": "tools/voice/g3_ref/cand/en_ltts1919",
-  "list": "tools/voice/g3_lists/en_f3_1.json",
-  "dot": "",
+  "name": "j2_dot_2",
+  "tl": "de",
+  "refs": "tools/voice/g3_ref/v2",
+  "list": "tools/voice/g3_lists/de_j2_2.json",
+  "dot": "qwen_cl",
   "takes": "3",
   "chunk": "8"
  },
  {
-  "name": "f3_l1919_2",
-  "tl": "en",
-  "refs": "tools/voice/g3_ref/cand/en_ltts1919",
-  "list": "tools/voice/g3_lists/en_f3_2.json",
+  "name": "j2_judge_0",
+  "tl": "de",
+  "refs": "tools/voice/g3_ref/v2",
+  "list": "tools/voice/g3_lists/de_j2_0.json",
   "dot": "",
-  "takes": "3",
-  "chunk": "8"
+  "takes": "5",
+  "chunk": "8",
+  "judge": "whisper"
  },
  {
-  "name": "f3_l1919_3",
-  "tl": "en",
-  "refs": "tools/voice/g3_ref/cand/en_ltts1919",
-  "list": "tools/voice/g3_lists/en_f3_3.json",
+  "name": "j2_judge_1",
+  "tl": "de",
+  "refs": "tools/voice/g3_ref/v2",
+  "list": "tools/voice/g3_lists/de_j2_1.json",
   "dot": "",
-  "takes": "3",
-  "chunk": "8"
+  "takes": "5",
+  "chunk": "8",
+  "judge": "whisper"
+ },
+ {
+  "name": "j2_judge_2",
+  "tl": "de",
+  "refs": "tools/voice/g3_ref/v2",
+  "list": "tools/voice/g3_lists/de_j2_2.json",
+  "dot": "",
+  "takes": "5",
+  "chunk": "8",
+  "judge": "whisper"
+ },
+ {
+  "name": "j2_jdot_0",
+  "tl": "de",
+  "refs": "tools/voice/g3_ref/v2",
+  "list": "tools/voice/g3_lists/de_j2_0.json",
+  "dot": "qwen_cl",
+  "takes": "5",
+  "chunk": "8",
+  "judge": "whisper"
+ },
+ {
+  "name": "j2_jdot_1",
+  "tl": "de",
+  "refs": "tools/voice/g3_ref/v2",
+  "list": "tools/voice/g3_lists/de_j2_1.json",
+  "dot": "qwen_cl",
+  "takes": "5",
+  "chunk": "8",
+  "judge": "whisper"
+ },
+ {
+  "name": "j2_jdot_2",
+  "tl": "de",
+  "refs": "tools/voice/g3_ref/v2",
+  "list": "tools/voice/g3_lists/de_j2_2.json",
+  "dot": "qwen_cl",
+  "takes": "5",
+  "chunk": "8",
+  "judge": "whisper"
  }
 ]
