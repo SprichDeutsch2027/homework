@@ -1,18 +1,10 @@
 [
  {
-  "name": "judge_de",
-  "tl": "de",
-  "sets": "judge=51446648550:g3-judge_de_* nodot=51373829493:g3-hold_de_? dot=51426450278:g3-dot_de_*",
-  "flags": "--words --site",
-  "models": "site,nodot,dot,judge",
-  "whisper": "large-v3-turbo"
- },
- {
-  "name": "judge_en",
+  "name": "f3_en",
   "tl": "en",
-  "sets": "judge=51446648550:g3-judge_en_* nodot=51373829493:g3-hold_en_? dot=51426450278:g3-dot_en_*",
-  "flags": "--words --site",
-  "models": "site,nodot,dot,judge",
+  "sets": "lj=51454435448:g3-f3_lj_* l1919=51454435448:g3-f3_l1919_*",
+  "flags": "",
+  "models": "lj,l1919",
   "whisper": "large-v3-turbo"
  }
 ]
