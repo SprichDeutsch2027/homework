@@ -313,5 +313,10 @@
  ],
  "part2": true,
  "part3": true,
- "hw": "https://sprichdeutsch2027.github.io/homework/de88_U11_A2_2026-12-22.html"
+ "hw": "https://sprichdeutsch2027.github.io/homework/de88_U11_A2_2026-12-22.html",
+ "read": {
+  "t": "Die zweite Kanne",
+  "a": 5,
+  "v": 1
+ }
 }

@@ -2979,7 +2979,7 @@
   function lrLesson() {
     const L = LRT[lang()], main = document.querySelector("main"); LR.px = [];
     const items = [...main.querySelectorAll(".part")].map(p => { const a = p.querySelector("a.go"), cp = p.querySelector(".cp");
-      return { ttl: lrTxt(a && a.querySelector(".tx b")) || lrTxt(a), sub: lrTxt(a && a.querySelector(".tx small")), href: a && a.getAttribute("href"), cls: p.classList.contains("hw") ? "arr-hw" : "",
+      return { ttl: (/📚/.test(lrTxt(p.querySelector(".n"))) ? "📚 " : "") + (lrTxt(a && a.querySelector(".tx b")) || lrTxt(a)), sub: lrTxt(a && a.querySelector(".tx small")), href: a && a.getAttribute("href"), cls: p.classList.contains("hw") ? "arr-hw" : "",
         links: cp ? [{ t: L.copy, href: lrPx(cp), title: L.copyT }] : [] } });
     const cr = main.querySelector(".crumb a"), meta = main.querySelector(".meta");
     return { label: lrTxt(main.querySelector("h1")), items, ch: 1.15, info: `<p><b>${escH(lrTxt(main.querySelector("h1")))}</b></p>${meta ? `<p>${escH(lrTxt(meta))}</p>` : ""}`,

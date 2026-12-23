@@ -88,6 +88,24 @@
 "part2": true
 },
 {
+"slug": "de88_U11_A2_2026-12-22",
+"title": "Versicherungen: Krankenkasse & Haftpflicht · урок 11",
+"stufe": "A2",
+"level": "A2",
+"date": "2026-12-22",
+"date_h": "22.12.2026",
+"lang": "uk",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/de88_U11_A2_2026-12-22.html",
+"read": {
+"t": "Die zweite Kanne",
+"a": 5,
+"v": 1
+}
+},
+{
 "slug": "be23_U13_A2_2026-12-22",
 "title": "Our Brands & Product Lines · lesson 13",
 "stufe": "Business English · A2",
@@ -125,19 +143,6 @@
 "part3": true,
 "hw": "https://sprichdeutsch2027.github.io/homework/a2_U5_hw_A2.html",
 "sec": "goethe"
-},
-{
-"slug": "de88_U11_A2_2026-12-22",
-"title": "Versicherungen: Krankenkasse & Haftpflicht · урок 11",
-"stufe": "A2",
-"level": "A2",
-"date": "2026-12-22",
-"date_h": "22.12.2026",
-"lang": "uk",
-"part1": true,
-"part2": true,
-"part3": true,
-"hw": "https://sprichdeutsch2027.github.io/homework/de88_U11_A2_2026-12-22.html"
 },
 {
 "slug": "de96_U14_A2_2026-12-20",
