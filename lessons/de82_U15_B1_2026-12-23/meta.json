@@ -1,0 +1,315 @@
+{
+ "slug": "de82_U15_B1_2026-12-23",
+ "date": "2026-12-23",
+ "date_h": "23.12.2026",
+ "id": "de82_U15",
+ "level": "B1",
+ "title": "WLAN & Computer zu Hause · урок 15",
+ "stufe": "B1",
+ "lang": "ru",
+ "sex": "m",
+ "part1": true,
+ "words": [
+  {
+   "w": "der Stecker",
+   "f": "die Stecker",
+   "tr": "вилка (штекер)",
+   "ex": "Der Stecker ist kaputt.",
+   "ext": "Вилка сломана.",
+   "k": "c"
+  },
+  {
+   "w": "die Hotline",
+   "f": "die Hotlines",
+   "tr": "горячая линия",
+   "ex": "Ich rufe die Hotline an.",
+   "ext": "Я звоню на горячую линию.",
+   "k": "c"
+  },
+  {
+   "w": "das Netzwerk",
+   "f": "die Netzwerke",
+   "tr": "сеть",
+   "ex": "Wie heißt dein Netzwerk?",
+   "ext": "Как называется твоя сеть?",
+   "k": "c"
+  },
+  {
+   "w": "blinken",
+   "f": "hat geblinkt",
+   "tr": "мигать",
+   "ex": "Die Lampe blinkt rot.",
+   "ext": "Лампочка мигает красным.",
+   "k": "c"
+  },
+  {
+   "w": "einrichten",
+   "f": "hat eingerichtet",
+   "tr": "настраивать",
+   "ex": "Ich richte das neue Handy ein.",
+   "ext": "Я настраиваю новый телефон.",
+   "k": "c"
+  },
+  {
+   "w": "das Kabel",
+   "f": "die Kabel",
+   "tr": "кабель, провод",
+   "ex": "Das Kabel ist zu kurz.",
+   "ext": "Кабель слишком короткий.",
+   "k": "c"
+  },
+  {
+   "w": "die Reichweite",
+   "f": "die Reichweiten",
+   "tr": "радиус действия, дальность",
+   "ex": "Die Reichweite ist nicht groß.",
+   "ext": "Радиус действия небольшой.",
+   "k": "c"
+  },
+  {
+   "w": "neu starten",
+   "f": "hat neu gestartet",
+   "tr": "перезагружать",
+   "ex": "Starte den Laptop neu!",
+   "ext": "Перезагрузи ноутбук!",
+   "k": "c"
+  },
+  {
+   "w": "die Störung",
+   "f": "die Störungen",
+   "tr": "неполадка, сбой",
+   "ex": "Heute gibt es eine Störung.",
+   "ext": "Сегодня сбой.",
+   "k": "c"
+  },
+  {
+   "w": "der Bildschirm",
+   "f": "die Bildschirme",
+   "tr": "экран",
+   "ex": "Der Bildschirm bleibt schwarz.",
+   "ext": "Экран остаётся чёрным.",
+   "k": "c"
+  },
+  {
+   "w": "sich einloggen",
+   "f": "hat sich eingeloggt",
+   "tr": "входить (в систему, аккаунт)",
+   "ex": "Ich logge mich gerade ein.",
+   "ext": "Я как раз вхожу в систему.",
+   "k": "c"
+  },
+  {
+   "w": "das Signal",
+   "f": "die Signale",
+   "tr": "сигнал",
+   "ex": "Das Signal ist hier schwach.",
+   "ext": "Сигнал здесь слабый.",
+   "k": "c"
+  },
+  {
+   "w": "funktionieren",
+   "f": "hat funktioniert",
+   "tr": "работать (о технике)",
+   "ex": "Der Drucker funktioniert wieder.",
+   "ext": "Принтер снова работает.",
+   "k": "c"
+  },
+  {
+   "w": "anschließen",
+   "f": "hat angeschlossen",
+   "tr": "подключать (кабелем)",
+   "ex": "Er schließt den Drucker an.",
+   "ext": "Он подключает принтер.",
+   "k": "c"
+  },
+  {
+   "w": "verbinden mit + Dativ",
+   "f": "hat verbunden",
+   "tr": "соединять, подключать",
+   "ex": "Verbinde das Handy mit dem WLAN!",
+   "ext": "Подключи телефон к вайфаю!",
+   "k": "c"
+  },
+  {
+   "w": "die Zugangsdaten (nur Pl.)",
+   "tr": "данные для входа (логин и пароль)",
+   "ex": "Die Zugangsdaten stehen im Brief.",
+   "ext": "Данные для входа — в письме.",
+   "k": "s"
+  },
+  {
+   "w": "der Repeater",
+   "f": "die Repeater",
+   "tr": "усилитель сигнала",
+   "ex": "Der Repeater steht im Flur.",
+   "ext": "Усилитель стоит в коридоре.",
+   "k": "s"
+  },
+  {
+   "w": "hochfahren",
+   "f": "ist / hat hochgefahren",
+   "tr": "загружаться; включать (компьютер)",
+   "ex": "Der Laptop fährt langsam hoch.",
+   "ext": "Ноутбук медленно загружается.",
+   "k": "s"
+  },
+  {
+   "w": "abbrechen",
+   "f": "ist abgebrochen",
+   "tr": "прерываться (о связи)",
+   "ex": "Die Verbindung bricht oft ab.",
+   "ext": "Связь часто прерывается.",
+   "k": "s"
+  },
+  {
+   "w": "veraltet",
+   "tr": "устаревший",
+   "ex": "Das Programm ist veraltet.",
+   "ext": "Программа устарела.",
+   "k": "s"
+  },
+  {
+   "w": "zurücksetzen",
+   "f": "hat zurückgesetzt",
+   "tr": "сбросить (настройки)",
+   "ex": "Ich setze den Router zurück.",
+   "ext": "Я сбрасываю настройки роутера.",
+   "k": "s"
+  },
+  {
+   "w": "kopieren",
+   "f": "hat kopiert",
+   "tr": "копировать",
+   "ex": "Ich kopiere die Fotos.",
+   "ext": "Я копирую фотографии.",
+   "k": "s"
+  },
+  {
+   "w": "die Kombination",
+   "f": "die Kombinationen",
+   "tr": "комбинация (букв и цифр)",
+   "ex": "Die Kombination ist sicher.",
+   "ext": "Комбинация надёжная.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "der Stecker",
+   "uk": "вилка (штекер)",
+   "ru": "вилка (штекер)"
+  },
+  {
+   "w": "die Hotline",
+   "uk": "гаряча лінія",
+   "ru": "горячая линия"
+  },
+  {
+   "w": "das Netzwerk",
+   "uk": "мережа",
+   "ru": "сеть"
+  },
+  {
+   "w": "blinken",
+   "uk": "блимати",
+   "ru": "мигать"
+  },
+  {
+   "w": "einrichten",
+   "uk": "налаштовувати",
+   "ru": "настраивать"
+  },
+  {
+   "w": "das Kabel",
+   "uk": "кабель, дріт",
+   "ru": "кабель, провод"
+  },
+  {
+   "w": "die Reichweite",
+   "uk": "радіус дії",
+   "ru": "радиус действия, дальность"
+  },
+  {
+   "w": "neu starten",
+   "uk": "перезавантажувати",
+   "ru": "перезагружать"
+  },
+  {
+   "w": "die Störung",
+   "uk": "несправність, збій",
+   "ru": "неполадка, сбой"
+  },
+  {
+   "w": "der Bildschirm",
+   "uk": "екран",
+   "ru": "экран"
+  },
+  {
+   "w": "sich einloggen",
+   "uk": "входити (в систему, акаунт)",
+   "ru": "входить (в систему, аккаунт)"
+  },
+  {
+   "w": "das Signal",
+   "uk": "сигнал",
+   "ru": "сигнал"
+  },
+  {
+   "w": "funktionieren",
+   "uk": "працювати (про техніку)",
+   "ru": "работать (о технике)"
+  },
+  {
+   "w": "anschließen",
+   "uk": "підключати (кабелем)",
+   "ru": "подключать (кабелем)"
+  },
+  {
+   "w": "verbinden",
+   "uk": "з'єднувати, підключати",
+   "ru": "соединять, подключать"
+  },
+  {
+   "w": "die Zugangsdaten",
+   "uk": "дані для входу",
+   "ru": "данные для входа (логин и пароль)"
+  },
+  {
+   "w": "der Repeater",
+   "uk": "підсилювач сигналу",
+   "ru": "усилитель сигнала"
+  },
+  {
+   "w": "hochfahren",
+   "uk": "завантажуватися; вмикати (комп'ютер)",
+   "ru": "загружаться; включать (компьютер)"
+  },
+  {
+   "w": "abbrechen",
+   "uk": "перериватися (про зв'язок)",
+   "ru": "прерываться (о связи)"
+  },
+  {
+   "w": "veraltet",
+   "uk": "застарілий",
+   "ru": "устаревший"
+  },
+  {
+   "w": "zurücksetzen",
+   "uk": "скинути (налаштування)",
+   "ru": "сбросить (настройки)"
+  },
+  {
+   "w": "kopieren",
+   "uk": "копіювати",
+   "ru": "копировать"
+  },
+  {
+   "w": "die Kombination",
+   "uk": "комбінація (букв і цифр)",
+   "ru": "комбинация (букв и цифр)"
+  }
+ ]
+}
