@@ -43,6 +43,27 @@ def shape(e, lang):
     return "прочее"
 
 
+# Выдуманные формы среди вариантов (REGELN, раздел 1а): такие ошибки вписывают, а не выбирают
+FAKE = {"de": re.compile(r"^(?:ge(?:ver|be(?!t|ll|ug|sser)|ent(?!er)|zer|emp|miss)\w{3,}|ge(?!feiert|schmiert|ziert|friert)\w+iert|ge(?:ab|auf|aus|ein|um|an(?!del|gel|ker|twort))(?:ge)?\w{4,}"
+                          r"|ge(?:bleib|sing|treff|schreib|seh|sprech|find|nehm|komm|lauf|fahr|ess|trink|les|geh|helf|werf|schlaf|trag|flieg|lass|geb)t|genehmt"
+                          r"|(?:zwanzig|dreißig|vierzig|fünfzig|sechzig|siebzig|achtzig|neunzig)(?:eins?|zwei|drei|vier|fünf|sechs|sieben|acht|neun)|gutesten?)$"),
+        "en": re.compile(r"^(?:goed|comed|buyed|eated|goodest|gooder|badder|maked|taked|thinked|bringed|runned|writed|gived|knowed|childs|mans|womans|interestinger|expensiver)$")}
+REAL = {"geändert", "geeinigt", "geeignet", "geahnt", "gemietet", "mustn", "needn", "shouldn", "couldn", "wouldn", "hasn", "haven", "weren", "doesn"}
+
+
+def fakes(opts, lang):
+    try: from wordfreq import zipf_frequency as z           # нет пакета — только список выше
+    except Exception: z = None
+    sure, maybe = [], []
+    for o in opts:
+        for w in re.findall(r"[^\W\d_]+", o):
+            l = w.lower()
+            if len(l) < 4 or l in REAL or z and z(l, lang) >= 2.2: continue
+            if FAKE[lang].match(l): sure.append(w)
+            elif z and z(l, lang) < 1.0: maybe.append(w)
+    return sure, maybe
+
+
 def exercises(t):
     for m in re.finditer(r'<span class="num">([^<]+)</span>(.*?)(?=<div class="ex[ "]|<div class="(?:sec|lvl|rule|foot|lnav)[ "]|$)', t, re.S):
         yield m.group(1).strip(), m.group(2), m.start()
@@ -79,6 +100,16 @@ def main():
             if re.search(r"Слово в нов", b) and P and not chat: X("отдельные фразы, а не разговор: нужны реплики p.fx-msg одного-двух героев (REGELN, раздел 2)")
             m = re.search(r'data-scene="([^"]*)"', b)
             if m and len(html.unescape(m.group(1))) > 52: W(f"сцена длинная ({len(html.unescape(m.group(1)))} знаков, до 45)")
+            if num == "2.1":                                                             # варианты ответа (REGELN, раздел 1а)
+                O = [[z.strip() for z in q.group(1).split("/")] for q in (re.search(r"\[([^\[\]]*/[^\[\]]*)\]", txt(x)) for at, x in P) if q]
+                two = sum(len(o) == 2 for o in O)
+                if len(O) > 2 and two > (1 if starter else 2): X(f"два варианта в {two} из {len(O)} пунктов — угадать слишком легко: дай 3 настоящих варианта (REGELN, раздел 1а)")
+                if len(O) > 2 and len({frozenset(z.lower() for z in o) for o in O}) == 1: W("во всех пунктах одни и те же варианты — добавь другие виды: два пропуска, целая реплика, союз + порядок (раздел 1а)")
+                if len(O) > 2 and sum("▲" in txt(x) or "fx-msg" in at for at, x in P) < len(P) / 2: W("меньше половины пунктов — реплика и ответ («■ … ▲ …»): решать должен контекст")
+                for o in O:
+                    sure, maybe = fakes(o, lang)
+                    if sure: X(f"выдуманная форма среди вариантов — {', '.join(sure)}: ответ виден сразу; пусть ученик впишет её в 2.3 или 2.8")
+                    elif maybe: W(f"есть ли такое слово: {', '.join(maybe)}? Выдуманных форм среди вариантов быть не должно")
             for k, (at, x) in enumerate(P, 1):
                 s = txt(x); q = re.search(r"\[([^\[\]]*/[^\[\]]*)\]", s)
                 if q and num in ("2.0", "2.1", "1.6"):
