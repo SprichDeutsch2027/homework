@@ -355,6 +355,14 @@
   const tmGet = () => tmP || (tmP = script("tm.js?v=2", "sdTM"));
   const TMB = () => window.SX_TM || "https://sprichdeutsch2027.github.io/tm/";
   let tmEnv = null, ruP = null;
+  /* 23.12: переводчику — словари пакетами (site.js pkLoad); warm(tl) заранее и параллельно тянет всё, что нужно переводу: скрипты, веса разбора, пакеты */
+  const moP = (tl, f) => X.pkLoad("mo-" + tl, f, () => X.moLoad(tl, f)), ruGet = () => ruP || (ruP = script("ruuk.js?v=1", "sdRuUk"));
+  const pkUk = () => { ruGet(); ["mo-ru", "mo-uk", "ruuk"].forEach(X.pkGet) };
+  function ktWarm(tl) { tmGet(); ktGet(); if (X.morph) X.morph().catch(() => { }); ["mo-" + tl, "kt-" + tl, "mo-ru"].forEach(X.pkGet); if (L() === "uk") pkUk();
+    return kernGet().then(P => P && P.load && P.loader ? P.load(tl, P.loader) : null).catch(() => null) }
+  /* слова предложения: формы (f…) все сразу, потом их леммы (l…) — переводчик найдёт их уже загруженными */
+  const trWarm = (text, tl) => [...new Set((text.match(/[A-Za-zÄÖÜäöüßÀ-ÿ'’-]+/g) || []).map(w => w.toLowerCase().replace(/’/g, "'")))].forEach(async w => {
+    const d = await X.trGet(tl, "f" + (trH(w) % 1024).toString(16).padStart(3, "0")), v = d && Object.prototype.hasOwnProperty.call(d, w) ? d[w] : null; if (v !== null) [].concat(v).forEach(i => i >= 0 && X.trGet(tl, "l" + (i >> 9))) });
   async function tmenv() {
     if (tmEnv) return tmEnv;
     const M = X.morph ? await X.morph().catch(() => null) : null;
@@ -364,8 +372,8 @@
         const r = await fetch(TMB() + tl + "/" + f, h).catch(() => null); if (!r || !r.ok) return null;
         const buf = await r.arrayBuffer(); return r.status === 200 && a !== undefined && buf.byteLength > b - a ? buf.slice(a, b) : buf } };
     // украинский, которого нет в памяти, — из русского по правилам (ruuk.js, Sprich-Kern шаг 6б)
-    tmEnv.ruuk = async ru => { const K = await (ruP || (ruP = script("ruuk.js?v=1", "sdRuUk"))); if (!K || !M) return null;
-      const r = await K.translate(ru, { M, load: X.moLoad, dload: f => getJ("words/data/ruuk/" + f + ".json") }); return r && r.uk };
+    tmEnv.ruuk = async ru => { pkUk(); const K = await ruGet(); if (!K || !M) return null;
+      const r = await K.translate(ru, { M, load: moP, dload: f => X.pkLoad("ruuk", f, () => getJ("words/data/ruuk/" + f + ".json")) }); return r && r.uk };
     if (typeof DecompressionStream === "undefined") tmEnv.off = true;
     return tmEnv;
   }
@@ -382,14 +390,15 @@
   const ktC = {};
   async function kttr(text, tl) {
     const k = L() + "|" + tl + "|" + text; if (k in ktC) return ktC[k];
+    if (String(text).split(/\s+/).filter(w => /\p{L}/u.test(w)).length > 8) return ktC[k] = null;
+    ktWarm(tl); trWarm(text, tl);
     return ktC[k] = (async () => { const [P, K] = await Promise.all([kernGet(), ktGet()]); if (!P || !K) return null;
       const M = X.morph ? await X.morph().catch(() => null) : null; if (!M || !X.moLoad) return null;
       const TM = await tmGet().catch(() => null), te = TM ? await tmenv().catch(() => null) : null;
-      const env = { P, M, load: X.moLoad, tload: (t, f) => getJ("words/data/tr2/" + t + "/" + f + ".json"), kload: (t, f) => getJ("words/data/kerntr/" + t + "/" + f + ".json"),
+      const env = { P, M, load: moP, tload: (t, f) => X.trGet(t, f), kload: (t, f) => X.pkLoad("kt-" + t, f, () => getJ("words/data/kerntr/" + t + "/" + f + ".json")),
         name: TM && te && !te.off ? (t, w) => TM.name(te, t, w) : null };
       if (L() === "uk" && te && te.ruuk) env.ruuk = te.ruuk;
       // ручная проверка (HANDOFF 41–43): до 5 слов — 80–87 % верных, 6–8 слов — 75 % (сессия 4, dev seed 97); длиннее — ниже; показываем до 8 слов и без незнакомых слов
-      if (String(text).split(/\s+/).filter(w => /\p{L}/u.test(w)).length > 8) return null;
       const r = await K.translate(text, tl, env).catch(() => null); if (!r || !r.ru || r.unk.length) return null;
       const x = L() === "uk" ? r.uk : r.ru; return x ? { x } : null })();
   }
@@ -443,7 +452,7 @@
     bar.querySelectorAll("[data-sx]").forEach(b => b.onclick = () => b.dataset.sx === "no" ? hideBar() : b.dataset.sx === "bk" ? bkAsk() : open(b.dataset.sx));
   }
   let warm = 0;
-  function bkWarm() { if (warm || !window.siteBkxLoad) return; warm = 1; window.siteBkxLoad(); if (window.siteTr) window.siteTr("Er stellt die Tasse auf den Tisch.", "de").catch(() => { }) }      // 22.12: словари переводчика грузим, пока человек читает вопрос
+  function bkWarm() { if (warm || !window.siteBkxLoad) return; warm = 1; window.siteBkxLoad(); ktWarm(cur && cur.tl || "de") }      // 22.12: словари переводчика грузим, пока человек читает вопрос
   function bkAsk() { const c = cur; hideBar(); if (!c || !window.siteBkxLoad) return; window.siteBkxLoad().then(B => { if (B) B.phrases({ raw: c.raw, s: c.s, tl: c.tl }) }) }
   const hideBar = () => { bar.hidden = true };
   function onSel() {
@@ -659,10 +668,13 @@
   addEventListener("resize", () => { if (!pan.hidden && cur) place() });
   /* перевод фразы или предложения для Блокнота (site.js, 3.12): готовый разбор сайта → переводчик браузера → память переводов (точное совпадение)
      → свой языковой сервер (разбор с переводом). Ответ: {x, how: "sx" | "br" | "tm" | "api"} или null */
+  window.sxWarm = tl => ktWarm(tl === "en" ? "en" : "de");
   window.sxTranslate = async (text, tl) => {
     const s = String(text || "").trim(); if (!s) return null; const l = L();
     const r = await ready(s, tl).catch(() => null) || await ready(s.replace(/[.!?]*$/, "."), tl).catch(() => null); if (r && r.tr && r.tr[l]) return { x: r.tr[l], how: "sx" };
-    const b = await btr(s, tl); if (b) return { x: b, how: "br" };
+    /* переводчик Chrome отвечает сразу или молчит до 2,5 с — словари сайта начинаем грузить, не дожидаясь его */
+    const go = () => { if (s.split(/\s+/).length <= 8) { ktWarm(tl); trWarm(s, tl) } }, wt = setTimeout(go, 250), b = await btr(s, tl); clearTimeout(wt); if (b) return { x: b, how: "br" };
+    go();
     const m = await tmtr(s, tl); if (m) return { x: m.x, how: "tm" };
     const kt = await kttr(/[.!?]$/.test(s) ? s : s + ".", tl).catch(() => null); if (kt && s.split(/\s+/).length >= 2) return { x: kt.x, how: "kt" };
     if (s.split(/\s+/).length >= 2) { const o = await fromApi(/[.!?]$/.test(s) ? s : s + (/^(wer|was|wo|wann|wie|warum|welche|who|what|where|when|why|how|which|do|does|did|is|are|can)\b/i.test(s) ? "?" : "."), tl).catch(() => null);

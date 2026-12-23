@@ -953,7 +953,16 @@
   const moGet = () => moP || (moP = new Promise(res => { const sc = document.createElement("script"); sc.src = BASE + "morph.js?v=3";
     sc.onload = async () => { try { window.sdMorph.model.de = await (await fetch(BASE + "words/data/mo/de/model.json")).json() } catch (e) { } res(window.sdMorph || null) };
     sc.onerror = () => res(null); document.head.appendChild(sc) }));
-  const moLoad = (tl, b) => moC[tl + b] || (moC[tl + b] = fetch(`${BASE}words/data/mo/${tl}/${b}.json`).then(x => x.ok ? x.json() : null).catch(() => null));
+  /* ---- пакеты словарей для переводчика (23.12, tools/pack_build.py): одно предложение требовало ≈250 мелких файлов по очереди; теперь — по одному файлу на язык.
+     Пакет ждёт только переводчик (pkLoad); подсказка к одному слову берёт мелкий файл, если пакета ещё нет. Экономия трафика, очень медленная сеть, пакет не пришёл за 15 с — мелкие файлы. */
+  const PKV = {"mo-de":"6dfa0e14","mo-en":"c3bc784c","mo-ru":"59a11133","mo-uk":"3d0d4d3e","ruuk":"9d6a0037","kt-de":"85949385","kt-en":"bdbf00b4"};
+  const pkP = {}, pkD = {};
+  const pkOff = () => { const c = navigator.connection; return !!c && (c.saveData || /2g/.test(c.effectiveType || "")) };
+  const pkGet = n => pkD[n] || !PKV[n] || pkOff() ? Promise.resolve(pkD[n] || null) : pkP[n] || (pkP[n] = new Promise(res => { setTimeout(res, 15000, null);
+    fetch(`${BASE}words/data/pack/${n}.json?v=${PKV[n]}`).then(r => r.ok ? r.json() : null).catch(() => null).then(o => { if (o) pkD[n] = o; res(o) }) }));
+  const pkAt = (n, b) => { const o = pkD[n]; return o ? o[b] || o[/^[a-z][0-9a-f]{2,3}$/.test(b) ? b[0] : ""] || null : undefined };
+  const pkLoad = async (n, b, one) => { await pkGet(n); const o = pkAt(n, b); return o === undefined ? one() : o };
+  const moLoad = (tl, b) => { const o = pkAt("mo-" + tl, b); return o !== undefined ? Promise.resolve(o) : moC[tl + b] || (moC[tl + b] = fetch(`${BASE}words/data/mo/${tl}/${b}.json`).then(x => x.ok ? x.json() : null).catch(() => null)) };
   const moKey = (M, a, tl) => {        // коротко: главные формы слова
     const c = a.para.c, sp = v => a.sep && v && v.startsWith(a.sep) ? v.slice(a.sep.length) + " " + a.sep : v;
     if (tl === "en") return a.pos === "N" ? `${c.sg} · ${c.pl}` : a.pos === "V" ? `${c.inf} · ${c.past} · ${c.pp}` : a.pos === "A" ? `${c.pos} · ${c.cmp} · ${c.sup}` : a.l;
@@ -1314,14 +1323,14 @@
   /* ---- 🧩 выделенное предложение → Структура · Варианты · Тренировка (sx.js грузится при первом выделении) ----
      SX_API — адрес своего языкового сервера (tools/api/worker.js); пусто — только готовые разборы и разбор по правилам. */
   const SX_API = "https://sprich-api.crwtg8whw4.workers.dev/";
-  window.siteSX = { lang: () => lang(), esc: escH, BASE, trLook: (w, tl, s) => trLook(w, tl, s), speakW, playW, pageTL, where, api: () => window.SX_API || SX_API, morph: () => moGet(), moLoad };
+  window.siteSX = { lang: () => lang(), esc: escH, BASE, trLook: (w, tl, s) => trLook(w, tl, s), speakW, playW, pageTL, where, api: () => window.SX_API || SX_API, morph: () => moGet(), moLoad, pkGet, pkLoad, trGet: (tl, f) => trGet(tl, f) };
   let sxLoad = null;
   /* в рамке Sprich Meet во время звонка выделение — это мелок у обоих (meet.js), а не «Структура» (04.12) */
   const inMeetCall = () => { try { return window.parent !== window && !!(window.parent.sdMeetHL && window.parent.sdMeetHL()) } catch (e) { return false } };
   window.siteInMeetCall = inMeetCall;
   document.addEventListener("selectionchange", () => {
     if (sxLoad || inMeetCall()) return; const s = String(getSelection() || ""); if ((s.match(/[A-Za-zÄÖÜäöüß]{2,}/g) || []).length < 2) return;
-    sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=17"; document.head.appendChild(sxLoad);
+    sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=18"; document.head.appendChild(sxLoad);
   });
   /* ---- 👋 герой приходит со словом ----
      На частях урока (3.12) — раз в 3 минуты (первый раз — через минуту), и только КЛЮЧЕВЫЕ слова темы урока:
@@ -1682,7 +1691,7 @@
                 ru: { h: "Перевод", all: "＋ Дописать все", add: "Дописать перевод в строку", wait: "ищу…", none: "—", by: { sx: "разбор сайта", br: "переводчик браузера", tm: "память переводов", kt: "правила Sprich-Kern", api: "языковой сервер", w: "по словам" } } };
   const ptC = new Map(); let ptT = 0, ptN = 0, sxP = null;
   const sxReady = () => sxP || (sxP = new Promise(res => { if (window.sxTranslate) return res(true);
-    if (!sxLoad) { sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=17"; document.head.appendChild(sxLoad) }
+    if (!sxLoad) { sxLoad = document.createElement("script"); sxLoad.src = BASE + "sx.js?v=18"; document.head.appendChild(sxLoad) }
     let n = 0; const t = setInterval(() => { if (window.sxTranslate || ++n > 80) { clearInterval(t); res(!!window.sxTranslate) } }, 100) }));
   function ptTL(s) {
     const de = (s.match(/[äöüßÄÖÜ]|\b(der|die|das|und|ist|ich|nicht|ein|eine|mit|auf|wir|du|sie|zu|den|dem|bin|habe|hat|sind|auch|wie|was|mein|kein)\b/gi) || []).length,
@@ -1709,6 +1718,8 @@
     })();
     ptC.set(k, p); return p;
   }
+  /* 23.12: заранее загрузить словари переводчика (спокойный момент, не экономия трафика и не мобильная сеть) */
+  window.siteTrWarm = tl => { const c = navigator.connection || {}; if (pkOff() || c.type === "cellular") return; sxReady().then(ok => { if (ok && window.sxWarm) window.sxWarm(tl) }) };
   window.siteTr = (s, tl) => ptOne(String(s || "").trim(), tl === "en" ? "en" : tl === "de" ? "de" : undefined);   // 📌 помітки на полях (mn.js): переклад рядка мовою уроку
   function padTr(ta, box) {
     clearTimeout(ptT); ptT = setTimeout(async () => {
