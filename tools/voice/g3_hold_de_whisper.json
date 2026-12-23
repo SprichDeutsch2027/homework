@@ -1,0 +1,1332 @@
+[
+{
+"model": "site",
+"id": "de_bw000",
+"text": "Promotion",
+"heard": "Promotion.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw001",
+"text": "haltbar",
+"heard": "Haltbar.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw002",
+"text": "halbstündlich",
+"heard": "halbstündlich.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw003",
+"text": "aufsteigen",
+"heard": "Aufsteigen!",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw004",
+"text": "zerstören",
+"heard": "zerstören.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw005",
+"text": "Situation",
+"heard": "Situation.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw006",
+"text": "Wilderei",
+"heard": "Weiterei",
+"ok": 0
+},
+{
+"model": "site",
+"id": "de_bw007",
+"text": "tätowiert",
+"heard": "tätowiert.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw008",
+"text": "Betroffener",
+"heard": "Betroffener.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw009",
+"text": "hallo",
+"heard": "Hallo.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw010",
+"text": "verbindlich",
+"heard": "Verbindlich.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw011",
+"text": "bit",
+"heard": "Bit.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw012",
+"text": "Stummfilm",
+"heard": "Stummfilm.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw013",
+"text": "Grab",
+"heard": "Grapp!",
+"ok": 0
+},
+{
+"model": "site",
+"id": "de_bw014",
+"text": "Gerücht",
+"heard": "Gericht",
+"ok": 0
+},
+{
+"model": "site",
+"id": "de_bw015",
+"text": "Engländerin",
+"heard": "Engländerin.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw016",
+"text": "Wende",
+"heard": "Wende.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw017",
+"text": "Frühling",
+"heard": "Frutting.",
+"ok": 0
+},
+{
+"model": "site",
+"id": "de_bw018",
+"text": "Abgeschiedenheit",
+"heard": "Abgeschiedenheit.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw019",
+"text": "zugreifen",
+"heard": "Zugreifen.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw020",
+"text": "Wochenmarkt",
+"heard": "Wochenmarkt.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw021",
+"text": "Streich",
+"heard": "Streich.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw022",
+"text": "Überschwemmung",
+"heard": "Überschwemmung.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw023",
+"text": "Server",
+"heard": "Server.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw024",
+"text": "Gas",
+"heard": "Gas.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw025",
+"text": "Null",
+"heard": "Null",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw026",
+"text": "Unwetterwarnung",
+"heard": "Unwetterwarnung",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw027",
+"text": "publikum",
+"heard": "Publikum",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw028",
+"text": "Hagel",
+"heard": "Haagel.",
+"ok": 0
+},
+{
+"model": "site",
+"id": "de_bw029",
+"text": "entspannen",
+"heard": "entspannen.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw030",
+"text": "überfüllt",
+"heard": "U-Buffet",
+"ok": 0
+},
+{
+"model": "site",
+"id": "de_bw031",
+"text": "Beispiel",
+"heard": "Beispiel.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw032",
+"text": "Zusammenschluss",
+"heard": "So zusammen schluss.",
+"ok": 0
+},
+{
+"model": "site",
+"id": "de_bw033",
+"text": "Jugendliche",
+"heard": "Jugendlicher.",
+"ok": 0
+},
+{
+"model": "site",
+"id": "de_bw034",
+"text": "zufällig",
+"heard": "Zufällig.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw035",
+"text": "stabil",
+"heard": "Stabil.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw036",
+"text": "Ellbogen",
+"heard": "Album.",
+"ok": 0
+},
+{
+"model": "site",
+"id": "de_bw037",
+"text": "veranstalten",
+"heard": "veranstalten.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw038",
+"text": "verabschieden",
+"heard": "verabschieden.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw039",
+"text": "Speed",
+"heard": "Speed.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw040",
+"text": "passend",
+"heard": "Passend.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw041",
+"text": "Feuerwerk",
+"heard": "Feuerwerk!",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw042",
+"text": "verderben",
+"heard": "verderben.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw043",
+"text": "hinein",
+"heard": "Hinein.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw045",
+"text": "Angel",
+"heard": "Angel.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw046",
+"text": "geschieden",
+"heard": "Geschieden.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw047",
+"text": "Schlamm",
+"heard": "Schlamm.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw048",
+"text": "Pediküre",
+"heard": "Perikura.",
+"ok": 0
+},
+{
+"model": "site",
+"id": "de_bw049",
+"text": "wahrnehmen",
+"heard": "VonEmen.",
+"ok": 0
+},
+{
+"model": "site",
+"id": "de_bw050",
+"text": "bescheiden",
+"heard": "bescheiden.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw051",
+"text": "Fahrtrichtung",
+"heard": "Fahrtrichtung.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw052",
+"text": "bedrohen",
+"heard": "bedrohen.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw053",
+"text": "Lehrermangel",
+"heard": "Lehrermangel.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw054",
+"text": "meinen",
+"heard": "Meinen.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw055",
+"text": "Dirigent",
+"heard": "Die Regent.",
+"ok": 0
+},
+{
+"model": "site",
+"id": "de_bw056",
+"text": "trocken",
+"heard": "Talken!",
+"ok": 0
+},
+{
+"model": "site",
+"id": "de_bw057",
+"text": "charakter",
+"heard": "Charakter.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw058",
+"text": "voneinander",
+"heard": "Von einander...",
+"ok": 0
+},
+{
+"model": "site",
+"id": "de_bw059",
+"text": "Vertrag",
+"heard": "Vertrag.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw060",
+"text": "Turm",
+"heard": "Turm.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw061",
+"text": "Mark",
+"heard": "Mark.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw062",
+"text": "Ficke",
+"heard": "Ficker.",
+"ok": 0
+},
+{
+"model": "site",
+"id": "de_bw063",
+"text": "Kündigung",
+"heard": "Können die sagen?",
+"ok": 0
+},
+{
+"model": "site",
+"id": "de_bw064",
+"text": "Grünkohl",
+"heard": "Grünkohl.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw065",
+"text": "verschieben",
+"heard": "Verschiebten.",
+"ok": 0
+},
+{
+"model": "site",
+"id": "de_bw066",
+"text": "züchten",
+"heard": "züchten.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw067",
+"text": "Behörde",
+"heard": "Bohrde.",
+"ok": 0
+},
+{
+"model": "site",
+"id": "de_bw068",
+"text": "Akkord",
+"heard": "Akkord.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw069",
+"text": "leasen",
+"heard": "Lesen.",
+"ok": 0
+},
+{
+"model": "site",
+"id": "de_bw070",
+"text": "überfliegen",
+"heard": "überfliegen.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw071",
+"text": "Sech",
+"heard": "Sech!",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw072",
+"text": "Senke",
+"heard": "Senke.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw073",
+"text": "Angehörige",
+"heard": "Angehörige.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw074",
+"text": "Kuckuck",
+"heard": "Kuckuck!",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw075",
+"text": "Glücksbringer",
+"heard": "Luxpringer.",
+"ok": 0
+},
+{
+"model": "site",
+"id": "de_bw076",
+"text": "pflichtbewusst",
+"heard": "Pflichtbewusst.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw077",
+"text": "bestätigen",
+"heard": "bestätigen.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw078",
+"text": "HTML",
+"heard": "HTML",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bw079",
+"text": "pilot",
+"heard": "Pilot.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "de_bp00",
+"text": "Im Formular fehlt der Wohnort.",
+"heard": "Im Formular fehlt der Wohnort.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_bp01",
+"text": "In der Adresse ist ein Punkt.",
+"heard": "In der Adresse ist ein Punkt.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_bp02",
+"text": "Ich wusste nicht, was ich sagen sollte.",
+"heard": "Ich wusste nicht, was ich sagen sollte.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_bp03",
+"text": "Kinder, räumt eure Zimmer auf!",
+"heard": "Kinder räumt eure Zimmer auf.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_bp04",
+"text": "Ich kann nicht gut handeln, ich zahle einfach.",
+"heard": "Ich kann nicht gut handeln, ich zahle einfach.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_bp05",
+"text": "Sie spielt sowohl Klavier als auch Gitarre.",
+"heard": "Sie spielt sowohl Klavier als auch Gitarre.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_bp06",
+"text": "Wir wohnen in dem alten Haus.",
+"heard": "Wir wohnen in dem alten Haus.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_bp07",
+"text": "Wenn er früher losgefahren wäre, wäre er pünktlich gewesen.",
+"heard": "Wenn er früher losgefahren wäre, wäre er pünktlich gewesen.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_bp08",
+"text": "Was machen alle am Freitag?",
+"heard": "Das machen alle am Freitag.",
+"wer": 0.2
+},
+{
+"model": "site",
+"id": "de_bp09",
+"text": "Nach einer Woche ist Amir der Ort schon vertraut.",
+"heard": "Nach einer Woche ist Amir der Ort schon vertraut.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_bp10",
+"text": "Ich mag sowohl Hunde als auch Katzen.",
+"heard": "Ich mag sowohl Hunde als auch Katzen.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_bp11",
+"text": "Wir treffen uns um 18 Uhr.",
+"heard": "Wir treffen uns um Blätuhr.",
+"wer": 0.333
+},
+{
+"model": "site",
+"id": "de_bp12",
+"text": "Morgen fahren wir nach Prag.",
+"heard": "Morgen fahren wir nach Prag.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_bp13",
+"text": "Tom hat ein Auto. Sein Auto ist rot.",
+"heard": "Tom hat ein Auto. Sein Auto ist rot.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_bp14",
+"text": "Mein Name wird am Anfang großgeschrieben, natürlich.",
+"heard": "Mein Name wird am Anfang groß geschrieben, natürlich.",
+"wer": 0.286
+},
+{
+"model": "site",
+"id": "de_bp15",
+"text": "Bei diesem Fahrrad stimmt das Preis-Leistungs-Verhältnis, findet Lisa.",
+"heard": "Bei diesem Fahrrad stimmt das Preisleistungsverhältnis, findet Lisa.",
+"wer": 0.3
+},
+{
+"model": "qwen_cl",
+"id": "de_bw000",
+"text": "Promotion",
+"heard": "Promotion",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw003",
+"text": "aufsteigen",
+"heard": "Aufsteigen.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw006",
+"text": "Wilderei",
+"heard": "Bilderei.",
+"ok": 0
+},
+{
+"model": "qwen_cl",
+"id": "de_bw009",
+"text": "hallo",
+"heard": "Hallo.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw012",
+"text": "Stummfilm",
+"heard": "Stummfilmen.",
+"ok": 0
+},
+{
+"model": "qwen_cl",
+"id": "de_bw015",
+"text": "Engländerin",
+"heard": "Engländerin",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw018",
+"text": "Abgeschiedenheit",
+"heard": "Abgeschiedenheit.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw021",
+"text": "Streich",
+"heard": "Streich.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw024",
+"text": "Gas",
+"heard": "Gas.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw027",
+"text": "publikum",
+"heard": "Publikum.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw030",
+"text": "überfüllt",
+"heard": "überfüllt.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw033",
+"text": "Jugendliche",
+"heard": "Jugendliche",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw036",
+"text": "Ellbogen",
+"heard": "Elbogen.",
+"ok": 0
+},
+{
+"model": "qwen_cl",
+"id": "de_bw039",
+"text": "Speed",
+"heard": "Speed.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw042",
+"text": "verderben",
+"heard": "Verderben.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw046",
+"text": "geschieden",
+"heard": "geschiedelt.",
+"ok": 0
+},
+{
+"model": "qwen_cl",
+"id": "de_bw049",
+"text": "wahrnehmen",
+"heard": "Von Neemann.",
+"ok": 0
+},
+{
+"model": "qwen_cl",
+"id": "de_bw052",
+"text": "bedrohen",
+"heard": "Bedrohen.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw055",
+"text": "Dirigent",
+"heard": "Dirigent",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw058",
+"text": "voneinander",
+"heard": "Voneinander.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw061",
+"text": "Mark",
+"heard": "Mach!",
+"ok": 0
+},
+{
+"model": "qwen_cl",
+"id": "de_bw064",
+"text": "Grünkohl",
+"heard": "Grünkohl.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw067",
+"text": "Behörde",
+"heard": "Behörde?",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw070",
+"text": "überfliegen",
+"heard": "überfliegen.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw073",
+"text": "Angehörige",
+"heard": "Angehörige.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw076",
+"text": "pflichtbewusst",
+"heard": "Pflichtbewusst.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw079",
+"text": "pilot",
+"heard": "Pilot.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bp02",
+"text": "Ich wusste nicht, was ich sagen sollte.",
+"heard": "Ich wusste nicht, was ich sagen sollte.",
+"wer": 0.0
+},
+{
+"model": "qwen_cl",
+"id": "de_bp05",
+"text": "Sie spielt sowohl Klavier als auch Gitarre.",
+"heard": "Sie spielt sowohl Klavier als auch Gitarre.",
+"wer": 0.0
+},
+{
+"model": "qwen_cl",
+"id": "de_bp08",
+"text": "Was machen alle am Freitag?",
+"heard": "Was machen alle am Freitag?",
+"wer": 0.0
+},
+{
+"model": "qwen_cl",
+"id": "de_bp11",
+"text": "Wir treffen uns um 18 Uhr.",
+"heard": "Wir treffen uns um 18 Uhr.",
+"wer": 0.0
+},
+{
+"model": "qwen_cl",
+"id": "de_bp14",
+"text": "Mein Name wird am Anfang großgeschrieben, natürlich.",
+"heard": "Mein Name wird am Anfang großgeschrieben natürlich.",
+"wer": 0.0
+},
+{
+"model": "qwen_cl",
+"id": "de_bw001",
+"text": "haltbar",
+"heard": "Haltbar?",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw004",
+"text": "zerstören",
+"heard": "Zerstören.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw007",
+"text": "tätowiert",
+"heard": "tätowiert.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw010",
+"text": "verbindlich",
+"heard": "Verbindlich.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw013",
+"text": "Grab",
+"heard": "Grab!",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw016",
+"text": "Wende",
+"heard": "Wende.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw019",
+"text": "zugreifen",
+"heard": "zu greifen.",
+"ok": 0
+},
+{
+"model": "qwen_cl",
+"id": "de_bw022",
+"text": "Überschwemmung",
+"heard": "Überschwemmung.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw025",
+"text": "Null",
+"heard": "Null",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw028",
+"text": "Hagel",
+"heard": "Hagel.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw031",
+"text": "Beispiel",
+"heard": "Beispiel",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw034",
+"text": "zufällig",
+"heard": "zufällig.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw037",
+"text": "veranstalten",
+"heard": "veranstalten.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw040",
+"text": "passend",
+"heard": "Passend.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw043",
+"text": "hinein",
+"heard": "hinein.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw047",
+"text": "Schlamm",
+"heard": "Schlamm.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw050",
+"text": "bescheiden",
+"heard": "Bescheiden.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw053",
+"text": "Lehrermangel",
+"heard": "Leerarmangel.",
+"ok": 0
+},
+{
+"model": "qwen_cl",
+"id": "de_bw056",
+"text": "trocken",
+"heard": "trocken.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw059",
+"text": "Vertrag",
+"heard": "Vertrag?",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw062",
+"text": "Ficke",
+"heard": "Thank you.",
+"ok": 0
+},
+{
+"model": "qwen_cl",
+"id": "de_bw065",
+"text": "verschieben",
+"heard": "Verschieden.",
+"ok": 0
+},
+{
+"model": "qwen_cl",
+"id": "de_bw068",
+"text": "Akkord",
+"heard": "Akkord?",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw071",
+"text": "Sech",
+"heard": "sich",
+"ok": 0
+},
+{
+"model": "qwen_cl",
+"id": "de_bw074",
+"text": "Kuckuck",
+"heard": "Kuckuck.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw077",
+"text": "bestätigen",
+"heard": "bestätigen.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bp00",
+"text": "Im Formular fehlt der Wohnort.",
+"heard": "Im Formular fehlt der Wohnort.",
+"wer": 0.0
+},
+{
+"model": "qwen_cl",
+"id": "de_bp03",
+"text": "Kinder, räumt eure Zimmer auf!",
+"heard": "Kinder, räumt eure Zimmer auf.",
+"wer": 0.0
+},
+{
+"model": "qwen_cl",
+"id": "de_bp06",
+"text": "Wir wohnen in dem alten Haus.",
+"heard": "Wir wohnen in dem alten Haus.",
+"wer": 0.0
+},
+{
+"model": "qwen_cl",
+"id": "de_bp09",
+"text": "Nach einer Woche ist Amir der Ort schon vertraut.",
+"heard": "Nach einer Woche ist Amir der Ort schon vertraut.",
+"wer": 0.0
+},
+{
+"model": "qwen_cl",
+"id": "de_bp12",
+"text": "Morgen fahren wir nach Prag.",
+"heard": "Morgen fahren wir nach Prag.",
+"wer": 0.0
+},
+{
+"model": "qwen_cl",
+"id": "de_bp15",
+"text": "Bei diesem Fahrrad stimmt das Preis-Leistungs-Verhältnis, findet Lisa.",
+"heard": "Bei diesem Fahrrad stimmt das Preis-Leistungsverhältnis, findet Lisa.",
+"wer": 0.2
+},
+{
+"model": "qwen_cl",
+"id": "de_bw002",
+"text": "halbstündlich",
+"heard": "Halbstündlich.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw005",
+"text": "Situation",
+"heard": "Situation",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw008",
+"text": "Betroffener",
+"heard": "Betroffene.",
+"ok": 0
+},
+{
+"model": "qwen_cl",
+"id": "de_bw011",
+"text": "bit",
+"heard": "Bitch!",
+"ok": 0
+},
+{
+"model": "qwen_cl",
+"id": "de_bw014",
+"text": "Gerücht",
+"heard": "Gerücht.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw017",
+"text": "Frühling",
+"heard": "Frühling.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw020",
+"text": "Wochenmarkt",
+"heard": "Wochenmarkt.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw023",
+"text": "Server",
+"heard": "Servo.",
+"ok": 0
+},
+{
+"model": "qwen_cl",
+"id": "de_bw026",
+"text": "Unwetterwarnung",
+"heard": "Unwetterwarnung",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw029",
+"text": "entspannen",
+"heard": "entspannen.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw032",
+"text": "Zusammenschluss",
+"heard": "Zusammenschluss.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw035",
+"text": "stabil",
+"heard": "Stabil",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw038",
+"text": "verabschieden",
+"heard": "verabschieden.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw041",
+"text": "Feuerwerk",
+"heard": "Feuerwerk?",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw045",
+"text": "Angel",
+"heard": "Angel.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw048",
+"text": "Pediküre",
+"heard": "Pediküre.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw051",
+"text": "Fahrtrichtung",
+"heard": "Fahrtrichtung",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw054",
+"text": "meinen",
+"heard": "Minen.",
+"ok": 0
+},
+{
+"model": "qwen_cl",
+"id": "de_bw057",
+"text": "charakter",
+"heard": "Charakter.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw060",
+"text": "Turm",
+"heard": "Turm.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw063",
+"text": "Kündigung",
+"heard": "Kündigung?",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw066",
+"text": "züchten",
+"heard": "Züchten.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw069",
+"text": "leasen",
+"heard": "Liasen",
+"ok": 0
+},
+{
+"model": "qwen_cl",
+"id": "de_bw072",
+"text": "Senke",
+"heard": "Senke.",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bw075",
+"text": "Glücksbringer",
+"heard": "Gluckspringer?",
+"ok": 0
+},
+{
+"model": "qwen_cl",
+"id": "de_bw078",
+"text": "HTML",
+"heard": "html",
+"ok": 1
+},
+{
+"model": "qwen_cl",
+"id": "de_bp01",
+"text": "In der Adresse ist ein Punkt.",
+"heard": "In der Adresse ist ein Punkt.",
+"wer": 0.0
+},
+{
+"model": "qwen_cl",
+"id": "de_bp04",
+"text": "Ich kann nicht gut handeln, ich zahle einfach.",
+"heard": "Ich kann nicht gut handeln. Ich zahle einfach.",
+"wer": 0.0
+},
+{
+"model": "qwen_cl",
+"id": "de_bp07",
+"text": "Wenn er früher losgefahren wäre, wäre er pünktlich gewesen.",
+"heard": "Wenn er früher losgefahren wäre, wäre er pünktlich gewesen.",
+"wer": 0.0
+},
+{
+"model": "qwen_cl",
+"id": "de_bp10",
+"text": "Ich mag sowohl Hunde als auch Katzen.",
+"heard": "Ich mag sowohl Hunde als auch Katzen.",
+"wer": 0.0
+},
+{
+"model": "qwen_cl",
+"id": "de_bp13",
+"text": "Tom hat ein Auto. Sein Auto ist rot.",
+"heard": "Tom hat ein Auto, sein Auto ist rot.",
+"wer": 0.0
+}
+]

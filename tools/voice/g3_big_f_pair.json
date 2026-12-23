@@ -1,0 +1,2064 @@
+{
+"v2": {
+"de_bq00": {
+"kind": "да/нет",
+"text": "Hast du morgen Zeit?",
+"per": 0.059,
+"bad": false,
+"tail": false,
+"heard": "Hast du morgen Zeit?",
+"takes": [
+0.059,
+0.059,
+0.059
+],
+"rises": [
+4.1,
+10.5,
+8.8
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 4.1,
+"f0": [
+152.2
+],
+"rng": [
+5.64
+],
+"speech": 1.27,
+"syl": 5
+},
+"de_bq03": {
+"kind": "да/нет",
+"text": "Ich habe es aufgeschrieben. Stimmt das so?",
+"per": 0.034,
+"bad": false,
+"tail": false,
+"heard": "Ich habe es aufgeschrieben. Stimmt das so?",
+"takes": [
+0.069,
+0.134,
+0.034
+],
+"rises": [
+12.5,
+-3.8,
+13.4
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 13.4,
+"f0": [
+148.9,
+243.2
+],
+"rng": [
+3.75,
+9.92
+],
+"speech": 2.12,
+"syl": 11
+},
+"de_bq06": {
+"kind": "да/нет",
+"text": "Können Sie das bitte wiederholen?",
+"per": 0.043,
+"bad": false,
+"tail": false,
+"heard": "Können Sie das bitte wiederholen?",
+"takes": [
+0.043,
+0.043,
+0.043
+],
+"rises": [
+6.8,
+8.5,
+5.5
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 6.8,
+"f0": [
+244.7
+],
+"rng": [
+12.95
+],
+"speech": 1.41,
+"syl": 10
+},
+"de_bq09": {
+"kind": "да/нет",
+"text": "„Guten Tag. Polizei. Haben Sie kurz Zeit?“",
+"per": 0.061,
+"bad": false,
+"tail": false,
+"heard": "Guten Tag. Polizei. Haben Sie kurz Zeit?",
+"takes": [
+0.061,
+0.061,
+0.061
+],
+"rises": [
+2.9,
+2.5,
+7.1
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 2.9,
+"f0": [
+216.0
+],
+"rng": [
+5.7
+],
+"speech": 2.19,
+"syl": 11
+},
+"de_bq12": {
+"kind": "да/нет",
+"text": "Wohnst du in Berlin?",
+"per": 0.067,
+"bad": false,
+"tail": false,
+"heard": "Wohnst du in Berlin?",
+"takes": [
+0.067,
+0.067,
+0.067
+],
+"rises": [
+8.1,
+8.8,
+8.8
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 8.1,
+"f0": [
+187.0
+],
+"rng": [
+13.05
+],
+"speech": 1.3,
+"syl": 5
+},
+"de_bq15": {
+"kind": "да/нет",
+"text": "Kannst du mal kurz warten?",
+"per": 0.095,
+"bad": false,
+"tail": false,
+"heard": "Kannst du mal kurz warten?",
+"takes": [
+0.095,
+0.095,
+0.048
+],
+"rises": [
+12.0,
+6.1,
+5.5
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 5.5,
+"f0": [
+231.7
+],
+"rng": [
+12.5
+],
+"speech": 1.56,
+"syl": 6
+},
+"de_bq18": {
+"kind": "да/нет",
+"text": "Siehst du den Bus dort?",
+"per": 0.062,
+"bad": false,
+"tail": false,
+"heard": "Siehst du den Bus dort?",
+"takes": [
+0.062,
+0.125,
+0.125
+],
+"rises": [
+13.1,
+11.0,
+8.4
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 13.1,
+"f0": [
+206.8
+],
+"rng": [
+15.76
+],
+"speech": 1.21,
+"syl": 5
+},
+"de_bq21": {
+"kind": "да/нет",
+"text": "Ist das so richtig?",
+"per": 0.071,
+"bad": false,
+"tail": false,
+"heard": "Ist das so richtig?",
+"takes": [
+0.071,
+0.071,
+0.0
+],
+"rises": [
+9.9,
+10.2,
+6.5
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 6.5,
+"f0": [
+292.7
+],
+"rng": [
+8.66
+],
+"speech": 1.0,
+"syl": 5
+},
+"de_bq24": {
+"kind": "w-вопрос",
+"text": "Oma, wer ist das Baby hier?",
+"per": 0.357,
+"bad": false,
+"tail": false,
+"heard": "Oma, wer ist das Baby hier?",
+"takes": [
+0.357,
+0.393,
+0.357
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -5.1,
+"f0": [
+172.2,
+155.3
+],
+"rng": [
+12.96,
+13.39
+],
+"speech": 2.21,
+"syl": 8
+},
+"de_bq27": {
+"kind": "w-вопрос",
+"text": "Wo warst du denn so lange?",
+"per": 0.056,
+"bad": false,
+"tail": false,
+"heard": "Wo warst du denn so lange?",
+"takes": [
+0.056,
+0.111,
+0.056
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 6.3,
+"f0": [
+196.7
+],
+"rng": [
+6.06
+],
+"speech": 1.04,
+"syl": 7
+},
+"de_bq30": {
+"kind": "w-вопрос",
+"text": "Wie ist dein Name?",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Wie ist dein Name?",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 0.9,
+"f0": [
+139.2
+],
+"rng": [
+6.46
+],
+"speech": 1.29,
+"syl": 5
+},
+"de_bq33": {
+"kind": "w-вопрос",
+"text": "Wie viel Geld hat Max?",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Wie viel Geld hat Max?",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -13.6,
+"f0": [
+219.6
+],
+"rng": [
+17.18
+],
+"speech": 1.48,
+"syl": 5
+},
+"de_bq02": {
+"kind": "да/нет",
+"text": "Kommst du heute mit?",
+"per": 0.2,
+"bad": false,
+"tail": false,
+"heard": "Kommst du heute mit?",
+"takes": [
+0.2,
+0.2,
+0.233
+],
+"rises": [
+4.8,
+6.0,
+-0.5
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 4.8,
+"f0": [
+175.9
+],
+"rng": [
+7.04
+],
+"speech": 0.88,
+"syl": 5
+},
+"de_bq05": {
+"kind": "да/нет",
+"text": "Wissen Sie, wann der Zug abfährt?",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Wissen Sie, wann der Zug abfährt?",
+"takes": [
+0.1,
+0.1,
+0.1
+],
+"rises": [
+-8.7,
+-9.4,
+1.1
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -8.7,
+"f0": [
+199.0
+],
+"rng": [
+9.62
+],
+"speech": 2.03,
+"syl": 8
+},
+"de_bq08": {
+"kind": "да/нет",
+"text": "Hast du vielleicht Kleingeld?",
+"per": 0.19,
+"bad": false,
+"tail": false,
+"heard": "Hast du vielleicht Kleingeld?",
+"takes": [
+0.19,
+0.19,
+0.19
+],
+"rises": [
+10.6,
+12.3,
+10.6
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 10.6,
+"f0": [
+152.8
+],
+"rng": [
+10.38
+],
+"speech": 1.6,
+"syl": 6
+},
+"de_bq11": {
+"kind": "да/нет",
+"text": "Hast du einen Stift?",
+"per": 0.062,
+"bad": false,
+"tail": false,
+"heard": "Hast du einen Stift?",
+"takes": [
+0.163,
+0.062,
+0.163
+],
+"rises": [
+1.4,
+9.6,
+1.9
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 9.6,
+"f0": [
+176.6
+],
+"rng": [
+10.85
+],
+"speech": 1.18,
+"syl": 5
+},
+"de_bq14": {
+"kind": "да/нет",
+"text": "Wissen Sie, wo die Post ist?",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Wissen Sie, wo die Post ist?",
+"takes": [
+0.0
+],
+"rises": [
+9.9
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 9.9,
+"f0": [
+177.7
+],
+"rng": [
+13.45
+],
+"speech": 1.48,
+"syl": 7
+},
+"de_bq17": {
+"kind": "да/нет",
+"text": "Am Montag um halb vier? Passt dir das?",
+"per": 0.037,
+"bad": false,
+"tail": false,
+"heard": "Am Montag um halb vier passt dir das.",
+"takes": [
+0.037,
+0.037,
+0.074
+],
+"rises": [
+2.7,
+8.3,
+8.7
+],
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": 2.7,
+"f0": [
+212.5,
+151.0
+],
+"rng": [
+9.96,
+10.58
+],
+"speech": 2.2,
+"syl": 9
+},
+"de_bq20": {
+"kind": "да/нет",
+"text": "Weißt du, wo Lisa wohnt?",
+"per": 0.118,
+"bad": false,
+"tail": false,
+"heard": "Weißt du wo Lisa wohnt?",
+"takes": [
+0.176,
+0.118,
+0.218
+],
+"rises": [
+11.6,
+13.0,
+-3.5
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 13.0,
+"f0": [
+170.6
+],
+"rng": [
+10.09
+],
+"speech": 1.25,
+"syl": 6
+},
+"de_bq23": {
+"kind": "да/нет",
+"text": "Kannst du mir helfen?",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Kannst du mir helfen?",
+"takes": [
+0.062,
+0.0
+],
+"rises": [
+7.3,
+7.8
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 7.8,
+"f0": [
+257.8
+],
+"rng": [
+12.15
+],
+"speech": 1.06,
+"syl": 5
+},
+"de_bq26": {
+"kind": "w-вопрос",
+"text": "Wo wohnt Sofia jetzt?",
+"per": 0.125,
+"bad": false,
+"tail": false,
+"heard": "Wo wohnt Sophia jetzt?",
+"takes": [
+0.125,
+0.25,
+0.062
+],
+"rises": null,
+"ok": false,
+"wer": 0.25,
+"q": true,
+"rise": -4.4,
+"f0": [
+184.9
+],
+"rng": [
+12.4
+],
+"speech": 1.53,
+"syl": 6
+},
+"de_bq29": {
+"kind": "w-вопрос",
+"text": "Um wie viel Uhr ist das Abendessen?",
+"per": 0.042,
+"bad": false,
+"tail": false,
+"heard": "Um wie viel Uhr ist das Abendessen?",
+"takes": [
+0.125,
+0.042,
+0.125
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -7.1,
+"f0": [
+198.2
+],
+"rng": [
+11.09
+],
+"speech": 2.05,
+"syl": 10
+},
+"de_bq32": {
+"kind": "w-вопрос",
+"text": "Und wo wohnst du jetzt?",
+"per": 0.059,
+"bad": false,
+"tail": false,
+"heard": "Und wo wohnst du jetzt?",
+"takes": [
+0.059,
+0.059,
+0.059
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 6.9,
+"f0": [
+147.0
+],
+"rng": [
+7.23
+],
+"speech": 1.25,
+"syl": 5
+},
+"de_bq35": {
+"kind": "w-вопрос",
+"text": "Wie viel kostet das Buch?",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Wie viel kostet das Buch?",
+"takes": [
+0.059,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 10.2,
+"f0": [
+157.4
+],
+"rng": [
+11.96
+],
+"speech": 1.32,
+"syl": 6
+},
+"de_bq01": {
+"kind": "да/нет",
+"text": "Hast du meine Handynummer schon?",
+"per": 0.174,
+"bad": false,
+"tail": false,
+"heard": "Hast du meine Handynummer schon?",
+"takes": [
+0.174,
+0.174,
+0.174
+],
+"rises": [
+11.2,
+9.6,
+9.1
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 11.2,
+"f0": [
+208.9
+],
+"rng": [
+11.25
+],
+"speech": 1.53,
+"syl": 9
+},
+"de_bq04": {
+"kind": "да/нет",
+"text": "Und du, Oma? Hast du Geschwister?",
+"per": 0.045,
+"bad": false,
+"tail": false,
+"heard": "Und du, Oma, hast du Geschwister?",
+"takes": [
+0.136,
+0.045,
+0.136
+],
+"rises": [
+10.1,
+7.4,
+8.3
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 7.4,
+"f0": [
+194.7,
+165.2
+],
+"rng": [
+10.6,
+10.46
+],
+"speech": 2.04,
+"syl": 9
+},
+"de_bq07": {
+"kind": "да/нет",
+"text": "Weißt du, wann der Film beginnt?",
+"per": 0.043,
+"bad": false,
+"tail": false,
+"heard": "Weißt du, wann der Film beginnt?",
+"takes": [
+0.043,
+0.143,
+0.143
+],
+"rises": [
+10.9,
+-8.9,
+-0.2
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 10.9,
+"f0": [
+220.2
+],
+"rng": [
+13.12
+],
+"speech": 1.91,
+"syl": 7
+},
+"de_bq10": {
+"kind": "да/нет",
+"text": "Können Sie mir helfen?",
+"per": 0.062,
+"bad": false,
+"tail": false,
+"heard": "Können Sie mir helfen?",
+"takes": [
+0.225,
+0.062,
+0.062
+],
+"rises": [
+1.5,
+9.8,
+10.8
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 9.8,
+"f0": [
+223.5
+],
+"rng": [
+13.95
+],
+"speech": 1.02,
+"syl": 6
+},
+"de_bq13": {
+"kind": "да/нет",
+"text": "Rufst du mich morgen an?",
+"per": 0.056,
+"bad": false,
+"tail": false,
+"heard": "Rufst du mich morgen an?",
+"takes": [
+0.056,
+0.056,
+0.056
+],
+"rises": [
+5.2,
+3.1,
+9.8
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 5.2,
+"f0": [
+178.7
+],
+"rng": [
+7.74
+],
+"speech": 1.17,
+"syl": 6
+},
+"de_bq16": {
+"kind": "да/нет",
+"text": "Können Sie mir sagen, wann der Laden aufmacht?",
+"per": 0.03,
+"bad": false,
+"tail": false,
+"heard": "Können Sie mir sagen, wann der Laden aufmacht?",
+"takes": [
+0.13,
+0.13,
+0.13
+],
+"rises": [
+-7.4,
+-4.0,
+-5.5
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -7.4,
+"f0": [
+184.8
+],
+"rng": [
+11.31
+],
+"speech": 2.42,
+"syl": 12
+},
+"de_bq19": {
+"kind": "да/нет",
+"text": "Könnten Sie bitte das Fenster schließen?",
+"per": 0.037,
+"bad": false,
+"tail": false,
+"heard": "Könnten Sie bitte das Fenster schließen?",
+"takes": [
+0.137,
+0.037,
+0.037
+],
+"rises": [
+1.3,
+11.7,
+5.6
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 11.7,
+"f0": [
+160.0
+],
+"rng": [
+8.64
+],
+"speech": 1.99,
+"syl": 10
+},
+"de_bq22": {
+"kind": "да/нет",
+"text": "Habt ihr Fahrräder?",
+"per": 0.167,
+"bad": false,
+"tail": false,
+"heard": "Habt ihr Fahrräder?",
+"takes": [
+0.083,
+0.167,
+0.167
+],
+"rises": [
+11.5,
+9.3,
+14.1
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 11.5,
+"f0": [
+183.0
+],
+"rng": [
+12.12
+],
+"speech": 1.02,
+"syl": 5
+},
+"de_bq25": {
+"kind": "w-вопрос",
+"text": "Wie schreibt man das?",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Wie schreibt man das?",
+"takes": [
+0.071,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 9.0,
+"f0": [
+222.0
+],
+"rng": [
+12.8
+],
+"speech": 0.89,
+"syl": 4
+},
+"de_bq28": {
+"kind": "w-вопрос",
+"text": "Okay, morgen. Um wie viel Uhr?",
+"per": 0.053,
+"bad": false,
+"tail": false,
+"heard": "Okay, morgen um wie viel Uhr?",
+"takes": [
+0.158,
+0.053,
+0.211
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 10.0,
+"f0": [
+196.3
+],
+"rng": [
+13.4
+],
+"speech": 1.95,
+"syl": 9
+},
+"de_bq31": {
+"kind": "w-вопрос",
+"text": "Wie spät ist es?",
+"per": 0.091,
+"bad": false,
+"tail": false,
+"heard": "Wie spät ist es?",
+"takes": [
+0.091,
+0.091,
+0.091
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -4.6,
+"f0": [
+179.5
+],
+"rng": [
+15.13
+],
+"speech": 1.07,
+"syl": 4
+},
+"de_bq34": {
+"kind": "w-вопрос",
+"text": "Was machst du denn hier?",
+"per": 0.062,
+"bad": false,
+"tail": false,
+"heard": "Was machst du denn hier?",
+"takes": [
+0.125,
+0.062,
+0.125
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -4.2,
+"f0": [
+164.4
+],
+"rng": [
+9.42
+],
+"speech": 1.3,
+"syl": 5
+}
+},
+"big": {
+"de_bq00": {
+"kind": "да/нет",
+"text": "Hast du morgen Zeit?",
+"per": 0.059,
+"bad": false,
+"tail": false,
+"heard": "Hast du morgen Zeit?",
+"takes": [
+0.059,
+0.059,
+0.159
+],
+"rises": [
+8.9,
+14.0,
+-2.0
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 8.9,
+"f0": [
+140.8
+],
+"rng": [
+7.97
+],
+"speech": 1.14,
+"syl": 5
+},
+"de_bq03": {
+"kind": "да/нет",
+"text": "Ich habe es aufgeschrieben. Stimmt das so?",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Ich habe es aufgeschrieben. Stimmt das so?",
+"takes": [
+0.0
+],
+"rises": [
+12.9
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 12.9,
+"f0": [
+164.9,
+240.7
+],
+"rng": [
+11.79,
+13.36
+],
+"speech": 2.18,
+"syl": 11
+},
+"de_bq06": {
+"kind": "да/нет",
+"text": "Können Sie das bitte wiederholen?",
+"per": 0.043,
+"bad": false,
+"tail": false,
+"heard": "Können Sie das bitte wiederholen?",
+"takes": [
+0.143,
+0.043,
+0.143
+],
+"rises": [
+1.0,
+9.7,
+0.3
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 9.7,
+"f0": [
+191.2
+],
+"rng": [
+6.37
+],
+"speech": 1.58,
+"syl": 10
+},
+"de_bq09": {
+"kind": "да/нет",
+"text": "„Guten Tag. Polizei. Haben Sie kurz Zeit?“",
+"per": 0.061,
+"bad": false,
+"tail": false,
+"heard": "Guten Tag. Polizei. Haben Sie kurz Zeit?",
+"takes": [
+0.091,
+0.191,
+0.061
+],
+"rises": [
+9.7,
+0.5,
+10.0
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 10.0,
+"f0": [
+206.8,
+171.6,
+176.0
+],
+"rng": [
+9.98,
+5.72,
+11.53
+],
+"speech": 2.38,
+"syl": 11
+},
+"de_bq12": {
+"kind": "да/нет",
+"text": "Wohnst du in Berlin?",
+"per": 0.067,
+"bad": false,
+"tail": false,
+"heard": "Wohnst du in Berlin?",
+"takes": [
+0.167,
+0.067,
+0.167
+],
+"rises": [
+-11.3,
+6.3,
+-10.9
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 6.3,
+"f0": [
+224.5
+],
+"rng": [
+9.22
+],
+"speech": 1.15,
+"syl": 5
+},
+"de_bq15": {
+"kind": "да/нет",
+"text": "Kannst du mal kurz warten?",
+"per": 0.095,
+"bad": false,
+"tail": false,
+"heard": "Kannst du mal kurz warten?",
+"takes": [
+0.143,
+0.048,
+0.095
+],
+"rises": [
+3.8,
+5.4,
+5.0
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 5.4,
+"f0": [
+210.5
+],
+"rng": [
+12.58
+],
+"speech": 1.43,
+"syl": 6
+},
+"de_bq18": {
+"kind": "да/нет",
+"text": "Siehst du den Bus dort?",
+"per": 0.125,
+"bad": false,
+"tail": false,
+"heard": "Siehst du den Bus dort?",
+"takes": [
+0.25,
+0.475,
+0.125
+],
+"rises": [
+12.6,
+-11.3,
+8.3
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 8.3,
+"f0": [
+167.3
+],
+"rng": [
+12.14
+],
+"speech": 1.41,
+"syl": 5
+},
+"de_bq21": {
+"kind": "да/нет",
+"text": "Ist das so richtig?",
+"per": 0.071,
+"bad": false,
+"tail": false,
+"heard": "Ist das so richtig?",
+"takes": [
+0.143,
+0.071,
+0.071
+],
+"rises": [
+8.1,
+4.7,
+11.1
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 4.7,
+"f0": [
+231.1
+],
+"rng": [
+11.19
+],
+"speech": 0.97,
+"syl": 5
+},
+"de_bq24": {
+"kind": "w-вопрос",
+"text": "Oma, wer ist das Baby hier?",
+"per": 0.357,
+"bad": false,
+"tail": false,
+"heard": "Oma, wer ist das Baby hier?",
+"takes": [
+0.429,
+0.357,
+0.357
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -6.2,
+"f0": [
+163.2
+],
+"rng": [
+11.34
+],
+"speech": 1.74,
+"syl": 8
+},
+"de_bq27": {
+"kind": "w-вопрос",
+"text": "Wo warst du denn so lange?",
+"per": 0.056,
+"bad": false,
+"tail": false,
+"heard": "Wo warst du denn so lange?",
+"takes": [
+0.056,
+0.056,
+0.056
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -7.3,
+"f0": [
+189.0
+],
+"rng": [
+9.81
+],
+"speech": 1.32,
+"syl": 7
+},
+"de_bq30": {
+"kind": "w-вопрос",
+"text": "Wie ist dein Name?",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Wie ist dein Name?",
+"takes": [
+0.077,
+0.077,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -11.3,
+"f0": [
+233.4
+],
+"rng": [
+13.03
+],
+"speech": 0.9,
+"syl": 5
+},
+"de_bq33": {
+"kind": "w-вопрос",
+"text": "Wie viel Geld hat Max?",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Wie viel Geld hat Max?",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -2.3,
+"f0": [
+232.2
+],
+"rng": [
+8.06
+],
+"speech": 1.19,
+"syl": 5
+},
+"de_bq02": {
+"kind": "да/нет",
+"text": "Kommst du heute mit?",
+"per": 0.2,
+"bad": false,
+"tail": false,
+"heard": "Kommst du heute mit?",
+"takes": [
+0.2,
+0.3,
+0.367
+],
+"rises": [
+8.3,
+-4.2,
+-6.0
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 8.3,
+"f0": [
+158.1
+],
+"rng": [
+10.22
+],
+"speech": 1.04,
+"syl": 5
+},
+"de_bq05": {
+"kind": "да/нет",
+"text": "Wissen Sie, wann der Zug abfährt?",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Wissen Sie, wann der Zug abfährt?",
+"takes": [
+0.1,
+0.043,
+0.0
+],
+"rises": [
+-3.0,
+5.1,
+6.2
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 6.2,
+"f0": [
+234.3
+],
+"rng": [
+8.82
+],
+"speech": 1.76,
+"syl": 8
+},
+"de_bq08": {
+"kind": "да/нет",
+"text": "Hast du vielleicht Kleingeld?",
+"per": 0.19,
+"bad": false,
+"tail": false,
+"heard": "Hast du vielleicht Kleingeld?",
+"takes": [
+0.19,
+0.19,
+0.19
+],
+"rises": [
+8.8,
+5.6,
+15.9
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 8.8,
+"f0": [
+172.9
+],
+"rng": [
+8.52
+],
+"speech": 1.38,
+"syl": 6
+},
+"de_bq11": {
+"kind": "да/нет",
+"text": "Hast du einen Stift?",
+"per": 0.062,
+"bad": false,
+"tail": false,
+"heard": "Hast du einen Stift?",
+"takes": [
+0.062,
+0.125,
+0.1
+],
+"rises": [
+8.6,
+9.3,
+-5.2
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 8.6,
+"f0": [
+145.5
+],
+"rng": [
+10.21
+],
+"speech": 0.96,
+"syl": 5
+},
+"de_bq14": {
+"kind": "да/нет",
+"text": "Wissen Sie, wo die Post ist?",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Wissen Sie, wo die Post ist?",
+"takes": [
+0.0
+],
+"rises": [
+3.8
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 3.8,
+"f0": [
+222.9
+],
+"rng": [
+8.39
+],
+"speech": 1.43,
+"syl": 7
+},
+"de_bq17": {
+"kind": "да/нет",
+"text": "Am Montag um halb vier? Passt dir das?",
+"per": 0.074,
+"bad": false,
+"tail": false,
+"heard": "Am Montag um halb vier, passt dir das?",
+"takes": [
+0.137,
+0.074,
+0.074
+],
+"rises": [
+-3.9,
+9.8,
+9.6
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 9.8,
+"f0": [
+175.6,
+236.4
+],
+"rng": [
+12.45,
+9.95
+],
+"speech": 2.13,
+"syl": 9
+},
+"de_bq20": {
+"kind": "да/нет",
+"text": "Weißt du, wo Lisa wohnt?",
+"per": 0.059,
+"bad": false,
+"tail": false,
+"heard": "Weißt du, wo Lisa wohnt?",
+"takes": [
+0.059,
+0.218,
+0.118
+],
+"rises": [
+8.8,
+-2.5,
+12.0
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 8.8,
+"f0": [
+159.3
+],
+"rng": [
+9.69
+],
+"speech": 1.37,
+"syl": 6
+},
+"de_bq23": {
+"kind": "да/нет",
+"text": "Kannst du mir helfen?",
+"per": 0.062,
+"bad": false,
+"tail": false,
+"heard": "Kannst du mir helfen?",
+"takes": [
+0.062,
+0.062,
+0.163
+],
+"rises": [
+11.2,
+4.9,
+-1.5
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 11.2,
+"f0": [
+178.7
+],
+"rng": [
+10.84
+],
+"speech": 1.11,
+"syl": 5
+},
+"de_bq26": {
+"kind": "w-вопрос",
+"text": "Wo wohnt Sofia jetzt?",
+"per": 0.062,
+"bad": false,
+"tail": false,
+"heard": "Wo wohnt Sophia jetzt?",
+"takes": [
+0.125,
+0.188,
+0.25
+],
+"rises": null,
+"ok": false,
+"wer": 0.25,
+"q": true,
+"rise": -12.1,
+"f0": [
+257.7
+],
+"rng": [
+12.66
+],
+"speech": 1.06,
+"syl": 6
+},
+"de_bq29": {
+"kind": "w-вопрос",
+"text": "Um wie viel Uhr ist das Abendessen?",
+"per": 0.042,
+"bad": false,
+"tail": false,
+"heard": "Um wie viel Uhr ist das Abendessen?",
+"takes": [
+0.042,
+0.042,
+0.083
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 3.8,
+"f0": [
+226.8
+],
+"rng": [
+9.62
+],
+"speech": 1.99,
+"syl": 10
+},
+"de_bq32": {
+"kind": "w-вопрос",
+"text": "Und wo wohnst du jetzt?",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Und wo wohnst du jetzt?",
+"takes": [
+0.118,
+0.118,
+0.059
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 1.8,
+"f0": [
+206.4
+],
+"rng": [
+7.34
+],
+"speech": 1.56,
+"syl": 5
+},
+"de_bq35": {
+"kind": "w-вопрос",
+"text": "Wie viel kostet das Buch?",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Wie viel kostet das Buch?",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -6.0,
+"f0": [
+242.7
+],
+"rng": [
+7.78
+],
+"speech": 1.21,
+"syl": 6
+},
+"de_bq01": {
+"kind": "да/нет",
+"text": "Hast du meine Handynummer schon?",
+"per": 0.13,
+"bad": false,
+"tail": false,
+"heard": "Hast du meine Handynummer schon?",
+"takes": [
+0.13,
+0.274,
+0.13
+],
+"rises": [
+6.6,
+-8.8,
+2.8
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 6.6,
+"f0": [
+184.9
+],
+"rng": [
+7.08
+],
+"speech": 1.63,
+"syl": 9
+},
+"de_bq04": {
+"kind": "да/нет",
+"text": "Und du, Oma? Hast du Geschwister?",
+"per": 0.045,
+"bad": false,
+"tail": false,
+"heard": "Und du, Oma, hast du Geschwister?",
+"takes": [
+0.045,
+0.091,
+0.045
+],
+"rises": [
+3.6,
+10.6,
+8.9
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 3.6,
+"f0": [
+276.5,
+202.5
+],
+"rng": [
+7.76,
+13.36
+],
+"speech": 2.38,
+"syl": 9
+},
+"de_bq07": {
+"kind": "да/нет",
+"text": "Weißt du, wann der Film beginnt?",
+"per": 0.043,
+"bad": false,
+"tail": false,
+"heard": "Weißt du, wann der Film beginnt?",
+"takes": [
+0.043,
+0.043,
+0.043
+],
+"rises": [
+5.2,
+7.7,
+7.6
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 5.2,
+"f0": [
+210.0
+],
+"rng": [
+8.24
+],
+"speech": 1.64,
+"syl": 7
+},
+"de_bq10": {
+"kind": "да/нет",
+"text": "Können Sie mir helfen?",
+"per": 0.062,
+"bad": false,
+"tail": false,
+"heard": "Können Sie mir helfen?",
+"takes": [
+0.062,
+0.062,
+0.225
+],
+"rises": [
+7.2,
+3.9,
+-7.7
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 7.2,
+"f0": [
+182.1
+],
+"rng": [
+9.92
+],
+"speech": 1.09,
+"syl": 6
+},
+"de_bq13": {
+"kind": "да/нет",
+"text": "Rufst du mich morgen an?",
+"per": 0.056,
+"bad": false,
+"tail": false,
+"heard": "Rufst du mich morgen an?",
+"takes": [
+0.056,
+0.156,
+0.056
+],
+"rises": [
+8.1,
+1.6,
+7.9
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 8.1,
+"f0": [
+182.4
+],
+"rng": [
+8.06
+],
+"speech": 1.22,
+"syl": 6
+},
+"de_bq16": {
+"kind": "да/нет",
+"text": "Können Sie mir sagen, wann der Laden aufmacht?",
+"per": 0.03,
+"bad": false,
+"tail": false,
+"heard": "Können Sie mir sagen, wann der Laden aufmacht?",
+"takes": [
+0.03,
+0.03,
+0.061
+],
+"rises": [
+3.1,
+6.1,
+9.0
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 3.1,
+"f0": [
+184.3
+],
+"rng": [
+9.77
+],
+"speech": 2.36,
+"syl": 12
+},
+"de_bq19": {
+"kind": "да/нет",
+"text": "Könnten Sie bitte das Fenster schließen?",
+"per": 0.037,
+"bad": false,
+"tail": false,
+"heard": "Könnten Sie bitte das Fenster schließen?",
+"takes": [
+0.037,
+0.137,
+0.137
+],
+"rises": [
+5.9,
+-2.5,
+-0.1
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 5.9,
+"f0": [
+217.9
+],
+"rng": [
+10.49
+],
+"speech": 1.97,
+"syl": 10
+},
+"de_bq22": {
+"kind": "да/нет",
+"text": "Habt ihr Fahrräder?",
+"per": 0.083,
+"bad": false,
+"tail": false,
+"heard": "Habt ihr Fahrräder?",
+"takes": [
+0.083,
+0.083,
+0.167
+],
+"rises": [
+4.4,
+10.7,
+5.1
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 4.4,
+"f0": [
+187.4
+],
+"rng": [
+6.74
+],
+"speech": 1.23,
+"syl": 5
+},
+"de_bq25": {
+"kind": "w-вопрос",
+"text": "Wie schreibt man das?",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Wie schreibt man das?",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 6.2,
+"f0": [
+240.4
+],
+"rng": [
+6.78
+],
+"speech": 0.94,
+"syl": 4
+},
+"de_bq28": {
+"kind": "w-вопрос",
+"text": "Okay, morgen. Um wie viel Uhr?",
+"per": 0.105,
+"bad": false,
+"tail": false,
+"heard": "Okay, morgen um wieviel Uhr?",
+"takes": [
+0.158,
+0.158,
+0.105
+],
+"rises": null,
+"ok": false,
+"wer": 0.3333333333333333,
+"q": true,
+"rise": -3.1,
+"f0": [
+197.0,
+208.1
+],
+"rng": [
+9.61,
+12.41
+],
+"speech": 2.04,
+"syl": 9
+},
+"de_bq31": {
+"kind": "w-вопрос",
+"text": "Wie spät ist es?",
+"per": 0.091,
+"bad": false,
+"tail": false,
+"heard": "Wie spät ist es?",
+"takes": [
+0.091,
+0.091,
+0.091
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 10.5,
+"f0": [
+196.0
+],
+"rng": [
+12.53
+],
+"speech": 0.86,
+"syl": 4
+},
+"de_bq34": {
+"kind": "w-вопрос",
+"text": "Was machst du denn hier?",
+"per": 0.062,
+"bad": false,
+"tail": false,
+"heard": "Was machst du denn hier?",
+"takes": [
+0.062,
+0.062,
+0.125
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -10.8,
+"f0": [
+218.8
+],
+"rng": [
+14.49
+],
+"speech": 1.28,
+"syl": 5
+}
+}
+}
