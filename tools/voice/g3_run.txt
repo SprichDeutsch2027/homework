@@ -1,0 +1,2 @@
+# Изменение этого файла в ветке voice-check запускает .github/workflows/voice-g3.yml (замер клона Qwen3-TTS на GitHub Actions).
+23.12.2026 — первый замер: 40 слов + 8 фраз на язык, 4 ядра

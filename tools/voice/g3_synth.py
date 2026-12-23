@@ -7,6 +7,8 @@
 # Каждая модель — в своём окружении (разные версии transformers): pocket-tts / qwen-tts / chatterbox-tts, torch CPU.
 # Образцы для клона (REFDIR): de m — Thorsten-Voice (TV-24kHz-Neutral, CC-BY 4.0), en f — LJSpeech (public domain),
 #   de f и en m — нынешний голос сайта (Pocket TTS alba / michael), чтобы новый движок звучал знакомо.
+#   python3 tools/voice/g3_synth.py qwen_cl de OUT --list LIST.json   → свой набор: [[id, текст, f|m], …] вместо g3_set.json (замер скорости, Г3+)
+# Хвост (лишний звук после паузы, Г2): у клона Qwen3 и готовых голосов — новая попытка (до TRIES, по умолчанию 3), иначе обрезка с затуханием 30 мс.
 # Выход: OUT/<модель>/<id>.wav (24 кГц моно) + OUT/<модель>/meta_<язык>.json (id, текст, голос, секунды синтеза, длина звука).
 import json, os, sys, time
 import numpy as np, soundfile as sf
@@ -43,6 +45,15 @@ def items(tl):
 def norm(a):
     a = np.asarray(a, np.float32).squeeze()
     m = float(np.abs(a).max() or 1); return a / m * 0.89 if m > 0.89 else a
+
+def tail16(a, sr):
+    """хвост по tail() из lex.py (на 16 кГц)."""
+    sys.path.insert(0, HERE)
+    from lex import tail
+    if sr != 16000:
+        from scipy.signal import resample_poly
+        a = resample_poly(np.asarray(a, np.float32), 16000, sr)
+    return tail(a)
 
 def engine(kind, tl, refs):
     import torch; torch.set_num_threads(THREADS)
@@ -88,20 +99,30 @@ def main():
             p = os.path.join(refs, f"ref_{tl}_{v}.wav")
             if os.path.exists(p): continue
             a, sr = f(REF_TEXT[tl], v); sf.write(p, norm(a), sr); open(p[:-4] + ".txt", "w").write(REF_TEXT[tl])
+    lst = json.load(open(sys.argv[sys.argv.index("--list") + 1])) if "--list" in sys.argv else None
     mp = os.path.join(od, f"meta_{tl}.json")
     meta = json.load(open(mp)) if os.path.exists(mp) else {}
-    for iid, text, v in items(tl):
+    tries = int(os.environ.get("TRIES", "3")) if kind.startswith("qwen") else 1
+    for iid, text, v in (lst or items(tl)):
         if only and iid not in only: continue
         p = os.path.join(od, iid + ".wav")
         if os.path.exists(p) and iid in meta: continue
         t1 = time.time()
         say = text + "." if kind in DOT and "_w" in iid else text      # отдельное слово с точкой: без неё Chatterbox «договаривает» чужие слова
         try:
-            a, sr = f(say, v)
+            n_try, cut = 0, None
+            for n_try in range(1, tries + 1):
+                a, sr = f(say, v); a = norm(a)
+                tl_ = tail16(a, sr) if tries > 1 else None
+                if not tl_: break
+            if tries > 1 and tl_:
+                from lex import cut_tail
+                a = cut_tail(a, sr, tl_); cut = tl_[0]
         except Exception as e:
             print("ОШИБКА", iid, e, flush=True); meta[iid] = {"text": text, "voice": v, "error": str(e)[:300]}; continue
-        a = norm(a); sf.write(p, a, sr)
-        meta[iid] = {"text": text, "said": say, "voice": v, "synth_s": round(time.time() - t1, 1), "audio_s": round(len(a) / sr, 2)}
+        sf.write(p, a, sr)
+        meta[iid] = {"text": text, "said": say, "voice": v, "synth_s": round(time.time() - t1, 1), "audio_s": round(len(a) / sr, 2), "tries": n_try}
+        if cut is not None: meta[iid]["cut"] = cut
         print(iid, meta[iid], flush=True)
         json.dump(meta, open(mp, "w"), ensure_ascii=False, indent=0)
     meta["_load_s"] = round(load, 1); json.dump(meta, open(mp, "w"), ensure_ascii=False, indent=0)
