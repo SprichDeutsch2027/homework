@@ -1,0 +1,59 @@
+# Озвучка предложений банка примеров (tools/voice/exs.py). Запуск — правка tools/voice/exs_run.txt в рабочей ветке feat/…; на сайт не пишет: записи — артефакты exs-<язык>-<часть>.
+name: Озвучка примеров
+on:
+  push:
+    branches: ["feat/**"]
+    paths: [tools/voice/exs_run.txt]
+permissions:
+  contents: read
+concurrency:
+  group: voice-exs
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { tl: de, n: 10, i: 0 }
+          - { tl: de, n: 10, i: 1 }
+          - { tl: de, n: 10, i: 2 }
+          - { tl: de, n: 10, i: 3 }
+          - { tl: de, n: 10, i: 4 }
+          - { tl: de, n: 10, i: 5 }
+          - { tl: de, n: 10, i: 6 }
+          - { tl: de, n: 10, i: 7 }
+          - { tl: de, n: 10, i: 8 }
+          - { tl: de, n: 10, i: 9 }
+          - { tl: en, n: 5, i: 0 }
+          - { tl: en, n: 5, i: 1 }
+          - { tl: en, n: 5, i: 2 }
+          - { tl: en, n: 5, i: 3 }
+          - { tl: en, n: 5, i: 4 }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: tools/voice/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Зависимости
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q pocket-tts soundfile faster-whisper scipy
+      - name: Озвучка
+        env:
+          THREADS: "4"
+        run: python3 tools/voice/exs.py ${{ matrix.tl }} ${{ matrix.i }} ${{ matrix.n }} /tmp/out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exs-${{ matrix.tl }}-${{ matrix.i }}
+          path: /tmp/out/
+          if-no-files-found: ignore
+          retention-days: 5
