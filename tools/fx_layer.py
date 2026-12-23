@@ -284,7 +284,7 @@ JS = r'''(function () {
   /* ---------- связная история в круге: предыдущая реплика / строка письма над текущей ---------- */
   function plain(p) { var c = p.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll(".ia-pick"), function (k) { var o = k.querySelector(".ia-opt.on"); k.replaceWith(o ? "\u0001" + o.textContent.trim() + "\u0002" : "…") });
     Array.prototype.forEach.call(c.querySelectorAll(".n,.fx-prev,.fx-scn,.mh,.who,.fx-eye,.au,button"), function (x) { x.remove() });
-    var ml = p.classList.contains("fx-mail"), asm = p.classList.contains("fx-step") && p.querySelector(".gap.l"), fix = "";
+    var ml = p.classList.contains("fx-mail"), asm = p.classList.contains("fx-step") && p.querySelector(".ia-build,.gap.l"), fix = "";
     if (asm) { var cs = asm.querySelectorAll(".ia-chip"), av = (cs.length ? Array.prototype.map.call(cs, function (x) { return x.textContent.trim() }).join(" ") : asm.textContent || "").replace(/\s+/g, " ").trim(); return av ? "\u0001" + av + "\u0002" : "" }
     Array.prototype.forEach.call(c.querySelectorAll(".gap"), function (g, k) { var v = ((p.querySelectorAll(".gap")[k] || {}).textContent || "").trim();
       if (ml && g.classList.contains("l")) { if (v) fix = v; g.remove(); return } g.replaceWith(v ? "\u0001" + v + "\u0002" : "…") });
