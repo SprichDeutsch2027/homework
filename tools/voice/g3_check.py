@@ -19,6 +19,8 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--threads", type=int); ap.add_argument("--model")
     a = ap.parse_args()
     rec = Rec(a.model, a.threads); rows = []; dbs = {}
+    global MODELS
+    MODELS = MODELS + sorted(d for d in os.listdir(a.out) if d not in MODELS and os.path.isdir(os.path.join(a.out, d)) and any(f.startswith("meta_") for f in os.listdir(os.path.join(a.out, d))))
     for m in MODELS:
         for tl in ("de", "en"):
             mp = os.path.join(a.out, m, f"meta_{tl}.json")

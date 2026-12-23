@@ -1,50 +1,65 @@
 [
  {
-  "name": "de_alba",
+  "name": "de_mlsc1593",
+  "tl": "de",
+  "refs": "tools/voice/g3_ref/cand/de_mlsc1593",
+  "list": "tools/voice/g3_lists/de_f.json",
+  "dot": ""
+ },
+ {
+  "name": "de_mlsc5934",
+  "tl": "de",
+  "refs": "tools/voice/g3_ref/cand/de_mlsc5934",
+  "list": "tools/voice/g3_lists/de_f.json",
+  "dot": ""
+ },
+ {
+  "name": "de_mlsc8325",
+  "tl": "de",
+  "refs": "tools/voice/g3_ref/cand/de_mlsc8325",
+  "list": "tools/voice/g3_lists/de_f.json",
+  "dot": ""
+ },
+ {
+  "name": "de_mlsc4730",
+  "tl": "de",
+  "refs": "tools/voice/g3_ref/cand/de_mlsc4730",
+  "list": "tools/voice/g3_lists/de_f.json",
+  "dot": ""
+ },
+ {
+  "name": "de_alba_dot",
   "tl": "de",
   "refs": "tools/voice/g3_ref/cand/de_alba",
-  "list": "tools/voice/g3_lists/de_f.json"
+  "list": "tools/voice/g3_lists/de_f.json",
+  "dot": "qwen_cl"
  },
  {
-  "name": "de_mls5934",
+  "name": "de_mlsc5934_dot",
   "tl": "de",
-  "refs": "tools/voice/g3_ref/cand/de_mls5934",
-  "list": "tools/voice/g3_lists/de_f.json"
+  "refs": "tools/voice/g3_ref/cand/de_mlsc5934",
+  "list": "tools/voice/g3_lists/de_f.json",
+  "dot": "qwen_cl"
  },
  {
-  "name": "de_mls3862",
+  "name": "de_thorsten",
   "tl": "de",
-  "refs": "tools/voice/g3_ref/cand/de_mls3862",
-  "list": "tools/voice/g3_lists/de_f.json"
+  "refs": "tools/voice/g3_ref/cand/de_thorsten",
+  "list": "tools/voice/g3_lists/de_m.json",
+  "dot": ""
  },
  {
-  "name": "de_mls8325",
+  "name": "de_th2",
   "tl": "de",
-  "refs": "tools/voice/g3_ref/cand/de_mls8325",
-  "list": "tools/voice/g3_lists/de_f.json"
+  "refs": "tools/voice/g3_ref/cand/de_th2",
+  "list": "tools/voice/g3_lists/de_m.json",
+  "dot": ""
  },
  {
-  "name": "de_mls1593",
+  "name": "de_th2s85",
   "tl": "de",
-  "refs": "tools/voice/g3_ref/cand/de_mls1593",
-  "list": "tools/voice/g3_lists/de_f.json"
- },
- {
-  "name": "en_michael",
-  "tl": "en",
-  "refs": "tools/voice/g3_ref/cand/en_michael",
-  "list": "tools/voice/g3_lists/en_m.json"
- },
- {
-  "name": "en_ltts3752a",
-  "tl": "en",
-  "refs": "tools/voice/g3_ref/cand/en_ltts3752a",
-  "list": "tools/voice/g3_lists/en_m.json"
- },
- {
-  "name": "en_ltts3752b",
-  "tl": "en",
-  "refs": "tools/voice/g3_ref/cand/en_ltts3752b",
-  "list": "tools/voice/g3_lists/en_m.json"
+  "refs": "tools/voice/g3_ref/cand/de_th2s85",
+  "list": "tools/voice/g3_lists/de_m.json",
+  "dot": ""
  }
 ]

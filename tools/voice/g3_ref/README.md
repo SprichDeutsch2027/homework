@@ -18,3 +18,5 @@
 | de_alba, en_michael | нынешние образцы (для сравнения) | Pocket TTS (Kyutai), CC-BY 4.0 |
 
 Второй голос в каждой папке — прежний (DE м — Thorsten-Voice, EN ж — LJSpeech).
+| de_mlsc* | женский DE, обрезан по концу предложения | те же записи MLS (CC-BY 4.0); текст — транскрипт MLS с регистром и пунктуацией по Whisper (23.12) |
+| de_th2, de_th2s85 | мужской DE, два предложения с паузой (s85 — замедлен до 0,85) | Thorsten-Voice TV-24kHz-Neutral, CC-BY 4.0 |

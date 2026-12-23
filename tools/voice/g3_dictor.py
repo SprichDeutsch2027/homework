@@ -1,0 +1,89 @@
+# Sprich-Stimme, Г3+: «как диктор» — темп и паузы готовой озвучки под уровень (A1 / A2 / B1+), по целям prosody_targets.json (дикторы Menschen).
+#   python3 tools/voice/g3_dictor.py IN.wav OUT.wav --tl de --level A1 --voice f   → один файл
+#   python3 tools/voice/g3_dictor.py --dir OUT/qwen_cl --to OUT/qwen_cl_d --levels g3   → набор пробы (уровни фраз — из g3_set.json; C1/B2 → цель B1)
+# Шаги: 1) темп — слоги/с внутри фраз (g3_prosody.analyse) → множитель = цель / замер, в пределах 0,72…1,05; растяжение без изменения высоты
+#          (ffmpeg rubberband, формант сохраняется; нет rubberband — atempo); 2) паузы ≥ 0,25 с между фразами — удлиняются до цели уровня (pause_med),
+#          короче 0,25 с (запятые, вдохи) — не трогаются. Отдельные слова (одна фраза < 1 с) — без изменений.
+import argparse, json, os, subprocess, sys, tempfile
+import numpy as np, soundfile as sf
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import g3_prosody as gp
+T = json.load(open(os.path.join(HERE, "prosody_targets.json")))["levels"]
+LEVEL = {"A1": "A1", "A2": "A2", "B1": "B1", "B2": "B1", "C1": "B1", "C2": "B1"}
+_RB = None
+
+def has_rb():
+    global _RB
+    if _RB is None:
+        _RB = "rubberband" in subprocess.run(["ffmpeg", "-hide_banner", "-filters"], capture_output=True, text=True).stdout
+    return _RB
+
+def stretch(a, sr, k):
+    if abs(k - 1) < 0.02: return a
+    with tempfile.TemporaryDirectory() as td:
+        i, o = os.path.join(td, "i.wav"), os.path.join(td, "o.wav"); sf.write(i, a, sr)
+        flt = f"rubberband=tempo={k:.3f}:formant=preserved:pitchq=quality" if has_rb() else f"atempo={k:.3f}"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", i, "-af", flt, "-ar", str(sr), o], check=True)
+        b, _ = sf.read(o, dtype="float32")
+    return b
+
+def gaps(a, sr):
+    """паузы между фразами (≥ 0,25 с): [(начало, конец)] в секундах — по тем же кадрам громкости, что и g3_prosody."""
+    import parselmouth
+    from scipy.signal import resample_poly
+    x = resample_poly(np.asarray(a, np.float64), 16000, sr) if sr != 16000 else np.asarray(a, np.float64)
+    I = parselmouth.Sound(x, sampling_frequency=16000).to_intensity(minimum_pitch=70, time_step=0.01); v = I.values[0]; t = I.xs()
+    on = v > np.percentile(v, 95) - 25; out, i = [], 0
+    idx = np.where(on)[0]
+    if not len(idx): return []
+    first, last = idx[0], idx[-1]; i = first
+    while i <= last:
+        if not on[i]:
+            j = i
+            while j <= last and not on[j]: j += 1
+            if (j - i) * 0.01 >= 0.25: out.append((t[i], t[j]))
+            i = j
+        else: i += 1
+    return out
+
+def shape(a, sr, tl, level, voice):
+    lv = T[LEVEL.get(level, "A2")]; tgt = lv[voice]["rate"]; pz = lv["pause_med"]
+    from scipy.signal import resample_poly
+    r = gp.analyse(resample_poly(np.asarray(a, np.float64), 16000, sr) if sr != 16000 else np.asarray(a, np.float64))
+    info = {"level": level, "target_rate": tgt, "target_pause": pz}
+    if not r or not r["phrases"] or (len(r["phrases"]) == 1 and r["phrases"][0]["d"] < 1.0):
+        info["skip"] = "слово"; return a, info
+    rate = sum(p["syl"] for p in r["phrases"]) / sum(p["d"] for p in r["phrases"])
+    k = float(np.clip(tgt / rate, 0.72, 1.05)); b = stretch(np.asarray(a, np.float32), sr, k)
+    out, pos, added = [], 0, 0.0
+    for s, e in gaps(b, sr):
+        g = e - s
+        if g >= pz: continue
+        cut = int((s + g / 2) * sr); out += [b[pos:cut], np.zeros(int((pz - g) * sr), np.float32)]; pos = cut; added += pz - g
+    out.append(b[pos:]); b = np.concatenate(out)
+    info.update({"rate_in": round(rate, 2), "tempo": round(k, 3), "pause_added_s": round(added, 2)}); return b, info
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("inp", nargs="?"); ap.add_argument("out", nargs="?")
+    ap.add_argument("--tl"); ap.add_argument("--level", default="A2"); ap.add_argument("--voice", default="f")
+    ap.add_argument("--dir"); ap.add_argument("--to"); ap.add_argument("--levels"); a = ap.parse_args()
+    if a.dir:
+        S = json.load(open(os.path.join(HERE, "g3_set.json"))); os.makedirs(a.to, exist_ok=True)
+        for tl in ("de", "en"):
+            mp = os.path.join(a.dir, f"meta_{tl}.json")
+            if not os.path.exists(mp): continue
+            meta = json.load(open(mp)); new = {}
+            for k, v in meta.items():
+                if k.startswith("_") or "text" not in v: continue
+                kind = k.split("_")[1]
+                level = S[tl]["phrases"][int(kind[1:]) - 1][0] if kind[0] == "p" else ("A2" if kind[0] == "d" else "A2")
+                x, sr = sf.read(os.path.join(a.dir, k + ".wav"), dtype="float32")
+                y, info = (x, {"skip": "слово"}) if kind[0] == "w" else shape(x, sr, tl, level, v["voice"]); sf.write(os.path.join(a.to, k + ".wav"), y, sr)
+                new[k] = {**v, "audio_s": round(len(y) / sr, 2), "dictor": info}
+                print(k, info, flush=True)
+            json.dump(new, open(os.path.join(a.to, f"meta_{tl}.json"), "w"), ensure_ascii=False, indent=0)
+        return
+    x, sr = sf.read(a.inp, dtype="float32"); y, info = shape(x, sr, a.tl, a.level, a.voice); sf.write(a.out, y, sr); print(info)
+
+if __name__ == "__main__":
+    main()
