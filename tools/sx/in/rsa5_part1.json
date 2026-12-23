@@ -1,0 +1,435 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "rsa5_part1_0",
+   "s": "Die Übungsarbeit besteht aus zwei Teilen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_1",
+   "s": "Vor der Arbeitszeit haben Sie 15 Minuten Zeit, sich mit den Themen vertraut zu machen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_2",
+   "s": "Bearbeiten Sie beide Teile.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_3",
+   "s": "Die Arbeitszeit für beide Teile beträgt 240 Minuten.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_4",
+   "s": "Im Teil II stehen Ihnen drei Themen zur Auswahl.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_5",
+   "s": "Entscheiden Sie sich für ein Thema und bearbeiten Sie nur dieses.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_6",
+   "s": "Werden mehrere Themen bearbeitet, wird nur das Thema mit der höchsten Anzahl an Bewertungseinheiten (BE) gewertet.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_7",
+   "s": "Für das Thema 1 des Wahlteils steht Ihnen der Roman „Bis die Sterne zittern“ von Johannes Herwig zur Verfügung.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_8",
+   "s": "Für Verstöße gegen die äußere Form kann Ihnen im Teil I eine Bewertungseinheit abgezogen werden.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_9",
+   "s": "Erlaubt ist ein Wörterbuch der deutschen Rechtschreibung in gedruckter Form.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_10",
+   "s": "Wenn Ihre Herkunftssprache nicht oder nicht ausschließlich Deutsch ist, dürfen Sie zusätzlich ein zweisprachiges Wörterbuch in gedruckter Form benutzen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_11",
+   "s": "Schreiben Sie Ihre Lösungen auf gesondertes Papier.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_12",
+   "s": "Lesen Sie den Text.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_13",
+   "s": "Bearbeiten Sie anschließend die vorgegebenen Aufgaben.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_14",
+   "s": "Anna Wendt ist 17 Jahre alt und besucht die zehnte Klasse einer Oberschule in Zwickau.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_15",
+   "s": "Abschluss möchte sie eine Ausbildung zur Fachinformatikerin1 beginnen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_16",
+   "s": "Passwörter bildet und sie sich merkt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_17",
+   "s": "Die App heißt „Schlüsselbund“ und ist kostenlos.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_18",
+   "s": "Seitdem hält Anna Vorträge für ältere Menschen – elf waren es bisher.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_19",
+   "s": "Ein Donnerstagnachmittag in einem Seniorentreff im Zwickauer Stadtteil Planitz.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_20",
+   "s": "Auto, Briefkasten und Keller?“ Einige lachen, eine Frau schüttelt energisch den Kopf.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_21",
+   "s": "„Wer diesen einen Schlüssel findet, kommt überall hinein.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_22",
+   "s": "Auf die Idee zu der App brachte sie ihr eigener Großvater.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_23",
+   "s": "E-Mail, die aussah, als käme sie von seiner Bank.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_24",
+   "s": "Er klickte auf den Link und gab alles ein.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_25",
+   "s": "„Da habe ich gedacht: Das darf nicht sein.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_26",
+   "s": "Programmieren konnte Anna damals schon.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_27",
+   "s": "Die Idee der App ist einfach.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_28",
+   "s": "Für jedes Konto hängt man ein eigenes Kürzel an.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_29",
+   "s": "Leicht war der Weg nicht.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_30",
+   "s": "Die erste war die Zeit.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_31",
+   "s": "Abend und an den Wochenenden.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_32",
+   "s": "Junge Leute luden sie herunter, ältere kaum.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_33",
+   "s": "Menschen – mit Kuchen und einem Schlüsselbund.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_34",
+   "s": "„Ich übersetze Computersprache in Alltagssprache“, beschreibt sie ihre Aufgabe.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_35",
+   "s": "„Phishing“6 benutzt sie kaum.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_36",
+   "s": "Briefkästen, also von Dingen, die jeder kennt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_37",
+   "s": "Passwort erstellt haben.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_38",
+   "s": "„Wir haben Zeit.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_39",
+   "s": "Fragen zu stellen.“ Angefangen hat sie im Seniorentreff in Planitz.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_40",
+   "s": "Vereinsheim eines Kleingartenvereins7 in Wilkau-Haßlau gesprochen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_41",
+   "s": "Nicht überall wird sie mit Applaus empfangen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_42",
+   "s": "Anna sieht das anders.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_43",
+   "s": "„Natürlich muss jeder seine Haustür abschließen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_44",
+   "s": "Inzwischen begleitet Annas Großvater sie zu fast jedem Vortrag.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_45",
+   "s": "Verwenden Sie für jedes Konto ein eigenes Passwort, am besten einen langen Merksatz.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_46",
+   "s": "Schalten Sie überall, wo es möglich ist, die Zwei-Faktor-Authentifizierung ein.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_47",
+   "s": "Klicken Sie nie auf Links in E-Mails, die Sie unter Zeitdruck setzen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_48",
+   "s": "Anmeldung, bei der man außer dem Passwort noch einen zweiten Nachweis braucht, z.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_49",
+   "s": "Text: Originaltext für Übungszwecke.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_50",
+   "s": "Personen, Einrichtungen und Zitate sind frei erfunden.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_51",
+   "s": "Hinweis: Orthografie und Grammatik werden mit 2 BE bewertet.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_52",
+   "s": "Notieren Sie aus den Zeilen 1 – 6 vier Informationen über Anna Wendt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_53",
+   "s": "Geben Sie an, was Anna Wendt dazu veranlasst hat, eine App zu sicheren Passwörtern zu entwickeln.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_54",
+   "s": "Der AG-Leiter Rainer Böhm hat vier Leitsätze aufgestellt (Zeilen 25 – 29).",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_55",
+   "s": "Geben Sie diese Leitsätze mit eigenen Worten wieder.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_56",
+   "s": "Erklären Sie die Metapher im Textzusammenhang.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_57",
+   "s": "Zwei Schwierigkeiten hätten das Projekt beinahe scheitern lassen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_58",
+   "s": "Nennen und erläutern Sie diese beiden Schwierigkeiten.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_59",
+   "s": "Nutzen Sie dafür die Zeilen 40 – 48.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_60",
+   "s": "Anna Wendt sagt über ihre Vorträge: „Ich übersetze Computersprache in Alltagssprache“ (Zeile 49).",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_61",
+   "s": "Erläutern Sie mit eigenen Worten, was mit dieser Aussage gemeint ist.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_62",
+   "s": "Im Text werden vier Orte genannt, an denen Anna Wendt bisher Vorträge gehalten hat.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_63",
+   "s": "Markieren Sie diese.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_64",
+   "s": "Am Ende des Textes stehen „Annas drei Tipps“ (Zeilen 70 – 74).",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_65",
+   "s": "Ermitteln Sie, welche Absicht die Verfasserin mit diesem Abschnitt verfolgt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_66",
+   "s": "Begründen Sie Ihre Antwort mit Hinweisen auf die sprachliche Gestaltung.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_67",
+   "s": "Beurteilen Sie diese Aussage.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_68",
+   "s": "Inwiefern halten Sie diese Meinung für nachvollziehbar?",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_69",
+   "s": "Welche Aufgaben sollten Firmen beim Schutz der Daten ihrer Kunden übernehmen?",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_70",
+   "s": "In Johannes Herwigs Roman „Bis die Sterne zittern“ tritt Harro auf Druck der Hitlerjugend bei.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_71",
+   "s": "Er gerät mit dem Kameradschaftsführer aneinander und verlässt die Hitlerjugend nach kurzer Zeit wieder.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_72",
+   "s": "Stellen Sie sich vor, Harro denkt nach seinem Austritt über diesen Schritt nach.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_73",
+   "s": "Gestalten Sie seine Gedanken als inneren Monolog.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_74",
+   "s": "Darin denkt er über die Gründe für seinen Austritt nach, überlegt, welche Folgen er für ihn haben könnte, und setzt sich mit seiner Angst und seiner Erleichterung auseinander.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_75",
+   "s": "Schreiben Sie diesen inneren Monolog.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_76",
+   "s": "Und kehrt von hinten zurück.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_77",
+   "s": "Heinrich Heine (1797–1856): Das Fräulein stand am Meere.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_78",
+   "s": "Erfassen Sie den Inhalt des vorliegenden Gedichts.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_79",
+   "s": "Die Erzählung soll in der heutigen Zeit spielen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_80",
+   "s": "Schreiben Sie diese Erzählung.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_81",
+   "s": "Viele Jugendliche verdienen sich neben der Schule Geld, zum Beispiel beim Zeitungaustragen, im Café oder mit Nachhilfe.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_82",
+   "s": "Manche Eltern und Lehrkräfte sehen das kritisch, weil die Schule darunter leiden könnte.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_83",
+   "s": "Setzen Sie sich erörternd mit der Frage auseinander, ob ein Nebenjob neben der Schule sinnvoll ist.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_84",
+   "s": "Beziehen Sie Aspekte der Mindmap ein und ergänzen Sie diese durch eigene Überlegungen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa5_part1_85",
+   "s": "Schreiben Sie diese Erörterung.",
+   "src": "part1.html"
+  }
+ ]
+}

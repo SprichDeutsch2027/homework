@@ -1,0 +1,560 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "rsa6_part1_0",
+   "s": "Die Übungsarbeit besteht aus zwei Teilen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_1",
+   "s": "Vor der Arbeitszeit haben Sie 15 Minuten Zeit, sich mit den Themen vertraut zu machen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_2",
+   "s": "Bearbeiten Sie beide Teile.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_3",
+   "s": "Die Arbeitszeit für beide Teile beträgt 240 Minuten.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_4",
+   "s": "Im Teil II stehen Ihnen drei Themen zur Auswahl.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_5",
+   "s": "Entscheiden Sie sich für ein Thema und bearbeiten Sie nur dieses.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_6",
+   "s": "Werden mehrere Themen bearbeitet, wird nur das Thema mit der höchsten Anzahl an Bewertungseinheiten (BE) gewertet.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_7",
+   "s": "Für das Thema 1 des Wahlteils steht Ihnen der Roman „Taras Augen“ von Katharina Bendixen zur Verfügung.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_8",
+   "s": "Für Verstöße gegen die äußere Form kann Ihnen im Teil I eine Bewertungseinheit abgezogen werden.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_9",
+   "s": "Erlaubt ist ein Wörterbuch der deutschen Rechtschreibung in gedruckter Form.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_10",
+   "s": "Wenn Ihre Herkunftssprache nicht oder nicht ausschließlich Deutsch ist, dürfen Sie zusätzlich ein zweisprachiges Wörterbuch in gedruckter Form benutzen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_11",
+   "s": "Schreiben Sie Ihre Lösungen auf gesondertes Papier.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_12",
+   "s": "Lesen Sie den Text.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_13",
+   "s": "Bearbeiten Sie anschließend die vorgegebenen Aufgaben.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_14",
+   "s": "Beratungsstelle „Leuchtturm“1 in Chemnitz.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_15",
+   "s": "Außerdem spricht sie auf Elternabenden an Schulen in ganz Südwestsachsen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_16",
+   "s": "Frau Feldmann, worüber streiten Familien heute am häufigsten?",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_17",
+   "s": "Ganz klar: über das Handy.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_18",
+   "s": "Heute landen fast alle Gespräche irgendwann beim Smartphone.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_19",
+   "s": "Sie bieten seit vier Jahren eine eigene Handy-Sprechstunde an.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_20",
+   "s": "Wie kam es dazu?",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_21",
+   "s": "Durch einen Brief.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_22",
+   "s": "Werkzeuge kennen: nachgeben oder verbieten.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_23",
+   "s": "Familien gemeinsam einen dritten Weg suchen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_24",
+   "s": "Was halten Sie davon?",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_25",
+   "s": "Ich nenne das die digitale Leine.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_26",
+   "s": "Kind gerade ist, welche App es benutzt und wie lange.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_27",
+   "s": "Für ein Grundschulkind kann so etwas sinnvoll sein.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_28",
+   "s": "Warum scheitern strenge Verbote so oft?",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_29",
+   "s": "Dafür gibt es vor allem zwei Gründe.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_30",
+   "s": "Kontrolle, sondern das verlorene Vertrauen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_31",
+   "s": "Verabredungen getroffen und Witze erzählt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_32",
+   "s": "Strafe, sondern als Ausschluss aus ihrer Gruppe.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_33",
+   "s": "Was empfehlen Sie stattdessen?",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_34",
+   "s": "Ich empfehle einen Familienvertrag.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_35",
+   "s": "Aufgeschrieben wird nur, womit alle einverstanden sind.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_36",
+   "s": "Wichtig ist: Die Regeln gelten für alle, auch für Mama und Papa.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_37",
+   "s": "Vertrag ist nicht in Stein gemeißelt5.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_38",
+   "s": "Die Familie fragt gemeinsam, woran es lag, und ändert notfalls die Regel.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_39",
+   "s": "Haben Sie ein Beispiel?",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_40",
+   "s": "Familie Weber war vor einem Jahr bei mir.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_41",
+   "s": "Abendessen bleiben alle Handys aus.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_42",
+   "s": "Ladestation im Flur liegen – ihr eigenes Diensthandy6 eingeschlossen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_43",
+   "s": "Welche Rolle spielen dabei die Eltern selbst?",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_44",
+   "s": "Ich sage auf jedem Elternabend: Vorbild sein ist die halbe Erziehung.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_45",
+   "s": "Kind lernt nicht, mit Langeweile oder Ärger umzugehen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_46",
+   "s": "Als Sie selbst jung waren, gab es noch keine Smartphones.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_47",
+   "s": "War früher alles besser?",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_48",
+   "s": "Nein, gestritten wurde auch damals.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_49",
+   "s": "Zeit vor dem Bildschirm verbringe und die Schule vernachlässige – genau wie Eltern heute.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_50",
+   "s": "Insofern ist der Streit derselbe geblieben.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_51",
+   "s": "Fernseher stand im Wohnzimmer.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_52",
+   "s": "Das Handy dagegen steckt in der Hosentasche und ist überall dabei.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_53",
+   "s": "Eltern sehen nicht mehr, was ihr Kind gerade erlebt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_54",
+   "s": "Je älter ein Kind ist, desto mehr Verantwortung sollte es selbst tragen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_55",
+   "s": "Bei einem Zehnjährigen sehe ich das anders.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_56",
+   "s": "Und wie ist es bei Ihnen zu Hause?",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_57",
+   "s": "Text: Originaltext für Übungszwecke.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_58",
+   "s": "Personen, Einrichtungen und Zitate sind frei erfunden.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_59",
+   "s": "Hinweis: Orthografie und Grammatik werden mit 2 BE bewertet.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_60",
+   "s": "Notieren Sie aus den Zeilen 1 – 6 vier Informationen über Sabine Feldmann.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_61",
+   "s": "Geben Sie an, was Sabine Feldmann dazu veranlasst hat, eine eigene Handy-Sprechstunde anzubieten.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_62",
+   "s": "Erklären Sie die Metapher im Textzusammenhang.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_63",
+   "s": "Nennen und erläutern Sie die beiden Gründe, warum strenge Handyverbote nach Meinung von Sabine Feldmann oft scheitern.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_64",
+   "s": "Nutzen Sie dafür die Zeilen 27 – 35.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_65",
+   "s": "Erläutern Sie mit eigenen Worten, was mit dieser Aussage gemeint ist.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_66",
+   "s": "Die Mitglieder der Familie Weber haben verschiedene Regeln für ihren Familienvertrag vorgeschlagen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_67",
+   "s": "Ordnen Sie jedem Familienmitglied die Regel zu, die es vorgeschlagen hat.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_68",
+   "s": "Eine Regel bleibt übrig.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_69",
+   "s": "A Ab 21 Uhr liegen alle Geräte an der Ladestation im Flur.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_70",
+   "s": "B Fotos von Lea werden nur mit ihrer Erlaubnis in die Familiengruppe gestellt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_71",
+   "s": "C Beim Abendessen bleiben alle Handys aus.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_72",
+   "s": "D Einmal im Monat gibt es einen Sonntagsausflug ohne Handys.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_73",
+   "s": "E Jedes Familienmitglied darf täglich höchstens zwei Stunden am Handy sein.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_74",
+   "s": "Erläutern Sie diese Aussage.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_75",
+   "s": "Nutzen Sie dafür unter anderem die Informationen im Textabschnitt Zeilen 55 – 60.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_76",
+   "s": "Sabine Feldmann erinnert sich an den Streit um den Fernseher in ihrer eigenen Jugend (Zeilen 64 – 71).",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_77",
+   "s": "Vergleichen Sie diesen Streit mit dem heutigen Streit um das Handy.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_78",
+   "s": "Nennen Sie eine Gemeinsamkeit und zwei Unterschiede.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_79",
+   "s": "Beurteilen Sie diese Aussage.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_80",
+   "s": "Inwiefern halten Sie diese Forderung für nachvollziehbar?",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_81",
+   "s": "Welche Rolle sollte das Alter der Kinder dabei spielen?",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_82",
+   "s": "In Katharina Bendixens Roman „Taras Augen“ chattet Alún mit Tara – so glaubt er jedenfalls.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_83",
+   "s": "In Wahrheit schreibt Ste über Taras SigPhone in Taras Namen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_84",
+   "s": "Stellen Sie sich vor, Ste schreibt gerade eine Antwort an Alún.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_85",
+   "s": "Gestalten Sie seine Gedanken in diesem Moment als inneren Monolog.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_86",
+   "s": "Darin denkt er darüber nach, warum er sich als Tara ausgibt, wie er Alúns Nachrichten aufnimmt und was geschehen könnte, wenn Alún die Wahrheit erfährt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_87",
+   "s": "Schreiben Sie diesen inneren Monolog.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_88",
+   "s": "Zwischen zwei Dörfern floss ein Fluss, und über den Fluss führte eine alte Holzbrücke.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_89",
+   "s": "Jedes Jahr wurde sie ein wenig schwächer.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_90",
+   "s": "Zuerst fehlte ein Brett, dann ein zweites, und im Frühling wackelte das Geländer bei jedem Schritt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_91",
+   "s": "Die Leute im Dorf am linken Ufer sagten: „Die Brücke gehört den anderen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_92",
+   "s": "Sie gehen über sie zum Markt, also sollen sie sie reparieren.“ Die Leute im Dorf am rechten Ufer sagten: „Die Brücke gehört den anderen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_93",
+   "s": "So warteten beide Dörfer.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_94",
+   "s": "Jedes schickte Boten ans andere Ufer, und die Boten brachten nur Briefe voller Vorwürfe zurück.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_95",
+   "s": "Die Bretter wurden davon nicht mehr.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_96",
+   "s": "Im Herbst kam der Regen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_97",
+   "s": "Der Fluss stieg und stieg, und das Wasser riss das erste Joch1 der Brücke mit sich.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_98",
+   "s": "Die Erwachsenen standen an beiden Ufern und riefen einander zu, wessen Schuld das sei.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_99",
+   "s": "Da nahm ein kleines Mädchen einen Stein vom Ufer und trug ihn zum Brückenpfeiler.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_100",
+   "s": "Dann holte es den nächsten.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_101",
+   "s": "Am Abend trugen auf beiden Seiten so viele Hände Steine, dass niemand mehr sagen konnte, aus welchem Dorf sie kamen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_102",
+   "s": "Erfassen Sie den Grundgedanken der Parabel.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_103",
+   "s": "Übertragen Sie diesen Gedanken auf eine Situation in der heutigen Zeit, zum Beispiel in einer Schulklasse, in einer Nachbarschaft oder in einem Verein.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_104",
+   "s": "Erzählen Sie, wie ein Streit darüber, wer zuständig ist, eine gemeinsame Sache gefährdet und wie eine einzelne Person durch ihr Handeln die Lage verändert.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_105",
+   "s": "Schreiben Sie diese Erzählung.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_106",
+   "s": "Computerspiele gehören für viele Jugendliche zum Alltag.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_107",
+   "s": "Manche spielen täglich allein oder mit Freunden online, andere nur gelegentlich.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_108",
+   "s": "Setzen Sie sich erörternd mit der Bedeutung von Computerspielen im Leben Jugendlicher auseinander.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_109",
+   "s": "Beziehen Sie Aspekte der Mindmap ein und ergänzen Sie diese durch eigene Überlegungen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa6_part1_110",
+   "s": "Schreiben Sie diese Erörterung.",
+   "src": "part1.html"
+  }
+ ]
+}

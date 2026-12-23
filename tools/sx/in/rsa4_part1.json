@@ -1,0 +1,485 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "rsa4_part1_0",
+   "s": "Die Übungsarbeit besteht aus zwei Teilen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_1",
+   "s": "Vor der Arbeitszeit haben Sie 15 Minuten Zeit, sich mit den Themen vertraut zu machen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_2",
+   "s": "Bearbeiten Sie beide Teile.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_3",
+   "s": "Die Arbeitszeit für beide Teile beträgt 240 Minuten.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_4",
+   "s": "Im Teil II stehen Ihnen drei Themen zur Auswahl.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_5",
+   "s": "Entscheiden Sie sich für ein Thema und bearbeiten Sie nur dieses.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_6",
+   "s": "Werden mehrere Themen bearbeitet, wird nur das Thema mit der höchsten Anzahl an Bewertungseinheiten (BE) gewertet.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_7",
+   "s": "Für das Thema 1 des Wahlteils steht Ihnen der Roman „Taras Augen“ von Katharina Bendixen zur Verfügung.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_8",
+   "s": "Für Verstöße gegen die äußere Form kann Ihnen im Teil I eine Bewertungseinheit abgezogen werden.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_9",
+   "s": "Erlaubt ist ein Wörterbuch der deutschen Rechtschreibung in gedruckter Form.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_10",
+   "s": "Wenn Ihre Herkunftssprache nicht oder nicht ausschließlich Deutsch ist, dürfen Sie zusätzlich ein zweisprachiges Wörterbuch in gedruckter Form benutzen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_11",
+   "s": "Schreiben Sie Ihre Lösungen auf gesondertes Papier.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_12",
+   "s": "Lesen Sie den Text.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_13",
+   "s": "Bearbeiten Sie anschließend die vorgegebenen Aufgaben.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_14",
+   "s": "Bis zu ihrer Rente arbeitete sie als Erzieherin in einem Kindergarten.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_15",
+   "s": "Über diese Wochen hat sie lange kaum gesprochen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_16",
+   "s": "Ingrid Lehmann schiebt ein kleines Schwarz-Weiß-Bild über den Tisch.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_17",
+   "s": "Flamme vor dem Wind.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_18",
+   "s": "„Das bin ich“, sagt sie.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_19",
+   "s": "Ihre Großmutter nickt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_20",
+   "s": "„Ich war ängstlich.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_21",
+   "s": "Betrieb, Besuch von der Stasi3 oder Nachteile für die eigenen Kinder.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_22",
+   "s": "Katrin war damals 15 und gehörte zu den Besten ihrer Klasse.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_23",
+   "s": "Abitur machen konnte.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_24",
+   "s": "Jugendweihe5 gegangen war.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_25",
+   "s": "Doch erst im Herbst fasste sie den Mut.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_26",
+   "s": "Leicht fiel ihr der Schritt trotzdem nicht.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_27",
+   "s": "„Ich hatte zwei große Ängste“, sagt Ingrid Lehmann.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_28",
+   "s": "„Die erste war die Angst vor Gewalt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_29",
+   "s": "Betten und Blutkonserven7 bereitgestellt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_30",
+   "s": "„Wenn sie mich festnehmen, verliere ich meine Arbeit.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_31",
+   "s": "Papiere liegen und wen Katrin anrufen soll, falls sie nicht nach Hause kommt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_32",
+   "s": "Nach der Arbeit fuhr sie in die Innenstadt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_33",
+   "s": "Karl-Marx-Platz8.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_34",
+   "s": "Dort waren schon Tausende.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_35",
+   "s": "Irgendwann setzte sich der Zug in Bewegung.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_36",
+   "s": "„Was hast du gerufen?“, fragt Lena.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_37",
+   "s": "„Erst ganz leise, dann immer lauter.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_38",
+   "s": "Gefahr aus, niemand wolle angreifen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_39",
+   "s": "Und für sie selbst?",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_40",
+   "s": "Wenn ich nach vorn und nach hinten schaute, sah ich Tausende Lichter.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_41",
+   "s": "Als sie gegen elf nach Hause kam, saß ihr Mann mit dem Zettel in der Hand am Küchentisch.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_42",
+   "s": "Genau einen Monat später, am Abend des 9.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_43",
+   "s": "Menschen auf der Mauer tanzten.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_44",
+   "s": "Oktober 1990 war Deutschland wiedervereinigt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_45",
+   "s": "Abitur und ging zum Studium nach Bayern.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_46",
+   "s": "„Die Mauer aus Beton war in einer Nacht offen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_47",
+   "s": "Ingrid Lehmann: Für euren Alltag stimmt das vielleicht.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_48",
+   "s": "Lena: Und was rätst du jungen Leuten heute?",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_49",
+   "s": "Ingrid Lehmann: Erstens: Mach den Mund auf, wenn dir etwas nicht passt – aber ohne Fäuste.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_50",
+   "s": "Zweitens: Geh nicht allein los, such dir Leute, die mit dir gehen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_51",
+   "s": "Frag die Alten, solange sie noch erzählen können.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_52",
+   "s": "Im Februar stellte Lena ihr Projekt in der Aula ihrer Schule vor.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_53",
+   "s": "Seitdem haben drei Mitschüler ihre eigenen Großeltern befragt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_54",
+   "s": "Kerze liegt nicht mehr in der Schublade, sondern hängt eingerahmt im Flur.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_55",
+   "s": "Text: Originaltext für Übungszwecke.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_56",
+   "s": "Personen, Einrichtungen und Zitate sind frei erfunden.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_57",
+   "s": "Hinweis: Orthografie und Grammatik werden mit 2 BE bewertet.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_58",
+   "s": "Notieren Sie aus den Zeilen 1 – 6 vier Informationen über Ingrid Lehmann.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_59",
+   "s": "Geben Sie an, welches Erlebnis Ingrid Lehmann dazu veranlasst hat, sich den Demonstrationen anzuschließen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_60",
+   "s": "Ingrid Lehmann spricht von zwei großen Ängsten, die sie vor der Demonstration am 9.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_61",
+   "s": "Nennen und erläutern Sie diese beiden Ängste.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_62",
+   "s": "Nutzen Sie dafür die Zeilen 27 – 34.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_63",
+   "s": "Ingrid Lehmann beschreibt ihren Weg am Abend des 9.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_64",
+   "s": "Sie nennt dabei vier Orte in Leipzig.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_65",
+   "s": "Markieren Sie diese.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_66",
+   "s": "Erläutern Sie mit eigenen Worten, was mit dieser Aussage gemeint ist.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_67",
+   "s": "Erklären Sie die Metapher im Textzusammenhang.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_68",
+   "s": "Lena fragt ihre Großmutter, was sie jungen Leuten heute rät.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_69",
+   "s": "Ingrid Lehmann antwortet mit vier Ratschlägen (Zeilen 67 – 70).",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_70",
+   "s": "Geben Sie diese Ratschläge mit eigenen Worten wieder.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_71",
+   "s": "Bestimmen Sie die Textsorte und belegen Sie Ihre Entscheidung mit zwei Merkmalen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_72",
+   "s": "Beurteilen Sie diese Aussage.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_73",
+   "s": "Inwiefern halten Sie diese Aussage für nachvollziehbar?",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_74",
+   "s": "Welche Bedeutung kann die Erinnerung an den Herbst 1989 für junge Menschen heute haben?",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_75",
+   "s": "In Katharina Bendixens Roman „Taras Augen“ freundet sich Tara in Rekan mit Ste an, die geheimnisvoll wirkt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_76",
+   "s": "Tara erzählt Ste die Vorgeschichte ihrer Beziehung zu Alún.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_77",
+   "s": "Stellen Sie sich vor, Tara und Ste führen in dieser Situation ein Gespräch.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_78",
+   "s": "Darin erzählt Tara, wie ihre Beziehung zu Alún begonnen und sich entwickelt hat.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_79",
+   "s": "Ste reagiert auf ihre Geschichte, und Tara versucht ihrerseits, mehr über die geheimnisvolle Ste zu erfahren.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_80",
+   "s": "Gestalten Sie das Gespräch als Dialog mit kurzen Regieanweisungen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_81",
+   "s": "Schreiben Sie diesen Dialog.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_82",
+   "s": "Nicht einmal einer.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_83",
+   "s": "Am ersten Abend zähle ich, was ich verpasse.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_84",
+   "s": "Ich lasse sie noch ein bisschen liegen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_85",
+   "s": "Erfassen Sie den Inhalt des vorliegenden Gedichts.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_86",
+   "s": "Erzählen Sie über einen Tag, an dem eine Person unfreiwillig offline ist und dabei etwas wahrnimmt, das sie sonst übersehen hätte.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_87",
+   "s": "Die Erzählung soll in der heutigen Zeit spielen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_88",
+   "s": "Schreiben Sie diese Erzählung.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_89",
+   "s": "Nach der Schule entscheiden sich manche Jugendliche für ein Freiwilliges Soziales Jahr, bevor sie eine Ausbildung oder ein Studium beginnen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_90",
+   "s": "Sie arbeiten zum Beispiel in einem Krankenhaus, einem Kindergarten oder einem Pflegeheim.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_91",
+   "s": "Andere möchten nach dem Abschluss lieber keine Zeit verlieren.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_92",
+   "s": "Setzen Sie sich erörternd mit der Frage auseinander, ob ein Freiwilliges Soziales Jahr nach der Schule sinnvoll ist.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_93",
+   "s": "Wägen Sie Vor- und Nachteile ab und nehmen Sie Stellung.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_94",
+   "s": "Beziehen Sie die Ergebnisse der Umfrage ein.",
+   "src": "part1.html"
+  },
+  {
+   "id": "rsa4_part1_95",
+   "s": "Schreiben Sie diese Erörterung.",
+   "src": "part1.html"
+  }
+ ]
+}
