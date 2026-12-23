@@ -1,5 +1,18 @@
 [
 {
+"slug": "de15_U13_Starter_2026-12-23",
+"title": "Morgenroutine & Tagesablauf · урок 13",
+"stufe": "Starter",
+"level": "Starter",
+"date": "2026-12-23",
+"date_h": "23.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/de15_U13_Starter_2026-12-23.html"
+},
+{
 "slug": "dtz6_B1_2026-12-23",
 "title": "Mit Bus & Bahn · DTZ урок 6",
 "stufe": "DTZ B1 · S1",
@@ -25,18 +38,6 @@
 "part2": true,
 "part3": true,
 "hw": "https://sprichdeutsch2027.github.io/homework/de82_U15_B1_2026-12-23.html"
-},
-{
-"slug": "de15_U13_Starter_2026-12-23",
-"title": "Morgenroutine & Tagesablauf · урок 13",
-"stufe": "Starter",
-"level": "Starter",
-"date": "2026-12-23",
-"date_h": "23.12.2026",
-"lang": "ru",
-"part1": true,
-"part2": true,
-"part3": true
 },
 {
 "slug": "de12_U6_Starter_2026-12-23",
