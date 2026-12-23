@@ -31,7 +31,7 @@ def main():
     out, page = sys.argv[1], sys.argv[2]
     os.makedirs(os.path.join(page, "a"), exist_ok=True)
     rep = {(r["model"], r["id"]): r for r in json.load(open(os.path.join(out, "g3_report.json")))}
-    rnd = random.Random(2312); used = set(); listen = {}
+    rnd = random.Random(int(os.environ.get("SEED", "2312"))); used = set(); listen = {}   # круг 2 — SEED=2324 (другие имена файлов: кэш браузера)
     def fid():
         while True:
             x = "%08x" % rnd.getrandbits(32)
