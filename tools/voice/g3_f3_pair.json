@@ -1,0 +1,4106 @@
+{
+"lj": {
+"en_bw000": {
+"kind": "слово",
+"text": "fluent",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Fluent.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw004": {
+"kind": "слово",
+"text": "damaging",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "damaging.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw008": {
+"kind": "слово",
+"text": "faculty",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Faculty.",
+"takes": [
+0.143,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw012": {
+"kind": "слово",
+"text": "snack",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Snack",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw016": {
+"kind": "слово",
+"text": "spider",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Spider.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw020": {
+"kind": "слово",
+"text": "yay",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Yay!",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw024": {
+"kind": "слово",
+"text": "bottom",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Bottom.",
+"takes": [
+0.6,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw028": {
+"kind": "слово",
+"text": "curiosity",
+"per": 0.2,
+"bad": false,
+"tail": false,
+"heard": "Curiosity.",
+"takes": [
+0.2,
+0.2,
+0.2
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw032": {
+"kind": "слово",
+"text": "bestseller",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Best Seller",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": false,
+"wer": 2.0,
+"q": false
+},
+"en_bw036": {
+"kind": "слово",
+"text": "size",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Size.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw040": {
+"kind": "слово",
+"text": "closely",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "closely",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw044": {
+"kind": "слово",
+"text": "animation",
+"per": 0.111,
+"bad": false,
+"tail": false,
+"heard": "animation.",
+"takes": [
+0.111,
+0.111,
+0.222
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw048": {
+"kind": "слово",
+"text": "aluminium",
+"per": 0.375,
+"bad": false,
+"tail": false,
+"heard": "Aluminium",
+"takes": [
+0.375,
+0.5,
+0.625
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw052": {
+"kind": "слово",
+"text": "enthusiastic",
+"per": 0.091,
+"bad": false,
+"tail": false,
+"heard": "enthusiastic.",
+"takes": [
+0.091,
+0.091,
+0.091
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw056": {
+"kind": "слово",
+"text": "announce",
+"per": 0.167,
+"bad": false,
+"tail": false,
+"heard": "Announce.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw060": {
+"kind": "слово",
+"text": "hollow",
+"per": 0.6,
+"bad": false,
+"tail": false,
+"heard": "Hello.",
+"takes": [
+0.6,
+0.8,
+0.6
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"en_bw064": {
+"kind": "слово",
+"text": "troubled",
+"per": 0.143,
+"bad": false,
+"tail": false,
+"heard": "Troubled",
+"takes": [
+0.143,
+0.143,
+0.143
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw068": {
+"kind": "слово",
+"text": "equation",
+"per": 0.125,
+"bad": false,
+"tail": false,
+"heard": "equation.",
+"takes": [
+0.125,
+0.125,
+0.125
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw072": {
+"kind": "слово",
+"text": "childbirth",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Childbirth",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw076": {
+"kind": "слово",
+"text": "rob",
+"per": 0.333,
+"bad": false,
+"tail": false,
+"heard": "Rob.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bp00": {
+"kind": "w-вопрос",
+"text": "Where did you go on holiday?",
+"per": 0.15,
+"bad": false,
+"tail": false,
+"heard": "Where did you go on holiday?",
+"takes": [
+0.15,
+0.25,
+0.25
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -7.5,
+"f0": [
+200.3
+],
+"rng": [
+13.9
+],
+"speech": 1.65,
+"syl": 12
+},
+"en_bp04": {
+"kind": "w-вопрос",
+"text": "When does Ben do math?",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "When does Ben do math?",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -6.3,
+"f0": [
+217.8
+],
+"rng": [
+15.76
+],
+"speech": 1.08,
+"syl": 6
+},
+"en_bp08": {
+"kind": "w-вопрос",
+"text": "Where do your parents live?",
+"per": 0.263,
+"bad": false,
+"tail": false,
+"heard": "Where do your parents live?",
+"takes": [
+0.263,
+0.316,
+0.316
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -11.5,
+"f0": [
+290.2
+],
+"rng": [
+9.37
+],
+"speech": 1.48,
+"syl": 10
+},
+"en_bp12": {
+"kind": "утверждение",
+"text": "It's cold. I'll close the window. I will help you!",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "It's cold. I'll close the window. I will help you.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -8.7,
+"f0": [
+190.9,
+234.6
+],
+"rng": [
+11.75,
+14.42
+],
+"speech": 2.76,
+"syl": 14
+},
+"en_bp16": {
+"kind": "утверждение",
+"text": "I have been to Paris. She has lost her keys.",
+"per": 0.067,
+"bad": false,
+"tail": false,
+"heard": "I have been to Paris. She has lost her keys.",
+"takes": [
+0.1,
+0.067,
+0.1
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -6.5,
+"f0": [
+243.7,
+223.0
+],
+"rng": [
+16.92,
+12.69
+],
+"speech": 2.96,
+"syl": 14
+},
+"en_bp20": {
+"kind": "утверждение",
+"text": "The family calendar hangs on the fridge.",
+"per": 0.034,
+"bad": false,
+"tail": false,
+"heard": "The family calendar hangs on the fridge.",
+"takes": [
+0.034,
+0.034,
+0.034
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -8.8,
+"f0": [
+263.0
+],
+"rng": [
+7.86
+],
+"speech": 2.33,
+"syl": 12
+},
+"en_bp24": {
+"kind": "утверждение",
+"text": "Max has only one big bill.",
+"per": 0.048,
+"bad": false,
+"tail": false,
+"heard": "Max has only one big bill.",
+"takes": [
+0.048,
+0.048,
+0.095
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -20.9,
+"f0": [
+234.1
+],
+"rng": [
+13.09
+],
+"speech": 2.2,
+"syl": 8
+},
+"en_bp28": {
+"kind": "утверждение",
+"text": "I want to meet new friends.",
+"per": 0.053,
+"bad": false,
+"tail": false,
+"heard": "I want to meet new friends.",
+"takes": [
+0.053,
+0.053,
+0.053
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -12.9,
+"f0": [
+271.6
+],
+"rng": [
+17.92
+],
+"speech": 1.7,
+"syl": 7
+},
+"en_bw001": {
+"kind": "слово",
+"text": "landslide",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Landslide.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw005": {
+"kind": "слово",
+"text": "sector",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Sector.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw009": {
+"kind": "слово",
+"text": "then",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "thin.",
+"takes": [
+0.333,
+0.0
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"en_bw013": {
+"kind": "слово",
+"text": "compulsory",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "compulsory.",
+"takes": [
+0.1,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw017": {
+"kind": "слово",
+"text": "infrastructure",
+"per": 0.143,
+"bad": false,
+"tail": false,
+"heard": "infrastructure.",
+"takes": [
+0.143,
+0.143,
+0.143
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw021": {
+"kind": "слово",
+"text": "worn",
+"per": 0.5,
+"bad": false,
+"tail": false,
+"heard": "WARN",
+"takes": [
+0.5,
+0.5,
+0.5
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"en_bw025": {
+"kind": "слово",
+"text": "inventor",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Inventor",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw029": {
+"kind": "слово",
+"text": "swimsuit",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "swimsuit.",
+"takes": [
+0.143,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw033": {
+"kind": "слово",
+"text": "shocking",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Shocking.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw037": {
+"kind": "слово",
+"text": "immortal",
+"per": 0.429,
+"bad": false,
+"tail": false,
+"heard": "immortal.",
+"takes": [
+0.429,
+0.429,
+0.429
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw041": {
+"kind": "слово",
+"text": "confusing",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "confusing.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw045": {
+"kind": "слово",
+"text": "soil",
+"per": 0.5,
+"bad": false,
+"tail": false,
+"heard": "Soil.",
+"takes": [
+0.5,
+0.5,
+0.5
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw049": {
+"kind": "слово",
+"text": "gene",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Gene.",
+"takes": [
+0.25,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw053": {
+"kind": "слово",
+"text": "homeland",
+"per": 0.125,
+"bad": false,
+"tail": false,
+"heard": "Homeland.",
+"takes": [
+0.125,
+0.125,
+0.125
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw057": {
+"kind": "слово",
+"text": "camera",
+"per": 0.167,
+"bad": false,
+"tail": false,
+"heard": "camera.",
+"takes": [
+0.167,
+0.167,
+0.167
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw061": {
+"kind": "слово",
+"text": "numerous",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Numerous.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw065": {
+"kind": "слово",
+"text": "orthodox",
+"per": 0.25,
+"bad": false,
+"tail": false,
+"heard": "Orthodox.",
+"takes": [
+0.25,
+0.75,
+0.25
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw069": {
+"kind": "слово",
+"text": "antichrist",
+"per": 0.091,
+"bad": false,
+"tail": false,
+"heard": "Antichrist",
+"takes": [
+0.182,
+0.182,
+0.091
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw073": {
+"kind": "слово",
+"text": "studies",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Studies.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw077": {
+"kind": "слово",
+"text": "paradox",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Paradox.",
+"takes": [
+0.125,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bp01": {
+"kind": "да/нет",
+"text": "Did you use to play the piano?",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Did you use to play the piano?",
+"takes": [
+0.191,
+0.0
+],
+"rises": [
+-3.8,
+2.4
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 2.4,
+"f0": [
+211.9
+],
+"rng": [
+10.42
+],
+"speech": 1.87,
+"syl": 13
+},
+"en_bp05": {
+"kind": "w-вопрос",
+"text": "Good morning! What's your name?",
+"per": 0.15,
+"bad": false,
+"tail": false,
+"heard": "Good morning, what's your name?",
+"takes": [
+0.2,
+0.2,
+0.15
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -12.4,
+"f0": [
+304.7
+],
+"rng": [
+14.83
+],
+"speech": 1.35,
+"syl": 10
+},
+"en_bp09": {
+"kind": "w-вопрос",
+"text": "Nice jacket! How much is it?",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Nice jacket, how much is it?",
+"takes": [
+0.048,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -2.1,
+"f0": [
+292.6
+],
+"rng": [
+7.31
+],
+"speech": 2.22,
+"syl": 8
+},
+"en_bp13": {
+"kind": "утверждение",
+"text": "Max is saving for a bike.",
+"per": 0.095,
+"bad": false,
+"tail": false,
+"heard": "Max is saving for a bike.",
+"takes": [
+0.143,
+0.095,
+0.095
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -5.9,
+"f0": [
+241.1
+],
+"rng": [
+8.82
+],
+"speech": 1.62,
+"syl": 8
+},
+"en_bp17": {
+"kind": "утверждение",
+"text": "Everyone in class speaks German.",
+"per": 0.04,
+"bad": false,
+"tail": false,
+"heard": "Everyone in class speaks German.",
+"takes": [
+0.04,
+0.04,
+0.08
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -8.9,
+"f0": [
+204.4
+],
+"rng": [
+13.71
+],
+"speech": 2.23,
+"syl": 11
+},
+"en_bp21": {
+"kind": "утверждение",
+"text": "I've lived here since 2010.",
+"per": 0.077,
+"bad": false,
+"tail": false,
+"heard": "I've lived here since 2010.",
+"takes": [
+0.385,
+0.077,
+0.346
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -3.2,
+"f0": [
+197.8
+],
+"rng": [
+12.4
+],
+"speech": 2.37,
+"syl": 8
+},
+"en_bp25": {
+"kind": "утверждение",
+"text": "We hope to see you soon.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "We hope to see you soon.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -0.3,
+"f0": [
+238.2
+],
+"rng": [
+8.13
+],
+"speech": 1.59,
+"syl": 11
+},
+"en_bp29": {
+"kind": "утверждение",
+"text": "For Tom, Lisa is his sister-in-law.",
+"per": 0.077,
+"bad": false,
+"tail": false,
+"heard": "For Tom, Lisa is his sister-in-law.",
+"takes": [
+0.077,
+0.077,
+0.077
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -10.0,
+"f0": [
+191.9
+],
+"rng": [
+18.46
+],
+"speech": 2.74,
+"syl": 10
+},
+"en_bw002": {
+"kind": "слово",
+"text": "Olympic",
+"per": 0.25,
+"bad": false,
+"tail": false,
+"heard": "Olympic.",
+"takes": [
+0.25,
+0.25,
+0.25
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw006": {
+"kind": "слово",
+"text": "guard",
+"per": 0.25,
+"bad": false,
+"tail": false,
+"heard": "Guard",
+"takes": [
+0.25,
+0.25,
+0.25
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw010": {
+"kind": "слово",
+"text": "prestige",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Prestige.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw014": {
+"kind": "слово",
+"text": "soliloquy",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Soliloquy",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw018": {
+"kind": "слово",
+"text": "section",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "section.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw022": {
+"kind": "слово",
+"text": "mutter",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Mutter!",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw026": {
+"kind": "слово",
+"text": "eloquence",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "eloquence.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw030": {
+"kind": "слово",
+"text": "act",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Act.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw034": {
+"kind": "слово",
+"text": "scenery",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "scenery.",
+"takes": [
+0.167,
+0.333,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw038": {
+"kind": "слово",
+"text": "penny",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Penny?",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true
+},
+"en_bw042": {
+"kind": "слово",
+"text": "lifeline",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Lifeline.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw046": {
+"kind": "слово",
+"text": "political",
+"per": 0.333,
+"bad": false,
+"tail": false,
+"heard": "political.",
+"takes": [
+0.333,
+0.333,
+0.333
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw050": {
+"kind": "слово",
+"text": "mayor",
+"per": 0.75,
+"bad": true,
+"tail": false,
+"heard": "Mayor.",
+"takes": [
+0.75,
+0.75,
+0.75
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw054": {
+"kind": "слово",
+"text": "lorry",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Lori!",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"en_bw058": {
+"kind": "слово",
+"text": "abnormally",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "abnormally.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw062": {
+"kind": "слово",
+"text": "applied",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Applied",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw066": {
+"kind": "слово",
+"text": "performer",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Performer?",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true
+},
+"en_bw070": {
+"kind": "слово",
+"text": "surprise",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Surprise!",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw074": {
+"kind": "слово",
+"text": "exceptional",
+"per": 0.2,
+"bad": false,
+"tail": false,
+"heard": "Exceptional.",
+"takes": [
+0.3,
+0.3,
+0.2
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw078": {
+"kind": "слово",
+"text": "subside",
+"per": 0.143,
+"bad": false,
+"tail": false,
+"heard": "subside.",
+"takes": [
+0.143,
+0.143,
+0.143
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bp02": {
+"kind": "w-вопрос",
+"text": "When does the party take place?",
+"per": 0.045,
+"bad": false,
+"tail": false,
+"heard": "When does the party take place?",
+"takes": [
+0.091,
+0.091,
+0.045
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -7.7,
+"f0": [
+221.6
+],
+"rng": [
+9.54
+],
+"speech": 1.83,
+"syl": 10
+},
+"en_bp06": {
+"kind": "w-вопрос",
+"text": "What does the family do on Friday?",
+"per": 0.04,
+"bad": false,
+"tail": false,
+"heard": "What does the family do on Friday?",
+"takes": [
+0.04,
+0.04,
+0.04
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -6.7,
+"f0": [
+184.8
+],
+"rng": [
+15.8
+],
+"speech": 2.09,
+"syl": 12
+},
+"en_bp10": {
+"kind": "утверждение",
+"text": "Max doesn't want to spend a lot.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Max doesn't want to spend a lot.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -9.6,
+"f0": [
+225.3
+],
+"rng": [
+14.45
+],
+"speech": 2.37,
+"syl": 8
+},
+"en_bp14": {
+"kind": "утверждение",
+"text": "My phone is already old.",
+"per": 0.053,
+"bad": false,
+"tail": false,
+"heard": "My phone is already old.",
+"takes": [
+0.105,
+0.053,
+0.158
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -0.8,
+"f0": [
+238.8
+],
+"rng": [
+9.3
+],
+"speech": 1.88,
+"syl": 9
+},
+"en_bp18": {
+"kind": "утверждение",
+"text": "Max has not much money left.",
+"per": 0.045,
+"bad": false,
+"tail": false,
+"heard": "Max has not much money left.",
+"takes": [
+0.045,
+0.045,
+0.045
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -8.7,
+"f0": [
+214.1
+],
+"rng": [
+14.89
+],
+"speech": 2.05,
+"syl": 8
+},
+"en_bp22": {
+"kind": "утверждение",
+"text": "I always say goodbye to my neighbors.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "I always say goodbye to my neighbors.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": 1.4,
+"f0": [
+282.2
+],
+"rng": [
+6.79
+],
+"speech": 2.21,
+"syl": 14
+},
+"en_bp26": {
+"kind": "утверждение",
+"text": "The bus company asks for the customer number.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "The bus company asks for the customer number.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -4.2,
+"f0": [
+240.7
+],
+"rng": [
+14.98
+],
+"speech": 2.35,
+"syl": 13
+},
+"en_bw003": {
+"kind": "слово",
+"text": "quartermaster",
+"per": 0.077,
+"bad": false,
+"tail": false,
+"heard": "quartermaster.",
+"takes": [
+0.154,
+0.077,
+0.077
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw007": {
+"kind": "слово",
+"text": "kilo",
+"per": 0.4,
+"bad": false,
+"tail": false,
+"heard": "Kilo!",
+"takes": [
+0.4,
+0.6,
+0.4
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw011": {
+"kind": "слово",
+"text": "strength",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Strength.",
+"takes": [
+0.429,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw015": {
+"kind": "слово",
+"text": "abundant",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "abundant.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw019": {
+"kind": "слово",
+"text": "flower",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Flour",
+"takes": [
+0.4,
+0.0
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"en_bw023": {
+"kind": "слово",
+"text": "nervous",
+"per": 0.167,
+"bad": false,
+"tail": false,
+"heard": "Nervous?",
+"takes": [
+0.167,
+0.333,
+0.167
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true
+},
+"en_bw027": {
+"kind": "слово",
+"text": "travelling",
+"per": 0.143,
+"bad": false,
+"tail": false,
+"heard": "Traveling.",
+"takes": [
+0.143,
+0.143,
+0.143
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"en_bw031": {
+"kind": "слово",
+"text": "well-known",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Well known.",
+"takes": [
+0.143,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw035": {
+"kind": "слово",
+"text": "mischief",
+"per": 0.286,
+"bad": false,
+"tail": false,
+"heard": "Miss Chief.",
+"takes": [
+0.143,
+0.286,
+0.286
+],
+"rises": null,
+"ok": false,
+"wer": 2.0,
+"q": false
+},
+"en_bw039": {
+"kind": "слово",
+"text": "dimensional",
+"per": 0.1,
+"bad": false,
+"tail": false,
+"heard": "dimensional.",
+"takes": [
+0.1,
+0.1,
+0.1
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw043": {
+"kind": "слово",
+"text": "concerned",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Concerned.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw047": {
+"kind": "слово",
+"text": "distress",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Distress",
+"takes": [
+0.143,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw051": {
+"kind": "слово",
+"text": "caption",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "caption.",
+"takes": [
+0.333,
+0.167,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw055": {
+"kind": "слово",
+"text": "burst",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "burst.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw059": {
+"kind": "слово",
+"text": "exact",
+"per": 0.167,
+"bad": false,
+"tail": false,
+"heard": "Exact.",
+"takes": [
+0.167,
+0.167,
+0.167
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw063": {
+"kind": "слово",
+"text": "seagoing",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "See going.",
+"takes": [
+0.286,
+0.0
+],
+"rises": null,
+"ok": false,
+"wer": 2.0,
+"q": false
+},
+"en_bw067": {
+"kind": "слово",
+"text": "tissue",
+"per": 0.2,
+"bad": false,
+"tail": false,
+"heard": "tissue.",
+"takes": [
+0.2,
+0.4,
+0.4
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw071": {
+"kind": "слово",
+"text": "replica",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Replica.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw075": {
+"kind": "слово",
+"text": "oversensitive",
+"per": 0.077,
+"bad": false,
+"tail": false,
+"heard": "Oversensitive.",
+"takes": [
+0.077,
+0.077,
+0.077
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw079": {
+"kind": "слово",
+"text": "designate",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Designate.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bp03": {
+"kind": "w-вопрос",
+"text": "What does Mrs Koch say wrong?",
+"per": 0.05,
+"bad": false,
+"tail": false,
+"heard": "What does Mrs. Coke say wrong?",
+"takes": [
+0.05,
+0.05,
+0.2
+],
+"rises": null,
+"ok": false,
+"wer": 0.16666666666666666,
+"q": true,
+"rise": 0.5,
+"f0": [
+230.7
+],
+"rng": [
+11.17
+],
+"speech": 1.86,
+"syl": 7
+},
+"en_bp07": {
+"kind": "w-вопрос",
+"text": "When did you move here?",
+"per": 0.071,
+"bad": false,
+"tail": false,
+"heard": "When did you move here?",
+"takes": [
+0.071,
+0.071,
+0.071
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -12.7,
+"f0": [
+312.5
+],
+"rng": [
+13.21
+],
+"speech": 1.18,
+"syl": 9
+},
+"en_bp11": {
+"kind": "утверждение",
+"text": "Be here at eight sharp!",
+"per": 0.143,
+"bad": false,
+"tail": false,
+"heard": "Be here at 8 sharp.",
+"takes": [
+0.143,
+0.214,
+0.214
+],
+"rises": null,
+"ok": false,
+"wer": 0.2,
+"q": false,
+"rise": -12.2,
+"f0": [
+280.2
+],
+"rng": [
+13.91
+],
+"speech": 1.65,
+"syl": 6
+},
+"en_bp15": {
+"kind": "утверждение",
+"text": "There are a few apples.",
+"per": 0.071,
+"bad": false,
+"tail": false,
+"heard": "There are a few apples.",
+"takes": [
+0.143,
+0.143,
+0.071
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -7.6,
+"f0": [
+239.8
+],
+"rng": [
+10.56
+],
+"speech": 1.88,
+"syl": 8
+},
+"en_bp19": {
+"kind": "утверждение",
+"text": "He is usually late. We are often tired.",
+"per": 0.069,
+"bad": false,
+"tail": false,
+"heard": "He is usually late. We are often tired.",
+"takes": [
+0.069,
+0.138,
+0.103
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -9.2,
+"f0": [
+221.1
+],
+"rng": [
+11.24
+],
+"speech": 2.66,
+"syl": 15
+},
+"en_bp23": {
+"kind": "утверждение",
+"text": "My parents are at home.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "My parents are at home.",
+"takes": [
+0.056,
+0.111,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -14.0,
+"f0": [
+242.2
+],
+"rng": [
+18.59
+],
+"speech": 1.36,
+"syl": 8
+},
+"en_bp27": {
+"kind": "утверждение",
+"text": "It has been raining all day.",
+"per": 0.053,
+"bad": false,
+"tail": false,
+"heard": "It has been raining all day.",
+"takes": [
+0.158,
+0.053,
+0.158
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -4.8,
+"f0": [
+196.0
+],
+"rng": [
+7.19
+],
+"speech": 1.81,
+"syl": 9
+}
+},
+"l1919": {
+"en_bw000": {
+"kind": "слово",
+"text": "fluent",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Fluent.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw004": {
+"kind": "слово",
+"text": "damaging",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Damaging.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw008": {
+"kind": "слово",
+"text": "faculty",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Faculty.",
+"takes": [
+0.286,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw012": {
+"kind": "слово",
+"text": "snack",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "snack.",
+"takes": [
+0.25,
+0.25,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw016": {
+"kind": "слово",
+"text": "spider",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Spider.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw020": {
+"kind": "слово",
+"text": "yay",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Yay.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw024": {
+"kind": "слово",
+"text": "bottom",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Bottom.",
+"takes": [
+0.2,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw028": {
+"kind": "слово",
+"text": "curiosity",
+"per": 0.2,
+"bad": false,
+"tail": false,
+"heard": "Curiosity.",
+"takes": [
+0.2,
+0.2,
+0.2
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw032": {
+"kind": "слово",
+"text": "bestseller",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Bestseller",
+"takes": [
+0.111,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw036": {
+"kind": "слово",
+"text": "size",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Size.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw040": {
+"kind": "слово",
+"text": "closely",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "closely.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw044": {
+"kind": "слово",
+"text": "animation",
+"per": 0.111,
+"bad": false,
+"tail": false,
+"heard": "animation.",
+"takes": [
+0.111,
+0.111,
+0.111
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw048": {
+"kind": "слово",
+"text": "aluminium",
+"per": 0.25,
+"bad": false,
+"tail": false,
+"heard": "Aluminium.",
+"takes": [
+0.25,
+0.5,
+0.375
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw052": {
+"kind": "слово",
+"text": "enthusiastic",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "enthusiastic.",
+"takes": [
+0.091,
+0.091,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw056": {
+"kind": "слово",
+"text": "announce",
+"per": 0.333,
+"bad": false,
+"tail": false,
+"heard": "and out.",
+"takes": [
+0.833,
+0.333,
+0.5
+],
+"rises": null,
+"ok": false,
+"wer": 2.0,
+"q": false
+},
+"en_bw060": {
+"kind": "слово",
+"text": "hollow",
+"per": 0.2,
+"bad": false,
+"tail": false,
+"heard": "Hello.",
+"takes": [
+0.2,
+0.4,
+0.6
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"en_bw064": {
+"kind": "слово",
+"text": "troubled",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Troubled",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw068": {
+"kind": "слово",
+"text": "equation",
+"per": 0.125,
+"bad": false,
+"tail": false,
+"heard": "Equation.",
+"takes": [
+0.125,
+0.25,
+0.25
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw072": {
+"kind": "слово",
+"text": "childbirth",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Childbirth?",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true
+},
+"en_bw076": {
+"kind": "слово",
+"text": "rob",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Rob?",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true
+},
+"en_bp00": {
+"kind": "w-вопрос",
+"text": "Where did you go on holiday?",
+"per": 0.25,
+"bad": false,
+"tail": false,
+"heard": "Where did you go on holiday?",
+"takes": [
+0.3,
+0.25,
+0.25
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -2.0,
+"f0": [
+194.7
+],
+"rng": [
+8.04
+],
+"speech": 1.28,
+"syl": 12
+},
+"en_bp04": {
+"kind": "w-вопрос",
+"text": "When does Ben do math?",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "When does Ben do math?",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 1.2,
+"f0": [
+212.7
+],
+"rng": [
+6.68
+],
+"speech": 1.17,
+"syl": 6
+},
+"en_bp08": {
+"kind": "w-вопрос",
+"text": "Where do your parents live?",
+"per": 0.263,
+"bad": false,
+"tail": false,
+"heard": "Where do your parents live?",
+"takes": [
+0.263,
+0.368,
+0.263
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -8.6,
+"f0": [
+227.7
+],
+"rng": [
+12.03
+],
+"speech": 1.94,
+"syl": 10
+},
+"en_bp12": {
+"kind": "утверждение",
+"text": "It's cold. I'll close the window. I will help you!",
+"per": 0.057,
+"bad": false,
+"tail": false,
+"heard": "It's cold. I'll close the window. I will help you.",
+"takes": [
+0.057,
+0.057,
+0.057
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": 1.0,
+"f0": [
+179.3,
+187.5
+],
+"rng": [
+15.36,
+9.47
+],
+"speech": 2.46,
+"syl": 14
+},
+"en_bp16": {
+"kind": "утверждение",
+"text": "I have been to Paris. She has lost her keys.",
+"per": 0.1,
+"bad": false,
+"tail": false,
+"heard": "I have been to Paris. She has lost her keys.",
+"takes": [
+0.1,
+0.1,
+0.1
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -16.1,
+"f0": [
+183.9
+],
+"rng": [
+19.69
+],
+"speech": 2.84,
+"syl": 14
+},
+"en_bp20": {
+"kind": "утверждение",
+"text": "The family calendar hangs on the fridge.",
+"per": 0.034,
+"bad": false,
+"tail": false,
+"heard": "The family calendar hangs on the fridge.",
+"takes": [
+0.034,
+0.034,
+0.034
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -4.8,
+"f0": [
+195.9
+],
+"rng": [
+7.62
+],
+"speech": 1.92,
+"syl": 12
+},
+"en_bp24": {
+"kind": "утверждение",
+"text": "Max has only one big bill.",
+"per": 0.143,
+"bad": false,
+"tail": false,
+"heard": "Max has only one big bill.",
+"takes": [
+0.143,
+0.19,
+0.143
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -4.2,
+"f0": [
+206.9
+],
+"rng": [
+6.55
+],
+"speech": 1.57,
+"syl": 8
+},
+"en_bp28": {
+"kind": "утверждение",
+"text": "I want to meet new friends.",
+"per": 0.053,
+"bad": false,
+"tail": false,
+"heard": "I want to meet new friends.",
+"takes": [
+0.053,
+0.053,
+0.105
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": 0.5,
+"f0": [
+196.8
+],
+"rng": [
+6.32
+],
+"speech": 1.58,
+"syl": 7
+},
+"en_bw001": {
+"kind": "слово",
+"text": "landslide",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "landslide.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw005": {
+"kind": "слово",
+"text": "sector",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Sector",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw009": {
+"kind": "слово",
+"text": "then",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "then.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw013": {
+"kind": "слово",
+"text": "compulsory",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Compulsory.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw017": {
+"kind": "слово",
+"text": "infrastructure",
+"per": 0.143,
+"bad": false,
+"tail": false,
+"heard": "infrastructure.",
+"takes": [
+0.214,
+0.143,
+0.214
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw021": {
+"kind": "слово",
+"text": "worn",
+"per": 0.5,
+"bad": false,
+"tail": false,
+"heard": "Warn.",
+"takes": [
+0.5,
+0.5,
+0.5
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"en_bw025": {
+"kind": "слово",
+"text": "inventor",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Inventor.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw029": {
+"kind": "слово",
+"text": "swimsuit",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Swimsuit",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw033": {
+"kind": "слово",
+"text": "shocking",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Shocking.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw037": {
+"kind": "слово",
+"text": "immortal",
+"per": 0.429,
+"bad": false,
+"tail": false,
+"heard": "Immortal.",
+"takes": [
+0.571,
+0.571,
+0.429
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw041": {
+"kind": "слово",
+"text": "confusing",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Confusing?",
+"takes": [
+0.111,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true
+},
+"en_bw045": {
+"kind": "слово",
+"text": "soil",
+"per": 0.25,
+"bad": false,
+"tail": false,
+"heard": "Soil?",
+"takes": [
+0.25,
+0.5,
+0.25
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true
+},
+"en_bw049": {
+"kind": "слово",
+"text": "gene",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Gene.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw053": {
+"kind": "слово",
+"text": "homeland",
+"per": 0.125,
+"bad": false,
+"tail": false,
+"heard": "Homeland.",
+"takes": [
+0.25,
+0.25,
+0.125
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw057": {
+"kind": "слово",
+"text": "camera",
+"per": 0.167,
+"bad": false,
+"tail": false,
+"heard": "Camera.",
+"takes": [
+0.333,
+0.333,
+0.167
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw061": {
+"kind": "слово",
+"text": "numerous",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Numerous.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw065": {
+"kind": "слово",
+"text": "orthodox",
+"per": 0.25,
+"bad": false,
+"tail": false,
+"heard": "Orthodox.",
+"takes": [
+0.25,
+0.25,
+0.25
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw069": {
+"kind": "слово",
+"text": "antichrist",
+"per": 0.091,
+"bad": false,
+"tail": false,
+"heard": "Antichrist.",
+"takes": [
+0.182,
+0.091,
+0.273
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw073": {
+"kind": "слово",
+"text": "studies",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Studies.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw077": {
+"kind": "слово",
+"text": "paradox",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Paradox.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bp01": {
+"kind": "да/нет",
+"text": "Did you use to play the piano?",
+"per": 0.091,
+"bad": false,
+"tail": false,
+"heard": "Did you use to play the piano?",
+"takes": [
+0.091,
+0.091,
+0.1
+],
+"rises": [
+3.1,
+4.7,
+1.4
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 3.1,
+"f0": [
+209.6
+],
+"rng": [
+9.07
+],
+"speech": 1.37,
+"syl": 13
+},
+"en_bp05": {
+"kind": "w-вопрос",
+"text": "Good morning! What's your name?",
+"per": 0.2,
+"bad": false,
+"tail": false,
+"heard": "Good morning. What's your name?",
+"takes": [
+0.2,
+0.25,
+0.2
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -5.8,
+"f0": [
+225.1
+],
+"rng": [
+7.07
+],
+"speech": 2.05,
+"syl": 10
+},
+"en_bp09": {
+"kind": "w-вопрос",
+"text": "Nice jacket! How much is it?",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Nice jacket. How much is it?",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -2.1,
+"f0": [
+224.6
+],
+"rng": [
+6.9
+],
+"speech": 1.65,
+"syl": 8
+},
+"en_bp13": {
+"kind": "утверждение",
+"text": "Max is saving for a bike.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Max is saving for a bike.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -5.7,
+"f0": [
+199.8
+],
+"rng": [
+6.33
+],
+"speech": 1.54,
+"syl": 8
+},
+"en_bp17": {
+"kind": "утверждение",
+"text": "Everyone in class speaks German.",
+"per": 0.04,
+"bad": false,
+"tail": false,
+"heard": "Everyone in class speaks German.",
+"takes": [
+0.04,
+0.04,
+0.04
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -6.8,
+"f0": [
+184.7
+],
+"rng": [
+11.2
+],
+"speech": 2.23,
+"syl": 11
+},
+"en_bp21": {
+"kind": "утверждение",
+"text": "I've lived here since 2010.",
+"per": 0.077,
+"bad": false,
+"tail": false,
+"heard": "I've lived here since 2010.",
+"takes": [
+0.077,
+0.077,
+0.077
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -4.9,
+"f0": [
+192.7
+],
+"rng": [
+11.63
+],
+"speech": 1.77,
+"syl": 8
+},
+"en_bp25": {
+"kind": "утверждение",
+"text": "We hope to see you soon.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "We hope to see you soon.",
+"takes": [
+0.067,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -6.2,
+"f0": [
+206.9
+],
+"rng": [
+8.9
+],
+"speech": 1.38,
+"syl": 11
+},
+"en_bp29": {
+"kind": "утверждение",
+"text": "For Tom, Lisa is his sister-in-law.",
+"per": 0.038,
+"bad": false,
+"tail": false,
+"heard": "For Tom, Lisa is his sister in law.",
+"takes": [
+0.038,
+0.038,
+0.077
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -3.4,
+"f0": [
+197.9
+],
+"rng": [
+9.36
+],
+"speech": 2.61,
+"syl": 10
+},
+"en_bw002": {
+"kind": "слово",
+"text": "Olympic",
+"per": 0.25,
+"bad": false,
+"tail": false,
+"heard": "Olympic.",
+"takes": [
+0.25,
+0.25,
+0.25
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw006": {
+"kind": "слово",
+"text": "guard",
+"per": 0.25,
+"bad": false,
+"tail": false,
+"heard": "Guard.",
+"takes": [
+0.25,
+0.25,
+0.25
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw010": {
+"kind": "слово",
+"text": "prestige",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Prestige.",
+"takes": [
+0.429,
+0.286,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw014": {
+"kind": "слово",
+"text": "soliloquy",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "soliloquy.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw018": {
+"kind": "слово",
+"text": "section",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Section.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw022": {
+"kind": "слово",
+"text": "mutter",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Mutter.",
+"takes": [
+0.2,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw026": {
+"kind": "слово",
+"text": "eloquence",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "eloquence",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw030": {
+"kind": "слово",
+"text": "act",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Act.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw034": {
+"kind": "слово",
+"text": "scenery",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "scenery.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw038": {
+"kind": "слово",
+"text": "penny",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Penny?",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true
+},
+"en_bw042": {
+"kind": "слово",
+"text": "lifeline",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Lifeline.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw046": {
+"kind": "слово",
+"text": "political",
+"per": 0.333,
+"bad": false,
+"tail": false,
+"heard": "Political.",
+"takes": [
+0.333,
+0.333,
+0.333
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw050": {
+"kind": "слово",
+"text": "mayor",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Mayor.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw054": {
+"kind": "слово",
+"text": "lorry",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Lori.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"en_bw058": {
+"kind": "слово",
+"text": "abnormally",
+"per": 0.222,
+"bad": false,
+"tail": false,
+"heard": "Abnormally.",
+"takes": [
+0.222,
+0.222,
+0.222
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw062": {
+"kind": "слово",
+"text": "applied",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "applied.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw066": {
+"kind": "слово",
+"text": "performer",
+"per": 0.222,
+"bad": false,
+"tail": false,
+"heard": "Performer.",
+"takes": [
+0.222,
+0.222,
+0.333
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw070": {
+"kind": "слово",
+"text": "surprise",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Surprise.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw074": {
+"kind": "слово",
+"text": "exceptional",
+"per": 0.3,
+"bad": false,
+"tail": false,
+"heard": "Exceptional.",
+"takes": [
+0.3,
+0.3,
+0.3
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw078": {
+"kind": "слово",
+"text": "subside",
+"per": 0.143,
+"bad": false,
+"tail": false,
+"heard": "Subside?",
+"takes": [
+0.143,
+0.143,
+0.143
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true
+},
+"en_bp02": {
+"kind": "w-вопрос",
+"text": "When does the party take place?",
+"per": 0.045,
+"bad": false,
+"tail": false,
+"heard": "When does the party take place?",
+"takes": [
+0.091,
+0.045,
+0.091
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -5.9,
+"f0": [
+207.7
+],
+"rng": [
+12.77
+],
+"speech": 1.49,
+"syl": 10
+},
+"en_bp06": {
+"kind": "w-вопрос",
+"text": "What does the family do on Friday?",
+"per": 0.04,
+"bad": false,
+"tail": false,
+"heard": "What does the family do on Friday?",
+"takes": [
+0.04,
+0.08,
+0.04
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -7.2,
+"f0": [
+219.2
+],
+"rng": [
+11.45
+],
+"speech": 1.66,
+"syl": 12
+},
+"en_bp10": {
+"kind": "утверждение",
+"text": "Max doesn't want to spend a lot.",
+"per": 0.04,
+"bad": false,
+"tail": false,
+"heard": "Max doesn't want to spend a lot.",
+"takes": [
+0.04,
+0.12,
+0.08
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -10.8,
+"f0": [
+207.2
+],
+"rng": [
+12.69
+],
+"speech": 1.8,
+"syl": 8
+},
+"en_bp14": {
+"kind": "утверждение",
+"text": "My phone is already old.",
+"per": 0.053,
+"bad": false,
+"tail": false,
+"heard": "My phone is already old.",
+"takes": [
+0.105,
+0.105,
+0.053
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -5.0,
+"f0": [
+191.2
+],
+"rng": [
+7.81
+],
+"speech": 1.48,
+"syl": 9
+},
+"en_bp18": {
+"kind": "утверждение",
+"text": "Max has not much money left.",
+"per": 0.045,
+"bad": false,
+"tail": false,
+"heard": "Max has not much money left.",
+"takes": [
+0.045,
+0.045,
+0.045
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -3.4,
+"f0": [
+176.0
+],
+"rng": [
+5.86
+],
+"speech": 1.74,
+"syl": 8
+},
+"en_bp22": {
+"kind": "утверждение",
+"text": "I always say goodbye to my neighbors.",
+"per": 0.034,
+"bad": false,
+"tail": false,
+"heard": "I always say goodbye to my neighbors.",
+"takes": [
+0.103,
+0.034,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -10.7,
+"f0": [
+197.1
+],
+"rng": [
+10.43
+],
+"speech": 1.92,
+"syl": 14
+},
+"en_bp26": {
+"kind": "утверждение",
+"text": "The bus company asks for the customer number.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "The bus company asks for the customer number.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -5.1,
+"f0": [
+186.5
+],
+"rng": [
+6.35
+],
+"speech": 2.8,
+"syl": 13
+},
+"en_bw003": {
+"kind": "слово",
+"text": "quartermaster",
+"per": 0.154,
+"bad": false,
+"tail": false,
+"heard": "quartermaster.",
+"takes": [
+0.154,
+0.154,
+0.231
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw007": {
+"kind": "слово",
+"text": "kilo",
+"per": 0.6,
+"bad": false,
+"tail": false,
+"heard": "kilo.",
+"takes": [
+0.6,
+0.6,
+0.6
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw011": {
+"kind": "слово",
+"text": "strength",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Strength.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw015": {
+"kind": "слово",
+"text": "abundant",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Abundant",
+"takes": [
+0.125,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw019": {
+"kind": "слово",
+"text": "flower",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Flower.",
+"takes": [
+0.4,
+0.4,
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw023": {
+"kind": "слово",
+"text": "nervous",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Nervous.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw027": {
+"kind": "слово",
+"text": "travelling",
+"per": 0.143,
+"bad": false,
+"tail": false,
+"heard": "Traveling.",
+"takes": [
+0.143,
+0.143,
+0.143
+],
+"rises": null,
+"ok": false,
+"wer": 1.0,
+"q": false
+},
+"en_bw031": {
+"kind": "слово",
+"text": "well-known",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Well known.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw035": {
+"kind": "слово",
+"text": "mischief",
+"per": 0.286,
+"bad": false,
+"tail": false,
+"heard": "Mischief.",
+"takes": [
+0.429,
+0.429,
+0.286
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw039": {
+"kind": "слово",
+"text": "dimensional",
+"per": 0.1,
+"bad": false,
+"tail": false,
+"heard": "Dimensional.",
+"takes": [
+0.1,
+0.2,
+0.1
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw043": {
+"kind": "слово",
+"text": "concerned",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Concerned.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw047": {
+"kind": "слово",
+"text": "distress",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Distress.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw051": {
+"kind": "слово",
+"text": "caption",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "caption.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw055": {
+"kind": "слово",
+"text": "burst",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Burst",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw059": {
+"kind": "слово",
+"text": "exact",
+"per": 0.167,
+"bad": false,
+"tail": false,
+"heard": "Exact.",
+"takes": [
+0.167,
+0.167,
+0.167
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw063": {
+"kind": "слово",
+"text": "seagoing",
+"per": 0.143,
+"bad": false,
+"tail": false,
+"heard": "See you going.",
+"takes": [
+0.286,
+0.143,
+0.286
+],
+"rises": null,
+"ok": false,
+"wer": 3.0,
+"q": false
+},
+"en_bw067": {
+"kind": "слово",
+"text": "tissue",
+"per": 0.2,
+"bad": false,
+"tail": false,
+"heard": "tissue.",
+"takes": [
+0.2,
+0.2,
+0.2
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw071": {
+"kind": "слово",
+"text": "replica",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Replica.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw075": {
+"kind": "слово",
+"text": "oversensitive",
+"per": 0.077,
+"bad": false,
+"tail": false,
+"heard": "oversensitive.",
+"takes": [
+0.154,
+0.077,
+0.154
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bw079": {
+"kind": "слово",
+"text": "designate",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Designate.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false
+},
+"en_bp03": {
+"kind": "w-вопрос",
+"text": "What does Mrs Koch say wrong?",
+"per": 0.05,
+"bad": false,
+"tail": false,
+"heard": "What does Mrs. Coke say wrong?",
+"takes": [
+0.05,
+0.1,
+0.1
+],
+"rises": null,
+"ok": false,
+"wer": 0.16666666666666666,
+"q": true,
+"rise": -6.8,
+"f0": [
+195.3
+],
+"rng": [
+11.18
+],
+"speech": 1.54,
+"syl": 7
+},
+"en_bp07": {
+"kind": "w-вопрос",
+"text": "When did you move here?",
+"per": 0.071,
+"bad": false,
+"tail": false,
+"heard": "When did you move here?",
+"takes": [
+0.071,
+0.071,
+0.143
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 4.9,
+"f0": [
+265.3
+],
+"rng": [
+10.25
+],
+"speech": 1.0,
+"syl": 9
+},
+"en_bp11": {
+"kind": "утверждение",
+"text": "Be here at eight sharp!",
+"per": 0.071,
+"bad": false,
+"tail": false,
+"heard": "Be here at h-sharp.",
+"takes": [
+0.143,
+0.071,
+0.071
+],
+"rises": null,
+"ok": false,
+"wer": 0.2,
+"q": false,
+"rise": -5.0,
+"f0": [
+198.7
+],
+"rng": [
+9.54
+],
+"speech": 1.42,
+"syl": 6
+},
+"en_bp15": {
+"kind": "утверждение",
+"text": "There are a few apples.",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "There are a few apples.",
+"takes": [
+0.0
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -0.7,
+"f0": [
+217.1
+],
+"rng": [
+7.08
+],
+"speech": 1.07,
+"syl": 8
+},
+"en_bp19": {
+"kind": "утверждение",
+"text": "He is usually late. We are often tired.",
+"per": 0.069,
+"bad": false,
+"tail": false,
+"heard": "He is usually late. We are often tired.",
+"takes": [
+0.069,
+0.103,
+0.069
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -5.4,
+"f0": [
+206.3,
+194.3
+],
+"rng": [
+5.79,
+7.58
+],
+"speech": 2.12,
+"syl": 15
+},
+"en_bp23": {
+"kind": "утверждение",
+"text": "My parents are at home.",
+"per": 0.056,
+"bad": false,
+"tail": false,
+"heard": "My parents are at home.",
+"takes": [
+0.167,
+0.056,
+0.111
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -6.1,
+"f0": [
+207.4
+],
+"rng": [
+8.94
+],
+"speech": 1.23,
+"syl": 8
+},
+"en_bp27": {
+"kind": "утверждение",
+"text": "It has been raining all day.",
+"per": 0.053,
+"bad": false,
+"tail": false,
+"heard": "It has been raining all day.",
+"takes": [
+0.053,
+0.053,
+0.053
+],
+"rises": null,
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -2.1,
+"f0": [
+176.0
+],
+"rng": [
+7.82
+],
+"speech": 1.37,
+"syl": 9
+}
+}
+}

@@ -1,0 +1,2242 @@
+[
+{
+"model": "site",
+"id": "en_bw000",
+"text": "dash",
+"heard": "Dash.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw001",
+"text": "inscription",
+"heard": "inscription.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw002",
+"text": "insane",
+"heard": "Insane.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw003",
+"text": "general",
+"heard": "general.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw004",
+"text": "official",
+"heard": "Official.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw005",
+"text": "dominate",
+"heard": "dominate.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw006",
+"text": "tablespoon",
+"heard": "tablespoon.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw007",
+"text": "filial",
+"heard": "Filial.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw008",
+"text": "mogul",
+"heard": "mogul.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw009",
+"text": "shitload",
+"heard": "Shitload.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw010",
+"text": "affordable",
+"heard": "affordable.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw011",
+"text": "what",
+"heard": "What?",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw012",
+"text": "inscribe",
+"heard": "inscribed.",
+"ok": 0
+},
+{
+"model": "site",
+"id": "en_bw013",
+"text": "walkover",
+"heard": "walkover.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw014",
+"text": "quarter",
+"heard": "quarter.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw015",
+"text": "pillow",
+"heard": "pillow.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw016",
+"text": "mumble",
+"heard": "Mumble.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw017",
+"text": "guild",
+"heard": "Guild.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw018",
+"text": "parrot",
+"heard": "Parrot.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw019",
+"text": "elbow",
+"heard": "Elbow.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw020",
+"text": "tuna",
+"heard": "Tuna.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw021",
+"text": "brains",
+"heard": "brains.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw022",
+"text": "wine",
+"heard": "wine.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw023",
+"text": "bond",
+"heard": "Bond.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw024",
+"text": "relationship",
+"heard": "relationship.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw025",
+"text": "auction",
+"heard": "auction.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw026",
+"text": "unimportant",
+"heard": "unimportant.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw027",
+"text": "festival",
+"heard": "Festival.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw028",
+"text": "bilingual",
+"heard": "bilingual.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw029",
+"text": "tiresome",
+"heard": "Tiresome.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw030",
+"text": "semester",
+"heard": "Semester.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw031",
+"text": "wool",
+"heard": "Wool.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw032",
+"text": "walkthrough",
+"heard": "walkthrough.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw033",
+"text": "Angle",
+"heard": "angle.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw034",
+"text": "teapot",
+"heard": "teapot.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw035",
+"text": "prehistory",
+"heard": "Prehistory.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw036",
+"text": "oil",
+"heard": "oil.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw037",
+"text": "finely",
+"heard": "Finally.",
+"ok": 0
+},
+{
+"model": "site",
+"id": "en_bw038",
+"text": "effective",
+"heard": "effective.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw039",
+"text": "organizing",
+"heard": "organizing.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw040",
+"text": "diving",
+"heard": "diving.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw041",
+"text": "blackout",
+"heard": "Blackout.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw042",
+"text": "pointless",
+"heard": "Pointless.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw043",
+"text": "push",
+"heard": "Push.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw044",
+"text": "tremble",
+"heard": "Tremble.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw045",
+"text": "costume",
+"heard": "costume.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw046",
+"text": "except",
+"heard": "except.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw047",
+"text": "lottery",
+"heard": "lottery.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw048",
+"text": "broad",
+"heard": "broad.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw049",
+"text": "substantial",
+"heard": "substantial.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw050",
+"text": "stuff",
+"heard": "stuff.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw051",
+"text": "supervision",
+"heard": "supervision",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw052",
+"text": "hopeful",
+"heard": "hopeful.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw053",
+"text": "out",
+"heard": "Out.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw054",
+"text": "stock",
+"heard": "stock.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw055",
+"text": "adjective",
+"heard": "adjective.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw056",
+"text": "fond",
+"heard": "Fond.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw057",
+"text": "peculiar",
+"heard": "peculiar.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw058",
+"text": "catching",
+"heard": "Catching.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw059",
+"text": "often",
+"heard": "often.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw060",
+"text": "method",
+"heard": "method.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw061",
+"text": "attendance",
+"heard": "Attendance.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw062",
+"text": "multiparty",
+"heard": "multiparty.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw063",
+"text": "multimillion",
+"heard": "multi-million.",
+"ok": 0
+},
+{
+"model": "site",
+"id": "en_bw064",
+"text": "psychologist",
+"heard": "psychologist.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw065",
+"text": "drawing",
+"heard": "drawing.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw066",
+"text": "trapdoor",
+"heard": "Trapdoor.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw067",
+"text": "soaked",
+"heard": "soaked.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw068",
+"text": "registration",
+"heard": "registration.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw069",
+"text": "liver",
+"heard": "liver.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw070",
+"text": "bay",
+"heard": "Bay.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw071",
+"text": "music",
+"heard": "Music.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw072",
+"text": "intelligence",
+"heard": "Intelligence.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw073",
+"text": "clever",
+"heard": "Clever.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw074",
+"text": "Jew",
+"heard": "Jew.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw075",
+"text": "inert",
+"heard": "inert.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw076",
+"text": "disability",
+"heard": "disability.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw077",
+"text": "crocodile",
+"heard": "Crocodile.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw078",
+"text": "protein",
+"heard": "protein.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_bw079",
+"text": "nope",
+"heard": "Nope.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw000",
+"text": "dash",
+"heard": "Dash.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw003",
+"text": "general",
+"heard": "General.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw006",
+"text": "tablespoon",
+"heard": "tablespoon.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw009",
+"text": "shitload",
+"heard": "Shitload.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw012",
+"text": "inscribe",
+"heard": "Inscribe.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw015",
+"text": "pillow",
+"heard": "Pillow.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw018",
+"text": "parrot",
+"heard": "Parrot.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw021",
+"text": "brains",
+"heard": "Brains.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw024",
+"text": "relationship",
+"heard": "Relationship",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw027",
+"text": "festival",
+"heard": "Festival.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw030",
+"text": "semester",
+"heard": "semester.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw033",
+"text": "Angle",
+"heard": "Angle.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw036",
+"text": "oil",
+"heard": "Oil.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw039",
+"text": "organizing",
+"heard": "Organizing",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw042",
+"text": "pointless",
+"heard": "pointless.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw045",
+"text": "costume",
+"heard": "costume",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw048",
+"text": "broad",
+"heard": "broad.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw051",
+"text": "supervision",
+"heard": "supervision,",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw054",
+"text": "stock",
+"heard": "stock,",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw057",
+"text": "peculiar",
+"heard": "Peculiar",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw060",
+"text": "method",
+"heard": "Method",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw063",
+"text": "multimillion",
+"heard": "Multi-million.",
+"ok": 0
+},
+{
+"model": "nodot",
+"id": "en_bw066",
+"text": "trapdoor",
+"heard": "Trapdoor",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw069",
+"text": "liver",
+"heard": "Liver.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw072",
+"text": "intelligence",
+"heard": "Intelligence.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw075",
+"text": "inert",
+"heard": "Inert.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw078",
+"text": "protein",
+"heard": "protein.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw001",
+"text": "inscription",
+"heard": "Inscription",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw004",
+"text": "official",
+"heard": "Official.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw007",
+"text": "filial",
+"heard": "Filial",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw010",
+"text": "affordable",
+"heard": "affordable.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw013",
+"text": "walkover",
+"heard": "Walk over.",
+"ok": 0
+},
+{
+"model": "nodot",
+"id": "en_bw016",
+"text": "mumble",
+"heard": "mumble.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw019",
+"text": "elbow",
+"heard": "elbow",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw022",
+"text": "wine",
+"heard": "wine",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw025",
+"text": "auction",
+"heard": "Auction",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw028",
+"text": "bilingual",
+"heard": "Bilingual.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw031",
+"text": "wool",
+"heard": "Wool.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw034",
+"text": "teapot",
+"heard": "Teapot",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw037",
+"text": "finely",
+"heard": "Finally.",
+"ok": 0
+},
+{
+"model": "nodot",
+"id": "en_bw040",
+"text": "diving",
+"heard": "Diving.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw043",
+"text": "push",
+"heard": "Push.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw046",
+"text": "except",
+"heard": "except.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw049",
+"text": "substantial",
+"heard": "Substantial.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw052",
+"text": "hopeful",
+"heard": "Hopeful.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw055",
+"text": "adjective",
+"heard": "Adjective.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw058",
+"text": "catching",
+"heard": "Catching",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw061",
+"text": "attendance",
+"heard": "Attendance!",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw064",
+"text": "psychologist",
+"heard": "Psychologist.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw067",
+"text": "soaked",
+"heard": "Soaked.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw070",
+"text": "bay",
+"heard": "Bay.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw073",
+"text": "clever",
+"heard": "Clever.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw076",
+"text": "disability",
+"heard": "disability.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw079",
+"text": "nope",
+"heard": "Nope.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw002",
+"text": "insane",
+"heard": "Insane.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw005",
+"text": "dominate",
+"heard": "dominate",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw008",
+"text": "mogul",
+"heard": "Mogul",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw011",
+"text": "what",
+"heard": "What?",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw014",
+"text": "quarter",
+"heard": "quarters.",
+"ok": 0
+},
+{
+"model": "nodot",
+"id": "en_bw017",
+"text": "guild",
+"heard": "Guild.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw020",
+"text": "tuna",
+"heard": "Tuna.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw023",
+"text": "bond",
+"heard": "bond",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw026",
+"text": "unimportant",
+"heard": "unimportant.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw029",
+"text": "tiresome",
+"heard": "Tiresome.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw032",
+"text": "walkthrough",
+"heard": "Walkthrough.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw035",
+"text": "prehistory",
+"heard": "Prehistory",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw038",
+"text": "effective",
+"heard": "Effective.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw041",
+"text": "blackout",
+"heard": "Blackout.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw044",
+"text": "tremble",
+"heard": "Tremble.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw047",
+"text": "lottery",
+"heard": "Lottery.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw050",
+"text": "stuff",
+"heard": "stuff.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw053",
+"text": "out",
+"heard": "Out.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw056",
+"text": "fond",
+"heard": "Fond.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw059",
+"text": "often",
+"heard": "Often,",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw062",
+"text": "multiparty",
+"heard": "Multi-party.",
+"ok": 0
+},
+{
+"model": "nodot",
+"id": "en_bw065",
+"text": "drawing",
+"heard": "Drawing.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw068",
+"text": "registration",
+"heard": "Registration",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw071",
+"text": "music",
+"heard": "Music.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw074",
+"text": "Jew",
+"heard": "Jew.",
+"ok": 1
+},
+{
+"model": "nodot",
+"id": "en_bw077",
+"text": "crocodile",
+"heard": "Crocodile",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw000",
+"text": "dash",
+"heard": "Dash.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw002",
+"text": "insane",
+"heard": "Insane!",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw004",
+"text": "official",
+"heard": "Official.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw006",
+"text": "tablespoon",
+"heard": "tablespoon.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw008",
+"text": "mogul",
+"heard": "Mogul.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw010",
+"text": "affordable",
+"heard": "affordable.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw012",
+"text": "inscribe",
+"heard": "Inscribe.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw014",
+"text": "quarter",
+"heard": "Quarter.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw016",
+"text": "mumble",
+"heard": "Mumble.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw018",
+"text": "parrot",
+"heard": "Parrot",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw020",
+"text": "tuna",
+"heard": "Tuna.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw022",
+"text": "wine",
+"heard": "Wine.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw024",
+"text": "relationship",
+"heard": "Relationship.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw026",
+"text": "unimportant",
+"heard": "unimportant.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw028",
+"text": "bilingual",
+"heard": "bilingual",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw030",
+"text": "semester",
+"heard": "semester.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw032",
+"text": "walkthrough",
+"heard": "walk through,",
+"ok": 0
+},
+{
+"model": "dot",
+"id": "en_bw034",
+"text": "teapot",
+"heard": "teapot.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw036",
+"text": "oil",
+"heard": "Oil.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw038",
+"text": "effective",
+"heard": "effective.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw040",
+"text": "diving",
+"heard": "Diving.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw042",
+"text": "pointless",
+"heard": "Pointless.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw044",
+"text": "tremble",
+"heard": "Tremble.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw046",
+"text": "except",
+"heard": "except",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw048",
+"text": "broad",
+"heard": "Broad.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw050",
+"text": "stuff",
+"heard": "stuff.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw052",
+"text": "hopeful",
+"heard": "Hopeful.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw054",
+"text": "stock",
+"heard": "Stock.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw056",
+"text": "fond",
+"heard": "Font",
+"ok": 0
+},
+{
+"model": "dot",
+"id": "en_bw058",
+"text": "catching",
+"heard": "Catching?",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw060",
+"text": "method",
+"heard": "Method",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw062",
+"text": "multiparty",
+"heard": "Multi-party.",
+"ok": 0
+},
+{
+"model": "dot",
+"id": "en_bw064",
+"text": "psychologist",
+"heard": "Psychologist.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw066",
+"text": "trapdoor",
+"heard": "Trapdoor",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw068",
+"text": "registration",
+"heard": "registration",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw070",
+"text": "bay",
+"heard": "Bay.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw072",
+"text": "intelligence",
+"heard": "Intelligence.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw074",
+"text": "Jew",
+"heard": "Jew.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw076",
+"text": "disability",
+"heard": "Disability.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw078",
+"text": "protein",
+"heard": "protein.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw001",
+"text": "inscription",
+"heard": "INSCRIPTION",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw003",
+"text": "general",
+"heard": "General.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw005",
+"text": "dominate",
+"heard": "dominate",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw007",
+"text": "filial",
+"heard": "Filial.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw009",
+"text": "shitload",
+"heard": "Shitload.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw011",
+"text": "what",
+"heard": "What?",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw013",
+"text": "walkover",
+"heard": "Walk over.",
+"ok": 0
+},
+{
+"model": "dot",
+"id": "en_bw015",
+"text": "pillow",
+"heard": "Pillow.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw017",
+"text": "guild",
+"heard": "Guild.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw019",
+"text": "elbow",
+"heard": "Elbow.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw021",
+"text": "brains",
+"heard": "brains.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw023",
+"text": "bond",
+"heard": "Bond.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw025",
+"text": "auction",
+"heard": "Auction.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw027",
+"text": "festival",
+"heard": "Festival.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw029",
+"text": "tiresome",
+"heard": "tiresome",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw031",
+"text": "wool",
+"heard": "Wool.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw033",
+"text": "Angle",
+"heard": "angle.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw035",
+"text": "prehistory",
+"heard": "prehistory.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw037",
+"text": "finely",
+"heard": "Finally,",
+"ok": 0
+},
+{
+"model": "dot",
+"id": "en_bw039",
+"text": "organizing",
+"heard": "organizing",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw041",
+"text": "blackout",
+"heard": "blackout",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw043",
+"text": "push",
+"heard": "Push.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw045",
+"text": "costume",
+"heard": "Costume.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw047",
+"text": "lottery",
+"heard": "lottery",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw049",
+"text": "substantial",
+"heard": "Substantial",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw051",
+"text": "supervision",
+"heard": "supervision.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw053",
+"text": "out",
+"heard": "Out.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw055",
+"text": "adjective",
+"heard": "Adjective",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw057",
+"text": "peculiar",
+"heard": "peculiar",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw059",
+"text": "often",
+"heard": "Often,",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw061",
+"text": "attendance",
+"heard": "Attendance.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw063",
+"text": "multimillion",
+"heard": "multi-million,",
+"ok": 0
+},
+{
+"model": "dot",
+"id": "en_bw065",
+"text": "drawing",
+"heard": "Drawing.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw067",
+"text": "soaked",
+"heard": "soaked",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw069",
+"text": "liver",
+"heard": "liver,",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw071",
+"text": "music",
+"heard": "Music.",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw073",
+"text": "clever",
+"heard": "Cliver.",
+"ok": 0
+},
+{
+"model": "dot",
+"id": "en_bw075",
+"text": "inert",
+"heard": "inert",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw077",
+"text": "crocodile",
+"heard": "Crocodile",
+"ok": 1
+},
+{
+"model": "dot",
+"id": "en_bw079",
+"text": "nope",
+"heard": "Nope.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw000",
+"text": "dash",
+"heard": "Dash.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw004",
+"text": "official",
+"heard": "Official.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw008",
+"text": "mogul",
+"heard": "Mogul.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw012",
+"text": "inscribe",
+"heard": "Inscribe.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw016",
+"text": "mumble",
+"heard": "Mumble.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw020",
+"text": "tuna",
+"heard": "Tuna.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw024",
+"text": "relationship",
+"heard": "relationship,",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw028",
+"text": "bilingual",
+"heard": "Bilingual.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw032",
+"text": "walkthrough",
+"heard": "walk through",
+"ok": 0
+},
+{
+"model": "judge",
+"id": "en_bw036",
+"text": "oil",
+"heard": "oil,",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw040",
+"text": "diving",
+"heard": "diving,",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw044",
+"text": "tremble",
+"heard": "tremble.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw048",
+"text": "broad",
+"heard": "broad,",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw052",
+"text": "hopeful",
+"heard": "Hopeful.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw056",
+"text": "fond",
+"heard": "Fond.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw060",
+"text": "method",
+"heard": "Method",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw064",
+"text": "psychologist",
+"heard": "Psychologist.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw068",
+"text": "registration",
+"heard": "Registration",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw072",
+"text": "intelligence",
+"heard": "intelligence",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw076",
+"text": "disability",
+"heard": "Disability.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw001",
+"text": "inscription",
+"heard": "inscription.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw005",
+"text": "dominate",
+"heard": "Dominate.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw009",
+"text": "shitload",
+"heard": "shitload",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw013",
+"text": "walkover",
+"heard": "Walk over.",
+"ok": 0
+},
+{
+"model": "judge",
+"id": "en_bw017",
+"text": "guild",
+"heard": "Guilt.",
+"ok": 0
+},
+{
+"model": "judge",
+"id": "en_bw021",
+"text": "brains",
+"heard": "brains.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw025",
+"text": "auction",
+"heard": "Auction!",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw029",
+"text": "tiresome",
+"heard": "tiresome",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw033",
+"text": "Angle",
+"heard": "Angle",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw037",
+"text": "finely",
+"heard": "Finally,",
+"ok": 0
+},
+{
+"model": "judge",
+"id": "en_bw041",
+"text": "blackout",
+"heard": "Blackout",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw045",
+"text": "costume",
+"heard": "Costume",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw049",
+"text": "substantial",
+"heard": "Substantial",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw053",
+"text": "out",
+"heard": "Out.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw057",
+"text": "peculiar",
+"heard": "Peculiar.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw061",
+"text": "attendance",
+"heard": "Attendance.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw065",
+"text": "drawing",
+"heard": "Drawing.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw069",
+"text": "liver",
+"heard": "Liver",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw073",
+"text": "clever",
+"heard": "Clever.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw077",
+"text": "crocodile",
+"heard": "Crocodile",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw002",
+"text": "insane",
+"heard": "Insane.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw006",
+"text": "tablespoon",
+"heard": "tablespoon",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw010",
+"text": "affordable",
+"heard": "Affordable.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw014",
+"text": "quarter",
+"heard": "Quarter.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw018",
+"text": "parrot",
+"heard": "Parrot?",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw022",
+"text": "wine",
+"heard": "Wine.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw026",
+"text": "unimportant",
+"heard": "unimportant.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw030",
+"text": "semester",
+"heard": "semester.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw034",
+"text": "teapot",
+"heard": "teapot.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw038",
+"text": "effective",
+"heard": "Effective.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw042",
+"text": "pointless",
+"heard": "Pointless.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw046",
+"text": "except",
+"heard": "Accept.",
+"ok": 0
+},
+{
+"model": "judge",
+"id": "en_bw050",
+"text": "stuff",
+"heard": "Stuff.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw054",
+"text": "stock",
+"heard": "Stock?",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw058",
+"text": "catching",
+"heard": "Catching.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw062",
+"text": "multiparty",
+"heard": "Multi-party.",
+"ok": 0
+},
+{
+"model": "judge",
+"id": "en_bw066",
+"text": "trapdoor",
+"heard": "Trap door.",
+"ok": 0
+},
+{
+"model": "judge",
+"id": "en_bw070",
+"text": "bay",
+"heard": "Bay?",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw074",
+"text": "Jew",
+"heard": "Jew.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw078",
+"text": "protein",
+"heard": "Protein.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw003",
+"text": "general",
+"heard": "General.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw007",
+"text": "filial",
+"heard": "Filial.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw011",
+"text": "what",
+"heard": "What?",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw015",
+"text": "pillow",
+"heard": "Pillow.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw019",
+"text": "elbow",
+"heard": "Elbow.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw023",
+"text": "bond",
+"heard": "Bond.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw027",
+"text": "festival",
+"heard": "first of all",
+"ok": 0
+},
+{
+"model": "judge",
+"id": "en_bw031",
+"text": "wool",
+"heard": "Wool.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw035",
+"text": "prehistory",
+"heard": "Prehistory",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw039",
+"text": "organizing",
+"heard": "Organizing.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw043",
+"text": "push",
+"heard": "push.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw047",
+"text": "lottery",
+"heard": "Lottery.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw051",
+"text": "supervision",
+"heard": "supervision.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw055",
+"text": "adjective",
+"heard": "Adjective",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw059",
+"text": "often",
+"heard": "Often,",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw063",
+"text": "multimillion",
+"heard": "Multi-million.",
+"ok": 0
+},
+{
+"model": "judge",
+"id": "en_bw067",
+"text": "soaked",
+"heard": "soaked",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw071",
+"text": "music",
+"heard": "Music.",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw075",
+"text": "inert",
+"heard": "inert",
+"ok": 1
+},
+{
+"model": "judge",
+"id": "en_bw079",
+"text": "nope",
+"heard": "Nope.",
+"ok": 1
+}
+]
