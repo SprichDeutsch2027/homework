@@ -126,7 +126,7 @@ def engine(kind, tl, refs):
         return f, m
     if kind == "qwen_cl":
         from qwen_tts import Qwen3TTSModel
-        m = Qwen3TTSModel.from_pretrained(local("Qwen/Qwen3-TTS-12Hz-0.6B-Base"), device_map="cpu", dtype=torch.float32)
+        m = Qwen3TTSModel.from_pretrained(local(os.environ.get("QWEN_BASE", "Qwen/Qwen3-TTS-12Hz-0.6B-Base")), device_map="cpu", dtype=torch.float32)   # 23.12: QWEN_BASE — проба 1.7B Base (Apache 2.0, карточка сверена)
         pr = {v: m.create_voice_clone_prompt(ref_audio=os.path.join(refs, f"ref_{tl}_{v}.wav"),
                                              ref_text=open(os.path.join(refs, f"ref_{tl}_{v}.txt")).read().strip()) for v in ("f", "m")}
         def f(t, v):

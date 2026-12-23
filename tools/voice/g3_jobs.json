@@ -1,20 +1,81 @@
 [
  {
-  "name": "fs_v2_0",
+  "name": "big_m_0",
   "tl": "de",
   "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/de_fs_0.json",
+  "list": "tools/voice/g3_lists/de_v3m_0.json",
   "dot": "",
   "takes": "3",
-  "chunk": "5"
+  "chunk": "6",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
  },
  {
-  "name": "fs_v2_1",
+  "name": "big_m_1",
   "tl": "de",
   "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/de_fs_1.json",
+  "list": "tools/voice/g3_lists/de_v3m_1.json",
   "dot": "",
   "takes": "3",
-  "chunk": "5"
+  "chunk": "6",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+ },
+ {
+  "name": "big_m_2",
+  "tl": "de",
+  "refs": "tools/voice/g3_ref/v2",
+  "list": "tools/voice/g3_lists/de_v3m_2.json",
+  "dot": "",
+  "takes": "3",
+  "chunk": "6",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+ },
+ {
+  "name": "big_m_3",
+  "tl": "de",
+  "refs": "tools/voice/g3_ref/v2",
+  "list": "tools/voice/g3_lists/de_v3m_3.json",
+  "dot": "",
+  "takes": "3",
+  "chunk": "6",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+ },
+ {
+  "name": "big_f_0",
+  "tl": "de",
+  "refs": "tools/voice/g3_ref/v2",
+  "list": "tools/voice/g3_lists/de_fq_0.json",
+  "dot": "",
+  "takes": "3",
+  "chunk": "6",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+ },
+ {
+  "name": "big_f_1",
+  "tl": "de",
+  "refs": "tools/voice/g3_ref/v2",
+  "list": "tools/voice/g3_lists/de_fq_1.json",
+  "dot": "",
+  "takes": "3",
+  "chunk": "6",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+ },
+ {
+  "name": "big_f_2",
+  "tl": "de",
+  "refs": "tools/voice/g3_ref/v2",
+  "list": "tools/voice/g3_lists/de_fq_2.json",
+  "dot": "",
+  "takes": "3",
+  "chunk": "6",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+ },
+ {
+  "name": "T001q",
+  "tl": "de",
+  "refs": "tools/voice/g3_ref/v2",
+  "list": "tools/voice/g3_lists/de_T001q.json",
+  "dot": "",
+  "takes": "4",
+  "chunk": "4"
  }
 ]
