@@ -48,7 +48,7 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox espeak-ng
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q qwen-tts soundfile scipy praat-parselmouth
+          pip install -q qwen-tts soundfile scipy praat-parselmouth faster-whisper
       - name: Набор
         run: |
           if [ -n "${{ matrix.list }}" ]; then cp "${{ matrix.list }}" /tmp/list.json; else python3 tools/voice/g3_bench.py list ${{ matrix.tl }} 40 8 /tmp/list.json; fi
@@ -59,6 +59,7 @@ jobs:
           DOT: ${{ matrix.dot }}
           TAKES: ${{ matrix.takes || '1' }}
           QWEN_BASE: ${{ matrix.model || 'Qwen/Qwen3-TTS-12Hz-0.6B-Base' }}
+          JUDGE2: ${{ matrix.judge || '' }}
         run: |
           python3 -c "from huggingface_hub import snapshot_download as s; s('${{ matrix.model || 'Qwen/Qwen3-TTS-12Hz-0.6B-Base' }}'); s('facebook/wav2vec2-xlsr-53-espeak-cv-ft')"
           # процесс перезапускается каждые CHUNK записей: память Qwen3 растёт (до 14,9 ГБ на 48 записей с дублями при лимите 16)

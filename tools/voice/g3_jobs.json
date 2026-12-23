@@ -1,69 +1,82 @@
 [
  {
-  "name": "f2_v2_0",
+  "name": "judge_de_0",
   "tl": "de",
   "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/de_f2_0.json",
+  "list": "tools/voice/g3_lists/de_holdj_0.json",
   "dot": "",
-  "takes": "3",
-  "chunk": "10"
+  "takes": "5",
+  "chunk": "8",
+  "judge": "whisper"
  },
  {
-  "name": "f2_v2_1",
+  "name": "judge_de_1",
   "tl": "de",
   "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/de_f2_1.json",
+  "list": "tools/voice/g3_lists/de_holdj_1.json",
   "dot": "",
-  "takes": "3",
-  "chunk": "10"
+  "takes": "5",
+  "chunk": "8",
+  "judge": "whisper"
  },
  {
-  "name": "f2_v2_2",
+  "name": "judge_de_2",
   "tl": "de",
   "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/de_f2_2.json",
+  "list": "tools/voice/g3_lists/de_holdj_2.json",
   "dot": "",
-  "takes": "3",
-  "chunk": "10"
+  "takes": "5",
+  "chunk": "8",
+  "judge": "whisper"
  },
  {
-  "name": "f2_big_0",
+  "name": "judge_de_3",
   "tl": "de",
   "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/de_f2b_0.json",
+  "list": "tools/voice/g3_lists/de_holdj_3.json",
   "dot": "",
-  "takes": "3",
-  "chunk": "6",
-  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+  "takes": "5",
+  "chunk": "8",
+  "judge": "whisper"
  },
  {
-  "name": "f2_big_1",
-  "tl": "de",
+  "name": "judge_en_0",
+  "tl": "en",
   "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/de_f2b_1.json",
+  "list": "tools/voice/g3_lists/en_holdj_0.json",
   "dot": "",
-  "takes": "3",
-  "chunk": "6",
-  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+  "takes": "5",
+  "chunk": "8",
+  "judge": "whisper"
  },
  {
-  "name": "f2_big_2",
-  "tl": "de",
+  "name": "judge_en_1",
+  "tl": "en",
   "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/de_f2b_2.json",
+  "list": "tools/voice/g3_lists/en_holdj_1.json",
   "dot": "",
-  "takes": "3",
-  "chunk": "6",
-  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+  "takes": "5",
+  "chunk": "8",
+  "judge": "whisper"
  },
  {
-  "name": "f2_big_3",
-  "tl": "de",
+  "name": "judge_en_2",
+  "tl": "en",
   "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/de_f2b_3.json",
+  "list": "tools/voice/g3_lists/en_holdj_2.json",
   "dot": "",
-  "takes": "3",
-  "chunk": "6",
-  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+  "takes": "5",
+  "chunk": "8",
+  "judge": "whisper"
+ },
+ {
+  "name": "judge_en_3",
+  "tl": "en",
+  "refs": "tools/voice/g3_ref/v2",
+  "list": "tools/voice/g3_lists/en_holdj_3.json",
+  "dot": "",
+  "takes": "5",
+  "chunk": "8",
+  "judge": "whisper"
  }
 ]

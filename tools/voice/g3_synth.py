@@ -87,6 +87,24 @@ class Verifier:
         import g2_check, g2_phrase_tails
         self.g, self.p, self.tl = g2_check, g2_phrase_tails, tl
         self.rec = g2_check.Rec(None, THREADS); self.db = g2_check.ipa_db(tl)
+        # 24.12: второй судья (JUDGE2=whisper): дубль выбирается и по Whisper small — слово узнано точно (иначе +0,25), фраза — +0,5 × WER.
+        # Проба 23.12: при выборе по одному распознавателю звуков между двумя прогонами 8 из 79 слов «починились» и 7 «сломались» (по Whisper).
+        # Оценивать такие дубли — другим распознавателем (Whisper large-v3-turbo), не тем, что выбирал.
+        self.wh = None; self.last_ok = None
+        if os.environ.get("JUDGE2") == "whisper":
+            from faster_whisper import WhisperModel
+            self.wh = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=THREADS)
+    def judge2(self, text, x16):
+        import re
+        nm = lambda s: re.sub(r"[^\wäöüß' ]", " ", s.lower()).split()
+        segs, _ = self.wh.transcribe(x16, language=self.tl, beam_size=5, without_timestamps=True, vad_filter=False)
+        h, r = nm(" ".join(sg.text for sg in segs)), nm(text)
+        if len(r) <= 2: self.last_ok = h == r; return 0.0 if self.last_ok else 0.25
+        d = list(range(len(h) + 1))
+        for i in range(1, len(r) + 1):
+            q, d[0] = d[0], i
+            for j in range(1, len(h) + 1): q, d[j] = d[j], min(d[j] + 1, d[j - 1] + 1, q + (r[i - 1] != h[j - 1]))
+        w = d[len(h)] / max(1, len(r)); self.last_ok = w == 0; return 0.5 * w
     def per(self, text, a, sr):
         from scipy.signal import resample_poly
         x = resample_poly(np.asarray(a, np.float32), 16000, sr).astype(np.float32) if sr != 16000 else np.asarray(a, np.float32)
@@ -94,12 +112,13 @@ class Verifier:
         if len(text.split()) <= 2:
             v = self.db.get(text) or self.db.get(text.lower())
             ipas = ([str(z) for z in v] if isinstance(v, list) else [str(v)]) if v else [self.p.ref_ipa(self.tl, text).replace(" ", "")]
-            return self.g.score(self.tl, ipas, heard)[0][0]
+            return self.g.score(self.tl, ipas, heard)[0][0] + (self.judge2(text, x) if self.wh else 0.0)
         r = self.p.seq(self.tl, self.p.ref_ipa(self.tl, text)); h = self.p.seq(self.tl, heard.replace(" ", ""))
         per = self.g.lev(r, h) / max(1, len(r))
         if needs_rise(self.tl, text):          # 23.12: вопрос «да / нет» без подъёма в конце — штраф (как 0,10 PER), дубль с подъёмом лучше
             self.last_rise = final_rise(a, sr)
             if self.last_rise < 2.0: per += 0.10
+        if self.wh: per += self.judge2(text, x)
         return per
 
 def phrase_tail(a, sr, ver):
@@ -206,6 +225,7 @@ def main():
         meta[iid] = {"text": text, "said": say, "voice": v, "synth_s": round(time.time() - t1, 1), "audio_s": round(len(a) / sr, 2), "tries": n_try}
         if cut is not None: meta[iid]["cut"] = cut
         if ver: meta[iid].update({"per": round(per, 3), "takes": pers})
+        if ver and ver.wh: meta[iid]["judge_ok"] = ver.last_ok      # 24.12: последний проверенный дубль (не обязательно выбранный) — только для отладки
         if rises: meta[iid]["rises"] = rises
         print(iid, meta[iid], flush=True)
         json.dump(meta, open(mp, "w"), ensure_ascii=False, indent=0)
