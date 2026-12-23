@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: voice-exs
+  group: voice-exs-${{ github.sha }}
   cancel-in-progress: true
 jobs:
   render:
@@ -17,21 +17,26 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { tl: de, n: 10, i: 0 }
-          - { tl: de, n: 10, i: 1 }
-          - { tl: de, n: 10, i: 2 }
-          - { tl: de, n: 10, i: 3 }
-          - { tl: de, n: 10, i: 4 }
-          - { tl: de, n: 10, i: 5 }
-          - { tl: de, n: 10, i: 6 }
-          - { tl: de, n: 10, i: 7 }
-          - { tl: de, n: 10, i: 8 }
-          - { tl: de, n: 10, i: 9 }
-          - { tl: en, n: 5, i: 0 }
-          - { tl: en, n: 5, i: 1 }
-          - { tl: en, n: 5, i: 2 }
-          - { tl: en, n: 5, i: 3 }
-          - { tl: en, n: 5, i: 4 }
+          - { tl: de, n: 3, i: 0 }
+          - { tl: de, n: 3, i: 1 }
+          - { tl: de, n: 3, i: 2 }
+          - { tl: en, n: 6, i: 0 }
+          - { tl: en, n: 6, i: 1 }
+          - { tl: en, n: 6, i: 2 }
+          - { tl: en, n: 6, i: 3 }
+          - { tl: en, n: 6, i: 4 }
+          - { tl: en, n: 6, i: 5 }
+          - { tl: dew, n: 10, i: 0 }
+          - { tl: dew, n: 10, i: 1 }
+          - { tl: dew, n: 10, i: 2 }
+          - { tl: dew, n: 10, i: 3 }
+          - { tl: dew, n: 10, i: 4 }
+          - { tl: dew, n: 10, i: 5 }
+          - { tl: dew, n: 10, i: 6 }
+          - { tl: dew, n: 10, i: 7 }
+          - { tl: dew, n: 10, i: 8 }
+          - { tl: dew, n: 10, i: 9 }
+          - { tl: enw, n: 1, i: 0 }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,7 +50,7 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
-          pip install -q pocket-tts soundfile faster-whisper scipy
+          pip install -q pocket-tts soundfile faster-whisper scipy num2words
       - name: Озвучка
         env:
           THREADS: "4"
