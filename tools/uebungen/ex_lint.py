@@ -2,6 +2,7 @@
 """Проверка упражнений урока по правилам учебников (23.12.2026, решение преподавателя; правила — REGELN.md рядом).
 Смотрит только то, что видно программе: история, форма выдаёт ответ, длина, части, строка 2.0 из Текста, число пунктов.
   python3 ex_lint.py part1.html [part2.html …] --level A1|A2|B1|B2|C1|Starter [--exam]
+  python3 ex_lint.py part2.html --blind        только варианты грамматики, без предложений: угадай — и сверь (REGELN, 1а)
 --exam — курсы с форматом экзамена (Goethe, DTZ, ЕПД): число пунктов и порядок 2.0 / 📌 не проверяются.
 «✗» — исправить пункт и запустить снова (код выхода 1), «⚠» — посмотреть и решить.
 """
@@ -58,10 +59,55 @@ def fakes(opts, lang):
     for o in opts:
         for w in re.findall(r"[^\W\d_]+", o):
             l = w.lower()
-            if len(l) < 4 or l in REAL or z and z(l, lang) >= 2.2: continue
+            if re.search(r"[а-яіїєґ]", l) or len(l) < 4 or l in REAL or z and z(l, lang) >= 2.2: continue
             if FAKE[lang].match(l): sure.append(w)
             elif z and z(l, lang) < 1.0: maybe.append(w)
     return sure, maybe
+
+
+STRANGE = {"ich": r"(?:bist|ist|sind|seid|hast|hat|haben|habt|willst|wollen|wollt|kannst|können|könnt|musst|müssen|müsst|darfst|dürfen|dürft|sollst|sollen|sollt|möchtest|möchten|möchtet|wirst|wird|werden|werdet)",
+           "du": r"(?:bin|ist|sind|seid|habe|hat|haben|habt|will|wollen|wollt|kann|können|könnt|muss|müssen|müsst|darf|dürfen|dürft|soll|sollen|sollt|möchte|möchten|möchtet|werde|wird|werden|werdet)",
+           "er|es|man|wer|jeder": r"(?:bin|bist|sind|seid|habe|hast|haben|habt|willst|wollen|wollt|kannst|können|könnt|musst|müssen|müsst|darfst|dürfen|dürft|sollst|sollen|sollt|möchtest|möchten|möchtet|werde|wirst|werden|werdet)",
+           "wir": r"(?:bin|bist|ist|seid|habe|hast|hat|habt|will|willst|wollt|kann|kannst|könnt|muss|musst|müsst|darf|darfst|dürft|soll|sollst|sollt|möchte|möchtest|möchtet|werde|wirst|wird|werdet)"}
+STRANGE_EN = {"i": "is|are|has|does", "he|she|it": "am|are|have|do", "we|they|you": "am|is|has|does"}
+
+
+def strange(s, o, lang):
+    """Варианты с чужим лицом рядом с подлежащим: Ich [bist / bin]."""
+    m = re.search(r"\[[^\[\]]*/[^\[\]]*\]", s)
+    if not m: return []
+    L, R = words(s[:m.start()]), words(s[m.end():]); near = {w.lower() for w in (L[-1:] if not re.search(r"[.!?,:▲■]\s*$", s[:m.start()]) else [])}
+    if lang == "de" and not near & {"ich", "du", "er", "es", "man", "wer", "jeder", "wir"} and len(R) and (not L or re.search(r"[.!?:▲■]\s*$", s[:m.start()])): near = {R[0].lower()}
+    bad = []
+    for subj, forms in (STRANGE if lang == "de" else STRANGE_EN).items():
+        if near & set(subj.split("|")): bad += [z for z in o if len(words(z)) == 1 and re.fullmatch(forms, z.strip().lower())]
+    return bad
+
+
+def robot(o):
+    """Что нажал бы тот, кто не знает языка: средний по похожести, самый длинный, особняком (или None)."""
+    import difflib
+    q = lambda a, b: difflib.SequenceMatcher(None, a.lower().split() if " " in a + b else a.lower(), b.lower().split() if " " in a + b else b.lower()).ratio()
+    S = [sum(q(a, b) for b in o if b is not a) / max(1, len(o) - 1) for a in o]; k = sorted(range(len(o)), key=lambda i: -S[i])
+    L = sorted(range(len(o)), key=lambda i: -len(o[i]))
+    return (o[k[0]] if len(o) > 2 and S[k[0]] - S[k[1]] > .06 else None, o[L[0]] if len(o[L[0]]) - len(o[L[1]]) > 3 else None,
+            o[k[-1]] if len(o) > 2 and S[k[-2]] - S[k[-1]] > .3 else None)
+
+
+GRAM = {"2.0", "2.1", "2.12", "2.2"}
+def options(s): return [[z.strip() for z in q.split("/")] for q in re.findall(r"\[([^\[\]]*/[^\[\]]*)\]", s)]
+
+
+def blind(files):
+    for f in files:
+        t = clean(open(f, encoding="utf-8").read()); n = 0
+        for num, b, pos in exercises(t):
+            if num not in GRAM: continue
+            for k, (at, x) in enumerate([z for z in items(b) if 'class="n"' in z[1]], 1):
+                for o in options(txt(x)):
+                    n += 1; r = [f"{w}: «{z}»" for w, z in zip(("средний", "длинный", "особняком"), robot(o)) if z]
+                    print(f"{num} п. {k}: " + " / ".join(o) + ("      🤖 " + ", ".join(r) if r else "      🤖 —"))
+        print(f"{f}: вариантов {n}. Ответь, не глядя на страницу, потом сверь с ключами: робот или ты правы больше чем в половине — перепиши эти пункты (REGELN, раздел 1а)")
 
 
 def exercises(t):
@@ -79,6 +125,7 @@ def main():
     while i < len(a):
         if a[i] == "--level": level = a[i + 1]; i += 2; continue
         if a[i] == "--exam": exam = True; i += 1; continue
+        if a[i] == "--blind": return blind([z for z in a if z.endswith(".html")])
         files.append(a[i]); i += 1
     starter = level.lower().startswith("st"); lim = 9 if starter or level.upper().startswith("A1") else 13 if level.upper() in ("A2", "B1") else 16
     want = NS if starter else N; bad = warn = 0; source = ""
@@ -100,16 +147,24 @@ def main():
             if re.search(r"Слово в нов", b) and P and not chat: X("отдельные фразы, а не разговор: нужны реплики p.fx-msg одного-двух героев (REGELN, раздел 2)")
             m = re.search(r'data-scene="([^"]*)"', b)
             if m and len(html.unescape(m.group(1))) > 52: W(f"сцена длинная ({len(html.unescape(m.group(1)))} знаков, до 45)")
-            if num == "2.1":                                                             # варианты ответа (REGELN, раздел 1а)
-                O = [[z.strip() for z in q.group(1).split("/")] for q in (re.search(r"\[([^\[\]]*/[^\[\]]*)\]", txt(x)) for at, x in P) if q]
-                two = sum(len(o) == 2 for o in O)
-                if len(O) > 2 and two > (1 if starter else 2): X(f"два варианта в {two} из {len(O)} пунктов — угадать слишком легко: дай 3 настоящих варианта (REGELN, раздел 1а)")
-                if len(O) > 2 and len({frozenset(z.lower() for z in o) for o in O}) == 1: W("во всех пунктах одни и те же варианты — добавь другие виды: два пропуска, целая реплика, союз + порядок (раздел 1а)")
-                if len(O) > 2 and sum("▲" in txt(x) or "fx-msg" in at for at, x in P) < len(P) / 2: W("меньше половины пунктов — реплика и ответ («■ … ▲ …»): решать должен контекст")
-                for o in O:
+            if num in ("2.0", "2.1", "2.12") and P:                                       # варианты ответа (REGELN, раздел 1а)
+                Q = [(k, txt(re.sub(r'<span class="fx-src">.*?</span>', " ", x, flags=re.S)), at) for k, (at, x) in enumerate(P, 1)]
+                O = [(k, s, o) for k, s, at in Q for o in options(s)[:1]]; two = [k for k, s, o in O if len(o) == 2]
+                same = len({frozenset(z.lower() for z in o) for k, s, o in O}) == 1
+                letter = num == "2.1" and same and len(two) == len(O) > 3                 # «Письмо с одной парой»: одни и те же две формы во всём тексте
+                if len(O) > 2 and not letter and len(two) > (0 if num == "2.0" else 1 if starter else 2): X(f"два варианта в {len(two)} из {len(O)} пунктов — угадать слишком легко: дай 3–4 настоящих варианта (REGELN, раздел 1а)")
+                if num == "2.1" and same and len(O) > 2 and not letter: W("во всех пунктах один набор — хорошо, если каждая форма верна хотя бы раз; сверь с ключом")
+                if letter: W("«Письмо с одной парой»: каждая форма верна не меньше двух раз и подряд — не больше двух; сверь с ключом")
+                if num == "2.1" and len(O) > 2 and not letter and sum("▲" in s or "fx-msg" in at for k, s, at in Q) < len(P) / 2: W("меньше половины пунктов — реплика и ответ («■ … ▲ …»): решать должен контекст")
+                for k, s, o in O:
                     sure, maybe = fakes(o, lang)
-                    if sure: X(f"выдуманная форма среди вариантов — {', '.join(sure)}: ответ виден сразу; пусть ученик впишет её в 2.3 или 2.8")
-                    elif maybe: W(f"есть ли такое слово: {', '.join(maybe)}? Выдуманных форм среди вариантов быть не должно")
+                    if sure: X(f"п. {k}: выдуманная форма среди вариантов — {', '.join(sure)}: ответ виден сразу; пусть ученик впишет её в 2.3 или 2.8")
+                    elif maybe: W(f"п. {k}: есть ли такое слово: {', '.join(maybe)}? Выдуманных форм среди вариантов быть не должно")
+                    if num != "2.0":
+                        st = strange(s, o, lang)
+                        if st: X(f"п. {k}: чужое лицо рядом с подлежащим — {', '.join(st)}: ответ виден без знания смысла. Варианты — целые пары (wir sind / ich bin / ihr seid) или подлежащее подальше")
+                        odd = robot(o)[2]
+                        if odd: W(f"п. {k}: «{odd}» не похож на остальные варианты — не отбросят ли его (или не выберут ли) сразу?")
             for k, (at, x) in enumerate(P, 1):
                 s = txt(x); q = re.search(r"\[([^\[\]]*/[^\[\]]*)\]", s)
                 if q and num in ("2.0", "2.1", "1.6"):
