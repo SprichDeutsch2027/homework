@@ -14,6 +14,7 @@
 Строка слова: [слово, uk, ru, линия темы «01»…«25» (как в Корзинке), пример, пример uk, пример ru]."""
 import glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from decent import rude, touchy
+from path_build import patch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -114,7 +115,7 @@ def main():
     for f in glob.glob(os.path.join(OUT, "*.json")): os.remove(f)
     idx = {}
     for tl, fn in (("de", de), ("en", en)):
-        act, pas = fn(); idx[tl] = {"a": {}, "p": {}}
+        act, pas = fn(); patch(act, tl); idx[tl] = {"a": {}, "p": {}}
         for lv, rows in act.items():
             json.dump({"tl": tl, "lv": lv, "w": rows}, open(os.path.join(OUT, f"{tl}_{lv}.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
             idx[tl]["a"][lv] = len(rows)

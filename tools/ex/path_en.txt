@@ -1,0 +1,958 @@
+# Правка пути A1–B1 (24.12.2026): английские уровни были собраны по частотности, переводы — из словаря, часть — не то значение (box = самшит, store = склад, bank = берег).
+# «- слово; слово» — не для A1–B1: уходит в конец B2; «-- слово; слово» — убрать совсем (имена, обрывки, редкое, не то значение); «+ A2 | слово | uk | ru» — поставить на уровень с этим переводом; «слово = українською | по-русски» — исправить перевод
+- march; self; smith; matter; mine; saw; due; miss; block; vote; period; hall; rose; prince; band; following; war; kill; cop; temple; palace; lily; drum; fairy; smoking; elementary; reporter; surf; pardon; interviewer; kite; were; was; hers; ours; thanks; closed; cinema; sight; o'clock; bat; bone; tube; board; code; everyday; peace; article; coach; leader; self; merry; paragraph; ideal; foreign; section; site; survey
+- lookalike; takeover; outhouse; yeah; minutes; major; points; won; wend; willpower; storey; groupthink; offset; felt; hey; blackout; backwater; lord; writing; gameplay; waiting; backstory; datum; yearbook; allowed; yourselves; halfway; credit; developed; walking; whom; murder; drug; chairman; killer; royal; till; armed; pacific; singing; drawing; frame; load; crown; shell; lover; slave; singular; plural; comparative; superlative; noun; verb; adjective; punctuation; pronunciation; terrorist; screw; pilgrim; mosque; curse; bra; flea; orphan; superstar; sweetheart; cooler; cassette; spaceship; racket; invade; endangered; headteacher; roundabout; motorway; cheque; litre; metre; kilometre; centimetre; being; thought; act; ever; commitment; affair; column; pursue; oppose; dam; harmony; theirs; prediction; military; training; missing; female; male; base; pass; issue; evidence; range; blood; title; sake; script; custom; fortune; independence; championship; indeed; nation; apparently; toward; chemical; golf; liberty; ray; kingdom; association; schoolchild; chimpanzee; statue; symphony; snowboarding; escalator; colorful; cola; disco; weep; kilo; kilogram; inexpensive; laziness; sleepless; unimportant; tights; blackboard; marvelous; granny; angrily; seaside; soda; clown; ancestor; barber; supper; amusement; greedy; aisle; robbery; attempt; claim; structure; production; committee; official; agency; mark; rock; unit; extra; force; court; frank; bay; mad; zone; shut; host; agent; target; scale; generation; feature; effect; death; dead; attack; government; political; control; society; member; national
+- turnout; sex; county; unite; league; council; takeoff; homebody; godless; trump; thus; speaking; driving; congress; gay; spacetime; mindset; worldbuilding; holy; google; marketplace; broke; fell; learned; signed; agreed; tom; forced; jack; acting; senate; institute; nor; one's; bass; funds; pastime; lee; stillborn; governor; vice; republican; peacetime; attorney; supreme; planned; matchmaking; godsend; safehouse; people's; ya; testing; figurehead; lay; ma; dying; passing; motherland; suicide; voting; icehouse; signpost; drunk; spoke; deathbed; bomb; don; understood; heaven; em; antimatter; sleeping; mining; crying; assets; today's; clique; prehistory; registered; clubs; protected; ford; miller; livestock; naked; plain; hop; bishop; log; ward; gene; divine; sacred; phoenix; boxing; sheriff; bore; mere; basin; confirmation; sheer; goddess; stun; crow; summit; bow; terror; terrorism; bullet; slavery; tobacco; barrel; cattle; strain; harbor; collar; brass; vessel; emperor; empire; monster; marine; retail; mechanical; agricultural; racial; literary; filling; threatening; compound; graphics; mentally; wing; nuclear; capital; weapon; troops; conflict; victim; violence; criminal; arrest; bond; republic; constitution; opposition; distribution; commit; approval; bureau; ministry; establishment; possession; regard; courage; notion; parental; oppression; eternity; devotion; heavenly; geology; hatch; spectator; paddle; mule; modem; arithmetic; gall; liberate; inhale; ration; saucer; tremble; wither; narrate; possessive; infinitive; participle; consonant; interviewee; addressee; doze; underpants; undress; seaweed; acknowledgment; diligent; maple; jade; moss; mankind; systematic; bark; genetics; murderer; oppression; nationalist; prosperity; idol; affection; animated; diameter; essence; orbit; submarine; straw; atomic; marble; feast; ape; flute; trumpet; turbulence; devastate; improper; fax; mustard; herd; ecological; abundant; objection; respectable; philosopher; gesture; hostel; magician; swear; curriculum; tank; preparation; academic
+start = починати | начинать
+anything = що-небудь; будь-що | что-нибудь; что угодно
+point = пункт, точка; суть | пункт, точка; суть
+hard = важкий, складний; твердий | трудный; твёрдый
+once = один раз; колись | один раз; однажды
+call = телефонувати; кликати | звонить; звать
+run = бігти, бігати | бежать, бегать
+everyone = усі, кожен | все, каждый
+kind = добрий; вид, тип | добрый; вид, тип
+health = здоров'я | здоровье
+hope = сподіватися; надія | надеяться; надежда
+early = рано; ранній | рано; ранний
+information = інформація | информация
+post = допис, пост | пост, запись
+ago = тому (десять років тому) | назад (десять лет назад)
+hand = рука (кисть) | рука (кисть)
+mind = розум; заперечувати | ум; возражать
+become = ставати | становиться
+true = правдивий; правда | верный; правда
+large = великий | большой
+girl = дівчина, дівчинка | девушка, девочка
+along = уздовж | вдоль
+anyone = хто-небудь, будь-хто | кто-нибудь, любой
+class = клас; заняття | класс; занятие
+past = минуле; повз | прошлое; мимо
+move = рухатися; переїжджати | двигаться; переезжать
+leave = іти, виїжджати; залишати | уходить, уезжать; оставлять
+stay = залишатися | оставаться
+either = або; також не | или; тоже не
+turn = повертати | поворачивать
+fire = вогонь; пожежа | огонь; пожар
+phone = телефон | телефон
+fun = весело; розвага | весело; веселье
+near = біля, близько | возле, близко
+behind = позаду, за | позади, за
+outside = надворі, зовні | на улице, снаружи
+fight = битися; сваритися | драться; ссориться
+fine = добре, гаразд | хорошо, в порядке
+date = дата; побачення | дата; свидание
+beautiful = красивий, гарний | красивый
+share = ділитися | делиться
+star = зірка | звезда
+break = ламати, розбивати; перерва | ломать, разбивать; перерыв
+event = подія, захід | событие, мероприятие
+present = подарунок | подарок
+wish = бажання; бажати | желание; желать
+guess = здогадуватися, вгадувати | угадывать; думать
+bank = банк | банк
+gold = золото | золото
+design = дизайн; проєктувати | дизайн; проектировать
+boy = хлопець, хлопчик | мальчик, парень
+hot = гарячий; спекотний | горячий; жаркий
+alone = сам, наодинці | один, в одиночестве
+cool = крутий; прохолодний | крутой; прохладный
+ground = земля | земля
+picture = картинка; фото | картинка; фото
+drive = водити машину; їхати | водить машину; ехать
+size = розмір | размер
+fast = швидкий; швидко | быстрый; быстро
+match = матч; пасувати | матч; подходить
+review = відгук; повторювати | отзыв; повторять
+enjoy = насолоджуватися | наслаждаться
+hair = волосся | волосы
+cover = накривати; обкладинка | накрывать; обложка
+pick = вибирати; збирати | выбирать; собирать
+sign = знак; підписувати | знак; подписывать
+bed = ліжко | кровать
+whose = чий | чей
+practice = практикуватися; тренування | практиковаться; тренировка
+table = стіл | стол
+straight = прямо | прямо
+card = картка; листівка | карточка; открытка
+box = коробка | коробка
+ball = м'яч | мяч
+note = записка, нотатка | записка, заметка
+tonight = сьогодні ввечері | сегодня вечером
+river = річка | река
+officer = офіцер; службовець | офицер; служащий
+cold = холодний; застуда | холодный; простуда
+eye = око | глаз
+store = магазин | магазин
+ice = лід | лёд
+join = приєднуватися | присоединяться
+quickly = швидко | быстро
+focus = зосереджуватися | сосредоточиться
+message = повідомлення | сообщение
+sale = розпродаж; продаж | распродажа; продажа
+fair = чесний, справедливий | честный, справедливый
+kid = дитина (розм.) | ребёнок (разг.)
+drop = впускати, упускати; крапля | ронять; капля
+clean = чистий; прибирати | чистый; убирать
+lady = жінка, пані | женщина, дама
+hurt = боліти; ранити | болеть; ранить
+dance = танцювати; танець | танцевать; танец
+wear = носити (одяг) | носить (одежду)
+fan = фанат; вентилятор | фанат; вентилятор
+beach = пляж | пляж
+parent = один із батьків | родитель
+luck = удача, щастя | удача, везение
+address = адреса | адрес
+grow = рости; вирощувати | расти; выращивать
+sit = сидіти; сідати | сидеть; садиться
+doctor = лікар | врач
+carry = нести | нести
+spot = місце; пляма | место; пятно
+shop = магазин | магазин
+interview = співбесіда; інтерв'ю | собеседование; интервью
+slow = повільний | медленный
+wonderful = чудовий | чудесный
+airport = аеропорт | аэропорт
+smart = розумний | умный
+ring = кільце, перстень; дзвонити | кольцо; звонить
+grade = оцінка; клас | оценка; класс
+camp = табір | лагерь
+birth = народження | рождение
+fly = літати | летать
+wake = прокидатися; будити | просыпаться; будить
+birthday = день народження | день рождения
+surprise = сюрприз; дивувати | сюрприз; удивлять
+corner = куточок, ріг | угол
+excited = схвильований, у захваті | взволнованный, в восторге
+medicine = ліки | лекарство
+arm = рука (від плеча до кисті) | рука (от плеча до кисти)
+flat = плаский, рівний | плоский, ровный
+kick = бити ногою | пинать, бить ногой
+mail = пошта | почта
+clothes = одяг | одежда
+rain = дощ | дождь
+bear = ведмідь | медведь
+boat = човен | лодка
+tired = утомлений | уставший
+terrible = жахливий | ужасный
+afraid = наляканий; боятися | испуганный; бояться
+jump = стрибати | прыгать
+exercise = вправа; тренуватися | упражнение; тренироваться
+shopping = покупки | покупки
+hole = дірка | дырка
+holiday = свято; відпустка | праздник; отпуск
+cook = готувати; кухар | готовить; повар
+bird = птах, пташка | птица
+shirt = сорочка | рубашка
+chicken = курка | курица
+bowl = миска | миска
+cream = вершки; крем | сливки; крем
+blow = дути | дуть
+bell = дзвін, дзвоник | колокол, звонок
+fruit = фрукти | фрукты
+excuse = вибачати; відмовка | извинять; отговорка
+circle = коло | круг
+hat = капелюх, шапка | шляпа, шапка
+paint = малювати, фарбувати; фарба | рисовать, красить; краска
+singer = співак, співачка | певец, певица
+shower = душ | душ
+celebrate = святкувати | праздновать
+soccer = футбол | футбол
+pants = штани | брюки, штаны
+leaf = листок | лист
+skill = навичка, уміння | навык, умение
+lesson = урок | урок
+bath = ванна | ванна
+pizza = піца | пицца
+desk = письмовий стіл | письменный стол
+cloth = тканина | ткань
+ugly = потворний | уродливый
+mum = мама | мама
+butter = вершкове масло | сливочное масло
+pray = молитися | молиться
+coat = пальто | пальто
+delicious = смачний | вкусный
+tooth = зуб | зуб
+cartoon = мультфільм | мультфильм
+garbage = сміття | мусор
+rat = щур | крыса
+potato = картопля | картофель
+airplane = літак | самолёт
+notebook = зошит, блокнот | тетрадь, блокнот
+biscuit = печиво | печенье
+business = бізнес, справа | бизнес, дело
+speech = промова | речь
+photo = фото | фото
+factory = завод, фабрика | завод, фабрика
+too = теж; занадто | тоже; слишком
+case = випадок; справа | случай; дело
+mean = означати; мати на увазі | значить; иметь в виду
+order = замовляти; порядок | заказывать; порядок
+line = черга; лінія | очередь; линия
+open = відкривати; відкритий | открывать; открытый
+course = курс | курс
+nice = приємний, милий | приятный, милый
+wait = чекати | ждать
+watch = дивитися; годинник | смотреть; часы
+light = світло; легкий | свет; лёгкий
+check = перевіряти; рахунок | проверять; счёт
+building = будівля | здание
+type = тип; друкувати | тип; печатать
+hear = чути | слышать
+result = результат | результат
+movie = фільм | фильм
+meeting = зустріч, нарада | встреча, совещание
+step = крок; сходинка | шаг; ступенька
+key = ключ | ключ
+walk = іти пішки; прогулянка | идти пешком; прогулка
+difficult = складний, важкий | трудный
+goal = мета; гол | цель; гол
+piece = шматок | кусок
+funny = смішний, кумедний | смешной, забавный
+station = станція, вокзал | станция, вокзал
+travel = подорожувати | путешествовать
+train = потяг | поезд
+ship = корабель | корабль
+imagine = уявляти | представлять
+finish = закінчувати | заканчивать
+touch = торкатися | трогать
+choose = вибирати | выбирать
+dream = сон; мріяти | сон; мечтать
+famous = відомий | известный
+worry = хвилюватися | волноваться
+throw = кидати | бросать
+push = штовхати | толкать
+bag = сумка | сумка
+gift = подарунок | подарок
+map = карта, мапа | карта
+farm = ферма | ферма
+driver = водій | водитель
+magazine = журнал | журнал
+favourite = улюблений | любимый
+angry = сердитий, злий | сердитый, злой
+lunch = обід | обед
+kitchen = кухня | кухня
+ticket = квиток | билет
+careful = обережний | осторожный
+bottle = пляшка | бутылка
+yard = двір | двор
+tool = інструмент | инструмент
+rice = рис | рис
+noise = шум | шум
+hide = ховати; ховатися | прятать; прятаться
+wash = мити; прати | мыть; стирать
+pet = домашня тварина | домашнее животное
+grandmother = бабуся | бабушка
+flower = квітка | цветок
+theater = театр | театр
+toilet = туалет | туалет
+piano = піаніно | пианино
+toy = іграшка | игрушка
+couch = диван | диван
+soup = суп | суп
+bucket = відро | ведро
+bean = квасоля | фасоль
+towel = рушник | полотенце
+umbrella = парасоля | зонт
+tomato = помідор | помидор
+sailor = моряк | моряк
+shy = сором'язливий | застенчивый
+bill = рахунок; купюра | счёт; купюра
+last = останній; минулий | последний; прошлый
+used = вживаний; використаний | подержанный; использованный
+state = штат; стан | штат; состояние
+company = компанія, фірма | компания, фирма
+enough = достатньо | достаточно
+support = підтримувати; підтримка | поддерживать; поддержка
+power = сила; влада; струм | сила; власть; электричество
+though = хоча | хотя
+actually = насправді | на самом деле
+within = протягом; у межах | в течение; в пределах
+bit = трошки, шматочок (a bit) | немножко, кусочек (a bit)
+saying = приказка, прислів'я | поговорка, пословица
+hit = ударити; влучити | ударить; попасть
+human = людський; людина | человеческий; человек
+police = поліція | полиция
+deal = угода | сделка
+rather = радше; доволі | скорее; довольно
+quite = доволі | довольно
+himself = сам, себе (він) | сам, себя (он)
+clear = ясний, зрозумілий | ясный, понятный
+across = через, на той бік | через, на другую сторону
+running = біг | бег
+land = земля; приземлятися | земля; приземляться
+account = акаунт; рахунок | аккаунт; счёт
+record = рекорд; записувати | рекорд; записывать
+perfect = ідеальний | идеальный
+lead = вести; очолювати | вести; возглавлять
+film = фільм | фильм
+view = краєвид; погляд | вид; взгляд
+private = приватний, особистий | частный, личный
+return = повертатися; повертати | возвращаться; возвращать
+themselves = самі, себе (вони) | сами, себя (они)
+certain = певний; упевнений | определённый; уверенный
+original = оригінальний, первісний | оригинальный, первоначальный
+follow = іти слідом; стежити | следовать; подписываться
+fall = падати; осінь (амер.) | падать; осень (амер.)
+trust = довіряти; довіра | доверять; доверие
+trade = торгівля | торговля
+send = надсилати | отправлять
+complete = закінчити; повний | закончить; полный
+oil = олія; нафта | масло; нефть
+itself = сам, себе (воно) | само, себя (оно)
+lose = губити; програвати | терять; проигрывать
+born = народжений (to be born — народитися) | рождённый (to be born — родиться)
+release = випускати; випуск | выпускать; выпуск
+die = помирати | умирать
+safe = безпечний | безопасный
+crazy = божевільний | сумасшедший
+popular = популярний | популярный
+earth = Земля; ґрунт | Земля; почва
+truth = правда | правда
+professional = професійний; професіонал | профессиональный; профессионал
+specific = конкретний | конкретный
+response = відповідь | ответ
+weight = вага | вес
+track = доріжка; трек | дорожка; трек
+gas = бензин (амер.); газ | бензин (амер.); газ
+addition = додавання; доповнення | сложение; дополнение
+expect = очікувати | ожидать
+cross = переходити; хрест | переходить; крест
+search = шукати; пошук | искать; поиск
+regular = звичайний; регулярний | обычный; регулярный
+fit = бути до розміру; у формі | подходить по размеру; в форме
+material = матеріал | материал
+degree = ступінь; диплом; градус | степень; диплом; градус
+reach = діставатися, досягати | добираться, достигать
+wonder = цікавитися, думати (I wonder) | интересоваться, думать (I wonder)
+lack = брак, нестача | нехватка
+purpose = мета | цель
+flight = рейс, політ | рейс, полёт
+heat = спека; нагрівати | жара; нагревать
+freedom = свобода | свобода
+traffic = затори, рух машин | пробки, движение машин
+serve = подавати; обслуговувати | подавать; обслуживать
+lie = брехати; лежати | лгать; лежать
+solution = рішення; розчин | решение; раствор
+separate = окремий; розділяти | отдельный; разделять
+spread = поширювати; намазувати | распространять; намазывать
+apply = подавати заявку; застосовувати | подавать заявку; применять
+trouble = клопіт, проблема | неприятность, проблема
+decide = вирішувати | решать
+influence = вплив; впливати | влияние; влиять
+apart = окремо, нарізно | отдельно, врозь
+patient = пацієнт; терплячий | пациент; терпеливый
+boss = бос, начальник | начальник
+fix = лагодити | чинить
+roll = котити; булочка | катить; булочка
+marry = одружитися | жениться, выйти замуж
+electric = електричний | электрический
+ill = хворий | больной
+mix = змішувати | смешивать
+suit = костюм; пасувати | костюм; подходить
+labour = праця | труд
+native = рідний; корінний | родной; коренной
+express = висловлювати | выражать
+weak = слабкий | слабый
+pack = пакувати | упаковывать
+fault = провина; дефект | вина; дефект
+opposite = протилежний; навпроти | противоположный; напротив
+upset = засмучений | расстроенный
+gender = стать | пол, гендер
+favor = послуга, ласка | услуга, одолжение
+tip = порада; чайові | совет; чаевые
+raw = сирий | сырой
+chest = груди | грудь
+lock = замикати; замок | запирать; замок
+tie = краватка; зав'язувати | галстук; завязывать
+fee = плата, внесок | плата, взнос
+graduate = закінчити (школу, університет) | закончить (школу, университет)
+bush = кущ | куст
+shock = шок | шок
+adventure = пригода | приключение
+fiction = художня література | художественная литература
+horror = жах (жанр) | ужас, ужасы (жанр)
+remote = віддалений; пульт | удалённый; пульт
+string = мотузка; струна | верёвка; струна
+abroad = за кордоном | за границей
+entrance = вхід | вход
+cricket = крикет | крикет
+seed = насінина | семечко
+fighter = боєць | боец
+slide = гірка; слайд | горка; слайд
+globe = глобус; земна куля | глобус; земной шар
+injure = поранити, травмувати | ранить, травмировать
+sink = раковина; тонути | раковина; тонуть
+bug = жучок; збій | жучок; сбой
+occupation = професія | профессия
+bored = знуджений | скучающий
+shine = сяяти | сиять
+treasure = скарб | сокровище
+gentle = лагідний, ніжний | мягкий, нежный
+creature = істота | существо
+ham = шинка | ветчина
+flour = борошно | мука
+stamp = марка; штамп | марка; штамп
+bury = ховати, закопувати | хоронить, закапывать
+drill = дриль; свердлити | дрель; сверлить
+advise = радити | советовать
+meter = метр; лічильник | метр; счётчик
+beg = благати | умолять
+oven = духовка | духовка
+fork = виделка | вилка
+semester = семестр | семестр
+toast = тост, грінка; тост (за здоров'я) | тост, гренка; тост (за здоровье)
+wool = вовна | шерсть
+receipt = чек | чек
+swallow = ковтати | глотать
+stair = сходинка | ступенька
+sweater = светр | свитер
+skate = кататися на ковзанах | кататься на коньках
+cereal = пластівці | хлопья
+thirsty = спраглий (I'm thirsty — хочу пити) | испытывающий жажду (I'm thirsty — хочу пить)
+perfume = парфуми | духи
+cupboard = шафка (кухонна) | шкафчик (кухонный)
+sunflower = соняшник | подсолнух
+area = район, місцевість | район, местность
+avoid = уникати | избегать
+century = століття | век
+rope = мотузка | верёвка
+likely = імовірно | вероятно
+communication = спілкування | общение
+change = здача (решта); зміна | сдача; изменение
+season = пора року; сезон | время года; сезон
+comma = кома | запятая
+term = термін; семестр | термин; семестр
+rest = відпочивати; решта | отдыхать; остаток
+worth = вартий | стоящий (сколько-то)
+amazing = дивовижний, чудовий | удивительный, потрясающий
+currently = зараз, наразі | сейчас
+race = перегони | гонка
+charge = заряджати; брати плату | заряжать; брать плату
+content = зміст, контент | содержание, контент
+individual = окремий, індивідуальний | отдельный, индивидуальный
+none = жоден | ни один
+property = майно, нерухомість | имущество, недвижимость
+active = активний | активный
+insurance = страховка | страховка
+engineering = інженерія | инженерное дело
+agreement = угода, згода | соглашение, согласие
+otherwise = інакше | иначе
+foot = стопа, нога | ступня, нога
+cell = клітина; камера | клетка; камера
+location = місце розташування | местоположение
+application = заява; застосунок | заявление; приложение
+app = застосунок | приложение
+demand = попит; вимагати | спрос; требовать
+mental = психічний, розумовий | психический, умственный
+benefit = користь, перевага | польза, преимущество
+rise = підніматися, зростати | подниматься, расти
+option = варіант | вариант
+spirit = дух | дух
+firm = твердий; фірма | твёрдый; фирма
+van = мікроавтобус, фургон | микроавтобус, фургон
+aware = обізнаний (be aware — усвідомлювати) | осведомлённый (be aware — осознавать)
+prove = доводити | доказывать
+journal = щоденник; науковий журнал | дневник; научный журнал
+guide = гід; посібник | гид; руководство
+volume = гучність; об'єм | громкость; объём
+injury = травма | травма
+treat = частувати; лікувати | угощать; лечить
+variety = різноманіття | разнообразие
+failure = невдача | неудача
+duty = обов'язок | обязанность, долг
+joint = спільний; суглоб | совместный; сустав
+remove = прибирати, видаляти | убирать, удалять
+update = оновлювати; оновлення | обновлять; обновление
+launch = запускати | запускать
+shortcut = короткий шлях | короткий путь
+platform = платформа | платформа
+appeal = подобатися; апеляція | привлекать; апелляция
+entry = вхід; запис | вход; запись
+announce = оголошувати | объявлять
+nonsense = дурниця | ерунда
+sidewalk = тротуар | тротуар
+vision = зір; бачення | зрение; видение
+surgery = операція | операция
+incredible = неймовірний | невероятный
+giant = велетенський | гигантский
+struggle = насилу справлятися; боротися | с трудом справляться; бороться
+switch = перемикати; вимикач | переключать; выключатель
+reserve = бронювати | бронировать
+facility = заклад, приміщення | учреждение, помещение
+deserve = заслуговувати | заслуживать
+prize = приз | приз
+instance = приклад (for instance — наприклад) | пример (for instance — например)
+recovery = одужання | выздоровление
+assume = припускати | предполагать
+mess = безлад | беспорядок
+bunch = купа; пучок | куча; пучок
+employment = робота, зайнятість | работа, занятость
+object = предмет | предмет
+exclusive = ексклюзивний | эксклюзивный
+promote = просувати; підвищувати | продвигать; повышать
+severe = тяжкий, серйозний | тяжёлый, серьёзный
+origin = походження | происхождение
+loud = гучний | громкий
+broad = широкий | широкий
+blind = сліпий | слепой
+recognize = упізнавати | узнавать
+defeat = перемогти; поразка | победить; поражение
+aim = мета; прагнути | цель; стремиться
+exact = точний | точный
+rid = (get rid of) позбутися | (get rid of) избавиться
+steam = пара | пар
+contain = містити | содержать
+outstanding = видатний, чудовий | выдающийся
+stable = стабільний | стабильный
+complicated = складний | сложный
+relative = родич | родственник
+poverty = бідність | бедность
+passion = пристрасть, захоплення | страсть, увлечение
+charity = благодійність | благотворительность
+trash = сміття (амер.) | мусор (амер.)
+intend = мати намір | намереваться
+wire = дріт | провод
+soil = ґрунт | почва
+comfort = комфорт; утішати | комфорт; утешать
+aspect = аспект | аспект
+decline = відхиляти; спад | отклонять; спад
+conclusion = висновок | вывод
+nowhere = ніде; нікуди | нигде; никуда
+fitness = фітнес, гарна форма | фитнес, хорошая форма
+pace = темп | темп
+occasion = нагода, випадок | случай, повод
+privacy = приватність | личное пространство
+objective = мета; об'єктивний | цель; объективный
+expand = розширювати | расширять
+contribute = робити внесок | вносить вклад
+inspire = надихати | вдохновлять
+prominent = відомий, помітний | известный, заметный
+tissue = паперова серветка | бумажная салфетка
+cure = ліки; виліковувати | лекарство; вылечивать
+craft = ремесло | ремесло
+worthy = вартий | достойный
+pin = шпилька; закріпити | булавка; закрепить
+volunteer = волонтер | волонтёр
+dedicate = присвячувати | посвящать
+judgment = судження | суждение
+moderate = помірний | умеренный
+clip = кліп; скріпка | клип; скрепка
+shelter = притулок | приют
+usage = використання | использование
+useless = марний, непотрібний | бесполезный
+departure = відправлення | отправление
+twist = крутити | крутить
+excess = надлишок | излишек
+preserve = зберігати | сохранять
+excitement = хвилювання, захват | волнение, восторг
+determination = рішучість | решительность
+bubble = бульбашка | пузырь
+scratch = дряпати | царапать
+crop = урожай | урожай
+lean = спиратися; худорлявий | прислоняться; худощавый
+plug = вилка (електрична), затичка | вилка (электрическая), затычка
+stressed = у стресі | в стрессе
+phenomenon = явище | явление
+workshop = майстер-клас; майстерня | мастер-класс; мастерская
+cancel = скасовувати | отменять
+threat = загроза | угроза
+approve = схвалювати | одобрять
+poison = отрута | яд
+rage = лють | ярость
+disappoint = розчаровувати | разочаровывать
+reject = відмовляти, відхиляти | отказывать, отклонять
+sponsor = спонсор | спонсор
+sore = болючий (sore throat — болить горло) | больной (sore throat — болит горло)
+needle = голка | игла
+caution = обережність | осторожность
+puzzle = головоломка, пазл | головоломка, пазл
+tin = бляшанка; олово | жестяная банка; олово
+upload = завантажувати (в інтернет) | загружать (в интернет)
+arrange = організовувати, домовлятися | организовывать, договариваться
+- monk; wax; debris; sphere; liberation; nationalist; monument; emerge; cod; dynasty; abundance; referee; ivory; carriage; spiral; constitute; hut; notorious; govern; electron; tornado; despair; endure; certainty; absorb; tick; seize; coffin; oppression; phantom; inhabitant; vein; complement; conquer; prohibition; extinction; deed; vain; sorrow; tile; razor; calf; capsule; irregular; harness; molecule; earnest; comet; gorilla; organism; nucleus; columnist; haunt; dissolve; swollen; shameful; hardship; endanger; favourable; fragment; telegram; distinctly; parachute; boast; diligence; teller; gravy; proclaim; applaud; unfold; settler; enclose; swarm; mourn; limp; cultivate; stumble; chronological; arithmetic; deprive; lessen; biochemistry; westward; accustom; vowel; mend; fright; jug; illuminate; enrich; chariot; wasteful; oppress; nectar; mathematician; prefix; superstition; carton; pronoun; astronomer; fondness; paralyze; reunification; purify; suffix; nervousness; uninterested; pollutant; motionless; calmness; penniless; scold; tracksuit; aborigine; glint; preposition; adverb; sundial; adverbial; geographical; sword; choir; diver; beaver; lorry; skeleton; eternal; miserable; merchant; mineral; horn; organ; arrow; liver; collapse; animation; carpet; bless; simultaneously; substitute; partial; loyalty; acceptance; paradise; warrior; deadly; scholarship; patrol; inspection; acquire; miracle; separation; guilt; cabin; proportion; horizon; blessing; hatred; shallow; remainder; ladder; occupy; possess; disk; formally; survivor; deaf; steep; construct; disable; absent; suspicion; tendency; circular; classify; countless; punish; meditation; internationally; exploration; coastal; conscious; crush; continuous; radiation; pipe; pole; pump; powder; controversial; invasion; syndrome; canal; explosion; tension; generate; expose; transformation; creator; resist; prisoner; dealer; surround; emphasis; mutual; declare; accuracy; wound; spiritual; insane; poetry; broadcast; layer; hire; bishop; experiment; regulation; combine; agriculture; destruction; glory; strip; cotton; consumption; absence; punishment; genetic; principle; extend; requirement; priest; satellite; infection; residential; precious; virtual; aggressive; apparent; humanity; desperate; discrimination; laboratory; steady; agenda; dramatic; establishment; minority; capture; strategic; prayer; virus; rank; protest; flash; formula; producer; moral; superior; element; immigration; extent; trail; offensive; historic; vast; settlement; coal; hunt; suspect; conduct; witness; swear; fantasy; democracy; brief; existence; depth; maintenance; electronic; absolute; incident; shame; consumer; severe; frequently; competitive; category; transportation; permanent; representative; tournament; cycle; extreme; assistance; definition; republic; resource; guilty; conservative; desire; essential; stream; selection; minor; signal; mayor; relatively; regarding; era; grant; debt; launch; steel; capacity; massive; entirely; regional; industrial; initial; session; presence; victory; democratic; investigation; iron; edge; length; institute; authority; gain; soul; foundation; fund; basis; mass; mission; economy; politics; theory; professor; disease; analysis; organization; independent; civil; majority; annual; global; justice; turnout; region; district; growth; army; election; legal; economic; central; management; industry; process; policy; president; service; security; headline
+reservation = бронювання | бронирование
+stare = витріщатися, пильно дивитися | пристально смотреть, уставиться
+dull = нудний; тьмяний | скучный; тусклый
+spice = спеція, прянощі | специя, пряность
+motive = мотив | мотив
+jar = банка (скляна) | банка (стеклянная)
+shortage = брак, нестача | нехватка
+alcoholic = алкогольний | алкогольный
+arise = виникати | возникать
+vet = ветеринар | ветеринар
+sensation = відчуття | ощущение
+relaxing = розслабливий, приємний | расслабляющий
+gossip = плітки; пліткувати | сплетни; сплетничать
+attachment = вкладення (у листі) | вложение (в письме)
+vague = нечіткий, розмитий | нечёткий, расплывчатый
+messy = безладний, неохайний | неряшливый, в беспорядке
+curtain = штора, завіса | штора, занавеска
+booking = бронювання | бронирование
+revise = повторювати (матеріал) | повторять (материал)
+tasty = смачний | вкусный
+ingredient = інгредієнт | ингредиент
+shave = голитися | бриться
+breakthrough = прорив | прорыв
+nap = короткий сон (take a nap — подрімати) | короткий сон (take a nap — вздремнуть)
+spoil = псувати; балувати | портить; баловать
+hesitate = вагатися | колебаться
+stall = кіоск, прилавок | киоск, прилавок
+overwhelm = перевантажувати, приголомшувати | перегружать, ошеломлять
+vegetarian = вегетаріанець; вегетаріанський | вегетарианец; вегетарианский
+definite = певний, чіткий | определённый, чёткий
+faint = знепритомніти; слабкий | упасть в обморок; слабый
+strawberry = полуниця | клубника
+choke = вдавитися, задихатися | подавиться, задыхаться
+stubborn = упертий | упрямый
+jumper = светр, джемпер | свитер, джемпер
+dusty = запилений | пыльный
+fetch = сходити й принести | сходить и принести
+damp = вологий, сирий | влажный, сырой
+interrupt = перебивати, переривати | перебивать, прерывать
+cushion = диванна подушка | диванная подушка
+similarity = схожість, подібність | сходство
+lettuce = салат (листя) | салат (листья)
+fluent = вільний (про мову) | свободный (о языке)
+chemist = хімік; аптекар | химик; аптекарь
+irritate = дратувати | раздражать
+imitate = наслідувати | подражать
+handkerchief = носова хустинка | носовой платок
+brainstorming = мозковий штурм | мозговой штурм
+talkative = балакучий | разговорчивый
+part-time = на неповний день | на неполный день
+decision = рішення | решение
+fur = хутро; шерсть (тварини) | мех; шерсть (животного)
+mailbox = поштова скринька | почтовый ящик
+immediately = негайно | немедленно
+bathe = купати; купатися | купать; купаться
+ironing = прасування | глажка
+-- march; self; smith; saw; thanks; was; were; o'clock; yeah; points; won; wend; felt; hey; datum; blackout; backwater; outhouse; lookalike; storey; gameplay; waiting; allowed; developed; yourselves; being; frank; bay; ray; trump; gay; sex; tom; jack; lee; em; ma; ya; ford; miller; google; phoenix; congress; senate; republican; democratic; supreme; godless; godsend; spacetime; mindset; worldbuilding; people's; one's; today's; don; spoke; fell; broke; learned; signed; agreed; forced; planned; registered; protected; understood; acting; crying; dying; passing; speaking; testing; voting; filling; mining; sleeping; clubs; figurehead; standpoint; safehouse; icehouse; deathbed; stillborn; motherland; homebody; turnout; takeoff; clique; prehistory; antimatter; matchmaking; peacetime; hop; chimpanzee; superstar; cola; mule; gall; ape; ma; bass; vice; sheriff; crow; hey; aborigine; glint; addressee; adverbial; sundial; modem; fax; arithmetic; cassette; telegram; teller; courgette; schoolchild; headteacher; kilo; granny; marvelous; colorful; nationalist; heavenly; cooler; script; ward; grave; bow; log; strain; compound; lord; till; whom; till; whore
++ A1 | thanks | дякую | спасибо
++ A1 | cinema | кінотеатр | кинотеатр
++ A1 | hers | її (належить їй) | её (принадлежит ей)
++ A1 | ours | наш (належить нам) | наш (принадлежит нам)
++ A1 | mine | мій (належить мені) | мой (принадлежит мне)
++ A1 | war | війна | война
++ A1 | peace | мир, спокій | мир, покой
++ A1 | king | король | король
++ A1 | miss | сумувати за; пропустити | скучать по; пропустить
++ A1 | board | дошка | доска
++ A1 | foreign | іноземний | иностранный
++ A1 | story | історія, розповідь | история, рассказ
++ A1 | website | вебсайт | сайт
++ A1 | rose | троянда | роза
++ A1 | hall | коридор, хол; зала | коридор, холл; зал
++ A1 | paragraph | абзац | абзац
++ A2 | matter | мати значення; проблема | иметь значение; проблема
++ A2 | article | стаття | статья
++ A2 | coach | тренер; автобус (міжміський) | тренер; автобус (междугородний)
++ A2 | leader | лідер, керівник | лидер, руководитель
++ A2 | section | розділ, відділ | раздел, отдел
++ A2 | site | місце; сайт | место; сайт
++ A2 | survey | опитування | опрос
++ A2 | code | код | код
++ A2 | everyday | повсякденний | повседневный
++ A2 | following | наступний | следующий
++ A2 | block | квартал; блокувати | квартал; блокировать
++ A2 | vote | голосувати | голосовать
++ A2 | period | період | период
++ A2 | kill | убивати | убивать
++ A2 | palace | палац | дворец
++ A2 | drum | барабан | барабан
++ A2 | reporter | репортер | репортёр
++ A2 | bone | кістка | кость
++ A2 | closed | зачинений | закрытый
++ A2 | government | уряд | правительство
++ A2 | thought | думка | мысль
++ A2 | control | контролювати | контролировать
++ A2 | member | член, учасник | член, участник
++ A2 | national | національний | национальный
++ A2 | issue | питання, проблема | вопрос, проблема
++ A2 | base | основа; база | основа; база
++ A2 | pass | скласти (іспит); передати | сдать (экзамен); передать
++ A2 | training | навчання, тренування | обучение, тренировка
++ A2 | death | смерть | смерть
++ A2 | dead | мертвий | мёртвый
++ A2 | attack | напад; нападати | нападение; нападать
++ A2 | title | назва | название
++ A2 | blood | кров | кровь
++ A2 | mark | оцінка; позначати | оценка; отмечать
++ A2 | rock | скеля, камінь; рок | скала, камень; рок
++ A2 | extra | додатковий | дополнительный
++ A2 | mad | злий; божевільний | злой; сумасшедший
++ A2 | shut | зачиняти | закрывать
++ A2 | drawing | малюнок | рисунок
++ A2 | singing | спів | пение
++ A2 | writing | письмо (навичка) | письмо (навык)
++ A2 | missing | зниклий, відсутній | пропавший, отсутствующий
++ A2 | female | жіночий | женский
++ A2 | male | чоловічий | мужской
++ A2 | chemical | хімічний; хімічна речовина | химический; химическое вещество
++ A2 | adjective | прикметник | прилагательное
++ A2 | noun | іменник | существительное
++ A2 | verb | дієслово | глагол
++ A2 | pronunciation | вимова | произношение
++ A2 | kilogram | кілограм | килограмм
++ A2 | kilometre | кілометр | километр
++ A2 | litre | літр | литр
++ A2 | centimetre | сантиметр | сантиметр
++ A2 | escalator | ескалатор | эскалатор
++ A2 | tights | колготки | колготки
++ A2 | clown | клоун | клоун
++ A2 | sleepless | безсонний | бессонный
++ A2 | statue | статуя | статуя
++ A2 | golf | гольф | гольф
++ A2 | training | тренування, навчання | тренировка, обучение
++ A2 | motorway | автострада (брит.) | автомагистраль (брит.)
++ A2 | roundabout | кільце (на дорозі) | кольцо (на дороге)
++ A2 | aisle | прохід (у літаку, магазині) | проход (в самолёте, магазине)
++ B1 | official | офіційний | официальный
++ B1 | political | політичний | политический
++ B1 | society | суспільство | общество
++ B1 | effect | ефект, наслідок | эффект, последствие
++ B1 | evidence | докази | доказательства
++ B1 | structure | структура, будова | структура, строение
++ B1 | production | виробництво | производство
++ B1 | attempt | спроба; намагатися | попытка; пытаться
++ B1 | target | ціль | цель
++ B1 | generation | покоління | поколение
++ B1 | feature | особливість, функція | особенность, функция
++ B1 | independence | незалежність | независимость
++ B1 | championship | чемпіонат | чемпионат
++ B1 | court | суд; корт | суд; корт
++ B1 | force | сила; змушувати | сила; заставлять
++ B1 | range | діапазон, асортимент | диапазон, ассортимент
++ B1 | claim | стверджувати | утверждать
++ B1 | chairman | голова (зборів, правління) | председатель
++ B1 | murder | убивство | убийство
++ B1 | drug | ліки; наркотик | лекарство; наркотик
++ B1 | backstory | передісторія | предыстория
++ B1 | willpower | сила волі | сила воли
++ B1 | host | господар; ведучий | хозяин; ведущий
++ B1 | nation | нація, народ | нация, народ
++ B1 | apparently | мабуть, схоже | видимо, похоже
++ B1 | association | асоціація, спілка | ассоциация, объединение
++ B1 | envy | заздрити; заздрість | завидовать; зависть
++ B1 | greedy | жадібний | жадный
++ B1 | ancestor | предок | предок
++ B1 | affair | справа; роман | дело; роман
++ B1 | endangered | під загрозою зникнення | под угрозой исчезновения
++ B1 | president | президент | президент
++ B1 | policy | політика (правила) | политика (правила)
++ B1 | process | процес | процесс
++ B1 | service | обслуговування, послуга | обслуживание, услуга
++ B1 | security | безпека, охорона | безопасность, охрана
++ B1 | industry | промисловість, галузь | промышленность, отрасль
++ B1 | management | керівництво, управління | руководство, управление
++ B1 | central | центральний | центральный
++ B1 | economic | економічний | экономический
++ B1 | legal | законний, правовий | законный, правовой
++ B1 | election | вибори | выборы
++ B1 | army | армія | армия
++ B1 | district | район | район
++ B1 | growth | зростання | рост
++ B1 | region | регіон | регион
++ B1 | justice | справедливість | справедливость
++ B1 | global | глобальний | глобальный
++ B1 | annual | щорічний | ежегодный
++ B1 | majority | більшість | большинство
++ B1 | independent | незалежний, самостійний | независимый, самостоятельный
++ B1 | organization | організація | организация
++ B1 | analysis | аналіз | анализ
++ B1 | disease | хвороба | болезнь
++ B1 | professor | професор | профессор
++ B1 | theory | теорія | теория
++ B1 | economy | економіка | экономика
++ B1 | politics | політика | политика
++ B1 | mission | місія, завдання | миссия, задание
++ B1 | mass | маса | масса
++ B1 | fund | фонд; фінансувати | фонд; финансировать
++ B1 | soul | душа | душа
++ B1 | authority | влада, орган влади | власть, орган власти
++ B1 | gain | здобувати, набирати | получать, набирать
++ B1 | institute | інститут | институт
++ B1 | length | довжина | длина
++ B1 | edge | край | край
++ B1 | iron | праска; залізо | утюг; железо
++ B1 | investigation | розслідування | расследование
++ B1 | victory | перемога | победа
++ B1 | session | сеанс, заняття | сеанс, занятие
++ B1 | entirely | повністю | полностью
++ B1 | massive | величезний | огромный
++ B1 | steel | сталь | сталь
++ B1 | launch | запускати; запуск | запускать; запуск
++ B1 | debt | борг | долг
++ B1 | grant | грант; надавати | грант; предоставлять
++ B1 | era | епоха | эпоха
++ B1 | relatively | відносно | относительно
++ B1 | mayor | мер | мэр
++ B1 | minor | незначний | незначительный
++ B1 | selection | вибір, добірка | выбор, подборка
++ B1 | stream | струмок; потік | ручей; поток
++ B1 | essential | необхідний, головний | необходимый, главный
++ B1 | desire | бажання | желание
++ B1 | conservative | консервативний | консервативный
++ B1 | guilty | винний | виновный
++ B1 | resource | ресурс | ресурс
++ B1 | assistance | допомога | помощь
++ B1 | definition | визначення | определение
++ B1 | extreme | екстремальний, крайній | экстремальный, крайний
++ B1 | tournament | турнір | турнир
++ B1 | representative | представник | представитель
++ B1 | permanent | постійний | постоянный
++ B1 | transportation | транспорт, перевезення | транспорт, перевозка
++ B1 | category | категорія | категория
++ B1 | competitive | конкурентний, азартний | конкурентный, соревновательный
++ B1 | frequently | часто | часто
++ B1 | consumer | споживач | потребитель
++ B1 | shame | сором; шкода | стыд; жалость
++ B1 | incident | інцидент, випадок | инцидент, случай
++ B1 | electronic | електронний | электронный
++ B1 | maintenance | техобслуговування | техобслуживание
++ B1 | depth | глибина | глубина
++ B1 | existence | існування | существование
++ B1 | brief | короткий | краткий
++ B1 | democracy | демократія | демократия
++ B1 | fantasy | фантазія; фентезі | фантазия; фэнтези
++ B1 | witness | свідок | свидетель
++ B1 | suspect | підозрювати; підозрюваний | подозревать; подозреваемый
++ B1 | hunt | полювати | охотиться
++ B1 | coal | вугілля | уголь
++ B1 | vast | величезний, неосяжний | огромный, необъятный
++ B1 | historic | історичний (важливий) | исторический (важный)
++ B1 | trail | стежка | тропа
++ B1 | victim | жертва, потерпілий | жертва, пострадавший
++ B1 | violence | насильство | насилие
++ B1 | criminal | злочинець | преступник
++ B1 | conflict | конфлікт | конфликт
++ B1 | arrest | арештувати | арестовать
++ B1 | weapon | зброя | оружие
++ B1 | capital | столиця; капітал | столица; капитал
++ B1 | monster | чудовисько | чудовище
++ B1 | immigration | імміграція | иммиграция
++ B1 | element | елемент | элемент
++ B1 | moral | моральний; мораль | моральный; мораль
++ B1 | producer | продюсер; виробник | продюсер; производитель
++ B1 | formula | формула | формула
++ B1 | flash | спалах | вспышка
++ B1 | protest | протест | протест
++ B1 | rank | місце (в рейтингу), звання | место (в рейтинге), звание
++ B1 | virus | вірус | вирус
++ B1 | capture | схопити, зафіксувати | схватить, запечатлеть
++ B1 | minority | меншість | меньшинство
++ B1 | dramatic | драматичний, різкий | драматический, резкий
++ B1 | agenda | порядок денний | повестка дня
++ B1 | steady | сталий, рівномірний | устойчивый, равномерный
++ B1 | laboratory | лабораторія | лаборатория
++ B1 | discrimination | дискримінація | дискриминация
++ B1 | desperate | відчайдушний | отчаянный
++ B1 | humanity | людство; людяність | человечество; человечность
++ B1 | aggressive | агресивний | агрессивный
++ B1 | virtual | віртуальний | виртуальный
++ B1 | precious | дорогоцінний | драгоценный
++ B1 | satellite | супутник | спутник
++ B1 | requirement | вимога | требование
++ B1 | extend | продовжувати, подовжувати | продлевать
++ B1 | principle | принцип | принцип
++ B1 | genetic | генетичний | генетический
++ B1 | punishment | покарання | наказание
++ B1 | absence | відсутність | отсутствие
++ B1 | consumption | споживання | потребление
++ B1 | cotton | бавовна | хлопок
++ B1 | destruction | руйнування | разрушение
++ B1 | agriculture | сільське господарство | сельское хозяйство
++ B1 | experiment | експеримент | эксперимент
++ B1 | combine | поєднувати | сочетать
++ B1 | regulation | правило, норма | правило, норма
++ B1 | hire | наймати; орендувати | нанимать; брать напрокат
++ B1 | layer | шар | слой
++ B1 | broadcast | трансляція; транслювати | трансляция; транслировать
++ B1 | poetry | поезія | поэзия
++ B1 | insane | божевільний | безумный
++ B1 | wound | рана | рана
++ B1 | accuracy | точність | точность
++ B1 | declare | оголосити; декларувати | объявить; декларировать
++ B1 | mutual | взаємний | взаимный
++ B1 | emphasis | наголос, акцент | акцент, упор
++ B1 | surround | оточувати | окружать
++ B1 | prisoner | в'язень | заключённый
++ B1 | resist | чинити опір, утриматися | сопротивляться, удержаться
++ B1 | creator | творець, автор | создатель, автор
++ B1 | transformation | перетворення | преобразование
++ B1 | tension | напруга | напряжение
++ B1 | explosion | вибух | взрыв
++ B1 | canal | канал (водний) | канал (водный)
++ B1 | controversial | суперечливий | спорный
++ B1 | powder | порошок | порошок
++ B1 | pump | насос | насос
++ B1 | pipe | труба | труба
++ B1 | pole | стовп; полюс | столб; полюс
++ B1 | continuous | безперервний | непрерывный
++ B1 | crush | розчавити; закоханість | раздавить; влюблённость
++ B1 | conscious | свідомий, притомний | сознательный, в сознании
++ B1 | meditation | медитація | медитация
++ B1 | punish | карати | наказывать
++ B1 | countless | незліченний | бесчисленный
++ B1 | tendency | тенденція, схильність | тенденция, склонность
++ B1 | suspicion | підозра | подозрение
++ B1 | absent | відсутній | отсутствующий
++ B1 | steep | крутий (схил) | крутой (склон)
++ B1 | deaf | глухий | глухой
++ B1 | survivor | той, хто вижив | выживший
++ B1 | ladder | драбина | лестница (приставная)
++ B1 | shallow | мілкий; поверховий | мелкий; поверхностный
++ B1 | hatred | ненависть | ненависть
++ B1 | horizon | обрій, горизонт | горизонт
++ B1 | cabin | хатина; каюта, салон | хижина; каюта, салон
++ B1 | guilt | провина | вина
++ B1 | miracle | диво | чудо
++ B1 | inspection | перевірка, огляд | проверка, осмотр
++ B1 | scholarship | стипендія | стипендия
++ B1 | deadly | смертельний | смертельный
++ B1 | paradise | рай | рай
++ B1 | loyalty | вірність, відданість | верность, преданность
++ B1 | acceptance | прийняття | принятие
++ B1 | collapse | обвалитися; крах | рухнуть; крах
++ B1 | animation | анімація | анимация
++ B1 | carpet | килим | ковёр
++ B1 | arrow | стрілка, стріла | стрелка, стрела
++ B1 | organ | орган (тіла) | орган (тела)
++ B1 | horn | ріг; клаксон | рог; клаксон
++ B1 | miserable | нещасний, жалюгідний | несчастный, жалкий
++ B1 | eternal | вічний | вечный
++ B1 | skeleton | скелет | скелет
++ B1 | choir | хор | хор
++ B1 | diver | водолаз, дайвер | водолаз, дайвер
++ B1 | academic | академічний, навчальний | академический, учебный
++ B1 | preparation | підготовка | подготовка
++ B1 | tank | бак, резервуар; танк | бак, резервуар; танк
++ B1 | hostel | хостел | хостел
++ B1 | courage | сміливість, мужність | смелость, мужество
++ B1 | gesture | жест | жест
++ B1 | swear | лаятися; клястися | ругаться; клясться
++ B1 | herd | стадо | стадо
++ B1 | mustard | гірчиця | горчица
++ B1 | flute | флейта | флейта
++ B1 | trumpet | труба (інструмент) | труба (инструмент)
++ B1 | magician | фокусник, чарівник | фокусник, волшебник
++ B1 | infection | інфекція | инфекция
++ B1 | drown | тонути, потонути | тонуть, утонуть
++ B1 | certainty | певність | уверенность
++ B1 | referee | суддя (у спорті) | судья (в спорте)
++ B1 | tornado | торнадо | торнадо
++ B1 | emerge | з'являтися | появляться
++ B1 | monument | пам'ятник | памятник
++ B1 | absorb | вбирати, поглинати | впитывать, поглощать
++ B1 | despair | відчай | отчаяние
++ B1 | tile | плитка (кахель) | плитка (кафель)
++ B1 | razor | бритва | бритва
++ B1 | parachute | парашут | парашют
++ B1 | superstition | забобон | суеверие
++ B1 | astronomer | астроном | астроном
++ B1 | mathematician | математик | математик
++ B1 | affection | ніжність, прихильність | нежность, привязанность
++ B1 | diligent | старанний | старательный
++ B1 | tracksuit | спортивний костюм | спортивный костюм
++ B1 | sword | меч | меч
++ B1 | headline | заголовок (у новинах) | заголовок (в новостях)

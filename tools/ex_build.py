@@ -5,7 +5,7 @@
 Tatoeba из words/data/wk — только если перевод сошёлся со словарём tr2 почти по всем словам (вид "t"). Украинский в words/data_lx не берём: он машинный.
 Правка примера: добавить строку в tools/ex/*.txt или номер предложения в tools/ex/bad.txt (точный текст — исключить), собрать заново."""
 import collections, glob, json, os, re, shutil, sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from decent import touchy
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from decent import touchy; from ex_multi import parse; from path_build import ausdruck
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 CYR = re.compile("[а-яёіїєґ]", re.I); TOK = re.compile(r"[A-Za-zÄÖÜäöüßÀ-ÖØ-öø-ÿ]+(?:['’-][A-Za-zÄÖÜäöüßÀ-ÖØ-öø-ÿ]+)*"); ART = re.compile(r"^(der|die|das|to|the|an?)\s+", re.I)
 def fnv(s):
@@ -92,9 +92,17 @@ for tl in ("de", "en"):
     for s, o in B.items():
         if lang(s) == tl: index(s, o["uk"], o["ru"], "s")
     own = 0; OWN = collections.defaultdict(list)
+    for lv, X in ausdruck(tl).items():                  # выражения уровней (24.12.2026)
+        for w, _, _, t, a, n, uk, ru in X: own += 1; OWN[ART.sub("", w).lower()].append([t, a, n, uk, ru, "a"]); index(t, uk, ru, "s")
     for f in sorted(glob.glob(f"tools/ex/{tl}_*.txt")):
         for l in open(f, encoding="utf8"):
             if l.startswith("#") or not l.strip(): continue
+            if re.search(r"_5\w*\.txt$", f):              # несколько слов в строке — разбор в ex_multi.py
+                R = parse(l)[0]; done = set()
+                for w, t, a, n, uk, ru, _ in R:
+                    own += 1; OWN[ART.sub("", w).lower()].append([t, a, n, uk, ru, "a"])
+                    if t not in done: done.add(t); index(t, uk, ru, "s")
+                continue
             w, s, uk, ru = [x.strip() for x in l.split(" | ")]; a = s.index("["); z = s.index("]"); t = s.replace("[", "").replace("]", ""); own += 1
             OWN[ART.sub("", w).lower()].append([t, a, z - a - 1, uk, ru, "a"]); 
             if w.lower().startswith("sich ") and " " not in w[5:]: pass
