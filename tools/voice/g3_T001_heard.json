@@ -1,0 +1,699 @@
+{
+"_": "тема 1: что услышал Whisper (site — нынешняя запись, new — новый голос v2)",
+"de_t1x004": {
+"new": "Oh, hier ist Café. Und da kommt Frau Brandl.",
+"site": "Oh, hier ist Kaffee und da kommt Frau Brandl."
+},
+"de_t1x008": {
+"new": "Zu Frau Brandl sagen wir sie, zu mir sagst du du.",
+"site": "Zu Frau Brando sagen wir sie, zu mir sagst du du."
+},
+"de_t1x012": {
+"new": "Tschüss, amir. Bis morgen.",
+"site": "Tschüss, Amir! Bis morgen!"
+},
+"de_t1x016": {
+"new": "Viele Leute kommen. Amir ist freundlich und sagt guten Tag.",
+"site": "Viele Leute kommen. Amir ist freundlich und sagt guten Tag."
+},
+"de_t1x020": {
+"new": "Rosa sagt, gute Nacht. Amir?",
+"site": "Rosa sagt, gute Nacht, Amir."
+},
+"de_t1w024": {
+"new": "Tschüss!",
+"site": "Tschüss!"
+},
+"de_t1w028": {
+"new": "Guten Tag!",
+"site": "Guten Tag!"
+},
+"de_t1w032": {
+"new": "Auf Wiedersehen!",
+"site": "Auf Wiedersehen!"
+},
+"de_t1w036": {
+"new": "Grüßen!",
+"site": "Grüßen!"
+},
+"de_t1w040": {
+"new": "Bis später!",
+"site": "Bis später!"
+},
+"de_t1w044": {
+"new": "Gute Nacht!",
+"site": "Gute Nacht!"
+},
+"de_t1w048": {
+"new": "Die Anrede.",
+"site": "die Anrede."
+},
+"de_t1w052": {
+"new": "Es geht so...",
+"site": "Es geht so."
+},
+"de_t1w056": {
+"new": "Bis dann!",
+"site": "Bis dann."
+},
+"de_t1w060": {
+"new": "der TAC.",
+"site": "Der Tag."
+},
+"de_t1w064": {
+"new": "Die Nacht.",
+"site": "Die Nacht."
+},
+"de_t1w068": {
+"new": "Bitte.",
+"site": "Bitter."
+},
+"de_t1w072": {
+"new": "Herzlich!",
+"site": "Herzlich!"
+},
+"de_t1w076": {
+"new": "Freundlich.",
+"site": "freundlich."
+},
+"de_t1w080": {
+"new": "sich bedanken.",
+"site": "sich bedanken."
+},
+"de_t1w084": {
+"new": "Lange nicht gesehen.",
+"site": "lange nicht gesehen."
+},
+"de_t1w088": {
+"new": "Der Besuch.",
+"site": "Der Besuch."
+},
+"de_t1w092": {
+"new": "Formel.",
+"site": "Formel."
+},
+"de_t1w096": {
+"new": "Servus!",
+"site": "Servus."
+},
+"de_t1w100": {
+"new": "Siezen.",
+"site": "Siezen."
+},
+"de_t1w104": {
+"new": "Schönen Feierabend.",
+"site": "Schönen Feierabend."
+},
+"de_t1w108": {
+"new": "ansprechen.",
+"site": "Ansprechen."
+},
+"de_t1w112": {
+"new": "Unhöflich.",
+"site": "unhöflich."
+},
+"de_t1w116": {
+"new": "Winken",
+"site": "Winken."
+},
+"de_t1w120": {
+"new": "Umarmen.",
+"site": "Umarmen."
+},
+"de_t1w124": {
+"new": "Der Händedruck.",
+"site": "Der Händedruck."
+},
+"de_t1w128": {
+"new": "Die Begrüßung.",
+"site": "Die Begrüßung."
+},
+"de_t1w132": {
+"new": "Vertraut.",
+"site": "Vertraut."
+},
+"de_t1w136": {
+"new": "Zunicken.",
+"site": "zu nicken."
+},
+"de_t1w140": {
+"new": "dass du anbieten.",
+"site": "dass du anbieten."
+},
+"de_t1w144": {
+"new": "Per du sein.",
+"site": "Perdusein."
+},
+"de_t1w148": {
+"new": "Firmlich.",
+"site": "Firmlich."
+},
+"de_t1w152": {
+"new": "ins Gespräch kommen.",
+"site": "ins Gespräch kommen."
+},
+"de_t1w156": {
+"new": "Kurz angebunden.",
+"site": "kurz angebunden."
+},
+"de_t1w160": {
+"new": "die Umgangsform",
+"site": "die Umgangsform."
+},
+"de_t1w164": {
+"new": "Die Etikette.",
+"site": "die Etikette."
+},
+"de_t1w168": {
+"new": "Wie geht's?",
+"site": "Wie geht's?"
+},
+"de_t1w172": {
+"new": "Und innen.",
+"site": "und ihnen."
+},
+"de_t1x001": {
+"new": "Guten Morgen, Rosa. Wie geht's?",
+"site": "Guten Morgen, Rosa. Wie geht's?"
+},
+"de_t1x005": {
+"new": "Guten Tag Frau Brandl, wie geht es Ihnen?",
+"site": "Guten Tag Frau Brandtel, wie geht es Ihnen?"
+},
+"de_t1x009": {
+"new": "Alles klar.",
+"site": "Alles klar!"
+},
+"de_t1x013": {
+"new": "Bis morgen, Rosa!",
+"site": "Bis morgen, Rosa!"
+},
+"de_t1x017": {
+"new": "Ein Mann sagt nur moin, amir lacht. Moin!",
+"site": "Ein Mann sagt nur Moin. Amir lacht. Moin."
+},
+"de_t1x021": {
+"new": "Amir ist müde, aber froh.",
+"site": "Mir ist müde, aber froh."
+},
+"de_t1e029": {
+"new": "Amir sagt Guten Tag Frau Brandl.",
+"site": "Amy sagt, guten Tag Frau Brändel."
+},
+"de_t1e033": {
+"new": "Amir sagt auf Wiedersehen.",
+"site": "Er mir sagt, auf Wiedersehen!"
+},
+"de_t1e037": {
+"new": "Amir grüßt alle Gäste.",
+"site": "Amir grüßt alle Gäste."
+},
+"de_t1e041": {
+"new": "Amir ruft bis später.",
+"site": "Amir ruft bis später."
+},
+"de_t1e045": {
+"new": "Rosa sagt leise. Gute Nacht!",
+"site": "Rosa sagt leise, gute Nacht!"
+},
+"de_t1e049": {
+"new": "Du ist eine Anrede.",
+"site": "Du ist eine Anrede."
+},
+"de_t1e053": {
+"new": "Klaus sagt, es geht so.",
+"site": "Knaus sagt, es geht so."
+},
+"de_t1e057": {
+"new": "Amir sagt bis dann Malik.",
+"site": "Er mir sagt, bis dann, Malik."
+},
+"de_t1e061": {
+"new": "Der Tag ist lang.",
+"site": "Der Tag ist lang."
+},
+"de_t1e073": {
+"new": "Rosa lacht herzlich.",
+"site": "Rosa lacht herzlich."
+},
+"de_t1e077": {
+"new": "Amir ist sehr freundlich.",
+"site": "Amir ist sehr freundlich."
+},
+"de_t1e081": {
+"new": "Amir bedankt sich bei Rosa für den Tee.",
+"site": "Amir bedankt sich bei Rosa für den Tee."
+},
+"de_t1e085": {
+"new": "Rosa ruft? Clara lange nicht gesehen.",
+"site": "Rosa ruft Clara lange nicht gesehen."
+},
+"de_t1e089": {
+"new": "Heute kommt viel Besuch in den Treffpunkt.",
+"site": "Heute kommt viel Besuch in den Treffpunkt."
+},
+"de_t1e093": {
+"new": "Sie ist formell, du nicht.",
+"site": "Sie ist formell. Du nicht."
+},
+"de_t1e097": {
+"new": "In Wien sagt Hannah Servus.",
+"site": "In Wien sagt Hannah Servus."
+},
+"de_t1e101": {
+"new": "Am mir sitzt die ältere Dame höflich.",
+"site": "Amir sieht's die ältere Dame höflich."
+},
+"de_t1e105": {
+"new": "Um sechs ruft Rosa. Schönen Feierabend!",
+"site": "Um sechs ruft Rosa. Schönen Feierabend."
+},
+"de_t1e109": {
+"new": "Amir spricht eine Besucherin freundlich an.",
+"site": "Amir spricht eine Besucherin freundlich an."
+},
+"de_t1e113": {
+"new": "Ohne Gruß wegzugehen ist unhöflich.",
+"site": "Ohne groß wegzugehen ist unhöflich."
+},
+"de_t1e117": {
+"new": "Lilly winkt an mir durch das Fenster.",
+"site": "Lily winkt Ermeer durch das Fenster."
+},
+"de_t1e121": {
+"new": "Rosa umarmt ihre alte Freundin.",
+"site": "Rosa umarmt ihre alte Freundin."
+},
+"de_t1e125": {
+"new": "Herr Albrecht hat einen festen Händedruck.",
+"site": "Herr Albrecht hat einen festen Händedruck."
+},
+"de_t1e129": {
+"new": "Zur Begrüßung gibt es Tee.",
+"site": "Zur Begrüßung gibt es Tee."
+},
+"de_t1e133": {
+"new": "Nach einer Woche ist Amir der Ort schon vertraut.",
+"site": "Nach einer Woche ist Amir der Ort schon vertraut."
+},
+"de_t1e137": {
+"new": "Herr Günther nickt an mir freundlich zu.",
+"site": "Herr Günther nickt Armier freundlich zu."
+},
+"de_t1e141": {
+"new": "Nach dem ersten Arbeitstag bietet Rosa an mir das Du an.",
+"site": "Nach dem ersten Arbeitstag bietet Rosa Amir das Du an."
+},
+"de_t1e145": {
+"new": "Rosa und Petra sind schon seit Jahren per Du.",
+"site": "Rosa und Petra sind schon seit Jahren per Du."
+},
+"de_t1e149": {
+"new": "Das Schreiben aus dem Rathaus klingt sehr förmlich.",
+"site": "Das Schreiben aus dem Rathaus klingt sehr förmlich."
+},
+"de_t1e153": {
+"new": "Beim Café kommt Amir mit einem älteren Herrn ins Gespräch.",
+"site": "Beim Kaffee kommt Amia mit einem älteren Herrn ins Gespräch."
+},
+"de_t1e157": {
+"new": "Am Telefon ist der Mann vom Amt heute kurz angebunden.",
+"site": "Am Telefon ist der Mann vom Amt heute kurz angebunden."
+},
+"de_t1e161": {
+"new": "Im Kurs geht es auch um die Umgangsformen im Büro.",
+"site": "Im Kurs geht es auch um die Umgangsformen im Büro."
+},
+"de_t1e165": {
+"new": "Beim Empfang im Rathaus gilt eine strenge Etikette.",
+"site": "Beim Empfang im Rathaus gilt eine strenge Etikette."
+},
+"de_t1e169": {
+"new": "Rosa fragt, wie geht es an mir?",
+"site": "Rosa fragt. Wie geht's, Amia?"
+},
+"de_t1e173": {
+"new": "Amir fragt Herrn Günther und Ihnen",
+"site": "Amir fragt Herrn Günther und Ihnen."
+},
+"de_t1x002": {
+"new": "Mir geht's gut. Danke. Und dir?",
+"site": "Mir geht's gut, danke. Und dir?"
+},
+"de_t1x010": {
+"new": "Auf Wiedersehen, amir.",
+"site": "Auf Wiedersehen am Hier."
+},
+"de_t1x014": {
+"new": "Heute ist Amias erster Tag im Treffpunkt Nord.",
+"site": "Heute ist Amirs erster Tag im Treffpunkt Nord."
+},
+"de_t1x018": {
+"new": "Klaus kommt am Abend. Guten Abend Klaus.",
+"site": "Klaus kommt am Abend Guten Abend Klaus"
+},
+"de_t1w022": {
+"new": "Hallo.",
+"site": "Hallo."
+},
+"de_t1w026": {
+"new": "Guten Morgen!",
+"site": "Guten Morgen."
+},
+"de_t1w030": {
+"new": "Guten Abend!",
+"site": "Guten Abend."
+},
+"de_t1w034": {
+"new": "Mir geht's gut.",
+"site": "Mir geht's gut."
+},
+"de_t1w038": {
+"new": "Bis morgen!",
+"site": "Bis morgen!"
+},
+"de_t1w042": {
+"new": "Bis bald!",
+"site": "Bis bald."
+},
+"de_t1w046": {
+"new": "Schönes Wochenende!",
+"site": "Schönes Wochenende!"
+},
+"de_t1w050": {
+"new": "die Hand geben.",
+"site": "die Hand geben."
+},
+"de_t1w054": {
+"new": "Hallo zusammen!",
+"site": "Hallo zusammen!"
+},
+"de_t1w058": {
+"new": "Demorgen.",
+"site": "dem Morgen."
+},
+"de_t1w062": {
+"new": "Der Abend.",
+"site": "Der Abend."
+},
+"de_t1w066": {
+"new": "Danke.",
+"site": "Danke!"
+},
+"de_t1w070": {
+"new": "Die Hand.",
+"site": "Die Hand."
+},
+"de_t1w074": {
+"new": "Mach's gut!",
+"site": "Macht's gut!"
+},
+"de_t1w078": {
+"new": "Net.",
+"site": "net."
+},
+"de_t1w082": {
+"new": "Auf Wiederhören!",
+"site": "Auf Wiederhören!"
+},
+"de_t1w086": {
+"new": "Sympathisch",
+"site": "sympathisch."
+},
+"de_t1w090": {
+"new": "der Nachbar.",
+"site": "der Nachbar."
+},
+"de_t1w094": {
+"new": "Moin.",
+"site": "Moin."
+},
+"de_t1w098": {
+"new": "Dutzen.",
+"site": "duzen."
+},
+"de_t1w102": {
+"new": "Schönen Tag noch!",
+"site": "Schönen Tag noch!"
+},
+"de_t1w106": {
+"new": "sich verabschieden.",
+"site": "sich verabschieden."
+},
+"de_t1w110": {
+"new": "höflich.",
+"site": "höflich."
+},
+"de_t1w114": {
+"new": "Locker.",
+"site": "locker."
+},
+"de_t1w118": {
+"new": "der Abschied.",
+"site": "der Abschied."
+},
+"de_t1w122": {
+"new": "sich melden.",
+"site": "sich melden."
+},
+"de_t1w126": {
+"new": "Begrüßen!",
+"site": "begrüßen."
+},
+"de_t1w130": {
+"new": "Jemanden herzlich begrüßen.",
+"site": "und jemanden herzlich begrüßen."
+},
+"de_t1w134": {
+"new": "Grüß Gott!",
+"site": "Grüß Gott!"
+},
+"de_t1w138": {
+"new": "der Smalltalk.",
+"site": "der Smalltalk."
+},
+"de_t1w142": {
+"new": "Ciao!",
+"site": "Toe."
+},
+"de_t1w146": {
+"new": "Distanziert.",
+"site": "Distanziert."
+},
+"de_t1w150": {
+"new": "sich flüchtig kennen.",
+"site": "sich flüchtig kennen."
+},
+"de_t1w154": {
+"new": "sich blicken lassen.",
+"site": "sich blicken lassen."
+},
+"de_t1w158": {
+"new": "zuwinken.",
+"site": "zuwinken."
+},
+"de_t1w162": {
+"new": "Die Floskel.",
+"site": "Die Floske."
+},
+"de_t1w166": {
+"new": "überschwänglich.",
+"site": "Überschwänglich."
+},
+"de_t1w170": {
+"new": "Und dir?",
+"site": "Und dir?"
+},
+"de_t1x003": {
+"new": "Es geht so, ich bin müde.",
+"site": "Es geht so. Ich bin müde."
+},
+"de_t1x007": {
+"new": "Auch gut, danke!",
+"site": "Ach gut, danke."
+},
+"de_t1x011": {
+"new": "Auf Wiedersehen, schönes Wochenende!",
+"site": "Auf Wiedersehen! Schönes Wochenende!"
+},
+"de_t1x015": {
+"new": "Am Morgen sagt er guten Morgen und gibt Rosa die Hand.",
+"site": "Am Morgen sagt er, guten Morgen und gibt Rosa die Hand."
+},
+"de_t1x019": {
+"new": "Um neun winkt Amir, tschüss zusammen, bis morgen!",
+"site": "Um neun winkt an mir. Tschüss zusammen. Bis morgen."
+},
+"de_t1e023": {
+"new": "Rosa sagt Hallo, amir!",
+"site": "Rosa sagt Hallo Amia."
+},
+"de_t1e027": {
+"new": "Rosa sagt Guten Morgen.",
+"site": "Rosa sagt, guten Morgen!"
+},
+"de_t1e031": {
+"new": "Rosa sagt Guten Abend, Klaus.",
+"site": "Rosa sagt, guten Abend Klaus."
+},
+"de_t1e035": {
+"new": "Amir lacht. Mir geht's gut.",
+"site": "Er mir lacht, mir geht's gut."
+},
+"de_t1e039": {
+"new": "Rosa sagt, bis morgen an mir!",
+"site": "Großer sagt bis morgen. Amir."
+},
+"de_t1e043": {
+"new": "Rosa winkt. Bis bald!",
+"site": "Rosa winkt. Bis bald."
+},
+"de_t1e047": {
+"new": "Rosa sagt schönes Wochenende.",
+"site": "Rosa sagt, schönes Wochenende!"
+},
+"de_t1e051": {
+"new": "Rosa gibt an mir die Hand.",
+"site": "Rosa gibt Armia die Hand."
+},
+"de_t1e055": {
+"new": "Amir ruft Hallo zusammen!",
+"site": "Amir Rooft, hallo zusammen!"
+},
+"de_t1e059": {
+"new": "Der Morgen ist schön.",
+"site": "Der Morgen ist schön."
+},
+"de_t1e063": {
+"new": "Der Abend im Treffpunkt ist ruhig.",
+"site": "Der Abend im Treffpunkt ist ruhig."
+},
+"de_t1e067": {
+"new": "Amir sagt Danke, Rosa.",
+"site": "Amir sagt Danke Rosa."
+},
+"de_t1e071": {
+"new": "Die Hand ist warm.",
+"site": "Die Hand ist warm."
+},
+"de_t1e075": {
+"new": "Rosa sagt, mach's gut an mir.",
+"site": "Rosa sagt, mach's gut, Amir."
+},
+"de_t1e079": {
+"new": "Rosa findet amir nett.",
+"site": "Rosa findet Armeanet."
+},
+"de_t1e083": {
+"new": "Rosa liegt auf. Auf Wiederhören.",
+"site": "Rosa legt auf, auf Wiederhören!"
+},
+"de_t1e087": {
+"new": "Der neue Ehrenamtliche ist sympathisch.",
+"site": "Der neue Ehrenamtliche ist sympathisch."
+},
+"de_t1e091": {
+"new": "Rosa grüßt den Nachbarn am Fenster.",
+"site": "Rosa grüßt den Nachbarn am Fenster."
+},
+"de_t1e095": {
+"new": "In Hamburg sagt man Moin.",
+"site": "in Hamburg-Sachmann-Moin."
+},
+"de_t1e099": {
+"new": "Im Treffpunkt duzen sich fast alle Ehrenamtlichen.",
+"site": "Im Treffpunkt duzen sich fast alle Ehrenamtlichen."
+},
+"de_t1e103": {
+"new": "Am Ende sagt Amir, schönen Tag noch!",
+"site": "Am Ende sagt er mir schönen Tag noch."
+},
+"de_t1e107": {
+"new": "Amir verabschiedet sich von jedem Gast an der Tür.",
+"site": "Amir verabschiedet sich von jedem Gast an der Tür."
+},
+"de_t1e111": {
+"new": "Rosa findet, dass Amir sehr höflich ist.",
+"site": "Rosa findet, dass Amir sehr höflich ist."
+},
+"de_t1e115": {
+"new": "Im Treffpunkt ist die Stimmung locker.",
+"site": "Im Treffpunkt ist die Stimmung locker."
+},
+"de_t1e119": {
+"new": "Der Abschied am Abend dauert lang.",
+"site": "Der Abschied am Abend dauert lange."
+},
+"de_t1e123": {
+"new": "Meld dich mal, sagt Rosa zum Abschied.",
+"site": "Meld dich mal, sagt Rosa zum Abschied."
+},
+"de_t1e127": {
+"new": "Rosa begrüßt jeden Gast persönlich.",
+"site": "Rosa begrüßt jeden Gast persönlich."
+},
+"de_t1e131": {
+"new": "Rosa begrüßt Amir am ersten Tag herzlich.",
+"site": "Rosa begrüßt, Amir am ersten Tag herzlich."
+},
+"de_t1e135": {
+"new": "In München sagt die Verkäuferin Grüß Gott.",
+"site": "In München sagt die Verkäuferin Grüß Gott."
+},
+"de_t1e139": {
+"new": "Beim Tee macht Amir ein bisschen Smalltalk.",
+"site": "Beim Tee macht Amia ein bisschen Smile Talk."
+},
+"de_t1e143": {
+"new": "Ein Jugendlicher ruft beim Rausgehen Schau.",
+"site": "Ein Jugendlicher ruft beim Rausgehen Tchau."
+},
+"de_t1e147": {
+"new": "Der neue Besucher wirkt am Anfang etwas distanziert.",
+"site": "Der neue Besucher wirkt am Anfang etwas distanziert."
+},
+"de_t1e151": {
+"new": "Amir und Malik kennen sich nur flüchtig von der Uni.",
+"site": "Amir und Malik kennen sich nur flüchtig von der Uni."
+},
+"de_t1e155": {
+"new": "Klaus lässt sich leider nur selten im Treffpunkt blicken.",
+"site": "Klaus lässt sich leider nur selten im Treffpunkt blicken."
+},
+"de_t1e159": {
+"new": "Vom Fahrrad aus Winkt Petra Rosa kurz zu.",
+"site": "Vom Fahrrad aus winkt Petra Rosa kurz zu."
+},
+"de_t1e163": {
+"new": "Wie geht's? Ist oft nur eine Floskel.",
+"site": "Wie geht's? Ist oft nur eine Floskel."
+},
+"de_t1e167": {
+"new": "Hannah begrüßt Tom überschwänglich mit drei Küssen.",
+"site": "Hannah begrüßt Tom überschwänglich mit drei Küssen."
+},
+"de_t1e171": {
+"new": "Amir sagt Gut und dir?",
+"site": "Amir sagt gut und dir?"
+},
+"de_t1x000": {
+"site": "Hallo, Amir! Guten Morgen!",
+"new": "Hallo, amir! Guten Morgen!"
+},
+"de_t1x006": {
+"site": "Guten Tag. Danke gut. Und Ihnen?",
+"new": "Guten Tag. Danke. Gut. Und Ihnen?"
+},
+"de_t1e025": {
+"site": "Amia sagt, Tschüss Rosa!",
+"new": "Amir sagt tschüss, Rosa."
+},
+"de_t1e065": {
+"site": "Die Nacht ist dunkel.",
+"new": "Die Nacht ist dunkel."
+},
+"de_t1e069": {
+"site": "Rosa sagt Tee, bitte!",
+"new": "Rosa sagt Tee, bitte."
+}
+}

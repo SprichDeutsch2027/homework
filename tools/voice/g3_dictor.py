@@ -59,9 +59,9 @@ def shape(a, sr, tl, level, voice):
     from scipy.signal import resample_poly
     r = gp.analyse(resample_poly(np.asarray(a, np.float64), 16000, sr) if sr != 16000 else np.asarray(a, np.float64))
     info = {"level": level, "target_rate": tgt, "target_pause": pz}
-    if not r or not r["phrases"] or (len(r["phrases"]) == 1 and r["phrases"][0]["d"] < 1.0):
+    if not r or r["speech"] < 1.0:      # 23.12: раньше пропускались и реплики из коротких фраз («Danke, gut. Und Ihnen?») — фразы < 0,6 с analyse() не считает
         info["skip"] = "слово"; return a, info
-    rate = sum(p["syl"] for p in r["phrases"]) / sum(p["d"] for p in r["phrases"])
+    rate = sum(p["syl"] for p in r["phrases"]) / sum(p["d"] for p in r["phrases"]) if r["phrases"] else tgt
     k = float(np.clip(tgt / rate, 0.72, 1.05)) if os.environ.get("PER_UTT") else TEMPO[LEVEL.get(level, "A2")]
     b = stretch(np.asarray(a, np.float32), sr, k)
     out, pos, added = [], 0, 0.0

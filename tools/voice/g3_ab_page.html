@@ -36,13 +36,13 @@ textarea{width:100%;min-height:70px;margin-top:10px;font:16px/1.4 inherit;font-f
 </style></head><body>
 <header><div><h1>Новый голос: было и стало</h1>
 <p id="sub"></p>
-<p>Каждая запись звучит дважды: <b>«сейчас»</b> — как на сайте сегодня, <b>«новый»</b> — новый голос (темп и паузы как у дикторов учебника для A1). Отметьте ✗, если новый голос сказал что-то неправильно. Внизу — главное решение.</p></div></header>
+<p>Каждая запись звучит дважды: <b>«сейчас»</b> — как на сайте сегодня, <b>«новый»</b> — новый голос: говорит медленнее, а паузы — как у дикторов учебника для A1. Отметьте ✗, если новый голос сказал что-то неправильно. Внизу — главное решение.</p></div></header>
 <main>
 <h2>Диалоги темы</h2><p class="lead">Сначала послушайте диалог целиком в двух вариантах — так его слышит ученик.</p>
 <div id="dl"></div>
-<h2>Слова и примеры</h2><p class="lead">По желанию: можно прослушать выборочно.</p>
+<h2>Слова и примеры</h2><p class="lead">По желанию, выборочно.</p>
 <div id="rows"></div>
-<div class="dec" id="decision"><b>Переводить озвучку сайта на новый голос?</b>
+<div class="dec" id="decision"><b>Переводить немецкую озвучку сайта на новый голос?</b>
 <div class="ctl"><button data-dec="yes">Да, переводить</button><button data-dec="better">Пока нет — нужно лучше</button><button data-dec="unsure">Не уверен</button></div>
 <textarea id="note" placeholder="Что не понравилось или что изменить (по желанию)"></textarea></div>
 </main>
@@ -50,7 +50,7 @@ textarea{width:100%;min-height:70px;margin-top:10px;font:16px/1.4 inherit;font-f
 <script id="data" type="application/json">/*DATA*/{}</script>
 <script>
 {
-const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),M={},au=new Audio();let db=null,cur=null,dec='',note='';
+const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),M={},au=new Audio(),U={};let db=null,cur=null,dec='',note='';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('sub').textContent='Тема «'+D.topic+'» ('+D.level+').';
 const two=(b,a,lab)=>`<button class="old" data-play="${esc(b)}">▶ сейчас${lab||''}</button><button class="nw" data-play="${esc(a)}">▶ новый${lab||''}</button>`;
@@ -60,13 +60,16 @@ function paint(){document.querySelectorAll('[data-er]').forEach(b=>b.classList.t
  document.querySelectorAll('[data-dec]').forEach(b=>b.classList.toggle('on',b.dataset.dec===dec));
  const n=Object.values(M).filter(m=>m.bad).length;$('cnt').textContent=(dec?'Решение: '+({yes:'переводить',better:'нужно лучше',unsure:'не уверен'}[dec])+' · ':'Решение не выбрано · ')+'ошибок отмечено: '+n}
 async function put(id,o){if(!db){$('sv').textContent='не сохраняется';return}$('sv').textContent='сохраняю…';try{await db.doc('marks/'+id).set({...o,t:Date.now()});$('sv').textContent='сохранено ✓'}catch(e){$('sv').textContent='не сохранилось'}}
-function play(f,b){if(cur)cur.classList.remove('now');if(cur===b&&!au.paused){au.pause();cur=null;return}au.src='a/'+f+'.mp3';cur=b;b.classList.add('now');au.play().catch(()=>b.classList.remove('now'))}
+function play(f,b){if(cur)cur.classList.remove('now');if(cur===b&&!au.paused){au.pause();cur=null;return}if(!U[f]){$('sv').textContent=fail?'звук не загрузился — обновите страницу':'звук ещё загружается…';return}au.src=U[f];cur=b;b.classList.add('now');au.play().catch(()=>b.classList.remove('now'))}
 au.addEventListener('ended',()=>{if(cur)cur.classList.remove('now');cur=null});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.play){play(b.dataset.play,b);return}
  if(b.dataset.er){const id=b.dataset.er;M[id]={bad:!(M[id]&&M[id].bad)};paint();put(id,M[id]);return}
  if(b.dataset.dec){dec=dec===b.dataset.dec?'':b.dataset.dec;paint();put('decision',{v:dec,note});return}});
-let tm=null;$('note').addEventListener('input',e=>{note=e.target.value;clearTimeout(tm);tm=setTimeout(()=>put('decision',{v:dec,note}),800)});
+let tm=null,fail=false;
+// звук — двумя файлами {имя: base64 mp3}: сначала диалоги, потом слова
+(async()=>{for(const n of ['audio1.json','audio2.json'])try{$('sv').textContent='загружаю звук…';const r=await fetch(n);if(!r.ok)throw 0;const j=await r.json();for(const k in j){const b=atob(j[k]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);U[k]=URL.createObjectURL(new Blob([a],{type:'audio/mpeg'}))}$('sv').textContent=''}catch(e){fail=true;$('sv').textContent='звук не загрузился — обновите страницу'}})();
+$('note').addEventListener('input',e=>{note=e.target.value;clearTimeout(tm);tm=setTimeout(()=>put('decision',{v:dec,note}),800)});
 paint();
 (async()=>{try{db=await window.claude?.use?.('db');if(!db)return;const s=await db.collection('marks').get();s.docs.forEach(d=>{const x=d.data();if(d.id==='decision'){dec=x.v||'';note=x.note||'';$('note').value=note}else M[d.id]={bad:!!x.bad}});paint()}catch(e){}})();
 }

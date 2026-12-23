@@ -102,6 +102,18 @@ class Verifier:
             if self.last_rise < 2.0: per += 0.10
         return per
 
+def phrase_tail(a, sr, ver):
+    """вдох или щелчок после паузы в конце ФРАЗЫ: отрезать, только если распознаватель без него слышит ровно те же звуки (23.12, тема 1: 2 из 98 фраз).
+    По громкости нельзя — так терялось «Bitte!» в «Tee? Bitte!»."""
+    t = tail16(a, sr)
+    if not t: return a, None
+    from scipy.signal import resample_poly
+    x = resample_poly(np.asarray(a, np.float32), 16000, sr).astype(np.float32) if sr != 16000 else np.asarray(a, np.float32)
+    z = np.zeros(4800, np.float32); ph = lambda y: ver.rec.phones(np.concatenate([y, z]))
+    if ph(x) != ph(x[:int(t[0] * 16000)]): return a, None
+    from lex import cut_tail
+    return cut_tail(a, sr, t), t[0]
+
 def tail16(a, sr):
     """хвост по tail() из lex.py (на 16 кГц)."""
     sys.path.insert(0, HERE)
@@ -187,6 +199,7 @@ def main():
                 if best is None or per < best[0] - 1e-9: best = (per, a, sr, n_try, cut)
                 if per <= (0.0 if word else 0.02): break      # при штрафе за вопрос без подъёма per ≥ 0,10 — дубли продолжаются
             per, a, sr, n_try, cut = best
+            if ver and len(text.split()) > 2: a, cut = phrase_tail(a, sr, ver)
         except Exception as e:
             print("ОШИБКА", iid, e, flush=True); meta[iid] = {"text": text, "voice": v, "error": str(e)[:300]}; continue
         sf.write(p, a, sr)

@@ -1,5 +1,5 @@
 # Sprich-Stimme: страница «было / стало» на одной теме сайта — для «да» преподавателя на переход к новому голосу (решение 3).
-#   python3 tools/voice/g3_ab_page.py de 1 BEFORE_DIR AFTER_DIR PAGE   → PAGE/index.html + PAGE/a/*.mp3
+#   python3 tools/voice/g3_ab_page.py de 1 BEFORE_DIR AFTER_DIR PAGE   → PAGE/index.html + audio1.json, audio2.json
 # BEFORE_DIR/AFTER_DIR — папки с <id>.wav и meta_<язык>.json (g3_bench.py site / g3_synth.py + g3_dictor.py); список — g3_lists/<язык>_T<NNN>.json (g3_topic.py).
 # Диалог целиком — реплики подряд, пауза TURN (A1 — 1,0 с, как у дикторов Menschen ≈ 1,15). Отметки — база страницы: marks/<id> = {bad}, marks/decision = {v, note}.
 import json, os, random, subprocess, sys, tempfile
@@ -42,9 +42,15 @@ def main():
         q = pair([x[0]])
         if q: rows.append({"id": x[0], "k": kind, "t": x[1], "b": q[0], "a": q[1]})
     data = {"topic": t["name"], "level": t.get("level", ""), "dialogs": dialogs, "rows": rows}
+    # звук — двумя файлами (артефакту удобнее, чем сотни mp3): диалоги и слова с примерами
+    import base64, shutil
+    d1 = [f for d in dialogs for f in [d["b"], d["a"]] + [y for l in d["lines"] for y in (l["b"], l["a"])]]; d2 = [f for r in rows for f in (r["b"], r["a"])]
+    for nm, fs in (("audio1.json", d1), ("audio2.json", d2)):
+        json.dump({f: base64.b64encode(open(os.path.join(page, "a", f + ".mp3"), "rb").read()).decode() for f in fs}, open(os.path.join(page, nm), "w"), indent=0)
+    shutil.rmtree(os.path.join(page, "a"))
     tpl = open(os.path.join(HERE, "g3_ab_page.html")).read()
     open(os.path.join(page, "index.html"), "w").write(tpl.replace("/*DATA*/{}", json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")))
-    print("диалогов", len(dialogs), "строк", len(rows), "файлов", len(os.listdir(os.path.join(page, "a"))))
+    print("диалогов", len(dialogs), "строк", len(rows), "записей", len(d1) + len(d2))
 
 if __name__ == "__main__":
     main()
