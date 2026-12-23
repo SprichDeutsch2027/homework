@@ -1,0 +1,45 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "dtz6_part2_0",
+   "s": "Mit der Linie 8.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz6_part2_1",
+   "s": "Ich muss nicht umsteigen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz6_part2_2",
+   "s": "Mit meiner Freundin.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz6_part2_3",
+   "s": "Wir haben schon Plätze reserviert.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz6_part2_4",
+   "s": "Mit dem Nachtbus.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz6_part2_5",
+   "s": "Die letzte Bahn war schon weg.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz6_part2_6",
+   "s": "Zu Frau Klein.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz6_part2_7",
+   "s": "Ihr Telefon war kaputt.",
+   "src": "part2.html"
+  }
+ ]
+}

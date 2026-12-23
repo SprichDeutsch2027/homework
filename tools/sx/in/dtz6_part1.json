@@ -1,0 +1,70 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "dtz6_part1_0",
+   "s": "Sie wollen zum Bahnhof.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz6_part1_1",
+   "s": "Danylos Oma kommt heute mit dem Zug aus Warschau.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz6_part1_2",
+   "s": "Da kommt Sami.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz6_part1_3",
+   "s": "Wir haben Glück!",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz6_part1_4",
+   "s": "Frau Weber hat im ICE einen Platz am Fenster .",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz6_part1_5",
+   "s": "Auf der steht: Zug nach Berlin, zehn Minuten später.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz6_part1_6",
+   "s": "Das ist die Endstation, hier müssen alle .",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz6_part1_7",
+   "s": "Die letzten im Bahnhof waren leider zu leise.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz6_part1_8",
+   "s": "Mit ihrer darf Leila den ganzen Dezember fahren.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz6_part1_9",
+   "s": "Der Zug nach Köln fährt heute von 7.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz6_part1_10",
+   "s": "Karim ist zu spät ins Kino gekommen und hat den Anfang .",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz6_part1_11",
+   "s": "Gestern sind drei Busse , wir haben lange gewartet.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz6_part1_12",
+   "s": "Durchsage im Bus: „Endstation!",
+   "src": "part1.html"
+  }
+ ]
+}
