@@ -10,7 +10,7 @@
 import difflib, glob, json, os, re, subprocess, sys, tempfile, time
 HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(HERE, "..", ".."); sys.path.insert(0, HERE)
 from lex import cyrb53, vkey
-LIM = {"de": {"0": 4, "A1": 4, "A2": 3}, "en": {"0": 4, "A1": 4, "A2": 2}}
+LIM = {"de": {"0": 4, "A1": 4, "A2": 3, "B1": 1}, "en": {"0": 4, "A1": 4, "A2": 3, "B1": 1}}
 ART = re.compile(r"^(der|die|das|to|the|an?)\s+", re.I)
 
 def mklist():
@@ -76,7 +76,7 @@ def main(lst, i, n, out):
         good = bool(best and best[0][0] and best[0][2] >= .9); rep.append([h, text, sx, round(best[0][2], 3) if best else 0, round(best[4], 1) if best else 0, "" if good else "ПРОПУСК: " + (best[3] if best else "")])
         if good:
             with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
-                sf.write(tmp.name, best[1], best[2]); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp.name, "-af", (f"atempo={max(.75, 6.2 / best[4]):.3f}," if best[4] > 6.6 else "") + FILTER, "-ac", "1", "-ar", "24000", "-c:a", "libmp3lame", "-b:a", "64k", f"{out}/{h}.mp3"], check=True)
+                sf.write(tmp.name, best[1], best[2]); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp.name, "-af", (f"atempo={max(.75, 6.2 / best[4]):.3f}," if best[4] > 6.6 else "") + FILTER, "-ac", "1", "-ar", "24000", "-c:a", "libmp3lame", "-b:a", "48k", f"{out}/{h}.mp3"], check=True)
         if z % 20 == 19: print(tl, i, z + 1, "/", len(L), round(time.time() - t0), "с, пропущено", sum(1 for r in rep if r[5]), flush=True)
     json.dump(rep, open(f"{out}/rep_{lst}_{i}.json", "w"), ensure_ascii=False)
 

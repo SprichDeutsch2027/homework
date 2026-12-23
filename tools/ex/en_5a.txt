@@ -1,0 +1,200 @@
+# Английские слова A1–A2, у которых не было примера (24.12.2026). Формат — ex_multi.py
+war ; peace | After the [war], people wanted [peace]. | Після війни люди хотіли миру. | После войны люди хотели мира.
+either ; fight | He doesn't like to [fight]. I don't [either]. | Він не любить битися. Я теж ні. | Он не любит драться. Я тоже нет.
+type ; program | What [type] of [program] do you watch? | Який тип програм ти дивишся? | Какой тип программ ты смотришь?
+gold ; ground | We found a [gold] coin in the [ground]. | Ми знайшли в землі золоту монету. | Мы нашли в земле золотую монету.
+feeling ; review | I have a good [feeling] about this test. Let's [review] the words once more. | У мене гарне передчуття щодо тесту. Повторімо слова ще раз. | У меня хорошее предчувствие насчёт теста. Давай повторим слова ещё раз.
+album ; fair | Their new [album] is great. Two songs for me, one for you? That's not [fair]! | Їхній новий альбом чудовий. Дві пісні мені, одна тобі? Це нечесно! | Их новый альбом отличный. Две песни мне, одна тебе? Это нечестно!
+interested ; brain | Are you [interested] in how the [brain] works? | Тобі цікаво, як працює мозок? | Тебе интересно, как работает мозг?
+successful ; owner | The [owner] of this café is very [successful]. | Власник цього кафе дуже успішний. | Владелец этого кафе очень успешный.
+spot ; activity | This is a nice [spot] for a picnic. Which [activity] do the kids like best? | Це гарне місце для пікніка. Яке заняття дітям подобається найбільше? | Это хорошее место для пикника. Какое занятие детям нравится больше всего?
+interview ; smart | That was a [smart] answer in the [interview]! | Це була розумна відповідь на співбесіді! | Это был умный ответ на собеседовании!
+rose ; lucky | A [rose] on my desk? What a [lucky] day! | Троянда на моєму столі? Який щасливий день! | Роза на моём столе? Какой счастливый день!
+push ; television | [Push] the red button on the [television]. | Натисни червону кнопку на телевізорі. | Нажми красную кнопку на телевизоре.
+kick ; jump | The baby can already [kick] a ball. The cat can [jump] onto the fridge. | Малюк уже вміє бити по м'ячу. Кіт уміє стрибати на холодильник. | Малыш уже умеет бить по мячу. Кот умеет прыгать на холодильник.
+mail ; festival | The tickets for the [festival] came in the [mail]. | Квитки на фестиваль прийшли поштою. | Билеты на фестиваль пришли по почте.
+shopping ; discuss | Can we [discuss] this after [shopping]? | Можемо обговорити це після покупок? | Можем обсудить это после покупок?
+cute ; false | What a [cute] puppy! The answer is [false]. | Яке миле цуценя! Відповідь неправильна. | Какой милый щенок! Ответ неверный.
+row ; theater | Our seats in the [theater] are in the last [row]. | Наші місця в театрі — в останньому ряду. | Наши места в театре — в последнем ряду.
+kiss ; tool | Grandma gives everybody a [kiss]. A knife is the oldest [tool] in the kitchen. | Бабуся всіх цілує. Ніж — найстаріший інструмент на кухні. | Бабушка всех целует. Нож — самый старый инструмент на кухне.
+basketball ; circle | The [basketball] players are standing in a [circle]. | Баскетболісти стоять колом. | Баскетболисты стоят кругом.
+exciting ; volleyball | Beach [volleyball] is really [exciting]! | Пляжний волейбол справді захопливий! | Пляжный волейбол действительно увлекательный!
+leaf ; pants | There's a [leaf] on your [pants]. | У тебе на штанях листок. | У тебя на брюках лист.
+meal ; skill | Cooking a good [meal] is a real [skill]. | Приготувати смачну страву — це справжнє вміння. | Приготовить вкусное блюдо — это настоящее умение.
+thin ; swimming | This jacket is too [thin] for winter. My favourite sport is [swimming]. | Ця куртка затонка для зими. Мій улюблений спорт — плавання. | Эта куртка слишком тонкая для зимы. Мой любимый спорт — плавание.
+cloth ; biscuit | Clean the table with a [cloth]. Who ate the last [biscuit]? | Витри стіл ганчіркою. Хто з'їв останнє печиво? | Вытри стол тряпкой. Кто съел последнее печенье?
+tiger ; lion | Which is bigger, a [lion] or a [tiger]? | Хто більший: лев чи тигр? | Кто больше: лев или тигр?
+beef ; bean | We have soup with [beef] and [beans]. | У нас суп із яловичиною та квасолею. | У нас суп с говядиной и фасолью.
+celebration ; speech | At the [celebration], Dad gave a short [speech]. | На святі тато виголосив коротку промову. | На празднике папа произнёс короткую речь.
+spy ; scientist | In the film, the [scientist] is really a [spy]. | У фільмі цей науковець насправді шпигун. | В фильме этот учёный на самом деле шпион.
+suggestion ; airplane | Do you have a [suggestion]? The children made a paper [airplane]. | Маєш пропозицію? Діти зробили паперовий літачок. | Есть предложение? Дети сделали бумажный самолётик.
+forty ; sheep | The farmer has [forty] [sheep]. | Фермер має сорок овець. | У фермера сорок овец.
+garbage ; ours | That's not our [garbage]. The green bin is [ours]. | Це не наше сміття. Наш бак — зелений. | Это не наш мусор. Наш бак — зелёный.
+paragraph ; foreigner | Please read the first [paragraph]. As a [foreigner], I still find it hard. | Прочитайте, будь ласка, перший абзац. Мені як іноземцеві це ще важко. | Прочитайте, пожалуйста, первый абзац. Мне как иностранцу это ещё трудно.
+seventeen ; eighteen ; nineteen | My brother is [seventeen], my sister is [nineteen]. You must be [eighteen] to vote. | Моєму брату сімнадцять, сестрі дев'ятнадцять. Голосувати можна з вісімнадцяти років. | Моему брату семнадцать, сестре девятнадцать. Голосовать можно с восемнадцати лет.
+seventy ; miss | My neighbour is [seventy] and still runs. I [miss] my old school. | Моєму сусідові сімдесят, а він досі бігає. Я сумую за старою школою. | Моему соседу семьдесят, а он до сих пор бегает. Я скучаю по старой школе.
+used ; state | She bought a [used] car in a terrible [state]. | Вона купила вживану машину в жахливому стані. | Она купила подержанную машину в ужасном состоянии.
+thought ; issue | I had a [thought]. We should talk about this [issue] today. | У мене з'явилася думка. Нам варто поговорити про цю проблему сьогодні. | У меня появилась мысль. Нам стоит поговорить об этой проблеме сегодня.
+public ; within | You may not smoke [within] ten metres of a [public] building. | Не можна курити ближче ніж за десять метрів від громадської будівлі. | Нельзя курить ближе десяти метров от общественного здания.
+support ; power | Thanks for your [support]. The storm cut the [power] for hours. | Дякую за підтримку. Через бурю кілька годин не було світла. | Спасибо за поддержку. Из-за бури несколько часов не было света.
+less ; actually | [Actually], I drink [less] coffee now. | Насправді я тепер п'ю менше кави. | На самом деле я теперь пью меньше кофе.
+least ; bit | This is the [least] expensive hotel. I'm a [bit] nervous. | Це найдешевший готель. Я трохи хвилююся. | Это самый дешёвый отель. Я немного волнуюсь.
+probably ; international | You'll [probably] find it at the [international] bookshop. | Мабуть, ти знайдеш це в міжнародній книгарні. | Наверное, ты найдёшь это в международном книжном.
+human ; cause | [Human] error was the [cause] of the fire. | Причиною пожежі стала людська помилка. | Причиной пожара стала человеческая ошибка.
+million ; quite | Two [million] people live here. The rents are [quite] high. | Тут живуть два мільйони людей. Оренда доволі дорога. | Здесь живут два миллиона человек. Аренда довольно дорогая.
+education ; chance | A good [education] gives you a better [chance]. | Гарна освіта дає кращі шанси. | Хорошее образование даёт лучшие шансы.
+running ; training | I hate [running] in the rain, but [training] is training. | Ненавиджу бігати під дощем, але тренування є тренування. | Ненавижу бегать под дождём, но тренировка есть тренировка.
+nowadays ; writing | [Nowadays] nobody enjoys [writing] letters. | У наш час ніхто не любить писати листи. | В наше время никто не любит писать письма.
+view ; couple | A young [couple] is enjoying the [view]. | Молода пара милується краєвидом. | Молодая пара любуется видом.
+return ; certain | Are you [certain] they will [return] tonight? | Ти впевнений, що вони повернуться сьогодні ввечері? | Ты уверен, что они вернутся сегодня вечером?
+medical ; provide | The hotel doesn't [provide] [medical] help. | Готель не надає медичної допомоги. | Отель не предоставляет медицинскую помощь.
+complete ; oil | [Complete] the sentence. Fry the onions in a little [oil]. | Закінчіть речення. Обсмажте цибулю в невеликій кількості олії. | Закончите предложение. Обжарьте лук в небольшом количестве масла.
+born ; everyday | She was [born] in Odesa. These are my [everyday] shoes. | Вона народилася в Одесі. Це мої повсякденні черевики. | Она родилась в Одессе. Это мои повседневные туфли.
+attack ; vote | The goose tried to [attack] me! We [voted] for the blue logo. | Гуска намагалася на мене напасти! Ми проголосували за синій логотип. | Гусь пытался на меня напасть! Мы проголосовали за синий логотип.
+release ; recent | The band will [release] a song about [recent] events. | Гурт випустить пісню про недавні події. | Группа выпустит песню о недавних событиях.
+increase ; speed | Don't [increase] your [speed] near the school. | Не збільшуй швидкість біля школи. | Не увеличивай скорость возле школы.
+simple ; method | There's a [simple] [method] to learn new words. | Є простий метод вивчати нові слова. | Есть простой метод учить новые слова.
+continue ; missing | We can't [continue], two pieces are [missing]. | Ми не можемо продовжувати, бракує двох деталей. | Мы не можем продолжать, не хватает двух деталей.
+die ; avoid | Without water, plants [die]. Try to [avoid] the motorway today. | Без води рослини гинуть. Постарайся сьогодні уникати автостради. | Без воды растения погибают. Постарайся сегодня избегать автострады.
+crazy ; somebody | [Somebody] sent me a [crazy] video. | Хтось надіслав мені божевільне відео. | Кто-то прислал мне сумасшедшее видео.
+offline ; site | The [site] is [offline] tonight. | Сайт сьогодні ввечері не працює. | Сайт сегодня вечером не работает.
+base ; rock | The hut stands on solid [rock]. Rice is the [base] of this dish. | Хатина стоїть на твердій скелі. Основа цієї страви — рис. | Хижина стоит на твёрдой скале. Основа этого блюда — рис.
+specific ; response | I asked a [specific] question and got a vague [response]. | Я поставив конкретне запитання й отримав розпливчасту відповідь. | Я задал конкретный вопрос и получил расплывчатый ответ.
+create ; magic | You can [create] real [magic] with a few candles. | Кількома свічками можна створити справжню магію. | Несколькими свечами можно создать настоящую магию.
+track ; underwater | There's a train [track] behind our house. The camera also works [underwater]. | За нашим будинком залізнична колія. Камера працює і під водою. | За нашим домом железнодорожный путь. Камера работает и под водой.
+allow ; certainly | “Do they [allow] dogs?” — “[Certainly]!” | «Вони дозволяють собак?» — «Звичайно!» | «Они разрешают собак?» — «Конечно!»
+beginning ; consider | At the [beginning] it was hard. Would you [consider] moving to Canada? | Спочатку було важко. Ти розглядав би переїзд до Канади? | Вначале было трудно. Ты рассматривал бы переезд в Канаду?
+significant ; extra | There's no [significant] difference, but this one costs ten dollars [extra]. | Суттєвої різниці немає, але цей коштує на десять доларів більше. | Существенной разницы нет, но этот стоит на десять долларов больше.
+episode ; ending | The last [episode] had a very strange [ending]. | В останній серії був дуже дивний кінець. | В последней серии был очень странный конец.
+wide ; lane | This [lane] isn't [wide] enough for a bus. | Ця смуга недостатньо широка для автобуса. | Эта полоса недостаточно широкая для автобуса.
+knowledge ; author | The [author] has a deep [knowledge] of birds. | Автор глибоко знається на птахах. | Автор глубоко знает птиц.
+regular ; fear | [Regular] flying helped me lose my [fear]. | Регулярні польоти допомогли мені позбутися страху. | Регулярные полёты помогли мне избавиться от страха.
+worst ; direction | We went in the wrong [direction]. The [worst] thing: it was my idea. | Ми пішли не в той бік. Найгірше, що це була моя ідея. | Мы пошли не в ту сторону. Самое плохое, что это была моя идея.
+wonder ; doubt | I [wonder] where he is. I [doubt] that he'll come. | Цікаво, де він. Сумніваюся, що він прийде. | Интересно, где он. Сомневаюсь, что он придёт.
+lack ; competition | We lost the [competition] because of a [lack] of sleep. | Ми програли змагання через нестачу сну. | Мы проиграли соревнование из-за нехватки сна.
+worse ; advice | His [advice] only made things [worse]. | Від його порад стало тільки гірше. | От его советов стало только хуже.
+bookcase ; challenge | Building this [bookcase] was a real [challenge]. | Зібрати цю книжкову шафу було справжнім викликом. | Собрать этот книжный шкаф было настоящим испытанием.
+therefore ; flight | Our [flight] is at six; [therefore], we leave at three. | Наш рейс о шостій, тому ми виїжджаємо о третій. | Наш рейс в шесть, поэтому мы выезжаем в три.
+heat ; accept | I can't sleep in this [heat]. Do you [accept] credit cards? | Я не можу спати в таку спеку. Ви приймаєте картки? | Я не могу спать в такую жару. Вы принимаете карты?
+powerful ; exchange | It's a small but [powerful] motor. Can I [exchange] this shirt? | Це маленький, але потужний мотор. Можна обміняти цю сорочку? | Это маленький, но мощный мотор. Можно обменять эту рубашку?
+square ; wedding | After the [wedding], everyone danced in the [square]. | Після весілля всі танцювали на площі. | После свадьбы все танцевали на площади.
+remain ; pull | Please [remain] seated. Don't push the door, [pull] it! | Будь ласка, залишайтеся на місцях. Не штовхай двері, а тягни! | Пожалуйста, оставайтесь на местах. Не толкай дверь, а тяни!
+silver ; earring | I lost a [silver] [earring] at the pool. | Я загубила в басейні срібну сережку. | Я потеряла в бассейне серебряную серёжку.
+spread ; slice | [Spread] some honey on a [slice] of bread. | Намасти меду на скибку хліба. | Намажь мёда на ломтик хлеба.
+apply ; assistant | I want to [apply] for the job of shop [assistant]. | Я хочу податися на роботу продавця-консультанта. | Я хочу подать заявку на работу продавца-консультанта.
+strength ; winner | The [winner] had more [strength] at the end. | У переможця під кінець було більше сили. | У победителя под конец было больше сил.
+prevent ; negative | Wash your hands to [prevent] colds. The test was [negative]. | Мийте руки, щоб запобігти застуді. Тест був негативний. | Мойте руки, чтобы предотвратить простуду. Тест был отрицательный.
+wood ; burn | Dry [wood] [burns] fast. | Суха деревина швидко горить. | Сухое дерево быстро горит.
+shut ; influence | [Shut] the window, please. Friends have a big [influence] on us. | Зачини вікно, будь ласка. Друзі мають на нас великий вплив. | Закрой окно, пожалуйста. Друзья имеют на нас большое влияние.
+impossible ; boss | My [boss] always wants the [impossible]. | Мій шеф завжди хоче неможливого. | Мой шеф всегда хочет невозможного.
+request ; appreciate | We received your [request]. We really [appreciate] your patience. | Ми отримали ваш запит. Ми дуже цінуємо ваше терпіння. | Мы получили ваш запрос. Мы очень ценим ваше терпение.
+youth ; forever | In my [youth], summer seemed to last [forever]. | У моїй юності літо, здавалося, тривало вічно. | В моей юности лето, казалось, длилось вечно.
+somewhere ; web | I read it [somewhere] on the [web]. | Я читала про це десь в інтернеті. | Я читала об этом где-то в интернете.
+mad ; blame | Don't be [mad] at him and don't [blame] the dog. | Не злися на нього і не звинувачуй собаку. | Не злись на него и не вини собаку.
+shape ; plenty | The cookies have the [shape] of a star. We have [plenty] of them. | Печиво має форму зірки. У нас його вдосталь. | Печенье в форме звезды. У нас его полно.
+advanced ; drill | This course is for [advanced] students. May I borrow your [drill]? | Цей курс для просунутих студентів. Можна позичити твій дриль? | Этот курс для продвинутых студентов. Можно одолжить твою дрель?
+forest ; appearance | The [appearance] of a deer at the edge of the [forest] made us stop. | Поява оленя на узліссі змусила нас зупинитися. | Появление оленя на опушке леса заставило нас остановиться.
+planet ; surprised | I was [surprised] how small our [planet] looks. | Я здивувалася, якою маленькою здається наша планета. | Я удивилась, какой маленькой кажется наша планета.
+illegal ; lawyer | My [lawyer] says it's [illegal]. | Мій адвокат каже, що це незаконно. | Мой адвокат говорит, что это незаконно.
+golden ; chain | He wears a [golden] [chain] around his neck. | Він носить на шиї золотий ланцюжок. | Он носит на шее золотую цепочку.
+concern ; argument | We had an [argument] about money. Your health is my only [concern]. | Ми посварилися через гроші. Мене турбує лише твоє здоров'я. | Мы поссорились из-за денег. Меня беспокоит только твоё здоровье.
+escape ; basically | The hamster [escaped] again. [Basically], he does it every week. | Хом'як знову втік. По суті, він робить це щотижня. | Хомяк снова сбежал. По сути, он делает это каждую неделю.
+worried ; principal | The school [principal] looks [worried]. | Директорка школи має стурбований вигляд. | Директор школы выглядит обеспокоенной.
+opposite ; usual | He sat at his [usual] table, [opposite] the door. | Він сів за свій звичний столик навпроти дверей. | Он сел за свой обычный столик напротив двери.
+seek ; perfectly | It's [perfectly] normal to [seek] help. | Шукати допомоги — цілком нормально. | Искать помощи — совершенно нормально.
+establish ; educational | They want to [establish] an [educational] centre for girls. | Вони хочуть заснувати освітній центр для дівчат. | Они хотят основать образовательный центр для девочек.
+creative ; expression | Dance is a [creative] form of [expression]. | Танець — це творча форма самовираження. | Танец — это творческая форма самовыражения.
+gender ; tradition | By [tradition], anyone can join, whatever their [gender]. | За традицією долучитися може будь-хто, незалежно від статі. | По традиции присоединиться может любой, независимо от пола.
+singing ; attitude | Her [singing] is awful, but I love her [attitude]! | Співає вона жахливо, але мені подобається її настрій! | Поёт она ужасно, но мне нравится её настрой!
+achieve ; survive | You can [achieve] a lot. How do camels [survive] without water? | Ти можеш багато чого досягти. Як верблюди виживають без води? | Ты можешь многого достичь. Как верблюды выживают без воды?
+error ; license | There's an [error] on my driving [license]. | У моєму водійському посвідченні помилка. | В моих водительских правах ошибка.
+quit ; advertising | She [quit] her job in [advertising] and became a baker. | Вона звільнилася з реклами й стала пекаркою. | Она уволилась из рекламы и стала пекарем.
+manage ; widely | English is [widely] spoken here, so you'll [manage]. | Тут багато хто говорить англійською, тож ти даси собі раду. | Здесь многие говорят по-английски, так что ты справишься.
+chest ; destroy | He has a pain in his [chest]. Moths can [destroy] a coat. | У нього болить у грудях. Міль може знищити пальто. | У него болит в груди. Моль может уничтожить пальто.
+campus ; graduate | After we [graduate], we'll miss the [campus]. | Коли закінчимо навчання, сумуватимемо за кампусом. | Когда закончим учёбу, будем скучать по кампусу.
+fairly ; inch | It's a [fairly] small screen, only ten [inches]. | Це доволі малий екран, лише десять дюймів. | Это довольно маленький экран, всего десять дюймов.
+highway ; fog | There's thick [fog] on the [highway]. | На шосе густий туман. | На шоссе густой туман.
+tone ; annoying | I don't like your [tone]. That sound is so [annoying]! | Мені не подобається твій тон. Цей звук так дратує! | Мне не нравится твой тон. Этот звук так раздражает!
+junior ; hockey | My son plays in the [junior] [hockey] team. | Мій син грає в юніорській хокейній команді. | Мой сын играет в юниорской хоккейной команде.
+bush ; trick | A fox was hiding behind a [bush]. The magician showed us a [trick]. | За кущем ховалася лисиця. Фокусник показав нам трюк. | За кустом пряталась лиса. Фокусник показал нам трюк.
+confused ; audio | I'm [confused]: is this an [audio] book or a film? | Я заплуталася: це аудіокнижка чи фільм? | Я запуталась: это аудиокнига или фильм?
+grandchild ; shock | Her first [grandchild] is a week old. The bill was a [shock]. | Її першому онукові тиждень. Рахунок шокував. | Её первому внуку неделя. Счёт шокировал.
+adventure ; brave | You must be [brave] for an [adventure] like this. | Для такої пригоди треба бути сміливим. | Для такого приключения нужно быть смелым.
+soldier ; envelope | The [soldier] took a letter out of the [envelope]. | Солдат дістав із конверта листа. | Солдат достал из конверта письмо.
+encourage ; cooking | My parents [encouraged] me to try [cooking]. | Батьки заохотили мене спробувати готувати. | Родители поддержали меня в желании готовить.
+shadow ; frightened | The dog was [frightened] by its own [shadow]. | Собака злякався власної тіні. | Собака испугалась собственной тени.
+fiction ; tape | She only reads [fiction]. Close the box with [tape]. | Вона читає лише художню літературу. Заклей коробку стрічкою. | Она читает только художественную литературу. Заклей коробку лентой.
+deeply ; reveal | He breathed [deeply]. Don't [reveal] the ending! | Він глибоко вдихнув. Не розкривай кінцівку! | Он глубоко вдохнул. Не раскрывай концовку!
+diamond ; rob | They [robbed] a shop and took one [diamond]. | Вони пограбували крамницю і взяли один діамант. | Они ограбили магазин и взяли один бриллиант.
+architecture | I love the [architecture] of this old town. | Мені подобається архітектура цього старого міста. | Мне нравится архитектура этого старого города.
+disappointed ; nervous | Don't be [nervous], nobody will be [disappointed]. | Не хвилюйся, ніхто не розчарується. | Не волнуйся, никто не разочаруется.
+inspiration ; shore | He finds [inspiration] in walks along the [shore]. | Він знаходить натхнення у прогулянках берегом. | Он находит вдохновение в прогулках по берегу.
+smooth ; desert | The [desert] looked [smooth] from the plane. | З літака пустеля здавалася гладенькою. | С самолёта пустыня казалась гладкой.
+sudden ; bench | There was a [sudden] shower, and we were sitting on a [bench]. | Раптом пішла злива, а ми сиділи на лавці. | Внезапно пошёл ливень, а мы сидели на скамейке.
+cricket ; surprising | It's [surprising] how long a [cricket] match can take. | Дивно, як довго може тривати матч із крикету. | Удивительно, как долго может идти матч по крикету.
+pan ; stove | The [pan] on the [stove] is hot. | Сковорідка на плиті гаряча. | Сковородка на плите горячая.
+regret ; remind | You won't [regret] it. [Remind] me to call Dad. | Ти не пошкодуєш. Нагадай мені подзвонити татові. | Ты не пожалеешь. Напомни мне позвонить папе.
+tear ; cheek | A [tear] ran down her [cheek]. | По її щоці скотилася сльоза. | По её щеке скатилась слеза.
+indicate ; flood | Dark clouds can [indicate] rain, sometimes even a [flood]. | Темні хмари можуть віщувати дощ, іноді навіть повінь. | Тёмные тучи могут предвещать дождь, иногда даже наводнение.
+wooden ; comb | She bought a [wooden] [comb] at the market. | Вона купила на ринку дерев'яний гребінець. | Она купила на рынке деревянную расчёску.
+pretend ; sleepy | He [pretended] to listen, but he was [sleepy]. | Він удавав, що слухає, але був сонний. | Он делал вид, что слушает, но был сонный.
+fighter ; ruin | My grandma is a real [fighter]. Rain can't [ruin] our picnic. | Моя бабуся — справжній боєць. Дощ не зіпсує наш пікнік. | Моя бабушка — настоящий боец. Дождь не испортит наш пикник.
+slide ; playground | The new [slide] at the [playground] is very high. | Нова гірка на майданчику дуже висока. | Новая горка на площадке очень высокая.
+intelligent ; globe | Crows are [intelligent] birds. Can you find Iceland on the [globe]? | Ворони — розумні птахи. Знайдеш Ісландію на глобусі? | Вороны — умные птицы. Найдёшь Исландию на глобусе?
+peaceful ; scenery | The [scenery] here is so [peaceful]. | Краєвид тут такий спокійний. | Пейзаж здесь такой спокойный.
+panic ; garage | Don't [panic]! The keys are in the [garage]. | Без паніки! Ключі в гаражі. | Без паники! Ключи в гараже.
+essay ; pile | My [essay] is somewhere in this [pile] of paper. | Мій твір десь у цій купі паперу. | Моё сочинение где-то в этой куче бумаги.
+complain ; chef | We [complained] about the soup, and the [chef] came out. | Ми поскаржилися на суп, і вийшов шеф-кухар. | Мы пожаловались на суп, и вышел шеф-повар.
+cruise ; champagne | On the first evening of the [cruise] there was free [champagne]. | Першого вечора круїзу було безкоштовне шампанське. | В первый вечер круиза было бесплатное шампанское.
+duck ; feather | The [duck] lost a white [feather]. | Качка загубила біле перо. | Утка потеряла белое перо.
+injure ; ankle | He [injured] his [ankle] on the ice. | Він травмував щиколотку на льоду. | Он травмировал лодыжку на льду.
+sink ; mug | Your [mug] is still in the [sink]. | Твій кухоль досі в раковині. | Твоя кружка до сих пор в раковине.
+gradually ; bug | It's [gradually] getting warmer. There's a [bug] on your sleeve! | Поступово теплішає. У тебе на рукаві жучок! | Постепенно теплеет. У тебя на рукаве жучок!
+occupation ; painter | “Your [occupation]?” — “I'm a [painter].” | «Ваша професія?» — «Я художник». | «Ваша профессия?» — «Я художник».
+bored ; upstairs | The kids are [bored] and jumping around [upstairs]. | Діти нудяться і стрибають нагорі. | Дети скучают и прыгают наверху.
+heating ; freeze | Turn on the [heating] before we [freeze]! | Увімкни опалення, поки ми не замерзли! | Включи отопление, пока мы не замёрзли!
+runner ; toe | The [runner] broke his [toe]. | Бігун зламав палець на нозі. | Бегун сломал палец на ноге.
+unnecessary ; gentle | Don't buy [unnecessary] things. Be [gentle] with the kitten. | Не купуй непотрібних речей. Будь ніжним із кошеням. | Не покупай ненужных вещей. Будь нежным с котёнком.
+treasure ; bury | The pirates [buried] their [treasure] under a palm tree. | Пірати закопали скарб під пальмою. | Пираты закопали сокровище под пальмой.
+consequence ; unfair | Every choice has a [consequence]. It's [unfair] to wake me at five! | Кожен вибір має наслідок. Нечесно будити мене о п'ятій! | У каждого выбора есть последствие. Нечестно будить меня в пять!
+elderly ; tram | An [elderly] man helped me find the right [tram]. | Літній чоловік допоміг мені знайти потрібний трамвай. | Пожилой мужчина помог мне найти нужный трамвай.
+embarrassing ; pronounce | It's [embarrassing] when you can't [pronounce] a name. | Ніяково, коли не можеш вимовити ім'я. | Неловко, когда не можешь выговорить имя.
+sweat ; hike | After the [hike] his T-shirt was wet with [sweat]. | Після походу його футболка була мокра від поту. | После похода его футболка была мокрой от пота.
+logical ; likely | The most [logical] answer isn't always the most [likely]. | Найлогічніша відповідь не завжди найімовірніша. | Самый логичный ответ не всегда самый вероятный.
+bend ; lip | [Bend] your knees. You have chocolate on your [lip]. | Зігни коліна. У тебе на губі шоколад. | Согни колени. У тебя на губе шоколад.
+ski ; scarf | You can't [ski] with such a long [scarf]! | Не можна кататися на лижах із таким довгим шарфом! | Нельзя кататься на лыжах с таким длинным шарфом!
+ham ; mushroom | One pizza with [ham] and [mushrooms], please. | Одну піцу з шинкою та грибами, будь ласка. | Одну пиццу с ветчиной и грибами, пожалуйста.
+stamp ; site | This [stamp] is from 1950. We visited the [site] of the old city. | Ця марка 1950 року. Ми відвідали місце старого міста. | Эта марка 1950 года. Мы посетили место старого города.
+annoy ; softly | Does the music [annoy] you? I can play more [softly]. | Музика тебе дратує? Я можу грати тихіше. | Музыка тебя раздражает? Я могу играть тише.
+dessert ; satisfy | Only [dessert] can really [satisfy] him. | По-справжньому його задовольняє лише десерт. | По-настоящему его удовлетворяет только десерт.
+disappear ; thief | The [thief] [disappeared] in the crowd. | Злодій зник у натовпі. | Вор исчез в толпе.
+diary ; predict | My old [diary] is so funny. Nobody can [predict] the future. | Мій старий щоденник такий кумедний. Ніхто не може передбачити майбутнє. | Мой старый дневник такой смешной. Никто не может предсказать будущее.
+concentrate ; toothache | I can't [concentrate] with this [toothache]. | Я не можу зосередитися через цей зубний біль. | Я не могу сосредоточиться из-за этой зубной боли.
+shorts ; swimsuit | Pack your [shorts] and a [swimsuit]. | Запакуй шорти й купальник. | Упакуй шорты и купальник.
+cigarette ; unhealthy | Every [cigarette] is [unhealthy]. | Кожна сигарета шкідлива. | Каждая сигарета вредна.
+fried ; garlic | [Fried] potatoes with [garlic] smell wonderful. | Смажена картопля з часником чудово пахне. | Жареная картошка с чесноком чудесно пахнет.
+beg ; crowded | I [beg] you, not the [crowded] beach again! | Благаю, тільки не знову той людний пляж! | Умоляю, только не снова этот людный пляж!
+slim ; relaxed | She looks [slim] and [relaxed] after her holiday. | Після відпустки вона струнка й розслаблена. | После отпуска она стройная и расслабленная.
+someday ; astronaut | [Someday] I'll be an [astronaut]. | Колись я стану космонавтом. | Когда-нибудь я стану космонавтом.
+fork ; napkin | Could I have a [fork] and a [napkin]? | Можна мені виделку й серветку? | Можно мне вилку и салфетку?
+pill ; tablespoon | Take one [pill] a day. Add a [tablespoon] of sugar. | Приймайте по одній таблетці на день. Додайте столову ложку цукру. | Принимайте по одной таблетке в день. Добавьте столовую ложку сахара.
+disappointing ; steak | The [steak] was [disappointing], but the salad was great. | Стейк розчарував, зате салат був чудовий. | Стейк разочаровал, зато салат был отличный.
+chin ; curry | You've got some [curry] on your [chin]. | У тебе на підборідді карі. | У тебя на подбородке карри.
+brake ; roundabout | Use the [brake] before the [roundabout]. | Пригальмуй перед круговим перехрестям. | Притормози перед круговым перекрёстком.
+clown ; balloon | The [clown] gave every child a [balloon]. | Клоун дав кожній дитині повітряну кульку. | Клоун дал каждому ребёнку воздушный шарик.
+cleaner ; tidy | The [cleaner] keeps the office [tidy]. | Прибиральниця тримає офіс у чистоті. | Уборщица держит офис в чистоте.
+invent ; scissors | Who [invented] [scissors]? | Хто винайшов ножиці? | Кто изобрёл ножницы?
+breeze ; fisherman | A light [breeze] woke the [fisherman]. | Легкий вітерець розбудив рибалку. | Лёгкий ветерок разбудил рыбака.
+lively ; splash | It's a [lively] street with many cafés. The kids love to [splash] in the puddles. | Це жвава вулиця з багатьма кафе. Діти люблять хлюпатися в калюжах. | Это оживлённая улица со множеством кафе. Дети любят плескаться в лужах.
+psychologist ; unpleasant | Talking to a [psychologist] isn't [unpleasant] at all. | Розмовляти з психологом зовсім не неприємно. | Разговаривать с психологом вовсе не неприятно.
+gram ; kilogram | You need 200 [grams] of flour, not a whole [kilogram]. | Тобі потрібно 200 грамів борошна, а не цілий кілограм. | Тебе нужно 200 граммов муки, а не целый килограмм.
+violin ; frightening | His first lesson on the [violin] sounded [frightening]. | Його перший урок гри на скрипці звучав страхітливо. | Его первый урок игры на скрипке звучал пугающе.
+glove ; tights | I found one [glove] and an old pair of [tights]. | Я знайшла одну рукавичку й старі колготки. | Я нашла одну перчатку и старые колготки.
+traveller ; sleepless | The [traveller] had a [sleepless] night at the airport. | Мандрівник провів безсонну ніч в аеропорту. | Путешественник провёл бессонную ночь в аэропорту.
+sew ; bone | Can you [sew] on a button? The dog has hidden his [bone]. | Умієш пришити ґудзик? Собака сховав свою кістку. | Умеешь пришить пуговицу? Собака спрятала свою кость.
+cafeteria ; cupboard | We eat in the [cafeteria]. The cups are in the [cupboard]. | Ми їмо в їдальні. Чашки в шафці. | Мы едим в столовой. Чашки в шкафчике.
+centimetre ; block | The table is one [centimetre] too long. The bank is one [block] away. | Стіл задовгий на один сантиметр. Банк за один квартал звідси. | Стол длиннее, чем нужно, на сантиметр. Банк в одном квартале отсюда.
+policewoman ; reporter | The [policewoman] answered the [reporter]'s questions. | Поліціянтка відповіла на запитання репортера. | Полицейская ответила на вопросы репортёра.
+communication ; leader | Good [communication] makes a good [leader]. | Гарне спілкування робить гарного лідера. | Хорошее общение делает хорошего лидера.
+rope ; kill | Hold the [rope] tight! The cold can [kill] the tomatoes. | Міцно тримай мотузку! Холод може погубити помідори. | Крепко держи верёвку! Холод может погубить помидоры.
+section ; survey | Please fill in every [section] of the [survey]. | Заповніть, будь ласка, кожен розділ опитування. | Заполните, пожалуйста, каждый раздел опроса.
