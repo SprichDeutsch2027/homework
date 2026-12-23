@@ -125,12 +125,14 @@ def main():
     meta = json.load(open(mp)) if os.path.exists(mp) else {}
     tries = int(os.environ.get("TRIES", "3")) if kind.startswith("qwen") else 1
     takes = int(os.environ.get("TAKES", "1")); ver = Verifier(tl) if takes > 1 else None
-    for iid, text, v in (lst or items(tl)):
+    for it in (lst or items(tl)):
+        iid, text, v = it[:3]
         if only and iid not in only: continue
         p = os.path.join(od, iid + ".wav")
         if os.path.exists(p) and iid in meta: continue
         t1 = time.time()
-        say = text + "." if kind in DOT and "_w" in iid else text      # отдельное слово с точкой: без неё Chatterbox «договаривает» чужие слова
+        from build import tts_text      # как на сайте: без кавычек (на ‚…‘ модели обрываются), многоточие и тире — запятая
+        say = tts_text(text); say = say + "." if kind in DOT and "_w" in iid else say      # отдельное слово с точкой: без неё Chatterbox «договаривает» чужие слова
         try:
             best, pers = None, []
             for take in range(takes):

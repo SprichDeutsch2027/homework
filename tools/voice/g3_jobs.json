@@ -1,34 +1,38 @@
 [
  {
-  "name": "en_ltts5895",
-  "tl": "en",
-  "refs": "tools/voice/g3_ref/cand/en_ltts5895",
-  "list": "tools/voice/g3_lists/en_f.json",
-  "dot": "",
-  "takes": "1"
- },
- {
-  "name": "en_ltts6313",
-  "tl": "en",
-  "refs": "tools/voice/g3_ref/cand/en_ltts6313",
-  "list": "tools/voice/g3_lists/en_f.json",
-  "dot": "",
-  "takes": "1"
- },
- {
-  "name": "en_ltts1919",
-  "tl": "en",
-  "refs": "tools/voice/g3_ref/cand/en_ltts1919",
-  "list": "tools/voice/g3_lists/en_f.json",
-  "dot": "",
-  "takes": "1"
- },
- {
-  "name": "en_lj",
-  "tl": "en",
+  "name": "T001_de_0",
+  "tl": "de",
   "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/en_f.json",
+  "list": "tools/voice/g3_lists/de_T001_0.json",
   "dot": "",
-  "takes": "1"
+  "takes": "3",
+  "chunk": "20"
+ },
+ {
+  "name": "T001_de_1",
+  "tl": "de",
+  "refs": "tools/voice/g3_ref/v2",
+  "list": "tools/voice/g3_lists/de_T001_1.json",
+  "dot": "",
+  "takes": "3",
+  "chunk": "20"
+ },
+ {
+  "name": "T001_de_2",
+  "tl": "de",
+  "refs": "tools/voice/g3_ref/v2",
+  "list": "tools/voice/g3_lists/de_T001_2.json",
+  "dot": "",
+  "takes": "3",
+  "chunk": "20"
+ },
+ {
+  "name": "T001_de_3",
+  "tl": "de",
+  "refs": "tools/voice/g3_ref/v2",
+  "list": "tools/voice/g3_lists/de_T001_3.json",
+  "dot": "",
+  "takes": "3",
+  "chunk": "20"
  }
 ]
