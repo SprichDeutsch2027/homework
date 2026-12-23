@@ -1,6 +1,6 @@
 # Праздничный режим (24.12.2026). «! слово | українською | по-русски», ниже — предложения для него: Satz с [формой] | українською | по-русски
 ! der Weihnachtsbaum | різдвяна ялинка | рождественская ёлка
-Wir schmücken den [Weihnachtsbaum] erst am 24. Dezember. | Ми прикрашаємо ялинку лише 24 грудня. | Мы украшаем ёлку только 24 декабря.
+Bei uns steht der [Weihnachtsbaum] bis Mitte Januar. | У нас ялинка стоїть до середини січня. | У нас ёлка стоит до середины января.
 Passt so ein großer [Weihnachtsbaum] überhaupt ins Auto? | Така велика ялинка взагалі влізе в машину? | Такая большая ёлка вообще влезет в машину?
 Die Katze sitzt schon wieder im [Weihnachtsbaum]! | Кішка знову сидить на ялинці! | Кошка опять сидит на ёлке!
 ! das Geschenk | подарунок | подарок
@@ -45,7 +45,7 @@ Vorsicht, der [Glühwein] ist noch sehr heiß! | Обережно, глінтв�
 Gibt es den [Glühwein] auch ohne Alkohol? | А є глінтвейн без алкоголю? | А есть глинтвейн без алкоголя?
 ! der Weihnachtsmarkt | різдвяний ярмарок | рождественская ярмарка
 Treffen wir uns um sechs auf dem [Weihnachtsmarkt]? | Зустрінемося о шостій на різдвяному ярмарку? | Встретимся в шесть на рождественской ярмарке?
-Der [Weihnachtsmarkt] ist bis zum 23. Dezember geöffnet. | Різдвяний ярмарок відкритий до 23 грудня. | Рождественская ярмарка открыта до 23 декабря.
+Der [Weihnachtsmarkt] schließt abends um neun. | Різдвяний ярмарок зачиняється о дев'ятій вечора. | Рождественская ярмарка закрывается в девять вечера.
 Auf dem [Weihnachtsmarkt] war es so voll, dass wir uns verloren haben. | На різдвяному ярмарку було так людно, що ми загубили одне одного. | На рождественской ярмарке было так много людей, что мы потеряли друг друга.
 ! der Heiligabend | Святвечір (24 грудня) | сочельник (24 декабря)
 An [Heiligabend] schließen die Geschäfte schon mittags. | На Святвечір магазини зачиняються вже опівдні. | В сочельник магазины закрываются уже в полдень.
