@@ -1,5 +1,19 @@
 [
 {
+"slug": "dtz6_B1_2026-12-23",
+"title": "Mit Bus & Bahn · DTZ урок 6",
+"stufe": "DTZ B1 · S1",
+"level": "B1",
+"date": "2026-12-23",
+"date_h": "23.12.2026",
+"lang": "uk",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/dtz_U6_B1_2026-12-23.html",
+"sec": "goethe"
+},
+{
 "slug": "de82_U15_B1_2026-12-23",
 "title": "WLAN & Computer zu Hause · урок 15",
 "stufe": "B1",
@@ -47,19 +61,6 @@
 "part1": true,
 "part2": true,
 "part3": true
-},
-{
-"slug": "dtz6_B1_2026-12-23",
-"title": "Mit Bus & Bahn · DTZ урок 6",
-"stufe": "DTZ B1 · S1",
-"level": "B1",
-"date": "2026-12-23",
-"date_h": "23.12.2026",
-"lang": "uk",
-"part1": true,
-"part2": true,
-"part3": true,
-"sec": "goethe"
 },
 {
 "slug": "rsa6_B2_2026-12-23",
