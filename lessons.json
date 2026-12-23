@@ -1,5 +1,16 @@
 [
 {
+"slug": "de82_U15_B1_2026-12-23",
+"title": "WLAN & Computer zu Hause · урок 15",
+"stufe": "B1",
+"level": "B1",
+"date": "2026-12-23",
+"date_h": "23.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true
+},
+{
 "slug": "de15_U13_Starter_2026-12-23",
 "title": "Morgenroutine & Tagesablauf · урок 13",
 "stufe": "Starter",
@@ -20,16 +31,6 @@
 "lang": "ru",
 "part1": true,
 "part2": true
-},
-{
-"slug": "de82_U15_B1_2026-12-23",
-"title": "WLAN & Computer zu Hause · урок 15",
-"stufe": "B1",
-"level": "B1",
-"date": "2026-12-23",
-"date_h": "23.12.2026",
-"lang": "ru",
-"part1": true
 },
 {
 "slug": "de12_U6_Starter_2026-12-23",
