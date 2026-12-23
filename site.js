@@ -838,7 +838,9 @@
   function speakW(w, l) { try { speechSynthesis.cancel(); const vs = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith(l));
       const sc = v => (/natural|neural|online/i.test(v.name) ? 50 : 0) + (/premium|enhanced/i.test(v.name) ? 40 : 0) + (/google/i.test(v.name) ? 30 : 0) - (/espeak|compact|fred|albert/i.test(v.name) ? 60 : 0);
       const u = new SpeechSynthesisUtterance(w); u.lang = l === "en" ? "en-US" : "de-DE"; const v = vs.sort((a, b) => sc(b) - sc(a))[0]; if (v) u.voice = v; u.rate = .9; speechSynthesis.speak(u) } catch (e) { } }
-  function playW(w, l) { const k = w.toLowerCase().replace(/\s+/g, " ").trim(), a = new Audio(`${BASE}words/audio/${l}/lex/${voH(k)}.mp3`);
+  /* 23.12: общий проигрыватель say.js (запись с артиклем, запись словаря, лучший голос) — грузим в спокойный момент; пока его нет, работает прежний путь ниже */
+  addEventListener("load", () => setTimeout(() => { if (window.SiteSay) return; const s = document.createElement("script"); s.src = BASE + "say.js?v=1"; s.async = true; document.head.appendChild(s) }, 2500));
+  function playW(w, l) { if (window.SiteSay) return window.SiteSay.say(w, { tl: l }); const k = w.toLowerCase().replace(/\s+/g, " ").trim(), a = new Audio(`${BASE}words/audio/${l}/lex/${voH(k)}.mp3`);
     let ok = false; a.onplaying = () => ok = true; a.onerror = () => { if (!ok) speakW(w, l) }; a.play().catch(() => { if (!ok) speakW(w, l) }) }
   const TRV = 4;        // версия словаря перевода: слова с меткой старше проверяются заново (22.12: словарь дополнен украинскими переводами)
   /* 22.12: слова Корзинки, у которых нет перевода на языке ученика, — ищем заново (раньше пустой перевод оставался навсегда). own — перевод вписал сам ученик */
@@ -1184,7 +1186,7 @@
     put: async items => { if (accGet()) return bkPut(items); const l = jget("sd_basket"); let n = 0; items.forEach(o => { if (l.length < BMAX && !l.some(x => same2(o, x))) { l.push(Object.assign({}, o, { pg: curPage, pid: PGID, ask: 0, v: TRV })); n++ } }); jset("sd_basket", l); bkDraw(); return n },
     patch: async m => { const f = l => l.forEach(x => { const u = x.q && m.get(x.q); if (typeof u === "function") u(x); else if (u) for (const k in u) if (u[k] !== undefined) x[k] = u[k] }); if (accGet()) bkPush(f); else { const l = jget("sd_basket"); f(l); jset("sd_basket", l); bkDraw() } } };
   let bkxP = null;
-  const bkxLoad = window.siteBkxLoad = () => bkxP || (bkxP = new Promise(res => { const s = document.createElement("script"); s.src = BASE + "bkx.js?v=4"; s.onload = () => res(window.siteBkx || null); s.onerror = () => { bkxP = null; res(null) }; document.head.appendChild(s) }));
+  const bkxLoad = window.siteBkxLoad = () => bkxP || (bkxP = new Promise(res => { const s = document.createElement("script"); s.src = BASE + "bkx.js?v=5"; s.onload = () => res(window.siteBkx || null); s.onerror = () => { bkxP = null; res(null) }; document.head.appendChild(s) }));
   /* после видеоурока: слова урока и заметки преподавателя → Корзинка (bkx.js: sweep). Во время звонка — нет; sd_vl пишет meet.js только у ученика */
   const bkSweep = () => { if (inMeetCall() || !LS("sd_vl") || LS("sd_vl") === "{}") return; bkxLoad().then(X => X && X.sweep()).catch(() => { }) };
   addEventListener("storage", e => { if (e.key === "sd_vl" && !document.hidden) setTimeout(bkSweep, 1500) });

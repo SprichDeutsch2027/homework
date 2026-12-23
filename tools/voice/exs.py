@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Озвучка предложений банка примеров (words/data/exs → ❄ «Розморозка», 23.12.2026, преподаватель: «проследи, чтоб озвучка слов и предложений была хорошей»).
+"""Озвучка предложений и слов банка примеров (words/data/exs → ❄ «Розморозка», 23.12.2026, преподаватель: «проследи, чтоб озвучка слов и предложений была хорошей»).
    python3 tools/voice/exs.py list           → tools/voice/exs_list_<de|en>.json: [[имя файла, текст, f|m]…] — предложения слов пути без записи (LIM ниже)
+   python3 tools/voice/exs.py words          → exs_list_<de|en>w.json: слова пути A1–B1 целиком, с артиклем
+   python3 tools/voice/exs.py index          → words/audio/<язык>/ex.json — список записей для say.js (после добавления mp3)
    python3 tools/voice/exs.py de 3 10 OUT    → часть 3 из 10 в папку OUT (GitHub Actions: .github/workflows/voice-exs.yml, запуск — правка tools/voice/exs_run.txt в ветке feat/…)
 Файл: words/audio/<язык>/ex/<cyrb53(ключ)>.mp3 (ключ — vkey, как у словаря), 64 кбит/с. Голос — нынешний голос сайта (voices.json), женский и мужской поровну.
 Проверка: Whisper small слышит то же предложение (≥ 0,9; до 4 дублей), нет лишнего звука после паузы в конце, темп 1,6–5,5 слога/с. Не прошло — файла нет, тренажёр скажет голосом браузера.
@@ -23,6 +25,23 @@ def mklist():
                     if not os.path.exists(f"{R}/words/audio/{tl}/ex/{h}.mp3"): out.append([h, s, "m" if len(out) % 2 else "f"])
         json.dump(out, open(f"{HERE}/exs_list_{tl}.json", "w"), ensure_ascii=False, separators=(",", ":")); print(tl, len(out), "предложений,", sum(len(x[1]) for x in out), "символов")
 
+def mkwords():      # слова пути A1–B1 целиком, с артиклем («der Vertrag») — у кого нет записи темы; играет и Корзинка
+    lx = {t: {f[:-4] for f in os.listdir(f"{R}/words/audio/{t}/lex")} for t in ("de", "en")}
+    for tl in ("de", "en"):
+        have = json.load(open(f"{R}/words/audio/{tl}/index.json")); out, seen = [], set()
+        for lv in ("0", "A1", "A2", "B1"):
+            for r in json.load(open(f"{R}/words/data/sprint/{tl}_{lv}.json"))["w"]:
+                w = re.sub(r"\s*\((?!s\)).*?\)", "", r[0]).strip(); k = vkey(w)
+                if k != vkey(r[0]) or not k or k in seen or k in have or re.search(r"[/…]|\.\.\.", w) or cyrb53(k) in lx[tl]: continue
+                seen.add(k); h = cyrb53(k)
+                if not os.path.exists(f"{R}/words/audio/{tl}/ex/{h}.mp3"): out.append([h, w, "f"])
+        json.dump(out, open(f"{HERE}/exs_list_{tl}w.json", "w"), ensure_ascii=False, separators=(",", ":")); print(tl, "слов:", len(out))
+
+def index():        # words/audio/<язык>/ex.json — какие записи есть (их ищет say.js)
+    for tl in ("de", "en"):
+        L = sorted(f[:-4] for f in os.listdir(f"{R}/words/audio/{tl}/ex") if f.endswith(".mp3")) if os.path.isdir(f"{R}/words/audio/{tl}/ex") else []
+        json.dump(L, open(f"{R}/words/audio/{tl}/ex.json", "w"), separators=(",", ":")); print(tl, "записей:", len(L))
+
 def tail(a, sr, gap=.24):       # короткий звук (< 0,5 с) после паузы в самом конце → место обрезки, с
     import numpy as np
     h = int(sr * .01); e = np.array([np.sqrt(np.mean(a[i:i + h] ** 2) + 1e-12) for i in range(0, len(a) - h, h)]); v = e > e.max() * 10 ** (-30 / 20); idx = np.where(v)[0]
@@ -33,17 +52,18 @@ def tail(a, sr, gap=.24):       # короткий звук (< 0,5 с) посл�
 NUM = {"de": "null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf".split(), "en": "zero one two three four five six seven eight nine ten eleven twelve".split()}
 def norm(s, tl): return re.sub(r"[^a-z0-9äöü]", "", re.sub(r"\b(\d+)\b", lambda m: NUM[tl][int(m[1])] if int(m[1]) < 13 else m[1], s.lower()).replace("ß", "ss"))
 
-def main(tl, i, n, out):
+def main(lst, i, n, out):
+    tl = lst[:2]; word = lst.endswith("w")
     import numpy as np, scipy.signal as ss, soundfile as sf
     from build import engine, tts_text, FILTER, VOICES
     from faster_whisper import WhisperModel
-    L = json.load(open(f"{HERE}/exs_list_{tl}.json"))[i::n]; os.makedirs(out, exist_ok=True); wm = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=int(os.environ.get("THREADS", "4"))); t0 = time.time(); rep = []
+    L = json.load(open(f"{HERE}/exs_list_{lst}.json"))[i::n]; os.makedirs(out, exist_ok=True); wm = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=int(os.environ.get("THREADS", "4"))); t0 = time.time(); rep = []
     for z, (h, text, sx) in enumerate(L):
         f = engine(*VOICES[tl][sx]); best = None; want = norm(text, tl); syl = max(1, len(re.findall(r"[aeiouyäöü]+", text.lower())))
-        for k in range(4):
-            a, sr = f(tts_text(text)); a = np.asarray(a, np.float32); idx = np.where(np.abs(a) > .012)[0]
+        for k in range(5 if word else 4):
+            a, sr = f(tts_text(text) + ("." if word and not re.search(r"[.!?]$", text) else "")); a = np.asarray(a, np.float32); idx = np.where(np.abs(a) > .012)[0]
             if len(idx) < sr * .2: continue
-            a = a[max(0, idx[0] - int(.04 * sr)):idx[-1] + int(.1 * sr)]; c = tail(a, sr)
+            a = a[max(0, idx[0] - int(.04 * sr)):idx[-1] + int(.1 * sr)]; c = tail(a, sr, .16 if word else .24)
             if c: a = a[:int(c * sr)].copy(); m = int(.03 * sr); a[-m:] *= np.linspace(1, 0, m)
             x = ss.resample_poly(a, 16000, sr).astype(np.float32); heard = " ".join(s.text for s in wm.transcribe(x, language=tl, beam_size=5, condition_on_previous_text=False)[0]); sim = difflib.SequenceMatcher(None, norm(heard, tl), want, autojunk=False).ratio(); rate = syl / (len(a) / sr); ok = 1.6 <= rate <= 7; q = (ok, not c, sim)
             if ok and sim >= .97 and not c: best = (q, a, sr, heard, rate); break
@@ -53,7 +73,7 @@ def main(tl, i, n, out):
             with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
                 sf.write(tmp.name, best[1], best[2]); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp.name, "-af", FILTER, "-ac", "1", "-ar", "24000", "-c:a", "libmp3lame", "-b:a", "64k", f"{out}/{h}.mp3"], check=True)
         if z % 20 == 19: print(tl, i, z + 1, "/", len(L), round(time.time() - t0), "с, пропущено", sum(1 for r in rep if r[5]), flush=True)
-    json.dump(rep, open(f"{out}/rep_{tl}_{i}.json", "w"), ensure_ascii=False)
+    json.dump(rep, open(f"{out}/rep_{lst}_{i}.json", "w"), ensure_ascii=False)
 
 if __name__ == "__main__":
-    a = sys.argv[1:]; mklist() if a[0] == "list" else main(a[0], int(a[1]), int(a[2]), a[3])
+    a = sys.argv[1:]; mklist() if a[0] == "list" else mkwords() if a[0] == "words" else index() if a[0] == "index" else main(a[0], int(a[1]), int(a[2]), a[3])
