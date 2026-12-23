@@ -24,3 +24,4 @@
 ## v2 (выбор 23.12 по g3_eval.py: произношение + близость к дикторам Menschen)
 
 DE ж — de_mlsc8325 (MLS, CC-BY 4.0), DE м — de_th2 (Thorsten-Voice, CC-BY 4.0), EN ж — LJSpeech (общественное достояние), EN м — en_ltts3752a (LibriTTS-R, CC-BY 4.0).
+| en_ltts5895, en_ltts6313, en_ltts1919 | женский EN (кандидаты вместо LJSpeech) | LibriTTS-R (mythicinfinity/libritts_r, dev.clean), CC-BY 4.0 |
