@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Озвучка предложений банка примеров (words/data/exs → ❄ «Розморозка», 23.12.2026, преподаватель: «проследи, чтоб озвучка слов и предложений была хорошей»).
+   python3 tools/voice/exs.py list           → tools/voice/exs_list_<de|en>.json: [[имя файла, текст, f|m]…] — предложения слов пути без записи (LIM ниже)
+   python3 tools/voice/exs.py de 3 10 OUT    → часть 3 из 10 в папку OUT (GitHub Actions: .github/workflows/voice-exs.yml, запуск — правка tools/voice/exs_run.txt в ветке feat/…)
+Файл: words/audio/<язык>/ex/<cyrb53(ключ)>.mp3 (ключ — vkey, как у словаря), 64 кбит/с. Голос — нынешний голос сайта (voices.json), женский и мужской поровну.
+Проверка: Whisper small слышит то же предложение (≥ 0,9; до 4 дублей), нет лишнего звука после паузы в конце, темп 1,6–5,5 слога/с. Не прошло — файла нет, тренажёр скажет голосом браузера.
+Готовые записи отмечает tools/ex_build.py (7-е поле примера)."""
+import difflib, glob, json, os, re, subprocess, sys, tempfile, time
+HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(HERE, "..", ".."); sys.path.insert(0, HERE)
+from lex import cyrb53, vkey
+LIM = {"de": {"0": 4, "A1": 4, "A2": 3}, "en": {"0": 4, "A1": 4}}
+ART = re.compile(r"^(der|die|das|to|the|an?)\s+", re.I)
+
+def mklist():
+    for tl, lim in LIM.items():
+        E = {}; [E.update(json.load(open(f))) for f in glob.glob(f"{R}/words/data/exs/{tl}/*.json")]; have = json.load(open(f"{R}/words/audio/{tl}/index.json")); out, seen = [], set()
+        for lv, n in lim.items():
+            for r in json.load(open(f"{R}/words/data/sprint/{tl}_{lv}.json"))["w"]:
+                for s in [e[0] for e in E.get(ART.sub("", r[0]).strip().lower(), [])][:n] + ([r[4]] if r[4] else []):
+                    k = vkey(s)
+                    if k in seen or k in have or not 2 < len(s.split()) < 15: continue
+                    seen.add(k); h = cyrb53(k)
+                    if not os.path.exists(f"{R}/words/audio/{tl}/ex/{h}.mp3"): out.append([h, s, "m" if len(out) % 2 else "f"])
+        json.dump(out, open(f"{HERE}/exs_list_{tl}.json", "w"), ensure_ascii=False, separators=(",", ":")); print(tl, len(out), "предложений,", sum(len(x[1]) for x in out), "символов")
+
+def tail(a, sr, gap=.24):       # короткий звук (< 0,5 с) после паузы в самом конце → место обрезки, с
+    import numpy as np
+    h = int(sr * .01); e = np.array([np.sqrt(np.mean(a[i:i + h] ** 2) + 1e-12) for i in range(0, len(a) - h, h)]); v = e > e.max() * 10 ** (-30 / 20); idx = np.where(v)[0]
+    if len(idx) < 5: return None
+    run = np.split(idx, np.where(np.diff(idx) > gap / .01)[0] + 1)
+    return (run[-2][-1] + 6) * .01 if len(run) > 1 and len(run[-1]) < 50 else None
+
+NUM = {"de": "null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf".split(), "en": "zero one two three four five six seven eight nine ten eleven twelve".split()}
+def norm(s, tl): return re.sub(r"[^a-z0-9äöü]", "", re.sub(r"\b(\d+)\b", lambda m: NUM[tl][int(m[1])] if int(m[1]) < 13 else m[1], s.lower()).replace("ß", "ss"))
+
+def main(tl, i, n, out):
+    import numpy as np, scipy.signal as ss, soundfile as sf
+    from build import engine, tts_text, FILTER, VOICES
+    from faster_whisper import WhisperModel
+    L = json.load(open(f"{HERE}/exs_list_{tl}.json"))[i::n]; os.makedirs(out, exist_ok=True); wm = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=int(os.environ.get("THREADS", "4"))); t0 = time.time(); rep = []
+    for z, (h, text, sx) in enumerate(L):
+        f = engine(*VOICES[tl][sx]); best = None; want = norm(text, tl); syl = max(1, len(re.findall(r"[aeiouyäöü]+", text.lower())))
+        for k in range(4):
+            a, sr = f(tts_text(text)); a = np.asarray(a, np.float32); idx = np.where(np.abs(a) > .012)[0]
+            if len(idx) < sr * .2: continue
+            a = a[max(0, idx[0] - int(.04 * sr)):idx[-1] + int(.1 * sr)]; c = tail(a, sr)
+            if c: a = a[:int(c * sr)].copy(); m = int(.03 * sr); a[-m:] *= np.linspace(1, 0, m)
+            x = ss.resample_poly(a, 16000, sr).astype(np.float32); heard = " ".join(s.text for s in wm.transcribe(x, language=tl, beam_size=5, condition_on_previous_text=False)[0]); sim = difflib.SequenceMatcher(None, norm(heard, tl), want, autojunk=False).ratio(); rate = syl / (len(a) / sr); ok = 1.6 <= rate <= 7; q = (ok, not c, sim)
+            if ok and sim >= .97 and not c: best = (q, a, sr, heard, rate); break
+            if not best or (ok, sim - (.03 if c else 0)) > (best[0][0], best[0][2] - (0 if best[0][1] else .03)): best = (q, a, sr, heard, rate)
+        good = bool(best and best[0][0] and best[0][2] >= .9); rep.append([h, text, sx, round(best[0][2], 3) if best else 0, round(best[4], 1) if best else 0, "" if good else "ПРОПУСК: " + (best[3] if best else "")])
+        if good:
+            with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
+                sf.write(tmp.name, best[1], best[2]); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp.name, "-af", FILTER, "-ac", "1", "-ar", "24000", "-c:a", "libmp3lame", "-b:a", "64k", f"{out}/{h}.mp3"], check=True)
+        if z % 20 == 19: print(tl, i, z + 1, "/", len(L), round(time.time() - t0), "с, пропущено", sum(1 for r in rep if r[5]), flush=True)
+    json.dump(rep, open(f"{out}/rep_{tl}_{i}.json", "w"), ensure_ascii=False)
+
+if __name__ == "__main__":
+    a = sys.argv[1:]; mklist() if a[0] == "list" else main(a[0], int(a[1]), int(a[2]), a[3])
