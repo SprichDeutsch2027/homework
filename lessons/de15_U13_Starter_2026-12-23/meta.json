@@ -1,0 +1,197 @@
+{
+ "slug": "de15_U13_Starter_2026-12-23",
+ "date": "2026-12-23",
+ "date_h": "23.12.2026",
+ "id": "de15_U13",
+ "level": "Starter",
+ "title": "Morgenroutine & Tagesablauf · урок 13",
+ "stufe": "Starter",
+ "lang": "ru",
+ "part1": true,
+ "words": [
+  {
+   "w": "der Morgen",
+   "f": "die Morgen",
+   "tr": "утро",
+   "ex": "Der Morgen ist schön.",
+   "ext": "Утро прекрасное.",
+   "k": "c"
+  },
+  {
+   "w": "der Wecker",
+   "f": "die Wecker",
+   "tr": "будильник",
+   "ex": "Der Wecker ist neu.",
+   "ext": "Будильник новый.",
+   "k": "c"
+  },
+  {
+   "w": "die Dusche",
+   "f": "die Duschen",
+   "tr": "душ",
+   "ex": "Die Dusche ist frei.",
+   "ext": "Душ свободен.",
+   "k": "c"
+  },
+  {
+   "w": "das Frühstück",
+   "f": "die Frühstücke",
+   "tr": "завтрак",
+   "ex": "Das Frühstück ist gut.",
+   "ext": "Завтрак хороший.",
+   "k": "c"
+  },
+  {
+   "w": "die Zahnbürste",
+   "f": "die Zahnbürsten",
+   "tr": "зубная щётка",
+   "ex": "Meine Zahnbürste ist grün.",
+   "ext": "Моя зубная щётка зелёная.",
+   "k": "c"
+  },
+  {
+   "w": "aufstehen",
+   "f": "er steht … auf",
+   "tr": "вставать",
+   "ex": "Ich möchte früh aufstehen.",
+   "ext": "Я хочу рано встать.",
+   "k": "c"
+  },
+  {
+   "w": "duschen",
+   "f": "er duscht",
+   "tr": "принимать душ",
+   "ex": "Er duscht jetzt.",
+   "ext": "Он сейчас принимает душ.",
+   "k": "c"
+  },
+  {
+   "w": "frühstücken",
+   "f": "er frühstückt",
+   "tr": "завтракать",
+   "ex": "Wir frühstücken zu Hause.",
+   "ext": "Мы завтракаем дома.",
+   "k": "c"
+  },
+  {
+   "w": "früh",
+   "tr": "рано",
+   "ex": "Es ist sehr früh.",
+   "ext": "Очень рано.",
+   "k": "c"
+  },
+  {
+   "w": "spät",
+   "tr": "поздно",
+   "ex": "Der Bus kommt spät.",
+   "ext": "Автобус приходит поздно.",
+   "k": "c"
+  },
+  {
+   "w": "schlafen",
+   "f": "er schläft",
+   "tr": "спать",
+   "ex": "Wir schlafen lange.",
+   "ext": "Мы спим долго.",
+   "k": "s"
+  },
+  {
+   "w": "das Handtuch",
+   "f": "die Handtücher",
+   "tr": "полотенце",
+   "ex": "Das Handtuch ist hier.",
+   "ext": "Полотенце здесь.",
+   "k": "s"
+  },
+  {
+   "w": "nach Hause kommen",
+   "f": "er kommt nach Hause",
+   "tr": "приходить домой",
+   "ex": "Ich komme nach Hause.",
+   "ext": "Я прихожу домой.",
+   "k": "s"
+  },
+  {
+   "w": "ins Bett gehen",
+   "f": "er geht ins Bett",
+   "tr": "ложиться спать",
+   "ex": "Er geht ins Bett.",
+   "ext": "Он идёт спать.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "der Morgen",
+   "uk": "ранок",
+   "ru": "утро"
+  },
+  {
+   "w": "der Wecker",
+   "uk": "будильник",
+   "ru": "будильник"
+  },
+  {
+   "w": "die Dusche",
+   "uk": "душ",
+   "ru": "душ"
+  },
+  {
+   "w": "das Frühstück",
+   "uk": "сніданок",
+   "ru": "завтрак"
+  },
+  {
+   "w": "die Zahnbürste",
+   "uk": "зубна щітка",
+   "ru": "зубная щётка"
+  },
+  {
+   "w": "aufstehen",
+   "uk": "вставати",
+   "ru": "вставать"
+  },
+  {
+   "w": "duschen",
+   "uk": "приймати душ",
+   "ru": "принимать душ"
+  },
+  {
+   "w": "frühstücken",
+   "uk": "снідати",
+   "ru": "завтракать"
+  },
+  {
+   "w": "früh",
+   "uk": "рано",
+   "ru": "рано"
+  },
+  {
+   "w": "spät",
+   "uk": "пізно",
+   "ru": "поздно"
+  },
+  {
+   "w": "schlafen",
+   "uk": "спати",
+   "ru": "спать"
+  },
+  {
+   "w": "das Handtuch",
+   "uk": "рушник",
+   "ru": "полотенце"
+  },
+  {
+   "w": "nach Hause kommen",
+   "uk": "приходити додому",
+   "ru": "приходить домой"
+  },
+  {
+   "w": "ins Bett gehen",
+   "uk": "лягати спати",
+   "ru": "ложиться спать"
+  }
+ ]
+}
