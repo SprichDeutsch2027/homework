@@ -1,0 +1,25 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de12_U6_part2_0",
+   "s": "Ist noch frei?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de12_U6_part2_1",
+   "s": "Wo steht für Bücher?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de12_U6_part2_2",
+   "s": "Am Abend lerne ich.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de12_U6_part2_3",
+   "s": "Hier gibt es keinen Aufzug.",
+   "src": "part2.html"
+  }
+ ]
+}

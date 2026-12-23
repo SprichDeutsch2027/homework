@@ -1,0 +1,35 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de12_U6_part3_0",
+   "s": "„Hast du Platz?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de12_U6_part3_1",
+   "s": "„Ich habe einen Tisch.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de12_U6_part3_2",
+   "s": "„Zehn Freunde kommen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de12_U6_part3_3",
+   "s": "„Die Lampe ist kaputt.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de12_U6_part3_4",
+   "s": "Da ist kein Stuhl.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de12_U6_part3_5",
+   "s": "Im Regal sind Bücher.",
+   "src": "part3.html"
+  }
+ ]
+}

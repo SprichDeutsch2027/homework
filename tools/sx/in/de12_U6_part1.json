@@ -1,0 +1,25 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de12_U6_part1_0",
+   "s": "Mein Sofa ist neu. — Ist das Sofa bequem? — Ja, sehr bequem.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de12_U6_part1_1",
+   "s": "Und ist von Picasso.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de12_U6_part1_2",
+   "s": "Dort auch zwei Stühle.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de12_U6_part1_3",
+   "s": "DennisPizza im Bett!",
+   "src": "part1.html"
+  }
+ ]
+}
