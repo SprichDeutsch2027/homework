@@ -1,0 +1,253 @@
+# Проверка словарного запаса, немецкий (23.12.2026). По 40 слов на уровень. Слова выбраны случайно из полосы уровня: A1–B1 — списки учебников и частые слова, B2–C2 — место слова в частотном списке.
+# Строка: уровень | вид (n сущ., v глагол, a признак, x прочее) | слово | украинский | русский | предложение, где [так] стоит форма для вписывания. Предложения свои.
+A1 | n | das Geschäft | магазин | магазин | Das [Geschäft] ist bis 20 Uhr offen.
+A1 | a | krank | хворий | больной | Ich bin [krank] und bleibe im Bett.
+A1 | n | der Bauch | живіт | живот | Mein [Bauch] tut weh, ich habe zu viel gegessen.
+A1 | n | der Herbst | осінь | осень | Im [Herbst] fallen die Blätter.
+A1 | n | die Fahrkarte | квиток на проїзд | билет на проезд | Ich kaufe eine [Fahrkarte] nach Bonn.
+A1 | v | nehmen | брати | брать | Wir [nehmen] den Bus um acht.
+A1 | n | der Rücken | спина | спина | Mein [Rücken] tut weh, ich sitze zu viel.
+A1 | n | das Wohnzimmer | вітальня | гостиная | Der Fernseher steht im [Wohnzimmer].
+A1 | n | das Fieber | температура, жар | температура, жар | Das Kind hat 39 Grad [Fieber].
+A1 | a | komisch | дивний, кумедний | странный, забавный | Das riecht [komisch]. Ist die Milch alt?
+A1 | n | der Baum | дерево | дерево | Hinter dem Haus steht ein großer [Baum].
+A1 | n | die Kleidung | одяг | одежда | Im Winter brauchst du warme [Kleidung].
+A1 | n | die Ampel | світлофор | светофор | Die [Ampel] ist rot, wir warten.
+A1 | v | reisen | подорожувати | путешествовать | Meine Eltern [reisen] gern nach Italien.
+A1 | n | die Antwort | відповідь | ответ | Ich kenne die [Antwort] nicht.
+A1 | v | dauern | тривати | длиться | Wie lange [dauert] der Film?
+A1 | n | die Farbe | колір | цвет | Blau ist meine liebste [Farbe].
+A1 | n | der Urlaub | відпустка | отпуск | Im Juli habe ich zwei Wochen [Urlaub].
+A1 | a | allein | сам, самотньо | один, в одиночку | Lena wohnt [allein], ohne Familie.
+A1 | n | das Meer | море | море | Wir baden im Sommer im [Meer].
+A1 | x | oft | часто | часто | Wie [oft] gehst du schwimmen? Zweimal pro Woche.
+A1 | n | das Rathaus | ратуша, міська рада | ратуша, мэрия | Der Bürgermeister arbeitet im [Rathaus].
+A1 | n | die Prüfung | іспит | экзамен | Morgen habe ich eine [Prüfung], ich lerne den ganzen Tag.
+A1 | a | dick | товстий | толстый | Das Buch ist [dick], es hat 900 Seiten.
+A1 | v | buchstabieren | називати по літерах | называть по буквам | Können Sie Ihren Namen bitte [buchstabieren]?
+A1 | n | die Brille | окуляри | очки | Ohne [Brille] kann ich nicht lesen.
+A1 | v | rauchen | курити | курить | Im Restaurant darf man nicht [rauchen].
+A1 | v | einsteigen | сідати (в транспорт) | садиться (в транспорт) | Der Zug ist da, wir können [einsteigen].
+A1 | v | anrufen | телефонувати | звонить | Kannst du mich heute Abend [anrufen]?
+A1 | v | aufhören | припиняти | прекращать | Es soll endlich [aufhören] zu regnen!
+A1 | x | hinter | за, позаду | за, позади | Der Garten ist [hinter] dem Haus.
+A1 | v | lernen | вчити, вчитися | учить, учиться | Wir [lernen] seit einem Jahr Deutsch.
+A1 | n | der Nachmittag | друга половина дня | вторая половина дня | Am [Nachmittag] trinke ich Kaffee, so um drei.
+A1 | v | spülen | мити посуд | мыть посуду | Kochst du? Dann muss ich die Teller [spülen].
+A1 | n | die Speisekarte | меню | меню | Bringen Sie uns bitte die [Speisekarte]!
+A1 | x | immer | завжди | всегда | Ich stehe [immer] um sechs Uhr auf, auch am Sonntag.
+A1 | n | der Vermieter | орендодавець | арендодатель | Die Heizung ist kaputt, ich rufe den [Vermieter] an.
+A1 | n | das Krankenhaus | лікарня | больница | Nach dem Unfall liegt er im [Krankenhaus].
+A1 | a | verheiratet | одружений | женатый, замужняя | Sind Sie [verheiratet] oder ledig?
+A1 | x | endlich | нарешті | наконец | [Endlich] ist Wochenende!
+A2 | n | das Dorf | село | деревня | Oma lebt in einem kleinen [Dorf] mit 300 Menschen.
+A2 | a | kostenlos | безкоштовний | бесплатный | Der Eintritt ist [kostenlos], du brauchst kein Geld.
+A2 | n | der Briefumschlag | конверт | конверт | Steck die Karte in den [Briefumschlag]!
+A2 | a | berühmt | відомий, славетний | знаменитый | Die Sängerin ist auf der ganzen Welt [berühmt].
+A2 | a | bunt | різнокольоровий | разноцветный | Die Kinder malen ein [buntes] Bild.
+A2 | n | die Landschaft | краєвид, ландшафт | пейзаж, ландшафт | In den Alpen ist die [Landschaft] wunderschön.
+A2 | v | überraschen | дивувати, робити сюрприз | удивлять, делать сюрприз | Wir wollen Paul mit einer Party [überraschen].
+A2 | n | der Jugendliche | підліток | подросток | Der Film ist für [Jugendliche] ab 14 Jahren.
+A2 | v | sich verlieben | закохатися | влюбиться | Tom hat sich in Anna [verliebt].
+A2 | n | das Mitglied | член (клубу, групи) | член (клуба, группы) | Bist du auch [Mitglied] im Sportverein?
+A2 | n | der Aufenthalt | перебування | пребывание | Wir wünschen Ihnen einen schönen [Aufenthalt] in Wien.
+A2 | n | die Erfahrung | досвід | опыт | Sie hat zehn Jahre [Erfahrung] als Köchin.
+A2 | a | mündlich | усний | устный | Die [mündliche] Prüfung dauert 15 Minuten, man spricht zu zweit.
+A2 | a | kompliziert | складний | сложный | Das Formular ist so [kompliziert], ich verstehe nichts.
+A2 | n | die Gegend | місцевість, околиця | местность, район | Gibt es hier in der [Gegend] einen Supermarkt?
+A2 | n | die Nachricht | повідомлення, новина | сообщение, новость | Ich habe dir eine [Nachricht] geschickt. Hast du sie gelesen?
+A2 | a | schrecklich | жахливий | ужасный | Das Wetter war [schrecklich], nur Regen und Sturm.
+A2 | n | die Kunst | мистецтво | искусство | Im Museum sieht man moderne [Kunst].
+A2 | a | einverstanden | згоден | согласен | Bist du mit dem Plan [einverstanden]? Ja, gern.
+A2 | v | stehlen | красти | красть | Jemand hat mein Fahrrad [gestohlen].
+A2 | n | der Stoff | тканина | ткань | Das Kleid ist aus weichem [Stoff].
+A2 | a | erkältet | застуджений | простуженный | Ich habe Schnupfen und Husten, ich bin [erkältet].
+A2 | n | der Zoll | митниця | таможня | Am Flughafen müssen wir noch durch den [Zoll].
+A2 | v | schneiden | різати | резать | Kannst du bitte die Zwiebeln [schneiden]?
+A2 | n | die Impfung | щеплення | прививка | Gegen Grippe gibt es eine [Impfung].
+A2 | v | mitkommen | іти разом | идти вместе | Wir gehen ins Kino. Willst du [mitkommen]?
+A2 | n | der Essig | оцет | уксус | In den Salat kommen Öl und [Essig].
+A2 | n | die Geburt | народження, пологи | рождение, роды | Nach der [Geburt] blieb der Vater zwei Monate zu Hause.
+A2 | v | probieren | куштувати, пробувати | пробовать | Die Suppe ist lecker! Möchtest du mal [probieren]?
+A2 | a | dunkel | темний | тёмный | Im Winter wird es schon um fünf [dunkel].
+A2 | v | weinen | плакати | плакать | Warum [weinst] du? Bist du traurig?
+A2 | n | die Schwiegermutter | теща, свекруха | тёща, свекровь | Die Mutter meines Mannes ist meine [Schwiegermutter].
+A2 | n | das Pech | невезіння | невезение | So ein [Pech]! Der Bus ist gerade weg.
+A2 | v | verpassen | запізнитися (на), пропустити | опоздать (на), пропустить | Lauf schneller, sonst [verpassen] wir den Zug!
+A2 | a | feucht | вологий | влажный | Die Wäsche ist noch [feucht], häng sie noch nicht in den Schrank.
+A2 | n | die Hitze | спека | жара | Bei dieser [Hitze] muss man viel trinken.
+A2 | v | zeichnen | малювати (олівцем) | рисовать (карандашом) | Mit dem Bleistift kann er schöne Tiere [zeichnen].
+A2 | v | aufpassen | пильнувати, доглядати | присматривать, быть внимательным | Kannst du heute auf die Kinder [aufpassen]?
+A2 | v | überzeugen | переконувати | убеждать | Er wollte erst nicht, aber ich konnte ihn [überzeugen].
+A2 | v | eröffnen | відкривати (заклад) | открывать (заведение) | Im März [eröffnet] hier ein neues Café.
+B1 | n | der Mut | сміливість | смелость | Mir fehlt der [Mut], vor vielen Leuten zu sprechen.
+B1 | n | der Vergleich | порівняння | сравнение | Im [Vergleich] zum letzten Jahr ist die Miete höher.
+B1 | n | das Netzwerk | мережа | сеть | Für die Jobsuche ist ein gutes [Netzwerk] wichtig, viele Kontakte helfen.
+B1 | n | der Handel | торгівля | торговля | Der [Handel] mit China wächst jedes Jahr.
+B1 | v | erlauben | дозволяти | разрешать | Meine Eltern [erlauben] mir nicht, so spät auszugehen.
+B1 | n | das Wachstum | зростання | рост | Die Firma freut sich über ein starkes [Wachstum].
+B1 | n | der Betrug | шахрайство | мошенничество | Diese E-Mail ist [Betrug], gib deine Kontonummer nicht an!
+B1 | v | fordern | вимагати | требовать | Die Mitarbeiter [fordern] mehr Lohn.
+B1 | n | der Anlass | привід, нагода | повод | Zu welchem [Anlass] trägst du den Anzug? Zur Hochzeit?
+B1 | a | deutlich | чіткий, виразний | чёткий, отчётливый | Bitte sprechen Sie laut und [deutlich]!
+B1 | n | der Gewinn | прибуток, виграш | прибыль, выигрыш | Der Laden macht endlich [Gewinn] statt Verlust.
+B1 | v | schützen | захищати | защищать | Die Creme soll die Haut vor der Sonne [schützen].
+B1 | n | die Sammlung | колекція | коллекция | Er zeigt uns seine [Sammlung] alter Münzen.
+B1 | v | berücksichtigen | враховувати | учитывать | Bei der Planung müssen wir alle Wünsche [berücksichtigen].
+B1 | a | eng | вузький, тісний | узкий, тесный | Die Hose ist mir zu [eng], ich brauche eine Größe mehr.
+B1 | a | zahlreich | численний | многочисленный | [Zahlreiche] Besucher kamen zum Fest, über tausend.
+B1 | a | vollständig | повний, повністю | полный, полностью | Die Unterlagen sind nicht [vollständig], es fehlt eine Seite.
+B1 | n | die Freude | радість | радость | Die Arbeit mit Kindern macht mir viel [Freude].
+B1 | x | gleichzeitig | водночас | одновременно | Ich kann nicht [gleichzeitig] kochen und telefonieren.
+B1 | v | betreiben | займатися, керувати (бізнесом) | заниматься, управлять (бизнесом) | Meine Eltern [betreiben] ein kleines Hotel.
+B1 | n | die Einheit | одиниця, єдність | единица, единство | Der Kurs hat 20 Stunden, eine [Einheit] dauert 45 Minuten.
+B1 | n | das Schicksal | доля | судьба | Ist es Zufall oder [Schicksal], dass wir uns getroffen haben?
+B1 | v | betreuen | опікуватися | заботиться, курировать | Zwei Erzieherinnen [betreuen] zwölf Kinder.
+B1 | x | bisher | досі, дотепер | до сих пор | [Bisher] hatten wir keine Probleme, erst heute ist etwas kaputt.
+B1 | n | der Anspruch | право (на), претензія | право (на), притязание | Sie haben [Anspruch] auf 28 Tage Urlaub.
+B1 | n | der Kauf | покупка | покупка | Beim [Kauf] einer Wohnung muss man alles genau prüfen.
+B1 | n | die Handlung | сюжет, дія | сюжет, действие | Der Roman ist langweilig, es gibt kaum [Handlung].
+B1 | v | erzielen | досягати (результату) | достигать (результата) | Mit dem neuen Plan wollen wir bessere Ergebnisse [erzielen].
+B1 | n | die Erklärung | пояснення | объяснение | Danke für die gute [Erklärung], jetzt verstehe ich es.
+B1 | x | daher | тому | поэтому | Er war krank und konnte [daher] nicht kommen.
+B1 | n | der Makler | ріелтор, маклер | риелтор, маклер | Der [Makler] zeigt uns heute drei Wohnungen.
+B1 | n | das Ersatzteil | запчастина | запчасть | Für das alte Auto findet man kein [Ersatzteil] mehr.
+B1 | n | der Respekt | повага | уважение | Man sollte älteren Menschen mit [Respekt] begegnen.
+B1 | v | versehen | забезпечувати (чимось), наносити | снабжать (чем-либо) | Die Tür ist mit einem Schild [versehen].
+B1 | n | der Schlag | удар | удар | Der Boxer bekam einen harten [Schlag] ins Gesicht.
+B1 | a | großartig | чудовий, грандіозний | великолепный | Das Konzert war [großartig], alle haben lange geklatscht.
+B1 | n | die Hinsicht | відношення, погляд | отношение, точка зрения | In dieser [Hinsicht] hast du völlig recht.
+B1 | n | der Bürgermeister | мер | мэр | Die Stadt wählt im Mai einen neuen [Bürgermeister].
+B1 | n | die Angabe | відомість, дані | сведение, данные | Bitte prüfen Sie Ihre [Angaben]: Name, Adresse, Geburtsdatum.
+B1 | n | die Eröffnung | відкриття | открытие | Zur [Eröffnung] des Ladens gibt es Sekt und Musik.
+B2 | n | der Nacken | потилиця, шия ззаду | затылок, задняя часть шеи | Vom langen Sitzen am Computer ist mein [Nacken] steif.
+B2 | a | mächtig | могутній | могущественный | Er war damals der [mächtigste] Mann im Land.
+B2 | v | ausüben | виконувати, здійснювати (вплив) | осуществлять, оказывать (влияние) | Die Eltern wollten keinen Druck auf ihn [ausüben].
+B2 | n | die Einkommensteuer | податок на доходи | подоходный налог | Wer mehr verdient, zahlt auch mehr [Einkommensteuer].
+B2 | x | letztendlich | зрештою | в конечном счёте | Wir haben lange gestritten, aber [letztendlich] hat sie zugestimmt.
+B2 | v | warnen | попереджати (про небезпеку) | предупреждать (об опасности) | Ich habe dich vor diesem Hund [gewarnt]!
+B2 | v | jagen | полювати | охотиться | Nachts [jagen] Eulen Mäuse.
+B2 | n | der Sturz | падіння | падение | Nach dem [Sturz] von der Leiter hatte er starke Schmerzen.
+B2 | v | befürchten | побоюватися | опасаться | Die Ärzte [befürchten], dass die Zahl der Kranken steigt.
+B2 | n | die Erzählung | розповідь, оповідання | рассказ, повесть | Das ist kein Roman, sondern eine kurze [Erzählung].
+B2 | v | auffallen | впадати в око | бросаться в глаза | Mit den grünen Haaren wirst du überall [auffallen].
+B2 | x | überaus | вельми, надзвичайно | весьма, чрезвычайно | Der Abend war [überaus] angenehm, besser als erwartet.
+B2 | n | die Zulassung | допуск | допуск | Ohne [Zulassung] darf man an dieser Uni nicht studieren.
+B2 | n | die Erholung | відпочинок, відновлення | отдых, восстановление | Nach dem stressigen Jahr braucht sie dringend [Erholung].
+B2 | v | klären | з'ясовувати | выяснять | Bevor wir unterschreiben, müssen wir noch zwei Fragen [klären].
+B2 | v | wahrnehmen | сприймати, помічати | воспринимать, замечать | Das Auge kann dieses Licht nicht [wahrnehmen].
+B2 | n | der Hubschrauber | гелікоптер | вертолёт | Der Verletzte wurde mit dem [Hubschrauber] aus den Bergen geholt.
+B2 | n | die Vorlesung | лекція | лекция | Der Professor hält montags eine [Vorlesung] über Geschichte.
+B2 | n | der Verbrauch | споживання | потребление | Der neue Kühlschrank hat einen geringen [Verbrauch] an Strom.
+B2 | n | die Erfindung | винахід | изобретение | Das Rad war eine geniale [Erfindung].
+B2 | v | beinhalten | містити, включати | содержать, включать | Der Preis soll auch das Frühstück [beinhalten].
+B2 | n | der Einkauf | закупівля, покупки | закупка, покупки | Trägst du bitte den [Einkauf] in die Küche? Milch, Brot, alles.
+B2 | x | soeben | щойно | только что | Der Zug ist [soeben] angekommen, vor einer Minute.
+B2 | v | zugeben | визнавати | признавать | Er will seinen Fehler einfach nicht [zugeben].
+B2 | n | das Kriterium | критерій | критерий | Der Preis ist für mich das wichtigste [Kriterium] bei der Auswahl.
+B2 | n | die Überprüfung | перевірка | проверка | Nach der [Überprüfung] der Papiere durften wir weiterfahren.
+B2 | a | städtisch | міський | городской | Die Kinder gehen in einen [städtischen] Kindergarten, nicht in einen privaten.
+B2 | v | umgeben | оточувати | окружать | Das Haus ist von einem Wald [umgeben].
+B2 | n | der Regisseur | режисер | режиссёр | Der [Regisseur] erklärt den Schauspielern die Szene.
+B2 | v | anwenden | застосовувати | применять | Diese Regel kannst du hier nicht [anwenden].
+B2 | x | nirgends | ніде | нигде | Ich suche meinen Schlüssel, aber ich finde ihn [nirgends].
+B2 | a | annähernd | приблизно | приблизительно | Es waren [annähernd] tausend Leute da, vielleicht 980.
+B2 | a | hilfreich | корисний | полезный | Danke, dein Tipp war sehr [hilfreich]!
+B2 | n | die Tendenz | тенденція | тенденция | Die Preise steigen, und die [Tendenz] geht weiter nach oben.
+B2 | n | der Eigentümer | власник | владелец | Wem gehört das Haus? Der [Eigentümer] lebt in Zürich.
+B2 | v | klauen | цупити, красти | стащить, воровать | Pass auf dein Handy auf, hier wird viel [geklaut]!
+B2 | n | der Streifen | смужка, стрічка | полоска, полоса | Das Zebra hat schwarze und weiße [Streifen].
+B2 | n | der Abstieg | спуск, падіння | спуск, падение | Der [Abstieg] vom Gipfel war schwerer als der Weg nach oben.
+B2 | v | vorlegen | пред'являти | предъявлять | Sie müssen beim Amt Ihren Ausweis [vorlegen].
+B2 | a | ländlich | сільський | сельский | In [ländlichen] Regionen fährt der Bus nur zweimal am Tag.
+C1 | n | die Abstammung | походження | происхождение | Er ist Kanadier ukrainischer [Abstammung].
+C1 | n | die Laufzeit | термін дії | срок действия | Der Handyvertrag hat eine [Laufzeit] von 24 Monaten.
+C1 | x | zutiefst | глибоко, до глибини душі | глубоко, до глубины души | Seine Worte haben sie [zutiefst] verletzt.
+C1 | n | der Sachverhalt | обставини справи | обстоятельства дела | Der Anwalt ließ sich den [Sachverhalt] genau schildern.
+C1 | n | der Stapel | стос | стопка | Auf dem Schreibtisch liegt ein [Stapel] alter Zeitungen.
+C1 | v | einbinden | залучати, долучати | вовлекать, подключать | Wir sollten die Eltern stärker in das Projekt [einbinden].
+C1 | n | der Eimer | відро | ведро | Nimm den [Eimer] und wisch den Boden!
+C1 | v | lenken | керувати, спрямовувати | управлять, направлять | Mit einer Hand kann man schlecht [lenken], halt das Steuer fest!
+C1 | v | beschuldigen | звинувачувати | обвинять | Man darf niemanden ohne Beweise [beschuldigen].
+C1 | n | der Gläubiger | кредитор | кредитор | Die Firma schuldet ihren [Gläubigern] zwei Millionen Euro.
+C1 | v | herausfinden | з'ясувати | выяснить | Die Polizei will [herausfinden], wer der Täter war.
+C1 | v | vertragen | переносити (їжу, ліки) | переносить (еду, лекарства) | Milch bekommt mir nicht, ich kann sie nicht [vertragen].
+C1 | n | der Vermittler | посередник | посредник | In dem Streit trat ein neutraler [Vermittler] auf.
+C1 | a | anschaulich | наочний | наглядный | Die Lehrerin erklärt alles sehr [anschaulich], mit Bildern und Beispielen.
+C1 | n | der Anlauf | розбіг, спроба | разбег, попытка | Erst im dritten [Anlauf] hat er die Prüfung bestanden.
+C1 | n | der Überschuss | надлишок | излишек | Dieses Jahr nahm die Stadt mehr ein als geplant und hat einen [Überschuss].
+C1 | v | erschrecken | лякати | пугать | Schleich dich nicht so an, du hast mich [erschreckt]!
+C1 | x | fortan | відтоді, надалі | отныне, с тех пор | Nach dem Streit gingen sie [fortan] getrennte Wege.
+C1 | v | auflösen | розпускати, розчиняти | распускать, растворять | Sie müssen die Tablette in Wasser [auflösen].
+C1 | n | das Dreieck | трикутник | треугольник | Ein [Dreieck] hat drei Ecken.
+C1 | n | die Säure | кислота | кислота | Vorsicht, in der Flasche ist [Säure], sie verätzt die Haut!
+C1 | a | unbewusst | несвідомий | неосознанный | Ich habe das [unbewusst] getan, ohne darüber nachzudenken.
+C1 | n | die Narbe | шрам | шрам | Von der Operation ist eine kleine [Narbe] geblieben.
+C1 | n | die Strahlung | випромінювання | излучение | Die [Strahlung] der Sonne ist im Gebirge stärker.
+C1 | n | der Ertrag | урожай, прибуток | урожай, доход | Nach dem trockenen Sommer war der [Ertrag] der Felder gering.
+C1 | v | befragen | опитувати | опрашивать | Für die Studie hat man tausend Personen [befragt].
+C1 | n | der Absolvent | випускник | выпускник | Als [Absolvent] der Uni findet er schnell einen Job.
+C1 | v | ausstrahlen | випромінювати, транслювати | излучать, транслировать | Der Sender will die Serie im Herbst [ausstrahlen].
+C1 | n | die Ausfahrt | з'їзд, виїзд | съезд, выезд | Nehmen Sie die nächste [Ausfahrt] von der Autobahn.
+C1 | n | der Vorrang | пріоритет, перевага | приоритет, преимущество | Die Sicherheit der Kinder hat absoluten [Vorrang].
+C1 | n | das Lebewesen | жива істота | живое существо | Jedes [Lebewesen] braucht Wasser.
+C1 | n | das Übergewicht | надмірна вага | избыточный вес | Wegen seines [Übergewichts] rät der Arzt zu mehr Bewegung.
+C1 | v | durchsuchen | обшукувати | обыскивать | Die Polizei hat die ganze Wohnung [durchsucht].
+C1 | n | die Insolvenz | банкрутство | банкротство | Die Firma hat kein Geld mehr und meldet [Insolvenz] an.
+C1 | a | nutzlos | марний | бесполезный | Ohne Batterie ist das Gerät [nutzlos].
+C1 | n | die Geste | жест | жест | Die Blumen waren eine nette [Geste].
+C1 | n | die Lebensweise | спосіб життя | образ жизни | Mit einer gesunden [Lebensweise] beugt man vielen Krankheiten vor.
+C1 | v | sich nähern | наближатися | приближаться | Langsam [nähert] sich das Schiff dem Hafen.
+C1 | x | schlussendlich | урешті-решт | в итоге | Wir haben viel diskutiert und [schlussendlich] doch das blaue Sofa gekauft.
+C1 | a | überwältigend | приголомшливий | потрясающий | Der Blick vom Gipfel war [überwältigend], mir fehlten die Worte.
+C2 | v | austoben | виплеснути енергію | выплеснуть энергию | Auf dem Spielplatz können sich die Kinder [austoben].
+C2 | v | darlegen | викладати (докладно) | излагать (подробно) | In dem Brief wollte er seine Gründe ausführlich [darlegen].
+C2 | n | das Sprachrohr | рупор, речник | рупор | Die Zeitung gilt als [Sprachrohr] der Regierung.
+C2 | x | meinerseits | з мого боку | с моей стороны | Es gibt [meinerseits] keine Einwände, macht weiter!
+C2 | v | einzahlen | вносити (гроші на рахунок) | вносить (деньги на счёт) | Ich möchte 200 Euro auf mein Konto [einzahlen].
+C2 | n | das Gewürz | спеція | специя | Zimt ist mein liebstes [Gewürz] im Winter.
+C2 | a | unvorstellbar | неймовірний, неуявний | невообразимый | Für uns ist ein Leben ohne Strom [unvorstellbar].
+C2 | a | bestürzt | приголомшений (горем) | потрясённый (горем) | Alle waren [bestürzt], als sie von dem Unglück hörten.
+C2 | a | kostbar | коштовний, дорогоцінний | драгоценный | Zeit ist [kostbar], verschwende sie nicht!
+C2 | n | der Zerfall | розпад, занепад | распад, упадок | Nach dem [Zerfall] des Reiches entstanden viele kleine Staaten.
+C2 | n | die Überlastung | перевантаження | перегрузка | Wegen [Überlastung] des Netzes fiel der Strom aus.
+C2 | n | die Schwellung | набряк | отёк | Kühl den Knöchel, dann geht die [Schwellung] zurück.
+C2 | n | die Aushilfe | тимчасовий працівник | временный работник | Im Dezember sucht der Laden eine [Aushilfe] für das Weihnachtsgeschäft.
+C2 | v | dehnen | розтягувати | растягивать | Vor dem Laufen soll man die Muskeln [dehnen].
+C2 | v | ersticken | задихнутися | задохнуться | Mach das Fenster auf, ich [ersticke] hier!
+C2 | v | abtrennen | відокремлювати, відривати | отделять, отрывать | Bitte den unteren Teil des Formulars [abtrennen] und behalten.
+C2 | x | fernab | далеко від | вдали от | Die Hütte liegt [fernab] der Zivilisation.
+C2 | v | ausblenden | не помічати, приховувати | не замечать, скрывать | Unangenehme Dinge [blendet] er einfach aus.
+C2 | n | die Waffenruhe | перемир'я | перемирие | Beide Seiten einigten sich auf eine [Waffenruhe] von drei Tagen.
+C2 | n | der Abdruck | відбиток | отпечаток | Im Schnee sah man den [Abdruck] einer Pfote.
+C2 | v | verbuchen | записувати (на рахунок), досягти | записывать (на счёт), достичь | Der Verein konnte drei Siege [verbuchen].
+C2 | a | fragwürdig | сумнівний | сомнительный | Seine Methoden sind [fragwürdig], niemand vertraut ihm.
+C2 | n | der Totschlag | ненавмисне вбивство | непредумышленное убийство | Das Gericht verurteilte ihn nicht wegen Mordes, sondern wegen [Totschlags].
+C2 | x | wohingegen | тоді як | тогда как | Er ist sehr ruhig, [wohingegen] seine Schwester ununterbrochen redet.
+C2 | n | der Meilenstein | віха | веха | Die Mondlandung war ein [Meilenstein] der Raumfahrt.
+C2 | a | widersprüchlich | суперечливий | противоречивый | Die Zeugen machten [widersprüchliche] Aussagen, jeder sagte etwas anderes.
+C2 | n | die Rückfahrt | дорога назад | обратная поездка | Auf der [Rückfahrt] haben alle im Bus geschlafen.
+C2 | v | einlagern | складати на зберігання | складывать на хранение | Während des Umbaus mussten wir die Möbel [einlagern].
+C2 | a | siegreich | переможний | победоносный | Die [siegreiche] Mannschaft wurde am Flughafen gefeiert.
+C2 | n | der Kommentator | коментатор | комментатор | Der [Kommentator] im Radio schrie bei jedem Tor.
+C2 | n | die Zivilbevölkerung | цивільне населення | гражданское население | Hilfsgüter für die [Zivilbevölkerung] trafen in der Stadt ein.
+C2 | v | hinausgehen | виходити (назовні), перевищувати | выходить (наружу), превышать | Das [geht] weit über meine Aufgaben hinaus.
+C2 | a | vergiftet | отруєний | отравленный | Im Märchen isst sie einen [vergifteten] Apfel.
+C2 | n | der Tagebau | кар'єр (відкритий видобуток) | карьер (открытая добыча) | Für den [Tagebau] wurden ganze Dörfer abgerissen, um Kohle zu fördern.
+C2 | n | das Temperament | темперамент, запал | темперамент | Sie hat viel [Temperament] und wird schnell laut.
+C2 | n | das Ventil | клапан | клапан | Am Reifen ist das [Ventil] kaputt, die Luft geht raus.
+C2 | n | die Plakette | наклейка, жетон | наклейка, жетон | Ohne grüne [Plakette] darf das Auto nicht in die Innenstadt.
+C2 | n | das Lebenszeichen | ознака життя, звістка | признак жизни, весточка | Seit einer Woche gibt es kein [Lebenszeichen] von ihm.
+C2 | n | die Bauart | конструкція, тип | конструкция, тип | Motoren dieser [Bauart] werden heute nicht mehr hergestellt.
+C2 | v | verkommen | занепадати | приходить в упадок | Niemand kümmert sich um das Haus, es [verkommt] langsam.
+# Крижані слова: их не существует. Проверяют, угадывает ли человек.
+ICE | n | die Knelte | | | 
+ICE | n | der Blaumer | | | 
+ICE | v | verknirmen | | | 
+ICE | a | glorsig | | | 
+ICE | n | das Gespel | | | 
+ICE | v | zwalmen | | | 
+ICE | a | plömisch | | | 
+ICE | n | der Schwolm | | | 
+ICE | n | die Drassung | | | 
+ICE | v | brolsen | | | 

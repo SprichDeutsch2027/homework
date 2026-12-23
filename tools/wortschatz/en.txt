@@ -1,0 +1,251 @@
+# Проверка словарного запаса, английский, американский вариант (23.12.2026). По 40 слов на уровень. Отбор и строка — как в de.txt: A1–A2 — слова курса, B1–C2 — место слова в частотном списке.
+A1 | v | cut | різати | резать | Please [cut] the bread with this knife.
+A1 | n | skirt | спідниця | юбка | She is wearing a short black [skirt].
+A1 | n | garden | сад, город | сад, огород | My grandma grows tomatoes in her [garden].
+A1 | x | inside | усередині | внутри | It's raining, let's go [inside]!
+A1 | v | feed | годувати | кормить | Don't forget to [feed] the cat!
+A1 | v | hold | тримати | держать | Can you [hold] my bag for a second?
+A1 | n | arm | рука (від плеча до кисті) | рука (от плеча до кисти) | He broke his [arm] and can't write.
+A1 | a | pink | рожевий | розовый | The baby's room is [pink] and white.
+A1 | v | bring | приносити | приносить | Can you [bring] me a glass of water, please?
+A1 | n | thing | річ | вещь | What is that small red [thing] on the table?
+A1 | n | chair | стілець | стул | Take a [chair] and sit down.
+A1 | a | heavy | важкий | тяжёлый | This box is so [heavy], I can't lift it.
+A1 | x | yesterday | учора | вчера | [Yesterday] was Monday, today is Tuesday.
+A1 | n | sheep | вівця | овца | We get wool from [sheep].
+A1 | n | weather | погода | погода | What's the [weather] like today? Sunny!
+A1 | x | tomorrow | завтра | завтра | See you [tomorrow] morning!
+A1 | n | world | світ | мир | China is one of the biggest countries in the [world].
+A1 | n | bottom | дно, низ | дно, низ | The keys are at the [bottom] of my bag.
+A1 | n | bed | ліжко | кровать | It's late. Go to [bed]!
+A1 | a | sweet | солодкий | сладкий | This cake is too [sweet] for me, it's full of sugar.
+A1 | n | garbage | сміття | мусор | Please take out the [garbage], it smells.
+A1 | a | beautiful | красивий | красивый | What a [beautiful] flower!
+A1 | x | usually | зазвичай | обычно | I [usually] get up at seven, but not on Sundays.
+A1 | a | dark | темний | тёмный | Turn on the light, it's [dark] in here.
+A1 | a | dear | дорогий (у листі) | дорогой (в письме) | [Dear] Anna, thank you for your letter.
+A1 | n | row | ряд | ряд | Our seats are in the first [row], close to the stage.
+A1 | n | skill | навичка, вміння | навык, умение | Cooking is a useful [skill].
+A1 | v | send | надсилати | отправлять | I'll [send] you an email tonight.
+A1 | n | knee | коліно | колено | I fell off my bike and hurt my [knee].
+A1 | a | hungry | голодний | голодный | I'm [hungry]. Is there anything to eat?
+A1 | n | uncle | дядько | дядя | My mother's brother is my [uncle].
+A1 | v | learn | вчити, вчитися | учить, учиться | I want to [learn] how to swim.
+A1 | n | kitchen | кухня | кухня | Dad is cooking dinner in the [kitchen].
+A1 | x | often | часто | часто | How [often] do you see your parents? Every week.
+A1 | v | buy | купувати | покупать | We need to [buy] milk, the bottle is empty.
+A1 | n | spring | весна | весна | After winter comes [spring].
+A1 | a | cheap | дешевий | дешёвый | These shoes were [cheap], only ten dollars.
+A1 | n | street | вулиця | улица | They live on a quiet [street] near the park.
+A1 | v | wait | чекати | ждать | Please [wait] here, I'll be back in five minutes.
+A1 | x | behind | за, позаду | за, позади | The dog is hiding [behind] the sofa.
+A2 | x | instead | натомість, замість | вместо этого | There's no tea. Do you want coffee [instead]?
+A2 | n | spoon | ложка | ложка | You eat soup with a [spoon].
+A2 | n | branch | гілка | ветка | A bird is sitting on the [branch] of the tree.
+A2 | n | pill | таблетка | таблетка | Take one [pill] after dinner, the doctor said.
+A2 | v | allow | дозволяти | разрешать | They don't [allow] dogs in this restaurant.
+A2 | v | tie | зав'язувати | завязывать | Can you [tie] your shoes by yourself?
+A2 | n | envelope | конверт | конверт | Put the letter in an [envelope].
+A2 | v | spill | розлити | пролить | Be careful, don't [spill] the juice on the carpet!
+A2 | v | sew | шити | шить | My aunt can [sew] beautiful dresses.
+A2 | n | diary | щоденник | дневник | She writes in her [diary] every night.
+A2 | v | decide | вирішувати | решать | Pizza or pasta? I can't [decide].
+A2 | n | mood | настрій | настроение | He's in a bad [mood] today, don't talk to him.
+A2 | n | soap | мило | мыло | Wash your hands with [soap].
+A2 | n | scissors | ножиці | ножницы | I need [scissors] to cut this paper.
+A2 | a | confused | розгублений, спантеличений | растерянный, запутавшийся | I'm [confused]. Can you explain it again?
+A2 | n | leather | шкіра (матеріал) | кожа (материал) | These boots are made of real [leather].
+A2 | x | during | під час | во время | Please don't talk [during] the movie.
+A2 | v | scream | кричати, верещати | кричать, визжать | She saw a spider and started to [scream].
+A2 | n | thief | злодій | вор | The [thief] stole two phones on the bus.
+A2 | n | feather | перо | перо | The bird lost a white [feather].
+A2 | n | castle | замок | замок | The king lived in a big stone [castle].
+A2 | v | disturb | заважати, турбувати | мешать, беспокоить | Don't [disturb] him, he's working.
+A2 | n | scarf | шарф | шарф | It's cold, put on a hat and a [scarf].
+A2 | v | shine | сяяти, світити | сиять, светить | I love it when the stars [shine].
+A2 | n | chin | підборіддя | подбородок | He has a small beard on his [chin].
+A2 | n | fear | страх | страх | She has a [fear] of flying, so she takes the train.
+A2 | a | peaceful | мирний, спокійний | мирный, спокойный | The village is quiet and [peaceful].
+A2 | n | forest | ліс | лес | We got lost among the trees in the [forest].
+A2 | v | appreciate | цінувати, бути вдячним | ценить, быть благодарным | Thank you, I really [appreciate] your help.
+A2 | n | tear | сльоза | слеза | A [tear] ran down her face.
+A2 | n | passenger | пасажир | пассажир | Every [passenger] must show a ticket.
+A2 | a | loose | вільний (про одяг), незакріплений | свободный (об одежде), незакреплённый | These pants are too [loose], I need a belt.
+A2 | n | rope | мотузка | верёвка | They tied the boat to a tree with a [rope].
+A2 | a | unknown | невідомий | неизвестный | The painter is still [unknown], nobody knows his name.
+A2 | n | storm | буря, шторм | буря, шторм | The [storm] broke many trees last night.
+A2 | v | develop | розвивати, розробляти | развивать, разрабатывать | The company wants to [develop] a new app.
+A2 | x | except | крім | кроме | Everyone came [except] Tom, he was sick.
+A2 | v | repair | ремонтувати | чинить | It costs too much to [repair] this old car.
+A2 | a | electric | електричний | электрический | My new car is [electric], I charge it at home.
+A2 | n | member | член (клубу, групи) | член (клуба, группы) | Are you a [member] of the chess club?
+B1 | n | entry | вхід, запис | вход, запись | The sign on the door says "No [entry]".
+B1 | a | obvious | очевидний | очевидный | It's [obvious] that he's lying, just look at his face.
+B1 | n | appeal | заклик, звернення | призыв, обращение | The police made an [appeal] for witnesses.
+B1 | x | barely | ледве | едва | I could [barely] hear him, the music was so loud.
+B1 | n | priority | пріоритет | приоритет | Safety is our top [priority].
+B1 | n | relief | полегшення | облегчение | What a [relief]! The test was negative.
+B1 | a | calm | спокійний | спокойный | Stay [calm], help is on the way.
+B1 | a | severe | суворий, важкий (про хворобу) | суровый, тяжёлый (о болезни) | He has [severe] pain and needs a doctor right now.
+B1 | x | shortly | незабаром | вскоре | The doctor will see you [shortly], please take a seat.
+B1 | v | share | ділитися | делиться | They [share] an apartment to save money.
+B1 | n | trend | тенденція, тренд | тенденция, тренд | The latest [trend] is to work from home.
+B1 | n | angle | кут | угол | Take the photo from a different [angle].
+B1 | v | capture | захопити, зафіксувати | захватить, запечатлеть | This picture manages to [capture] the beauty of the sea.
+B1 | n | investigation | розслідування | расследование | The [investigation] showed that the fire was no accident.
+B1 | a | guilty | винний | виновный | The court found him [guilty] of stealing.
+B1 | v | appoint | призначати (на посаду) | назначать (на должность) | The board will [appoint] a new director next week.
+B1 | n | approval | схвалення | одобрение | We can't start without the boss's [approval].
+B1 | a | solid | міцний, твердий | прочный, твёрдый | The table is made of [solid] wood.
+B1 | x | rapidly | швидко, стрімко | быстро, стремительно | The city is growing [rapidly], a new building every month.
+B1 | a | substantial | значний | значительный | She won a [substantial] amount of money, almost a million.
+B1 | a | upper | верхній | верхний | He has a scar on his [upper] lip.
+B1 | n | voter | виборець | избиратель | Every [voter] has to show an ID on election day.
+B1 | n | crack | тріщина | трещина | There's a [crack] in the window, it may break.
+B1 | v | attend | відвідувати, бути присутнім | посещать, присутствовать | Over 200 guests will [attend] the wedding.
+B1 | n | charity | благодійність | благотворительность | She gives money to [charity] every Christmas.
+B1 | a | tiny | крихітний | крошечный | The kitten was so [tiny], it fit in my hand.
+B1 | n | awareness | обізнаність, усвідомлення | осведомлённость, осознание | The campaign raises [awareness] of climate change.
+B1 | n | penalty | покарання, штраф | наказание, штраф | The [penalty] for parking here is fifty dollars.
+B1 | n | loss | втрата | потеря | The company reported a [loss] of two million dollars.
+B1 | n | density | щільність | плотность | The city has a high population [density], everyone lives close together.
+B1 | x | largely | переважно | в основном | The success was [largely] due to her hard work.
+B1 | n | heaven | небеса, рай | небеса, рай | This cake is delicious! It tastes like [heaven].
+B1 | n | gear | спорядження, передача (в авто) | снаряжение, передача (в авто) | We packed our camping [gear]: tent, sleeping bags, lamp.
+B1 | a | contemporary | сучасний | современный | The museum shows [contemporary] art from the last ten years.
+B1 | v | guarantee | гарантувати | гарантировать | I can't [guarantee] that we'll be on time, there's traffic.
+B1 | n | residence | місце проживання, резиденція | место жительства, резиденция | The White House is the president's official [residence].
+B1 | x | ought | слід, варто | следует, стоит | You [ought] to see a doctor about that cough.
+B1 | a | equal | рівний | равный | Cut the pizza into eight [equal] pieces.
+B1 | v | switch | перемикати, міняти | переключать, менять | Can we [switch] seats? I'd like to sit by the window.
+B1 | n | evolution | еволюція | эволюция | Darwin wrote about the [evolution] of species.
+B2 | n | crop | урожай, сільгоспкультура | урожай, сельхозкультура | Corn is the main [crop] in this state.
+B2 | v | recover | одужувати, відновлюватися | выздоравливать, восстанавливаться | It took her a month to [recover] from the surgery.
+B2 | v | overcome | подолати | преодолеть | He worked hard to [overcome] his fear of water.
+B2 | v | derive | походити (від), отримувати | происходить (от), извлекать | Many English words [derive] from Latin.
+B2 | n | gulf | затока, прірва | залив, пропасть | The [gulf] between rich and poor is getting wider.
+B2 | n | skull | череп | череп | Wear a helmet, it protects your [skull].
+B2 | n | signature | підпис | подпись | We need your [signature] at the bottom of the page.
+B2 | n | unemployment | безробіття | безработица | When the factory closed, [unemployment] in the town went up.
+B2 | x | briefly | коротко | кратко | Can you [briefly] explain it? We only have a minute.
+B2 | a | modest | скромний | скромный | She's very [modest] and never talks about her awards.
+B2 | n | donation | пожертва | пожертвование | He made a [donation] of 100 dollars to the hospital.
+B2 | n | lightning | блискавка | молния | First we saw [lightning], then we heard thunder.
+B2 | a | casual | повсякденний, невимушений | повседневный, непринуждённый | You don't need a suit, the dress code is [casual].
+B2 | n | perception | сприйняття | восприятие | Drugs can change your [perception] of time.
+B2 | n | goat | коза | коза | This cheese is made from [goat] milk.
+B2 | v | evaluate | оцінювати | оценивать | Teachers [evaluate] each project and give a grade.
+B2 | n | treaty | договір (між країнами) | договор (между странами) | The two countries signed a peace [treaty].
+B2 | v | acknowledge | визнавати | признавать | He refuses to [acknowledge] his mistake.
+B2 | n | outlook | погляд, перспектива | взгляд, перспектива | She has a positive [outlook] on life.
+B2 | v | cope | справлятися | справляться | How do you [cope] with so much stress?
+B2 | n | junk | мотлох | хлам | The garage is full of old [junk], we should throw it away.
+B2 | n | cargo | вантаж | груз | The ship was carrying a [cargo] of coffee.
+B2 | v | vary | різнитися, змінюватися | различаться, меняться | Prices [vary] from store to store.
+B2 | a | adequate | достатній, належний | достаточный, надлежащий | The room was small but [adequate] for our needs.
+B2 | n | cape | накидка, плащ | накидка, плащ | Superheroes often wear a [cape].
+B2 | n | ink | чорнило | чернила | The printer is out of [ink].
+B2 | v | distribute | розповсюджувати, розподіляти | распространять, распределять | Volunteers [distribute] food to homeless people.
+B2 | a | sophisticated | витончений, складний | утончённый, сложный | The phone has a very [sophisticated] camera system.
+B2 | n | quest | пошук | поиск | He traveled the world in his [quest] for the truth.
+B2 | v | cheer | підбадьорювати, вболівати | подбадривать, болеть (за команду) | The fans [cheer] every time their team scores.
+B2 | a | delicate | тендітний, делікатний | хрупкий, деликатный | Careful, these glasses are very [delicate].
+B2 | v | burst | лопнути | лопнуть | If you blow more air in, the balloon will [burst].
+B2 | n | census | перепис населення | перепись населения | According to the last [census], 40,000 people live here.
+B2 | a | reserved | стриманий | сдержанный | He's quiet and [reserved] with people he doesn't know.
+B2 | n | parish | парафія | приход (церковный) | The priest knows every family in his [parish].
+B2 | n | missile | ракета (зброя) | ракета (оружие) | The army tested a new long-range [missile].
+B2 | x | separately | окремо | отдельно | We'd like to pay [separately], please.
+B2 | n | regime | режим (політичний) | режим (политический) | Thousands of people fled from the brutal [regime].
+B2 | a | supportive | той, що підтримує | поддерживающий | My friends were very [supportive] when I lost my job.
+B2 | x | consistently | послідовно, постійно | последовательно, постоянно | He has [consistently] been one of our best players for years.
+C1 | v | advertise | рекламувати | рекламировать | They [advertise] their new car on TV every night.
+C1 | a | ample | достатній, більш ніж досить | достаточный, более чем достаточный | Don't rush, we have [ample] time.
+C1 | v | repeal | скасовувати (закон) | отменять (закон) | Voters want the government to [repeal] this unfair law.
+C1 | a | unprecedented | безпрецедентний | беспрецедентный | The storm caused [unprecedented] damage, nobody had seen anything like it.
+C1 | n | fairness | справедливість | справедливость | In all [fairness], he did try to help.
+C1 | n | innocence | невинність, невинуватість | невинность, невиновность | New evidence proved his [innocence], and he was released.
+C1 | v | tilt | нахиляти | наклонять | [Tilt] your head back and open your mouth, said the dentist.
+C1 | n | bundle | пачка, в'язка | связка, пачка | He came in carrying a [bundle] of firewood.
+C1 | n | sculpture | скульптура | скульптура | The [sculpture] in the park is made of bronze.
+C1 | a | honorary | почесний | почётный | The university gave the singer an [honorary] degree.
+C1 | a | unacceptable | неприйнятний | неприемлемый | Such behavior is totally [unacceptable] at our school.
+C1 | v | trim | підстригати, підрізати | подстригать, подрезать | Could you just [trim] my hair a little? Not too short.
+C1 | n | accusation | звинувачення | обвинение | He denied the [accusation] that he had taken the money.
+C1 | n | oppression | гноблення | угнетение | The people rose up after years of [oppression].
+C1 | n | gravel | гравій | гравий | The car's tires made noise on the [gravel] road.
+C1 | n | hustle | метушня | суета | I moved to the country to escape the [hustle] of the city.
+C1 | n | revolt | повстання | восстание | The army put down the [revolt] in two days.
+C1 | n | needle | голка | игла | The nurse uses a clean [needle] for every patient.
+C1 | n | inheritance | спадщина | наследство | He bought the house with the [inheritance] from his grandmother.
+C1 | a | dire | жахливий, гострий (про потребу) | ужасный, крайний (о нужде) | The refugees are in [dire] need of food and water.
+C1 | n | endurance | витривалість | выносливость | Running a marathon takes a lot of [endurance].
+C1 | n | apprentice | учень (майстра) | подмастерье, ученик | He started as an [apprentice] to a carpenter at sixteen.
+C1 | n | swamp | болото | болото | Alligators live in the [swamp].
+C1 | a | delightful | чарівний, чудовий | восхитительный | We had a [delightful] evening, thank you for inviting us.
+C1 | x | preferably | бажано | желательно | Call me back, [preferably] before noon.
+C1 | v | blink | кліпати | моргать | Try not to [blink] while I put the drops in your eyes.
+C1 | v | comprehend | осягнути | постичь | It's hard to [comprehend] how big the universe is.
+C1 | n | wardrobe | гардероб | гардероб | She bought a whole new [wardrobe] for the trip: dresses, coats, everything.
+C1 | n | lobster | омар | омар, лобстер | We had [lobster] with butter at a seafood restaurant.
+C1 | x | explicitly | чітко, прямо | чётко, прямо | I [explicitly] told you not to touch it!
+C1 | n | temper | норов, запальність | нрав, вспыльчивость | He lost his [temper] and started to shout.
+C1 | n | verge | межа, край | грань, край | She was on the [verge] of tears.
+C1 | a | infamous | сумнозвісний | печально известный | This is the [infamous] prison from which nobody escaped.
+C1 | a | reluctant | неохочий, той, що вагається | неохотный, колеблющийся | He was [reluctant] to talk about his past.
+C1 | n | vanity | марнославство | тщеславие | He looks in every mirror, pure [vanity].
+C1 | n | elbow | лікоть | локоть | Take your [elbow] off the table!
+C1 | n | observer | спостерігач | наблюдатель | She was sent as an independent [observer] to watch the election.
+C1 | a | renewable | відновлюваний | возобновляемый | Wind is a [renewable] source of energy.
+C1 | n | merchandise | товар | товар | The store lets you return damaged [merchandise] within 30 days.
+C1 | v | endorse | схвалювати, підтримувати публічно | одобрять, публично поддерживать | Several famous actors [endorse] this candidate.
+C2 | n | deterioration | погіршення | ухудшение | Doctors noticed a rapid [deterioration] in his health.
+C2 | n | miscarriage | викидень | выкидыш | She lost the baby, she had a [miscarriage] in the third month.
+C2 | a | sarcastic | саркастичний | саркастичный | "Great job," he said in a [sarcastic] voice when I dropped the plates.
+C2 | n | hue | відтінок | оттенок | The sky had a strange orange [hue].
+C2 | a | obsolete | застарілий | устаревший | Fax machines are almost [obsolete] now.
+C2 | a | joyous | радісний | радостный | The wedding was a [joyous] occasion.
+C2 | a | affectionate | ласкавий, ніжний | ласковый, нежный | Our dog is very [affectionate], he loves to cuddle.
+C2 | n | seam | шов | шов | The dress tore along the [seam].
+C2 | n | spree | гульба, загул (покупок) | загул, кутёж | On payday she went on a shopping [spree].
+C2 | v | cling | чіплятися, триматися | цепляться, держаться | Small children [cling] to their mothers on the first day.
+C2 | v | forfeit | втратити (право), поплатитися | лишиться (права), поплатиться | If you cancel now, you will [forfeit] your deposit.
+C2 | v | mash | розминати, товкти | разминать, толочь | Boil the potatoes and then [mash] them with butter.
+C2 | a | plausible | правдоподібний | правдоподобный | That sounds like a [plausible] excuse, I almost believe him.
+C2 | n | curfew | комендантська година | комендантский час | There's a [curfew], nobody may go out after ten.
+C2 | n | libel | наклеп (письмовий) | клевета (письменная) | He sued the newspaper for [libel].
+C2 | a | undeniable | незаперечний | неоспоримый | Her talent is [undeniable], everyone agrees.
+C2 | a | gloomy | похмурий | мрачный | It was a [gloomy] day, gray and rainy.
+C2 | n | hater | ненависник | ненавистник, хейтер | Ignore every [hater] in the comments.
+C2 | n | rite | обряд | обряд | The priest performed the ancient [rite].
+C2 | n | trainee | стажер | стажёр | He's still a [trainee], so he works with an instructor.
+C2 | n | longevity | довголіття | долголетие | People on this island are known for their [longevity], many live past 100.
+C2 | n | workload | обсяг роботи | объём работы | My [workload] has doubled since two colleagues left.
+C2 | v | tumble | падати, котитися | падать, катиться | Watch the kids, they might [tumble] down the stairs.
+C2 | a | hereditary | спадковий | наследственный | The disease is [hereditary], his father had it too.
+C2 | n | bodyguard | охоронець | телохранитель | The actor never leaves home without his [bodyguard].
+C2 | a | compassionate | співчутливий | сострадательный | A good nurse is patient and [compassionate].
+C2 | n | retribution | відплата | возмездие | He didn't go to the police because he feared [retribution].
+C2 | a | congenital | вроджений | врождённый | The baby was born with a [congenital] heart defect.
+C2 | n | intimacy | близькість | близость | Their friendship has a rare warmth and [intimacy].
+C2 | n | bonfire | багаття, вогнище | костёр | We sat around the [bonfire] and sang songs.
+C2 | v | refurbish | оновлювати, ремонтувати (приміщення) | обновлять, ремонтировать (помещение) | They closed the hotel to [refurbish] all the rooms.
+C2 | n | piracy | піратство | пиратство | Downloading movies for free is [piracy].
+C2 | v | contradict | суперечити | противоречить | The two witnesses [contradict] each other.
+C2 | a | plentiful | рясний, удосталь | обильный, в изобилии | Fish used to be [plentiful] in this lake, now there are almost none.
+C2 | n | jeopardy | небезпека, ризик | опасность, риск | The scandal put his career in [jeopardy].
+C2 | n | sham | обман, фікція | обман, фикция | Their marriage was a [sham], they only did it for the visa.
+C2 | n | pendulum | маятник | маятник | The [pendulum] of the old clock swings back and forth.
+C2 | x | neatly | охайно | аккуратно | His shirts were [neatly] folded in the drawer.
+C2 | a | customary | звичний, заведений | обычный, принятый | It is [customary] to leave a tip in American restaurants.
+C2 | a | grotesque | гротескний, потворний | гротескный, уродливый | The mask had a [grotesque] face with a huge nose.
+ICE | n | brathle | | | 
+ICE | v | glomper | | | 
+ICE | a | quendish | | | 
+ICE | n | dorvit | | | 
+ICE | v | frample | | | 
+ICE | a | snorvy | | | 
+ICE | n | mulgate | | | 
+ICE | v | trabble | | | 
+ICE | n | pellish | | | 
+ICE | a | vostrous | | | 

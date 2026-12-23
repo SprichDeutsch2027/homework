@@ -26,14 +26,14 @@
   if (APP) document.documentElement.classList.add("sd-app");
   const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } };
   const lang = () => { const dl = document.documentElement.lang;                      // тесты ДЗ — на своём языке страницы
-    if (!/\/words\//.test(location.pathname) && (dl === "ru" || dl === "uk") && (/\/lessons\//.test(location.pathname) || !/\/((index|stats|basket|notes|retell|archive|sprint)\.html)?$/.test(location.pathname))) return dl;   // тест ДЗ — на языке теста
+    if (!/\/words\//.test(location.pathname) && (dl === "ru" || dl === "uk") && (/\/lessons\//.test(location.pathname) || !/\/((index|stats|basket|notes|retell|archive|sprint|wortschatz)\.html)?$/.test(location.pathname))) return dl;   // тест ДЗ — на языке теста
     return LS("wr_ui_l") === "ru" ? "ru" : "uk" };
   const T = {
-    uk: { langC: "УКР", langS: "Мова: українська", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", meet: "Відеоурок", basket: "Кошик", retell: "Перекази", notes: "Нотатки", pad: "Блокнот", mn: "Помітки на полях", train: "Тренажер", tx: "Тексти", read: "Чтиво", arch: "Архів", goethe: "Іспити", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка", drill: "💪 Потренуватися" },
-    ru: { langC: "РУС", langS: "Язык: русский", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", meet: "Видеоурок", basket: "Корзинка", retell: "Пересказы", notes: "Заметки", pad: "Блокнот", mn: "Пометки на полях", train: "Тренажёр", tx: "Тексты", read: "Чтиво", arch: "Архив", goethe: "Экзамены", gram: "Грамматика", hw: "Уроки", hide: "Скрыть", more: "Ещё подсказка", drill: "💪 Потренироваться" } };
-  const SEC = [["train", "words/#/"], ["arch", "archive.html"], ["goethe", "words/#/goethe"], ["hw", "index.html#hw"], ["meet", "meet.html"], ["basket", "basket.html"], ["retell", "retell.html"], ["notes", "notes.html"], ["stats", "stats.html"]];
+    uk: { langC: "УКР", langS: "Мова: українська", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", meet: "Відеоурок", basket: "Кошик", voc: "Мій запас", retell: "Перекази", notes: "Нотатки", pad: "Блокнот", mn: "Помітки на полях", train: "Тренажер", tx: "Тексти", read: "Чтиво", arch: "Архів", goethe: "Іспити", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка", drill: "💪 Потренуватися" },
+    ru: { langC: "РУС", langS: "Язык: русский", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", meet: "Видеоурок", basket: "Корзинка", voc: "Мой запас", retell: "Пересказы", notes: "Заметки", pad: "Блокнот", mn: "Пометки на полях", train: "Тренажёр", tx: "Тексты", read: "Чтиво", arch: "Архив", goethe: "Экзамены", gram: "Грамматика", hw: "Уроки", hide: "Скрыть", more: "Ещё подсказка", drill: "💪 Потренироваться" } };
+  const SEC = [["train", "words/#/"], ["arch", "archive.html"], ["goethe", "words/#/goethe"], ["hw", "index.html#hw"], ["meet", "meet.html"], ["basket", "basket.html"], ["voc", "wortschatz.html"], ["retell", "retell.html"], ["notes", "notes.html"], ["stats", "stats.html"]];
   /* цвет раздела = цвет уровня A1…C2; значки — линии 24×24 */
-  const COL = { train: "#0E9F78", tx: "#0B8FD0", read: "#B87500", arch: "#B87500", goethe: "#E8641B", gram: "#DC3F5B", hw: "#7357F6", meet: "#2F6BD8", basket: "#0F8B8D", retell: "#0B8FD0", notes: "#C2367F", stats: "#1C2238" };
+  const COL = { train: "#0E9F78", tx: "#0B8FD0", read: "#B87500", arch: "#B87500", goethe: "#E8641B", gram: "#DC3F5B", hw: "#7357F6", meet: "#2F6BD8", basket: "#0F8B8D", voc: "#1F7A4D", retell: "#0B8FD0", notes: "#C2367F", stats: "#1C2238" };
   const ICO = {
     train: '<rect x="3" y="7" width="13" height="14" rx="2.5"/><path d="M8 3.5h10.5A2.5 2.5 0 0 1 21 6v11"/><path d="M7 12.5h5M7 16h3"/>',
     tx: '<path d="M4 6a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 6v8a2.5 2.5 0 0 1-2.5 2.5H10L5.5 20.5v-4A1.5 1.5 0 0 1 4 15z"/><path d="M8 8.5h8M8 12h5"/>',
@@ -44,6 +44,7 @@
     hw: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="m9 9.6 1.8 1.8 3.6-3.7"/>',
     meet: '<rect x="2.5" y="6.5" width="13" height="11" rx="2.5"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/>',
     basket: '<path d="M3.5 9.5h17l-1.6 9.2a2 2 0 0 1-2 1.8H7.1a2 2 0 0 1-2-1.8z"/><path d="m8 9.5 3-6M16 9.5l-3-6M9.5 13.5v3.5M14.5 13.5v3.5"/>',
+    voc: '<path d="M12 2.8 7.4 8.6h2.2L5.6 13.6h2.6L4 18.8h16l-4.2-5.2h2.6l-4-5h2.2z"/><path d="M12 18.8v3"/>',
     notes: '<path d="M6.5 3.5h11A2.5 2.5 0 0 1 20 6v12.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18.5V6a2.5 2.5 0 0 1 2.5-2.5z"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/><path d="M8 1.8v3.4M12 1.8v3.4M16 1.8v3.4"/>',
     retell: '<path d="M5 3.5h9.5L19 8v6"/><path d="M14.5 3.5V8H19"/><path d="M5 3.5v16h6.5"/><path d="M8 9h4M8 12.5h7"/><path d="M14 16h6.5v4h-2.6L16 21.8V20H14z"/>',
     pad: '<path d="M4.5 19.5 5.6 15 15.8 4.8a2.1 2.1 0 0 1 3 3L8.6 18z"/><path d="m13.8 6.8 3 3"/><path d="M4 21.5h7"/>',
@@ -110,7 +111,7 @@
     dock.querySelectorAll(":scope>.cr-dock,.cr-on").forEach(e => e.remove());
     const W = dock.offsetWidth, H = dock.offsetHeight; if (!W) return;
     crS = 11; dock.insertAdjacentHTML("afterbegin", crSvg(W + 8, H + 8, `<path d="${crLoop(4, 4, W, H, H / 2, { a: 1.1, ov: .05, grow: 2, st: .62 })}" fill="none" stroke="#4A5374" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#sd-cr)"/>`, "cr-dock"));
-    const on = dock.querySelector(".sb-tab.on"); if (!on) return;
+    const on = dock.querySelector(".sb-tab.on"); if (!on || !on.offsetWidth) return;
     const w = on.offsetWidth + 10, h = on.offsetHeight + 4, k = on.dataset.k, col = k === "stats" ? "url(#sd-rb)" : COL[k] || "#1C2238";
     crS = 3 + (k || "").length * 7;
     const id = "sd-onclip-" + k, x = 6, y = 6;
@@ -303,6 +304,7 @@
     if (/\/stats\.html$/.test(p)) return { sec: "stats", key: null };
     if (/\/meet\.html$/.test(p)) return { sec: "meet", key: null };              // Sprich Meet (04.12): site.js там не подключён, но пусть будет
     if (/\/basket\.html$/.test(p)) return { sec: "basket", key: "basket" };
+    if (/\/wortschatz\.html$/.test(p)) return { sec: "voc", key: "voc" };          // 23.12: 🎄 «Мій запас слів» — шкала и проверка
     if (/\/sprint\.html$/.test(p)) return { sec: "train", key: "sprint" };           // 18.12: ⚡ Слова-спринт
     if (/\/archive\.html$/.test(p)) return { sec: "arch", key: "arch" };          // Архив упражнений (11.12, вместо «Школы»)
     if (/\/notes\.html$/.test(p)) return { sec: "notes", key: "notes" };          // на странице свои герои
@@ -319,6 +321,7 @@
       train: ["Я Люда. Тут вчимо слова тем: знайомство, вибір з трьох, «скажи», «напиши».", "Одна велика кнопка — і йдемо далі. Рівень можна підкрутити перемикачем."],
       map: ["Це карта тем. Зелене — пройдено, далі — наступна тема."],
       own: ["Тут твої слова з Чтива й фрази з текстів — тренуються так само, як слова тем."],
+      voc: ["Це ялинка твоїх слів: лампочки — розумієш, кульки — можеш сказати. Торкнись гілки — побачиш рівень.", "Перевіряй раз на місяць: слова щоразу інші, а результат лишається в «Моїх перевірках»."],
       retell: ["Я Роза. Сюди встав або завантаж текст для переказу — і торкнись незнайомого слова: воно ляже в Кошик з перекладом.", "Текстом можна поділитися посиланням — учень відкриє його й збере слова сам."],
       notes: ["Тут твої нотатки з Блокнота ✏️ — він відкривається олівцем угорі на будь-якій сторінці.", "Можна писати самому або вставити скопійоване. Нотатки бачиш тільки ти — після входу, на будь-якому пристрої."],
       basket: ["Це твій Кошик: у кожного слова — рівень, синоніми, антоніми й приклади з перекладом.", "Згрупуй слова за темами чи рівнем і натисни «Учи тут і зараз» — потренуємо групу просто тут."],
@@ -343,6 +346,7 @@
       train: ["Я Люда. Здесь учим слова тем: знакомство, выбор из трёх, «скажи», «напиши».", "Одна большая кнопка — и идём дальше. Уровень можно подкрутить переключателем."],
       map: ["Это карта тем. Зелёное — пройдено, дальше — следующая тема."],
       own: ["Здесь твои слова из Чтива и фразы из текстов — тренируются так же, как слова тем."],
+      voc: ["Это ёлка твоих слов: лампочки — понимаешь, шары — можешь сказать. Тапни ветку — увидишь уровень.", "Проверяй раз в месяц: слова каждый раз другие, а результат остаётся в «Моих проверках»."],
       retell: ["Я Роза. Сюда вставь или загрузи текст для пересказа — и тапни незнакомое слово: оно ляжет в Корзинку с переводом.", "Текстом можно поделиться ссылкой — ученик откроет его и соберёт слова сам."],
       notes: ["Здесь твои заметки из Блокнота ✏️ — он открывается карандашом наверху на любой странице.", "Можно писать самому или вставить скопированное. Заметки видишь только ты — после входа, на любом устройстве."],
       basket: ["Это твоя Корзинка: у каждого слова — уровень, синонимы, антонимы и примеры с переводом.", "Сгруппируй слова по темам или уровню и нажми «Учи здесь и сейчас» — потренируем группу прямо тут."],
