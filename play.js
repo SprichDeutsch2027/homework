@@ -21,14 +21,14 @@
   const TT = {
     ru: { more: "Дальше", part: "Часть", menu: "Упражнения части", done: "Готово", did: "Сделано — дальше", skip: "Пропустить", back: "Назад", sheet: "📄 Лист", game: "🎮 Режим игры",
       of: (d, n) => `${d} из ${n}`, left: n => `ещё ${n}`, fin: "Часть пройдена!", finSome: (d, n) => `Сделано ${d} из ${n} упражнений`, toSkipped: n => `Вернуться к пропущенным (${n})`,
-      again: "Пройти заново", lessonPage: "Страница урока", flipAll: "Перевернуть все", flipHint: "Нажми на карточку — увидишь перевод и пример.",
+      hwFin: "Всё сделано — осталось отправить", again: "Пройти заново", lessonPage: "Страница урока", flipAll: "Перевернуть все", flipHint: "Нажми на карточку — увидишь перевод и пример.",
       swipe: "Тяни карточку вправо или влево — или нажми кнопку.", deckAgain: "🃏 Карточками ещё раз", rec: "Запиши себя", recStop: "Стоп", noMic: "Нет доступа к микрофону — разреши его в браузере.",
       take: "Запись", goal: "цель: 40–60 секунд", said: "сказано", side: "твоя сторона", pro: "ЗА", con: "ПРОТИВ", say: "Послушать", memo: "📌 Правило урока", close: "Закрыть",
       agree: ["совсем нет", "полностью"], cur: "сейчас здесь", tap: "Выбери упражнение", go: "Перейти",
       hwSend: "📤 Отправить преподавателю", hwBusy: "Отправляю…", hwOk: "✓ Отправлено", hwRetry: "📤 Попробовать ещё раз", hwToSend: "Открыть раздел «Отправить»", hwRemind: "Домашка ещё не у преподавателя — нажми кнопку ниже.", waitT: "Уже перелистнули — сначала ответьте или подождите несколько секунд" },
     uk: { more: "Далі", part: "Частина", menu: "Вправи частини", done: "Готово", did: "Зроблено — далі", skip: "Пропустити", back: "Назад", sheet: "📄 Аркуш", game: "🎮 Режим гри",
       of: (d, n) => `${d} з ${n}`, left: n => `ще ${n}`, fin: "Частину пройдено!", finSome: (d, n) => `Зроблено ${d} з ${n} вправ`, toSkipped: n => `Повернутися до пропущених (${n})`,
-      again: "Пройти знову", lessonPage: "Сторінка уроку", flipAll: "Перевернути всі", flipHint: "Натисни на картку — побачиш переклад і приклад.",
+      hwFin: "Усе зроблено — залишилося надіслати", again: "Пройти знову", lessonPage: "Сторінка уроку", flipAll: "Перевернути всі", flipHint: "Натисни на картку — побачиш переклад і приклад.",
       swipe: "Тягни картку вправо чи вліво — або натисни кнопку.", deckAgain: "🃏 Картками ще раз", rec: "Запиши себе", recStop: "Стоп", noMic: "Немає доступу до мікрофона — дозволь його в браузері.",
       take: "Запис", goal: "мета: 40–60 секунд", said: "сказано", side: "твій бік", pro: "ЗА", con: "ПРОТИ", say: "Послухати", memo: "📌 Правило уроку", close: "Закрити",
       agree: ["зовсім ні", "повністю"], cur: "зараз тут", tap: "Обери вправу", go: "Перейти",
@@ -126,6 +126,7 @@
   bar.querySelector(".sd-gm-skip").onclick = () => { if (!fwdTry()) return; fwdMark(); if (cur < N - 1) go(cur + 1, 1); else endScreen() };
   /* 14.12 (вечер): на последней странице упражнения кнопка активна всегда: всё сделано — «✓ Готово», нет — «Дальше ›» (к следующему упражнению, без отметки «сделано») */
   bar.querySelector(".sd-gm-ok").onclick = () => { if (!fwdTry()) return; fwdMark(); const g = G[cur]; if (g && g.cks && g.ck < g.cks.length - 1) return ckGo(g.ck + 1);
+    if (HWT && window.hwx && !S.done[cur] && window.hwx.tryCheck(g.el)) return;      // всё вписано, но не проверено — сначала проверка, потом дальше
     const p = prog(g); if (p.need && p.have < p.need && !S.done[cur]) { if (cur < N - 1) go(cur + 1, 1); else endScreen(); return } doneCur() };
   if (memoG) bar.querySelector(".sd-gm-memob").onclick = () => memoPop();
   pill.onclick = () => setMode(true);
@@ -226,6 +227,7 @@
   function ckUnits(g) {                    // { kind, U } — что делить; null — упражнение целиком
     const el = g.el, fg = el.querySelector(".sd-gm-fg");
     if (fg) { const U = [...fg.children].filter(x => x.classList.contains("sd-gm-fc")); return U.length > 4 ? { kind: "fc", U } : null }
+    if (HWT && el.querySelector("#spgo")) return null;      // 23.12: говорение теста — одной страницей: план, запись и плеер вместе
     const m = el.querySelector(".match");
     if (m && m.querySelector(":scope>.cb,:scope>.cb1")) { const cells = [...m.children].filter(x => !/^(svg)$/i.test(x.tagName) && !x.classList.contains("sd-gm-thr") && !x.classList.contains("lx-lines")), rows = [];
       for (let i = 0; i + 2 < cells.length; i += 3) rows.push([cells[i], cells[i + 1], cells[i + 2]]);
@@ -363,7 +365,7 @@
       ckEl.innerHTML = `<svg class="sd-gm-ckw" width="0" height="0" aria-hidden="true"><path d=""/><defs><radialGradient id="sd-gm-bg" cx=".42" cy=".62" r=".62"><stop offset="0" stop-color="#FFFBE3"/><stop offset=".45" stop-color="#FFD45E"/><stop offset="1" stop-color="#F29A1E"/></radialGradient></defs></svg>`
         + P.map((_, k) => `<button type="button" class="${k < g.ck ? "lit" : k === g.ck ? "lit on" : ""}${k <= g.ck && k > was && same ? " pop" : ""}" data-k="${k}" aria-label="${k + 1} / ${P.length}" title="${k + 1} / ${P.length}">${BULB}</button>`).join("");
       ckEl._g = g; ckEl._n = P.length; ckEl._ck = g.ck; ckPlace() }
-    const ok = bar.querySelector(".sd-gm-ok"); if (ok) ok.classList.toggle("more", !!(P && g.ck < P.length - 1));
+    const ok = bar.querySelector(".sd-gm-ok"); if (ok) ok.classList.toggle("more", !!(P && g.ck < P.length - 1) || ok.classList.contains("nx"));
   }
   /* лампочки — по нижней дуге ободка внутреннего круга (между ‹ и «Далі»), цоколем к центру, на проводе вдоль ободка */
   function ckPlace() {
@@ -1300,7 +1302,7 @@
   /* блоки «линзы»: пункты, абзацы, пары, карточки — каждый получает ширину хорды круга на своей высоте */
   function lensBlocks(g) {
     const out = [], skip = ".lk-fr,.lk-stks,.lk-stkrow,.box,.task,.pic,.side,.sd-gm-head,.dc-layer,h2,h3,.sd-gm-rec,script,style";
-    const walk = box => [...box.children].forEach(c => { if ((c.matches(skip) && !(HWT && c.matches(".box.bank"))) || c.offsetParent === null) return;      // 14.12: рамка слов теста ДЗ — в круге, мерится
+    const walk = box => [...box.children].forEach(c => { if ((c.matches(skip) && !(HWT && c.matches(".box.bank,.task"))) || c.offsetParent === null) return;      // 14.12: рамка слов теста ДЗ — в круге, мерится
       if (c.matches(".reading") && secShort(g) === RTX.speak && c.nextElementSibling && c.nextElementSibling.matches(".it") && c.nextElementSibling.querySelector(".n")) { c.classList.add("gm-sit"); out.push(c); return }
       if (c.matches(".it,.reading") || (c.tagName === "DIV" && !c.className && c.children.length && ![...c.childNodes].some(n => n.nodeType === 3 && n.data.trim()))) walk(c); else out.push(c) });
     walk(g.el); return out;
@@ -1498,6 +1500,7 @@
   window.sdRing = RG;
   /* ---------- прогресс упражнения: всё ли заполнено ---------- */
   function prog(g) {
+    if (HWT && window.hwx) { const h = window.hwx.prog(g.el, g.els); if (h) return h }      // 23.12: тест ДЗ — «✓» только сделанному (раньше пустой тест доходил до «11/11, часть пройдена»)
     if (g.kind === "memo" || g.oral) return { have: 0, need: 0 };
     const ex = g.el; let have = 0, need = 0;
     ex.querySelectorAll(".gap.ia-w").forEach(x => { need++; if (txt(x)) have++ });
@@ -1526,7 +1529,7 @@
     }, 60);
   }
   ["input", "click", "pointerup", "keyup"].forEach(ev => page.addEventListener(ev, upd, true));
-  document.addEventListener("ia:change", upd);
+  document.addEventListener("ia:change", upd); document.addEventListener("hwx:change", () => { upd(); if (HWT && RG.on && G[cur] && G[cur].el.querySelector("#spgo")) ringFit(true) });      // запись готова — появился плеер: заново вписать в круг
 
   function doneCur() {
     if (busy) return;
@@ -1627,19 +1630,20 @@
   /* ---------- конец части ---------- */
   let endBox = null;
   function endScreen() {
-    if (endBox) return; const d = Object.keys(S.done).filter(k => S.done[k] && +k < N).length, all = d >= N, miss = G.filter(g => !S.done[g.i]);
+    if (endBox) return; const sg = HWT && G.find(g => g.el.contains(document.getElementById("send"))), M_ = sg ? N - 1 : N;      // 23.12: карточка «Отправить» — не упражнение
+    const d = G.filter(g => S.done[g.i] && g !== sg).length, all = d >= M_, miss = G.filter(g => !S.done[g.i] && g !== sg);
     /* 16.12 (просьба преподавателя): на странице домашки окно «Часть пройдена» само ничего не отправляло — ученики думали, что сдали.
        Теперь в окне есть «📤 Отправить преподавателю»: нажимает ту же кнопку #send страницы (подпись ником, проверка sid) и показывает её ответ здесь. */
     const hw = document.getElementById("send"), hwMsg = document.getElementById("msg");
     const hwDone = !!(hw && hw.disabled && hwMsg && /✓/.test(hwMsg.textContent));
     const b = document.createElement("div"); b.className = "sd-gm-end";
     b.innerHTML = `<div class="sd-gm-eb"></div><div class="sd-gm-ec" role="dialog"><div class="sd-gm-ee">${all ? "🎉" : "🧭"}</div>
-      <h3>${esc(all ? T.fin : T.finSome(d, N))}</h3><p>${esc(partName)}</p>${hw ? `<p class="sd-gm-ehw">${esc(hwDone ? T.hwOk : T.hwRemind)}</p>` : ""}<div class="sd-gm-ebt">
+      <h3>${esc(all ? (sg ? (hwDone ? T.hwOk : T.hwFin) : T.fin) : T.finSome(d, M_))}</h3><p>${esc(partName)}</p>${hw ? `<p class="sd-gm-ehw">${esc(hwDone ? T.hwOk : T.hwRemind)}</p>` : ""}<div class="sd-gm-ebt">
       ${hw ? `<button type="button" class="sd-gm-e6 main"${hwDone ? " disabled" : ""}>${esc(hwDone ? T.hwOk : T.hwSend)}</button>` : ""}
       ${!all ? `<button type="button" class="sd-gm-e1${hw ? "" : " main"}">${esc(T.toSkipped(miss.length))}</button>` : ""}
       ${navNext ? `<a class="sd-gm-e2${all && !hw ? " main" : ""}" href="${esc(navNext.getAttribute("href"))}">${esc(txt(navNext))}</a>` : ""}
       ${navHome ? `<a class="sd-gm-e3" href="${esc(navHome.getAttribute("href"))}">${esc(T.lessonPage)}</a>` : ""}
-      <button type="button" class="sd-gm-e4">🧭 ${esc(T.menu)}</button>${all ? `<button type="button" class="sd-gm-e5">↺ ${esc(T.again)}</button>` : ""}</div></div>`;
+      <button type="button" class="sd-gm-e4">🧭 ${esc(T.menu)}</button>${all && !sg ? `<button type="button" class="sd-gm-e5">↺ ${esc(T.again)}</button>` : ""}</div></div>`;
     document.body.appendChild(b); endBox = b; requestAnimationFrame(() => b.classList.add("in")); if (all) rain();
     b.querySelector(".sd-gm-eb").onclick = endClose;
     const e1 = b.querySelector(".sd-gm-e1"); if (e1) e1.onclick = () => { endClose(); go(miss[0].i) };
@@ -3304,6 +3308,8 @@ html.gm-ring .page>.chap,html.gm-ring .page .lk-stkrow,html.gm-ring .page .lk-st
 html.gm-ring .page .gm-show h2,html.gm-ring .page .gm-show h3,html.gm-ring .page .gm-show .task:not(.sd-gm-msg),html.gm-ring .page .gm-show .pic,html.gm-ring .page .gm-show .box,html.gm-ring .page .gm-show .side,
 html.gm-ring .page .gm-show .sd-va-b,html.gm-ring .page .gm-show .sd-gm-dmic,html.gm-ring .page .gm-show .sd-gm-fbar,html.gm-ring .page .gm-show .sd-gm-rec,html.gm-ring .page .gm-show .lx-ihint{display:none!important}
 html.gm-ring.gm-hwt .page .gm-show .box.bank{display:flex!important;flex-wrap:wrap;justify-content:center;gap:6px;background:none!important;border:0!important;box-shadow:none!important;margin:0 auto 14px!important;max-width:620px}
+html.gm-ring.gm-hwt .page .gm-show .task:not(.sd-gm-msg){display:block!important;text-align:center;font-size:14px;line-height:1.4;font-weight:600;color:#4A5876;margin:0 auto 10px!important;max-width:560px}
+html.gm-ring.gm-hwt .page .gm-show .task .hwx-more{display:none}
 html.gm-ring.gm-hwt .page .gm-show p.it:has(button){text-align:center;margin-top:16px!important}
 html.gm-ring.gm-hwt .page .gm-show textarea{width:100%!important;box-sizing:border-box;max-height:30vh}
 html.gm-ring.gm-hwt .page .gm-show .it:has(textarea){width:min(600px,100%)}
@@ -3356,6 +3362,9 @@ html.gm-mir .match .gm-mL{grid-column:1}html.gm-mir .match .gm-mC{grid-column:2}
 .sd-gm-fcap{display:none!important}
 html.gm-ring .sd-gm-flip{margin-top:0!important;margin-bottom:0!important}
 html.gm-ring .sguide{display:none!important}
+html.gm-ring.gm-hwt .sguide.open:has(.sg-bub.exp){display:flex!important;left:14px;right:auto;flex-direction:row-reverse;max-width:min(330px,30vw)}
+html.gm-ring.gm-hwt .sguide.open:has(.sg-bub.exp) .sg-bub{border-radius:20px 20px 20px 6px}
+@media(max-width:959px){html.gm-hwt.gm .sguide{bottom:86px}}
 html.gm-ring .sd-gm-fg{display:flex!important;flex-wrap:wrap;justify-content:center;gap:14px;margin:0 auto}
 html.gm-ring .sd-gm-fg>.sd-gm-fc{width:188px;flex:0 0 188px}
 html.gm-ring .sd-gm-fb b{font-size:19px}html.gm-ring .sd-gm-fb i{font-size:15.5px}

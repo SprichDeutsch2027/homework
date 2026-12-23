@@ -420,7 +420,7 @@
     if (!tips.length) { g.innerHTML = ""; return }
     if (w.key !== lastKey) { tipN = 0; lastKey = w.key }
     const seen = (LS("sg_seen") || "").split(",");
-    if (open === undefined) open = !seen.includes(w.key);
+    if (open === undefined) open = w.key !== "test" && !seen.includes(w.key);      // 23.12: в тесте подсказка сама не открывается — на телефоне закрывала задание
     if (open && !seen.includes(w.key)) LS("sg_seen", seen.concat(w.key).filter(Boolean).join(","));
     const img = BASE + `words/img/loc/sp/${who}_${open ? "talk" : "idle"}.webp`;
     g.innerHTML = `${open ? `<div class="sg-bub"><button class="sg-x" title="${t.hide}">✕</button>${tips[tipN % tips.length]}${tips.length > 1 ? `<button class="sg-more">${t.more}</button>` : ""}</div>` : ""}<img class="sg-who" src="${img}" alt="" draggable="false">`;
@@ -482,7 +482,7 @@
     const was = exQ.length; exQ = exQ.concat(list); if (!was) exShow(L || { next: "→", ok: "OK" }) };
   function testReact() {
     let ok = 0, bad = 0, t = null, back = null;
-    const say = () => { t = null; if (exOn) { ok = bad = 0; return } if (!ok && !bad) return;
+    const say = () => { t = null; if (exOn || (window.hwxQuiet && window.hwxQuiet())) { ok = bad = 0; return } if (!ok && !bad) return;
       const r = RE[lang()], who = WHO.hw, txt = bad && ok > bad && ok + bad >= 3 ? r.mix(ok, bad) : bad ? pick(r.bad) : ok >= 3 ? (ok >= 6 ? r.all(ok) : r.many(ok)) : pick(r.ok);
       g.innerHTML = `<div class="sg-bub react">${txt}</div><img class="sg-who jump" src="${SP(who, bad && ok <= bad ? "oops" : "cheer")}" alt="" draggable="false">`;
       g.classList.add("open"); g.querySelector(".sg-who").onclick = () => drawGuide(true);
@@ -3940,12 +3940,14 @@
   /* 🎮 игровой режим и 🎤 ответ голосом (play.js, HANDOFF §71–72) — на всех частях уроков (17.12: и до 12.12 — весь сайт в одном виде; раньше — только с даты 12.12 в адресе) */
   if (where().key === "lpart" && !EMBED && document.querySelector(".page>.chap") && !window.__gm) gmLoad();
   /* 14.12: тест домашнего задания — тоже в круге (по одному заданию; «Перед началом» и «Отправить» — свои карточки) */
+  /* 23.12: удобства теста (hwx.js): ответы не пропадают, «что осталось» перед отправкой, ä ö ü ß — до круга, чтобы play.js мерил уже восстановленные ответы */
+  if (where().key === "test" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "hwx.js?v=1"; s.async = false; document.body.appendChild(s) }
   if (where().key === "test" && !EMBED && document.querySelector(".page>.chap") && document.querySelector(".page>.ex") && !window.__gm) gmLoad();
   /* ⭕ круг: ring.js (рисунок ободка, общий) — раньше play.js; порядок держим async=false */
   function gmLoad() { if (window.__gmLoaded) return; window.__gmLoaded = 1;
     /* 14.12: страницу показываем, когда play.js разложил урок по карточкам и (на большом экране) собрал круг — событие gm:ring; не дольше 0,9 с после play.js */
     hold("gm"); let ringed = false; document.addEventListener("gm:ring", () => { ringed = true; rel("gm") }, { once: true });
-    ["ring.js?v=5", "play.js?v=76"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
+    ["ring.js?v=5", "play.js?v=77"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
       if (i) s.onload = s.onerror = () => { const t0 = Date.now(), R_ = document.documentElement;
         const chk = () => { if (ringed) return; const g = window.__gm;
           if (g && !g.started && Date.now() - t0 < 1500) return requestAnimationFrame(chk);      // play.js ждёт слой упражнений (ia:ready) или load
