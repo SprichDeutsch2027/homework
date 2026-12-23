@@ -13,7 +13,7 @@ from g2_check import Rec, load16, tail, score, lev, ipa_db
 from g2_phrase_tails import ref_ipa, seq, Z
 
 THR = {"de": 0.50, "en": 0.60}
-MODELS = ["pocket", "qwen_cv", "qwen_cl", "cb"]
+MODELS = ["pocket", "qwen_cv", "qwen_cl", "cb", "site"]   # site — нынешние mp3 сайта для тех же слов (g3_bench.py site)
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--threads", type=int); ap.add_argument("--model")
@@ -27,7 +27,7 @@ def main():
             for iid, it in meta.items():
                 if iid.startswith("_") or "error" in it: continue
                 wav = load16(os.path.join(a.out, m, iid + ".wav")); heard = rec.phones(np.concatenate([wav, Z]))
-                kind = iid.split("_")[1][0]          # w / p / d
+                kind = "w" if iid.split("_")[1].lstrip("b")[0] == "w" else "p"   # слово (w, bw) / фраза и реплика
                 row = {"model": m, "tl": tl, "id": iid, "text": it["text"], "voice": it["voice"], "dur": round(len(wav) / 16000, 2),
                        "synth_s": it.get("synth_s"), "heard": heard}
                 t = tail(wav)
@@ -54,7 +54,7 @@ def main():
         for tl in ("de", "en"):
             R = [r for r in rows if r["model"] == m and r["tl"] == tl]
             if not R: continue
-            W_ = [r for r in R if r["id"].split("_")[1][0] == "w"]; P = [r for r in R if r not in W_]
+            W_ = [r for r in R if r["id"].split("_")[1].lstrip("b")[0] == "w"]; P = [r for r in R if r not in W_]
             sp = [r["synth_s"] / r["dur"] for r in R if r.get("synth_s") and r["dur"]]
             lines.append(f"| {m} | {tl} | {np.mean([r['per'] for r in W_]):.3f} | {sum(r['bad'] for r in W_)}/{len(W_)} | {np.mean([r['per'] for r in P]):.3f} | "
                          f"{sum(r['has_tail'] for r in R)}/{len(R)} | {np.median(sp):.1f} |")

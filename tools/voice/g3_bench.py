@@ -1,5 +1,6 @@
 # Sprich-Stimme, Г3+: замер скорости и качества клона Qwen3-TTS на случайных словах и фразах сайта — чтобы оценить перезапись словаря и тем.
 #   python3 tools/voice/g3_bench.py list de 40 8 OUT.json   → 40 случайных слов A1–B2 словаря + 8 фраз тем (texts_de.json) → [[id, текст, f|m], …]
+#   python3 tools/voice/g3_bench.py site LIST.json DIR       → DIR/site/: нынешние mp3 сайта для тех же слов и фраз (wav 24 кГц + meta) — для g3_check.py «было → стало»
 #   python3 tools/voice/g3_bench.py summary DIR             → итог: секунды синтеза на слово / на фразу, повторы из-за хвоста, обрезки, оценка всей перезаписи
 # Озвучка — g3_synth.py qwen_cl <язык> OUT --list OUT.json (так работает .github/workflows/voice-g3.yml в ветке voice-check).
 import glob, json, os, random, re, sys
@@ -31,6 +32,25 @@ def summary(d):
             "|---|---|---|---|---|---|---|---|---|---|"]
     print("\n".join(head + sorted(rows)))
 
+def site(lst, d):
+    """нынешние записи сайта: слова — words/audio/<язык>/lex/<cyrb53>.mp3 (или f/m тем), фразы — f/m тем по index.json."""
+    import subprocess
+    sys.path.insert(0, HERE)
+    from lex import cyrb53, vkey
+    items = json.load(open(lst)); tl = items[0][0][:2]
+    idx = json.load(open(os.path.join(W, "audio", tl, "index.json")))
+    od = os.path.join(d, "site"); os.makedirs(od, exist_ok=True); meta = {}
+    for iid, text, v in items:
+        k = vkey(text); cand = [os.path.join(W, "audio", tl, v, idx[k] + ".mp3")] if k in idx else []
+        cand.append(os.path.join(W, "audio", tl, "lex", cyrb53(k) + ".mp3"))
+        f = next((c for c in cand if os.path.exists(c)), None)
+        if not f: continue
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f, "-ac", "1", "-ar", "24000", os.path.join(od, iid + ".wav")], check=True)
+        meta[iid] = {"text": text, "voice": v, "audio_s": 0, "file": os.path.relpath(f, os.path.join(W, ".."))}
+    mp = os.path.join(od, f"meta_{tl}.json"); old = json.load(open(mp)) if os.path.exists(mp) else {}
+    old.update(meta); json.dump(old, open(mp, "w"), ensure_ascii=False, indent=0); print(tl, "записей сайта:", len(meta), "из", len(items))
+
 if __name__ == "__main__":
-    if sys.argv[1] == "list": make(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5])
+    if sys.argv[1] == "site": site(sys.argv[2], sys.argv[3])
+    elif sys.argv[1] == "list": make(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5])
     else: summary(sys.argv[2])
