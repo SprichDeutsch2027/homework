@@ -17,7 +17,7 @@ def wer(r, h):
 
 def main():
     out = sys.argv[1]; models = sys.argv[2].split(",") if len(sys.argv) > 2 else sorted(os.listdir(out))
-    m = WhisperModel(os.environ.get("WHISPER_MODEL", "small"), device="cpu", compute_type="int8", cpu_threads=2); res = {}; rows = []   # 24.12: WHISPER_MODEL=large-v3-turbo — оценка дублей, выбранных Whisper small (JUDGE2)
+    m = WhisperModel(os.environ.get("WHISPER_MODEL", "small"), device="cpu", compute_type="int8", cpu_threads=int(os.environ.get("THREADS", "2"))); res = {}; rows = []   # 24.12: WHISPER_MODEL=large-v3-turbo — оценка дублей, выбранных Whisper small (JUDGE2)
     for md in models:
         for tl in ("de", "en"):
             mp = os.path.join(out, md, f"meta_{tl}.json")

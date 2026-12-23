@@ -1,0 +1,70 @@
+# Sprich-Stimme, Г3+ (24.12): оценка готовых проб другим распознавателем (Whisper large-v3-turbo и др.) — когда Hugging Face не даёт скачать модель в среду Claude (429).
+# Задания — tools/voice/eval_jobs.json: [{name, tl, sets: "метка=RUN:шаблон артефакта …", flags: "--words --site", models: "site,a,b", whisper: "large-v3-turbo", check: "1"?}]
+# Запуск — изменение tools/voice/eval_run.txt в ветке voice-check. Итог — артефакт eval-<name>: g3_whisper_<модель>.json, eval.md (и g3_report.json при check).
+name: Голос — оценка проб (Whisper)
+on:
+  push:
+    branches: [voice-check]
+    paths: [tools/voice/eval_run.txt]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: voice-eval
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.p.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/voice/eval_jobs.json
+          sparse-checkout-cone-mode: false
+      - id: p
+        run: echo "jobs=$(python3 -c 'import json;print(json.dumps(json.load(open("tools/voice/eval_jobs.json"))))')" >> "$GITHUB_OUTPUT"
+  eval:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/voice/
+            tools/ipa_g2p.py
+            words/data/ipa/${{ matrix.tl }}/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Зависимости
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+          pip install -q faster-whisper soundfile scipy numpy praat-parselmouth
+          if [ "${{ matrix.check }}" = "1" ]; then pip install -q torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers; fi
+      - name: Сбор записей
+        run: python3 tools/voice/g3_collect.py /tmp/out ${{ matrix.tl }} ${{ matrix.sets }} ${{ matrix.flags }}
+      - name: Распознаватель звуков
+        if: matrix.check == '1'
+        run: python3 tools/voice/g3_check.py /tmp/out --threads 4 | grep "^|" | tee /tmp/out/eval.md
+      - name: Whisper
+        env:
+          THREADS: "4"
+          WHISPER_MODEL: ${{ matrix.whisper || 'large-v3-turbo' }}
+        run: python3 tools/voice/g3_whisper_check.py /tmp/out ${{ matrix.models }} 2>&1 | grep "^|" | tee -a /tmp/out/eval.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-${{ matrix.name }}
+          path: |
+            /tmp/out/*.json
+            /tmp/out/eval.md
