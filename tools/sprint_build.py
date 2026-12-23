@@ -13,6 +13,7 @@
   EN — частотный словарь перевода (words/data/tr2/en, zipf 2.6–4.2), которого нет в активном: zipf ≥ 3.4 → PC1, ниже → PC2.
 Строка слова: [слово, uk, ru, линия темы «01»…«25» (как в Корзинке), пример, пример uk, пример ru]."""
 import glob, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from decent import rude, touchy
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -92,8 +93,8 @@ def en():
         return wk[b].get(k) or {}
     for row in json.load(open(os.path.join(W, "data", "read", "en.json"), encoding="utf-8"))["L"]:
         w, lv, ru, uk = row[0], row[1], row[2], row[3]
-        if lv not in act or lv == "0" or not ru or not uk or (lv == "A1" and len(w) < 3 and w not in ("go", "do", "be", "me", "my", "up")) or not re.fullmatch(r"[a-z][a-z' -]{1,30}", w) or w in OLD or w in seen: continue
-        seen.add(w); I = wkget(w); e = (I.get("e") or [[""]])[0]
+        if lv not in act or lv == "0" or not ru or not uk or (lv == "A1" and len(w) < 3 and w not in ("go", "do", "be", "me", "my", "up")) or not re.fullmatch(r"[a-z][a-z' -]{1,30}", w) or w in OLD or w in seen or rude(w): continue
+        seen.add(w); I = wkget(w); e = ([x for x in I.get("e") or [] if not touchy(*x)] or [[""]])[0]
         act[lv].append([w, uk, ru, str(I.get("t") or ""), e[0] if len(e) > 0 else "", e[2] if len(e) > 2 else "", e[1] if len(e) > 1 else ""])
     zero(act, "en"); seen |= {core(re.sub(r"\s*\(.*?\)", "", v)) for r in act["0"] for v in re.split(r"\s*/\s*", r[0])}
     rows = []
@@ -103,7 +104,7 @@ def en():
     rows.sort(key=lambda v: -(v[3] or 0))
     for v in rows:
         w, ru, uk, z = v[0], v[1], v[2], (v[3] or 0) / 10
-        if not (2.6 <= z <= 4.2) or not ru or not uk or not re.fullmatch(r"[a-z][a-z']{2,24}", w) or w in seen or w in OLD: continue
+        if not (2.6 <= z <= 4.2) or not ru or not uk or not re.fullmatch(r"[a-z][a-z']{2,24}", w) or w in seen or w in OLD or rude(w): continue
         seen.add(w); pas["C1" if z >= 3.4 else "C2"].append([w, uk.split(";")[0][:60], ru.split(";")[0][:60], "", "", "", ""])
     return act, pas
 
