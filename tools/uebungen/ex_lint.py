@@ -69,7 +69,7 @@ def main():
             def X(s, num=num): out.append(("✗", num, s))
             def W(s, num=num): out.append(("⚠", num, s))
             P = [(at, x) for at, x in items(b) if 'class="n"' in x]
-            if num in ("1.3", "1.2", "П", "1.9", "1.1"): source += " " + txt(b)
+            if num in ("1.3", "1.2", "П", "1.9", "1.1", "1.4", "1.5"): source += " " + txt(b)
             if num in want and P and not exam and len(P) != want[num]: W(f"пунктов {len(P)}, по правилам {want[num]}")
             chat = "fx-msg" in b or "fx-mail" in b
             asm = bool(re.search(r"(?: / [^<]*){2,}<br[^>]*><span class=\"gap l", b)); pair = 'class="match"' in b      # вид — по разметке: у курсов номера разные
