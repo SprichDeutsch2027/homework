@@ -2201,6 +2201,9 @@
     const opts = [...pk.querySelectorAll(".ia-opt")], O = opts.map(o => pkV(o.textContent)); if (opts.length < 2 || O.every((o, i) => o === String(i + 1))) return -1;
     const ans = []; [k.a].concat(k.alt).forEach(x => String(x || "").split(/\s+\/\s+/).forEach(y => { y = pkV(y.replace(/\([^)]*\)/g, "").replace(/\s\+R\b.*$/, "").replace(/⬆.*$/, "")); if (y) ans.push(y) }));
     if (!ans.length) return -1;
+    /* 23.12 (преподаватель: «нет подсветки зелёной, когда правильный ответ», dtz6 1.7): варианты с буквами «a. … / b. … / c. …», а ключ — буква («b», «c ≈ …», «b — …») */
+    const LT = opts.map(o => ((o.textContent || "").match(/^\s*([a-h])[.)]\s/i) || [])[1]).map(x => x && x.toLowerCase());
+    if (LT.every(Boolean) && new Set(LT).size === LT.length) { const m = String(k.a || "").match(/^\s*([a-h])\s*(?:$|[.)≈—–:])/i), j = m ? LT.indexOf(m[1].toLowerCase()) : -1; if (j >= 0) return j }
     let hit = O.map((o, i) => ans.includes(o) ? i : -1).filter(i => i >= 0); if (hit.length === 1) return hit[0];
     const cl = p.cloneNode(true); cl.querySelectorAll(".n,button:not(.ia-opt),.lk-fr,.hint").forEach(x => x.remove());      // ключ — целое предложение
     const pc = cl.querySelector(".ia-pick"), whole = O.map((_, i) => { pc.textContent = opts[i].textContent; return pkV(cl.textContent) });
@@ -3937,7 +3940,7 @@
   function gmLoad() { if (window.__gmLoaded) return; window.__gmLoaded = 1;
     /* 14.12: страницу показываем, когда play.js разложил урок по карточкам и (на большом экране) собрал круг — событие gm:ring; не дольше 0,9 с после play.js */
     hold("gm"); let ringed = false; document.addEventListener("gm:ring", () => { ringed = true; rel("gm") }, { once: true });
-    ["ring.js?v=5", "play.js?v=74"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
+    ["ring.js?v=5", "play.js?v=75"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
       if (i) s.onload = s.onerror = () => { const t0 = Date.now(), R_ = document.documentElement;
         const chk = () => { if (ringed) return; const g = window.__gm;
           if (g && !g.started && Date.now() - t0 < 1500) return requestAnimationFrame(chk);      // play.js ждёт слой упражнений (ia:ready) или load

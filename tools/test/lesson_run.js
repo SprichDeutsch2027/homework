@@ -101,6 +101,23 @@ async function lrGroup(gi) {
     if (said != null && left.length !== said && tried) R("warn", "рамка", `в задании «лишних: ${said}», а после верных ответов в рамке осталось ${left.length}: ${left.join(" · ") || "—"}`);
     if (said == null && left.length && tried && !/(лишн|зайв|extra|not need|не нуж|не потр)/i.test(task)) R("warn", "рамка", `после верных ответов в рамке остались слова: ${left.join(" · ")}, а в задании о лишних словах не сказано`);
   }
+  // ---- выбор (23.12): понимает ли сайт ключ пункта — иначе верный вариант не загорится зелёным ----
+  if (E.m !== "open") g.el.querySelectorAll(".it>p").forEach(p => { const pk = p.querySelectorAll(".ia-pick"); if (pk.length !== 1 || !p.querySelector(".n") || p.classList.contains("sd-pk")) return;
+    const O = [...pk[0].querySelectorAll(".ia-opt")].map(txt), abc = O.every(o => /^[a-h][.)]\s/i.test(o)); if (O.every(o => /^\d$/.test(o)) || !(abc || /^[12]\./.test(g.num))) return;
+    R(abc ? "err" : "warn", itemNo(p), `выбор: по ключу не понять, какой вариант верный (${O.length} вар.) — зелёного / красного не будет`) });
+  // ---- пары (23.12): ответ не стоит прямо напротив своего начала; левые части не длиннее ≈ 45 знаков (иначе в видеоуроке по 2 пары на странице) ----
+  const MT = g.el.querySelector(".match");
+  if (MT && MT.querySelector(":scope>.cb,:scope>.cb1")) {
+    const all = E.a.map(x => String(x.a || "")).join(", ").toLowerCase(), key = {}; for (const m of all.matchAll(/(?:^|[\s,;])(\d{1,2})\s*[-–—:.)]?\s*([a-z])(?![a-zа-яäöüß])/g)) key[m[1]] = key[m[1]] || m[2];
+    if (Object.keys(key).length < 2) E.a.forEach((x, i) => { const m = String(x.a || "").trim().toLowerCase().match(/^([a-z])[.)]?$/); if (m) key[i + 1] = m[1] });
+    const C = [...MT.children].filter(x => x.tagName === "DIV" && !x.matches(".lx-lines,.sd-gm-thr")), nn = c => txt(c.querySelector(".n")).replace(/[.)]/g, "").toLowerCase();
+    for (let k = 0; k < nck; k++) { GM.ck && nck > 1 && GM.ck(k); await sleep(500); const L = [], Q = [];
+      for (let i = 0; i + 2 < C.length; i += 3) { if (vis(C[i]) && txt(C[i])) L.push([nn(C[i]), C[i].getBoundingClientRect()]); if (vis(C[i + 2])) { const r = C[i + 2].getBoundingClientRect(); Q.push([nn(C[i + 2]), (r.top + r.bottom) / 2]) } }
+      const opp = L.filter(([n, r]) => Q.some(([q, y]) => q === key[n] && y > r.top - 4 && y < r.bottom + 4)).map(l => l[0]);
+      if (opp.length) R(nck > 1 ? "err" : "warn", opp.join(", "), `пары: ответ стоит прямо напротив начала (страница ${k + 1} из ${nck})`) }
+    const long = []; for (let i = 0; i + 2 < C.length; i += 3) { const c = C[i].cloneNode(true); c.querySelectorAll(".n,.emo").forEach(x => x.remove()); const t = txt(c); if (t.length > 45) long.push(nn(C[i]) + " (" + t.length + ")") }
+    if (long.length) R("warn", "", `пары: длинные начала — ${long.join(", ")} знаков; в видеоуроке будет по 2 пары на странице, сократите до ≈ 24–45`);
+  }
   const other = g.el.querySelectorAll(".sd-pk,.match,.ia-pick").length;
   if (!tried && other) R("info", "", "тип упражнения прогон пока не решает сам (выбор / пары) — только раскладка");
   return { num: g.num, res: out, tried };

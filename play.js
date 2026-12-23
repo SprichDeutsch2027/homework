@@ -313,14 +313,33 @@
       const rows = K.U, letter = c => ((c.querySelector(".n") || {}).textContent || "").trim().replace(/[.)]/g, "").toLowerCase(), key = mKey(g);
       rows.forEach(([l, cb, r]) => { l.classList.add("gm-mL"); cb.classList.add("gm-mC"); r.classList.add("gm-mR"); if (!txt(l).trim()) { l.classList.add("gm-ck-off"); cb.classList.add("gm-ck-off") } });
       const pos = new Map(rows.map((r_, i) => [r_, i])), rights = rows.map(r_ => r_[2]);
-      const ok = mKeyOk(g, rows);
+      const ok = mKeyOk(g, rows); let cur_ = null;
       plan.forEach((ch, k) => { const on = k === g.ck, idx = ch.map(r_ => pos.get(r_));
         ch.forEach(([l, cb]) => { l.classList.toggle("gm-ck-off", !on); cb.classList.toggle("gm-ck-off", !on) });
         const R_ = ok ? idx.map(i => rights.find(r => letter(r) === key[i])) : idx.map(i => rights[i]);
         R_.forEach(r => r && r.classList.toggle("gm-ck-off", !on));
         /* 13.12: лишние правые («два конца лишние») — по одному в кусок, по кругу (слева 4 — справа 5), а не все сразу */
         if (ok) rights.filter(r => !key.includes(letter(r))).forEach((r, j) => { const mine = j % plan.length === k; if (mine) { r.classList.toggle("gm-ck-off", !on); if (on) R_.push(r) } });
+        if (on && ok) cur_ = { ans: R_.slice(0, idx.length), all: R_, k, ch };
         if (on && anim) ch.flat().concat(R_).forEach(u => { if (u) { u.classList.add("gm-ck-in"); u.style.setProperty("--ckd", anim > 0 ? "26px" : "-26px") } }) });
+      if (cur_) mOrder(g, cur_, rights);
+  }
+  /* 23.12 (преподаватель: «упражнение сломалось», dtz6 1.2 в видеоуроке): на странице из 2–4 пар правые варианты шли в порядке букв, и ответ часто стоял ПРЯМО НАПРОТИВ начала
+     (1c, 2f → «c, f» — обе пары готовы без соединения). Теперь порядок правого столбца на каждой странице свой: ни один ответ не стоит в строке своего начала.
+     Страница из 2 пар без лишних концов — плюс один вариант с другой страницы (иначе второй ответ известен сразу). Порядок считается из номера упражнения и страницы —
+     у преподавателя и ученика он одинаковый; разметка не меняется: --mo → order, вне круга порядок прежний. Проверка: tools/test/match_order_audit.py */
+  function mOrder(g, P, rights) {
+    const A = P.ans, n = A.length, all = P.all.filter(Boolean), bd = x => x.style.getPropertyValue("--ia-bd"), used = x => x.classList.contains("ia-c");
+    if (n < 1 || A.some(x => !x)) return;
+    if (n === 2 && all.length === 2) { const mine = P.ch.map(r_ => r_[0]).filter(used).map(bd), rest = rights.filter(r => !all.includes(r) && (!used(r) || mine.includes(bd(r))));
+      const d = rest.find(r => used(r)) || rest[(P.k * 3 + 1) % (rest.length || 1)]; if (d) { d.classList.remove("gm-ck-off"); all.push(d) } }
+    if (all.length < 2) return;
+    let h = 2166136261; for (const c of g.num + "|" + P.k + "|" + n + "|" + all.length) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+    const rnd = () => { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; h = (h + 0x9E3779B9) >>> 0; return (h ^ (h >>> 13)) >>> 0 };
+    let ord = all.slice();
+    for (let t = 0; t < 200; t++) { for (let i = ord.length - 1; i > 0; i--) { const j = rnd() % (i + 1); [ord[i], ord[j]] = [ord[j], ord[i]] } if (A.every((r, i) => ord[i] !== r)) break }
+    if (!A.every((r, i) => ord[i] !== r)) ord = all.slice(1).concat(all[0]);
+    ord.forEach((r, i) => { const v = String(i + 1); if (r.style.getPropertyValue("--mo") !== v) r.style.setProperty("--mo", v) });
   }
   function ckApply(g, anim, plan) {          // показать кусок g.ck выбранного деления; вне круга — всё
     g.el.querySelectorAll(".gm-ck-off,.gm-ck-in").forEach(x => x.classList.remove("gm-ck-off", "gm-ck-in"));
@@ -3311,8 +3330,8 @@ html.gm-ring .gm-show .reading.gm-sit{background:linear-gradient(180deg,rgba(226
  padding:10px 18px!important;font-family:"Lora","Georgia",serif!important;font-style:italic;color:#34506F!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
 html.gm-ring .gm-show .reading.gm-sit p{font-family:inherit!important;color:inherit!important}
 html.gm-ring .gm-show .it .hint{font-family:"Lora","Georgia",serif;font-style:italic;color:#46617F;background:rgba(226,236,247,.6);border-radius:8px;padding:1px 8px}
-html.gm-ring .match .gm-mL{grid-column:1}html.gm-ring .match .gm-mC{grid-column:2}html.gm-ring .match .gm-mR{grid-column:3}
-html.gm-mir .match .gm-mL{grid-column:1}html.gm-mir .match .gm-mC{grid-column:2}html.gm-mir .match .gm-mR{grid-column:3}html.gm-mir .match.gm-m{grid-auto-flow:row dense}
+html.gm-ring .match .gm-mL{grid-column:1}html.gm-ring .match .gm-mC{grid-column:2}html.gm-ring .match .gm-mR{grid-column:3;order:var(--mo,0)}
+html.gm-mir .match .gm-mL{grid-column:1}html.gm-mir .match .gm-mC{grid-column:2}html.gm-mir .match .gm-mR{grid-column:3;order:var(--mo,0)}html.gm-mir .match.gm-m{grid-auto-flow:row dense}
 /* 15.12: сопоставление в круге — без квадратиков посередине, без номеров и букв, без рамок у вариантов: пары соединяются нитками (буквы остаются в разметке — для ключа и печати) */
 /* 15.12 (вечер): и «Половинки» (.gm-puz) — без рамок и «замочков»; экран без круга в видеоуроке (html.gm-mir) — так же, как у собеседника в круге */
 :is(html.gm-ring,html.gm-mir) .match:is(.gm-m,.lx-mline)>:is(.cb,.cb1){visibility:hidden!important}
