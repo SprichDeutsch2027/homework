@@ -1,5 +1,17 @@
 [
 {
+"slug": "de15_U13_Starter_2026-12-23",
+"title": "Morgenroutine & Tagesablauf · урок 13",
+"stufe": "Starter",
+"level": "Starter",
+"date": "2026-12-23",
+"date_h": "23.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true
+},
+{
 "slug": "de12_U6_Starter_2026-12-23",
 "title": "Möbel & Einrichtung · урок 6",
 "stufe": "Starter",
@@ -16,18 +28,6 @@
 "title": "Weihnachten & Silvester · урок 7",
 "stufe": "B1",
 "level": "B1",
-"date": "2026-12-23",
-"date_h": "23.12.2026",
-"lang": "ru",
-"part1": true,
-"part2": true,
-"part3": true
-},
-{
-"slug": "de15_U13_Starter_2026-12-23",
-"title": "Morgenroutine & Tagesablauf · урок 13",
-"stufe": "Starter",
-"level": "Starter",
 "date": "2026-12-23",
 "date_h": "23.12.2026",
 "lang": "ru",
