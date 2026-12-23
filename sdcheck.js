@@ -291,7 +291,7 @@
     if (wq && F) { /* вопросительное слово на месте */ }
     const S = y.main.find(c => c.r === "S"), sp = S ? S.w : "";
     const bad1 = c => c.r === "N" || c.r === "V" || c.r === "E" || (c.w.split(" ").length === 1 && FOC.has(c.w)) || /\b(nicht|kein\w*|nie|niemals)\b/.test(c.w) ||
-      c.w === "sich" || (REFL[sp] || []).includes(c.w);
+      c.w === "sich" || (REFL[sp] || []).includes(c.w) || (c.w === "es" && c.r === "O");          // es-дополнение первым не встаёт («Es hat Sabine … geschenkt»)
     if (F && key(F) !== (v0 ? key(v0) : "") && bad1(F)) return false;
     const MY = y.main.slice(yv + 1, ye), MX = x.main.slice(xv + 1, xe);
     const isN = c => c.r === "N" || /\b(nicht|kein\w*|nie|niemals)\b/.test(c.w), pr = c => c.w.split(" ").length === 1 && PRON1.has(c.w);
@@ -311,7 +311,7 @@
     if (prs(MX) !== prs(want) && !(S && pr(S) && prs(MX) === [S].concat(wantP.filter(c => key(c) !== key(S))).map(key).join("|"))) return false;
     if (S && !pr(S)) { const sx = MX.findIndex(c => key(c) === key(S));
       if (sx >= 0) { const sy = MY.findIndex(c => key(c) === key(S));
-        if (sy >= 0) { for (let i = 0; i < MX.length; i++) { const c = MX[i]; if (i === sx || !MY.some(z => key(z) === key(c))) continue;
+        if (sy >= 0) { for (let i = 0; i < MX.length; i++) { const c = MX[i]; if (i === sx || !MY.some(z => key(z) === key(c)) || pr(c)) continue;   // местоимение — и до подлежащего («hat es Sabine»)
             const j = MY.findIndex(z => key(z) === key(c)); if ((i < sx) !== (j < sy)) return false } }
         else if (MX.slice(0, sx).some(c => !pr(c))) return false } }
     // бывшая первая часть ключа (Seit zehn Minuten) — после подлежащего (Unter dem Bett sucht mein Bruder seit zehn Minuten …)
@@ -366,6 +366,13 @@
         a.ch = dep(a); b.ch = dep(b);
         const bl = x => x.ch.filter(c => c.r !== "P").map(c => ({ r: c.r, t: tok(c.t, o.tl).map(z => hc(z.w, o.tl)).join(" "), w: tok(c.t, o.tl).map(z => z.w).join(" "), c: c.c ? 1 : 0 }));
         const X = bl(a), Y = bl(b), sk = c => /^[VEKB]$/.test(c.r) || CONJ.has(c.t);
+        // 23.12 (de47_U7 2.5: «Es hat Sabine … geschenkt» проходило как «верно»): в «Sabine hat es …», «Kurz vor … hat Sabine es …» разборщик называет es подлежащим,
+        // а имя — дополнением. Перед es (S) — одно имя (O): на самом деле наоборот; меняем роли в обеих фразах
+        try { const W = (b.p && b.p.w) || [], j = Y.findIndex(c => c.r === "S" && c.w === "es"), vy = Y.findIndex(c => c.r === "V");
+          const nn = c => c && c.r === "O" && c.w.split(" ").length === 1 && !PRON1.has(c.w) && W.some(x => x.f && x.f.toLowerCase() === c.w && x.up === "PROPN");
+          const k = j < 0 ? -1 : vy === 1 && j === 2 ? 0 : j - 1 > vy ? j - 1 : -1;   // «Sabine hat es …», «… hat Sabine es»; только имя: «Kuchen gibt es» — нет
+          if (k >= 0 && (k === 0 || k > vy) && nn(Y[k]) && Y.filter(c => c.r === "S").length === 1) {
+            const n = Y[k].t; [X, Y].forEach(L => L.forEach(c => { if (c.r === "O" && c.t === n) c.r = "S"; else if (c.r === "S" && c.w === "es") c.r = "O" })) } } catch (e) { }
         const ques = false;                                                  // 17.12: прежнее правило («каркас на месте, остальное как угодно») больше не нужно
         if (ques && X.length === Y.length && X.every((c, i) => sk(c) === sk(Y[i]) && (!sk(c) || c.t === Y[i].t))) {
           const ms = L => L.filter(c => !sk(c)).map(c => c.t).sort().join("|"); good = ms(X) === ms(Y);

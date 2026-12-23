@@ -3273,3 +3273,11 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
 - **ex_lint.py:** ✗ — два варианта больше чем в 2 пунктах 2.1 (Starter — в 1), ✗ — выдуманная форма; ⚠ — мало реплик, во всех пунктах одни варианты, сомнительное слово (точнее с `pip install wordfreq`, без него — свой список).
 - Проверено в круге и в домашнем тесте: 3 варианта, целые реплики и «два пропуска» показываются и засчитываются. Выложенные уроки не менялись.
 - Откатить: `git revert` этого коммита.
+
+## 🐞 23.12.2026 — исправлено автоматически: 🧩 «Собери предложение» — «Es hat Sabine … geschenkt» проходило как «верно»
+- **Что:** разбор журналов 23.12 (de47_U7_B1 2.5 п.4, ответы ученика «Sabine hat kurz vor Mitternacht es …» — верно «неверно»). При проверке соседних порядков нашлось обратное: «Es hat Sabine kurz vor Mitternacht dem Nachbarn geschenkt» (es-дополнение первым) засчитывалось.
+- **Почему:** разборщик (parse.js) в «Sabine hat es …» / «… hat Sabine es …» называет es подлежащим, а имя — дополнением; topo (sdcheck.js) пускал «подлежащее» es на первое место.
+- **Правка:** sdcheck.js, `K.order`: если перед es (S) стоит одно имя (PROPN, роль O) — на первом месте перед глаголом или сразу перед es в середине — роли меняются в обеих фразах; в `topo` es-дополнение первым не встаёт (`bad1`);
+  короткое местоимение может стоять и до подлежащего-существительного («Kurz vor Mitternacht hat es Sabine …», «hat meine Kollegin sich getrennt»). sdcheck.js v4, play.js v78.
+- **Проверка:** `node tools/sdcheck_order_test.js` 67/67 (+6 случаев: «Es hat Sabine …», «Es hat Anna gestern gekauft» — bad; «Es gibt heute Kuchen», «Es ist heute kalt», «… hat es Sabine …» — ok); все 370 вариантов alt из «Собери предложение» во всех немецких уроках против одного ключа: ничего верного не стало «неверно», 2 верных стали «верно»; meet_bug_audit и meet_sync_audit (de47 ч.2, 1440x900 и 1366x768) — 0 проблем.
+- **Откатить:** `git revert` коммита «🐞 23.12 sdcheck: es-дополнение …».

@@ -430,5 +430,47 @@
 [
 "Ich möchte bitte einen Kaffee."
 ]
+],
+[
+"bad",
+"es hat Sabine kurz vor Mitternacht dem Nachbarn geschenkt",
+[
+"Kurz vor Mitternacht hat Sabine es dem Nachbarn geschenkt."
+]
+],
+[
+"ok",
+"kurz vor Mitternacht hat es Sabine dem Nachbarn geschenkt",
+[
+"Kurz vor Mitternacht hat Sabine es dem Nachbarn geschenkt."
+]
+],
+[
+"ok",
+"Sabine hat es dem Nachbarn kurz vor Mitternacht geschenkt",
+[
+"Kurz vor Mitternacht hat Sabine es dem Nachbarn geschenkt."
+]
+],
+[
+"bad",
+"es hat Anna gestern gekauft",
+[
+"Anna hat es gestern gekauft."
+]
+],
+[
+"ok",
+"es gibt heute Kuchen",
+[
+"Kuchen gibt es heute."
+]
+],
+[
+"ok",
+"es ist heute kalt",
+[
+"Heute ist es kalt."
+]
 ]
 ]
