@@ -8,3 +8,13 @@
 | ref_en_m.wav | мужской EN | нынешний голос сайта: Pocket TTS (Kyutai, CC-BY 4.0), голос michael |
 
 Рядом — .txt с текстом образца (нужен Qwen3 для клона). 24 кГц моно. Подпись Thorsten-Voice и Kyutai — на сайте, если голос пойдёт в работу.
+
+## Кандидаты (cand/, подбор 23.12 по просодии дикторов Menschen: женский ≈ 200 Гц, мужской ≈ 120 Гц, размах ≈ 10 полутонов)
+
+| папка | новый образец | источник и лицензия |
+|---|---|---|
+| de_mls5934, de_mls3862, de_mls8325, de_mls1593 | женский DE | Multilingual LibriSpeech (facebook/multilingual_librispeech, mls_german dev; чтецы LibriVox), CC-BY 4.0 |
+| en_ltts3752a, en_ltts3752b | мужской EN | LibriTTS-R (mythicinfinity/libritts_r, dev.clean, чтец 3752), CC-BY 4.0 |
+| de_alba, en_michael | нынешние образцы (для сравнения) | Pocket TTS (Kyutai), CC-BY 4.0 |
+
+Второй голос в каждой папке — прежний (DE м — Thorsten-Voice, EN ж — LJSpeech).

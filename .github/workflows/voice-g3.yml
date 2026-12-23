@@ -1,6 +1,7 @@
-# Sprich-Stimme, Г3+: замер скорости и качества клона Qwen3-TTS (0.6B Base, Apache 2.0) на процессоре GitHub Actions.
-# Запуск: изменение tools/voice/g3_run.txt в ветке voice-check. На сайт ничего не пишет: результат — артефакт g3-bench-<язык> (wav, meta, итог).
-name: Голос — замер клона Qwen3
+# Sprich-Stimme, Г3+: озвучка клоном Qwen3-TTS (0.6B Base, Apache 2.0) на процессоре GitHub Actions — пробы образцов голоса, темпа, замеры.
+# Запуск: изменение tools/voice/g3_run.txt в ветке voice-check. Задания — tools/voice/g3_jobs.json: [{name, tl, refs, list}] (list пустой — случайный набор g3_bench.py).
+# На сайт ничего не пишет: результат — артефакт g3-<name> (wav, meta, итог).
+name: Голос — клон Qwen3 (пробы)
 on:
   push:
     branches: [voice-check]
@@ -11,13 +12,25 @@ concurrency:
   group: voice-g3
   cancel-in-progress: false
 jobs:
-  bench:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    outputs:
+      jobs: ${{ steps.p.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/voice/g3_jobs.json
+          sparse-checkout-cone-mode: false
+      - id: p
+        run: echo "jobs=$(python3 -c 'import json;print(json.dumps(json.load(open("tools/voice/g3_jobs.json"))))')" >> "$GITHUB_OUTPUT"
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
     strategy:
       fail-fast: false
       matrix:
-        tl: [de, en]
+        include: ${{ fromJSON(needs.plan.outputs.jobs) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,26 +47,26 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q qwen-tts soundfile scipy
-          nproc; free -g
-      - name: Набор (40 слов + 8 фраз)
-        run: python3 tools/voice/g3_bench.py list ${{ matrix.tl }} 40 8 /tmp/list.json
+      - name: Набор
+        run: |
+          if [ -n "${{ matrix.list }}" ]; then cp "${{ matrix.list }}" /tmp/list.json; else python3 tools/voice/g3_bench.py list ${{ matrix.tl }} 40 8 /tmp/list.json; fi
       - name: Озвучка клоном Qwen3
         env:
           THREADS: "4"
           TQDM_DISABLE: "1"
+          TEMPO: ${{ matrix.tempo }}
         run: |
           python3 -c "from huggingface_hub import snapshot_download as s; s('Qwen/Qwen3-TTS-12Hz-0.6B-Base')"
-          /usr/bin/time -v python3 tools/voice/g3_synth.py qwen_cl ${{ matrix.tl }} /tmp/out --refs tools/voice/g3_ref --list /tmp/list.json 2> /tmp/time.txt | grep -v pad_token || true
+          /usr/bin/time -v python3 tools/voice/g3_synth.py qwen_cl ${{ matrix.tl }} /tmp/out --refs "${{ matrix.refs }}" --list /tmp/list.json 2> /tmp/time.txt | grep -v pad_token || true
           grep -E "Maximum resident|Elapsed" /tmp/time.txt || true
       - name: Итог
         if: always()
         run: |
-          python3 tools/voice/g3_bench.py summary /tmp/out | tee /tmp/out/bench.md
+          python3 tools/voice/g3_bench.py summary /tmp/out | tee /tmp/out/bench.md || true
           grep -E "Maximum resident|Elapsed" /tmp/time.txt >> /tmp/out/bench.md || true
           cp /tmp/list.json /tmp/out/ || true
-          cat /tmp/out/bench.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: g3-bench-${{ matrix.tl }}
+          name: g3-${{ matrix.name }}
           path: /tmp/out/
