@@ -1,0 +1,191 @@
+# слово | предложение, [форма слова в скобках] | українською | по-русски
+listen | I can't talk now, I'm [listening] to the news. | Не можу говорити, я слухаю новини. | Не могу говорить, я слушаю новости.
+number | What's your phone [number]? | Який у тебе номер телефону? | Какой у тебя номер телефона?
+parents | My [parents] live near the sea. | Мої батьки живуть біля моря. | Мои родители живут у моря.
+siblings | Do you have any [siblings]? | У тебе є брати чи сестри? | У тебя есть братья или сёстры?
+married | They got [married] last summer. | Вони одружилися минулого літа. | Они поженились прошлым летом.
+bee | A [bee] is sitting on my ice cream! | На моєму морозиві сидить бджола! | На моём мороженом сидит пчела!
+life | My grandma tells great stories about her [life]. | Моя бабуся розповідає чудові історії про своє життя. | Моя бабушка рассказывает отличные истории о своей жизни.
+team | Our [team] needs one more player. | Нашій команді потрібен ще один гравець. | Нашей команде нужен ещё один игрок.
+group | Our English [group] meets on Mondays. | Наша група з англійської збирається по понеділках. | Наша группа по английскому собирается по понедельникам.
+thing | What's that strange [thing] on the table? | Що це за дивна річ на столі? | Что это за странная вещь на столе?
+believe | I don't [believe] you! | Я тобі не вірю! | Я тебе не верю!
+believe | My son still [believes] in Santa. | Мій син досі вірить у Санту. | Мой сын всё ещё верит в Санту.
+later | Can I call you back [later]? | Можна я передзвоню тобі пізніше? | Можно я перезвоню тебе позже?
+kind | It was very [kind] of you to help me. | Дуже мило з твого боку, що ти мені допоміг. | Очень любезно с твоей стороны, что ты мне помог.
+course | This [course] is for beginners. | Цей курс для початківців. | Этот курс для начинающих.
+health | Sleep is important for your [health]. | Сон важливий для здоров'я. | Сон важен для здоровья.
+hope | I [hope] it doesn't rain tomorrow. | Сподіваюся, завтра не буде дощу. | Надеюсь, завтра не будет дождя.
+young | He looks too [young] to drive. | Він має надто молодий вигляд, щоб водити. | Он выглядит слишком молодым, чтобы водить машину.
+information | Where can I get more [information]? | Де можна отримати більше інформації? | Где можно получить больше информации?
+video | She sent me a funny [video] of her cat. | Вона надіслала мені кумедне відео зі своєю кішкою. | Она прислала мне смешное видео со своей кошкой.
+ago | We met ten years [ago]. | Ми познайомилися десять років тому. | Мы познакомились десять лет назад.
+become | She wants to [become] a doctor. | Вона хоче стати лікаркою. | Она хочет стать врачом.
+true | Is it [true] that you're moving? | Це правда, що ти переїжджаєш? | Это правда, что ты переезжаешь?
+win | I never [win] at chess. | Я ніколи не виграю в шахи. | Я никогда не выигрываю в шахматы.
+history | We learn about [history] in this museum. | У цьому музеї ми дізнаємося про історію. | В этом музее мы узнаём об истории.
+idea | That's a great [idea]! | Це чудова ідея! | Это отличная идея!
+idea | I have no [idea] where my keys are. | Гадки не маю, де мої ключі. | Понятия не имею, где мои ключи.
+future | Nobody knows the [future]. | Ніхто не знає майбутнього. | Никто не знает будущего.
+reason | Tell me one good [reason] to get up early. | Назви мені хоч одну вагому причину вставати рано. | Назови мне хоть одну вескую причину вставать рано.
+building | The tall [building] on the left is a hotel. | Висока будівля ліворуч — це готель. | Высокое здание слева — это отель.
+behind | The cat is hiding [behind] the sofa. | Кішка ховається за диваном. | Кошка прячется за диваном.
+example | Can you give me an [example]? | Можеш навести мені приклад? | Можешь привести мне пример?
+cut | Be careful, don't [cut] your finger! | Обережно, не поріж палець! | Осторожно, не порежь палец!
+moment | Wait a [moment], please. | Зачекайте хвилинку, будь ласка. | Подождите минутку, пожалуйста.
+hear | Speak louder, I can't [hear] you. | Говори гучніше, я тебе не чую. | Говори громче, я тебя не слышу.
+strong | This coffee is really [strong]. | Ця кава справді міцна. | Этот кофе действительно крепкий.
+strong | You need [strong] arms for this job. | Для цієї роботи потрібні сильні руки. | Для этой работы нужны сильные руки.
+hold | Can you [hold] my bag for a second? | Можеш потримати мою сумку секунду? | Можешь подержать мою сумку секунду?
+inside | It's cold, let's go [inside]. | Холодно, ходімо всередину. | Холодно, пойдём внутрь.
+break | Don't sit on that chair, you'll [break] it! | Не сідай на той стілець, зламаєш! | Не садись на тот стул, сломаешь!
+middle | There is a tree in the [middle] of the road. | Посеред дороги стоїть дерево. | Посреди дороги стоит дерево.
+wish | Make a [wish] and blow out the candles! | Загадай бажання й задуй свічки! | Загадай желание и задуй свечи!
+result | We'll get the [results] on Friday. | Результати ми отримаємо в п'ятницю. | Результаты мы получим в пятницу.
+guess | [Guess] who called me yesterday! | Вгадай, хто мені вчора дзвонив! | Угадай, кто мне вчера звонил!
+movie | Let's watch a [movie] tonight. | Подивімося сьогодні ввечері фільм. | Давай посмотрим сегодня вечером фильм.
+alone | I don't like eating [alone]. | Я не люблю їсти сам. | Я не люблю есть один.
+meeting | The [meeting] starts at nine. | Нарада починається о дев'ятій. | Совещание начинается в девять.
+stand | You can't [stand] here, this is a bus stop. | Тут не можна стояти, це зупинка автобуса. | Здесь нельзя стоять, это остановка автобуса.
+step | Watch your [step], it's icy! | Дивися під ноги, слизько! | Смотри под ноги, скользко!
+difficult | The last question was really [difficult]. | Останнє запитання було справді складне. | Последний вопрос был действительно трудным.
+hair | She has long red [hair]. | У неї довге руде волосся. | У неё длинные рыжие волосы.
+whose | [Whose] umbrella is this? | Чия це парасоля? | Чей это зонт?
+goal | My [goal] is to speak English every day. | Моя мета — щодня говорити англійською. | Моя цель — каждый день говорить по-английски.
+piece | Would you like a [piece] of cake? | Хочеш шматок торта? | Хочешь кусок торта?
+build | They want to [build] a house by the lake. | Вони хочуть збудувати будинок біля озера. | Они хотят построить дом у озера.
+straight | Go [straight] and then turn left. | Ідіть прямо, а потім поверніть ліворуч. | Идите прямо, а потом поверните налево.
+ball | The dog ran away with our [ball]! | Собака втік із нашим м'ячем! | Собака убежала с нашим мячом!
+river | We swam in the [river] all afternoon. | Ми пів дня купалися в річці. | Мы полдня купались в реке.
+eye | Close your [eyes] and open your hand. | Заплющ очі й простягни долоню. | Закрой глаза и раскрой ладонь.
+island | You can only reach the [island] by boat. | До острова можна дістатися лише човном. | До острова можно добраться только на лодке.
+station | How far is the train [station]? | Як далеко до вокзалу? | Как далеко до вокзала?
+interesting | This book isn't very [interesting]. | Ця книжка не дуже цікава. | Эта книга не очень интересная.
+sun | The [sun] is too bright for my eyes. | Сонце надто яскраве для моїх очей. | Солнце слишком яркое для моих глаз.
+agree | I don't [agree] with you. | Я з тобою не згоден. | Я с тобой не согласен.
+hotel | Our [hotel] is right on the beach. | Наш готель прямо на пляжі. | Наш отель прямо на пляже.
+rule | Every family has its own [rules]. | У кожній родині свої правила. | В каждой семье свои правила.
+ship | The [ship] leaves at midnight. | Корабель відпливає опівночі. | Корабль отплывает в полночь.
+dance | Do you want to [dance] with me? | Хочеш зі мною потанцювати? | Хочешь со мной потанцевать?
+wear | I [wear] glasses only for reading. | Я ношу окуляри лише для читання. | Я ношу очки только для чтения.
+wear | What are you going to [wear] to the party? | Що ти вдягнеш на вечірку? | Что ты наденешь на вечеринку?
+beach | We walked on the [beach] at sunset. | Ми гуляли пляжем на заході сонця. | Мы гуляли по пляжу на закате.
+finish | What time do you [finish] work? | О котрій ти закінчуєш роботу? | Во сколько ты заканчиваешь работу?
+choose | I can't [choose] between these two shirts. | Не можу вибрати між цими двома сорочками. | Не могу выбрать между этими двумя рубашками.
+dream | I had a strange [dream] last night. | Минулої ночі мені снився дивний сон. | Прошлой ночью мне снился странный сон.
+closed | The museum is [closed] on Mondays. | Музей по понеділках зачинений. | Музей по понедельникам закрыт.
+winter | In [winter] it gets dark very early. | Узимку дуже рано темніє. | Зимой очень рано темнеет.
+carry | Let me [carry] that heavy box for you. | Давай я понесу цю важку коробку. | Давай я понесу эту тяжёлую коробку.
+shop | The little [shop] on the corner sells fresh bread. | Маленька крамничка на розі продає свіжий хліб. | Маленький магазин на углу продаёт свежий хлеб.
+library | You must be quiet in the [library]. | У бібліотеці треба поводитися тихо. | В библиотеке нужно вести себя тихо.
+wonderful | What a [wonderful] surprise! | Який чудовий сюрприз! | Какой чудесный сюрприз!
+wind | The [wind] took my hat! | Вітер зірвав мого капелюха! | Ветер сорвал мою шляпу!
+sad | Why do you look so [sad]? | Чому ти такий сумний? | Почему ты такой грустный?
+airport | Can you drive me to the [airport]? | Можеш відвезти мене в аеропорт? | Можешь отвезти меня в аэропорт?
+famous | Paris is [famous] for the Eiffel Tower. | Париж відомий Ейфелевою вежею. | Париж известен Эйфелевой башней.
+worry | Don't [worry], everything will be fine. | Не хвилюйся, усе буде добре. | Не волнуйся, всё будет хорошо.
+mouth | Open your [mouth], please. | Відкрийте, будь ласка, рот. | Откройте, пожалуйста, рот.
+throw | Don't [throw] that away, I need it! | Не викидай це, мені воно потрібне! | Не выбрасывай это, мне оно нужно!
+animal | What's your favourite [animal]? | Яка твоя улюблена тварина? | Какое твоё любимое животное?
+healthy | Apples are cheap and [healthy]. | Яблука дешеві й корисні. | Яблоки дешёвые и полезные.
+gift | I made this [gift] myself. | Цей подарунок я зробив сам. | Этот подарок я сделал сам.
+bridge | The old [bridge] is only for people on foot. | Старий міст лише для пішоходів. | Старый мост только для пешеходов.
+garden | Grandpa is sleeping in the [garden]. | Дідусь спить у саду. | Дедушка спит в саду.
+map | We're lost, look at the [map]! | Ми заблукали, глянь на карту! | Мы заблудились, посмотри на карту!
+medicine | Take this [medicine] twice a day. | Приймайте ці ліки двічі на день. | Принимайте это лекарство два раза в день.
+arm | He broke his [arm] on the ice. | Він зламав руку на льоду. | Он сломал руку на льду.
+mountain | There's still snow on the [mountain]. | На горі ще лежить сніг. | На горе ещё лежит снег.
+plane | Our [plane] is two hours late. | Наш літак запізнюється на дві години. | Наш самолёт опаздывает на два часа.
+pair | I need a new [pair] of shoes. | Мені потрібна нова пара взуття. | Мне нужна новая пара обуви.
+clothes | Put your [clothes] in the washing machine. | Поклади свій одяг у пральну машину. | Положи свою одежду в стиральную машину.
+bear | A [bear] came into our camp at night. | Уночі до нашого табору прийшов ведмідь. | Ночью в наш лагерь пришёл медведь.
+boat | We rented a small [boat] for the day. | Ми взяли напрокат маленький човен на день. | Мы взяли напрокат маленькую лодку на день.
+tired | I'm too [tired] to cook tonight. | Я надто втомлений, щоб сьогодні готувати. | Я слишком устал, чтобы сегодня готовить.
+moon | Look, the [moon] is so big tonight! | Глянь, який сьогодні великий місяць! | Смотри, какая сегодня большая луна!
+restaurant | This [restaurant] is always full. | Цей ресторан завжди повний. | Этот ресторан всегда полон.
+exercise | Do this [exercise] ten times. | Зробіть цю вправу десять разів. | Сделайте это упражнение десять раз.
+angry | Mom was [angry] because I came home late. | Мама сердилася, бо я пізно прийшов додому. | Мама сердилась, потому что я поздно пришёл домой.
+hole | There's a [hole] in my sock. | У моїй шкарпетці дірка. | В моём носке дырка.
+leg | My [legs] hurt after the long walk. | Після довгої прогулянки в мене болять ноги. | После долгой прогулки у меня болят ноги.
+holiday | Where did you go on [holiday]? | Куди ти їздив у відпустку? | Куда ты ездил в отпуск?
+strange | I heard a [strange] noise in the kitchen. | Я почув дивний звук на кухні. | Я услышал странный звук на кухне.
+bird | A little [bird] is singing outside my window. | За моїм вікном співає маленька пташка. | За моим окном поёт маленькая птичка.
+shirt | This [shirt] is too small for me. | Ця сорочка для мене замала. | Эта рубашка мне мала.
+breakfast | I had eggs for [breakfast]. | На сніданок я їв яйця. | На завтрак я ел яйца.
+bedroom | The baby is sleeping in our [bedroom]. | Немовля спить у нашій спальні. | Малыш спит в нашей спальне.
+newspaper | Dad reads the [newspaper] with his coffee. | Тато читає газету за кавою. | Папа читает газету за кофе.
+careful | Be [careful], the plate is hot! | Обережно, тарілка гаряча! | Осторожно, тарелка горячая!
+cry | Why is the baby [crying]? | Чому малюк плаче? | Почему малыш плачет?
+sentence | Read the first [sentence] aloud. | Прочитай перше речення вголос. | Прочитай первое предложение вслух.
+fruit | Eat some [fruit] instead of candy. | З'їж фрукти замість цукерок. | Съешь фрукты вместо конфет.
+noise | The neighbours make a lot of [noise]. | Сусіди сильно шумлять. | Соседи сильно шумят.
+bathroom | Excuse me, where's the [bathroom]? | Перепрошую, де тут туалет? | Извините, где здесь туалет?
+sing | She [sings] in the shower every morning. | Щоранку вона співає в душі. | Каждое утро она поёт в душе.
+hide | Where did you [hide] my presents? | Де ти сховав мої подарунки? | Где ты спрятал мои подарки?
+hat | Put on your [hat], it's freezing! | Вдягни шапку, дуже холодно! | Надень шапку, очень холодно!
+nose | Your [nose] is red from the cold. | Твій ніс червоний від холоду. | Твой нос красный от холода.
+shower | I take a [shower] before bed. | Перед сном я приймаю душ. | Перед сном я принимаю душ.
+smell | What's that [smell]? Is something burning? | Що це за запах? Щось горить? | Что это за запах? Что-то горит?
+guitar | He plays the [guitar] every evening. | Він щовечора грає на гітарі. | Он каждый вечер играет на гитаре.
+pocket | My keys are in my coat [pocket]. | Мої ключі в кишені пальта. | Мои ключи в кармане пальто.
+lesson | Our next [lesson] is on Thursday. | Наш наступний урок у четвер. | Наш следующий урок в четверг.
+cloud | There isn't a single [cloud] in the sky. | На небі жодної хмаринки. | На небе ни одного облака.
+wash | [Wash] your hands before dinner. | Помий руки перед вечерею. | Помой руки перед ужином.
+hungry | I'm so [hungry] I could eat a horse! | Я такий голодний, що з'їв би слона! | Я такой голодный, что съел бы слона!
+ear | He has a pencil behind his [ear]. | У нього олівець за вухом. | У него карандаш за ухом.
+boring | The film was so [boring] that I fell asleep. | Фільм був такий нудний, що я заснув. | Фильм был такой скучный, что я уснул.
+flower | She gave me a [flower] from her garden. | Вона подарувала мені квітку зі свого саду. | Она подарила мне цветок из своего сада.
+knife | This [knife] doesn't cut anything. | Цей ніж нічого не ріже. | Этот нож ничего не режет.
+vacation | We're on [vacation] until Sunday. | Ми у відпустці до неділі. | Мы в отпуске до воскресенья.
+grass | The [grass] is still wet from the rain. | Трава ще мокра після дощу. | Трава ещё мокрая после дождя.
+pen | Can I borrow your [pen]? | Можна позичити твою ручку? | Можно одолжить твою ручку?
+delicious | This soup is [delicious]! | Цей суп дуже смачний! | Этот суп очень вкусный!
+knee | I fell and hurt my [knee]. | Я впав і забив коліно. | Я упал и ушиб колено.
+piano | There's an old [piano] in the living room. | У вітальні стоїть старе піаніно. | В гостиной стоит старое пианино.
+toy | Whose [toys] are all over the floor? | Чиї це іграшки по всій підлозі? | Чьи это игрушки по всему полу?
+autumn | In [autumn] the park is red and yellow. | Восени парк червоно-жовтий. | Осенью парк красно-жёлтый.
+lonely | He felt [lonely] in the big city. | У великому місті він почувався самотнім. | В большом городе он чувствовал себя одиноким.
+grandfather | My [grandfather] taught me to fish. | Дідусь навчив мене рибалити. | Дедушка научил меня рыбачить.
+habit | Biting your nails is a bad [habit]. | Гризти нігті — погана звичка. | Грызть ногти — плохая привычка.
+lazy | On Sundays I'm really [lazy]. | По неділях я справді лінивий. | По воскресеньям я очень ленивый.
+snake | Is that a stick or a [snake]? | Це палиця чи змія? | Это палка или змея?
+climb | The cat [climbed] up the tree again. | Кішка знову залізла на дерево. | Кошка опять залезла на дерево.
+clever | What a [clever] answer! | Яка розумна відповідь! | Какой умный ответ!
+taxi | It's late, let's take a [taxi]. | Уже пізно, візьмімо таксі. | Уже поздно, давай возьмём такси.
+couch | The dog is not allowed on the [couch]. | Собаці не можна на диван. | Собаке нельзя на диван.
+shy | She's [shy] with new people. | Вона соромиться нових людей. | Она стесняется новых людей.
+salad | I'll have the [salad], please. | Мені, будь ласка, салат. | Мне, пожалуйста, салат.
+farmer | The [farmer] gets up at five. | Фермер устає о п'ятій. | Фермер встаёт в пять.
+soup | The [soup] is still too hot. | Суп ще загарячий. | Суп ещё слишком горячий.
+cow | There's a [cow] on the road! | На дорозі корова! | На дороге корова!
+zoo | The kids want to go to the [zoo]. | Діти хочуть до зоопарку. | Дети хотят в зоопарк.
+hurry | [Hurry] up, we're late! | Поквапся, ми запізнюємося! | Поторопись, мы опаздываем!
+homework | Did you do your [homework]? | Ти зробив домашнє завдання? | Ты сделал домашнее задание?
+potato | Could you peel the [potatoes]? | Можеш почистити картоплю? | Можешь почистить картошку?
+tooth | My [tooth] hurts, I need a dentist. | У мене болить зуб, мені потрібен стоматолог. | У меня болит зуб, мне нужен стоматолог.
+bucket | There's a frog in the [bucket]! | У відрі жаба! | В ведре лягушка!
+cookie | Who ate the last [cookie]? | Хто з'їв останнє печиво? | Кто съел последнее печенье?
+rabbit | The [rabbit] is eating our carrots. | Кролик їсть нашу моркву. | Кролик ест нашу морковку.
+subway | The [subway] is faster than the bus. | Метро швидше, ніж автобус. | Метро быстрее, чем автобус.
+dictionary | Look up the word in the [dictionary]. | Подивися це слово у словнику. | Посмотри это слово в словаре.
+borrow | Can I [borrow] ten dollars? | Можна позичити десять доларів? | Можно занять десять долларов?
+bicycle | My [bicycle] has a flat tyre. | У мого велосипеда спустило колесо. | У моего велосипеда спустило колесо.
+skirt | She bought a blue [skirt]. | Вона купила синю спідницю. | Она купила синюю юбку.
+pencil | Draw it with a [pencil] first. | Спочатку намалюй це олівцем. | Сначала нарисуй это карандашом.
+vegetable | Which [vegetables] do you like? | Які овочі ти любиш? | Какие овощи ты любишь?
+hobby | Cooking is my favourite [hobby]. | Готувати — моє улюблене хобі. | Готовить — моё любимое хобби.
+towel | Can you give me a dry [towel]? | Можеш дати мені сухий рушник? | Можешь дать мне сухое полотенце?
+haircut | You need a [haircut]! | Тобі треба підстригтися! | Тебе надо подстричься!
+foggy | It's so [foggy] that I can't see the road. | Такий туман, що я не бачу дороги. | Такой туман, что я не вижу дороги.
+snowy | I love [snowy] mornings. | Я люблю сніжні ранки. | Я люблю снежные утра.
+factory | My uncle works in a car [factory]. | Мій дядько працює на автозаводі. | Мой дядя работает на автозаводе.
+game | Do you want to play a [game]? | Хочеш зіграти в гру? | Хочешь сыграть в игру?
+shoulder | The bird sat on my [shoulder]. | Пташка сіла мені на плече. | Птичка села мне на плечо.
+song | This [song] makes me happy. | Ця пісня робить мене щасливим. | Эта песня делает меня счастливым.
+waitress | The [waitress] forgot our drinks. | Офіціантка забула про наші напої. | Официантка забыла про наши напитки.
+excited | The kids are [excited] about the trip. | Діти в захваті від майбутньої поїздки. | Дети в восторге от предстоящей поездки.
+everywhere | I looked [everywhere] for my phone. | Я всюди шукав свій телефон. | Я везде искал свой телефон.
+rich | You don't have to be [rich] to be happy. | Не обов'язково бути багатим, щоб бути щасливим. | Не обязательно быть богатым, чтобы быть счастливым.
+glad | I'm [glad] you came! | Я радий, що ти прийшов! | Я рад, что ты пришёл!
+ugly | I think this sofa is [ugly]. | Як на мене, цей диван потворний. | По-моему, этот диван уродливый.
+fever | You have a [fever], stay in bed. | У тебе температура, лежи в ліжку. | У тебя температура, лежи в постели.

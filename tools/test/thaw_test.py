@@ -24,6 +24,13 @@ def route(r):
         return r.fulfill(path=p, content_type=mimetypes.guess_type(p)[0] or "application/octet-stream") if os.path.isfile(p) else r.fulfill(status=404, body="nf")
     return r.abort()
 SOLVE = r"""window.solve=(wrong)=>{const c=Thaw._cur(),o=c._,[q,i]=o.Q[o.pos]||[],W=o.W,w=W[i],Q=s=>document.querySelector('.th-b '+s),A=s=>[...document.querySelectorAll('.th-b '+s)],n=s=>s.replace(/[.!?]+$/,''),sh=s=>String(s||'').replace(/\s*\([^)]*\)/g,'').split(/[;,]/)[0].trim(),hit=e=>{if(!e)return;const d=e.getBoundingClientRect();if(e.onpointerdown)e.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,clientX:d.x+9,clientY:d.y+9}));else e.click()},F=e=>e.p+e.f+e.q;
+ if(Q('.tk-wh')){A('.tk-wh').forEach((e,k)=>{if(e.querySelector('b').textContent!==[...w.b][k])e.querySelector('[data-d="1"]').click()});return ''}
+ if(Q('.tk-mz')||Q('.tk-cr')){o.aid&&o.aid();return ''}
+ if(Q('.tk-dr')){hit(A('.tk-dr button')[w.st]);return ''}
+ if(Q('.tk-ball')){const S=A('.th-w').map(b=>b.textContent).sort().join('|'),e=w.ex.find(x=>F(x).trim().split(/\s+/).sort().join('|')===S),n=A('.th-w.th-off').length;if(e){const T=F(e).trim().split(/\s+/);hit(A('.th-w:not(.th-off)').find(b=>b.textContent===T[n]))}return ''}
+ if(Q('.tk-al')){const T=A('.tk-al button').map(b=>b.textContent);if(!Q('.gone'))T.some((_,k)=>{const s=T.filter((_,j)=>j!==k).join(' ');if(w.ex.some(e=>F(e).trim().replace(/\s+/g,' ')===s)){A('.tk-al button')[k].click();return 1}});return ''}
+ if(q==='twin'&&Q('.tg-c')){const a=A('.tg-c[data-s="0"]:not(.ok)')[0];if(a){a.click();A('.tg-c[data-s="1"]:not(.ok)').find(e=>e.dataset.i===a.dataset.i).click()}return ''}
+ if(Q('.tk-ca')){const t=Q('textarea');if(!t.value)t.value='Das ist ein gutes Beispiel.';const g=Q('.th-go');if(!g.disabled)g.click();return ''}
  if(Q('.tg-ho')){const t=Q('[data-q]').textContent,b=A('.tg-hb.up button').find(b=>BK.some(x=>sh(x[1])===t&&x[0]===b.textContent)||W.some(x=>sh(x.tr)===t&&x.b===b.textContent));hit(b);return ''}
  if(q==='ice'){if(!Q('.th-go').disabled)Q('.th-go').click();else Q('[data-w]').click()}
  if(q==='lamp')hit(A('.th-dw').find(e=>e.dataset.w===w.b)); if(q==='fish'||Q('.tg-w'))hit(A('.tg-f').find(e=>(e.dataset.x===w.b)!==wrong));
@@ -81,7 +88,7 @@ with sync_playwright() as p:
         if pg.evaluate("document.querySelector('.th').scrollWidth>innerWidth+1"): ck(False, "горизонтальная прокрутка на " + q)
     pg.wait_for_timeout(1700); pg.screenshot(path=f"{SHOT}/{ENG}_{W}_end.png"); print("шаги:", len(log), " ".join(log)); R = pg.evaluate("[Thaw._cur()._.W.map(o=>[o.w,o.sk]),Thaw._cur()._.err,Thaw._cur()._.temp]"); print("снежинки:", R)
     rep = {i: v for i, v in used.items() if i >= 0 and len(set(v)) < len(v)}; ck(not rep, "слово не встречает одну игру дважды", rep); print("заходов на слово:", {i: len(v) for i, v in used.items() if i >= 0})
-    ck(pg.locator(".th-res li").count() == 5, "итог показан"); ck(pg.locator(".th-tree").count() == 1, "ёлка на итоге"); ck("story" in log and (OLD or "ice" in log), "начало и финал на месте", log)
+    ck(pg.locator(".th-res li").count() == 5, "итог показан"); ck(pg.locator(".th-tree").count() == 1, "ёлка на итоге"); ck(log[-1] in ("story", "cross") and (OLD or "ice" in log), "начало и финал на месте", log)
     if "ai" in F: print("ИИ-примеры:", pg.evaluate("localStorage.sd_thaw_ex||'нет'")[:400])
     pg.click("[data-v]"); pg.click(".th-go"); pg.wait_for_timeout(700)
     for k in range(5):
@@ -90,9 +97,9 @@ with sync_playwright() as p:
     ck(int(pg.inner_text("[data-sc]")) >= 3, "лавина считает слова", pg.inner_text("[data-sc]")); pg.click(".th-x[data-x]"); pg.wait_for_timeout(700); ck(not pg.locator(".th").count(), "закрылось")
     if "tour" in F:
         pg.click("#th"); pg.wait_for_selector(".th-st", timeout=30000); pg.wait_for_timeout(800); LW = pg.evaluate("Thaw._cur()._.W.map(o=>[o.b,o.a,o.ex.length,o.ph])"); one = lambda f: next((k for k, x in enumerate(LW) if f(x)), 0)
-        for g in "lamp fish shard rink vowel swap snow bridge place echo bells radio drip breath voice phrase magnet sled thread pairs truth floes story".split():
-            if TL == "en" and g in ("magnet", "sled"): continue
-            i = -1 if g in "magnet sled thread pairs truth floes story".split() else one(lambda x: x[2] > 0 and not x[3] and 5 <= len(x[0]) <= 10); pg.evaluate("([g,i])=>Thaw._cur().go(g,i)", [g, i]); pg.wait_for_timeout(500); P = st()[0]; h = pg.inner_text(".th-h"); ov = pg.evaluate("document.querySelector('.th').scrollWidth>innerWidth+1||[...document.querySelectorAll('.th-b *')].some(e=>!e.closest('svg,.th-dark,.tg-w,.tg-ho,.th-sky,.tg-sl')&&e.offsetWidth&&e.getBoundingClientRect().right>innerWidth+3)"); ck(not ov, f"{g}: помещается"); ck(play(P, g, i, shot=g), f"игра {g} пройдена · {h}")
+        for g in ("lamp fish shard rink vowel swap lock maze snow bridge place alien echo bells radio stress dict snowb drip breath voice phrase magnet sled thread pairs truth floes twin story cross".split() + (["card"] if "ai" in F else [])):
+            if TL == "en" and g in ("magnet", "sled", "stress"): continue
+            i = -1 if g in "magnet sled thread pairs truth floes twin story cross".split() else one(lambda x: x[2] > 0 and not x[3] and 5 <= len(x[0]) <= 10); pg.evaluate("([g,i])=>Thaw._cur().go(g,i)", [g, i]); pg.wait_for_timeout(500); P = st()[0]; h = pg.inner_text(".th-h"); ov = pg.evaluate("document.querySelector('.th').scrollWidth>innerWidth+1||[...document.querySelectorAll('.th-b *')].some(e=>!e.closest('svg,.th-dark,.tg-w,.tg-ho,.th-sky,.tg-sl')&&e.offsetWidth&&e.getBoundingClientRect().right>innerWidth+3)"); ck(not ov, f"{g}: помещается"); ck(play(P, g, i, shot=g), f"игра {g} пройдена · {h}")
         pg.click(".th-x[data-x]"); pg.wait_for_timeout(500); pg.click("#th"); pg.wait_for_selector(".th-st"); pg.wait_for_timeout(500); pg.evaluate("Thaw._cur().balls()"); pg.click(".th-go"); pg.wait_for_timeout(900); pg.screenshot(path=f"{SHOT}/{ENG}_{W}_balls.png")
         for k in range(190): pg.evaluate("w=>solve(w)", False); pg.wait_for_timeout(110)
         ck(int(pg.inner_text("[data-sc]")) >= 3, "снежки считают попадания", pg.inner_text("[data-sc]")); pg.click(".th-x[data-x]"); pg.wait_for_timeout(600)

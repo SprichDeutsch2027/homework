@@ -94,8 +94,10 @@ input[type=date]{height:38px;border:1px solid var(--line);border-radius:12px;pad
 </main>
 <section id="run" hidden aria-live="polite" data-nobk><div class="rtop"><button class="x" id="rx" type="button" aria-label="×">✕</button><div class="rprog"><i id="rp"></i></div><div class="rcnt" id="rc"></div></div><div class="stage" id="stage"></div></section>
 <script src="site.js?v=107" defer></script>
-<script src="thaw-games.js?v=1" defer></script>
-<script src="thaw.js?v=3" defer></script>
+<script src="say.js?v=1" defer></script>
+<script src="thaw-games.js?v=2" defer></script>
+<script src="thaw-games2.js?v=1" defer></script>
+<script src="thaw.js?v=4" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   "use strict";
@@ -122,7 +124,7 @@ document.addEventListener("DOMContentLoaded", () => {
     res: (n, r, a) => `Новых слов: <b>${n}</b> · повторено: <b>${r}</b> · верно с первого раза: <b>${a}%</b>`, nextRev: t => `Следующее повторение — ${t}.`,
     blitzRes: (n, k) => `Верно: <b>${n}</b> из ${k}`, sieveRes: (k, u) => `Знакомых: <b>${k}</b> — их не учим, только проверим позже. В очередь на изучение: <b>${u}</b>.`,
     none: "Сейчас повторять нечего — можно взять новые слова.", noWords: "Слов пока нет: выбери уровень или источник.", min: "мин", h: "ч", d: "дн.", now: "сейчас", inT: "через",
-    login: "Войди на сайт — прогресс сохранится и на других устройствах.", loading: "Загружаю слова…", thT: "❄ Разморозка", thS: n => `${n} ${n < 5 ? "слова" : "слов"} · 4–6 минут`, thP: "Слова вмёрзли в лёд. Стирай иней, собирай осколки, лови в снегопаде, говори — у каждого слова вырастет своя снежинка.", thG: "Разморозить", snT: "Мои снежинки", snL: "Луч — навык: смысл, форма, род, контекст, слух, речь. Золотая — помнишь уже несколько дней. Бледная — пора повторить.", snS: (n, f) => `${n} · целых: ${f}`, all: "Все", dayS: n => `🔥 ${n} ${n === 1 ? "день" : n < 5 ? "дня" : "дней"} подряд`, thN: "Нет слов с переводом — выбери уровень или добавь слова в Корзинку.", noTr: n => `Без перевода — ${n}. Впиши перевод, и слова попадут в тренировку:`, noTrPh: "перевод", of: "из" }
+    login: "Войди на сайт — прогресс сохранится и на других устройствах.", loading: "Загружаю слова…", thT: "❄ Разморозка", thH: n => `Трудные слова · ${n}`, thS: n => `${n} ${n < 5 ? "слова" : "слов"} · 4–6 минут`, thP: "Слова вмёрзли в лёд. Стирай иней, собирай осколки, лови в снегопаде, говори — у каждого слова вырастет своя снежинка.", thG: "Разморозить", snT: "Мои снежинки", snL: "Луч — навык: смысл, форма, род, контекст, слух, речь. Золотая — помнишь уже несколько дней. Бледная — пора повторить.", snS: (n, f) => `${n} · целых: ${f}`, all: "Все", dayS: n => `🔥 ${n} ${n === 1 ? "день" : n < 5 ? "дня" : "дней"} подряд`, thN: "Нет слов с переводом — выбери уровень или добавь слова в Корзинку.", noTr: n => `Без перевода — ${n}. Впиши перевод, и слова попадут в тренировку:`, noTrPh: "перевод", of: "из" }
   : {
     sub: "Швидко вчимо слова: спершу відсіюємо знайомі, далі нові — п'ятірками, і кожне слово тричі дістаємо з пам'яті. Повторення приходять самі, коли слово починає забуватися.",
     path: "шлях з нуля", act: "активний запас", upTo: lv => `до ${lv}`, pas: "пасивний запас (впізнаю)", exam: "Іспит", pasGo: "📖 Пасивний запас", pasT: "Слова, які досить упізнавати в тексті й на слух: письмові слова й слова наступного рівня. Лише вибір перекладу — удвічі швидше.",
@@ -139,7 +141,7 @@ document.addEventListener("DOMContentLoaded", () => {
     res: (n, r, a) => `Нових слів: <b>${n}</b> · повторено: <b>${r}</b> · правильно з першого разу: <b>${a}%</b>`, nextRev: t => `Наступне повторення — ${t}.`,
     blitzRes: (n, k) => `Правильно: <b>${n}</b> з ${k}`, sieveRes: (k, u) => `Знайомих: <b>${k}</b> — їх не вчимо, лише перевіримо згодом. У чергу на вивчення: <b>${u}</b>.`,
     none: "Зараз повторювати нічого — можна взяти нові слова.", noWords: "Слів поки немає: обери рівень або джерело.", min: "хв", h: "год", d: "дн.", now: "зараз", inT: "через",
-    login: "Увійди на сайт — прогрес збережеться й на інших пристроях.", loading: "Завантажую слова…", thT: "❄ Розморозка", thS: n => `${n} ${n < 5 ? "слова" : "слів"} · 4–6 хвилин`, thP: "Слова вмерзли в лід. Стирай іній, складай скалки, лови в снігопаді, говори — у кожного слова виросте своя сніжинка.", thG: "Розморозити", snT: "Мої сніжинки", snL: "Промінь — навичка: зміст, форма, рід, контекст, слух, мова. Золота — пам'ятаєш уже кілька днів. Бліда — час повторити.", snS: (n, f) => `${n} · цілих: ${f}`, all: "Усі", dayS: n => `🔥 ${n} ${n === 1 ? "день" : n < 5 ? "дні" : "днів"} поспіль`, thN: "Немає слів із перекладом — обери рівень або додай слова в Кошик.", noTr: n => `Без перекладу — ${n}. Впиши переклад, і слова потраплять у тренування:`, noTrPh: "переклад", of: "з" };
+    login: "Увійди на сайт — прогрес збережеться й на інших пристроях.", loading: "Завантажую слова…", thT: "❄ Розморозка", thH: n => `Важкі слова · ${n}`, thS: n => `${n} ${n < 5 ? "слова" : "слів"} · 4–6 хвилин`, thP: "Слова вмерзли в лід. Стирай іній, складай скалки, лови в снігопаді, говори — у кожного слова виросте своя сніжинка.", thG: "Розморозити", snT: "Мої сніжинки", snL: "Промінь — навичка: зміст, форма, рід, контекст, слух, мова. Золота — пам'ятаєш уже кілька днів. Бліда — час повторити.", snS: (n, f) => `${n} · цілих: ${f}`, all: "Усі", dayS: n => `🔥 ${n} ${n === 1 ? "день" : n < 5 ? "дні" : "днів"} поспіль`, thN: "Немає слів із перекладом — обери рівень або додай слова в Кошик.", noTr: n => `Без перекладу — ${n}. Впиши переклад, і слова потраплять у тренування:`, noTrPh: "переклад", of: "з" };
 
   /* ---------- состояние ---------- */
   const LVS = ["0", "A1", "A2", "B1", "B2", "C1", "C2"], BOX = [0, 10, 60, 300, 1440, 4320, 10080, 30240, 86400];      // минуты до повторения для ступени 1…8
@@ -241,19 +243,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const newOnes = n => { const p = pool().filter(k => !S.w[k] || (!S.w[k].b && !S.w[k].k));     // сначала — отмеченные «не знаю» при отсеве
     return p.filter(k => S.w[k] && S.w[k].q).concat(p.filter(k => !(S.w[k] && S.w[k].q))).slice(0, n) };
 
-  /* ---------- озвучка (как в Корзинке: запись словаря words/audio/<язык>/lex, иначе голос браузера) ---------- */
-  function voH(str) { let h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677) }
-    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36) }
-  function speak(text) { try { speechSynthesis.cancel(); const vs = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith(tl));
-    const sc = v => (/natural|neural|online/i.test(v.name) ? 50 : 0) + (/premium|enhanced/i.test(v.name) ? 40 : 0) + (/google/i.test(v.name) ? 30 : 0) - (/espeak|compact|fred|albert/i.test(v.name) ? 60 : 0);
-    const u = new SpeechSynthesisUtterance(text); u.lang = tl === "en" ? "en-US" : "de-DE"; const v = vs.sort((a, b) => sc(b) - sc(a))[0]; if (v) u.voice = v; u.rate = .9; speechSynthesis.speak(u) } catch (e) { } }
-  const au = new Audio(); let auOn = 0, auK = 0;
-  const SIL = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
-  function audioOn() { if (auOn) return; auOn = 1; try { au.src = SIL; au.play().catch(() => { }); speechSynthesis.getVoices(); const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u) } catch (e) { } }
-  function play(w) { const me = ++auK; try { au.pause() } catch (e) { } const k = w.toLowerCase().replace(/[„“”"«»]/g, "").replace(/\s+/g, " ").trim(); let ok = false, sp = 0;
-    const alt = () => { if (!ok && !sp && me === auK) { sp = 1; speak(w) } };
-    au.onplaying = () => { if (me === auK) ok = true }; au.onerror = alt; au.src = `words/audio/${tl}/lex/${voH(k)}.mp3`; au.play().catch(alt) }
+  /* озвучка — say.js (общая с Корзинкой): записи слов и предложений, потом лучший голос браузера */
+  const audioOn = () => SiteSay.unlock(), play = w => SiteSay.say(w, { tl }), speak = s_ => SiteSay.say(s_, { tl, after: 1 });
 
   /* ---------- проверка написанного ---------- */
   const ART = /^(der|die|das|to|the|a|an)\s+/i;
@@ -312,7 +303,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const thN = () => [5, 7, 10].includes(S.thN) ? S.thN : 5, okEx = k => { const o = INFO.get(k); return o && trOf(o) };
   /* служебные слова пути («ich», «der», «und») снежинкой не учим: у них нет ни рода, ни своего смысла вне фразы. Своё слово ученика берём любое */
   const SVC = new Set("ich du er sie es wir ihr mich dich ihn uns euch ihm ihnen mir dir sich mein dein sein kein der die das den dem des ein eine einen einem einer und oder aber denn dass als wie wenn weil in im an am auf aus bei beim mit nach von vom vor zu zum zur für über unter um durch gegen ohne bis seit ist bin bist sind seid war hat habe hast haben sein ja nein nicht auch nur noch schon so da hier dort was wer wo wann the a an i you he she it we they me him her us them my your his its our their and or but if as at by for from in into of on to with is am are was were be been do does did have has had not no yes so this that these those what who where when how can will would".split(" "));
-  function thawKeys() { const n = thN(), only = Q.get("src") === "basket" && order.basket.length ? order.basket : null, due = dueList().map(([k]) => k).filter(k => okEx(k) && !S.w[k].p && (!only || only.includes(k)));
+  /* трудные слова: ошибался больше одного раза и ещё не запомнил надолго */
+  const hardKeys = () => Object.entries(S.w).filter(([k, r]) => (r.bad || 0) > 1 && r.b > 0 && r.b < 6 && okEx(k)).sort((a, b) => b[1].bad / (1 + (b[1].ok || 0)) - a[1].bad / (1 + (a[1].ok || 0))).map(x => x[0]);
+  let hard = false;
+  function thawKeys() { if (hard) return hardKeys().slice(0, thN()); const n = thN(), only = Q.get("src") === "basket" && order.basket.length ? order.basket : null, due = dueList().map(([k]) => k).filter(k => okEx(k) && !S.w[k].p && (!only || only.includes(k)));
     const fresh = (only ? only.filter(k => okEx(k) && !(S.w[k] && (S.w[k].b || S.w[k].k))) : []).concat(newOnes(n + 40)).filter((k, i, A) => A.indexOf(k) === i && INFO.get(k).w.replace(ART, "").length > 2), own = new Set([].concat(order.board || [], order.basket || [], order.less || [])), mine = fresh.filter(k => own.has(k)), path = fresh.filter(k => !own.has(k) && !SVC.has(INFO.get(k).w.toLowerCase()) && !/[\/(…]/.test(INFO.get(k).w));
     /* 23.12: интенсивно — забывающихся не больше 40 %, остальное новые слова: свои, потом слова пути */
     return due.slice(0, Math.max(Math.ceil(n * .4), n - mine.length - path.length)).concat(mine, path).slice(0, n) }
@@ -320,10 +314,11 @@ document.addEventListener("DOMContentLoaded", () => {
   let snAll = false;
   function drawThaw() {
     const t = T(), X = window.Thaw, el = $("thaw"); if (!X) { el.hidden = true; return } el.hidden = false; const ks = thawKeys(), n = thN(), st = streak();
-    el.innerHTML = `<div><h2>${t.thT}</h2><p>${t.thP}</p><div class="row"><button class="btn main" id="th"${ks.length ? "" : " disabled"}>${t.thG}</button><span class="seg" id="thn">${[5, 7, 10].map(x => `<button data-x="${x}" class="${x === n ? "on" : ""}" aria-pressed="${x === n}">${x}</button>`).join("")}</span></div><p style="margin:12px 0 0">${ks.length ? t.thS(ks.length) : t.thN}${st > 1 ? " · " + t.dayS(st) : ""}</p></div><div class="thp" lang="${tl}">${ks.map(k => { const o = INFO.get(k), r = S.w[k] || {}; return `<div>${X.flake(o.w, r.a || 0)}<span class="${r.b ? "" : "u"}">${esc(o.w.replace(ART, ""))}</span></div>` }).join("")}</div>`;
+    el.innerHTML = `<div><h2>${t.thT}</h2><p>${t.thP}</p><div class="row"><button class="btn main" id="th"${ks.length ? "" : " disabled"}>${t.thG}</button><span class="seg" id="thn">${[5, 7, 10].map(x => `<button data-x="${x}" class="${x === n ? "on" : ""}" aria-pressed="${x === n}">${x}</button>`).join("")}</span>${hardKeys().length > 2 ? `<button class="btn" id="thh">${t.thH(hardKeys().length)}</button>` : ""}</div><p style="margin:12px 0 0">${ks.length ? t.thS(ks.length) : t.thN}${st > 1 ? " · " + t.dayS(st) : ""}</p></div><div class="thp" lang="${tl}">${ks.map(k => { const o = INFO.get(k), r = S.w[k] || {}; return `<div>${X.flake(o.w, r.a || 0)}<span class="${r.b ? "" : "u"}">${esc(o.w.replace(ART, ""))}</span></div>` }).join("")}</div>`;
+    if (!drawThaw.ai) { drawThaw.ai = 1; setTimeout(aiAsk, 1200) }
     /* 23.12: в забеге есть слова ученика со своим предложением — словари переводчика грузим, пока он осматривается */
     if (window.siteTrWarm && !drawThaw.w) { const own = new Set(jp(LS("sd_saved"), []).concat(jp(LS("sd_basket"), [])).filter(o => o && o.ex && (o.tl || "de") === tl).map(o => keyOf(o.w || ""))); if (ks.some(k => own.has(keyOf(INFO.get(k).w)))) { drawThaw.w = 1; const l = tl; setTimeout(() => window.siteTrWarm(l), 1500) } }
-    $("th").onclick = () => startThaw(); $("thn").onclick = e => { const b = e.target.closest("button"); if (!b) return; S.thN = +b.dataset.x; save(); drawThaw() };
+    $("th").onclick = () => startThaw(); if ($("thh")) $("thh").onclick = () => { hard = true; startThaw() }; $("thn").onclick = e => { const b = e.target.closest("button"); if (!b) return; S.thN = +b.dataset.x; save(); drawThaw() };
     const A = Object.entries(S.w).filter(([k, r]) => r.a && INFO.has(k)).sort((a, b) => (b[1].t || 0) - (a[1].t || 0)), sn = $("snow"); sn.hidden = !A.length; if (!A.length) return; const TW = jp(LS("sd_thaw_tree"), []) || []; const full = A.filter(([, r]) => r.a === 63).length, L = snAll ? A.slice(0, 400) : A.slice(0, 16);
     sn.innerHTML = `<div class="snh"><b>${t.snT}</b><span>${t.snS(A.length, full)}</span>${A.length > 16 && !snAll ? `<button class="btn" id="sna" style="min-height:44px">${t.all}</button>` : ""}</div><div class="sno" lang="${tl}">${L.map(([k, r]) => { const o = INFO.get(k); return `<button type="button" data-k="${esc(k)}" title="${esc(trOf(o))}">${X.flake(o.w, r.a, 0, isDue(r) ? "pale" : r.b >= 5 ? "gold" : "")}<span>${esc(o.w.replace(ART, ""))}</span></button>` }).join("")}</div><p class="tip">${t.snL}</p>`; if (TW.length && X.tree) sn.insertAdjacentHTML("beforeend", `<figure class="tre" lang="${tl}">${X.tree(TW)}<figcaption lang="${ru() ? "ru" : "uk"}"></figcaption></figure>`); sn.querySelectorAll(".tre g[data-t]").forEach(g => g.onclick = () => { audioOn(); play(g.dataset.t); const o = INFO.get(keyOf(g.dataset.t)); sn.querySelector(".tre figcaption").textContent = g.dataset.t + (o ? " — " + trOf(o) : "") });
     if ($("sna")) $("sna").onclick = () => { snAll = true; drawThaw() };
@@ -365,6 +360,9 @@ document.addEventListener("DOMContentLoaded", () => {
         r.fix.forEach(e => { rec_.f[e.s] = e.bad ? 0 : [e.uk, e.ru]; if (cur) cur.fixEx(o.k, e.s, e.bad ? "" : e[L]) }); if (cur && add.length) cur.addEx(o.k, add); if (rec_.a.length || r.fix.length) C[exId(i)] = rec_ }
       const K = Object.keys(C); K.slice(0, Math.max(0, K.length - 150)).forEach(k => delete C[k]); LS("sd_thaw_ex", JSON.stringify(C)) } catch (e) { }
   }
+  const grab1 = f => tl !== "de" ? Promise.resolve({}) : wkC[f] || (wkC[f] = fetch(`words/data/${f}?v=1`).then(r => r.ok ? r.json() : {}).catch(() => { delete wkC[f]; return {} }));
+  /* есть ли у ученика ИИ для «Листівки» (проверка своего предложения) — узнаём заранее, пока он осматривается */
+  let aiOk = ""; const aiAsk = () => window.siteBkxLoad && window.siteBkxLoad().then(X => X && X.aiKind ? X.aiKind(tl) : "").then(k => { aiOk = k === "gem" || k === "nano" ? k : "" }).catch(() => { });
   let thSt = null;
   async function thawStory(W) {              // история складывается в фоне, пока идут станции; не вышла — в финале свои предложения
     thSt = null; const me = W; thawStory.cur = me; try { const X = window.siteBkxLoad && await window.siteBkxLoad(); if (!X || !X.story) return; const id = tl + "|" + W.map(o => o.k).sort().join("|"), C = jp(LS("sd_thaw_st"), {}) || {}; let R = C[id];
@@ -372,13 +370,13 @@ document.addEventListener("DOMContentLoaded", () => {
       if (thawStory.cur === me) thSt = R.map(x => Object.assign({ t: ru() ? x.ru : x.uk }, x)) } catch (e) { }
   }
   async function startThaw() {
-    audioOn(); const b = $("th"); if (b) { b.disabled = true; b.textContent = T().loading } let r; do { r = READY; await r } while (r !== READY); await ensureLevel(); const ks = thawKeys(); if (!ks.length) return drawHome();
-    const W = await Promise.all(ks.map(async k => { const o = INFO.get(k); return { k, w: o.w, tr: trOf(o), sk: (S.w[k] && S.w[k].b && S.w[k].a) || 0, ex: await thawEx(o).catch(() => []) } })); thawStory(W); thawAi(W, ks);
+    audioOn(); const b = $("th"); if (b) { b.disabled = true; b.textContent = T().loading } let r; do { r = READY; await r } while (r !== READY); await Promise.all([ensureLevel(), Promise.race([SiteSay.ready(tl), new Promise(x => setTimeout(x, 2500))])]); const ks = thawKeys(); if (!ks.length) return drawHome();
+    const ST = await grab1("exs/stress_de.json"), W = await Promise.all(ks.map(async k => { const o = INFO.get(k); return { k, w: o.w, st: ST[o.w.replace(ART, "").toLowerCase()], tr: trOf(o), sk: (S.w[k] && S.w[k].b && S.w[k].a) || 0, ex: await thawEx(o).catch(() => []) } })); thawStory(W); thawAi(W, ks);
     const lv = new Set(ks.map(k => (INFO.get(k) || {}).lv)), dec = pool().filter(k => !ks.includes(k) && !/\s/.test(INFO.get(k).w.replace(ART, "")) && (lv.has(undefined) || lv.has(INFO.get(k).lv))).slice(0, 400).sort(() => Math.random() - .5).slice(0, 24).map(k => INFO.get(k));
-    window.Thaw.start({ words: W, tl, lang: L1(), decoys: dec.map(x => x.w), pool: dec.map(x => ({ w: x.w, tr: trOf(x) })), play, say: s => speak(s), hush: () => { try { au.pause(); speechSynthesis.cancel() } catch (e) { } }, wake: audioOn, voice: () => { try { return speechSynthesis.getVoices().some(v => v.lang.toLowerCase().startsWith(tl)) } catch (e) { return false } }, story: () => thSt,
+    window.Thaw.start({ words: W, tl, lang: L1(), decoys: dec.map(x => x.w), pool: dec.map(x => ({ w: x.w, tr: trOf(x) })), play, say: s => speak(s), hush: () => SiteSay.stop(), wake: audioOn, voice: () => SiteSay.voice(tl), rec: s => SiteSay.has(tl, s), busy: () => SiteSay.busy(), check: aiOk ? (k, s) => window.siteBkxLoad().then(X => X.sentence(INFO.get(k).w, s, tl)) : null, pre: l => SiteSay.pre(tl, l), story: () => thSt,
       store: (k, v) => LS("sd_thaw_" + k, v), when: k => S.w[k] && S.w[k].b ? when(S.w[k].due) : "", onSkill: (k, a) => { const r = rec(k); r.a = a; r.t = Date.now(); save() },
       onWord: (k, err, a, fresh) => { const r = rec(k), was = r.b || 0; r.a = a; r.t = Date.now(); if (err) r.bad = (r.bad || 0) + err; else r.ok = (r.ok || 0) + 1; if (!was) { r.b = err ? 3 : 4; S.day[dayKey()] = (S.day[dayKey()] || 0) + 1 } else if (err > 1) r.b = 3; else if (r.due <= Date.now() + 6e5) r.b = Math.min(8, was + 1); r.due = Date.now() + BOX[r.b] * 6e4; save() },
-      avaPool: () => Object.keys(S.w).filter(k => S.w[k].b > 0 && INFO.has(k) && trOf(INFO.get(k))).sort(() => Math.random() - .5).slice(0, 30).map(k => ({ k, w: INFO.get(k).w, tr: trOf(INFO.get(k)) })), onAgain: () => startThaw(), onClose: q => { try { speechSynthesis.cancel(); au.pause() } catch (e) { } if (!q) { drawHome(); window.dispatchEvent(new Event("sd-wd")) } } });
+      avaPool: () => Object.keys(S.w).filter(k => S.w[k].b > 0 && INFO.has(k) && trOf(INFO.get(k))).sort(() => Math.random() - .5).slice(0, 30).map(k => ({ k, w: INFO.get(k).w, tr: trOf(INFO.get(k)) })), onAgain: () => { hard = false; startThaw() }, onClose: q => { SiteSay.stop(); if (!q) hard = false; if (!q) { drawHome(); window.dispatchEvent(new Event("sd-wd")) } } });
   }
 
   /* ---------- тренировка ---------- */
@@ -403,7 +401,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!R.q.length) { stage().innerHTML = `<div class="q"><p>${due.length ? "" : t.none}</p><button class="btn main next" id="hm">${t.home}</button></div>`; $("run").hidden = false; $("hm").onclick = close; return }
     R.tot = R.q.length; R.need = R.q.reduce((n, x) => n + (x.rev ? 1 : x.pas ? 2 : 3), 0); R.pts = 0; $("run").hidden = false; nextCard();
   }
-  function close() { $("run").hidden = true; try { speechSynthesis.cancel() } catch (e) { } drawHome(); window.dispatchEvent(new Event("sd-wd")) }
+  function close() { $("run").hidden = true; SiteSay.stop(); drawHome(); window.dispatchEvent(new Event("sd-wd")) }
   $("rx").onclick = close;
   const prog = () => { const all = R.mode === "blitz" ? 1 : Math.max(1, R.tot); $("rp").style.width = (R.mode === "blitz" ? Math.min(100, (Date.now() - R.t0) / 600) : R.mode === "sieve" ? Math.min(100, R.done / all * 100) : Math.min(100, (R.pts || 0) / Math.max(1, R.need || 1) * 100)) + "%";
     $("rc").textContent = R.mode === "blitz" ? Math.max(0, Math.ceil((R.end - Date.now()) / 1000)) + " s" : `${R.done} / ${R.tot}` };
