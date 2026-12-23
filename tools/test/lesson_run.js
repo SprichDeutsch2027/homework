@@ -60,7 +60,8 @@ async function lrGroup(gi) {
     // ---- кирпичики: собрать предложение ----
     for (const b of [...g.el.querySelectorAll(".ia-build")]) {
       const id = "b" + [...g.el.querySelectorAll(".ia-build")].indexOf(b); if (done.has(id) || !vis(b)) continue; done.add(id); tried++;
-      const it = b.closest("p,li") || b.parentNode, no = itemNo(b) || id, K = T.itemKey(g, it);
+      const it = b.closest("p,li") || b.parentNode, no = itemNo(b) || id; let K = T.itemKey(g, it); const po = [...it.querySelectorAll(".ia-pick .ia-opt")].map(txt);
+      if (K && po.length) K = K.flatMap(k => k.split(/\s+\/\s+/)).flatMap(k => po.filter(o => k.trim().toLowerCase().startsWith(o.toLowerCase() + " ")).map(o => k.trim().slice(o.length + 1)));     // 23.12: вопросительное слово — кнопками, остальное — кирпичиками
       if (!K || !K.length) { R("warn", no, "у пункта «собери» нет ответа в ключе"); continue }
       const X = s_ => T.enX ? T.enX(s_) : s_;            // английские сокращения: don't = do not
       const parts0 = [...it.querySelectorAll(".ia-parts .ia-chip:not(.ia-used)")], P0 = parts0.map(x => norm(X(txt(x))).split(" ").filter(Boolean));

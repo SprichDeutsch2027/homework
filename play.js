@@ -710,7 +710,10 @@
   function bkState(g, it, b) {                // "" | part | chk (Sprich-Kern думает) | fill (ключа нет) | ok | bad
     const left = b.parentNode && b.parentNode.querySelector(".ia-parts .ia-chip:not(.ia-used)"), t = bkText(b);
     if (!sNorm(t)) return ""; if (left) return "part";
-    const K = itemKey(g, it); if (!K) return "fill";
+    let K = itemKey(g, it); if (!K) return "fill";
+    /* 23.12: «Вопрос к ответу» — вопросительное слово кнопками [Womit / Mit wem / …], остальное кирпичиками: ключ — целый вопрос, кирпичики сверяются без первого слова (слово проверяет pkPaint) */
+    const po = [...it.querySelectorAll(".ia-pick .ia-opt")].map(o => txt(o).trim()).filter(Boolean);
+    if (po.length) K = K.concat(K.flatMap(k => k.split(/\s+\/\s+/)).flatMap(k => po.filter(o => k.trim().toLowerCase().startsWith(o.toLowerCase() + " ")).map(o => k.trim().slice(o.length + 1))));
     // 17.12: кирпичик-знак («?», «!», «.») — только последним (раньше «hast Zeit du ? jetzt» засчитывалось: знаки при сравнении не видны)
     const cs = [...b.querySelectorAll(".ia-chip")].map(c => txt(c).trim()).filter(Boolean);
     if (cs.slice(0, -1).some(c => /^[?!.…]+$/.test(c))) return "bad";
@@ -1703,7 +1706,7 @@
       if (ex.querySelector(".ia-bank")) mBank(g);
       if (n === "2.2") mDeck(g);
       if (ex.querySelector(".ia-build")) mBricks(g);
-      if (n === "2.7" || n === "3.1") mChat(g);
+      if (n === "2.7" || n === "3.1" || qaOld(ex)) mChat(g);      // 23.12: «Вопрос к ответу» под любым номером (DTZ и Goethe A2 — 2.6)
       if (ex.querySelector(".pic img") || picX(g)) mPic(g);
       /* 12.12: «Запиши себе» убрано по просьбе преподавателя (mRec остаётся в коде, не вызывается) */
       mGauge(g);
@@ -1971,6 +1974,11 @@
 
   /* --- 2.7 и 3.1: мессенджер --- */
   function speak(s) { try { const u = new SpeechSynthesisUtterance(s); u.lang = "de-DE"; u.rate = .95; speechSynthesis.cancel(); speechSynthesis.speak(u) } catch (e) { } }
+  /* 23.12 (преподаватель: «много ненужных знаков — и мало интерактива», dtz6 2.6): старая разметка «слова / слова → · — поле · — ответ» — тоже мессенджером, под любым номером;
+     «→» и « / » в опорных словах скрыты (в тексте остаются — для печати и ключа) */
+  const qaOld = ex => { const P = [...ex.querySelectorAll(".it>p")]; return P.length > 1 && P.every(p => p.querySelector(":scope>br") && p.querySelector(":scope>.gap.l") && /^\s*(?:\d+\.)?[^—]*→\s*—/.test(p.textContent.replace(/\s+/g, " "))) };
+  const kwTidy = k => [...k.childNodes].forEach(nd => { if (nd.nodeType !== 3) return; const F = document.createDocumentFragment();
+    nd.data.split(/(\s+\/\s+|\s*→\s*$)/).forEach(x => { if (!x) return; if (/^\s+\/\s+$|→/.test(x)) { const i = document.createElement("i"); i.className = "sd-gm-kx"; i.textContent = x; F.appendChild(i) } else F.appendChild(document.createTextNode(x)) }); nd.replaceWith(F) });
   function mChat(g) {
     g.el.classList.add("gm-chatx");
     g.el.querySelectorAll(".it>p").forEach(p => {
@@ -1986,7 +1994,7 @@
         const t = l.map(nd => nd.textContent).join("").trim();
         if (hasGap) { const b = meTask || bubble("me"); meTask = null; strip(l); l.forEach(nd => { if (nd !== num) b.appendChild(nd) }); out.appendChild(b) }
         else if (hasHint) { const b = bubble("me task"); l.forEach(nd => { if (nd === num) return; if (nd.nodeType === 3) { const s = nd.data.trim().replace(/:$/, ""); if (s) { const w = document.createElement("span"); w.className = "sd-gm-who"; w.textContent = s; b.appendChild(w) } } else b.appendChild(nd) }); meTask = b }
-        else if (/→\s*$/.test(t)) { const k = document.createElement("span"); k.className = "sd-gm-kw"; l.forEach(nd => { if (nd !== num) k.appendChild(nd) }); out.appendChild(k) }
+        else if (/→\s*$/.test(t)) { const k = document.createElement("span"); k.className = "sd-gm-kw"; l.forEach(nd => { if (nd !== num) k.appendChild(nd) }); kwTidy(k); out.appendChild(k) }
         else {
           const b = bubble("them"); strip(l); l.forEach(nd => { if (nd !== num) b.appendChild(nd) });
           const f = [...b.childNodes].find(nd => nd.nodeType === 3 && nd.data.trim()), mm = f && f.data.match(/^\s*([A-ZÄÖÜ][\wäöüß.]*(?:\s[A-ZÄÖÜ][\wäöüß.]*)?):\s*/);
@@ -3777,6 +3785,7 @@ html.gm .gm-chatx .it>p.gm-chat{display:flex;flex-direction:column;gap:6px;paddi
 .sd-gm-msg,.sd-gm-kw{display:block}
 html.gm .gm-chat>.n{align-self:flex-start;font-size:12.5px;color:#857E73;min-width:0}html.gm .sd-gm-kw .n{min-width:0;margin-right:6px;font-weight:700}
 html.gm .sd-gm-kw{align-self:center;font-size:13.5px;color:#5B4A2E;background:#FFF1D6;border:1.5px dashed #E3C37E;border-radius:12px;padding:2px 10px}
+html.gm .sd-gm-kx{display:inline-block;overflow:hidden;width:14px;height:1em;vertical-align:middle;color:transparent!important;font-size:0}html.gm .sd-gm-kx:last-child{width:0}
 html.gm .sd-gm-msg{position:relative;max-width:88%;padding:7px 12px;border-radius:16px;line-height:1.5;box-shadow:0 2px 0 rgba(0,0,0,.05)}
 html.gm .sd-gm-msg.them{align-self:flex-start;background:#fff;border-radius:16px 16px 16px 4px;padding-right:38px}
 html.gm .sd-gm-msg.me{align-self:flex-end;background:#DCF5D9;border-radius:16px 16px 4px 16px;min-width:min(320px,88%)}
