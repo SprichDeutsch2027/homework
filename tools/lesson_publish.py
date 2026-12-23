@@ -276,7 +276,7 @@ def main():
         ps_ = [os.path.join(d, q + ".html") for q in ("part1", "part2") if os.path.exists(os.path.join(d, q + ".html"))]
         lv_ = "Starter" if "starter" in (str(meta.get("level", "")) + str(meta.get("stufe", ""))).lower() else str(meta.get("level") or "A2")
         r_ = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "uebungen", "ex_lint.py"), *ps_, "--level", lv_]
-                            + (["--exam"] if re.match(r"(dtz|epd|a2_)", str(meta.get("id", ""))) else []), capture_output=True, text=True)
+                            + (["--exam"] if re.match(r"(dtz|epd|a2_|bd)", str(meta.get("id", ""))) else []), capture_output=True, text=True)
         if "✗" in r_.stdout and not r_.stdout.rstrip().endswith("✗ 0 · ⚠ 0"):
             print("Упражнения по правилам учебников (tools/uebungen/REGELN.md) — «✗» исправь на странице и в ключах и выложи снова той же командой:\n" + r_.stdout.rstrip())
     if x.extra:

@@ -72,7 +72,9 @@ def main():
             if num in ("1.3", "1.2", "П", "1.9", "1.1"): source += " " + txt(b)
             if num in want and P and not exam and len(P) != want[num]: W(f"пунктов {len(P)}, по правилам {want[num]}")
             chat = "fx-msg" in b or "fx-mail" in b
-            if num in STORY and P and "data-scene=" not in b and not chat: X("нет истории: добавь data-scene (кто, где, что случилось) и свяжи пункты")
+            asm = bool(re.search(r"(?: / [^<]*){2,}<br[^>]*><span class=\"gap l", b)); pair = 'class="match"' in b      # вид — по разметке: у курсов номера разные
+            story = (num in ({"1.5", "2.1"} if exam else STORY) and num != "1.6" or num == "1.6" and "fx-mail" not in b and "fx-odd" not in b and not exam or asm or 'class="slot"' in b) and not pair
+            if story and P and "data-scene=" not in b and not chat: X("нет истории: добавь data-scene (кто, где, что случилось) и свяжи пункты")
             m = re.search(r'data-scene="([^"]*)"', b)
             if m and len(html.unescape(m.group(1))) > 52: W(f"сцена длинная ({len(html.unescape(m.group(1)))} знаков, до 45)")
             for k, (at, x) in enumerate(P, 1):
@@ -92,22 +94,22 @@ def main():
                             for j in range(len(S) - len(L2) + 1):
                                 if all(S[j + d] in (L2[d], "___") for d in range(len(L2))): ok = True; break
                             if not ok: X(f"п. {k}: этой строки нет в Тексте 1.3 / Части 1 дословно")
-                if num == "2.5":
+                if asm:
                     body = re.split(r"<br", x)[0]; parts = [z.strip() for z in txt(body).split(" / ") if z.strip()]
                     if len(parts) < 3: continue
                     if any(re.search(r"[.!,]$", z) for z in parts): X(f"п. {k}: знак препинания у части выдаёт место")
                     if len(parts) > (9 if level[:1] in "BC" else 7): W(f"п. {k}: частей {len(parts)} — много")
                     continue
-                if num in STORY | {"2.0"} and not chat:
+                if (story or num == "2.0") and not chat:
                     s = txt(re.sub(r'<span class="fx-src">.*?</span>', " ", x, flags=re.S))      # цитата из Текста в длину пункта не входит
                     for rep in re.split(r"[■▲●]", s):
                         n = len(words(re.sub(r"\[[^\]]*\]", "x", rep)))
                         if n > lim + 3: W(f"п. {k}: длинный ({n} слов, до {lim})")
-                if num == "2.4" and "class=\"slot\"" not in x: W(f"п. {k}: нет мест ①②③")
+                if num == "2.4" and not exam and "class=\"slot\"" not in x: W(f"п. {k}: нет мест ①②③")
             if num == "2.0" and not exam:
                 if "fx-src" not in b: X("нет строк из Текста: 2.0 — «Найди в тексте» (REGELN, раздел 2)")
                 if rule >= 0 and pos > rule: X("2.0 стоит после 📌, а должно быть до: сначала находка, потом таблица")
-            if num in ("1.2", "2.6"):
+            if pair:
                 E = [txt(x) for x in re.findall(r'<div><span class="n">[a-l]\.</span>(.*?)</div>', b, re.S)]
                 G = len(re.findall(r'<div><span class="n">\d+\.</span>', b))
                 if E:
