@@ -9,7 +9,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from build import FILTER
 SET = json.load(open(os.path.join(HERE, "g3_set.json")))
-MODELS = ["pocket", "qwen_cv", "qwen_cl", "cb"]
+MODELS = os.environ.get("MODELS", "pocket,qwen_cv,qwen_cl,cb").split(",")   # круг 2 (23.12): MODELS=pocket,qwen_cl,v2
+TURN = float(os.environ.get("TURN", "0.45"))   # пауза между репликами диалога, с (дикторы Menschen A2 ≈ 0,9)
 
 def mp3(src, dst):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", FILTER, "-ac", "1", "-ar", "24000", "-b:a", "48k", dst], check=True)
@@ -17,7 +18,7 @@ def mp3(src, dst):
 def concat(wavs, dst):
     with tempfile.TemporaryDirectory() as td:
         sil = os.path.join(td, "s.wav")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", "0.45", sil], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", str(TURN), sil], check=True)
         parts = []
         for i, w in enumerate(wavs):
             p = os.path.join(td, f"{i}.wav")

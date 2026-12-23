@@ -1,65 +1,16 @@
 [
  {
-  "name": "de_mlsc1593",
+  "name": "v2_de",
   "tl": "de",
-  "refs": "tools/voice/g3_ref/cand/de_mlsc1593",
-  "list": "tools/voice/g3_lists/de_f.json",
+  "refs": "tools/voice/g3_ref/v2",
+  "list": "tools/voice/g3_lists/de_all.json",
   "dot": ""
  },
  {
-  "name": "de_mlsc5934",
-  "tl": "de",
-  "refs": "tools/voice/g3_ref/cand/de_mlsc5934",
-  "list": "tools/voice/g3_lists/de_f.json",
-  "dot": ""
- },
- {
-  "name": "de_mlsc8325",
-  "tl": "de",
-  "refs": "tools/voice/g3_ref/cand/de_mlsc8325",
-  "list": "tools/voice/g3_lists/de_f.json",
-  "dot": ""
- },
- {
-  "name": "de_mlsc4730",
-  "tl": "de",
-  "refs": "tools/voice/g3_ref/cand/de_mlsc4730",
-  "list": "tools/voice/g3_lists/de_f.json",
-  "dot": ""
- },
- {
-  "name": "de_alba_dot",
-  "tl": "de",
-  "refs": "tools/voice/g3_ref/cand/de_alba",
-  "list": "tools/voice/g3_lists/de_f.json",
-  "dot": "qwen_cl"
- },
- {
-  "name": "de_mlsc5934_dot",
-  "tl": "de",
-  "refs": "tools/voice/g3_ref/cand/de_mlsc5934",
-  "list": "tools/voice/g3_lists/de_f.json",
-  "dot": "qwen_cl"
- },
- {
-  "name": "de_thorsten",
-  "tl": "de",
-  "refs": "tools/voice/g3_ref/cand/de_thorsten",
-  "list": "tools/voice/g3_lists/de_m.json",
-  "dot": ""
- },
- {
-  "name": "de_th2",
-  "tl": "de",
-  "refs": "tools/voice/g3_ref/cand/de_th2",
-  "list": "tools/voice/g3_lists/de_m.json",
-  "dot": ""
- },
- {
-  "name": "de_th2s85",
-  "tl": "de",
-  "refs": "tools/voice/g3_ref/cand/de_th2s85",
-  "list": "tools/voice/g3_lists/de_m.json",
+  "name": "v2_en",
+  "tl": "en",
+  "refs": "tools/voice/g3_ref/v2",
+  "list": "tools/voice/g3_lists/en_all.json",
   "dot": ""
  }
 ]

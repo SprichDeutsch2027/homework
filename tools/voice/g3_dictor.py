@@ -1,7 +1,9 @@
 # Sprich-Stimme, Г3+: «как диктор» — темп и паузы готовой озвучки под уровень (A1 / A2 / B1+), по целям prosody_targets.json (дикторы Menschen).
 #   python3 tools/voice/g3_dictor.py IN.wav OUT.wav --tl de --level A1 --voice f   → один файл
 #   python3 tools/voice/g3_dictor.py --dir OUT/qwen_cl --to OUT/qwen_cl_d --levels g3   → набор пробы (уровни фраз — из g3_set.json; C1/B2 → цель B1)
-# Шаги: 1) темп — слоги/с внутри фраз (g3_prosody.analyse) → множитель = цель / замер, в пределах 0,72…1,05; растяжение без изменения высоты
+# С 23.12 (по пробе): темп — постоянный множитель уровня TEMPO (A1 0,85, A2 0,90, B1+ 1,00): замер по одной фразе слишком шумный
+#   (у похожих реплик 3,1 и 6,0 слога/с), а множитель на каждую фразу делает речь рваной. PER_UTT=1 — прежний способ (по замеру).
+# Шаги (прежний способ): 1) темп — слоги/с внутри фраз (g3_prosody.analyse) → множитель = цель / замер, в пределах 0,72…1,05; растяжение без изменения высоты
 #          (ffmpeg rubberband, формант сохраняется; нет rubberband — atempo); 2) паузы ≥ 0,25 с между фразами — удлиняются до цели уровня (pause_med),
 #          короче 0,25 с (запятые, вдохи) — не трогаются. Отдельные слова (одна фраза < 1 с) — без изменений.
 import argparse, json, os, subprocess, sys, tempfile
@@ -11,6 +13,7 @@ import g3_prosody as gp
 T = json.load(open(os.path.join(HERE, "prosody_targets.json")))["levels"]
 LEVEL = {"A1": "A1", "A2": "A2", "B1": "B1", "B2": "B1", "C1": "B1", "C2": "B1"}
 _RB = None
+TEMPO = {"A1": 0.85, "A2": 0.90, "B1": 1.00}
 
 def has_rb():
     global _RB
@@ -54,7 +57,8 @@ def shape(a, sr, tl, level, voice):
     if not r or not r["phrases"] or (len(r["phrases"]) == 1 and r["phrases"][0]["d"] < 1.0):
         info["skip"] = "слово"; return a, info
     rate = sum(p["syl"] for p in r["phrases"]) / sum(p["d"] for p in r["phrases"])
-    k = float(np.clip(tgt / rate, 0.72, 1.05)); b = stretch(np.asarray(a, np.float32), sr, k)
+    k = float(np.clip(tgt / rate, 0.72, 1.05)) if os.environ.get("PER_UTT") else TEMPO[LEVEL.get(level, "A2")]
+    b = stretch(np.asarray(a, np.float32), sr, k)
     out, pos, added = [], 0, 0.0
     for s, e in gaps(b, sr):
         g = e - s

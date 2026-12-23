@@ -20,3 +20,7 @@
 Второй голос в каждой папке — прежний (DE м — Thorsten-Voice, EN ж — LJSpeech).
 | de_mlsc* | женский DE, обрезан по концу предложения | те же записи MLS (CC-BY 4.0); текст — транскрипт MLS с регистром и пунктуацией по Whisper (23.12) |
 | de_th2, de_th2s85 | мужской DE, два предложения с паузой (s85 — замедлен до 0,85) | Thorsten-Voice TV-24kHz-Neutral, CC-BY 4.0 |
+
+## v2 (выбор 23.12 по g3_eval.py: произношение + близость к дикторам Menschen)
+
+DE ж — de_mlsc8325 (MLS, CC-BY 4.0), DE м — de_th2 (Thorsten-Voice, CC-BY 4.0), EN ж — LJSpeech (общественное достояние), EN м — en_ltts3752a (LibriTTS-R, CC-BY 4.0).
