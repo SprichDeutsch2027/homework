@@ -5,12 +5,12 @@
    python3 tools/voice/exs.py index          → words/audio/<язык>/ex.json — список записей для say.js (после добавления mp3)
    python3 tools/voice/exs.py de 3 10 OUT    → часть 3 из 10 в папку OUT (GitHub Actions: .github/workflows/voice-exs.yml, запуск — правка tools/voice/exs_run.txt в ветке feat/…)
 Файл: words/audio/<язык>/ex/<cyrb53(ключ)>.mp3 (ключ — vkey, как у словаря), 64 кбит/с. Голос — нынешний голос сайта (voices.json), женский и мужской поровну.
-Проверка: Whisper small слышит то же предложение (≥ 0,9; до 4 дублей), нет лишнего звука после паузы в конце, темп 1,6–5,5 слога/с. Не прошло — файла нет, тренажёр скажет голосом браузера.
+Проверка: Whisper small слышит то же предложение (≥ 0,9; до 4 дублей), нет лишнего звука после паузы в конце, темп 1,6–9 слогов/с (быстрее 6,6 — замедляем до 6,2). Не прошло — файла нет, тренажёр скажет голосом браузера.
 Готовые записи отмечает tools/ex_build.py (7-е поле примера)."""
 import difflib, glob, json, os, re, subprocess, sys, tempfile, time
 HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(HERE, "..", ".."); sys.path.insert(0, HERE)
 from lex import cyrb53, vkey
-LIM = {"de": {"0": 4, "A1": 4, "A2": 3}, "en": {"0": 4, "A1": 4}}
+LIM = {"de": {"0": 4, "A1": 4, "A2": 3}, "en": {"0": 4, "A1": 4, "A2": 2}}
 ART = re.compile(r"^(der|die|das|to|the|an?)\s+", re.I)
 
 def mklist():
@@ -50,7 +50,12 @@ def tail(a, sr, gap=.24):       # короткий звук (< 0,5 с) посл�
     return (run[-2][-1] + 6) * .01 if len(run) > 1 and len(run[-1]) < 50 else None
 
 NUM = {"de": "null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf".split(), "en": "zero one two three four five six seven eight nine ten eleven twelve".split()}
-def norm(s, tl): return re.sub(r"[^a-z0-9äöü]", "", re.sub(r"\b(\d+)\b", lambda m: NUM[tl][int(m[1])] if int(m[1]) < 13 else m[1], s.lower()).replace("ß", "ss"))
+def num(m, tl):     # Whisper пишет числа цифрами: «dreißig» → «30», «75.», «7,35»
+    try:
+        from num2words import num2words
+        return num2words(int(m[1]), lang=tl, to="ordinal" if m[2] else "cardinal") + ("" if not m[2] else " ")
+    except Exception: return NUM[tl][int(m[1])] if int(m[1]) < 13 else m[1]
+def norm(s, tl): return re.sub(r"[^a-z0-9äöü]", "", re.sub(r"\b(\d+)(\.(?= \w)|st\b|nd\b|rd\b|th\b)?", lambda m: num(m, tl), s.lower()).replace("ß", "ss"))
 
 def main(lst, i, n, out):
     tl = lst[:2]; word = lst.endswith("w")
@@ -65,13 +70,13 @@ def main(lst, i, n, out):
             if len(idx) < sr * .2: continue
             a = a[max(0, idx[0] - int(.04 * sr)):idx[-1] + int(.1 * sr)]; c = tail(a, sr, .16 if word else .24)
             if c: a = a[:int(c * sr)].copy(); m = int(.03 * sr); a[-m:] *= np.linspace(1, 0, m)
-            x = ss.resample_poly(a, 16000, sr).astype(np.float32); heard = " ".join(s.text for s in wm.transcribe(x, language=tl, beam_size=5, condition_on_previous_text=False)[0]); sim = difflib.SequenceMatcher(None, norm(heard, tl), want, autojunk=False).ratio(); rate = syl / (len(a) / sr); ok = 1.6 <= rate <= 7; q = (ok, not c, sim)
+            x = ss.resample_poly(a, 16000, sr).astype(np.float32); heard = " ".join(s.text for s in wm.transcribe(x, language=tl, beam_size=5, condition_on_previous_text=False)[0]); sim = difflib.SequenceMatcher(None, norm(heard, tl), want, autojunk=False).ratio(); rate = syl / (len(a) / sr); ok = 1.6 <= rate <= 9; q = (ok, not c, sim)
             if ok and sim >= .97 and not c: best = (q, a, sr, heard, rate); break
             if not best or (ok, sim - (.03 if c else 0)) > (best[0][0], best[0][2] - (0 if best[0][1] else .03)): best = (q, a, sr, heard, rate)
         good = bool(best and best[0][0] and best[0][2] >= .9); rep.append([h, text, sx, round(best[0][2], 3) if best else 0, round(best[4], 1) if best else 0, "" if good else "ПРОПУСК: " + (best[3] if best else "")])
         if good:
             with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
-                sf.write(tmp.name, best[1], best[2]); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp.name, "-af", FILTER, "-ac", "1", "-ar", "24000", "-c:a", "libmp3lame", "-b:a", "64k", f"{out}/{h}.mp3"], check=True)
+                sf.write(tmp.name, best[1], best[2]); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp.name, "-af", (f"atempo={max(.75, 6.2 / best[4]):.3f}," if best[4] > 6.6 else "") + FILTER, "-ac", "1", "-ar", "24000", "-c:a", "libmp3lame", "-b:a", "64k", f"{out}/{h}.mp3"], check=True)
         if z % 20 == 19: print(tl, i, z + 1, "/", len(L), round(time.time() - t0), "с, пропущено", sum(1 for r in rep if r[5]), flush=True)
     json.dump(rep, open(f"{out}/rep_{lst}_{i}.json", "w"), ensure_ascii=False)
 
