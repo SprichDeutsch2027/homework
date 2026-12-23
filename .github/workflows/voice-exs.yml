@@ -17,26 +17,20 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { tl: de, n: 3, i: 0 }
-          - { tl: de, n: 3, i: 1 }
-          - { tl: de, n: 3, i: 2 }
-          - { tl: en, n: 6, i: 0 }
-          - { tl: en, n: 6, i: 1 }
-          - { tl: en, n: 6, i: 2 }
-          - { tl: en, n: 6, i: 3 }
-          - { tl: en, n: 6, i: 4 }
-          - { tl: en, n: 6, i: 5 }
-          - { tl: dew, n: 10, i: 0 }
-          - { tl: dew, n: 10, i: 1 }
-          - { tl: dew, n: 10, i: 2 }
-          - { tl: dew, n: 10, i: 3 }
-          - { tl: dew, n: 10, i: 4 }
-          - { tl: dew, n: 10, i: 5 }
-          - { tl: dew, n: 10, i: 6 }
-          - { tl: dew, n: 10, i: 7 }
-          - { tl: dew, n: 10, i: 8 }
-          - { tl: dew, n: 10, i: 9 }
-          - { tl: enw, n: 1, i: 0 }
+          - { tl: dex, n: 6, i: 0 }
+          - { tl: dex, n: 6, i: 1 }
+          - { tl: dex, n: 6, i: 2 }
+          - { tl: dex, n: 6, i: 3 }
+          - { tl: dex, n: 6, i: 4 }
+          - { tl: dex, n: 6, i: 5 }
+          - { tl: enx, n: 5, i: 0 }
+          - { tl: enx, n: 5, i: 1 }
+          - { tl: enx, n: 5, i: 2 }
+          - { tl: enx, n: 5, i: 3 }
+          - { tl: enx, n: 5, i: 4 }
+          - { tl: dexw, n: 2, i: 0 }
+          - { tl: dexw, n: 2, i: 1 }
+          - { tl: enxw, n: 1, i: 0 }
     steps:
       - uses: actions/checkout@v4
         with:
