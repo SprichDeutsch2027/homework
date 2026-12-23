@@ -1,0 +1,30 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de47_U7_part3_0",
+   "s": "Das nehme ich, danke!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de47_U7_part3_1",
+   "s": "Lauras Weihnachtsbaum verliert schon alle Nadeln.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de47_U7_part3_2",
+   "s": "Das Paket für Jans Freundin kommt erst im Januar.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de47_U7_part3_3",
+   "s": "Beim Bleigießen bekommt Paul nur eine Kugel.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de47_U7_part3_4",
+   "s": "Leos Rat: „Das bringt Pech!",
+   "src": "part3.html"
+  }
+ ]
+}
