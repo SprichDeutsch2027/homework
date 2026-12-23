@@ -964,18 +964,18 @@
     refreshIce();
     const P = (S.peers[S.via] && S.peers[S.via].open && !S.peers[S.via].destroyed) ? S.peers[S.via] : openPeers()[0];
     if (!P) { const re = Object.values(S.peers).some(p => p && !p.destroyed && !p.open && !p.disconnected);   // сервер как раз переподключается — проверим скоро
-      S.dialT = setTimeout(dial, re ? 300 : 2000); return }
+      try { netDial("w") } catch (e) { } S.dialT = setTimeout(dial, re ? 300 : 2000); return }
     S.via = S.kinds.find(x => S.peers[x] === P) || S.via;
     if (S.call && S.live) return;
     if (S.call && Date.now() - (S.dialAt || 0) < 4000 && S.call.provider && S.call.provider.open && !S.call.provider.disconnected) {   // дозвон уже идёт — не начинать заново
       S.dialT = setTimeout(dial, 4000 - (Date.now() - S.dialAt)); return }
     if (S.call) { const o = S.call; S.call = null; try { o.close() } catch (e) { } }
     if (S.conn) { const o = S.conn; S.conn = null; try { o.close() } catch (e) { } }
-    relayPick(); S.dialAt = Date.now(); mlog(`звоню через ${S.via}${S.relay ? " (только TURN)" : ""}`);
+    relayPick(); S.dialAt = Date.now(); try { netDial("n") } catch (e) { } mlog(`звоню через ${S.via}${S.relay ? " (только TURN)" : ""}`);
     const c = S.call = P.call(TID(), S.local, VOC); if (!c) { S.dialT = setTimeout(dial, 3000); return }
     wireCall(c);
     S.conn = P.connect(TID(), { reliable: true }); if (S.conn) { S.conn._at = Date.now(); wireConn(S.conn) }
-    S.dialT = setTimeout(() => { if (S.call === c && !(c.peerConnection && okState(c.peerConnection))) { if (navigator.onLine !== false) S.failN = (S.failN || 0) + 1;   // не соединилось за 15 с — заново
+    S.dialT = setTimeout(() => { if (S.call === c && !(c.peerConnection && okState(c.peerConnection))) { try { netDial("f") } catch (e) { } if (navigator.onLine !== false) S.failN = (S.failN || 0) + 1;   // не соединилось за 15 с — заново
       if (S.live) { S.failCnt = true; lost(undefined, "nolink15"); S.failCnt = false } else dial() } }, 15000);                    // (S.live ставит уже приход описания видео, а путь мог так и не подняться)
   }
 
@@ -998,7 +998,7 @@
       else if (st === "disconnected") { if (!S.discAt) S.discAt = Date.now(); else if (Date.now() - S.discAt > 7000) lost(undefined, "ice_disc7"); if (S.live) warn(t("lost")) }
       rxWatch(c); if (S.role === "s") dataWatch(c);
       if (S.role === "s" && !S.live && !pc.remoteDescription && S.dialAt && Date.now() - S.dialAt > Math.min(6000, 2000 + 1000 * (S.reoN || 0))) {   // ответа нет 2 с (обычно < 1 с):
-        S.reoN = (S.reoN || 0) + 1; S.dialAt = 0; S.call = null; try { c.close() } catch (e) { }          // предложение ушло в «висящее» соединение — ещё раз (ждём 2, 3, 4… 6 с)
+        try { netDial("f") } catch (e) { } S.reoN = (S.reoN || 0) + 1; S.dialAt = 0; S.call = null; try { c.close() } catch (e) { }          // предложение ушло в «висящее» соединение — ещё раз (ждём 2, 3, 4… 6 с)
         if (S.conn) { const d = S.conn; S.conn = null; try { d.close() } catch (e) { } } dial() }
     }, 500);
     setTimeout(() => capBitrate(c), 3000);
@@ -1319,6 +1319,7 @@
     else if (m.t === "clk") clkRecv(m)                               // ⏱ часы урока
     else if (m.t === "net" && S.role === "t") { const n = netClean(m.n); if (n) { NM.peer = n; NM.peerAt = Date.now() } }      // 🩺 замеры связи ученика
     else if (m.t === "netd" && S.role === "t") { const d = m.d && typeof m.d === "object" ? m.d : {}; boxEv({ ev: "drop_s", ago: Math.round((Date.now() - (+d.at || Date.now())) / 1000), st: String(d.st || "").slice(0, 16), on: d.on !== false, nev: d.ev && typeof d.ev === "object" ? { ty: String(d.ev.ty || "").slice(0, 12), ago: Math.round((Date.now() - (+d.ev.at || 0)) / 1000) } : null, me: netClean(d.me),
+      dl: d.dl && typeof d.dl === "object" ? { n: Math.min(9999, +d.dl.n || 0), w: Math.min(99999, +d.dl.w || 0), f: Math.min(9999, +d.dl.f || 0), s1: isFinite(+d.dl.s1) ? Math.max(-1, Math.min(3600, Math.round(+d.dl.s1))) : -1, r: d.dl.r ? 1 : 0 } : null,   // 23.12: как шёл перезвон (netDial)
       cause: String(d.cause || "").slice(0, 16), ice: String(d.ice || "").slice(0, 16), rxs: isFinite(+d.rxs) ? Math.max(-1, Math.min(3600, +d.rxs)) : -1 }) }
     else if (m.t === "rxg" && S.role === "t") boxEv({ ev: "rx_gap", ms: Math.max(0, Math.min(60000, Math.round(+m.ms) || 0)) })   // 19.12: у ученика 2–4 с не было пакетов, но связь вернулась сама
     else if (m.t === "pos" && S.role === "t") { if (S.sPage && m.u) { S.sPage.u = String(m.u); S.sPage.pos = m.pos || null } }
@@ -1855,9 +1856,15 @@
     const sAge = NM.peerAt ? Math.round((Date.now() - NM.peerAt) / 1000) : -1;
     const x = { cause: why || "", ice: pc ? String(pc.iceConnectionState || "") : "", rxs: c && c._rxAt ? Math.round((Date.now() - c._rxAt) / 100) / 10 : -1, cch: (NM.ccH || []).slice(-3) };
     if (S.role === "t") boxEv(Object.assign({ ev: "drop", st, on: navigator.onLine, sa: sAge, why: NM.why, me: NM.me, s: NM.peer }, x));
-    else NM.drop = Object.assign({ at: Date.now(), st, on: navigator.onLine, ev: NM.netEv && Date.now() - NM.netEv.at < 60000 ? NM.netEv : null, me: NM.me }, x);
+    else { const pd = NM.drop; NM.drop = Object.assign({ at: Date.now(), st, on: navigator.onLine, ev: NM.netEv && Date.now() - NM.netEv.at < 60000 ? NM.netEv : null, me: NM.me }, x); if (pd && pd.dl) NM.drop.dl = pd.dl }
     NM.prev = null; NM.peerAt = 0; NM.peer = null; NM.whyN = {}; NM.hist = []; NM.ccH = [];
   }
+  /* 23.12 (контроль связи 23.12: 5 из 5 обрывов ice_disc7 за 18–23.12 — связь вернулась через 30–586 с, всего 1338 с; после close / rx — 35 из 35 за секунды.
+     Ученик начинает перезвон сразу (drop_s ago 622 → перезвон в 17:54:09, на связи — в 18:04:18), а почему дозвон шёл минуты — в журнале не видно.)
+     Только запись: сколько раз ученик звонил (n), ждал сервер знакомства (w), дозвон не поднялся за 15 с или без ответа (f), через сколько секунд после обрыва
+     первый настоящий звонок (s1), последний звонок — только через TURN (r). Уходит преподавателю с ev "drop_s" полем dl. */
+  function netDial(k) { const d = NM.drop; if (!d) return; const x = d.dl = d.dl || { n: 0, w: 0, f: 0, s1: -1, r: 0 }; x[k]++;
+    if (k === "n") { if (x.s1 < 0) x.s1 = Math.round((Date.now() - d.at) / 1000); x.r = S.relay ? 1 : 0 } }
   function netFmt(n) {
     if (!n) return ""; const a = [`${n.r} ${t("qMs")}`];
     if (n.li > 0 || n.lo > 0) a.push(`${nt("dn")}${Math.max(0, n.li)}% ${nt("up")}${Math.max(0, n.lo)}%`);
