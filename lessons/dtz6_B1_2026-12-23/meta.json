@@ -1,0 +1,290 @@
+{
+ "slug": "dtz6_B1_2026-12-23",
+ "date": "2026-12-23",
+ "date_h": "23.12.2026",
+ "id": "dtz6",
+ "level": "B1",
+ "title": "Mit Bus & Bahn · DTZ урок 6",
+ "stufe": "DTZ B1 · S1",
+ "lang": "uk",
+ "part1": true,
+ "words": [
+  {
+   "w": "die Haltestelle",
+   "f": "die Haltestellen",
+   "tr": "зупинка",
+   "ex": "Die Haltestelle ist vor dem Rathaus.",
+   "ext": "Зупинка — перед ратушею.",
+   "k": "c"
+  },
+  {
+   "w": "die Linie",
+   "f": "die Linien",
+   "tr": "лінія, маршрут",
+   "ex": "Welche Linie fährt zum Bahnhof?",
+   "ext": "Який маршрут іде до вокзалу?",
+   "k": "c"
+  },
+  {
+   "w": "die Richtung",
+   "f": "die Richtungen",
+   "tr": "напрямок",
+   "ex": "Der Bus fährt in Richtung Zentrum.",
+   "ext": "Автобус їде в напрямку центру.",
+   "k": "c"
+  },
+  {
+   "w": "der Fahrplan",
+   "f": "die Fahrpläne",
+   "tr": "розклад руху",
+   "ex": "Der Fahrplan ist neu.",
+   "ext": "Розклад новий.",
+   "k": "c"
+  },
+  {
+   "w": "der Fahrkartenautomat",
+   "f": "die Fahrkartenautomaten",
+   "tr": "автомат із продажу квитків",
+   "ex": "Wo ist hier ein Fahrkartenautomat?",
+   "ext": "Де тут автомат із квитками?",
+   "k": "c"
+  },
+  {
+   "w": "die Monatskarte",
+   "f": "die Monatskarten",
+   "tr": "місячний проїзний",
+   "ex": "Meine Monatskarte kostet 49 Euro.",
+   "ext": "Мій місячний проїзний коштує 49 євро.",
+   "k": "c"
+  },
+  {
+   "w": "umsteigen",
+   "f": "steigt um, ist umgestiegen",
+   "tr": "пересідати, робити пересадку",
+   "ex": "Ich steige am Marktplatz um.",
+   "ext": "Я пересідаю на Ринковій площі.",
+   "k": "c"
+  },
+  {
+   "w": "aussteigen",
+   "f": "steigt aus, ist ausgestiegen",
+   "tr": "виходити (з транспорту)",
+   "ex": "Wir steigen hier aus.",
+   "ext": "Ми тут виходимо.",
+   "k": "c"
+  },
+  {
+   "w": "verpassen",
+   "f": "hat verpasst (+ Akk.)",
+   "tr": "пропустити, запізнитися на",
+   "ex": "Ich habe den Zug verpasst.",
+   "ext": "Я запізнилася на потяг.",
+   "k": "c"
+  },
+  {
+   "w": "die Verspätung",
+   "f": "die Verspätungen",
+   "tr": "запізнення",
+   "ex": "Der Bus hat Verspätung.",
+   "ext": "Автобус запізнюється.",
+   "k": "c"
+  },
+  {
+   "w": "ausfallen",
+   "f": "fällt aus, ist ausgefallen",
+   "tr": "не відбутися, бути скасованим",
+   "ex": "Mein Zug fällt heute aus.",
+   "ext": "Мій потяг сьогодні скасовано.",
+   "k": "c"
+  },
+  {
+   "w": "das Gleis",
+   "f": "die Gleise",
+   "tr": "колія",
+   "ex": "Der Zug steht auf Gleis 7.",
+   "ext": "Потяг стоїть на сьомій колії.",
+   "k": "c"
+  },
+  {
+   "w": "die Anzeigetafel",
+   "f": "die Anzeigetafeln",
+   "tr": "інформаційне табло",
+   "ex": "Die Anzeigetafel hängt über dem Eingang.",
+   "ext": "Табло висить над входом.",
+   "k": "c"
+  },
+  {
+   "w": "die Durchsage",
+   "f": "die Durchsagen",
+   "tr": "оголошення (через гучномовець)",
+   "ex": "Hast du die Durchsage gehört?",
+   "ext": "Ти чула оголошення?",
+   "k": "c"
+  },
+  {
+   "w": "reservieren",
+   "f": "hat reserviert",
+   "tr": "резервувати, бронювати",
+   "ex": "Ich reserviere zwei Plätze.",
+   "ext": "Я резервую два місця.",
+   "k": "c"
+  },
+  {
+   "w": "direkt",
+   "tr": "прямо, без пересадки",
+   "ex": "Der Zug fährt direkt nach Bonn.",
+   "ext": "Потяг їде прямо до Бонна.",
+   "k": "s"
+  },
+  {
+   "w": "gültig",
+   "tr": "дійсний",
+   "ex": "Das Ticket ist heute gültig.",
+   "ext": "Квиток сьогодні дійсний.",
+   "k": "s"
+  },
+  {
+   "w": "die Endstation",
+   "f": "die Endstationen",
+   "tr": "кінцева зупинка",
+   "ex": "Wir fahren bis zur Endstation.",
+   "ext": "Ми їдемо до кінцевої.",
+   "k": "s"
+  },
+  {
+   "w": "kontrollieren",
+   "f": "hat kontrolliert",
+   "tr": "перевіряти",
+   "ex": "Der Mann kontrolliert die Tickets.",
+   "ext": "Чоловік перевіряє квитки.",
+   "k": "s"
+  },
+  {
+   "w": "der Anschluss",
+   "f": "die Anschlüsse",
+   "tr": "пересадка, стиковка",
+   "ex": "Ich habe in Köln Anschluss nach Bonn.",
+   "ext": "У Кельні в мене пересадка на Бонн.",
+   "k": "s"
+  },
+  {
+   "w": "die Strafe",
+   "f": "die Strafen",
+   "tr": "штраф, покарання",
+   "ex": "Ohne Ticket zahlt man eine Strafe.",
+   "ext": "Без квитка платять штраф.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "sec": "goethe",
+ "words2": [
+  {
+   "w": "die Haltestelle",
+   "uk": "зупинка",
+   "ru": "остановка"
+  },
+  {
+   "w": "die Linie",
+   "uk": "лінія, маршрут",
+   "ru": "линия, маршрут"
+  },
+  {
+   "w": "die Richtung",
+   "uk": "напрямок",
+   "ru": "направление"
+  },
+  {
+   "w": "der Fahrplan",
+   "uk": "розклад руху",
+   "ru": "расписание движения"
+  },
+  {
+   "w": "der Fahrkartenautomat",
+   "uk": "автомат із продажу квитків",
+   "ru": "автомат по продаже билетов"
+  },
+  {
+   "w": "die Monatskarte",
+   "uk": "місячний проїзний",
+   "ru": "месячный проездной"
+  },
+  {
+   "w": "umsteigen",
+   "uk": "пересідати, робити пересадку",
+   "ru": "пересаживаться, делать пересадку"
+  },
+  {
+   "w": "aussteigen",
+   "uk": "виходити (з транспорту)",
+   "ru": "выходить (из транспорта)"
+  },
+  {
+   "w": "verpassen",
+   "uk": "пропустити, запізнитися на",
+   "ru": "пропустить, опоздать на"
+  },
+  {
+   "w": "die Verspätung",
+   "uk": "запізнення",
+   "ru": "опоздание"
+  },
+  {
+   "w": "ausfallen",
+   "uk": "бути скасованим, не відбутися",
+   "ru": "быть отменённым, не состояться"
+  },
+  {
+   "w": "das Gleis",
+   "uk": "колія",
+   "ru": "путь (на вокзале)"
+  },
+  {
+   "w": "die Anzeigetafel",
+   "uk": "інформаційне табло",
+   "ru": "информационное табло"
+  },
+  {
+   "w": "die Durchsage",
+   "uk": "оголошення через гучномовець",
+   "ru": "объявление по громкой связи"
+  },
+  {
+   "w": "reservieren",
+   "uk": "резервувати, бронювати",
+   "ru": "резервировать, бронировать"
+  },
+  {
+   "w": "direkt",
+   "uk": "прямо, без пересадки",
+   "ru": "прямо, без пересадки"
+  },
+  {
+   "w": "gültig",
+   "uk": "дійсний",
+   "ru": "действительный"
+  },
+  {
+   "w": "die Endstation",
+   "uk": "кінцева зупинка",
+   "ru": "конечная остановка"
+  },
+  {
+   "w": "kontrollieren",
+   "uk": "перевіряти",
+   "ru": "проверять"
+  },
+  {
+   "w": "der Anschluss",
+   "uk": "пересадка, стиковка",
+   "ru": "пересадка, стыковка"
+  },
+  {
+   "w": "die Strafe",
+   "uk": "штраф, покарання",
+   "ru": "штраф, наказание"
+  }
+ ],
+ "sex": "f"
+}
