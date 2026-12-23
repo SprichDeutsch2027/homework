@@ -10,6 +10,7 @@
 #   python3 tools/voice/g3_synth.py qwen_cl de OUT --list LIST.json   → свой набор: [[id, текст, f|m], …] вместо g3_set.json (замер скорости, Г3+)
 # Хвост (лишний звук после паузы, Г2): у клона Qwen3 и готовых голосов — новая попытка (до TRIES, по умолчанию 3), иначе обрезка с затуханием 30 мс.
 #   Только для отдельных слов (≤ 2 слов): во фразе звук после паузы — это следующее предложение (23.12: «Gern geschehen. Gute Reise!» обрезалось до «Gern geschehen»).
+# Вопрос «да / нет» (needs_rise): дубль без подъёма голоса в конце (< 2 полутонов, final_rise) получает штраф 0,10 — выбирается дубль с подъёмом.
 # Лучший из дублей (TAKES=N, 23.12): каждую запись озвучить до N раз и оставить ту, что распознаватель звуков (Г2) слышит ближе всего
 #   к нашей транскрипции (слова — words/data/ipa, фразы — espeak-ng); идеальный дубль — сразу дальше. В meta — per каждого дубля.
 # Выход: OUT/<модель>/<id>.wav (24 кГц моно) + OUT/<модель>/meta_<язык>.json (id, текст, голос, секунды синтеза, длина звука).
@@ -49,6 +50,25 @@ def norm(a):
     a = np.asarray(a, np.float32).squeeze()
     m = float(np.abs(a).max() or 1); return a / m * 0.89 if m > 0.89 else a
 
+WQ = {"de": r"^(wer|wen|wem|wessen|was|wo|wohin|woher|wann|warum|wieso|weshalb|wie|welch\w*|womit|wofür|worüber|wozu)\b",
+      "en": r"^(who|whom|whose|what|where|when|why|how|which)\b"}
+
+def needs_rise(tl, text):
+    """вопрос «да / нет» (последнее предложение кончается на «?» и не начинается с вопросительного слова) — в конце голос должен подниматься."""
+    import re
+    s = re.split(r"(?<=[.!?])\s+", text.strip())[-1].strip("„“\"' ")
+    return s.endswith("?") and not re.match(WQ[tl], s.lower()) and not s.lower().endswith(("oder?", "nicht?", "ja?", "right?"))
+
+def final_rise(a, sr):
+    """подъём высоты в конце, полутоны: p90 последних 25 звонких кадров против медианы остального (Praat)."""
+    import parselmouth
+    from scipy.signal import resample_poly
+    x = resample_poly(np.asarray(a, np.float64), 16000, sr) if sr != 16000 else np.asarray(a, np.float64)
+    f0 = parselmouth.Sound(x, sampling_frequency=16000).to_pitch_ac(time_step=0.01, pitch_floor=70, pitch_ceiling=450).selected_array["frequency"]
+    v = np.where(f0 > 0)[0]
+    if len(v) < 30: return 0.0
+    return float(12 * np.log2(np.percentile(f0[v[-25:]], 90) / np.median(f0[v[:-25]])))
+
 class Verifier:
     """распознаватель звуков Г2 (g2_check.Rec) + эталон: слово — наша транскрипция (words/data/ipa), фраза — espeak-ng."""
     def __init__(self, tl):
@@ -65,7 +85,11 @@ class Verifier:
             ipas = ([str(z) for z in v] if isinstance(v, list) else [str(v)]) if v else [self.p.ref_ipa(self.tl, text).replace(" ", "")]
             return self.g.score(self.tl, ipas, heard)[0][0]
         r = self.p.seq(self.tl, self.p.ref_ipa(self.tl, text)); h = self.p.seq(self.tl, heard.replace(" ", ""))
-        return self.g.lev(r, h) / max(1, len(r))
+        per = self.g.lev(r, h) / max(1, len(r))
+        if needs_rise(self.tl, text):          # 23.12: вопрос «да / нет» без подъёма в конце — штраф (как 0,10 PER), дубль с подъёмом лучше
+            self.last_rise = final_rise(a, sr)
+            if self.last_rise < 2.0: per += 0.10
+        return per
 
 def tail16(a, sr):
     """хвост по tail() из lex.py (на 16 кГц)."""
@@ -147,7 +171,7 @@ def main():
                     a = cut_tail(a, sr, tl_); cut = tl_[0]
                 per = ver.per(text, a, sr) if ver else 0.0; pers.append(round(per, 3))
                 if best is None or per < best[0]: best = (per, a, sr, n_try, cut)
-                if per <= (0.0 if word else 0.02): break
+                if per <= (0.0 if word else 0.02): break      # при штрафе за вопрос без подъёма per ≥ 0,10 — дубли продолжаются
             per, a, sr, n_try, cut = best
         except Exception as e:
             print("ОШИБКА", iid, e, flush=True); meta[iid] = {"text": text, "voice": v, "error": str(e)[:300]}; continue
