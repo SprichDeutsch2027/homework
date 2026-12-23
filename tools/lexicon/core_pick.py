@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Лексика к уроку сверх пулов темы (22.12, правка №13; 23.12 — сочетания и слова-связки, правка №20).
+"""Лексика к уроку сверх пулов темы (22.12, правка №13; 23.12 — сочетания и слова-связки, правка №20; вечером — общие слова).
   python3 core_pick.py --topic 88 --level A2 --lesson 12      → ядро учебников темы, сочетания темы, связки урока, блок темы
   python3 core_pick.py --lang en --level A2 --lesson 12       → связки урока (у английских тем своих списков здесь нет)
 Файлы рядом: core_textbook_de.txt (ядро Menschen / Spektrum / Akademie, которого нет в пулах файла тем), kollok_de.txt (сочетания по темам),
-links_de.txt и links_en.txt (слова-связки), blocks_de.txt (маршрут блоками по три)."""
+links_de.txt и links_en.txt (слова-связки), allgemein_de.txt (частые слова вне тем), blocks_de.txt (маршрут блоками по три)."""
 import argparse, os, re
 H = os.path.dirname(os.path.abspath(__file__)); ORD = {"Starter": 0, "A1": 0, "A2": 1, "B1": 2, "B2": 3, "C1": 3}
 a = argparse.ArgumentParser(); a.add_argument("--topic", type=int, default=0); a.add_argument("--level", default="B1")
@@ -29,6 +29,14 @@ G = [r for r in rows(f"links_{x.lang}.txt") if ORD.get(r[0], 9) == lv]
 if G and x.level != "Starter":
     g = G[(max(x.lesson, 1) - 1) % len(G)]; old = G[(max(x.lesson, 1) - 2) % len(G)]
     print(f"Слова-связки урока: {g[1]} · {g[2]} ({g[3]})" + (f"; вернуть из прошлого урока: {old[1]} · {old[2]}" if x.lesson > 1 else ""))
+A = [r for r in rows("allgemein_de.txt") if ORD.get(r[0], 9) == lv] if x.lang == "de" and x.level != "Starter" else []
+if A:
+    u = max(x.lesson, 1)
+    def three(k): return [A[((k - 1) * 3 + i) % len(A)] for i in range(3)]
+    print("Общие слова урока (сверх коллажа, без ввода и без картинки; каждое — 2 раза: раз в Тексте 1.3 или пунктах Части 2, раз в Части 3): "
+          + "; ".join(f"{r[1]} — {r[2]} / {r[3]}" for r in three(u)))
+    b = [r[1] for k in (u - 1, u - 3) if k > 0 for r in three(k)]
+    if b: print("Вернуть общие слова прошлых уроков (по разу, носителями в Части 2 или 3): " + "; ".join(b))
 if x.lang == "de" and x.topic:
     for l in rows("blocks_de.txt"):
         ids = [int(i) for i in l[2].split("-")]

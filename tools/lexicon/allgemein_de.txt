@@ -1,0 +1,167 @@
+# Общие слова немецкого: не принадлежат ни одной теме, поэтому в пулах файла тем их нет или они стоят в одной-двух темах, а без них не рассказать, не объяснить и не прочитать обычный текст (23.12.2026).
+# Отбор: частые слова (tools/reader/de.freq.json), которых нет в пулах или почти нет, проверены вручную. Сочетания свои.
+# Строка: уровень | слово | сочетание | сочетание. core_pick.py --lesson U даёт 3 слова урока и возвращает слова уроков U−1 и U−3.
+A1 | wichtig | sehr wichtig sein | Das ist mir wichtig.
+A1 | möglich | Ist das möglich? | so schnell wie möglich
+A1 | normal | ganz normal | Das ist hier normal.
+A1 | egal | Das ist mir egal. | egal wann
+A1 | toll | eine tolle Idee | Das klingt toll!
+A1 | besonders | besonders gern | nicht besonders gut
+A1 | überall | überall suchen | überall in der Stadt
+A1 | fast | fast fertig sein | fast jeden Tag
+A1 | ganz | den ganzen Tag | ganz neu
+A1 | wieder | schon wieder | wieder da sein
+A1 | der Moment | Einen Moment, bitte! | im Moment
+A1 | die Sache | eine wichtige Sache | meine Sachen
+A1 | die Idee | eine gute Idee haben | Hast du eine Idee?
+A1 | das Problem | kein Problem | ein Problem haben
+A1 | der Fehler | einen Fehler machen | Mein Fehler!
+A1 | die Hilfe | Hilfe brauchen | Danke für die Hilfe!
+A1 | der Grund | aus diesem Grund | ein guter Grund
+A1 | die Frage | eine Frage stellen | Gute Frage!
+A1 | allein | allein wohnen | ganz allein
+A1 | zusammen | zusammen lernen | alle zusammen
+A1 | genug | genug Zeit haben | Das ist genug.
+A1 | endlich | Endlich Wochenende! | endlich fertig sein
+A1 | einfach | ganz einfach | Komm einfach mit!
+A1 | richtig | richtig gut | Ist das richtig?
+A2 | die Situation | in dieser Situation | eine schwierige Situation
+A2 | die Möglichkeit | die Möglichkeit haben | eine andere Möglichkeit
+A2 | der Unterschied | ein großer Unterschied | Was ist der Unterschied?
+A2 | der Vorteil | einen Vorteil haben | ein Vorteil für alle
+A2 | der Nachteil | der einzige Nachteil | einen Nachteil haben
+A2 | die Gefahr | in Gefahr sein | Es gibt keine Gefahr.
+A2 | die Ordnung | in Ordnung sein | Ordnung machen
+A2 | der Beginn | zu Beginn | der Beginn der Woche
+A2 | die Freude | viel Freude machen | mit Freude
+A2 | die Wut | voller Wut | seine Wut zeigen
+A2 | die Mühe | sich Mühe geben | viel Mühe kosten
+A2 | das Zeichen | ein gutes Zeichen | ein Zeichen geben
+A2 | die Menge | eine Menge Arbeit | jede Menge Leute
+A2 | das Detail | alle Details kennen | bis ins Detail
+A2 | der Blick | auf den ersten Blick | einen Blick auf die Karte werfen
+A2 | der Kreis | im Kreis sitzen | im Kreis der Familie
+A2 | die Höhe | in der Höhe | die Höhe der Miete
+A2 | die Mitte | in der Mitte | Mitte Juni
+A2 | der Rand | am Rand der Stadt | am rechten Rand
+A2 | die Regel | in der Regel | sich an die Regeln halten
+A2 | der Eindruck | einen guten Eindruck machen | mein erster Eindruck
+A2 | das Ergebnis | ein gutes Ergebnis | Was ist das Ergebnis?
+A2 | der Rest | der Rest der Woche | den Rest machen wir morgen
+A2 | die Art | auf diese Art | eine Art Suppe
+A2 | gleichzeitig | gleichzeitig ankommen | zwei Dinge gleichzeitig machen
+A2 | häufig | häufig krank sein | ein häufiger Fehler
+A2 | selten | nur selten | selten Fleisch essen
+A2 | nötig | Das ist nicht nötig. | wenn nötig
+A2 | aktiv | aktiv bleiben | ein aktiver Mensch
+A2 | verschieden | verschiedene Farben | ganz verschieden sein
+A2 | ähnlich | sich ähnlich sehen | so ähnlich wie
+A2 | gemeinsam | gemeinsam kochen | etwas gemeinsam haben
+A2 | sichtbar | gut sichtbar | kaum sichtbar
+A2 | neulich | neulich im Zug | Ich habe ihn neulich getroffen.
+A2 | mindestens | mindestens eine Stunde | mindestens zweimal
+A2 | höchstens | höchstens zehn Euro | höchstens zu zweit
+A2 | nirgends | nirgends finden | Er ist nirgends.
+A2 | bisher | bisher alles gut | bisher noch nie
+A2 | kaum | kaum Zeit haben | kaum zu glauben
+A2 | sorgen für | für Ordnung sorgen | für die Kinder sorgen
+A2 | fehlen | Mir fehlt die Zeit. | Es fehlt ein Stuhl.
+A2 | gehören | Das gehört mir. | Wem gehört das?
+A2 | erreichen | dich nicht erreichen | ein Ziel erreichen
+A2 | sich verändern | sich stark verändern | Alles hat sich verändert.
+B1 | der Begriff | einen Begriff erklären | ein wichtiger Begriff
+B1 | der Gegensatz | im Gegensatz zu mir | ein klarer Gegensatz
+B1 | die Wirkung | eine starke Wirkung haben | keine Wirkung zeigen
+B1 | die Folge | die Folgen tragen | als Folge davon
+B1 | die Ursache | die Ursache suchen | die Ursache des Problems
+B1 | der Sinn | Das macht Sinn. | keinen Sinn haben
+B1 | der Zweck | zu diesem Zweck | seinen Zweck erfüllen
+B1 | das Mittel | ein gutes Mittel gegen Stress | mit allen Mitteln
+B1 | der Bedarf | bei Bedarf | großen Bedarf haben
+B1 | der Aufwand | der Aufwand lohnt sich | viel Aufwand
+B1 | der Schutz | Schutz bieten | zum Schutz der Haut
+B1 | die Ansicht | meiner Ansicht nach | anderer Ansicht sein
+B1 | die Tatsache | eine Tatsache sein | die Tatsache, dass …
+B1 | der Überblick | den Überblick verlieren | sich einen Überblick verschaffen
+B1 | der Zusammenhang | in diesem Zusammenhang | den Zusammenhang verstehen
+B1 | der Zustand | in gutem Zustand | der Zustand der Wohnung
+B1 | die Voraussetzung | die wichtigste Voraussetzung | die Voraussetzungen erfüllen
+B1 | die Verantwortung | die Verantwortung übernehmen | Verantwortung tragen
+B1 | der Einfluss | Einfluss auf etwas haben | unter dem Einfluss
+B1 | die Rolle | eine Rolle spielen | keine Rolle spielen
+B1 | der Abstand | Abstand halten | mit Abstand am besten
+B1 | die Phase | eine schwierige Phase | in dieser Phase
+B1 | die Mischung | eine gute Mischung | eine Mischung aus Alt und Neu
+B1 | die Regelung | eine neue Regelung | eine Regelung finden
+B1 | das Prinzip | im Prinzip ja | aus Prinzip
+B1 | die Haltung | eine klare Haltung | die eigene Haltung ändern
+B1 | die Macht | an der Macht sein | die Macht der Gewohnheit
+B1 | die Freiheit | viel Freiheit haben | sich die Freiheit nehmen
+B1 | das Opfer | Opfer eines Betrugs werden | ein Opfer bringen
+B1 | der Kompromiss | einen Kompromiss finden | ein fauler Kompromiss
+B1 | offensichtlich | offensichtlich falsch | Das ist doch offensichtlich.
+B1 | gegenseitig | sich gegenseitig helfen | gegenseitiges Vertrauen
+B1 | zusätzlich | zusätzliche Kosten | zusätzlich arbeiten
+B1 | jederzeit | jederzeit anrufen | jederzeit möglich
+B1 | mittlerweile | mittlerweile gut Deutsch sprechen | Es ist mittlerweile normal.
+B1 | allmählich | allmählich besser werden | Es wird allmählich dunkel.
+B1 | ursprünglich | der ursprüngliche Plan | ursprünglich aus Kyjiw
+B1 | erneut | erneut versuchen | erneut absagen
+B1 | längst | längst fertig sein | noch längst nicht alles
+B1 | beinahe | beinahe vergessen | beinahe jeden Tag
+B1 | künftig | künftig früher kommen | unsere künftigen Nachbarn
+B1 | hauptsächlich | hauptsächlich online | hauptsächlich am Abend
+B1 | insbesondere | insbesondere für Kinder | insbesondere am Anfang
+B1 | grundsätzlich | grundsätzlich einverstanden sein | eine grundsätzliche Frage
+B1 | merkwürdig | ein merkwürdiges Gefühl | Das finde ich merkwürdig.
+B1 | geeignet | für Anfänger geeignet | ein geeigneter Ort
+B1 | betroffen | davon betroffen sein | alle betroffenen Personen
+B1 | vorhanden | Parkplätze sind vorhanden. | nicht mehr vorhanden
+B1 | gesamt | die gesamte Familie | im gesamten Haus
+B1 | einzeln | jede einzelne Seite | einzeln verpackt
+B1 | betreffen | Das betrifft uns alle. | was das Geld betrifft
+B1 | behaupten | Er behauptet das Gegenteil. | etwas ohne Beweis behaupten
+B1 | überlassen | jemandem die Entscheidung überlassen | Überlass das mir!
+B1 | vermeiden | Streit vermeiden | Fehler vermeiden
+B1 | verhindern | einen Unfall verhindern | Schlimmeres verhindern
+B1 | ermöglichen | jemandem eine Reise ermöglichen | vieles ermöglichen
+B1 | verzichten auf | auf Zucker verzichten | ungern darauf verzichten
+B1 | hinweisen auf | auf ein Problem hinweisen | Darf ich kurz darauf hinweisen?
+B1 | sich lohnen | Das lohnt sich nicht. | Es lohnt sich zu warten.
+B1 | gelingen | Es ist mir gelungen. | Der Kuchen gelingt immer.
+B2 | der Aspekt | ein wichtiger Aspekt | unter diesem Aspekt
+B2 | die Ebene | auf einer anderen Ebene | auf persönlicher Ebene
+B2 | der Verlauf | im Verlauf des Gesprächs | der Verlauf der Krankheit
+B2 | der Umfang | in vollem Umfang | der Umfang der Arbeit
+B2 | das Verfahren | ein neues Verfahren einführen | ein laufendes Verfahren
+B2 | die Umsetzung | die Umsetzung der Idee | bei der Umsetzung helfen
+B2 | die Maßnahme | Maßnahmen ergreifen | eine sinnvolle Maßnahme
+B2 | die Forderung | eine Forderung stellen | auf eine Forderung eingehen
+B2 | der Kern | der Kern des Problems | im Kern richtig sein
+B2 | die Hinsicht | in dieser Hinsicht | in jeder Hinsicht
+B2 | der Maßstab | Maßstäbe setzen | einen strengen Maßstab anlegen
+B2 | der Widerspruch | im Widerspruch dazu stehen | auf Widerspruch stoßen
+B2 | der Zweifel | ohne Zweifel | Zweifel an der Sache haben
+B2 | die Rücksicht | Rücksicht nehmen | ohne Rücksicht auf andere
+B2 | die Lösung | eine Lösung anstreben | die einfachste Lösung
+B2 | der Spielraum | wenig Spielraum haben | Spielraum lassen
+B2 | der Anlass | aus diesem Anlass | ein trauriger Anlass
+B2 | das Schicksal | ein schweres Schicksal | das Schicksal herausfordern
+B2 | wesentlich | wesentlich besser | im Wesentlichen
+B2 | weitgehend | weitgehend unbekannt | sich weitgehend einig sein
+B2 | erheblich | erhebliche Kosten | erheblich teurer
+B2 | eindeutig | eine eindeutige Antwort | eindeutig zu viel
+B2 | unmittelbar | unmittelbar danach | in unmittelbarer Nähe
+B2 | angeblich | angeblich krank sein | sein angeblicher Freund
+B2 | überwiegend | überwiegend positiv | überwiegend zu Hause arbeiten
+B2 | vergeblich | vergeblich warten | ein vergeblicher Versuch
+B2 | beiläufig | etwas beiläufig erwähnen | eine beiläufige Bemerkung
+B2 | nachvollziehbar | ein nachvollziehbarer Grund | gut nachvollziehbar
+B2 | berücksichtigen | alle Wünsche berücksichtigen | Das müssen wir berücksichtigen.
+B2 | beeinflussen | sich leicht beeinflussen lassen | die Entscheidung beeinflussen
+B2 | voraussetzen | gute Kenntnisse voraussetzen | vorausgesetzt, dass …
+B2 | infrage stellen | die Entscheidung infrage stellen | alles infrage stellen
+B2 | zunehmen | an Bedeutung zunehmen | die Zahl nimmt zu
+B2 | scheitern an | am Geld scheitern | Daran wird es nicht scheitern.
+B2 | sich auswirken auf | sich auf die Stimmung auswirken | sich positiv auswirken
+B2 | in Kauf nehmen | Nachteile in Kauf nehmen | lange Wege in Kauf nehmen

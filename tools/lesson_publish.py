@@ -364,6 +364,13 @@ def main():
     parts = [os.path.join(d, p + ".html") for p in ("part1", "part2", "part3", "part4") if getattr(x, p)]
     if parts and os.path.exists(os.path.join(x.repo, "tools", "sx_new.py")):
         subprocess.run([sys.executable, os.path.join(x.repo, "tools", "sx_new.py"), "--name", re.sub(r"[^\w-]+", "_", meta.get("id") or slug) + "_" + "_".join(os.path.basename(p)[:5] for p in parts), *parts])
+    # 23.12: сколько раз ученик встречает слова урока и сколько слов прошлого урока вернулось — подсказка для следующей части (tools/lexicon/word_count.py)
+    if parts and meta.get("words"):
+        try:
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lexicon")); import word_count
+            r_ = word_count.report(d)
+            if r_: print("Встречи со словами (подсказка, в чат не выводить):\n  " + "\n  ".join(r_))
+        except Exception as e: print("встречи со словами:", e)
     print(f"Урок: {url}")
     if meta.get("part1"): print(f"  Часть 1: {url}part1.html")
     if meta.get("part2"): print(f"  Часть 2: {url}part2.html")
