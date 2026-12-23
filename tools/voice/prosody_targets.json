@@ -1,0 +1,387 @@
+{
+ "_": "Sprich-Stimme: цели просодии по дикторским записям учебника Menschen (Hueber), A1.1–A2.2 + «Menschen im Beruf: Bewerbungstraining» (B1). Записей в хранилище нет — только сводные числа (g3_prosody.py, 23.12.2026). Единицы: rate — слоги/с внутри фраз методом g3_prosody (находит ≈ 0,85 слогов текста: на нашей озвучке 0,79–1,00 → истинный темп ≈ rate / 0,85); f0 — медиана высоты, Гц; rng — размах мелодики фразы, полутоны (p90−p10); pause_med — пауза между фразами (≥ 0,3 с), с; turn_med — пауза между репликами разных голосов, с; lufs — громкость.",
+ "levels": {
+  "A1": {
+   "files": 211,
+   "hours": 3.77,
+   "phrases": 2098,
+   "f": {
+    "n": 792,
+    "rate": 3.23,
+    "rate_p25": 2.59,
+    "rate_p75": 4.0,
+    "f0": 208.2,
+    "rng": 10.31,
+    "phrase_s": 1.53
+   },
+   "m": {
+    "n": 1306,
+    "rate": 2.91,
+    "rate_p25": 2.17,
+    "rate_p75": 3.7,
+    "f0": 124.75,
+    "rng": 9.62,
+    "phrase_s": 1.16
+   },
+   "pause_med": 0.9,
+   "pause_p25": 0.58,
+   "pause_p75": 1.6,
+   "short_med": 0.15,
+   "short_per_min": 11.7,
+   "turn_med": 1.15,
+   "turn_p25": 0.67,
+   "turn_p75": 2.95,
+   "turn_n": 542,
+   "speech_share": 0.67,
+   "lufs": -15.9
+  },
+  "A2": {
+   "files": 155,
+   "hours": 3.1,
+   "phrases": 2110,
+   "f": {
+    "n": 750,
+    "rate": 3.69,
+    "rate_p25": 2.99,
+    "rate_p75": 4.4,
+    "f0": 201.2,
+    "rng": 9.89,
+    "phrase_s": 1.9
+   },
+   "m": {
+    "n": 1360,
+    "rate": 3.15,
+    "rate_p25": 2.4,
+    "rate_p75": 3.91,
+    "f0": 121.25,
+    "rng": 10.01,
+    "phrase_s": 1.52
+   },
+   "pause_med": 0.79,
+   "pause_p25": 0.49,
+   "pause_p75": 1.26,
+   "short_med": 0.16,
+   "short_per_min": 13.6,
+   "turn_med": 0.89,
+   "turn_p25": 0.6,
+   "turn_p75": 2.18,
+   "turn_n": 532,
+   "speech_share": 0.67,
+   "lufs": -16.7
+  },
+  "B1": {
+   "files": 43,
+   "hours": 0.49,
+   "phrases": 458,
+   "f": {
+    "n": 171,
+    "rate": 4.69,
+    "rate_p25": 4.19,
+    "rate_p75": 5.13,
+    "f0": 192.3,
+    "rng": 9.16,
+    "phrase_s": 2.07
+   },
+   "m": {
+    "n": 287,
+    "rate": 4.28,
+    "rate_p25": 3.45,
+    "rate_p75": 4.92,
+    "f0": 121.6,
+    "rng": 10.05,
+    "phrase_s": 2.16
+   },
+   "pause_med": 0.63,
+   "pause_p25": 0.46,
+   "pause_p75": 0.86,
+   "short_med": 0.16,
+   "short_per_min": 10.3,
+   "turn_med": 0.77,
+   "turn_p25": 0.56,
+   "turn_p75": 1.32,
+   "turn_n": 108,
+   "speech_share": 0.72,
+   "lufs": -13.5
+  },
+  "ALL": {
+   "files": 409,
+   "hours": 7.36,
+   "phrases": 4666,
+   "f": {
+    "n": 1713,
+    "rate": 3.55,
+    "rate_p25": 2.84,
+    "rate_p75": 4.35,
+    "f0": 203.2,
+    "rng": 10.02,
+    "phrase_s": 1.69
+   },
+   "m": {
+    "n": 2953,
+    "rate": 3.12,
+    "rate_p25": 2.39,
+    "rate_p75": 3.97,
+    "f0": 122.9,
+    "rng": 9.85,
+    "phrase_s": 1.4
+   },
+   "pause_med": 0.83,
+   "pause_p25": 0.52,
+   "pause_p75": 1.44,
+   "short_med": 0.16,
+   "short_per_min": 12.4,
+   "turn_med": 0.94,
+   "turn_p25": 0.61,
+   "turn_p75": 2.31,
+   "turn_n": 1182,
+   "speech_share": 0.67,
+   "lufs": -15.9
+  }
+ },
+ "books": {
+  "A1 AB": {
+   "files": 102,
+   "hours": 1.52,
+   "phrases": 1250,
+   "f": {
+    "n": 403,
+    "rate": 3.26,
+    "rate_p25": 2.67,
+    "rate_p75": 3.89,
+    "f0": 206.3,
+    "rng": 10.2,
+    "phrase_s": 1.45
+   },
+   "m": {
+    "n": 847,
+    "rate": 2.83,
+    "rate_p25": 1.32,
+    "rate_p75": 3.57,
+    "f0": 129.4,
+    "rng": 9.23,
+    "phrase_s": 0.98
+   },
+   "pause_med": 1.01,
+   "pause_p25": 0.73,
+   "pause_p75": 1.75,
+   "short_med": 0.15,
+   "short_per_min": 10.6,
+   "turn_med": 1.39,
+   "turn_p25": 0.79,
+   "turn_p75": 3.13,
+   "turn_n": 286,
+   "speech_share": 0.48,
+   "lufs": -15.2
+  },
+  "A1 KB": {
+   "files": 109,
+   "hours": 2.25,
+   "phrases": 848,
+   "f": {
+    "n": 389,
+    "rate": 3.21,
+    "rate_p25": 2.47,
+    "rate_p75": 4.13,
+    "f0": 209.3,
+    "rng": 10.55,
+    "phrase_s": 1.65
+   },
+   "m": {
+    "n": 459,
+    "rate": 3.05,
+    "rate_p25": 2.52,
+    "rate_p75": 3.87,
+    "f0": 114.6,
+    "rng": 10.22,
+    "phrase_s": 1.54
+   },
+   "pause_med": 0.76,
+   "pause_p25": 0.47,
+   "pause_p75": 1.32,
+   "short_med": 0.16,
+   "short_per_min": 12.2,
+   "turn_med": 1.06,
+   "turn_p25": 0.59,
+   "turn_p75": 2.28,
+   "turn_n": 256,
+   "speech_share": 0.81,
+   "lufs": -16.4
+  },
+  "A2 AB": {
+   "files": 87,
+   "hours": 1.45,
+   "phrases": 1243,
+   "f": {
+    "n": 406,
+    "rate": 3.58,
+    "rate_p25": 3.01,
+    "rate_p75": 4.27,
+    "f0": 199.75,
+    "rng": 9.68,
+    "phrase_s": 1.6
+   },
+   "m": {
+    "n": 837,
+    "rate": 2.97,
+    "rate_p25": 2.0,
+    "rate_p75": 3.76,
+    "f0": 123.3,
+    "rng": 9.65,
+    "phrase_s": 1.25
+   },
+   "pause_med": 0.89,
+   "pause_p25": 0.64,
+   "pause_p75": 1.64,
+   "short_med": 0.15,
+   "short_per_min": 10.5,
+   "turn_med": 0.96,
+   "turn_p25": 0.77,
+   "turn_p75": 2.76,
+   "turn_n": 311,
+   "speech_share": 0.52,
+   "lufs": -17.0
+  },
+  "A2 KB": {
+   "files": 68,
+   "hours": 1.64,
+   "phrases": 867,
+   "f": {
+    "n": 344,
+    "rate": 3.91,
+    "rate_p25": 2.96,
+    "rate_p75": 4.55,
+    "f0": 204.95,
+    "rng": 10.34,
+    "phrase_s": 2.25
+   },
+   "m": {
+    "n": 523,
+    "rate": 3.39,
+    "rate_p25": 2.74,
+    "rate_p75": 4.18,
+    "f0": 119.0,
+    "rng": 10.48,
+    "phrase_s": 1.91
+   },
+   "pause_med": 0.6,
+   "pause_p25": 0.43,
+   "pause_p75": 0.93,
+   "short_med": 0.16,
+   "short_per_min": 15.4,
+   "turn_med": 0.7,
+   "turn_p25": 0.45,
+   "turn_p75": 1.67,
+   "turn_n": 221,
+   "speech_share": 0.79,
+   "lufs": -16.0
+  },
+  "B1": {
+   "files": 43,
+   "hours": 0.49,
+   "phrases": 458,
+   "f": {
+    "n": 171,
+    "rate": 4.69,
+    "rate_p25": 4.19,
+    "rate_p75": 5.13,
+    "f0": 192.3,
+    "rng": 9.16,
+    "phrase_s": 2.07
+   },
+   "m": {
+    "n": 287,
+    "rate": 4.28,
+    "rate_p25": 3.45,
+    "rate_p75": 4.92,
+    "f0": 121.6,
+    "rng": 10.05,
+    "phrase_s": 2.16
+   },
+   "pause_med": 0.63,
+   "pause_p25": 0.46,
+   "pause_p75": 0.86,
+   "short_med": 0.16,
+   "short_per_min": 10.3,
+   "turn_med": 0.77,
+   "turn_p25": 0.56,
+   "turn_p75": 1.32,
+   "turn_n": 108,
+   "speech_share": 0.72,
+   "lufs": -13.5
+  },
+  "ALL": {
+   "files": 409,
+   "hours": 7.36,
+   "phrases": 4666,
+   "f": {
+    "n": 1713,
+    "rate": 3.55,
+    "rate_p25": 2.84,
+    "rate_p75": 4.35,
+    "f0": 203.2,
+    "rng": 10.02,
+    "phrase_s": 1.69
+   },
+   "m": {
+    "n": 2953,
+    "rate": 3.12,
+    "rate_p25": 2.39,
+    "rate_p75": 3.97,
+    "f0": 122.9,
+    "rng": 9.85,
+    "phrase_s": 1.4
+   },
+   "pause_med": 0.83,
+   "pause_p25": 0.52,
+   "pause_p75": 1.44,
+   "short_med": 0.16,
+   "short_per_min": 12.4,
+   "turn_med": 0.94,
+   "turn_p25": 0.61,
+   "turn_p75": 2.31,
+   "turn_n": 1182,
+   "speech_share": 0.67,
+   "lufs": -15.9
+  }
+ },
+ "ours_23_12": {
+  "_": "наша озвучка пробы Г3 (фразы и реплики, тот же метод)",
+  "pocket_de": {
+   "rate_f": 4.91,
+   "rate_m": 4.37,
+   "f0_f": 160.3,
+   "f0_m": 96.7,
+   "rng_f": 10.96,
+   "rng_m": 6.49,
+   "pause": 0.35
+  },
+  "pocket_en": {
+   "rate_f": 4.06,
+   "rate_m": 4.12,
+   "f0_f": 192.7,
+   "f0_m": 93.8,
+   "rng_f": 12.5,
+   "rng_m": 4.39,
+   "pause": 0.49
+  },
+  "qwen_cl_de": {
+   "rate_f": 5.15,
+   "rate_m": 4.41,
+   "f0_f": 136.8,
+   "f0_m": 118.7,
+   "rng_f": 11.82,
+   "rng_m": 11.07,
+   "pause": 0.41
+  },
+  "qwen_cl_en": {
+   "rate_f": 3.65,
+   "rate_m": 4.55,
+   "f0_f": 224.4,
+   "f0_m": 94.4,
+   "rng_f": 12.19,
+   "rng_m": 5.15,
+   "pause": 0.46
+  },
+  "turn_pause_page": 0.45
+ }
+}
