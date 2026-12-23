@@ -179,7 +179,7 @@ def main():
         if os.path.exists(p) and iid in meta: continue
         t1 = time.time()
         from build import tts_text      # как на сайте: без кавычек (на ‚…‘ модели обрываются), многоточие и тире — запятая
-        say = tts_text(text); say = say + "." if kind in DOT and "_w" in iid else say      # отдельное слово с точкой: без неё Chatterbox «договаривает» чужие слова
+        say = tts_text(text); say = say + "." if kind in DOT and len(text.split()) == 1 and not say[-1:] in ".!?" else say      # отдельное слово с точкой: без неё Chatterbox «договаривает» чужие слова (23.12: по числу слов, а не по id — у слов набора id «_bw…»)
         try:
             best, pers, rises = None, [], []
             asks = bool(ver) and len(text.split()) > 2 and needs_rise(tl, text)

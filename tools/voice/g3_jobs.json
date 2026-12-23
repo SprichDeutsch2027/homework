@@ -1,81 +1,38 @@
 [
  {
-  "name": "big_m_0",
+  "name": "dot_de_0",
   "tl": "de",
   "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/de_v3m_0.json",
-  "dot": "",
+  "list": "tools/voice/g3_lists/de_holdw_0.json",
+  "dot": "qwen_cl",
   "takes": "3",
-  "chunk": "6",
-  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+  "chunk": "10"
  },
  {
-  "name": "big_m_1",
+  "name": "dot_de_1",
   "tl": "de",
   "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/de_v3m_1.json",
-  "dot": "",
+  "list": "tools/voice/g3_lists/de_holdw_1.json",
+  "dot": "qwen_cl",
   "takes": "3",
-  "chunk": "6",
-  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+  "chunk": "10"
  },
  {
-  "name": "big_m_2",
-  "tl": "de",
+  "name": "dot_en_0",
+  "tl": "en",
   "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/de_v3m_2.json",
-  "dot": "",
+  "list": "tools/voice/g3_lists/en_holdw_0.json",
+  "dot": "qwen_cl",
   "takes": "3",
-  "chunk": "6",
-  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+  "chunk": "10"
  },
  {
-  "name": "big_m_3",
-  "tl": "de",
+  "name": "dot_en_1",
+  "tl": "en",
   "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/de_v3m_3.json",
-  "dot": "",
+  "list": "tools/voice/g3_lists/en_holdw_1.json",
+  "dot": "qwen_cl",
   "takes": "3",
-  "chunk": "6",
-  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
- },
- {
-  "name": "big_f_0",
-  "tl": "de",
-  "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/de_fq_0.json",
-  "dot": "",
-  "takes": "3",
-  "chunk": "6",
-  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
- },
- {
-  "name": "big_f_1",
-  "tl": "de",
-  "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/de_fq_1.json",
-  "dot": "",
-  "takes": "3",
-  "chunk": "6",
-  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
- },
- {
-  "name": "big_f_2",
-  "tl": "de",
-  "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/de_fq_2.json",
-  "dot": "",
-  "takes": "3",
-  "chunk": "6",
-  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
- },
- {
-  "name": "T001q",
-  "tl": "de",
-  "refs": "tools/voice/g3_ref/v2",
-  "list": "tools/voice/g3_lists/de_T001q.json",
-  "dot": "",
-  "takes": "4",
-  "chunk": "4"
+  "chunk": "10"
  }
 ]

@@ -52,6 +52,11 @@ def gaps(a, sr):
             if (j - i) * 0.01 >= 0.25: out.append((t[i], t[j]))
             i = j
         else: i += 1
+    # 23.12: не растягивать паузу перед последним коротким или тихим кусочком (вдох, щелчок после «Morgen!») — иначе он отрывается и звучит как «хвост»
+    top = np.percentile(v, 95); end = t[last]
+    if out:
+        s0, e0 = out[-1]; seg = (t >= e0) & (t <= end)
+        if end - e0 < 0.35 or (seg.any() and v[seg].max() < top - 10): out.pop()
     return out
 
 def shape(a, sr, tl, level, voice):
@@ -70,6 +75,12 @@ def shape(a, sr, tl, level, voice):
         if g >= pz: continue
         cut = int((s + g / 2) * sr); out += [b[pos:cut], np.zeros(int((pz - g) * sr), np.float32)]; pos = cut; added += pz - g
     out.append(b[pos:]); b = np.concatenate(out)
+    # 23.12: растяжение удлиняет паузу перед вдохом/щелчком в конце, и он отрывается («хвост» у 2 из 98 фраз темы 1) — тихий короткий кусочек срезаем
+    from lex import tail, cut_tail
+    tt = tail(b, sr)
+    if tt and tt[1] <= 0.3:
+        seg = b[int(tt[0] * sr):]; pk = 20 * np.log10((np.abs(seg).max() + 1e-9) / (np.abs(b).max() + 1e-9))
+        if pk < -12: b = np.concatenate([cut_tail(b, sr, tt), np.zeros(int(0.15 * sr), np.float32)]); info["tail_cut"] = round(float(pk), 1)
     info.update({"rate_in": round(rate, 2), "tempo": round(k, 3), "pause_added_s": round(added, 2)}); return b, info
 
 def main():

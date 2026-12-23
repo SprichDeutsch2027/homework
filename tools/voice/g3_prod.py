@@ -1,8 +1,9 @@
 # Sprich-Stimme, Г6 (заготовка, 23.12): боевая озвучка сайта новым голосом (клон Qwen3-TTS 0.6B Base по образцам g3_ref/v2) — те же файлы, что сейчас:
 #   темы — words/audio/<язык>/<f|m>/<sha1(ключ)[:12]>.mp3 (texts_<язык>.json, каждая фраза обоими голосами, 48 кбит/с; как build.py),
-#   словарь — words/audio/<язык>/lex/<cyrb53(ключ)>.mp3 (женский голос, 40 кбит/с; как lex.py).
+#   словарь — words/audio/<язык>/lex/<cyrb53(ключ)>.mp3 (женский голос, 40 кбит/с; как lex.py),
+#   примеры и слова пути — words/audio/<язык>/ex/<cyrb53(ключ)>.mp3 (голос — как в exs_list_*.json, 64 кбит/с; как exs.py; папка из чата «Розморозка» 23.12).
 # Сайт НЕ меняется: результат — папка-зеркало words/audio (артефакт Actions). Замена mp3 на сайте — только после «да» преподавателя (решение 3).
-#   python3 tools/voice/g3_prod.py plan de 20 OUTDIR [--only themes|lex] [--topics 1-5] [--max K]
+#   python3 tools/voice/g3_prod.py plan de 20 OUTDIR [--only themes|lex|ex] [--topics 1-5] [--max K]
 #        → OUTDIR/part_00.json … part_19.json: [[id, текст, f|m, уровень, путь, кбит/с], …] (уровень — по теме, где фраза встретилась впервые; словарь — уровень слова)
 #   python3 tools/voice/g3_prod.py pack WAVDIR LIST.json SITEDIR   → «как диктор» (g3_dictor: темп и паузы уровня; отдельные слова — без изменений)
 #        + mp3 (фильтр build.FILTER, 24 кГц моно) по путям сайта: SITEDIR/<язык>/<f|m|lex>/<имя>.mp3; сводка — SITEDIR/pack_<имя списка>.json
@@ -45,6 +46,33 @@ def lex_items(tl):
         seen.add(k); out.append((k, lem, lv, cyrb53(k)))
     return out
 
+def ex_items(tl):
+    """папка ex/ (exs.py, чат «Розморозка» 23.12): предложения банка примеров (words/data/exs) и слова пути с артиклем (words/data/sprint).
+    Имена файлов — cyrb53(vkey(текст)); какие есть — words/audio/<язык>/ex.json (или сама папка ex/). Текст восстанавливается по имени из тех же источников,
+    что у exs.py. Голос: предложения — f/m по очереди (как exs.py), слова — f. Уровень предложений — A2 (пути 0–A2), слова — без «как диктор»."""
+    import glob
+    from lex import cyrb53, vkey
+    d = os.path.join(W, "audio", tl, "ex"); ix = os.path.join(W, "audio", tl, "ex.json")
+    have = set(json.load(open(ix))) if os.path.exists(ix) else set(f[:-4] for f in os.listdir(d)) if os.path.isdir(d) else set()
+    if not have: return []
+    cand = {}
+    for f in sorted(glob.glob(os.path.join(W, "data", "exs", tl, "*.json"))):
+        for es in json.load(open(f)).values():
+            for e in es: cand.setdefault(cyrb53(vkey(e[0])), (e[0], "s"))
+    for f in sorted(glob.glob(os.path.join(W, "data", "sprint", f"{tl}_*.json"))):
+        for r in json.load(open(f)).get("w", []):
+            w = re.sub(r"\s*\((?!s\)).*?\)", "", r[0]).strip()
+            if w: cand.setdefault(cyrb53(vkey(w)), (w, "w"))
+            if len(r) > 4 and r[4]: cand.setdefault(cyrb53(vkey(r[4])), (r[4], "s"))
+    out, ns, miss = [], 0, []
+    for h in sorted(have):
+        if h not in cand: miss.append(h); continue
+        text, k = cand[h]
+        if k == "s": out.append((h, text, "m" if ns % 2 else "f")); ns += 1
+        else: out.append((h, text, "f"))
+    if miss: print(f"⚠ ex/{tl}: текст не найден для {len(miss)} из {len(have)} записей (данные exs/sprint не те, что при озвучке) — их не перезаписываем", file=sys.stderr)
+    return out
+
 def plan(tl, n, outdir, only=None, topics=None, mx=None):
     T = json.load(open(os.path.join(HERE, f"texts_{tl}.json"))); items = []
     if only in (None, "themes"):
@@ -56,6 +84,9 @@ def plan(tl, n, outdir, only=None, topics=None, mx=None):
     if only in (None, "lex"):
         for k, lem, lv, h in lex_items(tl):
             items.append([f"{tl}_lex_{h}", lem, "f", lv, f"{tl}/lex/{h}.mp3", 40])
+    if only in (None, "ex"):
+        for h, text, v in ex_items(tl):
+            items.append([f"{tl}_ex_{h}", text, v, "A2", f"{tl}/ex/{h}.mp3", 64])
     if mx: items = items[:mx]
     # части — по очереди (i::n): длинные фразы тем и короткие слова поровну на каждой машине
     os.makedirs(outdir, exist_ok=True)
@@ -98,7 +129,8 @@ def cover(site, tl):
     ok = lambda rel: os.path.exists(os.path.join(site, rel))
     pairs = sum(ok(f"{tl}/f/{vid(k)}.mp3") and ok(f"{tl}/m/{vid(k)}.mp3") for k in T)
     lx = lex_items(tl); nl = sum(ok(f"{tl}/lex/{h}.mp3") for *_, h in lx)
-    print(f"{tl}: темы — пар f+m {pairs} из {len(T)}; словарь {nl} из {len(lx)}")
+    ex = ex_items(tl); ne = sum(ok(f"{tl}/ex/{h}.mp3") for h, *_ in ex)
+    print(f"{tl}: темы — пар f+m {pairs} из {len(T)}; словарь {nl} из {len(lx)}; примеры ex/ {ne} из {len(ex)}")
 
 def main():
     a = sys.argv[1:]

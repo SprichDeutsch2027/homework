@@ -1,4 +1,5 @@
 # Sprich-Stimme, Г3+: независимая проверка (не тем распознавателем, которым выбираются дубли) — Whisper small слушает запись и пишет текст.
+#   слова — id вида _w…, _bw…, _t<N>w… (слова темы); по записям — OUT/g3_whisper.json
 #   python3 tools/voice/g3_whisper_check.py OUT [модели через запятую]   → доля слов, узнанных точно, и WER фраз по моделям (OUT/<модель>/meta_*.json)
 import json, os, re, sys, difflib
 import numpy as np, soundfile as sf
@@ -16,7 +17,7 @@ def wer(r, h):
 
 def main():
     out = sys.argv[1]; models = sys.argv[2].split(",") if len(sys.argv) > 2 else sorted(os.listdir(out))
-    m = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=2); res = {}
+    m = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=2); res = {}; rows = []
     for md in models:
         for tl in ("de", "en"):
             mp = os.path.join(out, md, f"meta_{tl}.json")
@@ -29,10 +30,11 @@ def main():
                 segs, _ = m.transcribe(a, language=tl, beam_size=5, without_timestamps=True, vad_filter=False,
                                        initial_prompt=None)
                 h = " ".join(s.text for s in segs); r = v["text"]
-                if "_w" in k or "_bw" in k: W.append(int(" ".join(norm(h)) == " ".join(norm(r))))
-                else: P.append(wer(norm(r), norm(h)))
+                if re.search(r"_(b|t\d+)?w\d", k): W.append(int(" ".join(norm(h)) == " ".join(norm(r)))); rows.append({"model": md, "id": k, "text": r, "heard": h.strip(), "ok": W[-1]})
+                else: P.append(wer(norm(r), norm(h))); rows.append({"model": md, "id": k, "text": r, "heard": h.strip(), "wer": round(P[-1], 3)})
             res[(md, tl)] = (sum(W), len(W), float(np.mean(P)))
             print(f"| {md} | {tl} | слова узнаны точно {sum(W)}/{len(W)} | WER фраз {np.mean(P):.3f} |", flush=True)
+    json.dump(rows, open(os.path.join(out, "g3_whisper.json"), "w"), ensure_ascii=False, indent=0)      # 23.12: по записям — для разбора расхождений
 
 if __name__ == "__main__":
     main()
