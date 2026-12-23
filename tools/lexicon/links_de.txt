@@ -1,0 +1,24 @@
+# Слова-связки немецкого: ими смягчают, усиливают, удивляются и ведут рассказ. Группы — по порядку уроков; навык берёт группу по номеру урока (остаток от деления).
+# уровень | слово 1 | слово 2 | зачем
+A1 | gern | vielleicht | желание и вежливое «может быть»
+A1 | leider | zum Glück | плохая и хорошая новость
+A1 | natürlich | genau | согласие
+A1 | zuerst | dann | порядок рассказа
+A1 | meistens | manchmal | как часто
+A1 | sofort | später | когда
+A2 | eigentlich | plötzlich | план и поворот
+A2 | hoffentlich | wahrscheinlich | надежда и предположение
+A2 | ziemlich | besonders | насколько
+A2 | unbedingt | auf keinen Fall | совет «да» и «нет»
+A2 | außerdem | zum Schluss | ещё один довод и конец
+A2 | überhaupt nicht | sogar | усиление
+B1 | nämlich | jedenfalls | причина и возврат к сути
+B1 | anscheinend | tatsächlich | кажется — и правда
+B1 | immerhin | trotzdem | есть плюс
+B1 | übrigens | ehrlich gesagt | сменить тему, сказать прямо
+B1 | im Grunde | sozusagen | обобщить
+B1 | auf einmal | am Ende | поворот и итог
+B2 | allerdings | sowieso | оговорка
+B2 | einerseits | andererseits | две стороны
+B2 | offenbar | ausgerechnet | вывод и досада
+B2 | im Gegenteil | zumindest | возражение

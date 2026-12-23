@@ -1,0 +1,202 @@
+# Сочетания по темам немецкого (файл тем v4.3, 200 тем). Написаны для уроков 23.12.2026: частые в устной речи, слово сразу с тем, с чем его говорят.
+# Строка: id темы | сочетания. Из них — не меньше 4 из 8 пар упражнения 1.2; выбираются те, что естественны в ситуациях темы и по силам ученику.
+1 | jemanden begrüßen; sich verabschieden; Grüße ausrichten; die Hand geben; „du“ sagen
+2 | aus der Ukraine kommen; Deutsch sprechen; den Namen buchstabieren; in Berlin wohnen; eine Sprache lernen
+3 | die Nummer aufschreiben; den Namen buchstabieren; die Adresse sagen; noch einmal wiederholen; langsam sprechen
+4 | zwanzig Jahre alt sein; fünf Euro kosten; bis zehn zählen; die Nummer wählen; den Preis fragen
+5 | auf die Uhr schauen; einen Termin haben; zu spät kommen; am Montag anfangen; Zeit haben
+6 | Geschwister haben; die Eltern besuchen; ein Foto zeigen; verheiratet sein; zusammen wohnen
+7 | einen Kaffee bestellen; die Rechnung bezahlen; Durst haben; ein Stück Kuchen nehmen; draußen sitzen
+8 | die Farbe mögen; auf dem Tisch liegen; das Fenster aufmachen; die Tasche suchen; das Licht anmachen
+9 | Geburtstag haben; im Sommer verreisen; ein Geschenk kaufen; den Geburtstag feiern; jemandem gratulieren
+10 | einen Schirm mitnehmen; die Sonne genießen; nass werden; eine Jacke anziehen; stark regnen
+11 | ein Zimmer mieten; im Wohnzimmer sitzen; die Heizung anmachen; zu Hause bleiben; einen Balkon haben
+12 | den Schrank aufbauen; das Bett machen; das Regal an die Wand stellen; neue Möbel kaufen; das Bild aufhängen
+13 | den Einkaufswagen holen; Preise vergleichen; eine Liste schreiben; im Angebot sein; etwas nicht finden
+14 | an der Kasse stehen; den Pfand abgeben; mit Karte zahlen; den Kassenbon mitnehmen; das Kleingeld suchen
+15 | früh aufstehen; den Wecker stellen; sich die Zähne putzen; Kaffee machen; aus dem Haus gehen
+16 | Musik hören; Karten spielen; spazieren gehen; ein Buch lesen; Fotos machen
+17 | in die Stadt fahren; Geld abheben; auf den Markt gehen; ein Museum besuchen; in der Nähe sein
+18 | nach dem Weg fragen; links abbiegen; geradeaus gehen; am Kiosk vorbeigehen; über die Brücke gehen
+19 | die Jacke anziehen; die Schuhe ausziehen; Größe 40 tragen; den Mantel aufhängen; gut passen
+20 | Kopfschmerzen haben; sich den Arm brechen; den Mund aufmachen; tief einatmen; weh tun
+21 | einen Termin machen; Fieber messen; im Wartezimmer sitzen; ein Rezept bekommen; Tabletten nehmen
+22 | ein Ticket kaufen; an der Haltestelle warten; in die Bahn einsteigen; den Bus verpassen; einmal umsteigen
+23 | auf Gleis 4 abfahren; einen Platz reservieren; Verspätung haben; den Koffer tragen; pünktlich ankommen
+24 | ein Kilo Äpfel nehmen; das Obst waschen; frisch aussehen; Gemüse schneiden; den Verkäufer fragen
+25 | Brot schneiden; den Tisch decken; ein Ei kochen; Butter aufs Brot streichen; gemütlich frühstücken
+26 | Pläne machen; Freunde treffen; ins Kino gehen; lange schlafen; einen Ausflug machen
+27 | Feierabend haben; die Beine hochlegen; Musik anmachen; ein Bad nehmen; früh ins Bett gehen
+28 | mit dem Hund rausgehen; die Katze füttern; zum Tierarzt gehen; ein Haustier haben; den Käfig sauber machen
+29 | Verwandte einladen; zusammen feiern; einen Kuchen backen; Fotos anschauen; Geschichten erzählen
+30 | sich verabreden; Freunde treffen; eine Idee haben; den Termin verschieben; pünktlich kommen
+31 | eine Nachricht schicken; zurückrufen; ans Telefon gehen; die Nummer speichern; den Akku laden
+32 | eine E-Mail schreiben; den Anhang öffnen; schnell antworten; eine Frage stellen; viele Grüße schicken
+33 | ein Paket abholen; eine Briefmarke kaufen; den Brief einwerfen; die Adresse aufschreiben; in der Schlange stehen
+34 | Hausaufgaben machen; eine Frage stellen; das Wort nachschlagen; an die Tafel schreiben; eine Pause machen
+35 | im Büro arbeiten; Kunden beraten; einen Beruf lernen; Vollzeit arbeiten; Kollegen helfen
+36 | eine Pause machen; Überstunden machen; um acht anfangen; Feierabend machen; Schicht arbeiten
+37 | Geld abheben; ein Konto eröffnen; mit Karte zahlen; die PIN eingeben; Geld sparen
+38 | Zwiebeln schneiden; nach Rezept kochen; Wasser kochen; Salz dazugeben; den Ofen anmachen
+39 | einen Tisch reservieren; die Speisekarte bringen; das Essen bestellen; Hunger haben; getrennt zahlen
+40 | die Wäsche aufhängen; den Boden wischen; Staub saugen; das Bad putzen; das Geschirr spülen
+41 | den Müll trennen; den Müll runterbringen; das Altglas wegbringen; die Tonne rausstellen; Papier sammeln
+42 | die Nachbarn grüßen; ein Paket annehmen; die Tür aufhalten; im Hausflur stehen; um Hilfe bitten
+43 | Sport treiben; sich fit halten; joggen gehen; im Verein trainieren; Muskelkater haben
+44 | das Fahrrad abschließen; einen Helm tragen; auf dem Radweg fahren; das Licht einschalten; einen Platten haben
+45 | den Koffer packen; am Strand liegen; Urlaub nehmen; ans Meer fahren; eine Reise buchen
+46 | an der Rezeption fragen; ein Zimmer buchen; den Schlüssel abgeben; im Hotel übernachten; das Frühstück dazubuchen
+47 | den Baum schmücken; Geschenke einpacken; Plätzchen backen; auf das neue Jahr anstoßen; zusammen feiern
+48 | Hilfe rufen; den Notarzt rufen; ruhig bleiben; die Adresse nennen; auf den Rettungswagen warten
+49 | gute Laune haben; Angst haben; sich Sorgen machen; traurig sein; sich auf das Wochenende freuen
+50 | ein Foto machen; Fotos anschauen; sich an früher erinnern; das Album suchen; ein Bild löschen
+51 | Anzeigen lesen; eine Wohnung suchen; den Vermieter anschreiben; Miete zahlen; auf eine Anzeige antworten
+52 | die Wohnung besichtigen; Unterlagen mitbringen; einen guten Eindruck machen; eine Zusage bekommen; Fragen stellen
+53 | Geduld haben; Humor haben; pünktlich sein; gut zuhören können; schnell sauer werden
+54 | eine Brille tragen; lange Haare haben; jünger aussehen; die Haare färben; jemandem ähnlich sehen
+55 | einen Termin absagen; den Termin verschieben; die Karte mitbringen; das Formular ausfüllen; kurz Platz nehmen
+56 | ein Rezept einlösen; Tabletten einnehmen; den Beipackzettel lesen; gegen Husten helfen; Tropfen nehmen
+57 | Geld überweisen; das Passwort eingeben; den Kontostand prüfen; die Rechnung bezahlen; ein Konto eröffnen
+58 | Trinkgeld geben; die Rechnung teilen; bar bezahlen; Geld wechseln; jemanden einladen
+59 | eine Gruppe erstellen; eine Sprachnachricht schicken; stumm schalten; ein Foto teilen; aus der Gruppe austreten
+60 | in der Warteschleife hängen; eine Nachricht hinterlassen; die Kundennummer nennen; jemanden verbinden; später zurückrufen
+61 | eine Hose anprobieren; den Pullover umtauschen; den Kassenbon zeigen; das Geld zurückbekommen; eine Nummer größer brauchen
+62 | Schuhe anprobieren; eine Uhr tragen; gut zum Kleid passen; am Fuß drücken; die Tasche mitnehmen
+63 | einen Vertrag abschließen; Gewichte heben; sich aufwärmen; ein Probetraining machen; den Trainer fragen
+64 | ein Tor schießen; das Spiel gewinnen; im Verein spielen; die Mannschaft anfeuern; ein Trikot tragen
+65 | sich um eine Stelle bewerben; den Lebenslauf schreiben; Erfahrung haben; Unterlagen schicken; eine Einladung bekommen
+66 | sich vorstellen; Fragen beantworten; Stärken nennen; einen guten Eindruck machen; nach dem Gehalt fragen
+67 | etwas in den Warenkorb legen; ein Paket zurückschicken; auf die Lieferung warten; das Geld zurückbekommen; eine Bewertung lesen
+68 | ein Paket abholen; beim Nachbarn klingeln; den Code eingeben; eine Benachrichtigung bekommen; das Fach öffnen
+69 | etwas zum Mitnehmen bestellen; mit scharfer Soße essen; in der Schlange stehen; schnell satt werden; Hunger haben
+70 | Gäste einladen; den Tisch decken; ein Rezept ausprobieren; das Essen warm halten; den Nachtisch vorbereiten
+71 | einen Termin buchen; sich anmelden; eine Nummer ziehen; den Ausweis mitbringen; ein Formular ausfüllen
+72 | ein Formular ausfüllen; die Frist einhalten; unten unterschreiben; einen Brief bekommen; Unterlagen nachreichen
+73 | den Reifen wechseln; die Bremsen prüfen; das Rad abholen; die Kette ölen; einen Platten flicken
+74 | einen Parkplatz suchen; volltanken; einen Strafzettel bekommen; rückwärts einparken; den Motor ausmachen
+75 | Kisten packen; einen Transporter mieten; Freunde um Hilfe bitten; die Möbel tragen; sich ummelden
+76 | Strom sparen; den Zähler ablesen; Geld nachzahlen; den Anbieter wechseln; die Heizung runterdrehen
+77 | das Kind abholen; einen Kitaplatz bekommen; auf dem Spielplatz spielen; das Kind eingewöhnen; Ersatzkleidung mitbringen
+78 | gute Noten bekommen; eine Prüfung schreiben; in die fünfte Klasse gehen; die Prüfung bestehen; ein Zeugnis bekommen
+79 | den Anschluss verpassen; einen Zug früher nehmen; das Ticket umbuchen; Verspätung haben; das Geld zurückverlangen
+80 | das Gepäck aufgeben; durch die Kontrolle gehen; am Gate warten; den Flug verpassen; die Bordkarte zeigen
+81 | den Akku laden; eine App herunterladen; den Tarif wechseln; das Handy stumm schalten; Datenvolumen verbrauchen
+82 | das Passwort eingeben; den Router neu starten; das WLAN einrichten; eine Datei speichern; die Hotline anrufen
+83 | sich verlieben; zusammen sein; sich verloben; Schluss machen; einen Heiratsantrag machen
+84 | die Hochzeit planen; Gäste einladen; eine Rede halten; die Ringe tauschen; bis in die Nacht tanzen
+85 | das Zelt aufbauen; den Schlüssel abholen; die Hausregeln beachten; im Schlafsack schlafen; die Wohnung sauber hinterlassen
+86 | eine Führung machen; Eintritt zahlen; Sehenswürdigkeiten besichtigen; Souvenirs kaufen; Schlange stehen
+87 | die Kollegen kennenlernen; sich einarbeiten; um Hilfe bitten; einen Ausweis bekommen; zusammen Mittag essen
+88 | eine Versicherung abschließen; einen Schaden melden; den Beitrag zahlen; den Vertrag kündigen; die Kosten übernehmen
+89 | Karten reservieren; einen Film anschauen; in der ersten Reihe sitzen; Beifall klatschen; Popcorn holen
+90 | eine Serie schauen; den Sender wechseln; eine Folge verpassen; den Ton leiser machen; ein Abo kündigen
+91 | den Putzplan schreiben; die Küche aufräumen; sich die Miete teilen; mit dem Putzen dran sein; einen Mitbewohner suchen
+92 | die Ruhezeiten einhalten; die Musik leiser machen; sich beschweren; Lärm machen; Rücksicht nehmen
+93 | Bio kaufen; auf dem Markt einkaufen; ein Stück probieren; direkt vom Bauern kommen; auf die Qualität achten
+94 | um den Preis handeln; alte Sachen verkaufen; ein Schnäppchen machen; einen Stand aufbauen; etwas gebraucht kaufen
+95 | einen Handwerker rufen; den Wasserhahn reparieren; die Heizung prüfen; einen Termin ausmachen; die Rechnung schicken
+96 | schwimmen gehen; ins Wasser springen; sich eincremen; ein Handtuch mitnehmen; einen Sonnenbrand bekommen
+97 | sich verkleiden; Ostereier suchen; frei haben; einen Umzug anschauen; Eier bemalen
+98 | Geburtstag feiern; zum Geburtstag gratulieren; ein Geschenk mitbringen; Kerzen ausblasen; eine Überraschung planen
+99 | sich die Haare waschen; Zahnpasta kaufen; die Haut pflegen; sich rasieren; die richtige Creme finden
+100 | ein Buch ausleihen; das Buch verlängern; in Ruhe lesen; Bücher zurückbringen; einen Ausweis beantragen
+101 | einen Vertrag unterschreiben; die Kaution zahlen; die Schlüssel übergeben; die Kündigungsfrist einhalten; das Protokoll prüfen
+102 | einen Mangel melden; die Miete mindern; die Miete erhöhen; sich beim Mieterverein beraten lassen; einen Brief schreiben
+103 | den Aufenthaltstitel verlängern; einen Antrag stellen; Unterlagen einreichen; auf den Bescheid warten; einen Termin online buchen
+104 | die Meinung sagen; ehrlich sein; jemandem vertrauen; einen Rat geben; etwas persönlich nehmen
+105 | den Vertrag unterschreiben; Steuern zahlen; die Abrechnung prüfen; brutto verdienen; Urlaubstage haben
+106 | die Probezeit bestehen; Feedback geben; um ein Gespräch bitten; einen Fehler machen; Verantwortung übernehmen
+107 | sich krankmelden; zum Arzt gehen; im Bett bleiben; die Krankenkasse wechseln; den Chef informieren
+108 | eine Überweisung bekommen; ins Krankenhaus kommen; ein Loch füllen; operiert werden; eine zweite Meinung holen
+109 | den Führerschein machen; durch die Prüfung fallen; Fahrstunden nehmen; Vorfahrt haben; den Blinker setzen
+110 | das Auto in die Werkstatt bringen; durch den TÜV kommen; Öl nachfüllen; die Reifen wechseln; einen Kostenvoranschlag bekommen
+111 | zum Elternabend gehen; mit der Lehrerin sprechen; eine Entschuldigung schreiben; bei den Hausaufgaben helfen; einen Ausflug organisieren
+112 | Regeln aufstellen; das Kind loben; sich abwechseln; das Kind ins Bett bringen; Geduld verlieren
+113 | an einer Besprechung teilnehmen; eine Präsentation halten; das Protokoll schreiben; einen Vorschlag machen; auf den Punkt kommen
+114 | einen Termin vereinbaren; eine E-Mail weiterleiten; jemanden in Kopie setzen; die Nummer durchgeben; sich kurz melden
+115 | ein Loch bohren; die Wand streichen; ein Regal anbringen; Werkzeug leihen; das Maß nehmen
+116 | die Blumen gießen; den Rasen mähen; Tomaten pflanzen; Unkraut entfernen; in der Sonne sitzen
+117 | den Vertrag kündigen; die Laufzeit prüfen; ein Angebot vergleichen; die Nummer mitnehmen; schriftlich kündigen
+118 | den Beitrag zahlen; sich abmelden; sich befreien lassen; eine Mahnung bekommen; einen Antrag ausfüllen
+119 | die Polizei rufen; eine Panne haben; das Warndreieck aufstellen; den Unfall melden; den Abschleppdienst rufen
+120 | eine Fahrt anbieten; ein Auto mieten; einen Platz buchen; sich am Bahnhof treffen; sich die Benzinkosten teilen
+121 | ein Praktikum machen; Vorlesungen besuchen; in der Mensa essen; für die Klausur lernen; sich einschreiben
+122 | eine Ausbildung machen; zur Berufsschule gehen; einen Ausbildungsplatz finden; praktische Erfahrung sammeln; die Prüfung bestehen
+123 | einen Antrag stellen; Elternzeit nehmen; Geld vom Staat bekommen; die Geburtsurkunde beilegen; die Frist einhalten
+124 | die Steuererklärung machen; Belege sammeln; Geld zurückbekommen; die Frist verlängern; Kosten absetzen
+125 | sich die Haare schneiden lassen; die Spitzen schneiden; einen Termin ausmachen; sich beraten lassen; die Haare föhnen
+126 | den Grill anmachen; eine Decke mitbringen; das Fleisch wenden; den Müll mitnehmen; im Schatten sitzen
+127 | jemanden kennenlernen; sich auf einen Kaffee treffen; ein Profil erstellen; Interesse zeigen; jemandem absagen
+128 | zusammenziehen; die Kosten teilen; einen Kompromiss finden; ein gemeinsames Konto eröffnen; sich Platz lassen
+129 | von zu Hause arbeiten; eine Pause einlegen; an einer Videokonferenz teilnehmen; die Arbeit liegen lassen; Privates und Arbeit trennen
+130 | Urlaub einreichen; einen Tag freinehmen; den Urlaub planen; ein langes Wochenende haben; den Kollegen vertreten
+131 | sich gesund ernähren; zur Vorsorge gehen; auf Zucker verzichten; genug trinken; sich impfen lassen
+132 | Stress abbauen; unter Druck stehen; sich eine Pause gönnen; tief durchatmen; Nein sagen können
+133 | eine Reklamation schreiben; sein Geld zurückverlangen; eine Frist setzen; das Gerät austauschen; auf eine Antwort bestehen
+134 | sich engagieren; anderen helfen; Mitglied werden; Spenden sammeln; Verantwortung übernehmen
+135 | einen Kredit aufnehmen; in Raten zahlen; Schulden machen; eine Auskunft einholen; die Zinsen vergleichen
+136 | das Passwort ändern; auf einen Link klicken; Daten schützen; ein Update installieren; eine Kopie sichern
+137 | einen Beitrag posten; jemandem folgen; einen Kommentar schreiben; Zeit am Handy verbringen; ein Profil löschen
+138 | die Nachrichten verfolgen; einen Artikel lesen; auf dem Laufenden bleiben; einen Podcast hören; der Quelle vertrauen
+139 | den Koffer verlieren; einen Schaden melden; eine Entschädigung verlangen; am Schalter warten; den Flug streichen
+140 | eine Wanderung machen; den Rucksack packen; eine Pause einlegen; dem Weg folgen; den Gipfel erreichen
+141 | eine Spezialität probieren; ein Gericht empfehlen; nach altem Rezept kochen; typisch für die Region sein; gut schmecken
+142 | Dialekt sprechen; jemanden kaum verstehen; aus dem Süden kommen; einen Akzent haben; sich an etwas gewöhnen
+143 | die Prüfung bestehen; sich anmelden; den Kurs besuchen; Vokabeln wiederholen; sich auf die Prüfung vorbereiten
+144 | die Staatsbürgerschaft beantragen; einen Test machen; die Voraussetzungen erfüllen; den Pass abgeben; auf den Bescheid warten
+145 | Energie sparen; den Müll trennen; das Auto stehen lassen; auf Plastik verzichten; die Umwelt schützen
+146 | ein Tier adoptieren; den Hund impfen lassen; die Tierarztrechnung zahlen; sich um ein Tier kümmern; Futter kaufen
+147 | in Rente gehen; Geld zurücklegen; privat vorsorgen; Beiträge zahlen; sich beraten lassen
+148 | eine Anzeige erstatten; den Ausweis verlieren; etwas im Fundbüro abgeben; den Diebstahl melden; eine Aussage machen
+149 | eine Flasche Wein mitbringen; die Schuhe ausziehen; pünktlich kommen; sich bedanken; beim Abräumen helfen
+150 | pünktlich sein; sich verspäten; Bescheid geben; Zeit verlieren; einen Termin einhalten
+151 | mehr Gehalt verlangen; befördert werden; gute Argumente haben; ein Angebot ablehnen; den Marktwert kennen
+152 | die Stelle kündigen; ein Zeugnis bekommen; die Kündigungsfrist einhalten; den Job wechseln; eine Abfindung aushandeln
+153 | einen Kredit aufnehmen; ein Haus besichtigen; zum Notar gehen; Eigenkapital mitbringen; den Kaufpreis verhandeln
+154 | ein Haus sanieren; eine Genehmigung einholen; die Wände dämmen; den Zeitplan einhalten; Handwerker beauftragen
+155 | zweisprachig aufwachsen; eine Sprache beherrschen; Fehler zulassen; in Kontakt kommen; ins Deutsche übersetzen
+156 | einen Witz erzählen; etwas ironisch meinen; Spaß verstehen; ernst bleiben; sich über etwas lustig machen
+157 | eine Quelle prüfen; auf etwas hereinfallen; Gerüchte verbreiten; Fakten checken; eine Meldung teilen
+158 | Daten weitergeben; einen Antrag online stellen; der Nutzung zustimmen; sich digital ausweisen; Unterlagen hochladen
+159 | sich selbstständig machen; eine Firma gründen; Kunden gewinnen; eine Rechnung stellen; ein Risiko eingehen
+160 | sich arbeitslos melden; eine Stelle suchen; Arbeitslosengeld bekommen; eine Weiterbildung machen; einen Termin wahrnehmen
+161 | eine zweite Meinung einholen; die Akte einsehen; über Risiken aufklären; einer Behandlung zustimmen; sich beschweren
+162 | jemanden pflegen; Hilfe annehmen; im Pflegeheim leben; einen Pflegegrad beantragen; sich um die Eltern kümmern
+163 | einen Roman lesen; ein Buch empfehlen; zu einer Lesung gehen; in eine Geschichte eintauchen; das Buch weglegen
+164 | eine Serie empfehlen; das Ende verraten; eine Rolle spielen; über den Film diskutieren; im Original schauen
+165 | das Auto laden; auf Strom umsteigen; das Auto stehen lassen; eine Ladesäule finden; Abgase vermeiden
+166 | zur Arbeit pendeln; im Stau stehen; Zeit verlieren; ein Abo haben; einen Sitzplatz finden
+167 | einen Betriebsrat wählen; Rechte kennen; sich beraten lassen; eine Abmahnung bekommen; für mehr Lohn streiken
+168 | einen Konflikt lösen; Kritik annehmen; etwas direkt ansprechen; sachlich bleiben; ein Gespräch unter vier Augen führen
+169 | wählen gehen; seine Stimme abgeben; eine Partei wählen; eine Mehrheit bekommen; Versprechen halten
+170 | frei reisen; im Ausland arbeiten; Gesetze beschließen; Grenzen überqueren; mit Euro bezahlen
+171 | Geld anlegen; Zinsen bekommen; ein Risiko eingehen; an Wert verlieren; etwas auf die Seite legen
+172 | ein Testament machen; ein Haus erben; eine Vollmacht geben; zum Notar gehen; sich im Voraus kümmern
+173 | auf ein Konzert gehen; Karten bekommen; die Nacht durchtanzen; laut mitsingen; im Regen stehen
+174 | ins Theater gehen; Karten vorbestellen; Beifall klatschen; auf der Bühne stehen; sich schick anziehen
+175 | die Heizung entlüften; Heizkosten sparen; richtig lüften; die Temperatur senken; die Fenster abdichten
+176 | Strom erzeugen; das Klima schützen; Maßnahmen ergreifen; den Verbrauch senken; Druck machen
+177 | ein Team leiten; Aufgaben verteilen; Entscheidungen treffen; Verantwortung übernehmen; an einem Strang ziehen
+178 | einen Vortrag halten; Folien vorbereiten; Fragen beantworten; frei sprechen; ins Gespräch kommen
+179 | Garantie haben; das Gerät umtauschen; vom Kauf zurücktreten; den Beleg aufheben; auf sein Recht bestehen
+180 | Werbung machen; Kunden ansprechen; auf eine Anzeige reagieren; im Kopf bleiben; ein Produkt auf den Markt bringen
+181 | ins Ausland ziehen; Heimweh haben; sich einleben; neu anfangen; Kontakt halten
+182 | Vorurteile abbauen; sich zu Hause fühlen; Kontakte knüpfen; andere Kulturen kennenlernen; aufeinander zugehen
+183 | eine Ausstellung besuchen; ein Bild malen; ins Auge fallen; über Geschmack streiten; ein Werk erklären
+184 | ein Gebäude abreißen; Wohnraum schaffen; ein Viertel umbauen; Platz für Grün lassen; unter Denkmalschutz stehen
+185 | einen Abschluss anerkennen lassen; Unterlagen übersetzen lassen; eine Prüfung nachholen; im eigenen Beruf arbeiten; eine Bescheinigung vorlegen
+186 | Kontakte knüpfen; Visitenkarten austauschen; einen Stand besuchen; ins Gespräch kommen; in Verbindung bleiben
+187 | sich die Arbeit teilen; in Teilzeit arbeiten; Karriere machen; zu Hause bleiben; gleich viel verdienen
+188 | an etwas glauben; in die Kirche gehen; einen Feiertag feiern; andere Meinungen respektieren; Traditionen pflegen
+189 | eine Frage eingeben; einen Text zusammenfassen lassen; die Antwort prüfen; Zeit sparen; einem Programm vertrauen
+190 | einen Versuch durchführen; Daten auswerten; zu einem Ergebnis kommen; eine Studie veröffentlichen; etwas beweisen
+191 | etwas reparieren lassen; Sachen verschenken; weniger kaufen; Kleidung tauschen; sich von Dingen trennen
+192 | auf Fleisch verzichten; sich vegan ernähren; ein Rezept ausprobieren; auf die Zutaten achten; bewusst essen
+193 | eine Medaille gewinnen; einen Rekord brechen; hart trainieren; sich verletzen; an Olympia teilnehmen
+194 | eine Gewohnheit ändern; sich Ziele setzen; dranbleiben; den inneren Schweinehund überwinden; Fortschritte machen
+195 | einen Anwalt nehmen; vor Gericht gehen; Einspruch einlegen; recht bekommen; sich außergerichtlich einigen
+196 | an der Versammlung teilnehmen; über etwas abstimmen; einen Streit beilegen; die Kosten verteilen; sich an Regeln halten
+197 | die Grenze öffnen; auf die Straße gehen; an der Mauer stehen; ein Land teilen; sich an 1989 erinnern
+198 | aufs Land ziehen; seine Ruhe haben; kurze Wege haben; ins Grüne fahren; eine höhere Miete zahlen
+199 | ein Visum beantragen; ins Fettnäpfchen treten; andere Sitten kennenlernen; sich verständigen; weit weg fliegen
+200 | sich ein Ziel setzen; einen Neuanfang wagen; stolz auf etwas sein; Bilanz ziehen; die Gelegenheit nutzen

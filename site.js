@@ -3948,3 +3948,22 @@
         chk() };
       document.body.appendChild(s) }) }
 })();
+
+/* 23.12.2026: шкала результата в тесте ДЗ (как в тестах к учебникам): от 80 % — 🙂, от 60 % — 😐, ниже — 🙁 «повтори».
+   Ставится рядом со счётом раздела (.score#s-v1 …, homework-test-builder) после проверки; в отчёт не идёт, ответы не трогает. */
+(() => {
+  const run = () => {
+    const S = document.querySelectorAll('.score[id^="s-"]'); if (!S.length) return;
+    const uk = (document.documentElement.lang || "").slice(0, 2) !== "ru";
+    const T = uk ? ["🙂 чудово", "😐 непогано", "🙁 повтори це"] : ["🙂 отлично", "😐 неплохо", "🙁 повтори это"], C = [["#DDF6EA", "#16795A"], ["#FFF1CC", "#8A5200"], ["#FDE3E3", "#A83232"]];
+    const paint = e => {
+      const m = /(\d+)\D+(\d+)/.exec(e.textContent || ""); let b = e.nextElementSibling; if (!(b && b.classList.contains("sd-lvl"))) b = null;
+      if (!m || !+m[2]) { if (b) b.remove(); return }
+      const r = +m[1] / +m[2], i = r >= .8 ? 0 : r >= .6 ? 1 : 2;
+      if (!b) { b = document.createElement("span"); b.className = "sd-lvl"; b.style.cssText = "display:inline-block;margin-left:8px;padding:3px 12px;border-radius:999px;font-weight:600;font-size:14px"; e.after(b) }
+      b.style.background = C[i][0]; b.style.color = C[i][1]; const t = T[i] + " · " + Math.round(100 * r) + " %"; if (b.textContent !== t) b.textContent = t;
+    };
+    S.forEach(e => { paint(e); new MutationObserver(() => paint(e)).observe(e, { childList: true, characterData: true, subtree: true }) });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+})();

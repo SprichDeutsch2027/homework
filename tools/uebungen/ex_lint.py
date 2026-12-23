@@ -5,7 +5,7 @@
 --exam — курсы с форматом экзамена (Goethe, DTZ, ЕПД): число пунктов и порядок 2.0 / 📌 не проверяются.
 «✗» — исправить пункт и запустить снова (код выхода 1), «⚠» — посмотреть и решить.
 """
-import re, sys, html
+import datetime, re, sys, html
 
 STORY = {"1.5", "1.6", "2.1", "2.3", "2.4", "2.5"}
 N = {"1.5": 6, "1.6": 4, "2.0": 3, "2.1": 6, "2.3": 6, "2.4": 6, "2.5": 6, "2.6": 6, "2.8": 4}
@@ -106,6 +106,14 @@ def main():
                         n = len(words(re.sub(r"\[[^\]]*\]", "x", rep)))
                         if n > lim + 3: W(f"п. {k}: длинный ({n} слов, до {lim})")
                 if num == "2.4" and not exam and "class=\"slot\"" not in x: W(f"п. {k}: нет мест ①②③")
+            for at, x in P:                                                              # «Скажи иначе» (правка №20)
+                r = re.search(r'data-re="([^"]*)"', at)
+                for v in (r.group(1).split("|") if r else []):
+                    cue, _, sent = html.unescape(v).partition(":")
+                    if len(words(sent)) < 3: X(f"data-re «{cue.strip()}»: нет готового предложения после двоеточия")
+                    elif words(cue) and words(cue)[0].lower() not in [w.lower() for w in words(sent)]: X(f"data-re: слова «{cue.strip()}» нет в образце «{sent.strip()}»")
+                    if not asm: X("data-re стоит не у «Собери предложение» — кнопка не появится")
+            if num == "2.5" and P and not exam and not starter and "data-re=" not in b: W("нет «Скажи иначе»: у двух последних пунктов — data-re (REGELN, раздел 5)")
             if num == "2.0" and not exam:
                 if "fx-src" not in b: X("нет строк из Текста: 2.0 — «Найди в тексте» (REGELN, раздел 2)")
                 if rule >= 0 and pos > rule: X("2.0 стоит после 📌, а должно быть до: сначала находка, потом таблица")
@@ -123,6 +131,7 @@ def main():
                     if num == "2.6" and not exam and G != want["2.6"]: W(f"начал {G}, по правилам {want['2.6']}")
                     if num == "2.6" and not exam and G == len(E): W("нет лишнего конца-близнеца (тот же смысл, неверная форма)")
         if not exam and rule >= 0 and '"num">2.0<' not in t: out.append(("⚠", "📌", "нет 2.0 «Найди в тексте»"))
+        if not exam and datetime.date.today() >= datetime.date(2026, 12, 26) and re.search(r"part1", f) and '"num">1.0<' not in t: out.append(("⚠", "1.0", "нет целей урока (REGELN, раздел 5)"))
         print(f"{f}: " + ("чисто" if not out else ""))
         for s, n, m in out: print(f"  {s} {n}: {m}"); bad += s == "✗"; warn += s == "⚠"
     print(f"Итого: ✗ {bad} · ⚠ {warn}"); sys.exit(1 if bad else 0)

@@ -15,6 +15,9 @@ alba (f) и juergen (m); английский — eve (f) и michael (m)). Об�
   {"lang": "de", "items": [{"id": "p1-1", "lines": [{"sp": "f", "t": "Wo ist die Umkleide?"}, {"sp": "m", "t": "Gleich links."}]}]}
   id — латиница, цифры, «-», «_» (по id плеер страницы находит запись: <span class="au" data-au="p1-1"></span>).
   sp — f или m (голос); "slow": true у пункта — пауза 0,6 с между предложениями (диктант).
+  "you": true у реплики — караоке (23.12): сначала пауза на ответ ученика (длина реплики × 1,5 + 1 с), потом эта реплика звучит образцом.
+      Время пауз — в <id>.cue.json, по нему au_layer.py показывает «🎤 Твоя реплика» с дорожкой.
+  "long": true у пункта — связная запись 30–120 секунд (2.13): до 230 слов, без замечания о длине.
 
   python3 homework_site/tools/lesson_tts.py audio.json --lint        проверка текстов (без модели, секунды)
   python3 homework_site/tools/lesson_tts.py audio.json --out audio   → audio/<id>.mp3 (+ .hash, .qa.json); готовые не пересоздаются
@@ -67,7 +70,9 @@ def lint(it, lang):
         if re.search(r"[^\x00-\x7F" + LETTERS.get(lang, "") + r"„“”‚‘’–—…€%$]", t): W.append(f"буквы не из алфавита языка (имя?) — проверь на слух: {q}")
         for s in sentences(t):
             if len(s.split()) > 20: W.append(f"предложение длиннее 20 слов — для короткого аудирования лучше разделить: «{s[:50]}…»")
-    if total > 60: W.append(f"{total} слов — для короткого упражнения длинно (норма: до 40 слов, 5–20 секунд)")
+    if it.get("long"):
+        if not 45 <= total <= 230: W.append(f"{total} слов — для длинной записи норма 60–110 (A1–A2) или 130–220 (B1 и выше)")
+    elif total > 60 and not any(ln.get("you") for ln in it.get("lines", [])): W.append(f"{total} слов — для короткого упражнения длинно (норма: до 40 слов, 5–20 секунд)")
     return E, W
 
 
@@ -194,9 +199,10 @@ def main():
         bad = []
         if r.get("whisper") is not None and r["whisper"] < 0.85: bad.append(f"Whisper {r['whisper']}")
         lo = 70 if it.get("slow") else 95
+        if any(ln.get("you") for ln in it["lines"]): lo = 25      # караоке: паузы на реплики ученика
         if not lo <= r["wpm"] <= 215 and len(text.split()) > 3: bad.append(f"темп {r['wpm']} слов/мин")   # плеер страницы для A1–A2 играет ×0,9 (тон сохраняется), 🐢 — ×0,75
         if r.get("logprob") is not None and r["logprob"] < -0.7: bad.append(f"Whisper неуверен ({r['logprob']})")
-        if r["pause"] > (2.2 if it.get("slow") else 1.6): bad.append(f"пауза {r['pause']} с")
+        if r["pause"] > (2.2 if it.get("slow") else 1.6) and not any(ln.get("you") for ln in it["lines"]): bad.append(f"пауза {r['pause']} с")
         if r["ton"] is not None and r["ton"] < 1.5: bad.append(f"ровный тон {r['ton']}")
         r["ok"] = not bad; r["why"] = ", ".join(bad); return r
 
@@ -210,20 +216,26 @@ def main():
                 w, sr = sf.read(f"{d}/x.wav", dtype="float32")
             report.append(qa(it, lang, w, sr, [w]))
     for i, (it, lang, h) in enumerate(todo, 1):
-        best = None; gap = 0.6 if it.get("slow") else 0.35
+        best = None; gap = 0.6 if it.get("slow") or it.get("long") else 0.35
         for attempt in range(3):
             if attempt:
                 for ln in it["lines"]: cache.pop((ln.get("t", ""), ln.get("sp", "f"), lang, gap), None)
-            seg, prev, lw, sr = [], None, [], 24000
+            seg, prev, lw, sr, cue = [], None, [], 24000, []
             for ln in it["lines"]:
                 sp = ln.get("sp", "f"); x, sr = say(ln.get("t", ""), sp, lang, gap)
                 if prev is not None: seg.append(np.zeros(int((0.7 if sp != prev else 0.45) * sr), np.float32))
+                if ln.get("you"):
+                    t0 = sum(len(z) for z in seg) / sr; gp = round(len(x) / sr * 1.5 + 1.0, 2)
+                    cue.append([round(t0 + 0.15, 2), round(t0 + 0.15 + gp, 2)]); seg.append(np.zeros(int(gp * sr), np.float32))
                 seg.append(x); lw.append(x); prev = sp
             w = np.concatenate(seg); r = qa(it, lang, w, sr, lw); r["попытка"] = attempt + 1
-            if best is None or (r["ok"], r.get("whisper") or 0) > (best[1]["ok"], best[1].get("whisper") or 0): best = (w, r, sr)
+            if best is None or (r["ok"], r.get("whisper") or 0) > (best[1]["ok"], best[1].get("whisper") or 0): best = (w, r, sr, cue)
             if r["ok"]: break
             print(f"  {it['id']}: не прошла проверку ({r['why']}) — пишу заново", flush=True)
-        w, r, sr = best; report.append(r)
+        w, r, sr, cue = best; report.append(r)
+        cp = os.path.join(a.out, it["id"] + ".cue.json")
+        if cue: json.dump(cue, open(cp, "w"))
+        elif os.path.exists(cp): os.remove(cp)
         json.dump(r, open(os.path.join(a.out, it["id"] + ".qa.json"), "w"), ensure_ascii=False)
         with tempfile.TemporaryDirectory() as d:
             sf.write(f"{d}/a.wav", w, sr)

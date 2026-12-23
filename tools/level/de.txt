@@ -1,0 +1,51 @@
+# Тест на уровень, немецкий (23.12.2026). Пункты свои. Строка: блок | тема | пункт с ___ | верно | неверно | неверно | неверно
+A1 | Präsens | ■ Wie ___ du? ▲ Ich heiße Olga. | heißt | heiße | heißen | heiß
+A1 | Präsens | ■ Woher ___ Sie? ▲ Aus der Ukraine. | kommen | kommst | kommt | komme
+A1 | kein / nicht | ■ Ist das dein Auto? ▲ Nein, ich habe ___ Auto. | kein | nicht | keine | nichts
+A1 | Akkusativ | ■ Was trinkst du? ▲ Ich nehme ___ Kaffee, bitte. | einen | ein | eine | einem
+A1 | W-Fragen | ■ ___ kostet das Brot? ▲ Drei Euro. | Was | Wie | Wer | Wo
+A1 | Trennbare Verben | ■ Wann beginnt dein Tag? ▲ Ich stehe um sechs Uhr ___. | auf | an | ab | aus
+A1 | Modalverben | ■ Hast du morgen Zeit? ▲ Nein, morgen ___ ich arbeiten. | muss | musst | müssen | müsst
+A1 | Zeit: am / um / im | ■ Wann ist der Termin? ▲ ___ Montag um zehn. | Am | Im | Um | In
+A1 | Ort: in / auf / bei | ■ Wo ist Mama? ▲ Sie ist ___ der Küche. | in | im | nach | zu
+A1 | mein / sein / ihr | ■ Gehört das Handy deiner Schwester? ▲ Ja, das ist ___ Handy. | ihr | sein | ihre | seine
+A1 | Perfekt | ■ Was hast du gestern gemacht? ▲ Ich habe Fußball ___. | gespielt | spielen | gespielen | spielt
+A1 | Perfekt: haben / sein | ■ Wo wart ihr am Samstag? ▲ Wir ___ ins Kino gegangen. | sind | haben | seid | habt
+A1 | Dativ | ■ Hilfst du mir? ▲ Ja, ich helfe ___ gern. | dir | dich | du | dein
+A1 | Imperativ | ■ Mir ist kalt. ▲ Dann ___ doch das Fenster zu, Lisa! | mach | machst | machen | gemacht
+A1 | Dativ nach mit | ■ Fährst du mit dem Auto? ▲ Nein, ich fahre mit ___ Bus. | dem | den | der | das
+A1 | gern / lieber | ■ Was schmeckt dir besser: Tee oder Kaffee? ▲ Kaffee trinke ich ___ als Tee. | lieber | gern | am liebsten | viel
+A2 | weil: Verb am Ende | ■ Warum kommst du nicht mit? ▲ Weil ich heute lange ___. | arbeiten muss | muss arbeiten | arbeiten müssen | müssen arbeiten
+A2 | Wohin? Akkusativ | ■ Wohin stellst du die Lampe? ▲ Auf ___ Tisch. | den | dem | der | das
+A2 | Wo? Dativ | ■ Wo liegt mein Schlüssel? ▲ Er liegt ___ Tisch. | auf dem | auf den | auf der | auf das
+A2 | Komparativ | ■ Wie findest du die Wohnung? ▲ Gut, sie ist ___ als unsere alte. | größer | mehr groß | am größten | so groß
+A2 | Adjektive | ■ Was wünschst du dir? ▲ Ich hätte gern einen ___ Mantel. | warmen | warmer | warme | warmem
+A2 | Verben mit Präposition | ■ Freust du dich ___ den Urlaub? ▲ Ja, nur noch zwei Wochen! | auf | von | an | für
+A2 | dass / ob | ■ Weißt du, ___ der Zug pünktlich ist? ▲ Moment, ich schaue nach. | ob | dass | wenn | weil
+A2 | als / wenn | ■ Wo habt ihr früher Urlaub gemacht? ▲ Als ich ein Kind ___, sind wir immer ans Meer gefahren. | war | bin | wäre | werde
+A2 | denn / weil | ■ Kommst du mit? ▲ Leider nicht, ___ ich muss zum Arzt. | denn | weil | dass | deshalb
+A2 | Perfekt: trennbar | ■ Hast du dich schon ___? ▲ Nein, der Kurs fängt erst im März an. | angemeldet | anmelden | geanmeldet | anmeldet
+A2 | Indirekte Fragen | ■ Könnten Sie mir sagen, ___ das kostet? ▲ Zwanzig Euro. | was | ob | dass | wer
+A2 | Dativ: Possessiv | ■ Wem gehört die Tasche? ▲ Sie gehört ___ Chefin. | meiner | meine | meinen | mein
+A2 | deshalb / trotzdem | ■ Es regnet. ▲ Egal, wir gehen ___ spazieren. | trotzdem | deshalb | obwohl | weil
+A2 | Reflexive Verben | ■ Du siehst müde aus. ▲ Ja, ich muss ___ ein bisschen ausruhen. | mich | mir | sich | dich
+B1 | Relativsätze | ■ Kennst du die Frau, ___ dort am Fenster sitzt? ▲ Das ist meine Nachbarin. | die | der | wer | das
+B1 | Relativsätze mit Präposition | ■ Wer ist der Mann, mit ___ du gesprochen hast? ▲ Mein Vermieter. | dem | den | der | wem
+B1 | Konjunktiv II | ■ Was würdest du machen, wenn du mehr Zeit ___? ▲ Ich würde Klavier lernen. | hättest | hast | hattest | habest
+B1 | um … zu | ■ Warum lernst du Deutsch? ▲ ___ in Deutschland arbeiten zu können. | Um | Damit | Für | Weil
+B1 | Passiv | ■ Ist die Heizung wieder in Ordnung? ▲ Ja, sie ___ gestern repariert. | wurde | worden | hat | würde
+B1 | obwohl | ■ Seid ihr spazieren gegangen? ▲ Ja, ___ es stark geregnet hat. | obwohl | trotzdem | trotz | damit
+B1 | Infinitiv mit zu | ■ Hast du Lust, ins Kino ___? ▲ Gern! | zu gehen | gehen | gehst | um zu gehen
+B1 | Plusquamperfekt | ■ Was war gestern Abend? ▲ Nachdem ich lange gearbeitet ___, bin ich sofort ins Bett gegangen. | hatte | bin | war | würde
+B1 | Verben mit Präposition | ■ ___ interessierst du dich? ▲ Für alte Autos. | Wofür | Womit | Worüber | Woran
+B1 | seit / vor | ■ Wie lange wohnst du schon hier? ▲ ___ drei Jahren. | Seit | Vor | Ab | Für
+B1 | je … desto | ■ Je länger ich hier wohne, ___ besser gefällt es mir. ▲ Das freut mich. | desto | als | so | dann
+B1 | Genitiv | ■ Das ist das Auto ___ Bruders. ▲ Schick! | meines | meinem | mein | meinen
+B2 | Vermutung | ■ Weiß der Chef Bescheid? ▲ Ja, er müsste die E-Mail längst ___. | gelesen haben | lesen haben | gelesen werden | gelesen
+B2 | Konjunktiv II: Vergangenheit | ■ Mein Zug ist ausgefallen. ▲ Wenn du mich angerufen ___, wäre ich gekommen. | hättest | hast | hattest | würdest
+B2 | Indirekte Rede | ■ Was hat die Ministerin gesagt? ▲ Sie sagte, die Lage ___ unter Kontrolle. | sei | seien | gewesen | sein
+B2 | Partizip I | ■ Die Unterlagen sind nicht komplett. ▲ Die ___ Dokumente schicke ich heute. | fehlenden | gefehlten | fehlende | fehlend
+B2 | sein + zu | ■ Ist das ein großes Problem? ▲ Nein, das ist leicht ___. | zu lösen | gelöst zu haben | lösen | zu gelöst
+B2 | ohne … zu | ■ Sie ist gegangen, ___ sich zu verabschieden. ▲ Wie unhöflich! | ohne | um | damit | bevor
+B2 | Feste Verbindungen | ■ Wie war die Besprechung? ▲ Wir haben endlich eine Entscheidung ___. | getroffen | gemacht | genommen | gestellt
+B2 | es sei denn | ■ Darf ich hier parken? ▲ Nein, es sei ___, Sie haben einen Ausweis. | denn | dass | ob | wenn

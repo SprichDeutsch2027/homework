@@ -1,0 +1,51 @@
+# Тест на уровень, английский (американский, 23.12.2026). Пункты свои. Строка: блок | тема | пункт с ___ | верно | неверно | неверно | неверно
+A1 | to be | ■ What ___ your name? ▲ I'm Olga. | is | are | am | be
+A1 | to be | ■ Where ___ you from? ▲ Ukraine. | are | is | do | am
+A1 | Present Simple | ■ Do you like coffee? ▲ Yes, I ___. | do | like | am | does
+A1 | Present Simple: -s | ■ What does your brother do? ▲ He ___ in a bank. | works | work | working | is work
+A1 | there is / there are | ■ Is there a pharmacy near here? ▲ Yes, ___ one on the corner. | there's | it's | that | there are
+A1 | a / an | ■ What's that? ▲ It's ___ umbrella. | an | a | two | any
+A1 | Time: on / in / at | ■ When's your class? ▲ ___ Monday. | On | In | At | To
+A1 | Time: on / in / at | ■ What time do you get up? ▲ ___ seven. | At | On | In | Of
+A1 | Present Continuous | ■ What are you doing? ▲ I ___ dinner right now. | am making | make | makes | making
+A1 | my / mine | ■ Is this Anna's phone? ▲ Yes, it's ___. | hers | her | she | his
+A1 | was / were | ■ Where were you yesterday? ▲ I ___ at home. | was | were | am | did
+A1 | Past Simple | ■ Did you see Tom? ▲ Yes, I ___ him at work. | saw | see | seen | did saw
+A1 | can | ■ ___ you swim? ▲ Yes, but not very well. | Can | Do | Are | Have
+A1 | Plurals | ■ How many ___ do you have? ▲ Two. | children | child | childs | childrens
+A1 | Place | ■ Where's the cat? ▲ It's ___ the table. | under | between | into | to
+A1 | Questions | ■ ___ does the bus leave? ▲ At ten. | When | Who | What | Where
+A2 | Comparatives | ■ Which one do you want? ▲ This one. It's ___ than the other. | cheaper | more cheap | cheapest | cheap
+A2 | going to | ■ What are your plans? ▲ I'm ___ visit my sister this weekend. | going to | go to | will | going
+A2 | Present Perfect | ■ Have you ever ___ to Canada? ▲ No, never. | been | be | was | went
+A2 | much / many | ■ Do we have any milk? ▲ Yes, but not ___. | much | many | a few | lot
+A2 | Past Continuous | ■ Why didn't you pick up? ▲ I ___ a shower when you called. | was taking | took | am taking | take
+A2 | should | ■ You look tired. ▲ I know. I ___ go to bed earlier. | should | should to | must to | ought
+A2 | have to | ■ Do I need a ticket? ▲ No, you ___ pay. It's free. | don't have to | mustn't | haven't to | don't must
+A2 | Verb + to | ■ Can I help you? ▲ Yes, I'd like ___ this sweater. | to return | return | returning | returned
+A2 | First Conditional | ■ If it rains tomorrow, we ___ home. ▲ Good idea. | will stay | stayed | would stay | staying
+A2 | Adverbs | ■ How did she sing? ▲ Very ___. | well | good | goodly | beautiful
+A2 | already / yet | ■ Did you finish the report? ▲ Yes, I've ___ finished it. | already | yet | still | ago
+A2 | Present Perfect: since | ■ I ___ here since May. ▲ Oh, that's not long. | have worked | work | am working | works
+A2 | Relative clauses | ■ Do you know the man ___ lives next door? ▲ Not really. | who | which | whose | where
+A2 | so / neither | ■ I don't like flying. ▲ ___ do I. | Neither | So | Either | Too
+B1 | Second Conditional | ■ If I ___ more time, I'd learn Spanish. ▲ Me too. | had | have | would have | has
+B1 | Passive: Continuous | ■ Is the room ready? ▲ Not yet. It's ___ right now. | being cleaned | cleaning | been cleaned | clean
+B1 | Passive: Past | ■ Is it an old house? ▲ Yes, it ___ in 1920. | was built | built | is built | has built
+B1 | used to | ■ I ___ to work by bus, but now I drive. ▲ Is it faster? | used to go | use to go | was used to go | am used to go
+B1 | Reported speech | ■ Why did she leave? ▲ She said she ___ tired. | was | be | were | been
+B1 | Present Perfect Continuous | ■ How long have you been ___ English? ▲ For two years. | learning | learned | learn | to learn
+B1 | Verb patterns | ■ I'm looking forward ___ you. ▲ Same here! | to seeing | to see | seeing | for seeing
+B1 | Past Perfect | ■ Did you catch the train? ▲ No, when I got there, it ___. | had already left | has already left | is already leaving | already leaves
+B1 | should have | ■ You ___ have told me earlier! ▲ Sorry, I forgot. | should | must | can | shall
+B1 | might have | ■ I can't find my keys. ▲ You ___ have left them in the car. | might | can | shall | need
+B1 | Linking words | ■ Let's take a cab ___ we're already late. ▲ OK. | because | although | unless | so that
+B1 | Indirect questions | ■ Could you tell me where ___? ▲ Down the hall. | the restroom is | is the restroom | does the restroom | the restroom
+B2 | Third Conditional | ■ If you ___ me, I would have helped. ▲ I didn't want to bother you. | had asked | asked | would ask | have asked
+B2 | would rather | ■ I'd rather you ___ anyone. ▲ Don't worry. | didn't tell | won't tell | to not tell | not telling
+B2 | Inversion | ■ Not only ___ late, but he also forgot the files. ▲ Typical. | was he | he was | he is | did he
+B2 | get something done | ■ We need to get the roof ___. ▲ I'll call someone. | fixed | fix | fixing | be fixed
+B2 | despite / although | ■ ___ the traffic, we got there on time. ▲ Lucky you. | Despite | Although | However | Even
+B2 | as if | ■ She talks as if she ___ everything. ▲ I know. | knew | known | know | knowing
+B2 | Phrasal verbs | ■ The meeting has been ___ until Friday. ▲ Good, more time. | put off | put out | put up | put down
+B2 | Future Perfect | ■ By next June I ___ here for ten years. ▲ Congratulations! | will have worked | will work | have worked | am working

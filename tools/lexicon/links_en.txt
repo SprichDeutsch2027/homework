@@ -1,0 +1,18 @@
+# Слова-связки американского английского: ими ведут рассказ и смягчают. Группа — по номеру урока (остаток от деления).
+A1 | maybe | of course | предположение и согласие
+A1 | first | then | порядок рассказа
+A1 | usually | sometimes | как часто
+A1 | really | pretty | насколько
+A1 | luckily | unfortunately | хорошая и плохая новость
+A2 | actually | suddenly | на самом деле и поворот
+A2 | probably | hopefully | предположение и надежда
+A2 | anyway | by the way | вернуться к теме и сменить её
+A2 | at least | especially | оговорка и усиление
+A2 | in the end | instead | итог и замена
+B1 | to be honest | apparently | сказать прямо, «говорят»
+B1 | on top of that | as it turned out | ещё довод, развязка
+B1 | even though | otherwise | вопреки, иначе
+B1 | basically | eventually | суть и итог
+B2 | on the one hand | on the other hand | две стороны
+B2 | if anything | as far as I know | оговорка
+B2 | in that case | either way | вывод

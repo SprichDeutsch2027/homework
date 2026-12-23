@@ -11,6 +11,7 @@
   Звук играет у каждого в своём браузере (чисто, без потерь звонка), команда идёт тем же каналом, что ответы упражнений:
   событие «ia:change» {x: {au: …}} → mn.js → собеседнику → window.__ia.patch (часть «au», как «dtz» у render_dtz.py).
   Если браузер собеседника не дал запустить звук сам — у него всплывает кнопка «🔊 Натисни, щоб почути запис».
+- караоке (23.12): у записи есть <id>.cue.json (lesson_tts.py, реплики "you") — в паузах появляется «🎤 Твоя реплика» с дорожкой времени, потом звучит образец;
 - скорость: для Starter / A1 / A2 — ×0,9 (тон сохраняется), с B1 — ×1; 🐢 — ×0,75.
 Повторный запуск заменяет прежний слой (<!--au-layer--> … <!--/au-layer-->); interact.py и decor.py слой не трогают.
 Порядок: … → decor.py → interact.py → au_layer.py → публикация.
@@ -33,15 +34,25 @@ CSS = r""".au-w{display:inline-flex;gap:4px;vertical-align:middle;margin:0 6px 0
  padding:12px 20px;font:600 16px/1.2 inherit;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer}
 .au-who{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:100000;background:#FFF6E2;border:1.5px solid #E39A2D;color:#5B4A2E;border-radius:999px;
  padding:6px 14px;font:14px/1.2 inherit;pointer-events:none;opacity:0;transition:opacity .3s}.au-who.show{opacity:1}
+.au-you{position:fixed;left:50%;top:14px;transform:translate(-50%,-12px);z-index:100001;min-width:210px;overflow:hidden;background:linear-gradient(180deg,#F4FFF9,#DDF6EA);
+ border:2px solid #2BA57A;color:#16795A;border-radius:999px;padding:10px 24px;font:700 17px/1.2 inherit;text-align:center;box-shadow:0 10px 28px rgba(43,165,122,.32);pointer-events:none;opacity:0;transition:opacity .2s,transform .3s cubic-bezier(.2,.9,.3,1.3)}
+.au-you.show{opacity:1;transform:translate(-50%,0)}.au-you i{position:absolute;left:0;bottom:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(var(--k,1));background:#2BA57A}
+@media print{.au-you{display:none!important}}
 @media print{.au-s{display:none!important}.au-b{border:0;background:none;animation:none}}"""
 
 JS = r"""(()=>{"use strict";if(window.__auLayer)return;window.__auLayer=1;
 const D=JSON.parse(document.getElementById("au-data").textContent),UK=(document.documentElement.lang||"").slice(0,2)!=="ru";
-const T=UK?{tap:"🔊 Натисни, щоб почути запис",peer:"🎧 Запис увімкнено разом",slow:"повільніше",play:"слухати / зупинити"}:{tap:"🔊 Нажми, чтобы услышать запись",peer:"🎧 Запись включена вместе",slow:"медленнее",play:"слушать / остановить"};
+const T=UK?{tap:"🔊 Натисни, щоб почути запис",you:"🎤 Твоя репліка",peer:"🎧 Запис увімкнено разом",slow:"повільніше",play:"слухати / зупинити"}:{tap:"🔊 Нажми, чтобы услышать запись",you:"🎤 Твоя реплика",peer:"🎧 Запись включена вместе",slow:"медленнее",play:"слушать / остановить"};
 const A=new Audio();A.preload="auto";let cur=null,toast=null,whoT=0;
 const btns=id=>Array.from(document.querySelectorAll('.au-b[data-au="'+id+'"],.au-s[data-au="'+id+'"]'));
 const mark=(id,slow,on)=>btns(id).forEach(b=>b.classList.toggle("on",on&&(b.classList.contains("au-b")||slow)));
-function done(){if(cur)mark(cur.id,cur.slow,false);cur=null}
+let youB=null;
+function you(){const Q=cur&&!cur.tts&&(D.q||{})[cur.id],t=A.currentTime,c=Q&&Q.find(z=>t>=z[0]&&t<z[1]);
+ if(!c){if(youB)youB.classList.remove("show");return}
+ if(!youB){youB=document.createElement("div");youB.className="au-you";youB.setAttribute("role","status");youB.append(T.you,document.createElement("i"));document.body.appendChild(youB)}
+ if(!youB.classList.contains("show"))youB.classList.add("show");youB.style.setProperty("--k",((c[1]-t)/(c[1]-c[0])).toFixed(3))}
+function tick(){you();if(cur)requestAnimationFrame(tick)}
+function done(){if(youB)youB.classList.remove("show");if(cur)mark(cur.id,cur.slow,false);cur=null}
 A.addEventListener("ended",done);A.addEventListener("pause",()=>{if(A.ended||!cur||cur.tts||Date.now()-cur.t0<400)return;done()});   /* пауза системой (звонок, блокировка) */
 function who(){let w=document.querySelector(".au-who");if(!w){w=document.createElement("div");w.className="au-who";w.textContent=T.peer;document.body.appendChild(w)}
  w.classList.add("show");clearTimeout(whoT);whoT=setTimeout(()=>w.classList.remove("show"),2500)}
@@ -53,7 +64,7 @@ function tts(id,slow){const L=(D.t||{})[id];if(!L||!window.speechSynthesis)retur
 function play(id,slow,remote){stop();cur={id,slow,t0:Date.now()};mark(id,slow,true);const src=(D.a||{})[id];
  if(!src){tts(id,slow);return}
  if(A.getAttribute("src")!==src)A.src=src;try{A.currentTime=0}catch(e){}A.preservesPitch=true;A.mozPreservesPitch=true;A.webkitPreservesPitch=true;
- A.playbackRate=slow?.75:D.rate;const p=A.play();
+ A.playbackRate=slow?.75:D.rate;const p=A.play();if((D.q||{})[id])requestAnimationFrame(tick);
  if(p&&p.catch)p.catch(()=>{done();if(remote)ask(id,slow)});if(remote)who()}
 function ask(id,slow){if(toast)toast.remove();toast=document.createElement("button");toast.type="button";toast.className="au-toast";toast.textContent=T.tap;
  toast.onclick=()=>{toast.remove();toast=null;play(id,slow,false)};document.body.appendChild(toast);setTimeout(()=>{if(toast){toast.remove();toast=null}},15000)}
@@ -100,19 +111,21 @@ def main():
         if not ids: print(f"{page}: меток <span class=\"au\" data-au=\"…\"></span> нет — слой не нужен"); open(page, "w", encoding="utf-8").write(s); continue
         s = re.sub(r'<span class="au" data-au="([\w-]+)"></span>',
                    r'<span class="au-w"><span class="au-b" data-au="\1" role="button" tabindex="0" aria-label="🔊">🔊</span><span class="au-s" data-au="\1" role="button" tabindex="0" aria-label="🐢">🐢</span></span>', s)
-        A, Tx = {}, {}
+        A, Tx, Q = {}, {}, {}
         for i in ids:
             mp = os.path.join(a.audio, i + ".mp3")
+            cq = os.path.join(a.audio, i + ".cue.json")
+            if os.path.exists(mp) and os.path.exists(cq): Q[i] = json.load(open(cq))
             if os.path.exists(mp): A[i] = "data:audio/mpeg;base64," + base64.b64encode(open(mp, "rb").read()).decode()
             elif i in texts: Tx[i] = texts[i]; print(f"  ВНИМАНИЕ {i}: mp3 нет — страница прочтёт голосом браузера (запусти lesson_tts.py и этот скрипт снова)")
             else: print(f"  ОШИБКА {i}: нет ни mp3, ни текста в --json — кнопка будет молчать"); bad += 1
         loc = {"de": "de-DE", "en": "en-US"}.get(lang, lang)
-        data = json.dumps({"lang": loc, "rate": rate, "a": A, "t": Tx}, ensure_ascii=False).replace("</", "<\\/")
+        data = json.dumps({"lang": loc, "rate": rate, "a": A, "t": Tx, "q": Q}, ensure_ascii=False).replace("</", "<\\/")
         layer = (f'{MS}<style>{CSS}</style><script type="application/json" id="au-data">{data}</script><script>{JS}</script>{ME}')
         s = s.replace("</body>", layer + "</body>", 1) if "</body>" in s else s + layer
         open(page, "w", encoding="utf-8").write(s)
         kb = sum(len(v) for v in A.values()) * 3 // 4 // 1024
-        print(f"{page}: 🎧 {len(ids)} записей ({len(A)} mp3 внутри, ≈{kb} КБ; голосом браузера — {len(Tx)}), скорость ×{rate}")
+        print(f"{page}: 🎧 {len(ids)} записей ({len(A)} mp3 внутри, ≈{kb} КБ; голосом браузера — {len(Tx)}" + (f", караоке — {len(Q)}" if Q else "") + f"), скорость ×{rate}")
     sys.exit(1 if bad else 0)
 
 
