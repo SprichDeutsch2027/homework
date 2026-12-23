@@ -1,0 +1,496 @@
+{
+"v2f": {
+"de_bs00": {
+"kind": "да/нет",
+"text": "Sag mal, wie geht's? Alles klar?",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Sag mal, wie geht's? Alles klar?",
+"takes": [
+0.05,
+0.15,
+0.0
+],
+"rises": [
+11.9,
+-4.0,
+6.0
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 6.0,
+"f0": [
+176.0
+],
+"rng": [
+13.84
+],
+"speech": 2.03,
+"syl": 7
+},
+"de_bs02": {
+"kind": "да/нет",
+"text": "Können Sie mir sagen, wo der Bahnhof ist?",
+"per": 0.034,
+"bad": false,
+"tail": false,
+"heard": "Können Sie mir sagen, wo der Bahnhof ist?",
+"takes": [
+0.034,
+0.134,
+0.134
+],
+"rises": [
+3.6,
+-2.3,
+-10.8
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 3.6,
+"f0": [
+218.0
+],
+"rng": [
+7.84
+],
+"speech": 1.86,
+"syl": 11
+},
+"de_bs04": {
+"kind": "да/нет",
+"text": "Weißt du, wo Lisa wohnt?",
+"per": 0.059,
+"bad": false,
+"tail": false,
+"heard": "Weißt du wo Lisa wohnt?",
+"takes": [
+0.059,
+0.118,
+0.176
+],
+"rises": [
+8.1,
+8.0,
+4.5
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 8.1,
+"f0": [
+204.2
+],
+"rng": [
+9.38
+],
+"speech": 1.28,
+"syl": 6
+},
+"de_bs06": {
+"kind": "да/нет",
+"text": "Wissen Sie, wann der Zug abfährt?",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Wissen Sie, wann der Zug abfährt.",
+"takes": [
+0.1,
+0.1,
+0.1,
+0.1,
+0.1,
+0.1
+],
+"rises": [
+-8.9,
+-7.4,
+-6.7,
+-4.6,
+-6.6,
+-12.0
+],
+"ok": true,
+"wer": 0.0,
+"q": false,
+"rise": -8.9,
+"f0": [
+169.6
+],
+"rng": [
+11.53
+],
+"speech": 1.95,
+"syl": 8
+},
+"de_bs08": {
+"kind": "да/нет",
+"text": "Können Sie mir sagen, wann der Laden aufmacht?",
+"per": 0.03,
+"bad": false,
+"tail": false,
+"heard": "Können Sie mir sagen, wann der Laden aufmacht?",
+"takes": [
+0.13,
+0.13,
+0.13,
+0.13,
+0.13,
+0.13
+],
+"rises": [
+-7.7,
+-3.0,
+-8.6,
+-6.1,
+-4.2,
+-3.1
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -7.7,
+"f0": [
+183.0
+],
+"rng": [
+12.75
+],
+"speech": 2.17,
+"syl": 12
+},
+"de_bs10": {
+"kind": "да/нет",
+"text": "Darf ich fragen, woher Sie kommen?",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Darf ich fragen, woher sie kommen?",
+"takes": [
+0.0
+],
+"rises": [
+11.4
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 11.4,
+"f0": [
+198.7
+],
+"rng": [
+11.43
+],
+"speech": 1.81,
+"syl": 9
+},
+"de_bs12": {
+"kind": "да/нет",
+"text": "Wissen Sie, wo die Post ist?",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Wissen Sie, wo die Post ist?",
+"takes": [
+0.1,
+0.1,
+0.0
+],
+"rises": [
+1.4,
+1.7,
+3.5
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 3.5,
+"f0": [
+220.6
+],
+"rng": [
+10.53
+],
+"speech": 1.57,
+"syl": 7
+},
+"de_bs14": {
+"kind": "да/нет",
+"text": "Können Sie mir sagen, wann der Zug abfährt?",
+"per": 0.032,
+"bad": false,
+"tail": false,
+"heard": "Können Sie mir sagen, wann der Zug abfährt?",
+"takes": [
+0.132,
+0.132,
+0.132,
+0.132,
+0.132,
+0.132
+],
+"rises": [
+-4.2,
+-10.1,
+-7.1,
+-5.5,
+-7.6,
+0.2
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -4.2,
+"f0": [
+160.2
+],
+"rng": [
+5.3
+],
+"speech": 2.34,
+"syl": 11
+},
+"de_bs01": {
+"kind": "да/нет",
+"text": "Weißt du, wann der Film beginnt?",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Weißt du, wann der Film beginnt?",
+"takes": [
+0.0
+],
+"rises": [
+11.1
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 11.1,
+"f0": [
+209.6
+],
+"rng": [
+11.89
+],
+"speech": 1.67,
+"syl": 7
+},
+"de_bs03": {
+"kind": "да/нет",
+"text": "Weißt du, wo er wohnt?",
+"per": 0.067,
+"bad": false,
+"tail": false,
+"heard": "Weißt du, wo er wohnt?",
+"takes": [
+0.067,
+0.067,
+0.1
+],
+"rises": [
+10.8,
+10.4,
+1.7
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 10.8,
+"f0": [
+163.7
+],
+"rng": [
+12.11
+],
+"speech": 1.83,
+"syl": 5
+},
+"de_bs05": {
+"kind": "да/нет",
+"text": "Können Sie mir sagen, wie spät es ist?",
+"per": 0.038,
+"bad": false,
+"tail": false,
+"heard": "Können Sie mir sagen, wie spät es ist?",
+"takes": [
+0.138,
+0.1,
+0.038
+],
+"rises": [
+-11.4,
+-6.1,
+5.4
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 5.4,
+"f0": [
+227.8
+],
+"rng": [
+6.45
+],
+"speech": 1.96,
+"syl": 10
+},
+"de_bs07": {
+"kind": "да/нет",
+"text": "Weißt du, wo der Bahnhof ist?",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Weißt du wo der Bahnhof ist?",
+"takes": [
+0.095,
+0.143,
+0.0
+],
+"rises": [
+11.6,
+8.8,
+10.3
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 10.3,
+"f0": [
+183.9
+],
+"rng": [
+13.12
+],
+"speech": 1.59,
+"syl": 7
+},
+"de_bs09": {
+"kind": "да/нет",
+"text": "Wissen Sie, wie viel das Ticket kostet?",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Wissen Sie, wie viel das Ticket kostet?",
+"takes": [
+0.1,
+0.1,
+0.1,
+0.1,
+0.138,
+0.1
+],
+"rises": [
+-12.0,
+-2.3,
+1.1,
+-8.2,
+0.9,
+-6.7
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": -12.0,
+"f0": [
+234.4
+],
+"rng": [
+12.29
+],
+"speech": 1.98,
+"syl": 10
+},
+"de_bs11": {
+"kind": "да/нет",
+"text": "Können Sie mir sagen, wann der Bus fährt?",
+"per": 0.036,
+"bad": false,
+"tail": false,
+"heard": "Können Sie mir sagen, wann der Bus fährt?",
+"takes": [
+0.136,
+0.036,
+0.136
+],
+"rises": [
+1.1,
+6.8,
+-4.6
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 6.8,
+"f0": [
+203.3
+],
+"rng": [
+9.44
+],
+"speech": 2.54,
+"syl": 10
+},
+"de_bs13": {
+"kind": "да/нет",
+"text": "Wissen Sie, wo die Apotheke ist?",
+"per": 0.0,
+"bad": false,
+"tail": false,
+"heard": "Wissen Sie, wo die Apotheke ist?",
+"takes": [
+0.0
+],
+"rises": [
+8.6
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 8.6,
+"f0": [
+187.9
+],
+"rng": [
+9.98
+],
+"speech": 1.97,
+"syl": 10
+},
+"de_bs15": {
+"kind": "да/нет",
+"text": "Könnten Sie mir sagen, wie spät es ist?",
+"per": 0.037,
+"bad": false,
+"tail": false,
+"heard": "Könnten Sie mir sagen, wie spät es ist?",
+"takes": [
+0.037,
+0.137,
+0.037
+],
+"rises": [
+10.2,
+-3.2,
+6.9
+],
+"ok": true,
+"wer": 0.0,
+"q": true,
+"rise": 10.2,
+"f0": [
+187.7
+],
+"rng": [
+8.85
+],
+"speech": 2.12,
+"syl": 10
+}
+}
+}
