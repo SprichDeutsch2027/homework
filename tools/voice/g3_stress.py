@@ -7,6 +7,8 @@
 #   «ok» = самый громкий слог ударный, «ok_mix» — смесь. На записях сайта (Pocket) ни одна мера не лучше «всегда первый слог» — мера пока грубая.
 #   Мера: доля слов, где самый выделенный слог — ударный («совпало»). Сравнивать голоса между собой на одних словах; абсолютное число — грубое
 #   (в немецком конец слова часто тише, длинные безударные гласные тоже бывают).
+#   24.12: слоги — по распознавателю звуков (SYL=rec, по умолчанию): гласные, которые он услышал (кадры по 20 мс), — ядра слогов; громкость, длина и высота
+#   меряются в окне вокруг каждого ядра. Так слоги считаются там, где пики громкости сливаются или дробятся. SYL=peaks — старый метод.
 import json, os, re, sys
 import numpy as np, soundfile as sf
 import parselmouth
@@ -52,6 +54,42 @@ def syllables(a, sr):
         out.append({"t": round(float(t[i]), 3), "db": float(I[i]), "len": float(t[hi] - t[lo]), "f0": float(np.median(fz)) if len(fz) else 0.0})
     return out
 
+REC = None
+def syllables_rec(a, sr):
+    """ядра слогов — гласные из распознавателя звуков (wav2vec2 espeak, кадр 20 мс): подряд идущие гласные — одно ядро (дифтонг);
+    у ядра — пик громкости в окне [начало − 40 мс, конец + 40 мс], длина выше −6 дБ от пика (в пределах окна) и высота в пике."""
+    global REC
+    from g2_check import Rec
+    from scipy.signal import resample_poly
+    if REC is None: REC = Rec(threads=int(os.environ.get("THREADS", "2")))
+    x = resample_poly(a, 16000, sr).astype(np.float32) if sr != 16000 else a.astype(np.float32)
+    feats = REC.fe(x, sampling_rate=16000, return_tensors="pt").input_values
+    with REC.torch.no_grad(): ids = REC.m(feats).logits[0].argmax(-1).tolist()
+    fr = len(x) / 16000 / max(1, len(ids)); segs, prev = [], None      # (начало, конец) гласных в секундах
+    for j, i in enumerate(ids):
+        tok = REC.inv.get(i, "") if i > 3 else ""
+        isv = bool(tok) and tok[0] in V
+        if isv:
+            if segs and (prev == "v" or (j * fr - segs[-1][1]) < 0.001): segs[-1][1] = (j + 1) * fr
+            else: segs.append([j * fr, (j + 1) * fr])
+            prev = "v"
+        elif tok: prev = "c"
+        # пустой кадр (blank) не разрывает гласную: следующий кадр-гласная после blank продолжает ядро, если согласной между ними не было
+    snd = parselmouth.Sound(np.asarray(a, np.float64), sampling_frequency=sr)
+    it = snd.to_intensity(minimum_pitch=75, time_step=0.005); I = it.values[0]; t = it.xs()
+    pt = snd.to_pitch_ac(time_step=0.005, pitch_floor=70, pitch_ceiling=450); F = pt.selected_array["frequency"]; tf = pt.xs()
+    f0 = np.interp(t, tf, F, left=0, right=0); out = []
+    for b, e in segs:
+        w = np.where((t >= b - 0.04) & (t <= e + 0.04))[0]
+        if not len(w): continue
+        i = int(w[np.argmax(I[w])]); lo = i
+        while lo > w[0] and I[lo] > I[i] - 6: lo -= 1
+        hi = i
+        while hi < w[-1] and I[hi] > I[i] - 6: hi += 1
+        fz = f0[max(0, i - 4):i + 5]; fz = fz[fz > 0]
+        out.append({"t": round(float(t[i]), 3), "db": float(I[i]), "len": float(t[hi] - t[lo]), "f0": float(np.median(fz)) if len(fz) else 0.0})
+    return out
+
 def prominent(syl):
     def z(x):
         x = np.asarray(x, float); s = x.std(); return (x - x.mean()) / s if s > 1e-9 else x * 0
@@ -76,19 +114,19 @@ def main():
                 f = os.path.join(out, m, iid + ".wav")
                 if not os.path.exists(f): continue
                 a, sr = sf.read(f, dtype="float32"); a = a if a.ndim == 1 else a.mean(1)
-                syl = syllables(a, sr); row = {"model": m, "tl": tl, "id": iid, "text": it["text"], "ipa": ipa, "n": n, "stress": st, "peaks": len(syl)}
+                syl = syllables(a, sr) if os.environ.get("SYL", "rec") == "peaks" else syllables_rec(a, sr); row = {"model": m, "tl": tl, "id": iid, "text": it["text"], "ipa": ipa, "n": n, "stress": st, "peaks": len(syl)}
                 if len(syl) == n:
                     p, sc = prominent(syl); pl = int(np.argmax([x["db"] for x in syl]))
-                    row.update({"top": pl, "ok": pl == st, "top_mix": p, "ok_mix": p == st, "score": sc})
+                    row.update({"top": pl, "ok": pl == st, "top_mix": p, "ok_mix": p == st, "score": sc, "first": st == 0})
                 rows.append(row)
     json.dump(rows, open(os.path.join(out, "g3_stress.json"), "w"), ensure_ascii=False, indent=0)
-    print("| голос | язык | слов ≥ 2 слогов | слоги посчитаны | ударный выделен сильнее всех |\n|---|---|---|---|---|")
+    print("| голос | язык | слов ≥ 2 слогов | слоги посчитаны | ударный — самый громкий | смесь | «всегда 1-й слог» |\n|---|---|---|---|---|---|---|")
     for m in models:
         for tl in ("de", "en"):
             R = [r for r in rows if r["model"] == m and r["tl"] == tl]
             if not R: continue
             C = [r for r in R if "ok" in r]
-            print(f"| {m} | {tl} | {len(R)} | {len(C)} | {sum(r['ok'] for r in C)}/{len(C)} ({100 * sum(r['ok'] for r in C) / max(1, len(C)):.0f} %) |")
+            print(f"| {m} | {tl} | {len(R)} | {len(C)} | {sum(r['ok'] for r in C)}/{len(C)} ({100 * sum(r['ok'] for r in C) / max(1, len(C)):.0f} %) | {sum(r['ok_mix'] for r in C)} | {sum(r['stress'] == 0 for r in C)} |")
     if len(models) == 2:      # на одних словах (оба посчитаны)
         A = {r["id"]: r for r in rows if r["model"] == models[0] and "ok" in r}; B = {r["id"]: r for r in rows if r["model"] == models[1] and "ok" in r}
         both = sorted(set(A) & set(B))

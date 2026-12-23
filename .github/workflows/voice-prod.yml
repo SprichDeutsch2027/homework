@@ -1,6 +1,7 @@
 # Sprich-Stimme, Г6 (заготовка 23.12): боевая озвучка сайта новым голосом (клон Qwen3-TTS 0.6B Base, образцы tools/voice/g3_ref/v2) на 20 машинах.
 # Сайт НЕ меняется: итог — артефакт prod-<язык> (папка-зеркало words/audio + сводки). Замена mp3 на сайте — только после «да» преподавателя.
-# Запуск: изменение tools/voice/prod_run.txt в ветке voice-check; первая строка — «язык части [only|all] [темы|-] [образцы]», например: «de 20», «de 20 themes 1-5», «en 20 lex», «de 20 all - v3».
+# Запуск: изменение tools/voice/prod_run.txt в ветке voice-check; первая строка — «язык части [themes|lex|ex|all] [темы|-] [образцы]», например: «de 20», «de 20 themes 1-5», «en 20 lex», «de 20 ex», «de 20 all - v3».
+# Данные сайта (темы, словарь, ex/, транскрипции) — из main (24.12: «Розморозка» с папкой ex/ — только в main); инструменты tools/voice — из voice-check.
 name: Голос — боевая озвучка (новый голос, без записи на сайт)
 on:
   push:
@@ -21,6 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 1
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -29,9 +31,21 @@ jobs:
             words/data/tx/
             words/data/gram/
             words/data/read/
+            words/data/exs/
+            words/data/sprint/
             words/data_en/topics/
+            words/data_en/gram/
             words/audio/de/index.json
             words/audio/en/index.json
+            words/audio/de/ex.json
+            words/audio/en/ex.json
+      - uses: actions/checkout@v4
+        with:
+          path: _vc
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: tools/voice/
+      - run: rm -rf tools/voice && cp -r _vc/tools/voice tools/voice && rm -rf _vc
       - id: p
         run: |
           read TL N ONLY TOPICS REFS < tools/voice/prod_run.txt
@@ -57,6 +71,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 1
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -64,6 +79,13 @@ jobs:
             tools/ipa_g2p.py
             words/data/read/
             words/data/ipa/
+      - uses: actions/checkout@v4
+        with:
+          path: _vc
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: tools/voice/
+      - run: rm -rf tools/voice && cp -r _vc/tools/voice tools/voice && rm -rf _vc
       - uses: actions/download-artifact@v4
         with:
           name: prod-plan
@@ -109,12 +131,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 1
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             tools/voice/
             words/data/read/
+            words/data/exs/
+            words/data/sprint/
             words/audio/${{ needs.plan.outputs.tl }}/index.json
+            words/audio/${{ needs.plan.outputs.tl }}/ex.json
+      - uses: actions/checkout@v4
+        with:
+          path: _vc
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: tools/voice/
+      - run: rm -rf tools/voice && cp -r _vc/tools/voice tools/voice && rm -rf _vc
       - uses: actions/download-artifact@v4
         with:
           pattern: prod-${{ needs.plan.outputs.tl }}-*

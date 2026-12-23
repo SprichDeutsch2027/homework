@@ -1,6 +1,7 @@
 # Sprich-Stimme, Г3+: попарное сравнение двух голосов на одних и тех же записях + подъём голоса в вопросах.
 #   python3 tools/voice/g3_pair.py OUT A B      → OUT/<A|B>/meta_de.json + g3_report.json (сначала g3_check.py OUT); печатает таблицу md и расхождения
 # Высота и размах — по фразам (≥ 0,6 с) утверждений и вопросов вместе, медиана; темп — по тексту: слоги / секунды речи (не по пикам громкости).
+# Язык — по meta_<язык>.json первого голоса (de или en).
 # Whisper small — независимая проверка (дубли выбирает другой распознаватель): слово узнано точно, WER фраз, «?» в конце вопроса.
 import json, os, re, sys
 import numpy as np, soundfile as sf
@@ -13,9 +14,10 @@ def syl(t, tl="de"):
 def main():
     from faster_whisper import WhisperModel
     from g3_whisper_check import norm, wer
-    out, names, tl = sys.argv[1], sys.argv[2:], "de"
+    out, names = sys.argv[1], sys.argv[2:]
+    tl = "de" if os.path.exists(os.path.join(out, names[0], "meta_de.json")) else "en"   # 24.12: и для EN (женский EN: LJSpeech против LibriTTS-R)
     rep = {(r["model"], r["id"]): r for r in json.load(open(os.path.join(out, "g3_report.json")))}
-    wm = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=2); res = {}
+    wm = WhisperModel(os.environ.get("WHISPER_MODEL", "small"), device="cpu", compute_type="int8", cpu_threads=2); res = {}
     for m in names:
         meta = json.load(open(os.path.join(out, m, f"meta_{tl}.json"))); R = {}
         for k, v in meta.items():
