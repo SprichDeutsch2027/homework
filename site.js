@@ -1179,7 +1179,7 @@
     put: async items => { if (accGet()) return bkPut(items); const l = jget("sd_basket"); let n = 0; items.forEach(o => { if (l.length < BMAX && !l.some(x => same2(o, x))) { l.push(Object.assign({}, o, { pg: curPage, pid: PGID, ask: 0, v: TRV })); n++ } }); jset("sd_basket", l); bkDraw(); return n },
     patch: async m => { const f = l => l.forEach(x => { const u = x.q && m.get(x.q); if (typeof u === "function") u(x); else if (u) for (const k in u) if (u[k] !== undefined) x[k] = u[k] }); if (accGet()) bkPush(f); else { const l = jget("sd_basket"); f(l); jset("sd_basket", l); bkDraw() } } };
   let bkxP = null;
-  const bkxLoad = window.siteBkxLoad = () => bkxP || (bkxP = new Promise(res => { const s = document.createElement("script"); s.src = BASE + "bkx.js?v=3"; s.onload = () => res(window.siteBkx || null); s.onerror = () => { bkxP = null; res(null) }; document.head.appendChild(s) }));
+  const bkxLoad = window.siteBkxLoad = () => bkxP || (bkxP = new Promise(res => { const s = document.createElement("script"); s.src = BASE + "bkx.js?v=4"; s.onload = () => res(window.siteBkx || null); s.onerror = () => { bkxP = null; res(null) }; document.head.appendChild(s) }));
   /* после видеоурока: слова урока и заметки преподавателя → Корзинка (bkx.js: sweep). Во время звонка — нет; sd_vl пишет meet.js только у ученика */
   const bkSweep = () => { if (inMeetCall() || !LS("sd_vl") || LS("sd_vl") === "{}") return; bkxLoad().then(X => X && X.sweep()).catch(() => { }) };
   addEventListener("storage", e => { if (e.key === "sd_vl" && !document.hidden) setTimeout(bkSweep, 1500) });

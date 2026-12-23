@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """❄ Розморозка (thaw.js, sprint.html): полный забег на словах Корзинки — все станции, лавина, повторения, снежинки. Файлы с диска, облако и ИИ — подставные.
-Запуск: python3 tools/test/thaw_test.py [репо] [chromium|webkit] [ширина] [высота] [mob] [ru] [ai] [err] [en] [again — слова уже повторялись] [папка снимков]"""
+Запуск: python3 tools/test/thaw_test.py [репо] [chromium|webkit] [ширина] [высота] [mob] [ru] [ai] [err] [en] [tour — все игры по одной] [again — слова уже повторялись] [папка снимков]"""
 import os, sys, json, mimetypes, functools
 print = functools.partial(print, flush=True)
 from playwright.sync_api import sync_playwright
@@ -23,85 +23,79 @@ def route(r):
         q = u[len(BASE):].split("?")[0].split("#")[0]; p = os.path.join(REPO, q)
         return r.fulfill(path=p, content_type=mimetypes.guess_type(p)[0] or "application/octet-stream") if os.path.isfile(p) else r.fulfill(status=404, body="nf")
     return r.abort()
+SOLVE = r"""window.solve=(wrong)=>{const c=Thaw._cur(),o=c._,[q,i]=o.Q[o.pos]||[],W=o.W,w=W[i],Q=s=>document.querySelector('.th-b '+s),A=s=>[...document.querySelectorAll('.th-b '+s)],n=s=>s.replace(/[.!?]+$/,''),sh=s=>String(s||'').replace(/\s*\([^)]*\)/g,'').split(/[;,]/)[0].trim(),hit=e=>{if(!e)return;const d=e.getBoundingClientRect();if(e.onpointerdown)e.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,clientX:d.x+9,clientY:d.y+9}));else e.click()},F=e=>e.p+e.f+e.q;
+ if(Q('.tg-ho')){const t=Q('[data-q]').textContent,b=A('.tg-hb.up button').find(b=>BK.some(x=>sh(x[1])===t&&x[0]===b.textContent)||W.some(x=>sh(x.tr)===t&&x.b===b.textContent));hit(b);return ''}
+ if(q==='ice'){if(!Q('.th-go').disabled)Q('.th-go').click();else Q('[data-w]').click()}
+ if(q==='lamp')hit(A('.th-dw').find(e=>e.dataset.w===w.b)); if(q==='fish'||Q('.tg-w'))hit(A('.tg-f').find(e=>(e.dataset.x===w.b)!==wrong));
+ if(Q('.th-sh')){const k=A('.th-slot.in').length;hit(A('.th-sh:not(.th-off)').find(e=>(e.dataset.x===w.p[k])!==wrong))}
+ if(Q('.tg-ri')){const k=A('.tg-l.on').length;const e=A('.tg-l:not(.on)').find(e=>e.dataset.c.toLowerCase()===[...w.b][k]?.toLowerCase());e&&e.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))}
+ if(Q('.tg-wr i.cur')){const k=A('.tg-wr i').findIndex(e=>e.classList.contains('cur'));hit(A('[data-c]').find(e=>e.dataset.c===[...w.b][k].toLowerCase()))}
+ if(Q('.tg-wr button')){const T=A('.tg-wr button').map(e=>e.textContent||' ').join(''),D=[...w.b].map((x,k)=>x!==(T[k])?k:-1).filter(k=>k>=0&&[...w.b][k]!==' ');if(wrong)A('.tg-wr button')[(D[0]+1)%T.length].click();else if(D.length===2){A('.tg-wr button')[D[0]].click();A('.tg-wr button')[D[1]].click()}}
+ if(Q('.th-fl')){const g=A('.th-fl:not(.no)').filter(e=>w.ex.some(x=>x.f===e.dataset.x&&F(x).includes(Q('.th-s').textContent.split('\u00a0')[0].trim().slice(0,12))));if(Q('.th-gap.fill'))return '';hit(wrong?A('.th-fl:not(.no)').find(e=>!g.includes(e)):g[0])}
+ if(Q('.tg-br')){const e=w.ex.find(x=>x.t===Q('.th-s').textContent);if(e){const T=F(e).trim(),d=A('.tg-pl:not(.e)').map(x=>x.textContent).join(' ');const r=T.slice(d.length).trim();hit(A('.th-w:not(.th-off)').find(b=>r===b.textContent||r.startsWith(b.textContent+' ')))}}
+ if(q==='place'||q==='radio'){if(Q('.tg-se')&&!Q('.tg-se .ok')){const b=A('.tg-se button:not(.no)').find(b=>w.ex.some(x=>q==='radio'?x.t===b.textContent:x.p+'\u00a0'+x.q===b.textContent));hit(b)}}
+ if(Q('.tg-be')){const g=Q('.th-go');if(g.style.visibility==='hidden')return '';if(!g.disabled)return g.click(),'';hit(A('.tg-be button:not(.no)')[Math.random()*A('.tg-be button:not(.no)').length|0])}
+ if(q!=='story'&&Q('.th-ln')){const d=A('.th-ln span').map(x=>x.textContent).join(' '),L=A('button.th-w').map(e=>e.dataset.x).sort().join('|'),e=w.ex.find(x=>n(F(x).trim()).split(/\s+/).sort().join('|')===L);if(e){const T=n(F(e).trim()).split(/\s+/),k=A('.th-ln span').length;hit(0);const b=A('button.th-w:not(.th-off)').find(b=>b.dataset.x===T[k]);if(b)Q('.th-ln').nextElementSibling.onclick({target:b})}}
+ if(q==='voice'||q==='phrase'){if(Q('.th-mic')&&!Q('.th-mic.on')&&!Q('.c2')&&!/100/.test((Q('[data-m]')||{}).textContent||''))Q('.th-mic').click()}
+ if(q==='magnet'||Q('.th-mag')){const x=W.find(x=>x.b===Q('.th-chip').textContent);hit(A('.th-pole').find(e=>e.dataset.a===x.a))}
+ if(Q('.tg-sl')&&!Q('.tg-ga .r')){const x=W.find(x=>x.b===Q('.tg-sd b').textContent);const b=x&&A('.tg-ga button').find(e=>e.textContent===x.a);b&&b.click()}
+ if(q==='thread'){const a=A('.th-n[data-s="0"]:not(.ok)')[0];if(a){const b=A('.th-n[data-s="1"]').find(e=>e.dataset.i===a.dataset.i),k=e=>e.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));k(a);k(b)}}
+ if(q==='pairs'){const h=A('.tg-c.h');const o_=A('.tg-c:not(.h):not(.ok)');if(h.length&&o_.length<2){const a=o_[0]||h[0];if(!o_.length)a.click();const b=h.find(e=>e!==a&&e.dataset.i===a.dataset.i);b&&b.click()}}
+ if(q==='truth'&&Q('.tg-sc')){const x=W.find(x=>(x.a?x.a+' ':'')+x.b===Q('.tg-sc b').textContent);x&&Q(sh(x.tr)===Q('.tg-sc p').textContent?'.y':'.n').click()}
+ if(Q('.tg-r')){const h=Q('.th-ear');if(!window.__pl)window.__pl=1;const x=W.find(x=>A('.tg-fo:not([data-on]):not(.sink)').length>2&&x.w===o.said);hit(x&&A('.tg-fo:not([data-on])').find(e=>e.textContent===sh(x.tr).slice(0,40)))}
+ if(q==='story'&&Q('[data-k]')){const S=o.story(),t=Q('.th-l').textContent,G=(S||W.flatMap(x=>x.ex.map(e=>({...e,t:e.t||x.tr})))).filter(e=>e.t===t).map(e=>e.f);hit(A('[data-k]:not(.th-off)').find(b=>G.includes(b.textContent)))}
+ if(Q('.th-e.cur')||q==='breath'){const E=A('.th-e'),k=E.findIndex(e=>e.classList.contains('cur'));if(k>=0){const T=Q('.tg-wi')?w.b:null;if(T)return T[k];const L=E.length,e=[w.b,...w.ex.map(x=>x.f)].find(f=>f.length===L&&(!Q('.th-s [data-c]')||Q('.th-s').textContent.trim()===''||w.ex.some(x=>x.f===f&&Q('.th-s').textContent.startsWith(x.p))||f===w.b&&!w.ex.length));return e?e[k]:''}}
+ return ''}"""
 with sync_playwright() as p:
     b = getattr(p, ENG).launch(**({"executable_path": "/usr/bin/google-chrome", "args": ["--no-sandbox"]} if ENG == "chromium" else {}))
     c = b.new_context(viewport={"width": W, "height": H}, is_mobile=MOB, has_touch=MOB); c.route("**/*", route)
-    c.add_init_script("if(!localStorage.sd_saved){localStorage.sd_saved=%s;localStorage.wr_ui_l='%s';%s};%s" % (json.dumps(json.dumps(BK)), "ru" if "ru" in F else "uk", ("localStorage.sd_wd_de=" + json.dumps(json.dumps(OLD))) if OLD else "", AI if "ai" in F else "delete window.LanguageModel;delete window.Translator;") + "window.SpeechRecognition=undefined;window.webkitSpeechRecognition=%s;" % ("class{start(){setTimeout(()=>{const o=Thaw._cur()._;const i=o.Q[o.pos][1];this.onresult({results:[[{transcript:o.W[i].b}]]});this.onend&&this.onend()},250)}abort(){}}"))
+    c.add_init_script("if(!localStorage.sd_saved){localStorage.sd_saved=%s;localStorage.wr_ui_l='%s';%s};%s" % (json.dumps(json.dumps(BK)), "ru" if "ru" in F else "uk", ("localStorage.sd_wd_de=" + json.dumps(json.dumps(OLD))) if OLD else "", AI if "ai" in F else "delete window.LanguageModel;delete window.Translator;") + "window.SpeechRecognition=undefined;window.webkitSpeechRecognition=%s;" % ("class{start(){setTimeout(()=>{const o=Thaw._cur()._;const i=o.Q[o.pos][1];const z=[...document.querySelectorAll('.th-b [data-x]')].map(e=>e.textContent).join(' ');this.onresult({results:[[{transcript:z||o.W[i].b}]]});this.onend&&this.onend()},250)}abort(){}}"))
     pg = c.new_page(); er = []; pg.on("pageerror", lambda e: er.append(str(e)[:260]))
     pg.goto(BASE + "sprint.html?src=basket&tl=" + TL); pg.wait_for_function("document.querySelector('#th')&&!document.querySelector('#th').disabled&&document.querySelectorAll('.thp div').length===5", timeout=30000); pg.wait_for_timeout(600); pg.screenshot(path=f"{SHOT}/{ENG}_{W}_home.png")
     ck(("Слова вмёрзли" in pg.inner_text("#thaw")) == ("ru" in F), "язык страницы = выбор ученика", pg.inner_text("#thaw")[:80])
     pg.click("#th"); pg.wait_for_selector(".th-st", timeout=30000); pg.wait_for_timeout(700)
     print("слова:", pg.evaluate("Thaw._cur()._.W.map(o=>[o.w,o.p.join('·'),o.ex.map(e=>e.p+'['+e.f+']'+e.q+' = '+e.t)])"))
-    st = lambda: pg.evaluate("(()=>{const o=Thaw._cur()&&Thaw._cur()._;return o&&o.pos<o.Q.length&&!document.querySelector('.th-res')?[o.pos,...o.Q[o.pos]]:null})()"); seen, log, errd = set(), [], set()
-    J = "(x)=>{const e=[...document.querySelectorAll(x[0])].find(e=>e.dataset.x===x[1]);e&&e.click()}"
-    def typ(w):
-        pg.keyboard.type("".join(ch for ch in w if ch.isalpha()))
+    pg.evaluate(SOLVE.replace("BK.some", json.dumps([[x["w"].split(" ", 1)[1] if x["w"][:4] in ("der ", "die ", "das ") else x["w"], x["tr"]["ru" if "ru" in F else "uk"].replace("≈ ", "")] for x in BK]) + ".some")); pg.evaluate("(()=>{const P=HTMLMediaElement.prototype.play;const m={};BKW.forEach(w=>m[w]=1);})()".replace("BKW", "[]")); st = lambda: pg.evaluate("(()=>{const o=Thaw._cur()&&Thaw._cur()._;return o&&o.pos<o.Q.length&&!document.querySelector('.th-res')?[o.pos,...o.Q[o.pos]]:null})()"); log = []; used = {}
+    def play(P, q, i, wrong=False, shot=""):
+        """проходит открытую станцию; wrong — сначала одна ошибка"""
+        if q == "ice" and not MOB and shot:
+            bx = pg.locator(".th-pane").bounding_box(); pg.mouse.move(bx["x"] + 10, bx["y"] + 20); pg.mouse.down()
+            for k in range(7): pg.mouse.move(bx["x"] + (bx["width"] - 10 if k % 2 == 0 else 10), bx["y"] + 16 + k * 17, steps=8)
+            pg.mouse.up()
+        if q in ("drip", "breath"): pg.wait_for_timeout(400)
+        n = 0
+        while n < 420:
+            s = st()
+            if not s or s[0] != P or s[1] != q: return True
+            if shot and n == (9 if q in ("snow", "drip") else 4): pg.screenshot(path=f"{SHOT}/{ENG}_{W}_{shot}.png")
+            if n > 5 or not shot:
+                k = pg.evaluate("w=>solve(w)", bool(wrong and n < 9))
+                if k: pg.keyboard.type(k)
+            pg.wait_for_timeout(110); n += 1
+        return False
     for _ in range(90):
         s = st()
         if not s: break
-        P, q, i = s; o = pg.evaluate("i=>i<0?null:Thaw._cur()._.W[i]", i); first = q not in seen; seen.add(q); log.append(q[:2]); shot = lambda n="": pg.screenshot(path=f"{SHOT}/{ENG}_{W}_{q}{n}.png")
-        if q == "ice":
-            bx = pg.locator(".th-pane").bounding_box()
-            if first and not MOB:
-                pg.mouse.move(bx["x"] + 10, bx["y"] + 20); pg.mouse.down()
-                for k in range(7):
-                    pg.mouse.move(bx["x"] + (bx["width"] - 10 if k % 2 == 0 else 10), bx["y"] + 16 + k * 17, steps=8)
-                    if k == 2: shot()
-                pg.mouse.up()
-            else:
-                if first: shot()
-                pg.click("[data-w]")
-            pg.wait_for_timeout(250); pg.click(".th-go")
-        elif q == "shard" or (q == "echo" and pg.locator(".th-sh").count()):
-            if first: shot()
-            if "err" in F and i not in errd: errd.add(i); pg.evaluate("p=>{const e=[...document.querySelectorAll('.th-sh')].find(e=>e.dataset.x!==p);e&&e.click()}", o["p"][0]); pg.wait_for_timeout(100)
-            for x in o["p"]: pg.evaluate("x=>[...document.querySelectorAll('.th-sh:not(.th-off)')].find(e=>e.dataset.x===x).click()", x)
-        elif q == "lamp":
-            if first: d = pg.locator(".th-dark").bounding_box(); pg.mouse.move(d["x"] + d["width"] * .3, d["y"] + d["height"] * .3); pg.wait_for_timeout(150); shot()
-            pg.evaluate("w=>[...document.querySelectorAll('.th-dw')].find(e=>e.dataset.w===w).click()", o["b"])
-        elif q == "magnet":
-            n = pg.evaluate("Thaw._cur()._.W.filter(o=>o.a).length")
-            for k in range(n):
-                a = pg.evaluate("Thaw._cur()._.W.filter(o=>o.a)[%d].a" % k); ch = pg.locator(".th-chip").bounding_box(); po = pg.locator(f".th-pole[data-a={a}]").bounding_box()
-                if k == 0:
-                    pg.mouse.move(ch["x"] + ch["width"] / 2, ch["y"] + 30); pg.mouse.down(); pg.mouse.move(po["x"] + po["width"] / 2, po["y"] - 10, steps=8); shot(); pg.mouse.up()
-                else: pg.click(f".th-pole[data-a={a}]")
-                pg.wait_for_timeout(1500)
-        elif q == "thread":
-            for k in pg.evaluate("[...document.querySelectorAll('.th-n[data-s=\"0\"]')].map(e=>e.dataset.i)"):
-                a = pg.locator(f".th-n[data-s='0'][data-i='{k}']").bounding_box(); z = pg.locator(f".th-n[data-s='1'][data-i='{k}']").bounding_box(); pg.mouse.move(a["x"] + 20, a["y"] + 20); pg.mouse.down(); pg.mouse.move(z["x"] + 30, z["y"] + 20, steps=6); pg.mouse.up(); pg.wait_for_timeout(400)
-                if k == "2": shot()
-        elif q == "snow":
-            pg.wait_for_timeout(1500)
-            if first: shot()
-            pg.evaluate("f=>[...document.querySelectorAll('.th-fl')].find(e=>e.dataset.x===f).click()", o["ex"][0]["f"])
-        elif q == "drip" or q == "echo" and o["ex"] == []:
-            f = (o["ex"][1 % len(o["ex"])]["f"] if o["ex"] else o["b"]); pg.wait_for_timeout(1300)
-            if first: shot()
-            pg.wait_for_timeout(1100 + 90 * len(f)); typ(f)
-        elif q == "echo":
-            if first: shot()
-            t = pg.evaluate("[...document.querySelectorAll('.th-w')].map(e=>e.dataset.x)"); full = next((e["p"] + e["f"] + e["q"] for e in o["ex"] if sorted((e["p"] + e["f"] + e["q"]).strip().rstrip(".!?").split()) == sorted(t)), None)
-            if not full: print("ЭХО", o["w"], t, pg.evaluate("document.querySelector('.th-pane,.th-st').innerHTML.slice(0,300)"), [x["p"]+x["f"]+x["q"] for x in o["ex"]]); break
-            for x in full.strip().rstrip(".!?").split(): pg.evaluate("x=>[...document.querySelectorAll('.th-w:not(.th-off)')].find(e=>e.dataset.x===x&&e.tagName==='BUTTON').click()", x)
-        elif q == "voice":
-            if first: shot()
-            pg.click(".th-mic")
-        elif q == "story":
-            L = pg.evaluate("(()=>{const o=Thaw._cur()._,s=o.story();return s?s.map(x=>x.f):o.W.map(w=>{const e=w.ex[2]||w.ex[1]||w.ex[0];return e&&e.f}).filter(Boolean)})()"); print("история:", L, "| ИИ:", pg.evaluate("!!Thaw._cur()._.story()"))
-            for k, f in enumerate(L):
-                if k == min(2, len(L) - 1): shot()
-                typ(f); pg.wait_for_timeout(1750)
-        n = 0
-        while st() and st()[0] == P and n < 90: pg.wait_for_timeout(100); n += 1
-        if n >= 90: ck(False, f"станция {q} зависла", (o and o["w"], er)); pg.screenshot(path=f"{SHOT}/{ENG}_{W}_stuck.png"); break
+        P, q, i = s; log.append(q); used.setdefault(i, []).append(q)
+        if not play(P, q, i, "err" in F and q in ("snow", "shard", "swap") and log.count(q) == 1): ck(False, f"станция {q} зависла", er); pg.screenshot(path=f"{SHOT}/{ENG}_{W}_stuck.png"); break
         if pg.evaluate("document.querySelector('.th').scrollWidth>innerWidth+1"): ck(False, "горизонтальная прокрутка на " + q)
-    pg.wait_for_timeout(900); pg.screenshot(path=f"{SHOT}/{ENG}_{W}_end.png"); print("шаги:", len(log), " ".join(log)); R = pg.evaluate("[Thaw._cur()._.W.map(o=>[o.w,o.sk]),Thaw._cur()._.err,Thaw._cur()._.temp]"); print("снежинки:", R)
-    ck(pg.locator(".th-res li").count() == 5, "итог показан"); ck({"ice", "shard", "lamp", "magnet", "snow", "thread", "voice", "drip", "story", "echo"} - ({"magnet"} if TL == "en" else set()) - ({"ice", "voice", "echo", "shard", "snow"} if OLD else set()) <= seen, "все станции встретились", seen)
+    pg.wait_for_timeout(1700); pg.screenshot(path=f"{SHOT}/{ENG}_{W}_end.png"); print("шаги:", len(log), " ".join(log)); R = pg.evaluate("[Thaw._cur()._.W.map(o=>[o.w,o.sk]),Thaw._cur()._.err,Thaw._cur()._.temp]"); print("снежинки:", R)
+    rep = {i: v for i, v in used.items() if i >= 0 and len(set(v)) < len(v)}; ck(not rep, "слово не встречает одну игру дважды", rep); print("заходов на слово:", {i: len(v) for i, v in used.items() if i >= 0})
+    ck(pg.locator(".th-res li").count() == 5, "итог показан"); ck(pg.locator(".th-tree").count() == 1, "ёлка на итоге"); ck("story" in log and (OLD or "ice" in log), "начало и финал на месте", log)
+    if "ai" in F: print("ИИ-примеры:", pg.evaluate("localStorage.sd_thaw_ex||'нет'")[:400])
     pg.click("[data-v]"); pg.click(".th-go"); pg.wait_for_timeout(700)
     for k in range(5):
         pg.evaluate("""()=>{const t=document.querySelector('.th-ball').textContent,o=Thaw._cur()._.W.map(o=>({b:o.b,tr:o.tr})).concat(BKX).find(o=>o.tr.split(/[,;(]/)[0].slice(0,34)===t);if(!o)return;const T=[...document.querySelectorAll('.th-t')];for(const a of T)for(const b of T)if(a!==b&&(a.dataset.x+b.dataset.x).toLowerCase()===o.b.toLowerCase()){a.click();b.click();return}}""".replace("BKX", json.dumps([dict(b=x["w"].split(" ", 1)[1] if x["w"][:4] in ("der ", "die ", "das ") else x["w"], tr=x["tr"]["ru" if "ru" in F else "uk"].replace("≈ ", "")) for x in BK]))); pg.wait_for_timeout(350)
         if k == 1: pg.wait_for_timeout(2500); pg.screenshot(path=f"{SHOT}/{ENG}_{W}_ava.png")
-    ck(int(pg.inner_text("[data-sc]")) >= 3, "лавина считает слова", pg.inner_text("[data-sc]")); pg.click(".th-x[data-x]"); pg.wait_for_timeout(700); ck(not pg.locator(".th").count(), "закрылось"); pg.evaluate("document.querySelector('#snow').scrollIntoView()"); pg.wait_for_timeout(300); pg.screenshot(path=f"{SHOT}/{ENG}_{W}_coll.png")
-    S = pg.evaluate("Object.entries(JSON.parse(localStorage.sd_wd_" + TL + ").w).filter(x=>x[1].a).map(([k,r])=>[k,r.b,r.a,Math.round((r.due-Date.now())/6e4)])"); print("повторения:", S); ck(len(S) >= 5 and all(x[1] >= 1 for x in S), "слова записаны в повторения"); ck(pg.locator(".sno button").count() == len(S), "«Мої сніжинки»"); ck(not er, "без ошибок JS", er); b.close()
+    ck(int(pg.inner_text("[data-sc]")) >= 3, "лавина считает слова", pg.inner_text("[data-sc]")); pg.click(".th-x[data-x]"); pg.wait_for_timeout(700); ck(not pg.locator(".th").count(), "закрылось")
+    if "tour" in F:
+        pg.click("#th"); pg.wait_for_selector(".th-st", timeout=30000); pg.wait_for_timeout(800); LW = pg.evaluate("Thaw._cur()._.W.map(o=>[o.b,o.a,o.ex.length,o.ph])"); one = lambda f: next((k for k, x in enumerate(LW) if f(x)), 0)
+        for g in "lamp fish shard rink vowel swap snow bridge place echo bells radio drip breath voice phrase magnet sled thread pairs truth floes story".split():
+            if TL == "en" and g in ("magnet", "sled"): continue
+            i = -1 if g in "magnet sled thread pairs truth floes story".split() else one(lambda x: x[2] > 0 and not x[3] and 5 <= len(x[0]) <= 10); pg.evaluate("([g,i])=>Thaw._cur().go(g,i)", [g, i]); pg.wait_for_timeout(500); P = st()[0]; h = pg.inner_text(".th-h"); ov = pg.evaluate("document.querySelector('.th').scrollWidth>innerWidth+1||[...document.querySelectorAll('.th-b *')].some(e=>!e.closest('svg,.th-dark,.tg-w,.tg-ho,.th-sky,.tg-sl')&&e.offsetWidth&&e.getBoundingClientRect().right>innerWidth+3)"); ck(not ov, f"{g}: помещается"); ck(play(P, g, i, shot=g), f"игра {g} пройдена · {h}")
+        pg.click(".th-x[data-x]"); pg.wait_for_timeout(500); pg.click("#th"); pg.wait_for_selector(".th-st"); pg.wait_for_timeout(500); pg.evaluate("Thaw._cur().balls()"); pg.click(".th-go"); pg.wait_for_timeout(900); pg.screenshot(path=f"{SHOT}/{ENG}_{W}_balls.png")
+        for k in range(190): pg.evaluate("w=>solve(w)", False); pg.wait_for_timeout(110)
+        ck(int(pg.inner_text("[data-sc]")) >= 3, "снежки считают попадания", pg.inner_text("[data-sc]")); pg.click(".th-x[data-x]"); pg.wait_for_timeout(600)
+    pg.evaluate("document.querySelector('#snow').scrollIntoView()"); pg.wait_for_timeout(300); pg.screenshot(path=f"{SHOT}/{ENG}_{W}_coll.png")
+    S = pg.evaluate("Object.entries(JSON.parse(localStorage.sd_wd_" + TL + ").w).filter(x=>x[1].a).map(([k,r])=>[k,r.b,r.a,Math.round((r.due-Date.now())/6e4)])"); print("повторения:", S); ck(len(S) >= 5 and ("tour" in F or all(x[1] >= 1 for x in S)), "слова записаны в повторения"); ck(pg.locator(".sno button").count() == len(S), "«Мої сніжинки»"); ck(not er, "без ошибок JS", er); b.close()
 print("ИТОГ:", "всё прошло" if not bad else f"✗ {bad}")

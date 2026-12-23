@@ -1,0 +1,268 @@
+# слово | предложение, [форма слова в скобках] | українською | по-русски
+sich vorstellen | Darf ich mich kurz [vorstellen]? | Можна я коротко представлюся? | Можно я коротко представлюсь?
+sich vorstellen | Am ersten Tag haben sich alle [vorgestellt]. | Першого дня всі представилися. | В первый день все представились.
+geboren sein | Meine Tochter ist im Mai [geboren]. | Моя донька народилася в травні. | Моя дочь родилась в мае.
+geboren sein | Wo sind Sie [geboren]? | Де Ви народилися? | Где Вы родились?
+Tschüss | [Tschüss], bis morgen! | Бувай, до завтра! | Пока, до завтра!
+sich waschen | Vor dem Essen muss ich mir die Hände [waschen]. | Перед їдою я маю помити руки. | Перед едой мне надо помыть руки.
+sich anziehen | Es ist kalt, du musst dich warm [anziehen]. | Холодно, тобі треба тепло вдягнутися. | Холодно, тебе надо тепло одеться.
+sich anziehen | Hast du dich schon [angezogen]? | Ти вже вдягнувся? | Ты уже оделся?
+sich ausziehen | Der Arzt sagt, ich soll mich [ausziehen]. | Лікар каже, щоб я роздягнувся. | Врач говорит, чтобы я разделся.
+sich umziehen | Nach der Arbeit will ich mich schnell [umziehen]. | Після роботи я хочу швидко перевдягнутися. | После работы я хочу быстро переодеться.
+sich umziehen | Warte kurz, ich habe mich noch nicht [umgezogen]! | Зачекай хвилинку, я ще не перевдягнувся! | Подожди минутку, я ещё не переоделся!
+zu spät kommen | Heute darf ich nicht [zu spät kommen]. | Сьогодні мені не можна запізнюватися. | Сегодня мне нельзя опаздывать.
+nach Hause kommen | Wann willst du heute [nach Hause kommen]? | Коли ти хочеш сьогодні прийти додому? | Когда ты хочешь сегодня прийти домой?
+ins Bett gehen | Die Kinder sollen um acht [ins Bett gehen]. | Діти мають лягати спати о восьмій. | Дети должны ложиться спать в восемь.
+zur Arbeit fahren | Bei Schnee kann ich nicht mit dem Rad [zur Arbeit fahren]. | Коли сніг, я не можу їхати на роботу велосипедом. | Когда снег, я не могу ехать на работу на велосипеде.
+zu Mittag essen | Wollen wir zusammen [zu Mittag essen]? | Пообідаємо разом? | Пообедаем вместе?
+zu Abend essen | Wir möchten heute im Garten [zu Abend essen]. | Ми хочемо сьогодні повечеряти в саду. | Мы хотим сегодня поужинать в саду.
+losgehen | Wir müssen jetzt [losgehen], der Bus wartet nicht. | Нам уже час виходити, автобус не чекатиме. | Нам пора выходить, автобус ждать не будет.
+losgehen | Um wie viel Uhr wollt ihr [losgehen]? | О котрій ви хочете вийти? | Во сколько вы хотите выйти?
+Gute Besserung! | Du bist krank? [Gute Besserung]! | Ти хворієш? Одужуй! | Ты болеешь? Выздоравливай!
+einsteigen | Bitte schnell [einsteigen], der Zug fährt gleich ab! | Швидше сідайте, потяг зараз вирушає! | Скорее садитесь, поезд сейчас отправится!
+einsteigen | Mein Opa kann nicht allein in den Bus [einsteigen]. | Мій дідусь не може сам сісти в автобус. | Мой дедушка не может сам сесть в автобус.
+abfahren | Der Zug ist schon [abgefahren]. | Потяг уже поїхав. | Поезд уже уехал.
+abfahren | Wann soll der Bus [abfahren]? | Коли має відправлятися автобус? | Когда должен отправляться автобус?
+frei haben | Am Freitag möchte ich [frei haben]. | У п'ятницю я хочу мати вихідний. | В пятницу я хочу выходной.
+fernsehen | Heute Abend will ich nur [fernsehen]. | Сьогодні ввечері я хочу тільки дивитися телевізор. | Сегодня вечером я хочу только смотреть телевизор.
+fernsehen | Die Kinder dürfen eine Stunde [fernsehen]. | Дітям можна годину дивитися телевізор. | Детям можно час смотреть телевизор.
+sich wiedersehen | Wann können wir uns [wiedersehen]? | Коли ми зможемо побачитися знову? | Когда мы сможем увидеться снова?
+sich treffen | Wollen wir uns am Bahnhof [treffen]? | Зустрінемося на вокзалі? | Встретимся на вокзале?
+sich treffen | Wir haben uns gestern im Café [getroffen]. | Ми вчора зустрілися в кафе. | Мы вчера встретились в кафе.
+Viele Grüße | [Viele Grüße] aus Hamburg! | Вітання з Гамбурга! | Привет из Гамбурга!
+der Absender | Auf dem Brief steht kein [Absender]. | На листі немає відправника. | На письме нет отправителя.
+der Absender | Wer ist der [Absender] von diesem Paket? | Хто відправник цієї посилки? | Кто отправитель этой посылки?
+der Empfänger | Der [Empfänger] muss hier unterschreiben. | Одержувач має підписати тут. | Получатель должен подписать здесь.
+der Empfänger | Schreiben Sie den Namen vom [Empfänger] nach unten. | Напишіть ім'я одержувача внизу. | Напишите имя получателя внизу.
+der Betreff | Im [Betreff] schreibe ich nur ein Wort. | У темі листа я пишу лише одне слово. | В теме письма я пишу только одно слово.
+unterschreiben | Bitte [unterschreiben] Sie hier unten. | Будь ласка, підпишіть тут унизу. | Пожалуйста, подпишите здесь внизу.
+unterschreiben | Hast du den Vertrag schon [unterschrieben]? | Ти вже підписав договір? | Ты уже подписал договор?
+ausfüllen | Kannst du mir helfen, das Formular [auszufüllen]? | Можеш допомогти мені заповнити бланк? | Можешь помочь мне заполнить бланк?
+ausfüllen | Sie müssen beide Seiten [ausfüllen]. | Вам треба заповнити обидві сторінки. | Вам нужно заполнить обе страницы.
+der Zoll | Das Paket liegt noch beim [Zoll]. | Посилка ще лежить на митниці. | Посылка ещё лежит на таможне.
+der Zoll | Am Flughafen kontrolliert der [Zoll] meinen Koffer. | В аеропорту митниця перевіряє мою валізу. | В аэропорту таможня проверяет мой чемодан.
+international | Unsere Firma ist sehr [international]. | Наша фірма дуже міжнародна. | Наша фирма очень международная.
+international | In Köln gibt es ein [internationales] Fest. | У Кельні проходить міжнародне свято. | В Кёльне проходит международный праздник.
+ankreuzen | Sie müssen nur eine Antwort [ankreuzen]. | Треба позначити хрестиком лише одну відповідь. | Нужно отметить крестиком только один ответ.
+verdienen | Wie viel [verdienst] du im Monat? | Скільки ти заробляєш на місяць? | Сколько ты зарабатываешь в месяц?
+verdienen | Als Kellner habe ich wenig [verdient]. | Офіціантом я заробляв мало. | Официантом я зарабатывал мало.
+eine Stelle suchen | Nach dem Kurs will ich [eine Stelle suchen]. | Після курсу я хочу шукати роботу. | После курса я хочу искать работу.
+selbstständig | Mein Bruder ist seit drei Jahren [selbstständig]. | Мій брат уже три роки працює на себе. | Мой брат уже три года работает на себя.
+anfangen | Wann kannst du bei uns [anfangen]? | Коли ти можеш почати в нас? | Когда ты можешь начать у нас?
+anfangen | Der Film hat schon [angefangen]. | Фільм уже почався. | Фильм уже начался.
+Feierabend machen | Um fünf kann ich endlich [Feierabend machen]. | О п'ятій я нарешті можу закінчити роботу. | В пять я наконец могу закончить работу.
+die Mittagspause | In der [Mittagspause] gehe ich kurz spazieren. | В обідню перерву я трохи гуляю. | В обеденный перерыв я немного гуляю.
+die Mittagspause | Wie lange dauert deine [Mittagspause]? | Скільки триває твоя обідня перерва? | Сколько длится твой обеденный перерыв?
+die Frühschicht | Die [Frühschicht] beginnt um sechs Uhr. | Ранкова зміна починається о шостій. | Утренняя смена начинается в шесть.
+die Frühschicht | Nach der [Frühschicht] schlafe ich zwei Stunden. | Після ранкової зміни я сплю дві години. | После утренней смены я сплю два часа.
+die Spätschicht | Diese Woche habe ich [Spätschicht]. | Цього тижня в мене вечірня зміна. | На этой неделе у меня вечерняя смена.
+die Spätschicht | Mit der [Spätschicht] sehe ich meine Kinder kaum. | Через вечірню зміну я майже не бачу дітей. | Из-за вечерней смены я почти не вижу детей.
+das Konto | Auf meinem [Konto] sind nur noch zehn Euro. | На моєму рахунку лишилося тільки десять євро. | На моём счёте осталось только десять евро.
+das Konto | Ich möchte ein [Konto] eröffnen. | Я хочу відкрити рахунок. | Я хочу открыть счёт.
+mit Karte zahlen | Kann ich hier [mit Karte zahlen]? | Можна тут заплатити карткою? | Можно здесь заплатить картой?
+die Unterschrift | Hier fehlt noch Ihre [Unterschrift]. | Тут ще бракує Вашого підпису. | Здесь ещё не хватает Вашей подписи.
+die Unterschrift | Ohne [Unterschrift] ist der Vertrag nicht gültig. | Без підпису договір недійсний. | Без подписи договор недействителен.
+die Speisekarte | Bringen Sie uns bitte die [Speisekarte]? | Принесіть нам, будь ласка, меню. | Принесите нам, пожалуйста, меню.
+die Speisekarte | Auf der [Speisekarte] steht heute Fischsuppe. | У меню сьогодні є рибний суп. | В меню сегодня есть рыбный суп.
+das Lokal | Das [Lokal] an der Ecke ist immer voll. | Кафе на розі завжди повне. | Кафе на углу всегда полное.
+das Lokal | Kennst du ein gutes [Lokal] in der Nähe? | Знаєш якийсь добрий заклад поблизу? | Знаешь какое-нибудь хорошее кафе поблизости?
+saugen | Ich muss noch das Wohnzimmer [saugen]. | Мені ще треба пропилососити вітальню. | Мне ещё надо пропылесосить гостиную.
+saugen | Wer hat heute [gesaugt]? | Хто сьогодні пилососив? | Кто сегодня пылесосил?
+Staub wischen | Beim Musikhören kann man gut [Staub wischen]. | Під музику добре витирати пил. | Под музыку хорошо вытирать пыль.
+den Boden wischen | Zuerst saugen, dann [den Boden wischen]! | Спочатку пропилососити, а потім помити підлогу! | Сначала пропылесосить, а потом помыть пол!
+der Lappen | Nimm einen nassen [Lappen] für den Tisch. | Візьми мокру ганчірку для стола. | Возьми мокрую тряпку для стола.
+der Lappen | Der [Lappen] ist schmutzig, wirf ihn weg! | Ганчірка брудна, викинь її! | Тряпка грязная, выброси её!
+die Tonne | Die [Tonne] ist schon wieder voll. | Бак для сміття знову повний. | Мусорный бак опять полный.
+die Biotonne | Kaffee und Obst kommen in die [Biotonne]. | Кава та фрукти йдуть у бак для органіки. | Кофе и фрукты идут в бак для органики.
+der Biomüll | Plastik gehört nicht in den [Biomüll]. | Пластику не місце в органічних відходах. | Пластику не место в органических отходах.
+die Haustür | Mach bitte die [Haustür] zu, es ist kalt! | Зачини, будь ласка, вхідні двері, холодно! | Закрой, пожалуйста, входную дверь, холодно!
+die Haustür | Der Schlüssel für die [Haustür] ist weg. | Ключ від вхідних дверей зник. | Ключ от входной двери пропал.
+Sport machen | Ich möchte wieder mehr [Sport machen]. | Я хочу знову більше займатися спортом. | Я хочу снова больше заниматься спортом.
+Rad fahren | Im Park darf man [Rad fahren]. | У парку можна їздити на велосипеді. | В парке можно кататься на велосипеде.
+die Halle | Bei Regen spielen wir in der [Halle]. | Коли дощ, ми граємо в залі. | Когда дождь, мы играем в зале.
+die Halle | Die [Halle] ist montags geschlossen. | Зал по понеділках зачинений. | Зал по понедельникам закрыт.
+der Sportschuh | Ein [Sportschuh] ist hier, aber wo ist der andere? | Одна кросівка тут, а де друга? | Одна кроссовка здесь, а где вторая?
+gewinnen | Unsere Mannschaft hat 3 zu 1 [gewonnen]. | Наша команда виграла 3:1. | Наша команда выиграла 3:1.
+gewinnen | Heute will ich endlich [gewinnen]! | Сьогодні я нарешті хочу виграти! | Сегодня я наконец хочу выиграть!
+das Licht anmachen | Kannst du bitte [das Licht anmachen]? | Можеш, будь ласка, увімкнути світло? | Можешь, пожалуйста, включить свет?
+das Licht ausmachen | Vergiss nicht, vor dem Schlafen musst du [das Licht ausmachen]. | Не забудь: перед сном треба вимкнути світло. | Не забудь: перед сном надо выключить свет.
+der Radweg | Auf dem [Radweg] darf man nicht zu Fuß gehen. | Велодоріжкою не можна ходити пішки. | По велодорожке нельзя ходить пешком.
+der Radweg | Endlich haben wir einen [Radweg] in unserer Straße. | Нарешті на нашій вулиці є велодоріжка. | Наконец на нашей улице есть велодорожка.
+der Helm | Ohne [Helm] fahre ich nie Motorrad. | Без шолома я ніколи не їжджу на мотоциклі. | Без шлема я никогда не езжу на мотоцикле.
+der Helm | Der [Helm] ist dem Kind zu groß. | Шолом завеликий для дитини. | Шлем велик ребёнку.
+in den Urlaub fahren | Im August wollen wir [in den Urlaub fahren]. | У серпні ми хочемо поїхати у відпустку. | В августе мы хотим поехать в отпуск.
+das Ausland | Mein Sohn studiert im [Ausland]. | Мій син навчається за кордоном. | Мой сын учится за границей.
+das Ausland | Wir rufen oft ins [Ausland] an. | Ми часто телефонуємо за кордон. | Мы часто звоним за границу.
+das Reisebüro | Das [Reisebüro] hat ein gutes Angebot für Kreta. | У турагентстві є добра пропозиція на Крит. | В турагентстве есть хорошее предложение на Крит.
+das Reisebüro | Buchst du online oder im [Reisebüro]? | Ти бронюєш онлайн чи в турагентстві? | Ты бронируешь онлайн или в турагентстве?
+baden | Im See kann man im Sommer [baden]. | В озері влітку можна купатися. | В озере летом можно купаться.
+baden | Heute Abend will ich lange heiß [baden]. | Сьогодні ввечері я хочу довго полежати в гарячій ванні. | Сегодня вечером я хочу долго полежать в горячей ванне.
+das Einzelzimmer | Haben Sie noch ein [Einzelzimmer] frei? | У Вас ще є вільний одномісний номер? | У Вас ещё есть свободный одноместный номер?
+das Einzelzimmer | Das [Einzelzimmer] kostet 60 Euro pro Nacht. | Одномісний номер коштує 60 євро за ніч. | Одноместный номер стоит 60 евро за ночь.
+das Doppelzimmer | Wir brauchen ein [Doppelzimmer] mit Balkon. | Нам потрібен двомісний номер із балконом. | Нам нужен двухместный номер с балконом.
+das Doppelzimmer | Leider sind alle [Doppelzimmer] schon weg. | На жаль, усі двомісні номери вже зайняті. | К сожалению, все двухместные номера уже заняты.
+das Gepäck | Mein [Gepäck] ist nicht angekommen! | Мій багаж не прибув! | Мой багаж не прибыл!
+das Gepäck | Wie viel [Gepäck] darf ich mitnehmen? | Скільки багажу можна взяти з собою? | Сколько багажа можно взять с собой?
+die Halbpension | Im Preis ist [Halbpension] dabei. | У ціну входить напівпансіон. | В цену входит полупансион.
+schmücken | Heute wollen wir den Weihnachtsbaum [schmücken]. | Сьогодні ми хочемо прикрасити ялинку. | Сегодня мы хотим нарядить ёлку.
+schmücken | Die Kinder haben das ganze Zimmer [geschmückt]. | Діти прикрасили всю кімнату. | Дети украсили всю комнату.
+der Glühwein | Auf dem Markt trinken wir heißen [Glühwein]. | На ярмарку ми п'ємо гарячий глінтвейн. | На ярмарке мы пьём горячий глинтвейн.
+der Glühwein | Der [Glühwein] riecht nach Zimt und Orange. | Глінтвейн пахне корицею й апельсином. | Глинтвейн пахнет корицей и апельсином.
+das Feuer | Im Haus gegenüber brennt ein [Feuer]! | У будинку навпроти пожежа! | В доме напротив пожар!
+das Feuer | Am [Feuer] ist es schön warm. | Біля вогню гарно й тепло. | У огня хорошо и тепло.
+der Rettungswagen | Der [Rettungswagen] war nach fünf Minuten da. | Швидка приїхала через п'ять хвилин. | Скорая приехала через пять минут.
+der Rettungswagen | Ruf schnell einen [Rettungswagen]! | Швидко виклич швидку! | Быстро вызови скорую!
+glücklich | Seit der Hochzeit sind sie sehr [glücklich]. | Після весілля вони дуже щасливі. | После свадьбы они очень счастливы.
+glücklich | Du siehst heute so [glücklich] aus! | Ти сьогодні маєш такий щасливий вигляд! | Ты сегодня выглядишь такой счастливой!
+sich freuen | Oma wird sich über den Anruf [freuen]. | Бабуся зрадіє дзвінку. | Бабушка обрадуется звонку.
+sich freuen | Ich habe mich sehr über dein Geschenk [gefreut]. | Я дуже зрадів твоєму подарунку. | Я очень обрадовался твоему подарку.
+das Album | In diesem [Album] sind Fotos von 1980. | У цьому альбомі фото 1980 року. | В этом альбоме фото 1980 года.
+das Album | Kennst du das neue [Album] von der Band? | Знаєш новий альбом цього гурту? | Знаешь новый альбом этой группы?
+ab sofort | Wir suchen [ab sofort] eine Verkäuferin. | Шукаємо продавчиню, починати можна одразу. | Ищем продавщицу, начинать можно сразу.
+bezahlbar | In München ist kaum eine Wohnung [bezahlbar]. | У Мюнхені майже немає квартир за доступною ціною. | В Мюнхене почти нет квартир по доступной цене.
+die Besichtigung | Zur [Besichtigung] sind zwanzig Leute gekommen. | На огляд квартири прийшло двадцять людей. | На осмотр квартиры пришло двадцать человек.
+die Besichtigung | Wann ist die [Besichtigung]? | Коли огляд квартири? | Когда осмотр квартиры?
+Fragen stellen | Im Kurs darf man immer [Fragen stellen]. | На курсі завжди можна ставити запитання. | На курсе всегда можно задавать вопросы.
+der Charakter | Mein Hund hat einen starken [Charakter]. | Мій собака має сильний характер. | У моей собаки сильный характер.
+der Charakter | Vom [Charakter] her sind wir ganz verschieden. | За характером ми зовсім різні. | По характеру мы совсем разные.
+die Eigenschaft | Geduld ist eine gute [Eigenschaft]. | Терплячість — добра риса. | Терпение — хорошая черта.
+die Eigenschaft | Welche [Eigenschaft] magst du an dir? | Яка риса тобі в собі подобається? | Какая черта тебе в себе нравится?
+die Hausapotheke | In unserer [Hausapotheke] fehlen Pflaster. | У нашій домашній аптечці немає пластирів. | В нашей домашней аптечке нет пластырей.
+überweisen | Ich muss heute die Miete [überweisen]. | Мені треба сьогодні переказати оплату за квартиру. | Мне нужно сегодня перевести плату за квартиру.
+überweisen | Hast du das Geld schon [überwiesen]? | Ти вже переказав гроші? | Ты уже перевёл деньги?
+der Anrufbeantworter | Sprich bitte auf den [Anrufbeantworter]. | Залиш, будь ласка, повідомлення на автовідповідачі. | Оставь, пожалуйста, сообщение на автоответчике.
+der Gürtel | Die Hose ist zu weit, ich brauche einen [Gürtel]. | Штани завеликі, мені потрібен пояс. | Брюки велики, мне нужен ремень.
+der Gürtel | Der braune [Gürtel] passt zu den Schuhen. | Коричневий пояс пасує до взуття. | Коричневый ремень подходит к обуви.
+modisch | Meine Schwester ist immer [modisch] angezogen. | Моя сестра завжди модно вдягнена. | Моя сестра всегда модно одета.
+modisch | Ist diese Jacke noch [modisch]? | Ця куртка ще модна? | Эта куртка ещё модная?
+sich anmelden | Bis Freitag kann man sich zum Kurs [anmelden]. | На курс можна записатися до п'ятниці. | На курс можно записаться до пятницы.
+sich anmelden | Ich habe mich online [angemeldet]. | Я записався онлайн. | Я записался онлайн.
+die Umkleide | Die [Umkleide] für Frauen ist links. | Жіноча роздягальня ліворуч. | Женская раздевалка слева.
+die Umkleide | Ich habe mein Handy in der [Umkleide] vergessen. | Я забув телефон у роздягальні. | Я забыл телефон в раздевалке.
+das Ergebnis | Das [Ergebnis] vom Test kommt morgen. | Результат тесту буде завтра. | Результат теста будет завтра.
+das Ergebnis | Wie war das [Ergebnis] beim Fußball? | Який був рахунок на футболі? | Какой был счёт на футболе?
+das Praktikum | Im Sommer mache ich ein [Praktikum] im Hotel. | Улітку я проходжу практику в готелі. | Летом я прохожу практику в отеле.
+das Praktikum | Nach dem [Praktikum] habe ich eine Stelle bekommen. | Після стажування я отримав роботу. | После стажировки я получил работу.
+der Onlineshop | Dieser [Onlineshop] liefert sehr schnell. | Цей інтернет-магазин доставляє дуже швидко. | Этот интернет-магазин доставляет очень быстро.
+der Onlineshop | Im [Onlineshop] sind die Schuhe billiger. | В інтернет-магазині взуття дешевше. | В интернет-магазине обувь дешевле.
+die Pommes | Einmal [Pommes] mit Ketchup, bitte! | Одну картоплю фрі з кетчупом, будь ласка! | Одну картошку фри с кетчупом, пожалуйста!
+die Pommes | Die [Pommes] sind schon kalt. | Картопля фрі вже холодна. | Картошка фри уже холодная.
+das Hähnchen | Sonntags essen wir oft [Hähnchen] mit Reis. | У неділю ми часто їмо курку з рисом. | По воскресеньям мы часто едим курицу с рисом.
+das Hähnchen | Das [Hähnchen] ist noch im Ofen. | Курка ще в духовці. | Курица ещё в духовке.
+der Döner | Einen [Döner] ohne Zwiebeln, bitte! | Один донер без цибулі, будь ласка! | Один донер без лука, пожалуйста!
+der Döner | Nach der Party essen wir immer einen [Döner]. | Після вечірки ми завжди їмо донер. | После вечеринки мы всегда едим донер.
+der Liter | Ich trinke zwei [Liter] Wasser am Tag. | Я п'ю два літри води на день. | Я пью два литра воды в день.
+der Liter | Was kostet ein [Liter] Milch? | Скільки коштує літр молока? | Сколько стоит литр молока?
+verboten | Rauchen ist hier [verboten]. | Курити тут заборонено. | Курить здесь запрещено.
+verboten | Ist das Parken hier [verboten]? | Паркуватися тут заборонено? | Парковаться здесь запрещено?
+der Diesel | Der [Diesel] ist heute wieder teurer. | Дизель сьогодні знову подорожчав. | Дизель сегодня снова подорожал.
+der Kindergarten | Um acht bringe ich meinen Sohn in den [Kindergarten]. | О восьмій я відводжу сина в дитячий садок. | В восемь я отвожу сына в детский сад.
+der Kindergarten | Der [Kindergarten] hat im August zu. | У серпні дитячий садок зачинений. | В августе детский сад закрыт.
+die Schaukel | Auf der [Schaukel] sitzt schon ein Kind. | На гойдалці вже сидить дитина. | На качелях уже сидит ребёнок.
+die Schaukel | Opa hat eine [Schaukel] für uns gebaut. | Дідусь зробив для нас гойдалку. | Дедушка сделал для нас качели.
+das Elterngespräch | Beim [Elterngespräch] redet die Lehrerin mit uns über Noten. | На зустрічі з батьками вчителька говорить з нами про оцінки. | На встрече с родителями учительница говорит с нами об оценках.
+der Ausgang | Der [Ausgang] ist hinter der Kasse. | Вихід за касою. | Выход за кассой.
+der Ausgang | Wir warten am [Ausgang] auf dich. | Ми чекаємо на тебе біля виходу. | Мы ждём тебя у выхода.
+der Abflug | Zwei Stunden vor dem [Abflug] müssen wir da sein. | За дві години до вильоту ми маємо бути там. | За два часа до вылета мы должны быть там.
+das Gate | Bitte gehen Sie zu [Gate] B12. | Будь ласка, пройдіть до виходу на посадку B12. | Пожалуйста, пройдите к выходу на посадку B12.
+die SIM-Karte | Ich habe eine neue [SIM-Karte] im Handy. | У мене в телефоні нова SIM-картка. | У меня в телефоне новая SIM-карта.
+die Mail | Hast du meine [Mail] bekommen? | Ти отримав мого листа? | Ты получил моё письмо?
+die Mail | Ich schreibe dir morgen eine [Mail]. | Я напишу тобі завтра листа на пошту. | Я напишу тебе завтра письмо на почту.
+die Ehe | Aus erster [Ehe] hat er zwei Kinder. | Від першого шлюбу в нього двоє дітей. | От первого брака у него двое детей.
+die Ehe | Ihre [Ehe] ist sehr glücklich. | Їхній шлюб дуже щасливий. | Их брак очень счастливый.
+der Reiseführer | Im [Reiseführer] steht nichts über dieses Dorf. | У путівнику нічого немає про це село. | В путеводителе ничего нет об этой деревне.
+der Reiseführer | Unser [Reiseführer] kennt jede Straße in Rom. | Наш гід знає кожну вулицю в Римі. | Наш гид знает каждую улицу в Риме.
+kaputt machen | Wer hat meine Lampe [kaputt gemacht]? | Хто зламав мою лампу? | Кто сломал мою лампу?
+erlaubt | Sind Hunde hier [erlaubt]? | Сюди можна із собаками? | Сюда можно с собаками?
+erlaubt | Fotografieren ist im Museum nicht [erlaubt]. | Фотографувати в музеї не дозволено. | Фотографировать в музее не разрешено.
+bar zahlen | Im Bus kann man nur [bar zahlen]. | В автобусі можна платити лише готівкою. | В автобусе можно платить только наличными.
+die Bäuerin | Die [Bäuerin] verkauft Eier und Käse. | Фермерка продає яйця й сир. | Фермерша продаёт яйца и сыр.
+die Liege | Am Pool ist keine [Liege] mehr frei. | Біля басейну вже немає вільних шезлонгів. | У бассейна больше нет свободных шезлонгов.
+das Nest | Im Baum ist ein [Nest] mit drei Eiern. | На дереві гніздо з трьома яйцями. | На дереве гнездо с тремя яйцами.
+das Nest | Der Vogel baut sein [Nest] unter dem Dach. | Птах будує гніздо під дахом. | Птица строит гнездо под крышей.
+das Shampoo | Das [Shampoo] ist fast leer. | Шампунь майже закінчився. | Шампунь почти закончился.
+das Shampoo | Welches [Shampoo] ist gut gegen Schuppen? | Який шампунь добрий від лупи? | Какой шампунь хорош от перхоти?
+der Schimmel | Im Bad ist schon wieder [Schimmel] an der Wand. | У ванній знову пліснява на стіні. | В ванной опять плесень на стене.
+der Schimmel | Gegen [Schimmel] hilft viel frische Luft. | Від плісняви допомагає багато свіжого повітря. | От плесени помогает много свежего воздуха.
+der Bekannte | Ein [Bekannter] hat mir diese Wohnung gezeigt. | Цю квартиру показав мені знайомий. | Эту квартиру показал мне знакомый.
+sich entschuldigen | Ich möchte mich bei dir [entschuldigen]. | Я хочу перед тобою вибачитися. | Я хочу перед тобой извиниться.
+sich entschuldigen | Er hat sich sofort [entschuldigt]. | Він одразу вибачився. | Он сразу извинился.
+brutto | Ich verdiene 3000 Euro [brutto]. | Я заробляю 3000 євро до вирахування податків. | Я зарабатываю 3000 евро до вычета налогов.
+netto | Wie viel bleibt dir [netto]? | Скільки в тебе лишається на руки? | Сколько у тебя остаётся на руки?
+die Fahrschule | In der [Fahrschule] lernen wir heute die Schilder. | В автошколі ми сьогодні вчимо знаки. | В автошколе мы сегодня учим знаки.
+die Fahrschule | Eine [Fahrschule] kostet heute viel Geld. | Автошкола сьогодні коштує багато грошей. | Автошкола сегодня стоит много денег.
+sich kümmern | Wer soll sich um die Katze [kümmern]? | Хто подбає про кішку? | Кто позаботится о кошке?
+sich kümmern | Meine Oma hat sich immer um uns [gekümmert]. | Моя бабуся завжди про нас дбала. | Моя бабушка всегда о нас заботилась.
+brav | Der Hund war heute sehr [brav]. | Собака сьогодні був дуже слухняний. | Собака сегодня была очень послушной.
+brav | Seid [brav], wenn Tante Eva kommt! | Будьте чемні, коли прийде тітка Ева! | Ведите себя хорошо, когда придёт тётя Ева!
+das Thema | Über dieses [Thema] möchte ich nicht sprechen. | На цю тему я не хочу говорити. | На эту тему я не хочу говорить.
+das Thema | Das [Thema] der Stunde ist „Reisen“. | Тема уроку — «Подорожі». | Тема урока — «Путешествия».
+der Baumarkt | Im [Baumarkt] kaufe ich Farbe und Nägel. | У будівельному гіпермаркеті я купую фарбу й цвяхи. | В строительном гипермаркете я покупаю краску и гвозди.
+der Baumarkt | Hat der [Baumarkt] samstags auf? | Будівельний гіпермаркет працює в суботу? | Строительный гипермаркет работает в субботу?
+schrauben | Du musst das Regal an die Wand [schrauben]. | Полицю треба прикрутити до стіни. | Полку надо прикрутить к стене.
+automatisch | Die Tür geht [automatisch] auf. | Двері відчиняються автоматично. | Дверь открывается автоматически.
+automatisch | Das Licht geht [automatisch] aus. | Світло вимикається автоматично. | Свет выключается автоматически.
+die Autobahn | Auf der [Autobahn] ist heute Stau. | На автобані сьогодні затор. | На автобане сегодня пробка.
+die Autobahn | Nimm lieber die [Autobahn], das geht schneller. | Їдь краще автобаном, так швидше. | Езжай лучше по автобану, так быстрее.
+der Kofferraum | Der [Kofferraum] ist voll, der Ball passt nicht mehr. | Багажник повний, м'яч уже не влізе. | Багажник полный, мяч уже не влезет.
+der Kofferraum | Leg die Taschen bitte in den [Kofferraum]. | Поклади, будь ласка, сумки в багажник. | Положи, пожалуйста, сумки в багажник.
+das Studium | Mein [Studium] dauert noch zwei Jahre. | Моє навчання триватиме ще два роки. | Моя учёба продлится ещё два года.
+das Studium | Neben dem [Studium] arbeitet sie im Café. | Паралельно з навчанням вона працює в кафе. | Параллельно с учёбой она работает в кафе.
+die Arbeitskleidung | Die [Arbeitskleidung] bekommen Sie von der Firma. | Робочий одяг Ви отримаєте від фірми. | Рабочую одежду Вы получите от фирмы.
+der Zeitraum | In welchem [Zeitraum] waren Sie krank? | У який період Ви хворіли? | В какой период Вы болели?
+das Finanzamt | Das [Finanzamt] will noch ein Formular. | Податкова хоче ще один бланк. | Налоговая хочет ещё один бланк.
+das Finanzamt | Ich habe einen Brief vom [Finanzamt] bekommen. | Я отримав листа з податкової. | Я получил письмо из налоговой.
+zusammenwohnen | Seit März wollen wir [zusammenwohnen]. | З березня ми хочемо жити разом. | С марта мы хотим жить вместе.
+rauchen | Mein Vater hat früher viel [geraucht]. | Мій тато раніше багато курив. | Мой папа раньше много курил.
+rauchen | Auf dem Balkon darf man [rauchen]. | На балконі можна курити. | На балконе можно курить.
+der Kredit | Für das Haus brauchen wir einen [Kredit]. | Для будинку нам потрібен кредит. | Для дома нам нужен кредит.
+der Kredit | Den [Kredit] zahlen wir noch zehn Jahre. | Кредит ми виплачуватимемо ще десять років. | Кредит мы будем выплачивать ещё десять лет.
+anklicken | Diesen Link darfst du nicht [anklicken]! | На це посилання не можна натискати! | На эту ссылку нельзя нажимать!
+posten | Darf ich das Foto von uns [posten]? | Можна мені викласти наше фото? | Можно мне выложить наше фото?
+die Welt | Ich möchte die ganze [Welt] sehen. | Я хочу побачити весь світ. | Я хочу увидеть весь мир.
+die Welt | Das ist der beste Kuchen der [Welt]! | Це найкращий пиріг у світі! | Это лучший пирог в мире!
+das Bier | Zum Essen trinkt er ein [Bier]. | До їжі він п'є пиво. | К еде он пьёт пиво.
+das Bier | Gibt es hier [Bier] ohne Alkohol? | Тут є безалкогольне пиво? | Здесь есть безалкогольное пиво?
+der Süden | Im [Süden] ist es schon richtig warm. | На півдні вже по-справжньому тепло. | На юге уже по-настоящему тепло.
+der Süden | Die Vögel fliegen in den [Süden]. | Птахи летять на південь. | Птицы летят на юг.
+der Osten | Leipzig liegt im [Osten] von Deutschland. | Лейпциг розташований на сході Німеччини. | Лейпциг находится на востоке Германии.
+der Osten | Die Sonne geht im [Osten] auf. | Сонце сходить на сході. | Солнце восходит на востоке.
+der Westen | Der Wind kommt heute aus dem [Westen]. | Вітер сьогодні із заходу. | Ветер сегодня с запада.
+der Westen | Köln liegt im [Westen]. | Кельн розташований на заході. | Кёльн находится на западе.
+danken | Ich möchte Ihnen für die Hilfe [danken]. | Я хочу подякувати Вам за допомогу. | Я хочу поблагодарить Вас за помощь.
+danken | Er hat mir nicht einmal [gedankt]. | Він мені навіть не подякував. | Он меня даже не поблагодарил.
+für immer | Willst du [für immer] in Berlin bleiben? | Ти хочеш назавжди залишитися в Берліні? | Ты хочешь навсегда остаться в Берлине?
+das E-Auto | Unser [E-Auto] lädt in der Garage. | Наш електромобіль заряджається в гаражі. | Наш электромобиль заряжается в гараже.
+der Roboter | Ein kleiner [Roboter] saugt unsere Wohnung. | Маленький робот пилососить нашу квартиру. | Маленький робот пылесосит нашу квартиру.
+der Roboter | Kann ein [Roboter] kochen lernen? | Чи може робот навчитися готувати? | Может ли робот научиться готовить?
+bekannt | Diese Sängerin ist in ganz Europa [bekannt]. | Ця співачка відома в усій Європі. | Эта певица известна во всей Европе.
+bekannt | Das Dorf ist für seinen Käse [bekannt]. | Село відоме своїм сиром. | Деревня известна своим сыром.
+der Glaube | Der [Glaube] gibt meiner Oma viel Kraft. | Віра дає моїй бабусі багато сили. | Вера даёт моей бабушке много сил.
+die Moschee | Freitags geht er in die [Moschee]. | У п'ятницю він ходить до мечеті. | По пятницам он ходит в мечеть.
+beten | Meine Oma [betet] jeden Abend. | Моя бабуся молиться щовечора. | Моя бабушка молится каждый вечер.
+beten | In der Kirche haben viele Leute [gebetet]. | У церкві молилося багато людей. | В церкви молилось много людей.
+die Bibel | Die [Bibel] liegt auf dem Nachttisch. | Біблія лежить на тумбочці. | Библия лежит на тумбочке.
+der Priester | Der [Priester] kennt alle Familien im Dorf. | Священник знає всі родини в селі. | Священник знает все семьи в деревне.
+der Quatsch | Erzähl keinen [Quatsch]! | Не кажи дурниць! | Не говори ерунды!
+der Quatsch | Die Kinder machen den ganzen Tag [Quatsch]. | Діти цілий день бешкетують. | Дети целый день дурачатся.
+das Labor | Das Blut geht heute noch ins [Labor]. | Кров відправлять у лабораторію ще сьогодні. | Кровь отправят в лабораторию ещё сегодня.
+das Labor | Sie arbeitet in einem großen [Labor]. | Вона працює у великій лабораторії. | Она работает в большой лаборатории.
+die Medaille | Mein Sohn hat eine [Medaille] gewonnen. | Мій син виграв медаль. | Мой сын выиграл медаль.
+die Medaille | Um den Hals trägt sie die goldene [Medaille]. | На шиї в неї золота медаль. | На шее у неё золотая медаль.
+die Fahrzeit | Die [Fahrzeit] beträgt nur 40 Minuten. | Час у дорозі — лише 40 хвилин. | Время в пути — всего 40 минут.
+die Hausfrau | Meine Mutter war viele Jahre [Hausfrau]. | Моя мама багато років була домогосподаркою. | Моя мама много лет была домохозяйкой.
+der Hausmann | Seit dem Baby ist mein Mann [Hausmann]. | Відколи в нас малюк, мій чоловік веде домашнє господарство. | С тех пор как у нас малыш, мой муж ведёт домашнее хозяйство.
+unverheiratet | Mit vierzig ist er immer noch [unverheiratet]. | У сорок він досі неодружений. | В сорок он всё ещё не женат.
+Europa | In [Europa] gibt es über vierzig Länder. | У Європі понад сорок країн. | В Европе больше сорока стран.
+Europa | Mit dem Zug durch [Europa] fahren, das ist mein Traum. | Поїхати потягом через усю Європу — моя мрія. | Проехать на поезде через всю Европу — моя мечта.
+europäisch | Das ist ein [europäisches] Produkt. | Це європейський продукт. | Это европейский продукт.
+die Auskunft | Wo bekomme ich eine [Auskunft] über Züge? | Де можна отримати довідку про потяги? | Где можно получить справку о поездах?
+die Auskunft | Am Telefon geben wir keine [Auskunft]. | Телефоном ми довідок не даємо. | По телефону мы справок не даём.
+arbeitslos | Er ist seit einem Jahr [arbeitslos]. | Він уже рік безробітний. | Он уже год безработный.
+arbeitslos | Als ich [arbeitslos] war, habe ich einen Kurs gemacht. | Коли я був безробітним, я пройшов курс. | Когда я был безработным, я прошёл курс.
+das Arbeitslosengeld | Wie lange bekommt man [Arbeitslosengeld]? | Як довго виплачують допомогу з безробіття? | Как долго выплачивают пособие по безработице?
+das Stellenangebot | Im Internet habe ich ein tolles [Stellenangebot] gefunden. | В інтернеті я знайшов чудову вакансію. | В интернете я нашёл отличную вакансию.
+der Zaun | Die Katze springt über den [Zaun]. | Кішка стрибає через паркан. | Кошка прыгает через забор.
+der Zaun | Unser Nachbar streicht seinen [Zaun] grün. | Наш сусід фарбує паркан у зелений. | Наш сосед красит забор в зелёный.
+der Verwandte | Zu Weihnachten kommen alle [Verwandten]. | На Різдво приїжджають усі родичі. | На Рождество приезжают все родственники.
+das Lebensmittel | Frische [Lebensmittel] kaufen wir auf dem Markt. | Свіжі продукти ми купуємо на ринку. | Свежие продукты мы покупаем на рынке.

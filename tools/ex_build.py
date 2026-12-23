@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Банк примеров для слов (23.12.2026, преподаватель: «больше разнообразных примеров… есть некорректные переводы»).
+   python3 tools/ex_build.py            → words/data/exs/<de|en>/x00…x7f.json   {лемма: [[предложение, начало формы, длина, uk, ru, вид]…≤8]}
+Источники по порядку доверия: tools/ex/<язык>_*.txt — написано для слова (вид "a"); авторские тексты сайта: words/src, эталоны tools/sx с вариантами, слова уроков (вид "s");
+Tatoeba из words/data/wk — только если перевод сошёлся со словарём tr2 почти по всем словам (вид "t"). Украинский в words/data_lx не берём: он машинный.
+Правка примера: добавить строку в tools/ex/*.txt или номер предложения в tools/ex/bad.txt (точный текст — исключить), собрать заново."""
+import collections, glob, json, os, re, shutil, sys
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+CYR = re.compile("[а-яёіїєґ]", re.I); TOK = re.compile(r"[A-Za-zÄÖÜäöüßÀ-ÖØ-öø-ÿ]+(?:['’-][A-Za-zÄÖÜäöüßÀ-ÖØ-öø-ÿ]+)*"); ART = re.compile(r"^(der|die|das|to|the|an?)\s+", re.I)
+def fnv(s):
+    h = 0x811c9dc5
+    for c in s: h = ((h ^ ord(c)) * 0x01000193) & 0xffffffff
+    return h
+def ln(s): return "uk" if re.search("[іїєґ]", s, re.I) else "ru" if re.search("[ыэъё]", s, re.I) else "?"
+BAD = {l.strip() for l in open("tools/ex/bad.txt", encoding="utf8")} if os.path.exists("tools/ex/bad.txt") else set()
+B = {}
+def fix(s):                 # латинская i внутри украинского слова; «зміг(ла)» → «зміг»
+    s = re.sub(r"(?<=[а-яіїєґА-ЯІЇЄҐ])i|i(?=[а-яіїєґ])", "і", s); return re.sub(r"(?<=[а-яіїєґё])\([а-яіїєґё]{1,4}\)", "", s)
+def put(de, uk, ru, kind="s"):
+    uk, ru = fix(uk or ""), fix(ru or ""); de = re.sub(r"^\*\s*\w*:?\s*", "", de or "")
+    if re.match(r'^[„“"].*[“”"]$', de) and len(re.findall(r'[„“”"]', de)) == 2: de = de[1:-1]; uk, ru = (re.sub(r"^«(.*)»$", r"\1", x.strip()) for x in (uk, ru))      # реплика целиком в кавычках
+    de = re.sub(r"\[([^\]=]+)(=[^\]]*)?\]", r"\1", re.sub(r"<[^>]+>", "", de or "")).strip(); uk = re.sub(r"<[^>]+>", "", uk or "").strip(); ru = re.sub(r"<[^>]+>", "", ru or "").strip()
+    if de in BAD or CYR.search(de) or re.search(r"[|_/={}?*]\s*\w+:|^[?*]|[|_/={}]|\.\.\.|…", de) or not re.search(r"[.!?][\"“»”]?$", de) or not 3 <= len(de.split()) <= 14 or len(de) > 110: return
+    uk, ru = ("" if CYR.search(x) is None or re.search("[|=_{}]", x) else x for x in (uk, ru))
+    if ln(uk) == "ru": uk = ""
+    if ln(ru) == "uk": ru = ""
+    if not uk and not ru: return
+    o = B.setdefault(de, {"uk": "", "ru": "", "k": kind}); o["uk"] = o["uk"] or uk; o["ru"] = o["ru"] or ru
+# 1) тексты сайта «de | uk | ru» и «de || укр || рус»
+for f in glob.glob("words/src/**/*.txt", recursive=True) + glob.glob("words/src_en/**/*.txt", recursive=True) + glob.glob("words/src/story/**/*", recursive=True):
+    if not os.path.isfile(f): continue
+    for l in open(f, encoding="utf8", errors="ignore"):
+        p = [x.strip() for x in l.split(" || " if " || " in l else " | ")]
+        for i in range(len(p) - 2):
+            a, b, c = p[i:i + 3]; a = re.sub(r"^(?:HOST:\s*\w+|[A-Z]+:|[EW]\s+\w+$|>|[-•]|\w+:)\s*", "", a).strip()
+            if a and not CYR.search(a) and CYR.search(b) and CYR.search(c): put(a, *((b, c) if ln(b) != "ru" and ln(c) != "uk" else (c, b)))
+# 2) эталоны и варианты
+for tl in ("de", "en"):
+    for x in json.load(open(f"tools/sx/sx_{tl}.json")):
+        if x.get("skip") or not x.get("s"): continue
+        t = x.get("tr") or {}; put(x["s"], t.get("uk"), t.get("ru"))
+        for v in x.get("var") or []: put(v["s"], v.get("uk"), v.get("ru"))
+# 3) слова уроков (перевод — на языке ученика) и темы уроков (русский)
+for f in glob.glob("lessons/*/meta.json"):
+    m = json.load(open(f))
+    for x in (m.get("words") or []) + (m.get("words2") or []):
+        if x.get("ex") and x.get("ext"): put(x["ex"], x["ext"] if m.get("lang") == "uk" else "", x["ext"] if m.get("lang") == "ru" else "")
+def rec(o):
+    if isinstance(o, dict):
+        e = o.get("ex")
+        if isinstance(e, dict) and (e.get("de") or e.get("en")): put(e.get("de") or e.get("en"), "", e.get("ru"))
+        for v in o.values(): rec(v)
+    elif isinstance(o, list):
+        for v in o: rec(v)
+for f in glob.glob("words/data_lx*/topics/*.json"): rec(json.load(open(f)))
+# «украинское» и «русское» поле иногда перепутаны (урок на другом языке): язык строки без ї/ы решаем по словам, которые встречаются только в одном из языков
+VU, VR = collections.Counter(), collections.Counter(); wd = lambda s: re.findall("[а-яіїєґё']{2,}", s.lower().replace("’", "'"))
+for o in B.values():
+    if ln(o["uk"]) == "uk": VU.update(wd(o["uk"]))
+    if ln(o["ru"]) == "ru": VR.update(wd(o["ru"]))
+def vote(s): return sum((VU[w] > 0) - (VR[w] > 0) for w in wd(s)) + 3 * bool(re.search("[іїєґ]", s, re.I)) - 3 * bool(re.search("[ыэъё]", s, re.I))
+sw = 0
+for o in B.values():
+    if o["ru"] and vote(o["ru"]) > 0: sw += 1; o["uk"], o["ru"] = o["uk"] or o["ru"], ""
+    if o["uk"] and vote(o["uk"]) < 0: sw += 1; o["ru"], o["uk"] = o["ru"] or o["uk"], ""
+print("язык перевода исправлен:", sw)
+print("авторских предложений:", len(B), "с двумя переводами:", sum(1 for v in B.values() if v["uk"] and v["ru"]))
+
+EN = set("the is are was were i you he she it we they my your his her this that do does did can will would have has a an of to in on at and with for not don't it's i'm there what how".split()); DE = set("der die das ein eine ist sind ich du er sie es wir ihr und nicht mit den dem im am zu auf für hat haben kann muss mein meine wie was wo".split())
+KN = {t: set().union(*[json.load(open(f)).keys() for f in glob.glob(f"words/data/tr2/{t}/f*.json")]) for t in ("de", "en")}
+def lang(s):
+    t = [x.lower() for x in TOK.findall(s)]; d = sum(x in KN["de"] for x in t) - sum(x in KN["en"] for x in t)
+    if abs(d) > 1 and not re.search("[äöüß]", s): return "de" if d > 0 else "en"
+    return "de" if re.search("[äöüß]", s) else "en" if sum(x in EN for x in t) > sum(x in DE for x in t) else "de"
+stem = lambda s: {x[:4] for x in re.findall("[а-яіїєґ]{3,}", (s or "").lower().replace("ё", "е"))}
+for tl in ("de", "en"):
+    F, L = {}, {}
+    for f in glob.glob(f"words/data/tr2/{tl}/f*.json"): F.update(json.load(open(f)))
+    for f in glob.glob(f"words/data/tr2/{tl}/l*.json"): L.update(json.load(open(f)))
+    def lem(w, start):
+        v = F.get(w.lower().replace("’", "'")); v = [] if v is None else [x for x in v if x >= 0] if isinstance(v, list) else [v]; v = [L[str(x)] for x in v if str(x) in L]
+        return v if tl == "en" or start else [e for e in v if e[0][:1].isupper() == w[:1].isupper()]
+    IX = collections.defaultdict(list)          # лемма → [предложение, начало, длина, uk, ru, вид]
+    def index(s, uk, ru, kind, only=None):
+        M = list(TOK.finditer(s)); n = collections.Counter(m.group().lower() for m in M)
+        for j, m in enumerate(M):
+            if n[m.group().lower()] > 1: continue
+            st = j == 0 or bool(re.search(r"[.!?:„“\"»«–]\s*$", s[:m.start()]))
+            for l in {e[0].lower() for e in lem(m.group(), st)}:
+                if only is None or l == only: IX[l].append([s, m.start(), len(m.group()), uk, ru, kind])
+    for s, o in B.items():
+        if lang(s) == tl: index(s, o["uk"], o["ru"], "s")
+    own = 0; OWN = collections.defaultdict(list)
+    for f in sorted(glob.glob(f"tools/ex/{tl}_*.txt")):
+        for l in open(f, encoding="utf8"):
+            if l.startswith("#") or not l.strip(): continue
+            w, s, uk, ru = [x.strip() for x in l.split(" | ")]; a = s.index("["); z = s.index("]"); t = s.replace("[", "").replace("]", ""); own += 1
+            OWN[ART.sub("", w).lower()].append([t, a, z - a - 1, uk, ru, "a"]); 
+            if w.lower().startswith("sich ") and " " not in w[5:]: pass
+            index(t, uk, ru, "s")
+    # Tatoeba: перевод сошёлся со словарём не меньше чем по 70 % знаменательных слов (и само слово — обязательно)
+    def agree(s, t):
+        T = stem(t); hit = tot = 0
+        for j, m in enumerate(TOK.finditer(s)):
+            es = [e for e in lem(m.group(), j == 0) if (e[3] if len(e) > 3 else 0) is not None]; g = set().union(*[stem(e[1]) | stem(e[2]) for e in es]) if es else set()
+            if len(m.group()) < 4 or not g: continue
+            tot += 1; hit += bool(g & T)
+        return hit / tot if tot else 0
+    tat = 0
+    for f in glob.glob(f"words/data/wk/{tl}/*.json"):
+        for k, v in json.load(open(f)).items():
+            for s, ru, uk in v.get("e") or []:
+                if s in B or s in BAD or not 3 <= len(s.split()) <= 11 or not re.search(r"[.!?]$", s) or re.search(r"\b(Sex|sex|Hure|töt|kill|shit|Scheiß|Arsch|nackt|Selbstmord|suicide|Nazi|Hitler)", s): continue
+                uk, ru = fix(uk), fix(ru); uk = uk if uk and ln(uk) != "ru" and agree(s, uk) >= .7 else ""; ru = ru if ru and ln(ru) != "uk" and agree(s, ru) >= .7 else ""
+                if uk or ru: tat += 1; index(s, uk, ru, "t", k)
+    # отбор: оба перевода, средняя длина, разные начала, вопросы / прошедшее / реплики, не один и тот же герой
+    out = {}
+    for k in set(IX) | set(OWN):
+        C, seen = [], set()
+        for e in OWN.get(k, []) + IX.get(k, []):
+            n = re.sub(r"\W", "", e[0].lower())
+            if n not in seen: seen.add(n); C.append(e)
+        P, used = [], collections.Counter()
+        def score(e):
+            s = e[0]; w = s.split(); x = {"a": 6, "s": 3, "t": 0}[e[5]] + (2 if e[3] and e[4] else 0) - abs(len(w) - 7) * .25 - (2 if re.search(r"\b(Tom|Mary|Maria|Marie)\b", s) else 0)
+            x -= 2.2 * used[w[0].lower()] + 1.1 * used[s[-1] if s[-1] in "?!" else "."] + 1.6 * used[s[e[1]:e[1] + e[2]].lower()]
+            return x - max([len(set(w) & set(y[0].split())) / len(w) for y in P] or [0]) * 5
+        while C and len(P) < 8:
+            C.sort(key=score, reverse=True); e = C.pop(0)
+            if e[5] == "t" and len(P) >= 5: continue
+            P.append(e); s = e[0]; used[s.split()[0].lower()] += 1; used[s[-1] if s[-1] in "?!" else "."] += 1; used[s[e[1]:e[1] + e[2]].lower()] += 1
+        out[k] = P
+    d = f"words/data/exs/{tl}"; shutil.rmtree(d, ignore_errors=True); os.makedirs(d); S = collections.defaultdict(dict)
+    for k in sorted(out): S[fnv(k) % 128][k] = out[k]
+    for i in range(128): json.dump(S.get(i, {}), open(f"{d}/x{i:02x}.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
+    print(tl, "слов", len(out), "написано для слов", own, "Tatoeba прошло", tat, "КБ", sum(os.path.getsize(p) for p in glob.glob(d + "/*")) // 1024)
+    for lv in ("0", "A1", "A2", "B1"):
+        c = collections.Counter(min(8, len(out.get(ART.sub("", r[0]).strip().lower(), []))) for r in json.load(open(f"words/data/sprint/{tl}_{lv}.json"))["w"] if " " not in ART.sub("", r[0]).strip()); n = sum(c.values()); print("  ", lv, "слов", n, "· ≥1:", sum(v for k, v in c.items() if k), "· ≥3:", sum(v for k, v in c.items() if k > 2), "· ≥5:", sum(v for k, v in c.items() if k > 4))
