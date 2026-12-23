@@ -1,0 +1,40 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de15_U13_part3_0",
+   "s": "Das Frühstück ist fertig.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de15_U13_part3_1",
+   "s": "Der Bus kommt gleich.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de15_U13_part3_2",
+   "s": "Dein Freund duscht noch.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de15_U13_part3_3",
+   "s": "Deine Freundin ist müde.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de15_U13_part3_4",
+   "s": "Morgen arbeitet sie.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de15_U13_part3_5",
+   "s": "Dein Bruder kommt nach Hause.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de15_U13_part3_6",
+   "s": "Das Wasser ist kalt.",
+   "src": "part3.html"
+  }
+ ]
+}

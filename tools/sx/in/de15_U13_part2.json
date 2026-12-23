@@ -1,0 +1,25 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de15_U13_part2_0",
+   "s": "Wie alt ist ?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de15_U13_part2_1",
+   "s": "Wann ist fertig?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de15_U13_part2_2",
+   "s": "Lernen Sie bitte!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de15_U13_part2_3",
+   "s": "Heute lernt er.",
+   "src": "part2.html"
+  }
+ ]
+}

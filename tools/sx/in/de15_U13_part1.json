@@ -1,0 +1,35 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de15_U13_part1_0",
+   "s": "Am Sonntag bin ich zu Hause.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de15_U13_part1_1",
+   "s": "Ich trinke Tee.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de15_U13_part1_2",
+   "s": "Im Hotel sind zwei frei.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de15_U13_part1_3",
+   "s": "Mein Vater heute im Büro.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de15_U13_part1_4",
+   "s": "Im Supermarkt kaufen wir eine .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de15_U13_part1_5",
+   "s": "Die Kinder sind müde.",
+   "src": "part1.html"
+  }
+ ]
+}
