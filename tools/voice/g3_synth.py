@@ -1,0 +1,110 @@
+# Sprich-Stimme, Г3 — проба на слух: озвучить один набор (g3_set.json) разными открытыми моделями синтеза, на процессоре.
+#   python3 tools/voice/g3_synth.py pocket  de OUT     → Pocket TTS (нынешний голос сайта: voices.json)
+#   python3 tools/voice/g3_synth.py qwen_cv de OUT     → Qwen3-TTS 0.6B CustomVoice, готовые голоса (Apache 2.0)
+#   python3 tools/voice/g3_synth.py qwen_cl de OUT     → Qwen3-TTS 0.6B Base, клон голоса по образцу (ref/)
+#   python3 tools/voice/g3_synth.py cb      de OUT     → Chatterbox Multilingual (MIT), клон голоса по образцу (ref/)
+#   python3 tools/voice/g3_synth.py pocket  de OUT --refs REFDIR   → ещё и образцы голоса сайта для клона (ref_<язык>_<f|m>.wav + .txt)
+# Каждая модель — в своём окружении (разные версии transformers): pocket-tts / qwen-tts / chatterbox-tts, torch CPU.
+# Образцы для клона (REFDIR): de m — Thorsten-Voice (TV-24kHz-Neutral, CC-BY 4.0), en f — LJSpeech (public domain),
+#   de f и en m — нынешний голос сайта (Pocket TTS alba / michael), чтобы новый движок звучал знакомо.
+# Выход: OUT/<модель>/<id>.wav (24 кГц моно) + OUT/<модель>/meta_<язык>.json (id, текст, голос, секунды синтеза, длина звука).
+import json, os, sys, time
+import numpy as np, soundfile as sf
+HERE = os.path.dirname(os.path.abspath(__file__))
+SET = json.load(open(os.path.join(HERE, "g3_set.json")))
+VOICES = json.load(open(os.path.join(HERE, "voices.json")))
+THREADS = int(os.environ.get("THREADS", "2"))
+REF_TEXT = {"de": "Guten Tag! Heute erkläre ich Ihnen, wie Sie mit dem Bus vom Bahnhof bis zur Universität fahren.",
+            "en": "Good afternoon! Today I will explain how you can take the bus from the station to the university."}
+QWEN_LANG = {"de": "German", "en": "English"}
+DOT = set(os.environ.get("DOT", "cb").split(","))   # каким моделям давать отдельное слово с точкой в конце
+QWEN_SPK = {"f": "serena", "m": "ryan"}          # готовые голоса CustomVoice (родной язык у них — английский/китайский)
+
+def local(repo):
+    """папка модели в кэше Hugging Face (без запросов к сайту: при частых запросах он отвечает 429), иначе — имя на сайте."""
+    try:
+        from huggingface_hub import snapshot_download
+        return snapshot_download(repo, local_files_only=True)
+    except Exception:
+        return repo
+
+def qcap(t):
+    """предел длины для Qwen3-TTS (12,5 шага в секунду): ≈ 8 букв в секунду + 2 с. По умолчанию 2048 шагов — при «зацикливании»
+    модель говорит до 160 с и съедает всю память (так падала проба 23.12)."""
+    return int(12.5 * (len(t) / 8 + 2))
+
+def items(tl):
+    s = SET[tl]; out = []
+    for i, w in enumerate(s["words"], 1): out.append((f"{tl}_w{i:02d}", w, "f" if i % 2 else "m"))
+    for i, (lv, t) in enumerate(s["phrases"], 1): out.append((f"{tl}_p{i}", t, "f" if i % 2 else "m"))
+    for i, (v, t) in enumerate(s["dialog"], 1): out.append((f"{tl}_d{i}", t, v))
+    return out
+
+def norm(a):
+    a = np.asarray(a, np.float32).squeeze()
+    m = float(np.abs(a).max() or 1); return a / m * 0.89 if m > 0.89 else a
+
+def engine(kind, tl, refs):
+    import torch; torch.set_num_threads(THREADS)
+    if kind == "pocket":
+        from pocket_tts import TTSModel
+        lang = VOICES[tl]["f"][2]; m = TTSModel.load_model(language=lang)
+        st = {v: m.get_state_for_audio_prompt(VOICES[tl][v][1]) for v in ("f", "m")}
+        return lambda t, v: (m.generate_audio(st[v], t, max_tokens=400).float().numpy(), m.sample_rate), m
+    if kind == "qwen_cv":
+        from qwen_tts import Qwen3TTSModel
+        m = Qwen3TTSModel.from_pretrained(local("Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice"), device_map="cpu", dtype=torch.float32)
+        def f(t, v):
+            w, sr = m.generate_custom_voice(text=t, speaker=QWEN_SPK[v], language=QWEN_LANG[tl], max_new_tokens=qcap(t)); return w[0], sr
+        return f, m
+    if kind == "qwen_cl":
+        from qwen_tts import Qwen3TTSModel
+        m = Qwen3TTSModel.from_pretrained(local("Qwen/Qwen3-TTS-12Hz-0.6B-Base"), device_map="cpu", dtype=torch.float32)
+        pr = {v: m.create_voice_clone_prompt(ref_audio=os.path.join(refs, f"ref_{tl}_{v}.wav"),
+                                             ref_text=open(os.path.join(refs, f"ref_{tl}_{v}.txt")).read().strip()) for v in ("f", "m")}
+        def f(t, v):
+            w, sr = m.generate_voice_clone(text=t, language=QWEN_LANG[tl], voice_clone_prompt=pr[v], max_new_tokens=qcap(t)); return w[0], sr
+        return f, m
+    if kind == "cb":
+        from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+        m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
+        conds = {}
+        for v in ("f", "m"):
+            m.prepare_conditionals(os.path.join(refs, f"ref_{tl}_{v}.wav")); conds[v] = m.conds
+        def f(t, v):
+            m.conds = conds[v]; w = m.generate(t, language_id=tl); return w.squeeze().cpu().numpy(), m.sr
+        return f, m
+    raise SystemExit("модель: pocket | qwen_cv | qwen_cl | cb")
+
+def main():
+    kind, tl, out = sys.argv[1], sys.argv[2], sys.argv[3]
+    refs = sys.argv[sys.argv.index("--refs") + 1] if "--refs" in sys.argv else os.path.join(out, "ref")
+    only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None
+    od = os.path.join(out, kind); os.makedirs(od, exist_ok=True)
+    t0 = time.time(); f, _ = engine(kind, tl, refs); load = time.time() - t0
+    if kind == "pocket" and "--refs" in sys.argv:          # образцы голоса сайта для клона (de f, en m)
+        os.makedirs(refs, exist_ok=True)
+        for v in ("f", "m"):
+            p = os.path.join(refs, f"ref_{tl}_{v}.wav")
+            if os.path.exists(p): continue
+            a, sr = f(REF_TEXT[tl], v); sf.write(p, norm(a), sr); open(p[:-4] + ".txt", "w").write(REF_TEXT[tl])
+    mp = os.path.join(od, f"meta_{tl}.json")
+    meta = json.load(open(mp)) if os.path.exists(mp) else {}
+    for iid, text, v in items(tl):
+        if only and iid not in only: continue
+        p = os.path.join(od, iid + ".wav")
+        if os.path.exists(p) and iid in meta: continue
+        t1 = time.time()
+        say = text + "." if kind in DOT and "_w" in iid else text      # отдельное слово с точкой: без неё Chatterbox «договаривает» чужие слова
+        try:
+            a, sr = f(say, v)
+        except Exception as e:
+            print("ОШИБКА", iid, e, flush=True); meta[iid] = {"text": text, "voice": v, "error": str(e)[:300]}; continue
+        a = norm(a); sf.write(p, a, sr)
+        meta[iid] = {"text": text, "said": say, "voice": v, "synth_s": round(time.time() - t1, 1), "audio_s": round(len(a) / sr, 2)}
+        print(iid, meta[iid], flush=True)
+        json.dump(meta, open(mp, "w"), ensure_ascii=False, indent=0)
+    meta["_load_s"] = round(load, 1); json.dump(meta, open(mp, "w"), ensure_ascii=False, indent=0)
+
+if __name__ == "__main__":
+    main()

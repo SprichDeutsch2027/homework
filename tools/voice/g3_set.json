@@ -1,0 +1,43 @@
+{
+"_": "Sprich-Stimme, Г3 — проба на слух: один набор для всех моделей. words — 20 слов (омографы, заимствования, составные), phrases — 5 фраз аудирования A1–C1, dialog — короткий диалог на 2 голоса (f/m).",
+"de": {
+  "words": ["Regal", "Montage", "modern", "umfahren", "Tenor",
+            "Genre", "Souterrain", "Sujet", "Regisseur", "Ingenieur", "Chance", "Restaurant", "Orange", "Journalist",
+            "Kühlschranktür", "Hausaufgabe", "Fahrradweg", "Krankenversicherung", "Bahnhofsvorplatz", "Eichhörnchen"],
+  "phrases": [
+    ["A1", "Ich heiße Anna und komme aus der Ukraine. Ich wohne jetzt in Wien."],
+    ["A2", "Am Wochenende fahren wir mit dem Zug zu meinen Großeltern nach Salzburg."],
+    ["B1", "Wenn du morgen Zeit hast, könnten wir zusammen ins Kino gehen, oder?"],
+    ["B2", "Obwohl die Mieten in der Innenstadt stark gestiegen sind, ziehen viele junge Leute dorthin."],
+    ["C1", "Die Studie legt nahe, dass sich flexible Arbeitszeiten langfristig positiv auf die Gesundheit der Beschäftigten auswirken."]
+  ],
+  "dialog": [
+    ["f", "Entschuldigung, ist dieser Platz noch frei?"],
+    ["m", "Ja, natürlich. Setzen Sie sich ruhig."],
+    ["f", "Danke! Fährt dieser Zug direkt nach München?"],
+    ["m", "Nein, Sie müssen in Augsburg umsteigen. Das dauert ungefähr zehn Minuten."],
+    ["f", "Ach so, gut zu wissen. Vielen Dank für die Hilfe!"],
+    ["m", "Gern geschehen. Gute Reise!"]
+  ]
+},
+"en": {
+  "words": ["read", "lead", "record", "wind", "content",
+            "genre", "croissant", "entrepreneur", "facade", "rendezvous", "debris", "colonel", "Worcester", "queue",
+            "toothbrush", "bookshelf", "firefighter", "headquarters", "breakthrough", "comfortable"],
+  "phrases": [
+    ["A1", "My name is Anna. I am from Ukraine, and I live in a small flat in Chicago."],
+    ["A2", "Last weekend we took the train to visit my grandparents in the countryside."],
+    ["B1", "If you have time tomorrow, we could go to the cinema together, couldn't we?"],
+    ["B2", "Although rents in the city center have risen sharply, many young people still move there."],
+    ["C1", "The study suggests that flexible working hours have a lasting positive effect on employees' wellbeing."]
+  ],
+  "dialog": [
+    ["f", "Excuse me, is this seat taken?"],
+    ["m", "No, not at all. Go ahead and sit down."],
+    ["f", "Thanks! Does this train go straight to Boston?"],
+    ["m", "No, you'll have to change in Providence. It only takes about ten minutes."],
+    ["f", "Oh, good to know. Thanks a lot for your help!"],
+    ["m", "You're welcome. Have a nice trip!"]
+  ]
+}
+}

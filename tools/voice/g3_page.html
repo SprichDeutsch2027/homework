@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Выбор голоса для сайта</title>
+<meta name="claude:search" content="Страница слепого прослушивания: один и тот же немецкий или английский текст озвучен четырьмя голосами, названия скрыты. Слушатель отмечает звездой лучший вариант в каждой строке и крестиком — неправильно произнесённые слова. Диалог, фразы уровней A1–C1 и отдельные слова; отметки сохраняются.">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1419);--ink:light-dark(#111,#eef2f5);--mut:light-dark(#5a6168,#a9b3bb);--ac:light-dark(#0b5cad,#5aa7f0);--hd:light-dark(#0b3d6e,#0b2a4a);--line:light-dark(#e3e7ea,#26313a);--star:light-dark(#d48a00,#ffc247);--bad:light-dark(#d23a1f,#ff7a5c);--card:light-dark(#f5f7f9,#17202a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--hd);color:#fff;padding:28px 16px 22px}
+header>div,main{max-width:960px;margin:0 auto}
+h1{font:800 clamp(32px,6vw,50px)/1.05 "Sofia Sans Condensed",sans-serif;margin:0 0 12px}
+header p{margin:0 0 8px;max-width:64ch;font-size:17px}
+.how{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:15px}
+.how b{color:#ffd77a}
+nav{display:flex;gap:8px;padding:14px 16px 0;max-width:960px;margin:0 auto}
+nav button{font-size:17px}
+nav button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+main{padding:0 16px 90px}
+h2{font:800 30px/1.1 "Sofia Sans Condensed",sans-serif;margin:30px 0 4px}
+.lead{color:var(--mut);margin:0 0 10px;max-width:70ch}
+.row{padding:14px 0;border-top:1px solid var(--line)}
+.tx{font-size:17px;margin-bottom:10px}.tx small{color:var(--mut);font-size:13px;margin-inline-end:8px}
+.tx.dl{font-size:16px;line-height:1.5}
+.word .tx{font-weight:600;font-size:20px}
+.vs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.v{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px}
+.v.best{border-color:var(--star);box-shadow:0 0 0 2px var(--star) inset}
+.v.err{border-color:var(--bad)}
+.v .top{display:flex;gap:6px}
+.v .top button{flex:1}
+.w{font-size:12.5px;color:var(--mut);min-height:1em}
+button{font:600 15px/1 inherit;font-family:inherit;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+button.play{border-color:var(--ink)}
+button.play.now{background:var(--ink);color:var(--bg)}
+button.st.on{background:var(--star);border-color:var(--star);color:#111}
+button.er.on{background:var(--bad);border-color:var(--bad);color:#fff}
+#bar{position:fixed;inset:auto 0 0 0;background:var(--bg);border-top:2px solid var(--ink);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#bar span{font-size:15px}
+@media(max-width:640px){.vs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<header><div><h1>Какой голос лучше для сайта?</h1>
+<p>Один и тот же текст озвучен четырьмя голосовыми программами — нынешней (как сейчас на сайте) и тремя новыми. Названия скрыты, порядок в каждой строке свой.</p>
+<p>Главное — диалог и фразы (это то, ради чего ищем голос). Слова — по желанию. Хватит 10–15 минут; отметки сохраняются сами.</p>
+<div class="how"><span>▶ — послушать</span><span><b>★</b> — лучший вариант в строке</span><span><b>✗</b> — слово произнесено неправильно</span></div></div></header>
+<nav id="tabs"><button data-l="de" class="on">Немецкий</button><button data-l="en">Английский</button></nav>
+<main id="m"></main>
+<div id="bar"><span id="cnt">Отмечено строк: 0</span><span id="sv"></span><button id="cp">Скопировать ответы</button></div>
+<script id="data" type="application/json">/*DATA*/[]</script>
+<script>
+{
+const R=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),M={},au=new Audio();let L='de',db=null,cur=null;
+try{L=localStorage.getItem('g3l')||'de'}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SL='АБВГ',HEAD={dialog:['Диалог','Два голоса: женский и мужской. Слушайте, звучит ли разговор живо и естественно.'],phrase:['Фразы аудирования A1–C1','Интонация, паузы, темп — как у диктора?'],word:['Отдельные слова','Заимствования, омографы и длинные составные слова — здесь чаще всего ошибки.']};
+const WN={err:'проверка слышит ошибку',tail:'лишний звук в конце'};
+function draw(){
+ const rs=R.filter(r=>r.tl===L);let h='',last='';
+ for(const r of rs){
+  if(r.kind!==last){last=r.kind;h+=`<h2>${HEAD[r.kind][0]}</h2><p class="lead">${HEAD[r.kind][1]}</p>`}
+  const tx=r.kind==='dialog'?`<div class="tx dl">${r.text.map(esc).join('<br>')}</div>`:`<div class="tx">${r.lab?`<small>${esc(r.lab)}</small>`:''}${esc(r.text[0])}</div>`;
+  h+=`<div class="row ${r.kind}" data-k="${esc(r.k)}">${tx}<div class="vs">${r.v.map((v,i)=>`<div class="v" data-f="${esc(v.f)}"><div class="top"><button class="play" data-play="${esc(v.f)}" aria-label="Вариант ${SL[i]}: слушать">▶ ${SL[i]}</button></div><div class="top"><button class="st" data-st="${esc(v.f)}" aria-label="Вариант ${SL[i]} лучший">★</button><button class="er" data-er="${esc(v.f)}" aria-label="Вариант ${SL[i]}: ошибка в слове">✗</button></div><div class="w">${v.w.map(x=>WN[x]).join(', ')}</div></div>`).join('')}</div></div>`;
+ }
+ $('m').innerHTML=h;paint();
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+}
+function paint(){
+ document.querySelectorAll('.row').forEach(row=>{const m=M[row.dataset.k]||{};row.querySelectorAll('.v').forEach(v=>{const f=v.dataset.f,b=m.best===f,e=(m.bad||[]).includes(f);v.classList.toggle('best',b);v.classList.toggle('err',e);v.querySelector('.st').classList.toggle('on',b);v.querySelector('.er').classList.toggle('on',e)})});
+ $('cnt').textContent='Отмечено строк: '+Object.values(M).filter(m=>m.best||(m.bad||[]).length).length+' из '+R.length;
+}
+async function save(k){if(!db){$('sv').textContent='не сохраняется — нажмите «Скопировать ответы»';return}
+ $('sv').textContent='сохраняю…';try{await db.doc('marks/'+k).set({best:M[k].best||'',bad:M[k].bad||[],t:Date.now()});$('sv').textContent='сохранено ✓'}catch(e){$('sv').textContent='не сохранилось — нажмите «Скопировать ответы»'}}
+function play(f,b){if(cur)cur.classList.remove('now');if(cur===b&&!au.paused){au.pause();cur=null;return}
+ au.src='a/'+f+'.mp3';cur=b;b.classList.add('now');au.play().catch(()=>{b.classList.remove('now')})}
+au.addEventListener('ended',()=>{if(cur)cur.classList.remove('now');cur=null});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.l){L=b.dataset.l;try{localStorage.setItem('g3l',L)}catch(x){};draw();return}
+ if(b.dataset.play){play(b.dataset.play,b);return}
+ const row=b.closest('.row');
+ if(row&&(b.dataset.st||b.dataset.er)){const k=row.dataset.k,m=M[k]=M[k]||{best:'',bad:[]};
+  if(b.dataset.st)m.best=m.best===b.dataset.st?'':b.dataset.st;
+  else{const f=b.dataset.er;m.bad=m.bad.includes(f)?m.bad.filter(x=>x!==f):[...m.bad,f]}
+  paint();save(k);return}
+ if(b.id==='cp'){const t=Object.entries(M).map(([k,m])=>k+' ★'+(m.best||'-')+' ✗'+(m.bad||[]).join(',')).join('\n');navigator.clipboard?.writeText(t).then(()=>$('sv').textContent='скопировано ✓',()=>$('sv').textContent='не удалось скопировать')}
+});
+draw();
+(async()=>{try{db=await window.claude?.use?.('db');if(!db)return;const s=await db.collection('marks').get();s.docs.forEach(d=>{const x=d.data();M[d.id]={best:x.best||'',bad:[...(x.bad||[])]}});paint()}catch(e){}})();
+}
+</script></body></html>

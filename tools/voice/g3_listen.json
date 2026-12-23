@@ -1,0 +1,834 @@
+{
+"ba6a528f": {
+"model": "pocket",
+"row": "de_d"
+},
+"b7e53bda": {
+"model": "qwen_cv",
+"row": "de_d"
+},
+"fc363439": {
+"model": "qwen_cl",
+"row": "de_d"
+},
+"c173a6b7": {
+"model": "cb",
+"row": "de_d"
+},
+"19629ac1": {
+"model": "pocket",
+"row": "de_p1"
+},
+"551a6457": {
+"model": "qwen_cv",
+"row": "de_p1"
+},
+"65cf73a7": {
+"model": "qwen_cl",
+"row": "de_p1"
+},
+"20e010aa": {
+"model": "cb",
+"row": "de_p1"
+},
+"bb75bd01": {
+"model": "pocket",
+"row": "de_p2"
+},
+"f2f27996": {
+"model": "qwen_cv",
+"row": "de_p2"
+},
+"09644a86": {
+"model": "qwen_cl",
+"row": "de_p2"
+},
+"81f7c655": {
+"model": "cb",
+"row": "de_p2"
+},
+"641bb6cf": {
+"model": "pocket",
+"row": "de_p3"
+},
+"23b37dd8": {
+"model": "qwen_cv",
+"row": "de_p3"
+},
+"a3cb8507": {
+"model": "qwen_cl",
+"row": "de_p3"
+},
+"b9328a4b": {
+"model": "cb",
+"row": "de_p3"
+},
+"49376be7": {
+"model": "pocket",
+"row": "de_p4"
+},
+"ad37dd92": {
+"model": "qwen_cv",
+"row": "de_p4"
+},
+"f764bb8f": {
+"model": "qwen_cl",
+"row": "de_p4"
+},
+"33609d25": {
+"model": "cb",
+"row": "de_p4"
+},
+"ba1adecb": {
+"model": "pocket",
+"row": "de_p5"
+},
+"cd0d4c82": {
+"model": "qwen_cv",
+"row": "de_p5"
+},
+"10ca61e8": {
+"model": "qwen_cl",
+"row": "de_p5"
+},
+"28fef3bb": {
+"model": "cb",
+"row": "de_p5"
+},
+"b11c2675": {
+"model": "pocket",
+"row": "de_w01"
+},
+"d8a19c29": {
+"model": "qwen_cv",
+"row": "de_w01"
+},
+"cd4e827b": {
+"model": "qwen_cl",
+"row": "de_w01"
+},
+"a2f126e7": {
+"model": "cb",
+"row": "de_w01"
+},
+"de5e1750": {
+"model": "pocket",
+"row": "de_w02"
+},
+"c8ceba59": {
+"model": "qwen_cv",
+"row": "de_w02"
+},
+"fc50b56f": {
+"model": "qwen_cl",
+"row": "de_w02"
+},
+"03c4ac1c": {
+"model": "cb",
+"row": "de_w02"
+},
+"150c4949": {
+"model": "pocket",
+"row": "de_w03"
+},
+"da093b97": {
+"model": "qwen_cv",
+"row": "de_w03"
+},
+"43782b1e": {
+"model": "qwen_cl",
+"row": "de_w03"
+},
+"515796e3": {
+"model": "cb",
+"row": "de_w03"
+},
+"f20dea94": {
+"model": "pocket",
+"row": "de_w04"
+},
+"15fbb6c2": {
+"model": "qwen_cv",
+"row": "de_w04"
+},
+"80a94ba9": {
+"model": "qwen_cl",
+"row": "de_w04"
+},
+"e0dd964d": {
+"model": "cb",
+"row": "de_w04"
+},
+"15f2f673": {
+"model": "pocket",
+"row": "de_w05"
+},
+"0d7ceb30": {
+"model": "qwen_cv",
+"row": "de_w05"
+},
+"3820e407": {
+"model": "qwen_cl",
+"row": "de_w05"
+},
+"5045296e": {
+"model": "cb",
+"row": "de_w05"
+},
+"8a012a00": {
+"model": "pocket",
+"row": "de_w06"
+},
+"47fa9fee": {
+"model": "qwen_cv",
+"row": "de_w06"
+},
+"b30bc61c": {
+"model": "qwen_cl",
+"row": "de_w06"
+},
+"2da2c984": {
+"model": "cb",
+"row": "de_w06"
+},
+"f883729a": {
+"model": "pocket",
+"row": "de_w07"
+},
+"2aa15a74": {
+"model": "qwen_cv",
+"row": "de_w07"
+},
+"881c5c14": {
+"model": "qwen_cl",
+"row": "de_w07"
+},
+"5117ecf4": {
+"model": "cb",
+"row": "de_w07"
+},
+"1c84739a": {
+"model": "pocket",
+"row": "de_w08"
+},
+"fc437c28": {
+"model": "qwen_cv",
+"row": "de_w08"
+},
+"4ce890c7": {
+"model": "qwen_cl",
+"row": "de_w08"
+},
+"7f7e2067": {
+"model": "cb",
+"row": "de_w08"
+},
+"6b47d7ad": {
+"model": "pocket",
+"row": "de_w09"
+},
+"849a116a": {
+"model": "qwen_cv",
+"row": "de_w09"
+},
+"71cfab05": {
+"model": "qwen_cl",
+"row": "de_w09"
+},
+"0cffd6d8": {
+"model": "cb",
+"row": "de_w09"
+},
+"f5a9e8cc": {
+"model": "pocket",
+"row": "de_w10"
+},
+"db7c52c0": {
+"model": "qwen_cv",
+"row": "de_w10"
+},
+"bf75599d": {
+"model": "qwen_cl",
+"row": "de_w10"
+},
+"0b8f06f7": {
+"model": "cb",
+"row": "de_w10"
+},
+"ac4612ad": {
+"model": "pocket",
+"row": "de_w11"
+},
+"9ff39aa6": {
+"model": "qwen_cv",
+"row": "de_w11"
+},
+"ffdf65e4": {
+"model": "qwen_cl",
+"row": "de_w11"
+},
+"31cce79a": {
+"model": "cb",
+"row": "de_w11"
+},
+"89aaa44a": {
+"model": "pocket",
+"row": "de_w12"
+},
+"d310a97d": {
+"model": "qwen_cv",
+"row": "de_w12"
+},
+"8404a80f": {
+"model": "qwen_cl",
+"row": "de_w12"
+},
+"ed62a52a": {
+"model": "cb",
+"row": "de_w12"
+},
+"82dcc51e": {
+"model": "pocket",
+"row": "de_w13"
+},
+"39ff21b2": {
+"model": "qwen_cv",
+"row": "de_w13"
+},
+"a247b36f": {
+"model": "qwen_cl",
+"row": "de_w13"
+},
+"e45faf8e": {
+"model": "cb",
+"row": "de_w13"
+},
+"9dc77fee": {
+"model": "pocket",
+"row": "de_w14"
+},
+"ab78c4f0": {
+"model": "qwen_cv",
+"row": "de_w14"
+},
+"49d27f92": {
+"model": "qwen_cl",
+"row": "de_w14"
+},
+"68e6ceb8": {
+"model": "cb",
+"row": "de_w14"
+},
+"c560bccc": {
+"model": "pocket",
+"row": "de_w15"
+},
+"d0099975": {
+"model": "qwen_cv",
+"row": "de_w15"
+},
+"59b14929": {
+"model": "qwen_cl",
+"row": "de_w15"
+},
+"53938a95": {
+"model": "cb",
+"row": "de_w15"
+},
+"c0b6e883": {
+"model": "pocket",
+"row": "de_w16"
+},
+"6d90a769": {
+"model": "qwen_cv",
+"row": "de_w16"
+},
+"32781574": {
+"model": "qwen_cl",
+"row": "de_w16"
+},
+"71b479d9": {
+"model": "cb",
+"row": "de_w16"
+},
+"1c1bc8aa": {
+"model": "pocket",
+"row": "de_w17"
+},
+"4e94f799": {
+"model": "qwen_cv",
+"row": "de_w17"
+},
+"df73b349": {
+"model": "qwen_cl",
+"row": "de_w17"
+},
+"859f91fb": {
+"model": "cb",
+"row": "de_w17"
+},
+"82dc411d": {
+"model": "pocket",
+"row": "de_w18"
+},
+"535e6b40": {
+"model": "qwen_cv",
+"row": "de_w18"
+},
+"f04d089e": {
+"model": "qwen_cl",
+"row": "de_w18"
+},
+"34ef55fb": {
+"model": "cb",
+"row": "de_w18"
+},
+"0d95fa3d": {
+"model": "pocket",
+"row": "de_w19"
+},
+"326e0c07": {
+"model": "qwen_cv",
+"row": "de_w19"
+},
+"d6d5f460": {
+"model": "qwen_cl",
+"row": "de_w19"
+},
+"d0f45d6b": {
+"model": "cb",
+"row": "de_w19"
+},
+"c022e843": {
+"model": "pocket",
+"row": "de_w20"
+},
+"4acde79d": {
+"model": "qwen_cv",
+"row": "de_w20"
+},
+"20405938": {
+"model": "qwen_cl",
+"row": "de_w20"
+},
+"246adbdb": {
+"model": "cb",
+"row": "de_w20"
+},
+"fab30583": {
+"model": "pocket",
+"row": "en_d"
+},
+"332139a3": {
+"model": "qwen_cv",
+"row": "en_d"
+},
+"62961d58": {
+"model": "qwen_cl",
+"row": "en_d"
+},
+"e5d6bf44": {
+"model": "cb",
+"row": "en_d"
+},
+"ce45cdc4": {
+"model": "pocket",
+"row": "en_p1"
+},
+"6fbcc526": {
+"model": "qwen_cv",
+"row": "en_p1"
+},
+"d03c946a": {
+"model": "qwen_cl",
+"row": "en_p1"
+},
+"788948dd": {
+"model": "cb",
+"row": "en_p1"
+},
+"52396cd5": {
+"model": "pocket",
+"row": "en_p2"
+},
+"c9aec758": {
+"model": "qwen_cv",
+"row": "en_p2"
+},
+"8c0f47b0": {
+"model": "qwen_cl",
+"row": "en_p2"
+},
+"e18842ff": {
+"model": "cb",
+"row": "en_p2"
+},
+"2b826a43": {
+"model": "pocket",
+"row": "en_p3"
+},
+"bbd35447": {
+"model": "qwen_cv",
+"row": "en_p3"
+},
+"6c11a727": {
+"model": "qwen_cl",
+"row": "en_p3"
+},
+"20e92b90": {
+"model": "cb",
+"row": "en_p3"
+},
+"a8b85e9f": {
+"model": "pocket",
+"row": "en_p4"
+},
+"affdabea": {
+"model": "qwen_cv",
+"row": "en_p4"
+},
+"5d850d34": {
+"model": "qwen_cl",
+"row": "en_p4"
+},
+"96c3d64c": {
+"model": "cb",
+"row": "en_p4"
+},
+"d4c3a21a": {
+"model": "pocket",
+"row": "en_p5"
+},
+"42c2a9df": {
+"model": "qwen_cv",
+"row": "en_p5"
+},
+"d770c154": {
+"model": "qwen_cl",
+"row": "en_p5"
+},
+"9ce9e0a8": {
+"model": "cb",
+"row": "en_p5"
+},
+"4d661d43": {
+"model": "pocket",
+"row": "en_w01"
+},
+"2cbea5b3": {
+"model": "qwen_cv",
+"row": "en_w01"
+},
+"8ce08b9e": {
+"model": "qwen_cl",
+"row": "en_w01"
+},
+"0ed1fec5": {
+"model": "cb",
+"row": "en_w01"
+},
+"7440146b": {
+"model": "pocket",
+"row": "en_w02"
+},
+"930c5cfc": {
+"model": "qwen_cv",
+"row": "en_w02"
+},
+"61c7339d": {
+"model": "qwen_cl",
+"row": "en_w02"
+},
+"966b3f52": {
+"model": "cb",
+"row": "en_w02"
+},
+"6d488b93": {
+"model": "pocket",
+"row": "en_w03"
+},
+"1264dd07": {
+"model": "qwen_cv",
+"row": "en_w03"
+},
+"364e435a": {
+"model": "qwen_cl",
+"row": "en_w03"
+},
+"ce0e838e": {
+"model": "cb",
+"row": "en_w03"
+},
+"96a6984b": {
+"model": "pocket",
+"row": "en_w04"
+},
+"641dcb01": {
+"model": "qwen_cv",
+"row": "en_w04"
+},
+"8dfb725c": {
+"model": "qwen_cl",
+"row": "en_w04"
+},
+"68d5a80b": {
+"model": "cb",
+"row": "en_w04"
+},
+"41976bd7": {
+"model": "pocket",
+"row": "en_w05"
+},
+"6e8a7853": {
+"model": "qwen_cv",
+"row": "en_w05"
+},
+"db5fdbca": {
+"model": "qwen_cl",
+"row": "en_w05"
+},
+"c89bad4c": {
+"model": "cb",
+"row": "en_w05"
+},
+"8ea5c34b": {
+"model": "pocket",
+"row": "en_w06"
+},
+"378d4b21": {
+"model": "qwen_cv",
+"row": "en_w06"
+},
+"ea1c3d24": {
+"model": "qwen_cl",
+"row": "en_w06"
+},
+"5f5404d3": {
+"model": "cb",
+"row": "en_w06"
+},
+"3ab68df7": {
+"model": "pocket",
+"row": "en_w07"
+},
+"3aeebac7": {
+"model": "qwen_cv",
+"row": "en_w07"
+},
+"b0ab57bf": {
+"model": "qwen_cl",
+"row": "en_w07"
+},
+"ef290266": {
+"model": "cb",
+"row": "en_w07"
+},
+"5cad2f2e": {
+"model": "pocket",
+"row": "en_w08"
+},
+"8cff4e93": {
+"model": "qwen_cv",
+"row": "en_w08"
+},
+"8dc01661": {
+"model": "qwen_cl",
+"row": "en_w08"
+},
+"e6ab1329": {
+"model": "cb",
+"row": "en_w08"
+},
+"4bb2812b": {
+"model": "pocket",
+"row": "en_w09"
+},
+"038634ab": {
+"model": "qwen_cv",
+"row": "en_w09"
+},
+"5ad2f62c": {
+"model": "qwen_cl",
+"row": "en_w09"
+},
+"ca79ca65": {
+"model": "cb",
+"row": "en_w09"
+},
+"220f5816": {
+"model": "pocket",
+"row": "en_w10"
+},
+"104603af": {
+"model": "qwen_cv",
+"row": "en_w10"
+},
+"16e2f879": {
+"model": "qwen_cl",
+"row": "en_w10"
+},
+"ed4ee6e6": {
+"model": "cb",
+"row": "en_w10"
+},
+"7f1553f6": {
+"model": "pocket",
+"row": "en_w11"
+},
+"a1f88c0b": {
+"model": "qwen_cv",
+"row": "en_w11"
+},
+"0d211790": {
+"model": "qwen_cl",
+"row": "en_w11"
+},
+"dfd137b7": {
+"model": "cb",
+"row": "en_w11"
+},
+"a41bcd6b": {
+"model": "pocket",
+"row": "en_w12"
+},
+"d9a92496": {
+"model": "qwen_cv",
+"row": "en_w12"
+},
+"4c986f1b": {
+"model": "qwen_cl",
+"row": "en_w12"
+},
+"a5a0e341": {
+"model": "cb",
+"row": "en_w12"
+},
+"207bd49e": {
+"model": "pocket",
+"row": "en_w13"
+},
+"dd52881b": {
+"model": "qwen_cv",
+"row": "en_w13"
+},
+"899e1ded": {
+"model": "qwen_cl",
+"row": "en_w13"
+},
+"69c8dcf9": {
+"model": "cb",
+"row": "en_w13"
+},
+"7a96efe2": {
+"model": "pocket",
+"row": "en_w14"
+},
+"7f912288": {
+"model": "qwen_cv",
+"row": "en_w14"
+},
+"5bd67a93": {
+"model": "qwen_cl",
+"row": "en_w14"
+},
+"28427618": {
+"model": "cb",
+"row": "en_w14"
+},
+"a2ddfc65": {
+"model": "pocket",
+"row": "en_w15"
+},
+"f08b9a64": {
+"model": "qwen_cv",
+"row": "en_w15"
+},
+"7e3b8335": {
+"model": "qwen_cl",
+"row": "en_w15"
+},
+"41874bd0": {
+"model": "cb",
+"row": "en_w15"
+},
+"d4958ef3": {
+"model": "pocket",
+"row": "en_w16"
+},
+"6cefbf18": {
+"model": "qwen_cv",
+"row": "en_w16"
+},
+"7ec546e7": {
+"model": "qwen_cl",
+"row": "en_w16"
+},
+"74b514ad": {
+"model": "cb",
+"row": "en_w16"
+},
+"78f76c49": {
+"model": "pocket",
+"row": "en_w17"
+},
+"a72d1636": {
+"model": "qwen_cv",
+"row": "en_w17"
+},
+"c4e95e07": {
+"model": "qwen_cl",
+"row": "en_w17"
+},
+"9e75ff20": {
+"model": "cb",
+"row": "en_w17"
+},
+"8d04aea4": {
+"model": "pocket",
+"row": "en_w18"
+},
+"895f3914": {
+"model": "qwen_cv",
+"row": "en_w18"
+},
+"58a5f7d3": {
+"model": "qwen_cl",
+"row": "en_w18"
+},
+"6186a705": {
+"model": "cb",
+"row": "en_w18"
+},
+"cda2414d": {
+"model": "pocket",
+"row": "en_w19"
+},
+"c1fb609c": {
+"model": "qwen_cv",
+"row": "en_w19"
+},
+"f4827038": {
+"model": "qwen_cl",
+"row": "en_w19"
+},
+"eb767703": {
+"model": "cb",
+"row": "en_w19"
+},
+"0bffe7c0": {
+"model": "pocket",
+"row": "en_w20"
+},
+"c8acb664": {
+"model": "qwen_cv",
+"row": "en_w20"
+},
+"0fbe2a93": {
+"model": "qwen_cl",
+"row": "en_w20"
+},
+"da48469d": {
+"model": "cb",
+"row": "en_w20"
+}
+}
