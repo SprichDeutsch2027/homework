@@ -1,18 +1,5 @@
 [
- {
-  "name": "j2a_de",
-  "tl": "de",
-  "sets": "nodot=51463596205:g3-j2_nodot_* dot=51463596205:g3-j2_dot_*",
-  "flags": "--words --site",
-  "models": "site,nodot,dot",
-  "whisper": "large-v3-turbo"
- },
- {
-  "name": "j2b_de",
-  "tl": "de",
-  "sets": "judge=51463596205:g3-j2_judge_* jdot=51463596205:g3-j2_jdot_*",
-  "flags": "--words",
-  "models": "judge,jdot",
-  "whisper": "large-v3-turbo"
- }
+ {"name": "j3_site", "tl": "de", "sets": "nodot=51485552771:g3-j3_nodot_*", "flags": "--words --site", "models": "site", "whisper": "large-v3-turbo"},
+ {"name": "j3_nodot", "tl": "de", "sets": "nodot=51485552771:g3-j3_nodot_*", "flags": "--words", "models": "nodot", "whisper": "large-v3-turbo"},
+ {"name": "j3_jdot", "tl": "de", "sets": "jdot=51485552771:g3-j3_jdot_*", "flags": "--words", "models": "jdot", "whisper": "large-v3-turbo"}
 ]
