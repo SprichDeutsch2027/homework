@@ -8,7 +8,7 @@
 /* ⚡ Слова-спринт (18.12.2026, просьба преподавателя: «учить слова очень быстро — 100 слов за пару дней»).
    Слова: доска и заметки урока, Корзинка, мелок, слова пройденных уроков, весь словарь уровня (немецкий — план курса «10 ступеней», английский — словарь уровней);
    данные уровня — words/data/sprint (tools/sprint_build.py). Метод: отсев знакомых → пятёрки новых слов → каждое слово 3 раза достать из памяти
-   разными способами (узнать, выбрать, написать) с паузами из других слов → повторения через 10 мин, 1 ч, 5 ч, 1, 3, 7, 21, 60 дней.
+   разными способами (узнать, выбрать, написать) с паузами из других слов → повторения по памяти ученика (mem.js): первое — утром следующего дня, дальше всё реже.
    Прогресс — localStorage sd_wd_<de|en>; вошедшему ученику — ещё и в облаке (ключ lx_wd_<язык>, как прогресс уроков). */
 :root{--ink:#1C2238;--mute:#636A82;--paper:#F4F5F9;--line:#E2E5EE;--c:#E08A00;--c2:#FFF4DF;--ok:#0E9F78;--bad:#E5484D;--blue:#34507A}
 *{box-sizing:border-box}
@@ -93,6 +93,7 @@ input[type=date]{height:38px;border:1px solid var(--line);border-radius:12px;pad
 <nav class="wlnk" aria-label="Мої слова" data-ru-aria="Мои слова"><a href="wortschatz.html"><i data-ico="voc"></i><span data-ru="Мой запас">Мій запас</span></a><a href="basket.html"><i data-ico="basket"></i><span data-ru="Корзинка">Кошик</span><em id="wlB"></em></a><button type="button" id="wlC"><i data-ico="user"></i><span data-ru="Мой кабинет">Мій кабінет</span></button></nav>
 <div class="card row" id="cfg"></div>
 <section class="card gzc" id="groza" hidden></section>
+<section class="card memc" id="mem" hidden></section>
 <section class="card lsn" id="lsn" hidden></section>
 <section class="card bkc" id="bkc" hidden></section>
 <section class="card lvm" id="lvls" hidden></section>
@@ -117,7 +118,8 @@ document.getElementById("wlC").onclick=()=>window.siteCab&&window.siteCab.open()
 <script src="thaw-games2.js?v=1" defer></script>
 <script src="thaw.js?v=5" defer></script>
 <script src="levels.js?v=2" defer></script>
-<script src="groza.js?v=1" defer></script>
+<script src="mem.js?v=1" defer></script>
+<script src="groza.js?v=2" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   "use strict";
@@ -177,7 +179,7 @@ document.addEventListener("DOMContentLoaded", () => {
     try { const A = window.siteAcc; if (!A || !A.get()) return; const l = tl, d = await A.data(["lx_wd_" + l]); const C = d && jp(d["lx_wd_" + l], null); if (!C || !C.w || l !== tl) return;
       for (const k in C.w) { const a = S.w[k], b = C.w[k]; if (!a || (b.t || 0) > (a.t || 0)) S.w[k] = b }
       for (const k in C.day || {}) S.day[k] = Math.max(S.day[k] || 0, C.day[k] || 0);
-      if (C.lx && window.SdLevels) S.lx = SdLevels.merge(S.lx, C.lx); if (C.gz && !S.gz && C.gz.d === dayKey()) S.gz = C.gz; if (C.vt && !S.vt) S.vt = C.vt;
+      if (C.lx && window.SdLevels) S.lx = SdLevels.merge(S.lx, C.lx); if (C.gz && !S.gz && C.gz.d === dayKey()) S.gz = C.gz; if (C.vt && !S.vt) S.vt = C.vt; if ((C.ml || []).length > (S.ml || []).length) { S.ml = C.ml; S.mf = C.mf; S.sp = C.sp }
       if ((C.at || 0) > (S.at || 0)) { S.goal = C.goal || S.goal; S.src = C.src || S.src }
       LS("sd_wd_" + tl, JSON.stringify(S)) } catch (e) { }
     try { const l = tl, d = await window.siteAcc.data(["lx_sd_bk_" + l]), C = d && jp(d["lx_sd_bk_" + l], null); if (Array.isArray(C)) { const M = {}; (jp(LS("sd_bk_" + l), []) || []).concat(C).forEach(b => { if (!M[b.id] || (M[b.id].up || 0) < (b.up || 0)) M[b.id] = b }); LS("sd_bk_" + l, JSON.stringify(Object.values(M).sort((a, b) => b.up - a.up))) } } catch (e) { }
@@ -186,7 +188,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const keyOf = w => w.toLowerCase().replace(/\s+/g, " ").trim();
   const isDue = r => r && r.b > 0 && r.due <= Date.now();
   const learned = () => Object.values(S.w).filter(r => r.b > 0).length;
-  const dueList = () => Object.entries(S.w).filter(([, r]) => isDue(r)).sort((a, b) => a[1].due - b[1].due);
+  const dueList = () => { const L = Object.entries(S.w).filter(([, r]) => isDue(r)); return window.SdMem ? SdMem.order(S, L) : L.sort((a, b) => a[1].due - b[1].due) };      // сначала слова, которые вот-вот забудутся
+  /* 24.12: срок считает mem.js — по этому слову и этому ученику; g: 1 не вспомнил, 2 с трудом, 3 вспомнил, 4 сразу */
+  const sched = (r, g, o) => { if (window.SdMem) SdMem.review(S, r, g, Date.now(), 0, o); else { r.b = g === 1 ? 4 : Math.min(8, Math.max(4, (r.b || 3) + 1)); r.due = Date.now() + BOX[r.b] * 6e4 } };
+  const speed = (kind, ok, ms, o) => window.SdMem ? SdMem.grade(S, kind, ok, ms, o) : ok ? 3 : 1;
   /* норма в день: к дате экзамена — сколько слов пути осталось ÷ сколько дней осталось; без даты — «N слов за D дней» */
   let IDX = null;
   const lvs = () => { const i = Math.max(0, LVS.indexOf(S.goal.lv)); return S.goal.path ? LVS.slice(0, i + 1) : [LVS[i]] };
@@ -417,7 +422,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const lv = new Set(ks.map(k => (INFO.get(k) || {}).lv)), dec = pool().filter(k => !ks.includes(k) && !/\s/.test(INFO.get(k).w.replace(ART, "")) && (lv.has(undefined) || lv.has(INFO.get(k).lv))).slice(0, 400).sort(() => Math.random() - .5).slice(0, 24).map(k => INFO.get(k));
     window.Thaw.start({ xmas: xmode, words: W, tl, lang: L1(), decoys: dec.map(x => x.w), pool: dec.map(x => ({ w: x.w, tr: trOf(x) })), play, say: s => speak(s), hush: () => SiteSay.stop(), wake: audioOn, voice: () => SiteSay.voice(tl), rec: s => SiteSay.has(tl, s), busy: () => SiteSay.busy(), check: aiOk ? (k, s) => window.siteBkxLoad().then(X => X.sentence(INFO.get(k).w, s, tl)) : null, pre: l => SiteSay.pre(tl, l), story: () => thSt,
       store: (k, v) => LS("sd_thaw_" + k, v), when: k => S.w[k] && S.w[k].b ? when(S.w[k].due) : "", onSkill: (k, a) => { const r = rec(k); r.a = a; r.t = Date.now(); save() },
-      onWord: (k, err, a, fresh) => { const r = rec(k), was = r.b || 0; r.a = a; r.t = Date.now(); if (err) r.bad = (r.bad || 0) + err; else r.ok = (r.ok || 0) + 1; if (!was) { r.b = err ? 3 : 4; S.day[dayKey()] = (S.day[dayKey()] || 0) + 1 } else if (err > 1) r.b = 3; else if (r.due <= Date.now() + 6e5) r.b = Math.min(8, was + 1); r.due = Date.now() + BOX[r.b] * 6e4; save() },
+      onWord: (k, err, a, fresh) => { const r = rec(k), was = r.b || 0; r.a = a; r.t = Date.now(); if (err) r.bad = (r.bad || 0) + err; else r.ok = (r.ok || 0) + 1; if (!was) S.day[dayKey()] = (S.day[dayKey()] || 0) + 1; if (!was || err > 1 || r.due <= Date.now() + 6e5) sched(r, err > 1 ? 1 : err ? 2 : 3); save() },
       avaPool: () => Object.keys(S.w).filter(k => S.w[k].b > 0 && INFO.has(k) && trOf(INFO.get(k))).sort(() => Math.random() - .5).slice(0, 30).map(k => ({ k, w: INFO.get(k).w, tr: trOf(INFO.get(k)) })), onAgain: () => { hard = false; startThaw() }, onClose: q => { SiteSay.stop(); if (!q) hard = false; if (!q) { const f = lvBack; lvPick = lvBack = null; drawHome(); if (f) f(); window.dispatchEvent(new Event("sd-wd")) } } });
   }
 
@@ -519,13 +524,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (ok) r.ok = (r.ok || 0) + 1; else r.bad = (r.bad || 0) + 1;
     if (ok && !soft) R.pts = (R.pts || 0) + (it.claim ? 3 : 1);
     if (it.rev) {                                // повторение выученного слова
-      if (ok && !soft) { r.b = Math.min(8, (r.b || 1) + 1); r.due = Date.now() + BOX[r.b] * 6e4; R.done++; R.nRev++ }
-      else { r.b = 1; r.due = Date.now() + BOX[1] * 6e4; it.rev = 0; it.step = it.pas ? 0 : 1; requeue(it, 2) } }
-    else if (it.claim && ok && !soft) { r.b = 4; r.k = 1; r.due = Date.now() + BOX[4] * 6e4; R.done++ }       // «уже знаю» подтверждено — повторим через сутки
+      if (ok) { sched(r, soft ? 2 : it.pas ? speed("mean", 1, ms, { choice: 1 }) : speed("type", 1, ms, { len: o.w.length }), it.pas && { choice: 1 }); R.done++; R.nRev++ }
+      else { sched(r, 1); it.rev = 0; it.again = 1; it.step = it.pas ? 0 : 1; requeue(it, 2) } }
+    else if (it.claim && ok && !soft) { r.k = 1; sched(r, 4); R.done++ }       // «уже знаю» подтверждено — повторим через сутки
     else {
       if (it.claim) it.claim = 0;
       if (ok && !soft) it.step++; else if (!ok) it.step = Math.max(0, it.step - 1);
-      if (it.step >= (it.pas ? 2 : 3)) { const fresh = !r.b; r.b = Math.max(1, r.b || 0); if (it.pas) { r.p = 1; r.due = Date.now() + BOX[r.b] * 6e4; if (fresh) { R.nNew++; S.dayP = S.dayP || {}; S.dayP[dayKey()] = (S.dayP[dayKey()] || 0) + 1 } R.done++; save(); return setTimeout(() => { R.i++; nextCard() }, wait) } r.due = Date.now() + BOX[r.b] * 6e4; R.done++; if (fresh) { R.nNew++; S.day[dayKey()] = (S.day[dayKey()] || 0) + 1 } }
+      if (it.step >= (it.pas ? 2 : 3)) { const fresh = !r.b; if (!it.again) sched(r, 3); if (it.pas) { r.p = 1; if (fresh) { R.nNew++; S.dayP = S.dayP || {}; S.dayP[dayKey()] = (S.dayP[dayKey()] || 0) + 1 } R.done++; save(); return setTimeout(() => { R.i++; nextCard() }, wait) } R.done++; if (fresh) { R.nNew++; S.day[dayKey()] = (S.day[dayKey()] || 0) + 1 } }
       else requeue(it, ok ? GAP[it.step] : 2) }
     save(); setTimeout(() => { R.i++; nextCard() }, wait);
   }
@@ -545,7 +550,7 @@ document.addEventListener("DOMContentLoaded", () => {
     stage().innerHTML = `<div class="q flash"><p class="kind">${t.k1}</p><div class="w">${esc(o.w)}</div><div class="opts">${opts.map((x, i) => `<button class="opt" data-i="${i}"><kbd>${i + 1}</kbd>${esc(x)}</button>`).join("")}</div></div>`;
     let done = 0; const pick = i => { if (done) return; done = 1; const ok = opts[i] === right; R.bN++; if (ok) R.bOk++;
       stage().querySelectorAll(".opt").forEach((b, j) => { if (opts[j] === right) b.classList.add("good"); else if (j === i) b.classList.add("wrong") });
-      const r = S.w[k]; if (r && r.b > 0) { r.t = Date.now(); if (!ok) { r.b = Math.max(1, r.b - 1); r.due = Date.now() } else if (Date.now() - t0 < 2500 && r.due <= Date.now()) { r.b = Math.min(8, r.b + 1); r.due = Date.now() + BOX[r.b] * 6e4 } save() }
+      const r = S.w[k]; if (r && r.b > 0) { r.t = Date.now(); if (!ok) sched(r, 1); else if (r.due <= Date.now()) sched(r, speed("blitz", 1, Date.now() - t0, { choice: 1 }), { choice: 1 }); save() }
       setTimeout(blitzCard, ok ? 250 : 1100) };
     stage().querySelectorAll(".opt").forEach(b => b.onclick = () => pick(+b.dataset.i)); keyH = e => { const n = +e.key; if (n >= 1 && n <= 4) pick(n - 1) };
     clearInterval(R.tick); R.tick = setInterval(() => { prog(); if (Date.now() >= R.end) { clearInterval(R.tick); if (!done) { done = 1; blitzEnd() } } }, 250);
@@ -595,7 +600,7 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ---------- ⚡ Гроза (groza.js, 24.12.2026) ---------- */
   const qcAdd = (q, o, s) => { const L = jp(LS("sd_qc"), []) || []; L.push({ q, tl, w: o.w, tr: trOf(o), s: s || "", l: L1(), t: Date.now() }); LS("sd_qc", JSON.stringify(L.slice(-300))); if (q === "s") SiteSay.bad(tl, o.w); if (q === "e" && s) { const C = exC(), i = exId(o); C[i] = C[i] || { a: [], f: {} }; C[i].f[s.trim()] = 0; LS("sd_thaw_ex", JSON.stringify(C)) } if (window.siteAcc && window.siteAcc.get()) window.siteAcc.put("lx_sd_qc", L.slice(-300)) };
   if (window.SdGroza) SdGroza.init({ S: () => S, tl: () => tl, ru, esc, save, BOX, nrm, judge, rec, play, speak, day: () => dayKey(), info: k => INFO.get(k), okEx: k => !!okEx(k), tr: trOf, ex: thawEx, order: () => order, load: loadLv, audio: audioOn, stop: () => SiteSay.stop(), has: w => SiteSay.has(tl, w), touch: () => matchMedia("(pointer:coarse)").matches,
-    due: () => dueList().map(x => x[0]), bump: () => { S.day[dayKey()] = (S.day[dayKey()] || 0) + 1 }, pool: lv => { const A = [...INFO.entries()].filter(([, o]) => trOf(o)), B = A.filter(([, o]) => o.lv === lv); return (B.length > 40 ? B : A).map(x => x[0]) }, pre: L => SiteSay.pre(tl, L.map(k => INFO.get(k).w)), report: qcAdd, books: () => BKS.map(b => { const x = bkPlan(b); return { id: b.id, t: b.t, L: x.neu, per: x.per } }),
+    due: () => dueList().map(x => x[0]), sky: () => window.SdMem && SdMem.sky({ S: () => S, tl: () => tl, ru, info: k => INFO.get(k), tr: trOf, play, due: () => dueList(), go: () => SdGroza.thunder() }), bump: () => { S.day[dayKey()] = (S.day[dayKey()] || 0) + 1 }, pool: lv => { const A = [...INFO.entries()].filter(([, o]) => trOf(o)), B = A.filter(([, o]) => o.lv === lv); return (B.length > 40 ? B : A).map(x => x[0]) }, pre: L => SiteSay.pre(tl, L.map(k => INFO.get(k).w)), report: qcAdd, books: () => BKS.map(b => { const x = bkPlan(b); return { id: b.id, t: b.t, L: x.neu, per: x.per } }),
     ready: async () => { let r; do { r = READY; await r } while (r !== READY); await Promise.race([SiteSay.ready(tl), new Promise(x => setTimeout(x, 2500))]) }, home: () => { drawHome(); window.dispatchEvent(new Event("sd-wd")) } });
 
   /* ---------- 🏔 рівні A1–C1 (levels.js, 24.12.2026) ---------- */
