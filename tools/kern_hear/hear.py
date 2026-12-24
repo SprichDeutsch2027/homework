@@ -35,6 +35,10 @@ v8 (16.12, «чёрный ящик» урока — план «Sprich-Kern на 
   ночная расшифровка (tape_loop)           → data/<день>/<ученик>.tchx {id, text, lang, words} — когда Mac свободен (как ночной переслух),
                                              язык определяется сам (преподаватель говорит по-русски, по-украински и по-немецки вперемешку).
 
+v23 (24.12, преподаватель: «если старые записи не нужны, их можно удалять как можно быстрее»): sweep() — звук удаляется через 3 дня (rec_days), когда он уже
+  расшифрован и разобран; остаются тексты (всегда), поправки преподавателя (всегда) и фразы с надёжной меткой для дообучения распознавания (train_days, 60 дней).
+  Исправлено: уборка падала на файле .DS_Store и не доходила до клипов.
+
 v22 (24.12, решение преподавателя: Sprich-Kern — только время урока, польза упражнений, игры тренажёра и ошибки учеников):
   • cloud_loop: раз в ночь забирает из Code.gs (v26, type kernget, тот же ключ, что у писем) итоги домашних по пунктам и журналы игр тренажёра учеников →
     cloud/results.jsonl, cloud/acc/<файл>__gl.json и __hwr.json; дальше tools/link.py (урок → домашка → запомнил ли; какие игры работают). Только чтение, наружу ничего не уходит.
@@ -88,7 +92,7 @@ v13 (17.12, просьба преподавателя «днём Mac не гру
 """
 import base64, datetime, http.server, io, json, os, queue, re, shutil, socketserver, subprocess, sys, threading, time, traceback, urllib.parse, urllib.request, uuid, wave
 
-V = 22
+V = 23
 BASE = os.path.dirname(os.path.abspath(__file__))
 for _p in (os.path.join(BASE, "tools"), BASE):
     if os.path.isfile(os.path.join(_p, "kernlib.py")) and _p not in sys.path: sys.path.insert(0, _p)
@@ -803,24 +807,44 @@ def cloud_loop():
         except Exception as e: last = time.time() - 19 * 3600; log("⚠ домашки и игры: не забрал:", str(e)[:120])
         time.sleep(600)
 
-def janitor():                       # клипы старше keep_days удаляются (кроме тех, где преподаватель вписал поправку — они для обучения)
+def sweep(today=None):               # v23: удаляет звук, который уже отработал; возвращает (файлов, байт). Тексты и разборы не трогает никогда
+    """Речь преподавателя — через rec_days дней после урока, если кусок расшифрован. Фразы ученика — через rec_days дней, если ночь их уже переслушала;
+    остаются поправки преподавателя (всегда) и фразы с надёжной меткой — на них учится распознавание (train_days). Необработанное ждёт до keep_days."""
+    T = today or now(); d = lambda k, v: (T - datetime.timedelta(days=int(CFG.get(k, v)))).strftime("%Y-%m-%d")
+    lim, limt, limk = d("rec_days", 3), d("train_days", 60), d("keep_days", 60); FX = side_read("fixes.jsonl"); n = size = 0
+    def ids(day, ext):
+        S = set(); dd = os.path.join(DATA, day)
+        for fn in os.listdir(dd) if os.path.isdir(dd) else []:
+            if fn.endswith(ext):
+                for r in jl_read(os.path.join(dd, fn)): S.update([r.get("id")] + list(r.get("ids") or []))
+        return S
+    for root, ext in ((AUDIO, ".tchx"), (CLIPS, ".night")):
+        for day in sorted(os.listdir(root)):
+            dd = os.path.join(root, day)
+            if not re.fullmatch(r"\d{4}-\d\d-\d\d", day) or not os.path.isdir(dd) or day >= lim: continue      # .DS_Store и прочее — мимо (раньше уборка на нём падала)
+            done, keep = ids(day, ext), set()
+            if root == CLIPS and day >= limt:
+                if not KL: continue
+                try: keep = {s["clip"] for s in KL.samples(BASE, days={day})}
+                except Exception: traceback.print_exc(); continue                                   # не знаем, что нужно, — не удаляем
+            for fn in os.listdir(dd):
+                i, p = fn.split(".")[0], os.path.join(dd, fn)
+                if fn.startswith(".") or (root == CLIPS and (i in FX or i in keep)) or (i not in done and day >= limk): continue
+                try: s = os.path.getsize(p); os.remove(p); n += 1; size += s
+                except OSError: pass
+            if not [f for f in os.listdir(dd) if f != ".DS_Store"]: shutil.rmtree(dd, ignore_errors=True)
+    return n, size
+def jl_read(p):
+    for ln in open(p, encoding="utf-8", errors="ignore"):
+        try: o = json.loads(ln)
+        except ValueError: continue
+        if isinstance(o, dict): yield o
+def janitor():
     while True:
         try:
-            FX = side_read("fixes.jsonl"); lim = (now() - datetime.timedelta(days=int(CFG["keep_days"]))).strftime("%Y-%m-%d")
-            lim2 = (now() - datetime.timedelta(days=int(CFG.get("keep_train_days", 180)))).strftime("%Y-%m-%d")
-            limt = (now() - datetime.timedelta(days=int(CFG.get("tape_keep_days", 60)))).strftime("%Y-%m-%d")
-            for day in os.listdir(AUDIO):                     # v8: речь преподавателя — tape_keep_days (расшифровки остаются навсегда)
-                if day < limt: shutil.rmtree(os.path.join(AUDIO, day), ignore_errors=True)
-            for day in os.listdir(CLIPS):
-                if day >= lim: continue
-                dd = os.path.join(CLIPS, day)
-                keep = set()                                  # v7: клипы с надёжной меткой (ночной переслух) — для дообучения, до keep_train_days
-                if KL and day >= lim2:
-                    try: keep = {s["clip"] for s in KL.samples(BASE, days={day})}
-                    except Exception: keep = set()
-                for fn in os.listdir(dd):
-                    if fn.split(".")[0] not in FX and fn.split(".")[0] not in keep: os.remove(os.path.join(dd, fn))
-                if not os.listdir(dd): os.rmdir(dd)
+            if not (BOX["busy"] or NIGHT["busy"] or FT_PID()):
+                n, s = sweep()
+                if n: log(f"уборка: удалено {n} старых записей, {s / 1e6:.0f} МБ")
         except Exception: traceback.print_exc()
         time.sleep(6 * 3600)
 
