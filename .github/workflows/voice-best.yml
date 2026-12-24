@@ -1,0 +1,62 @@
+# Полная проверка записей тренажёра (tools/voice/best.py). Запуск — правка tools/voice/best_run.txt в ветке feat/…; на сайт не пишет, итог — артефакты best-<язык>-<часть>.
+name: Лучшая озвучка — слушаем
+on:
+  push:
+    branches: ["feat/**"]
+    paths: [tools/voice/best_run.txt]
+permissions:
+  contents: read
+concurrency:
+  group: voice-best-${{ github.sha }}
+  cancel-in-progress: true
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { tl: de, n: 10, i: 0 }
+          - { tl: de, n: 10, i: 1 }
+          - { tl: de, n: 10, i: 2 }
+          - { tl: de, n: 10, i: 3 }
+          - { tl: de, n: 10, i: 4 }
+          - { tl: de, n: 10, i: 5 }
+          - { tl: de, n: 10, i: 6 }
+          - { tl: de, n: 10, i: 7 }
+          - { tl: de, n: 10, i: 8 }
+          - { tl: de, n: 10, i: 9 }
+          - { tl: en, n: 6, i: 0 }
+          - { tl: en, n: 6, i: 1 }
+          - { tl: en, n: 6, i: 2 }
+          - { tl: en, n: 6, i: 3 }
+          - { tl: en, n: 6, i: 4 }
+          - { tl: en, n: 6, i: 5 }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/voice/
+            words/audio/${{ matrix.tl }}/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Зависимости
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q faster-whisper transformers phonemizer num2words jellyfish numpy scipy soundfile
+      - name: Слушаем
+        env:
+          THREADS: "4"
+        run: for k in 1 2 3; do python3 tools/voice/best.py listen ${{ matrix.tl }} ${{ matrix.i }} ${{ matrix.n }} /tmp/out && break; sleep 40; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: best-${{ matrix.tl }}-${{ matrix.i }}
+          path: /tmp/out/
+          if-no-files-found: ignore
+          retention-days: 10
