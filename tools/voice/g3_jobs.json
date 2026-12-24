@@ -20,5 +20,17 @@
   "chunk": "5",
   "judge": "phrases",
   "batch": "1"
+ },
+ {
+  "name": "t1_de_redo",
+  "tl": "de",
+  "refs": "tools/voice/g3_ref/v5",
+  "list": "tools/voice/g3_lists/de_t1redo.json",
+  "dot": "qwen_cl",
+  "takes": "8",
+  "takes_w": "8",
+  "chunk": "3",
+  "judge": "whisper",
+  "batch": "1"
  }
 ]
