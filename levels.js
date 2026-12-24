@@ -46,7 +46,7 @@
   /* слова уровня: A1 = «0» + A1; ключи — как в Спринте */
   async function data(lv, tl = C.tl()) {
     const id = tl + lv; if (DATA[id]) return DATA[id]; const R = []; let CORE = 0;
-    for (const f of lv === "A1" ? ["0", "A1"] : [lv]) { const D = await fetch(`words/data/sprint/${tl}_${f}.json?v=3`).then(r => r.ok ? r.json() : null).catch(() => null); if (!D) return null; CORE = D.core || 0; R.push(...D.w) }
+    for (const f of lv === "A1" ? ["0", "A1"] : [lv]) { const D = await fetch(`words/data/sprint/${tl}_${f}.json?v=4`).then(r => r.ok ? r.json() : null).catch(() => null); if (!D) return null; CORE = D.core || 0; R.push(...D.w) }
     const seen = new Set(), W = R.filter(r => { const k = C.keyOf(r[0]); if (seen.has(k) || !(r[1] || r[2])) return false; seen.add(k); return true }).map(r => ({ k: C.keyOf(r[0]), w: r[0], uk: r[1], ru: r[2], l: r[3], ex: r[4], exUk: r[5], exRu: r[6], x: isX(r), t: teach(r) }));
     const cut = A => { const n = Math.max(1, Math.round(A.length / SIZE)); return A.length ? Array.from({ length: n }, (_, i) => A.slice(Math.round(i * A.length / n), Math.round((i + 1) * A.length / n))) : [] }, ws = new Set(R.slice(0, CORE).map(r => C.keyOf(r[0]))), K = CORE ? W.filter(o => ws.has(o.k)) : W, S1 = cut(K), ST = CORE ? S1.concat(cut(W.filter(o => !ws.has(o.k)))) : S1;
     return DATA[id] = { lv, tl, W, K, ST, sk: S1.length, nx: K.filter(o => o.x).length };

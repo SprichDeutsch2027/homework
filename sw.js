@@ -101,8 +101,9 @@ self.addEventListener("push", e => e.waitUntil((async () => {
   let m, url;
   if (d && d.title) { m = [d.title, d.body || ""]; url = d.url }
   else if (st.hw && st.hw.t) { m = T.hw(st.hw.t); url = st.hw.url }
-  else if (st.due > 0) { m = T.due(st.due); url = st.g ? "sprint.html?go=due&tl=" + st.g : "basket.html" }
-  else { m = T.day[Math.floor(Date.now() / 864e5) % T.day.length]; url = "words/" }
+  else if ((st.wd || []).some(x => x <= Date.now())) { m = T.due(st.wd.filter(x => x <= Date.now()).length); url = "sprint.html?go=due" + (st.g ? "&tl=" + st.g : "") }      // 24.12: Гроза + Кузня, считается в минуту напоминания
+  else if (st.due > 0) { m = T.due(st.due); url = st.g ? "sprint.html?go=due&tl=" + st.g : "sprint.html" }
+  else { m = T.day[Math.floor(Date.now() / 864e5) % T.day.length]; url = "sprint.html" }
   await self.registration.showNotification(m[0], { body: m[1], icon: new URL("img/app/icon-192.png", sc).href, badge: new URL("img/app/badge-96.png", sc).href,
     tag: "sd-daily", renotify: true, lang: st.l1 === "ru" ? "ru" : "uk", data: { url: new URL(url || "./", sc).href } });
 })()));

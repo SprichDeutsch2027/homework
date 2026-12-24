@@ -54,6 +54,17 @@ def mkcore():       # 24.12: ядро B2–C1 — слова и выражени
         Z = [[cyrb53(k), s, "m" if i % 2 else "f"] for i, (k, s) in enumerate(S.items()) if not ok(k)]; Y = [[cyrb53(k), w, "f"] for k, w in W.items()]
         for n, L in ((f"{tl}3", Z), (f"{tl}3w", Y)): json.dump(L, open(f"{HERE}/exs_list_{n}.json", "w"), ensure_ascii=False, separators=(",", ":")); print(n, len(L), L[:3])
 
+def mkforms():      # 24.12: 🔥 Кузница (forge.js) — цепочка трёх форм и предложения глаголов и предлогов (…4)
+    ex = lambda e: re.sub(r"[{}]", "", e["p"] + e["f"] + e["q"])
+    for tl in ("de", "en"):
+        D = json.load(open(f"{R}/words/data/forms/{tl}.json")); have = json.load(open(f"{R}/words/audio/{tl}/ex.json")); S = {}
+        for v in D["verbs"]:
+            c = f"{v['i']}, {v['p']}, {'ist' if 's' in v['a'] else 'hat'} {v['q']}" if tl == "de" else f"{v['i']}, {v['p'].replace('/', ', ')}, {v['q']}"
+            for x in [c] + [ex(e) for e in v["x"]]: S.setdefault(vkey(x), x)
+        for r in D["prep"]: S.setdefault(vkey(ex(r["x"])), ex(r["x"]))
+        L = [[cyrb53(k), x, "m" if i % 2 else "f"] for i, (k, x) in enumerate(S.items()) if cyrb53(k) not in have]
+        json.dump(L, open(f"{HERE}/exs_list_{tl}4.json", "w"), ensure_ascii=False, separators=(",", ":")); print(f"{tl}4", len(L), L[:3])
+
 def index():        # words/audio/<язык>/ex.json — какие записи есть (их ищет say.js)
     for tl in ("de", "en"):
         L = sorted(f[:-4] for f in os.listdir(f"{R}/words/audio/{tl}/ex") if f.endswith(".mp3")) if os.path.isdir(f"{R}/words/audio/{tl}/ex") else []
@@ -98,4 +109,4 @@ def main(lst, i, n, out):
     json.dump(rep, open(f"{out}/rep_{lst}_{i}.json", "w"), ensure_ascii=False)
 
 if __name__ == "__main__":
-    a = sys.argv[1:]; mklist() if a[0] == "list" else mkwords() if a[0] == "words" else mkcore() if a[0] == "core" else index() if a[0] == "index" else main(a[0], int(a[1]), int(a[2]), a[3])
+    a = sys.argv[1:]; mklist() if a[0] == "list" else mkwords() if a[0] == "words" else mkcore() if a[0] == "core" else mkforms() if a[0] == "forms" else index() if a[0] == "index" else main(a[0], int(a[1]), int(a[2]), a[3])

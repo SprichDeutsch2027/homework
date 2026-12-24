@@ -30,6 +30,7 @@ SOLVE = r"""window.solve=(wrong)=>{const c=Thaw._cur(),o=c._,[q,i]=o.Q[o.pos]||[
  if(Q('.tk-ball')){const S=A('.th-w').map(b=>b.textContent).sort().join('|'),e=w.ex.find(x=>F(x).trim().split(/\s+/).sort().join('|')===S),n=A('.th-w.th-off').length;if(e){const T=F(e).trim().split(/\s+/);hit(A('.th-w:not(.th-off)').find(b=>b.textContent===T[n]))}return ''}
  if(Q('.tk-al')){const T=A('.tk-al button').map(b=>b.textContent);if(!Q('.gone'))T.some((_,k)=>{const s=T.filter((_,j)=>j!==k).join(' ');if(w.ex.some(e=>F(e).trim().replace(/\s+/g,' ')===s)){A('.tk-al button')[k].click();return 1}});return ''}
  if(q==='twin'&&Q('.tg-c')){const a=A('.tg-c[data-s="0"]:not(.ok)')[0];if(a){a.click();A('.tg-c[data-s="1"]:not(.ok)').find(e=>e.dataset.i===a.dataset.i).click()}return ''}
+ if(Q('.t3-i')){const t=Q('.t3-i');if(!t.readOnly){t.value=(w.ex[0]?F(w.ex[0]).trim():'')||'Ich sage heute '+w.b;if(t.value.split(/\s+/).length<4)t.value='Ich sage heute '+w.b;Q('.th-go').click()}return ''}
  if(Q('.tk-ca')){const t=Q('textarea');if(!t.value)t.value='Das ist ein gutes Beispiel.';const g=Q('.th-go');if(!g.disabled)g.click();return ''}
  if(Q('.tg-ho')){const t=Q('[data-q]').textContent,b=A('.tg-hb.up button').find(b=>BK.some(x=>sh(x[1])===t&&x[0]===b.textContent)||W.some(x=>sh(x.tr)===t&&x.b===b.textContent));hit(b);return ''}
  if(q==='ice'){if(!Q('.th-go').disabled)Q('.th-go').click();else Q('[data-w]').click()}
@@ -97,7 +98,7 @@ with sync_playwright() as p:
     ck(int(pg.inner_text("[data-sc]")) >= 3, "лавина считает слова", pg.inner_text("[data-sc]")); pg.click(".th-x[data-x]"); pg.wait_for_timeout(700); ck(not pg.locator(".th").count(), "закрылось")
     if "tour" in F:
         pg.click("#th"); pg.wait_for_selector(".th-st", timeout=30000); pg.wait_for_timeout(800); LW = pg.evaluate("Thaw._cur()._.W.map(o=>[o.b,o.a,o.ex.length,o.ph])"); one = lambda f: next((k for k, x in enumerate(LW) if f(x)), 0)
-        for g in ("lamp fish shard rink vowel swap lock maze snow bridge place alien echo bells radio stress dict snowb drip breath voice phrase magnet sled thread pairs truth floes twin story cross".split() + (["card"] if "ai" in F else [])):
+        for g in ("lamp fish shard rink vowel swap lock maze snow bridge place alien echo bells radio stress dict snowb drip breath voice phrase fire magnet sled thread pairs truth floes twin story cross".split() + (["card"] if "ai" in F else [])):
             if TL == "en" and g in ("magnet", "sled", "stress"): continue
             i = -1 if g in "magnet sled thread pairs truth floes twin story cross".split() else one(lambda x: x[2] > 0 and not x[3] and 5 <= len(x[0]) <= 10); pg.evaluate("([g,i])=>Thaw._cur().go(g,i)", [g, i]); pg.wait_for_timeout(500); P = st()[0]; h = pg.inner_text(".th-h"); ov = pg.evaluate("document.querySelector('.th').scrollWidth>innerWidth+1||[...document.querySelectorAll('.th-b *')].some(e=>!e.closest('svg,.th-dark,.tg-w,.tg-ho,.th-sky,.tg-sl')&&e.offsetWidth&&e.getBoundingClientRect().right>innerWidth+3)"); ck(not ov, f"{g}: помещается"); ck(play(P, g, i, shot=g), f"игра {g} пройдена · {h}")
         pg.click(".th-x[data-x]"); pg.wait_for_timeout(500); pg.click("#th"); pg.wait_for_selector(".th-st"); pg.wait_for_timeout(500); pg.evaluate("Thaw._cur().balls()"); pg.click(".th-go"); pg.wait_for_timeout(900); pg.screenshot(path=f"{SHOT}/{ENG}_{W}_balls.png")

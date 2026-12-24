@@ -411,7 +411,7 @@
   function wdCount() {
     let n = 0, any = false; const now = Date.now(), d = new Date(), dk = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     ["de", "en"].forEach(l => { let S = null; try { S = JSON.parse(localStorage.getItem("sd_wd_" + l) || "null") } catch (e) { } if (!S || !S.w) return; any = true;
-      for (const k in S.w) { const r = S.w[k]; if (r && r.b > 0 && r.due <= now) n++ }
+      for (const k in S.w) { const r = S.w[k]; if (r && r.b > 0 && r.due <= now) n++ } const F = S.fg && S.fg.w || {}; for (const k in F) if (F[k] && F[k].b > 0 && F[k].due <= now) n++;
       if (l === (localStorage.getItem("sd_wd_tl") || "de")) { const g = S.goal || {}, per = g.pd || Math.max(5, Math.ceil((g.n || 100) / Math.max(1, g.d || 2))); n += Math.max(0, per - ((S.day || {})[dk] || 0)) } });
     return { n, any };
   }
@@ -1926,7 +1926,7 @@
     const a = accGet();
     /* 24.12: память слов оставалась на общем устройстве и вливалась в облако следующего ученика. Теперь: сохранить в своё облако и убрать; не вышло (нет сети, вход истёк) — отложить под своим ником до его следующего входа */
     if (a) { const nk = String(a.nick).toLowerCase(); const slow = p => Promise.race([p, new Promise(r => setTimeout(() => r(null), 5000))]);
-      await Promise.all(["de", "en"].map(async l => { const k = "sd_wd_" + l, v = LS(k), V = jparse(v, null); if (!V) return; let ok = false; if (!expired) try { const g = await slow(accCall({ type: "get", tok: a.tok, keys: ["lx_wd_" + l] })); if (g && g.ok) { const C = jparse((g.data || {})["lx_wd_" + l], null) || {}, O = (C.at || 0) > (V.at || 0) ? Object.assign({}, V, C) : Object.assign({}, C, V); O.w = Object.assign({}, C.w); for (const w in V.w || {}) if (!O.w[w] || (V.w[w].t || 0) >= (O.w[w].t || 0)) O.w[w] = V.w[w]; const d = await slow(accCall({ type: "put", tok: a.tok, key: "lx_wd_" + l, data: JSON.stringify(O) })); ok = !!(d && d.ok) } } catch (e) { }
+      await Promise.all(["de", "en"].map(async l => { const k = "sd_wd_" + l, v = LS(k), V = jparse(v, null); if (!V) return; let ok = false; if (!expired) try { const g = await slow(accCall({ type: "get", tok: a.tok, keys: ["lx_wd_" + l] })); if (g && g.ok) { const C = jparse((g.data || {})["lx_wd_" + l], null) || {}, O = (C.at || 0) > (V.at || 0) ? Object.assign({}, V, C) : Object.assign({}, C, V); O.w = Object.assign({}, C.w); for (const w in V.w || {}) if (!O.w[w] || (V.w[w].t || 0) >= (O.w[w].t || 0)) O.w[w] = V.w[w]; if ((V.fg && V.fg.w) || (C.fg && C.fg.w)) { const p = V.fg || {}, q = C.fg || {}, f = O.fg = Object.assign({}, q, p); f.w = Object.assign({}, q.w); for (const w in p.w || {}) if (!f.w[w] || (p.w[w].t || 0) >= (f.w[w].t || 0)) f.w[w] = p.w[w]; f.sp = Math.max(p.sp || 0, q.sp || 0) } const d = await slow(accCall({ type: "put", tok: a.tok, key: "lx_wd_" + l, data: JSON.stringify(O) })); ok = !!(d && d.ok) } } catch (e) { }
         if (!ok) LS("sd_keepw:" + nk + ":" + k, v); localStorage.removeItem(k) })); ["sd_bk_de", "sd_bk_en"].forEach(k => localStorage.removeItem(k)); Object.keys(localStorage).filter(k => /^sd_(read|talk)_|^sd_(path|brh|hwr|gl)$/.test(k)).forEach(k => localStorage.removeItem(k)) }
     if (a && !expired) accCall({ type: "logout", tok: a.tok }).catch(() => { });
     try {
@@ -1945,7 +1945,7 @@
   let cabP = null;
   function cabOpen(sec) {
     if (padGrab) { padSel = padGrab.slice(0, NMAX); padGrab = "" }
-    if (!cabP) cabP = new Promise((res, no) => { const s = document.createElement("script"); s.src = BASE + "cab.js?v=2"; s.onload = () => { const go = () => res(window.sdCab), b = document.createElement("script"); if (window.SdBrain) return window.SdBrain.mem().then(go, go); b.src = BASE + "brain.js?v=1"; b.onload = () => window.SdBrain.mem().then(go, go); b.onerror = go; document.body.appendChild(b) }; s.onerror = () => { cabP = null; s.remove(); no() }; document.body.appendChild(s) });
+    if (!cabP) cabP = new Promise((res, no) => { const s = document.createElement("script"); s.src = BASE + "cab.js?v=2"; s.onload = () => { const go = () => res(window.sdCab), b = document.createElement("script"); if (window.SdBrain) return window.SdBrain.mem().then(go, go); b.src = BASE + "brain.js?v=2"; b.onload = () => window.SdBrain.mem().then(go, go); b.onerror = go; document.body.appendChild(b) }; s.onerror = () => { cabP = null; s.remove(); no() }; document.body.appendChild(s) });
     cabP.then(c => c.open(sec)).catch(() => accOpen("", "", true));
   }
   function langSet(nl) { LS("wr_ui_l", nl); if (window.appSetLang) window.appSetLang(nl); else { window.sdLeaving = true; location.reload() } }      // язык интерфейса = родной язык ученика
@@ -3928,10 +3928,13 @@
       let due = 0, g = ""; ["de", "en"].forEach(l => { const S = jparse(LS("sd_wd_" + l), null); let n = 0; for (const k in S && S.w || {}) if (S.w[k].b > 0 && S.w[k].due <= now + 432e5) n++; if (n > due) { due = n; g = l } });      // 24.12: слова считает одна память (mem.js); + 12 ч — напоминание приходит без захода на сайт
       const ow = typeof lpOwed === "function" ? lpOwed()[0] : null;
       const hw = ow ? { t: String(ow[1].t || "").split(" · ")[0].slice(0, 80), url: BASE + encodeURIComponent(ow[1].hw) } : null;
+      /* 24.12: слова Грозы, Розморозки и Кузни — сроки (sd_wd_<язык>: w и fg.w); сколько пора, sw.js считает в момент напоминания */
+      const wd = []; ["de", "en"].forEach(l => { const o = jparse(LS("sd_wd_" + l), null) || {}; [o.w, o.fg && o.fg.w].forEach(m => { for (const k in m || {}) if (m[k] && m[k].b > 0 && m[k].due) wd.push(m[k].due) }) }); wd.sort((a, b) => a - b);
       const c = await caches.open("sd-shell-1");
-      await c.put(BASE + "push-state.json", new Response(JSON.stringify({ l1: lang(), due, g, hw, at: now }), { headers: { "Content-Type": "application/json" } }));
+      await c.put(BASE + "push-state.json", new Response(JSON.stringify({ l1: lang(), due, g, hw, at: now, wd: wd.slice(0, 400) }), { headers: { "Content-Type": "application/json" } }));
     } catch (e) { }
   }
+  window.addEventListener("sd-wd", () => { const o = pushGet(); if (o && o.id) pushState() });
   async function pushSub(h, pk) {
     const reg = await navigator.serviceWorker.ready;
     let sub = await reg.pushManager.getSubscription();
@@ -4008,7 +4011,7 @@
   /* 24.12: mind.js — «Вгадай!», «Три дублі», «Вухо», «сомневаюсь», «Золоті шви» (уроки и тесты с датой от 25.12). В тесте — раньше hwx.js: ответы 2.2 сначала выбирают, потом проверяют */
   if ((where().key === "test" || where().key === "lpart") && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mind.js?v=4"; s.async = false; document.body.appendChild(s) }
   /* 24.12: 🏮 brain.js — одна память на весь сайт: тест ДЗ, «Читай далі», темы → память слов; «Стежка дня» ведёт дальше */
-  if (!EMBED && !IN_MEET && !window.SdBrain && (/^(test|naht|talk|lesen)$/.test(where().key || "") || /\/words\//.test(location.pathname))) { const s = document.createElement("script"); s.src = BASE + "brain.js?v=1"; s.async = false; document.body.appendChild(s) }
+  if (!EMBED && !IN_MEET && !window.SdBrain && (/^(test|naht|talk|lesen)$/.test(where().key || "") || /\/words\//.test(location.pathname))) { const s = document.createElement("script"); s.src = BASE + "brain.js?v=2"; s.async = false; document.body.appendChild(s) }
   if (where().key === "test" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "hwx.js?v=4"; s.async = false; document.body.appendChild(s) }
   if (where().key === "test" && !EMBED && document.querySelector(".page>.chap") && document.querySelector(".page>.ex") && !window.__gm) gmLoad();
   /* ⭕ круг: ring.js (рисунок ободка, общий) — раньше play.js; порядок держим async=false */
