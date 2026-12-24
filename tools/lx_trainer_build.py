@@ -17,6 +17,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 W = os.path.join(ROOT, "words")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from archive_build import topic as topic_name
+import pic_bank
 
 ART = re.compile(r"^(der|die|das|the|a|an|to)\s+", re.I)
 LVN = {"Starter": ("A1", 1), "A1": ("A1", 1), "A2": ("A2", 2), "B1": ("B1", 3), "B2": ("B2", 4), "C1": ("C1", 5), "C2": ("C1", 5)}
@@ -142,7 +143,7 @@ def main():
                 if not k or k in t["W"] or not m.get("tr"): continue
                 ex = m.get("ex", ""); ex = re.sub(r"\b(" + re.escape(ART.sub("", m["w"]).split(",")[0].strip()) + r")\b", r"<u>\1</u>", ex, count=1) if ex and "<u>" not in ex else ex
                 t["W"][k] = {"w": m["w"].split(",")[0].strip(), "k": k, "tr": tr2(m["tr"], k), "ex": exo(ex, m.get("ext", ""))}
-        first = {}; meta = []; index = {}
+        first = {}; meta = []; index = {}; bank = pic_bank.load(); nb = 0      # 24.12: слову без своей картинки — из общей базы (words/data/bank.json, tools/pic_bank.py)
         for tid in sorted(T):
             t = T[tid]; words = []
             for n, (k, w) in enumerate(t["W"].items()):
@@ -151,7 +152,8 @@ def main():
                 if f == tid:
                     e["tr"] = w["tr"]
                     if w.get("ex"): e["ex"] = w["ex"]
-                    if w.get("img"): e["img"] = w["img"]
+                    pic = w.get("img") or pic_bank.look(bank, tl, w["w"], w["tr"])
+                    if pic: e["img"] = pic; nb += not w.get("img")
                 words.append(e); index.setdefault(w["w"].lower(), tid)
             idx = list(range(len(words))); core = idx[:15]; chest = idx[15:]
             sets = {"course": {"core": core, "chest": chest}, "easy": {"core": core, "chest": []},
@@ -167,8 +169,9 @@ def main():
         S = json.load(open(os.path.join(W, "data", "stufen.json"), encoding="utf-8"))
         for p in S["profiles"]: p["add"] = [a for a in p.get("add", []) if a != "audio"]
         json.dump(S, open(os.path.join(out, "stufen.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-        print(f"{tl}: тем {len(meta)}, слов {sum(m['n'] for m in meta)}, с картинкой {sum(m['img'] for m in meta)}")
+        print(f"{tl}: тем {len(meta)}, слов {sum(m['n'] for m in meta)}, с картинкой {sum(m['img'] for m in meta)} (из общей базы {nb})")
     json.dump(ids, open(idp, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    pic_bank.build()      # картинки новых уроков — в общую базу
 
 
 if __name__ == "__main__":
