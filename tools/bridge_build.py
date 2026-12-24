@@ -26,7 +26,8 @@ def sim(w, uk, ru):
         if len(b) < 3 or len(a) < 3 or n[0] != norm(w)[0]: continue
         best = max(best, difflib.SequenceMatcher(None, a, b).ratio(), difflib.SequenceMatcher(None, norm(w), n).ratio())
     return round(best * 100)
-NOR = set("ship ant less ally git vial very ment ion able or out ring man-made age ate ted ding ling king tic ton rate ring son hood wise ware ant ado pee ness ism ist".split()); NOL = set("bra flu the for tele con pro ant sub per par car pan com imp den cat dis was all off tor rat pen her his mis has can".split())
+NOR = set("ship ant less ally git vial very ment ion able or out ring man-made age ate ted ding ling king tic ton rate ring son hood wise ware ant ado pee ness ism ist lion city let old aldehyde".split()); NOL = set("bra flu the for tele con pro ant sub per par car pan com imp den cat dis was all off tor rat pen her his mis has can".split())
+NOB = set("brandy striped factor singlet threshold blasmusik".split())      # похоже, но не родня
 SOFT = {"-y", "-er", "-or", "-ed", "-al", "-ive", "-ist", "-ism", "-ion", "-ation", "-ity", "-ance", "-ence", "re-", "in-", "im-", "un-", "over-", "under-", "out-", "co-", "inter-", "pre-", "-less", "-able", "-ing", "-ly"}
 st = lambda a, b: {x[:4] for x in re.findall("[а-яіїєґ]{3,}", ((a or "") + " " + (b or "")).lower())}
 def build(tl):
@@ -45,6 +46,7 @@ def build(tl):
     for k, (i, w, art, uk, ru) in W.items():
         b = ART.sub("", w).lower()
         if re.search(r"[/(…]", b) or " " in b: continue
+        if b in NOB: continue
         got = None
         if tl == "de" and art and len(b) >= 7:
             C = []

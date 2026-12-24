@@ -418,7 +418,7 @@
   const wdNum = () => { const c = wdCount(); return c.n > 0 ? `<i class="sb-n">${c.n > 99 ? "99+" : c.n}</i>` : "" };      // число на вкладке «⚡ Слова»
   const wdBtn = () => { const c = wdCount(), w = where(); if (!/^(lesson|lpart)$/.test(w.key)) return ""; const m = location.pathname.match(/\/lessons\/([^/]+)\//), ru_ = lang() === "ru", t = ru_ ? "Слова-спринт: учить слова" : "Слова-спринт: вчити слова";
     const href = BASE + "sprint.html" + (m && /^(lesson|lpart)$/.test(w.key) ? "?l=" + encodeURIComponent(m[1]) : "");
-    return `<a class="sb-wd${c.n > 0 || !c.any ? " glow" : ""}" href="${href}" title="${t}" aria-label="${t}"><span aria-hidden="true">⚡</span>${c.n > 0 ? `<i>${c.n > 99 ? "99+" : c.n}</i>` : ""}</a>` };
+    return `<a class="sb-wd${c.n > 0 || !c.any ? " glow" : ""}" href="${href}" title="${t}" aria-label="${t}"><span aria-hidden="true">⚡</span></a>` };
   addEventListener("sd-wd", () => { const b = bar.querySelector(".sb-wd"); if (b) b.outerHTML = wdBtn(); wdTab() });
   const wdTab = () => { const b = bar.querySelector('.sb-tab[data-k="sprint"]'); if (b) { const n = b.querySelector(".sb-n"); if (n) n.remove(); b.insertAdjacentHTML("beforeend", wdNum()) } };
   addEventListener("storage", e => { if (e.key && e.key.startsWith("sd_wd_")) { const b = bar.querySelector(".sb-wd"); if (b) b.outerHTML = wdBtn(); wdTab() } });

@@ -172,5 +172,15 @@ for tl in ("de", "en"):
             if g and " " not in k and g[0][0] in AX: g.sort(key=lambda e: e[0] in AX); poor += [k] if g[0][0] in AX else []
             if g: ch += r[4] != g[0][0]; r[4:7] = [g[0][0], g[0][3], g[0][4]]
         json.dump(d, open(p, "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
-    print(tl, "примеров в строках пути заменено", ch)
+    up = lambda s: {x[:4] for x in re.findall("[а-яіїєґё]{3,}", s.lower().replace("ё", "е"))}; n2 = {}
+    for lv in ("B2", "C1"):                       # 24.12: верхним уровням — только туда, где примера нет, и только в том же значении
+        p = f"words/data/sprint/{tl}_{lv}.json"; d = json.load(open(p, encoding="utf8"))
+        for r in d["w"]:
+            a, b = up(r[1] + " " + r[2]), up(r[5] + " " + r[6])
+            if tl == "en" and r[4] and r[4] not in OV and len(r) < 8 and " " not in ART.sub("", r[0]) and (not a & b or r[4] in BAD or re.search("нахер|ублюд|сука |дерьм|жоп", r[6].lower())): r[4:7] = ["", "", ""]; n2["снято " + lv] = n2.get("снято " + lv, 0) + 1      # пример из Tatoeba в другом значении или без перевода
+            if r[4] and r[5] and r[6]: continue
+            g = [e for e in out.get(ART.sub("", r[0]).strip().lower(), []) if e[3] and e[4] and (e[5] == "a" or up(r[1] + " " + r[2]) & up(e[3] + " " + e[4]))]
+            if g: g.sort(key=lambda e: {"a": 0, "s": 1, "t": 2}[e[5]]); r[4:7] = [g[0][0], g[0][3], g[0][4]]; n2[lv] = n2.get(lv, 0) + 1
+        json.dump(d, open(p, "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
+    print(tl, "примеров в строках пути заменено", ch, "· верхние уровни дополнены", n2)
 print("слово видно только в чужом выражении:", ", ".join(poor))

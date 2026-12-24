@@ -1,0 +1,68 @@
+# Предложения из уроков (тренажёр тем words/data_lx): украинский перевод был машинным и неверным («Im Mai» → «у майамі») — исправлено вручную 24.12.2026. Формат: предложение | uk | ru. tools/lx_fix.py вписывает их в темы, ex_build.py — в банк примеров
+Das Bad ist links. | Ванна кімната ліворуч. | Ванная слева.
+Der Tisch ist festlich. | Стіл святковий. | Стол праздничный.
+Draußen knallt es laut. | Надворі гучно бахкає. | На улице громко хлопает.
+Beim Bleigießen lachen alle. | Коли ворожать на металі, всі сміються. | Во время гадания на металле все смеются.
+Mach den Drucker an! | Увімкни принтер! | Включи принтер!
+Der Vormieter war nett. | Попередній орендар був приємний. | Прежний жилец был приятный.
+Das Treppenhaus ist sauber. | На сходовій клітці чисто. | В подъезде чисто.
+Ich rufe die Hausverwaltung an. | Я дзвоню в керуючу компанію. | Я звоню в управляющую компанию.
+Ich zahle monatlich. | Я плачу щомісяця. | Я плачу каждый месяц.
+Er ist total verliebt. | Він закоханий по вуха. | Он по уши влюблён.
+Er lehnt sich zurück. | Він відкидається назад. | Он откидывается назад.
+Sie kommt langsam runter. | Вона поступово заспокоюється. | Она постепенно приходит в себя.
+Sport ist mein Ausgleich. | Спорт — це моя розрада. | Спорт — моя отдушина.
+Im Feierabendverkehr steht der Bus. | У годину пік автобус стоїть у заторі. | В час пик автобус стоит в пробке.
+Ich mache mich schick. | Я чепурюся. | Я наряжаюсь.
+Das Buch ist gut. | Книжка добра. | Книга хорошая.
+Die Farbe ist schön. | Колір гарний. | Цвет красивый.
+Das Auto ist blau. | Машина синя. | Машина синяя.
+Der Elternbeitrag ist nicht hoch. | Плата за садочок невисока. | Плата за садик невысокая.
+Die Kinder toben im Garten. | Діти гасають у дворі. | Дети носятся во дворе.
+Die Enkelin kommt am Sonntag. | Онучка приїде в неділю. | Внучка придёт в воскресенье.
+Wir verständigen uns auf Englisch. | Ми порозуміваємося англійською. | Мы объясняемся по-английски.
+Ich war total überwältigt. | Я був цілком приголомшений. | Я был совершенно потрясён.
+Wir buchen einen Pauschalurlaub. | Ми бронюємо пакетний тур. | Мы бронируем пакетный тур.
+Der Tag war erholsam. | За цей день вдалося добре відпочити. | В этот день удалось хорошо отдохнуть.
+Das Haus ist abgelegen. | Будинок стоїть на відшибі. | Дом стоит на отшибе.
+Ich mag keine Hitze. | Я не люблю спеку. | Я не люблю жару.
+Ich komme gut mit ihm aus. | Я добре з ним ладнаю. | Я с ним хорошо лажу.
+Im Mai ist es warm. | У травні тепло. | В мае тепло.
+Ende Mai habe ich Zeit. | Наприкінці травня в мене є час. | В конце мая у меня есть время.
+Ich streichle den Hund. | Я гладжу собаку. | Я глажу собаку.
+Oma ist im Garten. | Бабуся в саду. | Бабушка в саду.
+Das Fell ist weich. | Шерсть м'яка. | Шерсть мягкая.
+Hier habe ich keinen Empfang. | Тут у мене немає зв'язку. | Здесь у меня нет связи.
+Sie will wegziehen. | Вона хоче переїхати звідси. | Она хочет переехать отсюда.
+Ich verstehe mich gut mit Tom. | Я добре ладнаю з Томом. | Я хорошо лажу с Томом.
+Ich bin nicht mit ihm verwandt. | Ми з ним не родичі. | Мы с ним не родственники.
+Ich storniere die Fahrkarte. | Я скасовую квиток. | Я отменяю билет.
+Du wirkst heute müde. | Ти сьогодні маєш втомлений вигляд. | Ты сегодня выглядишь уставшим.
+Ich habe dich sofort erkannt. | Я одразу тебе впізнав. | Я сразу тебя узнал.
+Unsere Lehrerin hat eine tolle Ausstrahlung. | Наша вчителька неймовірно харизматична. | Наша учительница невероятно обаятельна.
+Das Baby ist süß und mollig. | Малюк милий і пухкенький. | Малыш милый и пухленький.
+In der Minibar ist Saft. | У мінібарі є сік. | В мини-баре есть сок.
+Ich brauche Öl. | Мені потрібна олія. | Мне нужно масло.
+Der Film dauert lange. | Фільм довгий. | Фильм идёт долго.
+Der Warentrenner ist grau. | Розділювач товарів сірий. | Разделитель товаров серый.
+Ich zahle kontaktlos. | Я плачу безконтактно. | Я плачу бесконтактно.
+Gegen Lebensmittelverschwendung hilft eine Einkaufsliste. | Не викидати продукти допомагає список покупок. | Не выбрасывать продукты помогает список покупок.
+Wir mieten von privat. | Ми винаймаємо у власника. | Мы снимаем у частного лица.
+Ich will dich kennenlernen. | Я хочу з тобою познайомитися. | Я хочу с тобой познакомиться.
+Look at the menu. | Поглянь у меню. | Посмотри в меню.
+Here's your change. | Ось ваша решта. | Вот ваша сдача.
+Sorry, it's a typo. | Вибач, це друкарська помилка. | Извини, это опечатка.
+I like light green. | Мені подобається світло-зелений. | Мне нравится светло-зелёный.
+The books are on the shelf. | Книжки на полиці. | Книги на полке.
+Put the vase here. | Постав вазу сюди. | Поставь вазу сюда.
+Mom's birthday is in May. | Мамин день народження у травні. | День рождения мамы в мае.
+July is very hot here. | У липні тут дуже спекотно. | Здесь в июле очень жарко.
+It's hot today. | Сьогодні спекотно. | Сегодня жарко.
+I'll ring you tomorrow. | Я подзвоню вам завтра. | Я позвоню вам завтра.
+The baby needs a nap. | Малюкові треба поспати. | Малышу нужно поспать.
+The yard is green in May. | У травні у дворі все зелене. | В мае во дворе всё зелёное.
+Our bathroom has a big mirror. | У нашій ванній велике дзеркало. | В нашей ванной большое зеркало.
+The lamp is in the corner. | Лампа в кутку. | Лампа в углу.
+I'm sending you a PDF. | Я надсилаю вам PDF. | Я отправляю вам PDF.
+His fur is very soft. | У нього дуже м'яка шерсть. | У него очень мягкая шерсть.
+Let's head to the park. | Ходімо до парку. | Пойдём в парк.

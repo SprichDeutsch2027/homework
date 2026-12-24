@@ -17,11 +17,12 @@ def ausdruck(tl):
         out[lv].append([p[0], p[1], p[2], s, a, z - a, p[4], p[5]])
     return out
 def patch(act, tl):
-    kill, move, fix, put, ren = set(), set(), {}, {}, {}
+    kill, move, fix, put, ren, kill2 = set(), set(), {}, {}, {}, set()
     for i, l in enumerate(open(os.path.join(H, "ex", f"path_{tl}.txt"), encoding="utf8"), 1):
         l = l.strip()
         if not l or l[0] == "#": continue
-        if l.startswith("--"): kill |= {x.strip() for x in l[2:].split(";")}
+        if l.startswith("---"): kill2 |= {x.strip() for x in l[3:].split(";")}
+        elif l.startswith("--"): kill |= {x.strip() for x in l[2:].split(";")}
         elif l[0] == "-": move |= {x.strip() for x in l[1:].split(";")}
         elif l[0] == "+": lv, w, uk, ru = [x.strip() for x in l[1:].split(" | ")]; put[w] = (lv, uk, ru)
         elif l[0] == "~": a, b = l[1:].split(" = "); ren[a.strip()] = b.strip()
@@ -61,11 +62,13 @@ def patch(act, tl):
             out.append(r)
             while E and (m - len(E) + 1) * n <= (i + 1) * m: out.append(E.pop(0))
         act[lv] = out + E
+    for lv in ("B2", "C1", "C2"):                       # 24.12: верхние уровни — «--- слово» убрать, «слово = uk | ru» исправить перевод
+        if lv in act: act[lv] = [[r[0], *fix[r[0]]] + r[3:] if r[0] in fix else r for r in act[lv] if r[0] not in kill2]
     return act
 if __name__ == "__main__":
     idx = json.load(open(os.path.join(D, "index.json")))
     for tl in ("de", "en"):
-        act = {lv: json.load(open(os.path.join(D, f"{tl}_{lv}.json"), encoding="utf8"))["w"] for lv in ("0",) + LV + ("B2",)}; old = {k: len(v) for k, v in act.items()}; patch(act, tl)
+        act = {lv: json.load(open(os.path.join(D, f"{tl}_{lv}.json"), encoding="utf8"))["w"] for lv in ("0",) + LV + ("B2", "C1", "C2")}; old = {k: len(v) for k, v in act.items()}; patch(act, tl)
         for lv, rows in act.items():
             json.dump({"tl": tl, "lv": lv, "w": rows}, open(os.path.join(D, f"{tl}_{lv}.json"), "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":")); idx[tl]["a"][lv] = len(rows)
         print(tl, old, "→", idx[tl]["a"], "выражений добавлено", {lv: sum(len(r) > 7 for r in act[lv]) for lv in LV})

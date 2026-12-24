@@ -37,6 +37,23 @@ def mkwords():      # слова пути A1–B1 целиком, с артик�
                 if not os.path.exists(f"{R}/words/audio/{tl}/ex/{h}.mp3"): out.append([h, w, "f"])
         json.dump(out, open(f"{HERE}/exs_list_{tl}w.json", "w"), ensure_ascii=False, separators=(",", ":")); print(tl, "слов:", len(out))
 
+def mkcore():       # 24.12: ядро B2–C1 — слова и выражения без записи (…3w) и предложения, написанные для них (…3)
+    sys.path.insert(0, f"{R}/tools"); from ex_multi import parse
+    for tl, FS in (("de", ("de_5f", "de_5g")), ("en", ("en_5d",))):
+        IX = json.load(open(f"{R}/words/audio/{tl}/index.json")); A = f"{R}/words/audio/{tl}/"; ok = lambda k: k in IX or any(os.path.exists(f"{A}{d}/{cyrb53(k)}.mp3") for d in ("ex", "lex")); S, W = {}, {}
+        for f in FS:
+            for l in open(f"{R}/tools/ex/{f}.txt", encoding="utf8"):
+                if " | " in l and l[0] != "#":
+                    for x in parse(l.strip())[0]: S[vkey(x[1])] = x[1]
+        for lv in ("B2", "C1"):
+            d = json.load(open(f"{R}/words/data/sprint/{tl}_{lv}.json"))
+            for r in d["w"][:d["core"]]:
+                w = re.sub(r"\s*\(.*?\)", "", r[0]).strip(); k = vkey(w); b = ART.sub("", k)
+                if not re.search(r"[/…]|\.\.\.", w) and not ok(k) and not (b != k and ok(b)): W[k] = w
+                if r[4] and tl == "de" and len(r[4].split()) < 15: S.setdefault(vkey(r[4]), r[4])
+        Z = [[cyrb53(k), s, "m" if i % 2 else "f"] for i, (k, s) in enumerate(S.items()) if not ok(k)]; Y = [[cyrb53(k), w, "f"] for k, w in W.items()]
+        for n, L in ((f"{tl}3", Z), (f"{tl}3w", Y)): json.dump(L, open(f"{HERE}/exs_list_{n}.json", "w"), ensure_ascii=False, separators=(",", ":")); print(n, len(L), L[:3])
+
 def index():        # words/audio/<язык>/ex.json — какие записи есть (их ищет say.js)
     for tl in ("de", "en"):
         L = sorted(f[:-4] for f in os.listdir(f"{R}/words/audio/{tl}/ex") if f.endswith(".mp3")) if os.path.isdir(f"{R}/words/audio/{tl}/ex") else []
@@ -65,7 +82,7 @@ def main(lst, i, n, out):
     L = json.load(open(f"{HERE}/exs_list_{lst}.json"))[i::n]; os.makedirs(out, exist_ok=True); wm = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=int(os.environ.get("THREADS", "4"))); t0 = time.time(); rep = []
     for z, (h, text, sx) in enumerate(L):
         f = engine(*VOICES[tl][sx]); best = None; want = norm(text, tl); syl = max(1, len(re.findall(r"[aeiouyäöü]+", text.lower())))
-        for k in range(5 if word else 4):
+        for k in range(9 if lst.endswith("qw") else 5 if word else 4):
             a, sr = f(tts_text(text) + ("." if word and not re.search(r"[.!?]$", text) else "")); a = np.asarray(a, np.float32); idx = np.where(np.abs(a) > .012)[0]
             if len(idx) < sr * .2: continue
             a = a[max(0, idx[0] - int(.04 * sr)):idx[-1] + int(.1 * sr)]; c = tail(a, sr, .16 if word else .24)
@@ -81,4 +98,4 @@ def main(lst, i, n, out):
     json.dump(rep, open(f"{out}/rep_{lst}_{i}.json", "w"), ensure_ascii=False)
 
 if __name__ == "__main__":
-    a = sys.argv[1:]; mklist() if a[0] == "list" else mkwords() if a[0] == "words" else index() if a[0] == "index" else main(a[0], int(a[1]), int(a[2]), a[3])
+    a = sys.argv[1:]; mklist() if a[0] == "list" else mkwords() if a[0] == "words" else mkcore() if a[0] == "core" else index() if a[0] == "index" else main(a[0], int(a[1]), int(a[2]), a[3])
