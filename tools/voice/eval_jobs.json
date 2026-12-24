@@ -1,28 +1,37 @@
 [
  {
-  "name": "t1_en",
-  "tl": "en",
-  "sets": "ef2=51569205796:g3-t1_en_ef2_* em5=51571196615:g3-t1_en_em5",
-  "flags": "--site",
-  "models": "ef2,em5,site",
+  "name": "t1_de_f",
+  "sets": "f2=51569205796:g3-t1_de_f2_*",
+  "flags": "",
+  "models": "f2",
+  "tl": "de",
   "whisper": "large-v3-turbo",
   "check": "1"
  },
  {
-  "name": "t1_de_m",
-  "tl": "de",
-  "sets": "m6=51571196615:g3-t1_de_m6 m4=51569205796:g3-t1_de_m4 m1=51569205796:g3-t1_de_m1 m6p=51571196615:g3-c_de_m6_p",
+  "name": "t1_de_fs",
+  "sets": "f2=51569205796:g3-t1_de_f2_*",
   "flags": "--site",
-  "models": "m6,m4,m1,m6p,site",
+  "models": "site",
+  "tl": "de",
   "whisper": "large-v3-turbo",
   "check": "1"
  },
  {
-  "name": "c_de_w_f1",
-  "tl": "de",
-  "sets": "f1=51564884169:g3-c_de_f1_w",
+  "name": "wB1",
+  "sets": "df2w1=51575034613:g3-wB_df2w_1 df21=51575034613:g3-wB_df2_1",
   "flags": "--words",
-  "models": "f1",
+  "models": "df2w1,df21",
+  "tl": "de",
+  "whisper": "large-v3-turbo",
+  "check": "1"
+ },
+ {
+  "name": "wB2",
+  "sets": "df5=51575034613:g3-wB_df5_*",
+  "flags": "--words --site",
+  "models": "df5,site",
+  "tl": "de",
   "whisper": "large-v3-turbo",
   "check": "1"
  }
