@@ -98,7 +98,7 @@ def plan(tl, n, outdir, only=None, topics=None, mx=None):
 def pack(wavdir, lst, site):
     import soundfile as sf
     import g3_dictor
-    from build import FILTER
+    from build import FILTER_LV; from g3_guard import level as even      # 24.12: ровная громкость вместо loudnorm
     L = json.load(open(lst)); meta = {}
     for f in os.listdir(wavdir):
         if f.startswith("meta_") and f.endswith(".json"): meta.update(json.load(open(os.path.join(wavdir, f))))
@@ -111,8 +111,8 @@ def pack(wavdir, lst, site):
             if len(text.split()) > 2: a, _ = g3_dictor.shape(a, sr, iid[:2], level, v)
             dst = os.path.join(site, rel); os.makedirs(os.path.dirname(dst), exist_ok=True)
             with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
-                sf.write(tmp.name, a, sr)
-                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp.name, "-af", FILTER, "-ac", "1", "-ar", "24000",
+                sf.write(tmp.name, even(a, sr), sr)
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp.name, "-af", FILTER_LV, "-ac", "1", "-ar", "24000",
                                 "-c:a", "libmp3lame", "-b:a", f"{kbps}k", dst], check=True)
             rep["ok"] += 1
         except Exception as e:

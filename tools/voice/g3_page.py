@@ -7,22 +7,30 @@
 import json, os, random, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from build import FILTER
+from build import FILTER, FILTER_LV
 SET = json.load(open(os.path.join(HERE, "g3_set.json")))
 MODELS = os.environ.get("MODELS", "pocket,qwen_cv,qwen_cl,cb").split(",")   # круг 2 (23.12): MODELS=pocket,qwen_cl,v2
 TURN = float(os.environ.get("TURN", "0.45"))   # пауза между репликами диалога, с (дикторы Menschen A2 ≈ 0,9)
 
-def mp3(src, dst):
+def evened(src, td):
+    """24.12: громкость нового голоса — как в боевой озвучке (g3_guard.level), а не loudnorm"""
+    import soundfile as sf
+    from g3_guard import level
+    a, sr = sf.read(src, dtype="float32"); p = os.path.join(td, "lv_" + os.path.basename(src)); sf.write(p, level(a, sr), sr); return p
+
+def mp3(src, dst, lv=False):
+    if lv:
+        with tempfile.TemporaryDirectory() as td: src = evened(src, td); return subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", FILTER_LV, "-ac", "1", "-ar", "24000", "-b:a", "48k", dst], check=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", FILTER, "-ac", "1", "-ar", "24000", "-b:a", "48k", dst], check=True)
 
-def concat(wavs, dst):
+def concat(wavs, dst, lv=False):
     with tempfile.TemporaryDirectory() as td:
         sil = os.path.join(td, "s.wav")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", str(TURN), sil], check=True)
         parts = []
         for i, w in enumerate(wavs):
             p = os.path.join(td, f"{i}.wav")
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", w, "-af", FILTER.replace(",apad=pad_dur=0.1", ""), "-ac", "1", "-ar", "24000", p], check=True)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", evened(w, td) if lv else w, "-af", (FILTER_LV if lv else FILTER).replace(",apad=pad_dur=0.1", ""), "-ac", "1", "-ar", "24000", p], check=True)
             parts += [p, sil]
         lst = os.path.join(td, "l.txt"); open(lst, "w").write("".join(f"file '{p}'\n" for p in parts[:-1]))
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-ac", "1", "-ar", "24000", "-b:a", "48k", dst], check=True)

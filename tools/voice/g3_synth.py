@@ -145,6 +145,19 @@ class Verifier:
 
 BATCH = os.environ.get("BATCH") == "1"
 
+def hint(tl, say):
+    """24.12 (чат): подсказка написания для синтеза (g3_hint.json): «siezen» модель читает с коротким i («sitzen» — слышат 3 распознавателя из 3), «siehzen» — с долгим. Проверка — по настоящему тексту."""
+    import re
+    H = json.load(open(os.path.join(HERE, "g3_hint.json"))).get(tl, {})
+    for w, h in H.items(): say = re.sub(r"(?<!\w)" + re.escape(w) + r"(?!\w)", h, say)
+    return say
+
+def guard(a, sr, tl, v):
+    """24.12 (чат): VOICE=1 — штраф дублю, который по высоте звучит «другим человеком» (g3_guard.py): распознаватели этого не видят (тема 1 EN: мужчина 98 Гц → 241 Гц через реплику)."""
+    if os.environ.get("VOICE") != "1": return 0.0
+    from g3_guard import voice_pen
+    return voice_pen(a, sr, tl, v)
+
 def take_batch(f, ver, tl, text, say, v, takes, extra, tries):
     """24.12 (запуск 09:20): все дубли записи одной пачкой (BATCH=1) — быстрее, чем по очереди, на 17–24 % на запись при большем числе дублей (проба 24.12, Actions 51536904816); turbo 81 против 80 из 90 слов.
     Слова: дубли с хвостом — повтор пачкой (до TRIES раз), оставшиеся хвосты обрезаются. Вопрос «да / нет» без подъёма — ещё EXTRA_Q дублей пачкой.
@@ -173,7 +186,7 @@ def take_batch(f, ver, tl, text, say, v, takes, extra, tries):
     def score(cs):
         nonlocal best
         for a, sr, n_try, cut in cs:
-            per = ver.per(text, a, sr); pers.append(round(per, 3)); allc.append((per, a, sr, n_try, cut))
+            per = ver.per(text, a, sr) + guard(a, sr, tl, v); pers.append(round(per, 3)); allc.append((per, a, sr, n_try, cut))
             if asks: rises.append(round(ver.last_rise, 1))
             if best is None or per < best[0] - 1e-9: best = (per, a, sr, n_try, cut)
     score(cands)
@@ -277,6 +290,7 @@ def main():
         t1 = time.time()
         from build import tts_text      # как на сайте: без кавычек (на ‚…‘ модели обрываются), многоточие и тире — запятая
         say = tts_text(text); say = say + "." if kind in DOT and len(text.split()) == 1 and not say[-1:] in ".!?" else say      # отдельное слово с точкой: без неё Chatterbox «договаривает» чужие слова (23.12: по числу слов, а не по id — у слов набора id «_bw…»)
+        say = hint(tl, say)
         if BATCH and hasattr(f, "batch") and ver:
             try:
                 per, a, sr, n_try, cut, pers, rises = take_batch(f, ver, tl, text, say, v, takes, extra, tries)
@@ -300,7 +314,7 @@ def main():
                   if tl_:
                       from lex import cut_tail
                       a = cut_tail(a, sr, tl_); cut = tl_[0]
-                  per = ver.per(text, a, sr) if ver else 0.0; pers.append(round(per, 3))
+                  per = ver.per(text, a, sr) + guard(a, sr, tl, v) if ver else 0.0; pers.append(round(per, 3))
                   if ver and not word and needs_rise(tl, text): rises.append(round(ver.last_rise, 1))      # подъём в конце каждого дубля
                   if best is None or per < best[0] - 1e-9: best = (per, a, sr, n_try, cut)
                   if per <= (0.0 if word else 0.02): break      # при штрафе за вопрос без подъёма per ≥ 0,10 — дубли продолжаются

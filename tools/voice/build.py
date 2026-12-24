@@ -37,6 +37,9 @@ FILTER = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.0
           "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse,"
           "loudnorm=I=-18:TP=-2:LRA=11,apad=pad_dur=0.1")
 
+# 24.12: для нового голоса — та же обрезка тишины, но громкость выравнивает g3_guard.level() ДО ffmpeg (loudnorm на коротких записях оставлял часть слов на 4–7 дБ тише)
+FILTER_LV = FILTER.replace("loudnorm=I=-18:TP=-2:LRA=11,", "")
+
 def run(tl, sx):
     T = json.load(open(os.path.join(HERE, f"texts_{tl}.json")))
     kind, voice, lang = VOICES[tl][sx]; f = engine(kind, voice, lang)

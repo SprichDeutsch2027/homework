@@ -21,7 +21,7 @@ def main():
         if not all(map(os.path.exists, a + b)): return None
         fb, fa = fid(), fid()
         for src, f in ((b, fb), (a, fa)):
-            dst = os.path.join(page, "a", f + ".mp3"); (concat(src, dst) if len(src) > 1 else mp3(src[0], dst))
+            dst = os.path.join(page, "a", f + ".mp3"); (concat(src, dst, src is a) if len(src) > 1 else mp3(src[0], dst, src is a))
         return fb, fa
     tx = json.load(open(os.path.join(W, "data", "tx", tl, f"T{n:03d}.json")))["texts"]
     xs = [x for x in L if "x" in x[0].split("_t")[1][len(str(n)):len(str(n)) + 1]]; k = 0
