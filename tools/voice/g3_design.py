@@ -24,8 +24,12 @@ def main():
     for i, (a, sr) in enumerate(W):
         x = resample_poly(a, 16000, sr).astype(np.float32); h = " ".join(s.text for s in wm.transcribe(x, language=tl, beam_size=5)[0])
         g = gp.analyse(x.astype(np.float64)); rg = float(np.median([p["rng"] for p in g["phrases"]])) if g and g["phrases"] else 0.0
-        rep.append({"i": i, "wer": round(wer(norm(t), norm(h)), 3), "rng": round(rg, 1), "s": round(len(a) / sr, 1), "heard": h})
-    b = min(rep, key=lambda r: (r["wer"], -r["rng"])); print(json.dumps(rep, ensure_ascii=False), "→", b["i"], flush=True)
+        f0 = float(np.median([p["f0"] for p in g["phrases"]])) if g and g["phrases"] else 0.0
+        rep.append({"i": i, "wer": round(wer(norm(t), norm(h)), 3), "rng": round(rg, 1), "f0": round(f0), "s": round(len(a) / sr, 1), "heard": h})
+    # 24.12 (запуск 12:20): при равном WER — ближе к дикторам Menschen (размах ≈ 10,5 пт, высота ж ≈ 205, м ≈ 122 Гц), а не «чем шире мелодика»: прежнее правило выбирало
+    #   самые возбуждённые, высокие пробы (мужские клоны 140–200 Гц).
+    tgt = {"f": 205.0, "m": 122.0}[v["voice"]]
+    b = min(rep, key=lambda r: (r["wer"], abs(r["rng"] - 10.5) + abs(12 * np.log2(max(r.get("f0", tgt), 1) / tgt)))); print(json.dumps(rep, ensure_ascii=False), "→", b["i"], flush=True)
     for g_ in ("f", "m"):
         shutil.copy(os.path.join(od, f"try_{b['i']}.wav"), os.path.join(od, f"ref_{tl}_{g_}.wav")); open(os.path.join(od, f"ref_{tl}_{g_}.txt"), "w").write(t)
     json.dump(rep, open(os.path.join(od, "design.json"), "w"), ensure_ascii=False, indent=0)

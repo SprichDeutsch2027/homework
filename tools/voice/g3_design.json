@@ -67,10 +67,37 @@
    "voice": "m",
    "tl": "en",
    "instruct": "A professional American voice actor, about 35, playing a natural everyday dialogue in an audio drama: believable, warm, spontaneous, clear articulation without exaggeration. Native speaker of General American English without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise."
+  },
+  "f5": {
+   "voice": "f",
+   "instruct": "A German woman of about 35 with a natural, relaxed, medium-low speaking voice, not high-pitched. She speaks at a normal, fluent everyday pace, like a native talking to a neighbour: unhurried but not slow, calm natural melody, not excited, not theatrical, not reading aloud. Native speaker of standard German (Hochdeutsch) without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise."
+  },
+  "f6": {
+   "voice": "f",
+   "instruct": "A German woman of about 45 with a warm, grounded, slightly low voice. Natural conversational German as people really speak at work or at home: fluent, connected, normal speed, gentle natural ups and downs in melody, no exaggeration, not cheerful-announcer style. Native speaker of standard German (Hochdeutsch) without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise."
+  },
+  "m5": {
+   "voice": "m",
+   "instruct": "A German man of about 40 with a natural, low, relaxed speaking voice (bass-baritone). He speaks fluent everyday German at a normal pace, like a native talking to a colleague: calm, connected, natural melody, not excited, not theatrical, not reading aloud. Native speaker of standard German (Hochdeutsch) without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise."
+  },
+  "m6": {
+   "voice": "m",
+   "instruct": "A German man of about 50 with a deep, warm, steady voice. Natural, fluent conversational German as people really speak, normal speed, calm and friendly, small natural ups and downs in melody, no exaggeration, not an announcer. Native speaker of standard German (Hochdeutsch) without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise."
+  },
+  "ef5": {
+   "voice": "f",
+   "instruct": "An American woman of about 35 with a natural, relaxed, medium-low speaking voice, not high-pitched. She speaks at a normal, fluent everyday pace, like a native talking to a neighbour: unhurried but not slow, calm natural melody, not excited, not theatrical, not reading aloud. Native speaker of General American English without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise.",
+   "tl": "en"
+  },
+  "em5": {
+   "voice": "m",
+   "instruct": "An American man of about 40 with a natural, low, relaxed speaking voice (bass-baritone). He speaks fluent everyday English at a normal pace, like a native talking to a colleague: calm, connected, natural melody, not excited, not theatrical, not reading aloud. Native speaker of General American English without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise.",
+   "tl": "en"
   }
  },
  "ref_text_en": {
   "f": "Hey, I'm so glad you're here! Come on in. Do you want some coffee? I really need one right now, I was up way too early today.",
   "m": "Oh, hi! So, how was your weekend? We went to the lake, and the weather was great. And in the evening we all cooked dinner together."
- }
+ },
+ "_24_12_12": "f5 f6 m5 m6 ef5 em5 — спокойнее и ниже (24.12, 12:20): у первых голосов высота клона мужских 140–200 Гц (дикторы ≈ 122), женских 217–280 (≈ 205); образец выбирается ближе к дикторам по высоте и размаху"
 }

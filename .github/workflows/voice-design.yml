@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        voice: [ef1, ef2, ef4, em1, em2, em4]
+        voice: [f5, f6, m5, m6, ef5, em5]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,7 +38,7 @@ jobs:
           pip install -q qwen-tts soundfile scipy praat-parselmouth faster-whisper
       - name: Голос по описанию
         env: {THREADS: "4", TQDM_DISABLE: "1"}
-        run: timeout 2400 python3 tools/voice/g3_design.py ${{ matrix.voice }} /tmp/out/ref 3
+        run: timeout 2400 python3 tools/voice/g3_design.py ${{ matrix.voice }} /tmp/out/ref 4
       - name: Диалог и фразы
         env: {THREADS: "4", TQDM_DISABLE: "1", TAKES: "3", JUDGE2: phrases}
         run: |
