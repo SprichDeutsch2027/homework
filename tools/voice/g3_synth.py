@@ -152,6 +152,12 @@ def hint(tl, say):
     for w, h in H.items(): say = re.sub(r"(?<!\w)" + re.escape(w) + r"(?!\w)", h, say)
     return say
 
+FULL = r"\b(I|[Yy]ou|[Hh]e|[Ss]he|[Ii]t|[Ww]e|[Tt]hey|[Hh]ere|[Tt]here|[Tt]hat|[Ww]hat|[Ww]ho|[Ww]here) (am|is|are|have|has|will|would)\b"
+def full(say):
+    """24.12 (чат): «I am tired» модель сливает в «I'm tired» во всех 8 дублях из 8 (для A1 это ошибка); с заглавным глаголом («I AM tired») — полностью в 4 из 4. Запасной ход: только если судья не услышал полной формы ни в одном дубле."""
+    import re
+    return re.sub(FULL, lambda m: m.group(1) + " " + m.group(2).upper(), say)
+
 def guard(a, sr, tl, v):
     """24.12 (чат): VOICE=1 — штраф дублю, который по высоте звучит «другим человеком» (g3_guard.py): распознаватели этого не видят (тема 1 EN: мужчина 98 Гц → 241 Гц через реплику)."""
     if os.environ.get("VOICE") != "1": return 0.0
@@ -182,14 +188,17 @@ def take_batch(f, ver, tl, text, say, v, takes, extra, tries):
                     from lex import cut_tail
                     o[0] = cut_tail(o[0], o[1], tl_); o[3] = tl_[0]
         return out
-    cands = gen(nt); pers, rises, best, allc = [], [], None, []
+    cands = gen(nt); pers, rises, best, allc, oks = [], [], None, [], []
     def score(cs):
         nonlocal best
         for a, sr, n_try, cut in cs:
             per = ver.per(text, a, sr) + guard(a, sr, tl, v); pers.append(round(per, 3)); allc.append((per, a, sr, n_try, cut))
             if asks: rises.append(round(ver.last_rise, 1))
+            oks.append(bool(ver.last_ok))
             if best is None or per < best[0] - 1e-9: best = (per, a, sr, n_try, cut)
     score(cands)
+    if tl == "en" and not word and ver.wh and ver.j_phr and not any(oks) and full(say) != say:
+        say = full(say); best = None; score(gen(max(4, nt // 2)))
     if asks and extra and max(rises) < 2.0: score(gen(extra))
     # 24.12 (запуск 12:20): TIE=1 — у фраз при равном PER (≤ лучший + 0,01; так у ≈ 40 % фраз с дублями) брать дубль, чей размах мелодики ближе к дикторам (TIE_RNG, по умолчанию 10,5 пт),
     #   а не первый попавшийся: проверка, не выбирает ли отбор «ровные», безжизненные дубли.
