@@ -146,7 +146,7 @@ class Verifier:
 BATCH = os.environ.get("BATCH") == "1"
 
 def take_batch(f, ver, tl, text, say, v, takes, extra, tries):
-    """24.12 (запуск 09:20): все дубли записи одной пачкой (BATCH=1) — на процессоре пачка почти не дороже одного дубля.
+    """24.12 (запуск 09:20): все дубли записи одной пачкой (BATCH=1) — должно быть быстрее, чем по очереди (проверяется пробой 24.12).
     Слова: дубли с хвостом — повтор пачкой (до TRIES раз), оставшиеся хвосты обрезаются. Вопрос «да / нет» без подъёма — ещё EXTRA_Q дублей пачкой.
     Выбор — как раньше: наименьший PER (+ штраф за вопрос без подъёма, + судья Whisper)."""
     word = len(text.split()) <= 2
@@ -221,7 +221,7 @@ def engine(kind, tl, refs):
                                              ref_text=open(os.path.join(refs, f"ref_{tl}_{v}.txt")).read().strip()) for v in ("f", "m")}
         def f(t, v):
             w, sr = m.generate_voice_clone(text=t, language=QWEN_LANG[tl], voice_clone_prompt=pr[v], max_new_tokens=qcap(t)); return w[0], sr
-        def batch(t, v, n):      # 24.12 (запуск 09:20): n дублей одной пачкой — на процессоре пачка из 2 стоит как 1 дубль (30,6 с против 61,4 с за 2 по очереди)
+        def batch(t, v, n):      # 24.12 (запуск 09:20): n дублей одной пачкой — предварительно быстрее: 30,6 с против 61,4 с за 2 по очереди (один замер, одно слово, длина записей разная, у «по очереди» — разогрев); решает проба j3_bat / lv_*_bat
             w, sr = m.generate_voice_clone(text=[t] * n, language=[QWEN_LANG[tl]] * n, voice_clone_prompt=pr[v] * n, max_new_tokens=qcap(t)); return list(w), sr
         f.batch = batch
         return f, m
