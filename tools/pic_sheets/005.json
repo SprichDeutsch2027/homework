@@ -1,0 +1,172 @@
+{
+ "n": 5,
+ "date": "2026-12-24",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "rennen",
+   "w": "rennen",
+   "tr": {
+    "uk": "бігати, мчати",
+    "ru": "бегать, мчаться"
+   },
+   "ex": "Die Kinder rennen zum Wasser.",
+   "scene": "Kinder rennen über den Strand zum Wasser"
+  },
+  {
+   "tl": "de",
+   "key": "flach",
+   "w": "flach",
+   "tr": {
+    "uk": "мілкий",
+    "ru": "мелкий"
+   },
+   "ex": "Hier ist das Wasser flach.",
+   "scene": "ein kleines Kind steht im See, das Wasser reicht ihm nur bis zu den Knöcheln"
+  },
+  {
+   "tl": "de",
+   "key": "tauchen",
+   "w": "tauchen",
+   "tr": {
+    "uk": "пірнати",
+    "ru": "нырять"
+   },
+   "ex": "Ich tauche gern.",
+   "scene": "ein Mädchen mit Taucherbrille taucht unter Wasser zwischen Fischen"
+  },
+  {
+   "tl": "de",
+   "key": "see",
+   "w": "der See",
+   "tr": {
+    "uk": "озеро",
+    "ru": "озеро"
+   },
+   "ex": "Der See ist heute kalt.",
+   "scene": "ein stiller Bergsee mit Steg und Wald am Ufer"
+  },
+  {
+   "tl": "de",
+   "key": "duschen",
+   "w": "duschen",
+   "tr": {
+    "uk": "приймати душ",
+    "ru": "принимать душ"
+   },
+   "ex": "Ich dusche vor dem Schwimmen.",
+   "scene": "ein Mann steht unter der Dusche, Wasser und Schaum, nur Kopf und Schultern sichtbar"
+  },
+  {
+   "tl": "en",
+   "key": "stop by",
+   "w": "stop by /stɑp baɪ/ (stopped by; stop by a place)",
+   "tr": {
+    "ru": "заскочить, зайти ненадолго",
+    "uk": "заскочити, зайти ненадовго"
+   },
+   "ex": "Stop by after work!",
+   "scene": "eine Frau in Arbeitskleidung steht kurz mit einer Kuchenschachtel an der Haustür ihrer Freundin"
+  },
+  {
+   "tl": "en",
+   "key": "whole family",
+   "w": "the whole family /ðə hoʊl ˈfæməli/",
+   "tr": {
+    "ru": "вся семья",
+    "uk": "вся родина"
+   },
+   "ex": "The whole family came.",
+   "scene": "eine ganze Großfamilie mit Baby, Kindern, Eltern, Großeltern und Hund stellt sich für ein Foto auf"
+  },
+  {
+   "tl": "en",
+   "key": "card",
+   "w": "a card /kɑrd/",
+   "tr": {
+    "ru": "открытка",
+    "uk": "листівка"
+   },
+   "ex": "I wrote a card for Mom.",
+   "scene": "eine Hand klebt ein Herz auf eine bunte gefaltete Grußkarte"
+  },
+  {
+   "tl": "en",
+   "key": "get along with",
+   "w": "get along with /ɡɛt əˈlɔŋ wɪð/ (got along with)",
+   "tr": {
+    "ru": "ладить с кем-то",
+    "uk": "ладнати з кимось"
+   },
+   "ex": "She gets along with her in-laws.",
+   "scene": "eine junge Frau kocht lachend zusammen mit ihrer Schwiegermutter"
+  },
+  {
+   "tl": "en",
+   "key": "raise a glass",
+   "w": "raise a glass /reɪz ə ɡlæs/",
+   "tr": {
+    "ru": "поднять бокал (за кого-то)",
+    "uk": "підняти келих (за когось)"
+   },
+   "ex": "Let's raise a glass to Grandma!",
+   "scene": "mehrere Hände stoßen über einem Festtisch mit Gläsern an, in der Mitte sitzt eine strahlende Großmutter"
+  },
+  {
+   "tl": "en",
+   "key": "relative",
+   "w": "a relative /ˈrɛlətɪv/",
+   "tr": {
+    "ru": "родственник",
+    "uk": "родич"
+   },
+   "ex": "We have relatives in Florida.",
+   "scene": "ein Stammbaum mit kleinen Porträts, ein Porträt ist farbig hervorgehoben"
+  },
+  {
+   "tl": "en",
+   "key": "mother's day",
+   "w": "Mother's Day /ˈmʌðɚz deɪ/",
+   "tr": {
+    "ru": "День матери",
+    "uk": "День матері"
+   },
+   "ex": "I call Mom on Mother's Day.",
+   "scene": "ein Kind überreicht seiner Mutter einen Blumenstrauß und ein gebasteltes Herz"
+  },
+  {
+   "tl": "de",
+   "key": "hell",
+   "w": "hell",
+   "tr": {
+    "uk": "світлий",
+    "ru": "светлый"
+   },
+   "ex": "Das Zimmer ist hell.",
+   "scene": "ein weißes Zimmer mit großen Fenstern, durch die viel Sonnenlicht fällt"
+  },
+  {
+   "tl": "de",
+   "key": "aufzug",
+   "w": "der Aufzug",
+   "tr": {
+    "uk": "ліфт",
+    "ru": "лифт"
+   },
+   "ex": "Der Aufzug ist neu.",
+   "scene": "ein offener Aufzug in einem Hausflur, eine Person drückt den Knopf"
+  },
+  {
+   "tl": "de",
+   "key": "links",
+   "w": "links",
+   "tr": {
+    "uk": "ліворуч",
+    "ru": "слева, налево"
+   },
+   "ex": "Links ist das Bad.",
+   "scene": "eine Weggabelung, ein großer Pfeil und der ausgestreckte Arm einer Person zeigen nach links"
+  }
+ ]
+}

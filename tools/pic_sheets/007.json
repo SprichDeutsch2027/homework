@@ -1,0 +1,172 @@
+{
+ "n": 7,
+ "date": "2026-12-24",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "rohstoff",
+   "w": "der Rohstoff",
+   "tr": {
+    "uk": "сировина",
+    "ru": "сырьё"
+   },
+   "ex": "Für ein Handy braucht man seltene Rohstoffe.",
+   "scene": "ein Bagger lädt Erz in einen Lastwagen, daneben ein Smartphone"
+  },
+  {
+   "tl": "de",
+   "key": "klimawandel",
+   "w": "der Klimawandel",
+   "tr": {
+    "uk": "зміна клімату",
+    "ru": "изменение климата"
+   },
+   "ex": "Durch den Klimawandel gibt es mehr Hitzetage.",
+   "scene": "eine Eisscholle mit Eisbär schmilzt unter heißer Sonne, daneben rissiger trockener Boden"
+  },
+  {
+   "tl": "de",
+   "key": "co₂-ausstoß",
+   "w": "der CO₂-Ausstoß",
+   "tr": {
+    "uk": "викиди CO₂",
+    "ru": "выбросы CO₂"
+   },
+   "ex": "Der Zug hat einen geringeren CO₂-Ausstoß.",
+   "scene": "ein Auto mit dicker grauer Abgaswolke neben einem Zug mit ganz kleiner Wolke"
+  },
+  {
+   "tl": "de",
+   "key": "ökologische fußabdruck",
+   "w": "der ökologische Fußabdruck",
+   "tr": {
+    "uk": "екологічний слід",
+    "ru": "экологический след"
+   },
+   "ex": "Fliegen vergrößert den ökologischen Fußabdruck.",
+   "scene": "ein großer grüner Fußabdruck auf der Erde, darin Flugzeug, Auto, Haus und Steak als kleine Symbole"
+  },
+  {
+   "tl": "de",
+   "key": "lebensmittelverschwendung",
+   "w": "die Lebensmittelverschwendung",
+   "tr": {
+    "uk": "марнування їжі",
+    "ru": "выбрасывание продуктов"
+   },
+   "ex": "Gegen Lebensmittelverschwendung hilft eine Einkaufsliste.",
+   "scene": "eine Person wirft frisches Brot, Obst und Gemüse in den Mülleimer"
+  },
+  {
+   "tl": "de",
+   "key": "billigmode",
+   "w": "die Billigmode",
+   "tr": {
+    "uk": "дешева швидка мода",
+    "ru": "дешёвая быстрая мода"
+   },
+   "ex": "Ein T-Shirt aus der Billigmode hält nicht lange.",
+   "scene": "eine Wühlkiste voller billiger T-Shirts, ein T-Shirt hat ein Loch und lose Fäden"
+  },
+  {
+   "tl": "de",
+   "key": "reparatur",
+   "w": "die Reparatur",
+   "tr": {
+    "uk": "ремонт",
+    "ru": "ремонт"
+   },
+   "ex": "Die Reparatur war billiger als ein neues Gerät.",
+   "scene": "ein Techniker schraubt mit Werkzeug an einer geöffneten Waschmaschine"
+  },
+  {
+   "tl": "de",
+   "key": "langlebigkeit",
+   "w": "die Langlebigkeit",
+   "tr": {
+    "uk": "довговічність",
+    "ru": "долговечность"
+   },
+   "ex": "Beim Kauf achte ich auf Langlebigkeit.",
+   "scene": "ein altes, gut gepflegtes Paar Lederschuhe auf einem Podest, dahinter eine Sanduhr"
+  },
+  {
+   "tl": "de",
+   "key": "vermeiden",
+   "w": "vermeiden",
+   "tr": {
+    "uk": "уникати",
+    "ru": "избегать"
+   },
+   "ex": "Wir versuchen, Plastik zu vermeiden.",
+   "scene": "eine Frau im Laden lehnt eine Plastiktüte mit der Hand ab und zeigt ihren Stoffbeutel"
+  },
+  {
+   "tl": "de",
+   "key": "verschwenden",
+   "w": "verschwenden",
+   "tr": {
+    "uk": "марнувати",
+    "ru": "растрачивать"
+   },
+   "ex": "Man sollte kein Essen verschwenden.",
+   "scene": "ein Wasserhahn läuft voll auf, niemand ist da, Wasser fließt über den Beckenrand"
+  },
+  {
+   "tl": "de",
+   "key": "schonen",
+   "w": "schonen",
+   "tr": {
+    "uk": "берегти",
+    "ru": "беречь"
+   },
+   "ex": "Eine Reparatur schont Rohstoffe.",
+   "scene": "zwei Hände schützen eine kleine Pflanze wie ein Dach"
+  },
+  {
+   "tl": "de",
+   "key": "wiederverwerten",
+   "w": "wiederverwerten",
+   "tr": {
+    "uk": "повторно переробляти",
+    "ru": "повторно перерабатывать"
+   },
+   "ex": "Altglas wird wiederverwertet.",
+   "scene": "leere Glasflaschen gehen in einen Kreislauf aus drei grünen Pfeilen und kommen als neue Gläser heraus"
+  },
+  {
+   "tl": "de",
+   "key": "einen beitrag leisten",
+   "w": "einen Beitrag leisten",
+   "tr": {
+    "uk": "робити внесок",
+    "ru": "вносить вклад"
+   },
+   "ex": "Jeder kann einen Beitrag leisten.",
+   "scene": "viele Menschen setzen je ein Puzzleteil in ein großes Bild der Erde ein"
+  },
+  {
+   "tl": "de",
+   "key": "umsteigen",
+   "w": "umsteigen",
+   "tr": {
+    "ru": "переходить (на другое)",
+    "uk": "пересідати"
+   },
+   "ex": "Viele sind auf die Öffis umgestiegen.",
+   "scene": "ein Mann lässt sein Auto stehen und steigt in eine Straßenbahn"
+  },
+  {
+   "tl": "de",
+   "key": "kundenkarte",
+   "w": "die Kundenkarte",
+   "tr": {
+    "uk": "картка покупця",
+    "ru": "карта покупателя"
+   },
+   "ex": "Haben Sie eine Kundenkarte?",
+   "scene": "eine Kundin zeigt an der Kasse eine bunte Plastikkarte mit Stern-Symbol"
+  }
+ ]
+}

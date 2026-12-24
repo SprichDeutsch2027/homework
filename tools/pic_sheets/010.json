@@ -1,0 +1,172 @@
+{
+ "n": 10,
+ "date": "2026-12-24",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "hausarzt",
+   "w": "der Hausarzt",
+   "tr": {
+    "uk": "сімейний лікар",
+    "ru": "семейный врач"
+   },
+   "ex": "Mein Hausarzt kennt die ganze Familie.",
+   "scene": "ein freundlicher Arzt begrüßt in seiner Praxis eine Familie mit zwei Kindern"
+  },
+  {
+   "tl": "de",
+   "key": "einen termin vereinbaren",
+   "w": "einen Termin vereinbaren (vereinbart",
+   "tr": {
+    "uk": "домовитися про прийом, записатися",
+    "ru": "домовитися про прийом, записатися"
+   },
+   "ex": "Ich möchte einen Termin vereinbaren.",
+   "scene": "eine Frau telefoniert und tippt dabei auf ein Feld in einem leeren Kalenderblatt"
+  },
+  {
+   "tl": "de",
+   "key": "sprechstunde",
+   "w": "die Sprechstunde",
+   "tr": {
+    "uk": "години прийому",
+    "ru": "часы приёма"
+   },
+   "ex": "Die Sprechstunde beginnt um acht.",
+   "scene": "ein Arzt sitzt am Schreibtisch und spricht mit einer Patientin, die Tür steht offen, an der Wand eine Uhr ohne Ziffern"
+  },
+  {
+   "tl": "de",
+   "key": "versichertenkarte",
+   "w": "die Versichertenkarte",
+   "tr": {
+    "uk": "картка медичного страхування",
+    "ru": "карточка медицинского страхования"
+   },
+   "ex": "Haben Sie Ihre Versichertenkarte dabei?",
+   "scene": "eine Patientin reicht an der Anmeldung der Arztpraxis eine Chipkarte über den Tresen"
+  },
+  {
+   "tl": "de",
+   "key": "wartezimmer",
+   "w": "das Wartezimmer",
+   "tr": {
+    "uk": "кімната очікування",
+    "ru": "комната ожидания"
+   },
+   "ex": "Bitte warten Sie im Wartezimmer.",
+   "scene": "mehrere Patienten sitzen auf Stühlen im Wartezimmer und lesen Zeitschriften"
+  },
+  {
+   "tl": "de",
+   "key": "beschwerden",
+   "w": "die Beschwerden (Pl.)",
+   "tr": {
+    "uk": "скарги (на здоров’я)",
+    "ru": "жалобы (на здоровье)"
+   },
+   "ex": "Was für Beschwerden haben Sie?",
+   "scene": "ein Mann hält sich Rücken und Bauch, rote Schmerzpunkte leuchten an Kopf, Rücken und Bauch"
+  },
+  {
+   "tl": "de",
+   "key": "grippe",
+   "w": "die Grippe (nur Sg.)",
+   "tr": {
+    "uk": "грип",
+    "ru": "грипп"
+   },
+   "ex": "Er hat Grippe und liegt im Bett.",
+   "scene": "ein kranker Mann liegt im Bett mit Fieberthermometer, Taschentüchern und Tee"
+  },
+  {
+   "tl": "de",
+   "key": "untersuchen",
+   "w": "untersuchen (untersucht",
+   "tr": {
+    "uk": "оглядати, обстежувати",
+    "ru": "оглядати, обстежувати"
+   },
+   "ex": "Die Ärztin untersucht das Kind.",
+   "scene": "eine Ärztin hört ein Kind mit dem Stethoskop ab"
+  },
+  {
+   "tl": "de",
+   "key": "blutdruck messen",
+   "w": "Blutdruck messen (misst",
+   "tr": {
+    "uk": "міряти тиск",
+    "ru": "міряти тиск"
+   },
+   "ex": "Ich messe jetzt Ihren Blutdruck.",
+   "scene": "eine Ärztin misst einem Mann mit einer Manschette am Oberarm den Blutdruck"
+  },
+  {
+   "tl": "de",
+   "key": "rezept",
+   "w": "das Rezept",
+   "tr": {
+    "uk": "рецепт",
+    "ru": "рецепт"
+   },
+   "ex": "Dieses Medikament gibt es nur mit Rezept.",
+   "scene": "eine Ärztin gibt einem Patienten ein kleines rosa Blatt mit grauen Linien, daneben eine Medizinflasche"
+  },
+  {
+   "tl": "de",
+   "key": "tablette",
+   "w": "die Tablette",
+   "tr": {
+    "uk": "пігулка, таблетка",
+    "ru": "таблетка"
+   },
+   "ex": "Nehmen Sie eine Tablette nach dem Essen.",
+   "scene": "eine Hand hält eine weiße Tablette, daneben ein Glas Wasser"
+  },
+  {
+   "tl": "de",
+   "key": "krankgeschrieben sein",
+   "w": "krankgeschrieben sein",
+   "tr": {
+    "uk": "бути на лікарняному",
+    "ru": "быть на больничном"
+   },
+   "ex": "Ich bin bis Freitag krankgeschrieben.",
+   "scene": "ein Mann mit Schal sitzt mit Tee auf dem Sofa, vor ihm liegt ein gelbes Attest, sein Bürostuhl ist leer"
+  },
+  {
+   "tl": "de",
+   "key": "notfall",
+   "w": "der Notfall",
+   "tr": {
+    "uk": "невідкладний випадок",
+    "ru": "экстренный случай"
+   },
+   "ex": "",
+   "scene": "ein Rettungswagen mit Blaulicht, Sanitäter schieben eine Trage"
+  },
+  {
+   "tl": "de",
+   "key": "absagen",
+   "w": "absagen (sagt ab",
+   "tr": {
+    "uk": "скасувати (прийом)",
+    "ru": "скасувати (прийом)"
+   },
+   "ex": "",
+   "scene": "eine Frau telefoniert mit bedauerndem Gesicht, im Kalender daneben ist ein Tag rot durchgestrichen"
+  },
+  {
+   "tl": "de",
+   "key": "überweisung",
+   "w": "die Überweisung",
+   "tr": {
+    "uk": "направлення (до лікаря)",
+    "ru": "направление (к врачу)"
+   },
+   "ex": "",
+   "scene": "ein Hausarzt gibt einer Patientin ein Blatt, ein Pfeil führt von seiner Tür zu einer Tür mit Augen-Symbol"
+  }
+ ]
+}

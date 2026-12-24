@@ -1,0 +1,172 @@
+{
+ "n": 1,
+ "date": "2026-12-24",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "platz",
+   "w": "der Platz (Platz haben)",
+   "tr": {
+    "uk": "місце",
+    "ru": "место"
+   },
+   "ex": "Wir haben keinen Platz.",
+   "scene": "eine Frau sitzt auf dem Sofa und klopft einladend auf den freien Platz neben sich"
+  },
+  {
+   "tl": "de",
+   "key": "möbel",
+   "w": "die Möbel (nur Plural)",
+   "tr": {
+    "uk": "меблі",
+    "ru": "мебель"
+   },
+   "ex": "Die Möbel sind neu.",
+   "scene": "ein helles Zimmer mit Schrank, Tisch, Stuhl, Sofa und Bett nebeneinander, wie in einem Möbelhaus"
+  },
+  {
+   "tl": "de",
+   "key": "fehlen",
+   "w": "fehlen",
+   "tr": {
+    "uk": "бракувати",
+    "ru": "не хватать"
+   },
+   "ex": "Ein Stuhl fehlt.",
+   "scene": "ein gedeckter Esstisch mit drei Stühlen, an der vierten Seite ein gestrichelter Umriss eines Stuhls"
+  },
+  {
+   "tl": "de",
+   "key": "breit",
+   "w": "breit",
+   "tr": {
+    "uk": "широкий",
+    "ru": "широкий"
+   },
+   "ex": "Das Sofa ist breit.",
+   "scene": "ein sehr breites Sofa, darüber ein langer waagerechter Doppelpfeil"
+  },
+  {
+   "tl": "de",
+   "key": "platz haben",
+   "w": "Platz haben",
+   "tr": {
+    "uk": "мати місце",
+    "ru": "иметь место (быть месту)"
+   },
+   "ex": "Ich habe keinen Platz.",
+   "scene": "eine Frau schiebt einen neuen Sessel in eine große freie Ecke eines Wohnzimmers und lächelt"
+  },
+  {
+   "tl": "de",
+   "key": "kopfkissen",
+   "w": "das Kopfkissen",
+   "tr": {
+    "uk": "подушка (для сну)",
+    "ru": "подушка (для сна)"
+   },
+   "ex": "Das Kopfkissen ist neu.",
+   "scene": "ein weißes Kopfkissen auf einem gemachten Bett, Nahaufnahme"
+  },
+  {
+   "tl": "de",
+   "key": "ins bett gehen",
+   "w": "ins Bett gehen",
+   "tr": {
+    "uk": "лягати спати",
+    "ru": "ложиться спать"
+   },
+   "ex": "Er geht ins Bett.",
+   "scene": "ein müder Mann im Schlafanzug schlägt abends die Bettdecke zurück, Mond im Fenster"
+  },
+  {
+   "tl": "de",
+   "key": "haltestelle",
+   "w": "die Haltestelle",
+   "tr": {
+    "uk": "зупинка",
+    "ru": "остановка"
+   },
+   "ex": "Die Haltestelle ist vor dem Rathaus.",
+   "scene": "Menschen warten an einer Bushaltestelle mit Wartehäuschen"
+  },
+  {
+   "tl": "de",
+   "key": "linie",
+   "w": "die Linie",
+   "tr": {
+    "uk": "лінія, маршрут",
+    "ru": "линия, маршрут"
+   },
+   "ex": "Welche Linie fährt zum Bahnhof?",
+   "scene": "ein stark vereinfachter Netzplan mit drei farbigen Linien und runden Punkten, eine rote Linie leuchtet hervor"
+  },
+  {
+   "tl": "de",
+   "key": "richtung",
+   "w": "die Richtung",
+   "tr": {
+    "uk": "напрямок",
+    "ru": "направление"
+   },
+   "ex": "Der Bus fährt in Richtung Zentrum.",
+   "scene": "ein Bus an einer Straßengabelung, ein großer Pfeil auf der Straße zeigt zur Stadt am Horizont"
+  },
+  {
+   "tl": "de",
+   "key": "fahrplan",
+   "w": "der Fahrplan",
+   "tr": {
+    "uk": "розклад руху",
+    "ru": "расписание движения"
+   },
+   "ex": "Der Fahrplan ist neu.",
+   "scene": "eine Frau an der Haltestelle fährt mit dem Finger über einen Aushang mit einer Tabelle aus leeren Zeilen und einem Bus-Symbol"
+  },
+  {
+   "tl": "de",
+   "key": "fahrkartenautomat",
+   "w": "der Fahrkartenautomat",
+   "tr": {
+    "uk": "автомат із продажу квитків",
+    "ru": "автомат по продаже билетов"
+   },
+   "ex": "Wo ist hier ein Fahrkartenautomat?",
+   "scene": "ein Mann drückt am Bahnhof auf den Bildschirm eines Fahrkartenautomaten, unten kommt ein Ticket heraus"
+  },
+  {
+   "tl": "de",
+   "key": "monatskarte",
+   "w": "die Monatskarte",
+   "tr": {
+    "uk": "місячний проїзний",
+    "ru": "месячный проездной"
+   },
+   "ex": "Meine Monatskarte kostet 49 Euro.",
+   "scene": "eine Hand hält eine Plastikkarte mit Bus-Symbol und kleinem Kalenderblatt-Symbol"
+  },
+  {
+   "tl": "de",
+   "key": "aussteigen",
+   "w": "aussteigen",
+   "tr": {
+    "uk": "виходити (з транспорту)",
+    "ru": "выходить (из транспорта)"
+   },
+   "ex": "Wir steigen hier aus.",
+   "scene": "eine Frau steigt aus der offenen Tür eines Busses auf den Gehweg"
+  },
+  {
+   "tl": "de",
+   "key": "verspätung",
+   "w": "die Verspätung",
+   "tr": {
+    "uk": "запізнення",
+    "ru": "опоздание"
+   },
+   "ex": "Der Bus hat Verspätung.",
+   "scene": "ein genervter Mann am Bahnsteig schaut auf seine Armbanduhr, das Gleis ist leer"
+  }
+ ]
+}

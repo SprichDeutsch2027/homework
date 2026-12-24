@@ -1,0 +1,172 @@
+{
+ "n": 6,
+ "date": "2026-12-24",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "ruhig",
+   "w": "ruhig",
+   "tr": {
+    "uk": "тихий",
+    "ru": "тихий, спокойный"
+   },
+   "ex": "Die Straße ist ruhig.",
+   "scene": "eine leere Straße mit Bäumen, eine Katze schläft auf einer Bank"
+  },
+  {
+   "tl": "de",
+   "key": "eingang",
+   "w": "der Eingang",
+   "tr": {
+    "uk": "вхід",
+    "ru": "вход"
+   },
+   "ex": "Wo ist der Eingang?",
+   "scene": "ein Hauseingang mit Stufen und Vordach, ein Pfeil auf dem Boden führt hinein"
+  },
+  {
+   "tl": "de",
+   "key": "heizung",
+   "w": "die Heizung",
+   "tr": {
+    "uk": "опалення, батарея",
+    "ru": "отопление, батарея"
+   },
+   "ex": "Die Heizung ist warm.",
+   "scene": "ein weißer Heizkörper unter dem Fenster mit aufsteigenden warmen Wellen, eine Katze liegt darauf"
+  },
+  {
+   "tl": "de",
+   "key": "abschließen",
+   "w": "abschließen",
+   "tr": {
+    "uk": "замикати на ключ",
+    "ru": "запирать на ключ"
+   },
+   "ex": "Ich schließe die Tür ab.",
+   "scene": "eine Hand dreht einen Schlüssel im Schloss einer Wohnungstür"
+  },
+  {
+   "tl": "de",
+   "key": "einziehen",
+   "w": "einziehen",
+   "tr": {
+    "uk": "в'їжджати, заселятися",
+    "ru": "въезжать, заселяться"
+   },
+   "ex": "Wir ziehen morgen ein.",
+   "scene": "ein Paar trägt Umzugskartons durch die Tür in eine leere Wohnung"
+  },
+  {
+   "tl": "de",
+   "key": "arbeitszimmer",
+   "w": "das Arbeitszimmer",
+   "tr": {
+    "uk": "кабінет",
+    "ru": "кабинет"
+   },
+   "ex": "Mein Arbeitszimmer ist klein.",
+   "scene": "ein kleines Arbeitszimmer mit Schreibtisch, Laptop, Lampe und Bücherregal"
+  },
+  {
+   "tl": "de",
+   "key": "eng",
+   "w": "eng",
+   "tr": {
+    "uk": "тісний",
+    "ru": "тесный"
+   },
+   "ex": "Der Flur ist eng.",
+   "scene": "ein sehr schmaler Flur, ein Mann zwängt sich seitlich zwischen Wand und Schrank hindurch"
+  },
+  {
+   "tl": "de",
+   "key": "dunkel",
+   "w": "dunkel",
+   "tr": {
+    "uk": "темний",
+    "ru": "тёмный"
+   },
+   "ex": "Der Keller ist dunkel.",
+   "scene": "eine Person geht mit Taschenlampe eine dunkle Kellertreppe hinunter"
+  },
+  {
+   "tl": "de",
+   "key": "konsumverhalten",
+   "w": "das Konsumverhalten",
+   "tr": {
+    "uk": "поведінка споживачів",
+    "ru": "поведение потребителей"
+   },
+   "ex": "Unser Konsumverhalten hat sich stark verändert.",
+   "scene": "links eine Person mit vielen vollen Einkaufstüten, rechts eine Person mit einem einzigen Stoffbeutel, dazwischen ein Pfeil"
+  },
+  {
+   "tl": "de",
+   "key": "verbraucher",
+   "w": "der Verbraucher",
+   "tr": {
+    "uk": "споживач, споживачка",
+    "ru": "потребитель"
+   },
+   "ex": "Viele Verbraucher lesen die Etiketten nicht.",
+   "scene": "eine Kundin im Supermarkt liest prüfend die Rückseite einer Packung"
+  },
+  {
+   "tl": "de",
+   "key": "nachhaltigkeit",
+   "w": "die Nachhaltigkeit",
+   "tr": {
+    "uk": "сталість, екологічність",
+    "ru": "устойчивость, экологичность"
+   },
+   "ex": "Viele Firmen werben mit Nachhaltigkeit.",
+   "scene": "eine Hand hält eine kleine grüne Erdkugel, aus der ein Baum wächst, dahinter Windräder"
+  },
+  {
+   "tl": "de",
+   "key": "wegwerfgesellschaft",
+   "w": "die Wegwerfgesellschaft",
+   "tr": {
+    "uk": "суспільство одноразового споживання",
+    "ru": "общество одноразового потребления"
+   },
+   "ex": "Wir leben in einer Wegwerfgesellschaft.",
+   "scene": "ein riesiger Berg aus Kleidung, Handys und Bechern, davor wirft eine Person noch einen Föhn dazu"
+  },
+  {
+   "tl": "de",
+   "key": "verpackung",
+   "w": "die Verpackung",
+   "tr": {
+    "uk": "упаковка",
+    "ru": "упаковка"
+   },
+   "ex": "Die Gurke steckt in einer Verpackung aus Plastik.",
+   "scene": "eine Gurke, eng in Plastikfolie eingeschweißt"
+  },
+  {
+   "tl": "de",
+   "key": "abfall",
+   "w": "der Abfall",
+   "tr": {
+    "uk": "відходи, сміття",
+    "ru": "отходы, мусор"
+   },
+   "ex": "Beim Einkaufen entsteht viel Abfall.",
+   "scene": "eine überquellende Mülltonne mit Verpackungen und Resten"
+  },
+  {
+   "tl": "de",
+   "key": "mülltrennung",
+   "w": "die Mülltrennung",
+   "tr": {
+    "uk": "сортування сміття",
+    "ru": "раздельный сбор мусора"
+   },
+   "ex": "In Österreich ist Mülltrennung selbstverständlich.",
+   "scene": "eine Frau sortiert Müll in vier Tonnen in verschiedenen Farben"
+  }
+ ]
+}

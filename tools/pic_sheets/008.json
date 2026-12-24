@@ -1,0 +1,172 @@
+{
+ "n": 8,
+ "date": "2026-12-24",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "kontaktlos",
+   "w": "kontaktlos",
+   "tr": {
+    "uk": "безконтактно",
+    "ru": "бесконтактно"
+   },
+   "ex": "Ich zahle kontaktlos.",
+   "scene": "eine Hand hält eine Bankkarte über ein Kartenlesegerät, kleine Funkwellen dazwischen"
+  },
+  {
+   "tl": "de",
+   "key": "abgeben",
+   "w": "abgeben",
+   "tr": {
+    "uk": "здавати",
+    "ru": "сдавать"
+   },
+   "ex": "Ich möchte Flaschen abgeben.",
+   "scene": "ein Mann schiebt leere Pfandflaschen in den Rückgabeautomaten im Supermarkt"
+  },
+  {
+   "tl": "de",
+   "key": "personalleiter",
+   "w": "der Personalleiter",
+   "tr": {
+    "uk": "керівник відділу персоналу",
+    "ru": "руководитель отдела персонала"
+   },
+   "ex": "Ich war Assistentin des Personalleiters.",
+   "scene": "ein Mann im Anzug führt an seinem Schreibtisch ein Bewerbungsgespräch, vor ihm liegen Mappen mit Porträtfotos"
+  },
+  {
+   "tl": "de",
+   "key": "fachberaterin",
+   "w": "die Fachberaterin",
+   "tr": {
+    "uk": "консультантка-фахівчиня",
+    "ru": "консультант-специалист (о женщине)"
+   },
+   "ex": "Ich habe als Fachberaterin angefangen.",
+   "scene": "eine Beraterin mit Headset und Tablet erklärt einem Kunden am Tisch etwas, leere Diagramme daneben"
+  },
+  {
+   "tl": "de",
+   "key": "privatkunden",
+   "w": "die Privatkunden (Pl.)",
+   "tr": {
+    "uk": "приватні клієнти",
+    "ru": "частные клиенты"
+   },
+   "ex": "Ich habe Privatkunden beraten.",
+   "scene": "eine Bankangestellte berät eine Familie in Alltagskleidung am Schalter"
+  },
+  {
+   "tl": "de",
+   "key": "sozialleistungen",
+   "w": "die Sozialleistungen (Pl.)",
+   "tr": {
+    "uk": "соціальні виплати й пільги",
+    "ru": "социальные выплаты и льготы"
+   },
+   "ex": "Ich habe Unterlagen zu Sozialleistungen geprüft.",
+   "scene": "eine Hand reicht einer Familie mit Kind einen Umschlag mit Münzen und einem Herz, dahinter ein Amtsgebäude"
+  },
+  {
+   "tl": "de",
+   "key": "controlling",
+   "w": "das Controlling (nur Singular)",
+   "tr": {
+    "uk": "контролінг",
+    "ru": "контроллинг"
+   },
+   "ex": "Im HR-Controlling habe ich Daten analysiert.",
+   "scene": "eine Analystin prüft mit einer Lupe Balken- und Liniendiagramme auf zwei Bildschirmen"
+  },
+  {
+   "tl": "de",
+   "key": "entscheidungsgrundlage",
+   "w": "die Entscheidungsgrundlage",
+   "tr": {
+    "uk": "основа для рішення",
+    "ru": "основа для решения"
+   },
+   "ex": "Die Zahlen waren eine Entscheidungsgrundlage für die HR-Leitung.",
+   "scene": "eine Chefin steht vor zwei Türen und schaut auf ein Blatt mit Diagrammen, das ihr den Weg zeigt"
+  },
+  {
+   "tl": "de",
+   "key": "reise",
+   "w": "die Reise",
+   "tr": {
+    "uk": "поїздка, подорож",
+    "ru": "поездка, путешествие"
+   },
+   "ex": "Ich habe auch Reisen organisiert.",
+   "scene": "ein Koffer, ein Reisepass ohne Schrift, eine Landkarte und ein kleiner Zug"
+  },
+  {
+   "tl": "de",
+   "key": "allgemein",
+   "w": "allgemein",
+   "tr": {
+    "uk": "загальний, загалом",
+    "ru": "общий, в целом"
+   },
+   "ex": "Ich habe Kunden zu allgemeinen Bankdienstleistungen beraten.",
+   "scene": "ein großer Kreis umschließt viele verschiedene kleine Symbole: Haus, Auto, Buch, Apfel, Uhr ohne Ziffern"
+  },
+  {
+   "tl": "de",
+   "key": "beschweren über",
+   "w": "sich beschweren über + Akk.",
+   "tr": {
+    "uk": "скаржитися на",
+    "ru": "скаржитися на"
+   },
+   "ex": "Sie beschwert sich über den Hund.",
+   "scene": "eine verärgerte Frau spricht mit dem Hausmeister und zeigt auf einen laut bellenden Hund"
+  },
+  {
+   "tl": "de",
+   "key": "runterdrehen",
+   "w": "runterdrehen",
+   "tr": {
+    "uk": "зменшити (гучність)",
+    "ru": "сделать тише"
+   },
+   "ex": "Dreh die Musik runter!",
+   "scene": "eine Hand dreht den Lautstärkeregler einer Musikanlage zurück, die Schallwellen werden kleiner"
+  },
+  {
+   "tl": "de",
+   "key": "flur",
+   "w": "der Flur",
+   "tr": {
+    "uk": "коридор, під'їзд",
+    "ru": "коридор, прихожая"
+   },
+   "ex": "Im Flur ist es dunkel.",
+   "scene": "ein Wohnungsflur mit Garderobe, Schuhen und mehreren Türen"
+  },
+  {
+   "tl": "de",
+   "key": "kinderwagen",
+   "w": "der Kinderwagen",
+   "tr": {
+    "uk": "дитячий візок",
+    "ru": "детская коляска"
+   },
+   "ex": "Der Kinderwagen ist neu.",
+   "scene": "ein moderner Kinderwagen im Park"
+  },
+  {
+   "tl": "de",
+   "key": "fahrradkeller",
+   "w": "der Fahrradkeller",
+   "tr": {
+    "uk": "підвал для велосипедів",
+    "ru": "подвал для велосипедов"
+   },
+   "ex": "Mein Rad steht im Fahrradkeller.",
+   "scene": "viele Fahrräder stehen in Ständern in einem Kellerraum"
+  }
+ ]
+}

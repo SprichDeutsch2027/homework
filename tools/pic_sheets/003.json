@@ -1,0 +1,172 @@
+{
+ "n": 3,
+ "date": "2026-12-24",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "großeltern",
+   "w": "die Großeltern (nur Plural)",
+   "tr": {
+    "uk": "бабуся і дідусь",
+    "ru": "бабушка и дедушка"
+   },
+   "ex": "Die Großeltern wohnen in Bremen.",
+   "scene": "ein Großelternpaar sitzt Arm in Arm auf einer Gartenbank"
+  },
+  {
+   "tl": "de",
+   "key": "feiern",
+   "w": "feiern",
+   "tr": {
+    "uk": "святкувати",
+    "ru": "праздновать"
+   },
+   "ex": "Wir feiern im Garten.",
+   "scene": "fröhliche Menschen feiern im Garten mit Lichterkette, Kuchen und Getränken"
+  },
+  {
+   "tl": "de",
+   "key": "wiedersehen",
+   "w": "sich wiedersehen",
+   "tr": {
+    "uk": "знову побачитися",
+    "ru": "снова увидеться"
+   },
+   "ex": "Wir sehen uns bald wieder.",
+   "scene": "zwei Freunde laufen am Bahnhof mit offenen Armen aufeinander zu"
+  },
+  {
+   "tl": "de",
+   "key": "tanzen",
+   "w": "tanzen",
+   "tr": {
+    "uk": "танцювати",
+    "ru": "танцевать"
+   },
+   "ex": "Tanzt du gern?",
+   "scene": "ein Paar tanzt auf einer Tanzfläche unter bunten Lichtern"
+  },
+  {
+   "tl": "de",
+   "key": "geschenk",
+   "w": "das Geschenk",
+   "tr": {
+    "uk": "подарунок",
+    "ru": "подарок"
+   },
+   "ex": "Das Geschenk ist für Oma.",
+   "scene": "ein großes Geschenk mit roter Schleife"
+  },
+  {
+   "tl": "de",
+   "key": "weit weg wohnen",
+   "w": "weit weg wohnen",
+   "tr": {
+    "uk": "жити далеко",
+    "ru": "жить далеко"
+   },
+   "ex": "Mein Onkel wohnt weit weg.",
+   "scene": "ein kleines Haus auf einem fernen Hügel, davor eine sehr lange kurvige Straße, vorne winkt eine Person"
+  },
+  {
+   "tl": "de",
+   "key": "gut verstehen mit",
+   "w": "sich gut verstehen mit + Dativ",
+   "tr": {
+    "ru": "хорошо ладить с кем-то",
+    "uk": "добре ладнати з кимось"
+   },
+   "ex": "Ich verstehe mich gut mit Tom.",
+   "scene": "zwei junge Männer lachen zusammen auf einer Parkbank, einer legt den Arm um den anderen"
+  },
+  {
+   "tl": "de",
+   "key": "tante",
+   "w": "die Tante",
+   "tr": {
+    "uk": "тітка",
+    "ru": "тётя"
+   },
+   "ex": "Meine Tante ist Lehrerin.",
+   "scene": "eine Frau spielt mit Nichte und Neffe, daneben steht ihr Bruder, der Vater der Kinder"
+  },
+  {
+   "tl": "de",
+   "key": "fest",
+   "w": "das Fest",
+   "tr": {
+    "uk": "свято",
+    "ru": "праздник"
+   },
+   "ex": "Das Fest ist im Garten.",
+   "scene": "ein Straßenfest mit Girlanden, langen Tischen und Musik"
+  },
+  {
+   "tl": "de",
+   "key": "überraschung",
+   "w": "die Überraschung",
+   "tr": {
+    "uk": "сюрприз",
+    "ru": "сюрприз"
+   },
+   "ex": "Das ist eine Überraschung!",
+   "scene": "eine Frau öffnet die Tür, Freunde springen mit Luftballons und Torte hervor"
+  },
+  {
+   "tl": "de",
+   "key": "unterhalten",
+   "w": "sich unterhalten",
+   "tr": {
+    "uk": "розмовляти",
+    "ru": "беседовать"
+   },
+   "ex": "Wir unterhalten uns lange.",
+   "scene": "zwei Frauen unterhalten sich angeregt bei einer Tasse Kaffee, leere Sprechblasen über ihnen"
+  },
+  {
+   "tl": "de",
+   "key": "zusammenkommen",
+   "w": "zusammenkommen",
+   "tr": {
+    "uk": "збиратися разом",
+    "ru": "собираться вместе"
+   },
+   "ex": "Die Familie kommt am Sonntag zusammen.",
+   "scene": "eine Familie kommt aus verschiedenen Richtungen an einem großen Tisch zusammen"
+  },
+  {
+   "tl": "de",
+   "key": "den kontakt pflegen",
+   "w": "den Kontakt pflegen",
+   "tr": {
+    "uk": "підтримувати зв'язок",
+    "ru": "поддерживать связь"
+   },
+   "ex": "Wir pflegen den Kontakt.",
+   "scene": "eine Frau macht einen Videoanruf mit ihrer Freundin, daneben liegen Postkarten und Briefe"
+  },
+  {
+   "tl": "de",
+   "key": "großtante",
+   "w": "die Großtante",
+   "tr": {
+    "uk": "двоюрідна бабуся",
+    "ru": "двоюродная бабушка"
+   },
+   "ex": "Meine Großtante ist achtzig.",
+   "scene": "eine alte elegante Dame mit Hut hält die Hand eines kleinen Jungen, daneben ihre Schwester, die Oma"
+  },
+  {
+   "tl": "de",
+   "key": "urgroßmutter",
+   "w": "die Urgroßmutter",
+   "tr": {
+    "uk": "прабабуся",
+    "ru": "прабабушка"
+   },
+   "ex": "Seine Urgroßmutter war Lehrerin.",
+   "scene": "eine sehr alte Frau im Schaukelstuhl hält ein Baby, hinter ihr stehen Tochter und Enkelin"
+  }
+ ]
+}

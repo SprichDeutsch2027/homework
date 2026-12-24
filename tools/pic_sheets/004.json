@@ -1,0 +1,172 @@
+{
+ "n": 4,
+ "date": "2026-12-24",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "trinkspruch",
+   "w": "der Trinkspruch",
+   "tr": {
+    "uk": "тост",
+    "ru": "тост"
+   },
+   "ex": "Opa kennt viele Trinksprüche.",
+   "scene": "ein Mann steht am Festtisch auf und hebt sein Glas, alle Gäste schauen ihn an"
+  },
+  {
+   "tl": "de",
+   "key": "zusammenhalten",
+   "w": "zusammenhalten",
+   "tr": {
+    "uk": "триматися разом",
+    "ru": "держаться вместе"
+   },
+   "ex": "Wir halten immer zusammen.",
+   "scene": "eine Familie steht im Regen eng zusammen unter einem großen Schirm"
+  },
+  {
+   "tl": "de",
+   "key": "zusatzversicherung",
+   "w": "die Zusatzversicherung",
+   "tr": {
+    "uk": "додаткова страховка",
+    "ru": "дополнительное страхование"
+   },
+   "ex": "Ich habe eine Zusatzversicherung für die Zähne.",
+   "scene": "ein großer blauer Schutzschild mit einem Pluszeichen, daneben ein Zahn und eine Brille"
+  },
+  {
+   "tl": "de",
+   "key": "hausratversicherung",
+   "w": "die Hausratversicherung",
+   "tr": {
+    "uk": "страхування домашнього майна",
+    "ru": "страхование домашнего имущества"
+   },
+   "ex": "Die Hausratversicherung zahlt nach dem Einbruch.",
+   "scene": "ein großer Schirm schützt Sofa, Fernseher, Fahrrad und Laptop vor Regen"
+  },
+  {
+   "tl": "de",
+   "key": "haftpflichtversicherung",
+   "w": "die Haftpflichtversicherung",
+   "tr": {
+    "uk": "страхування цивільної відповідальності",
+    "ru": "страхование ответственности"
+   },
+   "ex": "Ohne Haftpflichtversicherung zahlst du alles selbst.",
+   "scene": "ein Junge hat mit dem Ball eine Fensterscheibe zerbrochen, sein Vater reicht dem Nachbarn ein Dokument mit Schutzschild-Symbol"
+  },
+  {
+   "tl": "de",
+   "key": "zuzahlung",
+   "w": "die Zuzahlung",
+   "tr": {
+    "uk": "доплата",
+    "ru": "доплата"
+   },
+   "ex": "Die Zuzahlung kostet fünf Euro.",
+   "scene": "in der Apotheke legt ein Mann neben sein Rezept noch einige Münzen auf den Tresen"
+  },
+  {
+   "tl": "de",
+   "key": "familienversichert",
+   "w": "familienversichert",
+   "tr": {
+    "uk": "застрахований через сім'ю",
+    "ru": "застрахованный через семью"
+   },
+   "ex": "Mein Bruder ist familienversichert.",
+   "scene": "ein großer Schutzschild, dahinter stehen Mutter, Vater und zwei Kinder"
+  },
+  {
+   "tl": "de",
+   "key": "bonusprogramm",
+   "w": "das Bonusprogramm",
+   "tr": {
+    "uk": "бонусна програма",
+    "ru": "бонусная программа"
+   },
+   "ex": "Das Bonusprogramm ist kostenlos.",
+   "scene": "eine joggende Frau, neben ihr sammeln sich goldene Sterne auf einer Punktekarte, daneben ein kleines Geschenk"
+  },
+  {
+   "tl": "de",
+   "key": "bescheinigung",
+   "w": "die Bescheinigung",
+   "tr": {
+    "uk": "довідка",
+    "ru": "справка"
+   },
+   "ex": "Ich brauche eine Bescheinigung vom Verein.",
+   "scene": "eine Hand überreicht ein Blatt mit rundem Stempel und Unterschriftslinie"
+  },
+  {
+   "tl": "de",
+   "key": "absichern",
+   "w": "sich absichern",
+   "tr": {
+    "uk": "підстрахуватися",
+    "ru": "подстраховаться"
+   },
+   "ex": "Ich will mich gut absichern.",
+   "scene": "ein Radfahrer setzt vor der Fahrt Helm und Knieschützer auf"
+  },
+  {
+   "tl": "de",
+   "key": "formular",
+   "w": "das Formular",
+   "tr": {
+    "uk": "бланк, формуляр",
+    "ru": "бланк, формуляр"
+   },
+   "ex": "Das Formular ist auf dem Tisch.",
+   "scene": "ein Formular mit leeren Feldern und Kästchen auf einem Tisch, daneben ein Kugelschreiber"
+  },
+  {
+   "tl": "de",
+   "key": "kaputt machen",
+   "w": "kaputt machen",
+   "tr": {
+    "uk": "зламати, розбити",
+    "ru": "сломать, разбить"
+   },
+   "ex": "Der Hund macht alles kaputt.",
+   "scene": "ein Hund steht neben einer zerbrochenen Vase und einem zerrissenen Kissen"
+  },
+  {
+   "tl": "de",
+   "key": "bademeister",
+   "w": "der Bademeister",
+   "tr": {
+    "uk": "рятувальник у басейні",
+    "ru": "спасатель в бассейне"
+   },
+   "ex": "Der Bademeister sitzt am Becken.",
+   "scene": "ein Bademeister mit Trillerpfeife sitzt auf einem Hochstuhl am Schwimmbecken"
+  },
+  {
+   "tl": "de",
+   "key": "schatten",
+   "w": "der Schatten",
+   "tr": {
+    "uk": "тінь",
+    "ru": "тень"
+   },
+   "ex": "Wir liegen im Schatten.",
+   "scene": "eine Familie liegt auf einer Decke im Schatten eines großen Baumes, ringsum pralle Sonne"
+  },
+  {
+   "tl": "de",
+   "key": "springen",
+   "w": "springen",
+   "tr": {
+    "uk": "стрибати",
+    "ru": "прыгать"
+   },
+   "ex": "Er springt ins Wasser.",
+   "scene": "ein Junge springt vom Sprungbrett ins Wasser"
+  }
+ ]
+}

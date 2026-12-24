@@ -1,0 +1,172 @@
+{
+ "n": 9,
+ "date": "2026-12-24",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "rücksicht nehmen auf",
+   "w": "Rücksicht nehmen auf + Akk.",
+   "tr": {
+    "uk": "зважати на інших",
+    "ru": "зважати на інших"
+   },
+   "ex": "Wir nehmen Rücksicht auf die Kinder.",
+   "scene": "ein Mann schließt leise die Tür und legt den Finger an die Lippen, weil im Zimmer Kinder schlafen"
+  },
+  {
+   "tl": "de",
+   "key": "waschmaschine",
+   "w": "die Waschmaschine",
+   "tr": {
+    "uk": "пральна машина",
+    "ru": "стиральная машина"
+   },
+   "ex": "Die Waschmaschine ist laut.",
+   "scene": "eine Waschmaschine mit Wäsche und Schaum in der Trommel"
+  },
+  {
+   "tl": "de",
+   "key": "aushang",
+   "w": "der Aushang",
+   "tr": {
+    "uk": "оголошення (на дошці)",
+    "ru": "объявление (на доске)"
+   },
+   "ex": "Hast du den Aushang gelesen?",
+   "scene": "eine Pinnwand im Treppenhaus mit einem angehefteten Blatt mit grauen Linien, eine Nachbarin liest es"
+  },
+  {
+   "tl": "de",
+   "key": "bohrmaschine",
+   "w": "die Bohrmaschine",
+   "tr": {
+    "uk": "дриль",
+    "ru": "дрель"
+   },
+   "ex": "Leihst du mir deine Bohrmaschine?",
+   "scene": "eine Hand hält eine Bohrmaschine und bohrt ein Loch in die Wand"
+  },
+  {
+   "tl": "de",
+   "key": "grillverbot",
+   "w": "das Grillverbot",
+   "tr": {
+    "uk": "заборона гриля",
+    "ru": "запрет на гриль"
+   },
+   "ex": "Im Hof gilt ein Grillverbot.",
+   "scene": "ein rotes rundes Verbotsschild, darin ein durchgestrichener Grill, dahinter ein Innenhof"
+  },
+  {
+   "tl": "de",
+   "key": "ohrstöpsel",
+   "w": "die Ohrstöpsel (Plural; der Ohrstöpsel)",
+   "tr": {
+    "uk": "беруші",
+    "ru": "беруши"
+   },
+   "ex": "Ich schlafe mit Ohrstöpseln.",
+   "scene": "eine Frau steckt sich im Bett gelbe Ohrstöpsel in die Ohren"
+  },
+  {
+   "tl": "de",
+   "key": "gemeinschaftsraum",
+   "w": "der Gemeinschaftsraum",
+   "tr": {
+    "uk": "спільне приміщення",
+    "ru": "общее помещение"
+   },
+   "ex": "Wir feiern im Gemeinschaftsraum.",
+   "scene": "Nachbarn sitzen zusammen in einem großen Raum mit Tischen, Sofa und Tischkicker"
+  },
+  {
+   "tl": "de",
+   "key": "flugmodus",
+   "w": "der Flugmodus (nur Sg.)",
+   "tr": {
+    "uk": "режим польоту",
+    "ru": "режим полёта"
+   },
+   "ex": "Im Kino schalte ich den Flugmodus ein.",
+   "scene": "ein Smartphone, auf dem Bildschirm nur ein großes Flugzeug-Symbol"
+  },
+  {
+   "tl": "de",
+   "key": "nachbuchen",
+   "w": "nachbuchen",
+   "tr": {
+    "uk": "докупити (пакет)",
+    "ru": "докупить (пакет)"
+   },
+   "ex": "Ich buche ein Gigabyte nach.",
+   "scene": "ein fast leerer Datenbalken auf dem Smartphone wird mit einem Pluszeichen wieder aufgefüllt"
+  },
+  {
+   "tl": "de",
+   "key": "benachrichtigung",
+   "w": "die Benachrichtigung",
+   "tr": {
+    "uk": "сповіщення",
+    "ru": "уведомление"
+   },
+   "ex": "Die Benachrichtigung ist laut.",
+   "scene": "ein Smartphone mit einem Glocken-Symbol und rotem Punkt vibriert auf dem Tisch"
+  },
+  {
+   "tl": "de",
+   "key": "entsperren",
+   "w": "entsperren",
+   "tr": {
+    "uk": "розблокувати",
+    "ru": "разблокировать"
+   },
+   "ex": "Ich entsperre das Handy.",
+   "scene": "ein Daumen liegt auf dem Fingerabdrucksensor eines Smartphones, auf dem Bildschirm öffnet sich ein Schloss"
+  },
+  {
+   "tl": "de",
+   "key": "stromsparmodus",
+   "w": "der Stromsparmodus (nur Sg.)",
+   "tr": {
+    "uk": "режим енергозбереження",
+    "ru": "режим энергосбережения"
+   },
+   "ex": "Der Stromsparmodus ist an.",
+   "scene": "ein Smartphone mit einer fast leeren Batterie und einem grünen Blatt darauf"
+  },
+  {
+   "tl": "de",
+   "key": "drosseln",
+   "w": "drosseln",
+   "tr": {
+    "uk": "сповільнювати (швидкість)",
+    "ru": "замедлять (скорость)"
+   },
+   "ex": "Der Anbieter drosselt das Internet.",
+   "scene": "eine Schnecke trägt ein WLAN-Symbol, daneben ein Tachometer ohne Zahlen mit der Nadel ganz links"
+  },
+  {
+   "tl": "de",
+   "key": "datenvolumen",
+   "w": "das Datenvolumen (nur Sg.)",
+   "tr": {
+    "uk": "обсяг трафіку",
+    "ru": "объём трафика"
+   },
+   "ex": "Mein Datenvolumen ist klein.",
+   "scene": "ein durchsichtiger Tank in Smartphone-Form, zur Hälfte mit blauen Datenwürfeln gefüllt"
+  },
+  {
+   "tl": "de",
+   "key": "prepaid-karte",
+   "w": "die Prepaid-Karte",
+   "tr": {
+    "uk": "картка з передоплатою",
+    "ru": "карта с предоплатой"
+   },
+   "ex": "Ich habe eine Prepaid-Karte.",
+   "scene": "eine SIM-Karte neben einem kleinen Stapel Münzen und einem Smartphone"
+  }
+ ]
+}

@@ -4,6 +4,9 @@
 
   python3 tools/pic_bank.py build                       # words/data/bank.json: слово → картинка (уроки, темы 1–6, свои листы)
   python3 tools/pic_bank.py need [--n 15] [--json]      # очередь: слова тренажёра из уроков без картинки (новые уроки первыми)
+  python3 tools/pic_bank.py batch --sheets 10           # tools/pic_sheets/NNN.json: 15 слов на лист, сцены (scene) вписать
+  python3 tools/pic_bank.py page --out page.html        # страница с запросами для преподавателя (незаконченные листы)
+  python3 tools/pic_bank.py take 7 ЛИСТ.png [--bad 3,9] # готовый лист № 7 → карточки в базу; плохие вернутся в очередь
   python3 tools/pic_bank.py cut ЛИСТ.jpg ЛИСТ.json       # нарезать лист; ЛИСТ.json = [{"tl","key","w","tr","bad":true?}, …] по рядам
   python3 tools/pic_bank.py find de "das Regal" "eng"   # есть ли картинка (код 1 — чего-то нет)
   python3 tools/pic_bank.py collage de СЛОВА.txt --out collage.jpg [--cols 5]   # коллаж урока из базы, с подписями (строка = слово)
@@ -70,10 +73,28 @@ def build():
     save(b); print(f"база: +{n}; de {len(b['de'])}, en {len(b['en'])} слов"); return b
 
 
+SH = os.path.join(ROOT, "tools", "pic_sheets")
+
+
+def sheets():
+    return [json.load(open(f, encoding="utf-8")) for f in sorted(glob.glob(os.path.join(SH, "*.json")))]
+
+
+def sput(s): json.dump(s, open(os.path.join(SH, f"{s['n']:03d}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def fresh():
+    """Уроки последних 3 дней без домашнего: их слова получат картинки из своего коллажа, рисовать рано."""
+    import datetime
+    d = (datetime.date.today() - datetime.timedelta(days=3)).isoformat()
+    return {l["slug"] for l in json.load(open(os.path.join(ROOT, "lessons.json"), encoding="utf-8")) if not l.get("hw") and l.get("date", "") >= d}
+
+
 def need():
-    b = load(); out = []; seen = set()
+    b = load(); out = []; seen = {(i["tl"], i["key"]) for s in sheets() if not s["done"] for i in s["items"]}; new = fresh()
     for d, tl in (("data_lx", "de"), ("data_lx_en", "en")):
         for t in topics(d):
+            if set(t.get("lx", [])) & new: continue
             date = max([re.sub(r".*?(\d{4}-\d\d-\d\d)$", r"\1", s) for s in t.get("lx", [])] or [""])
             for w in t["words"]:
                 if not w.get("tr") or w.get("img") or look(b, tl, w["w"], w["tr"]): continue      # без tr — слово показано в другой теме
@@ -92,14 +113,16 @@ def cut(sheet, spec, cols=5):
     """Режет по светлым линиям между миниатюрами; поля листа не мешают."""
     import numpy as np
     from PIL import Image
-    im = Image.open(sheet).convert("RGB"); L = json.load(open(spec, encoding="utf-8")); rows = -(-len(L) // cols)
+    im = Image.open(sheet).convert("RGB")
+    if im.width != 1800: im = im.resize((1800, round(im.height * 1800 / im.width)), Image.LANCZOS)      # карточка ≈ 300 px
+    L = json.load(open(spec, encoding="utf-8")) if isinstance(spec, str) else spec; rows = -(-len(L) // cols)
     g = np.asarray(im.convert("L")).astype(float); H, Wd = g.shape
     def lines(axis, n, size):
         med = np.median(g, axis=axis); light = (g > 246).mean(axis=axis); step = size / n; res = [0]
         for i in range(1, n):
             c = int(i * step); r = int(step * .14); best = None
             for x in range(c - r, c + r):           # тонкая серая линия: темнее соседей с обеих сторон
-                dk = min(med[max(0, x - 5)], med[min(size - 1, x + 5)]) - med[x]
+                dk = min(med[max(0, x - 7)], med[min(size - 1, x + 7)]) - med[x]
                 if dk > 6 and (best is None or dk > best[0]): best = (dk, x)
             if best: res.append(best[1]); continue
             seg = light[c - r:c + r]; w = np.where(seg >= seg.max() - .01)[0]      # линии нет — середина самой белой полосы
@@ -108,7 +131,7 @@ def cut(sheet, spec, cols=5):
     X, Y = lines(0, cols, Wd), lines(1, rows, H); b = load(); done = 0
     for i, s in enumerate(L):
         if s.get("bad"): continue
-        x, y = i % cols, i // cols; m = 7
+        x, y = i % cols, i // cols; m = 9
         c = im.crop((X[x] + m, Y[y] + m, X[x + 1] - m, Y[y + 1] - m))
         a = np.asarray(c.convert("L")); my = np.where((a < 243).mean(1) > .01)[0]; mx = np.where((a < 243).mean(0) > .01)[0]
         if len(my) and len(mx): c = c.crop((mx[0], my[0], mx[-1] + 1, my[-1] + 1))
@@ -119,13 +142,51 @@ def cut(sheet, spec, cols=5):
         while os.path.exists(os.path.join(W, rel)): rel = f"img/bank/{s['tl']}/{fname(s['key'])}_{j}.webp"; j += 1
         os.makedirs(os.path.dirname(os.path.join(W, rel)), exist_ok=True); c.save(os.path.join(W, rel), "WEBP", quality=80)
         add(b, s["tl"], s["w"], s["tr"], rel, "gemini"); s["img"] = rel; done += 1
-    save(b); json.dump(L, open(spec, "w", encoding="utf-8"), ensure_ascii=False, indent=1); print(f"карточек: {done} из {len(L)}")
+    save(b)
+    if isinstance(spec, str): json.dump(L, open(spec, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"карточек: {done} из {len(L)}")
+
+
+def batch(n):
+    """Новые листы из очереди; сцены (поле scene) вписывает Claude."""
+    q = need(); k = max([s["n"] for s in sheets()] or [0]); import datetime; made = []
+    for i in range(n):
+        part = q[i * 15:(i + 1) * 15]
+        if len(part) < 15: break
+        made.append({"n": k + 1 + i, "date": datetime.date.today().isoformat(), "done": False,
+              "items": [{"tl": x["tl"], "key": x["key"], "w": x["w"], "tr": x["tr"], "ex": re.sub("</?u>", "", x["ex"]), "scene": ""} for x in part]})
+    os.makedirs(SH, exist_ok=True)
+    for s in made: sput(s)
+    print("новые листы:", [s["n"] for s in made]); return made
+
+
+def prompt(s):
+    sc = [f"({i + 1}) {x['scene']}" for i, x in enumerate(s["items"])]
+    return ("Erstelle ein Bild im Querformat 16:9: genau 15 gleich große quadratische Miniaturen in einem exakten Raster, 3 Reihen mit je 5. Einheitlicher freundlicher, moderner Illustrationsstil "
+            "mit klaren Farben. Jede Miniatur ist ein eigenes quadratisches Bild mit farbigem Hintergrund, ringsum gleich breiter weißer Rand, dazwischen dünne gerade hellgraue Trennlinien. "
+            "Absolut kein Text, keine Buchstaben, keine Zahlen, keine Logos, keine Überschrift, keine Beschriftung. "
+            + " ".join(f"Reihe {r + 1}: " + "; ".join(sc[r * 5:r * 5 + 5]) + "." for r in range(3)))
+
+
+def page(out):
+    """Страница для преподавателя: невыполненные листы с кнопкой «Копировать»."""
+    S = [s for s in sheets() if not s["done"]]
+    D = [{"n": s["n"], "p": prompt(s), "w": [re.sub(r"\s*(/[^/]*/|\(.*)", "", x["w"]).strip() + " — " + (x["tr"].get("ru") or "").split(";")[0] for x in s["items"]]} for s in S]
+    h = open(os.path.join(ROOT, "tools", "pic_sheets", "page.html"), encoding="utf-8").read()
+    open(out, "w", encoding="utf-8").write(h.replace("/*DATA*/[]", json.dumps(D, ensure_ascii=False).replace("</", "<\\/")).replace("{{LEFT}}", str(len(need())))); print(out, "листов:", len(D))
+
+
+def take(n, img, bad):
+    """Готовый лист от преподавателя: нарезать, отметить выполненным; плохие карточки (номера) возвращаются в очередь."""
+    s = json.load(open(os.path.join(SH, f"{n:03d}.json"), encoding="utf-8"))
+    for i, x in enumerate(s["items"]): x["bad"] = (i + 1) in bad
+    cut(img, s["items"]); s["done"] = True; sput(s)
 
 
 def contact(specs, out):
     """Контактный лист для проверки глазами: карточка + слово."""
     from PIL import Image, ImageDraw, ImageFont
-    L = [s for p in specs for s in json.load(open(p, encoding="utf-8")) if s.get("img")]; rows = -(-len(L) // 5)
+    L = [s for p in specs for j in [json.load(open(p, encoding="utf-8"))] for s in (j["items"] if isinstance(j, dict) else j) if s.get("img")]; rows = -(-len(L) // 5)
     im = Image.new("RGB", (5 * 250, rows * 262), "#777"); d = ImageDraw.Draw(im); f = ImageFont.truetype(os.path.join(ROOT, "fonts", "pdf", "Onest-Regular.ttf"), 15)
     for i, s in enumerate(L):
         x, y = i % 5 * 250, i // 5 * 262; p = Image.open(os.path.join(W, s["img"])); p.thumbnail((240, 232)); im.paste(p, (x + 5, y + 4)); d.text((x + 6, y + 239), s["key"][:30], font=f, fill="white")
@@ -174,6 +235,9 @@ if __name__ == "__main__":
     a = S.add_parser("collage"); a.add_argument("tl"); a.add_argument("words"); a.add_argument("--out", default="collage.jpg"); a.add_argument("--cols", type=int, default=5)
     a = S.add_parser("contact"); a.add_argument("specs", nargs="+"); a.add_argument("--out", default="contact.jpg")
     a = S.add_parser("drop"); a.add_argument("paths", nargs="+")
+    a = S.add_parser("batch"); a.add_argument("--sheets", type=int, default=10)
+    a = S.add_parser("page"); a.add_argument("--out", default="page.html")
+    a = S.add_parser("take"); a.add_argument("n", type=int); a.add_argument("img"); a.add_argument("--bad", default="")
     o = P.parse_args()
     if o.c == "build": build()
     elif o.c == "need":
@@ -181,6 +245,9 @@ if __name__ == "__main__":
         if o.json: print(json.dumps(r, ensure_ascii=False, indent=1))
         else: print(f"в очереди: {len(q)} (de {sum(x['tl'] == 'de' for x in q)}, en {sum(x['tl'] == 'en' for x in q)})"); [print(f"{x['tl']} · {x['w']} — {x['tr'].get('ru')} · {x['ex']} · [{x['theme']}, {x['lvl']}]") for x in (r if o.n else [])]
     elif o.c == "cut": cut(o.sheet, o.spec, o.cols)
+    elif o.c == "batch": batch(o.sheets)
+    elif o.c == "page": page(o.out)
+    elif o.c == "take": take(o.n, o.img, {int(x) for x in o.bad.split(",") if x})
     elif o.c == "contact": contact(o.specs, o.out)
     elif o.c == "drop": drop(o.paths)
     elif o.c == "find":

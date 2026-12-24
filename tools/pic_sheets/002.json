@@ -1,0 +1,172 @@
+{
+ "n": 2,
+ "date": "2026-12-24",
+ "done": false,
+ "items": [
+  {
+   "tl": "de",
+   "key": "gleis",
+   "w": "das Gleis",
+   "tr": {
+    "uk": "колія",
+    "ru": "путь (на вокзале)"
+   },
+   "ex": "Der Zug steht auf Gleis 7.",
+   "scene": "leere Bahnschienen neben einem Bahnsteig, von vorne gesehen"
+  },
+  {
+   "tl": "de",
+   "key": "anzeigetafel",
+   "w": "die Anzeigetafel",
+   "tr": {
+    "uk": "інформаційне табло",
+    "ru": "информационное табло"
+   },
+   "ex": "Die Anzeigetafel hängt über dem Eingang.",
+   "scene": "eine große schwarze Anzeigetafel hängt in einer Bahnhofshalle, darauf nur leuchtende Balken, Reisende schauen hinauf"
+  },
+  {
+   "tl": "de",
+   "key": "durchsage",
+   "w": "die Durchsage",
+   "tr": {
+    "uk": "оголошення через гучномовець",
+    "ru": "объявление по громкой связи"
+   },
+   "ex": "Hast du die Durchsage gehört?",
+   "scene": "ein Lautsprecher am Bahnhof mit Schallwellen, darunter horchen Reisende auf"
+  },
+  {
+   "tl": "de",
+   "key": "direkt",
+   "w": "direkt",
+   "tr": {
+    "uk": "прямо, без пересадки",
+    "ru": "прямо, без пересадки"
+   },
+   "ex": "Der Zug fährt direkt nach Bonn.",
+   "scene": "zwei Städte, verbunden durch eine einzige gerade Bahnlinie mit fahrendem Zug, ohne Halt dazwischen"
+  },
+  {
+   "tl": "de",
+   "key": "gültig",
+   "w": "gültig",
+   "tr": {
+    "uk": "дійсний",
+    "ru": "действительный"
+   },
+   "ex": "Das Ticket ist heute gültig.",
+   "scene": "ein Ticket mit großem grünem Häkchen"
+  },
+  {
+   "tl": "de",
+   "key": "endstation",
+   "w": "die Endstation",
+   "tr": {
+    "uk": "кінцева зупинка",
+    "ru": "конечная остановка"
+   },
+   "ex": "Wir fahren bis zur Endstation.",
+   "scene": "eine leere Straßenbahn steht am Ende der Schienen vor einem Prellbock, der letzte Fahrgast geht weg"
+  },
+  {
+   "tl": "de",
+   "key": "kontrollieren",
+   "w": "kontrollieren",
+   "tr": {
+    "uk": "перевіряти",
+    "ru": "проверять"
+   },
+   "ex": "Der Mann kontrolliert die Tickets.",
+   "scene": "ein Kontrolleur in Uniform prüft im Zug das Ticket einer Frau"
+  },
+  {
+   "tl": "de",
+   "key": "anschluss",
+   "w": "der Anschluss",
+   "tr": {
+    "uk": "пересадка, стиковка",
+    "ru": "пересадка, стыковка"
+   },
+   "ex": "Ich habe in Köln Anschluss nach Bonn.",
+   "scene": "eine Frau mit Rucksack eilt über den Bahnsteig von einem Zug zum gegenüber wartenden Zug"
+  },
+  {
+   "tl": "de",
+   "key": "strafe",
+   "w": "die Strafe",
+   "tr": {
+    "uk": "штраф, покарання",
+    "ru": "штраф, наказание"
+   },
+   "ex": "Ohne Ticket zahlt man eine Strafe.",
+   "scene": "ein Kontrolleur überreicht einem verlegenen Fahrgast ohne Ticket einen Zettel, der Mann holt Geldscheine heraus"
+  },
+  {
+   "tl": "de",
+   "key": "renoviert",
+   "w": "renoviert",
+   "tr": {
+    "ru": "отремонтированный, после ремонта",
+    "uk": "відремонтований"
+   },
+   "ex": "Die Wohnung ist frisch renoviert.",
+   "scene": "ein frisch gestrichenes helles Zimmer, Farbrolle und Eimer stehen in der Ecke, alles glänzt"
+  },
+  {
+   "tl": "de",
+   "key": "garage",
+   "w": "die Garage",
+   "tr": {
+    "ru": "гараж",
+    "uk": "гараж"
+   },
+   "ex": "Das Auto steht in der Garage.",
+   "scene": "ein Auto steht in einer offenen Garage neben einem Haus"
+  },
+  {
+   "tl": "de",
+   "key": "von privat",
+   "w": "von privat",
+   "tr": {
+    "ru": "от частного лица, без посредника",
+    "uk": "від власника"
+   },
+   "ex": "Wir mieten von privat.",
+   "scene": "ein älteres Paar übergibt vor seiner Haustür einer jungen Frau direkt die Schlüssel, Handschlag"
+  },
+  {
+   "tl": "de",
+   "key": "verwandten",
+   "w": "die Verwandten (nur Plural)",
+   "tr": {
+    "uk": "родичі",
+    "ru": "родственники"
+   },
+   "ex": "Alle Verwandten kommen zu uns.",
+   "scene": "viele Verwandte verschiedener Generationen begrüßen sich vor einem Haus"
+  },
+  {
+   "tl": "de",
+   "key": "oma",
+   "w": "die Oma",
+   "tr": {
+    "uk": "бабуся",
+    "ru": "бабушка"
+   },
+   "ex": "Meine Oma backt gern.",
+   "scene": "eine freundliche Großmutter mit grauem Haar und Schürze hält ein Backblech mit Keksen"
+  },
+  {
+   "tl": "de",
+   "key": "opa",
+   "w": "der Opa",
+   "tr": {
+    "uk": "дідусь",
+    "ru": "дедушка"
+   },
+   "ex": "Mein Opa liest viel.",
+   "scene": "ein freundlicher Großvater mit weißem Bart und Brille liest im Sessel ein Buch"
+  }
+ ]
+}
