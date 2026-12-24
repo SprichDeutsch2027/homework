@@ -1,0 +1,59 @@
+# Варианты записей для слабых и недостающих слов (tools/voice/best.py redo). Запуск — правка tools/voice/redo_run.txt в ветке feat/…: [[вид, язык, частей]…]; на сайт не пишет, итог — артефакты redo-<вид>-<язык>-<часть>.
+name: Лучшая озвучка — варианты
+on:
+  push:
+    branches: ["feat/**"]
+    paths: [tools/voice/redo_run.txt]
+permissions:
+  contents: read
+concurrency:
+  group: voice-redo-${{ github.sha }}
+  cancel-in-progress: true
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.p.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/voice/redo_run.txt
+          sparse-checkout-cone-mode: false
+      - id: p
+        run: echo "jobs=$(python3 -c 'import json;print(json.dumps([dict(k=k,tl=t,n=n,i=i) for k,t,n in json.load(open("tools/voice/redo_run.txt")) for i in range(n)]))')" >> "$GITHUB_OUTPUT"
+  make:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: tools/voice/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Зависимости
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox espeak-ng
+          if [ ${{ matrix.k }} = qwen ]; then pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu; pip install -q qwen-tts; else pip install -q torch --index-url https://download.pytorch.org/whl/cpu; pip install -q pocket-tts transformers; fi
+          pip install -q faster-whisper phonemizer num2words jellyfish numpy scipy soundfile
+      - name: Варианты
+        env:
+          THREADS: "4"
+          TQDM_DISABLE: "1"
+        run: |
+          CAP=$([ ${{ matrix.k }} = qwen ] && echo 10 || echo 150)
+          for k in $(seq 1 80); do timeout 2400 python3 tools/voice/best.py redo ${{ matrix.k }} ${{ matrix.tl }} ${{ matrix.i }} ${{ matrix.n }} /tmp/out $CAP && break; free -g | sed -n 2p; sleep 5; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: redo-${{ matrix.k }}-${{ matrix.tl }}-${{ matrix.i }}
+          path: /tmp/out/
+          if-no-files-found: ignore
+          retention-days: 10

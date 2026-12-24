@@ -4,6 +4,9 @@
    python3 tools/voice/best.py listen de 0 10 OUT  → часть 0 из 10: OUT/listen_de_0.json — оценка каждой записи (Ear.judge)
 «Уши» независимы: 1) Whisper small (не то → large-v3-turbo) — какое слово слышно; 2) распознаватель звуков wav2vec2-espeak: gop — насколько ожидаемые звуки хуже того, что он слышит
 (на звук; 0 — идеально), нет «подсказки по смыслу», как у Whisper; 3) измерения: темп, лишний звук в конце, обрыв в начале и в конце, громкость.
+   python3 tools/voice/best.py redo pocket de 0 8 OUT [N] → варианты для очереди best_queue_<язык>.json [[файл, текст, f|m]…]: OUT/<вид>/<имя>~<голос><дубль>.mp3 + redo_<вид>_<язык>_<i>.json; qwen — новый голос v5 (клон описанного голоса)
+     N — не больше N записей за процесс (у qwen растёт память); готовые пропускаются, код возврата 3 — «ещё не всё».
+Цена записи — cost(): не то слово у большого Whisper — дороже всего, потом у small, потом нечёткие звуки (gop), лишний звук, темп. Меньше — лучше.
 GitHub Actions: .github/workflows/voice-best.yml, запуск — правка tools/voice/best_run.txt в ветке feat/…; на сайт ничего не пишет."""
 import difflib, glob, json, os, re, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(HERE, "..", ".."); sys.path.insert(0, HERE)
@@ -82,7 +85,59 @@ def listen(tl, i, n, out):
         except Exception as e: O[f] = {"t": w, "err": str(e)[:200]}
         if z % 100 == 99 or z == len(L) - 1: json.dump(O, open(f"{out}/listen_{tl}_{i}.json", "w"), ensure_ascii=False); print(tl, i, z + 1, round(time.time() - t0), "с; к большому Whisper", sum("s2" in x for x in O.values()), flush=True)
 
+def cost(o):
+    if o.get("mute") or o.get("err"): return 99
+    s1, s2 = o["s1"], o.get("s2", 1.0); r = o["rate"]
+    return round((.5 + 4 * (1 - s2) if s2 < .97 else 0) + (.25 + 1.5 * (1 - s1) if s1 < .97 else 0) + .35 * max(0, min(o["gop"], 6)) + (.8 if o["tail"] else 0) + .25 * max(0, r - 7.5, 1.8 - r), 3)
+
+def redo(kind, tl, i, n, out, cap=0):
+    import numpy as np, scipy.signal as ss, soundfile as sf
+    from build import FILTER
+    L = json.load(open(f"{HERE}/best_queue_{tl}.json"))[i::n]; od = f"{out}/{kind}"; os.makedirs(od, exist_ok=True); jp = f"{out}/redo_{kind}_{tl}_{i}.json"; O = json.load(open(jp)) if os.path.exists(jp) else {}
+    todo = [x for x in L if x[0] not in O]; print(kind, tl, i, "записей", len(L), "осталось", len(todo), flush=True)
+    if not todo: return 0
+    th = int(os.environ.get("THREADS", "4")); E = Ear(tl, th); t0 = time.time()
+    if kind == "pocket":
+        from build import engine; VO = {"de": {"f": ["alba", "estelle"], "m": ["juergen", "charles"]}, "en": {"f": ["eve", "mary"], "m": ["michael", "george"]}}[tl]
+        def gen(t, sx, w):
+            for v in VO[sx]:
+                f = engine("pocket", v, "german_24l" if tl == "de" else "english")
+                for k in range(6 if w else 4): yield v, *f(t + ("" if t[-1:] in ".!?" or k % 3 == 2 else "."))
+    else:
+        import torch; torch.set_num_threads(th)
+        from qwen_tts import Qwen3TTSModel
+        m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-0.6B-Base", device_map="cpu", dtype=torch.float32); RF = f"{HERE}/g3_ref/v5/ref_{tl}_"; LG = {"de": "German", "en": "English"}[tl]
+        PR = {v: m.create_voice_clone_prompt(ref_audio=f"{RF}{v}.wav", ref_text=open(f"{RF}{v}.txt").read().strip()) for v in {x[2] for x in todo[:cap or None]}}
+        def gen(t, sx, w):
+            t = t if t[-1:] in ".!?" else t + "."; k = 5 if w else 3
+            ws, sr = m.generate_voice_clone(text=[t] * k, language=[LG] * k, voice_clone_prompt=PR[sx] * k, max_new_tokens=int(12.5 * (len(t) / 8 + 2)))
+            for a in ws: yield "v5", a, sr
+    for z, (f, text, sx) in enumerate(todo[:cap or None]):
+        w = len(text.split()) < 4; C = []; say = tts_text(re.sub(r"\s*/\s*", ", ", re.sub(r"\s*\([^)]*\.\)", "", text)))
+        try:
+            for v, a, sr in gen(say, sx, w):
+                a = np.asarray(a, np.float32).squeeze(); idx = np.where(np.abs(a) > .012)[0]
+                if len(idx) < sr * .15: continue
+                a = a[max(0, idx[0] - int(.04 * sr)):idx[-1] + int(.1 * sr)]; c = tail(a, sr, .16) if w else None
+                if c: a = a[:int(c * sr)].copy(); q = int(.03 * sr); a[-q:] *= np.linspace(1, 0, q)
+                x = ss.resample_poly(a, 16000, sr).astype(np.float32); E.big = False; o = E.judge(x, say); C.append([cost(o), v, a, sr, o])
+                if kind == "pocket" and w and sum(y[0] < .12 for y in C) >= 3: break
+        except Exception as e: print("ОШИБКА", f, text, e, flush=True)
+        C.sort(key=lambda y: y[0]); K = []
+        for y in C[:3]:      # трёх лучших слушает и большой Whisper — уже готовый mp3
+            nm = f"{od}/{f.replace('/', '_')[:-4]}~{y[1]}{len(K)}.mp3"; sf.write("/tmp/_c.wav", y[2], y[3]); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "/tmp/_c.wav", "-af", FILTER, "-ac", "1", "-ar", "24000", "-c:a", "libmp3lame", "-b:a", "48k", nm], check=True)
+            E.big = True; a = E.load(nm); o = E.judge(a, say)
+            if "s2" not in o:
+                if not E.wb:
+                    from faster_whisper import WhisperModel; E.wb = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8", cpu_threads=th)
+                o["w2"] = E.hear(E.wb, a); o["s2"] = round(E.same(o["w2"], say), 3)
+            K.append([cost(o), y[1], os.path.basename(nm), o])
+        O[f] = {"t": text, "c": sorted(K, key=lambda y: y[0]), "n": len(C)}; json.dump(O, open(jp, "w"), ensure_ascii=False)
+        if z % 5 == 4: print(kind, tl, i, z + 1, round(time.time() - t0), "с", flush=True)
+    return 3 if cap and len(todo) > cap else 0
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "map": mkmap()
+    if a[0] == "redo": sys.exit(redo(a[1], a[2], int(a[3]), int(a[4]), a[5], int(a[6]) if len(a) > 6 else 0))
     if a[0] == "listen": listen(a[1], int(a[2]), int(a[3]), a[4])
