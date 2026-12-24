@@ -91,7 +91,10 @@ class Verifier:
         # Проба 23.12: при выборе по одному распознавателю звуков между двумя прогонами 8 из 79 слов «починились» и 7 «сломались» (по Whisper).
         # Оценивать такие дубли — другим распознавателем (Whisper large-v3-turbo), не тем, что выбирал.
         self.wh = None; self.last_ok = None
-        if os.environ.get("JUDGE2") == "whisper":
+        # 24.12 (запуск 03:20): JUDGE2=phrases — судья только у фраз (> 2 слов): в теме 1 EN клон v4 говорил «I'm tired» вместо «I am tired» (A1!) и путал имена (Amir → Emir);
+        #   распознаватель звуков штрафует пропуск одного звука слабо (PER +0,06), Whisper — за целое слово. У слов судья в EN вредил (24.12, turbo 71 против 75 из 80).
+        self.j_words = os.environ.get("JUDGE2") == "whisper"
+        if os.environ.get("JUDGE2") in ("whisper", "phrases"):
             from faster_whisper import WhisperModel
             self.wh = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=THREADS)
     def judge2(self, text, x16):
@@ -112,7 +115,7 @@ class Verifier:
         if len(text.split()) <= 2:
             v = self.db.get(text) or self.db.get(text.lower())
             ipas = ([str(z) for z in v] if isinstance(v, list) else [str(v)]) if v else [self.p.ref_ipa(self.tl, text).replace(" ", "")]
-            return self.g.score(self.tl, ipas, heard)[0][0] + (self.judge2(text, x) if self.wh else 0.0)
+            return self.g.score(self.tl, ipas, heard)[0][0] + (self.judge2(text, x) if self.wh and self.j_words else 0.0)
         r = self.p.seq(self.tl, self.p.ref_ipa(self.tl, text)); h = self.p.seq(self.tl, heard.replace(" ", ""))
         per = self.g.lev(r, h) / max(1, len(r))
         if needs_rise(self.tl, text):          # 23.12: вопрос «да / нет» без подъёма в конце — штраф (как 0,10 PER), дубль с подъёмом лучше

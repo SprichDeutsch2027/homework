@@ -5,7 +5,7 @@
 #   Эталон espeak сам ошибается (Souterrain…), но одинаково для всех моделей — сравнение моделей между собой честное.
 # Порог «ошибка в слове» — 95-й процентиль калибровки Г2: DE 0,50, EN 0,60. Хвост — tail() (звук после паузы ≥ 0,2 с в конце), у фраз — только если
 #   распознаватель без последнего куска совпадает с текстом не хуже (как в g2_phrase_tails.py).
-import argparse, json, os, sys
+import argparse, json, os, re, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..", "..")
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -29,7 +29,7 @@ def main():
             for iid, it in meta.items():
                 if iid.startswith("_") or "error" in it: continue
                 wav = load16(os.path.join(a.out, m, iid + ".wav")); heard = rec.phones(np.concatenate([wav, Z]))
-                kind = "w" if iid.split("_")[1].lstrip("b")[0] == "w" else "p"   # слово (w, bw) / фраза и реплика
+                kind = "w" if re.match(r"(b?w|t\d+w)", iid.split("_")[1]) else "p"   # слово (w, bw, слова темы t<N>w — 24.12) / фраза и реплика
                 row = {"model": m, "tl": tl, "id": iid, "text": it["text"], "voice": it["voice"], "dur": round(len(wav) / 16000, 2),
                        "synth_s": it.get("synth_s"), "heard": heard}
                 t = tail(wav)
@@ -56,7 +56,7 @@ def main():
         for tl in ("de", "en"):
             R = [r for r in rows if r["model"] == m and r["tl"] == tl]
             if not R: continue
-            W_ = [r for r in R if r["id"].split("_")[1].lstrip("b")[0] == "w"]; P = [r for r in R if r not in W_]
+            W_ = [r for r in R if re.match(r"(b?w|t\d+w)", r["id"].split("_")[1])]; P = [r for r in R if r not in W_]
             sp = [r["synth_s"] / r["dur"] for r in R if r.get("synth_s") and r["dur"]]
             lines.append(f"| {m} | {tl} | {np.mean([r['per'] for r in W_]):.3f} | {sum(r['bad'] for r in W_)}/{len(W_)} | {np.mean([r['per'] for r in P]):.3f} | "
                          f"{sum(r['has_tail'] for r in R)}/{len(R)} | {np.median(sp):.1f} |")
