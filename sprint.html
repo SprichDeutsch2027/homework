@@ -125,7 +125,7 @@ document.getElementById("wlC").onclick=()=>window.siteCab&&window.siteCab.open()
 <script src="brain.js?v=2" defer></script>
 <script src="mem.js?v=2" defer></script>
 <script src="groza.js?v=5" defer></script>
-<script src="forge.js?v=1" defer></script>
+<script src="forge.js?v=2" defer></script>
 <script src="today.js?v=1" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
@@ -620,7 +620,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ---------- 🔥 Кузня (forge.js) и ☀ «Сьогодні» (today.js), 24.12.2026 ---------- */
   const sayRdy = async () => { let r; do { r = READY; await r } while (r !== READY); await Promise.race([SiteSay.ready(tl), new Promise(x => setTimeout(x, 2500))]) }, goHome = () => { drawHome(); window.dispatchEvent(new Event("sd-wd")) };
-  if (window.SdForge) SdForge.init({ S: () => S, tl: () => tl, ru, esc, save, nrm, play, speak: s => SiteSay.say(s, { tl }), audio: audioOn, stop: () => SiteSay.stop(), ready: sayRdy, home: goHome, bump: () => { S.day[dayKey()] = (S.day[dayKey()] || 0) + 1 } });
+  if (window.SdForge) SdForge.init({ S: () => S, tl: () => tl, ru, esc, save, nrm, play, speak: s => SiteSay.say(s, { tl }), audio: audioOn, stop: () => SiteSay.stop(), ready: sayRdy, base: async () => { let r; do { r = READY; await r } while (r !== READY) }, home: goHome, bump: () => { S.day[dayKey()] = (S.day[dayKey()] || 0) + 1 } });
   if (window.SdToday) SdToday.init({ S: () => S, tl: () => tl, ru, esc, save, day: () => dayKey(), ready: sayRdy, home: goHome, audio: audioOn, streak: () => streak(), info: k => INFO.get(k), okEx: k => !!okEx(k), known: isKn, isDue: k => isDue(S.w[k]), due: () => dueList().map(x => x[0]).filter(k => okEx(k)), voc: () => ((jp(LS("sd_voc_" + tl), {}) || {}).log || []).slice(-1)[0],
     fresh: async n => { await ensureLevel(); const own = [...new Set(LSN.slice().sort((a, b) => b.at - a.at).slice(0, 3).flatMap(x => x.ks).concat(order.board, order.basket))].filter(k => okEx(k) && !isKn(k)); return { own: own.slice(0, n), path: newOnes(n + own.length + 60).filter(k => !own.includes(k) && !SVC.has(INFO.get(k).w.toLowerCase())).slice(0, Math.max(0, n - own.length)) } }, level: lv => { S.goal.lv = lv; S.goal.set = 1; save(); return boot() } });
 
