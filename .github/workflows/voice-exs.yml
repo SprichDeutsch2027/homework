@@ -17,14 +17,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { tl: de3, n: 2, i: 0 }
-          - { tl: de3, n: 2, i: 1 }
-          - { tl: de3w, n: 3, i: 0 }
-          - { tl: de3w, n: 3, i: 1 }
-          - { tl: de3w, n: 3, i: 2 }
-          - { tl: en3, n: 1, i: 0 }
-          - { tl: en3w, n: 2, i: 0 }
-          - { tl: en3w, n: 2, i: 1 }
+          - { tl: deqw, n: 3, i: 0 }
+          - { tl: deqw, n: 3, i: 1 }
+          - { tl: deqw, n: 3, i: 2 }
+          - { tl: enqw, n: 1, i: 0 }
     steps:
       - uses: actions/checkout@v4
         with:

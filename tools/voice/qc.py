@@ -60,7 +60,7 @@ def main(tl, i, n, out):
 def merge(d):
     O = {}
     for tl in ("de", "en"):
-        A = sorted(x for p in glob.glob(f"{d}/**/qc_{tl}_*.json", recursive=True) for x in json.load(open(p))); O[tl] = {x[0]: x[1:] for x in A}; Q = [[x[0].split("/")[1][:-4], x[1], "f"] for x in A if x[0].startswith("lex/")]
+        A = sorted(x for p in glob.glob(f"{d}/**/qc_{tl}_*.json", recursive=True) for x in json.load(open(p))); O[tl] = {x[0]: x[1:] for x in A}; Q = [[cyrb53(vkey(x[1])), x[1], "f"] for x in A if x[5] != "темп" or x[4] < 1.3 or x[4] > 11.2]      # запись словаря — на место старой, запись темы — в ex/ (она главнее)
         json.dump(Q, open(f"{HERE}/exs_list_{tl}qw.json", "w"), ensure_ascii=False, separators=(",", ":")); print(tl, "подозрительных", len(A), "на переозвучку", len(Q))
     json.dump(O, open(f"{HERE}/qc_bad.json", "w"), ensure_ascii=False, separators=(",", ":"))
 if __name__ == "__main__":
