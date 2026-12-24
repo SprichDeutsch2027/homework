@@ -55,13 +55,25 @@ WQ = {"de": r"^(?:(?:aus|um|mit|in|von|für|bei|nach|auf|an|zu|seit|bis|über|ab
 V1 = {"de": r"^\w+ (ich|du|er|sie|es|wir|ihr|man)\b", "en": r"^\w+ (i|you|he|she|it|we|they)\b"}      # «Weißt du, wo …?» — вопрос «да / нет»
 LEAD = {"de": r"^(und|aber|also|ah|oh|na|ach|ja|okay|sag mal|oder) ", "en": r"^(and|but|so|oh|well|okay|or) "}
 
+ALT = {"de": r"\boder\b", "en": r"\bor\b"}
+EMB = {"de": r"^(weißt du|wissen sie|weißt du noch|kannst du mir sagen|können sie mir sagen|könnten sie mir sagen|hast du eine ahnung|haben sie eine ahnung)\b[^?]*,\s*(wer|wen|wem|was|wo|wohin|woher|wann|warum|wie|welch\w*|ob|womit|wofür|worauf|worüber)\b",
+       "en": r"^(do you know|could you tell me|can you tell me|would you tell me|have you any idea|do you have any idea|any idea)\b[^?]*\b(who|whom|whose|what|where|when|why|how|which|whether|if)\b"}
+
 def needs_rise(tl, text):
     """вопрос «да / нет» — в конце голос должен подниматься. Вопрос с вопросительным словом — нет, даже если слово не первое:
     «Entschuldigung, wie spät ist es?», «Lea fragt: „Wie heißt du?“», «Aus welchem Land …?» (23.12 вечером; раньше они считались «да / нет»)."""
     import re
     q = re.split(r"(?<=[.!?])[„“\"‚‘']*\s+", text.strip())[-1].strip("„“”\"‚‘»« ")
     if not q.endswith("?") or re.search(r", (oder|nicht|ja|right)\?$", q.lower()): return False
+    head = re.split(r":\s*", q.lower())[0] if ":" in q else ""
     q = re.split(r":\s*", q)[-1].strip("„“”\"‚‘»« ").lower().replace("’", "'")
+    if os.environ.get("RISE_OLD") != "1":
+        # 24.12 (запуск 09:20): вопрос-выбор («Groß oder klein?», «Is it B or P?») — по правилам языка голос в конце ПАДАЕТ (подъём — на первом варианте);
+        # косвенный вопрос («Wissen Sie, wann der Zug abfährt?», «Could you tell me which …?») — допустимы оба хода. Штраф за «нет подъёма» им не нужен.
+        # Тексты тем: DE 4 + 14 из 117 вопросов «да / нет», EN 10 + 0 из 144. RISE_OLD=1 — прежнее правило (для сравнения).
+        if re.search(ALT[tl], q): return False
+        if re.match(EMB[tl], q): return False
+        if head and re.match(WQ[tl], head.strip("„“”\"‚‘»« ")): return False      # «Was ist das: Glück oder …?»
     parts = [x.strip() for x in re.split(r"[,–—…]\s*", q) if x.strip()]
     for i, c in enumerate(parts):
         while re.match(LEAD[tl], c): c = re.sub(LEAD[tl], "", c, count=1)
