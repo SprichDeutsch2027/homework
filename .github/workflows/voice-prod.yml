@@ -11,8 +11,10 @@ on:
     paths: [tools/voice/prod_run.txt]
 permissions:
   contents: read
+# 24.12, 19:20: группа = группе идущего запуска тем (51595960186) — новый запуск ждёт его окончания и не занимает лишние машины (предел 20 на всё, сайту нужны свои).
+# Ждать может только один запуск: новый push этого файла заменит ожидающий. После 51595960186 можно вернуть общую группу «voice-prod».
 concurrency:
-  group: voice-prod-${{ github.run_id }}
+  group: voice-prod-51595960186
   cancel-in-progress: false
 jobs:
   plan:
