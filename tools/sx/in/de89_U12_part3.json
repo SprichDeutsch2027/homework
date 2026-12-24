@@ -1,0 +1,20 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de89_U12_part3_0",
+   "s": "„Ich warte schon eine Stunde.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de89_U12_part3_1",
+   "s": "„Naja, heute Abend tritt eine fantastische Band auf.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de89_U12_part3_2",
+   "s": "Ich habe zwei Eintrittskarten.",
+   "src": "part3.html"
+  }
+ ]
+}
