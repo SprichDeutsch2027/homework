@@ -143,6 +143,43 @@ class Verifier:
         if self.wh and self.j_phr: per += self.judge2(text, x)
         return per
 
+BATCH = os.environ.get("BATCH") == "1"
+
+def take_batch(f, ver, tl, text, say, v, takes, extra, tries):
+    """24.12 (запуск 09:20): все дубли записи одной пачкой (BATCH=1) — на процессоре пачка почти не дороже одного дубля.
+    Слова: дубли с хвостом — повтор пачкой (до TRIES раз), оставшиеся хвосты обрезаются. Вопрос «да / нет» без подъёма — ещё EXTRA_Q дублей пачкой.
+    Выбор — как раньше: наименьший PER (+ штраф за вопрос без подъёма, + судья Whisper)."""
+    word = len(text.split()) <= 2
+    nt = int(os.environ.get("TAKES_W", takes)) if word else takes
+    asks = len(text.split()) > 2 and needs_rise(tl, text)
+    def gen(n):
+        ws, sr = f.batch(say, v, n); out = []
+        for w in ws:
+            a = norm(w); n_try, cut = 1, None
+            out.append([a, sr, n_try, cut])
+        if tries > 1 and word:
+            for rnd in range(2, tries + 1):
+                bad = [o for o in out if tail16(o[0], o[1])]
+                if not bad: break
+                ws2, _ = f.batch(say, v, len(bad))
+                for o, w in zip(bad, ws2): o[0] = norm(w); o[2] = rnd
+            for o in out:
+                tl_ = tail16(o[0], o[1])
+                if tl_:
+                    from lex import cut_tail
+                    o[0] = cut_tail(o[0], o[1], tl_); o[3] = tl_[0]
+        return out
+    cands = gen(nt); pers, rises, best = [], [], None
+    def score(cs):
+        nonlocal best
+        for a, sr, n_try, cut in cs:
+            per = ver.per(text, a, sr); pers.append(round(per, 3))
+            if asks: rises.append(round(ver.last_rise, 1))
+            if best is None or per < best[0] - 1e-9: best = (per, a, sr, n_try, cut)
+    score(cands)
+    if asks and extra and max(rises) < 2.0: score(gen(extra))
+    return (*best, pers, rises)
+
 def phrase_tail(a, sr, ver):
     """вдох или щелчок после паузы в конце ФРАЗЫ: отрезать, только если распознаватель без него слышит ровно те же звуки (23.12, тема 1: 2 из 98 фраз).
     По громкости нельзя — так терялось «Bitte!» в «Tee? Bitte!»."""
@@ -184,6 +221,9 @@ def engine(kind, tl, refs):
                                              ref_text=open(os.path.join(refs, f"ref_{tl}_{v}.txt")).read().strip()) for v in ("f", "m")}
         def f(t, v):
             w, sr = m.generate_voice_clone(text=t, language=QWEN_LANG[tl], voice_clone_prompt=pr[v], max_new_tokens=qcap(t)); return w[0], sr
+        def batch(t, v, n):      # 24.12 (запуск 09:20): n дублей одной пачкой — на процессоре пачка из 2 стоит как 1 дубль (30,6 с против 61,4 с за 2 по очереди)
+            w, sr = m.generate_voice_clone(text=[t] * n, language=[QWEN_LANG[tl]] * n, voice_clone_prompt=pr[v] * n, max_new_tokens=qcap(t)); return list(w), sr
+        f.batch = batch
         return f, m
     if kind == "cb":
         from chatterbox.mtl_tts import ChatterboxMultilingualTTS
@@ -221,30 +261,37 @@ def main():
         t1 = time.time()
         from build import tts_text      # как на сайте: без кавычек (на ‚…‘ модели обрываются), многоточие и тире — запятая
         say = tts_text(text); say = say + "." if kind in DOT and len(text.split()) == 1 and not say[-1:] in ".!?" else say      # отдельное слово с точкой: без неё Chatterbox «договаривает» чужие слова (23.12: по числу слов, а не по id — у слов набора id «_bw…»)
-        try:
-            best, pers, rises = None, [], []
-            asks = bool(ver) and len(text.split()) > 2 and needs_rise(tl, text)
-            word = len(text.split()) <= 2
-            nt = int(os.environ.get("TAKES_W", takes)) if word else takes      # 24.12: TAKES_W — дублей у слов (jdot: 5), у фраз — TAKES
-            for take in range(nt + (extra if asks else 0)):
-                if take >= nt and max(rises) >= 2.0: break      # запасные дубли (EXTRA_Q, по умолчанию 0): проба 23.12 — 3 лишних дубля не спасли ни один из 4 упрямых вопросов
-                n_try, cut = 0, None
-                word = len(text.split()) <= 2
-                for n_try in range(1, tries + 1):
-                    a, sr = f(say, v); a = norm(a)
-                    tl_ = tail16(a, sr) if tries > 1 and word else None
-                    if not tl_: break
-                if tl_:
-                    from lex import cut_tail
-                    a = cut_tail(a, sr, tl_); cut = tl_[0]
-                per = ver.per(text, a, sr) if ver else 0.0; pers.append(round(per, 3))
-                if ver and not word and needs_rise(tl, text): rises.append(round(ver.last_rise, 1))      # подъём в конце каждого дубля
-                if best is None or per < best[0] - 1e-9: best = (per, a, sr, n_try, cut)
-                if per <= (0.0 if word else 0.02): break      # при штрафе за вопрос без подъёма per ≥ 0,10 — дубли продолжаются
-            per, a, sr, n_try, cut = best
-            if ver and len(text.split()) > 2: a, cut = phrase_tail(a, sr, ver)
-        except Exception as e:
-            print("ОШИБКА", iid, e, flush=True); meta[iid] = {"text": text, "voice": v, "error": str(e)[:300]}; continue
+        if BATCH and hasattr(f, "batch") and ver:
+            try:
+                per, a, sr, n_try, cut, pers, rises = take_batch(f, ver, tl, text, say, v, takes, extra, tries)
+                if len(text.split()) > 2: a, cut = phrase_tail(a, sr, ver)
+            except Exception as e:
+                print("ОШИБКА", iid, e, flush=True); meta[iid] = {"text": text, "voice": v, "error": str(e)[:300]}; continue
+        else:
+          try:
+              best, pers, rises = None, [], []
+              asks = bool(ver) and len(text.split()) > 2 and needs_rise(tl, text)
+              word = len(text.split()) <= 2
+              nt = int(os.environ.get("TAKES_W", takes)) if word else takes      # 24.12: TAKES_W — дублей у слов (jdot: 5), у фраз — TAKES
+              for take in range(nt + (extra if asks else 0)):
+                  if take >= nt and max(rises) >= 2.0: break      # запасные дубли (EXTRA_Q, по умолчанию 0): проба 23.12 — 3 лишних дубля не спасли ни один из 4 упрямых вопросов
+                  n_try, cut = 0, None
+                  word = len(text.split()) <= 2
+                  for n_try in range(1, tries + 1):
+                      a, sr = f(say, v); a = norm(a)
+                      tl_ = tail16(a, sr) if tries > 1 and word else None
+                      if not tl_: break
+                  if tl_:
+                      from lex import cut_tail
+                      a = cut_tail(a, sr, tl_); cut = tl_[0]
+                  per = ver.per(text, a, sr) if ver else 0.0; pers.append(round(per, 3))
+                  if ver and not word and needs_rise(tl, text): rises.append(round(ver.last_rise, 1))      # подъём в конце каждого дубля
+                  if best is None or per < best[0] - 1e-9: best = (per, a, sr, n_try, cut)
+                  if per <= (0.0 if word else 0.02): break      # при штрафе за вопрос без подъёма per ≥ 0,10 — дубли продолжаются
+              per, a, sr, n_try, cut = best
+              if ver and len(text.split()) > 2: a, cut = phrase_tail(a, sr, ver)
+          except Exception as e:
+              print("ОШИБКА", iid, e, flush=True); meta[iid] = {"text": text, "voice": v, "error": str(e)[:300]}; continue
         sf.write(p, a, sr)
         meta[iid] = {"text": text, "said": say, "voice": v, "synth_s": round(time.time() - t1, 1), "audio_s": round(len(a) / sr, 2), "tries": n_try}
         if cut is not None: meta[iid]["cut"] = cut
