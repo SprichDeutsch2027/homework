@@ -90,7 +90,7 @@ in: () => `<h2>${T().s.in}</h2><div class="cab-in"></div>`,
       return `<h2>${t.s.stat}</h2><div class="cab-top"><b>${num(window.sitePts ? window.sitePts.total() : 0)}</b><span>${t.pts}</span><small>${s ? [s.rank ? t.rank(s.rank, s.n) : "", t.wk(s.wk || 0)].filter(Boolean).join(", ") : ""}</small></div>
         <ul class="cab-k">${[[L.length, t.lsn], [hw, t.hwN], [W.all, t.wAll], [W.today, t.wToday], [W.due, t.wDue], [W.streak, t.streak]].map(([n, x]) => `<li><b>${num(n)}</b><span>${x}</span></li>`).join("")}</ul>
         <h3>${t.words}</h3>${D.some(x => x.n) ? `<div class="cab-ch">${D.map(x => `<div class="${x.n ? "v" : ""}${x.now ? " t" : ""}"><u>${x.n || ""}</u><i style="height:${x.n ? Math.max(6, Math.round(x.n / mx * 78)) : 3}px"></i>${x.d}</div>`).join("")}</div>` : `<p class="cab-m">${t.noW}</p>`}
-        <div class="cab-r"><a class="cab-go" href="${BASE}sprint.html">${t.sprint}</a></div>
+        <div class="cab-r"><a class="cab-go" href="${BASE}sprint.html">${t.sprint}</a>${(() => { const E = Object.values((jp(LS("sd_naht"), {}) || {}).e || {}).filter(x => x && (x.n || 0) < 3); return E.length ? `<a class="cab-go g" href="${BASE}naht.html">🏺 ${ru() ? "Мои ошибки" : "Мої помилки"} (${E.length})</a>` : "" })()}</div>
         <h3>${t.board}</h3><div class="spt-board"></div><label class="h"><input type="checkbox" data-a="hide"${s && s.hide ? " checked" : ""}> ${t.hide}</label>` },
     less: () => { const t = T(), D = {}; lessons().forEach(x => { if (x.file) D[x.file] = x }); const L = visited(), used = new Set(L.map(x => x.hw).filter(Boolean)), rest = lessons().filter(x => !used.has(x.file));
       const row = (href, ttl, sub, ok) => `<li><a href="${esc(href)}">${esc(ttl)}</a><small class="${ok ? "ok" : ""}">${esc(sub)}</small></li>`;

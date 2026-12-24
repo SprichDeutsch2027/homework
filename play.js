@@ -1440,7 +1440,10 @@
       }
       if (!pick) {          /* 13.12: не вписывается и мельче 0,8 — не сжимаем до нечитаемого: это упражнение показываем обычной карточкой (круг вернётся на следующем) */
         AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
-        g.noRing = innerWidth + "x" + innerHeight; rgBusy = false; RG.on = true; ringOff(); ckApply(g, 0, null); upd(); return;
+        g.noRing = innerWidth + "x" + innerHeight; rgBusy = false; RG.on = true; ringOff(); ckApply(g, 0, null); upd(); stdTick();
+        /* 24.12: Safari — при загрузке части шрифт и стили ещё не готовы, замер врёт, и первое упражнение навсегда оставалось без круга: пробуем ещё 3 раза */
+        if ((g.nrTry = (g.nrTry || 0) + 1) <= 3) setTimeout(() => { if (ON && G[cur] === g && g.noRing && !STDF()) { g.noRing = null; ringFit(true) } }, [350, 1200, 3000][g.nrTry - 1]);
+        return;
       }
       /* 13.12: перебор мог оставить применённым другое деление — применяем выбранное всегда, когда оно не то */
       if (g.pi !== pick.pi || !keepPlan || g.cks !== O[pick.pi]) { g.ck = ckFor(O[pick.pi]); g.pi = pick.pi; ckApply(g, 0, O[pick.pi]); S.ck = S.ck || {}; S.ck[cur] = g.ck; save() }
