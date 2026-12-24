@@ -1,0 +1,350 @@
+# Сад слов, немецкий (24.12.2026): ключевое слово → семья (n v a p) и сочетания. Сборка и проверка: python3 tools/garden_build.py
+# ! уровень
+# ключевое слово | uk | ru
+# n|v|a|p слово | uk | ru | предложение с {формой}          (n существительное, v глагол, a прилагательное / наречие, p человек)
+# сочетание с [партнёром] | uk | ru | предложение с {партнёром} | неверные партнёры (так по-немецки не говорят)
+! A1
+die Arbeit | робота | работа
+v arbeiten | працювати | работать | Mein Bruder {arbeitet} in einem Hotel.
+a arbeitslos | безробітний | безработный | Zurzeit bin ich {arbeitslos}, aber ich suche etwas.
+zur Arbeit [gehen] | йти на роботу | идти на работу | Um sieben {gehe} ich zur Arbeit. | machen, spielen, nehmen
+Arbeit [suchen] | шукати роботу | искать работу | Olena {sucht} Arbeit in Hamburg. | fragen, sehen, stellen
+[viel] Arbeit | багато роботи | много работы | Vor Weihnachten gibt es {viel} Arbeit. | viele, lange, große
+die Wohnung | квартира | квартира
+v wohnen | жити (десь) | жить (где-то) | {Wohnst} du noch bei deinen Eltern?
+p der Bewohner | мешканець | жилец | Ein {Bewohner} hat den Schlüssel verloren.
+eine Wohnung [mieten] | винайняти квартиру | снять квартиру | Wir {mieten} eine kleine Wohnung am Park. | nehmen, leihen, bestellen
+aus der Wohnung [ausziehen] | виїхати з квартири | съехать с квартиры | Im Mai {ziehen} wir aus der Wohnung {aus}. | ausfahren, ausgeben, anziehen
+eine [helle] Wohnung | світла квартира | светлая квартира | Die Wohnung ist {hell} und ruhig. | weiße, leichte, blonde
+das Essen | їжа | еда
+v essen | їсти | есть | Mittags {essen} wir in der Kantine.
+a essbar | їстівний | съедобный | Vorsicht, diese Pilze sind nicht {essbar}!
+Essen [kochen] | готувати їжу | готовить еду | Heute {kocht} Papa das Essen. | bauen, putzen, arbeiten
+zu Mittag [essen] | обідати | обедать | Wann {isst} du zu Mittag? | machen, haben, nehmen
+der Hunger | голод | голод
+v verhungern | вмирати з голоду | умирать с голоду | Schnell, ich {verhungere}!
+a hungrig | голодний | голодный | Das Baby ist {hungrig} und weint.
+Hunger [haben] | хотіти їсти | хотеть есть | {Hast} du auch Hunger? | sein, wollen, machen
+[großen] Hunger haben | дуже хотіти їсти | очень хотеть есть | Nach der Wanderung hatten wir {großen} Hunger. | viele, schweren, hohen
+die Hilfe | допомога | помощь
+v helfen | допомагати | помогать | Kannst du mir beim Umzug {helfen}?
+a hilfsbereit | готовий допомогти | готовый помочь | Unsere Nachbarin ist sehr {hilfsbereit}.
+Hilfe [brauchen] | потребувати допомоги | нуждаться в помощи | {Brauchen} Sie Hilfe mit dem Koffer? | müssen, kosten, dürfen
+Hilfe [holen] | покликати на допомогу | позвать на помощь | Schnell, {hol} Hilfe! | sagen, kochen, nehmen
+um Hilfe [bitten] | просити про допомогу | просить о помощи | Er {bittet} seine Schwester um Hilfe. | fragen, sagen, beten
+die Frage | питання | вопрос
+v fragen | питати | спрашивать | {Frag} doch den Busfahrer!
+a fraglich | під питанням | под вопросом | Es ist {fraglich}, ob der Zug heute noch kommt.
+eine Frage [stellen] | поставити питання | задать вопрос | Darf ich Ihnen eine Frage {stellen}? | fragen, legen, geben
+eine Frage [beantworten] | відповісти на питання | ответить на вопрос | Die Ärztin {beantwortet} alle Fragen. | antworten, sagen, geben
+eine Frage [zu] | питання щодо | вопрос по | Ich habe eine Frage {zu} der Rechnung. | auf, für, an
+die Reise | подорож | путешествие
+v reisen | подорожувати | путешествовать | Im Winter {reisen} viele in den Süden.
+p der Reisende | подорожній, пасажир | путешественник, пассажир | Alle {Reisenden} bitte einsteigen!
+eine Reise [machen] | їхати в подорож | ехать в путешествие | Im Sommer {machen} wir eine Reise nach Italien. | fahren, tun, gehen
+eine Reise [buchen] | забронювати подорож | забронировать поездку | Ich habe die Reise online {gebucht}. | schreiben, nehmen, kochen
+[Gute] Reise! | Щасливої дороги! | Счастливого пути! | {Gute} Reise und viel Spaß am Meer! | Glückliche, Schöner, Bessere
+der Schlaf | сон | сон
+v schlafen | спати | спать | Leise, die Kinder {schlafen} schon!
+a schlaflos | безсонний | бессонный | Es war eine {schlaflose} Nacht.
+[tief] schlafen | міцно спати | крепко спать | Opa schläft {tief} und hört nichts. | stark, hart, dick
+schlafen [gehen] | йти спати | идти спать | Um zehn {gehe} ich schlafen. | kommen, fahren, machen
+das Geschenk | подарунок | подарок
+v schenken | дарувати | дарить | Was {schenkst} du ihm zum Geburtstag?
+ein Geschenk [bekommen] | отримати подарунок | получить подарок | Jedes Kind {bekommt} ein Geschenk. | werden, geben, fragen
+ein Geschenk [einpacken] | запакувати подарунок | упаковать подарок | Ich muss das Geschenk noch {einpacken}. | anziehen, zumachen, einsteigen
+ein Geschenk [für] | подарунок для | подарок для | Das ist ein Geschenk {für} deine Mutter. | zu, nach, auf
+die Freundschaft | дружба | дружба
+p der Freund | друг | друг | Mein bester {Freund} wohnt in Wien.
+v sich anfreunden | потоваришувати | подружиться | Die Kinder haben sich schnell {angefreundet}.
+a freundlich | привітний | приветливый | Der Verkäufer war sehr {freundlich}.
+Freunde [treffen] | зустрічатися з друзями | встречаться с друзьями | Am Samstag {treffe} ich Freunde. | begegnen, kommen, stellen
+ein [guter] Freund | добрий друг | хороший друг | Tom ist ein {guter} Freund von mir. | schöner, leichter, starker
+das Wetter | погода | погода
+a wetterfest | стійкий до негоди | непромокаемый | Hast du {wetterfeste} Schuhe?
+[schlechtes] Wetter | погана погода | плохая погода | Bei {schlechtem} Wetter bleiben wir zu Hause. | böses, falsches, krankes
+[starker] Regen | сильний дощ | сильный дождь | Gestern gab es {starken} Regen. | großer, harter, dicker
+die Sonne [scheint] | світить сонце | светит солнце | Endlich {scheint} die Sonne! | macht, arbeitet, öffnet
+der Geburtstag | день народження | день рождения
+v gebären | народжувати | рожать | Die Katze hat vier Junge {geboren}.
+p das Geburtstagskind | іменинник | именинник | Das {Geburtstagskind} bekommt das erste Stück Kuchen.
+Geburtstag [haben] | мати день народження | иметь день рождения (праздновать) | Wann {hast} du Geburtstag? | sein, machen, werden
+Geburtstag [feiern] | святкувати день народження | праздновать день рождения | Wir {feiern} den Geburtstag im Garten. | freuen, spielen, treffen
+zum Geburtstag [gratulieren] | вітати з днем народження | поздравлять с днём рождения | Alle {gratulieren} Lea zum Geburtstag. | grüßen, wünschen, bedanken
+! A2
+der Termin | зустріч, запис (до лікаря) | встреча, запись (к врачу)
+a termingerecht | вчасно, у строк | в срок | Das Paket kam {termingerecht} an.
+einen Termin [vereinbaren] | домовитися про зустріч | договориться о встрече | Ich möchte einen Termin {vereinbaren}. | nehmen, bestellen, stellen
+einen Termin [absagen] | скасувати зустріч | отменить встречу | Leider muss ich den Termin {absagen}. | abnehmen, wegwerfen, ausziehen
+einen Termin [verschieben] | перенести зустріч | перенести встречу | Können wir den Termin auf Freitag {verschieben}? | übertragen, umziehen, tragen
+die Entscheidung | рішення | решение
+v entscheiden | вирішувати | решать | Das {entscheidet} der Chef.
+a entschieden | рішучий | решительный | Sie ist {entschieden} gegen diesen Plan.
+eine Entscheidung [treffen] | прийняти рішення | принять решение | Bis morgen müssen wir eine Entscheidung {treffen}. | nehmen, machen, annehmen
+sich [für] etwas entscheiden | вибрати щось | выбрать что-то | Ich habe mich {für} den blauen Mantel entschieden. | auf, zu, über
+eine [schwere] Entscheidung | важке рішення | трудное решение | Das war eine {schwere} Entscheidung. | dicke, starke, hohe
+der Vorschlag | пропозиція | предложение
+v vorschlagen | пропонувати | предлагать | Ich {schlage} eine Pause {vor}.
+einen Vorschlag [machen] | зробити пропозицію | сделать предложение | Darf ich einen Vorschlag {machen}? | tun, sagen, stellen
+einen Vorschlag [annehmen] | прийняти пропозицію | принять предложение | Das Team hat den Vorschlag {angenommen}. | aufnehmen, bekommen, treffen
+die Einladung | запрошення | приглашение
+v einladen | запрошувати | приглашать | Wir {laden} auch die Nachbarn {ein}.
+a einladend | привабливий, гостинний | манящий, гостеприимный | Das Café sieht {einladend} aus.
+eine Einladung [bekommen] | отримати запрошення | получить приглашение | Hast du die Einladung schon {bekommen}? | werden, kommen, fragen
+eine Einladung [zu] | запрошення на | приглашение на | Vielen Dank für die Einladung {zu} deiner Party. | auf, nach, in
+jemanden [zum] Essen einladen | запросити на обід / вечерю | пригласить на обед / ужин | Sie lädt uns {zum} Essen ein. | auf, für, nach
+die Prüfung | іспит | экзамен
+v prüfen | перевіряти | проверять | Bitte {prüfen} Sie Ihre Daten.
+p der Prüfer | екзаменатор | экзаменатор | Der {Prüfer} war freundlich und ruhig.
+eine Prüfung [machen] | складати іспит | сдавать экзамен (проходить) | Im Juni {mache} ich die B1-Prüfung. | geben, abgeben, spielen
+eine Prüfung [bestehen] | скласти іспит | сдать экзамен (успешно) | Hurra, ich habe die Prüfung {bestanden}! | abgeben, aushalten, gewinnen
+[durch] die Prüfung fallen | провалити іспит | провалить экзамен | Leider ist er {durch} die Prüfung gefallen. | auf, von, in
+der Fehler | помилка | ошибка
+v fehlen | бракувати, бути відсутнім | не хватать, отсутствовать | Auf der Liste {fehlt} noch Brot.
+a fehlerfrei | без помилок | без ошибок | Dein Brief ist {fehlerfrei}.
+einen Fehler [machen] | зробити помилку | сделать ошибку | Jeder {macht} mal einen Fehler. | tun, geben, erlauben
+einen Fehler [korrigieren] | виправити помилку | исправить ошибку | Kannst du bitte die Fehler {korrigieren}? | reparieren, heilen, putzen
+die Verspätung | запізнення | опоздание
+v sich verspäten | запізнюватися | опаздывать | Ich {verspäte} mich um zehn Minuten.
+a spät | пізній, пізно | поздний, поздно | Es ist schon {spät}, wir müssen los.
+Verspätung [haben] | запізнюватися (про потяг) | опаздывать (о поезде) | Der Zug {hat} zwanzig Minuten Verspätung. | sein, machen, kommen
+[zu] spät kommen | запізнитися | опоздать | Komm bitte nicht wieder {zu} spät! | auf, sehr, viel
+die Erkältung | застуда | простуда
+v sich erkälten | застудитися | простудиться | Zieh dich warm an, sonst {erkältest} du dich!
+a erkältet | застуджений | простуженный | Ich bin {erkältet} und bleibe im Bett.
+eine Erkältung [haben] | бути застудженим | быть простуженным | Das halbe Büro {hat} eine Erkältung. | sein, machen, geben
+eine [starke] Erkältung | сильна застуда | сильная простуда | Mit einer {starken} Erkältung gehst du nicht raus! | große, harte, dicke
+der Schmerz | біль | боль
+v schmerzen | боліти | болеть | Mein Knie {schmerzt} beim Laufen.
+a schmerzhaft | болючий | болезненный | Die Spritze war nicht {schmerzhaft}.
+Schmerzen [haben] | відчувати біль | испытывать боль | {Haben} Sie Schmerzen im Rücken? | machen, sein, tun
+eine Tablette [gegen] Schmerzen | таблетка від болю | таблетка от боли | Haben Sie etwas {gegen} Schmerzen? | von, aus, für
+die Beschwerde | скарга | жалоба
+v sich beschweren | скаржитися | жаловаться | Die Gäste {beschweren} sich über den Lärm.
+sich [über] etwas beschweren | скаржитися на щось | жаловаться на что-то | Sie beschwert sich {über} das kalte Essen. | auf, an, für
+sich [bei] jemandem beschweren | поскаржитися комусь | пожаловаться кому-то | Beschweren Sie sich {bei} der Chefin! | zu, an, nach
+die Bestellung | замовлення | заказ
+v bestellen | замовляти | заказывать | Ich {bestelle} noch einen Tee.
+eine Bestellung [aufgeben] | зробити замовлення | сделать заказ | Wann haben Sie die Bestellung {aufgegeben}? | tun, bauen, nehmen
+eine Bestellung [aufnehmen] | прийняти замовлення (офіціант) | принять заказ (официант) | Der Kellner {nimmt} die Bestellung {auf}. | treffen, einnehmen, abnehmen
+die Bewegung | рух | движение
+v sich bewegen | рухатися | двигаться | {Beweg} dich nicht, da sitzt eine Wespe!
+a beweglich | рухливий, гнучкий | подвижный, гибкий | Durch Yoga bleibt man {beweglich}.
+sich mehr [bewegen] | більше рухатися | больше двигаться | Der Arzt sagt, ich soll mich mehr {bewegen}. | tragen, schieben, ziehen
+Sport [treiben] | займатися спортом | заниматься спортом | {Treibst} du regelmäßig Sport? | beschäftigen, führen, gehen
+der Unterschied | різниця | разница
+v unterscheiden | розрізняти | различать | Kannst du die Zwillinge {unterscheiden}?
+a unterschiedlich | різний | разный | Die Geschwister sind sehr {unterschiedlich}.
+der Unterschied [zwischen] | різниця між | разница между | Was ist der Unterschied {zwischen} Hase und Kaninchen? | unter, aus, neben
+ein [großer] Unterschied | велика різниця | большая разница | Das ist doch ein {großer} Unterschied! | hoher, dicker, vieler
+die Sorge | турбота, тривога | забота, тревога
+v sorgen | дбати, піклуватися | заботиться | Oma {sorgt} für den Hund.
+a sorgfältig | ретельний | тщательный | Lesen Sie den Vertrag {sorgfältig}.
+sich Sorgen [machen] | хвилюватися | беспокоиться | {Mach} dir keine Sorgen! | tun, geben, nehmen
+[für] jemanden sorgen | піклуватися про когось | заботиться о ком-то | Er sorgt allein {für} seine Kinder. | um, über, von
+die Kündigung | звільнення, розірвання договору | увольнение, расторжение договора
+v kündigen | розірвати договір, звільнитися | расторгнуть договор, уволиться | Ich möchte meinen Vertrag {kündigen}.
+den Vertrag [kündigen] | розірвати договір | расторгнуть договор | Sie können den Vertrag jeden Monat {kündigen}. | zerreißen, absagen, trennen
+einen Vertrag [unterschreiben] | підписати договір | подписать договор | Morgen {unterschreiben} wir den Mietvertrag. | aufschreiben, einschreiben, zeichnen
+der Umzug | переїзд | переезд
+v umziehen | переїжджати | переезжать | Nächste Woche {ziehen} wir {um}.
+beim Umzug [helfen] | допомогти з переїздом | помочь с переездом | Drei Freunde {helfen} uns beim Umzug. | machen, arbeiten, geben
+in eine neue Wohnung [einziehen] | в'їхати в нову квартиру | въехать в новую квартиру | Am Ersten {ziehen} sie in die neue Wohnung {ein}. | einfahren, eingehen, einsteigen
+die Bewerbung | заявка на роботу | заявка на работу, резюме
+v sich bewerben | подаватися (на роботу) | подаваться (на работу) | Sara {bewirbt} sich bei einer Bank.
+p der Bewerber | кандидат | кандидат | Es gibt zwanzig {Bewerber} für die Stelle.
+sich [um] eine Stelle bewerben | подаватися на посаду | подаваться на должность | Ich bewerbe mich {um} die Stelle als Koch. | an, zu, nach
+eine Bewerbung [schreiben] | писати заявку | писать заявку | Am Wochenende {schreibe} ich drei Bewerbungen. | zeichnen, stellen, sagen
+die Lüge | брехня | ложь
+v lügen | брехати | врать | {Lüg} mich nicht an!
+p der Lügner | брехун | лжец | So ein {Lügner}!
+eine Lüge [erzählen] | розповідати неправду | рассказывать неправду | Er {erzählt} uns nur Lügen. | reden, sprechen, tun
+die Wahrheit [sagen] | казати правду | говорить правду | {Sag} mir bitte die Wahrheit! | reden, geben, tun
+! B1
+die Erfahrung | досвід | опыт
+v erfahren | дізнатися | узнать | Wann {erfahren} wir das Ergebnis?
+a erfahren | досвідчений | опытный | Wir suchen einen {erfahrenen} Koch.
+Erfahrungen [sammeln] | набувати досвіду | набираться опыта | Im Praktikum kannst du Erfahrungen {sammeln}. | nehmen, aufheben, kaufen
+Erfahrung [mit] | досвід роботи з | опыт работы с | Haben Sie Erfahrung {mit} Kindern? | von, über, aus
+aus Erfahrung [wissen] | знати з досвіду | знать по опыту | Aus Erfahrung {weiß} ich: Der Bus kommt nie pünktlich. | kennen, können, denken
+der Eindruck | враження | впечатление
+v beeindrucken | вражати | впечатлять | Das Konzert hat mich sehr {beeindruckt}.
+a beeindruckend | вражаючий | впечатляющий | Die Aussicht vom Turm ist {beeindruckend}.
+einen [guten] Eindruck machen | справити добре враження | произвести хорошее впечатление | Beim ersten Treffen machte er einen {guten} Eindruck. | richtigen, schweren, leichten
+einen Eindruck [machen] | справляти враження | производить впечатление | Die neue Kollegin {macht} einen netten Eindruck. | geben, produzieren, tun
+den Eindruck [haben] | мати враження | иметь впечатление | Ich {habe} den Eindruck, dass er müde ist. | sein, tragen, machen
+die Verantwortung | відповідальність | ответственность
+v verantworten | відповідати за | отвечать за | Diesen Fehler muss die Leitung {verantworten}.
+a verantwortlich | відповідальний | ответственный | Wer ist hier {verantwortlich}?
+Verantwortung [übernehmen] | взяти відповідальність | взять ответственность | Wer {übernimmt} die Verantwortung für das Projekt? | annehmen, mitnehmen, kaufen
+verantwortlich [für] | відповідальний за | ответственный за | Sie ist {für} zehn Mitarbeiter verantwortlich. | über, an, von
+der Kontakt | контакт, зв'язок | контакт, связь
+v kontaktieren | зв'язатися з | связаться с | Bitte {kontaktieren} Sie uns per E-Mail.
+a kontaktfreudig | товариський | общительный | Für den Job sollten Sie {kontaktfreudig} sein.
+in Kontakt [bleiben] | підтримувати зв'язок | оставаться на связи | Lass uns in Kontakt {bleiben}! | halten, liegen, stehen
+Kontakt [aufnehmen] | вийти на зв'язок | выйти на связь | Die Schule hat Kontakt zu den Eltern {aufgenommen}. | annehmen, einnehmen, anschalten
+den Kontakt [verlieren] | втратити зв'язок | потерять связь | Nach dem Umzug {verloren} wir den Kontakt. | verpassen, vergessen, wegwerfen
+die Lösung | розв'язання | решение (проблемы)
+v lösen | розв'язувати | решать (проблему) | So kannst du das Problem schnell {lösen}.
+a lösbar | такий, що можна розв'язати | решаемый | Die Aufgabe ist schwer, aber {lösbar}.
+ein Problem [lösen] | розв'язати проблему | решить проблему | Gemeinsam haben wir das Problem {gelöst}. | entscheiden, beschließen, treffen
+eine Lösung [finden] | знайти рішення | найти решение | Wir müssen schnell eine Lösung {finden}. | treffen, entscheiden, bekommen
+eine Lösung [für] | рішення для | решение для | Es gibt noch keine Lösung {für} das Parkproblem. | von, auf, über
+der Erfolg | успіх | успех
+a erfolgreich | успішний | успешный | Die Firma ist sehr {erfolgreich}.
+Erfolg [haben] | мати успіх | иметь успех | Mit der Idee {hatten} sie großen Erfolg. | sein, machen, gehen
+[Viel] Erfolg! | Успіхів! | Успехов! | {Viel} Erfolg bei der Prüfung! | Große, Viele, Gute
+der Streit | сварка | ссора
+v streiten | сваритися | ссориться | Hört auf zu {streiten}!
+a streitsüchtig | сварливий | склочный | Der Mann von nebenan ist richtig {streitsüchtig}.
+Streit [haben] | посваритися, бути у сварці | быть в ссоре | Die beiden {haben} oft Streit wegen Geld. | sein, geben, nehmen
+sich [über] etwas streiten | сваритися через щось | ссориться из-за чего-то | Sie streiten {über} die Hausarbeit. | aus, durch, für
+die Beziehung | стосунки | отношения
+v sich beziehen | стосуватися, посилатися | относиться, ссылаться | Ich {beziehe} mich auf Ihre Anzeige.
+eine Beziehung [führen] | бути у стосунках | быть в отношениях | Sie {führen} eine glückliche Beziehung. | gehen, machen, fahren
+eine [enge] Beziehung | близькі стосунки | близкие отношения | Sie hat eine {enge} Beziehung zu ihrer Tante. | dichte, dünne, kurze
+die Angst | страх | страх
+v beängstigen | лякати | пугать | Die Stille {beängstigt} mich.
+a ängstlich | боязкий | боязливый | Unser Hund ist bei Gewitter {ängstlich}.
+Angst [haben] | боятися | бояться | Als Kind {hatte} ich Angst im Dunkeln. | sein, fühlen, nehmen
+Angst [vor] | страх перед | страх перед | Hast du Angst {vor} Spinnen? | von, für, über
+jemandem Angst [machen] | лякати когось | пугать кого-то | Der Film {macht} mir Angst. | geben, tun, bringen
+die Freude | радість | радость
+v sich freuen | радіти | радоваться | Ich {freue} mich auf deinen Besuch.
+a erfreut | втішений, радий | обрадованный | Sie war sehr {erfreut} über die Blumen.
+jemandem eine Freude [machen] | потішити когось | порадовать кого-то | Mit dem Kuchen hast du mir eine Freude {gemacht}! | tun, geben, bringen
+sich [auf] etwas freuen | чекати з радістю | ждать с радостью | Wir freuen uns {auf} den Urlaub. | an, für, um
+der Schutz | захист | защита
+v schützen | захищати | защищать | Der Helm {schützt} den Kopf.
+a geschützt | захищений | защищённый | Diese Tiere sind {geschützt}.
+sich [vor] der Sonne schützen | захищатися від сонця | защищаться от солнца | Schütz dich {vor} der Sonne! | von, aus, für
+die Umwelt [schützen] | захищати довкілля | защищать природу | Wer Rad fährt, {schützt} die Umwelt. | verteidigen, helfen, decken
+die Pflege | догляд | уход
+v pflegen | доглядати | ухаживать | Er {pflegt} seinen kranken Vater.
+p der Pfleger | доглядальник, медбрат | санитар, медбрат | Der {Pfleger} bringt die Medikamente.
+a gepflegt | доглянутий | ухоженный | Der Garten sieht {gepflegt} aus.
+Kontakte [pflegen] | підтримувати контакти | поддерживать контакты | Im Verein kann man Kontakte {pflegen}. | putzen, unterstützen, heilen
+die Rücksicht | увага до інших | внимание к другим
+a rücksichtslos | безцеремонний | бесцеремонный | So ein {rücksichtsloser} Fahrer!
+Rücksicht [nehmen] | зважати на інших | считаться с другими | {Nehmen} Sie bitte Rücksicht auf die Nachbarn! | machen, geben, tragen
+Rücksicht [auf] | увага до, зважання на | внимание к | Radfahrer müssen Rücksicht {auf} Fußgänger nehmen. | für, an, zu
+der Anspruch | право, вимога | право, требование
+v beanspruchen | претендувати, забирати (час) | претендовать, занимать (время) | Die Arbeit {beansprucht} viel Zeit.
+a anspruchsvoll | вимогливий, складний | требовательный, сложный | Das ist ein {anspruchsvoller} Job.
+Anspruch [auf] | право на | право на | Sie haben Anspruch {auf} 25 Urlaubstage. | für, an, zu
+Anspruch [haben] | мати право | иметь право | Auf Kindergeld {hat} fast jede Familie Anspruch. | sein, machen, nehmen
+der Antrag | заява | заявление
+v beantragen | подати заяву на | подать заявление на | Wo kann ich Wohngeld {beantragen}?
+p der Antragsteller | заявник | заявитель | Der {Antragsteller} muss hier unterschreiben.
+einen Antrag [stellen] | подати заяву | подать заявление | Den Antrag können Sie online {stellen}. | geben, legen, schreiben
+einen Antrag [ablehnen] | відхилити заяву | отклонить заявление | Das Amt hat den Antrag {abgelehnt}. | absagen, wegwerfen, abbiegen
+der Verlust | втрата | потеря
+v verlieren | губити, програвати | терять, проигрывать | Ich habe meinen Schlüssel {verloren}.
+p der Verlierer | той, хто програв | проигравший | Heute gibt es keine {Verlierer}.
+Zeit [verlieren] | гаяти час | терять время | Komm, wir {verlieren} nur Zeit! | fallen, werfen, brechen
+die Geduld [verlieren] | втратити терпець | потерять терпение | Langsam {verliere} ich die Geduld. | vergessen, brechen, beenden
+die Geduld | терпіння | терпение
+v sich gedulden | почекати, потерпіти | подождать, потерпеть | Bitte {gedulden} Sie sich einen Moment.
+a geduldig | терплячий | терпеливый | Unsere Lehrerin ist sehr {geduldig}.
+Geduld [haben] | мати терпіння | иметь терпение | {Hab} ein bisschen Geduld! | sein, machen, halten
+[viel] Geduld | багато терпіння | много терпения | Mit kleinen Kindern braucht man {viel} Geduld. | hohe, viele, starke
+die Kenntnis | знання | знание
+v kennen | знати (когось, щось) | знать (кого-то, что-то) | {Kennst} du ein gutes Café?
+a bekannt | відомий | известный | Der Sänger ist in ganz Europa {bekannt}.
+[gute] Kenntnisse | добрі знання | хорошие знания | Sie braucht {gute} Kenntnisse in Mathe. | feste, leichte, nette
+jemanden [kennenlernen] | познайомитися | познакомиться | Wo habt ihr euch {kennengelernt}? | kennen, wissen, erkennen
+die Wahl | вибір, вибори | выбор, выборы
+v wählen | вибирати | выбирать | {Wählen} Sie bitte ein Menü.
+p der Wähler | виборець | избиратель | Viele {Wähler} sind noch unsicher.
+keine Wahl [haben] | не мати вибору | не иметь выбора | Ich {hatte} keine Wahl, der letzte Bus war weg. | sein, machen, geben
+eine [große] Auswahl | великий вибір | большой выбор | Der Laden hat eine {große} Auswahl an Tees. | viele, starke, hohe
+die Kritik | критика | критика
+v kritisieren | критикувати | критиковать | Er {kritisiert} immer nur.
+a kritisch | критичний | критический | Lies solche Nachrichten {kritisch}.
+Kritik [üben] | критикувати (офіц.) | критиковать (офиц.) | Viele Eltern {üben} Kritik an dem Plan. | geben, tun, schlagen
+Kritik [an] | критика (чогось) | критика (чего-то) | Die Kritik {an} dem Film war hart. | auf, von, zu
+die Mühe | зусилля | усилие, старание
+v sich bemühen | старатися | стараться | Wir {bemühen} uns um eine schnelle Antwort.
+a mühsam | важкий, виснажливий | трудный, утомительный | Der Weg nach oben war {mühsam}.
+sich Mühe [geben] | старатися | стараться | Du hast dir wirklich Mühe {gegeben}! | machen, nehmen, tun
+ohne [große] Mühe | без особливих зусиль | без особых усилий | Das schaffst du ohne {große} Mühe. | starke, viele, schwere
+! B2
+der Einfluss | вплив | влияние
+v beeinflussen | впливати на | влиять на | Werbung {beeinflusst} uns mehr, als wir denken.
+a einflussreich | впливовий | влиятельный | Sie gehört zu den {einflussreichsten} Frauen im Land.
+Einfluss [auf] | вплив на | влияние на | Das Wetter hat Einfluss {auf} unsere Laune. | an, für, über
+Einfluss [haben] | мати вплив | иметь влияние | Freunde {haben} oft mehr Einfluss als Eltern. | sein, tun, bringen
+der Zweifel | сумнів | сомнение
+v bezweifeln | сумніватися в | сомневаться в | Ich {bezweifle}, dass das klappt.
+a zweifelhaft | сумнівний | сомнительный | Das ist ein {zweifelhaftes} Angebot.
+Zweifel [an] | сумнів у | сомнение в | Niemand hatte Zweifel {an} ihrer Ehrlichkeit. | in, auf, über
+[ohne] Zweifel | без сумніву | без сомнения | Das ist {ohne} Zweifel sein bestes Buch. | außer, unter, von
+in Zweifel [ziehen] | піддавати сумніву | ставить под сомнение | Die Presse {zog} seine Worte in Zweifel. | stellen, legen, werfen
+die Bedingung | умова | условие
+v bedingen | зумовлювати | обусловливать | Das eine {bedingt} das andere.
+a bedingt | обмежено, зумовлено | ограниченно, обусловленно | Das Gerät ist nur {bedingt} für Kinder geeignet.
+Bedingungen [stellen] | ставити умови | ставить условия | Wer viel bietet, kann auch Bedingungen {stellen}. | legen, geben, werfen
+[unter] der Bedingung | за умови | при условии | Ich komme mit, {unter} einer Bedingung! | bei, auf, in
+eine Bedingung [erfüllen] | виконати умову | выполнить условие | Nur drei Bewerber {erfüllen} alle Bedingungen. | machen, ausfüllen, ausführen
+die Rolle | роль | роль
+eine Rolle [spielen] | відігравати роль | играть роль | Das Alter {spielt} keine Rolle. | machen, tun, führen
+eine [wichtige] Rolle | важлива роль | важная роль | Vertrauen spielt eine {wichtige} Rolle. | starke, schwere, breite
+die Maßnahme | захід (дія) | мера
+Maßnahmen [ergreifen] | вжити заходів | принять меры | Die Stadt muss Maßnahmen gegen den Lärm {ergreifen}. | annehmen, machen, nehmen
+eine Maßnahme [gegen] | захід проти | мера против | Das ist eine wirksame Maßnahme {gegen} Staus. | von, vor, wider
+der Verzicht | відмова (від чогось) | отказ (от чего-то)
+v verzichten | відмовлятися (від чогось) | отказываться (от чего-то) | Im Januar {verzichte} ich auf Zucker.
+[auf] etwas verzichten | обходитися без чогось | обходиться без чего-то | Könntest du einen Tag {auf} dein Handy verzichten? | von, an, ohne
+die Anforderung | вимога | требование
+v anfordern | запитувати, вимагати | запрашивать | Sie können den Katalog kostenlos {anfordern}.
+v fordern | вимагати | требовать | Die Mitarbeiter {fordern} mehr Lohn.
+Anforderungen [erfüllen] | відповідати вимогам | соответствовать требованиям | Ihr Profil {erfüllt} alle Anforderungen. | entsprechen, machen, passen
+[hohe] Anforderungen | високі вимоги | высокие требования | Die Firma stellt {hohe} Anforderungen. | starke, schwere, lange
+der Vorwurf | докір, звинувачення | упрёк, обвинение
+v vorwerfen | дорікати | упрекать | Sie {wirft} ihm Faulheit {vor}.
+a vorwurfsvoll | докірливий | укоризненный | Er sah mich {vorwurfsvoll} an.
+jemandem Vorwürfe [machen] | дорікати комусь | упрекать кого-то | {Mach} dir keine Vorwürfe! | sagen, geben, tun
+die Vermutung | припущення | предположение
+v vermuten | припускати | предполагать | Die Polizei {vermutet} einen Kurzschluss.
+a vermutlich | ймовірно | вероятно | {Vermutlich} kommt er später.
+eine Vermutung [äußern] | висловити припущення | высказать предположение | Die Ärztin {äußerte} eine Vermutung. | aussagen, sprechen, reden
+der Vergleich | порівняння | сравнение
+v vergleichen | порівнювати | сравнивать | {Vergleichen} Sie die Preise!
+a vergleichbar | порівнянний | сопоставимый | Die beiden Städte sind kaum {vergleichbar}.
+[im] Vergleich zu | порівняно з | по сравнению с | {Im} Vergleich zu Berlin ist es hier ruhig. | bei, auf, am
+einen Vergleich [ziehen] | провести порівняння | провести сравнение | Der Autor {zieht} einen Vergleich mit den 1920ern. | führen, legen, stellen
+die Voraussetzung | передумова | предпосылка
+v voraussetzen | передбачати, вимагати | предполагать, требовать | Der Job {setzt} gutes Englisch {voraus}.
+Voraussetzung [für] | передумова для | предпосылка для | Geduld ist die Voraussetzung {für} diesen Beruf. | von, auf, an
+die Voraussetzungen [erfüllen] | відповідати умовам | соответствовать условиям | Leider {erfüllen} Sie die Voraussetzungen nicht. | entsprechen, folgen, machen
+der Widerstand | опір | сопротивление
+v widerstehen | встояти перед | устоять перед | Diesem Kuchen kann niemand {widerstehen}.
+a widerstandsfähig | стійкий | стойкий | Die Pflanze ist sehr {widerstandsfähig}.
+Widerstand [leisten] | чинити опір | оказывать сопротивление | Die Anwohner {leisten} Widerstand gegen das Projekt. | machen, geben, halten
+auf Widerstand [stoßen] | наштовхнутися на опір | натолкнуться на сопротивление | Der Plan {stieß} auf Widerstand. | fallen, kommen, gehen
+die Kenntnis | відомість (офіц.) | сведение (офиц.)
+zur Kenntnis [nehmen] | взяти до відома | принять к сведению | Bitte {nehmen} Sie das zur Kenntnis. | annehmen, bekommen, haben
+in Kenntnis [setzen] | довести до відома | поставить в известность | Wir {setzen} Sie rechtzeitig in Kenntnis. | stellen, legen, führen
+! C1
+der Verdacht | підозра | подозрение
+v verdächtigen | підозрювати | подозревать | Man {verdächtigt} den Hausmeister.
+a verdächtig | підозрілий | подозрительный | Hier ist es {verdächtig} still.
+p der Verdächtige | підозрюваний | подозреваемый | Der {Verdächtige} schweigt.
+Verdacht [schöpfen] | запідозрити | заподозрить | Als das Licht ausging, {schöpfte} sie Verdacht. | nehmen, trinken, machen
+unter Verdacht [stehen] | бути під підозрою | быть под подозрением | Drei Personen {stehen} unter Verdacht. | liegen, sitzen, fallen
+der Anstoß | поштовх, імпульс | толчок, импульс
+v anstoßen | штовхнути, цокнутися | толкнуть, чокнуться | Wir {stoßen} auf das neue Jahr {an}.
+a anstößig | непристойний | неприличный | Der Witz war {anstößig}.
+den Anstoß [geben] | дати поштовх | дать толчок | Ein Leserbrief {gab} den Anstoß zur Diskussion. | machen, stellen, werfen
+Anstoß [nehmen] an | обурюватися чимось | возмущаться чем-то | Niemand {nahm} Anstoß an seiner Bemerkung. | machen, finden, bekommen
+der Aufschluss | роз'яснення | разъяснение
+a aufschlussreich | показовий, інформативний | показательный, информативный | Das Interview war {aufschlussreich}.
+Aufschluss [geben] über | пролити світло на | проливать свет на | Die Daten {geben} Aufschluss über unser Verhalten. | machen, werfen, bringen
+der Nachdruck | наполегливість | настойчивость
+a nachdrücklich | наполегливий, рішучий | настойчивый | Der Arzt warnte {nachdrücklich} vor dem Rauchen.
+[mit] Nachdruck | наполегливо | настойчиво | Sie forderte {mit} Nachdruck eine Antwort. | unter, bei, auf
+einer Sache Nachdruck [verleihen] | надати ваги чомусь | придать вес чему-то | Mit einer Geste {verlieh} er seinen Worten Nachdruck. | leihen, schenken, machen
+der Einwand | заперечення | возражение
+v einwenden | заперечити | возразить | Dagegen lässt sich nichts {einwenden}.
+a einwandfrei | бездоганний | безупречный | Das Rad ist in {einwandfreiem} Zustand.
+einen Einwand [erheben] | висунути заперечення | выдвинуть возражение | Niemand {erhob} einen Einwand. | heben, stellen, aufstehen

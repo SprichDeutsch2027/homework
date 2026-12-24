@@ -1945,7 +1945,7 @@
   let cabP = null;
   function cabOpen(sec) {
     if (padGrab) { padSel = padGrab.slice(0, NMAX); padGrab = "" }
-    if (!cabP) cabP = new Promise((res, no) => { const s = document.createElement("script"); s.src = BASE + "cab.js?v=2"; s.onload = () => { const go = () => res(window.sdCab), b = document.createElement("script"); if (window.SdBrain) return window.SdBrain.mem().then(go, go); b.src = BASE + "brain.js?v=2"; b.onload = () => window.SdBrain.mem().then(go, go); b.onerror = go; document.body.appendChild(b) }; s.onerror = () => { cabP = null; s.remove(); no() }; document.body.appendChild(s) });
+    if (!cabP) cabP = new Promise((res, no) => { const s = document.createElement("script"); s.src = BASE + "cab.js?v=2"; s.onload = () => { const go = () => res(window.sdCab), b = document.createElement("script"); if (window.SdBrain) return window.SdBrain.mem().then(go, go); b.src = BASE + "brain.js?v=3"; b.onload = () => window.SdBrain.mem().then(go, go); b.onerror = go; document.body.appendChild(b) }; s.onerror = () => { cabP = null; s.remove(); no() }; document.body.appendChild(s) });
     cabP.then(c => c.open(sec)).catch(() => accOpen("", "", true));
   }
   function langSet(nl) { LS("wr_ui_l", nl); if (window.appSetLang) window.appSetLang(nl); else { window.sdLeaving = true; location.reload() } }      // язык интерфейса = родной язык ученика
@@ -4011,7 +4011,7 @@
   /* 24.12: mind.js — «Вгадай!», «Три дублі», «Вухо», «сомневаюсь», «Золоті шви» (уроки и тесты с датой от 25.12). В тесте — раньше hwx.js: ответы 2.2 сначала выбирают, потом проверяют */
   if ((where().key === "test" || where().key === "lpart") && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mind.js?v=5"; s.async = false; document.body.appendChild(s) }
   /* 24.12: 🏮 brain.js — одна память на весь сайт: тест ДЗ, «Читай далі», темы → память слов; «Стежка дня» ведёт дальше */
-  if (!EMBED && !IN_MEET && !window.SdBrain && (/^(test|naht|talk|lesen)$/.test(where().key || "") || /\/words\//.test(location.pathname))) { const s = document.createElement("script"); s.src = BASE + "brain.js?v=2"; s.async = false; document.body.appendChild(s) }
+  if (!EMBED && !IN_MEET && !window.SdBrain && (/^(test|naht|talk|lesen)$/.test(where().key || "") || /\/words\//.test(location.pathname))) { const s = document.createElement("script"); s.src = BASE + "brain.js?v=3"; s.async = false; document.body.appendChild(s) }
   if (where().key === "test" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "hwx.js?v=4"; s.async = false; document.body.appendChild(s) }
   if (where().key === "test" && !EMBED && document.querySelector(".page>.chap") && document.querySelector(".page>.ex") && !window.__gm) gmLoad();
   /* ⭕ круг: ring.js (рисунок ободка, общий) — раньше play.js; порядок держим async=false */

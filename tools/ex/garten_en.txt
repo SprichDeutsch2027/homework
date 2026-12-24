@@ -1,0 +1,214 @@
+# Сад слов, английский (24.12.2026): как garten_de.txt
+! A1
+work | робота | работа
+v work | працювати | работать | She {works} in a small hotel.
+p worker | працівник | работник | Every {worker} gets a free lunch.
+[go] to work | йти на роботу | идти на работу | I {go} to work at seven. | make, take, play
+[hard] work | важка робота | тяжёлая работа | Moving house is {hard} work! | strong, heavy, thick
+[look] for work | шукати роботу | искать работу | My cousin is {looking} for work. | search, watch, see
+help | допомога | помощь
+v help | допомагати | помогать | Can you {help} me with this box?
+a helpful | корисний, готовий допомогти | полезный, отзывчивый | Thanks, that was really {helpful}.
+[ask] for help | просити про допомогу | просить о помощи | Don't be shy, {ask} for help! | say, tell, speak
+help someone [with] | допомогти комусь з | помочь кому-то с | He helps me {with} my homework. | in, by, on
+sleep | сон | сон
+v sleep | спати | спать | The baby {sleeps} all morning.
+a sleepy | сонний | сонный | I'm so {sleepy} after lunch.
+[go] to sleep | заснути, йти спати | засыпать, идти спать | The kids {went} to sleep at nine. | do, make, come
+a [good] night's sleep | добрий сон | хороший сон | You need a {good} night's sleep. | strong, big, tasty
+rain | дощ | дождь
+v rain | йти (про дощ) | идти (о дожде) | It {rained} all weekend.
+a rainy | дощовий | дождливый | On {rainy} days we play cards.
+[heavy] rain | сильний дощ | сильный дождь | The match stopped because of {heavy} rain. | strong, hard, big
+a [strong] wind | сильний вітер | сильный ветер | A {strong} wind broke my umbrella. | heavy, hard, thick
+question | питання | вопрос
+v question | розпитувати, ставити під сумнів | расспрашивать, ставить под вопрос | Two officers {questioned} the driver.
+[ask] a question | поставити питання | задать вопрос | Can I {ask} you a question? | put, make, say
+[answer] a question | відповісти на питання | ответить на вопрос | She {answered} every question. | reply, say, tell
+breakfast | сніданок | завтрак
+[have] breakfast | снідати | завтракать | We {have} breakfast on the balcony. | take, do, drink
+[have] a coffee | випити кави | выпить кофе | Let's {have} a coffee after class. | do, be, eat
+birth | народження | рождение
+p birthday boy | іменинник | именинник | Where is the {birthday boy}?
+be [born] | народитися | родиться | I was {born} in Lviv. | birth, borned, bear
+happy | щасливий | счастливый
+n happiness | щастя | счастье | You can't buy {happiness}.
+v cheer up | підбадьорити(ся) | подбодрить(ся) | {Cheer up}! Tomorrow is Friday.
+happy [with] | задоволений (чимось) | довольный (чем-то) | Are you happy {with} your new phone? | from, by, of
+[feel] happy | почуватися щасливо | чувствовать себя счастливо | Music makes me {feel} happy. | have, do, take
+! A2
+decision | рішення | решение
+v decide | вирішувати | решать | We {decided} to stay at home.
+a decisive | рішучий | решительный | A good captain is {decisive}.
+[make] a decision | прийняти рішення | принять решение | It's time to {make} a decision. | do, accept, put
+a [difficult] decision | важке рішення | трудное решение | Leaving was a {difficult} decision. | heavy, strong, thick
+mistake | помилка | ошибка
+v mistake | сплутати | перепутать | People often {mistake} me for my sister.
+a mistaken | помилковий | ошибочный | I think you are {mistaken}.
+[make] a mistake | зробити помилку | сделать ошибку | Everybody {makes} mistakes. | do, take, have
+[by] mistake | помилково | по ошибке | I took your bag {by} mistake. | on, with, from
+advice | порада | совет
+v advise | радити | советовать | The doctor {advised} me to rest.
+a advisable | бажано, варто | желательно | It's {advisable} to book early.
+[give] advice | дати пораду | дать совет | My aunt always {gives} good advice. | make, do, say
+a [piece] of advice | порада (одна) | совет (один) | Let me give you a {piece} of advice. | thing, part, number
+photo | фото | фото
+p photographer | фотограф | фотограф | The {photographer} was very patient.
+v photograph | фотографувати | фотографировать | She {photographs} birds.
+[take] a photo | зробити фото | сделать фото | Could you {take} a photo of us? | make, do, paint
+[take] a break | зробити перерву | сделать перерыв | You look tired, {take} a break. | make, do, give
+homework | домашнє завдання | домашнее задание
+[do] your homework | робити уроки | делать уроки | Have you {done} your homework? | make, take, learn
+[do] the shopping | ходити за покупками | делать покупки | Dad {does} the shopping on Saturdays. | make, take, buy
+[do] the dishes | мити посуд | мыть посуду | It's your turn to {do} the dishes! | make, take, get
+friendship | дружба | дружба
+p friend | друг | друг | She is a {friend} from school.
+a friendly | привітний | приветливый | The staff were very {friendly}.
+[make] friends | заводити друзів | заводить друзей | He {makes} friends easily. | do, take, build
+a [close] friend | близький друг | близкий друг | Only {close} friends came. | near, short, tight
+choice | вибір | выбор
+v choose | вибирати | выбирать | {Choose} any seat you like.
+a choosy | перебірливий | разборчивый | My cat is very {choosy} about food.
+[make] a choice | зробити вибір | сделать выбор | You have to {make} a choice. | do, take, give
+have no [choice] | не мати вибору | не иметь выбора | The last bus had left, so we had no {choice}. | choose, choosing, elect
+interest | інтерес | интерес
+v interest | цікавити | интересовать | Politics doesn't {interest} me.
+a interested | зацікавлений | заинтересованный | I'm {interested} in old maps.
+a interesting | цікавий | интересный | That's an {interesting} idea.
+interested [in] | зацікавлений у | интересующийся (чем-то) | Is she interested {in} the job? | by, with, on
+health | здоров'я | здоровье
+v heal | загоюватися | заживать | The cut will {heal} in a week.
+a healthy | здоровий | здоровый | Nuts are a {healthy} snack.
+[catch] a cold | застудитися | простудиться | Put on a hat or you'll {catch} a cold. | take, find, bring
+[have] a headache | мати головний біль | иметь головную боль | I {have} a terrible headache. | am, do, make
+the news | новини | новости
+a new | новий | новый | Is that a {new} jacket?
+[good] news | гарна новина | хорошая новость | I've got {good} news for you! | well, goodly, right
+a [piece] of news | новина (одна) | новость (одна) | That's a surprising {piece} of news. | thing, one, new
+success | успіх | успех
+v succeed | досягати успіху | добиваться успеха | If you try again, you will {succeed}.
+a successful | успішний | успешный | Her café is very {successful}.
+succeed [in] | досягти успіху в | преуспеть в | They succeeded {in} finding a flat. | on, to, by
+a [great] success | великий успіх | большой успех | The party was a {great} success. | strong, high, heavy
+! B1
+experience | досвід | опыт
+v experience | переживати, зазнавати | испытывать | I have never {experienced} such cold.
+a experienced | досвідчений | опытный | We need an {experienced} driver.
+[gain] experience | набувати досвіду | набираться опыта | Volunteering is a way to {gain} experience. | win, make, buy
+experience [in] | досвід у | опыт в | Do you have experience {in} sales? | at, on, about
+responsibility | відповідальність | ответственность
+a responsible | відповідальний | ответственный | Who is {responsible} for this mess?
+[take] responsibility | взяти відповідальність | взять ответственность | He {took} responsibility for the accident. | make, do, put
+responsible [for] | відповідальний за | ответственный за | She is responsible {for} the budget. | of, about, on
+attention | увага | внимание
+v attend | відвідувати, бути присутнім | посещать, присутствовать | Two hundred people {attended} the wedding.
+a attentive | уважний | внимательный | The waiter was very {attentive}.
+[pay] attention | звертати увагу | обращать внимание | Please {pay} attention to the signs. | turn, do, make
+attention [to] | увага до | внимание к | Nobody paid attention {to} the noise. | on, for, at
+argument | суперечка, довід | спор, довод
+v argue | сперечатися | спорить | My parents rarely {argue}.
+a argumentative | любить сперечатися | любящий спорить | He gets {argumentative} when he is hungry.
+[have] an argument | посваритися | поссориться | We {had} an argument about money. | make, do, be
+argue [about] | сперечатися про | спорить о | They argue {about} politics. | at, on, from
+improvement | покращення | улучшение
+v improve | покращувати(ся) | улучшать(ся) | Your accent has really {improved}.
+[room] for improvement | є куди рости | есть что улучшить | The app is good, but there is {room} for improvement. | place, field, area
+an improvement [in] | покращення в | улучшение в | There is a clear improvement {in} her writing. | at, by, with
+complaint | скарга | жалоба
+v complain | скаржитися | жаловаться | The neighbours {complained} about the noise.
+[make] a complaint | подати скаргу | подать жалобу | I'd like to {make} a complaint. | do, say, bring
+complain [about] | скаржитися на | жаловаться на | Stop complaining {about} the weather! | on, at, for
+knowledge | знання | знание
+v know | знати | знать | Do you {know} the way?
+a knowledgeable | обізнаний | знающий | Our guide was very {knowledgeable}.
+[good] knowledge of | добре знання (чогось) | хорошее знание (чего-то) | He has a {good} knowledge of Spanish. | big, strong, much
+to my [knowledge] | наскільки я знаю | насколько мне известно | To my {knowledge}, the shop is closed. | know, knowing, information
+agreement | згода, угода | согласие, соглашение
+v agree | погоджуватися | соглашаться | I totally {agree} with you.
+a agreeable | приємний | приятный | We spent an {agreeable} evening.
+[reach] an agreement | дійти згоди | прийти к соглашению | After six hours they {reached} an agreement. | come, arrive, go
+agree [with] | погоджуватися з | соглашаться с | I don't agree {with} you. | to, on, by
+difference | різниця | разница
+v differ | відрізнятися | отличаться | Opinions {differ} on this.
+a different | інший, різний | другой, разный | We come from {different} countries.
+the difference [between] | різниця між | разница между | What's the difference {between} a hare and a rabbit? | among, from, of
+[make] a difference | мати значення, змінювати щось | иметь значение, менять что-то | Your help {made} a real difference. | do, play, take
+effort | зусилля | усилие
+a effortless | легкий, без зусиль | лёгкий, без усилий | She makes dancing look {effortless}.
+[make] an effort | докласти зусиль | приложить усилие | {Make} an effort to be on time. | do, take, give
+well [worth] the effort | варте зусиль | стоит усилий | The climb was well {worth} the effort. | cost, worthy, value
+fear | страх | страх
+v fear | боятися | бояться | Many people {fear} change.
+a afraid | наляканий | испуганный | Don't be {afraid}, he doesn't bite.
+a frightening | лячний | пугающий | The storm was {frightening}.
+afraid [of] | боятися (чогось) | бояться (чего-то) | Are you afraid {of} the dark? | from, before, by
+growth | зростання | рост
+v grow | рости | расти | Tomatoes {grow} well here.
+p grown-up | дорослий | взрослый | Ask a {grown-up} to help you.
+grow [up] | вирости, подорослішати | вырасти, повзрослеть | I grew {up} in a village. | on, over, off
+[rapid] growth | швидке зростання | быстрый рост | The city has seen {rapid} growth. | hurried, quickly, hasty
+promise | обіцянка | обещание
+v promise | обіцяти | обещать | You {promised} to call!
+a promising | багатообіцяльний | многообещающий | She's a {promising} young pianist.
+[keep] a promise | дотримати обіцянки | сдержать обещание | He always {keeps} his promises. | hold, save, stay
+[break] a promise | порушити обіцянку | нарушить обещание | Never {break} a promise to a child. | destroy, cut, ruin
+! B2
+influence | вплив | влияние
+v influence | впливати | влиять | Friends {influence} what we buy.
+a influential | впливовий | влиятельный | He's an {influential} critic.
+have an influence [on] | мати вплив на | иметь влияние на | Weather has an influence {on} our mood. | at, for, to
+under the [influence] | під впливом | под влиянием | He was driving under the {influence} of alcohol. | impression, effective, affect
+conclusion | висновок | вывод
+v conclude | робити висновок | делать вывод | The report {concludes} that sleep matters.
+a conclusive | переконливий, остаточний | убедительный, окончательный | There is no {conclusive} proof.
+[draw] a conclusion | зробити висновок | сделать вывод | What conclusion can we {draw} from this? | do, take, paint
+[jump] to conclusions | робити поспішні висновки | делать поспешные выводы | Let's not {jump} to conclusions. | run, fall, throw
+[come] to the conclusion | дійти висновку | прийти к выводу | I {came} to the conclusion that he was right. | go, reach, walk
+assumption | припущення | предположение
+v assume | припускати | предполагать | I {assume} you've met before.
+[make] an assumption | робити припущення | делать предположение | You're {making} a lot of assumptions. | do, give, take
+[on] the assumption that | виходячи з того, що | исходя из того, что | We planned it {on} the assumption that it wouldn't rain. | by, at, from
+criticism | критика | критика
+v criticize | критикувати | критиковать | She rarely {criticizes} her team.
+p critic | критик | критик | The {critics} loved the play.
+a critical | критичний | критический | He was very {critical} of the plan.
+[constructive] criticism | конструктивна критика | конструктивная критика | {Constructive} criticism helps you grow. | building, constructing, structural
+critical [of] | критично налаштований до | критично настроенный к | The press was critical {of} the mayor. | to, on, against
+awareness | обізнаність | осведомлённость
+a aware | той, що знає, усвідомлює | осведомлённый | I wasn't {aware} of the problem.
+[raise] awareness | привертати увагу до проблеми | привлекать внимание к проблеме | The campaign {raises} awareness about allergies. | rise, lift, high
+aware [of] | обізнаний про | осведомлённый о | Are you aware {of} the risks? | from, on, by
+reliability | надійність | надёжность
+v rely | покладатися | полагаться | You can {rely} on me.
+a reliable | надійний | надёжный | We need a {reliable} car.
+rely [on] | покладатися на | полагаться на | Don't rely {on} the weather forecast. | at, in, to
+competition | змагання, конкуренція | соревнование, конкуренция
+v compete | змагатися | соревноваться | Small shops can't {compete} with chains.
+p competitor | конкурент | конкурент | Our main {competitor} lowered the prices.
+a competitive | конкурентний | конкурентный | It's a very {competitive} market.
+[fierce] competition | жорстка конкуренція | жёсткая конкуренция | There is {fierce} competition for this job. | thick, cruel, angry
+[face] competition | стикатися з конкуренцією | сталкиваться с конкуренцией | Local farmers {face} tough competition. | head, look, eye
+commitment | відданість, зобов'язання | преданность, обязательство
+v commit | присвятити себе, зобов'язатися | посвятить себя, обязаться | She {committed} herself to the project.
+a committed | відданий справі | преданный делу | They are {committed} teachers.
+[make] a commitment | взяти на себе зобов'язання | взять на себя обязательство | Don't {make} a commitment you can't keep. | do, bring, accept
+commitment [to] | відданість (чомусь) | преданность (чему-то) | We admire her commitment {to} her students. | for, on, at
+! C1
+scrutiny | пильна перевірка | пристальная проверка
+v scrutinize | пильно вивчати | пристально изучать | Voters {scrutinize} every word.
+[come] under scrutiny | опинитися під пильною увагою | оказаться под пристальным вниманием | The deal has {come} under scrutiny. | go, step, drive
+[close] scrutiny | ретельна перевірка | тщательная проверка | His theory didn't survive {close} scrutiny. | near, tight, dense
+relevance | доречність | уместность
+a relevant | доречний | уместный | Please stick to the {relevant} facts.
+relevant [to] | що стосується | относящийся к | That's not relevant {to} our case. | with, about, on
+[bear] no relevance to | не мати стосунку до | не иметь отношения к | The remark {bore} no relevance to the topic. | bring, hold, wear
+resilience | стійкість | стойкость
+a resilient | стійкий, життєстійкий | стойкий, жизнестойкий | Children are remarkably {resilient}.
+[build] resilience | розвивати стійкість | развивать стойкость | Small failures help us {build} resilience. | construct, do, put
+controversy | гостра суперечка | острый спор
+a controversial | суперечливий | спорный | It was a {controversial} decision.
+[spark] controversy | викликати гострі суперечки | вызвать острые споры | Her tweet {sparked} controversy. | light, burn, shine
+reluctance | небажання | нежелание
+a reluctant | неохочий | неохотный | He was {reluctant} to talk about it.
+[with] great reluctance | дуже неохоче | очень неохотно | {With} great reluctance, she sold the house. | by, in, under
+reluctant [to] do | неохоче робити | неохотно делать | Banks are reluctant {to} lend money. | for, in, at
