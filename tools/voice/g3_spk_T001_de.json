@@ -1,0 +1,3142 @@
+{
+"site/de/f": [
+{
+"id": "de_t1e023",
+"text": "Rosa sagt: „Hallo, Amir!“",
+"dur": 2.06,
+"sim": 0.729,
+"ref": 0.062,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e027",
+"text": "Rosa sagt: „Guten Morgen!“",
+"dur": 2.18,
+"sim": 0.65,
+"ref": 0.209,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e031",
+"text": "Rosa sagt: „Guten Abend, Klaus!“",
+"dur": 2.02,
+"sim": 0.722,
+"ref": 0.134,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e035",
+"text": "Amir lacht: „Mir geht's gut.“",
+"dur": 1.75,
+"sim": 0.745,
+"ref": 0.096,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e039",
+"text": "Rosa sagt: „Bis morgen, Amir!“",
+"dur": 2.36,
+"sim": 0.772,
+"ref": 0.121,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e043",
+"text": "Rosa winkt: „Bis bald!“",
+"dur": 2.1,
+"sim": 0.769,
+"ref": 0.134,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e047",
+"text": "Rosa sagt: „Schönes Wochenende!“",
+"dur": 2.21,
+"sim": 0.734,
+"ref": 0.104,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e051",
+"text": "Rosa gibt Amir die Hand.",
+"dur": 1.74,
+"sim": 0.721,
+"ref": 0.011,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e055",
+"text": "Amir ruft: „Hallo zusammen!“",
+"dur": 1.9,
+"sim": 0.765,
+"ref": 0.069,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e059",
+"text": "Der Morgen ist schön.",
+"dur": 1.16,
+"sim": 0.657,
+"ref": 0.117,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e063",
+"text": "Der Abend im Treffpunkt ist ruhig.",
+"dur": 1.95,
+"sim": 0.76,
+"ref": 0.04,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e067",
+"text": "Amir sagt: „Danke, Rosa!“",
+"dur": 2.24,
+"sim": 0.765,
+"ref": 0.07,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e071",
+"text": "Die Hand ist warm.",
+"dur": 1.11,
+"sim": 0.7,
+"ref": 0.02,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e075",
+"text": "Rosa sagt: „Mach's gut, Amir!“",
+"dur": 2.29,
+"sim": 0.789,
+"ref": 0.17,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e079",
+"text": "Rosa findet Amir nett.",
+"dur": 1.55,
+"sim": 0.607,
+"ref": 0.146,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e083",
+"text": "Rosa legt auf: „Auf Wiederhören!“",
+"dur": 2.18,
+"sim": 0.731,
+"ref": 0.132,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e087",
+"text": "Der neue Ehrenamtliche ist sympathisch.",
+"dur": 2.13,
+"sim": 0.81,
+"ref": 0.062,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e091",
+"text": "Rosa grüßt den Nachbarn am Fenster.",
+"dur": 2.03,
+"sim": 0.759,
+"ref": 0.142,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e095",
+"text": "In Hamburg sagt man „Moin“.",
+"dur": 1.34,
+"sim": 0.764,
+"ref": 0.049,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e099",
+"text": "Im Treffpunkt duzen sich fast alle Ehrenamtlichen.",
+"dur": 2.96,
+"sim": 0.817,
+"ref": 0.131,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e103",
+"text": "Am Ende sagt Amir: „Schönen Tag noch!“",
+"dur": 2.43,
+"sim": 0.785,
+"ref": 0.057,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e107",
+"text": "Amir verabschiedet sich von jedem Gast an der Tür.",
+"dur": 2.65,
+"sim": 0.846,
+"ref": 0.065,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e111",
+"text": "Rosa findet, dass Amir sehr höflich ist.",
+"dur": 2.76,
+"sim": 0.788,
+"ref": 0.084,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e115",
+"text": "Im Treffpunkt ist die Stimmung locker.",
+"dur": 1.88,
+"sim": 0.653,
+"ref": 0.05,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e119",
+"text": "Der Abschied am Abend dauert lange.",
+"dur": 1.83,
+"sim": 0.724,
+"ref": 0.042,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e123",
+"text": "„Meld dich mal!“, sagt Rosa zum Abschied.",
+"dur": 2.49,
+"sim": 0.764,
+"ref": 0.129,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e127",
+"text": "Rosa begrüßt jeden Gast persönlich.",
+"dur": 2.35,
+"sim": 0.735,
+"ref": 0.142,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e131",
+"text": "Rosa begrüßt Amir am ersten Tag herzlich.",
+"dur": 3.06,
+"sim": 0.806,
+"ref": 0.101,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e135",
+"text": "In München sagt die Verkäuferin „Grüß Gott“.",
+"dur": 2.54,
+"sim": 0.804,
+"ref": 0.048,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e139",
+"text": "Beim Tee macht Amir ein bisschen Smalltalk.",
+"dur": 2.16,
+"sim": 0.801,
+"ref": -0.019,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e143",
+"text": "Ein Jugendlicher ruft beim Rausgehen „Tschau!“.",
+"dur": 2.22,
+"sim": 0.746,
+"ref": 0.096,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e147",
+"text": "Der neue Besucher wirkt am Anfang etwas distanziert.",
+"dur": 2.75,
+"sim": 0.823,
+"ref": 0.144,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e151",
+"text": "Amir und Malik kennen sich nur flüchtig von der Uni.",
+"dur": 2.67,
+"sim": 0.776,
+"ref": 0.08,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e155",
+"text": "Klaus lässt sich leider nur selten im Treffpunkt blicken.",
+"dur": 2.7,
+"sim": 0.795,
+"ref": 0.167,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e159",
+"text": "Vom Fahrrad aus winkt Petra Rosa kurz zu.",
+"dur": 2.53,
+"sim": 0.755,
+"ref": 0.017,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e163",
+"text": "„Wie geht's?“ ist oft nur eine Floskel.",
+"dur": 2.21,
+"sim": 0.73,
+"ref": 0.055,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e167",
+"text": "Hannah begrüßt Tom überschwänglich mit drei Küssen.",
+"dur": 2.55,
+"sim": 0.8,
+"ref": 0.065,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e171",
+"text": "Amir sagt: „Gut! Und dir?“",
+"dur": 2.31,
+"sim": 0.669,
+"ref": 0.1,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x002",
+"text": "Mir geht's gut, danke. Und dir?",
+"dur": 2.22,
+"sim": 0.708,
+"ref": 0.042,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w022",
+"text": "hallo",
+"dur": 0.56,
+"sim": 0.306,
+"ref": 0.045,
+"odd": true,
+"short": true
+},
+{
+"id": "de_t1w026",
+"text": "Guten Morgen",
+"dur": 0.92,
+"sim": 0.372,
+"ref": -0.046,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w030",
+"text": "Guten Abend",
+"dur": 0.8,
+"sim": 0.551,
+"ref": 0.016,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w034",
+"text": "Mir geht's gut",
+"dur": 1.05,
+"sim": 0.533,
+"ref": 0.067,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w038",
+"text": "Bis morgen",
+"dur": 0.74,
+"sim": 0.582,
+"ref": 0.13,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w042",
+"text": "Bis bald",
+"dur": 0.79,
+"sim": 0.599,
+"ref": 0.06,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w046",
+"text": "Schönes Wochenende",
+"dur": 1.25,
+"sim": 0.655,
+"ref": -0.013,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w050",
+"text": "die Hand geben",
+"dur": 1.21,
+"sim": 0.551,
+"ref": 0.152,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w054",
+"text": "Hallo zusammen",
+"dur": 0.99,
+"sim": 0.602,
+"ref": 0.016,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w058",
+"text": "der Morgen",
+"dur": 0.81,
+"sim": 0.438,
+"ref": -0.089,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w062",
+"text": "der Abend",
+"dur": 0.93,
+"sim": 0.648,
+"ref": 0.113,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w066",
+"text": "danke",
+"dur": 0.63,
+"sim": 0.481,
+"ref": -0.113,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w070",
+"text": "die Hand",
+"dur": 0.86,
+"sim": 0.617,
+"ref": 0.12,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w074",
+"text": "Mach's gut",
+"dur": 0.99,
+"sim": 0.625,
+"ref": 0.166,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w078",
+"text": "nett",
+"dur": 0.62,
+"sim": 0.403,
+"ref": 0.103,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w082",
+"text": "auf Wiederhören",
+"dur": 0.99,
+"sim": 0.587,
+"ref": -0.013,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w086",
+"text": "sympathisch",
+"dur": 1.04,
+"sim": 0.508,
+"ref": 0.216,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w090",
+"text": "der Nachbar",
+"dur": 0.93,
+"sim": 0.703,
+"ref": 0.033,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w094",
+"text": "Moin",
+"dur": 0.64,
+"sim": 0.345,
+"ref": -0.042,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w098",
+"text": "duzen",
+"dur": 0.64,
+"sim": 0.404,
+"ref": 0.133,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w102",
+"text": "Schönen Tag noch",
+"dur": 1.04,
+"sim": 0.553,
+"ref": 0.127,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w106",
+"text": "sich verabschieden",
+"dur": 1.09,
+"sim": 0.652,
+"ref": 0.066,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w110",
+"text": "höflich",
+"dur": 0.73,
+"sim": 0.407,
+"ref": 0.044,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w114",
+"text": "locker",
+"dur": 0.59,
+"sim": 0.337,
+"ref": 0.056,
+"odd": true,
+"short": true
+},
+{
+"id": "de_t1w118",
+"text": "der Abschied",
+"dur": 0.89,
+"sim": 0.504,
+"ref": -0.032,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w122",
+"text": "sich melden",
+"dur": 0.87,
+"sim": 0.613,
+"ref": 0.203,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w126",
+"text": "begrüßen",
+"dur": 0.82,
+"sim": 0.261,
+"ref": 0.047,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w130",
+"text": "jemanden herzlich begrüßen",
+"dur": 1.66,
+"sim": 0.724,
+"ref": 0.124,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w134",
+"text": "Grüß Gott",
+"dur": 1.19,
+"sim": 0.453,
+"ref": 0.155,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w138",
+"text": "der Smalltalk",
+"dur": 1.15,
+"sim": 0.552,
+"ref": -0.012,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w142",
+"text": "Tschau",
+"dur": 0.61,
+"sim": 0.262,
+"ref": 0.112,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w146",
+"text": "distanziert",
+"dur": 0.94,
+"sim": 0.693,
+"ref": 0.184,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w150",
+"text": "sich flüchtig kennen",
+"dur": 1.16,
+"sim": 0.588,
+"ref": 0.162,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w154",
+"text": "sich blicken lassen",
+"dur": 1.11,
+"sim": 0.591,
+"ref": 0.222,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w158",
+"text": "zuwinken",
+"dur": 0.94,
+"sim": 0.474,
+"ref": 0.084,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w162",
+"text": "die Floskel",
+"dur": 1.02,
+"sim": 0.522,
+"ref": 0.07,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w166",
+"text": "überschwänglich",
+"dur": 1.01,
+"sim": 0.648,
+"ref": 0.122,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w170",
+"text": "Und dir?",
+"dur": 0.91,
+"sim": 0.558,
+"ref": 0.063,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x000",
+"text": "Hallo, Amir! Guten Morgen!",
+"dur": 2.26,
+"sim": 0.472,
+"ref": -0.121,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1x004",
+"text": "Oh! Hier ist Kaffee. Und da kommt Frau Brandl.",
+"dur": 3.11,
+"sim": 0.803,
+"ref": 0.036,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x008",
+"text": "Zu Frau Brandl sagen wir „Sie“, zu mir sagst du „du“.",
+"dur": 2.44,
+"sim": 0.792,
+"ref": 0.156,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x012",
+"text": "Tschüss, Amir! Bis morgen!",
+"dur": 1.93,
+"sim": 0.655,
+"ref": 0.117,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w024",
+"text": "tschüss",
+"dur": 0.78,
+"sim": 0.294,
+"ref": -0.052,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w028",
+"text": "Guten Tag",
+"dur": 0.87,
+"sim": 0.538,
+"ref": 0.028,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w032",
+"text": "Auf Wiedersehen",
+"dur": 1.14,
+"sim": 0.691,
+"ref": 0.038,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w036",
+"text": "grüßen",
+"dur": 0.73,
+"sim": 0.247,
+"ref": -0.014,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w040",
+"text": "bis später",
+"dur": 0.91,
+"sim": 0.65,
+"ref": 0.014,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w044",
+"text": "Gute Nacht",
+"dur": 1.09,
+"sim": 0.447,
+"ref": 0.146,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w048",
+"text": "die Anrede",
+"dur": 0.95,
+"sim": 0.629,
+"ref": 0.091,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w052",
+"text": "Es geht so",
+"dur": 0.8,
+"sim": 0.567,
+"ref": 0.101,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w056",
+"text": "Bis dann",
+"dur": 0.77,
+"sim": 0.462,
+"ref": -0.058,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w060",
+"text": "der Tag",
+"dur": 1.05,
+"sim": 0.632,
+"ref": 0.103,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w064",
+"text": "die Nacht",
+"dur": 0.94,
+"sim": 0.461,
+"ref": 0.122,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w068",
+"text": "bitte",
+"dur": 0.5,
+"sim": 0.389,
+"ref": -0.049,
+"odd": true,
+"short": true
+},
+{
+"id": "de_t1w072",
+"text": "herzlich",
+"dur": 0.85,
+"sim": 0.287,
+"ref": 0.154,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w076",
+"text": "freundlich",
+"dur": 0.83,
+"sim": 0.406,
+"ref": -0.043,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w080",
+"text": "sich bedanken",
+"dur": 1.02,
+"sim": 0.632,
+"ref": 0.098,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w084",
+"text": "lange nicht gesehen",
+"dur": 1.13,
+"sim": 0.587,
+"ref": 0.011,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w088",
+"text": "der Besuch",
+"dur": 0.81,
+"sim": 0.603,
+"ref": 0.211,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w092",
+"text": "formell",
+"dur": 0.84,
+"sim": 0.477,
+"ref": -0.106,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w096",
+"text": "Servus",
+"dur": 1.0,
+"sim": 0.419,
+"ref": 0.007,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w100",
+"text": "siezen",
+"dur": 0.83,
+"sim": 0.359,
+"ref": 0.154,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w104",
+"text": "Schönen Feierabend",
+"dur": 1.54,
+"sim": 0.57,
+"ref": -0.042,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w108",
+"text": "ansprechen",
+"dur": 0.96,
+"sim": 0.565,
+"ref": 0.029,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w112",
+"text": "unhöflich",
+"dur": 1.25,
+"sim": 0.515,
+"ref": -0.005,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w116",
+"text": "winken",
+"dur": 0.81,
+"sim": 0.36,
+"ref": -0.038,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w120",
+"text": "umarmen",
+"dur": 0.96,
+"sim": 0.389,
+"ref": -0.047,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w124",
+"text": "der Händedruck",
+"dur": 0.91,
+"sim": 0.524,
+"ref": -0.014,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w128",
+"text": "die Begrüßung",
+"dur": 0.89,
+"sim": 0.494,
+"ref": 0.09,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w132",
+"text": "vertraut",
+"dur": 0.83,
+"sim": 0.593,
+"ref": 0.11,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w136",
+"text": "zunicken",
+"dur": 0.88,
+"sim": 0.365,
+"ref": 0.01,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w140",
+"text": "das Du anbieten",
+"dur": 1.09,
+"sim": 0.712,
+"ref": 0.131,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w144",
+"text": "per Du sein",
+"dur": 1.04,
+"sim": 0.62,
+"ref": 0.095,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w148",
+"text": "förmlich",
+"dur": 1.03,
+"sim": 0.448,
+"ref": 0.026,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w152",
+"text": "ins Gespräch kommen",
+"dur": 1.23,
+"sim": 0.758,
+"ref": 0.099,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w156",
+"text": "kurz angebunden",
+"dur": 1.21,
+"sim": 0.664,
+"ref": 0.049,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w160",
+"text": "die Umgangsform",
+"dur": 1.06,
+"sim": 0.511,
+"ref": 0.023,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w164",
+"text": "die Etikette",
+"dur": 0.89,
+"sim": 0.426,
+"ref": 0.012,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w168",
+"text": "Wie geht's?",
+"dur": 0.86,
+"sim": 0.498,
+"ref": 0.169,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w172",
+"text": "Und Ihnen?",
+"dur": 0.76,
+"sim": 0.584,
+"ref": 0.05,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e025",
+"text": "Amir sagt: „Tschüss, Rosa!“",
+"dur": 2.3,
+"sim": 0.711,
+"ref": 0.148,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e029",
+"text": "Amir sagt: „Guten Tag, Frau Brandl!“",
+"dur": 2.29,
+"sim": 0.728,
+"ref": 0.106,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e033",
+"text": "Amir sagt: „Auf Wiedersehen!“",
+"dur": 1.98,
+"sim": 0.74,
+"ref": 0.088,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e037",
+"text": "Amir grüßt alle Gäste.",
+"dur": 1.68,
+"sim": 0.729,
+"ref": 0.037,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e041",
+"text": "Amir ruft: „Bis später!“",
+"dur": 1.91,
+"sim": 0.659,
+"ref": 0.096,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e045",
+"text": "Rosa sagt leise: „Gute Nacht!“",
+"dur": 2.31,
+"sim": 0.68,
+"ref": 0.068,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e049",
+"text": "„Du“ ist eine Anrede.",
+"dur": 1.56,
+"sim": 0.641,
+"ref": 0.119,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e053",
+"text": "Klaus sagt: „Es geht so.“",
+"dur": 1.8,
+"sim": 0.702,
+"ref": 0.023,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e057",
+"text": "Amir sagt: „Bis dann, Malik!“",
+"dur": 2.03,
+"sim": 0.72,
+"ref": 0.032,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e061",
+"text": "Der Tag ist lang.",
+"dur": 1.05,
+"sim": 0.682,
+"ref": 0.059,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e065",
+"text": "Die Nacht ist dunkel.",
+"dur": 1.26,
+"sim": 0.781,
+"ref": 0.105,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e069",
+"text": "Rosa sagt: „Tee? Bitte!“",
+"dur": 2.5,
+"sim": 0.745,
+"ref": 0.151,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e073",
+"text": "Rosa lacht herzlich.",
+"dur": 1.54,
+"sim": 0.623,
+"ref": 0.125,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e077",
+"text": "Amir ist sehr freundlich.",
+"dur": 1.47,
+"sim": 0.661,
+"ref": 0.137,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e081",
+"text": "Amir bedankt sich bei Rosa für den Tee.",
+"dur": 2.13,
+"sim": 0.795,
+"ref": 0.14,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e085",
+"text": "Rosa ruft: „Clara! Lange nicht gesehen!“",
+"dur": 3.44,
+"sim": 0.794,
+"ref": 0.157,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e089",
+"text": "Heute kommt viel Besuch in den Treffpunkt.",
+"dur": 2.21,
+"sim": 0.735,
+"ref": 0.114,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e093",
+"text": "„Sie“ ist formell, „du“ nicht.",
+"dur": 1.89,
+"sim": 0.756,
+"ref": 0.19,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e097",
+"text": "In Wien sagt Hannah „Servus“.",
+"dur": 1.68,
+"sim": 0.741,
+"ref": 0.092,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e101",
+"text": "Amir siezt die ältere Dame höflich.",
+"dur": 2.04,
+"sim": 0.8,
+"ref": 0.139,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e105",
+"text": "Um sechs ruft Rosa: „Schönen Feierabend!“",
+"dur": 2.86,
+"sim": 0.788,
+"ref": 0.149,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e109",
+"text": "Amir spricht eine Besucherin freundlich an.",
+"dur": 2.19,
+"sim": 0.763,
+"ref": 0.078,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e113",
+"text": "Ohne Gruß wegzugehen ist unhöflich.",
+"dur": 2.17,
+"sim": 0.693,
+"ref": 0.044,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e117",
+"text": "Lilli winkt Amir durch das Fenster.",
+"dur": 1.95,
+"sim": 0.751,
+"ref": 0.058,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e121",
+"text": "Rosa umarmt ihre alte Freundin.",
+"dur": 2.21,
+"sim": 0.754,
+"ref": 0.052,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e125",
+"text": "Herr Albrecht hat einen festen Händedruck.",
+"dur": 2.09,
+"sim": 0.825,
+"ref": 0.078,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e129",
+"text": "Zur Begrüßung gibt es Tee.",
+"dur": 1.89,
+"sim": 0.683,
+"ref": 0.036,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e133",
+"text": "Nach einer Woche ist Amir der Ort schon vertraut.",
+"dur": 2.46,
+"sim": 0.76,
+"ref": -0.047,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e137",
+"text": "Herr Günter nickt Amir freundlich zu.",
+"dur": 2.11,
+"sim": 0.794,
+"ref": 0.091,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e141",
+"text": "Nach dem ersten Arbeitstag bietet Rosa Amir das Du an.",
+"dur": 3.2,
+"sim": 0.81,
+"ref": 0.098,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e145",
+"text": "Rosa und Petra sind schon seit Jahren per Du.",
+"dur": 2.31,
+"sim": 0.763,
+"ref": 0.165,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e149",
+"text": "Das Schreiben aus dem Rathaus klingt sehr förmlich.",
+"dur": 2.7,
+"sim": 0.775,
+"ref": 0.091,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e153",
+"text": "Beim Kaffee kommt Amir mit einem älteren Herrn ins Gespräch.",
+"dur": 3.07,
+"sim": 0.747,
+"ref": 0.058,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e157",
+"text": "Am Telefon ist der Mann vom Amt heute kurz angebunden.",
+"dur": 2.92,
+"sim": 0.805,
+"ref": 0.135,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e161",
+"text": "Im Kurs geht es auch um die Umgangsformen im Büro.",
+"dur": 2.8,
+"sim": 0.822,
+"ref": 0.027,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e165",
+"text": "Beim Empfang im Rathaus gilt eine strenge Etikette.",
+"dur": 2.74,
+"sim": 0.761,
+"ref": 0.092,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e169",
+"text": "Rosa fragt: „Wie geht's, Amir?“",
+"dur": 2.38,
+"sim": 0.706,
+"ref": 0.086,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e173",
+"text": "Amir fragt Herrn Günter: „Und Ihnen?“",
+"dur": 2.36,
+"sim": 0.774,
+"ref": 0.034,
+"odd": false,
+"short": false
+}
+],
+"site/de/m": [
+{
+"id": "de_t1x003",
+"text": "Es geht so. Ich bin müde.",
+"dur": 1.96,
+"sim": 0.73,
+"ref": 0.193,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x007",
+"text": "Auch gut, danke!",
+"dur": 1.03,
+"sim": 0.553,
+"ref": 0.087,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x011",
+"text": "Auf Wiedersehen! Schönes Wochenende!",
+"dur": 1.91,
+"sim": 0.674,
+"ref": 0.082,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x015",
+"text": "Am Morgen sagt er „Guten Morgen“ und gibt Rosa die Hand.",
+"dur": 2.31,
+"sim": 0.741,
+"ref": 0.063,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x019",
+"text": "Um neun winkt Amir: „Tschüss zusammen! Bis morgen!“",
+"dur": 4.46,
+"sim": 0.802,
+"ref": 0.102,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x006",
+"text": "Guten Tag! Danke, gut. Und Ihnen?",
+"dur": 2.94,
+"sim": 0.66,
+"ref": 0.304,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x010",
+"text": "Auf Wiedersehen, Amir!",
+"dur": 1.15,
+"sim": 0.618,
+"ref": -0.03,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x014",
+"text": "Heute ist Amirs erster Tag im Treffpunkt Nord.",
+"dur": 2.48,
+"sim": 0.773,
+"ref": 0.099,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x018",
+"text": "Klaus kommt am Abend. „Guten Abend, Klaus!“",
+"dur": 4.18,
+"sim": 0.668,
+"ref": -0.003,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x016",
+"text": "Viele Leute kommen. Amir ist freundlich und sagt „Guten Tag“.",
+"dur": 4.28,
+"sim": 0.816,
+"ref": 0.222,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x020",
+"text": "Rosa sagt: „Gute Nacht, Amir!“",
+"dur": 2.35,
+"sim": 0.683,
+"ref": 0.172,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x001",
+"text": "Guten Morgen, Rosa! Wie geht's?",
+"dur": 3.17,
+"sim": 0.55,
+"ref": 0.122,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x005",
+"text": "Guten Tag, Frau Brandl! Wie geht es Ihnen?",
+"dur": 2.29,
+"sim": 0.788,
+"ref": 0.137,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x009",
+"text": "Alles klar!",
+"dur": 0.7,
+"sim": 0.515,
+"ref": 0.005,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1x013",
+"text": "Bis morgen, Rosa!",
+"dur": 1.0,
+"sim": 0.553,
+"ref": 0.13,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x017",
+"text": "Ein Mann sagt nur „Moin!“. Amir lacht: „Moin!“",
+"dur": 4.25,
+"sim": 0.781,
+"ref": 0.015,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x021",
+"text": "Amir ist müde, aber froh.",
+"dur": 1.95,
+"sim": 0.627,
+"ref": 0.146,
+"odd": false,
+"short": false
+}
+],
+"v2/de/f": [
+{
+"id": "de_t1e023",
+"text": "Rosa sagt: „Hallo, Amir!“",
+"dur": 3.44,
+"sim": 0.752,
+"ref": 0.691,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e027",
+"text": "Rosa sagt: „Guten Morgen!“",
+"dur": 2.8,
+"sim": 0.778,
+"ref": 0.67,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e031",
+"text": "Rosa sagt: „Guten Abend, Klaus!“",
+"dur": 3.44,
+"sim": 0.831,
+"ref": 0.677,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e035",
+"text": "Amir lacht: „Mir geht's gut.“",
+"dur": 3.28,
+"sim": 0.819,
+"ref": 0.617,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e039",
+"text": "Rosa sagt: „Bis morgen, Amir!“",
+"dur": 3.6,
+"sim": 0.85,
+"ref": 0.761,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e043",
+"text": "Rosa winkt: „Bis bald!“",
+"dur": 3.2,
+"sim": 0.797,
+"ref": 0.78,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e047",
+"text": "Rosa sagt: „Schönes Wochenende!“",
+"dur": 3.6,
+"sim": 0.84,
+"ref": 0.652,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e051",
+"text": "Rosa gibt Amir die Hand.",
+"dur": 2.32,
+"sim": 0.846,
+"ref": 0.688,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e055",
+"text": "Amir ruft: „Hallo zusammen!“",
+"dur": 3.12,
+"sim": 0.762,
+"ref": 0.64,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e059",
+"text": "Der Morgen ist schön.",
+"dur": 2.48,
+"sim": 0.767,
+"ref": 0.576,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e063",
+"text": "Der Abend im Treffpunkt ist ruhig.",
+"dur": 3.2,
+"sim": 0.817,
+"ref": 0.716,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e067",
+"text": "Amir sagt: „Danke, Rosa!“",
+"dur": 3.44,
+"sim": 0.831,
+"ref": 0.644,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e071",
+"text": "Die Hand ist warm.",
+"dur": 2.0,
+"sim": 0.789,
+"ref": 0.636,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e075",
+"text": "Rosa sagt: „Mach's gut, Amir!“",
+"dur": 2.96,
+"sim": 0.761,
+"ref": 0.623,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e079",
+"text": "Rosa findet Amir nett.",
+"dur": 2.64,
+"sim": 0.843,
+"ref": 0.688,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e083",
+"text": "Rosa legt auf: „Auf Wiederhören!“",
+"dur": 3.76,
+"sim": 0.848,
+"ref": 0.692,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e087",
+"text": "Der neue Ehrenamtliche ist sympathisch.",
+"dur": 3.52,
+"sim": 0.848,
+"ref": 0.717,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e091",
+"text": "Rosa grüßt den Nachbarn am Fenster.",
+"dur": 3.44,
+"sim": 0.831,
+"ref": 0.721,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e095",
+"text": "In Hamburg sagt man „Moin“.",
+"dur": 3.52,
+"sim": 0.789,
+"ref": 0.597,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e099",
+"text": "Im Treffpunkt duzen sich fast alle Ehrenamtlichen.",
+"dur": 4.24,
+"sim": 0.83,
+"ref": 0.763,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e103",
+"text": "Am Ende sagt Amir: „Schönen Tag noch!“",
+"dur": 4.88,
+"sim": 0.859,
+"ref": 0.695,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e107",
+"text": "Amir verabschiedet sich von jedem Gast an der Tür.",
+"dur": 3.12,
+"sim": 0.818,
+"ref": 0.731,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e111",
+"text": "Rosa findet, dass Amir sehr höflich ist.",
+"dur": 3.2,
+"sim": 0.819,
+"ref": 0.794,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e115",
+"text": "Im Treffpunkt ist die Stimmung locker.",
+"dur": 2.96,
+"sim": 0.804,
+"ref": 0.697,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e119",
+"text": "Der Abschied am Abend dauert lange.",
+"dur": 2.56,
+"sim": 0.645,
+"ref": 0.557,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e123",
+"text": "„Meld dich mal!“, sagt Rosa zum Abschied.",
+"dur": 3.84,
+"sim": 0.847,
+"ref": 0.748,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e127",
+"text": "Rosa begrüßt jeden Gast persönlich.",
+"dur": 3.52,
+"sim": 0.836,
+"ref": 0.676,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e131",
+"text": "Rosa begrüßt Amir am ersten Tag herzlich.",
+"dur": 4.24,
+"sim": 0.854,
+"ref": 0.792,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e135",
+"text": "In München sagt die Verkäuferin „Grüß Gott“.",
+"dur": 5.04,
+"sim": 0.823,
+"ref": 0.63,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e139",
+"text": "Beim Tee macht Amir ein bisschen Smalltalk.",
+"dur": 4.56,
+"sim": 0.832,
+"ref": 0.758,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e143",
+"text": "Ein Jugendlicher ruft beim Rausgehen „Tschau!“.",
+"dur": 3.36,
+"sim": 0.825,
+"ref": 0.693,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e147",
+"text": "Der neue Besucher wirkt am Anfang etwas distanziert.",
+"dur": 4.0,
+"sim": 0.845,
+"ref": 0.745,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e151",
+"text": "Amir und Malik kennen sich nur flüchtig von der Uni.",
+"dur": 4.96,
+"sim": 0.869,
+"ref": 0.748,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e155",
+"text": "Klaus lässt sich leider nur selten im Treffpunkt blicken.",
+"dur": 4.16,
+"sim": 0.822,
+"ref": 0.77,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e159",
+"text": "Vom Fahrrad aus winkt Petra Rosa kurz zu.",
+"dur": 4.24,
+"sim": 0.791,
+"ref": 0.625,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e163",
+"text": "„Wie geht's?“ ist oft nur eine Floskel.",
+"dur": 4.72,
+"sim": 0.76,
+"ref": 0.728,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e167",
+"text": "Hannah begrüßt Tom überschwänglich mit drei Küssen.",
+"dur": 3.68,
+"sim": 0.811,
+"ref": 0.729,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e171",
+"text": "Amir sagt: „Gut! Und dir?“",
+"dur": 4.0,
+"sim": 0.772,
+"ref": 0.733,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x002",
+"text": "Mir geht's gut, danke. Und dir?",
+"dur": 2.88,
+"sim": 0.786,
+"ref": 0.618,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w022",
+"text": "hallo",
+"dur": 0.72,
+"sim": 0.434,
+"ref": 0.324,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w026",
+"text": "Guten Morgen",
+"dur": 1.68,
+"sim": 0.703,
+"ref": 0.511,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w030",
+"text": "Guten Abend",
+"dur": 2.32,
+"sim": 0.683,
+"ref": 0.579,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w034",
+"text": "Mir geht's gut",
+"dur": 1.52,
+"sim": 0.718,
+"ref": 0.592,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w038",
+"text": "Bis morgen",
+"dur": 2.48,
+"sim": 0.638,
+"ref": 0.409,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w042",
+"text": "Bis bald",
+"dur": 0.96,
+"sim": 0.527,
+"ref": 0.44,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w046",
+"text": "Schönes Wochenende",
+"dur": 2.32,
+"sim": 0.797,
+"ref": 0.707,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w050",
+"text": "die Hand geben",
+"dur": 1.52,
+"sim": 0.701,
+"ref": 0.529,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w054",
+"text": "Hallo zusammen",
+"dur": 2.08,
+"sim": 0.684,
+"ref": 0.491,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w058",
+"text": "der Morgen",
+"dur": 1.36,
+"sim": 0.65,
+"ref": 0.452,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w062",
+"text": "der Abend",
+"dur": 2.24,
+"sim": 0.399,
+"ref": 0.219,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w066",
+"text": "danke",
+"dur": 1.36,
+"sim": 0.535,
+"ref": 0.31,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w070",
+"text": "die Hand",
+"dur": 1.2,
+"sim": 0.589,
+"ref": 0.514,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w074",
+"text": "Mach's gut",
+"dur": 1.6,
+"sim": 0.71,
+"ref": 0.533,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w078",
+"text": "nett",
+"dur": 2.4,
+"sim": 0.127,
+"ref": 0.036,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w082",
+"text": "auf Wiederhören",
+"dur": 1.2,
+"sim": 0.624,
+"ref": 0.538,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w086",
+"text": "sympathisch",
+"dur": 1.04,
+"sim": 0.614,
+"ref": 0.47,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w090",
+"text": "der Nachbar",
+"dur": 1.2,
+"sim": 0.6,
+"ref": 0.412,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w094",
+"text": "Moin",
+"dur": 1.28,
+"sim": 0.259,
+"ref": 0.083,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w098",
+"text": "duzen",
+"dur": 1.44,
+"sim": 0.243,
+"ref": 0.106,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w102",
+"text": "Schönen Tag noch",
+"dur": 1.92,
+"sim": 0.708,
+"ref": 0.481,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w106",
+"text": "sich verabschieden",
+"dur": 1.84,
+"sim": 0.764,
+"ref": 0.681,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w110",
+"text": "höflich",
+"dur": 2.72,
+"sim": 0.257,
+"ref": 0.092,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w114",
+"text": "locker",
+"dur": 0.88,
+"sim": 0.472,
+"ref": 0.274,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w118",
+"text": "der Abschied",
+"dur": 1.28,
+"sim": 0.291,
+"ref": 0.18,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w122",
+"text": "sich melden",
+"dur": 1.6,
+"sim": 0.644,
+"ref": 0.49,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w126",
+"text": "begrüßen",
+"dur": 1.28,
+"sim": 0.536,
+"ref": 0.361,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w130",
+"text": "jemanden herzlich begrüßen",
+"dur": 2.48,
+"sim": 0.838,
+"ref": 0.695,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w134",
+"text": "Grüß Gott",
+"dur": 3.04,
+"sim": 0.569,
+"ref": 0.307,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w138",
+"text": "der Smalltalk",
+"dur": 1.68,
+"sim": 0.751,
+"ref": 0.634,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w142",
+"text": "Tschau",
+"dur": 0.96,
+"sim": 0.362,
+"ref": 0.273,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w146",
+"text": "distanziert",
+"dur": 2.16,
+"sim": 0.685,
+"ref": 0.423,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w150",
+"text": "sich flüchtig kennen",
+"dur": 2.16,
+"sim": 0.755,
+"ref": 0.55,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w154",
+"text": "sich blicken lassen",
+"dur": 2.24,
+"sim": 0.778,
+"ref": 0.631,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w158",
+"text": "zuwinken",
+"dur": 1.44,
+"sim": 0.545,
+"ref": 0.291,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w162",
+"text": "die Floskel",
+"dur": 0.88,
+"sim": 0.466,
+"ref": 0.345,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w166",
+"text": "überschwänglich",
+"dur": 1.52,
+"sim": 0.7,
+"ref": 0.566,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w170",
+"text": "Und dir?",
+"dur": 1.04,
+"sim": 0.652,
+"ref": 0.558,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x000",
+"text": "Hallo, Amir! Guten Morgen!",
+"dur": 3.04,
+"sim": 0.743,
+"ref": 0.535,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x004",
+"text": "Oh! Hier ist Kaffee. Und da kommt Frau Brandl.",
+"dur": 3.84,
+"sim": 0.759,
+"ref": 0.625,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x008",
+"text": "Zu Frau Brandl sagen wir „Sie“, zu mir sagst du „du“.",
+"dur": 4.0,
+"sim": 0.838,
+"ref": 0.695,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x012",
+"text": "Tschüss, Amir! Bis morgen!",
+"dur": 4.0,
+"sim": 0.724,
+"ref": 0.463,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w024",
+"text": "tschüss",
+"dur": 1.68,
+"sim": 0.244,
+"ref": 0.094,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w028",
+"text": "Guten Tag",
+"dur": 2.56,
+"sim": 0.708,
+"ref": 0.595,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w032",
+"text": "Auf Wiedersehen",
+"dur": 2.16,
+"sim": 0.773,
+"ref": 0.577,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w036",
+"text": "grüßen",
+"dur": 1.76,
+"sim": 0.378,
+"ref": 0.266,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w040",
+"text": "bis später",
+"dur": 2.08,
+"sim": 0.788,
+"ref": 0.593,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w044",
+"text": "Gute Nacht",
+"dur": 3.12,
+"sim": 0.526,
+"ref": 0.314,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w048",
+"text": "die Anrede",
+"dur": 2.0,
+"sim": 0.713,
+"ref": 0.445,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w052",
+"text": "Es geht so",
+"dur": 1.44,
+"sim": 0.627,
+"ref": 0.522,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w056",
+"text": "Bis dann",
+"dur": 1.6,
+"sim": 0.653,
+"ref": 0.511,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w060",
+"text": "der Tag",
+"dur": 1.36,
+"sim": 0.159,
+"ref": 0.036,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w064",
+"text": "die Nacht",
+"dur": 0.72,
+"sim": 0.704,
+"ref": 0.551,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w068",
+"text": "bitte",
+"dur": 1.04,
+"sim": 0.335,
+"ref": 0.198,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w072",
+"text": "herzlich",
+"dur": 1.68,
+"sim": 0.603,
+"ref": 0.512,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w076",
+"text": "freundlich",
+"dur": 1.2,
+"sim": 0.58,
+"ref": 0.416,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w080",
+"text": "sich bedanken",
+"dur": 1.44,
+"sim": 0.802,
+"ref": 0.686,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w084",
+"text": "lange nicht gesehen",
+"dur": 2.08,
+"sim": 0.791,
+"ref": 0.627,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w088",
+"text": "der Besuch",
+"dur": 1.76,
+"sim": 0.31,
+"ref": 0.148,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w092",
+"text": "formell",
+"dur": 1.2,
+"sim": 0.522,
+"ref": 0.343,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w096",
+"text": "Servus",
+"dur": 1.76,
+"sim": 0.458,
+"ref": 0.335,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w100",
+"text": "siezen",
+"dur": 1.12,
+"sim": 0.582,
+"ref": 0.441,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w104",
+"text": "Schönen Feierabend",
+"dur": 1.68,
+"sim": 0.697,
+"ref": 0.6,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w108",
+"text": "ansprechen",
+"dur": 1.36,
+"sim": 0.682,
+"ref": 0.477,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w112",
+"text": "unhöflich",
+"dur": 1.92,
+"sim": 0.648,
+"ref": 0.506,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w116",
+"text": "winken",
+"dur": 1.84,
+"sim": 0.682,
+"ref": 0.435,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w120",
+"text": "umarmen",
+"dur": 1.04,
+"sim": 0.609,
+"ref": 0.48,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w124",
+"text": "der Händedruck",
+"dur": 1.84,
+"sim": 0.656,
+"ref": 0.379,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w128",
+"text": "die Begrüßung",
+"dur": 1.36,
+"sim": 0.671,
+"ref": 0.581,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w132",
+"text": "vertraut",
+"dur": 0.96,
+"sim": 0.511,
+"ref": 0.348,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w136",
+"text": "zunicken",
+"dur": 1.44,
+"sim": 0.586,
+"ref": 0.374,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w140",
+"text": "das Du anbieten",
+"dur": 2.0,
+"sim": 0.774,
+"ref": 0.601,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w144",
+"text": "per Du sein",
+"dur": 2.56,
+"sim": 0.589,
+"ref": 0.318,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w148",
+"text": "förmlich",
+"dur": 1.6,
+"sim": 0.681,
+"ref": 0.452,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w152",
+"text": "ins Gespräch kommen",
+"dur": 2.72,
+"sim": 0.777,
+"ref": 0.576,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w156",
+"text": "kurz angebunden",
+"dur": 2.32,
+"sim": 0.758,
+"ref": 0.628,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w160",
+"text": "die Umgangsform",
+"dur": 1.84,
+"sim": 0.717,
+"ref": 0.548,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w164",
+"text": "die Etikette",
+"dur": 1.76,
+"sim": 0.637,
+"ref": 0.424,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1w168",
+"text": "Wie geht's?",
+"dur": 1.44,
+"sim": 0.495,
+"ref": 0.462,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1w172",
+"text": "Und Ihnen?",
+"dur": 2.08,
+"sim": 0.597,
+"ref": 0.38,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1e025",
+"text": "Amir sagt: „Tschüss, Rosa!“",
+"dur": 3.68,
+"sim": 0.841,
+"ref": 0.697,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e029",
+"text": "Amir sagt: „Guten Tag, Frau Brandl!“",
+"dur": 4.48,
+"sim": 0.845,
+"ref": 0.722,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e033",
+"text": "Amir sagt: „Auf Wiedersehen!“",
+"dur": 3.36,
+"sim": 0.853,
+"ref": 0.738,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e037",
+"text": "Amir grüßt alle Gäste.",
+"dur": 2.64,
+"sim": 0.83,
+"ref": 0.671,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e041",
+"text": "Amir ruft: „Bis später!“",
+"dur": 3.28,
+"sim": 0.842,
+"ref": 0.627,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e045",
+"text": "Rosa sagt leise: „Gute Nacht!“",
+"dur": 3.44,
+"sim": 0.843,
+"ref": 0.766,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e049",
+"text": "„Du“ ist eine Anrede.",
+"dur": 3.6,
+"sim": 0.765,
+"ref": 0.663,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e053",
+"text": "Klaus sagt: „Es geht so.“",
+"dur": 3.6,
+"sim": 0.759,
+"ref": 0.609,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e057",
+"text": "Amir sagt: „Bis dann, Malik!“",
+"dur": 3.52,
+"sim": 0.853,
+"ref": 0.809,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e061",
+"text": "Der Tag ist lang.",
+"dur": 2.56,
+"sim": 0.782,
+"ref": 0.6,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e065",
+"text": "Die Nacht ist dunkel.",
+"dur": 2.32,
+"sim": 0.865,
+"ref": 0.703,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e069",
+"text": "Rosa sagt: „Tee? Bitte!“",
+"dur": 3.52,
+"sim": 0.758,
+"ref": 0.71,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e073",
+"text": "Rosa lacht herzlich.",
+"dur": 3.52,
+"sim": 0.761,
+"ref": 0.674,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e077",
+"text": "Amir ist sehr freundlich.",
+"dur": 2.8,
+"sim": 0.847,
+"ref": 0.773,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e081",
+"text": "Amir bedankt sich bei Rosa für den Tee.",
+"dur": 3.36,
+"sim": 0.846,
+"ref": 0.694,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e085",
+"text": "Rosa ruft: „Clara! Lange nicht gesehen!“",
+"dur": 4.08,
+"sim": 0.851,
+"ref": 0.735,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e089",
+"text": "Heute kommt viel Besuch in den Treffpunkt.",
+"dur": 3.68,
+"sim": 0.801,
+"ref": 0.659,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e093",
+"text": "„Sie“ ist formell, „du“ nicht.",
+"dur": 2.32,
+"sim": 0.757,
+"ref": 0.568,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e097",
+"text": "In Wien sagt Hannah „Servus“.",
+"dur": 2.88,
+"sim": 0.819,
+"ref": 0.677,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e101",
+"text": "Amir siezt die ältere Dame höflich.",
+"dur": 3.6,
+"sim": 0.864,
+"ref": 0.757,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e105",
+"text": "Um sechs ruft Rosa: „Schönen Feierabend!“",
+"dur": 4.48,
+"sim": 0.865,
+"ref": 0.709,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e109",
+"text": "Amir spricht eine Besucherin freundlich an.",
+"dur": 3.44,
+"sim": 0.829,
+"ref": 0.605,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e113",
+"text": "Ohne Gruß wegzugehen ist unhöflich.",
+"dur": 3.76,
+"sim": 0.79,
+"ref": 0.685,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e117",
+"text": "Lilli winkt Amir durch das Fenster.",
+"dur": 3.12,
+"sim": 0.866,
+"ref": 0.731,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e121",
+"text": "Rosa umarmt ihre alte Freundin.",
+"dur": 3.36,
+"sim": 0.872,
+"ref": 0.723,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e125",
+"text": "Herr Albrecht hat einen festen Händedruck.",
+"dur": 3.44,
+"sim": 0.832,
+"ref": 0.784,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e129",
+"text": "Zur Begrüßung gibt es Tee.",
+"dur": 2.96,
+"sim": 0.769,
+"ref": 0.577,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e133",
+"text": "Nach einer Woche ist Amir der Ort schon vertraut.",
+"dur": 3.2,
+"sim": 0.762,
+"ref": 0.664,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e137",
+"text": "Herr Günter nickt Amir freundlich zu.",
+"dur": 3.68,
+"sim": 0.819,
+"ref": 0.741,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e141",
+"text": "Nach dem ersten Arbeitstag bietet Rosa Amir das Du an.",
+"dur": 5.2,
+"sim": 0.858,
+"ref": 0.784,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e145",
+"text": "Rosa und Petra sind schon seit Jahren per Du.",
+"dur": 3.36,
+"sim": 0.78,
+"ref": 0.673,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e149",
+"text": "Das Schreiben aus dem Rathaus klingt sehr förmlich.",
+"dur": 4.4,
+"sim": 0.8,
+"ref": 0.764,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e153",
+"text": "Beim Kaffee kommt Amir mit einem älteren Herrn ins Gespräch.",
+"dur": 5.12,
+"sim": 0.826,
+"ref": 0.747,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e157",
+"text": "Am Telefon ist der Mann vom Amt heute kurz angebunden.",
+"dur": 4.08,
+"sim": 0.842,
+"ref": 0.766,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e161",
+"text": "Im Kurs geht es auch um die Umgangsformen im Büro.",
+"dur": 4.56,
+"sim": 0.783,
+"ref": 0.703,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e165",
+"text": "Beim Empfang im Rathaus gilt eine strenge Etikette.",
+"dur": 4.08,
+"sim": 0.863,
+"ref": 0.717,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e169",
+"text": "Rosa fragt: „Wie geht's, Amir?“",
+"dur": 3.68,
+"sim": 0.799,
+"ref": 0.542,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1e173",
+"text": "Amir fragt Herrn Günter: „Und Ihnen?“",
+"dur": 3.44,
+"sim": 0.799,
+"ref": 0.699,
+"odd": false,
+"short": false
+}
+],
+"v2/de/m": [
+{
+"id": "de_t1x003",
+"text": "Es geht so. Ich bin müde.",
+"dur": 2.08,
+"sim": 0.747,
+"ref": 0.649,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x007",
+"text": "Auch gut, danke!",
+"dur": 1.6,
+"sim": 0.77,
+"ref": 0.682,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x011",
+"text": "Auf Wiedersehen! Schönes Wochenende!",
+"dur": 2.16,
+"sim": 0.81,
+"ref": 0.722,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x015",
+"text": "Am Morgen sagt er „Guten Morgen“ und gibt Rosa die Hand.",
+"dur": 3.36,
+"sim": 0.851,
+"ref": 0.793,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x019",
+"text": "Um neun winkt Amir: „Tschüss zusammen! Bis morgen!“",
+"dur": 3.04,
+"sim": 0.859,
+"ref": 0.802,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x006",
+"text": "Guten Tag! Danke, gut. Und Ihnen?",
+"dur": 3.28,
+"sim": 0.802,
+"ref": 0.713,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x010",
+"text": "Auf Wiedersehen, Amir!",
+"dur": 1.68,
+"sim": 0.754,
+"ref": 0.625,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x014",
+"text": "Heute ist Amirs erster Tag im Treffpunkt Nord.",
+"dur": 3.2,
+"sim": 0.851,
+"ref": 0.793,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x018",
+"text": "Klaus kommt am Abend. „Guten Abend, Klaus!“",
+"dur": 3.04,
+"sim": 0.826,
+"ref": 0.744,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x016",
+"text": "Viele Leute kommen. Amir ist freundlich und sagt „Guten Tag“.",
+"dur": 3.92,
+"sim": 0.842,
+"ref": 0.708,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x020",
+"text": "Rosa sagt: „Gute Nacht, Amir!“",
+"dur": 2.72,
+"sim": 0.843,
+"ref": 0.762,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x001",
+"text": "Guten Morgen, Rosa! Wie geht's?",
+"dur": 2.24,
+"sim": 0.786,
+"ref": 0.678,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x005",
+"text": "Guten Tag, Frau Brandl! Wie geht es Ihnen?",
+"dur": 2.96,
+"sim": 0.798,
+"ref": 0.754,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x009",
+"text": "Alles klar!",
+"dur": 0.96,
+"sim": 0.611,
+"ref": 0.484,
+"odd": true,
+"short": false
+},
+{
+"id": "de_t1x013",
+"text": "Bis morgen, Rosa!",
+"dur": 1.36,
+"sim": 0.753,
+"ref": 0.635,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x017",
+"text": "Ein Mann sagt nur „Moin!“. Amir lacht: „Moin!“",
+"dur": 3.36,
+"sim": 0.851,
+"ref": 0.773,
+"odd": false,
+"short": false
+},
+{
+"id": "de_t1x021",
+"text": "Amir ist müde, aber froh.",
+"dur": 2.08,
+"sim": 0.788,
+"ref": 0.645,
+"odd": false,
+"short": false
+}
+]
+}
