@@ -1,0 +1,49 @@
+# Проверка выложенной озвучки слов (tools/voice/qc.py): все записи словаря и тем слушают две модели распознавания. Запуск — правка tools/voice/qc_run.txt в ветке feat/…; на сайт не пишет, итог — артефакты qc-<язык>-<часть>.
+name: Проверка озвучки
+on:
+  push:
+    branches: ["feat/**"]
+    paths: [tools/voice/qc_run.txt]
+permissions:
+  contents: read
+concurrency:
+  group: voice-qc-${{ github.sha }}
+  cancel-in-progress: true
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        tl: [de, en]
+        i: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/voice/
+            words/data/sprint/
+            words/audio/${{ matrix.tl }}/lex/
+            words/audio/${{ matrix.tl }}/f/
+            words/audio/${{ matrix.tl }}/index.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Зависимости
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q faster-whisper num2words jellyfish numpy
+      - name: Слушаем
+        env:
+          THREADS: "4"
+        run: python3 tools/voice/qc.py ${{ matrix.tl }} ${{ matrix.i }} 8 /tmp/out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qc-${{ matrix.tl }}-${{ matrix.i }}
+          path: /tmp/out/
+          if-no-files-found: ignore
+          retention-days: 5
