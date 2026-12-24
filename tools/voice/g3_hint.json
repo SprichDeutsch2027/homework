@@ -4,7 +4,20 @@
   "siezt": "siehzt",
   "duzen": "duhzen",
   "duzt": "duhzt",
-  "formell, du nicht": "formell. Du nicht"
+  "formell, du nicht": "formell. Du nicht",
+  "S, C, H, R, Ö, D, E, R": "Ess, Zeh, Hah, Err, Öh, Deh, Eh, Err",
+  "finn.berg@kino.de": "finn Punkt berg ätt kino Punkt deh eh",
+  "at, kino, Punkt, de": "ätt, kino, Punkt, deh eh",
+  "Kyjiw": "Kijiw",
+  "Druh": "Druch"
  },
- "en": {}
+ "en": {
+  "R, Ö, D": "R, O umlaut, D",
+  "Ah, Ö!": "Ah, O umlaut!",
+  "finn.berg@kino.de": "finn dot berg at keeno dot dee ee",
+  "kino, dot, de": "keeno, dot, dee ee",
+  "Druh": "Drookh",
+  "Lindenbrück": "Lindenbrook",
+  "friend’": "friend"
+ }
 }
