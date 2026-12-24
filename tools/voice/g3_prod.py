@@ -64,9 +64,51 @@ def ex_items(tl):
             w = re.sub(r"\s*\((?!s\)).*?\)", "", r[0]).strip()
             if w: cand.setdefault(cyrb53(vkey(w)), (w, "w"))
             if len(r) > 4 and r[4]: cand.setdefault(cyrb53(vkey(r[4])), (r[4], "s"))
+    # 24.12 (запуск 15:20): ядро B2–C1 (exs.py mkcore) — слова без скобок вовсе и предложения из tools/ex/<язык>_5*.txt
+    for f in sorted(glob.glob(os.path.join(W, "data", "sprint", f"{tl}_*.json"))):
+        for r in json.load(open(f)).get("w", []):
+            w = re.sub(r"\s*\(.*?\)", "", r[0]).strip()
+            if w: cand.setdefault(cyrb53(vkey(w)), (w, "w"))
+    try:
+        sys.path.insert(0, os.path.join(W, "..", "tools")); from ex_multi import parse
+        for f in sorted(glob.glob(os.path.join(W, "..", "tools", "ex", f"{tl}_*.txt"))):
+            for l in open(f, encoding="utf8"):
+                if " | " in l and l[0] != "#":
+                    for x in parse(l.strip())[0]: cand.setdefault(cyrb53(vkey(x[1])), (x[1], "s"))
+    except Exception as e: print("⚠ tools/ex:", e, file=sys.stderr)
+    # тексты и голос из списков озвучки и переозвучки (чат «Розморозка») — тексты и голос из списков озвучки tools/voice/exs_list_*.json в main
+    #   (без них EN не находилось 1279 из 5669, DE 273 из 11781).
+    lists = {}
+    for f in sorted(glob.glob(os.path.join(W, "..", "tools", "voice", f"exs_list_{tl}*.json"))):
+        for r in json.load(open(f)):
+            if len(r) >= 2 and r[0] not in cand: lists.setdefault(r[0], (r[1], r[2] if len(r) > 2 and r[2] in ("f", "m") else "f"))
+    # последний запас: любая строка из данных сайта этого языка (words/data/**: exs, groza, wk, sprint, gram…) и полей tools/ex/*.txt с тем же ключом vkey —
+    #   тот же ключ = тот же произносимый текст. 24.12: без этого EN не находилось 1279 из 5669, DE 271 из 11781.
+    left = set(h for h in have if h not in cand and h not in lists)
+    if left:
+        def walk(o):
+            if not left: return
+            if isinstance(o, str):
+                for t in {o, re.sub(r"\s*\(.*?\)", "", o).strip(), re.sub(r"\s*\((?!s\)).*?\)", "", o).strip()}:
+                    h = cyrb53(vkey(t))
+                    if h in left: left.discard(h); lists[h] = (t, "f")
+            elif isinstance(o, list): [walk(x) for x in o]
+            elif isinstance(o, dict): [walk(k) or walk(v) for k, v in o.items()]
+        for f in sorted(glob.glob(os.path.join(W, "data", "**", "*.json"), recursive=True)):
+            if f"/{tl}/" in f or os.path.basename(f).startswith(f"{tl}_") or os.path.basename(f) == f"{tl}.json":
+                try: walk(json.load(open(f)))
+                except Exception: pass
+        for f in sorted(glob.glob(os.path.join(W, "..", "tools", "ex", "*.txt"))):
+            for l in open(f, encoding="utf8"): walk(re.split(r"\s*\|\s*", l.strip()))
+        k = 0
+        for h, (t, v) in list(lists.items()):
+            if len(t.split()) > 2 and h in have and h not in cand: lists[h] = (t, "m" if k % 2 else "f"); k += 1
     out, ns, miss = [], 0, []
     for h in sorted(have):
-        if h not in cand: miss.append(h); continue
+        if h not in cand:
+            if h in lists: out.append((h, lists[h][0], lists[h][1]))
+            else: miss.append(h)
+            continue
         text, k = cand[h]
         if k == "s": out.append((h, text, "m" if ns % 2 else "f")); ns += 1
         else: out.append((h, text, "f"))
