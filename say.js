@@ -12,7 +12,10 @@
   const key = s => String(s || "").replace(/<[^>]+>/g, "").replace(/[„“”"«»]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
   function voH(str) { let h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677) }
     h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36) }
-  const ready = tl => RD[tl] || (RD[tl] = Promise.all(["index", "ex"].map(f => fetch(`${A}${tl}/${f}.json`).then(r => r.ok ? r.json() : null).catch(() => null))).then(([i, e]) => { IX[tl] = i || {}; EX[tl] = new Set(e || []); if (!i && !e) delete RD[tl] }));
+  /* 24.12: записи — в хранилище Cloudflare (tools/audio), адрес — words/audio/host.json {u}; пусто или хранилище молчит — рядом с сайтом, как раньше */
+  let HOST = "", hostBad = 0; const hostP = fetch(A + "host.json").then(r => r.ok ? r.json() : null).then(j => { HOST = j && /^https:\/\//.test(j.u || "") ? j.u.replace(/\/?$/, "/") : "" }).catch(() => { });
+  const far = u => HOST && hostBad < 3 && u.startsWith(BASE) ? HOST + u.slice(BASE.length) : "";
+  const ready = tl => RD[tl] || (RD[tl] = Promise.all([hostP].concat(["index", "ex"].map(f => fetch(`${A}${tl}/${f}.json`).then(r => r.ok ? r.json() : null).catch(() => null)))).then(([, i, e]) => { IX[tl] = i || {}; EX[tl] = new Set(e || []); if (!i && !e) delete RD[tl] }));
   /* адреса записей по порядку; g — "f" / "m", без него предложения чередуются по тексту */
   function urls(tl, text, g) { const k = key(text), h = voH(k), out = []; if (!k) return out; const id = (IX[tl] || {})[k], w = k.split(" ").length; if ((EX[tl] || new Set()).has(h)) out.push(`${A}${tl}/ex/${h}.mp3`);
     if (id) out.push(`${A}${tl}/${g || (w > 3 && parseInt(h.slice(-1), 36) % 2 ? "m" : "f")}/${id}.mp3`);
@@ -33,18 +36,18 @@
   function speak(tl, text, rate, me, end) { try { const u = utt = new SpeechSynthesisUtterance(text), v = best(tl); u.lang = tl === "en" ? "en-US" : "de-DE"; if (v) u.voice = v; u.rate = .9 * rate; let t = setTimeout(end, 1800 + text.length * 130 / rate); u.onend = u.onerror = () => { clearTimeout(t); if (me === tok) { utt = null; end() } };
       /* Chrome глотает фразу, если говорить сразу после cancel() */ speechSynthesis.cancel(); setTimeout(() => { if (me === tok) speechSynthesis.speak(u) }, 60) } catch (e) { end() } }
   function run(text, o, slow) { stop(); const me = tok, tl = o.tl || "de", rate = (o.rate || 1) * (slow ? .72 : 1); return new Promise(res => { let fin = false; const end = () => { if (fin) return; fin = true; if (me === tok) cur = null; res() }; cur = end;
-      const L = urls(tl, text, o.g), go = () => { if (me !== tok) return end(); const u = L.shift(); if (!u) return speak(tl, String(text).replace(/\s+/g, " ").trim(), rate, me, end); let ok = false, nx = false; const bad = () => { if (!ok && !nx && me === tok) { nx = true; if (navigator.onLine !== false) miss.add(u); go() } };
-        au.onplaying = () => { ok = true }; au.onended = () => { if (me === tok) end() }; au.onerror = bad; au.src = u; try { au.preservesPitch = true; au.defaultPlaybackRate = au.playbackRate = (key(text).split(" ").length > 3 ? .88 : .95) * rate;
+      const L = urls(tl, text, o.g), go = () => { if (me !== tok) return end(); const u = L.shift(); if (!u) return speak(tl, String(text).replace(/\s+/g, " ").trim(), rate, me, end); let ok = false, nx = false, rm = far(u); const bad = () => { if (rm && !ok && !nx && me === tok) { rm = ""; hostBad++; au.src = u; const q = au.play(); q && q.catch(e => { if (me === tok && !ok && e && e.name !== "AbortError") bad() }); return } if (!ok && !nx && me === tok) { nx = true; if (navigator.onLine !== false) miss.add(u); go() } };
+        au.onplaying = () => { ok = true; if (rm) hostBad = 0 }; au.onended = () => { if (me === tok) end() }; au.onerror = bad; au.src = rm || u; try { au.preservesPitch = true; au.defaultPlaybackRate = au.playbackRate = (key(text).split(" ").length > 3 ? .88 : .95) * rate;
           /* записи предложений разной скорости (бывает 25 букв в секунду): быстрые замедляем сильнее, неторопливые не трогаем */
           const len = key(text).length; au.onloadedmetadata = len > 18 && key(text).split(" ").length > 3 ? () => { if (me === tok && au.duration > .3 && au.duration < 60) au.playbackRate = Math.min(1, Math.max(.74, au.duration / len / .062)) * rate } : null } catch (e) { }
-        const p = au.play(); p && p.catch(e => { if (me !== tok || ok) return; if (e && e.name === "NotAllowedError") { nx = true; L.length = 0; go() } else if (e && e.name !== "AbortError") bad() }) }; go() }) }
+        const r0 = rm, p = au.play(); p && p.catch(e => { if (me !== tok || ok || r0 !== rm) return; if (e && e.name === "NotAllowedError") { nx = true; L.length = 0; go() } else if (e && e.name !== "AbortError") bad() }) }; go() }) }
   let q = Promise.resolve();
   function say(text, o) { o = o || {}; text = String(text || "").trim(); if (!text) return Promise.resolve(); if (!on) unlock(); const slow = !o.auto && key(text) === last && Date.now() - lastAt < 6000 && !o.after; last = slow ? "" : key(text); lastAt = Date.now(); const me = ++qn;
     if (o.after && cur) { const w = new Promise(r => { const c = cur; cur = () => { c(); r() }; const t0 = Date.now(), i = setInterval(() => { if (!cur || Date.now() - t0 > 4000) { clearInterval(i); r() } }, 80) }); return q = w.then(() => new Promise(r => setTimeout(r, 160))).then(() => me === qn ? run(text, o, false) : 0) }
     const f = () => me === qn ? run(text, o, slow) : 0; return IX[o.tl || "de"] ? f() : Promise.race([ready(o.tl || "de"), new Promise(r => setTimeout(r, 1500))]).then(f) }
   let qn = 0;
   /* подгрузить записи заранее (следующие задания) */
-  const pre = (tl, list) => { const c = navigator.connection; if (c && (c.saveData || /2g/.test(c.effectiveType || ""))) return; (list || []).forEach(s => { const u = has(tl, s) && urls(tl, s)[0]; if (u) fetch(u).catch(() => { }) }) };
+  const pre = (tl, list) => { const c = navigator.connection; if (c && (c.saveData || /2g/.test(c.effectiveType || ""))) return; (list || []).forEach(s => { const u = has(tl, s) && urls(tl, s)[0]; if (u) fetch(far(u) || u).catch(() => { }) }) };
   try { speechSynthesis.getVoices() } catch (e) { }
   window.SiteSay = { bad, say, stop: () => { qn++; stop() }, ready, has, best, unlock, pre, busy: () => !!cur, voice: tl => !!best(tl), _: { urls, voH, key } };
 })();

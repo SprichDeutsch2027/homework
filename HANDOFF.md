@@ -3493,3 +3493,8 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
 - **Озвучка**: списки `tools/voice/exs_list_{de,en}4.json` (455 + 360, `python3 tools/voice/exs.py forms`) **не запущены** — машины заняты голосом v5; пока говорит голос браузера. То же с новыми примерами.
 - **Проверка** (Chromium и WebKit): forge_test, groza_test, thaw_test (tour), levels_test, brain_test (+ Кузня с двух устройств), xmas_test, mem_page_test, basket_words_test, glog_test. Не проверено: живой iPhone, настоящий микрофон, живой ученик; book_test и link_test в этой копии не запускались (нет файлов).
 - **Откат**: убрать `forge.js`, `today.js`, `thaw-games3.js` из sprint.html — секции исчезнут, данные учеников останутся.
+
+## 24.12.2026 (вечер, 3) — ☁ Озвучка переезжает в Cloudflare R2: подготовка (просьба преподавателя; сайт ≈ 830 МБ из 1024)
+- Готово: ветка `audio` (43 083 записи, версия 1), воркер `tools/audio/worker.js` (проверен на движке Cloudflare), `say.js?v=3` и `words/voice.js?v=6` умеют брать запись по адресу из `words/audio/host.json`. Сейчас там пусто — всё играет, как раньше.
+- **Осталось:** в Cloudflare — R2 «sprich-audio», воркер «sprich-audio» с привязкой `AUDIO`; потом адрес в `host.json`. Удаление mp3 из `main` — отдельным шагом (`tools/audio/push.py --drop`), не раньше, чем закончатся запуски озвучки и `voice-*.yml` научатся писать в ветку `audio`.
+- **Чатам с озвучкой:** пока ничего не меняется, пишите в `words/audio`, как раньше; после выкладки новых записей — `python3 tools/audio/push.py --push`. Порядок — `tools/audio/README.md`.
