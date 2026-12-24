@@ -79,11 +79,14 @@ DE_IC = {"fragen": "wer?", "praesens": "-st", "plural": "-en", "akkusativ": "den
          "futur": "wird", "wenn_als": "als", "zu_inf": "zu", "genitiv": "des", "verb_praep": "auf+", "indirekt": "ob", "adj_der": "-es", "relativ": ",der"}
 
 # 18.12: дополнительные строки к шпаргалкам тем Грамматики (по ошибкам на уроках) — дописываются в конец таблицы темы
-DE_ADD = {"perfekt": [["trennbar", "eingeschaltet, zugenommen, ausgeliehen"], ["{в конце||у кінці}", "Ich habe den Fernseher eingeschaltet."]],
+# 24.12: Partizip II ×13 в 9 уроках A2–B1 (сам 0; dtz6 «reservieren → reserviert», «verpassen → verpasst»; объяснения «Там Perfekt — нужно verpasst», «Perfekt: hat untersucht») —
+# в конце пишут инфинитив вместо Partizip; примеры «без ge-» — из уроков
+DE_ADD = {"perfekt": [["trennbar", "eingeschaltet, zugenommen, ausgeliehen"], ["{в конце — Partizip, не инфинитив||у кінці — Partizip, не інфінітив}", "Wir haben den Zug verpasst. ({не||не} verpassen)"]],
           # 18.12 (вечер): порядок Dat/Akk ×7 (de91) + Dativ Pl. -n ×3 (de90, de91) — по объяснению преподавателя
           "dativ": [["Pl. + -n", "mit den Zuschauern, den Freunden"],
                     ["{сначала Dat., потом Akk.||спочатку Dat., потім Akk.}", "Can erklärt ihr die Spülmaschine."],
-                    ["{Akk. — местоимение → он раньше||Akk. — займенник → він раніше}", "Can erklärt sie ihr. · Sie hat es mir erzählt."]],
+                    # 24.12: es/ihn раньше Dat. и «когда» ×10 в 2 уроках (de47_U7 B1 2.5, сам 0) — по объяснению «местоимение приоритетнее и обстоятельства времени»
+                    ["{Akk. — местоимение → сразу после глагола и подлежащего||Akk. — займенник → одразу після дієслова й підмета}", "Can erklärt sie ihr. · Kurz vor Mitternacht hat Sabine es dem Nachbarn geschenkt. · Sie hat es mir gestern erzählt."]],
           # 18.12 (вечер): отделяемая приставка в длинном предложении ×7 (de90, de91, de54)
           "trennbar": [["rausbringen", "Bei uns bringt ihn jeder einmal pro Woche raus."], ["aussehen", "Er sieht fast wie ein Student aus."],
                        ["{приставка — в самый конец||префікс — у самий кінець}", "Ich schaue die Serie weiter."]],
@@ -95,7 +98,8 @@ DE_ADD = {"perfekt": [["trennbar", "eingeschaltet, zugenommen, ausgeliehen"], ["
                            ["es gibt → gibt es", "Es gibt links einen Aufzug. → Links gibt es einen Aufzug. · Heute regnet es."]],
           # 21.12: глагол в конце ×21 в 5 уроках (de28, de54, de80, de91, de95; сам исправил 0) + косвенный вопрос ×5 (de81_U14) — по объяснению «в придаточном с dass hat уходит в самый конец»
           "weil": [["dass … V", "Ich glaube, dass Frau Lange den Käfig schon sauber gemacht hat."], ["weil … V", "Heute dusche ich nicht, weil die Dusche undicht ist."],
-                   ["welche, wo, wann … V", "Er erklärt mir, welche Flatrate am günstigsten ist."]],
+                   # 24.12: косвенный вопрос с модальным ×13 в 3 уроках B1 (de47_U7 2.5 «wem», сам 2) — по объяснению «wem отправляет will в самый конец»
+                   ["wem, welche, wo … V", "Keiner weiß, wem Sabine das letzte Päckchen schenken will. ({модальный — последним||модальне — останнім})"]],
           # 19.12: оставляют единственное число, где нужно множественное, ×4 в 4 уроках (de10, de87, de28, Gänge — 16.12) + объяснение «их много — без eine: Jacken»
           "plural": [["{много → без ein||багато → без ein}", "eine Jacke → Jacken · ein Gang → Gänge"],
                      ["Pl. → die", "das Passwort → die Passwörter · das Leckerli → die Leckerlis"]]}
@@ -130,6 +134,9 @@ DE_ADD.update({
 })
 # 22.12: таблицы, которые лучше пересобрать целиком (строки шпаргалки темы заменяются)
 DE_ROWS = {
+    # 24.12: строка «без ge-» — глаголы из уроков (reserviert, verpasst, untersucht)
+    "perfekt": [["haben", "gemacht, gekauft, gesehen, gegessen"], ["sein", "gegangen, gefahren, gekommen, geblieben"],
+                ["{без ge-||без ge-}", "-ieren: reserviert, telefoniert · be-, ver-, er-, unter-: bezahlt, verpasst, erzählt, untersucht"]],
     # 22.12 (вечер): de29_U8 (B1, тема урока — притяжательные в Akk./Dat., sein или ihr) — таблица зажглась ×12, а в ней были только формы Nom.;
     # ошибки 2.0/2.1/2.12: meinen Bruder, unserer Nachbarin (helfen), seiner Schwiegermutter (danken), von deiner Großtante, ihre, unseren
     "possessiv": [["ich → mein · du → dein", "{мой · твой||мій · твій}"], ["er, es → sein · sie → ihr", "{его · её||його · її}"],

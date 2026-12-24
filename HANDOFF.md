@@ -3167,6 +3167,14 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
 - Проверка: Playwright a2_5 (A2), de15_U13 (Starter), de29_U8 (B1), de88_U11 (A2) part2, 1440x900 и 1366x768, ru и uk — таблицы целиком, без прокрутки, язык один.
 - Откат: убрать `"wortstellung"` из `DE_ROWS`, вернуть строку `["nicht {— перед концом||— перед кінцем}", "Can hat ihr die Spülmaschine gestern nicht erklärt."]` в `DE_ROWS["negation"]`, `python3 tools/tips_build.py`.
 
+### 24.12.2026 (21:50) — 📋 Таблицы-подсказки: ✎ «Dativ» (местоимение es), ✎ «weil, dass» (wem + модальный), ✎ «Perfekt» (без ge-, Partizip вместо инфинитива)
+- `tools/tips_build.py` → `words/data/tips/de.json` (только данные; tips.js не менялся, значков столько же).
+- ✎ **g-dativ** (A2, `DE_ADD["dativ"]`, 7 строк): строка «Akk. — местоимение → сразу после глагола и подлежащего» + «Kurz vor Mitternacht hat Sabine es dem Nachbarn geschenkt. · Sie hat es mir gestern erzählt.» Доказательства: «местоимения (Akk/Dat)» ×10 в 2 уроках (de47_U7 B1 2.5, сам 0), объяснение преподавателя «местоимение приоритетнее и обстоятельства времени».
+- ✎ **g-weil** (A2, 8 строк): строка «wem, welche, wo … V» + «Keiner weiß, wem Sabine das letzte Päckchen schenken will. (модальный — последним)». Доказательства: «глагол в конце» ×13 в 3 уроках B1 (de47_U7 2.5, сам 2), объяснение «wem отправляет will в самый конец».
+- ✎ **g-perfekt** (A2, `DE_ROWS["perfekt"]` + `DE_ADD["perfekt"]`, 5 строк): «без ge-: reserviert, telefoniert · bezahlt, verpasst, erzählt, untersucht», «sein: … geblieben», «в конце — Partizip, не инфинитив: Wir haben den Zug verpasst.» Доказательства: Partizip II ×13 в 9 уроках A2–B1 (dtz6 «reservieren → reserviert», «verpassen → verpasst»; сам 0), объяснения «Там Perfekt — нужно verpasst», «Perfekt: hat untersucht»; 24.12 урок de89_U12 (perfekt).
+- Проверка: Playwright de47_U7 (B1, part2) и de89_U12 (A2, part1), 1440x900 и 1366x768, ru и uk — таблицы целиком, без прокрутки, язык один, значки не налезают.
+- Откат: убрать `"perfekt"` из `DE_ROWS`, вернуть в `DE_ADD` прежние строки (`git show HEAD~1:tools/tips_build.py`), `python3 tools/tips_build.py`.
+
 ## 22.12.2026 (ночь) — ❄ «Розморозка» в ⚡ Слова-спринт (thaw.js?v=2, sprint.html, basket.html, bkx.js?v=3, sx.js?v=17; просьба преподавателя «реально крутой тренажёр»)
 
 - **Движок `thaw.js`** (`window.Thaw = {start, flake, syl, _cur}`), без зависимостей; страница отдаёт ему слова `{k, w, tr, sk, ex:[{p,f,q,t}]}` и колбэки (`play/say/onSkill/onWord/avaPool/story…`). Станции: іній · осколки · ліхтарик · магніт der/die/das · снігопад · нитки · відлуння · голос (SpeechRecognition; нет микрофона → «впиши») · капіж · історія; бонус — лавина 60 с (снеговик, половинки слов).
