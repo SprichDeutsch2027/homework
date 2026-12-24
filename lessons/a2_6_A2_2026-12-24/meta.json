@@ -159,7 +159,8 @@
   }
  ],
  "check": true,
- "nparts": 2,
+ "nparts": 3,
  "sec": "goethe",
- "part2": true
+ "part2": true,
+ "part3": true
 }
