@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: voice-g3
+  group: voice-g3-${{ github.run_id }}      # 24.12: запуски идут параллельно (раньше новый вытеснял ожидающий); предел GitHub — 20 машин на всё
   cancel-in-progress: false
 jobs:
   plan:

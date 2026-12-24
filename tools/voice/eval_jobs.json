@@ -1,19 +1,19 @@
 [
  {
-  "name": "lv_de",
+  "name": "c_de_p_a",
   "tl": "de",
-  "sets": "b=51508795045:g3-lv_de_b_* j=51508795045:g3-lv_de_j_*",
+  "sets": "f1=51564884169:g3-c_de_f1_p f2=51564884169:g3-c_de_f2_p f4=51564884169:g3-c_de_f4_p",
   "flags": "",
-  "models": "b,j",
+  "models": "f1,f2,f4",
   "whisper": "large-v3-turbo",
   "check": "1"
  },
  {
-  "name": "lv_en",
-  "tl": "en",
-  "sets": "b=51508795045:g3-lv_en_b_* j=51508795045:g3-lv_en_j_*",
+  "name": "c_de_p_b",
+  "tl": "de",
+  "sets": "m4=51564884169:g3-c_de_m4_p v4=51508795045:g3-lv_de_j_*",
   "flags": "",
-  "models": "b,j",
+  "models": "m4,v4",
   "whisper": "large-v3-turbo",
   "check": "1"
  }
