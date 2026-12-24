@@ -16,7 +16,10 @@
   /* адреса записей по порядку; g — "f" / "m", без него предложения чередуются по тексту */
   function urls(tl, text, g) { const k = key(text), h = voH(k), out = []; if (!k) return out; const id = (IX[tl] || {})[k], w = k.split(" ").length; if ((EX[tl] || new Set()).has(h)) out.push(`${A}${tl}/ex/${h}.mp3`);
     if (id) out.push(`${A}${tl}/${g || (w > 3 && parseInt(h.slice(-1), 36) % 2 ? "m" : "f")}/${id}.mp3`);
-    if (w < 4 && k.length < 41 && !/[0-9.!?]/.test(k)) { out.push(`${A}${tl}/lex/${h}.mp3`); const b = k.replace(ART, ""); if (b !== k) { const j = (IX[tl] || {})[b]; if (j) out.push(`${A}${tl}/f/${j}.mp3`); out.push(`${A}${tl}/lex/${voH(b)}.mp3`) } } return out.filter(u => !miss.has(u)) }
+    if (w < 4 && k.length < 41 && !/[0-9.!?]/.test(k)) { out.push(`${A}${tl}/lex/${h}.mp3`); const b = k.replace(ART, ""); if (b !== k) { const j = (IX[tl] || {})[b]; if (j) out.push(`${A}${tl}/f/${j}.mp3`); out.push(`${A}${tl}/lex/${voH(b)}.mp3`) } } return out.filter(u => !miss.has(u) && !BAD.includes(u.slice(A.length))) }
+  /* 24.12: ученик пометил запись «погано звучить» — на его устройстве берём следующую (запись словаря или голос браузера) */
+  let BAD = []; try { BAD = JSON.parse(localStorage.getItem("sd_qc_s") || "[]") || [] } catch (e) { }
+  const bad = (tl, text) => { const u = urls(tl, text)[0]; if (!u) return; BAD.push(u.slice(A.length)); BAD = BAD.slice(-400); try { localStorage.setItem("sd_qc_s", JSON.stringify(BAD)) } catch (e) { } };
   const has = (tl, text) => { const k = key(text); return !!((IX[tl] || {})[k] || (EX[tl] && EX[tl].has(voH(k)))) };
   function best(tl) { try { const vs = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().replace("_", "-").startsWith(tl)); const sc = v => { const n = v.name, l = v.lang.toLowerCase().replace("_", "-"); let s = 0;
       if (/natural|neural|online/i.test(n)) s += 50; if (/premium|enhanced|verbessert|erweitert|siri/i.test(n)) s += 40; if (/google/i.test(n)) s += 30; if (l === (tl === "en" ? "en-us" : "de-de")) s += 8; if (/anna|katja|amala|seraphina|vicky|helena|petra|marlene|samantha|ava|allison|jenny|aria|emma|zira/i.test(n)) s += 6; if (!v.localService) s += 2;
@@ -43,5 +46,5 @@
   /* подгрузить записи заранее (следующие задания) */
   const pre = (tl, list) => { const c = navigator.connection; if (c && (c.saveData || /2g/.test(c.effectiveType || ""))) return; (list || []).forEach(s => { const u = has(tl, s) && urls(tl, s)[0]; if (u) fetch(u).catch(() => { }) }) };
   try { speechSynthesis.getVoices() } catch (e) { }
-  window.SiteSay = { say, stop: () => { qn++; stop() }, ready, has, best, unlock, pre, busy: () => !!cur, voice: tl => !!best(tl), _: { urls, voH, key } };
+  window.SiteSay = { bad, say, stop: () => { qn++; stop() }, ready, has, best, unlock, pre, busy: () => !!cur, voice: tl => !!best(tl), _: { urls, voH, key } };
 })();

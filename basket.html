@@ -106,8 +106,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const L1 = () => ru() ? "ru" : "uk";
   const T = () => ru() ? { t: "Корзинка", sub: "Твои слова с уровнем, синонимами, антонимами и примерами. Слова сюда попадают со всех страниц сайта: дважды тапни слово, а потом выбери «Оставить в Корзинке».",
       gate: "Войди или зарегистрируйся — и Корзинка сохранится на любом устройстве.", in: "Войти", reg: "Регистрация",
-      empty: "Пока пусто. Дважды тапни любое немецкое или английское слово на сайте, а потом выбери «Оставить в Корзинке».", all: "Все", learn: "В тренажёр",
-      pend: n => `Внизу в панели ещё ${n} — нажми «Оставить в корзине», чтобы они попали сюда.`, del: "Убрать", say: "Послушать", toTr: n => `✓ ${n} — в тренажёре, раздел «Мои слова»`, load: "Загружаю…",
+      empty: "Пока пусто. Дважды тапни любое немецкое или английское слово на сайте, а потом выбери «Оставить в Корзинке».", all: "Все", learn: "Учить в Грозе",
+      pend: n => `Внизу в панели ещё ${n} — нажми «Оставить в корзине», чтобы они попали сюда.`, del: "Убрать", say: "Послушать", toTr: n => `✓ ${n} — в тренажёре ⚡`, load: "Загружаю…",
       group: "Группы:", gList: "Список", gTheme: "По темам", gDate: "По занятиям", gLevel: "По уровню", today: "Сегодня", yday: "Вчера", noDate: "Без даты", other: "Разное", noLv: "Уровень не известен",
       syn: "Синонимы", ant: "Антонимы", fromText: "из текста", learned: "✓ выучено", due: "повторить", now: "🎯 Учи здесь и сейчас", few: "для тренировки нужно хотя бы 3 слова в Корзинке",
       learnedN: n => `выучено ${n}`, dueN: n => `повторить ${n}`, noEx: "пример не найден",
@@ -118,8 +118,8 @@ document.addEventListener("DOMContentLoaded", () => {
       saved: "Прогресс сохранён в Корзинке", skip: "Не знаю" }
     : { t: "Кошик", sub: "Твої слова з рівнем, синонімами, антонімами й прикладами. Слова сюди потрапляють з усіх сторінок сайту: двічі торкнись слова, а потім обери «Залишити в Кошику».",
       gate: "Увійди або зареєструйся — і Кошик збережеться на будь-якому пристрої.", in: "Увійти", reg: "Реєстрація",
-      empty: "Поки порожньо. Двічі торкнись будь-якого німецького чи англійського слова на сайті, а потім обери «Залишити в Кошику».", all: "Усі", learn: "У тренажер",
-      pend: n => `Унизу в панелі ще ${n} — натисни «Залишити в кошику», щоб вони потрапили сюди.`, del: "Прибрати", say: "Послухати", toTr: n => `✓ ${n} — у тренажері, розділ «Мої слова»`, load: "Завантажую…",
+      empty: "Поки порожньо. Двічі торкнись будь-якого німецького чи англійського слова на сайті, а потім обери «Залишити в Кошику».", all: "Усі", learn: "Вчити в Грозі",
+      pend: n => `Унизу в панелі ще ${n} — натисни «Залишити в кошику», щоб вони потрапили сюди.`, del: "Прибрати", say: "Послухати", toTr: n => `✓ ${n} — у тренажері ⚡`, load: "Завантажую…",
       group: "Групи:", gList: "Список", gTheme: "За темами", gDate: "За заняттями", gLevel: "За рівнем", today: "Сьогодні", yday: "Вчора", noDate: "Без дати", other: "Різне", noLv: "Рівень невідомий",
       syn: "Синоніми", ant: "Антоніми", fromText: "з тексту", learned: "✓ вивчено", due: "повторити", now: "🎯 Учи тут і зараз", few: "для тренування треба хоча б 3 слова в Кошику",
       learnedN: n => `вивчено ${n}`, dueN: n => `повторити ${n}`, noEx: "приклад не знайдено",
@@ -206,7 +206,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const ex = X && X.L();
     $("bar").hidden = !Lst.length; $("bar2").hidden = !Lst.length;
     $("bar").innerHTML = `${langs.length > 1 ? `<div class="tabs"><button class="${tl ? "" : "on"}" data-tl="">${t.all} ${Lst.length}</button>${langs.map(l => `<button class="${tl === l ? "on" : ""}" data-tl="${l}">${l === "en" ? "🇬🇧" : "🇩🇪"} ${Lst.filter(o => o.tl === l).length}</button>`).join("")}</div>` : `<b>${Lst.length}</b>`}
-      <span class="sp"></span>${ex ? `<button class="btn" data-x="copy">📋 ${ex.copy}</button><button class="btn" data-x="pdf">⬇️ ${ex.pdf}</button><button class="btn" data-x="prn">🖨 ${ex.prn}</button>` : ""}<button class="btn" data-x="learn">🧭 ${t.learn}</button>${Lst.filter(o => o.tl === (tl || Lst[0] && Lst[0].tl)).length >= 3 ? `<a class="btn main" href="sprint.html?go=thaw&src=basket&tl=${tl || Lst[0].tl}">❄ ${ru() ? "Разморозить" : "Розморозити"}</a>` : ""}`;
+      <span class="sp"></span>${ex ? `<button class="btn" data-x="copy">📋 ${ex.copy}</button><button class="btn" data-x="pdf">⬇️ ${ex.pdf}</button><button class="btn" data-x="prn">🖨 ${ex.prn}</button>` : ""}<button class="btn" data-x="learn">⚡ ${t.learn}</button>${Lst.filter(o => o.tl === (tl || Lst[0] && Lst[0].tl)).length >= 3 ? `<a class="btn main" href="sprint.html?go=thaw&src=basket&tl=${tl || Lst[0].tl}">❄ ${ru() ? "Разморозить" : "Розморозити"}</a>` : ""}`;
     $("bar2").innerHTML = `<span class="lab">${t.group}</span><div class="tabs">${[["list", t.gList], ["theme", t.gTheme], ["date", t.gDate], ["level", t.gLevel]].map(([k, n]) => `<button class="${view === k ? "on" : ""}" data-v="${k}">${n}</button>`).join("")}</div>`;
     document.querySelectorAll("[data-tl]").forEach(b => b.onclick = () => { tl = b.dataset.tl; draw() });
     document.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { view = b.dataset.v; LS("sd_bk_view", view); draw() });
@@ -239,7 +239,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (q("prn")) q("prn").onclick = () => X.print(t.t, rows());
     if (q("learn")) q("learn").onclick = () => { let box = []; try { box = JSON.parse(localStorage.getItem("wr_inbox") || "[]") } catch (e) { }
       items.forEach(([o]) => { const w = head(o); if (!box.some(b => b.tl === o.tl && b.w.toLowerCase() === w.toLowerCase())) box.push({ w, tl: o.tl, ex: o.ex || "", at: Date.now() }) });
-      localStorage.setItem("wr_inbox", JSON.stringify(box)); say(t.toTr(items.length)); setTimeout(() => location.href = "words/#/own/pick", 700) };
+      localStorage.setItem("wr_inbox", JSON.stringify(box)); say(t.toTr(items.length)); setTimeout(() => location.href = "sprint.html?go=groza&src=basket" + (tl || items[0] ? "&tl=" + (tl || items[0][0].tl) : ""), 700) };
   }
 
   /* ---------- 🎯 Учи тут і зараз ----------

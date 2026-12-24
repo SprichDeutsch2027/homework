@@ -58,31 +58,32 @@ h1{font:700 clamp(30px,5vw,44px)/1.05 'Unbounded','Onest',sans-serif;letter-spac
 <div class="bar" id="bar"></div><div class="msg" id="msg" role="status"></div>
 <div id="out"></div>
 </main>
-<input type="file" id="file" accept=".txt,.md,.text,.docx,.pdf,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+<input type="file" id="file" multiple accept=".txt,.md,.text,.rtf,.docx,.odt,.pdf,.epub,.fb2,.zip,.html,.htm,.srt,.vtt,.ass,.ssa,.sub,.sbv,image/*,text/plain,application/pdf,application/epub+zip,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
 <script src="site.js?v=108" defer></script>
+<script src="text-words.js?v=1" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const ru = () => { try { return localStorage.getItem("wr_ui_l") === "ru" } catch (e) { return false } };
-  const T = ru() ? { t: "Пересказы", sub: "Тексты для пересказа: вставь, набери или загрузи файл (.txt, .docx, .pdf). Тапни незнакомое слово в тексте — оно ляжет в Корзинку с переводом.",
-      add: "➕ Новый текст", file: "📄 Из файла", back: "⬅️ Все тексты", edit: "✏️ Изменить", share: "🔗 Ссылка", del: "🗑 Удалить", sure: "Точно удалить?", keep: "💾 Сохранить себе",
+  const T = ru() ? { t: "Пересказы", sub: "Вставь текст или брось файл: книгу (epub, fb2, pdf, docx), скан или фото страниц, субтитры (srt, vtt, ass). Сайт разложит слова по уровням и составит план.",
+      add: "➕ Новый текст", file: "📖 Книга, скан, субтитры", back: "⬅️ Все тексты", edit: "✏️ Изменить", share: "🔗 Ссылка", del: "🗑 Удалить", sure: "Точно удалить?", keep: "💾 Сохранить себе",
       ttl: "Название (можно не писать)", ph: "Вставь сюда текст для пересказа… (или перетащи файл)", save: "Сохранить", cancel: "Отмена", de: "🇩🇪 Немецкий", en: "🇬🇧 Английский",
       hint: "👆 Тапни слово — оно ляжет в Корзинку с переводом. Убрать — крестик в подсказке.", got: n => `🧺 Из этого текста в Корзинке: ${n} ${pl(n, "слово", "слова", "слов")}`, open: "открыть Корзинку",
       empty: "Пока пусто. Добавь текст для пересказа — и собирай из него слова.", words: n => `${n} ${pl(n, "слово", "слова", "слов")}`,
       gate: "Тексты сохраняются на этом устройстве.", gateIn: "Войди", gate2: " — и они будут на любом устройстве.",
       saved: "✓ Текст сохранён", deleted: "Текст удалён", copied: "✓ Ссылка скопирована — отправь её ученику", noCopy: "Не удалось скопировать — вот ссылка:", longLink: "Текст слишком длинный для ссылки (до ~12 000 знаков)",
       kept: "✓ Текст сохранён в твои Пересказы", badLink: "Ссылка повреждена — попроси прислать её ещё раз", shared: "Текст по ссылке",
-      reading: "Читаю файл…", fileBad: "Этот файл не прочитался. Подойдут .txt, .docx и .pdf с текстом.", pdfScan: "В PDF нет текста (это скан). Сфотографируй страницу в Чтиве или вставь текст сам.",
-      noText: "Сначала вставь текст", tooLong: "Слишком длинно: до 30 000 знаков", full: "Уже 100 текстов — удали старые", untitled: "Без названия", nf: "Такого текста нет — может, его удалили" }
-    : { t: "Перекази", sub: "Тексти для переказу: встав, набери або завантаж файл (.txt, .docx, .pdf). Торкнись незнайомого слова в тексті — воно ляже в Кошик з перекладом.",
-      add: "➕ Новий текст", file: "📄 З файлу", back: "⬅️ Усі тексти", edit: "✏️ Змінити", share: "🔗 Посилання", del: "🗑 Видалити", sure: "Точно видалити?", keep: "💾 Зберегти собі",
+      reading: "Читаю файл…", fileBad: "Этот файл не прочитался. Попробуй epub, fb2, pdf, docx, srt или фото, либо попроси свой ИИ: запрос ниже.", ocrOk: "✓ Готово. Проверь текст: в сканах бывают ошибки.", big: "Книга хранится в этом браузере. На других устройствах — начало и все слова плана.", nofull: "Здесь начало книги. Полный текст — на устройстве, где её добавили.", bigS: "Книгу ссылкой не отправить",
+      noText: "Сначала вставь текст", tooLong: "Слишком длинно", full: "Уже 100 текстов — удали старые", untitled: "Без названия", pv: "Назад", nxt: "Дальше", nf: "Такого текста нет — может, его удалили" }
+    : { t: "Перекази", sub: "Встав текст або кинь файл: книжку (epub, fb2, pdf, docx), скан чи фото сторінок, субтитри (srt, vtt, ass). Сайт розкладе слова за рівнями і складе план.",
+      add: "➕ Новий текст", file: "📖 Книжка, скан, субтитри", back: "⬅️ Усі тексти", edit: "✏️ Змінити", share: "🔗 Посилання", del: "🗑 Видалити", sure: "Точно видалити?", keep: "💾 Зберегти собі",
       ttl: "Назва (можна не писати)", ph: "Встав сюди текст для переказу… (або перетягни файл)", save: "Зберегти", cancel: "Скасувати", de: "🇩🇪 Німецька", en: "🇬🇧 Англійська",
       hint: "👆 Торкнись слова — воно ляже в Кошик з перекладом. Хрестик у підказці — прибрати.", got: n => `🧺 З цього тексту в Кошику: ${n} ${pl(n, "слово", "слова", "слів")}`, open: "відкрити Кошик",
       empty: "Поки порожньо. Додай текст для переказу — і збирай із нього слова.", words: n => `${n} ${pl(n, "слово", "слова", "слів")}`,
       gate: "Тексти зберігаються на цьому пристрої.", gateIn: "Увійди", gate2: " — і вони будуть на будь-якому пристрої.",
       saved: "✓ Текст збережено", deleted: "Текст видалено", copied: "✓ Посилання скопійовано — надішли його учню", noCopy: "Не вдалося скопіювати — ось посилання:", longLink: "Текст задовгий для посилання (до ~12 000 знаків)",
       kept: "✓ Текст збережено у твої Перекази", badLink: "Посилання пошкоджене — попроси надіслати його ще раз", shared: "Текст за посиланням",
-      reading: "Читаю файл…", fileBad: "Цей файл не прочитався. Підійдуть .txt, .docx і .pdf з текстом.", pdfScan: "У PDF немає тексту (це скан). Сфотографуй сторінку в Чтиві або встав текст сам.",
-      noText: "Спершу встав текст", tooLong: "Задовго: до 30 000 знаків", full: "Уже 100 текстів — видали старі", untitled: "Без назви", nf: "Такого тексту немає — може, його видалили" };
+      reading: "Читаю файл…", fileBad: "Цей файл не прочитався. Спробуй epub, fb2, pdf, docx, srt чи фото або попроси свій ШІ: запит нижче.", ocrOk: "✓ Готово. Перевір текст: у сканах бувають помилки.", big: "Книжка зберігається в цьому браузері. На інших пристроях — початок і всі слова плану.", nofull: "Тут початок книжки. Повний текст — на пристрої, де її додано.", bigS: "Книжку посиланням не надіслати",
+      noText: "Спершу встав текст", tooLong: "Задовго", full: "Уже 100 текстів — видали старі", untitled: "Без назви", pv: "Назад", nxt: "Далі", nf: "Такого тексту немає — може, його видалили" };
   function pl(n, a, b, c) { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 10 || h >= 20) ? b : c }
   const $ = id => document.getElementById(id), esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const A = window.siteAcc, K = "sd_rt", CK = "lx_sd_retell", MAXX = 30000, MAXN = 100;
@@ -125,52 +126,20 @@ document.addEventListener("DOMContentLoaded", () => {
   async function pack(o) { const u = new TextEncoder().encode(JSON.stringify(o)); return window.CompressionStream ? "z" + b64u(await pipe(u, new CompressionStream("deflate-raw"))) : "u" + b64u(u) }
   async function unpack(s) { const u = ub64(s.slice(1)); return JSON.parse(new TextDecoder().decode(s[0] === "z" ? await pipe(u, new DecompressionStream("deflate-raw")) : u)) }
 
-  /* ---- файлы: .txt / .md, .docx (свой разбор zip), .pdf (pdf.js из lib/pdfjs) ---- */
-  async function zipFile(buf, name) {
-    const dv = new DataView(buf), n = buf.byteLength; let e = -1;
-    for (let i = n - 22; i >= Math.max(0, n - 66000); i--) if (dv.getUint32(i, true) === 0x06054b50) { e = i; break }
-    if (e < 0) throw new Error("zip"); let p = dv.getUint32(e + 16, true); const cnt = dv.getUint16(e + 10, true), td = new TextDecoder();
-    for (let k = 0; k < cnt && dv.getUint32(p, true) === 0x02014b50; k++) {
-      const meth = dv.getUint16(p + 10, true), cs = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), el = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), lo = dv.getUint32(p + 42, true);
-      if (td.decode(new Uint8Array(buf, p + 46, nl)) === name) {
-        const d = new Uint8Array(buf, lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true), cs);
-        return td.decode(meth === 0 ? d : await pipe(d, new DecompressionStream("deflate-raw"))) }
-      p += 46 + nl + el + cl }
-    throw new Error("nofile");
-  }
-  const unx = s => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, (m, d) => String.fromCodePoint(+d)).replace(/&#x([\da-f]+);/gi, (m, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&amp;/g, "&");
-  async function readDocx(buf) {
-    const x = await zipFile(buf, "word/document.xml"), body = x.replace(/<w:(del|instrText)\b[\s\S]*?<\/w:\1>/g, "");
-    return (body.match(/<w:p[ >][\s\S]*?<\/w:p>|<w:p\/>/g) || []).map(p => unx(p.replace(/<w:tab\/>/g, "\t").replace(/<w:br[^>]*\/>/g, "\n").replace(/<w:t(?: [^>]*)?>([\s\S]*?)<\/w:t>|<[^>]+>/g, (m, t) => t || ""))).join("\n").replace(/\n{3,}/g, "\n\n").trim();
-  }
-  async function readPdf(buf) {
-    const pj = await import("./lib/pdfjs/pdf.min.mjs"); pj.GlobalWorkerOptions.workerSrc = new URL("lib/pdfjs/pdf.worker.min.mjs", location.href).href;
-    const doc = await pj.getDocument({ data: new Uint8Array(buf) }).promise, lines = [];
-    for (let i = 1; i <= Math.min(doc.numPages, 60); i++) { const tc = await (await doc.getPage(i)).getTextContent(); let cur = "";
-      tc.items.forEach(it => { cur += it.str || ""; if (it.hasEOL) { lines.push(cur); cur = "" } }); if (cur) lines.push(cur); lines.push("") }
-    /* строки страницы → абзацы: перенос «Wort-» + «teil», строка без точки в конце продолжается */
-    const out = []; let par = "";
-    lines.map(l => l.replace(/\s+/g, " ").trim()).forEach(l => { if (!l) { if (par) out.push(par); par = ""; return }
-      if (!par) par = l; else if (/[a-zäöüß]-$/i.test(par) && /^[a-zäöüß]/.test(l)) par = par.slice(0, -1) + l; else par += " " + l;
-      if (/[.!?…:»"]$/.test(l) && l.length < 45) { out.push(par); par = "" } });
-    if (par) out.push(par); return out.join("\n\n").trim();
-  }
-  async function readFile(f) {
-    const nm = f.name.toLowerCase(), buf = await f.arrayBuffer();
-    if (/\.docx$/.test(nm)) return readDocx(buf);
-    if (/\.pdf$/.test(nm) || f.type === "application/pdf") { const t = await readPdf(buf); if (nWords(t) < 3) throw new Error("scan"); return t }
-    let t = new TextDecoder("utf-8").decode(buf); if (/\uFFFD/.test(t)) t = new TextDecoder("windows-1251").decode(buf);
-    return t.replace(/^\uFEFF/, "");
-  }
+  /* ---- файлы: text-words.js (24.12) — книги, сканы, субтитры; до 30 000 знаков текст открывается в форме, длиннее — сразу сохраняется книгой ---- */
   let fileTo = null;                     // куда положить прочитанный файл: в открытую форму или в новую
-  $("file").onchange = async e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) await takeFile(f) };
-  async function takeFile(f) {
-    say(T.reading);
-    try { const x = (await readFile(f)).replace(/\r\n?/g, "\n").trim(); if (!x) throw new Error("empty");
-      const t = f.name.replace(/\.[^.]+$/, "").replace(/[_]+/g, " ").trim();
-      if (fileTo) fileTo(x, t); else { DRAFT = { x, t, tl: guessTL(x) }; go("new") } say("") }
-    catch (err) { say(String(err && err.message) === "scan" ? T.pdfScan : T.fileBad, true) }
+  $("file").onchange = async e => { const f = [...(e.target.files || [])]; e.target.value = ""; if (f.length) await takeFile(f) };
+  let busyF = false;
+  async function takeFile(fs) {
+    if (busyF) return; busyF = true; $("msg").classList.remove("bad"); clearTimeout(say.t); $("msg").textContent = T.reading;
+    try { const r = await SdText.read(fs, { tl: ruLang || "de", onp: m => { $("msg").textContent = m } }), x = r.x.trim(); if (nWords(x) < 3) throw new Error("empty");
+      if (x.length > MAXX) { say(""); return void await addBig(r.t, x) }
+      if (fileTo) fileTo(x, r.t); else { DRAFT = { x, t: r.t, tl: guessTL(x) }; go("new") } say(r.scan ? T.ocrOk : "") }
+    catch (err) { try { console.warn("file:", err && (err.stack || err.message) || err) } catch (e) { } say(T.fileBad, true); HELP = 1; if (VIEW === "list") draw() } finally { busyF = false }
   }
+  let ruLang = "", HELP = 0;
+  async function addBig(t, x) { const o = get(); if (o.items.length >= MAXN) { say(T.full, true); return } const id = uid(), now = Date.now(); let k = x.lastIndexOf("\n", 9000); if (k < 3000) k = 9000; const ok = await SdText.put(id, x).then(() => 1).catch(() => 0);
+    o.items.unshift({ id, t: t || titleOf(x), x: x.slice(0, k), big: ok ? x.length : 0, tl: guessTL(x.slice(0, 20000)), at: now, up: now }); save(o); say(T.saved); go("read", id) }
   const pickFile = () => $("file").click();
 
   /* ---- текст → абзацы-пункты (в круге длинный текст листается по пунктам) и слова-кнопки ---- */
@@ -196,17 +165,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const bar = h => { $("bar").innerHTML = h; $("bar").hidden = !h };
   function go(v, id) { VIEW = v; CUR = id || null; sure = null; const h = v === "read" ? "#r=" + id : v === "edit" ? "#e=" + id : v === "new" ? "#new" : "";
     if (location.hash !== h && !(v === "shared")) history.replaceState(null, "", location.pathname + location.search + h); draw(); scrollTo(0, 0) }
+  let drawN = 0;
   function draw() {
-    fileTo = null; const o = get(), out = $("out");
+    drawN++; fileTo = null; const o = get(), out = $("out");
     if (VIEW === "read" || VIEW === "edit") { CUR = o.items.find(x => x.id === CUR) ? CUR : null; if (!CUR) { VIEW = "list"; say(T.nf, true) } }
     if (VIEW === "list") {
       bar(`<button class="btn main" type="button" data-a="new">${T.add}</button><button class="btn" type="button" data-a="file">${T.file}</button>`);
       const gate = A && !A.get() ? `<p class="gate">${T.gate} <button type="button" data-a="in">${T.gateIn}</button>${T.gate2}</p>` : "";
       out.innerHTML = gate + (o.items.length ? `<ul class="rt-list">${o.items.map(x => `<li class="rt-it" data-id="${esc(x.id)}" tabindex="0">
         <b>${x.tl === "en" ? "🇬🇧" : "🇩🇪"} ${esc(x.t || T.untitled)}</b><span class="pv" lang="${x.tl}">${esc(String(x.x).slice(0, 220))}</span>
-        <span class="mt">${T.words(nWords(x.x))} · ${when(x.at)}</span>
+        <span class="mt">${x.big ? "📖 " + T.words(Math.round(x.big / x.x.length * nWords(x.x) / 100) * 100) : T.words(nWords(x.x))} · ${when(x.at)}${plOf(x)}</span>
         <span class="act"><button type="button" data-a="share" title="${T.share}" aria-label="${T.share}">🔗</button><button type="button" data-a="del" class="${sure === x.id ? "sure" : ""}" title="${T.del}" aria-label="${T.del}">${sure === x.id ? T.sure : "✕"}</button></span></li>`).join("")}</ul>`
-        : `<div class="card empty">${T.empty}</div>`);
+        : `<div class="card empty">${T.empty}</div>`) + `<div id="help"></div>`;
+      SdText.helper($("help"), "", d => { if (d.x.length > MAXX) return addBig(d.t, d.x); const o3 = get(), id = uid(), now = Date.now(); if (o3.items.length >= MAXN) { say(T.full, true); return } o3.items.unshift({ id, t: d.t, x: d.x, tl: d.tl, at: now, up: now }); save(o3); go("read", id) }); if (HELP) { HELP = 0; $("help").querySelector("details").open = true }
     } else if (VIEW === "new" || VIEW === "edit") {
       const it = VIEW === "edit" ? o.items.find(x => x.id === CUR) : null, d = it ? { t: it.t, x: it.x, tl: it.tl } : DRAFT || { t: "", x: "", tl: "" }; DRAFT = null;
       let tl = d.tl || "", touched = !!it;
@@ -222,9 +193,9 @@ document.addEventListener("DOMContentLoaded", () => {
       fileTo = (x, t) => { tx.value = tx.value.trim() ? tx.value.trim() + "\n\n" + x : x; if (!ti.value.trim()) ti.value = t; if (!touched) tl = guessTL(tx.value); paint() };
       ["dragenter", "dragover"].forEach(k => tx.addEventListener(k, e => { e.preventDefault(); tx.classList.add("drop") }));
       ["dragleave", "drop"].forEach(k => tx.addEventListener(k, () => tx.classList.remove("drop")));
-      tx.addEventListener("drop", e => { const fl = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (fl) { e.preventDefault(); takeFile(fl) } });
+      tx.addEventListener("drop", e => { const fl = e.dataTransfer && e.dataTransfer.files; if (fl && fl.length) { e.preventDefault(); e.stopPropagation(); takeFile([...fl]) } });
       f.onsubmit = e => { e.preventDefault(); const x = tx.value.replace(/\r\n?/g, "\n").replace(/[ \t]+\n/g, "\n").trim();
-        if (!x) { say(T.noText, true); tx.focus(); return } if (x.length > MAXX) { say(T.tooLong, true); return }
+        if (!x) { say(T.noText, true); tx.focus(); return } if (x.length > MAXX && !it) return void addBig(ti.value.trim(), x); if (x.length > MAXX) { say(T.tooLong, true); return }
         const o2 = get(), now = Date.now(); if (!tl) tl = guessTL(x);
         if (it) { const y = o2.items.find(z => z.id === it.id); if (y) Object.assign(y, { t: ti.value.trim() || titleOf(x), x, tl, up: now }); save(o2); say(T.saved); go("read", it.id); return }
         if (o2.items.length >= MAXN) { say(T.full, true); return }
@@ -233,24 +204,32 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {                               // чтение своего текста или текста по ссылке
       const it = VIEW === "shared" ? SH : o.items.find(x => x.id === CUR);
       bar(VIEW === "shared" ? `<button class="btn" type="button" data-a="list">${T.back}</button><button class="btn main" type="button" data-a="keep">${T.keep}</button>`
-        : `<button class="btn" type="button" data-a="list">${T.back}</button><button class="btn" type="button" data-a="edit">${T.edit}</button><button class="btn" type="button" data-a="share">${T.share}</button><button class="btn" type="button" data-a="del">${sure === it.id ? T.sure : T.del}</button>`);
+        : `<button class="btn" type="button" data-a="list">${T.back}</button>${it.big ? "" : `<button class="btn" type="button" data-a="edit">${T.edit}</button><button class="btn" type="button" data-a="share">${T.share}</button>`}<button class="btn" type="button" data-a="del">${sure === it.id ? T.sure : T.del}</button>`);
       out.innerHTML = `<div class="rt-read" data-sdtl="${it.tl === "en" ? "en" : "de"}" lang="${it.tl === "en" ? "en" : "de"}"><h2>${it.tl === "en" ? "🇬🇧" : "🇩🇪"} <span class="rt-tx">${wordsHtml(it.t || T.untitled)}</span></h2>
         <p class="rt-hint" lang="${ru() ? "ru" : "uk"}">${T.hint}</p><p class="rt-got" lang="${ru() ? "ru" : "uk"}" hidden></p>
-        <ol class="rt-tx">${chunks(it.x).filter((c, i) => !(i === 0 && c === String(it.t).trim())).map(c => `<li>${wordsHtml(c)}</li>`).join("")}</ol></div>`;
-      gotMark(out, it.tl === "en" ? "en" : "de");
+        <section class="tw" id="tw" lang="${ru() ? "ru" : "uk"}" hidden></section><ol class="rt-tx"></ol><div class="twp" id="pgr" lang="${ru() ? "ru" : "uk"}" hidden></div></div>`;
+      const tl = it.tl === "en" ? "en" : "de", ol = out.querySelector("ol.rt-tx"), PK = "sd_rtp_" + (it.id || "s"); let pages = [], pi = 0, text = it.x;
+      const show = top => { ol.innerHTML = (pages[pi] || []).map(c => `<li>${wordsHtml(c)}</li>`).join(""); const g = $("pgr"); g.hidden = pages.length < 2; g.innerHTML = `<button class="btn" type="button" data-pg="-1"${pi ? "" : " disabled"}>← ${T.pv}</button><span>${pi + 1} / ${pages.length}</span><button class="btn" type="button" data-pg="1"${pi < pages.length - 1 ? "" : " disabled"}>${T.nxt} →</button>`; gotMark(out, tl); SdText.paint(); if (top) ol.scrollIntoView({ block: "start" }) };
+      const setT = x => { text = x; const C = chunks(x).filter((c, i) => !(i === 0 && c === String(it.t).trim())); pages = []; let cur = [], n = 0; C.forEach(c => { cur.push(c); n += c.length; if (n > 6000) { pages.push(cur); cur = []; n = 0 } }); if (cur.length || !pages.length) pages.push(cur); try { pi = Math.min(pages.length - 1, +localStorage.getItem(PK) || 0) } catch (e) { } show() };
+      $("pgr").onclick = e => { const b = e.target.closest("[data-pg]"); if (!b) return; e.stopPropagation(); pi = Math.max(0, Math.min(pages.length - 1, pi + +b.dataset.pg)); try { localStorage.setItem(PK, String(pi)) } catch (e2) { } show(1) };
+      setT(it.x); const me = drawN; (async () => { if (it.big) { const f = await SdText.full(it.id); if (me !== drawN) return; if (f) setT(f); else say(T.nofull) } if (it.id) SdText.panel($("tw"), it, text, { root: () => $("out") }) })();
     }
   }
+
+  function plOf(x) { const b = SdText._.plans(x.tl === "en" ? "en" : "de").find(b => b.id === x.id); if (!b) return ""; const S = SdText._.wd(x.tl === "en" ? "en" : "de"), n = b.L.filter(r => { const y = S.w[r[0].toLowerCase()]; return y && (y.b > 0 || y.k) }).length; return ` · ⚡ ${n} / ${b.L.length}` }
+  ["dragover", "drop"].forEach(k => document.addEventListener(k, e => { const d = e.dataTransfer; if (!d || ![...(d.types || [])].includes("Files")) return; e.preventDefault(); if (k === "drop" && d.files.length) takeFile([...d.files]) }));
 
   /* ---- нажатия ---- */
   async function share(it) {
     if (it.x.length > 12000) { say(T.longLink, true); return }
+    if (it.big) { say(T.bigS, true); return }
     const url = location.origin + location.pathname + "#s=" + await pack({ t: it.t, tl: it.tl, x: it.x });
     try { await navigator.clipboard.writeText(url); say(T.copied) }
     catch (e) { const ok = window.siteWordsExport && await Promise.resolve(window.siteWordsExport.copy(url)).catch(() => false); if (ok !== false && window.siteWordsExport) say(T.copied); else say(T.noCopy + " " + url, true) }
   }
   function del(id) {
     if (sure !== id) { sure = id; clearTimeout(del.t); del.t = setTimeout(() => { sure = null; draw() }, 4000); draw(); return }
-    const o = get(); o.items = o.items.filter(x => x.id !== id); o.del[id] = Date.now(); save(o); say(T.deleted); go("list");
+    const o = get(); o.items = o.items.filter(x => x.id !== id); o.del[id] = Date.now(); save(o); SdText.drop(id); say(T.deleted); go("list");
   }
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-a]");
@@ -278,7 +257,7 @@ document.addEventListener("DOMContentLoaded", () => {
     draw();
   }
   addEventListener("hashchange", () => route());          // свои переходы — replaceState (без hashchange); сюда — адрес, набранный или открытый извне
-  route(); pull().catch(() => { });
+  route(); pull().catch(() => { }); SdText.pull().then(() => { if (VIEW === "list") draw() }).catch(() => { });
   addEventListener("sd-acc-data", () => pull().catch(() => { }));
 });
 </script>

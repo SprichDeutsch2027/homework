@@ -1,7 +1,7 @@
 """🏔 Рівні A1–B1 (levels.js): python3 tools/test/levels_test.py chromium|webkit W H [mob] [ru] [en] [A2|B1] [thaw] [fail] /tmp/папка"""
 import sys,json,threading,http.server,functools,os
 from playwright.sync_api import sync_playwright
-A=sys.argv[1:]; E,W,H=A[0],int(A[1]),int(A[2]); F=set(A[3:]); D=next(a for a in A if a.startswith('/')); os.makedirs(D,exist_ok=True); LV=next((l for l in('A2','B1') if l in F),'A1'); tl='en' if 'en' in F else 'de'; NAME=f'{D}/{E[0]}{W}_{tl}{LV}'
+A=sys.argv[1:]; E,W,H=A[0],int(A[1]),int(A[2]); F=set(A[3:]); D=next(a for a in A if a.startswith('/')); os.makedirs(D,exist_ok=True); LV=next((l for l in('A2','B1','B2','C1') if l in F),'A1'); tl='en' if 'en' in F else 'de'; NAME=f'{D}/{E[0]}{W}_{tl}{LV}'
 class S(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a): pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(S,directory=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..'))); threading.Thread(target=srv.serve_forever,daemon=True).start(); U=f'http://127.0.0.1:{srv.server_port}/'

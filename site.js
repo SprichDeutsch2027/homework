@@ -29,12 +29,13 @@
     if (!/\/words\//.test(location.pathname) && (dl === "ru" || dl === "uk") && (/\/lessons\//.test(location.pathname) || !/\/((index|stats|basket|notes|retell|archive|sprint|wortschatz|naht)\.html)?$/.test(location.pathname))) return dl;   // тест ДЗ — на языке теста
     return LS("wr_ui_l") === "ru" ? "ru" : "uk" };
   const T = {
-    uk: { langC: "УКР", langS: "Мова: українська", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", meet: "Відеоурок", stdT: "Вигляд без кола", ringT: "Вигляд у колі", cab: "Мій кабінет", basket: "Кошик", voc: "Мій запас", retell: "Перекази", notes: "Нотатки", pad: "Блокнот", mn: "Помітки на полях", train: "Тренажер", tx: "Тексти", read: "Чтиво", arch: "Архів", goethe: "Іспити", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка", drill: "💪 Потренуватися" },
-    ru: { langC: "РУС", langS: "Язык: русский", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", meet: "Видеоурок", stdT: "Вид без круга", ringT: "Вид в круге", cab: "Мой кабинет", basket: "Корзинка", voc: "Мой запас", retell: "Пересказы", notes: "Заметки", pad: "Блокнот", mn: "Пометки на полях", train: "Тренажёр", tx: "Тексты", read: "Чтиво", arch: "Архив", goethe: "Экзамены", gram: "Грамматика", hw: "Уроки", hide: "Скрыть", more: "Ещё подсказка", drill: "💪 Потренироваться" } };
+    uk: { langC: "УКР", langS: "Мова: українська", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", meet: "Відеоурок", stdT: "Вигляд без кола", ringT: "Вигляд у колі", cab: "Мій кабінет", basket: "Кошик", voc: "Мій запас", retell: "Перекази", notes: "Нотатки", pad: "Блокнот", mn: "Помітки на полях", train: "Тренажер", sprint: "Слова", tx: "Тексти", read: "Чтиво", arch: "Архів", goethe: "Іспити", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка", drill: "💪 Потренуватися" },
+    ru: { langC: "РУС", langS: "Язык: русский", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", meet: "Видеоурок", stdT: "Вид без круга", ringT: "Вид в круге", cab: "Мой кабинет", basket: "Корзинка", voc: "Мой запас", retell: "Пересказы", notes: "Заметки", pad: "Блокнот", mn: "Пометки на полях", train: "Тренажёр", sprint: "Слова", tx: "Тексты", read: "Чтиво", arch: "Архив", goethe: "Экзамены", gram: "Грамматика", hw: "Уроки", hide: "Скрыть", more: "Ещё подсказка", drill: "💪 Потренироваться" } };
   /* 24.12 (просьба преподавателя): в меню — только то, чем пользуются каждый день. Корзинка, Заметки, Блокнот, язык, статистика и баллы — разделы кабинета
      (значок ученика, cab.js); Архив — кнопкой в «Уроках»; «Экзамены» и «Нас много» убраны; «Видеоурок» — только у преподавателя (HOST), ученик заходит по ссылке */
-  const SEC = [["train", "words/#/"], ["hw", "index.html#hw"], ["voc", "wortschatz.html"], ["retell", "retell.html"], ["meet", "meet.html"]];
-  const SEC_ON = { arch: "hw", goethe: "hw" };                              // страница без своей вкладки — какая вкладка подсвечена
+  /* 24.12 (преподаватель: «убрать иконку обычный тренажёр, развивать молнию»): вместо Тренажёра — ⚡ «Слова» (sprint.html); страницы words/ живут по ссылке оттуда */
+  const SEC = [["sprint", "sprint.html"], ["hw", "index.html#hw"], ["voc", "wortschatz.html"], ["retell", "retell.html"], ["meet", "meet.html"]];
+  const SEC_ON = { train: "sprint", arch: "hw", goethe: "hw" };                              // страница без своей вкладки — какая вкладка подсвечена
   const HOST = "slava";                                                    // ник преподавателя: занят, новую запись с ним завести нельзя
   const isHost = () => { try { const a = JSON.parse(localStorage.getItem("sd_acc") || "null"), n = a && a.tok ? String(a.nick || "").trim().toLowerCase() : ""; return !!n && (n === HOST || localStorage.getItem("sd_ist_" + n) === "1") } catch (e) { return false } };
   window.siteHost = isHost;
@@ -54,8 +55,9 @@
   addEventListener("resize", stdUpd);
   addEventListener("storage", e => { if (e.key === "sd_std") { stdUpd(); try { drawBar() } catch (x) { } window.dispatchEvent(new Event("resize")) } });
   /* цвет раздела = цвет уровня A1…C2; значки — линии 24×24 */
-  const COL = { train: "#0E9F78", tx: "#0B8FD0", read: "#B87500", arch: "#B87500", goethe: "#E8641B", gram: "#DC3F5B", hw: "#7357F6", meet: "#2F6BD8", basket: "#0F8B8D", voc: "#1F7A4D", retell: "#0B8FD0", notes: "#C2367F", stats: "#1C2238" };
+  const COL = { sprint: "#B86A00", train: "#0E9F78", tx: "#0B8FD0", read: "#B87500", arch: "#B87500", goethe: "#E8641B", gram: "#DC3F5B", hw: "#7357F6", meet: "#2F6BD8", basket: "#0F8B8D", voc: "#1F7A4D", retell: "#0B8FD0", notes: "#C2367F", stats: "#1C2238" };
   const ICO = {
+    sprint: '<path d="M13.5 2.5 5 13.5h6l-1.5 8L19 10h-6.2z"/>',
     train: '<rect x="3" y="7" width="13" height="14" rx="2.5"/><path d="M8 3.5h10.5A2.5 2.5 0 0 1 21 6v11"/><path d="M7 12.5h5M7 16h3"/>',
     tx: '<path d="M4 6a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 6v8a2.5 2.5 0 0 1-2.5 2.5H10L5.5 20.5v-4A1.5 1.5 0 0 1 4 15z"/><path d="M8 8.5h8M8 12h5"/>',
     read: '<path d="M3 5.5c3-1.3 6-1.3 9 .6 3-1.9 6-1.9 9-.6V19c-3-1.3-6-1.3-9 .6-3-1.9-6-1.9-9-.6z"/><path d="M12 6.1v13.5"/>',
@@ -332,7 +334,7 @@
     if (/\/talk\.html$/.test(p)) return { sec: "hw", key: "talk" };              // 24.12: 💬 разговор с героем урока
     if (/\/lesen\.html$/.test(p)) return { sec: "hw", key: "lesen" };             // 23.12: 📚 «Читай далі» — текст после урока
     if (/\/wortschatz\.html$/.test(p)) return { sec: "voc", key: "voc" };          // 23.12: 🎄 «Мій запас слів» — шкала и проверка
-    if (/\/sprint\.html$/.test(p)) return { sec: "train", key: "sprint" };           // 18.12: ⚡ Слова-спринт
+    if (/\/sprint\.html$/.test(p)) return { sec: "sprint", key: "sprint" };           // 18.12: ⚡ Слова-спринт
     if (/\/archive\.html$/.test(p)) return { sec: "arch", key: "arch" };          // Архив упражнений (11.12, вместо «Школы»)
     if (/\/notes\.html$/.test(p)) return { sec: "notes", key: "notes" };          // на странице свои герои
     if (/\/retell\.html$/.test(p)) return { sec: "retell", key: "retell" };       // 14.12: «Перекази» — свои тексты, слова из них → Корзинка
@@ -396,7 +398,7 @@
       lpart: ["Работай на странице урока — все разделы сайта на панели с разделами, если нужно повторить слова или грамматику.", "Незнакомое слово? Дважды тапни его — оно ляжет в корзинку внизу, а потом в тренажёр."],
       test: ["Делай тест спокойно: ответы проверяются сразу.", "Наверху — все разделы сайта, если захочешь повторить слова."] } };
 
-  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=58"].forEach((h, i) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; hold("css" + i);
+  [BASE + "fonts/fonts.css?v=2", BASE + "site.css?v=59"].forEach((h, i) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; hold("css" + i);
     l.onload = () => { fitBar(); crBar(); rel("css" + i) }; l.onerror = () => rel("css" + i); document.head.appendChild(l) });   // шапку меряем, когда стили уже на месте
   const bar = document.createElement("nav"); bar.className = "sitebar"; document.body.prepend(bar);
   const g = document.createElement("div"); g.className = "sguide"; document.body.appendChild(g);
@@ -413,11 +415,13 @@
       if (l === (localStorage.getItem("sd_wd_tl") || "de")) { const g = S.goal || {}, per = g.pd || Math.max(5, Math.ceil((g.n || 100) / Math.max(1, g.d || 2))); n += Math.max(0, per - ((S.day || {})[dk] || 0)) } });
     return { n, any };
   }
-  const wdBtn = () => { const c = wdCount(), w = where(), m = location.pathname.match(/\/lessons\/([^/]+)\//), ru_ = lang() === "ru", t = ru_ ? "Слова-спринт: учить слова" : "Слова-спринт: вчити слова";
+  const wdNum = () => { const c = wdCount(); return c.n > 0 ? `<i class="sb-n">${c.n > 99 ? "99+" : c.n}</i>` : "" };      // число на вкладке «⚡ Слова»
+  const wdBtn = () => { const c = wdCount(), w = where(); if (!/^(lesson|lpart)$/.test(w.key)) return ""; const m = location.pathname.match(/\/lessons\/([^/]+)\//), ru_ = lang() === "ru", t = ru_ ? "Слова-спринт: учить слова" : "Слова-спринт: вчити слова";
     const href = BASE + "sprint.html" + (m && /^(lesson|lpart)$/.test(w.key) ? "?l=" + encodeURIComponent(m[1]) : "");
     return `<a class="sb-wd${c.n > 0 || !c.any ? " glow" : ""}" href="${href}" title="${t}" aria-label="${t}"><span aria-hidden="true">⚡</span>${c.n > 0 ? `<i>${c.n > 99 ? "99+" : c.n}</i>` : ""}</a>` };
-  addEventListener("sd-wd", () => { const b = bar.querySelector(".sb-wd"); if (b) b.outerHTML = wdBtn() });
-  addEventListener("storage", e => { if (e.key && e.key.startsWith("sd_wd_")) { const b = bar.querySelector(".sb-wd"); if (b) b.outerHTML = wdBtn() } });
+  addEventListener("sd-wd", () => { const b = bar.querySelector(".sb-wd"); if (b) b.outerHTML = wdBtn(); wdTab() });
+  const wdTab = () => { const b = bar.querySelector('.sb-tab[data-k="sprint"]'); if (b) { const n = b.querySelector(".sb-n"); if (n) n.remove(); b.insertAdjacentHTML("beforeend", wdNum()) } };
+  addEventListener("storage", e => { if (e.key && e.key.startsWith("sd_wd_")) { const b = bar.querySelector(".sb-wd"); if (b) b.outerHTML = wdBtn(); wdTab() } });
   /* 24.12: 🏺 «Золоті шви» — лента на главной, в Кошику и в спринте: сколько своих ошибок ждёт сегодня (sd_naht, mind.js). Ничего не ждёт — ленты нет */
   function nahtBar() {
     if (EMBED || !/^(hub|hw|basket|sprint)$/.test(where().key || "")) return; let d = null; try { d = JSON.parse(localStorage.getItem("sd_naht") || "null") } catch (e) { }
@@ -430,7 +434,7 @@
   function drawBar() {
     const w = where(), t = T[lang()];
     bar.innerHTML = `<div class="sb-dock"><a class="sb-brand" href="${BASE}" aria-label="Sprich Deutsch">${LOGO}<b>Sprich<br>Deutsch</b></a><div class="sb-tabs">${SEC.filter(([k]) => k !== "meet" || isHost()).map(([k, href]) =>
-      `<a class="sb-tab${(SEC_ON[w.sec] || w.sec) === k ? " on" : ""}" data-k="${k}" style="--c:${COL[k]}" href="${BASE}${href}"${k === "meet" ? ' target="_top"' : ""} title="${t[k]}"${w.sec === k ? ' aria-current="page"' : ""}>${svg(k)}<span>${t[k]}</span></a>`).join("")}</div>${w.key === "lpart" && !EMBED ? `<button class="sb-mn" type="button" title="${t.mn}" aria-label="${t.mn}">${svg("mn")}</button>` : ""}${EMBED ? "" : wdBtn()}${accBtn()}${EMBED ? "" : `<button class="sb-std" type="button" title="${stdFlag() ? t.ringT : t.stdT}" aria-label="${stdFlag() ? t.ringT : t.stdT}">${svg(stdFlag() ? "ring" : "std")}<b>${stdFlag() ? t.ringT : t.stdT}</b></button>`}</div>`;
+      `<a class="sb-tab${(SEC_ON[w.sec] || w.sec) === k ? " on" : ""}" data-k="${k}" style="--c:${COL[k]}" href="${BASE}${href}"${k === "meet" ? ' target="_top"' : ""} title="${t[k]}"${w.sec === k ? ' aria-current="page"' : ""}>${svg(k)}<span>${t[k]}</span>${k === "sprint" ? wdNum() : ""}</a>`).join("")}</div>${w.key === "lpart" && !EMBED ? `<button class="sb-mn" type="button" title="${t.mn}" aria-label="${t.mn}">${svg("mn")}</button>` : ""}${EMBED ? "" : wdBtn()}${accBtn()}${EMBED ? "" : `<button class="sb-std" type="button" title="${stdFlag() ? t.ringT : t.stdT}" aria-label="${stdFlag() ? t.ringT : t.stdT}">${svg(stdFlag() ? "ring" : "std")}<b>${stdFlag() ? t.ringT : t.stdT}</b></button>`}</div>`;
     const ab = bar.querySelector(".sb-acc"); if (ab) { ab.onpointerdown = () => { try { padGrab = String(getSelection() || "").trim() } catch (e) { } }; ab.onclick = () => cabOpen() }
     const sb = bar.querySelector(".sb-std"); if (sb) sb.onclick = () => stdSet(!stdFlag());
     const mb = bar.querySelector(".sb-mn"); if (mb) mb.onclick = () => { if (window.siteMN) window.siteMN.menu(mb) };      // 📌 помітки на полях уроку (mn.js, §46)
@@ -1219,7 +1223,7 @@
     put: async items => { if (accGet()) return bkPut(items); const l = jget("sd_basket"); let n = 0; items.forEach(o => { if (l.length < BMAX && !l.some(x => same2(o, x))) { l.push(Object.assign({}, o, { pg: curPage, pid: PGID, ask: 0, v: TRV })); n++ } }); jset("sd_basket", l); bkDraw(); return n },
     patch: async m => { const f = l => l.forEach(x => { const u = x.q && m.get(x.q); if (typeof u === "function") u(x); else if (u) for (const k in u) if (u[k] !== undefined) x[k] = u[k] }); if (accGet()) bkPush(f); else { const l = jget("sd_basket"); f(l); jset("sd_basket", l); bkDraw() } } };
   let bkxP = null;
-  const bkxLoad = window.siteBkxLoad = () => bkxP || (bkxP = new Promise(res => { const s = document.createElement("script"); s.src = BASE + "bkx.js?v=6"; s.onload = () => res(window.siteBkx || null); s.onerror = () => { bkxP = null; res(null) }; document.head.appendChild(s) }));
+  const bkxLoad = window.siteBkxLoad = () => bkxP || (bkxP = new Promise(res => { const s = document.createElement("script"); s.src = BASE + "bkx.js?v=7"; s.onload = () => res(window.siteBkx || null); s.onerror = () => { bkxP = null; res(null) }; document.head.appendChild(s) }));
   /* после видеоурока: слова урока и заметки преподавателя → Корзинка (bkx.js: sweep). Во время звонка — нет; sd_vl пишет meet.js только у ученика */
   const bkSweep = () => { if (inMeetCall() || !LS("sd_vl") || LS("sd_vl") === "{}") return; bkxLoad().then(X => X && X.sweep()).catch(() => { }) };
   addEventListener("storage", e => { if (e.key === "sd_vl" && !document.hidden) setTimeout(bkSweep, 1500) });

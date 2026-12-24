@@ -232,6 +232,8 @@ html.sd-kid :is(.secs,ul#list){border-radius:28px 22px 30px 20px/22px 30px 20px 
 /* 📌 Помітки на полях уроку (mn.js, HANDOFF §46): кнопка в шапці частин уроку */
 /* ⚡ 18.12: Слова-спринт — кнопка на панели / ободке; светится, пока слова ждут */
 .sb-wd{position:relative;flex:none;display:grid;place-items:center;width:36px;height:36px;margin-left:6px;padding:0;border-radius:999px 920px 999px 880px;border:1.6px solid #F3D39A;background:#FFF8EA;color:#B86A00;cursor:pointer;text-decoration:none;font-size:18px;line-height:1}
+/* 24.12: ⚡ «Слова» — главная вкладка; число — сколько слов ждут */
+.sb-tab .sb-n{min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#E08A00;color:#fff;font:700 11px/19px 'Onest',sans-serif;font-style:normal;text-align:center;margin-left:-2px}html.sd-orb .sb-tab .sb-n{position:absolute;top:-7px;right:-9px;margin:0}@media(max-width:700px){.sb-tab .sb-n{position:absolute;top:-2px;right:-2px;min-width:17px;height:17px;line-height:17px;font-size:10px;padding:0 4px}}
 .sb-wd:hover{border-color:#E08A00;background:#FFEFD0}
 .sb-wd i{position:absolute;top:-6px;right:-8px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#E08A00;color:#fff;font:700 11px/19px 'Onest',sans-serif;font-style:normal;border:2px solid #fff;text-align:center}
 .sb-wd.glow{animation:sbWd 2.4s ease-in-out infinite}
