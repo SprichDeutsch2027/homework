@@ -171,6 +171,23 @@ def rolle(t, starter, exam, out):
         if any(k == "pick" for k in kinds) and {v(k, "data-on") for k, _ in K if v(k, "data-on")} != {"0", "1"}: X("после выбора нужны обе ветки: data-on=\"0\" и data-on=\"1\"")
 
 
+CMD = re.compile(r"(?<!\w)(?:нажми|натисни|выбери|вибери|обери|впиши|запиши|скажи (?:по-немецки|німецькою|по-английски|англійською)|klick\w*|drück\w*|click|press|tap)(?!\w)", re.I)
+CYR = re.compile(r"[А-Яа-яЁёІіЇїЄєҐґ]")
+
+
+def labels(t, out):
+    """надписи внутри пунктов — на изучаемом языке, без команд (REGELN, раздел 6): подписи hl-c, вопросы hl-t, сцены, текст перед кнопками и у записи"""
+    for num, b, pos in exercises(t):
+        for m in re.finditer(r'data-scene="([^"]*)"', b):
+            if CYR.search(m.group(1)): out.append(("✗", num, f"сцена на языке ученика: «{html.unescape(m.group(1))}» — напиши на изучаемом"))
+        for k, (at, x) in enumerate([z for z in items(b) if 'class="n"' in z[1]], 1):
+            if re.search(r"fx-(?:rolle|takes|aim|pre|own|ear)", at) or 'class="fx-tr"' in x or not re.search(r'data-au=|\[[^\[\]]*/[^\[\]]*\]', x): continue
+            s = re.sub(r"<i>.*?</i>", " ", x, flags=re.S); s = txt(re.sub(r"«[^»]*»", " ", s)); s = re.sub(r"\[[^\[\]]*/[^\[\]]*\]", " ", s)
+            c = CMD.search(s)
+            if c: out.append(("✗", num, f"п. {k}: команда «{c.group(0)}» лишняя — это видно по кнопкам и пропуску"))
+            elif CYR.search(s): out.append(("✗", num, f"п. {k}: надпись на языке ученика: «{' '.join(re.findall(r'[А-Яа-яЁёІіЇїЄєҐґ’-]+', s))[:60]}» — напиши на изучаемом"))
+
+
 def cards(t, starter, out):
     """1.9 «Слово про меня»: круги «фразы с пропуском → вопрос» — REGELN, раздел 8"""
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -194,7 +211,7 @@ def main():
         t = clean(open(f, encoding="utf-8").read()); out = []
         lang = "en" if len(re.findall(r"\b(?:the|is|are|you)\b", txt(t))) > len(re.findall(r"\b(?:der|die|das|ist|und)\b", txt(t))) else "de"
         rule = t.find('<div class="rule')
-        mind(t, lambda n, s: out.append(("✗", n, s))); rolle(t, starter, exam, out); cards(t, starter, out)
+        mind(t, lambda n, s: out.append(("✗", n, s))); rolle(t, starter, exam, out); cards(t, starter, out); labels(t, out)
         if re.search(r"part3[^/]*$", f):      # Часть 3: только новые виды — остальное смотрит прогон урока
             print(f"{f}: " + ("чисто" if not out else "")); [print(f"  {s} {n}: {m}") for s, n, m in out]; bad += len(out); continue
         for num, b, pos in exercises(t):
