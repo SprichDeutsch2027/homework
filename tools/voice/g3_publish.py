@@ -25,6 +25,9 @@ def fetch(run, d, pat):
         shutil.unpack_archive(t + ".zip", t, "zip"); os.remove(t + ".zip"); n += 1
     print("скачано", n, "частей; всего", len([x for x in os.listdir(d) if os.path.isdir(os.path.join(d, x))]))
 
+def _n(s): s = s.lower().replace("ß", "ss"); return " ".join(re.sub(r"[^\w\s]", " ", s).split())
+def exact(t, o): return any(h and _n(h) == _n(t) for h in (o.get("w1"), o.get("w2")))
+
 def report(d, plan, best=None):
     from g3_judge import is_bad
     from best import cost
@@ -39,16 +42,21 @@ def report(d, plan, best=None):
     for tl in ("de", "en"):
         P = [x for f in sorted(glob.glob(f"{plan}/part_{tl}_*.json")) for x in json.load(open(f))]
         if not P: continue
-        miss, bad, held, cmp = [], [], [], [0, 0, 0]
+        miss, bad, held, cmp, broke, ex = [], [], [], [0, 0, 0], [], [0, 0, 0]
         for iid, text, v, lv, rel, kb in P:
             if rel not in F or os.path.getsize(F[rel]) < 1500: miss.append(iid); continue
             o = J.get(iid); b = OLD.get(rel)
             if o and b and not o.get("err"):
                 c, k = o["c"], cost(b); cmp[0 if c < k - .05 else 2 if c > k + .05 else 1] += 1
+                if not re.search(r"\d", o.get("w1", "") + b.get("w1", "")):      # точно услышано (без цифр: «10» / «zehn» — не ошибка голоса)
+                    x, y = exact(text, o), exact(text, b); ex[0] += 1; ex[1] += x; ex[2] += y
+                    if y and not x: broke.append(iid)
             if o and is_bad(o):
                 bad.append([text, o.get("w1"), o.get("w2"), o["c"], cost(b) if b else None])
                 if b and cost(b) < o["c"]: held.append(iid); continue
             take[rel] = F[rel]
+        json.dump(broke, open(f"{d}/broke_{tl}.json", "w"))   # сайт услышан точно, новая — нет: кандидаты на переозвучку комиссией (g3_jury.py, ALLTAKES=1)
+        if ex[0]: print(f"{tl}: услышано точно (small/turbo, {ex[0]} записей без цифр): новая {ex[1]}, сайт {ex[2]}; «сломались» {len(broke)} → broke_{tl}.json")
         json.dump(miss, open(f"{d}/missing_{tl}.json", "w")); json.dump(bad, open(f"{d}/bad_{tl}.json", "w"), ensure_ascii=False, indent=0)
         print(f"{tl}: в плане {len(P)}, готово {len(P) - len(miss)}, нет {len(miss)}; не расслышано {len(bad)}, из них оставляем нынешнюю {len(held)}; без оценки {sum(1 for x in P if x[4] in F and x[0] not in J)}; против нынешних: лучше {cmp[0]}, так же {cmp[1]}, хуже {cmp[2]}")
     json.dump(take, open(f"{d}/take.json", "w")); print("ставим", len(take), "записей,", round(sum(os.path.getsize(f) for f in take.values()) / 1e6), "МБ")
