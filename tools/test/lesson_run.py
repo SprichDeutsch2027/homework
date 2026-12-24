@@ -156,7 +156,7 @@ def run(slug, parts=None, size=(1440, 900), quiet=False, repo=None):
                     L = pg.evaluate(LAY)
                     if not L.get("skip"):
                         iss = []
-                        if L["empty"]: iss.append("пусто")
+                        if L["empty"] and not pg.evaluate("()=>[...document.querySelectorAll('.mi-b')].some(e=>e.getClientRects().length&&e.innerText.trim())"): iss.append("пусто")      # 24.12: «Три дубля» и «Угадай» (mind.js) лежат поверх карточки
                         badL = [b_ for b_ in L["bad"] if not b_.startswith("IMG@")]      # углы картинки «Расскажи по картинке» за овалом — так задумано
                         if badL: iss.append(f"за кругом: {', '.join(badL[:2])}")
                         if L["z"] <= .74: iss.append(f"мелко (z={L['z']})")

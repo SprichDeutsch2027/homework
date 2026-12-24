@@ -367,5 +367,10 @@ Return ONLY JSON: {"used": true, "ok": true, "fix": "..."${g ? ', "why": "..."' 
     return sum;
   }
 
-  window.siteBkx = { story, examples, sentence, aiKind, own, undo, phrases, status, sweep, units, trOf, wait: q => W.has(q), t, _: { parseOwn, siteFix, trOf, rules, aiKind, inSel, clean, artOf, nanoOk } };
+  /* 24.12: 💬 talk.html — свободная реплика героя урока. H: [["you"|"learner", текст], …] → строка. Ученик — Gemini в его Chrome, преподаватель — Gemini по ключу */
+  async function chat(tl, sys, H) {
+    const kind = await aiKind(tl); if (kind !== "gem" && kind !== "nano") return ""; const p = "The talk so far:\n" + H.slice(-10).map(x => (x[0] === "you" ? "YOU: " : "LEARNER: ") + String(x[1]).slice(0, 400)).join("\n") + "\nWrite your next line. Return ONLY JSON: {\"t\": \"...\"}";
+    const o = kind === "gem" ? await gem(sys + "\n\n" + p) : await nano(tl, sys + "\n\n" + p, { type: "object", properties: { t: { type: "string" } }, required: ["t"] }); return okS(o && o.t, 240);
+  }
+  window.siteBkx = { chat, story, examples, sentence, aiKind, own, undo, phrases, status, sweep, units, trOf, wait: q => W.has(q), t, _: { parseOwn, siteFix, trOf, rules, aiKind, inSel, clean, artOf, nanoOk } };
 })();

@@ -34,8 +34,8 @@ TT = {"uk": {"sort": ("До якої теми це слово?", "Натисни
              "asm": ("Собери предложение", "Составь предложение из частей."), "tr": ("Перевод-ловушка", "Переведи. Одно предложение — один урок.")}}
 
 
-def ex_html(num, stars, ico, title, task, ps, side=""):
-    return (f'<div class="ex"><h2><span class="stars">{stars}</span><span class="num">{num}</span><span>{ico}</span>{html.escape(title)}</h2><div><p class="task">{html.escape(task)}</p>\n<div class="it">\n'
+def ex_html(num, stars, ico, title, task, ps, side="", late=False):      # late (24.12): темы вперемешку — цвет ответов только после последнего пункта (site.js, mind.js)
+    return (f'<div class="ex"{" data-late" if late else ""}><h2><span class="stars">{stars}</span><span class="num">{num}</span><span>{ico}</span>{html.escape(title)}</h2><div><p class="task">{html.escape(task)}</p>\n<div class="it">\n'
             + "\n".join(ps) + f'\n</div>\n</div><div class="side">{side}</div></div>')
 
 
@@ -127,7 +127,7 @@ def main():
                 if len(ps) != len(d.get("a", [])): sys.exit(f"--add «{d.get('t')}»: пунктов {len(ps)}, ответов {len(d.get('a', []))}")
                 G.append((int(d["part"]), d.get("ico", "💬"), d.get("stars", "★★"), d["t"], d.get("task", ""), ps, d.get("side", ""), {"m": "open" if d.get("open") else "items", "a": [{"a": z} for z in d["a"]]}))
         for p, ico, st, t, task, ps, side, E in G:
-            new = f"{p}.{len(parts[p]) + 1}"; parts[p].append((new, ex_html(new, st, ico, t, task, ps, side), blk[0], "блок")); E = dict(E, t=t); C["ex"][new] = E; keys.append((new, "блок", "—", E))
+            new = f"{p}.{len(parts[p]) + 1}"; parts[p].append((new, ex_html(new, st, ico, t, task, ps, side, late=len(ps) > 2 and all(re.search(r"\[[^\]]+ / ", z) for z in ps)), blk[0], "блок")); E = dict(E, t=t); C["ex"][new] = E; keys.append((new, "блок", "—", E))
     for slug, nums in src:
         exs = pages[slug].get("ex", {}); ck = checks[slug] or {}
         C["tl"] = C["tl"] or ck.get("tl"); C["G"].update(ck.get("G") or {})

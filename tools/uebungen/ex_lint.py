@@ -6,7 +6,7 @@
 --exam — курсы с форматом экзамена (Goethe, DTZ, ЕПД): число пунктов и порядок 2.0 / 📌 не проверяются.
 «✗» — исправить пункт и запустить снова (код выхода 1), «⚠» — посмотреть и решить.
 """
-import datetime, re, sys, html
+import datetime, html, json, os, re, sys
 
 STORY = {"1.5", "1.6", "2.1", "2.3", "2.4", "2.5"}
 N = {"1.5": 6, "1.6": 4, "2.0": 3, "2.1": 6, "2.3": 6, "2.4": 6, "2.5": 6, "2.6": 6, "2.8": 4}
@@ -118,6 +118,27 @@ def exercises(t):
 def items(b): return re.findall(r'<p\b([^>]*)>(.*?)</p>', b, re.S)
 
 
+def mind(t, X):
+    """Часть 3: 🎬 «Три дубля» (fx-takes) и 👂 «Вухо» (fx-ear) — REGELN, раздел 7"""
+    for at, b in re.findall(r'<p\b([^>]*\bfx-takes\b[^>]*)>(.*?)</p>', t, re.S):
+        K = re.findall(r'<span class="fx-tk"([^>]*)>(.*?)(?=<span class="fx-tk"|$)', b, re.S); v = lambda s, k: html.unescape((re.search(k + r'="([^"]*)"', s) or [0, ""])[1])
+        if len(K) not in (2, 3): X("3.15", f"сцен {len(K)}, нужно 3 (Starter — 2)")
+        if not re.fullmatch(r"\d+,\d+,\d+", v(at, "data-s")): X("3.15", "data-s — секунды трёх дублей: 30,30,45")
+        for i, (k, s) in enumerate(K, 1):
+            w = [z.strip() for z in v(k, "data-w").split("|") if z.strip()]; o = [[y.strip() for y in z.split(";") if y.strip()] for z in v(k, "data-o").split("|")]
+            if len(w) != 3 or len(set(w)) != 3: X("3.15", f"сцена {i}: нужно 3 разных слушателя в data-w")
+            if 'class="emo"' not in s: X("3.15", f"сцена {i}: нет эмодзи сцены (span.emo)")
+            if not 3 <= len(o[0]) <= 6: X("3.15", f"сцена {i}: опор в первом дубле {len(o[0])}, нужно 3–6")
+            if len(o) > 1 and (not o[1] or len(o[1]) >= len(o[0]) or not set(o[1]) <= set(o[0])): X("3.15", f"сцена {i}: во втором дубле остаётся часть опор первого, теми же словами")
+            if any(len(z.split()) > 4 for z in o[0]): X("3.15", f"сцена {i}: опора длиннее 4 слов — это уже готовая фраза")
+    for at in re.findall(r'<p\b([^>]*\bfx-ear\b[^>]*)>', t):
+        q = html.unescape((re.search(r'data-pair="([^"]*)"', at) or [0, ""])[1]); l = (re.search(r'data-tl="(\w+)"', at) or [0, "de"])[1]
+        try: ix = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "words", "audio", "pairs", "index.json"), encoding="utf-8"))
+        except Exception: ix = {}
+        if len(q.split("|")) != 2: X("3.0", "«Вухо»: data-pair — два слова через |")
+        elif ix.get(l) and q not in ix[l]["p"]: X("3.0", f"пары «{q}» нет в записях; есть: " + ", ".join(ix[l]["p"]))
+
+
 def main():
     a = sys.argv[1:]
     if not a or a[0] in ("-h", "--help"): sys.exit(__doc__)
@@ -133,6 +154,9 @@ def main():
         t = clean(open(f, encoding="utf-8").read()); out = []
         lang = "en" if len(re.findall(r"\b(?:the|is|are|you)\b", txt(t))) > len(re.findall(r"\b(?:der|die|das|ist|und)\b", txt(t))) else "de"
         rule = t.find('<div class="rule')
+        mind(t, lambda n, s: out.append(("✗", n, s)))
+        if re.search(r"part3[^/]*$", f):      # Часть 3: только новые виды — остальное смотрит прогон урока
+            print(f"{f}: " + ("чисто" if not out else "")); [print(f"  {s} {n}: {m}") for s, n, m in out]; bad += len(out); continue
         for num, b, pos in exercises(t):
             def X(s, num=num): out.append(("✗", num, s))
             def W(s, num=num): out.append(("⚠", num, s))

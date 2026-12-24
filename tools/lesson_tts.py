@@ -61,7 +61,7 @@ def lint(it, lang):
     for ln in it.get("lines", []):
         t = ln.get("t", ""); q = f"«{t[:50]}…»" if len(t) > 50 else f"«{t}»"; total += len(t.split())
         if not t.strip(): E.append("пустая реплика"); continue
-        if ln.get("sp", "f") not in ("f", "m"): E.append(f"голос {ln.get('sp')} — только f или m: {q}")
+        if ln.get("sp", "f") not in ("f", "m", "f2", "m2"): E.append(f"голос {ln.get('sp')} — только f, m, f2 или m2: {q}")
         if re.search(r"\b\d{1,2}[:.]\d{2}\b", t): E.append(f"время цифрами — напиши словами: {q}")
         if lang == "de" and re.search(r"\b\d{1,2}\.\s+(?=[A-ZÄÖÜa-zäöü])", t): E.append(f"порядковое число цифрой — напиши словом: {q}")
         if re.search(r"www\.|https?:|@", t): E.append(f"адрес сайта или почты — скажи словами: {q}")

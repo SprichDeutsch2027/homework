@@ -47,8 +47,8 @@ html.gm-ring .page #wpsent{max-height:58px;overflow:auto}html.gm-ring .page .wps
   const title = el => { if (!STD) return txt(secOf(el)).slice(0, 60); const ex = exOf(el), h = ex && ex.querySelector("h2,h3"); if (!h) return ""; const n = h.querySelector(".num"), c = h.cloneNode(true); QA(".stars,.num,span,button,svg", c).forEach(x => x.remove()); return [n ? txt(n) : "", txt(c)].filter(Boolean).join(" · ").slice(0, 60) };
   const wc = s => (String(s || "").match(/[\p{L}\p{N}]+/gu) || []).length, vis = e => !!e && !e.hidden;
   const hs = s => { let h = 5381; for (const c of s) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return h.toString(36) };
-  const inpKey = i => { const p = i.closest("p"); if (!p) return ""; const c = p.cloneNode(true); QA(".fix,.why,.hint,input,svg", c).forEach(x => x.remove()); return hs(txt(c)) };
-  const optKey = o => hs(QA(".opt", o).map(b => txt(b)).sort().join("|") + "|" + txt(o.previousElementSibling).replace(/^\d+\./, ""));
+  const inpKey = i => { const p = i.closest("p"); if (!p) return ""; const c = p.cloneNode(true); QA(".fix,.why,.hint,.mi-d,.mi-tag,.hwx-n,input,svg", c).forEach(x => x.remove()); return hs(txt(c)) };
+  const optKey = o => hs(QA(".opt", o).map(b => txt(b)).sort().join("|") + "|" + (() => { const c = o.previousElementSibling && o.previousElementSibling.cloneNode(true); if (c) QA(".mi-d,.mi-tag", c).forEach(x => x.remove()); return txt(c) })().replace(/^\d+\./, ""));
   const gapsOf = id => QA(`#${id} input.inp`), chkBtn = id => document.querySelector(`.page [data-check="${id}"]`);
   const stdG = STD ? ["v1", "g1"].filter(id => $(id) && chkBtn(id)) : [], stdO = STD ? ["v2", "au", "g2"].filter(id => $(id)) : [];
   const rec = () => $("spa") || $("recout") && ($("recout").querySelector("audio") || $("recout")), recHas = () => { const a = $("spa"); if (a) return !a.hidden && !!a.src; const r = $("recout"); return !!(r && (r.src || r.querySelector("audio[src]"))) };
