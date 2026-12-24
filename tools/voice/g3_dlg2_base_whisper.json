@@ -1,0 +1,212 @@
+[
+{
+"model": "base",
+"id": "de_t2x013",
+"text": "Sie kommt aus der Ukraine. Ihre Heimat ist Kyjiw.",
+"heard": "Sie kommt aus der Ukraine. Ihre Heimat ist Kyjivu.",
+"wer": 0.111
+},
+{
+"model": "base",
+"id": "de_t2x018",
+"text": "Finn fragt: „Was heißt ‚Freund‘ auf Ukrainisch?“ Sofia lacht: „Druh!“",
+"heard": "Finn fragt, was heißt Freund auf ukrainisch? Sophia lacht. Droh!",
+"wer": 0.2
+},
+{
+"model": "base",
+"id": "de_t3x003",
+"text": "Ich buchstabiere: S – C – H – R – Ö – D – E – R.",
+"heard": "Ich Buchstabiere S-C-H-R-Ö-D-E-R.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t3x005",
+"text": "S – C – H – R – Ö – D – E – R. Ö – das ist ein Umlaut.",
+"heard": "S-C-H-R-Ö-D-I-R-Ö. Das ist ein Umlaut.",
+"wer": 0.077
+},
+{
+"model": "base",
+"id": "de_t3x010",
+"text": "Null, eins, sieben, eins – zwei, drei, fünf, vier?",
+"heard": "0, 1, 7, 1, 2, 3, 4",
+"wer": 1.0
+},
+{
+"model": "base",
+"id": "de_t3x014",
+"text": "Er sagt Frau Koch: „finn – Punkt – berg – at – kino – Punkt – de“.",
+"heard": "Er sagt Frau Koch, finn.bergartkino.de",
+"wer": 0.455
+},
+{
+"model": "base",
+"id": "de_t3x015",
+"text": "Frau Koch schreibt: finn.berg@kino.de.",
+"heard": "Frau Koch schreibt finn.bergkino.de",
+"wer": 0.286
+},
+{
+"model": "base",
+"id": "de_t3x006",
+"text": "Ah, Ö! Stimmt das so?",
+"heard": "Ah, öh, stimmt das so?",
+"wer": 0.2
+},
+{
+"model": "base",
+"id": "de_t3x011",
+"text": "Nein, das ist falsch! Vier, fünf.",
+"heard": "Nein, das ist falsch. Vier, fünf.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t3x012",
+"text": "Okay. Ich notiere alles. Danke!",
+"heard": "Okay, ich notiere alles. Danke.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t4x002",
+"text": "Zwanzig Euro.",
+"heard": "20 Euro.",
+"wer": 0.5
+},
+{
+"model": "base",
+"id": "de_t4x009",
+"text": "Gut, zwölf! Lisa, ich habe jetzt kein Geld mehr.",
+"heard": "Gut, zwölf. Lisa, ich habe jetzt kein Geld mehr.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t5x009",
+"text": "Oh nein … zu spät!",
+"heard": "Oh nein, zu spät!",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t2x003",
+"text": "Ich komme aus der Ukraine, aus Kyjiw.",
+"heard": "Ich komme aus der Ukraine, aus Kiji.",
+"wer": 0.143
+},
+{
+"model": "base",
+"id": "en_t5x007",
+"text": "Yes, yes … What time is it?",
+"heard": "Yes, yes, what time is it?",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "en_t5x009",
+"text": "Oh no … too late!",
+"heard": "Oh no, too late!",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "en_t6x008",
+"text": "Cool! My family is big!",
+"heard": "Cool. My family is big.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "en_t2x005",
+"text": "I live in Lindenbrück.",
+"heard": "I live in Lindenbrook.",
+"wer": 0.25
+},
+{
+"model": "base",
+"id": "en_t2x018",
+"text": "Finn asks: “What does ‘friend’ mean in Ukrainian?” Sofia laughs: “Druh!”",
+"heard": "Finn asks, what does friend mean in Ukrainian? Sophia laughs. Drew.",
+"wer": 0.182
+},
+{
+"model": "base",
+"id": "en_t3x003",
+"text": "I spell it: S – C – H – R – Ö – D – E – R.",
+"heard": "I spell it S-C-H-R-O-D-E-R.",
+"wer": 0.091
+},
+{
+"model": "base",
+"id": "en_t3x014",
+"text": "He tells Mrs Koch: “finn – dot – berg – at – kino – dot – de”.",
+"heard": "He tells Mrs. Koch, Finn.Berg, at Kino.D.",
+"wer": 0.273
+},
+{
+"model": "base",
+"id": "en_t3x015",
+"text": "Mrs Koch writes: finn.berg@kino.de.",
+"heard": "Mrs. Koch writes, finnberg at keno.de.",
+"wer": 0.429
+},
+{
+"model": "base",
+"id": "en_t2x002",
+"text": "Hi, Sofia! I'm Lea. Where are you from?",
+"heard": "Hi, Sophia. I'm Leah. Where are you from?",
+"wer": 0.25
+},
+{
+"model": "base",
+"id": "en_t2x008",
+"text": "Cool! I only speak German. And a little English.",
+"heard": "Cool, I only speak German. And a little English.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "en_t2x014",
+"text": "Now she lives in Lindenbrück with her mom.",
+"heard": "Now she lives in Lindenbrock with her mom.",
+"wer": 0.125
+},
+{
+"model": "base",
+"id": "en_t3x006",
+"text": "Ah, Ö! Is that right?",
+"heard": "Ah, oh, is that right?",
+"wer": 0.2
+},
+{
+"model": "base",
+"id": "en_t3x010",
+"text": "Oh – one – seven – one, two – three – five – four?",
+"heard": "Oh, one seven, one two three five four.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "en_t4x007",
+"text": "Ten euros and fifty cents?",
+"heard": "10 euros and 50 cents?",
+"wer": 0.4
+},
+{
+"model": "base",
+"id": "en_t4x009",
+"text": "OK, twelve! Lisa, now I don't have any money.",
+"heard": "Okay, 12. Lisa, now I don't have any money.",
+"wer": 0.222
+},
+{
+"model": "base",
+"id": "en_t5x005",
+"text": "OK. And Ben? He always comes home too late for dinner.",
+"heard": "Okay, and Ben, he always comes home too late for dinner.",
+"wer": 0.091
+}
+]
