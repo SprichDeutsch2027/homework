@@ -311,5 +311,11 @@
   }
  ],
  "part2": true,
- "part3": true
+ "part3": true,
+ "read": {
+  "t": "Der müde König",
+  "a": 5,
+  "v": 1
+ },
+ "hw": "https://sprichdeutsch2027.github.io/homework/de89_U12_A2_2026-12-24.html"
 }

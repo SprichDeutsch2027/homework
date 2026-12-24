@@ -1256,6 +1256,19 @@
 "s": "lesson"
 }
 ],
+"band": [
+{
+"w": "die Band",
+"t": [
+"групп",
+"гурт",
+"музич",
+"музык"
+],
+"i": "img/lx/de89_U12_A2_2026-12-24/band.webp",
+"s": "lesson"
+}
+],
 "bar": [
 {
 "w": "bar",
@@ -2995,6 +3008,19 @@
 "плата"
 ],
 "i": "img/lx/de86_U9_A2_2026-12-15/eintritt.webp",
+"s": "lesson"
+}
+],
+"eintrittskarte": [
+{
+"w": "die Eintrittskarte",
+"t": [
+"билет",
+"входн",
+"вхідн",
+"квито"
+],
+"i": "img/lx/de89_U12_A2_2026-12-24/eintrittskarte.webp",
 "s": "lesson"
 }
 ],
@@ -6439,6 +6465,18 @@
 "s": "lesson"
 }
 ],
+"klatschen": [
+{
+"w": "klatschen",
+"t": [
+"аплод",
+"плеск",
+"хлопа"
+],
+"i": "img/lx/de89_U12_A2_2026-12-24/klatschen.webp",
+"s": "lesson"
+}
+],
 "kleid": [
 {
 "w": "das Kleid",
@@ -6602,6 +6640,16 @@
 "конку"
 ],
 "i": "img/lx/de52_U6_B1_2026-12-02/konkurrenz.webp",
+"s": "lesson"
+}
+],
+"konzert": [
+{
+"w": "das Konzert",
+"t": [
+"конце"
+],
+"i": "img/lx/de89_U12_A2_2026-12-24/konzert.webp",
 "s": "lesson"
 }
 ],
@@ -6942,6 +6990,18 @@
 ],
 "i": "img/T003/a_langsam.webp",
 "s": "chalk"
+}
+],
+"langweilig": [
+{
+"w": "langweilig",
+"t": [
+"нудни",
+"нудно",
+"скучн"
+],
+"i": "img/lx/de89_U12_A2_2026-12-24/langweilig.webp",
+"s": "lesson"
 }
 ],
 "laptop": [
@@ -7681,6 +7741,16 @@
 ],
 "i": "img/T001/a_morgen.webp",
 "s": "chalk"
+}
+],
+"musical": [
+{
+"w": "das Musical",
+"t": [
+"мюзик"
+],
+"i": "img/lx/de89_U12_A2_2026-12-24/musical.webp",
+"s": "lesson"
 }
 ],
 "mutig": [
@@ -8919,6 +8989,17 @@
 "s": "gemini"
 }
 ],
+"reservieren": [
+{
+"w": "reservieren",
+"t": [
+"забро",
+"зарез"
+],
+"i": "img/lx/de89_U12_A2_2026-12-24/reservieren.webp",
+"s": "lesson"
+}
+],
 "reservierung": [
 {
 "w": "die Reservierung",
@@ -9282,6 +9363,17 @@
 "сокро"
 ],
 "i": "img/lx/de83_U6_A2_2026-12-03/schatz.webp",
+"s": "lesson"
+}
+],
+"schauspieler": [
+{
+"w": "der Schauspieler",
+"t": [
+"актор",
+"актёр"
+],
+"i": "img/lx/de89_U12_A2_2026-12-24/schauspieler.webp",
 "s": "lesson"
 }
 ],
@@ -10114,6 +10206,19 @@
 ],
 "i": "img/T006/a_sorgerecht.webp",
 "s": "chalk"
+}
+],
+"spannend": [
+{
+"w": "spannend",
+"t": [
+"захва",
+"захоп",
+"напру",
+"напря"
+],
+"i": "img/lx/de89_U12_A2_2026-12-24/spannend.webp",
+"s": "lesson"
 }
 ],
 "sparen": [
@@ -11054,6 +11159,16 @@
 ],
 "i": "img/T004/a_teuer.webp",
 "s": "chalk"
+}
+],
+"theater": [
+{
+"w": "das Theater",
+"t": [
+"театр"
+],
+"i": "img/lx/de89_U12_A2_2026-12-24/theater.webp",
+"s": "lesson"
 }
 ],
 "theke": [
