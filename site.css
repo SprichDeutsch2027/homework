@@ -1123,3 +1123,12 @@ html.gm .sguide:not(.open){display:none!important}   /* помощник в уг
 .arr-cap .arr-lkc{pointer-events:auto;justify-content:center;gap:8px;margin-top:12px;max-width:100%}
 .arr-cap .arr-lkc a{padding:9px 15px;font-size:15px}
 html.gm-ring .sitebar .sb-mn{display:none!important}   /* в круге пометки — под ✎ на ободке */
+
+/* 24.12: несданная домашка — строкой в «Уроках» и точкой в меню; дата на значке урока */
+.hwnag{margin:10px 0 0}.hwnag a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;box-sizing:border-box;padding:10px 16px;border-radius:14px;background:#FFF4DC;border:1px solid #EBC677;color:#5E4300;font:600 16px/1.35 "Onest",system-ui,sans-serif;text-decoration:none}
+.hwnag a::after,.arr-note::after{content:"→";flex:none}.hwnag a:hover{background:#FFECC2}.hwnag a:focus-visible,.arr-note:focus-visible{outline:2px solid #8A5A00;outline-offset:2px}
+.arr-note{position:fixed;display:flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;min-height:44px;padding:8px 18px;border-radius:999px;background:#FFF4DC;border:1px solid #EBC677;color:#5E4300;font:600 calc(15px*var(--arz,1))/1.3 "Onest",system-ui,sans-serif;text-decoration:none}
+.arr-note span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.arr-note:hover{background:#FFECC2}
+.sb-tab .sb-dot{position:absolute;right:5px;top:4px;width:10px;height:10px;border-radius:50%;background:#E08A00;border:2px solid #fff;box-sizing:content-box}
+html.sd-orb .sitebar .sb-tab[data-gs^="o"] .sb-dot{right:-1px;top:-1px}
+.arr-ic .arr-g.dt{font:700 12.5px/1 "Onest",system-ui,sans-serif;letter-spacing:-.02em}

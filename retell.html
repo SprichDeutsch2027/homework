@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8"><!--sd-boot--><style>html.sd-wait body{opacity:0!important}html.sd-wait.sd-wbg{background:#E4EEF6!important}@media print{html.sd-wait body{opacity:1!important}}</style><script>(function(R){R.classList.add("sd-wait");if(!/[?&]embed=1\b/.test(location.search))R.classList.add("sd-wbg");var t=setTimeout(function(){R.classList.remove("sd-wait","sd-wbg")},2500);window.sdShow=function(){clearTimeout(t);R.classList.remove("sd-wait","sd-wbg")}})(document.documentElement)</script><!--/sd-boot--><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#F4F5F9"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="img/app/favicon-32.png?v=2"><link rel="apple-touch-icon" href="img/app/apple-touch-icon.png?v=2"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Sprich"><meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Перекази · Sprich Deutsch</title>
+<title>Мої тексти · Sprich Deutsch</title>
 <link rel="stylesheet" href="fonts/fonts.css?v=2">
 <style>
 /* «Перекази» (14.12): свои тексты для пересказа — вставить, набрать или загрузить файл (.txt, .md, .docx, .pdf).
@@ -54,7 +54,7 @@ h1{font:700 clamp(30px,5vw,44px)/1.05 'Unbounded','Onest',sans-serif;letter-spac
 @media print{.sitebar,.bar,.act,.sguide,.rt-hint,.rt-got,.gate{display:none!important}.rt-tx .w.got{background:none}}
 </style></head>
 <body><main>
-<h1 id="h1">Перекази</h1><p class="sub" id="sub"></p>
+<h1 id="h1">Мої тексти</h1><p class="sub" id="sub"></p>
 <div class="bar" id="bar"></div><div class="msg" id="msg" role="status"></div>
 <div id="out"></div>
 </main>
@@ -64,24 +64,24 @@ h1{font:700 clamp(30px,5vw,44px)/1.05 'Unbounded','Onest',sans-serif;letter-spac
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const ru = () => { try { return localStorage.getItem("wr_ui_l") === "ru" } catch (e) { return false } };
-  const T = ru() ? { t: "Пересказы", sub: "Вставь текст или брось файл: книгу (epub, fb2, pdf, docx), скан или фото страниц, субтитры (srt, vtt, ass). Сайт разложит слова по уровням и составит план.",
+  const T = ru() ? { t: "Мои тексты", sub: "Вставь текст или брось файл: книгу (epub, fb2, pdf, docx), скан или фото страниц, субтитры (srt, vtt, ass). Сайт разложит слова по уровням и составит план.",
       add: "➕ Новый текст", file: "📖 Книга, скан, субтитры", back: "⬅️ Все тексты", edit: "✏️ Изменить", share: "🔗 Ссылка", del: "🗑 Удалить", sure: "Точно удалить?", keep: "💾 Сохранить себе",
-      ttl: "Название (можно не писать)", ph: "Вставь сюда текст для пересказа… (или перетащи файл)", save: "Сохранить", cancel: "Отмена", de: "🇩🇪 Немецкий", en: "🇬🇧 Английский",
+      ttl: "Название (можно не писать)", ph: "Вставь сюда текст… (или перетащи файл)", save: "Сохранить", cancel: "Отмена", de: "🇩🇪 Немецкий", en: "🇬🇧 Английский",
       hint: "👆 Тапни слово — оно ляжет в Корзинку с переводом. Убрать — крестик в подсказке.", got: n => `🧺 Из этого текста в Корзинке: ${n} ${pl(n, "слово", "слова", "слов")}`, open: "открыть Корзинку",
-      empty: "Пока пусто. Добавь текст для пересказа — и собирай из него слова.", words: n => `${n} ${pl(n, "слово", "слова", "слов")}`,
+      empty: "Пока пусто. Добавь текст и собирай из него слова.", words: n => `${n} ${pl(n, "слово", "слова", "слов")}`,
       gate: "Тексты сохраняются на этом устройстве.", gateIn: "Войди", gate2: " — и они будут на любом устройстве.",
       saved: "✓ Текст сохранён", deleted: "Текст удалён", copied: "✓ Ссылка скопирована — отправь её ученику", noCopy: "Не удалось скопировать — вот ссылка:", longLink: "Текст слишком длинный для ссылки (до ~12 000 знаков)",
-      kept: "✓ Текст сохранён в твои Пересказы", badLink: "Ссылка повреждена — попроси прислать её ещё раз", shared: "Текст по ссылке",
+      kept: "✓ Текст сохранён в «Мои тексты»", badLink: "Ссылка повреждена — попроси прислать её ещё раз", shared: "Текст по ссылке",
       reading: "Читаю файл…", fileBad: "Этот файл не прочитался. Попробуй epub, fb2, pdf, docx, srt или фото, либо попроси свой ИИ: запрос ниже.", ocrOk: "✓ Готово. Проверь текст: в сканах бывают ошибки.", big: "Книга хранится в этом браузере. На других устройствах — начало и все слова плана.", nofull: "Здесь начало книги. Полный текст — на устройстве, где её добавили.", bigS: "Книгу ссылкой не отправить",
       noText: "Сначала вставь текст", tooLong: "Слишком длинно", full: "Уже 100 текстов — удали старые", untitled: "Без названия", pv: "Назад", nxt: "Дальше", nf: "Такого текста нет — может, его удалили" }
-    : { t: "Перекази", sub: "Встав текст або кинь файл: книжку (epub, fb2, pdf, docx), скан чи фото сторінок, субтитри (srt, vtt, ass). Сайт розкладе слова за рівнями і складе план.",
+    : { t: "Мої тексти", sub: "Встав текст або кинь файл: книжку (epub, fb2, pdf, docx), скан чи фото сторінок, субтитри (srt, vtt, ass). Сайт розкладе слова за рівнями і складе план.",
       add: "➕ Новий текст", file: "📖 Книжка, скан, субтитри", back: "⬅️ Усі тексти", edit: "✏️ Змінити", share: "🔗 Посилання", del: "🗑 Видалити", sure: "Точно видалити?", keep: "💾 Зберегти собі",
-      ttl: "Назва (можна не писати)", ph: "Встав сюди текст для переказу… (або перетягни файл)", save: "Зберегти", cancel: "Скасувати", de: "🇩🇪 Німецька", en: "🇬🇧 Англійська",
+      ttl: "Назва (можна не писати)", ph: "Встав сюди текст… (або перетягни файл)", save: "Зберегти", cancel: "Скасувати", de: "🇩🇪 Німецька", en: "🇬🇧 Англійська",
       hint: "👆 Торкнись слова — воно ляже в Кошик з перекладом. Хрестик у підказці — прибрати.", got: n => `🧺 З цього тексту в Кошику: ${n} ${pl(n, "слово", "слова", "слів")}`, open: "відкрити Кошик",
-      empty: "Поки порожньо. Додай текст для переказу — і збирай із нього слова.", words: n => `${n} ${pl(n, "слово", "слова", "слів")}`,
+      empty: "Поки порожньо. Додай текст і збирай із нього слова.", words: n => `${n} ${pl(n, "слово", "слова", "слів")}`,
       gate: "Тексти зберігаються на цьому пристрої.", gateIn: "Увійди", gate2: " — і вони будуть на будь-якому пристрої.",
       saved: "✓ Текст збережено", deleted: "Текст видалено", copied: "✓ Посилання скопійовано — надішли його учню", noCopy: "Не вдалося скопіювати — ось посилання:", longLink: "Текст задовгий для посилання (до ~12 000 знаків)",
-      kept: "✓ Текст збережено у твої Перекази", badLink: "Посилання пошкоджене — попроси надіслати його ще раз", shared: "Текст за посиланням",
+      kept: "✓ Текст збережено в «Мої тексти»", badLink: "Посилання пошкоджене — попроси надіслати його ще раз", shared: "Текст за посиланням",
       reading: "Читаю файл…", fileBad: "Цей файл не прочитався. Спробуй epub, fb2, pdf, docx, srt чи фото або попроси свій ШІ: запит нижче.", ocrOk: "✓ Готово. Перевір текст: у сканах бувають помилки.", big: "Книжка зберігається в цьому браузері. На інших пристроях — початок і всі слова плану.", nofull: "Тут початок книжки. Повний текст — на пристрої, де її додано.", bigS: "Книжку посиланням не надіслати",
       noText: "Спершу встав текст", tooLong: "Задовго", full: "Уже 100 текстів — видали старі", untitled: "Без назви", pv: "Назад", nxt: "Далі", nf: "Такого тексту немає — може, його видалили" };
   function pl(n, a, b, c) { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 10 || h >= 20) ? b : c }

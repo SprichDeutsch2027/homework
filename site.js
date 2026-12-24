@@ -29,8 +29,8 @@
     if (!/\/words\//.test(location.pathname) && (dl === "ru" || dl === "uk") && (/\/lessons\//.test(location.pathname) || !/\/((index|stats|basket|notes|retell|archive|sprint|wortschatz|naht)\.html)?$/.test(location.pathname))) return dl;   // тест ДЗ — на языке теста
     return LS("wr_ui_l") === "ru" ? "ru" : "uk" };
   const T = {
-    uk: { langC: "УКР", langS: "Мова: українська", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", meet: "Відеоурок", stdT: "Вигляд без кола", ringT: "Вигляд у колі", cab: "Мій кабінет", basket: "Кошик", voc: "Мій запас", retell: "Перекази", notes: "Нотатки", pad: "Блокнот", mn: "Помітки на полях", train: "Тренажер", sprint: "Слова", tx: "Тексти", read: "Чтиво", arch: "Архів", goethe: "Іспити", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка", drill: "💪 Потренуватися" },
-    ru: { langC: "РУС", langS: "Язык: русский", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", meet: "Видеоурок", stdT: "Вид без круга", ringT: "Вид в круге", cab: "Мой кабинет", basket: "Корзинка", voc: "Мой запас", retell: "Пересказы", notes: "Заметки", pad: "Блокнот", mn: "Пометки на полях", train: "Тренажёр", sprint: "Слова", tx: "Тексты", read: "Чтиво", arch: "Архив", goethe: "Экзамены", gram: "Грамматика", hw: "Уроки", hide: "Скрыть", more: "Ещё подсказка", drill: "💪 Потренироваться" } };
+    uk: { langC: "УКР", langS: "Мова: українська", langT: "Мова інтерфейсу: українська. Змінити на російську", stats: "Нас багато", meet: "Відеоурок", stdT: "Вигляд без кола", ringT: "Вигляд у колі", cab: "Мій кабінет", basket: "Кошик", voc: "Мій запас", retell: "Мої тексти", notes: "Нотатки", pad: "Блокнот", mn: "Помітки на полях", train: "Тренажер", sprint: "Слова", tx: "Тексти", read: "Чтиво", arch: "Архів", goethe: "Іспити", gram: "Граматика", hw: "Уроки", hide: "Сховати", more: "Ще підказка", drill: "💪 Потренуватися" },
+    ru: { langC: "РУС", langS: "Язык: русский", langT: "Язык интерфейса: русский. Сменить на украинский", stats: "Нас много", meet: "Видеоурок", stdT: "Вид без круга", ringT: "Вид в круге", cab: "Мой кабинет", basket: "Корзинка", voc: "Мой запас", retell: "Мои тексты", notes: "Заметки", pad: "Блокнот", mn: "Пометки на полях", train: "Тренажёр", sprint: "Слова", tx: "Тексты", read: "Чтиво", arch: "Архив", goethe: "Экзамены", gram: "Грамматика", hw: "Уроки", hide: "Скрыть", more: "Ещё подсказка", drill: "💪 Потренироваться" } };
   /* 24.12 (просьба преподавателя): в меню — только то, чем пользуются каждый день. Корзинка, Заметки, Блокнот, язык, статистика и баллы — разделы кабинета
      (значок ученика, cab.js); Архив — кнопкой в «Уроках»; «Экзамены» и «Нас много» убраны; «Видеоурок» — только у преподавателя (HOST), ученик заходит по ссылке */
   /* 24.12 (преподаватель: «убрать иконку обычный тренажёр, развивать молнию»): вместо Тренажёра — ⚡ «Слова» (sprint.html); страницы words/ живут по ссылке оттуда */
@@ -252,7 +252,7 @@
      блокнот, пометки) — справа вверху; подпись — при наведении, наружу. Геометрию даёт хозяин круга (play.js / ruDraw) — window.sdOrbLay(g) */
   function orbLay(g) {
     const R_ = document.documentElement, dock = bar.querySelector(".sb-dock"); window.sdOrbGeo = g || null;
-    tipsLay(g && dock && window.SDR && !EMBED ? g : null);      // 15.12: средний ободок — таблицы-подсказки (tips.js)
+    tipsLay(g && dock && window.SDR && !EMBED && (R_.classList.contains("gm-ring") || (IN_TRAINER && /^#\/(t\/|review|gram\/[^/]+|own\/pick\/go)/.test(location.hash))) ? g : null);      // 24.12: только на упражнениях (уроки, тесты, тренировки) — в меню и списках они не нужны; 15.12: средний ободок — таблицы-подсказки (tips.js)
     if (!g || !dock || !window.SDR || EMBED) { R_.classList.remove("sd-orb"); return sideOff() }      // 13.12: и в Видеоуроке — меню иконками на внешнем ободке (ниже окон видео)
     const tabs = [...dock.querySelectorAll(".sb-tabs>.sb-tab")], brand = dock.querySelector(".sb-brand"),
       tools = [...dock.querySelectorAll(":scope>.sb-lang,:scope>.sb-mn,:scope>.sb-wd,:scope>.sb-pad,:scope>.sb-acc,:scope>.sb-std")].filter(e => !(e.classList.contains("sb-mn") && R_.classList.contains("gm-ring")));      // 19.12: у колі «Помітки» — під ✎ (mn.js, полотно)
@@ -351,7 +351,7 @@
       map: ["Це карта тем. Зелене — пройдено, далі — наступна тема."],
       own: ["Тут твої слова з Чтива й фрази з текстів — тренуються так само, як слова тем."],
       voc: ["Це ялинка твоїх слів: лампочки — розумієш, кульки — можеш сказати. Торкнись гілки — побачиш рівень.", "Перевіряй раз на місяць: слова щоразу інші, а результат лишається в «Моїх перевірках»."],
-      retell: ["Я Роза. Сюди встав або завантаж текст для переказу — і торкнись незнайомого слова: воно ляже в Кошик з перекладом.", "Текстом можна поділитися посиланням — учень відкриє його й збере слова сам."],
+      retell: ["Я Роза. Тут твої тексти: встав або завантаж свій — і торкнись незнайомого слова: воно ляже в Кошик з перекладом.", "Текстом можна поділитися посиланням — учень відкриє його й збере слова сам."],
       notes: ["Тут твої нотатки з Блокнота — він у твоєму кабінеті, під значком з ніком.", "Можна писати самому або вставити скопійоване. Нотатки бачиш тільки ти — після входу, на будь-якому пристрої."],
       naht: ["Кінцуґі: тріснуту чашку склеюють золотом — і вона стає красивішою. Так і з помилками.", "Кожна помилка приходить тричі: завтра, через 3 дні й через тиждень."],
       basket: ["Це твій Кошик: у кожного слова — рівень, синоніми, антоніми й приклади з перекладом.", "Згрупуй слова за темами чи рівнем і натисни «Учи тут і зараз» — потренуємо групу просто тут."],
@@ -377,7 +377,7 @@
       map: ["Это карта тем. Зелёное — пройдено, дальше — следующая тема."],
       own: ["Здесь твои слова из Чтива и фразы из текстов — тренируются так же, как слова тем."],
       voc: ["Это ёлка твоих слов: лампочки — понимаешь, шары — можешь сказать. Тапни ветку — увидишь уровень.", "Проверяй раз в месяц: слова каждый раз другие, а результат остаётся в «Моих проверках»."],
-      retell: ["Я Роза. Сюда вставь или загрузи текст для пересказа — и тапни незнакомое слово: оно ляжет в Корзинку с переводом.", "Текстом можно поделиться ссылкой — ученик откроет его и соберёт слова сам."],
+      retell: ["Я Роза. Здесь твои тексты: вставь или загрузи свой — и тапни незнакомое слово: оно ляжет в Корзинку с переводом.", "Текстом можно поделиться ссылкой — ученик откроет его и соберёт слова сам."],
       notes: ["Здесь твои заметки из Блокнота — он в твоём кабинете, под значком с ником.", "Можно писать самому или вставить скопированное. Заметки видишь только ты — после входа, на любом устройстве."],
       naht: ["Кинцуги: треснувшую чашку склеивают золотом — и она становится красивее. Так и с ошибками.", "Каждая ошибка приходит трижды: завтра, через 3 дня и через неделю."],
       basket: ["Это твоя Корзинка: у каждого слова — уровень, синонимы, антонимы и примеры с переводом.", "Сгруппируй слова по темам или уровню и нажми «Учи здесь и сейчас» — потренируем группу прямо тут."],
@@ -2774,6 +2774,7 @@
     const bd = ex ? (ex === "Goethe" && lv ? "G " + lv : ex) : lv === "Starter" ? "St" : lv;
     if (/\barr-hw\b/.test(it.cls || "") || /^(домашн|homework|hausaufgabe)/i.test(tx)) return { svg: "home", hw: 1, bd: "" };
     const n = (tx.match(/(?:^|[\s·])(?:урок|частина|часть|lesson|part|übungsarbeit|lektion|interview|тема|topic)\s*(\d{1,3})\b/iu) || [])[1] || (String(it.no || "").match(/\d+/) || [])[0];
+    if (it.dt) return { t: it.dt, bd, pin, dt: 1 };      // 24.12: в списках уроков — дата: номера уроков у разных учеников повторяются
     if (n) return { t: n, bd, pin };
     if (emo && !pin) return { t: emo.replace(/️/g, ""), emo: 1, bd };
     return { t: String(i + 1), bd, pin };
@@ -2836,7 +2837,7 @@
       show.forEach((it, q) => { const i = RU.pg * per + q, gl = ruGlyph(it, i), tip = [it.ttl, it.sub].filter(Boolean).join(" · "), deg = TL.U(q + TL.off), [x, y] = ruOn(g, deg);
         B.push({ deg, pg: 1, ghost: 1 });
         h += `<button type="button" class="arr-card arr-ic${it.cls ? " " + it.cls : ""}${gl.hw ? " arr-hw" : ""}${i === RU.sel ? " sel" : ""}" role="listitem" data-i="${i}" title="${escA(tip)}" aria-label="${escA(tip)}" style="left:${Math.round(x - D / 2)}px;top:${Math.round(y - D / 2)}px;width:${D}px;height:${D}px;--ard:${(q * .03).toFixed(3)}s">` +
-          `<i class="arr-g${gl.emo ? " emo" : gl.svg ? " svg" : ""}${gl.t && [...gl.t].length > 2 ? " l3" : ""}" aria-hidden="true">${gl.svg ? `<svg viewBox="0 0 24 24">${RIM_SVG[gl.svg] || RIM_SVG.dot}</svg>` : escH(gl.t)}</i>` +
+          `<i class="arr-g${gl.emo ? " emo" : gl.svg ? " svg" : ""}${gl.dt ? " dt" : gl.t && [...gl.t].length > 2 ? " l3" : ""}" aria-hidden="true">${gl.svg ? `<svg viewBox="0 0 24 24">${RIM_SVG[gl.svg] || RIM_SVG.dot}</svg>` : escH(gl.t)}</i>` +
           (gl.bd ? `<em class="arr-bd" aria-hidden="true">${escH(gl.bd)}</em>` : "") + (gl.pin ? `<em class="arr-pin" aria-hidden="true">📌</em>` : "") + `</button>` });
       if (show.length) { const s = Math.max(.86, Math.min(1.22, g.R / 360)), cw = Math.round(Math.min(560, g.Rx * 1.3)); h += `<div class="arr-cap" style="left:${Math.round(g.cx - cw / 2)}px;top:${Math.round(g.cy - 34 * s)}px;width:${cw}px;--arz:${s.toFixed(3)}" aria-live="polite"></div>` }
       if (np > 1) B.push({ deg: TL.U(0), ico: "‹", t: k.prev, pg: -1, dis: RU.pg === 0 }, { deg: TL.U(show.length + 1), ico: "›", t: k.next, pg: 1, dis: RU.pg >= np - 1 }, { deg: TL.U(show.length + 2), ico: `${RU.pg + 1}/${np}`, lab: 1, pg: 2 });
@@ -2848,6 +2849,8 @@
           `<b${it.tl ? ` lang="${escA(it.tl)}"` : ""}>${escH(it.ttl)}</b></button>` } });
     if (sp.lens) { h = ""; lensShowPage(sp.lens, RU.pg); lensFitApp(sp.lens, g) } else { lensOff(); if (!items.length) h = `<p class="arr-none" style="left:${g.cx - 180}px;top:${g.cy - 30}px">${escH(sp.none || t.none)}</p>`;
     }
+    if (sp.note && !sp.lens) { const s = Math.max(.86, Math.min(1.22, g.R / 360)), w = Math.round(g.Rx * 1.16), vT = ruVidTop();
+      h += `<a class="arr-note" href="${escA(sp.note.href)}" style="left:${Math.round(g.cx - w / 2)}px;top:${Math.round(Math.max(g.cy - g.R * .62, vT ? vT + 4 : 0))}px;width:${w}px;--arz:${s.toFixed(3)}"><span>${escH(sp.note.t)}</span></a>` }      // 24.12: несданная домашка — строкой в «Уроках»
     box.className = "arr-in" + (dir ? " arr-go" + (dir > 0 ? "n" : "p") : ""); box.innerHTML = h; RU.items = items; ruCap();
     /* ободок */
     RU.g = g; RU.sp = sp;
@@ -2946,7 +2949,7 @@
   function ruClick(e) {
     const pop = RU.el.querySelector(".arr-pop");
     if (e.target.closest(".arr-pop")) { if (e.target.closest(".arr-popx")) pop.hidden = true; return }
-    if (e.target.closest(".arr-lk a")) return;                        // ссылка внутри карточки (часть урока, домашка) — сама
+    if (e.target.closest(".arr-lk a,.arr-note")) return;                        // ссылка внутри карточки (часть урока, домашка) — сама
     if (e.target.closest(".arr-open")) { const it = RU.items[RU.sel]; if (!it) return; pop.hidden = true; if (it.act) return it.act(); if (it.href) { location.href = it.href; return }
       const h = ((it.links || [])[0] || {}).href || ""; if (/^#px/.test(h)) { const el_ = LR.px[+h.slice(3)]; if (el_) el_.click() } else if (h) location.href = h; return }
     const c = e.target.closest(".arr-card");
@@ -2994,9 +2997,10 @@
   const LR = { q: "", lv: (() => { try { return sessionStorage.getItem("sd_lr_lv") || "" } catch (e) { return "" } })(), px: [] };
   const lrTxt = e => (e ? e.textContent || "" : "").replace(/\s+/g, " ").trim();
   const lrPx = el => { LR.px.push(el); return "#px" + (LR.px.length - 1) };          // ссылка-посредник: нажатие уходит настоящему элементу страницы
+  const lrDt = (h, s) => { const m = String(h || "").match(/\d{4}-(\d{2})-(\d{2})/), q = !m && String(s || "").match(/(\d{2})\.(\d{2})\.\d{4}/); return m ? m[2] + "." + m[1] : q ? q[1] + "." + q[2] : "" };      // дата урока: 23.12
   function lrMy() {                          // «📌 Мои уроки» (index.html): продолжить с того же места
     return [...document.querySelectorAll("#mylessons .myl")].map(m => { const a = m.querySelector(".lt");
-      return { ttl: "📌 " + lrTxt(a && a.querySelector("b")), sub: lrTxt(a && a.querySelector("small")), href: a && a.getAttribute("href"), cls: "arr-my",
+      return { ttl: "📌 " + lrTxt(a && a.querySelector("b")), sub: lrTxt(a && a.querySelector("small")), href: a && a.getAttribute("href"), dt: lrDt(a && a.getAttribute("href")), cls: "arr-my",
         links: [...m.querySelectorAll(".mypath li")].map(li => { const x = li.querySelector("a"); return { t: (/ok/.test(li.className) ? "✓ " : "") + lrTxt(x && x.querySelector("b")), href: x && x.getAttribute("href"), cls: /next/.test(li.className) ? "nx" : /ok/.test(li.className) ? "ok" : "" } }) } });
   }
   function lrLsn(scope) {                     // уроки (.lsn) с уровнем из заголовков h4.llv
@@ -3004,7 +3008,7 @@
     [...document.querySelectorAll(scope)].forEach(box => box.querySelectorAll("h4.llv,.lsn").forEach(e => {
       if (e.matches("h4")) { lv = lrTxt(e); return }
       const a = e.querySelector(".lt"), dn = e.querySelector(".ldone");
-      out.push({ ttl: lrTxt(a && a.querySelector("b")), sub: lrTxt(a && a.querySelector("small")), chip: dn ? lrTxt(dn) : "", href: a && a.getAttribute("href"), lv, cls: e.classList.contains("ok") ? "arr-ok" : "",
+      out.push({ ttl: lrTxt(a && a.querySelector("b")), sub: lrTxt(a && a.querySelector("small")), chip: dn ? lrTxt(dn) : "", href: a && a.getAttribute("href"), dt: lrDt(a && a.getAttribute("href"), lrTxt(a && a.querySelector("small"))), lv, cls: e.classList.contains("ok") ? "arr-ok" : "",
         links: [...e.querySelectorAll(".lchips a")].map(x => ({ t: lrTxt(x), href: x.getAttribute("href"), cls: x.classList.contains("hwc") ? "hw" : "" })) }) }));
     return out;
   }
@@ -3030,8 +3034,9 @@
     items = items.concat(ls.filter(x => !LR.lv || x.lv === LR.lv)).filter(x => !q || arNorm([x.ttl, x.sub].join(" ")).includes(q));
     if (lvs.length > 1) [""].concat(lvs).forEach((v, i) => rim.push({ deg: 66 + i * 10, ico: !v ? L.all : /^(Starter|[ABC][12])$/.test(v) ? (v === "Starter" ? "St" : v) : "?", t: v ? L.lv + " " + v : L.all, on: LR.lv === v, wide: 1, fn: () => { LR.lv = v; try { sessionStorage.setItem("sd_lr_lv", v) } catch (e) { } RU.pg = 0; ruDraw(0) } }));
     const h = document.querySelector(".hwhead"), ar = document.querySelector(".hwarch");
+    const ng = document.querySelector(".hwnag a");
     if (ar) rim.push({ deg: -54, ico: "📦", t: lrTxt(ar), fn: () => { location.href = ar.getAttribute("href") } });      // 24.12: Архив упражнений — отсюда, а не из меню
-    return { label: lrTxt(h && h.querySelector("h2")) || L.hw, items, rim, ch: 1.4, cw: .88, info: `<p>${escH(lrTxt(h && h.querySelector("span")))}</p>`, none: L.none,
+    return { label: lrTxt(h && h.querySelector("h2")) || L.hw, items, rim, ch: 1.4, cw: .88, info: `<p>${escH(lrTxt(h && h.querySelector("span")))}</p>`, none: L.none, note: ng ? { t: lrTxt(ng), href: ng.getAttribute("href") } : null,
       search: { q: LR.q, ph: L.find, set: v => { LR.q = v } }, back: () => { location.hash = "" } };
   }
   function lrLesson() {
@@ -3080,7 +3085,7 @@
   }
   function lrInit() {
     const k = where().key;
-    if (["basket", "notes", "retell"].includes(k) || where().sec === "stats") return lrPages();
+    if (k === "retell" || where().sec === "stats") return lrPages();      // 24.12: Корзинка и Заметки — обычной страницей: в круге текст становился мельче 12 px
     if (k === "goethe" || /\/words\//.test(location.pathname)) return lrWords();
     if (!["hub", "hw", "lesson"].includes(k) || EMBED) return;
     const spec = () => k === "lesson" ? lrLesson() : location.hash === "#hw" ? lrHw() : lrHub();
@@ -3677,23 +3682,17 @@
       const m = i => (L.p && L.p[i] || 0) / 60000, mx = Math.max(m(1), m(2), m(3));
       return (m(1) >= 15 && m(2) >= 15) || mx >= 20 }).sort((a, b) => (b[1].at || 0) - (a[1].at || 0));
   }
-  const NAG = { uk: { t: n => `Нагадую: домашка до уроку «${n}» ще не здана. Зробимо її зараз? 💪`, go: "📝 До домашки", later: "Пізніше", more: n => `І ще ${n} — у «Моїх уроках»` },
-                ru: { t: n => `Напоминаю: домашка к уроку «${n}» ещё не сдана. Сделаем её сейчас? 💪`, go: "📝 К домашке", later: "Позже", more: n => `И ещё ${n} — в «Моих уроках»` } };
+  /* 24.12 (просьба преподавателя): напоминание о домашке — не облачко поверх страницы, а строка вверху «Уроков» (в круге — .arr-note) и точка на «Уроках» в меню */
+  const NAG = { uk: { t: n => `Домашку не здано: ${n}`, more: n => `і ще ${n}`, dot: "Є нездана домашка" }, ru: { t: n => `Домашка не сдана: ${n}`, more: n => `и ещё ${n}`, dot: "Есть несданная домашка" } };
   function lpNag() {
-    if (EMBED || IN_MEET || isHost()) return; let seen = "1"; try { seen = sessionStorage.getItem("sd_hwnag") } catch (e) { } if (seen) return;
-    const owed = lpOwed(), here = lpBase(location.pathname); const list = owed.filter(([k, L]) => L.hw !== here); if (!list.length) return;
-    try { sessionStorage.setItem("sd_hwnag", "1") } catch (e) { }
-    setTimeout(() => {
-      if (exOn) return; const [, L] = list[0], t = NAG[lang()], ttl = String(L.t || "").split(" · ")[0];
-      exOn = true; g.classList.add("open");
-      g.innerHTML = `<div class="sg-bub exp nag"><button class="sg-x" title="${T[lang()].hide}">✕</button><div>${escH(t.t(ttl))}</div>` +
-        `<a class="sg-link go" data-nav href="${BASE}${encodeURIComponent(L.hw)}">${t.go} →</a>` +
-        (list.length > 1 ? `<a class="sg-link" data-nav href="${BASE}index.html#hw">${escH(t.more(list.length - 1))} →</a>` : "") +
-        `<button class="sg-more">${t.later}</button></div><img class="sg-who jump" src="${SP("vitya", "talk")}" alt="" draggable="false">`;
-      const off = () => { exOn = false; drawGuide(false) };
-      g.querySelector(".sg-x").onclick = off; g.querySelector(".sg-more").onclick = off; g.querySelector(".sg-who").onclick = off;
-    }, 1800);
+    if (EMBED || IN_MEET || isHost()) return; const list = lpOwed(), t = NAG[lang()], tab = bar.querySelector('.sb-tab[data-k="hw"]'), old = document.querySelector(".hwnag"), hh = document.getElementById("hw");
+    if (tab) { let d = tab.querySelector(".sb-dot"); if (!list.length) { if (d) d.remove() } else if (!d) { d = document.createElement("i"); d.className = "sb-dot"; d.title = t.dot; tab.appendChild(d) } }
+    if (!hh) return; const L = list[0] && list[0][1], ttl = L ? t.t(String(L.t || "").split(" · ")[0]) + (list.length > 1 ? `, ${t.more(list.length - 1)}` : "") : "";
+    if (old && old.dataset.t === ttl) return; if (old) old.remove();
+    if (L) { const e = document.createElement("p"); e.className = "hwnag"; e.dataset.t = ttl; e.innerHTML = `<a href="${BASE}${encodeURIComponent(L.hw)}"><span>${escH(ttl)}</span></a>`; hh.after(e) }
+    if (RU.el && !document.documentElement.classList.contains("gm-ring") && location.hash === "#hw") ruDraw(0);
   }
+  addEventListener("sd-bar", () => { try { lpNag() } catch (e) { } }); addEventListener("sd-acc-data", () => { try { lpNag() } catch (e) { } }); addEventListener("pageshow", () => { try { lpNag() } catch (e) { } });
   /* ---- 🔑 Ключи к упражнениям и доп. упражнения (3.12): зарегистрированному ученику — после того, как сдана вся домашка урока (hwFull).
      До этого онлайн-проверка показывает только ✓ / ✗ и счёт (без правильных ответов, пояснений из ключа и образцов).
      Грамматика задания (правило, грани, «в этом задании») и стикеры со словами — всем и всегда. Защита — от подглядывания, не от взлома (ключ на клиенте). */

@@ -1794,6 +1794,7 @@ function welcome(l1) { return `<div class="welcome"><div class="logo">${TLS.de.b
 /* ---------- Вход по имени или нику; прогресс — на устройстве и в облаке (скрипт Google v7) ---------- */
 const nickNorm = s => String(s || "").trim().replace(/\s+/g, " ").slice(0, 40);
 function viewStart() {
+  if (!localStorage.getItem("wr_ui_l")) viewStart.ask = 1;      // 24.12: родной язык спрашиваем, только если на сайте его ещё не выбрали
   let l1 = L || "uk", tl = localStorage.getItem("wr_cur_tl") || "de", lq = 0, sx = ""; const T = () => UI[l1];
   const acc = ACC();
   if (acc && viewStart.tried !== acc.nick) {             // вошли: прогресс из учётной записи (сначала текущий язык, потом второй)
@@ -1807,10 +1808,10 @@ function viewStart() {
   const open = async (p) => { await useLang(p.tl); useProfile(p); save(); location.hash = "#/"; route(); cloudPull() };
   const draw = () => {
     app().innerHTML = welcome(l1) + (ps.length ? `<div class="box form"><p class="lbl">${T().contAs}</p><div class="plist">${ps.map(([n, t]) => `<button class="main" data-p="${esc(n)}" data-ptl="${t}">▶ ${TLS[t].flag} ${esc(n)}</button>`).join("")}</div></div>` : "") +
-     `<div class="box form"><h1>${ps.length ? T().newp : T().startT}</h1><p class="mute">${T().startSub}</p>
+     `<div class="box form"><h1>${ps.length ? T().newp : T().startT}</h1>${acc ? "" : `<p class="mute">${T().startSub}</p>`}
      ${acc ? `<p class="accnick">👤 <b>${esc(acc.nick)}</b></p><input type="hidden" id="nm" value="${esc(acc.nick)}">` : `<label>${T().nick}<input type="text" id="nm" maxlength="40" autocomplete="nickname" autocapitalize="words"></label>
      <p class="accgo"><button type="button" class="ghost" id="accgo">👤 ${l1 === "ru" ? "Войти или зарегистрироваться — прогресс сохранится на любом устройстве" : "Увійти або зареєструватися — прогрес збережеться на будь-якому пристрої"}</button></p>`}
-     <p class="lbl">${T().lang}</p>${langBtns(l1)}
+     ${localStorage.getItem("wr_ui_l") && !viewStart.ask ? "" : `<p class="lbl">${T().lang}</p>${langBtns(l1)}`}
      <p class="lbl">${T().tlang}</p><div class="seg">${["de", "en"].map(k => `<button type="button" data-tl="${k}" class="${k === tl ? "on" : ""}">${TLS[k].flag} ${TLS[k].name}</button>`).join("")}</div>
      <p class="lbl">${T().iam}</p><div class="seg">${[["m", T().sexM], ["f", T().sexF]].map(([k, n]) => `<button type="button" data-sx="${k}" class="${k === sx ? "on" : ""}">${n}</button>`).join("")}</div>
      <p class="lbl">${(LVT[l1] || LVT.uk).q}</p><div class="lvq">${LVQ.map((o, i) => `<button type="button" data-lq="${i}" class="${i === lq ? "on" : ""}">${esc(o[l1] || o.uk)}</button>`).join("")}</div>
