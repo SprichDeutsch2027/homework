@@ -341,12 +341,18 @@ document.addEventListener("DOMContentLoaded", () => {
     if ($("sna")) $("sna").onclick = () => { snAll = true; drawThaw() };
     sn.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { audioOn(); const o = INFO.get(b.dataset.k), s = b.querySelector("span"), on = b.dataset.on; play(o.w); b.dataset.on = on ? "" : "1"; s.textContent = on ? o.w.replace(ART, "") : trOf(o) });
   }
+  const SMW = new Set("der die das den dem des ein eine einen einem einer sich mich dich uns euch mir dir to the a an be your yourself someone jemanden jemandem etwas".split(" "));
   /* где в предложении стоит слово (в любой форме): {p, f, q} или null */
   const TOKR = /[A-Za-zÄÖÜäöüßÀ-ÖØ-öø-ÿ]+(?:['’-][A-Za-zÄÖÜäöüßÀ-ÖØ-öø-ÿ]+)*/g;
   const PRE = tl => tl === "de" ? "an|auf|aus|bei|für|gegen|in|mit|nach|über|um|unter|von|vor|zu|zwischen" : "about|at|by|for|from|in|into|of|on|to|with", coreOf = b => { const m = tl === "de" && /^sich\s+(\p{L}+en|\p{L}+[lr]n)(?:\s+(?:PR))?$/u.source.replace("PR", PRE(tl)), r = m && b.match(new RegExp(m, "u")); return r ? r[1] : "" };      // «sich bewerben um» → ищем форму «bewerben»
   async function findForm(s, b) {
     s = String(s || "").replace(/\s+/g, " ").trim(); if (!s || s.length > 130 || s.split(" ").length > 16 || s.split(" ").length < 3) return null; const at = (i, n) => ({ p: s.slice(0, i), f: s.slice(i, i + n), q: s.slice(i + n) });
-    if (/\s/.test(b)) { const i = s.toLowerCase().indexOf(b.toLowerCase()); if (i >= 0) return at(i, b.length); const c = coreOf(b); return c && /\b(mich|dich|sich|uns|euch|mir|dir)\b/i.test(s) ? findForm(s, c) : null }
+    if (/\s/.test(b)) { const i = s.toLowerCase().indexOf(b.toLowerCase()); if (i >= 0) return at(i, b.length); const c = coreOf(b); if (c && /\b(mich|dich|sich|uns|euch|mir|dir)\b/i.test(s)) return findForm(s, c);
+      /* 24.12: выражение в другой форме — «to say goodbye» → «says goodbye», «den Tisch decken» → «deckt den Tisch»: ищем знаменательные слова рядом */
+      const B = b.toLowerCase().replace(/[.!?…]+$/, "").split(/\s+/).filter(w => !SMW.has(w)), T = [...s.matchAll(TOKR)], KK = window.siteBkCore, at2 = []; if (!B.length || c) return null;
+      for (const w of B) { const n = Math.max(3, w.length - 3), okW = t => t === w || w.length > 3 && t.length > 2 && (t.slice(0, n) === w.slice(0, n) || t.endsWith(w)); let j = T.findIndex((m, x) => !at2.includes(x) && okW(m[0].toLowerCase()));
+        if (j < 0 && KK) for (let x = 0; x < T.length && j < 0; x++) if (!at2.includes(x) && T[x][0].length > 1) { const r = await KK.trLook(T[x][0], tl, s).catch(() => null); if (r && !r.part && String(r.lem || "").toLowerCase() === w) j = x } if (j < 0) return null; at2.push(j) }
+      const x0 = Math.min(...at2), x1 = Math.max(...at2); return x1 - x0 <= B.length + 2 && x1 - x0 < T.length - 1 ? at(T[x0].index, T[x1].index + T[x1][0].length - T[x0].index) : null }
     const M = [...s.matchAll(TOKR)], hit = M.filter(m => m[0].toLowerCase() === b.toLowerCase()); if (hit.length === 1) return at(hit[0].index, hit[0][0].length); if (hit.length > 1) return null;
     const K = window.siteBkCore; if (!K) return null; const R = (await Promise.all(M.map(async m => { if (m[0].length < 3 || nrm(m[0]).slice(0, 1) !== nrm(b).slice(0, 1) && !/^ge|ge/.test(m[0])) return null; const r = await K.trLook(m[0], tl, s).catch(() => null); return r && !r.part && !r.name && r.lem === b ? m : null }))).filter(Boolean);
     return R.length === 1 ? at(R[0].index, R[0][0].length) : null;
