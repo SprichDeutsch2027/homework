@@ -16,6 +16,11 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...H, "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS", "Access-Control-Max-Age": "86400" } });
     if (req.method !== "GET" && req.method !== "HEAD") return no(405);
     const src = env.SRC || SRC, u = new URL(req.url), key = decodeURIComponent(u.pathname.slice(1));
+    if (!key && u.searchParams.has("size")) {      // сколько занято в R2: считаем не чаще раза в сутки (итог лежит там же), спрашивает .github/workflows/site-size.yml
+      let c = null; try { const o = await env.AUDIO.get("_size.json"); c = o && await o.json() } catch (e) { }
+      if (!c || Date.now() - c.at > 72e6) { let n = 0, b = 0, cur; do { const l = await env.AUDIO.list({ limit: 1000, cursor: cur }); l.objects.forEach(x => { n++; b += x.size }); cur = l.truncated ? l.cursor : "" } while (cur); c = { at: Date.now(), n, bytes: b, gb: Math.round(b / 1e7) / 100 }; await env.AUDIO.put("_size.json", JSON.stringify(c)) }
+      return new Response(JSON.stringify(c), { headers: { ...H, "Content-Type": "application/json", "Cache-Control": "no-store" } });
+    }
     if (!key) return new Response(JSON.stringify({ ok: true, r2: !!env.AUDIO, v: await version(src) }), { headers: { ...H, "Content-Type": "application/json", "Cache-Control": "no-store" } });
     if (!OK.test(key) || key.includes("..")) return no(404);
     const V = await version(src), rg = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get("Range") || ""), opt = () => rg && (rg[1] || rg[2]) ? { range: rg[1] ? { offset: +rg[1], ...(rg[2] ? { length: +rg[2] - +rg[1] + 1 } : {}) } : { suffix: +rg[2] } } : {};

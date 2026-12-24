@@ -47,3 +47,18 @@ jobs:
             num=$(gh issue list --state open --search "Размер сайта in:title" --json number -q '.[0].number')
             if [ -n "$num" ]; then gh issue comment "$num" --body-file report.md; gh issue edit "$num" --title "$title"; else gh issue create --title "$title" --body-file report.md; fi
           fi
+      # 24.12.2026, просьба преподавателя: «если затянет 5 ГБ — напиши мне». Бесплатно — 10 ГБ, дальше Cloudflare списывает с карты
+      - name: Хранилище озвучки (Cloudflare R2)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          U=$(jq -r '.u // ""' words/audio/host.json 2>/dev/null || true); [ -z "$U" ] && { echo "хранилище ещё не включено"; exit 0; }
+          J=$(curl -sS --max-time 120 "${U%/}/?size=1") || { echo "хранилище не ответило" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+          GB=$(echo "$J" | jq -r '.gb // empty'); [ -z "$GB" ] && { echo "нет ответа о размере: $J"; exit 0; }
+          echo "## Озвучка в R2: $GB ГБ из 10 бесплатных (записей $(echo "$J" | jq -r .n))" | tee r2.md >> "$GITHUB_STEP_SUMMARY"
+          if awk "BEGIN{exit !($GB >= 5)}"; then
+            title="⚠️ Озвучка в Cloudflare R2: $GB ГБ (бесплатно до 10 ГБ)"
+            printf '\n\nВы просили написать, когда хранилище дорастёт до 5 ГБ. Пока всё бесплатно; после 10 ГБ — 0,015 $ за каждый ГБ в месяц с карты Cloudflare. Можно убрать старые записи или оставить как есть.\n' >> r2.md
+            num=$(gh issue list --state open --search "Озвучка в Cloudflare R2 in:title" --json number -q '.[0].number')
+            if [ -n "$num" ]; then gh issue comment "$num" --body-file r2.md; gh issue edit "$num" --title "$title"; else gh issue create --title "$title" --body-file r2.md; fi
+          fi
