@@ -169,16 +169,31 @@ def take_batch(f, ver, tl, text, say, v, takes, extra, tries):
                     from lex import cut_tail
                     o[0] = cut_tail(o[0], o[1], tl_); o[3] = tl_[0]
         return out
-    cands = gen(nt); pers, rises, best = [], [], None
+    cands = gen(nt); pers, rises, best, allc = [], [], None, []
     def score(cs):
         nonlocal best
         for a, sr, n_try, cut in cs:
-            per = ver.per(text, a, sr); pers.append(round(per, 3))
+            per = ver.per(text, a, sr); pers.append(round(per, 3)); allc.append((per, a, sr, n_try, cut))
             if asks: rises.append(round(ver.last_rise, 1))
             if best is None or per < best[0] - 1e-9: best = (per, a, sr, n_try, cut)
     score(cands)
     if asks and extra and max(rises) < 2.0: score(gen(extra))
+    # 24.12 (запуск 12:20): TIE=1 — у фраз при равном PER (≤ лучший + 0,01; так у ≈ 40 % фраз с дублями) брать дубль, чей размах мелодики ближе к дикторам (TIE_RNG, по умолчанию 10,5 пт),
+    #   а не первый попавшийся: проверка, не выбирает ли отбор «ровные», безжизненные дубли.
+    if os.environ.get("TIE") == "1" and not word:
+        tied = [c for c in allc if c[0] <= best[0] + 0.01]
+        if len(tied) > 1:
+            tgt = float(os.environ.get("TIE_RNG", "10.5")); rs = [melody_range(c[1], c[2]) for c in tied]
+            k = min(range(len(tied)), key=lambda i: abs(rs[i] - tgt) if rs[i] == rs[i] else 99)
+            best = tied[k]; take_batch.last_rngs = [round(r, 1) for r in rs]
     return (*best, pers, rises)
+
+def melody_range(a, sr):
+    """Размах мелодики записи (полутоны, p90−p10 высоты по звонким кадрам), как rng в g3_prosody."""
+    import parselmouth
+    p = parselmouth.Sound(np.asarray(a, dtype="float64"), sampling_frequency=sr).to_pitch_ac(time_step=0.01, pitch_floor=70, pitch_ceiling=450).selected_array["frequency"]
+    p = p[p > 0]
+    return float(np.percentile(12 * np.log2(p / 100.0), 90) - np.percentile(12 * np.log2(p / 100.0), 10)) if len(p) > 10 else float("nan")
 
 def phrase_tail(a, sr, ver):
     """вдох или щелчок после паузы в конце ФРАЗЫ: отрезать, только если распознаватель без него слышит ровно те же звуки (23.12, тема 1: 2 из 98 фраз).
@@ -298,6 +313,7 @@ def main():
         if ver: meta[iid].update({"per": round(per, 3), "takes": pers})
         if ver and ver.wh: meta[iid]["judge_ok"] = ver.last_ok      # 24.12: последний проверенный дубль (не обязательно выбранный) — только для отладки
         if rises: meta[iid]["rises"] = rises
+        if getattr(take_batch, "last_rngs", None): meta[iid]["tie_rngs"] = take_batch.last_rngs; take_batch.last_rngs = None
         print(iid, meta[iid], flush=True)
         json.dump(meta, open(mp, "w"), ensure_ascii=False, indent=0)
     meta["_load_s"] = round(load, 1); json.dump(meta, open(mp, "w"), ensure_ascii=False, indent=0)
