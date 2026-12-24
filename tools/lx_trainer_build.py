@@ -176,3 +176,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# 24.12: исправленные вручную переводы предложений (tools/ex/tr_lx.txt) — после каждой сборки
+if __name__ == "__main__": import subprocess, sys as _s, os as _o; subprocess.run([_s.executable, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "lx_fix.py")])
