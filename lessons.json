@@ -10,7 +10,12 @@
 "part1": true,
 "part2": true,
 "part3": true,
-"sec": "goethe"
+"sec": "goethe",
+"read": {
+"t": "Zwei braune Mäntel",
+"a": 4,
+"v": 1
+}
 },
 {
 "slug": "de89_U12_A2_2026-12-24",

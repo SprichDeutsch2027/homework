@@ -162,5 +162,10 @@
  "nparts": 3,
  "sec": "goethe",
  "part2": true,
- "part3": true
+ "part3": true,
+ "read": {
+  "t": "Zwei braune Mäntel",
+  "a": 4,
+  "v": 1
+ }
 }
