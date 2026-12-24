@@ -108,6 +108,7 @@ jobs:
           THREADS: "4"
           TQDM_DISABLE: "1"
           TAKES: "3"
+          BATCH: "1"   # 24.12: дубли одной пачкой — на 17–24 % быстрее, качество то же (turbo 81 против 80 из 90 слов)
         run: |
           case "${{ needs.plan.outputs.words }}" in
             jdot) export DOT=qwen_cl JUDGE2=words TAKES_W=5 ;;        # слова: точка + судья, до 5 дублей
