@@ -1,5 +1,5 @@
 /* Sprich Deutsch · 🏔 Рівні A1 · A2 · B1 — німецька й англійська (24.12.2026, преподаватель: «чтоб у каждого была возможность пройти уровни А1–В1 на английском и немецком + выражения этих уровней»).
-   Страница — sprint.html (кнопки-горы на главной и полный экран #lv; адрес sprint.html?lv=A1&tl=en). Слова уровня — words/data/sprint/<язык>_<уровень>.json, к A1 входят и 300 слов «с нуля»;
+   Страница — sprint.html (кнопки-горы на главной и полный экран #lv; адрес sprint.html?lv=A1&tl=en; ?lv=1 — тот уровень, который открывали последним). Слова уровня — words/data/sprint/<язык>_<уровень>.json, к A1 входят и 300 слов «с нуля»;
    выражение — строка из двух и больше слов (кроме артикля и sich). Уровень поделён на станции по ~40 слов и выражений по порядку тем курса.
    Станция: ❄ разморозить (Thaw, свои примеры, игры) → ✓ перевірка (15 вопросов, 13 верных — все слова станции считаются знакомыми, вернутся на повторение). Уже знаешь — сразу перевірка.
    Экзамен уровня — 40 вопросов по всему уровню (слова, выражения, слух, предложения, вписать), 80 % — флаг на вершине и грамота. Прогресс — S.lx = {A1: {s: {станция: [лучший %, дата]}, e: [лучший %, дата]}} вместе со словами (sd_wd_<язык>, облако). */
@@ -77,7 +77,7 @@
   const bar = (back, extra) => `<div class="tb"><button class="x" type="button" data-a="${back}" aria-label="${t().close}">${back === "close" ? "✕" : "←"}</button>${extra || ""}</div>`;
   const segs = () => `<span class="seg">${LV.map(l => `<button type="button" data-l="${l}" class="${l === cur ? "on" : ""}" aria-pressed="${l === cur}">${l}</button>`).join("")}</span><span class="seg">${["de", "en"].map((x, i) => `<button type="button" data-tl="${x}" class="${x === C.tl() ? "on" : ""}" aria-pressed="${x === C.tl()}">${x === "de" ? "🇩🇪" : "🇬🇧"} ${t().lang[i]}</button>`).join("")}</span>`;
   async function open(lv, v) {
-    if (LV.includes(lv)) cur = lv; view = v || "map"; const e = shell(); e.hidden = false; document.documentElement.style.overflow = "hidden"; quiz = null; e.innerHTML = `<div class="in">${bar("close", segs())}<p class="tip">${t().load}</p></div>`; wire(null);
+    if (LV.includes(lv)) cur = lv; else if (LV.includes(C.LS("sd_lv_last"))) cur = C.LS("sd_lv_last"); C.LS("sd_lv_last", cur); view = v || "map"; const e = shell(); e.hidden = false; document.documentElement.style.overflow = "hidden"; quiz = null; e.innerHTML = `<div class="in">${bar("close", segs())}<p class="tip">${t().load}</p></div>`; wire(null);
     const tl = C.tl(), D = await data(cur, tl); if (e.hidden || tl !== C.tl()) return; if (!D) { e.querySelector(".tip").textContent = t().empty; return } draw(D, true);
   }
   function close() { if (!el) return; el.hidden = true; document.documentElement.style.overflow = ""; C.stop(); C.home() }

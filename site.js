@@ -2958,7 +2958,7 @@
     LR.px = []; const items = lrMy();
     const none = document.querySelector("#mylessons .mynone"); if (none) { const b = none.querySelector("button"); items.push({ ttl: lrTxt(none).replace(lrTxt(b), "").trim() || lrTxt(none), sub: "", links: b ? [{ t: lrTxt(b), href: lrPx(b) }] : [] }) }
     lrLsn("#mylessons").forEach(x => items.push(x));
-    const ICO = { train: "🧠", arch: "📦", goethe: "🎓", hw: "📚", retell: "🗣" };
+    const ICO = { train: "🧠", lvls: "🏔", arch: "📦", goethe: "🎓", hw: "📚", retell: "🗣" };
     document.querySelectorAll(".secs .sec").forEach(a => items.push({ ttl: (ICO[(a.querySelector("[data-ico]") || {}).dataset ? a.querySelector("[data-ico]").dataset.ico : ""] || "") + " " + lrTxt(a.querySelector("b")), sub: lrTxt(a.querySelector("small")), href: a.getAttribute("href"),
       act: a.getAttribute("href") === "#hw" ? () => { location.hash = "#hw" } : null }));
     return { label: L.home, items, ch: 1.2, info: `<p>${escH(lrTxt(hero && hero.querySelector("p")))}</p>` + (many ? `<p><a href="${escA(many.getAttribute("href"))}">${escH(lrTxt(many))}</a></p>` : "") };
