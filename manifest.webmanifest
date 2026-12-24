@@ -19,7 +19,7 @@
   ],
   "shortcuts": [
     { "name": "Тренажер", "url": "words/#/", "icons": [{ "src": "img/app/icon-192.png?v=2", "sizes": "192x192" }] },
-    { "name": "Граматика", "url": "words/#/gram", "icons": [{ "src": "img/app/icon-192.png?v=2", "sizes": "192x192" }] },
+    { "name": "Слова-спринт", "url": "sprint.html", "icons": [{ "src": "img/app/icon-192.png?v=2", "sizes": "192x192" }] },
     { "name": "Уроки", "url": "index.html#hw", "icons": [{ "src": "img/app/icon-192.png?v=2", "sizes": "192x192" }] },
     { "name": "Кошик", "url": "basket.html", "icons": [{ "src": "img/app/icon-192.png?v=2", "sizes": "192x192" }] }
   ]

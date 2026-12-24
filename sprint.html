@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="uk"><head><meta charset="utf-8"><!--sd-boot--><style>html.sd-wait body{opacity:0!important}html.sd-wait.sd-wbg{background:#E4EEF6!important}@media print{html.sd-wait body{opacity:1!important}}</style><script>(function(R){R.classList.add("sd-wait");if(!/[?&]embed=1\b/.test(location.search))R.classList.add("sd-wbg");var t=setTimeout(function(){R.classList.remove("sd-wait","sd-wbg")},2500);window.sdShow=function(){clearTimeout(t);R.classList.remove("sd-wait","sd-wbg")}})(document.documentElement)</script><!--/sd-boot--><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="uk"><head><meta charset="utf-8"><!--sd-boot--><style>html.sd-wait body{opacity:0!important}html.sd-wait.sd-wbg{background:#E4EEF6!important}@media print{html.sd-wait body{opacity:1!important}}.wlnk{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.wlnk :is(a,button){display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:13px;border:1px solid #D5DEE9;background:#fff;color:#22344C;font:600 15.5px/1.2 'Onest',system-ui,sans-serif;text-decoration:none;cursor:pointer}.wlnk :is(a,button):hover{border-color:#34507A}.wlnk i{display:grid}.wlnk svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.wlnk em{font-style:normal;color:#4F617A}.wlnk em:empty{display:none}
+</style><script>(function(R){R.classList.add("sd-wait");if(!/[?&]embed=1\b/.test(location.search))R.classList.add("sd-wbg");var t=setTimeout(function(){R.classList.remove("sd-wait","sd-wbg")},2500);window.sdShow=function(){clearTimeout(t);R.classList.remove("sd-wait","sd-wbg")}})(document.documentElement)</script><!--/sd-boot--><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#F4F5F9"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="img/app/favicon-32.png?v=2"><link rel="apple-touch-icon" href="img/app/apple-touch-icon.png?v=2"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Sprich"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Слова-спринт · Sprich Deutsch</title>
 <link rel="stylesheet" href="fonts/fonts.css?v=2">
@@ -86,6 +87,7 @@ input[type=date]{height:38px;border:1px solid var(--line);border-radius:12px;pad
 </head>
 <body><main data-nobk>
 <h1 id="h1">⚡ Слова-спринт</h1><p class="sub" id="sub"></p>
+<nav class="wlnk" aria-label="Мої слова" data-ru-aria="Мои слова"><a href="wortschatz.html"><i data-ico="voc"></i><span data-ru="Мой запас">Мій запас</span></a><a href="basket.html"><i data-ico="basket"></i><span data-ru="Корзинка">Кошик</span><em id="wlB"></em></a><button type="button" id="wlC"><i data-ico="user"></i><span data-ru="Мой кабинет">Мій кабінет</span></button></nav>
 <div class="card row" id="cfg"></div>
 <section class="card lvm" id="lvls" hidden></section>
 <section class="card xmc" id="xmas" hidden></section>
@@ -100,6 +102,9 @@ input[type=date]{height:38px;border:1px solid var(--line);border-radius:12px;pad
 <section id="run" hidden aria-live="polite" data-nobk><div class="rtop"><button class="x" id="rx" type="button" aria-label="×">✕</button><div class="rprog"><i id="rp"></i></div><div class="rcnt" id="rc"></div></div><div class="stage" id="stage"></div></section>
 <script src="site.js?v=108" defer></script>
 <script src="say.js?v=1" defer></script>
+<script>/* 24.12: «Мой запас», «Корзинка» и кабинет — и здесь, а не только под значком ученика */
+document.addEventListener("DOMContentLoaded",()=>{const c=()=>{try{const n=(JSON.parse(localStorage.getItem("sd_saved")||"[]")||[]).length+(JSON.parse(localStorage.getItem("sd_basket")||"[]")||[]).length;document.getElementById("wlB").textContent=n||""}catch(e){}};c();addEventListener("sd-acc-data",c);
+document.getElementById("wlC").onclick=()=>window.siteCab&&window.siteCab.open()})</script>
 <script src="thaw-games.js?v=2" defer></script>
 <script src="thaw-games2.js?v=1" defer></script>
 <script src="thaw.js?v=5" defer></script>

@@ -448,7 +448,7 @@
   function ringCard(c) {
     if (!c || !window.SDR) return; const back = c.parentElement; let busy = false;
     const fit = () => { if (busy || !back.isConnected) return; busy = true; try {
-      const W = innerWidth, H = innerHeight; if (W < 760 || H < 520) { back.classList.remove("ring"); c.style.cssText = ""; busy = false; return }
+      const W = innerWidth, H = innerHeight; if (W < 760 || H < 520 || LS("sd_std") === "1") { back.classList.remove("ring"); c.style.cssText = ""; busy = false; return }
       back.classList.add("ring"); const band = SDR.bandFor(H), R = Math.round(Math.min(H / 2 - band - 6, W / 2 - band - 110, 360)), cx = W / 2, cy = H / 2, O2 = R + band + 160;
       let art = back.querySelector(".mt-rart"); if (!art) { art = document.createElement("div"); art.className = "mt-rart"; art.innerHTML = "<div></div><div></div><svg class=\"mt-rlab\"></svg><div class=\"mt-rrim\"></div><div class=\"mt-rpop\" hidden></div>"; back.insertBefore(art, c) }
       const key = [W, H].join("|"); if (art._k !== key) { art._k = key; const [b0, b1] = SDR.art(R, R, O2, O2, band); art.children[0].innerHTML = b0; art.children[1].innerHTML = b1 }
@@ -1622,7 +1622,9 @@
      (ноутбук 16 : 9, телефон или планшет «стоя» 3 : 4); видео заполняет окно (object-fit: cover), лишнее по краям обрезается. Раньше высота окна шла за камерой собеседника. */
   const vr = () => VR;
   /* ⭕ 12.12: частина уроку в режимі «круг» (play.js, window.sdRing у рамці) — вікна стають угорі кола, на його «плечах»: викладач ліворуч, учень праворуч */
-  const ringGeo = () => { try { const r = frame.contentWindow && frame.contentWindow.sdRing; return r && r.on && r.R > 100 ? r : null } catch (e) { return null } };
+  /* ▭ 24.12: стандартный вид сайта (sd_std, site.js): окна — всегда рядом вверху посередине; страница начинается под ними (sdRingTop → std.js / site.css) */
+  const stdGeo = () => { try { const w = frame.contentWindow; return w && w.sdStdOn ? { on: true, std: 1, vin: false, vk: 0, R: 1, Rx: 1, cx: innerWidth / 2, cy: innerHeight / 2 } : null } catch (e) { return null } };
+  const ringGeo = () => { const q = stdGeo(); if (q) return q; try { const r = frame.contentWindow && frame.contentWindow.sdRing; return r && r.on && r.R > 100 ? r : null } catch (e) { return null } };
   /* v2 (12.12): два небольших окна рядом вверху посередине (размер — кнопкой «размер» / двойным касанием: s / m / l), круг урока — ниже них:
      высота полосы видео уходит в рамку (window.sdRingTop + событие «mt:top»), и play.js опускает круг, чтобы видео не закрывало упражнение. */
   const RING_W = { s: 200, m: 260, l: 330 };          // 13.12: окна видео в полтора-два раза больше (преподаватель) — круг раздвигает надпись раздела и кнопки ободка
@@ -1632,6 +1634,7 @@
     const rT = vr($(".mt-rem video", d), 3 / 4), rM = vr($(".mt-me video", d), 3 / 4), rL = T_ ? rM : rT, rR = T_ ? rT : rM;
     let w = RING_W[S.size] || RING_W.m; const hOf = (r, ww) => Math.round(Math.min(ww * r, innerHeight * .3));
     while (w > 110 && 2 * w + gap > W - 40) w -= 10;
+    if (rg.std) w = Math.min(w, Math.max(150, Math.floor((W - 560) / 2)));                    // по бокам от окон — меню и значок ученика
     let fr = { left: 0, top: 0 }; try { fr = frame.getBoundingClientRect() } catch (e) { }
     /* 13.12: сцена (по одному пункту в середине круга) — окна рядом в верхней части круга, целиком внутри ободка;
        не влезают своим размером — уменьшаем, пока нижний край выше середины верхней половины круга.
@@ -1639,7 +1642,7 @@
     /* 14.12: окна — всегда внутри круга, вверху (любое упражнение, не только сцена) и крупнее: варианты от больших к меньшим
        (нижний край — не ниже cy − f·R); play.js берёт самый крупный, с которым упражнение вписывается (sdRing.vk), и сообщает номер */
     const IC = [];
-    { const m = 12, Ai = rg.Rx - m, Bi = rg.R - m, cx = fr.left + rg.cx, cy = fr.top + rg.cy, hIn = (r, ww) => Math.round(Math.min(ww * r, innerHeight * .3)), wMax = Math.round(w * 1.3);
+    if (!rg.std) { const m = 12, Ai = rg.Rx - m, Bi = rg.R - m, cx = fr.left + rg.cx, cy = fr.top + rg.cy, hIn = (r, ww) => Math.round(Math.min(ww * r, innerHeight * .3)), wMax = Math.round(w * 1.3);
       for (const f of [.04, .14, .26, .38]) for (let ww = wMax; ww >= 120; ww -= 6) { const k = (ww + gap / 2) / Ai; if (k >= .96) continue;
         const yT = Math.round(cy - Bi * Math.sqrt(1 - k * k) + 6), hL = hIn(rL, ww), hR = hIn(rR, ww);
         if (yT + Math.max(hL, hR) <= cy - rg.R * f) { if (!IC.length || IC[IC.length - 1].w - ww >= 12) IC.push({ w: ww, y: yT, mid: cx, hL, hR }); break } } }
@@ -1652,7 +1655,7 @@
     d.classList.toggle("in", P === inn);
     try { const fw = frame.contentWindow, oT = Math.round(out.y + Math.max(out.hL, out.hR) + 8 - fr.top), iT = inn ? Math.round(inn.y + Math.max(inn.hL, inn.hR) + 8 - fr.top) : 0, oW = 2 * out.w + gap, iW = inn ? 2 * inn.w + gap : 0;
       const iC = IC.map(c => Math.round(c.y + Math.max(c.hL, c.hR) + 8 - fr.top) + ":" + (2 * c.w + gap)).join(",");
-      if (fw && (fw.sdRingTop !== oT || fw.sdRingTopW !== oW || (fw.sdRingInTop || 0) !== iT || (fw.sdRingInW || 0) !== iW || (fw.sdRingInC || "") !== iC)) { fw.sdRingTop = oT; fw.sdRingTopW = oW; fw.sdRingInTop = iT; fw.sdRingInW = iW; fw.sdRingInC = iC; fw.document.dispatchEvent(new CustomEvent("mt:top")) } } catch (e) { }
+      if (fw && (fw.sdRingTop !== oT || fw.sdRingTopW !== oW || (fw.sdRingInTop || 0) !== iT || (fw.sdRingInW || 0) !== iW || (fw.sdRingInC || "") !== iC)) { fw.sdRingTop = oT; fw.sdRingTopW = oW; fw.sdRingInTop = iT; fw.sdRingInW = iW; fw.sdRingInC = iC; fw.document.documentElement.style.setProperty("--sd-vband", oT + "px"); fw.document.dispatchEvent(new CustomEvent("mt:top")) } } catch (e) { }
     return true;
   }
   function sideUpd(d) {                                                // true — вигляд «обабіч» увімкнено і розставлено

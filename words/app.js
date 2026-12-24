@@ -1824,6 +1824,7 @@ function viewStart() {
     $("#nm").onkeydown = e => { if (e.key === "Enter") $("#go").click() };
     $("#go").onclick = async () => {
       const n = acc ? acc.nick : nickNorm($("#nm").value), msg = $("#msg");
+      if (!acc && window.siteNickTaken && window.siteNickTaken(n)) { msg.textContent = l1 === "ru" ? "Это ник преподавателя — выбери другой" : "Це нік викладача — обери інший"; return }      // 24.12: ник Slava — только у преподавателя, после входа
       if (!n) { msg.textContent = T().nameNeed; return }
       const local = load(n, tl);
       if (local) return open(local);

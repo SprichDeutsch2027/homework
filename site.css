@@ -48,7 +48,7 @@
 .sb-dock[data-fit="3"] .sb-tab:not(.on) span{display:none}
 .sb-dock[data-fit="3"] .sb-tab{padding:0 11px}
 @media(max-width:1360px){.sb-tab:not(.on) span{display:none}.sb-tab{padding:0 11px}}
-@media(max-width:480px){.sb-tab[data-k=stats],.sb-tab[data-k=notes],.sb-tab[data-k=meet],.sb-tab[data-k=voc]{display:none}.sb-tab.on span{display:none}.sb-tab.on{padding:0 10px}}
+@media(max-width:480px){.sb-tab.on{padding:0 10px}}
 @media(max-width:880px){.sitebar{padding:9px 9px 5px}.sb-dock{padding:4px 5px;gap:0}.sb-brand{padding:0 4px 0 8px}
   .sb-tabs{justify-content:space-between;gap:0}.sb-tab{padding:0 10px;height:42px}.sb-tab:not(.on) span{display:none}}
 @media(max-width:420px){.sb-brand{display:none}.sb-tab{padding:0 8px}.sb-tab.on{padding:0 10px}}
@@ -1058,3 +1058,66 @@ html:not([data-theme=dark]) body[data-key^="b2t-"] :is(.pill,.card h3 .let){back
 .sd-nahtb svg{width:56px;height:56px;flex:none}.sd-nahtb .g{stroke-dasharray:80;animation:sd-naht 3.4s ease-in-out infinite}@keyframes sd-naht{0%{stroke-dashoffset:80}45%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-80}}
 .sd-nahtb span{flex:1;min-width:0}.sd-nahtb b{display:block;font-size:17.5px;line-height:1.25;font-weight:700}.sd-nahtb small{color:#5A5136;font-size:14.5px}.sd-nahtb i{font-style:normal;font-size:22px;color:#8A5B00}
 @media(prefers-reduced-motion:reduce){.sd-nahtb .g{animation:none;stroke-dasharray:none}}
+/* ▭ 24.12: стандартный вид (html.sd-std, site.js stdUpd): меню — ровной полосой сверху, обычный шрифт вместо мелка, страницы — листами. Раскладка урока — std.js */
+@media screen{
+html.sd-std{--sd-kid:"Onest",system-ui,sans-serif}
+html.sd-std .sitebar{position:sticky;top:0;padding:8px 14px!important}
+html.sd-std.sd-stdl .sitebar{position:fixed;left:0;right:0}
+html.sd-std .sitebar .sb-dock{max-width:none;height:48px;padding:0 6px 0 12px;border-radius:14px;background:rgba(255,255,255,.9);border:1px solid rgba(150,170,195,.45);box-shadow:0 10px 26px -20px rgba(27,42,68,.7);gap:6px}
+html.sd-std .sitebar :is(.cr-dock,.cr-on,.sx-garland){display:none!important}
+html.sd-std .sitebar .sb-tabs{justify-content:flex-start;margin-left:10px;gap:2px}
+html.sd-std .sitebar .sb-tab{height:36px;border-radius:10px;font-weight:600;font-size:15px;color:#3D5068!important}
+html.sd-std .sitebar .sb-tab span{display:inline!important}html.sd-std .sitebar .sb-tab>span::after{display:none!important}
+html.sd-std .sitebar .sb-tab svg{stroke:currentColor;stroke-width:1.9;width:20px;height:20px}
+html.sd-std .sitebar .sb-tab:hover{background:#EEF3F8}html.sd-std .sitebar .sb-tab.on{background:#34507A;color:#fff!important}
+html.sd-std .sitebar :is(.sb-acc,.sb-wd,.sb-mn,.sb-std){height:36px;border-radius:10px!important;border:1px solid #D5DEE9!important;margin-left:0}
+html.sd-std .sitebar .sb-wd{animation:none}html.sd-std .sitebar .sb-wd::before{display:none}
+html.sd-std.sd-inmeet .sitebar .sb-tab:not(.on) span{display:none!important}
+html.sd-std body{padding-left:0!important;padding-right:0!important}
+html.sd-std .sd-doodles,html.sd-std .sx-fir{display:none!important}
+html.sd-std .sx-snow{z-index:0!important}html.sd-std main{position:relative;z-index:1}
+html.sd-std [data-cr=rb] .crl{color:#22344C!important;transform:none!important}
+html.sd-std:is([data-sec=basket],[data-sec=notes],[data-sec=stats],[data-sec=retell],[data-sec=voc]) main{max-width:980px}
+html.sd-std.sd-inmeet:not(.sd-stdl) body{padding-top:var(--sd-vband,0px)}
+html.sd-std .snp{top:70px}
+html.sd-std :is(.sec b,.st-face b,.lgrp h3,.my h3){font-family:'Onest',system-ui,sans-serif!important;letter-spacing:0!important}
+}
+.sb-std{position:relative;flex:none;display:grid;place-items:center;width:36px;height:36px;margin-left:6px;padding:0;border-radius:50%;border:1.6px solid #C3C8D6;background:#fff;color:#3D5068;cursor:pointer}
+.sb-std svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.sb-std b{display:none}
+.sb-std:hover{border-color:#34507A;background:#EEF3F8}.sb-std:focus-visible{outline:2px solid #34507A;outline-offset:2px}
+@media(max-width:899px){.sb-std{display:none}}
+html.sd-orb .sitebar .sb-std[data-gs^="o"]>b{position:absolute!important;display:block!important;top:50%;transform:translateY(-50%);white-space:nowrap;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.97);border:1px solid #D5DEE9;color:#22344C;font:600 13px/1.2 "Onest",system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .15s}
+html.sd-orb .sitebar .sb-std[data-gs^="o"]:hover>b,html.sd-orb .sitebar .sb-std[data-gs^="o"]:focus-visible>b{opacity:1}
+@media print{.sb-std{display:none!important}}
+.arr-open{pointer-events:auto;margin-top:10px;height:46px;padding:0 24px;border:0;border-radius:999px;background:linear-gradient(#4C77A6,#2F5784);color:#fff;font:650 17px/1 "Onest",system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 16px -8px rgba(20,45,80,.7)}
+.arr-open:hover{filter:brightness(1.1)}.arr-open:focus-visible{outline:3px solid #9DB7D8;outline-offset:2px}
+
+/* 24.12: в меню осталось 4–5 разделов — на телефоне у каждого значка есть подпись, на планшете подписи не прячутся */
+@media screen and (min-width:640px) and (max-width:1360px){.sb-dock:not([data-fit="3"]) .sb-tab:not(.on) span{display:inline}}
+@media screen and (max-width:639px){
+.sitebar{padding:8px 8px 6px}.sb-dock{padding:4px 8px;gap:2px;height:58px;border-radius:20px}
+.sb-tabs{flex:1;justify-content:space-around;gap:0}
+.sb-tab,.sb-tab.on{flex-direction:column;justify-content:center;gap:2px;height:50px;padding:0 5px;min-width:0}
+.sb-dock[data-fit] .sb-tab span,.sb-dock[data-fit] .sb-tab.on span{display:block!important;font:600 11.5px/1.1 "Onest",system-ui,sans-serif;letter-spacing:-.01em}
+.sb-dock .sb-tab span::after{display:none!important}
+.sb-tab svg{width:21px;height:21px}
+.sb-dock:has(.sb-tab[data-k=meet]) .sb-tab span{font-size:10.5px!important}
+.sb-brand{display:none}
+.sb-acc b{display:none}.sb-acc,.sb-wd,.sb-mn{height:40px!important;width:40px!important;padding:0!important;justify-content:center;margin-left:3px!important}
+}
+/* телефон: упражнение на всю ширину — без отступа слева под номером упражнения */
+@media screen and (max-width:639px){
+html .page{padding-left:12px;padding-right:12px}
+.page .ex .task,.page .ex .it,.page .ex .match,.page .ex .reading{margin-left:0}
+.page .ex .side{margin-left:0}
+.page .ex .gap.l{display:block;width:100%!important;min-height:44px;box-sizing:border-box;margin:6px 0 4px}
+.page .ex .gap.l+.sd-va-b{margin-top:2px}
+}
+@media screen and (max-width:639px){
+.sb-dock:has(.sb-mn):has(.sb-tab[data-k=meet]) .sb-tab span{display:none!important}
+html.gm .sguide:not(.open){display:none!important}   /* помощник в углу закрывал кнопку «Дальше» */
+}
+.arr-cap{translate:0 calc(-50% + 34px)}
+.arr-cap .arr-lkc{pointer-events:auto;justify-content:center;gap:8px;margin-top:12px;max-width:100%}
+.arr-cap .arr-lkc a{padding:9px 15px;font-size:15px}
+html.gm-ring .sitebar .sb-mn{display:none!important}   /* в круге пометки — под ✎ на ободке */

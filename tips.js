@@ -25,7 +25,7 @@
 
   const st = document.createElement("style"); st.id = "sd-tp-css";
   st.textContent = `.sd-tp{position:fixed;left:0;top:0;width:0;height:0;z-index:870}
-html:not(.sd-orb) .sd-tp,html:not(.sd-orb) .sd-tp-pop{display:none!important}
+html:not(.sd-orb):not(.sd-std) .sd-tp,html:not(.sd-orb):not(.sd-std) .sd-tp-pop{display:none!important}
 .sd-tp-b{position:fixed;transform:translate(-50%,-50%);width:28px;height:28px;padding:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;
  background:radial-gradient(circle at 50% 32%,#FFFFFF,#E6ECF3);border:1px solid rgba(120,142,170,.55);box-shadow:0 1px 0 #fff inset,0 3px 7px -3px rgba(20,35,60,.45);
  font:700 9.5px/1 "Onest",system-ui,sans-serif;color:#2C4566;letter-spacing:-.02em;transition:transform .15s,box-shadow .15s,background .15s;white-space:nowrap;overflow:hidden}
@@ -71,11 +71,18 @@ html:not(.sd-orb) .sd-tp,html:not(.sd-orb) .sd-tp-pop{display:none!important}
   (document.head || document.documentElement).appendChild(st);
 
   const box = document.createElement("div"); box.className = "sd-tp"; box.setAttribute("role", "toolbar");
+  /* ▭ 24.12: стандартный вид — значки таблиц стоят в боковых колонках (std.js): A1 — в левой (box), A2 и выше — в правой (box2) */
+  const box2 = box.cloneNode(false), BX = [box, box2], onBox = (ev, fn) => BX.forEach(b => b.addEventListener(ev, fn));
   let pop = null, tip = null, G = null, items = [], key = "", openId = "";
-  function mount() { if (!box.parentNode) document.body.appendChild(box) }
+  function mount() {
+    if (G && G.std) { if (box.parentNode !== G.std.l) G.std.l.appendChild(box); if (box2.parentNode !== G.std.r) G.std.r.appendChild(box2); return }
+    if (box.parentNode !== document.body) document.body.appendChild(box); if (box2.parentNode) { box.append(...box2.children); box2.remove() } }
+  function placeStd() { const vis = items.filter(shown); shownKey = vis.map(x => x.id).join();
+    items.forEach(x => { const l = x.lv === "A1", b = x.btn, to = l ? box : box2; if (b.parentNode !== to) to.appendChild(b); b.hidden = !shown(x); b.style.left = b.style.top = ""; b.dataset.sd = l ? "l" : "r" }) }
 
   /* раскладка: A1 — слева, A2 — справа, вокруг экватора; только видимая часть ободка (верх и низ среднего ободка могут уходить за экран, окна видео сверху) */
   function place(g) {
+    if (g.std) return placeStd();
     const o = window.SDR.orb(g.R, g.band), r = o.tm, H = innerHeight, W = innerWidth, top = Math.max(16, (g.top || 0) + 18);
     const vis = items.filter(shown); shownKey = vis.map(x => x.id).join(); items.forEach(x => { if (!shown(x)) x.btn.hidden = true });
     const yOk = y => y > top && y < H - 16, side = { l: vis.filter(x => x.lv === "A1"), r: vis.filter(x => x.lv !== "A1") };
@@ -122,17 +129,17 @@ html:not(.sd-orb) .sd-tp,html:not(.sd-orb) .sd-tp-pop{display:none!important}
     hintPaint();
   }
   async function lay(g) {
-    G = g || null; if (!g || !window.SDR || !window.SDR.orb) { popClose(); box.hidden = true; return }
-    const t = tl(), k = t + "|" + lang(); mount(); box.hidden = false;
+    G = g || null; if (!g || (!g.std && (!window.SDR || !window.SDR.orb))) { popClose(); BX.forEach(b => { b.hidden = true }); return }
+    const t = tl(), k = t + "|" + lang(); mount(); BX.forEach(b => { b.hidden = false });
     if (k !== key) { key = k; popClose(); const list = await data(t); if (key !== k) return; build(list) }
     if (G) place(G); if (pop && openId) popPlace();
   }
 
   /* подпись при наведении */
-  box.addEventListener("pointerover", e => { const b = e.target.closest(".sd-tp-b"); if (!b || b.classList.contains("on")) return; const x = items.find(y => y.btn === b); if (!x) return;
+  onBox("pointerover", e => { const b = e.target.closest(".sd-tp-b"); if (!b || b.classList.contains("on")) return; const x = items.find(y => y.btn === b); if (!x) return;
     if (!tip) { tip = document.createElement("div"); tip.className = "sd-tp-tip"; document.body.appendChild(tip) }
     tip.textContent = (lang() === "ru" ? x.ru : x.uk); const r = b.getBoundingClientRect(); tip.style.left = (r.left + r.width / 2) + "px"; tip.style.top = r.top + "px"; tip.hidden = false });
-  box.addEventListener("pointerout", e => { if (tip && e.target.closest(".sd-tp-b")) tip.hidden = true });
+  onBox("pointerout", e => { if (tip && e.target.closest(".sd-tp-b")) tip.hidden = true });
 
   /* 17.12: какую таблицу открыли на уроке (ev "tipopen") — в журнал урока на Mac (только у преподавателя в видеоуроке) */
   const kbox = o => { try { const b = window.parent !== window && window.parent.sdBox; if (b && b.on && b.on()) b.ev(Object.assign({ t: Date.now(), page: location.pathname.split("/").slice(-2).join("/") }, o)) } catch (e) { } };
@@ -157,6 +164,11 @@ html:not(.sd-orb) .sd-tp,html:not(.sd-orb) .sd-tp-pop{display:none!important}
   /* табличка — вне круга: к краю экрана со стороны значка; бумагу круга (радиус R) не задевает, пока места хватает */
   function popPlace() {
     const x = items.find(y => y.id === openId); if (!pop || !x || !G) return;
+    if (G.std) {                       // стандартный вид: поверх своей колонки, на лист упражнения заходит, только если таблице не хватает ширины
+      const L_ = x.btn.dataset.sd === "l", pg = document.querySelector(".page"), r = pg ? pg.getBoundingClientRect() : { left: innerWidth * .25, right: innerWidth * .75 }, room = (L_ ? r.left : innerWidth - r.right) - 20;
+      pop.style.maxWidth = Math.max(300, Math.floor(room)) + "px"; if (pop.scrollWidth > pop.clientWidth + 2) pop.style.maxWidth = "min(520px,60vw)";
+      const b0 = x.btn.getBoundingClientRect(), h0 = pop.offsetHeight, w0 = pop.offsetWidth; pop.style.left = Math.round(L_ ? 10 : innerWidth - 10 - w0) + "px";
+      pop.style.top = Math.round(b0.top - h0 - 10 > 64 ? b0.top - h0 - 10 : Math.max(64, Math.min(innerHeight - h0 - 10, b0.bottom + 10))) + "px"; return }
     const b = x.btn.getBoundingClientRect(), W = innerWidth, H = innerHeight, bx = b.left + b.width / 2, by = b.top + b.height / 2, left = x.btn.dataset.sd === "l";
     const paper = (y0, y1) => { const far = Math.min(Math.abs(y0 - G.cy), Math.abs(y1 - G.cy)), k = y0 < G.cy && y1 > G.cy ? 0 : far; return k >= G.R ? 0 : Math.sqrt(G.R * G.R - k * k) };
     /* ширина — сколько есть снаружи бумаги (не уже 250 px; таблица переносит строки) */
@@ -169,12 +181,12 @@ html:not(.sd-orb) .sd-tp,html:not(.sd-orb) .sd-tp-pop{display:none!important}
     if (left) { if (X < 10) X = 10; if (X + w > G.cx - half && 10 + w <= G.cx - half) X = G.cx - half - w } else { if (X + w > W - 10) X = W - 10 - w; if (X < G.cx + half && G.cx + half + w <= W - 10) X = G.cx + half }
     X = Math.max(10, Math.min(W - 10 - w, X)); pop.style.left = Math.round(X) + "px"; pop.style.top = Math.round(y) + "px";
   }
-  box.addEventListener("click", e => { const b = e.target.closest(".sd-tp-b"); if (!b) return; const x = items.find(y => y.btn === b); if (!x) return;
+  onBox("click", e => { const b = e.target.closest(".sd-tp-b"); if (!b) return; const x = items.find(y => y.btn === b); if (!x) return;
     if (openId === x.id) popClose(); else popOpen(x) });
-  document.addEventListener("pointerdown", e => { if (pop && !pop.contains(e.target) && !box.contains(e.target)) popClose() }, true);
+  document.addEventListener("pointerdown", e => { if (pop && !pop.contains(e.target) && !BX.some(b => b.contains(e.target))) popClose() }, true);
   document.addEventListener("keydown", e => { if (e.key === "Escape" && pop) popClose() });
   addEventListener("resize", () => { if (pop) popPlace() });
 
   window.sdTips = { lay, close: popClose, hint, exStart, st: () => ({ err: [...ERR].map(([id, e]) => [id, e.n]), red: [...RED.keys()] }), list: () => items.map(x => ({ id: x.id, g: x.g, lv: x.lv, hidden: x.btn.hidden })), data: t => data(t || tl()) };
-  if (window.sdOrbGeo) lay(window.sdOrbGeo);
+  if (window.sdOrbGeo || window.sdStdGeo) lay(window.sdOrbGeo || window.sdStdGeo);
 })();

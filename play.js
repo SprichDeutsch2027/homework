@@ -19,14 +19,14 @@
   const lang = () => { try { if (window.siteLang) { const l = window.siteLang(); if (l === "uk" || l === "ru") return l } } catch (e) { }
     return document.documentElement.lang === "uk" ? "uk" : "ru" };
   const TT = {
-    ru: { more: "Дальше", part: "Часть", menu: "Упражнения части", done: "Готово", did: "Сделано — дальше", skip: "Пропустить", back: "Назад", sheet: "📄 Лист", game: "🎮 Режим игры",
+    ru: { more: "Дальше", part: "Часть", menu: "Упражнения части", done: "Готово", did: "Сделано — дальше", skip: "Пропустить", back: "Назад", sheet: "📄 Лист", game: "По одному упражнению",
       of: (d, n) => `${d} из ${n}`, left: n => `ещё ${n}`, fin: "Часть пройдена!", finSome: (d, n) => `Сделано ${d} из ${n} упражнений`, toSkipped: n => `Вернуться к пропущенным (${n})`,
       hwFin: "Всё сделано — осталось отправить", again: "Пройти заново", lessonPage: "Страница урока", flipAll: "Перевернуть все", flipHint: "Нажми на карточку — увидишь перевод и пример.",
       swipe: "Тяни карточку вправо или влево — или нажми кнопку.", deckAgain: "🃏 Карточками ещё раз", rec: "Запиши себя", recStop: "Стоп", noMic: "Нет доступа к микрофону — разреши его в браузере.",
       take: "Запись", goal: "цель: 40–60 секунд", said: "сказано", side: "твоя сторона", pro: "ЗА", con: "ПРОТИВ", say: "Послушать", memo: "📌 Правило урока", close: "Закрыть",
       agree: ["совсем нет", "полностью"], cur: "сейчас здесь", tap: "Выбери упражнение", go: "Перейти",
       hwSend: "📤 Отправить преподавателю", hwBusy: "Отправляю…", hwOk: "✓ Отправлено", hwRetry: "📤 Попробовать ещё раз", hwToSend: "Открыть раздел «Отправить»", hwRemind: "Домашка ещё не у преподавателя — нажми кнопку ниже.", waitT: "Уже перелистнули — сначала ответьте или подождите несколько секунд" },
-    uk: { more: "Далі", part: "Частина", menu: "Вправи частини", done: "Готово", did: "Зроблено — далі", skip: "Пропустити", back: "Назад", sheet: "📄 Аркуш", game: "🎮 Режим гри",
+    uk: { more: "Далі", part: "Частина", menu: "Вправи частини", done: "Готово", did: "Зроблено — далі", skip: "Пропустити", back: "Назад", sheet: "📄 Аркуш", game: "По одній вправі",
       of: (d, n) => `${d} з ${n}`, left: n => `ще ${n}`, fin: "Частину пройдено!", finSome: (d, n) => `Зроблено ${d} з ${n} вправ`, toSkipped: n => `Повернутися до пропущених (${n})`,
       hwFin: "Усе зроблено — залишилося надіслати", again: "Пройти знову", lessonPage: "Сторінка уроку", flipAll: "Перевернути всі", flipHint: "Натисни на картку — побачиш переклад і приклад.",
       swipe: "Тягни картку вправо чи вліво — або натисни кнопку.", deckAgain: "🃏 Картками ще раз", rec: "Запиши себе", recStop: "Стоп", noMic: "Немає доступу до мікрофона — дозволь його в браузері.",
@@ -142,8 +142,8 @@
     ON = !!on; if (!remote) LSs("sd_gm", ON ? "1" : "0");
     document.documentElement.classList.toggle("gm", ON);
     if (ON) { if (pill.parentNode) pill.remove(); document.body.appendChild(bar); render(cur, 0); window.scrollTo(0, 0) }
-    else { if (bar.parentNode) bar.remove(); head.remove(); G.forEach(g => g.els.forEach(e => e.classList.remove("gm-show", "gm-card"))); recStopAll(); document.body.appendChild(pill); ringOff() }
-    gmPush();
+    else { if (bar.parentNode) bar.remove(); head.remove(); G.forEach(g => g.els.forEach(e => e.classList.remove("gm-show", "gm-card"))); recStopAll(); document.body.appendChild(pill); ringOff(); popHide() }
+    stdTick(); gmPush();
   }
 
   function render(i) {
@@ -157,11 +157,12 @@
     page.insertBefore(head, g.els[0]);
     enhance(g); if (g.mir) mirOff(g);
     g.ck = (S.ck && +S.ck[i]) || 0; g.ckK = undefined; g.pi = null; g.piSent = null; if (typeof popHide === "function") popHide();      // 16.12: при каждом входе своё деление сообщается заново (иначе у собеседника 4 пары на странице, у меня 2)
-    upd(); gmPush(!stAfter); ringFit(true); try { khEx(g) } catch (e) { }          // 15.12: своя смена упражнения уходит всегда (не глушится «тишиной» после чужого сообщения — иначе собеседник оставался на старом)          // 15.12: таблички тем упражнения (Sprich-Kern)
+    upd(); gmPush(!stAfter); ringFit(true); stdTick(); try { khEx(g) } catch (e) { }          // 15.12: своя смена упражнения уходит всегда (не глушится «тишиной» после чужого сообщения — иначе собеседник оставался на старом)          // 15.12: таблички тем упражнения (Sprich-Kern)
     if (stAfter) { const x = stAfter; stAfter = null; if (+x.cur === i) alignSt(x) }
   }
   function scrollToCard() {
     if (RG.on) return;
+    if (STDON()) return window.scrollTo(0, 0);
     const y = head.getBoundingClientRect().top + window.scrollY - 112;
     if (Math.abs(window.scrollY - Math.max(0, y)) > 4) window.scrollTo({ top: Math.max(0, y), behavior: "auto" });
   }
@@ -200,7 +201,9 @@
   const navEl = document.createElement("nav"); navEl.className = "sd-gm-nav"; navEl.setAttribute("aria-label", T.menu);
   const ckEl = document.createElement("div"); ckEl.className = "sd-gm-ck";
   let RG = { on: false }, rgT = 0, rgBusy = false, rgNat = 0, rgPend = false, rot = 0, rgQ = 1, rgZ = 1;
-  const ringWant = () => ON && !(G[cur] && (G[cur].sheet || G[cur].noRing === innerWidth + "x" + innerHeight)) && innerWidth >= 960 && innerHeight >= 600 && !(window.matchMedia && matchMedia("print").matches);
+  const STDF = () => { try { return localStorage.getItem("sd_std") === "1" } catch (e) { return false } };      // ▭ 24.12: стандартный вид — без круга (std.js)
+  const STDON = () => ON && !RG.on && !!window.sdStdOn;
+  const ringWant = () => ON && !STDF() && !(G[cur] && (G[cur].sheet || G[cur].noRing === innerWidth + "x" + innerHeight)) && innerWidth >= 960 && innerHeight >= 600 && !(window.matchMedia && matchMedia("print").matches);
   /* 14.12: окна видео — всегда внутри круга, вверху (любое упражнение); meet.js даёт варианты размера sdRingInC «низ окон:ширина,…» от больших к меньшим,
      упражнение берёт самый крупный, с которым вписывается (g.vk → sdRing.vk) */
   const vidC = () => { const s = IN_MEET && typeof window.sdRingInC === "string" ? window.sdRingInC : ""; return s ? s.split(",").map(x => x.split(":").map(Number)).filter(x => x[0] > 0) : [] };
@@ -497,7 +500,7 @@
   });
   function popHide() { popEl.hidden = true; popEl._b = null; popEl._key = ""; popEl._keep = false; bankOut() }
   document.addEventListener("pointerdown", e => { const g = G[cur];          // 💡 (popEl._keep) остаётся, пока не нажмут 💡 ещё раз или ✕
-    if (!popEl.hidden && !popEl._keep && !popEl.contains(e.target) && !e.target.closest(".sd-gm-rb,.sd-gm-ok,.sd-gm-prev,.sd-gm-ck") && !(g && g.el.contains(e.target))) popHide() }, true);
+    if (!popEl.hidden && !popEl._keep && !popEl.contains(e.target) && !e.target.closest(".sd-gm-rb,.sds-t,.sd-gm-ok,.sd-gm-prev,.sd-gm-ck") && !(g && g.el.contains(e.target))) popHide() }, true);
   /* 💡 рамка слов (12.12, просьба преподавателя): во всплывашке — настоящие слова рамки (слой interact.py: нажать слово, потом пропуск, или перетащить);
      вставленное слово само становится нужной формой из ключа (check.json), если это то же слово (Mathematikerin → Mathematikerinnen, einbringen → eingebracht). */
   let bankPh = null, bankEl = null;
@@ -1140,8 +1143,12 @@
     if (g.kind !== "ex" || (g.ckK && g.ckK.kind === "match") || g.el.querySelector(".match, img.collage")) return false;
     return true;                                     // текст, пропуски, выбор, пункты с ключом — проверка; говорение — наводящие слова (15.12)
   }
+  /* ▭ стандартный вид (24.12): те же инструменты упражнения, что на ободке, — списком в правой колонке; номера упражнений — в левой. Рисует std.js (window.sdStdUI) */
+  let stdT = 0;
+  function stdTick() { clearTimeout(stdT); stdT = setTimeout(() => { if (window.sdStdUpd) window.sdStdUpd(); if (!STDON()) { if (window.sdStdUI) window.sdStdUI.off(); return }
+    if (window.sdStdUI) { window.sdStdUI.draw(); upd(); rimSync() } else if (!stdTick.ld) { stdTick.ld = 1; const sc = document.createElement("script"); sc.src = PBASE + "std.js?v=1"; sc.onload = () => stdTick(); document.head.appendChild(sc) } }, 30) }
   function rimSync() {
-    if (!RG.on) return; const g = G[cur]; if (!g) return; if (!rimB.parentNode) document.body.appendChild(rimB);
+    const STD = STDON(); if (!RG.on && !(STD && window.sdStdUI)) return; const g = G[cur]; if (!g) return; if (!STD && !rimB.parentNode) document.body.appendChild(rimB);
     const h = g.el.querySelector("h2,h3"), tp = ringEl.querySelector(".sd-gm-rtx textPath"); if (tp) tp.textContent = secShort(g);
     const hb = h ? [...h.querySelectorAll("button")].filter(b => !b.hidden) : [];
     if (rimFor !== h) { if (rimObs) rimObs.disconnect(); rimFor = h; if (h && window.MutationObserver) { rimObs = new MutationObserver(() => { clearTimeout(rimObs._t); rimObs._t = setTimeout(rimSync, 40) }); rimObs.observe(h, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class", "title", "disabled", "hidden"] }) } }
@@ -1151,11 +1158,11 @@
     const ttl = () => { if (!h) return ""; const k = h.cloneNode(true); k.querySelectorAll("button,.stars,.num,.gm-rim-x").forEach(x => x.remove());
       k.querySelectorAll("span:not([class])").forEach(x => { if (!/\p{L}/u.test(x.textContent)) x.remove() }); return txt(k).replace(/^[^\p{L}]+/u, "").trim() };
     const notes = [...g.el.querySelectorAll(".goal,.subt,.note,.tip,.intro,.meta,.lead,.sd-gm-dh,.sd-gm-fbar>span")].filter(x => txt(x).trim());       // пояснения внутри упражнения — тоже под ℹ️, не в круге
-    if (h || task || notes.length) tools.push({ ico: "ℹ️", t: RTX.task, fn: rb => popShow(rb, `<b class="sd-gm-pt">${esc(ttl())}</b>${task ? `<p>${esc(txt(task))}</p>` : ""}` + notes.map(x => `<div class="sd-gm-ph">${x.innerHTML}</div>`).join("")) });
+    if (!STD && (h || task || notes.length)) tools.push({ ico: "ℹ️", t: RTX.task, fn: rb => popShow(rb, `<b class="sd-gm-pt">${esc(ttl())}</b>${task ? `<p>${esc(txt(task))}</p>` : ""}` + notes.map(x => `<div class="sd-gm-ph">${x.innerHTML}</div>`).join("")) });
     if (INFO.length) tools.push({ ico: "🎯", t: RTX.goal, fn: rb => popShow(rb, INFO.map(x => `<div class="sd-gm-ph">${x.innerHTML}</div>`).join("")) });
-    const bank = g.el.querySelector(".box.ia-bank");
-    const H2 = (LESSON ? hints.filter(x => !x.matches(".lk-stks,.lk-stkrow")) : hints).map(x => { if (!bank || !x.contains(bank)) return x.innerHTML; const k = x.cloneNode(true); k.querySelectorAll(".box.ia-bank").forEach(b => b.remove()); return k.innerHTML }).filter(h_ => h_.replace(/<[^>]*>/g, "").trim());
-    const pX = g.el.classList.contains("gm-picx") && RG.on, pics = pX ? [] : g.els.flatMap(e => e.matches(".pic") ? [e] : [...e.querySelectorAll(".pic")]).filter(x => x.querySelector("img,svg"));
+    const bank = STD ? null : g.el.querySelector(".box.ia-bank");      // в стандартном виде рамка слов, условие и картинка — на листе
+    const H2 = STD ? [] : (LESSON ? hints.filter(x => !x.matches(".lk-stks,.lk-stkrow")) : hints).map(x => { if (!bank || !x.contains(bank)) return x.innerHTML; const k = x.cloneNode(true); k.querySelectorAll(".box.ia-bank").forEach(b => b.remove()); return k.innerHTML }).filter(h_ => h_.replace(/<[^>]*>/g, "").trim());
+    const pX = g.el.classList.contains("gm-picx") && RG.on, pics = pX || STD ? [] : g.els.flatMap(e => e.matches(".pic") ? [e] : [...e.querySelectorAll(".pic")]).filter(x => x.querySelector("img,svg"));
     let qH = "";      // 18.12: картинка — в круге, наводящие вопросы — под 💡 (первыми)
     if (pX) { const q = g.el.querySelector(".it"); if (q && txt(q).trim()) { const k = q.cloneNode(true);
       k.querySelectorAll(".ia-pick").forEach((pk, i) => { const s = document.createElement("span"); s.className = "sd-gm-pqs"; s.innerHTML = [...pk.querySelectorAll(".ia-opt")].map((o, j) => `<span class="sd-gm-pqo" role="button" tabindex="0" data-i="${i}" data-j="${j}">${esc(txt(o))}</span>`).join(""); pk.replaceWith(s) });   // 22.12: выбор «[A / B]» — рабочие кнопки и под 💡 (было «[ / ]»: кнопки вырезались)
@@ -1163,7 +1170,7 @@
     /* 15.12 (просьба преподавателя): под 💡 сверху — ключевые слова урока (Словарь коллажа, со своим переводом из ключей; слова этого упражнения выделены),
        ниже — новые слова этого упражнения, которых раньше в уроке не было (Sprich-Kern, lwNew); дальше — как было: картинка, рамка слов, подсказки упражнения.
        Стикеры (.lk-stks) — те же ключевые слова, второй раз не показываем. В уроке 💡 есть всегда. */
-    if (hints.length || bank || pics.length || LESSON || qH) tools.push({ ico: "💡", t: RTX.hints, fn: rb => { popShow(rb, qH + (LESSON ? `<div class="sd-gm-lw"></div>` : "") + (pics.length ? `<div class="sd-gm-picslot"></div>` : "") + (bank ? `<div class="sd-gm-bankslot"></div>` : "") + H2.map(h_ => `<div class="sd-gm-ph">${h_}</div>`).join(""), pics.length ? 640 : 420);
+    if ((hints.length && !STD) || bank || pics.length || LESSON || qH) tools.push({ ico: "💡", t: RTX.hints, fn: rb => { popShow(rb, qH + (LESSON ? `<div class="sd-gm-lw"></div>` : "") + (pics.length ? `<div class="sd-gm-picslot"></div>` : "") + (bank ? `<div class="sd-gm-bankslot"></div>` : "") + H2.map(h_ => `<div class="sd-gm-ph">${h_}</div>`).join(""), pics.length ? 640 : 420);
       if (popEl.hidden) return; popEl._keep = true; picPick(g); if (LESSON) lwFill(g, popEl.querySelector(".sd-gm-lw"), rb, pics.length); const ps = popEl.querySelector(".sd-gm-picslot"); if (ps) pics.forEach(x => { const k = x.cloneNode(true); k.removeAttribute("style"); k.className = "sd-gm-pic"; ps.appendChild(k) });
       if (bank) bankIn(bank); if (pics.length) { picPlace(g, rb); popEl.querySelectorAll(".sd-gm-pic img").forEach(im => { if (!im.complete) im.onload = () => picPlace(g, rb) }) } } });
     /* 19.12 (просьба преподавателя): 🎤 «записать голос» и ☐ «пройдено» на ободке убраны */
@@ -1175,9 +1182,10 @@
       if (!popEl.hidden && (popEl._b === rb || popEl._key === (rb.title || "") + "|" + rb.textContent)) return popHide();
       if (!scc.disabled) scc.click(); const res = scb.querySelector(".sc-res"), key = scb.querySelector(".sc-key");
       popShow(rb, scc.disabled ? `<div class="sd-gm-ph">${esc(scc.textContent)}</div>` : (res && txt(res).trim() ? `<div class="sd-gm-ph"><b>${esc(txt(res))}</b></div>` : "") + (key ? `<div class="sd-gm-ph">${key.innerHTML}</div>` : ""), key ? 480 : 0) } });
-    if (fxCan(g, g.ckK)) tools.push({ ico: g.fx ? "☰" : "◎", t: g.fx ? FXT.list : FXT.stage, fn: () => { LSs("sd_fx", g.fx ? "0" : "1"); fxOut(); ckReset(g); g.pi = null; g.piMin = 0; ringFit(true); gmPush(true) } });
+    if (RG.on && fxCan(g, g.ckK)) tools.push({ ico: g.fx ? "☰" : "◎", t: g.fx ? FXT.list : FXT.stage, fn: () => { LSs("sd_fx", g.fx ? "0" : "1"); fxOut(); ckReset(g); g.pi = null; g.piMin = 0; ringFit(true); gmPush(true) } });
     if (fall) tools.push({ ico: "🔄", t: RTX.flip, fn: () => fall.click() });
     hb.filter(b => !b.classList.contains("mk-b") && !/^\s*🎤/.test(b.textContent || "")).forEach(b => tools.push({ ico: RIM_ICO(b), t: (b.title || b.textContent || "").trim(), on: b.classList.contains("on"), dis: b.disabled, fn: () => b.click() }));
+    if (STD) return window.sdStdUI.tools(tools);
     rimB.innerHTML = ""; tools.forEach((o, i) => { const x = document.createElement("button"); x.type = "button"; x.className = "sd-gm-rb" + (o.on ? " on" : ""); x.textContent = o.ico; x.title = o.t; x.setAttribute("aria-label", o.t); x.disabled = !!o.dis;
       const n1 = Math.max(1, tools.length - 1), p1 = 43 * DEG / ((RG.Rx || RG.R) + BAND / 2), a0 = Math.max(vidA() + 5, Math.min(34, Math.max(18, 82 - n1 * p1))), st = Math.max(5, Math.min(Math.max(6.6, p1), (82 - a0) / n1)), [px, py] = onRim(a0 + i * st);      /* 19.12: кнопки 40 px не налезают — тесно, начинаем выше (не выше 18° и окон видео) */ /* до «Доски» (90°) не доходим */ x.style.left = px + "px"; x.style.top = py + "px"; x.onclick = e => { e.stopPropagation(); o.fn(x) }; rimB.appendChild(x) });
   }
@@ -1350,7 +1358,8 @@
     try { return ringFitDo(force, keepPlan) } finally { T.forEach(([a, t]) => { try { if (a.playState !== "idle") { a.currentTime = t || 0; a.play() } } catch (e) { } }) }
   }
   function ringFitDo(force, keepPlan) {
-    if (!ringWant()) return ringOff();
+    if (!ringWant()) { ringOff(); stdTick(); return }
+    if (window.sdStdUI) window.sdStdUI.off();
     if (rgBusy) return; const a = document.activeElement, g = G[cur]; if (g && g.mir) mirOff(g);
     if (!force && RG.on && a && a.isContentEditable && g && g.el.contains(a)) { rgPend = true; return }     // пока пишут — шрифт не прыгает; подгоним после
     rgBusy = true; rgPend = false;
@@ -2572,7 +2581,7 @@
     if (!was) return;
     if (sh) { if (err) RD.shFail = true; return } frost(false); if (err && RD.isAuto) RD.autoFail = true; if (err) { rdToast(rdErrText(err)); try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { err } } })) } catch (e) { } }
     if (!quiet) { page.querySelectorAll(".gm-rd-p").forEach(x => x.classList.remove("gm-rd-p")); if (HLOK) { HLS.delete("sd-rd"); HLS.delete("sd-rdd") } }
-    rdSend(true); if (RG.on) rimSync();
+    rdSend(true); if (RG.on || STDON()) rimSync();
   }
   /* в видеоуроке у преподавателя 📖 всегда включает чтение у УЧЕНИКА (слушается его голос), а не свой микрофон */
   function meetRole() { try { const M = window.parent.sdMeet; return M && M.role || "" } catch (e) { return "" } }
@@ -2620,7 +2629,7 @@
     if (RD.on) return;                       // слушаю сам — место рисую своё
     frost(!!m.on, true); const g = G[cur];
     if (m.on && g && g.num === m.n) rdPaint(g, RD.peer.i); else rdPaint(g || G[0], 0);
-    if (RG.on) rimSync();
+    if (RG.on || STDON()) rimSync();
   }
   document.addEventListener("gm:recv", () => { RD.peerAt = Date.now() });
   /* «изморозь» по внутреннему краю круга, по ней скользит блик солнца; без круга — морозная кайма у карточки */
@@ -3278,6 +3287,8 @@
     if (!GAME_OK) { ON = false; return }
     if (ON) setMode(true); else document.body.appendChild(pill);
     window.addEventListener("resize", () => { if (MENU) { menuClose() } });
+    window.__gm.std = { G, S, N, cur: () => cur, go, part: partNo, partName, navHome, navNext, title: txt(page.querySelector(".chap h1") || page.querySelector(".chap")).replace(/^\d+\s*/, ""), sec: secShort, hwt: HWT, tick: stdTick, sheet: () => setMode(false) };
+    addEventListener("sd-std", () => { stdTick(); setTimeout(() => ringFit(true), 40) }); addEventListener("resize", stdTick);
     window.__gm.go = go; window.__gm.ck = k => ckGo(k); window.__gm.groups = G; window.__gm.mode = setMode; window.__gm.menu = menuOpen;
     /* 18.12: для прогона урока перед занятием (tools/test/lesson_run.py) — те же функции проверки, что видит ученик */
     window.__gm.t = { artBad, sameWord, gapCtx, ctxTrim, keyEntry, keyForm, keyAll, fxState, fxItem, bkState, itemKey, bkText, enX, gapKey, hvFrost };
@@ -3370,7 +3381,7 @@ html.gm-ring .sd-gm-fg>.sd-gm-fc{width:188px;flex:0 0 188px}
 html.gm-ring .sd-gm-fb b{font-size:19px}html.gm-ring .sd-gm-fb i{font-size:15.5px}
 /* ободок: номера, инструменты, кнопки */
 .sd-gm-nav{position:fixed;left:0;top:0;width:0;height:0;z-index:840}
-html:not(.gm-ring) .sd-gm-nav,html:not(.gm-ring) .sd-gm-ck,html:not(.gm-ring) .sd-gm-rimb,html:not(.gm-ring) .sd-gm-pop{display:none}
+html:not(.gm-ring) .sd-gm-nav,html:not(.gm-ring) .sd-gm-ck,html:not(.gm-ring) .sd-gm-rimb,html:not(.gm-ring):not(.sd-std) .sd-gm-pop{display:none}
 .sd-gm-b,.sd-gm-rb,html.gm-ring .sd-gm-bar>button{transition:transform .2s,box-shadow .25s,background .25s,color .25s,border-color .25s}
 .sd-gm-b{position:fixed;transform:translate(-50%,-50%);width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(120,142,170,.45);white-space:nowrap;overflow:hidden;
  background:linear-gradient(#FFFFFF,#EEF2F7);color:#3D5068;font:600 12px/1 "Onest",system-ui,sans-serif;letter-spacing:0;cursor:pointer;
