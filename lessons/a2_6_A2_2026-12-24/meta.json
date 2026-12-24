@@ -1,0 +1,164 @@
+{
+ "slug": "a2_6_A2_2026-12-24",
+ "date": "2026-12-24",
+ "date_h": "24.12.2026",
+ "id": "a2_6",
+ "level": "A2",
+ "title": "Kleidung kaufen & umtauschen · Goethe A2 · урок 6",
+ "stufe": "Goethe A2 · S1",
+ "lang": "ru",
+ "sex": "m",
+ "part1": true,
+ "words": [
+  {
+   "w": "die Umkleidekabine (die Umkleidekabinen)",
+   "tr": "примерочная",
+   "ex": "Die Umkleidekabine ist hinten links.",
+   "ext": "Примерочная сзади слева.",
+   "k": "c"
+  },
+  {
+   "w": "anprobieren (hat anprobiert)",
+   "tr": "примерять",
+   "ex": "Ich probiere die Jacke an.",
+   "ext": "Я примеряю куртку.",
+   "k": "c"
+  },
+  {
+   "w": "passen + Dativ (hat gepasst)",
+   "tr": "подходить по размеру",
+   "ex": "Die Schuhe passen mir gut.",
+   "ext": "Туфли мне как раз.",
+   "k": "c"
+  },
+  {
+   "w": "die Größe (die Größen)",
+   "tr": "размер",
+   "ex": "Welche Größe haben Sie?",
+   "ext": "Какой у вас размер?",
+   "k": "c"
+  },
+  {
+   "w": "weit",
+   "tr": "широкий, просторный",
+   "ex": "Die Hose ist mir zu weit.",
+   "ext": "Брюки мне широки.",
+   "k": "c"
+  },
+  {
+   "w": "bequem",
+   "tr": "удобный",
+   "ex": "Die Schuhe sind sehr bequem.",
+   "ext": "Эти туфли очень удобные.",
+   "k": "c"
+  },
+  {
+   "w": "der Mantel (die Mäntel)",
+   "tr": "пальто",
+   "ex": "Im Winter trage ich einen Mantel.",
+   "ext": "Зимой я ношу пальто.",
+   "k": "c"
+  },
+  {
+   "w": "die Bluse (die Blusen)",
+   "tr": "блузка",
+   "ex": "Die weiße Bluse steht dir gut.",
+   "ext": "Белая блузка тебе идёт.",
+   "k": "c"
+  },
+  {
+   "w": "der Anzug (die Anzüge)",
+   "tr": "костюм",
+   "ex": "Mein Vater trägt einen Anzug.",
+   "ext": "Мой папа носит костюм.",
+   "k": "c"
+  },
+  {
+   "w": "der Verkäufer (die Verkäufer)",
+   "tr": "продавец",
+   "ex": "Der Verkäufer hilft mir.",
+   "ext": "Продавец мне помогает.",
+   "k": "c"
+  },
+  {
+   "w": "beraten (berät; hat beraten)",
+   "tr": "консультировать, советовать",
+   "ex": "Die Verkäuferin berät uns gut.",
+   "ext": "Продавщица хорошо нас консультирует.",
+   "k": "c"
+  },
+  {
+   "w": "das Angebot (die Angebote; im Angebot)",
+   "tr": "предложение, акция",
+   "ex": "Der Pullover ist heute im Angebot.",
+   "ext": "Свитер сегодня по акции.",
+   "k": "c"
+  },
+  {
+   "w": "der Kassenbon (die Kassenbons)",
+   "tr": "чек",
+   "ex": "Brauchen Sie den Kassenbon?",
+   "ext": "Вам нужен чек?",
+   "k": "c"
+  },
+  {
+   "w": "umtauschen (hat umgetauscht)",
+   "tr": "обменять",
+   "ex": "Ich möchte die Hose umtauschen.",
+   "ext": "Я хочу обменять брюки.",
+   "k": "c"
+  },
+  {
+   "w": "zurückgeben (gibt zurück; hat zurückgegeben)",
+   "tr": "вернуть, отдать назад",
+   "ex": "Er gibt mir das Buch zurück.",
+   "ext": "Он возвращает мне книгу.",
+   "k": "c"
+  },
+  {
+   "w": "tragen (trägt; hat getragen)",
+   "tr": "носить",
+   "ex": "Sie trägt gern Jeans.",
+   "ext": "Она любит носить джинсы.",
+   "k": "s"
+  },
+  {
+   "w": "dünn",
+   "tr": "тонкий",
+   "ex": "Die Jacke ist zu dünn.",
+   "ext": "Куртка слишком тонкая.",
+   "k": "s"
+  },
+  {
+   "w": "kurz",
+   "tr": "короткий",
+   "ex": "Der Rock ist mir zu kurz.",
+   "ext": "Юбка мне коротка.",
+   "k": "s"
+  },
+  {
+   "w": "die Farbe (die Farben)",
+   "tr": "цвет",
+   "ex": "Die Farbe gefällt mir.",
+   "ext": "Мне нравится цвет.",
+   "k": "s"
+  },
+  {
+   "w": "der Schuh (die Schuhe)",
+   "tr": "туфля, ботинок",
+   "ex": "Wo sind meine Schuhe?",
+   "ext": "Где мои туфли?",
+   "k": "s"
+  },
+  {
+   "w": "die Mütze (die Mützen)",
+   "tr": "шапка",
+   "ex": "Zieh deine Mütze an!",
+   "ext": "Надень шапку!",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "sec": "goethe"
+}
