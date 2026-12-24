@@ -1,0 +1,313 @@
+{
+ "slug": "de89_U12_A2_2026-12-24",
+ "date": "2026-12-24",
+ "date_h": "24.12.2026",
+ "id": "de89_U12",
+ "level": "A2",
+ "title": "Kino, Theater & Konzert · урок 12",
+ "stufe": "A2",
+ "lang": "uk",
+ "sex": "f",
+ "part1": true,
+ "words": [
+  {
+   "w": "das Theater",
+   "f": "die Theater",
+   "tr": "театр",
+   "ex": "Das Theater ist sehr alt.",
+   "ext": "Театр дуже старий.",
+   "k": "c"
+  },
+  {
+   "w": "langweilig (→ sich langweilen)",
+   "tr": "нудний, нудно",
+   "ex": "Das Buch ist langweilig.",
+   "ext": "Книжка нудна.",
+   "k": "c"
+  },
+  {
+   "w": "die Eintrittskarte",
+   "f": "die Eintrittskarten",
+   "tr": "вхідний квиток",
+   "ex": "Wo ist meine Eintrittskarte?",
+   "ext": "Де мій вхідний квиток?",
+   "k": "c"
+  },
+  {
+   "w": "die Band",
+   "f": "die Bands",
+   "tr": "гурт (музичний)",
+   "ex": "Die Band spielt heute hier.",
+   "ext": "Гурт сьогодні грає тут.",
+   "k": "c"
+  },
+  {
+   "w": "klatschen",
+   "f": "hat geklatscht",
+   "tr": "аплодувати, плескати",
+   "ex": "Alle klatschen laut.",
+   "ext": "Усі голосно аплодують.",
+   "k": "c"
+  },
+  {
+   "w": "die Reihe",
+   "f": "die Reihen",
+   "tr": "ряд",
+   "ex": "Wir sitzen in Reihe fünf.",
+   "ext": "Ми сидимо в п'ятому ряду.",
+   "k": "c"
+  },
+  {
+   "w": "der Schauspieler",
+   "f": "die Schauspieler (→ spielen, das Schauspiel)",
+   "tr": "актор",
+   "ex": "Der Schauspieler ist noch jung.",
+   "ext": "Актор ще молодий.",
+   "k": "c"
+  },
+  {
+   "w": "ausverkauft (→ verkaufen)",
+   "tr": "розпроданий, квитків немає",
+   "ex": "Der Film ist leider ausverkauft.",
+   "ext": "На фільм, на жаль, немає квитків.",
+   "k": "c"
+  },
+  {
+   "w": "das Konzert",
+   "f": "die Konzerte",
+   "tr": "концерт",
+   "ex": "Das Konzert dauert zwei Stunden.",
+   "ext": "Концерт триває дві години.",
+   "k": "c"
+  },
+  {
+   "w": "reservieren",
+   "f": "hat reserviert (→ die Reservierung)",
+   "tr": "зарезервувати, забронювати",
+   "ex": "Ich reserviere einen Tisch.",
+   "ext": "Я резервую столик.",
+   "k": "c"
+  },
+  {
+   "w": "die Garderobe",
+   "f": "die Garderoben",
+   "tr": "гардероб (у театрі)",
+   "ex": "Die Garderobe ist im Keller.",
+   "ext": "Гардероб у підвалі.",
+   "k": "c"
+  },
+  {
+   "w": "spannend",
+   "tr": "захопливий, напружений",
+   "ex": "Das Spiel war spannend.",
+   "ext": "Гра була захоплива.",
+   "k": "c"
+  },
+  {
+   "w": "die Bühne",
+   "f": "die Bühnen",
+   "tr": "сцена (в залі)",
+   "ex": "Auf der Bühne steht ein Klavier.",
+   "ext": "На сцені стоїть піаніно.",
+   "k": "c"
+  },
+  {
+   "w": "das Musical",
+   "f": "die Musicals (→ die Musik, der Musiker)",
+   "tr": "мюзикл",
+   "ex": "Das Musical ist aus England.",
+   "ext": "Мюзикл з Англії.",
+   "k": "c"
+  },
+  {
+   "w": "die Vorstellung",
+   "f": "die Vorstellungen",
+   "tr": "вистава, сеанс",
+   "ex": "Die Vorstellung beginnt gleich.",
+   "ext": "Вистава зараз почнеться.",
+   "k": "c"
+  },
+  {
+   "w": "auftreten",
+   "f": "ist aufgetreten",
+   "tr": "виступати (на сцені)",
+   "ex": "Der Chor tritt heute auf.",
+   "ext": "Хор сьогодні виступає.",
+   "k": "s"
+  },
+  {
+   "w": "die Abendkasse",
+   "f": "die Abendkassen",
+   "tr": "вечірня каса",
+   "ex": "Die Abendkasse ist schon offen.",
+   "ext": "Вечірня каса вже відчинена.",
+   "k": "s"
+  },
+  {
+   "w": "der Stehplatz",
+   "f": "die Stehplätze",
+   "tr": "стояче місце",
+   "ex": "Ein Stehplatz kostet zehn Euro.",
+   "ext": "Стояче місце коштує десять євро.",
+   "k": "s"
+  },
+  {
+   "w": "der Saal",
+   "f": "die Säle",
+   "tr": "зал",
+   "ex": "Der Saal ist voll.",
+   "ext": "Зал повний.",
+   "k": "s"
+  },
+  {
+   "w": "sich anstellen",
+   "f": "hat sich angestellt",
+   "tr": "ставати в чергу",
+   "ex": "Ich stelle mich hinten an.",
+   "ext": "Я стаю в кінець черги.",
+   "k": "s"
+  },
+  {
+   "w": "die Hauptrolle",
+   "f": "die Hauptrollen",
+   "tr": "головна роль",
+   "ex": "Wer spielt die Hauptrolle?",
+   "ext": "Хто грає головну роль?",
+   "k": "s"
+  },
+  {
+   "w": "fantastisch",
+   "tr": "фантастичний, чудовий",
+   "ex": "Das Essen war fantastisch.",
+   "ext": "Їжа була чудова.",
+   "k": "s"
+  },
+  {
+   "w": "der Musiker",
+   "f": "die Musiker",
+   "tr": "музикант",
+   "ex": "Der Musiker übt jeden Tag.",
+   "ext": "Музикант репетирує щодня.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "das Theater",
+   "uk": "театр",
+   "ru": "театр"
+  },
+  {
+   "w": "langweilig",
+   "uk": "нудний, нудно",
+   "ru": "скучный, скучно"
+  },
+  {
+   "w": "die Eintrittskarte",
+   "uk": "вхідний квиток",
+   "ru": "входной билет"
+  },
+  {
+   "w": "die Band",
+   "uk": "гурт (музичний)",
+   "ru": "группа (музыкальная)"
+  },
+  {
+   "w": "klatschen",
+   "uk": "аплодувати, плескати",
+   "ru": "аплодировать, хлопать"
+  },
+  {
+   "w": "die Reihe",
+   "uk": "ряд",
+   "ru": "ряд"
+  },
+  {
+   "w": "der Schauspieler",
+   "uk": "актор",
+   "ru": "актёр"
+  },
+  {
+   "w": "ausverkauft",
+   "uk": "розпроданий, квитків немає",
+   "ru": "распродан, билетов нет"
+  },
+  {
+   "w": "das Konzert",
+   "uk": "концерт",
+   "ru": "концерт"
+  },
+  {
+   "w": "reservieren",
+   "uk": "зарезервувати, забронювати",
+   "ru": "зарезервировать, забронировать"
+  },
+  {
+   "w": "die Garderobe",
+   "uk": "гардероб (у театрі)",
+   "ru": "гардероб (в театре)"
+  },
+  {
+   "w": "spannend",
+   "uk": "захопливий, напружений",
+   "ru": "захватывающий, напряжённый"
+  },
+  {
+   "w": "die Bühne",
+   "uk": "сцена (в залі)",
+   "ru": "сцена (в зале)"
+  },
+  {
+   "w": "das Musical",
+   "uk": "мюзикл",
+   "ru": "мюзикл"
+  },
+  {
+   "w": "die Vorstellung",
+   "uk": "вистава, сеанс",
+   "ru": "представление, сеанс"
+  },
+  {
+   "w": "auftreten",
+   "uk": "виступати (на сцені)",
+   "ru": "выступать (на сцене)"
+  },
+  {
+   "w": "die Abendkasse",
+   "uk": "вечірня каса",
+   "ru": "вечерняя касса"
+  },
+  {
+   "w": "der Stehplatz",
+   "uk": "стояче місце",
+   "ru": "стоячее место"
+  },
+  {
+   "w": "der Saal",
+   "uk": "зал",
+   "ru": "зал"
+  },
+  {
+   "w": "sich anstellen",
+   "uk": "ставати в чергу",
+   "ru": "становиться в очередь"
+  },
+  {
+   "w": "die Hauptrolle",
+   "uk": "головна роль",
+   "ru": "главная роль"
+  },
+  {
+   "w": "fantastisch",
+   "uk": "фантастичний, чудовий",
+   "ru": "фантастический, чудесный"
+  },
+  {
+   "w": "der Musiker",
+   "uk": "музикант",
+   "ru": "музыкант"
+  }
+ ]
+}
