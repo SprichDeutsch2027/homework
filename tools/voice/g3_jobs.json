@@ -1,154 +1,170 @@
 [
  {
-  "name": "lv_de_b_0",
+  "name": "nm_de_j_0",
   "tl": "de",
   "refs": "tools/voice/g3_ref/v4",
-  "list": "tools/voice/g3_lists/de_lv_0.json",
+  "list": "tools/voice/g3_lists/de_nm_0.json",
   "dot": "",
   "takes": "3",
-  "chunk": "4"
- },
- {
-  "name": "lv_de_j_0",
-  "tl": "de",
-  "refs": "tools/voice/g3_ref/v4",
-  "list": "tools/voice/g3_lists/de_lv_0.json",
-  "dot": "",
-  "takes": "3",
-  "chunk": "4",
+  "chunk": "5",
   "judge": "phrases"
  },
  {
-  "name": "lv_de_b_1",
+  "name": "nm_de_n_0",
   "tl": "de",
   "refs": "tools/voice/g3_ref/v4",
-  "list": "tools/voice/g3_lists/de_lv_1.json",
+  "list": "tools/voice/g3_lists/de_nm_0.json",
   "dot": "",
   "takes": "3",
-  "chunk": "4"
+  "chunk": "5",
+  "judge": "phrases",
+  "names": "1"
  },
  {
-  "name": "lv_de_j_1",
+  "name": "nm_de_j_1",
   "tl": "de",
   "refs": "tools/voice/g3_ref/v4",
-  "list": "tools/voice/g3_lists/de_lv_1.json",
+  "list": "tools/voice/g3_lists/de_nm_1.json",
   "dot": "",
   "takes": "3",
-  "chunk": "4",
+  "chunk": "5",
   "judge": "phrases"
  },
  {
-  "name": "lv_de_b_2",
+  "name": "nm_de_n_1",
   "tl": "de",
   "refs": "tools/voice/g3_ref/v4",
-  "list": "tools/voice/g3_lists/de_lv_2.json",
+  "list": "tools/voice/g3_lists/de_nm_1.json",
   "dot": "",
   "takes": "3",
-  "chunk": "4"
+  "chunk": "5",
+  "judge": "phrases",
+  "names": "1"
  },
  {
-  "name": "lv_de_j_2",
+  "name": "nm_de_j_2",
   "tl": "de",
   "refs": "tools/voice/g3_ref/v4",
-  "list": "tools/voice/g3_lists/de_lv_2.json",
+  "list": "tools/voice/g3_lists/de_nm_2.json",
   "dot": "",
   "takes": "3",
-  "chunk": "4",
+  "chunk": "5",
   "judge": "phrases"
  },
  {
-  "name": "lv_de_b_3",
+  "name": "nm_de_n_2",
   "tl": "de",
   "refs": "tools/voice/g3_ref/v4",
-  "list": "tools/voice/g3_lists/de_lv_3.json",
+  "list": "tools/voice/g3_lists/de_nm_2.json",
   "dot": "",
   "takes": "3",
-  "chunk": "4"
+  "chunk": "5",
+  "judge": "phrases",
+  "names": "1"
  },
  {
-  "name": "lv_de_j_3",
+  "name": "nm_de_j_3",
   "tl": "de",
   "refs": "tools/voice/g3_ref/v4",
-  "list": "tools/voice/g3_lists/de_lv_3.json",
+  "list": "tools/voice/g3_lists/de_nm_3.json",
   "dot": "",
   "takes": "3",
-  "chunk": "4",
+  "chunk": "5",
   "judge": "phrases"
  },
  {
-  "name": "lv_en_b_0",
-  "tl": "en",
+  "name": "nm_de_n_3",
+  "tl": "de",
   "refs": "tools/voice/g3_ref/v4",
-  "list": "tools/voice/g3_lists/en_lv_0.json",
+  "list": "tools/voice/g3_lists/de_nm_3.json",
   "dot": "",
   "takes": "3",
-  "chunk": "4"
+  "chunk": "5",
+  "judge": "phrases",
+  "names": "1"
  },
  {
-  "name": "lv_en_j_0",
+  "name": "nm_en_j_0",
   "tl": "en",
   "refs": "tools/voice/g3_ref/v4",
-  "list": "tools/voice/g3_lists/en_lv_0.json",
+  "list": "tools/voice/g3_lists/en_nm_0.json",
   "dot": "",
   "takes": "3",
-  "chunk": "4",
+  "chunk": "5",
   "judge": "phrases"
  },
  {
-  "name": "lv_en_b_1",
+  "name": "nm_en_n_0",
   "tl": "en",
   "refs": "tools/voice/g3_ref/v4",
-  "list": "tools/voice/g3_lists/en_lv_1.json",
+  "list": "tools/voice/g3_lists/en_nm_0.json",
   "dot": "",
   "takes": "3",
-  "chunk": "4"
+  "chunk": "5",
+  "judge": "phrases",
+  "names": "1"
  },
  {
-  "name": "lv_en_j_1",
+  "name": "nm_en_j_1",
   "tl": "en",
   "refs": "tools/voice/g3_ref/v4",
-  "list": "tools/voice/g3_lists/en_lv_1.json",
+  "list": "tools/voice/g3_lists/en_nm_1.json",
   "dot": "",
   "takes": "3",
-  "chunk": "4",
+  "chunk": "5",
   "judge": "phrases"
  },
  {
-  "name": "lv_en_b_2",
+  "name": "nm_en_n_1",
   "tl": "en",
   "refs": "tools/voice/g3_ref/v4",
-  "list": "tools/voice/g3_lists/en_lv_2.json",
+  "list": "tools/voice/g3_lists/en_nm_1.json",
   "dot": "",
   "takes": "3",
-  "chunk": "4"
+  "chunk": "5",
+  "judge": "phrases",
+  "names": "1"
  },
  {
-  "name": "lv_en_j_2",
+  "name": "nm_en_j_2",
   "tl": "en",
   "refs": "tools/voice/g3_ref/v4",
-  "list": "tools/voice/g3_lists/en_lv_2.json",
+  "list": "tools/voice/g3_lists/en_nm_2.json",
   "dot": "",
   "takes": "3",
-  "chunk": "4",
+  "chunk": "5",
   "judge": "phrases"
  },
  {
-  "name": "lv_en_b_3",
+  "name": "nm_en_n_2",
   "tl": "en",
   "refs": "tools/voice/g3_ref/v4",
-  "list": "tools/voice/g3_lists/en_lv_3.json",
+  "list": "tools/voice/g3_lists/en_nm_2.json",
   "dot": "",
   "takes": "3",
-  "chunk": "4"
+  "chunk": "5",
+  "judge": "phrases",
+  "names": "1"
  },
  {
-  "name": "lv_en_j_3",
+  "name": "nm_en_j_3",
   "tl": "en",
   "refs": "tools/voice/g3_ref/v4",
-  "list": "tools/voice/g3_lists/en_lv_3.json",
+  "list": "tools/voice/g3_lists/en_nm_3.json",
   "dot": "",
   "takes": "3",
-  "chunk": "4",
+  "chunk": "5",
   "judge": "phrases"
+ },
+ {
+  "name": "nm_en_n_3",
+  "tl": "en",
+  "refs": "tools/voice/g3_ref/v4",
+  "list": "tools/voice/g3_lists/en_nm_3.json",
+  "dot": "",
+  "takes": "3",
+  "chunk": "5",
+  "judge": "phrases",
+  "names": "1"
  }
 ]

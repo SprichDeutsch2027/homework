@@ -101,7 +101,13 @@ class Verifier:
     def judge2(self, text, x16):
         import re
         nm = lambda s: re.sub(r"[^\wäöüß' ]", " ", s.lower()).split()
-        segs, _ = self.wh.transcribe(x16, language=self.tl, beam_size=5, without_timestamps=True, vad_filter=False)
+        # 24.12 (запуск 06:20): JUDGE_NAMES=1 — подсказка имён героев (g3_names.json), которые есть в тексте: turbo и small слышат «Amir» в немецком как «am Mir» / «an mir»,
+        #   и судья не отличает верный дубль от неверного. Подсказка — только в судье; оценка (g3_whisper_check.py) — без подсказки.
+        hw = None
+        if os.environ.get("JUDGE_NAMES") == "1":
+            if not hasattr(self, "names"): self.names = json.load(open(os.path.join(HERE, "g3_names.json")))
+            hw = " ".join(n for n in self.names if re.search(r"\b" + re.escape(n) + r"\b", text)) or None
+        segs, _ = self.wh.transcribe(x16, language=self.tl, beam_size=5, without_timestamps=True, vad_filter=False, hotwords=hw)
         h, r = nm(" ".join(sg.text for sg in segs)), nm(text)
         if len(r) <= 2: self.last_ok = h == r; return 0.0 if self.last_ok else 0.25
         d = list(range(len(h) + 1))
