@@ -1,0 +1,562 @@
+[
+{
+"model": "j",
+"id": "en_nm000",
+"text": "Sofia is new here.",
+"heard": "Sophia is new here.",
+"wer": 0.25
+},
+{
+"model": "j",
+"id": "en_nm001",
+"text": "Mrs Koch writes: finn.berg@kino.de.",
+"heard": "Mrs. Koch writes, finberg at kino.de.",
+"wer": 0.286
+},
+{
+"model": "j",
+"id": "en_nm002",
+"text": "Good morning, Rosa! How are you?",
+"heard": "Good morning, Rosa. How are you?",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "en_nm003",
+"text": "OK. And Ben? He always comes home too late for dinner.",
+"heard": "Okay, and Ben, he always comes home too late for dinner.",
+"wer": 0.091
+},
+{
+"model": "j",
+"id": "en_nm004",
+"text": "Rosa says: “Good night, Amir!”",
+"heard": "Rosa says goodnight, Amir.",
+"wer": 0.4
+},
+{
+"model": "j",
+"id": "en_nm005",
+"text": "Today Jana buys an alarm clock for Ben.",
+"heard": "Today, Jana buys an alarm clock for Ben.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "en_nm006",
+"text": "Lea practices with Sofia.",
+"heard": "Leah practices with Sophia.",
+"wer": 0.5
+},
+{
+"model": "j",
+"id": "en_nm007",
+"text": "He tells Mrs Koch: “finn – dot – berg – at – kino – dot – de”.",
+"heard": "He tells Mrs. Koch, Finn, Dot, Berg, at Kino.d.",
+"wer": 0.182
+},
+{
+"model": "j",
+"id": "en_nm008",
+"text": "Nice to meet you, Sofia!",
+"heard": "Nice to meet you, Sophia.",
+"wer": 0.2
+},
+{
+"model": "j",
+"id": "en_nm009",
+"text": "Lisa laughs: “And tomorrow you save, OK?”",
+"heard": "Lisa laughs. And tomorrow you save, okay?",
+"wer": 0.143
+},
+{
+"model": "j",
+"id": "en_nm010",
+"text": "A man only says “Hi!”. Amir laughs: “Hi!”",
+"heard": "A man only says hi. Amir laughs. Hi.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "en_nm011",
+"text": "Grandma Gisela is retired.",
+"heard": "Grandma Gisela is retired.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "en_nm012",
+"text": "Finn, what's your mom's phone number?",
+"heard": "Finn, what's your mom's phone number?",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "en_nm013",
+"text": "Lilli is proud: her family is great.",
+"heard": "Lily is proud. Her family is great.",
+"wer": 0.143
+},
+{
+"model": "j",
+"id": "en_nm014",
+"text": "Look, Lisa! A lamp!",
+"heard": "Look, Lisa, a lamp.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "en_nm015",
+"text": "OK, twelve! Lisa, now I don't have any money.",
+"heard": "Okay, 12, Lisa. Now I don't have any money.",
+"wer": 0.222
+},
+{
+"model": "j",
+"id": "en_nm016",
+"text": "Bye, Amir! See you tomorrow!",
+"heard": "by Amir. See you tomorrow.",
+"wer": 0.2
+},
+{
+"model": "j",
+"id": "en_nm017",
+"text": "Finn has a new email address.",
+"heard": "Finn has a new email address.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "en_nm018",
+"text": "I live in Lindenbrück.",
+"heard": "I live in Lindenbrook.",
+"wer": 0.25
+},
+{
+"model": "j",
+"id": "en_nm019",
+"text": "Her mother, Jana, is a teacher.",
+"heard": "Her mother Jana is a teacher.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "en_nm020",
+"text": "Her father is Tom. He works as an engineer.",
+"heard": "Her father is Tom. He works as an engineer.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "en_nm021",
+"text": "Goodbye, Amir! Have a nice weekend!",
+"heard": "Goodbye Amir, have a nice weekend.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "en_nm022",
+"text": "Finn laughs: “Now I always spell slowly!”",
+"heard": "Finn laughs. Now I always spell slowly.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "en_nm023",
+"text": "On the weekend, Ben sleeps late.",
+"heard": "On the weekend Ben sleeps late.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "en_nm024",
+"text": "Hi! My name is Sofia.",
+"heard": "Hi, my name is Sophia.",
+"wer": 0.2
+},
+{
+"model": "j",
+"id": "en_nm025",
+"text": "Many people come. Amir is friendly and says “Good afternoon”.",
+"heard": "Many people come. Amir is friendly and says, Good afternoon.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "en_nm026",
+"text": "Maya comes in the evening. “Good evening, Maya!”",
+"heard": "Maya comes in the evening. Good evening Maya.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "en_nm027",
+"text": "Amir is tired but happy.",
+"heard": "Amir is tired but happy.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "en_nm028",
+"text": "Max is a student. He is twenty-two years old.",
+"heard": "Max is a student. He is 22 years old.",
+"wer": 0.2
+},
+{
+"model": "j",
+"id": "en_nm029",
+"text": "On Saturday, Max and Lisa go to the flea market.",
+"heard": "On Saturday, Max and Lisa go to the flea market.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "en_nm030",
+"text": "Lilli is nine. She is making a poster about her family.",
+"heard": "Lily is nine. She is making a poster about her family.",
+"wer": 0.091
+},
+{
+"model": "j",
+"id": "en_nm031",
+"text": "Sofia learns English and German. Please speak slowly!",
+"heard": "Sophia learns English and German. Please speak slowly.",
+"wer": 0.125
+},
+{
+"model": "j",
+"id": "en_nm032",
+"text": "Today is Amir's first day at the English Corner.",
+"heard": "Today is Amir's first day at the English Corner.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "en_nm033",
+"text": "That's your mother! Jana as a baby.",
+"heard": "That's your mother, Jana as a baby.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "en_nm034",
+"text": "Now Ben is on time – well, almost!",
+"heard": "Now, Ben is on time, well, almost.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "en_nm035",
+"text": "Ben is her brother. He is five years older.",
+"heard": "Ben is her brother. He is five years older.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "en_nm036",
+"text": "Good morning, Mrs. Brandl! How are you?",
+"heard": "Good morning, Mrs. Brandel. How are you?",
+"wer": 0.143
+},
+{
+"model": "j",
+"id": "en_nm037",
+"text": "In the morning, he says “Good morning” and shakes hands with Rosa.",
+"heard": "In the morning, he says, Good morning, and shakes hands with Rosa.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "en_nm038",
+"text": "At nine, Amir waves: “Bye, everyone! See you tomorrow!”",
+"heard": "At 9, Amir waves. Bye, everyone. See you tomorrow.",
+"wer": 0.111
+},
+{
+"model": "j",
+"id": "en_nm039",
+"text": "Aunt Lisa lives with Stefan. They don't have children.",
+"heard": "Aunt Lisa lives with Stefan. They don't have children.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "en_nm000",
+"text": "Sofia is new here.",
+"heard": "Sophia is new here.",
+"wer": 0.25
+},
+{
+"model": "n",
+"id": "en_nm001",
+"text": "Mrs Koch writes: finn.berg@kino.de.",
+"heard": "Mrs. Koch writes, Finberg at Kino DE.",
+"wer": 0.286
+},
+{
+"model": "n",
+"id": "en_nm002",
+"text": "Good morning, Rosa! How are you?",
+"heard": "Good morning Rosa, how are you?",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "en_nm003",
+"text": "OK. And Ben? He always comes home too late for dinner.",
+"heard": "Okay, and Ben, he always comes home too late for dinner.",
+"wer": 0.091
+},
+{
+"model": "n",
+"id": "en_nm004",
+"text": "Rosa says: “Good night, Amir!”",
+"heard": "Rosa says, Good night, Amir.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "en_nm005",
+"text": "Today Jana buys an alarm clock for Ben.",
+"heard": "Today, Jana buys an alarm clock for Ben.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "en_nm006",
+"text": "Lea practices with Sofia.",
+"heard": "Leah practices with Sophia.",
+"wer": 0.5
+},
+{
+"model": "n",
+"id": "en_nm007",
+"text": "He tells Mrs Koch: “finn – dot – berg – at – kino – dot – de”.",
+"heard": "He tells Mrs. Koch, Finn, dot, Berg, at Kino, dot, D.",
+"wer": 0.091
+},
+{
+"model": "n",
+"id": "en_nm008",
+"text": "Nice to meet you, Sofia!",
+"heard": "Nice to meet you, Sophia.",
+"wer": 0.2
+},
+{
+"model": "n",
+"id": "en_nm009",
+"text": "Lisa laughs: “And tomorrow you save, OK?”",
+"heard": "Lisa laughs. And tomorrow you save, okay?",
+"wer": 0.143
+},
+{
+"model": "n",
+"id": "en_nm010",
+"text": "A man only says “Hi!”. Amir laughs: “Hi!”",
+"heard": "A man only says hi. Amir laughs hi.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "en_nm011",
+"text": "Grandma Gisela is retired.",
+"heard": "Grandma Gisela is retired.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "en_nm012",
+"text": "Finn, what's your mom's phone number?",
+"heard": "Finn, what's your mom's phone number?",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "en_nm013",
+"text": "Lilli is proud: her family is great.",
+"heard": "Lily is proud. Her family is great.",
+"wer": 0.143
+},
+{
+"model": "n",
+"id": "en_nm014",
+"text": "Look, Lisa! A lamp!",
+"heard": "Look, Lisa, a lamp.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "en_nm015",
+"text": "OK, twelve! Lisa, now I don't have any money.",
+"heard": "Okay, 12. Lisa, now I don't have any money.",
+"wer": 0.222
+},
+{
+"model": "n",
+"id": "en_nm016",
+"text": "Bye, Amir! See you tomorrow!",
+"heard": "Bye, Amir. See you tomorrow.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "en_nm017",
+"text": "Finn has a new email address.",
+"heard": "Finn has a new email address.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "en_nm018",
+"text": "I live in Lindenbrück.",
+"heard": "I live in Lindenbrook.",
+"wer": 0.25
+},
+{
+"model": "n",
+"id": "en_nm019",
+"text": "Her mother, Jana, is a teacher.",
+"heard": "Her mother Jana is a teacher.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "en_nm020",
+"text": "Her father is Tom. He works as an engineer.",
+"heard": "her father is Tom he works as an engineer",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "en_nm021",
+"text": "Goodbye, Amir! Have a nice weekend!",
+"heard": "Goodbye Amir, have a nice weekend.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "en_nm022",
+"text": "Finn laughs: “Now I always spell slowly!”",
+"heard": "Finn laughs. Now I always spell slowly.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "en_nm023",
+"text": "On the weekend, Ben sleeps late.",
+"heard": "On the weekend Ben sleeps late.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "en_nm024",
+"text": "Hi! My name is Sofia.",
+"heard": "Hi, my name is Sophia.",
+"wer": 0.2
+},
+{
+"model": "n",
+"id": "en_nm025",
+"text": "Many people come. Amir is friendly and says “Good afternoon”.",
+"heard": "Many people come. Amir is friendly and says, good afternoon.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "en_nm026",
+"text": "Maya comes in the evening. “Good evening, Maya!”",
+"heard": "Maya comes in the evening. Good evening, Maya.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "en_nm027",
+"text": "Amir is tired but happy.",
+"heard": "Amir is tired but happy.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "en_nm028",
+"text": "Max is a student. He is twenty-two years old.",
+"heard": "Max is a student. He is 22 years old.",
+"wer": 0.2
+},
+{
+"model": "n",
+"id": "en_nm029",
+"text": "On Saturday, Max and Lisa go to the flea market.",
+"heard": "On Saturday, Max and Lisa go to the flea market.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "en_nm030",
+"text": "Lilli is nine. She is making a poster about her family.",
+"heard": "Lily is nine. She is making a poster about her family.",
+"wer": 0.091
+},
+{
+"model": "n",
+"id": "en_nm031",
+"text": "Sofia learns English and German. Please speak slowly!",
+"heard": "Sophia learns English and German. Please speak slowly.",
+"wer": 0.125
+},
+{
+"model": "n",
+"id": "en_nm032",
+"text": "Today is Amir's first day at the English Corner.",
+"heard": "Today is Amir's first day at the English Corner.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "en_nm033",
+"text": "That's your mother! Jana as a baby.",
+"heard": "That's your mother, Jana as a baby.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "en_nm034",
+"text": "Now Ben is on time – well, almost!",
+"heard": "Now Ben is on time, well, almost.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "en_nm035",
+"text": "Ben is her brother. He is five years older.",
+"heard": "Ben is her brother. He is five years older.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "en_nm036",
+"text": "Good morning, Mrs. Brandl! How are you?",
+"heard": "Good morning, Mrs. Brandl. How are you?",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "en_nm037",
+"text": "In the morning, he says “Good morning” and shakes hands with Rosa.",
+"heard": "In the morning he says, good morning, and shakes hands with Rosa.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "en_nm038",
+"text": "At nine, Amir waves: “Bye, everyone! See you tomorrow!”",
+"heard": "At 9, Amir waves. Bye, everyone. See you tomorrow.",
+"wer": 0.111
+},
+{
+"model": "n",
+"id": "en_nm039",
+"text": "Aunt Lisa lives with Stefan. They don't have children.",
+"heard": "Aunt Lisa lives with Stefan. They don't have children.",
+"wer": 0.0
+}
+]

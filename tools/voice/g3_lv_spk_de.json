@@ -1,0 +1,874 @@
+{
+"site/de/f": [
+{
+"id": "de_lv001",
+"text": "Im Treppenhaus steht ein Mann mit Müll. Das ist Herr Becker, der Nachbar.",
+"dur": 4.0,
+"sim": 0.9,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv003",
+"text": "Sie brauchen eine deutsche Übersetzung Ihres Schulzeugnisses, weil ein Amt das verlangt.",
+"dur": 4.32,
+"sim": 0.903,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv005",
+"text": "Wegen der Baustelle gibt es eine Umleitung.",
+"dur": 2.0,
+"sim": 0.82,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv007",
+"text": "Im Parkhaus am Markt sind noch Plätze frei.",
+"dur": 2.4,
+"sim": 0.851,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv009",
+"text": "Sagst du das vor dem Hintergrund eigener Erfahrungen?",
+"dur": 2.48,
+"sim": 0.85,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv011",
+"text": "Muss unser Land in alternative Energien investieren?",
+"dur": 2.8,
+"sim": 0.809,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv013",
+"text": "Nach dem Essen trinke ich gern einen Espresso.",
+"dur": 2.72,
+"sim": 0.804,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv015",
+"text": "Nach der Operation bleibt sie drei Tage stationär.",
+"dur": 2.8,
+"sim": 0.841,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv017",
+"text": "Meine Abstellkammer ist voller Kartons vom Umzug.",
+"dur": 2.72,
+"sim": 0.821,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv019",
+"text": "Wie fühlt sich der Patient heute Morgen?",
+"dur": 2.16,
+"sim": 0.818,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv021",
+"text": "Ist das ein Vogel oder ein Drache?",
+"dur": 1.92,
+"sim": 0.781,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv023",
+"text": "Ich glaube nicht, dass Tom an dem Skandal beteiligt war.",
+"dur": 2.4,
+"sim": 0.855,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv025",
+"text": "Die Freundschaft wandelte sich allmählich in Liebe.",
+"dur": 2.88,
+"sim": 0.814,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv027",
+"text": "Das Sofa passt nicht durch die Tür.",
+"dur": 2.0,
+"sim": 0.813,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv029",
+"text": "Tom ist nicht so klug wie Sie.",
+"dur": 1.6,
+"sim": 0.721,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv031",
+"text": "Nichts macht mich produktiver als die letzte Minute.",
+"dur": 2.64,
+"sim": 0.804,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv033",
+"text": "Ich schwöre, dass ich auf dich warten werde.",
+"dur": 2.24,
+"sim": 0.761,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv035",
+"text": "Das ist kein Substantiv, sondern ein Adjektiv.",
+"dur": 2.64,
+"sim": 0.82,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv037",
+"text": "Es ist nicht rassistisch, es ist die reine Wahrheit.",
+"dur": 2.88,
+"sim": 0.846,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv039",
+"text": "Beim Angeln entspannt sich Heinz am besten.",
+"dur": 2.32,
+"sim": 0.814,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv041i",
+"text": "Na gut, umso besser.",
+"dur": 1.52,
+"sim": 0.774,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv043i",
+"text": "Oh, unser Zug kommt jetzt!",
+"dur": 2.0,
+"sim": 0.702,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv045i",
+"text": "Oh, alles ist hier besetzt.",
+"dur": 2.08,
+"sim": 0.747,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv047i",
+"text": "Oh, die Milch ist abgelaufen!",
+"dur": 2.16,
+"sim": 0.619,
+"ref": null,
+"odd": true,
+"short": false
+}
+],
+"site/de/m": [
+{
+"id": "de_lv000",
+"text": "Gibt es in der Nähe eine Bank?",
+"dur": 1.92,
+"sim": 0.741,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv002",
+"text": "Am Tage ihrer Hochzeit sind alle Bräute schön.",
+"dur": 2.8,
+"sim": 0.751,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv004",
+"text": "Dieses Lied ist in Japan sehr beliebt.",
+"dur": 2.0,
+"sim": 0.708,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv006",
+"text": "Ich dachte, Tom interessiere sich für Sport.",
+"dur": 2.48,
+"sim": 0.786,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv008",
+"text": "Frei ist, wer in Ketten tanzen kann.",
+"dur": 2.0,
+"sim": 0.616,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv010",
+"text": "Null, eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn.",
+"dur": 4.48,
+"sim": 0.78,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv012",
+"text": "Der Frühstückstisch ist voll mit Brot, Käse und Eiern.",
+"dur": 3.2,
+"sim": 0.736,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv014",
+"text": "Am Tisch sitzt eine große Patchworkfamilie: seine, ihre und gemeinsame Kinder.",
+"dur": 4.88,
+"sim": 0.879,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv016",
+"text": "Für mich nur eine Scheibe Brot, bitte.",
+"dur": 2.48,
+"sim": 0.623,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv018",
+"text": "Du klingst abgehackt, ich rufe neu an.",
+"dur": 2.72,
+"sim": 0.72,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv020",
+"text": "In unserer Abteilung ist ein neuer Programmierer.",
+"dur": 2.88,
+"sim": 0.692,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv022",
+"text": "Das ist eines der ältesten Häuser im Stadtviertel.",
+"dur": 2.48,
+"sim": 0.802,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv024",
+"text": "Die meisten Figuren im Anime haben große Augen.",
+"dur": 2.72,
+"sim": 0.746,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv026",
+"text": "Anständige Leute gehen nicht an solche Orte.",
+"dur": 2.16,
+"sim": 0.661,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv028",
+"text": "Von Frühling bis Herbst dröhnt draußen nahezu täglich irgendwo ein Rasenmäher.",
+"dur": 4.32,
+"sim": 0.826,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv030",
+"text": "Herrn Günters Schlüsselbund hat einen kleinen Elefanten.",
+"dur": 2.64,
+"sim": 0.651,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv032",
+"text": "Einigkeit und Recht und Freiheit für das deutsche Vaterland!",
+"dur": 3.12,
+"sim": 0.714,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv034",
+"text": "Der Therapeut behandelt die Rückenverletzung des Patienten.",
+"dur": 3.12,
+"sim": 0.837,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv036",
+"text": "Der Bleistift ist unter das Sofa gerollt.",
+"dur": 2.64,
+"sim": 0.744,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv038",
+"text": "Der Außenminister sagte, dass Krieg unausweichlich sei.",
+"dur": 3.12,
+"sim": 0.815,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv040i",
+"text": "Oh, du bist krank? Gute Besserung!",
+"dur": 3.92,
+"sim": 0.487,
+"ref": null,
+"odd": true,
+"short": false
+},
+{
+"id": "de_lv042i",
+"text": "Oh, das Obst ist schon schlecht geworden.",
+"dur": 2.64,
+"sim": 0.659,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv044i",
+"text": "Oh nein, es regnet!",
+"dur": 1.76,
+"sim": 0.629,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv046i",
+"text": "Oh, das ist falsch!",
+"dur": 2.08,
+"sim": 0.634,
+"ref": null,
+"odd": false,
+"short": false
+}
+],
+"new/de/f": [
+{
+"id": "de_lv037",
+"text": "Es ist nicht rassistisch, es ist die reine Wahrheit.",
+"dur": 4.56,
+"sim": 0.872,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv039",
+"text": "Beim Angeln entspannt sich Heinz am besten.",
+"dur": 4.08,
+"sim": 0.907,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv041i",
+"text": "Na gut, umso besser.",
+"dur": 2.4,
+"sim": 0.776,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv043i",
+"text": "Oh, unser Zug kommt jetzt!",
+"dur": 2.4,
+"sim": 0.726,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv045i",
+"text": "Oh, alles ist hier besetzt.",
+"dur": 3.36,
+"sim": 0.748,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv047i",
+"text": "Oh, die Milch ist abgelaufen!",
+"dur": 2.4,
+"sim": 0.854,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv025",
+"text": "Die Freundschaft wandelte sich allmählich in Liebe.",
+"dur": 4.0,
+"sim": 0.86,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv027",
+"text": "Das Sofa passt nicht durch die Tür.",
+"dur": 3.6,
+"sim": 0.881,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv029",
+"text": "Tom ist nicht so klug wie Sie.",
+"dur": 2.48,
+"sim": 0.818,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv031",
+"text": "Nichts macht mich produktiver als die letzte Minute.",
+"dur": 4.24,
+"sim": 0.875,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv033",
+"text": "Ich schwöre, dass ich auf dich warten werde.",
+"dur": 3.52,
+"sim": 0.803,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv035",
+"text": "Das ist kein Substantiv, sondern ein Adjektiv.",
+"dur": 4.24,
+"sim": 0.883,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv001",
+"text": "Im Treppenhaus steht ein Mann mit Müll. Das ist Herr Becker, der Nachbar.",
+"dur": 5.28,
+"sim": 0.923,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv003",
+"text": "Sie brauchen eine deutsche Übersetzung Ihres Schulzeugnisses, weil ein Amt das verlangt.",
+"dur": 6.88,
+"sim": 0.908,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv005",
+"text": "Wegen der Baustelle gibt es eine Umleitung.",
+"dur": 3.28,
+"sim": 0.812,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv007",
+"text": "Im Parkhaus am Markt sind noch Plätze frei.",
+"dur": 3.6,
+"sim": 0.853,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv009",
+"text": "Sagst du das vor dem Hintergrund eigener Erfahrungen?",
+"dur": 4.32,
+"sim": 0.898,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv011",
+"text": "Muss unser Land in alternative Energien investieren?",
+"dur": 4.56,
+"sim": 0.883,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv013",
+"text": "Nach dem Essen trinke ich gern einen Espresso.",
+"dur": 4.64,
+"sim": 0.897,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv015",
+"text": "Nach der Operation bleibt sie drei Tage stationär.",
+"dur": 4.08,
+"sim": 0.884,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv017",
+"text": "Meine Abstellkammer ist voller Kartons vom Umzug.",
+"dur": 4.4,
+"sim": 0.87,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv019",
+"text": "Wie fühlt sich der Patient heute Morgen?",
+"dur": 5.52,
+"sim": 0.773,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv021",
+"text": "Ist das ein Vogel oder ein Drache?",
+"dur": 4.4,
+"sim": 0.889,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv023",
+"text": "Ich glaube nicht, dass Tom an dem Skandal beteiligt war.",
+"dur": 4.16,
+"sim": 0.861,
+"ref": null,
+"odd": false,
+"short": false
+}
+],
+"new/de/m": [
+{
+"id": "de_lv036",
+"text": "Der Bleistift ist unter das Sofa gerollt.",
+"dur": 2.8,
+"sim": 0.806,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv038",
+"text": "Der Außenminister sagte, dass Krieg unausweichlich sei.",
+"dur": 3.76,
+"sim": 0.833,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv040i",
+"text": "Oh, du bist krank? Gute Besserung!",
+"dur": 2.56,
+"sim": 0.822,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv042i",
+"text": "Oh, das Obst ist schon schlecht geworden.",
+"dur": 2.32,
+"sim": 0.739,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv044i",
+"text": "Oh nein, es regnet!",
+"dur": 1.52,
+"sim": 0.795,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv046i",
+"text": "Oh, das ist falsch!",
+"dur": 1.12,
+"sim": 0.622,
+"ref": null,
+"odd": true,
+"short": true
+},
+{
+"id": "de_lv024",
+"text": "Die meisten Figuren im Anime haben große Augen.",
+"dur": 3.2,
+"sim": 0.845,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv026",
+"text": "Anständige Leute gehen nicht an solche Orte.",
+"dur": 3.2,
+"sim": 0.81,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv028",
+"text": "Von Frühling bis Herbst dröhnt draußen nahezu täglich irgendwo ein Rasenmäher.",
+"dur": 5.36,
+"sim": 0.879,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv030",
+"text": "Herrn Günters Schlüsselbund hat einen kleinen Elefanten.",
+"dur": 3.28,
+"sim": 0.896,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv032",
+"text": "Einigkeit und Recht und Freiheit für das deutsche Vaterland!",
+"dur": 3.52,
+"sim": 0.863,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv034",
+"text": "Der Therapeut behandelt die Rückenverletzung des Patienten.",
+"dur": 3.44,
+"sim": 0.859,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv000",
+"text": "Gibt es in der Nähe eine Bank?",
+"dur": 1.84,
+"sim": 0.782,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv002",
+"text": "Am Tage ihrer Hochzeit sind alle Bräute schön.",
+"dur": 2.72,
+"sim": 0.849,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv004",
+"text": "Dieses Lied ist in Japan sehr beliebt.",
+"dur": 2.16,
+"sim": 0.741,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv006",
+"text": "Ich dachte, Tom interessiere sich für Sport.",
+"dur": 2.8,
+"sim": 0.806,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv008",
+"text": "Frei ist, wer in Ketten tanzen kann.",
+"dur": 2.48,
+"sim": 0.822,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv010",
+"text": "Null, eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn.",
+"dur": 6.88,
+"sim": 0.872,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv012",
+"text": "Der Frühstückstisch ist voll mit Brot, Käse und Eiern.",
+"dur": 3.6,
+"sim": 0.881,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv014",
+"text": "Am Tisch sitzt eine große Patchworkfamilie: seine, ihre und gemeinsame Kinder.",
+"dur": 5.28,
+"sim": 0.927,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv016",
+"text": "Für mich nur eine Scheibe Brot, bitte.",
+"dur": 2.88,
+"sim": 0.833,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv018",
+"text": "Du klingst abgehackt, ich rufe neu an.",
+"dur": 3.04,
+"sim": 0.844,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv020",
+"text": "In unserer Abteilung ist ein neuer Programmierer.",
+"dur": 2.8,
+"sim": 0.851,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "de_lv022",
+"text": "Das ist eines der ältesten Häuser im Stadtviertel.",
+"dur": 2.64,
+"sim": 0.849,
+"ref": null,
+"odd": false,
+"short": false
+}
+]
+}

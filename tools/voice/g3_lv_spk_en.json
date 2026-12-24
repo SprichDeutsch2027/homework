@@ -1,0 +1,874 @@
+{
+"site/en/f": [
+{
+"id": "en_lv001",
+"text": "I'll do it at the first opportunity.",
+"dur": 2.16,
+"sim": 0.737,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv003",
+"text": "Students here get their textbooks for free.",
+"dur": 2.4,
+"sim": 0.653,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv005",
+"text": "The only source of knowledge is experience.",
+"dur": 2.8,
+"sim": 0.805,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv007",
+"text": "I wish you success in your work.",
+"dur": 2.0,
+"sim": 0.769,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv009",
+"text": "Tom said Mozart was his favorite composer.",
+"dur": 2.64,
+"sim": 0.769,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv011",
+"text": "Her glasses let her see with twenty-twenty vision.",
+"dur": 2.8,
+"sim": 0.846,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv013",
+"text": "The caller refused to give us his name.",
+"dur": 2.4,
+"sim": 0.742,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv015",
+"text": "This is a hazard to your health.",
+"dur": 2.0,
+"sim": 0.713,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv017",
+"text": "Give the book to whomever wants it.",
+"dur": 2.08,
+"sim": 0.57,
+"ref": null,
+"odd": true,
+"short": false
+},
+{
+"id": "en_lv019",
+"text": "I'm getting fed up with social justice warriors.",
+"dur": 2.96,
+"sim": 0.812,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv021",
+"text": "Alex found consolation in the words of his friend.",
+"dur": 2.96,
+"sim": 0.76,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv023",
+"text": "This book reflects the worldview of the author.",
+"dur": 2.72,
+"sim": 0.67,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv025",
+"text": "Tom was a friend and a mentor.",
+"dur": 2.16,
+"sim": 0.709,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv027",
+"text": "Hong Kong Island is a concrete jungle.",
+"dur": 2.56,
+"sim": 0.735,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv029",
+"text": "The road is parallel to the river.",
+"dur": 2.16,
+"sim": 0.57,
+"ref": null,
+"odd": true,
+"short": false
+},
+{
+"id": "en_lv031",
+"text": "Cynicism is the weapon of the weak.",
+"dur": 2.32,
+"sim": 0.737,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv033",
+"text": "Chess is a game that simulates the conflict between two armies.",
+"dur": 3.92,
+"sim": 0.829,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv035",
+"text": "You seem a bit edgy today. Is something bothering you?",
+"dur": 3.52,
+"sim": 0.773,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv037",
+"text": "The Buddha attained enlightenment under a Bodhi tree.",
+"dur": 3.2,
+"sim": 0.789,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv039",
+"text": "What do you want your legacy to be?",
+"dur": 2.0,
+"sim": 0.744,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv041i",
+"text": "Alas, I was inattentive.",
+"dur": 2.32,
+"sim": 0.661,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv043i",
+"text": "Oops, the number is wrong.",
+"dur": 1.92,
+"sim": 0.712,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv045i",
+"text": "Hey, is that a demonic duck of some sort?",
+"dur": 2.4,
+"sim": 0.799,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv047i",
+"text": "Hey, my friend, how are you?",
+"dur": 2.0,
+"sim": 0.703,
+"ref": null,
+"odd": false,
+"short": false
+}
+],
+"site/en/m": [
+{
+"id": "en_lv000",
+"text": "I can make myself understood in English.",
+"dur": 2.08,
+"sim": 0.765,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv002",
+"text": "A noun can be singular or plural.",
+"dur": 2.32,
+"sim": 0.775,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv004",
+"text": "He is a member of my family.",
+"dur": 1.92,
+"sim": 0.778,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv006",
+"text": "I found a secret passage in the library.",
+"dur": 2.88,
+"sim": 0.724,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv008",
+"text": "I always confuse John and his twin brother.",
+"dur": 2.72,
+"sim": 0.702,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv010",
+"text": "You may eat whenever you want to.",
+"dur": 2.0,
+"sim": 0.711,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv012",
+"text": "Are there any French-speaking doctors working here?",
+"dur": 2.8,
+"sim": 0.748,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv014",
+"text": "Many English words are derived from Latin.",
+"dur": 2.48,
+"sim": 0.729,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv016",
+"text": "This painting was restored by the museum.",
+"dur": 2.64,
+"sim": 0.822,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv018",
+"text": "The definition in the dictionary is different.",
+"dur": 2.48,
+"sim": 0.75,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv020",
+"text": "I really like decasyllabic verses in poetry.",
+"dur": 3.04,
+"sim": 0.763,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv022",
+"text": "Even a glass eye can see its blindness.",
+"dur": 2.64,
+"sim": 0.827,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv024",
+"text": "The dense fog made the building invisible.",
+"dur": 2.56,
+"sim": 0.79,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv026",
+"text": "In English the verb precedes the object.",
+"dur": 2.56,
+"sim": 0.768,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv028",
+"text": "I don't understand why people idolize criminals.",
+"dur": 2.96,
+"sim": 0.818,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv030",
+"text": "India and China are two BRIC bloc countries.",
+"dur": 3.04,
+"sim": 0.794,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv032",
+"text": "Quantum theory describes the manifestation of things to each other.",
+"dur": 3.6,
+"sim": 0.84,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv034",
+"text": "The nation whose land we're on was forcibly relocated to Oklahoma.",
+"dur": 3.92,
+"sim": 0.845,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv036",
+"text": "I bought a pendant to wear to the party.",
+"dur": 2.32,
+"sim": 0.772,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv038",
+"text": "There was eternal twilight in the place.",
+"dur": 2.56,
+"sim": 0.805,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv040i",
+"text": "Hey! Long time no see!",
+"dur": 2.32,
+"sim": 0.749,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv042i",
+"text": "Well, Cupid is a terrible sniper.",
+"dur": 2.4,
+"sim": 0.864,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv044i",
+"text": "Oh jeez, I think I forgot to pay the bill.",
+"dur": 2.56,
+"sim": 0.758,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv046i",
+"text": "Hey, you! No running by the pool!",
+"dur": 2.72,
+"sim": 0.684,
+"ref": null,
+"odd": false,
+"short": false
+}
+],
+"new/en/f": [
+{
+"id": "en_lv037",
+"text": "The Buddha attained enlightenment under a Bodhi tree.",
+"dur": 3.2,
+"sim": 0.761,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv039",
+"text": "What do you want your legacy to be?",
+"dur": 2.32,
+"sim": 0.776,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv041i",
+"text": "Alas, I was inattentive.",
+"dur": 2.4,
+"sim": 0.805,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv043i",
+"text": "Oops, the number is wrong.",
+"dur": 1.68,
+"sim": 0.724,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv045i",
+"text": "Hey, is that a demonic duck of some sort?",
+"dur": 3.04,
+"sim": 0.795,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv047i",
+"text": "Hey, my friend, how are you?",
+"dur": 2.4,
+"sim": 0.767,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv001",
+"text": "I'll do it at the first opportunity.",
+"dur": 2.56,
+"sim": 0.725,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv003",
+"text": "Students here get their textbooks for free.",
+"dur": 2.96,
+"sim": 0.819,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv005",
+"text": "The only source of knowledge is experience.",
+"dur": 3.04,
+"sim": 0.848,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv007",
+"text": "I wish you success in your work.",
+"dur": 2.48,
+"sim": 0.777,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv009",
+"text": "Tom said Mozart was his favorite composer.",
+"dur": 3.2,
+"sim": 0.791,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv011",
+"text": "Her glasses let her see with twenty-twenty vision.",
+"dur": 2.88,
+"sim": 0.797,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv025",
+"text": "Tom was a friend and a mentor.",
+"dur": 2.32,
+"sim": 0.829,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv027",
+"text": "Hong Kong Island is a concrete jungle.",
+"dur": 2.72,
+"sim": 0.793,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv029",
+"text": "The road is parallel to the river.",
+"dur": 3.04,
+"sim": 0.773,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv031",
+"text": "Cynicism is the weapon of the weak.",
+"dur": 2.88,
+"sim": 0.762,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv033",
+"text": "Chess is a game that simulates the conflict between two armies.",
+"dur": 4.0,
+"sim": 0.842,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv035",
+"text": "You seem a bit edgy today. Is something bothering you?",
+"dur": 4.32,
+"sim": 0.881,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv013",
+"text": "The caller refused to give us his name.",
+"dur": 2.4,
+"sim": 0.826,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv015",
+"text": "This is a hazard to your health.",
+"dur": 2.24,
+"sim": 0.775,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv017",
+"text": "Give the book to whomever wants it.",
+"dur": 2.16,
+"sim": 0.783,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv019",
+"text": "I'm getting fed up with social justice warriors.",
+"dur": 3.28,
+"sim": 0.833,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv021",
+"text": "Alex found consolation in the words of his friend.",
+"dur": 3.28,
+"sim": 0.879,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv023",
+"text": "This book reflects the worldview of the author.",
+"dur": 3.2,
+"sim": 0.779,
+"ref": null,
+"odd": false,
+"short": false
+}
+],
+"new/en/m": [
+{
+"id": "en_lv036",
+"text": "I bought a pendant to wear to the party.",
+"dur": 2.4,
+"sim": 0.798,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv038",
+"text": "There was eternal twilight in the place.",
+"dur": 2.96,
+"sim": 0.742,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv040i",
+"text": "Hey! Long time no see!",
+"dur": 2.16,
+"sim": 0.743,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv042i",
+"text": "Well, Cupid is a terrible sniper.",
+"dur": 3.2,
+"sim": 0.772,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv044i",
+"text": "Oh jeez, I think I forgot to pay the bill.",
+"dur": 2.72,
+"sim": 0.785,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv046i",
+"text": "Hey, you! No running by the pool!",
+"dur": 2.96,
+"sim": 0.667,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv000",
+"text": "I can make myself understood in English.",
+"dur": 2.88,
+"sim": 0.811,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv002",
+"text": "A noun can be singular or plural.",
+"dur": 2.4,
+"sim": 0.791,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv004",
+"text": "He is a member of my family.",
+"dur": 2.08,
+"sim": 0.807,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv006",
+"text": "I found a secret passage in the library.",
+"dur": 2.64,
+"sim": 0.814,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv008",
+"text": "I always confuse John and his twin brother.",
+"dur": 3.28,
+"sim": 0.83,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv010",
+"text": "You may eat whenever you want to.",
+"dur": 2.16,
+"sim": 0.737,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv024",
+"text": "The dense fog made the building invisible.",
+"dur": 2.64,
+"sim": 0.72,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv026",
+"text": "In English the verb precedes the object.",
+"dur": 3.12,
+"sim": 0.843,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv028",
+"text": "I don't understand why people idolize criminals.",
+"dur": 3.28,
+"sim": 0.816,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv030",
+"text": "India and China are two BRIC bloc countries.",
+"dur": 3.36,
+"sim": 0.839,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv032",
+"text": "Quantum theory describes the manifestation of things to each other.",
+"dur": 4.16,
+"sim": 0.87,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv034",
+"text": "The nation whose land we're on was forcibly relocated to Oklahoma.",
+"dur": 4.16,
+"sim": 0.86,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv012",
+"text": "Are there any French-speaking doctors working here?",
+"dur": 3.36,
+"sim": 0.798,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv014",
+"text": "Many English words are derived from Latin.",
+"dur": 2.56,
+"sim": 0.813,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv016",
+"text": "This painting was restored by the museum.",
+"dur": 2.24,
+"sim": 0.771,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv018",
+"text": "The definition in the dictionary is different.",
+"dur": 2.32,
+"sim": 0.768,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv020",
+"text": "I really like decasyllabic verses in poetry.",
+"dur": 2.96,
+"sim": 0.84,
+"ref": null,
+"odd": false,
+"short": false
+},
+{
+"id": "en_lv022",
+"text": "Even a glass eye can see its blindness.",
+"dur": 2.88,
+"sim": 0.741,
+"ref": null,
+"odd": false,
+"short": false
+}
+]
+}

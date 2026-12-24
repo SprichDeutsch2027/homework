@@ -1,0 +1,562 @@
+[
+{
+"model": "j",
+"id": "de_nm000",
+"text": "Jetzt wohnt sie mit ihrer Mutter in Lindenbrück.",
+"heard": "Jetzt wohnt sie mit ihrer Mutter in Lindenbrück.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "de_nm001",
+"text": "Frau Koch wiederholt die Adresse: „finn Punkt berk …“",
+"heard": "Frau Koch wiederholt die Adresse finn.berg.",
+"wer": 0.25
+},
+{
+"model": "j",
+"id": "de_nm002",
+"text": "Guten Morgen, Rosa! Wie geht's?",
+"heard": "Guten Morgen, Rosa. Wie geht's?",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "de_nm003",
+"text": "Ben! Das Abendessen ist um sieben. Pünktlich!",
+"heard": "Ben, das Abendessen ist um 7. Pünktlich.",
+"wer": 0.143
+},
+{
+"model": "j",
+"id": "de_nm004",
+"text": "Amir ist müde, aber froh.",
+"heard": "Amir ist müde, aber froh.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "de_nm005",
+"text": "Jetzt ist Ben pünktlich – na ja, fast!",
+"heard": "Jetzt ist Ben pünktlich? Naja, fast.",
+"wer": 0.286
+},
+{
+"model": "j",
+"id": "de_nm006",
+"text": "Finn fragt: „Was heißt ‚Freund‘ auf Ukrainisch?“ Sofia lacht: „Druh!“",
+"heard": "Finn fragt, was heißt Freund auf Ukrainisch? Sophia lacht, druh.",
+"wer": 0.1
+},
+{
+"model": "j",
+"id": "de_nm007",
+"text": "Frau Koch schreibt: finn.berg@kino.de.",
+"heard": "Frau Koch schreibt finnbergkino.de",
+"wer": 0.429
+},
+{
+"model": "j",
+"id": "de_nm008",
+"text": "Sofia ist neu hier.",
+"heard": "Sophia ist neu hier.",
+"wer": 0.25
+},
+{
+"model": "j",
+"id": "de_nm009",
+"text": "Tom, am Montag hat Lilli Schwimmen.",
+"heard": "Tom, am Montag hat Lilly schwimmen.",
+"wer": 0.167
+},
+{
+"model": "j",
+"id": "de_nm010",
+"text": "Klaus kommt am Abend. „Guten Abend, Klaus!“",
+"heard": "Klaus kommt am Abend. Guten Abend, Klaus.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "de_nm011",
+"text": "Oma Gisela ist in Rente.",
+"heard": "Oma Gisela ist in Rente.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "de_nm012",
+"text": "Finn hat eine neue E-Mail-Adresse.",
+"heard": "Finn hat eine neue E-Mail-Adresse.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "de_nm013",
+"text": "Lilli ist stolz: Ihre Familie ist toll.",
+"heard": "Lilly ist stolz, ihre Familie ist toll.",
+"wer": 0.143
+},
+{
+"model": "j",
+"id": "de_nm014",
+"text": "Gut, zwölf! Lisa, ich habe jetzt kein Geld mehr.",
+"heard": "Gut, 12. Lisa, ich habe jetzt kein Geld mehr.",
+"wer": 0.111
+},
+{
+"model": "j",
+"id": "de_nm015",
+"text": "Max ist Student. Er ist zweiundzwanzig Jahre alt.",
+"heard": "Max ist Student. Er ist 22 Jahre alt.",
+"wer": 0.125
+},
+{
+"model": "j",
+"id": "de_nm016",
+"text": "Bis morgen, Rosa!",
+"heard": "Bis morgen. Rosa.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "de_nm017",
+"text": "Er sagt Frau Koch: „finn – Punkt – berg – at – kino – Punkt – de“.",
+"heard": "Er sagt Frau Koch, finn.berg.kino.de",
+"wer": 0.273
+},
+{
+"model": "j",
+"id": "de_nm018",
+"text": "Sofia lernt jetzt Deutsch. Sprecht bitte langsam!",
+"heard": "Sophia lernt jetzt Deutsch. Sprecht bitte langsam.",
+"wer": 0.143
+},
+{
+"model": "j",
+"id": "de_nm019",
+"text": "Ihre Mutter Jana ist Lehrerin.",
+"heard": "Ihre Mutter Jana ist Lehrerin.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "de_nm020",
+"text": "Heute kauft Jana einen Wecker für Ben.",
+"heard": "Heute kauft Jana einen Wecker für Ben.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "de_nm021",
+"text": "Tschüss, Amir! Bis morgen!",
+"heard": "Tschüss Amir. Bis morgen.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "de_nm022",
+"text": "Schau mal, Lisa! Eine Lampe!",
+"heard": "Schau mal, Lisa, eine Lampe.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "de_nm023",
+"text": "Am Wochenende schläft Ben lange.",
+"heard": "Am Wochenende schläft Ben lange.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "de_nm024",
+"text": "Hallo, Sofia! Ich bin Lea. Woher kommst du?",
+"heard": "Hallo Sophia, ich bin Lea, woher kommst du?",
+"wer": 0.125
+},
+{
+"model": "j",
+"id": "de_nm025",
+"text": "Ein Mann sagt nur „Moin!“. Amir lacht: „Moin!“",
+"heard": "Ein Mann sagt nur Moin. Amir lacht. Moin.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "de_nm026",
+"text": "Okay. Und Ben? Er kommt immer zu spät zum Abendessen.",
+"heard": "Okay, und Ben? Er kommt immer zu spät zum Abendessen.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "de_nm027",
+"text": "Hallo! Ich heiße Sofia.",
+"heard": "Hallo, ich heiße Sophia.",
+"wer": 0.25
+},
+{
+"model": "j",
+"id": "de_nm028",
+"text": "Tante Lisa wohnt mit Stefan. Sie haben keine Kinder.",
+"heard": "Tante Lisa wohnt mit Stefan Sie haben keine Kinder",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "de_nm029",
+"text": "Am Samstag gehen Max und Lisa auf den Flohmarkt.",
+"heard": "Am Samstag gehen Max und Lisa auf den Flohmarkt.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "de_nm030",
+"text": "Lilli ist neun. Sie macht ein Plakat über ihre Familie.",
+"heard": "Lilly ist 9. Sie macht ein Plakat über ihre Familie.",
+"wer": 0.2
+},
+{
+"model": "j",
+"id": "de_nm031",
+"text": "Freut mich, Sofia!",
+"heard": "Freut mich Sophia!",
+"wer": 0.333
+},
+{
+"model": "j",
+"id": "de_nm032",
+"text": "Am Morgen sagt er „Guten Morgen“ und gibt Rosa die Hand.",
+"heard": "Am Morgen sagt er Guten Morgen und gibt Rosa die Hand.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "de_nm033",
+"text": "Ben ist ihr Bruder. Er ist fünf Jahre älter.",
+"heard": "Ben ist ihr Bruder. Er ist fünf Jahre älter.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "de_nm034",
+"text": "Ihr Vater heißt Tom. Er arbeitet als Ingenieur.",
+"heard": "Ihr Vater heißt Tom, er arbeitet als Ingenieur.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "de_nm035",
+"text": "Finn lacht: „Ich buchstabiere jetzt immer langsam!“",
+"heard": "Finn lacht. Ich buchstabiere jetzt immer langsam.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "de_nm036",
+"text": "Zu Frau Brandl sagen wir „Sie“, zu mir sagst du „du“.",
+"heard": "Zu Frau Brandl sagen wir sie, zu mir sagst du du.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "de_nm037",
+"text": "Viele Leute kommen. Amir ist freundlich und sagt „Guten Tag“.",
+"heard": "Viele Leute kommen. Amir ist freundlich und sagt guten Tag.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "de_nm038",
+"text": "Rosa sagt: „Gute Nacht, Amir!“",
+"heard": "Rosa sagt, gute Nacht Amir.",
+"wer": 0.0
+},
+{
+"model": "j",
+"id": "de_nm039",
+"text": "Tante Lisa! Hat sie Kinder?",
+"heard": "Tante Lisa, hat sie Kinder?",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "de_nm000",
+"text": "Jetzt wohnt sie mit ihrer Mutter in Lindenbrück.",
+"heard": "Jetzt wohnt sie mit ihrer Mutter in Lindenbrück.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "de_nm001",
+"text": "Frau Koch wiederholt die Adresse: „finn Punkt berk …“",
+"heard": "Frau Koch wiederholt die Adresse fin.berg.",
+"wer": 0.375
+},
+{
+"model": "n",
+"id": "de_nm002",
+"text": "Guten Morgen, Rosa! Wie geht's?",
+"heard": "Guten Morgen Rosa, wie geht's?",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "de_nm003",
+"text": "Ben! Das Abendessen ist um sieben. Pünktlich!",
+"heard": "Ben. Das Abendessen ist um 7. Pünktlich.",
+"wer": 0.143
+},
+{
+"model": "n",
+"id": "de_nm004",
+"text": "Amir ist müde, aber froh.",
+"heard": "Amir ist müde, aber froh.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "de_nm005",
+"text": "Jetzt ist Ben pünktlich – na ja, fast!",
+"heard": "Jetzt ist Ben pünktlich. Naja, fast.",
+"wer": 0.286
+},
+{
+"model": "n",
+"id": "de_nm006",
+"text": "Finn fragt: „Was heißt ‚Freund‘ auf Ukrainisch?“ Sofia lacht: „Druh!“",
+"heard": "Finn fragt, was heißt Freund auf Ukrainisch? Sophia lacht, druh.",
+"wer": 0.1
+},
+{
+"model": "n",
+"id": "de_nm007",
+"text": "Frau Koch schreibt: finn.berg@kino.de.",
+"heard": "Frau Koch schreibt finnberg.kino.de",
+"wer": 0.286
+},
+{
+"model": "n",
+"id": "de_nm008",
+"text": "Sofia ist neu hier.",
+"heard": "Sophia ist neu hier.",
+"wer": 0.25
+},
+{
+"model": "n",
+"id": "de_nm009",
+"text": "Tom, am Montag hat Lilli Schwimmen.",
+"heard": "Tom am Montag hat Lilly schwimmen.",
+"wer": 0.167
+},
+{
+"model": "n",
+"id": "de_nm010",
+"text": "Klaus kommt am Abend. „Guten Abend, Klaus!“",
+"heard": "Klaus kommt am Abend. Guten Abend Klaus.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "de_nm011",
+"text": "Oma Gisela ist in Rente.",
+"heard": "Oma Gisela ist in Rente.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "de_nm012",
+"text": "Finn hat eine neue E-Mail-Adresse.",
+"heard": "Finn hat eine neue E-Mail-Adresse.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "de_nm013",
+"text": "Lilli ist stolz: Ihre Familie ist toll.",
+"heard": "Lilly ist stolz. Ihre Familie ist toll.",
+"wer": 0.143
+},
+{
+"model": "n",
+"id": "de_nm014",
+"text": "Gut, zwölf! Lisa, ich habe jetzt kein Geld mehr.",
+"heard": "Gut, 12. Lisa, ich habe jetzt kein Geld mehr.",
+"wer": 0.111
+},
+{
+"model": "n",
+"id": "de_nm015",
+"text": "Max ist Student. Er ist zweiundzwanzig Jahre alt.",
+"heard": "Max ist Student. Er ist 22 Jahre alt",
+"wer": 0.125
+},
+{
+"model": "n",
+"id": "de_nm016",
+"text": "Bis morgen, Rosa!",
+"heard": "Bis morgen. Rosa.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "de_nm017",
+"text": "Er sagt Frau Koch: „finn – Punkt – berg – at – kino – Punkt – de“.",
+"heard": "Er sagt Frau Koch, finn.bergartkino.de",
+"wer": 0.455
+},
+{
+"model": "n",
+"id": "de_nm018",
+"text": "Sofia lernt jetzt Deutsch. Sprecht bitte langsam!",
+"heard": "Sophia lernt jetzt Deutsch. Sprecht bitte langsam.",
+"wer": 0.143
+},
+{
+"model": "n",
+"id": "de_nm019",
+"text": "Ihre Mutter Jana ist Lehrerin.",
+"heard": "Ihre Mutter Jana ist Lehrerin.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "de_nm020",
+"text": "Heute kauft Jana einen Wecker für Ben.",
+"heard": "Heute kauft Jana einen Wecker für Ben.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "de_nm021",
+"text": "Tschüss, Amir! Bis morgen!",
+"heard": "Tschüss, Amir, bis morgen!",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "de_nm022",
+"text": "Schau mal, Lisa! Eine Lampe!",
+"heard": "Schau mal Lisa, eine Lampe.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "de_nm023",
+"text": "Am Wochenende schläft Ben lange.",
+"heard": "Am Wochenende schläft Ben lange.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "de_nm024",
+"text": "Hallo, Sofia! Ich bin Lea. Woher kommst du?",
+"heard": "Hallo Sophia, ich bin Lea, woher kommst du?",
+"wer": 0.125
+},
+{
+"model": "n",
+"id": "de_nm025",
+"text": "Ein Mann sagt nur „Moin!“. Amir lacht: „Moin!“",
+"heard": "Ein Mann sagt nur Moin, Amir lacht Moin.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "de_nm026",
+"text": "Okay. Und Ben? Er kommt immer zu spät zum Abendessen.",
+"heard": "Okay. Und Ben? Er kommt immer zu spät zum Abendessen.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "de_nm027",
+"text": "Hallo! Ich heiße Sofia.",
+"heard": "Hallo, ich heiße Sophia.",
+"wer": 0.25
+},
+{
+"model": "n",
+"id": "de_nm028",
+"text": "Tante Lisa wohnt mit Stefan. Sie haben keine Kinder.",
+"heard": "Tante Lisa wohnt mit Stefan. Sie haben keine Kinder.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "de_nm029",
+"text": "Am Samstag gehen Max und Lisa auf den Flohmarkt.",
+"heard": "Am Samstag gehen Max und Lisa auf den Flohmarkt.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "de_nm030",
+"text": "Lilli ist neun. Sie macht ein Plakat über ihre Familie.",
+"heard": "Lilly ist neun. Sie macht ein Plakat über ihre Familie.",
+"wer": 0.1
+},
+{
+"model": "n",
+"id": "de_nm031",
+"text": "Freut mich, Sofia!",
+"heard": "Freut mich Sophia!",
+"wer": 0.333
+},
+{
+"model": "n",
+"id": "de_nm032",
+"text": "Am Morgen sagt er „Guten Morgen“ und gibt Rosa die Hand.",
+"heard": "Am Morgen sagt er Guten Morgen und gibt Rosa die Hand.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "de_nm033",
+"text": "Ben ist ihr Bruder. Er ist fünf Jahre älter.",
+"heard": "Ben ist ihr Bruder. Er ist fünf Jahre älter.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "de_nm034",
+"text": "Ihr Vater heißt Tom. Er arbeitet als Ingenieur.",
+"heard": "Ihr Vater heißt Tom. Er arbeitet als Ingenieur.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "de_nm035",
+"text": "Finn lacht: „Ich buchstabiere jetzt immer langsam!“",
+"heard": "Finn lacht, ich buchstabiere jetzt immer langsam.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "de_nm036",
+"text": "Zu Frau Brandl sagen wir „Sie“, zu mir sagst du „du“.",
+"heard": "Zu Frau Brandl sagen wir sie, zu mir sagst du du.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "de_nm037",
+"text": "Viele Leute kommen. Amir ist freundlich und sagt „Guten Tag“.",
+"heard": "Viele Leute kommen. Amir ist freundlich und sagt guten Tag.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "de_nm038",
+"text": "Rosa sagt: „Gute Nacht, Amir!“",
+"heard": "Rosa sagt, gute Nacht, Amir.",
+"wer": 0.0
+},
+{
+"model": "n",
+"id": "de_nm039",
+"text": "Tante Lisa! Hat sie Kinder?",
+"heard": "Tante Lisa, hat sie Kinder?",
+"wer": 0.0
+}
+]
