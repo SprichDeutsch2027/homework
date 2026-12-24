@@ -27,6 +27,10 @@ def put(de, uk, ru, kind="s"):
     if ln(ru) == "uk": ru = ""
     if not uk and not ru: return
     o = B.setdefault(de, {"uk": "", "ru": "", "k": kind}); o["uk"] = o["uk"] or uk; o["ru"] = o["ru"] or ru
+# 0) второй перевод, написанный вручную
+for f in sorted(glob.glob("tools/ex/tr_*.txt")):
+    for l in open(f, encoding="utf8"):
+        if l[0] != "#" and l.strip(): put(*[x.strip() for x in l.split(" | ")])
 # 1) тексты сайта «de | uk | ru» и «de || укр || рус»
 for f in glob.glob("words/src/**/*.txt", recursive=True) + glob.glob("words/src_en/**/*.txt", recursive=True) + glob.glob("words/src/story/**/*", recursive=True):
     if not os.path.isfile(f): continue
@@ -145,14 +149,24 @@ for tl in ("de", "en"):
     print(tl, "слов", len(out), "написано для слов", own, "Tatoeba прошло", tat, "КБ", sum(os.path.getsize(p) for p in glob.glob(d + "/*")) // 1024)
     for lv in ("0", "A1", "A2", "B1"):
         c = collections.Counter(min(8, len(out.get(ART.sub("", r[0]).strip().lower(), []))) for r in json.load(open(f"words/data/sprint/{tl}_{lv}.json"))["w"] if " " not in ART.sub("", r[0]).strip()); n = sum(c.values()); print("  ", lv, "слов", n, "· ≥1:", sum(v for k, v in c.items() if k), "· ≥3:", sum(v for k, v in c.items() if k > 2), "· ≥5:", sum(v for k, v in c.items() if k > 4))
-# Английский путь A1–B1: пример в самой строке слова был из Tatoeba с непроверенным переводом → лучший пример банка с двумя переводами (слова готовых тем курса не трогаем)
-CT = {re.sub(r"^(to|the|an?)\s+", "", w["w"].lower()) for f in glob.glob("words/data_en/topics/T*.json") for w in json.load(open(f))["words"] if (w.get("ex") or {}).get("de")}; ch = 0
-for lv in ("A1", "A2", "B1"):
-    p = f"words/data/sprint/en_{lv}.json"; d = json.load(open(p, encoding="utf8"))
-    for r in d["w"]:
-        k = ART.sub("", r[0]).strip().lower()
-        if len(r) > 7 or k in CT: continue
-        g = [e for e in out.get(k, []) if e[3] and e[4]]; g = [e for e in g if e[5] == "a"] or g or out.get(k, [])
-        if g: ch += r[4] != g[0][0]; r[4:7] = [g[0][0], g[0][3], g[0][4]]
-    json.dump(d, open(p, "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
-print("английский путь: примеров в строках заменено", ch)
+# Строка слова пути A1–B1 (её показывают карточки Спринта и станции уровней): EN — пример был из Tatoeba с непроверенным переводом → лучший пример банка с двумя переводами;
+# DE — у слова не было примера в теме → пример банка. Слова готовых тем курса со своим примером не трогаем. Предложение, написанное для выражения («get along»), одиночному слову («along») — в последнюю очередь.
+def bank(tl): d = {}; [d.update(json.load(open(f, encoding="utf8"))) for f in glob.glob(f"words/data/exs/{tl}/x*.json")]; return d
+CT = {re.sub(r"^(to|the|an?)\s+", "", w["w"].lower()) for f in glob.glob("words/data_en/topics/T*.json") for w in json.load(open(f))["words"] if (w.get("ex") or {}).get("de")}; poor = []
+OV = {x[1] for f in ("tools/ex/de_5e.txt", "tools/ex/en_5c.txt") for l in open(f, encoding="utf8") if " | " in l for x in parse(l)[0]}
+CE = {re.sub(r"</?u>", "", (w.get("ex") or {}).get("de", "")) for f in glob.glob("words/data/topics/T*.json") for w in json.load(open(f))["words"] if (w.get("ex") or {}).get("uk") and (w.get("ex") or {}).get("ru")}
+for tl in ("de", "en"):
+    out, ch, AX = bank(tl), 0, {x[3] for X in ausdruck(tl).values() for x in X}
+    for lv in ("0", "A1", "A2", "B1"):
+        p = f"words/data/sprint/{tl}_{lv}.json"; d = json.load(open(p, encoding="utf8"))
+        for r in d["w"]:
+            k = ART.sub("", r[0]).strip().lower()
+            ov = [e for e in out.get(k, []) if e[0] in OV]            # написано взамен неудачного примера
+            if ov and len(r) < 8: ch += r[4] != ov[0][0]; r[4:7] = [ov[0][0], ov[0][3], ov[0][4]]; continue
+            if len(r) > 7 or tl == "de" and r[4] in CE or lv == "0" and tl == "en" and r[4] and r[5] and r[6] and not any(e[5] == "a" for e in out.get(k, [])) or tl == "en" and lv != "0" and k in CT: continue
+            g = [e for e in out.get(k, []) if e[3] and e[4]] or out.get(k, []); g = sorted(g, key=lambda e: ({"a": 0, "s": 1, "t": 2}[e[5]], e[0] in AX))
+            if g and " " not in k and g[0][0] in AX: g.sort(key=lambda e: e[0] in AX); poor += [k] if g[0][0] in AX else []
+            if g: ch += r[4] != g[0][0]; r[4:7] = [g[0][0], g[0][3], g[0][4]]
+        json.dump(d, open(p, "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
+    print(tl, "примеров в строках пути заменено", ch)
+print("слово видно только в чужом выражении:", ", ".join(poor))
