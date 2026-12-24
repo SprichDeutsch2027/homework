@@ -1,0 +1,674 @@
+[
+{
+"model": "site",
+"id": "en_lv000",
+"text": "I can make myself understood in English.",
+"heard": "I can make myself understood in English.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv001",
+"text": "I'll do it at the first opportunity.",
+"heard": "I'll do it at the first opportunity.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv002",
+"text": "A noun can be singular or plural.",
+"heard": "A noun can be singular or plural.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv003",
+"text": "Students here get their textbooks for free.",
+"heard": "Students here get their textbooks for free.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv004",
+"text": "He is a member of my family.",
+"heard": "He is a member of my family.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv005",
+"text": "The only source of knowledge is experience.",
+"heard": "The only source of knowledge is experience.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv006",
+"text": "I found a secret passage in the library.",
+"heard": "I found a secret passage in the library.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv007",
+"text": "I wish you success in your work.",
+"heard": "I wish you success in your work.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv008",
+"text": "I always confuse John and his twin brother.",
+"heard": "I always confuse John and his twin brother.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv009",
+"text": "Tom said Mozart was his favorite composer.",
+"heard": "Tom said Mozart was his favorite composer.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv010",
+"text": "You may eat whenever you want to.",
+"heard": "You may eat whenever you want to.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv011",
+"text": "Her glasses let her see with twenty-twenty vision.",
+"heard": "Her glasses let her see with 20-20 vision.",
+"wer": 0.222
+},
+{
+"model": "site",
+"id": "en_lv012",
+"text": "Are there any French-speaking doctors working here?",
+"heard": "Are there any French-speaking doctors working here?",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv013",
+"text": "The caller refused to give us his name.",
+"heard": "The caller refused to give us his name.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv014",
+"text": "Many English words are derived from Latin.",
+"heard": "Many English words are derived from Latin.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv015",
+"text": "This is a hazard to your health.",
+"heard": "This is a hazard to your health.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv016",
+"text": "This painting was restored by the museum.",
+"heard": "This painting was restored by the museum.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv017",
+"text": "Give the book to whomever wants it.",
+"heard": "Give the book to whomever wants it.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv018",
+"text": "The definition in the dictionary is different.",
+"heard": "The definition in the dictionary is different.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv019",
+"text": "I'm getting fed up with social justice warriors.",
+"heard": "I'm getting fed up with social justice warriors.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv020",
+"text": "I really like decasyllabic verses in poetry.",
+"heard": "I really like dichosyllabic verses in poetry.",
+"wer": 0.143
+},
+{
+"model": "site",
+"id": "en_lv021",
+"text": "Alex found consolation in the words of his friend.",
+"heard": "Alex found consolation in the words of his friend.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv022",
+"text": "Even a glass eye can see its blindness.",
+"heard": "Even a glass eye can see its blindness.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv023",
+"text": "This book reflects the worldview of the author.",
+"heard": "This book reflects the worldview of the author.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv024",
+"text": "The dense fog made the building invisible.",
+"heard": "The dense fog made the building invisible.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv025",
+"text": "Tom was a friend and a mentor.",
+"heard": "Tom was a friend and a mentor.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv026",
+"text": "In English the verb precedes the object.",
+"heard": "In English the verb precedes the object.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv027",
+"text": "Hong Kong Island is a concrete jungle.",
+"heard": "Hong Kong Island is a concrete jungle.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv028",
+"text": "I don't understand why people idolize criminals.",
+"heard": "I don't understand why people idolize criminals.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv029",
+"text": "The road is parallel to the river.",
+"heard": "The road is parallel to the river.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv030",
+"text": "India and China are two BRIC bloc countries.",
+"heard": "India and China are two brick-block countries.",
+"wer": 0.25
+},
+{
+"model": "site",
+"id": "en_lv031",
+"text": "Cynicism is the weapon of the weak.",
+"heard": "Cynicism is the weapon of the weak.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv032",
+"text": "Quantum theory describes the manifestation of things to each other.",
+"heard": "Quantum theory describes the manifestation of things to each other.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv033",
+"text": "Chess is a game that simulates the conflict between two armies.",
+"heard": "Chess is a game that simulates the conflict between two armies.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv034",
+"text": "The nation whose land we're on was forcibly relocated to Oklahoma.",
+"heard": "The nation whose land we're on was forcibly relocated to Oklahoma.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv035",
+"text": "You seem a bit edgy today. Is something bothering you?",
+"heard": "You seem a bit edgy today. Is something bothering you?",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv036",
+"text": "I bought a pendant to wear to the party.",
+"heard": "I bought a pendant to wear to the party.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv037",
+"text": "The Buddha attained enlightenment under a Bodhi tree.",
+"heard": "The Buddha attained enlightenment under a Bodhi tree.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv038",
+"text": "There was eternal twilight in the place.",
+"heard": "There was eternal twilight in the place.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv039",
+"text": "What do you want your legacy to be?",
+"heard": "What do you want your legacy to be?",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv040i",
+"text": "Hey! Long time no see!",
+"heard": "Hey, long time no see.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv041i",
+"text": "Alas, I was inattentive.",
+"heard": "Alas, I was inattentive",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv042i",
+"text": "Well, Cupid is a terrible sniper.",
+"heard": "Well, Cupid is a terrible sniper.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv043i",
+"text": "Oops, the number is wrong.",
+"heard": "Oops, the number is wrong.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv044i",
+"text": "Oh jeez, I think I forgot to pay the bill.",
+"heard": "Oh jeez, I think I forgot to pay the bill.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv045i",
+"text": "Hey, is that a demonic duck of some sort?",
+"heard": "Hey, is that a demonic duck of some sort?",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv046i",
+"text": "Hey, you! No running by the pool!",
+"heard": "Hey you, no running by the pool.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_lv047i",
+"text": "Hey, my friend, how are you?",
+"heard": "Hey my friend, how are you?",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv036",
+"text": "I bought a pendant to wear to the party.",
+"heard": "I bought a pendant to wear to the party.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv037",
+"text": "The Buddha attained enlightenment under a Bodhi tree.",
+"heard": "The Buddha attained enlightenment under a Bodhi tree.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv038",
+"text": "There was eternal twilight in the place.",
+"heard": "There was eternal twilight in the place.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv039",
+"text": "What do you want your legacy to be?",
+"heard": "What do you want your legacy to be?",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv040i",
+"text": "Hey! Long time no see!",
+"heard": "Hey, long time no see.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv041i",
+"text": "Alas, I was inattentive.",
+"heard": "Alas, I was inattentive.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv042i",
+"text": "Well, Cupid is a terrible sniper.",
+"heard": "Well, Cupid is a terrible sniper.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv043i",
+"text": "Oops, the number is wrong.",
+"heard": "Oops, the number is wrong.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv044i",
+"text": "Oh jeez, I think I forgot to pay the bill.",
+"heard": "Oh, jeez, I think I forgot to pay the bill.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv045i",
+"text": "Hey, is that a demonic duck of some sort?",
+"heard": "Hey, is that a demonic duck of some sort?",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv046i",
+"text": "Hey, you! No running by the pool!",
+"heard": "Hey you! No running by the pool!",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv047i",
+"text": "Hey, my friend, how are you?",
+"heard": "Hey my friend, how are you?",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv000",
+"text": "I can make myself understood in English.",
+"heard": "I can make myself understood in English.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv001",
+"text": "I'll do it at the first opportunity.",
+"heard": "I'll do it at the first opportunity.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv002",
+"text": "A noun can be singular or plural.",
+"heard": "A noun can be singular or plural.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv003",
+"text": "Students here get their textbooks for free.",
+"heard": "Students here get their textbooks for free.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv004",
+"text": "He is a member of my family.",
+"heard": "he is a member of my family",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv005",
+"text": "The only source of knowledge is experience.",
+"heard": "The only source of knowledge is experience",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv006",
+"text": "I found a secret passage in the library.",
+"heard": "I found a secret passage in the library",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv007",
+"text": "I wish you success in your work.",
+"heard": "I wish you success in your work.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv008",
+"text": "I always confuse John and his twin brother.",
+"heard": "I always confuse John and his twin brother.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv009",
+"text": "Tom said Mozart was his favorite composer.",
+"heard": "Tom said Mozart was his favorite composer.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv010",
+"text": "You may eat whenever you want to.",
+"heard": "You may eat whenever you want to.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv011",
+"text": "Her glasses let her see with twenty-twenty vision.",
+"heard": "Her glasses let her see with 20-20 vision.",
+"wer": 0.222
+},
+{
+"model": "new",
+"id": "en_lv024",
+"text": "The dense fog made the building invisible.",
+"heard": "The dense fog made the building invisible.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv025",
+"text": "Tom was a friend and a mentor.",
+"heard": "Tom was a friend and a mentor.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv026",
+"text": "In English the verb precedes the object.",
+"heard": "In English the verb precedes the object.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv027",
+"text": "Hong Kong Island is a concrete jungle.",
+"heard": "Hong Kong Island is a concrete jungle.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv028",
+"text": "I don't understand why people idolize criminals.",
+"heard": "I don't understand why people idolize criminals.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv029",
+"text": "The road is parallel to the river.",
+"heard": "The road is parallel to the river.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv030",
+"text": "India and China are two BRIC bloc countries.",
+"heard": "India and China are two brick block countries.",
+"wer": 0.25
+},
+{
+"model": "new",
+"id": "en_lv031",
+"text": "Cynicism is the weapon of the weak.",
+"heard": "Cynicism is the weapon of the weak",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv032",
+"text": "Quantum theory describes the manifestation of things to each other.",
+"heard": "Quantum theory describes the manifestation of things to each other",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv033",
+"text": "Chess is a game that simulates the conflict between two armies.",
+"heard": "Chess is a game that simulates the conflict between two armies.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv034",
+"text": "The nation whose land we're on was forcibly relocated to Oklahoma.",
+"heard": "The nation whose land we're on was forcibly relocated to Oklahoma.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv035",
+"text": "You seem a bit edgy today. Is something bothering you?",
+"heard": "You seem a bit edgy today. Is something bothering you?",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv012",
+"text": "Are there any French-speaking doctors working here?",
+"heard": "Are there any French-speaking doctors working here?",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv013",
+"text": "The caller refused to give us his name.",
+"heard": "The caller refused to give us his name.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv014",
+"text": "Many English words are derived from Latin.",
+"heard": "Many English words are derived from Latin.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv015",
+"text": "This is a hazard to your health.",
+"heard": "This is a hazard to your health.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv016",
+"text": "This painting was restored by the museum.",
+"heard": "This painting was restored by the museum.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv017",
+"text": "Give the book to whomever wants it.",
+"heard": "give the book to whomever wants it",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv018",
+"text": "The definition in the dictionary is different.",
+"heard": "The definition in the dictionary is different.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv019",
+"text": "I'm getting fed up with social justice warriors.",
+"heard": "I'm getting fed up with social justice warriors.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv020",
+"text": "I really like decasyllabic verses in poetry.",
+"heard": "I really like decosyllabic verses in poetry.",
+"wer": 0.143
+},
+{
+"model": "new",
+"id": "en_lv021",
+"text": "Alex found consolation in the words of his friend.",
+"heard": "Alex found consolation in the words of his friend.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv022",
+"text": "Even a glass eye can see its blindness.",
+"heard": "Even a glass eye can see its blindness.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "en_lv023",
+"text": "This book reflects the worldview of the author.",
+"heard": "This book reflects the worldview of the author.",
+"wer": 0.0
+}
+]

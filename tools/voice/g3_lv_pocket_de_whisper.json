@@ -1,0 +1,674 @@
+[
+{
+"model": "site",
+"id": "de_lv000",
+"text": "Gibt es in der Nähe eine Bank?",
+"heard": "gibt es in der Nähe eine Bank?",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv001",
+"text": "Im Treppenhaus steht ein Mann mit Müll. Das ist Herr Becker, der Nachbar.",
+"heard": "Im Treppenhaus steht ein Mann mit Müll. Das ist Herr Becker, der Nachbar.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv002",
+"text": "Am Tage ihrer Hochzeit sind alle Bräute schön.",
+"heard": "Am Tage ihrer Hochzeit sind alle Bräute schön.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv003",
+"text": "Sie brauchen eine deutsche Übersetzung Ihres Schulzeugnisses, weil ein Amt das verlangt.",
+"heard": "Sie brauchen eine deutsche Übersetzung Ihres Schulzeugnisses, weil ein Amt das verlangt.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv004",
+"text": "Dieses Lied ist in Japan sehr beliebt.",
+"heard": "Dieses Lied ist in Japan sehr beliebt.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv005",
+"text": "Wegen der Baustelle gibt es eine Umleitung.",
+"heard": "Wegen der Baustelle gibt es eine Umleitung.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv006",
+"text": "Ich dachte, Tom interessiere sich für Sport.",
+"heard": "Ich dachte, Tom interessiere sich für Sport.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv007",
+"text": "Im Parkhaus am Markt sind noch Plätze frei.",
+"heard": "Im Parkhaus am Markt sind noch Plätze frei.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv008",
+"text": "Frei ist, wer in Ketten tanzen kann.",
+"heard": "frei ist, wer in Ketten tanzen kann.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv009",
+"text": "Sagst du das vor dem Hintergrund eigener Erfahrungen?",
+"heard": "Sagst du das vor dem Hintergrund eigener Erfahrungen?",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv010",
+"text": "Null, eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn.",
+"heard": "012345678910",
+"wer": 1.0
+},
+{
+"model": "site",
+"id": "de_lv011",
+"text": "Muss unser Land in alternative Energien investieren?",
+"heard": "Muss unser Land in alternative Energien investieren?",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv012",
+"text": "Der Frühstückstisch ist voll mit Brot, Käse und Eiern.",
+"heard": "der frühstückstisch ist voll mit brot käse und eiern",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv013",
+"text": "Nach dem Essen trinke ich gern einen Espresso.",
+"heard": "Nach dem Essen trinke ich gern einen Espresso.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv014",
+"text": "Am Tisch sitzt eine große Patchworkfamilie: seine, ihre und gemeinsame Kinder.",
+"heard": "Am Tisch sitzt eine große Patchwork-Familie, seine ihre und gemeinsame Kinder.",
+"wer": 0.182
+},
+{
+"model": "site",
+"id": "de_lv015",
+"text": "Nach der Operation bleibt sie drei Tage stationär.",
+"heard": "Nach der Operation bleibt sie drei Tage stationär.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv016",
+"text": "Für mich nur eine Scheibe Brot, bitte.",
+"heard": "Für mich nur eine Scheibe Brot, bitte.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv017",
+"text": "Meine Abstellkammer ist voller Kartons vom Umzug.",
+"heard": "Meine Abstellkammer ist voller Kartons vom Umzug.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv018",
+"text": "Du klingst abgehackt, ich rufe neu an.",
+"heard": "Du klingst abgehackt, ich rufe neu an.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv019",
+"text": "Wie fühlt sich der Patient heute Morgen?",
+"heard": "Wie fühlt sich der Patient heute Morgen?",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv020",
+"text": "In unserer Abteilung ist ein neuer Programmierer.",
+"heard": "In unserer Abteilung ist ein neuer Programmierer.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv021",
+"text": "Ist das ein Vogel oder ein Drache?",
+"heard": "Ist das ein Vogel oder ein Drache?",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv022",
+"text": "Das ist eines der ältesten Häuser im Stadtviertel.",
+"heard": "Das ist eines der ältesten Häuser im Stadtviertel.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv023",
+"text": "Ich glaube nicht, dass Tom an dem Skandal beteiligt war.",
+"heard": "Ich glaube nicht, dass Tom an dem Skandal beteiligt war.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv024",
+"text": "Die meisten Figuren im Anime haben große Augen.",
+"heard": "Die meisten Figuren im Anime haben große Augen.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv025",
+"text": "Die Freundschaft wandelte sich allmählich in Liebe.",
+"heard": "Die Freundschaft wandelte sich allmählich in Liebe.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv026",
+"text": "Anständige Leute gehen nicht an solche Orte.",
+"heard": "Anständige Leute gehen nicht an solche Orte.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv027",
+"text": "Das Sofa passt nicht durch die Tür.",
+"heard": "Das Sofa passt nicht durch die Tür.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv028",
+"text": "Von Frühling bis Herbst dröhnt draußen nahezu täglich irgendwo ein Rasenmäher.",
+"heard": "Von Frühling bis Herbst dröhnt draußen nahezu täglich irgendwo ein Rasenmäher.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv029",
+"text": "Tom ist nicht so klug wie Sie.",
+"heard": "Tom ist nicht so klug wie sie.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv030",
+"text": "Herrn Günters Schlüsselbund hat einen kleinen Elefanten.",
+"heard": "Herrn Günthers Schlüsselbund hat einen kleinen Elefanten.",
+"wer": 0.143
+},
+{
+"model": "site",
+"id": "de_lv031",
+"text": "Nichts macht mich produktiver als die letzte Minute.",
+"heard": "Nichts macht mich produktiver als die letzte Minute.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv032",
+"text": "Einigkeit und Recht und Freiheit für das deutsche Vaterland!",
+"heard": "Einigkeit und Recht und Freiheit für das deutsche Vaterland.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv033",
+"text": "Ich schwöre, dass ich auf dich warten werde.",
+"heard": "Ich schwöre, dass ich auf dich warten werde.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv034",
+"text": "Der Therapeut behandelt die Rückenverletzung des Patienten.",
+"heard": "Der Therapeut behandelt die Rückenverletzung des Patienten.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv035",
+"text": "Das ist kein Substantiv, sondern ein Adjektiv.",
+"heard": "Das ist kein Substantiv, sondern ein Adjektiv.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv036",
+"text": "Der Bleistift ist unter das Sofa gerollt.",
+"heard": "Der Bleistift ist unter das Sofa gerollt.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv037",
+"text": "Es ist nicht rassistisch, es ist die reine Wahrheit.",
+"heard": "Es ist nicht rassistisch, es ist die reine Wahrheit.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv038",
+"text": "Der Außenminister sagte, dass Krieg unausweichlich sei.",
+"heard": "Der Außenminister sagte, dass Krieg unausweichlich sei.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv039",
+"text": "Beim Angeln entspannt sich Heinz am besten.",
+"heard": "Beim Angeln entspannt sich Heinz am besten.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv040i",
+"text": "Oh, du bist krank? Gute Besserung!",
+"heard": "Du bist krank. Gute Besserung.",
+"wer": 0.167
+},
+{
+"model": "site",
+"id": "de_lv041i",
+"text": "Na gut, umso besser.",
+"heard": "Na gut, umso besser.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv042i",
+"text": "Oh, das Obst ist schon schlecht geworden.",
+"heard": "Oh, das Obst ist schon schlecht geworden.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv043i",
+"text": "Oh, unser Zug kommt jetzt!",
+"heard": "Oh, unser Zug kommt jetzt!",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv044i",
+"text": "Oh nein, es regnet!",
+"heard": "Oh nein, es regnet.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv045i",
+"text": "Oh, alles ist hier besetzt.",
+"heard": "Oh, alles ist hier besetzt.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv046i",
+"text": "Oh, das ist falsch!",
+"heard": "Oh, das ist falsch.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "de_lv047i",
+"text": "Oh, die Milch ist abgelaufen!",
+"heard": "Oh, die Milch ist abgelaufen.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv036",
+"text": "Der Bleistift ist unter das Sofa gerollt.",
+"heard": "Der Bleistift ist unter das Sofa gerollt.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv037",
+"text": "Es ist nicht rassistisch, es ist die reine Wahrheit.",
+"heard": "Es ist nicht rassistisch, es ist die reine Wahrheit.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv038",
+"text": "Der Außenminister sagte, dass Krieg unausweichlich sei.",
+"heard": "Der Außenminister sagte, dass Krieg unausweichlich sei.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv039",
+"text": "Beim Angeln entspannt sich Heinz am besten.",
+"heard": "Beim Angeln entspannt sich Heinz am besten.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv040i",
+"text": "Oh, du bist krank? Gute Besserung!",
+"heard": "Oh, du bist krank? Gute Besserung!",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv041i",
+"text": "Na gut, umso besser.",
+"heard": "Na gut, umso besser.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv042i",
+"text": "Oh, das Obst ist schon schlecht geworden.",
+"heard": "Oh, das Obst ist schon schlecht geworden.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv043i",
+"text": "Oh, unser Zug kommt jetzt!",
+"heard": "Oh, unser Zug kommt jetzt?",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv044i",
+"text": "Oh nein, es regnet!",
+"heard": "Oh nein, es regnet.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv045i",
+"text": "Oh, alles ist hier besetzt.",
+"heard": "O, alles ist hier besetzt.",
+"wer": 0.2
+},
+{
+"model": "new",
+"id": "de_lv046i",
+"text": "Oh, das ist falsch!",
+"heard": "Oh das ist falsch.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv047i",
+"text": "Oh, die Milch ist abgelaufen!",
+"heard": "Oh, die Milch ist abgelaufen.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv024",
+"text": "Die meisten Figuren im Anime haben große Augen.",
+"heard": "Die meisten Figuren im Anime haben große Augen.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv025",
+"text": "Die Freundschaft wandelte sich allmählich in Liebe.",
+"heard": "Die Freundschaft wandelte sich allmählich in Liebe.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv026",
+"text": "Anständige Leute gehen nicht an solche Orte.",
+"heard": "Anständige Leute gehen nicht an solche Orte.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv027",
+"text": "Das Sofa passt nicht durch die Tür.",
+"heard": "Das Sofa passt nicht durch die Tür.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv028",
+"text": "Von Frühling bis Herbst dröhnt draußen nahezu täglich irgendwo ein Rasenmäher.",
+"heard": "Von Frühling bis Herbst dröhnt draußen nahezu täglich irgendwo ein Rasenmäher.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv029",
+"text": "Tom ist nicht so klug wie Sie.",
+"heard": "Tom ist nicht so klug wie sie.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv030",
+"text": "Herrn Günters Schlüsselbund hat einen kleinen Elefanten.",
+"heard": "Herrn Günthers Schlüsselbund hat einen kleinen Elefanten.",
+"wer": 0.143
+},
+{
+"model": "new",
+"id": "de_lv031",
+"text": "Nichts macht mich produktiver als die letzte Minute.",
+"heard": "Nichts macht mich produktiver als die letzte Minute.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv032",
+"text": "Einigkeit und Recht und Freiheit für das deutsche Vaterland!",
+"heard": "Einigkeit und Recht und Freiheit für das deutsche Vaterland.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv033",
+"text": "Ich schwöre, dass ich auf dich warten werde.",
+"heard": "Ich schwöre, dass ich auf dich warten werde.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv034",
+"text": "Der Therapeut behandelt die Rückenverletzung des Patienten.",
+"heard": "Der Therapeut behandelt die Rückenverletzung des Patienten.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv035",
+"text": "Das ist kein Substantiv, sondern ein Adjektiv.",
+"heard": "Das ist kein Substantiv, sondern ein Adjektiv.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv000",
+"text": "Gibt es in der Nähe eine Bank?",
+"heard": "Gibt es in der Nähe eine Bank?",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv001",
+"text": "Im Treppenhaus steht ein Mann mit Müll. Das ist Herr Becker, der Nachbar.",
+"heard": "Im Treppenhaus steht ein Mann mit Müll. Das ist Herr Becker, der Nachbar.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv002",
+"text": "Am Tage ihrer Hochzeit sind alle Bräute schön.",
+"heard": "Am Tage ihrer Hochzeit sind alle Bräute schön.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv003",
+"text": "Sie brauchen eine deutsche Übersetzung Ihres Schulzeugnisses, weil ein Amt das verlangt.",
+"heard": "Sie brauchen eine deutsche Übersetzung Ihres Schulzeugnisses, weil ein Amt das verlangt.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv004",
+"text": "Dieses Lied ist in Japan sehr beliebt.",
+"heard": "Dieses Lied ist in Japan sehr beliebt.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv005",
+"text": "Wegen der Baustelle gibt es eine Umleitung.",
+"heard": "Wegen der Baustelle gibt es eine Umleitung.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv006",
+"text": "Ich dachte, Tom interessiere sich für Sport.",
+"heard": "Ich dachte, Tom interessiere sich für Sport.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv007",
+"text": "Im Parkhaus am Markt sind noch Plätze frei.",
+"heard": "Im Parkhaus am Markt sind noch Plätze frei.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv008",
+"text": "Frei ist, wer in Ketten tanzen kann.",
+"heard": "frei ist, wer in Ketten tanzen kann.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv009",
+"text": "Sagst du das vor dem Hintergrund eigener Erfahrungen?",
+"heard": "Sagst du das vor dem Hintergrund eigener Erfahrungen?",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv010",
+"text": "Null, eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn.",
+"heard": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10",
+"wer": 1.0
+},
+{
+"model": "new",
+"id": "de_lv011",
+"text": "Muss unser Land in alternative Energien investieren?",
+"heard": "Muss unser Land in alternative Energien investieren?",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv012",
+"text": "Der Frühstückstisch ist voll mit Brot, Käse und Eiern.",
+"heard": "Der Frühstückstisch ist voll mit Brot, Käse und Eiern.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv013",
+"text": "Nach dem Essen trinke ich gern einen Espresso.",
+"heard": "Nach dem Essen trinke ich gern einen Espresso.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv014",
+"text": "Am Tisch sitzt eine große Patchworkfamilie: seine, ihre und gemeinsame Kinder.",
+"heard": "Am Tisch sitzt eine große Patchwork-Familie, seine, ihre und gemeinsame Kinder.",
+"wer": 0.182
+},
+{
+"model": "new",
+"id": "de_lv015",
+"text": "Nach der Operation bleibt sie drei Tage stationär.",
+"heard": "Nach der Operation bleibt sie drei Tage stationär.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv016",
+"text": "Für mich nur eine Scheibe Brot, bitte.",
+"heard": "Für mich nur eine Scheibe Brot bitte.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv017",
+"text": "Meine Abstellkammer ist voller Kartons vom Umzug.",
+"heard": "Meine Abstellkammer ist voller Kartons vom Umzug.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv018",
+"text": "Du klingst abgehackt, ich rufe neu an.",
+"heard": "Du klingst abgehackt, ich rufe neu an.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv019",
+"text": "Wie fühlt sich der Patient heute Morgen?",
+"heard": "Wie fühlt sich der Patient heute Morgen?",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv020",
+"text": "In unserer Abteilung ist ein neuer Programmierer.",
+"heard": "In unserer Abteilung ist ein neuer Programmierer.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv021",
+"text": "Ist das ein Vogel oder ein Drache?",
+"heard": "Ist das ein Vogel oder ein Drache?",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv022",
+"text": "Das ist eines der ältesten Häuser im Stadtviertel.",
+"heard": "Das ist eines der ältesten Häuser im Stadtviertel.",
+"wer": 0.0
+},
+{
+"model": "new",
+"id": "de_lv023",
+"text": "Ich glaube nicht, dass Tom an dem Skandal beteiligt war.",
+"heard": "Ich glaube nicht, dass Tom an dem Skandal beteiligt war.",
+"wer": 0.0
+}
+]
