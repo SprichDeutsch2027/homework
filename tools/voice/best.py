@@ -59,9 +59,40 @@ class Ear:
     def gop(self, a, text):
         np, torch = self.np, self.torch; z = np.zeros(3200, "f"); x = self.fe(np.concatenate([z, a, z]), sampling_rate=16000, return_tensors="pt").input_values
         with torch.no_grad(): lp = torch.log_softmax(self.pm(x).logits[0], -1)
-        ids = [i for i in self.tok(tts_text(text)).input_ids if i > 3]; g = lp.max(-1).values.sum().item()
-        if not ids or len(ids) >= len(lp): return 9.0, 0
-        l = torch.nn.functional.ctc_loss(lp[:, None], torch.tensor([ids]), torch.tensor([len(lp)]), torch.tensor([len(ids)]), blank=self.pm.config.pad_token_id, reduction="sum").item(); return round((l + g) / len(ids), 2), len(ids)
+        g = lp.max(-1).values.sum().item(); V = [v for v in self.refs(text) if 0 < len(v) < len(lp)]
+        if not V: return 9.0, 0
+        f = lambda v: torch.nn.functional.ctc_loss(lp[:, None], torch.tensor([v]), torch.tensor([len(lp)]), torch.tensor([len(v)]), blank=self.pm.config.pad_token_id, reduction="sum").item()
+        return min((round((f(v) + g) / len(v), 2), len(v)) for v in V)
+    # Что ждём услышать — несколько допустимых вариантов, засчитывается ближайший (24.12: по одному espeak «Beamer», «rotten», «Jahr» были «плохими» всегда):
+    #   espeak-ng; наша база транскрипций (words/data/ipa) для коротких текстов; у немецкого — r после гласной без звука или как ɐ («Jahr» = [jaː(ɐ)]).
+    def refs(self, text):
+        if not hasattr(self, "voc"):
+            self.voc = self.tok.get_vocab(); self.inv = {i: t for t, i in self.voc.items()}; self.db = {}
+            for p in glob.glob(f"{R}/words/data/ipa/{self.tl}/*.json"): self.db.update(json.load(open(p)))
+        V = [[i for i in self.tok(tts_text(text)).input_ids if i > 3]]; W = re.sub(r"[^\w' äöüßÄÖÜ-]", " ", text).split()
+        if 0 < len(W) < 4:
+            X = [self.db.get(w) or self.db.get(w.lower()) or self.db.get(w[:1].upper() + w[1:]) for w in W]
+            if any(X):
+                alt = [[self.ipa(str(z)) for z in (x if isinstance(x, list) else [x])][:3] if x else [[i for i in self.tok(w).input_ids if i > 3]] for w, x in zip(W, X)]
+                import itertools; V += [sum(c, []) for c in itertools.islice(itertools.product(*alt), 8)]
+        if self.tl == "de":
+            vow = lambda i: self.inv.get(i, "")[:1] in "aeiouyɑɛɪɔʊʏøœɐəɜ"; A = self.voc["ɐ"]
+            for ids in list(V):
+                r = {k for k, i in enumerate(ids) if self.inv.get(i) in ("ɾ", "r", "ʁ") and k and vow(ids[k - 1]) and not (k + 1 < len(ids) and vow(ids[k + 1]))}
+                if r: V += [[i for k, i in enumerate(ids) if k not in r], [A if k in r else i for k, i in enumerate(ids)]]
+            V += [[A if self.inv.get(i) == "ɜ" else i for i in v] for v in V if any(self.inv.get(i) == "ɜ" for i in v)]
+        return V
+    def ipa(self, s):      # транскрипция нашей базы → звуки распознавателя
+        s = re.sub(r"[ˈˌʔ~()\s.\-̥̊]", "", s)
+        M = [("ɔɪ̯", "ɔø"), ("ɔʏ̯", "ɔø"), ("aɪ̯", "aɪ"), ("aʊ̯", "aʊ"), ("n̩", "ən"), ("l̩", "əl"), ("m̩", "əm"), ("ɐ̯", "ɾ"), ("ʁ", "ɾ"), ("ɐ", "ɜ"), ("aː", "ɑː"), ("ʏ", "y"), ("̯", ""), ("̩", "")] if self.tl == "de" else [("ɝ", "ɜː"), ("ɑ", "ɑː"), ("ɔɪ", "\1"), ("ɔ", "ɔː"), ("\1", "ɔɪ"), ("i", "iː"), ("u", "uː"), ("ːː", "ː")]
+        for a, b in M: s = s.replace(a, b)
+        if self.tl == "en": s = re.sub(r"(?<=[ːɪɛæʌʊəɹ])t(?=[əɚɪi])", "ɾ", s)
+        o = []
+        while s:
+            for n in (3, 2, 1):
+                if s[:n] in self.voc and (n > 1 or s[0] not in "̃ː"): o.append(self.voc[s[:n]]); break
+            s = s[n:]
+        return o
     def judge(self, a, text):
         """a — 16 кГц. → {w1, w2: что слышно, s1, s2: похожесть, gop, rate: слогов/с, dur, tail: лишний звук, on/off: громкость первых/последних 15 мс речи к пику (обрыв), pk}"""
         np = self.np; o = {"pk": round(float(np.abs(a).max()) if len(a) else 0, 3)}
@@ -136,8 +167,19 @@ def redo(kind, tl, i, n, out, cap=0):
         if z % 5 == 4: print(kind, tl, i, z + 1, round(time.time() - t0), "с", flush=True)
     return 3 if cap and len(todo) > cap else 0
 
+def regop(tl, src, out, lim=.45):      # пересчитать gop новыми эталонами у записей, где он был высоким (без Whisper)
+    import numpy as np, torch
+    from transformers import AutoFeatureExtractor, AutoTokenizer, Wav2Vec2ForCTC
+    E = Ear.__new__(Ear); torch.set_num_threads(int(os.environ.get("THREADS", "2"))); E.tl, E.np, E.torch = tl, np, torch; E.fe = AutoFeatureExtractor.from_pretrained(PHON); E.tok = AutoTokenizer.from_pretrained(PHON, phonemizer_lang="de" if tl == "de" else "en-us"); E.pm = Wav2Vec2ForCTC.from_pretrained(PHON).eval(); D = {}
+    for p in glob.glob(f"{src}/**/listen_{tl}_*.json", recursive=True): D.update(json.load(open(p)))
+    O = json.load(open(out)) if os.path.exists(out) else {}; T = [f for f, o in D.items() if f not in O and o.get("gop", 0) > lim]; t0 = time.time(); print(tl, "пересчитать", len(T), flush=True)
+    for z, f in enumerate(T):
+        O[f] = E.gop(E.load(f"{R}/words/audio/{tl}/{f}"), D[f]["t"])[0]
+        if z % 200 == 199 or z == len(T) - 1: json.dump(O, open(out, "w")); print(tl, z + 1, round(time.time() - t0), flush=True)
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "map": mkmap()
     if a[0] == "redo": sys.exit(redo(a[1], a[2], int(a[3]), int(a[4]), a[5], int(a[6]) if len(a) > 6 else 0))
+    if a[0] == "regop": regop(a[1], a[2], a[3])
     if a[0] == "listen": listen(a[1], int(a[2]), int(a[3]), a[4])

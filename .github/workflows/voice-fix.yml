@@ -1,0 +1,113 @@
+# Худшие и недостающие записи тренажёра — голосом v5 (принят преподавателем 24.12.2026, 15:25) раньше общей очереди. Список — tools/voice/fix_parts/ (ветка feat/voice-best-…), озвучка и проверка — как voice-prod.yml ветки voice-check.
+# Запуск — правка tools/voice/fix_run.txt: строки «язык частей вид» (de 16 jall / en 8 jphr). Одновременно не больше 5 машин. На сайт не пишет, итог — артефакты fix-<язык>-<часть> (зеркало words/audio + judge_*.json).
+name: Лучшая озвучка — худшие слова новым голосом
+on:
+  push:
+    branches: ["feat/**"]
+    paths: [tools/voice/fix_run.txt]
+permissions:
+  contents: read
+concurrency:
+  group: voice-fix-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.p.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/voice/fix_run.txt
+          sparse-checkout-cone-mode: false
+      - id: p
+        run: echo "jobs=$(python3 -c "import json;L=[l.split() for l in open('tools/voice/fix_run.txt') if l.strip() and l[0]!='#'];J=[dict(tl=t,part=str(i),words=w) for t,n,w in L for i in range(int(n))];J.sort(key=lambda x:int(x['part']));print(json.dumps(J))")" >> "$GITHUB_OUTPUT"
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    env:
+      TL: ${{ matrix.tl }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/voice/
+            tools/ipa_g2p.py
+            words/data/read/
+            words/data/ipa/
+      - uses: actions/checkout@v4
+        with:
+          ref: voice-check
+          path: _vc
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: tools/voice/
+      - run: rm _vc/tools/voice/best.py && cp -r _vc/tools/voice/. tools/voice/ && rm -rf _vc      # движок — из voice-check, проверка best.py — отсюда (новые эталоны)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Зависимости
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox espeak-ng
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts soundfile scipy praat-parselmouth faster-whisper phonemizer num2words jellyfish
+          python3 -c "from huggingface_hub import snapshot_download as s; s('Qwen/Qwen3-TTS-12Hz-0.6B-Base'); s('facebook/wav2vec2-xlsr-53-espeak-cv-ft')"
+      - name: Озвучка (лучший из 3 дублей, перезапуск процесса каждые 20 записей — память Qwen3 растёт)
+        env:
+          THREADS: "4"
+          TQDM_DISABLE: "1"
+          TAKES: "3"
+          BATCH: "1"   # 24.12: дубли одной пачкой — на 17–24 % быстрее, качество то же (turbo 81 против 80 из 90 слов)
+          VOICE: "1"
+        run: |
+          case "${{ matrix.words }}" in
+            jdot) export DOT=qwen_cl JUDGE2=words TAKES_W=5 ;;        # слова: точка + судья, до 5 дублей
+            jphr) export DOT="" JUDGE2=phrases ;;                      # фразы: судья Whisper (EN «I am» вместо «I'm», имена)
+            jall) export DOT=qwen_cl JUDGE2=whisper TAKES_W=5 ;;      # и то и другое (DE: слова и фразы)
+            *) export DOT="" ;;
+          esac
+          P=tools/voice/fix_parts/part_${{ matrix.tl }}_$(printf %03d ${{ matrix.part }}).json
+          # 24.12: куски — до 20 записей и до 220 букв текста (длинные фразы съедают память быстрее: 10 фраз темы 1 → 15,2 ГБ из 16 и «зависание»)
+          python3 -c "
+          import json; L=json.load(open('$P')); C=[[]]; n=0
+          for x in L:
+              if C[-1] and (len(C[-1]) >= 20 or n + len(x[1]) > 220): C.append([]); n=0
+              C[-1].append(x[:4]); n += len(x[1])
+          [json.dump(c, open(f'/tmp/c{i:04d}.json','w'), ensure_ascii=False) for i, c in enumerate(C)]; print(len(L), 'записей,', len(C), 'кусков')"
+          # время машины ограничено (6 ч): за 20 мин до конца — останавливаемся, готовое уходит в артефакт; недоделанное — следующим запуском
+          END=$(( $(date +%s) + 320*60 ))
+          for c in /tmp/c*.json; do
+            [ $(date +%s) -gt $END ] && { echo "время вышло на $c"; break; }
+            # кусок — не дольше 25 мин; недоделанное — вторым процессом (готовые записи пропускаются)
+            for a in 1 2; do timeout 1500 python3 tools/voice/g3_synth.py qwen_cl $TL /tmp/out --refs tools/voice/g3_ref/v5 --list $c 2>&1 | grep -v pad_token | tail -n 2 || true; done
+          done
+      - name: Упаковка, проверка, вторая попытка
+        if: always()
+        env: {THREADS: "4", TQDM_DISABLE: "1", BATCH: "1", VOICE: "1", TAKES: "8", TAKES_W: "8"}
+        run: |
+          P=tools/voice/fix_parts/part_${{ matrix.tl }}_$(printf %03d ${{ matrix.part }}).json; T=${{ matrix.tl }}_${{ matrix.part }}
+          python3 tools/voice/g3_prod.py pack /tmp/out/qwen_cl $P /tmp/site || true
+          cp /tmp/out/qwen_cl/meta_*.json /tmp/site/meta_$T.json || true
+          python3 tools/voice/g3_judge.py check /tmp/site $P /tmp/site/judge_$T.json 2>&1 | grep провер || true
+          # что не расслышали ни small, ни turbo — ещё 8 дублей; остаётся лучшая из двух записей
+          B=/tmp/site/judge_${T}_bad.json
+          if [ -s $B ] && [ "$(python3 -c "import json;print(len(json.load(open('$B'))))")" != "0" ]; then
+            [ "${{ matrix.tl }}" = de ] && export DOT=qwen_cl JUDGE2=whisper || export DOT="" JUDGE2=whisper
+            python3 -c "import json;L=json.load(open('$B'));[json.dump([x[:4] for x in L[i:i+4]],open(f'/tmp/r{i//4:03d}.json','w'),ensure_ascii=False) for i in range(0,len(L),4)]"
+            for c in /tmp/r*.json; do timeout 1200 python3 tools/voice/g3_synth.py qwen_cl $TL /tmp/out2 --refs tools/voice/g3_ref/v5 --list $c 2>&1 | tail -n 1 || true; done
+            python3 tools/voice/g3_prod.py pack /tmp/out2/qwen_cl $B /tmp/site2 && python3 tools/voice/g3_judge.py check /tmp/site2 $B /tmp/j2.json 2>&1 | grep провер && python3 tools/voice/g3_judge.py keep /tmp/site /tmp/site2 /tmp/site/judge_$T.json /tmp/j2.json || true
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fix-${{ matrix.tl }}-${{ matrix.part }}
+          path: /tmp/site/
+          retention-days: 60
