@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        voice: [f5, f6, m5, m6, ef5, em5]
+        voice: [em6, em7]
     steps:
       - uses: actions/checkout@v4
         with:

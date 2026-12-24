@@ -93,6 +93,16 @@
    "voice": "m",
    "instruct": "An American man of about 40 with a natural, low, relaxed speaking voice (bass-baritone). He speaks fluent everyday English at a normal pace, like a native talking to a colleague: calm, connected, natural melody, not excited, not theatrical, not reading aloud. Native speaker of General American English without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise.",
    "tl": "en"
+  },
+  "em6": {
+   "voice": "m",
+   "instruct": "An American man of about 50 with a deep, warm, steady voice. Natural, fluent conversational English as people really speak, normal speed, calm and friendly, small natural ups and downs in melody, no exaggeration, not an announcer. Native speaker of General American English without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise.",
+   "tl": "en"
+  },
+  "em7": {
+   "voice": "m",
+   "instruct": "An American man of about 45 with an even, low baritone voice that always stays in the same low register. Relaxed, friendly everyday conversation at a normal pace, clear pronunciation, moderate natural melody, not excited, not theatrical. Native speaker of General American English without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise.",
+   "tl": "en"
   }
  },
  "ref_text_en": {
