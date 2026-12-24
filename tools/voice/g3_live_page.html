@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Какой голос живее</title>
+<meta name="claude:search" content="Страница прослушивания немецких голосов: один и тот же диалог звучит как сейчас на сайте и тремя парами новых голосов, ниже каждый женский и мужской голос отдельно. Слушатель ставит оценку «живой», «средне» или «не то» и пишет замечание. Оценки сохраняются.">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1419);--ink:light-dark(#111,#eef2f5);--mut:light-dark(#555d65,#a9b3bb);--ac:light-dark(#0b5cad,#6fb3f5);--on:light-dark(#fff,#0b1520);--hd:light-dark(#0b3d6e,#0b2a4a);--line:light-dark(#d9dfe4,#2b3742);--card:light-dark(#f3f6f8,#17202a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--hd);color:#fff;padding:32px 16px 26px}
+header>div,main{max-width:900px;margin:0 auto}
+h1{font:800 clamp(38px,8vw,60px)/1 "Sofia Sans Condensed",sans-serif;margin:0 0 12px}
+header p{margin:0;max-width:58ch}
+main{padding:0 16px 60px}
+h2{font:800 32px/1.1 "Sofia Sans Condensed",sans-serif;margin:34px 0 4px}
+.lead{color:var(--mut);margin:0 0 12px;max-width:66ch}
+.v{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 16px;align-items:center;background:var(--card);border-radius:14px;padding:14px;margin:10px 0}
+.v b{font-size:19px;display:block}.v small{color:var(--mut);font-size:15px}
+button{font:600 16px/1 "Instrument Sans",system-ui,sans-serif;min-height:46px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.p{width:58px;height:58px;border-radius:50%;padding:0;background:var(--ac);color:var(--on);border:0;display:grid;place-items:center}
+.p svg{width:24px;height:24px;fill:currentColor}
+.r{display:flex;gap:6px;flex-wrap:wrap}.r button.on{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.bar{grid-column:1/-1;height:5px;border-radius:3px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ac)}
+details{margin:12px 0}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}details p{margin:4px 0}
+textarea{width:100%;min-height:96px;font:17px/1.4 "Instrument Sans",system-ui,sans-serif;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+#sv{color:var(--mut);min-height:26px}
+@media(max-width:640px){.v{grid-template-columns:auto minmax(0,1fr)}.r{grid-column:1/-1}.r button{flex:1}}
+</style></head><body>
+<header><div><h1>Какой голос живее</h1>
+<p>Новые немецкие голоса без замедления и без записей из аудиокниг. Слушайте и отмечайте: похоже ли это на живого немца?</p></div></header>
+<main>
+<h2>Один диалог, четыре озвучки</h2><p class="lead">Первая звучит на сайте сейчас, три другие новые. У Розы, Амира и фрау Брандль в каждой новой озвучке свой голос.</p>
+<div id="d"></div><details><summary>Текст диалога</summary><div id="dt"></div></details>
+<h2>Женские голоса</h2><p class="lead">Каждый голос говорит одни и те же пять фраз.</p><div id="w"></div>
+<h2>Мужские голоса</h2><p class="lead">Те же пять фраз.</p><div id="m"></div>
+<details><summary>Текст фраз</summary><div id="pt"></div></details>
+<h2>Что ещё не так</h2><p class="lead">Напишите, если слышите эхо, помехи, неверный темп или странную интонацию, и в каком голосе.</p>
+<textarea id="note" aria-label="Замечание"></textarea><p id="sv" role="status"></p>
+</main>
+<script id="data" type="application/json">/*DATA*/{}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),M={},au=new Audio();let db=null,cur='';
+const G={d:[['d0','Сейчас на сайте','для сравнения'],['dA','Озвучка А','новые голоса'],['dB','Озвучка Б','новые голоса'],['dC','Озвучка В','новые голоса']],
+ w:[['w1','Женский 1','Роза в озвучке А'],['w2','Женский 2','Роза в озвучке Б'],['w3','Женский 3','Роза в озвучке В']],
+ m:[['m1','Мужской 1','Амир в озвучке А'],['m2','Мужской 2','Амир в озвучке Б'],['m3','Мужской 3','Амир в озвучке В']]};
+const PL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>',PA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+for(const g in G)$(g).innerHTML=G[g].map(([i,n,s])=>`<div class="v" id="v-${i}"><button class="p" data-p="${i}" aria-label="Слушать: ${n}">${PL}</button><div><b>${n}</b><small>${s}</small></div><div class="r">${[['live','Живой'],['mid','Средне'],['no','Не то']].map(([v,t])=>`<button data-m="${i}" data-v="${v}" aria-pressed="false">${t}</button>`).join('')}</div><div class="bar"><i></i></div></div>`).join('');
+const add=(id,L)=>L.forEach(t=>{const p=document.createElement('p');p.textContent=t;$(id).append(p)});
+add('dt',D.dlg.map(x=>x[0]+': '+x[1]));add('pt',D.ph);
+const paint=()=>document.querySelectorAll('[data-m]').forEach(b=>{const on=M[b.dataset.m]===b.dataset.v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+const say=t=>$('sv').textContent=t;
+async function put(id,o){if(!db){say('Оценки сейчас не сохраняются: напишите их в чат.');return}say('Сохраняю…');try{await db.doc('marks/'+id).set({...o,t:Date.now()});say('Сохранено')}catch(e){say('Не сохранилось, нажмите ещё раз.')}}
+const icon=()=>document.querySelectorAll('[data-p]').forEach(b=>b.innerHTML=b.dataset.p===cur&&!au.paused?PA:PL);
+['play','pause','ended'].forEach(e=>au.addEventListener(e,icon));
+au.addEventListener('timeupdate',()=>{const i=cur&&$('v-'+cur).querySelector('.bar i');if(i&&au.duration)i.style.width=100*au.currentTime/au.duration+'%'});
+au.addEventListener('error',()=>say('Звук не загрузился, обновите страницу.'));
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.p){if(cur===b.dataset.p&&!au.paused){au.pause();return}if(cur!==b.dataset.p){cur=b.dataset.p;au.src='a/'+cur+'.mp3'}au.play().catch(()=>say('Не удалось включить звук, нажмите ещё раз.'))}
+ else if(b.dataset.m){const i=b.dataset.m;M[i]=M[i]===b.dataset.v?'':b.dataset.v;paint();put(i,{v:M[i]})}});
+let tm;$('note').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>put('note',{note:e.target.value}),800)});
+(async()=>{try{db=await window.claude?.use?.('db');if(!db)return;const s=await db.collection('marks').get();s.docs.forEach(d=>{const x=d.data();if(d.id==='note'){if(!$('note').value)$('note').value=x.note||''}else if(!(d.id in M))M[d.id]=x.v||''});paint()}catch(e){}})();
+}
+</script></body></html>
