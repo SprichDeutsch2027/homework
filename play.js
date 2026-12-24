@@ -122,10 +122,11 @@
     <button type="button" class="sd-gm-ok"><svg class="sd-gm-okr" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25.5"/><circle class="fg" cx="28" cy="28" r="25.5" stroke-dasharray="0 161" transform="rotate(-90 28 28)"/></svg><svg class="sd-gm-i sd-gm-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 12.5 4.3 4.3 8.7-9.3"/></svg><svg class="sd-gm-i sd-gm-in" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg><span class="sd-gm-okt">✓ ${esc(T.done)}</span><small class="sd-gm-okn"></small><span class="sd-gm-okm">${esc(T.more)} ›</span></button>`;
   const pill = document.createElement("button"); pill.type = "button"; pill.className = "sd-gm-pill"; pill.textContent = T.game;
   bar.querySelector(".sd-gm-cmp").onclick = () => menuOpen();
-  bar.querySelector(".sd-gm-prev").onclick = () => { const g = G[cur]; if (g && g.cks && g.ck > 0) return ckGo(g.ck - 1); if (cur > 0) go(cur - 1, -1) };
+  bar.querySelector(".sd-gm-prev").onclick = () => { const g = G[cur]; if (g && g.cks && g.ck > 0) return ckGo(g.ck - 1); if (ltGo(g, -1)) return; if (cur > 0) go(cur - 1, -1) };
   bar.querySelector(".sd-gm-skip").onclick = () => { if (!fwdTry()) return; fwdMark(); if (cur < N - 1) go(cur + 1, 1); else endScreen() };
   /* 14.12 (вечер): на последней странице упражнения кнопка активна всегда: всё сделано — «✓ Готово», нет — «Дальше ›» (к следующему упражнению, без отметки «сделано») */
   bar.querySelector(".sd-gm-ok").onclick = () => { if (!fwdTry()) return; fwdMark(); const g = G[cur]; if (g && g.cks && g.ck < g.cks.length - 1) return ckGo(g.ck + 1);
+    if (ltGo(g, 1)) return;
     if (HWT && window.hwx && !S.done[cur] && window.hwx.tryCheck(g.el)) return;      // всё вписано, но не проверено — сначала проверка, потом дальше
     const p = prog(g); if (p.need && p.have < p.need && !S.done[cur]) { if (cur < N - 1) go(cur + 1, 1); else endScreen(); return } doneCur() };
   if (memoG) bar.querySelector(".sd-gm-memob").onclick = () => memoPop();
@@ -142,7 +143,7 @@
     ON = !!on; if (!remote) LSs("sd_gm", ON ? "1" : "0");
     document.documentElement.classList.toggle("gm", ON);
     if (ON) { if (pill.parentNode) pill.remove(); document.body.appendChild(bar); render(cur, 0); window.scrollTo(0, 0) }
-    else { if (bar.parentNode) bar.remove(); head.remove(); G.forEach(g => g.els.forEach(e => e.classList.remove("gm-show", "gm-card"))); recStopAll(); document.body.appendChild(pill); ringOff(); popHide() }
+    else { if (bar.parentNode) bar.remove(); head.remove(); G.forEach(g => { g.els.forEach(e => e.classList.remove("gm-show", "gm-card")); ltPaint(g) }); recStopAll(); document.body.appendChild(pill); ringOff(); popHide() }
     stdTick(); gmPush();
   }
 
@@ -235,6 +236,7 @@
     if (m && m.querySelector(":scope>.cb,:scope>.cb1")) { const cells = [...m.children].filter(x => !/^(svg)$/i.test(x.tagName) && !x.classList.contains("sd-gm-thr") && !x.classList.contains("lx-lines")), rows = [];
       for (let i = 0; i + 2 < cells.length; i += 3) rows.push([cells[i], cells[i + 1], cells[i + 2]]);
       if (rows.length > 4) return { kind: "match", U: rows, m } }
+    const lt = ltPlan(g); if (lt) return { kind: "list", U: lt.U, lt: 1 };      // 24.12: 🎧 «Лото змісту» — по одной записи (см. «Лото по шагам»)
     if (el.querySelector("img.collage,table.loto,.sd-gm-deck") || /^3\.11$/.test(g.num)) return null;
     if (g.kind === "memo") { const U = [...el.children].filter(c => !/^(SCRIPT|STYLE|svg|H2|H3)$/i.test(c.tagName) && !c.matches(".lk-fr,.lk-stks,.lk-stkrow,.box,.task,.pic,.side")); return U.length >= 3 ? { kind: "memo", U } : null }
     /* пункты .it без текста для чтения — «список» (сцена); всё прочее — общий обход: абзацы текста, пункты ol/ul, строки больших таблиц, левый столбец
@@ -278,6 +280,7 @@
       const evB = k => { const out = [], b = Math.floor(nl / k), x = nl % k; let i = 0; for (let j = 0; j < k; j++) { const c = b + (j < x ? 1 : 0); out.push(UL.slice(i, i + c)); i += c } return out };
       const ks = [...new Set([4, 3, 2].map(p => Math.max(1, Math.min(Math.ceil(nl / p), Math.floor(nl / 2)))))];
       return ks.map(evB) }
+    if (K.lt) return g.fx ? [even(1)] : [null];      // лото: по одной записи; ☰ «списком» — всё целиком, как раньше
     if (K.kind === "list") return g.fx ? [even(1)] : [3, 2, 1].map(even);
     if (ckText_(g, K)) return ckEven(U);
     /* 13.12: единица без текста (строки для ответа, пустые поля) не начинает новый кусок — остаётся с текстом, к которому относится (иначе «пустая страница») */
@@ -346,6 +349,68 @@
     if (!A.every((r, i) => ord[i] !== r)) ord = all.slice(1).concat(all[0]);
     ord.forEach((r, i) => { const v = String(i + 1); if (r.style.getPropertyValue("--mo") !== v) r.style.setProperty("--mo", v) });
   }
+  /* =================== 🎧 Лото по шагам (24.12, просьба преподавателя: «чтоб он видел за один раз только то, что ему нужно сейчас, чтобы ответить на первый пункт,
+     потом второй… чтоб необходимая информация появлялась и затем исчезала»; de89_U12 1.8 «Лото змісту») ===================
+     Было: три записи и все шесть клеток сразу. Теперь один шаг — одна запись, и сам шаг раскрывается по очереди:
+     1) на экране только 🔊; 2) запись прозвучала — прилетают 3 клетки: ответ этой записи и две лишние; 3) верная загорается, две другие тают;
+     «→» — всё исчезает, следующая запись. Неверная клетка вздрагивает и через 1,4 с гаснет сама (на том экране, где нажали; второму придёт синхронизацией).
+     Разметка урока прежняя: пункты .it p с записью (.au-b) + table.loto, ответы — тексты клеток в ключе (check.json). Нет ключа или ответ не совпал
+     с клеткой — упражнение целиком, как раньше. Лото без записей (грамматическое, словесное в говорении) не меняется.
+     Лишние клетки — по порядку таблицы: 1-я лишняя — ловушка к записи 1, 2-я — к записи 2 …; вторая лишняя на шаге — ловушка соседней записи.
+     Чужой ответ на шаге не показывается никогда: иначе он выдал бы следующую запись. Экран без круга — те же шаги (g.ltk). */
+  const LTT = { uk: { show: "Показати варіанти" }, ru: { show: "Показать варианты" } }[lang()], ltAsk = () => khTL() === "en" ? "What fits?" : "Was passt?";      // надписи в упражнении — на изучаемом языке, без «нажми» (REGELN, раздел 6)
+  const LT = { local: 0 }, ltOn = td => !!td && td.classList.contains("ia-on");
+  const ltN = s => String(s || "").toLowerCase().normalize("NFC").replace(/[«»"„“”'’.,!?;:…]/g, "").replace(/\s+/g, " ").trim();
+  function ltPlan(g) {                      // { U: пункты, tb, cells, ans: [клетка], show: [[клетки шага]] } | null
+    const tb = g && g.el && g.kind !== "memo" ? g.el.querySelector("table.loto") : null; if (!tb) return null;
+    const U = [...g.el.querySelectorAll(".it>p")].filter(p => p.querySelector(".au-b")), cells = [...tb.querySelectorAll("td")];
+    if (U.length < 2 || U.length !== g.el.querySelectorAll(".it>p").length || g.el.querySelector(".ia-pick,.gap,.ia-build,.ia-slot")) return null;
+    const E = window.siteLX && window.siteLX.ex(g.num); if (!E || E.m === "open" || !Array.isArray(E.a) || E.a.length !== U.length) return null;
+    const T_ = cells.map(td => ltN(txt(td))), ans = E.a.map(x => T_.indexOf(ltN(x.a))); if (ans.includes(-1) || new Set(ans).size !== ans.length) return null;
+    const ex = cells.map((_, i) => i).filter(i => !ans.includes(i)), n = ex.length; if (!n) return null;
+    return { U, tb, cells, ans, show: ans.map((a, k) => [...new Set([a, ex[k % n], ex[(k + n - 1) % n]])].sort((x, y) => x - y)) };
+  }
+  const ltK = (g, L) => Math.max(0, Math.min(L.U.length - 1, (g.cks ? g.ck : g.ltk) || 0));
+  const ltState = (g, L, k) => ltOn(L.cells[L.ans[k]]) ? "ok" : k === ltK(g, L) && L.show[k].some(c => ltOn(L.cells[c])) ? "bad" : "";
+  /* шаги действуют: круг в режиме сцены, экран-зеркало в видеоуроке или обычный экран (телефон, ▭) в игровом режиме */
+  const ltLive = g => ON && G[cur] === g && (g.cks ? g.cks.length > 1 : !RG.on && !ringWant() && fxPref());
+  const ltMore = g => { if (!g || g.cks || !ltLive(g)) return false; const L = ltPlan(g); return !!L && ltK(g, L) < L.U.length - 1 };
+  function ltGo(g, d) {                     // «→» и «‹» на экране без круга
+    if (!g || g.cks || !ltLive(g)) return false; const L = ltPlan(g), k = L ? ltK(g, L) + d : -1; if (!L || k < 0 || k >= L.U.length) return false;
+    g.ltk = k; upd(); ltPaint(g); return true;
+  }
+  function ltPaint(g) {
+    if (!g || !g.el) return; const tb = g.el.querySelector("table.loto"); if (!tb || (!tb.classList.contains("gm-lt") && !g.el.querySelector(".au-b"))) return;
+    const L = ltLive(g) ? ltPlan(g) : null, set = (e, c, on) => { if (e.classList.contains(c) !== !!on) e.classList.toggle(c, !!on) };
+    if (!L) { set(tb, "gm-lt", 0); set(tb, "lt-wait", 0); tb.inert = false; tb.querySelectorAll("td").forEach(td => ["lt-no", "lt-ok", "lt-bad", "lt-go"].forEach(c => set(td, c, 0)));
+      g.el.querySelectorAll(".lt-off").forEach(x => x.classList.remove("lt-off")); g.el.querySelectorAll(".lt-ask").forEach(x => x.remove()); g.ltS = null; return }
+    const k = ltK(g, L), st = ltState(g, L, k), H = g.ltH = g.ltH || {}, step = g.ltS !== k || g.ltT !== tb; g.ltS = k; g.ltT = tb;
+    if (st) H[k] = 1;                       // ответили (или собеседник ответил) — значит, варианты уже нужны
+    set(tb, "gm-lt", 1); const wait = !H[k];
+    L.U.forEach((u, i) => set(u, "lt-off", !g.cks && i !== k));
+    L.cells.forEach((td, i) => { const vis_ = L.show[k].includes(i), on = ltOn(td), own = i === L.ans[k];
+      set(td, "lt-no", !vis_); set(td, "lt-ok", vis_ && on && own); set(td, "lt-bad", vis_ && on && !own); set(td, "lt-go", vis_ && st === "ok" && !own);
+      if (vis_) { const j = String(L.show[k].indexOf(i)); if (td.style.getPropertyValue("--i") !== j) td.style.setProperty("--i", j) } });
+    let b = g.el.querySelector(".lt-ask"); if (!b) { b = document.createElement("div"); b.className = "lt-ask"; b.innerHTML = `<b aria-hidden="true">2</b><span>${esc(ltAsk())}</span><button type="button" title="${esc(LTT.show)}" aria-label="${esc(LTT.show)}"><i></i><i></i><i></i></button>`; tb.before(b);
+      b.querySelector("button").onclick = () => { const L_ = ltPlan(g); if (!L_) return; g.ltH[ltK(g, L_)] = 1; ltPaint(g) } }
+    set(b, "wait", wait); set(tb, "lt-wait", wait); if (tb.inert !== wait) tb.inert = wait;
+    if (step && !wait) { tb.classList.remove("lt-in"); void tb.offsetWidth } set(tb, "lt-in", !wait);
+  }
+  /* запись пункта прозвучала (или её остановили) — показать клетки; нажали клетку / её нажал собеседник — перекрасить */
+  new MutationObserver(ms => { const g = G[cur]; if (!ON || !g || !g.el.querySelector("table.loto")) return; let p = 0;
+    ms.forEach(m => { const t = m.target; if (!g.el.contains(t)) return;
+      if (t.matches("table.loto td") && /\bia-on\b/.test(m.oldValue || "") !== ltOn(t)) p = 1;
+      if (t.matches(".au-b") && /(^|\s)on(\s|$)/.test(m.oldValue || "") && !t.classList.contains("on")) { const L = ltPlan(g), i = L ? L.U.indexOf(t.closest("p")) : -1; if (i >= 0) { (g.ltH = g.ltH || {})[i] = 1; p = 1 } } });
+    if (p) { ltPaint(g); ltWrong(g) } }).observe(page, { subtree: true, attributes: true, attributeFilter: ["class"], attributeOldValue: true });
+  document.addEventListener("pointerdown", e => { if (e.target.closest && e.target.closest("table.gm-lt td")) LT.local = Date.now() }, true);
+  document.addEventListener("keydown", e => { if (e.isTrusted && e.target.closest && e.target.closest("table.gm-lt td")) LT.local = Date.now() }, true);
+  function ltWrong(g) {
+    const L = ltLive(g) && ltPlan(g); if (!L || Date.now() - LT.local > 3000) return; const k = ltK(g, L);
+    if (!(FX.on && FX.g === g) && ltState(g, L, k) === "bad") oops(g, L.U[k]);
+    L.show[k].filter(c => c !== L.ans[k] && ltOn(L.cells[c]) && !L.cells[c]._ltW).forEach(c => { const td = L.cells[c]; td._ltW = 1;
+      setTimeout(() => { td._ltW = 0; if (td.isConnected && ltOn(td)) td.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })) }, 1400) });
+  }
+  document.addEventListener("lx:ready", () => setTimeout(() => { const g = G[cur]; if (ON && g && g.ckK === null && ltPlan(g)) { ckReset(g); g.pi = null; ringFit(true) } else upd() }, 0));      // ключ пришёл позже круга
   function ckApply(g, anim, plan) {          // показать кусок g.ck выбранного деления; вне круга — всё
     g.el.querySelectorAll(".gm-ck-off,.gm-ck-in").forEach(x => x.classList.remove("gm-ck-off", "gm-ck-in"));
     g.el.querySelectorAll(".gm-mL,.gm-mC,.gm-mR").forEach(x => x.classList.remove("gm-mL", "gm-mC", "gm-mR"));
@@ -363,6 +428,7 @@
      новая загорается со вспышкой; нажатие на лампочку — к той странице, как раньше точка */
   const BULB = `<svg viewBox="0 0 20 30" aria-hidden="true"><rect class="b0" x="6.6" y="0" width="6.8" height="6.5" rx="1.4"/><path class="b1" d="M10 5.5C5 8.8 3 13.2 3 18a7 7 0 0 0 14 0c0-4.8-2-9.2-7-12.5Z"/><path class="b2" d="M8 12.5l1 6.5h2l1-6.5"/><ellipse class="b3" cx="7.4" cy="15.6" rx="1.6" ry="3.1"/></svg>`;
   function paintCk(g) {
+    ltPaint(g);
     const P = g && g.cks; ckEl.hidden = !P || !RG.on;
     if (P) { const same = ckEl._g === g && ckEl._n === P.length, was = same ? ckEl._ck : -1;
       ckEl.innerHTML = `<svg class="sd-gm-ckw" width="0" height="0" aria-hidden="true"><path d=""/><defs><radialGradient id="sd-gm-bg" cx=".42" cy=".62" r=".62"><stop offset="0" stop-color="#FFFBE3"/><stop offset=".45" stop-color="#FFD45E"/><stop offset="1" stop-color="#F29A1E"/></radialGradient></defs></svg>`
@@ -686,6 +752,7 @@
     return gs.flatMap(x => { const k = keyEntry(g, x); return !k ? [""] : all ? [k.a].concat(k.alt == null ? [] : k.alt).map(String) : [String(k.a)] });
   }
   function fxItem(g, it) {                  // "" | ok | bad | fill | part | seen
+    const lt = ltPlan(g); if (lt && lt.U.includes(it)) return ltState(g, lt, lt.U.indexOf(it));
     const st = [];
     const pk = it.classList.contains("sd-pk") ? [it] : [...it.querySelectorAll(".sd-pk")];
     pk.forEach(p_ => st.push(p_.classList.contains("sd-pk-ok") ? "ok" : p_.classList.contains("sd-pk-bad") ? "bad" : ""));
@@ -1276,7 +1343,7 @@
     let u = "", k = String(e.a || "").split(/\s+\/\s+/)[0].replace(/\s*\([^)]*\)\s*/g, " ").trim();
     if (gap) { u = txt(gap); const f = keyForm(g, gap); if (f) k = f.replace(/\s*\([^)]*\)\s*/g, " ").trim() }
     else if (item) { const on = item.querySelector(".ia-opt.on"), sl = item.querySelector(".ia-slot.ia-c"), b = item.querySelector(".ia-build"), inp = item.querySelector(".gap.ia-w.fx-wr");
-      u = on ? txt(on) : sl ? (sl.dataset.lab || txt(sl)) : b ? bkText(b) : inp ? txt(inp) : "";
+      const ltd = g.el.querySelector("table.gm-lt td.lt-bad"); u = ltd ? txt(ltd) : on ? txt(on) : sl ? (sl.dataset.lab || txt(sl)) : b ? bkText(b) : inp ? txt(inp) : "";
       if (inp && !on && !sl && !b) { const f = keyForm(g, inp); if (f) k = f.replace(/\s*\([^)]*\)\s*/g, " ").trim(); gap = inp } }
     if (!u || !k) return; const sig = g.num + "|" + u + "|" + k; if (sig === khLast && now - khAt < 4000) return; khLast = sig;
     if (RG.on && now - khAt > 450) spin(-5, "bad"); khAt = now;
@@ -1304,7 +1371,7 @@
     ringEl.remove(); navEl.remove(); ckEl.remove(); rimB.remove(); popHide(); fxOut(); sideOff(); document.documentElement.classList.remove("gm-scene");
     if (sceneDone) { sceneDone = false; clearTimeout(snowT) } document.querySelectorAll(".sd-gm-snow").forEach(x => x.remove());
     bar.querySelectorAll("button").forEach(b => { b.style.left = ""; b.style.top = "" });
-    G.forEach(g => { g.el.querySelectorAll(".gm-ck-off,.gm-mL,.gm-mC,.gm-mR").forEach(x => x.classList.remove("gm-ck-off", "gm-mL", "gm-mC", "gm-mR")); g.el.querySelectorAll(".gm-lens").forEach(x => { x.classList.remove("gm-lens"); x.style.maxWidth = "" }); g.cks = null });
+    G.forEach(g => { g.el.querySelectorAll(".gm-ck-off,.gm-mL,.gm-mC,.gm-mR").forEach(x => x.classList.remove("gm-ck-off", "gm-mL", "gm-mC", "gm-mR")); g.el.querySelectorAll(".gm-lens").forEach(x => { x.classList.remove("gm-lens"); x.style.maxWidth = "" }); g.cks = null; ltPaint(g) });
     try { document.dispatchEvent(new CustomEvent("gm:ring", { detail: RG })) } catch (e) { }
   }
   /* блоки «линзы»: пункты, абзацы, пары, карточки — каждый получает ширину хорды круга на своей высоте */
@@ -1515,6 +1582,7 @@
     if (HWT && window.hwx) { const h = window.hwx.prog(g.el, g.els); if (h) return h }      // 23.12: тест ДЗ — «✓» только сделанному (раньше пустой тест доходил до «11/11, часть пройдена»)
     if (g.kind === "memo" || g.oral) return { have: 0, need: 0 };
     const ex = g.el; let have = 0, need = 0;
+    const lt = ltPlan(g); if (lt) { need += lt.U.length; have += lt.ans.filter(a => ltOn(lt.cells[a])).length }
     ex.querySelectorAll(".gap.ia-w").forEach(x => { need++; if (txt(x)) have++ });
     ex.querySelectorAll(".ia-pick").forEach(x => { need++; if (x.classList.contains("ia-done")) have++ });
     ex.querySelectorAll(".ia-ml").forEach(x => { need++; if (x.classList.contains("ia-c")) have++ });
@@ -1527,13 +1595,13 @@
     clearTimeout(updT); updT = setTimeout(() => {
       if (!ON) return;
       const g = G[cur], p = prog(g), full = !p.need || p.have >= p.need, ok = bar.querySelector(".sd-gm-ok");
-      const more = !!(g.cks && g.ck < g.cks.length - 1), nxt = !more && !full && !S.done[cur]; ok.disabled = false; ok.classList.toggle("more", (more && (RG.on || !!g.mir)) || nxt); ok.classList.toggle("nx", nxt);
+      ltPaint(g); const more = !!(g.cks && g.ck < g.cks.length - 1) || ltMore(g), nxt = ltMore(g) || !more && !full && !S.done[cur]; ok.disabled = false; ok.classList.toggle("more", (more && (RG.on || !!g.mir || ltMore(g))) || nxt); ok.classList.toggle("nx", nxt);
       ok.querySelector(".sd-gm-okt").textContent = S.done[cur] ? "✓ " + T.did : "✓ " + T.done;
       ok.querySelector(".sd-gm-okn").textContent = !full && p.need ? `${p.have}/${p.need}` : "";
       { const ttl = (more || nxt ? T.more : S.done[cur] ? T.did : T.done) + (p.need ? ` · ${p.have}/${p.need}` : ""); ok.title = ttl; ok.setAttribute("aria-label", ttl);
         ok.querySelector(".sd-gm-okr .fg").setAttribute("stroke-dasharray", `${(160.2 * (p.need ? Math.min(1, p.have / p.need) : 1)).toFixed(1)} 161`) }
       ok.classList.toggle("ready", full && !S.done[cur]);
-      bar.querySelector(".sd-gm-prev").disabled = cur === 0 && !(g.cks && g.ck > 0); navPaint();
+      bar.querySelector(".sd-gm-prev").disabled = cur === 0 && !(g.cks && g.ck > 0) && !(g.ltk > 0); navPaint();
       const d = Object.keys(S.done).filter(k => S.done[k] && +k < N).length;
       bar.querySelector(".sd-gm-arc").setAttribute("stroke-dasharray", `${(176 * d / N).toFixed(1)} 176`);
       bar.querySelector(".sd-gm-cnt").textContent = `${d}/${N}`;
@@ -2091,7 +2159,8 @@
       g.el.classList.add("gm-gaugex");
       let gg = pk.nextElementSibling; if (!gg || !gg.classList.contains("sd-gm-gauge")) {
         gg = document.createElement("span"); gg.className = "sd-gm-gauge";
-        gg.innerHTML = `<span class="sd-gm-ge">${esc(T.agree[0])}</span><span class="sd-gm-gt"><span class="sd-gm-gf"></span>${opts.map((o, i) => `<button type="button" class="sd-gm-gs" data-j="${i}">${i + 1}</button>`).join("")}</span><span class="sd-gm-gb"></span><span class="sd-gm-ge">${esc(T.agree[1])}</span>`;
+        const ag = khTL() === "en" ? ["not at all", "totally"] : ["gar nicht", "völlig"];      // 24.12: надписи — на изучаемом языке
+        gg.innerHTML = `<span class="sd-gm-ge">${esc(ag[0])}</span><span class="sd-gm-gt"><span class="sd-gm-gf"></span>${opts.map((o, i) => `<button type="button" class="sd-gm-gs" data-j="${i}">${i + 1}</button>`).join("")}</span><span class="sd-gm-gb"></span><span class="sd-gm-ge">${esc(ag[1])}</span>`;
         pk.parentNode.insertBefore(gg, pk.nextSibling);
       }
       const paint = () => { const j = opts.findIndex(o => o.classList.contains("on")); gg.style.setProperty("--lv", j < 0 ? 0 : (j + 1) / 5); gg.style.setProperty("--hue", j < 0 ? 210 : 210 - j * 50);
@@ -2186,11 +2255,11 @@
     if (g.ckK && g.ckK.kind === "match") { mChunk(g, g.ckK, g.mir.P, 0); const mm = g.el.querySelector(".match"); if (mm && mm._gmDraw) setTimeout(mm._gmDraw, 30) }      // 15.12: пары — те же 4 + 4, что у собеседника в круге
     else g.mir.P.forEach((ch, k) => ch.forEach(u => (Array.isArray(u) ? u : [u]).forEach(x => x && x.classList && x.classList.toggle("gm-ck-off", k !== g.ck))));
     let m = head.querySelector(".sd-gm-mp"); if (!m) { m = document.createElement("span"); m.className = "sd-gm-mp"; head.appendChild(m) }
-    m.textContent = `${FXT.item} ${g.ck + 1} / ${g.mir.P.length}`;
+    m.textContent = `${FXT.item} ${g.ck + 1} / ${g.mir.P.length}`; ltPaint(g);
   }
   function mirOff(g) {
     if (!g || !g.mir) return false; g.mir = null; g.el.querySelectorAll(".gm-ck-off").forEach(x => x.classList.remove("gm-ck-off")); g.el.querySelectorAll(".gm-mL,.gm-mC,.gm-mR").forEach(x => x.classList.remove("gm-mL", "gm-mC", "gm-mR"));
-    if (!RG.on) g.cks = null; document.documentElement.classList.remove("gm-mir"); const m = head.querySelector(".sd-gm-mp"); if (m) m.remove(); upd(); return false;
+    if (!RG.on) g.cks = null; ltPaint(g); document.documentElement.classList.remove("gm-mir"); const m = head.querySelector(".sd-gm-mp"); if (m) m.remove(); upd(); return false;
   }
   const okMap = o => { const r = {}; if (o && typeof o === "object" && !Array.isArray(o)) Object.keys(o).slice(0, 200).forEach(k => { if (/^[\w.]{1,12}$/.test(k) && (typeof o[k] === "number" || o[k] === 1 || o[k] === true)) r[k] = o[k] }); return r };
   function applySt(st, ordered) {
@@ -3294,7 +3363,7 @@
     addEventListener("sd-std", () => { stdTick(); setTimeout(() => ringFit(true), 40) }); addEventListener("resize", stdTick);
     window.__gm.go = go; window.__gm.ck = k => ckGo(k); window.__gm.groups = G; window.__gm.mode = setMode; window.__gm.menu = menuOpen;
     /* 18.12: для прогона урока перед занятием (tools/test/lesson_run.py) — те же функции проверки, что видит ученик */
-    window.__gm.t = { artBad, sameWord, gapCtx, ctxTrim, keyEntry, keyForm, keyAll, fxState, fxItem, bkState, itemKey, bkText, enX, gapKey, hvFrost };
+    window.__gm.t = { ltPlan, artBad, sameWord, gapCtx, ctxTrim, keyEntry, keyForm, keyAll, fxState, fxItem, bkState, itemKey, bkText, enX, gapKey, hvFrost };
   }
   { let did = false; const s = () => { if (!did) { did = true; start(); vInit() } };
     if ((window.__ia && window.__ia.ready) || (!window.__iaLayer && document.readyState === "complete")) s();
@@ -3569,6 +3638,28 @@ html.fx .page .gm-show .gm-ck-in{animation:fxWheel .62s cubic-bezier(.2,.8,.2,1)
 .sd-fx-bd:hover{box-shadow:0 0 0 4px rgba(62,90,128,.18)}
 .sd-fx-bd.s-part,.sd-fx-bd.s-fill{background:#A9B8CB}
 .sd-fx-bd.s-seen{background:#E9F1F8;box-shadow:inset 0 0 0 2px #A9C3DA}
+/* 🎧 лото по шагам */
+html.gm .page .ex table.gm-lt{display:flex;flex-direction:column;align-items:center;gap:9px;width:100%;margin:8px auto 0!important;border:0}
+.gm-lt tbody,.gm-lt tr{display:contents}.gm-lt+.ia-badge{display:none!important}
+html.gm .page table.loto.gm-lt td{display:block;box-sizing:border-box;width:min(100%,21em);padding:8px 18px;border:1.5px solid #C3D0E3;border-radius:16px;background:#fff;color:#22344C;line-height:1.3;box-shadow:0 6px 16px -12px rgba(27,42,68,.55);
+ transition:opacity .5s,transform .5s,filter .5s,background .25s,border-color .25s}
+html.gm .page table.loto.gm-lt td:hover{border-color:#34507A;background:#F4F8FD}
+html.gm .page table.loto.gm-lt td.lt-no{display:none}
+html.gm .page table.loto.gm-lt.lt-wait td{opacity:0;transform:translateY(14px) scale(.94);transition:none}
+html.gm .page table.loto.gm-lt.lt-in td:not(.lt-go){animation:ltIn .55s cubic-bezier(.2,.9,.3,1.2) backwards;animation-delay:calc(var(--i,0) * 130ms)}
+html.gm .page table.loto.gm-lt td.lt-ok{background:#DDF3E4;border-color:#3A9550;box-shadow:0 0 0 3px rgba(58,149,80,.16)}
+html.gm .page table.loto.gm-lt td.lt-bad{background:#FFF0DC;border-color:#D9822B;box-shadow:none;animation:fxShake .5s!important}
+html.gm .page table.loto.gm-lt td.lt-go{opacity:0;transform:scale(.86);filter:blur(5px);pointer-events:none}
+@keyframes ltIn{from{opacity:0;transform:translateY(18px) scale(.92)}}
+.lt-ask{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px auto 0;position:relative;min-height:1.7em}
+.lt-ask b{flex:none;width:1.6em;height:1.6em;border-radius:50%;background:#7357F6;color:#fff;font:700 .62em/1.6em system-ui,sans-serif;text-align:center}
+.lt-ask b,.lt-ask span{transition:opacity .4s}.lt-ask.wait b,.lt-ask.wait span{opacity:0;transition:none}
+.lt-ask button{display:none}.lt-ask.wait button{position:absolute;inset:0;margin:auto;width:74px;height:44px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.lt-ask button i{width:9px;height:9px;border-radius:50%;background:#B9C6D8;animation:ltDot 1.5s ease-in-out infinite alternate}.lt-ask button i:nth-child(2){animation-delay:-.5s}.lt-ask button i:nth-child(3){animation-delay:-1s}
+.lt-ask button:focus-visible{outline:2px solid #34507A;border-radius:14px}
+@keyframes ltDot{from{opacity:.35}to{opacity:1}}
+.page .it>p.lt-off{display:none!important}
+@media print{.lt-ask{display:none!important}}
 .sd-fx-snow{position:fixed;z-index:3700;pointer-events:none;width:0;height:0}
 .sd-fx-snow i{position:absolute;left:-.5em;top:-.6em;font-style:normal;color:#8EC5DD;font-size:calc(17px * var(--s,1));text-shadow:0 0 6px #fff;animation:fxSn 1.25s cubic-bezier(.2,.7,.3,1) both}
 @keyframes fxSn{0%{opacity:0;translate:0 0;scale:.3}15%{opacity:1}100%{opacity:0;translate:var(--dx) var(--dy);scale:1;rotate:140deg}}

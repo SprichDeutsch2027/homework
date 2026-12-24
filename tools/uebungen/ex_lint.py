@@ -139,6 +139,64 @@ def mind(t, X):
         elif ix.get(l) and q not in ix[l]["p"]: X("3.0", f"пары «{q}» нет в записях; есть: " + ", ".join(ix[l]["p"]))
 
 
+def rolle(t, starter, exam, out):
+    """Ролевая карточка: разговор по шагам (p.fx-rolle) — REGELN, раздел 9"""
+    CY = re.compile(r"[А-Яа-яЁёІіЇїЄєҐґ]"); v = lambda s, k: html.unescape((re.search(k + r'="([^"]*)"', s) or [0, ""])[1]).strip()
+    for num, b, pos in exercises(t):
+        X = lambda s: out.append(("✗", num, s)); W = lambda s: out.append(("⚠", num, s))
+        m = re.search(r'<p\b([^>]*\bfx-rolle\b[^>]*)>(.*?)</p>', b, re.S)
+        if not m:
+            if not exam and re.search(r"Ролев|Рольов", txt(b)[:90]): X("ролевая карточка не по шагам: вопрос словами и один шаг на экране — p.fx-rolle (REGELN, раздел 9)")
+            continue
+        K = re.findall(r'<span class="fx-rs"([^>]*)>(.*?)(?=<span class="fx-rs"|$)', m[2], re.S); kinds = [v(k, "data-k") for k, _ in K]
+        if not v(m[1], "data-t") or not v(m[1], "data-do"): X("нет data-t (название) или data-do (что сделать)")
+        if {v(k, "data-r") for k, _ in K if v(k, "data-r")} != {"1", "2", "3"}: W("пунктов (data-r) не три")
+        if "end" not in kinds: X("нет итога (data-k=end)")
+        if kinds.count("ask") < 3: X("вопросов ученику меньше трёх")
+        for i, (k, x) in enumerate(K, 1):
+            s, q, at = txt(re.sub(r'<span class="au.*?</span>(?:</span>)*', "", x, flags=re.S)), v(k, "data-k"), f"шаг {i}: "; o = [z.strip() for z in v(k, "data-o").split("|") if z.strip()]
+            if q not in ("show", "ask", "hear", "quiz", "pick", "write", "end"): X(at + f"вид «{q}» неизвестен"); continue
+            if not s: X(at + "нет текста"); continue
+            if num == "3.7" and CY.search(s): X(at + f"«{s}» — в 3.7 всё внутри пункта на изучаемом языке (раздел 6, «Язык надписей»)")
+            if num != "3.7" and q in ("show", "ask", "quiz", "pick", "write") and not CY.search(s): X(at + f"«{s}» — ситуация и вопрос пишутся на языке ученика")
+            if q in ("show", "ask") and len(s.split()) > 12: W(at + f"{len(s.split())} слов, до 11")
+            if q in ("ask", "quiz", "pick") and (not s.endswith("?") or len(words(s)) < 2 or re.search(r"[+→·]", s)): X(at + f"«{s}» — нужен вопрос словами, целым предложением, без «+» и «→»")
+            if q == "ask" and (not v(k, "data-m") or not v(k, "data-do")): X(at + "нет data-m (образец) или data-do (что сделать)")
+            if q == "ask" and norm(v(k, "data-m")) and norm(v(k, "data-m")) in norm(v(k, "data-h")): X(at + "подсказка — уже готовый ответ")
+            if q == "hear" and CY.search(s): X(at + "реплика собеседника — на изучаемом языке")
+            if q == "hear" and len(words(s)) > (6 if starter else 18): W(at + f"реплика из {len(words(s))} слов")
+            if q == "hear" and i < len(K) and kinds[i] not in (("quiz", "pick", "write") + (("ask",) if num == "3.7" else ())): W(at + "после ответа нет проверки (quiz, write или pick)")
+            if q == "quiz" and (len(o) < 3 or not v(k, "data-y").isdigit() or int(v(k, "data-y")) >= len(o)): X(at + "нужно 3 варианта (data-o) и номер верного (data-y)")
+            if q == "pick" and len(o) != 2: W(at + "у выбора — 2 варианта")
+            if q == "write" and not v(k, "data-a"): X(at + "нет верных ответов (data-a)")
+        if any(k == "pick" for k in kinds) and {v(k, "data-on") for k, _ in K if v(k, "data-on")} != {"0", "1"}: X("после выбора нужны обе ветки: data-on=\"0\" и data-on=\"1\"")
+
+
+CMD = re.compile(r"(?<!\w)(?:нажми|натисни|выбери|вибери|обери|впиши|запиши|скажи (?:по-немецки|німецькою|по-английски|англійською)|klick\w*|drück\w*|click|press|tap)(?!\w)", re.I)
+CYR = re.compile(r"[А-Яа-яЁёІіЇїЄєҐґ]")
+
+
+def labels(t, out):
+    """надписи внутри пунктов — на изучаемом языке, без команд (REGELN, раздел 6): подписи hl-c, вопросы hl-t, сцены, текст перед кнопками и у записи"""
+    for num, b, pos in exercises(t):
+        for m in re.finditer(r'data-scene="([^"]*)"', b):
+            if CYR.search(m.group(1)): out.append(("✗", num, f"сцена на языке ученика: «{html.unescape(m.group(1))}» — напиши на изучаемом"))
+        for k, (at, x) in enumerate([z for z in items(b) if 'class="n"' in z[1]], 1):
+            if re.search(r"fx-(?:rolle|takes|aim|pre|own|ear)", at) or 'class="fx-tr"' in x or not re.search(r'data-au=|\[[^\[\]]*/[^\[\]]*\]', x): continue
+            s = re.sub(r"<i>.*?</i>", " ", x, flags=re.S); s = txt(re.sub(r"«[^»]*»", " ", s)); s = re.sub(r"\[[^\[\]]*/[^\[\]]*\]", " ", s)
+            c = CMD.search(s)
+            if c: out.append(("✗", num, f"п. {k}: команда «{c.group(0)}» лишняя — это видно по кнопкам и пропуску"))
+            elif CYR.search(s): out.append(("✗", num, f"п. {k}: надпись на языке ученика: «{' '.join(re.findall(r'[А-Яа-яЁёІіЇїЄєҐґ’-]+', s))[:60]}» — напиши на изучаемом"))
+
+
+def cards(t, starter, out):
+    """1.9 «Слово про меня»: круги «фразы с пропуском → вопрос» — REGELN, раздел 8"""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    from fx_layer import steps_check
+    for num, b, pos in exercises(t):
+        for n, s, z in steps_check(b, starter, num): out.append((s, num, f"п. {n}: {z}"))
+
+
 def main():
     a = sys.argv[1:]
     if not a or a[0] in ("-h", "--help"): sys.exit(__doc__)
@@ -154,7 +212,7 @@ def main():
         t = clean(open(f, encoding="utf-8").read()); out = []
         lang = "en" if len(re.findall(r"\b(?:the|is|are|you)\b", txt(t))) > len(re.findall(r"\b(?:der|die|das|ist|und)\b", txt(t))) else "de"
         rule = t.find('<div class="rule')
-        mind(t, lambda n, s: out.append(("✗", n, s)))
+        mind(t, lambda n, s: out.append(("✗", n, s))); rolle(t, starter, exam, out); cards(t, starter, out); labels(t, out)
         if re.search(r"part3[^/]*$", f):      # Часть 3: только новые виды — остальное смотрит прогон урока
             print(f"{f}: " + ("чисто" if not out else "")); [print(f"  {s} {n}: {m}") for s, n, m in out]; bad += len(out); continue
         for num, b, pos in exercises(t):

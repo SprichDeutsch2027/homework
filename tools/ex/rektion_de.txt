@@ -1,0 +1,62 @@
+# Глагол + предлог + падеж, немецкий (24.12.2026). Сборка: python3 tools/forms_build.py
+# уровень | глагол | предлог | A / D | uk | ru | предложение с {предлогом} | uk | ru
+A2 | warten | auf | A | чекати на | ждать | Wir warten {auf} den Bus. | Ми чекаємо на автобус. | Мы ждём автобус.
+A2 | denken | an | A | думати про | думать о | Sie denkt oft {an} ihre Familie. | Вона часто думає про родину. | Она часто думает о семье.
+A2 | sprechen | über | A | говорити про | говорить о | Die Kollegen sprechen {über} den Chef. | Колеги говорять про шефа. | Коллеги говорят о шефе.
+A2 | sprechen | mit | D | говорити з | говорить с | Er spricht {mit} dem Arzt. | Він розмовляє з лікарем. | Он разговаривает с врачом.
+A2 | sich freuen | auf | A | радіти (тому, що буде) | радоваться (тому, что будет) | Die Kinder freuen sich {auf} die Ferien. | Діти чекають не дочекаються канікул. | Дети ждут не дождутся каникул.
+A2 | sich freuen | über | A | радіти (тому, що є) | радоваться (тому, что есть) | Oma freut sich {über} die Blumen. | Бабуся радіє квітам. | Бабушка радуется цветам.
+A2 | sich interessieren | für | A | цікавитися | интересоваться | Tim interessiert sich {für} alte Autos. | Тім цікавиться старими машинами. | Тим интересуется старыми машинами.
+A2 | helfen | bei | D | допомагати з | помогать с | Der Vater hilft {bei} den Hausaufgaben. | Батько допомагає з уроками. | Отец помогает с уроками.
+A2 | fragen | nach | D | питати про | спрашивать о | Ein Tourist fragt {nach} dem Weg. | Турист питає дорогу. | Турист спрашивает дорогу.
+A2 | sich ärgern | über | A | сердитися через | злиться из-за | Sie ärgert sich {über} den Lärm. | Вона сердиться через шум. | Она злится из-за шума.
+A2 | sich kümmern | um | A | дбати про | заботиться о | Er kümmert sich {um} die Katze. | Він доглядає кішку. | Он заботится о кошке.
+A2 | bitten | um | A | просити про | просить о | Der Gast bittet {um} die Rechnung. | Гість просить рахунок. | Гость просит счёт.
+A2 | sich treffen | mit | D | зустрічатися з | встречаться с | Lena trifft sich {mit} einer Freundin. | Лена зустрічається з подругою. | Лена встречается с подругой.
+A2 | telefonieren | mit | D | говорити телефоном з | говорить по телефону с | Sie telefoniert {mit} ihrer Mutter. | Вона говорить телефоном з мамою. | Она говорит по телефону с мамой.
+A2 | anfangen | mit | D | починати з | начинать с | Wir fangen {mit} der Suppe an. | Ми починаємо із супу. | Мы начинаем с супа.
+A2 | aufhören | mit | D | припиняти | прекращать | Er hört {mit} dem Rauchen auf. | Він кидає курити. | Он бросает курить.
+A2 | teilnehmen | an | D | брати участь у | участвовать в | Zehn Personen nehmen {an} dem Kurs teil. | У курсі бере участь десять осіб. | В курсе участвуют десять человек.
+A2 | sich erinnern | an | A | пам'ятати, згадувати | помнить, вспоминать | Opa erinnert sich gern {an} seine Schulzeit. | Дідусь любить згадувати шкільні роки. | Дедушка любит вспоминать школьные годы.
+A2 | gehören | zu | D | належати до | относиться к | Das Frühstück gehört {zu} dem Angebot. | Сніданок входить у пропозицію. | Завтрак входит в предложение.
+A2 | träumen | von | D | мріяти про | мечтать о | Sie träumt {von} einem Haus am Meer. | Вона мріє про будинок біля моря. | Она мечтает о доме у моря.
+A2 | erzählen | von | D | розповідати про | рассказывать о | Er erzählt {von} seiner Reise. | Він розповідає про свою подорож. | Он рассказывает о своём путешествии.
+A2 | Angst haben | vor | D | боятися | бояться | Das Kind hat Angst {vor} dem Hund. | Дитина боїться собаки. | Ребёнок боится собаки.
+A2 | sich entschuldigen | bei | D | перепрошувати (когось) | извиняться перед | Tom entschuldigt sich {bei} der Nachbarin. | Том перепрошує в сусідки. | Том извиняется перед соседкой.
+A2 | sich entschuldigen | für | A | перепрошувати за | извиняться за | Er entschuldigt sich {für} die Verspätung. | Він перепрошує за запізнення. | Он извиняется за опоздание.
+A2 | sich bedanken | für | A | дякувати за | благодарить за | Sie bedankt sich {für} das Geschenk. | Вона дякує за подарунок. | Она благодарит за подарок.
+A2 | sich verabreden | mit | D | домовлятися про зустріч з | договариваться о встрече с | Max verabredet sich {mit} seinem Team. | Макс домовляється про зустріч зі своєю командою. | Макс договаривается о встрече со своей командой.
+A2 | sich vorbereiten | auf | A | готуватися до | готовиться к | Die Klasse bereitet sich {auf} die Prüfung vor. | Клас готується до іспиту. | Класс готовится к экзамену.
+A2 | achten | auf | A | звертати увагу на | обращать внимание на | Bitte achten Sie {auf} die Stufe! | Зверніть, будь ласка, увагу на сходинку! | Обратите, пожалуйста, внимание на ступеньку!
+A2 | schmecken | nach | D | мати смак | иметь вкус | Der Tee schmeckt {nach} Honig. | Чай має смак меду. | У чая вкус мёда.
+A2 | riechen | nach | D | пахнути | пахнуть | Es riecht {nach} frischem Brot. | Пахне свіжим хлібом. | Пахнет свежим хлебом.
+B1 | sich bewerben | um | A | подаватися на | претендовать на | Sie bewirbt sich {um} eine Stelle. | Вона подається на посаду. | Она претендует на должность.
+B1 | sich gewöhnen | an | A | звикати до | привыкать к | Er gewöhnt sich {an} das Klima. | Він звикає до клімату. | Он привыкает к климату.
+B1 | sich verlassen | auf | A | покладатися на | полагаться на | Man kann sich {auf} ihn verlassen. | На нього можна покластися. | На него можно положиться.
+B1 | abhängen | von | D | залежати від | зависеть от | Das hängt {von} dem Wetter ab. | Це залежить від погоди. | Это зависит от погоды.
+B1 | bestehen | aus | D | складатися з | состоять из | Das Team besteht {aus} fünf Personen. | Команда складається з п'яти осіб. | Команда состоит из пяти человек.
+B1 | bestehen | auf | D | наполягати на | настаивать на | Er besteht {auf} seinem Recht. | Він наполягає на своєму праві. | Он настаивает на своём праве.
+B1 | sich beschweren | über | A | скаржитися на | жаловаться на | Die Gäste beschweren sich {über} das Essen. | Гості скаржаться на їжу. | Гости жалуются на еду.
+B1 | sich verlieben | in | A | закохатися в | влюбиться в | Paul verliebt sich {in} seine Kollegin. | Пауль закохується у свою колегу. | Пауль влюбляется в свою коллегу.
+B1 | sich trennen | von | D | розлучатися з | расставаться с | Sie trennt sich {von} ihrem Freund. | Вона розлучається зі своїм хлопцем. | Она расстаётся со своим парнем.
+B1 | sich unterhalten | über | A | розмовляти про | беседовать о | Wir unterhalten uns {über} den Film. | Ми розмовляємо про фільм. | Мы беседуем о фильме.
+B1 | sich erkundigen | nach | D | довідуватися про | справляться о | Er erkundigt sich {nach} dem Preis. | Він довідується про ціну. | Он узнаёт о цене.
+B1 | sich konzentrieren | auf | A | зосереджуватися на | сосредоточиться на | Sie konzentriert sich {auf} ihre Arbeit. | Вона зосереджується на роботі. | Она сосредоточена на работе.
+B1 | reagieren | auf | A | реагувати на | реагировать на | Der Chef reagiert ruhig {auf} die Kritik. | Шеф спокійно реагує на критику. | Шеф спокойно реагирует на критику.
+B1 | verzichten | auf | A | відмовлятися від | отказываться от | Er verzichtet {auf} den Nachtisch. | Він відмовляється від десерту. | Он отказывается от десерта.
+B1 | leiden | unter | D | страждати від | страдать от | Viele leiden {unter} dem Stress. | Багато хто страждає від стресу. | Многие страдают от стресса.
+B1 | gratulieren | zu | D | вітати з | поздравлять с | Alle gratulieren ihr {zu} dem Erfolg. | Усі вітають її з успіхом. | Все поздравляют её с успехом.
+B1 | einladen | zu | D | запрошувати на | приглашать на | Jana lädt uns {zu} einer Party ein. | Яна запрошує нас на вечірку. | Яна приглашает нас на вечеринку.
+B1 | passen | zu | D | пасувати до | подходить к | Die Schuhe passen gut {zu} dem Kleid. | Туфлі добре пасують до сукні. | Туфли хорошо подходят к платью.
+B1 | sich entscheiden | für | A | вирішити на користь | решиться на, выбрать | Wir entscheiden uns {für} das kleine Auto. | Ми вибираємо маленьку машину. | Мы выбираем маленькую машину.
+B1 | sorgen | für | A | дбати про, забезпечувати | заботиться о, обеспечивать | Der DJ sorgt {für} gute Laune. | Діджей дбає про гарний настрій. | Диджей обеспечивает хорошее настроение.
+B1 | kämpfen | gegen | A | боротися проти | бороться против | Die Ärzte kämpfen {gegen} das Virus. | Лікарі борються з вірусом. | Врачи борются с вирусом.
+B1 | protestieren | gegen | A | протестувати проти | протестовать против | Die Bürger protestieren {gegen} den Plan. | Мешканці протестують проти плану. | Жители протестуют против плана.
+B1 | glauben | an | A | вірити в | верить в | Die Kleine glaubt {an} den Weihnachtsmann. | Мала вірить у Санту. | Малышка верит в Санту.
+B1 | zweifeln | an | D | сумніватися в | сомневаться в | Er zweifelt {an} seinem Plan. | Він сумнівається у своєму плані. | Он сомневается в своём плане.
+B1 | sterben | an | D | померти від | умереть от | Er starb {an} einer Krankheit. | Він помер від хвороби. | Он умер от болезни.
+B1 | verstehen | von | D | розумітися на | разбираться в | Sie versteht viel {von} Computern. | Вона добре розуміється на комп'ютерах. | Она хорошо разбирается в компьютерах.
+B1 | halten | von | D | думати про (мати думку) | думать о (иметь мнение) | Was hält er {von} der Idee? | Що він думає про цю ідею? | Что он думает об этой идее?
+B1 | schützen | vor | D | захищати від | защищать от | Die Creme schützt {vor} der Sonne. | Крем захищає від сонця. | Крем защищает от солнца.
+B1 | warnen | vor | D | попереджати про | предупреждать о | Das Schild warnt {vor} dem Hund. | Табличка попереджає про собаку. | Табличка предупреждает о собаке.
+B1 | sich handeln | um | A | ітися про | речь идёт о | Es handelt sich {um} einen Fehler. | Ідеться про помилку. | Речь идёт об ошибке.

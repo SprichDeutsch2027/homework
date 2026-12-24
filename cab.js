@@ -76,7 +76,7 @@ html.cab-on{overflow:hidden}
   function words() {                    // «Слова-спринт», оба языка: слова в работе, ждут повторения, новые по дням
     const o = { all: 0, due: 0, day: {} }, now = Date.now();
     ["de", "en"].forEach(l => { const S = jp(LS("sd_wd_" + l), null); if (!S) return; for (const k in S.w || {}) { const r = S.w[k]; if (r && r.b > 0) { o.all++; if (r.due <= now) o.due++ } } for (const k in S.day || {}) o.day[k] = (o.day[k] || 0) + (+S.day[k] || 0) });
-    let n = 0, d = now; if (!o.day[day(d)]) d -= 864e5; while (o.day[day(d)] > 0) { n++; d -= 864e5 } o.streak = n; o.today = o.day[day(now)] || 0; return o;
+    let n = 0, d = now; if (!o.day[day(d)]) d -= 864e5; while (o.day[day(d)] > 0) { n++; d -= 864e5 } o.streak = n; const B = window.SdBrain, M = ["de", "en"].map(l => B && B.sum(l, 30)).filter(x => x && x.n); if (M.length) o.mem = M.reduce((a, x) => ({ n: a.n + x.n, now: a.now + x.now, later: a.later + x.later }), { n: 0, now: 0, later: 0 }); o.today = o.day[day(now)] || 0; return o;
   }
   const lessons = () => Object.values((window.siteAcc && window.siteAcc.lessons()) || {}).sort((a, b) => (b.at || 0) - (a.at || 0));
   function visited() { const P = jp(LS("sd_lp"), {}) || {}, H = P.H || {}; return Object.entries(P.L || {}).map(([slug, l]) => ({ slug, t: l.t || slug, lv: l.lv || "", at: Math.max(l.at || 0, (H[l.hw] || {}).at || 0), hw: l.hw, d: (H[l.hw] || {}).d })).sort((a, b) => b.at - a.at) }
@@ -90,6 +90,7 @@ in: () => `<h2>${T().s.in}</h2><div class="cab-in"></div>`,
       return `<h2>${t.s.stat}</h2><div class="cab-top"><b>${num(window.sitePts ? window.sitePts.total() : 0)}</b><span>${t.pts}</span><small>${s ? [s.rank ? t.rank(s.rank, s.n) : "", t.wk(s.wk || 0)].filter(Boolean).join(", ") : ""}</small></div>
         <ul class="cab-k">${[[L.length, t.lsn], [hw, t.hwN], [W.all, t.wAll], [W.today, t.wToday], [W.due, t.wDue], [W.streak, t.streak]].map(([n, x]) => `<li><b>${num(n)}</b><span>${x}</span></li>`).join("")}</ul>
         <h3>${t.words}</h3>${D.some(x => x.n) ? `<div class="cab-ch">${D.map(x => `<div class="${x.n ? "v" : ""}${x.now ? " t" : ""}"><u>${x.n || ""}</u><i style="height:${x.n ? Math.max(6, Math.round(x.n / mx * 78)) : 3}px"></i>${x.d}</div>`).join("")}</div>` : `<p class="cab-m">${t.noW}</p>`}
+        ${W.mem ? `<h3>🌌 ${ru() ? "Память" : "Пам'ять"}</h3><ul class="cab-k"><li><b>≈ ${num(W.mem.now)}</b><span>${ru() ? `вспомнишь сейчас из ${num(W.mem.n)}` : `згадаєш зараз із ${num(W.mem.n)}`}</span></li><li><b>≈ ${num(W.mem.later)}</b><span>${ru() ? "останется через месяц без повторений" : "лишиться через місяць без повторень"}</span></li></ul>` : ""}
         <div class="cab-r"><a class="cab-go" href="${BASE}sprint.html">${t.sprint}</a>${(() => { const E = Object.values((jp(LS("sd_naht"), {}) || {}).e || {}).filter(x => x && (x.n || 0) < 3); return E.length ? `<a class="cab-go g" href="${BASE}naht.html">🏺 ${ru() ? "Мои ошибки" : "Мої помилки"} (${E.length})</a>` : "" })()}</div>
         <h3>${t.board}</h3><div class="spt-board"></div><label class="h"><input type="checkbox" data-a="hide"${s && s.hide ? " checked" : ""}> ${t.hide}</label>` },
     less: () => { const t = T(), D = {}; lessons().forEach(x => { if (x.file) D[x.file] = x }); const L = visited(), used = new Set(L.map(x => x.hw).filter(Boolean)), rest = lessons().filter(x => !used.has(x.file));

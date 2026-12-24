@@ -194,7 +194,7 @@
     function finish() {
       const X = t(), one = run.mode === "one"; if (run.off) run.off();
       if (run.mode === "full") { S.P = run.P; if (run.A.some(Boolean)) S.A = run.A } else { run.P.forEach((c, i) => { if (c) S.P[i] = c }); run.A.forEach((c, i) => { if (c) S.A[i] = c }) }
-      const { P, A: a0 } = now(), A = cap(P, a0); S.base = wd(); S.log.push({ t: Date.now(), m: one ? LV[run.b] : "full", P: P.n, A: A ? A.n : null }); S.log = S.log.slice(-40); save();
+      const { P, A: a0 } = now(), A = cap(P, a0); S.base = wd(); S.log.push({ t: Date.now(), m: one ? LV[run.b] : "full", P: P.n, A: A ? A.n : null, lv: LV[lvl(P.n).to] }); S.log = S.log.slice(-40); save();
       const lp = lvl(P.n), la = A && lvA(A.n, lp), bas = one ? run.b : Math.min(5, lp.to), M = run.miss.filter(o => o.lv <= bas).filter((o, i, a) => a.findIndex(x => x.id === o.id) === i).slice(0, 24); let txt = "";
       if (one) { const p = Math.round(run.P[run.b].p * 100), a = run.A[run.b] ? Math.round(run.A[run.b].p * 100) : null; txt = `<h2>${X.endL(LV[run.b])}${p >= 75 ? " ✓" : ""}</h2><p>${p >= 75 ? X.okP(LV[run.b]) : X.noP(LV[run.b], p)}${a == null ? "" : " " + (a >= 40 ? X.okA : X.noA(a))}</p>` }
       else txt = `<h2>${X.end}</h2><p class="big2">${lp.i < 0 ? X.vP0 : X.vP(LV[lp.i])}${A ? ", " + (la.i < 0 ? X.vA0 : X.vA(LV[la.i])) : ""}</p>`;

@@ -1,0 +1,36 @@
+# Особое множественное число, английский: уровень | слово | множественное | uk | ru
+A1 | man | men | чоловік | мужчина
+A1 | woman | women | жінка | женщина
+A1 | child | children | дитина | ребёнок
+A1 | person | people | людина | человек
+A1 | foot | feet | ступня | ступня
+A1 | tooth | teeth | зуб | зуб
+A1 | mouse | mice | миша | мышь
+A1 | fish | fish | риба | рыба
+A1 | knife | knives | ніж | нож
+A1 | wife | wives | дружина | жена
+A1 | baby | babies | немовля | малыш
+A1 | city | cities | місто | город
+A1 | box | boxes | коробка | коробка
+A1 | bus | buses | автобус | автобус
+A2 | sheep | sheep | вівця | овца
+A2 | goose | geese | гуска | гусь
+A2 | leaf | leaves | листок | лист
+A2 | life | lives | життя | жизнь
+A2 | half | halves | половина | половина
+A2 | shelf | shelves | полиця | полка
+A2 | wolf | wolves | вовк | волк
+A2 | potato | potatoes | картоплина | картофелина
+A2 | tomato | tomatoes | помідор | помидор
+A2 | photo | photos | фото | фото
+A2 | story | stories | історія | история
+A2 | watch | watches | годинник (на руку) | часы (наручные)
+A2 | key | keys | ключ | ключ
+B1 | thief | thieves | злодій | вор
+B1 | scarf | scarves | шарф | шарф
+B1 | ox | oxen | віл | вол
+B1 | deer | deer | олень | олень
+B1 | hero | heroes | герой | герой
+B1 | roof | roofs | дах | крыша
+B1 | crisis | crises | криза | кризис
+B1 | species | species | вид (біологічний) | вид (биологический)

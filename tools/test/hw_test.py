@@ -64,6 +64,9 @@ with sync_playwright() as p:
             no(all(r.split(" — ")[0].strip() for r in rows), "строка без названия")
             c.evaluate("()=>document.querySelectorAll('.hwx-b button')[1].click()"); c.wait_for_timeout(4200)
             no(len(POST) == 1, f"отправок: {len(POST)}")
+            if POST:       # 24.12: итог по пунктам — для связи «урок → домашка» (tools/kern_hear/link.py)
+                h = json.loads(c.evaluate("localStorage.sd_hwr||'{}'")); ID = (re.search(r"\nID: (\S+)", POST[0].get("report") or "") or [0, ""])[1]; no(ID and ID in h, f"итог по пунктам не записан ({ID})")
+                if ID in h: r = h[ID][0]["r"]; no(len(r) > 5, f"в итоге мало строк: {len(r)}"); no(not any("<<<" in x for x in r), "в итог попало письмо"); print("   ", ID, len(r), r[:3], r[-2:]) if "-v" in sys.argv else 0
             if POST and std:
                 q = POST[0]; no(q.get("name") == "Проверка", "имя"); no(re.match(r"\d+/\d+", str(q.get("v1"))), "1.1: " + str(q.get("v1"))); no(re.match(r"\d+/\d+", str(q.get("g1"))), "2.1: " + str(q.get("g1")))
                 if REC and c.evaluate("!!document.getElementById('spgo')"): no(len(q.get("audio") or "") > 500, "запись не ушла после обновления")

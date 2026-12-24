@@ -1,0 +1,34 @@
+/* Sprich Deutsch · хранилище озвучки (Cloudflare Worker «sprich-audio» + R2). 24.12.2026, просьба преподавателя: перенести озвучку, сайт упирался в 1 ГБ GitHub Pages.
+   GET /words/audio/de/lex/abc.mp3 → запись из R2. Нет в R2 (или вышла новая версия) — воркер сам берёт её из ветки «audio» хранилища GitHub, кладёт в R2 и отдаёт.
+   Поэтому заливать ничего не нужно и никаких ключей нет: новая озвучка = коммит в ветку audio + новое число в words/audio/v.txt той же ветки.
+   Привязка: R2 bucket «sprich-audio» → переменная AUDIO. Необязательная переменная SRC — откуда брать (по умолчанию ниже).
+   Только чтение и только mp3 из words/audio: чужое через воркер не скачать и ничего не записать. GET / — состояние. */
+const SRC = "https://raw.githubusercontent.com/SprichDeutsch2027/homework/audio/";
+const OK = /^words\/audio\/(?:de|en|pairs)\/[a-z0-9_\/-]{1,80}\.mp3$/i;
+const H = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "Range", "Access-Control-Expose-Headers": "Content-Length, Content-Range, ETag", "X-Content-Type-Options": "nosniff" };
+let VER = "", VAT = 0;
+/* версия озвучки: одна на всех, спрашиваем GitHub не чаще раза в 5 минут; GitHub молчит — остаётся прежняя */
+async function version(src) { if (VER && Date.now() - VAT < 3e5) return VER; VAT = Date.now(); try { const r = await fetch(src + "words/audio/v.txt"); if (r.ok) VER = (await r.text()).trim().slice(0, 40) || VER } catch (e) { } return VER }
+const no = (s, t) => new Response(t || "", { status: s, headers: { ...H, "Cache-Control": s === 404 ? "public, max-age=300" : "no-store" } });
+
+export default {
+  async fetch(req, env, ctx) {
+    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...H, "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS", "Access-Control-Max-Age": "86400" } });
+    if (req.method !== "GET" && req.method !== "HEAD") return no(405);
+    const src = env.SRC || SRC, u = new URL(req.url), key = decodeURIComponent(u.pathname.slice(1));
+    if (!key) return new Response(JSON.stringify({ ok: true, r2: !!env.AUDIO, v: await version(src) }), { headers: { ...H, "Content-Type": "application/json", "Cache-Control": "no-store" } });
+    if (!OK.test(key) || key.includes("..")) return no(404);
+    const V = await version(src), rg = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get("Range") || ""), opt = () => rg && (rg[1] || rg[2]) ? { range: rg[1] ? { offset: +rg[1], ...(rg[2] ? { length: +rg[2] - +rg[1] + 1 } : {}) } : { suffix: +rg[2] } } : {};
+    let o = null; try { o = await env.AUDIO.get(key, opt()) } catch (e) { o = await env.AUDIO.get(key).catch(() => null) }
+    if (!o || V && (o.customMetadata || {}).v !== V) {      // нет записи или она от прошлой версии
+      let r = null; try { r = await fetch(src + key) } catch (e) { }
+      if (r && r.ok) { const b = await r.arrayBuffer(); if (b.byteLength > 200 && b.byteLength < 5e6) { await env.AUDIO.put(key, b, { httpMetadata: { contentType: "audio/mpeg" }, customMetadata: { v: V } }); try { o = await env.AUDIO.get(key, opt()) } catch (e) { o = await env.AUDIO.get(key) } } }
+      else if (!o) return no(r && r.status === 404 ? 404 : 502) }
+    if (!o) return no(502);
+    const h = new Headers({ ...H, "Content-Type": "audio/mpeg", "Accept-Ranges": "bytes", "Cache-Control": "public, max-age=604800, stale-while-revalidate=2592000", ETag: o.httpEtag });
+    if (req.headers.get("If-None-Match") === o.httpEtag) return new Response(null, { status: 304, headers: h });
+    const R = o.range, off = R ? ("suffix" in R && R.suffix != null ? Math.max(0, o.size - R.suffix) : R.offset || 0) : 0, len = R ? (R.length != null ? Math.min(R.length, o.size - off) : o.size - off) : o.size, part = rg && len < o.size || rg && rg[1] === "0" && !rg[2];
+    h.set("Content-Length", String(rg ? len : o.size)); if (rg) h.set("Content-Range", `bytes ${off}-${off + len - 1}/${o.size}`);
+    return new Response(req.method === "HEAD" ? null : o.body, { status: rg ? 206 : 200, headers: h });
+  }
+};

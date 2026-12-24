@@ -157,6 +157,7 @@ for tl in ("de", "en"):
 # DE — у слова не было примера в теме → пример банка. Слова готовых тем курса со своим примером не трогаем. Предложение, написанное для выражения («get along»), одиночному слову («along») — в последнюю очередь.
 def bank(tl): d = {}; [d.update(json.load(open(f, encoding="utf8"))) for f in glob.glob(f"words/data/exs/{tl}/x*.json")]; return d
 CT = {re.sub(r"^(to|the|an?)\s+", "", w["w"].lower()) for f in glob.glob("words/data_en/topics/T*.json") for w in json.load(open(f))["words"] if (w.get("ex") or {}).get("de")}; poor = []
+OVH = {x[1] for l in open("tools/ex/de_5h.txt", encoding="utf8") if " | " in l for x in parse(l)[0]}      # 24.12: только тому слову, для которого написано
 OV = {x[1] for f in ("tools/ex/de_5e.txt", "tools/ex/en_5c.txt") for l in open(f, encoding="utf8") if " | " in l for x in parse(l)[0]}
 CE = {re.sub(r"</?u>", "", (w.get("ex") or {}).get("de", "")) for f in glob.glob("words/data/topics/T*.json") for w in json.load(open(f))["words"] if (w.get("ex") or {}).get("uk") and (w.get("ex") or {}).get("ru")}
 for tl in ("de", "en"):
@@ -165,7 +166,7 @@ for tl in ("de", "en"):
         p = f"words/data/sprint/{tl}_{lv}.json"; d = json.load(open(p, encoding="utf8"))
         for r in d["w"]:
             k = ART.sub("", r[0]).strip().lower()
-            ov = [e for e in out.get(k, []) if e[0] in OV]            # написано взамен неудачного примера
+            ov = [e for e in out.get(k, []) if e[0] in OV or e[0] in OVH and e[5] == "a"]            # написано взамен неудачного примера
             if ov and len(r) < 8: ch += r[4] != ov[0][0]; r[4:7] = [ov[0][0], ov[0][3], ov[0][4]]; continue
             if len(r) > 7 or tl == "de" and r[4] in CE or lv == "0" and tl == "en" and r[4] and r[5] and r[6] and not any(e[5] == "a" for e in out.get(k, [])) or tl == "en" and lv != "0" and k in CT: continue
             g = [e for e in out.get(k, []) if e[3] and e[4]] or out.get(k, []); g = sorted(g, key=lambda e: ({"a": 0, "s": 1, "t": 2}[e[5]], e[0] in AX))

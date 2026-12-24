@@ -93,6 +93,11 @@ async function lrGroup(gi) {
       hit.click(); await sleep(250); const st = T.fxItem(g, it); if (st !== "ok" && st !== "seen") R("err", no, `выбран ответ ключа «${K[0]}», а оболочка ставит «${st || "пусто"}»`);
     }
   }
+  // ---- 🎧 лото по записям (24.12): шаги есть, только если ключ — дословно тексты клеток; верная клетка засчитывается ----
+  if (g.el.querySelector("table.loto") && g.el.querySelector(".it>p .au-b") && T.ltPlan) { const L = T.ltPlan(g);
+    if (!L) R("warn", "", "лото по записям: ключ не совпал с текстами клеток (или нет лишних клеток) — упражнение будет одним листом, а не по одной записи");
+    else if (g.cks) for (let k = 0; k < L.U.length; k++) { GM.ck(k); await sleep(500); const td = T.ltPlan(g).cells[L.ans[k]]; if (!td.classList.contains("ia-on")) td.click(); await sleep(400);
+      const st = T.fxItem(g, T.ltPlan(g).U[k]); if (st !== "ok") R("err", String(k + 1), `клетка из ключа «${txt(td)}» не засчитана (${st || "пусто"})`) } }
   // ---- рамка: лишние слова ----
   if (hasBank) {
     const left = bankChips().filter(c => !c.classList.contains("ia-used")).map(txt), task = txt(g.el.querySelector(".task"));

@@ -5,6 +5,8 @@
    3) перед отправкой — список «Что осталось»; вписанное, но не проверенное, проверяется само (раньше уходило «не проверено», и все слова считались ошибками);
    4) кнопки ä ö ü ß у полей (немецкие тесты);
    5) prog(el) — сколько в упражнении сделано: play.js не ставит «✓» пустым упражнениям.
+   6) (24.12) итог теста по пунктам — в облако ученика (ключ lx_sd_hwr): связь «урок → домашка → запомнил ли» для разбора упражнений (tools/kern_hear/link.py);
+      в письмо преподавателю добавляется строка «ID: <тест>» — по ней отчёт связывается с уроком (поле hw в lessons.json). Тексты писем ученика в облако не пишутся;
    Семейства: std — homework-test-builder (и MSA); dtz, a2x, epx — свои движки (ответы хранят сами): для них 1 (только запись), 3, 4. Проверка — tools/test/hw_test.py */
 (() => {
   if (window.hwx) return;
@@ -96,10 +98,16 @@ html.gm-ring .page #wpsent{max-height:58px;overflow:auto}html.gm-ring .page .wps
     else { const ro = $("recout"); if (ro && !ro.querySelector("audio")) { const e = document.createElement("audio"); e.controls = true; e._hwx = e.src = URL.createObjectURL(r.b); if (ro.matches("audio")) { ro._hwx = ro.src = e.src; ro.hidden = false } else { ro.hidden = false; ro.classList.remove("hidden"); ro.appendChild(e) } } }
     document.dispatchEvent(new Event("hwx:change")) }).catch(() => { }) : Promise.resolve();
   const b64 = b => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = no; r.readAsDataURL(b) });
+  /* итог по пунктам: только строки «✓ / ✗ / —» и счёт разделов, без писем (<<< … >>>); до 3 попыток на тест, до 60 тестов */
+  function keepRes(p) { const r = []; let skip = false; for (const s of String(p.report).split("\n")) { if (s.startsWith("<<<")) skip = true; if (!skip && s.length < 260 && (/^\s*(\d+\.\s*)?[✓✗✎—]/.test(s) || /^\[[^\]]+\]\s*\d+\s*\/\s*\d+/.test(s) || /^[^.!?]{2,60}: \d+\s*\/\s*\d+/.test(s))) r.push(s.trim().slice(0, 160)); if (s.startsWith(">>>")) skip = false }
+    let M = {}; try { M = JSON.parse(localStorage.getItem("sd_hwr") || "{}") || {} } catch (e) { } const A = window.siteAcc, a = A && A.get && A.get(), n = a && A.nick ? A.nick() || "" : "";
+    if (n && M._n && M._n !== n) M = {}; const put = () => { (M[ID] = M[ID] || []).push({ at: Date.now(), min: p.min || 0, r: r.slice(0, 160) }); M[ID] = M[ID].slice(-3); const K = Object.keys(M).filter(k => k !== "_n").sort((x, y) => M[x][M[x].length - 1].at - M[y][M[y].length - 1].at); K.slice(0, Math.max(0, K.length - 60)).forEach(k => delete M[k]); if (n) M._n = n; try { localStorage.setItem("sd_hwr", JSON.stringify(M)) } catch (e) { } };
+    if (!a) return put(); A.data(["lx_sd_hwr"]).then(d => { if (!d) return put(); let c = null; try { c = JSON.parse(d.lx_sd_hwr || "null") } catch (e) { } for (const k in c || {}) if (k !== "_n") M[k] = [...new Map((c[k] || []).concat(M[k] || []).map(x => [x.at, x])).values()].sort((x, y) => x.at - y.at); put(); const o = Object.assign({}, M); delete o._n; A.put("lx_sd_hwr", o) }).catch(put) }
   const of = window.fetch; window.fetch = async function (u, o) {
     try { if (o && typeof o.body === "string" && o.body.includes('"sid"') && o.body.includes('"token"')) { const p = JSON.parse(o.body);
       if (!p.audio && old && !fresh) { const t = (old.b.type.match(/(webm|ogg|mp4)/) || ["", "webm"])[1]; p.audio = await b64(old.b); p.audioMime = old.b.type || "audio/webm"; p.audioName = String(p.mdName || ID).replace(/\.md$/, "") + "." + (t === "mp4" ? "m4a" : t); p.audioSec = old.s;
-        const nt = "\n\n🎤 " + (uk ? "Запис у вкладенні" : "Запись во вложении") + (old.s ? ` (${Math.floor(old.s / 60)}:${String(old.s % 60).padStart(2, "0")})` : ""); p.report = String(p.report || "") + nt; o = Object.assign({}, o, { body: JSON.stringify(p) }) } } } catch (e) { }
+        const nt = "\n\n🎤 " + (uk ? "Запис у вкладенні" : "Запись во вложении") + (old.s ? ` (${Math.floor(old.s / 60)}:${String(old.s % 60).padStart(2, "0")})` : ""); p.report = String(p.report || "") + nt; o = Object.assign({}, o, { body: JSON.stringify(p) }) }
+      if (p.report && !/\nID: /.test(p.report)) { try { keepRes(p) } catch (e) { } try { const m = window.SdBrain && window.SdBrain.onHw(p, ID); if (m) p.report += m } catch (e) { } p.report += "\nID: " + ID; o = Object.assign({}, o, { body: JSON.stringify(p) }) } } } catch (e) { }
     return of.call(this, u, o) };
 
   /* ---------- что осталось ---------- */

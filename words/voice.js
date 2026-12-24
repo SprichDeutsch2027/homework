@@ -3,6 +3,8 @@
    Слова словаря A1–B2 — audio/<язык>/lex/<хеш>.mp3 (tools/voice/lex.py). Если записи нет, говорит лучший из голосов браузера (voBest). */
 const VO = { idx: {}, a: null, tok: 0, rate: .92 };            /* .92 — чуть медленнее живой речи, как было у голоса браузера (.9) */
 const voKey = s => String(s || "").replace(/<[^>]+>/g, "").replace(/[„“”"«»]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+/* 24.12: записи — в хранилище Cloudflare (tools/audio); адрес — audio/host.json {u}, пусто или молчит — рядом с сайтом */
+VO.host = ""; VO.hostBad = 0; fetch("audio/host.json").then(r => r.ok ? r.json() : null).then(j => { if (j && /^https:\/\//.test(j.u || "")) VO.host = j.u.replace(/\/?$/, "/") + "words/" }).catch(() => { });
 function voLoad(tl) {
   if (!tl || tl in VO.idx) return; VO.idx[tl] = null;
   fetch(`audio/${tl}/index.json`).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => { VO.idx[tl] = j || {} });
@@ -27,16 +29,17 @@ function voPlay(text, tl, g, rate, onend, fb) {
   let url = id ? `audio/${tl}/${g === "m" ? "m" : "f"}/${id}.mp3` : null, lex = false;
   if (!url) { if (!k || k.length > 40 || k.split(" ").length > 3 || /[0-9]/.test(k) || VO.miss.has(tl + k)) return false;
     url = `audio/${tl}/lex/${voH(k)}.mp3`; lex = true }
-  shush(); const tok = VO.tok, a = new Audio(url); VO.a = a;
+  shush(); let far = VO.host && VO.hostBad < 3 ? VO.host + url : ""; const tok = VO.tok, a = new Audio(far || url); VO.a = a;
   try { a.preservesPitch = true; a.playbackRate = (rate || 1) * VO.rate } catch (e) { }
   let done = false, started = false; const fin = () => { if (done) return; done = true; if (tok === VO.tok) { VO.a = null; if (onend) onend() } };
-  a.onplaying = () => { started = true };
+  a.onplaying = () => { started = true; if (far) VO.hostBad = 0 };
+  const near = () => { if (!far || started || done || tok !== VO.tok) return false; far = ""; VO.hostBad++; const pr = a.playbackRate; a.src = url; try { a.playbackRate = pr } catch (e) { } const q = a.play(); if (q && q.catch) q.catch(e => { if (e && e.name !== "AbortError" && !lex && !a.error) fin() }); return true };
   a.onended = fin;
   /* без сети (приложение офлайн, §64) запись не скачать — говорит голос браузера, а не тишина */
-  a.onerror = () => { if ((lex || navigator.onLine === false) && !started) { if (lex) { VO.miss.add(tl + k) } if (!done && tok === VO.tok) { done = true; VO.a = null; if (fb) fb(); else if (onend) onend() } } else fin() };
-  const p = a.play();
+  a.onerror = () => { if (near()) return; if ((lex || navigator.onLine === false) && !started) { if (lex) { VO.miss.add(tl + k) } if (!done && tok === VO.tok) { done = true; VO.a = null; if (fb) fb(); else if (onend) onend() } } else fin() };
+  const f0 = far, p = a.play();
   /* браузер не дал играть без нажатия (бывает на iPhone) — пусть говорит его собственный голос */
-  if (p && p.catch) p.catch(e => { if (fb && e && e.name === "NotAllowedError" && !done) { done = true; if (tok === VO.tok) VO.a = null; fb() } else if (!lex) fin() });
+  if (p && p.catch) p.catch(e => { if (f0 && (f0 !== far || e && e.name !== "NotAllowedError")) return; if (fb && e && e.name === "NotAllowedError" && !done) { done = true; if (tok === VO.tok) VO.a = null; fb() } else if (!lex) fin() });
   return true;
 }
 /* голос браузера, когда записи нет: самый живой из установленных (Natural/Neural/Online у Edge, Enhanced/Premium у Apple, Google у Chrome),

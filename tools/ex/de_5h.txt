@@ -1,0 +1,41 @@
+# 24.12.2026 (вечер): слова 0–B1, у которых предложение было с ДРУГИМ значением слова (morgen — «jeden Morgen», weiß — «er weiß», teilen — «mitteilen»…). Формат — ex_multi.py
+Sie | Woher kommen [Sie], Frau Schmidt? | Звідки Ви, пані Шмідт? | Откуда Вы, госпожа Шмидт?
+ihr | Kinder, habt [ihr] Hunger? | Діти, ви голодні? | Дети, вы голодные?
+kennen | [Kennst] du den neuen Nachbarn? | Ти знаєш нового сусіда? | Ты знаешь нового соседа?
+nehmen | Ich [nehme] den roten Apfel. | Я беру червоне яблуко. | Я беру красное яблоко.
+an | Das Bild hängt [an] der Wand. | Картина висить на стіні. | Картина висит на стене.
+zu | Wir gehen heute [zu] Oma. | Ми йдемо сьогодні до бабусі. | Мы идём сегодня к бабушке.
+aus | Ben kommt müde [aus] der Schule. | Бен приходить зі школи втомлений. | Бен приходит из школы уставший.
+bei | Lea wohnt noch [bei] ihren Eltern. | Лея ще живе в батьків. | Лея ещё живёт у родителей.
+morgen | Heute ist Montag, [morgen] ist Dienstag. | Сьогодні понеділок, завтра вівторок. | Сегодня понедельник, завтра вторник.
+das Glas | Ich trinke ein [Glas] Wasser. | Я п'ю склянку води. | Я пью стакан воды.
+die Farbe | Welche [Farbe] magst du? | Який колір тобі подобається? | Какой цвет тебе нравится?
+weiß | Der Schnee ist [weiß]. | Сніг білий. | Снег белый.
+das Wasser | Das [Wasser] im See ist kalt. | Вода в озері холодна. | Вода в озере холодная.
+der Schluss | Am [Schluss] des Films weinen alle. | У кінці фільму всі плачуть. | В конце фильма все плачут.
+laufen | Tim [läuft] jeden Morgen im Park. | Тім щоранку бігає в парку. | Тим каждое утро бегает в парке.
+die Liebe | Das Lied erzählt von der großen [Liebe]. | Пісня розповідає про велике кохання. | Песня рассказывает о большой любви.
+die Maschine | Unsere [Maschine] startet um neun. | Наш літак вилітає о дев'ятій. | Наш самолёт вылетает в девять.
+die Anmeldung | Bitte gehen Sie zuerst zur [Anmeldung]. | Підійдіть, будь ласка, спершу до реєстратури. | Подойдите, пожалуйста, сначала в регистратуру.
+bringen | Der Kellner [bringt] die Suppe. | Офіціант приносить суп. | Официант приносит суп.
+rufen | Die Mutter [ruft] die Kinder zum Essen. | Мама кличе дітей їсти. | Мама зовёт детей есть.
+teilen | Wir [teilen] die Pizza in acht Stücke. | Ми ділимо піцу на вісім шматків. | Мы делим пиццу на восемь кусков.
+schaffen | Wir [schaffen] das bis Freitag! | Ми впораємося до п'ятниці! | Мы справимся до пятницы!
+das Interview | Die Sängerin gibt heute ein [Interview]. | Співачка сьогодні дає інтерв'ю. | Певица сегодня даёт интервью.
+die Aufgaben | Zu meinen [Aufgaben] gehört auch die Kasse. | До моїх обов'язків належить і каса. | В мои обязанности входит и касса.
+die Tafel | Der Lehrer schreibt das Wort an die [Tafel]. | Учитель пише слово на дошці. | Учитель пишет слово на доске.
+das Namensschild | Auf der Messe trägt jeder ein [Namensschild]. | На виставці кожен носить бейдж. | На выставке каждый носит бейдж.
+schick | Du siehst heute sehr [schick] aus! | Ти сьогодні маєш дуже шикарний вигляд! | Ты сегодня очень шикарно выглядишь!
+der Knopf | An meinem Mantel fehlt ein [Knopf]. | На моєму пальті бракує ґудзика. | На моём пальто не хватает пуговицы.
+aufnehmen | Kannst du die Sendung für mich [aufnehmen]? | Можеш записати для мене цю передачу? | Можешь записать для меня эту передачу?
+übernehmen | Wir können die Küche vom Vormieter [übernehmen]. | Ми можемо перейняти кухню від попереднього мешканця. | Мы можем забрать кухню у прежнего жильца.
+bestimmt | Sie sagte freundlich, aber [bestimmt] nein. | Вона сказала «ні» привітно, але рішуче. | Она сказала «нет» приветливо, но твёрдо.
+bestimmen | Der Arzt [bestimmt] die Dosis. | Лікар визначає дозу. | Врач определяет дозу.
+wenden | Du musst den Pfannkuchen vorsichtig [wenden]. | Млинець треба обережно перевернути. | Блин нужно осторожно перевернуть.
+reichen | Zwei Brote [reichen] für uns alle. | Двох хлібин вистачить на всіх нас. | Двух буханок хватит на всех нас.
+der Weihnachtsstern | Über dem Stall leuchtet der [Weihnachtsstern]. | Над стайнею сяє різдвяна зірка. | Над хлевом сияет рождественская звезда.
+die Krippe | Unter dem Baum steht eine [Krippe] aus Holz. | Під ялинкою стоїть дерев'яний вертеп. | Под ёлкой стоит деревянный вертеп.
+die Kündigung | Nach der [Kündigung] suchte er eine neue Stelle. | Після звільнення він шукав нову роботу. | После увольнения он искал новую работу.
+der Wert | Der [Wert] der Aktien ist gestiegen. | Вартість акцій зросла. | Стоимость акций выросла.
+die Siedlung | In unserer [Siedlung] gibt es viele Spielplätze. | У нашому житловому масиві багато дитячих майданчиків. | В нашем жилом массиве много детских площадок.
+ansprechen | Auf der Straße hat ihn ein Tourist [angesprochen]. | На вулиці до нього звернувся турист. | На улице к нему обратился турист.
