@@ -3498,3 +3498,12 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
 - Готово: ветка `audio` (43 083 записи, версия 1), воркер `tools/audio/worker.js` (проверен на движке Cloudflare), `say.js?v=3` и `words/voice.js?v=6` умеют брать запись по адресу из `words/audio/host.json`. Сейчас там пусто — всё играет, как раньше.
 - **Осталось:** в Cloudflare — R2 «sprich-audio», воркер «sprich-audio» с привязкой `AUDIO`; потом адрес в `host.json`. Удаление mp3 из `main` — отдельным шагом (`tools/audio/push.py --drop`), не раньше, чем закончатся запуски озвучки и `voice-*.yml` научатся писать в ветку `audio`.
 - **Чатам с озвучкой:** пока ничего не меняется, пишите в `words/audio`, как раньше; после выкладки новых записей — `python3 tools/audio/push.py --push`. Порядок — `tools/audio/README.md`.
+
+## 24.12.2026 (вечер, 4) — ☁ Озвучка играет из Cloudflare R2
+- Просьба преподавателя: «переносим» → R2 включён (карта — её), «если дойдёт до 5 ГБ — напиши мне».
+- Создано в Cloudflare: хранилище R2 **sprich-audio** (Automatic, Standard), воркер **sprich-audio** (привязка AUDIO), адрес `https://sprich-audio.crwtg8whw4.workers.dev/`. `GET /` → `{ok, r2, v}`, `/?size=1` → сколько занято.
+- В воркере лежит однострочная сборка `tools/audio/worker.js`: `npx esbuild tools/audio/worker.js --minify-syntax --minify-whitespace --format=esm`. Меняете файл — вставьте сборку в редактор воркера снова.
+- Включено в `words/audio/host.json`. **Выключить: `{"u":""}`** — сайт сразу играет свои файлы, как раньше; хранилище молчит — тоже свои.
+- Копии de/en на сайте пока остаются (запас). Удалять (`tools/audio/push.py --drop`, ≈380 МБ) — только когда закончатся задачи озвучки «Голос» и их yml научатся ветке `audio`. Новая озвучка в main до этого сама в хранилище не попадёт: `push.py --push`; без этого сайт берёт её у себя.
+- Бесплатный предел воркеров — 100 000 запросов в сутки **на весь аккаунт, вместе со sprich-api** (видеозвонки, озвучка): массово качать через воркер нельзя.
+- 5 ГБ: `.github/workflows/site-size.yml` по пн и чт спрашивает размер и открывает issue (письмо владельцу).
