@@ -1,6 +1,7 @@
 # Sprich-Stimme, Г6 (заготовка 23.12): боевая озвучка сайта новым голосом (клон Qwen3-TTS 0.6B Base, образцы tools/voice/g3_ref/v2) на 20 машинах.
 # Сайт НЕ меняется: итог — артефакт prod-<язык> (папка-зеркало words/audio + сводки). Замена mp3 на сайте — только после «да» преподавателя.
 # Запуск: изменение tools/voice/prod_run.txt в ветке voice-check; первая строка — «язык части [themes|lex|ex|all] [темы|-] [образцы]», например: «de 20», «de 20 themes 1-5», «en 20 lex», «de 20 ex», «de 20 all - v3».
+#   24.12: шестое поле — «jdot»: отдельные слова с точкой и судьёй Whisper (до 5 дублей; DE: turbo 164 против 155 из 169 свежих слов), например «de 20 lex - v4 jdot». EN — без него.
 # Данные сайта (темы, словарь, ex/, транскрипции) — из main (24.12: «Розморозка» с папкой ex/ — только в main); инструменты tools/voice — из voice-check.
 name: Голос — боевая озвучка (новый голос, без записи на сайт)
 on:
@@ -19,6 +20,7 @@ jobs:
       tl: ${{ steps.p.outputs.tl }}
       parts: ${{ steps.p.outputs.parts }}
       refs: ${{ steps.p.outputs.refs }}
+      words: ${{ steps.p.outputs.words }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,7 +50,8 @@ jobs:
       - run: rm -rf tools/voice && cp -r _vc/tools/voice tools/voice && rm -rf _vc
       - id: p
         run: |
-          read TL N ONLY TOPICS REFS < tools/voice/prod_run.txt
+          read TL N ONLY TOPICS REFS WORDS < tools/voice/prod_run.txt
+          echo "words=${WORDS:--}" >> "$GITHUB_OUTPUT"      # 24.12: jdot — слова DE с точкой и судьёй Whisper (до 5 дублей), фразы как прежде
           ARGS=""; [ -n "$ONLY" ] && [ "$ONLY" != "all" ] && ARGS="--only $ONLY"; [ -n "$TOPICS" ] && [ "$TOPICS" != "-" ] && ARGS="$ARGS --topics $TOPICS"
           echo "refs=tools/voice/g3_ref/${REFS:-v2}" >> "$GITHUB_OUTPUT"
           python3 tools/voice/g3_prod.py plan $TL $N /tmp/plan $ARGS
@@ -97,7 +100,7 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox espeak-ng
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q qwen-tts soundfile scipy praat-parselmouth
+          pip install -q qwen-tts soundfile scipy praat-parselmouth faster-whisper
           python3 -c "from huggingface_hub import snapshot_download as s; s('Qwen/Qwen3-TTS-12Hz-0.6B-Base'); s('facebook/wav2vec2-xlsr-53-espeak-cv-ft')"
       - name: Озвучка (лучший из 3 дублей, перезапуск процесса каждые 20 записей — память Qwen3 растёт)
         env:
@@ -105,6 +108,7 @@ jobs:
           TQDM_DISABLE: "1"
           TAKES: "3"
         run: |
+          if [ "${{ needs.plan.outputs.words }}" = "jdot" ]; then export DOT=qwen_cl JUDGE2=words TAKES_W=5; else export DOT=""; fi
           P=/tmp/plan/part_$(printf %02d ${{ matrix.part }}).json
           python3 -c "import json,sys;L=json.load(open('$P'));[json.dump([x[:4] for x in L[i:i+20]],open(f'/tmp/c{i//20:04d}.json','w'),ensure_ascii=False) for i in range(0,len(L),20)]"
           # время машины ограничено (6 ч): за 20 мин до конца — останавливаемся, готовое уходит в артефакт; недоделанное — следующим запуском

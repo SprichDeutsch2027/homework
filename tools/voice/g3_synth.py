@@ -93,8 +93,9 @@ class Verifier:
         self.wh = None; self.last_ok = None
         # 24.12 (запуск 03:20): JUDGE2=phrases — судья только у фраз (> 2 слов): в теме 1 EN клон v4 говорил «I'm tired» вместо «I am tired» (A1!) и путал имена (Amir → Emir);
         #   распознаватель звуков штрафует пропуск одного звука слабо (PER +0,06), Whisper — за целое слово. У слов судья в EN вредил (24.12, turbo 71 против 75 из 80).
-        self.j_words = os.environ.get("JUDGE2") == "whisper"
-        if os.environ.get("JUDGE2") in ("whisper", "phrases"):
+        #   JUDGE2=words — судья только у слов (≤ 2 слов; боевая озвучка DE «судья + точка», 24.12).
+        self.j_words = os.environ.get("JUDGE2") in ("whisper", "words"); self.j_phr = os.environ.get("JUDGE2") in ("whisper", "phrases")
+        if os.environ.get("JUDGE2") in ("whisper", "phrases", "words"):
             from faster_whisper import WhisperModel
             self.wh = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=THREADS)
     def judge2(self, text, x16):
@@ -121,7 +122,7 @@ class Verifier:
         if needs_rise(self.tl, text):          # 23.12: вопрос «да / нет» без подъёма в конце — штраф (как 0,10 PER), дубль с подъёмом лучше
             self.last_rise = final_rise(a, sr)
             if self.last_rise < 2.0: per += 0.10
-        if self.wh: per += self.judge2(text, x)
+        if self.wh and self.j_phr: per += self.judge2(text, x)
         return per
 
 def phrase_tail(a, sr, ver):
@@ -205,8 +206,10 @@ def main():
         try:
             best, pers, rises = None, [], []
             asks = bool(ver) and len(text.split()) > 2 and needs_rise(tl, text)
-            for take in range(takes + (extra if asks else 0)):
-                if take >= takes and max(rises) >= 2.0: break      # запасные дубли (EXTRA_Q, по умолчанию 0): проба 23.12 — 3 лишних дубля не спасли ни один из 4 упрямых вопросов
+            word = len(text.split()) <= 2
+            nt = int(os.environ.get("TAKES_W", takes)) if word else takes      # 24.12: TAKES_W — дублей у слов (jdot: 5), у фраз — TAKES
+            for take in range(nt + (extra if asks else 0)):
+                if take >= nt and max(rises) >= 2.0: break      # запасные дубли (EXTRA_Q, по умолчанию 0): проба 23.12 — 3 лишних дубля не спасли ни один из 4 упрямых вопросов
                 n_try, cut = 0, None
                 word = len(text.split()) <= 2
                 for n_try in range(1, tries + 1):
