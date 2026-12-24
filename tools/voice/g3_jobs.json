@@ -1,86 +1,38 @@
 [
  {
-  "name": "guard_de_0",
+  "name": "mute92_0",
   "tl": "de",
   "refs": "tools/voice/g3_ref/v5",
-  "list": "tools/voice/g3_lists/de_guard_0.json",
+  "list": "tools/voice/g3_lists/de_mute92_0.json",
   "dot": "qwen_cl",
   "takes": "8",
   "takes_w": "8",
-  "chunk": "2",
+  "chunk": "6",
   "judge": "whisper",
-  "batch": "1",
-  "alltakes": "1",
-  "voice": "1"
+  "batch": "1"
  },
  {
-  "name": "guard_de_1",
+  "name": "mute92_1",
   "tl": "de",
   "refs": "tools/voice/g3_ref/v5",
-  "list": "tools/voice/g3_lists/de_guard_1.json",
+  "list": "tools/voice/g3_lists/de_mute92_1.json",
   "dot": "qwen_cl",
   "takes": "8",
   "takes_w": "8",
-  "chunk": "2",
+  "chunk": "6",
   "judge": "whisper",
-  "batch": "1",
-  "alltakes": "1",
-  "voice": "1"
+  "batch": "1"
  },
  {
-  "name": "guard_de_2",
+  "name": "mute92_2",
   "tl": "de",
   "refs": "tools/voice/g3_ref/v5",
-  "list": "tools/voice/g3_lists/de_guard_2.json",
+  "list": "tools/voice/g3_lists/de_mute92_2.json",
   "dot": "qwen_cl",
   "takes": "8",
   "takes_w": "8",
-  "chunk": "2",
+  "chunk": "6",
   "judge": "whisper",
-  "batch": "1",
-  "alltakes": "1",
-  "voice": "1"
- },
- {
-  "name": "guard_en_0",
-  "tl": "en",
-  "refs": "tools/voice/g3_ref/v5",
-  "list": "tools/voice/g3_lists/en_guard_0.json",
-  "dot": "",
-  "takes": "8",
-  "takes_w": "8",
-  "chunk": "2",
-  "judge": "whisper",
-  "batch": "1",
-  "alltakes": "1",
-  "voice": "1"
- },
- {
-  "name": "guard_en_1",
-  "tl": "en",
-  "refs": "tools/voice/g3_ref/v5",
-  "list": "tools/voice/g3_lists/en_guard_1.json",
-  "dot": "",
-  "takes": "8",
-  "takes_w": "8",
-  "chunk": "2",
-  "judge": "whisper",
-  "batch": "1",
-  "alltakes": "1",
-  "voice": "1"
- },
- {
-  "name": "guard_en_2",
-  "tl": "en",
-  "refs": "tools/voice/g3_ref/v5",
-  "list": "tools/voice/g3_lists/en_guard_2.json",
-  "dot": "",
-  "takes": "8",
-  "takes_w": "8",
-  "chunk": "2",
-  "judge": "whisper",
-  "batch": "1",
-  "alltakes": "1",
-  "voice": "1"
+  "batch": "1"
  }
 ]
