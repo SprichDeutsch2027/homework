@@ -1,0 +1,290 @@
+[
+[
+"de_lv000",
+"Gibt es in der Nähe eine Bank?",
+"m",
+"A2"
+],
+[
+"de_lv001",
+"Im Treppenhaus steht ein Mann mit Müll. Das ist Herr Becker, der Nachbar.",
+"f",
+"A2"
+],
+[
+"de_lv002",
+"Am Tage ihrer Hochzeit sind alle Bräute schön.",
+"m",
+"A2"
+],
+[
+"de_lv003",
+"Sie brauchen eine deutsche Übersetzung Ihres Schulzeugnisses, weil ein Amt das verlangt.",
+"f",
+"A2"
+],
+[
+"de_lv004",
+"Dieses Lied ist in Japan sehr beliebt.",
+"m",
+"A2"
+],
+[
+"de_lv005",
+"Wegen der Baustelle gibt es eine Umleitung.",
+"f",
+"A2"
+],
+[
+"de_lv006",
+"Ich dachte, Tom interessiere sich für Sport.",
+"m",
+"A2"
+],
+[
+"de_lv007",
+"Im Parkhaus am Markt sind noch Plätze frei.",
+"f",
+"A2"
+],
+[
+"de_lv008",
+"Frei ist, wer in Ketten tanzen kann.",
+"m",
+"A2"
+],
+[
+"de_lv009",
+"Sagst du das vor dem Hintergrund eigener Erfahrungen?",
+"f",
+"A2"
+],
+[
+"de_lv010",
+"Null, eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn.",
+"m",
+"B1"
+],
+[
+"de_lv011",
+"Muss unser Land in alternative Energien investieren?",
+"f",
+"B1"
+],
+[
+"de_lv012",
+"Der Frühstückstisch ist voll mit Brot, Käse und Eiern.",
+"m",
+"B1"
+],
+[
+"de_lv013",
+"Nach dem Essen trinke ich gern einen Espresso.",
+"f",
+"B1"
+],
+[
+"de_lv014",
+"Am Tisch sitzt eine große Patchworkfamilie: seine, ihre und gemeinsame Kinder.",
+"m",
+"B1"
+],
+[
+"de_lv015",
+"Nach der Operation bleibt sie drei Tage stationär.",
+"f",
+"B1"
+],
+[
+"de_lv016",
+"Für mich nur eine Scheibe Brot, bitte.",
+"m",
+"B1"
+],
+[
+"de_lv017",
+"Meine Abstellkammer ist voller Kartons vom Umzug.",
+"f",
+"B1"
+],
+[
+"de_lv018",
+"Du klingst abgehackt, ich rufe neu an.",
+"m",
+"B1"
+],
+[
+"de_lv019",
+"Wie fühlt sich der Patient heute Morgen?",
+"f",
+"B1"
+],
+[
+"de_lv020",
+"In unserer Abteilung ist ein neuer Programmierer.",
+"m",
+"B2"
+],
+[
+"de_lv021",
+"Ist das ein Vogel oder ein Drache?",
+"f",
+"B2"
+],
+[
+"de_lv022",
+"Das ist eines der ältesten Häuser im Stadtviertel.",
+"m",
+"B2"
+],
+[
+"de_lv023",
+"Ich glaube nicht, dass Tom an dem Skandal beteiligt war.",
+"f",
+"B2"
+],
+[
+"de_lv024",
+"Die meisten Figuren im Anime haben große Augen.",
+"m",
+"B2"
+],
+[
+"de_lv025",
+"Die Freundschaft wandelte sich allmählich in Liebe.",
+"f",
+"B2"
+],
+[
+"de_lv026",
+"Anständige Leute gehen nicht an solche Orte.",
+"m",
+"B2"
+],
+[
+"de_lv027",
+"Das Sofa passt nicht durch die Tür.",
+"f",
+"B2"
+],
+[
+"de_lv028",
+"Von Frühling bis Herbst dröhnt draußen nahezu täglich irgendwo ein Rasenmäher.",
+"m",
+"B2"
+],
+[
+"de_lv029",
+"Tom ist nicht so klug wie Sie.",
+"f",
+"B2"
+],
+[
+"de_lv030",
+"Herrn Günters Schlüsselbund hat einen kleinen Elefanten.",
+"m",
+"C1"
+],
+[
+"de_lv031",
+"Nichts macht mich produktiver als die letzte Minute.",
+"f",
+"C1"
+],
+[
+"de_lv032",
+"Einigkeit und Recht und Freiheit für das deutsche Vaterland!",
+"m",
+"C1"
+],
+[
+"de_lv033",
+"Ich schwöre, dass ich auf dich warten werde.",
+"f",
+"C1"
+],
+[
+"de_lv034",
+"Der Therapeut behandelt die Rückenverletzung des Patienten.",
+"m",
+"C1"
+],
+[
+"de_lv035",
+"Das ist kein Substantiv, sondern ein Adjektiv.",
+"f",
+"C1"
+],
+[
+"de_lv036",
+"Der Bleistift ist unter das Sofa gerollt.",
+"m",
+"C1"
+],
+[
+"de_lv037",
+"Es ist nicht rassistisch, es ist die reine Wahrheit.",
+"f",
+"C1"
+],
+[
+"de_lv038",
+"Der Außenminister sagte, dass Krieg unausweichlich sei.",
+"m",
+"C1"
+],
+[
+"de_lv039",
+"Beim Angeln entspannt sich Heinz am besten.",
+"f",
+"C1"
+],
+[
+"de_lv040i",
+"Oh, du bist krank? Gute Besserung!",
+"m",
+"?"
+],
+[
+"de_lv041i",
+"Na gut, umso besser.",
+"f",
+"B1"
+],
+[
+"de_lv042i",
+"Oh, das Obst ist schon schlecht geworden.",
+"m",
+"A1"
+],
+[
+"de_lv043i",
+"Oh, unser Zug kommt jetzt!",
+"f",
+"A1"
+],
+[
+"de_lv044i",
+"Oh nein, es regnet!",
+"m",
+"A1"
+],
+[
+"de_lv045i",
+"Oh, alles ist hier besetzt.",
+"f",
+"B2"
+],
+[
+"de_lv046i",
+"Oh, das ist falsch!",
+"m",
+"A1"
+],
+[
+"de_lv047i",
+"Oh, die Milch ist abgelaufen!",
+"f",
+"A1"
+]
+]

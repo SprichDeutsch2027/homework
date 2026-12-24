@@ -116,12 +116,19 @@ jobs:
             *) export DOT="" ;;
           esac
           P=/tmp/plan/part_$(printf %02d ${{ matrix.part }}).json
-          python3 -c "import json,sys;L=json.load(open('$P'));[json.dump([x[:4] for x in L[i:i+20]],open(f'/tmp/c{i//20:04d}.json','w'),ensure_ascii=False) for i in range(0,len(L),20)]"
+          # 24.12: куски — до 20 записей и до 220 букв текста (длинные фразы съедают память быстрее: 10 фраз темы 1 → 15,2 ГБ из 16 и «зависание»)
+          python3 -c "
+          import json; L=json.load(open('$P')); C=[[]]; n=0
+          for x in L:
+              if C[-1] and (len(C[-1]) >= 20 or n + len(x[1]) > 220): C.append([]); n=0
+              C[-1].append(x[:4]); n += len(x[1])
+          [json.dump(c, open(f'/tmp/c{i:04d}.json','w'), ensure_ascii=False) for i, c in enumerate(C)]; print(len(L), 'записей,', len(C), 'кусков')"
           # время машины ограничено (6 ч): за 20 мин до конца — останавливаемся, готовое уходит в артефакт; недоделанное — следующим запуском
           END=$(( $(date +%s) + 320*60 ))
           for c in /tmp/c*.json; do
             [ $(date +%s) -gt $END ] && { echo "время вышло на $c"; break; }
-            python3 tools/voice/g3_synth.py qwen_cl $TL /tmp/out --refs ${{ needs.plan.outputs.refs }} --list $c 2>&1 | grep -v pad_token | tail -n 2 || true
+            # кусок — не дольше 25 мин; недоделанное — вторым процессом (готовые записи пропускаются)
+            for a in 1 2; do timeout 1500 python3 tools/voice/g3_synth.py qwen_cl $TL /tmp/out --refs ${{ needs.plan.outputs.refs }} --list $c 2>&1 | grep -v pad_token | tail -n 2 || true; done
           done
       - name: Упаковка (темп и паузы уровня, mp3 по путям сайта)
         if: always()

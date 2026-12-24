@@ -1,5 +1,10 @@
 [
- {"name": "j3_site", "tl": "de", "sets": "nodot=51485552771:g3-j3_nodot_*", "flags": "--words --site", "models": "site", "whisper": "large-v3-turbo"},
- {"name": "j3_nodot", "tl": "de", "sets": "nodot=51485552771:g3-j3_nodot_*", "flags": "--words", "models": "nodot", "whisper": "large-v3-turbo"},
- {"name": "j3_jdot", "tl": "de", "sets": "jdot=51485552771:g3-j3_jdot_*", "flags": "--words", "models": "jdot", "whisper": "large-v3-turbo"}
+ {
+  "name": "T1p_de3",
+  "tl": "de",
+  "sets": "base=51367671456:g3-T001_de_* judge=51491430425:g3-T001p_de_3",
+  "flags": "",
+  "models": "base,judge",
+  "whisper": "large-v3-turbo"
+ }
 ]
