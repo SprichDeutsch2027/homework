@@ -1,36 +1,54 @@
 [
  {
-  "name": "dlgfix_de",
+  "name": "jury_de_0",
   "tl": "de",
   "refs": "tools/voice/g3_ref/v5",
-  "list": "tools/voice/g3_lists/de_dlgfix.json",
+  "list": "tools/voice/g3_lists/de_jury_0.json",
   "dot": "qwen_cl",
-  "takes": "3",
-  "chunk": "5",
-  "judge": "phrases",
-  "batch": "1"
+  "takes": "10",
+  "takes_w": "10",
+  "chunk": "1",
+  "judge": "whisper",
+  "batch": "1",
+  "alltakes": "1"
  },
  {
-  "name": "dlgfix_en",
+  "name": "jury_de_1",
+  "tl": "de",
+  "refs": "tools/voice/g3_ref/v5",
+  "list": "tools/voice/g3_lists/de_jury_1.json",
+  "dot": "qwen_cl",
+  "takes": "10",
+  "takes_w": "10",
+  "chunk": "1",
+  "judge": "whisper",
+  "batch": "1",
+  "alltakes": "1"
+ },
+ {
+  "name": "jury_en_0",
   "tl": "en",
   "refs": "tools/voice/g3_ref/v5",
-  "list": "tools/voice/g3_lists/en_dlgfix.json",
+  "list": "tools/voice/g3_lists/en_jury_0.json",
   "dot": "",
-  "takes": "3",
-  "chunk": "5",
-  "judge": "phrases",
-  "batch": "1"
+  "takes": "10",
+  "takes_w": "10",
+  "chunk": "1",
+  "judge": "whisper",
+  "batch": "1",
+  "alltakes": "1"
  },
  {
-  "name": "t1_de_redo",
-  "tl": "de",
+  "name": "jury_en_1",
+  "tl": "en",
   "refs": "tools/voice/g3_ref/v5",
-  "list": "tools/voice/g3_lists/de_t1redo.json",
-  "dot": "qwen_cl",
-  "takes": "8",
-  "takes_w": "8",
-  "chunk": "3",
+  "list": "tools/voice/g3_lists/en_jury_1.json",
+  "dot": "",
+  "takes": "10",
+  "takes_w": "10",
+  "chunk": "1",
   "judge": "whisper",
-  "batch": "1"
+  "batch": "1",
+  "alltakes": "1"
  }
 ]

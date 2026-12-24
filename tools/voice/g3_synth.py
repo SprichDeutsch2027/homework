@@ -186,6 +186,7 @@ def take_batch(f, ver, tl, text, say, v, takes, extra, tries):
             tgt = float(os.environ.get("TIE_RNG", "10.5")); rs = [melody_range(c[1], c[2]) for c in tied]
             k = min(range(len(tied)), key=lambda i: abs(rs[i] - tgt) if rs[i] == rs[i] else 99)
             best = tied[k]; take_batch.last_rngs = [round(r, 1) for r in rs]
+    take_batch.last_all = allc
     return (*best, pers, rises)
 
 def melody_range(a, sr):
@@ -308,6 +309,11 @@ def main():
           except Exception as e:
               print("ОШИБКА", iid, e, flush=True); meta[iid] = {"text": text, "voice": v, "error": str(e)[:300]}; continue
         sf.write(p, a, sr)
+        # 24.12 (чат, 14:50): ALLTAKES=1 — сохранить и все дубли (OUT/<модель>_all/<id>__<n>.wav): трудные слова потом выбирает «комиссия» нескольких независимых распознавателей (g3_jury.py)
+        if os.environ.get("ALLTAKES") == "1" and getattr(take_batch, "last_all", None):
+            os.makedirs(od + "_all", exist_ok=True)
+            for n_, c_ in enumerate(take_batch.last_all): sf.write(os.path.join(od + "_all", f"{iid}__{n_}.wav"), c_[1], c_[2])
+            take_batch.last_all = None
         meta[iid] = {"text": text, "said": say, "voice": v, "synth_s": round(time.time() - t1, 1), "audio_s": round(len(a) / sr, 2), "tries": n_try}
         if cut is not None: meta[iid]["cut"] = cut
         if ver: meta[iid].update({"per": round(per, 3), "takes": pers})
