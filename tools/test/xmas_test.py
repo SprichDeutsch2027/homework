@@ -34,6 +34,7 @@ with sync_playwright() as p:
         log=[]; last=-1; n=0
         while stt() and n<700:
             s=stt()
+            if not s: break
             if s[0]!=last: last=s[0]; log.append(s[1]); g.wait_for_timeout(250)
             festive=s[1] in 'globe garland sack chimney throw train advent gift icing sock candles man'.split()
             if festive: g.evaluate("typeof __thTest==='function'&&__thTest()")

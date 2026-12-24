@@ -73,8 +73,12 @@ print("авторских предложений:", len(B), "с двумя пе�
 
 EN = set("the is are was were i you he she it we they my your his her this that do does did can will would have has a an of to in on at and with for not don't it's i'm there what how".split()); DE = set("der die das ein eine ist sind ich du er sie es wir ihr und nicht mit den dem im am zu auf für hat haben kann muss mein meine wie was wo".split())
 KN = {t: set().union(*[json.load(open(f)).keys() for f in glob.glob(f"words/data/tr2/{t}/f*.json")]) for t in ("de", "en")}
+LG = {re.sub(r"</?u>", "", w["ex"]["de"]): l for l, d in (("de", "data"), ("en", "data_en")) for f in glob.glob(f"words/{d}/topics/T*.json") for w in json.load(open(f))["words"] if (w.get("ex") or {}).get("de")}
 def lang(s):
-    t = [x.lower() for x in TOK.findall(s)]; d = sum(x in KN["de"] for x in t) - sum(x in KN["en"] for x in t)
+    if s in LG: return LG[s]
+    t = [x.lower() for x in TOK.findall(s)]
+    if sum(x in EN for x in t) > sum(x in DE for x in t) + 1: return "en"
+    d = sum(x in KN["de"] for x in t) - sum(x in KN["en"] for x in t)
     if abs(d) > 1 and not re.search("[äöüß]", s): return "de" if d > 0 else "en"
     return "de" if re.search("[äöüß]", s) else "en" if sum(x in EN for x in t) > sum(x in DE for x in t) else "de"
 stem = lambda s: {x[:4] for x in re.findall("[а-яіїєґ]{3,}", (s or "").lower().replace("ё", "е"))}
