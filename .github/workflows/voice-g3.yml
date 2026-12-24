@@ -58,6 +58,7 @@ jobs:
           TQDM_DISABLE: "1"
           DOT: ${{ matrix.dot }}
           TAKES: ${{ matrix.takes || '1' }}
+          TAKES_W: ${{ matrix.takes_w || matrix.takes || '1' }}
           QWEN_BASE: ${{ matrix.model || 'Qwen/Qwen3-TTS-12Hz-0.6B-Base' }}
           JUDGE2: ${{ matrix.judge || '' }}
           JUDGE_NAMES: ${{ matrix.names || '' }}
