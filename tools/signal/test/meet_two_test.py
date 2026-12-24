@@ -80,6 +80,17 @@ def run(br, two):
         except Exception: kn = False
         ok(f"{title}: второе устройство — «Пустити» (как раньше)", kn)
         ok(f"{title}: окошка второго ученика нет", not tile(tp))
+        if SHOT: tp.screenshot(path="/tmp/two_knock.png")
+        ok(f"{title}: в вопросе — что это может быть тот же ученик", "той самий учень" in tp.inner_text(".mt-knock"))
+        # 24.12: урок закончен — устройство первого ученика забыто: следующий ученик в той же комнате и вкладке входит без «Пустить»
+        s2.goto(SITE + "nf.html")
+        tp.eval_on_selector('[data-a="end"]', 'e => e.click()'); s1.wait_for_function("window.sdMeet.ended === true", timeout=15000); tp.wait_for_timeout(1500)
+        tp.eval_on_selector('[data-a="back"]', 'e => e.click()'); tp.wait_for_selector('.mt-big[data-a="join"]', timeout=10000); tp.eval_on_selector('.mt-big[data-a="join"]', 'e => e.click()'); tp.wait_for_selector(".mt-dock", timeout=15000)
+        enter(s2); ok(f"{title}: следующий урок — другой ученик на связи без «Пустить»", live(s2) and live(tp) and tp.locator(".mt-knock").count() == 0)
+        s1.goto(SITE + "nf.html"); enter(s1)
+        try: tp.wait_for_selector(".mt-knock", timeout=15000); kn = True
+        except Exception: kn = False
+        ok(f"{title}: во время урока другое устройство по-прежнему только по «Пустить»", kn)
     errs = te + e1 + e2
     ok(f"{title}: без ошибок JS", not errs)
     if errs: print(errs[:6])

@@ -46,7 +46,7 @@
       notHost: "Акаунт «{n}» не може створювати кімнати. Якщо ти учень — відкрий посилання, яке надіслав викладач.",
       relogin: "Вхід застарів — увійдіть ще раз.", noNew: "Не вдалося створити кімнату — спробуйте ще раз.",
       once: "На один урок — після уроку посилання перестане діяти", myRooms: "До моїх кімнат", onceTill: "Одноразова · діє до {t}", onceGone: "Кімнату видалено — посилання більше не діє.",
-      knock: "Ще хтось хоче увійти в урок з іншого пристрою.",
+      knock: "В урок проситься інший пристрій. Це може бути той самий учень — з телефона чи з іншого браузера.", knockR: "«Пустити» — він увійде замість першого.",
       verifying: "Перевіряємо, що це викладач…", fake: "Це не викладач — з'єднання розірвано.", fakeHow: "Хтось намагався видати себе за викладача. Напиши викладачу.",
       notMine: "Вести уроки можна лише з вашого комп'ютера, а цей пристрій не зареєстрований. Відкрийте кабінет на своєму комп'ютері.",
       notMineHow: "Змінили комп'ютер або очистили браузер? Видаліть властивість MEET_KEY у налаштуваннях скрипта — і відкрийте кабінет на новому комп'ютері.", letIn: "Пустити", noIn: "Ні", denied: "Викладач не пустив цей пристрій в урок.",
@@ -102,7 +102,7 @@
       notHost: "Аккаунт «{n}» не может создавать комнаты. Если ты ученик — открой ссылку, которую прислал преподаватель.",
       relogin: "Вход устарел — войдите ещё раз.", noNew: "Не удалось создать комнату — попробуйте ещё раз.",
       once: "На один урок — после урока ссылка перестанет работать", myRooms: "К моим комнатам", onceTill: "Одноразовая · действует до {t}", onceGone: "Комната удалена — ссылка больше не работает.",
-      knock: "Кто-то ещё хочет войти в урок с другого устройства.",
+      knock: "В урок просится другое устройство. Это может быть тот же ученик — с телефона или из другого браузера.", knockR: "«Пустить» — оно войдёт вместо первого.",
       verifying: "Проверяем, что это преподаватель…", fake: "Это не преподаватель — соединение разорвано.", fakeHow: "Кто-то пытался выдать себя за преподавателя. Напиши преподавателю.",
       notMine: "Вести уроки можно только с вашего компьютера, а это устройство не зарегистрировано. Откройте кабинет на своём компьютере.",
       notMineHow: "Сменили компьютер или очистили браузер? Удалите свойство MEET_KEY в настройках скрипта — и откройте кабинет на новом компьютере.", letIn: "Пустить", noIn: "Нет", denied: "Преподаватель не пустил это устройство в урок.",
@@ -840,6 +840,9 @@
   const takeConn = d => { if (S.conn && S.conn !== d) { const o = S.conn; S.conn = null; try { o.close() } catch (e) { } } S.conn = d; wireConn(d) };
   const denyX = x => { try { if (x.type === "data" || x.send) { const go = () => { try { x.send({ t: "deny" }) } catch (e) { } setTimeout(() => { try { x.close() } catch (e) { } }, 400) }; x.open ? go() : x.on("open", go) } else x.close() } catch (e) { } };
   S.deny = new Set();
+  /* 24.12: преподаватель закончил урок — забыть устройства этого урока. Раньше номер первого ученика оставался до закрытия вкладки,
+     и следующий ученик в той же (постоянной) комнате выглядел «ещё одним устройством». Перезагрузка страницы посреди урока сюда не попадает. */
+  function unlock() { S.pend = null; S.deny.clear(); ["sd_meet_lock_", "sd_meet_lock2_"].forEach(k => { try { sessionStorage.removeItem(k + S.code) } catch (e) { } }) }
   function incoming(kind, x) {
     const LK = "sd_meet_lock_" + S.code; let lock = SS(LK);
     if (!lock) { lock = x.peer; SS(LK, lock) }
@@ -854,7 +857,7 @@
   function knock() {
     const d = $(".mt-dock"); if (!d || d.querySelector(".mt-knock")) return;
     const k = document.createElement("div"); k.className = "mt-wait mt-knock";
-    k.innerHTML = `<span>${esc(t("knock"))}</span><div class="mt-row"><button class="mt-btn pri" data-k="1">${esc(t("letIn"))}</button><button class="mt-btn" data-k="0">${esc(t("noIn"))}</button></div>`;
+    k.innerHTML = `<span>${esc(t("knock") + (S.two ? "" : " " + t("knockR")))}</span><div class="mt-row"><button class="mt-btn pri" data-k="1">${esc(t("letIn"))}</button><button class="mt-btn" data-k="0">${esc(t("noIn"))}</button></div>`;
     d.appendChild(k); place();
     k.onclick = e => { const b = e.target.closest("[data-k]"); if (!b) return; const P = S.pend; S.pend = null; k.remove(); if (!P) return;
       if (b.dataset.k === "1") {
@@ -2139,7 +2142,7 @@
     const c = S.call; S.call = null; if (c) try { c.close() } catch (e) { }
     const d = S.conn; S.conn = null; if (d) try { d.close() } catch (e) { }
     lost2(true); relayStop(); mateOff();
-    stopPeer(); if (S.local) S.local.getTracks().forEach(x => x.stop()); S.local = null; wakeOff();
+    stopPeer(); if (S.role === "t") unlock(); if (S.local) S.local.getTracks().forEach(x => x.stop()); S.local = null; wakeOff();
     const sb = $(".mt-sound"); if (sb) sb.remove();
     S.endMsg = msg; S.endNote = note || ""; endCard();
   }
