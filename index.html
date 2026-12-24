@@ -352,4 +352,4 @@ fetch("lessons.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).catch(()=>[])
   Promise.all(need2.map(x=>fetch(x.href).then(r=>r.ok?r.text():"").then(t=>{const m=t.match(/"level"\s*:\s*"(Starter|A1|A2|B1|B2|C1|C2)"/i);C[base(x.href)]=m?m[1]:"";if(m)setLv(x,m[1])}).catch(()=>{}))).then(()=>{if(need2.length){try{localStorage.setItem("sd_lvk",JSON.stringify(C))}catch(e){}draw()}})});
 addEventListener("sd-acc-data",()=>{draw();reH()});addEventListener("pageshow",ev=>{if(ev.persisted)draw()})})()</script>
 <script>document.querySelectorAll(".step img").forEach(i=>{const w=i.dataset.w,s=i.src;i.closest(".step").addEventListener("mouseenter",()=>i.src=s.replace("_idle","_wup"));i.closest(".step").addEventListener("mouseleave",()=>i.src=s)})</script>
-<script src="brain.js?v=3" defer></script><script src="site.js?v=113" defer></script></body></html>
+<script src="brain.js?v=3" defer></script><script src="site.js?v=114" defer></script></body></html>
