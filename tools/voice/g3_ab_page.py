@@ -1,11 +1,11 @@
 # Sprich-Stimme: страница «было / стало» на одной теме сайта — для «да» преподавателя на переход к новому голосу (решение 3).
 #   python3 tools/voice/g3_ab_page.py de 1 BEFORE_DIR AFTER_DIR PAGE   → PAGE/index.html + audio1.json, audio2.json
 # BEFORE_DIR/AFTER_DIR — папки с <id>.wav и meta_<язык>.json (g3_bench.py site / g3_synth.py + g3_dictor.py); список — g3_lists/<язык>_T<NNN>.json (g3_topic.py).
-# Диалог целиком — реплики подряд, пауза TURN (A1 — 1,0 с, как у дикторов Menschen ≈ 1,15). Отметки — база страницы: marks/<id> = {bad}, marks/decision = {v, note}.
+# Диалог целиком — реплики подряд, пауза TURN (с 24.12 — 0,45 с, как в живом разговоре). Отметки — база страницы: marks/<id> = {bad}, marks/decision = {v, note}.
 import json, os, random, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); W = os.path.join(HERE, "..", "..", "words"); sys.path.insert(0, HERE)
 from g3_page import mp3, concat
-TURN = float(os.environ.get("TURN", "1.0"))
+TURN = float(os.environ.get("TURN", "0.45"))
 
 def main():
     tl, n, bd, ad, page = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5]

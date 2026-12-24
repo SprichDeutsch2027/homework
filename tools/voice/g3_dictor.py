@@ -2,7 +2,7 @@
 #   python3 tools/voice/g3_dictor.py IN.wav OUT.wav --tl de --level A1 --voice f   → один файл
 #   python3 tools/voice/g3_dictor.py --dir DIR --to DIR_D --levels all --level A1      → список одной темы: уровень для всех записей
 #   python3 tools/voice/g3_dictor.py --dir OUT/qwen_cl --to OUT/qwen_cl_d --levels g3   → набор пробы (уровни фраз — из g3_set.json; C1/B2 → цель B1)
-# С 23.12 (по пробе): темп — постоянный множитель уровня TEMPO (A1 0,85, A2 0,90, B1+ 1,00): замер по одной фразе слишком шумный
+# С 23.12 (по пробе): темп — постоянный множитель уровня TEMPO (был A1 0,85, A2 0,90; с 24.12 — 1,00): замер по одной фразе слишком шумный
 #   (у похожих реплик 3,1 и 6,0 слога/с), а множитель на каждую фразу делает речь рваной. PER_UTT=1 — прежний способ (по замеру).
 # Шаги (прежний способ): 1) темп — слоги/с внутри фраз (g3_prosody.analyse) → множитель = цель / замер, в пределах 0,72…1,05; растяжение без изменения высоты
 #          (ffmpeg rubberband, формант сохраняется; нет rubberband — atempo); 2) паузы ≥ 0,25 с между фразами — удлиняются до цели уровня (pause_med),
@@ -14,7 +14,10 @@ import g3_prosody as gp
 T = json.load(open(os.path.join(HERE, "prosody_targets.json")))["levels"]
 LEVEL = {"A1": "A1", "A2": "A2", "B1": "B1", "B2": "B1", "C1": "B1", "C2": "B1"}
 _RB = None
-TEMPO = {"A1": float(os.environ.get("TEMPO_A1", "0.85")), "A2": float(os.environ.get("TEMPO_A2", "0.90")), "B1": 1.00}
+TEMPO = {"A1": float(os.environ.get("TEMPO_A1", "1.0")), "A2": float(os.environ.get("TEMPO_A2", "1.0")), "B1": 1.00}
+# 24.12 (отзыв преподавателя о теме 1): растягивание 0,85 слышно как «замедляет специально» и «эхо с искажением, старая кассета». Замер на теме 1 (HNR до → после):
+#   EN хуже у 52 из 52 фраз, DE ж 70 из 80, DE м 13 из 13. Растягивание и удлинение пауз — ВЫКЛЮЧЕНЫ (темп 1,0; паузы — только с DICTOR_PAUSES=1).
+#   Темп под уровень — только естественный: подбором голоса/образца, не обработкой.
 # 23.12 (вечер): замер темпа «пики громкости» (g3_prosody) на растянутой записи почти не меняется (растянутые гласные дают лишние пики) —
 #   темп после растяжения считать по тексту: слоги текста / секунды речи. Клон без растяжения ≈ 5,2 слога/с (как B1 у дикторов);
 #   0,85 → 4,5; 0,80 → 4,3; 0,75 → 4,0 (дикторы ≈ A1 3,5–3,9, A2 3,8–4,4). Разборчивость при 0,80 и 0,75 на 5 фразах заметно не меняется (мало данных).
@@ -70,7 +73,7 @@ def shape(a, sr, tl, level, voice):
     k = float(np.clip(tgt / rate, 0.72, 1.05)) if os.environ.get("PER_UTT") else TEMPO[LEVEL.get(level, "A2")]
     b = stretch(np.asarray(a, np.float32), sr, k)
     out, pos, added = [], 0, 0.0
-    for s, e in gaps(b, sr):
+    for s, e in (gaps(b, sr) if os.environ.get("DICTOR_PAUSES") == "1" else []):
         g = e - s
         if g >= pz: continue
         cut = int((s + g / 2) * sr); out += [b[pos:cut], np.zeros(int((pz - g) * sr), np.float32)]; pos = cut; added += pz - g
