@@ -157,14 +157,15 @@ def rolle(t, starter, exam, out):
             s, q, at = txt(re.sub(r'<span class="au.*?</span>(?:</span>)*', "", x, flags=re.S)), v(k, "data-k"), f"шаг {i}: "; o = [z.strip() for z in v(k, "data-o").split("|") if z.strip()]
             if q not in ("show", "ask", "hear", "quiz", "pick", "write", "end"): X(at + f"вид «{q}» неизвестен"); continue
             if not s: X(at + "нет текста"); continue
-            if q in ("show", "ask", "quiz", "pick", "write") and not CY.search(s): X(at + f"«{s}» — ситуация и вопрос пишутся на языке ученика")
+            if num == "3.7" and CY.search(s): X(at + f"«{s}» — в 3.7 всё внутри пункта на изучаемом языке (раздел 6, «Язык надписей»)")
+            if num != "3.7" and q in ("show", "ask", "quiz", "pick", "write") and not CY.search(s): X(at + f"«{s}» — ситуация и вопрос пишутся на языке ученика")
             if q in ("show", "ask") and len(s.split()) > 12: W(at + f"{len(s.split())} слов, до 11")
             if q in ("ask", "quiz", "pick") and (not s.endswith("?") or len(words(s)) < 2 or re.search(r"[+→·]", s)): X(at + f"«{s}» — нужен вопрос словами, целым предложением, без «+» и «→»")
             if q == "ask" and (not v(k, "data-m") or not v(k, "data-do")): X(at + "нет data-m (образец) или data-do (что сделать)")
             if q == "ask" and norm(v(k, "data-m")) and norm(v(k, "data-m")) in norm(v(k, "data-h")): X(at + "подсказка — уже готовый ответ")
             if q == "hear" and CY.search(s): X(at + "реплика собеседника — на изучаемом языке")
             if q == "hear" and len(words(s)) > (6 if starter else 18): W(at + f"реплика из {len(words(s))} слов")
-            if q == "hear" and i < len(K) and kinds[i] not in ("quiz", "pick", "write"): W(at + "после ответа нет проверки (quiz, write или pick)")
+            if q == "hear" and i < len(K) and kinds[i] not in (("quiz", "pick", "write") + (("ask",) if num == "3.7" else ())): W(at + "после ответа нет проверки (quiz, write или pick)")
             if q == "quiz" and (len(o) < 3 or not v(k, "data-y").isdigit() or int(v(k, "data-y")) >= len(o)): X(at + "нужно 3 варианта (data-o) и номер верного (data-y)")
             if q == "pick" and len(o) != 2: W(at + "у выбора — 2 варианта")
             if q == "write" and not v(k, "data-a"): X(at + "нет верных ответов (data-a)")
