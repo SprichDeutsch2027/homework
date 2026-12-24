@@ -5,7 +5,10 @@
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); W = os.path.join(HERE, "..", "..", "words")
 # 24.12: женские роли — тот же список, что на сайте (FEM в words/story.js); раньше здесь были 4 имени, и Frau Brandl говорила мужским голосом
-FEM = set("anna brandl clara ella emma haddad hannah ida irina jana jule katja keller lea lilli lisa lyuda mara nika nora petra rosa ruth selin sophie vanessa vogel yasmin".split())
+FEM = set("anna brandl clara ella emma haddad hannah ida irina jana jule katja keller lea lilli lisa lyuda mara nika nora petra rosa ruth selin sophie vanessa vogel yasmin sofia gisela maya".split())
+# 24.12 (14:35): пол роли — ещё и по обращению в поле who текста («Frau Koch», «Oma Gisela», «Mrs Koch»): Sofia, Frau Koch, Gisela, Maya попадали в мужские
+FEMT = re.compile(r"^(Frau|Oma|Mama|Tante|Mrs|Ms|Miss|Grandma|Mom|Aunt|\w+in$)", re.I)
+def female(w, who): return w in FEM or bool(FEMT.match((who or {}).get(w, "")))
 
 def main():
     tl, n, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]
@@ -20,7 +23,7 @@ def main():
     if os.path.exists(q):
         for x in json.load(open(q))["texts"]:
             for ln in x.get("lines", []):
-                if ln.get("s"): add("x", ln["s"], "f" if ln.get("w") in FEM else "m")
+                if ln.get("s"): add("x", ln["s"], "f" if female(ln.get("w"), x.get("who")) else "m")
     for w in t["words"]:
         if w.get("first", n) != n: continue
         add("w", w["w"], "f")
