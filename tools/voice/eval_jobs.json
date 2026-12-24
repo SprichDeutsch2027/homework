@@ -1,18 +1,9 @@
 [
  {
-  "name": "c_de_w_m",
-  "sets": "m2=51564884169:g3-c_de_m2_w m4=51564884169:g3-c_de_m4_w v4=51536904816:g3-j3_bat_*",
-  "flags": "--words",
-  "models": "m2,m4,v4",
-  "tl": "de",
-  "whisper": "large-v3-turbo",
-  "check": "1"
- },
- {
-  "name": "c_de_p_m",
-  "sets": "m1=51564884169:g3-c_de_m1_p m2=51564884169:g3-c_de_m2_p",
-  "flags": "",
-  "models": "m1,m2",
+  "name": "c_de_w_f2",
+  "sets": "f2=51564884169:g3-c_de_f2_w",
+  "flags": "--words --site",
+  "models": "f2,site",
   "tl": "de",
   "whisper": "large-v3-turbo",
   "check": "1"
