@@ -55,6 +55,9 @@ def ex_items(tl):
     d = os.path.join(W, "audio", tl, "ex"); ix = os.path.join(W, "audio", tl, "ex.json")
     have = set(json.load(open(ix))) if os.path.exists(ix) else set(f[:-4] for f in os.listdir(d)) if os.path.isdir(d) else set()
     if not have: return []
+    # 24.12 (15:40): тексты и голоса (f / m) — ровно те, которыми записаны нынешние файлы (все прежние exs_list_*.json из истории main → g3_ex_texts_<язык>.json);
+    #   раньше для DE 273 и EN 1279 записей текст не находился, а f / m расходился с сайтом
+    kn = os.path.join(HERE, f"g3_ex_texts_{tl}.json"); known = json.load(open(kn)) if os.path.exists(kn) else {}
     cand = {}
     for f in sorted(glob.glob(os.path.join(W, "data", "exs", tl, "*.json"))):
         for es in json.load(open(f)).values():
@@ -105,6 +108,7 @@ def ex_items(tl):
             if len(t.split()) > 2 and h in have and h not in cand: lists[h] = (t, "m" if k % 2 else "f"); k += 1
     out, ns, miss = [], 0, []
     for h in sorted(have):
+        if h in known: out.append((h, *known[h])); continue
         if h not in cand:
             if h in lists: out.append((h, lists[h][0], lists[h][1]))
             else: miss.append(h)
@@ -115,7 +119,7 @@ def ex_items(tl):
     if miss: print(f"⚠ ex/{tl}: текст не найден для {len(miss)} из {len(have)} записей (данные exs/sprint не те, что при озвучке) — их не перезаписываем", file=sys.stderr)
     return out
 
-def plan(tl, n, outdir, only=None, topics=None, mx=None):
+def plan(tl, n, outdir, only=None, topics=None, mx=None, ids=None):
     T = json.load(open(os.path.join(HERE, f"texts_{tl}.json"))); items = []
     if only in (None, "themes"):
         lv = theme_levels(tl, list(T), topics)
@@ -128,11 +132,12 @@ def plan(tl, n, outdir, only=None, topics=None, mx=None):
             items.append([f"{tl}_lex_{h}", lem, "f", lv, f"{tl}/lex/{h}.mp3", 40])
     if only in (None, "ex"):
         for h, text, v in ex_items(tl):
-            items.append([f"{tl}_ex_{h}", text, v, "A2", f"{tl}/ex/{h}.mp3", 64])
+            items.append([f"{tl}_ex_{h}", text, v, "A2", f"{tl}/ex/{h}.mp3", 48])
+    if ids: items = [x for x in items if x[0] in ids]      # --ids FILE: только недостающее (список id из check/missing)
     if mx: items = items[:mx]
     # части — по очереди (i::n): длинные фразы тем и короткие слова поровну на каждой машине
     os.makedirs(outdir, exist_ok=True)
-    for i in range(n): json.dump(items[i::n], open(os.path.join(outdir, f"part_{i:02d}.json"), "w"), ensure_ascii=False)
+    for i in range(n): json.dump(items[i::n], open(os.path.join(outdir, f"part_{tl}_{i:03d}.json"), "w"), ensure_ascii=False)
     from collections import Counter
     print(tl, len(items), "записей:", dict(Counter(x[4].split("/")[1] for x in items)), "уровни:", dict(Counter(x[3] for x in items)), "→", n, "частей")
     return items
@@ -180,7 +185,7 @@ def main():
     if a[0] == "plan":
         tp = opt("--topics"); topics = None
         if tp: lo, _, hi = tp.partition("-"); topics = set(range(int(lo), int(hi or lo) + 1))
-        plan(a[1], int(a[2]), a[3], opt("--only"), topics, int(opt("--max")) if opt("--max") else None)
+        plan(a[1], int(a[2]), a[3], opt("--only"), topics, int(opt("--max")) if opt("--max") else None, set(json.load(open(opt("--ids")))) if opt("--ids") else None)
     elif a[0] == "pack": pack(a[1], a[2], a[3])
     elif a[0] == "cover": cover(a[1], a[2])
     else: raise SystemExit(__doc__)

@@ -1,9 +1,9 @@
-# Sprich-Stimme, Г6 (заготовка 23.12): боевая озвучка сайта новым голосом (клон Qwen3-TTS 0.6B Base, образцы tools/voice/g3_ref/v2) на 20 машинах.
-# Сайт НЕ меняется: итог — артефакт prod-<язык> (папка-зеркало words/audio + сводки). Замена mp3 на сайте — только после «да» преподавателя.
-# Запуск: изменение tools/voice/prod_run.txt в ветке voice-check; первая строка — «язык части [themes|lex|ex|all] [темы|-] [образцы]», например: «de 20», «de 20 themes 1-5», «en 20 lex», «de 20 ex», «de 20 all - v3».
-#   24.12: шестое поле — jdot (слова: точка + судья Whisper, до 5 дублей; DE turbo 244 против 235 из 259 свежих слов), jphr (судья у фраз; тема 1: EN 57 против 55 из 67 без ошибок, DE 71 против 68 из 79),
-#   jall — оба. Рекомендация: DE — «… v4 jall», EN — «… v4 jphr».
-# Данные сайта (темы, словарь, ex/, транскрипции) — из main (24.12: «Розморозка» с папкой ex/ — только в main); инструменты tools/voice — из voice-check.
+# Sprich-Stimme, Г6: боевая озвучка сайта новым голосом (клон Qwen3-TTS 0.6B Base, образцы tools/voice/g3_ref/<набор>). «Да» преподавателя — 24.12.2026, 15:25 (DE и EN, набор v5).
+# Сайт этот запуск НЕ меняет: итог — артефакты prod-<язык>-<часть> (зеркало words/audio, judge_*.json — независимая проверка каждой записи). Замену mp3 в main делает чат после проверки.
+# Запуск: изменение tools/voice/prod_run.txt в ветке voice-check. Каждая строка без «#» — «язык части [themes|lex|ex|all] [темы|-] [образцы] [jdot|jphr|jall]», строк может быть несколько (всего частей ≤ 250).
+#   DE — jall (слова: точка + судья, до 5 дублей; фразы с судьёй), EN — jphr. Частей столько, чтобы в каждой было ≈ 100 записей (≈ 2 ч): сбой одной части теряет мало.
+#   Седьмое поле — файл со списком id (--ids): доделать только недостающее.
+# Данные сайта — из main; инструменты tools/voice — из voice-check. Одновременно — не больше max-parallel машин: остальные нужны выкладке сайта и пробам.
 name: Голос — боевая озвучка (новый голос, без записи на сайт)
 on:
   push:
@@ -12,16 +12,13 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: voice-prod
+  group: voice-prod-${{ github.run_id }}
   cancel-in-progress: false
 jobs:
   plan:
     runs-on: ubuntu-latest
     outputs:
-      tl: ${{ steps.p.outputs.tl }}
-      parts: ${{ steps.p.outputs.parts }}
-      refs: ${{ steps.p.outputs.refs }}
-      words: ${{ steps.p.outputs.words }}
+      jobs: ${{ steps.p.outputs.jobs }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,13 +48,13 @@ jobs:
       - run: rm -rf tools/voice && cp -r _vc/tools/voice tools/voice && rm -rf _vc
       - id: p
         run: |
-          read TL N ONLY TOPICS REFS WORDS < tools/voice/prod_run.txt
-          echo "words=${WORDS:--}" >> "$GITHUB_OUTPUT"      # 24.12: jdot — слова DE с точкой и судьёй Whisper (до 5 дублей), фразы как прежде
-          ARGS=""; [ -n "$ONLY" ] && [ "$ONLY" != "all" ] && ARGS="--only $ONLY"; [ -n "$TOPICS" ] && [ "$TOPICS" != "-" ] && ARGS="$ARGS --topics $TOPICS"
-          echo "refs=tools/voice/g3_ref/${REFS:-v2}" >> "$GITHUB_OUTPUT"
-          python3 tools/voice/g3_prod.py plan $TL $N /tmp/plan $ARGS
-          echo "tl=$TL" >> "$GITHUB_OUTPUT"
-          echo "parts=$(python3 -c "import json;print(json.dumps(list(range($N))))")" >> "$GITHUB_OUTPUT"
+          grep -v '^#' tools/voice/prod_run.txt | grep . > /tmp/lines.txt; mkdir -p /tmp/plan; rm -f /tmp/jobs.txt
+          while read -r TL N ONLY TOPICS REFS WORDS IDS; do
+            ARGS=""; [ -n "$ONLY" ] && [ "$ONLY" != "all" ] && ARGS="--only $ONLY"; [ -n "$TOPICS" ] && [ "$TOPICS" != "-" ] && ARGS="$ARGS --topics $TOPICS"; [ -n "$IDS" ] && ARGS="$ARGS --ids tools/voice/$IDS"
+            python3 tools/voice/g3_prod.py plan $TL $N /tmp/plan $ARGS
+            for i in $(seq 0 $((N-1))); do echo "$TL $i ${REFS:-v5} ${WORDS:--}" >> /tmp/jobs.txt; done
+          done < /tmp/lines.txt
+          echo "jobs=$(python3 -c "import json;print(json.dumps([dict(zip(('tl','part','refs','words'),l.split())) for l in open('/tmp/jobs.txt')]))")" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: prod-plan
@@ -68,10 +65,11 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
+      max-parallel: 14
       matrix:
-        part: ${{ fromJSON(needs.plan.outputs.parts) }}
+        include: ${{ fromJSON(needs.plan.outputs.jobs) }}
     env:
-      TL: ${{ needs.plan.outputs.tl }}
+      TL: ${{ matrix.tl }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -101,7 +99,7 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox espeak-ng
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q qwen-tts soundfile scipy praat-parselmouth faster-whisper
+          pip install -q qwen-tts soundfile scipy praat-parselmouth faster-whisper phonemizer num2words jellyfish
           python3 -c "from huggingface_hub import snapshot_download as s; s('Qwen/Qwen3-TTS-12Hz-0.6B-Base'); s('facebook/wav2vec2-xlsr-53-espeak-cv-ft')"
       - name: Озвучка (лучший из 3 дублей, перезапуск процесса каждые 20 записей — память Qwen3 растёт)
         env:
@@ -111,13 +109,13 @@ jobs:
           BATCH: "1"   # 24.12: дубли одной пачкой — на 17–24 % быстрее, качество то же (turbo 81 против 80 из 90 слов)
           VOICE: "1"
         run: |
-          case "${{ needs.plan.outputs.words }}" in
+          case "${{ matrix.words }}" in
             jdot) export DOT=qwen_cl JUDGE2=words TAKES_W=5 ;;        # слова: точка + судья, до 5 дублей
             jphr) export DOT="" JUDGE2=phrases ;;                      # фразы: судья Whisper (EN «I am» вместо «I'm», имена)
             jall) export DOT=qwen_cl JUDGE2=whisper TAKES_W=5 ;;      # и то и другое (DE: слова и фразы)
             *) export DOT="" ;;
           esac
-          P=/tmp/plan/part_$(printf %02d ${{ matrix.part }}).json
+          P=/tmp/plan/part_${{ matrix.tl }}_$(printf %03d ${{ matrix.part }}).json
           # 24.12: куски — до 20 записей и до 220 букв текста (длинные фразы съедают память быстрее: 10 фраз темы 1 → 15,2 ГБ из 16 и «зависание»)
           python3 -c "
           import json; L=json.load(open('$P')); C=[[]]; n=0
@@ -130,50 +128,27 @@ jobs:
           for c in /tmp/c*.json; do
             [ $(date +%s) -gt $END ] && { echo "время вышло на $c"; break; }
             # кусок — не дольше 25 мин; недоделанное — вторым процессом (готовые записи пропускаются)
-            for a in 1 2; do timeout 1500 python3 tools/voice/g3_synth.py qwen_cl $TL /tmp/out --refs ${{ needs.plan.outputs.refs }} --list $c 2>&1 | grep -v pad_token | tail -n 2 || true; done
+            for a in 1 2; do timeout 1500 python3 tools/voice/g3_synth.py qwen_cl $TL /tmp/out --refs tools/voice/g3_ref/${{ matrix.refs }} --list $c 2>&1 | grep -v pad_token | tail -n 2 || true; done
           done
-      - name: Упаковка (темп и паузы уровня, mp3 по путям сайта)
+      - name: Упаковка, проверка, вторая попытка
         if: always()
+        env: {THREADS: "4", TQDM_DISABLE: "1", BATCH: "1", VOICE: "1", TAKES: "8", TAKES_W: "8"}
         run: |
-          P=/tmp/plan/part_$(printf %02d ${{ matrix.part }}).json
+          P=/tmp/plan/part_${{ matrix.tl }}_$(printf %03d ${{ matrix.part }}).json; T=${{ matrix.tl }}_${{ matrix.part }}
           python3 tools/voice/g3_prod.py pack /tmp/out/qwen_cl $P /tmp/site || true
-          cp /tmp/out/qwen_cl/meta_*.json /tmp/site/meta_${{ matrix.part }}.json || true
+          cp /tmp/out/qwen_cl/meta_*.json /tmp/site/meta_$T.json || true
+          python3 tools/voice/g3_judge.py check /tmp/site $P /tmp/site/judge_$T.json 2>&1 | grep провер || true
+          # что не расслышали ни small, ни turbo — ещё 8 дублей; остаётся лучшая из двух записей
+          B=/tmp/site/judge_${T}_bad.json
+          if [ -s $B ] && [ "$(python3 -c "import json;print(len(json.load(open('$B'))))")" != "0" ]; then
+            [ "${{ matrix.tl }}" = de ] && export DOT=qwen_cl JUDGE2=whisper || export DOT="" JUDGE2=whisper
+            python3 -c "import json;L=json.load(open('$B'));[json.dump([x[:4] for x in L[i:i+4]],open(f'/tmp/r{i//4:03d}.json','w'),ensure_ascii=False) for i in range(0,len(L),4)]"
+            for c in /tmp/r*.json; do timeout 1200 python3 tools/voice/g3_synth.py qwen_cl $TL /tmp/out2 --refs tools/voice/g3_ref/${{ matrix.refs }} --list $c 2>&1 | tail -n 1 || true; done
+            python3 tools/voice/g3_prod.py pack /tmp/out2/qwen_cl $B /tmp/site2 && python3 tools/voice/g3_judge.py check /tmp/site2 $B /tmp/j2.json 2>&1 | grep провер && python3 tools/voice/g3_judge.py keep /tmp/site /tmp/site2 /tmp/site/judge_$T.json /tmp/j2.json || true
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: prod-${{ needs.plan.outputs.tl }}-${{ matrix.part }}
+          name: prod-${{ matrix.tl }}-${{ matrix.part }}
           path: /tmp/site/
-  merge:
-    needs: [plan, run]
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 1
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            tools/voice/
-            words/data/read/
-            words/data/exs/
-            words/data/sprint/
-            words/audio/${{ needs.plan.outputs.tl }}/index.json
-            words/audio/${{ needs.plan.outputs.tl }}/ex.json
-      - uses: actions/checkout@v4
-        with:
-          path: _vc
-          fetch-depth: 1
-          sparse-checkout-cone-mode: false
-          sparse-checkout: tools/voice/
-      - run: rm -rf tools/voice && cp -r _vc/tools/voice tools/voice && rm -rf _vc
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: prod-${{ needs.plan.outputs.tl }}-*
-          path: /tmp/site
-          merge-multiple: true
-      - run: python3 tools/voice/g3_prod.py cover /tmp/site ${{ needs.plan.outputs.tl }} | tee /tmp/site/cover.txt
-      - uses: actions/upload-artifact@v4
-        with:
-          name: prod-${{ needs.plan.outputs.tl }}
-          path: /tmp/site/
+          retention-days: 60
