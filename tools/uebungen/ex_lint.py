@@ -139,6 +139,14 @@ def mind(t, X):
         elif ix.get(l) and q not in ix[l]["p"]: X("3.0", f"пары «{q}» нет в записях; есть: " + ", ".join(ix[l]["p"]))
 
 
+def cards(t, starter, out):
+    """1.9 «Слово про меня»: круги «фразы с пропуском → вопрос» — REGELN, раздел 8"""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    from fx_layer import steps_check
+    for num, b, pos in exercises(t):
+        for n, s, z in steps_check(b, starter, num): out.append((s, num, f"п. {n}: {z}"))
+
+
 def main():
     a = sys.argv[1:]
     if not a or a[0] in ("-h", "--help"): sys.exit(__doc__)
@@ -154,7 +162,7 @@ def main():
         t = clean(open(f, encoding="utf-8").read()); out = []
         lang = "en" if len(re.findall(r"\b(?:the|is|are|you)\b", txt(t))) > len(re.findall(r"\b(?:der|die|das|ist|und)\b", txt(t))) else "de"
         rule = t.find('<div class="rule')
-        mind(t, lambda n, s: out.append(("✗", n, s)))
+        mind(t, lambda n, s: out.append(("✗", n, s))); cards(t, starter, out)
         if re.search(r"part3[^/]*$", f):      # Часть 3: только новые виды — остальное смотрит прогон урока
             print(f"{f}: " + ("чисто" if not out else "")); [print(f"  {s} {n}: {m}") for s, n, m in out]; bad += len(out); continue
         for num, b, pos in exercises(t):

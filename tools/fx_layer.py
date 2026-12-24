@@ -25,6 +25,13 @@
                                  Раскрытая карточка идёт шагами: слова → «скажи целиком» → вопрос → вопрос; виден всегда ОДИН шаг, новый появляется, когда прежний исчез.
                                  Состояние — FS["b<упр>:<пункт>"] (биты: вариант*4 + сочетание) и FS["s<упр>:<пункт>"] (вариант*16 + шаг), канал gm:send.
                                  Повторное нажатие — обратно. Выбор хранит и пересылает собеседнику слой interact.py (S.p) — переворот общий.
+  p.fx-say[data-steps="📶 Im Keller habe ich {Netz}.; 🌿 Ich {surfe} auch auf dem Balkon.; Hast du Netz im Keller?; …|…|…"] — ГЛАВНАЯ разметка 1.9 с 24.12
+                                 (решение преподавателя: сначала 2–3 фразы с пропущенным словом по одной, потом вопрос, к которому они пригодятся, потом следующие фразы и вопрос).
+                                 Варианты через «|», шаги через «;» по порядку показа; шаг с «?» на конце и без {…} — вопрос, остальное — фраза, в {…} — пропущенное слово.
+                                 Слово открыто → следующая фраза приходит сама; у вопроса 💡 — фразы этого круга; в конце — «🎤 всё вместе». Правила и образцы — REGELN.md, раздел 8.
+                                 Состояние — FS["g<упр>:<пункт>"] (биты: вариант*8 + фраза) и FS["t<упр>:<пункт>"] (💡*256 + вариант*16 + шаг).
+                                 Нет data-steps (1.9 или есть data-q) — порядок собирается из data-h / data-b / data-q сам (в фразах data-h прячется слово);
+                                 p.hl.fx-say (сцена 3.1, 3.3) и карточки 3.13 «Три слова» — по-старому.
   .it[data-scene="📍 …"]      — история упражнения (23.12, правила — tools/uebungen/REGELN.md): в круге над пунктом — строка сцены (кто, где, что случилось),
                                  потому что задание упражнения в круге не видно. На обычной странице — один раз, над первым пунктом.
   p.fx-step                   — шаг истории (2.1, 2.3, 2.5): в круге над пунктом бледно видна предыдущая реплика или собранное предложение.
@@ -41,7 +48,7 @@
 Пример: python3 fx_layer.py part1.html part2.html part3.html   (после interact.py, перед публикацией)
         python3 fx_layer.py --report part2.html
 """
-import re, sys
+import html, re, sys
 # 22.12: всюду .fx-k[data-k], не просто .fx-k — слой трогает только нитки из разметки урока, а не одноимённые классы оболочки (play.js)
 
 CSS = r'''.page .it>p.fx-say{width:470px;max-width:100%;box-sizing:border-box}
@@ -73,8 +80,18 @@ CSS = r'''.page .it>p.fx-say{width:470px;max-width:100%;box-sizing:border-box}
 .fx-st.s .fp{display:flex;flex-wrap:wrap;gap:6px}.fx-st.s .fp>span{padding:3px 10px;border-radius:999px;background:#fff;box-shadow:0 1px 4px rgba(40,30,90,.1);font-size:.88em}.fx-st.s .fp>.ok{color:#16795A;font-weight:500}
 .fx-st.s .mic{margin-left:7px;animation:fxPulse 1.8s ease-in-out infinite}
 .fx-st.q{display:flex;align-items:center;justify-content:center;gap:9px;text-align:center;font-size:1.08em;font-weight:600;line-height:1.35;padding:4px 2px}
+.fx-st.f{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 0}
+.fx-st.f .fx-bc{max-width:100%;box-sizing:border-box;gap:9px;padding:9px 16px;border-radius:16px;font-size:1.06em;font-weight:600;white-space:normal;line-height:1.5}
+.fx-st.f .fx-bc.pl{cursor:default}
+.fx-st.q.r{flex-direction:column;gap:8px}.fx-st.q .qt{display:block;transform:translateY(var(--qy,0));transition:transform .35s cubic-bezier(.2,.9,.3,1)}.fx-st.q.lamp .qt{transform:none}.fx-st.q .mic{margin-left:7px;animation:fxPulse 1.8s ease-in-out infinite}
+.fx-st.q .fp,.fx-st.s .fp{display:flex;flex-wrap:wrap;gap:6px}.fx-st.q .fp{justify-content:center;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .3s,transform .3s,visibility 0s .3s}
+.fx-st.q.lamp .fp{opacity:1;transform:none}.fx-st.q.now.lamp .fp{visibility:visible;transition:opacity .3s,transform .3s}
+.fx-st.q .fp>span{padding:3px 10px;border-radius:12px;background:#fff;box-shadow:0 1px 4px rgba(40,30,90,.1);font-size:.8em;font-weight:500;line-height:1.35}
+.fx-lp{flex:none;width:32px;height:32px;margin-left:auto;border-radius:50%;border:1.5px solid #E7C98B;background:#fff;font-size:15px;line-height:1;cursor:pointer;transition:box-shadow .25s,background .2s}
+.fx-lp[hidden]{display:none}.fx-lp.on{background:#FFE9B0;border-color:#E39A2D}.fx-lp:hover,.fx-lp:focus-visible{box-shadow:0 5px 14px rgba(227,154,45,.32);outline:none}
 .fx-ft{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:10px}
 .fx-dt{display:flex;gap:5px}.fx-dt i{width:7px;height:7px;border-radius:50%;background:rgba(154,91,0,.24);transition:background .3s,transform .3s}.fx-dt i.now{background:#E39A2D;transform:scale(1.35)}
+.fx-dt{align-items:center}.fx-dt i.q{width:9px;height:9px;background:rgba(115,87,246,.28)}.fx-dt i.q.now{background:#7357F6}
 .fx-nx{flex:none;padding:5px 10px;border-radius:999px;border:1.5px solid #7357F6;background:#fff;color:#5B41DB;font:inherit;font-size:.84em;font-weight:700;line-height:1.3;cursor:pointer;transition:background .2s,color .2s,box-shadow .25s}
 .fx-nx:hover,.fx-nx:focus-visible{background:#7357F6;color:#fff;box-shadow:0 5px 14px rgba(115,87,246,.3);outline:none}
 .fx-f{position:relative;display:inline;border-radius:6px;transition:filter .45s cubic-bezier(.2,.8,.2,1),opacity .45s,color .45s,background .45s;cursor:default}
@@ -153,7 +170,7 @@ CSS = r'''.page .it>p.fx-say{width:470px;max-width:100%;box-sizing:border-box}
 @keyframes fxBcIn{to{opacity:1;transform:none}}
 @keyframes fxCh{to{opacity:1;transform:none}}
 @keyframes fxPulse{0%,100%{opacity:.65}50%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.fx-bc,.fx-v .ch,.fx-sc.on,.fx-st.s .mic{animation:none!important;opacity:1;transform:none}.fx-st,.fx-st.now{transition:none;transform:none}}
+@media (prefers-reduced-motion:reduce){.fx-st.q .qt{transition:none}.fx-bc,.fx-v .ch,.fx-sc.on,.fx-st.s .mic,.fx-st.q .mic{animation:none!important;opacity:1;transform:none}.fx-st,.fx-st.now{transition:none;transform:none}}
 @media print{.fx-br,.fx-sh{display:none!important}}
 @media (prefers-reduced-motion:reduce){.fx-msg{animation:none}}
 @media (prefers-reduced-motion:reduce){.fx-f,.fx-in,.fx-eye,.fx-k[data-k],.fx-3d{transition:none!important}.fx-pop,.fx-k[data-k]{animation:none!important}.fx-k[data-k]{background-size:100% 100%}.fx-3d.fx-rise{opacity:1;transform:none}}
@@ -264,18 +281,72 @@ JS = r'''(function () {
     Array.prototype.forEach.call(sh.querySelectorAll(".fx-st"), function (x, j) { if (x.classList.contains("now") !== (j === n)) x.classList.toggle("now", j === n); x.setAttribute("aria-hidden", j === n ? "false" : "true") });
     Array.prototype.forEach.call(sh.querySelectorAll(".fx-dt i"), function (x, j) { if (x.classList.contains("now") !== (j === n)) x.classList.toggle("now", j === n) });
     var nx = sh.querySelector(".fx-nx"), lb = NX[K[(n + 1) % K.length]]; if (nx && nx.textContent !== lb) nx.textContent = lb }
-  function pickPaint(p, pk) { var oi = onIdx(pk), say = p.classList.contains("fx-say"), cur = p.querySelector(".fx-sh"), has = function (i) { var D = p.__fx; return (D.h[i] || []).length || (D.b[i] || []).length };
+  /* ---------- круги «фразы → вопрос» (24.12, решение преподавателя): фразы с пропущенным словом по одной, потом вопрос, потом следующие фразы ---------- */
+  var LB = UK ? { w: "👁 Слово", f: "Далі →", q: "💬 Питання", s: "🎤 Усе разом", z: "↺ Спочатку", l: "Фрази, які допоможуть", t: "Згадай слово, скажи фразу й натисни" }
+              : { w: "👁 Слово", f: "Дальше →", q: "💬 Вопрос", s: "🎤 Всё вместе", z: "↺ Сначала", l: "Фразы, которые помогут", t: "Вспомни слово, скажи фразу и нажми" };
+  function lw(x) { return (x || "").toLowerCase().match(/[\p{L}]+(?:['’-][\p{L}]+)*/gu) || [] }
+  function autoGap(x, used) {                                                   // старая фраза без {…}: прячем последнее заметное слово, которого нет в начале пункта и в варианте
+    if (/\{/.test(x) || /…\s*$/.test(x)) return x; var W = x.match(/[\p{L}]+(?:['’-][\p{L}]+)*/gu) || [], h = null;
+    for (var i = W.length - 1; i > 0 && !h; i--) if (W[i].length > 3 && used.indexOf(W[i].toLowerCase()) < 0) h = W[i];
+    if (!h) return x; var at = x.lastIndexOf(h); return x.slice(0, at) + "{" + h + "}" + x.slice(at + h.length) }
+  function isQ(x) { return /\?\s*$/.test(x) && !/\{/.test(x) }
+  function cut(a, n, r) { return a.slice(Math.ceil(a.length * r / n), Math.ceil(a.length * (r + 1) / n)) }
+  function rounds(D, i, opt) { var L = D.st[i];
+    if (!L) { var H = D.h[i] || [], B = D.bs[i] || [], Q = H.filter(isQ).concat(D.q.length === 1 ? D.q[0] : D.q[i] || []), used = lw(D.stem + " " + opt), n = Math.max(1, Q.length);
+      H = H.filter(function (x) { return !isQ(x) }).map(function (x) { return autoGap(x, used) }); L = [];
+      for (var r = 0; r < n; r++) { L = L.concat(cut(H, n, r), cut(B, n, r)); if (Q[r]) L.push(Q[r]) } }
+    var j = 0, from = 0, R = []; L.slice(0, 14).forEach(function (x) { if (isQ(x)) { R.push({ k: "q", t: x, a: from, b: j }); from = j } else if (j < 8) R.push({ k: "f", c: brParse(x), j: j++ }) });
+    if (j) R.push({ k: "s" }); return R }
+  function tOf(p, sh) { var v = FS["t" + keyOf(p)]; return v != null && (v >> 4 & 15) === sh.__oi ? { n: Math.min(v & 15, sh.__r.length - 1), l: v >> 8 & 1 } : { n: 0, l: 0 } }
+  function isOpen(p, sh, x) { return !x.c.w || !!((FS["g" + keyOf(p)] || 0) & (1 << (sh.__oi * 8 + x.j))) }
+  function sheetR(p, oi) {
+    var R = p.__fx.r[oi], sh = el("span", "fx-sh"), ss = el("span", "fx-ss"); sh.appendChild(ss); sh.__oi = oi; sh.__r = R;
+    R.forEach(function (x) { var s = el("span", "fx-st " + x.k + (x.k === "q" ? " r" : "")); ss.appendChild(s);
+      if (x.k === "f") { var c = brChip(x.c, !x.c.w, 0); if (x.c.w) c.title = LB.t; else { c.className = "fx-bc pl"; c.tabIndex = -1 } s.appendChild(c) }
+      else if (x.k === "q") { var t = el("span", "qt", x.t); t.appendChild(el("span", "mic", "🎤")); s.appendChild(t); if (x.b > x.a) s.appendChild(el("span", "fp")) }
+      else { var fs = el("span", "fs"); fs.appendChild(el("span")); fs.appendChild(el("span", "mic", "🎤")); s.appendChild(fs); s.appendChild(el("span", "fp")) } });
+    var f = el("span", "fx-ft"), dt = el("span", "fx-dt"), lp = el("button", "fx-lp", "💡"), nx = el("button", "fx-nx"); nx.type = lp.type = "button"; lp.title = LB.l; lp.setAttribute("aria-label", LB.l);
+    R.forEach(function (x) { dt.appendChild(el("i", x.k === "q" ? "q" : "")) }); f.appendChild(dt); f.appendChild(lp); f.appendChild(nx); if (R.length > 1) sh.appendChild(f);
+    function put(o) { Object.keys(o).forEach(function (k) { FS[k] = o[k] }); save(); send(o); paintR(p, sh) }
+    function go(n, l) { var o = {}; o["t" + keyOf(p)] = (l ? 256 : 0) + oi * 16 + n; return o }
+    function openW(x, n) { var o = {}, k = keyOf(p); o["g" + k] = (FS["g" + k] || 0) | (1 << (oi * 8 + x.j)); put(o); clearTimeout(sh.__tm);      // ответ есть → слово дочитали → следующий шаг приходит сам
+      sh.__tm = setTimeout(function () { if (sh.isConnected && tOf(p, sh).n === n && n + 1 < R.length) put(go(n + 1)) }, 1500 + 55 * x.c.w.length) }
+    sh.addEventListener("click", function (ev) { ev.stopPropagation(); if (!keyOf(p)) return; var T = tOf(p, sh), x = R[T.n], t = ev.target;
+      if (t.closest(".fx-lp")) return put(go(T.n, !T.l));
+      if (x.k === "f" && !isOpen(p, sh, x)) { if (t.closest(".fx-bc,.fx-nx")) openW(x, T.n); return }
+      if (!t.closest(".fx-nx")) return; clearTimeout(sh.__tm);
+      if (T.n + 1 < R.length) return put(go(T.n + 1));
+      var o = go(0), k = "g" + keyOf(p); o[k] = (FS[k] || 0) & ~(255 << (oi * 8)); put(o) });                                                       // ↺ — слова снова спрятаны
+    return sh }
+  function paintR(p, sh) {
+    var R = sh.__r, T = tOf(p, sh), x = R[T.n], nxt = R[T.n + 1], F = R.filter(function (y) { return y.k === "f" }), st = sh.querySelectorAll(".fx-st"), sig = F.map(function (y) { return isOpen(p, sh, y) ? 1 : 0 }).join("");
+    if (sh.__sig !== sig) { sh.__sig = sig;
+      R.forEach(function (y, i) { if (y.k === "f") { if (!y.c.w) return; var c = st[i].firstChild, on = isOpen(p, sh, y); if (c.classList.contains("ok") === on) return;
+          var nw = brChip(y.c, on, 0); nw.style.animation = "none"; nw.style.opacity = 1; nw.style.transform = "none"; if (!on) nw.title = LB.t; c.replaceWith(nw); return }
+        var fp = st[i].querySelector(".fp"); if (!fp) return; fp.textContent = "";
+        F.forEach(function (z) { if (y.k === "q") { if (z.j >= y.a && z.j < y.b) fp.appendChild(brSpan(z.c, isOpen(p, sh, z))); return }                    // 💡 — целые фразы этого круга; в конце — только эмодзи и ключевые слова
+          var on = isOpen(p, sh, z); fp.appendChild(brSpan(z.c.w ? { e: z.c.e, a: "", w: z.c.w, z: "", t: z.c.w } : z.c, on)) }) }) }
+    var s = sh.querySelector(".fx-st.s .fs"); if (s) { var o = emoCut((p.querySelectorAll(".ia-pick .ia-opt")[sh.__oi] || {}).textContent), say = (p.__fx.stem ? p.__fx.stem + " " : "") + o[1].replace(/[.!?]+$/, "") + ".";
+      if (s.__t !== say) s.firstChild.textContent = s.__t = say }
+    Array.prototype.forEach.call(st, function (y, j) { var on = j === T.n; if (y.classList.contains("now") !== on) y.classList.toggle("now", on); if (R[j].k === "q") { y.classList.toggle("lamp", on && !!T.l); var fq = y.querySelector(".fp"), qy = fq ? Math.round(fq.offsetHeight / 2 + 4) + "px" : "0"; if (y.__qy !== qy) { y.__qy = qy; y.style.setProperty("--qy", qy) } }      // пока 💡 закрыта, вопрос стоит посередине: место под фразы занято заранее
+      y.setAttribute("aria-hidden", on ? "false" : "true"); var c = y.querySelector(".fx-bc"); if (c) c.tabIndex = on && c.className.indexOf("pl") < 0 ? 0 : -1 });
+    Array.prototype.forEach.call(sh.querySelectorAll(".fx-dt i"), function (y, j) { y.classList.toggle("now", j === T.n) });
+    var lp = sh.querySelector(".fx-lp"); if (lp) { var hid = !(x.k === "q" && x.b > x.a); if (lp.hidden !== hid) lp.hidden = hid; lp.classList.toggle("on", !!T.l) }
+    var nx = sh.querySelector(".fx-nx"), lb = x.k === "f" && !isOpen(p, sh, x) ? LB.w : nxt ? LB[nxt.k] : LB.z; if (nx && nx.textContent !== lb) nx.textContent = lb }
+  function pickPaint(p, pk) { var oi = onIdx(pk), say = p.classList.contains("fx-say"), cur = p.querySelector(".fx-sh"), has = function (i) { var D = p.__fx; return D.r ? D.r[i].length : (D.h[i] || []).length || (D.b[i] || []).length };
     if (say) Array.prototype.forEach.call(pk.querySelectorAll(".fx-sc"), function (w, j) { if (w.classList.contains("on") !== (j === oi)) w.classList.toggle("on", j === oi); var dim = oi >= 0 && j !== oi; if (w.classList.contains("fx-dim") !== dim) w.classList.toggle("fx-dim", dim);
       w.querySelector(".ia-opt").setAttribute("aria-pressed", j === oi ? "true" : "false") });
     if (cur && cur.__oi !== oi) { cur.remove(); cur = null }
     var br = p.querySelector(":scope > .fx-br"); if (br && br.hidden !== (oi < 0 || !has(oi))) br.hidden = !br.hidden;
     if (oi < 0 || !has(oi)) return;
-    if (!cur) { cur = sheet(p, oi); (say ? pk.querySelectorAll(".fx-sc")[oi] : br).appendChild(cur) }
-    sheetPaint(p, cur) }
-  function pickAll() { Array.prototype.forEach.call(document.querySelectorAll("p.fx-say[data-h],p[data-b]"), function (p) {
+    if (!cur) { cur = (p.__fx.r ? sheetR : sheet)(p, oi); (say ? pk.querySelectorAll(".fx-sc")[oi] : br).appendChild(cur) }
+    (p.__fx.r ? paintR : sheetPaint)(p, cur) }
+  function pickAll() { Array.prototype.forEach.call(document.querySelectorAll("p.fx-say[data-h],p.fx-say[data-steps],p[data-b]"), function (p) {
       var pk = p.querySelector(".ia-pick"); if (!pk) return; var say = p.classList.contains("fx-say");
       if (!p.__fx) { var at = function (n) { var v = p.getAttribute(n); return v ? v.split("|").map(semi) : [] };
-        p.__fx = { h: say ? at("data-h") : [], b: at("data-b").map(function (o) { return o.map(brParse) }), q: at("data-q"), stem: brStem(p) } }
+        p.__fx = { h: say ? at("data-h") : [], b: at("data-b").map(function (o) { return o.map(brParse) }), q: at("data-q"), stem: brStem(p) };
+        if (say && !p.classList.contains("hl") && (p.hasAttribute("data-steps") || p.hasAttribute("data-q") || exNum(p) === "1.9")) {      // 3.13 «Три слова» и сцены Части 3 — прежний лист
+          var D = p.__fx; D.st = at("data-steps"); D.bs = at("data-b"); D.r = Array.prototype.map.call(pk.querySelectorAll(".ia-opt"), function (b, i) { return rounds(D, i, emoCut(b.textContent)[1]) }) } }
       if (say && !pk.querySelector(".fx-sc")) { var mx = 0;
         Array.prototype.forEach.call(pk.querySelectorAll(".ia-opt"), function (b) { var c = emoCut(b.textContent), w = el("span", "fx-sc" + (c[0] ? "" : " fx-ne")); b.title = c[1]; b.textContent = "";
           if (c[0]) { b.appendChild(el("span", "fx-se", c[0])); b.appendChild(document.createTextNode(" ")) } b.appendChild(el("span", "fx-sw", c[1]));
@@ -368,7 +439,7 @@ JS = r'''(function () {
   document.addEventListener("input", function (e) { if (e.target.closest && e.target.closest("p.fx-own")) { var ow = e.target.closest("p.fx-own"), ok = keyOf(ow); if (FS["w" + ok]) { delete FS["w" + ok]; save(); var om = {}; om["w" + ok] = null; send(om) } ownAll() } if (e.target.closest && e.target.closest(".fx-k[data-k]")) kAll(); var w = e.target.closest && e.target.closest("p"); if (w && w.querySelector(".fx-3d")) { var k = keyOf(w.querySelector(".fx-3d")); delete FS["f" + k]; save(); cardPaint(w.querySelector(".fx-3d")) } });
   /* ---------- вместе (mn.js) ---------- */
   document.addEventListener("gm:recv", function (e) { var m = e.detail || {}; if (!m.fx || typeof m.fx !== "object") return;
-    Object.keys(m.fx).forEach(function (k) { if (/^[efbsrw][\d.]+:\d+$/.test(k) && (m.fx[k] === null || typeof m.fx[k] === "number")) { if (m.fx[k] === null) delete FS[k]; else FS[k] = m.fx[k] } });
+    Object.keys(m.fx).forEach(function (k) { if (/^[efbsrwgt][\d.]+:\d+$/.test(k) && (m.fx[k] === null || typeof m.fx[k] === "number")) { if (m.fx[k] === null) delete FS[k]; else FS[k] = m.fx[k] } });
     if (m.fx.all) { } save(); paintAll(); cardsAll(); pickAll(); reAll(); ownAll() });
   document.addEventListener("gm:link", function () { var o = {}; Object.keys(FS).forEach(function (k) { o[k] = FS[k] }); if (Object.keys(o).length) send(o) });
   /* ---------- запуск и слежение (круг сайта, слой interact.py) ---------- */
@@ -407,6 +478,40 @@ def leaks(b):
     return out
 
 
+def steps_check(t, starter=False, num=""):
+    """круги 1.9 (data-steps): [(пункт, «✗»|«⚠», замечание)] — берёт и ex_lint.py. Правила — REGELN.md, раздел 8."""
+    out = []; W = lambda s: re.findall(r"[^\W\d_]+(?:['’-][^\W\d_]+)*", s.lower())
+    for at, x in re.findall(r"<p\b([^>]*\bfx-say\b[^>]*)>(.*?)</p>", t, re.S):
+        if re.search(r'class="[^"]*\bhl\b', at): continue
+        n = re.search(r'class="n">\s*(\d+)', x); n = n.group(1) if n else "?"; A = lambda s: out.append((n, "✗", s)); B = lambda s: out.append((n, "⚠", s))
+        body = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", x))); o = re.search(r"\[([^\[\]]*/[^\[\]]*)\]", body); O = [z.strip() for z in o.group(1).split("/")] if o else []
+        stem = body.replace(o.group(0), " ") if o else body
+        m = re.search(r'data-steps="([^"]*)"', at)
+        if not m and num != "1.9" and "data-q=" not in at and not re.search(r"Слово про м", t): continue      # 3.13 «Три слова» — другое упражнение
+        if not m: A("карточка без data-steps: нужны 2–3 фразы с пропуском → вопрос → фразы → вопрос (REGELN, раздел 8)"); continue
+        V = html.unescape(m.group(1)).split("|")
+        if len(V) != len(O): A(f"вариантов в data-steps {len(V)}, а кнопок {len(O)}")
+        for i, v in enumerate(V):
+            S = [z.strip() for z in v.split(";") if z.strip()]; w = f"вариант {i + 1}: "; seen = W(stem + " " + (O[i] if i < len(O) else "")); f = q = 0
+            for z in S:
+                g = re.findall(r"\{([^}]+)\}", z)
+                if z.endswith("?") and not g:
+                    if not 2 <= f <= 3: A(w + f"перед вопросом «{z}» фраз {f}, нужно 2–3")
+                    if len(z) > 45: B(w + f"вопрос длинный ({len(z)}): «{z}»")
+                    f = 0; q += 1; seen += W(z); continue
+                f += 1
+                if len(g) != 1: A(w + f"в фразе «{z}» пропусков {len(g)}, нужен один {{…}}"); seen += W(z); continue
+                k = W(g[0]); full = z.replace("{", "").replace("}", "")
+                rest = W(re.sub(r"\{[^}]+\}", " ", z))
+                if k and all(any(y == a or (len(a) > 4 and y.startswith(a[:max(4, len(a) - 2)])) for y in seen + rest) for a in k): A(w + f"слово «{g[0]}» уже видно раньше в этой карточке")
+                if len(W(full)) > (6 if starter else 9): B(w + f"фраза длинная ({len(W(full))} слов): «{full}»")
+                if len(W(full)) < 3 or not re.search(r"[.!?]$", full): B(w + f"«{full}» — не целая фраза: с ней не ответить на вопрос")
+                seen += W(full)
+            if f: A(w + "после последних фраз нет вопроса")
+            if q != 2: B(w + f"вопросов {q}, по правилам 2")
+    return out
+
+
 def report(path):
     t = re.sub(r"<!--fx-layer-->.*?<!--/fx-layer-->", "", open(path, encoding="utf-8").read(), flags=re.S)
     on = "<!--fx-layer-->" in open(path, encoding="utf-8").read()
@@ -428,6 +533,8 @@ def report(path):
         if 'class="fx-find' in b: k.append(f"находка в тексте ({b.count('class=\"fx-find')})")
         nq = len(re.findall(r'<p\b[^>]*\sdata-q="', b))
         if nq: k.append(f"вопросы ({nq})")
+        if 'data-steps="' in b: k.append(f"фразы → вопрос ({b.count('data-steps=')})")
+        k += [f"{s} п. {n}: {z}" for n, s, z in steps_check(b, num=m.group(1))]
         k += leaks(b)
         if 'fx-card' in b: k.append(f"3D-карточки ({b.count('fx-card')})")
         if 'class="fx-k' in b: k.append(f"сочетания урока ({b.count('class=\"fx-k')})")
