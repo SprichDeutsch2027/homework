@@ -472,5 +472,61 @@
 [
 "Heute ist es kalt."
 ]
+],
+[
+"bad",
+"bring mir bitte Geld sonst ich verpasse das Konzert",
+[
+"Bring mir bitte Geld, sonst verpasse ich das Konzert."
+]
+],
+[
+"bad",
+"bring mir bitte Geld das Konzert sonst verpasse ich",
+[
+"Bring mir bitte Geld, sonst verpasse ich das Konzert."
+]
+],
+[
+"bad",
+"bring mir bitte Geld sonst verpasse das Konzert ich",
+[
+"Bring mir bitte Geld, sonst verpasse ich das Konzert."
+]
+],
+[
+"bad",
+"das Konzert ist ausverkauft trotzdem Jana geht zur Abendkasse",
+[
+"Das Konzert ist ausverkauft, trotzdem geht Jana zur Abendkasse."
+]
+],
+[
+"bad",
+"das Konzert ist ausverkauft Jana trotzdem geht zur Abendkasse",
+[
+"Das Konzert ist ausverkauft, trotzdem geht Jana zur Abendkasse."
+]
+],
+[
+"ok",
+"das Konzert ist ausverkauft Jana geht trotzdem zur Abendkasse",
+[
+"Das Konzert ist ausverkauft, trotzdem geht Jana zur Abendkasse."
+]
+],
+[
+"ok",
+"Sabine wohnt nicht weit weg sie ist deshalb schnell da",
+[
+"Sabine wohnt nicht weit weg, deshalb ist sie schnell da."
+]
+],
+[
+"bad",
+"Sabine wohnt nicht weit weg deshalb sie ist schnell da",
+[
+"Sabine wohnt nicht weit weg, deshalb ist sie schnell da."
+]
 ]
 ]

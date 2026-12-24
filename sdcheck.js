@@ -245,10 +245,24 @@
     // разборщик иногда делит их на две части, и тогда «die Schwester … meiner Freundin» проходило бы как перестановка
     const GEN = /^(des|der|eines|einer|meines|meiner|deines|deiner|seines|seiner|ihres|ihrer|unseres|unserer|eures|eurer|dieses|dieser|von|vom) /;
     const glue = L => L.reduce((A, c) => { const p = A[A.length - 1];
-      if (p && tl !== "en" && /^[SO]$/.test(p.r) && p.c === c.c && !PRON1.has(p.w) && /^[SOLX]$/.test(c.r) && GEN.test(c.w)) A[A.length - 1] = { r: p.r, t: p.t + " " + c.t, w: p.w + " " + c.w, c: p.c };
+      if (p && tl !== "en" && /^[SO]$/.test(p.r) && p.c === c.c && !PRON1.has(p.w) && /^[SOLX]$/.test(c.r) && GEN.test(c.w)) A[A.length - 1] = { r: p.r, t: p.t + " " + c.t, w: p.w + " " + c.w, c: p.c, cb: p.cb };
       else A.push(c); return A }, []);
     X = glue(X); Y = glue(Y);
     if (X.length !== Y.length || bag(X) !== bag(Y)) return null;                       // разборщик поделил по-разному — решает advOnly
+    // 24.12 (de89_U12 2.5: «…, sonst ich verpasse …», «…, trotzdem Jana geht …» проходили как «верно»): два главных через запятую без союза
+    // (sonst, trotzdem, deshalb, dann…) — каждое по своим правилам; раньше второе считалось серединой первого и глагол в нём мог стоять где угодно
+    const mainAt = L => { for (let i = 1; i < L.length; i++) { if (!L[i].cb || L[i].c) continue;
+        const b = L.slice(i), j = b.findIndex((c, k) => k > 0 && c.cb), b1 = j < 0 ? b : b.slice(0, j);
+        if (L.slice(0, i).some(c => c.r === "V" && !c.c) && b1.some(c => c.r === "V" && !c.c)) return i }
+      return -1 };
+    const cy = tl !== "en" ? mainAt(Y) : -1;
+    if (cy > 0) { let cx = mainAt(X);
+      if (cx < 0 && X.length === Y.length && bag(X.slice(0, cy)) === bag(Y.slice(0, cy))) cx = cy;
+      if (cx < 0) return false;
+      const same = (A, B) => A.map(key).join("|") === B.map(key).join("|");
+      const ok1 = same(X.slice(0, cx), Y.slice(0, cy)) || topo(X.slice(0, cx), Y.slice(0, cy), tl, ".");
+      const ok2 = same(X.slice(cx), Y.slice(cy)) || topo(X.slice(cx), Y.slice(cy), tl, end);
+      return !!(ok1 && ok2) }
     // два главных (und, aber, oder): первое — по этим правилам, всё начиная с союза — как в ключе («… und gratuliere ihr», «…, aber sehr hilfsbereit»)
     const ky = Y.findIndex(c => c.r === "K" && !c.c);
     if (ky >= 0) { const kx = X.findIndex(c => c.r === "K" && !c.c);
@@ -364,7 +378,9 @@
           });
           return out } catch (e) { return an.ch } };
         a.ch = dep(a); b.ch = dep(b);
-        const bl = x => x.ch.filter(c => c.r !== "P").map(c => ({ r: c.r, t: tok(c.t, o.tl).map(z => hc(z.w, o.tl)).join(" "), w: tok(c.t, o.tl).map(z => z.w).join(" "), c: c.c ? 1 : 0 }));
+        // 24.12: cb — перед частью стоит запятая (граница двух главных: «…, sonst verpasse ich …»)
+        const bl = x => x.ch.map((c, i, L) => ({ c, cb: i > 0 && L[i - 1].r === "P" && L[i - 1].t === "," })).filter(z => z.c.r !== "P")
+          .map(({ c, cb }) => ({ r: c.r, t: tok(c.t, o.tl).map(z => hc(z.w, o.tl)).join(" "), w: tok(c.t, o.tl).map(z => z.w).join(" "), c: c.c ? 1 : 0, cb: cb ? 1 : 0 }));
         const X = bl(a), Y = bl(b), sk = c => /^[VEKB]$/.test(c.r) || CONJ.has(c.t);
         // 23.12 (de47_U7 2.5: «Es hat Sabine … geschenkt» проходило как «верно»): в «Sabine hat es …», «Kurz vor … hat Sabine es …» разборщик называет es подлежащим,
         // а имя — дополнением. Перед es (S) — одно имя (O): на самом деле наоборот; меняем роли в обеих фразах

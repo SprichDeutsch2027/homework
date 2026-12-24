@@ -2409,7 +2409,7 @@
   const lxScript = (src, name) => new Promise(res => { if (window[name]) return res(window[name]);
     const sc = document.createElement("script"); sc.src = BASE + src; sc.onload = () => res(window[name] || null); sc.onerror = () => res(null); document.head.appendChild(sc) });
   let lxCkP = null, lxPrP = null;
-  const lxCkGet = () => lxCkP || (lxCkP = lxScript("sdcheck.js?v=4", "sdCheck")), lxPrGet = () => lxPrP || (lxPrP = lxScript("parse.js?v=2", "sdParse"));
+  const lxCkGet = () => lxCkP || (lxCkP = lxScript("sdcheck.js?v=5", "sdCheck")), lxPrGet = () => lxPrP || (lxPrP = lxScript("parse.js?v=2", "sdParse"));
   const lxAns = a => { const o = []; a.forEach(x => String(x || "").split(/\s+\/\s+/).forEach(y => { y = y.replace(/\([^)]*\)/g, "").replace(/\s\+R\b.*$/, "").replace(/⬆.*$/, "").trim(); if (y) o.push(y) })); return o };
   const lxSrc = f => { const p = f.p; if (!p) return ""; let s = ""; for (const nd of p.childNodes) { if (nd.nodeType === 1 && (nd.tagName === "BR" || nd.matches(".lx-in,textarea,input"))) break; s += nd.textContent || "" } return s };
   async function lxPrep(ex) {
@@ -4018,7 +4018,7 @@
   function gmLoad() { if (window.__gmLoaded) return; window.__gmLoaded = 1;
     /* 14.12: страницу показываем, когда play.js разложил урок по карточкам и (на большом экране) собрал круг — событие gm:ring; не дольше 0,9 с после play.js */
     hold("gm"); let ringed = false; document.addEventListener("gm:ring", () => { ringed = true; rel("gm") }, { once: true });
-    ["ring.js?v=5", "play.js?v=80"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
+    ["ring.js?v=5", "play.js?v=81"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
       if (i) s.onload = s.onerror = () => { const t0 = Date.now(), R_ = document.documentElement;
         const chk = () => { if (ringed) return; const g = window.__gm;
           if (g && !g.started && Date.now() - t0 < 1500) return requestAnimationFrame(chk);      // play.js ждёт слой упражнений (ia:ready) или load
