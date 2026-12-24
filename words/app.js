@@ -237,9 +237,11 @@ function dueList() { return Object.entries(P.srs).filter(([k, s]) => s.b < 5 && 
 function grade(k, ok, t) {
   const s = P.srs[k] || (P.srs[k] = { t: (word(k) || {}).t || t, b: 0, d: today(), e: P.ep, n: 0, f: 0 });
   if (ok) { s.b = Math.min(5, s.b + 1); s.n++ } else { s.b = 1; s.f++ }
-  s.d = today(); s.e = P.ep;
+  s.d = today(); s.e = P.ep; one(k, ok);
 }
-function learnNew(k, okAll, t) { const s = P.srs[k] || (P.srs[k] = { t: (word(k) || {}).t || t, b: 0, d: today(), e: P.ep, n: 0, f: 0 }); s.b = Math.max(s.b, 1); if (!okAll) s.b = 1; s.d = today(); s.e = P.ep; delete P.def[k] }
+/* 24.12: одна память на сайт — ответ в теме двигает срок слова и в тренажёре (brain.js), если слово там уже есть */
+let oneL = [], oneT = 0; function one(k, ok) { const w = word(k); if (!w || !w.w || !window.SdBrain) return; oneL.push({ k: window.SdBrain.keyOf(w.w), ok: !!ok }); clearTimeout(oneT); oneT = setTimeout(() => { const L = oneL; oneL = []; window.SdBrain.feed(P && P.tl || "de", L) }, 2500) }
+function learnNew(k, okAll, t) { one(k, okAll); const s = P.srs[k] || (P.srs[k] = { t: (word(k) || {}).t || t, b: 0, d: today(), e: P.ep, n: 0, f: 0 }); s.b = Math.max(s.b, 1); if (!okAll) s.b = 1; s.d = today(); s.e = P.ep; delete P.def[k] }
 
 /* ---------- Варианты ответов ---------- */
 function similar(a, b) { const x = cmp(a), y = cmp(b); return x === y || x.includes(y) || y.includes(x) }

@@ -1834,7 +1834,8 @@
      стираємо їх, щоб чужі помітки, дошка й AI-нотатки уроку не показувалися іншій людині (гість → вхід — лишаються: вхід після уроку) */
   (function ownCheck() { try { const a = accGet(), n = a ? String(a.nick).toLowerCase() : "", o = localStorage.getItem("sd_own") || "";
     if (o && o !== n) { ["sd_notes", "sd_pad", "sd_mn_inbox", "sd_rt"].forEach(k => localStorage.removeItem(k)); Object.keys(localStorage).filter(k => k.startsWith("sd_mn:") && !k.includes("|")).forEach(k => localStorage.removeItem(k)) }
-    if (n) localStorage.setItem("sd_own", n); else localStorage.removeItem("sd_own") } catch (e) { } })();
+    if (n) localStorage.setItem("sd_own", n); else localStorage.removeItem("sd_own");
+    if (n) Object.keys(localStorage).filter(k => k.startsWith("sd_keepw:" + n + ":")).forEach(k => { const t = k.slice(("sd_keepw:" + n + ":").length); if (!localStorage.getItem(t)) localStorage.setItem(t, localStorage.getItem(k)); localStorage.removeItem(k) }) } catch (e) { } })();      // отложенная память этого ученика — обратно
   /* сервер с учётными записями (Code.gs v8)? Старый v7 принял бы вход за результат теста — поэтому сначала спрашиваем версию */
   let accVer = null;
   /* 04.12: у запросов к серверу есть предел ожидания — зависший запрос больше не вешает вход («Подожди…» навсегда), а даёт ошибку сети и повтор */
@@ -1921,8 +1922,13 @@
       .finally(() => { sessChk = null });
   }
   /* выход: на этом устройстве не остаётся ничего от ученика (общий компьютер в классе) */
-  function accDrop(expired) {
-    const a = accGet(); if (a && !expired) accCall({ type: "logout", tok: a.tok }).catch(() => { });
+  async function accDrop(expired) {
+    const a = accGet();
+    /* 24.12: память слов оставалась на общем устройстве и вливалась в облако следующего ученика. Теперь: сохранить в своё облако и убрать; не вышло (нет сети, вход истёк) — отложить под своим ником до его следующего входа */
+    if (a) { const nk = String(a.nick).toLowerCase(); const slow = p => Promise.race([p, new Promise(r => setTimeout(() => r(null), 5000))]);
+      await Promise.all(["de", "en"].map(async l => { const k = "sd_wd_" + l, v = LS(k), V = jparse(v, null); if (!V) return; let ok = false; if (!expired) try { const g = await slow(accCall({ type: "get", tok: a.tok, keys: ["lx_wd_" + l] })); if (g && g.ok) { const C = jparse((g.data || {})["lx_wd_" + l], null) || {}, O = (C.at || 0) > (V.at || 0) ? Object.assign({}, V, C) : Object.assign({}, C, V); O.w = Object.assign({}, C.w); for (const w in V.w || {}) if (!O.w[w] || (V.w[w].t || 0) >= (O.w[w].t || 0)) O.w[w] = V.w[w]; const d = await slow(accCall({ type: "put", tok: a.tok, key: "lx_wd_" + l, data: JSON.stringify(O) })); ok = !!(d && d.ok) } } catch (e) { }
+        if (!ok) LS("sd_keepw:" + nk + ":" + k, v); localStorage.removeItem(k) })); ["sd_bk_de", "sd_bk_en"].forEach(k => localStorage.removeItem(k)); Object.keys(localStorage).filter(k => /^sd_(read|talk)_|^sd_(path|brh|hwr|gl)$/.test(k)).forEach(k => localStorage.removeItem(k)) }
+    if (a && !expired) accCall({ type: "logout", tok: a.tok }).catch(() => { });
     try {
       const nick = a && a.nick, hw = jget("sd_hwkeys");
       ["sd_acc", "sd_basket", "sd_saved", "sd_lessons", "sd_lp", "sd_hwkeys", "wr_inbox", "sd_keep", "sd_notes", "sd_pad", "sd_rt", "sd_naht"].forEach(k => localStorage.removeItem(k));
@@ -1939,7 +1945,7 @@
   let cabP = null;
   function cabOpen(sec) {
     if (padGrab) { padSel = padGrab.slice(0, NMAX); padGrab = "" }
-    if (!cabP) cabP = new Promise((res, no) => { const s = document.createElement("script"); s.src = BASE + "cab.js?v=1"; s.onload = () => res(window.sdCab); s.onerror = () => { cabP = null; s.remove(); no() }; document.body.appendChild(s) });
+    if (!cabP) cabP = new Promise((res, no) => { const s = document.createElement("script"); s.src = BASE + "cab.js?v=2"; s.onload = () => { const go = () => res(window.sdCab), b = document.createElement("script"); if (window.SdBrain) return window.SdBrain.mem().then(go, go); b.src = BASE + "brain.js?v=1"; b.onload = () => window.SdBrain.mem().then(go, go); b.onerror = go; document.body.appendChild(b) }; s.onerror = () => { cabP = null; s.remove(); no() }; document.body.appendChild(s) });
     cabP.then(c => c.open(sec)).catch(() => accOpen("", "", true));
   }
   function langSet(nl) { LS("wr_ui_l", nl); if (window.appSetLang) window.appSetLang(nl); else { window.sdLeaving = true; location.reload() } }      // язык интерфейса = родной язык ученика
@@ -2782,6 +2788,7 @@
   function ruCap() {                         // подпись выбранного значка: название (и строка пояснения) под рядами
     const c = RU.el && RU.el.querySelector(".arr-cap"), it = RU.items && RU.items[RU.sel]; if (!c) return;
     if (!it) { c.innerHTML = ""; return }
+    if (it.html) { c.innerHTML = it.html; return }
     const tl = (it.ttl || "").replace(/^(\p{Extended_Pictographic}|\p{Regional_Indicator}{2})️?\s*/u, "");
     c.innerHTML = `<b${it.tl ? ` lang="${escA(it.tl)}"` : ""}>${escH(tl)}</b>${it.sub ? `<small>${escH(it.sub)}</small>` : ""}` + (it.href || it.act || (it.links || [])[0] ? `<button type="button" class="arr-open">${escH(!it.href && !it.act ? it.links[0].t : lang() === "ru" ? "Открыть" : "Відкрити")} →</button>` : "") +
       ((it.href || it.act) && (it.links || []).length ? `<div class="arr-lk arr-lkc">${it.links.map(L => `<a href="${escA(L.href || "")}" class="${escA(L.cls || "")}"${L.title ? ` title="${escA(L.title)}"` : ""}>${escH(L.t === "🔗" ? "🔗 " + (lang() === "ru" ? "Копировать ссылку" : "Копіювати посилання") : L.t === "⚡" ? (lang() === "ru" ? "⚡ Слова" : "⚡ Слова") : L.t)}</a>`).join("")}</div>` : "");      // части урока и домашка — словами под названием (на ободке их цифры налезали на номера уроков и «›»); выбранное открывается и из середины круга, а не только вторым нажатием на значок
@@ -2949,7 +2956,7 @@
   function ruClick(e) {
     const pop = RU.el.querySelector(".arr-pop");
     if (e.target.closest(".arr-pop")) { if (e.target.closest(".arr-popx")) pop.hidden = true; return }
-    if (e.target.closest(".arr-lk a,.arr-note")) return;                        // ссылка внутри карточки (часть урока, домашка) — сама
+    if (e.target.closest(".arr-lk a,.arr-note,.bp-ring a")) return;                        // ссылка внутри карточки (часть урока, домашка) — сама
     if (e.target.closest(".arr-open")) { const it = RU.items[RU.sel]; if (!it) return; pop.hidden = true; if (it.act) return it.act(); if (it.href) { location.href = it.href; return }
       const h = ((it.links || [])[0] || {}).href || ""; if (/^#px/.test(h)) { const el_ = LR.px[+h.slice(3)]; if (el_) el_.click() } else if (h) location.href = h; return }
     const c = e.target.closest(".arr-card");
@@ -3014,7 +3021,7 @@
   }
   function lrHub() {
     const L = LRT[lang()], hero = document.querySelector(".hero"), many = document.querySelector(".hero .many:not([hidden])");
-    LR.px = []; const items = lrMy();
+    LR.px = []; const items = lrMy(), pt = window.SdBrain && window.SdBrain.ring && window.SdBrain.ring(); if (pt) items.unshift(pt);      // 24.12: 🏮 «Стежка дня» — первой
     const none = document.querySelector("#mylessons .mynone"); if (none) { const b = none.querySelector("button"); items.push({ ttl: lrTxt(none).replace(lrTxt(b), "").trim() || lrTxt(none), sub: "", links: b ? [{ t: lrTxt(b), href: lrPx(b) }] : [] }) }
     lrLsn("#mylessons").forEach(x => items.push(x));
     const ICO = { train: "🧠", sprint: "⚡", lvls: "🏔", hw: "📚", retell: "🗣", voc: "🎄", wd: "⚡" };
@@ -3091,7 +3098,7 @@
     const spec = () => k === "lesson" ? lrLesson() : location.hash === "#hw" ? lrHw() : lrHub();
     const show = () => { if (ruOk()) ruShow(spec, (k === "lesson" ? "l" : location.hash) + "|" + LR.lv); else ruOff() };
     const go = () => { try { show() } catch (e) { } addEventListener("resize", () => { clearTimeout(go._t); go._t = setTimeout(show, 120) }); addEventListener("hashchange", () => { RU.pg = 0; RU.find = false; show() });
-      ["mylessons", "lessons"].forEach(id => { const el = document.getElementById(id); if (el) new MutationObserver(() => { clearTimeout(go._m); go._m = setTimeout(() => { if (RU.el) ruDraw(0) }, 120) }).observe(el, { childList: true, subtree: true }) }) };
+      ["mylessons", "lessons", "path"].forEach(id => { const el = document.getElementById(id); if (el) new MutationObserver(() => { clearTimeout(go._m); go._m = setTimeout(() => { if (RU.el) ruDraw(0) }, 120) }).observe(el, { childList: true, subtree: true }) }) };
     hold("ring"); const go1 = () => { try { go() } finally { rel("ring") } };      // 14.12: страницу показываем, когда круг собран
     if (window.SDR) go1(); else { const r = document.createElement("script"); r.src = BASE + "ring.js?v=5"; r.onload = r.onerror = go1; document.body.appendChild(r) }
   }
@@ -3917,12 +3924,12 @@
   /* что сказать в уведомлении — sw.js читает это из кэша, когда приходит push */
   async function pushState() {
     try {
-      const DAYS = [1, 3, 7, 21, 60], now = Date.now();
-      const due = saved().filter(o => o.lp && o.lp.b && now - o.lp.at > DAYS[Math.min(o.lp.b, 5) - 1] * 864e5).length;
+      const now = Date.now();
+      let due = 0, g = ""; ["de", "en"].forEach(l => { const S = jparse(LS("sd_wd_" + l), null); let n = 0; for (const k in S && S.w || {}) if (S.w[k].b > 0 && S.w[k].due <= now + 432e5) n++; if (n > due) { due = n; g = l } });      // 24.12: слова считает одна память (mem.js); + 12 ч — напоминание приходит без захода на сайт
       const ow = typeof lpOwed === "function" ? lpOwed()[0] : null;
       const hw = ow ? { t: String(ow[1].t || "").split(" · ")[0].slice(0, 80), url: BASE + encodeURIComponent(ow[1].hw) } : null;
       const c = await caches.open("sd-shell-1");
-      await c.put(BASE + "push-state.json", new Response(JSON.stringify({ l1: lang(), due, hw, at: now }), { headers: { "Content-Type": "application/json" } }));
+      await c.put(BASE + "push-state.json", new Response(JSON.stringify({ l1: lang(), due, g, hw, at: now }), { headers: { "Content-Type": "application/json" } }));
     } catch (e) { }
   }
   async function pushSub(h, pk) {
@@ -4000,7 +4007,9 @@
   /* 23.12: удобства теста (hwx.js): ответы не пропадают, «что осталось» перед отправкой, ä ö ü ß — до круга, чтобы play.js мерил уже восстановленные ответы */
   /* 24.12: mind.js — «Вгадай!», «Три дублі», «Вухо», «сомневаюсь», «Золоті шви» (уроки и тесты с датой от 25.12). В тесте — раньше hwx.js: ответы 2.2 сначала выбирают, потом проверяют */
   if ((where().key === "test" || where().key === "lpart") && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mind.js?v=4"; s.async = false; document.body.appendChild(s) }
-  if (where().key === "test" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "hwx.js?v=3"; s.async = false; document.body.appendChild(s) }
+  /* 24.12: 🏮 brain.js — одна память на весь сайт: тест ДЗ, «Читай далі», темы → память слов; «Стежка дня» ведёт дальше */
+  if (!EMBED && !IN_MEET && !window.SdBrain && (/^(test|naht|talk|lesen)$/.test(where().key || "") || /\/words\//.test(location.pathname))) { const s = document.createElement("script"); s.src = BASE + "brain.js?v=1"; s.async = false; document.body.appendChild(s) }
+  if (where().key === "test" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "hwx.js?v=4"; s.async = false; document.body.appendChild(s) }
   if (where().key === "test" && !EMBED && document.querySelector(".page>.chap") && document.querySelector(".page>.ex") && !window.__gm) gmLoad();
   /* ⭕ круг: ring.js (рисунок ободка, общий) — раньше play.js; порядок держим async=false */
   function gmLoad() { if (window.__gmLoaded) return; window.__gmLoaded = 1;

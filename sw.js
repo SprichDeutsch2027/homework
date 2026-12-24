@@ -89,9 +89,9 @@ self.addEventListener("fetch", e => {
    по push-state.json, который пишет site.js (язык, домашка, сколько слов Корзинки пора повторить). Нажатие — открыть нужную страницу. */
 const pushPl = (n, one, few, many) => n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? few : many;
 const PUSH_TXT = {
-  uk: { hw: t => ["Домашка чекає 📝", `Урок «${t}» — кілька хвилин, і готово.`], due: n => ["Пора повторити слова 🔁", `${n} ${pushPl(n, "слово", "слова", "слів")} із Кошика ${pushPl(n, "чекає", "чекають", "чекають")} на повторення.`],
+  uk: { hw: t => ["Домашка чекає 📝", `Урок «${t}» — кілька хвилин, і готово.`], due: n => ["Пора повторити слова 🔁", `${n} ${pushPl(n, "слово", "слова", "слів")} ${pushPl(n, "ось-ось погасне", "ось-ось погаснуть", "ось-ось погаснуть")}. Запали їх за кілька хвилин.`],
         day: [["5 хвилин сьогодні? 🙂", "Тренажер чекає: кілька слів — і день не пропав."], ["Твої слова сумують 🧺", "Зазирни в тренажер — це на 5 хвилин."], ["Маленький крок сьогодні 🪜", "Одна тема в тренажері — і ти ближче до мети."]] },
-  ru: { hw: t => ["Домашка ждёт 📝", `Урок «${t}» — несколько минут, и готово.`], due: n => ["Пора повторить слова 🔁", `${n} ${pushPl(n, "слово", "слова", "слов")} из Корзинки ${pushPl(n, "ждёт", "ждут", "ждут")} повторения.`],
+  ru: { hw: t => ["Домашка ждёт 📝", `Урок «${t}» — несколько минут, и готово.`], due: n => ["Пора повторить слова 🔁", `${n} ${pushPl(n, "слово", "слова", "слов")} ${pushPl(n, "вот-вот погаснет", "вот-вот погаснут", "вот-вот погаснут")}. Зажги их за несколько минут.`],
         day: [["5 минут сегодня? 🙂", "Тренажёр ждёт: несколько слов — и день не прошёл зря."], ["Твои слова скучают 🧺", "Загляни в тренажёр — это на 5 минут."], ["Маленький шаг сегодня 🪜", "Одна тема в тренажёре — и ты ближе к цели."]] } };
 self.addEventListener("push", e => e.waitUntil((async () => {
   const sc = self.registration.scope;
@@ -101,7 +101,7 @@ self.addEventListener("push", e => e.waitUntil((async () => {
   let m, url;
   if (d && d.title) { m = [d.title, d.body || ""]; url = d.url }
   else if (st.hw && st.hw.t) { m = T.hw(st.hw.t); url = st.hw.url }
-  else if (st.due > 0) { m = T.due(st.due); url = "basket.html" }
+  else if (st.due > 0) { m = T.due(st.due); url = st.g ? "sprint.html?go=due&tl=" + st.g : "basket.html" }
   else { m = T.day[Math.floor(Date.now() / 864e5) % T.day.length]; url = "words/" }
   await self.registration.showNotification(m[0], { body: m[1], icon: new URL("img/app/icon-192.png", sc).href, badge: new URL("img/app/badge-96.png", sc).href,
     tag: "sd-daily", renotify: true, lang: st.l1 === "ru" ? "ru" : "uk", data: { url: new URL(url || "./", sc).href } });

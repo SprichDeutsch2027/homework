@@ -119,8 +119,9 @@ document.getElementById("wlC").onclick=()=>window.siteCab&&window.siteCab.open()
 <script src="glog.js?v=1" defer></script>
 <script src="thaw.js?v=6" defer></script>
 <script src="levels.js?v=3" defer></script>
-<script src="mem.js?v=1" defer></script>
-<script src="groza.js?v=3" defer></script>
+<script src="brain.js?v=1" defer></script>
+<script src="mem.js?v=2" defer></script>
+<script src="groza.js?v=4" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   "use strict";
@@ -244,12 +245,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const L = jp(LS("sd_lessons"), {}) || {}, LP = (jp(LS("sd_lp"), {}) || {}).L || {}; const slugs = [...new Set([slug].concat(Object.keys(LP).sort((a, b) => (LP[b].at || 0) - (LP[a].at || 0)), Object.keys(L).sort((a, b) => (L[b].at || 0) - (L[a].at || 0))).filter(Boolean))].slice(0, 30); LSN = [];
     await Promise.all(slugs.map(async s_ => { const stl = /^(en|be)\d|^en_/.test(s_) ? "en" : "de"; if (stl !== tl) return;
       const M = await fetch(`lessons/${encodeURIComponent(s_)}/meta.json`).then(r => r.ok ? r.json() : null).catch(() => null); if (!M || old()) return; const LX = { s: s_, t: M.title || s_, at: (LP[s_] || L[s_] || {}).at || 0, ks: [] }; LSN.push(LX);
-      const w2 = new Map((M.words2 || []).map(x => [keyOf(x.w), x]));
-      (M.words || []).concat((M.words2 || []).filter(x => !(M.words || []).some(y => keyOf(y.w) === keyOf(x.w)))).forEach(x => {
-        const t2 = w2.get(keyOf(x.w)) || {}, uk = t2.uk || (M.lang === "uk" ? x.tr : ""), ru_ = t2.ru || (M.lang === "ru" ? x.tr : "");
-        const w = String(x.w).replace(/\s*\((?:mit|von|für|auf|an|über|zu|in|um|aus|bei|nach|vor)?\s*\+?\s*[AD]\w*\.?\)\s*/g, " ").replace(/\s*\(Pl\.\)/, "").trim();
+      const cl = window.SdBrain ? SdBrain.clean : w => String(w).trim(), kc = x => keyOf(cl(x.w)), W1 = new Set((M.words || []).map(kc));      // 24.12: справка в скобках («mit + D», «hat …») — не часть слова
+      const w2 = new Map((M.words2 || []).map(x => [kc(x), x]));
+      (M.words || []).concat((M.words2 || []).filter(x => !W1.has(kc(x)))).forEach(x => {
+        const t2 = w2.get(kc(x)) || {}, uk = t2.uk || (M.lang === "uk" ? x.tr : ""), ru_ = t2.ru || (M.lang === "ru" ? x.tr : "");
+        const w0 = String(x.w).replace(/\s*\((?:mit|von|für|auf|an|über|zu|in|um|aus|bei|nach|vor)?\s*\+?\s*[AD]\w*\.?\)\s*/g, " ").replace(/\s*\(Pl\.\)/, "").trim(), w = cl(x.w), k0 = keyOf(w0), k1 = keyOf(w);
+        if (k0 !== k1 && S.w[k0] && !S.w[k0].mv) { if (!S.w[k1] || (S.w[k0].b || 0) > (S.w[k1].b || 0)) S.w[k1] = Object.assign({}, S.w[k0]); S.w[k0] = { b: 0, due: 0, ok: 0, bad: 0, t: Date.now(), mv: 1 } }      // раньше учили вместе со скобкой — память слова переходит к чистому ключу
         if (!uk && !ru_) return; add(w, uk, ru_, s_ === slug ? "this" : "less", x.ex, M.lang === "uk" ? x.ext : "", M.lang === "ru" ? x.ext : "");
-        push(s_ === slug ? "this" : "less", w); const kk = keyOf(w); if (!LX.ks.includes(kk)) LX.ks.push(kk) }) }));
+        push(s_ === slug ? "this" : "less", w); const kk = keyOf(w); if (!LX.ks.includes(kk)) LX.ks.push(kk) });
+      /* «Читай далі» дочитан — его новые слова тоже в памяти (brain.js, пассивный запас) */
+      if (Object.keys(jp(LS("sd_read_" + s_), {}) || {}).length > 9) { const RD = await fetch(`lessons/${encodeURIComponent(s_)}/read.json`).then(r => r.ok ? r.json() : null).catch(() => null); if (old()) return; (RD && RD.words || []).forEach(x => { const w = cl(x[0]); add(w, M.lang === "uk" ? x[1] : "", M.lang === "ru" ? x[1] : "", "less"); const o = INFO.get(keyOf(w)); if (o && S.w[keyOf(w)] && S.w[keyOf(w)].p) o.p = 1 }) } }));
     if (old()) return; bkLoad();
     // уровень (путь с нуля — уровни по порядку; следующий уровень грузится, когда в загруженных мало новых слов)
     if (!old()) await ensureLevel();
@@ -625,7 +630,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   const wait = () => new Promise(res => { let n = 0; const t = setInterval(() => { if (window.siteLang || ++n > 40) { clearInterval(t); res() } }, 50) });
   if (XSEAS) xLibLoad().then(() => { if ($("run").hidden) drawXmas() });
-  wait().then(() => boot()).then(() => { if (Q.get("go") === "thaw") startThaw(); if (Q.get("go") === "ls") goLs(Q.get("l") || "*"); if (Q.get("go") === "groza" && window.SdGroza) { if (Q.get("book")) goBook(Q.get("book"), Q.get("pg") ? (jp(sessionStorage.getItem("sd_gz_ks"), {}) || {}).ks : 0); else if (Q.get("src") === "basket" && order.basket.length) SdGroza.from({ id: "mine", t: "🧺", L: order.basket.filter(k => okEx(k) && !isKn(k)), n: 25 }); else SdGroza.open() } });
+  wait().then(() => boot()).then(() => { if (Q.get("go") === "thaw") startThaw(); if (Q.get("go") === "due" && window.SdGroza) { if (dueList().length) SdGroza.thunder(null, { n: +Q.get("n") || 25 }); setInterval(() => { if (window.SdBrain && !dueList().some(([k]) => okEx(k))) SdBrain.mark("w") }, 2000) } if (Q.get("go") === "ls") goLs(Q.get("l") || "*"); if (Q.get("go") === "groza" && window.SdGroza) { if (Q.get("book")) goBook(Q.get("book"), Q.get("pg") ? (jp(sessionStorage.getItem("sd_gz_ks"), {}) || {}).ks : 0); else if (Q.get("src") === "basket" && order.basket.length) SdGroza.from({ id: "mine", t: "🧺", L: order.basket.filter(k => okEx(k) && !isKn(k)), n: 25 }); else SdGroza.open() } });
   if (Q.get("lv") && window.SdLevels) wait().then(() => { const f = () => S && IDX ? SdLevels.open(Q.get("lv")) : setTimeout(f, 60); f() });      // ?lv=A1&tl=en — сразу карта уровня      // ?go=thaw — кнопка «❄ Розморозити» в Корзинке
 });
 </script>

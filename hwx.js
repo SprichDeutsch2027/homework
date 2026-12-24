@@ -107,7 +107,7 @@ html.gm-ring .page #wpsent{max-height:58px;overflow:auto}html.gm-ring .page .wps
     try { if (o && typeof o.body === "string" && o.body.includes('"sid"') && o.body.includes('"token"')) { const p = JSON.parse(o.body);
       if (!p.audio && old && !fresh) { const t = (old.b.type.match(/(webm|ogg|mp4)/) || ["", "webm"])[1]; p.audio = await b64(old.b); p.audioMime = old.b.type || "audio/webm"; p.audioName = String(p.mdName || ID).replace(/\.md$/, "") + "." + (t === "mp4" ? "m4a" : t); p.audioSec = old.s;
         const nt = "\n\n🎤 " + (uk ? "Запис у вкладенні" : "Запись во вложении") + (old.s ? ` (${Math.floor(old.s / 60)}:${String(old.s % 60).padStart(2, "0")})` : ""); p.report = String(p.report || "") + nt; o = Object.assign({}, o, { body: JSON.stringify(p) }) }
-      if (p.report && !/\nID: /.test(p.report)) { try { keepRes(p) } catch (e) { } p.report += "\nID: " + ID; o = Object.assign({}, o, { body: JSON.stringify(p) }) } } } catch (e) { }
+      if (p.report && !/\nID: /.test(p.report)) { try { keepRes(p) } catch (e) { } try { const m = window.SdBrain && window.SdBrain.onHw(p, ID); if (m) p.report += m } catch (e) { } p.report += "\nID: " + ID; o = Object.assign({}, o, { body: JSON.stringify(p) }) } } } catch (e) { }
     return of.call(this, u, o) };
 
   /* ---------- что осталось ---------- */
