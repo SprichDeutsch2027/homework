@@ -37,6 +37,40 @@
   "m4": {
    "voice": "m",
    "instruct": "A professional German voice actor, about 35, playing a natural everyday dialogue in an audio drama: believable, warm, spontaneous, clear articulation without exaggeration. Native speaker of standard German (Hochdeutsch) without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise."
+  },
+  "ef1": {
+   "voice": "f",
+   "tl": "en",
+   "instruct": "A American woman of about 30 with a warm, bright voice. She is chatting with a good friend in a kitchen: relaxed, spontaneous, lively natural intonation, a light smile in her voice, natural conversational pace. Native speaker of General American English without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise."
+  },
+  "ef2": {
+   "voice": "f",
+   "tl": "en",
+   "instruct": "A American woman of about 40 with a calm, soft, medium-pitched voice. She talks like in an ordinary everyday conversation, friendly and unforced, not reading aloud, with natural melody and rhythm. Native speaker of General American English without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise."
+  },
+  "ef4": {
+   "voice": "f",
+   "tl": "en",
+   "instruct": "A professional American voice actress, about 35, playing a natural everyday dialogue in an audio drama: believable, warm, spontaneous, clear articulation without exaggeration. Native speaker of General American English without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise."
+  },
+  "em1": {
+   "voice": "m",
+   "tl": "en",
+   "instruct": "A American man of about 30 with a warm, medium-deep voice. He is chatting with a good friend: relaxed, spontaneous, lively natural intonation, a light smile in his voice, natural conversational pace. Native speaker of General American English without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise."
+  },
+  "em2": {
+   "voice": "m",
+   "tl": "en",
+   "instruct": "A American man of about 45 with a calm, deep, pleasant voice. He talks like in an ordinary everyday conversation, friendly and unforced, not reading aloud, with natural melody and rhythm. Native speaker of General American English without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise."
+  },
+  "em4": {
+   "voice": "m",
+   "tl": "en",
+   "instruct": "A professional American voice actor, about 35, playing a natural everyday dialogue in an audio drama: believable, warm, spontaneous, clear articulation without exaggeration. Native speaker of General American English without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise."
   }
+ },
+ "ref_text_en": {
+  "f": "Hey, I'm so glad you're here! Come on in. Do you want some coffee? I really need one right now, I was up way too early today.",
+  "m": "Oh, hi! So, how was your weekend? We went to the lake, and the weather was great. And in the evening we all cooked dinner together."
  }
 }

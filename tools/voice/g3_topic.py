@@ -4,7 +4,8 @@
 # «Было» — нынешние mp3 сайта для тех же ключей: g3_bench.py site OUT.json DIR.
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); W = os.path.join(HERE, "..", "..", "words")
-FEM = {"rosa", "nika", "irina", "lyuda"}
+# 24.12: женские роли — тот же список, что на сайте (FEM в words/story.js); раньше здесь были 4 имени, и Frau Brandl говорила мужским голосом
+FEM = set("anna brandl clara ella emma haddad hannah ida irina jana jule katja keller lea lilli lisa lyuda mara nika nora petra rosa ruth selin sophie vanessa vogel yasmin".split())
 
 def main():
     tl, n, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]

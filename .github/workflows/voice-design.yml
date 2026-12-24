@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        voice: [f1, f2, f3, f4, m1, m2, m3, m4]
+        voice: [ef1, ef2, ef4, em1, em2, em4]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,8 +26,8 @@ jobs:
           sparse-checkout: |
             tools/voice/
             tools/ipa_g2p.py
-            words/data/read/de.json
-            words/data/ipa/de/
+            words/data/read/
+            words/data/ipa/
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -43,9 +43,9 @@ jobs:
         env: {THREADS: "4", TQDM_DISABLE: "1", TAKES: "3", JUDGE2: phrases}
         run: |
           python3 -c "from huggingface_hub import snapshot_download as s; s('Qwen/Qwen3-TTS-12Hz-0.6B-Base'); s('facebook/wav2vec2-xlsr-53-espeak-cv-ft')"
-          V=${{ matrix.voice }}; L=tools/voice/g3_lists/de_live_${V:0:1}.json
+          V=${{ matrix.voice }}; TL=de; [ "${V:0:1}" = e ] && TL=en && V=${V:1}; L=tools/voice/g3_lists/${TL}_live_${V:0:1}.json
           python3 -c "import json;L=json.load(open('$L'));[json.dump(L[i:i+4],open(f'/tmp/part{i//4}.json','w'),ensure_ascii=False) for i in range(0,len(L),4)]"
-          for p in /tmp/part*.json; do for a in 1 2; do timeout 1500 python3 tools/voice/g3_synth.py qwen_cl de /tmp/out --refs /tmp/out/ref --list $p | grep -v pad_token || true; done; done
+          for p in /tmp/part*.json; do for a in 1 2; do timeout 1500 python3 tools/voice/g3_synth.py qwen_cl $TL /tmp/out --refs /tmp/out/ref --list $p | grep -v pad_token || true; done; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
