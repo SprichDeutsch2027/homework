@@ -1,0 +1,1108 @@
+[
+{
+"model": "base",
+"id": "de_t1x004",
+"text": "Oh! Hier ist Kaffee. Und da kommt Frau Brandl.",
+"heard": "Oh, hier ist Kaffee. Und da kommt Frau Brandl?",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1x009",
+"text": "Alles klar!",
+"heard": "Alles klar.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1x014",
+"text": "Heute ist Amirs erster Tag im Treffpunkt Nord.",
+"heard": "Heute ist Amirs erster Tag im Treffpunkt Nord.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1x019",
+"text": "Um neun winkt Amir: „Tschüss zusammen! Bis morgen!“",
+"heard": "Um 9 winkt Amir, tschüss zusammen, bis morgen.",
+"wer": 0.125
+},
+{
+"model": "base",
+"id": "de_t1e027",
+"text": "Rosa sagt: „Guten Morgen!“",
+"heard": "Rosa sagt guten Morgen.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e037",
+"text": "Amir grüßt alle Gäste.",
+"heard": "Amir grüßt alle Gäste.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e047",
+"text": "Rosa sagt: „Schönes Wochenende!“",
+"heard": "Rosa sagt, schönes Wochenende.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e057",
+"text": "Amir sagt: „Bis dann, Malik!“",
+"heard": "Amir sagt, bis dann Malik.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e067",
+"text": "Amir sagt: „Danke, Rosa!“",
+"heard": "Amir sagt Danke, Rosa.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e077",
+"text": "Amir ist sehr freundlich.",
+"heard": "Amir ist sehr freundlich.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e087",
+"text": "Der neue Ehrenamtliche ist sympathisch.",
+"heard": "Der neue Ehrenamtliche ist sympathisch,",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e097",
+"text": "In Wien sagt Hannah „Servus“.",
+"heard": "In Wien sagt Hannah Servus.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e107",
+"text": "Amir verabschiedet sich von jedem Gast an der Tür.",
+"heard": "Amir verabschiedet sich von jedem Gast an der Tür.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e117",
+"text": "Lilli winkt Amir durch das Fenster.",
+"heard": "Lilly winkt Amir durch das Fenster.",
+"wer": 0.167
+},
+{
+"model": "base",
+"id": "de_t1e127",
+"text": "Rosa begrüßt jeden Gast persönlich.",
+"heard": "Rosa begrüßt jeden Gast persönlich.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e137",
+"text": "Herr Günter nickt Amir freundlich zu.",
+"heard": "Herr Günther nickt an mir freundlich zu.",
+"wer": 0.5
+},
+{
+"model": "base",
+"id": "de_t1e147",
+"text": "Der neue Besucher wirkt am Anfang etwas distanziert.",
+"heard": "Der neue Besucher wirkt am Anfang etwas distanziert.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e157",
+"text": "Am Telefon ist der Mann vom Amt heute kurz angebunden.",
+"heard": "Am Telefon ist der Mann vom Amt heute kurz angebunden.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e167",
+"text": "Hannah begrüßt Tom überschwänglich mit drei Küssen.",
+"heard": "Hanna begrüßt Tom überschwänglich mit drei Küssen.",
+"wer": 0.143
+},
+{
+"model": "base",
+"id": "de_t1x000",
+"text": "Hallo, Amir! Guten Morgen!",
+"heard": "Hallo Amir, guten Morgen!",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1x005",
+"text": "Guten Tag, Frau Brandl! Wie geht es Ihnen?",
+"heard": "Guten Tag, Frau Brandl. Wie geht es Ihnen?",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1x010",
+"text": "Auf Wiedersehen, Amir!",
+"heard": "Auf Wiedersehen, Amir.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1x015",
+"text": "Am Morgen sagt er „Guten Morgen“ und gibt Rosa die Hand.",
+"heard": "Am Morgen sagt er Guten Morgen und gibt Rosa die Hand.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1x020",
+"text": "Rosa sagt: „Gute Nacht, Amir!“",
+"heard": "Rosa sagt, gute Nacht, Amir.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e029",
+"text": "Amir sagt: „Guten Tag, Frau Brandl!“",
+"heard": "Amir sagt, Guten Tag, Frau Brandl.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e039",
+"text": "Rosa sagt: „Bis morgen, Amir!“",
+"heard": "Rosa sagt, bis morgen Amir.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e049",
+"text": "„Du“ ist eine Anrede.",
+"heard": "Du ist eine Anrede.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e059",
+"text": "Der Morgen ist schön.",
+"heard": "Der Morgen ist schön.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e069",
+"text": "Rosa sagt: „Tee? Bitte!“",
+"heard": "Rosa sagt T. Bitte.",
+"wer": 0.25
+},
+{
+"model": "base",
+"id": "de_t1e079",
+"text": "Rosa findet Amir nett.",
+"heard": "Rosa findet Amir nett.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e089",
+"text": "Heute kommt viel Besuch in den Treffpunkt.",
+"heard": "Heute kommt viel Besuch in den Treffpunkt.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e099",
+"text": "Im Treffpunkt duzen sich fast alle Ehrenamtlichen.",
+"heard": "Im Treffpunkt duzen sich fast alle Ehrenamtlichen.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e109",
+"text": "Amir spricht eine Besucherin freundlich an.",
+"heard": "Amir spricht eine Besucherin freundlich an.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e119",
+"text": "Der Abschied am Abend dauert lange.",
+"heard": "Der Abschied am Abend dauert lange.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e129",
+"text": "Zur Begrüßung gibt es Tee.",
+"heard": "Zur Begrüßung gibt es T.",
+"wer": 0.2
+},
+{
+"model": "base",
+"id": "de_t1e139",
+"text": "Beim Tee macht Amir ein bisschen Smalltalk.",
+"heard": "Beim Tee macht Amir ein bisschen Smalltalk.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e149",
+"text": "Das Schreiben aus dem Rathaus klingt sehr förmlich.",
+"heard": "Das Schreiben aus dem Rathaus klingt sehr förmlich.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e159",
+"text": "Vom Fahrrad aus winkt Petra Rosa kurz zu.",
+"heard": "Vom Fahrrad aus winkt Petra Rosa kurz zu.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e169",
+"text": "Rosa fragt: „Wie geht's, Amir?“",
+"heard": "Rosa fragt, wie geht's a mir?",
+"wer": 0.4
+},
+{
+"model": "base",
+"id": "de_t1x001",
+"text": "Guten Morgen, Rosa! Wie geht's?",
+"heard": "Guten Morgen Rosa, wie geht's?",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1x006",
+"text": "Guten Tag! Danke, gut. Und Ihnen?",
+"heard": "Guten Tag. Danke. Gut. Und Ihnen?",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1x011",
+"text": "Auf Wiedersehen! Schönes Wochenende!",
+"heard": "Auf Wiedersehen, schönes Wochenende.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1x016",
+"text": "Viele Leute kommen. Amir ist freundlich und sagt „Guten Tag“.",
+"heard": "Viele Leute kommen. Amir ist freundlich und sagt guten Tag.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1x021",
+"text": "Amir ist müde, aber froh.",
+"heard": "Amir ist müde, aber froh.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e031",
+"text": "Rosa sagt: „Guten Abend, Klaus!“",
+"heard": "Rosa sagt, guten Abend, Klaus.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e041",
+"text": "Amir ruft: „Bis später!“",
+"heard": "Amir ruft. Bis später.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e051",
+"text": "Rosa gibt Amir die Hand.",
+"heard": "Rosa gibt Amir die Hand.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e061",
+"text": "Der Tag ist lang.",
+"heard": "Der Tag ist lang.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e071",
+"text": "Die Hand ist warm.",
+"heard": "Die Hand ist warm.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e081",
+"text": "Amir bedankt sich bei Rosa für den Tee.",
+"heard": "Amir bedankt sich bei Rosa für den Tee.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e091",
+"text": "Rosa grüßt den Nachbarn am Fenster.",
+"heard": "Rosa grüßt den Nachbarn am Fenster.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e101",
+"text": "Amir siezt die ältere Dame höflich.",
+"heard": "An mir sitzt die ältere Dame höflich.",
+"wer": 0.5
+},
+{
+"model": "base",
+"id": "de_t1e111",
+"text": "Rosa findet, dass Amir sehr höflich ist.",
+"heard": "Rosa findet, dass Amir sehr höflich ist.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e121",
+"text": "Rosa umarmt ihre alte Freundin.",
+"heard": "Rosa umarmt ihre alte Freundin.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e131",
+"text": "Rosa begrüßt Amir am ersten Tag herzlich.",
+"heard": "Rosa begrüßt Amir am ersten Tag herzlich.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e141",
+"text": "Nach dem ersten Arbeitstag bietet Rosa Amir das Du an.",
+"heard": "Nach dem ersten Arbeitstag bietet Rosa Amir das Du an.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e151",
+"text": "Amir und Malik kennen sich nur flüchtig von der Uni.",
+"heard": "Amir und Malik kennen sich nur flüchtig von der Uni.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e161",
+"text": "Im Kurs geht es auch um die Umgangsformen im Büro.",
+"heard": "Im Kurs geht es auch um die Umgangsformen im Büro.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e171",
+"text": "Amir sagt: „Gut! Und dir?“",
+"heard": "Amir sagt gut und dir?",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1x002",
+"text": "Mir geht's gut, danke. Und dir?",
+"heard": "Mir geht's gut. Danke. Und dir?",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1x007",
+"text": "Auch gut, danke!",
+"heard": "Auch gut, danke.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1x012",
+"text": "Tschüss, Amir! Bis morgen!",
+"heard": "Tschüss Amir, bis morgen.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1x017",
+"text": "Ein Mann sagt nur „Moin!“. Amir lacht: „Moin!“",
+"heard": "Ein Mann sagt nur Moin, Amir lacht. Moin.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e023",
+"text": "Rosa sagt: „Hallo, Amir!“",
+"heard": "Rosa sagt Hallo, Amir.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e033",
+"text": "Amir sagt: „Auf Wiedersehen!“",
+"heard": "Amir sagt, auf Wiedersehen.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e043",
+"text": "Rosa winkt: „Bis bald!“",
+"heard": "Rosa winkt, bis bald.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e053",
+"text": "Klaus sagt: „Es geht so.“",
+"heard": "Klaus sagt es geht so.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e063",
+"text": "Der Abend im Treffpunkt ist ruhig.",
+"heard": "Der Abend im Treffpunkt ist ruhig.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e073",
+"text": "Rosa lacht herzlich.",
+"heard": "Rosa lacht herzlich.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e083",
+"text": "Rosa legt auf: „Auf Wiederhören!“",
+"heard": "Rosa legt auf. Auf Wiederhören.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e093",
+"text": "„Sie“ ist formell, „du“ nicht.",
+"heard": "Sie ist formell, du nicht.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e103",
+"text": "Am Ende sagt Amir: „Schönen Tag noch!“",
+"heard": "Am Ende sagt Amir, schönen Tag noch.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e113",
+"text": "Ohne Gruß wegzugehen ist unhöflich.",
+"heard": "Ohne Gruß wegzugehen ist unhöflich.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e123",
+"text": "„Meld dich mal!“, sagt Rosa zum Abschied.",
+"heard": "Meld dich mal, sagt Rosa zum Abschied.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e133",
+"text": "Nach einer Woche ist Amir der Ort schon vertraut.",
+"heard": "Nach einer Woche ist Amir der Ort schon vertraut.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e143",
+"text": "Ein Jugendlicher ruft beim Rausgehen „Tschau!“.",
+"heard": "Ein Jugendlicher ruft beim Rausgehen Schau.",
+"wer": 0.167
+},
+{
+"model": "base",
+"id": "de_t1e153",
+"text": "Beim Kaffee kommt Amir mit einem älteren Herrn ins Gespräch.",
+"heard": "Beim Café kommt Amir mit einem älteren Herrn ins Gespräch.",
+"wer": 0.1
+},
+{
+"model": "base",
+"id": "de_t1e163",
+"text": "„Wie geht's?“ ist oft nur eine Floskel.",
+"heard": "Wie geht's? Ist oft nur eine Floskel.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e173",
+"text": "Amir fragt Herrn Günter: „Und Ihnen?“",
+"heard": "Amir fragt Herrn Günther. Und Ihnen?",
+"wer": 0.167
+},
+{
+"model": "judge",
+"id": "de_t1x004",
+"text": "Oh! Hier ist Kaffee. Und da kommt Frau Brandl.",
+"heard": "Hier ist Kaffee und da kommt Frau Brandl.",
+"wer": 0.111
+},
+{
+"model": "judge",
+"id": "de_t1x009",
+"text": "Alles klar!",
+"heard": "Alles klar.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1x014",
+"text": "Heute ist Amirs erster Tag im Treffpunkt Nord.",
+"heard": "Heute ist Amirs erster Tag im Treffpunkt Nord.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1x019",
+"text": "Um neun winkt Amir: „Tschüss zusammen! Bis morgen!“",
+"heard": "Um neun winkt Amir, tschüss zusammen, bis morgen.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e027",
+"text": "Rosa sagt: „Guten Morgen!“",
+"heard": "Rosa sagt, guten Morgen.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e037",
+"text": "Amir grüßt alle Gäste.",
+"heard": "Amir grüßt alle Gäste.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e047",
+"text": "Rosa sagt: „Schönes Wochenende!“",
+"heard": "Rosa sagt, schönes Wochenende.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e057",
+"text": "Amir sagt: „Bis dann, Malik!“",
+"heard": "Amir sagt, bis dann, Malik.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e067",
+"text": "Amir sagt: „Danke, Rosa!“",
+"heard": "Amir sagt Danke, Rosa.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e077",
+"text": "Amir ist sehr freundlich.",
+"heard": "Amir ist sehr freundlich.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e087",
+"text": "Der neue Ehrenamtliche ist sympathisch.",
+"heard": "Der neue Ehrenamtliche ist sympathisch.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e097",
+"text": "In Wien sagt Hannah „Servus“.",
+"heard": "In Wien sagt Hannah Servus.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e107",
+"text": "Amir verabschiedet sich von jedem Gast an der Tür.",
+"heard": "Amir verabschiedet sich von jedem Gast an der Tür.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e117",
+"text": "Lilli winkt Amir durch das Fenster.",
+"heard": "lilly winkt amir durch das fenster",
+"wer": 0.167
+},
+{
+"model": "judge",
+"id": "de_t1e127",
+"text": "Rosa begrüßt jeden Gast persönlich.",
+"heard": "Rosa begrüßt jeden Gast persönlich.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e137",
+"text": "Herr Günter nickt Amir freundlich zu.",
+"heard": "Herr Günther nickt an mir freundlich zu.",
+"wer": 0.5
+},
+{
+"model": "judge",
+"id": "de_t1e147",
+"text": "Der neue Besucher wirkt am Anfang etwas distanziert.",
+"heard": "Der neue Besucher wirkt am Anfang etwas distanziert.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e157",
+"text": "Am Telefon ist der Mann vom Amt heute kurz angebunden.",
+"heard": "Am Telefon ist der Mann vom Amt heute kurz angebunden.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e167",
+"text": "Hannah begrüßt Tom überschwänglich mit drei Küssen.",
+"heard": "Hannah begrüßt Tom überschwänglich mit drei Küssen.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1x000",
+"text": "Hallo, Amir! Guten Morgen!",
+"heard": "Hallo Amir, guten Morgen.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1x005",
+"text": "Guten Tag, Frau Brandl! Wie geht es Ihnen?",
+"heard": "Guten Tag, Frau Brandl. Wie geht es Ihnen?",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1x010",
+"text": "Auf Wiedersehen, Amir!",
+"heard": "Auf Wiedersehen, Amir.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1x015",
+"text": "Am Morgen sagt er „Guten Morgen“ und gibt Rosa die Hand.",
+"heard": "Am Morgen sagt er Guten Morgen und gibt Rosa die Hand.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1x020",
+"text": "Rosa sagt: „Gute Nacht, Amir!“",
+"heard": "Rosa sagt, gute Nacht Amir.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e029",
+"text": "Amir sagt: „Guten Tag, Frau Brandl!“",
+"heard": "Amir sagt Guten Tag, Frau Brandl.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e039",
+"text": "Rosa sagt: „Bis morgen, Amir!“",
+"heard": "Rosa sagt, bis morgen am Mir.",
+"wer": 0.4
+},
+{
+"model": "judge",
+"id": "de_t1e049",
+"text": "„Du“ ist eine Anrede.",
+"heard": "Du ist eine Anrede.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e059",
+"text": "Der Morgen ist schön.",
+"heard": "Der Morgen ist schön.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e069",
+"text": "Rosa sagt: „Tee? Bitte!“",
+"heard": "Rosa sagt T, bitte.",
+"wer": 0.25
+},
+{
+"model": "judge",
+"id": "de_t1e079",
+"text": "Rosa findet Amir nett.",
+"heard": "Rosa findet Amir nett.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e089",
+"text": "Heute kommt viel Besuch in den Treffpunkt.",
+"heard": "Heute kommt viel Besuch in den Treffpunkt.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e099",
+"text": "Im Treffpunkt duzen sich fast alle Ehrenamtlichen.",
+"heard": "Im Treffpunkt duzen sich fast alle Ehrenamtlichen.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e109",
+"text": "Amir spricht eine Besucherin freundlich an.",
+"heard": "Amir spricht eine Besucherin freundlich an.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e119",
+"text": "Der Abschied am Abend dauert lange.",
+"heard": "Der Abschied am Abend dauert lange.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e129",
+"text": "Zur Begrüßung gibt es Tee.",
+"heard": "Zur Begrüßung gibt es T.",
+"wer": 0.2
+},
+{
+"model": "judge",
+"id": "de_t1e139",
+"text": "Beim Tee macht Amir ein bisschen Smalltalk.",
+"heard": "Beim Tee macht Amir ein bisschen Smalltalk.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e149",
+"text": "Das Schreiben aus dem Rathaus klingt sehr förmlich.",
+"heard": "Das Schreiben aus dem Rathaus klingt sehr förmlich.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e159",
+"text": "Vom Fahrrad aus winkt Petra Rosa kurz zu.",
+"heard": "Vom Fahrrad aus winkt Petra Rosa kurz zu.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e169",
+"text": "Rosa fragt: „Wie geht's, Amir?“",
+"heard": "Rosa fragt, wie geht's Amir?",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1x001",
+"text": "Guten Morgen, Rosa! Wie geht's?",
+"heard": "Guten Morgen, Rosa. Wie geht's?",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1x006",
+"text": "Guten Tag! Danke, gut. Und Ihnen?",
+"heard": "Guten Tag. Danke. Gut. Und Ihnen?",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1x011",
+"text": "Auf Wiedersehen! Schönes Wochenende!",
+"heard": "Auf Wiedersehen. Schönes Wochenende.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1x016",
+"text": "Viele Leute kommen. Amir ist freundlich und sagt „Guten Tag“.",
+"heard": "Viele Leute kommen. Amir ist freundlich und sagt guten Tag.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1x021",
+"text": "Amir ist müde, aber froh.",
+"heard": "Amir ist müde, aber froh.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e031",
+"text": "Rosa sagt: „Guten Abend, Klaus!“",
+"heard": "Rosa sagt, guten Abend, Klaus.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e041",
+"text": "Amir ruft: „Bis später!“",
+"heard": "Amir ruft. Bis später.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e051",
+"text": "Rosa gibt Amir die Hand.",
+"heard": "Rosa gibt Amir die Hand.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e061",
+"text": "Der Tag ist lang.",
+"heard": "Der Tag ist lang.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e071",
+"text": "Die Hand ist warm.",
+"heard": "Die Hand ist warm.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e081",
+"text": "Amir bedankt sich bei Rosa für den Tee.",
+"heard": "Amir bedankt sich bei Rosa für den Tee.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e091",
+"text": "Rosa grüßt den Nachbarn am Fenster.",
+"heard": "Rosa grüßt den Nachbarn am Fenster.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e101",
+"text": "Amir siezt die ältere Dame höflich.",
+"heard": "Amir sieht die ältere Dame höflich.",
+"wer": 0.167
+},
+{
+"model": "judge",
+"id": "de_t1e111",
+"text": "Rosa findet, dass Amir sehr höflich ist.",
+"heard": "Rosa findet, dass Amir sehr höflich ist.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e121",
+"text": "Rosa umarmt ihre alte Freundin.",
+"heard": "Rosa umarmt ihre alte Freundin.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e131",
+"text": "Rosa begrüßt Amir am ersten Tag herzlich.",
+"heard": "Rosa begrüßt Amir am ersten Tag herzlich.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e141",
+"text": "Nach dem ersten Arbeitstag bietet Rosa Amir das Du an.",
+"heard": "Nach dem ersten Arbeitstag bietet Rosa Amir das Du an.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e151",
+"text": "Amir und Malik kennen sich nur flüchtig von der Uni.",
+"heard": "Amir und Malik kennen sich nur flüchtig von der Uni.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e161",
+"text": "Im Kurs geht es auch um die Umgangsformen im Büro.",
+"heard": "Im Kurs geht es auch um die Umgangsformen im Büro.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e171",
+"text": "Amir sagt: „Gut! Und dir?“",
+"heard": "Amir sagt gut und dir?",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1x002",
+"text": "Mir geht's gut, danke. Und dir?",
+"heard": "Mir geht's gut. Danke. Und dir?",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1x007",
+"text": "Auch gut, danke!",
+"heard": "Auch gut. Danke.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1x012",
+"text": "Tschüss, Amir! Bis morgen!",
+"heard": "Tschüss Amir, bis morgen.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1x017",
+"text": "Ein Mann sagt nur „Moin!“. Amir lacht: „Moin!“",
+"heard": "Ein Mann sagt nur Moin. Amir lacht Moin.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e023",
+"text": "Rosa sagt: „Hallo, Amir!“",
+"heard": "Rosa sagt Hallo Amir.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e033",
+"text": "Amir sagt: „Auf Wiedersehen!“",
+"heard": "Amir sagt, auf Wiedersehen.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e043",
+"text": "Rosa winkt: „Bis bald!“",
+"heard": "Rosa winkt, bis bald.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e053",
+"text": "Klaus sagt: „Es geht so.“",
+"heard": "Klaus sagt es geht so.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e063",
+"text": "Der Abend im Treffpunkt ist ruhig.",
+"heard": "Der Abend im Treffpunkt ist ruhig.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e073",
+"text": "Rosa lacht herzlich.",
+"heard": "Rosa lacht herzlich.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e083",
+"text": "Rosa legt auf: „Auf Wiederhören!“",
+"heard": "Rosa legt auf. Auf Wiederhören.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e093",
+"text": "„Sie“ ist formell, „du“ nicht.",
+"heard": "sie ist formell du nicht",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e103",
+"text": "Am Ende sagt Amir: „Schönen Tag noch!“",
+"heard": "Am Ende sagt Amir, schönen Tag noch.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e113",
+"text": "Ohne Gruß wegzugehen ist unhöflich.",
+"heard": "Ohne Gruß wegzugehen ist unhöflich.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e123",
+"text": "„Meld dich mal!“, sagt Rosa zum Abschied.",
+"heard": "Meld dich mal, sagt Rosa zum Abschied.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e133",
+"text": "Nach einer Woche ist Amir der Ort schon vertraut.",
+"heard": "Nach einer Woche ist Amir der Ort schon vertraut.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e143",
+"text": "Ein Jugendlicher ruft beim Rausgehen „Tschau!“.",
+"heard": "Ein Jugendlicher ruft beim rausgehen Tschau.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e153",
+"text": "Beim Kaffee kommt Amir mit einem älteren Herrn ins Gespräch.",
+"heard": "Beim Kaffee kommt Amir mit einem älteren Herrn ins Gespräch.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e163",
+"text": "„Wie geht's?“ ist oft nur eine Floskel.",
+"heard": "Wie geht's ist oft nur eine Floskel.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e173",
+"text": "Amir fragt Herrn Günter: „Und Ihnen?“",
+"heard": "Amir fragt Herrn Günther. Und Ihnen?",
+"wer": 0.167
+}
+]

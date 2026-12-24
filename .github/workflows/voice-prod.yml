@@ -1,7 +1,8 @@
 # Sprich-Stimme, Г6 (заготовка 23.12): боевая озвучка сайта новым голосом (клон Qwen3-TTS 0.6B Base, образцы tools/voice/g3_ref/v2) на 20 машинах.
 # Сайт НЕ меняется: итог — артефакт prod-<язык> (папка-зеркало words/audio + сводки). Замена mp3 на сайте — только после «да» преподавателя.
 # Запуск: изменение tools/voice/prod_run.txt в ветке voice-check; первая строка — «язык части [themes|lex|ex|all] [темы|-] [образцы]», например: «de 20», «de 20 themes 1-5», «en 20 lex», «de 20 ex», «de 20 all - v3».
-#   24.12: шестое поле — «jdot»: отдельные слова с точкой и судьёй Whisper (до 5 дублей; DE: turbo 164 против 155 из 169 свежих слов), например «de 20 lex - v4 jdot». EN — без него.
+#   24.12: шестое поле — jdot (слова: точка + судья Whisper, до 5 дублей; DE turbo 244 против 235 из 259 свежих слов), jphr (судья у фраз; тема 1: EN 57 против 55 из 67 без ошибок, DE 71 против 68 из 79),
+#   jall — оба. Рекомендация: DE — «… v4 jall», EN — «… v4 jphr».
 # Данные сайта (темы, словарь, ex/, транскрипции) — из main (24.12: «Розморозка» с папкой ex/ — только в main); инструменты tools/voice — из voice-check.
 name: Голос — боевая озвучка (новый голос, без записи на сайт)
 on:
@@ -108,7 +109,12 @@ jobs:
           TQDM_DISABLE: "1"
           TAKES: "3"
         run: |
-          if [ "${{ needs.plan.outputs.words }}" = "jdot" ]; then export DOT=qwen_cl JUDGE2=words TAKES_W=5; else export DOT=""; fi
+          case "${{ needs.plan.outputs.words }}" in
+            jdot) export DOT=qwen_cl JUDGE2=words TAKES_W=5 ;;        # слова: точка + судья, до 5 дублей
+            jphr) export DOT="" JUDGE2=phrases ;;                      # фразы: судья Whisper (EN «I am» вместо «I'm», имена)
+            jall) export DOT=qwen_cl JUDGE2=whisper TAKES_W=5 ;;      # и то и другое (DE: слова и фразы)
+            *) export DOT="" ;;
+          esac
           P=/tmp/plan/part_$(printf %02d ${{ matrix.part }}).json
           python3 -c "import json,sys;L=json.load(open('$P'));[json.dump([x[:4] for x in L[i:i+20]],open(f'/tmp/c{i//20:04d}.json','w'),ensure_ascii=False) for i in range(0,len(L),20)]"
           # время машины ограничено (6 ч): за 20 мин до конца — останавливаемся, готовое уходит в артефакт; недоделанное — следующим запуском
