@@ -1,0 +1,2192 @@
+{
+"g3-aq_de_new": {
+"n": 15,
+"rise_ge2": 1,
+"fall_lt0": 14,
+"whisper_q": 12,
+"wer": 0.023,
+"no_err": 13,
+"takes": 2.73,
+"synth_s": 102.6,
+"rise_med": -5.9,
+"rows": [
+{
+"id": "de_aq00",
+"text": "Gehört dir ein Laptop, oder teilt ihr einen?",
+"rise": -6.0,
+"q": true,
+"heard": "Gehört ihr ein Laptop oder teilt ihr einen?",
+"wer": 0.125,
+"takes": 3,
+"synth_s": 104.1,
+"rises": null
+},
+{
+"id": "de_aq01",
+"text": "Kaufst du Kleidung lieber im Laden oder online?",
+"rise": -7.5,
+"q": true,
+"heard": "Kaufst du Kleidung lieber im Laden oder online?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 111.8,
+"rises": null
+},
+{
+"id": "de_aq02",
+"text": "Sitzt du im Café lieber drinnen oder draußen?",
+"rise": -7.8,
+"q": true,
+"heard": "Sitzt du im Café lieber drinnen oder draußen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 109.3,
+"rises": null
+},
+{
+"id": "de_aq03",
+"text": "Und „Deutsch“ – groß oder klein?",
+"rise": -3.5,
+"q": false,
+"heard": "und Deutsch groß oder klein.",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 78.7,
+"rises": null
+},
+{
+"id": "de_aq04",
+"text": "Das ewige Dilemma aller Übersetzer: präzise oder schön übersetzen?",
+"rise": -5.2,
+"q": false,
+"heard": "Das ewige Dilemma aller Übersetzer. Präzise oder schön übersetzen.",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 146.7,
+"rises": null
+},
+{
+"id": "de_aq05",
+"text": "Bist du Vegetarierin oder Veganerin?",
+"rise": 12.8,
+"q": true,
+"heard": "Bist du Vegetarierin oder Veganerin?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 106.7,
+"rises": null
+},
+{
+"id": "de_aq06",
+"text": "Bezahlt ihr im Café mit Freunden zusammen oder getrennt, wenn die Rechnung kommt?",
+"rise": -5.7,
+"q": false,
+"heard": "Bezahlt ihr im Café mit Freunden zusammen oder getrennt, wenn die Rechnung kommt.",
+"wer": 0.0,
+"takes": 1,
+"synth_s": 39.9,
+"rises": null
+},
+{
+"id": "de_aq07",
+"text": "Kommt bei euch ein Weihnachtsmann, oder bringt jemand anderes die Geschenke?",
+"rise": -7.7,
+"q": true,
+"heard": "Kommt bei euch ein Weihnachtsmann oder bringt jemand anderes die Geschenke?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 119.2,
+"rises": null
+},
+{
+"id": "de_aq08",
+"text": "Was ist das? Grausamkeit oder Gedankenlosigkeit?",
+"rise": -1.0,
+"q": true,
+"heard": "Was ist das? Grausamkeit oder Gedankenlosigkeit?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 111.9,
+"rises": null
+},
+{
+"id": "de_aq09",
+"text": "Was ist sinnvoller: das Gerät im Stand-by zu lassen oder es ganz auszuschalten?",
+"rise": -5.8,
+"q": true,
+"heard": "Was ist sinnvoller, das Gerät im Stand beizulassen oder es ganz auszuschalten?",
+"wer": 0.214,
+"takes": 3,
+"synth_s": 137.0,
+"rises": null
+},
+{
+"id": "de_aq10",
+"text": "Was tragen die Leute bei deiner Arbeit: Hemd, Bluse oder T-Shirt?",
+"rise": -7.8,
+"q": true,
+"heard": "Was tragen die Leute bei deiner Arbeit? Hemd, Bluse oder T-Shirt?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 118.6,
+"rises": null
+},
+{
+"id": "de_aq11",
+"text": "Hast du einen eigenen Laptop, oder musst du dir einen mit anderen teilen?",
+"rise": -5.9,
+"q": true,
+"heard": "Hast du einen eigenen Laptop oder musst du dir einen mit anderen teilen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 123.5,
+"rises": null
+},
+{
+"id": "de_aq12",
+"text": "Was ist wichtiger: wirtschaftliche Entwicklung oder Umweltschutz?",
+"rise": -7.1,
+"q": true,
+"heard": "Was ist wichtiger? Wirtschaftliche Entwicklung oder Umweltschutz?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 112.1,
+"rises": null
+},
+{
+"id": "de_aq13",
+"text": "Was kostet das Kilo Äpfel? Sind die süß oder sauer?",
+"rise": -1.9,
+"q": true,
+"heard": "Was kostet das Kilo Äpfel? Sind die süß oder sauer?",
+"wer": 0.0,
+"takes": 1,
+"synth_s": 32.6,
+"rises": null
+},
+{
+"id": "de_aq14",
+"text": "Ist das ein Süßwasser- oder ein Salzwasserfisch?",
+"rise": -6.1,
+"q": true,
+"heard": "Ist das ein Süßwasser oder ein Salzwasserfisch?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 87.2,
+"rises": null
+}
+]
+},
+"g3-aq_de_old": {
+"n": 15,
+"rise_ge2": 7,
+"fall_lt0": 8,
+"whisper_q": 13,
+"wer": 0.025,
+"no_err": 13,
+"takes": 3.0,
+"synth_s": 101.8,
+"rise_med": -4.4,
+"rows": [
+{
+"id": "de_aq00",
+"text": "Gehört dir ein Laptop, oder teilt ihr einen?",
+"rise": -7.4,
+"q": false,
+"heard": "Gehört dir ein Laptop oder teilt ihr einen.",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 93.0,
+"rises": [
+-4.0,
+-3.3,
+-7.4
+]
+},
+{
+"id": "de_aq01",
+"text": "Kaufst du Kleidung lieber im Laden oder online?",
+"rise": 8.5,
+"q": true,
+"heard": "Kaufst du Kleidung lieber im Laden oder online?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 93.1,
+"rises": [
+-5.0,
+8.5,
+-4.1
+]
+},
+{
+"id": "de_aq02",
+"text": "Sitzt du im Café lieber drinnen oder draußen?",
+"rise": 4.3,
+"q": true,
+"heard": "Sitzt du im Café lieber drinnen oder draußen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 79.4,
+"rises": [
+-5.3,
+2.7,
+4.3
+]
+},
+{
+"id": "de_aq03",
+"text": "Und „Deutsch“ – groß oder klein?",
+"rise": 6.2,
+"q": true,
+"heard": "Und Deutsch, groß oder klein?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 71.3,
+"rises": [
+-5.4,
+4.1,
+6.2
+]
+},
+{
+"id": "de_aq04",
+"text": "Das ewige Dilemma aller Übersetzer: präzise oder schön übersetzen?",
+"rise": -7.5,
+"q": false,
+"heard": "Das ewige Dilemma aller Übersetzer präzise oder schön übersetzen.",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 122.7,
+"rises": [
+-7.5,
+-9.5,
+-9.2
+]
+},
+{
+"id": "de_aq05",
+"text": "Bist du Vegetarierin oder Veganerin?",
+"rise": 8.5,
+"q": true,
+"heard": "Bist du Vegetarierin oder Veganerin?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 82.2,
+"rises": [
+-8.0,
+8.5,
+2.2
+]
+},
+{
+"id": "de_aq06",
+"text": "Bezahlt ihr im Café mit Freunden zusammen oder getrennt, wenn die Rechnung kommt?",
+"rise": -6.6,
+"q": true,
+"heard": "Bezahlt ihr im Café mit Freunden zusammen oder getrennt, wenn die Rechnung kommt?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 119.6,
+"rises": [
+-6.6,
+-5.6,
+-8.6
+]
+},
+{
+"id": "de_aq07",
+"text": "Kommt bei euch ein Weihnachtsmann, oder bringt jemand anderes die Geschenke?",
+"rise": -8.7,
+"q": true,
+"heard": "Kommt bei euch ein Weihnachtsmann oder bringt jemand anderes die Geschenke?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 109.8,
+"rises": [
+-7.3,
+-8.7,
+-7.9
+]
+},
+{
+"id": "de_aq08",
+"text": "Was ist das? Grausamkeit oder Gedankenlosigkeit?",
+"rise": 6.5,
+"q": true,
+"heard": "Was ist das? Grausamkeit oder Gedankenglosigkeit?",
+"wer": 0.167,
+"takes": 3,
+"synth_s": 92.4,
+"rises": [
+-4.6,
+6.5,
+-7.5
+]
+},
+{
+"id": "de_aq09",
+"text": "Was ist sinnvoller: das Gerät im Stand-by zu lassen oder es ganz auszuschalten?",
+"rise": -5.9,
+"q": true,
+"heard": "Was ist sinnvoller, das Gerät im Stand beizulassen oder es ganz auszuschalten?",
+"wer": 0.214,
+"takes": 3,
+"synth_s": 135.6,
+"rises": [
+-8.8,
+-5.9,
+-4.8
+]
+},
+{
+"id": "de_aq10",
+"text": "Was tragen die Leute bei deiner Arbeit: Hemd, Bluse oder T-Shirt?",
+"rise": -5.8,
+"q": true,
+"heard": "Was tragen die Leute bei Deiner Arbeit? Hemd, Bluse oder T-Shirt?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 135.3,
+"rises": [
+-5.8,
+-2.9,
+-6.9
+]
+},
+{
+"id": "de_aq11",
+"text": "Hast du einen eigenen Laptop, oder musst du dir einen mit anderen teilen?",
+"rise": 15.8,
+"q": true,
+"heard": "Hast du einen eigenen Laptop oder musst du dir einen mit anderen teilen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 114.6,
+"rises": [
+15.8,
+-4.8,
+5.8
+]
+},
+{
+"id": "de_aq12",
+"text": "Was ist wichtiger: wirtschaftliche Entwicklung oder Umweltschutz?",
+"rise": -6.2,
+"q": true,
+"heard": "Was ist wichtiger, wirtschaftliche Entwicklung oder Umweltschutz?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 94.3,
+"rises": [
+-7.5,
+-8.2,
+-6.2
+]
+},
+{
+"id": "de_aq13",
+"text": "Was kostet das Kilo Äpfel? Sind die süß oder sauer?",
+"rise": 6.3,
+"q": true,
+"heard": "Was kostet das Kilo Äpfel? Sind die süß oder sauer?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 91.6,
+"rises": [
+-7.4,
+6.3,
+5.4
+]
+},
+{
+"id": "de_aq14",
+"text": "Ist das ein Süßwasser- oder ein Salzwasserfisch?",
+"rise": -4.4,
+"q": true,
+"heard": "Ist das ein Süßwasser oder ein Salzwasserfisch?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 92.3,
+"rises": [
+-4.4,
+-5.5,
+-5.8
+]
+}
+]
+},
+"g3-aq_en_new": {
+"n": 15,
+"rise_ge2": 3,
+"fall_lt0": 11,
+"whisper_q": 11,
+"wer": 0.0,
+"no_err": 15,
+"takes": 3.0,
+"synth_s": 94.6,
+"rise_med": -2.8,
+"rows": [
+{
+"id": "en_aq00",
+"text": "Is sugar cane a fruit or a vegetable?",
+"rise": -5.3,
+"q": true,
+"heard": "Is sugar cane a fruit or a vegetable?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 103.2,
+"rises": null
+},
+{
+"id": "en_aq01",
+"text": "Are you an extrovert or an introvert?",
+"rise": -3.9,
+"q": true,
+"heard": "Are you an extrovert or an introvert?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 91.9,
+"rises": null
+},
+{
+"id": "en_aq02",
+"text": "Do you prefer Belgian or German beer?",
+"rise": -1.7,
+"q": true,
+"heard": "Do you prefer Belgian or German beer?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 81.0,
+"rises": null
+},
+{
+"id": "en_aq03",
+"text": "Is a tomato a fruit or a vegetable?",
+"rise": -2.8,
+"q": true,
+"heard": "Is a tomato a fruit or a vegetable?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 75.0,
+"rises": null
+},
+{
+"id": "en_aq04",
+"text": "Is she innocent, or just shameless?",
+"rise": -7.2,
+"q": true,
+"heard": "Is she innocent or just shameless?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 96.7,
+"rises": null
+},
+{
+"id": "en_aq05",
+"text": "capital or small?",
+"rise": -5.0,
+"q": false,
+"heard": "capital or small.",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 84.0,
+"rises": null
+},
+{
+"id": "en_aq06",
+"text": "Are newts and salamanders amphibians or reptiles?",
+"rise": -6.3,
+"q": false,
+"heard": "are newts and salamanders, amphibians, or reptiles.",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 114.4,
+"rises": null
+},
+{
+"id": "en_aq07",
+"text": "Is this a stallion or a mare?",
+"rise": 1.4,
+"q": true,
+"heard": "Is this a stallion or a mare?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 96.0,
+"rises": null
+},
+{
+"id": "en_aq08",
+"text": "A tablespoon or a teaspoon?",
+"rise": -0.3,
+"q": false,
+"heard": "a tablespoon or a teaspoon.",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 78.2,
+"rises": null
+},
+{
+"id": "en_aq09",
+"text": "Which type of rice do you prefer: brown, white, or basmati?",
+"rise": -2.7,
+"q": true,
+"heard": "Which type of rice do you prefer? Brown, white, or basmati?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 142.3,
+"rises": null
+},
+{
+"id": "en_aq10",
+"text": "The first letter — capital or small?",
+"rise": -12.2,
+"q": false,
+"heard": "The first letter, capital or small.",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 112.1,
+"rises": null
+},
+{
+"id": "en_aq11",
+"text": "Is this a one-way or a round-trip ticket?",
+"rise": 5.6,
+"q": true,
+"heard": "Is this a one-way or a round trip ticket?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 102.1,
+"rises": null
+},
+{
+"id": "en_aq12",
+"text": "Have you got any brothers or sisters?",
+"rise": 5.7,
+"q": true,
+"heard": "Have you got any brothers or sisters?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 92.4,
+"rises": null
+},
+{
+"id": "en_aq13",
+"text": "Is it a butterfly or a moth?",
+"rise": -4.0,
+"q": true,
+"heard": "Is it a butterfly or a moth?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 79.6,
+"rises": null
+},
+{
+"id": "en_aq14",
+"text": "Do you play football or rugby?",
+"rise": 4.1,
+"q": true,
+"heard": "Do you play football or rugby?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 70.2,
+"rises": null
+}
+]
+},
+"g3-aq_en_old": {
+"n": 15,
+"rise_ge2": 5,
+"fall_lt0": 9,
+"whisper_q": 11,
+"wer": 0.01,
+"no_err": 14,
+"takes": 3.0,
+"synth_s": 107.4,
+"rise_med": -3.5,
+"rows": [
+{
+"id": "en_aq00",
+"text": "Is sugar cane a fruit or a vegetable?",
+"rise": -7.0,
+"q": true,
+"heard": "Is sugar cane a fruit or a vegetable?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 119.6,
+"rises": [
+-5.8,
+-7.3,
+-7.0
+]
+},
+{
+"id": "en_aq01",
+"text": "Are you an extrovert or an introvert?",
+"rise": 0.8,
+"q": true,
+"heard": "Are you an extrovert or an introvert?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 102.9,
+"rises": [
+-8.0,
+0.8,
+-6.2
+]
+},
+{
+"id": "en_aq02",
+"text": "Do you prefer Belgian or German beer?",
+"rise": 3.1,
+"q": true,
+"heard": "Do you prefer Belgian or German beer?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 115.9,
+"rises": [
+3.1,
+-3.7,
+6.2
+]
+},
+{
+"id": "en_aq03",
+"text": "Is a tomato a fruit or a vegetable?",
+"rise": -4.8,
+"q": true,
+"heard": "Is a tomato a fruit or a vegetable?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 82.9,
+"rises": [
+-4.8,
+-6.6,
+-3.7
+]
+},
+{
+"id": "en_aq04",
+"text": "Is she innocent, or just shameless?",
+"rise": -3.5,
+"q": true,
+"heard": "Is she innocent or just shameless?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 80.2,
+"rises": [
+-5.7,
+-5.3,
+-3.5
+]
+},
+{
+"id": "en_aq05",
+"text": "capital or small?",
+"rise": -6.1,
+"q": false,
+"heard": "capital or small.",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 83.9,
+"rises": [
+-4.6,
+-6.1,
+-9.5
+]
+},
+{
+"id": "en_aq06",
+"text": "Are newts and salamanders amphibians or reptiles?",
+"rise": -5.5,
+"q": false,
+"heard": "are nutes and salamanders amphibians or reptiles.",
+"wer": 0.143,
+"takes": 3,
+"synth_s": 140.7,
+"rises": [
+-5.5,
+-4.6,
+-2.7
+]
+},
+{
+"id": "en_aq07",
+"text": "Is this a stallion or a mare?",
+"rise": -6.2,
+"q": true,
+"heard": "Is this a stallion or a mare?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 113.0,
+"rises": [
+-5.1,
+-3.7,
+-6.2
+]
+},
+{
+"id": "en_aq08",
+"text": "A tablespoon or a teaspoon?",
+"rise": -7.7,
+"q": false,
+"heard": "a tablespoon or a teaspoon.",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 99.6,
+"rises": [
+-3.0,
+-2.0,
+-7.7
+]
+},
+{
+"id": "en_aq09",
+"text": "Which type of rice do you prefer: brown, white, or basmati?",
+"rise": -5.0,
+"q": true,
+"heard": "Which type of rice do you prefer, brown, white, or basmati?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 155.3,
+"rises": [
+-5.0,
+-3.5,
+-8.9
+]
+},
+{
+"id": "en_aq10",
+"text": "The first letter — capital or small?",
+"rise": -2.9,
+"q": false,
+"heard": "The first letter, capital or small.",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 127.9,
+"rises": [
+-2.9,
+-17.0,
+-2.1
+]
+},
+{
+"id": "en_aq11",
+"text": "Is this a one-way or a round-trip ticket?",
+"rise": 3.6,
+"q": true,
+"heard": "Is this a one-way or a round trip ticket?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 118.3,
+"rises": [
+3.6,
+1.1,
+-3.1
+]
+},
+{
+"id": "en_aq12",
+"text": "Have you got any brothers or sisters?",
+"rise": 4.7,
+"q": true,
+"heard": "Have you got any brothers or sisters?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 96.3,
+"rises": [
+4.7,
+8.2,
+3.8
+]
+},
+{
+"id": "en_aq13",
+"text": "Is it a butterfly or a moth?",
+"rise": 8.5,
+"q": true,
+"heard": "Is it a butterfly or a moth?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 98.3,
+"rises": [
+8.5,
+-3.2,
+7.7
+]
+},
+{
+"id": "en_aq14",
+"text": "Do you play football or rugby?",
+"rise": 7.3,
+"q": true,
+"heard": "Do you play football or rugby?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 76.6,
+"rises": [
+-0.8,
+7.3,
+-5.7
+]
+}
+]
+},
+"g3-yq_de": {
+"n": 30,
+"rise_ge2": 29,
+"fall_lt0": 1,
+"whisper_q": 30,
+"wer": 0.01,
+"no_err": 28,
+"takes": 2.6,
+"synth_s": 94.6,
+"rise_med": 7.3,
+"rows": [
+{
+"id": "de_yq00",
+"text": "Kannst du mir das bitte übersetzen?",
+"rise": 9.8,
+"q": true,
+"heard": "Kannst du mir das bitte übersetzen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 86.3,
+"rises": [
+9.8,
+3.3,
+6.7
+]
+},
+{
+"id": "de_yq01",
+"text": "Sind Sie allergisch auf irgendwelche Nahrungsmittel?",
+"rise": 8.1,
+"q": true,
+"heard": "Sind sie allergisch auf irgendwelche Nahrungsmittel?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 120.3,
+"rises": [
+8.1,
+7.8,
+7.7
+]
+},
+{
+"id": "de_yq02",
+"text": "Braucht jemand von euch ärztliche Hilfe?",
+"rise": 5.3,
+"q": true,
+"heard": "Braucht jemand von euch ärztliche Hilfe?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 127.4,
+"rises": [
+5.3,
+-4.8,
+7.2
+]
+},
+{
+"id": "de_yq03",
+"text": "Holen wir uns schnell etwas an der Theke?",
+"rise": 4.5,
+"q": true,
+"heard": "Holen wir uns schnell etwas an der Theke?",
+"wer": 0.0,
+"takes": 1,
+"synth_s": 32.2,
+"rises": [
+4.5
+]
+},
+{
+"id": "de_yq04",
+"text": "Können Sie mich an der Bibliothek absetzen?",
+"rise": 11.3,
+"q": true,
+"heard": "Können Sie mich an der Bibliothek absetzen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 110.1,
+"rises": [
+11.3,
+12.0,
+6.7
+]
+},
+{
+"id": "de_yq05",
+"text": "Sind Gnus schneller als Zebras?",
+"rise": 9.0,
+"q": true,
+"heard": "Sind Knuss schneller als Zebras?",
+"wer": 0.2,
+"takes": 3,
+"synth_s": 103.5,
+"rises": [
+0.7,
+9.0,
+2.9
+]
+},
+{
+"id": "de_yq06",
+"text": "Kannst du das Ladekabel geben?",
+"rise": 11.8,
+"q": true,
+"heard": "Kannst du das Ladekabel geben?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 92.0,
+"rises": [
+11.8,
+2.0,
+11.2
+]
+},
+{
+"id": "de_yq07",
+"text": "Hast du den Vertrag schon unterzeichnet?",
+"rise": 8.6,
+"q": true,
+"heard": "Hast du den Vertrag schon unterzeichnet?",
+"wer": 0.0,
+"takes": 2,
+"synth_s": 62.1,
+"rises": [
+5.8,
+8.6
+]
+},
+{
+"id": "de_yq08",
+"text": "Darf ich Ihnen Wasser einschenken?",
+"rise": 2.5,
+"q": true,
+"heard": "Darf ich Ihnen Wasser einschenken?",
+"wer": 0.0,
+"takes": 2,
+"synth_s": 59.7,
+"rises": [
+2.6,
+2.5
+]
+},
+{
+"id": "de_yq09",
+"text": "Mochtest du als Kind Spinat?",
+"rise": 3.5,
+"q": true,
+"heard": "Mochtest du als Kind Spinat?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 99.5,
+"rises": [
+3.5,
+7.2,
+7.2
+]
+},
+{
+"id": "de_yq10",
+"text": "Wäre es möglich, den Termin auf nächste Woche zu verlegen?",
+"rise": 5.5,
+"q": true,
+"heard": "Wäre es möglich, den Termin auf nächste Woche zu verlegen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 125.3,
+"rises": [
+-4.4,
+5.5,
+-4.2
+]
+},
+{
+"id": "de_yq11",
+"text": "Glauben Sie denjenigen, die viel reden?",
+"rise": 7.9,
+"q": true,
+"heard": "Glauben Sie denjenigen, die viel reden?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 109.6,
+"rises": [
+7.9,
+4.3,
+9.4
+]
+},
+{
+"id": "de_yq12",
+"text": "Reichst du mir mal den Brotkorb?",
+"rise": 6.5,
+"q": true,
+"heard": "Reichst du mir mal den Brotkorb?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 98.4,
+"rises": [
+9.0,
+4.3,
+6.5
+]
+},
+{
+"id": "de_yq13",
+"text": "Ist der Tod die einzige Befreiung?",
+"rise": 12.3,
+"q": true,
+"heard": "Ist der Tod die einzige Befreiung?",
+"wer": 0.0,
+"takes": 1,
+"synth_s": 39.2,
+"rises": [
+12.3
+]
+},
+{
+"id": "de_yq14",
+"text": "Hat sich Tom den neuen Pass ausstellen lassen?",
+"rise": 7.7,
+"q": true,
+"heard": "Hat sich Tom den neuen Pass ausstellen lassen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 108.2,
+"rises": [
+7.0,
+7.7,
+4.7
+]
+},
+{
+"id": "de_yq15",
+"text": "Darf ich die Hose anprobieren?",
+"rise": 7.4,
+"q": true,
+"heard": "Darf ich die Hose anprobieren?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 97.1,
+"rises": [
+9.9,
+8.3,
+7.4
+]
+},
+{
+"id": "de_yq16",
+"text": "Gibt es ein anderes Wort für „Synonym“?",
+"rise": -7.7,
+"q": true,
+"heard": "Gibt es ein anderes Wort für Synonym?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 127.0,
+"rises": [
+-10.3,
+-8.6,
+-7.7
+]
+},
+{
+"id": "de_yq17",
+"text": "Liest du regelmäßig in der Bibel?",
+"rise": 10.1,
+"q": true,
+"heard": "Liest du regelmäßig in der Bibel?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 99.1,
+"rises": [
+9.0,
+12.1,
+10.1
+]
+},
+{
+"id": "de_yq18",
+"text": "Ist Papa in der Küche?",
+"rise": 10.0,
+"q": true,
+"heard": "Ist Papa in der Küche?",
+"wer": 0.0,
+"takes": 1,
+"synth_s": 29.2,
+"rises": [
+10.0
+]
+},
+{
+"id": "de_yq19",
+"text": "Hast du Großvaters Rollstuhl gesehen?",
+"rise": 7.3,
+"q": true,
+"heard": "Hast du Großvaters Rollstuhl gesehen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 94.7,
+"rises": [
+7.3,
+7.1,
+1.7
+]
+},
+{
+"id": "de_yq20",
+"text": "Gibt es Insekten ohne Fühler?",
+"rise": 7.0,
+"q": true,
+"heard": "Gibt es Insekten ohne Fühler?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 99.6,
+"rises": [
+2.3,
+-12.3,
+7.0
+]
+},
+{
+"id": "de_yq21",
+"text": "Ich mag den Namen „Bella“; er bedeutet „schön“, nicht wahr?",
+"rise": 9.8,
+"q": true,
+"heard": "Ich mag den Namen Bella. Er bedeutet schön, nicht wahr?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 139.0,
+"rises": [
+-3.6,
+9.8,
+-3.5
+]
+},
+{
+"id": "de_yq22",
+"text": "Sollte der Staat die Lebensmittelpreise regulieren?",
+"rise": 6.9,
+"q": true,
+"heard": "Sollte der Staat die Lebensmittelpreise regulieren?",
+"wer": 0.0,
+"takes": 1,
+"synth_s": 42.2,
+"rises": [
+6.9
+]
+},
+{
+"id": "de_yq23",
+"text": "Vielleicht muss man einfach achtsam sein?",
+"rise": 9.5,
+"q": true,
+"heard": "Vielleicht muss man einfach achtsam sein?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 102.9,
+"rises": [
+9.5,
+8.8,
+7.3
+]
+},
+{
+"id": "de_yq24",
+"text": "Wisst ihr etwas über das Singen in Gebärdensprache?",
+"rise": 3.2,
+"q": true,
+"heard": "Wisst ihr etwas über das Singen in Gebärdensprache?",
+"wer": 0.0,
+"takes": 1,
+"synth_s": 35.3,
+"rises": [
+3.2
+]
+},
+{
+"id": "de_yq25",
+"text": "Ist es besser als das Original?",
+"rise": 4.7,
+"q": true,
+"heard": "Ist es besser als das Original?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 91.6,
+"rises": [
+3.7,
+4.7,
+3.5
+]
+},
+{
+"id": "de_yq26",
+"text": "Glaubst du, das wird irgendetwas ändern?",
+"rise": 4.4,
+"q": true,
+"heard": "Glaubst du, das wird irgendetwas ändern?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 120.5,
+"rises": [
+-8.7,
+4.4,
+-6.2
+]
+},
+{
+"id": "de_yq27",
+"text": "Willst du ein eigenes Restaurant eröffnen?",
+"rise": 5.3,
+"q": true,
+"heard": "Willst du ein eigenes Restaurant eröffnen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 95.2,
+"rises": [
+5.2,
+5.3,
+6.2
+]
+},
+{
+"id": "de_yq28",
+"text": "Hast du den Leitartikel in der heutigen Zeitung gelesen?",
+"rise": 4.7,
+"q": true,
+"heard": "Hast du den Leitartikel in der heutigen Zeitung gelesen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 129.8,
+"rises": [
+4.7,
+9.0,
+11.7
+]
+},
+{
+"id": "de_yq29",
+"text": "Ist Tatoeba der richtige Ort für Proteste und politische Kampagnen?",
+"rise": 7.7,
+"q": true,
+"heard": "Ist Tatueba der richtige Ort für proteste und politische Kampagnen?",
+"wer": 0.1,
+"takes": 3,
+"synth_s": 159.7,
+"rises": [
+-6.7,
+9.1,
+7.7
+]
+}
+]
+},
+"g3-yq_de_x2": {
+"n": 30,
+"rise_ge2": 30,
+"fall_lt0": 0,
+"whisper_q": 29,
+"wer": 0.016,
+"no_err": 27,
+"takes": 2.7,
+"synth_s": 73.5,
+"rise_med": 7.5,
+"rows": [
+{
+"id": "de_yq00",
+"text": "Kannst du mir das bitte übersetzen?",
+"rise": 8.5,
+"q": true,
+"heard": "Kannst du mir das bitte übersetzen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 78.8,
+"rises": [
+8.5,
+8.0,
+7.7
+]
+},
+{
+"id": "de_yq01",
+"text": "Sind Sie allergisch auf irgendwelche Nahrungsmittel?",
+"rise": 9.7,
+"q": true,
+"heard": "Sind Sie allergisch auf irgendwelche Nahrungsmittel?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 95.6,
+"rises": [
+7.3,
+8.9,
+9.7
+]
+},
+{
+"id": "de_yq02",
+"text": "Braucht jemand von euch ärztliche Hilfe?",
+"rise": 8.7,
+"q": true,
+"heard": "Braucht jemand von euch ärztliche Hilfe?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 82.1,
+"rises": [
+-5.8,
+8.7,
+-6.2
+]
+},
+{
+"id": "de_yq03",
+"text": "Holen wir uns schnell etwas an der Theke?",
+"rise": 2.6,
+"q": true,
+"heard": "Holen wir uns schnell etwas an der Theke?",
+"wer": 0.0,
+"takes": 1,
+"synth_s": 21.0,
+"rises": [
+2.6
+]
+},
+{
+"id": "de_yq04",
+"text": "Können Sie mich an der Bibliothek absetzen?",
+"rise": 4.8,
+"q": true,
+"heard": "Können Sie mich an der Bibliothek absetzen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 91.8,
+"rises": [
+4.8,
+6.2,
+9.8
+]
+},
+{
+"id": "de_yq05",
+"text": "Sind Gnus schneller als Zebras?",
+"rise": 4.7,
+"q": true,
+"heard": "Sind Knuss schneller als Zebras?",
+"wer": 0.2,
+"takes": 3,
+"synth_s": 77.0,
+"rises": [
+4.7,
+-6.0,
+-3.6
+]
+},
+{
+"id": "de_yq06",
+"text": "Kannst du das Ladekabel geben?",
+"rise": 9.9,
+"q": true,
+"heard": "Kannst du das Ladekabel geben?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 77.2,
+"rises": [
+9.9,
+7.3,
+7.0
+]
+},
+{
+"id": "de_yq07",
+"text": "Hast du den Vertrag schon unterzeichnet?",
+"rise": 4.1,
+"q": true,
+"heard": "Hast du den Vertrag schon unterzeichnet?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 81.6,
+"rises": [
+8.6,
+4.1,
+3.1
+]
+},
+{
+"id": "de_yq08",
+"text": "Darf ich Ihnen Wasser einschenken?",
+"rise": 5.9,
+"q": true,
+"heard": "Darf ich Ihnen Wasser einschenken?",
+"wer": 0.0,
+"takes": 2,
+"synth_s": 50.9,
+"rises": [
+0.3,
+5.9
+]
+},
+{
+"id": "de_yq09",
+"text": "Mochtest du als Kind Spinat?",
+"rise": 3.5,
+"q": true,
+"heard": "Mochtest du als Kind Spinat?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 67.6,
+"rises": [
+3.5,
+5.6,
+9.2
+]
+},
+{
+"id": "de_yq10",
+"text": "Wäre es möglich, den Termin auf nächste Woche zu verlegen?",
+"rise": 8.8,
+"q": true,
+"heard": "Wäre es möglich den Termin auf nächste Woche zu verlegen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 87.9,
+"rises": [
+-3.4,
+-4.9,
+8.8
+]
+},
+{
+"id": "de_yq11",
+"text": "Glauben Sie denjenigen, die viel reden?",
+"rise": 7.6,
+"q": true,
+"heard": "Glauben Sie denjenigen, die viel reden?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 78.4,
+"rises": [
+1.9,
+-9.1,
+7.6
+]
+},
+{
+"id": "de_yq12",
+"text": "Reichst du mir mal den Brotkorb?",
+"rise": 11.9,
+"q": true,
+"heard": "Reißt du mir mal den Brotkorb?",
+"wer": 0.167,
+"takes": 3,
+"synth_s": 74.2,
+"rises": [
+9.7,
+0.7,
+11.9
+]
+},
+{
+"id": "de_yq13",
+"text": "Ist der Tod die einzige Befreiung?",
+"rise": 11.3,
+"q": true,
+"heard": "Ist der Tod die einzige Befreiung?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 83.6,
+"rises": [
+11.3,
+-8.5,
+-5.6
+]
+},
+{
+"id": "de_yq14",
+"text": "Hat sich Tom den neuen Pass ausstellen lassen?",
+"rise": 4.0,
+"q": true,
+"heard": "Hat sich Tom den neuen Pass ausstellen lassen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 79.0,
+"rises": [
+9.9,
+4.0,
+6.5
+]
+},
+{
+"id": "de_yq15",
+"text": "Darf ich die Hose anprobieren?",
+"rise": 7.5,
+"q": true,
+"heard": "Darf ich die Hose anprobieren?",
+"wer": 0.0,
+"takes": 2,
+"synth_s": 57.8,
+"rises": [
+-10.0,
+7.5
+]
+},
+{
+"id": "de_yq16",
+"text": "Gibt es ein anderes Wort für „Synonym“?",
+"rise": 4.2,
+"q": true,
+"heard": "Gibt es ein anderes Wort für Synonym?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 71.1,
+"rises": [
+11.7,
+12.2,
+4.2
+]
+},
+{
+"id": "de_yq17",
+"text": "Liest du regelmäßig in der Bibel?",
+"rise": 9.0,
+"q": true,
+"heard": "Liest du regelmäßig in der Bibel?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 72.8,
+"rises": [
+4.6,
+9.0,
+7.1
+]
+},
+{
+"id": "de_yq18",
+"text": "Ist Papa in der Küche?",
+"rise": 9.9,
+"q": true,
+"heard": "Ist Papa in der Küche?",
+"wer": 0.0,
+"takes": 2,
+"synth_s": 39.9,
+"rises": [
+-7.1,
+9.9
+]
+},
+{
+"id": "de_yq19",
+"text": "Hast du Großvaters Rollstuhl gesehen?",
+"rise": 6.9,
+"q": true,
+"heard": "Hast du Großvaters Rollstuhl gesehen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 72.0,
+"rises": [
+6.9,
+4.9,
+9.3
+]
+},
+{
+"id": "de_yq20",
+"text": "Gibt es Insekten ohne Fühler?",
+"rise": 7.5,
+"q": true,
+"heard": "Gibt es Insekten ohne Fühler?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 80.0,
+"rises": [
+7.5,
+2.3,
+-8.0
+]
+},
+{
+"id": "de_yq21",
+"text": "Ich mag den Namen „Bella“; er bedeutet „schön“, nicht wahr?",
+"rise": 8.1,
+"q": true,
+"heard": "Ich mag den Namen Bella. Er bedeutet schön, nicht wahr?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 95.7,
+"rises": [
+5.0,
+1.2,
+8.1
+]
+},
+{
+"id": "de_yq22",
+"text": "Sollte der Staat die Lebensmittelpreise regulieren?",
+"rise": 8.9,
+"q": true,
+"heard": "Sollte der Staat die Lebensmittelpreise regulieren?",
+"wer": 0.0,
+"takes": 1,
+"synth_s": 35.0,
+"rises": [
+8.9
+]
+},
+{
+"id": "de_yq23",
+"text": "Vielleicht muss man einfach achtsam sein?",
+"rise": 8.5,
+"q": false,
+"heard": "Vielleicht muss man einfach achtsam sein.",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 74.5,
+"rises": [
+-5.8,
+8.5,
+-9.0
+]
+},
+{
+"id": "de_yq24",
+"text": "Wisst ihr etwas über das Singen in Gebärdensprache?",
+"rise": 4.9,
+"q": true,
+"heard": "Wisst ihr etwas über das Singen in Gebärdensprache?",
+"wer": 0.0,
+"takes": 1,
+"synth_s": 26.9,
+"rises": [
+4.9
+]
+},
+{
+"id": "de_yq25",
+"text": "Ist es besser als das Original?",
+"rise": 9.5,
+"q": true,
+"heard": "Ist es besser als das Original?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 71.8,
+"rises": [
+9.5,
+5.9,
+9.2
+]
+},
+{
+"id": "de_yq26",
+"text": "Glaubst du, das wird irgendetwas ändern?",
+"rise": 3.5,
+"q": true,
+"heard": "Glaubst du, das wird irgendetwas ändern?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 81.7,
+"rises": [
+3.5,
+9.8,
+9.0
+]
+},
+{
+"id": "de_yq27",
+"text": "Willst du ein eigenes Restaurant eröffnen?",
+"rise": 10.1,
+"q": true,
+"heard": "Willst du ein eigenes Restaurant eröffnen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 78.6,
+"rises": [
+10.1,
+6.1,
+4.8
+]
+},
+{
+"id": "de_yq28",
+"text": "Hast du den Leitartikel in der heutigen Zeitung gelesen?",
+"rise": 3.8,
+"q": true,
+"heard": "Hast du den Leitartikel in der heutigen Zeitung gelesen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 101.5,
+"rises": [
+3.8,
+8.6,
+8.8
+]
+},
+{
+"id": "de_yq29",
+"text": "Ist Tatoeba der richtige Ort für Proteste und politische Kampagnen?",
+"rise": 4.7,
+"q": true,
+"heard": "Ist Tatueba der richtige Ort für proteste und politische Kampagnen?",
+"wer": 0.1,
+"takes": 3,
+"synth_s": 117.6,
+"rises": [
+1.4,
+6.2,
+4.7
+]
+}
+]
+},
+"g3-yq_en": {
+"n": 30,
+"rise_ge2": 28,
+"fall_lt0": 0,
+"whisper_q": 30,
+"wer": 0.017,
+"no_err": 28,
+"takes": 2.67,
+"synth_s": 60.4,
+"rise_med": 4.6,
+"rows": [
+{
+"id": "en_yq00",
+"text": "Do you plan to attend today's meeting?",
+"rise": 5.2,
+"q": true,
+"heard": "Do you plan to attend today's meeting?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 81.8,
+"rises": [
+-0.6,
+5.6,
+5.2
+]
+},
+{
+"id": "en_yq01",
+"text": "Have you ever found a four-leaf clover?",
+"rise": 3.9,
+"q": true,
+"heard": "Have you ever found a four leaf clover?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 73.3,
+"rises": [
+1.4,
+6.7,
+3.9
+]
+},
+{
+"id": "en_yq02",
+"text": "Are these gestures used in the USA?",
+"rise": 4.4,
+"q": true,
+"heard": "Are these gestures used in the USA?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 66.6,
+"rises": [
+4.4,
+4.7,
+1.6
+]
+},
+{
+"id": "en_yq03",
+"text": "Did you rearrange the furniture?",
+"rise": 4.7,
+"q": true,
+"heard": "Did you rearrange the furniture?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 57.9,
+"rises": [
+3.8,
+4.7,
+5.7
+]
+},
+{
+"id": "en_yq04",
+"text": "Do you think Tom will play squash?",
+"rise": 2.5,
+"q": true,
+"heard": "Do you think Tom will play squash?",
+"wer": 0.0,
+"takes": 1,
+"synth_s": 18.2,
+"rises": [
+2.5
+]
+},
+{
+"id": "en_yq05",
+"text": "Have you ever driven manual?",
+"rise": 4.0,
+"q": true,
+"heard": "Have you ever driven manual?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 64.5,
+"rises": [
+0.2,
+4.0,
+4.3
+]
+},
+{
+"id": "en_yq06",
+"text": "Do you like French cuisine?",
+"rise": 3.3,
+"q": true,
+"heard": "Do you like French cuisine?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 71.7,
+"rises": [
+5.8,
+0.8,
+3.3
+]
+},
+{
+"id": "en_yq07",
+"text": "Could I have a lid, please?",
+"rise": 6.5,
+"q": true,
+"heard": "Could I have a lid please?",
+"wer": 0.0,
+"takes": 1,
+"synth_s": 18.5,
+"rises": [
+6.5
+]
+},
+{
+"id": "en_yq08",
+"text": "Are you an orthodox priest?",
+"rise": 8.9,
+"q": true,
+"heard": "Are you an Orthodox priest?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 57.9,
+"rises": [
+8.9,
+5.1,
+-3.2
+]
+},
+{
+"id": "en_yq09",
+"text": "Does Tom still rely on his parents?",
+"rise": 3.1,
+"q": true,
+"heard": "Does Tom still rely on his parents?",
+"wer": 0.0,
+"takes": 1,
+"synth_s": 26.1,
+"rises": [
+3.1
+]
+},
+{
+"id": "en_yq10",
+"text": "You're a friend of Tom's, eh?",
+"rise": 4.0,
+"q": true,
+"heard": "You're a friend of Tom's, eh?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 70.0,
+"rises": [
+1.5,
+3.2,
+4.0
+]
+},
+{
+"id": "en_yq11",
+"text": "Is it OK to buy a coffee from the cart?",
+"rise": 4.8,
+"q": true,
+"heard": "Is it okay to buy a coffee from the cart?",
+"wer": 0.1,
+"takes": 3,
+"synth_s": 80.5,
+"rises": [
+-2.8,
+4.8,
+0.6
+]
+},
+{
+"id": "en_yq12",
+"text": "Is it costlier to eat healthily?",
+"rise": 4.5,
+"q": true,
+"heard": "Is it costlier to eat healthily?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 63.5,
+"rises": [
+4.5,
+1.7,
+-0.6
+]
+},
+{
+"id": "en_yq13",
+"text": "Can you confirm the number?",
+"rise": 3.6,
+"q": true,
+"heard": "Can you confirm the number?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 57.3,
+"rises": [
+3.6,
+-10.8,
+-1.0
+]
+},
+{
+"id": "en_yq14",
+"text": "Excuse me, could I buy a coffee from the cart?",
+"rise": 1.7,
+"q": true,
+"heard": "Excuse me, could I buy a coffee from the cart?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 87.4,
+"rises": [
+1.7,
+-4.2,
+0.3
+]
+},
+{
+"id": "en_yq15",
+"text": "Do you believe in the afterlife?",
+"rise": 6.4,
+"q": true,
+"heard": "Do you believe in the afterlife?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 76.0,
+"rises": [
+6.4,
+-4.8,
+1.7
+]
+},
+{
+"id": "en_yq16",
+"text": "Did you read the inscription?",
+"rise": 4.7,
+"q": true,
+"heard": "Did you read the inscription?",
+"wer": 0.0,
+"takes": 1,
+"synth_s": 23.0,
+"rises": [
+4.7
+]
+},
+{
+"id": "en_yq17",
+"text": "Are you feeling any discomfort?",
+"rise": 3.7,
+"q": true,
+"heard": "Are you feeling any discomfort?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 65.9,
+"rises": [
+5.5,
+3.7,
+3.8
+]
+},
+{
+"id": "en_yq18",
+"text": "Can microorganisms evolve in a closed system?",
+"rise": 7.1,
+"q": true,
+"heard": "Can microorganisms evolve in a closed system?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 85.3,
+"rises": [
+7.1,
+-6.3,
+-2.1
+]
+},
+{
+"id": "en_yq19",
+"text": "Is North Korea a monarchy?",
+"rise": 9.6,
+"q": true,
+"heard": "Is North Korea a monarchy?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 54.1,
+"rises": [
+4.8,
+9.6,
+6.6
+]
+},
+{
+"id": "en_yq20",
+"text": "Do you want to eat prawns?",
+"rise": 5.9,
+"q": true,
+"heard": "Do you want to eat prawns?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 67.1,
+"rises": [
+5.9,
+1.0,
+5.2
+]
+},
+{
+"id": "en_yq21",
+"text": "Didn't you get a postcard from Tom?",
+"rise": 1.4,
+"q": true,
+"heard": "Didn't you get a postcard from Tom?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 70.8,
+"rises": [
+1.9,
+1.4,
+-0.3
+]
+},
+{
+"id": "en_yq22",
+"text": "Can you speak a little louder, please?",
+"rise": 2.7,
+"q": true,
+"heard": "Can you speak a little louder please?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 58.4,
+"rises": [
+2.7,
+3.6,
+3.3
+]
+},
+{
+"id": "en_yq23",
+"text": "Could you check the tire pressure?",
+"rise": 8.4,
+"q": true,
+"heard": "Could you check the tire pressure?",
+"wer": 0.0,
+"takes": 1,
+"synth_s": 22.0,
+"rises": [
+8.4
+]
+},
+{
+"id": "en_yq24",
+"text": "Have you ever ridden a snowmobile?",
+"rise": 7.9,
+"q": true,
+"heard": "Have you ever ridden a snowmobile?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 73.5,
+"rises": [
+0.9,
+7.9,
+4.3
+]
+},
+{
+"id": "en_yq25",
+"text": "Is tapwater drinkable in Australia?",
+"rise": 7.6,
+"q": true,
+"heard": "Is tap water drinkable in Australia?",
+"wer": 0.4,
+"takes": 3,
+"synth_s": 86.0,
+"rises": [
+7.6,
+-7.3,
+4.0
+]
+},
+{
+"id": "en_yq26",
+"text": "Are you the new nanny?",
+"rise": 7.5,
+"q": true,
+"heard": "Are you the new nanny?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 57.3,
+"rises": [
+7.5,
+3.7,
+4.2
+]
+},
+{
+"id": "en_yq27",
+"text": "Do penguins live at the North Pole?",
+"rise": 2.7,
+"q": true,
+"heard": "Do penguins live at the North Pole?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 66.2,
+"rises": [
+0.9,
+2.7,
+3.5
+]
+},
+{
+"id": "en_yq28",
+"text": "Are you really a nun?",
+"rise": 4.1,
+"q": true,
+"heard": "Are you really a nun?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 47.1,
+"rises": [
+4.1,
+2.2,
+5.9
+]
+},
+{
+"id": "en_yq29",
+"text": "Do you suffer from seasonal allergies?",
+"rise": 5.4,
+"q": true,
+"heard": "Do you suffer from seasonal allergies?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 62.9,
+"rises": [
+2.5,
+1.3,
+5.4
+]
+}
+]
+}
+}

@@ -1,0 +1,53 @@
+# Sprich-Stimme, Г3+: новые голоса по описанию (Qwen3-TTS VoiceDesign, Apache 2.0) → клон говорит диалог темы 1 и 5 фраз, без замедления.
+# Запуск — изменение tools/voice/design_run.txt в ветке voice-check. На сайт ничего не пишет: артефакт design-<голос> (образцы, wav, meta).
+name: Голос — новые голоса по описанию
+on:
+  push:
+    branches: [voice-check]
+    paths: [tools/voice/design_run.txt]
+permissions:
+  contents: read
+concurrency:
+  group: voice-design
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        voice: [f1, f2, f3, f4, m1, m2, m3, m4]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/voice/
+            tools/ipa_g2p.py
+            words/data/read/de.json
+            words/data/ipa/de/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Зависимости
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox espeak-ng
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts soundfile scipy praat-parselmouth faster-whisper
+      - name: Голос по описанию
+        env: {THREADS: "4", TQDM_DISABLE: "1"}
+        run: timeout 2400 python3 tools/voice/g3_design.py ${{ matrix.voice }} /tmp/out/ref 3
+      - name: Диалог и фразы
+        env: {THREADS: "4", TQDM_DISABLE: "1", TAKES: "3", JUDGE2: phrases}
+        run: |
+          python3 -c "from huggingface_hub import snapshot_download as s; s('Qwen/Qwen3-TTS-12Hz-0.6B-Base'); s('facebook/wav2vec2-xlsr-53-espeak-cv-ft')"
+          V=${{ matrix.voice }}; L=tools/voice/g3_lists/de_live_${V:0:1}.json
+          python3 -c "import json;L=json.load(open('$L'));[json.dump(L[i:i+4],open(f'/tmp/part{i//4}.json','w'),ensure_ascii=False) for i in range(0,len(L),4)]"
+          for p in /tmp/part*.json; do for a in 1 2; do timeout 1500 python3 tools/voice/g3_synth.py qwen_cl de /tmp/out --refs /tmp/out/ref --list $p | grep -v pad_token || true; done; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: design-${{ matrix.voice }}
+          path: /tmp/out/

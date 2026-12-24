@@ -1,0 +1,42 @@
+{
+ "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+ "lic": "Apache 2.0 (карточка Hugging Face сверена 24.12)",
+ "ref_text": {
+  "f": "Hey, schön, dass du da bist! Komm rein. Möchtest du auch einen Kaffee? Ich brauche jetzt unbedingt einen, ich war heute viel zu früh wach.",
+  "m": "Ach, hallo! Na, wie war dein Wochenende? Wir waren am See, das Wetter war super. Und abends haben wir alle zusammen gekocht."
+ },
+ "voices": {
+  "f1": {
+   "voice": "f",
+   "instruct": "A German woman of about 30 with a warm, bright voice. She is chatting with a good friend in a kitchen: relaxed, spontaneous, lively natural intonation, a light smile in her voice, natural conversational pace. Native speaker of standard German (Hochdeutsch) without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise."
+  },
+  "f2": {
+   "voice": "f",
+   "instruct": "A German woman of about 40 with a calm, soft, medium-pitched voice. She talks like in an ordinary everyday conversation, friendly and unforced, not reading aloud, with natural melody and rhythm. Native speaker of standard German (Hochdeutsch) without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise."
+  },
+  "f3": {
+   "voice": "f",
+   "instruct": "A cheerful German woman of about 25, clear and fresh voice, talking spontaneously and expressively to a colleague, quick natural reactions, lively melody. Native speaker of standard German (Hochdeutsch) without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise."
+  },
+  "f4": {
+   "voice": "f",
+   "instruct": "A professional German voice actress, about 35, playing a natural everyday dialogue in an audio drama: believable, warm, spontaneous, clear articulation without exaggeration. Native speaker of standard German (Hochdeutsch) without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise."
+  },
+  "m1": {
+   "voice": "m",
+   "instruct": "A German man of about 30 with a warm, medium-deep voice. He is chatting with a good friend: relaxed, spontaneous, lively natural intonation, a light smile in his voice, natural conversational pace. Native speaker of standard German (Hochdeutsch) without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise."
+  },
+  "m2": {
+   "voice": "m",
+   "instruct": "A German man of about 45 with a calm, deep, pleasant voice. He talks like in an ordinary everyday conversation, friendly and unforced, not reading aloud, with natural melody and rhythm. Native speaker of standard German (Hochdeutsch) without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise."
+  },
+  "m3": {
+   "voice": "m",
+   "instruct": "A cheerful young German man of about 25, clear voice, talking spontaneously and expressively to a colleague, quick natural reactions, lively melody. Native speaker of standard German (Hochdeutsch) without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise."
+  },
+  "m4": {
+   "voice": "m",
+   "instruct": "A professional German voice actor, about 35, playing a natural everyday dialogue in an audio drama: believable, warm, spontaneous, clear articulation without exaggeration. Native speaker of standard German (Hochdeutsch) without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise."
+  }
+ }
+}
