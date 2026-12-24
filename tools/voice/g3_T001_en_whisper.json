@@ -1,163 +1,9 @@
 [
 {
 "model": "site",
-"id": "en_t1x002",
-"text": "I'm fine, thank you. And you?",
-"heard": "I'm fine. Thank you. And you?",
-"wer": 0.0
-},
-{
-"model": "site",
-"id": "en_t1x008",
-"text": "We say “Good morning” to Mrs. Brandl, not “Hi”.",
-"heard": "We say good morning to Mrs. Brandle, not hi.",
-"wer": 0.111
-},
-{
-"model": "site",
-"id": "en_t1x014",
-"text": "In the morning, he says “Good morning” and shakes hands with Rosa.",
-"heard": "In the morning, he says good morning and shakes hands with Rosa.",
-"wer": 0.0
-},
-{
-"model": "site",
-"id": "en_t1x020",
-"text": "Amir is tired but happy.",
-"heard": "Amir is tired but happy.",
-"wer": 0.0
-},
-{
-"model": "site",
-"id": "en_t1e026",
-"text": "Amir says: “Goodbye, Mrs. Brandl!”",
-"heard": "Amir says, Goodbye, Mrs. Brandel.",
-"wer": 0.2
-},
-{
-"model": "site",
-"id": "en_t1e032",
-"text": "Jan says: “Good afternoon, Rosa.”",
-"heard": "Jan says. Good afternoon, Rosa.",
-"wer": 0.0
-},
-{
-"model": "site",
-"id": "en_t1e038",
-"text": "Maya asks Amir: “How are you?”",
-"heard": "Maya asks Amir. How are you?",
-"wer": 0.0
-},
-{
-"model": "site",
-"id": "en_t1e044",
-"text": "Klaus says: “Thank you, Rosa!”",
-"heard": "Klaus says. Thank you, Rosa.",
-"wer": 0.0
-},
-{
-"model": "site",
-"id": "en_t1e050",
-"text": "Amir calls: “See you later!”",
-"heard": "Amir calls. See you later.",
-"wer": 0.0
-},
-{
-"model": "site",
-"id": "en_t1e056",
-"text": "The cashier says: “Have a nice day!”",
-"heard": "The cashier says, have a nice day.",
-"wer": 0.0
-},
-{
-"model": "site",
-"id": "en_t1e062",
-"text": "Amir greets every guest.",
-"heard": "Amir greets every guest.",
-"wer": 0.0
-},
-{
-"model": "site",
-"id": "en_t1e068",
-"text": "Klaus and Maya shake hands.",
-"heard": "Klaus and Maya shake hands.",
-"wer": 0.0
-},
-{
-"model": "site",
-"id": "en_t1e074",
-"text": "“How are you?” — “Not bad.”",
-"heard": "How are you? Not bad.",
-"wer": 0.0
-},
-{
-"model": "site",
-"id": "en_t1e080",
-"text": "Rosa introduces Maya to everyone.",
-"heard": "Rosa introduces Maya to everyone.",
-"wer": 0.0
-},
-{
-"model": "site",
-"id": "en_t1e086",
-"text": "“Hi” is informal, “Good afternoon” is formal.",
-"heard": "Hi is informal. Good afternoon is formal.",
-"wer": 0.0
-},
-{
-"model": "site",
-"id": "en_t1e092",
-"text": "Yusuf says goodbye to everyone.",
-"heard": "Yusuf says goodbye to everyone.",
-"wer": 0.0
-},
-{
-"model": "site",
-"id": "en_t1e098",
-"text": "Klaus nods and smiles.",
-"heard": "Klaus nods and smiles.",
-"wer": 0.0
-},
-{
-"model": "site",
-"id": "en_t1e104",
-"text": "“How are you?” is often just a set phrase.",
-"heard": "How are you? is often just a set phrase.",
-"wer": 0.0
-},
-{
-"model": "site",
-"id": "en_t1e110",
-"text": "Klaus rarely drops by the center.",
-"heard": "Klaus rarely drops by the center.",
-"wer": 0.0
-},
-{
-"model": "site",
-"id": "en_t1x000",
-"text": "Hello, Amir! Good morning!",
-"heard": "Hello Amir, good morning.",
-"wer": 0.0
-},
-{
-"model": "site",
-"id": "en_t1x006",
-"text": "Nice to meet you too!",
-"heard": "Nice to meet you too.",
-"wer": 0.0
-},
-{
-"model": "site",
-"id": "en_t1x012",
-"text": "Bye, Amir! See you tomorrow!",
-"heard": "Bye, Amir. See you tomorrow.",
-"wer": 0.0
-},
-{
-"model": "site",
-"id": "en_t1x018",
-"text": "At nine, Amir waves: “Bye, everyone! See you tomorrow!”",
-"heard": "at nine Amir waves. Bye, everyone. See you tomorrow.",
+"id": "en_t1e022",
+"text": "Rosa says: “Hello, Maya!”",
+"heard": "Rosa says, Hello, Maya.",
 "wer": 0.0
 },
 {
@@ -169,9 +15,37 @@
 },
 {
 "model": "site",
+"id": "en_t1e026",
+"text": "Amir says: “Goodbye, Mrs. Brandl!”",
+"heard": "Amir says, Goodbye, Mrs. Brandel.",
+"wer": 0.2
+},
+{
+"model": "site",
+"id": "en_t1e028",
+"text": "Malik shouts: “Bye, guys!”",
+"heard": "Malik shouts. Bye guys.",
+"wer": 0.0
+},
+{
+"model": "site",
 "id": "en_t1e030",
 "text": "Tim says: “Good morning, everyone!”",
 "heard": "Tim says, Good morning, everyone.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1e032",
+"text": "Jan says: “Good afternoon, Rosa.”",
+"heard": "Jan says. Good afternoon, Rosa.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1e034",
+"text": "Rosa says: “Good evening, Klaus!”",
+"heard": "Rosa says, Good evening, Klaus.",
 "wer": 0.0
 },
 {
@@ -183,9 +57,37 @@
 },
 {
 "model": "site",
+"id": "en_t1e038",
+"text": "Maya asks Amir: “How are you?”",
+"heard": "Maya asks Amir. How are you?",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1e040",
+"text": "Amir smiles: “I'm fine, thanks.”",
+"heard": "Amir smiles. I'm fine. Thanks.",
+"wer": 0.0
+},
+{
+"model": "site",
 "id": "en_t1e042",
 "text": "“I'm fine. And you?” asks Amir.",
 "heard": "I'm fine. And you, asks Amir.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1e044",
+"text": "Klaus says: “Thank you, Rosa!”",
+"heard": "Klaus says. Thank you, Rosa.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1e046",
+"text": "Maya says: “Tea, please.”",
+"heard": "Maya says, tea please.",
 "wer": 0.0
 },
 {
@@ -197,9 +99,37 @@
 },
 {
 "model": "site",
+"id": "en_t1e050",
+"text": "Amir calls: “See you later!”",
+"heard": "Amir calls. See you later.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1e052",
+"text": "Maya says: “Nice to meet you, Amir!”",
+"heard": "Maya says, Nice to meet you, Amir.",
+"wer": 0.0
+},
+{
+"model": "site",
 "id": "en_t1e054",
 "text": "Rosa waves: “See you soon!”",
 "heard": "Rosa Waves. See you soon.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1e056",
+"text": "The cashier says: “Have a nice day!”",
+"heard": "The cashier says, have a nice day.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1e058",
+"text": "On Friday Rosa says: “Have a nice weekend!”",
+"heard": "On Friday, Rosa says, have a nice weekend.",
 "wer": 0.0
 },
 {
@@ -211,6 +141,20 @@
 },
 {
 "model": "site",
+"id": "en_t1e062",
+"text": "Amir greets every guest.",
+"heard": "Amir greets every guest.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1e064",
+"text": "Lilli waves to Maya.",
+"heard": "Lily waves to Maya.",
+"wer": 0.25
+},
+{
+"model": "site",
 "id": "en_t1e066",
 "text": "Clara hugs Rosa.",
 "heard": "Clara hugs Rosa.",
@@ -218,9 +162,37 @@
 },
 {
 "model": "site",
+"id": "en_t1e068",
+"text": "Klaus and Maya shake hands.",
+"heard": "Klaus and Maya shake hands.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1e070",
+"text": "Lea is very polite.",
+"heard": "Lee is very polite.",
+"wer": 0.25
+},
+{
+"model": "site",
 "id": "en_t1e072",
 "text": "Maya is friendly and open.",
 "heard": "Maya is friendly and open.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1e074",
+"text": "“How are you?” — “Not bad.”",
+"heard": "How are you? Not bad.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1e076",
+"text": "Clara laughs: “Rosa! Long time no see!”",
+"heard": "Clara laughs. Rosa. Long time no see.",
 "wer": 0.0
 },
 {
@@ -232,9 +204,37 @@
 },
 {
 "model": "site",
+"id": "en_t1e080",
+"text": "Rosa introduces Maya to everyone.",
+"heard": "Rosa introduces Maya to everyone.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1e082",
+"text": "Amir says: “Good evening, Mrs. Brandl.”",
+"heard": "Amir says, Good evening, Mrs. Brandel.",
+"wer": 0.167
+},
+{
+"model": "site",
 "id": "en_t1e084",
 "text": "At the town hall English is formal.",
 "heard": "At the Town Hall, English is formal.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1e086",
+"text": "“Hi” is informal, “Good afternoon” is formal.",
+"heard": "Hi is informal. Good afternoon is formal.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1e088",
+"text": "It's rude to leave without a word.",
+"heard": "It's rude to leave without a word.",
 "wer": 0.0
 },
 {
@@ -246,9 +246,37 @@
 },
 {
 "model": "site",
+"id": "en_t1e092",
+"text": "Yusuf says goodbye to everyone.",
+"heard": "Yusuf says goodbye to everyone.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1e094",
+"text": "Amir thanks Rosa for the tea.",
+"heard": "Amir thanks Rosa for the tea.",
+"wer": 0.0
+},
+{
+"model": "site",
 "id": "en_t1e096",
 "text": "Maya's farewell party is on Friday.",
 "heard": "Maya's farewell party is on Friday.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1e098",
+"text": "Klaus nods and smiles.",
+"heard": "Klaus nods and smiles.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1e100",
+"text": "“Get in touch!” Rosa says to Maya.",
+"heard": "Get in touch, Rosa says to Maya.",
 "wer": 0.0
 },
 {
@@ -260,6 +288,20 @@
 },
 {
 "model": "site",
+"id": "en_t1e104",
+"text": "“How are you?” is often just a set phrase.",
+"heard": "How are you? is often just a set phrase.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1e106",
+"text": "Mrs. Brandl knows all the etiquette.",
+"heard": "Mrs. Brandl knows all the etiquette.",
+"wer": 0.0
+},
+{
+"model": "site",
 "id": "en_t1e108",
 "text": "The new guest seems a bit distant.",
 "heard": "The new guest seems a bit distant.",
@@ -267,156 +309,16 @@
 },
 {
 "model": "site",
-"id": "en_t1x001",
-"text": "Good morning, Rosa! How are you?",
-"heard": "Good morning, Rosa. How are you?",
+"id": "en_t1e110",
+"text": "Klaus rarely drops by the center.",
+"heard": "Klaus rarely drops by the center.",
 "wer": 0.0
 },
 {
 "model": "site",
-"id": "en_t1x007",
-"text": "Good morning, Mrs. Brandl! How are you?",
-"heard": "Good morning, Mrs. Brandel. How are you?",
-"wer": 0.143
-},
-{
-"model": "site",
-"id": "en_t1x013",
-"text": "Today is Amir's first day at the English Corner.",
-"heard": "Today is Amir's first day at the English Corner.",
-"wer": 0.0
-},
-{
-"model": "site",
-"id": "en_t1x019",
-"text": "Rosa says: “Good night, Amir!”",
-"heard": "Rosa says. Good night, Amir.",
-"wer": 0.0
-},
-{
-"model": "site",
-"id": "en_t1w025",
-"text": "goodbye",
-"heard": "Goodbye.",
-"ok": 1
-},
-{
-"model": "site",
-"id": "en_t1w031",
-"text": "good afternoon",
-"heard": "Good afternoon.",
-"ok": 1
-},
-{
-"model": "site",
-"id": "en_t1w037",
-"text": "How are you?",
-"heard": "How are you?",
-"ok": 1
-},
-{
-"model": "site",
-"id": "en_t1w043",
-"text": "thank you",
-"heard": "Thank you.",
-"ok": 1
-},
-{
-"model": "site",
-"id": "en_t1w049",
-"text": "See you later",
-"heard": "See you later.",
-"ok": 1
-},
-{
-"model": "site",
-"id": "en_t1w055",
-"text": "Have a nice day",
-"heard": "Have a nice day.",
-"ok": 1
-},
-{
-"model": "site",
-"id": "en_t1w061",
-"text": "to greet",
-"heard": "to greet.",
-"ok": 1
-},
-{
-"model": "site",
-"id": "en_t1w067",
-"text": "to shake hands",
-"heard": "to shake hands.",
-"ok": 1
-},
-{
-"model": "site",
-"id": "en_t1w073",
-"text": "Not bad",
-"heard": "Not bad.",
-"ok": 1
-},
-{
-"model": "site",
-"id": "en_t1w079",
-"text": "to introduce",
-"heard": "to introduce.",
-"ok": 1
-},
-{
-"model": "site",
-"id": "en_t1w085",
-"text": "informal",
-"heard": "Informal.",
-"ok": 1
-},
-{
-"model": "site",
-"id": "en_t1w091",
-"text": "to say goodbye",
-"heard": "to say goodbye.",
-"ok": 1
-},
-{
-"model": "site",
-"id": "en_t1w097",
-"text": "to nod",
-"heard": "to Nod.",
-"ok": 1
-},
-{
-"model": "site",
-"id": "en_t1w103",
-"text": "a set phrase",
-"heard": "A set phrase.",
-"ok": 1
-},
-{
-"model": "site",
-"id": "en_t1w109",
-"text": "to drop by",
-"heard": "to drop by.",
-"ok": 1
-},
-{
-"model": "site",
-"id": "en_t1x003",
-"text": "Not bad. I am tired.",
-"heard": "Not bad. I am tired.",
-"wer": 0.0
-},
-{
-"model": "site",
-"id": "en_t1x009",
-"text": "OK, got it!",
-"heard": "Okay, got it.",
-"wer": 0.333
-},
-{
-"model": "site",
-"id": "en_t1x015",
-"text": "Many people come. Amir is friendly and says “Good afternoon”.",
-"heard": "Many people come. Amir is friendly and says good afternoon.",
+"id": "en_t1e112",
+"text": "The caretaker is a bit curt today.",
+"heard": "The caretaker is a bit curt today.",
 "wer": 0.0
 },
 {
@@ -428,135 +330,23 @@
 },
 {
 "model": "site",
-"id": "en_t1w027",
-"text": "bye",
-"heard": "Bye.",
-"ok": 1
-},
-{
-"model": "site",
-"id": "en_t1w033",
-"text": "good evening",
-"heard": "Good evening.",
-"ok": 1
-},
-{
-"model": "site",
-"id": "en_t1w039",
-"text": "I'm fine",
-"heard": "I'm fine.",
-"ok": 1
-},
-{
-"model": "site",
-"id": "en_t1w045",
-"text": "please",
-"heard": "Please.",
-"ok": 1
-},
-{
-"model": "site",
-"id": "en_t1w051",
-"text": "Nice to meet you",
-"heard": "Nice to meet you.",
-"ok": 1
-},
-{
-"model": "site",
-"id": "en_t1w057",
-"text": "Have a nice weekend",
-"heard": "Have a nice weekend.",
-"ok": 1
-},
-{
-"model": "site",
-"id": "en_t1w063",
-"text": "to wave",
-"heard": "to wave.",
-"ok": 1
-},
-{
-"model": "site",
-"id": "en_t1w069",
-"text": "polite",
-"heard": "Polite.",
-"ok": 1
-},
-{
-"model": "site",
-"id": "en_t1w075",
-"text": "Long time no see",
-"heard": "Long time no see.",
-"ok": 1
-},
-{
-"model": "site",
-"id": "en_t1w081",
-"text": "Mrs.",
-"heard": "This is...",
-"ok": 0
-},
-{
-"model": "site",
-"id": "en_t1w087",
-"text": "rude",
-"heard": "Rude.",
-"ok": 1
-},
-{
-"model": "site",
-"id": "en_t1w093",
-"text": "to thank",
-"heard": "to thank.",
-"ok": 1
-},
-{
-"model": "site",
-"id": "en_t1w099",
-"text": "to get in touch",
-"heard": "to get in touch.",
-"ok": 1
-},
-{
-"model": "site",
-"id": "en_t1w105",
-"text": "etiquette",
-"heard": "etiquette.",
-"ok": 1
-},
-{
-"model": "site",
-"id": "en_t1w111",
-"text": "curt",
-"heard": "Kurt.",
-"ok": 0
-},
-{
-"model": "site",
-"id": "en_t1x005",
-"text": "Hello, Amir! Nice to meet you.",
-"heard": "Hello Amir, nice to meet you.",
-"wer": 0.0
-},
-{
-"model": "site",
-"id": "en_t1x011",
-"text": "Goodbye! See you soon!",
-"heard": "Goodbye, see you soon.",
-"wer": 0.0
-},
-{
-"model": "site",
-"id": "en_t1x017",
-"text": "Maya comes in the evening. “Good evening, Maya!”",
-"heard": "Maya comes in the evening. Good evening Maya.",
-"wer": 0.0
-},
-{
-"model": "site",
 "id": "en_t1w023",
 "text": "hi",
 "heard": "Hi.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_t1w025",
+"text": "goodbye",
+"heard": "Goodbye.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_t1w027",
+"text": "bye",
+"heard": "Bye.",
 "ok": 1
 },
 {
@@ -568,9 +358,37 @@
 },
 {
 "model": "site",
+"id": "en_t1w031",
+"text": "good afternoon",
+"heard": "Good afternoon.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_t1w033",
+"text": "good evening",
+"heard": "Good evening.",
+"ok": 1
+},
+{
+"model": "site",
 "id": "en_t1w035",
 "text": "good night",
 "heard": "Good night.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_t1w037",
+"text": "How are you?",
+"heard": "How are you?",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_t1w039",
+"text": "I'm fine",
+"heard": "I'm fine.",
 "ok": 1
 },
 {
@@ -582,9 +400,37 @@
 },
 {
 "model": "site",
+"id": "en_t1w043",
+"text": "thank you",
+"heard": "Thank you.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_t1w045",
+"text": "please",
+"heard": "Please.",
+"ok": 1
+},
+{
+"model": "site",
 "id": "en_t1w047",
 "text": "See you tomorrow",
 "heard": "See you tomorrow.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_t1w049",
+"text": "See you later",
+"heard": "See you later.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_t1w051",
+"text": "Nice to meet you",
+"heard": "Nice to meet you.",
 "ok": 1
 },
 {
@@ -596,9 +442,37 @@
 },
 {
 "model": "site",
+"id": "en_t1w055",
+"text": "Have a nice day",
+"heard": "Have a nice day.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_t1w057",
+"text": "Have a nice weekend",
+"heard": "Have a nice weekend.",
+"ok": 1
+},
+{
+"model": "site",
 "id": "en_t1w059",
 "text": "neighbor",
 "heard": "neighbor.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_t1w061",
+"text": "to greet",
+"heard": "to greet.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_t1w063",
+"text": "to wave",
+"heard": "to wave.",
 "ok": 1
 },
 {
@@ -610,9 +484,37 @@
 },
 {
 "model": "site",
+"id": "en_t1w067",
+"text": "to shake hands",
+"heard": "to shake hands.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_t1w069",
+"text": "polite",
+"heard": "Polite.",
+"ok": 1
+},
+{
+"model": "site",
 "id": "en_t1w071",
 "text": "friendly",
 "heard": "friendly.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_t1w073",
+"text": "Not bad",
+"heard": "Not bad.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_t1w075",
+"text": "Long time no see",
+"heard": "Long time no see.",
 "ok": 1
 },
 {
@@ -624,9 +526,37 @@
 },
 {
 "model": "site",
+"id": "en_t1w079",
+"text": "to introduce",
+"heard": "to introduce.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_t1w081",
+"text": "Mrs.",
+"heard": "This is...",
+"ok": 0
+},
+{
+"model": "site",
 "id": "en_t1w083",
 "text": "formal",
 "heard": "formal.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_t1w085",
+"text": "informal",
+"heard": "Informal.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_t1w087",
+"text": "rude",
+"heard": "Rude.",
 "ok": 1
 },
 {
@@ -638,9 +568,37 @@
 },
 {
 "model": "site",
+"id": "en_t1w091",
+"text": "to say goodbye",
+"heard": "to say goodbye.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_t1w093",
+"text": "to thank",
+"heard": "to thank.",
+"ok": 1
+},
+{
+"model": "site",
 "id": "en_t1w095",
 "text": "farewell",
 "heard": "Farewell.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_t1w097",
+"text": "to nod",
+"heard": "to Nod.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_t1w099",
+"text": "to get in touch",
+"heard": "to get in touch.",
 "ok": 1
 },
 {
@@ -652,34 +610,181 @@
 },
 {
 "model": "site",
+"id": "en_t1w103",
+"text": "a set phrase",
+"heard": "A set phrase.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_t1w105",
+"text": "etiquette",
+"heard": "etiquette.",
+"ok": 1
+},
+{
+"model": "site",
 "id": "en_t1w107",
 "text": "distant",
 "heard": "distant.",
 "ok": 1
 },
 {
-"model": "v4",
-"id": "en_t1x002",
-"text": "I'm fine, thank you. And you?",
-"heard": "I'm fine, thank you. And you?",
+"model": "site",
+"id": "en_t1w109",
+"text": "to drop by",
+"heard": "to drop by.",
+"ok": 1
+},
+{
+"model": "site",
+"id": "en_t1w111",
+"text": "curt",
+"heard": "Kurt.",
+"ok": 0
+},
+{
+"model": "site",
+"id": "en_t1x000",
+"text": "Hello, Amir! Good morning!",
+"heard": "Hello Amir, good morning.",
 "wer": 0.0
 },
 {
-"model": "v4",
+"model": "site",
+"id": "en_t1x001",
+"text": "Good morning, Rosa! How are you?",
+"heard": "Good morning, Rosa. How are you?",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1x002",
+"text": "I'm fine, thank you. And you?",
+"heard": "I'm fine. Thank you. And you?",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1x003",
+"text": "Not bad. I am tired.",
+"heard": "Not bad. I am tired.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1x004",
+"text": "Oh! Here is some coffee. And this is Maya. She is from Canada.",
+"heard": "Oh, here is some coffee. And this is Maya. She is from Canada.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1x005",
+"text": "Hello, Amir! Nice to meet you.",
+"heard": "Hello Amir, nice to meet you.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1x006",
+"text": "Nice to meet you too!",
+"heard": "Nice to meet you too.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1x007",
+"text": "Good morning, Mrs. Brandl! How are you?",
+"heard": "Good morning, Mrs. Brandel. How are you?",
+"wer": 0.143
+},
+{
+"model": "site",
 "id": "en_t1x008",
 "text": "We say “Good morning” to Mrs. Brandl, not “Hi”.",
 "heard": "We say good morning to Mrs. Brandle, not hi.",
 "wer": 0.111
 },
 {
-"model": "v4",
-"id": "en_t1x014",
-"text": "In the morning, he says “Good morning” and shakes hands with Rosa.",
-"heard": "In the morning he says good morning and shakes hands with Rosa.",
+"model": "site",
+"id": "en_t1x009",
+"text": "OK, got it!",
+"heard": "Okay, got it.",
+"wer": 0.333
+},
+{
+"model": "site",
+"id": "en_t1x010",
+"text": "Goodbye, Amir! Have a nice weekend!",
+"heard": "Goodbye, Amir. Have a nice weekend.",
 "wer": 0.0
 },
 {
-"model": "v4",
+"model": "site",
+"id": "en_t1x011",
+"text": "Goodbye! See you soon!",
+"heard": "Goodbye, see you soon.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1x012",
+"text": "Bye, Amir! See you tomorrow!",
+"heard": "Bye, Amir. See you tomorrow.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1x013",
+"text": "Today is Amir's first day at the English Corner.",
+"heard": "Today is Amir's first day at the English Corner.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1x014",
+"text": "In the morning, he says “Good morning” and shakes hands with Rosa.",
+"heard": "In the morning, he says good morning and shakes hands with Rosa.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1x015",
+"text": "Many people come. Amir is friendly and says “Good afternoon”.",
+"heard": "Many people come. Amir is friendly and says good afternoon.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1x016",
+"text": "A man only says “Hi!”. Amir laughs: “Hi!”",
+"heard": "A man only says hi. Amir laughs. Hi.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1x017",
+"text": "Maya comes in the evening. “Good evening, Maya!”",
+"heard": "Maya comes in the evening. Good evening Maya.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1x018",
+"text": "At nine, Amir waves: “Bye, everyone! See you tomorrow!”",
+"heard": "at nine Amir waves. Bye, everyone. See you tomorrow.",
+"wer": 0.0
+},
+{
+"model": "site",
+"id": "en_t1x019",
+"text": "Rosa says: “Good night, Amir!”",
+"heard": "Rosa says. Good night, Amir.",
+"wer": 0.0
+},
+{
+"model": "site",
 "id": "en_t1x020",
 "text": "Amir is tired but happy.",
 "heard": "Amir is tired but happy.",
@@ -687,114 +792,9 @@
 },
 {
 "model": "v4",
-"id": "en_t1e026",
-"text": "Amir says: “Goodbye, Mrs. Brandl!”",
-"heard": "Amir says, Goodbye, Mrs. Brandle.",
-"wer": 0.2
-},
-{
-"model": "v4",
-"id": "en_t1e032",
-"text": "Jan says: “Good afternoon, Rosa.”",
-"heard": "Jan says, Good afternoon, Rosa.",
-"wer": 0.0
-},
-{
-"model": "v4",
-"id": "en_t1e038",
-"text": "Maya asks Amir: “How are you?”",
-"heard": "Maya asks Amir, how are you?",
-"wer": 0.0
-},
-{
-"model": "v4",
-"id": "en_t1e044",
-"text": "Klaus says: “Thank you, Rosa!”",
-"heard": "Klaus says, Thank you, Rosa.",
-"wer": 0.0
-},
-{
-"model": "v4",
-"id": "en_t1e050",
-"text": "Amir calls: “See you later!”",
-"heard": "Amir calls. See you later.",
-"wer": 0.0
-},
-{
-"model": "v4",
-"id": "en_t1e056",
-"text": "The cashier says: “Have a nice day!”",
-"heard": "The cashier says, have a nice day.",
-"wer": 0.0
-},
-{
-"model": "v4",
-"id": "en_t1e062",
-"text": "Amir greets every guest.",
-"heard": "Amir greets every guest.",
-"wer": 0.0
-},
-{
-"model": "v4",
-"id": "en_t1e068",
-"text": "Klaus and Maya shake hands.",
-"heard": "Klaus and Maya shake hands.",
-"wer": 0.0
-},
-{
-"model": "v4",
-"id": "en_t1e074",
-"text": "“How are you?” — “Not bad.”",
-"heard": "How are you? Not bad",
-"wer": 0.0
-},
-{
-"model": "v4",
-"id": "en_t1e080",
-"text": "Rosa introduces Maya to everyone.",
-"heard": "Rosa introduces Maya to everyone.",
-"wer": 0.0
-},
-{
-"model": "v4",
-"id": "en_t1e086",
-"text": "“Hi” is informal, “Good afternoon” is formal.",
-"heard": "Hi is informal. Good afternoon is formal.",
-"wer": 0.0
-},
-{
-"model": "v4",
-"id": "en_t1e092",
-"text": "Yusuf says goodbye to everyone.",
-"heard": "Yousef says goodbye to everyone.",
-"wer": 0.2
-},
-{
-"model": "v4",
-"id": "en_t1e098",
-"text": "Klaus nods and smiles.",
-"heard": "Klaus nods and smiles.",
-"wer": 0.0
-},
-{
-"model": "v4",
-"id": "en_t1e104",
-"text": "“How are you?” is often just a set phrase.",
-"heard": "How are you? is often just a set phrase.",
-"wer": 0.0
-},
-{
-"model": "v4",
-"id": "en_t1e110",
-"text": "Klaus rarely drops by the center.",
-"heard": "Klaus rarely drops by the center.",
-"wer": 0.0
-},
-{
-"model": "v4",
 "id": "en_t1x000",
 "text": "Hello, Amir! Good morning!",
-"heard": "Hello Amir. Good morning.",
+"heard": "Hello, Amir. Good morning.",
 "wer": 0.0
 },
 {
@@ -808,28 +808,28 @@
 "model": "v4",
 "id": "en_t1x012",
 "text": "Bye, Amir! See you tomorrow!",
-"heard": "by emir see you tomorrow",
-"wer": 0.4
+"heard": "By Amir. See you tomorrow.",
+"wer": 0.2
 },
 {
 "model": "v4",
 "id": "en_t1x018",
 "text": "At nine, Amir waves: “Bye, everyone! See you tomorrow!”",
-"heard": "At nine, Amir waves. Bye, everyone. See you tomorrow.",
-"wer": 0.0
+"heard": "At 9, Amir waves. Bye everyone. See you tomorrow.",
+"wer": 0.111
 },
 {
 "model": "v4",
 "id": "en_t1e024",
 "text": "Maya waves: “Hi, Amir!”",
-"heard": "Maya waves. Hi, Emir.",
-"wer": 0.25
+"heard": "Maya waves. Hi, Amir.",
+"wer": 0.0
 },
 {
 "model": "v4",
 "id": "en_t1e030",
 "text": "Tim says: “Good morning, everyone!”",
-"heard": "Tim says, good morning everyone.",
+"heard": "Tim says, Good morning everyone.",
 "wer": 0.0
 },
 {
@@ -843,7 +843,7 @@
 "model": "v4",
 "id": "en_t1e042",
 "text": "“I'm fine. And you?” asks Amir.",
-"heard": "I'm fine. And you asks Amir.",
+"heard": "I'm fine. And you, asks Amir,",
 "wer": 0.0
 },
 {
@@ -1058,10 +1058,143 @@
 },
 {
 "model": "v4",
+"id": "en_t1x002",
+"text": "I'm fine, thank you. And you?",
+"heard": "I'm fine thank you. And you?",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1x008",
+"text": "We say “Good morning” to Mrs. Brandl, not “Hi”.",
+"heard": "We say good morning to Mrs. Brandel, not hi.",
+"wer": 0.111
+},
+{
+"model": "v4",
+"id": "en_t1x014",
+"text": "In the morning, he says “Good morning” and shakes hands with Rosa.",
+"heard": "In the morning he says, Good morning, and shakes hands with Rosa.",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1x020",
+"text": "Amir is tired but happy.",
+"heard": "Amir is tired but happy.",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1e026",
+"text": "Amir says: “Goodbye, Mrs. Brandl!”",
+"heard": "Amir says, Goodbye, Mrs. Brandel.",
+"wer": 0.2
+},
+{
+"model": "v4",
+"id": "en_t1e032",
+"text": "Jan says: “Good afternoon, Rosa.”",
+"heard": "Jan says, Good afternoon, Rosa.",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1e038",
+"text": "Maya asks Amir: “How are you?”",
+"heard": "Maya asks Amir, how are you?",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1e044",
+"text": "Klaus says: “Thank you, Rosa!”",
+"heard": "Klaus says, Thank you Rosa.",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1e050",
+"text": "Amir calls: “See you later!”",
+"heard": "Amir calls. See you later.",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1e056",
+"text": "The cashier says: “Have a nice day!”",
+"heard": "The cashier says, have a nice day.",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1e062",
+"text": "Amir greets every guest.",
+"heard": "Amir greets every guest.",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1e068",
+"text": "Klaus and Maya shake hands.",
+"heard": "Klaus and Maya shake hands.",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1e074",
+"text": "“How are you?” — “Not bad.”",
+"heard": "How are you? Not bad.",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1e080",
+"text": "Rosa introduces Maya to everyone.",
+"heard": "Rosa introduces Maya to everyone.",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1e086",
+"text": "“Hi” is informal, “Good afternoon” is formal.",
+"heard": "Hi is informal. Good afternoon is formal.",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1e092",
+"text": "Yusuf says goodbye to everyone.",
+"heard": "Yusuf says goodbye to everyone.",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1e098",
+"text": "Klaus nods and smiles.",
+"heard": "Klaus nods and smiles.",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1e104",
+"text": "“How are you?” is often just a set phrase.",
+"heard": "How are you? is often just a set phrase.",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1e110",
+"text": "Klaus rarely drops by the center.",
+"heard": "Klaus rarely drops by the cinder.",
+"wer": 0.167
+},
+{
+"model": "v4",
 "id": "en_t1x003",
 "text": "Not bad. I am tired.",
-"heard": "Not bad. I'm tired.",
-"wer": 0.4
+"heard": "Not bad. I am tired.",
+"wer": 0.0
 },
 {
 "model": "v4",
@@ -1074,7 +1207,7 @@
 "model": "v4",
 "id": "en_t1x015",
 "text": "Many people come. Amir is friendly and says “Good afternoon”.",
-"heard": "Many people come. Amir is friendly and says good afternoon.",
+"heard": "Many people come. Amir is friendly and says, Good afternoon.",
 "wer": 0.0
 },
 {
@@ -1207,7 +1340,7 @@
 "model": "v4",
 "id": "en_t1x017",
 "text": "Maya comes in the evening. “Good evening, Maya!”",
-"heard": "Maya comes in the evening. Good evening Maya.",
+"heard": "Maya comes in the evening. Good evening, Maya.",
 "wer": 0.0
 },
 {
@@ -1314,5 +1447,138 @@
 "text": "distant",
 "heard": "Distant.",
 "ok": 1
+},
+{
+"model": "v4",
+"id": "en_t1x004",
+"text": "Oh! Here is some coffee. And this is Maya. She is from Canada.",
+"heard": "Oh, here is some coffee. And this is Maya. She is from Canada.",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1x010",
+"text": "Goodbye, Amir! Have a nice weekend!",
+"heard": "Goodbye, Amir. Have a nice weekend.",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1x016",
+"text": "A man only says “Hi!”. Amir laughs: “Hi!”",
+"heard": "A man only says hi. Amir laughs. Hi.",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1e022",
+"text": "Rosa says: “Hello, Maya!”",
+"heard": "Rosa says, hello Maya.",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1e028",
+"text": "Malik shouts: “Bye, guys!”",
+"heard": "Malik shouts. Bye, guys!",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1e034",
+"text": "Rosa says: “Good evening, Klaus!”",
+"heard": "Rosa says, good evening Klaus.",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1e040",
+"text": "Amir smiles: “I'm fine, thanks.”",
+"heard": "Amir smiles. I'm fine, thanks.",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1e046",
+"text": "Maya says: “Tea, please.”",
+"heard": "Maya says, tea please.",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1e052",
+"text": "Maya says: “Nice to meet you, Amir!”",
+"heard": "Maya says, Nice to meet you, Amir.",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1e058",
+"text": "On Friday Rosa says: “Have a nice weekend!”",
+"heard": "On Friday, Rosa says, Have a nice weekend.",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1e064",
+"text": "Lilli waves to Maya.",
+"heard": "Lily waves to Maya.",
+"wer": 0.25
+},
+{
+"model": "v4",
+"id": "en_t1e070",
+"text": "Lea is very polite.",
+"heard": "Leah is very polite.",
+"wer": 0.25
+},
+{
+"model": "v4",
+"id": "en_t1e076",
+"text": "Clara laughs: “Rosa! Long time no see!”",
+"heard": "Clara laughs Rosa, long time no see",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1e082",
+"text": "Amir says: “Good evening, Mrs. Brandl.”",
+"heard": "Amir says, Good evening, Mrs. Brandle.",
+"wer": 0.167
+},
+{
+"model": "v4",
+"id": "en_t1e088",
+"text": "It's rude to leave without a word.",
+"heard": "It's rude to leave without a word.",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1e094",
+"text": "Amir thanks Rosa for the tea.",
+"heard": "Amir thanks Rosa for the tea.",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1e100",
+"text": "“Get in touch!” Rosa says to Maya.",
+"heard": "Get in touch, Rosa says to Maya.",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1e106",
+"text": "Mrs. Brandl knows all the etiquette.",
+"heard": "Mrs. Brandl knows all the etiquette.",
+"wer": 0.0
+},
+{
+"model": "v4",
+"id": "en_t1e112",
+"text": "The caretaker is a bit curt today.",
+"heard": "The caretaker is a bit curt today.",
+"wer": 0.0
 }
 ]

@@ -1,10 +1,20 @@
 [
  {
-  "name": "T1p_de3",
+  "name": "lv_de",
   "tl": "de",
-  "sets": "base=51367671456:g3-T001_de_* judge=51491430425:g3-T001p_de_3",
+  "sets": "b=51508795045:g3-lv_de_b_* j=51508795045:g3-lv_de_j_*",
   "flags": "",
-  "models": "base,judge",
-  "whisper": "large-v3-turbo"
+  "models": "b,j",
+  "whisper": "large-v3-turbo",
+  "check": "1"
+ },
+ {
+  "name": "lv_en",
+  "tl": "en",
+  "sets": "b=51508795045:g3-lv_en_b_* j=51508795045:g3-lv_en_j_*",
+  "flags": "",
+  "models": "b,j",
+  "whisper": "large-v3-turbo",
+  "check": "1"
  }
 ]

@@ -49,6 +49,10 @@ def main():
         json.dump({f: base64.b64encode(open(os.path.join(page, "a", f + ".mp3"), "rb").read()).decode() for f in fs}, open(os.path.join(page, nm), "w"), indent=0)
     shutil.rmtree(os.path.join(page, "a"))
     tpl = open(os.path.join(HERE, "g3_ab_page.html")).read()
+    if tl == "en":      # 24.12: страница темы на английском — те же слова, но про английскую озвучку
+        tpl = (tpl.replace("курса немецкого", "курса английского").replace("немецкую озвучку", "английскую озвучку")
+                  .replace("<title>Новый голос: было и стало</title>", "<title>Новый голос: было и стало (английский)</title>")
+                  .replace("<h1>Новый голос: было и стало</h1>", "<h1>Новый голос: было и стало — английский</h1>"))
     open(os.path.join(page, "index.html"), "w").write(tpl.replace("/*DATA*/{}", json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")))
     print("диалогов", len(dialogs), "строк", len(rows), "записей", len(d1) + len(d2))
 

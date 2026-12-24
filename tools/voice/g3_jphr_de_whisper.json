@@ -1104,5 +1104,243 @@
 "text": "Amir fragt Herrn Günter: „Und Ihnen?“",
 "heard": "Amir fragt Herrn Günther. Und Ihnen?",
 "wer": 0.167
+},
+{
+"model": "judge",
+"id": "de_t1x003",
+"text": "Es geht so. Ich bin müde.",
+"heard": "Es geht so. Ich bin müde.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1x008",
+"text": "Zu Frau Brandl sagen wir „Sie“, zu mir sagst du „du“.",
+"heard": "Zu Frau Brandl sagen wir sie, zu mir sagst du du.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1x013",
+"text": "Bis morgen, Rosa!",
+"heard": "Bis morgen, rosa.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1x018",
+"text": "Klaus kommt am Abend. „Guten Abend, Klaus!“",
+"heard": "Klaus kommt am Abend. Guten Abend, Klaus.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e025",
+"text": "Amir sagt: „Tschüss, Rosa!“",
+"heard": "Amir sagt Tschüss Rosa.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e035",
+"text": "Amir lacht: „Mir geht's gut.“",
+"heard": "Amir lacht. Mir geht's gut.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e045",
+"text": "Rosa sagt leise: „Gute Nacht!“",
+"heard": "Rosa sagt leise, gute Nacht.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e055",
+"text": "Amir ruft: „Hallo zusammen!“",
+"heard": "Amir ruft Hallo zusammen.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e065",
+"text": "Die Nacht ist dunkel.",
+"heard": "Die Nacht ist dunkel.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e075",
+"text": "Rosa sagt: „Mach's gut, Amir!“",
+"heard": "Rosa sagt, mach's gut an mir.",
+"wer": 0.4
+},
+{
+"model": "judge",
+"id": "de_t1e085",
+"text": "Rosa ruft: „Clara! Lange nicht gesehen!“",
+"heard": "Rosa ruft, Clara, lange nicht gesehen.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e095",
+"text": "In Hamburg sagt man „Moin“.",
+"heard": "In Hamburg sagt man Moin.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e105",
+"text": "Um sechs ruft Rosa: „Schönen Feierabend!“",
+"heard": "Um sechs ruft Rosa schönen Feierabend.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e115",
+"text": "Im Treffpunkt ist die Stimmung locker.",
+"heard": "Im Treffpunkt ist die Stimmung locker.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e125",
+"text": "Herr Albrecht hat einen festen Händedruck.",
+"heard": "Herr Albrecht hat einen festen Händedruck.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e135",
+"text": "In München sagt die Verkäuferin „Grüß Gott“.",
+"heard": "In München sagt die Verkäuferin Grüß Gott.",
+"wer": 0.0
+},
+{
+"model": "judge",
+"id": "de_t1e145",
+"text": "Rosa und Petra sind schon seit Jahren per Du.",
+"heard": "Rosa und Petra sind schon seit Jahren per Du.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e025",
+"text": "Amir sagt: „Tschüss, Rosa!“",
+"heard": "Amir sagt Tschüss Rosa.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e035",
+"text": "Amir lacht: „Mir geht's gut.“",
+"heard": "Amir lacht, mir geht's gut.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e045",
+"text": "Rosa sagt leise: „Gute Nacht!“",
+"heard": "Rosa sagt leise, gute Nacht.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e055",
+"text": "Amir ruft: „Hallo zusammen!“",
+"heard": "Amir ruft Hallo zusammen.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e065",
+"text": "Die Nacht ist dunkel.",
+"heard": "Die Nacht ist dunkel.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e075",
+"text": "Rosa sagt: „Mach's gut, Amir!“",
+"heard": "Rosa sagt, mach's gut, Amir.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e085",
+"text": "Rosa ruft: „Clara! Lange nicht gesehen!“",
+"heard": "Rosa ruft, Clara, lange nicht gesehen.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e095",
+"text": "In Hamburg sagt man „Moin“.",
+"heard": "In Hamburg sagt man Moin.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e105",
+"text": "Um sechs ruft Rosa: „Schönen Feierabend!“",
+"heard": "Um sechs ruft Rosa, schönen Feierabend.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e115",
+"text": "Im Treffpunkt ist die Stimmung locker.",
+"heard": "Im Treffpunkt ist die Stimmung locker.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e125",
+"text": "Herr Albrecht hat einen festen Händedruck.",
+"heard": "herr albrecht hat einen festen händedruck",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e135",
+"text": "In München sagt die Verkäuferin „Grüß Gott“.",
+"heard": "In München sagt die Verkäuferin, grüß Gott.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1e145",
+"text": "Rosa und Petra sind schon seit Jahren per Du.",
+"heard": "Rosa und Petra sind schon seit Jahren per Du.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1x003",
+"text": "Es geht so. Ich bin müde.",
+"heard": "Es geht so, ich bin müde.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1x008",
+"text": "Zu Frau Brandl sagen wir „Sie“, zu mir sagst du „du“.",
+"heard": "Zu Frau Brandl sagen wir sie, zu mir sagst du du.",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1x013",
+"text": "Bis morgen, Rosa!",
+"heard": "Bis morgen, Rosa!",
+"wer": 0.0
+},
+{
+"model": "base",
+"id": "de_t1x018",
+"text": "Klaus kommt am Abend. „Guten Abend, Klaus!“",
+"heard": "Klaus kommt am Abend. Guten Abend Klaus.",
+"wer": 0.0
 }
 ]
