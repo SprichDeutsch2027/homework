@@ -116,10 +116,11 @@ document.addEventListener("DOMContentLoaded",()=>{const c=()=>{try{const n=(JSON
 document.getElementById("wlC").onclick=()=>window.siteCab&&window.siteCab.open()})</script>
 <script src="thaw-games.js?v=2" defer></script>
 <script src="thaw-games2.js?v=1" defer></script>
-<script src="thaw.js?v=5" defer></script>
-<script src="levels.js?v=2" defer></script>
+<script src="glog.js?v=1" defer></script>
+<script src="thaw.js?v=6" defer></script>
+<script src="levels.js?v=3" defer></script>
 <script src="mem.js?v=1" defer></script>
-<script src="groza.js?v=2" defer></script>
+<script src="groza.js?v=3" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   "use strict";
@@ -420,10 +421,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if (mode !== undefined) xmode = mode; audioOn(); const b = xmode ? null : $("th"); if (b) { b.disabled = true; b.textContent = T().loading } let r; do { r = READY; await r } while (r !== READY); await Promise.all([ensureLevel(), Promise.race([SiteSay.ready(tl), new Promise(x => setTimeout(x, 2500))]), xmode && xLibLoad(), xmode && xInfo()]); const ks = xmode ? xKeys() : thawKeys(); if (!ks.length) return drawHome();
     const ST = await grab1("exs/stress_de.json"), W = await Promise.all(ks.map(async k => { const o = INFO.get(k); return { k, w: o.w, st: ST[o.w.replace(ART, "").toLowerCase()], tr: xmode && S.xs === "x" && xInfo.d.t.has(k) ? xInfo.d.t.get(k)[ru() ? 2 : 1] : trOf(o), sk: (S.w[k] && S.w[k].b && S.w[k].a) || 0, ex: await thawEx(o).catch(() => []) } })); if (!xmode) thawStory(W); else thSt = null; thawAi(W, ks);
     const lv = new Set(ks.map(k => (INFO.get(k) || {}).lv)), dec = pool().filter(k => !ks.includes(k) && !/\s/.test(INFO.get(k).w.replace(ART, "")) && (lv.has(undefined) || lv.has(INFO.get(k).lv))).slice(0, 400).sort(() => Math.random() - .5).slice(0, 24).map(k => INFO.get(k));
-    window.Thaw.start({ xmas: xmode, words: W, tl, lang: L1(), decoys: dec.map(x => x.w), pool: dec.map(x => ({ w: x.w, tr: trOf(x) })), play, say: s => speak(s), hush: () => SiteSay.stop(), wake: audioOn, voice: () => SiteSay.voice(tl), rec: s => SiteSay.has(tl, s), busy: () => SiteSay.busy(), check: aiOk ? (k, s) => window.siteBkxLoad().then(X => X.sentence(INFO.get(k).w, s, tl)) : null, pre: l => SiteSay.pre(tl, l), story: () => thSt,
+    const GL = window.SdGl; if (GL) GL.start(xmode ? "xm" : "th", tl, W.length);
+    window.Thaw.start({ log: (g, k, e, ms, x) => { if (GL) GL.ev(g, k, !e, ms, Object.assign({ e }, x)) }, onEnd: () => { if (GL) GL.done() }, xmas: xmode, words: W, tl, lang: L1(), decoys: dec.map(x => x.w), pool: dec.map(x => ({ w: x.w, tr: trOf(x) })), play, say: s => speak(s), hush: () => SiteSay.stop(), wake: audioOn, voice: () => SiteSay.voice(tl), rec: s => SiteSay.has(tl, s), busy: () => SiteSay.busy(), check: aiOk ? (k, s) => window.siteBkxLoad().then(X => X.sentence(INFO.get(k).w, s, tl)) : null, pre: l => SiteSay.pre(tl, l), story: () => thSt,
       store: (k, v) => LS("sd_thaw_" + k, v), when: k => S.w[k] && S.w[k].b ? when(S.w[k].due) : "", onSkill: (k, a) => { const r = rec(k); r.a = a; r.t = Date.now(); save() },
       onWord: (k, err, a, fresh) => { const r = rec(k), was = r.b || 0; r.a = a; r.t = Date.now(); if (err) r.bad = (r.bad || 0) + err; else r.ok = (r.ok || 0) + 1; if (!was) S.day[dayKey()] = (S.day[dayKey()] || 0) + 1; if (!was || err > 1 || r.due <= Date.now() + 6e5) sched(r, err > 1 ? 1 : err ? 2 : 3); save() },
-      avaPool: () => Object.keys(S.w).filter(k => S.w[k].b > 0 && INFO.has(k) && trOf(INFO.get(k))).sort(() => Math.random() - .5).slice(0, 30).map(k => ({ k, w: INFO.get(k).w, tr: trOf(INFO.get(k)) })), onAgain: () => { hard = false; startThaw() }, onClose: q => { SiteSay.stop(); if (!q) hard = false; if (!q) { const f = lvBack; lvPick = lvBack = null; drawHome(); if (f) f(); window.dispatchEvent(new Event("sd-wd")) } } });
+      avaPool: () => Object.keys(S.w).filter(k => S.w[k].b > 0 && INFO.has(k) && trOf(INFO.get(k))).sort(() => Math.random() - .5).slice(0, 30).map(k => ({ k, w: INFO.get(k).w, tr: trOf(INFO.get(k)) })), onAgain: () => { hard = false; startThaw() }, onClose: q => { if (GL) GL.stop(); SiteSay.stop(); if (!q) hard = false; if (!q) { const f = lvBack; lvPick = lvBack = null; drawHome(); if (f) f(); window.dispatchEvent(new Event("sd-wd")) } } });
   }
 
   /* ---------- тренировка ---------- */
@@ -435,7 +437,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (mode === "run" || mode === "sieve") await ensureLevel(); if (mode === "passive") await ensurePas();
     const t = T(); Object.assign(R, { mode, q: [], i: 0, done: 0, nNew: 0, nRev: 0, first: 0, firstOk: 0, t0: Date.now(), seen: new Set(), sk: 0, su: 0, sc: 0, bOk: 0, bN: 0, sieveV: 4 });
     if (mode === "sieve") { R.list = pool().filter(k => !S.w[k]).slice(0, 60); if (!R.list.length) return close(); R.tot = R.list.length; $("run").hidden = false; return sieveCard() }
-    if (mode === "blitz") { const ks = Object.keys(S.w).filter(k => S.w[k].b > 0 && INFO.has(k)); R.list = (ks.length >= 8 ? ks : ks.concat(newOnes(12))).sort(() => Math.random() - .5); R.end = Date.now() + 60000; R.tot = 0; $("run").hidden = false; return blitzCard() }
+    if (mode === "blitz") { const ks = Object.keys(S.w).filter(k => S.w[k].b > 0 && INFO.has(k)); R.list = (ks.length >= 8 ? ks : ks.concat(newOnes(12))).sort(() => Math.random() - .5); R.end = Date.now() + 60000; R.tot = 0; $("run").hidden = false; if (window.SdGl) SdGl.start("blitz", tl, R.list.length); return blitzCard() }
     const due = dueList().map(([k]) => k).filter(k => INFO.has(k) && trOf(INFO.get(k))).slice(0, 40);
     due.forEach(k => R.q.push({ k, step: 3, rev: 1, pas: S.w[k].p ? 1 : 0 }));          // повторение: сразу «напиши» (пассивное — узнать), ошибка — слово снова учим
     if (mode === "passive") { const fresh = order.pas.filter(k => !S.w[k] || (!S.w[k].b && !S.w[k].k)).slice(0, 20); R.q = R.q.filter(x => x.pas).slice(0, 20);
@@ -446,9 +448,9 @@ document.addEventListener("DOMContentLoaded", () => {
       // пятёрка: знакомство с каждым словом, потом его задания вперемешку с другими словами
       packs.forEach(p => { p.forEach(k => R.q.push({ k, step: 0, intro: 1 })) }) }
     if (!R.q.length) { stage().innerHTML = `<div class="q"><p>${due.length ? "" : t.none}</p><button class="btn main next" id="hm">${t.home}</button></div>`; $("run").hidden = false; $("hm").onclick = close; return }
-    R.tot = R.q.length; R.need = R.q.reduce((n, x) => n + (x.rev ? 1 : x.pas ? 2 : 3), 0); R.pts = 0; $("run").hidden = false; nextCard();
+    if (window.SdGl) SdGl.start(mode, tl, R.q.length); R.tot = R.q.length; R.need = R.q.reduce((n, x) => n + (x.rev ? 1 : x.pas ? 2 : 3), 0); R.pts = 0; $("run").hidden = false; nextCard();
   }
-  function close() { $("run").hidden = true; SiteSay.stop(); drawHome(); window.dispatchEvent(new Event("sd-wd")) }
+  function close() { if (window.SdGl) SdGl.stop(); $("run").hidden = true; SiteSay.stop(); drawHome(); window.dispatchEvent(new Event("sd-wd")) }
   $("rx").onclick = close;
   const prog = () => { const all = R.mode === "blitz" ? 1 : Math.max(1, R.tot); $("rp").style.width = (R.mode === "blitz" ? Math.min(100, (Date.now() - R.t0) / 600) : R.mode === "sieve" ? Math.min(100, R.done / all * 100) : Math.min(100, (R.pts || 0) / Math.max(1, R.need || 1) * 100)) + "%";
     $("rc").textContent = R.mode === "blitz" ? Math.max(0, Math.ceil((R.end - Date.now()) / 1000)) + " s" : `${R.done} / ${R.tot}` };
@@ -461,7 +463,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const o = INFO.get(it.k); if (!o) { R.i++; return nextCard() }
     const kinds = it.pas ? (it.step === 0 ? ["pick_tr"] : ["pick_tr", "listen"]) : it.step === 0 ? ["pick_tr", "listen"] : it.step === 1 ? ["pick_w"] : o.ex && nrm(o.ex).includes(nrm(o.w.replace(ART, ""))) && Math.random() < .4 ? ["cloze"] : ["type"];
     const kind = kinds[Math.floor(Math.random() * kinds.length)];
-    if (kind === "type" || kind === "cloze") typeCard(it, o, kind); else pickCard(it, o, kind);
+    it.kd = kind; if (kind === "type" || kind === "cloze") typeCard(it, o, kind); else pickCard(it, o, kind);
   }
   function introCard(it) {
     const t = T(), o = INFO.get(it.k); if (!o) { R.i++; return nextCard() }
@@ -520,7 +522,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("keydown", e => { if ($("run").hidden) return; if (e.key === "Escape") return close(); if (keyH && !(e.target.matches && e.target.matches("input") && e.key !== "Enter")) keyH(e) });
   function answer(it, o, ok, ms, msg, wait, soft) {
     keyH = null; const fb = $("fb"); fb.className = "fb " + (ok ? "good" : "wrong"); fb.innerHTML = msg;
-    const r = rec(it.k); r.t = Date.now(); if (!it.tried) { it.tried = 1; R.first++; if (ok) R.firstOk++ }
+    const r = rec(it.k); if (window.SdGl) SdGl.ev(it.kd, it.k, ok, ms, { e: ok ? 0 : 1, h: soft, r: !!it.tried, i: it.rev && !it.tried ? SdGl.days(r) : -1 }); r.t = Date.now(); if (!it.tried) { it.tried = 1; R.first++; if (ok) R.firstOk++ }
     if (ok) r.ok = (r.ok || 0) + 1; else r.bad = (r.bad || 0) + 1;
     if (ok && !soft) R.pts = (R.pts || 0) + (it.claim ? 3 : 1);
     if (it.rev) {                                // повторение выученного слова
@@ -536,7 +538,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   function when(ts) { const t = T(), m = Math.round((ts - Date.now()) / 6e4); if (m <= 0) return t.now; if (m < 60) return `${t.inT} ${m} ${t.min}`; if (m < 1410) return `${t.inT} ${Math.round(m / 60)} ${t.h}`; return `${t.inT} ${Math.round(m / 1440)} ${t.d}` }
   function finish() {
-    const t = T(); prog(); const acc = R.first ? Math.round(R.firstOk / R.first * 100) : 100;
+    if (window.SdGl) SdGl.done(); const t = T(); prog(); const acc = R.first ? Math.round(R.firstOk / R.first * 100) : 100;
     const nx = Object.values(S.w).filter(r => r.b > 0 && r.due > Date.now()).sort((a, b) => a.due - b.due)[0];
     stage().innerHTML = `<div class="q end"><div class="bolt">⚡</div><h2>${t.endT}</h2><p>${t.res(R.nNew, R.nRev, acc)}</p>${nx ? `<p class="mini">${t.nextRev(when(nx.due))}</p>` : ""}
       <div class="row" style="justify-content:center;margin-top:16px"><button class="btn" id="hm">${t.home}</button><button class="btn main" id="ag">${t.again}</button></div></div>`;
@@ -548,14 +550,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const k = R.list[R.bN % R.list.length], o = INFO.get(k); if (!o) { R.bN++; return blitzCard() }
     const right = trOf(o), opts = distract(o, "tr").concat([right]).sort(() => Math.random() - .5), t0 = Date.now();
     stage().innerHTML = `<div class="q flash"><p class="kind">${t.k1}</p><div class="w">${esc(o.w)}</div><div class="opts">${opts.map((x, i) => `<button class="opt" data-i="${i}"><kbd>${i + 1}</kbd>${esc(x)}</button>`).join("")}</div></div>`;
-    let done = 0; const pick = i => { if (done) return; done = 1; const ok = opts[i] === right; R.bN++; if (ok) R.bOk++;
+    let done = 0; const pick = i => { if (done) return; done = 1; const ok = opts[i] === right; R.bN++; if (window.SdGl) SdGl.ev("blitz", k, ok, Date.now() - t0, { e: ok ? 0 : 1 }); if (ok) R.bOk++;
       stage().querySelectorAll(".opt").forEach((b, j) => { if (opts[j] === right) b.classList.add("good"); else if (j === i) b.classList.add("wrong") });
       const r = S.w[k]; if (r && r.b > 0) { r.t = Date.now(); if (!ok) sched(r, 1); else if (r.due <= Date.now()) sched(r, speed("blitz", 1, Date.now() - t0, { choice: 1 }), { choice: 1 }); save() }
       setTimeout(blitzCard, ok ? 250 : 1100) };
     stage().querySelectorAll(".opt").forEach(b => b.onclick = () => pick(+b.dataset.i)); keyH = e => { const n = +e.key; if (n >= 1 && n <= 4) pick(n - 1) };
     clearInterval(R.tick); R.tick = setInterval(() => { prog(); if (Date.now() >= R.end) { clearInterval(R.tick); if (!done) { done = 1; blitzEnd() } } }, 250);
   }
-  function blitzEnd() { clearInterval(R.tick); keyH = null; const t = T();
+  function blitzEnd() { if (window.SdGl) SdGl.done(); clearInterval(R.tick); keyH = null; const t = T();
     stage().innerHTML = `<div class="q end"><div class="bolt">⚡</div><h2>${t.endB}</h2><p>${t.blitzRes(R.bOk, R.bN)}</p><div class="row" style="justify-content:center;margin-top:16px"><button class="btn" id="hm">${t.home}</button><button class="btn main" id="ag">${t.blitz}</button></div></div>`;
     $("hm").onclick = close; $("ag").onclick = () => startRun("blitz") }
   /* отсев знакомых: «знаю / не знаю» за 2–3 секунды; каждое 4-е «знаю» проверяем выбором перевода (ошибся — проверяем чаще) */

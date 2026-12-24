@@ -35,6 +35,12 @@ v8 (16.12, «чёрный ящик» урока — план «Sprich-Kern на 
   ночная расшифровка (tape_loop)           → data/<день>/<ученик>.tchx {id, text, lang, words} — когда Mac свободен (как ночной переслух),
                                              язык определяется сам (преподаватель говорит по-русски, по-украински и по-немецки вперемешку).
 
+v22 (24.12, решение преподавателя: Sprich-Kern — только время урока, польза упражнений, игры тренажёра и ошибки учеников):
+  • cloud_loop: раз в ночь забирает из Code.gs (v26, type kernget, тот же ключ, что у писем) итоги домашних по пунктам и журналы игр тренажёра учеников →
+    cloud/results.jsonl, cloud/acc/<файл>__gl.json и __hwr.json; дальше tools/link.py (урок → домашка → запомнил ли; какие игры работают). Только чтение, наружу ничего не уходит.
+    Code.gs ещё v25 — молча ждёт. Выключить: kern.json "cloud": false.
+  • ночное переобучение «грани ошибки» выключено (kern.json "facet": true — вернуть): на новых уроках точность не росла (53 %).
+
 v21 (19.12, просьба преподавателя «не распознавать куски без голоса»): 18.12 — 1907 фраз, из них 122 начинались с «Wortschatz» (Whisper продолжал подсказку
   «Wortschatz: слово, слово…» на неразборчивом звуке; 59 из них зациклились). Подсказка теперь без заголовка (kernlib.prompt_of), а заголовок в начале фразы
   (старые записи / переслух) срезается — dehead(). Перед дневным проходом — Silero VAD (model/silero_vad.onnx, onnxruntime на ЦП — «слух» ставит его сам один раз, как библиотеки произношения):
@@ -82,7 +88,7 @@ v13 (17.12, просьба преподавателя «днём Mac не гру
 """
 import base64, datetime, http.server, io, json, os, queue, re, shutil, socketserver, subprocess, sys, threading, time, traceback, urllib.parse, urllib.request, uuid, wave
 
-V = 21
+V = 22
 BASE = os.path.dirname(os.path.abspath(__file__))
 for _p in (os.path.join(BASE, "tools"), BASE):
     if os.path.isfile(os.path.join(_p, "kernlib.py")) and _p not in sys.path: sys.path.insert(0, _p)
@@ -94,7 +100,7 @@ DATA, CLIPS, REP, MODEL, AUDIO = (os.path.join(BASE, d) for d in ("data", "clips
 for d in (DATA, CLIPS, REP, MODEL, AUDIO): os.makedirs(d, exist_ok=True)
 CFG = {"port": 9010, "model": "mlx-community/whisper-large-v3-turbo", "llm": "mlx-community/Qwen2.5-1.5B-Instruct-4bit", "llm_idle_min": 20, "origins": ["https://sprichdeutsch2027.github.io"], "keep_days": 60, "queue_max": 8,
        "night_model": "mlx-community/whisper-large-v3-mlx", "night_idle_min": 20, "ft_idle_min": 60, "ft": True, "keep_train_days": 180, "prompt": True,
-       "night_from": 22, "night_to": 9, "live_asr": False}
+       "night_from": 22, "night_to": 9, "live_asr": False, "facet": False, "cloud": True}
 try: CFG.update(json.load(open(os.path.join(BASE, "kern.json"))))
 except Exception: pass
 SIG = {}
@@ -754,6 +760,49 @@ def mailer():
         except Exception: traceback.print_exc()
         time.sleep(120)
 
+def kern_get(since, acc=0):
+    body = json.dumps({"token": SIG.get("token", ""), "type": "kernget", "key": SIG["publishKey"], "since": since, "acc": acc}).encode()
+    with urllib.request.urlopen(urllib.request.Request(SIG["endpoint"], data=body, headers={"Content-Type": "text/plain;charset=utf-8"}), timeout=330) as r: return json.loads(r.read().decode() or "{}")
+def cloud_pull(get=kern_get):         # v22: новые итоги домашних и журналы игр → cloud/; возвращает (строк, файлов) или None, если сервер ещё не умеет
+    C = os.path.join(BASE, "cloud"); os.makedirs(os.path.join(C, "acc"), exist_ok=True); sp = os.path.join(C, "state.json")
+    try: st = json.load(open(sp, encoding="utf-8"))
+    except Exception: st = {}
+    rp, seen = os.path.join(C, "results.jsonl"), set()
+    if os.path.isfile(rp):
+        for ln in open(rp, encoding="utf-8"):
+            try: o = json.loads(ln); seen.add(o.get("sid") or str(o.get("at")))
+            except Exception: pass
+    rows = files = 0; since, a, t0 = int(st.get("rows", 0)), 0, 0; asince = int(st.get("acc", 0))
+    for _ in range(40):               # строки — порциями по 300
+        d = get(since, 10 ** 6)
+        if not d.get("ok"): return None
+        t0 = t0 or int(d.get("now", 0)); L = d.get("rows") or []
+        with open(rp, "a", encoding="utf-8") as f:
+            for r in L:
+                k = r.get("sid") or str(r.get("at"))
+                if k not in seen: seen.add(k); rows += 1; f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        if L: since = max(since, max(int(r.get("at", 0)) for r in L))
+        if not d.get("more") or not L: break
+    for _ in range(40):               # файлы учеников — сколько успел сервер, потом дальше с того же места
+        d = get(max(asince, 1), a) if asince else get(0, a)
+        if not d.get("ok"): return None
+        for x in d.get("acc") or []:
+            if x.get("k") in ("gl", "hwr") and re.fullmatch(r"acc_[\w-]+", str(x.get("f", ""))):
+                p = os.path.join(C, "acc", f"{x['f']}__{x['k']}.json"); files += 1
+                json.dump({"nick": x.get("nick", ""), "at": now().isoformat(timespec="seconds"), "data": x.get("data")}, open(p + ".tmp", "w", encoding="utf-8"), ensure_ascii=False); os.replace(p + ".tmp", p)
+        a = int(d.get("next") or 0)
+        if not a: break
+    json.dump({"rows": since, "acc": t0 - 600000 if t0 else asince, "at": now().isoformat(timespec="seconds")}, open(sp, "w", encoding="utf-8")); return rows, files
+def cloud_loop():
+    last = 0; time.sleep(90)
+    while True:
+        try:
+            if CFG.get("cloud", True) and SIG.get("endpoint") and SIG.get("publishKey") and night_hours() and time.time() - last > 20 * 3600:
+                r = cloud_pull(); last = time.time() if r else time.time() - 17 * 3600      # сервер не готов — через 3 часа
+                if r: log(f"домашки и игры: новых отчётов {r[0]}, файлов учеников {r[1]}")
+        except Exception as e: last = time.time() - 19 * 3600; log("⚠ домашки и игры: не забрал:", str(e)[:120])
+        time.sleep(600)
+
 def janitor():                       # клипы старше keep_days удаляются (кроме тех, где преподаватель вписал поправку — они для обучения)
     while True:
         try:
@@ -932,7 +981,7 @@ def facet_loop():
     while True:
         time.sleep(900)
         try:
-            if not script or not night_hours() or busy_now(60 * 30) or time.time() - last < 20 * 3600: continue
+            if not CFG.get("facet") or not script or not night_hours() or busy_now(60 * 30) or time.time() - last < 20 * 3600: continue
             last = time.time()
             r = subprocess.run([sys.executable, script, BASE], cwd=BASE, capture_output=True, text=True, timeout=600)
             out = (r.stdout or r.stderr or "").strip().splitlines(); log(out[-1] if out else "грань ошибки: —")
@@ -1184,6 +1233,7 @@ if __name__ == "__main__":
     threading.Thread(target=load_engine, daemon=True).start()
     threading.Thread(target=worker, daemon=True).start()
     threading.Thread(target=mailer, daemon=True).start()
+    threading.Thread(target=cloud_loop, daemon=True).start()
     threading.Thread(target=janitor, daemon=True).start()
     threading.Thread(target=llm_janitor, daemon=True).start()
     threading.Thread(target=whisper_janitor, daemon=True).start()
