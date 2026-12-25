@@ -7,8 +7,11 @@ alba (f) и juergen (m); английский — eve (f) и michael (m)). Об�
 Каждый кусок слушает Whisper (faster-whisper), непохожий дубль пишется заново (до 4 попыток), потом проверяется вся
 запись: узнаваемость, темп, паузы, живость интонации; не прошедшая — пишется заново (до 3 раз), остаётся лучшая.
 
-НОВЫЙ ГОЛОС (v5, принят преподавателем 24.12.2026): этот скрипт по-прежнему пишет запись сразу голосом Pocket TTS — урок выходит без ожидания, — а после push
-GitHub сам (.github/workflows/lesson-voice.yml, без Claude и без кредитов) заменяет её на странице голосом v5. Делать ничего не нужно, ждать не нужно.
+НОВЫЙ ГОЛОС (v5, принят преподавателем 24.12.2026) — с 25.12, 15:30 единственный (преподаватель: «чтоб не тратить кредиты на озвучку низкого качества»):
+  этот скрипт сам НИЧЕГО НЕ ОЗВУЧИВАЕТ. За секунду он кладёт в audio/<id>.mp3 «заготовку» — тишину с текстом внутри; дальше всё как обычно (au_layer.py, build_test.py, публикация).
+  После push в main GitHub (.github/workflows/lesson-voice.yml, без Claude и без кредитов) озвучивает её голосом v5, проверяет и ставит на место. Урок с 20 записями — ≈ 40 минут.
+  Пока записи нет, страница читает текст голосом браузера (site.js). НЕ НУЖНО: ставить pocket-tts, torch, faster-whisper; запускать в фоне; ждать; проверять записи.
+  --pocket — прежний способ (Pocket TTS здесь, в сессии), только по прямой просьбе преподавателя.
 
 СВОЙ ДВИЖОК (будущее, Sprich-Stimme): в voices.json у языка и пола поменять ["pocket", голос, модель] на
 ["stimme", голос, модель] и положить tools/stimme_engine.py с функцией synth(text, voice, model, lang) -> (wave float32, sample_rate).
@@ -25,7 +28,7 @@ GitHub сам (.github/workflows/lesson-voice.yml, без Claude и без кр�
   python3 homework_site/tools/lesson_tts.py audio.json --lint        проверка текстов (без модели, секунды)
   python3 homework_site/tools/lesson_tts.py audio.json --out audio   → audio/<id>.mp3 (+ .hash, .qa.json); готовые не пересоздаются
   python3 homework_site/tools/lesson_tts.py audio.json --qa          проверка готовых записей
-Нужны: pip install --break-system-packages pocket-tts soundfile faster-whisper scipy (≈5 мин, один раз в сессии), ffmpeg.
+Только для --pocket: pip install --break-system-packages pocket-tts soundfile faster-whisper scipy (≈5 мин, один раз в сессии), ffmpeg.
 Озвучка недоступна → выход с кодом 2; страница тогда читает текст голосом браузера (au_layer.py берёт текст из audio.json).
 Лицензии: Pocket TTS — веса CC BY 4.0 (подпись есть на сайте)."""
 import argparse, base64, difflib, hashlib, json, os, re, subprocess, sys, tempfile
@@ -90,10 +93,20 @@ def text_tag(it, lang, mark="sdv"):
     return ["-metadata", f"comment={mark}:" + base64.b64encode(t.encode()).decode()]
 
 
+SILENT = "//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV"      # 0,25 с тишины
+
+
+def draft(it, lang):
+    """заготовка mp3: метка ID3 (TXXX «comment» = sdv0:<текст>) + тишина"""
+    v = text_tag(it, lang, "sdv0")[1].split("=", 1)[1].encode(); f = b"\0comment\0" + v; f = b"TXXX" + len(f).to_bytes(4, "big") + b"\0\0" + f; n = len(f)
+    return b"ID3\x03\0\0" + bytes([n >> 21 & 127, n >> 14 & 127, n >> 7 & 127, n & 127]) + f + base64.b64decode(SILENT)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("files", nargs="+"); ap.add_argument("--out", default="audio"); ap.add_argument("--only", default="")
     ap.add_argument("--lint", action="store_true"); ap.add_argument("--qa", action="store_true"); ap.add_argument("--force", action="store_true")
+    ap.add_argument("--pocket", action="store_true", help="озвучить здесь прежним голосом (Pocket TTS)")
     a = ap.parse_args()
     VO = voices(); only = {x.strip() for x in a.only.split(",") if x.strip()}
     todo, allit, nerr = [], [], 0
@@ -113,6 +126,16 @@ def main():
     print(f"Проверка текстов: {len(allit)} записей, ошибок {nerr}")
     if a.lint: sys.exit(1 if nerr else 0)
     if nerr and not a.force: sys.exit("СТОП: исправь тексты (ОШИБКИ выше) и запусти снова")
+    if not a.pocket:      # 25.12: только заготовки — озвучит GitHub
+        os.makedirs(a.out, exist_ok=True); n = 0
+        for it, lang in allit:
+            if re.match(r"(read|talk)_", it["id"]): continue      # «Читай далі», «Розмова»: текст лежит рядом (read.json, talk.json), заготовка не нужна
+            p = os.path.join(a.out, it["id"]); b = draft(it, lang)
+            if os.path.exists(p + ".mp3") and b"sdv5:" in open(p + ".mp3", "rb").read(60000): continue
+            for x in (".cue.json", ".qa.json"):
+                if os.path.exists(p + x): os.remove(p + x)
+            open(p + ".mp3", "wb").write(b); n += 1
+        print(f"Готово: {len(allit)} записей озвучит GitHub новым голосом после публикации (сам, ≈2 минуты на запись). Здесь ждать, ставить пакеты и проверять нечего — продолжай урок."); return
     if a.qa: todo = []
     elif not todo: print("Все записи уже готовы."); return
     try:

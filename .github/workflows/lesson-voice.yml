@@ -1,6 +1,6 @@
-# 🎧 Новый урок или домашний тест в main → его записи переозвучиваются новым голосом преподавателя (v5) и встают на место прежних. Без Claude и без кредитов.
+# 🎧 Новый урок или домашний тест в main → его записи переозвучиваются новым голосом преподавателя (v5) и встают на место «заготовок» (tools/lesson_tts.py) и прежних. Без Claude и без кредитов.
 # Как устроено — tools/voice/lesson_v5.py. Новые уроки — первыми; пришёл ещё один во время работы — подхватывается со следующим куском. Одна машина, один запуск за раз.
-# Не получилось (Whisper не узнал запись) — остаётся прежняя запись. Выключить: Actions → «Записи уроков — новый голос» → Disable workflow.
+# Whisper не узнал запись — ещё две попытки, потом лучшая из трёх. Выключить: Actions → «Записи уроков — новый голос» → Disable workflow.
 name: Записи уроков — новый голос
 on:
   push:
@@ -35,7 +35,7 @@ jobs:
         with: {ref: main, path: site, sparse-checkout-cone-mode: false, sparse-checkout: "/*.html\n/lessons/\n/tools/\n/words/data/read/\n/words/data/ipa/\n"}
       - uses: actions/checkout@v4
         with: {ref: voice-check, path: vc, sparse-checkout-cone-mode: false, sparse-checkout: tools/voice/}
-      - run: mkdir -p eng/words/data && cp -r site/tools eng/ && cp -r site/words/data/read site/words/data/ipa eng/words/data/ && cp -r vc/tools/voice/. eng/tools/voice/ && rm -rf vc      # движок — отдельно от сайта
+      - run: mkdir -p eng/words/data && cp -r site/tools eng/ && cp -r site/words/data/read site/words/data/ipa eng/words/data/ && cp -r vc/tools/voice/. eng/tools/voice/ && rm -rf vc && cd eng/tools/voice/g3_ref && mkdir second && for e in wav txt; do cp live/df1/ref_de_f.$e live/dm2/ref_de_m.$e live/ef1/ref_en_f.$e v5b/ref_en_m.$e second/; done      # движок — отдельно от сайта
       - uses: actions/cache/restore@v4
         with: {path: /tmp/lv, key: "lesson-voice-${{ github.run_id }}", restore-keys: lesson-voice-}
       - uses: actions/setup-python@v5
@@ -54,21 +54,22 @@ jobs:
           LAST=0
           put() {      # собрать готовые записи и подставить в свежую копию сайта — не чаще раза в 25 минут и в конце: каждая выкладка прерывает идущую публикацию сайта (25.12)
             python3 tools/voice/lesson_v5.py build $B/wav $B/out
-            [ "$1" != end ] && [ $(( $(date +%s) - LAST )) -lt 1500 ] && return 0; LAST=$(date +%s)
+            [ "$1" != end ] && [ $(( $(date +%s) - LAST )) -lt 1500 ] && return 0
             for i in 1 2 3 4 5; do
               git fetch -q origin main && git reset -q --hard origin/main
               python3 tools/voice/lesson_v5.py apply $B/out
-              git add -u -- '*.html' lessons; git diff --cached --quiet && return 0
+              git add -A -- '*.html' lessons; git diff --cached --quiet && return 0
               git commit -q -m "🎧 Записи урока — новым голосом (автоматически, tools/voice/lesson_v5.py)"
-              if git push -q origin HEAD:main; then gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent || echo "сайт пересоберётся со следующей публикацией"; return 0; fi
+              if git push -q origin HEAD:main; then LAST=$(date +%s); gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent || echo "сайт пересоберётся со следующей публикацией"; return 0; fi
               sleep $((i*7))
             done; }
           put
           while [ $(date +%s) -lt $END ]; do
             git fetch -q origin main && git reset -q --hard origin/main
             TL=$(python3 tools/voice/lesson_v5.py next $B /tmp/next.json | tail -1); [ -z "$TL" ] && break
+            REF=v5; export VOICE=1; [ "${TL#* }" = 2 ] && REF=second && export VOICE=0; TL=${TL% 2}
             [ $TL = de ] && export DOT=qwen_cl JUDGE2=whisper || export DOT="" JUDGE2=phrases
-            rm -rf /tmp/o; (cd ../eng && timeout 1500 python3 tools/voice/g3_synth.py qwen_cl $TL /tmp/o --refs tools/voice/g3_ref/v5 --list /tmp/next.json 2>&1 | grep -v pad_token | cut -c1-160 | tail -n 14) || true
+            rm -rf /tmp/o; (cd ../eng && timeout 1500 python3 tools/voice/g3_synth.py qwen_cl $TL /tmp/o --refs tools/voice/g3_ref/$REF --list /tmp/next.json 2>&1 | grep -v pad_token | cut -c1-160 | tail -n 14) || true
             cp /tmp/o/qwen_cl/*.wav $B/wav/ 2>/dev/null || true; python3 tools/voice/lesson_v5.py missed $B /tmp/next.json
             put
           done

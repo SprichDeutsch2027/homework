@@ -4072,3 +4072,20 @@
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
 })();
+
+/* 🎧 «Заготовка» записи (25.12.2026): урок и тест выходят раньше, чем GitHub озвучит их новым голосом (tools/lesson_tts.py, lesson-voice.yml).
+   Внутри такого mp3 — тишина и текст (метка «sdv0:»). Пока записи нет, текст читает голос браузера — на любом плеере страницы (части урока, тест). */
+(() => {
+  const P = window.HTMLMediaElement && HTMLMediaElement.prototype; if (!P || !window.speechSynthesis || P.__sdv) return; P.__sdv = 1;
+  const pl = P.play, pa = P.pause, C = new Map(); let cur = null, n = 0;
+  const text = s => { if (!s || !/^data:audio\//.test(s) || s.length > 40000) return null; if (C.has(s)) return C.get(s); let r = null;
+    try { const m = /sdv0:([A-Za-z0-9+\/=]+)/.exec(atob(s.slice(s.indexOf(",") + 1))); if (m) r = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1]), c => c.charCodeAt(0)))) } catch (e) { } C.set(s, r); return r };
+  P.play = function () {
+    const d = text(this.getAttribute("src")); if (cur && cur !== this) { cur = null; speechSynthesis.cancel() } if (!d) return pl.apply(this, arguments);
+    const me = ++n, el = this, L = d.i.lines, tl = d.l === "en" ? "en" : "de", V = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith(tl)); cur = el; speechSynthesis.cancel(); let i = 0;
+    const F = /anna|katja|petra|helena|marlene|samantha|ava|allison|jenny|aria|zira|female/i, M = /markus|conrad|killian|stefan|yannick|alex|guy|david|tom|daniel|male/i;
+    const next = () => { if (me !== n || cur !== el) return; if (i >= L.length) { cur = null; el.dispatchEvent(new Event("ended")); return }
+      const x = L[i++], m = /^m/.test(x.sp || "f"), u = new SpeechSynthesisUtterance(x.t); u.lang = tl === "en" ? "en-US" : "de-DE"; const v = V.find(v => (m ? M : F).test(v.name) && !(m && /female/i.test(v.name))) || V[0]; if (v) u.voice = v; u.rate = (el.playbackRate || 1) * .95; u.onend = u.onerror = () => setTimeout(next, 350); speechSynthesis.speak(u) };
+    next(); return Promise.resolve() };
+  P.pause = function () { if (cur === this) { cur = null; n++; speechSynthesis.cancel() } return pa.apply(this, arguments) };
+})();

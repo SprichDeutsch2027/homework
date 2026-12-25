@@ -295,7 +295,7 @@ def main():
         for f_ in A_:
             if not os.path.exists(f_): break
             shutil.copy(f_, d); n_ += 1
-        if n_ < len(A_): print(f"  ⚠ Читай далі: записей {n_} из {len(A_)} — остальное прочитает голос браузера")
+        if n_ < len(A_): print(f"  Читай далі: озвучит GitHub новым голосом после публикации (≈15 минут), пока — голос браузера")
         meta["read"] = {"t": rd["title"], "a": n_, "v": (meta.get("read") or {}).get("v", 0) + 1}
     if x.talk:      # 24.12: разговор с героем урока — страница talk.html?l=<slug>
         import talk_build, glob as g_, shutil
@@ -306,7 +306,7 @@ def main():
         for f_ in g_.glob(os.path.join(d, "talk_*.mp3")): os.remove(f_)
         A_ = [os.path.join(os.path.dirname(os.path.abspath(x.talk)), "talk_audio", i_["id"] + ".mp3") for i_ in talk_build.audio(td)["items"]]; ok_ = all(map(os.path.exists, A_))
         if ok_: [shutil.copy(f_, d) for f_ in A_]
-        else: print(f"  ⚠ Розмова: записей {sum(map(os.path.exists, A_))} из {len(A_)} — героя прочитает голос браузера")
+        else: print(f"  Розмова: озвучит GitHub новым голосом после публикации, пока — голос браузера")
         meta["talk"] = {"t": td["title"], "a": len(A_) if ok_ else 0, "v": (meta.get("talk") or {}).get("v", 0) + 1}
     if x.again:     # 24.12: новые предложения на то же правило — «Золоті шви» (naht.html, mind.js)
         import again_build
