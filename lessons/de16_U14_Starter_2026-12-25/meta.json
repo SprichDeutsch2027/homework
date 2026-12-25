@@ -124,7 +124,7 @@
   }
  ],
  "check": true,
- "nparts": 2,
+ "nparts": 3,
  "words2": [
   {
    "w": "das Hobby",
@@ -197,5 +197,6 @@
    "ru": "гулять"
   }
  ],
- "part2": true
+ "part2": true,
+ "part3": true
 }
