@@ -4,9 +4,9 @@
 const VO = { idx: {}, a: null, tok: 0, rate: .92 };            /* .92 — чуть медленнее живой речи, как было у голоса браузера (.9) */
 const voKey = s => String(s || "").replace(/<[^>]+>/g, "").replace(/[„“”"«»]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
 /* 24.12: записи — в хранилище Cloudflare (tools/audio); адрес — audio/host.json {u}, пусто или молчит — рядом с сайтом */
-VO.host = ""; VO.hostBad = 0; fetch("audio/host.json").then(r => r.ok ? r.json() : null).then(j => { if (j && /^https:\/\//.test(j.u || "")) VO.host = j.u.replace(/\/?$/, "/") + "words/" }).catch(() => { });
+VO.host = ""; VO.hostBad = 0; VO.v5 = {}; fetch("audio/host.json").then(r => r.ok ? r.json() : null).then(j => { if (j && /^https:\/\//.test(j.u || "")) VO.host = j.u.replace(/\/?$/, "/") + "words/" }).catch(() => { });
 function voLoad(tl) {
-  if (!tl || tl in VO.idx) return; VO.idx[tl] = null;
+  if (!tl || tl in VO.idx) return; VO.idx[tl] = null; fetch(`audio/${tl}/v5.json`).then(r => r.ok ? r.json() : []).then(j => { VO.v5[tl] = new Set(j) }).catch(() => { });      // новый голос — без замедления
   fetch(`audio/${tl}/index.json`).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => { VO.idx[tl] = j || {} });
 }
 function voStop() { VO.tok++; if (VO.a) { try { VO.a.pause() } catch (e) { } VO.a = null } }
@@ -30,7 +30,7 @@ function voPlay(text, tl, g, rate, onend, fb) {
   if (!url) { if (!k || k.length > 40 || k.split(" ").length > 3 || /[0-9]/.test(k) || VO.miss.has(tl + k)) return false;
     url = `audio/${tl}/lex/${voH(k)}.mp3`; lex = true }
   shush(); let far = VO.host && VO.hostBad < 3 ? VO.host + url : ""; const tok = VO.tok, a = new Audio(far || url); VO.a = a;
-  try { a.preservesPitch = true; a.playbackRate = (rate || 1) * VO.rate } catch (e) { }
+  try { a.preservesPitch = true; a.playbackRate = (rate || 1) * VO.rate; if ((VO.v5[tl] || new Set()).has(url.slice(7 + tl.length, -4))) a.playbackRate = rate || 1 } catch (e) { }
   let done = false, started = false; const fin = () => { if (done) return; done = true; if (tok === VO.tok) { VO.a = null; if (onend) onend() } };
   a.onplaying = () => { started = true; if (far) VO.hostBad = 0 };
   const near = () => { if (!far || started || done || tok !== VO.tok) return false; far = ""; VO.hostBad++; const pr = a.playbackRate; a.src = url; try { a.playbackRate = pr } catch (e) { } const q = a.play(); if (q && q.catch) q.catch(e => { if (e && e.name !== "AbortError" && !lex && !a.error) fin() }); return true };

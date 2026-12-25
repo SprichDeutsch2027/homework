@@ -1,0 +1,28 @@
+# Третий судья для замен озвучки (tools/voice/best_jury.py): сравнивает записи main и этой ветки. Запуск — правка tools/voice/jury_list.json в ветке feat/…; на сайт не пишет.
+name: Лучшая озвучка — третий судья
+on:
+  push:
+    branches: ["feat/**"]
+    paths: [tools/voice/jury_list.json]
+permissions:
+  contents: read
+jobs:
+  hear:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        i: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, path: old, fetch-depth: 1, sparse-checkout-cone-mode: false, sparse-checkout: words/audio/}
+      - uses: actions/checkout@v4
+        with: {path: new, fetch-depth: 1, sparse-checkout-cone-mode: false, sparse-checkout: "words/audio/\ntools/voice/\n"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q faster-whisper numpy
+      - run: python3 new/tools/voice/best_jury.py ${{ matrix.i }} 5 old/words/audio new/words/audio new/tools/voice/jury_list.json jury_${{ matrix.i }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "jury-${{ matrix.i }}", path: "jury_*.json", retention-days: 10}

@@ -8,14 +8,14 @@
 (function () {
   "use strict";
   if (window.SiteSay) return;
-  const BASE = (document.currentScript && document.currentScript.src || "").replace(/say\.js.*$/, ""), A = BASE + "words/audio/", ART = /^(der|die|das|the|to|an?)\s+/i, IX = {}, EX = {}, RD = {}, miss = new Set();
+  const BASE = (document.currentScript && document.currentScript.src || "").replace(/say\.js.*$/, ""), A = BASE + "words/audio/", ART = /^(der|die|das|the|to|an?)\s+/i, IX = {}, EX = {}, V5 = {}, RD = {}, miss = new Set();
   const key = s => String(s || "").replace(/<[^>]+>/g, "").replace(/[„“”"«»]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
   function voH(str) { let h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677) }
     h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36) }
   /* 24.12: записи — в хранилище Cloudflare (tools/audio), адрес — words/audio/host.json {u}; пусто или хранилище молчит — рядом с сайтом, как раньше */
   let HOST = "", hostBad = 0; const hostP = fetch(A + "host.json").then(r => r.ok ? r.json() : null).then(j => { HOST = j && /^https:\/\//.test(j.u || "") ? j.u.replace(/\/?$/, "/") : "" }).catch(() => { });
   const far = u => HOST && hostBad < 3 && u.startsWith(BASE) ? HOST + u.slice(BASE.length) : "";
-  const ready = tl => RD[tl] || (RD[tl] = Promise.all([hostP].concat(["index", "ex"].map(f => fetch(`${A}${tl}/${f}.json`).then(r => r.ok ? r.json() : null).catch(() => null)))).then(([, i, e]) => { IX[tl] = i || {}; EX[tl] = new Set(e || []); if (!i && !e) delete RD[tl] }));
+  const ready = tl => RD[tl] || (RD[tl] = Promise.all([hostP].concat(["index", "ex", "v5"].map(f => fetch(`${A}${tl}/${f}.json`).then(r => r.ok ? r.json() : null).catch(() => null)))).then(([, i, e, v]) => { IX[tl] = i || {}; EX[tl] = new Set(e || []); V5[tl] = new Set(v || []); if (!i && !e) delete RD[tl] }));
   /* адреса записей по порядку; g — "f" / "m", без него предложения чередуются по тексту */
   function urls(tl, text, g) { const k = key(text), h = voH(k), out = []; if (!k) return out; const id = (IX[tl] || {})[k], w = k.split(" ").length; if ((EX[tl] || new Set()).has(h)) out.push(`${A}${tl}/ex/${h}.mp3`);
     if (id) out.push(`${A}${tl}/${g || (w > 3 && parseInt(h.slice(-1), 36) % 2 ? "m" : "f")}/${id}.mp3`);
@@ -39,7 +39,9 @@
       const L = urls(tl, text, o.g), go = () => { if (me !== tok) return end(); const u = L.shift(); if (!u) return speak(tl, String(text).replace(/\s+/g, " ").trim(), rate, me, end); let ok = false, nx = false, rm = far(u); const bad = () => { if (rm && !ok && !nx && me === tok) { rm = ""; hostBad++; au.src = u; const q = au.play(); q && q.catch(e => { if (me === tok && !ok && e && e.name !== "AbortError") bad() }); return } if (!ok && !nx && me === tok) { nx = true; if (navigator.onLine !== false) miss.add(u); go() } };
         au.onplaying = () => { ok = true; if (rm) hostBad = 0 }; au.onended = () => { if (me === tok) end() }; au.onerror = bad; au.src = rm || u; try { au.preservesPitch = true; au.defaultPlaybackRate = au.playbackRate = (key(text).split(" ").length > 3 ? .88 : .95) * rate;
           /* записи предложений разной скорости (бывает 25 букв в секунду): быстрые замедляем сильнее, неторопливые не трогаем */
-          const len = key(text).length; au.onloadedmetadata = len > 18 && key(text).split(" ").length > 3 ? () => { if (me === tok && au.duration > .3 && au.duration < 60) au.playbackRate = Math.min(1, Math.max(.74, au.duration / len / .062)) * rate } : null } catch (e) { }
+          const len = key(text).length; au.onloadedmetadata = len > 18 && key(text).split(" ").length > 3 ? () => { if (me === tok && au.duration > .3 && au.duration < 60) au.playbackRate = Math.min(1, Math.max(.74, au.duration / len / .062)) * rate } : null;
+          /* 25.12: записи новым голосом (words/audio/<язык>/v5.json, tools/voice/best_apply.py) — на своей скорости: так его принял преподаватель */
+          if ((V5[tl] || new Set()).has(u.slice(A.length + tl.length + 1, -4))) { au.defaultPlaybackRate = au.playbackRate = rate; au.onloadedmetadata = null } } catch (e) { }
         const r0 = rm, p = au.play(); p && p.catch(e => { if (me !== tok || ok || r0 !== rm) return; if (e && e.name === "NotAllowedError") { nx = true; L.length = 0; go() } else if (e && e.name !== "AbortError") bad() }) }; go() }) }
   let q = Promise.resolve();
   function say(text, o) { o = o || {}; text = String(text || "").trim(); if (!text) return Promise.resolve(); if (!on) unlock(); const slow = !o.auto && key(text) === last && Date.now() - lastAt < 6000 && !o.after; last = slow ? "" : key(text); lastAt = Date.now(); const me = ++qn;
