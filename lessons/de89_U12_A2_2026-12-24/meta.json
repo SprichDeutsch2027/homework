@@ -315,7 +315,8 @@
  "read": {
   "t": "Der müde König",
   "a": 5,
-  "v": 1
+  "v": 2,
+  "n": 1
  },
  "hw": "https://sprichdeutsch2027.github.io/homework/de89_U12_A2_2026-12-24.html"
 }
