@@ -13,7 +13,7 @@
   img.fx-card                 — 3D-карточка (1.10): наклон за курсором, блик; когда в пропуск этого пункта
                                  вписано слово, карточка переворачивается и показывает написанное; род и цвет — из ключа урока, если слово и артикль верны
                                  (der — синий, die — красный, das — зелёный, мн. ч. — жёлтый); нажатие — перевернуть обратно.
-  span.fx-k[data-k="…"]       — сочетание урока (1.2), которое возвращается в Тексте и Частях 2–3: только цветная лента (22.12, решение преподавателя:
+  span.fx-k[data-k="…"]       — сочетание урока (1.2), которое возвращается в Тексте и Частях 2–3: только свет по краям букв, без заливки (25.12; до этого — цветная лента, 22.12, решение преподавателя:
                                  никаких цифр в тексте и никакой информации при наведении — подсказку, маршрут и подсветку не возвращать).
   p.fx-say[data-h="…; …; …|…|…"] — карточки-ответы (1.9 «Слово про мене»): в пункте — начало фразы на изучаемом языке и выбор [A / B / C] — её продолжения;
                                  кнопки становятся карточками, нажатая раскрывается: data-h — 2–3 фразы, которые помогут продолжить рассказ
@@ -109,11 +109,13 @@ CSS = r'''.page .it>p.fx-say{width:470px;max-width:100%;box-sizing:border-box}
 .fx-back{position:absolute;inset:0;transform:rotateY(180deg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;padding:12px;background:linear-gradient(150deg,#FFFDF8,#F6F1FF);border:2px solid var(--fx-c,#7357F6)}
 .fx-back b{font-family:"Caveat",cursive;font-size:30px;line-height:1.05;color:var(--fx-c,#3D6CB5);text-align:center;word-break:break-word}
 .fx-back i{font-style:normal;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--fx-c,#7357F6);opacity:.8}
-.fx-k[data-k]{--kc:#7357F6;--kc2:rgba(115,87,246,.20);--kc3:rgba(115,87,246,.32);position:relative;border-radius:4px;padding:0 1px;background-image:linear-gradient(transparent 58%,var(--kc2) 58%,var(--kc2) 92%,transparent 92%);background-repeat:no-repeat;background-size:0% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size 1.1s cubic-bezier(.2,.8,.2,1)}
-.fx-k[data-k].fx-drawn{background-size:100% 100%}
-.fx-k[data-k].fx-full{background-image:linear-gradient(var(--kc2),var(--kc2))}
-.fx-k[data-k].fx-spark{animation:fxSpark .9s cubic-bezier(.2,.8,.2,1)}
-@keyframes fxSpark{0%{box-shadow:0 0 0 0 var(--kc3)}60%{box-shadow:0 0 0 10px rgba(255,255,255,0)}100%{box-shadow:none}}
+.fx-k[data-k]{--kw:47,143,214;text-shadow:0 0 0 rgba(var(--kw),0);transition:text-shadow 1.4s ease}
+.fx-k:is([data-c="2"],[data-c="6"]){--kw:206,66,92}.fx-k:is([data-c="3"],[data-c="7"]){--kw:24,146,104}.fx-k:is([data-c="4"],[data-c="8"]){--kw:210,146,22}
+.fx-k[data-k].fx-drawn{text-shadow:1.00px 0.00px 0 #fff,0.71px 0.71px 0 #fff,0.00px 1.00px 0 #fff,-0.71px 0.71px 0 #fff,-1.00px 0.00px 0 #fff,-0.71px -0.71px 0 #fff,-0.00px -1.00px 0 #fff,0.71px -0.71px 0 #fff,1.90px 0.00px 0 rgba(var(--kw),.42),1.65px 0.95px 0 rgba(var(--kw),.42),0.95px 1.65px 0 rgba(var(--kw),.42),0.00px 1.90px 0 rgba(var(--kw),.42),-0.95px 1.65px 0 rgba(var(--kw),.42),-1.65px 0.95px 0 rgba(var(--kw),.42),-1.90px 0.00px 0 rgba(var(--kw),.42),-1.65px -0.95px 0 rgba(var(--kw),.42),-0.95px -1.65px 0 rgba(var(--kw),.42),-0.00px -1.90px 0 rgba(var(--kw),.42),0.95px -1.65px 0 rgba(var(--kw),.42),1.65px -0.95px 0 rgba(var(--kw),.42),0 0 8px rgba(var(--kw),.5)}
+.fx-k[data-k].fx-drawn.fx-full{text-shadow:1.00px 0.00px 0 #fff,0.71px 0.71px 0 #fff,0.00px 1.00px 0 #fff,-0.71px 0.71px 0 #fff,-1.00px 0.00px 0 #fff,-0.71px -0.71px 0 #fff,-0.00px -1.00px 0 #fff,0.71px -0.71px 0 #fff,2.00px 0.00px 0 rgba(var(--kw),.55),1.73px 1.00px 0 rgba(var(--kw),.55),1.00px 1.73px 0 rgba(var(--kw),.55),0.00px 2.00px 0 rgba(var(--kw),.55),-1.00px 1.73px 0 rgba(var(--kw),.55),-1.73px 1.00px 0 rgba(var(--kw),.55),-2.00px 0.00px 0 rgba(var(--kw),.55),-1.73px -1.00px 0 rgba(var(--kw),.55),-1.00px -1.73px 0 rgba(var(--kw),.55),-0.00px -2.00px 0 rgba(var(--kw),.55),1.00px -1.73px 0 rgba(var(--kw),.55),1.73px -1.00px 0 rgba(var(--kw),.55),0 0 10px rgba(var(--kw),.7)}
+.fx-k[data-k].fx-spark{animation:fxSpark 1.4s ease}
+@keyframes fxSpark{40%{text-shadow:0 0 2px #fff,0 0 5px rgba(var(--kw),1),0 0 18px rgba(var(--kw),.95)}}
+.fx-k .gap,.fx-k :is(.ia-chip,.ia-opt,button,input){text-shadow:none}
 .fx-3d.fx-rise{opacity:0;transform:translateY(22px) rotateX(24deg) scale(.94)}
 .fx-3d.fx-rise.fx-seen{opacity:1;transform:none;transition:opacity .7s ease var(--fx-d,0s),transform .9s cubic-bezier(.2,.9,.25,1.1) var(--fx-d,0s)}
 .ia-chip[data-fxg],.fx-g[data-fxg]{box-shadow:inset 4px 0 0 var(--fxg)}
@@ -173,8 +175,8 @@ CSS = r'''.page .it>p.fx-say{width:470px;max-width:100%;box-sizing:border-box}
 @media (prefers-reduced-motion:reduce){.fx-st.q .qt{transition:none}.fx-bc,.fx-v .ch,.fx-sc.on,.fx-st.s .mic,.fx-st.q .mic{animation:none!important;opacity:1;transform:none}.fx-st,.fx-st.now{transition:none;transform:none}}
 @media print{.fx-br,.fx-sh{display:none!important}}
 @media (prefers-reduced-motion:reduce){.fx-msg{animation:none}}
-@media (prefers-reduced-motion:reduce){.fx-f,.fx-in,.fx-eye,.fx-k[data-k],.fx-3d{transition:none!important}.fx-pop,.fx-k[data-k]{animation:none!important}.fx-k[data-k]{background-size:100% 100%}.fx-3d.fx-rise{opacity:1;transform:none}}
-@media print{.fx-sc.on,.fx-sc.fx-dim{flex:1 1 0;opacity:1;box-shadow:none}.fx-say .fx-dim .fx-sw{display:inline}.fx-k[data-k]{background-size:100% 100%!important;box-shadow:none!important}.fx-3d.fx-rise{opacity:1!important;transform:none!important}.fx-eye{display:none!important}.fx-f.fx-h{filter:none;opacity:1;color:inherit;background:none}.fx-3d .fx-in{box-shadow:none;transform:none!important}.fx-back{display:none}}'''
+@media (prefers-reduced-motion:reduce){.fx-f,.fx-in,.fx-eye,.fx-k[data-k],.fx-3d{transition:none!important}.fx-pop,.fx-k[data-k]{animation:none!important}.fx-3d.fx-rise{opacity:1;transform:none}}
+@media print{.fx-sc.on,.fx-sc.fx-dim{flex:1 1 0;opacity:1;box-shadow:none}.fx-say .fx-dim .fx-sw{display:inline}.fx-k[data-k]{text-shadow:none!important;text-decoration:underline dotted 1.5px}.fx-3d.fx-rise{opacity:1!important;transform:none!important}.fx-eye{display:none!important}.fx-f.fx-h{filter:none;opacity:1;color:inherit;background:none}.fx-3d .fx-in{box-shadow:none;transform:none!important}.fx-back{display:none}}'''
 
 JS = r'''(function () {
   "use strict";

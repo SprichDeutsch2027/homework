@@ -1880,17 +1880,37 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
   const rimMeas = document.createElementNS(SVGNS, "text"); rimMeas.setAttribute("class", "smn-rt smn-rtm"); rimSvg.appendChild(rimMeas);
   /* 19.12: на ободку — лише написане: без значка-картинки й без перекладу */
   const rimRaw = it => it.ai && it.ai.q ? it.ai.q : String(it.t || "");
-  const rimTxt = it => rimRaw(it).replace(/\s*\n+\s*/g, " · ").replace(/\s+/g, " ").trim();
+  /* 25.12 (просьба преподавателя): напис — більший, з мерехтливим святковим ободком навколо літер; переклад повільно з'являється й зникає:
+     угорі, над вікнами відео, — рядком під словом (є місце) або замість нього; на ободку — інколи замість слова, по одному, не частіше разу на 16 с.
+     rimPair — слово окремо від перекладу, якщо написали «Wort — переклад»; rimTr — переклад: свій / ✨ / пояснення з полотна, інакше перекладач сайту (з запасом у RTR) */
+  const RTR = new Map(), rimLine = s => String(s || "").replace(/\s*\n+\s*/g, " · ").replace(/\s+/g, " ").replace(/^≈\s*/, "").trim();
+  function rimPair(it) {
+    const s0 = rimLine(rimRaw(it)), m = /\n/.test(rimRaw(it).trim()) ? null : s0.match(/^(.*?)\s*(?:—|–|->|→|=|\s-\s)\s*(.+)$/);
+    if (m && LAT.test(m[1]) && !CYR.test(m[1]) && CYR.test(m[2])) return { w: m[1], tr: m[2] };
+    if (m && LAT.test(m[2]) && !CYR.test(m[2]) && CYR.test(m[1])) return { w: m[2], tr: m[1] };
+    return { w: s0, tr: "" };
+  }
+  const rimTxt = it => rimPair(it).w;
+  function rimTr(it) {
+    const x = it.ex || it.ai, vl = it.v && Array.isArray(it.v.l) && it.v.l.length === 1 ? it.v.l[0] : null, own = it.r ? rLines(it).join(" · ") : (x && x.tr) || rimPair(it).tr || (vl && (vl[L()] || vl.uk || vl.ru)); if (own) return rimLine(own);
+    const w = rimTxt(it), k0 = w.toLowerCase().replace(ART, ""), mw = META && (META.words2 || []).concat(META.words || []).find(o => o && o.w && String(o.w).toLowerCase().replace(ART, "") === k0), mt = mw && (mw[L()] || mw.tr); if (mt) return rimLine(mt);      // слово уроку — переклад з уроку
+    if (!LAT.test(w) || CYR.test(w) || w.length > 90) return "";
+    if (RTR.has(w)) return RTR.get(w); RTR.set(w, "");
+    trOf(w).then(r => { const raw = (r || []).map(y => y[1]).join(" · "), t = rimLine(raw); if (!t || /≈|\s\+\s/.test(raw) || t.toLowerCase() === w.toLowerCase()) return; RTR.set(w, t); clearTimeout(icT); icT = setTimeout(() => icDraw(RING()), 60) }).catch(() => { });
+    return "";
+  }
   const RML = new Map();                                    // текст|клас → довжина в px (шрифт довантажився — переміряти)
   if (document.fonts) { document.fonts.addEventListener && document.fonts.addEventListener("loadingdone", () => { RML.clear(); icLast = ""; try { icDraw(RING()) } catch (e) { } });
-    document.fonts.load && document.fonts.load('21px "SD Caveat"', "Aa Яя Üü").then(() => { RML.clear(); icLast = ""; try { icDraw(RING()) } catch (e) { } }).catch(() => { }) }
-  function rimLen(t, cls) { const k = cls + "|" + t; if (RML.has(k)) return RML.get(k); rimMeas.setAttribute("class", "smn-rt smn-rtm " + cls); rimMeas.textContent = t;
-    let w = 0; try { w = rimMeas.getComputedTextLength() } catch (e) { } if (!w) w = t.length * (cls === "in" ? 10 : 8.6); if (RML.size > 400) RML.clear(); RML.set(k, w); return w }
-  function rimFit(t, cls, max) {                            // обрізати до max px з «…»
-    if (rimLen(t, cls) <= max) return t; let lo = 1, hi = t.length;
-    while (lo < hi) { const m = (lo + hi + 1) >> 1; if (rimLen(t.slice(0, m).trimEnd() + "…", cls) <= max) lo = m; else hi = m - 1 }
+    document.fonts.load && document.fonts.load('30px "SD Caveat"', "Aa Яя Üü").then(() => { RML.clear(); icLast = ""; try { icDraw(RING()) } catch (e) { } }).catch(() => { }) }
+  function rimLen(t, fs) { const k = t; let w = RML.get(k); if (!w) { rimMeas.textContent = t;                      // довжина міряється один раз (шрифт 40 px), далі — пропорційно
+      try { w = rimMeas.getComputedTextLength() } catch (e) { } if (!w) return t.length * fs * .43; if (RML.size > 400) RML.clear(); RML.set(k, w) } return w * fs / 40 }
+  function rimFit(t, fs, max) {                             // обрізати до max px з «…»
+    if (rimLen(t, fs) <= max) return t; let lo = 1, hi = t.length;
+    while (lo < hi) { const m = (lo + hi + 1) >> 1; if (rimLen(t.slice(0, m).trimEnd() + "…", fs) <= max) lo = m; else hi = m - 1 }
     return t.slice(0, lo).trimEnd() + "…";
   }
+  /* переклад на місці max px: трохи дрібніше, якщо довший; ще довший — «…» */
+  function rimTrFit(t, fs, max) { const l = rimLen(t, fs), k = Math.max(.72, Math.min(1, max / Math.max(1, l))); return { t: rimFit(t, fs * k, max), fs: Math.round(fs * k * 10) / 10 } }
   const ePt = (cx, cy, a, b, th) => [cx + a * Math.sin(th * DEG), cy - b * Math.cos(th * DEG)];
   const eDs = (a, b, th) => Math.hypot(a * Math.cos(th * DEG), b * Math.sin(th * DEG)) * DEG;      // px на 1° дуги
   function arcD(cx, cy, a, b, t0, t1) {                     // від t0 до t1 (t1 > t0 — за годинниковою, інакше — проти)
@@ -1926,20 +1946,30 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
       const el = resolve(it.a); return !!(el && rg.card.contains(el)) }).sort((x, y) => x.at - y.at);
     if (!L_.length) return out;
     const V = vidTops(rg), yLim = Math.min(contentTop(rg) - 6, rg.cy - rg.R * .2);
-    /* місце рядка вільне: вище за вміст вправи і не на вікнах відео (з запасом на висоту літер) */
-    const free = (a, b, th) => { const [x, y] = ePt(rg.cx, rg.cy, a, b, th); return y + 12 <= yLim && !V.some(r => x > r.l - 10 && x < r.r + 10 && y + 13 > r.t - 3 && y - 13 < r.b + 3) };
-    const Rx = rg.Rx || rg.R, rows = [];
-    for (let k = 0; k < 4; k++) { const a = Rx - 21 - k * 26, b = rg.R - 21 - k * 26; if (!free(a, b, 0)) break;
-      let Th = 0; while (Th < 68 && free(a, b, Th + .5) && free(a, b, -Th - .5)) Th += .5;
-      Th -= 1; if (Th < 7) continue; rows.push({ a, b, Th, len: arcLen(a, b, -Th, Th), its: [], used: 0 }) }
-    if (!rows.length) { L_.forEach(it => CAPOUT.add(it.id)); return out }
-    for (const it of L_.slice().reverse()) {                // найновіші — точно вгорі; старші, що не влазять, — одразу на ободок
-      const t0 = rimTxt(it); let ok = false;
-      for (const r of rows) { const t = rimFit(t0, "in", Math.min(r.len - 12, 520)), w = rimLen(t, "in") + 24;
-        if (t.length > 1 && r.used + w <= r.len) { r.its.push({ it, t, w }); r.used += w; ok = true; break } }
-      if (!ok) CAPOUT.add(it.id) }
-    rows.forEach(r => { r.its.sort((x, y) => x.it.at - y.it.at); let th = arcTo(r.a, r.b, -r.Th, (r.len - r.used) / 2, 1);
-      r.its.forEach(x => { const t1 = arcTo(r.a, r.b, th, x.w, 1); out.push({ it: x.it, t: x.t, d: arcD(rg.cx, rg.cy, r.a, r.b, th, t1), cls: "in", cur: true }); th = t1 }) });
+    /* місце рядка вільне: вище за вміст вправи і не на вікнах відео (h — пів висоти літер) */
+    const free = (a, b, th, h) => { const [x, y] = ePt(rg.cx, rg.cy, a, b, th); return y + h <= yLim && !V.some(r => x > r.l - 10 && x < r.r + 10 && y + h > r.t - 3 && y - h < r.b + 3) };
+    const Rx = rg.Rx || rg.R, F0 = rg.R > 350 ? 37 : 33, X = L_.slice().reverse().map(it => ({ it, t0: rimTxt(it), tr: rimTr(it) }));
+    const half = (a, b, h, max) => { let Th = 0; while (Th < max && free(a, b, Th + .5, h) && free(a, b, -Th - .5, h)) Th += .5; return Th - 1 };
+    /* 25.12: спочатку — великий шрифт і рядок перекладу під кожним рядком слів; не влазить — без рядків перекладу (він з'являється замість слова); ще ні — дрібніше */
+    const lay = (fs, sub, all) => {
+      const rows = [], ts = Math.round(fs * .7); let pos = 7 + fs * .56;
+      for (let k = 0; k < 5; k++) { const a = Rx - pos, b = rg.R - pos; if (!free(a, b, 0, fs * .44)) break;
+        let Th = half(a, b, fs * .44, 66), p2 = 0; if (Th < 7) { pos += fs * .5; continue }
+        if (sub) { p2 = pos + fs * .5 + ts * .52; const T2 = free(Rx - p2 > 0 ? Rx - p2 : 1, rg.R - p2, 0, ts * .44) ? half(Rx - p2, rg.R - p2, ts * .44, 66) : 0; if (T2 >= Th * .6 && T2 >= 9) Th = Math.min(Th, T2 + 2); else p2 = 0 }
+        rows.push({ a, b, Th, p2, ts, len: arcLen(a, b, -Th, Th), its: [], used: 0 }); pos = p2 ? p2 + ts * .5 + fs * .54 : pos + fs * 1.02 }
+      const rest = []; if (!rows.length) return all ? { rows, rest: X } : null;
+      for (const x of X) { let ok = false;                  // найновіші — точно вгорі
+        for (const r of rows) { const t = rimFit(x.t0, fs, Math.min(r.len - 14, 620)); if (t.length < 2 || (t !== x.t0 && !all)) continue;
+          const lw = rimLen(t, fs), w = (x.tr ? Math.max(lw, Math.min(lw * 1.45, rimLen(x.tr, r.p2 ? ts : fs * .86))) : lw) + fs * .8;
+          if (r.used + w <= r.len) { r.its.push({ it: x.it, t, w, tr: x.tr }); r.used += w; ok = true; break } }
+        if (!ok) { if (!all) return null; rest.push(x) } }
+      return { rows, rest, fs };
+    };
+    const P = lay(F0, true) || lay(F0, false) || lay(F0 * .86, false) || lay(F0 * .74, false, true);
+    P.rest.forEach(x => CAPOUT.add(x.it.id));               // старші, що не влазять, — одразу на ободок
+    P.rows.forEach(r => { r.its.sort((x, y) => x.it.at - y.it.at); let th = arcTo(r.a, r.b, -r.Th, (r.len - r.used) / 2, 1);
+      r.its.forEach(x => { const t1 = arcTo(r.a, r.b, th, x.w, 1), q = x.tr ? rimTrFit(x.tr, r.p2 ? r.ts : P.fs * .86, x.w - 8) : null, a2 = Rx - r.p2, b2 = rg.R - r.p2;
+        out.push({ it: x.it, t: x.t, d: arcD(rg.cx, rg.cy, r.a, r.b, th, t1), cls: "in", cur: true, fs: P.fs, tr: q ? q.t : "", tfs: q ? q.fs : 0, d2: q && r.p2 ? arcD(rg.cx, rg.cy, a2, b2, th - 3, t1 + 3) : "" }); th = t1 }) });
     return out;
   }
   /* складені (і з інших вправ / частин) — по ободку зовнішнього кола: середня лінія між меню сайту й краєм примарного кола; праворуч, потім ліворуч, згори вниз */
@@ -1948,47 +1978,70 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
     const dx = (rg.Rx || rg.R) - rg.R, gi = o.ro + 4, b = (gi + (rg.Ro2 || gi + 80)) / 2, a = (gi + dx + (rg.Ro2x || rg.Ro2 || gi + 80)) / 2;
     /* 19.12 (просьба преподавателя): лише по боках (35…145° праворуч і ліворуч) — верх і низ кола на ноутбуці часто за краєм екрана;
        не влазить у середню лінію — ще ряд ближче до центру й ряд ззовні (у межах примарного кола) */
-    const bw = ((rg.Ro2 || gi + 80) - gi) / 2, off = Math.max(0, Math.min(26, bw - 13)), rows = [0].concat(off >= 14 ? [-off, off] : []).map(k => ({ a: a + k, b: b + k }));
-    const free = (th, A, B) => { const [x, y] = ePt(rg.cx, rg.cy, A, B, th); return x > 18 && x < W - 18 && y > 74 && y < H - 60 && !(x < 160 && y < 84) && !(x < 560 && y > H - 66) };
-    const segs = [];                                        // вільні проміжки: праворуч 35…145°, ліворуч −35…−145° (згори вниз), ряд за рядом
-    rows.forEach(rw => [[35, 145, .5], [-35, -145, -.5]].forEach(([f, t, st]) => { let s0 = null; for (let th = f; st > 0 ? th <= t : th >= t; th += st) { const ok = free(th, rw.a, rw.b);
-      if (ok && s0 === null) s0 = th; if ((!ok || th === t) && s0 !== null) { const e = ok ? th : th - st; if (Math.abs(e - s0) > 6) segs.push([s0, e, rw.a, rw.b]); s0 = null } } }));
-    let L_ = icList(rg); const out = [];
-    for (let tries = 0; tries < 30; tries++) {
-      out.length = 0; let si = 0, th = segs.length ? segs[0][0] : 0, ok = true;
-      for (const x of L_) { const t0 = rimTxt(x.it);
-        let placed = false;
+    const bw = ((rg.Ro2 || gi + 80) - gi) / 2, H8 = 74;
+    const free = (th, A, B) => { const [x, y] = ePt(rg.cx, rg.cy, A, B, th); return x > 20 && x < W - 20 && y > H8 && y < H - 60 && !(x < 160 && y < 84) && !(x < 560 && y > H - 66) };
+    const all = icList(rg).map(x => ({ x, t0: rimTxt(x.it), tr: rimTr(x.it) }));
+    /* 25.12: шрифт — найбільший, з яким усі слова ще вміщаються (29 → 19 px); рядів — три, якщо коло досить широке */
+    const place = (fs, L_, must) => {
+      const off = Math.max(0, Math.min(fs * 1.42, bw - fs * .6)), rows = [0].concat(off >= fs * 1.1 ? [-off, off] : []).map(k => ({ a: a + k, b: b + k })), segs = [];      // вільні проміжки: праворуч 35…145°, ліворуч −35…−145° (згори вниз), ряд за рядом
+      rows.forEach(rw => [[35, 145, .5], [-35, -145, -.5]].forEach(([f, t, st]) => { let s0 = null; for (let th = f; st > 0 ? th <= t : th >= t; th += st) { const ok = free(th, rw.a, rw.b);
+        if (ok && s0 === null) s0 = th; if ((!ok || th === t) && s0 !== null) { const e = ok ? th : th - st; if (Math.abs(e - s0) > 6) segs.push([s0, e, rw.a, rw.b]); s0 = null } } }));
+      const out = []; let si = 0, th = segs.length ? segs[0][0] : 0;
+      for (const { x, t0, tr } of L_) { let placed = false;
         while (si < segs.length && !placed) { const [s0, e0, a, b] = segs[si], dir = e0 > s0 ? 1 : -1; if (Math.abs(th - s0) > 0 && (dir > 0 ? th < s0 : th > s0)) th = s0;
-          const room = arcLen(a, b, th, e0), t = rimFit(t0, "out", Math.min(room - 8, 560)), w = rimLen(t, "out") + 22;
-          if (room >= Math.min(160, rimLen(t0, "out") + 22) && t.length > 1) { const t1 = arcTo(a, b, th, w, dir);
+          const room = arcLen(a, b, th, e0), full = rimLen(t0, fs), t = rimFit(t0, fs, Math.min(room - 10, 600)), lw = rimLen(t, fs), w = (tr ? Math.max(lw, Math.min(lw * 1.3, rimLen(tr, fs * .9))) : lw) + fs * 1.05;
+          if (room >= Math.min(170, full + fs) && t.length > 1) { const t1 = arcTo(a, b, th, Math.min(w, room), dir);
             /* праворуч шлях за годинниковою (згори вниз), ліворуч — знизу вгору (теж за годинниковою): верх літер — назовні */
-            const d = dir > 0 ? arcD(rg.cx, rg.cy, a, b, th, t1) : arcD(rg.cx, rg.cy, a, b, t1, th);
-            out.push({ it: x.it, t, d, cls: "out", cur: x.cur || x.p === PAGE && exNum(x.it, x.p) === icCurNum(), p: x.p }); th = t1; placed = true }
+            const d = dir > 0 ? arcD(rg.cx, rg.cy, a, b, th, t1) : arcD(rg.cx, rg.cy, a, b, t1, th), q = tr ? rimTrFit(tr, fs * .92, Math.min(w, room) - 6) : null;
+            out.push({ it: x.it, t, d, cls: "out", cur: x.cur || x.p === PAGE && exNum(x.it, x.p) === icCurNum(), p: x.p, fs, tr: q ? q.t : "", tfs: q ? q.fs : 0, d2: "" }); th = t1; placed = true }
           else { si++; th = si < segs.length ? segs[si][0] : th } }
-        if (!placed) { ok = false; break } }
-      if (ok || !L_.length) break; L_ = L_.slice(1);         // не влазить — найстаріший іде (він є в Нотатках і на сторінці)
-    }
-    return out;
+        if (!placed) return null }
+      return out;
+    };
+    for (const fs of [29, 26, 23, 20, 19]) { const r = place(fs, all); if (r) return r }
+    let L_ = all; for (let i = 0; i < 40 && L_.length; i++) { L_ = L_.slice(1); const r = place(19, L_); if (r) return r }      // не влазить — найстаріший іде (він є в Нотатках і на сторінці)
+    return [];
   }
   function icDraw(rg) {
     if (!icL.isConnected) { document.body.appendChild(icL); document.body.appendChild(icPop) }
     if (!rimSvg.isConnected) icL.appendChild(rimSvg);
-    if (!rg || hidden) { [...rimSvg.querySelectorAll(".smn-rg")].forEach(x => x.remove()); rimDefs.innerHTML = ""; icLast = ""; icHide(true); return }
+    if (!rg || hidden) { [...rimSvg.querySelectorAll(".smn-rg")].forEach(x => x.remove()); rimDefs.innerHTML = ""; icLast = ""; icHide(true); rimSnow(0); return }
     const P = rimInner(rg).concat(rimOuter(rg)), tt = IT();
-    const sig = P.map(x => x.it.id + "|" + x.cls + "|" + x.t + "|" + x.d + "|" + (x.cur ? 1 : 0)).join(";") + "|" + innerWidth + "x" + innerHeight;
+    rimSnow(P.filter(x => x.cls === "out").length);
+    const sig = P.map(x => x.it.id + "|" + x.cls + "|" + x.t + "|" + x.tr + "|" + x.d + "|" + x.fs + "|" + (x.cur ? 1 : 0)).join(";") + "|" + innerWidth + "x" + innerHeight;
     if (sig === icLast) return; icLast = sig;
     const have = new Map([...rimSvg.querySelectorAll(".smn-rg")].map(g => [g.dataset.id, g])); rimDefs.innerHTML = "";
     P.forEach((x, i) => { const it = x.it, pid = "smn-rp-" + i, kind = it.w === 2 || it.ai ? "ai" : it.w ? "board" : "note";
       const path = document.createElementNS(SVGNS, "path"); path.id = pid; path.setAttribute("d", x.d); rimDefs.appendChild(path);
+      if (x.d2) { const p2 = document.createElementNS(SVGNS, "path"); p2.id = pid + "t"; p2.setAttribute("d", x.d2); rimDefs.appendChild(p2) }
       let g = have.get(it.id); have.delete(it.id); const was = g && g.dataset.c;
-      if (!g) { g = document.createElementNS(SVGNS, "g"); g.dataset.id = it.id; const tx = document.createElementNS(SVGNS, "text"), tp = document.createElementNS(SVGNS, "textPath"); tx.appendChild(tp); g.appendChild(tx); rimSvg.appendChild(g) }
-      const tx = g.firstChild, tp = tx.firstChild; tp.setAttribute("href", "#" + pid); tp.setAttribute("startOffset", "50%"); tp.textContent = x.t;
-      g.dataset.p = x.p || PAGE; g.dataset.c = x.cls;
-      g.setAttribute("class", `smn-rg smn-rt k${colOf(it)} ${it.by === "t" ? "bt" : "bs"} ${x.cls} ${x.cur ? "cur" : "far"}`); tx.setAttribute("lang", LAT.test(x.t) && !CYR.test(x.t) ? TL : "");
+      /* шари: сяйво → мерехтливий ободок (золото / червоне) → слово з білою кромкою; окремо — переклад; зірочка біля слова */
+      if (!g) { g = document.createElementNS(SVGNS, "g"); g.dataset.id = it.id;
+        [["hg", "w"], ["hb", "w"], ["hf", "w"], ["hg", "t"], ["hf", "t"]].forEach(([c, k]) => { const tx = document.createElementNS(SVGNS, "text"), tp = document.createElementNS(SVGNS, "textPath"); tx.setAttribute("class", c + " " + k); tx.appendChild(tp); g.appendChild(tx); if (c + k !== "hfw") tx.setAttribute("aria-hidden", "true") });
+        const st = document.createElementNS(SVGNS, "path"); st.setAttribute("class", "hs"); st.setAttribute("d", "M0-9Q1.2-1.2 9 0Q1.2 1.2 0 9Q-1.2 1.2-9 0Q-1.2-1.2 0-9Z"); const sg = document.createElementNS(SVGNS, "g"); sg.appendChild(st); g.appendChild(sg); rimSvg.appendChild(g) }
+      g.dataset.p = x.p || PAGE; g.dataset.c = x.cls; g.dataset.tr = x.tr ? "1" : ""; g.dataset.at = String(it.ed || it.at || 0);
+      const on = g.classList.contains("tron") && x.tr && was === x.cls;
+      g.setAttribute("class", `smn-rg smn-rt k${colOf(it)} ${it.by === "t" ? "bt" : "bs"} ${x.cls} ${x.cur ? "cur" : "far"}${x.d2 ? " sub" : ""}${on ? " tron" : ""} g${Math.floor(hash01(it.id) * 4)}`);
+      g.style.setProperty("--fs", x.fs + "px"); g.style.setProperty("--tfs", (x.tfs || x.fs) + "px");
+      g.querySelectorAll("text").forEach(tx => { const tr = tx.classList.contains("t"), tp = tx.firstChild, h = "#" + pid + (tr && x.d2 ? "t" : ""), v = tr ? x.tr : x.t; if (tp.getAttribute("href") !== h) tp.setAttribute("href", h); tp.setAttribute("startOffset", "50%"); if (tp.textContent !== v) tp.textContent = v;
+        tx.setAttribute("lang", tr ? L1() : LAT.test(v) && !CYR.test(v) ? TL : "") });
+      { try { const mid = path.getTotalLength ? path : null, half = rimLen(x.t, x.fs) / 2 + x.fs * .2, p0 = mid.getPointAtLength(Math.min(mid.getTotalLength(), mid.getTotalLength() / 2 + half)), p1 = mid.getPointAtLength(mid.getTotalLength() / 2), dx = rg.cx - p0.x, dy = rg.cy - p0.y, l = Math.hypot(dx, dy) || 1, up = -x.fs * .3;
+          g.lastChild.setAttribute("transform", `translate(${(p0.x + dx / l * up).toFixed(1)} ${(p0.y + dy / l * up).toFixed(1)}) scale(${(x.fs / 34).toFixed(2)})`) } catch (e) { } }
       g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-label", x.t.slice(0, 120));
       if (was !== x.cls || icFold.has(it.id)) { icFold.delete(it.id); g.classList.remove("pop"); void g.getBoundingClientRect(); g.classList.add("pop") } });
     have.forEach(g => g.remove());
   }
+  const hash01 = t => { let h = 7; t = String(t); for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0; return h % 1000 / 1000 };
+  /* скільки слів лежить на крайньому ободку — rime.js засніжує його */
+  function rimSnow(n) { if (window.__mnRim === n) return; window.__mnRim = n; try { document.dispatchEvent(new CustomEvent("mn:rim", { detail: { n } })) } catch (e) { } }
+  { let tw = 0; if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => { if (!document.hidden && rimSvg.isConnected && rimSvg.querySelector(".smn-rg")) rimSvg.dataset.tw = tw = (tw + 1) % 4 }, 700) }      // мерехтіння ободка літер — фазами, як гірлянда
+  /* переклад: угорі — кожне слово у своєму ритмі (перший раз через 3,5 с, видно 8 с, потім 10 с перерви); на ободку — одне слово за раз, кожні 16 с на 7,5 с */
+  let rtOut = "", rtAt = 0, rtI = 0;
+  setInterval(() => { if (document.hidden || !rimSvg.isConnected) return; const now = Date.now(), G_ = [...rimSvg.querySelectorAll(".smn-rg")]; if (!G_.length) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { G_.forEach(g => g.classList.toggle("tron", g.classList.contains("sub") && !!g.dataset.tr)); return }
+    const O = G_.filter(g => g.dataset.c === "out" && g.dataset.tr);
+    if (!O.length) rtAt = now - 8000; if (rtOut && now - rtAt > 7500) rtOut = ""; if (!rtOut && O.length && now - rtAt > 16000) { rtI = (rtI + 1) % O.length; rtOut = O[rtI].dataset.id; rtAt = now }
+    G_.forEach(g => { const inn = g.dataset.c === "in", age = now - +g.dataset.at - 3500, on = !!g.dataset.tr && g.dataset.id !== icOpen && (inn ? age > 0 && age % 18000 < 8000 : g.dataset.id === rtOut); if (g.classList.contains("tron") !== on) g.classList.toggle("tron", on) }) }, 1000);
   const icCurNum = () => { const rg = RING(); const n = rg && rg.card && rg.card.querySelector && rg.card.querySelector("h2 .num"); return n ? txt(n) : "" };
   function icFind(id) { for (const p of lessonPages()) { const it = itemsOf(viewKeys(p)).find(x => x.id === id); if (it) return { it, p } } return null }
   function icShow(b, pin) {
@@ -2074,7 +2127,7 @@ ${ctx ? `Lesson exercise (only to choose the right meaning): """${ctx}"""\n` : "
     saveProfile: async lessons => { if (!NICK() || !window.siteNotes) return false; (lessons && lessons.length ? lessons : [LESSON]).forEach(les => lessonPages(les).forEach(p => mirP.add(p)));
       clearTimeout(mirT); return await doMirror() }, net: () => ({ mode: NET.mode, st: NET.st, links: [...NET.links.values()].filter(l => l.ok).map(l => l.who || l.skey || l.id) })
   };
-  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=14"; document.head.appendChild(css);
+  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = BASE + "mn.css?v=15"; document.head.appendChild(css);
   document.body.appendChild(layer); document.body.appendChild(plus); document.body.appendChild(bdL);
   css.onload = () => render();
   const ro = window.ResizeObserver ? new ResizeObserver(relayout) : null; if (ro && PG()) ro.observe(PG());

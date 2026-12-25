@@ -855,6 +855,8 @@
     const cells = [...m.children].filter(x => !/^(svg)$/i.test(x.tagName) && !x.classList.contains("sd-gm-thr") && !x.classList.contains("lx-lines")), L = [];
     for (let i = 0; i + 2 < cells.length; i += 3) L.push(cells[i]);
     const R_ = [...m.querySelectorAll(".ia-mr.ia-c")], idx = g.cks[g.ck].map(r_ => U.indexOf(r_)).filter(i => i >= 0 && L[i] && txt(L[i]).trim()); if (!idx.length) return;
+    { const W = L.map((l, i) => { if (!l || !l.classList.contains("ia-c") || !key[i]) return ""; const c = l.style.getPropertyValue("--ia-bd"), r = R_.find(x => x.style.getPropertyValue("--ia-bd") === c), t = r ? mtLetter(r) : ""; return t && t !== key[i] ? i + t : "" }).filter(Boolean);
+      if (g.mtW) W.forEach(w => { if (!g.mtW.includes(w)) try { document.dispatchEvent(new CustomEvent("sd:oops", { detail: { k: [((location.pathname.match(/part(\d+)/) || [])[1] || ""), g.num, "m", w].join("|") } })) } catch (e) { } }); g.mtW = W }      // 25.12: неверная пара — тоже ошибка для инея
     const ok = idx.every(i => { const l = L[i]; if (!l.classList.contains("ia-c")) return false;
       const c = l.style.getPropertyValue("--ia-bd"), r = R_.find(x => x.style.getPropertyValue("--ia-bd") === c); return !!r && mtLetter(r) === key[i] });
     g.mtOk = g.mtOk || {}; const was = g.mtOk[g.ck]; g.mtOk[g.ck] = ok; if (!ok || was !== false) return;      // уже было верно / первый взгляд (после перезагрузки) — без реакции
@@ -1344,8 +1346,14 @@
     c.querySelectorAll(".n,.emo,.sn,.hint,.sd-va-b,.sd-va-x,button,.ia-brk,.ia-parts,.lk-fr").forEach(x => x.remove());
     const s = txt(c); return s.split(" ").length >= 2 ? s : K1 || "";
   }
+  /* 25.12: ошибка — и для инея на внутреннем круге (rime.js): «часть · упражнение · пункт · что ответили» — одна и та же ошибка считается один раз */
+  function rimeErr(g, it, gap) {
+    try { const i = it || (gap && gap.closest("p,li")), on = i && (i.querySelector(".ia-opt.on") || i.querySelector(".ia-slot.ia-c")), b = i && i.querySelector(".ia-build"), w = i && i.querySelector(".gap.ia-w.fx-wr");
+      const u = gap ? txt(gap) : on ? on.dataset.lab || txt(on) : b ? bkText(b) : w ? txt(w) : "", gs = gap ? [...g.el.querySelectorAll(".gap")].indexOf(gap) : -1, n = i ? [...g.el.querySelectorAll("p,li")].indexOf(i) : -1;
+      document.dispatchEvent(new CustomEvent("sd:oops", { detail: { k: [((location.pathname.match(/part(\d+)/) || [])[1] || ""), g.num, n, gs, String(u).trim().toLowerCase().slice(0, 40)].join("|") } })) } catch (e) { }
+  }
   function oops(g, it, gap) {
-    if (!g || !g.el) return; const now = Date.now(); jr({ ev: "oops", ex: g.num });
+    if (!g || !g.el) return; const now = Date.now(); jr({ ev: "oops", ex: g.num }); rimeErr(g, it, gap);
     const item = it || (gap && gap.closest("p,li")) || null, e = khEntry(g, item, gap); if (!e) { if (RG.on && now - khAt > 450) spin(-5, "bad"); khAt = now; return }
     let u = "", k = String(e.a || "").split(/\s+\/\s+/)[0].replace(/\s*\([^)]*\)\s*/g, " ").trim();
     if (gap) { u = txt(gap); const f = keyForm(g, gap); if (f) k = f.replace(/\s*\([^)]*\)\s*/g, " ").trim() }
@@ -1373,6 +1381,10 @@
   { let q = 0; const soon = () => { clearTimeout(q); q = setTimeout(blAll, 40) }; ["click", "keyup", "ia:change", "ia:ready", "gm:recv", "gm:ring"].forEach(e => document.addEventListener(e, soon, true)); setInterval(() => { if (!document.hidden) blAll() }, 700) }
   /* неверный выбор в списке и в сцене (site.js красит пункт sd-pk-bad) */
   new MutationObserver(ms => { if (!G[cur]) return; const m = ms.find(m => m.target.classList && m.target.classList.contains("sd-pk-bad") && !/\bsd-pk-bad\b/.test(m.oldValue || "") && G[cur].el.contains(m.target)); if (m) oops(G[cur], m.target) })
+    .observe(page, { subtree: true, attributes: true, attributeFilter: ["class"], attributeOldValue: true });
+  /* 25.12: был неверный вариант, нажали другой неверный — класс пункта не меняется, а ошибка новая (для инея) */
+  new MutationObserver(ms => { if (!G[cur]) return; const S_ = new Set(); ms.forEach(m => { const o = m.target; if (o.classList && o.classList.contains("ia-opt") && o.classList.contains("on") && !/\bon\b/.test(m.oldValue || "") && G[cur].el.contains(o)) S_.add(o) });
+    S_.forEach(o => setTimeout(() => { const it = o.closest(".sd-pk"); if (it && it.classList.contains("sd-pk-bad") && o.classList.contains("on") && G[cur]) rimeErr(G[cur], it) }, 350)) })
     .observe(page, { subtree: true, attributes: true, attributeFilter: ["class"], attributeOldValue: true });
   function glint() { if (RM) return; const gl = ringEl.querySelector(".sd-gm-gl"); if (gl) { gl.classList.remove("go"); void gl.getBoundingClientRect(); gl.classList.add("go") } }
   /* верный выбор в списке (не сцена) — тоже отмечаем */
@@ -3111,7 +3123,7 @@
     heal: (n, c) => { const g = G[cur]; if (!g || !RG.on) return ""; const WH = innerWidth + "x" + innerHeight, win = () => { if (vidK() >= 0 && vidK() < vidC().length - 1) { g.vk = vidK() + 1; return true } return false }, font = () => { g.layZ = [WH, Math.max(.78, rgZ * .9)]; return true };
       let how = "fit"; if (n > 1) how = n % 2 === 0 ? (win() ? "win" : font() && "font") : (font(), "font"); g.apK = g.fxZk = null; g.fxZ = undefined; ringFit(true, how !== "fit"); return how },
     cmd: k => { const g = G[cur]; if (!g) return; const WH = innerWidth + "x" + innerHeight; if (k === "fit") { g.layZ = g.vkPin = g.vidOut = g.noRing = null; g.vk = 0; g.vkRd = null } else if (k === "less") { g.vkPin = null; g.vk = Math.min(Math.max(0, vidC().length - 1), Math.max(0, vidK()) + 1) } else { g.vk = Math.max(0, vidK() - 1); g.vkPin = WH } g.apK = g.fxZk = null; g.fxZ = undefined; ringFit(true) } };
-  { const s = document.createElement("script"); s.src = PBASE + "lay.js?v=1"; s.async = true; document.body.appendChild(s) }
+  ["lay.js?v=1", "rime.js?v=1"].forEach(f => { const s = document.createElement("script"); s.src = PBASE + f; s.async = true; document.body.appendChild(s) });      // rime.js — 25.12: иней от ошибок и снег от слов на ободке
   function jrRate(g, rb) {
     const L = JRT(); popShow(rb, `<div class="sd-gm-rate"><button type="button" data-v="1" title="${esc(L.ok)}">👍</button><button type="button" data-v="-1" title="${esc(L.bad)}">👎</button></div>`);
     if (popEl.hidden) return;

@@ -174,6 +174,7 @@ def rolle(t, starter, exam, out):
 
 CMD = re.compile(r"(?<!\w)(?:нажми|натисни|выбери|вибери|обери|впиши|запиши|скажи (?:по-немецки|німецькою|по-английски|англійською)|klick\w*|drück\w*|click|press|tap)(?!\w)", re.I)
 CYR = re.compile(r"[А-Яа-яЁёІіЇїЄєҐґ]")
+RULEQ = re.compile(r"\b(?:Die Regel|The rule|Welche[srnm]? (?:kleine )?(?:Wort|Verb|Artikel|Form|Fall|Kasus|Endung|Zeitform|Präposition)|Which (?:little )?(?:word|verb|tense|form|preposition|article|ending))\b", re.I)
 
 
 def labels(t, out):
@@ -182,6 +183,10 @@ def labels(t, out):
         for m in re.finditer(r'data-scene="([^"]*)"', b):
             if CYR.search(m.group(1)): out.append(("✗", num, f"сцена на языке ученика: «{html.unescape(m.group(1))}» — напиши на изучаемом"))
         for k, (at, x) in enumerate([z for z in items(b) if 'class="n"' in z[1]], 1):
+            q = txt(re.sub(r'<span class="fx-src">.*?</span>|„[^“]*“|“[^”]*”', " ", x, flags=re.S))      # 25.12: правило, вопрос о форме и выводы правила — на языке ученика
+            if num == "2.0" and "fx-src" in x and not CYR.search(re.sub(r"\[[^\[\]]*\]", " ", q)): out.append(("✗", num, f"п. {k}: вопрос о правиле — на языке ученика (REGELN, раздел 2, 2.0): «{q[:60].strip()}»")); continue
+            if num == "2.0": continue
+            if num[:1] == "2" and RULEQ.search(q) and not CYR.search(q): out.append(("✗", num, f"п. {k}: правило и вопрос о форме — на языке ученика: «{RULEQ.search(q).group(0)} …»"))
             if re.search(r"fx-(?:rolle|takes|aim|pre|own|ear)", at) or 'class="fx-tr"' in x or not re.search(r'data-au=|\[[^\[\]]*/[^\[\]]*\]', x): continue
             s = re.sub(r"<i>.*?</i>", " ", x, flags=re.S); s = txt(re.sub(r"«[^»]*»", " ", s)); s = re.sub(r"\[[^\[\]]*/[^\[\]]*\]", " ", s)
             c = CMD.search(s)
