@@ -314,7 +314,8 @@
  "read": {
   "t": "Der falsche Hase",
   "a": 4,
-  "v": 1
+  "v": 2,
+  "n": 0
  },
  "hw": "https://sprichdeutsch2027.github.io/homework/de97_U15_A2_2026-12-25.html"
 }
