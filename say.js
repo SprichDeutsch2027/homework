@@ -21,6 +21,7 @@
     if (id) out.push(`${A}${tl}/${g || (w > 3 && parseInt(h.slice(-1), 36) % 2 ? "m" : "f")}/${id}.mp3`);
     if (w < 4 && k.length < 41 && !/[0-9.!?]/.test(k)) { out.push(`${A}${tl}/lex/${h}.mp3`); const b = k.replace(ART, ""); if (b !== k) { const j = (IX[tl] || {})[b]; if (j) out.push(`${A}${tl}/f/${j}.mp3`); out.push(`${A}${tl}/lex/${voH(b)}.mp3`) } } return out.filter(u => !miss.has(u) && !BAD.includes(u.slice(A.length))) }
   /* 24.12: ученик пометил запись «погано звучить» — на его устройстве берём следующую (запись словаря или голос браузера) */
+  const NV = /\/(f|m)\/[^/]+$/;      // папки с новым голосом (v5, 24.12) — без замедления
   let BAD = []; try { BAD = JSON.parse(localStorage.getItem("sd_qc_s") || "[]") || [] } catch (e) { }
   const bad = (tl, text) => { const u = urls(tl, text)[0]; if (!u) return; BAD.push(u.slice(A.length)); BAD = BAD.slice(-400); try { localStorage.setItem("sd_qc_s", JSON.stringify(BAD)) } catch (e) { } };
   const has = (tl, text) => { const k = key(text); return !!((IX[tl] || {})[k] || (EX[tl] && EX[tl].has(voH(k)))) };
@@ -37,9 +38,9 @@
       /* Chrome глотает фразу, если говорить сразу после cancel() */ speechSynthesis.cancel(); setTimeout(() => { if (me === tok) speechSynthesis.speak(u) }, 60) } catch (e) { end() } }
   function run(text, o, slow) { stop(); const me = tok, tl = o.tl || "de", rate = (o.rate || 1) * (slow ? .72 : 1); return new Promise(res => { let fin = false; const end = () => { if (fin) return; fin = true; if (me === tok) cur = null; res() }; cur = end;
       const L = urls(tl, text, o.g), go = () => { if (me !== tok) return end(); const u = L.shift(); if (!u) return speak(tl, String(text).replace(/\s+/g, " ").trim(), rate, me, end); let ok = false, nx = false, rm = far(u); const bad = () => { if (rm && !ok && !nx && me === tok) { rm = ""; hostBad++; au.src = u; const q = au.play(); q && q.catch(e => { if (me === tok && !ok && e && e.name !== "AbortError") bad() }); return } if (!ok && !nx && me === tok) { nx = true; if (navigator.onLine !== false) miss.add(u); go() } };
-        au.onplaying = () => { ok = true; if (rm) hostBad = 0 }; au.onended = () => { if (me === tok) end() }; au.onerror = bad; au.src = rm || u; try { au.preservesPitch = true; au.defaultPlaybackRate = au.playbackRate = (key(text).split(" ").length > 3 ? .88 : .95) * rate;
+        au.onplaying = () => { ok = true; if (rm) hostBad = 0 }; au.onended = () => { if (me === tok) end() }; au.onerror = bad; au.src = rm || u; try { au.preservesPitch = true; const nv = NV.test(u); au.defaultPlaybackRate = au.playbackRate = (nv ? 1 : key(text).split(" ").length > 3 ? .88 : .95) * rate;
           /* записи предложений разной скорости (бывает 25 букв в секунду): быстрые замедляем сильнее, неторопливые не трогаем */
-          const len = key(text).length; au.onloadedmetadata = len > 18 && key(text).split(" ").length > 3 ? () => { if (me === tok && au.duration > .3 && au.duration < 60) au.playbackRate = Math.min(1, Math.max(.74, au.duration / len / .062)) * rate } : null;
+          const len = key(text).length; au.onloadedmetadata = !nv && len > 18 && key(text).split(" ").length > 3 ? () => { if (me === tok && au.duration > .3 && au.duration < 60) au.playbackRate = Math.min(1, Math.max(.74, au.duration / len / .062)) * rate } : null;
           /* 25.12: записи новым голосом (words/audio/<язык>/v5.json, tools/voice/best_apply.py) — на своей скорости: так его принял преподаватель */
           if ((V5[tl] || new Set()).has(u.slice(A.length + tl.length + 1, -4))) { au.defaultPlaybackRate = au.playbackRate = rate; au.onloadedmetadata = null } } catch (e) { }
         const r0 = rm, p = au.play(); p && p.catch(e => { if (me !== tok || ok || r0 !== rm) return; if (e && e.name === "NotAllowedError") { nx = true; L.length = 0; go() } else if (e && e.name !== "AbortError") bad() }) }; go() }) }

@@ -19,6 +19,7 @@ function voH(str) {
   h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
   return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
 }
+VO.nv = /\/(f|m)\/[^/]+$/;     // папки с новым голосом (v5, 24.12): играют на своей скорости — преподаватель принял их без замедления
 VO.miss = new Set();          // слова, для которых записи словаря нет (не спрашиваем сервер второй раз)
 /* играет запись фразы; true — запись есть (onend будет вызван в конце), false — записи нет, пусть говорит браузер.
    Сначала записи тем (index.json, голос по полу), потом — записи слов словаря A1–B2 (audio/<язык>/lex/, женский голос):
@@ -30,7 +31,7 @@ function voPlay(text, tl, g, rate, onend, fb) {
   if (!url) { if (!k || k.length > 40 || k.split(" ").length > 3 || /[0-9]/.test(k) || VO.miss.has(tl + k)) return false;
     url = `audio/${tl}/lex/${voH(k)}.mp3`; lex = true }
   shush(); let far = VO.host && VO.hostBad < 3 ? VO.host + url + (VO.hv || "") : ""; const tok = VO.tok, a = new Audio(far || url); VO.a = a;
-  try { a.preservesPitch = true; a.playbackRate = (rate || 1) * VO.rate; if ((VO.v5[tl] || new Set()).has(url.slice(7 + tl.length, -4))) a.playbackRate = rate || 1 } catch (e) { }
+  try { a.preservesPitch = true; a.playbackRate = (rate || 1) * (VO.nv.test(url) ? 1 : VO.rate); if ((VO.v5[tl] || new Set()).has(url.slice(7 + tl.length, -4))) a.playbackRate = rate || 1 } catch (e) { }
   let done = false, started = false; const fin = () => { if (done) return; done = true; if (tok === VO.tok) { VO.a = null; if (onend) onend() } };
   a.onplaying = () => { started = true; if (far) VO.hostBad = 0 };
   const near = () => { if (!far || started || done || tok !== VO.tok) return false; far = ""; VO.hostBad++; const pr = a.playbackRate; a.src = url; try { a.playbackRate = pr } catch (e) { } const q = a.play(); if (q && q.catch) q.catch(e => { if (e && e.name !== "AbortError" && !lex && !a.error) fin() }); return true };
