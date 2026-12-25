@@ -1074,6 +1074,17 @@
 "s": "lesson"
 }
 ],
+"ausprobieren": [
+{
+"w": "ausprobieren",
+"t": [
+"випро",
+"испро"
+],
+"i": "img/lx/de94_U15_B1_2026-12-25/ausprobieren.webp",
+"s": "lesson"
+}
+],
 "ausrichten": [
 {
 "w": "ausrichten",
@@ -1131,6 +1142,19 @@
 "окна"
 ],
 "i": "img/lx/de46_U6_B1_2026-12-16/aussicht.webp",
+"s": "lesson"
+}
+],
+"aussortieren": [
+{
+"w": "aussortieren",
+"t": [
+"відіб",
+"зайве",
+"лишне",
+"отобр"
+],
+"i": "img/lx/de94_U15_B1_2026-12-25/aussortieren.webp",
 "s": "lesson"
 }
 ],
@@ -6453,6 +6477,19 @@
 "s": "lesson"
 }
 ],
+"klapptisch": [
+{
+"w": "der Klapptisch",
+"t": [
+"розкл",
+"склад",
+"стол",
+"стіл"
+],
+"i": "img/lx/de94_U15_B1_2026-12-25/klapptisch.webp",
+"s": "lesson"
+}
+],
 "klassenarbeit": [
 {
 "w": "die Klassenarbeit",
@@ -10275,6 +10312,16 @@
 "памят"
 ],
 "i": "img/lx/de81_U14_B1_2026-12-20/speicherplatz.webp",
+"s": "lesson"
+}
+],
+"spenden": [
+{
+"w": "spenden",
+"t": [
+"жертв"
+],
+"i": "img/lx/de94_U15_B1_2026-12-25/spenden.webp",
 "s": "lesson"
 }
 ],
