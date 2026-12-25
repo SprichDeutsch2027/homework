@@ -1431,21 +1431,25 @@
   }
   /* 25.12: низ фразы над словами рамки — как можно ниже (крупнее шрифт), но так, чтобы ВСЕ слова поместились под ней: не поместились (fxChips, g.bkBad) — граница выше, потом окна видео меньше */
   const BKY = [.37, .31, .25, .19, .12], bkK = g => innerWidth + "x" + innerHeight + "|" + vidK(), bankY = g => BKY[g.bkY && g.bkY[0] === bkK(g) ? g.bkY[1] : 0];
-  function lensFit(g, q, z) {               // true — кусок вписан в круг (овал Rx = R·q) при zoom z
+  /* 25.12 (преподаватель: «шрифт стал мельче», 1.7): под окнами видео пункт вписывался только по середине остатка круга, низ упирался в узкую хорду, а место под окнами пустовало.
+     Не вписался по середине — пробуем выше (up: 0 — середина, 1 — вплотную под бусинами) и только потом мельче */
+  function lensFit(g, q, z) { return lensFitAt(g, q, z, 0) || !!(g && g.fx && !g.fxBank && vidK() >= 0) && (lensFitAt(g, q, z, .5) || lensFitAt(g, q, z, 1)) }
+  function lensFitAt(g, q, z, up) {               // true — кусок вписан в круг (овал Rx = R·q) при zoom z
     const R_ = document.documentElement, { cx, cy, R } = RG, Ax = R * q, Ay = R, H = innerHeight, sb = document.querySelector(".sitebar .sb-dock");
     let ytop = Math.max(cy - R + 26, ringTop() ? ringTop() + 12 : 0), ybot = Math.min(cy + R - (g && g.cks ? 46 : 26), H - (sb ? sb.offsetHeight + 22 : 64));
     if (g && g.fx) { ytop = Math.max(ytop + (g.tight ? 34 : 50), cy - R * .62); if (g.fxBank) ybot = Math.min(ybot, cy + R * (vidK() >= 0 ? bankY(g) : .1)) }     // 14.12: окна в круге — пункт чуть ниже, орбиты уже     // сцена: над пунктом — бусины, под ним — орбиты слов
+    const yAt = h => { const m = Math.max(ytop, (ytop + ybot) / 2 - h / 2); return m - (m - ytop) * up };
     const chord = y => { const k = (y - cy) / Ay; return Math.abs(k) >= 1 ? 0 : 2 * Ax * Math.sqrt(1 - k * k) }, pad = 26, W0 = Math.min(chord(cy) - 2 * pad, 1100);
     R_.style.setProperty("--rz", z.toFixed(4)); R_.style.setProperty("--rl", (W0 / z).toFixed(1) + "px"); R_.style.setProperty("--rx", ((cx - W0 / 2) / z).toFixed(2) + "px");
     const B = g ? lensBlocks(g) : []; B.forEach(b => { b.classList.add("gm-lens"); b.style.maxWidth = "" });
     let h = 0, y0 = ytop, minW = 1e9;
     for (let it = 0; it < 3; it++) {
-      h = page.offsetHeight * z; y0 = Math.max(ytop, (ytop + ybot) / 2 - h / 2); R_.style.setProperty("--ry", (y0 / z).toFixed(2) + "px"); minW = 1e9;
+      h = page.offsetHeight * z; y0 = yAt(h); R_.style.setProperty("--ry", (y0 / z).toFixed(2) + "px"); minW = 1e9;
       B.forEach(b => { const r = b.getBoundingClientRect(); if (!r.height) return; let far = Math.max(Math.abs(r.top - cy), Math.abs(r.bottom - cy));
         const w = chord(cy + far) - 2 * pad;
         minW = Math.min(minW, w); b.style.maxWidth = Math.max(170, w) / z + "px" });
     }
-    h = page.offsetHeight * z; y0 = Math.max(ytop, (ytop + ybot) / 2 - h / 2); R_.style.setProperty("--ry", (y0 / z).toFixed(2) + "px");
+    h = page.offsetHeight * z; y0 = yAt(h); R_.style.setProperty("--ry", (y0 / z).toFixed(2) + "px");
     const wide = B.some(b => { const r = b.getBoundingClientRect(), mw = parseFloat(b.style.maxWidth) * z; if (!r.height) return false;     // таблица не сжимается — вылезла бы за круг
       const absK = b.querySelector(":scope>svg.sd-gm-thr,:scope>.lx-lines");          // слой ниток пар — absolute и не в счёт (раньше раздувал scrollWidth)
       return (absK ? [...b.children].some(x => x !== absK && getComputedStyle(x).position !== "absolute" && x.getBoundingClientRect().right > r.left + mw + 6) : b.scrollWidth * z > mw + 6) || [...b.querySelectorAll("table,img,.ia-build,.sd-gm-fc")].some(x => x.getBoundingClientRect().right > r.left + mw + 6) });
@@ -1501,7 +1505,8 @@
         if (anchor && !g.ckK.U.some(u => uk(u) === anchor)) anchor = ai >= 0 && g.ckK.U[Math.min(ai, g.ckK.U.length - 1)] ? uk(g.ckK.U[Math.min(ai, g.ckK.U.length - 1)]) : null }
       R_.classList.toggle("fx", !!g.fx); R_.classList.toggle("gm-tight", g.tight === W + "x" + H);
       const O = g.ckO, pMin = Math.min(O.length - 1, g.piMin || 0), Qs = [1]      /* 13.12: круг не растягиваем в овал — всё лишнее на ободки */, Zs = g.fx ? [2, 1.88, 1.75, 1.6, 1.45, 1.32, 1.2, 1.1, 1, .92] : [1.6, 1.48, 1.34, 1.24, 1.14, 1.04, .95];      /* 14.12: шрифт крупнее, где есть место */      /* 13.12: где есть место — крупнее */
-      if (g.layZ && g.layZ[0] === W + "x" + H) { const c = g.layZ[1]; Zs.splice(0, Zs.length, ...Zs.filter(z => z <= c)); if (!Zs.length) Zs.push(Math.max(.78, c)) }      /* 25.12: контролёр раскладки (lay.js) попросил мельче */
+      if (g.fx && g.layZ && g.layZ[2] !== ck0) g.layZ = null;      /* 25.12: в сцене «мельче» — только для того пункта, где не поместилось; ушли с него — снова крупно */
+      if (!g.fx && g.layZ && g.layZ[0] === W + "x" + H) { const c = g.layZ[1]; Zs.splice(0, Zs.length, ...Zs.filter(z => z <= c)); if (!Zs.length) Zs.push(Math.max(.78, c)) }      /* 25.12: контролёр раскладки (lay.js) попросил мельче */
       /* 13.12: при смене деления остаёмся на том же месте упражнения (кусок с первой единицей текущего куска) и мерим именно его — раньше мерили один кусок, а показывали первый */
       const ckFor = P => { if (!P) return 0; if (!anchor) return Math.min(ck0, P.length - 1); const k = P.findIndex(ch => ch.some(u => uk(u) === anchor)); return k >= 0 ? k : 0 };
       const tryOne = (pi, q, z) => { if (!keepPlan || pi !== g.pi) { g.ck = ckFor(O[pi]); ckApply(g, 0, O[pi]) } RG.Rx = R * q; return lensFit(g, q, z) ? { pi, q, z } : null };
@@ -1514,7 +1519,7 @@
         O[0].forEach((_, k) => { g.ck = k; ckApply(g, 0, O[0]); RG.Rx = R; zk[k] = Zs[Zs.length - 1]; for (const z of Zs) { if (z > best) continue; if (lensFit(g, 1, z)) { zk[k] = z; break } } if (zk[k] >= 1.4) best = zk[k] });
         const lowN = zk.filter(z => z < 1.4); if (lowN.length > O[0].length / 3) best = Math.min(best, Math.max(...lowN));
         g.fxZs = zk; g.fxOk = lowN.length <= O[0].length / 3 && Math.min(...zk) >= 1.1; g.fxZ = best; g.fxZk = fzK; g.ck = ckFor(O[0]); ckApply(g, 0, O[0]); g.pi = 0 }
-      if (g.fx && g.fxZ) { const zf = Math.min(g.fxZ, (g.fxZs && g.fxZs[g.ck]) || g.fxZ); Zs.splice(0, Zs.length, ...Zs.filter(z => z <= zf)); if (!Zs.length) Zs.push(zf); rgZ = Math.min(rgZ || zf, zf); if (keepPlan && g.pi != null) rgZ = zf }
+      if (g.fx && g.fxZ) { const zf = Math.min(g.fxZ, (g.fxZs && g.fxZs[g.ck]) || g.fxZ, g.layZ && g.layZ[0] === W + "x" + H && g.layZ[2] === g.ck ? g.layZ[1] : 9); Zs.splice(0, Zs.length, ...Zs.filter(z => z <= zf)); if (!Zs.length) Zs.push(zf); rgZ = Math.min(rgZ || zf, zf); if (keepPlan && g.pi != null) rgZ = zf }
       /* 15.12: одно деление на всё упражнение — самое крупное, при котором вписывается КАЖДАЯ страница (раньше выбирали по текущей странице:
          «4 пары, потом по 1–2», а в видеоуроке у собеседника — другое деление и другая страница). У сопоставлений и шрифт один на все страницы */
       const apK = (miOn() ? "t" : "") + W + "x" + H + "|" + (g.layZ ? g.layZ[1] : "") + "|" + vidK() + "|" + O.length + "|" + (g.ckK ? g.ckK.U.length : 0);
@@ -3139,10 +3144,11 @@
   /* 25.12: 📐 контролёр раскладки (lay.js) — на каждом экране; здесь — чем он управляет */
   window.__gm.lay = { on: () => ON && !busy && !rgBusy, busy: () => busy || rgBusy, card: () => G[cur] && G[cur].el, num: () => G[cur] ? String(G[cur].num || "") : "", page: () => (G[cur] && G[cur].ck) || 0,
     vid: () => { if (!RG.on || !vidIn() || vidK() < 0) return null; const [b, w] = vidC()[vidK()]; return { l: RG.cx - w / 2, r: RG.cx + w / 2, t: RG.cy - RG.R, b: b - 8 } },
-    heal: (n, c) => { const g = G[cur]; if (!g || !RG.on) return ""; const WH = innerWidth + "x" + innerHeight, win = () => { if (vidK() >= 0 && vidK() < vidC().length - 1) { g.vk = vidK() + 1; return true } return false }, font = () => { g.layZ = [WH, Math.max(.78, rgZ * .9)]; return true };
+    heal: (n, c) => { const g = G[cur]; if (!g || !RG.on) return ""; const WH = innerWidth + "x" + innerHeight, win = () => { if (vidK() >= 0 && vidK() < vidC().length - 1) { g.vk = vidK() + 1; return true } return false }, font = () => { g.layP = g.layZ || null; g.layZ = [WH, g.fx ? Math.min(rgZ, Math.max(1, rgZ * .9)) : Math.max(.78, rgZ * .9), g.ck || 0]; return true };
       let how = "fit"; if (n > 1) how = n % 2 === 0 ? (win() ? "win" : font() && "font") : (font(), "font"); g.apK = g.fxZk = null; g.fxZ = undefined; ringFit(true, how !== "fit"); return how },
+    undo: () => { const g = G[cur]; if (!g || !RG.on) return; g.layZ = g.layP || null; g.apK = g.fxZk = null; g.fxZ = undefined; ringFit(true, true) },      // мельче не помогло — вернуть прежний шрифт
     cmd: k => { const g = G[cur]; if (!g) return; const WH = innerWidth + "x" + innerHeight; if (k === "fit") { g.layZ = g.vkPin = g.vidOut = g.noRing = null; g.vk = 0; g.vkRd = null } else if (k === "less") { g.vkPin = null; g.vk = Math.min(Math.max(0, vidC().length - 1), Math.max(0, vidK()) + 1) } else { g.vk = Math.max(0, vidK() - 1); g.vkPin = WH } g.apK = g.fxZk = null; g.fxZ = undefined; ringFit(true) } };
-  ["lay.js?v=1", "rime.js?v=2"].forEach(f => { const s = document.createElement("script"); s.src = PBASE + f; s.async = true; document.body.appendChild(s) });      // rime.js — 25.12: иней от ошибок и снег от слов на ободке
+  ["lay.js?v=2", "rime.js?v=2"].forEach(f => { const s = document.createElement("script"); s.src = PBASE + f; s.async = true; document.body.appendChild(s) });      // rime.js — 25.12: иней от ошибок и снег от слов на ободке
   function jrRate(g, rb) {
     const L = JRT(); popShow(rb, `<div class="sd-gm-rate"><button type="button" data-v="1" title="${esc(L.ok)}">👍</button><button type="button" data-v="-1" title="${esc(L.bad)}">👎</button></div>`);
     if (popEl.hidden) return;

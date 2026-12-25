@@ -43,12 +43,14 @@
     return { P, bad, c, fs: T.length ? Math.round(Math.min(...T.map(p => p.f)) * 10) / 10 : 0, on } }
 
   /* ---------- чинить ---------- */
-  let H = {}, last = null, sig = "", fixed = [], T0 = 0;
+  let H = {}, last = null, sig = "", fixed = [], T0 = 0, K0 = "";
   const keyOf = () => { const a = A(); return a.num() + "|" + a.page() + "|" + innerWidth + "x" + innerHeight };
   function tick() {
-    const a = A(); if (!a || !a.on() || !a.card() || !settled(a.card())) return; const k = keyOf(), h = H[k] || (H[k] = { n: 0, ok: 0 }), s = scan(); if (!s) return; const n = Object.values(s.c).reduce((x, y) => x + y, 0);
+    const a = A(); if (!a || !a.on() || !a.card() || !settled(a.card())) return; const k = keyOf(); if (k !== K0) { K0 = k; delete H[k] }      // пришли на пункт — считаем заново
+    const h = H[k] || (H[k] = { n: 0, ok: 0 }), s = scan(); if (!s) return; const n = Object.values(s.c).reduce((x, y) => x + y, 0);
     if (!n) { if (h.n && !h.ok) { h.ok = 1; fixed.push(a.num()); fixed = fixed.slice(-12) } h.miss = 0 }
-    else if (s.on && Date.now() - T0 > 700) { h.miss = (h.miss || 0) + 1; if (h.miss >= 2 && h.n < 7) { h.n++; h.ok = 0; h.miss = 0; T0 = Date.now(); h.how = a.heal(h.n, s.c) } }      // два замера подряд — не случайный кадр
+    else if (s.on && Date.now() - T0 > 700) { h.miss = (h.miss || 0) + 1; if (h.miss >= (h.n ? 3 : 2) && h.how === "font" && n >= h.b) { h.n = 9; h.how = ""; h.miss = 0; T0 = Date.now(); if (a.undo) a.undo() }      // 25.12: шрифт уменьшили, а ошибок не меньше — дело не в шрифте: вернуть и больше не мельчить
+      else if (h.miss >= (h.n ? 3 : 2) && h.n < 7) { h.b = n; h.n++; h.ok = 0; h.miss = 0; T0 = Date.now(); h.how = a.heal(h.n, s.c) } }      // два замера подряд — не случайный кадр
     const R = window.sdRing || {}, d = pack(s, h); last = d; const g = JSON.stringify(d); if (g !== sig) { sig = g; share(); paint() } }
   /* схема: координаты — от центра круга в долях радиуса (без круга — в долях экрана) */
   function pack(s, h) { const R = window.sdRing || {}, on = s.on, a = A(), nx = x => on ? (x - R.cx) / R.R : x / innerWidth, ny = y => on ? (y - R.cy) / R.R : y / innerHeight, q = v => Math.round(v * 1000) / 1000, V = on && a.vid();
@@ -82,7 +84,7 @@
 .ly-b{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:12px;font-size:13px}.ly-b span{width:100%;color:#5A6B80}.ly-b button{border:1px solid #C3D0DE;border-radius:12px;background:#fff;padding:6px 11px;font:600 13px/1.2 inherit;font-family:inherit;color:#2F4763;cursor:pointer}.ly-b button:hover{background:#EEF4FA}.ly-b button:disabled{opacity:.45}
 [data-lay="bad"].sd-gm-rb{background:linear-gradient(#FFE9E6,#F7C3BC)!important;border-color:#CC5A4B!important}[data-lay="fix"].sd-gm-rb{background:linear-gradient(#FFF6DC,#FBE3A4)!important;border-color:#D9A72E!important}`; document.head.appendChild(css);
 
-  window.SdLay = { v: 1, scan, tick, state: () => ({ last, peer }), tool: show => ({ ico: "📐", t: L().b, lay: peer ? stOf(peer) : "", fn: b => { if (!peer) send({ q: 1 }); show(b, html(), 430); setTimeout(() => under(), 30) } }) };
+  window.SdLay = { v: 2, scan, tick, state: () => ({ last, peer }), tool: show => ({ ico: "📐", t: L().b, lay: peer ? stOf(peer) : "", fn: b => { if (!peer) send({ q: 1 }); show(b, html(), 430); setTimeout(() => under(), 30) } }) };
   setInterval(() => { try { tick() } catch (e) { if (window.console) console.warn("lay", e) } }, 900);
   document.addEventListener("gm:link", () => { sig = ""; if (role() === "t") send({ q: 1 }) });
   if (role() === "t") { let k = 0; const it = setInterval(() => { if (peer || ++k > 20) return clearInterval(it); send({ q: 1 }) }, 3000) }

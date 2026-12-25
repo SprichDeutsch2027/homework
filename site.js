@@ -4045,7 +4045,7 @@
   function gmLoad() { if (window.__gmLoaded) return; window.__gmLoaded = 1;
     /* 14.12: страницу показываем, когда play.js разложил урок по карточкам и (на большом экране) собрал круг — событие gm:ring; не дольше 0,9 с после play.js */
     hold("gm"); let ringed = false; document.addEventListener("gm:ring", () => { ringed = true; rel("gm") }, { once: true });
-    ["ring.js?v=5", "play.js?v=92"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
+    ["ring.js?v=5", "play.js?v=93"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
       if (i) s.onload = s.onerror = () => { const t0 = Date.now(), R_ = document.documentElement;
         const chk = () => { if (ringed) return; const g = window.__gm;
           if (g && !g.started && Date.now() - t0 < 1500) return requestAnimationFrame(chk);      // play.js ждёт слой упражнений (ia:ready) или load
@@ -4114,7 +4114,7 @@
 .sd-vol b{position:absolute;left:calc(28px + var(--sdv,1)*(var(--w) - 14px));top:8px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #E39A2D;box-sizing:border-box;box-shadow:0 1px 4px rgba(60,40,10,.3)}
 .sd-vol:hover b,.sd-vol:focus-visible b{box-shadow:0 0 0 5px rgba(227,154,45,.24)}.sd-vol:focus-visible{box-shadow:0 0 0 2px #E39A2D}
 .sd-volp{position:fixed;left:14px;bottom:14px;z-index:99990;padding:5px 9px 5px 5px;background:#FFFBF2;border:1px solid #EBD9B4;border-radius:999px;box-shadow:0 8px 24px -8px rgba(40,30,10,.4);opacity:0;pointer-events:none;translate:0 10px;transition:opacity .25s,translate .25s}.sd-volp.on{opacity:1;pointer-events:auto;translate:0 0}
-@media(pointer:coarse){.sd-vol{--w:84px}}@media print{.sd-vol,.sd-volp{display:none!important}}`; document.head.appendChild(st);
+@media(pointer:coarse){.sd-vol{--w:84px}}html.gm-ring .hl .sd-vol{--w:36px;margin:0}html.gm-ring .hl .hl-r:has(.sd-vol){gap:7px}@media print{.sd-vol,.sd-volp{display:none!important}}`; document.head.appendChild(st);
   const mk = () => { const b = document.createElement("span"); b.className = "sd-vol"; b.setAttribute("role", "slider"); b.tabIndex = 0; b.setAttribute("aria-label", NAME); b.setAttribute("aria-valuemin", 0); b.setAttribute("aria-valuemax", 100); b.innerHTML = "<i></i><b></b>"; return b };
   /* где стоит: метка записи в уроке · плееры DTZ и Goethe A2 · ЕПД · 1.3 домашнего теста · «Читай далі» */
   const PLACE = [[".au-w", b => b], [".player", b => b], [".hp-row", b => b]];
