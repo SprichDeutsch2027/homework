@@ -324,5 +324,11 @@
   "wait": [
    "de86_U7_A2_2026-12-18: 2.7, 3.8, 3.9, 3.10, 3.11"
   ]
- }
+ },
+ "read": {
+  "t": "Eine Kerze um halb sieben",
+  "a": 4,
+  "v": 1
+ },
+ "hw": "https://sprichdeutsch2027.github.io/homework/de87_U8_A2_2026-12-25.html"
 }
