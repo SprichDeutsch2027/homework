@@ -209,6 +209,8 @@
      упражнение берёт самый крупный, с которым вписывается (g.vk → sdRing.vk) */
   const vidC = () => { const s = IN_MEET && typeof window.sdRingInC === "string" ? window.sdRingInC : ""; return s ? s.split(",").map(x => x.split(":").map(Number)).filter(x => x[0] > 0) : [] };
   const vidK = () => { const C = vidC(), g = G[cur]; return C.length && !(g && g.vidOut === innerWidth + "x" + innerHeight) ? Math.max(0, Math.min(C.length - 1, (g && g.vk) || 0)) : -1 };
+  /* 25.12: последняя ступень для «хочется крупнее» — самые маленькие окна (sdRingInS) берутся, только если упражнение иначе не помещается */
+  const vidL = () => { const n = vidC().length - 1, s = +window.sdRingInS; return s > 0 && s === n ? n - 1 : n };
   const vidIn = () => !!(G[cur] && vidK() >= 0) || !!(IN_MEET && +window.sdRingInTop > 0 && G[cur] && G[cur].fx && !vidC().length && G[cur].vidOut !== innerWidth + "x" + innerHeight);      // сцена в видеоуроке: окна — внутри круга, вверху (meet.js)
   const ringTop = () => IN_MEET ? (vidK() >= 0 ? vidC()[vidK()][0] : vidIn() ? +window.sdRingInTop : +window.sdRingTop > 0 ? +window.sdRingTop : 150) : 0;
   let rnS = 7; const rn = () => (rnS = rnS * 16807 % 2147483647) / 2147483647;
@@ -937,6 +939,8 @@
     if (it && !(FX.ck && FX.ck.g === g && FX.ck.k === g.ck)) fxReveal(it);
     FX.ck = { g, k: g.ck };
     fxEval(g, false); fxChips(g);
+    /* 25.12: пункт въезжает «колесом» 0,6 с, и слова рамки раскладывались по сдвинутой фразе (наезжали друг на друга, пока что-нибудь не вызовет новую раскладку) — раскладываем ещё раз, когда он встал */
+    clearTimeout(FX.setT); FX.setT = setTimeout(() => { if (!FX.on || FX.g !== g || !RG.on || rgBusy) return; const s = fxSent(g); if (!s) return; fxBeads(g); fxChips(g); if (g.bkBad) ringLater(30, true) }, 720);
   }
   function fxSent(g) {
     const B = [...g.el.querySelectorAll(".gm-lens")].filter(b => b.offsetParent).map(b => b.getBoundingClientRect()).filter(r => r.height);
@@ -944,7 +948,7 @@
   }
   function fxBeads(g) {
     const box = fxEl.firstChild, P = g.cks, s = fxSent(g); if (!P || !s) { box.innerHTML = ""; return }
-    const { cx, R } = RG, n = P.length, y = s.top - 40, rb = R * 1.15, step = Math.min(34, Math.min(RG.Rx, 480) / Math.max(1, n - 1));     // пологая дуга над пунктом
+    const { cx, R } = RG, n = P.length, y = s.top - (g.tight ? 24 : 40), rb = R * 1.15, step = Math.min(34, Math.min(RG.Rx, 480) / Math.max(1, n - 1));     // пологая дуга над пунктом
     if (box.children.length !== n) box.innerHTML = P.map((_, k) => `<button type="button" class="sd-fx-bd" data-k="${k}" aria-label="${esc(FXT.item)} ${k + 1}"><i></i></button>`).join("");
     [...box.children].forEach((b, k) => { const a = (k - (n - 1) / 2) * step / rb; b.style.left = (cx + Math.sin(a) * rb).toFixed(1) + "px"; b.style.top = (y + (1 - Math.cos(a)) * rb).toFixed(1) + "px";
       const st = P[k][0]._fxs !== undefined ? P[k][0]._fxs : fxItem(g, P[k][0]); b.className = "sd-fx-bd" + (k === g.ck ? " cur" : "") + (st ? " s-" + st : ""); b.title = `${k + 1} / ${n}` });
@@ -955,7 +959,7 @@
     const obst = [...document.querySelectorAll(".sd-gm-bar>button,.sd-gm-rimb button,.sd-gm-nav .sd-gm-b,.smn-tabs,.smn-tab")].filter(o => o.getClientRects().length).map(o => o.getBoundingClientRect()).filter(o => o.width);
     const inE = (x, y) => ((x - cx) / (Rx - 16)) ** 2 + ((y - cy) / (R - 16)) ** 2 <= 1;
     let best = null;
-    for (const fs of [1.3, 1.18, 1.06, .96, .86]) {
+    for (const fs of [1.3, 1.18, 1.06, .96, .86, .78]) {
       bank.style.setProperty("--fxs", fs); const sz = chips.map(c => [c.offsetWidth, c.offsetHeight]), h = Math.max(...sz.map(x => x[1])), gp = 14 * fs, pos = [], placed = [];
       const hit = (L, T, W, H) => obst.some(o => L < o.right + 8 && L + W > o.left - 8 && T < o.bottom + 6 && T + H > o.top - 6) || placed.some(o => L < o.right + 6 && L + W > o.left - 6 && T < o.bottom + 4 && T + H > o.top - 4);
       /* орбиты — пологие дуги-«улыбки» (края приподняты до 22 px, слова чуть повёрнуты по дуге). Каждое слово — в первое свободное место:
@@ -984,7 +988,7 @@
       }
       best = { fs, pos }; if (pos.length === chips.length) break;
     }
-    bank.style.setProperty("--fxs", best.fs);
+    bank.style.setProperty("--fxs", best.fs); g.bkBad = best.pos.length < chips.length;
     const at = new Map(best.pos.map(x => [x[0], x])); let spare = 0;
     chips.forEach((c, k) => { const p_ = at.get(k);
       if (p_) { c.style.left = p_[1].toFixed(1) + "px"; c.style.top = p_[2].toFixed(1) + "px"; c.style.setProperty("--fr", p_[3].toFixed(2) + "deg") }
@@ -1253,9 +1257,10 @@
     if (RG.on && fxCan(g, g.ckK)) tools.push({ ico: g.fx ? "☰" : "◎", t: g.fx ? FXT.list : FXT.stage, fn: () => { LSs("sd_fx", g.fx ? "0" : "1"); fxOut(); ckReset(g); g.pi = null; g.piMin = 0; ringFit(true); gmPush(true) } });
     if (fall) tools.push({ ico: "🔄", t: RTX.flip, fn: () => fall.click() });
     hb.filter(b => !b.classList.contains("mk-b") && !/^\s*🎤/.test(b.textContent || "")).forEach(b => tools.push({ ico: RIM_ICO(b), t: (b.title || b.textContent || "").trim(), on: b.classList.contains("on"), dis: b.disabled, fn: () => b.click() }));
+    if (window.SdLay && IN_MEET && meetRole() === "t") tools.push(window.SdLay.tool(popShow));      // 25.12: 📐 раскладка у ученика (lay.js)
     if (window.SdPace) tools.push(window.SdPace.tool(popShow));      // 25.12: ⏱ подсказка времени — только у преподавателя в видеоуроке (pace.js)
     if (STD) return window.sdStdUI.tools(tools);
-    rimB.innerHTML = ""; tools.forEach((o, i) => { const x = document.createElement("button"); x.type = "button"; x.className = "sd-gm-rb" + (o.on ? " on" : ""); x.textContent = o.ico; x.title = o.t; x.setAttribute("aria-label", o.t); x.disabled = !!o.dis; if ("pace" in o) { x.dataset.pace = o.pace; x.dataset.pv = o.pv }
+    rimB.innerHTML = ""; tools.forEach((o, i) => { const x = document.createElement("button"); x.type = "button"; x.className = "sd-gm-rb" + (o.on ? " on" : ""); x.textContent = o.ico; x.title = o.t; x.setAttribute("aria-label", o.t); x.disabled = !!o.dis; if ("lay" in o) x.dataset.lay = o.lay; if ("pace" in o) { x.dataset.pace = o.pace; x.dataset.pv = o.pv }
       const n1 = Math.max(1, tools.length - 1), p1 = 43 * DEG / ((RG.Rx || RG.R) + BAND / 2), a0 = Math.max(vidA() + 5, Math.min(34, Math.max(18, 82 - n1 * p1))), st = Math.max(5, Math.min(Math.max(6.6, p1), (82 - a0) / n1)), [px, py] = onRim(a0 + i * st);      /* 19.12: кнопки 40 px не налезают — тесно, начинаем выше (не выше 18° и окон видео) */ /* до «Доски» (90°) не доходим */ x.style.left = px + "px"; x.style.top = py + "px"; x.onclick = e => { e.stopPropagation(); o.fn(x) }; rimB.appendChild(x) });
   }
   /* ---------- пейзаж в видеоуроке: ёлочный лес, замёрзшая река; изредка — недолгий снег (раз в ~минуту, 12 с, ~26 снежинок, только transform) ---------- */
@@ -1396,10 +1401,12 @@
       if (c.matches(".it,.reading") || (c.tagName === "DIV" && !c.className && c.children.length && ![...c.childNodes].some(n => n.nodeType === 3 && n.data.trim()))) walk(c); else out.push(c) });
     walk(g.el); return out;
   }
+  /* 25.12: низ фразы над словами рамки — как можно ниже (крупнее шрифт), но так, чтобы ВСЕ слова поместились под ней: не поместились (fxChips, g.bkBad) — граница выше, потом окна видео меньше */
+  const BKY = [.37, .31, .25, .19, .12], bkK = g => innerWidth + "x" + innerHeight + "|" + vidK(), bankY = g => BKY[g.bkY && g.bkY[0] === bkK(g) ? g.bkY[1] : 0];
   function lensFit(g, q, z) {               // true — кусок вписан в круг (овал Rx = R·q) при zoom z
     const R_ = document.documentElement, { cx, cy, R } = RG, Ax = R * q, Ay = R, H = innerHeight, sb = document.querySelector(".sitebar .sb-dock");
     let ytop = Math.max(cy - R + 26, ringTop() ? ringTop() + 12 : 0), ybot = Math.min(cy + R - (g && g.cks ? 46 : 26), H - (sb ? sb.offsetHeight + 22 : 64));
-    if (g && g.fx) { ytop = Math.max(ytop + 50, cy - R * .62); if (g.fxBank) ybot = Math.min(ybot, cy + R * (vidK() >= 0 ? .37 : .1)) }     // 14.12: окна в круге — пункт чуть ниже, орбиты уже     // сцена: над пунктом — бусины, под ним — орбиты слов
+    if (g && g.fx) { ytop = Math.max(ytop + (g.tight ? 34 : 50), cy - R * .62); if (g.fxBank) ybot = Math.min(ybot, cy + R * (vidK() >= 0 ? bankY(g) : .1)) }     // 14.12: окна в круге — пункт чуть ниже, орбиты уже     // сцена: над пунктом — бусины, под ним — орбиты слов
     const chord = y => { const k = (y - cy) / Ay; return Math.abs(k) >= 1 ? 0 : 2 * Ax * Math.sqrt(1 - k * k) }, pad = 26, W0 = Math.min(chord(cy) - 2 * pad, 1100);
     R_.style.setProperty("--rz", z.toFixed(4)); R_.style.setProperty("--rl", (W0 / z).toFixed(1) + "px"); R_.style.setProperty("--rx", ((cx - W0 / 2) / z).toFixed(2) + "px");
     const B = g ? lensBlocks(g) : []; B.forEach(b => { b.classList.add("gm-lens"); b.style.maxWidth = "" });
@@ -1462,14 +1469,15 @@
         g.ckK = ckSeen(g, ckUnits(g)); g.fx = fxWant(g, g.ckK); g.fxBank = !!(g.fx && fxBankOf(g)); g.ckO = ckOpts(g, g.ckK); g.ckPrev = null; g.fxZ = undefined;
         /* упражнение перестроено (правка собеседника, ↺): старые узлы отцепились — то же место ищем по номеру единицы */
         if (anchor && !g.ckK.U.some(u => uk(u) === anchor)) anchor = ai >= 0 && g.ckK.U[Math.min(ai, g.ckK.U.length - 1)] ? uk(g.ckK.U[Math.min(ai, g.ckK.U.length - 1)]) : null }
-      R_.classList.toggle("fx", !!g.fx);
+      R_.classList.toggle("fx", !!g.fx); R_.classList.toggle("gm-tight", g.tight === W + "x" + H);
       const O = g.ckO, pMin = Math.min(O.length - 1, g.piMin || 0), Qs = [1]      /* 13.12: круг не растягиваем в овал — всё лишнее на ободки */, Zs = g.fx ? [2, 1.88, 1.75, 1.6, 1.45, 1.32, 1.2, 1.1, 1, .92] : [1.6, 1.48, 1.34, 1.24, 1.14, 1.04, .95];      /* 14.12: шрифт крупнее, где есть место */      /* 13.12: где есть место — крупнее */
+      if (g.layZ && g.layZ[0] === W + "x" + H) { const c = g.layZ[1]; Zs.splice(0, Zs.length, ...Zs.filter(z => z <= c)); if (!Zs.length) Zs.push(Math.max(.78, c)) }      /* 25.12: контролёр раскладки (lay.js) попросил мельче */
       /* 13.12: при смене деления остаёмся на том же месте упражнения (кусок с первой единицей текущего куска) и мерим именно его — раньше мерили один кусок, а показывали первый */
       const ckFor = P => { if (!P) return 0; if (!anchor) return Math.min(ck0, P.length - 1); const k = P.findIndex(ch => ch.some(u => uk(u) === anchor)); return k >= 0 ? k : 0 };
       const tryOne = (pi, q, z) => { if (!keepPlan || pi !== g.pi) { g.ck = ckFor(O[pi]); ckApply(g, 0, O[pi]) } RG.Rx = R * q; return lensFit(g, q, z) ? { pi, q, z } : null };
       /* 14.12 (вечер): в сцене у всех пунктов упражнения один и тот же шрифт — наибольший zoom, при котором вписывается КАЖДЫЙ пункт (раньше — свой у каждого пункта,
          и после длинного пункта короткие оставались мелкими) */
-      const fzK = W + "x" + H + "|" + vidK() + "|" + (g.cks ? g.cks.length : 0);
+      const fzK = W + "x" + H + "|" + (g.layZ ? g.layZ[1] : "") + "|" + vidK() + "|" + (g.cks ? g.cks.length : 0);
       if (g.fx && O.length === 1 && O[0] && O[0].length > 1 && (g.fxZ === undefined || g.fxZk !== fzK)) { let best = Zs[0]; const zk = [];
         /* 25.12 (преподаватель: «мелкий шрифт»): один длинный пункт больше не делает мелкими все остальные. Общий шрифт — наибольший, при котором вписываются пункты «от 1,4»;
            длинный, которому нужно мельче, получает свой. Если таких не больше трети и каждый не мельче 1,1 — окна видео не уменьшаем (g.fxOk) */
@@ -1479,7 +1487,7 @@
       if (g.fx && g.fxZ) { const zf = Math.min(g.fxZ, (g.fxZs && g.fxZs[g.ck]) || g.fxZ); Zs.splice(0, Zs.length, ...Zs.filter(z => z <= zf)); if (!Zs.length) Zs.push(zf); rgZ = Math.min(rgZ || zf, zf); if (keepPlan && g.pi != null) rgZ = zf }
       /* 15.12: одно деление на всё упражнение — самое крупное, при котором вписывается КАЖДАЯ страница (раньше выбирали по текущей странице:
          «4 пары, потом по 1–2», а в видеоуроке у собеседника — другое деление и другая страница). У сопоставлений и шрифт один на все страницы */
-      const apK = W + "x" + H + "|" + vidK() + "|" + O.length + "|" + (g.ckK ? g.ckK.U.length : 0);
+      const apK = W + "x" + H + "|" + (g.layZ ? g.layZ[1] : "") + "|" + vidK() + "|" + O.length + "|" + (g.ckK ? g.ckK.U.length : 0);
       if (!g.fx && O.length > 1 && g.apK !== apK) { g.apK = apK; g.apPi = O.length - 1; g.apZ = null;
         plans: for (let pi = 0; pi < O.length; pi++) { const P = O[pi]; if (!P) continue; let zm = Zs[0];
           const ord = P.map((ch, k) => [k, ch.reduce((a, u) => a + txt(ukU(u)).length + (Array.isArray(u) ? txt(u[2]).length : 0), 0)]).sort((a, b) => b[1] - a[1]).map(x => x[0]);      // самые длинные страницы — первыми: неподходящее деление отсеивается сразу
@@ -1489,7 +1497,7 @@
           g.apPi = pi; g.apZ = zm; break }
         /* 17.12 (преподаватель: «снова по 2, а не по 4»): у пар число пар на странице важнее размера окон видео — если с этими окнами
            не влезает самое крупное деление (4 пары), сначала окна видео на ступень меньше, и только с самыми маленькими окнами — по 3 и по 2 */
-        if (g.ckK && g.ckK.kind === "match" && g.apPi > 0 && vidK() >= 0 && vidK() < vidC().length - 1) {
+        if (g.ckK && g.ckK.kind === "match" && g.apPi > 0 && vidK() >= 0 && vidK() < vidL()) {
           AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
           g.vk = vidK() + 1; g.apK = null; rgBusy = false; return ringFit(true, false) }
         g.ck = ckFor(O[g.apPi]); ckApply(g, 0, O[g.apPi]); g.pi = null }
@@ -1499,7 +1507,7 @@
       if (!g.fx && O.length > 2 && g.apPi >= 2 && g.el.querySelector(".reading") && vidK() >= 0) {
         const V = g.vkRd && g.vkRd.k === WH ? g.vkRd : (g.vkRd = { k: WH, from: vidK(), done: false });
         if (!V.best || g.apPi < V.best.pi) V.best = { vk: vidK(), pi: g.apPi };      // 22.12: не «вернуть самые большие окна», а окна, с которыми страниц меньше всего
-        if (!V.done && vidK() < vidC().length - 1) { AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
+        if (!V.done && vidK() < vidL()) { AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
           g.vk = vidK() + 1; rgBusy = false; return ringFit(true, false) }
         if (!V.done && vidK() !== V.best.vk) { V.done = true; AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
           g.vk = V.best.vk; rgBusy = false; return ringFit(true, false) }
@@ -1511,13 +1519,17 @@
       if (!pick && keepPlan && g.pi != null) for (const z of Zs) { if (z >= rgZ) continue; pick = tryOne(g.pi, 1, z); if (pick) break }
       /* 14.12: с самыми крупными окнами видео — только если текст остаётся крупным; иначе окна на ступень меньше */
       /* 25.12 (преподаватель: «мелкий шрифт», 1.5): в сцене окна видео уменьшаются, пока текст не станет крупным (≈ 23 px), а не только с самых больших окон */
-      const zMinV = vidK() >= 0 && vidK() < vidC().length - 1 ? (g.fx ? (g.fxOk ? 0 : 1.4) : vidK() === 0 ? 1.14 : 0) : 0;
+      const zMinV = vidK() >= 0 && vidK() < vidL() && g.vkPin !== W + "x" + H ? (g.fx ? (g.fxOk ? 0 : 1.4) : vidK() === 0 ? 1.14 : 0) : 0;
       const pS = Math.min(O.length - 1, Math.max(pMin, pAll, keepPlan && g.pi != null && !g.fx ? g.pi : 0));
       if (!pick) search: for (let pi = pS; pi < (zMinV ? Math.min(O.length, pS + (ckText_(g, g.ckK) ? 1 : 2)) : O.length); pi++) for (const q of Qs) for (const z of Zs) { if (z < zMinV) continue; pick = tryOne(pi, q, z); if (pick) break search }
       if (!pick && !(vidK() >= 0 && vidK() < vidC().length - 1)) { const pi = O.length - 1, q = Qs[Qs.length - 1]; for (const z of [.86, .8]) { pick = tryOne(pi, q, z); if (pick) break } }
       if (!pick && vidK() >= 0 && vidK() < vidC().length - 1) {      /* 14.12: окна видео отняли место — окна поменьше (но в круге) и вписать ещё раз */
         AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
         g.vk = vidK() + 1; rgBusy = false; return ringFit(true, false);
+      }
+      if (!pick && vidK() >= 0 && g.fx && g.tight !== W + "x" + H) {      /* 25.12: низкий экран ноутбука — сначала убрать лишнее (полоска прошлой реплики, сцена), и только потом выносить окна из круга */
+        AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
+        g.tight = W + "x" + H; g.bkY = g.fxZk = null; g.fxZ = undefined; rgBusy = false; return ringFit(true, false);
       }
       if (!pick && vidK() >= 0) {          /* и с самыми маленькими окнами не вписалось — последнее средство: окна на полосу над кругом */
         AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
@@ -1543,6 +1555,9 @@
     R_.style.setProperty("--rsb", "6px");      // лампочки страниц — на ободке (ckPlace)
     rgNat = page.offsetHeight; const was = RG; RG = { on: true, cx, cy, R, Rx, Ro: R + BAND, Rox: Ox, Ro2: O2y, Ro2x: O2x, top: ringTop(), z: rgZ, card: g ? g.el : null, fx: !!(g && g.fx), vin: vidIn(), vk: Math.max(0, vidK()) }; window.sdRing = RG;
     sideMenu(); navPaint(); barPlace(); paintCk(g); rimSync(); sceneOn(); fxLayout(g); if (g) seeWatch(g);
+    if (g && g.fx && g.fxBank && g.bkBad && vidK() >= 0) { const k = bkK(g), i = g.bkY && g.bkY[0] === k ? g.bkY[1] : 0; let go = false;
+      if (i < BKY.length - 1) { g.bkY = [k, i + 1]; go = true } else if (vidK() < vidC().length - 1) { g.vk = vidK() + 1; go = true } else if (g.tight !== W + "x" + H) { g.tight = W + "x" + H; g.bkY = null; go = true }
+      if (go) { g.bkBad = false; g.fxZk = null; g.fxZ = undefined; rgBusy = false; return ringFit(true, false) } }
     if (g && !popEl.hidden && popEl._b && popEl.querySelector(".sd-gm-pic")) picPlace(g, popEl._b);       // картинка 💡 — заново по новому кругу / куску
     if (first || !was.card || was.card !== RG.card || was.Rx !== Rx || was.fx !== RG.fx || was.vin !== RG.vin || was.vk !== RG.vk) { try { document.dispatchEvent(new CustomEvent("gm:ring", { detail: RG })) } catch (e) { } if (IN_MEET) try { window.parent.sdMeetSize && window.parent.sdMeetSize() } catch (e) { } }
     rgBusy = false;
@@ -3090,6 +3105,13 @@
   if (IN_MEET && /\/lessons\/[^/]+\/part\d\.html$/.test(location.pathname)) { let n = 0; const it = setInterval(() => {
     if (!(window.__gm.std && meetRole())) { if (++n > 60) clearInterval(it); return } clearInterval(it);
     if (meetRole() !== "t") return; const s = document.createElement("script"); s.src = PBASE + "pace.js?v=1"; document.body.appendChild(s) }, 1000) }
+  /* 25.12: 📐 контролёр раскладки (lay.js) — на каждом экране; здесь — чем он управляет */
+  window.__gm.lay = { on: () => ON && !busy && !rgBusy, busy: () => busy || rgBusy, card: () => G[cur] && G[cur].el, num: () => G[cur] ? String(G[cur].num || "") : "", page: () => (G[cur] && G[cur].ck) || 0,
+    vid: () => { if (!RG.on || !vidIn() || vidK() < 0) return null; const [b, w] = vidC()[vidK()]; return { l: RG.cx - w / 2, r: RG.cx + w / 2, t: RG.cy - RG.R, b: b - 8 } },
+    heal: (n, c) => { const g = G[cur]; if (!g || !RG.on) return ""; const WH = innerWidth + "x" + innerHeight, win = () => { if (vidK() >= 0 && vidK() < vidC().length - 1) { g.vk = vidK() + 1; return true } return false }, font = () => { g.layZ = [WH, Math.max(.78, rgZ * .9)]; return true };
+      let how = "fit"; if (n > 1) how = n % 2 === 0 ? (win() ? "win" : font() && "font") : (font(), "font"); g.apK = g.fxZk = null; g.fxZ = undefined; ringFit(true, how !== "fit"); return how },
+    cmd: k => { const g = G[cur]; if (!g) return; const WH = innerWidth + "x" + innerHeight; if (k === "fit") { g.layZ = g.vkPin = g.vidOut = g.noRing = null; g.vk = 0; g.vkRd = null } else if (k === "less") { g.vkPin = null; g.vk = Math.min(Math.max(0, vidC().length - 1), Math.max(0, vidK()) + 1) } else { g.vk = Math.max(0, vidK() - 1); g.vkPin = WH } g.apK = g.fxZk = null; g.fxZ = undefined; ringFit(true) } };
+  { const s = document.createElement("script"); s.src = PBASE + "lay.js?v=1"; s.async = true; document.body.appendChild(s) }
   function jrRate(g, rb) {
     const L = JRT(); popShow(rb, `<div class="sd-gm-rate"><button type="button" data-v="1" title="${esc(L.ok)}">👍</button><button type="button" data-v="-1" title="${esc(L.bad)}">👎</button></div>`);
     if (popEl.hidden) return;
@@ -3528,7 +3550,7 @@ html.gm-ring .sd-gm-bar>.sd-gm-ok.hold,.sd-gm-ok.hold{animation:sd-gm-hold .45s 
 html.fx .page .gm-show .it p.gm-lens:not(.gm-chat),html.fx .page .gm-show .it li.gm-lens{text-align:center!important;line-height:1.55!important;padding-left:0!important;text-indent:0!important}
 /* 25.12: чат 1.5 и письмо 1.6 в круге — имя в строке с репликой, поля ровные: место уходит на шрифт */
 html.fx .page .gm-show .it p.fx-msg.gm-lens:not(.gm-chat){padding:7px 16px 9px!important;margin-left:auto!important;margin-right:auto!important;line-height:1.45!important}
-html.fx .page .gm-show .it p.fx-msg .who{display:inline;margin:0 .5em 0 0;font-size:.68em}html.fx .page .gm-show .it p.fx-msg .fx-prev{margin:0 0 5px;padding:4px 10px;font-size:.74em}
+html.gm-tight .page .gm-show .fx-prev,html.gm-tight .page .gm-show .fx-scn{display:none!important}html.fx .page .gm-show .it p.fx-msg .who{display:inline;margin:0 .5em 0 0;font-size:.68em}html.fx .page .gm-show .it p.fx-msg .fx-prev{margin:0 0 5px;padding:4px 10px;font-size:.74em}
 html.fx .page .gm-show .it p .n,html.fx .page .gm-show .it li .n{display:none!important}
 html.fx .sd-gm-ck{display:none!important}
 html.fx .page .gm-show .gap.ia-w{display:inline-block;min-width:4.4em;border-radius:12px;padding:0 10px;transition:background .25s,box-shadow .25s,color .25s}
@@ -3920,6 +3942,9 @@ html.gm .gm-bricks .ia-chip{--bc:#F6B73C;position:relative;background:var(--bc)!
  box-shadow:inset 0 -5px 0 rgba(0,0,0,.16),inset 0 2px 0 rgba(255,255,255,.5),0 6px 10px -6px rgba(60,40,0,.6);transform:perspective(400px) rotateX(10deg)}
 html.gm .gm-bricks .ia-chip::before{content:"";position:absolute;left:8px;right:8px;top:-6px;height:7px;background:radial-gradient(circle at 6px 4px,var(--bc) 0 4px,transparent 4.5px) 0 0/16px 7px repeat-x;filter:brightness(.97);opacity:.95}
 html.gm .gm-bricks .ia-build{min-height:2.6em;border-bottom:3px solid #C8B898;background:repeating-linear-gradient(90deg,rgba(242,207,142,.18) 0 18px,transparent 18px 36px);border-radius:4px 4px 0 0;padding:4px}
+/* 25.12 (жалоба: «кирпичики и строка налезают друг на друга на ноутбуке»): кирпичики и линейка — отдельные блоки с постоянным зазором, а не слова в одной строке */
+.page .gm-bricks .ia-parts{display:flex;flex-wrap:wrap;align-items:center}.page .gm-bricks .ia-parts:empty,.page .gm-bricks .ia-parts+br{display:none}.page .gm-bricks .ia-build{display:flex;width:fit-content;min-width:min(260px,100%);margin:.75em 0 .3em;box-sizing:border-box}
+html.gm-ring .page .gm-show.gm-bricks .ia-parts,html.gm-ring .page .gm-show .gm-bricks .ia-parts,html.gm-ring .page .gm-bricks .ia-build{justify-content:center}html.gm-ring .page .gm-bricks .ia-build{margin-left:auto;margin-right:auto;min-width:min(17em,100%)}
 html.gm .gm-bricks .ia-chip.gm-drop{animation:gm-brick .45s cubic-bezier(.3,1.5,.5,1)}
 @keyframes gm-brick{0%{transform:perspective(400px) translateY(-24px) rotateX(40deg) rotate(-6deg);opacity:.4}100%{transform:perspective(400px) rotateX(10deg)}}
 /* мессенджер */
