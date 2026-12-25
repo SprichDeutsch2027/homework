@@ -21,7 +21,7 @@
      X — упражнения урока по порядку [{n, part, name, spent (мин), cur}], pos — где мы; left — сколько минут осталось; was — что советовали успеть в прошлый раз */
   function plan(o) {
     const P = CORE[o.fam], D = o.data || {}, F = (D.fam || {})[o.fam] || {}, A = D.all || {}; if (!P) return null;
-    const core = P.core.split(" "), ord = core.concat(P.rest.split(" ")), usual = n => F[n] || A[n] || 3, rk = n => { const i = ord.indexOf(n); return i < 0 ? 99 : i };
+    const core = P.core.split(" "), ord = core.concat(P.rest.split(" ")), usual = n => F[n] || A[n] || 3, rk = n => { if (/^[1-3]\.2[1-9]$/.test(n)) return core.length - .5; const i = ord.indexOf(n); return i < 0 ? 99 : i };      /* 25.12: x.21… — перенос из прошлого урока (tools/next_lesson.py): сразу после главного, иначе он снова останется непройденным */
     let a = 0, e = 0; o.X.forEach((x, i) => { if (i !== o.pos && x.spent >= .5) { a += Math.min(x.spent, 3 * usual(x.n)); e += usual(x.n) } });
     const f = Math.max(.7, Math.min(1.6, (a + 15) / (e + 15)));
     /* впереди — всё после текущего, чего ещё не открывали (меньше полминуты); текущее — остаток его обычного времени */
