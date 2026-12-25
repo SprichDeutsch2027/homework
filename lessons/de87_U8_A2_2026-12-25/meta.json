@@ -1,0 +1,315 @@
+{
+ "slug": "de87_U8_A2_2026-12-25",
+ "date": "2026-12-25",
+ "date_h": "25.12.2026",
+ "id": "de87_U8",
+ "level": "A2",
+ "title": "Erster Arbeitstag & Kollegen · урок 8",
+ "stufe": "A2",
+ "lang": "ru",
+ "sex": "f",
+ "part1": true,
+ "words": [
+  {
+   "w": "das Team",
+   "f": "die Teams",
+   "tr": "команда",
+   "ex": "Unser Team ist klein.",
+   "ext": "Наша команда небольшая.",
+   "k": "c"
+  },
+  {
+   "w": "der erste Arbeitstag",
+   "f": "die ersten Arbeitstage",
+   "tr": "первый рабочий день",
+   "ex": "Heute ist ihr erster Arbeitstag.",
+   "ext": "Сегодня её первый рабочий день.",
+   "k": "c"
+  },
+  {
+   "w": "der Ausweis",
+   "f": "die Ausweise",
+   "tr": "пропуск; удостоверение",
+   "ex": "Mein Ausweis ist im Auto.",
+   "ext": "Мой пропуск в машине.",
+   "k": "c"
+  },
+  {
+   "w": "das Großraumbüro",
+   "f": "die Großraumbüros",
+   "tr": "офис открытого типа",
+   "ex": "Das Großraumbüro ist oft laut.",
+   "ext": "В большом общем офисе часто шумно.",
+   "k": "c"
+  },
+  {
+   "w": "der Rundgang",
+   "f": "die Rundgänge",
+   "tr": "обход, экскурсия по офису",
+   "ex": "Der Rundgang dauert zehn Minuten.",
+   "ext": "Обход длится десять минут.",
+   "k": "c"
+  },
+  {
+   "w": "zeigen",
+   "f": "hat gezeigt (+ Dativ + Akkusativ)",
+   "tr": "показывать",
+   "ex": "Zeig mir bitte dein Büro!",
+   "ext": "Покажи мне, пожалуйста, свой офис!",
+   "k": "c"
+  },
+  {
+   "w": "der Laptop",
+   "f": "die Laptops",
+   "tr": "ноутбук",
+   "ex": "Der Laptop gehört der Firma.",
+   "ext": "Ноутбук принадлежит фирме.",
+   "k": "c"
+  },
+  {
+   "w": "das Passwort",
+   "f": "die Passwörter",
+   "tr": "пароль",
+   "ex": "Das Passwort ist zu kurz.",
+   "ext": "Пароль слишком короткий.",
+   "k": "c"
+  },
+  {
+   "w": "sich kümmern um + Akkusativ",
+   "f": "hat sich gekümmert",
+   "tr": "заботиться о, заниматься чем-либо",
+   "ex": "Er kümmert sich um die Post.",
+   "ext": "Он занимается почтой.",
+   "k": "c"
+  },
+  {
+   "w": "freundlich",
+   "tr": "приветливый, дружелюбный",
+   "ex": "Die Chefin ist sehr freundlich.",
+   "ext": "Начальница очень приветливая.",
+   "k": "c"
+  },
+  {
+   "w": "die Mittagspause",
+   "f": "die Mittagspausen",
+   "tr": "обеденный перерыв",
+   "ex": "Wann hast du Mittagspause?",
+   "ext": "Когда у тебя обеденный перерыв?",
+   "k": "c"
+  },
+  {
+   "w": "sich vorstellen (bei + Dativ)",
+   "f": "hat sich vorgestellt",
+   "tr": "представляться",
+   "ex": "Darf ich mich vorstellen?",
+   "ext": "Разрешите представиться?",
+   "k": "c"
+  },
+  {
+   "w": "der Schreibtisch",
+   "f": "die Schreibtische",
+   "tr": "письменный стол",
+   "ex": "Der Schreibtisch ist zu hoch.",
+   "ext": "Письменный стол слишком высокий.",
+   "k": "c"
+  },
+  {
+   "w": "zuständig sein für + Akkusativ",
+   "tr": "отвечать за что-либо",
+   "ex": "Sie ist für die Technik zuständig.",
+   "ext": "Она отвечает за технику.",
+   "k": "c"
+  },
+  {
+   "w": "die Teeküche",
+   "f": "die Teeküchen",
+   "tr": "маленькая кухня в офисе",
+   "ex": "In der Teeküche riecht es gut.",
+   "ext": "В офисной кухне вкусно пахнет.",
+   "k": "c"
+  },
+  {
+   "w": "die Kantine",
+   "f": "die Kantinen",
+   "tr": "столовая на работе",
+   "ex": "Die Kantine ist im Keller.",
+   "ext": "Столовая в подвале.",
+   "k": "s"
+  },
+  {
+   "w": "die Abteilung",
+   "f": "die Abteilungen",
+   "tr": "отдел",
+   "ex": "Unsere Abteilung ist im dritten Stock.",
+   "ext": "Наш отдел на четвёртом этаже.",
+   "k": "s"
+  },
+  {
+   "w": "sich melden bei + Dativ",
+   "f": "hat sich gemeldet",
+   "tr": "обращаться к кому-либо, отмечаться",
+   "ex": "Melde dich morgen bei mir!",
+   "ext": "Свяжись со мной завтра!",
+   "k": "s"
+  },
+  {
+   "w": "duzen",
+   "f": "hat geduzt",
+   "tr": "говорить «ты»",
+   "ex": "Wir duzen uns alle.",
+   "ext": "Мы все на «ты».",
+   "k": "s"
+  },
+  {
+   "w": "der Ansprechpartner",
+   "f": "die Ansprechpartner",
+   "tr": "контактное лицо, к кому обращаться",
+   "ex": "Wer ist hier der Ansprechpartner?",
+   "ext": "К кому здесь обращаться?",
+   "k": "s"
+  },
+  {
+   "w": "siezen",
+   "f": "hat gesiezt",
+   "tr": "говорить «Вы»",
+   "ex": "Den Direktor sieze ich.",
+   "ext": "Директору я говорю «Вы».",
+   "k": "s"
+  },
+  {
+   "w": "die Aufgabe",
+   "f": "die Aufgaben",
+   "tr": "задача, задание",
+   "ex": "Die Aufgabe ist leicht.",
+   "ext": "Задание лёгкое.",
+   "k": "s"
+  },
+  {
+   "w": "das Sekretariat",
+   "f": "die Sekretariate",
+   "tr": "секретариат",
+   "ex": "Das Sekretariat ist im ersten Stock.",
+   "ext": "Секретариат на втором этаже.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "das Team",
+   "uk": "команда",
+   "ru": "команда"
+  },
+  {
+   "w": "der erste Arbeitstag",
+   "uk": "перший робочий день",
+   "ru": "первый рабочий день"
+  },
+  {
+   "w": "der Ausweis",
+   "uk": "перепустка",
+   "ru": "пропуск, удостоверение"
+  },
+  {
+   "w": "das Großraumbüro",
+   "uk": "офіс відкритого типу",
+   "ru": "офис открытого типа"
+  },
+  {
+   "w": "der Rundgang",
+   "uk": "обхід, екскурсія",
+   "ru": "обход, экскурсия"
+  },
+  {
+   "w": "zeigen",
+   "uk": "показувати",
+   "ru": "показывать"
+  },
+  {
+   "w": "der Laptop",
+   "uk": "ноутбук",
+   "ru": "ноутбук"
+  },
+  {
+   "w": "das Passwort",
+   "uk": "пароль",
+   "ru": "пароль"
+  },
+  {
+   "w": "sich kümmern um",
+   "uk": "дбати про",
+   "ru": "заботиться о"
+  },
+  {
+   "w": "freundlich",
+   "uk": "привітний",
+   "ru": "приветливый"
+  },
+  {
+   "w": "die Mittagspause",
+   "uk": "обідня перерва",
+   "ru": "обеденный перерыв"
+  },
+  {
+   "w": "sich vorstellen",
+   "uk": "представлятися",
+   "ru": "представляться"
+  },
+  {
+   "w": "der Schreibtisch",
+   "uk": "письмовий стіл",
+   "ru": "письменный стол"
+  },
+  {
+   "w": "zuständig sein für",
+   "uk": "відповідати за",
+   "ru": "отвечать за"
+  },
+  {
+   "w": "die Teeküche",
+   "uk": "офісна кухня",
+   "ru": "офисная кухня"
+  },
+  {
+   "w": "die Kantine",
+   "uk": "їдальня на роботі",
+   "ru": "столовая на работе"
+  },
+  {
+   "w": "die Abteilung",
+   "uk": "відділ",
+   "ru": "отдел"
+  },
+  {
+   "w": "sich melden bei",
+   "uk": "звертатися до, відзначатися в",
+   "ru": "обращаться к, отмечаться у"
+  },
+  {
+   "w": "duzen",
+   "uk": "звертатися на «ти»",
+   "ru": "говорить «ты»"
+  },
+  {
+   "w": "der Ansprechpartner",
+   "uk": "контактна особа",
+   "ru": "контактное лицо"
+  },
+  {
+   "w": "siezen",
+   "uk": "звертатися на «Ви»",
+   "ru": "говорить «Вы»"
+  },
+  {
+   "w": "die Aufgabe",
+   "uk": "завдання",
+   "ru": "задача, задание"
+  },
+  {
+   "w": "das Sekretariat",
+   "uk": "секретаріат",
+   "ru": "секретариат"
+  }
+ ]
+}
