@@ -195,7 +195,7 @@
   }
  ],
  "check": true,
- "nparts": 2,
+ "nparts": 3,
  "words2": [
   {
    "w": "die Braut",
@@ -313,5 +313,6 @@
    "ru": "отказаться, отменить"
   }
  ],
- "part2": true
+ "part2": true,
+ "part3": true
 }
