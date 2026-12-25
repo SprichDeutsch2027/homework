@@ -1,0 +1,425 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de94_U15_part1_part2_part3_0",
+   "s": "Samstags geht Dr.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_1",
+   "s": "Müller gern über den Flohmarkt in der Altstadt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_2",
+   "s": "Was ist das denn für eine Lampe?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_3",
+   "s": "Ein tolles Stück!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_4",
+   "s": "Sie stand ein halbes Jahr bei uns im Flur.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_5",
+   "s": "Klar, hier ist Strom.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_6",
+   "s": "Die Lampe geht an.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_7",
+   "s": "Trotzdem ist Dr.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_8",
+   "s": "Müller noch nicht zufrieden.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_9",
+   "s": "Wie viel soll die Lampe denn kosten?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_10",
+   "s": "Am Ende zahlt Dr.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_11",
+   "s": "Müller zwölf Euro.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_12",
+   "s": "Immerhin acht Euro gespart!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_13",
+   "s": "Und für wie viel haben Sie sie gekauft?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_14",
+   "s": "Für gar nichts!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_15",
+   "s": "Ich habe geklingelt, aber niemand hat aufgemacht.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_16",
+   "s": "Auf dem Zettel stand: „Zu verschenken“.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_17",
+   "s": "Vor welcher Praxis haben Sie die Lampe gefunden?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_18",
+   "s": "In der Lindenstraße, bei Dr.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_19",
+   "s": "Müller schaut die Lampe lange an.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_20",
+   "s": "Kennen Sie den Arzt? — fragt Felix.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_21",
+   "s": "Er hat gerade für zwölf Euro seine eigene Lampe gekauft.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_22",
+   "s": "Die Lampe war früher in der Praxis von Dr.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_23",
+   "s": "LeaUnd, hat sich der Stand gestern ?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_24",
+   "s": "Wie viel hast du verdient?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_25",
+   "s": "Aber du brauchst viel .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_26",
+   "s": "Alle kommen mit Fünfzig-Euro-Scheinen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_27",
+   "s": "Klebst du auf alle Bücher ?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_28",
+   "s": "Ich habe noch bunte Zettel.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_29",
+   "s": "FelixJa, sonst fragen alle: „Wie viel?“ Schreib auch den dazu, zum Beispiel „wie neu“.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_30",
+   "s": "LeaMein Mantel ist zehn Jahre alt, aber : kein Loch, alle Knöpfe sind dran.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_31",
+   "s": "Und was am Abend noch da ist, du der Kleiderkammer.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_32",
+   "s": "Die freuen sich.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_33",
+   "s": "Der Schreibtisch ist schön.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_34",
+   "s": "Kann ich ihn haben? ▲ Klar, aber die Platte ist ziemlich (der Kratzer).",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_35",
+   "s": "Er verkauft nur alte Möbel.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_36",
+   "s": "Und was kostet das alles? ▲ Nichts!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_37",
+   "s": "Nur die Lampe bleibt hier.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_38",
+   "s": "Nach dem Flohmarkt passt in jedes Auto.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_39",
+   "s": "Acht oder achtzig Euro?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_40",
+   "s": "Hier ist kaum zu lesen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_41",
+   "s": "Für die Parkuhr reicht in meiner Tasche nicht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_42",
+   "s": "Auf dem Handy ist fast unsichtbar.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_43",
+   "s": "Im Bus steht neben der Tür.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_44",
+   "s": "Für noch mehr Räder ist leider zu klein.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_45",
+   "s": "Die rote da.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_46",
+   "s": "Was für eine Jacke?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_47",
+   "s": "Was für Schuhe?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_48",
+   "s": "Wasistdas dennfür eine Lampe?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_49",
+   "s": "Ich baue gerade einen von deinen zwei Tischen auf.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_50",
+   "s": "Den aus Holz oder den aus Plastik?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_51",
+   "s": "Ich brauche hier auch noch einen Stuhl.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_52",
+   "s": "Einen zum Klappen oder einen bequemen?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_53",
+   "s": "Hier ist viel Lärm, ich höre dich kaum!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_54",
+   "s": "Deine alten Comics laufen super!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_55",
+   "s": "Mittlerweile ist auch die Gitarre weg.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_56",
+   "s": "Die Standgebühr ist zwanzig Euro.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_57",
+   "s": "Für junge Leute sind es nur fünfzehn.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_58",
+   "s": "Ich habe noch zwei Plätze: einen am Eingang und einen unter dem Dach.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_59",
+   "s": "Welchen möchten Sie?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_60",
+   "s": "Dann bekommen Sie von uns ein kleines Zelt.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_61",
+   "s": "Das kostet nichts extra.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_62",
+   "s": "Ja, aber es gibt nur eine Steckdose.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_63",
+   "s": "Teilen Sie sie bitte mit Ihrem Nachbarn.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_64",
+   "s": "Einen Klapptisch, zwei Meter lang.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_65",
+   "s": "Einen Stuhl bringen Sie bitte selbst mit.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_66",
+   "s": "Ab sieben Uhr.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_67",
+   "s": "Um neun kommen schon die ersten Kunden.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_68",
+   "s": "Das passt mir gut.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_69",
+   "s": "Vielen Dank, bis Samstag!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_70",
+   "s": "Wo sind die beiden, und was für Sachen liegen auf dem Tisch?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_71",
+   "s": "Welcher von den beiden Männern verkauft hier, und wie sieht er aus?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_72",
+   "s": "Der Mann mit der Lampe fragt nach dem Preis.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_73",
+   "s": "Gestern hast du ein Fahrrad gekauft.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_74",
+   "s": "Tom will alles wissen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_75",
+   "s": "Hey, du hast gestern ein Rad gefunden?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_76",
+   "s": "Erzähl mal, wie sieht es aus?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_77",
+   "s": "Wie ist dein neues altes Fahrrad?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_78",
+   "s": "Und was hast du bezahlt?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_79",
+   "s": "Hast du auch gehandelt?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_80",
+   "s": "Wie war das mit dem Preis?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_81",
+   "s": "Ich brauche auch ein Rad.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_82",
+   "s": "Hilfst du mir am Samstag beim Suchen?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de94_U15_part1_part2_part3_83",
+   "s": "Was möchtest du vorher von Tom wissen?",
+   "src": "part3.html"
+  }
+ ]
+}
