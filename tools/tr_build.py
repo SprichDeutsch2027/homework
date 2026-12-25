@@ -106,6 +106,11 @@ def emit(tl, lem, forms, alt):
         F[fnv(f) % NB][f] = v
     Lm = collections.defaultdict(dict); acc = re.compile("[\u0301\u0300]")
     for i, e in enumerate(lem): Lm[i >> 9][i] = [e[0], acc.sub("", e[1] or ""), acc.sub("", e[2] or ""), round(zipf(e[0].split(" / ")[0], tl) * 10)]
+    if tl == "de":            # 25.12.2026: слова с ß — переводы, проверенные вручную (tools/ss_fix_de.txt; «Чтиво» — tools/ss_add.py)
+        fx = {p[0]: p[1:3] for p in ([x.strip() for x in l.split(" = ")] for l in open(os.path.join(HERE, "ss_fix_de.txt"), encoding="utf8") if l.strip() and not l.startswith("#"))}
+        for m in Lm.values():
+            for v in m.values():
+                if v[0] in fx: v[1:3] = fx[v[0]]
     dump = lambda p, o: json.dump(o, open(os.path.join(out, p), "w"), ensure_ascii=False, separators=(",", ":"))
     for k in range(NB): dump(f"f{k:03x}.json", F.get(k, {}))
     for k, v in Lm.items(): dump(f"l{k}.json", v)

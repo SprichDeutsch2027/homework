@@ -4,7 +4,8 @@
 import gzip, json, os, re, sys
 from wordfreq import zipf_frequency, top_n_list
 src = sys.argv[1]
-TOP = set(top_n_list("de", 120000))
+TOP = set(top_n_list("de", 120000))        # здесь ß записан как ss: сравнивать только так (25.12.2026: из-за этого пропали все слова с ß; дополнение — tools/ss_add.py)
+ss = lambda w: w.lower().replace("ß", "ss")
 lem = {}            # лемма → {pos, ru, uk, en, syn, forms}
 formof = {}         # форма → лемма
 def first(trs, code, n=2):
@@ -26,7 +27,7 @@ with gzip.open(src, "rt") as f:
                     if fo.get("word"): formof.setdefault(w.lower(), fo["word"])
             continue
         if o.get("pos") in ("name", "abbrev", "character", "symbol"): continue
-        if w.lower() not in TOP and w not in TOP: continue
+        if ss(w) not in TOP and w not in TOP: continue
         trs = o.get("translations") or []
         t1 = [t for t in trs if str(t.get("sense_index", "")).startswith("1")]
         trs = t1 + [t for t in trs if t not in t1]
