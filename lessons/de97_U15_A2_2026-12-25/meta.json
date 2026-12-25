@@ -310,5 +310,11 @@
   }
  ],
  "part2": true,
- "part3": true
+ "part3": true,
+ "read": {
+  "t": "Der falsche Hase",
+  "a": 4,
+  "v": 1
+ },
+ "hw": "https://sprichdeutsch2027.github.io/homework/de97_U15_A2_2026-12-25.html"
 }

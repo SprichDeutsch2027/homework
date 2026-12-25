@@ -1477,6 +1477,17 @@
 "s": "lesson"
 }
 ],
+"bemalen": [
+{
+"w": "bemalen",
+"t": [
+"раскр",
+"розма"
+],
+"i": "img/lx/de97_U15_A2_2026-12-25/bemalen.webp",
+"s": "lesson"
+}
+],
 "bequem": [
 {
 "w": "bequem",
@@ -3453,6 +3464,17 @@
 "s": "chalk"
 }
 ],
+"fahne": [
+{
+"w": "die Fahne",
+"t": [
+"прапо",
+"флаг"
+],
+"i": "img/lx/de97_U15_A2_2026-12-25/fahne.webp",
+"s": "lesson"
+}
+],
 "fahrradstreifen": [
 {
 "w": "der Fahrradstreifen",
@@ -4560,6 +4582,17 @@
 "s": "lesson"
 }
 ],
+"geschichte": [
+{
+"w": "die Geschichte",
+"t": [
+"истор",
+"істор"
+],
+"i": "img/lx/de97_U15_A2_2026-12-25/geschichte.webp",
+"s": "lesson"
+}
+],
 "geschieden": [
 {
 "w": "geschieden",
@@ -4587,6 +4620,17 @@
 "посуд"
 ],
 "i": "img/lx/de94_U12_A2_2026-12-13/geschirr.webp",
+"s": "lesson"
+}
+],
+"geschlossen haben": [
+{
+"w": "geschlossen haben",
+"t": [
+"закры",
+"зачин"
+],
+"i": "img/lx/de97_U15_A2_2026-12-25/geschlossen_haben.webp",
 "s": "lesson"
 }
 ],
@@ -6256,6 +6300,16 @@
 "s": "lesson"
 }
 ],
+"karneval": [
+{
+"w": "der Karneval",
+"t": [
+"карна"
+],
+"i": "img/lx/de97_U15_A2_2026-12-25/karneval.webp",
+"s": "lesson"
+}
+],
 "karte": [
 {
 "w": "die Karte",
@@ -7005,6 +7059,19 @@
 ],
 "i": "img/T001/a_lange-nicht-gesehen.webp",
 "s": "chalk"
+}
+],
+"lange wochenende": [
+{
+"w": "das lange Wochenende",
+"t": [
+"вихід",
+"выход",
+"длинн",
+"довгі"
+],
+"i": "img/lx/de97_U15_A2_2026-12-25/lange_wochenende.webp",
+"s": "lesson"
 }
 ],
 "langjährig": [
@@ -8379,6 +8446,32 @@
 "s": "lesson"
 }
 ],
+"osterei": [
+{
+"w": "das Osterei",
+"t": [
+"велик",
+"пасха",
+"яйце",
+"яйцо"
+],
+"i": "img/lx/de97_U15_A2_2026-12-25/osterei.webp",
+"s": "lesson"
+}
+],
+"osterhase": [
+{
+"w": "der Osterhase",
+"t": [
+"велик",
+"заяц",
+"заєць",
+"пасха"
+],
+"i": "img/lx/de97_U15_A2_2026-12-25/osterhase.webp",
+"s": "lesson"
+}
+],
 "paar": [
 {
 "w": "das Paar",
@@ -9111,6 +9204,18 @@
 "розов"
 ],
 "i": "img/lx/de8_U4_A2_2026-12-05/rosa.webp",
+"s": "lesson"
+}
+],
+"rosenmontag": [
+{
+"w": "der Rosenmontag",
+"t": [
+"понед",
+"рожев",
+"розов"
+],
+"i": "img/lx/de97_U15_A2_2026-12-25/rosenmontag.webp",
 "s": "lesson"
 }
 ],
@@ -10542,6 +10647,16 @@
 ],
 "i": "img/T005/a_stattfinden.webp",
 "s": "chalk"
+},
+{
+"w": "stattfinden",
+"t": [
+"відбу",
+"прохо",
+"состо"
+],
+"i": "img/lx/de97_U15_A2_2026-12-25/stattfinden.webp",
+"s": "lesson"
 }
 ],
 "stecker": [
@@ -11595,6 +11710,19 @@
 "s": "lesson"
 }
 ],
+"umzug": [
+{
+"w": "der Umzug",
+"t": [
+"празд",
+"святк",
+"хода",
+"шеств"
+],
+"i": "img/lx/de97_U15_A2_2026-12-25/umzug.webp",
+"s": "lesson"
+}
+],
 "und dir": [
 {
 "w": "Und dir?",
@@ -11997,6 +12125,18 @@
 ],
 "i": "img/T003/a_sich-verhoeren.webp",
 "s": "chalk"
+}
+],
+"verkleiden": [
+{
+"w": "sich verkleiden",
+"t": [
+"костю",
+"наряж",
+"перев"
+],
+"i": "img/lx/de97_U15_A2_2026-12-25/sich_verkleiden.webp",
+"s": "lesson"
 }
 ],
 "verlassen auf": [
