@@ -14397,6 +14397,22 @@
 "s": "lesson"
 }
 ],
+"another time": [
+{
+"w": "another time",
+"t": [
+"время",
+"друго",
+"раз",
+"разом",
+"час",
+"інший",
+"іншим"
+],
+"i": "img/lx/en30_U15_A2_2026-12-25/another_time.webp",
+"s": "lesson"
+}
+],
 "apartment": [
 {
 "w": "an apartment",
@@ -15000,6 +15016,17 @@
 "s": "chalk"
 }
 ],
+"busy": [
+{
+"w": "busy",
+"t": [
+"зайня",
+"занят"
+],
+"i": "img/lx/en30_U15_A2_2026-12-25/busy.webp",
+"s": "lesson"
+}
+],
 "butter": [
 {
 "w": "butter",
@@ -15100,6 +15127,17 @@
 "консе"
 ],
 "i": "img/lx/en13_U5_A1_2026-12-05/can.webp",
+"s": "lesson"
+}
+],
+"cancel": [
+{
+"w": "cancel",
+"t": [
+"отмен",
+"скасу"
+],
+"i": "img/lx/en30_U15_A2_2026-12-25/cancel.webp",
 "s": "lesson"
 }
 ],
@@ -16426,6 +16464,17 @@
 ],
 "i": "img/T004/a_kostenlos.webp",
 "s": "chalk"
+},
+{
+"w": "free",
+"t": [
+"вільн",
+"зайня",
+"занят",
+"свобо"
+],
+"i": "img/lx/en30_U15_A2_2026-12-25/free.webp",
+"s": "lesson"
 }
 ],
 "fresh": [
@@ -16886,6 +16935,17 @@
 ],
 "i": "img/T005/a_halb.webp",
 "s": "chalk"
+},
+{
+"w": "half past",
+"t": [
+"восьм",
+"полов",
+"пів",
+"тощо"
+],
+"i": "img/lx/en30_U15_A2_2026-12-25/half_past.webp",
+"s": "lesson"
 }
 ],
 "half-brother": [
@@ -17790,6 +17850,19 @@
 ],
 "i": "img/T005/a_sich-verabreden.webp",
 "s": "chalk"
+},
+{
+"w": "make plans",
+"t": [
+"будув",
+"догов",
+"домов",
+"плани",
+"планы",
+"строи"
+],
+"i": "img/lx/en30_U15_A2_2026-12-25/make_plans.webp",
+"s": "lesson"
 }
 ],
 "make yourself understood": [
@@ -17895,6 +17968,17 @@
 ],
 "i": "img/T002/a_kennenlernen.webp",
 "s": "chalk"
+}
+],
+"meet up": [
+{
+"w": "meet up",
+"t": [
+"встре",
+"зустр"
+],
+"i": "img/lx/en30_U15_A2_2026-12-25/meet_up.webp",
+"s": "lesson"
 }
 ],
 "menu": [
@@ -18457,6 +18541,21 @@
 "s": "lesson"
 }
 ],
+"on my way": [
+{
+"w": "on my way",
+"t": [
+"вже",
+"дороз",
+"еду",
+"пути",
+"уже",
+"їду"
+],
+"i": "img/lx/en30_U15_A2_2026-12-25/on_my_way.webp",
+"s": "lesson"
+}
+],
 "on time": [
 {
 "w": "on time",
@@ -18528,6 +18627,17 @@
 "замов"
 ],
 "i": "img/lx/en7_U3_A1_2026-12-01/order.webp",
+"s": "lesson"
+}
+],
+"outside the station": [
+{
+"w": "outside the station",
+"t": [
+"вокза",
+"перед"
+],
+"i": "img/lx/en30_U15_A2_2026-12-25/outside_the_station.webp",
 "s": "lesson"
 }
 ],
@@ -18669,6 +18779,19 @@
 "выбир"
 ],
 "i": "img/lx/en24_U9_A2_2026-12-04/pick.webp",
+"s": "lesson"
+}
+],
+"pick a time": [
+{
+"w": "pick a time",
+"t": [
+"вибра",
+"время",
+"выбра",
+"час"
+],
+"i": "img/lx/en30_U15_A2_2026-12-25/pick_a_time.webp",
 "s": "lesson"
 }
 ],
@@ -19106,6 +19229,17 @@
 "s": "chalk"
 }
 ],
+"run late": [
+{
+"w": "run late",
+"t": [
+"запіз",
+"опазд"
+],
+"i": "img/lx/en30_U15_A2_2026-12-25/run_late.webp",
+"s": "lesson"
+}
+],
 "saturday": [
 {
 "w": "Saturday",
@@ -19235,6 +19369,17 @@
 ],
 "i": "img/T001/a_bis-bald.webp",
 "s": "chalk"
+}
+],
+"see you then": [
+{
+"w": "See you then!",
+"t": [
+"встре",
+"зустр"
+],
+"i": "img/lx/en30_U15_A2_2026-12-25/see_you_then_.webp",
+"s": "lesson"
 }
 ],
 "see you tomorrow": [
@@ -19781,6 +19926,17 @@
 "цукор"
 ],
 "i": "img/lx/en7_U3_A1_2026-12-01/sugar.webp",
+"s": "lesson"
+}
+],
+"suggest": [
+{
+"w": "suggest",
+"t": [
+"предл",
+"пропо"
+],
+"i": "img/lx/en30_U15_A2_2026-12-25/suggest.webp",
 "s": "lesson"
 }
 ],
@@ -20726,6 +20882,19 @@
 ],
 "i": "img/T003/a_falsch.webp",
 "s": "chalk"
+}
+],
+"wrong entrance": [
+{
+"w": "the wrong entrance",
+"t": [
+"вход",
+"вхід",
+"той",
+"тот"
+],
+"i": "img/lx/en30_U15_A2_2026-12-25/wrong_entrance.webp",
+"s": "lesson"
 }
 ],
 "yard": [
