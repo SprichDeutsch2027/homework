@@ -122,10 +122,14 @@
     <button type="button" class="sd-gm-ok"><svg class="sd-gm-okr" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25.5"/><circle class="fg" cx="28" cy="28" r="25.5" stroke-dasharray="0 161" transform="rotate(-90 28 28)"/></svg><svg class="sd-gm-i sd-gm-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 12.5 4.3 4.3 8.7-9.3"/></svg><svg class="sd-gm-i sd-gm-in" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg><span class="sd-gm-okt">✓ ${esc(T.done)}</span><small class="sd-gm-okn"></small><span class="sd-gm-okm">${esc(T.more)} ›</span></button>`;
   const pill = document.createElement("button"); pill.type = "button"; pill.className = "sd-gm-pill"; pill.textContent = T.game;
   bar.querySelector(".sd-gm-cmp").onclick = () => menuOpen();
-  bar.querySelector(".sd-gm-prev").onclick = () => { const g = G[cur]; if (g && g.cks && g.ck > 0) return ckGo(g.ck - 1); if (ltGo(g, -1)) return; if (cur > 0) go(cur - 1, -1) };
+  /* 25.12 (жалоба преподавателя: «тест исчезает при возврате на предыдущее слово»): пока в 1.1 открыт тест «Вгадай!» (mind.js), ‹ › и стрелки листают его слова */
+  const miNav = (d, dry) => { try { const M = window.sdMind, g = G[cur]; return M && M.nav && g ? M.nav(g.el, d, (g.cks && g.ck) || 0, dry) : false } catch (e) { return false } };
+  const miOn = () => { try { const M = window.sdMind, g = G[cur]; return !!(M && M.testOn && g && M.testOn(g.el)) } catch (e) { return false } };
+  const miBack = () => { const r = miNav(-1); if (r === "out") { if (cur > 0) go(cur - 1, -1); return true } return !!r };
+  bar.querySelector(".sd-gm-prev").onclick = () => { if (miBack()) return; const g = G[cur]; if (g && g.cks && g.ck > 0) return ckGo(g.ck - 1); if (ltGo(g, -1)) return; if (cur > 0) go(cur - 1, -1) };
   bar.querySelector(".sd-gm-skip").onclick = () => { if (!fwdTry()) return; fwdMark(); if (cur < N - 1) go(cur + 1, 1); else endScreen() };
   /* 14.12 (вечер): на последней странице упражнения кнопка активна всегда: всё сделано — «✓ Готово», нет — «Дальше ›» (к следующему упражнению, без отметки «сделано») */
-  bar.querySelector(".sd-gm-ok").onclick = () => { if (!fwdTry()) return; fwdMark(); const g = G[cur]; if (g && g.cks && g.ck < g.cks.length - 1) return ckGo(g.ck + 1);
+  bar.querySelector(".sd-gm-ok").onclick = () => { if (miNav(1)) return; if (!fwdTry()) return; fwdMark(); const g = G[cur]; if (g && g.cks && g.ck < g.cks.length - 1) return ckGo(g.ck + 1);
     if (ltGo(g, 1)) return;
     if (HWT && window.hwx && !S.done[cur] && window.hwx.tryCheck(g.el)) return;      // всё вписано, но не проверено — сначала проверка, потом дальше
     const p = prog(g); if (p.need && p.have < p.need && !S.done[cur]) { if (cur < N - 1) go(cur + 1, 1); else endScreen(); return } doneCur() };
@@ -204,7 +208,7 @@
   let RG = { on: false }, rgT = 0, rgBusy = false, rgNat = 0, rgPend = false, rot = 0, rgQ = 1, rgZ = 1;
   const STDF = () => { try { return localStorage.getItem("sd_std") === "1" } catch (e) { return false } };      // ▭ 24.12: стандартный вид — без круга (std.js)
   const STDON = () => ON && !RG.on && !!window.sdStdOn;
-  const ringWant = () => ON && !STDF() && !(G[cur] && (G[cur].sheet || G[cur].noRing === innerWidth + "x" + innerHeight)) && innerWidth >= 960 && innerHeight >= 600 && !(window.matchMedia && matchMedia("print").matches);
+  const ringWant = () => ON && !STDF() && !(G[cur] && (G[cur].sheet || G[cur].noRing === innerWidth + "x" + innerHeight && !miOn())) && innerWidth >= 960 && innerHeight >= 600 && !(window.matchMedia && matchMedia("print").matches);
   /* 14.12: окна видео — всегда внутри круга, вверху (любое упражнение); meet.js даёт варианты размера sdRingInC «низ окон:ширина,…» от больших к меньшим,
      упражнение берёт самый крупный, с которым вписывается (g.vk → sdRing.vk) */
   const vidC = () => { const s = IN_MEET && typeof window.sdRingInC === "string" ? window.sdRingInC : ""; return s ? s.split(",").map(x => x.split(":").map(Number)).filter(x => x[0] > 0) : [] };
@@ -458,7 +462,7 @@
   let whT = 0; addEventListener("wheel", e => { if (!ON || !RG.on || Math.abs(e.deltaY) < 6) return; const g = G[cur]; if (!g || !g.cks || g.cks.length < 2) return;
     if (e.target.closest && e.target.closest(".sd-gm-pop,textarea,.sd-gm-menu,.mt-dock,select,.smn-layer")) return; if (Date.now() - whT < 420) return;
     const k = g.ck + (e.deltaY > 0 ? 1 : -1); if (k < 0 || k >= g.cks.length) return; whT = Date.now();
-    if (e.deltaY > 0) { if (!fwdTry()) return; fwdMark() } ckGo(k) }, { passive: true });
+    if (miOn()) return; if (e.deltaY > 0) { if (!fwdTry()) return; fwdMark() } ckGo(k) }, { passive: true });
   /* работа на странице снимает ограничение «Далі»: нажатие не по кнопкам навигации, ввод, ответ (свой — ia:change, собеседника — ia:peer из mn.js) */
   function fwdAct() { if (FWD.act) return; FWD.act = true; const w = document.querySelector(".sd-gm-wait"); if (w) w.hidden = true }
   const FWD_NAV = ".sd-gm-bar,.sd-gm-nav,.sd-gm-ck,.sd-gm-rimb,.sd-gm-menu,.sd-gm-wait,.sitebar,.sd-tp-b,.smn-tabs,.smn-tab,.smn-bdt";
@@ -1445,6 +1449,8 @@
     const wide = B.some(b => { const r = b.getBoundingClientRect(), mw = parseFloat(b.style.maxWidth) * z; if (!r.height) return false;     // таблица не сжимается — вылезла бы за круг
       const absK = b.querySelector(":scope>svg.sd-gm-thr,:scope>.lx-lines");          // слой ниток пар — absolute и не в счёт (раньше раздувал scrollWidth)
       return (absK ? [...b.children].some(x => x !== absK && getComputedStyle(x).position !== "absolute" && x.getBoundingClientRect().right > r.left + mw + 6) : b.scrollWidth * z > mw + 6) || [...b.querySelectorAll("table,img,.ia-build,.sd-gm-fc")].some(x => x.getBoundingClientRect().right > r.left + mw + 6) });
+    /* 25.12: поверх карточек открыт тест «Вгадай!» — вписывается он (mind.js сам берёт размер), а не скрытые под ним карточки: раньше на ноутбуке с окнами видео круг из-за них пропадал */
+    if (g && miOn()) return !(vidK() >= 0 && vidK() < vidL()) || cy + R * .9 - ringTop() >= 340;
     return y0 + h <= ybot + 1 && minW >= 230 && !wide && inLens(g, Ax, Ay);
   }
   /* 12.12: ничто не выходит за круг — проверяем углы всех видимых рамок, фонов и строк текста упражнения (а не только блоков) */
@@ -1511,7 +1517,7 @@
       if (g.fx && g.fxZ) { const zf = Math.min(g.fxZ, (g.fxZs && g.fxZs[g.ck]) || g.fxZ); Zs.splice(0, Zs.length, ...Zs.filter(z => z <= zf)); if (!Zs.length) Zs.push(zf); rgZ = Math.min(rgZ || zf, zf); if (keepPlan && g.pi != null) rgZ = zf }
       /* 15.12: одно деление на всё упражнение — самое крупное, при котором вписывается КАЖДАЯ страница (раньше выбирали по текущей странице:
          «4 пары, потом по 1–2», а в видеоуроке у собеседника — другое деление и другая страница). У сопоставлений и шрифт один на все страницы */
-      const apK = W + "x" + H + "|" + (g.layZ ? g.layZ[1] : "") + "|" + vidK() + "|" + O.length + "|" + (g.ckK ? g.ckK.U.length : 0);
+      const apK = (miOn() ? "t" : "") + W + "x" + H + "|" + (g.layZ ? g.layZ[1] : "") + "|" + vidK() + "|" + O.length + "|" + (g.ckK ? g.ckK.U.length : 0);
       if (!g.fx && O.length > 1 && g.apK !== apK) { g.apK = apK; g.apPi = O.length - 1; g.apZ = null;
         plans: for (let pi = 0; pi < O.length; pi++) { const P = O[pi]; if (!P) continue; let zm = Zs[0];
           const ord = P.map((ch, k) => [k, ch.reduce((a, u) => a + txt(ukU(u)).length + (Array.isArray(u) ? txt(u[2]).length : 0), 0)]).sort((a, b) => b[1] - a[1]).map(x => x[0]);      // самые длинные страницы — первыми: неподходящее деление отсеивается сразу
@@ -1546,7 +1552,7 @@
       const zMinV = vidK() >= 0 && vidK() < vidL() && g.vkPin !== W + "x" + H ? (g.fx ? (g.fxOk ? 0 : 1.4) : vidK() === 0 ? 1.14 : 0) : 0;
       const pS = Math.min(O.length - 1, Math.max(pMin, pAll, keepPlan && g.pi != null && !g.fx ? g.pi : 0));
       if (!pick) search: for (let pi = pS; pi < (zMinV ? Math.min(O.length, pS + (ckText_(g, g.ckK) ? 1 : 2)) : O.length); pi++) for (const q of Qs) for (const z of Zs) { if (z < zMinV) continue; pick = tryOne(pi, q, z); if (pick) break search }
-      if (!pick && !(vidK() >= 0 && vidK() < vidC().length - 1)) { const pi = O.length - 1, q = Qs[Qs.length - 1]; for (const z of [.86, .8]) { pick = tryOne(pi, q, z); if (pick) break } }
+      if (!pick && !(vidK() >= 0 && vidK() < vidC().length - 1)) { const pi = O.length - 1, q = Qs[Qs.length - 1]; for (const z of g.ckK && g.ckK.kind === "fc" ? [.86, .8, .74, .68, .62] /* 25.12: карточки коллажа — картинки: лучше чуть мельче, чем обычная страница вместо круга */ : [.86, .8]) { pick = tryOne(pi, q, z); if (pick) break } }
       if (!pick && vidK() >= 0 && vidK() < vidC().length - 1) {      /* 14.12: окна видео отняли место — окна поменьше (но в круге) и вписать ещё раз */
         AN.forEach((el, i) => TF.forEach((k, j) => { const [v, pr] = AT[i][j]; if (v) el.style.setProperty(k, v, pr); else el.style.removeProperty(k) }));
         g.vk = vidK() + 1; rgBusy = false; return ringFit(true, false);
@@ -1652,13 +1658,13 @@
     clearTimeout(updT); updT = setTimeout(() => {
       if (!ON) return;
       const g = G[cur], p = prog(g), full = !p.need || p.have >= p.need, ok = bar.querySelector(".sd-gm-ok");
-      ltPaint(g); const more = !!(g.cks && g.ck < g.cks.length - 1) || ltMore(g), nxt = ltMore(g) || !more && !full && !S.done[cur]; ok.disabled = false; ok.classList.toggle("more", (more && (RG.on || !!g.mir || ltMore(g))) || nxt); ok.classList.toggle("nx", nxt);
+      ltPaint(g); const mi = miOn(), more = mi || !!(g.cks && g.ck < g.cks.length - 1) || ltMore(g), nxt = mi || ltMore(g) || !more && !full && !S.done[cur]; ok.disabled = false; ok.classList.toggle("more", (more && (RG.on || !!g.mir || ltMore(g))) || nxt); ok.classList.toggle("nx", nxt);
       ok.querySelector(".sd-gm-okt").textContent = S.done[cur] ? "✓ " + T.did : "✓ " + T.done;
       ok.querySelector(".sd-gm-okn").textContent = !full && p.need ? `${p.have}/${p.need}` : "";
       { const ttl = (more || nxt ? T.more : S.done[cur] ? T.did : T.done) + (p.need ? ` · ${p.have}/${p.need}` : ""); ok.title = ttl; ok.setAttribute("aria-label", ttl);
         ok.querySelector(".sd-gm-okr .fg").setAttribute("stroke-dasharray", `${(160.2 * (p.need ? Math.min(1, p.have / p.need) : 1)).toFixed(1)} 161`) }
       ok.classList.toggle("ready", full && !S.done[cur]);
-      bar.querySelector(".sd-gm-prev").disabled = cur === 0 && !(g.cks && g.ck > 0) && !(g.ltk > 0); navPaint();
+      bar.querySelector(".sd-gm-prev").disabled = cur === 0 && !(g.cks && g.ck > 0) && !(g.ltk > 0) && miNav(-1, true) !== true; navPaint();
       const d = Object.keys(S.done).filter(k => S.done[k] && +k < N).length;
       bar.querySelector(".sd-gm-arc").setAttribute("stroke-dasharray", `${(176 * d / N).toFixed(1)} 176`);
       bar.querySelector(".sd-gm-cnt").textContent = `${d}/${N}`;
@@ -1749,7 +1755,7 @@
     if (!ON) return;
     if (e.key === "Escape") { if (MENU) { menuClose(); e.preventDefault() } else if (memoBox) memoClose(); else if (endBox) endClose(); return }
     const a = document.activeElement; if (MENU || (a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))) return;
-    if (e.key === "ArrowRight" && !e.altKey) { if (cur < N - 1 && fwdTry()) { fwdMark(); go(cur + 1, 1) } } else if (e.key === "ArrowLeft" && !e.altKey) { if (cur > 0) go(cur - 1, -1) }
+    if (e.key === "ArrowRight" && !e.altKey) { if (miOn()) return void miNav(1); if (cur < N - 1 && fwdTry()) { fwdMark(); go(cur + 1, 1) } } else if (e.key === "ArrowLeft" && !e.altKey) { if (miOn()) return void miBack(); if (cur > 0) go(cur - 1, -1) }
   });
 
   /* ---------- 📌 памятка поверх упражнения (Часть 2) ---------- */
@@ -1978,7 +1984,8 @@
     wrap.querySelector(".sd-gm-fall").onclick = () => { const on = fs.some(b => b.getAttribute("aria-pressed") !== "true");
       fs.forEach((b, i) => setTimeout(() => b.setAttribute("aria-pressed", on), RM ? 0 : i * 45)); setTimeout(fstore, RM ? 0 : fs.length * 45 + 20) };
     ex._gmFlip = () => fs.forEach((b, i) => b.setAttribute("aria-pressed", (S.flip || []).includes(i)));
-    if (RG.on && G[cur] === g) { ckReset(g); ringFit(true) }          // ⭕ карточки появились позже (картинка грузится) — теперь делим на куски
+    try { if (window.sdMind && window.sdMind.build) window.sdMind.build() } catch (e) { }      // 25.12: тест — сразу с карточками, без кадра «обычной раскладки»
+    if ((RG.on || miOn()) && G[cur] === g) { ckReset(g); ringFit(true) }          // ⭕ карточки появились позже (картинка грузится) — теперь делим на куски
   }
 
   /* --- пары: нитки; 2.6 — пазлы --- */
@@ -3432,7 +3439,9 @@
     window.addEventListener("resize", () => { if (MENU) { menuClose() } });
     window.__gm.std = { G, S, N, cur: () => cur, go, part: partNo, partName, navHome, navNext, title: txt(page.querySelector(".chap h1") || page.querySelector(".chap")).replace(/^\d+\s*/, ""), sec: secShort, hwt: HWT, tick: stdTick, sheet: () => setMode(false) };
     addEventListener("sd-std", () => { stdTick(); setTimeout(() => ringFit(true), 40) }); addEventListener("resize", stdTick);
-    window.__gm.go = go; window.__gm.ck = k => ckGo(k); window.__gm.groups = G; window.__gm.mode = setMode; window.__gm.menu = menuOpen;
+    window.__gm.go = go; window.__gm.ck = k => ckGo(k); window.__gm.upd = upd;
+    window.__gm.mi = ex => { const g = G[cur]; upd(); if (!g || g.el !== ex) return; g.vidOut = g.noRing = g.apK = g.pi = null; g.vk = g.nrTry = 0; ringLater(20, true) };      /* 25.12: тест «Вгадай!» открылся / закрылся — круг и окна видео подбираются заново */
+    window.__gm.groups = G; window.__gm.mode = setMode; window.__gm.menu = menuOpen;
     /* 18.12: для прогона урока перед занятием (tools/test/lesson_run.py) — те же функции проверки, что видит ученик */
     window.__gm.t = { ltPlan, artBad, sameWord, gapCtx, ctxTrim, keyEntry, keyForm, keyAll, fxState, fxItem, bkState, itemKey, bkText, enX, gapKey, hvFrost };
   }

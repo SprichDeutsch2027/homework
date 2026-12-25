@@ -1,7 +1,7 @@
 /* mind.js — приёмы из исследований памяти (24.12.2026, решение преподавателя «вноси все изменения… не забывай об анимации и интерактивности»).
    Подключает site.js: части уроков (после круга), тесты ДЗ (до hwx.js), naht.html. Разбор исследований — HANDOFF, «Наука о памяти».
    УРОК
-     1) «Вгадай!» — 1.1: до коллажа 5 картинок с подписью под инеем; ученик выбирает слово из трёх, иней тает. Слова — из карточек коллажа, готовить ничего не надо.
+     1) «Вгадай!» — 1.1: до коллажа ВСЕ его картинки по одной, подпись под инеем; ученик выбирает слово из трёх, иней тает (до 25.12, 16:00 — только 5). ‹ › круга листают слова теста (M.nav). Слова — из карточек коллажа, готовить ничего не надо.
      2) «Три дублі» — p.fx-takes: 2–3 сцены по кругу, три дубля: с опорами → другой собеседник и половина опор → только картинка и время.
         <p class="fx-takes" data-s="30,30,45"><span class="n">1.</span><span class="fx-tk" data-w="👩 подруга, du|👨‍💼 страховая, Sie|🎙️ голосовое" data-o="mein Handy; gestern; ist gefallen|mein Handy; gestern"><span class="emo">📱</span>Ситуация</span>…</p>
      3) «Вухо» — p.fx-ear[data-pair="schon|schön"][data-tl]: пара звуков разными голосами (words/audio/pairs, tools/voice/pairs.py).
@@ -31,11 +31,11 @@
   /* 25.12 (решение преподавателя): в разговоре по шагам всё внутри карточки — на изучаемом языке; образец фразы — только по нажатию 💡 */
   const TRL = { de: { go: "Los!", said: "✓ Gesagt!", hint: "💡 Hilfe", full: "💡 Ganzer Satz", hide: "💡 Ausblenden", re: "🔊 Noch einmal", ok: "Fertig", pick: "Wähle und sag es laut", again: "↺ Von vorn" },
     en: { go: "Let's go!", said: "✓ Said it!", hint: "💡 Help", full: "💡 Full sentence", hide: "💡 Hide", re: "🔊 One more time", ok: "Done", pick: "Choose and say it out loud", again: "↺ Start again" } };
-  const T = () => uk() ? { g: "Що це?", gs: "Ще не вчили — просто вгадай", skip: "До слів", gend: n => `Ти вже відчуваєш ${n} з 5`, gend0: "Тепер ти точно їх запам'ятаєш", gsub: "Зараз побачиш усі слова.", go: "До слів →", sound: "Послухати",
+  const T = () => uk() ? { g: "Що це?", gs: "Ще не вчили — просто вгадай", skip: "До слів", gend: (n, N) => `Ти вже відчуваєш ${n} з ${N}`, gend0: "Тепер ти точно їх запам'ятаєш", gsub: "Зараз побачиш усі слова.", go: "До слів →", sound: "Послухати",
       take: "Дубль", act: "Мотор!", cut: "Стоп", next: "Далі →", redo: "Ще раз", to: "Кому:", prem: "Прем'єра!", prems: "Скільки ти говорив(ла) у кожному дублі", left: "Скажи ту саму історію, тепер:", only: "Тепер лише картинка", sec: "с",
       pre: "Спершу скажи сам", preB: "Я сказав(ла)", preS: "Тихо… почуй фразу в голові", preA: "А тепер ще раз уголос", ear: "Яке слово звучить?", ears: n => `${n} з 6 — різні голоси`, late: (a, b) => `${a} з ${b}`, lates: "Відповідай на всі, колір з'явиться в кінці", sum: "Готово! Торкнись лампочки — побачиш пункт",
       g2t: "Обери відповідь у кожному реченні. Колір з'явиться, коли натиснеш «Перевірити все».", dbl: "Сумніваюсь", dh: "Не впевнений у відповіді? Натисни 🤔 — це не помилка, це чуття.", hot: "⚡ Впевнена помилка", gem: "💎 А ти це знаєш!", sense: (a, b) => `Твоє чуття: ${a} з ${b}`, seam: n => `✨ ${n} → Золоті шви`, chk: "Перевірити все", chkn: n => `Без відповіді: ${n}` }
-    : { g: "Что это?", gs: "Ещё не учили — просто угадай", skip: "К словам", gend: n => `Ты уже чувствуешь ${n} из 5`, gend0: "Теперь ты точно их запомнишь", gsub: "Сейчас увидишь все слова.", go: "К словам →", sound: "Послушать",
+    : { g: "Что это?", gs: "Ещё не учили — просто угадай", skip: "К словам", gend: (n, N) => `Ты уже чувствуешь ${n} из ${N}`, gend0: "Теперь ты точно их запомнишь", gsub: "Сейчас увидишь все слова.", go: "К словам →", sound: "Послушать",
       take: "Дубль", act: "Мотор!", cut: "Стоп", next: "Дальше →", redo: "Ещё раз", to: "Кому:", prem: "Премьера!", prems: "Сколько ты говорил(а) в каждом дубле", left: "Скажи ту же историю, теперь:", only: "Теперь только картинка", sec: "с",
       pre: "Сначала скажи сам", preB: "Я сказал(а)", preS: "Тихо… услышь фразу в голове", preA: "А теперь ещё раз вслух", ear: "Какое слово звучит?", ears: n => `${n} из 6 — разные голоса`, late: (a, b) => `${a} из ${b}`, lates: "Отвечай на все, цвет появится в конце", sum: "Готово! Нажми на лампочку — увидишь пункт",
       g2t: "Выбери ответ в каждом предложении. Цвет появится, когда нажмёшь «Проверить всё».", dbl: "Сомневаюсь", dh: "Не уверен в ответе? Нажми 🤔 — это не ошибка, это чутьё.", hot: "⚡ Уверенная ошибка", gem: "💎 А ты это знаешь!", sense: (a, b) => `Твоё чутьё: ${a} из ${b}`, seam: n => `✨ ${n} → Золотые швы`, chk: "Проверить всё", chkn: n => `Без ответа: ${n}` };
@@ -66,6 +66,8 @@
 .mi-btn{min-height:46px;padding:8px 20px;border-radius:15px;border:0;background:#23406B;color:#fff!important;font-weight:650!important;font-size:16.5px!important;box-shadow:0 10px 22px -12px #23406B;transition:translate .15s}.mi-btn:hover{translate:0 -2px}.mi-btn.soft{background:#fff;color:#23406B!important;border:1.5px solid #C6D6E8;box-shadow:none}
 .mi-st :is(button):focus-visible{outline:3px solid #F5B83D;outline-offset:2px}
 .mi-lamps{display:flex;gap:9px;height:22px;align-items:center}.mi-lamps i{width:13px;height:17px;border-radius:50%/38% 38% 62% 62%;background:#C9D7E7;transition:background .3s,box-shadow .3s,scale .3s}.mi-lamps i.now{scale:1.25;background:#8FA9C8}.mi-lamps i.yes{background:#F5B83D;box-shadow:0 0 12px 2px rgba(245,184,61,.75)}.mi-lamps i.nop{background:#9CC3EC;box-shadow:0 0 8px rgba(120,170,220,.6)}
+.mi-gl{display:flex;align-items:center;justify-content:center;gap:12px;max-width:100%}.mi-gl .mi-lamps{gap:0;height:30px}.mi-gl .mi-lamps button{border:0;background:none;padding:5px 4px;line-height:0;min-width:0}.mi-gl .mi-lamps i{display:block}.mi-gl .mi-lamps button:hover i{scale:1.25}
+.mi-gn{flex:none;width:40px;height:40px;padding:0;border-radius:50%;border:1.5px solid #C6D6E8!important;background:#fff;font-size:22px!important;line-height:1}.mi-gn:disabled{visibility:hidden}.mi-st.ring:not(.nav) .mi-gn{display:none}html.mi-g .sd-gm-ck{display:none!important}
 /* угадай */
 .mi-pic{position:relative;width:176px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 18px 36px -18px rgba(28,50,90,.55),0 0 0 1px #D8E4F0;transform:perspective(900px);transition:transform .25s;animation:miCard .6s cubic-bezier(.2,.9,.25,1.05)}
 @keyframes miCard{from{transform:perspective(900px) rotateY(80deg) translateY(10px);opacity:0}}
@@ -120,7 +122,7 @@
 .mi-tag{display:inline-block;margin-left:9px;padding:3px 11px;border-radius:999px;font-size:14px;font-weight:650;vertical-align:middle;animation:miPop .5s cubic-bezier(.3,1.5,.5,1) both}.mi-tag.h{background:#FFE3D6;color:#99300A}.mi-tag.g{background:#E0F1FF;color:#12508C}
 .opt.mi-sel{background:#E3EEFA!important;border-color:#23406B!important;box-shadow:0 0 0 2px #23406B inset!important}
 .mi-sum{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:10px 0 0;font-size:16px;font-weight:650;color:#23406B}.mi-sum .bar{width:130px;height:12px;border-radius:7px;background:#E3EBF4;overflow:hidden}.mi-sum .bar i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#6F9FD4,#F5B83D);width:var(--w);animation:miBar 1s both}.mi-sum a{padding:6px 14px;border-radius:12px;background:linear-gradient(100deg,#FFF0C2,#FFD978);color:#5A3A00;text-decoration:none}
-@media(max-width:560px){.mi-h{font-size:21px}.mi-sc{padding:9px 11px;gap:10px}.mi-sc b{font-size:34px}.mi-sc span{font-size:16px}.mi-top{gap:9px;width:100%}.mi-clap{width:52px;flex:none}.mi-film{flex:1}.mi-film i{width:auto;font-size:11px}.mi-pic{width:150px}.mi-ch{gap:6px}.mi-ch button{font-size:16.5px;padding:6px 11px}.mi-ear{grid-template-columns:1fr 78px 1fr;gap:8px}.mi-ear .v{width:78px;height:78px;font-size:34px}.mi-ear .w{font-size:19px}}
+@media(max-width:560px){.mi-gl{gap:4px}.mi-gl .mi-lamps button{padding:5px 2.5px}.mi-gl .mi-lamps i{width:11px;height:15px}.mi-gn{width:34px;height:40px}.mi-h{font-size:21px}.mi-sc{padding:9px 11px;gap:10px}.mi-sc b{font-size:34px}.mi-sc span{font-size:16px}.mi-top{gap:9px;width:100%}.mi-clap{width:52px;flex:none}.mi-film{flex:1}.mi-film i{width:auto;font-size:11px}.mi-pic{width:150px}.mi-ch{gap:6px}.mi-ch button{font-size:16.5px;padding:6px 11px}.mi-ear{grid-template-columns:1fr 78px 1fr;gap:8px}.mi-ear .v{width:78px;height:78px;font-size:34px}.mi-ear .w{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.mi-pre *,.mi-cov,.mi-hush b,.mi-st *,.mi-spark,.mi-tag,.mi-d{animation:none!important;transition:none!important}}
 @media print{.fx-pre>.mi-cov{display:block!important}.mi-pre,.mi-hush,.mi-st,.mi-late,.mi-d,.mi-dh,.mi-sum,.mi-tag{display:none!important}.page :is(p.fx-takes,p.fx-rolle).mi-hid{display:block!important}}`;
   document.head.appendChild(css);
@@ -134,36 +136,64 @@
   /* ================= урок ================= */
   const slug = (path.match(/\/lessons\/([^/]+)\//) || [])[1] || "", part = (path.match(/part\d/) || [""])[0], isL = !!slug && !!part, tl = /^(en|be)\d/i.test(slug) ? "en" : "de";
   const SK = "sd_mi:" + slug + ":" + part; let S = isL ? jp(LS(SK), {}) || {} : {};
-  const emit = () => { try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { mi: S } })) } catch (e) { } };
+  const emit = f => { try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { mi: f === 1 ? Object.assign({ own: 1 }, S) : S } })) } catch (e) { } };
   const keep = peer => { LS(SK, JSON.stringify(S)); if (!peer) emit() };
   const V = [];                                     // виджеты: {ex, node, show(): bool, draw()}
   function place() { const R = window.sdRing; V.forEach(v => { const on = v.show(), ring = !!(R && R.on), vis = on && (ring ? R.card === v.ex : true); if (v.vis) v.vis(vis); if (!vis) { if (v.node.isConnected) v.node.remove(); if (v.hide) v.hide(on); return }
-      if (v.hide) v.hide(true); v.node.classList.toggle("ring", ring); v.node.classList.toggle("flow", !ring);
+      if (v.hide) v.hide(true); v.node.classList.toggle("ring", ring); v.node.classList.toggle("nav", ring && R.cx - (R.Rx || R.R) < 0 /* телефон: ‹ › круга за краем экрана — свои у теста */); v.node.classList.toggle("flow", !ring);
       if (ring) { if (v.node.parentNode !== document.body) document.body.appendChild(v.node); const d = Math.floor(Math.min(R.R, R.Rx || R.R) * 2 - 8); const vt = R.vin && R.top > 0 ? Math.max(0, Math.round(R.top + 8 - (R.cy - d / 2))) : 0;      /* 25.12: окна видео внутри круга — виджет стоит под ними */
         Object.assign(v.node.style, { left: R.cx + "px", top: R.cy + "px", width: d + "px", height: d + "px", paddingTop: vt ? vt + "px" : "", paddingBottom: vt ? Math.round(d * .07) + "px" : "" }); const b = v.node.firstElementChild; if (b) { b.style.zoom = 1; const k = Math.min(1.25, d * .7 / Math.max(b.offsetWidth, 1) * 1.12, (vt ? Math.min(d * .76, Math.max(d * .3, d * .92 - vt)) : d * .76) / Math.max(b.offsetHeight, 1)); b.style.zoom = k.toFixed(3) } }
       else if (!v.node.isConnected || v.node.parentNode === document.body) { ["left", "top", "width", "height", "paddingTop", "paddingBottom"].forEach(x => { v.node.style[x] = "" }); if (v.node.firstElementChild) v.node.firstElementChild.style.zoom = ""; v.at().before(v.node) } }) }
   const draw = v => { v.draw(); place() };
 
-  /* ---------- 1. Вгадай! ---------- */
+  /* ---------- 1. Вгадай! ----------
+     25.12 (преподаватель: «слова из коллажа проходить все в режиме теста, а не некоторые»; «тест исчезает при возврате назад»):
+     — в тесте все слова коллажа; порядок прежний, первые пять — те же;
+     — ‹ и › круга, стрелки клавиатуры и лампочки листают слова теста (M.nav, зовёт play.js); с первой страницы карточек ‹ возвращает в тест;
+     — сам листает дальше только свежий ответ, у того, кто ответил; на слове, к которому вернулись, тест стоит.
+     Состояние S.q = {a: ответы, n: слово (N — итог), x: 1 — открыты карточки, c: счётчик действий}. Новее то, где c больше; при новой связи верно состояние ученика. */
+  const NAV = [];
+  M.nav = (ex, d, ck, dry) => { const v = NAV.find(x => x.ex === ex); return v ? v.nav(d, ck, dry) : false };      // true — листнул тест; "out" — выйти из упражнения; false — листает круг
+  M.testOn = ex => { const v = NAV.find(x => x.ex === ex); return !!(v && v.show()) };
   function guess() {
     const wrap = document.querySelector(".page .sd-gm-flip"); if (!wrap || wrap._mi) return; wrap._mi = 1; const ex = wrap.closest(".ex"), fs = QA(".sd-gm-fc", wrap);
     const W = fs.map(f => ({ w: txt(f.querySelector(".sd-gm-fcap")), tr: txt(f.querySelector(".sd-gm-fb i")), st: (f.querySelector(".sd-gm-ff") || {}).style, ar: f.style.aspectRatio, wrap })).filter(x => x.w && x.st);
-    if (W.length < 9) return; const kind = w => /^(der|die|das|the|an?) /i.test(w) ? "n" : /\s/.test(w) ? "p" : "v";
-    const five = mix(W, slug + "g").slice(0, 5), sets = five.map((x, i) => { const o = mix(W.filter(y => y !== x), slug + "d" + i).sort((a, b) => (kind(a.w) === kind(x.w) ? 0 : 1) - (kind(b.w) === kind(x.w) ? 0 : 1)).slice(0, 2); return mix([x, ...o], slug + "o" + i) });
+    if (W.length < 4) return; const kind = w => /^(der|die|das|the|an?) /i.test(w) ? "n" : /\s/.test(w) ? "p" : "v";
+    const all = mix(W, slug + "g"), N = all.length, sets = all.map((x, i) => { const o = mix(W.filter(y => word(y.w) !== word(x.w)), slug + "d" + i).sort((a, b) => (kind(a.w) === kind(x.w) ? 0 : 1) - (kind(b.w) === kind(x.w) ? 0 : 1)).slice(0, 2); return mix([x, ...o], slug + "o" + i) });
     const pic = (x, cl, st) => `<div class="mi-pic${cl || ""}" style="${st || ""};aspect-ratio:${x.ar}"><span style="background-size:${x.st.backgroundSize};background-position:${x.st.backgroundPosition}"></span><i class="mi-ice">❄️</i>${[14, 38, 60, 82].map((l, i) => `<i class="dr" style="left:${l}%;--d:${(.1 + i * .13).toFixed(2)}s"></i>`).join("")}</div>`;
-    const node = el("div", "mi-st"); node.style.setProperty("--gm-src", wrap.style.getPropertyValue("--gm-src")); const G = () => S.g || (S.g = { a: [], n: 0 }); let shown = -1;
-    const v = { ex, node, at: () => wrap, show: () => !(S.g && S.g.x), hide: h => { wrap.classList.toggle("mi-wait", h); wrap.style.display = h && !(window.sdRing && window.sdRing.on) ? "none" : "" },
-      draw() { const t = T(), g = G(), i = g.n; node.style.setProperty("--gm-src", wrap.style.getPropertyValue("--gm-src"));
-        if (i >= 5) { const ok = g.a.filter((a, k) => a === five[k].w).length;
-          node.innerHTML = `<div class="mi-b"><div class="mi-fan">${five.map((x, k) => pic(x, " o" + (g.a[k] === x.w ? "" : " no"), `--r:${(k - 2) * 15}deg;--d:${(k * .09).toFixed(2)}s`)).join("")}</div><p class="mi-h">${ok ? t.gend(ok) : t.gend0}</p><p class="mi-s">${t.gsub}</p><button type="button" class="mi-btn" data-x>${t.go}</button></div>`; if (shown !== 5) { shown = 5; setTimeout(() => node.isConnected && boom(node), 350) } }
-        else { const x = five[i], a = g.a[i], o = a != null;
-          if (shown !== i || !node.querySelector(".mi-ch")) { shown = i; node.innerHTML = `<div class="mi-b"><div class="mi-lamps">${five.map((y, k) => `<i class="${k < i ? (g.a[k] === y.w ? "yes" : "nop") : k === i ? "now" : ""}"></i>`).join("")}</div><p class="mi-h">${t.g}</p>${pic(x)}<div class="mi-ch" lang="${tl}">${sets[i].map(y => `<button type="button" data-w="${esc(y.w)}">${esc(word(y.w))}</button>`).join("")}</div><div class="mi-tr"></div><button type="button" class="mi-x" data-x>${t.skip}</button></div>` }
-          if (o) { node.querySelector(".mi-pic").classList.add("o"); QA(".mi-ch button", node).forEach(b => { b.disabled = true; b.className = b.dataset.w === x.w ? "yes" : b.dataset.w === a ? "nop" : "z" }); const r = node.querySelector(".mi-tr"); r.textContent = x.tr; r.classList.add("o"); const l = node.querySelectorAll(".mi-lamps i")[i]; l.className = a === x.w ? "yes" : "nop";
-            clearTimeout(v.tm); v.tm = setTimeout(() => { if (G().n === i) { G().n = i + 1; keep(true); draw(v) } }, a === x.w ? 2100 : 3000) } } } };
-    node.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const g = G(); if (b.dataset.x !== undefined) { g.x = 1; clearTimeout(v.tm); keep(); place(); dispatchEvent(new Event("resize")); return }
-      if (b.dataset.w && g.a[g.n] == null) { const x = five[g.n]; g.a[g.n] = b.dataset.w; keep(); /* 25.12: слово вслух не звучит — просьба преподавателя */ if (b.dataset.w === x.w) boom(b); draw(v) } });
+    const node = el("div", "mi-st"); node.style.setProperty("--gm-src", wrap.style.getPropertyValue("--gm-src"));
+    /* старое состояние (S.g, 5 слов) — ответы остаются, тест продолжается со следующего слова */
+    const G = () => { if (!S.q) { const o = S.g; S.q = { a: o && Array.isArray(o.a) ? o.a.slice(0, 5) : [], n: o ? Math.min(5, o.n || 0) : 0, x: 0, c: 0 }; delete S.g } return S.q };
+    let shown = -1, shownA = false, fresh = -1, last = 0, tm = 0;
+    const own = f => { const g = G(); f(g); g.c = (g.c || 0) + 1; keep(); draw(v) };
+    const cards = on => { fresh = -1; own(g => { g.x = on ? 1 : 0 }); if (on && window.__gm && window.__gm.ck) window.__gm.ck(0); dispatchEvent(new Event("resize")) };
+    const v = { ex, node, k: "g", at: () => wrap, show: () => !G().x, hide: h => { wrap.classList.toggle("mi-wait", h); wrap.style.display = h && !(window.sdRing && window.sdRing.on) ? "none" : "" },
+      vis: on => { document.documentElement.classList.toggle("mi-g", on); if (v.was !== on) { v.was = on; if (window.__gm && window.__gm.mi) window.__gm.mi(ex) } },
+      nav(d, ck, dry) { const g = G();
+        if (g.x) { if (d > 0) return !dry && Date.now() - last < 900; if (ck > 0) return false; if (!dry) cards(false); return true }      // карточки: ‹ с первой страницы — снова тест
+        if (d < 0) { if (g.n <= 0) return "out"; if (!dry) { fresh = -1; own(q => { q.n-- }) } return true }
+        if (dry) return true; if (Date.now() - last < 900) return true;      // только что листнулось само или у собеседника — не перескочить через слово
+        if (g.n >= N) cards(true); else { fresh = -1; own(q => { q.n++ }) } return true },
+      take(m, force, role) { const q = m.q; if (!q || typeof q !== "object" || !Array.isArray(q.a)) return; const me = G(), c = +q.c || 0, mc = me.c || 0;
+        const z = { a: Array.from(q.a.slice(0, N), x => typeof x === "string" ? x : null), n: Math.max(0, Math.min(N, Math.floor(+q.n) || 0)), x: q.x ? 1 : 0, c };
+        if (!(force || c > mc || (c === mc && role === "s"))) return; if (force) z.c = Math.max(c, mc); if (z.n > me.n || z.x > me.x) last = Date.now(); if (z.n !== me.n) fresh = -1;
+        const x = z.x !== me.x; S.q = z; if (x) setTimeout(() => dispatchEvent(new Event("resize")), 0) },
+      draw() { const t = T(), g = G(), i = g.n; node.style.setProperty("--gm-src", wrap.style.getPropertyValue("--gm-src")); if (fresh !== i) clearTimeout(tm); if (window.__gm && window.__gm.upd) window.__gm.upd();      // ‹ включена, если есть куда вернуться (1.1 бывает первым в части)
+       
+        const lamps = `<div class="mi-gl"><button type="button" class="mi-gn" data-d="-1" aria-label="‹"${i <= 0 ? " disabled" : ""}>‹</button><div class="mi-lamps">${all.map((y, k) => `<button type="button" data-n="${k}" aria-label="${k + 1} / ${N}"${k === i ? ' aria-current="step"' : ""}><i class="${(g.a[k] == null ? "" : g.a[k] === y.w ? "yes" : "nop") + (k === i ? " now" : "")}"></i></button>`).join("")}</div><button type="button" class="mi-gn" data-d="1" aria-label="›">›</button></div>`;
+        if (i >= N) { const ok = g.a.filter((a, k) => all[k] && a === all[k].w).length, st = Math.min(15, 76 / (N - 1)), sig = "e" + JSON.stringify(g.a); if (shown === sig) return;
+          node.innerHTML = `<div class="mi-b">${lamps}<div class="mi-fan">${all.map((x, k) => pic(x, " o" + (g.a[k] === x.w ? "" : " no"), `--r:${((k - (N - 1) / 2) * st).toFixed(1)}deg;--d:${(k * .06).toFixed(2)}s`)).join("")}</div><p class="mi-h">${ok ? t.gend(ok, N) : t.gend0}</p><p class="mi-s">${t.gsub}</p><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:9px"><button type="button" class="mi-btn soft" data-re>↺ ${t.redo}</button><button type="button" class="mi-btn" data-x>${t.go}</button></div></div>`; shown = sig; setTimeout(() => node.isConnected && shown === sig && boom(node), 350); return }
+        const x = all[i], a = g.a[i], o = a != null;
+        if (shown !== i || (shownA && !o) || !node.querySelector(".mi-ch")) { shown = i; node.innerHTML = `<div class="mi-b">${lamps}<p class="mi-h">${t.g}</p>${pic(x)}<div class="mi-ch" lang="${tl}">${sets[i].map(y => `<button type="button" data-w="${esc(y.w)}">${esc(word(y.w))}</button>`).join("")}</div><div class="mi-tr"></div><button type="button" class="mi-x" data-x>${t.skip}</button></div>` }
+        shownA = o; QA(".mi-lamps i", node).forEach((l, k) => { l.className = (g.a[k] == null ? "" : g.a[k] === all[k].w ? "yes" : "nop") + (k === i ? " now" : "") });
+        if (o) { node.querySelector(".mi-pic").classList.add("o"); QA(".mi-ch button", node).forEach(b => { b.disabled = true; b.className = b.dataset.w === x.w ? "yes" : b.dataset.w === a ? "nop" : "z" }); const r = node.querySelector(".mi-tr"); r.textContent = x.tr; r.classList.add("o") } } };
+    node.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const g = G(), D = b.dataset;
+      if (D.x !== undefined) return cards(true); if (D.re !== undefined) return own(q => { q.a = []; q.n = 0 }); if (D.n !== undefined) { fresh = -1; return own(q => { q.n = +D.n }) }
+      if (D.d) { const n = Math.max(0, Math.min(N, g.n + +D.d)); if (n === g.n) return cards(true); fresh = -1; return own(q => { q.n = n }) }
+      if (D.w && g.n < N && g.a[g.n] == null) { const x = all[g.n], i = g.n; fresh = i; own(q => { q.a[i] = D.w }); /* 25.12: слово вслух не звучит — просьба преподавателя */ if (D.w === x.w) boom(b);
+        clearTimeout(tm); tm = setTimeout(() => { if (fresh !== i || G().n !== i || G().x) return; fresh = -1; last = Date.now(); own(q => { q.n = i + 1 }) }, D.w === x.w ? 2100 : 3000) } });
     node.addEventListener("pointermove", e => { const p = node.querySelector(".mi-b>.mi-pic"); if (!p || RM) return; const r = p.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; p.style.transform = Math.abs(x) < 1.4 && Math.abs(y) < 1.4 ? `perspective(900px) rotateY(${(x * 14).toFixed(1)}deg) rotateX(${(-y * 10).toFixed(1)}deg)` : "" });
-    v.k = "g"; V.push(v); draw(v);
+    NAV.push(v); V.push(v); draw(v);
   }
 
   /* ---------- 2. Три дубля ---------- */
@@ -295,10 +325,12 @@
   }
 
   /* ================= запуск ================= */
+  if (isL && LIVE) M.build = guess;
   if (isL && (LIVE || document.querySelector(".page p.fx-rolle"))) {
     const all = () => { try { if (LIVE) { guess(); takes(); ears(); pre(); late() } rolle(); place() } catch (e) { if (window.console) console.warn("mind", e) } };
-    document.addEventListener("gm:recv", e => { const m = e.detail && e.detail.mi; if (!m || typeof m !== "object") return; ["g", "t0", "t1"].forEach(k => { if (m[k] && typeof m[k] === "object") S[k] = m[k] }); Object.keys(m).forEach(k => { if (/^e\d$/.test(k) && Array.isArray(m[k])) S[k] = m[k].slice(0, 6); if (/^y\d$/.test(k) && +m[k] > 0) S[k] = Math.min(2, +m[k]); if (/^r\d$/.test(k) && m[k] && typeof m[k] === "object") S[k] = m[k] }); V.forEach(v => { if (v.peer) v.peer() }); keep(true); V.forEach(v => { try { draw(v) } catch (x) { } }); EAR.forEach(f => f()) });
-    document.addEventListener("gm:link", emit); ["gm:ring", "ia:ready"].forEach(x => document.addEventListener(x, () => setTimeout(all, 60))); addEventListener("resize", () => setTimeout(place, 220));
+    document.addEventListener("gm:recv", e => { const m = e.detail && e.detail.mi; if (!m || typeof m !== "object") return; if (m.ask) { if (e.detail.role !== "t") emit(1); return } NAV.forEach(v => v.take(m, m.own && e.detail.role === "t", e.detail.role)); ["t0", "t1"].forEach(k => { if (m[k] && typeof m[k] === "object") S[k] = m[k] }); Object.keys(m).forEach(k => { if (/^e\d$/.test(k) && Array.isArray(m[k])) S[k] = m[k].slice(0, 6); if (/^y\d$/.test(k) && +m[k] > 0) S[k] = Math.min(2, +m[k]); if (/^r\d$/.test(k) && m[k] && typeof m[k] === "object") S[k] = m[k] }); V.forEach(v => { if (v.peer) v.peer() }); keep(true); V.forEach(v => { try { draw(v) } catch (x) { } }); EAR.forEach(f => f()) });
+    /* 25.12: при новой связи (и после обрыва) верно состояние ученика; преподаватель спрашивает. Раньше слали оба и менялись местами: просмотренный заранее тест преподавателя закрывал тест ученику */
+    document.addEventListener("gm:link", e => { if (e.detail && e.detail.role === "t") { try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { mi: { ask: 1 } } })) } catch (x) { } } else emit(1) }); ["gm:ring", "ia:ready"].forEach(x => document.addEventListener(x, () => setTimeout(all, 60))); addEventListener("resize", () => setTimeout(place, 220));
     setInterval(() => { if (!document.hidden) all() }, 500); setInterval(() => { if (!document.hidden && V.length) place() }, 160); all();
   }
   if (!isL && LIVE && dt && document.querySelector("[data-check]")) test();
