@@ -3,6 +3,8 @@
    • Внутренний круг (бумага, sdRing.R): уровень = число ошибок за урок сегодня. Ошибку сообщает play.js oops() → событие «sd:oops» {k}.
      Счёт — на весь урок (все части), на день: localStorage sd_rime {k: "<урок>|<день>", n}. В видеоуроке счёт ведёт ученик, у преподавателя — тот же
      (gm {rm: {n}} → {rmq: 1} — запрос); без видео — свой.
+   • Верный ответ (play.js rimeOk → «sd:good» {k}) — иней тает: два верных снимают одну ошибку, с сосулек падают капли; солнце справа вверху светлее и желтее
+     (верный +1, ошибка −2). Преподаватель, 25.12: «если потом правильные ответы, то иней пропадает и сосульки тают, и солнышко светлее и желтее».
    • Внешний полупрозрачный круг (SDR.orb.ro … sdRing.Ro2): уровень = сколько надписей лежит на ободке (mn.js icDraw → событие «mn:rim» {n}).
    • Без круга (телефон, стандартный вид): снег сверху на карточке упражнения, сосульки — под ней.
    Рисунок — один canvas на круг, перерисовывается только когда уровень или размер меняется (рост ≈ 1,8 с); между изменениями ничего не считается,
@@ -16,33 +18,44 @@
 .sd-rime.rect{position:absolute;z-index:3}
 .sd-rime i{position:absolute;width:var(--z,12px);height:var(--z,12px);margin:calc(var(--z,12px)/-2);opacity:0;background:radial-gradient(circle,#fff 0 20%,rgba(255,255,255,0) 62%);transform:scale(.4);transition:opacity .5s ease,transform .5s ease}.sd-rime i.on{opacity:.95;transform:scale(1) rotate(28deg)}
 .sd-rime i::after{content:"";position:absolute;inset:-30%;background:#fff;clip-path:polygon(50% 0,54% 46%,100% 50%,54% 54%,50% 100%,46% 54%,0 50%,46% 46%)}
-@media print{.sd-rime{display:none!important}}@media (prefers-reduced-motion:reduce){.sd-rime i{display:none}}`;
+.sd-rime b{position:absolute;width:5px;height:7px;margin:0 -2.5px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:linear-gradient(160deg,#fff,#A9D3F2 60%,#7DB6E2);box-shadow:0 0 3px rgba(90,150,200,.5);animation:sdDrop 1.25s cubic-bezier(.5,0,.9,.6) var(--d,0s) both}
+@keyframes sdDrop{0%{opacity:0;transform:scale(.3)}22%{opacity:1;transform:none}85%{opacity:.9}100%{opacity:0;transform:translateY(var(--f,120px)) scale(.8,1.25)}}
+.sd-sun{position:fixed;z-index:-1;left:94.5vw;top:11vh;width:0;height:0;pointer-events:none}
+html.gm-ring .sd-sun{z-index:0}.sd-sun i{position:absolute;border-radius:50%;opacity:0;transition:opacity 2.4s ease}
+.sd-sun .h{width:120vmax;height:120vmax;margin:-60vmax;background:radial-gradient(circle,rgba(255,228,140,.85) 0,rgba(255,236,170,.55) 14%,rgba(255,243,205,.34) 32%,rgba(255,248,225,0) 62%)}
+.sd-sun .p{width:17vmin;height:17vmin;margin:-8.5vmin;background:radial-gradient(circle,#fff 0 24%,rgba(255,250,236,.75) 34%,rgba(255,246,222,0) 70%)}
+.sd-sun .y{width:19vmin;height:19vmin;margin:-9.5vmin;background:radial-gradient(circle,#FFFDE8 0,#FFF0A3 20%,#FFD94F 34%,rgba(255,205,70,.55) 42%,rgba(255,210,90,0) 70%)}
+@media print{.sd-rime,.sd-sun{display:none!important}}@media (prefers-reduced-motion:reduce){.sd-rime i,.sd-rime b{display:none}}`;
   document.head.appendChild(css);
 
   /* ---------- число ошибок ---------- */
   const LES = location.pathname.split("/").filter(Boolean).slice(-2).join("/").replace(/\/part\d+\.html$/, ""), day = () => { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate() };
   const key = () => LES + "|" + day();
-  let N = 0, W = 0, seen = new Set(), auth = false;           // seen — какие ошибки уже посчитаны (перезагрузка и ответ, пришедший второй раз, не прибавляют); auth — у преподавателя: счёт пришёл от ученика
+  let N = 0, U = 0, W = 0, seen = new Set(), auth = false;           // seen — какие ошибки уже посчитаны (перезагрузка и ответ, пришедший второй раз, не прибавляют); auth — у преподавателя: счёт пришёл от ученика
   const hash = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h.toString(36) };
-  const load = () => { try { const o = JSON.parse(localStorage.getItem("sd_rime") || "null"); if (!o || o.k !== key()) return 0; (o.s || []).forEach(x => seen.add(x)); return Math.max(0, Math.min(999, o.n | 0)) } catch (e) { return 0 } };
-  const save = () => { try { localStorage.setItem("sd_rime", JSON.stringify({ k: key(), n: N, s: [...seen].slice(-400) })) } catch (e) { } };
+  const load = () => { try { const o = JSON.parse(localStorage.getItem("sd_rime") || "null"); if (!o || o.k !== key()) return 0; (o.s || []).forEach(x => seen.add(x)); U = Math.max(0, Math.min(400, +o.u || 0)); return Math.max(0, Math.min(999, +o.n || 0)) } catch (e) { return 0 } };
+  const save = () => { try { localStorage.setItem("sd_rime", JSON.stringify({ k: key(), n: N, u: U, s: [...seen].slice(-900) })) } catch (e) { } };
   const role = () => { try { return window.siteMN && window.siteMN.role ? window.siteMN.role() : "s" } catch (e) { return "s" } };
   const inMeet = () => { try { return window.parent !== window && /meet\.html$/.test(window.parent.location.pathname) } catch (e) { return false } };
   const tell = d => { try { document.dispatchEvent(new CustomEvent("gm:send", { detail: d })) } catch (e) { } };
+  const rmMsg = () => ({ rm: { n: N, u: U } }), mineCnt = () => !(inMeet() && role() === "t" && auth);      // в видеоуроке считает страница ученика (ответы общие) — счёт придёт от неё
+  const kept = () => { if (!inMeet() || role() !== "t") save(); if (inMeet() && role() !== "t") tell(rmMsg()); go() };
   N = inMeet() ? 0 : load();
-  setTimeout(() => { if (inMeet()) { if (role() === "t") tell({ rmq: 1 }); else { N = Math.max(N, load()); tell({ rm: { n: N } }); go() } } }, 1500);
+  setTimeout(() => { if (inMeet()) { if (role() === "t") tell({ rmq: 1 }); else { { const n0 = N; N = Math.max(n0, load()) } tell(rmMsg()); go() } } }, 1500);
   document.addEventListener("sd:oops", e => {
     const k = hash(String(e.detail && e.detail.k || "")); if (seen.has(k)) return; seen.add(k);
-    if (inMeet() && role() === "t" && auth) return;           // в видеоуроке считает страница ученика (ответы общие) — счёт придёт от неё
-    N++; if (!inMeet() || role() !== "t") save(); if (inMeet() && role() !== "t") tell({ rm: { n: N } }); go() });
+    if (!mineCnt()) return; N++; U = Math.max(0, U - 2); kept() });
+  document.addEventListener("sd:good", e => {
+    const k = hash("+" + String(e.detail && e.detail.k || "")); if (seen.has(k)) return; seen.add(k);
+    if (!mineCnt()) return; if (N > 0) { N = Math.max(0, N - .5); melt() } U = Math.min(400, U + 1); kept() });
   document.addEventListener("gm:recv", e => { const m = e.detail || {};
-    if (m.rmq && role() !== "t") tell({ rm: { n: N } });
-    if (m.rm && typeof m.rm.n === "number" && role() === "t") { const n = Math.max(0, Math.min(999, m.rm.n | 0)); auth = true; if (n !== N) { N = n; go() } } });
-  document.addEventListener("gm:link", () => { if (role() === "t") tell({ rmq: 1 }); else tell({ rm: { n: N } }) });
+    if (m.rmq && role() !== "t") tell(rmMsg());
+    if (m.rm && typeof m.rm.n === "number" && role() === "t") { const n = Math.max(0, Math.min(999, +m.rm.n || 0)), u = Math.max(0, Math.min(400, +m.rm.u || 0)); auth = true; if (n < N) melt(); if (n !== N || u !== U) { N = n; U = u; go() } } });
+  document.addEventListener("gm:link", () => { if (role() === "t") tell({ rmq: 1 }); else tell(rmMsg()) });
   document.addEventListener("mn:rim", e => { const n = e.detail && e.detail.n | 0; if (n !== W) { W = n; go() } });
 
   /* уровни 0…1: первая ошибка уже видна, дальше растёт всё медленнее и не закрывает упражнение */
-  const lvE = n => n <= 0 ? 0 : 1 - Math.exp(-(n + .6) / 11), lvW = n => n <= 0 ? 0 : 1 - Math.exp(-(n + .4) / 7);
+  const lvE = n => n <= 0 ? 0 : 1 - Math.exp(-(n + .6) / 11), lvW = n => n <= 0 ? 0 : 1 - Math.exp(-(n + .4) / 7), lvU = u => u <= 0 ? 0 : 1 - Math.exp(-u / 16);
 
   /* ---------- кисти ---------- */
   const rnd = s => () => (s = s * 16807 % 2147483647) / 2147483647, cl = (x, a, b) => x < a ? a : x > b ? b : x, sm = t => { t = cl(t, 0, 1); return t * t * (3 - 2 * t) };
@@ -158,6 +171,20 @@
     if (l.cv.width !== W_ || l.cv.height !== H_) { l.cv.width = W_; l.cv.height = H_; l.cv.style.width = g.w + "px"; l.cv.style.height = g.h + "px" }
     drop(l); l.sq = ""; l.el.style.left = g.x + "px"; l.el.style.top = g.y + "px"; c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, g.w, g.h); fn(c, arg || g, l.L);
   }
+  /* сосульки тают: 3–5 капель с тех мест, где они висят (по бокам от окон видео), падают и пропадают */
+  function melt() {
+    if (RM || document.hidden || !A.el.isConnected || !A.g || !(A.L > .04)) return; const g = A.g, n = 3 + Math.floor(Math.random() * 3);
+    for (let i = 0; i < n; i++) { const th = (i % 2 ? 1 : -1) * (40 + Math.random() * 34), y0 = g.cy - g.R * Math.cos(th * DEG) + g.R * .2 * A.L * (.6 + Math.random() * .5), e = document.createElement("b");
+      e.style.cssText = `left:${(g.cx + g.Rx * Math.sin(th * DEG)).toFixed(0)}px;top:${y0.toFixed(0)}px;--f:${(g.R * (.28 + Math.random() * .25)).toFixed(0)}px;--d:${(i * .28).toFixed(2)}s`; A.el.appendChild(e); setTimeout(() => e.remove(), 1400 + i * 280) }
+  }
+  /* солнце в небе справа вверху (под кругом, над лесом): сначала бледное, с верными ответами — светлее и желтее */
+  let sun = null, sunL = -1;
+  function sunny() {
+    { const r = sun && document.querySelector("body>.sd-gm-o"); if (r && (r.compareDocumentPosition(sun) & 4)) r.before(sun) }      // в круге фон рисует body — солнце над ним (z 0), но раньше круга в разметке
+    const L = lvU(U); if (Math.abs(L - sunL) < .004) return; if (!sun && L <= 0) return; const first = !sun;
+    if (first) { sun = document.createElement("div"); sun.className = "sd-sun"; sun.setAttribute("aria-hidden", "true"); sun.innerHTML = '<i class="h"></i><i class="p"></i><i class="y"></i>'; document.body.prepend(sun); void sun.offsetWidth }
+    sunL = L; const [h, p, y] = sun.children; h.style.opacity = (L * .8).toFixed(3); p.style.opacity = L > 0 ? Math.min(1, .35 + L * .9).toFixed(3) : "0"; y.style.opacity = sm((L - .12) / .7).toFixed(3);
+  }
   /* рост закончен — холст заменяем готовой картинкой: canvas поверх снегопада круга браузер собирает заново каждый кадр (+13 % ядра без видеокарты), картинку — нет */
   function still(l, g) {
     const sg = l.sig; l.cv.toBlob(b => { if (!b || l.sig !== sg) return; const u = URL.createObjectURL(b), m = new Image(); m.alt = ""; m.style.width = g.w + "px"; m.style.height = g.h + "px";
@@ -171,7 +198,7 @@
   }
   function put(l, g, to, fn, arg, host, now, pts) {
     if (!g || (to <= .001 && l.L <= .001)) { if (l.el.isConnected) l.el.remove(); l.sig = ""; if (!g) return false; l.L = l.to = to; return false }
-    if (!l.el.isConnected) { host(l.el); l.sig = "" }
+    l.g = g; if (!l.el.isConnected) { host(l.el); l.sig = "" }
     if (to !== l.to) { l.from = l.L; l.to = to; l.t0 = now }
     const u = RM ? 1 : cl((now - l.t0) / 1800, 0, 1), L = l.from + (l.to - l.from) * (1 - Math.pow(1 - u, 3)); l.L = u >= 1 ? l.to : L;
     const sig = [g.x, g.y, g.w, g.h, g.R, g.ro, g.O2].map(v => Math.round((v || 0) * 2)).join() + "|" + l.L.toFixed(4) + "|" + (window.devicePixelRatio || 1);
@@ -182,7 +209,7 @@
   const inRing = el => { const r = document.querySelector("body>.sd-gm-o") || document.querySelector(".sd-gm-o"); if (r && r.parentNode) r.after(el); else document.body.appendChild(el) };
   let lastF = 0;
   function frame(now) {
-    raf = 0; if (document.hidden) return; if (now - lastF < 38) { raf = requestAnimationFrame(frame); return } lastF = now;
+    raf = 0; if (document.hidden) return; sunny(); if (now - lastF < 38) { raf = requestAnimationFrame(frame); return } lastF = now;
     const G = geo(), a = lvE(N), b = lvW(W); let more = false;
     if (G) {
       more = put(A, G.inn, a, drawIn, null, inRing, now, () => { const n = Math.round(1 + 4 * a), o = []; for (let i = 0; i < n; i++) { const th = (i * 137.5 + 40) % 360, k = 1 - (.02 + (i % 3) * .035); o.push([G.inn.cx + G.inn.Rx * k * Math.sin(th * DEG), G.inn.cy - G.inn.R * k * Math.cos(th * DEG), 9 + i % 3 * 4]) } return o }) || more;
@@ -193,7 +220,7 @@
   }
   function go() { if (!raf) raf = requestAnimationFrame(frame) }
   ["gm:ring", "gm:go"].forEach(e => document.addEventListener(e, () => setTimeout(go, 30))); addEventListener("resize", () => setTimeout(go, 160)); document.addEventListener("visibilitychange", go);
-  setInterval(() => { if (!document.hidden && (N || W || A.L || B.L || C.L)) go() }, 900);      // круг сменил размер, карточка — высоту: перерисовка только если что-то изменилось (sig)
+  setInterval(() => { if (!document.hidden && (N || W || U || A.L || B.L || C.L)) go() }, 900);      // круг сменил размер, карточка — высоту: перерисовка только если что-то изменилось (sig)
   if (window.__mnRim) W = window.__mnRim; go();
-  window.sdRime = { set: (n, w) => { if (n != null) N = n; if (w != null) W = w; go() }, st: () => ({ n: N, w: W, in: +A.L.toFixed(3), out: +B.L.toFixed(3), card: +C.L.toFixed(3), auth }) };      // set — для проверки (tools/test/rime_test.py)
+  window.sdRime = { set: (n, w, u) => { if (n != null) N = n; if (w != null) W = w; if (u != null) U = u; go() }, st: () => ({ n: N, u: U, sun: +Math.max(0, sunL).toFixed(3), w: W, in: +A.L.toFixed(3), out: +B.L.toFixed(3), card: +C.L.toFixed(3), auth }) };      // set — для проверки (tools/test/rime_test.py)
 })();

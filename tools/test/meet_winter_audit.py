@@ -80,7 +80,7 @@ def pair(p, tw=(1440,900), sw=(1366,768), les=LES, errs=None):
     return br, tp, sp
 
 """❄ Зима урока (25.12): настоящий Sprich Meet, преподаватель 1440×900 и ученик 1366×768.
-ошибка ученика → иней у обоих одинаковый; другая ошибка в том же пункте прибавляет, верный ответ — нет; слово с доски — вверху круга с переводом, через минуту на ободке, ободок заснежен;
+ошибка ученика → иней у обоих одинаковый; другая ошибка в том же пункте прибавляет, верный — тает, солнце ярче; слово с доски — вверху круга с переводом, через минуту на ободке, ободок заснежен;
 в 2.0 вопросы — на языке ученика. SHOT=1 — снимки /tmp/winter_*.png. Нужны: /tmp/ref (npm i peer ws), google-chrome.  python3 tools/test/meet_winter_audit.py"""
 if __name__ == "__main__":
     a = start(); errs = []; SHOT = os.environ.get("SHOT") == "1"
@@ -94,9 +94,9 @@ if __name__ == "__main__":
             br, tp, sp = pair(p, errs=errs, les="lessons/de94_U15_B1_2026-12-25/part2.html")
             tp.evaluate(GO, "2.0"); tp.wait_for_timeout(5000)
             q = sp.evaluate(f"() => {F}.sdRing.card.innerText"); ok("Яке слово" in q, "2.0: вопрос на языке ученика")
-            for i, n, s in ((0, 1, "первая ошибка"), (2, 2, "другая ошибка в том же пункте"), (0, 2, "та же ошибка ещё раз — не считается"), (1, 2, "верный ответ — не прибавляет")):
+            for i, n, s in ((0, 1, "первая ошибка"), (2, 2, "другая ошибка в том же пункте"), (0, 2, "та же ошибка ещё раз — не считается"), (1, 1.5, "верный ответ — иней тает")):
                 (sp if i != 1 else tp).evaluate(PICK, i); tp.wait_for_timeout(7500); x, y = sp.evaluate(ST), tp.evaluate(ST)
-                ok(x["n"] == n == y["n"] and abs(x["in"] - y["in"]) < .03 and x["in"] > 0, f"{s}: ученик {x['n']} · {x['in']}, преподаватель {y['n']} · {y['in']}")
+                ok(x["n"] == n == y["n"] and x["u"] == y["u"] and abs(x["in"] - y["in"]) < .03 and x["in"] > 0, f"{s}: ученик {x['n']} · {x['in']}, преподаватель {y['n']} · {y['in']}, солнце {x['u']}")
             for w in ("der Klapptisch", "merkwürdig — дивний"): tp.evaluate(ADD, w)
             tp.wait_for_timeout(6500); v, s_ = tp.evaluate(RG, "in"), sp.evaluate(RG, "in"); ok(len(v) == 2 == len(s_) and any("розкладний стіл *" in x for x in s_), f"слова вверху круга, перевод появился: {s_}")
             if SHOT: tp.screenshot(path="/tmp/winter_t1.png"); sp.screenshot(path="/tmp/winter_s1.png")

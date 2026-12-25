@@ -808,7 +808,7 @@
       const it = b.closest("p,li") || b.parentNode, st = bkState(g, it, b), k = g.num + "|" + [...ex.querySelectorAll(".ia-build")].indexOf(b), was = BKS.get(k); BKS.set(k, st);
       b.classList.toggle("fx-ok", st === "ok"); b.classList.toggle("fx-wr", st === "bad");
       if (was === undefined || was === st || g !== G[cur] || (FX.on && FX.g === g)) return;
-      if (st === "ok") { if (RG.on) cheer(); fxPulse(b, "fx-win", 1300) }
+      if (st === "ok") { if (RG.on) cheer(); fxPulse(b, "fx-win", 1300); rimeOk(g, it) }
       else if (st === "bad") { fxPulse(b, "fx-shake", 600); oops(g, it) } });
   }
   let bkT = 0; new MutationObserver(ms => { if (!ms.some(m => m.target.closest && m.target.closest(".ia-build,.ia-parts"))) return; clearTimeout(bkT); bkT = setTimeout(bkPaint, 120) })
@@ -855,8 +855,8 @@
     const cells = [...m.children].filter(x => !/^(svg)$/i.test(x.tagName) && !x.classList.contains("sd-gm-thr") && !x.classList.contains("lx-lines")), L = [];
     for (let i = 0; i + 2 < cells.length; i += 3) L.push(cells[i]);
     const R_ = [...m.querySelectorAll(".ia-mr.ia-c")], idx = g.cks[g.ck].map(r_ => U.indexOf(r_)).filter(i => i >= 0 && L[i] && txt(L[i]).trim()); if (!idx.length) return;
-    { const W = L.map((l, i) => { if (!l || !l.classList.contains("ia-c") || !key[i]) return ""; const c = l.style.getPropertyValue("--ia-bd"), r = R_.find(x => x.style.getPropertyValue("--ia-bd") === c), t = r ? mtLetter(r) : ""; return t && t !== key[i] ? i + t : "" }).filter(Boolean);
-      if (g.mtW) W.forEach(w => { if (!g.mtW.includes(w)) try { document.dispatchEvent(new CustomEvent("sd:oops", { detail: { k: [((location.pathname.match(/part(\d+)/) || [])[1] || ""), g.num, "m", w].join("|") } })) } catch (e) { } }); g.mtW = W }      // 25.12: неверная пара — тоже ошибка для инея
+    { const V = [], W = L.map((l, i) => { if (!l || !l.classList.contains("ia-c") || !key[i]) return ""; const c = l.style.getPropertyValue("--ia-bd"), r = R_.find(x => x.style.getPropertyValue("--ia-bd") === c), t = r ? mtLetter(r) : ""; if (t && t === key[i]) V.push(i); return t && t !== key[i] ? i + t : "" }).filter(Boolean);
+      if (g.mtW) W.forEach(w => { if (!g.mtW.includes(w)) try { document.dispatchEvent(new CustomEvent("sd:oops", { detail: { k: [((location.pathname.match(/part(\d+)/) || [])[1] || ""), g.num, "m", w].join("|") } })) } catch (e) { } }); V.forEach(i => { try { document.dispatchEvent(new CustomEvent("sd:good", { detail: { k: [((location.pathname.match(/part(\d+)/) || [])[1] || ""), g.num, "m", i].join("|") } })) } catch (e) { } }); g.mtW = W }      // 25.12: неверная пара — тоже ошибка для инея
     const ok = idx.every(i => { const l = L[i]; if (!l.classList.contains("ia-c")) return false;
       const c = l.style.getPropertyValue("--ia-bd"), r = R_.find(x => x.style.getPropertyValue("--ia-bd") === c); return !!r && mtLetter(r) === key[i] });
     g.mtOk = g.mtOk || {}; const was = g.mtOk[g.ck]; g.mtOk[g.ck] = ok; if (!ok || was !== false) return;      // уже было верно / первый взгляд (после перезагрузки) — без реакции
@@ -1039,7 +1039,7 @@
     if (!t || !f0 || /…|\.\.\./.test(f0)) return next();
     const f = f0.replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim(), K = keyAll(g, gap) || [];
     if (artBad(g, gap) && !longKey(K.map(sNorm))) { gap.classList.remove("fx-ok"); gap.classList.add("fx-wr"); fxPulse(gap, "fx-shake", 600); oops(g, null, gap); return }      // 22.12: слово верное, артикль нет
-    if (t === f || K.includes(fNorm(t))) { gap.classList.add("fx-ok"); cheer(); return next() }
+    if (t === f || K.includes(fNorm(t))) { gap.classList.add("fx-ok"); cheer(); rimeOk(g, null, gap); return next() }
     const r = levMark(t, f), lim = Math.max(1, Math.round([...f].length * .4));
     if (t.length >= 2 && r.d <= lim) { fxFix(g, gap, f, r.mark); return next() }
     const pf = partFull(g, gap, t); if (pf) { gap._typed = false; fxFix(g, gap, pf, levMark(t, pf).mark); return next() }       // 16.12: верный кусок → полный ответ
@@ -1070,7 +1070,7 @@
       if (!anim || was === undefined) return;
       if (st === "bad") { const b = it.querySelector(".gap.ia-w.fx-wr,.ia-slot.ia-c,.ia-build") || it; fxPulse(b.matches(".gap.ia-w") ? b : it, "fx-shake", 600); oops(g, it, b.matches(".gap.ia-w") ? b : null); chipBack(g, it) }
       if (st !== "ok") return;
-      fxPulse(it, "fx-win", 1300); fxSnow(it); cheer();
+      fxPulse(it, "fx-win", 1300); fxSnow(it); cheer(); rimeOk(g, it);
       if (P.every(c_ => c_[0]._fxs === "ok")) return fxAurora(g);
       if (k !== g.ck) return;
       /* 14.12 (вечер): верный ответ остаётся на экране ~2,6 с (было ~1 с); Enter ещё раз — дальше сразу.
@@ -1352,6 +1352,12 @@
       const u = gap ? txt(gap) : on ? on.dataset.lab || txt(on) : b ? bkText(b) : w ? txt(w) : "", gs = gap ? [...g.el.querySelectorAll(".gap")].indexOf(gap) : -1, n = i ? [...g.el.querySelectorAll("p,li")].indexOf(i) : -1;
       document.dispatchEvent(new CustomEvent("sd:oops", { detail: { k: [((location.pathname.match(/part(\d+)/) || [])[1] || ""), g.num, n, gs, String(u).trim().toLowerCase().slice(0, 40)].join("|") } })) } catch (e) { }
   }
+  /* 25.12 (16:20, преподаватель): верный ответ — иней тает, солнце светлее и желтее (rime.js, событие «sd:good»). Единица — пункт, а в тексте с пропусками — каждый пропуск; каждая считается один раз */
+  function rimeOk(g, it, gap) {
+    try { const i = it || (gap && gap.closest("p,li")); if (!g || !g.el || !i) return; const P = (location.pathname.match(/part(\d+)/) || [])[1] || "", all = [...g.el.querySelectorAll(".gap")], n = [...g.el.querySelectorAll("p,li")].indexOf(i);
+      const gs = gap ? [gap] : [...i.querySelectorAll(".gap.ia-w")].filter(x => fxState(g, x) === "ok"), send = k => document.dispatchEvent(new CustomEvent("sd:good", { detail: { k: [P, g.num, n, k].join("|") } }));
+      if (gs.length) gs.forEach(x => send(all.indexOf(x))); else send("i") } catch (e) { }
+  }
   function oops(g, it, gap) {
     if (!g || !g.el) return; const now = Date.now(); jr({ ev: "oops", ex: g.num }); rimeErr(g, it, gap);
     const item = it || (gap && gap.closest("p,li")) || null, e = khEntry(g, item, gap); if (!e) { if (RG.on && now - khAt > 450) spin(-5, "bad"); khAt = now; return }
@@ -1385,6 +1391,8 @@
   /* 25.12: был неверный вариант, нажали другой неверный — класс пункта не меняется, а ошибка новая (для инея) */
   new MutationObserver(ms => { if (!G[cur]) return; const S_ = new Set(); ms.forEach(m => { const o = m.target; if (o.classList && o.classList.contains("ia-opt") && o.classList.contains("on") && !/\bon\b/.test(m.oldValue || "") && G[cur].el.contains(o)) S_.add(o) });
     S_.forEach(o => setTimeout(() => { const it = o.closest(".sd-pk"); if (it && it.classList.contains("sd-pk-bad") && o.classList.contains("on") && G[cur]) rimeErr(G[cur], it) }, 350)) })
+    .observe(page, { subtree: true, attributes: true, attributeFilter: ["class"], attributeOldValue: true });
+  new MutationObserver(ms => { if (!G[cur]) return; ms.forEach(m => { const t = m.target; if (t.classList && t.classList.contains("sd-pk-ok") && !/\bsd-pk-ok\b/.test(m.oldValue || "") && G[cur].el.contains(t)) rimeOk(G[cur], t) }) })
     .observe(page, { subtree: true, attributes: true, attributeFilter: ["class"], attributeOldValue: true });
   function glint() { if (RM) return; const gl = ringEl.querySelector(".sd-gm-gl"); if (gl) { gl.classList.remove("go"); void gl.getBoundingClientRect(); gl.classList.add("go") } }
   /* верный выбор в списке (не сцена) — тоже отмечаем */
@@ -3123,7 +3131,7 @@
     heal: (n, c) => { const g = G[cur]; if (!g || !RG.on) return ""; const WH = innerWidth + "x" + innerHeight, win = () => { if (vidK() >= 0 && vidK() < vidC().length - 1) { g.vk = vidK() + 1; return true } return false }, font = () => { g.layZ = [WH, Math.max(.78, rgZ * .9)]; return true };
       let how = "fit"; if (n > 1) how = n % 2 === 0 ? (win() ? "win" : font() && "font") : (font(), "font"); g.apK = g.fxZk = null; g.fxZ = undefined; ringFit(true, how !== "fit"); return how },
     cmd: k => { const g = G[cur]; if (!g) return; const WH = innerWidth + "x" + innerHeight; if (k === "fit") { g.layZ = g.vkPin = g.vidOut = g.noRing = null; g.vk = 0; g.vkRd = null } else if (k === "less") { g.vkPin = null; g.vk = Math.min(Math.max(0, vidC().length - 1), Math.max(0, vidK()) + 1) } else { g.vk = Math.max(0, vidK() - 1); g.vkPin = WH } g.apK = g.fxZk = null; g.fxZ = undefined; ringFit(true) } };
-  ["lay.js?v=1", "rime.js?v=1"].forEach(f => { const s = document.createElement("script"); s.src = PBASE + f; s.async = true; document.body.appendChild(s) });      // rime.js — 25.12: иней от ошибок и снег от слов на ободке
+  ["lay.js?v=1", "rime.js?v=2"].forEach(f => { const s = document.createElement("script"); s.src = PBASE + f; s.async = true; document.body.appendChild(s) });      // rime.js — 25.12: иней от ошибок и снег от слов на ободке
   function jrRate(g, rb) {
     const L = JRT(); popShow(rb, `<div class="sd-gm-rate"><button type="button" data-v="1" title="${esc(L.ok)}">👍</button><button type="button" data-v="-1" title="${esc(L.bad)}">👎</button></div>`);
     if (popEl.hidden) return;
