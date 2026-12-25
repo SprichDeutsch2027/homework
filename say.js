@@ -13,8 +13,8 @@
   function voH(str) { let h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677) }
     h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36) }
   /* 24.12: записи — в хранилище Cloudflare (tools/audio), адрес — words/audio/host.json {u}; пусто или хранилище молчит — рядом с сайтом, как раньше */
-  let HOST = "", hostBad = 0; const hostP = fetch(A + "host.json").then(r => r.ok ? r.json() : null).then(j => { HOST = j && /^https:\/\//.test(j.u || "") ? j.u.replace(/\/?$/, "/") : "" }).catch(() => { });
-  const far = u => HOST && hostBad < 3 && u.startsWith(BASE) ? HOST + u.slice(BASE.length) : "";
+  let HOST = "", HV = "", hostBad = 0; const hostP = fetch(A + "host.json").then(r => r.ok ? r.json() : null).then(j => { HOST = j && /^https:\/\//.test(j.u || "") ? j.u.replace(/\/?$/, "/") : ""; HV = j && j.v ? "?v=" + j.v : "" }).catch(() => { });
+  const far = u => HOST && hostBad < 3 && u.startsWith(BASE) ? HOST + u.slice(BASE.length) + HV : "";
   const ready = tl => RD[tl] || (RD[tl] = Promise.all([hostP].concat(["index", "ex", "v5"].map(f => fetch(`${A}${tl}/${f}.json`).then(r => r.ok ? r.json() : null).catch(() => null)))).then(([, i, e, v]) => { IX[tl] = i || {}; EX[tl] = new Set(e || []); V5[tl] = new Set(v || []); if (!i && !e) delete RD[tl] }));
   /* адреса записей по порядку; g — "f" / "m", без него предложения чередуются по тексту */
   function urls(tl, text, g) { const k = key(text), h = voH(k), out = []; if (!k) return out; const id = (IX[tl] || {})[k], w = k.split(" ").length; if ((EX[tl] || new Set()).has(h)) out.push(`${A}${tl}/ex/${h}.mp3`);

@@ -25,5 +25,5 @@ def main():
     if c: git("read-tree", c, env=E)
     git("update-index", "--add", "--index-info", env=E, inp="".join(f"100644 {h}\t{f}\n" for f, h in ch + [("words/audio/v.txt", vh)])); t = git("write-tree", env=E).strip()
     n = git("commit-tree", t, *(["-p", c] if c else []), "-m", f"Озвучка v{v}: {len(ch)} записей", env=E).strip(); print("версия", v, "· записей", len(ch), "·", n[:9])
-    if "--push" in sys.argv: git("push", "-q", "origin", f"{n}:refs/heads/audio"); print("отправлено в ветку audio")
+    if "--push" in sys.argv: git("push", "-q", "origin", f"{n}:refs/heads/audio"); h = json.load(open("words/audio/host.json")); h["v"] = v; json.dump(h, open("words/audio/host.json", "w")); print("отправлено в ветку audio; words/audio/host.json: v =", v, "— выложить в main (иначе у учеников до недели играют старые записи из памяти браузера)")
 main()

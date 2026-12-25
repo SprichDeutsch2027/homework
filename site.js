@@ -876,7 +876,7 @@
       const sc = v => (/natural|neural|online/i.test(v.name) ? 50 : 0) + (/premium|enhanced/i.test(v.name) ? 40 : 0) + (/google/i.test(v.name) ? 30 : 0) - (/espeak|compact|fred|albert/i.test(v.name) ? 60 : 0);
       const u = new SpeechSynthesisUtterance(w); u.lang = l === "en" ? "en-US" : "de-DE"; const v = vs.sort((a, b) => sc(b) - sc(a))[0]; if (v) u.voice = v; u.rate = .9; speechSynthesis.speak(u) } catch (e) { } }
   /* 23.12: общий проигрыватель say.js (запись с артиклем, запись словаря, лучший голос) — грузим в спокойный момент; пока его нет, работает прежний путь ниже */
-  addEventListener("load", () => setTimeout(() => { if (window.SiteSay) return; const s = document.createElement("script"); s.src = BASE + "say.js?v=4"; s.async = true; document.head.appendChild(s) }, 2500));
+  addEventListener("load", () => setTimeout(() => { if (window.SiteSay) return; const s = document.createElement("script"); s.src = BASE + "say.js?v=5"; s.async = true; document.head.appendChild(s) }, 2500));
   function playW(w, l) { if (window.SiteSay) return window.SiteSay.say(w, { tl: l }); const k = w.toLowerCase().replace(/\s+/g, " ").trim(), a = new Audio(`${BASE}words/audio/${l}/lex/${voH(k)}.mp3`);
     let ok = false; a.onplaying = () => ok = true; a.onerror = () => { if (!ok) speakW(w, l) }; a.play().catch(() => { if (!ok) speakW(w, l) }) }
   const TRV = 4;        // версия словаря перевода: слова с меткой старше проверяются заново (22.12: словарь дополнен украинскими переводами)

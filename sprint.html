@@ -113,7 +113,7 @@ input[type=date]{height:38px;border:1px solid var(--line);border-radius:12px;pad
 </main>
 <section id="run" hidden aria-live="polite" data-nobk><div class="rtop"><button class="x" id="rx" type="button" aria-label="×">✕</button><div class="rprog"><i id="rp"></i></div><div class="rcnt" id="rc"></div></div><div class="stage" id="stage"></div></section>
 <script src="site.js?v=109" defer></script>
-<script src="say.js?v=4" defer></script>
+<script src="say.js?v=5" defer></script>
 <script>/* 24.12: «Мой запас», «Корзинка» и кабинет — и здесь, а не только под значком ученика */
 document.addEventListener("DOMContentLoaded",()=>{const c=()=>{try{const n=(JSON.parse(localStorage.getItem("sd_saved")||"[]")||[]).length+(JSON.parse(localStorage.getItem("sd_basket")||"[]")||[]).length;document.getElementById("wlB").textContent=n||""}catch(e){}};c();addEventListener("sd-acc-data",c);
 document.getElementById("wlC").onclick=()=>window.siteCab&&window.siteCab.open()})</script>
