@@ -512,8 +512,28 @@ table.loto tr.ia-row td{background:#FFE6A8;box-shadow:inset 0 0 0 2px #D99A00}
 .fx-st.s .fp{display:flex;flex-wrap:wrap;gap:6px}.fx-st.s .fp>span{padding:3px 10px;border-radius:999px;background:#fff;box-shadow:0 1px 4px rgba(40,30,90,.1);font-size:.88em}.fx-st.s .fp>.ok{color:#16795A;font-weight:500}
 .fx-st.s .mic{margin-left:7px;animation:fxPulse 1.8s ease-in-out infinite}
 .fx-st.q{display:flex;align-items:center;justify-content:center;gap:9px;text-align:center;font-size:1.08em;font-weight:600;line-height:1.35;padding:4px 2px}
+.fx-st.f{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 0}
+.fx-st.f .fx-bc{max-width:100%;box-sizing:border-box;gap:9px;padding:9px 16px;border-radius:16px;font-size:1.06em;font-weight:600;white-space:normal;line-height:1.5}
+.fx-st.f .fx-bc.pl{cursor:default}
+.fx-st.q.r{flex-direction:column;gap:8px}.fx-st.q .qt{display:block;transform:translateY(var(--qy,0));transition:transform .35s cubic-bezier(.2,.9,.3,1)}.fx-st.q.lamp .qt{transform:none}.fx-st.q .mic{margin-left:7px;animation:fxPulse 1.8s ease-in-out infinite}
+.fx-st.q .fp,.fx-st.s .fp{display:flex;flex-wrap:wrap;gap:6px}.fx-st.q .fp{justify-content:center;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .3s,transform .3s,visibility 0s .3s}
+.fx-st.q.lamp .fp{opacity:1;transform:none}.fx-st.q.now.lamp .fp{visibility:visible;transition:opacity .3s,transform .3s}
+.fx-st.q .fp>span{padding:3px 10px;border-radius:12px;background:#fff;box-shadow:0 1px 4px rgba(40,30,90,.1);font-size:.8em;font-weight:500;line-height:1.35}
+.fx-lp{flex:none;width:32px;height:32px;margin-left:auto;border-radius:50%;border:1.5px solid #E7C98B;background:#fff;font-size:15px;line-height:1;cursor:pointer;transition:box-shadow .25s,background .2s}
+.fx-lp[hidden]{display:none}.fx-lp.on{background:#FFE9B0;border-color:#E39A2D}.fx-lp:hover,.fx-lp:focus-visible{box-shadow:0 5px 14px rgba(227,154,45,.32);outline:none}
 .fx-ft{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:10px}
 .fx-dt{display:flex;gap:5px}.fx-dt i{width:7px;height:7px;border-radius:50%;background:rgba(154,91,0,.24);transition:background .3s,transform .3s}.fx-dt i.now{background:#E39A2D;transform:scale(1.35)}
+.fx-dt{align-items:center}.fx-dt i.q{width:9px;height:9px;background:rgba(115,87,246,.28)}.fx-dt i.q.now{background:#7357F6}
+.fx-bk{flex:none;width:32px;height:32px;padding:0;border-radius:50%;border:1.5px solid #C9BEFA;background:#fff;color:#5B41DB;font:700 19px/1 system-ui,sans-serif;cursor:pointer;transition:box-shadow .25s,background .2s}
+.fx-bk:hover,.fx-bk:focus-visible{background:#EFEAFF;box-shadow:0 5px 14px rgba(115,87,246,.26);outline:none}.fx-bk.no{visibility:hidden}
+.fx-ft .fx-dt{margin-right:auto}
+.fx-tk{display:flex;flex-direction:column;align-items:flex-start;gap:6px;align-self:flex-start;max-width:94%;text-align:left}
+.fx-tk.r2{align-items:flex-end;align-self:flex-end}
+.fx-wh{display:inline-flex;align-items:center;gap:7px;font-size:.8em;font-weight:700;line-height:1.2;color:#8A5200}.fx-tk.r2 .fx-wh{flex-direction:row-reverse;color:#4A3FA0}
+.fx-wh i{display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(40,30,90,.16);font-style:normal;font-size:1.15em;line-height:1}
+.fx-st.f .fx-tk .fx-bc{border-radius:5px 17px 17px 17px}.fx-st.f .fx-tk.r2 .fx-bc{border-radius:17px 5px 17px 17px}
+.fx-qb{display:block;padding:9px 16px;border-radius:5px 17px 17px 17px;background:linear-gradient(160deg,#F6F3FF,#E9E3FF);border:1.5px solid #7357F6;color:#2B2840;box-shadow:0 4px 14px rgba(115,87,246,.18)}.fx-tk.r2 .fx-qb{border-radius:17px 5px 17px 17px}
+.fx-st.q.r.tk .qt{align-self:stretch;display:flex;flex-direction:column}
 .fx-nx{flex:none;padding:5px 10px;border-radius:999px;border:1.5px solid #7357F6;background:#fff;color:#5B41DB;font:inherit;font-size:.84em;font-weight:700;line-height:1.3;cursor:pointer;transition:background .2s,color .2s,box-shadow .25s}
 .fx-nx:hover,.fx-nx:focus-visible{background:#7357F6;color:#fff;box-shadow:0 5px 14px rgba(115,87,246,.3);outline:none}
 .fx-f{position:relative;display:inline;border-radius:6px;transition:filter .45s cubic-bezier(.2,.8,.2,1),opacity .45s,color .45s,background .45s;cursor:default}
@@ -559,6 +579,27 @@ table.loto tr.ia-row td{background:#FFE6A8;box-shadow:inset 0 0 0 2px #D99A00}
 .fx-mail .fx-prev{border-color:#EAD9B6;color:#8A7A58;font-family:Georgia,serif}
 .fx-prev i{font-style:normal;color:#7357F6;font-weight:600}
 @media print{.fx-prev{display:none!important}}
+.fx-scn{display:block;width:fit-content;max-width:100%;margin:0 auto 9px;padding:4px 13px;border-radius:999px;background:linear-gradient(180deg,#F6F3FF,#ECE7FF);color:#5B47C9;font:600 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;box-shadow:inset 0 0 0 1px rgba(115,87,246,.16)}
+.fx-scn:has(~.fx-prev){display:none}
+.fx-find{line-height:1.6}
+.fx-src{display:block;width:fit-content;max-width:100%;margin:2px 0 10px;padding:10px 16px;border-left:3px solid #E7C98B;border-radius:4px 12px 12px 4px;background:#FFFDF6;box-shadow:0 6px 18px rgba(120,90,30,.09);font-family:Georgia,"Times New Roman",serif;color:#3E382C}
+.fx-src mark{padding:1px 3px;margin:0 -3px;border-radius:5px;color:inherit;background:linear-gradient(100deg,rgba(255,214,94,.25),#FFDF7E 12%,#FFE79B 88%,rgba(255,214,94,.3)) no-repeat 0 0/0 100%;animation:fxMark .45s .05s cubic-bezier(.3,.8,.3,1) forwards}
+@keyframes fxMark{to{background-size:100% 100%}}
+.fx-odd .ia-opt.on{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#DC3F5B}
+@media (prefers-reduced-motion:reduce){.fx-src mark{animation:none;background-size:100% 100%}}
+@media print{.fx-src{box-shadow:none}.fx-src mark{background:none}}
+.fx-re{display:flex;flex-direction:column;align-items:center;gap:7px;margin:12px auto 2px;animation:fxPop .5s cubic-bezier(.2,.9,.3,1.2)}
+.fx-re button{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:7px 16px;border-radius:16px;border:1.5px dashed #7357F6;background:linear-gradient(180deg,#FBFAFF,#EFEAFF);color:#4A3FA0;font:inherit;font-size:.92em;font-weight:600;line-height:1.35;text-align:left;cursor:pointer;transition:box-shadow .25s,border-color .2s,background .3s}
+.fx-re button:hover,.fx-re button:focus-visible{box-shadow:0 6px 16px rgba(115,87,246,.26);outline:none}
+.fx-re button b{color:#5B41DB}.fx-re button .mic{animation:fxPulse 1.8s ease-in-out infinite}
+.fx-re button.ok{border:1.5px solid #2BA57A;background:linear-gradient(180deg,#F4FFF9,#DDF6EA);color:#16573F;font-weight:500}
+.fx-re .wd{display:inline-block;opacity:0;transform:translateY(-.4em);animation:fxCh .4s cubic-bezier(.2,.9,.3,1.3) forwards;animation-delay:calc(var(--c) * 80ms)}
+.fx-re .wd.k{font-weight:700;color:#5B41DB}
+.fx-ob{display:inline-flex;margin-left:8px;padding:5px 13px;border-radius:999px;border:1.5px solid #E39A2D;background:#FFF6E2;color:#8A5200;font:inherit;font-size:.84em;font-weight:700;line-height:1.3;cursor:pointer;vertical-align:middle;transition:box-shadow .25s,background .3s}
+.fx-ob:hover,.fx-ob:focus-visible{box-shadow:0 5px 14px rgba(227,154,45,.32);outline:none}.fx-ob.ok{border-color:#2BA57A;background:#DDF6EA;color:#16795A;cursor:default}
+.page .fx-aim .ia-opt{font-size:1.02em;padding:6px 14px!important;border-radius:999px!important}
+@media (prefers-reduced-motion:reduce){.fx-re,.fx-re .wd,.fx-re .mic{animation:none!important;opacity:1;transform:none}}
+@media print{.fx-re,.fx-ob{display:none!important}}
 .fx-bc{position:relative;display:inline-flex;align-items:center;gap:6px;padding:4px 11px 4px 9px;border-radius:999px;border:1.5px solid #E7C98B;background:#fff;color:#3A3326;font:inherit;font-size:.9em;font-weight:500;line-height:1.35;text-align:left;cursor:pointer;box-shadow:0 3px 10px rgba(185,130,30,.13);opacity:0;transform:translateY(10px) scale(.92);animation:fxBcIn .5s cubic-bezier(.2,.9,.3,1.25) forwards;animation-delay:var(--d,0s);transition:border-color .2s,box-shadow .25s,background .3s}
 .fx-bc:hover,.fx-bc:focus-visible{border-color:#E39A2D;box-shadow:0 6px 16px rgba(227,154,45,.28);outline:none}
 .fx-bc .be{font-size:1.15em}
@@ -571,7 +612,7 @@ table.loto tr.ia-row td{background:#FFE6A8;box-shadow:inset 0 0 0 2px #D99A00}
 @keyframes fxBcIn{to{opacity:1;transform:none}}
 @keyframes fxCh{to{opacity:1;transform:none}}
 @keyframes fxPulse{0%,100%{opacity:.65}50%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.fx-bc,.fx-v .ch,.fx-sc.on,.fx-st.s .mic{animation:none!important;opacity:1;transform:none}.fx-st,.fx-st.now{transition:none;transform:none}}
+@media (prefers-reduced-motion:reduce){.fx-st.q .qt{transition:none}.fx-bc,.fx-v .ch,.fx-sc.on,.fx-st.s .mic,.fx-st.q .mic{animation:none!important;opacity:1;transform:none}.fx-st,.fx-st.now{transition:none;transform:none}}
 @media print{.fx-br,.fx-sh{display:none!important}}
 @media (prefers-reduced-motion:reduce){.fx-msg{animation:none}}
 @media (prefers-reduced-motion:reduce){.fx-f,.fx-in,.fx-eye,.fx-k[data-k],.fx-3d{transition:none!important}.fx-pop,.fx-k[data-k]{animation:none!important}.fx-k[data-k]{background-size:100% 100%}.fx-3d.fx-rise{opacity:1;transform:none}}
@@ -644,7 +685,7 @@ table.loto tr.ia-row td{background:#FFE6A8;box-shadow:inset 0 0 0 2px #D99A00}
   function emoCut(s) { var m = /^\s*(\S+)\s+([\s\S]*)$/.exec(s || ""); return m && !ALPHA.test(m[1]) ? [m[1], m[2].trim()] : ["", (s || "").trim()] }
   function brParse(x) { var c = emoCut(x), t = c[1], h = /^([\s\S]*?)\{([^}]+)\}([\s\S]*)$/.exec(t);
     return h ? { e: c[0], a: h[1], w: h[2], z: h[3], t: (h[1] + h[2] + h[3]).replace(/\s+/g, " ").trim() } : { e: c[0], a: t, w: "", z: "", t: t } }
-  function brStem(p) { var c = p.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll(".n,.emo,.ia-pick,.fx-br,.fx-eye,button"), function (x) { x.remove() });
+  function brStem(p) { var c = p.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll(".n,.emo,.ia-pick,.fx-br,.fx-eye,.fx-re,button"), function (x) { x.remove() });
     return (c.textContent || "").replace(/\s+/g, " ").replace(/[\s…\.]+$/, "").trim() }
   function brChip(c, open, d) { var b = el("button", "fx-bc" + (open ? " ok" : "")); b.type = "button"; b.style.setProperty("--d", d + "s"); if (c.e) b.appendChild(el("span", "be", c.e));
     var t = el("span"); t.appendChild(document.createTextNode(c.a));
@@ -662,11 +703,12 @@ table.loto tr.ia-row td{background:#FFE6A8;box-shadow:inset 0 0 0 2px #D99A00}
       if (B.length) { var bl = el("span", "bl"); B.forEach(function (c, j) { var ch = brChip(c, false, .12 * j + .25); ch.setAttribute("data-j", j); ch.title = UK ? "Згадай слово і натисни" : "Вспомни слово и нажми"; bl.appendChild(ch) }); w.appendChild(bl) } }
     if (B.length) { var s = add("s"); var fs = el("span", "fs"); fs.appendChild(el("span")); fs.appendChild(el("span", "mic", "🎤")); s.appendChild(fs); s.appendChild(el("span", "fp")) }
     Q.forEach(function (x) { var q = add("q"); q.appendChild(el("span", "", x)) });
-    if (sh.__k.length > 1) { var f = el("span", "fx-ft"), dt = el("span", "fx-dt"), nx = el("button", "fx-nx"); nx.type = "button"; sh.__k.forEach(function () { dt.appendChild(el("i")) }); f.appendChild(dt); f.appendChild(nx); sh.appendChild(f) }
+    if (sh.__k.length > 1) { var f = el("span", "fx-ft"), dt = el("span", "fx-dt"), nx = el("button", "fx-nx"), bk = backB(); nx.type = "button"; sh.__k.forEach(function () { dt.appendChild(el("i")) }); f.appendChild(bk); f.appendChild(dt); f.appendChild(nx); sh.appendChild(f) }
     sh.__oi = oi;
     sh.addEventListener("click", function (ev) { ev.stopPropagation(); var k = keyOf(p), c = ev.target.closest(".fx-bc"), n = ev.target.closest(".fx-nx"), o = {}; if (!k) return;
       if (c && !c.classList.contains("ok")) o["b" + k] = FS["b" + k] = (FS["b" + k] || 0) | (1 << (oi * 4 + +c.getAttribute("data-j")));
       else if (n) o["s" + k] = FS["s" + k] = oi * 16 + (stageOf(p, sh) + 1) % sh.__k.length;
+      else if (ev.target.closest(".fx-bk") && stageOf(p, sh)) o["s" + k] = FS["s" + k] = oi * 16 + stageOf(p, sh) - 1;
       else return; save(); send(o); sheetPaint(p, sh) });
     return sh }
   function stageOf(p, sh) { var v = FS["s" + keyOf(p)]; return v != null && v >> 4 === sh.__oi ? Math.min(v & 15, sh.__k.length - 1) : 0 }
@@ -679,19 +721,80 @@ table.loto tr.ia-row td{background:#FFE6A8;box-shadow:inset 0 0 0 2px #D99A00}
       if (s.__b !== open.join()) { s.__b = open.join(); var fp = s.querySelector(".fp"); fp.textContent = ""; B.forEach(function (c, j) { fp.appendChild(brSpan(c, open[j])) }) } }      // не открытое слово и здесь под туманом; место занято сразу — карточка не прыгает
     Array.prototype.forEach.call(sh.querySelectorAll(".fx-st"), function (x, j) { if (x.classList.contains("now") !== (j === n)) x.classList.toggle("now", j === n); x.setAttribute("aria-hidden", j === n ? "false" : "true") });
     Array.prototype.forEach.call(sh.querySelectorAll(".fx-dt i"), function (x, j) { if (x.classList.contains("now") !== (j === n)) x.classList.toggle("now", j === n) });
-    var nx = sh.querySelector(".fx-nx"), lb = NX[K[(n + 1) % K.length]]; if (nx && nx.textContent !== lb) nx.textContent = lb }
-  function pickPaint(p, pk) { var oi = onIdx(pk), say = p.classList.contains("fx-say"), cur = p.querySelector(".fx-sh"), has = function (i) { var D = p.__fx; return (D.h[i] || []).length || (D.b[i] || []).length };
+    var nx = sh.querySelector(".fx-nx"), lb = NX[K[(n + 1) % K.length]]; if (nx && nx.textContent !== lb) nx.textContent = lb; backP(sh, n) }
+  function backB() { var b = el("button", "fx-bk no", "‹"); b.type = "button"; b.title = "Назад"; b.setAttribute("aria-label", b.title); return b }      // шаг назад (25.12)
+  function backP(sh, n) { var b = sh.querySelector(".fx-bk"); if (b && b.classList.contains("no") !== !n) { b.classList.toggle("no", !n); b.tabIndex = n ? 0 : -1 } }
+  /* ---------- круги «фразы → вопрос» (24.12, решение преподавателя): фразы с пропущенным словом по одной, потом вопрос, потом следующие фразы ---------- */
+  var LB = UK ? { w: "👁 Слово", f: "Далі →", q: "💬 Питання", s: "🗣️ Усе разом", z: "↺ Спочатку", l: "Фрази, які допоможуть", t: "Згадай слово, скажи фразу й натисни" }
+              : { w: "👁 Слово", f: "Дальше →", q: "💬 Вопрос", s: "🗣️ Всё вместе", z: "↺ Сначала", l: "Фразы, которые помогут", t: "Вспомни слово, скажи фразу и нажми" };
+  function lw(x) { return (x || "").toLowerCase().match(/[\p{L}]+(?:['’-][\p{L}]+)*/gu) || [] }
+  function autoGap(x, used) {                                                   // старая фраза без {…}: прячем последнее заметное слово, которого нет в начале пункта и в варианте
+    if (/\{/.test(x) || /…\s*$/.test(x)) return x; var W = x.match(/[\p{L}]+(?:['’-][\p{L}]+)*/gu) || [], h = null;
+    for (var i = W.length - 1; i > 0 && !h; i--) if (W[i].length > 3 && used.indexOf(W[i].toLowerCase()) < 0) h = W[i];
+    if (!h) return x; var at = x.lastIndexOf(h); return x.slice(0, at) + "{" + h + "}" + x.slice(at + h.length) }
+  function isQ(x) { return /\?\s*$/.test(x) && !/\{/.test(x) }
+  function whoCut(x) { var m = /^\s*(\S+)\s+(\p{L}[\p{L}-]*):\s+([\s\S]+)$/u.exec(x); return m && !ALPHA.test(m[1]) ? { e: m[1], n: m[2], t: m[3] } : null }      // «👩 Lea: 🧖 Danach …»
+  function talk(x, body) { if (!x.h) return body; var t = el("span", "fx-tk" + (x.h.r ? " r2" : "")), w = el("span", "fx-wh"); w.appendChild(el("i", "", x.h.e)); if (x.h.n) w.appendChild(el("span", "", x.h.n)); t.appendChild(w); t.appendChild(body); return t }
+  function cut(a, n, r) { return a.slice(Math.ceil(a.length * r / n), Math.ceil(a.length * (r + 1) / n)) }
+  function rounds(D, i, opt) { var L = D.st[i];
+    if (!L) { var H = D.h[i] || [], B = D.bs[i] || [], Q = H.filter(isQ).concat(D.q.length === 1 ? D.q[0] : D.q[i] || []), used = lw(D.stem + " " + opt), n = Math.max(1, Q.length);
+      H = H.filter(function (x) { return !isQ(x) }).map(function (x) { return autoGap(x, used) }); L = [];
+      for (var r = 0; r < n; r++) { L = L.concat(cut(H, n, r), cut(B, n, r)); if (Q[r]) L.push(Q[r]) } }
+    var j = 0, from = 0, R = [], N = []; L.slice(0, 14).forEach(function (x) { var h = whoCut(x); if (h) { x = h.t; if (N.indexOf(h.n) < 0) N.push(h.n); h.r = N.indexOf(h.n) % 2 }
+      if (isQ(x)) { R.push({ k: "q", t: x, a: from, b: j, h: h }); from = j } else if (j < 8) R.push({ k: "f", c: brParse(x), j: j++, h: h }) });
+    if (!N.length) R.forEach(function (x, i) { x.h = { e: i % 2 ? "👨" : "👩", n: "", r: i % 2 } });      // уроки до 25.12: имён в разметке нет — фразы по очереди говорят двое, вопрос — следующий из них
+    if (j) R.push({ k: "s" }); return R }
+  function tOf(p, sh) { var v = FS["t" + keyOf(p)]; return v != null && (v >> 4 & 15) === sh.__oi ? { n: Math.min(v & 15, sh.__r.length - 1), l: v >> 8 & 1 } : { n: 0, l: 0 } }
+  function isOpen(p, sh, x) { return !x.c.w || !!((FS["g" + keyOf(p)] || 0) & (1 << (sh.__oi * 8 + x.j))) }
+  function sheetR(p, oi) {
+    var R = p.__fx.r[oi], sh = el("span", "fx-sh"), ss = el("span", "fx-ss"); sh.appendChild(ss); sh.__oi = oi; sh.__r = R;
+    R.forEach(function (x) { var s = el("span", "fx-st " + x.k + (x.k === "q" ? " r" : "") + (x.h ? " tk" : "")); ss.appendChild(s);
+      if (x.k === "f") { var c = brChip(x.c, !x.c.w, 0); if (x.c.w) c.title = LB.t; else { c.className = "fx-bc pl"; c.tabIndex = -1 } s.appendChild(talk(x, c)) }
+      else if (x.k === "q") { var t = el("span", "qt", x.h ? null : x.t), qb = x.h ? el("span", "fx-qb", x.t) : t; if (x.h) t.appendChild(talk(x, qb)); qb.appendChild(el("span", "mic", "🎤")); s.appendChild(t); if (x.b > x.a) s.appendChild(el("span", "fp")) }
+      else { var fs = el("span", "fs"); fs.appendChild(el("span")); fs.appendChild(el("span", "mic", "🎤")); s.appendChild(fs); s.appendChild(el("span", "fp")) } });
+    var f = el("span", "fx-ft"), dt = el("span", "fx-dt"), lp = el("button", "fx-lp", "💡"), nx = el("button", "fx-nx"), bk = backB(); nx.type = lp.type = "button"; lp.title = LB.l; lp.setAttribute("aria-label", LB.l);
+    R.forEach(function (x) { dt.appendChild(el("i", x.k === "q" ? "q" : "")) }); f.appendChild(bk); f.appendChild(dt); f.appendChild(lp); f.appendChild(nx); if (R.length > 1) sh.appendChild(f);
+    function put(o) { Object.keys(o).forEach(function (k) { FS[k] = o[k] }); save(); send(o); paintR(p, sh) }
+    function go(n, l) { var o = {}; o["t" + keyOf(p)] = (l ? 256 : 0) + oi * 16 + n; return o }
+    function openW(x, n) { var o = {}, k = keyOf(p); o["g" + k] = (FS["g" + k] || 0) | (1 << (oi * 8 + x.j)); put(o); clearTimeout(sh.__tm);      // ответ есть → слово дочитали → следующий шаг приходит сам
+      sh.__tm = setTimeout(function () { if (sh.isConnected && tOf(p, sh).n === n && n + 1 < R.length) put(go(n + 1)) }, 1500 + 55 * x.c.w.length) }
+    sh.addEventListener("click", function (ev) { ev.stopPropagation(); if (!keyOf(p)) return; var T = tOf(p, sh), x = R[T.n], t = ev.target;
+      if (t.closest(".fx-lp")) return put(go(T.n, !T.l));
+      if (t.closest(".fx-bk")) { clearTimeout(sh.__tm); if (T.n) put(go(T.n - 1)); return }
+      if (x.k === "f" && !isOpen(p, sh, x)) { if (t.closest(".fx-bc,.fx-nx")) openW(x, T.n); return }
+      if (!t.closest(".fx-nx")) return; clearTimeout(sh.__tm);
+      if (T.n + 1 < R.length) return put(go(T.n + 1));
+      var o = go(0), k = "g" + keyOf(p); o[k] = (FS[k] || 0) & ~(255 << (oi * 8)); put(o) });                                                       // ↺ — слова снова спрятаны
+    return sh }
+  function paintR(p, sh) {
+    var R = sh.__r, T = tOf(p, sh), x = R[T.n], nxt = R[T.n + 1], F = R.filter(function (y) { return y.k === "f" }), st = sh.querySelectorAll(".fx-st"), sig = F.map(function (y) { return isOpen(p, sh, y) ? 1 : 0 }).join("");
+    if (sh.__sig !== sig) { sh.__sig = sig;
+      R.forEach(function (y, i) { if (y.k === "f") { if (!y.c.w) return; var c = st[i].querySelector(".fx-bc"), on = isOpen(p, sh, y); if (c.classList.contains("ok") === on) return;
+          var nw = brChip(y.c, on, 0); nw.style.animation = "none"; nw.style.opacity = 1; nw.style.transform = "none"; if (!on) nw.title = LB.t; c.replaceWith(nw); return }
+        var fp = st[i].querySelector(".fp"); if (!fp) return; fp.textContent = "";
+        F.forEach(function (z) { if (y.k === "q") { if (z.j >= y.a && z.j < y.b) { var sp = brSpan(z.c, isOpen(p, sh, z)); if (z.h) sp.insertBefore(document.createTextNode(z.h.e + " "), sp.firstChild); fp.appendChild(sp) } return }                    // 💡 — целые фразы этого круга; в конце — только эмодзи и ключевые слова
+          var on = isOpen(p, sh, z); fp.appendChild(brSpan(z.c.w ? { e: z.c.e, a: "", w: z.c.w, z: "", t: z.c.w } : z.c, on)) }) }) }
+    var s = sh.querySelector(".fx-st.s .fs"); if (s) { var o = emoCut((p.querySelectorAll(".ia-pick .ia-opt")[sh.__oi] || {}).textContent), say = (p.__fx.stem ? p.__fx.stem + " " : "") + (/[!?]$/.test(o[1]) ? o[1] : o[1].replace(/\.+$/, "") + ".");
+      if (s.__t !== say) s.firstChild.textContent = s.__t = say }
+    Array.prototype.forEach.call(st, function (y, j) { var on = j === T.n; if (y.classList.contains("now") !== on) y.classList.toggle("now", on); if (R[j].k === "q") { y.classList.toggle("lamp", on && !!T.l); var fq = y.querySelector(".fp"), qy = fq ? Math.round(fq.offsetHeight / 2 + 4) + "px" : "0"; if (y.__qy !== qy) { y.__qy = qy; y.style.setProperty("--qy", qy) } }      // пока 💡 закрыта, вопрос стоит посередине: место под фразы занято заранее
+      y.setAttribute("aria-hidden", on ? "false" : "true"); var c = y.querySelector(".fx-bc"); if (c) c.tabIndex = on && c.className.indexOf("pl") < 0 ? 0 : -1 });
+    Array.prototype.forEach.call(sh.querySelectorAll(".fx-dt i"), function (y, j) { y.classList.toggle("now", j === T.n) });
+    var lp = sh.querySelector(".fx-lp"); if (lp) { var hid = !(x.k === "q" && x.b > x.a); if (lp.hidden !== hid) lp.hidden = hid; lp.classList.toggle("on", !!T.l) }
+    var nx = sh.querySelector(".fx-nx"), lb = x.k === "f" && !isOpen(p, sh, x) ? LB.w : nxt ? LB[nxt.k] : LB.z; if (nx && nx.textContent !== lb) nx.textContent = lb; backP(sh, T.n) }
+  function pickPaint(p, pk) { var oi = onIdx(pk), say = p.classList.contains("fx-say"), cur = p.querySelector(".fx-sh"), has = function (i) { var D = p.__fx; return D.r ? D.r[i].length : (D.h[i] || []).length || (D.b[i] || []).length };
     if (say) Array.prototype.forEach.call(pk.querySelectorAll(".fx-sc"), function (w, j) { if (w.classList.contains("on") !== (j === oi)) w.classList.toggle("on", j === oi); var dim = oi >= 0 && j !== oi; if (w.classList.contains("fx-dim") !== dim) w.classList.toggle("fx-dim", dim);
       w.querySelector(".ia-opt").setAttribute("aria-pressed", j === oi ? "true" : "false") });
     if (cur && cur.__oi !== oi) { cur.remove(); cur = null }
     var br = p.querySelector(":scope > .fx-br"); if (br && br.hidden !== (oi < 0 || !has(oi))) br.hidden = !br.hidden;
     if (oi < 0 || !has(oi)) return;
-    if (!cur) { cur = sheet(p, oi); (say ? pk.querySelectorAll(".fx-sc")[oi] : br).appendChild(cur) }
-    sheetPaint(p, cur) }
-  function pickAll() { Array.prototype.forEach.call(document.querySelectorAll("p.fx-say[data-h],p[data-b]"), function (p) {
+    if (!cur) { cur = (p.__fx.r ? sheetR : sheet)(p, oi); (say ? pk.querySelectorAll(".fx-sc")[oi] : br).appendChild(cur) }
+    (p.__fx.r ? paintR : sheetPaint)(p, cur) }
+  function pickAll() { Array.prototype.forEach.call(document.querySelectorAll("p.fx-say[data-h],p.fx-say[data-steps],p[data-b]"), function (p) {
       var pk = p.querySelector(".ia-pick"); if (!pk) return; var say = p.classList.contains("fx-say");
       if (!p.__fx) { var at = function (n) { var v = p.getAttribute(n); return v ? v.split("|").map(semi) : [] };
-        p.__fx = { h: say ? at("data-h") : [], b: at("data-b").map(function (o) { return o.map(brParse) }), q: at("data-q"), stem: brStem(p) } }
+        p.__fx = { h: say ? at("data-h") : [], b: at("data-b").map(function (o) { return o.map(brParse) }), q: at("data-q"), stem: brStem(p) };
+        if (say && !p.classList.contains("hl") && (p.hasAttribute("data-steps") || p.hasAttribute("data-q") || exNum(p) === "1.9")) {      // 3.13 «Три слова» и сцены Части 3 — прежний лист
+          var D = p.__fx; D.st = at("data-steps"); D.bs = at("data-b"); D.r = Array.prototype.map.call(pk.querySelectorAll(".ia-opt"), function (b, i) { return rounds(D, i, emoCut(b.textContent)[1]) }) } }
       if (say && !pk.querySelector(".fx-sc")) { var mx = 0;
         Array.prototype.forEach.call(pk.querySelectorAll(".ia-opt"), function (b) { var c = emoCut(b.textContent), w = el("span", "fx-sc" + (c[0] ? "" : " fx-ne")); b.title = c[1]; b.textContent = "";
           if (c[0]) { b.appendChild(el("span", "fx-se", c[0])); b.appendChild(document.createTextNode(" ")) } b.appendChild(el("span", "fx-sw", c[1]));
@@ -700,6 +803,31 @@ table.loto tr.ia-row td{background:#FFE6A8;box-shadow:inset 0 0 0 2px #D99A00}
       if (!say && !p.querySelector(":scope > .fx-br")) { var br = el("span", "fx-br"); br.hidden = true; p.appendChild(br) }
       if (pk.__fxo !== p) { pk.__fxo = p; try { new MutationObserver(function (ms) { if (ms.some(function (m) { return m.target.classList && m.target.classList.contains("ia-opt") })) pickPaint(p, pk) }).observe(pk, { attributes: true, attributeFilter: ["class"], subtree: true }) } catch (e) { } }
       pickPaint(p, pk) }) }
+  /* ---------- «Скажи иначе» (data-re) и «Мои слова» (fx-own) ---------- */
+  function reAll() { Array.prototype.forEach.call(document.querySelectorAll("p[data-re]"), function (p) {
+      var bd = p.querySelector(".ia-build"), full = !!bd && bd.querySelectorAll(".ia-chip").length > 1 && p.querySelectorAll(".ia-chip").length === bd.querySelectorAll(".ia-chip").length;
+      if (!bd) { var gl = p.querySelector(".gap.l"); full = !!(gl && gl.textContent.trim().split(/\s+/).length > 2) }
+      var box = p.querySelector(":scope > .fx-re"), k = keyOf(p); if (!full || !k) { if (box) box.remove(); return }
+      var V = p.getAttribute("data-re").split("|").map(function (x) { var i = x.indexOf(":"); return i < 0 ? null : [x.slice(0, i).trim(), x.slice(i + 1).trim()] }).filter(Boolean).slice(0, 2), bits = FS["r" + k] || 0;
+      if (box && box.__v === bits) return; if (!box) { box = el("span", "fx-re"); p.appendChild(box) }
+      var was = box.__v || 0; box.__v = bits; box.textContent = "";
+      V.forEach(function (v, j) { var on = !!(bits & (1 << j)), b = el("button", on ? "ok" : ""); b.type = "button"; b.setAttribute("data-r", j);
+        if (!on) { b.appendChild(document.createTextNode("🔁 ")); b.appendChild(el("b", "", v[0] + " …")); b.appendChild(el("span", "mic", "🎤")); b.title = UK ? "Скажи інакше, потім натисни" : "Скажи иначе, потом нажми" }
+        else { var t = el("span"), hot = v[0].toLowerCase().split(/\s+/); v[1].split(/\s+/).forEach(function (w, c) { var q = el("span", "wd" + (hot.indexOf(w.toLowerCase().replace(/[^\p{L}]/gu, "")) >= 0 ? " k" : ""), w); q.style.setProperty("--c", c);
+            if (was & (1 << j)) { q.style.animation = "none"; q.style.opacity = 1; q.style.transform = "none" } t.appendChild(q); t.appendChild(document.createTextNode(" ")) }); b.appendChild(document.createTextNode("✓ ")); b.appendChild(t) }
+        box.appendChild(b) }) }) }
+  var OWN = {}; try { OWN = JSON.parse(localStorage.getItem("fx1own") || "{}") || {} } catch (e) { OWN = {} }
+  function ownWord(p) { var g = p.querySelector(".gap"); return g ? (g.textContent || "").replace(/\s+/g, " ").trim() : "" }
+  function ownPut(p, w) { var id = location.pathname + "|" + w.toLowerCase(), C = window.siteBkCore; if (OWN[id] || !window.siteBkAuto) return; OWN[id] = 1;
+    Promise.resolve(C && C.isT ? C.isT() : false).then(function (t) { if (t) return;                         // у преподавателя слово не сохраняем: оно — в Кошик ученика
+      return Promise.resolve(window.siteBkAuto([{ w: w, tl: p.getAttribute("data-tl") || "de" }], document.title.split("·")[0].trim(), 2)).then(function () { try { localStorage.setItem("fx1own", JSON.stringify(OWN)) } catch (e) { } }) }).catch(function () { delete OWN[id] }) }
+  function ownAll() { Array.prototype.forEach.call(document.querySelectorAll("p.fx-own"), function (p) { var w = ownWord(p), k = keyOf(p), b = p.querySelector(".fx-ob"), ok = !!FS["w" + k];
+      if (w.length < 2) { if (b) b.remove(); if (ok) { delete FS["w" + k]; save() } return }
+      if (!b) { b = el("button", "fx-ob"); b.type = "button"; p.appendChild(b) }
+      var t = ok ? (UK ? "🧺 у Кошику ✓" : "🧺 в Кошике ✓") : (UK ? "🧺 У Кошик" : "🧺 В Кошик"); if (b.textContent !== t) b.textContent = t; b.classList.toggle("ok", ok); if (ok) ownPut(p, w) }) }
+  document.addEventListener("click", function (e) { var t = e.target; if (!t.closest) return; var r = t.closest(".fx-re button"), o = t.closest(".fx-ob"), p = (r || o) && (r || o).closest("p"), k = p && keyOf(p), m = {}; if (!k) return;
+    e.preventDefault(); e.stopPropagation(); if (r) { m["r" + k] = FS["r" + k] = (FS["r" + k] || 0) ^ (1 << +r.getAttribute("data-r")) } else { if (FS["w" + k]) return; m["w" + k] = FS["w" + k] = 1 }
+    save(); send(m); reAll(); ownAll() }, true);
   /* ---------- сочетания урока и род ---------- */
   var KC = ["#7357F6", "#E0457B", "#0B8FD0", "#E39A2D", "#2BA57A", "#B04FC4", "#3F6FD8", "#D2662B"];
   function rgba(h, a) { var n = parseInt(h.slice(1), 16); return "rgba(" + (n >> 16 & 255) + "," + (n >> 8 & 255) + "," + (n & 255) + "," + a + ")" }
@@ -715,25 +843,39 @@ table.loto tr.ia-row td{background:#FFE6A8;box-shadow:inset 0 0 0 2px #D99A00}
   function gAll() { Array.prototype.forEach.call(document.querySelectorAll(".ia-chip,.fx-g"), function (c) { var a = gender(c.textContent); if (a) { c.setAttribute("data-fxg", a); c.style.setProperty("--fxg", GC[a]) } }) }
 
   /* ---------- связная история в круге: предыдущая реплика / строка письма над текущей ---------- */
-  function plain(p) { var c = p.cloneNode(true), bl = null; Array.prototype.forEach.call(c.querySelectorAll("br"), function (x) { x.replaceWith(" ") }); Array.prototype.forEach.call(c.querySelectorAll(".ia-pick"), function (k) { var o = k.querySelector(".ia-opt.on"); var v = o ? o.textContent.trim() : ""; if (/_{3,}/.test(c.textContent)) { bl = v.replace(/^[^\p{L}\d'’]+/u, ""); k.remove(); return } k.replaceWith(v ? "\u0001" + v + "\u0002" : "…") }); Array.prototype.forEach.call(c.querySelectorAll(".n,.fx-prev,.mh,.who,.fx-eye,.au,button"), function (x) { x.remove() });
-    var ml = p.classList.contains("fx-mail"), fix = "";
+  function plain(p) { var c = p.cloneNode(true), bl = null; Array.prototype.forEach.call(c.querySelectorAll("br"), function (x) { x.replaceWith(" ") }); Array.prototype.forEach.call(c.querySelectorAll(".ia-pick"), function (k) { var o = k.querySelector(".ia-opt.on"); var v = o ? o.textContent.trim() : ""; if (/_{3,}/.test(c.textContent)) { bl = v.replace(/^[^\p{L}\d'’]+/u, ""); k.remove(); return } k.replaceWith(v ? "\u0001" + v + "\u0002" : "…") });
+    Array.prototype.forEach.call(c.querySelectorAll(".n,.fx-prev,.fx-scn,.mh,.who,.fx-eye,.au,button"), function (x) { x.remove() });
+    var ml = p.classList.contains("fx-mail"), asm = p.classList.contains("fx-step") && p.querySelector(".ia-build,.gap.l"), fix = "";
+    if (asm) { var cs = asm.querySelectorAll(".ia-chip"), av = (cs.length ? Array.prototype.map.call(cs, function (x) { return x.textContent.trim() }).join(" ") : asm.textContent || "").replace(/\s+/g, " ").trim(); return av ? "\u0001" + av + "\u0002" : "" }
     Array.prototype.forEach.call(c.querySelectorAll(".gap"), function (g, k) { var v = ((p.querySelectorAll(".gap")[k] || {}).textContent || "").trim();
       if (ml && g.classList.contains("l")) { if (v) fix = v; g.remove(); return } g.replaceWith(v ? "\u0001" + v + "\u0002" : "…") });
     if (fix) return "\u0001" + fix + "\u0002";
     var tx = (c.textContent || "").replace(/\s+/g, " ").trim(); if (bl != null) { var N = tx.match(/_{3,}/g) || [], V = N.length > 1 ? bl.split(/\s*…\s*/) : [bl], i = 0; tx = tx.replace(/_{3,}/g, function () { var x = V.length === N.length ? V[i++] : ""; return x ? "\u0001" + x + "\u0002" : "…" }) } return tx }
   function esc(x) { return x.replace(/[&<>]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[m] }) }
-  function prevAll() { Array.prototype.forEach.call(document.querySelectorAll(".it"), function (it) {
-      var ps = Array.prototype.filter.call(it.children, function (x) { return x.matches && x.matches("p.fx-msg,p.fx-mail") });
+  function scene(it) { var s = it.getAttribute("data-scene"); if (!s) return; var first = true;
+    Array.prototype.forEach.call(it.children, function (p) { if (p.tagName !== "P" || !p.querySelector(":scope > .n")) return;
+      var vis = p.offsetParent && getComputedStyle(p).display !== "none", c = p.querySelector(":scope > .fx-scn"), want = vis ? first : false; if (vis) first = false;
+      if (!want) { if (c) c.remove(); return }
+      if (!c) { c = document.createElement("span"); c.className = "fx-scn"; c.textContent = s; p.insertBefore(c, p.firstChild) } }) }
+  function srcAll() { Array.prototype.forEach.call(document.querySelectorAll("p.fx-find"), function (p) { var s = p.querySelector(".fx-src"), o = p.querySelector(".ia-opt.on"); if (!s) return;
+      if (s.__t == null) s.__t = s.textContent; var w = o ? o.textContent.replace(/^[^\p{L}\d]+/u, "").trim() : ""; if (s.__w === w) return; s.__w = w;
+      var i = -1; if (w) { var m = new RegExp("(^|[^\\p{L}])(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![\\p{L}])", "u").exec(s.__t); if (m) i = m.index + m[1].length }
+      if (i < 0) { s.textContent = s.__t; return }
+      s.textContent = ""; s.appendChild(document.createTextNode(s.__t.slice(0, i))); var k = document.createElement("mark"); k.textContent = w; s.appendChild(k); s.appendChild(document.createTextNode(s.__t.slice(i + w.length))) }) }
+  function prevAll() { srcAll();  Array.prototype.forEach.call(document.querySelectorAll(".it"), function (it) {
+      var ps = Array.prototype.filter.call(it.children, function (x) { return x.matches && x.matches("p.fx-msg,p.fx-mail,p.fx-step") });
+      scene(it);
       ps.forEach(function (p, k) { var g = p.querySelector(":scope > .fx-prev"); if (!k) { if (g) g.remove(); return }
         var pr = ps[k - 1], hid = !pr.offsetParent || getComputedStyle(pr).display === "none";
         if (!hid) { if (g) g.remove(); return }
         var who = pr.querySelector(".who"), txt = esc(plain(pr)).replace(/\u0001/g, "<i>").replace(/\u0002/g, "</i>");
+        if (!txt) { if (g) g.remove(); return }
         var html = (who ? "<b>" + esc(who.textContent) + "</b>" : "↑ ") + txt;
         if (!g) { g = document.createElement("span"); g.className = "fx-prev"; var n = p.querySelector(":scope > .n"); p.insertBefore(g, n ? n.nextSibling : p.firstChild) }
         if (g.innerHTML !== html) g.innerHTML = html }) }) }
   var pvT = 0; function prevSoon() { clearTimeout(pvT); pvT = setTimeout(prevAll, 120) }
   ["click", "keyup", "input", "ia:change", "gm:recv"].forEach(function (ev) { document.addEventListener(ev, prevSoon, true) });
-  setInterval(function () { if (!document.hidden && document.querySelector(".fx-msg,.fx-mail")) prevAll() }, 900);
+  setInterval(function () { if (!document.hidden && document.querySelector(".fx-msg,.fx-mail,.fx-step,.it[data-scene]")) prevAll() }, 900);
   /* ---------- клики ---------- */
   document.addEventListener("click", function (e) {
     var t = e.target; if (!t.closest) return;
@@ -742,14 +884,14 @@ table.loto tr.ia-row td{background:#FFE6A8;box-shadow:inset 0 0 0 2px #D99A00}
     var f = t.closest(".fx-f.fx-h"); if (f) { e.preventDefault(); f.classList.add("fx-peek"); setTimeout(function () { f.classList.remove("fx-peek") }, 1500); return }
     var w = t.closest(".fx-3d"); if (w) { var k2 = keyOf(w); if (!k2) return; FS["f" + k2] = w.classList.contains("fx-flip") ? 0 : 1; save(); cardPaint(w); var o2 = {}; o2["f" + k2] = FS["f" + k2]; send(o2) }
   }, true);
-  document.addEventListener("input", function (e) { if (e.target.closest && e.target.closest(".fx-k[data-k]")) kAll(); var w = e.target.closest && e.target.closest("p"); if (w && w.querySelector(".fx-3d")) { var k = keyOf(w.querySelector(".fx-3d")); delete FS["f" + k]; save(); cardPaint(w.querySelector(".fx-3d")) } });
+  document.addEventListener("input", function (e) { if (e.target.closest && e.target.closest("p.fx-own")) { var ow = e.target.closest("p.fx-own"), ok = keyOf(ow); if (FS["w" + ok]) { delete FS["w" + ok]; save(); var om = {}; om["w" + ok] = null; send(om) } ownAll() } if (e.target.closest && e.target.closest(".fx-k[data-k]")) kAll(); var w = e.target.closest && e.target.closest("p"); if (w && w.querySelector(".fx-3d")) { var k = keyOf(w.querySelector(".fx-3d")); delete FS["f" + k]; save(); cardPaint(w.querySelector(".fx-3d")) } });
   /* ---------- вместе (mn.js) ---------- */
   document.addEventListener("gm:recv", function (e) { var m = e.detail || {}; if (!m.fx || typeof m.fx !== "object") return;
-    Object.keys(m.fx).forEach(function (k) { if (/^[efbs][\d.]+:\d+$/.test(k) && (m.fx[k] === null || typeof m.fx[k] === "number")) { if (m.fx[k] === null) delete FS[k]; else FS[k] = m.fx[k] } });
-    if (m.fx.all) { } save(); paintAll(); cardsAll(); pickAll() });
+    Object.keys(m.fx).forEach(function (k) { if (/^[efbsrwgt][\d.]+:\d+$/.test(k) && (m.fx[k] === null || typeof m.fx[k] === "number")) { if (m.fx[k] === null) delete FS[k]; else FS[k] = m.fx[k] } });
+    if (m.fx.all) { } save(); paintAll(); cardsAll(); pickAll(); reAll(); ownAll() });
   document.addEventListener("gm:link", function () { var o = {}; Object.keys(FS).forEach(function (k) { o[k] = FS[k] }); if (Object.keys(o).length) send(o) });
   /* ---------- запуск и слежение (круг сайта, слой interact.py) ---------- */
-  var busy = false; function all() { if (busy) return; busy = true; try { paintAll(); cardsAll(); pickAll(); kAll(); gAll() } finally { busy = false } }
+  var busy = false; function all() { if (busy) return; busy = true; try { paintAll(); cardsAll(); pickAll(); kAll(); gAll(); reAll(); ownAll(); prevSoon() } finally { busy = false } }
   var tm; try { new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(all, 120) }).observe(document.body, { childList: true, subtree: true, characterData: true }) } catch (e) { }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", all); else all();
   document.addEventListener("ia:ready", all);
