@@ -173,7 +173,7 @@
   }
  ],
  "check": true,
- "nparts": 2,
+ "nparts": 3,
  "words2": [
   {
    "w": "make plans",
@@ -291,5 +291,6 @@
    "ru": "у меня не получится прийти"
   }
  ],
- "part2": true
+ "part2": true,
+ "part3": true
 }
