@@ -51,8 +51,10 @@ jobs:
         run: |
           B=/tmp/lv; mkdir -p $B/wav $B/out; END=$(( $(date +%s) + 290*60 )); cd site
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          put() {      # собрать готовые записи и подставить в свежую копию сайта
+          LAST=0
+          put() {      # собрать готовые записи и подставить в свежую копию сайта — не чаще раза в 25 минут и в конце: каждая выкладка прерывает идущую публикацию сайта (25.12)
             python3 tools/voice/lesson_v5.py build $B/wav $B/out
+            [ "$1" != end ] && [ $(( $(date +%s) - LAST )) -lt 1500 ] && return 0; LAST=$(date +%s)
             for i in 1 2 3 4 5; do
               git fetch -q origin main && git reset -q --hard origin/main
               python3 tools/voice/lesson_v5.py apply $B/out
@@ -70,6 +72,7 @@ jobs:
             cp /tmp/o/qwen_cl/*.wav $B/wav/ 2>/dev/null || true; python3 tools/voice/lesson_v5.py missed $B /tmp/next.json
             put
           done
+          put end
           find $B -type f -mtime +20 -delete
       - uses: actions/cache/save@v4
         if: always()
