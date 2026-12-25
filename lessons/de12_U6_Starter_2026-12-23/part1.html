@@ -885,14 +885,14 @@ document.querySelectorAll(".au-b").forEach(b=>b.title=T.play);document.querySele
   function gAll() { Array.prototype.forEach.call(document.querySelectorAll(".ia-chip,.fx-g"), function (c) { var a = gender(c.textContent); if (a) { c.setAttribute("data-fxg", a); c.style.setProperty("--fxg", GC[a]) } }) }
 
   /* ---------- связная история в круге: предыдущая реплика / строка письма над текущей ---------- */
-  function plain(p) { var c = p.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll(".ia-pick"), function (k) { var o = k.querySelector(".ia-opt.on"); k.replaceWith(o ? "\u0001" + o.textContent.trim() + "\u0002" : "…") });
+  function plain(p) { var c = p.cloneNode(true), bl = null; Array.prototype.forEach.call(c.querySelectorAll("br"), function (x) { x.replaceWith(" ") }); Array.prototype.forEach.call(c.querySelectorAll(".ia-pick"), function (k) { var o = k.querySelector(".ia-opt.on"); var v = o ? o.textContent.trim() : ""; if (/_{3,}/.test(c.textContent)) { bl = v.replace(/^[^\p{L}\d'’]+/u, ""); k.remove(); return } k.replaceWith(v ? "\u0001" + v + "\u0002" : "…") });
     Array.prototype.forEach.call(c.querySelectorAll(".n,.fx-prev,.fx-scn,.mh,.who,.fx-eye,.au,button"), function (x) { x.remove() });
     var ml = p.classList.contains("fx-mail"), asm = p.classList.contains("fx-step") && p.querySelector(".ia-build,.gap.l"), fix = "";
     if (asm) { var cs = asm.querySelectorAll(".ia-chip"), av = (cs.length ? Array.prototype.map.call(cs, function (x) { return x.textContent.trim() }).join(" ") : asm.textContent || "").replace(/\s+/g, " ").trim(); return av ? "\u0001" + av + "\u0002" : "" }
     Array.prototype.forEach.call(c.querySelectorAll(".gap"), function (g, k) { var v = ((p.querySelectorAll(".gap")[k] || {}).textContent || "").trim();
       if (ml && g.classList.contains("l")) { if (v) fix = v; g.remove(); return } g.replaceWith(v ? "\u0001" + v + "\u0002" : "…") });
     if (fix) return "\u0001" + fix + "\u0002";
-    return (c.textContent || "").replace(/\s+/g, " ").trim() }
+    var tx = (c.textContent || "").replace(/\s+/g, " ").trim(); if (bl != null) { var N = tx.match(/_{3,}/g) || [], V = N.length > 1 ? bl.split(/\s*…\s*/) : [bl], i = 0; tx = tx.replace(/_{3,}/g, function () { var x = V.length === N.length ? V[i++] : ""; return x ? "\u0001" + x + "\u0002" : "…" }) } return tx }
   function esc(x) { return x.replace(/[&<>]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[m] }) }
   function scene(it) { var s = it.getAttribute("data-scene"); if (!s) return; var first = true;
     Array.prototype.forEach.call(it.children, function (p) { if (p.tagName !== "P" || !p.querySelector(":scope > .n")) return;

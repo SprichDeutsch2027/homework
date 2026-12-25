@@ -1354,6 +1354,18 @@
     const paint = r => { if (r && khCur === g && !r.lexical) khHint(2, r.tips, r.words) }; ctx.cb = paint;
     khGet().then(K => K && K.err(ctx)).then(paint).catch(() => { });
   }
+  /* 25.12 (преподаватель, скриншот 2.1: «ответ нужно вписать в правильное место в предложении»): «___ it's closed … [Because / When / If]» — выбранный вариант
+     встаёт на место «___». Текст узла остаётся «___» (на нём держатся ключи, подписи, чтение), ответ рисует ::after из data-v. «am … will buy» — по частям в два пропуска */
+  function blAll() {
+    page.querySelectorAll(".ex .it p, .ex .it li").forEach(p => {
+      const pk = p.querySelector(".ia-pick"); if (!pk) return;
+      if (!p._bl) { p._bl = 1; if (p.querySelectorAll(".ia-pick").length !== 1) return;
+        const w = document.createTreeWalker(p, 4), T_ = []; let t; while ((t = w.nextNode())) if (/_{3,}/.test(t.data) && !t.parentElement.closest(".ia-pick,.fx-prev,.sd-bl")) T_.push(t);
+        T_.forEach(n => { let m; while ((m = /_{3,}/.exec(n.data))) { const a = n.splitText(m.index), z = a.splitText(m[0].length), s = document.createElement("span"); s.className = "sd-bl"; a.parentNode.insertBefore(s, a); s.appendChild(a); n = z } });
+        if (T_.length) { p.classList.add("sd-blp"); p.style.setProperty("--blf", getComputedStyle(p).fontSize) } }
+      if (!p.classList.contains("sd-blp")) return; const B = [...p.querySelectorAll(".sd-bl")], o = pk.querySelector(".ia-opt.on"), v = o ? txt(o).replace(/^[^\p{L}\d'’]+/u, "").trim() : "", V = B.length > 1 ? v.split(/\s*…\s*/) : [v], ok = !!v && V.length === B.length;
+      B.forEach((b, i) => { const x = ok ? V[i] : ""; if ((b.dataset.v || "") !== x) { if (x) b.dataset.v = x; else delete b.dataset.v } }); p.classList.toggle("sd-blf", ok) }) }
+  { let q = 0; const soon = () => { clearTimeout(q); q = setTimeout(blAll, 40) }; ["click", "keyup", "ia:change", "ia:ready", "gm:recv", "gm:ring"].forEach(e => document.addEventListener(e, soon, true)); setInterval(() => { if (!document.hidden) blAll() }, 700) }
   /* неверный выбор в списке и в сцене (site.js красит пункт sd-pk-bad) */
   new MutationObserver(ms => { if (!G[cur]) return; const m = ms.find(m => m.target.classList && m.target.classList.contains("sd-pk-bad") && !/\bsd-pk-bad\b/.test(m.oldValue || "") && G[cur].el.contains(m.target)); if (m) oops(G[cur], m.target) })
     .observe(page, { subtree: true, attributes: true, attributeFilter: ["class"], attributeOldValue: true });
@@ -1387,7 +1399,7 @@
   function lensFit(g, q, z) {               // true — кусок вписан в круг (овал Rx = R·q) при zoom z
     const R_ = document.documentElement, { cx, cy, R } = RG, Ax = R * q, Ay = R, H = innerHeight, sb = document.querySelector(".sitebar .sb-dock");
     let ytop = Math.max(cy - R + 26, ringTop() ? ringTop() + 12 : 0), ybot = Math.min(cy + R - (g && g.cks ? 46 : 26), H - (sb ? sb.offsetHeight + 22 : 64));
-    if (g && g.fx) { ytop = Math.max(ytop + 50, cy - R * .62); if (g.fxBank) ybot = Math.min(ybot, cy + R * (vidK() >= 0 ? .26 : .1)) }     // 14.12: окна в круге — пункт чуть ниже, орбиты уже     // сцена: над пунктом — бусины, под ним — орбиты слов
+    if (g && g.fx) { ytop = Math.max(ytop + 50, cy - R * .62); if (g.fxBank) ybot = Math.min(ybot, cy + R * (vidK() >= 0 ? .37 : .1)) }     // 14.12: окна в круге — пункт чуть ниже, орбиты уже     // сцена: над пунктом — бусины, под ним — орбиты слов
     const chord = y => { const k = (y - cy) / Ay; return Math.abs(k) >= 1 ? 0 : 2 * Ax * Math.sqrt(1 - k * k) }, pad = 26, W0 = Math.min(chord(cy) - 2 * pad, 1100);
     R_.style.setProperty("--rz", z.toFixed(4)); R_.style.setProperty("--rl", (W0 / z).toFixed(1) + "px"); R_.style.setProperty("--rx", ((cx - W0 / 2) / z).toFixed(2) + "px");
     const B = g ? lensBlocks(g) : []; B.forEach(b => { b.classList.add("gm-lens"); b.style.maxWidth = "" });
@@ -1458,10 +1470,13 @@
       /* 14.12 (вечер): в сцене у всех пунктов упражнения один и тот же шрифт — наибольший zoom, при котором вписывается КАЖДЫЙ пункт (раньше — свой у каждого пункта,
          и после длинного пункта короткие оставались мелкими) */
       const fzK = W + "x" + H + "|" + vidK() + "|" + (g.cks ? g.cks.length : 0);
-      if (g.fx && O.length === 1 && O[0] && O[0].length > 1 && (g.fxZ === undefined || g.fxZk !== fzK)) { let best = Zs[0];
-        O[0].forEach((_, k) => { g.ck = k; ckApply(g, 0, O[0]); RG.Rx = R; for (const z of Zs) { if (z > best) continue; if (lensFit(g, 1, z)) { best = z; break } if (z === Zs[Zs.length - 1]) best = z } });
-        g.fxZ = best; g.fxZk = fzK; g.ck = ckFor(O[0]); ckApply(g, 0, O[0]); g.pi = 0 }
-      if (g.fx && g.fxZ) { const zf = g.fxZ; Zs.splice(0, Zs.length, ...Zs.filter(z => z <= zf)); if (!Zs.length) Zs.push(zf); rgZ = Math.min(rgZ || zf, zf); if (keepPlan && g.pi != null) rgZ = zf }
+      if (g.fx && O.length === 1 && O[0] && O[0].length > 1 && (g.fxZ === undefined || g.fxZk !== fzK)) { let best = Zs[0]; const zk = [];
+        /* 25.12 (преподаватель: «мелкий шрифт»): один длинный пункт больше не делает мелкими все остальные. Общий шрифт — наибольший, при котором вписываются пункты «от 1,4»;
+           длинный, которому нужно мельче, получает свой. Если таких не больше трети и каждый не мельче 1,1 — окна видео не уменьшаем (g.fxOk) */
+        O[0].forEach((_, k) => { g.ck = k; ckApply(g, 0, O[0]); RG.Rx = R; zk[k] = Zs[Zs.length - 1]; for (const z of Zs) { if (z > best) continue; if (lensFit(g, 1, z)) { zk[k] = z; break } } if (zk[k] >= 1.4) best = zk[k] });
+        const lowN = zk.filter(z => z < 1.4); if (lowN.length > O[0].length / 3) best = Math.min(best, Math.max(...lowN));
+        g.fxZs = zk; g.fxOk = lowN.length <= O[0].length / 3 && Math.min(...zk) >= 1.1; g.fxZ = best; g.fxZk = fzK; g.ck = ckFor(O[0]); ckApply(g, 0, O[0]); g.pi = 0 }
+      if (g.fx && g.fxZ) { const zf = Math.min(g.fxZ, (g.fxZs && g.fxZs[g.ck]) || g.fxZ); Zs.splice(0, Zs.length, ...Zs.filter(z => z <= zf)); if (!Zs.length) Zs.push(zf); rgZ = Math.min(rgZ || zf, zf); if (keepPlan && g.pi != null) rgZ = zf }
       /* 15.12: одно деление на всё упражнение — самое крупное, при котором вписывается КАЖДАЯ страница (раньше выбирали по текущей странице:
          «4 пары, потом по 1–2», а в видеоуроке у собеседника — другое деление и другая страница). У сопоставлений и шрифт один на все страницы */
       const apK = W + "x" + H + "|" + vidK() + "|" + O.length + "|" + (g.ckK ? g.ckK.U.length : 0);
@@ -1495,7 +1510,8 @@
       /* 15.12: та же страница не влезла — сначала тот же план мельче шрифтом, и никогда не крупнее деление (иначе страница «уезжала» к другим пунктам) */
       if (!pick && keepPlan && g.pi != null) for (const z of Zs) { if (z >= rgZ) continue; pick = tryOne(g.pi, 1, z); if (pick) break }
       /* 14.12: с самыми крупными окнами видео — только если текст остаётся крупным; иначе окна на ступень меньше */
-      const zMinV = vidK() === 0 && vidC().length > 1 ? (g.fx ? 1.45 : 1.14) : 0;
+      /* 25.12 (преподаватель: «мелкий шрифт», 1.5): в сцене окна видео уменьшаются, пока текст не станет крупным (≈ 23 px), а не только с самых больших окон */
+      const zMinV = vidK() >= 0 && vidK() < vidC().length - 1 ? (g.fx ? (g.fxOk ? 0 : 1.4) : vidK() === 0 ? 1.14 : 0) : 0;
       const pS = Math.min(O.length - 1, Math.max(pMin, pAll, keepPlan && g.pi != null && !g.fx ? g.pi : 0));
       if (!pick) search: for (let pi = pS; pi < (zMinV ? Math.min(O.length, pS + (ckText_(g, g.ckK) ? 1 : 2)) : O.length); pi++) for (const q of Qs) for (const z of Zs) { if (z < zMinV) continue; pick = tryOne(pi, q, z); if (pick) break search }
       if (!pick && !(vidK() >= 0 && vidK() < vidC().length - 1)) { const pi = O.length - 1, q = Qs[Qs.length - 1]; for (const z of [.86, .8]) { pick = tryOne(pi, q, z); if (pick) break } }
@@ -1758,6 +1774,7 @@
   /* =================== механики упражнений =================== */
   const content = ex => [...ex.children].find(c => c.tagName === "DIV" && !c.classList.contains("side") && !c.classList.contains("lk-stkrow")) || ex;
   function enhance(g) {
+    try { blAll() } catch (e) { }                    // до замера круга: пропуски размечены, варианты — своей строкой
     if (g.kind === "memo") { memoAnim(g.el); return }
     const ex = g.el;
     if (!ex._gmObs) {                 // ↺ и изменения собеседника перестраивают упражнение (interact.py) — механики ставим заново
@@ -3509,6 +3526,9 @@ html.gm-ring .sd-gm-bar>.sd-gm-ok.hold,.sd-gm-ok.hold{animation:sd-gm-hold .45s 
 .sd-gm-popb p{margin:0 0 6px}
 /* 🎯 сцена (13.12) */
 html.fx .page .gm-show .it p.gm-lens:not(.gm-chat),html.fx .page .gm-show .it li.gm-lens{text-align:center!important;line-height:1.55!important;padding-left:0!important;text-indent:0!important}
+/* 25.12: чат 1.5 и письмо 1.6 в круге — имя в строке с репликой, поля ровные: место уходит на шрифт */
+html.fx .page .gm-show .it p.fx-msg.gm-lens:not(.gm-chat){padding:7px 16px 9px!important;margin-left:auto!important;margin-right:auto!important;line-height:1.45!important}
+html.fx .page .gm-show .it p.fx-msg .who{display:inline;margin:0 .5em 0 0;font-size:.68em}html.fx .page .gm-show .it p.fx-msg .fx-prev{margin:0 0 5px;padding:4px 10px;font-size:.74em}
 html.fx .page .gm-show .it p .n,html.fx .page .gm-show .it li .n{display:none!important}
 html.fx .sd-gm-ck{display:none!important}
 html.fx .page .gm-show .gap.ia-w{display:inline-block;min-width:4.4em;border-radius:12px;padding:0 10px;transition:background .25s,box-shadow .25s,color .25s}
@@ -3958,6 +3978,10 @@ html.gm .sd-gm-said.on{background:#3FA35B;border-color:#3FA35B;color:#fff}
 @media (prefers-reduced-motion:reduce){html.gm *{animation:none!important;transition:none!important}}
 }
 /* 🎤 ответ голосом */
+.sd-bl{color:inherit;white-space:nowrap}.sd-bl[data-v]{display:inline-block;font-size:0;animation:sdBl .42s cubic-bezier(.2,.9,.3,1.2)}.sd-bl[data-v]::after{content:attr(data-v);font-size:var(--blf,1rem);font-weight:700;color:#5B41DB;border-bottom:2px solid rgba(115,87,246,.4)}
+.sd-pk-ok .sd-bl[data-v]::after{color:#14614B;border-color:rgba(31,140,98,.5)}.sd-pk-bad .sd-bl[data-v]::after{color:#A93E2C;border-color:rgba(214,90,60,.5)}@keyframes sdBl{from{translate:0 8px}}
+.page p.sd-blp>.ia-pick,.page li.sd-blp>.ia-pick{display:flex;width:fit-content;max-width:100%;margin-top:.5em}html.gm-ring .page .gm-show p.sd-blp>.ia-pick{margin-left:auto;margin-right:auto}.page .sd-blf.sd-pk-ok>.ia-pick{opacity:0;transition:opacity .35s .5s;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.sd-bl[data-v]{animation:none}}
 .sd-va-b{display:inline-grid;place-items:center;width:28px;height:28px;margin:0 2px 0 6px;padding:0;border-radius:50%;border:1.5px solid #E8D3F5;background:#FBF5FF;color:#7357F6;font-size:14px;line-height:1;cursor:pointer;vertical-align:middle;transition:transform .15s,background .15s}
 .sd-va-b:hover{transform:scale(1.12);background:#F1E6FF}.sd-va-b.on{background:#FFE1EA;border-color:#D9577A;animation:gm-rec 1.1s infinite}
 .match .sd-va-b{width:24px;height:24px;font-size:12px;margin:1px 0 0 6px;float:right}.match .sd-va-r{clear:both}

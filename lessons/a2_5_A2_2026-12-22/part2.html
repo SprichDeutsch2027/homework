@@ -686,12 +686,12 @@ table.loto tr.ia-row td{background:#FFE6A8;box-shadow:inset 0 0 0 2px #D99A00}
   function gAll() { Array.prototype.forEach.call(document.querySelectorAll(".ia-chip,.fx-g"), function (c) { var a = gender(c.textContent); if (a) { c.setAttribute("data-fxg", a); c.style.setProperty("--fxg", GC[a]) } }) }
 
   /* ---------- связная история в круге: предыдущая реплика / строка письма над текущей ---------- */
-  function plain(p) { var c = p.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll(".n,.fx-prev,.mh,.who,.fx-eye,.au,button"), function (x) { x.remove() });
+  function plain(p) { var c = p.cloneNode(true), bl = null; Array.prototype.forEach.call(c.querySelectorAll("br"), function (x) { x.replaceWith(" ") }); Array.prototype.forEach.call(c.querySelectorAll(".ia-pick"), function (k) { var o = k.querySelector(".ia-opt.on"); var v = o ? o.textContent.trim() : ""; if (/_{3,}/.test(c.textContent)) { bl = v.replace(/^[^\p{L}\d'’]+/u, ""); k.remove(); return } k.replaceWith(v ? "\u0001" + v + "\u0002" : "…") }); Array.prototype.forEach.call(c.querySelectorAll(".n,.fx-prev,.mh,.who,.fx-eye,.au,button"), function (x) { x.remove() });
     var ml = p.classList.contains("fx-mail"), fix = "";
     Array.prototype.forEach.call(c.querySelectorAll(".gap"), function (g, k) { var v = ((p.querySelectorAll(".gap")[k] || {}).textContent || "").trim();
       if (ml && g.classList.contains("l")) { if (v) fix = v; g.remove(); return } g.replaceWith(v ? "\u0001" + v + "\u0002" : "…") });
     if (fix) return "\u0001" + fix + "\u0002";
-    return (c.textContent || "").replace(/\s+/g, " ").trim() }
+    var tx = (c.textContent || "").replace(/\s+/g, " ").trim(); if (bl != null) { var N = tx.match(/_{3,}/g) || [], V = N.length > 1 ? bl.split(/\s*…\s*/) : [bl], i = 0; tx = tx.replace(/_{3,}/g, function () { var x = V.length === N.length ? V[i++] : ""; return x ? "\u0001" + x + "\u0002" : "…" }) } return tx }
   function esc(x) { return x.replace(/[&<>]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[m] }) }
   function prevAll() { Array.prototype.forEach.call(document.querySelectorAll(".it"), function (it) {
       var ps = Array.prototype.filter.call(it.children, function (x) { return x.matches && x.matches("p.fx-msg,p.fx-mail") });
