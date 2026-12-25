@@ -4036,7 +4036,7 @@
   /* 14.12: тест домашнего задания — тоже в круге (по одному заданию; «Перед началом» и «Отправить» — свои карточки) */
   /* 23.12: удобства теста (hwx.js): ответы не пропадают, «что осталось» перед отправкой, ä ö ü ß — до круга, чтобы play.js мерил уже восстановленные ответы */
   /* 24.12: mind.js — «Вгадай!», «Три дублі», «Вухо», «сомневаюсь», «Золоті шви» (уроки и тесты с датой от 25.12). В тесте — раньше hwx.js: ответы 2.2 сначала выбирают, потом проверяют */
-  if ((where().key === "test" || where().key === "lpart") && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mind.js?v=7"; s.async = false; document.body.appendChild(s) }
+  if ((where().key === "test" || where().key === "lpart") && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mind.js?v=8"; s.async = false; document.body.appendChild(s) }
   /* 24.12: 🏮 brain.js — одна память на весь сайт: тест ДЗ, «Читай далі», темы → память слов; «Стежка дня» ведёт дальше */
   if (!EMBED && !IN_MEET && !window.SdBrain && (/^(test|naht|talk|lesen)$/.test(where().key || "") || /\/words\//.test(location.pathname))) { const s = document.createElement("script"); s.src = BASE + "brain.js?v=3"; s.async = false; document.body.appendChild(s) }
   if (where().key === "test" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "hwx.js?v=5"; s.async = false; document.body.appendChild(s) }
@@ -4045,7 +4045,7 @@
   function gmLoad() { if (window.__gmLoaded) return; window.__gmLoaded = 1;
     /* 14.12: страницу показываем, когда play.js разложил урок по карточкам и (на большом экране) собрал круг — событие gm:ring; не дольше 0,9 с после play.js */
     hold("gm"); let ringed = false; document.addEventListener("gm:ring", () => { ringed = true; rel("gm") }, { once: true });
-    ["ring.js?v=5", "play.js?v=90"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
+    ["ring.js?v=5", "play.js?v=91"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
       if (i) s.onload = s.onerror = () => { const t0 = Date.now(), R_ = document.documentElement;
         const chk = () => { if (ringed) return; const g = window.__gm;
           if (g && !g.started && Date.now() - t0 < 1500) return requestAnimationFrame(chk);      // play.js ждёт слой упражнений (ia:ready) или load
@@ -4088,4 +4088,56 @@
       const x = L[i++], m = /^m/.test(x.sp || "f"), u = new SpeechSynthesisUtterance(x.t); u.lang = tl === "en" ? "en-US" : "de-DE"; const v = V.find(v => (m ? M : F).test(v.name) && !(m && /female/i.test(v.name))) || V[0]; if (v) u.voice = v; u.rate = (el.playbackRate || 1) * .95; u.onend = u.onerror = () => setTimeout(next, 350); speechSynthesis.speak(u) };
     next(); return Promise.resolve() };
   P.pause = function () { if (cur === this) { cur = null; n++; speechSynthesis.cancel() } return pa.apply(this, arguments) };
+})();
+
+/* 🔈 Громкость записей (25.12.2026, просьба преподавателя: «во всех заданиях озвучки — ползунок громкости, для всех записей»).
+   Одно значение на весь сайт и на каждом устройстве своё (localStorage sd_vol, 0…1): запись урока и теста, экзаменационные плееры, слова, «Читай далі», «Розмова», голос браузера.
+   Ползунок .sd-vol встаёт рядом с кнопкой записи (PLACE); где плеера на экране нет (слова в тренажёрах, «Розмова») — та же шкала на 4 с появляется внизу слева, когда звучит запись.
+   Не <input>: круг (play.js) считает поля ввода ответами. Голоса видеозвонка (srcObject) и плеер своей записи (controls) не трогаем.
+   iPhone / iPad: сайту нельзя менять громкость записей (volume только для чтения) — ползунка нет, громкость кнопками телефона. */
+(() => {
+  const P = window.HTMLMediaElement && HTMLMediaElement.prototype; if (!P || P.__sdvol) return; P.__sdvol = 1;
+  let can = false; try { const a = new Audio(); a.volume = .5; can = Math.abs(a.volume - .5) < .01 } catch (e) { } if (!can) return;
+  const KEY = "sd_vol", rd = () => { try { const v = parseFloat(localStorage.getItem(KEY)); return v >= 0 && v <= 1 ? v : 1 } catch (e) { return 1 } }; let V = rd(), back = V || 1; const LIVE = new Set(), H = document.documentElement;
+  const UK = (H.lang || "uk").slice(0, 2) !== "ru", NAME = UK ? "Гучність записів" : "Громкость записей", loud = () => Math.pow(V, 1.6);      // слух логарифмический: середина шкалы звучит как «вдвое тише»
+  const own = el => !el.srcObject && !el.controls, put = el => { try { if (own(el)) el.volume = loud() } catch (e) { } };
+  const pl = P.play; P.play = function () { if (own(this)) { put(this); if (![...LIVE].some(r => r.deref ? r.deref() === this : r === this)) LIVE.add(window.WeakRef ? new WeakRef(this) : this); if (!/^data:audio\/wav;base64,UklGRiQAAABX/.test(this.getAttribute("src") || "")) setTimeout(pill, 60) } return pl.apply(this, arguments) };
+  const SP = window.SpeechSynthesis && SpeechSynthesis.prototype; if (SP && SP.speak) { const sp = SP.speak; SP.speak = function (u) { try { if (u && u.volume > 0) { u.volume = loud(); setTimeout(pill, 60) } } catch (e) { } return sp.call(this, u) } }
+  const show = () => { H.style.setProperty("--sdv", V); H.classList.toggle("sd-v0", !V); document.querySelectorAll(".sd-vol").forEach(b => { b.setAttribute("aria-valuenow", Math.round(V * 100)); b.title = NAME + ": " + Math.round(V * 100) + " %" }) };
+  const set = (v, keep) => { V = Math.max(0, Math.min(1, Math.round(v * 100) / 100)); if (V) back = V; LIVE.forEach(r => { const el = r.deref ? r.deref() : r; if (el) put(el); else LIVE.delete(r) }); show(); if (keep) try { localStorage.setItem(KEY, V) } catch (e) { } };
+  addEventListener("storage", e => { if (e.key === KEY) { V = rd(); set(V) } });
+  const ICO = c => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='${c}' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z' fill='${c}'/>`)}`;
+  const on = ICO("#5B4A2E") + encodeURIComponent("<path d='M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11'/></svg>") + '")', off = ICO("#B8563F") + encodeURIComponent("<path d='m16 9.5 5 5M21 9.5l-5 5'/></svg>") + '")';
+  const st = document.createElement("style"); st.textContent = `.sd-vol{--w:66px;position:relative;display:inline-block;flex:none;box-sizing:border-box;width:calc(var(--w) + 38px);height:30px;vertical-align:middle;margin:0 2px 0 4px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:999px;outline:none;font-size:0;line-height:0}
+.sd-vol:before{content:"";position:absolute;left:3px;top:5px;width:20px;height:20px;background:${on} center/contain no-repeat}html.sd-v0 .sd-vol:before{background-image:${off}}
+.sd-vol i{position:absolute;left:28px;width:var(--w);top:12px;height:6px;border-radius:4px;background:linear-gradient(90deg,#E39A2D calc(var(--sdv,1)*100%),#E4DACA 0)}
+.sd-vol b{position:absolute;left:calc(28px + var(--sdv,1)*(var(--w) - 14px));top:8px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #E39A2D;box-sizing:border-box;box-shadow:0 1px 4px rgba(60,40,10,.3)}
+.sd-vol:hover b,.sd-vol:focus-visible b{box-shadow:0 0 0 5px rgba(227,154,45,.24)}.sd-vol:focus-visible{box-shadow:0 0 0 2px #E39A2D}
+.sd-volp{position:fixed;left:14px;bottom:14px;z-index:99990;padding:5px 9px 5px 5px;background:#FFFBF2;border:1px solid #EBD9B4;border-radius:999px;box-shadow:0 8px 24px -8px rgba(40,30,10,.4);opacity:0;pointer-events:none;translate:0 10px;transition:opacity .25s,translate .25s}.sd-volp.on{opacity:1;pointer-events:auto;translate:0 0}
+@media(pointer:coarse){.sd-vol{--w:84px}}@media print{.sd-vol,.sd-volp{display:none!important}}`; document.head.appendChild(st);
+  const mk = () => { const b = document.createElement("span"); b.className = "sd-vol"; b.setAttribute("role", "slider"); b.tabIndex = 0; b.setAttribute("aria-label", NAME); b.setAttribute("aria-valuemin", 0); b.setAttribute("aria-valuemax", 100); b.innerHTML = "<i></i><b></b>"; return b };
+  /* где стоит: метка записи в уроке · плееры DTZ и Goethe A2 · ЕПД · 1.3 домашнего теста · «Читай далі» */
+  const PLACE = [[".au-w", b => b], [".player", b => b], [".hp-row", b => b]];
+  function place() {
+    let n = 0; const add = (h, f) => { if (h.querySelector(":scope>.sd-vol")) return; f(mk()); n++ };
+    PLACE.forEach(([s]) => document.querySelectorAll(s).forEach(h => add(h, v => { const a = s === ".player" && h.querySelector(":scope>.pc"); a ? a.after(v) : h.appendChild(v) })));
+    document.querySelectorAll(".aub.slow").forEach(b => { const x = b.nextElementSibling; if (!(x && x.classList.contains("sd-vol"))) { b.after(mk()); n++ } });
+    if (/lesen\.html$/.test(location.pathname)) { const b = document.getElementById("slow"); if (b && !(b.nextElementSibling && b.nextElementSibling.classList.contains("sd-vol"))) { b.after(mk()); n++ } }
+    if (n) show();
+  }
+  let pT = 0; const soon = () => { clearTimeout(pT); pT = setTimeout(place, 120) };
+  let box = null, bT = 0; const seen = b => { if (box && box.contains(b)) return false; const r = b.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth && (!b.checkVisibility || b.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) };
+  function pill() { if (!document.body) return; if ([...document.querySelectorAll(".sd-vol")].some(seen)) return; if (!box) { box = document.createElement("div"); box.className = "sd-volp"; box.appendChild(mk()); document.body.appendChild(box); show(); ["pointerenter", "focusin"].forEach(e => box.addEventListener(e, () => clearTimeout(bT))); ["pointerleave", "focusout"].forEach(e => box.addEventListener(e, hide)) }
+    requestAnimationFrame(() => box.classList.add("on")); hide() }
+  function hide() { clearTimeout(bT); bT = setTimeout(() => box.classList.remove("on"), 4000) }
+  /* касания — раньше круга и плееров страницы (window, capture): стрелки и нажатия не листают урок */
+  let dr = null; const at = e => { const r = dr.getBoundingClientRect(), k = r.width / dr.offsetWidth || 1, w = dr.querySelector("i").offsetWidth; return ((e.clientX - r.left) / k - 28 - 7) / (w - 14) }, mine = e => e.target && e.target.closest && e.target.closest(".sd-vol"), eat = e => { e.preventDefault(); e.stopPropagation() };
+  addEventListener("pointerdown", e => { const b = mine(e); if (!b) return; eat(e); dr = b; if (at(e) < -.12) { set(V ? 0 : back, true); dr = null; return } try { b.setPointerCapture(e.pointerId) } catch (x) { } set(at(e)) }, true);
+  addEventListener("pointermove", e => { if (dr) { e.stopPropagation(); set(at(e)) } }, true);
+  ["pointerup", "pointercancel"].forEach(n => addEventListener(n, e => { if (dr) { e.stopPropagation(); dr = null; set(V, true) } }, true));
+  ["click", "mousedown", "touchstart"].forEach(n => addEventListener(n, e => { if (mine(e)) { e.stopPropagation(); if (n === "click") e.preventDefault() } }, true));
+  addEventListener("keydown", e => { if (!mine(e)) return; const d = { ArrowRight: .05, ArrowUp: .05, ArrowLeft: -.05, ArrowDown: -.05, PageUp: .2, PageDown: -.2 }[e.key]; if (d) { eat(e); set(V + d, true) } else if (e.key === "Home" || e.key === "End") { eat(e); set(e.key === "End" ? 1 : 0, true) } else if (e.key === "Enter" || e.key === " ") { eat(e); set(V ? 0 : back, true) } }, true);
+  const go = () => { show(); place(); new MutationObserver(ms => { if (ms.some(m => [...m.addedNodes].some(x => x.nodeType === 1 && !x.classList.contains("sd-vol")))) soon() }).observe(document.body, { childList: true, subtree: true }) };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+  window.sdVol = { get: () => V, set: v => set(v, true) };
 })();

@@ -655,13 +655,13 @@
   function fixForms() {
     const g = G[cur]; if (!RG.on || !g) return; const bank = fxBankOf(g) || (bankEl && bankEl.isConnected ? bankEl : null); if (!bank) return;
     const words = [...bank.querySelectorAll(".ia-chip")].map(c => txt(c).trim());
-    g.el.querySelectorAll(".gap.ia-w").forEach(gap => { if (gap._fx || document.activeElement === gap) return; const t = txt(gap).trim(); if (!t || !words.some(w => w.toLowerCase() === t.toLowerCase())) return;
+    g.el.querySelectorAll(".gap.ia-w").forEach(gap => { if (gap._fx || document.activeElement === gap || !gap.classList.contains("ia-c") && !gap._ent) return; const t = txt(gap).trim(); if (!t || !words.some(w => w.toLowerCase() === t.toLowerCase())) return;
       const f = keyForm(g, gap); if (!f || f === t || !sameWord(t, f, gapCtx(gap))) { if (FX.on && FX.g === g) fxJudge(g, gap, Date.now() - FX.local < 3000); return }
       if (FX.on && FX.g === g && !RM) return fxMorph(g, gap, t, f);
       gap.textContent = f; gap.dispatchEvent(new Event("input", { bubbles: true })); if (FX.on && FX.g === g) fxJudge(g, gap, true) });
   }
   /* 15.12 (вечер, просьба преподавателя): ответ верный, но написан не так, как в ключе — маленькая буква (april → April), ss вместо ß, лишняя точка,
-     другие кавычки или пробелы — после выхода из поля (Enter, Tab, клик мимо) текст сам становится формой из ключа. Неверный ответ не трогаем
+     другие кавычки или пробелы — по Enter (с 25.12 — только по Enter) текст становится формой из ключа. Неверный ответ не трогаем
      (ключ до сданной домашки не показываем). Исправление идёт как обычный ввод — его подхватывают сохранение и синхронизация урока (interact.py). */
   const cfN = s => String(s || "").normalize("NFC").toLowerCase().replace(/ß/g, "ss").replace(/[.,!?;:«»"„“”'’`´]/g, "").replace(/\s+/g, " ").trim();
   function keyRaw(g, gap) {
@@ -681,7 +681,7 @@
     gap.textContent = k; gap.dispatchEvent(new Event("input", { bubbles: true }));
     if (FX.on && FX.g === g) fxJudge(g, gap, true);
   }
-  document.addEventListener("focusout", e => { const gap = e.target.closest && e.target.closest(".gap.ia-w"); if (gap) setTimeout(() => caseFix(gap), 0) }, true);
+  document.addEventListener("focusout", e => { const gap = e.target.closest && e.target.closest(".gap.ia-w"); if (gap && gap._ent) setTimeout(() => caseFix(gap), 0) }, true);
   let ffT = 0; new MutationObserver(ms => { if (!RG.on) return; if (ms.some(m => { const t = m.target.nodeType === 3 ? m.target.parentElement : m.target; return t && t.closest && t.closest(".gap.ia-w") })) { clearTimeout(ffT); ffT = setTimeout(fixForms, 30) } })
     .observe(page, { subtree: true, childList: true, characterData: true });
   /* =================== 🎯 Сцена (13.12, прототип по просьбе преподавателя: «не кусок текста, а игра») ===================
@@ -719,7 +719,7 @@
   const longKey = K => K.some(k => k.split(" ").length > 3);       // длинный ответ (фраза, перевод): «верно» — только при точном совпадении, иначе нейтрально
   /* 16.12 (просьба преподавателя): неполный ответ в пропуске части урока засчитывается. Ответ по ключу — выражение или предложение (3+ слова),
      вписано меньше слов (одно слово или пару букв), и всё вписанное — из ответа: слово целиком, его начало от 2 букв или слово с одной опечаткой (от 4 букв).
-     Тогда пропуск зелёный, а по Enter или при выходе из поля в нём проявляется полный ответ (дописанное подсвечено, как у опечатки).
+     По Enter в пропуске проявляется полный ответ (дописанное подсвечено, как у опечатки); до Enter пропуск нейтральный (25.12).
      Слово, которого в ответе нет, — как раньше (не засчитано). Короткие ответы (1–2 слова: формы, окончания, ins Kino) — строго, как раньше.
      Только части урока (lessons/<урок>/partN.html), не Архив и не доп. упражнения. Проверка — node tools/part_ok_test.js */
   const PART_PG = /\/lessons\/[^/]+\/part\d+\.html$/.test(location.pathname), PART_MIN = 3;
@@ -738,9 +738,15 @@
     return A.find(a => partOf(t, a)) || null;
   }
   /* 17.12 (журнал be22 1.5): слово из рамки с «…» («Would you like…?») — то же, что ключ без «…» (как lxN в site.js); ключ с «…» — по-прежнему строго */
+  /* 25.12 (просьба преподавателя: «ученик нажимает на лампочку — и ответ вписывается сам; вписывать только по Enter»): вписанное рукой и ещё не подтверждённое Enter
+     сайт не дописывает, не склоняет и не исправляет. Кусок ответа и словарная форма до Enter — нейтрально ("fill"); ушёл к инструменту на ободке (_hold) — ошибки не показываем.
+     Слово, положенное из рамки (ia-c), становится нужной формой сразу, как раньше. */
+  const rawForm = (g, gap) => { if (!fxBankOf(g)) return false; const t = txt(gap).trim(), f = keyForm(g, gap); return !!(t && f && sameWord(t, f, gapCtx(gap))) };
+  document.addEventListener("pointerdown", e => { const gap = document.activeElement; if (gap && gap.matches && gap.matches(".gap.ia-w")) gap._hold = !!(e.target.closest && e.target.closest(".sd-gm-rb") || popEl.contains(e.target)) }, true);
+  document.addEventListener("focusin", e => { const gap = e.target.closest && e.target.closest(".gap.ia-w"); if (gap) gap._hold = gap._ent = false }, true);
   const fxState = (g, gap) => { const t = sNorm(txt(gap)); if (!t) return ""; const K = keyAll(g, gap); if (!K) return "fill"; const KK = K.map(sNorm), t2 = t.replace(/…|\.\.\./g, " ").replace(/\s+/g, " ").trim();
     if (artBad(g, gap)) return longKey(KK) ? "fill" : "bad";
-    return KK.includes(t) || (t2 && KK.includes(t2)) || partFull(g, gap, txt(gap)) ? "ok" : longKey(KK) ? "fill" : "bad" };
+    return KK.includes(t) || (t2 && KK.includes(t2)) ? "ok" : longKey(KK) || !gap.classList.contains("ia-c") && (gap._hold || partFull(g, gap, txt(gap)) || rawForm(g, gap)) ? "fill" : "bad" };
   function itemKey(g, it) {                 // ответ пункта из ключа: по номеру пункта, иначе по порядку
     const E = window.siteLX && window.siteLX.ex(g.num); if (!E || E.m === "open" || !Array.isArray(E.a)) return null;
     const n = parseInt(((it.querySelector(".n") || {}).textContent || ""), 10), U = (g.ckK && g.ckK.U) || [], e = n > 0 ? E.a[n - 1] : E.a[U.indexOf(it)];
@@ -1035,11 +1041,12 @@
     if (e.key !== "Enter" || e.shiftKey || e.isComposing || !ON) return; const gap = e.target.closest && e.target.closest(".gap.ia-w"), g = G[cur]; if (!gap || !g || !g.el.contains(gap)) return;
     e.preventDefault(); e.stopPropagation();
     const next = () => { const all = [...g.el.querySelectorAll(".gap.ia-w")].filter(x => x.getClientRects().length && !x.closest(".gm-ck-off")), n = all[all.indexOf(gap) + 1]; if (n) n.focus(); else gap.blur() };
-    const t = txt(gap).trim(), f0 = keyForm(g, gap);
+    const t = txt(gap).trim(), f0 = keyForm(g, gap); gap._ent = true; gap._hold = false;
     if (!t || !f0 || /…|\.\.\./.test(f0)) return next();
     const f = f0.replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim(), K = keyAll(g, gap) || [];
     if (artBad(g, gap) && !longKey(K.map(sNorm))) { gap.classList.remove("fx-ok"); gap.classList.add("fx-wr"); fxPulse(gap, "fx-shake", 600); oops(g, null, gap); return }      // 22.12: слово верное, артикль нет
     if (t === f || K.includes(fNorm(t))) { gap.classList.add("fx-ok"); cheer(); rimeOk(g, null, gap); return next() }
+    if (rawForm(g, gap)) { fxFix(g, gap, f, levMark(t, f).mark); return next() }       // слово рамки в словарной форме: Enter ставит нужную
     const r = levMark(t, f), lim = Math.max(1, Math.round([...f].length * .4));
     if (t.length >= 2 && r.d <= lim) { fxFix(g, gap, f, r.mark); return next() }
     const pf = partFull(g, gap, t); if (pf) { gap._typed = false; fxFix(g, gap, pf, levMark(t, pf).mark); return next() }       // 16.12: верный кусок → полный ответ
@@ -1047,10 +1054,7 @@
   }, true);
   document.addEventListener("input", e => { const gap = e.target.closest && e.target.closest(".gap.ia-w"); if (gap && e.isTrusted) gap._typed = true;
     if (gap && !gap._fx && !(FX.on && FX.g && FX.g.el.contains(gap))) gap.classList.remove("fx-ok", "fx-wr") }, true);
-  /* 16.12: вышли из пропуска, где вписан верный кусок ответа (своей рукой, не синхронизацией) — в нём проявляется полный ответ */
-  document.addEventListener("focusout", e => { const gap = e.target.closest && e.target.closest(".gap.ia-w"); if (!gap || !gap._typed || gap._fx || !PART_PG) return; gap._typed = false;
-    const g = G.find(x => x.el && x.el.contains(gap)), t = txt(gap); if (!g || !t) return; const pf = partFull(g, gap, t);
-    if (pf && sNorm(pf) !== sNorm(t)) setTimeout(() => { if (!gap._fx && gap.isConnected && txt(gap) === t) fxFix(g, gap, pf, levMark(t, pf).mark) }, 0) }, true);
+  /* 16.12 полный ответ проявлялся и при выходе из пропуска; с 25.12 — только по Enter (выше) */
   function fxJudge(g, gap, anim) { if (FX.on && FX.g === g) fxEval(g, anim, gap) }
   /* 14.12 (вечер): слово использовано / освободилось — орбиты перекладываются (без «прыжков» при простом выборе слова) */
   let fxChT = 0; new MutationObserver(() => { if (!FX.on || !FX.bank || !FX.g) return; clearTimeout(fxChT); fxChT = setTimeout(() => {

@@ -149,6 +149,7 @@ def rolle(t, starter, exam, out):
             if not exam and re.search(r"Ролев|Рольов", txt(b)[:90]): X("ролевая карточка не по шагам: вопрос словами и один шаг на экране — p.fx-rolle (REGELN, раздел 9)")
             continue
         K = re.findall(r'<span class="fx-rs"([^>]*)>(.*?)(?=<span class="fx-rs"|$)', m[2], re.S); kinds = [v(k, "data-k") for k, _ in K]
+        if CY.search(v(m[1], "data-t") + v(m[1], "data-do") + v(m[1], "data-end")): X("data-t, data-do, data-end — на изучаемом языке (REGELN, раздел 9)")
         if not v(m[1], "data-t") or not v(m[1], "data-do"): X("нет data-t (название) или data-do (что сделать)")
         if {v(k, "data-r") for k, _ in K if v(k, "data-r")} != {"1", "2", "3"}: W("пунктов (data-r) не три")
         if "end" not in kinds: X("нет итога (data-k=end)")
@@ -157,8 +158,10 @@ def rolle(t, starter, exam, out):
             s, q, at = txt(re.sub(r'<span class="au.*?</span>(?:</span>)*', "", x, flags=re.S)), v(k, "data-k"), f"шаг {i}: "; o = [z.strip() for z in v(k, "data-o").split("|") if z.strip()]
             if q not in ("show", "ask", "hear", "quiz", "pick", "write", "end"): X(at + f"вид «{q}» неизвестен"); continue
             if not s: X(at + "нет текста"); continue
-            if num == "3.7" and CY.search(s): X(at + f"«{s}» — в 3.7 всё внутри пункта на изучаемом языке (раздел 6, «Язык надписей»)")
-            if num != "3.7" and q in ("show", "ask", "quiz", "pick", "write") and not CY.search(s): X(at + f"«{s}» — ситуация и вопрос пишутся на языке ученика")
+            if CY.search(s + v(k, "data-do") + v(k, "data-o")): X(at + f"«{s}» — всё внутри карточки на изучаемом языке (REGELN, раздел 9)")
+            if q == "ask":      # 25.12: вопрос на изучаемом языке не должен быть готовой фразой ученика
+                M = {w for w in words(norm(v(k, "data-m"))) if len(w) > 3}; both = M & set(words(norm(s + " " + v(k, "data-do"))))
+                if M and len(both) >= max(3, .6 * len(M)): X(at + f"«{s}» — вопрос подсказывает образец ({', '.join(sorted(both))}): спроси о ситуации, а не той же фразой")
             if q in ("show", "ask") and len(s.split()) > 12: W(at + f"{len(s.split())} слов, до 11")
             if q in ("ask", "quiz", "pick") and (not s.endswith("?") or len(words(s)) < 2 or re.search(r"[+→·]", s)): X(at + f"«{s}» — нужен вопрос словами, целым предложением, без «+» и «→»")
             if q == "ask" and (not v(k, "data-m") or not v(k, "data-do")): X(at + "нет data-m (образец) или data-do (что сделать)")
