@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""♻️ Перенос непройденного в следующий урок (25.12.2026, просьба преподавателя: «глупо терять неиспользованный материал: на каждое упражнение потрачены кредиты»).
+"""⛔ ОТМЕНЕНО 25.12.2026 (19:00, решение преподавателя): упражнения из урока в урок больше НЕ переносятся. Вместо этого — tools/student_load.py
+(сделанное по ответам, объём следующего урока). plan и add ничего не делают; left остался для справки. Ниже — как было.
+
+♻️ Перенос непройденного в следующий урок (25.12.2026, просьба преподавателя: «глупо терять неиспользованный материал: на каждое упражнение потрачены кредиты»).
 
   1) left — что на уроке осталось (на Mac, папка журналов только читается):
      python3 next_lesson.py left --kern ~/mnt/kern [--day 2026-12-25] [--course en,be] [--site КЛОН]  → JSON по урокам этого дня
@@ -64,6 +67,7 @@ def choose(L):
 
 
 def plan(x):
+    print("⛔ Перенос отменён 25.12.2026: переносить нечего, twist.json и add не нужны. Объём следующего урока: python3 tools/student_load.py size --kern … --slug " + (getattr(x, "slug", "") or "<урок>")); return
     D = rd(x.left); d = next((q for q in D if q["slug"] == x.slug), None) if isinstance(D, list) else D
     if not d: sys.exit(f"нет урока {x.slug} в {x.left}")
     M = rd(os.path.join(x.repo, "lessons", x.slug, "meta.json")); w = (M.get("carry") or {}).get("wait") or []
@@ -80,6 +84,7 @@ def plan(x):
 
 
 def add(x):
+    print("⛔ Перенос отменён 25.12.2026: переносить нечего, twist.json и add не нужны. Объём следующего урока: python3 tools/student_load.py size --kern … --slug " + (getattr(x, "slug", "") or "<урок>")); return
     sys.path.insert(0, HERE); import lesson_check as LC; from archive_build import exercises
     d = os.path.join(x.repo, "lessons", x.to); M = rd(os.path.join(d, "meta.json")); lang = M.get("lang") or "ru"; tw = rd(x.twist) if x.twist else {}
     cf = os.path.join(d, "check.json"); C = LC.decode(rd(cf), x.to) if os.path.exists(cf) else {"v": 1, "tl": None, "kg": [], "ex": {}, "G": {}}
