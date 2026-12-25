@@ -1,0 +1,38 @@
+# 🎧 Записи урока голосом v5 (tools/voice/lesson_v5.py). ПРОБА 25.12: запуск — правка tools/voice/lesson_run.json (audio.json урока) в ветке feat/…; на сайт не пишет, итог — артефакт lesson-voice.
+name: Записи урока — новый голос
+on:
+  push:
+    branches: ["feat/**"]
+    paths: [tools/voice/lesson_run.json]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: "tools/voice/\ntools/*.py\nwords/data/read/\nwords/data/ipa/\n"
+      - uses: actions/checkout@v4
+        with: {ref: voice-check, path: _vc, sparse-checkout-cone-mode: false, sparse-checkout: tools/voice/}
+      - run: rm _vc/tools/voice/best.py; cp -r _vc/tools/voice/. tools/voice/ && rm -rf _vc
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox espeak-ng
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts soundfile scipy praat-parselmouth faster-whisper phonemizer num2words jellyfish
+          python3 -c "from huggingface_hub import snapshot_download as s; s('Qwen/Qwen3-TTS-12Hz-0.6B-Base'); s('facebook/wav2vec2-xlsr-53-espeak-cv-ft')"
+      - name: Озвучка
+        env: {THREADS: "4", TQDM_DISABLE: "1", TAKES: "4", TAKES_W: "5", BATCH: "1", VOICE: "1", EXTRA_Q: "2"}
+        run: |
+          TL=$(python3 -c "import json;print(json.load(open('tools/voice/lesson_run.json')).get('lang','de')[:2])"); echo "TL=$TL" >> $GITHUB_ENV
+          [ $TL = de ] && export DOT=qwen_cl JUDGE2=whisper || export DOT="" JUDGE2=phrases
+          python3 tools/voice/lesson_v5.py plan tools/voice/lesson_run.json /tmp/p
+          for c in /tmp/p/c*.json; do for a in 1 2; do timeout 1500 python3 tools/voice/g3_synth.py qwen_cl $TL /tmp/out --refs tools/voice/g3_ref/v5 --list $c 2>&1 | grep -v pad_token | tail -n 14 || true; done; done
+      - run: python3 tools/voice/lesson_v5.py build tools/voice/lesson_run.json /tmp/out/qwen_cl /tmp/les; cp /tmp/out/qwen_cl/meta_*.json /tmp/les/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: lesson-voice, path: /tmp/les/, retention-days: 30}
