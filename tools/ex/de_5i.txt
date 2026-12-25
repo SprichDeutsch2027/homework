@@ -1,0 +1,166 @@
+# B2, вторая партия (25.12.2026): слова и выражения ядра, у которых не было ни одного примера. Формат — ex_multi.py
+wählen gehen | Am Sonntag will meine ganze Familie [wählen gehen]. | У неділю вся моя родина хоче піти на вибори. | В воскресенье вся моя семья хочет пойти на выборы.
+gleich vor dem Gesetz | Ob arm oder reich, alle sind [gleich vor dem Gesetz]. | Бідні чи багаті — перед законом усі рівні. | Бедные или богатые — перед законом все равны.
+kämpfen für | Die Eltern [kämpfen für] einen neuen Spielplatz. | Батьки борються за новий дитячий майданчик. | Родители борются за новую детскую площадку.
+in Kraft treten | Die neue Regel soll im März [in Kraft treten]. | Нове правило має набути чинності в березні. | Новое правило должно вступить в силу в марте.
+im EU-Ausland | Meine Schwester studiert [im EU-Ausland], in Spanien. | Моя сестра навчається в іншій країні ЄС — в Іспанії. | Моя сестра учится в другой стране ЕС — в Испании.
+auf EU-Ebene regeln | So etwas kann man nur [auf EU-Ebene regeln]. | Таке можна врегулювати лише на рівні ЄС. | Такое можно урегулировать только на уровне ЕС.
+die Fraktion | Die ganze [Fraktion] hat dagegen gestimmt. | Уся фракція проголосувала проти. | Вся фракция проголосовала против.
+sich an jemanden wenden | Mit dieser Frage können Sie [sich an Frau Roth wenden]. | Із цим питанням ви можете звернутися до пані Рот. | С этим вопросом вы можете обратиться к госпоже Рот.
+pro Haushalt | Es gibt nur zwei kostenlose Karten [pro Haushalt]. | Безкоштовних квитків лише два на одне домогосподарство. | Бесплатных билетов только два на одно домохозяйство.
+über die Köpfe hinweg entscheiden | Der Chef darf nicht einfach [über die Köpfe hinweg entscheiden]. | Керівник не може просто вирішувати, не питаючи людей. | Начальник не может просто решать, не спрашивая людей.
+frei sprechen | Bei der Präsentation musst du [frei sprechen], ohne Zettel. | На презентації треба говорити вільно, без папірця. | На презентации нужно говорить свободно, без бумажки.
+am Stück schauen | Diese Serie kann man wunderbar [am Stück schauen]. | Цей серіал чудово дивитися без перерви. | Этот сериал отлично смотреть без перерыва.
+jemanden links liegen lassen | Auf der Party hat er mich einfach [links liegen lassen]. | На вечірці він просто не звертав на мене уваги. | На вечеринке он просто не обращал на меня внимания.
+im Hintergrund laufen | Beim Kochen darf gern Musik [im Hintergrund laufen]. | Коли готуємо, нехай собі тихо грає музика. | Когда готовим, пусть фоном играет музыка.
+knapp gehalten | Die Anleitung ist sehr [knapp gehalten], nur eine halbe Seite. | Інструкція дуже стисла, лише пів сторінки. | Инструкция очень краткая, всего полстраницы.
+Bezug nehmen auf | Ich möchte [Bezug nehmen auf] Ihr Schreiben vom 3. Mai. | Я хочу послатися на ваш лист від 3 травня. | Я хочу сослаться на ваше письмо от 3 мая.
+sich zu Wort melden | Am Ende wollte sich auch der Hausmeister [zu Wort melden]. | Наприкінці слова попросив і завгосп. | В конце слова попросил и завхоз.
+aus der Gruppe fliegen | Wer im Chat beleidigt, kann [aus der Gruppe fliegen]. | Хто ображає інших у чаті, може вилетіти з групи. | Кто оскорбляет других в чате, может вылететь из группы.
+Vielen Dank für Ihre Aufmerksamkeit | Das war mein Vortrag. [Vielen Dank für Ihre Aufmerksamkeit]! | На цьому моя доповідь закінчена. Дякую за увагу! | На этом мой доклад закончен. Спасибо за внимание!
+Stellung nehmen zu | Die Bürgermeisterin wollte nicht [zu dem Bericht Stellung nehmen]. | Мерка не захотіла коментувати цей звіт. | Мэр не захотела высказаться по этому отчёту.
+Stellung beziehen | In dieser Frage muss die Schule klar [Stellung beziehen]. | У цьому питанні школа має чітко висловити свою позицію. | В этом вопросе школа должна чётко занять позицию.
+auf dem Laufenden bleiben | Mit diesem Newsletter kann man [auf dem Laufenden bleiben]. | Із цією розсилкою легко бути в курсі подій. | С этой рассылкой легко быть в курсе событий.
+in die Enge treiben | Mit ihren Fragen konnte sie den Zeugen [in die Enge treiben]. | Своїми запитаннями вона змогла загнати свідка в кут. | Своими вопросами она смогла загнать свидетеля в угол.
+seine Meinung äußern | Hier darf jeder offen [seine Meinung äußern]. | Тут кожен може відкрито висловлювати свою думку. | Здесь каждый может открыто высказывать своё мнение.
+nebenbei hören | Podcasts kann ich beim Putzen gut [nebenbei hören]. | Подкасти мені зручно слухати між іншим, коли прибираю. | Подкасты мне удобно слушать фоном, когда убираю.
+auf eine Mail eingehen | Leider ist niemand richtig [auf meine Mail eingegangen]. | На жаль, ніхто не відповів по суті мого листа. | К сожалению, никто не ответил по существу моего письма.
+der Content | Sie macht lustigen [Content] über ihren Alltag im Büro. | Вона робить кумедний контент про своє офісне життя. | Она делает смешной контент о своих буднях в офисе.
+frei erfunden | Die Namen in diesem Roman sind [frei erfunden]. | Імена в цьому романі повністю вигадані. | Имена в этом романе полностью вымышлены.
+in die Irre führen | Solche Schlagzeilen sollen die Leser [in die Irre führen]. | Такі заголовки мають ввести читачів в оману. | Такие заголовки должны ввести читателей в заблуждение.
+hinweisen auf | Ich möchte Sie kurz [auf die neuen Öffnungszeiten hinweisen]. | Хочу коротко звернути вашу увагу на нові години роботи. | Хочу коротко обратить ваше внимание на новые часы работы.
+glauben an | Viele Kinder [glauben an] den Weihnachtsmann. | Багато дітей вірять у Діда Мороза. | Многие дети верят в Деда Мороза.
+auf Kosten anderer | Er macht gern Witze [auf Kosten anderer]. | Він любить жартувати за рахунок інших. | Он любит шутить за счёт других.
+der Islam | Der [Islam] kennt einen eigenen Kalender. | В ісламі є власний календар. | В исламе есть свой календарь.
+jemandem zu nahe treten | Ich wollte dir mit der Frage nicht [zu nahe treten]. | Своїм запитанням я не хотів тебе образити. | Своим вопросом я не хотел тебя задеть.
+das Jenseits | In vielen Märchen reist jemand ins [Jenseits]. | У багатьох казках хтось мандрує в потойбічний світ. | Во многих сказках кто-то отправляется в загробный мир.
+in Erfüllung gehen | Manche Wünsche brauchen Zeit, bis sie [in Erfüllung gehen]. | Деяким бажанням потрібен час, щоб здійснитися. | Некоторым желаниям нужно время, чтобы сбыться.
+Daumen drücken | Morgen habe ich Prüfung, bitte alle [Daumen drücken]! | Завтра в мене іспит, тримайте за мене кулаки! | Завтра у меня экзамен, держите за меня кулаки!
+Glück im Unglück | Nur das Rad ist kaputt, das war [Glück im Unglück]. | Зламався лише велосипед — ще пощастило. | Сломался только велосипед — ещё повезло.
+Unglück bringen | Ein zerbrochener Spiegel soll [Unglück bringen]. | Кажуть, розбите дзеркало приносить нещастя. | Говорят, разбитое зеркало приносит несчастье.
+das Christentum | Im [Christentum] ist Ostern das wichtigste Fest. | У християнстві Великдень — найважливіше свято. | В христианстве Пасха — самый важный праздник.
+die Kapelle | Oben auf dem Berg steht eine kleine [Kapelle]. | На вершині гори стоїть маленька каплиця. | На вершине горы стоит маленькая часовня.
+ins Ziel kommen | Nach fünf Stunden sind alle Läufer [ins Ziel gekommen]. | За п'ять годин усі бігуни дісталися фінішу. | Через пять часов все бегуны добрались до финиша.
+sich führen lassen | Beim Walzer muss man [sich führen lassen] können. | У вальсі треба вміти довіритися партнерові. | В вальсе нужно уметь позволять себя вести.
+an der Reihe sein | Noch zwei Leute, dann müssten wir [an der Reihe sein]. | Ще двоє людей, і має бути наша черга. | Ещё два человека, и должна быть наша очередь.
+einen Zug machen | Beim Schach darf man immer nur [einen Zug machen]. | У шахах за раз можна зробити лише один хід. | В шахматах за раз можно сделать только один ход.
+auf der Bank sitzen | Im letzten Spiel musste er leider [auf der Bank sitzen]. | В останньому матчі йому, на жаль, довелося сидіти на лаві запасних. | В последнем матче ему, к сожалению, пришлось сидеть на скамейке запасных.
+an seine Grenzen gehen | Beim Marathon muss jeder [an seine Grenzen gehen]. | На марафоні кожен викладається до межі. | На марафоне каждый выкладывается до предела.
+ins Finale kommen | Mit diesem Tor können sie [ins Finale kommen]. | Із цим голом вони можуть вийти у фінал. | С этим голом они могут выйти в финал.
+auf die Füße treten | Beim Tanzen bin ich ihr dreimal [auf die Füße getreten]. | Під час танцю я тричі наступив їй на ноги. | Во время танца я трижды наступил ей на ноги.
+gesperrt werden | Nach der roten Karte kann er für zwei Spiele [gesperrt werden]. | Після червоної картки його можуть дискваліфікувати на два матчі. | После красной карточки его могут дисквалифицировать на два матча.
+zwei linke Füße haben | Ich tanze lieber nicht, ich muss [zwei linke Füße haben]. | Краще я не танцюватиму: я, мабуть, зовсім незграбний. | Лучше я не буду танцевать: я, наверное, совсем неуклюжий.
+Olympia | Sie trainiert seit vier Jahren für [Olympia]. | Вона вже чотири роки готується до Олімпіади. | Она уже четыре года готовится к Олимпиаде.
+positiv getestet | Zwei Kollegen sind [positiv getestet] und bleiben zu Hause. | У двох колег позитивний тест, вони лишаються вдома. | У двух коллег положительный тест, они остаются дома.
+positiv getestet werden | Wer [positiv getestet wird], verliert seine Medaille. | Хто має позитивний тест на допінг, втрачає медаль. | Тот, у кого тест на допинг положительный, теряет медаль.
+Bahnen ziehen | Morgens kann man im Hallenbad in Ruhe [Bahnen ziehen]. | Зранку в басейні можна спокійно плавати доріжки. | Утром в бассейне можно спокойно плавать дорожки.
+die Fitness | Treppensteigen ist gut für die [Fitness]. | Ходити сходами корисно для фізичної форми. | Ходить по лестнице полезно для физической формы.
+Ski fahren | Im Februar wollen wir in Tirol [Ski fahren]. | У лютому ми хочемо покататися на лижах у Тіролі. | В феврале мы хотим покататься на лыжах в Тироле.
+das Ass | Mit dem letzten [Ass] hat Oma das Spiel gewonnen. | Останнім тузом бабуся виграла гру. | Последним тузом бабушка выиграла игру.
+außer Atem | Der Aufzug war kaputt, jetzt bin ich ganz [außer Atem]. | Ліфт не працював, тепер я зовсім задихався. | Лифт не работал, теперь я совсем запыхался.
+einen Rekord aufstellen | Mit 120 Torten wollen die Bäcker [einen Rekord aufstellen]. | Зі 120 тортами пекарі хочуть встановити рекорд. | Со 120 тортами пекари хотят установить рекорд.
+der Abstieg | Nach der Niederlage droht dem Verein der [Abstieg]. | Після поразки клубу загрожує виліт у нижчу лігу. | После поражения клубу грозит вылет в низшую лигу.
+sich in der Mitte treffen | Du willst 80, ich will 60, wir können [uns in der Mitte treffen]. | Ти хочеш 80, я — 60, можемо зійтися посередині. | Ты хочешь 80, я — 60, можем сойтись посередине.
+auf Nummer sicher gehen | Ich will [auf Nummer sicher gehen] und nehme den früheren Zug. | Хочу діяти напевно, тому їду ранішим потягом. | Хочу подстраховаться, поэтому еду более ранним поездом.
+hart bleiben | Beim Preis solltest du [hart bleiben]. | Щодо ціни тобі варто стояти на своєму. | В вопросе цены тебе стоит стоять на своём.
+alles auf eine Karte setzen | Sie hat gekündigt und will jetzt [alles auf eine Karte setzen]. | Вона звільнилася й хоче тепер поставити все на одну карту. | Она уволилась и хочет теперь поставить всё на одну карту.
+an Wert verlieren | Ein neues Auto kann im ersten Jahr stark [an Wert verlieren]. | Нове авто за перший рік може сильно втратити в ціні. | Новая машина за первый год может сильно потерять в цене.
+in Anspruch nehmen | Diese Beratung können Sie kostenlos [in Anspruch nehmen]. | Цією консультацією ви можете скористатися безкоштовно. | Этой консультацией вы можете воспользоваться бесплатно.
+den Betrieb übernehmen | Die Tochter soll bald [den Betrieb übernehmen]. | Незабаром підприємство має перейти до доньки. | Скоро предприятие должна принять дочь.
+ein gutes Geschäft machen | Auf dem Flohmarkt kann man [ein gutes Geschäft machen]. | На блошиному ринку можна вигідно щось купити чи продати. | На блошином рынке можно совершить выгодную сделку.
+über die Runden kommen | Mit einem Gehalt kann die Familie kaum [über die Runden kommen]. | На одну зарплату родина ледве зводить кінці з кінцями. | На одну зарплату семья едва сводит концы с концами.
+Schulden machen | Für den Urlaub würde ich nie [Schulden machen]. | Заради відпустки я нізащо не ліз би в борги. | Ради отпуска я ни за что не влез бы в долги.
+den Überblick verlieren | Bei so vielen Passwörtern kann man leicht [den Überblick verlieren]. | Коли паролів стільки, легко заплутатися. | Когда паролей столько, легко запутаться.
+in dritter Generation | Das Café wird schon [in dritter Generation] geführt. | Цим кафе керує вже третє покоління родини. | Этим кафе управляет уже третье поколение семьи.
+über seine Verhältnisse leben | Wer lange [über seine Verhältnisse lebt], bekommt Probleme. | Хто довго живе не по кишені, матиме проблеми. | Кто долго живёт не по средствам, получит проблемы.
+knapp bei Kasse sein | Kannst du zahlen? Ich dürfte diesen Monat [knapp bei Kasse sein]. | Можеш заплатити? Цього місяця я, мабуть, буду на мілині. | Можешь заплатить? В этом месяце я, наверное, буду на мели.
+Gewinn erzielen | Im dritten Jahr konnte die Firma endlich [Gewinn erzielen]. | На третій рік фірма нарешті змогла отримати прибуток. | На третий год фирма наконец смогла получить прибыль.
+etwas springen lassen | Zum Jubiläum könnte der Chef ruhig [etwas springen lassen]. | На ювілей керівник міг би й розщедритися. | К юбилею начальник мог бы и раскошелиться.
+ins Auge springen | Das rote Plakat soll sofort [ins Auge springen]. | Червоний плакат має одразу впадати в око. | Красный плакат должен сразу бросаться в глаза.
+das Pop-up | Klick das [Pop-up] einfach weg. | Просто закрий це спливне вікно. | Просто закрой это всплывающее окно.
+Verluste in Kauf nehmen | Am Anfang muss man oft [Verluste in Kauf nehmen]. | На початку часто доводиться миритися зі збитками. | Вначале часто приходится мириться с убытками.
+der DAX | Der [DAX] ist heute leicht gestiegen. | Індекс DAX сьогодні трохи зріс. | Индекс DAX сегодня немного вырос.
+pleite sein | Nach dem Umzug dürfte ich erst mal [pleite sein]. | Після переїзду я, мабуть, певний час буду без грошей. | После переезда я, наверное, какое-то время буду без денег.
+Geld anlegen | Sie möchte ihr [Geld anlegen], aber ohne großes Risiko. | Вона хоче вкласти гроші, але без великого ризику. | Она хочет вложить деньги, но без большого риска.
+die Null-Prozent-Finanzierung | Den Kühlschrank gibt es mit [Null-Prozent-Finanzierung]. | Холодильник можна взяти в розстрочку без відсотків. | Холодильник можно взять в рассрочку без процентов.
+im Minus sein | Mein Konto müsste schon wieder [im Minus sein]. | Мій рахунок, мабуть, знову в мінусі. | Мой счёт, наверное, снова в минусе.
+eine Runde ausgeben | Er hat Geburtstag und will [eine Runde ausgeben]. | У нього день народження, і він хоче всіх пригостити. | У него день рождения, и он хочет всех угостить.
+werben für | Bekannte Sportler [werben für] diese Schuhe. | Відомі спортсмени рекламують це взуття. | Известные спортсмены рекламируют эту обувь.
+der Anleger | Viele [Anleger] verkaufen gerade ihre Aktien. | Багато інвесторів зараз продають свої акції. | Многие инвесторы сейчас продают свои акции.
+übers Ohr hauen | Lass dich beim Gebrauchtwagen nicht [übers Ohr hauen]! | Не дай себе обдурити, коли купуєш вживане авто! | Не дай себя обмануть при покупке подержанной машины!
+Luft nach oben haben | Drei von fünf Punkten, er dürfte noch [Luft nach oben haben]. | Три бали з п'яти — йому ще є куди рости. | Три балла из пяти — ему ещё есть куда расти.
+auf den Punkt bringen | Sie kann schwierige Themen gut [auf den Punkt bringen]. | Вона вміє чітко сформулювати суть складних тем. | Она умеет чётко сформулировать суть сложных тем.
+auf den Punkt kommen | Wir haben nur zehn Minuten, bitte [auf den Punkt kommen]. | Маємо лише десять хвилин, прошу перейти до суті. | У нас всего десять минут, прошу перейти к сути.
+ins Wort fallen | Entschuldigung, ich wollte Ihnen nicht [ins Wort fallen]. | Вибачте, я не хотіла вас перебивати. | Извините, я не хотела вас перебивать.
+eine Zahl nennen | Beim Gehalt sollte man zuerst nicht selbst [eine Zahl nennen]. | У розмові про зарплату краще не називати суму першим. | В разговоре о зарплате лучше не называть сумму первым.
+sich gut verkaufen | Im Vorstellungsgespräch muss man [sich gut verkaufen]. | На співбесіді треба вигідно себе подати. | На собеседовании нужно выгодно себя подать.
+sich unter Wert verkaufen | Mit deiner Erfahrung darfst du [dich nicht unter Wert verkaufen]. | З твоїм досвідом не можна продавати себе задешево. | С твоим опытом нельзя продавать себя задёшево.
+schwarze Zahlen schreiben | Seit dem Sommer kann der Laden [schwarze Zahlen schreiben]. | З літа крамниця працює з прибутком. | С лета магазин работает с прибылью.
+sein eigener Chef sein | Als Selbstständige wollte sie [ihr eigener Chef sein]. | Відкривши власну справу, вона хотіла бути сама собі начальницею. | Открыв своё дело, она хотела быть сама себе начальницей.
+unter Beweis stellen | In der Probezeit kann er sein Können [unter Beweis stellen]. | На випробувальному терміні він може довести, що вміє. | На испытательном сроке он может доказать, что умеет.
+die Ich-Botschaft | Statt „Du nervst“ sag lieber eine [Ich-Botschaft]. | Замість «Ти дратуєш» краще скажи я-висловлювання. | Вместо «Ты раздражаешь» лучше скажи я-высказывание.
+kurz Bescheid geben | Könntest du mir [kurz Bescheid geben], wenn du da bist? | Можеш коротко написати мені, коли будеш на місці? | Можешь коротко сообщить мне, когда будешь на месте?
+in ein Loch fallen | Nach dem letzten Arbeitstag ist er erst einmal [in ein Loch gefallen]. | Після останнього робочого дня його спершу накрила порожнеча. | После последнего рабочего дня его сначала накрыла пустота.
+Fuß fassen | In der neuen Stadt konnte sie schnell [Fuß fassen]. | У новому місті вона швидко закріпилася. | В новом городе она быстро закрепилась.
+leer ausgehen | Wer zu spät kommt, kann [leer ausgehen]. | Хто запізниться, може лишитися ні з чим. | Кто опоздает, может остаться ни с чем.
+mehr Gehalt fordern | Nach zwei Jahren will sie [mehr Gehalt fordern]. | Після двох років вона хоче вимагати більшої зарплати. | После двух лет она хочет требовать большей зарплаты.
+sich angegriffen fühlen | Du musst [dich nicht angegriffen fühlen], es war nur ein Tipp. | Не сприймай це як напад, це була лише порада. | Не принимай это как нападение, это был просто совет.
+das Portal | Die Rechnung finden Sie im [Portal] unter „Dokumente“. | Рахунок ви знайдете на порталі в розділі «Документи». | Счёт вы найдёте на портале в разделе «Документы».
+sich im Guten trennen | Die beiden konnten [sich im Guten trennen]. | Ці двоє змогли розійтися по-доброму. | Эти двое смогли расстаться по-хорошему.
+der Springer | Als [Springer] arbeitet er jede Woche in einer anderen Filiale. | Як працівник на заміну він щотижня працює в іншій філії. | Как подменный сотрудник он каждую неделю работает в другом филиале.
+unsicher wirken | Wer leise spricht, kann schnell [unsicher wirken]. | Хто говорить тихо, може здатися невпевненим. | Кто говорит тихо, может показаться неуверенным.
+ins kalte Wasser springen | Ohne Einarbeitung musste ich gleich [ins kalte Wasser springen]. | Без жодної підготовки мені довелося одразу кинутися у вир із головою. | Без всякой подготовки мне пришлось сразу броситься в омут с головой.
+die Agenda | Der dritte Punkt auf der [Agenda] ist das Budget. | Третій пункт порядку денного — бюджет. | Третий пункт повестки дня — бюджет.
+Feedback geben | Können Sie mir bis morgen [Feedback geben]? | Можете дати мені зворотний зв'язок до завтра? | Можете дать мне обратную связь до завтра?
+zwischen den Zeilen lesen | Bei Arbeitszeugnissen muss man [zwischen den Zeilen lesen]. | У характеристиках із роботи треба читати між рядків. | В характеристиках с работы нужно читать между строк.
+den Faden verlieren | Das Handy hat geklingelt, und ich habe [den Faden verloren]. | Задзвонив телефон, і я втратив нитку розмови. | Зазвонил телефон, и я потерял нить разговора.
+Rechnungen schreiben | Freitags muss ich immer [Rechnungen schreiben]. | Щоп'ятниці мені треба виписувати рахунки. | По пятницам мне нужно выписывать счета.
+befördert werden | Nächstes Jahr könnte sie [befördert werden]. | Наступного року вона може отримати підвищення. | В следующем году она может получить повышение.
+unter den Teppich kehren | Diesen Fehler dürfen wir nicht [unter den Teppich kehren]. | Цю помилку не можна замітати під килим. | Эту ошибку нельзя заметать под ковёр.
+sich neu orientieren | Mit vierzig wollte er [sich neu orientieren]. | У сорок він захотів змінити напрям. | В сорок он захотел сменить направление.
+staatlich anerkannt | Dieser Abschluss ist [staatlich anerkannt]. | Цей диплом визнаний державою. | Этот диплом признан государством.
+gekündigt werden | In der Probezeit kann einem schnell [gekündigt werden]. | На випробувальному терміні можуть швидко звільнити. | На испытательном сроке могут быстро уволить.
+Platz schaffen | Wir müssen im Keller [Platz schaffen] für die Fahrräder. | Треба звільнити в підвалі місце для велосипедів. | Нужно освободить в подвале место для велосипедов.
+verlassen werden | Niemand möchte gern [verlassen werden]. | Ніхто не хоче бути покинутим. | Никто не хочет быть брошенным.
+eine Familie gründen | Die beiden möchten bald [eine Familie gründen]. | Вони хочуть незабаром створити сім'ю. | Они хотят вскоре создать семью.
+an die Grenzen kommen | Mit drei kleinen Kindern kann man [an die Grenzen kommen]. | З трьома маленькими дітьми можна дійти до межі сил. | С тремя маленькими детьми можно дойти до предела сил.
+jemanden in Schutz nehmen | Die Oma muss ihren Enkel immer [in Schutz nehmen]. | Бабуся завжди заступається за онука. | Бабушка всегда заступается за внука.
+um Rat fragen | Bei Steuern würde ich eine Expertin [um Rat fragen]. | Щодо податків я запитав би поради у фахівчині. | По налогам я спросил бы совета у специалиста.
+von früher erzählen | Abends kann Opa stundenlang [von früher erzählen]. | Вечорами дідусь може годинами розповідати про давні часи. | Вечерами дедушка может часами рассказывать о прежних временах.
+am Boden zerstört | Nach der Absage war er [am Boden zerstört]. | Після відмови він був геть розбитий. | После отказа он был совершенно раздавлен.
+auf Abstand gehen | Nach dem Streit wollte sie erst mal [auf Abstand gehen]. | Після сварки вона вирішила поки триматися на відстані. | После ссоры она решила пока держаться на расстоянии.
+sich gebraucht fühlen | Im Verein kann er [sich gebraucht fühlen]. | У клубі він почувається потрібним. | В клубе он чувствует себя нужным.
+unter einem Dach | Drei Generationen leben hier [unter einem Dach]. | Тут під одним дахом живуть три покоління. | Здесь под одной крышей живут три поколения.
+sich ausgeschlossen fühlen | Ohne Sprachkenntnisse kann man [sich ausgeschlossen fühlen]. | Без знання мови можна почуватися зайвим. | Без знания языка можно чувствовать себя лишним.
+jemandem zur Last fallen | Ich möchte euch wirklich nicht [zur Last fallen]. | Я справді не хочу бути вам тягарем. | Я правда не хочу быть вам в тягость.
+auf Hilfe angewiesen | Seit dem Unfall ist sie [auf Hilfe angewiesen]. | Після аварії вона залежить від чужої допомоги. | После аварии она зависит от чужой помощи.
+Vertrauen aufbauen | Im neuen Team muss man erst [Vertrauen aufbauen]. | У новій команді спершу треба вибудувати довіру. | В новой команде сначала нужно выстроить доверие.
+schwanger werden | Sie möchte im nächsten Jahr [schwanger werden]. | Вона хоче завагітніти наступного року. | Она хочет забеременеть в следующем году.
+geistig fit | Mit Kreuzworträtseln hält sich Oma [geistig fit]. | Кросворди допомагають бабусі зберігати ясний розум. | Кроссворды помогают бабушке сохранять ясный ум.
+stillen | Sie [stillt] ihr Baby alle drei Stunden. | Вона годує немовля грудьми кожні три години. | Она кормит малыша грудью каждые три часа.
+jemandem einen Korb geben | Er hat sie eingeladen, aber sie musste ihm [einen Korb geben]. | Він запросив її, але вона йому відмовила. | Он пригласил её, но она ему отказала.
+um die Hand anhalten | Früher musste man beim Vater [um die Hand anhalten]. | Колись руки просили в батька нареченої. | Раньше руки просили у отца невесты.
+rechts vor links | An dieser Kreuzung gilt [rechts vor links]. | На цьому перехресті перевагу має той, хто праворуч. | На этом перекрёстке преимущество у того, кто справа.
+Druck machen | Der Kunde wartet, wir müssen etwas [Druck machen]. | Клієнт чекає, треба трохи всіх поквапити. | Клиент ждёт, нужно всех немного поторопить.
+über Rot fahren | Wer [über Rot fährt], zahlt mindestens 90 Euro. | Хто проїде на червоне, заплатить щонайменше 90 євро. | Кто проедет на красный, заплатит минимум 90 евро.
+sich an den Vertrag halten | Beide Seiten müssen [sich an den Vertrag halten]. | Обидві сторони мають дотримуватися договору. | Обе стороны должны соблюдать договор.
+auf sein Recht bestehen | Bleib höflich, aber du kannst [auf dein Recht bestehen]. | Будь чемним, але ти можеш наполягати на своєму праві. | Оставайся вежливым, но ты можешь настаивать на своём праве.
+über den Tisch ziehen | Bei dem Vertrag wollte man uns [über den Tisch ziehen]. | З цим договором нас хотіли обдурити. | С этим договором нас хотели обмануть.
+vor Gericht ziehen | Wenn er nicht zahlt, wollen wir [vor Gericht ziehen]. | Якщо він не заплатить, ми подамо до суду. | Если он не заплатит, мы подадим в суд.
+einen Vergleich schließen | Statt zu streiten, haben sie [einen Vergleich geschlossen]. | Замість сперечатися вони уклали мирову угоду. | Вместо спора они заключили мировое соглашение.
+Alkohol am Steuer | Bei [Alkohol am Steuer] ist der Führerschein schnell weg. | За алкоголь за кермом швидко позбавляють прав. | За алкоголь за рулём быстро лишают прав.
+den Vertrag brechen | Wer nicht liefert, hat [den Vertrag gebrochen]. | Хто не постачає товар, той порушив договір. | Кто не поставляет товар, тот нарушил договор.
+der Online-Händler | Der [Online-Händler] muss das kaputte Gerät zurücknehmen. | Інтернет-магазин мусить прийняти зламаний прилад назад. | Интернет-магазин должен принять сломанный прибор назад.
+den Mangel melden | Sie müssen dem Vermieter [den Mangel melden]. | Ви маєте повідомити орендодавцеві про недолік. | Вы должны сообщить арендодателю о неисправности.
+in Berufung gehen | Der Anwalt will gegen das Urteil [in Berufung gehen]. | Адвокат хоче подати апеляцію на вирок. | Адвокат хочет подать апелляцию на приговор.
+unter Schock stehen | Der Fahrer muss noch [unter Schock stehen]. | Водій, мабуть, досі в шоці. | Водитель, наверное, до сих пор в шоке.
+in Begleitung | Kinder dürfen nur [in Begleitung] Erwachsener hinein. | Дітей пускають лише в супроводі дорослих. | Детей пускают только в сопровождении взрослых.
+zu Protokoll geben | Die Zeugin wollte noch etwas [zu Protokoll geben]. | Свідкиня хотіла ще дещо сказати під протокол. | Свидетельница хотела ещё кое-что сказать под протокол.
+schriftlich festhalten | Diese Absprache sollten wir [schriftlich festhalten]. | Цю домовленість варто зафіксувати письмово. | Эту договорённость стоит зафиксировать письменно.
+für den Schaden aufkommen | Die Versicherung muss [für den Schaden aufkommen]. | Збиток має відшкодувати страхова. | Ущерб должна возместить страховая.
+das Amtsgericht | Der Termin ist um neun im [Amtsgericht]. | Засідання о дев'ятій у місцевому суді. | Заседание в девять в участковом суде.
+Ansprüche geltend machen | Bis Ende März können Sie [Ansprüche geltend machen]. | Претензії можна заявити до кінця березня. | Претензии можно заявить до конца марта.
+falsch parken | Wer hier [falsch parkt], wird abgeschleppt. | Хто тут паркується з порушенням, того евакуюють. | Кто здесь паркуется с нарушением, того эвакуируют.
+einen Vertrag abschließen | Am Telefon sollte man nie [einen Vertrag abschließen]. | Телефоном ніколи не варто укладати договір. | По телефону никогда не стоит заключать договор.
+sich seiner Angst stellen | Im Flugzeug musste er [sich seiner Angst stellen]. | У літаку йому довелося подивитися своєму страху в очі. | В самолёте ему пришлось посмотреть своему страху в глаза.
+gut drauf sein | Bei der Sonne muss man doch [gut drauf sein]! | Коли таке сонце, гріх не мати гарного настрою! | Когда такое солнце, грех не быть в хорошем настроении!
