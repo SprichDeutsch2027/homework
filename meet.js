@@ -1290,7 +1290,10 @@
     if (v && v.srcObject) { v.classList.add("mt-stale"); clearTimeout(S.staleT); S.staleT = setTimeout(() => { if (!S.live && v.classList.contains("mt-stale")) { v.srcObject = null; v.classList.remove("mt-stale") } }, 12000) }
     if (S.role === "s") { S.verified = false; S.chal = ""; clearTimeout(S.verT); sendOn(false) }
     S.rCam = true; S.rMic = true; S.rPz = false; tagUpd(); relayUpd(); mateOff();
-    status(S.role === "s" ? "lost" : "waitT"); if (S.role === "t") { warn(""); sigRefresh() }   // преподаватель: ученик сейчас перезвонит — пусть звонок дойдёт
+    status(S.role === "s" ? "lost" : "waitT"); if (S.role === "t") { warn(""); if (why !== "close" || !openPeers().length) sigRefresh() }   // преподаватель: ученик сейчас перезвонит — пусть звонок дойдёт
+    /* 2026-12-25 (контроль связи 25.12: 28 из 32 перезвонов ученика за 24–25.12 — первые 1–3 звонка без ответа (dl f = n − 1), без ответа сразу — 3 из 32;
+       у преподавателя такой обрыв — cause close при rxs 0–0,5 с: знакомство у него живо, а sigRefresh как раз пересоединяет его, когда приходит звонок ученика).
+       При close и открытом знакомстве — не пересоединять; при остальных причинах и без знакомства — как раньше. Откат: вернуть «sigRefresh()» без условия. */
     if (S.role === "s") { clearTimeout(S.dialT); if (fast === true) dial(); else S.dialT = setTimeout(dial, 1500) }
   }
   function play(v) { const p = v.play(); if (p && p.catch) p.catch(() => soundBtn(v)) }
