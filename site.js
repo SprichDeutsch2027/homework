@@ -4009,7 +4009,7 @@
   /* 14.12: тест домашнего задания — тоже в круге (по одному заданию; «Перед началом» и «Отправить» — свои карточки) */
   /* 23.12: удобства теста (hwx.js): ответы не пропадают, «что осталось» перед отправкой, ä ö ü ß — до круга, чтобы play.js мерил уже восстановленные ответы */
   /* 24.12: mind.js — «Вгадай!», «Три дублі», «Вухо», «сомневаюсь», «Золоті шви» (уроки и тесты с датой от 25.12). В тесте — раньше hwx.js: ответы 2.2 сначала выбирают, потом проверяют */
-  if ((where().key === "test" || where().key === "lpart") && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mind.js?v=5"; s.async = false; document.body.appendChild(s) }
+  if ((where().key === "test" || where().key === "lpart") && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mind.js?v=6"; s.async = false; document.body.appendChild(s) }
   /* 24.12: 🏮 brain.js — одна память на весь сайт: тест ДЗ, «Читай далі», темы → память слов; «Стежка дня» ведёт дальше */
   if (!EMBED && !IN_MEET && !window.SdBrain && (/^(test|naht|talk|lesen)$/.test(where().key || "") || /\/words\//.test(location.pathname))) { const s = document.createElement("script"); s.src = BASE + "brain.js?v=3"; s.async = false; document.body.appendChild(s) }
   if (where().key === "test" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "hwx.js?v=4"; s.async = false; document.body.appendChild(s) }
@@ -4018,7 +4018,7 @@
   function gmLoad() { if (window.__gmLoaded) return; window.__gmLoaded = 1;
     /* 14.12: страницу показываем, когда play.js разложил урок по карточкам и (на большом экране) собрал круг — событие gm:ring; не дольше 0,9 с после play.js */
     hold("gm"); let ringed = false; document.addEventListener("gm:ring", () => { ringed = true; rel("gm") }, { once: true });
-    ["ring.js?v=5", "play.js?v=82"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
+    ["ring.js?v=5", "play.js?v=83"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
       if (i) s.onload = s.onerror = () => { const t0 = Date.now(), R_ = document.documentElement;
         const chk = () => { if (ringed) return; const g = window.__gm;
           if (g && !g.started && Date.now() - t0 < 1500) return requestAnimationFrame(chk);      // play.js ждёт слой упражнений (ia:ready) или load

@@ -125,6 +125,8 @@
   M.sparks = sparks; const boom = e => { const r = e.getBoundingClientRect(); sparks(r.left + r.width / 2, r.top + r.height / 2) };
   const say = (w, tl) => { try { if (window.SiteSay) return window.SiteSay.say(w, { tl }); const u = new SpeechSynthesisUtterance(w); u.lang = tl === "en" ? "en-US" : "de-DE"; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u) } catch (e) { } };
   M.say = say;
+  /* 25.12: на кнопках «Вгадай!» — только слово, без транскрипции и справки («run late /rʌn leɪt/ (run – ran – run)» → «run late»); состояние (data-w) — прежнее */
+  const word = w => w.replace(/\s+\/\S[^\/]*\/.*$/, "").replace(/\s*\([^)]*\)/g, "").trim() || w;
 
   /* ================= урок ================= */
   const slug = (path.match(/\/lessons\/([^/]+)\//) || [])[1] || "", part = (path.match(/part\d/) || [""])[0], isL = !!slug && !!part, tl = /^(en|be)\d/i.test(slug) ? "en" : "de";
@@ -134,8 +136,9 @@
   const V = [];                                     // виджеты: {ex, node, show(): bool, draw()}
   function place() { const R = window.sdRing; V.forEach(v => { const on = v.show(), ring = !!(R && R.on), vis = on && (ring ? R.card === v.ex : true); if (v.vis) v.vis(vis); if (!vis) { if (v.node.isConnected) v.node.remove(); if (v.hide) v.hide(on); return }
       if (v.hide) v.hide(true); v.node.classList.toggle("ring", ring); v.node.classList.toggle("flow", !ring);
-      if (ring) { if (v.node.parentNode !== document.body) document.body.appendChild(v.node); const d = Math.floor(Math.min(R.R, R.Rx || R.R) * 2 - 8); Object.assign(v.node.style, { left: R.cx + "px", top: R.cy + "px", width: d + "px", height: d + "px" }); const b = v.node.firstElementChild; if (b) { b.style.zoom = 1; const k = Math.min(1.25, d * .7 / Math.max(b.offsetWidth, 1) * 1.12, d * .76 / Math.max(b.offsetHeight, 1)); b.style.zoom = k.toFixed(3) } }
-      else if (!v.node.isConnected || v.node.parentNode === document.body) { ["left", "top", "width", "height"].forEach(x => { v.node.style[x] = "" }); if (v.node.firstElementChild) v.node.firstElementChild.style.zoom = ""; v.at().before(v.node) } }) }
+      if (ring) { if (v.node.parentNode !== document.body) document.body.appendChild(v.node); const d = Math.floor(Math.min(R.R, R.Rx || R.R) * 2 - 8); const vt = R.vin && R.top > 0 ? Math.max(0, Math.round(R.top + 8 - (R.cy - d / 2))) : 0;      /* 25.12: окна видео внутри круга — виджет стоит под ними */
+        Object.assign(v.node.style, { left: R.cx + "px", top: R.cy + "px", width: d + "px", height: d + "px", paddingTop: vt ? vt + "px" : "", paddingBottom: vt ? Math.round(d * .07) + "px" : "" }); const b = v.node.firstElementChild; if (b) { b.style.zoom = 1; const k = Math.min(1.25, d * .7 / Math.max(b.offsetWidth, 1) * 1.12, (vt ? Math.min(d * .76, Math.max(d * .3, d * .92 - vt)) : d * .76) / Math.max(b.offsetHeight, 1)); b.style.zoom = k.toFixed(3) } }
+      else if (!v.node.isConnected || v.node.parentNode === document.body) { ["left", "top", "width", "height", "paddingTop", "paddingBottom"].forEach(x => { v.node.style[x] = "" }); if (v.node.firstElementChild) v.node.firstElementChild.style.zoom = ""; v.at().before(v.node) } }) }
   const draw = v => { v.draw(); place() };
 
   /* ---------- 1. Вгадай! ---------- */
@@ -151,11 +154,11 @@
         if (i >= 5) { const ok = g.a.filter((a, k) => a === five[k].w).length;
           node.innerHTML = `<div class="mi-b"><div class="mi-fan">${five.map((x, k) => pic(x, " o" + (g.a[k] === x.w ? "" : " no"), `--r:${(k - 2) * 15}deg;--d:${(k * .09).toFixed(2)}s`)).join("")}</div><p class="mi-h">${ok ? t.gend(ok) : t.gend0}</p><p class="mi-s">${t.gsub}</p><button type="button" class="mi-btn" data-x>${t.go}</button></div>`; if (shown !== 5) { shown = 5; setTimeout(() => node.isConnected && boom(node), 350) } }
         else { const x = five[i], a = g.a[i], o = a != null;
-          if (shown !== i || !node.querySelector(".mi-ch")) { shown = i; node.innerHTML = `<div class="mi-b"><div class="mi-lamps">${five.map((y, k) => `<i class="${k < i ? (g.a[k] === y.w ? "yes" : "nop") : k === i ? "now" : ""}"></i>`).join("")}</div><p class="mi-h">${t.g}</p>${pic(x)}<div class="mi-ch" lang="${tl}">${sets[i].map(y => `<button type="button" data-w="${esc(y.w)}">${esc(y.w)}</button>`).join("")}</div><div class="mi-tr"></div><button type="button" class="mi-x" data-x>${t.skip}</button></div>` }
+          if (shown !== i || !node.querySelector(".mi-ch")) { shown = i; node.innerHTML = `<div class="mi-b"><div class="mi-lamps">${five.map((y, k) => `<i class="${k < i ? (g.a[k] === y.w ? "yes" : "nop") : k === i ? "now" : ""}"></i>`).join("")}</div><p class="mi-h">${t.g}</p>${pic(x)}<div class="mi-ch" lang="${tl}">${sets[i].map(y => `<button type="button" data-w="${esc(y.w)}">${esc(word(y.w))}</button>`).join("")}</div><div class="mi-tr"></div><button type="button" class="mi-x" data-x>${t.skip}</button></div>` }
           if (o) { node.querySelector(".mi-pic").classList.add("o"); QA(".mi-ch button", node).forEach(b => { b.disabled = true; b.className = b.dataset.w === x.w ? "yes" : b.dataset.w === a ? "nop" : "z" }); const r = node.querySelector(".mi-tr"); r.textContent = x.tr; r.classList.add("o"); const l = node.querySelectorAll(".mi-lamps i")[i]; l.className = a === x.w ? "yes" : "nop";
             clearTimeout(v.tm); v.tm = setTimeout(() => { if (G().n === i) { G().n = i + 1; keep(true); draw(v) } }, a === x.w ? 2100 : 3000) } } } };
     node.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const g = G(); if (b.dataset.x !== undefined) { g.x = 1; clearTimeout(v.tm); keep(); place(); dispatchEvent(new Event("resize")); return }
-      if (b.dataset.w && g.a[g.n] == null) { const x = five[g.n]; g.a[g.n] = b.dataset.w; keep(); say(x.w, tl); if (b.dataset.w === x.w) boom(b); draw(v) } });
+      if (b.dataset.w && g.a[g.n] == null) { const x = five[g.n]; g.a[g.n] = b.dataset.w; keep(); /* 25.12: слово вслух не звучит — просьба преподавателя */ if (b.dataset.w === x.w) boom(b); draw(v) } });
     node.addEventListener("pointermove", e => { const p = node.querySelector(".mi-b>.mi-pic"); if (!p || RM) return; const r = p.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; p.style.transform = Math.abs(x) < 1.4 && Math.abs(y) < 1.4 ? `perspective(900px) rotateY(${(x * 14).toFixed(1)}deg) rotateX(${(-y * 10).toFixed(1)}deg)` : "" });
     v.k = "g"; V.push(v); draw(v);
   }

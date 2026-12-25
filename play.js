@@ -1910,7 +1910,7 @@
       const bp = `${(w >= 1 ? 0 : x0 / (1 - w) * 100).toFixed(3)}% ${(h >= 1 ? 0 : y0 / (1 - h) * 100).toFixed(3)}%`, bs = `${(100 / w).toFixed(3)}% ${(100 / h).toFixed(3)}%`;
       html += `<button type="button" class="sd-gm-fc" style="--d:${i};aspect-ratio:${ar.toFixed(3)}" aria-pressed="false" aria-label="${esc(clean(W.w))}"><span class="sd-gm-fi">` +
         `<span class="sd-gm-ff" style="background-size:${bs};background-position:${bp}"></span>` +
-        `<span class="sd-gm-fb"><b lang="de">${esc(W.w.replace(/\s*\(nur Plural\)/, ""))}</b><i>${esc(W.tr)}</i>${W.ex ? `<span lang="de">${esc(W.ex)}</span>` : ""}</span></span>` +
+        `<span class="sd-gm-fb"><b lang="de">${esc(W.w.replace(/\s*\(nur Plural\)/, "").replace(/\s+\/\S[^\/]*\//, "") /* 25.12: без транскрипции */)}</b><i>${esc(W.tr)}</i>${W.ex ? `<span lang="de">${esc(W.ex)}</span>` : ""}</span></span>` +
         `<span class="sd-gm-fcap" lang="de" aria-hidden="true">${esc(W.w.replace(/\s*\(nur Plural\)/, ""))}</span></button>`;
     }
     wrap.innerHTML = html + `</div>`;
