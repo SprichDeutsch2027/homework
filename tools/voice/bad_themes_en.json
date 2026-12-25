@@ -1,0 +1,310 @@
+[
+[
+"am",
+"Um.",
+"Um...",
+4.428,
+2.693
+],
+[
+"I learn German too.",
+"I learned German too.",
+"I learned German, too.",
+1.105,
+1.144
+],
+[
+"The address has a slash: 12/3.",
+"The address has a slash 12 thirds.",
+"The address has a slash 12 thirds.",
+1.978,
+0.619
+],
+[
+"The price range goes from one to a hundred euros.",
+"The price range goes from 1 to 100 euros.",
+"The price range goes from 1 to 100 euros.",
+1.05,
+1.06
+],
+[
+"am",
+"Um...",
+"Um.",
+4.526,
+2.98
+],
+[
+"I learn German too.",
+"I learned German too.",
+"I learned German too.",
+1.13,
+1.091
+],
+[
+"The address has a slash: 12/3.",
+"The address has a slash twelve-thirds.",
+"The address has a slash 12 thirds.",
+1.932,
+1.875
+],
+[
+"The price range goes from one to a hundred euros.",
+"The price range goes from 1 to 100 euros.",
+"The price range goes from 1 to 100 euros.",
+1.036,
+1.088
+],
+[
+"Here is some coffee.",
+"Here's some coffee.",
+"Here's some coffee.",
+1.324,
+0.125
+],
+[
+"Ah, Ö! Is that right?",
+"Ah, oh umlaut, is that right?",
+"Ah, oh, umlaut. Is that right?",
+2.276,
+2.253
+],
+[
+"He tells Mrs Koch: “finn – dot – berg – at – kino – dot – de”.",
+"He tells Mrs. Koch, Finn.Berg, at Kino.de.",
+"He tells Mrs. Koch, finn.berg at kino.de.",
+1.373,
+1.851
+],
+[
+"Here is some coffee.",
+"Here's some coffee.",
+"Here's some coffee.",
+2.087,
+0.353
+],
+[
+"Ah, Ö! Is that right?",
+"Ah, oh umlaut, is that right?",
+"ah o umlaut is that right",
+2.075,
+2.316
+],
+[
+"He tells Mrs Koch: “finn – dot – berg – at – kino – dot – de”.",
+"He tells Mrs. Coke, Finn.Berg at Kino.de.",
+"He tells Mrs. Koch, finn.berg at kino.de.",
+1.506,
+1.886
+],
+[
+"Mrs Koch misheard: P, not B!",
+"Mrs. Koch, Ms. Hurd. P. Not B.",
+"Mrs. Coke misheard. P, not B.",
+1.667,
+1.467
+],
+[
+"Mrs Koch writes: finn.berg@kino.de.",
+"Mrs. Koch writes, finn.berg at quinoe.de.",
+"Mrs. Koch writes finn.berg at kino.de.",
+1.588,
+2.224
+],
+[
+"Mrs Koch writes: finn.berg@kino.de.",
+"Mrs. Koch writes, finn.berg at quinoe.de.",
+"Mrs. Koch writes finn.berg at kino.de.",
+1.549,
+1.669
+],
+[
+"The seller is in her mid-thirties.",
+"The seller is in her mid-30s.",
+"The seller is in her mid-30s.",
+1.092,
+1.144
+],
+[
+"Hmm. OK, fifteen euros.",
+"Hmm, okay, 15 euros.",
+"Hmm, okay, 15 euros.",
+1.121,
+1.237
+],
+[
+"The seller is in her mid-thirties.",
+"The seller is in her mid 30s.",
+"The seller is in her mid-30s.",
+1.078,
+0.381
+],
+[
+"Hmm. OK, fifteen euros.",
+"Hmm. Okay. 15 euros.",
+"Hmm, okay, 15 euros.",
+1.107,
+1.195
+],
+[
+"“lea dot koch at kino dot de.”",
+"leah.coach at keno.d",
+"Leah.Koch at Kino.D.",
+2.469,
+3.044
+],
+[
+"In total, Max spends twelve euros.",
+"In total, Mac spends 12 euros.",
+"In total, Mac spends 12 euros.",
+1.052,
+1.066
+],
+[
+"My sister is in her mid-thirties.",
+"My sister is in her mid-30s.",
+"My sister is in her mid-30s.",
+1.085,
+1.141
+],
+[
+"“lea dot koch at kino dot de.”",
+"Lead out coach at Kino.D.",
+"leadotcoach at keno.d.",
+2.247,
+2.945
+],
+[
+"My sister is in her mid-thirties.",
+"My sister is in her mid-30s.",
+"My sister is in her mid-30s.",
+1.078,
+0.391
+],
+[
+"surname",
+"Sir Wayne.",
+"Sir Waym.",
+3.615,
+0.032
+],
+[
+"cents",
+"sense",
+"Sense?",
+3.171,
+2.95
+],
+[
+"I am happy.",
+"I'm happy.",
+"I'm happy.",
+1.277,
+0.217
+],
+[
+"surname",
+"Serame?",
+"Serame?",
+2.714,
+0.992
+],
+[
+"cents",
+"sense",
+"sense",
+2.95,
+3.174
+],
+[
+"Mrs Koch repeats the address: “finn dot berk …”",
+"Mrs. Koch repeats the address, Finn.Berke.",
+"Mrs. Cock repeats the address. Finn.Burke.",
+1.493,
+1.437
+],
+[
+"Twelve. That's a good offer.",
+"12. That's a good offer.",
+"12. That's a good offer.",
+1.388,
+1.388
+],
+[
+"siblings",
+"Siblims",
+"Siblems",
+2.718,
+0.0
+],
+[
+"Mrs Koch repeats the address: “finn dot berk …”",
+"Mrs. Koch repeats the address, finn.berck.",
+"Mrs. Koch repeats the address finn.burke.",
+1.271,
+1.444
+],
+[
+"I am Danya.",
+"I am Dania.",
+"I am Dania.",
+1.591,
+1.78
+],
+[
+"a",
+"Uh...",
+"Uh...",
+8.35,
+0.0
+],
+[
+"on Monday, on 3 May",
+"On Monday, on 3rd May.",
+"On Monday, on 3rd May.",
+1.661,
+1.613
+],
+[
+"on Monday, on 3 May",
+"On Monday, on the 30 May.",
+"on Monday on the 30 May.",
+2.263,
+1.811
+],
+[
+"0-1-7-1… Is that right?",
+"Oh no, 171, is that right?",
+"Oh no, 171, is that right?",
+3.401,
+1.344
+],
+[
+"The password needs a special character: # or %.",
+"The password needs a special character or percent.",
+"The password needs a special character or percent.",
+1.527,
+1.544
+],
+[
+"I spell it: S – C – H – R – Ö – D – E – R.",
+"I spell it S-C-H-R-O-Oomlau, D-E-R.",
+"I spell it S-C-H-R-O-U-M-L-O-D-E-R.",
+2.083,
+2.242
+],
+[
+"The password needs a special character: # or %.",
+"The password needs a special character or percent.",
+"The password needs a special character, or percent.",
+1.537,
+1.523
+],
+[
+"I spell it: S – C – H – R – Ö – D – E – R.",
+"I spell it, S-C-H-R-O, umlaut, D-E-R.",
+"I spell it S-C-H-R-O umlaut D-E-R.",
+2.18,
+2.143
+]
+]
