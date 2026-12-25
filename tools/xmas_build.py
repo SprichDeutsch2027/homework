@@ -28,6 +28,7 @@ for tl in ("de", "en"):
             for k in lem(m.group(), j == 0 or bool(re.search(r"[.!?:„“\"«–]\s*$", s[:m.start()]))):
                 if k != head and not any(x[0] == s for x in E[k]): E[k].append([s, m.start(), len(m.group()), p[1], p[2]])
     json.dump({"w": W, "e": {k: [x[:5] for x in v[:6]] for k, v in sorted(E.items())}}, open(f"words/data/exs/xmas_{tl}.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
+    if not os.path.isdir(f"words/audio/{tl}/ex"): raise SystemExit("нет записей рядом: сначала python3 tools/audio/push.py --pull")      # 25.12: mp3 — в ветке audio
     have, seen, A, B = set(json.load(open(f"words/audio/{tl}/index.json"))), set(), [], []
     for s, out in [(s, A) for s in S] + [(w[0], B) for w in W]:
         k = vkey(s); h = cyrb53(k)

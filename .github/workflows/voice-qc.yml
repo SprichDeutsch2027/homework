@@ -26,9 +26,11 @@ jobs:
           sparse-checkout: |
             tools/voice/
             words/data/sprint/
-            words/audio/${{ matrix.tl }}/lex/
-            words/audio/${{ matrix.tl }}/f/
             words/audio/${{ matrix.tl }}/index.json
+      - name: Готовые записи (ветка audio; в main их нет с 25.12)
+        run: |
+          git fetch -q --depth=1 origin audio
+          git archive FETCH_HEAD words/audio/${{ matrix.tl }}/lex words/audio/${{ matrix.tl }}/f | tar x
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

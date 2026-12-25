@@ -4,7 +4,8 @@
 const VO = { idx: {}, a: null, tok: 0, rate: .92 };            /* .92 — чуть медленнее живой речи, как было у голоса браузера (.9) */
 const voKey = s => String(s || "").replace(/<[^>]+>/g, "").replace(/[„“”"«»]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
 /* 24.12: записи — в хранилище Cloudflare (tools/audio); адрес — audio/host.json {u}, пусто или молчит — рядом с сайтом */
-VO.host = ""; VO.hostBad = 0; VO.v5 = {}; fetch("audio/host.json").then(r => r.ok ? r.json() : null).then(j => { if (j && /^https:\/\//.test(j.u || "")) { VO.host = j.u.replace(/\/?$/, "/") + "words/"; VO.hv = j.v ? "?v=" + j.v : "" } }).catch(() => { });
+/* 25.12: копий de/en на сайте больше нет; запасной путь — ветка audio на GitHub (host.json {b}) */
+VO.host = ""; VO.bk = ""; VO.hostBad = 0; VO.v5 = {}; fetch("audio/host.json").then(r => r.ok ? r.json() : null).then(j => { if (j && /^https:\/\//.test(j.u || "")) { VO.host = j.u.replace(/\/?$/, "/") + "words/"; VO.hv = j.v ? "?v=" + j.v : ""; if (/^https:\/\//.test(j.b || "")) VO.bk = j.b.replace(/\/?$/, "/") + "words/" } }).catch(() => { });
 function voLoad(tl) {
   if (!tl || tl in VO.idx) return; VO.idx[tl] = null; fetch(`audio/${tl}/v5.json`).then(r => r.ok ? r.json() : []).then(j => { VO.v5[tl] = new Set(j) }).catch(() => { });      // новый голос — без замедления
   fetch(`audio/${tl}/index.json`).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => { VO.idx[tl] = j || {} });
@@ -30,11 +31,11 @@ function voPlay(text, tl, g, rate, onend, fb) {
   let url = id ? `audio/${tl}/${g === "m" ? "m" : "f"}/${id}.mp3` : null, lex = false;
   if (!url) { if (!k || k.length > 40 || k.split(" ").length > 3 || /[0-9]/.test(k) || VO.miss.has(tl + k)) return false;
     url = `audio/${tl}/lex/${voH(k)}.mp3`; lex = true }
-  shush(); let far = VO.host && VO.hostBad < 3 ? VO.host + url + (VO.hv || "") : ""; const tok = VO.tok, a = new Audio(far || url); VO.a = a;
+  shush(); let far = VO.host && VO.hostBad < 3 ? VO.host + url + (VO.hv || "") : ""; const tok = VO.tok, loc = VO.bk + url, a = new Audio(far || loc); VO.a = a;
   try { a.preservesPitch = true; a.playbackRate = (rate || 1) * (VO.nv.test(url) ? 1 : VO.rate); if ((VO.v5[tl] || new Set()).has(url.slice(7 + tl.length, -4))) a.playbackRate = rate || 1 } catch (e) { }
-  let done = false, started = false; const fin = () => { if (done) return; done = true; if (tok === VO.tok) { VO.a = null; if (onend) onend() } };
-  a.onplaying = () => { started = true; if (far) VO.hostBad = 0 };
-  const near = () => { if (!far || started || done || tok !== VO.tok) return false; far = ""; VO.hostBad++; const pr = a.playbackRate; a.src = url; try { a.playbackRate = pr } catch (e) { } const q = a.play(); if (q && q.catch) q.catch(e => { if (e && e.name !== "AbortError" && !lex && !a.error) fin() }); return true };
+  let done = false, started = false, sw = false; const fin = () => { if (done) return; done = true; if (tok === VO.tok) { VO.a = null; if (onend) onend() } };
+  a.onplaying = () => { started = true; if (far) VO.hostBad = 0; else if (sw) { sw = false; VO.hostBad++ } };
+  const near = () => { if (!far || started || done || tok !== VO.tok) return false; far = ""; sw = true; const pr = a.playbackRate; a.src = loc; try { a.playbackRate = pr } catch (e) { } const q = a.play(); if (q && q.catch) q.catch(e => { if (e && e.name !== "AbortError" && !lex && !a.error) fin() }); return true };
   a.onended = fin;
   /* без сети (приложение офлайн, §64) запись не скачать — говорит голос браузера, а не тишина */
   a.onerror = () => { if (near()) return; if ((lex || navigator.onLine === false) && !started) { if (lex) { VO.miss.add(tl + k) } if (!done && tok === VO.tok) { done = true; VO.a = null; if (fb) fb(); else if (onend) onend() } } else fin() };

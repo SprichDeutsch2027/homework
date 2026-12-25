@@ -27,7 +27,7 @@ ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 K = os.path.abspath(ARGS[0] if ARGS else os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 DATA, CLIPS, AUDIO, MODEL, REP = (os.path.join(K, d) for d in ("data", "clips", "audio", "model", "reports"))
 CACHE = os.path.join(K, "pron"); os.makedirs(os.path.join(CACHE, "ref"), exist_ok=True)
-CFG = {"pron_model": "facebook/wav2vec2-xlsr-53-espeak-cv-ft", "site": "https://sprichdeutsch2027.github.io/homework/", "stimme_audio": ""}
+CFG = {"pron_model": "facebook/wav2vec2-xlsr-53-espeak-cv-ft", "site": "https://sprichdeutsch2027.github.io/homework/", "audio": "https://sprich-audio.crwtg8whw4.workers.dev/", "stimme_audio": ""}
 try: CFG.update(json.load(open(os.path.join(K, "kern.json"))))
 except Exception: pass
 def opt(name, d):
@@ -195,7 +195,7 @@ def ipa_ref(l, w):
 def audio_ref(P, store, l, w, rel):
     k = f"{l}|{w}"
     if k in store: return store[k]
-    h = cyrb53(w); p = fetch(CFG["site"] + rel.format(l=l, h=h), os.path.join(CACHE, "ref" if store is SITE else "stimme", l, h + ".mp3"))
+    h = cyrb53(w); p = fetch((CFG["audio"] if store is SITE else CFG["site"]) + rel.format(l=l, h=h), os.path.join(CACHE, "ref" if store is SITE else "stimme", l, h + ".mp3"))
     store[k] = (P(decode(p), l) or None) if p else None
     return store[k]
 def site_ref(P, l, w): return audio_ref(P, SITE, l, w, "words/audio/{l}/lex/{h}.mp3")

@@ -3,3 +3,13 @@ tools/reader/auto_de.tsv
 tools/reader/auto_en.tsv
 tools/reader/auto_*.part.tsv
 words/_gallery.html
+
+# озвучка — в ветке audio (tools/audio)
+/words/audio/de/f/
+/words/audio/de/m/
+/words/audio/de/lex/
+/words/audio/de/ex/
+/words/audio/en/f/
+/words/audio/en/m/
+/words/audio/en/lex/
+/words/audio/en/ex/

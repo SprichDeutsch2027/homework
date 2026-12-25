@@ -1,6 +1,6 @@
 # Озвучка слов словаря Чтива (A1–B2) нейросетевым голосом Pocket TTS — для «Моих слов» (корзинка сайта) и Чтива.
 # Запуск: вкладка Actions → «Озвучка словаря» → Run workflow, или любое изменение tools/voice/lex_run.txt.
-# 22 машины параллельно пишут свою часть слов (tools/voice/lex.py), последняя собирает всё и делает один коммит.
+# 22 машины параллельно пишут свою часть слов (tools/voice/lex.py), последняя собирает всё и кладёт в ветку audio (25.12: в main записей больше нет, сайт играет из Cloudflare R2).
 # Уже записанные слова пропускаются — повторный запуск дописывает только новое.
 name: Озвучка словаря
 on:
@@ -56,7 +56,10 @@ jobs:
             tools/voice/
             words/data/read/${{ matrix.tl }}.json
             words/audio/${{ matrix.tl }}/index.json
-            words/audio/${{ matrix.tl }}/lex/
+      - name: Готовые записи (ветка audio; в main их нет с 25.12)
+        run: |
+          git fetch -q --depth=1 origin audio
+          git archive FETCH_HEAD words/audio/${{ matrix.tl }}/lex | tar x
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -101,9 +104,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add words/audio/de/lex words/audio/en/lex
-          if git diff --cached --quiet; then echo "нового нет"; exit 0; fi
-          echo "новых записей: $(git diff --cached --name-only | wc -l)"
-          git commit -q -m "Озвучка словаря: слова A1–B2 голосом Pocket TTS (tools/voice/lex.py)"
+          python3 tools/audio/push.py --push | tee /tmp/p.txt      # записи → ветка audio, новая версия → host.json
+          grep -q отправлено /tmp/p.txt || exit 0
+          V=$(jq -r .v words/audio/host.json); U=$(jq -r .u words/audio/host.json)
+          for i in $(seq 1 40); do [ "$(curl -sS "$U" | jq -r .v)" = "$V" ] && break; sleep 20; done      # воркер увидел версию — тогда и сайт (иначе браузер запомнит старое)
+          git add words/audio/host.json
+          git commit -q -m "Озвучка словаря: новые слова (ветка audio, v$V)"
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i*10)); done
           exit 1

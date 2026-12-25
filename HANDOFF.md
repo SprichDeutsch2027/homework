@@ -3554,3 +3554,11 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
 - Проверка каждой записи (Whisper small/turbo, «услышано точно», без цифр): DE 4001 → 4225 из 4701, EN 3550 → 3597 из 3971. Подробно — HANDOFF ветки `voice-check`, раздел «25.12.2026 (утро, запуск 09:20)».
 - Папки `f` и `m` играют без замедления: `NV` в `say.js?v=6`, `VO.nv` в `words/voice.js?v=9` (`g3_publish.py rate`). Следующие очереди — `f,m,lex`, потом `f,m,lex,ex`.
 - Хранилище: ветка `audio` — v3 (80130d04e), `host.json` `v: 3`. Откат — `git revert` этого коммита, затем `python3 tools/audio/push.py --push` и новая версия в `host.json` (одного revert мало: сайт играет из хранилища).
+
+## 25.12.2026 (утро, 2) — ☁ Копии озвучки убраны с сайта (преподаватель: «если можно удаляй копии»)
+- Из `main` убраны 43 378 mp3 `words/audio/{de,en}/{f,m,lex,ex}` (−371 МБ). Перед удалением: каждая есть в ветке `audio`, содержимое совпадает байт в байт (v3). Остались `index.json`, `ex.json`, `v5.json`, `host.json`, `pairs/`.
+- **Нужны записи скриптам — `python3 tools/audio/push.py --pull`** (после `git pull` они пропадут из рабочей папки: это нормально, git их не видит). Новые: `words/audio/…` → `push.py --push` → дождаться версии у воркера → выложить `host.json`. mp3 в `main` не добавлять.
+- `say.js?v=7`, `words/voice.js?v=10`: запасной путь — `host.json` `b` (ветка `audio` с raw.githubusercontent.com) вместо файлов рядом с сайтом; слова без записи больше не считаются сбоем хранилища.
+- `voice-lex.yml`, `voice-qc.yml` берут готовые записи из ветки `audio`; voice-lex кладёт новые туда же. `exs.py`, `xmas_build.py` без записей рядом останавливаются с подсказкой. `kern_hear/pron.py` — эталон слова из хранилища (`audio` в CFG).
+- Проверка: `tools/audio/client_test.py chromium|webkit`. Запуски voice-lex / voice-qc после правки не проверены на GitHub.
+- Откат — `tools/audio/README.md`, последний пункт.

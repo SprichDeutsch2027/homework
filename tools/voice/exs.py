@@ -14,6 +14,7 @@ LIM = {"de": {"0": 4, "A1": 4, "A2": 3, "B1": 1}, "en": {"0": 4, "A1": 4, "A2": 
 ART = re.compile(r"^(der|die|das|to|the|an?)\s+", re.I)
 
 def mklist():
+    need()
     for tl, lim in LIM.items():
         E = {}; [E.update(json.load(open(f))) for f in glob.glob(f"{R}/words/data/exs/{tl}/*.json")]; have = json.load(open(f"{R}/words/audio/{tl}/index.json")); out, seen = [], set()
         for lv, n in lim.items():
@@ -26,6 +27,7 @@ def mklist():
         json.dump(out, open(f"{HERE}/exs_list_{tl}.json", "w"), ensure_ascii=False, separators=(",", ":")); print(tl, len(out), "предложений,", sum(len(x[1]) for x in out), "символов")
 
 def mkwords():      # слова пути A1–B1 целиком, с артиклем («der Vertrag») — у кого нет записи темы; играет и Корзинка
+    need()
     lx = {t: {f[:-4] for f in os.listdir(f"{R}/words/audio/{t}/lex")} for t in ("de", "en")}
     for tl in ("de", "en"):
         have = json.load(open(f"{R}/words/audio/{tl}/index.json")); out, seen = [], set()
@@ -38,6 +40,7 @@ def mkwords():      # слова пути A1–B1 целиком, с артик�
         json.dump(out, open(f"{HERE}/exs_list_{tl}w.json", "w"), ensure_ascii=False, separators=(",", ":")); print(tl, "слов:", len(out))
 
 def mkcore():       # 24.12: ядро B2–C1 — слова и выражения без записи (…3w) и предложения, написанные для них (…3)
+    need()
     sys.path.insert(0, f"{R}/tools"); from ex_multi import parse
     for tl, FS in (("de", ("de_5f", "de_5g")), ("en", ("en_5d",))):
         IX = json.load(open(f"{R}/words/audio/{tl}/index.json")); A = f"{R}/words/audio/{tl}/"; ok = lambda k: k in IX or any(os.path.exists(f"{A}{d}/{cyrb53(k)}.mp3") for d in ("ex", "lex")); S, W = {}, {}
@@ -65,7 +68,11 @@ def mkforms():      # 24.12: 🔥 Кузница (forge.js) — цепочка �
         L = [[cyrb53(k), x, "m" if i % 2 else "f"] for i, (k, x) in enumerate(S.items()) if cyrb53(k) not in have]
         json.dump(L, open(f"{HERE}/exs_list_{tl}4.json", "w"), ensure_ascii=False, separators=(",", ":")); print(f"{tl}4", len(L), L[:3])
 
+def need():         # 25.12: записи живут в ветке audio, в main их нет
+    if not all(os.path.isdir(f"{R}/words/audio/{t}/ex") and len(os.listdir(f"{R}/words/audio/{t}/ex")) > 1000 for t in ("de", "en")): sys.exit("нет записей рядом: сначала python3 tools/audio/push.py --pull")
+
 def index():        # words/audio/<язык>/ex.json — какие записи есть (их ищет say.js)
+    need()
     for tl in ("de", "en"):
         L = sorted(f[:-4] for f in os.listdir(f"{R}/words/audio/{tl}/ex") if f.endswith(".mp3")) if os.path.isdir(f"{R}/words/audio/{tl}/ex") else []
         json.dump(L, open(f"{R}/words/audio/{tl}/ex.json", "w"), separators=(",", ":")); print(tl, "записей:", len(L))
