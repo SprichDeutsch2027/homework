@@ -1,0 +1,312 @@
+{
+ "slug": "de97_U15_A2_2026-12-25",
+ "date": "2026-12-25",
+ "date_h": "25.12.2026",
+ "id": "de97_U15",
+ "level": "A2",
+ "title": "Feiertage: Ostern, Karneval & Tag der Einheit · урок 15",
+ "stufe": "A2",
+ "lang": "uk",
+ "sex": "m",
+ "part1": true,
+ "words": [
+  {
+   "w": "der Feiertag",
+   "f": "die Feiertage (→ feiern)",
+   "tr": "святковий вихідний день",
+   "ex": "Morgen ist ein Feiertag.",
+   "ext": "Завтра святковий вихідний.",
+   "k": "c"
+  },
+  {
+   "w": "das Osterei",
+   "f": "die Ostereier",
+   "tr": "великоднє яйце",
+   "ex": "Das Osterei ist blau und gelb.",
+   "ext": "Великоднє яйце синьо-жовте.",
+   "k": "c"
+  },
+  {
+   "w": "der Osterhase",
+   "f": "die Osterhasen",
+   "tr": "великодній заєць",
+   "ex": "Der Osterhase bringt die Eier.",
+   "ext": "Яйця приносить великодній заєць.",
+   "k": "c"
+  },
+  {
+   "w": "bemalen",
+   "f": "hat bemalt (→ malen, der Maler)",
+   "tr": "розмальовувати",
+   "ex": "Die Kinder bemalen zehn Eier.",
+   "ext": "Діти розмальовують десять яєць.",
+   "k": "c"
+  },
+  {
+   "w": "sich verkleiden",
+   "f": "hat sich verkleidet (→ die Kleidung)",
+   "tr": "перевдягатися (в костюм)",
+   "ex": "Mia verkleidet sich als Piratin.",
+   "ext": "Мія перевдягається на піратку.",
+   "k": "c"
+  },
+  {
+   "w": "die Fahne",
+   "f": "die Fahnen",
+   "tr": "прапор",
+   "ex": "Die Fahne hängt am Rathaus.",
+   "ext": "Прапор висить на ратуші.",
+   "k": "c"
+  },
+  {
+   "w": "der Karneval",
+   "f": "die Karnevale",
+   "tr": "карнавал",
+   "ex": "Der Karneval ist im Februar.",
+   "ext": "Карнавал буває в лютому.",
+   "k": "c"
+  },
+  {
+   "w": "das Fest",
+   "f": "die Feste",
+   "tr": "свято",
+   "ex": "Unser Fest beginnt um sechs.",
+   "ext": "Наше свято починається о шостій.",
+   "k": "c"
+  },
+  {
+   "w": "der Umzug",
+   "f": "die Umzüge",
+   "tr": "святкова хода",
+   "ex": "Der Umzug dauert drei Stunden.",
+   "ext": "Хода триває три години.",
+   "k": "c"
+  },
+  {
+   "w": "der Rosenmontag",
+   "f": "die Rosenmontage",
+   "tr": "Рожевий понеділок (головний день карнавалу)",
+   "ex": "Am Rosenmontag sind alle auf der Straße.",
+   "ext": "У Рожевий понеділок усі на вулиці.",
+   "k": "c"
+  },
+  {
+   "w": "die Geschichte",
+   "f": "die Geschichten",
+   "tr": "історія",
+   "ex": "Opa kennt viele Geschichten.",
+   "ext": "Дідусь знає багато історій.",
+   "k": "c"
+  },
+  {
+   "w": "stattfinden",
+   "f": "hat stattgefunden",
+   "tr": "відбуватися",
+   "ex": "Das Konzert findet am Samstag statt.",
+   "ext": "Концерт відбудеться в суботу.",
+   "k": "c"
+  },
+  {
+   "w": "bunt",
+   "tr": "різнокольоровий",
+   "ex": "Der Regenschirm ist bunt.",
+   "ext": "Парасолька різнокольорова.",
+   "k": "c"
+  },
+  {
+   "w": "geschlossen haben",
+   "tr": "бути зачиненим",
+   "ex": "Der Laden hat heute geschlossen.",
+   "ext": "Крамниця сьогодні зачинена.",
+   "k": "c"
+  },
+  {
+   "w": "das lange Wochenende",
+   "f": "die langen Wochenenden",
+   "tr": "довгі вихідні",
+   "ex": "Am langen Wochenende fahren wir weg.",
+   "ext": "На довгі вихідні ми їдемо.",
+   "k": "c"
+  },
+  {
+   "w": "das Kostüm",
+   "f": "die Kostüme",
+   "tr": "костюм (карнавальний)",
+   "ex": "Dein Kostüm ist lustig.",
+   "ext": "Твій костюм кумедний.",
+   "k": "s"
+  },
+  {
+   "w": "zuschauen",
+   "f": "hat zugeschaut",
+   "tr": "дивитися, бути глядачем",
+   "ex": "Wir schauen beim Spiel zu.",
+   "ext": "Ми дивимося гру.",
+   "k": "s"
+  },
+  {
+   "w": "fröhlich",
+   "tr": "веселий",
+   "ex": "Die Musik ist fröhlich.",
+   "ext": "Музика весела.",
+   "k": "s"
+  },
+  {
+   "w": "verstecken",
+   "f": "hat versteckt",
+   "tr": "ховати",
+   "ex": "Papa versteckt die Schokolade.",
+   "ext": "Тато ховає шоколад.",
+   "k": "s"
+  },
+  {
+   "w": "das Bundesland",
+   "f": "die Bundesländer",
+   "tr": "федеральна земля",
+   "ex": "Bayern ist ein Bundesland.",
+   "ext": "Баварія — федеральна земля.",
+   "k": "s"
+  },
+  {
+   "w": "die Tradition",
+   "f": "die Traditionen",
+   "tr": "традиція",
+   "ex": "Das ist eine alte Tradition.",
+   "ext": "Це давня традиція.",
+   "k": "s"
+  },
+  {
+   "w": "frei haben",
+   "tr": "мати вихідний",
+   "ex": "Am Montag habe ich frei.",
+   "ext": "У понеділок у мене вихідний.",
+   "k": "s"
+  },
+  {
+   "w": "das Gras",
+   "tr": "трава",
+   "ex": "Das Gras ist nass.",
+   "ext": "Трава мокра.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "der Feiertag",
+   "uk": "святковий вихідний день",
+   "ru": "праздничный выходной день"
+  },
+  {
+   "w": "das Osterei",
+   "uk": "великоднє яйце",
+   "ru": "пасхальное яйцо"
+  },
+  {
+   "w": "der Osterhase",
+   "uk": "великодній заєць",
+   "ru": "пасхальный заяц"
+  },
+  {
+   "w": "bemalen",
+   "uk": "розмальовувати",
+   "ru": "раскрашивать"
+  },
+  {
+   "w": "sich verkleiden",
+   "uk": "перевдягатися в костюм",
+   "ru": "наряжаться в костюм"
+  },
+  {
+   "w": "die Fahne",
+   "uk": "прапор",
+   "ru": "флаг"
+  },
+  {
+   "w": "der Karneval",
+   "uk": "карнавал",
+   "ru": "карнавал"
+  },
+  {
+   "w": "das Fest",
+   "uk": "свято",
+   "ru": "праздник"
+  },
+  {
+   "w": "der Umzug",
+   "uk": "святкова хода",
+   "ru": "праздничное шествие"
+  },
+  {
+   "w": "der Rosenmontag",
+   "uk": "Рожевий понеділок",
+   "ru": "Розовый понедельник"
+  },
+  {
+   "w": "die Geschichte",
+   "uk": "історія",
+   "ru": "история"
+  },
+  {
+   "w": "stattfinden",
+   "uk": "відбуватися",
+   "ru": "состояться, проходить"
+  },
+  {
+   "w": "bunt",
+   "uk": "різнокольоровий",
+   "ru": "разноцветный"
+  },
+  {
+   "w": "geschlossen haben",
+   "uk": "бути зачиненим",
+   "ru": "быть закрытым"
+  },
+  {
+   "w": "das lange Wochenende",
+   "uk": "довгі вихідні",
+   "ru": "длинные выходные"
+  },
+  {
+   "w": "das Kostüm",
+   "uk": "карнавальний костюм",
+   "ru": "карнавальный костюм"
+  },
+  {
+   "w": "zuschauen",
+   "uk": "дивитися, бути глядачем",
+   "ru": "смотреть, быть зрителем"
+  },
+  {
+   "w": "fröhlich",
+   "uk": "веселий",
+   "ru": "весёлый"
+  },
+  {
+   "w": "verstecken",
+   "uk": "ховати",
+   "ru": "прятать"
+  },
+  {
+   "w": "das Bundesland",
+   "uk": "федеральна земля",
+   "ru": "федеральная земля"
+  },
+  {
+   "w": "die Tradition",
+   "uk": "традиція",
+   "ru": "традиция"
+  },
+  {
+   "w": "frei haben",
+   "uk": "мати вихідний",
+   "ru": "иметь выходной"
+  },
+  {
+   "w": "das Gras",
+   "uk": "трава",
+   "ru": "трава"
+  }
+ ]
+}
