@@ -10,7 +10,12 @@
 "part1": true,
 "part2": true,
 "part3": true,
-"hw": "https://sprichdeutsch2027.github.io/homework/de94_U15_B1_2026-12-25.html"
+"hw": "https://sprichdeutsch2027.github.io/homework/de94_U15_B1_2026-12-25.html",
+"read": {
+"t": "Die Lampe mit der Macke",
+"a": 5,
+"v": 1
+}
 },
 {
 "slug": "de97_U15_A2_2026-12-25",
