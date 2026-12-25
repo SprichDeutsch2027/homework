@@ -1,0 +1,314 @@
+{
+ "slug": "de94_U15_B1_2026-12-25",
+ "date": "2026-12-25",
+ "date_h": "25.12.2026",
+ "id": "de94_U15",
+ "level": "B1",
+ "title": "Flohmarkt & Secondhand · урок 15",
+ "stufe": "B1",
+ "lang": "uk",
+ "sex": "m",
+ "part1": true,
+ "words": [
+  {
+   "w": "der Klapptisch",
+   "f": "die Klapptische",
+   "tr": "розкладний стіл",
+   "ex": "Der Klapptisch passt ins Auto.",
+   "ext": "Розкладний стіл поміщається в авто.",
+   "k": "c"
+  },
+  {
+   "w": "das Preisschild",
+   "f": "die Preisschilder",
+   "tr": "цінник",
+   "ex": "Wo ist das Preisschild?",
+   "ext": "Де цінник?",
+   "k": "c"
+  },
+  {
+   "w": "das Kleingeld (nur Sg.)",
+   "tr": "дрібні гроші",
+   "ex": "Ich habe kein Kleingeld.",
+   "ext": "У мене немає дрібних грошей.",
+   "k": "c"
+  },
+  {
+   "w": "die Kiste",
+   "f": "die Kisten",
+   "tr": "ящик, коробка",
+   "ex": "Die Bücher sind in der Kiste.",
+   "ext": "Книжки в ящику.",
+   "k": "c"
+  },
+  {
+   "w": "der Zustand",
+   "f": "die Zustände",
+   "tr": "стан",
+   "ex": "Das Rad ist in gutem Zustand.",
+   "ext": "Велосипед у хорошому стані.",
+   "k": "c"
+  },
+  {
+   "w": "der Kratzer",
+   "f": "die Kratzer (kratzen · zerkratzt)",
+   "tr": "подряпина",
+   "ex": "Das Handy hat einen Kratzer.",
+   "ext": "На телефоні є подряпина.",
+   "k": "c"
+  },
+  {
+   "w": "der Fleck",
+   "f": "die Flecken",
+   "tr": "пляма",
+   "ex": "Auf dem Hemd ist ein Fleck.",
+   "ext": "На сорочці пляма.",
+   "k": "c"
+  },
+  {
+   "w": "handeln um + Akk.",
+   "f": "hat gehandelt (der Händler)",
+   "tr": "торгуватися",
+   "ex": "Sie handeln um den Preis.",
+   "ext": "Вони торгуються за ціну.",
+   "k": "c"
+  },
+  {
+   "w": "runtergehen mit + Dat.",
+   "f": "ist runtergegangen",
+   "tr": "знизити ціну, поступитися",
+   "ex": "Er geht mit dem Preis runter.",
+   "ext": "Він знижує ціну.",
+   "k": "c"
+  },
+  {
+   "w": "gut erhalten",
+   "tr": "у доброму стані, добре збережений",
+   "ex": "Der Mantel ist gut erhalten.",
+   "ext": "Пальто добре збереглося.",
+   "k": "c"
+  },
+  {
+   "w": "sich lohnen",
+   "f": "hat sich gelohnt",
+   "tr": "бути вартим того, мати сенс",
+   "ex": "Der Weg lohnt sich.",
+   "ext": "Туди варто піти.",
+   "k": "c"
+  },
+  {
+   "w": "funktionieren",
+   "f": "hat funktioniert",
+   "tr": "працювати (про техніку)",
+   "ex": "Die Lampe funktioniert noch.",
+   "ext": "Лампа ще працює.",
+   "k": "c"
+  },
+  {
+   "w": "ausprobieren",
+   "f": "hat ausprobiert",
+   "tr": "випробувати, спробувати",
+   "ex": "Ich probiere die Gitarre aus.",
+   "ext": "Я пробую гітару.",
+   "k": "c"
+  },
+  {
+   "w": "aussortieren",
+   "f": "hat aussortiert",
+   "tr": "відібрати зайве, перебрати речі",
+   "ex": "Wir sortieren alte Kleidung aus.",
+   "ext": "Ми відбираємо старий одяг.",
+   "k": "c"
+  },
+  {
+   "w": "spenden",
+   "f": "hat gespendet (die Spende)",
+   "tr": "жертвувати, віддавати на благодійність",
+   "ex": "Sie spendet ihre alten Bücher.",
+   "ext": "Вона віддає свої старі книжки.",
+   "k": "c"
+  },
+  {
+   "w": "der Stand",
+   "f": "die Stände",
+   "tr": "прилавок, ятка",
+   "ex": "Unser Stand ist am Eingang.",
+   "ext": "Наш прилавок біля входу.",
+   "k": "s"
+  },
+  {
+   "w": "das Schnäppchen",
+   "f": "die Schnäppchen",
+   "tr": "вигідна покупка",
+   "ex": "Das Rad war ein Schnäppchen.",
+   "ext": "Велосипед був вигідною покупкою.",
+   "k": "s"
+  },
+  {
+   "w": "stöbern",
+   "f": "hat gestöbert",
+   "tr": "ритися, перебирати речі",
+   "ex": "Ich stöbere gern in alten Büchern.",
+   "ext": "Я люблю ритися в старих книжках.",
+   "k": "s"
+  },
+  {
+   "w": "das Einzelstück",
+   "f": "die Einzelstücke",
+   "tr": "єдиний екземпляр",
+   "ex": "Dieser Stuhl ist ein Einzelstück.",
+   "ext": "Цей стілець — єдиний екземпляр.",
+   "k": "s"
+  },
+  {
+   "w": "loswerden",
+   "f": "ist losgeworden",
+   "tr": "позбутися",
+   "ex": "Wie werde ich den Sessel los?",
+   "ext": "Як мені позбутися крісла?",
+   "k": "s"
+  },
+  {
+   "w": "neuwertig",
+   "tr": "майже новий, як новий",
+   "ex": "Das Handy ist neuwertig.",
+   "ext": "Телефон як новий.",
+   "k": "s"
+  },
+  {
+   "w": "der Altkleidercontainer",
+   "f": "die Altkleidercontainer",
+   "tr": "контейнер для старого одягу",
+   "ex": "Die Jacke kommt in den Altkleidercontainer.",
+   "ext": "Куртка піде в контейнер для одягу.",
+   "k": "s"
+  },
+  {
+   "w": "der Festpreis",
+   "f": "die Festpreise",
+   "tr": "тверда ціна, без торгу",
+   "ex": "Das ist ein Festpreis.",
+   "ext": "Це тверда ціна.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "der Klapptisch",
+   "uk": "розкладний стіл",
+   "ru": "складной стол"
+  },
+  {
+   "w": "das Preisschild",
+   "uk": "цінник",
+   "ru": "ценник"
+  },
+  {
+   "w": "das Kleingeld",
+   "uk": "дрібні гроші",
+   "ru": "мелочь (деньги)"
+  },
+  {
+   "w": "die Kiste",
+   "uk": "ящик, коробка",
+   "ru": "ящик, коробка"
+  },
+  {
+   "w": "der Zustand",
+   "uk": "стан",
+   "ru": "состояние"
+  },
+  {
+   "w": "der Kratzer",
+   "uk": "подряпина",
+   "ru": "царапина"
+  },
+  {
+   "w": "der Fleck",
+   "uk": "пляма",
+   "ru": "пятно"
+  },
+  {
+   "w": "handeln",
+   "uk": "торгуватися",
+   "ru": "торговаться"
+  },
+  {
+   "w": "runtergehen",
+   "uk": "знизити ціну",
+   "ru": "снизить цену"
+  },
+  {
+   "w": "gut erhalten",
+   "uk": "у доброму стані",
+   "ru": "в хорошем состоянии"
+  },
+  {
+   "w": "sich lohnen",
+   "uk": "мати сенс, бути вартим того",
+   "ru": "стоить того, иметь смысл"
+  },
+  {
+   "w": "funktionieren",
+   "uk": "працювати (про техніку)",
+   "ru": "работать (о технике)"
+  },
+  {
+   "w": "ausprobieren",
+   "uk": "випробувати",
+   "ru": "испробовать"
+  },
+  {
+   "w": "aussortieren",
+   "uk": "відібрати зайве",
+   "ru": "отобрать лишнее"
+  },
+  {
+   "w": "spenden",
+   "uk": "жертвувати",
+   "ru": "жертвовать"
+  },
+  {
+   "w": "der Stand",
+   "uk": "прилавок, ятка",
+   "ru": "прилавок, палатка"
+  },
+  {
+   "w": "das Schnäppchen",
+   "uk": "вигідна покупка",
+   "ru": "выгодная покупка"
+  },
+  {
+   "w": "stöbern",
+   "uk": "ритися, перебирати речі",
+   "ru": "рыться, перебирать вещи"
+  },
+  {
+   "w": "das Einzelstück",
+   "uk": "єдиний екземпляр",
+   "ru": "единственный экземпляр"
+  },
+  {
+   "w": "loswerden",
+   "uk": "позбутися",
+   "ru": "избавиться"
+  },
+  {
+   "w": "neuwertig",
+   "uk": "майже новий",
+   "ru": "почти новый"
+  },
+  {
+   "w": "der Altkleidercontainer",
+   "uk": "контейнер для старого одягу",
+   "ru": "контейнер для старой одежды"
+  },
+  {
+   "w": "der Festpreis",
+   "uk": "тверда ціна, без торгу",
+   "ru": "твёрдая цена, без торга"
+  }
+ ]
+}
