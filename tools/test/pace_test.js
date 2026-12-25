@@ -1,0 +1,17 @@
+// ⏱ pace.js: расчёт «что успеть, что пропустить». node tools/test/pace_test.js — на настоящих составах уроков из lessons/
+const fs = require("fs"), path = require("path"), P = require("../../pace.js"), R = path.join(__dirname, "../.."), data = JSON.parse(fs.readFileSync(path.join(R, "pace.json"), "utf8"));
+let bad = 0; const ck = (c, m, x) => { if (!c) bad++; console.log((c ? "✓ " : "✗ ") + m + (c ? "" : " — " + JSON.stringify(x))) };
+const les = slug => [1, 2, 3].flatMap(p => { let t = ""; try { t = fs.readFileSync(path.join(R, "lessons", slug, `part${p}.html`), "utf8") } catch (e) { } const A = [...t.matchAll(/<div class="rule|<span class="num">\s*([^<]{1,8}?)\s*<\/span>/g)].map(m => m[1] || "📌").filter(P.isEx); return A.map(n => ({ n, part: p, name: "", spent: 0 })) });
+const run = (slug, o) => P.plan(Object.assign({ fam: P.fam(slug), data, X: les(slug), pos: 0, left: 60 }, o)), N = r => r.keep.map(q => q.n), S = r => r.skip.map(q => q.n);
+const A = "de89_U12_A2_2026-12-24"; let r = run(A, {}); console.log("  начало урока:", r.st, "+" + r.over, "| пропустить", S(r).join(" "), "| часть 1 до", Math.round(r.parts[1].end), "2 до", Math.round(r.parts[2].end), "3 до", Math.round(r.parts[3].end));
+ck(r.st === "warn" && r.over > 5, "урок перегружен — видно с первой минуты", [r.st, r.over]); ck(r.parts[3].end <= 59.01, "то, что советуем успеть, помещается в час", r.parts[3].end);
+ck(["📌", "2.1", "2.5", "1.1", "1.5", "1.3"].every(n => N(r).includes(n)), "главное не предлагаем пропустить", S(r)); ck(r.parts[3].keep.length >= 2, "говорение остаётся", N(r));
+let X = les(A), i = X.findIndex(x => x.n === "📌"); X.slice(0, i).forEach(x => x.spent = 45 / i); r = P.plan({ fam: "de", data, X, pos: i, left: 15 }); ck(r.st === "bad" && N(r).includes("📌") && r.parts[3], "45 минут на Часть 1 — красное: не помещается и главное", [r.st, N(r)]);
+X = les(A); i = X.findIndex(x => x.part === 3); X.slice(0, i).forEach(x => x.spent = 1); r = P.plan({ fam: "de", data, X, pos: i, left: 40 }); ck(r.st === "ok" && !r.skip.length, "времени много — ничего не пропускаем", S(r)); ck(r.f >= .7 && r.f < 1, "быстрый урок — прогноз короче", r.f);
+X = les(A); X[0].spent = 9; r = P.plan({ fam: "de", data, X, pos: 0, left: 50 }); ck(N(r).includes(X[0].n), "начатое упражнение не советуем бросить", S(r));
+X = les(A); r = P.plan({ fam: "de", data, X, pos: 3, left: 50 }); ck(!r.keep.concat(r.skip).some(q => q.i < 3), "то, что позади, больше не предлагаем", r.keep.map(q => q.i));
+const a = run(A, { left: 40 }), b = run(A, { left: 39.2, was: N(a) }); ck(N(a).join() === N(b).join(), "список не прыгает от минуты к минуте", [N(a), N(b)]);
+ck(run(A, { left: 0.5 }).keep.length === 0 && run(A, { left: -5 }).st === "bad", "время вышло — без ошибки"); ck(P.plan({ fam: "epd", X: [], pos: 0, left: 60 }) === null, "ЕПД — подсказки нет");
+for (const s of JSON.parse(fs.readFileSync(path.join(R, "lessons.json"), "utf8")).map(l => l.slug).filter(s => P.CORE[P.fam(s)] && fs.existsSync(path.join(R, "lessons", s, "part3.html")))) { const z = run(s, {}); if (!z || !z.parts || Object.values(z.parts).pop().end > 59.01 || z.st === "bad") ck(false, s, z && [z.st, z.over, S(z)]) }
+for (const s of ["de12_U6_Starter_2026-12-23", "a2_6_A2_2026-12-24", "dtz6_B1_2026-12-23", "de82_U15_B1_2026-12-23", "en29_U14_A2_2026-12-20"]) { const z = run(s, {}); console.log("  " + s, z.st, "+" + z.over, "| успеть", N(z).join(" "), "| пропустить", S(z).join(" ")) }
+console.log("ИТОГ:", bad ? "ошибок " + bad : "всё прошло"); process.exit(bad ? 1 : 0);

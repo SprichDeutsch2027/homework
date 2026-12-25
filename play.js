@@ -1213,7 +1213,7 @@
   /* ▭ стандартный вид (24.12): те же инструменты упражнения, что на ободке, — списком в правой колонке; номера упражнений — в левой. Рисует std.js (window.sdStdUI) */
   let stdT = 0;
   function stdTick() { clearTimeout(stdT); stdT = setTimeout(() => { if (window.sdStdUpd) window.sdStdUpd(); if (!STDON()) { if (window.sdStdUI) window.sdStdUI.off(); return }
-    if (window.sdStdUI) { window.sdStdUI.draw(); upd(); rimSync() } else if (!stdTick.ld) { stdTick.ld = 1; const sc = document.createElement("script"); sc.src = PBASE + "std.js?v=1"; sc.onload = () => stdTick(); document.head.appendChild(sc) } }, 30) }
+    if (window.sdStdUI) { window.sdStdUI.draw(); upd(); rimSync() } else if (!stdTick.ld) { stdTick.ld = 1; const sc = document.createElement("script"); sc.src = PBASE + "std.js?v=2"; sc.onload = () => stdTick(); document.head.appendChild(sc) } }, 30) }
   function rimSync() {
     const STD = STDON(); if (!RG.on && !(STD && window.sdStdUI)) return; const g = G[cur]; if (!g) return; if (!STD && !rimB.parentNode) document.body.appendChild(rimB);
     const h = g.el.querySelector("h2,h3"), tp = ringEl.querySelector(".sd-gm-rtx textPath"); if (tp) tp.textContent = secShort(g);
@@ -1252,8 +1252,9 @@
     if (RG.on && fxCan(g, g.ckK)) tools.push({ ico: g.fx ? "☰" : "◎", t: g.fx ? FXT.list : FXT.stage, fn: () => { LSs("sd_fx", g.fx ? "0" : "1"); fxOut(); ckReset(g); g.pi = null; g.piMin = 0; ringFit(true); gmPush(true) } });
     if (fall) tools.push({ ico: "🔄", t: RTX.flip, fn: () => fall.click() });
     hb.filter(b => !b.classList.contains("mk-b") && !/^\s*🎤/.test(b.textContent || "")).forEach(b => tools.push({ ico: RIM_ICO(b), t: (b.title || b.textContent || "").trim(), on: b.classList.contains("on"), dis: b.disabled, fn: () => b.click() }));
+    if (window.SdPace) tools.push(window.SdPace.tool(popShow));      // 25.12: ⏱ подсказка времени — только у преподавателя в видеоуроке (pace.js)
     if (STD) return window.sdStdUI.tools(tools);
-    rimB.innerHTML = ""; tools.forEach((o, i) => { const x = document.createElement("button"); x.type = "button"; x.className = "sd-gm-rb" + (o.on ? " on" : ""); x.textContent = o.ico; x.title = o.t; x.setAttribute("aria-label", o.t); x.disabled = !!o.dis;
+    rimB.innerHTML = ""; tools.forEach((o, i) => { const x = document.createElement("button"); x.type = "button"; x.className = "sd-gm-rb" + (o.on ? " on" : ""); x.textContent = o.ico; x.title = o.t; x.setAttribute("aria-label", o.t); x.disabled = !!o.dis; if ("pace" in o) { x.dataset.pace = o.pace; x.dataset.pv = o.pv }
       const n1 = Math.max(1, tools.length - 1), p1 = 43 * DEG / ((RG.Rx || RG.R) + BAND / 2), a0 = Math.max(vidA() + 5, Math.min(34, Math.max(18, 82 - n1 * p1))), st = Math.max(5, Math.min(Math.max(6.6, p1), (82 - a0) / n1)), [px, py] = onRim(a0 + i * st);      /* 19.12: кнопки 40 px не налезают — тесно, начинаем выше (не выше 18° и окон видео) */ /* до «Доски» (90°) не доходим */ x.style.left = px + "px"; x.style.top = py + "px"; x.onclick = e => { e.stopPropagation(); o.fn(x) }; rimB.appendChild(x) });
   }
   /* ---------- пейзаж в видеоуроке: ёлочный лес, замёрзшая река; изредка — недолгий снег (раз в ~минуту, 12 с, ~26 снежинок, только transform) ---------- */
@@ -3065,6 +3066,11 @@
       jr({ ev: "ans", ex: g.num, i, st, a, key: String(key).slice(0, 200), bad: JR.bad.get(k) || 0, by: Date.now() - JR.localAt < 4000 ? "t" : "s" }) });
   }
   setInterval(jrTick, 1500);
+  /* 25.12 (преподаватель: «урок ровно на час»): ⏱ на ободке — что успеть и что пропустить. Файл загружается только у преподавателя в видеоуроке, у ученика — никогда */
+  document.addEventListener("sd:pace", () => { rimSync() });
+  if (IN_MEET && /\/lessons\/[^/]+\/part\d\.html$/.test(location.pathname)) { let n = 0; const it = setInterval(() => {
+    if (!(window.__gm.std && meetRole())) { if (++n > 60) clearInterval(it); return } clearInterval(it);
+    if (meetRole() !== "t") return; const s = document.createElement("script"); s.src = PBASE + "pace.js?v=1"; document.body.appendChild(s) }, 1000) }
   function jrRate(g, rb) {
     const L = JRT(); popShow(rb, `<div class="sd-gm-rate"><button type="button" data-v="1" title="${esc(L.ok)}">👍</button><button type="button" data-v="-1" title="${esc(L.bad)}">👎</button></div>`);
     if (popEl.hidden) return;
