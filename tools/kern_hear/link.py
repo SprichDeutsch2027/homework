@@ -3,6 +3,8 @@
 
 1) Урок → домашка. Для каждого слова домашнего теста смотрит, в каких упражнениях этого урока оно было и дошли ли до них, и считает по номерам
    упражнений: из скольких слов сколько ученик потом вспомнил. Сравнение — «база»: слова того же урока, до упражнений с которыми не дошли.
+   Раздел 1.2 теста — слова, которых в уроке нет: в базу не идут, своя строка (25.12: первый прогон считал базой именно их). Вписано, но не нажато
+   «Проверить» («не проверено») — сверяется с ключом теста; раздел без единого ответа не считается.
    Грамматика — вся Часть 2 вместе: пункты теста на ключевую тему (2.1) и на сопутствующую (2.2).
 2) Игры тренажёра. По журналу игр (glog.js): какие игры были у слова в одном занятии и вспомнил ли ученик слово при следующей встрече через день и позже;
    где выходят, что выбирают сами, что пропускают, сколько секунд.
@@ -12,7 +14,7 @@
 Пишет: kb/link.json, kb/games.json и kb/ПАМЯТЬ.md. Только стандартная библиотека; ничего не отправляет.
 Осторожно с выводами: MIN — меньше стольких слов строка идёт с пометкой «мало данных». Связь — не доказательство: лёгкие слова чаще стоят в лёгких упражнениях.
 """
-import collections, glob, html, json, os, re, sys
+import base64, collections, glob, html, json, os, re, sys
 MIN = 30
 STOP = {"der", "die", "das", "den", "dem", "des", "ein", "eine", "einen", "einem", "einer", "sich", "to", "the", "a", "an", "etwas", "jemanden", "jemandem", "someone", "something", "be"}
 
@@ -58,6 +60,12 @@ def lesson_text(site, slug):
 
 # ---------- тест домашнего ----------
 _T = {}
+def key(x, k):
+    """ключ пункта «впиши слово» — список верных ответов; у выбора из вариантов — []"""
+    try:
+        b, k = base64.b64decode(x.get("a", "")), k.encode(); v = json.loads(bytes(c ^ k[i % len(k)] for i, c in enumerate(b)).decode()); return [norm(z) for z in v] if isinstance(v, list) else []
+    except (ValueError, TypeError, ZeroDivisionError, AttributeError): return []
+def norm(s): return re.sub(r"[.!?]$", "", re.sub(r"\s+", " ", str(s).strip())).lower()
 def test_page(site, fn):
     """страница теста std → {id, head, sec: {название раздела: (ключ, [метка пункта, …])}}; другие семейства — только id"""
     if fn in _T: return _T[fn]
@@ -70,18 +78,24 @@ def test_page(site, fn):
             if m:
                 D, _ = d.raw_decode(t[i + 8 + n + m.end():])
                 for k in ("v1", "v2", "g1", "g2", "au"):
-                    if k in D and k in C.get("titles", {}): r["sec"][C["titles"][k]] = (k, [str(x.get("tag", "")) for x in D[k]])
+                    if k in D and k in C.get("titles", {}): r["sec"][C["titles"][k]] = (k, [str(x.get("tag", "")) for x in D[k]], [key(x, C.get("k", "")) for x in D[k]])
     except (OSError, ValueError): pass
     _T[fn] = r; return r
 def parse_report(rows, T):
-    """строки отчёта → [(раздел, метка, верно)]; пункт без ответа — неверно, непроверенный раздел не берём"""
-    out, sec, on = [], None, True
+    """строки отчёта → [(раздел, метка, верно)]; пропущенный пункт — неверно, раздел без единого ответа не берём;
+    «не проверено» (не нажал «Проверить») — сверяем вписанное с ключом теста"""
+    S, sec, on = {}, None, True
     for s in rows:
         m = re.match(r"^\[([^\]]+)\]\s*(.*)", s)
-        if m: sec = T["sec"].get(m.group(1)); on = bool(re.match(r"\d+/\d+", m.group(2))); continue
-        m = re.match(r"^(\d+)\.\s*([✓✗—])", s)
-        if m and sec and on and 0 < int(m.group(1)) <= len(sec[1]): out.append((sec[0], sec[1][int(m.group(1)) - 1], m.group(2) == "✓"))
-    return out
+        if m: sec = T["sec"].get(m.group(1)) or next((v for k, v in T["sec"].items() if k.split(" ")[0] == m.group(1).split(" ")[0] and k.startswith(m.group(1).split(":")[0])), None); on = bool(re.match(r"\d+/\d+", m.group(2))); continue
+        m = re.match(r"^(\d+)\.\s*([✓✗—])\s*(?:«(.*?)»)?", s)
+        if not (m and sec and 0 < int(m.group(1)) <= len(sec[1])): continue
+        i, mark, txt = int(m.group(1)) - 1, m.group(2), (m.group(3) or "").strip()
+        if on: ok, ans = mark == "✓", mark != "—" or bool(txt)
+        elif sec[2][i]: ok, ans = norm(txt) in sec[2][i], bool(txt)
+        else: continue
+        S.setdefault(sec[0], []).append((sec[1][i], ok, ans))
+    return [(k, t, ok) for k, L in S.items() if any(x[2] for x in L) for t, ok, _ in L]
 
 # ---------- 1. урок → домашка ----------
 def fam(slug):
@@ -112,7 +126,7 @@ def link(K, site):
                 if rank.get(x["status"], 0) > rank[e[0]]: e[0] = x["status"]
     RS = results(K); by = collections.defaultdict(list)
     for r in RS: by[r["id"] or r["head"]].append(r)
-    A = collections.defaultdict(lambda: [0, 0, 0.0]); B = collections.defaultdict(lambda: [0, 0]); G = collections.defaultdict(lambda: [0, 0]); LK = []
+    A = collections.defaultdict(lambda: [0, 0, 0.0]); B = collections.defaultdict(lambda: [0, 0]); G = collections.defaultdict(lambda: [0, 0]); LK = []; OUT = [0, 0]; DID = [0, 0]
     for les, ex in seen.items():
         T = test_page(site, page[les]) if page.get(les) else None
         if not T or not T["sec"]: continue
@@ -126,7 +140,9 @@ def link(K, site):
             if sec not in ("v1", "v2", "au") or not tag: continue
             nw += 1; ok += good; inn = [k for k in X if has(X[k], tag)]; did = [k for k in inn if ex.get(k, ["not_reached"])[0] in ("done", "partial")]
             for k in did: a = A[(f, k)]; a[0] += 1; a[1] += good
-            if not did: b = B[f]; b[0] += 1; b[1] += good
+            if not inn: OUT[0] += 1; OUT[1] += good
+            elif not did: b = B[f]; b[0] += 1; b[1] += good
+            else: DID[0] += 1; DID[1] += good
         LK.append({"les": les, "words": nw, "ok": ok, "items": len(it)})
     pc = lambda a: round(100 * a[1] / a[0]) if a[0] else None
     ex = [{"fam": f, "ex": k, "n": a[0], "ok": pc(a), "base": pc(B[f]), "base_n": B[f][0], "few": a[0] < MIN} for (f, k), a in A.items()]
@@ -134,7 +150,7 @@ def link(K, site):
     for (f, k), a in A.items(): al[k][0] += a[0]; al[k][1] += a[1]
     ba = [sum(b[0] for b in B.values()), sum(b[1] for b in B.values())]
     return {"lessons": LK, "ex": sorted(ex, key=lambda x: (x["fam"], x["ex"])), "all": sorted(({"ex": k, "n": a[0], "ok": pc(a), "few": a[0] < MIN} for k, a in al.items()), key=lambda x: -(x["ok"] or 0)),
-            "base": {"n": ba[0], "ok": pc(ba)}, "gram": [{"fam": f, "sec": s, "part2": p, "n": g[0], "ok": pc(g)} for (f, s, p), g in sorted(G.items())], "tests": len(RS)}
+            "base": {"n": ba[0], "ok": pc(ba)}, "did": {"n": DID[0], "ok": pc(DID)}, "out": {"n": OUT[0], "ok": pc(OUT)}, "gram": [{"fam": f, "sec": s, "part2": p, "n": g[0], "ok": pc(g)} for (f, s, p), g in sorted(G.items())], "tests": len(RS)}
 
 # ---------- 2. игры ----------
 INTRO = {"ice", "guess"}                     # знакомство: ответ до урока, не проверка памяти
@@ -175,7 +191,7 @@ def games(K):
 
 def md(L, G):
     o = ["# Что осталось в памяти: упражнения и игры", "", f"Уроков, связанных с домашкой: {len(L['lessons'])} (отчётов домашних всего {L['tests']}). «Потом вспомнил» — слово верно в домашнем тесте с первой попытки.",
-         f"База — слова тех же уроков, до упражнений с которыми не дошли: {L['base']['ok']} % из {L['base']['n']}.", "", "| упражнение | слов | потом вспомнил | |", "|---|---|---|---|"]
+         f"База — слова тех же уроков, до упражнений с которыми не дошли: {L['base']['ok']} % из {L['base']['n']}. Слова, с которыми упражнения сделали: {L['did']['ok']} % из {L['did']['n']}. Слова теста, которых в уроке не было: {L['out']['ok']} % из {L['out']['n']}.", "", "| упражнение | слов | потом вспомнил | |", "|---|---|---|---|"]
     o += [f"| {x['ex']} | {x['n']} | {x['ok']} % | {'мало данных' if x['few'] else ''} |" for x in L["all"]] + ["", "Грамматика (пункты домашнего):", ""]
     o += [f"- {g['fam']} · {'ключевая тема' if g['sec'] == 'g1' else 'сопутствующая и повторение'} · {g['part2']}: {g['ok']} % из {g['n']}" for g in L["gram"]]
     o += ["", "## Игры тренажёра", "", f"Учеников с журналом: {G['students']}, событий {G['events']}. При следующей встрече через день и позже слово вспоминают в {G['later']['ok']} % случаев ({G['later']['n']}).", "",
