@@ -72,11 +72,13 @@ DE_BASE = [
 DE_GRAM = ["fragen", "praesens", "plural", "akkusativ", "negation", "possessiv", "trennbar", "zeit", "imperativ", "vokalwechsel", "zahlen",
            "dativ", "perfekt", "weil", "reflexiv", "wechselpraep", "war_hatte", "komparativ", "adj_ein", "konnektoren", "wortstellung", "dieser", "hin_her", "indefinit",
            # 22.12: B1 — темы уроков без таблицы (futur, zu_inf, genitiv, wenn_als) и ошибки/объяснения (verb_praep, indirekt, adj_der, relativ)
-           "futur", "wenn_als", "zu_inf", "genitiv", "verb_praep", "indirekt", "adj_der", "relativ"]
+           "futur", "wenn_als", "zu_inf", "genitiv", "verb_praep", "indirekt", "adj_der", "relativ",
+           # 25.12: Konjunktiv II — тема 2 уроков 25.12 без таблицы (de84_U8 A2 «Hochzeit», de94_U15 B1 «Flohmarkt»)
+           "konj2"]
 DE_IC = {"fragen": "wer?", "praesens": "-st", "plural": "-en", "akkusativ": "den", "negation": "kein", "possessiv": "mein", "trennbar": "auf|", "zeit": "um",
          "imperativ": "!", "vokalwechsel": "ä", "zahlen": "21", "dativ": "dem", "perfekt": "ge-", "weil": "weil", "reflexiv": "sich", "wechselpraep": "in",
          "war_hatte": "war", "komparativ": "-er", "adj_ein": "gut-", "konnektoren": "denn", "wortstellung": "V2", "dieser": "dies", "hin_her": "hin", "indefinit": "man",
-         "futur": "wird", "wenn_als": "als", "zu_inf": "zu", "genitiv": "des", "verb_praep": "auf+", "indirekt": "ob", "adj_der": "-es", "relativ": ",der"}
+         "futur": "wird", "wenn_als": "als", "zu_inf": "zu", "genitiv": "des", "verb_praep": "auf+", "indirekt": "ob", "adj_der": "-es", "relativ": ",der", "konj2": "wäre"}
 
 # 18.12: дополнительные строки к шпаргалкам тем Грамматики (по ошибкам на уроках) — дописываются в конец таблицы темы
 # 24.12: Partizip II ×13 в 9 уроках A2–B1 (сам 0; dtz6 «reservieren → reserviert», «verpassen → verpasst»; объяснения «Там Perfekt — нужно verpasst», «Perfekt: hat untersucht») —
@@ -134,6 +136,13 @@ DE_ADD.update({
 })
 # 22.12: таблицы, которые лучше пересобрать целиком (строки шпаргалки темы заменяются)
 DE_ROWS = {
+    # 25.12: konj2 — примеры из уроков 25.12 (de84_U8: hätte gern, Könnten Sie … без nicht, würde Oma gern … tanzen; de94_U15: An Ihrer Stelle würde ich …),
+    # ⚠ урока «ich hatte = у меня было, ich hätte gern = я бы хотел»
+    "konj2": [["sein", "ich wäre · wir wären"], ["haben", "ich hätte ({не||не} hatte — {было||було})"], ["können", "ich könnte · Könnten Sie …?"],
+              ["sollen", "du solltest · Sie sollten"], ["{другие: würde + Inf.||інші: würde + Inf.}", "Wir würden gern nach Island fliegen."],
+              ["{вежливо||ввічливо}", "Ich hätte gern ein Stück mit Schokolade. · Könnten Sie bitte etwas Brot bringen? ({без nicht||без nicht})"],
+              ["{инфинитив — в конце||інфінітив — у кінці}", "Zum Schluss würde Oma gern mit Opa tanzen. · Könnte ich vorher die Torte probieren?"],
+              ["{совет||порада}", "An Ihrer Stelle würde ich … · Du solltest …"]],
     # 24.12: строка «без ge-» — глаголы из уроков (reserviert, verpasst, untersucht)
     "perfekt": [["haben", "gemacht, gekauft, gesehen, gegessen"], ["sein", "gegangen, gefahren, gekommen, geblieben"],
                 ["{без ge-||без ge-}", "-ieren: reserviert, telefoniert · be-, ver-, er-, unter-: bezahlt, verpasst, erzählt, untersucht"]],
@@ -236,6 +245,15 @@ EN_BASE.append(T("must", "A2", "must", "have to · must", "have to и must: ну
        ["mustn't {— нельзя||— не можна}", "Pets mustn't eat chocolate.", "", ""],
        ["don't have to {— не нужно||— не треба}", "Cats don't go for walks, so you don't have to buy a leash.", "", ""],
        ["must + V {(без to)||(без to)}", "must go · must keep ({не||не} must to go)", "", ""]], "obligation"))
+# 25.12: пробел tipgap «word_order» ×4 (en30_U15 A2 2.5: «I'll if doesn't reply he instead call him» → «If he doesn't reply, I'll call him instead.»,
+# «because needs it Grandma» → «because Grandma needs it») — в EN нет темы word_order, таблица с g="word_order" зажигается на этой ошибке
+EN_BASE.append(T("order", "A2", "if,", "Word order: if · because", "Порядок слов: if и because", "Порядок слів: if і because", None,
+      [["{кто + глагол||хто + дієслово}", "Grandma needs it."],
+       ["because", "We can't take the car because Grandma needs it."],
+       ["If …, …", "If he doesn't reply, I'll call him instead."],
+       ["… if …", "I'll call him instead if he doesn't reply. ({без запятой||без коми})"],
+       ["if + Present", "If Kevin runs late, I won't wait outside. ({не||не} if he will …)"],
+       ["{вопрос||питання}", "Will you call him if he doesn't reply?"]], "word_order"))
 EN_GRAM = ["presentsimple", "do", "articles", "plurals", "can", "thereis", "possess", "continuous", "time", "past", "compare", "future", "quant", "freq", "place",
            "presperf", "adverbs", "make_do", "permission", "too_enough"]
 EN_IC = {"presentsimple": "-s", "do": "do?", "articles": "a/an", "plurals": "-es", "can": "can", "thereis": "there", "possess": "'s", "continuous": "-ing", "time": "at",
