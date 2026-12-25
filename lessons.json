@@ -1,7 +1,7 @@
 [
 {
-"slug": "de87_U8_A2_2026-12-25",
-"title": "Erster Arbeitstag & Kollegen · урок 8",
+"slug": "de84_U8_A2_2026-12-25",
+"title": "Hochzeit & große Feste · урок 8",
 "stufe": "A2",
 "level": "A2",
 "date": "2026-12-25",
@@ -9,11 +9,16 @@
 "lang": "ru",
 "part1": true,
 "part2": true,
-"part3": true
+"part3": true,
+"read": {
+"t": "Der Umschlag im Bus",
+"a": 4,
+"v": 1
+}
 },
 {
-"slug": "de84_U8_A2_2026-12-25",
-"title": "Hochzeit & große Feste · урок 8",
+"slug": "de87_U8_A2_2026-12-25",
+"title": "Erster Arbeitstag & Kollegen · урок 8",
 "stufe": "A2",
 "level": "A2",
 "date": "2026-12-25",
