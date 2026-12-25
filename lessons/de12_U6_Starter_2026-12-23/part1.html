@@ -729,7 +729,7 @@ document.querySelectorAll(".au-b").forEach(b=>b.title=T.play);document.querySele
      Видим всегда один шаг. В p.fx-say лист — внутри раскрытой карточки, в прочих пунктах с data-b — под кнопками (.fx-br).
      Размытие (filter) шагам не добавлять: плавный blur здесь роняет страницу в WebKit. Ширины — без переходов и без вложенных сеток: Safari после смены карточки оставлял высоту узкого столбца (959 px вместо 200), и круг ужимал шрифт. */
   var ALPHA = /[A-Za-zÄÖÜäöüßÀ-ÿА-Яа-яЁёІіЇїЄєҐґ0-9{]/;
-  var NX = UK ? { s: "🎤 Разом", q: "💬 Питання", w: "↺ До слів" } : { s: "🎤 Целиком", q: "💬 Вопрос", w: "↺ К словам" };
+  var NX = UK ? { s: "🗣️ Разом", q: "💬 Питання", w: "↺ До слів" } : { s: "🗣️ Целиком", q: "💬 Вопрос", w: "↺ К словам" };
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e }
   function semi(x) { return (x || "").split(";").map(function (y) { return y.trim() }).filter(Boolean) }
   function emoCut(s) { var m = /^\s*(\S+)\s+([\s\S]*)$/.exec(s || ""); return m && !ALPHA.test(m[1]) ? [m[1], m[2].trim()] : ["", (s || "").trim()] }
@@ -772,8 +772,8 @@ document.querySelectorAll(".au-b").forEach(b=>b.title=T.play);document.querySele
     Array.prototype.forEach.call(sh.querySelectorAll(".fx-dt i"), function (x, j) { if (x.classList.contains("now") !== (j === n)) x.classList.toggle("now", j === n) });
     var nx = sh.querySelector(".fx-nx"), lb = NX[K[(n + 1) % K.length]]; if (nx && nx.textContent !== lb) nx.textContent = lb }
   /* ---------- круги «фразы → вопрос» (24.12, решение преподавателя): фразы с пропущенным словом по одной, потом вопрос, потом следующие фразы ---------- */
-  var LB = UK ? { w: "👁 Слово", f: "Далі →", q: "💬 Питання", s: "🎤 Усе разом", z: "↺ Спочатку", l: "Фрази, які допоможуть", t: "Згадай слово, скажи фразу й натисни" }
-              : { w: "👁 Слово", f: "Дальше →", q: "💬 Вопрос", s: "🎤 Всё вместе", z: "↺ Сначала", l: "Фразы, которые помогут", t: "Вспомни слово, скажи фразу и нажми" };
+  var LB = UK ? { w: "👁 Слово", f: "Далі →", q: "💬 Питання", s: "🗣️ Усе разом", z: "↺ Спочатку", l: "Фрази, які допоможуть", t: "Згадай слово, скажи фразу й натисни" }
+              : { w: "👁 Слово", f: "Дальше →", q: "💬 Вопрос", s: "🗣️ Всё вместе", z: "↺ Сначала", l: "Фразы, которые помогут", t: "Вспомни слово, скажи фразу и нажми" };
   function lw(x) { return (x || "").toLowerCase().match(/[\p{L}]+(?:['’-][\p{L}]+)*/gu) || [] }
   function autoGap(x, used) {                                                   // старая фраза без {…}: прячем последнее заметное слово, которого нет в начале пункта и в варианте
     if (/\{/.test(x) || /…\s*$/.test(x)) return x; var W = x.match(/[\p{L}]+(?:['’-][\p{L}]+)*/gu) || [], h = null;

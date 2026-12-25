@@ -7,6 +7,16 @@
   if (window.__siteHeader) return; window.__siteHeader = true;
   /* 14.12 (ночь): без вспышки старого дизайна. Заслон в <head> (tools/sd_boot.py; новые страницы — его вставляет sw.js) прячет страницу,
      пока новый вид не собран: site.css и fonts.css загружены, круг страницы готов (ring.js / play.js). Тогда — window.sdShow(). Не дольше 1,8 с. */
+  /* 25.12 (просьба преподавателя): 🎤 микрофон убран на всём сайте, «пока не нужен». Вернуть — MIC = true.
+     Распознавания речи для страниц нет — игры, тренажёр и круг идут путём «браузер не умеет слушать» (написать, выбрать, сказать вслух самому);
+     кнопки 🎤 / 📖 / «записать» скрыты. Видеозвонок (meet.html) сюда не входит: site.js там не подключён, звук звонка работает */
+  const MIC = false;
+  if (!MIC) { window.SD_NOMIC = 1; document.documentElement.classList.add("sd-nomic");
+    ["SpeechRecognition", "webkitSpeechRecognition"].forEach(k => { try { Object.defineProperty(window, k, { value: undefined, configurable: true, writable: true }) } catch (e) { try { window[k] = undefined } catch (e2) { } } });
+    const s = document.createElement("style"); s.textContent = ".sd-va-b,.sd-va-x>.sd-va-b,.sd-gm-dmic,.sd-gm-rec,.sd-rec-b,.pmic,.txmic,#sfm,.fx-st .mic,.fx-re .mic,.sd-nomic .hwx-rec{display:none!important}"; document.head.appendChild(s);
+    /* значок 🎤 в заголовках «Говорение» → 🗣️ (в страницах и новых тестах он остаётся в разметке) */
+    const ico = () => document.querySelectorAll(".sec,.ex h2>span,.sh-h").forEach(e => { [...e.childNodes].forEach(n => { if (n.nodeType === 3 && n.data.includes("🎤")) n.data = n.data.replace(/🎤/g, "🗣️") }) });
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ico); ico() }
   const HOLD = new Set(["init"]); let sdShown = false;
   const sdShowNow = () => { if (sdShown) return; sdShown = true; try { if (window.sdShow) window.sdShow() } catch (e) { } };
   const hold = k => { if (!sdShown) HOLD.add(k) };
@@ -4009,16 +4019,16 @@
   /* 14.12: тест домашнего задания — тоже в круге (по одному заданию; «Перед началом» и «Отправить» — свои карточки) */
   /* 23.12: удобства теста (hwx.js): ответы не пропадают, «что осталось» перед отправкой, ä ö ü ß — до круга, чтобы play.js мерил уже восстановленные ответы */
   /* 24.12: mind.js — «Вгадай!», «Три дублі», «Вухо», «сомневаюсь», «Золоті шви» (уроки и тесты с датой от 25.12). В тесте — раньше hwx.js: ответы 2.2 сначала выбирают, потом проверяют */
-  if ((where().key === "test" || where().key === "lpart") && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mind.js?v=6"; s.async = false; document.body.appendChild(s) }
+  if ((where().key === "test" || where().key === "lpart") && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mind.js?v=7"; s.async = false; document.body.appendChild(s) }
   /* 24.12: 🏮 brain.js — одна память на весь сайт: тест ДЗ, «Читай далі», темы → память слов; «Стежка дня» ведёт дальше */
   if (!EMBED && !IN_MEET && !window.SdBrain && (/^(test|naht|talk|lesen)$/.test(where().key || "") || /\/words\//.test(location.pathname))) { const s = document.createElement("script"); s.src = BASE + "brain.js?v=3"; s.async = false; document.body.appendChild(s) }
-  if (where().key === "test" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "hwx.js?v=4"; s.async = false; document.body.appendChild(s) }
+  if (where().key === "test" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "hwx.js?v=5"; s.async = false; document.body.appendChild(s) }
   if (where().key === "test" && !EMBED && document.querySelector(".page>.chap") && document.querySelector(".page>.ex") && !window.__gm) gmLoad();
   /* ⭕ круг: ring.js (рисунок ободка, общий) — раньше play.js; порядок держим async=false */
   function gmLoad() { if (window.__gmLoaded) return; window.__gmLoaded = 1;
     /* 14.12: страницу показываем, когда play.js разложил урок по карточкам и (на большом экране) собрал круг — событие gm:ring; не дольше 0,9 с после play.js */
     hold("gm"); let ringed = false; document.addEventListener("gm:ring", () => { ringed = true; rel("gm") }, { once: true });
-    ["ring.js?v=5", "play.js?v=83"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
+    ["ring.js?v=5", "play.js?v=84"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
       if (i) s.onload = s.onerror = () => { const t0 = Date.now(), R_ = document.documentElement;
         const chk = () => { if (ringed) return; const g = window.__gm;
           if (g && !g.started && Date.now() - t0 < 1500) return requestAnimationFrame(chk);      // play.js ждёт слой упражнений (ia:ready) или load

@@ -196,7 +196,7 @@
   const tx = () => UIX[lang()];
   const curTL = () => { try { return TL } catch (e) { return "de" } };
   const can = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.WebAssembly && window.Worker && (window.AudioContext || window.webkitAudioContext));
-  root.micBtn = (t, tl) => can && t ? `<button class="pmic" data-mic="${esc(String(t).replace(/<[^>]+>/g, ""))}" data-ml="${tl || curTL()}" title="🎤">🎤</button>` : "";
+  root.micBtn = (t, tl) => can && !window.SD_NOMIC && t ? `<button class="pmic" data-mic="${esc(String(t).replace(/<[^>]+>/g, ""))}" data-ml="${tl || curTL()}" title="🎤">🎤</button>` : "";
 
   let W = null, wid = 0, ready = false, prog = null; const wait = {};
   function worker() {

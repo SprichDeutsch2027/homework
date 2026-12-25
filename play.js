@@ -78,7 +78,7 @@
     g.stars = (txt(h && h.querySelector(".stars")).match(/★/g) || []).length;
     const e = h && h.querySelector(":scope>span:not(.stars):not(.num)"); g.emo = txt(e) || "✏️";
     g.name = h ? [...h.childNodes].filter(n => n.nodeType === 3).map(n => n.data).join(" ").replace(/\s+/g, " ").trim() : "";
-    g.oral = HWT ? /🎤/.test(g.emo) : /^3\./.test(g.num);
+    g.oral = HWT ? /🎤|🗣/u.test(g.emo) : /^3\./.test(g.num);
     if (HWT && !g.num) g.num = g.emo;          // «Перед началом» — без номера
   });
   const N = G.length;
@@ -1207,6 +1207,7 @@
   }
   /* 📖 есть, где есть что читать и проверять: текст, пропуски, выбор [A / B] или пункты с ключом (кирпичики, перевод, ответы с образцом); нет — у пар, правил и открытого говорения */
   function rdCan(g) {
+    if (window.SD_NOMIC) return false;               // 25.12: микрофон убран на всём сайте (site.js, MIC)
     if (g.kind !== "ex" || (g.ckK && g.ckK.kind === "match") || g.el.querySelector(".match, img.collage")) return false;
     return true;                                     // текст, пропуски, выбор, пункты с ключом — проверка; говорение — наводящие слова (15.12)
   }
@@ -2613,6 +2614,7 @@
   function rdSend(force) { const now = Date.now(); if (!force && now - RD.sentAt < 220) { clearTimeout(RD.sendT); RD.sendT = setTimeout(() => rdSend(true), 240); return } RD.sentAt = now;
     try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { on: RD.on && !RD.shadow ? 1 : 0, n: RD.g ? RD.g.num : "", i: RD.pos } } })) } catch (e) { } }
   function rdStart(g, auto, shadow) {
+    if (window.SD_NOMIC) return;
     if (shadow) {                            /* 16.12: «тень» — 📖 выключен, но браузер ученика тихо слушает: что он расслышал, сверяется вечером с 🧠 Whisper → поправки 📖. Ничего не вписывает и не показывает */
       if (!SRC) return; rdStop(true); RD.on = true; RD.shadow = true; RD.isAuto = true; RD.heardAny = false; RD.g = g; RD.seq = null; RD.base = []; RD.fills = new Set(); rdSession(); return }
     RD.shadow = false;
@@ -3346,7 +3348,7 @@
   const speakG = G.filter(g => g.kind === "ex" && (SPK_SEC.test(g.secT) || SPK_NAME.test(g.name) || SPK_NAME.test(txt(g.el.querySelector("h2")))));
   const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
   function recUi() {
-    const M = MREC(); let can = false, st = null; try { can = !!(M && M.can && M.can()); st = can && M.state ? M.state() : null } catch (e) { can = false }
+    const M = MREC(); let can = false, st = null; try { can = !window.SD_NOMIC && !!(M && M.can && M.can()); st = can && M.state ? M.state() : null } catch (e) { can = false }
     const R = RECT[lang()];
     speakG.forEach(g => {
       const h = g.el.querySelector("h2"); if (!h) return; let b = h.querySelector(".sd-rec-b");

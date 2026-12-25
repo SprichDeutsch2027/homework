@@ -1420,7 +1420,7 @@ function intro(E) {
   const t = E.t, pl = plan(t, E.dk), loc = D.locs && D.locs[t.id];
   if (!famOn()) return introText(E);
   if (liveTopic(t)) {            // живая тема: картинка, «Го!» и режимы одним словом
-    const M = ML(), modes = [["intro", "👀"], ["show", "👆"], ["lwrite", "✍️"], ["lsay", "🎤"], ["build", "🧩"]];
+    const M = ML(), modes = [["intro", "👀"], ["show", "👆"], ["lwrite", "✍️"], ["lsay", "🎤"], ["build", "🧩"]].filter(m => m[0] !== "lsay" || hasMic());
     app().innerHTML = head() + stepsBar(0) + `<div class="card start"><div class="eve" style="aspect-ratio:${loc.w}/${loc.h}">
       <img class="bg on" src="img/loc/T${pad(loc.asset || t.id)}/hello.webp?v=2" alt=""><span class="tnum">${t.id}</span></div>
       <button class="main big" id="go">${SL().go}</button>

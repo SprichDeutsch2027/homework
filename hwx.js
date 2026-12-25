@@ -54,7 +54,11 @@ html.gm-ring .page #wpsent{max-height:58px;overflow:auto}html.gm-ring .page .wps
   const gapsOf = id => QA(`#${id} input.inp`), chkBtn = id => document.querySelector(`.page [data-check="${id}"]`);
   const stdG = STD ? ["v1", "g1"].filter(id => $(id) && chkBtn(id)) : [], stdO = STD ? ["v2", "au", "g2"].filter(id => $(id)) : [];
   const rec = () => $("spa") || $("recout") && ($("recout").querySelector("audio") || $("recout")), recHas = () => { const a = $("spa"); if (a) return !a.hidden && !!a.src; const r = $("recout"); return !!(r && (r.src || r.querySelector("audio[src]"))) };
-  const recBtn = $("spgo") || $("rec");
+  const recBtn0 = $("spgo") || $("rec"), recBtn = window.SD_NOMIC ? null : recBtn0;
+  /* 25.12: запись голоса убрана (site.js, MIC): план говорения остаётся — потренироваться вслух; сделанная раньше запись не пропадает и уходит с ДЗ */
+  if (window.SD_NOMIC && recBtn0) { const b0 = recBtn0.closest(".sprow") || recBtn0, X = [b0, ...(recBtn0.id === "rec" ? [$("rect")] : [$("spok"), $("spmsg"), ...QA("p.hint", exOf(recBtn0))])]; X.forEach(e => { if (e) e.classList.add("hwx-rec") });
+    const sp = b0.closest(".ex,.sheet,section") || page, w = document.createTreeWalker(sp, 4); let t; while ((t = w.nextNode())) t.data = t.data.replace(/\s*(Можно прослушать запись и перезаписать|Можна прослухати запис і перезаписати|Запись уйдёт вместе с заданием|Запис піде разом із завданням)\./g, "").replace(/ · запис відповіді| · запись ответа/g, "");
+    const n = document.createElement("p"); n.className = "hwx-say"; n.style.cssText = "text-align:center;margin:10px 0 0"; n.textContent = uk ? "🗣️ Потренуйся вголос — розкажеш на уроці. Записувати нічого не треба." : "🗣️ Потренируйся вслух — расскажешь на уроке. Записывать ничего не нужно."; b0.after(n) }
 
   let quiet = false;
   /* объяснение ошибки: в круге — помощник слева, на телефоне и на листе — строкой под пунктом (пузырь закрывал варианты);
@@ -93,7 +97,7 @@ html.gm-ring .page #wpsent{max-height:58px;overflow:auto}html.gm-ring .page .wps
   const keepRec = () => { const a = au(); if (!a || !/^blob:/.test(a.src) || a._hwx === a.src) return; a._hwx = a.src; fresh = true; old = null; setTimeout(() => document.dispatchEvent(new Event("hwx:change")), 60);
     fetch(a.src).then(r => r.blob()).then(b => { const s = Math.round(+(txt($("spst") || $("rect")).match(/(\d+):(\d+)/) || []).slice(1).reduce((x, y, i) => x + (i ? +y : +y * 60), 0)) || 0; return db("readwrite", o => o.put({ b, s, at: Date.now() }, ID)) }).catch(() => { }) };
   { const box = $("spa") ? $("spa").parentElement : $("recout") && $("recout").parentElement; if (box) new MutationObserver(keepRec).observe(box, { subtree: true, childList: true, attributes: true, attributeFilter: ["src", "hidden"] }) }
-  const recBack = () => window.indexedDB && recBtn ? db("readonly", o => o.get(ID)).then(r => { if (!r || !r.b || fresh || Date.now() - r.at > 30 * 864e5) return; old = r;
+  const recBack = () => window.indexedDB && recBtn0 ? db("readonly", o => o.get(ID)).then(r => { if (!r || !r.b || fresh || Date.now() - r.at > 30 * 864e5) return; old = r;
     const a = $("spa"); if (a) { a._hwx = a.src = URL.createObjectURL(r.b); a.hidden = false; const m = $("spmsg"); if (m) m.textContent = "✓ " + L.recSaved }
     else { const ro = $("recout"); if (ro && !ro.querySelector("audio")) { const e = document.createElement("audio"); e.controls = true; e._hwx = e.src = URL.createObjectURL(r.b); if (ro.matches("audio")) { ro._hwx = ro.src = e.src; ro.hidden = false } else { ro.hidden = false; ro.classList.remove("hidden"); ro.appendChild(e) } } }
     document.dispatchEvent(new Event("hwx:change")) }).catch(() => { }) : Promise.resolve();
@@ -140,7 +144,7 @@ html.gm-ring .page #wpsent{max-height:58px;overflow:auto}html.gm-ring .page .wps
       setTimeout(() => { const G = g.groups[i]; if (G && G.cks && g.ck) { const k = G.cks.findIndex(ch => ch.some(u => (Array.isArray(u) ? u : [u]).some(z => z && z.contains && (z.contains(el) || z === t || el.contains(z))))); if (k > 0 || G.ck > 0) g.ck(Math.max(0, k)) } }, w); w += 500 } }
     setTimeout(() => { try { el.scrollIntoView({ block: "center" }) } catch (e) { } if (el.matches("input,textarea,button") && !el.disabled) el.focus({ preventScroll: true }) }, w) }
   function firstOpen(p) { const id = p.el.id; if (stdG.includes(id)) return gapsOf(id).find(i => !i.value.trim()) || p.el; if (stdO.includes(id)) { const o = QA(`#${id} .opts`).find(o => !o.querySelector(".opt:disabled")); return o ? o.querySelector(".opt") : p.el }
-    if (!STD && !p.el.matches(".wtx,.ans,#brief") && p.el !== recBtn) { const sc = secOf(p.el), IN = x => secOf(x) === sc, on = {}; QA(".opts button.on[data-q]", page).forEach(b => on[b.dataset.q] = 1);
+    if (!STD && !p.el.matches(".wtx,.ans,#brief") && p.el !== recBtn0) { const sc = secOf(p.el), IN = x => secOf(x) === sc, on = {}; QA(".opts button.on[data-q]", page).forEach(b => on[b.dataset.q] = 1);
       const c = [...QA(".ch[data-q]", page).filter(x => IN(x) && !x.querySelector(".on")).map(x => x.querySelector("button")), ...QA(".opts button[data-q]", page).filter(b => IN(b) && !on[b.dataset.q]), ...QA("input.lt,input.in,select.in,textarea.ta", page).filter(x => IN(x) && !x.value.trim())].filter(Boolean).sort((a, b) => a.compareDocumentPosition(b) & 4 ? -1 : 1); if (c[0]) return c[0] } return p.el }
   function toast(s) { const t = document.createElement("div"); t.className = "hwx-t"; t.setAttribute("role", "status"); t.textContent = s; document.body.appendChild(t); setTimeout(() => t.remove(), 3200) }
 

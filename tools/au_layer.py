@@ -42,7 +42,7 @@ CSS = r""".au-w{display:inline-flex;gap:4px;vertical-align:middle;margin:0 6px 0
 
 JS = r"""(()=>{"use strict";if(window.__auLayer)return;window.__auLayer=1;
 const D=JSON.parse(document.getElementById("au-data").textContent),UK=(document.documentElement.lang||"").slice(0,2)!=="ru";
-const T=UK?{tap:"🔊 Натисни, щоб почути запис",you:"🎤 Твоя репліка",peer:"🎧 Запис увімкнено разом",slow:"повільніше",play:"слухати / зупинити"}:{tap:"🔊 Нажми, чтобы услышать запись",you:"🎤 Твоя реплика",peer:"🎧 Запись включена вместе",slow:"медленнее",play:"слушать / остановить"};
+const T=UK?{tap:"🔊 Натисни, щоб почути запис",you:"🗣️ Твоя репліка",peer:"🎧 Запис увімкнено разом",slow:"повільніше",play:"слухати / зупинити"}:{tap:"🔊 Нажми, чтобы услышать запись",you:"🗣️ Твоя реплика",peer:"🎧 Запись включена вместе",slow:"медленнее",play:"слушать / остановить"};
 const A=new Audio();A.preload="auto";let cur=null,toast=null,whoT=0;
 const btns=id=>Array.from(document.querySelectorAll('.au-b[data-au="'+id+'"],.au-s[data-au="'+id+'"]'));
 const mark=(id,slow,on)=>btns(id).forEach(b=>b.classList.toggle("on",on&&(b.classList.contains("au-b")||slow)));

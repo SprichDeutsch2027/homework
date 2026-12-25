@@ -640,7 +640,7 @@ table.loto tr.ia-row td{background:#FFE6A8;box-shadow:inset 0 0 0 2px #D99A00}
      Видим всегда один шаг. В p.fx-say лист — внутри раскрытой карточки, в прочих пунктах с data-b — под кнопками (.fx-br).
      Размытие (filter) шагам не добавлять: плавный blur здесь роняет страницу в WebKit. Ширины — без переходов и без вложенных сеток: Safari после смены карточки оставлял высоту узкого столбца (959 px вместо 200), и круг ужимал шрифт. */
   var ALPHA = /[A-Za-zÄÖÜäöüßÀ-ÿА-Яа-яЁёІіЇїЄєҐґ0-9{]/;
-  var NX = UK ? { s: "🎤 Разом", q: "💬 Питання", w: "↺ До слів" } : { s: "🎤 Целиком", q: "💬 Вопрос", w: "↺ К словам" };
+  var NX = UK ? { s: "🗣️ Разом", q: "💬 Питання", w: "↺ До слів" } : { s: "🗣️ Целиком", q: "💬 Вопрос", w: "↺ К словам" };
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e }
   function semi(x) { return (x || "").split(";").map(function (y) { return y.trim() }).filter(Boolean) }
   function emoCut(s) { var m = /^\s*(\S+)\s+([\s\S]*)$/.exec(s || ""); return m && !ALPHA.test(m[1]) ? [m[1], m[2].trim()] : ["", (s || "").trim()] }
