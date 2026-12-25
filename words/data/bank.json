@@ -4757,6 +4757,17 @@
 "s": "lesson"
 }
 ],
+"gitarre": [
+{
+"w": "die Gitarre",
+"t": [
+"гитар",
+"гітар"
+],
+"i": "img/lx/de16_U14_Starter_2026-12-25/gitarre.webp",
+"s": "lesson"
+}
+],
 "glas": [
 {
 "w": "das Glas",
@@ -5812,6 +5823,17 @@
 "s": "lesson"
 }
 ],
+"hobby": [
+{
+"w": "das Hobby",
+"t": [
+"хобби",
+"хобі"
+],
+"i": "img/lx/de16_U14_Starter_2026-12-25/hobby.webp",
+"s": "lesson"
+}
+],
 "hochfahren": [
 {
 "w": "hochfahren",
@@ -6679,6 +6701,18 @@
 "s": "chalk"
 }
 ],
+"kochen": [
+{
+"w": "kochen",
+"t": [
+"готов",
+"готув",
+"їжу"
+],
+"i": "img/lx/de16_U14_Starter_2026-12-25/kochen.webp",
+"s": "lesson"
+}
+],
 "kombination": [
 {
 "w": "die Kombination",
@@ -7266,6 +7300,16 @@
 "s": "chalk"
 }
 ],
+"lesen": [
+{
+"w": "lesen",
+"t": [
+"читат"
+],
+"i": "img/lx/de16_U14_Starter_2026-12-25/lesen.webp",
+"s": "lesson"
+}
+],
 "leserlich": [
 {
 "w": "leserlich",
@@ -7387,6 +7431,17 @@
 "траве"
 ],
 "i": "img/lx/de9_U7_Starter_2026-12-09/mai.webp",
+"s": "lesson"
+}
+],
+"malen": [
+{
+"w": "malen",
+"t": [
+"малюв",
+"рисов"
+],
+"i": "img/lx/de16_U14_Starter_2026-12-25/malen.webp",
 "s": "lesson"
 }
 ],
@@ -7854,6 +7909,17 @@
 "мюзик"
 ],
 "i": "img/lx/de89_U12_A2_2026-12-24/musical.webp",
+"s": "lesson"
+}
+],
+"musik": [
+{
+"w": "die Musik",
+"t": [
+"музик",
+"музык"
+],
+"i": "img/lx/de16_U14_Starter_2026-12-25/musik.webp",
 "s": "lesson"
 }
 ],
@@ -12800,6 +12866,18 @@
 ],
 "i": "img/T003/a_vorwahl.webp",
 "s": "chalk"
+}
+],
+"wandern": [
+{
+"w": "wandern",
+"t": [
+"поход",
+"похід",
+"ходит"
+],
+"i": "img/lx/de16_U14_Starter_2026-12-25/wandern.webp",
+"s": "lesson"
 }
 ],
 "warentrenner": [
