@@ -111,6 +111,11 @@ def emit(tl, lem, forms, alt):
         for m in Lm.values():
             for v in m.values():
                 if v[0] in fx: v[1:3] = fx[v[0]]
+        from tr_freq_fix import apply                  # частые слова: tools/tr_freq_fix_de.txt
+        FF = {k: v for m in F.values() for k, v in m.items()}; LF = {i: v for m in Lm.values() for i, v in m.items()}; apply(LF, FF)
+        F.clear(); Lm.clear()
+        for k, v in FF.items(): F[fnv(k) % NB][k] = v
+        for i, v in LF.items(): Lm[i >> 9][i] = v
     dump = lambda p, o: json.dump(o, open(os.path.join(out, p), "w"), ensure_ascii=False, separators=(",", ":"))
     for k in range(NB): dump(f"f{k:03x}.json", F.get(k, {}))
     for k, v in Lm.items(): dump(f"l{k}.json", v)
