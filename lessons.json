@@ -1,5 +1,17 @@
 [
 {
+"slug": "de94_U15_B1_2026-12-25",
+"title": "Flohmarkt & Secondhand · урок 15",
+"stufe": "B1",
+"level": "B1",
+"date": "2026-12-25",
+"date_h": "25.12.2026",
+"lang": "uk",
+"part1": true,
+"part2": true,
+"part3": true
+},
+{
 "slug": "de97_U15_A2_2026-12-25",
 "title": "Feiertage: Ostern, Karneval & Tag der Einheit · урок 15",
 "stufe": "A2",
@@ -10,16 +22,6 @@
 "part1": true,
 "part2": true,
 "part3": true
-},
-{
-"slug": "de94_U15_B1_2026-12-25",
-"title": "Flohmarkt & Secondhand · урок 15",
-"stufe": "B1",
-"level": "B1",
-"date": "2026-12-25",
-"date_h": "25.12.2026",
-"lang": "uk",
-"part1": true
 },
 {
 "slug": "en30_U15_A2_2026-12-25",
