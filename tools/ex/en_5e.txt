@@ -1,0 +1,85 @@
+# B2, вторая партия (25.12.2026): слова ядра без единого примера. Формат — ex_multi.py
+means | For many people here, the bus is the only [means] of transport. | Для багатьох людей тут автобус — єдиний засіб пересування. | Для многих людей здесь автобус — единственный способ передвижения.
+community | The whole [community] helped to rebuild the library. | Уся громада допомогла відбудувати бібліотеку. | Всё сообщество помогло восстановить библиотеку.
+data | We need more [data] before we decide. | Перш ніж вирішувати, нам потрібно більше даних. | Прежде чем решать, нам нужно больше данных.
+league | Their team plays in the second [league]. | Їхня команда грає в другій лізі. | Их команда играет во второй лиге.
+hell | Moving house in the rain was [hell]. | Переїзд під дощем був справжнім пеклом. | Переезд под дождём был настоящим адом.
+council | The city [council] wants to build a new park. | Міська рада хоче збудувати новий парк. | Городской совет хочет построить новый парк.
+particular | Are you looking for a [particular] color? | Ви шукаєте якийсь конкретний колір? | Вы ищете какой-то конкретный цвет?
+learning | [Learning] a language takes patience. | Вивчення мови потребує терпіння. | Изучение языка требует терпения.
+thus | The road was closed, and [thus] we arrived late. | Дорога була перекрита, і таким чином ми запізнилися. | Дорога была перекрыта, и таким образом мы опоздали.
+driving | [Driving] at night makes me tired. | Водіння вночі мене втомлює. | Вождение ночью меня утомляет.
+planning | Good [planning] saves a lot of money. | Гарне планування заощаджує чимало грошей. | Хорошее планирование экономит много денег.
+trial | The [trial] lasted three weeks. | Суд тривав три тижні. | Суд длился три недели.
+species | This [species] of bird lives only on one island. | Цей вид птахів живе лише на одному острові. | Этот вид птиц живёт только на одном острове.
+faith | She never lost [faith] in her students. | Вона ніколи не втрачала віри у своїх учнів. | Она никогда не теряла веры в своих учеников.
+understanding | Thank you for your [understanding]. | Дякуємо за розуміння. | Спасибо за понимание.
+nor | He doesn't smoke, [nor] does he drink. | Він не курить і не п'є також. | Он не курит и не пьёт тоже.
+shooting | The police heard the [shooting] from two streets away. | Поліція почула стрілянину за дві вулиці. | Полиция услышала стрельбу за две улицы.
+existing | [Existing] customers get a small discount. | Наявні клієнти отримують невелику знижку. | Существующие клиенты получают небольшую скидку.
+funds | The school is raising [funds] for a new gym. | Школа збирає кошти на новий спортзал. | Школа собирает средства на новый спортзал.
+core | Trust is at the [core] of every friendship. | Довіра — суть кожної дружби. | Доверие — суть любой дружбы.
+nuclear | The country closed its last [nuclear] power plant. | Країна закрила свою останню атомну електростанцію. | Страна закрыла свою последнюю атомную электростанцию.
+initial | My [initial] plan was much simpler. | Мій початковий план був значно простіший. | Мой первоначальный план был намного проще.
+purchase | Keep the receipt for every [purchase]. | Зберігайте чек за кожну покупку. | Сохраняйте чек за каждую покупку.
+crew | The [crew] prepared the plane for landing. | Екіпаж підготував літак до посадки. | Экипаж подготовил самолёт к посадке.
+loan | They took out a [loan] to buy a car. | Вони взяли кредит на автомобіль. | Они взяли кредит на машину.
+route | Is there a shorter [route] to the airport? | Чи є коротший маршрут до аеропорту? | Есть ли маршрут до аэропорта покороче?
+sector | Most jobs here are in the service [sector]. | Більшість робочих місць тут — у сфері послуг. | Большинство рабочих мест здесь — в сфере услуг.
+specifically | I [specifically] asked for no onions. | Я окремо просила без цибулі. | Я отдельно просила без лука.
+determined | She is [determined] to finish the marathon. | Вона рішуче налаштована пробігти марафон до кінця. | Она решительно настроена пробежать марафон до конца.
+distribution | Volunteers help with the [distribution] of food. | Волонтери допомагають із розподілом їжі. | Волонтёры помогают с распределением еды.
+lay | Please [lay] the baby on the blanket. | Будь ласка, поклади немовля на ковдру. | Пожалуйста, положи малыша на одеяло.
+phase | The project is in its final [phase]. | Проєкт на завершальній фазі. | Проект в завершающей фазе.
+troops | The [troops] left the city in the morning. | Уранці війська залишили місто. | Утром войска покинули город.
+bomb | Workers found an old [bomb] under the bridge. | Робітники знайшли під мостом стару бомбу. | Рабочие нашли под мостом старую бомбу.
+rural | Buses are rare in [rural] areas. | У сільській місцевості автобуси ходять рідко. | В сельской местности автобусы ходят редко.
+assets | The company had to sell some of its [assets]. | Компанії довелося продати частину активів. | Компании пришлось продать часть активов.
+identify | Can you [identify] this plant? | Можеш визначити, що це за рослина? | Можешь определить, что это за растение?
+manufacturing | [Manufacturing] moved to a cheaper region. | Виробництво перенесли в дешевший регіон. | Производство перенесли в более дешёвый регион.
+perspective | Try to see it from her [perspective]. | Спробуй подивитися на це з її погляду. | Попробуй взглянуть на это с её точки зрения.
+carbon | Trees store a lot of [carbon]. | Дерева накопичують багато вуглецю. | Деревья накапливают много углерода.
+resistance | The plan met strong [resistance]. | План зустрів сильний опір. | План встретил сильное сопротивление.
+absolute | We need [absolute] silence during the recording. | Під час запису нам потрібна абсолютна тиша. | Во время записи нам нужна абсолютная тишина.
+marine | Plastic is dangerous for [marine] animals. | Пластик небезпечний для морських тварин. | Пластик опасен для морских животных.
+suffering | The new drug can reduce [suffering]. | Нові ліки можуть зменшити страждання. | Новое лекарство может уменьшить страдания.
+therapy | After the accident he needed physical [therapy]. | Після аварії йому знадобилася фізіотерапія. | После аварии ему понадобилась физиотерапия.
+convention | Thousands of fans came to the comic [convention]. | На з'їзд любителів коміксів приїхали тисячі фанатів. | На съезд любителей комиксов приехали тысячи фанатов.
+extensive | The storm caused [extensive] damage. | Буря завдала значної шкоди. | Буря нанесла обширный ущерб.
+universal | Music is a [universal] language. | Музика — універсальна мова. | Музыка — всеобщий язык.
+clothing | Bring warm [clothing] for the trip. | Візьміть у поїздку теплий одяг. | Возьмите в поездку тёплую одежду.
+extent | To some [extent], you are right. | Певною мірою ти маєш рацію. | В какой-то степени ты прав.
+loving | He grew up in a [loving] family. | Він виріс у люблячій родині. | Он вырос в любящей семье.
+accused | The [accused] didn't say a word in court. | Обвинувачений у суді не сказав ані слова. | Обвиняемый в суде не сказал ни слова.
+gear | We packed our camping [gear] into the van. | Ми склали наше туристичне спорядження у фургон. | Мы сложили наше туристическое снаряжение в фургон.
+bars | The lion walked up and down behind the [bars]. | Лев ходив туди-сюди за ґратами. | Лев ходил туда-сюда за решёткой.
+penalty | The [penalty] for late payment is ten dollars. | Штраф за прострочений платіж — десять доларів. | Штраф за просроченный платёж — десять долларов.
+media | The story was all over the [media]. | Про цю історію писали всі медіа. | Об этой истории писали все СМИ.
+profile | Her [profile] doesn't show her real name. | У її профілі не вказано справжнє ім'я. | В её профиле не указано настоящее имя.
+reference | My old boss wrote me a good [reference]. | Мій колишній керівник написав мені гарну рекомендацію. | Мой бывший начальник написал мне хорошую рекомендацию.
+motion | The [motion] of the boat made him sick. | Від хитання човна йому стало зле. | От движения лодки ему стало плохо.
+heading | Write a short [heading] above each paragraph. | Напишіть короткий заголовок над кожним абзацом. | Напишите короткий заголовок над каждым абзацем.
+tag | The price is on the [tag]. | Ціна вказана на бирці. | Цена указана на бирке.
+memorial | They put flowers at the [memorial]. | Вони поклали квіти до меморіалу. | Они положили цветы к мемориалу.
+blues | My grandfather loves jazz and [blues]. | Мій дідусь любить джаз і блюз. | Мой дедушка любит джаз и блюз.
+alert | Drivers must stay [alert] in the fog. | У тумані водії мають бути уважними. | В тумане водители должны быть внимательными.
+investigate | The police will [investigate] the case. | Поліція розслідуватиме цю справу. | Полиция будет расследовать это дело.
+accounting | She works in [accounting]. | Вона працює в бухгалтерії. | Она работает в бухгалтерии.
+printing | Color [printing] costs a bit more. | Кольоровий друк коштує трохи дорожче. | Цветная печать стоит немного дороже.
+tribute | The concert was a [tribute] to the old singer. | Концерт був даниною пам'яті старому співакові. | Концерт был данью памяти старому певцу.
+graphics | The [graphics] in this game are amazing. | Графіка в цій грі неймовірна. | Графика в этой игре потрясающая.
+rear | The [rear] window won't open. | Заднє вікно не відчиняється. | Заднее окно не открывается.
+establishment | The [establishment] of the club took two years. | Заснування клубу тривало два роки. | Основание клуба заняло два года.
+abandoned | Cats live in the [abandoned] house. | У покинутому будинку живуть коти. | В заброшенном доме живут коты.
+congratulations | [Congratulations] on your new job! | Вітаю з новою роботою! | Поздравляю с новой работой!
+convinced | I'm [convinced] that we can do it. | Я переконана, що ми впораємося. | Я убеждена, что мы справимся.
+mortgage | They pay the [mortgage] every month. | Щомісяця вони сплачують іпотеку. | Каждый месяц они платят ипотеку.
+bishop | The [bishop] opened the new church. | Єпископ відкрив нову церкву. | Епископ открыл новую церковь.
+enterprise | It started as a small family [enterprise]. | Починалося все як маленьке сімейне підприємство. | Начиналось всё как маленькое семейное предприятие.
+possession | This ring is her most valuable [possession]. | Ця каблучка — найцінніше, що в неї є. | Это кольцо — самое ценное, что у неё есть.
+spin | The wheels began to [spin] on the ice. | Колеса почали крутитися на льоду. | Колёса начали крутиться на льду.
+comprehensive | The report gives a [comprehensive] picture of the problem. | Звіт дає всебічну картину проблеми. | Отчёт даёт всестороннюю картину проблемы.
+fate | Nobody knows the [fate] of the lost ship. | Ніхто не знає долі зниклого корабля. | Никто не знает судьбы пропавшего корабля.
+gene | A single [gene] can change eye color. | Один-єдиний ген може змінити колір очей. | Один-единственный ген может изменить цвет глаз.
+headquarters | The company moved its [headquarters] to Boston. | Компанія перенесла головний офіс до Бостона. | Компания перенесла головной офис в Бостон.
+regard | Many people [regard] him as a hero. | Багато хто вважає його героєм. | Многие считают его героем.
