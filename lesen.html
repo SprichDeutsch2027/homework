@@ -82,11 +82,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   const paint = () => { M.querySelectorAll(".pp").forEach((p, i) => { p.classList.toggle("now", i === cur); p.querySelector(".pl").textContent = i === cur ? "■" : "▶" }); $("all").textContent = cur >= 0 && chain ? "■ " + T.stop : "▶ " + T.all };
   const stop = () => { A.pause(); try { speechSynthesis.cancel() } catch (e) { } cur = -1; paint() };
   const fin = () => { const i = cur; if (i < 0) return; if (i === D.p.length - 1) put("t", 1); if (chain && i + 1 < D.p.length) play(i + 1); else { cur = -1; paint() } };
-  const play = i => { A.pause(); try { speechSynthesis.cancel() } catch (e) { } cur = i; paint(); const r = slow ? .78 : /Starter|A1|A2/.test(D.level) ? .92 : 1;
+  const play = i => { A.pause(); try { speechSynthesis.cancel() } catch (e) { } cur = i; paint(); const r = slow ? .78 : me.read && me.read.n ? 1 : /Starter|A1|A2/.test(D.level) ? .92 : 1;
     if (i < nA) { A.src = `${dir}read_${i + 1}.mp3?v=${me.read.v || 1}`; A.preservesPitch = true; A.playbackRate = r; A.play().then(() => { A.playbackRate = r }).catch(() => { }); }
     else try { const u = new SpeechSynthesisUtterance(D.p[i].s.map(s => s[0]).join(" ")); u.lang = D.tl === "de" ? "de-DE" : "en-US"; u.rate = r * .95; u.onend = fin; speechSynthesis.speak(u) } catch (e) { fin() }
     const el = M.querySelectorAll(".pp")[i], b = el.getBoundingClientRect(); if (b.top < 120 || b.bottom > innerHeight - 40) scrollTo({ top: b.top + scrollY - 150, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }) };
-  A.onended = fin; $("all").onclick = () => { if (cur >= 0) { chain = false; return stop() } chain = true; play(0) }; $("slow").onclick = e => { slow = !slow; e.currentTarget.classList.toggle("on", slow); e.currentTarget.setAttribute("aria-pressed", slow); A.playbackRate = slow ? .78 : /Starter|A1|A2/.test(D.level) ? .92 : 1 };
+  A.onended = fin; $("all").onclick = () => { if (cur >= 0) { chain = false; return stop() } chain = true; play(0) }; $("slow").onclick = e => { slow = !slow; e.currentTarget.classList.toggle("on", slow); e.currentTarget.setAttribute("aria-pressed", slow); A.playbackRate = slow ? .78 : me.read && me.read.n ? 1 : /Starter|A1|A2/.test(D.level) ? .92 : 1 };
   M.querySelectorAll("[data-play]").forEach(b => b.onclick = () => { const i = +b.dataset.play; chain = false; i === cur ? stop() : play(i) });
   /* дочитал до вопросов — первая лампочка */
   new IntersectionObserver((en, o) => { if (en.some(x => x.isIntersecting) && S.t == null) { put("t", 1) } }, { threshold: .4 }).observe(M.querySelector(".qq"));

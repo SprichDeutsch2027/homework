@@ -7,6 +7,9 @@ alba (f) и juergen (m); английский — eve (f) и michael (m)). Об�
 Каждый кусок слушает Whisper (faster-whisper), непохожий дубль пишется заново (до 4 попыток), потом проверяется вся
 запись: узнаваемость, темп, паузы, живость интонации; не прошедшая — пишется заново (до 3 раз), остаётся лучшая.
 
+НОВЫЙ ГОЛОС (v5, принят преподавателем 24.12.2026): этот скрипт по-прежнему пишет запись сразу голосом Pocket TTS — урок выходит без ожидания, — а после push
+GitHub сам (.github/workflows/lesson-voice.yml, без Claude и без кредитов) заменяет её на странице голосом v5. Делать ничего не нужно, ждать не нужно.
+
 СВОЙ ДВИЖОК (будущее, Sprich-Stimme): в voices.json у языка и пола поменять ["pocket", голос, модель] на
 ["stimme", голос, модель] и положить tools/stimme_engine.py с функцией synth(text, voice, model, lang) -> (wave float32, sample_rate).
 Движок и голос входят в хеш записи, поэтому после замены `lesson_tts.py … --out audio` сам переозвучит всё заново.
@@ -25,7 +28,7 @@ alba (f) и juergen (m); английский — eve (f) и michael (m)). Об�
 Нужны: pip install --break-system-packages pocket-tts soundfile faster-whisper scipy (≈5 мин, один раз в сессии), ffmpeg.
 Озвучка недоступна → выход с кодом 2; страница тогда читает текст голосом браузера (au_layer.py берёт текст из audio.json).
 Лицензии: Pocket TTS — веса CC BY 4.0 (подпись есть на сайте)."""
-import argparse, difflib, hashlib, json, os, re, subprocess, sys, tempfile
+import argparse, base64, difflib, hashlib, json, os, re, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 VERSION = "lesson-tts-2"
@@ -78,6 +81,13 @@ def lint(it, lang):
 
 def item_hash(it, vo, lang):
     return hashlib.md5(json.dumps([VERSION, lang, it.get("lines"), it.get("slow", False), vo[lang]], ensure_ascii=False).encode()).hexdigest()[:12]
+
+
+def text_tag(it, lang, mark="sdv"):
+    """25.12: текст и голоса записи — внутри самого mp3 (поле «комментарий»). По нему GitHub Actions (lesson-voice.yml, tools/voice/lesson_v5.py) после публикации
+    переозвучивает запись новым голосом преподавателя, где бы она ни лежала: часть урока, домашний тест, «Читай далі», «Розмова». Готовая помечена «sdv5»."""
+    t = json.dumps({"l": lang, "i": {k: it[k] for k in ("id", "lines", "slow", "long") if it.get(k)}}, ensure_ascii=False, separators=(",", ":"))
+    return ["-metadata", f"comment={mark}:" + base64.b64encode(t.encode()).decode()]
 
 
 def main():
@@ -240,7 +250,7 @@ def main():
         with tempfile.TemporaryDirectory() as d:
             sf.write(f"{d}/a.wav", w, sr)
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{d}/a.wav", "-af", "adelay=150,loudnorm=I=-18:TP=-2:LRA=11,apad=pad_dur=0.3",
-                            "-ac", "1", "-ar", "24000", "-c:a", "libmp3lame", "-b:a", BITRATE, os.path.join(a.out, it["id"] + ".mp3")], check=True)
+                            "-ac", "1", "-ar", "24000", "-c:a", "libmp3lame", "-b:a", BITRATE, *text_tag(it, lang), os.path.join(a.out, it["id"] + ".mp3")], check=True)
         open(os.path.join(a.out, it["id"] + ".hash"), "w").write(h)
         print(f"[{i}/{len(todo)}] {it['id']}: {len(w) / sr:.1f} с", flush=True)
     if todo: print("Готово:", len(todo), "записей в", a.out, f"· перезаписано дублей кусков: {stats['retake']}")
