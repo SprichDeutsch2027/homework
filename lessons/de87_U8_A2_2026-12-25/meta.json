@@ -328,7 +328,8 @@
  "read": {
   "t": "Eine Kerze um halb sieben",
   "a": 4,
-  "v": 1
+  "v": 2,
+  "n": 1
  },
  "hw": "https://sprichdeutsch2027.github.io/homework/de87_U8_A2_2026-12-25.html"
 }
