@@ -7,7 +7,7 @@ def phones(tl, texts):      # пачкой: текст → звуки без у�
     from phonemizer import phonemize
     T = [t for t in dict.fromkeys(texts) if (tl, t) not in _C]
     if T:
-        P = phonemize([re.sub(r"[^\w' äöüßÄÖÜ]", " ", tts_text(t)) or "-" for t in T], language="de" if tl == "de" else "en-us", backend="espeak", strip=True, language_switch="remove-flags", njobs=1, preserve_empty_lines=True)
+        P = phonemize([re.sub(r"[^\w' äöüßÄÖÜ]", " ", tts_text(re.sub(r"\s*%", " Prozent" if tl == "de" else " percent", re.sub(r"(?<=\d)[.,](?=\d{3}\b)", "", t)))) or "-" for t in T], language="de" if tl == "de" else "en-us", backend="espeak", strip=True, language_switch="remove-flags", njobs=1, preserve_empty_lines=True)
         for t, p in zip(T, P):
             p = re.sub(r"[\sˈˌːˑ̩̃]", "", p)
             if tl == "de": p = re.sub(r"(?<=[aeiouyɑɛɪɔʊʏøœə])[ɾrʁ](?![aeiouyɑɛɪɔʊʏøœə])", "", p.replace("ɐ", "ə").replace("ɜ", "ə"))      # r после гласной не произносится: Jahr = Ja
