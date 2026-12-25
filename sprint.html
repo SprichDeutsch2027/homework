@@ -93,6 +93,7 @@ input[type=date]{height:38px;border:1px solid var(--line);border-radius:12px;pad
 <nav class="wlnk" aria-label="Мої слова" data-ru-aria="Мои слова"><a href="wortschatz.html"><i data-ico="voc"></i><span data-ru="Мой запас">Мій запас</span></a><a href="basket.html"><i data-ico="basket"></i><span data-ru="Корзинка">Кошик</span><em id="wlB"></em></a><button type="button" id="wlC"><i data-ico="user"></i><span data-ru="Мой кабинет">Мій кабінет</span></button></nav>
 <section class="card tdc" id="today" hidden></section>
 <div class="card row" id="cfg"></div>
+<section class="card" id="markt" hidden></section>
 <section class="card gzc" id="groza" hidden></section>
 <section class="card fgc" id="forge" hidden></section>
 <section class="card gdc" id="garden" hidden></section>
@@ -122,13 +123,14 @@ document.getElementById("wlC").onclick=()=>window.siteCab&&window.siteCab.open()
 <script src="thaw-games3.js?v=1" defer></script>
 <script src="glog.js?v=1" defer></script>
 <script src="thaw.js?v=6" defer></script>
-<script src="levels.js?v=4" defer></script>
+<script src="levels.js?v=5" defer></script>
 <script src="brain.js?v=3" defer></script>
 <script src="mem.js?v=2" defer></script>
-<script src="groza.js?v=7" defer></script>
+<script src="groza.js?v=8" defer></script>
 <script src="forge.js?v=3" defer></script>
 <script src="garden-xmas.js?v=1" defer></script>
 <script src="garden.js?v=2" defer></script>
+<script src="markt.js?v=1" defer></script>
 <script src="today.js?v=2" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
@@ -273,7 +275,7 @@ document.addEventListener("DOMContentLoaded", () => {
   async function loadLv(lv, pas, file) {
     const id = file || (pas ? "P" : "") + lv; if (LOADED.has(id + (pas ? "~p" : ""))) return; LOADED.add(id + (pas ? "~p" : ""));
     if (!file && IDX && IDX[tl] && !(IDX[tl][pas ? "p" : "a"] || {})[lv]) return;
-    const D = await fetch(`words/data/sprint/${tl}_${id}.json?v=4`).then(r => r.ok ? r.json() : null).catch(() => null);
+    const D = await fetch(`words/data/sprint/${tl}_${id}.json?v=5`).then(r => r.ok ? r.json() : null).catch(() => null);
     (D && D.w || []).forEach(r => { add(r[0], r[1], r[2], pas ? "pas" : "level", r[4], r[5], r[6]); const o = INFO.get(keyOf(r[0])); if (o && !o.lv) { o.lv = lv; if (pas) o.p = 1 } push(pas ? "pas" : "level", r[0]) });
   }
   const unseen = src => order[src].filter(k => !S.w[k] || (!S.w[k].b && !S.w[k].k)).length;
@@ -366,7 +368,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const streak = () => { let n = 0, d = Date.now(); if (!(S.day[dayKey(d)] || 0)) d -= 864e5; while (S.day[dayKey(d)] > 0) { n++; d -= 864e5 } return n };
   let snAll = false;
   function drawThaw() {
-    drawXmas(); if (window.SdLevels && IDX) SdLevels.card(); if (window.SdGroza) SdGroza.card(); if (window.SdForge) SdForge.card(); if (window.SdGarden) SdGarden.card(); if (window.SdToday) SdToday.card(); drawLsn(); drawBk(); $("oldt").textContent = ru() ? "🖼 Слова тем с картинками и жестами" : "🖼 Слова тем з малюнками й жестами"; $("oths").textContent = ru() ? "Другие тренировки, план и источники слов" : "Інші тренування, план і джерела слів";
+    drawXmas(); if (window.SdLevels && IDX) SdLevels.card(); if (window.SdGroza) SdGroza.card(); if (window.SdForge) SdForge.card(); if (window.SdGarden) SdGarden.card(); if (window.SdMarkt) SdMarkt.card(); if (window.SdToday) SdToday.card(); drawLsn(); drawBk(); $("oldt").textContent = ru() ? "🖼 Слова тем с картинками и жестами" : "🖼 Слова тем з малюнками й жестами"; $("oths").textContent = ru() ? "Другие тренировки, план и источники слов" : "Інші тренування, план і джерела слів";
     const t = T(), X = window.Thaw, el = $("thaw"); if (!X) { el.hidden = true; return } el.hidden = false; const ks = thawKeys(), n = thN(), st = streak();
     el.innerHTML = `<div><h2>${t.thT}</h2><p>${t.thP}</p><div class="row"><button class="btn main" id="th"${ks.length ? "" : " disabled"}>${t.thG}</button><span class="seg" id="thn">${[5, 7, 10].map(x => `<button data-x="${x}" class="${x === n ? "on" : ""}" aria-pressed="${x === n}">${x}</button>`).join("")}</span>${hardKeys().length > 2 ? `<button class="btn" id="thh">${t.thH(hardKeys().length)}</button>` : ""}</div><p style="margin:12px 0 0">${ks.length ? t.thS(ks.length) : t.thN}${st > 1 ? " · " + t.dayS(st) : ""}</p></div><div class="thp" lang="${tl}">${ks.map(k => { const o = INFO.get(k), r = S.w[k] || {}; return `<div>${X.flake(o.w, r.a || 0)}<span class="${r.b ? "" : "u"}">${esc(o.w.replace(ART, ""))}</span></div>` }).join("")}</div>`;
     if (!drawThaw.ai) { drawThaw.ai = 1; setTimeout(aiAsk, 1200) }
@@ -398,7 +400,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const stems = s => new Set((String(s || "").toLowerCase().replace(/ё/g, "е").match(/[а-яіїєґ'’]{3,}/g) || []).map(x => x.slice(0, 5))), sense = (o, uk, r) => { const a = stems(o.uk + " " + o.ru), b = stems(uk + " " + r); return [...b].some(x => a.has(x)) };
   const wkC = {}; const wkH = s => { let h = 0x811c9dc5; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0 } return h };
   /* банк примеров words/data/exs (tools/ex_build.py): авторские предложения сайта с проверенным переводом — [предложение, начало формы, длина, uk, ru, вид] */
-  const grab = (dir, f) => { const k = dir + tl + f; return wkC[k] || (wkC[k] = fetch(`words/data/${dir}/${tl}/${f}.json${dir === "exs" ? "?v=3" : ""}`).then(r => r.ok ? r.json() : {}).catch(() => { delete wkC[k]; return {} })) };
+  const grab = (dir, f) => { const k = dir + tl + f; return wkC[k] || (wkC[k] = fetch(`words/data/${dir}/${tl}/${f}.json${dir === "exs" ? "?v=4" : ""}`).then(r => r.ok ? r.json() : {}).catch(() => { delete wkC[k]; return {} })) };
   const exC = () => jp(LS("sd_thaw_ex"), {}) || {}, exId = o => tl + "|" + keyOf(o.w);      // примеры и правки ИИ: {a: [[предложение, uk, ru]…], f: {предложение: [uk, ru] | 0}}
   async function thawEx(o) {
     const b = o.w.replace(ART, "").trim(), low = b.toLowerCase(), c = (coreOf(b) || "").toLowerCase(), L = L1(), li = L === "uk" ? 3 : 4, out = [], seen = new Set(), AI = exC()[exId(o)] || {}, put = f => { const k = nrm(f.p + f.f + f.q); if (seen.has(k) || out.length > 8) return; seen.add(k); out.push(f) };
@@ -624,6 +626,7 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ---------- 🔥 Кузня (forge.js) и ☀ «Сьогодні» (today.js), 24.12.2026 ---------- */
   const sayRdy = async () => { let r; do { r = READY; await r } while (r !== READY); await Promise.race([SiteSay.ready(tl), new Promise(x => setTimeout(x, 2500))]) }, goHome = () => { drawHome(); window.dispatchEvent(new Event("sd-wd")) };
   if (window.SdGarden) SdGarden.init({ S: () => S, tl: () => tl, ru, esc, save, nrm, play, speak: s => SiteSay.say(s, { tl }), audio: audioOn, stop: () => SiteSay.stop(), ready: sayRdy, base: async () => { let r; do { r = READY; await r } while (r !== READY) }, home: goHome, bump: () => { S.day[dayKey()] = (S.day[dayKey()] || 0) + 1 } });
+  if (window.SdMarkt) SdMarkt.init({ S: () => S, tl: () => tl, ru, esc, save, nrm, play, speak: s => SiteSay.say(s, { tl }), audio: audioOn, stop: () => SiteSay.stop(), ready: sayRdy, base: async () => { let r; do { r = READY; await r } while (r !== READY) }, home: goHome, bump: () => { S.day[dayKey()] = (S.day[dayKey()] || 0) + 1 } });      // ⭐ «Зірка з ярмарку» — рождественский комплекс из пяти игр
   if (window.SdForge) SdForge.init({ S: () => S, tl: () => tl, ru, esc, save, nrm, play, speak: s => SiteSay.say(s, { tl }), audio: audioOn, stop: () => SiteSay.stop(), ready: sayRdy, base: async () => { let r; do { r = READY; await r } while (r !== READY) }, home: goHome, bump: () => { S.day[dayKey()] = (S.day[dayKey()] || 0) + 1 } });
   if (window.SdToday) SdToday.init({ S: () => S, tl: () => tl, ru, esc, save, day: () => dayKey(), ready: sayRdy, home: goHome, audio: audioOn, streak: () => streak(), info: k => INFO.get(k), okEx: k => !!okEx(k), known: isKn, isDue: k => isDue(S.w[k]), due: () => dueList().map(x => x[0]).filter(k => okEx(k)), voc: () => ((jp(LS("sd_voc_" + tl), {}) || {}).log || []).slice(-1)[0],
     fresh: async n => { await ensureLevel(); const own = [...new Set(LSN.slice().sort((a, b) => b.at - a.at).slice(0, 3).flatMap(x => x.ks).concat(order.board, order.basket))].filter(k => okEx(k) && !isKn(k)); return { own: own.slice(0, n), path: newOnes(n + own.length + 60).filter(k => !own.includes(k) && !SVC.has(INFO.get(k).w.toLowerCase())).slice(0, Math.max(0, n - own.length)) } }, level: lv => { S.goal.lv = lv; S.goal.set = 1; save(); return boot() } });
@@ -640,7 +643,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function boot() { const n = ++bootN; return READY = boot1(n) }
   async function boot1(n) {
     load(); $("h1").textContent = "⚡ " + (ru() ? "Слова-спринт" : "Слова-спринт"); INFO.clear(); for (const k in order) order[k] = []; drawHome(); $("tip").textContent = T().loading;
-    if (!IDX) IDX = await fetch("words/data/sprint/index.json?v=3").then(r => r.ok ? r.json() : null).catch(() => null);
+    if (!IDX) IDX = await fetch("words/data/sprint/index.json?v=4").then(r => r.ok ? r.json() : null).catch(() => null);
     if (n !== bootN) return READY; drawHome();
     await collect(n); if (n !== bootN) return READY; if (XSEAS || Object.values(S.w).some(r => r.x)) await xInfo(); if (n !== bootN) return READY; if ($("run").hidden) drawHome();
     if (!PULLED[tl]) { PULLED[tl] = 1; const l = tl; pull().then(() => { if (l === tl) { bkLoad(); if ($("run").hidden) drawHome() } }) }
@@ -648,7 +651,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   const wait = () => new Promise(res => { let n = 0; const t = setInterval(() => { if (window.siteLang || ++n > 40) { clearInterval(t); res() } }, 50) });
   if (XSEAS) xLibLoad().then(() => { if ($("run").hidden) drawXmas() });
-  wait().then(() => boot()).then(() => { if (Q.get("go") === "thaw") startThaw(); if (Q.get("go") === "due" && window.SdGroza) { if (dueList().length) SdGroza.thunder(null, { n: +Q.get("n") || 25 }); else if (window.SdForge && SdForge.due().length) SdForge.start({ k: ["v", "n", "r"].find(k => SdForge.due(k).length), rev: 1 }); else if (window.SdGarden && SdGarden.due().length) SdGarden.start({ rev: 1 }); setInterval(() => { if (window.SdBrain && !dueList().some(([k]) => okEx(k))) SdBrain.mark("w") }, 2000) } if (Q.get("go") === "ls") goLs(Q.get("l") || "*"); if (window.SdGarden && (Q.get("go") === "garden" || Q.get("sh") === "t")) { if (Q.get("rev") && SdGarden.due().length) SdGarden.start({ rev: 1 }); else SdGarden.open() } else if (Q.get("go") === "forge" && window.SdForge) { const k = Q.get("sh") || "v"; if (Q.get("rev") && SdForge.due(k).length) SdForge.start({ k, rev: 1 }); else SdForge.open(k) } if (Q.get("go") === "groza" && window.SdGroza) { if (Q.get("book")) goBook(Q.get("book"), Q.get("pg") ? (jp(sessionStorage.getItem("sd_gz_ks"), {}) || {}).ks : 0); else if (Q.get("src") === "basket" && order.basket.length) SdGroza.from({ id: "mine", t: "🧺", L: order.basket.filter(k => okEx(k) && !isKn(k)), n: 25 }); else SdGroza.open() } });
+  wait().then(() => boot()).then(() => { if (Q.get("go") === "thaw") startThaw(); if (Q.get("go") === "due" && window.SdGroza) { if (dueList().length) SdGroza.thunder(null, { n: +Q.get("n") || 25 }); else if (window.SdForge && SdForge.due().length) SdForge.start({ k: ["v", "n", "r"].find(k => SdForge.due(k).length), rev: 1 }); else if (window.SdGarden && SdGarden.due().length) SdGarden.start({ rev: 1 }); setInterval(() => { if (window.SdBrain && !dueList().some(([k]) => okEx(k))) SdBrain.mark("w") }, 2000) } if (Q.get("go") === "ls") goLs(Q.get("l") || "*"); if (Q.get("go") === "markt" && window.SdMarkt) SdMarkt.start(); if (window.SdGarden && (Q.get("go") === "garden" || Q.get("sh") === "t")) { if (Q.get("rev") && SdGarden.due().length) SdGarden.start({ rev: 1 }); else SdGarden.open() } else if (Q.get("go") === "forge" && window.SdForge) { const k = Q.get("sh") || "v"; if (Q.get("rev") && SdForge.due(k).length) SdForge.start({ k, rev: 1 }); else SdForge.open(k) } if (Q.get("go") === "groza" && window.SdGroza) { if (Q.get("book")) goBook(Q.get("book"), Q.get("pg") ? (jp(sessionStorage.getItem("sd_gz_ks"), {}) || {}).ks : 0); else if (Q.get("src") === "basket" && order.basket.length) SdGroza.from({ id: "mine", t: "🧺", L: order.basket.filter(k => okEx(k) && !isKn(k)), n: 25 }); else SdGroza.open() } });
   if (Q.get("lv") && window.SdLevels) wait().then(() => { const f = () => S && IDX ? SdLevels.open(Q.get("lv")) : setTimeout(f, 60); f() });      // ?lv=A1&tl=en — сразу карта уровня      // ?go=thaw — кнопка «❄ Розморозити» в Корзинке
 });
 </script>

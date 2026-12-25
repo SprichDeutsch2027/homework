@@ -58,7 +58,7 @@
   const DAY = 1440, eveMin = () => { const d = new Date(), e = new Date(d); e.setHours(19, 30, 0, 0); let m = (e - d) / 6e4; return m > 150 ? m : m > -90 ? Math.max(60, 0) : 240 };
   const BET = [() => eveMin(), () => DAY * .8, () => DAY * 3, () => DAY * 7, () => DAY * 30], BB = [2, 4, 5, 6, 7], M = () => window.SdMem, GL = () => window.SdGl, CH = { hear: 1, ctx: 1, mean: 1, pick: 1, gapw: 1 }, kmOf = min => Math.max(1, Math.round(Math.pow(min / 10, .62)));      // 10 мин — 1 км, сутки — 22, неделя — 73, месяц — 180
 
-  async function bridge(tl = C.tl()) { return BR[tl] || (BR[tl] = await fetch(`words/data/groza/${tl}.json?v=1`).then(r => r.ok ? r.json() : {}).catch(() => ({}))) }
+  async function bridge(tl = C.tl()) { return BR[tl] || (BR[tl] = await fetch(`words/data/groza/${tl}.json?v=2`).then(r => r.ok ? r.json() : {}).catch(() => ({}))) }
   /* цена: 1 — части знакомы или звучит как родное, 2 — есть за что зацепиться, 3 — новое; have — что уже выучено или пройдёт раньше в этой же грозе */
   function price(k, have) { const b = (BR[C.tl()] || {})[k], h = x => known(x) || have && have.has(x); if (!b) return 3; const s = typeof b[b.length - 1] === "number" ? b[b.length - 1] : 0; if (s >= 88) return 1;
     if (b[0] === "c") return h(b[1]) && h(b[3]) ? 1 : h(b[1]) || h(b[3]) || s ? 2 : 3; if (b[0] === "d") return h(b[1]) ? /^-/.test(b[2]) || b[2] === "das" || /^un-/.test(b[2]) ? 1 : 2 : s ? 2 : 3; return 2 }
