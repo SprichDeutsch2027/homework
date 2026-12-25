@@ -201,8 +201,9 @@
  "part3": true,
  "read": {
   "t": "Ein Konzert im Haus",
-  "a": 0,
-  "v": 1
+  "a": 1,
+  "v": 2,
+  "n": 0
  },
  "hw": "https://sprichdeutsch2027.github.io/homework/de16_U14_Starter_2026-12-25.html"
 }
