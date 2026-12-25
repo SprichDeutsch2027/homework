@@ -88,7 +88,10 @@ DE_ADD = {"perfekt": [["trennbar", "eingeschaltet, zugenommen, ausgeliehen"], ["
           "dativ": [["Pl. + -n", "mit den Zuschauern, den Freunden"],
                     ["{сначала Dat., потом Akk.||спочатку Dat., потім Akk.}", "Can erklärt ihr die Spülmaschine."],
                     # 24.12: es/ihn раньше Dat. и «когда» ×10 в 2 уроках (de47_U7 B1 2.5, сам 0) — по объяснению «местоимение приоритетнее и обстоятельства времени»
-                    ["{Akk. — местоимение → сразу после глагола и подлежащего||Akk. — займенник → одразу після дієслова й підмета}", "Can erklärt sie ihr. · Kurz vor Mitternacht hat Sabine es dem Nachbarn geschenkt. · Sie hat es mir gestern erzählt."]],
+                    ["es, ihn, sie {— сразу после глагола и подлежащего||— одразу після дієслова й підмета}", "Can erklärt sie ihr. · Kurz vor Mitternacht hat Sabine es dem Nachbarn geschenkt. · Sie hat es mir gestern erzählt."],
+                    # 25.12: подпись «es, ihn, sie — …» короче; Dativ ×20 в 2 уроках (a2_6 A2 2.4 «Tim passt überhaupt nicht die Hose» → «Die Hose passt Tim überhaupt nicht.», 2.8 gehören; сам 1) —
+                    # по объяснению «После stehen, passen, gefallen, gehören — Dativ: Blau steht mir nicht.», «Тим — объект (кому?), подлежащее — die Hose»
+                    ["passen, stehen, gefallen, gehören", "Die Hose passt Tim nicht. ({кому? — Tim||кому? — Tim}) · Blau steht mir nicht."]],
           # 18.12 (вечер): отделяемая приставка в длинном предложении ×7 (de90, de91, de54)
           "trennbar": [["rausbringen", "Bei uns bringt ihn jeder einmal pro Woche raus."], ["aussehen", "Er sieht fast wie ein Student aus."],
                        ["{приставка — в самый конец||префікс — у самий кінець}", "Ich schaue die Serie weiter."]],
