@@ -189,7 +189,7 @@ if(ORD.length){wpMenu();if(WS.cur)wpGo(WS.cur);else{$("wps").innerHTML=`<div cla
  document.addEventListener("keydown",e=>{const a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName))return;const c=$("wps"),r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
   if(/^[1-9]$/.test(e.key)&&!wpBusy){const b=c.querySelectorAll("[data-wp]")[+e.key-1];if(b&&!b.disabled)cardPick(+b.dataset.wp)}
   else if(e.key==="Enter"&&$("wpnext")){e.preventDefault();cardDraw(WS.cur)}})}
-const norm=s=>s.trim().replace(/\s+/g," ").replace(/[.!?]$/,"");
+const norm=s=>s.trim().replace(/[\u2019\u2018\u02BC\u00B4`]/g,"'").replace(/\s+/g," ").replace(/[.!?]$/,"");
 function check(id){const items=D[id];let ok=0;const out=[];
  items.forEach((d,i)=>{const el=$(id+"-"+i),raw=el.value,a=norm(raw),acc=JSON.parse(dec(d.a));
   let m="✗";if(a==="")m="—";else if(acc.includes(a))m="✓";else if(acc.some(x=>x.toLowerCase()===a.toLowerCase()))m="✓ ("+U.case+")";
