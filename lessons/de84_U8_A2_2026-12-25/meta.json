@@ -1,0 +1,316 @@
+{
+ "slug": "de84_U8_A2_2026-12-25",
+ "date": "2026-12-25",
+ "date_h": "25.12.2026",
+ "id": "de84_U8",
+ "level": "A2",
+ "title": "Hochzeit & große Feste · урок 8",
+ "stufe": "A2",
+ "lang": "ru",
+ "sex": "m",
+ "part1": true,
+ "words": [
+  {
+   "w": "die Braut",
+   "f": "die Bräute",
+   "tr": "невеста",
+   "ex": "Die Braut lacht und weint.",
+   "ext": "Невеста и смеётся, и плачет.",
+   "k": "c"
+  },
+  {
+   "w": "der Bräutigam",
+   "f": "die Bräutigame",
+   "tr": "жених",
+   "ex": "Der Bräutigam wartet schon.",
+   "ext": "Жених уже ждёт.",
+   "k": "c"
+  },
+  {
+   "w": "das Standesamt",
+   "f": "die Standesämter",
+   "tr": "загс",
+   "ex": "Das Standesamt ist im Rathaus.",
+   "ext": "Загс находится в ратуше.",
+   "k": "c"
+  },
+  {
+   "w": "die Kirche",
+   "f": "die Kirchen",
+   "tr": "церковь",
+   "ex": "Die Kirche ist sehr alt.",
+   "ext": "Церковь очень старая.",
+   "k": "c"
+  },
+  {
+   "w": "der Ring",
+   "f": "die Ringe",
+   "tr": "кольцо",
+   "ex": "Der Ring ist zu klein.",
+   "ext": "Кольцо слишком маленькое.",
+   "k": "c"
+  },
+  {
+   "w": "schenken + Dat. + Akk.",
+   "f": "hat geschenkt (das Geschenk)",
+   "tr": "дарить",
+   "ex": "Wir schenken ihr ein Buch.",
+   "ext": "Мы дарим ей книгу.",
+   "k": "c"
+  },
+  {
+   "w": "der Umschlag",
+   "f": "die Umschläge",
+   "tr": "конверт",
+   "ex": "Im Umschlag ist ein Brief.",
+   "ext": "В конверте письмо.",
+   "k": "c"
+  },
+  {
+   "w": "die Glückwunschkarte",
+   "f": "die Glückwunschkarten (der Glückwunsch)",
+   "tr": "поздравительная открытка",
+   "ex": "Die Glückwunschkarte ist sehr lustig.",
+   "ext": "Поздравительная открытка очень смешная.",
+   "k": "c"
+  },
+  {
+   "w": "der Anzug",
+   "f": "die Anzüge (anziehen)",
+   "tr": "костюм",
+   "ex": "Der Anzug passt mir gut.",
+   "ext": "Костюм мне подходит.",
+   "k": "c"
+  },
+  {
+   "w": "das Kleid",
+   "f": "die Kleider",
+   "tr": "платье",
+   "ex": "Das Kleid ist hellblau.",
+   "ext": "Платье голубое.",
+   "k": "c"
+  },
+  {
+   "w": "anstoßen auf + Akk.",
+   "f": "hat angestoßen",
+   "tr": "чокаться, поднимать бокалы",
+   "ex": "Wir stoßen auf die Gäste an.",
+   "ext": "Мы поднимаем бокалы за гостей.",
+   "k": "c"
+  },
+  {
+   "w": "die Torte",
+   "f": "die Torten",
+   "tr": "торт",
+   "ex": "Die Torte hat drei Etagen.",
+   "ext": "В торте три яруса.",
+   "k": "c"
+  },
+  {
+   "w": "der Blumenstrauß",
+   "f": "die Blumensträuße",
+   "tr": "букет цветов",
+   "ex": "Der Blumenstrauß riecht gut.",
+   "ext": "Букет хорошо пахнет.",
+   "k": "c"
+  },
+  {
+   "w": "feierlich (die Feier",
+   "f": "feiern)",
+   "tr": "торжественный",
+   "ex": "Der Saal ist sehr feierlich.",
+   "ext": "Зал очень торжественный.",
+   "k": "c"
+  },
+  {
+   "w": "der Fotograf",
+   "f": "die Fotografen",
+   "tr": "фотограф",
+   "ex": "Der Fotograf macht viele Bilder.",
+   "ext": "Фотограф делает много снимков.",
+   "k": "c"
+  },
+  {
+   "w": "eine Rede halten",
+   "f": "hat gehalten°",
+   "tr": "произносить речь",
+   "ex": "Der Vater hält eine kurze Rede.",
+   "ext": "Отец произносит короткую речь.",
+   "k": "s"
+  },
+  {
+   "w": "die Hochzeitsfeier",
+   "f": "die Hochzeitsfeiern°",
+   "tr": "свадебный праздник",
+   "ex": "Die Hochzeitsfeier dauert bis drei.",
+   "ext": "Свадьба продолжается до трёх.",
+   "k": "s"
+  },
+  {
+   "w": "gratulieren + Dat.",
+   "f": "hat gratuliert",
+   "tr": "поздравлять",
+   "ex": "Wir gratulieren dem Paar.",
+   "ext": "Мы поздравляем пару.",
+   "k": "s"
+  },
+  {
+   "w": "sich schick machen",
+   "f": "hat sich schick gemacht°",
+   "tr": "нарядиться",
+   "ex": "Heute machen wir uns schick.",
+   "ext": "Сегодня мы наряжаемся.",
+   "k": "s"
+  },
+  {
+   "w": "golden°",
+   "tr": "золотой",
+   "ex": "Die goldene Hochzeit ist nach 50 Jahren.",
+   "ext": "Золотая свадьба — через 50 лет.",
+   "k": "s"
+  },
+  {
+   "w": "der Hochzeitstag",
+   "f": "die Hochzeitstage°",
+   "tr": "день свадьбы, годовщина свадьбы",
+   "ex": "Morgen ist unser Hochzeitstag.",
+   "ext": "Завтра наша годовщина свадьбы.",
+   "k": "s"
+  },
+  {
+   "w": "die Gästeliste",
+   "f": "die Gästelisten°",
+   "tr": "список гостей",
+   "ex": "Du stehst auf der Gästeliste.",
+   "ext": "Ты есть в списке гостей.",
+   "k": "s"
+  },
+  {
+   "w": "absagen",
+   "f": "hat abgesagt°",
+   "tr": "отказаться, отменить",
+   "ex": "Ich muss leider absagen.",
+   "ext": "К сожалению, я вынужден отказаться.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "die Braut",
+   "uk": "наречена",
+   "ru": "невеста"
+  },
+  {
+   "w": "der Bräutigam",
+   "uk": "наречений",
+   "ru": "жених"
+  },
+  {
+   "w": "das Standesamt",
+   "uk": "РАЦС",
+   "ru": "загс"
+  },
+  {
+   "w": "die Kirche",
+   "uk": "церква",
+   "ru": "церковь"
+  },
+  {
+   "w": "der Ring",
+   "uk": "каблучка",
+   "ru": "кольцо"
+  },
+  {
+   "w": "schenken",
+   "uk": "дарувати",
+   "ru": "дарить"
+  },
+  {
+   "w": "der Umschlag",
+   "uk": "конверт",
+   "ru": "конверт"
+  },
+  {
+   "w": "die Glückwunschkarte",
+   "uk": "вітальна листівка",
+   "ru": "поздравительная открытка"
+  },
+  {
+   "w": "der Anzug",
+   "uk": "костюм",
+   "ru": "костюм"
+  },
+  {
+   "w": "das Kleid",
+   "uk": "сукня",
+   "ru": "платье"
+  },
+  {
+   "w": "anstoßen",
+   "uk": "цокатися, піднімати келихи",
+   "ru": "чокаться, поднимать бокалы"
+  },
+  {
+   "w": "die Torte",
+   "uk": "торт",
+   "ru": "торт"
+  },
+  {
+   "w": "der Blumenstrauß",
+   "uk": "букет квітів",
+   "ru": "букет цветов"
+  },
+  {
+   "w": "feierlich",
+   "uk": "урочистий",
+   "ru": "торжественный"
+  },
+  {
+   "w": "der Fotograf",
+   "uk": "фотограф",
+   "ru": "фотограф"
+  },
+  {
+   "w": "eine Rede halten",
+   "uk": "виголошувати промову",
+   "ru": "произносить речь"
+  },
+  {
+   "w": "die Hochzeitsfeier",
+   "uk": "весілля, весільне свято",
+   "ru": "свадьба, свадебный праздник"
+  },
+  {
+   "w": "gratulieren",
+   "uk": "вітати",
+   "ru": "поздравлять"
+  },
+  {
+   "w": "sich schick machen",
+   "uk": "вбратися, причепуритися",
+   "ru": "нарядиться"
+  },
+  {
+   "w": "golden",
+   "uk": "золотий",
+   "ru": "золотой"
+  },
+  {
+   "w": "der Hochzeitstag",
+   "uk": "день весілля, річниця весілля",
+   "ru": "день свадьбы, годовщина свадьбы"
+  },
+  {
+   "w": "die Gästeliste",
+   "uk": "список гостей",
+   "ru": "список гостей"
+  },
+  {
+   "w": "absagen",
+   "uk": "відмовитися, скасувати",
+   "ru": "отказаться, отменить"
+  }
+ ]
+}
