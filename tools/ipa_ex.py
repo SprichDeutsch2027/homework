@@ -43,6 +43,5 @@ def run(src, dst, lang, ru_code="ru"):
                              ensure_ascii=False) + "\n")
     print(dst, dict(st)); print("  метки:", tags.most_common(25))
 
-run("dewikt.jsonl.gz", "de_wikt.jsonl", "de")
-run("de_enwikt.jsonl.gz", "de_en.jsonl", "de")
-run("en_kaikki.jsonl.gz", "en_wikt.jsonl", "en")
+for a in (("dewikt.jsonl.gz", "de_wikt.jsonl", "de"), ("de_enwikt.jsonl.gz", "de_en.jsonl", "de"), ("en_kaikki.jsonl.gz", "en_wikt.jsonl", "en")):
+    if os.path.exists(os.path.join(DL, a[0])): run(*a)        # 25.12: можно скачать только один язык

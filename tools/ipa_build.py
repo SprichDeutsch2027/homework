@@ -100,7 +100,7 @@ def ru_match(entry, ru, uk):
 FOREIGN_DE = re.compile(r"[ʒθðɹwæʌɑɒ]|d͡?ʒ|̃|ɔː|ɜ")
 
 def main():
-    for tl in ("de", "en"):
+    for tl in (os.environ.get("TL") or "de,en").split(","):        # TL=de — только немецкий
         d = json.load(open(os.path.join(W, "data", "read", f"{tl}.json")))
         A = load_wikt(tl)
         if tl == "de":
@@ -115,6 +115,7 @@ def main():
             CMU = load_cmu()
         lemmas = [(e[0].split(" (")[0], e) for e in d["L"]]
         forms = list(d["F"].keys())
+        inread = {e[0].split(" (")[0] for e in d["L"]} | set(forms); site, more = extra_words(tl, A); extra = sorted((site | more) - inread); forms += extra; extra = set(extra)
         # 1) словарь «слово → чтения» из Викисловаря (для всех слов, нужен и правилам как база частей)
         base = {}
         for w, E in A.items():
@@ -142,7 +143,7 @@ def main():
         # а обновление дампа Викисловаря (другое ударение, новые статьи) — отдельным шагом. Слово, у которого в выложенной базе или сейчас
         # словарная транскрипция и они разные, берётся из выложенной базы.
         prev, kept = {}, collections.Counter()
-        if os.environ.get("KEEP_DICT") == "1":
+        if os.environ.get("KEEP_DICT") in ("1", "2"):      # 2 — не меняются и посчитанные: только новые слова
             pd = os.path.join(W, "data", "ipa", tl)
             for f in os.listdir(pd) if os.path.isdir(pd) else []:
                 if f.startswith("p") and f.endswith(".json"): prev.update(json.load(open(os.path.join(pd, f))))
@@ -180,6 +181,7 @@ def main():
                         cand.sort(key=lambda z: (-ru_match(z[0], e[2], e[3]), z[0]["p"] in ("name", "abbrev"), (z[0]["p"] == "noun") != w[:1].isupper()))
                     else:
                         cand.sort(key=lambda z: (z[0]["p"] in ("name", "abbrev"), (z[0]["p"] == "noun") != w[:1].isupper()))
+                    if w in extra and any(x["p"] == "name" and "Vorname" in x["g"] for x, _, _ in cand): cand = [z for z in cand if z[0]["p"] == "name"]      # Anna — имя, а не монета
                     seen = set()
                     for x, m, c in cand:
                         if c in seen: continue
@@ -197,9 +199,10 @@ def main():
                     if p: ipa, how = display(tl, p), "nn"
                 if not ipa: src["нет"] += 1; (srcL.update(["нет " + e[1]]) if e else None); continue
                 vals = ["~" + clean(ipa)]
+            if w in extra and w not in prev and vals[0].startswith("~") and w not in MORE_DE and not ("ß" in w and w in site): src["доп.: нет в Викисловаре"] += 1; continue      # лишнее не выдумываем
             if w in prev:
                 pv = prev[w] if isinstance(prev[w], list) else [prev[w]]
-                if pv != vals and (not pv[0].startswith("~") or not vals[0].startswith("~")):
+                if pv != vals and (os.environ["KEEP_DICT"] == "2" or not pv[0].startswith("~") or not vals[0].startswith("~")):
                     kept["словарная" if not pv[0].startswith("~") else "посчитанная"] += 1
                     how = ("wikt" if how in ("nn", "rules", "comp", "lex", "spell") else how) if not pv[0].startswith("~") else "nn"
                     vals = pv
@@ -234,6 +237,28 @@ def main():
             print("  ", lv, {k.split()[0]: v for k, v in srcL.items() if k.endswith(lv)})
         rc = collections.Counter(x for r in risk for x in r["r"]); rr = collections.Counter(x for r in risk if r["rec"] for x in r["r"])
         print("  риск:", dict(rc), "из них с записью голоса:", dict(rr))
+
+OLD_DE = set("daß Kompromiß veranlaßt Verdruß Abschluß Alkoholmißbrauch mußt Fluß ißt Rußland heißst heißsten Eiweißshake ßten ßer ßig".split())      # старое написание, обрывки, промахи модели
+MORE_DE = {"zurecht"}        # нет в Викисловаре с транскрипцией, а на уроках говорят
+
+def extra_words(tl, A):
+    """25.12: слова сайта, которых нет в словаре «Чтива» (read/de.json — в нём почти нет слов с ß: schließen, Spaß, außer…): «Путь» (sprint),
+    примеры (exs), темы, немецкие уроки (lessons/de*) и все слова с ß из Викисловаря вместе с формами. Слова без ß берутся, только если транскрипция есть в Викисловаре."""
+    import glob
+    if tl != "de": return set(), set()
+    S = set(); tok = re.compile(r"[A-Za-zÄÖÜäöüß]+(?:-[A-Za-zÄÖÜäöüß]+)*")
+    def add(s): S.update(t for t in tok.findall(s) if len(t) > 1)
+    for f in glob.glob(os.path.join(W, "data", "sprint", f"{tl}_*.json")):
+        for r in json.load(open(f))["w"]: add(re.sub(r"\(.*?\)", "", r[0])); add(r[4] or "")
+    for f in glob.glob(os.path.join(W, "data", "exs", tl, "*.json")):
+        for E in json.load(open(f)).values(): [add(e[0]) for e in E]
+    for k in json.load(open(os.path.join(W, "audio", tl, "index.json"))): add(k)
+    for f in glob.glob(os.path.join(HERE, "..", "lessons", "de*", "**", "*.html"), recursive=True):
+        h = open(f, encoding="utf8", errors="ignore").read(); h = re.sub(r"(?s)<(script|style)\b.*?</\1>|data:[\w/+;=,.-]+", " ", h); add(re.sub(r"<[^>]+>", " ", h))
+    S = {w for w in S if "ß" in w or any(x in A for x in (w, w.lower(), w[:1].upper() + w[1:]))}
+    # форма из начала предложения («Schließen») — как в Викисловаре
+    S = {w if w in A or w.lower() not in A else w.lower() for w in S}
+    return (S | MORE_DE) - OLD_DE, {w for w in A if "ß" in w and tok.fullmatch(w)}
 
 def real_alt(tl, w, x, m, CMU):
     """второе чтение — настоящий омограф, а не чужой язык/шутка/вариант записи."""

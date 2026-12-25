@@ -9,3 +9,6 @@
 Источники: немецкий — de.wiktionary.org (CC BY-SA) через kaikki.org, запасной — en.wiktionary.org;
 английский (американское произношение) — CMUdict (© Carnegie Mellon University, BSD, см. `en/CMUdict-LICENSE.txt`) и en.wiktionary.org (CC BY-SA).
 Сборка — `tools/ipa_ex.py` → `tools/ipa_build.py`; замеры — `tools/ipa_test.py` (отчёт `tools/ipa_report.txt`).
+
+25.12.2026: немецкий — 245 010 слов. К словам «Чтива» (`read/de.json`, там почти нет слов с ß) добавлены слова «Пути», примеров, тем и немецких уроков
+и все слова с ß из Викисловаря с формами. Слова без ß из этих источников — только если транскрипция есть в Викисловаре.
