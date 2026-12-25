@@ -123,10 +123,10 @@ document.getElementById("wlC").onclick=()=>window.siteCab&&window.siteCab.open()
 <script src="thaw-games3.js?v=1" defer></script>
 <script src="glog.js?v=1" defer></script>
 <script src="thaw.js?v=6" defer></script>
-<script src="levels.js?v=5" defer></script>
+<script src="levels.js?v=6" defer></script>
 <script src="brain.js?v=3" defer></script>
 <script src="mem.js?v=2" defer></script>
-<script src="groza.js?v=8" defer></script>
+<script src="groza.js?v=9" defer></script>
 <script src="forge.js?v=3" defer></script>
 <script src="garden-xmas.js?v=1" defer></script>
 <script src="garden.js?v=2" defer></script>
@@ -275,7 +275,7 @@ document.addEventListener("DOMContentLoaded", () => {
   async function loadLv(lv, pas, file) {
     const id = file || (pas ? "P" : "") + lv; if (LOADED.has(id + (pas ? "~p" : ""))) return; LOADED.add(id + (pas ? "~p" : ""));
     if (!file && IDX && IDX[tl] && !(IDX[tl][pas ? "p" : "a"] || {})[lv]) return;
-    const D = await fetch(`words/data/sprint/${tl}_${id}.json?v=5`).then(r => r.ok ? r.json() : null).catch(() => null);
+    const D = await fetch(`words/data/sprint/${tl}_${id}.json?v=6`).then(r => r.ok ? r.json() : null).catch(() => null);
     (D && D.w || []).forEach(r => { add(r[0], r[1], r[2], pas ? "pas" : "level", r[4], r[5], r[6]); const o = INFO.get(keyOf(r[0])); if (o && !o.lv) { o.lv = lv; if (pas) o.p = 1 } push(pas ? "pas" : "level", r[0]) });
   }
   const unseen = src => order[src].filter(k => !S.w[k] || (!S.w[k].b && !S.w[k].k)).length;
@@ -400,7 +400,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const stems = s => new Set((String(s || "").toLowerCase().replace(/ё/g, "е").match(/[а-яіїєґ'’]{3,}/g) || []).map(x => x.slice(0, 5))), sense = (o, uk, r) => { const a = stems(o.uk + " " + o.ru), b = stems(uk + " " + r); return [...b].some(x => a.has(x)) };
   const wkC = {}; const wkH = s => { let h = 0x811c9dc5; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0 } return h };
   /* банк примеров words/data/exs (tools/ex_build.py): авторские предложения сайта с проверенным переводом — [предложение, начало формы, длина, uk, ru, вид] */
-  const grab = (dir, f) => { const k = dir + tl + f; return wkC[k] || (wkC[k] = fetch(`words/data/${dir}/${tl}/${f}.json${dir === "exs" ? "?v=4" : ""}`).then(r => r.ok ? r.json() : {}).catch(() => { delete wkC[k]; return {} })) };
+  const grab = (dir, f) => { const k = dir + tl + f; return wkC[k] || (wkC[k] = fetch(`words/data/${dir}/${tl}/${f}.json${dir === "exs" ? "?v=5" : ""}`).then(r => r.ok ? r.json() : {}).catch(() => { delete wkC[k]; return {} })) };
   const exC = () => jp(LS("sd_thaw_ex"), {}) || {}, exId = o => tl + "|" + keyOf(o.w);      // примеры и правки ИИ: {a: [[предложение, uk, ru]…], f: {предложение: [uk, ru] | 0}}
   async function thawEx(o) {
     const b = o.w.replace(ART, "").trim(), low = b.toLowerCase(), c = (coreOf(b) || "").toLowerCase(), L = L1(), li = L === "uk" ? 3 : 4, out = [], seen = new Set(), AI = exC()[exId(o)] || {}, put = f => { const k = nrm(f.p + f.f + f.q); if (seen.has(k) || out.length > 8) return; seen.add(k); out.push(f) };
@@ -643,7 +643,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function boot() { const n = ++bootN; return READY = boot1(n) }
   async function boot1(n) {
     load(); $("h1").textContent = "⚡ " + (ru() ? "Слова-спринт" : "Слова-спринт"); INFO.clear(); for (const k in order) order[k] = []; drawHome(); $("tip").textContent = T().loading;
-    if (!IDX) IDX = await fetch("words/data/sprint/index.json?v=4").then(r => r.ok ? r.json() : null).catch(() => null);
+    if (!IDX) IDX = await fetch("words/data/sprint/index.json?v=5").then(r => r.ok ? r.json() : null).catch(() => null);
     if (n !== bootN) return READY; drawHome();
     await collect(n); if (n !== bootN) return READY; if (XSEAS || Object.values(S.w).some(r => r.x)) await xInfo(); if (n !== bootN) return READY; if ($("run").hidden) drawHome();
     if (!PULLED[tl]) { PULLED[tl] = 1; const l = tl; pull().then(() => { if (l === tl) { bkLoad(); if ($("run").hidden) drawHome() } }) }

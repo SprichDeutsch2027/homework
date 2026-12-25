@@ -73,7 +73,7 @@
 
   /* ---------- 2. слова текста ---------- */
   const DC = {}, PC = {}, aiC = tl => jp(LS("sd_tw_ai_" + tl), {}) || {};
-  const path = tl => PC[tl] || (PC[tl] = Promise.all(["0", ...LV].map(l => fetch(`words/data/sprint/${tl}_${l}.json?v=5`).then(r => r.json()).then(d => d.w.map(r => [r, l === "0" ? "A1" : l])).catch(() => []))).then(A => { const M = new Map(), f1 = s => String(s || "").split(/[,;(]/)[0].trim().slice(0, 5).toLowerCase(); A.flat().forEach(([r, l]) => { if (/^sich\s/.test(r[0])) return;      // «sich behaupten» — другое слово, чем «behaupten»
+  const path = tl => PC[tl] || (PC[tl] = Promise.all(["0", ...LV].map(l => fetch(`words/data/sprint/${tl}_${l}.json?v=6`).then(r => r.json()).then(d => d.w.map(r => [r, l === "0" ? "A1" : l])).catch(() => []))).then(A => { const M = new Map(), f1 = s => String(s || "").split(/[,;(]/)[0].trim().slice(0, 5).toLowerCase(); A.flat().forEach(([r, l]) => { if (/^sich\s/.test(r[0])) return;      // «sich behaupten» — другое слово, чем «behaupten»
       const b = bare(r[0].replace(/\s*\(.*?\)/g, "")), k = b + (/^(der|die|das) /.test(r[0]) ? "#" : ""), o = M.get(k); if (/\s/.test(b)) return; if (o) { if (!o[4] && f1(o[1]) !== f1(r[1]) && f1(o[2]) !== f1(r[2])) { o[1] += "; " + r[1]; o[2] += "; " + r[2]; o[4] = 1 } return }      // «das Gericht»: блюдо (A2) и суд (B1) — оба значения
       M.set(k, [r[0].replace(/\s*\(Pl\.\)/, ""), r[1], r[2], l]) }); return M }).catch(e => { delete PC[tl]; throw e }));
   const arts = () => DC.art || (DC.art = fetch("words/data/art_de.json").then(r => r.json()).then(a => { const M = new Map(); [["m", "der"], ["f", "die"], ["n", "das"]].forEach(([k, d]) => a[k].split("|").forEach(w => M.has(w) || M.set(w, d))); return M }).catch(() => new Map()));
