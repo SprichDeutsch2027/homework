@@ -9,7 +9,12 @@
 "lang": "ru",
 "part1": true,
 "part2": true,
-"part3": true
+"part3": true,
+"read": {
+"t": "The Library with One Door",
+"a": 4,
+"v": 1
+}
 },
 {
 "slug": "a2_6_A2_2026-12-24",

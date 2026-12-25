@@ -292,5 +292,10 @@
   }
  ],
  "part2": true,
- "part3": true
+ "part3": true,
+ "read": {
+  "t": "The Library with One Door",
+  "a": 4,
+  "v": 1
+ }
 }
