@@ -3562,3 +3562,8 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
 - `voice-lex.yml`, `voice-qc.yml` берут готовые записи из ветки `audio`; voice-lex кладёт новые туда же. `exs.py`, `xmas_build.py` без записей рядом останавливаются с подсказкой. `kern_hear/pron.py` — эталон слова из хранилища (`audio` в CFG).
 - Проверка: `tools/audio/client_test.py chromium|webkit`. Запуски voice-lex / voice-qc после правки не проверены на GitHub.
 - Откат — `tools/audio/README.md`, последний пункт.
+
+## 25.12.2026 (день) — 🌳 Выражения «Сада слов» озвучены голосом v5
+- 694 из 695 (`tools/voice/garden_voice_{de,en}.json`; DE 450, EN 244): записи — ветка `audio` v4, в `main` — только `ex.json`, `v5.json`, `host.json`. Третий судья (Whisper medium) узнал 682 из 695. Не поставлено «essbar» (плохо у всех) — его читает голос браузера.
+- `best_apply.py put` теперь только пополняет `ex.json` (раньше собирал заново по папке — без mp3 в `main` список бы опустел).
+- Новые выражения в сад: строки в `tools/ex/garten_<язык>.txt` → `garden_build.py` → `voice-fix.yml` (ветка feat/voice-best-2026-12-24) → `best_apply.py` → `push.py --push`.

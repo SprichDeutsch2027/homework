@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Лучшая из записей — на место старой (24.12.2026, решение преподавателя 18:40 «Выложить эти записи на сайт сразу»).
    python3 tools/voice/best_apply.py choose FIX_DIR LISTEN_DIR OUT.json [POCKET_DIR…]  → что ставим: {путь: [файл, источник, цена новой, цена старой]}; OUT_left.json — плохо у всех (на добор)
-   python3 tools/voice/best_apply.py put OUT.json                                    → копирует в words/audio, пополняет ex.json и v5.json (say.js играет их без замедления)
+   python3 tools/voice/best_apply.py put OUT.json                                    → копирует в words/audio, пополняет ex.json и v5.json (say.js играет их без замедления); потом tools/audio/push.py --push (ветка audio)
 FIX_DIR — артефакты fix-<язык>-<часть> (голос v5, judge_*.json); LISTEN_DIR — listen_*.json нынешних записей (+ regop_<язык>.json рядом); POCKET_DIR — итоги best.py redo.
 Правило: новая ставится, если её слово расслышали и она не хуже старой (− 0,05); при равной цене — новый голос. Pocket — только если v5 плоха."""
 import glob, json, os, shutil, sys
@@ -48,9 +48,9 @@ def choose(fx, ls, out, *pk):
     json.dump(T, open(out, "w"), ensure_ascii=False); json.dump(L, open(out[:-5] + "_left.json", "w"), ensure_ascii=False); print("ставим", len(T), "; ещё плохо", len(L), [x[1] for x in L.values()][:80])
 def put(out):
     T = json.load(open(out)); A = f"{R}/words/audio"
-    for f, x in T.items(): shutil.copy(x[0], f"{A}/{f}")
+    for f, x in T.items(): os.makedirs(os.path.dirname(f"{A}/{f}"), exist_ok=True); shutil.copy(x[0], f"{A}/{f}")
     for tl in ("de", "en"):
-        json.dump(sorted(f[:-4] for f in os.listdir(f"{A}/{tl}/ex") if f.endswith(".mp3")), open(f"{A}/{tl}/ex.json", "w"), separators=(",", ":"))
+        e = f"{A}/{tl}/ex.json"; json.dump(sorted(set(json.load(open(e))) | {f[6:-4] for f in T if f.startswith(f"{tl}/ex/")}), open(e, "w"), separators=(",", ":"))      # 25.12: mp3 в main больше нет — список только пополняем
         p = f"{A}/{tl}/v5.json"; S = set(json.load(open(p))) if os.path.exists(p) else set()
         for f, x in T.items():
             if f[:2] == tl: (S.add if x[1] == "v5" else S.discard)(f[3:-4])
