@@ -1,0 +1,55 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de16_U14_part2_0",
+   "s": "Wie alt ist ?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de16_U14_part2_1",
+   "s": "Ist schon da?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de16_U14_part2_2",
+   "s": "Er singt und spielt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de16_U14_part2_3",
+   "s": "Sie singt, aber leise.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de16_U14_part2_4",
+   "s": "Singst du oder spielst du?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de16_U14_part2_5",
+   "s": "Nur Tee, bitte.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de16_U14_part2_6",
+   "s": "Kochst du gut?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de16_U14_part2_7",
+   "s": "Was ist dein Hobby?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de16_U14_part2_8",
+   "s": "Tanzt du gern?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de16_U14_part2_9",
+   "s": "LenaWas hörst du?",
+   "src": "part2.html"
+  }
+ ]
+}

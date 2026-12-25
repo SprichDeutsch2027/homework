@@ -1,0 +1,30 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de16_U14_part1_0",
+   "s": "Am Abend bin ich zu Hause. — Bist du müde? — Ja, sehr.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de16_U14_part1_1",
+   "s": "DennisIst das Radio oder deine ?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de16_U14_part1_2",
+   "s": "Musik ist jetzt mein .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de16_U14_part1_3",
+   "s": "DennisSchön, aber ich ein Buch.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de16_U14_part1_4",
+   "s": "ClaraIch spiele jetzt Tango. du?",
+   "src": "part1.html"
+  }
+ ]
+}
