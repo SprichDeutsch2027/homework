@@ -1,0 +1,200 @@
+{
+ "slug": "de16_U14_Starter_2026-12-25",
+ "date": "2026-12-25",
+ "date_h": "25.12.2026",
+ "id": "de16_U14",
+ "level": "Starter",
+ "title": "Hobbys zu Hause & draußen · урок 14",
+ "stufe": "Starter",
+ "lang": "ru",
+ "sex": "m",
+ "part1": true,
+ "words": [
+  {
+   "w": "das Hobby",
+   "f": "die Hobbys",
+   "tr": "хобби",
+   "ex": "Mein Hobby ist teuer.",
+   "ext": "Моё хобби дорогое.",
+   "k": "c"
+  },
+  {
+   "w": "die Gitarre",
+   "f": "die Gitarren",
+   "tr": "гитара",
+   "ex": "Die Gitarre ist neu.",
+   "ext": "Гитара новая.",
+   "k": "c"
+  },
+  {
+   "w": "lesen",
+   "f": "er liest",
+   "tr": "читать",
+   "ex": "Er liest am Abend.",
+   "ext": "Он читает вечером.",
+   "k": "c"
+  },
+  {
+   "w": "das Bild",
+   "f": "die Bilder",
+   "tr": "картина, картинка",
+   "ex": "Das Bild ist schön.",
+   "ext": "Картина красивая.",
+   "k": "c"
+  },
+  {
+   "w": "kochen",
+   "f": "er kocht",
+   "tr": "готовить",
+   "ex": "Wir kochen zusammen.",
+   "ext": "Мы готовим вместе.",
+   "k": "c"
+  },
+  {
+   "w": "die Musik",
+   "f": "nur Singular",
+   "tr": "музыка",
+   "ex": "Die Musik ist gut.",
+   "ext": "Музыка хорошая.",
+   "k": "c"
+  },
+  {
+   "w": "malen",
+   "f": "er malt",
+   "tr": "рисовать (красками)",
+   "ex": "Das Kind malt gern.",
+   "ext": "Ребёнок любит рисовать.",
+   "k": "c"
+  },
+  {
+   "w": "das Buch",
+   "f": "die Bücher",
+   "tr": "книга",
+   "ex": "Das Buch kostet zehn Euro.",
+   "ext": "Книга стоит десять евро.",
+   "k": "c"
+  },
+  {
+   "w": "tanzen",
+   "f": "er tanzt",
+   "tr": "танцевать",
+   "ex": "Sie tanzen sehr gut.",
+   "ext": "Они танцуют очень хорошо.",
+   "k": "c"
+  },
+  {
+   "w": "wandern",
+   "f": "er wandert",
+   "tr": "ходить в поход, гулять в горах",
+   "ex": "Im Sommer wandern wir.",
+   "ext": "Летом мы ходим в походы.",
+   "k": "c"
+  },
+  {
+   "w": "der Tanzkurs",
+   "f": "die Tanzkurse",
+   "tr": "курс танцев",
+   "ex": "Der Tanzkurs ist heute.",
+   "ext": "Курс танцев сегодня.",
+   "k": "s"
+  },
+  {
+   "w": "hören",
+   "f": "er hört",
+   "tr": "слушать",
+   "ex": "Ich höre gern Musik.",
+   "ext": "Я люблю слушать музыку.",
+   "k": "s"
+  },
+  {
+   "w": "die Freizeit",
+   "f": "nur Singular",
+   "tr": "свободное время",
+   "ex": "Ich habe heute Freizeit.",
+   "ext": "У меня сегодня свободное время.",
+   "k": "s"
+  },
+  {
+   "w": "spazieren gehen",
+   "f": "er geht spazieren",
+   "tr": "гулять",
+   "ex": "Wir gehen gern spazieren.",
+   "ext": "Мы любим гулять.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "das Hobby",
+   "uk": "хобі",
+   "ru": "хобби"
+  },
+  {
+   "w": "die Gitarre",
+   "uk": "гітара",
+   "ru": "гитара"
+  },
+  {
+   "w": "lesen",
+   "uk": "читати",
+   "ru": "читать"
+  },
+  {
+   "w": "das Bild",
+   "uk": "картина",
+   "ru": "картина"
+  },
+  {
+   "w": "kochen",
+   "uk": "готувати їжу",
+   "ru": "готовить"
+  },
+  {
+   "w": "die Musik",
+   "uk": "музика",
+   "ru": "музыка"
+  },
+  {
+   "w": "malen",
+   "uk": "малювати",
+   "ru": "рисовать"
+  },
+  {
+   "w": "das Buch",
+   "uk": "книга",
+   "ru": "книга"
+  },
+  {
+   "w": "tanzen",
+   "uk": "танцювати",
+   "ru": "танцевать"
+  },
+  {
+   "w": "wandern",
+   "uk": "ходити в похід",
+   "ru": "ходить в поход"
+  },
+  {
+   "w": "der Tanzkurs",
+   "uk": "курс танців",
+   "ru": "курс танцев"
+  },
+  {
+   "w": "hören",
+   "uk": "слухати",
+   "ru": "слушать"
+  },
+  {
+   "w": "die Freizeit",
+   "uk": "вільний час",
+   "ru": "свободное время"
+  },
+  {
+   "w": "spazieren gehen",
+   "uk": "гуляти",
+   "ru": "гулять"
+  }
+ ]
+}
