@@ -123,7 +123,7 @@ html.sd-stdl .sd-gm-pop{z-index:955}
     if (window.siteCab) A.push({ ico: "✏️", t: t.cab, fn: () => window.siteCab.padPin() });
     A.push({ ico: "📄", t: t.list, fn: () => X().sheet() });
     const box = Rr.querySelector(".sds-tt"); box.innerHTML = "";
-    A.forEach(o => { const b = document.createElement("button"); b.type = "button"; b.className = "sds-t" + (o.on ? " on" : ""); b.title = o.t; b.disabled = !!o.dis; b.innerHTML = `<em aria-hidden="true"></em><span></span>`;
+    A.forEach(o => { const b = document.createElement("button"); b.type = "button"; b.className = "sds-t" + (o.on ? " on" : ""); b.title = o.t; b.disabled = !!o.dis; if ("pace" in o) { b.dataset.pace = o.pace; b.dataset.pv = o.pv } b.innerHTML = `<em aria-hidden="true"></em><span></span>`;
       b.firstChild.textContent = o.ico; b.lastChild.textContent = o.t; b.onclick = e => { e.stopPropagation(); o.fn(b) }; box.appendChild(b) });
   }
   document.addEventListener("ia:change", () => { if (on) nav() });
