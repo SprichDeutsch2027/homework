@@ -1,0 +1,294 @@
+{
+ "slug": "en30_U15_A2_2026-12-25",
+ "date": "2026-12-25",
+ "date_h": "25.12.2026",
+ "id": "en30_U15",
+ "level": "A2",
+ "title": "Friends & Making Plans · lesson 15",
+ "stufe": "A2",
+ "lang": "ru",
+ "sex": "f",
+ "part1": true,
+ "words": [
+  {
+   "w": "make plans /meɪk plænz/ (make – made – made; plan → planner)",
+   "tr": "строить планы, договариваться",
+   "ex": "We make plans on Mondays.",
+   "ext": "Мы строим планы по понедельникам.",
+   "k": "c"
+  },
+  {
+   "w": "free /fri/",
+   "tr": "свободный (не занят)",
+   "ex": "Are you free tonight?",
+   "ext": "Ты свободна сегодня вечером?",
+   "k": "c"
+  },
+  {
+   "w": "busy /ˈbɪzi/",
+   "tr": "занятый",
+   "ex": "My dad is always busy.",
+   "ext": "Мой папа всегда занят.",
+   "k": "c"
+  },
+  {
+   "w": "pick a time /pɪk ə taɪm/ (picked)",
+   "tr": "выбрать время",
+   "ex": "You can pick a time online.",
+   "ext": "Время можно выбрать онлайн.",
+   "k": "c"
+  },
+  {
+   "w": "half past /hæf pæst/ (half past seven)",
+   "tr": "половина (восьмого и т. д.)",
+   "ex": "Lunch is at half past twelve.",
+   "ext": "Обед в половине первого.",
+   "k": "c"
+  },
+  {
+   "w": "suggest /səˈdʒɛst/ (suggest → a suggestion)",
+   "tr": "предлагать (идею)",
+   "ex": "She always suggests good movies.",
+   "ext": "Она всегда предлагает хорошие фильмы.",
+   "k": "c"
+  },
+  {
+   "w": "reply /rɪˈplaɪ/ (replied; reply to)",
+   "tr": "отвечать (на сообщение)",
+   "ex": "He never replies to my texts.",
+   "ext": "Он никогда не отвечает на мои сообщения.",
+   "k": "c"
+  },
+  {
+   "w": "meet up /mit ʌp/ (met; не разделяется; meet up with; meet → a meeting)",
+   "tr": "встретиться",
+   "ex": "They meet up after school.",
+   "ext": "Они встречаются после школы.",
+   "k": "c"
+  },
+  {
+   "w": "outside the station /ˌaʊtˈsaɪd ðə ˈsteɪʃən/",
+   "tr": "перед вокзалом, у вокзала",
+   "ex": "The taxi is outside the station.",
+   "ext": "Такси стоит перед вокзалом.",
+   "k": "c"
+  },
+  {
+   "w": "on my way /ɑn maɪ weɪ/",
+   "tr": "в пути, уже еду",
+   "ex": "I'm on my way home.",
+   "ext": "Я уже еду домой.",
+   "k": "c"
+  },
+  {
+   "w": "run late /rʌn leɪt/ (run – ran – run; I'm running late)",
+   "tr": "опаздывать",
+   "ex": "Sorry, I'm running late!",
+   "ext": "Извини, я опаздываю!",
+   "k": "c"
+  },
+  {
+   "w": "the wrong entrance /ðə rɔŋ ˈɛntrəns/ (an entrance → enter)",
+   "tr": "не тот вход",
+   "ex": "This is the wrong entrance.",
+   "ext": "Это не тот вход.",
+   "k": "c"
+  },
+  {
+   "w": "cancel /ˈkænsəl/ (canceled)",
+   "tr": "отменить",
+   "ex": "They canceled the concert.",
+   "ext": "Концерт отменили.",
+   "k": "c"
+  },
+  {
+   "w": "another time /əˈnʌðər taɪm/",
+   "tr": "другое время, в другой раз",
+   "ex": "Let's do it another time.",
+   "ext": "Давай сделаем это в другой раз.",
+   "k": "c"
+  },
+  {
+   "w": "See you then! /si ju ðɛn/ (фраза)",
+   "tr": "До встречи!",
+   "ex": "Great, see you then!",
+   "ext": "Отлично, до встречи!",
+   "k": "c"
+  },
+  {
+   "w": "at the last minute /æt ðə læst ˈmɪnət/",
+   "tr": "в последний момент",
+   "ex": "He called at the last minute.",
+   "ext": "Он позвонил в последний момент.",
+   "k": "s"
+  },
+  {
+   "w": "move /muv/ (moved; move it to Friday)",
+   "tr": "перенести (встречу)",
+   "ex": "Can we move it to Friday?",
+   "ext": "Можем перенести на пятницу?",
+   "k": "s"
+  },
+  {
+   "w": "put off /pʊt ɔf/ (put – put – put; put it off)",
+   "tr": "отложить",
+   "ex": "Don't put off your homework.",
+   "ext": "Не откладывай домашнее задание.",
+   "k": "s"
+  },
+  {
+   "w": "suit /sut/ (suits; It suits me)",
+   "tr": "подходить (о времени)",
+   "ex": "Does Monday suit you?",
+   "ext": "Тебе подходит понедельник?",
+   "k": "s"
+  },
+  {
+   "w": "Something's come up /ˈsʌmθɪŋz kʌm ʌp/ (фраза)",
+   "tr": "кое-что случилось, появились дела",
+   "ex": "Sorry, something's come up.",
+   "ext": "Извини, у меня появились дела.",
+   "k": "s"
+  },
+  {
+   "w": "Does that work for you? /dʌz ðæt wɝk fər ju/ (фраза)",
+   "tr": "Тебе так подходит?",
+   "ex": "Six o'clock. Does that work for you?",
+   "ext": "В шесть. Тебе подходит?",
+   "k": "s"
+  },
+  {
+   "w": "confirm /kənˈfɝm/ (confirmed)",
+   "tr": "подтвердить",
+   "ex": "Please confirm the time.",
+   "ext": "Подтверди, пожалуйста, время.",
+   "k": "s"
+  },
+  {
+   "w": "I can't make it /aɪ kænt ˈmeɪk ɪt/ (фраза)",
+   "tr": "у меня не получится прийти",
+   "ex": "I can't make it on Friday.",
+   "ext": "В пятницу я не смогу.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "make plans",
+   "uk": "будувати плани, домовлятися",
+   "ru": "строить планы, договариваться"
+  },
+  {
+   "w": "free",
+   "uk": "вільний (не зайнятий)",
+   "ru": "свободный (не занят)"
+  },
+  {
+   "w": "busy",
+   "uk": "зайнятий",
+   "ru": "занятый"
+  },
+  {
+   "w": "pick a time",
+   "uk": "вибрати час",
+   "ru": "выбрать время"
+  },
+  {
+   "w": "half past",
+   "uk": "пів на (восьму тощо)",
+   "ru": "половина (восьмого и т. д.)"
+  },
+  {
+   "w": "suggest",
+   "uk": "пропонувати",
+   "ru": "предлагать"
+  },
+  {
+   "w": "reply",
+   "uk": "відповідати (на повідомлення)",
+   "ru": "отвечать (на сообщение)"
+  },
+  {
+   "w": "meet up",
+   "uk": "зустрітися",
+   "ru": "встретиться"
+  },
+  {
+   "w": "outside the station",
+   "uk": "перед вокзалом",
+   "ru": "перед вокзалом"
+  },
+  {
+   "w": "on my way",
+   "uk": "у дорозі, вже їду",
+   "ru": "в пути, уже еду"
+  },
+  {
+   "w": "run late",
+   "uk": "запізнюватися",
+   "ru": "опаздывать"
+  },
+  {
+   "w": "the wrong entrance",
+   "uk": "не той вхід",
+   "ru": "не тот вход"
+  },
+  {
+   "w": "cancel",
+   "uk": "скасувати",
+   "ru": "отменить"
+  },
+  {
+   "w": "another time",
+   "uk": "інший час, іншим разом",
+   "ru": "другое время, в другой раз"
+  },
+  {
+   "w": "See you then!",
+   "uk": "До зустрічі!",
+   "ru": "До встречи!"
+  },
+  {
+   "w": "at the last minute",
+   "uk": "в останню мить",
+   "ru": "в последний момент"
+  },
+  {
+   "w": "move",
+   "uk": "перенести (зустріч)",
+   "ru": "перенести (встречу)"
+  },
+  {
+   "w": "put off",
+   "uk": "відкласти",
+   "ru": "отложить"
+  },
+  {
+   "w": "suit",
+   "uk": "підходити (про час)",
+   "ru": "подходить (о времени)"
+  },
+  {
+   "w": "Something's come up",
+   "uk": "дещо сталося, з'явилися справи",
+   "ru": "кое-что случилось, появились дела"
+  },
+  {
+   "w": "Does that work for you?",
+   "uk": "Тобі так підходить?",
+   "ru": "Тебе так подходит?"
+  },
+  {
+   "w": "confirm",
+   "uk": "підтвердити",
+   "ru": "подтвердить"
+  },
+  {
+   "w": "I can't make it",
+   "uk": "я не зможу прийти",
+   "ru": "у меня не получится прийти"
+  }
+ ]
+}
