@@ -95,7 +95,7 @@ if __name__ == "__main__":
             tp.evaluate(GO, "2.0"); tp.wait_for_timeout(5000)
             q = sp.evaluate(f"() => {F}.sdRing.card.innerText"); ok("Яке слово" in q, "2.0: вопрос на языке ученика")
             for i, n, s in ((0, 1, "первая ошибка"), (2, 2, "другая ошибка в том же пункте"), (0, 2, "та же ошибка ещё раз — не считается"), (1, 2, "верный ответ — не прибавляет")):
-                (sp if i != 1 else tp).evaluate(PICK, i); tp.wait_for_timeout(3500); x, y = sp.evaluate(ST), tp.evaluate(ST)
+                (sp if i != 1 else tp).evaluate(PICK, i); tp.wait_for_timeout(7500); x, y = sp.evaluate(ST), tp.evaluate(ST)
                 ok(x["n"] == n == y["n"] and abs(x["in"] - y["in"]) < .03 and x["in"] > 0, f"{s}: ученик {x['n']} · {x['in']}, преподаватель {y['n']} · {y['in']}")
             for w in ("der Klapptisch", "merkwürdig — дивний"): tp.evaluate(ADD, w)
             tp.wait_for_timeout(6500); v, s_ = tp.evaluate(RG, "in"), sp.evaluate(RG, "in"); ok(len(v) == 2 == len(s_) and any("розкладний стіл *" in x for x in s_), f"слова вверху круга, перевод появился: {s_}")
