@@ -7,16 +7,33 @@
   if (window.__siteHeader) return; window.__siteHeader = true;
   /* 14.12 (ночь): без вспышки старого дизайна. Заслон в <head> (tools/sd_boot.py; новые страницы — его вставляет sw.js) прячет страницу,
      пока новый вид не собран: site.css и fonts.css загружены, круг страницы готов (ring.js / play.js). Тогда — window.sdShow(). Не дольше 1,8 с. */
-  /* 25.12 (просьба преподавателя): 🎤 микрофон убран на всём сайте, «пока не нужен». Вернуть — MIC = true.
-     Распознавания речи для страниц нет — игры, тренажёр и круг идут путём «браузер не умеет слушать» (написать, выбрать, сказать вслух самому);
-     кнопки 🎤 / 📖 / «записать» скрыты. Видеозвонок (meet.html) сюда не входит: site.js там не подключён, звук звонка работает */
-  const MIC = false;
-  if (!MIC) { window.SD_NOMIC = 1; document.documentElement.classList.add("sd-nomic");
+  /* 25.12 (13:39, преподаватель: «микрофон убрать во время видеозанятий, для самостоятельных упражнений дома можем оставить»).
+     MICL — что с микрофоном на странице:
+       "off" — на видеоуроке (страница в рамке meet.html на любой глубине или звонок идёт в другой вкладке: localStorage sd_meet_live) и на страницах самого урока (lessons/…: они открыты на занятии и без нашего звонка);
+       "rec" — домашнее задание: только запись своего ответа в «Говорении»; ответы голосом не вписываются (за них оценка, а распознавание иногда ошибается);
+       "on"  — ⚡ «Слова», 💬 разговор, «Тексты», тренажёр: говорить можно, ошибка распознавания ошибкой ученика не считается.
+     MIC = false — убрать везде. Звонок (meet.html) сюда не входит: site.js там не подключён */
+  const MIC = true;
+  const callLive = () => { try { return Date.now() - (+localStorage.getItem("sd_meet_live") || 0) < 90000 } catch (e) { return false } };
+  const inCall = () => { try { for (let w = window; w.parent !== w;) { w = w.parent; if (/\/meet\.html$/.test(w.location.pathname)) return true } } catch (e) { } return callLive() };
+  const MICL = !MIC || /\/lessons\//.test(location.pathname) || inCall() ? "off" : /\/words\/|\/(sprint|talk|retell|wortschatz|lesen)\.html$/.test(location.pathname) ? "on" : "rec";
+  if (MICL !== "on") { window.SD_NOSR = 1; document.documentElement.classList.add("sd-nosr");
     ["SpeechRecognition", "webkitSpeechRecognition"].forEach(k => { try { Object.defineProperty(window, k, { value: undefined, configurable: true, writable: true }) } catch (e) { try { window[k] = undefined } catch (e2) { } } });
-    const s = document.createElement("style"); s.textContent = ".sd-va-b,.sd-va-x>.sd-va-b,.sd-gm-dmic,.sd-gm-rec,.sd-rec-b,.pmic,.txmic,#sfm,.fx-st .mic,.fx-re .mic,.sd-nomic .hwx-rec{display:none!important}"; document.head.appendChild(s);
+    const s = document.createElement("style"); s.textContent = ".sd-va-b,.sd-va-x>.sd-va-b,.sd-gm-dmic,.sd-gm-rec,.sd-rec-b,.pmic,.txmic,#sfm,.fx-st .mic,.fx-re .mic,.sd-nomic .hwx-rec{display:none!important}"; document.head.appendChild(s) }
+  if (MICL === "off") { window.SD_NOMIC = 1; document.documentElement.classList.add("sd-nomic");
     /* значок 🎤 в заголовках «Говорение» → 🗣️ (в страницах и новых тестах он остаётся в разметке) */
     const ico = () => document.querySelectorAll(".sec,.ex h2>span,.sh-h").forEach(e => { [...e.childNodes].forEach(n => { if (n.nodeType === 3 && n.data.includes("🎤")) n.data = n.data.replace(/🎤/g, "🗣️") }) });
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ico); ico() }
+  if (MICL === "on") { const SR = window.SpeechRecognition || window.webkitSpeechRecognition, P = SR && SR.prototype;
+    /* звонок начался, пока упражнение открыто, — слушание обрывается и не включается; распознавания нет (сеть, язык) — упражнение сразу идёт путём «написать» */
+    if (P && P.start && !P.sdW) { const go = P.start, act = new Set(); let dead = false; P.sdW = 1;
+      const no = r => setTimeout(() => { const e = new Event("error"); e.error = "service-not-allowed"; r.dispatchEvent(e); r.dispatchEvent(new Event("end")) }, 0);
+      let mute = 0;                                          // служба молчит (ни слова, ни конца за 15 с) — обрываем; два раза подряд — дальше без микрофона
+      P.start = function () { if (!this.addEventListener) return go.call(this); if (dead || callLive()) return no(this);
+        if (!this.sdL) { this.sdL = 1; const got = () => { clearTimeout(this.sdT); mute = 0 }; ["result", "speechstart", "nomatch"].forEach(k => this.addEventListener(k, got));
+          this.addEventListener("error", e => { if (/^(network|language-not-supported)$/.test(e.error || "")) dead = true }); this.addEventListener("end", () => { clearTimeout(this.sdT); act.delete(this) }) }
+        act.add(this); clearTimeout(this.sdT); this.sdT = setTimeout(() => { if (++mute > 1) dead = true; try { this.abort() } catch (x) { } }, 15000); return go.call(this) };
+      addEventListener("storage", e => { if (e.key === "sd_meet_live" && callLive()) act.forEach(r => { try { r.abort() } catch (x) { } }) }) } }
   const HOLD = new Set(["init"]); let sdShown = false;
   const sdShowNow = () => { if (sdShown) return; sdShown = true; try { if (window.sdShow) window.sdShow() } catch (e) { } };
   const hold = k => { if (!sdShown) HOLD.add(k) };
@@ -4028,7 +4045,7 @@
   function gmLoad() { if (window.__gmLoaded) return; window.__gmLoaded = 1;
     /* 14.12: страницу показываем, когда play.js разложил урок по карточкам и (на большом экране) собрал круг — событие gm:ring; не дольше 0,9 с после play.js */
     hold("gm"); let ringed = false; document.addEventListener("gm:ring", () => { ringed = true; rel("gm") }, { once: true });
-    ["ring.js?v=5", "play.js?v=87"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
+    ["ring.js?v=5", "play.js?v=88"].forEach((f, i) => { const s = document.createElement("script"); s.src = BASE + f; s.async = false;
       if (i) s.onload = s.onerror = () => { const t0 = Date.now(), R_ = document.documentElement;
         const chk = () => { if (ringed) return; const g = window.__gm;
           if (g && !g.started && Date.now() - t0 < 1500) return requestAnimationFrame(chk);      // play.js ждёт слой упражнений (ia:ready) или load

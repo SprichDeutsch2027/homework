@@ -1273,7 +1273,10 @@
     try { const k = await devKey(); const sig = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, k.priv, enc([S.code, n, fm, fd].join("|")));
       sendTo(X.conn, { t: "sig", n, fm, fd, s: b64(sig) }) } catch (e) { }
   }
-  function live(on) {
+  /* 25.12: пока идёт звонок, другие вкладки сайта микрофон не включают (site.js, callLive: свежесть 90 с) */
+  const liveMark = () => { try { if (S.live) localStorage.setItem("sd_meet_live", String(Date.now())); else localStorage.removeItem("sd_meet_live") } catch (e) { } };
+  setInterval(() => { if (S.live) liveMark() }, 5000); addEventListener("pagehide", () => { if (S.live) try { localStorage.removeItem("sd_meet_live") } catch (e) { } });
+  function live(on) { setTimeout(liveMark, 0);
     if (on && !S.live) { mlog("звонок: на связи"); S.live = true; S.liveAt = Date.now(); S.reoN = 0; ckSent = 0; status(S.role === "s" && !S.verified ? "verifying" : ""); sendState(); statsOn(); $(".mt-dock").classList.add("on"); tryVerify() }
     if (!on) { S.live = false; clearInterval(S.statT); if (REC && REC.cur) recStop(); if (REC) recS(false) }
     dot();
@@ -2156,8 +2159,8 @@
       ${gone && S.role === "t" ? `<button class="mt-big" data-a="rooms">${esc(t("myRooms"))}</button>` : gone || denied ? "" : `<button class="mt-big${mnHas() ? " sec" : ""}" data-a="back">${esc(t("back"))}</button>`}
       <div class="mt-row" style="justify-content:center;margin-top:6px"><button class="mt-btn" data-a="close">${esc(t("close"))}</button></div>`);
     el.onclick = e => { const b = e.target.closest("[data-a]"); if (!b) return;
-      if (b.dataset.a === "back") { ui.innerHTML = ""; S.live = false; S.mic = true; S.cam = true; S.endMsg = ""; prejoin() }
-      else if (b.dataset.a === "rooms") { S.live = false; S.mic = true; S.cam = true; S.endMsg = ""; history.replaceState(null, "", BASE + "meet.html"); home() }
+      if (b.dataset.a === "back") { ui.innerHTML = ""; S.live = false; liveMark(); S.mic = true; S.cam = true; S.endMsg = ""; prejoin() }
+      else if (b.dataset.a === "rooms") { S.live = false; liveMark(); S.mic = true; S.cam = true; S.endMsg = ""; history.replaceState(null, "", BASE + "meet.html"); home() }
       else if (b.dataset.a === "close") { if (mnUnsaved()) return mnAskClose(); leave() }
       else if (b.dataset.a === "mnsave") mnSave(b, false)
       else if (b.dataset.a === "recretry") recSendAll()

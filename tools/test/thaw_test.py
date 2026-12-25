@@ -44,7 +44,7 @@ SOLVE = r"""window.solve=(wrong)=>{const c=Thaw._cur(),o=c._,[q,i]=o.Q[o.pos]||[
  if(q==='place'||q==='radio'){if(Q('.tg-se')&&!Q('.tg-se .ok')){const b=A('.tg-se button:not(.no)').find(b=>w.ex.some(x=>q==='radio'?x.t===b.textContent:x.p+'\u00a0'+x.q===b.textContent));hit(b)}}
  if(Q('.tg-be')){const g=Q('.th-go');if(g.style.visibility==='hidden')return '';if(!g.disabled)return g.click(),'';hit(A('.tg-be button:not(.no)')[Math.random()*A('.tg-be button:not(.no)').length|0])}
  if(q!=='story'&&Q('.th-ln')){const d=A('.th-ln span').map(x=>x.textContent).join(' '),L=A('button.th-w').map(e=>e.dataset.x).sort().join('|'),e=w.ex.find(x=>n(F(x).trim()).split(/\s+/).sort().join('|')===L);if(e){const T=n(F(e).trim()).split(/\s+/),k=A('.th-ln span').length;hit(0);const b=A('button.th-w:not(.th-off)').find(b=>b.dataset.x===T[k]);if(b)Q('.th-ln').nextElementSibling.onclick({target:b})}}
- if(q==='voice'||q==='phrase'){if(Q('.th-mic')&&!Q('.th-mic.on')&&!Q('.c2')&&!/100/.test((Q('[data-m]')||{}).textContent||''))Q('.th-mic').click()}
+ if(q==='foto'||q==='voice'||q==='phrase'){if(Q('.th-mic')&&!Q('.th-mic.on')&&!Q('.c2')&&!/100/.test((Q('[data-m]')||{}).textContent||''))Q('.th-mic').click()}
  if(q==='magnet'||Q('.th-mag')){const x=W.find(x=>x.b===Q('.th-chip').textContent);hit(A('.th-pole').find(e=>e.dataset.a===x.a))}
  if(Q('.tg-sl')&&!Q('.tg-ga .r')){const x=W.find(x=>x.b===Q('.tg-sd b').textContent);const b=x&&A('.tg-ga button').find(e=>e.textContent===x.a);b&&b.click()}
  if(q==='thread'){const a=A('.th-n[data-s="0"]:not(.ok)')[0];if(a){const b=A('.th-n[data-s="1"]').find(e=>e.dataset.i===a.dataset.i),k=e=>e.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));k(a);k(b)}}
@@ -52,7 +52,7 @@ SOLVE = r"""window.solve=(wrong)=>{const c=Thaw._cur(),o=c._,[q,i]=o.Q[o.pos]||[
  if(q==='truth'&&Q('.tg-sc')){const x=W.find(x=>(x.a?x.a+' ':'')+x.b===Q('.tg-sc b').textContent);x&&Q(sh(x.tr)===Q('.tg-sc p').textContent?'.y':'.n').click()}
  if(Q('.tg-r')){const h=Q('.th-ear');if(!window.__pl)window.__pl=1;const x=W.find(x=>A('.tg-fo:not([data-on]):not(.sink)').length>2&&x.w===o.said);hit(x&&A('.tg-fo:not([data-on])').find(e=>e.textContent===sh(x.tr).slice(0,40)))}
  if(q==='story'&&Q('[data-k]')){const S=o.story(),t=Q('.th-l').textContent,G=(S||W.flatMap(x=>x.ex.map(e=>({...e,t:e.t||x.tr})))).filter(e=>e.t===t).map(e=>e.f);hit(A('[data-k]:not(.th-off)').find(b=>G.includes(b.textContent)))}
- if(Q('.th-e.cur')||q==='breath'){const E=A('.th-e'),k=E.findIndex(e=>e.classList.contains('cur'));if(k>=0){const T=Q('.tg-wi')?w.b:null;if(T)return T[k];const L=E.length,e=[w.b,...w.ex.map(x=>x.f)].find(f=>f.length===L&&(!Q('.th-s [data-c]')||Q('.th-s').textContent.trim()===''||w.ex.some(x=>x.f===f&&Q('.th-s').textContent.startsWith(x.p))||f===w.b&&!w.ex.length));return e?e[k]:''}}
+ if(q!=='foto'&&Q('.th-e.cur')||q==='breath'){const E=A('.th-e'),k=E.findIndex(e=>e.classList.contains('cur'));if(k>=0){const T=Q('.tg-wi')?w.b:null;if(T)return T[k];const L=E.length,e=[w.b,...w.ex.map(x=>x.f)].find(f=>f.length===L&&(!Q('.th-s [data-c]')||Q('.th-s').textContent.trim()===''||w.ex.some(x=>x.f===f&&Q('.th-s').textContent.startsWith(x.p))||f===w.b&&!w.ex.length));return e?e[k]:''}}
  return ''}"""
 with sync_playwright() as p:
     b = getattr(p, ENG).launch(**({"executable_path": "/usr/bin/google-chrome", "args": ["--no-sandbox"]} if ENG == "chromium" else {}))

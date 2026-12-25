@@ -1010,6 +1010,8 @@ function runLoc(host, c, p, meta, res) {
     const r = voice ? { ok: !!wordMatch(txt, it.w, true), note: "" } : smart(txt, it.w, "word");
     const note = r.note ? `<div class="diag">${r.note}</div>` : "";
     if (r.ok) { answered = true; ff = true; ans.innerHTML = `<div class="heard ok">${r.kind && r.kind !== "exact" && !voice ? `<s>${esc(txt)}</s> → ` : ""}<b class="de">${esc(it.w)}</b> ✓</div>${note}`; outro(true, who); return }
+    /* 25.12: не расслышал микрофон — это не ошибка ученика: два раза мимо → написать, счёт попыток с нуля */
+    if (voice && tries >= 2) { tries = 0; return writeUI(who, `${ML().heard} «${txt}»`) }
     if (tries >= 2) { answered = true; ff = true; ans.innerHTML = `<div class="heard bad"><s>${esc(txt)}</s> → <b class="de">${esc(it.w)}</b></div>${note}`; outro(false, who); return }
     let h = ans.querySelector(".heard"); if (!h) { ans.insertAdjacentHTML("afterbegin", `<div class="heard"></div>`); h = ans.querySelector(".heard") }
     h.className = "heard bad"; h.innerHTML = `<s>${esc(txt)}</s> · ${note ? r.note : esc(pick(SLg.bad))} · ${esc(ML().again)}`;
@@ -1179,6 +1181,7 @@ function runPlain(host, c, p, meta, res) {
     const r = voice ? { ok: !!wordMatch(txt, it.w, true), note: "" } : smart(txt, it.w, "word");
     const note = r.note ? `<div class="diag">${r.note}</div>` : "";
     if (r.ok) { answered = true; ans.innerHTML = `<div class="heard ok">${r.kind && r.kind !== "exact" && !voice ? `<s>${esc(txt)}</s> → ` : ""}<b class="de">${esc(it.w)}</b> ✓</div>${note}`; outro(true); return }
+    if (voice && tries >= 2) { tries = 0; return writeUI(`${ML().heard} «${txt}»`) }
     if (tries >= 2) { answered = true; ans.innerHTML = `<div class="heard bad"><s>${esc(txt)}</s> → <b class="de">${esc(it.w)}</b></div>${note}`; outro(false); return }
     let h = ans.querySelector(".heard"); if (!h) { ans.insertAdjacentHTML("afterbegin", `<div class="heard"></div>`); h = ans.querySelector(".heard") }
     h.className = "heard bad"; h.innerHTML = `<s>${esc(txt)}</s> · ${note ? r.note : esc(pick(SLg.bad))} · ${esc(ML().again)}`;

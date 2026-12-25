@@ -1211,7 +1211,7 @@
   }
   /* 📖 есть, где есть что читать и проверять: текст, пропуски, выбор [A / B] или пункты с ключом (кирпичики, перевод, ответы с образцом); нет — у пар, правил и открытого говорения */
   function rdCan(g) {
-    if (window.SD_NOMIC) return false;               // 25.12: микрофон убран на всём сайте (site.js, MIC)
+    if (window.SD_NOSR) return false;                // 25.12: 📖 и ответы голосом — нет ни на уроке, ни в ДЗ (site.js, MICL)
     if (g.kind !== "ex" || (g.ckK && g.ckK.kind === "match") || g.el.querySelector(".match, img.collage")) return false;
     return true;                                     // текст, пропуски, выбор, пункты с ключом — проверка; говорение — наводящие слова (15.12)
   }
@@ -2646,7 +2646,7 @@
   function rdSend(force) { const now = Date.now(); if (!force && now - RD.sentAt < 220) { clearTimeout(RD.sendT); RD.sendT = setTimeout(() => rdSend(true), 240); return } RD.sentAt = now;
     try { document.dispatchEvent(new CustomEvent("gm:send", { detail: { rd: { on: RD.on && !RD.shadow ? 1 : 0, n: RD.g ? RD.g.num : "", i: RD.pos } } })) } catch (e) { } }
   function rdStart(g, auto, shadow) {
-    if (window.SD_NOMIC) return;
+    if (window.SD_NOSR) return;
     if (shadow) {                            /* 16.12: «тень» — 📖 выключен, но браузер ученика тихо слушает: что он расслышал, сверяется вечером с 🧠 Whisper → поправки 📖. Ничего не вписывает и не показывает */
       if (!SRC) return; rdStop(true); RD.on = true; RD.shadow = true; RD.isAuto = true; RD.heardAny = false; RD.g = g; RD.seq = null; RD.base = []; RD.fills = new Set(); rdSession(); return }
     RD.shadow = false;
