@@ -27,7 +27,7 @@ ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 K = os.path.abspath(ARGS[0] if ARGS else os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 DATA, CLIPS, AUDIO, MODEL, REP = (os.path.join(K, d) for d in ("data", "clips", "audio", "model", "reports"))
 CACHE = os.path.join(K, "pron"); os.makedirs(os.path.join(CACHE, "ref"), exist_ok=True)
-CFG = {"pron_model": "facebook/wav2vec2-xlsr-53-espeak-cv-ft", "site": "https://sprichdeutsch2027.github.io/homework/", "audio": "https://sprich-audio.crwtg8whw4.workers.dev/", "stimme_audio": ""}
+CFG = {"pron_model": "facebook/wav2vec2-xlsr-53-espeak-cv-ft", "site": "https://sprichdeutsch2027.github.io/homework/", "audio": "https://raw.githubusercontent.com/SprichDeutsch2027/homework/audio/", "stimme_audio": ""}
 try: CFG.update(json.load(open(os.path.join(K, "kern.json"))))
 except Exception: pass
 def opt(name, d):
@@ -165,6 +165,8 @@ def norm(w): return re.sub(r"[^\wäöüß'-]", "", str(w).lower()).strip("'-")
 
 # ---- эталоны ----
 SITEP = os.path.join(CACHE, "ref_ph.json"); SITE = jload(SITEP, {})          # запись слова из словаря сайта → звуки (запас)
+# 25.12: записи слов — в ветке audio на GitHub (CFG["audio"]; Cloudflare отвечает питону 403). Пустые ответы прежней версии сбрасываем один раз: в них попали и сбои сети
+if SITE.get("_v") != 2: SITE = {"_v": 2, **{k: v for k, v in SITE.items() if v and k != "_v"}}
 STP = os.path.join(CACHE, "stimme_ph.json"); STA = jload(STP, {})            # запись голоса движка → звуки (когда появится)
 TP = os.path.join(CACHE, "teacher.json"); TEA = jload(TP, {})                # "l|слово" → {"v": {"звуки через пробел": n}, "last": день}
 TCP = os.path.join(CACHE, "teacher_cal.json"); TCAL = jload(TCP, {})         # "l|звук" → {"n", "err", "as": {…}}: как модель слышит голос преподавателя
@@ -173,10 +175,11 @@ IPA = {}
 
 def fetch(url, p, max_age=None):
     if os.path.exists(p) and (max_age is None or time.time() - os.path.getmtime(p) < max_age): return p
+    fetch.net = False                     # True — не ответили (сеть, лимит): «записи нет» так не запоминаем; 404 — записи правда нет
     try:
         with urllib.request.urlopen(url, timeout=20) as r: b = r.read()
         os.makedirs(os.path.dirname(p), exist_ok=True); open(p, "wb").write(b); return p
-    except Exception: return p if os.path.exists(p) else None
+    except Exception as e: fetch.net = getattr(e, "code", 0) != 404; return p if os.path.exists(p) else None
 
 def ipa_ref(l, w):
     """транскрипции движка Sprich-Stimme (все чтения омографа) → [[звуки], …]; корзина обновляется раз в 3 дня"""
@@ -196,6 +199,7 @@ def audio_ref(P, store, l, w, rel):
     k = f"{l}|{w}"
     if k in store: return store[k]
     h = cyrb53(w); p = fetch((CFG["audio"] if store is SITE else CFG["site"]) + rel.format(l=l, h=h), os.path.join(CACHE, "ref" if store is SITE else "stimme", l, h + ".mp3"))
+    if not p and fetch.net: return None
     store[k] = (P(decode(p), l) or None) if p else None
     return store[k]
 def site_ref(P, l, w): return audio_ref(P, SITE, l, w, "words/audio/{l}/lex/{h}.mp3")
