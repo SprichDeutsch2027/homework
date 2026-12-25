@@ -1,0 +1,161 @@
+# B2, третья партия (25.12.2026): слова ядра без единого примера. Формат — ex_multi.py
+die Öffentlichkeit | Die [Öffentlichkeit] erfuhr erst Wochen später davon. | Громадськість дізналася про це лише за кілька тижнів. | Общественность узнала об этом только через несколько недель.
+das Parlament | Das [Parlament] stimmt morgen über das Gesetz ab. | Завтра парламент голосує за цей закон. | Завтра парламент голосует по этому закону.
+die Republik | Seit 1918 ist Österreich eine [Republik]. | Із 1918 року Австрія — республіка. | С 1918 года Австрия — республика.
+verfügbar | Diese Größe ist im Moment nicht [verfügbar]. | Цього розміру зараз немає в наявності. | Этого размера сейчас нет в наличии.
+die Abstimmung | Bei der [Abstimmung] waren zwölf dafür und drei dagegen. | Під час голосування дванадцятеро були за, троє — проти. | При голосовании двенадцать были за, трое — против.
+der Ausschuss | Der [Ausschuss] trifft sich einmal im Monat. | Комітет збирається раз на місяць. | Комитет собирается раз в месяц.
+verfolgen | Mein Opa [verfolgt] die Nachrichten jeden Tag. | Мій дідусь щодня стежить за новинами. | Мой дедушка каждый день следит за новостями.
+der Kontext | Aus dem [Kontext] kann man das Wort leicht erraten. | З контексту це слово легко вгадати. | По контексту это слово легко угадать.
+der Sprecher | Der [Sprecher] im Radio hat eine warme Stimme. | У диктора на радіо теплий голос. | У диктора на радио тёплый голос.
+die Auffassung | Nach meiner [Auffassung] ist das unfair. | На мій погляд, це несправедливо. | На мой взгляд, это несправедливо.
+die Seele | Musik tut der [Seele] gut. | Музика йде на користь душі. | Музыка полезна для души.
+der Zweifel | Ich habe noch [Zweifel], ob der Plan funktioniert. | Я ще маю сумніви, чи цей план спрацює. | У меня ещё есть сомнения, сработает ли этот план.
+sinnvoll | Es wäre [sinnvoll], vorher anzurufen. | Було б доцільно спершу зателефонувати. | Было бы разумно сначала позвонить.
+der Zufall | Was für ein [Zufall], dass wir uns hier treffen! | Який збіг, що ми тут зустрілися! | Какое совпадение, что мы здесь встретились!
+das Pech | So ein [Pech], der Bus ist gerade weg! | Ото не пощастило, автобус щойно поїхав! | Вот невезение, автобус только что ушёл!
+der Tempel | Der alte [Tempel] steht auf einem Hügel. | Старий храм стоїть на пагорбі. | Старый храм стоит на холме.
+der Stich | Mit dem König hat sie den letzten [Stich] gemacht. | Королем вона забрала останню взятку. | Королём она забрала последнюю взятку.
+der Nachfolger | Der [Nachfolger] der Chefin fängt im Mai an. | Наступник керівниці починає працювати в травні. | Преемник начальницы начинает работать в мае.
+das Marketing | Für [Marketing] hat die kleine Firma kaum Geld. | На маркетинг у маленької фірми майже немає грошей. | На маркетинг у маленькой фирмы почти нет денег.
+ausgeführt | Die Bestellung wurde gestern [ausgeführt]. | Замовлення виконали вчора. | Заказ выполнили вчера.
+die Vorlage | Nimm einfach die [Vorlage] und ändere das Datum. | Просто візьми шаблон і зміни дату. | Просто возьми шаблон и измени дату.
+die Spannung | Vor dem Gespräch lag eine [Spannung] in der Luft. | Перед розмовою в повітрі відчувалася напруга. | Перед разговором в воздухе чувствовалось напряжение.
+der Gründer | Der [Gründer] der Firma ist erst 24 Jahre alt. | Засновникові фірми лише 24 роки. | Основателю фирмы всего 24 года.
+auf dem neuesten Stand bleiben | In der IT muss man immer [auf dem neuesten Stand bleiben]. | В ІТ треба завжди бути в курсі новинок. | В ИТ нужно всегда быть в курсе новинок.
+das Lob | Über das [Lob] hat sich das ganze Team gefreut. | Похвалі зраділа вся команда. | Похвале обрадовалась вся команда.
+die Weiterbildung | Die Firma bezahlt mir eine [Weiterbildung]. | Фірма оплачує мені підвищення кваліфікації. | Фирма оплачивает мне повышение квалификации.
+beruflich | Was machen Sie [beruflich]? | Ким ви працюєте? | Кем вы работаете?
+gekauft wie gesehen | Auf dem Zettel stand: „[Gekauft wie gesehen], keine Garantie.“ | На папірці було написано: «Куплено в тому стані, як є, без гарантії». | На бумажке было написано: «Куплено в том виде, как есть, без гарантии».
+die Aussage | Ihre [Aussage] hat dem Fahrer geholfen. | Її свідчення допомогли водієві. | Её показания помогли водителю.
+der Jugendliche | Der [Jugendliche] half der Frau mit dem Kinderwagen. | Підліток допоміг жінці з дитячим візком. | Подросток помог женщине с детской коляской.
+die Vereinbarung | Laut [Vereinbarung] arbeite ich zwei Tage zu Hause. | За угодою я два дні працюю вдома. | По соглашению я два дня работаю дома.
+auftauchen | Der Schlüssel ist plötzlich wieder [aufgetaucht]. | Ключ раптом знову знайшовся. | Ключ вдруг снова нашёлся.
+die Beschwerde | Ihre [Beschwerde] können Sie online schicken. | Скаргу можна надіслати онлайн. | Жалобу можно отправить онлайн.
+gleicher Lohn für gleiche Arbeit | Die Gewerkschaft fordert [gleichen Lohn für gleiche Arbeit]. | Профспілка вимагає рівної оплати за рівну працю. | Профсоюз требует равной оплаты за равный труд.
+die Schwangerschaft | In der [Schwangerschaft] hat sie viel Obst gegessen. | Під час вагітності вона їла багато фруктів. | Во время беременности она ела много фруктов.
+die Enttäuschung | Der Film war eine große [Enttäuschung]. | Фільм став великим розчаруванням. | Фильм стал большим разочарованием.
+die Erleichterung | Was für eine [Erleichterung], die Prüfung ist vorbei! | Яке полегшення, іспит позаду! | Какое облегчение, экзамен позади!
+sich aneinander gewöhnen | Hund und Katze müssen [sich erst aneinander gewöhnen]. | Собака й кішка мають спершу звикнути одне до одного. | Собаке и кошке нужно сначала привыкнуть друг к другу.
+etwas Festes suchen | Beide sagen offen, dass sie [etwas Festes suchen]. | Обоє відверто кажуть, що шукають серйозних стосунків. | Оба открыто говорят, что ищут серьёзных отношений.
+sich nichts gefallen lassen | Meine Schwester ist mutig und will [sich nichts gefallen lassen]. | Моя сестра смілива й не дає себе скривдити. | Моя сестра смелая и не даёт себя в обиду.
+unter Druck stehen | Vor Weihnachten müssen die Paketboten sehr [unter Druck stehen]. | Перед Різдвом кур'єри, мабуть, під великим тиском. | Перед Рождеством курьеры, наверное, под большим давлением.
+rot werden | Wenn man mich lobt, kann ich sofort [rot werden]. | Коли мене хвалять, я можу одразу почервоніти. | Когда меня хвалят, я могу сразу покраснеть.
+zur Ruhe kommen | Nach so einem Tag muss man erst mal [zur Ruhe kommen]. | Після такого дня треба спершу заспокоїтися. | После такого дня нужно сначала успокоиться.
+sich Hilfe holen | Wer nicht mehr weiterweiß, sollte [sich Hilfe holen]. | Хто не знає, як бути далі, має звернутися по допомогу. | Кто не знает, как быть дальше, должен обратиться за помощью.
+aus der Haut fahren | Bei dieser Warteschleife könnte ich [aus der Haut fahren]! | Від цього очікування на лінії можна вийти з себе! | От этого ожидания на линии можно выйти из себя!
+sicher auftreten | Bei der Präsentation konnte er sehr [sicher auftreten]. | На презентації він зміг триматися дуже впевнено. | На презентации он смог держаться очень уверенно.
+Mut fassen | Endlich konnte sie [Mut fassen] und die Frage stellen. | Нарешті вона набралася сміливості й поставила запитання. | Наконец она набралась смелости и задала вопрос.
+im Mittelpunkt stehen | Auf Partys will er immer [im Mittelpunkt stehen]. | На вечірках він завжди хоче бути в центрі уваги. | На вечеринках он всегда хочет быть в центре внимания.
+zu schätzen wissen | Gute Nachbarn muss man [zu schätzen wissen]. | Добрих сусідів треба цінувати. | Хороших соседей нужно ценить.
+typisch für | Dieser Wind ist [typisch für] die Nordsee. | Такий вітер типовий для Північного моря. | Такой ветер типичен для Северного моря.
+über seinen Schatten springen | Er musste [über seinen Schatten springen] und sich entschuldigen. | Йому довелося переступити через себе й вибачитися. | Ему пришлось переступить через себя и извиниться.
+ständig erreichbar | Im Urlaub möchte ich nicht [ständig erreichbar] sein. | У відпустці я не хочу бути постійно на зв'язку. | В отпуске я не хочу быть постоянно на связи.
+mit sich im Reinen sein | Nach dieser Entscheidung dürfte sie [mit sich im Reinen sein]. | Після цього рішення вона, мабуть, у злагоді із собою. | После этого решения она, наверное, в ладу с собой.
+verlegen | Er lächelte [verlegen] und sah auf den Boden. | Він зніяковіло всміхнувся й опустив очі. | Он смущённо улыбнулся и опустил глаза.
+psychisch krank | Wer [psychisch krank] ist, braucht einen guten Arzt. | Хто має психічну хворобу, потребує доброго лікаря. | Человеку с психическим заболеванием нужен хороший врач.
+das Selbstbewusstsein | Der Theaterkurs hat ihr viel [Selbstbewusstsein] gegeben. | Театральний гурток дав їй багато впевненості в собі. | Театральный кружок дал ей много уверенности в себе.
+ausgeglichen | Seit sie Yoga macht, ist sie viel [ausgeglichener]. | Відколи вона займається йогою, вона значно врівноваженіша. | С тех пор как она занимается йогой, она намного уравновешеннее.
+der Auslöser | Der [Auslöser] für den Streit war eine leere Kaffeekanne. | Поштовхом до сварки став порожній кавник. | Поводом для ссоры стал пустой кофейник.
+sich selbst verwirklichen | Im eigenen Café konnte sie [sich selbst verwirklichen]. | У власному кафе вона змогла самореалізуватися. | В собственном кафе она смогла самореализоваться.
+der Psychiater | Der [Psychiater] nimmt sich viel Zeit für das Gespräch. | Психіатр приділяє розмові багато часу. | Психиатр уделяет беседе много времени.
+gefragt sein | Elektriker werden auch in zehn Jahren [gefragt sein]. | Електрики й за десять років будуть затребувані. | Электрики и через десять лет будут востребованы.
+Tür an Tür wohnen | Die beiden Freundinnen wollten schon immer [Tür an Tür wohnen]. | Дві подруги завжди хотіли жити по сусідству. | Две подруги всегда хотели жить по соседству.
+schließen auf | Aus den Spuren konnte man [auf einen Hund schließen]. | За слідами можна було зробити висновок, що тут був собака. | По следам можно было сделать вывод, что здесь была собака.
+sich ein Urteil bilden | Lies erst das Buch, dann kannst du [dir ein Urteil bilden]. | Спершу прочитай книжку, а тоді зможеш скласти власну думку. | Сначала прочитай книгу, а потом сможешь составить мнение.
+bei null anfangen | Im neuen Land mussten sie [bei null anfangen]. | У новій країні їм довелося починати з нуля. | В новой стране им пришлось начинать с нуля.
+die Anerkennung | Die [Anerkennung] meines Diploms hat ein halbes Jahr gedauert. | Визнання мого диплома тривало пів року. | Признание моего диплома заняло полгода.
+jemandem einen Gefallen tun | Könntest du mir [einen Gefallen tun] und die Blumen gießen? | Можеш зробити мені послугу й полити квіти? | Можешь сделать мне одолжение и полить цветы?
+typisch deutsch | Fünf Minuten zu früh, das ist [typisch deutsch]! | На п'ять хвилин раніше — це так по-німецьки! | На пять минут раньше — это так по-немецки!
+Wurzeln schlagen | Nach zehn Jahren haben sie hier [Wurzeln geschlagen]. | За десять років вони пустили тут коріння. | За десять лет они пустили здесь корни.
+die Begegnung | Die [Begegnung] mit der alten Lehrerin war sehr schön. | Зустріч зі старою вчителькою була дуже приємна. | Встреча со старой учительницей была очень приятной.
+sich ein neues Leben aufbauen | In Leipzig will er [sich ein neues Leben aufbauen]. | У Лейпцигу він хоче побудувати нове життя. | В Лейпциге он хочет построить новую жизнь.
+zwischen zwei Kulturen | Viele Kinder wachsen heute [zwischen zwei Kulturen] auf. | Багато дітей зростає сьогодні між двома культурами. | Многие дети растут сегодня между двумя культурами.
+voneinander lernen | Im Sprachtandem kann man gut [voneinander lernen]. | У мовному тандемі зручно вчитися одне в одного. | В языковом тандеме удобно учиться друг у друга.
+Brücken bauen | Gemeinsames Kochen kann [Brücken bauen]. | Спільне приготування їжі може наводити мости між людьми. | Совместная готовка может наводить мосты между людьми.
+ein gutes Verhältnis pflegen | Wir möchten mit den Nachbarn [ein gutes Verhältnis pflegen]. | Ми хочемо підтримувати добрі стосунки із сусідами. | Мы хотим поддерживать хорошие отношения с соседями.
+Rücksicht nehmen auf | Nachts muss man [auf die Nachbarn Rücksicht nehmen]. | Уночі треба зважати на сусідів. | Ночью нужно считаться с соседями.
+in einen Topf werfen | Man darf nicht alle Touristen [in einen Topf werfen]. | Не можна стригти всіх туристів під один гребінець. | Нельзя грести всех туристов под одну гребёнку.
+sich einladen lassen | Heute darfst du [dich einladen lassen], ich zahle! | Сьогодні частую я, ти можеш не платити! | Сегодня угощаю я, ты можешь не платить!
+etwas verleihen | Bücher würde ich nur ungern [verleihen]. | Книжки я позичаю неохоче. | Книги я даю почитать неохотно.
+beeinträchtigt | Der Lärm hat meinen Schlaf stark [beeinträchtigt]. | Шум дуже завадив моєму сну. | Шум сильно помешал моему сну.
+nach dem Äußeren urteilen | Man sollte nie nur [nach dem Äußeren urteilen]. | Ніколи не варто судити лише за зовнішністю. | Никогда не стоит судить только по внешности.
+bunt gemischt | Unser Chor ist [bunt gemischt], von 18 bis 80. | Наш хор дуже різний — від 18 до 80 років. | Наш хор очень разный — от 18 до 80 лет.
+in eine Schublade stecken | Sie lässt sich nicht [in eine Schublade stecken]. | Вона не дає навісити на себе ярлик. | Она не позволяет навесить на себя ярлык.
+sein Geld wert sein | Für 20 Euro müssen die Schuhe [ihr Geld wert sein]. | За 20 євро ці черевики мають бути варті своїх грошей. | За 20 евро эти ботинки должны стоить своих денег.
+gut sitzen | Eine Hose für die Arbeit muss vor allem [gut sitzen]. | Штани для роботи мають насамперед добре сидіти. | Брюки для работы должны прежде всего хорошо сидеть.
+gelten als | Die Schweizer [gelten als] sehr pünktlich. | Швейцарців вважають дуже пунктуальними. | Швейцарцы считаются очень пунктуальными.
+bewusst kaufen | Statt viel und billig will sie [bewusst kaufen]. | Замість багато й дешево вона хоче купувати свідомо. | Вместо «много и дёшево» она хочет покупать осознанно.
+gebraucht kaufen | Kinderräder kann man gut [gebraucht kaufen]. | Дитячі велосипеди можна сміливо купувати вживаними. | Детские велосипеды можно смело покупать подержанными.
+aus zweiter Hand | Mein Lieblingsmantel ist [aus zweiter Hand]. | Моє улюблене пальто — із секонд-хенду. | Моё любимое пальто — из секонд-хенда.
+den Preis drücken | Auf dem Markt versuchen alle, [den Preis zu drücken]. | На ринку всі намагаються збити ціну. | На рынке все пытаются сбить цену.
+die Schönheit | Die [Schönheit] dieser Berge vergisst man nicht. | Красу цих гір не забудеш. | Красоту этих гор не забудешь.
+aus der Mode kommen | Eine gute Jeans kann nie [aus der Mode kommen]. | Гарні джинси ніколи не вийдуть із моди. | Хорошие джинсы никогда не выйдут из моды.
+die Mode | Diese [Mode] kommt aus Italien. | Ця мода прийшла з Італії. | Эта мода пришла из Италии.
+mit der Mode gehen | Mein Opa will auch mit 80 [mit der Mode gehen]. | Мій дідусь і у 80 хоче йти в ногу з модою. | Мой дедушка и в 80 хочет идти в ногу с модой.
+wieder in Mode kommen | Papas alte Pullover könnten [wieder in Mode kommen]. | Татові старі светри можуть знову стати модними. | Папины старые свитеры могут снова войти в моду.
+das No-Name-Produkt | Das [No-Name-Produkt] schmeckt genauso gut. | Товар без бренду такий самий смачний. | Товар без бренда такой же вкусный.
+dauerhaft | Der Aufzug ist [dauerhaft] außer Betrieb. | Ліфт більше не працюватиме зовсім. | Лифт отключён насовсем.
+den Geist aufgeben | Unser Staubsauger hat nach zwölf Jahren [den Geist aufgegeben]. | Наш пилосос за дванадцять років остаточно зламався. | Наш пылесос за двенадцать лет окончательно сломался.
+das Model | Das [Model] muss heute dreißig Kleider anziehen. | Моделі треба сьогодні одягнути тридцять суконь. | Модели нужно сегодня надеть тридцать платьев.
+der Designer | Der [Designer] arbeitet nur mit Naturstoffen. | Дизайнер працює лише з натуральними тканинами. | Дизайнер работает только с натуральными тканями.
+Schlange stehen für | Für Karten musste man zwei Stunden [Schlange stehen]. | По квитки довелося дві години стояти в черзі. | За билетами пришлось два часа стоять в очереди.
+Blasen bekommen | In neuen Schuhen kann man schnell [Blasen bekommen]. | У нових черевиках легко натерти мозолі. | В новых туфлях легко натереть мозоли.
+locker geschnitten | Das Hemd ist [locker geschnitten] und sehr bequem. | Сорочка вільного крою й дуже зручна. | Рубашка свободного кроя и очень удобная.
+Öl auf Leinwand | Das Bild ist groß, [Öl auf Leinwand]. | Картина велика, олія на полотні. | Картина большая, масло на холсте.
+angeben mit | Er muss immer [mit seinem Auto angeben]. | Йому завжди треба похизуватися своєю машиною. | Ему всегда нужно похвастаться своей машиной.
+angesagt | Dieses Lokal ist gerade total [angesagt]. | Цей заклад зараз страшенно модний. | Это заведение сейчас ужасно модное.
+betonen | Die Ärztin [betont], wie wichtig Schlaf ist. | Лікарка наголошує, який важливий сон. | Врач подчёркивает, как важен сон.
+überflüssig | Die zweite Jacke war [überflüssig], es ist warm. | Друга куртка виявилася зайвою, надворі тепло. | Вторая куртка оказалась лишней, на улице тепло.
+die Sauna | Nach der [Sauna] springen sie in den kalten See. | Після сауни вони стрибають у холодне озеро. | После сауны они прыгают в холодное озеро.
+live spielen | Am Samstag soll die Band [live spielen]. | У суботу гурт має грати наживо. | В субботу группа должна играть вживую.
+ins Auge fallen | Das Schild soll sofort [ins Auge fallen]. | Табличка має одразу впадати в око. | Табличка должна сразу бросаться в глаза.
+feiern gehen | Nach der Prüfung wollen alle [feiern gehen]. | Після іспиту всі хочуть піти святкувати. | После экзамена все хотят пойти праздновать.
+erwischt werden | Ohne Ticket kann man schnell [erwischt werden]. | Без квитка легко попастися. | Без билета легко попасться.
+die Street-Art | In diesem Viertel gibt es tolle [Street-Art]. | У цьому районі чудовий стрит-арт. | В этом районе отличный стрит-арт.
+überleben | Diese Pflanze [überlebt] auch vier Wochen ohne Wasser. | Ця рослина виживе й чотири тижні без води. | Это растение выживет и четыре недели без воды.
+der Klang | Ich liebe den [Klang] dieser alten Gitarre. | Обожнюю звучання цієї старої гітари. | Обожаю звучание этой старой гитары.
+schief singen | Unter der Dusche darf man auch [schief singen]. | Під душем можна й пофальшивити. | В душе можно и пофальшивить.
+die Besetzung | Die [Besetzung] des Films ist hervorragend. | Акторський склад фільму чудовий. | Актёрский состав фильма великолепный.
+Noten lesen | Sie spielt toll Klavier, kann aber keine [Noten lesen]. | Вона чудово грає на піаніно, але не вміє читати ноти. | Она отлично играет на пианино, но не умеет читать ноты.
+den Einsatz verpassen | Der Trommler hat leider [den Einsatz verpasst]. | Барабанщик, на жаль, пропустив свій вступ. | Барабанщик, к сожалению, пропустил своё вступление.
+das Solo | Beim [Solo] der Geige war es ganz still. | Під час соло скрипки було зовсім тихо. | Во время соло скрипки было совсем тихо.
+der Akt | Nach dem zweiten [Akt] gibt es eine Pause. | Після другої дії буде антракт. | После второго акта будет антракт.
+das Orchester | Das [Orchester] spielt heute im Park. | Сьогодні оркестр грає в парку. | Сегодня оркестр играет в парке.
+proben | Die Band [probt] jeden Dienstag im Keller. | Гурт щовівторка репетирує в підвалі. | Группа каждый вторник репетирует в подвале.
+die Spielzeit | Die neue [Spielzeit] beginnt im September. | Новий театральний сезон починається у вересні. | Новый театральный сезон начинается в сентябре.
+die Malerei | Im Alter hat sie die [Malerei] entdeckt. | На старості вона відкрила для себе живопис. | В старости она открыла для себя живопись.
+der Rhythmus | Bei diesem [Rhythmus] muss man einfach tanzen. | Під такий ритм просто неможливо не танцювати. | Под такой ритм просто невозможно не танцевать.
+sich über den Lärm beschweren | Der Nachbar will [sich über den Lärm beschweren]. | Сусід хоче поскаржитися на шум. | Сосед хочет пожаловаться на шум.
+das Musical | Zum Geburtstag bekam sie Karten für ein [Musical]. | На день народження їй подарували квитки на мюзикл. | На день рождения ей подарили билеты на мюзикл.
+die Melodie | Diese [Melodie] geht mir nicht aus dem Kopf. | Ця мелодія не йде мені з голови. | Эта мелодия не выходит у меня из головы.
+stehenden Applaus bekommen | Das Schultheater hat [stehenden Applaus bekommen]. | Шкільний театр отримав овації стоячи. | Школьному театру аплодировали стоя.
+unter die Haut gehen | Diese Stimme kann einem [unter die Haut gehen]. | Цей голос може зачепити за живе. | Этот голос может пронять до глубины души.
+den Fall lösen | Nur der Hund könnte [den Fall lösen]. | Розкрити цю справу міг би лише пес. | Раскрыть это дело мог бы только пёс.
+die Auflösung | Die [Auflösung] kommt erst auf der letzten Seite. | Розв'язка — аж на останній сторінці. | Развязка — только на последней странице.
+mit einem Preis ausgezeichnet werden | Der Film könnte [mit einem Preis ausgezeichnet werden]. | Цей фільм може отримати премію. | Этот фильм может получить премию.
+die Spur | Die Polizei hat noch keine [Spur]. | Поліція ще не має жодного сліду. | У полиции пока нет ни одного следа.
+die Krone | Die [Krone] der Königin wiegt über ein Kilo. | Корона королеви важить понад кілограм. | Корона королевы весит больше килограмма.
+der Klassiker | „Dinner for One“ ist ein [Klassiker] zu Silvester. | «Dinner for One» — новорічна класика. | «Dinner for One» — новогодняя классика.
+sich identifizieren mit | Viele Leser können sich [mit der Heldin identifizieren]. | Багато читачів ототожнюють себе з героїнею. | Многие читатели отождествляют себя с героиней.
+das Schwert | Im Museum liegt ein echtes [Schwert]. | У музеї лежить справжній меч. | В музее лежит настоящий меч.
+das Königreich | Das kleine [Königreich] liegt hinter sieben Bergen. | Маленьке королівство лежить за сімома горами. | Маленькое королевство лежит за семью горами.
+der Mythos | Dass Karotten die Augen heilen, ist ein [Mythos]. | Те, що морква лікує очі, — міф. | То, что морковь лечит глаза, — миф.
+sich verwandeln in | Im Märchen kann sich der Frosch [in einen Prinzen verwandeln]. | У казці жаба може перетворитися на принца. | В сказке лягушонок может превратиться в принца.
+der Thron | Der junge König sitzt zum ersten Mal auf dem [Thron]. | Молодий король уперше сидить на троні. | Молодой король впервые сидит на троне.
+überholt | Diese Regel ist längst [überholt]. | Це правило давно застаріло. | Это правило давно устарело.
+der Ermittler | Der [Ermittler] fragt jeden Nachbarn. | Слідчий розпитує кожного сусіда. | Следователь расспрашивает каждого соседа.
+liebevoll gezeichnet | Die Tiere im Buch sind [liebevoll gezeichnet]. | Тварини в книжці намальовані з любов'ю. | Животные в книге нарисованы с любовью.
+die Lesung | Nach der [Lesung] signiert die Autorin ihre Bücher. | Після читання авторка підписує свої книжки. | После чтения писательница подписывает свои книги.
+der Verdächtige | Der [Verdächtige] war an dem Abend im Kino. | Підозрюваний того вечора був у кіно. | Подозреваемый в тот вечер был в кино.
+der Fluch | Nur ein Kuss kann den [Fluch] brechen. | Зняти прокляття може лише поцілунок. | Снять проклятие может только поцелуй.
+die Lektüre | Für den Strand suche ich eine leichte [Lektüre]. | Для пляжу я шукаю легке чтиво. | Для пляжа я ищу лёгкое чтиво.
+auf ein Wochenende fallen | Leider soll der Feiertag [auf ein Wochenende fallen]. | На жаль, свято випадає на вихідні. | К сожалению, праздник выпадает на выходные.
+Ich komme zehn Minuten später | Der Bus steht im Stau, [ich komme zehn Minuten später]. | Автобус у заторі, я буду на десять хвилин пізніше. | Автобус в пробке, я буду на десять минут позже.
+auf den Arm nehmen | Im Lotto gewonnen? Du willst mich wohl [auf den Arm nehmen]! | Виграш у лотерею? Ти, мабуть, жартуєш з мене! | Выигрыш в лотерею? Ты, наверное, меня разыгрываешь!
+jemanden auf den Arm nehmen | Am ersten April darf man [jeden auf den Arm nehmen]. | Першого квітня можна розіграти кожного. | Первого апреля можно разыграть любого.
+nicht ernst gemeint | Entschuldige, das war [nicht ernst gemeint]! | Вибач, це було сказано не всерйоз! | Извини, это было сказано не всерьёз!
+auf jemanden zählen | Beim Umzug kannst du [auf mich zählen]. | З переїздом можеш на мене розраховувати. | С переездом можешь на меня рассчитывать.
+der Fischer | Der [Fischer] fährt schon um vier Uhr aufs Meer. | Рибалка виходить у море вже о четвертій. | Рыбак выходит в море уже в четыре.
+einen Witz erzählen | Darf ich kurz [einen Witz erzählen]? | Можна швидко розповісти анекдот? | Можно быстро рассказать анекдот?
+Eier suchen | Am Ostersonntag dürfen die Kinder im Garten [Eier suchen]. | На Великдень діти шукають у саду яйця. | На Пасху дети ищут в саду яйца.

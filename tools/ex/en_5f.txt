@@ -1,0 +1,90 @@
+# B2, третья партия (25.12.2026): слова ядра без единого примера. Формат — ex_multi.py
+western | The [western] part of the city is quieter. | Західна частина міста спокійніша. | Западная часть города спокойнее.
+multiple | She speaks [multiple] languages. | Вона володіє кількома мовами. | Она владеет несколькими языками.
+executive | A young [executive] runs the whole department. | Усім відділом керує молода топменеджерка. | Всем отделом руководит молодой топ-менеджер.
+neither | [Neither] of us can cook. | Ніхто з нас двох не вміє готувати. | Никто из нас двоих не умеет готовить.
+evil | In the story, an [evil] queen steals the crown. | У казці зла королева краде корону. | В сказке злая королева крадёт корону.
+capacity | The hall has a [capacity] of 300 people. | Зала вміщує 300 людей. | Зал вмещает 300 человек.
+profit | The bakery made a small [profit] this year. | Цього року пекарня отримала невеликий прибуток. | В этом году пекарня получила небольшую прибыль.
+attorney | You should talk to an [attorney] first. | Спершу варто поговорити з юристом. | Сначала стоит поговорить с юристом.
+originally | We [originally] planned to stay for a week. | Спочатку ми планували залишитися на тиждень. | Изначально мы планировали остаться на неделю.
+squad | The coach named his [squad] for the game. | Тренер оголосив склад команди на матч. | Тренер назвал состав команды на матч.
+relevant | Send me only the [relevant] pages. | Надішли мені лише потрібні сторінки. | Пришли мне только нужные страницы.
+personnel | Only hospital [personnel] can use this elevator. | Цим ліфтом може користуватися лише персонал лікарні. | Этим лифтом может пользоваться только персонал больницы.
+conduct | The school has clear rules of [conduct]. | У школі чіткі правила поведінки. | В школе чёткие правила поведения.
+employee | Every [employee] gets a key card. | Кожен працівник отримує картку-ключ. | Каждый сотрудник получает карту-ключ.
+chamber | A narrow door leads to a secret [chamber]. | Вузькі двері ведуть до таємної кімнати. | Узкая дверь ведёт в тайную комнату.
+circuit | Turn off the power before you touch the [circuit]. | Вимкніть струм, перш ніж торкатися електричного кола. | Отключите ток, прежде чем трогать электрическую цепь.
+offensive | He apologized for his [offensive] joke. | Він вибачився за свій образливий жарт. | Он извинился за свою обидную шутку.
+concrete | The bench is made of [concrete]. | Лавка зроблена з бетону. | Скамейка сделана из бетона.
+resolution | The city council passed a [resolution] on clean air. | Міська рада ухвалила резолюцію про чисте повітря. | Городской совет принял резолюцию о чистом воздухе.
+publication | The [publication] of her first novel changed her life. | Вихід першого роману змінив її життя. | Выход первого романа изменил её жизнь.
+studying | [Studying] late at night doesn't work for me. | Навчання пізно вночі мені не підходить. | Учёба поздно ночью мне не подходит.
+certificate | You'll get a [certificate] at the end of the course. | Наприкінці курсу ви отримаєте сертифікат. | В конце курса вы получите сертификат.
+thread | I need a needle and black [thread]. | Мені потрібні голка й чорна нитка. | Мне нужны иголка и чёрная нитка.
+essentially | The two phones are [essentially] the same. | Ці два телефони по суті однакові. | Эти два телефона по сути одинаковые.
+bureau | The weather [bureau] warned of heavy snow. | Бюро погоди попередило про сильний снігопад. | Бюро погоды предупредило о сильном снегопаде.
+institution | The museum is a respected [institution]. | Музей — шанована установа. | Музей — уважаемое учреждение.
+sixth | Our office is on the [sixth] floor. | Наш офіс на шостому поверсі. | Наш офис на шестом этаже.
+drove | We [drove] through the mountains all day. | Ми цілий день їхали через гори. | Мы целый день ехали через горы.
+strip | Cut a long [strip] of paper. | Відріж довгу смужку паперу. | Отрежь длинную полоску бумаги.
+ambassador | The [ambassador] invited the students to dinner. | Посол запросив студентів на вечерю. | Посол пригласил студентов на ужин.
+monitoring | The baby needs constant [monitoring]. | За немовлям потрібне постійне спостереження. | За малышом нужно постоянное наблюдение.
+commit | Don't [commit] to anything before you read the contract. | Не беріть на себе зобов'язань, доки не прочитаєте договір. | Не берите на себя обязательств, пока не прочитаете договор.
+dropping | [Dropping] the price brought in new customers. | Зниження ціни привабило нових клієнтів. | Снижение цены привлекло новых клиентов.
+proven | It's a [proven] way to sleep better. | Це перевірений спосіб краще спати. | Это проверенный способ лучше спать.
+residential | They live in a quiet [residential] area. | Вони живуть у тихому житловому районі. | Они живут в тихом жилом районе.
+eve | On Christmas [Eve] we open one present. | Напередодні Різдва ми відкриваємо один подарунок. | В канун Рождества мы открываем один подарок.
+occupied | Sorry, this seat is [occupied]. | Вибачте, це місце зайняте. | Извините, это место занято.
+ongoing | Repairs to the bridge are [ongoing]. | Ремонт мосту триває. | Ремонт моста продолжается.
+punch | [Punch] two holes in each page. | Пробий по дві дірки в кожній сторінці. | Пробей по две дырки в каждой странице.
+someone's | I found [someone's] glove on the stairs. | На сходах лежала чиясь рукавичка. | На лестнице лежала чья-то перчатка.
+underground | There is an [underground] parking lot below the mall. | Під торговим центром є підземна парковка. | Под торговым центром есть подземная парковка.
+wounded | The [wounded] dog was taken to a vet. | Пораненого собаку відвезли до ветеринара. | Раненую собаку отвезли к ветеринару.
+concerning | I have a question [concerning] my bill. | Я маю запитання щодо свого рахунку. | У меня вопрос относительно моего счёта.
+fewer | There are [fewer] cars on the road on Sundays. | У неділю на дорогах менше машин. | По воскресеньям на дорогах меньше машин.
+footage | The security [footage] shows a man in a red hat. | На записі з камери видно чоловіка в червоній шапці. | На записи с камеры виден мужчина в красной шапке.
+mask | He wore a wolf [mask] at the party. | На вечірці він був у масці вовка. | На вечеринке он был в маске волка.
+collective | It was a [collective] decision. | Це було спільне рішення. | Это было коллективное решение.
+hardware | The software is fine, the problem is the [hardware]. | Із програмою все гаразд, проблема в залізі. | С программой всё в порядке, проблема в железе.
+involvement | The project needs more [involvement] from parents. | Проєкт потребує більшої участі батьків. | Проекту нужно больше участия родителей.
+seal | A [seal] was sleeping on the beach. | На пляжі спав тюлень. | На пляже спал тюлень.
+alien | In the movie, an [alien] learns to ride a bike. | У фільмі іншопланетянин вчиться їздити на велосипеді. | В фильме инопланетянин учится ездить на велосипеде.
+dated | The kitchen looks a bit [dated]. | Кухня має трохи застарілий вигляд. | Кухня выглядит немного устаревшей.
+distinct | This cheese has a [distinct] smell. | У цього сиру виразний запах. | У этого сыра отчётливый запах.
+educated | She comes from an [educated] family. | Вона з освіченої родини. | Она из образованной семьи.
+polish | He [polishes] his shoes every Sunday. | Щонеділі він чистить до блиску свої черевики. | Каждое воскресенье он начищает свои ботинки.
+sole | He was the [sole] owner of the company. | Він був єдиним власником компанії. | Он был единственным владельцем компании.
+copper | The old pot is made of [copper]. | Старий казан зроблений із міді. | Старый котёл сделан из меди.
+margin | Write your notes in the [margin]. | Пишіть нотатки на полях. | Пишите заметки на полях.
+radiation | The suit protects astronauts from [radiation]. | Скафандр захищає астронавтів від радіації. | Скафандр защищает астронавтов от радиации.
+vessel | The [vessel] reached the port at dawn. | Судно прибуло в порт на світанку. | Судно прибыло в порт на рассвете.
+acquisition | The [acquisition] of the smaller company cost millions. | Придбання меншої компанії коштувало мільйони. | Приобретение меньшей компании стоило миллионы.
+federation | The chess [federation] has new rules. | У шахової федерації нові правила. | У шахматной федерации новые правила.
+fiscal | The [fiscal] year ends in June. | Фінансовий рік закінчується в червні. | Финансовый год заканчивается в июне.
+mainstream | Electric cars are now [mainstream]. | Електромобілі тепер звичне явище. | Электромобили теперь обычное явление.
+offense | No [offense], but this soup needs salt. | Без образ, але цьому супу бракує солі. | Без обид, но этому супу не хватает соли.
+spectrum | The survey covers a wide [spectrum] of opinions. | Опитування охоплює широкий спектр думок. | Опрос охватывает широкий спектр мнений.
+virtually | It's [virtually] impossible to find parking here. | Тут практично неможливо знайти місце для паркування. | Здесь практически невозможно найти место для парковки.
+conventional | [Conventional] ovens take longer. | У звичайній духовці готується довше. | В обычной духовке готовится дольше.
+inspector | The [inspector] checked every kitchen on the street. | Інспектор перевірив кожну кухню на вулиці. | Инспектор проверил каждую кухню на улице.
+mercy | The king showed [mercy] to the thief. | Король змилувався над злодієм. | Король проявил милосердие к вору.
+divine | This chocolate cake is [divine]! | Цей шоколадний торт просто божественний! | Этот шоколадный торт просто божественный!
+coalition | Three parties formed a [coalition]. | Три партії утворили коаліцію. | Три партии образовали коалицию.
+instantly | She [instantly] fell in love with the city. | Вона миттєво закохалася в це місто. | Она мгновенно влюбилась в этот город.
+shed | The bikes are in the [shed] behind the house. | Велосипеди в сараї за будинком. | Велосипеды в сарае за домом.
+bearing | The weather has no [bearing] on our decision. | Погода ніяк не впливає на наше рішення. | Погода никак не влияет на наше решение.
+integrity | Everyone respects the judge for her [integrity]. | Усі поважають суддю за її порядність. | Все уважают судью за её порядочность.
+interpretation | The poem has more than one [interpretation]. | Цей вірш має не одне тлумачення. | У этого стихотворения не одно толкование.
+legitimate | That's a [legitimate] question. | Це цілком слушне запитання. | Это вполне законный вопрос.
+touching | He gave a [touching] speech at the wedding. | На весіллі він виголосив зворушливу промову. | На свадьбе он произнёс трогательную речь.
+imperial | The [imperial] palace is now a museum. | Імператорський палац тепер музей. | Императорский дворец теперь музей.
+vulnerable | Young plants are [vulnerable] to frost. | Молоді рослини вразливі до морозу. | Молодые растения уязвимы для мороза.
+caring | She is a [caring] nurse. | Вона турботлива медсестра. | Она заботливая медсестра.
+opponent | His [opponent] is two heads taller. | Його суперник на дві голови вищий. | Его соперник на две головы выше.
+patch | She sewed a [patch] on his jeans. | Вона нашила латку на його джинси. | Она нашила заплатку на его джинсы.
+regards | Give my [regards] to your parents. | Передай вітання своїм батькам. | Передай привет своим родителям.
+striking | The two sisters have a [striking] resemblance. | Сестри разюче схожі між собою. | Сёстры поразительно похожи.
+blade | Be careful, the [blade] is very sharp. | Обережно, лезо дуже гостре. | Осторожно, лезвие очень острое.
+coastal | We took the [coastal] road to the village. | Ми поїхали до села дорогою вздовж узбережжя. | Мы поехали в деревню дорогой вдоль побережья.
+electronics | He repairs old [electronics] in his free time. | У вільний час він ремонтує стару електроніку. | В свободное время он ремонтирует старую электронику.
