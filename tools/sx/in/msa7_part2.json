@@ -1,0 +1,600 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "msa7_part2_0",
+   "s": "Bearbeitungszeit: 175 Minuten (Trainingszeit; in der Prüfung: 155 Minuten).",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_1",
+   "s": "Die mit * gekennzeichnete Aufgabe muss nicht bearbeitet werden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_2",
+   "s": "Sie ermöglicht zusätzliche Punkte; für die Note E 1 muss sie richtig gelöst werden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_3",
+   "s": "Im Bereich III fließt die sprachliche Gestaltung zu 50 % in die Bewertung ein.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_4",
+   "s": "Lies zuerst den Text genau.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_5",
+   "s": "Du darfst im Text markieren.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_6",
+   "s": "Den Job hatte er mir im Sommer besorgt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_7",
+   "s": "So etwas nennt man wohl Freundschaft.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_8",
+   "s": "An einem Freitag Ende November war wenig los.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_9",
+   "s": "Packungen Kaffee, Rasierklingen, eine Flasche Parfüm.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_10",
+   "s": "Er scannte die Milch.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_11",
+   "s": "Euro, steckte alles in seinen Rucksack und grinste.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_12",
+   "s": "Euro zwanzig“, sagte die alte Dame zu mir.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_13",
+   "s": "Nach Feierabend liefen wir wie immer zusammen zur U-Bahn.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_14",
+   "s": "Ich wartete darauf, dass er etwas sagte.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_15",
+   "s": "Er sagte nichts.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_16",
+   "s": "Bahnsteig drückte er mir eine Tafel Schokolade in die Hand.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_17",
+   "s": "„Einfach so.“ Das hatte er noch nie gemacht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_18",
+   "s": "Stattdessen bedankte ich mich.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_19",
+   "s": "Automat kaputt war.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_20",
+   "s": "Jetzt wurde sie rot.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_21",
+   "s": "Danach ging alles sehr schnell.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_22",
+   "s": "Niemand sagte laut, dass sie schuldig sei.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_23",
+   "s": "Ware über den Scanner und sagte nichts.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_24",
+   "s": "In der Pause saß Natalia allein im Pausenraum.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_25",
+   "s": "Becher Tee in beiden Händen, trank aber nicht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_26",
+   "s": "Leben noch nie etwas gestohlen“, sagte sie.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_27",
+   "s": "Am Abend sprach ich Ben an, hinten bei den Einkaufswagen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_28",
+   "s": "Weiter kam ich nicht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_29",
+   "s": "„Er findet nichts.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_30",
+   "s": "In dieser Nacht lag ich lange wach.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_31",
+   "s": "Freitag nur auf das Kleingeld der alten Dame geschaut!",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_32",
+   "s": "Am nächsten Freitag war ich eine halbe Stunde zu früh da.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_33",
+   "s": "Flur hing schon der neue Arbeitsplan.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_34",
+   "s": "Mein Handy vibrierte.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_35",
+   "s": "„Bist du schon da?",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_36",
+   "s": "Ich antwortete nicht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_37",
+   "s": "Laden piepte eine Kasse, gleichmäßig, Ware für Ware.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_38",
+   "s": "Herr Krüger, er telefonierte noch.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_39",
+   "s": "Ich zählte bis zehn.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_40",
+   "s": "„Ist offen!“, rief er.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_41",
+   "s": "Schicht (Z. 29): festgelegte Arbeitszeit, z.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_42",
+   "s": "Originaltext für Übungszwecke.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_43",
+   "s": "Personen und Ereignisse sind frei erfunden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_44",
+   "s": "Entscheide, ob die folgenden Aussagen richtig oder falsch sind, und kreuze an.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_45",
+   "s": "Belege deine Entscheidung jeweils mit einem passenden Zitat aus dem Text.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_46",
+   "s": "Sara hat die Stelle im Supermarkt durch Ben bekommen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_47",
+   "s": "Ben scannt alle Waren, die Tobi auf das Band gelegt hat.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_48",
+   "s": "Natalia arbeitet schon länger im Supermarkt als Sara.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_49",
+   "s": "Der Filialleiter kann nicht beweisen, wer für die Fehlbeträge verantwortlich ist.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_50",
+   "s": "Die Spannungskurve zeigt den Verlauf der Geschichte in acht Abschnitten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_51",
+   "s": "Vier Abschnitte haben schon eine Überschrift.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_52",
+   "s": "Formuliere für die Abschnitte 2, 4, 6 und 7 jeweils eine passende Überschrift.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_53",
+   "s": "Nenne für Sara und für Ben jeweils zwei Eigenschaften oder Gefühle, die in der Geschichte deutlich werden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_54",
+   "s": "Beschreibe dazu jeweils ein Verhalten aus dem Text, an dem man sie erkennt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_55",
+   "s": "Eine Leserin sagt: „Sara könnte ein schlechtes Gewissen haben.“ Belege diese These mit vier Textstellen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_56",
+   "s": "Zitiere wörtlich und gib die Zeilen an.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_57",
+   "s": "Sara könnte ein schlechtes Gewissen haben.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_58",
+   "s": "Der Text endet, als Sara die Bürotür öffnet.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_59",
+   "s": "Man erfährt nicht, ob sie dem Filialleiter Bens Namen nennt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_60",
+   "s": "Beide Auslegungen sind möglich.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_61",
+   "s": "Erläutere in eigenen Worten jeweils einen Hinweis aus dem Text.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_62",
+   "s": "Jule, 18: „Ich habe bei meinem Nebenjob auch einmal weggesehen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_63",
+   "s": "Danach konnte ich nachts nicht schlafen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_64",
+   "s": "Vergleiche die Aussagen mit der Geschichte „Die Kasse“.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_65",
+   "s": "Nenne zwei Aspekte aus den Forumsbeiträgen, die auf die Geschichte zutreffen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_66",
+   "s": "Nenne zwei Aspekte, die nicht auf die Geschichte zutreffen, und begründe deine Auswahl mit dem Text.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_67",
+   "s": "Kurz vor dem Gespräch hört Sara das Piepen der Kasse: „Ich hörte es wieder, jedes einzelne Mal.“ (Z. 78–79) Was könnte das bedeuten?",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_68",
+   "s": "Wähle eine Deutung aus, die zur Geschichte passt, und eine, die nicht passt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_69",
+   "s": "Begründe beides mit dem Text.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_70",
+   "s": "Sara kann nicht mehr weghören: Sie nimmt wieder wahr, was richtig und was falsch ist.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_71",
+   "s": "Das Piepen steht für Ehrlichkeit: Jede Ware, die piept, wird auch bezahlt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_72",
+   "s": "Sara freut sich auf ihre Schicht, weil sie die Arbeit an der Kasse liebt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_73",
+   "s": "Das Piepen beweist, dass Ben in diesem Moment wieder Waren an seinen Bruder verschenkt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_74",
+   "s": "Sara schweigt mehrmals, obwohl sie etwas sagen könnte.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_75",
+   "s": "Nenne zwei Situationen aus dem Abschnitt Z. 22–60, in denen sie sich anders hätte entscheiden können.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_76",
+   "s": "Hinweis: Diese Aufgabe muss nicht bearbeitet werden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_77",
+   "s": "Sie ermöglicht es jedoch, zusätzliche Punkte zu erhalten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_78",
+   "s": "Das Erreichen der Note E 1 erfordert, dass auch diese Aufgabe richtig gelöst wird.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_79",
+   "s": "Die sprachliche Gestaltung (Textaufbau, Ausdruck, Grammatik, Rechtschreibung, Zeichensetzung) fließt in die Bewertung mit ein.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_80",
+   "s": "Lies den folgenden Lexikonauszug.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_81",
+   "s": "Gerechtigkeit bezeichnet einen Zustand, in dem jeder Mensch das bekommt, was ihm zusteht, und niemand ohne Grund schlechter behandelt wird als andere.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_82",
+   "s": "Wer gerecht handeln will, urteilt unparteiisch: Er bevorzugt weder Freunde noch Verwandte und prüft die Tatsachen, bevor er jemanden beschuldigt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_83",
+   "s": "Zur Gerechtigkeit gehört auch, dass Fehler Folgen haben.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_84",
+   "s": "Diese Folgen sollen aber zur Tat passen und die Gründe des Handelns berücksichtigen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_85",
+   "s": "Häufig gerät Gerechtigkeit in Konflikt mit Loyalität, also der Treue zu Menschen, die einem nahestehen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_86",
+   "s": "Ungerecht handelt nach verbreiteter Auffassung nicht nur, wer selbst Unrecht tut, sondern auch, wer es sieht und dazu schweigt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_87",
+   "s": "Nimm Stellung: Handelt Sara im Sinne dieses Lexikonauszugs gerecht?",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_88",
+   "s": "Beziehe dich auf mindestens drei Merkmale aus dem Auszug und belege deine Meinung mit der Geschichte.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_89",
+   "s": "Ersetze die unterstrichenen Wörter durch ein Synonym, das im Textzusammenhang passt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_90",
+   "s": "Formuliere die Sätze um.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_91",
+   "s": "Verwende das unterstrichene Wort nicht mehr; der Sinn muss erhalten bleiben.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_92",
+   "s": "Auf welches Wort bezieht sich das unterstrichene Pronomen?",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_93",
+   "s": "Notiere das Bezugswort.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_94",
+   "s": "Erkläre jeweils, warum diese Form hier verwendet wird.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_95",
+   "s": "Forme um: a) und b) in die indirekte Rede, c) in die direkte Rede.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_96",
+   "s": "Achte auf die Verbform und auf die Pronomen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_97",
+   "s": "Ein Schüler hat eine Zusammenfassung der Geschichte geschrieben.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_98",
+   "s": "Der Text enthält Fehler in Rechtschreibung, Zeichensetzung, Grammatik und Ausdruck.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_99",
+   "s": "Finde und korrigiere 24 Fehler.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_100",
+   "s": "Schreibe die Korrektur in die Zeile darunter.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_101",
+   "s": "Aber sie möchte Ben nicht veraten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_102",
+   "s": "In der Nacht Sara kann nicht schlafen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_103",
+   "s": "Hinweis: Die sprachliche Gestaltung (Textaufbau, Ausdruck, Grammatik, Rechtschreibung, Zeichensetzung) fließt in diesem Bereich zu 50 % in die Bewertung ein.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_104",
+   "s": "Wähle eine der beiden Aufgaben (a oder b) und bearbeite sie.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_105",
+   "s": "Fortsetzung schreiben: Sara öffnet die Bürotür.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_106",
+   "s": "Erzähle, wie die Geschichte weitergeht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_107",
+   "s": "Schreibe in der Ich-Form aus Saras Sicht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_108",
+   "s": "Beginne direkt nach dem letzten Satz des Textes und bleibe im Präteritum.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_109",
+   "s": "Gib das Gespräch zwischen Sara und Herrn Krüger wieder – in direkter Rede und mindestens zweimal in indirekter Rede.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_110",
+   "s": "Zeige, was Sara während des Gesprächs denkt und fühlt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_111",
+   "s": "Finde einen Schluss, der zur Geschichte passt (er darf offen bleiben).",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_112",
+   "s": "Leserbrief schreiben: In einer Zeitung ist ein Artikel mit dem Titel „Schülerjobs – mehr Nutzen oder mehr Stress?“ erschienen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_113",
+   "s": "Schulleiter: „Wer am Wochenende arbeitet, sitzt am Montag müde im Unterricht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_114",
+   "s": "Schreibe einen Leserbrief an die Zeitung.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_115",
+   "s": "Nenne den Anlass deines Briefes.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_116",
+   "s": "Nimm zu beiden Aussagen Stellung.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_117",
+   "s": "Begründe deine eigene Meinung mit mindestens zwei Argumenten und einem Beispiel.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa7_part2_118",
+   "s": "Schließe mit einem Vorschlag oder einem Fazit ab und beachte die Form eines Leserbriefs.",
+   "src": "part2.html"
+  }
+ ]
+}
