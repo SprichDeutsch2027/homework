@@ -23,8 +23,8 @@ if x.lang == "de" and x.topic:
             ok = [w for w in ws.split("; ") if ORD.get(re.search(r"\((\w+)\)$", w).group(1), 9) <= lv]
             print(f"Ядро учебников · {name}: " + ("; ".join(ok) if ok else "нет слов этого уровня")); break
     else: print("Ядро учебников: для этой темы слов нет (всё ядро уже в пулах)")
-    k = next((r[1] for r in rows("kollok_de.txt") if r[0] == str(x.topic)), "")
-    if k: print("Сочетания темы (для 1.2 и словаря): " + k)
+    for r in rows("kollok_de.txt"):   # у 16 тем, заменённых в файле 5.0, две строки: третья колонка — название темы, бери строку своей темы
+        if r[0] == str(x.topic): print("Сочетания темы" + (f" «{r[2]}»" if len(r) > 2 else "") + " (для 1.2 и словаря): " + r[1])
 G = [r for r in rows(f"links_{x.lang}.txt") if ORD.get(r[0], 9) == lv]
 if G and x.level != "Starter":
     g = G[(max(x.lesson, 1) - 1) % len(G)]; old = G[(max(x.lesson, 1) - 2) % len(G)]

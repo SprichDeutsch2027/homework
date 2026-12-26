@@ -61,18 +61,21 @@
 59 | eine Gruppe erstellen; eine Sprachnachricht schicken; stumm schalten; ein Foto teilen; aus der Gruppe austreten
 60 | in der Warteschleife hängen; eine Nachricht hinterlassen; die Kundennummer nennen; jemanden verbinden; später zurückrufen
 61 | eine Hose anprobieren; den Pullover umtauschen; den Kassenbon zeigen; das Geld zurückbekommen; eine Nummer größer brauchen
-62 | Schuhe anprobieren; eine Uhr tragen; gut zum Kleid passen; am Fuß drücken; die Tasche mitnehmen
+62 | sich ein Zimmer teilen; sich um das Handy streiten; auf den kleinen Bruder aufpassen; sich wieder vertragen; ein Geheimnis verraten; zusammen aufwachsen | Geschwister: Streit & Zusammenhalt
+62 | Schuhe anprobieren; eine Uhr tragen; gut zum Kleid passen; am Fuß drücken; die Tasche mitnehmen | Schuhe & Accessoires
 63 | einen Vertrag abschließen; Gewichte heben; sich aufwärmen; ein Probetraining machen; den Trainer fragen
 64 | ein Tor schießen; das Spiel gewinnen; im Verein spielen; die Mannschaft anfeuern; ein Trikot tragen
 65 | sich um eine Stelle bewerben; den Lebenslauf schreiben; Erfahrung haben; Unterlagen schicken; eine Einladung bekommen
 66 | sich vorstellen; Fragen beantworten; Stärken nennen; einen guten Eindruck machen; nach dem Gehalt fragen
 67 | etwas in den Warenkorb legen; ein Paket zurückschicken; auf die Lieferung warten; das Geld zurückbekommen; eine Bewertung lesen
-68 | ein Paket abholen; beim Nachbarn klingeln; den Code eingeben; eine Benachrichtigung bekommen; das Fach öffnen
+68 | ein Geschenk aussuchen; jemandem eine Freude machen; das Geschenk einpacken; eine Karte schreiben; sich über Blumen freuen; ein Geschenk umtauschen | Geschenke: aussuchen & überraschen
+68 | ein Paket abholen; beim Nachbarn klingeln; den Code eingeben; eine Benachrichtigung bekommen; das Fach öffnen | Packstation & Paket beim Nachbarn
 69 | etwas zum Mitnehmen bestellen; mit scharfer Soße essen; in der Schlange stehen; schnell satt werden; Hunger haben
 70 | Gäste einladen; den Tisch decken; ein Rezept ausprobieren; das Essen warm halten; den Nachtisch vorbereiten
 71 | einen Termin buchen; sich anmelden; eine Nummer ziehen; den Ausweis mitbringen; ein Formular ausfüllen
 72 | ein Formular ausfüllen; die Frist einhalten; unten unterschreiben; einen Brief bekommen; Unterlagen nachreichen
-73 | den Reifen wechseln; die Bremsen prüfen; das Rad abholen; die Kette ölen; einen Platten flicken
+73 | auf Bäume klettern; bis abends draußen spielen; vor dem Dunkeln Angst haben; einen Streich spielen; eine Strafe bekommen; auf dem Dorf aufwachsen | Meine Kindheit
+73 | den Reifen wechseln; die Bremsen prüfen; das Rad abholen; die Kette ölen; einen Platten flicken | Fahrrad: Reparatur & Werkstatt
 74 | einen Parkplatz suchen; volltanken; einen Strafzettel bekommen; rückwärts einparken; den Motor ausmachen
 75 | Kisten packen; einen Transporter mieten; Freunde um Hilfe bitten; die Möbel tragen; sich ummelden
 76 | Strom sparen; den Zähler ablesen; Geld nachzahlen; den Anbieter wechseln; die Heizung runterdrehen
@@ -92,7 +95,8 @@
 90 | eine Serie schauen; den Sender wechseln; eine Folge verpassen; den Ton leiser machen; ein Abo kündigen
 91 | den Putzplan schreiben; die Küche aufräumen; sich die Miete teilen; mit dem Putzen dran sein; einen Mitbewohner suchen
 92 | die Ruhezeiten einhalten; die Musik leiser machen; sich beschweren; Lärm machen; Rücksicht nehmen
-93 | Bio kaufen; auf dem Markt einkaufen; ein Stück probieren; direkt vom Bauern kommen; auf die Qualität achten
+93 | die Tiere füttern; frische Eier holen; auf dem Feld arbeiten; früh am Morgen aufstehen; ein Pferd reiten; die Kühe melken | Bauernhof & Tiere
+93 | Bio kaufen; auf dem Markt einkaufen; ein Stück probieren; direkt vom Bauern kommen; auf die Qualität achten | Wochenmarkt & Bio
 94 | um den Preis handeln; alte Sachen verkaufen; ein Schnäppchen machen; einen Stand aufbauen; etwas gebraucht kaufen
 95 | einen Handwerker rufen; den Wasserhahn reparieren; die Heizung prüfen; einen Termin ausmachen; die Rechnung schicken
 96 | schwimmen gehen; ins Wasser springen; sich eincremen; ein Handtuch mitnehmen; einen Sonnenbrand bekommen
@@ -117,7 +121,8 @@
 115 | ein Loch bohren; die Wand streichen; ein Regal anbringen; Werkzeug leihen; das Maß nehmen
 116 | die Blumen gießen; den Rasen mähen; Tomaten pflanzen; Unkraut entfernen; in der Sonne sitzen
 117 | den Vertrag kündigen; die Laufzeit prüfen; ein Angebot vergleichen; die Nummer mitnehmen; schriftlich kündigen
-118 | den Beitrag zahlen; sich abmelden; sich befreien lassen; eine Mahnung bekommen; einen Antrag ausfüllen
+118 | eine Entscheidung treffen; um Rat fragen; die Vorteile vergleichen; auf das Bauchgefühl hören; ein Risiko eingehen; sich lange nicht entscheiden können | Entscheidungen: dafür oder dagegen?
+118 | den Beitrag zahlen; sich abmelden; sich befreien lassen; eine Mahnung bekommen; einen Antrag ausfüllen | Rundfunkbeitrag & Pflichtbeiträge
 119 | die Polizei rufen; eine Panne haben; das Warndreieck aufstellen; den Unfall melden; den Abschleppdienst rufen
 120 | eine Fahrt anbieten; ein Auto mieten; einen Platz buchen; sich am Bahnhof treffen; sich die Benzinkosten teilen
 121 | ein Praktikum machen; Vorlesungen besuchen; in der Mensa essen; für die Klausur lernen; sich einschreiben
@@ -138,7 +143,8 @@
 136 | das Passwort ändern; auf einen Link klicken; Daten schützen; ein Update installieren; eine Kopie sichern
 137 | einen Beitrag posten; jemandem folgen; einen Kommentar schreiben; Zeit am Handy verbringen; ein Profil löschen
 138 | die Nachrichten verfolgen; einen Artikel lesen; auf dem Laufenden bleiben; einen Podcast hören; der Quelle vertrauen
-139 | den Koffer verlieren; einen Schaden melden; eine Entschädigung verlangen; am Schalter warten; den Flug streichen
+139 | allein losfahren; Leute kennenlernen; den Weg verlieren; den letzten Bus verpassen; einen Fremden um Hilfe bitten; im Hostel übernachten | Allein reisen: Geschichten von unterwegs
+139 | den Koffer verlieren; einen Schaden melden; eine Entschädigung verlangen; am Schalter warten; den Flug streichen | Reiseprobleme: Verspätung & Gepäck
 140 | eine Wanderung machen; den Rucksack packen; eine Pause einlegen; dem Weg folgen; den Gipfel erreichen
 141 | eine Spezialität probieren; ein Gericht empfehlen; nach altem Rezept kochen; typisch für die Region sein; gut schmecken
 142 | Dialekt sprechen; jemanden kaum verstehen; aus dem Süden kommen; einen Akzent haben; sich an etwas gewöhnen
@@ -149,23 +155,28 @@
 147 | in Rente gehen; Geld zurücklegen; privat vorsorgen; Beiträge zahlen; sich beraten lassen
 148 | eine Anzeige erstatten; den Ausweis verlieren; etwas im Fundbüro abgeben; den Diebstahl melden; eine Aussage machen
 149 | eine Flasche Wein mitbringen; die Schuhe ausziehen; pünktlich kommen; sich bedanken; beim Abräumen helfen
-150 | pünktlich sein; sich verspäten; Bescheid geben; Zeit verlieren; einen Termin einhalten
+150 | an Klischees glauben; etwas typisch deutsch finden; sich über etwas wundern; einen Witz falsch verstehen; Vorurteile haben; aus eigener Erfahrung sprechen | Klischees: typisch deutsch, typisch wir
+150 | pünktlich sein; sich verspäten; Bescheid geben; Zeit verlieren; einen Termin einhalten | Zeit & Pünktlichkeit in Deutschland
 151 | mehr Gehalt verlangen; befördert werden; gute Argumente haben; ein Angebot ablehnen; den Marktwert kennen
 152 | die Stelle kündigen; ein Zeugnis bekommen; die Kündigungsfrist einhalten; den Job wechseln; eine Abfindung aushandeln
 153 | einen Kredit aufnehmen; ein Haus besichtigen; zum Notar gehen; Eigenkapital mitbringen; den Kaufpreis verhandeln
-154 | ein Haus sanieren; eine Genehmigung einholen; die Wände dämmen; den Zeitplan einhalten; Handwerker beauftragen
+154 | einen Fall lösen; einen Zeugen befragen; kein Alibi haben; Spuren hinterlassen; die Wahrheit sagen; ein Motiv haben | Kriminalfall: Wer war es?
+154 | ein Haus sanieren; eine Genehmigung einholen; die Wände dämmen; den Zeitplan einhalten; Handwerker beauftragen | Bauen & Sanieren
 155 | zweisprachig aufwachsen; eine Sprache beherrschen; Fehler zulassen; in Kontakt kommen; ins Deutsche übersetzen
 156 | einen Witz erzählen; etwas ironisch meinen; Spaß verstehen; ernst bleiben; sich über etwas lustig machen
 157 | eine Quelle prüfen; auf etwas hereinfallen; Gerüchte verbreiten; Fakten checken; eine Meldung teilen
-158 | Daten weitergeben; einen Antrag online stellen; der Nutzung zustimmen; sich digital ausweisen; Unterlagen hochladen
+158 | sich beim Freund entschuldigen; einen Fehler zugeben; recht haben wollen; die Tür zuknallen; sich wieder vertragen; ein Missverständnis klären | Streiten & sich versöhnen
+158 | Daten weitergeben; einen Antrag online stellen; der Nutzung zustimmen; sich digital ausweisen; Unterlagen hochladen | Datenschutz & digitale Verwaltung
 159 | sich selbstständig machen; eine Firma gründen; Kunden gewinnen; eine Rechnung stellen; ein Risiko eingehen
 160 | sich arbeitslos melden; eine Stelle suchen; Arbeitslosengeld bekommen; eine Weiterbildung machen; einen Termin wahrnehmen
 161 | eine zweite Meinung einholen; die Akte einsehen; über Risiken aufklären; einer Behandlung zustimmen; sich beschweren
 162 | jemanden pflegen; Hilfe annehmen; im Pflegeheim leben; einen Pflegegrad beantragen; sich um die Eltern kümmern
 163 | einen Roman lesen; ein Buch empfehlen; zu einer Lesung gehen; in eine Geschichte eintauchen; das Buch weglegen
 164 | eine Serie empfehlen; das Ende verraten; eine Rolle spielen; über den Film diskutieren; im Original schauen
-165 | das Auto laden; auf Strom umsteigen; das Auto stehen lassen; eine Ladesäule finden; Abgase vermeiden
-166 | zur Arbeit pendeln; im Stau stehen; Zeit verlieren; ein Abo haben; einen Sitzplatz finden
+165 | in die Zukunft schauen; Angst vor der Zukunft haben; mit einem Roboter leben; elektrisch fahren; Berufe ersetzen; optimistisch bleiben | Zukunft: Wie leben wir 2050?
+165 | das Auto laden; auf Strom umsteigen; das Auto stehen lassen; eine Ladesäule finden; Abgase vermeiden | E-Auto & Verkehrswende
+166 | ein Risiko eingehen; seine Angst überwinden; mit dem Fallschirm springen; an seine Grenzen gehen; den Mut verlieren; etwas Verrücktes tun | Risiko & Abenteuer
+166 | zur Arbeit pendeln; im Stau stehen; Zeit verlieren; ein Abo haben; einen Sitzplatz finden | Pendeln & Bahn: Pro und Contra
 167 | einen Betriebsrat wählen; Rechte kennen; sich beraten lassen; eine Abmahnung bekommen; für mehr Lohn streiken
 168 | einen Konflikt lösen; Kritik annehmen; etwas direkt ansprechen; sachlich bleiben; ein Gespräch unter vier Augen führen
 169 | wählen gehen; seine Stimme abgeben; eine Partei wählen; eine Mehrheit bekommen; Versprechen halten
@@ -173,12 +184,15 @@
 171 | Geld anlegen; Zinsen bekommen; ein Risiko eingehen; an Wert verlieren; etwas auf die Seite legen
 172 | ein Testament machen; ein Haus erben; eine Vollmacht geben; zum Notar gehen; sich im Voraus kümmern
 173 | auf ein Konzert gehen; Karten bekommen; die Nacht durchtanzen; laut mitsingen; im Regen stehen
-174 | ins Theater gehen; Karten vorbestellen; Beifall klatschen; auf der Bühne stehen; sich schick anziehen
-175 | die Heizung entlüften; Heizkosten sparen; richtig lüften; die Temperatur senken; die Fenster abdichten
+174 | eine Geschichte erfinden; den Faden verlieren; die Spannung steigern; das Ende verraten; von vorne anfangen; auf den Punkt kommen | Geschichten erzählen
+174 | ins Theater gehen; Karten vorbestellen; Beifall klatschen; auf der Bühne stehen; sich schick anziehen | Theater, Oper & Kabarett
+175 | den Moment genießen; Glück im Unglück haben; sich mit anderen vergleichen; gute Laune haben; sich etwas gönnen; dankbar sein für | Glück & Zufriedenheit
+175 | die Heizung entlüften; Heizkosten sparen; richtig lüften; die Temperatur senken; die Fenster abdichten | Energie & Heizung zu Hause
 176 | Strom erzeugen; das Klima schützen; Maßnahmen ergreifen; den Verbrauch senken; Druck machen
 177 | ein Team leiten; Aufgaben verteilen; Entscheidungen treffen; Verantwortung übernehmen; an einem Strang ziehen
 178 | einen Vortrag halten; Folien vorbereiten; Fragen beantworten; frei sprechen; ins Gespräch kommen
-179 | Garantie haben; das Gerät umtauschen; vom Kauf zurücktreten; den Beleg aufheben; auf sein Recht bestehen
+179 | die Wahrheit sagen; ein Geheimnis behalten; eine Ausrede erfinden; das Vertrauen verlieren; ein Versprechen halten; beim Lügen erwischt werden | Lügen, Vertrauen & Geheimnisse
+179 | Garantie haben; das Gerät umtauschen; vom Kauf zurücktreten; den Beleg aufheben; auf sein Recht bestehen | Verbraucherrechte: Garantie & Widerruf
 180 | Werbung machen; Kunden ansprechen; auf eine Anzeige reagieren; im Kopf bleiben; ein Produkt auf den Markt bringen
 181 | ins Ausland ziehen; Heimweh haben; sich einleben; neu anfangen; Kontakt halten
 182 | Vorurteile abbauen; sich zu Hause fühlen; Kontakte knüpfen; andere Kulturen kennenlernen; aufeinander zugehen
@@ -190,12 +204,14 @@
 188 | an etwas glauben; in die Kirche gehen; einen Feiertag feiern; andere Meinungen respektieren; Traditionen pflegen
 189 | eine Frage eingeben; einen Text zusammenfassen lassen; die Antwort prüfen; Zeit sparen; einem Programm vertrauen
 190 | einen Versuch durchführen; Daten auswerten; zu einem Ergebnis kommen; eine Studie veröffentlichen; etwas beweisen
-191 | etwas reparieren lassen; Sachen verschenken; weniger kaufen; Kleidung tauschen; sich von Dingen trennen
+191 | schlecht schlafen; mitten in der Nacht aufwachen; einen Albtraum haben; früh ins Bett gehen; am Wochenende ausschlafen; das Handy weglegen | Schlaf & Träume
+191 | etwas reparieren lassen; Sachen verschenken; weniger kaufen; Kleidung tauschen; sich von Dingen trennen | Nachhaltiger Konsum: Reparieren & Minimalismus
 192 | auf Fleisch verzichten; sich vegan ernähren; ein Rezept ausprobieren; auf die Zutaten achten; bewusst essen
 193 | eine Medaille gewinnen; einen Rekord brechen; hart trainieren; sich verletzen; an Olympia teilnehmen
 194 | eine Gewohnheit ändern; sich Ziele setzen; dranbleiben; den inneren Schweinehund überwinden; Fortschritte machen
 195 | einen Anwalt nehmen; vor Gericht gehen; Einspruch einlegen; recht bekommen; sich außergerichtlich einigen
-196 | an der Versammlung teilnehmen; über etwas abstimmen; einen Streit beilegen; die Kosten verteilen; sich an Regeln halten
+196 | etwas gerecht aufteilen; eine Strafe verdienen; sich für andere einsetzen; eine zweite Chance bekommen; eine Ausnahme machen; sich ungerecht behandelt fühlen | Gerechtigkeit: Was ist fair?
+196 | an der Versammlung teilnehmen; über etwas abstimmen; einen Streit beilegen; die Kosten verteilen; sich an Regeln halten | Nachbarschaftsrecht & Eigentümerversammlung
 197 | die Grenze öffnen; auf die Straße gehen; an der Mauer stehen; ein Land teilen; sich an 1989 erinnern
 198 | aufs Land ziehen; seine Ruhe haben; kurze Wege haben; ins Grüne fahren; eine höhere Miete zahlen
 199 | ein Visum beantragen; ins Fettnäpfchen treten; andere Sitten kennenlernen; sich verständigen; weit weg fliegen
