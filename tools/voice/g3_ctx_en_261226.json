@@ -1,0 +1,903 @@
+{
+"A": {
+"n": 51,
+"turbo_ok": 32,
+"small_ok": 33,
+"shift_gt3": 15,
+"fall_stmt": [
+20,
+24
+],
+"rise_yn": [
+5,
+5
+],
+"cps": 13.5,
+"rng": {
+"!": 11.2,
+"?": 11.6,
+".": 11.4
+},
+"all_rng": {
+"!": 10.5,
+"?": 11.5,
+".": 11.3
+},
+"all_shift_gt3": [
+116,
+263
+],
+"all_turbo_ok": [
+157,
+263
+]
+},
+"C": {
+"n": 51,
+"turbo_ok": 29,
+"small_ok": 32,
+"shift_gt3": 17,
+"fall_stmt": [
+17,
+24
+],
+"rise_yn": [
+4,
+5
+],
+"cps": 14.5,
+"rng": {
+"!": 8.4,
+"?": 11.0,
+".": 10.5
+},
+"all_rng": {
+"!": 9.6,
+"?": 10.7,
+".": 11.2
+},
+"all_shift_gt3": [
+126,
+263
+],
+"all_turbo_ok": [
+149,
+263
+]
+},
+"turbo_differs": {
+"en_t3x009": [
+"Oh – one – seven – one, two – three – four – five.",
+"Oh, one, seven, one, two, three, four, five.",
+"Oh 1 7 1 2 3 4 5"
+],
+"en_t3x010": [
+"Oh – one – seven – one, two – three – five – four?",
+"Oh, one, seven, one, two, three, five, four.",
+"Oh, 1-7-1-2-3-5-4?"
+],
+"en_t6x001": [
+"That's your mother! Jana as a baby.",
+"That's your mother, Jana, as a baby.",
+"That's your mother, Janna as a baby."
+]
+},
+"per": {
+"en_t2x001": [
+{
+"ok_t": false,
+"rng": 14.626358697724552,
+"fr": -12.2,
+"shift": 3.73,
+"turbo": "Hi, my name is Sophia."
+},
+{
+"ok_t": false,
+"rng": 14.34888367359996,
+"fr": -10.9,
+"shift": 4.89,
+"turbo": "Hi, my name is Sophia."
+}
+],
+"en_t2x002": [
+{
+"ok_t": false,
+"rng": 10.710948634805426,
+"fr": 6.9,
+"shift": 1.85,
+"turbo": "Hi Sophia, I'm Leah. Where are you from?"
+},
+{
+"ok_t": false,
+"rng": 10.670234476250506,
+"fr": -8.5,
+"shift": 5.08,
+"turbo": "Hi Sophia, I'm Leah. Where are you from?"
+}
+],
+"en_t2x003": [
+{
+"ok_t": true,
+"rng": 6.029785842246192,
+"fr": -5.7,
+"shift": -2.21,
+"turbo": "I'm from Ukraine, from Kyiv."
+},
+{
+"ok_t": true,
+"rng": 9.98121871018483,
+"fr": -6.9,
+"shift": 1.8,
+"turbo": "I'm from Ukraine, from Kyiv."
+}
+],
+"en_t2x004": [
+{
+"ok_t": true,
+"rng": 11.462821272019646,
+"fr": 8.0,
+"shift": -1.87,
+"turbo": "And where do you live now?"
+},
+{
+"ok_t": true,
+"rng": 12.003731730070527,
+"fr": -5.9,
+"shift": -3.08,
+"turbo": "And where do you live now?"
+}
+],
+"en_t2x005": [
+{
+"ok_t": false,
+"rng": 12.262808267142333,
+"fr": -9.1,
+"shift": 1.86,
+"turbo": "I live in Lindenbrook."
+},
+{
+"ok_t": false,
+"rng": 7.661685327068378,
+"fr": 4.9,
+"shift": 1.81,
+"turbo": "I live in Lindenbrook."
+}
+],
+"en_t2x006": [
+{
+"ok_t": true,
+"rng": 14.490170341118493,
+"fr": -5.4,
+"shift": 2.62,
+"turbo": "What languages do you speak?"
+},
+{
+"ok_t": true,
+"rng": 7.422031630452853,
+"fr": 5.6,
+"shift": 3.06,
+"turbo": "What languages do you speak?"
+}
+],
+"en_t2x007": [
+{
+"ok_t": true,
+"rng": 8.530599911635802,
+"fr": -9.1,
+"shift": 1.99,
+"turbo": "Ukrainian, English, and a little German."
+},
+{
+"ok_t": true,
+"rng": 7.836064274626659,
+"fr": -6.3,
+"shift": -0.34,
+"turbo": "Ukrainian, English, and a little German."
+}
+],
+"en_t2x008": [
+{
+"ok_t": true,
+"rng": 13.678288185633233,
+"fr": 7.9,
+"shift": -0.5,
+"turbo": "Cool. I only speak German and a little English."
+},
+{
+"ok_t": true,
+"rng": 15.922091813909269,
+"fr": -6.7,
+"shift": -1.56,
+"turbo": "Cool, I only speak German, and a little English."
+}
+],
+"en_t2x009": [
+{
+"ok_t": false,
+"rng": 13.455741138719516,
+"fr": -12.4,
+"shift": 2.62,
+"turbo": "Sophia learns English and German. Please speak slowly."
+},
+{
+"ok_t": false,
+"rng": 14.62670294243393,
+"fr": -7.1,
+"shift": -0.18,
+"turbo": "Sophia learns English and German. Please speak slowly."
+}
+],
+"en_t2x010": [
+{
+"ok_t": true,
+"rng": 16.297504940613656,
+"fr": -6.5,
+"shift": -5.08,
+"turbo": "Thank you. I understand a lot already."
+},
+{
+"ok_t": true,
+"rng": 11.093512911818904,
+"fr": -8.4,
+"shift": 1.85,
+"turbo": "Thank you. I understand a lot already."
+}
+],
+"en_t2x011": [
+{
+"ok_t": false,
+"rng": 11.361553030911649,
+"fr": -9.5,
+"shift": -1.09,
+"turbo": "Nice to meet you, Sophia."
+},
+{
+"ok_t": false,
+"rng": 8.73638194000615,
+"fr": -2.6,
+"shift": 0.91,
+"turbo": "Nice to meet you, Sophia."
+}
+],
+"en_t3x001": [
+{
+"ok_t": false,
+"rng": 13.642872050580468,
+"fr": -12.3,
+"shift": -0.75,
+"turbo": "Leah Schroeder"
+},
+{
+"ok_t": false,
+"rng": 7.2843987153302345,
+"fr": -6.5,
+"shift": -3.9,
+"turbo": "Leah Schroeder"
+}
+],
+"en_t3x002": [
+{
+"ok_t": true,
+"rng": 12.763838588954577,
+"fr": -7.5,
+"shift": 2.04,
+"turbo": "How do you spell that?"
+},
+{
+"ok_t": true,
+"rng": 9.06097515485151,
+"fr": -5.7,
+"shift": 5.7,
+"turbo": "How do you spell that?"
+}
+],
+"en_t3x003": [
+{
+"ok_t": false,
+"rng": 8.890420911022126,
+"fr": -7.7,
+"shift": 0.28,
+"turbo": "I spell it S-C-H-R-O-Omlaut-D-E-R."
+},
+{
+"ok_t": false,
+"rng": 11.23555792282847,
+"fr": -5.6,
+"shift": -1.39,
+"turbo": "I spell it S-C-H-R-O umlaut D-E-R."
+}
+],
+"en_t3x004": [
+{
+"ok_t": true,
+"rng": 16.09940675952023,
+"fr": -9.2,
+"shift": 1.27,
+"turbo": "Sorry, can you repeat that? Slowly, please."
+},
+{
+"ok_t": true,
+"rng": 9.371007480753212,
+"fr": 7.6,
+"shift": 2.68,
+"turbo": "Sorry, can you repeat that? Slowly, please."
+}
+],
+"en_t3x005": [
+{
+"ok_t": true,
+"rng": 5.39215547232425,
+"fr": -3.5,
+"shift": -3.14,
+"turbo": "S-C-H-R-O with two dots D-E-R."
+},
+{
+"ok_t": true,
+"rng": 6.062564467528629,
+"fr": -4.8,
+"shift": -1.54,
+"turbo": "S-C-H-R-O with two dots D-E-R."
+}
+],
+"en_t3x006": [
+{
+"ok_t": false,
+"rng": 13.824739199016463,
+"fr": 8.8,
+"shift": 4.21,
+"turbo": "Ah, oh umlaut, is that right?"
+},
+{
+"ok_t": false,
+"rng": 10.982224608674171,
+"fr": 11.0,
+"shift": 1.16,
+"turbo": "Ah, oh, umlaut. Is that right?"
+}
+],
+"en_t3x007": [
+{
+"ok_t": true,
+"rng": 6.963581649244428,
+"fr": -2.2,
+"shift": -0.27,
+"turbo": "Yes, that is right."
+},
+{
+"ok_t": true,
+"rng": 3.766494215458869,
+"fr": 2.1,
+"shift": -2.0,
+"turbo": "Yes, that is right."
+}
+],
+"en_t3x008": [
+{
+"ok_t": true,
+"rng": 14.372258841179605,
+"fr": -10.8,
+"shift": 3.21,
+"turbo": "Finn, what's your mom's phone number?"
+},
+{
+"ok_t": true,
+"rng": 13.402254743684718,
+"fr": -13.5,
+"shift": 4.73,
+"turbo": "Finn, what's your mom's phone number?"
+}
+],
+"en_t3x009": [
+{
+"ok_t": true,
+"rng": 13.22813029012444,
+"fr": -12.7,
+"shift": 3.66,
+"turbo": "Oh, one, seven, one, two, three, four, five."
+},
+{
+"ok_t": false,
+"rng": 6.568795274304118,
+"fr": -7.7,
+"shift": -0.09,
+"turbo": "Oh 1 7 1 2 3 4 5"
+}
+],
+"en_t3x010": [
+{
+"ok_t": true,
+"rng": 6.246189995543773,
+"fr": 3.1,
+"shift": 1.53,
+"turbo": "Oh, one, seven, one, two, three, five, four."
+},
+{
+"ok_t": false,
+"rng": 8.237608040221861,
+"fr": 7.7,
+"shift": 0.29,
+"turbo": "Oh, 1-7-1-2-3-5-4?"
+}
+],
+"en_t3x011": [
+{
+"ok_t": true,
+"rng": 8.22571101498986,
+"fr": -6.0,
+"shift": -3.49,
+"turbo": "No, that's wrong. Four, five."
+},
+{
+"ok_t": true,
+"rng": 17.42837551586707,
+"fr": 9.8,
+"shift": 1.21,
+"turbo": "No, that's wrong. Four, five,"
+}
+],
+"en_t3x012": [
+{
+"ok_t": false,
+"rng": 12.806346070100005,
+"fr": 8.7,
+"shift": 0.44,
+"turbo": "Okay, I write it all down. Thank you."
+},
+{
+"ok_t": false,
+"rng": 6.353124956815657,
+"fr": 5.3,
+"shift": -1.76,
+"turbo": "Okay, I write it all down. Thank you."
+}
+],
+"en_t4x001": [
+{
+"ok_t": true,
+"rng": 10.423575432559009,
+"fr": 3.3,
+"shift": 3.67,
+"turbo": "Hello, how much is it?"
+},
+{
+"ok_t": true,
+"rng": 8.643950526654967,
+"fr": -9.6,
+"shift": 2.6,
+"turbo": "Hello, how much is it?"
+}
+],
+"en_t4x002": [
+{
+"ok_t": false,
+"rng": 6.613772567135051,
+"fr": -3.5,
+"shift": 0.85,
+"turbo": "20 euros."
+},
+{
+"ok_t": false,
+"rng": 5.274483789146915,
+"fr": 4.4,
+"shift": 3.44,
+"turbo": "20 euros."
+}
+],
+"en_t4x003": [
+{
+"ok_t": false,
+"rng": 18.78102249606517,
+"fr": -13.6,
+"shift": 4.29,
+"turbo": "20. That's expensive. I only have 12 euros."
+},
+{
+"ok_t": false,
+"rng": 17.63658934972137,
+"fr": -12.9,
+"shift": 4.16,
+"turbo": "Twenty? That's expensive. I only have 12 euros."
+}
+],
+"en_t4x004": [
+{
+"ok_t": false,
+"rng": 10.180894767088377,
+"fr": -8.5,
+"shift": 0.94,
+"turbo": "The lamp is old. It is 50 years old."
+},
+{
+"ok_t": false,
+"rng": 8.438286658885378,
+"fr": -3.7,
+"shift": 2.31,
+"turbo": "The lamp is old. It is 50 years old."
+}
+],
+"en_t4x005": [
+{
+"ok_t": true,
+"rng": 12.686795567073794,
+"fr": -1.3,
+"shift": 3.47,
+"turbo": "Old yes, but it doesn't work."
+},
+{
+"ok_t": true,
+"rng": 6.986918835160646,
+"fr": 4.2,
+"shift": -1.4,
+"turbo": "Old, yes, but it doesn't work."
+}
+],
+"en_t4x006": [
+{
+"ok_t": false,
+"rng": 15.976979050664667,
+"fr": 2.8,
+"shift": 3.93,
+"turbo": "Hmm, okay, 15 euros."
+},
+{
+"ok_t": false,
+"rng": 12.403435481908609,
+"fr": -10.1,
+"shift": 3.67,
+"turbo": "Hmm. Okay, 15 euros."
+}
+],
+"en_t4x007": [
+{
+"ok_t": false,
+"rng": 7.135604829984632,
+"fr": 5.5,
+"shift": 2.08,
+"turbo": "10 euros and 50 cents?"
+},
+{
+"ok_t": false,
+"rng": 14.164395170317288,
+"fr": 1.4,
+"shift": -3.03,
+"turbo": "10 euros and 50 cents."
+}
+],
+"en_t4x008": [
+{
+"ok_t": false,
+"rng": 13.449269464972426,
+"fr": 2.6,
+"shift": -3.5,
+"turbo": "12. That's a good offer."
+},
+{
+"ok_t": false,
+"rng": 8.750612434404443,
+"fr": 3.9,
+"shift": -1.43,
+"turbo": "12. That's a good offer."
+}
+],
+"en_t4x009": [
+{
+"ok_t": false,
+"rng": 12.75178948809114,
+"fr": -8.9,
+"shift": 1.12,
+"turbo": "Okay, 12, Lisa, now I don't have any money."
+},
+{
+"ok_t": false,
+"rng": 11.52728695753254,
+"fr": -7.3,
+"shift": 3.01,
+"turbo": "Okay, 12? Lisa? Now I don't have any money."
+}
+],
+"en_t4x010": [
+{
+"ok_t": true,
+"rng": 3.9841069775101063,
+"fr": -3.4,
+"shift": -1.77,
+"turbo": "But you have a cheap lamp."
+},
+{
+"ok_t": true,
+"rng": 8.035276411921226,
+"fr": -0.8,
+"shift": -0.99,
+"turbo": "But you have a cheap lamp."
+}
+],
+"en_t5x001": [
+{
+"ok_t": true,
+"rng": 14.779059139639553,
+"fr": 8.2,
+"shift": 2.77,
+"turbo": "At what time?"
+},
+{
+"ok_t": true,
+"rng": 13.463267181769115,
+"fr": 1.8,
+"shift": 1.19,
+"turbo": "At what time?"
+}
+],
+"en_t5x002": [
+{
+"ok_t": true,
+"rng": 11.770630665806394,
+"fr": 9.8,
+"shift": -2.64,
+"turbo": "At half past three, does that work for you?"
+},
+{
+"ok_t": true,
+"rng": 11.59361683192397,
+"fr": 9.4,
+"shift": 2.23,
+"turbo": "At half past three, does that work for you?"
+}
+],
+"en_t5x003": [
+{
+"ok_t": false,
+"rng": 5.679948425759449,
+"fr": -4.5,
+"shift": -1.61,
+"turbo": "No, I work until 5 on Monday."
+},
+{
+"ok_t": false,
+"rng": 7.826008624616829,
+"fr": -5.3,
+"shift": -3.01,
+"turbo": "No, I work until 5 on Monday."
+}
+],
+"en_t5x004": [
+{
+"ok_t": true,
+"rng": 11.128592288616598,
+"fr": 3.3,
+"shift": -0.21,
+"turbo": "Hmm? Then I take her? But on Thursday, you take her?"
+},
+{
+"ok_t": true,
+"rng": 7.747789088033873,
+"fr": -1.3,
+"shift": -2.04,
+"turbo": "Hmm? Then I take her, but on Thursday you take her."
+}
+],
+"en_t5x005": [
+{
+"ok_t": false,
+"rng": 11.7634148577432,
+"fr": -10.2,
+"shift": 3.4,
+"turbo": "Okay, and Ben? He always comes home too late for dinner."
+},
+{
+"ok_t": false,
+"rng": 15.127568352757395,
+"fr": -10.5,
+"shift": 0.9,
+"turbo": "Okay? And Ben? He always comes home too late for dinner."
+}
+],
+"en_t5x006": [
+{
+"ok_t": false,
+"rng": 7.962119084057653,
+"fr": -4.3,
+"shift": -2.84,
+"turbo": "Ben, dinner is at 7 on time."
+},
+{
+"ok_t": false,
+"rng": 10.374394621657864,
+"fr": -5.8,
+"shift": -1.44,
+"turbo": "Ben. Dinner is at 7 on time."
+}
+],
+"en_t5x007": [
+{
+"ok_t": true,
+"rng": 9.400797418210104,
+"fr": 7.5,
+"shift": 3.45,
+"turbo": "Yes, yes, what time is it?"
+},
+{
+"ok_t": true,
+"rng": 13.147602443226832,
+"fr": 13.3,
+"shift": -0.6,
+"turbo": "Yes, yes. What time is it?"
+}
+],
+"en_t5x008": [
+{
+"ok_t": true,
+"rng": 6.1653549359750315,
+"fr": -6.0,
+"shift": 1.08,
+"turbo": "It's quarter past seven."
+},
+{
+"ok_t": true,
+"rng": 8.728439545303821,
+"fr": -7.7,
+"shift": 0.13,
+"turbo": "It's quarter past seven."
+}
+],
+"en_t5x009": [
+{
+"ok_t": true,
+"rng": 11.452939728094627,
+"fr": -2.6,
+"shift": 0.43,
+"turbo": "Oh no, too late!"
+},
+{
+"ok_t": true,
+"rng": 7.088850199490852,
+"fr": -5.3,
+"shift": 0.57,
+"turbo": "Oh no, too late."
+}
+],
+"en_t6x001": [
+{
+"ok_t": true,
+"rng": 7.783517639019015,
+"fr": 2.4,
+"shift": 1.18,
+"turbo": "That's your mother, Jana, as a baby."
+},
+{
+"ok_t": false,
+"rng": 12.629619526020374,
+"fr": -9.1,
+"shift": 1.75,
+"turbo": "That's your mother, Janna as a baby."
+}
+],
+"en_t6x002": [
+{
+"ok_t": true,
+"rng": 11.628342712091579,
+"fr": 10.5,
+"shift": -2.36,
+"turbo": "And who is that?"
+},
+{
+"ok_t": true,
+"rng": 7.631266875315509,
+"fr": 5.4,
+"shift": 2.83,
+"turbo": "And who is that?"
+}
+],
+"en_t6x003": [
+{
+"ok_t": true,
+"rng": 12.57088582640236,
+"fr": -11.1,
+"shift": 2.83,
+"turbo": "That's Lisa, her sister."
+},
+{
+"ok_t": true,
+"rng": 16.066131214854682,
+"fr": 6.4,
+"shift": 0.5,
+"turbo": "That's Lisa, her sister."
+}
+],
+"en_t6x004": [
+{
+"ok_t": true,
+"rng": 12.001907024186014,
+"fr": 8.6,
+"shift": -1.71,
+"turbo": "Aunt Lisa? Does she have children?"
+},
+{
+"ok_t": true,
+"rng": 11.38789233267078,
+"fr": 7.3,
+"shift": 3.03,
+"turbo": "Aunt Lisa? Does she have children?"
+}
+],
+"en_t6x005": [
+{
+"ok_t": true,
+"rng": 11.009941039335079,
+"fr": -9.7,
+"shift": 2.76,
+"turbo": "No, she doesn't have children. She's single."
+},
+{
+"ok_t": true,
+"rng": 8.530746371409728,
+"fr": 1.1,
+"shift": -4.07,
+"turbo": "No, she doesn't have children. She's single."
+}
+],
+"en_t6x006": [
+{
+"ok_t": true,
+"rng": 7.837091259173885,
+"fr": 4.8,
+"shift": 0.57,
+"turbo": "And you, Grandma, do you have any brothers or sisters?"
+},
+{
+"ok_t": true,
+"rng": 8.027310675682138,
+"fr": 7.1,
+"shift": 3.09,
+"turbo": "And you, Grandma, do you have any brothers or sisters?"
+}
+],
+"en_t6x007": [
+{
+"ok_t": true,
+"rng": 9.912773042597422,
+"fr": -7.6,
+"shift": 1.25,
+"turbo": "Yes, two brothers. They live in Hamburg."
+},
+{
+"ok_t": true,
+"rng": 12.21044539227465,
+"fr": -6.4,
+"shift": -2.14,
+"turbo": "Yes, two brothers. They live in Hamburg."
+}
+],
+"en_t6x008": [
+{
+"ok_t": true,
+"rng": 10.321166626268468,
+"fr": -6.8,
+"shift": 3.23,
+"turbo": "Cool, my family is big."
+},
+{
+"ok_t": true,
+"rng": 10.666992565566614,
+"fr": -5.2,
+"shift": 4.25,
+"turbo": "Cool. My family is big."
+}
+],
+"en_t6x009": [
+{
+"ok_t": true,
+"rng": 7.790296791015807,
+"fr": -6.3,
+"shift": -0.32,
+"turbo": "Yes, and your poster is great."
+},
+{
+"ok_t": true,
+"rng": 4.815805354617236,
+"fr": 5.6,
+"shift": -1.4,
+"turbo": "Yes, and your poster is great."
+}
+]
+}
+}

@@ -1,0 +1,86 @@
+[
+[
+"en_t2x004",
+"And where do you live NOW?",
+"m",
+"A1",
+"now"
+],
+[
+"en_t2x010",
+"Thank you! I understand a LOT already.",
+"m",
+"A1",
+"lot"
+],
+[
+"en_t4x003",
+"Twenty? That's EXPENSIVE! I only have twelve euros.",
+"m",
+"A1",
+"expensive"
+],
+[
+"en_t4x010",
+"But you have a CHEAP lamp!",
+"f",
+"A1",
+"cheap"
+],
+[
+"en_t5x004",
+"Hmm. Then I take her. But on THURSDAY you take her!",
+"f",
+"A1",
+"Thursday"
+],
+[
+"en_t5x006",
+"Ben! Dinner is at SEVEN. On time!",
+"f",
+"A1",
+"seven"
+],
+[
+"en_t6x001",
+"That's your MOTHER! Jana as a baby.",
+"f",
+"A1",
+"mother"
+],
+[
+"en_t6x008",
+"Cool! My family is BIG!",
+"f",
+"A1",
+"big"
+],
+[
+"en_t4x017",
+"Max counts his money: he has EXACTLY ten euros!",
+"m",
+"A1",
+"exactly"
+],
+[
+"en_t4x012",
+"He NEVER has a lot of money.",
+"m",
+"A1",
+"never"
+],
+[
+"en_t6x015",
+"Aunt Lisa lives with Stefan. They DON'T have children.",
+"m",
+"A1",
+"don't"
+],
+[
+"en_t3x019",
+"Now EVERYTHING is right.",
+"m",
+"A1",
+"everything"
+]
+]
