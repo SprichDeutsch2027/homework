@@ -257,11 +257,37 @@ def engine(kind, tl, refs):
         m = Qwen3TTSModel.from_pretrained(local(os.environ.get("QWEN_BASE", "Qwen/Qwen3-TTS-12Hz-0.6B-Base")), device_map="cpu", dtype=torch.float32)   # 23.12: QWEN_BASE — проба 1.7B Base (Apache 2.0, карточка сверена)
         pr = {v: m.create_voice_clone_prompt(ref_audio=os.path.join(refs, f"ref_{tl}_{v}.wav"),
                                              ref_text=open(os.path.join(refs, f"ref_{tl}_{v}.txt")).read().strip()) for v in ("f", "m")}
+        cur = {}      # 26.12 (вечер): CTX=1 — образец на одну запись (контекст диалога), см. ctx_prompt
+        P = lambda v: cur.get(v) or pr[v]
         def f(t, v):
-            w, sr = m.generate_voice_clone(text=t, language=QWEN_LANG[tl], voice_clone_prompt=pr[v], max_new_tokens=qcap(t)); return w[0], sr
+            w, sr = m.generate_voice_clone(text=t, language=QWEN_LANG[tl], voice_clone_prompt=P(v), max_new_tokens=qcap(t)); return w[0], sr
         def batch(t, v, n):      # 24.12 (запуск 09:20): n дублей одной пачкой — на 17–24 % быстрее на запись (Actions 51536904816)
-            w, sr = m.generate_voice_clone(text=[t] * n, language=[QWEN_LANG[tl]] * n, voice_clone_prompt=pr[v] * n, max_new_tokens=qcap(t)); return list(w), sr
-        f.batch = batch
+            w, sr = m.generate_voice_clone(text=[t] * n, language=[QWEN_LANG[tl]] * n, voice_clone_prompt=P(v) * n, max_new_tokens=qcap(t)); return list(w), sr
+        def ctx_prompt(v, ctx, cdir, ver=None):
+            """26.12 (вечер, живость): реплика в диалоге отдельно от предыдущей звучит «сама по себе». CTX=1: предыдущая реплика собеседника озвучивается ТЕМ ЖЕ голосом
+            (образец v5 → 2 дубля, лучший по распознавателю) и приклеивается к образцу: ref = образец + 0,35 с тишины + реплика, ref_text = текст образца + реплика.
+            Модель продолжает «после вопроса» — ответ строится как ответ. Голос — тот же (образец остаётся в начале). Без контекста — cur пуст, обычный образец."""
+            cur.clear()
+            if not ctx: return None
+            import hashlib
+            os.makedirs(cdir, exist_ok=True)
+            p = os.path.join(cdir, f"{v}_{hashlib.sha1(ctx.encode()).hexdigest()[:10]}.wav")
+            from build import tts_text
+            say = hint(tl, tts_text(ctx))
+            if not os.path.exists(p):
+                ws, sr = m.generate_voice_clone(text=[say] * 2, language=[QWEN_LANG[tl]] * 2, voice_clone_prompt=pr[v] * 2, max_new_tokens=qcap(say))
+                cs = [norm(w) for w in ws]
+                k = min(range(len(cs)), key=lambda i: ver.per(ctx, cs[i], sr)) if ver else 0
+                ra, rsr = sf.read(os.path.join(refs, f"ref_{tl}_{v}.wav"), dtype="float32")
+                if ra.ndim > 1: ra = ra.mean(1)
+                if rsr != sr:
+                    from scipy.signal import resample_poly
+                    ra = resample_poly(ra, sr, rsr).astype(np.float32)
+                sf.write(p, np.concatenate([norm(ra), np.zeros(int(0.35 * sr), np.float32), cs[k]]), sr)
+            rt = open(os.path.join(refs, f"ref_{tl}_{v}.txt")).read().strip()
+            cur[v] = m.create_voice_clone_prompt(ref_audio=p, ref_text=rt + " " + say)
+            return p
+        f.batch = batch; f.ctx_prompt = ctx_prompt
         return f, m
     if kind == "cb":
         from chatterbox.mtl_tts import ChatterboxMultilingualTTS
@@ -300,6 +326,8 @@ def main():
         from build import tts_text      # как на сайте: без кавычек (на ‚…‘ модели обрываются), многоточие и тире — запятая
         say = tts_text(text); say = say + "." if kind in DOT and len(text.split()) == 1 and not say[-1:] in ".!?" else say      # отдельное слово с точкой: без неё Chatterbox «договаривает» чужие слова (23.12: по числу слов, а не по id — у слов набора id «_bw…»)
         say = hint(tl, say)
+        if os.environ.get("CTX") == "1" and hasattr(f, "ctx_prompt"):
+            f.ctx_prompt(v, it[4] if len(it) > 4 else None, os.path.join(od, "_ctx"), ver)
         if BATCH and hasattr(f, "batch") and ver:
             try:
                 per, a, sr, n_try, cut, pers, rises = take_batch(f, ver, tl, text, say, v, takes, extra, tries)
