@@ -1216,6 +1216,16 @@
 "s": "lesson"
 }
 ],
+"automatisierung": [
+{
+"w": "die Automatisierung",
+"t": [
+"автом"
+],
+"i": "img/lx/de903_U3_B1_2026-12-26/automatisierung.webp",
+"s": "lesson"
+}
+],
 "baby": [
 {
 "w": "das Baby",
@@ -1516,6 +1526,17 @@
 "консу"
 ],
 "i": "img/lx/de902_U2_B1_2026-12-20/beratung.webp",
+"s": "lesson"
+}
+],
+"berichterstattung": [
+{
+"w": "die Berichterstattung",
+"t": [
+"звітн",
+"отчёт"
+],
+"i": "img/lx/de903_U3_B1_2026-12-26/berichterstattung.webp",
 "s": "lesson"
 }
 ],
@@ -2245,6 +2266,18 @@
 ],
 "i": "img/T001/a_danke.webp",
 "s": "chalk"
+}
+],
+"darstellen": [
+{
+"w": "darstellen",
+"t": [
+"зобра",
+"изобр",
+"предс"
+],
+"i": "img/lx/de903_U3_B1_2026-12-26/darstellen.webp",
+"s": "lesson"
 }
 ],
 "datei": [
@@ -3464,6 +3497,19 @@
 "s": "chalk"
 }
 ],
+"fachbereich": [
+{
+"w": "der Fachbereich",
+"t": [
+"подра",
+"профи",
+"профі",
+"підро"
+],
+"i": "img/lx/de903_U3_B1_2026-12-26/fachbereich.webp",
+"s": "lesson"
+}
+],
 "fahne": [
 {
 "w": "die Fahne",
@@ -4582,6 +4628,18 @@
 "s": "lesson"
 }
 ],
+"gesamtpräsentation": [
+{
+"w": "die Gesamtpräsentation",
+"t": [
+"загал",
+"общая",
+"презе"
+],
+"i": "img/lx/de903_U3_B1_2026-12-26/gesamtpraesentation.webp",
+"s": "lesson"
+}
+],
 "geschichte": [
 {
 "w": "die Geschichte",
@@ -4958,6 +5016,16 @@
 "плата"
 ],
 "i": "img/lx/de81_U14_B1_2026-12-20/grundgebuehr.webp",
+"s": "lesson"
+}
+],
+"grundlage": [
+{
+"w": "die Grundlage",
+"t": [
+"основ"
+],
+"i": "img/lx/de903_U3_B1_2026-12-26/grundlage.webp",
 "s": "lesson"
 }
 ],
@@ -6458,6 +6526,16 @@
 "s": "lesson"
 }
 ],
+"kennzahl": [
+{
+"w": "die Kennzahl",
+"t": [
+"показ"
+],
+"i": "img/lx/de903_U3_B1_2026-12-26/kennzahl.webp",
+"s": "lesson"
+}
+],
 "kerze": [
 {
 "w": "die Kerze",
@@ -7442,6 +7520,17 @@
 "рисов"
 ],
 "i": "img/lx/de16_U14_Starter_2026-12-25/malen.webp",
+"s": "lesson"
+}
+],
+"management-dashboard": [
+{
+"w": "das Management-Dashboard",
+"t": [
+"дашбо",
+"управ"
+],
+"i": "img/lx/de903_U3_B1_2026-12-26/management-dashboard.webp",
 "s": "lesson"
 }
 ],
@@ -8976,6 +9065,19 @@
 ],
 "i": "img/T005/a_puenktlich.webp",
 "s": "chalk"
+}
+],
+"quartal": [
+{
+"w": "das Quartal",
+"t": [
+"кварт",
+"месяц",
+"місяц",
+"три"
+],
+"i": "img/lx/de903_U3_B1_2026-12-26/quartal.webp",
+"s": "lesson"
 }
 ],
 "rabatt": [
@@ -10878,6 +10980,16 @@
 "s": "gemini"
 }
 ],
+"strategie": [
+{
+"w": "die Strategie",
+"t": [
+"страт"
+],
+"i": "img/lx/de903_U3_B1_2026-12-26/strategie.webp",
+"s": "lesson"
+}
+],
 "streamingdienst": [
 {
 "w": "der Streamingdienst",
@@ -11765,6 +11877,19 @@
 "s": "lesson"
 }
 ],
+"umsetzung": [
+{
+"w": "die Umsetzung",
+"t": [
+"вопло",
+"втіле",
+"реали",
+"реалі"
+],
+"i": "img/lx/de903_U3_B1_2026-12-26/umsetzung.webp",
+"s": "lesson"
+}
+],
 "umziehen": [
 {
 "w": "sich umziehen",
@@ -12609,6 +12734,17 @@
 "s": "chalk"
 }
 ],
+"visualisieren": [
+{
+"w": "visualisieren",
+"t": [
+"визуа",
+"візуа"
+],
+"i": "img/lx/de903_U3_B1_2026-12-26/visualisieren.webp",
+"s": "lesson"
+}
+],
 "volljährig": [
 {
 "w": "volljährig",
@@ -12787,6 +12923,16 @@
 "пропо"
 ],
 "i": "img/lx/de26_U5_B1_2026-12-03/vorschlagen.webp",
+"s": "lesson"
+}
+],
+"vorstand": [
+{
+"w": "der Vorstand",
+"t": [
+"правл"
+],
+"i": "img/lx/de903_U3_B1_2026-12-26/vorstand.webp",
 "s": "lesson"
 }
 ],

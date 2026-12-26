@@ -313,5 +313,16 @@
    "uk": "сторінка",
    "ru": "страница"
   }
- ]
+ ],
+ "read": {
+  "t": "Der Kaffeefleck",
+  "a": 0,
+  "v": 1
+ },
+ "talk": {
+  "t": "Fünf Fragen zum Projekt",
+  "a": 0,
+  "v": 1
+ },
+ "hw": "https://sprichdeutsch2027.github.io/homework/de903_U3_B1_2026-12-26.html"
 }

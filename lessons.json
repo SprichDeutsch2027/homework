@@ -1,5 +1,28 @@
 [
 {
+"slug": "de903_U3_B1_2026-12-26",
+"title": "Interview 3 · Projekt 1: KPI-Dashboard für den Vorstand",
+"stufe": "Interview 3/8 · B1→B2",
+"level": "B1",
+"date": "2026-12-26",
+"date_h": "26.12.2026",
+"lang": "uk",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/de903_U3_B1_2026-12-26.html",
+"read": {
+"t": "Der Kaffeefleck",
+"a": 0,
+"v": 1
+},
+"talk": {
+"t": "Fünf Fragen zum Projekt",
+"a": 0,
+"v": 1
+}
+},
+{
 "slug": "de13_U7_Starter_2026-12-26",
 "title": "Im Supermarkt: Abteilungen & Produkte · урок 7",
 "stufe": "Starter",
@@ -21,18 +44,6 @@
 "a": 0,
 "v": 1
 }
-},
-{
-"slug": "de903_U3_B1_2026-12-26",
-"title": "Interview 3 · Projekt 1: KPI-Dashboard für den Vorstand",
-"stufe": "Interview 3/8 · B1→B2",
-"level": "B1",
-"date": "2026-12-26",
-"date_h": "26.12.2026",
-"lang": "uk",
-"part1": true,
-"part2": true,
-"part3": true
 },
 {
 "slug": "dtz7_B1_2026-12-26",
