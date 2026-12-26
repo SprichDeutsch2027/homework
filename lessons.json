@@ -1,5 +1,28 @@
 [
 {
+"slug": "en14_U6_Starter_2026-12-26",
+"title": "Checkout, Bags & Receipt · lesson 6",
+"stufe": "Starter",
+"level": "Starter",
+"date": "2026-12-26",
+"date_h": "26.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/en14_U6_Starter_2026-12-26.html",
+"read": {
+"t": "Today it's Rose!",
+"a": 0,
+"v": 1
+},
+"talk": {
+"t": "In line with Rose",
+"a": 0,
+"v": 1
+}
+},
+{
 "slug": "en15_U7_A1_2026-12-26",
 "title": "Morning Routine & Daily Schedule · lesson 7",
 "stufe": "A1",
@@ -21,18 +44,6 @@
 "a": 0,
 "v": 1
 }
-},
-{
-"slug": "en14_U6_Starter_2026-12-26",
-"title": "Checkout, Bags & Receipt · lesson 6",
-"stufe": "Starter",
-"level": "Starter",
-"date": "2026-12-26",
-"date_h": "26.12.2026",
-"lang": "ru",
-"part1": true,
-"part2": true,
-"part3": true
 },
 {
 "slug": "de16_U14_Starter_2026-12-25",

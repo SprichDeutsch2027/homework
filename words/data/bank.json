@@ -15759,6 +15759,14 @@
 ],
 "i": "img/T004/a_muenze.webp",
 "s": "chalk"
+},
+{
+"w": "a coin",
+"t": [
+"монет"
+],
+"i": "img/lx/en14_U6_Starter_2026-12-26/coin.webp",
+"s": "lesson"
 }
 ],
 "cold": [
@@ -15966,6 +15974,18 @@
 "сыр"
 ],
 "i": "img/lx/en25_U10_A2_2026-12-07/cream_cheese.webp",
+"s": "lesson"
+}
+],
+"credit card": [
+{
+"w": "a credit card",
+"t": [
+"карта",
+"картк",
+"креди"
+],
+"i": "img/lx/en14_U6_Starter_2026-12-26/credit_card.webp",
 "s": "lesson"
 }
 ],
@@ -19629,6 +19649,16 @@
 "s": "chalk"
 }
 ],
+"scanner": [
+{
+"w": "a scanner",
+"t": [
+"скане"
+],
+"i": "img/lx/en14_U6_Starter_2026-12-26/scanner.webp",
+"s": "lesson"
+}
+],
 "schedule": [
 {
 "w": "to schedule",
@@ -21033,6 +21063,17 @@
 "просы"
 ],
 "i": "img/lx/en15_U7_A1_2026-12-26/wake_up.webp",
+"s": "lesson"
+}
+],
+"wallet": [
+{
+"w": "a wallet",
+"t": [
+"гаман",
+"кошел"
+],
+"i": "img/lx/en14_U6_Starter_2026-12-26/wallet.webp",
 "s": "lesson"
 }
 ],
