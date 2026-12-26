@@ -1329,7 +1329,8 @@
     else if (m.t === "net" && S.role === "t") { const n = netClean(m.n); if (n) { NM.peer = n; NM.peerAt = Date.now() } }      // 🩺 замеры связи ученика
     else if (m.t === "netd" && S.role === "t") { const d = m.d && typeof m.d === "object" ? m.d : {}; boxEv({ ev: "drop_s", ago: Math.round((Date.now() - (+d.at || Date.now())) / 1000), st: String(d.st || "").slice(0, 16), on: d.on !== false, nev: d.ev && typeof d.ev === "object" ? { ty: String(d.ev.ty || "").slice(0, 12), ago: Math.round((Date.now() - (+d.ev.at || 0)) / 1000) } : null, me: netClean(d.me),
       dl: d.dl && typeof d.dl === "object" ? { n: Math.min(9999, +d.dl.n || 0), w: Math.min(99999, +d.dl.w || 0), f: Math.min(9999, +d.dl.f || 0), s1: isFinite(+d.dl.s1) ? Math.max(-1, Math.min(3600, Math.round(+d.dl.s1))) : -1, r: d.dl.r ? 1 : 0 } : null,   // 23.12: как шёл перезвон (netDial)
-      cause: String(d.cause || "").slice(0, 16), ice: String(d.ice || "").slice(0, 16), rxs: isFinite(+d.rxs) ? Math.max(-1, Math.min(3600, +d.rxs)) : -1 }) }
+      cause: String(d.cause || "").slice(0, 16), ice: String(d.ice || "").slice(0, 16), rxs: isFinite(+d.rxs) ? Math.max(-1, Math.min(3600, +d.rxs)) : -1,
+      pg: isFinite(+d.pg) ? Math.max(-1, Math.min(86400, Math.round(+d.pg))) : -1, age: isFinite(+d.age) ? Math.max(-1, Math.min(86400, Math.round(+d.age))) : -1 }) }   // 26.12: таймеры страницы ученика (netLost)
     else if (m.t === "rxg" && S.role === "t") boxEv({ ev: "rx_gap", ms: Math.max(0, Math.min(60000, Math.round(+m.ms) || 0)) })   // 19.12: у ученика 2–4 с не было пакетов, но связь вернулась сама
     else if (m.t === "pos" && S.role === "t") { if (S.sPage && m.u) { S.sPage.u = String(m.u); S.sPage.pos = m.pos || null } }
     else if (m.t === "go" && S.role === "s") { const x = okPath(m.u); if (x) { goPos(x.pathname + x.search + x.hash, m.pos, true); if (!m.lead) toast(t("opened")) } }
@@ -1866,7 +1867,12 @@
   function netLost(why) {                                            // звонок прервался: что было перед этим
     const c = S.call, pc = c && c.peerConnection, st = pc ? (pc.connectionState || pc.iceConnectionState || "") : "";
     const sAge = NM.peerAt ? Math.round((Date.now() - NM.peerAt) / 1000) : -1;
-    const x = { cause: why || "", ice: pc ? String(pc.iceConnectionState || "") : "", rxs: c && c._rxAt ? Math.round((Date.now() - c._rxAt) / 100) / 10 : -1, cch: (NM.ccH || []).slice(-3) };
+    const x = { cause: why || "", ice: pc ? String(pc.iceConnectionState || "") : "", rxs: c && c._rxAt ? Math.round((Date.now() - c._rxAt) / 100) / 10 : -1, cch: (NM.ccH || []).slice(-3),
+      pg: Math.round(performance.now() / 1000), age: S.liveAt ? Math.round((Date.now() - S.liveAt) / 1000) : -1 };
+    /* 2026-12-26 (контроль связи 26.12: обрывы close/rx идут ровно через 20,0 мин — 7 интервалов 20,0 ± 0,1 мин в 6 уроках за 18–26.12
+       (dany 24.12: 17:38:04 → 17:58:05 → 18:18:06 → 18:38:07, сквозь перезвоны между ними; Zakharina 25.12: 11:29:10 → 11:49:10 → 12:09:12;
+       9m6775et 26.12: 11:42:43 → 12:02:44), сеть перед ними чистая. Ритм переживает перезвоны — значит, это не звонок, а что-то долгоживущее
+       (таймер страницы? предположение). Только запись: pg — секунд с открытия страницы, age — секунд с начала этого звонка. Откат: убрать pg и age. */
     if (S.role === "t") boxEv(Object.assign({ ev: "drop", st, on: navigator.onLine, sa: sAge, why: NM.why, me: NM.me, s: NM.peer }, x));
     else { const pd = NM.drop; NM.drop = Object.assign({ at: Date.now(), st, on: navigator.onLine, ev: NM.netEv && Date.now() - NM.netEv.at < 60000 ? NM.netEv : null, me: NM.me }, x); if (pd && pd.dl) NM.drop.dl = pd.dl }
     NM.prev = null; NM.peerAt = 0; NM.peer = null; NM.whyN = {}; NM.hist = []; NM.ccH = [];
