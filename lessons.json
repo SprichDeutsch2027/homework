@@ -1,5 +1,24 @@
 [
 {
+"slug": "dtz7_B1_2026-12-26",
+"title": "Nachbarn & Hausordnung · DTZ урок 7",
+"stufe": "DTZ B1 · S1",
+"level": "B1",
+"date": "2026-12-26",
+"date_h": "26.12.2026",
+"lang": "uk",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/dtz_U7_B1_2026-12-26.html",
+"sec": "goethe",
+"talk": {
+"t": "Das Hausfest planen",
+"a": 0,
+"v": 1
+}
+},
+{
 "slug": "epd5_B2_2026-12-26",
 "title": "Beziehungen und Engagement · ЕПД B2+ · урок 5",
 "stufe": "ЕПД B2+ · VWU Wien",
@@ -14,24 +33,6 @@
 "sec": "goethe",
 "talk": {
 "t": "Ein Abend mit Mira",
-"a": 0,
-"v": 1
-}
-},
-{
-"slug": "dtz7_B1_2026-12-26",
-"title": "Nachbarn & Hausordnung · DTZ урок 7",
-"stufe": "DTZ B1 · S1",
-"level": "B1",
-"date": "2026-12-26",
-"date_h": "26.12.2026",
-"lang": "uk",
-"part1": true,
-"part2": true,
-"part3": true,
-"sec": "goethe",
-"talk": {
-"t": "Das Hausfest planen",
 "a": 0,
 "v": 1
 }
