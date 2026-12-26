@@ -3414,6 +3414,7 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
 - **Ставим: словарь 15 124 записи (65 МБ: DE 7949, EN 7175), примеры EN 5525 (57 МБ).** В рабочей копии main сделано: `apply`, `rate main f,m,lex` (словарь без замедления), `say.js?v=8` (basket.html, sprint.html, site.js), `voice.js?v=11`,
   `words/audio/en/v5.json` +5433 примеров EN (играют без замедления), `node --check` — без ошибок; `push.py` без `--push` — версия 7, только эти записи.
   **Не выполнено:** `push.py --push` (запись в ветку `audio`) остановила проверка безопасности запланированного запуска — как 25.12. Без неё в main ничего не выкладываем.
+  Правки страниц (версии, без замедления, en/v5.json) — ветка `voice-lex-2026-12-26` (коммит 288f9b1a7 поверх main d41f47fd; на сайт не идёт; брать после `push.py --push`, перед коммитом — rebase на свежий main).
   Списки выкладки — `tools/voice/pub_251226/lex_take.json`, `en_ex_take.json` (часть артефакта → записи). Повторить: `fetch 51634190533 lex` + prod-en-0 (lex) из 51821781665 в `lex/prod-en-q3lex` → `report … --best … --keep …` → `apply`;
   `fetch 51821781665 ex en` (без prod-en-0) → `report` → убрать записи ветки `audio` v4–v6 → `apply` → `rate main f,m,lex` → `?v=` → en/v5.json → `push.py --push` → ждать воркер (5–10 мин + 3–5) → один коммит в main с `host.json`.
 - **Грабли (исправлено в `voice-prod.yml` и `g3_prod.py --start`):** части нумеровались с 0 в каждой строке `prod_run.txt` → строки одного языка перезаписывали `part_<язык>_000`. В 3-й очереди EN ex часть 0 (≈ 130 примеров) не озвучена,
