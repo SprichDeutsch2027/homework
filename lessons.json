@@ -9,7 +9,17 @@
 "lang": "ru",
 "part1": true,
 "part2": true,
-"part3": true
+"part3": true,
+"read": {
+"t": "Look Down, Linda!",
+"a": 0,
+"v": 1
+},
+"talk": {
+"t": "Coffee with Linda",
+"a": 0,
+"v": 1
+}
 },
 {
 "slug": "en14_U6_Starter_2026-12-26",

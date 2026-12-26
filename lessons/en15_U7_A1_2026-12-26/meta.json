@@ -269,5 +269,15 @@
   }
  ],
  "part2": true,
- "part3": true
+ "part3": true,
+ "read": {
+  "t": "Look Down, Linda!",
+  "a": 0,
+  "v": 1
+ },
+ "talk": {
+  "t": "Coffee with Linda",
+  "a": 0,
+  "v": 1
+ }
 }
