@@ -195,14 +195,15 @@
  ],
  "read": {
   "t": "Eine Woche später",
-  "a": 2,
-  "v": 2,
-  "n": 0
+  "a": 3,
+  "v": 3,
+  "n": 1
  },
  "talk": {
   "t": "Max im Supermarkt",
-  "a": 0,
-  "v": 1
+  "a": 12,
+  "v": 2,
+  "n": 1
  },
  "hw": "https://sprichdeutsch2027.github.io/homework/de13_U7_Starter_2026-12-26.html"
 }
