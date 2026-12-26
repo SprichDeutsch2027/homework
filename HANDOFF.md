@@ -3763,3 +3763,10 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
 - Кузня озвучена вся: цепочки форм, примеры, отдельные формы DE и EN. Третий судья: дословно 1846 из 2014. Не поставлены 36 сомнительных: fought, goss, bog, die Kirchen, sah, die Späße, die Säle, die Audioguides, maß, geliehen, wog, warb, die Bäder, las, die Premieren, bought, wore, die Näpfe, durfte, starb, flog, die Radios, trat, die Drogerien, geschienen, die Stoffe, die Chöre, die Mütter, die Harken, die Etuis, die Pfänder, leihen, lieh, hat geliehen, die Hierarchien, die Stiefväter, die Dome, risen; ещё «pfiff» и «verlor» не вышли совсем — всё это читает голос браузера, вместе с 11 от 25.12.
 - Очередь `feat/voice-queue-2026-12-25` пуста.
 - «Праздничный ужин» (`tafel.js`, `words/data/tafel/`, `tools/tafel/`) — в ветке `feat/tafel-2026-12-26`, на сайте НЕТ: ждёт решения преподавателя.
+
+## 26.12.2026 (10:40) — 🕯️ «Праздничный ужин» (преподаватель: «Выложить»)
+- **`tafel.js?v=1` → `window.SdTafel`** (секция `#tafel` в sprint.html после «Звезды с ярмарки», экран `#tf`, прямой вход `sprint.html?go=tafel`). Пять гостей, 15 шагов: door (понять на слух → выбрать ответ), mix (найти ответ среди пяти), tiles (собрать ответ), bye (ответить самому: микрофон браузера или письменно; ответ засчитан, если есть ключ `k` и ≥ 60 % слов или ≥ 85 % слов). Карточка видна, пока включён праздничный наряд.
+- Реплики: `tools/tafel/{de,en}.txt` → `python3 tools/tafel/build.py` → `words/data/tafel/*.json?v=1`; 64 диалога (по 8 на уровень A1–B2 и язык: 4 мужских, 4 женских голоса — поле `g`).
+- Память: `S.tf = {n: вечеров, w: {id: {b, t}}}`; фразы, которые не вспомнились, приходят первыми.
+- **Перенос между устройствами:** в `pull()` добавлено слияние `S.tf` и `S.mk` — до этого вечера «Звезды с ярмарки» из облака не подтягивались.
+- Озвучка 128 реплик голосом v5 — очередь `feat/voice-queue-2026-12-25`, до неё читает голос браузера.
