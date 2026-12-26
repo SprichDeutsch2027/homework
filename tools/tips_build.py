@@ -117,7 +117,10 @@ DE_ADD.update({
     # Akkusativ: «eine → einen Schrank» (de12) + объяснение «Schrank мужского рода»
     "akkusativ": [["{после||після} haben, brauchen, es gibt", "Ich brauche einen Schrank. · Es gibt einen Aufzug."]],
     # sich freuen (de87 и др.) — пример с местоимением
-    "reflexiv": [["{пример||приклад}", "Ich freue mich. · Ich putze mir die Zähne.", ""]],
+    "reflexiv": [["{пример||приклад}", "Ich freue mich. · Ich putze mir die Zähne.", ""],
+                 # 26.12: sich в придаточном ×11 в 2 уроках B1 (de82_U15 2.5 «wenn endlich das Handy sich verbindet», сам 0) + объяснение
+                 # преподавателя «в придаточном с wenn sich стоит рано: сразу после союза или сразу после подлежащего; endlich — после sich»
+                 ["{sich — ближе к началу||sich — ближче до початку}", "Wenn sich das Handy endlich verbindet, … ({или||або} wenn das Handy sich endlich …)", ""]],
     # welcher — правило урока de81_U14, ошибка «Welchen» (2.1)
     "dieser": [["welcher", "welcher", "welche", "welches", "welche"]],
     # B1
@@ -185,6 +188,14 @@ DE_ROWS = {
                ["{пример||приклад}", "Ich habe Daten gesammelt, um Entscheidungsgrundlagen zu erstellen."]],
 }
 EN_ROWS = {
+    # 26.12: en15_U7_A1 (тема урока — наречия частоты) — g-freq зажглась ×6 (1.7, 2.1), ошибки 2.1: «am never», «is always», «Do you usually get up»,
+    # «always takes», 2.6 «don't never»; в таблице было 6 строк шкалы и одна общая «место» — шкала сжата в 2 строки, место разобрано по случаям
+    "freq": [["always · usually · often", "100% · 90% · 70%"], ["sometimes · rarely · never", "50% · 10% · 0%"],
+             ["{перед глаголом||перед дієсловом}", "Ben always takes the bus. · I usually skip breakfast."],
+             ["{после am / is / are||після am / is / are}", "I am never late. · He is always hungry."],
+             ["{вопрос||питання}", "Do you usually get up early? · How often do you shave?"],
+             ["never", "I never wear them outside. ({не||не} don't never)"],
+             ["a lot · every day · twice a week {— в конце||— в кінці}", "Our puppy barks a lot. · I shave twice a week."]],
     # курс — American English: on the weekend, June 5; без предлога — today, next week
     "time": [["at", "7 o'clock · noon · night"], ["on", "Monday · my birthday · June 5 · the weekend"], ["in", "July · winter · 1999 · the evening"],
              ["{без предлога||без прийменника}", "today · tomorrow · next week · last year · every day"]],
@@ -196,7 +207,7 @@ EN_ROWS = {
 # 19.12: kittens, treats, lifts — ×3 в 2 уроках (en28, be21) + объяснение «у него два лифта: lifts»
 EN_ADD = {"plurals": [["{два и больше → -s||два і більше → -s}", "two lifts · three kittens · some treats"]],
           # 22.12: место наречия частоты (зажигается ×13; «our puppy a lot barks» ×2 + объяснение «сначала действие: barks a lot»)
-          "freq": [["{место||місце}", "She usually walks the dog. · He is always late."], ["a lot · every day", "Our puppy barks a lot."]],
+          # 22.12: «our puppy a lot barks» — строка «a lot» теперь в EN_ROWS["freq"] (26.12)
           "do": [["{короткий ответ||коротка відповідь}", "Yes, I do. · No, she doesn't."], ["{прошлое||минуле}", "Did you …? · I didn't …"]]}
 
 EN_BASE = [
