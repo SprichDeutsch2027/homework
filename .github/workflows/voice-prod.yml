@@ -52,10 +52,12 @@ jobs:
       - id: p
         run: |
           grep -v '^#' tools/voice/prod_run.txt | grep . > /tmp/lines.txt; mkdir -p /tmp/plan; rm -f /tmp/jobs.txt
+          declare -A OFF   # 26.12: номера частей сквозные по языку — две строки одного языка больше не перезаписывают part_<язык>_000…
           while read -r TL N ONLY TOPICS REFS WORDS IDS; do
-            ARGS=""; [ -n "$ONLY" ] && [ "$ONLY" != "all" ] && ARGS="--only $ONLY"; [ -n "$TOPICS" ] && [ "$TOPICS" != "-" ] && ARGS="$ARGS --topics $TOPICS"; [ -n "$IDS" ] && ARGS="$ARGS --ids tools/voice/$IDS"
+            S=${OFF[$TL]:-0}; OFF[$TL]=$((S+N))
+            ARGS="--start $S"; [ -n "$ONLY" ] && [ "$ONLY" != "all" ] && ARGS="$ARGS --only $ONLY"; [ -n "$TOPICS" ] && [ "$TOPICS" != "-" ] && ARGS="$ARGS --topics $TOPICS"; [ -n "$IDS" ] && ARGS="$ARGS --ids tools/voice/$IDS"
             python3 tools/voice/g3_prod.py plan $TL $N /tmp/plan $ARGS
-            for i in $(seq 0 $((N-1))); do echo "$TL $i ${REFS:-v5} ${WORDS:--}" >> /tmp/jobs.txt; done
+            for i in $(seq $S $((S+N-1))); do echo "$TL $i ${REFS:-v5} ${WORDS:--}" >> /tmp/jobs.txt; done
           done < /tmp/lines.txt
           echo "jobs=$(python3 -c "import json;print(json.dumps([dict(zip(('tl','part','refs','words'),l.split())) for l in open('/tmp/jobs.txt')]))")" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4

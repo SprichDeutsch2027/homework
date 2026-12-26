@@ -119,7 +119,7 @@ def ex_items(tl):
     if miss: print(f"⚠ ex/{tl}: текст не найден для {len(miss)} из {len(have)} записей (данные exs/sprint не те, что при озвучке) — их не перезаписываем", file=sys.stderr)
     return out
 
-def plan(tl, n, outdir, only=None, topics=None, mx=None, ids=None):
+def plan(tl, n, outdir, only=None, topics=None, mx=None, ids=None, start=0):
     T = json.load(open(os.path.join(HERE, f"texts_{tl}.json"))); items = []
     if only in (None, "themes"):
         lv = theme_levels(tl, list(T), topics)
@@ -137,7 +137,7 @@ def plan(tl, n, outdir, only=None, topics=None, mx=None, ids=None):
     if mx: items = items[:mx]
     # части — по очереди (i::n): длинные фразы тем и короткие слова поровну на каждой машине
     os.makedirs(outdir, exist_ok=True)
-    for i in range(n): json.dump(items[i::n], open(os.path.join(outdir, f"part_{tl}_{i:03d}.json"), "w"), ensure_ascii=False)
+    for i in range(n): json.dump(items[i::n], open(os.path.join(outdir, f"part_{tl}_{start + i:03d}.json"), "w"), ensure_ascii=False)
     from collections import Counter
     print(tl, len(items), "записей:", dict(Counter(x[4].split("/")[1] for x in items)), "уровни:", dict(Counter(x[3] for x in items)), "→", n, "частей")
     return items
@@ -185,7 +185,7 @@ def main():
     if a[0] == "plan":
         tp = opt("--topics"); topics = None
         if tp: lo, _, hi = tp.partition("-"); topics = set(range(int(lo), int(hi or lo) + 1))
-        plan(a[1], int(a[2]), a[3], opt("--only"), topics, int(opt("--max")) if opt("--max") else None, set(json.load(open(opt("--ids")))) if opt("--ids") else None)
+        plan(a[1], int(a[2]), a[3], opt("--only"), topics, int(opt("--max")) if opt("--max") else None, set(json.load(open(opt("--ids")))) if opt("--ids") else None, int(opt("--start") or 0))
     elif a[0] == "pack": pack(a[1], a[2], a[3])
     elif a[0] == "cover": cover(a[1], a[2])
     else: raise SystemExit(__doc__)
