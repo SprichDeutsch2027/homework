@@ -1,0 +1,289 @@
+{
+ "slug": "dtz7_B1_2026-12-26",
+ "date": "2026-12-26",
+ "date_h": "26.12.2026",
+ "id": "dtz7",
+ "level": "B1",
+ "title": "Nachbarn & Hausordnung · DTZ урок 7",
+ "stufe": "DTZ B1 · S1",
+ "lang": "uk",
+ "sex": "f",
+ "part1": true,
+ "words": [
+  {
+   "w": "der Nachbar",
+   "f": "die Nachbarn; die Nachbarin, -nen",
+   "tr": "сусід, сусідка",
+   "ex": "Unser Nachbar hat einen kleinen Garten.",
+   "ext": "Наш сусід має маленький сад.",
+   "k": "c"
+  },
+  {
+   "w": "die Treppe",
+   "f": "die Treppen",
+   "tr": "сходи",
+   "ex": "Wir nehmen heute die Treppe.",
+   "ext": "Сьогодні ми йдемо сходами.",
+   "k": "c"
+  },
+  {
+   "w": "der Briefkasten",
+   "f": "die Briefkästen",
+   "tr": "поштова скринька",
+   "ex": "Im Briefkasten liegt eine Karte.",
+   "ext": "У поштовій скриньці лежить листівка.",
+   "k": "c"
+  },
+  {
+   "w": "klingeln",
+   "f": "hat geklingelt (bei + Dat.)",
+   "tr": "дзвонити у двері",
+   "ex": "Klingeln Sie bitte zweimal!",
+   "ext": "Подзвоніть, будь ласка, двічі!",
+   "k": "c"
+  },
+  {
+   "w": "sich vorstellen",
+   "f": "stellt sich vor, hat sich vorgestellt",
+   "tr": "представлятися, знайомитися",
+   "ex": "Ich möchte mich kurz vorstellen.",
+   "ext": "Я хочу коротко представитися.",
+   "k": "c"
+  },
+  {
+   "w": "der Hausmeister",
+   "f": "die Hausmeister",
+   "tr": "доглядач будинку",
+   "ex": "Der Hausmeister repariert das Licht.",
+   "ext": "Доглядач будинку ремонтує світло.",
+   "k": "c"
+  },
+  {
+   "w": "die Hausordnung",
+   "f": "die Hausordnungen",
+   "tr": "правила будинку",
+   "ex": "Lesen Sie bitte die Hausordnung.",
+   "ext": "Прочитайте, будь ласка, правила будинку.",
+   "k": "c"
+  },
+  {
+   "w": "der Zettel",
+   "f": "die Zettel",
+   "tr": "записка, папірець",
+   "ex": "An der Tür hängt ein Zettel.",
+   "ext": "На дверях висить записка.",
+   "k": "c"
+  },
+  {
+   "w": "stören",
+   "f": "hat gestört (+ Akk.)",
+   "tr": "заважати",
+   "ex": "Störe ich Sie gerade?",
+   "ext": "Я вам зараз не заважаю?",
+   "k": "c"
+  },
+  {
+   "w": "leise",
+   "tr": "тихо, тихий",
+   "ex": "Mach die Musik bitte leise!",
+   "ext": "Зроби, будь ласка, музику тихішою!",
+   "k": "c"
+  },
+  {
+   "w": "bohren",
+   "f": "hat gebohrt",
+   "tr": "свердлити",
+   "ex": "Mein Mann bohrt nur am Vormittag.",
+   "ext": "Мій чоловік свердлить тільки до обіду.",
+   "k": "c"
+  },
+  {
+   "w": "die Waschmaschine",
+   "f": "die Waschmaschinen",
+   "tr": "пральна машина",
+   "ex": "Die Waschmaschine ist voll.",
+   "ext": "Пральна машина повна.",
+   "k": "c"
+  },
+  {
+   "w": "der Besuch",
+   "f": "die Besuche",
+   "tr": "гості, візит",
+   "ex": "Am Abend bekommen wir Besuch.",
+   "ext": "Увечері до нас прийдуть гості.",
+   "k": "c"
+  },
+  {
+   "w": "Bescheid sagen",
+   "f": "hat Bescheid gesagt (+ Dat.)",
+   "tr": "повідомити, дати знати",
+   "ex": "Sag mir bitte Bescheid!",
+   "ext": "Дай мені, будь ласка, знати!",
+   "k": "c"
+  },
+  {
+   "w": "sich beschweren",
+   "f": "hat sich beschwert (über + Akk.)",
+   "tr": "скаржитися",
+   "ex": "Der Mann beschwert sich über das Essen.",
+   "ext": "Чоловік скаржиться на їжу.",
+   "k": "c"
+  },
+  {
+   "w": "der Lärm",
+   "tr": "шум",
+   "ex": "Der Lärm kommt von der Straße.",
+   "ext": "Шум іде з вулиці.",
+   "k": "s"
+  },
+  {
+   "w": "die Ruhezeit",
+   "f": "die Ruhezeiten",
+   "tr": "тихі години",
+   "ex": "Die Ruhezeit beginnt um 22 Uhr.",
+   "ext": "Тихі години починаються о 22-й.",
+   "k": "s"
+  },
+  {
+   "w": "der Kinderwagen",
+   "f": "die Kinderwagen",
+   "tr": "дитячий візок",
+   "ex": "Der Kinderwagen ist neu.",
+   "ext": "Дитячий візок новий.",
+   "k": "s"
+  },
+  {
+   "w": "abstellen",
+   "f": "stellt ab, hat abgestellt",
+   "tr": "ставити, залишати (велосипед, візок)",
+   "ex": "Wo kann ich mein Rad abstellen?",
+   "ext": "Де я можу поставити велосипед?",
+   "k": "s"
+  },
+  {
+   "w": "verboten",
+   "tr": "заборонено",
+   "ex": "Rauchen ist hier verboten.",
+   "ext": "Курити тут заборонено.",
+   "k": "s"
+  },
+  {
+   "w": "grüßen",
+   "f": "hat gegrüßt (+ Akk.)",
+   "tr": "вітатися",
+   "ex": "Sie grüßt alle im Haus.",
+   "ext": "Вона вітається з усіма в будинку.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "sec": "goethe",
+ "words2": [
+  {
+   "w": "der Nachbar",
+   "uk": "сусід",
+   "ru": "сосед"
+  },
+  {
+   "w": "die Treppe",
+   "uk": "сходи",
+   "ru": "лестница"
+  },
+  {
+   "w": "der Briefkasten",
+   "uk": "поштова скринька",
+   "ru": "почтовый ящик"
+  },
+  {
+   "w": "klingeln",
+   "uk": "дзвонити у двері",
+   "ru": "звонить в дверь"
+  },
+  {
+   "w": "sich vorstellen",
+   "uk": "представлятися",
+   "ru": "представляться"
+  },
+  {
+   "w": "der Hausmeister",
+   "uk": "доглядач будинку",
+   "ru": "смотритель дома, завхоз"
+  },
+  {
+   "w": "die Hausordnung",
+   "uk": "правила будинку",
+   "ru": "правила дома"
+  },
+  {
+   "w": "der Zettel",
+   "uk": "записка",
+   "ru": "записка"
+  },
+  {
+   "w": "stören",
+   "uk": "заважати",
+   "ru": "мешать"
+  },
+  {
+   "w": "leise",
+   "uk": "тихо",
+   "ru": "тихо"
+  },
+  {
+   "w": "bohren",
+   "uk": "свердлити",
+   "ru": "сверлить"
+  },
+  {
+   "w": "die Waschmaschine",
+   "uk": "пральна машина",
+   "ru": "стиральная машина"
+  },
+  {
+   "w": "der Besuch",
+   "uk": "гості, візит",
+   "ru": "гости, визит"
+  },
+  {
+   "w": "Bescheid sagen",
+   "uk": "повідомити, дати знати",
+   "ru": "сообщить, дать знать"
+  },
+  {
+   "w": "sich beschweren",
+   "uk": "скаржитися",
+   "ru": "жаловаться"
+  },
+  {
+   "w": "der Lärm",
+   "uk": "шум",
+   "ru": "шум"
+  },
+  {
+   "w": "die Ruhezeit",
+   "uk": "тихі години",
+   "ru": "тихие часы"
+  },
+  {
+   "w": "der Kinderwagen",
+   "uk": "дитячий візок",
+   "ru": "детская коляска"
+  },
+  {
+   "w": "abstellen",
+   "uk": "ставити, залишати (велосипед)",
+   "ru": "ставить, оставлять (велосипед)"
+  },
+  {
+   "w": "verboten",
+   "uk": "заборонено",
+   "ru": "запрещено"
+  },
+  {
+   "w": "grüßen",
+   "uk": "вітатися",
+   "ru": "здороваться"
+  }
+ ]
+}
