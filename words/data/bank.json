@@ -15256,6 +15256,18 @@
 "s": "lesson"
 }
 ],
+"brush my teeth": [
+{
+"w": "brush my teeth",
+"t": [
+"зуби",
+"зубы",
+"чисти"
+],
+"i": "img/lx/en15_U7_A1_2026-12-26/brush_my_teeth.webp",
+"s": "lesson"
+}
+],
 "bunch of": [
 {
 "w": "a bunch of",
@@ -15801,6 +15813,18 @@
 "зайти"
 ],
 "i": "img/lx/en26_U11_A2_2026-12-11/come_over.webp",
+"s": "lesson"
+}
+],
+"commute": [
+{
+"w": "a commute",
+"t": [
+"дорог",
+"работ",
+"робот"
+],
+"i": "img/lx/en15_U7_A1_2026-12-26/commute.webp",
 "s": "lesson"
 }
 ],
@@ -16846,6 +16870,17 @@
 "s": "lesson"
 }
 ],
+"get dressed": [
+{
+"w": "get dressed",
+"t": [
+"одева",
+"одяга"
+],
+"i": "img/lx/en15_U7_A1_2026-12-26/get_dressed.webp",
+"s": "lesson"
+}
+],
 "get home": [
 {
 "w": "get home",
@@ -16898,6 +16933,16 @@
 "собир"
 ],
 "i": "img/lx/en29_U14_A2_2026-12-20/get_together.webp",
+"s": "lesson"
+}
+],
+"get up": [
+{
+"w": "get up",
+"t": [
+"встав"
+],
+"i": "img/lx/en15_U7_A1_2026-12-26/get_up.webp",
 "s": "lesson"
 }
 ],
@@ -17281,6 +17326,17 @@
 ],
 "i": "img/T001/a_schoenes-wochenende.webp",
 "s": "chalk"
+}
+],
+"have breakfast": [
+{
+"w": "have breakfast",
+"t": [
+"завтр",
+"сніда"
+],
+"i": "img/lx/en15_U7_A1_2026-12-26/have_breakfast.webp",
+"s": "lesson"
 }
 ],
 "have people over": [
@@ -18130,6 +18186,19 @@
 "s": "lesson"
 }
 ],
+"make the bed": [
+{
+"w": "make the bed",
+"t": [
+"запра",
+"засте",
+"крова",
+"ліжко"
+],
+"i": "img/lx/en15_U7_A1_2026-12-26/make_the_bed.webp",
+"s": "lesson"
+}
+],
 "make yourself understood": [
 {
 "w": "to make yourself understood",
@@ -18287,6 +18356,17 @@
 ],
 "i": "img/T005/a_minute.webp",
 "s": "chalk"
+}
+],
+"mirror": [
+{
+"w": "a mirror",
+"t": [
+"дзерк",
+"зерка"
+],
+"i": "img/lx/en15_U7_A1_2026-12-26/mirror.webp",
+"s": "lesson"
 }
 ],
 "miscalculate": [
@@ -19690,6 +19770,17 @@
 "s": "chalk"
 }
 ],
+"set the alarm": [
+{
+"w": "set the alarm",
+"t": [
+"будил",
+"стави"
+],
+"i": "img/lx/en15_U7_A1_2026-12-26/set_the_alarm.webp",
+"s": "lesson"
+}
+],
 "shake hands": [
 {
 "w": "to shake hands",
@@ -19700,6 +19791,17 @@
 ],
 "i": "img/T001/a_hand-geben.webp",
 "s": "chalk"
+}
+],
+"shave": [
+{
+"w": "shave",
+"t": [
+"брить",
+"голит"
+],
+"i": "img/lx/en15_U7_A1_2026-12-26/shave.webp",
+"s": "lesson"
 }
 ],
 "shelf": [
@@ -19917,6 +20019,17 @@
 "сніг"
 ],
 "i": "img/lx/en10_U6_A1_2026-12-11/snow.webp",
+"s": "lesson"
+}
+],
+"soap": [
+{
+"w": "soap",
+"t": [
+"мило",
+"мыло"
+],
+"i": "img/lx/en15_U7_A1_2026-12-26/soap.webp",
 "s": "lesson"
 }
 ],
@@ -20330,6 +20443,18 @@
 "s": "lesson"
 }
 ],
+"take a shower": [
+{
+"w": "take a shower",
+"t": [
+"душ",
+"прийм",
+"прини"
+],
+"i": "img/lx/en15_U7_A1_2026-12-26/take_a_shower.webp",
+"s": "lesson"
+}
+],
 "take after": [
 {
 "w": "to take after",
@@ -20634,6 +20759,17 @@
 "s": "chalk"
 }
 ],
+"towel": [
+{
+"w": "a towel",
+"t": [
+"полот",
+"рушни"
+],
+"i": "img/lx/en15_U7_A1_2026-12-26/towel.webp",
+"s": "lesson"
+}
+],
 "translate": [
 {
 "w": "to translate",
@@ -20889,6 +21025,17 @@
 "s": "lesson"
 }
 ],
+"wake up": [
+{
+"w": "wake up",
+"t": [
+"проки",
+"просы"
+],
+"i": "img/lx/en15_U7_A1_2026-12-26/wake_up.webp",
+"s": "lesson"
+}
+],
 "warm": [
 {
 "w": "warm",
@@ -20897,6 +21044,17 @@
 "тёплы"
 ],
 "i": "img/lx/en10_U6_A1_2026-12-11/warm.webp",
+"s": "lesson"
+}
+],
+"wash up": [
+{
+"w": "wash up",
+"t": [
+"вмива",
+"умыва"
+],
+"i": "img/lx/en15_U7_A1_2026-12-26/wash_up.webp",
 "s": "lesson"
 }
 ],
@@ -20942,6 +21100,18 @@
 ],
 "i": "img/T005/a_woche.webp",
 "s": "chalk"
+}
+],
+"weekday": [
+{
+"w": "a weekday",
+"t": [
+"будни",
+"будні",
+"день"
+],
+"i": "img/lx/en15_U7_A1_2026-12-26/weekday.webp",
+"s": "lesson"
 }
 ],
 "weekend": [
