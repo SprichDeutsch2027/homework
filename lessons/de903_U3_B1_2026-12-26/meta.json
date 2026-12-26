@@ -1,0 +1,317 @@
+{
+ "slug": "de903_U3_B1_2026-12-26",
+ "date": "2026-12-26",
+ "date_h": "26.12.2026",
+ "id": "de903_U3",
+ "level": "B1",
+ "title": "Interview 3 · Projekt 1: KPI-Dashboard für den Vorstand",
+ "stufe": "Interview 3/8 · B1→B2",
+ "lang": "uk",
+ "sex": "f",
+ "part1": true,
+ "part2": true,
+ "part3": true,
+ "words": [
+  {
+   "w": "die Kennzahl",
+   "f": "die Kennzahlen",
+   "tr": "показник",
+   "ex": "Welche Kennzahl ist für den Chef am wichtigsten?",
+   "ext": "Який показник найважливіший для керівника?",
+   "k": "c"
+  },
+  {
+   "w": "das Management-Dashboard",
+   "f": "die Management-Dashboards",
+   "tr": "управлінський дашборд",
+   "ex": "Das Management-Dashboard passt auf eine Seite.",
+   "ext": "Управлінський дашборд вміщується на одну сторінку.",
+   "k": "c"
+  },
+  {
+   "w": "der Vorstand",
+   "f": "die Vorstände",
+   "tr": "правління",
+   "ex": "Der Vorstand trifft sich am Montag.",
+   "ext": "Правління збирається в понеділок.",
+   "k": "c"
+  },
+  {
+   "w": "die Strategie",
+   "f": "die Strategien",
+   "tr": "стратегія",
+   "ex": "Unsere Strategie gilt für drei Jahre.",
+   "ext": "Наша стратегія розрахована на три роки.",
+   "k": "c"
+  },
+  {
+   "w": "das Unternehmen",
+   "f": "die Unternehmen",
+   "tr": "підприємство, компанія",
+   "ex": "Das Unternehmen sucht neue Leute.",
+   "ext": "Компанія шукає нових людей.",
+   "k": "c"
+  },
+  {
+   "w": "die Umsetzung (nur Singular)",
+   "f": "umsetzen → die Umsetzung",
+   "tr": "реалізація, втілення",
+   "ex": "Die Umsetzung dauert länger als der Plan.",
+   "ext": "Реалізація триває довше, ніж планування.",
+   "k": "c"
+  },
+  {
+   "w": "das Quartal",
+   "f": "die Quartale",
+   "tr": "квартал (три місяці)",
+   "ex": "Im letzten Quartal gab es viele Anträge.",
+   "ext": "В останньому кварталі було багато заяв.",
+   "k": "c"
+  },
+  {
+   "w": "darstellen",
+   "f": "stellt dar, hat dargestellt",
+   "tr": "зображувати, представляти",
+   "ex": "Wie kann man das einfach darstellen?",
+   "ext": "Як це можна просто зобразити?",
+   "k": "c"
+  },
+  {
+   "w": "die Grundlage",
+   "f": "die Grundlagen",
+   "tr": "основа",
+   "ex": "Die Tabelle ist nur eine Grundlage.",
+   "ext": "Таблиця — це лише основа.",
+   "k": "c"
+  },
+  {
+   "w": "die Automatisierung",
+   "f": "die Automatisierungen",
+   "tr": "автоматизація",
+   "ex": "Die Automatisierung spart Zeit.",
+   "ext": "Автоматизація економить час.",
+   "k": "c"
+  },
+  {
+   "w": "die Berichterstattung (nur Singular)",
+   "f": "der Bericht → die Berichterstattung",
+   "tr": "звітність",
+   "ex": "Für die Berichterstattung nutzen wir Excel.",
+   "ext": "Для звітності ми користуємося Excel.",
+   "k": "c"
+  },
+  {
+   "w": "der Fachbereich",
+   "f": "die Fachbereiche",
+   "tr": "профільний підрозділ",
+   "ex": "Jeder Fachbereich schickt eigene Zahlen.",
+   "ext": "Кожен підрозділ надсилає свої цифри.",
+   "k": "c"
+  },
+  {
+   "w": "visualisieren",
+   "f": "visualisiert, hat visualisiert",
+   "tr": "візуалізувати",
+   "ex": "Diese Tabelle sollten wir visualisieren.",
+   "ext": "Цю таблицю нам варто візуалізувати.",
+   "k": "c"
+  },
+  {
+   "w": "die Gesamtpräsentation",
+   "f": "die Gesamtpräsentationen",
+   "tr": "загальна презентація",
+   "ex": "Die Gesamtpräsentation hat vierzig Folien.",
+   "ext": "Загальна презентація має сорок слайдів.",
+   "k": "c"
+  },
+  {
+   "w": "aufnehmen",
+   "f": "nimmt auf, hat aufgenommen",
+   "tr": "включати (до складу), додавати",
+   "ex": "Können wir das Thema in den Bericht aufnehmen?",
+   "ext": "Чи можемо ми включити цю тему до звіту?",
+   "k": "c"
+  },
+  {
+   "w": "Daten aufbereiten",
+   "f": "bereitet auf, hat aufbereitet",
+   "tr": "готувати, опрацьовувати дані",
+   "ex": "Wer bereitet die Daten für die Sitzung auf?",
+   "ext": "Хто готує дані для наради?",
+   "k": "s"
+  },
+  {
+   "w": "konsolidieren",
+   "f": "konsolidiert, hat konsolidiert",
+   "tr": "зводити, об’єднувати (дані)",
+   "ex": "Wir konsolidieren alles in einer Datei.",
+   "ext": "Ми зводимо все в один файл.",
+   "k": "s"
+  },
+  {
+   "w": "der Vorstandsvorsitzende",
+   "f": "die Vorstandsvorsitzenden",
+   "tr": "голова правління",
+   "ex": "Der Vorstandsvorsitzende hat wenig Zeit.",
+   "ext": "Голова правління має мало часу.",
+   "k": "s"
+  },
+  {
+   "w": "die Visualisierungsform",
+   "f": "die Visualisierungsformen",
+   "tr": "форма візуалізації",
+   "ex": "Eine Karte ist auch eine Visualisierungsform.",
+   "ext": "Карта — це теж форма візуалізації.",
+   "k": "s"
+  },
+  {
+   "w": "das Top-Management (nur Singular)",
+   "tr": "вище керівництво",
+   "ex": "Das Top-Management will kurze Antworten.",
+   "ext": "Вище керівництво хоче коротких відповідей.",
+   "k": "s"
+  },
+  {
+   "w": "die Unternehmensstrategie",
+   "f": "die Unternehmensstrategien",
+   "tr": "стратегія підприємства",
+   "ex": "Die Unternehmensstrategie steht auf einer Seite.",
+   "ext": "Стратегія підприємства вміщена на одній сторінці.",
+   "k": "s"
+  },
+  {
+   "w": "gemeinsam",
+   "tr": "спільно, разом",
+   "ex": "Wir haben das gemeinsam geplant.",
+   "ext": "Ми спланували це разом.",
+   "k": "s"
+  },
+  {
+   "w": "die Seite",
+   "f": "die Seiten",
+   "tr": "сторінка",
+   "ex": "Die Seite lädt sehr langsam.",
+   "ext": "Сторінка завантажується дуже повільно.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 3,
+ "words2": [
+  {
+   "w": "die Kennzahl",
+   "uk": "показник",
+   "ru": "показатель"
+  },
+  {
+   "w": "das Management-Dashboard",
+   "uk": "управлінський дашборд",
+   "ru": "управленческий дашборд"
+  },
+  {
+   "w": "der Vorstand",
+   "uk": "правління",
+   "ru": "правление"
+  },
+  {
+   "w": "die Strategie",
+   "uk": "стратегія",
+   "ru": "стратегия"
+  },
+  {
+   "w": "das Unternehmen",
+   "uk": "підприємство, компанія",
+   "ru": "предприятие, компания"
+  },
+  {
+   "w": "die Umsetzung",
+   "uk": "реалізація, втілення",
+   "ru": "реализация, воплощение"
+  },
+  {
+   "w": "das Quartal",
+   "uk": "квартал (три місяці)",
+   "ru": "квартал (три месяца)"
+  },
+  {
+   "w": "darstellen",
+   "uk": "зображувати, представляти",
+   "ru": "изображать, представлять"
+  },
+  {
+   "w": "die Grundlage",
+   "uk": "основа",
+   "ru": "основа"
+  },
+  {
+   "w": "die Automatisierung",
+   "uk": "автоматизація",
+   "ru": "автоматизация"
+  },
+  {
+   "w": "die Berichterstattung",
+   "uk": "звітність",
+   "ru": "отчётность"
+  },
+  {
+   "w": "der Fachbereich",
+   "uk": "профільний підрозділ",
+   "ru": "профильное подразделение"
+  },
+  {
+   "w": "visualisieren",
+   "uk": "візуалізувати",
+   "ru": "визуализировать"
+  },
+  {
+   "w": "die Gesamtpräsentation",
+   "uk": "загальна презентація",
+   "ru": "общая презентация"
+  },
+  {
+   "w": "aufnehmen",
+   "uk": "включати (до складу), додавати",
+   "ru": "включать (в состав), добавлять"
+  },
+  {
+   "w": "Daten aufbereiten",
+   "uk": "готувати, опрацьовувати дані",
+   "ru": "подготавливать, обрабатывать данные"
+  },
+  {
+   "w": "konsolidieren",
+   "uk": "зводити, об’єднувати (дані)",
+   "ru": "сводить, объединять (данные)"
+  },
+  {
+   "w": "der Vorstandsvorsitzende",
+   "uk": "голова правління",
+   "ru": "председатель правления"
+  },
+  {
+   "w": "die Visualisierungsform",
+   "uk": "форма візуалізації",
+   "ru": "форма визуализации"
+  },
+  {
+   "w": "das Top-Management",
+   "uk": "вище керівництво",
+   "ru": "высшее руководство"
+  },
+  {
+   "w": "die Unternehmensstrategie",
+   "uk": "стратегія підприємства",
+   "ru": "стратегия предприятия"
+  },
+  {
+   "w": "gemeinsam",
+   "uk": "спільно, разом",
+   "ru": "совместно, вместе"
+  },
+  {
+   "w": "die Seite",
+   "uk": "сторінка",
+   "ru": "страница"
+  }
+ ]
+}
