@@ -1,0 +1,278 @@
+{
+ "slug": "epd5_B2_2026-12-26",
+ "date": "2026-12-26",
+ "date_h": "26.12.2026",
+ "id": "epd5",
+ "level": "B2",
+ "title": "Beziehungen und Engagement · ЕПД B2+ · урок 5",
+ "stufe": "ЕПД B2+ · VWU Wien",
+ "lang": "ru",
+ "sex": "f",
+ "part1": true,
+ "words": [
+  {
+   "w": "das Ehrenamt",
+   "f": "-ämter",
+   "tr": "работа на общественных началах, волонтёрство",
+   "ex": "Meine Tante hat ein Ehrenamt im Altersheim.",
+   "ext": "Моя тётя волонтёрит в доме престарелых.",
+   "k": "c"
+  },
+  {
+   "w": "der Freiwillige",
+   "f": "-n",
+   "tr": "волонтёр, доброволец",
+   "ex": "Der Verein sucht einen Freiwilligen für den Samstag.",
+   "ext": "Объединение ищет волонтёра на субботу.",
+   "k": "c"
+  },
+  {
+   "w": "die Nachbarschaftshilfe",
+   "tr": "помощь соседей друг другу",
+   "ex": "Dank der Nachbarschaftshilfe musste niemand hungern.",
+   "ext": "Благодаря помощи соседей никто не голодал.",
+   "k": "c"
+  },
+  {
+   "w": "die Spende",
+   "f": "-n",
+   "tr": "пожертвование",
+   "ex": "Jede Spende hilft, auch eine kleine.",
+   "ext": "Помогает каждое пожертвование, даже маленькое.",
+   "k": "c"
+  },
+  {
+   "w": "der Zusammenhalt",
+   "tr": "сплочённость",
+   "ex": "Im Team herrscht ein guter Zusammenhalt.",
+   "ext": "В команде хорошая сплочённость.",
+   "k": "c"
+  },
+  {
+   "w": "die Einsamkeit",
+   "tr": "одиночество",
+   "ex": "Viele ältere Menschen leiden unter Einsamkeit.",
+   "ext": "Многие пожилые люди страдают от одиночества.",
+   "k": "c"
+  },
+  {
+   "w": "die Wertschätzung",
+   "tr": "признание, уважение",
+   "ex": "Mitarbeiter brauchen Wertschätzung, nicht nur Geld.",
+   "ext": "Сотрудникам нужно признание, а не только деньги.",
+   "k": "c"
+  },
+  {
+   "w": "das Vertrauen",
+   "tr": "доверие",
+   "ex": "Sie hat das Vertrauen in ihren Chef verloren.",
+   "ext": "Она потеряла доверие к своему начальнику.",
+   "k": "c"
+  },
+  {
+   "w": "die Fernbeziehung",
+   "f": "-en",
+   "tr": "отношения на расстоянии",
+   "ex": "Eine Fernbeziehung kostet Geduld und Bahntickets.",
+   "ext": "Отношения на расстоянии стоят терпения и билетов на поезд.",
+   "k": "c"
+  },
+  {
+   "w": "die Patchworkfamilie",
+   "f": "-n",
+   "tr": "семья с детьми от прежних браков",
+   "ex": "In unserer Patchworkfamilie gibt es drei Omas.",
+   "ext": "В нашей «сложенной» семье три бабушки.",
+   "k": "c"
+  },
+  {
+   "w": "die Kinderbetreuung",
+   "tr": "присмотр за детьми",
+   "ex": "Die Firma bietet eine eigene Kinderbetreuung an.",
+   "ext": "Фирма предлагает свой присмотр за детьми.",
+   "k": "c"
+  },
+  {
+   "w": "die Hausarbeit",
+   "f": "-en",
+   "tr": "работа по дому",
+   "ex": "Die Hausarbeit machen wir samstags zusammen.",
+   "ext": "Работу по дому мы делаем вместе по субботам.",
+   "k": "c"
+  },
+  {
+   "w": "die Karenz",
+   "tr": "отпуск по уходу за ребёнком (Австрия)",
+   "ex": "Mein Bruder geht im März in Karenz.",
+   "ext": "Мой брат в марте уходит в отпуск по уходу за ребёнком.",
+   "k": "c"
+  },
+  {
+   "w": "die Gleichberechtigung",
+   "tr": "равноправие",
+   "ex": "Gleichberechtigung steht im Gesetz.",
+   "ext": "Равноправие записано в законе.",
+   "k": "c"
+  },
+  {
+   "w": "die Scheidung",
+   "f": "-en",
+   "tr": "развод",
+   "ex": "Nach der Scheidung blieben sie Freunde.",
+   "ext": "После развода они остались друзьями.",
+   "k": "c"
+  },
+  {
+   "w": "sich engagieren",
+   "tr": "вовлекаться, быть активным ради чего-то (für + A)",
+   "ex": "Er engagiert sich für den Tierschutz.",
+   "ext": "Он активно выступает за защиту животных.",
+   "k": "s"
+  },
+  {
+   "w": "sich verlassen",
+   "tr": "полагаться (auf + A)",
+   "ex": "Verlass dich auf mich!",
+   "ext": "Положись на меня!",
+   "k": "s"
+  },
+  {
+   "w": "sich kümmern",
+   "tr": "заботиться, заниматься (um + A)",
+   "ex": "Wer kümmert sich um das Essen?",
+   "ext": "Кто займётся едой?",
+   "k": "s"
+  },
+  {
+   "w": "Verantwortung übernehmen",
+   "tr": "брать на себя ответственность (für + A)",
+   "ex": "Im Urlaub übernimmt Eva die Verantwortung.",
+   "ext": "В отпуск ответственность берёт на себя Ева.",
+   "k": "s"
+  },
+  {
+   "w": "Rücksicht nehmen",
+   "tr": "считаться, быть внимательным к (auf + A)",
+   "ex": "Nehmen Sie bitte Rücksicht auf die Nachbarn!",
+   "ext": "Пожалуйста, считайтесь с соседями!",
+   "k": "s"
+  },
+  {
+   "w": "unterstützen",
+   "tr": "поддерживать (+ A)",
+   "ex": "Meine Eltern unterstützen mich finanziell.",
+   "ext": "Родители поддерживают меня финансово.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "sec": "goethe",
+ "words2": [
+  {
+   "w": "das Ehrenamt",
+   "uk": "волонтерство, громадська робота",
+   "ru": "работа на общественных началах, волонтёрство"
+  },
+  {
+   "w": "der Freiwillige",
+   "uk": "волонтер, доброволець",
+   "ru": "волонтёр, доброволец"
+  },
+  {
+   "w": "die Nachbarschaftshilfe",
+   "uk": "допомога сусідів",
+   "ru": "помощь соседей друг другу"
+  },
+  {
+   "w": "die Spende",
+   "uk": "пожертва",
+   "ru": "пожертвование"
+  },
+  {
+   "w": "der Zusammenhalt",
+   "uk": "згуртованість",
+   "ru": "сплочённость"
+  },
+  {
+   "w": "die Einsamkeit",
+   "uk": "самотність",
+   "ru": "одиночество"
+  },
+  {
+   "w": "die Wertschätzung",
+   "uk": "визнання, повага",
+   "ru": "признание, уважение"
+  },
+  {
+   "w": "das Vertrauen",
+   "uk": "довіра",
+   "ru": "доверие"
+  },
+  {
+   "w": "die Fernbeziehung",
+   "uk": "стосунки на відстані",
+   "ru": "отношения на расстоянии"
+  },
+  {
+   "w": "die Patchworkfamilie",
+   "uk": "родина з дітьми від попередніх шлюбів",
+   "ru": "семья с детьми от прежних браков"
+  },
+  {
+   "w": "die Kinderbetreuung",
+   "uk": "догляд за дітьми",
+   "ru": "присмотр за детьми"
+  },
+  {
+   "w": "die Hausarbeit",
+   "uk": "хатня робота",
+   "ru": "работа по дому"
+  },
+  {
+   "w": "die Karenz",
+   "uk": "відпустка для догляду за дитиною",
+   "ru": "отпуск по уходу за ребёнком (Австрия)"
+  },
+  {
+   "w": "die Gleichberechtigung",
+   "uk": "рівноправність",
+   "ru": "равноправие"
+  },
+  {
+   "w": "die Scheidung",
+   "uk": "розлучення",
+   "ru": "развод"
+  },
+  {
+   "w": "sich engagieren",
+   "uk": "активно виступати за щось",
+   "ru": "вовлекаться, быть активным ради чего-то"
+  },
+  {
+   "w": "sich verlassen",
+   "uk": "покладатися",
+   "ru": "полагаться"
+  },
+  {
+   "w": "sich kümmern",
+   "uk": "піклуватися",
+   "ru": "заботиться, заниматься"
+  },
+  {
+   "w": "Verantwortung übernehmen",
+   "uk": "брати на себе відповідальність",
+   "ru": "брать на себя ответственность"
+  },
+  {
+   "w": "Rücksicht nehmen",
+   "uk": "зважати на когось",
+   "ru": "считаться, быть внимательным к"
+  },
+  {
+   "w": "unterstützen",
+   "uk": "підтримувати",
+   "ru": "поддерживать"
+  }
+ ]
+}

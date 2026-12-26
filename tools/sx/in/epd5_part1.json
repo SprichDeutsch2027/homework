@@ -1,0 +1,25 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "epd5_part1_0",
+   "s": "Lückentext mit Wortkasten».",
+   "src": "part1.html"
+  },
+  {
+   "id": "epd5_part1_1",
+   "s": "Seit einem Jahr hilft Mira jeden Dienstag in einem Nachbarschaftszentrum in Favoriten.",
+   "src": "part1.html"
+  },
+  {
+   "id": "epd5_part1_2",
+   "s": "„Wenn es Mira nicht gäbe, würde ich manchmal tagelang mit niemandem sprechen“, sagt er.",
+   "src": "part1.html"
+  },
+  {
+   "id": "epd5_part1_3",
+   "s": "„Ohne euch hätte ich das nie angefangen“, schreibt er.",
+   "src": "part1.html"
+  }
+ ]
+}
