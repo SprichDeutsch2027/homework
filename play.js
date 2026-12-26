@@ -3140,7 +3140,7 @@
   document.addEventListener("sd:pace", () => { rimSync() });
   if (IN_MEET && /\/lessons\/[^/]+\/part\d\.html$/.test(location.pathname)) { let n = 0; const it = setInterval(() => {
     if (!(window.__gm.std && meetRole())) { if (++n > 60) clearInterval(it); return } clearInterval(it);
-    if (meetRole() !== "t") return; const s = document.createElement("script"); s.src = PBASE + "pace.js?v=2"; document.body.appendChild(s) }, 1000) }
+    if (meetRole() !== "t") return; const s = document.createElement("script"); s.src = PBASE + "pace.js?v=3"; document.body.appendChild(s) }, 1000) }
   /* 25.12: 📐 контролёр раскладки (lay.js) — на каждом экране; здесь — чем он управляет */
   window.__gm.lay = { on: () => ON && !busy && !rgBusy, busy: () => busy || rgBusy, card: () => G[cur] && G[cur].el, num: () => G[cur] ? String(G[cur].num || "") : "", page: () => (G[cur] && G[cur].ck) || 0,
     vid: () => { if (!RG.on || !vidIn() || vidK() < 0) return null; const [b, w] = vidC()[vidK()]; return { l: RG.cx - w / 2, r: RG.cx + w / 2, t: RG.cy - RG.R, b: b - 8 } },

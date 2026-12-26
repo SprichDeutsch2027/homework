@@ -3,16 +3,19 @@
    Что делает: часы урока (meet.js, sdMeetClock) + обычное время каждого упражнения (pace.json, tools/kern_hear/pace.py) →
    что успеть и что пропустить, до какой минуты закончить каждую часть. Сама ничего не пропускает и не листает.
    Порядок важности — CORE (главное: слова, правило, говорение) и REST (запас, от нужного к необязательному). Прогноз пересчитывается
-   каждые 5 с: темп этого урока (f) — сколько ушло на пройденное против обычного. Ошибка прогноза на Части 2 + 3 — в среднем ≈ 7 мин (21 урок).
+   каждые 5 с: темп этого урока (f) — сколько ушло на пройденное против обычного. Ошибка прогноза на Части 2 + 3 — в среднем ≈ 6 мин (29 уроков).
    Кнопка: серая — всё помещается; жёлтая «+N» — если делать всё, не хватит N минут; красная — не помещается уже и главное.
    Показывается только на частях урока с номерами 1.x / 2.x / 3.x и только для курсов из CORE (ЕПД, RSA, MSA — нет: мало данных или другой урок).
    Проверка: node tools/test/pace_test.js · python3 tools/test/meet_pace_audit.py */
 (function () {
   "use strict";
-  const STD_ = { core: "📌 2.1 2.5 1.1 1.5 3.3 1.3 2.4 2.3 3.2 3.1 3.4", rest: "П 1.2 2.8 1.6 2.6 3.5 2.0 1.10 2.2 3.6 3.7 3.9 3.13 3.10 3.8 1.4 2.9 2.12 2.13 1.9 1.8 1.7 1.11 2.7 2.10 3.11" };
+  const STD_ = { core: "📌 2.1 2.5 1.1 1.5 1.9 3.3 1.3 2.4 2.3 3.2 3.1 3.4", rest: "П 1.2 2.8 1.6 2.6 3.5 2.0 2.2 3.6 3.7 3.9 3.13 3.10 3.8 1.4 2.9 2.12 2.13 1.8 1.7 2.7 2.10 3.11 1.11 1.10" };
   const CORE = { de: STD_, deS: STD_, en: STD_, enS: STD_, be: STD_,
-    a: { core: "📌 2.1 2.2 1.1 1.5 3.1 3.2 3.3 2.4 1.3 3.5", rest: "П 1.2 2.5 3.4 1.6 2.8 3.7 2.3 3.6 2.0 1.10 2.6 1.9 1.4 1.11 2.7 2.9 2.10" },
+    a: { core: "📌 2.1 2.2 1.1 1.5 3.1 3.2 3.3 2.4 1.3 3.5 1.9", rest: "П 1.2 2.5 3.4 1.6 2.8 3.7 2.3 3.6 2.0 2.6 1.4 2.7 2.9 2.10 1.11 1.10" },
     dtz: { core: "📌 2.1 2.4 1.1 1.5 3.1 3.2 3.3 1.2 2.5", rest: "П 1.3 2.2 3.5 3.6 2.6 1.6 3.4 3.7 1.7 2.3 1.4 2.8 2.9 2.7 2.10" } };
+  /* 26.12 (преподаватель: «Исправить», по первым 6 урокам): 1.9 «Слово про меня» — главное (там ученик говорит больше всего), но не дольше 6 минут: потом строка «пора дальше»;
+     1.10 и 1.11 — первые на пропуск: остаются, только если больше ничего пропускать не надо */
+  const LIM = { "1.9": 6 }, LAST = ["1.10", "1.11"], SAME = { "3.21": "3.1" };
   const fam = slug => { const a = (String(slug).match(/^[a-z]+/) || [""])[0]; return a + (/_Starter_/.test(slug) ? "S" : "") };
   const END = 1;                                                       // минута на прощание и домашку
   const isEx = n => /^(П|📌|[1-3]\.\d{1,2})$/.test(n);
@@ -21,20 +24,20 @@
      X — упражнения урока по порядку [{n, part, name, spent (мин), cur}], pos — где мы; left — сколько минут осталось; was — что советовали успеть в прошлый раз */
   function plan(o) {
     const P = CORE[o.fam], D = o.data || {}, F = (D.fam || {})[o.fam] || {}, A = D.all || {}; if (!P) return null;
-    const core = P.core.split(" "), ord = core.concat(P.rest.split(" ")), usual = n => F[n] || A[n] || 3, rk = n => { if (/^[1-3]\.2[1-9]$/.test(n)) return core.length - .5; const i = ord.indexOf(n); return i < 0 ? 99 : i };      /* 25.12: x.21… — перенос из прошлого урока (tools/next_lesson.py): сразу после главного, иначе он снова останется непройденным */
-    let a = 0, e = 0; o.X.forEach((x, i) => { if (i !== o.pos && x.spent >= .5) { a += Math.min(x.spent, 3 * usual(x.n)); e += usual(x.n) } });
-    const f = Math.max(.7, Math.min(1.6, (a + 15) / (e + 15)));
+    const core = P.core.split(" "), ord = core.concat(P.rest.split(" ")), usual = n => Math.min(LIM[n] || 99, F[n] || A[n] || F[SAME[n]] || A[SAME[n]] || 3), rk = n => { if (/^[1-3]\.2[1-9]$/.test(n)) return core.length - .5; const i = ord.indexOf(n); return i < 0 ? 99 : i };      /* 25.12: x.21… — перенос из прошлого урока (tools/next_lesson.py): сразу после главного, иначе он снова останется непройденным */
+    let a = 0, e = 0; o.X.forEach((x, i) => { if (i !== o.pos && x.spent >= .5) { a += Math.min(x.spent, 1.5 * usual(x.n)); e += usual(x.n) } });
+    const f = Math.max(.7, Math.min(1.3, (a + 15) / (e + 15)));      // 26.12: одно затянувшееся упражнение темп не раздувает (было «+78»); проверено на 29 уроках: ошибка 5,7 мин
     /* впереди — всё после текущего, чего ещё не открывали (меньше полминуты); текущее — остаток его обычного времени */
     const Q = o.X.map((x, i) => ({ x, i })).filter(q => q.i >= o.pos && (q.i === o.pos || q.x.spent < .5)).map(q => {
       const now = q.i === o.pos, t = usual(q.x.n) * f; return { n: q.x.n, name: q.x.name, part: q.x.part, i: q.i, now, busy: now && q.x.spent >= .5, core: core.includes(q.x.n), usual: usual(q.x.n), spent: q.x.spent, t: now ? Math.max(q.x.spent >= .5 ? .5 : 0, t - q.x.spent) : t } });
     const need = Q.reduce((s, q) => s + q.t, 0), av = o.left - END, was = new Set(o.was || []), keep = new Set(); let sum = 0;
     Q.filter(q => q.busy).forEach(q => { keep.add(q); sum += q.t });
-    Q.filter(q => !q.busy).sort((p, q) => rk(p.n) - rk(q.n)).forEach(q => { if (sum + q.t <= av + (was.has(q.n) ? 2 : 0)) { keep.add(q); sum += q.t } });      // 2 мин запаса — чтобы список не прыгал
+    Q.filter(q => !q.busy).sort((p, q) => rk(p.n) - rk(q.n)).forEach((q, i, S) => { if (LAST.includes(q.n) && S.some(z => !keep.has(z) && !LAST.includes(z.n))) return; if (sum + q.t <= av + (was.has(q.n) ? 2 : 0)) { keep.add(q); sum += q.t } });      // 2 мин запаса — чтобы список не прыгал
     const parts = {}; let t = 0; Q.forEach(q => { if (keep.has(q)) t += q.t; (parts[q.part] = parts[q.part] || { keep: [], skip: [], end: 0 })[keep.has(q) ? "keep" : "skip"].push(q); parts[q.part].end = t });
     const skip = Q.filter(q => !keep.has(q)), over = Math.round(need - av);
     return { f, need, left: o.left, over, st: !skip.length ? "ok" : skip.some(q => q.core) ? "bad" : "warn", keep: Q.filter(q => keep.has(q)), skip, parts, cur: Q.find(q => q.now) || null };
   }
-  if (typeof window === "undefined") { module.exports = { plan, fam, CORE, isEx }; return }
+  if (typeof window === "undefined") { module.exports = { plan, fam, CORE, LIM, LAST, isEx }; return }
 
   const X = () => window.__gm && window.__gm.std, M = () => { try { return window.parent !== window && window.parent.sdMeetClock || null } catch (e) { return null } };
   const isT = () => { try { return window.parent.sdMeet.role === "t" } catch (e) { return false } };
@@ -44,9 +47,9 @@
   const uk = () => { try { return localStorage.getItem("wr_ui_l") !== "ru" } catch (e) { return true } };
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const T = () => uk() ? { b: "Час уроку (бачиш лише ти)", left: m => `Залишилось ${m} хв`, ok: "Усе, що попереду, встигаємо.", warn: n => `Якщо робити все — не вистачить ≈ ${n} хв.`, bad: "Усе головне вже не вміщується.", part: (p, m) => `Частина ${p} — до ${m}-ї хвилини`, partL: p => `Частина ${p}`, skip: "Пропустити:", keep: "Встигнути:",
-      slow: (n, a, b) => `${n} триває ${a} хв, зазвичай ${b}.`, foot: n => `За середнім часом ${n} ваших уроків; похибка — кілька хвилин.`, toast: (n, k) => `⏱ ${n} можна пропустити — щоб устигнути ${k}`, over: "Час уроку минув", wait: "Підказка з'явиться, коли піде час уроку." }
+      slow: (n, a, b) => `${n} триває ${a} хв, зазвичай ${b}.`, foot: n => `За середнім часом ${n} ваших уроків; похибка — кілька хвилин.`, toast: (n, k) => `⏱ ${n} можна пропустити — щоб устигнути ${k}`, lim: (n, m, k) => `⏱ ${n} триває вже ${m} хв — час іти далі${k ? ", щоб устигнути " + k : ""}`, over: "Час уроку минув", wait: "Підказка з'явиться, коли піде час уроку." }
     : { b: "Время урока (видишь только ты)", left: m => `Осталось ${m} мин`, ok: "Всё, что впереди, успеваем.", warn: n => `Если делать всё — не хватит ≈ ${n} мин.`, bad: "Всё главное уже не помещается.", part: (p, m) => `Часть ${p} — до ${m}-й минуты`, partL: p => `Часть ${p}`, skip: "Пропустить:", keep: "Успеть:",
-      slow: (n, a, b) => `${n} идёт ${a} мин, обычно ${b}.`, foot: n => `По среднему времени ${n} ваших уроков; ошибка — несколько минут.`, toast: (n, k) => `⏱ ${n} можно пропустить — чтобы успеть ${k}`, over: "Время урока вышло", wait: "Подсказка появится, когда пойдёт время урока." };
+      slow: (n, a, b) => `${n} идёт ${a} мин, обычно ${b}.`, foot: n => `По среднему времени ${n} ваших уроков; ошибка — несколько минут.`, toast: (n, k) => `⏱ ${n} можно пропустить — чтобы успеть ${k}`, lim: (n, m, k) => `⏱ ${n} идёт уже ${m} мин — пора дальше${k ? ", чтобы успеть " + k : ""}`, over: "Время урока вышло", wait: "Подсказка появится, когда пойдёт время урока." };
 
   let data = null, other = {}, R = null, last = 0, told = new Set(), lastEx = "", ld = {};
   fetch(BASE + "pace.json").then(r => r.ok ? r.json() : null).then(j => { data = j; tick() }).catch(() => { });
@@ -68,13 +71,15 @@
     let pos = all.findIndex(q => q.gi === x.cur()); if (pos < 0) pos = all.findIndex(q => q.part === PART && q.gi > x.cur()); if (pos < 0) return;
     all.forEach(q => { q.spent = L.s[q.part + "|" + q.n] || 0 });
     R = plan({ fam: FAM, data, X: all, pos, left: (c.lm * 6e4 - c.ms) / 6e4, was: L.k }); if (R) { R.ms = c.ms; R.lm = c.lm; L.k = R.keep.map(q => q.n) } save(c); paint();
+    if (R && LIM[g.num] && R.left > END && (L.s[PART + "|" + g.num] || 0) >= LIM[g.num] && !L.d) { L.d = 1; save(c); toast(T().lim(g.num, LIM[g.num], best())) }
     if (R && g.num !== lastEx && Object.keys(other).length === 2) { lastEx = g.num; note(g.num, c) }
   }
+  const best = () => R.keep.filter(q => q.core && !q.now).slice(-3).map(q => q.n).join(", ");
   /* открыли упражнение, которое лучше пропустить, — короткая строка внизу (один раз на упражнение); что посоветовали — в журнал урока */
   function note(n, c) {
     const s = R.skip.find(q => q.now); try { window.parent.sdBox && window.parent.sdBox.on() && window.parent.sdBox.ev({ t: Date.now(), page: location.pathname.split("/").slice(-2).join("/"), ev: "pace", ex: n, left: Math.round(R.left), over: R.over, st: R.st, skip: R.skip.map(q => q.n).slice(0, 20) }) } catch (e) { }
     if (!s || c.ms < 3 * 6e4 || R.over < 3 || R.left <= END || told.has(n)) return; told.add(n);
-    const k = R.keep.filter(q => q.core && !q.now).slice(-3).map(q => q.n).join(", "); if (k) toast(T().toast(n, k));
+    const k = best(); if (k) toast(T().toast(n, k));
   }
   function toast(s) { let t = document.querySelector(".sd-pace-t"); if (!t) { t = document.createElement("div"); t.className = "sd-pace-t"; t.setAttribute("role", "status"); document.body.appendChild(t) }
     t.textContent = s; { const w = t.offsetWidth, h = t.offsetHeight, V = vids(), x = (innerWidth - w) / 2; t.style.top = ([18, innerHeight - h - 18, innerHeight - h - 90].find(y => !hit(x, y, w, h, V)) || 18) + "px" }
@@ -103,6 +108,6 @@
 .sd-pp{margin:9px 0 0}.sd-pp i{font-style:normal;font-weight:600;display:block;margin:0 0 3px}.sd-pp .k{color:#6B7684;margin-top:3px}.sd-pc{display:inline-block;margin:2px 3px 2px 0;padding:2px 7px;border-radius:9px;background:#E6F3EC;color:#1D5B4B;font-weight:600;font-size:14px}.sd-pc.s{background:#EFF2F6;color:#6B7684;text-decoration:line-through}.sd-pc.n{box-shadow:0 0 0 2px #7357F6}.sd-pf{display:block;margin-top:10px;color:#6B7684;font-size:12.5px}
 .sd-pace-t{position:fixed;left:50%;top:18px;translate:-50% -12px;z-index:1201;max-width:min(520px,92vw);padding:9px 16px;border-radius:14px;background:rgba(28,34,56,.92);color:#fff;font:14px/1.4 "Onest",system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .25s,translate .25s}.sd-pace-t.on{opacity:1;translate:-50% 0}`; document.head.appendChild(css);
   setInterval(tick, 5000);
-  window.SdPace = { tool: popShow => ({ ico: "⏱", t: T().b, pace: R ? R.st : "", pv: badge(), fn: rb => { tick(); popShow(rb, html(), 300); place(rb) } }), tick, st: () => R, on: () => isT() };
+  window.SdPace = { tool: popShow => ({ ico: "⏱", t: T().b, pace: R ? R.st : "", pv: badge(), fn: rb => { tick(); popShow(rb, html(), 300); place(rb) } }), tick, st: () => R, _ld: () => ld, on: () => isT() };
   document.dispatchEvent(new CustomEvent("sd:pace"));
 })();
