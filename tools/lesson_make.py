@@ -34,7 +34,10 @@
              quiz r1 | вопрос? | *верный / нет / нет;  pick r2 | вопрос? | ✅ … / ❌ …;  ветки — r2 on0, r2 on1;  write r3 | вопрос? | Uhr | 5; fünf;  end on0 | что рассказать | 📷 … / 💶 …
   3.3        x3_3_1 👨 m | проблема | совет робота | 👎 nein — образец || h: если 👍; … || h: если 👎; …
   3.4        вопрос (в 3-м — [🫖 … / ☕ …]) || k: образец     3.15  📱 ситуация на L1 | слушатель|слушатель|слушатель | опоры; … | опоры; … || k: образец
-  3.6–3.11   sit: ситуация одной строкой (3.11 — тезис);  пункт || k: образец;  loto: a | b | c (две строки);  side: начало фразы. Шкалы 3.10 и ЗА / ПРОТИВ 3.11 ставит скрипт"""
+  3.6–3.11   sit: ситуация одной строкой (3.11 — тезис);  пункт || k: образец;  loto: a | b | c (две строки);  side: начало фразы. Шкалы 3.10 и ЗА / ПРОТИВ 3.11 ставит скрипт
+Starter (--level Starter): тот же формат, короче. words — 7-е поле «как читать»;  == phrases — фраза | перевод | скажу или услышу | номера упражнений (4 строки);
+  1.9 — первой строкой образец «0. 🛋️ Предложение. — Вопрос? — Ответ.»;  строки 2.0 — дословно из чата 1.5;  1.10 — всегда перевод;  3.0 — 2 фразы и звук;
+  перевод под репликой 3.1, 3.3 (tr: проблема || tr: совет) и под пунктом 3.6–3.11 (и после sit: у 3.11) — || tr: …"""
 import argparse, base64, glob, html, json, os, random, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..")
@@ -50,8 +53,14 @@ E = lambda s: html.escape(s, quote=False)
 FREE = {1: "3.6", 2: "3.10", 3: "3.7", 4: "3.11", 5: "3.9", 0: "3.8"}
 
 
-def need(n):
+ST = lambda lv_: str(lv_ or "").lower().startswith("st")                           # Starter: тот же сценарий, но короче — нет 1.2, 1.3, 1.6, 1.11, 2.3; пунктов до 4 (REGELN, раздел 3)
+
+
+def need(n, level=""):
     odd = n % 2 == 1
+    if ST(level):
+        return [["1.0", "П", "1.1", "1.9", "1.5", "1.7", "1.12"], ["1.10", "2.0", "📌", "2.1", "2.4", "2.5", "2.6", "2.8", "2.12", "2.13"],
+                ["3.0", "3.2" if odd else "3.1"] + (["3.3", "3.4"] if odd else ["3.15"]) + ["3.5", FREE[n % 6] if n % 6 else "3.6", "3.14"]]
     return [["1.0", "П", "1.1", "1.2", "1.9", "1.3", "1.11", "1.5", "1.6", "1.7", "1.12"],
             ["1.10", "2.0", "📌", "2.1", "2.4" if odd else "2.3", "2.5", "2.6", "2.8", "2.12", "2.13"],
             ["3.0", "3.2" if odd else "3.1"] + (["3.3", "3.4"] if odd else ["3.15"]) + ["3.5", FREE[n % 6], "3.14"]]
@@ -103,7 +112,7 @@ def show(num, b, key):
         i = iter(range(99)); f = lambda m: "{" + ans(next(i)).split("  ||")[0] + "|" + m.group(1) + "}"
         return [plain(re.sub(r'<span class="sn">.*?</span>\s*<span class="hint">\(([^<]*)\)</span>\s*<span class="gap"></span>', f, p)) for p in re.findall(r"<p>(.*?)</p>", b[b.find('class="reading"'):], re.S)]
     out = []
-    for at, p in re.findall(r'<p\b([^>]*)>((?:(?!</p>).)*?<span class="n">.*?)</p>', b, re.S):
+    for at, p in items(b):
         d = "  ".join(f"{k}={html.unescape(v)}" for k, v in re.findall(r'data-(\w+)="([^"]*)"', at)); i = len(out)
         out.append(plain(p.replace("</span>", "</span> ")).replace(f"{i + 1}.", "", 1).strip() + (f"  «{d}»" if d else "") + (f"  => {ans(i)}" if ans(i) else ""))
     x = re.search(r'class="box bank"[^>]*>(.*?)</div>', b, re.S)
@@ -114,12 +123,16 @@ L1TEXT = {"П", "1.3", "1.10", "2.0", "2.8", "3.5", "3.15"}                     
 AUD = {"1.7", "1.8", "2.12", "2.13", "3.0", "3.1", "3.2", "3.3"}                     # запись, сцена по шагам: брать целиком (keep) или пунктами (=1)
 
 
-def items(b): return re.findall(r'<p\b([^>]*)>((?:(?!</p>).)*?<span class="n">.*?)</p>', b, re.S)
+def items(b): return [z for z in re.findall(r'<p\b([^>]*)>((?:(?!</p>).)*?<span class="n">.*?)</p>', b, re.S) if '<span class="n">0.</span>' not in z[1]]
+
+
+def sample(b):                                                                      # образец «0.» (1.9 у Starter)
+    m = re.search(r'<p\b[^>]*><span class="n">0\.</span>(.*?)</p>', b, re.S); return ["0. " + plain(m[1].replace("</span>", "</span> ", 1))] if m else []
 
 
 def fmt(num, b, key):
     """упражнение готового урока → строки формата lesson.txt; None — так не записать, тогда показать через show()"""
-    A = (key or {}).get("a", []); out = []
+    A = (key or {}).get("a", []); out = sample(b) if num == "1.9" else []
     if num in ("1.2", "2.6"): return [z for z in show(num, b, key) if " | " in z or z.startswith("- ")]
     if num in ("1.3", "📌"): return show(num, b, key)
     if num in AUD or not A: return None
@@ -148,6 +161,10 @@ def fmt(num, b, key):
             w = re.search(r'<span class="put">(.*?)</span>\s*→', h)
             if not w or a[:1] not in sl: return None
             t = re.sub("[" + sl + "]", lambda m: "^*" if m[0] == a[0] else "^", plain(h[w.end():])); out.append(f"{plain(w[1])} -> {t}{tail}"); continue
+        if num in FREE.values():
+            m = re.search(r'(?:<br\s*/?>)?\s*<span class="hint">(.*?)</span>', h, re.S)
+            if m: h = h.replace(m[0], ""); tail += " || tr: " + plain(m[1])
+            h = re.sub(r"<br\s*/?>(?:Lehrer|Teacher|Викладач|Преподаватель): .*$", "", h, flags=re.S)
         t = plain(re.sub(r'(<span class="(?:fx-src|emo)">.*?)</span>', r"\1 </span>", h, flags=re.S)).replace(" ⏎ ▲", " ▲").replace("\x05", "<<").replace("\x06", ">>").strip(" ⏎")
         if num == "2.5":
             q = [z.strip() for z in t.split(" / ")]; rj = lambda z: re.sub(r"[ ,.!?]", "", z).lower()
@@ -167,7 +184,7 @@ def fmt(num, b, key):
             v = [z.strip() for z in m[1].split(" / ")]
             if a not in v: return None
             t = t[:m.start()] + "[" + " / ".join("*" + z if z == a else z for z in v) + "]" + t[m.end():]
-        elif num in ("3.4", "3.6", "3.7", "3.8", "3.9", "3.10", "3.11"): out.append(f"{t} || k: {a}" + "".join(" / " + z for z in k.get("alt", []))); continue
+        elif num in ("3.4", "3.6", "3.7", "3.8", "3.9", "3.10", "3.11"): out.append(f"{t} || k: {a}" + "".join(" / " + z for z in k.get("alt", [])) + ("" if num == "3.4" else "".join(re.findall(r" \|\| tr: .*$", tail)))); continue
         out.append(t + tail)
     x = re.search(r'class="box bank"[^>]*>(.*?)</div>', b, re.S)
     if num == "1.5" and x:
@@ -184,16 +201,18 @@ def lint(path, level):
 
 def extra(n, b, level):
     """правила последних правок, которых не видит ex_lint.py: старое упражнение выглядит чистым, а по-новому так уже не пишут"""
-    c = len(re.findall(r'<span class="n">\d+\.</span>', b)); r = []
+    c = len(re.findall(r'<span class="n">[1-9]\d*\.</span>', b)); r = []; st = ST(level)
     if n in ("1.7", "2.12") and 'class="hl' not in b: r.append("аудирование на смысл, а не «какое слово ты услышал»: одна запись на п. 1–2, верный ответ другими словами (№15), сцена по шагам (REGELN 6)")
-    if n == "2.13" and len(set(re.findall(r'data-au="([^"]+)"', b))) > 1: r.append("нужна одна длинная запись (A1–A2 60–110 слов, B1+ 130–220) и 4 вопроса (REGELN 5)")
+    if n == "2.13" and len(set(re.findall(r'data-au="([^"]+)"', b))) > 1: r.append("нужна одна запись на все вопросы (Starter 25–35 слов, 3 вопроса)" if st else "нужна одна длинная запись (A1–A2 60–110 слов, B1+ 130–220) и 4 вопроса (REGELN 5)")
     if n == "3.3" and 'class="hl' not in b: r.append("сцена по шагам «робот-советчик», 2 пункта вместо 3 (REGELN 5 и 6)")
-    if n == "2.13" and c < 4: r.append("4 вопроса к одной длинной записи, сейчас меньше (REGELN 5)")
+    if n == "2.13" and c < 4 and not st: r.append("4 вопроса к одной длинной записи, сейчас меньше (REGELN 5)")
     if n == "3.3" and 'class="hl' in b and ("🤖" not in b or c != 2): r.append("«робот-советчик»: проблема → совет робота → 👍 / 👎 → свой совет; 2 пункта (REGELN 6)")
     if n == "3.5" and 'class="gap l"' not in b: r.append("3 предложения на языке ученика — перевод вслух, а не выбор обращения")
     if n == "3.2" and "fx-rolle" not in b: r.append("ролевая карточка — пьеса по шагам (REGELN 6)")
-    if n == "2.6" and c != 6: r.append("6 начал и 8 концов одной формы, одна ситуация; два лишних — близнецы верных (REGELN 2)")
+    if n == "2.6" and st and "data-scene" not in b and c != 4: r.append("4 начала и 5 концов: лишний — близнец верного (REGELN 2 и 3)")
+    if n == "2.6" and c != 6 and not st: r.append("6 начал и 8 концов одной формы, одна ситуация; два лишних — близнецы верных (REGELN 2)")
     if n in ("2.8", "2.4", "2.5") and "data-scene" not in b: r.append("одна история или одно сообщение вместо отдельных фраз, у div.it — data-scene (№16, №19)")
+    if st and n == "1.12" and c != 1: r.append("одно слово")
     if n == "1.2" and len({z.strip().split()[-1][-2:] in ("en", "rn", "ln") for z in re.findall(r'<span class="n">[a-h]\.</span>(.*?)</div>', b)}) > 1: r.append("правые части разного вида: ответ виден без смысла (REGELN 2)")
     if n == "1.11" and level[:1] in "BC" and c < 4: r.append("с B1 — четвёртый пункт: пересказ в трёх предложениях")
     if n == "3.4" and re.search(r"→|⚠️ \+|❓", b): r.append("вопрос — целым предложением на изучаемом языке, без ребусов из эмодзи (24.12)")
@@ -211,7 +230,7 @@ def pick(x):
         d = os.path.dirname(mp); s = os.path.basename(d); M = json.load(open(mp, encoding="utf-8"))
         if M.get("review") or norm(topic(M.get("title"))) != want or s in seen or not s.startswith(x.tl[:2]): continue
         if lv(M) in RANK: C.append((abs(RANK[lv(M)] - RANK[x.level]), s, d, M))
-    ND = need(x.lesson); flat = [n for p in ND for n in p]; best = []
+    ND = need(x.lesson, x.level); flat = [n for p in ND for n in p]; best = []
     for dist, s, d, M in C:
         L, B, K = {}, {}, {}
         for p in ("part1.html", "part2.html", "part3.html"):
@@ -229,10 +248,11 @@ def pick(x):
                 for p in re.findall(r"<p\b[^>]*>((?:(?!</p>).)*?<span class=\"n\">.*?)</p>", b, re.S): old[plain(p)] = (q, n)
     os.makedirs(x.out, exist_ok=True); W = open(os.path.join(x.out, "lesson.txt"), "w", encoding="utf-8"); P = lambda t="": W.write(t + "\n"); cnt = {"✅": [], "✏️": [], "🆕": []}
     P(f"# источник: {s} · {lv(M)} · язык {M.get('lang')} · другие: {', '.join(z[2] for z in best[1:]) or 'нет'}" if s else "# готового урока на эту тему нет: всё пишется заново (формат — lesson_make.py format)")
-    P(f"# урок: {x.level} · номер {x.lesson} · язык ученика {x.l1} · 1.6 — {KIND16[x.lesson % 3]}")
+    P(f"# урок: {x.level} · номер {x.lesson} · язык ученика {x.l1} · " + ("размер Starter" if ST(x.level) else f"1.6 — {KIND16[x.lesson % 3]}"))
     if s: P("# уровень другой: длину фраз, формы и слова проверить по уровню ученика" if dist else "# уровень тот же")
-    P("\n== words"); s or P("! написать: 15 слов коллажа и 8 второго яруса («+»)"); cl = lambda z: re.sub(r"\s*/[^/]*/|\s*\([^)]*\)| \+ .*", "", z).strip(); w2 = {cl(w["w"]): w for w in M.get("words2", [])}
+    P("\n== words"); s or P("! написать: 10 слов коллажа и 4 второго яруса («+»), седьмым полем — как читать" if ST(x.level) else "! написать: 15 слов коллажа и 8 второго яруса («+»)"); cl = lambda z: re.sub(r"\s*/[^/]*/|\s*\([^)]*\)| \+ .*", "", z).strip(); w2 = {cl(w["w"]): w for w in M.get("words2", [])}
     for w in M.get("words", []): q = w2.get(cl(w["w"])) or {M.get("lang"): w.get("tr", "")}; P(f"{'+ ' if w.get('k') == 's' else ''}{cl(w['w'])} | {w.get('f') or ' '.join(re.findall(r'/[^/]+/|[(][^)]*[)]', w['w']))} | {q.get('uk', '')} | {q.get('ru', '')} | {w.get('ex', '')} | {w.get('ext', '') if M.get('lang') == x.l1 else '—'}")
+    if ST(x.level): P("\n== phrases"); P("! 4 фразы темы: фраза | перевод | скажу или услышу | номера упражнений")
     for pi, part in enumerate(ND, 1):
         P(f"\n######## ЧАСТЬ {pi}")
         for n in part:
@@ -270,10 +290,10 @@ def pick(x):
     for i, m in enumerate(re.finditer(r'src="data:image/(\w+);base64,([^"]+)"', B.get("1.10", "")), 1): open(os.path.join(x.out, f"cell{i}.{m.group(1)}"), "wb").write(base64.b64decode(m.group(2)))
     last = max((q for q in seen if os.path.exists(os.path.join(ROOT, "lessons", q, "meta.json"))), key=lambda q: int((re.search(r"_U(\d+)", q) or [0, 0])[1]), default="")
     if last:                                                                       # прошлый урок ученика: слова и картинки без подписей — для 1.10 (п. 5–6), 1.9 (п. 4), П
-        m = re.search(r'class="collage"[^>]*src="data:image/(\w+);base64,([^"]+)"', open(os.path.join(ROOT, "lessons", last, "part1.html"), encoding="utf-8").read()); W1 = json.load(open(os.path.join(ROOT, "lessons", last, "meta.json"), encoding="utf-8")).get("words2", [])
+        m = re.search(r'class="collage"[^>]*src="data:image/(\w+);base64,([^"]+)"', open(os.path.join(ROOT, "lessons", last, "part1.html"), encoding="utf-8").read()); LM = json.load(open(os.path.join(ROOT, "lessons", last, "meta.json"), encoding="utf-8")); W1 = LM.get("words2", [])
         cc = [f for g in ("/root/.claude/skills/synced/*", os.path.expanduser("~/.claude/skills/**")) for f in glob.glob(g + "/homework-test-builder/hw_scripts/collage_cells.py", recursive=True)]
         if m and cc:
-            c = os.path.join(x.out, "prev." + m.group(1)); open(c, "wb").write(base64.b64decode(m.group(2))); subprocess.run([sys.executable, cc[0], c, "--out", os.path.join(x.out, "prev"), "--grid", "3x5"], capture_output=True)
+            c = os.path.join(x.out, "prev." + m.group(1)); open(c, "wb").write(base64.b64decode(m.group(2))); subprocess.run([sys.executable, cc[0], c, "--out", os.path.join(x.out, "prev"), "--grid", "2x5" if ST(lv(LM)) else "3x5"], capture_output=True)
         open(os.path.join(x.out, "prev.txt"), "w", encoding="utf-8").write(f"# прошлый урок ученика: {last}; картинка слова N — prev/cellNN.jpg (все сразу — prev/check.jpg)\n" + "\n".join(f"{i}. {w['w']} | {w.get(x.l1, '')}" for i, w in enumerate(W1, 1)) + "\n")
     json.dump({"src": s, "theme": topic(M.get("title")) if s else x.theme, "level": x.level, "l1": x.l1, "tl": x.tl, "lesson": x.lesson, "words": M.get("words"), "words2": M.get("words2")}, open(os.path.join(x.out, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False)
     print(f"Источник: {s} ({lv(M)}, {'тот же уровень' if not dist else 'другой уровень'})" if s else "Готового урока на эту тему нет: всё 🆕"); [print(f"  {k} {len(v)}: {', '.join(v)}") for k, v in cnt.items()]; print("→", os.path.join(x.out, "lesson.txt")); return 0
@@ -362,14 +382,46 @@ T = {"ru": {"1.0": ("🎯", "★", "Сегодня я смогу", "Прочит
  "dict": ("Словник колажу", "Словник другого ярусу", "| Слово | Переклад | Приклад | Переклад прикладу |"),
  "tip": ["вчи дієслово разом з іменником", "вчи слова парами", "знайди слову протилежне", "повісь слово на річ удома", "намалюй до слова маленький малюнок", "вигадай підказку за першою буквою", "покажи слово рухом", "уяви місце й назви все, що в ньому є", "шукай короткі слова всередині довгого", "скажи слово вголос тричі за день"],
  "sec": {"П": "🔁 Повторення", "1.1": "📚 Введення лексики", "1.5": "✍️ Відпрацювання слів", "1.7": "🎧 На слух", "1.10": "🧠 Згадай слова", "2.0": "🔎 Як це працює", "📌": "📌 Правило уроку", "2.1": "🧩 Граматика", "2.12": "🎧 На слух", "3.0": "💬 Говоріння за опорами", "3.5": "🔁 Переклад", "free": "🗣️ Вільне мовлення"}}}
+TS = {"ru": {"П": (0, 0, 0, "Переведи на немецкий — по одному предложению. Здесь слова и правила прошлых уроков."),
+ "1.1": (0, 0, 0, "Прочитай каждое слово вслух и скажи, что это."),
+ "1.5": (0, 0, 0, "Перетащи слово в пропуск и прочитай переписку вслух. Если нужно, измени слово. Одно слово лишнее."),
+ "1.12": (0, 0, "Моё слово", "Выбери одно слово урока, впиши его и нажми «🧺 В Кошик». Совет: {} — так оно запомнится быстрее."),
+ "1.10": (0, 0, 0, "Посмотри на картинку и перевод. Впиши слово вместе с der, die или das и прочитай предложение вслух. Последняя картинка — из прошлого урока."),
+ "2.0": (0, 0, "Найди форму", "Прочитай строку из переписки, найди ответ прямо в ней и нажми его."),
+ "2.5": (0, 0, 0, "Собери четыре шага истории — каждое предложение целиком. Начни с большой буквы и поставь точку."),
+ "2.6": (0, 0, 0, "Соедини начало слева с концом справа — подходит только один конец. Один конец лишний."),
+ "2.8": (0, 0, 0, "Переведи записку на немецкий — по одному предложению. Осторожно: дословный перевод здесь не работает."),
+ "3.6": (0, 0, "Про меня", "Закончи фразы о себе и добавь ещё одно предложение. Используй слова из лото — заполни ряд."),
+ "3.7": (0, 0, 0, "Скажи голосовое сообщение на 20–30 секунд по пунктам. Используй слова из лото — заполни ряд."),
+ "3.9": (0, 0, 0, "Расскажи о себе по вопросам, по 2 коротких предложения. Используй слова из лото — заполни ряд."),
+ "3.10": (0, 0, 0, "Угадай оценку преподавателя, потом поставь свою (1 — совсем нет, 5 — полностью да) и коротко скажи почему."),
+ "3.11": (0, 0, 0, "Выбери сторону. Скажи два аргумента и пример о себе — короткими фразами.")},
+"uk": {"П": (0, 0, 0, "Переклади німецькою — по одному реченню. Тут слова й правила минулих уроків."),
+ "1.1": (0, 0, 0, "Прочитай кожне слово вголос і скажи, що це."),
+ "1.5": (0, 0, 0, "Перетягни слово в пропуск і прочитай листування вголос. Якщо треба, зміни слово. Одне слово зайве."),
+ "1.12": (0, 0, "Моє слово", "Вибери одне слово уроку, впиши його й натисни «🧺 У Кошик». Порада: {} — так воно запам’ятається швидше."),
+ "1.10": (0, 0, 0, "Подивись на картинку й переклад. Впиши слово разом із der, die або das і прочитай речення вголос. Остання картинка — з минулого уроку."),
+ "2.0": (0, 0, "Знайди форму", "Прочитай рядок із листування, знайди відповідь прямо в ньому й натисни її."),
+ "2.5": (0, 0, 0, "Збери чотири кроки історії — кожне речення повністю. Почни з великої літери й постав крапку."),
+ "2.6": (0, 0, 0, "З’єднай початок зліва з кінцем справа — підходить лише один. Один кінець зайвий."),
+ "2.8": (0, 0, 0, "Переклади записку німецькою — по одному реченню. Обережно: дослівний переклад тут не працює."),
+ "3.6": (0, 0, "Про мене", "Закінчи фрази про себе й додай ще одне речення. Використай слова з лото — заповни ряд."),
+ "3.7": (0, 0, 0, "Скажи голосове повідомлення на 20–30 секунд за пунктами. Використай слова з лото — заповни ряд."),
+ "3.9": (0, 0, 0, "Розкажи про себе за запитаннями, по 2 короткі речення. Використай слова з лото — заповни ряд."),
+ "3.10": (0, 0, 0, "Вгадай оцінку викладача, потім постав свою (1 — зовсім ні, 5 — цілком так) і коротко скажи чому."),
+ "3.11": (0, 0, 0, "Вибери сторону. Скажи два аргументи й приклад про себе — короткими фразами.")}}
+PHR = {"ru": ("Фразы темы", "| Фраза | Перевод | Скажу / услышу | Где в уроке |", "Как читать"), "uk": ("Фрази теми", "| Фраза | Переклад | Скажу / почую | Де в уроці |", "Як читати")}
 EN = [("на немецкий", "на английский"), ("по-немецки", "по-английски"), ("німецькою", "англійською"), ("слово вместе с der, die или das", "слово по-английски (где нужно — с a, an или the)"), ("слово разом із der, die або das", "слово англійською (де треба — з a, an або the)")]
 W = {"de": {"aim": "😎 klar! / 🙂 fast / 🌱 noch nicht", "tip": "Ist der Tipp gut?", "yn": ("ja", "nein"), "und": "Und du?", "t": "Lehrer", "i": "Ich", "you": "Du", "pro": "👍 dafür / 👎 dagegen", "q": ("„", "“")},
      "en": {"aim": "😎 sure! / 🙂 almost / 🌱 not yet", "tip": "Is the tip good?", "yn": ("yes", "no"), "und": "And you?", "t": "Teacher", "i": "Me", "you": "You", "pro": "👍 for / 👎 against", "q": ("“", "”")}}
 QT = re.compile(r"[„“](.*?)[“”]")
 
 
-def titles(l1, tl):
+def titles(l1, tl, level=""):
     t = json.loads(json.dumps(T.get(l1, T["uk"])))
+    if ST(level):
+        for n, v in TS.get(l1, TS["uk"]).items(): t[n] = [b or a for a, b in zip(t[n], v)]
+        t["1.10d"] = t["1.10"]                                                       # новичку — всегда перевод, а не объяснение
     if tl == "en":
         s = json.dumps(t, ensure_ascii=False)
         for a, b in EN: s = s.replace(a, b)
@@ -379,7 +431,7 @@ def titles(l1, tl):
 
 class Mk:
     def __init__(s, d):
-        s.d = d; s.M = json.load(open(os.path.join(d, "meta.json"), encoding="utf-8")); s.t = titles(s.M["l1"], s.M["tl"]); s.w = W.get(s.M["tl"], W["de"]); s.R = random.Random(f"{s.M['theme']}|{s.M['lesson']}|{s.M['level']}")
+        s.d = d; s.M = json.load(open(os.path.join(d, "meta.json"), encoding="utf-8")); s.t = titles(s.M["l1"], s.M["tl"], s.M["level"]); s.st = ST(s.M["level"]); s.w = W.get(s.M["tl"], W["de"]); s.R = random.Random(f"{s.M['theme']}|{s.M['lesson']}|{s.M['level']}")
         s.key = {1: [], 2: [], 3: []}; s.au = {1: [], 2: [], 3: []}; s.warn = []; s.colloc = []
         s.words = []; s.ex = []; cur = None
         for line in open(os.path.join(d, "lesson.txt"), encoding="utf-8"):
@@ -393,13 +445,15 @@ class Mk:
             if "| keep" in e.get("h", ""): e["o"]["keep"] = "1"
         for e in [e for e in s.ex if e["n"] == "words"]:
             for z in e["L"]:
-                q = [y.strip() for y in z.lstrip("+ ").split("|")] + [""] * 6; s.words.append({"w": q[0], "f": q[1], "uk": q[2], "ru": q[3], "ex": q[4], "ext": q[5], "k": "s" if z.startswith("+") else "c"})
+                q = [y.strip() for y in z.lstrip("+ ").split("|")] + [""] * 7; s.words.append({"r": q[6], "w": q[0], "f": q[1], "uk": q[2], "ru": q[3], "ex": q[4], "ext": q[5], "k": "s" if z.startswith("+") else "c"})
+
+        s.phr = [[y.strip() for y in z.split("|")] for e in s.ex if e["n"] == "phrases" for z in e["L"]]
 
     # --- мелочи
     def f(s, line):
         p = [z.strip() for z in line.split(" || ")]; o = {}
         for z in p[1:]:
-            m = re.match(r"(also|why|re|h|x|s|k|i): ?(.*)$", z, re.S)
+            m = re.match(r"(also|why|re|tr|h|x|s|k|i): ?(.*)$", z, re.S)
             if m: o.setdefault(m.group(1), []).append(m.group(2))
             else: o.setdefault("_", []).append(z)
         return p[0], o
@@ -488,7 +542,7 @@ class Mk:
             hd, ti = s.wrap(n, "", o); h2 = re.search(r"<h2>.*?</h2>", hd, re.S)[0]; ta = re.search(r'<p class="task">.*?</p>', hd, re.S)[0]
             b = re.sub(r"<h2.*?</h2>", lambda m: h2, b, count=1, flags=re.S); b = re.sub(r'<p class="task">.*?</p>', lambda m: ta, b, count=1, flags=re.S)
         s.adopt(part, n, b); z = [s.tail(a["a"], {"also": [" / ".join(a["alt"])] if a.get("alt") else [], "why": [a["n"]] if a.get("n") else []}) for a in k["a"]]
-        if n == "1.3": s.text = plain(re.sub(r'<span class="gap"></span>', lambda m, it=iter(a["a"] for a in k["a"]): next(it), re.sub(r'<span class="(?:sn|hint)">.*?</span>', "", b)))
+        if n == "1.3" or (s.st and n == "1.5"): s.text = plain(re.sub(r'<span class="gap"></span>', lambda m, it=iter(a["a"] for a in k["a"]): next(it), re.sub(r'<span class="(?:sn|hint|who|n)">.*?</span>', "", b)))
         if 'class="match"' in b: s.key[part].append(f"▶ **{n} {ti} — {s.t['key']}**\n" + (k["a"][0]["a"] if k.get("m") == "text" else ", ".join(f"{i}{a['a']}" for i, a in enumerate(k["a"], 1)) + ".") + "\n")
         else: s.keyadd(part, n, re.sub(r" — (образцы|зразки|ключ)$", "", ti), [f"{i}. {v}" for i, v in enumerate(z, 1)], k.get("m") == "open")
         return b
@@ -534,7 +588,7 @@ class Mk:
             P = [re.split(r" \| ", s.f(z)[0]) for z in L if not z.startswith("- ")]; X = [s.f(z[2:]) for z in L if z.startswith("- ")]; right = [p[1] for p in P] + [z[0] for z in X]; ix = list(range(len(right)))
             for _ in range(900):
                 s.R.shuffle(ix)
-                if all(ix[k] != k for k in range(len(P))) and all(abs(ix.index(k) - ix.index(k + 1)) > 1 for k in range(len(P) - 1)): break
+                if all(ix[k] != k for k in range(len(P))) and all(abs(ix.index(k) - ix.index(k + 1)) > 1 for k in range(len(P) - 1)) and not (s.st and X and ix[-1] >= len(P)): break
             ab = "abcdefghijkl"; pos = {v: ab[k] for k, v in enumerate(ix)}; c = []
             for k in range(len(right)):
                 if k < len(P):
@@ -563,6 +617,7 @@ class Mk:
             for i, z in enumerate([z for z in L if not z.startswith("+ ")], 1):
                 t, oo = s.f(z); w, q = t.split(": ", 1); who += [w] * (w not in who); h, a = s.gaps(q); bank.append(a[0][-1]); ks.append(f"{i}. " + s.tail(a[0][0], oo))
                 ps.append(f'<p class="fx-msg{" fx-me" if who.index(w) else ""}">{N(i)}<span class="who">{E(w)}</span>{h}</p>')
+            if s.st: s.text = " ".join(re.sub(r"<<[^|]*\|(.*?)>>", r"\1", re.sub(r"\{([^{}<]+)(?:<[^{}]*)?\}", r"\1", s.f(z)[0].split(": ", 1)[1])) for z in L if not z.startswith("+ "))
             bank.sort(key=lambda z: norm(re.sub(r"^(der|die|das|sich) ", "", z)))
             b, ti = s.wrap(n, s.it(ps, o), o, side=f'<div class="box bank"><p>{" · ".join(E(z) for z in bank)}</p></div>'); s.keyadd(part, n, ti, ks); return b
         if n == "1.6" and L[0].startswith("mail: "):
@@ -580,7 +635,8 @@ class Mk:
             for i, z in enumerate(L, 1): t, oo = s.f(z); h, a = s.gaps(t); ps.append(f'<p class="fx-step">{N(i)}{h}</p>'); ks.append(f"{i}. " + s.tail(a[0][0], oo))
             b, ti = s.wrap(n, s.it(ps, o), o); s.keyadd(part, n, ti, ks); return b
         if n == "1.9":
-            ps, ks = [], []
+            ps, ks = [], []; sm = [re.match(r"^0\. ([^\w\s]+)\s*(.*)$", z) for z in L if z.startswith("0. ")]; L = [z for z in L if not z.startswith("0. ")]
+            ps += [f'<p><span class="n">0.</span><span class="emo">{m[1]}</span>{E(m[2])}</p>' for m in sm if m]
             for i, z in enumerate(L, 1):
                 if re.fullmatch(r"=\d", z):                                         # «=2» — пункт 2 готового урока как есть
                     B, K = s.src(); at, body = re.findall(r'<p class="fx-say"([^>]*)>(.*?)</p>', B[n], re.S)[int(z[1]) - 1]; q = re.sub(r"^\d\.", "", plain(body))
@@ -589,7 +645,7 @@ class Mk:
                 ps.append(f'<p class="fx-say" data-steps="{st}">{N(i)}<span class="emo">{m.group(1)}</span>{E(m.group(2))}</p>'); ks.append(f"{i}. {oo['k'][0]}")
             b, ti = s.wrap(n, s.it(ps, o), o); s.keyadd(part, n, ti, ks, True); return b
         if n == "1.12":
-            b, ti = s.wrap(n, s.it([f'<p class="fx-own" data-tl="{s.M["tl"]}">{N(i)}⭐ <span class="gap"></span></p>' for i in (1, 2)], o), o); s.key[part].append(f"▶ **{n} {ti}** — {s.t['nokey']}\n"); return b
+            b, ti = s.wrap(n, s.it([f'<p class="fx-own" data-tl="{s.M["tl"]}">{N(i)}⭐ <span class="gap"></span></p>' for i in ((1,) if s.st else (1, 2))], o), o); s.key[part].append(f"▶ **{n} {ti}** — {s.t['nokey']}\n"); return b
         if n in ("1.7", "2.12", "2.13", "1.8"):
             A = {}; Q = []; ps, ks = [], []
             for z in L:
@@ -620,7 +676,7 @@ class Mk:
             P = s.pos(L); ps, ks = [], []
             for i, z in enumerate(L, 1):
                 t, oo = s.f(z); t, a, _ = s.choice(t, P[i - 1]); m = re.match(r"^([„“].*?[“”])\s*(.*)$", t) if n == "2.0" else None; h, g = s.gaps(m.group(2) if m else t)
-                if m and m.group(1).strip("„“” ") not in s.text: s.warn.append(f"2.0 п. {i}: строки нет в Тексте 1.3 дословно")
+                if m and m.group(1).strip("„“” ") not in s.text: s.warn.append(f"2.0 п. {i}: строки нет в {'чате 1.5' if s.st else 'Тексте 1.3'} дословно")
                 ps.append(f'<p class="{"fx-find" if n == "2.0" else "fx-step"}">{N(i)}' + (f'<span class="fx-src">{E(m.group(1))}</span>' if m else "") + h + "</p>"); ks.append(f"{i}. " + s.tail(a + (" · " + g[0][0] if g else ""), oo))
             b, ti = s.wrap(n, s.it(ps, o), o); s.keyadd(part, n, ti, ks); return b
         if n == "2.4":
@@ -671,7 +727,7 @@ class Mk:
             ps, ks = [], []
             for i, z in enumerate(L, 1):
                 t, oo = s.f(z); au, li, q = [y.strip() for y in t.split(" | ", 2)]; aid, ic, sp, *rx = au.split(); s.au[part].append({"id": aid, "lines": [{"sp": sp, "t": li}]}); op = q[q.rindex("["):]; q = q[:q.rindex("[")].strip(); A_, Z_ = s.w["q"]
-                ps.append(f'<p class="hl fx-say" data-h="{html.escape("|".join(oo["h"]))}">{N(i)}<span class="hl-r"><span class="au" data-au="{aid}"></span><span class="hl-v">{ic}</span><span class="hl-b">{A_}{E(li)}{Z_}</span></span><span class="hl-r"><span class="hl-x" data-a="{ic}" ' + " ".join(f'data-r{j}="{(rx or ["🙂"])[0]}"' for j in (1, 2, 3)) + f'></span><span class="hl-t">{E(q)}</span></span>{E(op)}</p>'); ks.append(f"{i}. {oo['k'][0]}")
+                ps.append(f'<p class="hl fx-say" data-h="{html.escape("|".join(oo["h"]))}">{N(i)}<span class="hl-r"><span class="au" data-au="{aid}"></span><span class="hl-v">{ic}</span><span class="hl-b">{A_}{E(li)}{Z_}{"<i>" + E(oo["tr"][0]) + "</i>" if oo.get("tr") else ""}</span></span><span class="hl-r"><span class="hl-x" data-a="{ic}" ' + " ".join(f'data-r{j}="{(rx or ["🙂"])[0]}"' for j in (1, 2, 3)) + f'></span><span class="hl-t">{E(q)}</span></span>{E(op)}</p>'); ks.append(f"{i}. {oo['k'][0]}")
             b, ti = s.wrap(n, s.it(ps, o), o); s.keyadd(part, n, ti, ks, True); return b
         if n == "3.15":
             ps, ks = [], []; w0 = ""
@@ -679,12 +735,12 @@ class Mk:
             for i, z in enumerate(L, 1):
                 t, oo = s.f(z); m = re.match(r"^(\S+)\s+(.*?) \| (.+?\|.+?\|.+?) \| (.+?) \| (.+)$", t); em, si, who, o1, o2 = m.groups()
                 sp.append(f'<span class="fx-tk" data-w="{html.escape(who)}" data-o="{html.escape(o1 + "|" + o2)}"><span class="emo">{em}</span>{E(si)}</span>'); ks.append(f"{i}. {oo['k'][0]}")
-            b, ti = s.wrap(n, s.it([f'<p class="fx-takes" data-s="30,30,45">{N(1)}' + "\n".join(sp) + "</p>"], o), o); s.keyadd(part, n, ti, ["1. " + " / ".join(k[3:] for k in ks)], True); return b
+            b, ti = s.wrap(n, s.it([f'<p class="fx-takes" data-s="{"20,20,30" if s.st else "30,30,45"}">{N(1)}' + "\n".join(sp) + "</p>"], o), o); s.keyadd(part, n, ti, ["1. " + " / ".join(k[3:] for k in ks)], True); return b
         if n == "3.3":
             ps, ks = [], []
             for i, z in enumerate(L, 1):
-                t, oo = s.f(z); au, pr, tip, ans = [y.strip() for y in t.split(" | ")]; aid, ic, sp = au.split(); s.au[part].append({"id": aid, "lines": [{"sp": sp, "t": pr}, {"sp": "m2" if sp[0] == "f" else "f2", "t": tip}]}); good = ans.startswith("👍")
-                ps.append(f'<p class="hl fx-say" data-h="{html.escape("|".join(oo["h"]))}">{N(i)}<span class="hl-r"><span class="au" data-au="{aid}"></span><span class="hl-v">{ic}</span><span class="hl-b">{s.w["q"][0]}{E(pr)}{s.w["q"][1]}</span></span><span class="hl-r"><span class="hl-x" data-a="🤖" data-r1="{"😎" if good else "🤯"}" data-r2="{"🤨" if good else "😎"}"></span><span class="hl-b">{s.w["q"][0]}{s.rich(tip)}{s.w["q"][1]}</span></span><span class="hl-r"><span class="hl-t">{s.w["tip"]}</span></span>[👍 {s.w["yn"][0]} / 👎 {s.w["yn"][1]}]</p>'); ks.append(f"{i}. {ans}")
+                t, oo = s.f(z); au, pr, tip, ans = [y.strip() for y in t.split(" | ")]; aid, ic, sp = au.split(); s.au[part].append({"id": aid, "lines": [{"sp": sp, "t": pr}, {"sp": "m2" if sp[0] == "f" else "f2", "t": tip}]}); good = ans.startswith("👍"); tr = [f"<i>{E(y)}</i>" for y in oo.get("tr", [])] + ["", ""]
+                ps.append(f'<p class="hl fx-say" data-h="{html.escape("|".join(oo["h"]))}">{N(i)}<span class="hl-r"><span class="au" data-au="{aid}"></span><span class="hl-v">{ic}</span><span class="hl-b">{s.w["q"][0]}{E(pr)}{s.w["q"][1]}{tr[0]}</span></span><span class="hl-r"><span class="hl-x" data-a="🤖" data-r1="{"😎" if good else "🤯"}" data-r2="{"🤨" if good else "😎"}"></span><span class="hl-b">{s.w["q"][0]}{s.rich(tip)}{s.w["q"][1]}{tr[1]}</span></span><span class="hl-r"><span class="hl-t">{s.w["tip"]}</span></span>[👍 {s.w["yn"][0]} / 👎 {s.w["yn"][1]}]</p>'); ks.append(f"{i}. {ans}")
             b, ti = s.wrap(n, s.it(ps, o), o); s.keyadd(part, n, ti, ks, True); return b
         if n == "3.4":
             c = glob.glob(os.path.join(s.d, "text_picture.*")); ps, ks = [], []
@@ -693,10 +749,11 @@ class Mk:
             b, ti = s.wrap(n, (f'<div class="pic"><img src="{uri(c[0])}" alt="Картинка к тексту: {E(s.M["theme"])}"></div>\n' if c else "") + s.it(ps, o), o); s.keyadd(part, n, ti, ks, True); return b
         ps, ks = [], []                                                             # свободная речь: 3.6–3.11
         lot = [z[6:].split(" | ") for z in L if z.startswith("loto: ")]; sit = [z[5:] for z in L if z.startswith("sit: ")]; side = [z[6:] for z in L if z.startswith("side: ")]
+        tr = lambda oo: f'<br><span class="hint">{E(oo["tr"][0])}</span>' if oo.get("tr") else ""
         for i, z in enumerate([z for z in L if not re.match("loto: |sit: |side: ", z)], 1): 
-            t, oo = s.f(z); sc = f"<br>{s.w['t']}: [1 / 2 / 3 / 4 / 5]<br>{s.w['i']}: [1 / 2 / 3 / 4 / 5]" if n == "3.10" else ""; ps.append(f"<p>{N(i)}{s.rich(t)}{sc}</p>"); ks.append(f"{i}. {(oo.get('k') or [''])[0]}")
+            t, oo = s.f(z); sc = f"<br>{s.w['t']}: [1 / 2 / 3 / 4 / 5]<br>{s.w['i']}: [1 / 2 / 3 / 4 / 5]" if n == "3.10" else ""; ps.append(f"<p>{N(i)}{s.rich(t)}{tr(oo)}{sc}</p>"); ks.append(f"{i}. {(oo.get('k') or [''])[0]}")
         if n == "3.11": ps.insert(0, f"<p>{s.w['you']}: [{s.w['pro']}]</p>")
-        body = "".join(f'<p class="sit">{E(z)}</p>\n' for z in sit) + s.it(ps, o) + ('\n<table class="loto">' + "".join("<tr>" + "".join(f"<td>{E(c)}</td>" for c in r) + "</tr>" for r in lot) + "</table>" if lot else "")
+        body = "".join(f'<p class="sit">{E(s.f(z)[0])}{tr(s.f(z)[1])}</p>\n' for z in sit) + s.it(ps, o) + ('\n<table class="loto">' + "".join("<tr>" + "".join(f"<td>{E(c)}</td>" for c in r) + "</tr>" for r in lot) + "</table>" if lot else "")
         b, ti = s.wrap(n, body, o, side="".join(f"<p>{E(z)}</p>" for z in side)); s.keyadd(part, n, ti, ks + own, True); return b
 
 
@@ -706,19 +763,21 @@ def uri(p):
 
 SIZE = {"1.0": 3, "П": 4, "1.2": 8, "1.9": 4, "1.5": 6, "1.6": 4, "1.7": 3, "1.10": 6, "2.0": 3, "2.1": 6, "2.3": 6, "2.4": 6, "2.5": 6, "2.6": 6, "2.8": 4, "2.12": 3, "2.13": 4, "3.0": 4, "3.1": 3, "3.3": 2, "3.4": 3, "3.15": 3, "3.5": 3, "3.14": 3}
 
+SIZE_ST = {"1.0": 2, "П": 4, "1.9": 3, "1.5": 4, "1.7": 3, "1.10": 4, "2.0": 3, "2.1": 4, "2.4": 4, "2.5": 4, "2.6": 4, "2.8": 4, "2.12": 3, "2.13": 3, "3.0": 3, "3.1": 3, "3.3": 2, "3.4": 3, "3.15": 2, "3.5": 3, "3.14": 2, "3.6": 3, "3.7": 3, "3.9": 3, "3.10": 3, "3.11": 3}
+
 
 def make(x):
-    s = Mk(x.dir); M = s.M; parts = need(M["lesson"]); have = {e["n"]: e for e in s.ex if e["L"] or e["o"].get("keep") or e["n"] in ("1.1", "1.12")}; css = open(os.path.join(HERE, "lesson_style.css"), encoding="utf-8").read(); used = [n for p in parts for n in p]
+    s = Mk(x.dir); M = s.M; parts = need(M["lesson"], M["level"]); have = {e["n"]: e for e in s.ex if e["L"] or e["o"].get("keep") or e["n"] in ("1.1", "1.12")}; css = open(os.path.join(HERE, "lesson_style.css"), encoding="utf-8").read(); used = [n for p in parts for n in p]
     if (have.get("📌") or {"o": {}})["o"].get("gram", "").strip() in ("", "?"): s.warn.append("📌: в заголовке нет «| gram: G03» — номер ключевой темы каталога (по нему сайт ведёт повторение)")
     left = [z for z in s.warn if "осталась пометка" in z]
     if left and not x.only: print("✗ не доделано:"); [print("  ", z) for z in left]; return 1
     miss = [n for n in used if n not in have and n not in ("1.1", "1.12")]
     if miss and not x.only: print("✗ нет упражнений:", ", ".join(miss)); return 1
-    more = [n for n in have if n not in used and n != "words"]
+    more = [n for n in have if n not in used and n not in ("words", "phrases")]
     if more: print("⚠ лишние для урока с этим номером, на страницу не идут:", ", ".join(more))
-    for n, k in SIZE.items():
+    for n, k in (SIZE_ST if s.st else SIZE).items():
         if n in have and have[n]["o"].get("keep"): continue
-        c = len([z for z in have.get(n, {"L": []})["L"] if not re.match(r"A x|\+ |- |mail: |<|k: ", z)])
+        c = len([z for z in have.get(n, {"L": []})["L"] if not re.match(r"A x|\+ |- |mail: |<|k: |0\. |loto: |sit: |side: ", z)])
         if n in have and n in used and c != k: s.warn.append(f"{n}: пунктов {c}, по правилам {k}")
     open(os.path.join(x.dir, "plan.md"), "a", encoding="utf-8").write(f"\nГрамматика урока: {(have.get('📌') or {'o': {}})['o'].get('gram', '')}\n")   # ключевая тема — для lesson_publish.py
     sec = s.t["sec"]; dc = sorted(glob.glob("/root/.claude/skills/synced/*/german-starter-lesson-builder/scripts/decor.py")) + sorted(glob.glob(os.path.expanduser("~/.claude/skills/**/german-starter-lesson-builder/scripts/decor.py"), recursive=True))
@@ -737,12 +796,15 @@ def make(x):
         open(f, "w", encoding="utf-8").write(f'<!DOCTYPE html>\n<html lang="{M["l1"]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(M["theme"])} · {of}</title><style>{css}</style></head><body>{b}</body></html>')
         body = "\n".join(s.key[pi]); D = s.t["dict"]
         if pi == 1 and s.words:
-            row = lambda w: f"| {w['w']}{', ' + w['f'] if w['f'] else ''} | {w[M['l1']] if M['l1'] in w else w['uk']} | {w['ex']} | {w['ext']} |"
+            rd = any(w["r"] for w in s.words); PH = PHR.get(M["l1"], PHR["uk"]); hd = D[2] + (f" {PH[2]} |" if rd else "") + "\n|" + "---|" * (5 if rd else 4)
+            row = lambda w: f"| {w['w']}{', ' + w['f'] if w['f'] else ''} | {w[M['l1']] if M['l1'] in w else w['uk']} | {w['ex']} | {w['ext']} |" + (f" {w['r']} |" if rd else "")
             for k, ti in (("c", D[0]), ("s", D[1])):
-                if any(w["k"] == k for w in s.words): body += f"\n**{ti}**\n\n{D[2]}\n|---|---|---|---|\n" + "\n".join(row(w) for w in s.words if w["k"] == k) + "\n"
+                if any(w["k"] == k for w in s.words): body += f"\n**{ti}**\n\n{hd}\n" + "\n".join(row(w) for w in s.words if w["k"] == k) + "\n"
+            if s.phr: body += f"\n**{PH[0]}**\n\n{PH[1]}\n|---|---|---|---|\n" + "\n".join("| " + " | ".join(z) + " |" for z in s.phr) + "\n"
+            elif s.st: s.warn.append("phrases: нет четырёх фраз темы («== phrases»)")
             open(os.path.join(x.dir, "words2.txt"), "w", encoding="utf-8").write("\n".join(f"{re.sub(r' *[(].*?[)]| [+] .*', '', w['w'])} | {w['uk']} | {w['ru']}" for w in s.words) + "\n")
             c = sum(w["k"] == "c" for w in s.words)
-            if c != 15: s.warn.append(f"слов коллажа {c}, нужно 15")
+            if c != (10 if s.st else 15): s.warn.append(f"слов коллажа {c}, нужно {10 if s.st else 15}")
             if any(not w["uk"] or not w["ru"] for w in s.words): s.warn.append("words: нет перевода на один из языков — тренажёр сайта ждёт оба")
         open(os.path.join(x.dir, f"keys{pi}.md"), "w", encoding="utf-8").write(body)
         aj = os.path.join(x.dir, f"audio{pi}.json"); json.dump({"lang": M["tl"], "items": s.au[pi]}, open(aj, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
