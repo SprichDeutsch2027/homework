@@ -6,7 +6,7 @@
       Пишет DIR/lesson.txt — все упражнения, нужные уроку с этим номером, по порядку, сразу в формате ниже:
         ✅ «| keep» — берётся целиком, скрипт сам поставит заголовок, ключ и запись · ✏️ — что не по правилам, строками «!» · 🆕 — написать.
       Дальше правится только этот файл: прочитай, замени строки под «!» и сами «!» убери. «#» — справка, на страницу не идёт.
-      Готового урока нет — файл тот же, но везде 🆕. Коллаж, картинка к тексту и картинки 1.10 готового урока — файлами рядом.
+      Заимствование выключено (tools/borrow.txt = off) или готового урока нет — файл тот же, но везде 🆕. --from <адрес> — восстановить lesson.txt этого урока с сайта (действует всегда). Коллаж, картинка к тексту и картинки 1.10 готового урока — файлами рядом.
   python3 tools/lesson_make.py make DIR [--state christmas] [--only]   — DIR/lesson.txt → part1–3.html, keys1–3.md, audio1–3.json, words2.txt, plan-строка.
       Скрипт сам ставит HTML, номера, звёзды, задания, порядок частей и место верного ответа, ключи, слои сайта; печатает ex_lint по частям.
       --only — собрать то, что есть (без него отсутствие упражнения — ошибка).
@@ -224,12 +224,19 @@ STOP = set("ich du er sie es wir ihr der die das ein eine einen und oder ist sin
 bag = lambda s: {w for w in re.findall(r"[a-zäöüß]{3,}", s.lower()) if w not in STOP}
 
 
+def borrow_off():                                                                  # tools/borrow.txt: первое слово off — готовые уроки не берутся, всё пишется заново
+    f = os.path.join(ROOT, "tools", "borrow.txt")
+    return os.path.exists(f) and open(f, encoding="utf-8").read().split()[:1] == ["off"]
+
+
 def pick(x):
-    want = norm(topic(x.theme)); seen = {s.strip() for s in x.seen.split(",") if s.strip()}; C = []
+    own = x.src.strip().strip("/").split("/")[-1]; off = borrow_off() and not own; want = norm(topic(x.theme)); seen = {s.strip() for s in x.seen.split(",") if s.strip()}; C = []
     for mp in glob.glob(os.path.join(ROOT, "lessons", "*", "meta.json")):
         d = os.path.dirname(mp); s = os.path.basename(d); M = json.load(open(mp, encoding="utf-8"))
-        if M.get("review") or norm(topic(M.get("title"))) != want or s in seen or not s.startswith(x.tl[:2]): continue
+        if own and s != own or off: continue
+        if not own and (M.get("review") or norm(topic(M.get("title"))) != want or s in seen or not s.startswith(x.tl[:2])): continue
         if lv(M) in RANK: C.append((abs(RANK[lv(M)] - RANK[x.level]), s, d, M))
+    if own and not C: print(f"✗ урока {own} на сайте нет"); return 1
     ND = need(x.lesson, x.level); flat = [n for p in ND for n in p]; best = []
     for dist, s, d, M in C:
         L, B, K = {}, {}, {}
@@ -247,7 +254,7 @@ def pick(x):
             for n, b in blocks(open(f, encoding="utf-8").read()).items():
                 for p in re.findall(r"<p\b[^>]*>((?:(?!</p>).)*?<span class=\"n\">.*?)</p>", b, re.S): old[plain(p)] = (q, n)
     os.makedirs(x.out, exist_ok=True); W = open(os.path.join(x.out, "lesson.txt"), "w", encoding="utf-8"); P = lambda t="": W.write(t + "\n"); cnt = {"✅": [], "✏️": [], "🆕": []}
-    P(f"# источник: {s} · {lv(M)} · язык {M.get('lang')} · другие: {', '.join(z[2] for z in best[1:]) or 'нет'}" if s else "# готового урока на эту тему нет: всё пишется заново (формат — lesson_make.py format)")
+    P(f"# источник: {s} · {lv(M)} · язык {M.get('lang')} · другие: {', '.join(z[2] for z in best[1:]) or 'нет'}" if s else ("# ЗАИМСТВОВАНИЕ ВЫКЛЮЧЕНО решением преподавателя (tools/borrow.txt): каждое упражнение пишется заново по промту, навыку и REGELN.md; упражнения других уроков не ищи и не бери" if off else "# готового урока на эту тему нет: всё пишется заново") + " (формат — lesson_make.py format)")
     P(f"# урок: {x.level} · номер {x.lesson} · язык ученика {x.l1} · " + ("размер Starter" if ST(x.level) else f"1.6 — {KIND16[x.lesson % 3]}"))
     if s: P("# уровень другой: длину фраз, формы и слова проверить по уровню ученика" if dist else "# уровень тот же")
     P("\n== words"); s or P("! написать: 10 слов коллажа и 4 второго яруса («+»), седьмым полем — как читать" if ST(x.level) else "! написать: 15 слов коллажа и 8 второго яруса («+»)"); cl = lambda z: re.sub(r"\s*/[^/]*/|\s*\([^)]*\)| \+ .*", "", z).strip(); w2 = {cl(w["w"]): w for w in M.get("words2", [])}
@@ -296,7 +303,7 @@ def pick(x):
             c = os.path.join(x.out, "prev." + m.group(1)); open(c, "wb").write(base64.b64decode(m.group(2))); subprocess.run([sys.executable, cc[0], c, "--out", os.path.join(x.out, "prev"), "--grid", "2x5" if ST(lv(LM)) else "3x5"], capture_output=True)
         open(os.path.join(x.out, "prev.txt"), "w", encoding="utf-8").write(f"# прошлый урок ученика: {last}; картинка слова N — prev/cellNN.jpg (все сразу — prev/check.jpg)\n" + "\n".join(f"{i}. {w['w']} | {w.get(x.l1, '')}" for i, w in enumerate(W1, 1)) + "\n")
     json.dump({"src": s, "theme": topic(M.get("title")) if s else x.theme, "level": x.level, "l1": x.l1, "tl": x.tl, "lesson": x.lesson, "words": M.get("words"), "words2": M.get("words2")}, open(os.path.join(x.out, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False)
-    print(f"Источник: {s} ({lv(M)}, {'тот же уровень' if not dist else 'другой уровень'})" if s else "Готового урока на эту тему нет: всё 🆕"); [print(f"  {k} {len(v)}: {', '.join(v)}") for k, v in cnt.items()]; print("→", os.path.join(x.out, "lesson.txt")); return 0
+    print(f"Источник: {s} ({lv(M)}, {'тот же уровень' if not dist else 'другой уровень'})" if s else "Заимствование упражнений выключено решением преподавателя: всё 🆕, пиши заново по промту, навыку и REGELN.md. Восстановить lesson.txt уже выложенного урока этого ученика — --from <адрес урока>" if off else "Готового урока на эту тему нет: всё 🆕"); [print(f"  {k} {len(v)}: {', '.join(v)}") for k, v in cnt.items()]; print("→", os.path.join(x.out, "lesson.txt")); return 0
 
 
 # ---------------------------------------------------------------- сборка
@@ -790,7 +797,9 @@ def make(x):
             fr = "free" if n in FREE.values() else n
             if fr in sec: b += f'<div class="sec">{sec[fr]}</div>\n'
             try: b += s.build(have.get(n) or {"n": n, "o": {}, "L": []}, pi)
-            except Exception as e: print(f"✗ {n}: строка не по формату ({type(e).__name__}: {e}) — python3 tools/lesson_make.py format" + (f"\n   в упражнении {len(have[n]['L'])} строк, первая: {have[n]['L'][0][:90]}" if n in have and have[n]["L"] else "")); return 1
+            except Exception as e:
+                if not M.get("src") and any(re.match(r"=\d", l) for l in have.get(n, {}).get("L", [])): print(f"✗ {n}: строка «=N» берёт пункт готового урока, а урок пишется без источника — напиши пункт"); return 1
+                print(f"✗ {n}: строка не по формату ({type(e).__name__}: {e}) — python3 tools/lesson_make.py format" + (f"\n   в упражнении {len(have[n]['L'])} строк, первая: {have[n]['L'][0][:90]}" if n in have and have[n]["L"] else "")); return 1
         b += f'<div class="foot"><span>{E(M["theme"])} · {of} · {s.t["part"][pi - 1]}</span><b>{M["level"]}</b></div>\n</div>'
         f = os.path.join(x.dir, f"part{pi}.html"); done.append(f)
         open(f, "w", encoding="utf-8").write(f'<!DOCTYPE html>\n<html lang="{M["l1"]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(M["theme"])} · {of}</title><style>{css}</style></head><body>{b}</body></html>')
@@ -830,7 +839,7 @@ def make(x):
 
 def main():
     a = argparse.ArgumentParser(); q = a.add_subparsers(dest="c", required=True)
-    p = q.add_parser("pick"); p.add_argument("--theme", required=True); p.add_argument("--tl", default="de"); p.add_argument("--level", required=True); p.add_argument("--l1", default="uk"); p.add_argument("--lesson", type=int, required=True); p.add_argument("--seen", default=""); p.add_argument("--out", default="reuse")
+    p = q.add_parser("pick"); p.add_argument("--theme", required=True); p.add_argument("--tl", default="de"); p.add_argument("--level", required=True); p.add_argument("--l1", default="uk"); p.add_argument("--lesson", type=int, required=True); p.add_argument("--seen", default=""); p.add_argument("--from", dest="src", default=""); p.add_argument("--out", default="reuse")
     m = q.add_parser("make"); m.add_argument("dir"); m.add_argument("--state", default="snow"); m.add_argument("--only", action="store_true"); q.add_parser("format"); x = a.parse_args(); sys.exit(print(__doc__) if x.c == "format" else pick(x) if x.c == "pick" else make(x))
 
 
