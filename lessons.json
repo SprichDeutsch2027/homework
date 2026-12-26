@@ -10,7 +10,12 @@
 "part1": true,
 "part2": true,
 "part3": true,
-"sec": "goethe"
+"sec": "goethe",
+"talk": {
+"t": "Das Hausfest planen",
+"a": 0,
+"v": 1
+}
 },
 {
 "slug": "de903_U3_B1_2026-12-26",

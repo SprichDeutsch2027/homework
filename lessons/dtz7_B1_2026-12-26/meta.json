@@ -287,5 +287,10 @@
   }
  ],
  "part2": true,
- "part3": true
+ "part3": true,
+ "talk": {
+  "t": "Das Hausfest planen",
+  "a": 0,
+  "v": 1
+ }
 }
