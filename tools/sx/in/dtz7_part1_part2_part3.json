@@ -1,0 +1,475 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "dtz7_part1_part2_part3_0",
+   "s": "Olena und Danylo kommen mit dem Fahrrad ins Haus.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_1",
+   "s": "Frau Becker, es tut mir leid!",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_2",
+   "s": "Eigentlich sind wir leise.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_3",
+   "s": "Ja, sie ist 70 und liebt das!",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_4",
+   "s": "Auf dem Tisch steht auch ein Kuchen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_5",
+   "s": "Hier im Haus wohnen zwanzig , und ich kenne noch keinen!",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_6",
+   "s": "OlenaDann geh einfach zu allen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_7",
+   "s": "Du musst dich nur kurz : Name, Stock, fertig!",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_8",
+   "s": "Meine ist kaputt, und alle meine Hemden sind nass.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_9",
+   "s": "OlenaRuf schnell den an!",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_10",
+   "s": "Er repariert bei euch im Haus alles.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_11",
+   "s": "SamiEr kommt erst um 22 Uhr!",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_12",
+   "s": "Dann ist Ruhezeit, und wir müssen sehr sein.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_13",
+   "s": "OlenaKeine Angst: Back einen Kuchen für alle, dann sich niemand!",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_14",
+   "s": "Frau Becker hat sich beim Hausmeister beschwert.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_15",
+   "s": "SMS von Sami: „Kommst du morgen?",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_16",
+   "s": "Zettel im Haus: „Der Aufzug ist bis Freitag kaputt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_17",
+   "s": "Wohin mit dem Kuchen?",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_18",
+   "s": "Und wo sind die Teller?",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_19",
+   "s": "Ist das Bild von Oma noch im Keller?",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_20",
+   "s": "Warum ist der Zettel nass?",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_21",
+   "s": "Kommt Frau Becker auch zum Essen?",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_22",
+   "s": "Wo ist denn der Kuchen?",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_23",
+   "s": "Unten ist Platz.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_24",
+   "s": "Oben ist es hell.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_25",
+   "s": "Wie wäre es mit Samstagnachmittag?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_26",
+   "s": "Das sehe ich anders.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_27",
+   "s": "Am Abend stört die Musik alle Nachbarn im Haus.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_28",
+   "s": "Dann stellen wir die Tische einfach in den Hof.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_29",
+   "s": "Sie möchten mit Ihren Nachbarn ein Hausfest im Hof machen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_30",
+   "s": "Sie sollen das Fest zusammen organisieren.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_31",
+   "s": "Planen Sie, was Sie tun können.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_32",
+   "s": "Tische und Stühle: wohin?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_33",
+   "s": "Essen und Getränke?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_34",
+   "s": "Wie informieren wir alle Nachbarn?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_35",
+   "s": "Wer macht was?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_36",
+   "s": "Wir möchten ein Hausfest machen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_37",
+   "s": "Wer schreibt den Zettel?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_38",
+   "s": "Vorschlag: Wie wäre es mit Samstag? · Wir können die Tische in den Hof stellen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_39",
+   "s": "Reaktion: Das ist eine gute Idee. · Das sehe ich anders: Abends stört die Musik die Nachbarn.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_40",
+   "s": "Aufgaben: Ich hänge einen Zettel an die Haustür. · Kannst du dem Hausmeister Bescheid sagen?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_41",
+   "s": "Wohin stellen Sie zu Hause Ihr Fahrrad oder Ihre Einkaufstaschen?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_42",
+   "s": "Kennen Sie Ihre Nachbarn?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_43",
+   "s": "Was machen Sie zusammen?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_44",
+   "s": "Gibt es in Ihrem Heimatland auch eine Hausordnung?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_45",
+   "s": "Wo hängt sie?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_46",
+   "s": "In Deutschland soll es am Sonntag leise sein.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_47",
+   "s": "Wie finden Sie das?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_48",
+   "s": "Situation: Das Bild zeigt ein Treppenhaus. · Ich glaube, die Leute sind Nachbarn.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_49",
+   "s": "Vermutung: Vielleicht ist es im Haus zu laut. · Die Frau möchte sich vielleicht beschweren.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_50",
+   "s": "Frau Koch ist 78 und kann nicht mehr gut gehen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_51",
+   "s": "Sie braucht zweimal in der Woche jemanden für ihre Einkäufe.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_52",
+   "s": "Omar wird 30 und lädt 50 Freunde ein.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_53",
+   "s": "Seine Wohnung ist zu klein, und er möchte bis nach Mitternacht tanzen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_54",
+   "s": "Familie Haidari möchte neue Schränke in der Küche aufhängen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_55",
+   "s": "Sie braucht Hilfe und hat nur am Samstag Zeit.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_56",
+   "s": "Stefan Lange ist neu in der Stadt.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_57",
+   "s": "Er kennt hier noch niemanden und möchte Leute aus seiner Straße treffen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_58",
+   "s": "Petra kann im Moment nicht zu Hause waschen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_59",
+   "s": "Sie sucht ein gebrauchtes Gerät und hat höchstens 100 Euro.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_60",
+   "s": "In der Gartenstraße 5 haben wir im Keller noch Platz.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_61",
+   "s": "Dort steht Ihr Rad trocken und sicher.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_62",
+   "s": "Mieter aus dem Haus zahlen nichts, alle anderen 5 Euro im Monat.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_63",
+   "s": "Fragen Sie unseren Hausmeister.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_64",
+   "s": "Ich gehe für Sie in den Supermarkt, putze die Treppe und trage alles in Ihre Wohnung.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_65",
+   "s": "Zeit habe ich immer am Dienstag und am Donnerstag. 14 Euro pro Stunde.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_66",
+   "s": "Sie kaufen ein, waschen und kochen zweimal pro Woche.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_67",
+   "s": "Wir wohnen im Zentrum und zahlen 14 Euro pro Stunde.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_68",
+   "s": "Sie ist drei Jahre alt, funktioniert sehr gut und läuft leise.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_69",
+   "s": "Sie müssen sie selbst abholen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_70",
+   "s": "Wir wohnen im vierten Stock, es gibt einen Aufzug.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_71",
+   "s": "Wir reparieren alle Geräte in Küche und Bad und kommen noch am gleichen Tag zu Ihnen, auch am Samstag.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_72",
+   "s": "Rufen Sie uns einfach an!",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_73",
+   "s": "Hier kann man sich vorstellen, zusammen Kaffee trinken und neue Freunde finden.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_74",
+   "s": "Kommen Sie einfach vorbei, Sie müssen sich nicht anmelden.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_75",
+   "s": "Unser großer Raum liegt mitten im Park und hat Platz für 60 Personen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_76",
+   "s": "Hier darf es bis zwei Uhr nachts laut sein.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_77",
+   "s": "Preis: 120 Euro pro Abend.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_78",
+   "s": "Unser Team hängt Regale, Lampen und Bilder in Ihrer Wohnung auf.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_79",
+   "s": "Wir arbeiten schnell und sauber, von Montag bis Freitag zwischen 8 und 17 Uhr.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_80",
+   "s": "Am Wochenende haben wir geschlossen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_81",
+   "s": "Olena spricht mit einem Kollegen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_82",
+   "s": "Sami und Frau Becker kennen sich schon lange.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_83",
+   "s": "Warum klingelt Sami bei Frau Becker?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_84",
+   "s": "Die Frau hat ein Problem mit einem Nachbarn.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_85",
+   "s": "Was macht der Mann heute?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_86",
+   "s": "Sabine und Markus wohnen im gleichen Haus.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_87",
+   "s": "Worum bittet Sabine?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_88",
+   "s": "Sie wohnen seit zwei Monaten in Ihrer Wohnung.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_89",
+   "s": "Ihr Nachbar über Ihnen, Herr Wolf, ist abends oft sehr laut.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_90",
+   "s": "Sie möchten freundlich sein und schreiben ihm einen Brief.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_91",
+   "s": "Wann ist es laut?",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_92",
+   "s": "Einleitung: ich bin Ihre Nachbarin aus dem zweiten Stock.",
+   "src": "part3.html"
+  },
+  {
+   "id": "dtz7_part1_part2_part3_93",
+   "s": "Punkt 3 · Bitte: Können Sie bitte nach 22 Uhr leise sein? · Stellen Sie die Musikbox bitte nicht auf den Boden.",
+   "src": "part3.html"
+  }
+ ]
+}

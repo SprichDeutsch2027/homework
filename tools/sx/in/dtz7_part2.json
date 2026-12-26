@@ -1,0 +1,45 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "dtz7_part2_0",
+   "s": "Wohin mit dem Kuchen?",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz7_part2_1",
+   "s": "Und wo sind die Teller?",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz7_part2_2",
+   "s": "Ist das Bild von Oma noch im Keller?",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz7_part2_3",
+   "s": "Warum ist der Zettel nass?",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz7_part2_4",
+   "s": "Kommt Frau Becker auch zum Essen?",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz7_part2_5",
+   "s": "Wo ist denn der Kuchen?",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz7_part2_6",
+   "s": "Unten ist Platz.",
+   "src": "part2.html"
+  },
+  {
+   "id": "dtz7_part2_7",
+   "s": "Oben ist es hell.",
+   "src": "part2.html"
+  }
+ ]
+}
