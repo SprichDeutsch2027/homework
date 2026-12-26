@@ -1,0 +1,460 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de903_U3_part1_part2_part3_0",
+   "s": "Auf der Jobmesse war es laut und voll.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_1",
+   "s": "Nur am Stand von einem großen IT-Unternehmen saß eine Frau ganz ruhig vor zwei Bechern Tee: Frau Dr.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_2",
+   "s": "Keller, Head of Data & Analytics.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_3",
+   "s": "Anna holte tief Luft und ging hin.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_4",
+   "s": "Ich suche eine Stelle als Data Analystin.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_5",
+   "s": "Schön, setzen Sie sich.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_6",
+   "s": "Haben Sie Erfahrung mit Management-Dashboards?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_7",
+   "s": "Und wie genau kamen die Zahlen zu Ihnen?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_8",
+   "s": "Am Anfang wurde alles von Hand gesammelt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_9",
+   "s": "Bis zur großen Sitzung mussten alle Daten aufbereitet werden.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_10",
+   "s": "Das kenne ich.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_11",
+   "s": "Später gab es eine statistische Seite.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_12",
+   "s": "Meine Kollegen und ich haben genau beschrieben, was die Seite können muss.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_13",
+   "s": "Dann haben Sie sie selbst programmiert?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_14",
+   "s": "Anna zögerte kurz.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_15",
+   "s": "Die Seite wurde von der IT programmiert.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_16",
+   "s": "Und mein Dashboard war in PowerPoint, nicht in Power BI.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_17",
+   "s": "Und was war Ihnen dabei wichtig?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_18",
+   "s": "Keller schob ihr einen Becher hin.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_19",
+   "s": "Wissen Sie, mein erstes Dashboard wurde mit Buntstiften gemalt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_20",
+   "s": "Der Chef hat es trotzdem verstanden.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_21",
+   "s": "Der Tee war noch warm, und die Messe klang plötzlich gar nicht mehr so laut.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_22",
+   "s": "KellerEine Strategie schreibt man schnell.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_23",
+   "s": "Aber wie lief dann die im Alltag?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_24",
+   "s": "AnnaDarüber wollten die Chefs ganz oben alles wissen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_25",
+   "s": "Deshalb gab es ein Dashboard für den .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_26",
+   "s": "Herr BrandtUnser hat 800 Mitarbeiter und Büros in drei Städten.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_27",
+   "s": "AnnaIn der Anzeige steht „regelmäßige “.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_28",
+   "s": "Schreibt man bei Ihnen jeden Monat einen Bericht?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_29",
+   "s": "LenaNiemand versteht meine Tabelle.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_30",
+   "s": "Wie kann ich die Zahlen besser ?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_31",
+   "s": "Vielleicht mit Säulen?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_32",
+   "s": "Und bitte tipp nicht jede Woche alles neu ein.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_33",
+   "s": "Für die gibt es doch Python!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_34",
+   "s": "ThomasWir haben fünf Tabellen, aber ich brauche nur eine.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_35",
+   "s": "Bitte Sie die Daten bis morgen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_36",
+   "s": "Eine Kennzahl fehlt aber noch.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_37",
+   "s": "Soll ich sie auch in die Tabelle ?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_38",
+   "s": "Thomas✍️ Unser Dashboard wird nur einmal aktualisiert.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_39",
+   "s": "Im September ist zu Ende.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_40",
+   "s": "Über so viel Geld entscheidet .",
+   "src": "part2.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_41",
+   "s": "Gute Daten sind für eine gute Entscheidung.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_42",
+   "s": "Im Jahr 2010 wurde gegründet.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_43",
+   "s": "Wer leitet das Team?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_44",
+   "s": "Wer war für zuständig?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_45",
+   "s": "Der Bericht wird geprüft.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_46",
+   "s": "Die Berichte werden geprüft.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_47",
+   "s": "Die Kennzahlen wurden dargestellt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_48",
+   "s": "Alles muss heute geprüft werden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_49",
+   "s": "Alle Daten mussten aufbereitet werden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_50",
+   "s": "Die IT prüft den Antrag.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_51",
+   "s": "Der Antrag wird von der IT geprüft.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_52",
+   "s": "Und eure Seite in der Bank, war die von dir?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_53",
+   "s": "Aber das Dashboard war doch von dir?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_54",
+   "s": "Kommt die Berichterstattung bei Frau Keller auch nur viermal im Jahr?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_55",
+   "s": "Hast du alle Unterlagen für Frau Keller?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_56",
+   "s": "Und was war bei dem Projekt dein Job?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_57",
+   "s": "Hast du einen Tipp für mein erstes Dashboard?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_58",
+   "s": "„Das ist eine gute Frage.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_59",
+   "s": "Du sitzt beim Geschäftsführer.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_60",
+   "s": "Herr Weber hat deinen Lebenslauf gelesen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_61",
+   "s": "Er mag kurze, einfache Antworten.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_62",
+   "s": "Bei uns wird alles von Hand abgetippt.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_63",
+   "s": "Kennen Sie das auch?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_64",
+   "s": "Wie lief das früher in der Bank?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_65",
+   "s": "Und dann kam die Automatisierung.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_66",
+   "s": "Haben Sie daran mitgewirkt?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_67",
+   "s": "Was habt ihr gemacht und was hat die IT gemacht?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_68",
+   "s": "Ich brauche Unterstützung: jemanden, der mit der IT reden kann.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_69",
+   "s": "Wen sucht Herr Weber?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_70",
+   "s": "Und Ihr Dashboard?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_71",
+   "s": "Das war sicher in Power BI, oder?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_72",
+   "s": "Was machst du?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_73",
+   "s": "Power BI war es nicht.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_74",
+   "s": "Was kannst du trotzdem zeigen?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_75",
+   "s": "Du brauchst noch drei Sekunden.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_76",
+   "s": "PowerPoint reicht mir.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_77",
+   "s": "Unser Vorstand liest sowieso nur die erste Seite.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_78",
+   "s": "Was ist Herrn Weber wichtig?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_79",
+   "s": "Letzte Frage: Worauf haben Sie bei dem Projekt besonders geachtet?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_80",
+   "s": "Welche Kleinigkeit macht ein Dashboard gut?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_81",
+   "s": "Das gefällt mir.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_82",
+   "s": "Kommen Sie bitte am zwölften, nein, am fünfzehnten Januar zum Probetag!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_83",
+   "s": "Wann ist der Probetag?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_84",
+   "s": "Erzähl Lena vom Gespräch!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_85",
+   "s": "Keller: „Welche Fähigkeiten können Sie bei uns einbringen?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_86",
+   "s": "Herr Weber: „Welche Position hat Ihnen am meisten gebracht?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_87",
+   "s": "„Was haben Sie in der Bank gemacht?“ — „Es erfolgte die Prüfung strategischer Kennzahlen.“ Spricht so ein Mensch?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_88",
+   "s": "„Haben Sie Erfahrung mit Dashboards?“ — „Ja, viel.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_89",
+   "s": "Wirklich sehr viel.“ Was fehlt hier?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de903_U3_part1_part2_part3_90",
+   "s": "„Und die Automatisierung?“ — „Das ganze System habe ich allein programmiert!“ Und wenn das nicht stimmt?",
+   "src": "part3.html"
+  }
+ ]
+}
