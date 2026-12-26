@@ -22,7 +22,7 @@
     if (id) out.push(`${A}${tl}/${g || (w > 3 && parseInt(h.slice(-1), 36) % 2 ? "m" : "f")}/${id}.mp3`);
     if (w < 4 && k.length < 41 && !/[0-9.!?]/.test(k)) { out.push(`${A}${tl}/lex/${h}.mp3`); const b = k.replace(ART, ""); if (b !== k) { const j = (IX[tl] || {})[b]; if (j) out.push(`${A}${tl}/f/${j}.mp3`); out.push(`${A}${tl}/lex/${voH(b)}.mp3`) } } return out.filter(u => !miss.has(u) && !BAD.includes(u.slice(A.length))) }
   /* 24.12: ученик пометил запись «погано звучить» — на его устройстве берём следующую (запись словаря или голос браузера) */
-  const NV = /\/(f|m)\/[^/]+$/;      // папки с новым голосом (v5, 24.12) — без замедления
+  const NV = /\/(f|m|lex)\/[^/]+$/;      // папки с новым голосом (v5, 24.12) — без замедления
   let BAD = []; try { BAD = JSON.parse(localStorage.getItem("sd_qc_s") || "[]") || [] } catch (e) { }
   const bad = (tl, text) => { const u = urls(tl, text)[0]; if (!u) return; BAD.push(u.slice(A.length)); BAD = BAD.slice(-400); try { localStorage.setItem("sd_qc_s", JSON.stringify(BAD)) } catch (e) { } };
   const has = (tl, text) => { const k = key(text); return !!((IX[tl] || {})[k] || (EX[tl] && EX[tl].has(voH(k)))) };
