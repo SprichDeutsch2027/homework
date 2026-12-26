@@ -1,5 +1,24 @@
 [
 {
+"slug": "epd5_B2_2026-12-26",
+"title": "Beziehungen und Engagement · ЕПД B2+ · урок 5",
+"stufe": "ЕПД B2+ · VWU Wien",
+"level": "B2",
+"date": "2026-12-26",
+"date_h": "26.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/epd_U5_hw_B2.html",
+"sec": "goethe",
+"talk": {
+"t": "Ein Abend mit Mira",
+"a": 0,
+"v": 1
+}
+},
+{
 "slug": "dtz7_B1_2026-12-26",
 "title": "Nachbarn & Hausordnung · DTZ урок 7",
 "stufe": "DTZ B1 · S1",
@@ -74,19 +93,6 @@
 "part1": true,
 "part2": true,
 "hw": "https://sprichdeutsch2027.github.io/homework/msa_L7_MSA_2026-12-26.html"
-},
-{
-"slug": "epd5_B2_2026-12-26",
-"title": "Beziehungen und Engagement · ЕПД B2+ · урок 5",
-"stufe": "ЕПД B2+ · VWU Wien",
-"level": "B2",
-"date": "2026-12-26",
-"date_h": "26.12.2026",
-"lang": "ru",
-"part1": true,
-"part2": true,
-"part3": true,
-"sec": "goethe"
 },
 {
 "slug": "en14_U6_Starter_2026-12-26",
