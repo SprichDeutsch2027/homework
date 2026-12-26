@@ -3743,7 +3743,7 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
 - Порядок вечерней задачи — `tools/next_lesson_task.md` (переписан).
 - Откатить: `git revert` этого коммита.
 
-## 25.12.2026 (19:45) — 🔊 Голос v5: приметы «Звезды с ярмарки», примеры B2 (партия 1), 13 записей-частей Кузни (озвучка v5, всего 1113)
+## 25.12.2026 (19:45) — 🔊 Голос v5: приметы «Звезды с ярмарки», примеры B2 (партия 1), 12 частей Кузни (озвучка v5, всего 1113)
 - 56 примет и финалов игры + 244 примера B2 + 813 записей Кузни (цепочки форм, примеры, часть английских отдельных форм). Проверка: два судьи при отборе, третий (Whisper medium) — дословно 1023 из 1124; 11 сомнительных не поставлены (got, caught, sought, bled, hid, lain, thank for, «buy, bought, bought», «shine, shone, shone», «biegen, bog, ist gebogen», «Der Arzt empfahl viel Bewegung.») — их читает голос браузера.
 - Версию воркера смотреть так: `curl https://sprich-audio.….workers.dev/` → `{"v": "5"}` (адреса `/v.txt` у него нет).
 - Очередь дальше: run 51820427925, ветка `feat/voice-queue-2026-12-25` — сначала примеры B2, партия 2 (de 0–2, en 0–1), потом остаток Кузни (de 3–23). Готовые, но ещё не поставленные части прежних запусков: run 51801511057 — de 4, en 3.
@@ -3758,3 +3758,8 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
 - В каждой теме новые теги: `<USE>`, `<PASSIVE>`, `<SPEAKING>` (`TALK_WORDS new/back`, `LINKS`, `CHUNKS`, `SPEAK`, `RETURN_WORDS`), `CORE_POOL active="24"` (Starter — 10). Старые теги и id на месте, `pick_words.py` файлы читает.
 - **`tools/lexicon/`:** `kollok_de.txt` — у 16 заменённых тем (62, 68, 73, 93, 118, 139, 150, 154, 158, 165, 166, 174, 175, 179, 191, 196) две строки, третья колонка — название темы: бери ту, что совпадает с темой урока. `blocks_de.txt` — новый маршрут: две бытовые темы + одна разговорная; первые блоки — 1–10 подряд. `core_pick.py` печатает название темы у сочетаний.
 - Откатить: `git revert` этого коммита.
+
+## 26.12.2026 (9:10) — 🔊 Голос v5: примеры B2 (партия 2) и остаток Кузни — 1978 записей (озвучка v6)
+- Кузня озвучена вся: цепочки форм, примеры, отдельные формы DE и EN. Третий судья: дословно 1846 из 2014. Не поставлены 36 сомнительных: fought, goss, bog, die Kirchen, sah, die Späße, die Säle, die Audioguides, maß, geliehen, wog, warb, die Bäder, las, die Premieren, bought, wore, die Näpfe, durfte, starb, flog, die Radios, trat, die Drogerien, geschienen, die Stoffe, die Chöre, die Mütter, die Harken, die Etuis, die Pfänder, leihen, lieh, hat geliehen, die Hierarchien, die Stiefväter, die Dome, risen; ещё «pfiff» и «verlor» не вышли совсем — всё это читает голос браузера, вместе с 11 от 25.12.
+- Очередь `feat/voice-queue-2026-12-25` пуста.
+- «Праздничный ужин» (`tafel.js`, `words/data/tafel/`, `tools/tafel/`) — в ветке `feat/tafel-2026-12-26`, на сайте НЕТ: ждёт решения преподавателя.
