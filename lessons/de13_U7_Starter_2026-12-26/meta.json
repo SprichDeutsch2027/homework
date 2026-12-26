@@ -192,5 +192,16 @@
    "uk": "сіль",
    "ru": "соль"
   }
- ]
+ ],
+ "read": {
+  "t": "Eine Woche später",
+  "a": 0,
+  "v": 1
+ },
+ "talk": {
+  "t": "Max im Supermarkt",
+  "a": 0,
+  "v": 1
+ },
+ "hw": "https://sprichdeutsch2027.github.io/homework/de13_U7_Starter_2026-12-26.html"
 }
