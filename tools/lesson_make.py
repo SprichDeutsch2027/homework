@@ -696,12 +696,12 @@ class Mk:
         if n == "2.5":
             ps, ks = [], []
             for i, z in enumerate(L, 1):
-                t, oo = s.f(z); p = t.split(" | "); low = [w for w in p]; a = " ".join(p); a = a.replace(" ,", ","); a = a[0].upper() + a[1:] + "."; q = [w.strip(", ").strip() for w in low]
+                t, oo = s.f(z); p = t.split(" | "); ask = p[-1].strip() == "?"; p = p[:-1] if ask else p; low = [w for w in p]; a = " ".join(p); a = a.replace(" ,", ","); a = a[0].upper() + a[1:] + ("?" if ask else "."); q = [w.strip(", ").strip() for w in low]   # «… | ?» — вопрос: «?» всегда последним
                 for _ in range(400):
                     s.R.shuffle(q)
                     if all(q[k] != p[k].strip(", ") for k in range(len(q))) and not any(q[k] == p[j].strip(", ") and q[k + 1] == p[j + 1].strip(", ") for k in range(len(q) - 1) for j in range(len(p) - 1)): break
                 re_ = f' data-re="{html.escape(oo["re"][0])}"' if oo.get("re") else ""
-                ps.append(f'<p class="fx-step"{re_}>{N(i)}{" / ".join(E(w) for w in q)}<br><span class="gap l"></span></p>'); ks.append(f"{i}. " + s.tail(a, oo) + (f" — {s.t['re']}: {oo['re'][0].split(': ', 1)[1]}" if re_ else ""))
+                ps.append(f'<p class="fx-step"{re_}>{N(i)}{" / ".join(E(w) for w in q + (["?"] if ask else []))}<br><span class="gap l"></span></p>'); ks.append(f"{i}. " + s.tail(a, oo) + (f" — {s.t['re']}: {oo['re'][0].split(': ', 1)[1]}" if re_ else ""))
             b, ti = s.wrap(n, s.it(ps, o), o); s.keyadd(part, n, ti, ks); return b
         if n == "3.0":
             ps, ks = [], []; P = s.pos(L)
