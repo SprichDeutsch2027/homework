@@ -234,10 +234,13 @@
     return [`<svg width="${W_}" height="${H_}" viewBox="0 0 ${W_} ${H_}"><path d="${ellD(c, d, Ox, Oy)}" fill="#D3DDE8"/><path d="${ellD(c, d, Rx, R)}" fill="#FAFCFE"/></svg>`, `<svg width="${W_}" height="${H_}"></svg>`, rimSvg(c, d)];
   }
   /* ---------- куски упражнения ---------- */
+  /* 26.12 (ученик: «задания для письма не отображались»): на ноутбуке поле для текста уезжало на последнюю подстраницу, уже без плана. Одно поле в упражнении — не делим */
+  const hwWrite = el => el.querySelectorAll("textarea:not(.out)").length === 1 && !el.querySelector(".opts,.match,input:not([type=hidden])");
   function ckUnits(g) {                    // { kind, U } — что делить; null — упражнение целиком
     const el = g.el, fg = el.querySelector(".sd-gm-fg");
     if (fg) { const U = [...fg.children].filter(x => x.classList.contains("sd-gm-fc")); return U.length > 4 ? { kind: "fc", U } : null }
     if (HWT && el.querySelector("#spgo")) return null;      // 23.12: говорение теста — одной страницей: план, запись и плеер вместе
+    if (HWT && hwWrite(el)) return null;      // 26.12: письмо теста — тоже одной страницей: план и поле для текста вместе
     const m = el.querySelector(".match");
     if (m && m.querySelector(":scope>.cb,:scope>.cb1")) { const cells = [...m.children].filter(x => !/^(svg)$/i.test(x.tagName) && !x.classList.contains("sd-gm-thr") && !x.classList.contains("lx-lines")), rows = [];
       for (let i = 0; i + 2 < cells.length; i += 3) rows.push([cells[i], cells[i + 1], cells[i + 2]]);
@@ -439,12 +442,15 @@
     if (P) { const same = ckEl._g === g && ckEl._n === P.length, was = same ? ckEl._ck : -1;
       ckEl.innerHTML = `<svg class="sd-gm-ckw" width="0" height="0" aria-hidden="true"><path d=""/><defs><radialGradient id="sd-gm-bg" cx=".42" cy=".62" r=".62"><stop offset="0" stop-color="#FFFBE3"/><stop offset=".45" stop-color="#FFD45E"/><stop offset="1" stop-color="#F29A1E"/></radialGradient></defs></svg>`
         + P.map((_, k) => `<button type="button" class="${k < g.ck ? "lit" : k === g.ck ? "lit on" : ""}${k <= g.ck && k > was && same ? " pop" : ""}" data-k="${k}" aria-label="${k + 1} / ${P.length}" title="${k + 1} / ${P.length}">${BULB}</button>`).join("");
+      if (HWT) { const b = document.createElement("button"), last = g.ck >= P.length - 1, U_ = lang() === "uk"; b.type = "button"; b.className = "sd-gm-pgn" + (last ? " last" : ""); b.disabled = last;      // 26.12: тест ДЗ — страницы видны словами, не только лампочками
+        b.textContent = `${U_ ? "Сторінка" : "Страница"} ${g.ck + 1} ${U_ ? "з" : "из"} ${P.length}${last ? "" : U_ ? " · далі ›" : " · дальше ›"}`; b.onclick = () => ckGo(g.ck + 1); ckEl.appendChild(b) }
       ckEl._g = g; ckEl._n = P.length; ckEl._ck = g.ck; ckPlace() }
     const ok = bar.querySelector(".sd-gm-ok"); if (ok) ok.classList.toggle("more", !!(P && g.ck < P.length - 1) || ok.classList.contains("nx"));
   }
   /* лампочки — по нижней дуге ободка внутреннего круга (между ‹ и «Далі»), цоколем к центру, на проводе вдоль ободка */
   function ckPlace() {
-    const bs = [...ckEl.querySelectorAll("button")]; if (!RG.on || !bs.length) return;
+    const bs = [...ckEl.querySelectorAll("button[data-k]")]; if (!RG.on || !bs.length) return;
+    const pg = ckEl.querySelector(".sd-gm-pgn"); if (pg) { pg.style.left = RG.cx + "px"; pg.style.top = RG.cy + RG.R - 28 + "px" }
     const Rm = (RG.R + RG.Rx) / 2 + BAND / 2, n = bs.length, st = Math.min(30 / Rm * DEG, 36 / Math.max(1, n - 1)), a0 = 180 + (n - 1) * st / 2;
     bs.forEach((b, i) => { const d = a0 - i * st, [x, y] = onRim(d, .44); b.style.left = x + "px"; b.style.top = y + "px"; b.style.setProperty("--rot", (d - 180) + "deg") });
     const w = ckEl.querySelector(".sd-gm-ckw"), ax = RG.Rx + BAND * .44 - 13, ay = RG.R + BAND * .44 - 13, A = d => [RG.cx + Math.sin(d / DEG) * ax, RG.cy - Math.cos(d / DEG) * ay], e = st * .7,
@@ -3480,8 +3486,11 @@ html.gm-ring.gm-hwt .page .gm-show .box.bank{display:flex!important;flex-wrap:wr
 html.gm-ring.gm-hwt .page .gm-show .task:not(.sd-gm-msg){display:block!important;text-align:center;font-size:14px;line-height:1.4;font-weight:600;color:#4A5876;margin:0 auto 10px!important;max-width:560px}
 html.gm-ring.gm-hwt .page .gm-show .task .hwx-more{display:none}
 html.gm-ring.gm-hwt .page .gm-show p.it:has(button){text-align:center;margin-top:16px!important}
-html.gm-ring.gm-hwt .page .gm-show textarea{width:100%!important;box-sizing:border-box;max-height:30vh}
+html.gm-ring.gm-hwt .page .gm-show textarea{width:100%!important;box-sizing:border-box;max-height:30vh;display:block;margin-left:auto!important;margin-right:auto!important}
 html.gm-ring.gm-hwt .page .gm-show .it:has(textarea){width:min(600px,100%)}
+/* 26.12: низкий экран — поле письма ниже (внутри прокручивается), чтобы план и текст стояли вместе крупным шрифтом */
+@media(max-height:860px){html.gm-ring.gm-hwt .page .gm-show textarea{height:clamp(84px,15vh,128px)!important;line-height:1.45}
+html.gm-ring.gm-hwt .page .gm-show:has(textarea) .task:not(.sd-gm-msg){line-height:1.3;margin-bottom:6px!important}html.gm-ring.gm-hwt .page .gm-show:has(textarea) .it p{line-height:1.35;margin:3px 0}}
 html.gm-ring .page>.ex.gm-card,html.gm-ring .page>.rule.gm-card{display:block!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
 html.gm-ring .page>.ex.gm-card>.lk-fr,html.gm-ring .page .reading>.lk-fr,html.gm-ring .page .reading::before,html.gm-ring .page .reading::after{display:none!important}
 html.gm-ring .page .reading{margin:0!important;background:none!important;box-shadow:none!important;border:0!important;padding:0!important}
@@ -3553,6 +3562,8 @@ html:not(.gm-ring) .sd-gm-nav,html:not(.gm-ring) .sd-gm-ck,html:not(.gm-ring) .s
 .sd-gm-ckw{position:fixed;left:0;top:0;pointer-events:none;overflow:visible}
 .sd-gm-ckw path{fill:none;stroke:rgba(70,90,118,.6);stroke-width:1.6;stroke-linecap:round}
 .sd-gm-ck button{position:fixed;width:20px;height:30px;padding:0;border:0;background:none;cursor:pointer;transform:translate(-50%,-50%) rotate(var(--rot,0deg));transition:transform .2s}
+.sd-gm-ck button.sd-gm-pgn{width:auto;height:auto;padding:4px 14px;border-radius:14px;background:#2F6FDB;color:#fff;font:600 14px/1.35 system-ui,sans-serif;white-space:nowrap;transform:translate(-50%,-50%);box-shadow:0 3px 10px rgba(30,60,130,.25)}
+.sd-gm-ck button.sd-gm-pgn:hover{transform:translate(-50%,-50%) scale(1.04)}.sd-gm-ck button.sd-gm-pgn.last{background:#E6ECF6;color:#4A5876;box-shadow:none;cursor:default;transform:translate(-50%,-50%)}
 .sd-gm-ck button:hover{transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(1.15)}
 .sd-gm-ck svg{width:20px;height:30px;display:block;overflow:visible;transition:filter .35s}
 .sd-gm-ck .b0{fill:#8794A6}
