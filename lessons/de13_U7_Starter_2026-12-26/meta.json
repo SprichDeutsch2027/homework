@@ -1,0 +1,196 @@
+{
+ "slug": "de13_U7_Starter_2026-12-26",
+ "date": "2026-12-26",
+ "date_h": "26.12.2026",
+ "id": "de13_U7",
+ "level": "Starter",
+ "title": "Im Supermarkt: Abteilungen & Produkte · урок 7",
+ "stufe": "Starter",
+ "lang": "ru",
+ "sex": "m",
+ "part1": true,
+ "part2": true,
+ "part3": true,
+ "words": [
+  {
+   "w": "der Supermarkt",
+   "f": "die Supermärkte",
+   "tr": "супермаркет",
+   "ex": "Der Supermarkt ist sehr groß.",
+   "ext": "Супермаркет очень большой.",
+   "k": "c"
+  },
+  {
+   "w": "der Einkaufswagen",
+   "f": "die Einkaufswagen",
+   "tr": "тележка для покупок",
+   "ex": "Der Einkaufswagen ist kaputt.",
+   "ext": "Тележка сломана.",
+   "k": "c"
+  },
+  {
+   "w": "der Korb",
+   "f": "die Körbe",
+   "tr": "корзина",
+   "ex": "Mein Korb ist rot.",
+   "ext": "Моя корзина красная.",
+   "k": "c"
+  },
+  {
+   "w": "die Milch",
+   "tr": "молоко",
+   "ex": "Die Milch ist kalt.",
+   "ext": "Молоко холодное.",
+   "k": "c"
+  },
+  {
+   "w": "das Fleisch",
+   "tr": "мясо",
+   "ex": "Wir kaufen heute Fleisch.",
+   "ext": "Мы сегодня покупаем мясо.",
+   "k": "c"
+  },
+  {
+   "w": "der Fisch",
+   "f": "die Fische",
+   "tr": "рыба",
+   "ex": "Der Fisch kostet acht Euro.",
+   "ext": "Рыба стоит восемь евро.",
+   "k": "c"
+  },
+  {
+   "w": "der Reis",
+   "tr": "рис",
+   "ex": "Reis ist nicht teuer.",
+   "ext": "Рис недорогой.",
+   "k": "c"
+  },
+  {
+   "w": "die Nudeln",
+   "f": "nur Plural",
+   "tr": "макароны",
+   "ex": "Das Kind möchte Nudeln.",
+   "ext": "Ребёнок хочет макароны.",
+   "k": "c"
+  },
+  {
+   "w": "die Getränke",
+   "f": "das Getränk",
+   "tr": "напитки",
+   "ex": "Die Getränke sind dort.",
+   "ext": "Напитки там.",
+   "k": "c"
+  },
+  {
+   "w": "suchen",
+   "f": "er sucht",
+   "tr": "искать",
+   "ex": "Wir suchen das Brot.",
+   "ext": "Мы ищем хлеб.",
+   "k": "c"
+  },
+  {
+   "w": "hinten",
+   "tr": "сзади, в глубине",
+   "ex": "Das Bad ist hinten.",
+   "ext": "Ванная в глубине квартиры.",
+   "k": "s"
+  },
+  {
+   "w": "holen",
+   "f": "er holt",
+   "tr": "принести, сходить за",
+   "ex": "Ich hole einen Stuhl.",
+   "ext": "Я принесу стул.",
+   "k": "s"
+  },
+  {
+   "w": "das Öl",
+   "tr": "растительное масло",
+   "ex": "Das Öl ist teuer.",
+   "ext": "Масло дорогое.",
+   "k": "s"
+  },
+  {
+   "w": "das Salz",
+   "tr": "соль",
+   "ex": "Wo ist das Salz?",
+   "ext": "Где соль?",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 3,
+ "words2": [
+  {
+   "w": "der Supermarkt",
+   "uk": "супермаркет",
+   "ru": "супермаркет"
+  },
+  {
+   "w": "der Einkaufswagen",
+   "uk": "візок для покупок",
+   "ru": "тележка для покупок"
+  },
+  {
+   "w": "der Korb",
+   "uk": "кошик",
+   "ru": "корзина"
+  },
+  {
+   "w": "die Milch",
+   "uk": "молоко",
+   "ru": "молоко"
+  },
+  {
+   "w": "das Fleisch",
+   "uk": "м’ясо",
+   "ru": "мясо"
+  },
+  {
+   "w": "der Fisch",
+   "uk": "риба",
+   "ru": "рыба"
+  },
+  {
+   "w": "der Reis",
+   "uk": "рис",
+   "ru": "рис"
+  },
+  {
+   "w": "die Nudeln",
+   "uk": "макарони",
+   "ru": "макароны"
+  },
+  {
+   "w": "die Getränke",
+   "uk": "напої",
+   "ru": "напитки"
+  },
+  {
+   "w": "suchen",
+   "uk": "шукати",
+   "ru": "искать"
+  },
+  {
+   "w": "hinten",
+   "uk": "позаду, в глибині",
+   "ru": "сзади, в глубине"
+  },
+  {
+   "w": "holen",
+   "uk": "принести, сходити по",
+   "ru": "принести, сходить за"
+  },
+  {
+   "w": "das Öl",
+   "uk": "олія",
+   "ru": "растительное масло"
+  },
+  {
+   "w": "das Salz",
+   "uk": "сіль",
+   "ru": "соль"
+  }
+ ]
+}
