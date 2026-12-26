@@ -1,0 +1,271 @@
+{
+ "slug": "en15_U7_A1_2026-12-26",
+ "date": "2026-12-26",
+ "date_h": "26.12.2026",
+ "id": "en15_U7",
+ "level": "A1",
+ "title": "Morning Routine & Daily Schedule · lesson 7",
+ "stufe": "A1",
+ "lang": "ru",
+ "sex": "m",
+ "part1": true,
+ "words": [
+  {
+   "w": "a towel /ˈtaʊəl/ (towels)",
+   "tr": "полотенце",
+   "ex": "This towel is wet.",
+   "ext": "Это полотенце мокрое.",
+   "k": "c"
+  },
+  {
+   "w": "get up /ˌɡet ˈʌp/ (get – got – gotten)",
+   "tr": "вставать (с кровати)",
+   "ex": "We get up at seven.",
+   "ext": "Мы встаём в семь.",
+   "k": "c"
+  },
+  {
+   "w": "have breakfast /ˈbrekfəst/ (have – had – had; без a)",
+   "tr": "завтракать",
+   "ex": "They have breakfast at eight.",
+   "ext": "Они завтракают в восемь.",
+   "k": "c"
+  },
+  {
+   "w": "shave /ʃeɪv/ (a shaver — бритва)",
+   "tr": "бриться",
+   "ex": "My dad shaves on Sundays.",
+   "ext": "Мой папа бреется по воскресеньям.",
+   "k": "c"
+  },
+  {
+   "w": "a commute /kəˈmjuːt/ (to commute — ездить на работу)",
+   "tr": "дорога на работу или учёбу",
+   "ex": "My commute is short.",
+   "ext": "Мой путь на работу короткий.",
+   "k": "c"
+  },
+  {
+   "w": "set the alarm /ˌset ði əˈlɑːrm/ (set – set – set)",
+   "tr": "ставить будильник",
+   "ex": "Please set the alarm.",
+   "ext": "Пожалуйста, поставь будильник.",
+   "k": "c"
+  },
+  {
+   "w": "a mirror /ˈmɪrər/ (in the mirror)",
+   "tr": "зеркало",
+   "ex": "The mirror is very old.",
+   "ext": "Зеркало очень старое.",
+   "k": "c"
+  },
+  {
+   "w": "get dressed /ˌɡet ˈdrest/ (a dress — платье)",
+   "tr": "одеваться",
+   "ex": "The kids get dressed fast.",
+   "ext": "Дети быстро одеваются.",
+   "k": "c"
+  },
+  {
+   "w": "wake up /ˌweɪk ˈʌp/ (wake – woke – woken)",
+   "tr": "просыпаться",
+   "ex": "I wake up at six.",
+   "ext": "Я просыпаюсь в шесть.",
+   "k": "c"
+  },
+  {
+   "w": "soap /soʊp/ (uncountable)",
+   "tr": "мыло",
+   "ex": "We need some soap.",
+   "ext": "Нам нужно мыло.",
+   "k": "c"
+  },
+  {
+   "w": "a weekday /ˈwiːkdeɪ/ (on weekdays)",
+   "tr": "будний день",
+   "ex": "Monday is a weekday.",
+   "ext": "Понедельник — будний день.",
+   "k": "c"
+  },
+  {
+   "w": "brush my teeth /ˌbrʌʃ maɪ ˈtiːθ/ (a tooth – teeth; a toothbrush)",
+   "tr": "чистить зубы",
+   "ex": "I brush my teeth twice a day.",
+   "ext": "Я чищу зубы два раза в день.",
+   "k": "c"
+  },
+  {
+   "w": "make the bed /ˌmeɪk ðə ˈbed/ (make – made – made)",
+   "tr": "заправлять кровать",
+   "ex": "Could you make the bed?",
+   "ext": "Ты не мог бы заправить кровать?",
+   "k": "c"
+  },
+  {
+   "w": "take a shower /ˌteɪk ə ˈʃaʊər/ (take – took – taken)",
+   "tr": "принимать душ",
+   "ex": "He's taking a shower now.",
+   "ext": "Он сейчас принимает душ.",
+   "k": "c"
+  },
+  {
+   "w": "wash up /ˌwɑːʃ ˈʌp/ (в США — умыться",
+   "f": "помыть руки)",
+   "tr": "умываться, мыть руки",
+   "ex": "Wash up before dinner!",
+   "ext": "Помой руки перед ужином!",
+   "k": "c"
+  },
+  {
+   "w": "skip breakfast° /skɪp/ (skipped)",
+   "tr": "пропускать завтрак",
+   "ex": "Don't skip breakfast!",
+   "ext": "Не пропускай завтрак!",
+   "k": "s"
+  },
+  {
+   "w": "leave the house° /liːv/ (leave – left – left; без from)",
+   "tr": "выходить из дома",
+   "ex": "We leave the house at nine.",
+   "ext": "Мы выходим из дома в девять.",
+   "k": "s"
+  },
+  {
+   "w": "everyday° /ˈevrideɪ/ (одно слово — прилагательное; every day — каждый день)",
+   "tr": "повседневный",
+   "ex": "These are my everyday jeans.",
+   "ext": "Это мои повседневные джинсы.",
+   "k": "s"
+  },
+  {
+   "w": "catch the bus° /kætʃ/ (catch – caught – caught)",
+   "tr": "успеть на автобус, сесть на автобус",
+   "ex": "I catch the bus here.",
+   "ext": "Я сажусь на автобус здесь.",
+   "k": "s"
+  },
+  {
+   "w": "a routine° /ruːˈtiːn/",
+   "tr": "распорядок, привычный порядок дел",
+   "ex": "I like my routine.",
+   "ext": "Мне нравится мой распорядок.",
+   "k": "s"
+  },
+  {
+   "w": "regularly° /ˈreɡjələrli/ (regular → regularly)",
+   "tr": "регулярно",
+   "ex": "She calls me regularly.",
+   "ext": "Она мне регулярно звонит.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 2,
+ "words2": [
+  {
+   "w": "a towel",
+   "uk": "рушник",
+   "ru": "полотенце"
+  },
+  {
+   "w": "get up",
+   "uk": "вставати",
+   "ru": "вставать"
+  },
+  {
+   "w": "have breakfast",
+   "uk": "снідати",
+   "ru": "завтракать"
+  },
+  {
+   "w": "shave",
+   "uk": "голитися",
+   "ru": "бриться"
+  },
+  {
+   "w": "a commute",
+   "uk": "дорога на роботу",
+   "ru": "дорога на работу"
+  },
+  {
+   "w": "set the alarm",
+   "uk": "ставити будильник",
+   "ru": "ставить будильник"
+  },
+  {
+   "w": "a mirror",
+   "uk": "дзеркало",
+   "ru": "зеркало"
+  },
+  {
+   "w": "get dressed",
+   "uk": "одягатися",
+   "ru": "одеваться"
+  },
+  {
+   "w": "wake up",
+   "uk": "прокидатися",
+   "ru": "просыпаться"
+  },
+  {
+   "w": "soap",
+   "uk": "мило",
+   "ru": "мыло"
+  },
+  {
+   "w": "a weekday",
+   "uk": "будній день",
+   "ru": "будний день"
+  },
+  {
+   "w": "brush my teeth",
+   "uk": "чистити зуби",
+   "ru": "чистить зубы"
+  },
+  {
+   "w": "make the bed",
+   "uk": "застеляти ліжко",
+   "ru": "заправлять кровать"
+  },
+  {
+   "w": "take a shower",
+   "uk": "приймати душ",
+   "ru": "принимать душ"
+  },
+  {
+   "w": "wash up",
+   "uk": "вмиватися",
+   "ru": "умываться"
+  },
+  {
+   "w": "skip breakfast",
+   "uk": "пропускати сніданок",
+   "ru": "пропускать завтрак"
+  },
+  {
+   "w": "leave the house",
+   "uk": "виходити з дому",
+   "ru": "выходить из дома"
+  },
+  {
+   "w": "everyday",
+   "uk": "повсякденний",
+   "ru": "повседневный"
+  },
+  {
+   "w": "catch the bus",
+   "uk": "встигнути на автобус",
+   "ru": "успеть на автобус"
+  },
+  {
+   "w": "a routine",
+   "uk": "розпорядок",
+   "ru": "распорядок"
+  },
+  {
+   "w": "regularly",
+   "uk": "регулярно",
+   "ru": "регулярно"
+  }
+ ]
+}
