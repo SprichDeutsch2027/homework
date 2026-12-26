@@ -199,13 +199,15 @@
  ],
  "read": {
   "t": "Today it's Rose!",
-  "a": 0,
-  "v": 1
+  "a": 3,
+  "v": 2,
+  "n": 1
  },
  "talk": {
   "t": "In line with Rose",
   "a": 0,
-  "v": 1
+  "v": 2,
+  "n": 0
  },
  "hw": "https://sprichdeutsch2027.github.io/homework/en14_U6_Starter_2026-12-26.html"
 }
