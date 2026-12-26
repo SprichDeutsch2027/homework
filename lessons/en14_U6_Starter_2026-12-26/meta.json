@@ -1,0 +1,200 @@
+{
+ "slug": "en14_U6_Starter_2026-12-26",
+ "date": "2026-12-26",
+ "date_h": "26.12.2026",
+ "id": "en14_U6",
+ "level": "Starter",
+ "title": "Checkout, Bags & Receipt · lesson 6",
+ "stufe": "Starter",
+ "lang": "ru",
+ "sex": "f",
+ "part1": true,
+ "part2": true,
+ "part3": true,
+ "words": [
+  {
+   "w": "a receipt",
+   "f": "receipts",
+   "tr": "чек",
+   "ex": "I have a receipt.",
+   "ext": "У меня есть чек.",
+   "k": "c"
+  },
+  {
+   "w": "a wallet",
+   "f": "wallets",
+   "tr": "кошелёк",
+   "ex": "Your wallet is here.",
+   "ext": "Твой кошелёк здесь.",
+   "k": "c"
+  },
+  {
+   "w": "a line",
+   "f": "lines",
+   "tr": "очередь",
+   "ex": "This line is long.",
+   "ext": "Эта очередь длинная.",
+   "k": "c"
+  },
+  {
+   "w": "a bag",
+   "f": "bags",
+   "tr": "пакет, сумка",
+   "ex": "My bag is big.",
+   "ext": "Моя сумка большая.",
+   "k": "c"
+  },
+  {
+   "w": "a scanner",
+   "f": "scanners",
+   "tr": "сканер",
+   "ex": "The scanner is new.",
+   "ext": "Сканер новый.",
+   "k": "c"
+  },
+  {
+   "w": "cash",
+   "f": "uncountable",
+   "tr": "наличные",
+   "ex": "I have some cash.",
+   "ext": "У меня есть наличные.",
+   "k": "c"
+  },
+  {
+   "w": "a cashier",
+   "f": "cashiers",
+   "tr": "кассир",
+   "ex": "She is a cashier.",
+   "ext": "Она кассир.",
+   "k": "c"
+  },
+  {
+   "w": "a bottle",
+   "f": "bottles",
+   "tr": "бутылка",
+   "ex": "The bottle is empty.",
+   "ext": "Бутылка пустая.",
+   "k": "c"
+  },
+  {
+   "w": "a coin",
+   "f": "coins",
+   "tr": "монета",
+   "ex": "It's an old coin.",
+   "ext": "Это старая монета.",
+   "k": "c"
+  },
+  {
+   "w": "a credit card",
+   "f": "credit cards",
+   "tr": "кредитная карта",
+   "ex": "Is this your credit card?",
+   "ext": "Это твоя кредитная карта?",
+   "k": "c"
+  },
+  {
+   "w": "wait",
+   "f": "she waits",
+   "tr": "ждать",
+   "ex": "Please wait here.",
+   "ext": "Подождите здесь, пожалуйста.",
+   "k": "s"
+  },
+  {
+   "w": "a machine",
+   "f": "machines",
+   "tr": "автомат, аппарат",
+   "ex": "The machine is old.",
+   "ext": "Автомат старый.",
+   "k": "s"
+  },
+  {
+   "w": "empty",
+   "tr": "пустой",
+   "ex": "The store is empty.",
+   "ext": "Магазин пустой.",
+   "k": "s"
+  },
+  {
+   "w": "full",
+   "tr": "полный",
+   "ex": "The cart is full.",
+   "ext": "Тележка полная.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 3,
+ "words2": [
+  {
+   "w": "a receipt",
+   "uk": "чек",
+   "ru": "чек"
+  },
+  {
+   "w": "a wallet",
+   "uk": "гаманець",
+   "ru": "кошелёк"
+  },
+  {
+   "w": "a line",
+   "uk": "черга",
+   "ru": "очередь"
+  },
+  {
+   "w": "a bag",
+   "uk": "пакет, сумка",
+   "ru": "пакет, сумка"
+  },
+  {
+   "w": "a scanner",
+   "uk": "сканер",
+   "ru": "сканер"
+  },
+  {
+   "w": "cash",
+   "uk": "готівка",
+   "ru": "наличные"
+  },
+  {
+   "w": "a cashier",
+   "uk": "касир",
+   "ru": "кассир"
+  },
+  {
+   "w": "a bottle",
+   "uk": "пляшка",
+   "ru": "бутылка"
+  },
+  {
+   "w": "a coin",
+   "uk": "монета",
+   "ru": "монета"
+  },
+  {
+   "w": "a credit card",
+   "uk": "кредитна картка",
+   "ru": "кредитная карта"
+  },
+  {
+   "w": "wait",
+   "uk": "чекати",
+   "ru": "ждать"
+  },
+  {
+   "w": "a machine",
+   "uk": "автомат, апарат",
+   "ru": "автомат, аппарат"
+  },
+  {
+   "w": "empty",
+   "uk": "порожній",
+   "ru": "пустой"
+  },
+  {
+   "w": "full",
+   "uk": "повний",
+   "ru": "полный"
+  }
+ ]
+}
