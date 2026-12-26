@@ -272,14 +272,15 @@
  "part3": true,
  "read": {
   "t": "Look Down, Linda!",
-  "a": 0,
-  "v": 1
+  "a": 5,
+  "v": 2,
+  "n": 1
  },
  "talk": {
   "t": "Coffee with Linda",
-  "a": 0,
-  "v": 2,
-  "n": 0
+  "a": 12,
+  "v": 3,
+  "n": 1
  },
  "hw": "https://sprichdeutsch2027.github.io/homework/en15_U7_A1_2026-12-26.html"
 }
