@@ -1,0 +1,35 @@
+{
+ "default": {
+  "n": 40,
+  "turbo_ok": 26,
+  "small_ok": 27,
+  "shift_gt3": 7,
+  "rng!": 11.3,
+  "rng?": 12.8,
+  "rng.": 12.0
+ },
+ "mel": {
+  "n": 40,
+  "turbo_ok": 26,
+  "small_ok": 28,
+  "shift_gt3": 3,
+  "rng!": 11.9,
+  "rng?": 12.8,
+  "rng.": 10.9
+ },
+ "maxr": {
+  "n": 40,
+  "turbo_ok": 26,
+  "small_ok": 28,
+  "shift_gt3": 3,
+  "rng!": 13.0,
+  "rng?": 13.4,
+  "rng.": 11.7
+ },
+ "takes_rng_min_max": [
+  2.6,
+  22.8
+ ],
+ "changed": 25,
+ "note": "26.12, run 51915962796; несовпадения turbo — запись (цифры, Sofia/Sophia, Lea/Leah, OK), голосом 1 (Druh → druk)"
+}

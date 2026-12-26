@@ -1,0 +1,2762 @@
+{
+"en_t5x009": {
+"text": "Oh no … too late!",
+"v": "m",
+"takes": [
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t5x009__0.wav",
+"small": "Oh no, too late.",
+"turbo": "Oh no, too late!",
+"ok_s": true,
+"ok_t": true,
+"rng": 20.214411816910342,
+"shift": 7.51,
+"dur": 1.76
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t5x009__1.wav",
+"small": "Oh no, too late.",
+"turbo": "Oh no, too late!",
+"ok_s": true,
+"ok_t": true,
+"rng": 11.474279070070692,
+"shift": 8.39,
+"dur": 1.6
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t5x009__2.wav",
+"small": "Oh no, too late.",
+"turbo": "Oh, no, too late.",
+"ok_s": true,
+"ok_t": true,
+"rng": 14.791218583009073,
+"shift": 5.82,
+"dur": 2.48
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t5x009__3.wav",
+"small": "Oh no, too late.",
+"turbo": "Oh no, too late!",
+"ok_s": true,
+"ok_t": true,
+"rng": 17.285235340818463,
+"shift": 4.38,
+"dur": 1.52
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t5x009__4.wav",
+"small": "Oh no, too late.",
+"turbo": "Oh no, too late.",
+"ok_s": true,
+"ok_t": true,
+"rng": 16.909462661571954,
+"shift": 6.73,
+"dur": 1.84
+}
+],
+"chosen": {
+"f": "g3-mel_en_0/qwen_cl/en_t5x009.wav",
+"small": "Oh no, too late.",
+"turbo": "Oh no, too late!",
+"ok_s": true,
+"ok_t": true,
+"rng": 17.285235340818463,
+"shift": 4.38,
+"dur": 1.52
+}
+},
+"en_t6x009": {
+"text": "Yes, and your poster is great!",
+"v": "m",
+"takes": [
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t6x009__0.wav",
+"small": "Yes, and your poster is great.",
+"turbo": "Yes, and your poster is great!",
+"ok_s": true,
+"ok_t": true,
+"rng": 10.317800055378989,
+"shift": -0.15,
+"dur": 2.0
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t6x009__1.wav",
+"small": "Yes, and your poster is great.",
+"turbo": "Yes, and your poster is great.",
+"ok_s": true,
+"ok_t": true,
+"rng": 7.869092167028516,
+"shift": -4.99,
+"dur": 2.4
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t6x009__2.wav",
+"small": "Yes, and your poster is great.",
+"turbo": "Yes, and your poster is great.",
+"ok_s": true,
+"ok_t": true,
+"rng": 10.29697417518901,
+"shift": -2.54,
+"dur": 2.24
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t6x009__3.wav",
+"small": "Yes, and your poster is great.",
+"turbo": "Yes, and your poster is great.",
+"ok_s": true,
+"ok_t": true,
+"rng": 8.667696624247583,
+"shift": -1.97,
+"dur": 2.56
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t6x009__4.wav",
+"small": "Yes, and your poster is great.",
+"turbo": "Yes, and your poster is great.",
+"ok_s": true,
+"ok_t": true,
+"rng": 12.597596779108176,
+"shift": -3.35,
+"dur": 2.64
+}
+],
+"chosen": {
+"f": "g3-mel_en_1/qwen_cl/en_t6x009.wav",
+"small": "Yes, and your poster is great.",
+"turbo": "Yes, and your poster is great!",
+"ok_s": true,
+"ok_t": true,
+"rng": 10.317800055378989,
+"shift": -0.15,
+"dur": 2.0
+}
+},
+"en_t4x010": {
+"text": "But you have a cheap lamp!",
+"v": "f",
+"takes": [
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t4x010__0.wav",
+"small": "but you have a cheap lamp.",
+"turbo": "But you have a cheap lamp.",
+"ok_s": true,
+"ok_t": true,
+"rng": 6.692529648506236,
+"shift": 5.46,
+"dur": 1.68
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t4x010__1.wav",
+"small": "but you have a cheap lamp.",
+"turbo": "but you have a cheap lamp.",
+"ok_s": true,
+"ok_t": true,
+"rng": 5.502230754569764,
+"shift": 2.64,
+"dur": 1.28
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t4x010__2.wav",
+"small": "But you have a cheap lamp.",
+"turbo": "But you have a cheap lamp.",
+"ok_s": true,
+"ok_t": true,
+"rng": 6.254010920049575,
+"shift": -0.82,
+"dur": 1.6
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t4x010__3.wav",
+"small": "but you have a cheap lamp.",
+"turbo": "But you have a cheap lamp.",
+"ok_s": true,
+"ok_t": true,
+"rng": 6.480973883262806,
+"shift": 3.84,
+"dur": 1.28
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t4x010__4.wav",
+"small": "But you have a cheap lamp.",
+"turbo": "But you have a cheap lamp.",
+"ok_s": true,
+"ok_t": true,
+"rng": 8.103392321728684,
+"shift": -1.38,
+"dur": 1.52
+}
+],
+"chosen": {
+"f": "g3-mel_en_2/qwen_cl/en_t4x010.wav",
+"small": "but you have a cheap lamp.",
+"turbo": "but you have a cheap lamp.",
+"ok_s": true,
+"ok_t": true,
+"rng": 5.502230754569764,
+"shift": 2.64,
+"dur": 1.28
+}
+},
+"en_t4x005": {
+"text": "Old, yes. But it doesn't work!",
+"v": "f",
+"takes": [
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t4x005__0.wav",
+"small": "Old yes, but it doesn't work.",
+"turbo": "Old yes, but it doesn't work.",
+"ok_s": true,
+"ok_t": true,
+"rng": 7.526986036511204,
+"shift": 1.25,
+"dur": 2.08
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t4x005__1.wav",
+"small": "Oh, yes, but it doesn't work",
+"turbo": "Old yes, but it doesn't work.",
+"ok_s": false,
+"ok_t": true,
+"rng": 10.120093783076618,
+"shift": 3.11,
+"dur": 2.24
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t4x005__2.wav",
+"small": "Old yes, but it doesn't work.",
+"turbo": "Old, yes, but it doesn't work.",
+"ok_s": true,
+"ok_t": true,
+"rng": 8.609887255340881,
+"shift": 3.0,
+"dur": 2.08
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t4x005__3.wav",
+"small": "Old yes, but it doesn't work.",
+"turbo": "Old yes, but it doesn't work.",
+"ok_s": true,
+"ok_t": true,
+"rng": 10.816566118110362,
+"shift": 0.92,
+"dur": 2.8
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t4x005__4.wav",
+"small": "Old yes, but it doesn't work.",
+"turbo": "Old yes, but it doesn't work.",
+"ok_s": true,
+"ok_t": true,
+"rng": 7.94896441898868,
+"shift": -1.46,
+"dur": 1.84
+}
+],
+"chosen": {
+"f": "g3-mel_en_3/qwen_cl/en_t4x005.wav",
+"small": "Old yes, but it doesn't work.",
+"turbo": "Old yes, but it doesn't work.",
+"ok_s": true,
+"ok_t": true,
+"rng": 7.526986036511204,
+"shift": 1.25,
+"dur": 2.08
+}
+},
+"en_t5x017": {
+"text": "Now Ben is on time – well, almost!",
+"v": "m",
+"takes": [
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t5x017__0.wav",
+"small": "Now Ben is on time well almost",
+"turbo": "Now, Ben is on time, well, almost.",
+"ok_s": true,
+"ok_t": true,
+"rng": 14.426395693562572,
+"shift": 1.13,
+"dur": 2.48
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t5x017__1.wav",
+"small": "Now, Ben is on time. Well, almost.",
+"turbo": "Now Ben is on time. Well, almost.",
+"ok_s": true,
+"ok_t": true,
+"rng": 7.807137389780473,
+"shift": -5.55,
+"dur": 2.96
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t5x017__2.wav",
+"small": "Now, Ben is on time. Well, almost.",
+"turbo": "Now Ben is on time. Well, almost.",
+"ok_s": true,
+"ok_t": true,
+"rng": 6.2840457333464235,
+"shift": -4.59,
+"dur": 2.96
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t5x017__3.wav",
+"small": "Now, Ben is on time. Well, almost.",
+"turbo": "Now Ben is on time. Well, almost.",
+"ok_s": true,
+"ok_t": true,
+"rng": 16.587139479759593,
+"shift": -2.88,
+"dur": 2.8
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t5x017__4.wav",
+"small": "Now, Ben is on time. Well, almost.",
+"turbo": "Now Ben is on time, well, almost.",
+"ok_s": true,
+"ok_t": true,
+"rng": 10.306927591416514,
+"shift": -3.18,
+"dur": 2.88
+}
+],
+"chosen": {
+"f": "g3-mel_en_0/qwen_cl/en_t5x017.wav",
+"small": "Now Ben is on time well almost",
+"turbo": "Now, Ben is on time, well, almost.",
+"ok_s": true,
+"ok_t": true,
+"rng": 14.426395693562572,
+"shift": 1.13,
+"dur": 2.48
+}
+},
+"en_t3x004": {
+"text": "Sorry, can you repeat that? Slowly, please!",
+"v": "m",
+"takes": [
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t3x004__0.wav",
+"small": "Sorry, can you repeat that? Slowly please.",
+"turbo": "Sorry, can you repeat that? Slowly, please.",
+"ok_s": true,
+"ok_t": true,
+"rng": 13.83386503566976,
+"shift": 2.03,
+"dur": 3.44
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t3x004__1.wav",
+"small": "Sorry, can you repeat that? Slowly, please.",
+"turbo": "Sorry, can you repeat that? Slowly, please.",
+"ok_s": true,
+"ok_t": true,
+"rng": 13.474853210830233,
+"shift": 5.8,
+"dur": 3.92
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t3x004__2.wav",
+"small": "Sorry, can you repeat that? Slowly, please.",
+"turbo": "Sorry, can you repeat that? Slowly, please.",
+"ok_s": true,
+"ok_t": true,
+"rng": 14.36076989726272,
+"shift": 2.26,
+"dur": 3.2
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t3x004__3.wav",
+"small": "Sorry, can you repeat that? Slowly, please.",
+"turbo": "Sorry, can you repeat that? Slowly, please.",
+"ok_s": true,
+"ok_t": true,
+"rng": 17.238732902325484,
+"shift": 2.09,
+"dur": 3.76
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t3x004__4.wav",
+"small": "Sorry, can you repeat that? Slowly, please.",
+"turbo": "Sorry, can you repeat that? Slowly, please.",
+"ok_s": true,
+"ok_t": true,
+"rng": 12.991732149021244,
+"shift": 3.23,
+"dur": 3.2
+}
+],
+"chosen": {
+"f": "g3-mel_en_1/qwen_cl/en_t3x004.wav",
+"small": "Sorry, can you repeat that? Slowly, please.",
+"turbo": "Sorry, can you repeat that? Slowly, please.",
+"ok_s": true,
+"ok_t": true,
+"rng": 14.36076989726272,
+"shift": 2.26,
+"dur": 3.2
+}
+},
+"en_t5x004": {
+"text": "Hmm. Then I take her. But on Thursday you take her!",
+"v": "f",
+"takes": [
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t5x004__0.wav",
+"small": "Hmm. Then I take her, but on Thursday you take her.",
+"turbo": "Hmm, then I take her, but on Thursday you take her.",
+"ok_s": true,
+"ok_t": true,
+"rng": 13.014969144172603,
+"shift": 3.66,
+"dur": 2.96
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t5x004__1.wav",
+"small": "Hmm, then I take her, but on Thursday you take her.",
+"turbo": "Hmm, then I take her, but on Thursday you take her.",
+"ok_s": true,
+"ok_t": true,
+"rng": 16.118345897778916,
+"shift": 2.73,
+"dur": 3.52
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t5x004__2.wav",
+"small": "Hmm. Then I take her. But on Thursday you take her?",
+"turbo": "Hmm. Then I take her. But on Thursday you take her?",
+"ok_s": true,
+"ok_t": true,
+"rng": 10.751806169986915,
+"shift": -0.78,
+"dur": 4.24
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t5x004__3.wav",
+"small": "Hmm then I take her but on Thursday you take her",
+"turbo": "Hmm. Then I take her, but on Thursday, you take her.",
+"ok_s": true,
+"ok_t": true,
+"rng": 6.765784161480073,
+"shift": -2.33,
+"dur": 3.92
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t5x004__4.wav",
+"small": "Hmm, then I take her, but on Thursday, you take her?",
+"turbo": "Hmm, then I take her, but on Thursday, you take her?",
+"ok_s": true,
+"ok_t": true,
+"rng": 9.757651871514055,
+"shift": 5.13,
+"dur": 3.76
+}
+],
+"chosen": {
+"f": "g3-mel_en_2/qwen_cl/en_t5x004.wav",
+"small": "Hmm, then I take her, but on Thursday you take her.",
+"turbo": "Hmm, then I take her, but on Thursday you take her.",
+"ok_s": true,
+"ok_t": true,
+"rng": 16.118345897778916,
+"shift": 2.73,
+"dur": 3.52
+}
+},
+"en_t5x013": {
+"text": "On Friday, the family has pizza – great!",
+"v": "m",
+"takes": [
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t5x013__0.wav",
+"small": "On Friday, the family has pizza. Great!",
+"turbo": "On Friday, the family has pizza. Great!",
+"ok_s": true,
+"ok_t": true,
+"rng": 11.059996402734795,
+"shift": 0.99,
+"dur": 2.8
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t5x013__1.wav",
+"small": "On Friday, the family has pizza. Great.",
+"turbo": "On Friday, the family has pizza. Great.",
+"ok_s": true,
+"ok_t": true,
+"rng": 10.902843011516072,
+"shift": 0.03,
+"dur": 3.36
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t5x013__2.wav",
+"small": "On Friday, the family has pizza. Great.",
+"turbo": "On Friday, the family has pizza. Great.",
+"ok_s": true,
+"ok_t": true,
+"rng": 15.45599775817653,
+"shift": 1.88,
+"dur": 3.2
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t5x013__3.wav",
+"small": "On Friday, the family has pizza. Great.",
+"turbo": "On Friday, the family has pizza great.",
+"ok_s": true,
+"ok_t": true,
+"rng": 12.016571819194258,
+"shift": -1.43,
+"dur": 3.84
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t5x013__4.wav",
+"small": "On Friday, the family has pizza. Great.",
+"turbo": "On Friday, the family has pizza. Great.",
+"ok_s": true,
+"ok_t": true,
+"rng": 18.101175899955177,
+"shift": -2.43,
+"dur": 3.12
+}
+],
+"chosen": {
+"f": "g3-mel_en_3/qwen_cl/en_t5x013.wav",
+"small": "On Friday, the family has pizza. Great.",
+"turbo": "On Friday, the family has pizza. Great.",
+"ok_s": true,
+"ok_t": true,
+"rng": 10.902843011516072,
+"shift": 0.03,
+"dur": 3.36
+}
+},
+"en_t5x006": {
+"text": "Ben! Dinner is at seven. On time!",
+"v": "f",
+"takes": [
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t5x006__0.wav",
+"small": "Ben, dinner is at seven, on time.",
+"turbo": "Ben, dinner is at 7. On time?",
+"ok_s": true,
+"ok_t": false,
+"rng": 14.549352992628902,
+"shift": 3.95,
+"dur": 2.24
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t5x006__1.wav",
+"small": "Ben, dinner is at seven on time.",
+"turbo": "Ben, dinner is at 7 on time.",
+"ok_s": true,
+"ok_t": false,
+"rng": 9.973275269650903,
+"shift": -2.73,
+"dur": 2.8
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t5x006__2.wav",
+"small": "Ben, dinner is at seven, on time.",
+"turbo": "Ben, dinner is at 7. On time?",
+"ok_s": true,
+"ok_t": false,
+"rng": 7.664330913701985,
+"shift": 0.79,
+"dur": 2.72
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t5x006__3.wav",
+"small": "Ben, dinner is at seven on time.",
+"turbo": "Ben, dinner is at 7 on time.",
+"ok_s": true,
+"ok_t": false,
+"rng": 16.12242626242916,
+"shift": 1.82,
+"dur": 2.88
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t5x006__4.wav",
+"small": "Ben, dinner is at seven. On time.",
+"turbo": "Then, dinner is at 7. On time.",
+"ok_s": true,
+"ok_t": false,
+"rng": 13.416390443256223,
+"shift": -0.35,
+"dur": 3.12
+}
+],
+"chosen": {
+"f": "g3-mel_en_0/qwen_cl/en_t5x006.wav",
+"small": "Ben, dinner is at seven, on time.",
+"turbo": "Ben, dinner is at 7. On time?",
+"ok_s": true,
+"ok_t": false,
+"rng": 7.664330913701985,
+"shift": 0.79,
+"dur": 2.72
+}
+},
+"en_t4x017": {
+"text": "Max counts his money: he has exactly ten euros!",
+"v": "m",
+"takes": [
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t4x017__0.wav",
+"small": "Max counts his money. He has exactly 10 euros.",
+"turbo": "Max counts his money, he has exactly 10 euros.",
+"ok_s": false,
+"ok_t": false,
+"rng": 11.2594930141683,
+"shift": -1.14,
+"dur": 3.68
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t4x017__1.wav",
+"small": "Max counts his money, he has exactly 10 euros.",
+"turbo": "Max counts his money, he has exactly 10 euros.",
+"ok_s": false,
+"ok_t": false,
+"rng": 8.509008208683897,
+"shift": -1.63,
+"dur": 3.12
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t4x017__2.wav",
+"small": "Max counts his money. He has exactly 10 euros.",
+"turbo": "Max counts his money. He has exactly 10 euros.",
+"ok_s": false,
+"ok_t": false,
+"rng": 9.00648444078993,
+"shift": 4.86,
+"dur": 3.68
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t4x017__3.wav",
+"small": "Max counts his money. He has exactly 10 euros.",
+"turbo": "Max counts his money. He has exactly 10 euros.",
+"ok_s": false,
+"ok_t": false,
+"rng": 14.209718960220329,
+"shift": 0.53,
+"dur": 4.08
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t4x017__4.wav",
+"small": "Max counts his money. He has exactly 10 euros.",
+"turbo": "Max counts his money, he has exactly 10 euros.",
+"ok_s": false,
+"ok_t": false,
+"rng": 8.110721901904446,
+"shift": -2.52,
+"dur": 3.52
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t4x017__5.wav",
+"small": "Max counts his money. He has exactly 10 euros.",
+"turbo": "Max counts his money, he has exactly 10 euros.",
+"ok_s": false,
+"ok_t": false,
+"rng": 10.571481255924565,
+"shift": 0.02,
+"dur": 3.36
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t4x017__6.wav",
+"small": "Max counts his money. He has exactly 10 euros.",
+"turbo": "Max counts his money, he has exactly 10 euros.",
+"ok_s": false,
+"ok_t": false,
+"rng": 9.243972973131164,
+"shift": -0.02,
+"dur": 3.28
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t4x017__7.wav",
+"small": "Max counts his money. He has exactly 10 euros",
+"turbo": "Max counts his money, he has exactly 10 euros.",
+"ok_s": false,
+"ok_t": false,
+"rng": 10.356015787226323,
+"shift": 0.89,
+"dur": 3.28
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t4x017__8.wav",
+"small": "Max counts his money. He has exactly 10 euros.",
+"turbo": "Max counts his money. He has exactly 10 euros.",
+"ok_s": false,
+"ok_t": false,
+"rng": 8.29691176721157,
+"shift": -1.11,
+"dur": 4.24
+}
+],
+"chosen": {
+"f": "g3-mel_en_1/qwen_cl/en_t4x017.wav",
+"small": "Max counts his money. He has exactly 10 euros.",
+"turbo": "Max counts his money. He has exactly 10 euros.",
+"ok_s": false,
+"ok_t": false,
+"rng": 8.29691176721157,
+"shift": -1.11,
+"dur": 4.24
+}
+},
+"en_t4x000": {
+"text": "Look, Lisa! A lamp!",
+"v": "m",
+"takes": [
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t4x000__0.wav",
+"small": "Look, Lisa. A lamp.",
+"turbo": "Look, Lisa, a lamp.",
+"ok_s": true,
+"ok_t": true,
+"rng": 12.052252247344176,
+"shift": -0.79,
+"dur": 2.32
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t4x000__1.wav",
+"small": "Look, Lisa, a lamp.",
+"turbo": "Look, Lisa, a lamp.",
+"ok_s": true,
+"ok_t": true,
+"rng": 11.680084821553365,
+"shift": 3.56,
+"dur": 1.6
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t4x000__2.wav",
+"small": "Look, Lisa, a lamp.",
+"turbo": "Look, Lisa, a lamp.",
+"ok_s": true,
+"ok_t": true,
+"rng": 8.558931762199691,
+"shift": 6.52,
+"dur": 2.24
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t4x000__3.wav",
+"small": "Look, Lisa, a lamp.",
+"turbo": "Look, Lisa, a lamp.",
+"ok_s": true,
+"ok_t": true,
+"rng": 11.714950061297372,
+"shift": -4.3,
+"dur": 1.76
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t4x000__4.wav",
+"small": "Look, Lisa, a lamp.",
+"turbo": "Look, Lisa, a lamp.",
+"ok_s": true,
+"ok_t": true,
+"rng": 13.496748424322343,
+"shift": 2.11,
+"dur": 2.56
+}
+],
+"chosen": {
+"f": "g3-mel_en_2/qwen_cl/en_t4x000.wav",
+"small": "Look, Lisa. A lamp.",
+"turbo": "Look, Lisa, a lamp.",
+"ok_s": true,
+"ok_t": true,
+"rng": 12.052252247344176,
+"shift": -0.79,
+"dur": 2.32
+}
+},
+"en_t5x008": {
+"text": "It's quarter past seven!",
+"v": "f",
+"takes": [
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t5x008__0.wav",
+"small": "It's quarter past seven.",
+"turbo": "It's quarter past seven.",
+"ok_s": true,
+"ok_t": true,
+"rng": 11.721328969027837,
+"shift": 1.73,
+"dur": 1.44
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t5x008__1.wav",
+"small": "It's quarter past seven.",
+"turbo": "It's quarter past seven.",
+"ok_s": true,
+"ok_t": true,
+"rng": 9.012555845264096,
+"shift": 2.54,
+"dur": 1.6
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t5x008__2.wav",
+"small": "It's quarter past seven.",
+"turbo": "It's quarter past seven.",
+"ok_s": true,
+"ok_t": true,
+"rng": 7.1446477047468955,
+"shift": -2.63,
+"dur": 1.44
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t5x008__3.wav",
+"small": "It's quarter past seven.",
+"turbo": "It's quarter past seven.",
+"ok_s": true,
+"ok_t": true,
+"rng": 9.318503163521981,
+"shift": -2.44,
+"dur": 1.28
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t5x008__4.wav",
+"small": "It's quarter past seven.",
+"turbo": "It's quarter past seven.",
+"ok_s": true,
+"ok_t": true,
+"rng": 13.351987337075215,
+"shift": 3.78,
+"dur": 1.6
+}
+],
+"chosen": {
+"f": "g3-mel_en_3/qwen_cl/en_t5x008.wav",
+"small": "It's quarter past seven.",
+"turbo": "It's quarter past seven.",
+"ok_s": true,
+"ok_t": true,
+"rng": 11.721328969027837,
+"shift": 1.73,
+"dur": 1.44
+}
+},
+"en_t3x012": {
+"text": "OK. I write it all down. Thank you!",
+"v": "m",
+"takes": [
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t3x012__0.wav",
+"small": "Okay, I write it all down. Thank you.",
+"turbo": "Okay, I write it all down. Thank you.",
+"ok_s": false,
+"ok_t": false,
+"rng": 18.050097844607354,
+"shift": 10.65,
+"dur": 2.8
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t3x012__1.wav",
+"small": "Okay, I write it all down. Thank you.",
+"turbo": "Okay, I write it all down. Thank you.",
+"ok_s": false,
+"ok_t": false,
+"rng": 5.96167385055367,
+"shift": -7.31,
+"dur": 2.32
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t3x012__2.wav",
+"small": "Okay, I write it all down. Thank you",
+"turbo": "Okay, I write it all down. Thank you.",
+"ok_s": false,
+"ok_t": false,
+"rng": 10.45528357218954,
+"shift": -1.98,
+"dur": 2.64
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t3x012__3.wav",
+"small": "Okay, I write it all down. Thank you.",
+"turbo": "Okay, I write it all down. Thank you.",
+"ok_s": false,
+"ok_t": false,
+"rng": 9.236447976861182,
+"shift": -0.75,
+"dur": 2.88
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t3x012__4.wav",
+"small": "Okay, I write it all down. Thank you.",
+"turbo": "Okay, I write it all down. Thank you.",
+"ok_s": false,
+"ok_t": false,
+"rng": 9.303723650967145,
+"shift": -1.28,
+"dur": 2.72
+}
+],
+"chosen": {
+"f": "g3-mel_en_0/qwen_cl/en_t3x012.wav",
+"small": "Okay, I write it all down. Thank you",
+"turbo": "Okay, I write it all down. Thank you.",
+"ok_s": false,
+"ok_t": false,
+"rng": 10.45528357218954,
+"shift": -1.98,
+"dur": 2.64
+}
+},
+"en_t2x011": {
+"text": "Nice to meet you, Sofia!",
+"v": "f",
+"takes": [
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t2x011__0.wav",
+"small": "Nice to meet you, Sophia.",
+"turbo": "Nice to meet you, Sophia.",
+"ok_s": false,
+"ok_t": false,
+"rng": 12.564181823800729,
+"shift": 0.79,
+"dur": 1.84
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t2x011__1.wav",
+"small": "Nice to meet you, Sophia.",
+"turbo": "Nice to meet you, Sophia.",
+"ok_s": false,
+"ok_t": false,
+"rng": 11.602324046260584,
+"shift": 0.43,
+"dur": 1.76
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t2x011__2.wav",
+"small": "Nice to meet you, Sophia.",
+"turbo": "Nice to meet you, Sophia.",
+"ok_s": false,
+"ok_t": false,
+"rng": 16.391964557072484,
+"shift": 2.08,
+"dur": 1.84
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t2x011__3.wav",
+"small": "Nice to meet you, Sophia.",
+"turbo": "Nice to meet you, Sophia.",
+"ok_s": false,
+"ok_t": false,
+"rng": 5.5208739746942435,
+"shift": 5.76,
+"dur": 1.2
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t2x011__4.wav",
+"small": "Nice to meet you, Sophia.",
+"turbo": "Nice to meet you, Sophia.",
+"ok_s": false,
+"ok_t": false,
+"rng": 18.191908834961126,
+"shift": -1.99,
+"dur": 1.44
+}
+],
+"chosen": {
+"f": "g3-mel_en_1/qwen_cl/en_t2x011.wav",
+"small": "Nice to meet you, Sophia.",
+"turbo": "Nice to meet you, Sophia.",
+"ok_s": false,
+"ok_t": false,
+"rng": 12.564181823800729,
+"shift": 0.79,
+"dur": 1.84
+}
+},
+"en_t5x001": {
+"text": "At what time?",
+"v": "m",
+"takes": [
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t5x001__0.wav",
+"small": "At what time?",
+"turbo": "At what time?",
+"ok_s": true,
+"ok_t": true,
+"rng": 14.023770770893789,
+"shift": -2.39,
+"dur": 0.8
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t5x001__1.wav",
+"small": "At what time?",
+"turbo": "At what time?",
+"ok_s": true,
+"ok_t": true,
+"rng": 14.23849668518728,
+"shift": -0.88,
+"dur": 1.04
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t5x001__2.wav",
+"small": "At what time?",
+"turbo": "At what time?",
+"ok_s": true,
+"ok_t": true,
+"rng": 16.956091974411812,
+"shift": 2.45,
+"dur": 1.04
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t5x001__3.wav",
+"small": "At what time?",
+"turbo": "At what time?",
+"ok_s": true,
+"ok_t": true,
+"rng": 12.330559388987197,
+"shift": -1.66,
+"dur": 1.12
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t5x001__4.wav",
+"small": "At what time?",
+"turbo": "At what time?",
+"ok_s": true,
+"ok_t": true,
+"rng": 13.903713815493239,
+"shift": -1.93,
+"dur": 0.96
+}
+],
+"chosen": {
+"f": "g3-mel_en_2/qwen_cl/en_t5x001.wav",
+"small": "At what time?",
+"turbo": "At what time?",
+"ok_s": true,
+"ok_t": true,
+"rng": 14.23849668518728,
+"shift": -0.88,
+"dur": 1.04
+}
+},
+"en_t2x004": {
+"text": "And where do you live now?",
+"v": "m",
+"takes": [
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t2x004__0.wav",
+"small": "And where do you live now?",
+"turbo": "And where do you live now?",
+"ok_s": true,
+"ok_t": true,
+"rng": 10.567246711470865,
+"shift": 0.68,
+"dur": 1.36
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t2x004__1.wav",
+"small": "And where do you live now?",
+"turbo": "And where do you live now?",
+"ok_s": true,
+"ok_t": true,
+"rng": 11.443610855504618,
+"shift": 3.45,
+"dur": 1.2
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t2x004__2.wav",
+"small": "And where do you live now?",
+"turbo": "And where do you live now?",
+"ok_s": true,
+"ok_t": true,
+"rng": 12.765760939754724,
+"shift": 2.16,
+"dur": 1.52
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t2x004__3.wav",
+"small": "And where do you live now?",
+"turbo": "And where do you live now?",
+"ok_s": true,
+"ok_t": true,
+"rng": 14.602005006516421,
+"shift": 7.03,
+"dur": 1.68
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t2x004__4.wav",
+"small": "And where do you live now?",
+"turbo": "And where do you live now?",
+"ok_s": true,
+"ok_t": true,
+"rng": 12.17223173787438,
+"shift": 4.1,
+"dur": 1.28
+}
+],
+"chosen": {
+"f": "g3-mel_en_3/qwen_cl/en_t2x004.wav",
+"small": "And where do you live now?",
+"turbo": "And where do you live now?",
+"ok_s": true,
+"ok_t": true,
+"rng": 12.765760939754724,
+"shift": 2.16,
+"dur": 1.52
+}
+},
+"en_t3x006": {
+"text": "Ah, Ö! Is that right?",
+"v": "m",
+"takes": [
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t3x006__0.wav",
+"small": "Ah, oh, omelad, is that right?",
+"turbo": "Ah, oh, Umlat, is that right?",
+"ok_s": false,
+"ok_t": false,
+"rng": 16.675649995311357,
+"shift": 7.43,
+"dur": 2.24
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t3x006__1.wav",
+"small": "Ah, oh, umlaut? Is that right?",
+"turbo": "Ah, oh umlaut, is that right?",
+"ok_s": false,
+"ok_t": false,
+"rng": 14.316456097916369,
+"shift": 0.66,
+"dur": 2.72
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t3x006__2.wav",
+"small": "Ah, oh, umload, is that right?",
+"turbo": "Ah, oh, Umlaut, is that right?",
+"ok_s": false,
+"ok_t": false,
+"rng": 20.41409080299338,
+"shift": 8.44,
+"dur": 2.8
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t3x006__3.wav",
+"small": "Ah, oh umlat, is that right?",
+"turbo": "Ah, oh umlaat, is that right?",
+"ok_s": false,
+"ok_t": false,
+"rng": 11.043535320336995,
+"shift": 5.99,
+"dur": 2.96
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t3x006__4.wav",
+"small": "Ah, ohm lot, is that right?",
+"turbo": "Ah, Om Lot, is that right?",
+"ok_s": false,
+"ok_t": false,
+"rng": 15.608773937010016,
+"shift": 6.31,
+"dur": 2.72
+}
+],
+"chosen": {
+"f": "g3-mel_en_0/qwen_cl/en_t3x006.wav",
+"small": "Ah, oh, umlaut? Is that right?",
+"turbo": "Ah, oh umlaut, is that right?",
+"ok_s": false,
+"ok_t": false,
+"rng": 14.316456097916369,
+"shift": 0.66,
+"dur": 2.72
+}
+},
+"en_t5x002": {
+"text": "At half past three. Does that work for you?",
+"v": "f",
+"takes": [
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t5x002__0.wav",
+"small": "At half past three, does that work for you?",
+"turbo": "At half past three, does that work for you?",
+"ok_s": true,
+"ok_t": true,
+"rng": 11.138073145700394,
+"shift": -0.91,
+"dur": 2.4
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t5x002__1.wav",
+"small": "at half past three. Does that work for you?",
+"turbo": "at half past three. Does that work for you?",
+"ok_s": true,
+"ok_t": true,
+"rng": 7.420982697744947,
+"shift": 1.19,
+"dur": 3.12
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t5x002__2.wav",
+"small": "at half-pass 3. Does that work for you?",
+"turbo": "half past three does that work for you",
+"ok_s": false,
+"ok_t": false,
+"rng": 5.3153247140327995,
+"shift": -1.99,
+"dur": 2.56
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t5x002__3.wav",
+"small": "At half past three, does that work for you?",
+"turbo": "At half past three, does that work for you?",
+"ok_s": true,
+"ok_t": true,
+"rng": 6.181895434156934,
+"shift": -0.8,
+"dur": 2.48
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t5x002__4.wav",
+"small": "At half past three, does that work for you?",
+"turbo": "At half past three, does that work for you?",
+"ok_s": true,
+"ok_t": true,
+"rng": 13.504775400834717,
+"shift": 0.53,
+"dur": 3.04
+}
+],
+"chosen": {
+"f": "g3-mel_en_1/qwen_cl/en_t5x002.wav",
+"small": "At half past three, does that work for you?",
+"turbo": "At half past three, does that work for you?",
+"ok_s": true,
+"ok_t": true,
+"rng": 11.138073145700394,
+"shift": -0.91,
+"dur": 2.4
+}
+},
+"en_t4x007": {
+"text": "Ten euros and fifty cents?",
+"v": "m",
+"takes": [
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t4x007__0.wav",
+"small": "10 euros and 50 cents?",
+"turbo": "10 euros and 50 cents?",
+"ok_s": false,
+"ok_t": false,
+"rng": 9.325875960270878,
+"shift": -0.91,
+"dur": 2.48
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t4x007__1.wav",
+"small": "10 euros and 50 cents?",
+"turbo": "10 euros and 50 cents?",
+"ok_s": false,
+"ok_t": false,
+"rng": 5.992335669044682,
+"shift": 2.21,
+"dur": 1.84
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t4x007__2.wav",
+"small": "10 euros and 50 cents.",
+"turbo": "10 euros and 50 cents.",
+"ok_s": false,
+"ok_t": false,
+"rng": 5.52833706480914,
+"shift": 4.55,
+"dur": 2.16
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t4x007__3.wav",
+"small": "10 euros and 50 cents?",
+"turbo": "10 euros and 50 cents.",
+"ok_s": false,
+"ok_t": false,
+"rng": 5.730840039468573,
+"shift": 3.72,
+"dur": 1.92
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t4x007__4.wav",
+"small": "10 euros and 50 cents?",
+"turbo": "10 euros and 50 cents?",
+"ok_s": false,
+"ok_t": false,
+"rng": 8.964781016389415,
+"shift": 1.67,
+"dur": 2.08
+}
+],
+"chosen": {
+"f": "g3-mel_en_2/qwen_cl/en_t4x007.wav",
+"small": "10 euros and 50 cents?",
+"turbo": "10 euros and 50 cents?",
+"ok_s": false,
+"ok_t": false,
+"rng": 9.325875960270878,
+"shift": -0.91,
+"dur": 2.48
+}
+},
+"en_t3x008": {
+"text": "Finn, what's your mom's phone number?",
+"v": "m",
+"takes": [
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t3x008__0.wav",
+"small": "Finn, what's your mom's phone number?",
+"turbo": "Finn, what's your mom's phone number?",
+"ok_s": true,
+"ok_t": true,
+"rng": 12.830661399735678,
+"shift": 4.31,
+"dur": 2.32
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t3x008__1.wav",
+"small": "Finn, what's your mom's phone number?",
+"turbo": "Finn, what's your mom's phone number?",
+"ok_s": true,
+"ok_t": true,
+"rng": 7.058714846641409,
+"shift": 4.15,
+"dur": 2.16
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t3x008__2.wav",
+"small": "Finn, what's your mom's phone number?",
+"turbo": "Finn, what's your mom's phone number?",
+"ok_s": true,
+"ok_t": true,
+"rng": 17.408937532221575,
+"shift": 6.45,
+"dur": 2.16
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t3x008__3.wav",
+"small": "Finn, what's your mom's phone number?",
+"turbo": "Finn, what's your mom's phone number?",
+"ok_s": true,
+"ok_t": true,
+"rng": 21.197325187574272,
+"shift": 10.28,
+"dur": 2.24
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t3x008__4.wav",
+"small": "Finn, what's your mom's phone number?",
+"turbo": "Finn, what's your mom's phone number?",
+"ok_s": true,
+"ok_t": true,
+"rng": 19.007131207593694,
+"shift": 8.19,
+"dur": 2.56
+}
+],
+"chosen": {
+"f": "g3-mel_en_3/qwen_cl/en_t3x008.wav",
+"small": "Finn, what's your mom's phone number?",
+"turbo": "Finn, what's your mom's phone number?",
+"ok_s": true,
+"ok_t": true,
+"rng": 7.058714846641409,
+"shift": 4.15,
+"dur": 2.16
+}
+},
+"en_t3x010": {
+"text": "Oh – one – seven – one, two – three – five – four?",
+"v": "m",
+"takes": [
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t3x010__0.wav",
+"small": "Oh, one, seven, one, two, three, five, four.",
+"turbo": "Oh, 171-2-3-5-4?",
+"ok_s": true,
+"ok_t": false,
+"rng": 8.299090848215396,
+"shift": -0.11,
+"dur": 2.88
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t3x010__1.wav",
+"small": "Oh, one, seven, one, two, three, five, four.",
+"turbo": "Oh, one, seven, one, two, three, five, four.",
+"ok_s": true,
+"ok_t": true,
+"rng": 7.545812155855162,
+"shift": 3.59,
+"dur": 2.8
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t3x010__2.wav",
+"small": "Oh, 1-7-1-2-3-5-4?",
+"turbo": "Oh, one, seven, one, two, three, five, four.",
+"ok_s": false,
+"ok_t": true,
+"rng": 5.31458749895878,
+"shift": 6.8,
+"dur": 2.4
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t3x010__3.wav",
+"small": "Oh, 1-7-1-2-3-5-4",
+"turbo": "Oh, one seven, one, two, three, five, four.",
+"ok_s": false,
+"ok_t": true,
+"rng": 10.186705940820936,
+"shift": 0.23,
+"dur": 3.2
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t3x010__4.wav",
+"small": "Oh, one, seven, one, two, three, five, four.",
+"turbo": "Oh, one, seven, one, two, three, five, four?",
+"ok_s": true,
+"ok_t": true,
+"rng": 8.159297252187283,
+"shift": 2.89,
+"dur": 2.96
+}
+],
+"chosen": {
+"f": "g3-mel_en_0/qwen_cl/en_t3x010.wav",
+"small": "Oh, one, seven, one, two, three, five, four.",
+"turbo": "Oh, 171-2-3-5-4?",
+"ok_s": true,
+"ok_t": false,
+"rng": 8.299090848215396,
+"shift": -0.11,
+"dur": 2.88
+}
+},
+"en_t4x001": {
+"text": "Hello! How much is it?",
+"v": "m",
+"takes": [
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t4x001__0.wav",
+"small": "Hello? How much is it?",
+"turbo": "Hello? How much is it?",
+"ok_s": true,
+"ok_t": true,
+"rng": 10.176611517243437,
+"shift": 7.24,
+"dur": 1.92
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t4x001__1.wav",
+"small": "Hello, how much is it?",
+"turbo": "Hello, how much is it?",
+"ok_s": true,
+"ok_t": true,
+"rng": 22.822596639914007,
+"shift": 14.62,
+"dur": 2.08
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t4x001__2.wav",
+"small": "Hello? How much is it?",
+"turbo": "Hello, how much is it?",
+"ok_s": true,
+"ok_t": true,
+"rng": 4.02335282123892,
+"shift": 10.58,
+"dur": 1.2
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t4x001__3.wav",
+"small": "Hello! How much is it?",
+"turbo": "Hello, how much is it?",
+"ok_s": true,
+"ok_t": true,
+"rng": 19.102951129586586,
+"shift": 8.64,
+"dur": 2.4
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t4x001__4.wav",
+"small": "Hello. How much is it?",
+"turbo": "Hello, how much is it?",
+"ok_s": true,
+"ok_t": true,
+"rng": 16.229313460069328,
+"shift": 6.65,
+"dur": 1.68
+}
+],
+"chosen": {
+"f": "g3-mel_en_1/qwen_cl/en_t4x001.wav",
+"small": "Hello. How much is it?",
+"turbo": "Hello, how much is it?",
+"ok_s": true,
+"ok_t": true,
+"rng": 16.229313460069328,
+"shift": 6.65,
+"dur": 1.68
+}
+},
+"en_t2x002": {
+"text": "Hi, Sofia! I'm Lea. Where are you from?",
+"v": "f",
+"takes": [
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t2x002__0.wav",
+"small": "Hi, Sophia. I'm Leah. Where are you from?",
+"turbo": "Hi, Sophia. I'm Leah. Where are you from?",
+"ok_s": false,
+"ok_t": false,
+"rng": 11.65198285738781,
+"shift": 4.43,
+"dur": 2.72
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t2x002__1.wav",
+"small": "Hi, Sophia. I'm Leah. Where are you from?",
+"turbo": "Hi, Sophia. I'm Leah. Where are you from?",
+"ok_s": false,
+"ok_t": false,
+"rng": 10.595706920466867,
+"shift": -0.43,
+"dur": 2.64
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t2x002__2.wav",
+"small": "Hi, Sophia. I'm Leah. Where are you from?",
+"turbo": "Hi, Sophia. I'm Leah. Where are you from?",
+"ok_s": false,
+"ok_t": false,
+"rng": 10.897818601720708,
+"shift": 2.1,
+"dur": 2.96
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t2x002__3.wav",
+"small": "Hi, Sophia. I'm Leah. Where are you from?",
+"turbo": "Hi, Sophia. I'm Leah. Where are you from?",
+"ok_s": false,
+"ok_t": false,
+"rng": 13.712890155391467,
+"shift": 3.85,
+"dur": 3.36
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t2x002__4.wav",
+"small": "Hi, Sophia. I'm Leah. Where are you from?",
+"turbo": "Hi Sophia, I'm Leah. Where are you from?",
+"ok_s": false,
+"ok_t": false,
+"rng": 7.953107295067799,
+"shift": 2.54,
+"dur": 2.48
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t2x002__5.wav",
+"small": "Hi, Sophia. I'm Leah. Where are you from?",
+"turbo": "Hi, Sophia. I'm Leah. Where are you from?",
+"ok_s": false,
+"ok_t": false,
+"rng": 16.836608304658984,
+"shift": 1.39,
+"dur": 2.88
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t2x002__6.wav",
+"small": "Hi, Sophia. I'm Leah. Where are you from?",
+"turbo": "Hi, Sophia. I'm Leah. Where are you from?",
+"ok_s": false,
+"ok_t": false,
+"rng": 9.794110304714044,
+"shift": 4.95,
+"dur": 2.64
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t2x002__7.wav",
+"small": "Hi, Sophia. I'm Leah. Where are you from?",
+"turbo": "Hi, Sophia. I'm Leah. Where are you from?",
+"ok_s": false,
+"ok_t": false,
+"rng": 11.679267770116194,
+"shift": 6.36,
+"dur": 2.32
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t2x002__8.wav",
+"small": "Hi, Sophia. I'm Leah. Where are you from?",
+"turbo": "Hi, Sophia. I'm Leah. Where are you from?",
+"ok_s": false,
+"ok_t": false,
+"rng": 5.9268190825061335,
+"shift": 2.49,
+"dur": 2.96
+}
+],
+"chosen": {
+"f": "g3-mel_en_2/qwen_cl/en_t2x002.wav",
+"small": "Hi, Sophia. I'm Leah. Where are you from?",
+"turbo": "Hi, Sophia. I'm Leah. Where are you from?",
+"ok_s": false,
+"ok_t": false,
+"rng": 16.836608304658984,
+"shift": 1.39,
+"dur": 2.88
+}
+},
+"en_t5x007": {
+"text": "Yes, yes … What time is it?",
+"v": "m",
+"takes": [
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t5x007__0.wav",
+"small": "Yes, yes, what time is it?",
+"turbo": "Yes, yes, what time is it?",
+"ok_s": true,
+"ok_t": true,
+"rng": 10.881846201592833,
+"shift": 1.68,
+"dur": 2.32
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t5x007__1.wav",
+"small": "Yes, yes, what time is it?",
+"turbo": "Yes, yes, what time is it?",
+"ok_s": true,
+"ok_t": true,
+"rng": 11.774351606757696,
+"shift": 2.95,
+"dur": 1.44
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t5x007__2.wav",
+"small": "Yes, yes. What time is it?",
+"turbo": "Yes, yes. What time is it?",
+"ok_s": true,
+"ok_t": true,
+"rng": 16.341058336856936,
+"shift": 6.46,
+"dur": 2.96
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t5x007__3.wav",
+"small": "Yes, yes, what time is it?",
+"turbo": "Yes, yes, what time is it?",
+"ok_s": true,
+"ok_t": true,
+"rng": 9.639550539576591,
+"shift": -3.84,
+"dur": 2.24
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t5x007__4.wav",
+"small": "Yes? Yes? What time is it?",
+"turbo": "Yes, yes, what time is it?",
+"ok_s": true,
+"ok_t": true,
+"rng": 13.242648508902487,
+"shift": 4.09,
+"dur": 2.08
+}
+],
+"chosen": {
+"f": "g3-mel_en_3/qwen_cl/en_t5x007.wav",
+"small": "Yes, yes, what time is it?",
+"turbo": "Yes, yes, what time is it?",
+"ok_s": true,
+"ok_t": true,
+"rng": 10.881846201592833,
+"shift": 1.68,
+"dur": 2.32
+}
+},
+"en_t6x000": {
+"text": "Grandma, who is the baby here?",
+"v": "f",
+"takes": [
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t6x000__0.wav",
+"small": "Grandma, who is the baby here?",
+"turbo": "Grandma, who is the baby here?",
+"ok_s": true,
+"ok_t": true,
+"rng": 7.6604965330083346,
+"shift": 2.13,
+"dur": 2.0
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t6x000__1.wav",
+"small": "Grandma, who is the baby here?",
+"turbo": "Grandma, who is the baby here?",
+"ok_s": true,
+"ok_t": true,
+"rng": 13.4158303891331,
+"shift": 2.56,
+"dur": 1.92
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t6x000__2.wav",
+"small": "Grandma, who is the baby here?",
+"turbo": "Grandma, who is the baby here?",
+"ok_s": true,
+"ok_t": true,
+"rng": 6.19969619651806,
+"shift": 3.19,
+"dur": 2.16
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t6x000__3.wav",
+"small": "Grandma, who is the baby here?",
+"turbo": "Grandma, who is the baby here?",
+"ok_s": true,
+"ok_t": true,
+"rng": 6.14137971304886,
+"shift": 0.98,
+"dur": 1.68
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t6x000__4.wav",
+"small": "Grandma, who is the baby here?",
+"turbo": "Grandma, who is the baby here?",
+"ok_s": true,
+"ok_t": true,
+"rng": 11.113727611152886,
+"shift": -0.01,
+"dur": 1.84
+}
+],
+"chosen": {
+"f": "g3-mel_en_0/qwen_cl/en_t6x000.wav",
+"small": "Grandma, who is the baby here?",
+"turbo": "Grandma, who is the baby here?",
+"ok_s": true,
+"ok_t": true,
+"rng": 13.4158303891331,
+"shift": 2.56,
+"dur": 1.92
+}
+},
+"en_t3x000": {
+"text": "Your name, please?",
+"v": "m",
+"takes": [
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t3x000__0.wav",
+"small": "Your name, please?",
+"turbo": "Your name, please.",
+"ok_s": true,
+"ok_t": true,
+"rng": 15.094278466801006,
+"shift": 5.7,
+"dur": 1.28
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t3x000__1.wav",
+"small": "Your name, please?",
+"turbo": "Your name, please.",
+"ok_s": true,
+"ok_t": true,
+"rng": 13.859668185525654,
+"shift": 7.51,
+"dur": 1.12
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t3x000__2.wav",
+"small": "Your name, please?",
+"turbo": "Your name, please.",
+"ok_s": true,
+"ok_t": true,
+"rng": 12.553192474202335,
+"shift": 2.93,
+"dur": 1.2
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t3x000__3.wav",
+"small": "Your name, please?",
+"turbo": "Your name, please.",
+"ok_s": true,
+"ok_t": true,
+"rng": 13.586797343702903,
+"shift": 4.9,
+"dur": 1.12
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t3x000__4.wav",
+"small": "Your name, please?",
+"turbo": "Your name, please.",
+"ok_s": true,
+"ok_t": true,
+"rng": 7.360085811332443,
+"shift": 0.18,
+"dur": 1.2
+}
+],
+"chosen": {
+"f": "g3-mel_en_1/qwen_cl/en_t3x000.wav",
+"small": "Your name, please?",
+"turbo": "Your name, please.",
+"ok_s": true,
+"ok_t": true,
+"rng": 12.553192474202335,
+"shift": 2.93,
+"dur": 1.2
+}
+},
+"en_t6x002": {
+"text": "And who is that?",
+"v": "f",
+"takes": [
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t6x002__0.wav",
+"small": "And who is that?",
+"turbo": "And who is that?",
+"ok_s": true,
+"ok_t": true,
+"rng": 13.248545373062335,
+"shift": 1.29,
+"dur": 0.96
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t6x002__1.wav",
+"small": "And who is that?",
+"turbo": "And who is that?",
+"ok_s": true,
+"ok_t": true,
+"rng": 16.1064633813286,
+"shift": 0.63,
+"dur": 1.04
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t6x002__2.wav",
+"small": "And who is that?",
+"turbo": "And who is that?",
+"ok_s": true,
+"ok_t": true,
+"rng": 11.806856485772155,
+"shift": -3.04,
+"dur": 1.2
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t6x002__3.wav",
+"small": "And who is that?",
+"turbo": "And who is that?",
+"ok_s": true,
+"ok_t": true,
+"rng": 6.653426678232531,
+"shift": 7.12,
+"dur": 1.04
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t6x002__4.wav",
+"small": "And who is that?",
+"turbo": "And who is that?",
+"ok_s": true,
+"ok_t": true,
+"rng": 11.113348415857967,
+"shift": -1.58,
+"dur": 1.04
+}
+],
+"chosen": {
+"f": "g3-mel_en_2/qwen_cl/en_t6x002.wav",
+"small": "And who is that?",
+"turbo": "And who is that?",
+"ok_s": true,
+"ok_t": true,
+"rng": 13.248545373062335,
+"shift": 1.29,
+"dur": 0.96
+}
+},
+"en_t2x008": {
+"text": "Cool! I only speak German. And a little English.",
+"v": "m",
+"takes": [
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t2x008__0.wav",
+"small": "Cool. I only speak German and a little English.",
+"turbo": "Cool. I only speak German and a little English.",
+"ok_s": true,
+"ok_t": true,
+"rng": 9.44427064087069,
+"shift": 1.2,
+"dur": 3.44
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t2x008__1.wav",
+"small": "Cool, I only speak German and a little English.",
+"turbo": "Cool, I only speak German and a little English.",
+"ok_s": true,
+"ok_t": true,
+"rng": 9.426565240935144,
+"shift": -2.13,
+"dur": 2.88
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t2x008__2.wav",
+"small": "Cool, I only speak German and a little English?",
+"turbo": "Cool, I only speak German, and a little English?",
+"ok_s": true,
+"ok_t": true,
+"rng": 13.399345658676975,
+"shift": 3.89,
+"dur": 3.28
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t2x008__3.wav",
+"small": "Cool, I only speak German and a little English.",
+"turbo": "Cool. I only speak German and a little English.",
+"ok_s": true,
+"ok_t": true,
+"rng": 18.658925704171647,
+"shift": 4.48,
+"dur": 3.36
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t2x008__4.wav",
+"small": "Cool. I only speak German and a little English.",
+"turbo": "Cool. I only speak German and a little English.",
+"ok_s": true,
+"ok_t": true,
+"rng": 10.874138492515659,
+"shift": -0.06,
+"dur": 3.12
+}
+],
+"chosen": {
+"f": "g3-mel_en_3/qwen_cl/en_t2x008.wav",
+"small": "Cool, I only speak German and a little English?",
+"turbo": "Cool, I only speak German, and a little English?",
+"ok_s": true,
+"ok_t": true,
+"rng": 13.399345658676975,
+"shift": 3.89,
+"dur": 3.28
+}
+},
+"en_t6x017": {
+"text": "Lilli is proud: her family is great.",
+"v": "m",
+"takes": [
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t6x017__0.wav",
+"small": "Lily is proud, her family is great.",
+"turbo": "Lily is proud, her family is great.",
+"ok_s": false,
+"ok_t": false,
+"rng": 14.695891224049028,
+"shift": 0.44,
+"dur": 2.4
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t6x017__1.wav",
+"small": "Lily is proud, her family is great.",
+"turbo": "Lily is proud. Her family is great.",
+"ok_s": false,
+"ok_t": false,
+"rng": 18.960452939804405,
+"shift": 1.06,
+"dur": 2.88
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t6x017__2.wav",
+"small": "Lily is proud. Her family is great.",
+"turbo": "Lily is proud. Her family is great.",
+"ok_s": false,
+"ok_t": false,
+"rng": 9.413665222156554,
+"shift": 3.21,
+"dur": 2.88
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t6x017__3.wav",
+"small": "Lily is proud. Her family is great.",
+"turbo": "Lily is proud. Her family is great.",
+"ok_s": false,
+"ok_t": false,
+"rng": 13.77259322532645,
+"shift": 5.03,
+"dur": 3.2
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t6x017__4.wav",
+"small": "Lily is proud. Her family is great.",
+"turbo": "Lily is proud. Her family is great.",
+"ok_s": false,
+"ok_t": false,
+"rng": 12.59336785589182,
+"shift": 1.44,
+"dur": 2.88
+}
+],
+"chosen": {
+"f": "g3-mel_en_0/qwen_cl/en_t6x017.wav",
+"small": "Lily is proud, her family is great.",
+"turbo": "Lily is proud, her family is great.",
+"ok_s": false,
+"ok_t": false,
+"rng": 14.695891224049028,
+"shift": 0.44,
+"dur": 2.4
+}
+},
+"en_t3x007": {
+"text": "Yes, that is right.",
+"v": "f",
+"takes": [
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t3x007__0.wav",
+"small": "Yes, that is right.",
+"turbo": "Yes, that is right.",
+"ok_s": true,
+"ok_t": true,
+"rng": 12.068196370147659,
+"shift": 1.79,
+"dur": 1.36
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t3x007__1.wav",
+"small": "Yes. That is right.",
+"turbo": "Yes, that is right.",
+"ok_s": true,
+"ok_t": true,
+"rng": 2.5711145135595217,
+"shift": -4.14,
+"dur": 2.32
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t3x007__2.wav",
+"small": "Yes, that is right.",
+"turbo": "Yes, that is right.",
+"ok_s": true,
+"ok_t": true,
+"rng": 4.768384784291093,
+"shift": -1.92,
+"dur": 1.68
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t3x007__3.wav",
+"small": "Yes, that is right.",
+"turbo": "Yes, that is right.",
+"ok_s": true,
+"ok_t": true,
+"rng": 7.441263032968688,
+"shift": -4.83,
+"dur": 2.0
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t3x007__4.wav",
+"small": "Yes, that is right",
+"turbo": "Yes, that is right.",
+"ok_s": true,
+"ok_t": true,
+"rng": 7.604387869484748,
+"shift": 2.11,
+"dur": 1.44
+}
+],
+"chosen": {
+"f": "g3-mel_en_1/qwen_cl/en_t3x007.wav",
+"small": "Yes, that is right.",
+"turbo": "Yes, that is right.",
+"ok_s": true,
+"ok_t": true,
+"rng": 12.068196370147659,
+"shift": 1.79,
+"dur": 1.36
+}
+},
+"en_t3x001": {
+"text": "Lea Schröder.",
+"v": "f",
+"takes": [
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t3x001__0.wav",
+"small": "Leah Schroeder.",
+"turbo": "Leah Schroeder",
+"ok_s": false,
+"ok_t": false,
+"rng": 8.368332831838352,
+"shift": -3.12,
+"dur": 1.04
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t3x001__1.wav",
+"small": "Leah Schroeder",
+"turbo": "Leah Schroeder.",
+"ok_s": false,
+"ok_t": false,
+"rng": 6.3729621095590385,
+"shift": 1.54,
+"dur": 1.84
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t3x001__2.wav",
+"small": "Leah Schroeder",
+"turbo": "Leah Schroeder",
+"ok_s": false,
+"ok_t": false,
+"rng": 7.86227007170616,
+"shift": -3.57,
+"dur": 1.12
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t3x001__3.wav",
+"small": "Leah Schroeder.",
+"turbo": "Leah Schroeder",
+"ok_s": false,
+"ok_t": false,
+"rng": 10.831886062910497,
+"shift": -0.8,
+"dur": 1.12
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t3x001__4.wav",
+"small": "Leah Schroeder.",
+"turbo": "Leah Schroeder",
+"ok_s": false,
+"ok_t": false,
+"rng": 6.52327412847235,
+"shift": -2.26,
+"dur": 1.12
+}
+],
+"chosen": {
+"f": "g3-mel_en_2/qwen_cl/en_t3x001.wav",
+"small": "Leah Schroeder",
+"turbo": "Leah Schroeder.",
+"ok_s": false,
+"ok_t": false,
+"rng": 6.3729621095590385,
+"shift": 1.54,
+"dur": 1.84
+}
+},
+"en_t4x018": {
+"text": "Lisa laughs: “And tomorrow you save, OK?”",
+"v": "m",
+"takes": [
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t4x018__0.wav",
+"small": "Lisa laughs, and tomorrow you save, okay?",
+"turbo": "Lisa laughs, and tomorrow you save, okay?",
+"ok_s": false,
+"ok_t": false,
+"rng": 13.23614077010627,
+"shift": 3.41,
+"dur": 2.8
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t4x018__1.wav",
+"small": "Lisa laughs and tomorrow you save, okay?",
+"turbo": "Lisa laughs, and tomorrow you save, okay?",
+"ok_s": false,
+"ok_t": false,
+"rng": 12.007012172567418,
+"shift": -1.58,
+"dur": 2.72
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t4x018__2.wav",
+"small": "Lisa laughs, and tomorrow you save, okay?",
+"turbo": "Lisa laughs, and tomorrow you save, okay?",
+"ok_s": false,
+"ok_t": false,
+"rng": 13.319564570044696,
+"shift": 0.81,
+"dur": 2.72
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t4x018__3.wav",
+"small": "Lisa laughs and tomorrow you save, okay?",
+"turbo": "Lisa laughs, and tomorrow you save, okay?",
+"ok_s": false,
+"ok_t": false,
+"rng": 15.850985422188257,
+"shift": 2.4,
+"dur": 2.96
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t4x018__4.wav",
+"small": "Lisa laughs, and tomorrow you save, okay?",
+"turbo": "Lisa laughs, and tomorrow you save, okay?",
+"ok_s": false,
+"ok_t": false,
+"rng": 12.155646947596587,
+"shift": -1.27,
+"dur": 2.8
+}
+],
+"chosen": {
+"f": "g3-mel_en_3/qwen_cl/en_t4x018.wav",
+"small": "Lisa laughs and tomorrow you save, okay?",
+"turbo": "Lisa laughs, and tomorrow you save, okay?",
+"ok_s": false,
+"ok_t": false,
+"rng": 12.007012172567418,
+"shift": -1.58,
+"dur": 2.72
+}
+},
+"en_t2x018": {
+"text": "Finn asks: “What does ‘friend’ mean in Ukrainian?” Sofia laughs: “Druh!”",
+"v": "m",
+"takes": [
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t2x018__0.wav",
+"small": "Finn asks, what does friend mean in Ukrainian? Sophia laughs, drook.",
+"turbo": "Finn asks, What does friend mean in Ukrainian? Sophia laughs, Druk.",
+"ok_s": false,
+"ok_t": false,
+"rng": 10.421989150418483,
+"shift": -2.65,
+"dur": 5.12
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t2x018__1.wav",
+"small": "Finn asks, what does friend mean in Ukrainian? Sophia laughs. Druke.",
+"turbo": "Finn asks, what does friend mean in Ukrainian? Sophia laughs, druk.",
+"ok_s": false,
+"ok_t": false,
+"rng": 11.652156578201936,
+"shift": 2.51,
+"dur": 5.28
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t2x018__2.wav",
+"small": "Finn asks, what does friend mean in Ukrainian? Sophia laughs. Druke?",
+"turbo": "Finn asks, what does friend mean in Ukrainian? Safiya laughs, Druk?",
+"ok_s": false,
+"ok_t": false,
+"rng": 6.844696487334447,
+"shift": 0.15,
+"dur": 4.72
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t2x018__3.wav",
+"small": "Finn asks, what does friend mean in Ukrainian? Sophia laughs. Druke!",
+"turbo": "Finn asks, what does friend mean in Ukrainian? Sophia laughs. Druk!",
+"ok_s": false,
+"ok_t": false,
+"rng": 10.6955630146709,
+"shift": 6.02,
+"dur": 5.92
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t2x018__4.wav",
+"small": "Finn asks, what does friend mean in Ukrainian? Sophia laughs, drook.",
+"turbo": "Finn asks, what does friend mean in Ukrainian? Sophia laughs, druk.",
+"ok_s": false,
+"ok_t": false,
+"rng": 11.204449674353826,
+"shift": -0.48,
+"dur": 6.64
+}
+],
+"chosen": {
+"f": "g3-mel_en_0/qwen_cl/en_t2x018.wav",
+"small": "Finn asks, what does friend mean in Ukrainian? Sophia laughs. Druke.",
+"turbo": "Finn asks, what does friend mean in Ukrainian? Sophia laughs, druk.",
+"ok_s": false,
+"ok_t": false,
+"rng": 11.652156578201936,
+"shift": 2.51,
+"dur": 5.28
+}
+},
+"en_t5x011": {
+"text": "On Monday and on Wednesday, he has soccer.",
+"v": "m",
+"takes": [
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t5x011__0.wav",
+"small": "On Monday and on Wednesday he has soccer.",
+"turbo": "On Monday and on Wednesday, he has soccer.",
+"ok_s": true,
+"ok_t": true,
+"rng": 16.62348981923577,
+"shift": -0.75,
+"dur": 2.88
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t5x011__1.wav",
+"small": "On Monday and on Wednesday he has soccer.",
+"turbo": "On Monday and on Wednesday, he has soccer.",
+"ok_s": true,
+"ok_t": true,
+"rng": 13.595005199712007,
+"shift": 2.65,
+"dur": 2.72
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t5x011__2.wav",
+"small": "On Monday and on Wednesday, he has soccer.",
+"turbo": "On Monday and on Wednesday, he has soccer.",
+"ok_s": true,
+"ok_t": true,
+"rng": 13.375624431928301,
+"shift": -1.17,
+"dur": 2.56
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t5x011__3.wav",
+"small": "On Monday and on Wednesday, he has soccer.",
+"turbo": "On Monday and on Wednesday, he has soccer.",
+"ok_s": true,
+"ok_t": true,
+"rng": 12.60194671362096,
+"shift": 1.09,
+"dur": 3.52
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t5x011__4.wav",
+"small": "On Monday and on Wednesday, he has soccer.",
+"turbo": "On Monday and on Wednesday, he has soccer.",
+"ok_s": true,
+"ok_t": true,
+"rng": 13.123507623380673,
+"shift": 3.98,
+"dur": 3.36
+}
+],
+"chosen": {
+"f": "g3-mel_en_1/qwen_cl/en_t5x011.wav",
+"small": "On Monday and on Wednesday, he has soccer.",
+"turbo": "On Monday and on Wednesday, he has soccer.",
+"ok_s": true,
+"ok_t": true,
+"rng": 13.375624431928301,
+"shift": -1.17,
+"dur": 2.56
+}
+},
+"en_t4x011": {
+"text": "Max is a student. He is twenty-two years old.",
+"v": "m",
+"takes": [
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t4x011__0.wav",
+"small": "Max is a student. He is 22 years old.",
+"turbo": "Max is a student. He is 22 years old.",
+"ok_s": false,
+"ok_t": false,
+"rng": 10.934738928899682,
+"shift": 1.94,
+"dur": 3.12
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t4x011__1.wav",
+"small": "Max is a student. He is 22 years old.",
+"turbo": "Max is a student. He is 22 years old.",
+"ok_s": false,
+"ok_t": false,
+"rng": 11.168125622946734,
+"shift": 4.27,
+"dur": 3.04
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t4x011__2.wav",
+"small": "Max is a student. He is 22 years old.",
+"turbo": "Max is a student. He is 22 years old.",
+"ok_s": false,
+"ok_t": false,
+"rng": 11.558425661831839,
+"shift": 3.74,
+"dur": 2.48
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t4x011__3.wav",
+"small": "Max is a student. He is 22 years old.",
+"turbo": "Max is a student. He is 22 years old.",
+"ok_s": false,
+"ok_t": false,
+"rng": 7.275465426270049,
+"shift": -3.65,
+"dur": 2.88
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t4x011__4.wav",
+"small": "Max is a student. He is 22 years old.",
+"turbo": "Max is a student. He is 22 years old.",
+"ok_s": false,
+"ok_t": false,
+"rng": 7.379410875529523,
+"shift": -4.74,
+"dur": 2.96
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t4x011__5.wav",
+"small": "Max is a student. He is 22 years old.",
+"turbo": "Max is a student. He is 22 years old.",
+"ok_s": false,
+"ok_t": false,
+"rng": 12.155368496325556,
+"shift": -0.3,
+"dur": 3.52
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t4x011__6.wav",
+"small": "Max is a student. He is 22 years old.",
+"turbo": "Max is a student. He is 22 years old.",
+"ok_s": false,
+"ok_t": false,
+"rng": 12.079466182506625,
+"shift": -1.53,
+"dur": 3.44
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t4x011__7.wav",
+"small": "Max is a student. He is 22 years old.",
+"turbo": "Max is a student. He is 22 years old.",
+"ok_s": false,
+"ok_t": false,
+"rng": 11.08678447118945,
+"shift": -0.44,
+"dur": 3.2
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t4x011__8.wav",
+"small": "Max is a student. He is 22 years old.",
+"turbo": "Max is a student. He is 22 years old.",
+"ok_s": false,
+"ok_t": false,
+"rng": 7.29052138723243,
+"shift": 0.12,
+"dur": 3.04
+}
+],
+"chosen": {
+"f": "g3-mel_en_2/qwen_cl/en_t4x011.wav",
+"small": "Max is a student. He is 22 years old.",
+"turbo": "Max is a student. He is 22 years old.",
+"ok_s": false,
+"ok_t": false,
+"rng": 7.29052138723243,
+"shift": 0.12,
+"dur": 3.04
+}
+},
+"en_t2x010": {
+"text": "Thank you! I understand a lot already.",
+"v": "m",
+"takes": [
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t2x010__0.wav",
+"small": "Thank you. I understand a lot already.",
+"turbo": "Thank you. I understand a lot already.",
+"ok_s": true,
+"ok_t": true,
+"rng": 12.574803852724163,
+"shift": -4.51,
+"dur": 2.16
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t2x010__1.wav",
+"small": "Thank you. I understand a lot already.",
+"turbo": "Thank you. I understand a lot already.",
+"ok_s": true,
+"ok_t": true,
+"rng": 17.240185521435244,
+"shift": 1.88,
+"dur": 2.72
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t2x010__2.wav",
+"small": "Thank you. I understand a lot already.",
+"turbo": "Thank you. I understand a lot already.",
+"ok_s": true,
+"ok_t": true,
+"rng": 6.215424078534582,
+"shift": -4.18,
+"dur": 2.48
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t2x010__3.wav",
+"small": "Thank you. I understand a lot already.",
+"turbo": "Thank you, I understand a lot already.",
+"ok_s": true,
+"ok_t": true,
+"rng": 12.6018579106934,
+"shift": 0.64,
+"dur": 2.48
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t2x010__4.wav",
+"small": "Thank you. I understand a lot already.",
+"turbo": "Thank you. I understand a lot already.",
+"ok_s": true,
+"ok_t": true,
+"rng": 18.06524925122139,
+"shift": 1.92,
+"dur": 3.04
+}
+],
+"chosen": {
+"f": "g3-mel_en_3/qwen_cl/en_t2x010.wav",
+"small": "Thank you. I understand a lot already.",
+"turbo": "Thank you. I understand a lot already.",
+"ok_s": true,
+"ok_t": true,
+"rng": 6.215424078534582,
+"shift": -4.18,
+"dur": 2.48
+}
+},
+"en_t2x012": {
+"text": "Sofia is new here.",
+"v": "m",
+"takes": [
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t2x012__0.wav",
+"small": "Sophia is new here.",
+"turbo": "Sofia is new here.",
+"ok_s": false,
+"ok_t": true,
+"rng": 15.030591086194123,
+"shift": 5.07,
+"dur": 1.52
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t2x012__1.wav",
+"small": "Sophia is new here.",
+"turbo": "Sophia is new here.",
+"ok_s": false,
+"ok_t": false,
+"rng": 6.311201847488597,
+"shift": -4.32,
+"dur": 1.44
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t2x012__2.wav",
+"small": "Sophia is new here.",
+"turbo": "Sophia is new here.",
+"ok_s": false,
+"ok_t": false,
+"rng": 7.423562293110997,
+"shift": -5.85,
+"dur": 2.0
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t2x012__3.wav",
+"small": "Sophia is new here.",
+"turbo": "Sophia is new here.",
+"ok_s": false,
+"ok_t": false,
+"rng": 14.737035175135807,
+"shift": 6.37,
+"dur": 1.76
+},
+{
+"f": "g3-mel_en_0/qwen_cl_all/en_t2x012__4.wav",
+"small": "Sophia is new here.",
+"turbo": "Sophia is new here.",
+"ok_s": false,
+"ok_t": false,
+"rng": 8.65932395698778,
+"shift": 2.15,
+"dur": 1.92
+}
+],
+"chosen": {
+"f": "g3-mel_en_0/qwen_cl/en_t2x012.wav",
+"small": "Sophia is new here.",
+"turbo": "Sophia is new here.",
+"ok_s": false,
+"ok_t": false,
+"rng": 8.65932395698778,
+"shift": 2.15,
+"dur": 1.92
+}
+},
+"en_t6x012": {
+"text": "Her mother, Jana, is a teacher.",
+"v": "m",
+"takes": [
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t6x012__0.wav",
+"small": "Her mother Janna is a teacher.",
+"turbo": "Her mother, Jana, is a teacher.",
+"ok_s": false,
+"ok_t": true,
+"rng": 8.264647284291724,
+"shift": -1.07,
+"dur": 2.24
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t6x012__1.wav",
+"small": "Her mother Janna is a teacher.",
+"turbo": "Her mother, Jana, is a teacher.",
+"ok_s": false,
+"ok_t": true,
+"rng": 10.891673568436827,
+"shift": 3.2,
+"dur": 2.08
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t6x012__2.wav",
+"small": "Her mother, Jana, is a teacher.",
+"turbo": "Her mother, Jana, is a teacher.",
+"ok_s": true,
+"ok_t": true,
+"rng": 8.535121476026518,
+"shift": 0.85,
+"dur": 2.56
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t6x012__3.wav",
+"small": "Her mother, Jana, is a teacher.",
+"turbo": "Her mother, Jana, is a teacher.",
+"ok_s": true,
+"ok_t": true,
+"rng": 12.546883942951528,
+"shift": 4.26,
+"dur": 2.88
+},
+{
+"f": "g3-mel_en_1/qwen_cl_all/en_t6x012__4.wav",
+"small": "Her mother, Jana, is a teacher.",
+"turbo": "Her mother, Jana, is a teacher.",
+"ok_s": true,
+"ok_t": true,
+"rng": 10.416467045189457,
+"shift": 1.71,
+"dur": 3.12
+}
+],
+"chosen": {
+"f": "g3-mel_en_1/qwen_cl/en_t6x012.wav",
+"small": "Her mother Janna is a teacher.",
+"turbo": "Her mother, Jana, is a teacher.",
+"ok_s": false,
+"ok_t": true,
+"rng": 10.891673568436827,
+"shift": 3.2,
+"dur": 2.08
+}
+},
+"en_t2x000": {
+"text": "Good morning, everyone! We have a new student.",
+"v": "m",
+"takes": [
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t2x000__0.wav",
+"small": "Good morning, everyone. We have a new student.",
+"turbo": "Good morning, everyone. We have a new student.",
+"ok_s": true,
+"ok_t": true,
+"rng": 10.655859538090372,
+"shift": -4.83,
+"dur": 2.8
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t2x000__1.wav",
+"small": "Good morning, everyone. We have a new student.",
+"turbo": "Good morning, everyone. We have a new student.",
+"ok_s": true,
+"ok_t": true,
+"rng": 12.169234759584656,
+"shift": 8.71,
+"dur": 2.96
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t2x000__2.wav",
+"small": "Good morning, everyone. We have a new student.",
+"turbo": "Good morning, everyone. We have a new student.",
+"ok_s": true,
+"ok_t": true,
+"rng": 12.12918737420017,
+"shift": 4.67,
+"dur": 2.88
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t2x000__3.wav",
+"small": "Good morning everyone. We have a new student.",
+"turbo": "Good morning, everyone. We have a new student.",
+"ok_s": true,
+"ok_t": true,
+"rng": 14.209297897457036,
+"shift": -3.41,
+"dur": 3.04
+},
+{
+"f": "g3-mel_en_2/qwen_cl_all/en_t2x000__4.wav",
+"small": "Good morning, everyone. We have a new student.",
+"turbo": "Good morning, everyone. We have a new student.",
+"ok_s": true,
+"ok_t": true,
+"rng": 9.062812983309641,
+"shift": 2.72,
+"dur": 2.4
+}
+],
+"chosen": {
+"f": "g3-mel_en_2/qwen_cl/en_t2x000.wav",
+"small": "Good morning everyone. We have a new student.",
+"turbo": "Good morning, everyone. We have a new student.",
+"ok_s": true,
+"ok_t": true,
+"rng": 14.209297897457036,
+"shift": -3.41,
+"dur": 3.04
+}
+},
+"en_t6x007": {
+"text": "Yes, two brothers. They live in Hamburg.",
+"v": "m",
+"takes": [
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t6x007__0.wav",
+"small": "Yes, two brothers. They live in Hamburg.",
+"turbo": "Yes, two brothers. They live in Hamburg.",
+"ok_s": true,
+"ok_t": true,
+"rng": 12.099542309075296,
+"shift": -1.06,
+"dur": 2.64
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t6x007__1.wav",
+"small": "Yes, two brothers, they live in Hamburg.",
+"turbo": "Yes, two brothers. They live in Hamburg.",
+"ok_s": true,
+"ok_t": true,
+"rng": 16.262097905529306,
+"shift": -0.24,
+"dur": 3.04
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t6x007__2.wav",
+"small": "Yes, two brothers. They live in Hamburg.",
+"turbo": "Yes, two brothers. They live in Hamburg.",
+"ok_s": true,
+"ok_t": true,
+"rng": 6.588882044098813,
+"shift": -0.04,
+"dur": 3.28
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t6x007__3.wav",
+"small": "Yes, two brothers, they live in Hamburg.",
+"turbo": "Yes, two brothers. They live in Hamburg.",
+"ok_s": true,
+"ok_t": true,
+"rng": 9.575873439256247,
+"shift": 1.07,
+"dur": 2.64
+},
+{
+"f": "g3-mel_en_3/qwen_cl_all/en_t6x007__4.wav",
+"small": "Yes, two brothers. They live in Hamburg.",
+"turbo": "Yes, two brothers. They live in Hamburg.",
+"ok_s": true,
+"ok_t": true,
+"rng": 11.121544410912264,
+"shift": -3.18,
+"dur": 2.64
+}
+],
+"chosen": {
+"f": "g3-mel_en_3/qwen_cl/en_t6x007.wav",
+"small": "Yes, two brothers. They live in Hamburg.",
+"turbo": "Yes, two brothers. They live in Hamburg.",
+"ok_s": true,
+"ok_t": true,
+"rng": 12.099542309075296,
+"shift": -1.06,
+"dur": 2.64
+}
+}
+}
