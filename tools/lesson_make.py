@@ -123,6 +123,15 @@ def fmt(num, b, key):
     if num in ("1.2", "2.6"): return [z for z in show(num, b, key) if " | " in z or z.startswith("- ")]
     if num in ("1.3", "📌"): return show(num, b, key)
     if num in AUD or not A: return None
+    if num == "1.6" and "fx-mail" in b:
+        hd = re.search(r'<span class="mh">(.*?)</span>', b, re.S); w = re.findall(r"<b>(.*?)</b>", hd[1]) if hd else []
+        if len(w) != 3: return None
+        out.append("mail: " + " | ".join(plain(z) for z in w))
+        for i, (at, h) in enumerate(items(b)):
+            m = re.search(r'<span class="mail-l">(.*?)</span>', h, re.S)
+            if not m or i >= len(A): return None
+            out.append(f"{plain(m[1])} => {A[i]['a']}" + (" || also: " + " / ".join(A[i]["alt"]) if A[i].get("alt") else "") + (" || why: " + A[i]["n"] if A[i].get("n") else ""))
+        return out
     for i, (at, h) in enumerate(items(b)):
         k = A[i] if i < len(A) else {"a": ""}; a = k["a"]; tail = (" || also: " + " / ".join(k["alt"]) if k.get("alt") else "") + (" || why: " + k["n"] if k.get("n") else "")
         h = re.sub(r'<span class="n">\d+\.</span>', "", h, count=1).replace('<span class="gap"></span>', "\x07"); h = re.sub(r'<span class="fx-k" data-k="([^"]*)"[^>]*>(.*?)</span>', lambda m: f"\x05{m[1]}|{m[2]}\x06", h, flags=re.S)
