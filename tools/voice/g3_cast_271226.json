@@ -1,0 +1,446 @@
+{
+"run": 52131952434,
+"summary": {
+"de|подросток": {
+"n": 2,
+"f0_med": 156,
+"f0_min": 152,
+"f0_max": 160,
+"spread_pt": 0.9,
+"words_ok": 2
+},
+"de|девочка": {
+"n": 6,
+"f0_med": 371,
+"f0_min": 334,
+"f0_max": 393,
+"spread_pt": 2.8,
+"words_ok": 5
+},
+"de|пожилой": {
+"n": 4,
+"f0_med": 73,
+"f0_min": 72,
+"f0_max": 83,
+"spread_pt": 2.5,
+"words_ok": 1
+},
+"de|бабушка": {
+"n": 5,
+"f0_med": 197,
+"f0_min": 182,
+"f0_max": 216,
+"spread_pt": 3.0,
+"words_ok": 5
+},
+"en|подросток": {
+"n": 2,
+"f0_med": 174,
+"f0_min": 168,
+"f0_max": 181,
+"spread_pt": 1.3,
+"words_ok": 2
+},
+"en|девочка": {
+"n": 6,
+"f0_med": 383,
+"f0_min": 357,
+"f0_max": 410,
+"spread_pt": 2.4,
+"words_ok": 6
+},
+"en|пожилой": {
+"n": 4,
+"f0_med": 125,
+"f0_min": 94,
+"f0_max": 167,
+"spread_pt": 9.9,
+"words_ok": 0
+},
+"en|бабушка": {
+"n": 5,
+"f0_med": 191,
+"f0_min": 169,
+"f0_max": 211,
+"spread_pt": 3.8,
+"words_ok": 4
+}
+},
+"rows": [
+{
+"set": "cast_de_kid",
+"id": "de_r5_07",
+"role": "подросток",
+"text": "Ja, ja … Wie spät ist es?",
+"heard": "Ja, ja, wie spät ist es?",
+"wer": 0.0,
+"f0": 152,
+"rng": 4.1,
+"judge_ok": false
+},
+{
+"set": "cast_de_kid",
+"id": "de_r5_08",
+"role": "девочка",
+"text": "Es ist Viertel nach sieben!",
+"heard": "Es ist viertel nach sieben.",
+"wer": 0.0,
+"f0": 361,
+"rng": 8.9,
+"judge_ok": true
+},
+{
+"set": "cast_de_kid",
+"id": "de_r5_09",
+"role": "подросток",
+"text": "Oh nein … zu spät!",
+"heard": "Oh nein, zu spät.",
+"wer": 0.0,
+"f0": 160,
+"rng": 8.1,
+"judge_ok": true
+},
+{
+"set": "cast_de_kid",
+"id": "de_r6_00",
+"role": "девочка",
+"text": "Oma, wer ist das Baby hier?",
+"heard": "Oma, wer ist das Baby hier?",
+"wer": 0.0,
+"f0": 393,
+"rng": 10.6,
+"judge_ok": true
+},
+{
+"set": "cast_de_kid",
+"id": "de_r6_02",
+"role": "девочка",
+"text": "Und wer ist das?",
+"heard": "Und wer ist das?",
+"wer": 0.0,
+"f0": 334,
+"rng": 9.0,
+"judge_ok": true
+},
+{
+"set": "cast_de_kid",
+"id": "de_r6_04",
+"role": "девочка",
+"text": "Tante Lisa! Hat sie Kinder?",
+"heard": "Tante Lisa, hachi Kinder!",
+"wer": 0.4,
+"f0": 390,
+"rng": 8.7,
+"judge_ok": true
+},
+{
+"set": "cast_de_kid",
+"id": "de_r6_06",
+"role": "девочка",
+"text": "Und du, Oma? Hast du Geschwister?",
+"heard": "Und du, Oma, hast du Geschwister?",
+"wer": 0.0,
+"f0": 366,
+"rng": 10.6,
+"judge_ok": true
+},
+{
+"set": "cast_de_kid",
+"id": "de_r6_08",
+"role": "девочка",
+"text": "Toll! Meine Familie ist groß!",
+"heard": "Toll! Meine Familie ist groß!",
+"wer": 0.0,
+"f0": 377,
+"rng": 10.4,
+"judge_ok": true
+},
+{
+"set": "cast_de_old",
+"id": "de_r4_02",
+"role": "пожилой",
+"text": "Zwanzig Euro.",
+"heard": "20 Euro.",
+"wer": 0.5,
+"f0": 72,
+"rng": 2.1,
+"judge_ok": null
+},
+{
+"set": "cast_de_old",
+"id": "de_r4_04",
+"role": "пожилой",
+"text": "Die Lampe ist alt. Sie ist fünfzig Jahre alt.",
+"heard": "Die Lampe ist alt, sie ist 50 Jahre alt.",
+"wer": 0.111,
+"f0": 74,
+"rng": 7.3,
+"judge_ok": false
+},
+{
+"set": "cast_de_old",
+"id": "de_r4_06",
+"role": "пожилой",
+"text": "Hm. Okay, fünfzehn Euro.",
+"heard": "Hm. Okay. 15 Euro.",
+"wer": 0.25,
+"f0": 83,
+"rng": 9.6,
+"judge_ok": false
+},
+{
+"set": "cast_de_old",
+"id": "de_r4_08",
+"role": "пожилой",
+"text": "Zwölf. Das ist ein gutes Angebot.",
+"heard": "Zwölf. Das ist ein gutes Angebot.",
+"wer": 0.0,
+"f0": 73,
+"rng": 3.6,
+"judge_ok": false
+},
+{
+"set": "cast_de_old",
+"id": "de_r6_01",
+"role": "бабушка",
+"text": "Das ist deine Mutter! Jana als Baby.",
+"heard": "Das ist deine Mutter, Jana als Baby.",
+"wer": 0.0,
+"f0": 197,
+"rng": 8.7,
+"judge_ok": true
+},
+{
+"set": "cast_de_old",
+"id": "de_r6_03",
+"role": "бабушка",
+"text": "Das ist Lisa, ihre Schwester.",
+"heard": "Das ist Lisa, ihre Schwester.",
+"wer": 0.0,
+"f0": 186,
+"rng": 8.9,
+"judge_ok": true
+},
+{
+"set": "cast_de_old",
+"id": "de_r6_05",
+"role": "бабушка",
+"text": "Nein, sie hat keine Kinder. Sie ist ledig.",
+"heard": "Nein, sie hat keine Kinder. Sie ist ledig.",
+"wer": 0.0,
+"f0": 182,
+"rng": 6.5,
+"judge_ok": true
+},
+{
+"set": "cast_de_old",
+"id": "de_r6_07",
+"role": "бабушка",
+"text": "Ja, zwei Brüder. Sie wohnen in Hamburg.",
+"heard": "Ja, zwei Brüder, sie wohnen in Hamburg.",
+"wer": 0.0,
+"f0": 204,
+"rng": 7.5,
+"judge_ok": true
+},
+{
+"set": "cast_de_old",
+"id": "de_r6_09",
+"role": "бабушка",
+"text": "Ja, und dein Plakat ist super!",
+"heard": "Ja, und dein Plakat ist super.",
+"wer": 0.0,
+"f0": 216,
+"rng": 9.8,
+"judge_ok": true
+},
+{
+"set": "cast_en_kid",
+"id": "en_r5_07",
+"role": "подросток",
+"text": "Yes, yes … What time is it?",
+"heard": "Yes, yes, what time is it?",
+"wer": 0.0,
+"f0": 168,
+"rng": 13.4,
+"judge_ok": true
+},
+{
+"set": "cast_en_kid",
+"id": "en_r5_08",
+"role": "девочка",
+"text": "It's quarter past seven!",
+"heard": "It's quarter past seven!",
+"wer": 0.0,
+"f0": 398,
+"rng": 9.8,
+"judge_ok": true
+},
+{
+"set": "cast_en_kid",
+"id": "en_r5_09",
+"role": "подросток",
+"text": "Oh no … too late!",
+"heard": "Oh, no. Too late.",
+"wer": 0.0,
+"f0": 181,
+"rng": 9.8,
+"judge_ok": true
+},
+{
+"set": "cast_en_kid",
+"id": "en_r6_00",
+"role": "девочка",
+"text": "Grandma, who is the baby here?",
+"heard": "Grandma, who is the baby here?",
+"wer": 0.0,
+"f0": 357,
+"rng": 9.9,
+"judge_ok": true
+},
+{
+"set": "cast_en_kid",
+"id": "en_r6_02",
+"role": "девочка",
+"text": "And who is that?",
+"heard": "And who is that?",
+"wer": 0.0,
+"f0": 409,
+"rng": 6.4,
+"judge_ok": true
+},
+{
+"set": "cast_en_kid",
+"id": "en_r6_04",
+"role": "девочка",
+"text": "Aunt Lisa! Does she have children?",
+"heard": "Aunt Lisa? Does she have children?",
+"wer": 0.0,
+"f0": 368,
+"rng": 7.7,
+"judge_ok": true
+},
+{
+"set": "cast_en_kid",
+"id": "en_r6_06",
+"role": "девочка",
+"text": "And you, Grandma? Do you have any brothers or sisters?",
+"heard": "And you, Grandma, do you have any brothers or sisters?",
+"wer": 0.0,
+"f0": 359,
+"rng": 5.9,
+"judge_ok": true
+},
+{
+"set": "cast_en_kid",
+"id": "en_r6_08",
+"role": "девочка",
+"text": "Cool! My family is big!",
+"heard": "Cool! My family is big!",
+"wer": 0.0,
+"f0": 410,
+"rng": 8.7,
+"judge_ok": true
+},
+{
+"set": "cast_en_old",
+"id": "en_r4_02",
+"role": "пожилой",
+"text": "Twenty euros.",
+"heard": "20 Euros",
+"wer": 0.5,
+"f0": 127,
+"rng": 30.6,
+"judge_ok": null
+},
+{
+"set": "cast_en_old",
+"id": "en_r4_04",
+"role": "пожилой",
+"text": "The lamp is old. It is fifty years old.",
+"heard": "The lamp is old. It is 50 years old.",
+"wer": 0.111,
+"f0": 167,
+"rng": 16.1,
+"judge_ok": false
+},
+{
+"set": "cast_en_old",
+"id": "en_r4_06",
+"role": "пожилой",
+"text": "Hmm. OK, fifteen euros.",
+"heard": "Hmm. Okay. 15 euros.",
+"wer": 0.5,
+"f0": 124,
+"rng": 11.0,
+"judge_ok": false
+},
+{
+"set": "cast_en_old",
+"id": "en_r4_08",
+"role": "пожилой",
+"text": "Twelve. That's a good offer.",
+"heard": "12. That's a good offer.",
+"wer": 0.2,
+"f0": 94,
+"rng": 8.2,
+"judge_ok": false
+},
+{
+"set": "cast_en_old",
+"id": "en_r6_01",
+"role": "бабушка",
+"text": "That's your mother! Jana as a baby.",
+"heard": "That's your mother, Janna, as a baby.",
+"wer": 0.143,
+"f0": 173,
+"rng": 8.4,
+"judge_ok": false
+},
+{
+"set": "cast_en_old",
+"id": "en_r6_03",
+"role": "бабушка",
+"text": "That's Lisa, her sister.",
+"heard": "That's Lisa, her sister.",
+"wer": 0.0,
+"f0": 191,
+"rng": 7.5,
+"judge_ok": true
+},
+{
+"set": "cast_en_old",
+"id": "en_r6_05",
+"role": "бабушка",
+"text": "No, she doesn't have children. She's single.",
+"heard": "No. She doesn't have children. She's single.",
+"wer": 0.0,
+"f0": 169,
+"rng": 7.4,
+"judge_ok": true
+},
+{
+"set": "cast_en_old",
+"id": "en_r6_07",
+"role": "бабушка",
+"text": "Yes, two brothers. They live in Hamburg.",
+"heard": "Yes, two brothers. They live in Hamburg.",
+"wer": 0.0,
+"f0": 201,
+"rng": 9.3,
+"judge_ok": true
+},
+{
+"set": "cast_en_old",
+"id": "en_r6_09",
+"role": "бабушка",
+"text": "Yes, and your poster is great!",
+"heard": "Yes, and your poster is great.",
+"wer": 0.0,
+"f0": 211,
+"rng": 7.7,
+"judge_ok": true
+}
+],
+"note": "Whisper small; f0 — медиана, Гц; v5: DE ж ≈ 204, м 112–128; EN ж ≈ 180, м 114–136. Расхождения в цифрах (20 → «20») — запись, не голос."
+}

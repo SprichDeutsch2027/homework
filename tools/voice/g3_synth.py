@@ -219,6 +219,13 @@ def take_batch(f, ver, tl, text, say, v, takes, extra, tries):
             tgt = float(os.environ.get("TIE_RNG", "10.5")); rs = [melody_range(c[1], c[2]) for c in tied]
             k = min(range(len(tied)), key=lambda i: abs(rs[i] - tgt) if rs[i] == rs[i] else 99)
             best = tied[k]; take_batch.last_rngs = [round(r, 1) for r in rs]
+    # 27.12 (вечер): HUMAN=1 — у фраз из дублей, которые судья Whisper услышал точно и у которых PER не хуже лучшего + 0,10, брать тот, что ближе к живым чтецам
+    #   (мягкий конец фразы, мелодика без перебора, ритм — g3_hsel.pick, нормы g3_human_norms.json). Нужен JUDGE2=phrases (Whisper судьи).
+    if os.environ.get("HUMAN") == "1" and not word and ver.wh is not None:
+        ok = [c for c, o in zip(allc, oks) if o and c[0] <= best[0] + 0.10]
+        if len(ok) > 1:
+            from g3_hsel import pick
+            best = ok[pick([(c[1], c[2]) for c in ok], tl, text, ver.wh)]
     take_batch.last_all = allc
     return (*best, pers, rises)
 

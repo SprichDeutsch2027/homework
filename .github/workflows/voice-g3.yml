@@ -67,6 +67,7 @@ jobs:
           BATCH: ${{ matrix.batch || '' }}
           ALLTAKES: ${{ matrix.alltakes || '' }}
           TIE: ${{ matrix.tie || '' }}
+          HUMAN: ${{ matrix.human || '' }}      # 27.12: выбор дубля фразы по «расстоянию до человека» (g3_hsel.pick)
           VOICE: ${{ matrix.voice || '1' }}
           CTX: ${{ matrix.ctx || '' }}      # 26.12: контекст диалога — 5-е поле записи списка (предыдущая реплика), см. g3_synth.ctx_prompt
         run: |
