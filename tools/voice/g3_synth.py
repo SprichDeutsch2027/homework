@@ -81,6 +81,17 @@ def needs_rise(tl, text):
         if re.match(V1[tl], c) or len(c.split()) > 3: return True       # глагол на первом месте или длинная часть — дальше не смотрим
     return True
 
+ANY = {"de": r"\b(irgendwelche\w*|irgendein\w*|jemand)\b", "en": r"\b(any|anyone|anybody|anything)\b"}
+def alt_say(tl, say):
+    """27.12: вопрос-выбор («Groß oder klein?», «Is it a fruit or a vegetable?») — в синтез с точкой вместо «?», EN ещё и с запятой перед or:
+    иначе v5 в конце поднимает голос, как в «да / нет» (падение у выбранного дубля DE 9 → 14 из 15, EN 6 → 14 из 15; g3_aq_271226.json). ALTDOT=0 — выключить."""
+    import re
+    if os.environ.get("ALTDOT", "1") == "0" or not say.rstrip().endswith("?"): return say
+    parts = re.split(r"(?<=[.!?])(\s+)", say.rstrip()); q = parts[-1]; ql = q.lower().strip("„“”\"‚‘»« ")
+    if not re.search(ALT[tl], ql) or re.match(r"^(oder|or)\b", ql) or re.search(r",\s*(oder|or)\s*\?$", ql) or re.match(EMB[tl], ql) or re.search(ANY[tl], ql): return say
+    if tl == "en" and len(re.findall(r" or ", q)) == 1: q = re.sub(r"(?<![,;:—–]) or ", ", or ", q)
+    parts[-1] = q.rstrip()[:-1] + "."; return "".join(parts)
+
 def final_rise(a, sr):
     """подъём высоты в конце, полутоны: медиана последних 12 звонких кадров (0,12 с) против медианы записи без последних 0,25 с (Praat).
     Прежняя мера (p90 последних 25 кадров) «слышала» подъём ≥ 2 пт у 31 из 109 утверждений, эта — у 10 (тема 1, 23.12)."""
@@ -325,7 +336,7 @@ def main():
         t1 = time.time()
         from build import tts_text      # как на сайте: без кавычек (на ‚…‘ модели обрываются), многоточие и тире — запятая
         say = tts_text(text); say = say + "." if kind in DOT and len(text.split()) == 1 and not say[-1:] in ".!?" else say      # отдельное слово с точкой: без неё Chatterbox «договаривает» чужие слова (23.12: по числу слов, а не по id — у слов набора id «_bw…»)
-        say = hint(tl, say)
+        say = hint(tl, alt_say(tl, say))
         if os.environ.get("CTX") == "1" and hasattr(f, "ctx_prompt"):
             f.ctx_prompt(v, it[4] if len(it) > 4 else None, os.path.join(od, "_ctx"), ver)
         if BATCH and hasattr(f, "batch") and ver:
