@@ -292,14 +292,15 @@
  ],
  "read": {
   "t": "A Noise Upstairs",
-  "a": 0,
-  "v": 1
+  "a": 5,
+  "v": 2,
+  "n": 1
  },
  "talk": {
   "t": "Your Room, Please!",
-  "a": 0,
-  "v": 2,
-  "n": 0
+  "a": 12,
+  "v": 3,
+  "n": 1
  },
  "hw": "https://sprichdeutsch2027.github.io/homework/en11_U11_A1_2026-12-27.html"
 }
