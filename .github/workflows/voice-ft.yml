@@ -22,6 +22,11 @@ jobs:
         with:
           sparse-checkout: tools/voice/ft_jobs.json
           sparse-checkout-cone-mode: false
+      - name: Дождаться набора
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          for r in $(python3 -c 'import json,re;print(" ".join(sorted(set(re.findall(r"=(\d+):"," ".join(j["sets"] for j in json.load(open("tools/voice/ft_jobs.json"))))))))'); do
+            until [ "$(gh api repos/${{ github.repository }}/actions/runs/$r --jq .status)" = completed ]; do sleep 60; done; done
       - id: p
         run: echo "jobs=$(python3 -c 'import json;print(json.dumps(json.load(open("tools/voice/ft_jobs.json"))))')" >> "$GITHUB_OUTPUT"
   ft:
@@ -59,8 +64,9 @@ jobs:
         run: |
           set -e; mkdir -p /tmp/out /tmp/f
           python3 tools/voice/g3_human_items.py /tmp/it ${{ matrix.tl }} ${{ matrix.sets }}
-          gh run download ${{ matrix.feats }} -R ${{ github.repository }} -p "${{ matrix.fpat }}" -D /tmp/f
+          if [ -n "${{ matrix.feats }}" ]; then gh run download ${{ matrix.feats }} -R ${{ github.repository }} -p "${{ matrix.fpat }}" -D /tmp/f; fi
           python3 -c "import json;I=json.load(open('/tmp/it/items.json'));json.dump([x for x in I if x['who'].endswith('_${{ matrix.g }}')],open('/tmp/it/items.json','w'))"
+          if [ -z "${{ matrix.feats }}" ]; then mkdir -p /tmp/f/a; python3 -c "import json;I=json.load(open('/tmp/it/items.json'));json.dump([x for x in I if x['take']!='best'],open('/tmp/it/tk.json','w'))"; python3 tools/voice/g3_human.py feats /tmp/it/tk.json /tmp/f/a/feats.json | tail -1; cp /tmp/f/a/feats.json /tmp/out/feats.json; fi      # признаки дублей — здесь же
           python3 tools/voice/g3_ft.py data /tmp/out/data.json $(ls /tmp/f/*/feats.json) --items /tmp/it/items.json
       - name: Обучение
         env:
