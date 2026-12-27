@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        voice: [em6, em7]
+        voice: [fk, mt, fo, mo, efk, emt, efo, emo]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,7 +40,7 @@ jobs:
         env: {THREADS: "4", TQDM_DISABLE: "1"}
         run: timeout 2400 python3 tools/voice/g3_design.py ${{ matrix.voice }} /tmp/out/ref 4
       - name: Диалог и фразы
-        env: {THREADS: "4", TQDM_DISABLE: "1", TAKES: "3", JUDGE2: phrases}
+        env: {THREADS: "4", TQDM_DISABLE: "1", TAKES: "3", JUDGE2: phrases, VOICE: "0"}
         run: |
           python3 -c "from huggingface_hub import snapshot_download as s; s('Qwen/Qwen3-TTS-12Hz-0.6B-Base'); s('facebook/wav2vec2-xlsr-53-espeak-cv-ft')"
           V=${{ matrix.voice }}; TL=de; [ "${V:0:1}" = e ] && TL=en && V=${V:1}; L=tools/voice/g3_lists/${TL}_live_${V:0:1}.json

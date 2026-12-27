@@ -103,11 +103,76 @@
    "voice": "m",
    "instruct": "An American man of about 45 with an even, low baritone voice that always stays in the same low register. Relaxed, friendly everyday conversation at a normal pace, clear pronunciation, moderate natural melody, not excited, not theatrical. Native speaker of General American English without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise.",
    "tl": "en"
+  },
+  "fk": {
+   "voice": "f",
+   "tl": "de",
+   "f0": 270,
+   "rng": 8.5,
+   "text": "Schau mal, das ist mein Plakat für die Schule. Ich habe unsere ganze Familie gemalt. Die Katze ist auch dabei.",
+   "instruct": "A girl of about 9 with a clear, light child's voice, curious and natural, not squeaky. Speaks like in an ordinary everyday conversation, unforced, not reading aloud, not acting, no exaggeration. Native speaker of standard German (Hochdeutsch) without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise."
+  },
+  "efk": {
+   "voice": "f",
+   "tl": "en",
+   "f0": 270,
+   "rng": 8.5,
+   "text": "Look, this is my poster for school. I drew our whole family on it. The cat is there too.",
+   "instruct": "A girl of about 9 with a clear, light child's voice, curious and natural, not squeaky. Speaks like in an ordinary everyday conversation, unforced, not reading aloud, not acting, no exaggeration. Native speaker of General American English without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise."
+  },
+  "mt": {
+   "voice": "m",
+   "tl": "de",
+   "f0": 165,
+   "rng": 8.5,
+   "text": "Ja, ich komme gleich. Ich war noch beim Training, und dann war der Bus weg. Was gibt es denn zum Essen?",
+   "instruct": "A boy of about 14 with a teenage voice that has just become lower, relaxed and a little lazy. Speaks like in an ordinary everyday conversation, unforced, not reading aloud, not acting, no exaggeration. Native speaker of standard German (Hochdeutsch) without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise."
+  },
+  "emt": {
+   "voice": "m",
+   "tl": "en",
+   "f0": 165,
+   "rng": 8.5,
+   "text": "Yeah, I'm coming. I was still at practice, and then I missed the bus. What's for dinner?",
+   "instruct": "A boy of about 14 with a teenage voice that has just become lower, relaxed and a little lazy. Speaks like in an ordinary everyday conversation, unforced, not reading aloud, not acting, no exaggeration. Native speaker of General American English without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise."
+  },
+  "fo": {
+   "voice": "f",
+   "tl": "de",
+   "f0": 175,
+   "rng": 8.5,
+   "text": "Setz dich zu mir, ich zeige dir die alten Bilder. Hier war deine Mutter noch ganz klein. Das war in Hamburg.",
+   "instruct": "A woman of about 72 with a warm, slightly rough, lower elderly voice, patient and kind, a little slower. Speaks like in an ordinary everyday conversation, unforced, not reading aloud, not acting, no exaggeration. Native speaker of standard German (Hochdeutsch) without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise."
+  },
+  "efo": {
+   "voice": "f",
+   "tl": "en",
+   "f0": 175,
+   "rng": 8.5,
+   "text": "Come and sit with me, I'll show you the old pictures. Your mother was still very little here. That was in Hamburg.",
+   "instruct": "A woman of about 72 with a warm, slightly rough, lower elderly voice, patient and kind, a little slower. Speaks like in an ordinary everyday conversation, unforced, not reading aloud, not acting, no exaggeration. Native speaker of General American English without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise."
+  },
+  "mo": {
+   "voice": "m",
+   "tl": "de",
+   "f0": 112,
+   "rng": 8.5,
+   "text": "Guten Tag, was kann ich für Sie tun? Die Lampe hier ist schon alt, aber sie funktioniert noch gut.",
+   "instruct": "A man of about 65 with a low, slightly husky, calm elderly voice, friendly and unhurried. Speaks like in an ordinary everyday conversation, unforced, not reading aloud, not acting, no exaggeration. Native speaker of standard German (Hochdeutsch) without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise."
+  },
+  "emo": {
+   "voice": "m",
+   "tl": "en",
+   "f0": 112,
+   "rng": 8.5,
+   "text": "Hello, what can I do for you? This lamp is quite old, but it still works fine.",
+   "instruct": "A man of about 65 with a low, slightly husky, calm elderly voice, friendly and unhurried. Speaks like in an ordinary everyday conversation, unforced, not reading aloud, not acting, no exaggeration. Native speaker of General American English without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise."
   }
  },
  "ref_text_en": {
   "f": "Hey, I'm so glad you're here! Come on in. Do you want some coffee? I really need one right now, I was up way too early today.",
   "m": "Oh, hi! So, how was your weekend? We went to the lake, and the weather was great. And in the evening we all cooked dinner together."
  },
- "_24_12_12": "f5 f6 m5 m6 ef5 em5 — спокойнее и ниже (24.12, 12:20): у первых голосов высота клона мужских 140–200 Гц (дикторы ≈ 122), женских 217–280 (≈ 205); образец выбирается ближе к дикторам по высоте и размаху"
+ "_24_12_12": "f5 f6 m5 m6 ef5 em5 — спокойнее и ниже (24.12, 12:20): у первых голосов высота клона мужских 140–200 Гц (дикторы ≈ 122), женских 217–280 (≈ 205); образец выбирается ближе к дикторам по высоте и размаху",
+ "_27_12": "fk mt fo mo (DE) / efk emt efo emo (EN) — роли диалогов: девочка, подросток, бабушка, пожилой мужчина; повод: в темах 1–6 у 60 из 125 смен говорящего голос тот же. text — свой текст образца, f0 / rng — цель выбора пробы"
 }

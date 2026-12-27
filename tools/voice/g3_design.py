@@ -10,7 +10,7 @@ def main():
     import torch; torch.set_num_threads(int(os.environ.get("THREADS", "4")))
     from qwen_tts import Qwen3TTSModel
     D = json.load(open(os.path.join(HERE, "g3_design.json"))); name, od = sys.argv[1], sys.argv[2]; n = int(sys.argv[3]) if len(sys.argv) > 3 else 3
-    v = D["voices"][name]; tl = v.get("tl", "de"); t = D["ref_text" if tl == "de" else "ref_text_en"][v["voice"]]; os.makedirs(od, exist_ok=True)
+    v = D["voices"][name]; tl = v.get("tl", "de"); t = v.get("text") or D["ref_text" if tl == "de" else "ref_text_en"][v["voice"]]; os.makedirs(od, exist_ok=True)
     m = Qwen3TTSModel.from_pretrained(D["model"], device_map="cpu", dtype=torch.float32); W = []
     for i in range(n):
         torch.manual_seed(100 + i); w, sr = m.generate_voice_design(text=t, instruct=v["instruct"], language={"de": "German", "en": "English"}[tl], max_new_tokens=260)
@@ -28,8 +28,8 @@ def main():
         rep.append({"i": i, "wer": round(wer(norm(t), norm(h)), 3), "rng": round(rg, 1), "f0": round(f0), "s": round(len(a) / sr, 1), "heard": h})
     # 24.12 (запуск 12:20): при равном WER — ближе к дикторам Menschen (размах ≈ 10,5 пт, высота ж ≈ 205, м ≈ 122 Гц), а не «чем шире мелодика»: прежнее правило выбирало
     #   самые возбуждённые, высокие пробы (мужские клоны 140–200 Гц).
-    tgt = {"f": 205.0, "m": 122.0}[v["voice"]]
-    b = min(rep, key=lambda r: (r["wer"], abs(r["rng"] - 10.5) + abs(12 * np.log2(max(r.get("f0", tgt), 1) / tgt)))); print(json.dumps(rep, ensure_ascii=False), "→", b["i"], flush=True)
+    tgt = v.get("f0") or {"f": 205.0, "m": 122.0}[v["voice"]]      # f0 в описании — роли с другой высотой (ребёнок, бабушка; 27.12)
+    b = min(rep, key=lambda r: (r["wer"], abs(r["rng"] - v.get("rng", 10.5)) + abs(12 * np.log2(max(r.get("f0", tgt), 1) / tgt)))); print(json.dumps(rep, ensure_ascii=False), "→", b["i"], flush=True)
     for g_ in ("f", "m"):
         shutil.copy(os.path.join(od, f"try_{b['i']}.wav"), os.path.join(od, f"ref_{tl}_{g_}.wav")); open(os.path.join(od, f"ref_{tl}_{g_}.txt"), "w").write(t)
     json.dump(rep, open(os.path.join(od, "design.json"), "w"), ensure_ascii=False, indent=0)
