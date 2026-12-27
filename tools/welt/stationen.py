@@ -31,31 +31,64 @@ for l in open("tools/welt/ex_neu.txt"):
     if l[0] != "#" and l.strip():
         w, x, u, r = [y.strip() for y in l.split(" | ")]; s0 = x.replace("*", ""); a = x.find("*"); n = x.find("*", a + 1) - a - 1; add(w, s0, a, n, u, r, 0); NEU.add(s0)
 G2 = lambda s: re.sub(r"\{([^|{}]*)\|[^{}]*\}", r"\1", s)
+kk = lambda w: (ART.sub("", w).strip()[:1].upper() if ART.match(w) else ART.sub("", w).strip()[:1]) + ART.sub("", w).strip()[1:]   # Arm и arm, Laden и laden — разные слова
 TR = {}      # перевод слова — в той теме, где оно встретилось впервые
 for p in glob.glob("words/data/topics/T*.json"):
     for w in json.load(open(p))["words"]:
         x = w.get("tr") or {}
         if x.get("uk") and x.get("ru"):
-            for k in ("=" + w["w"], w["w"].lower(), (w.get("k") or "").lower()): TR.setdefault(k, (x, w.get("pos")))
-SHOW = {170, 243, 246, 446, 200, 250, 273, 275, 492, 600, 629, 645, 649}; I = []; need = Counter(); C = Counter(); os.makedirs("welt/t", exist_ok=True)
+            TR.setdefault("=" + w["w"], (x, w.get("pos"))); TR.setdefault("k" + kk(w["w"]), (x, w.get("pos")))
+SHOW = {170, 243, 246, 446, 200, 250, 273, 275, 492, 600, 629, 645, 649}; PL = {}      # слова, которые знает тренажёр (их можно класть в повторение)
+for f in sorted(glob.glob("words/data/sprint/de_*.json")):
+    d = json.load(open(f))
+    for w in d["w"]: PL.setdefault(w[0].lower(), d["lv"])
+LV = {"0": 0, "S": 0, "A1": 1, "A2": 2, "B1": 3, "B2": 4, "C1": 5}; FL = {}; ENDS = ("", "e", "en", "n", "er", "es", "s", "em", "t", "te", "st", "et", "ten", "test")
+for k, v in PL.items():
+    b = ART.sub("", k)
+    if " " not in b:
+        for z in {b} | ({b[:-2] + e for e in ENDS} | {"ge" + b[:-2] + "t", "ge" + b} if b.endswith("en") and len(b) > 4 else {b + e for e in ENDS}): FL[z] = min(FL.get(z, 9), LV.get(v, 3))
+def hard(s, a, n, lv):   # насколько предложение труднее уровня темы: чужие длинные слова и слова выше уровня
+    t = s[:a] + " " + s[a + n:]; h = 0
+    for x in re.findall(r"[A-Za-zÄÖÜäöüß]+", t):
+        if len(x) > 3: d = FL.get(x.lower(), 1 + min(3, len(x) // 4)) - LV.get(lv, 3); h += max(0, d)
+    return min(4, h) if LV.get(lv, 3) < 5 else 0
+def sinn(u, r, U, R_):   # то ли значение: перевод предложения содержит корень перевода слова (Umzug: «хода», а не «переезд»)
+    for a, b in ((u, U), (r, R_)):
+        T = re.findall(r"[а-яёіїєґ’']+", (b or "").lower())
+        for x in re.findall(r"[а-яёіїєґ’']+", re.sub(r"\([^)]*\)", " ", (a or "").lower())):
+            if len(x) < 3 or x in ("для", "что", "щось", "что-то", "кого", "себе", "себя", "бути", "быть"): continue
+            k = x[:3] if len(x) < 5 else x[:4] if len(x) < 8 else x[:5]
+            if any(y.startswith(k) or len(k) > 3 and k in y for y in T): return True
+    return False
+FREMD = []; MISS = []; WEG = [[y.strip() for y in l.split(" | ")] for l in open("tools/welt/ex_weg.txt") if l[0] != "#" and " | " in l]; SI = {}
+for l in open("tools/welt/sinn.txt"):
+    if l[0] != "#" and " | " in l:
+        w_, t_, u_, r_ = [y.strip() for y in l.split(" | ")]
+        for z in t_.split(","): SI[int(z), w_] = (u_, r_)
+UG = Counter(); UM = {"die Maschine": ("машина, верстат", "машина, станок")}
+I = []; need = Counter(); C = Counter(); os.makedirs("welt/t", exist_ok=True)
 for p in sorted(glob.glob("words/data/topics/T*.json")):
-    t = json.load(open(p)); W = []; order = []; cs = (t.get("sets") or {}).get("course") or {}
+    t = json.load(open(p)); W = []; US = set(); order = []; cs = (t.get("sets") or {}).get("course") or {}
     pri = {n: i for i, n in enumerate((cs.get("core") or []) + (cs.get("chest") or []))}
     for i, w in enumerate(t["words"]):
         for q in ("ex", "me"):
             x = w.get(q)
             if isinstance(x, dict) and "<u>" in (x.get("de") or ""):
                 m = re.search(r"<u>(.*?)</u>", x["de"]); s = clean(x["de"]); a = s.find(clean(m[1]));  a >= 0 and x["de"].count("<u>") == 1 and add(w["w"], x["de"], a, len(clean(m[1])), x.get("uk"), x.get("ru"), -1)
-        tr, ps = TR.get("=" + w["w"]) or TR.get(w["w"].lower()) or TR.get((w.get("k") or "").lower()) or ({}, None); u, r = tr.get("uk"), tr.get("ru")
-        if not (u and r): continue
-        L = {**E.get(w["w"].lower(), {}), **E.get((w.get("k") or "").lower(), {})}; ok = [(q, abs(len(s.split()) - 6), s, a, n, U, R_) for s, (a, n, U, R_, q) in L.items() if heard(s) and 3 <= len(s.split()) <= 11 and "{" not in U + R_ and n > 1 and s.count(s[a:a + n]) == 1 and (a < 2 or s[a - 1] in "„»«" or s[a - 2] in ".!?:–" or " " in ART.sub("", w["w"]) or s[a].isupper() == ART.sub("", w["w"])[0].isupper())]
+        tr, ps = TR.get("=" + w["w"]) or TR.get("k" + kk(w["w"])) or ({}, None); u, r = SI.get((t["id"], w["w"])) or UM.get(w["w"]) or (tr.get("uk"), tr.get("ru"))
+        if not (u and r) or u == "-": continue
+        L = {**E.get(w["w"].lower(), {}), **E.get((w.get("k") or "").lower(), {})}; ok = [(q, abs(len(s.split()) - 6), s, a, n, U, R_) for s, (a, n, U, R_, q) in L.items() if heard(s) and not any(z[0] == w["w"] and s.startswith(z[1]) for z in WEG) and 3 <= len(s.split()) <= 11 and "{" not in U + R_ and n > 1 and s.count(s[a:a + n]) == 1 and (a < 2 or s[a - 1] in "„»«" or s[a - 2] in ".!?:–" or " " in ART.sub("", w["w"]) or s[a].isupper() == ART.sub("", w["w"])[0].isupper())]
         if not said(w["w"]): need["слово"] += 1; 
         if not ok or not said(w["w"]): order.append((pri.get(w["n"], 99 + i), w["w"], bool(ok), said(w["w"]), [s for s in L][:1])); continue
-        ok.sort(key=lambda x: (not x[5],) + x); q, _, s, a, n, U, R_ = ok[0]; k = w.get("pos") or ps or ("n" if ART.match(w["w"]) else "p" if " " in w["w"] else "v" if re.search(r"(en|ern|eln)$", w["w"]) and w["w"][0].islower() else "a")
-        W.append((pri.get(w["n"], 99 + i), not U, [w["w"], G2(u).split(";")[0].strip(), G2(r).split(";")[0].strip(), s, a, n, U, R_, {"phr": "p", "adj": "a", "adv": "a"}.get(k, k[0])]))
-    t["id"] in SHOW and print(t["id"], t["name"], len(W), [(o[1], o[3]) for o in sorted(order, key=lambda o: o[0])][:26]); W.sort(key=lambda x: (x[1], x[0])); L = [x[2] for x in W]; ph = [x for x in L if x[8] == "p"][:4]; seen = set(); out = []
-    for x in L[:14 - len(ph)] + ph + L:
-        if x[0] not in seen and len(out) < 14: seen.add(x[0]); out.append(x); x[6] or NOUK.update({x[3]: x[7]})
+        ok.sort(key=lambda x: (not x[5], not sinn(u, r, x[5], x[6]), hard(x[2], x[3], x[4], t["level"]) + (x[0] > 0) + min(4, UG[x[2]])) + x); q, _, s, a, n, U, R_ = next((x for x in ok if x[2] not in US), ok[0]); US.add(s); k = w.get("pos") or ps or ("n" if ART.match(w["w"]) else "p" if " " in w["w"] else "v" if re.search(r"(en|ern|eln)$", w["w"]) and w["w"][0].islower() else "a")
+        sm = sinn(u, r, U, R_)
+        if not sm and (t["id"], w["w"]) in SI: order.append((0, w["w"] + " НЕТ ПРИМЕРА", 0, 1, [])); MISS.append((t["id"], w["w"], u)); continue
+        sm or FREMD.append((t["id"], t["name"], w["w"], u, s, R_)); W.append((pri.get(w["n"], 99 + i) + (0 if sm else 12), not U, [w["w"], G2(u).split(";")[0].strip(), G2(r).split(";")[0].strip(), s, a, n, U, R_, {"phr": "p", "adj": "a", "adv": "a"}.get(k, k[0]), PL.get(w["w"].lower(), "")], sm))
+    t["id"] in SHOW and print(t["id"], t["name"], len(W), [(o[1], o[3]) for o in sorted(order, key=lambda o: o[0])][:26]); W.sort(key=lambda x: (x[1], x[0])); GW = [x for x in W if x[3]]; L = [x[2] for x in GW] + [x[2] for x in W if not x[3]][:max(0, 8 - len(GW))]; ph = [x for x in L if x[8] == "p"][:4]; seen = set(); out = []
+    for x in L[:14 - len(ph)] + ph + L:      # одно предложение — одно слово: два слова с одной фразой рядом не ставим
+        if x[0] not in seen and len(out) < 14 and x[3] not in {y[3] for y in out}: seen.add(x[0]); out.append(x); UG[x[3]] += 1; x[6] or NOUK.update({x[3]: x[7]})
     C[len(out)] += 1; json.dump({"id": t["id"], "n": t["name"], "l": t["line"], "lv": t["level"], "w": out}, open(f"welt/t/{t['id']:03d}.json", "w"), ensure_ascii=False, separators=(",", ":")); I.append([t["id"], t["name"], t["line"], t["level"], len(out)])
 json.dump(I, open("welt/t/index.json", "w"), ensure_ascii=False, separators=(",", ":")); print(sorted(C.items())); print("меньше 8:", [(x[0], x[4]) for x in I if x[4] < 8])
 json.dump(NOUK, open("/tmp/nouk.json", "w"), ensure_ascii=False); print("без украинского перевода:", len(NOUK))
+json.dump(FREMD, open("/tmp/fremd.json", "w"), ensure_ascii=False); print("другое значение или вольный перевод:", len(FREMD))
+print("нет примера в нужном значении:", MISS)

@@ -55,3 +55,53 @@ der Marshmallow-Test | Beim *Marshmallow-Test* müssen Kinder warten. | У зе�
 der Blühstreifen | Im *Blühstreifen* summen die Bienen. | У квітковій смузі гудуть бджоли. | В цветочной полосе гудят пчёлы.
 das Herbizid | Der Bauer spritzt kein *Herbizid* mehr. | Фермер більше не використовує гербіцид. | Фермер больше не использует гербицид.
 die Feldlerche | Die *Feldlerche* singt hoch über dem Acker. | Жайворонок співає високо над полем. | Жаворонок поёт высоко над полем.
+# вторая порция: слова в другом значении и слова, у которых мало разных примеров (ждут записи)
+der Gang | Der erste *Gang* ist eine warme Suppe. | Перша страва — теплий суп. | Первое блюдо — тёплый суп.
+der Umzug | Beim *Umzug* werfen sie Bonbons von den Wagen. | Під час параду з возів кидають цукерки. | Во время парада с повозок бросают конфеты.
+absetzen | Den Schreibtisch kannst du von der Steuer *absetzen*. | Письмовий стіл можна відняти від податку. | Письменный стол можно списать с налогов.
+auflegen | Heute Abend darf mein Bruder im Club *auflegen*. | Сьогодні ввечері мій брат ставить музику в клубі. | Сегодня вечером мой брат ставит музыку в клубе.
+belegen | Diese Zahlen *belegen*, dass die Methode wirkt. | Ці цифри підтверджують, що метод діє. | Эти цифры подтверждают, что метод работает.
+das Lager | Meine Urgroßeltern lebten zwei Jahre im *Lager*. | Мої прабабуся й прадідусь два роки жили в таборі. | Мои прабабушка и прадедушка два года жили в лагере.
+der Boden | Auf diesem *Boden* wächst kaum noch etwas. | На цьому ґрунті майже нічого не росте. | На этой почве почти ничего не растёт.
+der Schalter | Wo ist hier der *Schalter* für das Licht? | Де тут вимикач світла? | Где тут выключатель света?
+schlagen | Er hat nie gelernt, jemanden zu *schlagen*. | Він ніколи не вчився когось бити. | Он никогда не учился кого-то бить.
+treten | Beim Kickboxen darf man auch *treten*. | У кікбоксингу можна бити й ногою. | В кикбоксинге можно бить и ногой.
+der Ton | Aus *Ton* mache ich eine kleine Schale. | З глини я роблю маленьку миску. | Из глины я делаю маленькую миску.
+der Zug | Mit diesem *Zug* hat sie die Partie gewonnen. | Цим ходом вона виграла партію. | Этим ходом она выиграла партию.
+wählen | Ich kann frei *wählen*, was ich tue. | Я можу вільно вибирати, що робити. | Я могу свободно выбирать, что делать.
+die Angst | Vor Spinnen habe ich keine *Angst*. | Павуків я не боюся. | Пауков я не боюсь.
+die Angst | Er hat *Angst*, etwas falsch zu machen. | Він боїться зробити щось не так. | Он боится сделать что-то не так.
+die Angst | Die *Angst* ging erst nach dem Flug weg. | Страх минув лише після польоту. | Страх прошёл только после полёта.
+die Familie | Am Sonntag isst die ganze *Familie* zusammen. | У неділю вся родина їсть разом. | В воскресенье вся семья ест вместе.
+die Familie | In meiner *Familie* reden alle gleichzeitig. | У моїй родині всі говорять одночасно. | В моей семье все говорят одновременно.
+lernen | Heute *lerne* ich zehn neue Wörter. | Сьогодні я вчу десять нових слів. | Сегодня я учу десять новых слов.
+lernen | Aus diesem Fehler habe ich viel *gelernt*. | Ця помилка багато чого мене навчила. | Эта ошибка многому меня научила.
+alt | Wie *alt* ist deine Katze? | Скільки років твоїй кішці? | Сколько лет твоей кошке?
+alt | Das *alte* Radio spielt immer noch. | Старе радіо досі грає. | Старое радио всё ещё играет.
+das Kind | Jedes *Kind* bekommt einen Apfel. | Кожна дитина отримує яблуко. | Каждый ребёнок получает яблоко.
+das Kind | Das *Kind* schläft schon seit einer Stunde. | Дитина спить уже годину. | Ребёнок спит уже час.
+die Wahrheit | Sag mir bitte die *Wahrheit*! | Скажи мені, будь ласка, правду! | Скажи мне, пожалуйста, правду!
+die Wahrheit | Die *Wahrheit* kam erst Jahre später ans Licht. | Правда відкрилася лише через роки. | Правда открылась лишь спустя годы.
+die Gemeinschaft | Im Chor habe ich eine neue *Gemeinschaft* gefunden. | У хорі мене прийняла нова спільнота. | В хоре меня приняло новое сообщество.
+teilen | Ich *teile* mir das Büro mit zwei Kollegen. | Я ділю кабінет із двома колегами. | Я делю кабинет с двумя коллегами.
+teilen | Komm, wir *teilen* den letzten Kuchen. | Давай поділимо останній шматок пирога. | Давай поделим последний кусок пирога.
+glauben | Ich *glaube*, es regnet gleich. | Я думаю, зараз піде дощ. | Я думаю, сейчас пойдёт дождь.
+frei | Ist der Platz hier noch *frei*? | Це місце ще вільне? | Это место ещё свободно?
+schreiben | Bitte *schreib* mir, wenn du zu Hause bist. | Напиши мені, будь ласка, коли будеш удома. | Напиши мне, пожалуйста, когда будешь дома.
+fahren | Wir *fahren* am Freitag ans Meer. | У п’ятницю ми їдемо на море. | В пятницу мы едем на море.
+der Krieg | Vom *Krieg* hat mein Opa selten erzählt. | Про війну мій дідусь розповідав рідко. | О войне мой дедушка рассказывал редко.
+der Krieg | Nach dem *Krieg* war die halbe Stadt zerstört. | Після війни пів міста було зруйновано. | После войны полгорода было разрушено.
+die Zukunft | In *Zukunft* fahre ich öfter mit dem Rad. | У майбутньому я частіше їздитиму велосипедом. | В будущем я буду чаще ездить на велосипеде.
+die Stadt | Nachts ist die *Stadt* ganz ruhig. | Уночі місто зовсім тихе. | Ночью город совсем тихий.
+die Arbeit | Nach der *Arbeit* gehe ich schwimmen. | Після роботи я йду плавати. | После работы я иду плавать.
+fremd | In einer *fremden* Stadt frage ich gern nach dem Weg. | У чужому місті я охоче питаю дорогу. | В чужом городе я охотно спрашиваю дорогу.
+die Freiheit | Auf dem Fahrrad spüre ich echte *Freiheit*. | На велосипеді я відчуваю справжню свободу. | На велосипеде я чувствую настоящую свободу.
+die Krise | In der *Krise* haben viele ihre Arbeit verloren. | Під час кризи багато хто втратив роботу. | Во время кризиса многие потеряли работу.
+das Geld | Für den Urlaub spare ich jeden Monat *Geld*. | На відпустку я щомісяця відкладаю гроші. | На отпуск я каждый месяц откладываю деньги.
+das Wasser | Das *Wasser* im See ist heute eiskalt. | Вода в озері сьогодні крижана. | Вода в озере сегодня ледяная.
+die Schule | In der *Schule* war Sport mein Lieblingsfach. | У школі моїм улюбленим предметом була фізкультура. | В школе моим любимым предметом была физкультура.
+lesen | Vor dem Schlafen *lese* ich zehn Seiten. | Перед сном я читаю десять сторінок. | Перед сном я читаю десять страниц.
+helfen | Kannst du mir kurz beim Tragen *helfen*? | Можеш трохи допомогти мені нести? | Можешь немного помочь мне нести?
+ruhig | Im Zug ist es heute angenehm *ruhig*. | У потязі сьогодні приємно тихо. | В поезде сегодня приятно тихо.
+die Geschichte | Erzähl mir die *Geschichte* von Anfang an. | Розкажи мені цю історію від початку. | Расскажи мне эту историю с самого начала.
+die Hilfe | Vielen Dank für deine schnelle *Hilfe*! | Дуже дякую за швидку допомогу! | Большое спасибо за быструю помощь!
