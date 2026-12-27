@@ -1,0 +1,98 @@
+# Sprich-Stimme (27.12): выбор дубля «комиссией» (g3_jury.py: Parakeet + wav2vec2 по буквам + Whisper small + сторож голоса; равные — чище звук) — для проб voice-g3 с alltakes.
+# Нужен, когда Hugging Face в среде Claude отвечает 429. Задания — tools/voice/jury_jobs.json: [{name, tl, run, pat, plan}]
+#   run, pat — запуск voice-g3 и шаблон артефактов (g3-brk_de_*); plan — строки [id, текст, голос, уровень, путь на сайте, кбит/с] (как в prod-plan).
+# Запуск — изменение tools/voice/jury_run.txt в ветке voice-check. Итог — артефакт jury-<name>: site_jury/ и site_own/ (mp3 с именами сайта: выбор комиссии и выбор самой озвучки),
+#   judge_jury.json / judge_own.json — «уши» g3_judge.py (Whisper small → turbo), jury_<язык>.json. На сайт не пишет.
+name: Голос — комиссия (выбор дубля)
+on:
+  push:
+    branches: [voice-check]
+    paths: [tools/voice/jury_run.txt]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: voice-jury-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.p.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/voice/jury_jobs.json
+          sparse-checkout-cone-mode: false
+      - id: p
+        run: echo "jobs=$(python3 -c 'import json;print(json.dumps(json.load(open("tools/voice/jury_jobs.json"))))')" >> "$GITHUB_OUTPUT"
+  jury:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      THREADS: "4"
+      TQDM_DISABLE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/voice/
+            tools/ipa_g2p.py
+            words/data/read/
+            words/data/ipa/
+      - uses: actions/checkout@v4
+        with:
+          path: _vc
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: tools/voice/
+      - run: rm -rf tools/voice && cp -r _vc/tools/voice tools/voice && rm -rf _vc
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Зависимости
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox espeak-ng
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q transformers "onnx-asr[cpu,hub]" distillmos faster-whisper soundfile scipy praat-parselmouth phonemizer num2words jellyfish
+      - name: Дубли пробы
+        run: |
+          gh run download ${{ matrix.run }} -R ${{ github.repository }} -p "${{ matrix.pat }}" -D /tmp/a
+          ls /tmp/a
+          python3 - <<'PY'
+          import glob, json, os, shutil
+          tl = "${{ matrix.tl }}"; os.makedirs("/tmp/own", exist_ok=True); M = {}
+          for m in glob.glob(f"/tmp/a/*/qwen_cl/meta_{tl}.json"):
+              M.update(json.load(open(m)))
+              for w in glob.glob(os.path.join(os.path.dirname(m), "*.wav")): shutil.copy(w, "/tmp/own/")
+          json.dump(M, open(f"/tmp/own/meta_{tl}.json", "w"), ensure_ascii=False)
+          print("записей", len(glob.glob("/tmp/own/*.wav")))
+          PY
+      - name: Комиссия
+        run: |
+          python3 tools/voice/g3_jury.py ${{ matrix.tl }} /tmp/jury /tmp/a/*/qwen_cl_all 2>&1 | grep -v -i warn | tail -n 400
+          cp /tmp/own/meta_${{ matrix.tl }}.json /tmp/jury/
+      - name: Упаковка и проверка
+        if: always()
+        run: |
+          mkdir -p /tmp/res
+          for k in jury own; do
+            python3 tools/voice/g3_prod.py pack /tmp/$k ${{ matrix.plan }} /tmp/res/site_$k || true
+            python3 tools/voice/g3_judge.py check /tmp/res/site_$k ${{ matrix.plan }} /tmp/res/judge_$k.json 2>&1 | grep провер || true
+          done
+          cp /tmp/jury/jury_*.json /tmp/res/ || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jury-${{ matrix.name }}
+          path: /tmp/res/
+          retention-days: 60
