@@ -1,0 +1,230 @@
+[
+{
+"tl": "en",
+"text": "You neglected to tell me to buy bread.",
+"src": "/tmp/claude-0/-home-claude-homework/24c05e0b-77a1-5210-ae5e-9d5006b818fb/scratchpad/tat/h/1099988.mp3",
+"kind": "human",
+"ref": "Tatoeba 1099988 Them CC BY 4.0",
+"id": "c01",
+"dur": 1.72
+},
+{
+"tl": "en",
+"text": "A bird is sitting on the branch.",
+"src": "/tmp/claude-0/-home-claude-homework/24c05e0b-77a1-5210-ae5e-9d5006b818fb/scratchpad/src/o_15s79mq8dki.mp3",
+"kind": "v5",
+"ref": "en/ex/15s79mq8dki",
+"g": "f",
+"id": "c02",
+"dur": 1.51
+},
+{
+"tl": "en",
+"text": "I think I have a doctor's appointment.",
+"src": "/tmp/claude-0/-home-claude-homework/24c05e0b-77a1-5210-ae5e-9d5006b818fb/scratchpad/emo/cre/1013_ITH_NEU_XX.wav",
+"kind": "human",
+"ref": "CREMA-D 1013_ITH_NEU",
+"id": "c03",
+"dur": 2.28
+},
+{
+"tl": "en",
+"text": "Oh, no! My house is on fire!",
+"src": "/tmp/claude-0/-home-claude-homework/24c05e0b-77a1-5210-ae5e-9d5006b818fb/scratchpad/tat/h/961993.mp3",
+"kind": "human",
+"ref": "Tatoeba 961993 Auride CC BY-SA 4.0",
+"id": "c04",
+"dur": 2.93
+},
+{
+"tl": "en",
+"text": "Don't forget a jacket.",
+"src": "/tmp/claude-0/-home-claude-homework/24c05e0b-77a1-5210-ae5e-9d5006b818fb/scratchpad/emo/cre/1043_DFA_HAP_XX.wav",
+"kind": "human",
+"ref": "CREMA-D 1043_DFA_HAP",
+"id": "c05",
+"dur": 1.77
+},
+{
+"tl": "en",
+"text": "What a cute puppy!",
+"src": "/tmp/claude-0/-home-claude-homework/24c05e0b-77a1-5210-ae5e-9d5006b818fb/scratchpad/src/o_xud5rwz0qm.mp3",
+"kind": "v5",
+"ref": "en/ex/xud5rwz0qm",
+"g": "m",
+"id": "c06",
+"dur": 1.09
+},
+{
+"tl": "de",
+"text": "Wer ist dieser Mann?",
+"src": "/tmp/claude-0/-home-claude-homework/24c05e0b-77a1-5210-ae5e-9d5006b818fb/scratchpad/tat/h/34736.mp3",
+"kind": "human",
+"ref": "Tatoeba 34736 Yeti CC BY 4.0",
+"id": "c07",
+"dur": 1.28
+},
+{
+"tl": "de",
+"text": "Das Restaurant am Dom ist eine Touristenfalle.",
+"src": "/tmp/claude-0/-home-claude-homework/24c05e0b-77a1-5210-ae5e-9d5006b818fb/scratchpad/src/o_23gjh2h7ugs.mp3",
+"kind": "v5",
+"ref": "de/ex/23gjh2h7ugs",
+"g": "f",
+"id": "c08",
+"dur": 2.25
+},
+{
+"tl": "de",
+"text": "Ich wünsche dir viel Glück!",
+"src": "/tmp/claude-0/-home-claude-homework/24c05e0b-77a1-5210-ae5e-9d5006b818fb/scratchpad/src/o_ygdb9qgpbq.mp3",
+"kind": "v5",
+"ref": "de/ex/ygdb9qgpbq",
+"g": "m",
+"id": "c09",
+"dur": 1.18
+},
+{
+"tl": "en",
+"text": "Do you plan to attend today's meeting?",
+"src": "/tmp/claude-0/-home-claude-homework/24c05e0b-77a1-5210-ae5e-9d5006b818fb/scratchpad/src/o_5c11pl9vjy.mp3",
+"kind": "v5",
+"ref": "en/ex/5c11pl9vjy",
+"g": "f",
+"id": "c10",
+"dur": 2.03
+},
+{
+"tl": "de",
+"text": "Ich hole dich in zehn Minuten ab.",
+"src": "/tmp/claude-0/-home-claude-homework/24c05e0b-77a1-5210-ae5e-9d5006b818fb/scratchpad/tat/h/745513.mp3",
+"kind": "human",
+"ref": "Tatoeba 745513 MisterTrouser CC BY 4.0",
+"id": "c11",
+"dur": 1.71
+},
+{
+"tl": "de",
+"text": "In sieben Stunden wird es soweit sein.",
+"src": "/tmp/claude-0/-home-claude-homework/24c05e0b-77a1-5210-ae5e-9d5006b818fb/scratchpad/emo/edb/emodb_2.0/wav/09a07Na.wav",
+"kind": "human",
+"ref": "EmoDB wav/09a07Na.wav",
+"id": "c12",
+"dur": 1.82
+},
+{
+"tl": "de",
+"text": "Ist der Platz frei?",
+"src": "/tmp/claude-0/-home-claude-homework/24c05e0b-77a1-5210-ae5e-9d5006b818fb/scratchpad/src/o_txpf72j28v.mp3",
+"kind": "v5",
+"ref": "de/ex/txpf72j28v",
+"g": "f",
+"id": "c13",
+"dur": 0.98
+},
+{
+"tl": "de",
+"text": "Das will sie am Mittwoch abgeben.",
+"src": "/tmp/claude-0/-home-claude-homework/24c05e0b-77a1-5210-ae5e-9d5006b818fb/scratchpad/emo/edb/emodb_2.0/wav/14a02Nc.wav",
+"kind": "human",
+"ref": "EmoDB wav/14a02Nc.wav",
+"id": "c14",
+"dur": 1.43
+},
+{
+"tl": "en",
+"text": "Did you feel the earthquake this morning?",
+"src": "/tmp/claude-0/-home-claude-homework/24c05e0b-77a1-5210-ae5e-9d5006b818fb/scratchpad/src/o_jg76qv9vd1.mp3",
+"kind": "v5",
+"ref": "en/ex/jg76qv9vd1",
+"g": "m",
+"id": "c15",
+"dur": 1.69
+},
+{
+"tl": "en",
+"text": "Maybe tomorrow it will be cold.",
+"src": "/tmp/claude-0/-home-claude-homework/24c05e0b-77a1-5210-ae5e-9d5006b818fb/scratchpad/emo/cre/1008_MTI_NEU_XX.wav",
+"kind": "human",
+"ref": "CREMA-D 1008_MTI_NEU",
+"id": "c16",
+"dur": 2.9
+},
+{
+"tl": "de",
+"text": "Jetzt passt alles zusammen!",
+"src": "/tmp/claude-0/-home-claude-homework/24c05e0b-77a1-5210-ae5e-9d5006b818fb/scratchpad/tat/h/694888.mp3",
+"kind": "human",
+"ref": "Tatoeba 694888 MisterTrouser CC BY 4.0",
+"id": "c17",
+"dur": 1.46
+},
+{
+"tl": "en",
+"text": "Sunday lunch is ready!",
+"src": "/tmp/claude-0/-home-claude-homework/24c05e0b-77a1-5210-ae5e-9d5006b818fb/scratchpad/src/o_1gzjm33ajbu.mp3",
+"kind": "v5",
+"ref": "en/ex/1gzjm33ajbu",
+"g": "f",
+"id": "c18",
+"dur": 1.13
+},
+{
+"tl": "en",
+"text": "Where did you learn karate?",
+"src": "/tmp/claude-0/-home-claude-homework/24c05e0b-77a1-5210-ae5e-9d5006b818fb/scratchpad/tat/h/946485.mp3",
+"kind": "human",
+"ref": "Tatoeba 946485 Auride CC BY-SA 4.0",
+"id": "c19",
+"dur": 1.8
+},
+{
+"tl": "en",
+"text": "They danced with joy on their golden anniversary.",
+"src": "/tmp/claude-0/-home-claude-homework/24c05e0b-77a1-5210-ae5e-9d5006b818fb/scratchpad/src/o_r8zgc0crqm.mp3",
+"kind": "v5",
+"ref": "en/ex/r8zgc0crqm",
+"g": "m",
+"id": "c20",
+"dur": 2.85
+},
+{
+"tl": "de",
+"text": "Wie sieht die Tasche aus?",
+"src": "/tmp/claude-0/-home-claude-homework/24c05e0b-77a1-5210-ae5e-9d5006b818fb/scratchpad/src/o_1fa24lgnd4w.mp3",
+"kind": "v5",
+"ref": "de/ex/1fa24lgnd4w",
+"g": "m",
+"id": "c21",
+"dur": 1.17
+},
+{
+"tl": "de",
+"text": "Für den Grill fehlt uns noch Kohle.",
+"src": "/tmp/claude-0/-home-claude-homework/24c05e0b-77a1-5210-ae5e-9d5006b818fb/scratchpad/src/o_8tdlg7w486.mp3",
+"kind": "v5",
+"ref": "de/ex/8tdlg7w486",
+"g": "m",
+"id": "c22",
+"dur": 1.72
+},
+{
+"tl": "de",
+"text": "Dein Zug kommt. Gute Reise!",
+"src": "/tmp/claude-0/-home-claude-homework/24c05e0b-77a1-5210-ae5e-9d5006b818fb/scratchpad/src/o_7ymy12samd.mp3",
+"kind": "v5",
+"ref": "de/ex/7ymy12samd",
+"g": "f",
+"id": "c23",
+"dur": 2.63
+},
+{
+"tl": "de",
+"text": "Ich will das eben wegbringen und dann mit Karl was trinken gehen.",
+"src": "/tmp/claude-0/-home-claude-homework/24c05e0b-77a1-5210-ae5e-9d5006b818fb/scratchpad/emo/edb/emodb_2.0/wav/13b09Fc.wav",
+"kind": "human",
+"ref": "EmoDB wav/13b09Fc.wav",
+"id": "c24",
+"dur": 2.96
+}
+]
