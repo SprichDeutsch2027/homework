@@ -1,0 +1,62 @@
+# Sprich-Stimme (27.12, вечер): «расстояние до человека» у каждого дубля готовых проб — признаки просодии (g3_human.py feats) всех дублей и выбранной записи.
+# Задания — tools/voice/human_jobs.json: [{name, tl, sets: "метка=RUN:шаблон артефакта …", part: "0/2"}]. Запуск — изменение tools/voice/human_run.txt в ветке voice-check.
+# Итог — артефакт hfeat-<name>: feats.json (+ items.json). Записи людей сюда не попадают; нормы людей — tools/voice/g3_human_norms.json (только числа). На сайт ничего не пишет.
+name: Голос — расстояние до человека (признаки дублей)
+on:
+  push:
+    branches: [voice-check]
+    paths: [tools/voice/human_run.txt]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: voice-human-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.p.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/voice/human_jobs.json
+          sparse-checkout-cone-mode: false
+      - id: p
+        run: echo "jobs=$(python3 -c 'import json;print(json.dumps(json.load(open("tools/voice/human_jobs.json"))))')" >> "$GITHUB_OUTPUT"
+  feats:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/voice/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Зависимости
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q faster-whisper soundfile scipy numpy praat-parselmouth
+      - name: Сбор дублей
+        run: python3 tools/voice/g3_human_items.py /tmp/out ${{ matrix.tl }} ${{ matrix.sets }} --part ${{ matrix.part || '0/1' }}
+      - name: Признаки
+        env: {THREADS: "4", WHISPER_MODEL: small}
+        run: timeout 8400 python3 tools/voice/g3_human.py feats /tmp/out/items.json /tmp/out/feats.json | tail -3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hfeat-${{ matrix.name }}
+          path: |
+            /tmp/out/feats.json
+            /tmp/out/items.json

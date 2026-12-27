@@ -13,11 +13,11 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 200
     strategy:
       fail-fast: false
       matrix:
-        voice: [fk, mt, fo, mo, efk, emt, efo, emo]
+        voice: [m7, m8, em8, em9]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,12 +38,13 @@ jobs:
           pip install -q qwen-tts soundfile scipy praat-parselmouth faster-whisper
       - name: Голос по описанию
         env: {THREADS: "4", TQDM_DISABLE: "1"}
-        run: timeout 2400 python3 tools/voice/g3_design.py ${{ matrix.voice }} /tmp/out/ref 4
+        run: timeout 2400 python3 tools/voice/g3_design.py ${{ matrix.voice }} /tmp/out/ref 5
       - name: Диалог и фразы
-        env: {THREADS: "4", TQDM_DISABLE: "1", TAKES: "3", JUDGE2: phrases, VOICE: "0"}
+        env: {THREADS: "4", TQDM_DISABLE: "1", TAKES: "3", JUDGE2: phrases, VOICE: "1", ALLTAKES: "1", BATCH: "1"}
         run: |
           python3 -c "from huggingface_hub import snapshot_download as s; s('Qwen/Qwen3-TTS-12Hz-0.6B-Base'); s('facebook/wav2vec2-xlsr-53-espeak-cv-ft')"
           V=${{ matrix.voice }}; TL=de; [ "${V:0:1}" = e ] && TL=en && V=${V:1}; L=tools/voice/g3_lists/${TL}_live_${V:0:1}.json
+          L2=$(python3 -c "import json;print(json.load(open('tools/voice/g3_design.json'))['voices']['${{ matrix.voice }}'].get('list',''))"); [ -n "$L2" ] && L=$L2      # 27.12: свой набор фраз у голоса (поле list)
           python3 -c "import json;L=json.load(open('$L'));[json.dump(L[i:i+4],open(f'/tmp/part{i//4}.json','w'),ensure_ascii=False) for i in range(0,len(L),4)]"
           for p in /tmp/part*.json; do for a in 1 2; do timeout 1500 python3 tools/voice/g3_synth.py qwen_cl $TL /tmp/out --refs /tmp/out/ref --list $p | grep -v pad_token || true; done; done
       - uses: actions/upload-artifact@v4
