@@ -85,13 +85,18 @@ input[type=date]{height:38px;border:1px solid var(--line);border-radius:12px;pad
 .lsn h2,.bkc h2{font:700 20px/1.15 'Unbounded','Onest',sans-serif;letter-spacing:-.03em;margin:0 0 10px}.lsr{display:flex;align-items:center;gap:10px 14px;padding:11px 0;border-top:1px solid var(--line);flex-wrap:wrap}.lsr:first-of-type{border-top:0}.lsr>div{flex:1 1 210px;min-width:0}.lsr b{display:block;overflow-wrap:anywhere;line-height:1.3}.lsr small{color:var(--mute);font-size:14.5px}.lsr .mtr{display:block;height:7px;border-radius:7px;background:#E9ECF4;overflow:hidden;margin-top:6px;max-width:320px}.lsr .mtr i{display:block;height:100%;background:#0E9F78}.lsr .btn{min-height:46px}
 #plan .seg{flex-wrap:wrap;border-radius:20px;height:auto}#plan .seg button{white-space:nowrap}.oth{margin:0 0 16px}.oth>summary{cursor:pointer;font-weight:600;color:var(--mute);padding:10px 2px;min-height:44px}.oth[open]>summary{margin-bottom:8px}
 .lvs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.lvc{font-size:13px;padding:4px 10px;border-radius:999px;background:#F1F3F8;color:var(--mute)}.lvc b{color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#home3{min-height:min(66vh,620px)}:is(#home3,#hm)+main{padding-top:0}#oldv>:not(.on){display:none!important}#oldv{padding-top:18px}#ovb{margin:0 0 16px}body.one #home3,body.one #hm,body.one #lsn,body.one #bkc{display:none}
 .lvc.go{background:var(--c2);color:#9A5A00}.lvc.ok{background:#E3F5EC;color:#1F7A55}
 </style>
 </head>
-<body><main data-nobk>
-<h1 id="h1">⚡ Слова-спринт</h1><p class="sub" id="sub"></p>
-<nav class="wlnk" aria-label="Мої слова" data-ru-aria="Мои слова"><a href="wortschatz.html"><i data-ico="voc"></i><span data-ru="Мой запас">Мій запас</span></a><a href="basket.html"><i data-ico="basket"></i><span data-ru="Корзинка">Кошик</span><em id="wlB"></em></a><button type="button" id="wlC"><i data-ico="user"></i><span data-ru="Мой кабинет">Мій кабінет</span></button></nav>
-<section class="card tdc" id="today" hidden></section>
+<body><div id="home3" data-nobk></div><main data-nobk>
+<h1 id="h1" class="sr">Слова</h1>
+<section class="card lsn" id="lsn" hidden></section>
+<section class="card bkc" id="bkc" hidden></section>
+<!-- 27.12: игры и настройки открываются из «Ще» (home.js) по одной; здесь — их карточки, видна только выбранная (.on) -->
+<div id="oldv" hidden>
+<button class="btn on" id="ovb" type="button"></button>
+<nav class="wlnk" id="wl" aria-label="Мої слова" data-ru-aria="Мои слова"><a href="wortschatz.html"><i data-ico="voc"></i><span data-ru="Мой запас">Мій запас</span></a><a href="basket.html"><i data-ico="basket"></i><span data-ru="Корзинка">Кошик</span><em id="wlB"></em></a><button type="button" id="wlC"><i data-ico="user"></i><span data-ru="Мой кабинет">Мій кабінет</span></button></nav>
 <div class="card row" id="cfg"></div>
 <section class="card" id="markt" hidden></section>
 <section class="card" id="tafel" hidden></section>
@@ -100,8 +105,6 @@ input[type=date]{height:38px;border:1px solid var(--line);border-radius:12px;pad
 <section class="card fgc" id="forge" hidden></section>
 <section class="card gdc" id="garden" hidden></section>
 <section class="card memc" id="mem" hidden></section>
-<section class="card lsn" id="lsn" hidden></section>
-<section class="card bkc" id="bkc" hidden></section>
 <section class="card lvm" id="lvls" hidden></section>
 <section class="card xmc" id="xmas" hidden></section>
 <section class="card thc" id="thaw"></section>
@@ -113,6 +116,7 @@ input[type=date]{height:38px;border:1px solid var(--line);border-radius:12px;pad
 <div class="card" id="srcs"></div>
 <p class="tip"><a id="oldt" href="words/">🖼</a></p></details>
 <p class="tip" id="tip"></p>
+</div>
 </main>
 <section id="run" hidden aria-live="polite" data-nobk><div class="rtop"><button class="x" id="rx" type="button" aria-label="×">✕</button><div class="rprog"><i id="rp"></i></div><div class="rcnt" id="rc"></div></div><div class="stage" id="stage"></div></section>
 <script src="site.js?v=109" defer></script>
@@ -122,20 +126,26 @@ document.addEventListener("DOMContentLoaded",()=>{const c=()=>{try{const n=(JSON
 document.getElementById("wlC").onclick=()=>window.siteCab&&window.siteCab.open()})</script>
 <script src="thaw-games.js?v=2" defer></script>
 <script src="thaw-games2.js?v=1" defer></script>
-<script src="thaw-games3.js?v=1" defer></script>
+<script src="thaw-games3.js?v=2" defer></script>
 <script src="glog.js?v=1" defer></script>
 <script src="thaw.js?v=6" defer></script>
-<script src="levels.js?v=6" defer></script>
+<script src="levels.js?v=7" defer></script>
 <script src="brain.js?v=3" defer></script>
 <script src="mem.js?v=2" defer></script>
-<script src="groza.js?v=9" defer></script>
-<script src="forge.js?v=3" defer></script>
+<script src="groza.js?v=10" defer></script>
+<script src="forge.js?v=4" defer></script>
 <script src="garden-xmas.js?v=1" defer></script>
-<script src="garden.js?v=2" defer></script>
-<script src="markt.js?v=1" defer></script>
-<script src="tafel.js?v=1" defer></script>
-<script src="post.js?v=1" defer></script>
-<script src="today.js?v=2" defer></script>
+<script src="garden.js?v=3" defer></script>
+<script src="markt.js?v=2" defer></script>
+<script src="tafel.js?v=2" defer></script>
+<script src="post.js?v=2" defer></script>
+<script src="prod.js?v=1" defer></script>
+<script src="used.js?v=1" defer></script>
+<script src="scene3.js?v=1" defer></script>
+<script src="live.js?v=1" defer></script>
+<script src="live-stories.js?v=1" defer></script>
+<script src="today.js?v=3" defer></script>
+<script src="home.js?v=1" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   "use strict";
@@ -191,11 +201,13 @@ document.addEventListener("DOMContentLoaded", () => {
   let putT = 0;
   const save = () => { S.at = Date.now(); LS("sd_wd_" + tl, JSON.stringify(S)); LS("sd_wd_tl", tl);
     clearTimeout(putT); putT = setTimeout(() => { try { if (window.siteAcc && window.siteAcc.get()) window.siteAcc.put("lx_wd_" + tl, S) } catch (e) { } }, 1500) };
+  const prMix = (a, b) => { const m = new Map(); (a || []).concat(b || []).forEach(x => { const k = x[0] + x[1], y = m.get(k); m.set(k, [x[0], x[1], x[2] || y && y[2] || 0]) }); return [...m.values()].sort((x, y) => x[0] - y[0]).slice(-8) };
   async function pull() {       // вошёл — берём облако и сливаем по словам (у слова — последнее изменение)
     try { const A = window.siteAcc; if (!A || !A.get()) return; const l = tl, d = await A.data(["lx_wd_" + l]); const C = d && jp(d["lx_wd_" + l], null); if (!C || !C.w || l !== tl) return;
-      for (const k in C.w) { const a = S.w[k], b = C.w[k]; if (!a || (b.t || 0) > (a.t || 0)) S.w[k] = b }
+      for (const k in C.w) { const a = S.w[k], b = C.w[k]; const pr = a && (a.pr || b.pr) ? prMix(a.pr, b.pr) : 0; if (!a || (b.t || 0) > (a.t || 0)) S.w[k] = b; if (pr) S.w[k].pr = pr }
       for (const k in C.day || {}) S.day[k] = Math.max(S.day[k] || 0, C.day[k] || 0);
       if (C.fg && window.SdForge) S.fg = SdForge.merge(S.fg, C.fg); if (C.lx && window.SdLevels) S.lx = SdLevels.merge(S.lx, C.lx); if (C.gz && !S.gz && C.gz.d === dayKey()) S.gz = C.gz; if (C.mk) { const m = S.mk || { n: {}, c: 0 }; S.mk = { n: { ...C.mk.n, ...m.n }, c: Math.max(C.mk.c || 0, m.c || 0) } } if (C.tf) { const m = S.tf || { n: 0, w: {} }, w = { ...C.tf.w }; for (const k in m.w) if (!w[k] || (m.w[k].t || 0) >= (w[k].t || 0)) w[k] = m.w[k]; S.tf = { n: Math.max(C.tf.n || 0, m.n || 0), w } } if (C.ps) { const m = S.ps || { n: 0, w: {} }, w = { ...C.ps.w }; for (const k in m.w) if (!w[k] || (m.w[k].t || 0) >= (w[k].t || 0)) w[k] = m.w[k]; S.ps = { n: Math.max(C.ps.n || 0, m.n || 0), w } } if (C.vt && !S.vt) S.vt = C.vt; if ((C.ml || []).length > (S.ml || []).length) { S.ml = C.ml; S.mf = C.mf; S.sp = C.sp }
+      if (C.go3 && (!S.go3 || (C.go3.t || 0) > (S.go3.t || 0))) S.go3 = C.go3;      // 27.12: дорога — цель, темп, дни в неделю
       if ((C.at || 0) > (S.at || 0)) { S.goal = C.goal || S.goal; S.src = C.src || S.src }
       LS("sd_wd_" + tl, JSON.stringify(S)) } catch (e) { }
     try { const l = tl, d = await window.siteAcc.data(["lx_sd_bk_" + l]), C = d && jp(d["lx_sd_bk_" + l], null); if (Array.isArray(C)) { const M = {}; (jp(LS("sd_bk_" + l), []) || []).concat(C).forEach(b => { if (!M[b.id] || (M[b.id].up || 0) < (b.up || 0)) M[b.id] = b }); LS("sd_bk_" + l, JSON.stringify(Object.values(M).sort((a, b) => b.up - a.up))) } } catch (e) { }
@@ -272,6 +284,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (old()) return; bkLoad();
     // уровень (путь с нуля — уровни по порядку; следующий уровень грузится, когда в загруженных мало новых слов)
     if (!old()) await ensureLevel();
+    /* 27.12: слова ученика с других уровней (Гроза, рівні) — тоже грузим, иначе их пора повторять, а перевода нет */
+    if (!old()) for (const id of new Set(Object.entries(S.w).filter(([k, r]) => r && r.b > 0 && LVS.includes(r.lv) && !INFO.has(k)).map(([, r]) => r.lv + (r.p ? "~" : "")))) { if (old()) return; await loadLv(id.replace("~", ""), id.endsWith("~") ? 1 : 0) }
   }
   let LSN = [];          // уроки ученика со словами: {s: адрес, t: название, at: последний заход, ks: ключи слов} — карточка «Останні уроки»
   const NOTR = [];       // слова Корзинки без перевода: в вопросы не идут, перевод можно вписать на главной
@@ -319,7 +333,7 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ---------- главная ---------- */
   const lvFile = {};
   function drawHome() {
-    const t = T(); $("sub").textContent = t.sub;
+    const t = T();
     $("cfg").innerHTML = `<span class="lab">${t.lang}</span><span class="seg" id="sl">${["de", "en"].map(x => `<button data-tl="${x}" class="${x === tl ? "on" : ""}">${x === "de" ? "🇩🇪 Deutsch" : "🇬🇧 English"}</button>`).join("")}</span>
       <span style="flex:1"></span><span class="lab">${t.lvl}</span><span class="seg" id="slv">${LVS.map(x => `<button data-lv="${x}" class="${x === S.goal.lv ? "on" : ""}">${x === "0" ? "0" : x}</button>`).join("")}</span>
       <label class="pth"><input type="checkbox" id="pth"${S.goal.path ? " checked" : ""}> ${t.path}</label>`;
@@ -357,7 +371,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const XSEAS = (() => { const d = new Date(), m = d.getMonth(); return m === 11 || m === 0 && d.getDate() < 15 || Q.has("xmas") })(), XD = {}; let xmode = "", xLib = null;
   const xLoad = () => XD[tl] || (XD[tl] = fetch(`words/data/exs/xmas_${tl}.json?v=1`).then(r => r.ok ? r.json() : null).catch(() => null).then(j => { const d = { w: j && j.w || [], e: j && j.e || {}, t: new Map() }; d.w.forEach(x => d.t.set(keyOf(x[0]), x)); if (!j) delete XD[tl]; return d }));
   const xInfo = async () => { const l = tl, d = await xLoad(); if (l !== tl) return; d.w.forEach(x => { add(x[0], x[1], x[2], "xmas"); const o = INFO.get(keyOf(x[0])); if (o && !o.lv) o.x = 1 }); xInfo.d = d };
-  const xLibLoad = () => xLib || (xLib = new Promise(r => { const s = document.createElement("script"); s.src = "thaw-xmas.js?v=1"; s.onload = () => r(true); s.onerror = () => { xLib = null; r(false) }; document.head.append(s) }));
+  const xLibLoad = () => xLib || (xLib = new Promise(r => { const s = document.createElement("script"); s.src = "thaw-xmas.js?v=2"; s.onload = () => r(true); s.onerror = () => { xLib = null; r(false) }; document.head.append(s) }));
   function xKeys() { const d = xInfo.d; if (S.xs !== "x" || !d || !d.w.length) return thawKeys(); const n = thN(), A = d.w.map(x => keyOf(x[0])).filter(k => okEx(k)), due = A.filter(k => isDue(S.w[k])), neu = A.filter(k => !(S.w[k] && (S.w[k].b || S.w[k].k))), L = due.slice(0, Math.max(Math.ceil(n * .4), n - neu.length)).concat(neu).slice(0, n); return L.length >= Math.min(n, 5) ? L : L.concat(A.filter(k => !L.includes(k)).sort((a, b) => (S.w[a].due || 0) - (S.w[b].due || 0))).slice(0, n) }
   function drawXmas() { const el = $("xmas"), X = window.ThawXmas, t = T(); if (!XSEAS || !X || !S) { el.hidden = true; return } el.hidden = false; X.css(); const H = jp(LS("sd_thaw_toys"), []) || [], ks = xKeys(), x = S.xs === "x" ? 1 : 0;
     el.innerHTML = `<div class="gar">${X.gar}</div><div><h2>${t.xT}</h2><p>${t.xP}</p><div class="row"><button class="btn main" data-m="mix"${ks.length ? "" : " disabled"}>${t.xG}</button><button class="btn" data-m="man"${ks.length ? "" : " disabled"}>☃ ${t.xM}</button><button class="btn" data-m="gift"${ks.length ? "" : " disabled"}>🎁 ${t.xB}</button><button class="btn" data-m="fight"${ks.length ? "" : " disabled"}>❄ ${t.xF}</button></div><span class="seg" id="xs">${[t.xMy, t.xW].map((s, k) => `<button data-x="${k}" class="${k === x ? "on" : ""}" aria-pressed="${k === x}">${s}</button>`).join("")}</span>${H.length ? `<div class="ts">${H.slice(-6).map(k => X.toy(k, 36)).join("")}<span>&nbsp;${new Set(H).size} ${t.of} ${X.toys}</span></div>` : ""}</div><figure>${X.man(9, "#CF2F48")}</figure>`;
@@ -372,7 +386,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const streak = () => { let n = 0, d = Date.now(); if (!(S.day[dayKey(d)] || 0)) d -= 864e5; while (S.day[dayKey(d)] > 0) { n++; d -= 864e5 } return n };
   let snAll = false;
   function drawThaw() {
-    drawXmas(); if (window.SdLevels && IDX) SdLevels.card(); if (window.SdGroza) SdGroza.card(); if (window.SdForge) SdForge.card(); if (window.SdGarden) SdGarden.card(); if (window.SdMarkt) SdMarkt.card(); if (window.SdTafel) SdTafel.card(); if (window.SdPost) SdPost.card(); if (window.SdToday) SdToday.card(); drawLsn(); drawBk(); $("oldt").textContent = ru() ? "🖼 Слова тем с картинками и жестами" : "🖼 Слова тем з малюнками й жестами"; $("oths").textContent = ru() ? "Другие тренировки, план и источники слов" : "Інші тренування, план і джерела слів";
+    drawXmas(); if (window.SdLevels && IDX) SdLevels.card(); if (window.SdGroza) SdGroza.card(); if (window.SdForge) SdForge.card(); if (window.SdGarden) SdGarden.card(); if (window.SdMarkt) SdMarkt.card(); if (window.SdTafel) SdTafel.card(); if (window.SdPost) SdPost.card(); drawLsn(); drawBk(); draw3(); $("oldt").textContent = ru() ? "🖼 Слова тем с картинками и жестами" : "🖼 Слова тем з малюнками й жестами"; $("oths").textContent = ru() ? "Другие тренировки, план и источники слов" : "Інші тренування, план і джерела слів";
     const t = T(), X = window.Thaw, el = $("thaw"); if (!X) { el.hidden = true; return } el.hidden = false; const ks = thawKeys(), n = thN(), st = streak();
     el.innerHTML = `<div><h2>${t.thT}</h2><p>${t.thP}</p><div class="row"><button class="btn main" id="th"${ks.length ? "" : " disabled"}>${t.thG}</button><span class="seg" id="thn">${[5, 7, 10].map(x => `<button data-x="${x}" class="${x === n ? "on" : ""}" aria-pressed="${x === n}">${x}</button>`).join("")}</span>${hardKeys().length > 2 ? `<button class="btn" id="thh">${t.thH(hardKeys().length)}</button>` : ""}</div><p style="margin:12px 0 0">${ks.length ? t.thS(ks.length) : t.thN}${st > 1 ? " · " + t.dayS(st) : ""}</p></div><div class="thp" lang="${tl}">${ks.map(k => { const o = INFO.get(k), r = S.w[k] || {}; return `<div>${X.flake(o.w, r.a || 0)}<span class="${r.b ? "" : "u"}">${esc(o.w.replace(ART, ""))}</span></div>` }).join("")}</div>`;
     if (!drawThaw.ai) { drawThaw.ai = 1; setTimeout(aiAsk, 1200) }
@@ -534,7 +548,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let hintT = setTimeout(() => { if (!inp.value) inp.placeholder = core.slice(0, 1) + "…" }, 5000);
     const go = give => { if (stage()._done) return; clearTimeout(hintT); const target = cloze ? core : o.w, j = give ? "bad" : judge(inp.value, target), ms = Date.now() - t0;
       if (!give && !inp.value.trim()) return inp.focus();
-      stage()._done = 1; const ok = j !== "bad"; inp.classList.add(ok ? "good" : "wrong"); if (!ok || j !== "ok") inp.value = target; play(o.w);
+      stage()._done = 1; const ok = j !== "bad"; inp.classList.add(ok ? "good" : "wrong"); if (!ok || j !== "ok") inp.value = target; play(o.w); if (ok && window.SdUsed) SdUsed.add(cloze ? o.ex : o.w, { k: it.k, voice: false });
       const msg = j === "ok" ? (ms < 6000 ? t.fast : t.right) : j === "typo" ? `${t.right} <small>${t.typo}</small>` : j === "art" ? `${t.almost} <small>${t.art(o.w.split(" ")[0])}</small>` : `${t.wrong} ${esc(target)}`;
       answer(it, o, ok, ms, msg, ok && j === "ok" ? 800 : 1900, j === "art" || j === "typo") };
     stage()._done = 0; $("ck").onclick = () => go(false); $("sh").onclick = () => go(true);
@@ -628,14 +642,43 @@ document.addEventListener("DOMContentLoaded", () => {
     ready: async () => { let r; do { r = READY; await r } while (r !== READY); await Promise.race([SiteSay.ready(tl), new Promise(x => setTimeout(x, 2500))]) }, home: () => { drawHome(); window.dispatchEvent(new Event("sd-wd")) } });
 
   /* ---------- 🔥 Кузня (forge.js) и ☀ «Сьогодні» (today.js), 24.12.2026 ---------- */
-  const sayRdy = async () => { let r; do { r = READY; await r } while (r !== READY); await Promise.race([SiteSay.ready(tl), new Promise(x => setTimeout(x, 2500))]) }, goHome = () => { drawHome(); window.dispatchEvent(new Event("sd-wd")) };
+  const sayRdy = async () => { let r; do { r = READY; await r } while (r !== READY); await Promise.race([SiteSay.ready(tl), new Promise(x => setTimeout(x, 2500))]) }, goHome = () => { drawHome(); if (window.SdHome) scrollTo(0, 0); window.dispatchEvent(new Event("sd-wd")) };
   if (window.SdGarden) SdGarden.init({ S: () => S, tl: () => tl, ru, esc, save, nrm, play, speak: s => SiteSay.say(s, { tl }), audio: audioOn, stop: () => SiteSay.stop(), ready: sayRdy, base: async () => { let r; do { r = READY; await r } while (r !== READY) }, home: goHome, bump: () => { S.day[dayKey()] = (S.day[dayKey()] || 0) + 1 } });
   if (window.SdMarkt) SdMarkt.init({ S: () => S, tl: () => tl, ru, esc, save, nrm, play, speak: s => SiteSay.say(s, { tl }), audio: audioOn, stop: () => SiteSay.stop(), ready: sayRdy, base: async () => { let r; do { r = READY; await r } while (r !== READY) }, home: goHome, bump: () => { S.day[dayKey()] = (S.day[dayKey()] || 0) + 1 } });      // ⭐ «Зірка з ярмарку» — рождественский комплекс из пяти игр
   if (window.SdTafel) SdTafel.init({ S: () => S, tl: () => tl, ru, esc, save, nrm, play, speak: s => SiteSay.say(s, { tl }), audio: audioOn, stop: () => SiteSay.stop(), ready: sayRdy, base: async () => { let r; do { r = READY; await r } while (r !== READY) }, home: goHome, bump: () => { S.day[dayKey()] = (S.day[dayKey()] || 0) + 1 } });      // 🕯️ «Святкова вечеря» — ответы гостям
   if (window.SdPost) SdPost.init({ S: () => S, tl: () => tl, ru, esc, save, nrm, play, speak: s => SiteSay.say(s, { tl }), audio: audioOn, stop: () => SiteSay.stop(), ready: sayRdy, base: async () => { let r; do { r = READY; await r } while (r !== READY) }, home: goHome, bump: () => { S.day[dayKey()] = (S.day[dayKey()] || 0) + 1 } });      // ✉️ «Нічна пошта» — слова в письмах
   if (window.SdForge) SdForge.init({ S: () => S, tl: () => tl, ru, esc, save, nrm, play, speak: s => SiteSay.say(s, { tl }), audio: audioOn, stop: () => SiteSay.stop(), ready: sayRdy, base: async () => { let r; do { r = READY; await r } while (r !== READY) }, home: goHome, bump: () => { S.day[dayKey()] = (S.day[dayKey()] || 0) + 1 } });
   if (window.SdToday) SdToday.init({ S: () => S, tl: () => tl, ru, esc, save, day: () => dayKey(), ready: sayRdy, home: goHome, audio: audioOn, streak: () => streak(), info: k => INFO.get(k), okEx: k => !!okEx(k), known: isKn, isDue: k => isDue(S.w[k]), due: () => dueList().map(x => x[0]).filter(k => okEx(k)), voc: () => ((jp(LS("sd_voc_" + tl), {}) || {}).log || []).slice(-1)[0],
-    fresh: async n => { await ensureLevel(); const own = [...new Set(LSN.slice().sort((a, b) => b.at - a.at).slice(0, 3).flatMap(x => x.ks).concat(order.board, order.basket))].filter(k => okEx(k) && !isKn(k)); return { own: own.slice(0, n), path: newOnes(n + own.length + 60).filter(k => !own.includes(k) && !SVC.has(INFO.get(k).w.toLowerCase())).slice(0, Math.max(0, n - own.length)) } }, level: lv => { S.goal.lv = lv; S.goal.set = 1; save(); return boot() } });
+    fresh: async n => { await ensureLevel(); const own = [...new Set(LSN.slice().sort((a, b) => b.at - a.at).slice(0, 3).flatMap(x => x.ks).concat(order.board, order.basket))].filter(k => okEx(k) && !isKn(k)); return { own: own.slice(0, n), path: newOnes(n + own.length + 60).filter(k => !own.includes(k) && !SVC.has(INFO.get(k).w.toLowerCase())).slice(0, Math.max(0, n - own.length)) } }, level: lv => { S.goal.lv = lv; S.goal.set = 1; save(); return boot() }, per: () => go3().per, lampN: () => lampKeys(5).length, lamps: ok => lampGo(ok, 1), talk: ok => talkGo(ok) });
+
+  /* ---------- 🏔 вход (home.js), 🏮 фонари (prod.js, used.js) и ☎ разговор (live.js), 27.12.2026 ---------- */
+  const go3 = () => Object.assign({ goal: 10000, per: 10, dpw: 6 }, S.go3), CAP3 = () => window.SdToday ? SdToday.CAP[SdToday.mins()] : { due: 30, neu: 10 };
+  const rcl = (k, r) => window.SdMem && SdMem.recall ? SdMem.recall(S, r, Date.now(), Date.now()) : 1, lampSt = (k, r) => SdProd.state(r, Date.now(), rcl(k, r));
+  function st3() { const c = CAP3(), g = go3(); let act = 0, way = 0, fade = 0; if (window.SdProd) for (const k in S.w) { const r = S.w[k]; if (!r || !(r.b > 0)) continue; const n = SdProd.lamps(r); if (n === 3) { act++; if (lampSt(k, r) === "fade") fade++ } else if (n) way++ } return Object.assign({ known: learned(), act, way, fade, due: Math.min(c.due, dueList().filter(([k]) => okEx(k)).length), neu: Math.min(c.neu, g.per), min: window.SdToday ? SdToday.mins() : 10, talk: window.SdLive ? SdLive._.D[tl].length : 0, lv: S.goal.lv, run: window.SdToday && SdToday.info() }, g) }
+  function draw3() { if (window.SdHome && S) SdHome.draw() }
+  /* какие слова ждут фонаря: сначала те, что сегодня ещё не употреблялись; ближе к третьему фонарю — раньше; потом выученные без фонарей */
+  function lampKeys(n) { if (!window.SdProd) return []; const d = SdProd.dayN(Date.now()), A = []; for (const k in S.w) { const r = S.w[k]; if (!r || !(r.b > 0) || r.p || !okEx(k)) continue; const l = SdProd.lamps(r), fd = l === 3 && lampSt(k, r) === "fade"; if (l === 3 && !fd) continue; const last = r.pr && r.pr.length ? r.pr[r.pr.length - 1][0] : r.ac ? SdProd.dayN(r.ac) : 0; if (last === d) continue; if (!l && (r.b < 4 || SVC.has(k))) continue; A.push([k, fd ? 2.5 : l, r.t || 0]) } return A.sort((a, b) => b[1] - a[1] || a[2] - b[2]).slice(0, n).map(x => x[0]) }
+  async function lampGo(done, now) { audioOn(); await sayRdy(); const ks = lampKeys(5), L = await Promise.all(ks.map(async k => { const o = INFO.get(k), r = S.w[k], us = new Set((r.pr || []).map(x => x[1])), E = (await thawEx(o).catch(() => [])).filter(e => e.t && !/^≈/.test(e.t) && (e.p + e.f + e.q).trim().split(/\s+/).length < 13), e = E.find(e => !us.has(SdProd.hash(SdUsed.ctx(e.p + e.f + e.q)))); return { k, r, w: o.w, tr: trOf(o), x: e ? { tr: e.t, s: (e.p + e.f + e.q).trim(), f: e.f } : null } }));
+    SdHome.lamps({ L, now, used: (q, s, v, own) => { const r = S.w[q.k], fd = SdProd.lamps(r) === 3; if (isDue(r) || fd) sched(r, 3); SdUsed.add(s, { k: q.k, own, voice: v }) }, done: (lit, i) => { if (window.SdGl && i) SdGl.ev("lamp", ks[0] || "", true, 0, { n: i, l: lit }); done && i ? done() : goHome() } }) }
+  const talkLv = () => ({ 0: "A1", C1: "B2", C2: "B2" })[S.goal.lv] || S.goal.lv; let talkOk = null;
+  function talkGo(ok) { if (!window.SdLive) return ok && ok(); audioOn(); talkOk = ok || null; const D = SdLive._.D[tl], H = S.tk || {}, fit = D.map((d, i) => [i, d.lv === talkLv() ? 0 : 1, H[d.id || d.p] || 0]).sort((a, b) => a[1] - b[1] || a[2] - b[2]); /* свой уровень, самый давний рассказ */ const mine = fit.filter(x => !x[1]), all = mine.length && mine.some(x => Date.now() - x[2] > 432e6) ? mine : fit.slice().sort((a, b) => a[2] - b[2]); SdLive.start({ i: all[0][0] }) }
+  if (window.SdUsed) SdUsed.init({ S: () => S, tl: () => tl, word: k => (INFO.get(k) || {}).w, save });
+  if (window.SdLive) SdLive.init({ tl: () => tl, ru, esc, img: "img/home/", stop: () => SiteSay.stop(), say: (s, g) => Promise.resolve(SiteSay.say(s, { tl, g, auto: 1 })), done: (r, p) => { const f = talkOk; talkOk = null; if (r) { S.tk = Object.assign({}, S.tk, { [p]: Date.now() }); save(); if (window.SdGl) SdGl.ev("talk", p, true, 0, { v: r.voice, n: r.said.length }) } r && f ? f() : goHome() } });
+  /* одна карточка из «Ще»; назад — кнопкой или жестом браузера */
+  const ONE = { thaw: ["thaw", "snow"], xmas: ["xmas"], lvls: ["lvls"], plan: ["cfg", "stats", "oth", "tip"], zapas: ["wl", "mem", "stats", "snow"] };
+  function one(k, pop) { const v = $("oldv"), on = !!ONE[k]; document.body.classList.toggle("one", on); v.hidden = !on; [...v.children].forEach(c => c.classList.toggle("on", c.id === "ovb" || on && ONE[k].includes(c.id))); if (on) { $("ovb").textContent = "← Назад"; $("oth").open = k === "plan"; if (!pop) history.pushState({ one: k }, "") } else if (!pop && history.state && history.state.one) history.back(); scrollTo(0, 0) }
+  $("ovb").onclick = () => one("");
+  addEventListener("popstate", e => one(e.state && e.state.one, 1));
+  const wait3 = async (b, f) => { if (b) b.classList.add("wt"); try { await f() } finally { if (b) b.classList.remove("wt") } };
+  function go(k, b) { audioOn(); const c = CAP3(); if (["today", "new"].includes(k) && window.SdToday && SdToday.fresh()) return SdHome.level(() => go(k));
+    if (k === "today") return wait3(b, () => SdToday.run());
+    if (k === "due") { const D = dueList().map(x => x[0]).filter(k => okEx(k)).slice(0, c.due); if (D.length) return SdGroza.thunder(D, { back: goHome }); const f = ["v", "n", "r"].find(k => SdForge.due(k).length); if (f) return SdForge.start({ k: f, rev: 1 }); if (SdGarden.due().length) return SdGarden.start({ rev: 1 }); return lampGo() }
+    if (k === "new") return wait3(b, async () => { await sayRdy(); await ensureLevel(); const own = [...new Set(LSN.slice().sort((a, b) => b.at - a.at).slice(0, 3).flatMap(x => x.ks).concat(order.board, order.basket))].filter(k => okEx(k) && !isKn(k)), n = Math.min(c.neu, go3().per), L = own.concat(newOnes(n + own.length + 60).filter(k => !own.includes(k) && !SVC.has(INFO.get(k).w.toLowerCase()))).slice(0, n); if (L.length) SdGroza.go(L, goHome) });
+    if (k === "talk") return talkGo(); if (k === "lamps") return wait3(b, () => lampGo());
+    if (k === "groza") return SdGroza.open(); if (k === "forge") return SdForge.open("v"); if (k === "garden") return SdGarden.open(); if (k === "markt") return SdMarkt.start(); if (k === "tafel") return SdTafel.start(); if (k === "post") return SdPost.start();
+    if (k === "test") return location.href = "wortschatz.html?tl=" + tl; if (k === "basket") return location.href = "basket.html"; if (k === "cab") return window.siteCab && window.siteCab.open(); if (k === "book") { if (BKS.length) return $("bkc").scrollIntoView({ block: "start", behavior: "smooth" }); return location.href = "retell.html" } one(k) }
+  if (window.SdHome) SdHome.init({ el: $("home3"), tl: () => tl, ru, esc, img: "img/home/", lvs: LVS, form: (s, w) => findForm(s, w.replace(ART, "").trim()).then(f => !!f, () => false), say: s => SiteSay.say(s, { tl, after: 1 }), stop: () => SiteSay.stop(), st: st3, go, has: k => !["markt", "tafel", "post", "xmas"].includes(k) || !$(k).hidden, setTl: x => { tl = x; return boot() }, setLv: lv => { S.goal.lv = lv; S.goal.set = 1; S.td = null; save(); return boot() },
+    save: o => { if (o.min) { S.tm = o.min; S.td = null } else S.go3 = Object.assign(go3(), o, { t: Date.now() }); save() } });
 
   /* ---------- 🏔 рівні A1–C1 (levels.js, 24.12.2026) ---------- */
   if (window.SdLevels) SdLevels.init({ S: () => S, tl: () => tl, ru, esc, keyOf, rec, save, BOX, nrm, judge, LS, thN, idx: () => IDX, load: loadLv, play, speak, groza: (o, b) => SdGroza.from(o, b), turn: (L, b) => SdGroza.thunder(L, { act: 1, back: b }), audio: audioOn, stop: () => SiteSay.stop(), has: w => SiteSay.has(tl, w), sayReady: () => SiteSay.ready(tl), nick: () => window.siteAcc && window.siteAcc.get() ? window.siteAcc.nick() || " " : "",
@@ -648,7 +691,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const PULLED = {}; let READY = Promise.resolve(), bootN = 0;
   function boot() { const n = ++bootN; return READY = boot1(n) }
   async function boot1(n) {
-    load(); $("h1").textContent = "⚡ " + (ru() ? "Слова-спринт" : "Слова-спринт"); INFO.clear(); for (const k in order) order[k] = []; drawHome(); $("tip").textContent = T().loading;
+    load(); INFO.clear(); for (const k in order) order[k] = []; drawHome(); $("tip").textContent = T().loading;
     if (!IDX) IDX = await fetch("words/data/sprint/index.json?v=5").then(r => r.ok ? r.json() : null).catch(() => null);
     if (n !== bootN) return READY; drawHome();
     await collect(n); if (n !== bootN) return READY; if (XSEAS || Object.values(S.w).some(r => r.x)) await xInfo(); if (n !== bootN) return READY; if ($("run").hidden) drawHome();
