@@ -1,0 +1,304 @@
+{
+ "slug": "en11_U11_A1_2026-12-27",
+ "date": "2026-12-27",
+ "date_h": "27.12.2026",
+ "id": "en11_U11",
+ "level": "A1",
+ "title": "My Apartment: Rooms · lesson 11",
+ "stufe": "A1",
+ "lang": "ru",
+ "sex": "f",
+ "part1": true,
+ "part2": true,
+ "part3": true,
+ "words": [
+  {
+   "w": "an apartment",
+   "f": "/əˈpɑːrtmənt/ (in an apartment)",
+   "tr": "квартира",
+   "ex": "My apartment is on Oak Street.",
+   "ext": "Моя квартира на Оук-стрит.",
+   "k": "c"
+  },
+  {
+   "w": "a house",
+   "f": "/haʊs/ (houses /ˈhaʊzɪz/)",
+   "tr": "дом (отдельный)",
+   "ex": "Their house is old.",
+   "ext": "Их дом старый.",
+   "k": "c"
+  },
+  {
+   "w": "a kitchen",
+   "f": "/ˈkɪtʃən/ (in the kitchen)",
+   "tr": "кухня",
+   "ex": "Mom is in the kitchen.",
+   "ext": "Мама на кухне.",
+   "k": "c"
+  },
+  {
+   "w": "a bathroom",
+   "f": "/ˈbæθruːm/ (в США — и ванная, и туалет)",
+   "tr": "ванная",
+   "ex": "The bathroom is free now.",
+   "ext": "Ванная сейчас свободна.",
+   "k": "c"
+  },
+  {
+   "w": "a bedroom",
+   "f": "/ˈbedruːm/",
+   "tr": "спальня",
+   "ex": "His bedroom is blue.",
+   "ext": "Его спальня синяя.",
+   "k": "c"
+  },
+  {
+   "w": "a living room",
+   "f": "/ˈlɪvɪŋ ruːm/",
+   "tr": "гостиная",
+   "ex": "The living room is big.",
+   "ext": "Гостиная большая.",
+   "k": "c"
+  },
+  {
+   "w": "a toilet",
+   "f": "/ˈtɔɪlət/ (сам унитаз; комната — a bathroom или a restroom)",
+   "tr": "унитаз",
+   "ex": "The toilet is white.",
+   "ext": "Унитаз белый.",
+   "k": "c"
+  },
+  {
+   "w": "an elevator",
+   "f": "/ˈelɪveɪtər/ (take the elevator)",
+   "tr": "лифт",
+   "ex": "We take the elevator.",
+   "ext": "Мы едем на лифте.",
+   "k": "c"
+  },
+  {
+   "w": "a yard",
+   "f": "/jɑːrd/ (in the yard)",
+   "tr": "двор у дома",
+   "ex": "The dog is in the yard.",
+   "ext": "Собака во дворе.",
+   "k": "c"
+  },
+  {
+   "w": "a front door",
+   "f": "/ˌfrʌnt ˈdɔːr/ (at the front door)",
+   "tr": "входная дверь",
+   "ex": "Close the front door!",
+   "ext": "Закрой входную дверь!",
+   "k": "c"
+  },
+  {
+   "w": "a window",
+   "f": "/ˈwɪndoʊ/ (look out the window)",
+   "tr": "окно",
+   "ex": "The window is open.",
+   "ext": "Окно открыто.",
+   "k": "c"
+  },
+  {
+   "w": "a cabinet",
+   "f": "/ˈkæbɪnət/ (не «кабинет»: кабинет — an office)",
+   "tr": "шкаф, шкафчик",
+   "ex": "The cabinet is full.",
+   "ext": "Шкаф полный.",
+   "k": "c"
+  },
+  {
+   "w": "a shower",
+   "f": "/ˈʃaʊər/ (take a shower)",
+   "tr": "душ",
+   "ex": "The shower is hot.",
+   "ext": "Душ горячий.",
+   "k": "c"
+  },
+  {
+   "w": "a key",
+   "f": "/kiː/ (keys; the key to the door)",
+   "tr": "ключ",
+   "ex": "I have two keys.",
+   "ext": "У меня два ключа.",
+   "k": "c"
+  },
+  {
+   "w": "a light",
+   "f": "/laɪt/ (turn on the light)",
+   "tr": "свет, лампа",
+   "ex": "The light is on.",
+   "ext": "Свет включён.",
+   "k": "c"
+  },
+  {
+   "w": "on the second floor°",
+   "f": "/flɔːr/ (в США первый этаж — the first floor)",
+   "tr": "на втором этаже",
+   "ex": "We live on the second floor.",
+   "ext": "Мы живём на втором этаже.",
+   "k": "s"
+  },
+  {
+   "w": "look for°",
+   "f": "/lʊk/ (look for + что)",
+   "tr": "искать",
+   "ex": "I'm looking for my phone.",
+   "ext": "Я ищу свой телефон.",
+   "k": "s"
+  },
+  {
+   "w": "cozy°",
+   "f": "/ˈkoʊzi/",
+   "tr": "уютный",
+   "ex": "Your room is so cozy!",
+   "ext": "Твоя комната такая уютная!",
+   "k": "s"
+  },
+  {
+   "w": "quiet°",
+   "f": "/ˈkwaɪət/",
+   "tr": "тихий",
+   "ex": "It's a quiet street.",
+   "ext": "Это тихая улица.",
+   "k": "s"
+  },
+  {
+   "w": "the stairs°",
+   "f": "/sterz/ (только мн. ч.)",
+   "tr": "лестница",
+   "ex": "The stairs are over there.",
+   "ext": "Лестница вон там.",
+   "k": "s"
+  },
+  {
+   "w": "a guest°",
+   "f": "/ɡest/ (guests)",
+   "tr": "гость",
+   "ex": "We have a guest today.",
+   "ext": "У нас сегодня гость.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 3,
+ "words2": [
+  {
+   "w": "an apartment",
+   "uk": "квартира",
+   "ru": "квартира"
+  },
+  {
+   "w": "a house",
+   "uk": "будинок (окремий)",
+   "ru": "дом (отдельный)"
+  },
+  {
+   "w": "a kitchen",
+   "uk": "кухня",
+   "ru": "кухня"
+  },
+  {
+   "w": "a bathroom",
+   "uk": "ванна кімната",
+   "ru": "ванная"
+  },
+  {
+   "w": "a bedroom",
+   "uk": "спальня",
+   "ru": "спальня"
+  },
+  {
+   "w": "a living room",
+   "uk": "вітальня",
+   "ru": "гостиная"
+  },
+  {
+   "w": "a toilet",
+   "uk": "унітаз",
+   "ru": "унитаз"
+  },
+  {
+   "w": "an elevator",
+   "uk": "ліфт",
+   "ru": "лифт"
+  },
+  {
+   "w": "a yard",
+   "uk": "подвір'я, двір біля будинку",
+   "ru": "двор у дома"
+  },
+  {
+   "w": "a front door",
+   "uk": "вхідні двері",
+   "ru": "входная дверь"
+  },
+  {
+   "w": "a window",
+   "uk": "вікно",
+   "ru": "окно"
+  },
+  {
+   "w": "a cabinet",
+   "uk": "шафа, шафка",
+   "ru": "шкаф, шкафчик"
+  },
+  {
+   "w": "a shower",
+   "uk": "душ",
+   "ru": "душ"
+  },
+  {
+   "w": "a key",
+   "uk": "ключ",
+   "ru": "ключ"
+  },
+  {
+   "w": "a light",
+   "uk": "світло, лампа",
+   "ru": "свет, лампа"
+  },
+  {
+   "w": "on the second floor°",
+   "uk": "на другому поверсі",
+   "ru": "на втором этаже"
+  },
+  {
+   "w": "look for°",
+   "uk": "шукати",
+   "ru": "искать"
+  },
+  {
+   "w": "cozy°",
+   "uk": "затишний",
+   "ru": "уютный"
+  },
+  {
+   "w": "quiet°",
+   "uk": "тихий",
+   "ru": "тихий"
+  },
+  {
+   "w": "the stairs°",
+   "uk": "сходи",
+   "ru": "лестница"
+  },
+  {
+   "w": "a guest°",
+   "uk": "гість",
+   "ru": "гость"
+  }
+ ],
+ "read": {
+  "t": "A Noise Upstairs",
+  "a": 0,
+  "v": 1
+ },
+ "talk": {
+  "t": "Your Room, Please!",
+  "a": 0,
+  "v": 1
+ },
+ "hw": "https://sprichdeutsch2027.github.io/homework/en11_U11_A1_2026-12-27.html"
+}

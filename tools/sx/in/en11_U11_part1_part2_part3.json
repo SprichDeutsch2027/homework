@@ -1,0 +1,365 @@
+{
+ "tl": "en",
+ "items": [
+  {
+   "id": "en11_U11_part1_part2_part3_0",
+   "s": "There are boxes in every room.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_1",
+   "s": "She's on a video call with Grandma Rose.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_2",
+   "s": "Then Jessica looks under her coat. “Oh no!",
+   "src": "part1.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_3",
+   "s": "Where's my phone?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_4",
+   "s": "RoseI'm on Maple Street.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_5",
+   "s": "There are five white here!",
+   "src": "part1.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_6",
+   "s": "JessicaWe're in the gray building.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_7",
+   "s": "Come in, the is open!",
+   "src": "part1.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_8",
+   "s": "But the stairs are so long.",
+   "src": "part1.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_9",
+   "s": "It's dark there: turn on the !",
+   "src": "part1.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_10",
+   "s": "RoseI'm at your door!",
+   "src": "part1.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_11",
+   "s": "Are these your in it?",
+   "src": "part1.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_12",
+   "s": "JessicaOh no, yes!",
+   "src": "part1.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_13",
+   "s": "I'm in the , with soap in my hair!",
+   "src": "part1.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_14",
+   "s": "The stairs are very long.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_15",
+   "s": "The dog is under a tree in .",
+   "src": "part2.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_16",
+   "s": "The dry towels are in .",
+   "src": "part2.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_17",
+   "s": "I can't open the door.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_18",
+   "s": "I always wear in the snow.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_19",
+   "s": "There's on the road.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_20",
+   "s": "The cat is in the box.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_21",
+   "s": "The cat is on the box.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_22",
+   "s": "The cat is under the box.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_23",
+   "s": "The cat is next to the box.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_24",
+   "s": "The cat is at the door.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_25",
+   "s": "I'm in the park.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_26",
+   "s": "I go to the park. · I go home.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_27",
+   "s": "Is Coco in the cabinet?",
+   "src": "part2.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_28",
+   "s": "No, look up!",
+   "src": "part2.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_29",
+   "s": "Is Coco still on the cabinet?",
+   "src": "part2.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_30",
+   "s": "No, look down!",
+   "src": "part2.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_31",
+   "s": "Is she in the kitchen?",
+   "src": "part2.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_32",
+   "s": "I hear a cat!",
+   "src": "part2.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_33",
+   "s": "Is it Coco?",
+   "src": "part2.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_34",
+   "s": "No, it's Max.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_35",
+   "s": "Rose, where are you?",
+   "src": "part2.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_36",
+   "s": "So where's Coco?",
+   "src": "part2.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_37",
+   "s": "In the bathroom!",
+   "src": "part2.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_38",
+   "s": "Leo againYou open the cabinet in the kitchen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_39",
+   "s": "The shower in your apartment is very cold.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_40",
+   "s": "Dana can help.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_41",
+   "s": "She's at your front door.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_42",
+   "s": "You open the door, and Dana is there.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_43",
+   "s": "It's snowing, and look at my shoes!",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_44",
+   "s": "Why isn't Dana happy?",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_45",
+   "s": "She's looking for the right room.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_46",
+   "s": "Can you help?",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_47",
+   "s": "I see it.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_48",
+   "s": "But it's so dark in here!",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_49",
+   "s": "Is there a light in your bathroom?",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_50",
+   "s": "Dana can't find it.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_51",
+   "s": "Where is it?",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_52",
+   "s": "Ten minutes, and the water is hot.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_53",
+   "s": "When can you take a hot shower?",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_54",
+   "s": "Your phone has a light.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_55",
+   "s": "Where is the phone?",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_56",
+   "s": "But where's my key?",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_57",
+   "s": "What is the problem?",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_58",
+   "s": "You see a small key under a chair.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_59",
+   "s": "Dana looks everywhere.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_60",
+   "s": "Do you have an idea?",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_61",
+   "s": "Yes, here it is!",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_62",
+   "s": "That's forty dollars, please.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_63",
+   "s": "How much does Dana want?",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_64",
+   "s": "Tell a friend about Dana's visit!",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_65",
+   "s": "What is in this room, and where is it?",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_66",
+   "s": "Jessica can see the street from the window.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_67",
+   "s": "What is out there?",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_68",
+   "s": "What is in your kitchen, and where is it?",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_69",
+   "s": "You're on your street.",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_70",
+   "s": "How do you get to your room?",
+   "src": "part3.html"
+  },
+  {
+   "id": "en11_U11_part1_part2_part3_71",
+   "s": "What is your favorite spot at home, and why?",
+   "src": "part3.html"
+  }
+ ]
+}
