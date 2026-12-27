@@ -316,14 +316,15 @@
  ],
  "read": {
   "t": "Der Kaffeefleck",
-  "a": 2,
-  "v": 2,
-  "n": 0
+  "a": 6,
+  "v": 3,
+  "n": 1
  },
  "talk": {
   "t": "Fünf Fragen zum Projekt",
   "a": 0,
-  "v": 1
+  "v": 2,
+  "n": 0
  },
  "hw": "https://sprichdeutsch2027.github.io/homework/de903_U3_B1_2026-12-26.html"
 }
