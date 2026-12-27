@@ -1,0 +1,758 @@
+{
+"falls": {
+"de": {
+"A": [
+9,
+15,
+24,
+45
+],
+"B": [
+14,
+15,
+44,
+45
+],
+"C": [
+14,
+15,
+42,
+45
+]
+},
+"en": {
+"A": [
+6,
+15,
+15,
+45
+],
+"B": [
+11,
+15,
+30,
+45
+],
+"C": [
+14,
+15,
+39,
+45
+]
+}
+},
+"whisper": {
+"Bde": {
+"n": 15,
+"rise_ge2": 0,
+"fall_lt0": 14,
+"whisper_q": 14,
+"wer": 0.01,
+"no_err": 14,
+"takes": 3.0,
+"synth_s": 43.1,
+"rise_med": -7.1,
+"rows": [
+{
+"id": "de_aqB00",
+"text": "Gehört dir ein Laptop, oder teilt ihr einen.",
+"rise": -8.8,
+"q": true,
+"heard": "Gehört dir ein Laptop oder teilt ihr einen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 38.6,
+"rises": null
+},
+{
+"id": "de_aqB01",
+"text": "Kaufst du Kleidung lieber im Laden oder online.",
+"rise": -4.8,
+"q": true,
+"heard": "Kaufst du Kleidung lieber im Laden oder online?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 35.3,
+"rises": null
+},
+{
+"id": "de_aqB02",
+"text": "Sitzt du im Café lieber drinnen oder draußen.",
+"rise": -7.1,
+"q": true,
+"heard": "Sitzt du im Café lieber drinnen oder draußen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 36.1,
+"rises": null
+},
+{
+"id": "de_aqB03",
+"text": "Und „Deutsch“ – groß oder klein.",
+"rise": 1.8,
+"q": true,
+"heard": "Und Deutsch? Groß oder klein?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 32.5,
+"rises": null
+},
+{
+"id": "de_aqB04",
+"text": "Das ewige Dilemma aller Übersetzer: präzise oder schön übersetzen.",
+"rise": -6.3,
+"q": false,
+"heard": "Das ewige Dilemma aller Übersetzer. Präzise oder schön übersetzen.",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 55.1,
+"rises": null
+},
+{
+"id": "de_aqB05",
+"text": "Bist du Vegetarierin oder Veganerin.",
+"rise": -7.8,
+"q": true,
+"heard": "Bist du Vegetarierin oder Veganerin?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 32.8,
+"rises": null
+},
+{
+"id": "de_aqB06",
+"text": "Bezahlt ihr im Café mit Freunden zusammen oder getrennt, wenn die Rechnung kommt.",
+"rise": -5.7,
+"q": true,
+"heard": "Bezahlt ihr im Café mit Freunden zusammen oder getrennt, wenn die Rechnung kommt?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 45.3,
+"rises": null
+},
+{
+"id": "de_aqB07",
+"text": "Kommt bei euch ein Weihnachtsmann, oder bringt jemand anderes die Geschenke.",
+"rise": -9.4,
+"q": true,
+"heard": "Kommt bei euch ein Weihnachtsmann oder bringt jemand anderes die Geschenke?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 44.9,
+"rises": null
+},
+{
+"id": "de_aqB08",
+"text": "Was ist das? Grausamkeit oder Gedankenlosigkeit.",
+"rise": -7.5,
+"q": true,
+"heard": "Was ist das? Grausamkeit oder Gedankenlosigkeit?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 45.7,
+"rises": null
+},
+{
+"id": "de_aqB09",
+"text": "Was ist sinnvoller: das Gerät im Stand-by zu lassen oder es ganz auszuschalten.",
+"rise": -7.1,
+"q": true,
+"heard": "Was ist sinnvoller? Das Gerät im Standby zu lassen oder es ganz auszuschalten?",
+"wer": 0.143,
+"takes": 3,
+"synth_s": 60.6,
+"rises": null
+},
+{
+"id": "de_aqB10",
+"text": "Was tragen die Leute bei deiner Arbeit: Hemd, Bluse oder T-Shirt.",
+"rise": -5.2,
+"q": true,
+"heard": "Was tragen die Leute bei deiner Arbeit? Hemd, Bluse oder T-Shirt?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 45.5,
+"rises": null
+},
+{
+"id": "de_aqB11",
+"text": "Hast du einen eigenen Laptop, oder musst du dir einen mit anderen teilen.",
+"rise": -5.4,
+"q": true,
+"heard": "Hast du einen eigenen Laptop oder musst du dir einen mit anderen teilen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 46.8,
+"rises": null
+},
+{
+"id": "de_aqB12",
+"text": "Was ist wichtiger: wirtschaftliche Entwicklung oder Umweltschutz.",
+"rise": -6.5,
+"q": true,
+"heard": "Was ist wichtiger? Wirtschaftliche Entwicklung oder Umweltschutz?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 43.2,
+"rises": null
+},
+{
+"id": "de_aqB13",
+"text": "Was kostet das Kilo Äpfel? Sind die süß oder sauer.",
+"rise": -9.1,
+"q": true,
+"heard": "Was kostet das Kilo Äpfel? Sind die süß oder sauer?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 48.9,
+"rises": null
+},
+{
+"id": "de_aqB14",
+"text": "Ist das ein Süßwasser- oder ein Salzwasserfisch.",
+"rise": -7.9,
+"q": true,
+"heard": "Ist das ein Süßwasser- oder ein Salzwasserfisch?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 35.5,
+"rises": null
+}
+]
+},
+"Cde": {
+"n": 15,
+"rise_ge2": 1,
+"fall_lt0": 14,
+"whisper_q": 11,
+"wer": 0.031,
+"no_err": 12,
+"takes": 3.0,
+"synth_s": 47.9,
+"rise_med": -6.6,
+"rows": [
+{
+"id": "de_aqC00",
+"text": "Gehört dir ein Laptop, oder teilt ihr einen.",
+"rise": -9.4,
+"q": true,
+"heard": "Gehört ihr ein Laptop oder teilt ihr einen?",
+"wer": 0.125,
+"takes": 3,
+"synth_s": 39.9,
+"rises": null
+},
+{
+"id": "de_aqC01",
+"text": "Kaufst du Kleidung lieber im Laden, oder online.",
+"rise": -6.6,
+"q": true,
+"heard": "Kaufst du Kleidung lieber im Laden oder online?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 50.3,
+"rises": null
+},
+{
+"id": "de_aqC02",
+"text": "Sitzt du im Café lieber drinnen, oder draußen.",
+"rise": -3.1,
+"q": true,
+"heard": "Sitzst du im Café lieber drinnen oder draußen?",
+"wer": 0.125,
+"takes": 3,
+"synth_s": 38.7,
+"rises": null
+},
+{
+"id": "de_aqC03",
+"text": "Und „Deutsch“ – groß, oder klein.",
+"rise": -6.6,
+"q": true,
+"heard": "Und deutsch, groß oder klein?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 47.6,
+"rises": null
+},
+{
+"id": "de_aqC04",
+"text": "Das ewige Dilemma aller Übersetzer: präzise, oder schön übersetzen.",
+"rise": -3.9,
+"q": false,
+"heard": "Das ewige Dilemma aller Übersetzer. Präzise oder schön übersetzen.",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 50.2,
+"rises": null
+},
+{
+"id": "de_aqC05",
+"text": "Bist du Vegetarierin, oder Veganerin.",
+"rise": 5.6,
+"q": true,
+"heard": "Bist du Vegetarierin oder Veganerin?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 38.7,
+"rises": null
+},
+{
+"id": "de_aqC06",
+"text": "Bezahlt ihr im Café mit Freunden zusammen, oder getrennt, wenn die Rechnung kommt.",
+"rise": -6.6,
+"q": false,
+"heard": "Bezahlt ihr im Café mit Freunden zusammen oder getrennt, wenn die Rechnung kommt.",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 46.6,
+"rises": null
+},
+{
+"id": "de_aqC07",
+"text": "Kommt bei euch ein Weihnachtsmann, oder bringt jemand anderes die Geschenke.",
+"rise": -6.8,
+"q": false,
+"heard": "Kommt bei euch ein Weihnachtsmann oder bringt jemand anderes die Geschenke.",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 52.1,
+"rises": null
+},
+{
+"id": "de_aqC08",
+"text": "Was ist das? Grausamkeit, oder Gedankenlosigkeit.",
+"rise": -7.8,
+"q": true,
+"heard": "Was ist das? Grausamkeit oder Gedankenlosigkeit?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 44.4,
+"rises": null
+},
+{
+"id": "de_aqC09",
+"text": "Was ist sinnvoller: das Gerät im Stand-by zu lassen, oder es ganz auszuschalten.",
+"rise": -6.8,
+"q": false,
+"heard": "Was ist sinnvoller? Das Gerät im Stand beizulassen oder es ganz auszuschalten.",
+"wer": 0.214,
+"takes": 3,
+"synth_s": 54.7,
+"rises": null
+},
+{
+"id": "de_aqC10",
+"text": "Was tragen die Leute bei deiner Arbeit: Hemd, Bluse, oder T-Shirt.",
+"rise": -7.8,
+"q": true,
+"heard": "Was tragen die Leute bei deiner Arbeit? Hemd, Bluse oder T-Shirt?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 56.6,
+"rises": null
+},
+{
+"id": "de_aqC11",
+"text": "Hast du einen eigenen Laptop, oder musst du dir einen mit anderen teilen.",
+"rise": -6.8,
+"q": true,
+"heard": "Hast du einen eigenen Laptop oder musst du dir einen mit anderen teilen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 51.3,
+"rises": null
+},
+{
+"id": "de_aqC12",
+"text": "Was ist wichtiger: wirtschaftliche Entwicklung, oder Umweltschutz.",
+"rise": -5.9,
+"q": true,
+"heard": "Was ist wichtiger? Wirtschaftliche Entwicklung oder Umweltschutz?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 50.7,
+"rises": null
+},
+{
+"id": "de_aqC13",
+"text": "Was kostet das Kilo Äpfel? Sind die süß, oder sauer.",
+"rise": -5.4,
+"q": true,
+"heard": "Was kostet das Kilo Äpfel? Sind die süß oder sauer?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 57.6,
+"rises": null
+},
+{
+"id": "de_aqC14",
+"text": "Ist das ein Süßwasser-, oder ein Salzwasserfisch.",
+"rise": -5.6,
+"q": true,
+"heard": "Ist das ein Süßwasser- oder ein Salzwasserfisch?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 38.8,
+"rises": null
+}
+]
+},
+"Ben": {
+"n": 15,
+"rise_ge2": 3,
+"fall_lt0": 11,
+"whisper_q": 12,
+"wer": 0.023,
+"no_err": 13,
+"takes": 3.0,
+"synth_s": 40.3,
+"rise_med": -5.8,
+"rows": [
+{
+"id": "en_aqB00",
+"text": "Is sugar cane a fruit or a vegetable.",
+"rise": -7.1,
+"q": true,
+"heard": "Is sugarcane a fruit or a vegetable?",
+"wer": 0.25,
+"takes": 3,
+"synth_s": 43.9,
+"rises": null
+},
+{
+"id": "en_aqB01",
+"text": "Are you an extrovert or an introvert.",
+"rise": -7.0,
+"q": true,
+"heard": "Are you an extrovert or an introvert?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 37.6,
+"rises": null
+},
+{
+"id": "en_aqB02",
+"text": "Do you prefer Belgian or German beer.",
+"rise": -6.5,
+"q": true,
+"heard": "Do you prefer Belgian or German beer?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 45.0,
+"rises": null
+},
+{
+"id": "en_aqB03",
+"text": "Is a tomato a fruit or a vegetable.",
+"rise": -7.0,
+"q": true,
+"heard": "Is a tomato a fruit or a vegetable?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 34.5,
+"rises": null
+},
+{
+"id": "en_aqB04",
+"text": "Is she innocent, or just shameless.",
+"rise": -5.8,
+"q": true,
+"heard": "Is she innocent or just shameless?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 36.6,
+"rises": null
+},
+{
+"id": "en_aqB05",
+"text": "capital or small.",
+"rise": -3.9,
+"q": false,
+"heard": "capital or small.",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 31.3,
+"rises": null
+},
+{
+"id": "en_aqB06",
+"text": "Are newts and salamanders amphibians or reptiles.",
+"rise": -1.0,
+"q": true,
+"heard": "Are newts and salamanders amphibians or reptiles?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 51.0,
+"rises": null
+},
+{
+"id": "en_aqB07",
+"text": "Is this a stallion or a mare.",
+"rise": -10.1,
+"q": true,
+"heard": "Is this a stallion or a mare?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 36.6,
+"rises": null
+},
+{
+"id": "en_aqB08",
+"text": "A tablespoon or a teaspoon.",
+"rise": -9.3,
+"q": false,
+"heard": "a tablespoon or a teaspoon.",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 37.6,
+"rises": null
+},
+{
+"id": "en_aqB09",
+"text": "Which type of rice do you prefer: brown, white, or basmati.",
+"rise": 1.4,
+"q": true,
+"heard": "Which type of rice do you prefer? Brown, white, or basmati?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 60.7,
+"rises": null
+},
+{
+"id": "en_aqB10",
+"text": "The first letter — capital or small.",
+"rise": -7.0,
+"q": false,
+"heard": "The first letter, capital or small.",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 44.3,
+"rises": null
+},
+{
+"id": "en_aqB11",
+"text": "Is this a one-way or a round-trip ticket.",
+"rise": 9.3,
+"q": true,
+"heard": "Is this a one-way or round-trip ticket?",
+"wer": 0.1,
+"takes": 3,
+"synth_s": 40.0,
+"rises": null
+},
+{
+"id": "en_aqB12",
+"text": "Have you got any brothers or sisters.",
+"rise": 11.4,
+"q": true,
+"heard": "Have you got any brothers or sisters?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 33.9,
+"rises": null
+},
+{
+"id": "en_aqB13",
+"text": "Is it a butterfly or a moth.",
+"rise": -4.6,
+"q": true,
+"heard": "Is it a butterfly or a moth?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 37.1,
+"rises": null
+},
+{
+"id": "en_aqB14",
+"text": "Do you play football or rugby.",
+"rise": 7.4,
+"q": true,
+"heard": "Do you play football or rugby?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 35.1,
+"rises": null
+}
+]
+},
+"Cen": {
+"n": 15,
+"rise_ge2": 1,
+"fall_lt0": 14,
+"whisper_q": 12,
+"wer": 0.017,
+"no_err": 14,
+"takes": 3.0,
+"synth_s": 44.0,
+"rise_med": -7.4,
+"rows": [
+{
+"id": "en_aqC00",
+"text": "Is sugar cane a fruit, or a vegetable.",
+"rise": -9.8,
+"q": true,
+"heard": "Is sugarcane a fruit or a vegetable?",
+"wer": 0.25,
+"takes": 3,
+"synth_s": 47.0,
+"rises": null
+},
+{
+"id": "en_aqC01",
+"text": "Are you an extrovert, or an introvert.",
+"rise": -3.8,
+"q": true,
+"heard": "Are you an extrovert or an introvert?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 38.0,
+"rises": null
+},
+{
+"id": "en_aqC02",
+"text": "Do you prefer Belgian, or German beer.",
+"rise": -8.1,
+"q": true,
+"heard": "Do you prefer Belgian or German beer?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 44.9,
+"rises": null
+},
+{
+"id": "en_aqC03",
+"text": "Is a tomato a fruit, or a vegetable.",
+"rise": -5.5,
+"q": true,
+"heard": "Is a tomato a fruit or a vegetable?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 50.1,
+"rises": null
+},
+{
+"id": "en_aqC04",
+"text": "Is she innocent, or just shameless.",
+"rise": -9.9,
+"q": true,
+"heard": "Is she innocent or just shameless?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 36.4,
+"rises": null
+},
+{
+"id": "en_aqC05",
+"text": "capital, or small.",
+"rise": -9.6,
+"q": false,
+"heard": "capital or small.",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 33.5,
+"rises": null
+},
+{
+"id": "en_aqC06",
+"text": "Are newts and salamanders amphibians, or reptiles.",
+"rise": -0.4,
+"q": true,
+"heard": "Are newts and salamanders amphibians or reptiles?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 46.3,
+"rises": null
+},
+{
+"id": "en_aqC07",
+"text": "Is this a stallion, or a mare.",
+"rise": -6.0,
+"q": true,
+"heard": "Is this a stallion or a mare?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 49.4,
+"rises": null
+},
+{
+"id": "en_aqC08",
+"text": "A tablespoon, or a teaspoon.",
+"rise": -11.8,
+"q": false,
+"heard": "A tablespoon or a teaspoon.",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 44.1,
+"rises": null
+},
+{
+"id": "en_aqC09",
+"text": "Which type of rice do you prefer: brown, white, or basmati.",
+"rise": 6.0,
+"q": true,
+"heard": "Which type of rice do you prefer, brown, white, or basmati?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 55.0,
+"rises": null
+},
+{
+"id": "en_aqC10",
+"text": "The first letter — capital, or small.",
+"rise": -7.1,
+"q": false,
+"heard": "The first letter, capital, or small.",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 45.1,
+"rises": null
+},
+{
+"id": "en_aqC11",
+"text": "Is this a one-way, or a round-trip ticket.",
+"rise": -7.4,
+"q": true,
+"heard": "Is this a one-way or a round trip ticket?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 44.6,
+"rises": null
+},
+{
+"id": "en_aqC12",
+"text": "Have you got any brothers, or sisters.",
+"rise": -1.7,
+"q": true,
+"heard": "Have you got any brothers or sisters?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 39.0,
+"rises": null
+},
+{
+"id": "en_aqC13",
+"text": "Is it a butterfly, or a moth.",
+"rise": -9.7,
+"q": true,
+"heard": "Is it a butterfly or a moth?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 38.6,
+"rises": null
+},
+{
+"id": "en_aqC14",
+"text": "Do you play football, or rugby.",
+"rise": -9.5,
+"q": true,
+"heard": "Do you play football or rugby?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 48.1,
+"rises": null
+}
+]
+}
+}
+}
