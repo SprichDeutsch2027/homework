@@ -137,11 +137,11 @@ document.getElementById("wlC").onclick=()=>window.siteCab&&window.siteCab.open()
 <script src="garden-xmas.js?v=1" defer></script>
 <script src="garden.js?v=3" defer></script>
 <script src="markt.js?v=2" defer></script>
-<script src="tafel.js?v=2" defer></script>
+<script src="tafel.js?v=3" defer></script>
 <script src="post.js?v=2" defer></script>
 <script src="prod.js?v=1" defer></script>
 <script src="used.js?v=1" defer></script>
-<script src="scene3.js?v=1" defer></script>
+<script src="scene3.js?v=2" defer></script>
 <script src="live.js?v=2" defer></script>
 <script src="live-stories.js?v=1" defer></script>
 <script src="today.js?v=3" defer></script>
@@ -662,6 +662,7 @@ document.addEventListener("DOMContentLoaded", () => {
     SdHome.lamps({ L, now, used: (q, s, v, own) => { const r = S.w[q.k], fd = SdProd.lamps(r) === 3; if (isDue(r) || fd) sched(r, 3); SdUsed.add(s, { k: q.k, own, voice: v }) }, done: (lit, i) => { if (window.SdGl && i) SdGl.ev("lamp", ks[0] || "", true, 0, { n: i, l: lit }); done && i ? done() : goHome() } }) }
   const talkLv = () => ({ 0: "A1", C1: "B2", C2: "B2" })[S.goal.lv] || S.goal.lv; let talkOk = null;
   function talkGo(ok) { if (!window.SdLive) return ok && ok(); audioOn(); talkOk = ok || null; const D = SdLive._.D[tl], H = S.tk || {}, fit = D.map((d, i) => [i, d.lv === talkLv() ? 0 : 1, H[d.id || d.p] || 0]).sort((a, b) => a[1] - b[1] || a[2] - b[2]); /* свой уровень, самый давний рассказ */ const mine = fit.filter(x => !x[1]), all = mine.length && mine.some(x => Date.now() - x[2] > 432e6) ? mine : fit.slice().sort((a, b) => a[2] - b[2]); SdLive.start({ i: all[0][0] }) }
+  if (window.SdScene) SdScene.watch();      // живые объёмные фоны игр
   if (window.SdUsed) SdUsed.init({ S: () => S, tl: () => tl, word: k => (INFO.get(k) || {}).w, save });
   if (window.SdLive) SdLive.init({ tl: () => tl, ru, esc, img: "img/home/", stop: () => SiteSay.stop(), say: (s, g) => Promise.resolve(SiteSay.say(s, { tl, g, auto: 1 })), done: (r, p) => { const f = talkOk; talkOk = null; if (r) { S.tk = Object.assign({}, S.tk, { [p]: Date.now() }); save(); if (window.SdGl) SdGl.ev("talk", p, true, 0, { v: r.voice, n: r.said.length }) } r && f ? f() : goHome() } });
   /* одна карточка из «Ще»; назад — кнопкой или жестом браузера */
