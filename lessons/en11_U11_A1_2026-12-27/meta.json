@@ -298,7 +298,8 @@
  "talk": {
   "t": "Your Room, Please!",
   "a": 0,
-  "v": 1
+  "v": 2,
+  "n": 0
  },
  "hw": "https://sprichdeutsch2027.github.io/homework/en11_U11_A1_2026-12-27.html"
 }
