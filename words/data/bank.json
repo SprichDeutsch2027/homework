@@ -6967,6 +6967,16 @@
 "s": "lesson"
 }
 ],
+"krimi": [
+{
+"w": "der Krimi",
+"t": [
+"детек"
+],
+"i": "img/lx/de90_U13_A2_2026-12-28/krimi.webp",
+"s": "lesson"
+}
+],
 "krippe": [
 {
 "w": "die Krippe",
@@ -8232,6 +8242,17 @@
 ],
 "i": "img/T002/a_nachname.webp",
 "s": "chalk"
+}
+],
+"nachrichten": [
+{
+"w": "die Nachrichten",
+"t": [
+"новин",
+"новос"
+],
+"i": "img/lx/de90_U13_A2_2026-12-28/nachrichten.webp",
+"s": "lesson"
 }
 ],
 "nacht": [
@@ -10990,6 +11011,19 @@
 "s": "lesson"
 }
 ],
+"streamen": [
+{
+"w": "streamen",
+"t": [
+"дивит",
+"онлай",
+"смотр",
+"стрим"
+],
+"i": "img/lx/de90_U13_A2_2026-12-28/streamen.webp",
+"s": "lesson"
+}
+],
 "streamingdienst": [
 {
 "w": "der Streamingdienst",
@@ -11865,6 +11899,18 @@
 ],
 "i": "img/T004/a_umrechnen.webp",
 "s": "chalk"
+}
+],
+"umschalten": [
+{
+"w": "umschalten",
+"t": [
+"канал",
+"перек",
+"перем"
+],
+"i": "img/lx/de90_U13_A2_2026-12-28/umschalten.webp",
+"s": "lesson"
 }
 ],
 "umschlag": [

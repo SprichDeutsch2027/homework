@@ -1,17 +1,5 @@
 [
 {
-"slug": "de17_U15_Starter_2026-12-28",
-"title": "Orte in der Stadt · урок 15",
-"stufe": "Starter",
-"level": "Starter",
-"date": "2026-12-28",
-"date_h": "28.12.2026",
-"lang": "ru",
-"part1": true,
-"part2": true,
-"part3": true
-},
-{
 "slug": "de90_U13_A2_2026-12-28",
 "title": "Fernsehen & Streaming · урок 13",
 "stufe": "A2",
@@ -19,6 +7,29 @@
 "date": "2026-12-28",
 "date_h": "28.12.2026",
 "lang": "uk",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/de90_U13_A2_2026-12-28.html",
+"read": {
+"t": "Dennis macht Pause",
+"a": 0,
+"v": 1
+},
+"talk": {
+"t": "Ein Tipp für Ali",
+"a": 0,
+"v": 1
+}
+},
+{
+"slug": "de17_U15_Starter_2026-12-28",
+"title": "Orte in der Stadt · урок 15",
+"stufe": "Starter",
+"level": "Starter",
+"date": "2026-12-28",
+"date_h": "28.12.2026",
+"lang": "ru",
 "part1": true,
 "part2": true,
 "part3": true

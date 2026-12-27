@@ -313,5 +313,16 @@
    "uk": "ідеться про",
    "ru": "речь идёт о"
   }
- ]
+ ],
+ "read": {
+  "t": "Dennis macht Pause",
+  "a": 0,
+  "v": 1
+ },
+ "talk": {
+  "t": "Ein Tipp für Ali",
+  "a": 0,
+  "v": 1
+ },
+ "hw": "https://sprichdeutsch2027.github.io/homework/de90_U13_A2_2026-12-28.html"
 }
