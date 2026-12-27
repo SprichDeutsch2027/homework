@@ -9,6 +9,7 @@ C=[(317,472,526,582),(543,489,540,586),(785,470,520,584),(1021,476,526,582)]
 for cx,y0,y1,y2 in C: m[y0+2:y1,cx-4:cx+5]=cv2.GC_FGD; m[y0-16:y2,cx-20:cx+21][m[y0-16:y2,cx-20:cx+21]==cv2.GC_BGD]=cv2.GC_PR_BGD; m[y1:558,cx-5:cx+6]=cv2.GC_FGD
 cv2.grabCut(im,m,None,np.zeros((1,65)),np.zeros((1,65)),4,cv2.GC_INIT_WITH_MASK); M=((m==1)|(m==3)).astype(np.uint8)
 M[:552,1050:]=0; M[:552,:300]=0; M[470:586,1016:1027]=1; M[526:586,1008:1035]|=((im[526:586,1008:1035].max(2)>95)).astype(np.uint8)
+M[470:528,738:778]=0
 # стаканы: полупрозрачный прямоугольный контур не ловим — берём их эллипсами
 G=[(268,520,588),(359,508,560),(457,522,592),(607,508,556),(739,522,592),(865,508,556),(999,522,590),(1044,508,560)]
 for cx,y0,y2 in G: cv2.ellipse(M,(cx,(y0+y0+34)//2),(17,20),0,0,360,2,-1)
@@ -18,5 +19,8 @@ Y0=190; Y1=Y0+533
 out=im[Y0:Y1].astype(np.float32); gs="opa ben rosa mia frau".split(); X=[258,463,670,878,1085]
 for i,n in enumerate(gs):
     o=cv2.imread(f"/home/claude/garden/img/tafel/{n}.webp",-1); k=.9; o=cv2.resize(o,None,fx=k,fy=k,interpolation=cv2.INTER_AREA); h,w=o.shape[:2]; x=X[i]-w//2; y=606-Y0-h; z=o[...,3:]/255.; out[y:y+h,x:x+w]=out[y:y+h,x:x+w]*(1-z)+o[...,:3]*z
-fr=np.dstack([im[Y0:Y1],(A[Y0:Y1]*255).astype(np.uint8)]); cv2.imwrite("/home/claude/garden/img/tafel/table.webp",fr[300:],[cv2.IMWRITE_WEBP_QUALITY,84]); cv2.imwrite("/home/claude/garden/img/tafel/room.webp",im[Y0:Y1],[cv2.IMWRITE_WEBP_QUALITY,80])
+FL=[(317,264,287),(543,280,301),(787,260,281),(1021,266,288)]; fm=np.zeros((H,W),np.uint8)      # пламя свечей: вынуто из картинки, живое рисует puppet.js
+for cx,y0,y1 in FL: cv2.ellipse(fm,(cx,Y0+(y0+y1)//2),(12,(y1-y0)//2+7),0,0,360,255,-1); cv2.rectangle(fm,(cx-8,Y0+y1+1),(cx+8,Y0+y1+20),0,-1)
+rm=cv2.inpaint(im,fm,7,cv2.INPAINT_TELEA); al=A.copy(); al[fm>0]=0; al[:Y0+258]=0
+fr=np.dstack([im[Y0:Y1],(al[Y0:Y1]*255).astype(np.uint8)]); cv2.imwrite("/home/claude/garden/img/tafel/table.webp",fr[250:],[cv2.IMWRITE_WEBP_QUALITY,84]); cv2.imwrite("/home/claude/garden/img/tafel/room.webp",rm[Y0:Y1],[cv2.IMWRITE_WEBP_QUALITY,82]); cv2.imwrite("/tmp/tb.png",np.where(al[Y0:Y1,:,None]>.5,im[Y0:Y1],(90,160,60)).astype(np.uint8))
 a=A[Y0:Y1,:,None]; out=out*(1-a)+im[Y0:Y1]*a; cv2.imwrite("/tmp/room_c.png",out.astype(np.uint8))
