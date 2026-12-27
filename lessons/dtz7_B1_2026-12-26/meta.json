@@ -290,8 +290,9 @@
  "part3": true,
  "talk": {
   "t": "Das Hausfest planen",
-  "a": 0,
-  "v": 1
+  "a": 12,
+  "v": 2,
+  "n": 1
  },
  "hw": "https://sprichdeutsch2027.github.io/homework/dtz_U7_B1_2026-12-26.html"
 }

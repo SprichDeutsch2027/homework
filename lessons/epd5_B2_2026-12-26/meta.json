@@ -279,8 +279,9 @@
  "part3": true,
  "talk": {
   "t": "Ein Abend mit Mira",
-  "a": 0,
-  "v": 1
+  "a": 12,
+  "v": 2,
+  "n": 1
  },
  "hw": "https://sprichdeutsch2027.github.io/homework/epd_U5_hw_B2.html"
 }
