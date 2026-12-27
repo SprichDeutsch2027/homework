@@ -1,0 +1,425 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de90_U13_part1_part2_part3_0",
+   "s": "Eigentlich wollte sie allein schauen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_1",
+   "s": "Aber ihr Nachbar Dennis liebt Rätsel, deshalb hat sie ihn eingeladen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_2",
+   "s": "Er bringt Popcorn mit und sitzt schon in der ersten Reihe: auf dem Sofa.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_3",
+   "s": "Ich weiß, wer es war, — sagt er nach fünf Minuten.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_4",
+   "s": "Dennis, warst du das?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_5",
+   "s": "Beide suchen unter dem Tisch und hinter dem Kissen, aber sie ist nirgends.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_6",
+   "s": "Kannst du bitte mal aufstehen? — fragt Clara.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_7",
+   "s": "Dennis steht auf, und da liegt sie: genau auf seinem Platz.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_8",
+   "s": "Jetzt weiß ich auch, wer es war! — lacht Clara.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_9",
+   "s": "Und wie sehen wir jetzt das Ende?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_10",
+   "s": "DennisDein Krimi war super!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_11",
+   "s": "Kennst du noch mehr , vielleicht eine lustige?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_12",
+   "s": "Im Fernsehen läuft sie nicht, ich sie am Tablet.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_13",
+   "s": "Im Fernsehen kommt immer für Autos und Schokolade.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_14",
+   "s": "ClaraUnd am Tablet brauchst du keine .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_15",
+   "s": "Wie viele gibt es von „Haus 7“?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_16",
+   "s": "Hoffentlich nicht zwölf!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_17",
+   "s": "Komm hoch, ich habe das Tablet schon !",
+   "src": "part1.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_18",
+   "s": "Von: Sofia · An: Clara · Betreff: Hilfe!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_19",
+   "s": "Mein Krimi!Ich habe gestern leider die letzte Folge durchgelassen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_20",
+   "s": "Hast du die Sendung vielleicht aufgeschrieben?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_21",
+   "s": "Mein Abo habe ich im Dezember abgesagt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_22",
+   "s": "Auf welchem Kanal geht heute die Wiederholung?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_23",
+   "s": "Jetzt ist zu Ende.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_24",
+   "s": "Auf Nummer fünf läuft nur Sport.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_25",
+   "s": "Zehn Euro im Monat!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_26",
+   "s": "Ist wirklich so teuer?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_27",
+   "s": "Gleich beginnt mit dem Hund.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_28",
+   "s": "Von hier sehe ich alles: ist ganz vorne.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_29",
+   "s": "Er steht langsam auf.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_30",
+   "s": "Steh bitte auf!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_31",
+   "s": "Kannst du bitte mal aufstehen?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_32",
+   "s": "Er ist aufgestanden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_33",
+   "s": "Es ist schon acht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_34",
+   "s": "Der Krimi beginnt!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_35",
+   "s": "Oh, er kommt erst um neun.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_36",
+   "s": "Essen wir zuerst?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_37",
+   "s": "Gestern kam deine Kochshow, und du warst nicht da!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_38",
+   "s": "Der Krimi läuft.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_39",
+   "s": "Warum sagt Dennis nichts mehr?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_40",
+   "s": "Soll ich ihn wecken?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_41",
+   "s": "Schon zu Ende?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_42",
+   "s": "Wer war es?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_43",
+   "s": "Dann ① steh ② bitte ③ schnell ④!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_44",
+   "s": "Frau Schmidt im TreppenhausWas hörst du?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_45",
+   "s": "Dein Fernseher ist kaputt.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_46",
+   "s": "Heute kommt dein Krimi live.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_47",
+   "s": "Ali hat im Späti einen Fernseher.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_48",
+   "s": "Du gehst zu ihm.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_49",
+   "s": "Vielleicht möchte Ali lieber Fußball sehen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_50",
+   "s": "Was willst du wissen?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_51",
+   "s": "Um acht kommt der Krimi, live und ohne Pause!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_52",
+   "s": "Willst du mitschauen?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_53",
+   "s": "Was möchte Ali?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_54",
+   "s": "Ali hat dich eingeladen.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_55",
+   "s": "Aber mach den Ton bitte nicht zu laut.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_56",
+   "s": "Oben schläft ein Baby.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_57",
+   "s": "Was ist Ali wichtig?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_58",
+   "s": "Krimiabend ohne Snacks?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_59",
+   "s": "Das geht nicht!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_60",
+   "s": "Alle haben später Hunger.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_61",
+   "s": "Was kannst du tun?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_62",
+   "s": "Und bring auch zwei Freunde mit, dann ist es lustiger.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_63",
+   "s": "Kommen deine Freunde mit?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_64",
+   "s": "Im Späti gibt es nur zwei Stühle.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_65",
+   "s": "Was sagst du Ali?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_66",
+   "s": "Perfekt, dann räume ich hier noch ein bisschen auf.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_67",
+   "s": "Was macht Ali jetzt?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_68",
+   "s": "Morgen fragen sie dich nach dem Krimi.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_69",
+   "s": "Was machst du?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_70",
+   "s": "Sonst ist es für sie nicht mehr spannend.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_71",
+   "s": "Was meint Ali?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_72",
+   "s": "Kurz vor acht läuft noch Fußball.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_73",
+   "s": "Dein Krimi kommt auf Kanal drei.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_74",
+   "s": "Gleich geht es los!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_75",
+   "s": "Was soll Ali jetzt tun?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_76",
+   "s": "Das Spiel ist in fünf Minuten zu Ende.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_77",
+   "s": "Setz dich schon mal hin.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_78",
+   "s": "Wie lange musst du noch warten?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_79",
+   "s": "Erzähl einem Freund alles!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_80",
+   "s": "„Ich bin süchtig nach Serien!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_81",
+   "s": "Wer sitzt auf dem Sofa, und was machen die beiden?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_82",
+   "s": "Wo steht der Fernseher, und was steht auf dem Tisch?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de90_U13_part1_part2_part3_83",
+   "s": "Ein Abend vor dem Fernseher oder am Laptop: Erzähl!",
+   "src": "part3.html"
+  }
+ ]
+}

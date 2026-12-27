@@ -832,3 +832,10 @@ happily answer “Sounds good, see you at four!” | - | -
 say no with “Maybe next time, thanks.” | - | -
 "I would like to leave my spare key with you," he wrote. | - | -
 "Sorry for the delay! | - | -
+leider die erste Folge verpassen | на жаль, пропустити першу серію | к сожалению, пропустить первую серию
+eine Staffel ohne Pause schauen | дивитися сезон без перерви | смотреть сезон без перерыва
+die Sendung für später aufnehmen | записати передачу на потім | записать передачу на потом
+auf einen anderen Kanal umschalten | перемкнути на інший канал | переключить на другой канал
+das Konto mit Freunden teilen | користуватися акаунтом разом із друзями | пользоваться аккаунтом вместе с друзьями
+das Abo online kündigen | скасувати підписку онлайн | отменить подписку онлайн
+meiner Freundin das Ende verraten | розкрити подрузі кінець | раскрыть подруге концовку
