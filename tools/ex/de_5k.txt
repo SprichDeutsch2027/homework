@@ -1,0 +1,134 @@
+# 0–A1, выражения в разных ситуациях (27.12.2026, преподаватель: «по максимуму разных примеров и выражений и контекстов»). Формат — ex_multi.py
+möchten | [Möchtest] du auch einen Tee? | Хочеш теж чаю? | Хочешь тоже чаю?
+möchten | Meine Tochter [möchte] Tierärztin werden. | Моя донька хоче стати ветеринаркою. | Моя дочь хочет стать ветеринаром.
+wie viel | [Wie viel] Zucker nimmst du in den Kaffee? | Скільки цукру ти кладеш у каву? | Сколько сахара ты кладёшь в кофе?
+wie viel | [Wie viel] Zeit haben wir noch? | Скільки в нас іще часу? | Сколько у нас ещё времени?
+Guten Tag | [Guten Tag], ich habe einen Termin um zehn. | Добрий день, у мене запис на десяту. | Добрый день, у меня запись на десять.
+Guten Tag | Sag bitte [Guten Tag] zu Frau Berger. | Скажи, будь ласка, «добрий день» пані Берґер. | Скажи, пожалуйста, «добрый день» госпоже Бергер.
+Guten Morgen | [Guten Morgen]! Gut geschlafen? | Доброго ранку! Добре спалося? | Доброе утро! Хорошо спалось?
+Guten Morgen | [Guten Morgen], zwei Brötchen bitte. | Доброго ранку, дві булочки, будь ласка. | Доброе утро, две булочки, пожалуйста.
+Guten Abend | [Guten Abend], wir haben einen Tisch reserviert. | Добрий вечір, у нас заброньований столик. | Добрый вечер, у нас забронирован столик.
+Guten Abend | [Guten Abend]! Ist hier noch ein Platz frei? | Добрий вечір! Тут іще є вільне місце? | Добрый вечер! Здесь есть ещё свободное место?
+Auf Wiedersehen | Vielen Dank und [auf Wiedersehen]! | Щиро дякую, до побачення! | Большое спасибо, до свидания!
+Auf Wiedersehen | Er ging, ohne [Auf Wiedersehen] zu sagen. | Він пішов, не попрощавшись. | Он ушёл, не попрощавшись.
+Mir geht's gut | Danke, [mir geht's gut]. Und dir? | Дякую, у мене все добре. А в тебе? | Спасибо, у меня всё хорошо. А у тебя?
+Mir geht's gut | Mama, keine Sorge, [mir geht's gut]! | Мамо, не хвилюйся, у мене все добре! | Мама, не волнуйся, у меня всё хорошо!
+Bis morgen | Ich muss los. [Bis morgen]! | Мені час іти. До завтра! | Мне пора. До завтра!
+Bis morgen | Das Buch brauche ich nur [bis morgen]. | Книжка потрібна мені тільки до завтра. | Книга нужна мне только до завтра.
+bis später | Ich gehe kurz einkaufen, [bis später]! | Я швиденько в магазин, до зустрічі! | Я быстро в магазин, увидимся!
+Bis bald | Danke für deinen Brief und [bis bald]! | Дякую за твого листа й до скорої зустрічі! | Спасибо за твоё письмо и до скорой встречи!
+Bis bald | [Bis bald], und grüß deine Eltern! | До скорого, і вітай батьків! | До скорого, и привет родителям!
+Gute Nacht | [Gute Nacht], schlaf gut! | На добраніч, солодких снів! | Спокойной ночи, сладких снов!
+Gute Nacht | Papa liest vor und sagt [Gute Nacht]. | Тато читає вголос і каже «на добраніч». | Папа читает вслух и говорит «спокойной ночи».
+Schönes Wochenende | Feierabend! [Schönes Wochenende]! | Кінець роботи! Гарних вихідних! | Конец работы! Хороших выходных!
+Schönes Wochenende | Tschüs, und [schönes Wochenende] euch allen! | Бувайте, і гарних вихідних усім вам! | Пока, и хороших выходных вам всем!
+die Hand geben | In Deutschland [gibt] man sich oft [die Hand]. | У Німеччині часто подають одне одному руку. | В Германии часто подают друг другу руку.
+Es geht so | „Wie war die Prüfung?“ – „[Es geht so].“ | «Як іспит?» — «Так собі». | «Как экзамен?» — «Так себе».
+Es geht so | Heute bin ich müde. [Es geht so]. | Сьогодні втома. Так собі. | Сегодня усталость. Так себе.
+Hallo zusammen | [Hallo zusammen], ich bin neu im Team! | Привіт усім, я в команді недавно! | Всем привет, я в команде недавно!
+Hallo zusammen | [Hallo zusammen]! Können wir anfangen? | Привіт усім! Можемо починати? | Всем привет! Можем начинать?
+Bis dann | Um acht vor dem Kino. [Bis dann]! | О восьмій біля кіно. До зустрічі! | В восемь у кино. До встречи!
+Wie geht's? | Lange nicht gesehen! [Wie geht's?] | Давно не бачилися! Як справи? | Давно не виделись! Как дела?
+Wie geht's? | [Wie geht's] deinem Bruder? | Як справи у твого брата? | Как дела у твоего брата?
+Und dir? | Mir ist kalt. [Und dir?] | Мені холодно. А тобі? | Мне холодно. А тебе?
+Und dir? | Der Film gefällt mir. [Und dir?] | Фільм мені подобається. А тобі? | Фильм мне нравится. А тебе?
+Und Ihnen? | Danke, sehr gut. [Und Ihnen?] | Дякую, дуже добре. А у Вас? | Спасибо, очень хорошо. А у Вас?
+kommen aus | Unsere Lehrerin [kommt aus] Wien. | Наша вчителька родом із Відня. | Наша учительница родом из Вены.
+kommen aus | [Kommt] dieser Käse [aus] der Schweiz? | Цей сир зі Швейцарії? | Этот сыр из Швейцарии?
+wohnen in | Seit März [wohnen] wir [in] Leipzig. | Із березня ми живемо в Лейпцигу. | С марта мы живём в Лейпциге.
+wohnen in | Meine Oma [wohnt in] einem kleinen Dorf. | Моя бабуся живе в маленькому селі. | Моя бабушка живёт в маленькой деревне.
+ein bisschen | Kannst du [ein bisschen] leiser sein? | Можеш трохи тихіше? | Можешь немного потише?
+ein bisschen | Die Suppe braucht noch [ein bisschen] Salz. | Супу ще бракує трохи солі. | Супу ещё не хватает немного соли.
+der Geburtsort | Mein [Geburtsort] ist eine kleine Stadt am Meer. | Місце мого народження — маленьке місто біля моря. | Место моего рождения — маленький город у моря.
+der Geburtsort | Name, Geburtsdatum und [Geburtsort], bitte! | Ім'я, дата й місце народження, будь ласка! | Имя, дата и место рождения, пожалуйста!
+Wie heißt du? | Ich bin Lea. Und [wie heißt du?] | Я Леа. А тебе як звати? | Я Лея. А тебя как зовут?
+Wie heißt du? | [Wie heißt du] mit Nachnamen? | Як твоє прізвище? | Как твоя фамилия?
+Woher kommst du? | Dein Akzent ist schön. [Woher kommst du?] | У тебе гарний акцент. Звідки ти? | У тебя красивый акцент. Откуда ты?
+Woher kommst du? | [Woher kommst du] so spät? | Звідки ти так пізно? | Откуда ты так поздно?
+noch einmal | Lies den Satz bitte [noch einmal]. | Прочитай речення ще раз, будь ласка. | Прочитай предложение ещё раз, пожалуйста.
+noch einmal | Sie hat [noch einmal] angerufen, aber niemand war da. | Вона подзвонила ще раз, але нікого не було. | Она позвонила ещё раз, но никого не было.
+Wie alt bist du? | [Wie alt bist du], wenn ich fragen darf? | Скільки тобі років, якщо можна спитати? | Сколько тебе лет, если можно спросить?
+Wie alt bist du? | Schon in der Schule? [Wie alt bist du?] | Уже в школі? Скільки тобі років? | Уже в школе? Сколько тебе лет?
+Viertel vor | Der Bus fährt um [Viertel vor] sieben. | Автобус вирушає за чверть до сьомої. | Автобус отправляется без четверти семь.
+Viertel vor | Es ist [Viertel vor] zwölf, gleich gibt es Essen. | За чверть дванадцята, скоро їстимемо. | Без четверти двенадцать, скоро будем есть.
+Viertel nach | Der Film beginnt um [Viertel nach] acht. | Фільм починається о чверть на дев'яту. | Фильм начинается в четверть девятого.
+Viertel nach | Komm bitte um [Viertel nach] drei. | Приходь, будь ласка, о чверть на четверту. | Приходи, пожалуйста, в четверть четвёртого.
+kurz vor | Es ist [kurz vor] Mitternacht. | Майже північ. | Почти полночь.
+kurz vor | [Kurz vor] dem Bahnhof steht ein Café. | Перед самим вокзалом є кав'ярня. | Перед самым вокзалом есть кафе.
+zu spät | Für Kaffee ist es jetzt [zu spät]. | Для кави вже запізно. | Для кофе уже поздно.
+zu spät | Der Brief kam einen Tag [zu spät]. | Лист прийшов на день пізніше, ніж треба. | Письмо пришло на день позже, чем нужно.
+Zeit haben | [Hast] du kurz [Zeit]? | Маєш хвилинку? | Есть минутка?
+Zeit haben | Für Sport [habe] ich leider keine [Zeit]. | На спорт у мене, на жаль, немає часу. | На спорт у меня, к сожалению, нет времени.
+Wie spät ist es? | Meine Uhr steht. [Wie spät ist es?] | Мій годинник став. Котра година? | Мои часы стоят. Который час?
+Um wie viel Uhr? | „Wir treffen uns am Freitag.“ – „[Um wie viel Uhr?]“ | «Зустрічаємося в п'ятницю». — «О котрій?» | «Встречаемся в пятницу». — «Во сколько?»
+Herzlichen Glückwunsch | [Herzlichen Glückwunsch] zum Geburtstag, Oma! | Щиро вітаю з днем народження, бабусю! | Поздравляю с днём рождения, бабушка!
+Herzlichen Glückwunsch | Du hast die Prüfung bestanden? [Herzlichen Glückwunsch]! | Іспит складено? Щиро вітаю! | Экзамен сдан? Поздравляю!
+Hunger haben | Die Kinder [haben] nach dem Schwimmen immer [Hunger]. | Після плавання діти завжди голодні. | После плавания дети всегда голодные.
+Hunger haben | [Hast] du keinen [Hunger]? | Ти не хочеш їсти? | Ты не хочешь есть?
+unter null | Heute Nacht sind es zehn Grad [unter null]. | Сьогодні вночі десять градусів морозу. | Сегодня ночью десять градусов мороза.
+Durst haben | Nach dem Sport [habe] ich großen [Durst]. | Після спорту мені дуже хочеться пити. | После спорта мне очень хочется пить.
+Durst haben | Der Hund [hat Durst], gib ihm Wasser. | Собака хоче пити, дай йому води. | Собака хочет пить, дай ей воды.
+Platz haben | [Hat] der Koffer im Auto [Platz]? | Валіза вміститься в машину? | Чемодан поместится в машину?
+Angst haben | Mein Sohn [hat Angst] vor Spinnen. | Мій син боїться павуків. | Мой сын боится пауков.
+Angst haben | Ich [habe Angst], den Zug zu verpassen. | Я боюся запізнитися на потяг. | Я боюсь опоздать на поезд.
+Glück haben | Du [hast Glück], das ist die letzte Karte. | Тобі пощастило, це останній квиток. | Тебе повезло, это последний билет.
+Glück haben | Mit dem Wetter [hatten] wir [Glück]. | З погодою нам пощастило. | С погодой нам повезло.
+sich waschen | Die Katze [wäscht sich] schon wieder. | Кішка знову вмивається. | Кошка снова умывается.
+sich waschen | Habt ihr [euch] heute schon [gewaschen]? | Ви сьогодні вже вмивалися? | Вы сегодня уже умывались?
+nach Hause kommen | Papa [kommt] heute spät [nach Hause]. | Тато сьогодні пізно прийде додому. | Папа сегодня поздно придёт домой.
+ins Bett gehen | Ich bin müde und [gehe ins Bett]. | Хочу спати, лягаю. | Хочу спать, ложусь.
+ins Bett gehen | Um wie viel Uhr [gehst] du [ins Bett]? | О котрій ти лягаєш спати? | Во сколько ты ложишься спать?
+Beeil dich! | [Beeil dich!] Der Zug fährt in fünf Minuten. | Поквапся! Потяг за п'ять хвилин. | Поторопись! Поезд через пять минут.
+Beeil dich! | [Beeil dich], das Essen wird kalt! | Поквапся, їжа холоне! | Поторопись, еда остывает!
+recht haben | Meine Frau [hat] immer [recht]. | Моя дружина завжди має рацію. | Моя жена всегда права.
+recht haben | Du [hattest recht], es regnet wirklich. | Правда твоя: справді йде дощ. | Твоя правда: действительно идёт дождь.
+weit weg | Der Supermarkt ist nicht [weit weg]. | Супермаркет недалеко. | Супермаркет недалеко.
+weit weg | Von hier sieht man die Berge, aber sie sind [weit weg]. | Звідси видно гори, але вони далеко. | Отсюда видно горы, но они далеко.
+Keine Ahnung! | „Wer hat angerufen?“ – „[Keine Ahnung!]“ | «Хто телефонував?» — «Гадки не маю!» | «Кто звонил?» — «Понятия не имею!»
+um die Ecke | Die Apotheke ist gleich [um die Ecke]. | Аптека тут, за рогом. | Аптека здесь, за углом.
+um die Ecke | Ein Fahrrad kam schnell [um die Ecke]. | З-за рогу швидко виїхав велосипед. | Из-за угла быстро выехал велосипед.
+Kein Problem! | „Entschuldigung für die Verspätung!“ – „[Kein Problem!]“ | «Перепрошую за запізнення!» — «Без проблем!» | «Извините за опоздание!» — «Без проблем!»
+Mir ist schlecht | [Mir ist schlecht], ich habe zu viel Kuchen gegessen. | Мене нудить: забагато торта. | Меня тошнит: слишком много торта.
+Mir ist schlecht | Im Bus [ist mir] immer [schlecht]. | В автобусі мене завжди нудить. | В автобусе меня всегда тошнит.
+seit gestern | [Seit gestern] funktioniert die Heizung nicht. | З учорашнього дня не працює опалення. | Со вчерашнего дня не работает отопление.
+seit gestern | Mein Zahn tut [seit gestern] weh. | У мене з учора болить зуб. | У меня со вчерашнего дня болит зуб.
+Mir geht es nicht gut | [Mir geht es nicht gut], ich bleibe heute im Bett. | Мені погано, сьогодні лежу в ліжку. | Мне плохо, сегодня лежу в постели.
+Gute Besserung! | Ich habe von deinem Unfall gehört. [Gute Besserung!] | Чую, у тебе була аварія. Одужуй! | Слышу, у тебя была авария. Выздоравливай!
+viel trinken | Bei dieser Hitze musst du [viel trinken]. | У таку спеку треба багато пити. | В такую жару нужно много пить.
+Macht nichts! | „Oh, dein Glas ist kaputt!“ – „[Macht nichts!]“ | «Ой, твоя склянка розбилася!» — «Нічого страшного!» | «Ой, твой стакан разбился!» — «Ничего страшного!»
+alle zehn Minuten | Die U-Bahn kommt [alle zehn Minuten]. | Метро приходить кожні десять хвилин. | Метро приходит каждые десять минут.
+alle zehn Minuten | Er schaut [alle zehn Minuten] auf sein Handy. | Він кожні десять хвилин дивиться в телефон. | Он каждые десять минут смотрит в телефон.
+Das macht Spaß | Schlitten fahren? [Das macht Spaß]! | Кататися на санчатах? Це весело! | Кататься на санках? Это весело!
+Das stimmt | [Das stimmt] nicht, gestern Abend war ich gar nicht hier. | Це неправда, учора ввечері мене тут не було. | Это неправда, вчера вечером меня здесь не было.
+Guten Appetit | Alles steht auf dem Tisch. [Guten Appetit]! | Усе на столі. Смачного! | Всё на столе. Приятного аппетита!
+Guten Appetit | [Guten Appetit]! Vorsicht, die Suppe ist heiß. | Смачного! Обережно, суп гарячий. | Приятного аппетита! Осторожно, суп горячий.
+Das ist mir egal | Rot oder blau, [das ist mir egal]. | Червоне чи синє — мені байдуже. | Красное или синее — мне всё равно.
+Das ist mir egal | Was die Leute sagen? [Das ist mir egal]. | Що кажуть люди? Мені байдуже. | Что говорят люди? Мне всё равно.
+mitkommen | Wir gehen ins Kino. [Kommst] du [mit]? | Ми йдемо в кіно. Ти з нами? | Мы идём в кино. Ты с нами?
+mitkommen | Darf mein Hund [mitkommen]? | Можна моєму собаці з нами? | Можно моей собаке с нами?
+frei haben | Zwischen den Jahren [haben] alle [frei]. | Між Різдвом і Новим роком у всіх вихідні. | Между Рождеством и Новым годом у всех выходные.
+Klingt gut! | „Pizza und dann ein Film?“ – „[Klingt gut!]“ | «Піца, а потім фільм?» — «Звучить добре!» | «Пицца, а потом фильм?» — «Звучит хорошо!»
+nichts tun | Am Sonntag möchte ich einfach [nichts tun]. | У неділю хочу просто нічого не робити. | В воскресенье хочу просто ничего не делать.
+zu Hause | Bei Schnee bleibe ich am liebsten [zu Hause]. | Коли сніг, мені найкраще вдома. | Когда снег, мне лучше всего дома.
+zu Hause | Ist deine Schwester [zu Hause]? | Твоя сестра вдома? | Твоя сестра дома?
+Schönen Feierabend! | Ich gehe jetzt, [schönen Feierabend!] | Мені час іти, гарного вечора! | Мне пора, хорошего вечера!
+Tut mir leid | [Tut mir leid], ich habe deinen Namen vergessen. | Вибач, твоє ім'я вилетіло мені з голови. | Извини, твоё имя вылетело у меня из головы.
+Tut mir leid | [Tut mir leid], wir haben heute geschlossen. | Вибачте, ми сьогодні зачинені. | Извините, мы сегодня закрыты.
+spielen mit | Opa [spielt] gern Schach [mit] mir. | Дідусь любить грати зі мною в шахи. | Дедушка любит играть со мной в шахматы.
+spielen mit | Die Katze [spielt mit] der Weihnachtskugel. | Кішка грається з ялинковою кулькою. | Кошка играет с ёлочным шариком.
+Einen Moment, bitte | [Einen Moment, bitte], ich verbinde Sie. | Хвилинку, будь ласка, я Вас з'єдную. | Минутку, пожалуйста, я Вас соединяю.
+Ich bin gleich da | Fangt schon an, [ich bin gleich da]! | Починайте, я зараз буду! | Начинайте, я сейчас буду!
+Viele Grüße | [Viele Grüße] auch an deine Schwester! | Вітання і твоїй сестрі! | Привет и твоей сестре!
+Wie bitte? | [Wie bitte?] Das kostet hundert Euro? | Перепрошую? Це коштує сто євро? | Простите? Это стоит сто евро?
+die Hausnummer | Die [Hausnummer] sieht man im Dunkeln schlecht. | Номер будинку погано видно в темряві. | Номер дома плохо видно в темноте.
+ankreuzen | [Kreuzen] Sie bitte Ja oder Nein [an]. | Позначте, будь ласка, «так» або «ні». | Отметьте, пожалуйста, «да» или «нет».
+Viel Spaß! | [Viel Spaß] auf dem Weihnachtsmarkt! | Гарно провести час на різдвяному ярмарку! | Хорошо провести время на рождественской ярмарке!
+Viel Glück! | [Viel Glück] beim Vorstellungsgespräch! | Успіху на співбесіді! | Удачи на собеседовании!
+mit Karte zahlen | Unter fünf Euro kann man nicht [mit Karte zahlen]. | Менше п'яти євро карткою не заплатиш. | Меньше пяти евро картой не заплатишь.
+Sport machen | Meine Ärztin sagt, ich soll mehr [Sport machen]. | Моя лікарка каже більше займатися спортом. | Моя врач говорит больше заниматься спортом.
+Gute Reise! | Hier ist dein Ticket. [Gute Reise!] | Ось твій квиток. Щасливої дороги! | Вот твой билет. Счастливого пути!
+das Licht anmachen | Es ist dunkel, [mach] doch [das Licht an]! | Темно, увімкни світло! | Темно, включи свет!
+bei Regen | [Bei Regen] findet das Fest in der Halle statt. | У дощ свято буде в залі. | В дождь праздник пройдёт в зале.
+Bis gleich! | Ich bin schon im Aufzug. [Bis gleich!] | Я вже в ліфті. Зараз побачимося! | Я уже в лифте. Сейчас увидимся!
+wie lange | [Wie lange] muss die Gans in den Ofen? | Скільки гусці бути в духовці? | Сколько гусю быть в духовке?
+wie lange | [Wie lange] wartest du schon? | Як довго ти вже чекаєш? | Как долго ты уже ждёшь?

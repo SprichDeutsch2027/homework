@@ -142,7 +142,7 @@ document.getElementById("wlC").onclick=()=>window.siteCab&&window.siteCab.open()
 <script src="prod.js?v=1" defer></script>
 <script src="used.js?v=1" defer></script>
 <script src="scene3.js?v=1" defer></script>
-<script src="live.js?v=1" defer></script>
+<script src="live.js?v=2" defer></script>
 <script src="live-stories.js?v=1" defer></script>
 <script src="today.js?v=3" defer></script>
 <script src="home.js?v=1" defer></script>
@@ -418,7 +418,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const stems = s => new Set((String(s || "").toLowerCase().replace(/ё/g, "е").match(/[а-яіїєґ'’]{3,}/g) || []).map(x => x.slice(0, 5))), sense = (o, uk, r) => { const a = stems(o.uk + " " + o.ru), b = stems(uk + " " + r); return [...b].some(x => a.has(x)) };
   const wkC = {}; const wkH = s => { let h = 0x811c9dc5; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0 } return h };
   /* банк примеров words/data/exs (tools/ex_build.py): авторские предложения сайта с проверенным переводом — [предложение, начало формы, длина, uk, ru, вид] */
-  const grab = (dir, f) => { const k = dir + tl + f; return wkC[k] || (wkC[k] = fetch(`words/data/${dir}/${tl}/${f}.json${dir === "exs" ? "?v=5" : ""}`).then(r => r.ok ? r.json() : {}).catch(() => { delete wkC[k]; return {} })) };
+  const grab = (dir, f) => { const k = dir + tl + f; return wkC[k] || (wkC[k] = fetch(`words/data/${dir}/${tl}/${f}.json${dir === "exs" ? "?v=6" : ""}`).then(r => r.ok ? r.json() : {}).catch(() => { delete wkC[k]; return {} })) };
   const exC = () => jp(LS("sd_thaw_ex"), {}) || {}, exId = o => tl + "|" + keyOf(o.w);      // примеры и правки ИИ: {a: [[предложение, uk, ru]…], f: {предложение: [uk, ru] | 0}}
   async function thawEx(o) {
     const b = o.w.replace(ART, "").trim(), low = b.toLowerCase(), c = (coreOf(b) || "").toLowerCase(), L = L1(), li = L === "uk" ? 3 : 4, out = [], seen = new Set(), AI = exC()[exId(o)] || {}, put = f => { const k = nrm(f.p + f.f + f.q); if (seen.has(k) || out.length > 8) return; seen.add(k); out.push(f) };

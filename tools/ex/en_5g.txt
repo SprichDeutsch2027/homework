@@ -1,0 +1,85 @@
+# 0–A1, выражения в разных ситуациях (27.12.2026). Формат — ex_multi.py
+how much | [How much] is this scarf? | Скільки коштує цей шарф? | Сколько стоит этот шарф?
+how much | [How much] time do we have left? | Скільки в нас лишилося часу? | Сколько у нас осталось времени?
+how many | [How many] people are coming to dinner? | Скільки людей прийде на вечерю? | Сколько людей придёт на ужин?
+how many | [How many] languages do you speak? | Скількома мовами ти говориш? | На скольких языках ты говоришь?
+thank you | [Thank you] for waiting for me. | Дякую, що чекали на мене. | Спасибо, что ждали меня.
+thank you | No, [thank you], I'm full. | Ні, дякую, мені вже досить. | Нет, спасибо, мне уже хватит.
+good morning | [Good morning]! Did you sleep well? | Доброго ранку! Добре спалося? | Доброе утро! Хорошо спалось?
+good morning | [Good morning], can I get a coffee to go? | Доброго ранку, можна каву із собою? | Доброе утро, можно кофе с собой?
+good afternoon | [Good afternoon], I have an appointment at two. | Добрий день, у мене запис на другу. | Добрый день, у меня запись на два.
+good evening | [Good evening], a table for four, please. | Добрий вечір, столик на чотирьох, будь ласка. | Добрый вечер, столик на четверых, пожалуйста.
+good night | [Good night], sweet dreams! | На добраніч, солодких снів! | Спокойной ночи, сладких снов!
+good night | She said [good night] and turned off the light. | Вона сказала «на добраніч» і вимкнула світло. | Она сказала «спокойной ночи» и выключила свет.
+How are you? | Long time no see! [How are you?] | Давно не бачилися! Як справи? | Давно не виделись! Как дела?
+I'm fine | Don't worry, Mom, [I'm fine]. | Не хвилюйся, мамо, у мене все добре. | Не волнуйся, мама, у меня всё хорошо.
+And you? | I'm from Kyiv. [And you?] | Я з Києва. А ти? | Я из Киева. А ты?
+And you? | I'll have the soup. [And you?] | Мені суп. А тобі? | Мне суп. А тебе?
+See you tomorrow | I have to run. [See you tomorrow]! | Мені час бігти. До завтра! | Мне пора бежать. До завтра!
+See you later | [See you later], I'm going to the gym. | До зустрічі, я в спортзал. | До встречи, я в спортзал.
+my name is | Hello, [my name is] Olha, I called yesterday. | Вітаю, мене звати Ольга, я телефонувала вчора. | Здравствуйте, меня зовут Ольга, я звонила вчера.
+my name is | [My name is] on the list, please check again. | Моє ім'я є в списку, перевірте ще раз. | Моё имя есть в списке, проверьте ещё раз.
+first name | What's your [first name]? | Як Ваше ім'я? | Как Ваше имя?
+first name | At work we all use [first names]. | На роботі ми всі звертаємося на ім'я. | На работе мы все обращаемся по имени.
+to be from | My neighbors [are from] Brazil. | Мої сусіди з Бразилії. | Мои соседи из Бразилии.
+to live in | We [live in] a small apartment downtown. | Ми живемо в маленькій квартирі в центрі. | Мы живём в маленькой квартире в центре.
+to live in | Penguins [live in] cold places. | Пінгвіни живуть у холодних місцях. | Пингвины живут в холодных местах.
+to be born | My daughter [was born] in December. | Моя донька народилася в грудні. | Моя дочь родилась в декабре.
+to be born | Where [were] you [born]? | Де Ви народилися? | Где Вы родились?
+What's your name? | I'm Sam. [What's your name?] | Я Сем. А тебе як звати? | Я Сэм. А тебя как зовут?
+Where are you from? | [Where are you from], and how long are you staying? | Звідки Ви й на скільки приїхали? | Откуда Вы и на сколько приехали?
+phone number | Can I have your [phone number]? | Можна твій номер телефону? | Можно твой номер телефона?
+phone number | I changed my [phone number] last week. | Із минулого тижня в мене новий номер телефону. | С прошлой недели у меня новый номер телефона.
+email address | Please write your [email address] here. | Напишіть тут, будь ласка, свою електронну адресу. | Напишите здесь, пожалуйста, свой электронный адрес.
+email address | That [email address] doesn't work anymore. | Ця електронна адреса вже не працює. | Этот электронный адрес уже не работает.
+how much is it? | I'd like this one. [How much is it?] | Мені оце. Скільки коштує? | Мне вот это. Сколько стоит?
+half past | Let's meet at [half past] six. | Зустріньмося о пів на сьому. | Давай встретимся в половине седьмого.
+half past | It's [half past] one, and he's still asleep. | Пів на другу, а він досі спить. | Половина второго, а он всё ещё спит.
+quarter to | The train leaves at [quarter to] nine. | Потяг вирушає за чверть до дев'ятої. | Поезд отправляется без четверти девять.
+quarter past | School starts at [quarter past] eight. | Уроки починаються о чверть на дев'яту. | Уроки начинаются в четверть девятого.
+just before | The phone rang [just before] midnight. | Телефон задзвонив перед самою північчю. | Телефон зазвонил перед самой полуночью.
+on time | Please be [on time] tomorrow. | Будь ласка, прийди завтра вчасно. | Пожалуйста, приди завтра вовремя.
+on time | We finished the project [on time]. | Ми закінчили проєкт вчасно. | Мы закончили проект вовремя.
+too late | It's [too late] to call her now. | Телефонувати їй уже запізно. | Звонить ей уже поздно.
+too late | We came [too late], the store was closed. | Ми прийшли запізно, магазин був зачинений. | Мы пришли слишком поздно, магазин был закрыт.
+to have time | Do you [have time] for a coffee? | Маєш час на каву? | Есть время на кофе?
+to have time | I don't [have time] to cook tonight. | Сьогодні ввечері в мене немає часу готувати. | Сегодня вечером у меня нет времени готовить.
+siblings | My [siblings] and I look very similar. | Ми з братами й сестрами дуже схожі. | Мы с братьями и сёстрами очень похожи.
+parents | Her [parents] met at a dance class. | Її батьки познайомилися на танцях. | Её родители познакомились на танцах.
+wake up | I usually [wake up] at six without an alarm. | Зазвичай я прокидаюся о шостій без будильника. | Обычно я просыпаюсь в шесть без будильника.
+wake up | [Wake up], it's snowing! | Прокидайся, сніг іде! | Просыпайся, снег идёт!
+go to bed | I [go to bed] early but can't sleep. | Лягаю рано, а заснути не можу. | Ложусь рано, а заснуть не могу.
+go home | It's late, I should [go home]. | Уже пізно, мені час додому. | Уже поздно, мне пора домой.
+go home | Everybody [went home] after the concert. | Після концерту всі пішли додому. | После концерта все пошли домой.
+go shopping | I hate [going shopping] before Christmas. | Ненавиджу ходити по покупки перед Різдвом. | Ненавижу ходить за покупками перед Рождеством.
+go for a walk | After dinner they [went for a walk]. | Після вечері вони пішли погуляти. | После ужина они пошли гулять.
+have breakfast | What time do you [have breakfast]? | О котрій ти снідаєш? | Во сколько ты завтракаешь?
+have breakfast | We [had breakfast] on the balcony. | Ми поснідали на балконі. | Мы позавтракали на балконе.
+have lunch | Let's [have lunch] together on Friday. | Пообідаймо разом у п'ятницю. | Давай пообедаем вместе в пятницу.
+have dinner | My grandparents [have dinner] at five. | Мої дідусь і бабуся вечеряють о п'ятій. | Мои дедушка и бабушка ужинают в пять.
+take a shower | I need to [take a shower] after the gym. | Після спортзалу мені треба в душ. | После спортзала мне нужно в душ.
+get dressed | He [got dressed] in two minutes. | Він одягнувся за дві хвилини. | Он оделся за две минуты.
+on foot | It's only ten minutes [on foot]. | Пішки лише десять хвилин. | Пешком всего десять минут.
+at home | I left my glasses [at home]. | Мої окуляри лишилися вдома. | Мои очки остались дома.
+at home | We're staying [at home] for New Year's. | На Новий рік ми лишаємося вдома. | На Новый год мы остаёмся дома.
+at work | She's always in a good mood [at work]. | На роботі вона завжди в доброму гуморі. | На работе она всегда в хорошем настроении.
+guess | Can you [guess] how old this tree is? | Вгадаєш, скільки років цьому дереву? | Угадаешь, сколько лет этому дереву?
+guess | I [guess] you're right. | Мабуть, твоя правда. | Наверное, ты прав.
+in the morning | The bakery smells wonderful [in the morning]. | Вранці в пекарні чудово пахне. | Утром в пекарне чудесно пахнет.
+in the evening | What do you usually do [in the evening]? | Що ти зазвичай робиш увечері? | Что ты обычно делаешь вечером?
+at night | Owls hunt [at night]. | Сови полюють уночі. | Совы охотятся ночью.
+every day | I practice the piano [every day]. | Я щодня граю на піаніно. | Я каждый день играю на пианино.
+right now | What are you doing [right now]? | Що ти робиш просто зараз? | Что ты делаешь прямо сейчас?
+interesting | She told us an [interesting] story about her trip. | Вона розповіла нам цікаву історію про свою подорож. | Она рассказала нам интересную историю о своей поездке.
+interested | He's not [interested] in football at all. | Футбол його зовсім не цікавить. | Футбол его совсем не интересует.
+No problem | “Sorry I'm late!” “[No problem], we just started.” | «Вибач, що запізнився!» — «Без проблем, ми щойно почали». | «Извини, что опоздал!» — «Без проблем, мы только начали».
+Of course | “Can I borrow your pen?” “[Of course]!” | «Можна твою ручку?» — «Звичайно!» | «Можно твою ручку?» — «Конечно!»
+dream | It was always her [dream] to see the ocean. | Вона завжди мріяла побачити океан. | Она всегда мечтала увидеть океан.
+glad | We're so [glad] you like the present! | Ми дуже раді, що тобі сподобався подарунок! | Мы очень рады, что тебе понравился подарок!
+mouth | Don't talk with your [mouth] full. | Не розмовляй із повним ротом. | Не разговаривай с полным ртом.
+smart | That dog is really [smart], it opens doors. | Цей собака справді розумний: він відчиняє двері. | Эта собака правда умная: она открывает двери.
+memory | Christmas at Grandma's is my best [memory]. | Різдво в бабусі — мій найкращий спогад. | Рождество у бабушки — моё лучшее воспоминание.
+healthy | Walking to work keeps me [healthy]. | Ходити на роботу пішки корисно для мого здоров'я. | Ходить на работу пешком полезно для моего здоровья.
+lucky | You're [lucky], this is the last one. | Тобі пощастило, це останнє. | Тебе повезло, это последнее.
+Good luck! | [Good luck] with your interview! | Успіху на співбесіді! | Удачи на собеседовании!
+Have fun! | [Have fun] at the Christmas market! | Гарно провести час на різдвяному ярмарку! | Хорошо провести время на рождественской ярмарке!
