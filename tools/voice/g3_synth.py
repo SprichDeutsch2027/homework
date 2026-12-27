@@ -273,6 +273,7 @@ def engine(kind, tl, refs):
     if kind == "qwen_cl":
         from qwen_tts import Qwen3TTSModel
         m = Qwen3TTSModel.from_pretrained(local(os.environ.get("QWEN_BASE", "Qwen/Qwen3-TTS-12Hz-0.6B-Base")), device_map="cpu", dtype=torch.float32)   # 23.12: QWEN_BASE — проба 1.7B Base (Apache 2.0, карточка сверена)
+        if os.environ.get("LORA"): __import__("g3_ft").merge(m, os.environ["LORA"])      # 27.12 (Г4): наша надстройка поверх Qwen3-TTS
         pr = {v: m.create_voice_clone_prompt(ref_audio=os.path.join(refs, f"ref_{tl}_{v}.wav"),
                                              ref_text=open(os.path.join(refs, f"ref_{tl}_{v}.txt")).read().strip()) for v in ("f", "m")}
         cur = {}      # 26.12 (вечер): CTX=1 — образец на одну запись (контекст диалога), см. ctx_prompt

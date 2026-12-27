@@ -1,0 +1,88 @@
+# Sprich-Stimme, Г4 (27.12): дообучение Qwen3-TTS (надстройка LoRA) на лучших дублях нашего голоса — на процессоре (tools/voice/g3_ft.py). На сайт ничего не пишет.
+# Задания — tools/voice/ft_jobs.json: [{name, tl, sets: "метка=RUN:шаблон …" (дубли), feats: RUN, fpat: шаблон hfeat, refs, mode: sft|dpo, epochs, lr, rank, limit?, beta?, g: f|m, list?}]
+# Запуск — изменение tools/voice/ft_run.txt. Итог — артефакт ft-<name>: lora.safetensors (+ журнал) и, если задан list, пробная озвучка.
+name: Голос — дообучение (Г4)
+on:
+  push:
+    branches: [voice-check]
+    paths: [tools/voice/ft_run.txt]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: voice-ft-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.p.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/voice/ft_jobs.json
+          sparse-checkout-cone-mode: false
+      - id: p
+        run: echo "jobs=$(python3 -c 'import json;print(json.dumps(json.load(open("tools/voice/ft_jobs.json"))))')" >> "$GITHUB_OUTPUT"
+  ft:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      THREADS: "4"
+      TQDM_DISABLE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/voice/
+            tools/ipa_g2p.py
+            words/data/read/
+            words/data/ipa/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Зависимости
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox espeak-ng
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts soundfile scipy praat-parselmouth faster-whisper safetensors
+          python3 -c "from huggingface_hub import snapshot_download as s; s('Qwen/Qwen3-TTS-12Hz-0.6B-Base'); s('facebook/wav2vec2-xlsr-53-espeak-cv-ft')"
+      - name: Набор
+        run: |
+          set -e; mkdir -p /tmp/out /tmp/f
+          python3 tools/voice/g3_human_items.py /tmp/it ${{ matrix.tl }} ${{ matrix.sets }}
+          gh run download ${{ matrix.feats }} -R ${{ github.repository }} -p "${{ matrix.fpat }}" -D /tmp/f
+          python3 -c "import json;I=json.load(open('/tmp/it/items.json'));json.dump([x for x in I if x['who'].endswith('_${{ matrix.g }}')],open('/tmp/it/items.json','w'))"
+          python3 tools/voice/g3_ft.py data /tmp/out/data.json $(ls /tmp/f/*/feats.json) --items /tmp/it/items.json
+      - name: Обучение
+        env:
+          MODE: ${{ matrix.mode }}
+          EPOCHS: ${{ matrix.epochs }}
+          LR: ${{ matrix.lr }}
+          RANK: ${{ matrix.rank || '16' }}
+          BETA: ${{ matrix.beta || '0.1' }}
+          LIMIT: ${{ matrix.limit || '0' }}
+          MAX_MIN: ${{ matrix.max_min || '240' }}
+        run: |
+          set -o pipefail
+          python3 tools/voice/g3_ft.py train /tmp/out/data.json ${{ matrix.refs }} /tmp/out/lora.safetensors 2>&1 | grep -v pad_token | tee /tmp/out/train.log
+          free -g
+      - name: Пробная озвучка
+        if: matrix.list
+        env: {LORA: /tmp/out/lora.safetensors, TAKES: "3", JUDGE2: phrases, VOICE: "1", ALLTAKES: "1", BATCH: "1", HUMAN: "1", DOT: qwen_cl}
+        run: |
+          python3 -c "import json;L=json.load(open('${{ matrix.list }}'));L=[x for x in L if x[2]=='${{ matrix.g }}'][:int('${{ matrix.n || 99 }}')];[json.dump(L[i:i+5],open(f'/tmp/part{i//5:03d}.json','w'),ensure_ascii=False) for i in range(0,len(L),5)]"
+          for p in /tmp/part*.json; do for a in 1 2; do timeout 1500 python3 tools/voice/g3_synth.py qwen_cl ${{ matrix.tl }} /tmp/out --refs ${{ matrix.refs }} --list $p | grep -v pad_token || true; done; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ft-${{ matrix.name }}
+          path: /tmp/out/
