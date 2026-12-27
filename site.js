@@ -903,7 +903,7 @@
       const sc = v => (/natural|neural|online/i.test(v.name) ? 50 : 0) + (/premium|enhanced/i.test(v.name) ? 40 : 0) + (/google/i.test(v.name) ? 30 : 0) - (/espeak|compact|fred|albert/i.test(v.name) ? 60 : 0);
       const u = new SpeechSynthesisUtterance(w); u.lang = l === "en" ? "en-US" : "de-DE"; const v = vs.sort((a, b) => sc(b) - sc(a))[0]; if (v) u.voice = v; u.rate = .9; speechSynthesis.speak(u) } catch (e) { } }
   /* 23.12: общий проигрыватель say.js (запись с артиклем, запись словаря, лучший голос) — грузим в спокойный момент; пока его нет, работает прежний путь ниже */
-  addEventListener("load", () => setTimeout(() => { if (window.SiteSay) return; const s = document.createElement("script"); s.src = BASE + "say.js?v=8"; s.async = true; document.head.appendChild(s) }, 2500));
+  addEventListener("load", () => setTimeout(() => { if (window.SiteSay) return; const s = document.createElement("script"); s.src = BASE + "say.js?v=9"; s.async = true; document.head.appendChild(s) }, 2500));
   function playW(w, l) { if (window.SiteSay) return window.SiteSay.say(w, { tl: l }); const k = w.toLowerCase().replace(/\s+/g, " ").trim(), a = new Audio(`${BASE}words/audio/${l}/lex/${voH(k)}.mp3`);
     let ok = false; a.onplaying = () => ok = true; a.onerror = () => { if (!ok) speakW(w, l) }; a.play().catch(() => { if (!ok) speakW(w, l) }) }
   const TRV = 5;        // версия словаря перевода: слова с меткой старше проверяются заново (25.12: исправлено 1000 частых слов и слов с ß)
@@ -1972,7 +1972,7 @@
   let cabP = null;
   function cabOpen(sec) {
     if (padGrab) { padSel = padGrab.slice(0, NMAX); padGrab = "" }
-    if (!cabP) cabP = new Promise((res, no) => { const s = document.createElement("script"); s.src = BASE + "cab.js?v=2"; s.onload = () => { const go = () => res(window.sdCab), b = document.createElement("script"); if (window.SdBrain) return window.SdBrain.mem().then(go, go); b.src = BASE + "brain.js?v=3"; b.onload = () => window.SdBrain.mem().then(go, go); b.onerror = go; document.body.appendChild(b) }; s.onerror = () => { cabP = null; s.remove(); no() }; document.body.appendChild(s) });
+    if (!cabP) cabP = new Promise((res, no) => { const s = document.createElement("script"); s.src = BASE + "cab.js?v=2"; s.onload = () => { const go = () => res(window.sdCab), b = document.createElement("script"); if (window.SdBrain) return window.SdBrain.mem().then(go, go); b.src = BASE + "brain.js?v=4"; b.onload = () => window.SdBrain.mem().then(go, go); b.onerror = go; document.body.appendChild(b) }; s.onerror = () => { cabP = null; s.remove(); no() }; document.body.appendChild(s) });
     cabP.then(c => c.open(sec)).catch(() => accOpen("", "", true));
   }
   function langSet(nl) { LS("wr_ui_l", nl); if (window.appSetLang) window.appSetLang(nl); else { window.sdLeaving = true; location.reload() } }      // язык интерфейса = родной язык ученика
@@ -4038,7 +4038,7 @@
   /* 24.12: mind.js — «Вгадай!», «Три дублі», «Вухо», «сомневаюсь», «Золоті шви» (уроки и тесты с датой от 25.12). В тесте — раньше hwx.js: ответы 2.2 сначала выбирают, потом проверяют */
   if ((where().key === "test" || where().key === "lpart") && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mind.js?v=9"; s.async = false; document.body.appendChild(s) }
   /* 24.12: 🏮 brain.js — одна память на весь сайт: тест ДЗ, «Читай далі», темы → память слов; «Стежка дня» ведёт дальше */
-  if (!EMBED && !IN_MEET && !window.SdBrain && (/^(test|naht|talk|lesen)$/.test(where().key || "") || /\/words\//.test(location.pathname))) { const s = document.createElement("script"); s.src = BASE + "brain.js?v=3"; s.async = false; document.body.appendChild(s) }
+  if (!EMBED && !IN_MEET && !window.SdBrain && (/^(test|naht|talk|lesen)$/.test(where().key || "") || /\/words\//.test(location.pathname))) { const s = document.createElement("script"); s.src = BASE + "brain.js?v=4"; s.async = false; document.body.appendChild(s) }
   if (where().key === "test" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "hwx.js?v=5"; s.async = false; document.body.appendChild(s) }
   if (where().key === "test" && !EMBED && document.querySelector(".page>.chap") && document.querySelector(".page>.ex") && !window.__gm) gmLoad();
   /* ⭕ круг: ring.js (рисунок ободка, общий) — раньше play.js; порядок держим async=false */

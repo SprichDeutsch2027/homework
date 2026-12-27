@@ -46,7 +46,7 @@
           if ((V5[tl] || new Set()).has(u.slice(A.length + tl.length + 1, -4))) { au.defaultPlaybackRate = au.playbackRate = rate; au.onloadedmetadata = null } } catch (e) { }
         const r0 = rm, p = au.play(); p && p.catch(e => { if (me !== tok || ok || r0 !== rm) return; if (e && e.name === "NotAllowedError") { nx = true; L.length = 0; go() } else if (e && e.name !== "AbortError") bad() }) }; go() }) }
   let q = Promise.resolve();
-  function say(text, o) { o = o || {}; text = String(text || "").trim(); if (!text) return Promise.resolve(); if (!on) unlock(); const slow = !o.auto && key(text) === last && Date.now() - lastAt < 6000 && !o.after; last = slow ? "" : key(text); lastAt = Date.now(); const me = ++qn;
+  function say(text, o) { o = o || {}; text = String(text || "").replace(/\s\/[^\/]{2,}\/(?=\s|$).*$/, "").trim(); /* 27.12: транскрипцию не читаем */ if (!text) return Promise.resolve(); if (!on) unlock(); const slow = !o.auto && key(text) === last && Date.now() - lastAt < 6000 && !o.after; last = slow ? "" : key(text); lastAt = Date.now(); const me = ++qn;
     if (o.after && cur) { const w = new Promise(r => { const c = cur; cur = () => { c(); r() }; const t0 = Date.now(), i = setInterval(() => { if (!cur || Date.now() - t0 > 4000) { clearInterval(i); r() } }, 80) }); return q = w.then(() => new Promise(r => setTimeout(r, 160))).then(() => me === qn ? run(text, o, false) : 0) }
     const f = () => me === qn ? run(text, o, slow) : 0; return IX[o.tl || "de"] ? f() : Promise.race([ready(o.tl || "de"), new Promise(r => setTimeout(r, 1500))]).then(f) }
   let qn = 0;

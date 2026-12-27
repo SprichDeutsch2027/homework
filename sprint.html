@@ -119,8 +119,8 @@ input[type=date]{height:38px;border:1px solid var(--line);border-radius:12px;pad
 </div>
 </main>
 <section id="run" hidden aria-live="polite" data-nobk><div class="rtop"><button class="x" id="rx" type="button" aria-label="×">✕</button><div class="rprog"><i id="rp"></i></div><div class="rcnt" id="rc"></div></div><div class="stage" id="stage"></div></section>
-<script src="site.js?v=109" defer></script>
-<script src="say.js?v=8" defer></script>
+<script src="site.js?v=116" defer></script>
+<script src="say.js?v=9" defer></script>
 <script>/* 24.12: «Мой запас», «Корзинка» и кабинет — и здесь, а не только под значком ученика */
 document.addEventListener("DOMContentLoaded",()=>{const c=()=>{try{const n=(JSON.parse(localStorage.getItem("sd_saved")||"[]")||[]).length+(JSON.parse(localStorage.getItem("sd_basket")||"[]")||[]).length;document.getElementById("wlB").textContent=n||""}catch(e){}};c();addEventListener("sd-acc-data",c);
 document.getElementById("wlC").onclick=()=>window.siteCab&&window.siteCab.open()})</script>
@@ -130,7 +130,7 @@ document.getElementById("wlC").onclick=()=>window.siteCab&&window.siteCab.open()
 <script src="glog.js?v=1" defer></script>
 <script src="thaw.js?v=6" defer></script>
 <script src="levels.js?v=7" defer></script>
-<script src="brain.js?v=3" defer></script>
+<script src="brain.js?v=4" defer></script>
 <script src="mem.js?v=2" defer></script>
 <script src="groza.js?v=10" defer></script>
 <script src="forge.js?v=4" defer></script>
@@ -246,7 +246,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const latin = s => /^[A-Za-zÄÖÜäöüß'’ .,!?-]+$/.test(s) && /[A-Za-zÄÖÜäöüß]/.test(s);
   async function collect(n) {
     const old = () => n !== undefined && n !== bootN;
-    NOTR.length = 0; for (const k in order) order[k] = []; for (const k in OS) delete OS[k]; LOADED.clear();
+    const REN = {}; NOTR.length = 0; for (const k in order) order[k] = []; for (const k in OS) delete OS[k]; LOADED.clear();
     // доска и заметки урока: пометки на полях (sd_mn:<страница>), записи доски — короткие строки на изучаемом языке
     const lines = [];
     try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!k || !k.startsWith("sd_mn:lessons/")) continue;
@@ -276,13 +276,14 @@ document.addEventListener("DOMContentLoaded", () => {
       const w2 = new Map((M.words2 || []).map(x => [kc(x), x]));
       (M.words || []).concat((M.words2 || []).filter(x => !W1.has(kc(x)))).forEach(x => {
         const t2 = w2.get(kc(x)) || {}, uk = t2.uk || (M.lang === "uk" ? x.tr : ""), ru_ = t2.ru || (M.lang === "ru" ? x.tr : "");
-        const w0 = String(x.w).replace(/\s*\((?:mit|von|für|auf|an|über|zu|in|um|aus|bei|nach|vor)?\s*\+?\s*[AD]\w*\.?\)\s*/g, " ").replace(/\s*\(Pl\.\)/, "").trim(), w = cl(x.w), k0 = keyOf(w0), k1 = keyOf(w);
-        if (k0 !== k1 && S.w[k0] && !S.w[k0].mv) { if (!S.w[k1] || (S.w[k0].b || 0) > (S.w[k1].b || 0)) S.w[k1] = Object.assign({}, S.w[k0]); S.w[k0] = { b: 0, due: 0, ok: 0, bad: 0, t: Date.now(), mv: 1 } }      // раньше учили вместе со скобкой — память слова переходит к чистому ключу
+        const w0 = String(x.w).replace(/\s*\((?:mit|von|für|auf|an|über|zu|in|um|aus|bei|nach|vor)?\s*\+?\s*[AD]\w*\.?\)\s*/g, " ").replace(/\s*\(Pl\.\)/, "").trim(), w = cl(x.w), k1 = keyOf(w), kd = keyOf(String(x.w || "").replace(/^\(sich\)\s*/i, "sich ").replace(/\s*\([^)]*\)?/g, " ").replace(/\s*\+\s*(?:D|A|G|Dat|Akk|Gen|Dativ|Akkusativ|Genitiv)\b\.?/g, " "));
+        for (const k0 of new Set([keyOf(w0), kd, keyOf(String(x.w))])) if (k0 !== k1 && (REN[k0] = k1) && S.w[k0] && !S.w[k0].mv) { if (!S.w[k1] || (S.w[k0].b || 0) > (S.w[k1].b || 0)) S.w[k1] = Object.assign({}, S.w[k0]); S.w[k0] = { b: 0, due: 0, ok: 0, bad: 0, t: Date.now(), mv: 1 } }      // раньше учили вместе со скобкой или транскрипцией — память слова переходит к чистому ключу
         if (!uk && !ru_) return; add(w, uk, ru_, s_ === slug ? "this" : "less", x.ex, M.lang === "uk" ? x.ext : "", M.lang === "ru" ? x.ext : "");
         push(s_ === slug ? "this" : "less", w); const kk = keyOf(w); if (!LX.ks.includes(kk)) LX.ks.push(kk) });
       /* «Читай далі» дочитан — его новые слова тоже в памяти (brain.js, пассивный запас) */
       if (Object.keys(jp(LS("sd_read_" + s_), {}) || {}).length > 9) { const RD = await fetch(`lessons/${encodeURIComponent(s_)}/read.json`).then(r => r.ok ? r.json() : null).catch(() => null); if (old()) return; (RD && RD.words || []).forEach(x => { const w = cl(x[0]); add(w, M.lang === "uk" ? x[1] : "", M.lang === "ru" ? x[1] : "", "less"); const o = INFO.get(keyOf(w)); if (o && S.w[keyOf(w)] && S.w[keyOf(w)].p) o.p = 1 }) } }));
     if (old()) return; bkLoad();
+    { let ch = 0; const m = L => [...new Set(L.map(k => REN[k] ? (ch = 1, REN[k]) : k))]; if (S.gz && S.gz.L) S.gz.L = m(S.gz.L); if (S.td && S.td.st) S.td.st.forEach(q => { if (q.ids) q.ids = m(q.ids) }); if (ch) save() }      // 27.12: начатая Гроза и план дня — на чистые слова
     // уровень (путь с нуля — уровни по порядку; следующий уровень грузится, когда в загруженных мало новых слов)
     if (!old()) await ensureLevel();
     /* 27.12: слова ученика с других уровней (Гроза, рівні) — тоже грузим, иначе их пора повторять, а перевода нет */
