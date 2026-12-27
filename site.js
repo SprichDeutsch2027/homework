@@ -282,7 +282,7 @@
     tipsLay(g && dock && window.SDR && !EMBED && (R_.classList.contains("gm-ring") || (IN_TRAINER && /^#\/(t\/|review|gram\/[^/]+|own\/pick\/go)/.test(location.hash))) ? g : null);      // 24.12: только на упражнениях (уроки, тесты, тренировки) — в меню и списках они не нужны; 15.12: средний ободок — таблицы-подсказки (tips.js)
     if (!g || !dock || !window.SDR || EMBED) { R_.classList.remove("sd-orb"); return sideOff() }      // 13.12: и в Видеоуроке — меню иконками на внешнем ободке (ниже окон видео)
     const tabs = [...dock.querySelectorAll(".sb-tabs>.sb-tab")], brand = dock.querySelector(".sb-brand"),
-      tools = [...dock.querySelectorAll(":scope>.sb-lang,:scope>.sb-mn,:scope>.sb-wd,:scope>.sb-pad,:scope>.sb-acc,:scope>.sb-std")].filter(e => !(e.classList.contains("sb-mn") && R_.classList.contains("gm-ring")));      // 19.12: у колі «Помітки» — під ✎ (mn.js, полотно)
+      tools = [...dock.querySelectorAll(":scope>.sb-lang,:scope>.sb-mn,:scope>.sb-pad,:scope>.sb-acc,:scope>.sb-std")].filter(e => !(e.classList.contains("sb-mn") && R_.classList.contains("gm-ring")));      // 19.12: у колі «Помітки» — під ✎ (mn.js, полотно)
     const o = window.SDR.orb(g.R, g.band), H = innerHeight, D = 57.2958;
     const tmin = Math.max(Math.acos(Math.min(1, (g.cy - 34) / o.rm)) * D + 3, g.top > 0 ? Math.acos(Math.max(-1, Math.min(1, (g.cy - g.top - 28) / o.rm))) * D + 3 : 0), tmax = 180 - (Math.acos(Math.min(1, (H - g.cy - 34) / o.rm)) * D + 3);
     R_.classList.add("sd-side", "sd-orb"); R_.style.removeProperty("--sd-sl");
@@ -309,7 +309,7 @@
     if (R_.classList.contains("gm-ring")) return;                                     // в круге урока — play.js
     if (stdUpd()) return sideOff();                                                   // ▭ стандартный вид: меню — полосой сверху
     const W = innerWidth, H = innerHeight, tabs = [...dock.querySelectorAll(".sb-tabs>.sb-tab")], brand = dock.querySelector(".sb-brand"),
-      tools = [...dock.querySelectorAll(":scope>.sb-lang,:scope>.sb-mn,:scope>.sb-wd,:scope>.sb-pad,:scope>.sb-acc,:scope>.sb-std")];
+      tools = [...dock.querySelectorAll(":scope>.sb-lang,:scope>.sb-mn,:scope>.sb-pad,:scope>.sb-acc,:scope>.sb-std")];
     if (EMBED || IN_MEET || W < 1180 || H < 560 || tabs.length < 2) return sideOff();
     R_.classList.add("sd-side"); tabs.concat(tools).forEach(e => { if (!e.hasAttribute("data-gs")) e.setAttribute("data-gs", "m") });
     const nL = Math.ceil(tabs.length / 2), cols = { l: tabs.slice(0, nL), r: tabs.slice(nL) }, wMax = Math.max(...tabs.map(e => e.offsetWidth)), edge = 22;
@@ -439,16 +439,16 @@
     let n = 0, any = false; const now = Date.now(), d = new Date(), dk = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     ["de", "en"].forEach(l => { let S = null; try { S = JSON.parse(localStorage.getItem("sd_wd_" + l) || "null") } catch (e) { } if (!S || !S.w) return; any = true;
       for (const k in S.w) { const r = S.w[k]; if (r && r.b > 0 && r.due <= now) n++ } const F = S.fg && S.fg.w || {}; for (const k in F) if (F[k] && F[k].b > 0 && F[k].due <= now) n++;
-      if (l === (localStorage.getItem("sd_wd_tl") || "de")) { const g = S.goal || {}, per = g.pd || Math.max(5, Math.ceil((g.n || 100) / Math.max(1, g.d || 2))); n += Math.max(0, per - ((S.day || {})[dk] || 0)) } });
+      if (l === (localStorage.getItem("sd_wd_tl") || "de")) { const per = (S.go3 || {}).per || 10;      /* 27.12: столько же новых, сколько на входе «Слов» */ n += Math.max(0, per - ((S.day || {})[dk] || 0)) } });
     return { n, any };
   }
   const wdNum = () => { const c = wdCount(); return c.n > 0 ? `<i class="sb-n">${c.n > 99 ? "99+" : c.n}</i>` : "" };      // число на вкладке «⚡ Слова»
-  const wdBtn = () => { const c = wdCount(), w = where(); if (!/^(lesson|lpart)$/.test(w.key)) return ""; const m = location.pathname.match(/\/lessons\/([^/]+)\//), ru_ = lang() === "ru", t = ru_ ? "Слова-спринт: учить слова" : "Слова-спринт: вчити слова";
-    const href = BASE + "sprint.html" + (m && /^(lesson|lpart)$/.test(w.key) ? "?l=" + encodeURIComponent(m[1]) : "");
-    return `<a class="sb-wd${c.n > 0 || !c.any ? " glow" : ""}" href="${href}" title="${t}" aria-label="${t}"><span aria-hidden="true">⚡</span></a>` };
-  addEventListener("sd-wd", () => { const b = bar.querySelector(".sb-wd"); if (b) b.outerHTML = wdBtn(); wdTab() });
-  const wdTab = () => { const b = bar.querySelector('.sb-tab[data-k="sprint"]'); if (b) { const n = b.querySelector(".sb-n"); if (n) n.remove(); b.insertAdjacentHTML("beforeend", wdNum()) } };
-  addEventListener("storage", e => { if (e.key && e.key.startsWith("sd_wd_")) { const b = bar.querySelector(".sb-wd"); if (b) b.outerHTML = wdBtn(); wdTab() } });
+  /* 27.12 (преподаватель: «объедини две иконки — тренажёр и пульсирующую иконку интенсива»): отдельной ⚡ больше нет. Вкладка «Слова» одна:
+     на странице урока ведёт к словам этого урока, светится, пока есть что учить или повторить */
+  const wdGo = () => { const c = wdCount(), w = where(), m = location.pathname.match(/\/lessons\/([^/]+)\//); return { glow: !(w.sec === "sprint") && (c.n > 0 || !c.any && /^(lesson|lpart)$/.test(w.key)), q: m && /^(lesson|lpart)$/.test(w.key) ? "?l=" + encodeURIComponent(m[1]) : "" } };
+  addEventListener("sd-wd", () => { wdTab() });
+  const wdTab = () => { const b = bar.querySelector('.sb-tab[data-k="sprint"]'); if (b) { const n = b.querySelector(".sb-n"); if (n) n.remove(); b.insertAdjacentHTML("beforeend", wdNum()); b.classList.toggle("glow", wdGo().glow) } };
+  addEventListener("storage", e => { if (e.key && e.key.startsWith("sd_wd_")) { wdTab() } });
   /* 24.12: 🏺 «Золоті шви» — лента на главной, в Кошику и в спринте: сколько своих ошибок ждёт сегодня (sd_naht, mind.js). Ничего не ждёт — ленты нет */
   function nahtBar() {
     if (EMBED || !/^(hub|hw|basket|sprint)$/.test(where().key || "")) return; let d = null; try { d = JSON.parse(localStorage.getItem("sd_naht") || "null") } catch (e) { }
@@ -461,7 +461,7 @@
   function drawBar() {
     const w = where(), t = T[lang()];
     bar.innerHTML = `<div class="sb-dock"><a class="sb-brand" href="${BASE}" aria-label="Sprich Deutsch">${LOGO}<b>Sprich<br>Deutsch</b></a><div class="sb-tabs">${SEC.filter(([k]) => k !== "meet" || isHost()).map(([k, href]) =>
-      `<a class="sb-tab${(SEC_ON[w.sec] || w.sec) === k ? " on" : ""}" data-k="${k}" style="--c:${COL[k]}" href="${BASE}${href}"${k === "meet" ? ' target="_top"' : ""} title="${t[k]}"${w.sec === k ? ' aria-current="page"' : ""}>${svg(k)}<span>${t[k]}</span>${k === "sprint" ? wdNum() : ""}</a>`).join("")}</div>${w.key === "lpart" && !EMBED ? `<button class="sb-mn" type="button" title="${t.mn}" aria-label="${t.mn}">${svg("mn")}</button>` : ""}${EMBED ? "" : wdBtn()}${accBtn()}${EMBED ? "" : `<button class="sb-std" type="button" title="${stdFlag() ? t.ringT : t.stdT}" aria-label="${stdFlag() ? t.ringT : t.stdT}">${svg(stdFlag() ? "ring" : "std")}<b>${stdFlag() ? t.ringT : t.stdT}</b></button>`}</div>`;
+      `<a class="sb-tab${(SEC_ON[w.sec] || w.sec) === k ? " on" : ""}${k === "sprint" && !EMBED && wdGo().glow ? " glow" : ""}" data-k="${k}" style="--c:${COL[k]}" href="${BASE}${href}${k === "sprint" ? wdGo().q : ""}"${k === "meet" ? ' target="_top"' : ""} title="${t[k]}"${w.sec === k ? ' aria-current="page"' : ""}>${svg(k)}<span>${t[k]}</span>${k === "sprint" ? wdNum() : ""}</a>`).join("")}</div>${w.key === "lpart" && !EMBED ? `<button class="sb-mn" type="button" title="${t.mn}" aria-label="${t.mn}">${svg("mn")}</button>` : ""}${accBtn()}${EMBED ? "" : `<button class="sb-std" type="button" title="${stdFlag() ? t.ringT : t.stdT}" aria-label="${stdFlag() ? t.ringT : t.stdT}">${svg(stdFlag() ? "ring" : "std")}<b>${stdFlag() ? t.ringT : t.stdT}</b></button>`}</div>`;
     const ab = bar.querySelector(".sb-acc"); if (ab) { ab.onpointerdown = () => { try { padGrab = String(getSelection() || "").trim() } catch (e) { } }; ab.onclick = () => cabOpen() }
     const sb = bar.querySelector(".sb-std"); if (sb) sb.onclick = () => stdSet(!stdFlag());
     const mb = bar.querySelector(".sb-mn"); if (mb) mb.onclick = () => { if (window.siteMN) window.siteMN.menu(mb) };      // 📌 помітки на полях уроку (mn.js, §46)
@@ -1972,7 +1972,7 @@
   let cabP = null;
   function cabOpen(sec) {
     if (padGrab) { padSel = padGrab.slice(0, NMAX); padGrab = "" }
-    if (!cabP) cabP = new Promise((res, no) => { const s = document.createElement("script"); s.src = BASE + "cab.js?v=2"; s.onload = () => { const go = () => res(window.sdCab), b = document.createElement("script"); if (window.SdBrain) return window.SdBrain.mem().then(go, go); b.src = BASE + "brain.js?v=3"; b.onload = () => window.SdBrain.mem().then(go, go); b.onerror = go; document.body.appendChild(b) }; s.onerror = () => { cabP = null; s.remove(); no() }; document.body.appendChild(s) });
+    if (!cabP) cabP = new Promise((res, no) => { const s = document.createElement("script"); s.src = BASE + "cab.js?v=2"; s.onload = () => { const go = () => res(window.sdCab), b = document.createElement("script"); if (window.SdBrain) return window.SdBrain.mem().then(go, go); b.src = BASE + "brain.js?v=4"; b.onload = () => window.SdBrain.mem().then(go, go); b.onerror = go; document.body.appendChild(b) }; s.onerror = () => { cabP = null; s.remove(); no() }; document.body.appendChild(s) });
     cabP.then(c => c.open(sec)).catch(() => accOpen("", "", true));
   }
   function langSet(nl) { LS("wr_ui_l", nl); if (window.appSetLang) window.appSetLang(nl); else { window.sdLeaving = true; location.reload() } }      // язык интерфейса = родной язык ученика
@@ -4038,7 +4038,7 @@
   /* 24.12: mind.js — «Вгадай!», «Три дублі», «Вухо», «сомневаюсь», «Золоті шви» (уроки и тесты с датой от 25.12). В тесте — раньше hwx.js: ответы 2.2 сначала выбирают, потом проверяют */
   if ((where().key === "test" || where().key === "lpart") && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "mind.js?v=9"; s.async = false; document.body.appendChild(s) }
   /* 24.12: 🏮 brain.js — одна память на весь сайт: тест ДЗ, «Читай далі», темы → память слов; «Стежка дня» ведёт дальше */
-  if (!EMBED && !IN_MEET && !window.SdBrain && (/^(test|naht|talk|lesen)$/.test(where().key || "") || /\/words\//.test(location.pathname))) { const s = document.createElement("script"); s.src = BASE + "brain.js?v=3"; s.async = false; document.body.appendChild(s) }
+  if (!EMBED && !IN_MEET && !window.SdBrain && (/^(test|naht|talk|lesen)$/.test(where().key || "") || /\/words\//.test(location.pathname))) { const s = document.createElement("script"); s.src = BASE + "brain.js?v=4"; s.async = false; document.body.appendChild(s) }
   if (where().key === "test" && !EMBED && document.querySelector(".page")) { const s = document.createElement("script"); s.src = BASE + "hwx.js?v=5"; s.async = false; document.body.appendChild(s) }
   if (where().key === "test" && !EMBED && document.querySelector(".page>.chap") && document.querySelector(".page>.ex") && !window.__gm) gmLoad();
   /* ⭕ круг: ring.js (рисунок ободка, общий) — раньше play.js; порядок держим async=false */

@@ -421,6 +421,10 @@ def main():
     if meta.get("hw"): print(f"  Домашнее: {meta['hw']}")
     if nav: print("  Кнопки перехода: части " + ", ".join(map(str, nav)))
     print(f"--slug {slug}")
+    # 27.12 (преподаватель): предложения и сочетания урока — к словам тренажёра (lessons/<адрес>/ws.json)
+    try:
+        r_ = subprocess.run([sys.executable, os.path.join(x.repo, "tools", "lsn_ex.py"), "--need", "/tmp/lsn_need.txt", slug], capture_output=True, text=True); print(r_.stdout.strip() or r_.stderr.strip()[-300:])
+    except Exception as e: print("предложения урока для тренажёра:", e)
     # 11.12: Архив упражнений и тренажёр из уроков пополняются сами (без кредитов: только скрипты)
     try:
         subprocess.run([sys.executable, os.path.join(x.repo, "tools", "archive_build.py"), "--only", slug], check=False, timeout=300)

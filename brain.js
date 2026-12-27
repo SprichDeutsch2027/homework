@@ -20,7 +20,8 @@
   const dayS = t => { const d = new Date((t || Date.now()) - 144e5); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` };
   const keyOf = w => String(w || "").toLowerCase().replace(/\s+/g, " ").trim(), bare = k => k.replace(/^(der|die|das|the|an?|to|sich) /, "");
   /* «sich streiten (mit + D», «anprobieren (hat anprobiert)» — справка из «Словаря коллажа»: учим и пишем само слово */
-  const clean = w => { const s = String(w || "").replace(/^\(sich\)\s*/i, "sich ").replace(/\s*\([^)]*\)?/g, " ").replace(/\s*\+\s*(?:D|A|G|Dat|Akk|Gen|Dativ|Akkusativ|Genitiv)\b\.?/g, " ").replace(/\s+/g, " ").trim(); return s || String(w || "").trim() };
+  /* 27.12: транскрипция, формы и пометы — не часть слова: «hold on /ˌhəʊld ˈɒn/ — фразове дієслово» → «hold on», «schlimm – schlimmer» → «schlimm» (было 479 слов уроков без примеров, записи и проверки) */
+  const clean = w => { const s = String(w || "").replace(/^\(sich\)\s*/i, "sich ").replace(/\s*\/[^\/]*[ˈˌəɪʊɔæɑɛʌθðŋʃʒɡːɚɝɜɒ][^\/]*\/.*$/, "").replace(/\s\/[^\/]+\/(?=\s|$).*$/, "").replace(/\s*(?:→|\s[—–]\s).*$/, "").replace(/°/g, "").replace(/\s*\([^)]*\)?/g, " ").replace(/\s*\+\s*(?:D|A|G|Dat|Akk|Gen|Dativ|Akkusativ|Genitiv)\b\.?/gi, " ").replace(/\s+/g, " ").replace(/\s*…$/, "").trim(); return s || String(w || "").trim() };
   const tlOf = s => /^(en|be)\d|^en_/i.test(s || "") ? "en" : "de";
   const acc = () => { const A = window.siteAcc; return A && A.get && A.get() ? A : null }, teacher = () => { const A = acc(); return !!A && LS("sd_ist_" + String(A.nick() || "").toLowerCase()) === "1" };
   let mP = null; const mem = () => window.SdMem ? Promise.resolve(window.SdMem) : mP || (mP = new Promise(ok => { const s = document.createElement("script"); s.src = BASE + "mem.js?v=2"; s.onload = () => ok(window.SdMem || null); s.onerror = () => { mP = null; ok(null) }; document.head.appendChild(s) }));

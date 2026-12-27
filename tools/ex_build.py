@@ -50,6 +50,14 @@ for f in glob.glob("lessons/*/meta.json"):
     m = json.load(open(f))
     for x in (m.get("words") or []) + (m.get("words2") or []):
         if x.get("ex") and x.get("ext"): put(x["ex"], x["ext"] if m.get("lang") == "uk" else "", x["ext"] if m.get("lang") == "ru" else "")
+# 3а) 27.12: предложения уроков с переводом — «Читай далі» и tools/ex/lsn_tr.txt (tools/lsn_ex.py)
+for f in glob.glob("lessons/*/read.json"):
+    try: lg = json.load(open(f.replace("read.json", "meta.json"))).get("lang") or "uk"
+    except Exception: continue
+    for p in json.load(open(f))["p"]:
+        for x in p["s"]: put(x[0], x[1] if lg == "uk" else "", x[1] if lg == "ru" else "")
+for l in open("tools/ex/lsn_tr.txt", encoding="utf8") if os.path.exists("tools/ex/lsn_tr.txt") else []:
+    if l[0] != "#" and l.strip() and " | - | " not in l: put(*[x.strip() for x in l.split(" | ")])
 def rec(o):
     if isinstance(o, dict):
         e = o.get("ex")

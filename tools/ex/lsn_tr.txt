@@ -1,0 +1,834 @@
+# Переводы предложений и сочетаний из уроков (tools/lsn_ex.py): предложение | uk | ru. «-» вместо перевода — не показывать.
+am Sonntag den ganzen Tag faul sein | у неділю весь день лінуватися | в воскресенье весь день лениться
+auch im Stress gelassen bleiben | зберігати спокій навіть у стресі | сохранять спокойствие даже в стрессе
+für neue Leute offen sein | бути відкритим до нових людей | быть открытым для новых людей
+ohne Geschwister: ein Einzelkind sein | без братів і сестер: бути єдиною дитиною | без братьев и сестёр: быть единственным ребёнком
+seine Stärken und Schwächen kennen | знати свої сильні та слабкі сторони | знать свои сильные и слабые стороны
+sich mit der Cousine sehr gut verstehen | дуже добре ладнати з двоюрідною сестрою | очень хорошо ладить с двоюродной сестрой
+von ihrem Mann geschieden sein | бути розлученою з чоловіком | быть в разводе с мужем
+Mein Kollege frühstückt im Büro nie in Ruhe. | Мій колега ніколи не снідає в офісі спокійно. | Мой коллега никогда не завтракает в офисе спокойно.
+abends vor dem Fernseher einschlafen | увечері заснути перед телевізором | вечером заснуть перед телевизором
+am Abend Lust auf Pizza haben | увечері хотіти піци | вечером хотеть пиццы
+am Montag zum Glück frei haben | на щастя, мати вихідний у понеділок | к счастью, иметь выходной в понедельник
+am Samstag auf den Flohmarkt mitkommen | у суботу піти разом на блошиний ринок | в субботу пойти вместе на блошиный рынок
+am Sonntag in Ruhe frühstücken | у неділю спокійно поснідати | в воскресенье спокойно позавтракать
+das Programm der Veranstaltung im Internet ansehen | переглянути програму заходу в інтернеті | посмотреть программу мероприятия в интернете
+nach dem Mittagessen einen Spaziergang machen | після обіду піти на прогулянку | после обеда пойти на прогулку
+sich vor der Arbeit sehr beeilen | дуже поспішати перед роботою | очень спешить перед работой
+Lena zum Geburtstag gratulieren | привітати Лену з днем народження | поздравить Лену с днём рождения
+den Nachbarn vor der Party Bescheid sagen | попередити сусідів перед вечіркою | предупредить соседей перед вечеринкой
+die Einladung an alle Freunde verschicken | розіслати запрошення всім друзям | разослать приглашение всем друзьям
+die Getränke für den Abend kalt stellen | поставити напої на вечір охолоджуватися | поставить напитки на вечер охлаждаться
+eine Torte im Ofen backen | спекти торт у духовці | испечь торт в духовке
+mit zwanzig Gästen eine Party feiern | святкувати вечірку з двадцятьма гостями | праздновать вечеринку с двадцатью гостями
+sich bei Oma für das Geschenk bedanken | подякувати бабусі за подарунок | поблагодарить бабушку за подарок
+sich gern an die Zeit damals erinnern | любити згадувати ті часи | любить вспоминать то время
+Wir haben uns auch eine Ausstellung angesehen. | Ми подивилися ще й виставку. | Мы посмотрели ещё и выставку.
+als Studentin eine Ermäßigung bekommen | отримати знижку як студентка | получить скидку как студентка
+an einer Führung durch die Altstadt teilnehmen | узяти участь в екскурсії старим містом | принять участие в экскурсии по старому городу
+auf dem Stadtplan den Weg zum Hotel finden | знайти на карті міста дорогу до готелю | найти на карте города дорогу до отеля
+das berühmte Schloss besichtigen | оглянути знаменитий замок | осмотреть знаменитый замок
+den Flug nach Wien online buchen | забронювати рейс до Відня онлайн | забронировать рейс в Вену онлайн
+die Sachen in den Koffer packen | складати речі у валізу | складывать вещи в чемодан
+sich im Museum die Ausstellung ansehen | оглянути виставку в музеї | посмотреть выставку в музее
+zwei Nächte in einer Unterkunft übernachten | переночувати дві ночі в помешканні | переночевать две ночи в жилье
+Kaltmiete plus Nebenkosten: Das ist die Warmmiete | Холодна оренда плюс комунальні: це тепла оренда | Холодная аренда плюс коммунальные: это тёплая аренда
+das Auto in der Garage parken | припаркувати авто в гаражі | припарковать машину в гараже
+den Keller mit dem Schlüssel abschließen | замкнути підвал ключем | запереть подвал ключом
+im Winter die Heizung anmachen | узимку вмикати опалення | зимой включать отопление
+in die Wohnung einziehen | в'їхати у квартиру | въехать в квартиру
+mit dem Aufzug in das fünfte Stockwerk fahren | їхати ліфтом на шостий поверх | ехать на лифте на шестой этаж
+zwei Anzeigen für Wohnungen mit Einbauküche vergleichen | порівняти два оголошення про квартири з вбудованою кухнею | сравнить два объявления о квартирах со встроенной кухней
+Kleidung im Angebot kaufen | купувати одяг за акцією | покупать одежду по акции
+auf der Party einen Anzug tragen | бути на вечірці в костюмі | быть на вечеринке в костюме
+dem Freund das Geld zurückgeben | повернути другові гроші | вернуть другу деньги
+die Bluse gegen eine rote umtauschen | обміняти блузку на червону | обменять блузку на красную
+einen neuen Kunden gut beraten | добре проконсультувати нового клієнта | хорошо проконсультировать нового клиента
+in der Kabine den Mantel anprobieren | приміряти пальто в кабінці | примерить пальто в кабинке
+kurz den Kassenbon zeigen | показати на хвилинку чек | показать на минутку чек
+leider eine andere Größe brauchen | на жаль, потребувати іншого розміру | к сожалению, нуждаться в другом размере
+den Tee warm trinken | пити чай теплим | пить чай тёплым
+Der Schirm ist ganz nass | Парасолька зовсім мокра | Зонт совсем мокрый
+Die Sonne ist sehr heiß | Сонце дуже гаряче | Солнце очень горячее
+Dunkle Wolken kommen | Надходять темні хмари | Надвигаются тёмные тучи
+Heute regnet es schon wieder | Сьогодні знову йде дощ | Сегодня снова идёт дождь
+bei Wind und Regen zu Hause bleiben | у вітер і дощ залишатися вдома | в ветер и дождь оставаться дома
+eine warme Jacke tragen | носити теплу куртку | носить тёплую куртку
+fünf Grad unter null | п'ять градусів нижче нуля | пять градусов ниже нуля
+nach dem Wetter fragen | запитати про погоду | спросить о погоде
+den Aufzug oder die Treppe nehmen | їхати ліфтом або йти сходами | ехать на лифте или идти по лестнице
+die Tür rechts aufmachen | відчинити двері праворуч | открыть дверь справа
+eine Wohnung mit Balkon mieten | орендувати квартиру з балконом | снять квартиру с балконом
+in der Küche Kaffee trinken | пити каву на кухні | пить кофе на кухне
+aus dem Fenster auf die Straße schauen | дивитися з вікна на вулицю | смотреть из окна на улицу
+die Fahrräder in den Keller bringen | віднести велосипеди в підвал | отнести велосипеды в подвал
+die Heizung anmachen | увімкнути опалення | включить отопление
+die Wohnung abschließen | замкнути квартиру | запереть квартиру
+im Bad duschen | приймати душ у ванній | принимать душ в ванной
+im dritten Stock wohnen | жити на четвертому поверсі | жить на четвёртом этаже
+in der Küche kochen | готувати на кухні | готовить на кухне
+vom Wohnzimmer auf den Balkon gehen | вийти з вітальні на балкон | выйти из гостиной на балкон
+das Fenster im Bad aufmachen | відчинити вікно у ванній | открыть окно в ванной
+in der Küche Kaffee machen | варити каву на кухні | варить кофе на кухне
+nach rechts gehen | іти праворуч | идти направо
+am Tisch Kaffee trinken | пити каву за столом | пить кофе за столом
+für zwei Stühle keinen Platz haben | не мати місця для двох стільців | не иметь места для двух стульев
+Fisch mit Reis | риба з рисом | рыба с рисом
+Milch trinken | пити молоко | пить молоко
+einen Einkaufswagen holen | узяти візок для покупок | взять тележку для покупок
+im Supermarkt arbeiten | працювати в супермаркеті | работать в супермаркете
+Tee mit Honig ist ein gutes Hausmittel | Чай з медом — добрий домашній засіб | Чай с мёдом — хорошее домашнее средство
+auf einem Ohr schlecht hören | погано чути на одне вухо | плохо слышать на одно ухо
+einen Schal um den Hals wickeln | обмотати шию шарфом | обмотать шею шарфом
+nach der Bootsfahrt ist mir schlecht und schwindelig | після прогулянки на човні мене нудить і паморочиться голова | после прогулки на лодке меня тошнит и кружится голова
+seit gestern starke Schmerzen im Knie haben | з учора мати сильний біль у коліні | со вчерашнего дня чувствовать сильную боль в колене
+sich beim Kochen mit dem Messer verletzen | порізатися ножем, коли готуєш | порезаться ножом во время готовки
+sich heute schon viel besser fühlen | сьогодні почуватися вже значно краще | сегодня чувствовать себя уже намного лучше
+Hallo Nora, rate mal, was ich vorhabe! | Привіт, Норо, вгадай, що я планую! | Привет, Нора, угадай, что я планирую!
+Was schlägt Paula am Samstag vor? | Що Паула пропонує на суботу? | Что Паула предлагает на субботу?
+am Sonntag endlich mal ausschlafen | у неділю нарешті виспатися | в воскресенье наконец выспаться
+das Konzert im Park ist leider ausgebucht | на концерт у парку, на жаль, усі квитки продано | на концерт в парке, к сожалению, все билеты проданы
+das Picknick am See fällt wegen Regen aus | пікнік на озері скасовується через дощ | пикник на озере отменяется из-за дождя
+den Freunden einen Tagesausflug vorschlagen | запропонувати друзям поїздку на один день | предложить друзьям поездку на один день
+die Einladung zum Grillfest gern zusagen | залюбки прийняти запрошення на барбекю | с удовольствием принять приглашение на барбекю
+die Vorfreude auf die Reise ist riesig | передчуття подорожі величезне | предвкушение поездки огромное
+in der Gruppe über das Ziel abstimmen | голосувати в групі за місце поїздки | голосовать в группе за место поездки
+laut Terminkalender am Samstag schon etwas vorhaben | судячи з календаря, на суботу вже є плани | судя по календарю, на субботу уже есть планы
+Am liebsten gehe ich früh ins Bett. | Найбільше я люблю рано лягати спати. | Больше всего я люблю рано ложиться спать.
+den Laptop nach der Arbeit ausschalten | вимкнути ноутбук після роботи | выключить ноутбук после работы
+den ganzen Abend nichts tun | весь вечір нічого не робити | весь вечер ничего не делать
+die Nachbarn um Ruhe bitten | попросити сусідів про тишу | попросить соседей о тишине
+eine bequeme Jogginghose anziehen | одягти зручні спортивні штани | надеть удобные спортивные штаны
+einen schönen Feierabend wünschen | побажати гарного вечора після роботи | пожелать хорошего вечера после работы
+müde vor dem Fernseher einschlafen | від утоми заснути перед телевізором | от усталости заснуть перед телевизором
+sich für den Spaziergang umziehen | перевдягтися для прогулянки | переодеться для прогулки
+sich kurz auf das Sofa hinlegen | ненадовго прилягти на диван | ненадолго прилечь на диван
+Danach soll er sich langsam zurücklehnen. | Потім він має повільно відкинутися назад. | Потом он должен медленно откинуться назад.
+die Stille nach einem lauten Tag genießen | насолоджуватися тишею після гучного дня | наслаждаться тишиной после шумного дня
+einen guten Ausgleich zum Job finden | знайти гарну розрядку після роботи | найти хорошую разрядку после работы
+es sich auf dem Sofa gemütlich machen | затишно вмоститися на дивані | уютно устроиться на диване
+nach acht Stunden Arbeit völlig erschöpft sein | після восьми годин роботи бути геть виснаженим | после восьми часов работы быть совершенно без сил
+nach dem Essen ein wohlverdientes Nickerchen halten | після їжі заслужено подрімати | после еды заслуженно вздремнуть
+nach einem hektischen Tag erst mal runterkommen | після метушливого дня спершу видихнути | после суматошного дня сначала выдохнуть
+sich im Sessel bequem zurücklehnen | зручно відкинутися в кріслі | удобно откинуться в кресле
+sich in eine warme Decke wickeln | загорнутися в теплу ковдру | завернуться в тёплое одеяло
+Sie möchte mit Bruno Gassi gehen. | Вона хоче вигуляти Бруно. | Она хочет выгулять Бруно.
+dem Vogel Wasser geben | дати птахові води | дать птице воды
+den Käfig vom Hamster sauber machen | почистити клітку хом'яка | почистить клетку хомяка
+die Katze hinter dem Ohr streicheln | чухати кішку за вухом | гладить кошку за ухом
+die Leine gut festhalten | міцно тримати повідець | крепко держать поводок
+eine Portion Futter in den Napf tun | покласти порцію корму в миску | положить порцию корма в миску
+im Garten unter dem Baum schlafen | спати в саду під деревом | спать в саду под деревом
+mit dem Hund Gassi gehen | вигулювати собаку | выгуливать собаку
+so lieb aussehen | мати такий милий вигляд | выглядеть так мило
+Welpen sind oft erst mit vier Monaten stubenrein | Цуценята часто звикають до туалету лише в чотири місяці | Щенки часто приучаются к туалету только в четыре месяца
+das lange Fell jeden Tag bürsten | щодня розчісувати довгу шерсть | каждый день расчёсывать длинную шерсть
+einen treuen Freund finden | знайти вірного друга | найти верного друга
+für den verspielten Kater ein Spielzeug kaufen | купити іграшку для грайливого кота | купить игрушку для игривого кота
+in der Hundeschule den Welpen erziehen | виховувати цуценя в школі для собак | воспитывать щенка в школе для собак
+sich einen Hund anschaffen | завести собаку | завести собаку
+unser Hund kann schon Pfote geben | наш собака вже вміє давати лапу | наша собака уже умеет давать лапу
+Hast du schon einmal eine Rede gehalten? | Тобі вже доводилося виступати з промовою? | Тебе уже приходилось выступать с речью?
+Milas Tante wohnt sehr weit weg, in Kanada. | Тітка Міли живе дуже далеко, у Канаді. | Тётя Милы живёт очень далеко, в Канаде.
+Paul versteht sich gut mit seinem Nachbarn. | Пауль добре ладнає зі своїм сусідом. | Пауль хорошо ладит со своим соседом.
+das Fest mit den Verwandten feiern | святкувати з родичами | праздновать с родственниками
+dem Opa herzlich gratulieren | щиро привітати дідуся | сердечно поздравить дедушку
+eine Einladung von der Tante bekommen | отримати запрошення від тітки | получить приглашение от тёти
+im Laden ein Geschenk für den Enkel kaufen | купити в крамниці подарунок для онука | купить в магазине подарок для внука
+mit dem Onkel im Garten grillen | смажити м'ясо з дядьком у саду | жарить мясо с дядей в саду
+mit der Oma Walzer tanzen | танцювати вальс із бабусею | танцевать вальс с бабушкой
+sich nach fünf Jahren endlich wiedersehen | нарешті побачитися знову через п'ять років | наконец увидеться снова через пять лет
+weit weg von den Großeltern wohnen | жити далеко від бабусі й дідуся | жить далеко от бабушки и дедушки
+Die Familie von unserem Lehrer stammt aus Süditalien. | Родина нашого вчителя походить із Південної Італії. | Семья нашего учителя родом из Южной Италии.
+Ist Herr Kaya mit der Bürgermeisterin verwandt? | Пан Кая — родич бургомістерки? | Господин Кая — родственник бургомистра?
+Unsere Chefin hat den Kontakt zu ihren Schulfreunden immer gepflegt. | Наша керівниця завжди підтримувала зв'язок зі шкільними друзями. | Наша начальница всегда поддерживала связь со школьными друзьями.
+den Kontakt zu alten Freunden pflegen | підтримувати зв'язок зі старими друзями | поддерживать связь со старыми друзьями
+den runden Geburtstag von Opa im Restaurant feiern | святкувати ювілей дідуся в ресторані | отмечать юбилей дедушки в ресторане
+der Großtante in Köln liebe Grüße ausrichten | передати вітання двоюрідній бабусі в Кельні | передать привет двоюродной бабушке в Кёльне
+drei Generationen wohnen unter einem Dach | три покоління живуть під одним дахом | три поколения живут под одной крышей
+mit Bleistift einen Stammbaum von der Großfamilie zeichnen | намалювати олівцем родинне дерево великої сім'ї | нарисовать карандашом родословное дерево большой семьи
+mit dem neuen Nachbarn nicht verwandt sein | не бути родичем нового сусіда | не быть родственником нового соседа
+vom Patenonkel ein Fahrrad geschenkt bekommen | отримати від хрещеного в подарунок велосипед | получить от крёстного в подарок велосипед
+Aber Jan bucht natürlich last minute. | Але Ян, звісно, бронює в останню мить. | Но Ян, конечно, бронирует в последний момент.
+Ihr habt ein neues Reiseziel: die Ostsee. | У вас нове місце для відпустки: Балтійське море. | У вас новое место для отпуска: Балтийское море.
+Im Januar hat mein Freund Jan immer Fernweh. | У січні мого друга Яна завжди тягне в далекі краї. | В январе моего друга Яна всегда тянет в дальние края.
+Kleine Pensionen und Geheimtipps findet man in keinem Katalog. | Маленьких пансіонів і таємних місць не знайдеш у жодному каталозі. | Маленьких пансионов и тайных мест не найдёшь ни в одном каталоге.
+Mein bester Freund und ich können uns nicht einigen. | Ми з моїм найкращим другом не можемо домовитися. | Мы с моим лучшим другом не можем договориться.
+Nach zwei Stunden hat sich meine Freundin für die Insel entschieden. | Через дві години моя подруга обрала острів. | Через два часа моя подруга выбрала остров.
+Frühstück und WLAN sind im Zimmerpreis inklusive | Сніданок і вайфай входять у ціну номера | Завтрак и вайфай входят в цену номера
+Ich habe die Kurtaxe schon gestern an der Rezeption bezahlt. | Курортний збір я ще вчора заплатив на рецепції. | Курортный сбор я ещё вчера заплатил на ресепшене.
+Pass und Geld in den Safe legen | покласти паспорт і гроші в сейф | положить паспорт и деньги в сейф
+die Schlüsselkarte beim Check-out an der Rezeption abgeben | здати ключ-картку на рецепції під час виїзду | сдать ключ-карту на ресепшене при выезде
+eine Reservierung kostenlos stornieren | безкоштовно скасувати бронювання | бесплатно отменить бронирование
+eine schöne Aussicht vom Balkon aus genießen | насолоджуватися гарним краєвидом з балкона | наслаждаться красивым видом с балкона
+einen Zuschlag für das Zustellbett zahlen müssen | мусити доплатити за додаткове ліжко | быть вынужденным доплатить за дополнительную кровать
+sich morgens vom Hotel wecken lassen | попросити готель розбудити вранці | попросить отель разбудить утром
+bei der Bescherung die Geschenke auspacken | розпаковувати подарунки на Святвечір | распаковывать подарки в сочельник
+das Christkind bringt den Kindern Geschenke | Христя-немовля приносить дітям подарунки | младенец Христос приносит детям подарки
+die Glocken an Heiligabend läuten | на Святвечір дзвонять дзвони | в сочельник звонят колокола
+die vierte Kerze am Adventskranz anzünden | запалити четверту свічку на адвентському вінку | зажечь четвёртую свечу на рождественском венке
+ein Stück Stollen zum Kaffee essen | з'їсти шматок штолена до кави | съесть кусок штоллена к кофе
+einen Böller draußen knallen lassen | підірвати надворі петарду | взорвать на улице петарду
+einen guten Vorsatz fürs neue Jahr haben | мати добрий намір на новий рік | иметь хорошее намерение на новый год
+es sich zu Hause gemütlich machen | затишно влаштуватися вдома | уютно устроиться дома
+Auf meinen Mitbewohner kann ich mich leider nicht verlassen. | На мого сусіда по квартирі, на жаль, не можна покластися. | На моего соседа по квартире, к сожалению, нельзя положиться.
+auch bei Problemen den Humor nicht verlieren | навіть у скруті не втрачати почуття гумору | даже в трудностях не терять чувство юмора
+egoistisch immer nur an sich selbst denken | егоїстично думати лише про себе | эгоистично думать только о себе
+ehrlich seine Fehler zugeben | чесно визнавати свої помилки | честно признавать свои ошибки
+ein chaotisches Zimmer endlich aufräumen | нарешті прибрати в захаращеній кімнаті | наконец убрать в захламлённой комнате
+eine unkomplizierte Lösung finden | знайти просте рішення | найти простое решение
+einen geselligen Abend mit Freunden verbringen | провести веселий вечір з друзями | провести весёлый вечер с друзьями
+ordentlich und zuverlässig seine Arbeit erledigen | виконувати свою роботу охайно й надійно | выполнять свою работу аккуратно и надёжно
+stur bei seiner Meinung bleiben | уперто стояти на своєму | упрямо стоять на своём
+Beim Basketball bindet meine Schwester ihre Haare zu einem Pferdeschwanz. | На баскетболі моя сестра збирає волосся у хвіст. | На баскетболе моя сестра собирает волосы в хвост.
+Eine echte Ausstrahlung sieht man nur auf echten Fotos. | Справжню харизму видно лише на справжніх фото. | Настоящую харизму видно только на настоящих фото.
+Ihr Haar ist von Natur aus glatt | Її волосся від природи пряме | Её волосы от природы прямые
+Im Winter hat mein Onkel vier Kilo zugenommen. | Узимку мій дядько набрав чотири кілограми. | Зимой мой дядя поправился на четыре килограмма.
+Mein Vater hat jetzt ein markanteres Gesicht als auf dem alten Foto. | Обличчя мого батька тепер виразніше, ніж на старому фото. | Лицо моего отца теперь выразительнее, чем на старом фото.
+Mein bester Freund sieht seinem Vater sehr ähnlich. | Мій найкращий друг дуже схожий на свого батька. | Мой лучший друг очень похож на своего отца.
+Warum bist du heute blasser als sonst? | Чому ти сьогодні блідіший, ніж зазвичай? | Почему ты сегодня бледнее, чем обычно?
+die Haare zu einem Pferdeschwanz binden | зібрати волосся у хвіст | собрать волосы в хвост
+durch Sport und gesundes Essen schlank bleiben | завдяки спорту й здоровій їжі залишатися струнким | благодаря спорту и здоровой еде оставаться стройным
+eine alte Schulfreundin nach zehn Jahren sofort erkennen | через десять років одразу впізнати шкільну подругу | через десять лет сразу узнать школьную подругу
+einen schweren Sack mit kräftigen Armen hochheben | підняти важкий мішок міцними руками | поднять тяжёлый мешок сильными руками
+mit seiner ruhigen Ausstrahlung sympathisch wirken | подобатися людям своєю спокійною вдачею | располагать к себе спокойным характером
+sich einen Bart wachsen lassen | відростити бороду | отрастить бороду
+vor dem Abschlussball eine neue Frisur ausprobieren | спробувати нову зачіску перед випускним балом | попробовать новую причёску перед выпускным балом
+Beim Abholen melde ich mich immer bei der Erzieherin ab. | Коли я забираю дитину, то завжди попереджаю виховательку. | Когда я забираю ребёнка, то всегда предупреждаю воспитательницу.
+Bitte bringen Sie nur Kinder in die Kita, die seit 24 Stunden fieberfrei sind. | Приводьте, будь ласка, до садка лише дітей, у яких 24 години немає температури. | Приводите, пожалуйста, в садик только детей, у которых 24 часа нет температуры.
+Die Eltern sollen eine Matschhose mitbringen. | Батьки мають принести непромокальні штани. | Родители должны принести непромокаемые штаны.
+Urlaub für die Eingewöhnung in der Krippe einplanen | запланувати відпустку на час звикання до ясел | запланировать отпуск на время привыкания к яслям
+das weinende Kind trösten | утішити дитину, що плаче | утешить плачущего ребёнка
+dem Kind den Schnuller aus dem Mund nehmen | вийняти в дитини соску з рота | вынуть у ребёнка соску изо рта
+die Abholzeit verpassen | прогавити час, коли треба забрати дитину | пропустить время, когда надо забрать ребёнка
+die Brotdose mit Obst füllen | наповнити ланчбокс фруктами | наполнить ланчбокс фруктами
+die Matschhose bei Regen anziehen | одягти непромокальні штани в дощ | надеть непромокаемые штаны в дождь
+die volle Windel wechseln | поміняти повний підгузок | сменить полный подгузник
+eine Burg im Sandkasten bauen | будувати замок у пісочниці | строить замок в песочнице
+Mathe als Lieblingsfach haben | мати математику улюбленим предметом | считать математику любимым предметом
+Nachhilfe bei einer Nachbarin nehmen | брати додаткові уроки в сусідки | брать дополнительные уроки у соседки
+Nächstes Jahr öffnet in unserem Viertel eine große städtische Ganztagsschule. | Наступного року в нашому районі відкриється велика міська школа повного дня. | В следующем году в нашем районе откроется большая городская школа полного дня.
+Tom hat an seiner alten Schule oft geschwänzt, aber jetzt kommt er jeden Tag. | У старій школі Том часто прогулював, а тепер приходить щодня. | В старой школе Том часто прогуливал, а теперь приходит каждый день.
+den Durchschnitt aller Noten ausrechnen | вирахувати середній бал з усіх оцінок | вычислить средний балл по всем оценкам
+ein Referat vor der Klasse halten | виступити з доповіддю перед класом | выступить с докладом перед классом
+nach der Grundschule aufs Gymnasium wechseln | після початкової школи перейти до гімназії | после начальной школы перейти в гимназию
+unter Leistungsdruck stehen | бути під тиском високих вимог | быть под давлением высоких требований
+Anspruch auf Geld haben | мати право на гроші | иметь право на деньги
+Ein älterer Herr erkundigt sich beim Schaffner nach dem nächsten Anschluss. | Літній пан питає провідника про найближчу пересадку. | Пожилой господин спрашивает проводника о ближайшей пересадке.
+den Grund für die Verspätung per Durchsage erklären | пояснити причину запізнення в оголошенні | объяснить причину опоздания в объявлении
+den Gutschein beim nächsten Kauf einlösen | використати купон під час наступної покупки | использовать купон при следующей покупке
+die Fahrkarte kostenlos stornieren | безкоштовно скасувати квиток | бесплатно отменить билет
+eine Entschädigung online beantragen | подати онлайн заяву на компенсацію | подать онлайн заявление на компенсацию
+wegen einer Störung voraussichtlich später ankommen | через збій прибути, імовірно, пізніше | из-за сбоя прибыть, вероятно, позже
+Milch und Zucker | молоко й цукор | молоко и сахар
+die Rechnung zahlen | сплатити рахунок | оплатить счёт
+ein Glas Wasser | склянка води | стакан воды
+eine Tasse Tee trinken | випити чашку чаю | выпить чашку чая
+Am Gate hat eine Mitarbeiterin den Namen meiner Schwester ausgerufen. | Біля виходу на посадку працівниця оголосила ім'я моєї сестри. | У выхода на посадку сотрудница объявила имя моей сестры.
+Am Gepäckband hebt mein Vater die schweren Koffer herunter. | Мій батько знімає важкі валізи з багажної стрічки. | Мой отец снимает тяжёлые чемоданы с багажной ленты.
+Die Sitzreihe zwölf ist noch ganz frei. | Дванадцятий ряд ще зовсім вільний. | Двенадцатый ряд ещё совсем свободен.
+Für den Anschlussflug müssen wir bis 14 Uhr am Gate sein. | На стикувальний рейс нам треба бути біля виходу до 14-ї години. | На стыковочный рейс нам нужно быть у выхода до 14 часов.
+Für zwei Kilo Übergepäck musste meine Cousine 30 Euro zahlen. | За два кілограми зайвої ваги моїй двоюрідній сестрі довелося заплатити 30 євро. | За два килограмма лишнего веса моей двоюродной сестре пришлось заплатить 30 евро.
+Haben Sie schon online eingecheckt? | Ви вже зареєструвалися онлайн? | Вы уже зарегистрировались онлайн?
+Im Handgepäck darf man keine Flüssigkeit über 100 Milliliter mitnehmen. | У ручну поклажу не можна брати рідину понад 100 мілілітрів. | В ручную кладь нельзя брать жидкость больше 100 миллилитров.
+Mein Bruder ist ganz schnell durch die Passkontrolle gegangen. | Мій брат дуже швидко пройшов паспортний контроль. | Мой брат очень быстро прошёл паспортный контроль.
+Mein Onkel fliegt mit einem Zwischenstopp in Island nach Kanada. | Мій дядько летить до Канади з пересадкою в Ісландії. | Мой дядя летит в Канаду с пересадкой в Исландии.
+Opa hat lange Beine, deshalb bucht er immer einen Gangplatz. | У дідуся довгі ноги, тому він завжди бронює місце біля проходу. | У дедушки длинные ноги, поэтому он всегда бронирует место у прохода.
+Seit gestern Abend habe ich die Bordkarte auf dem Handy. | З учорашнього вечора посадковий талон у мене в телефоні. | Со вчерашнего вечера посадочный талон у меня в телефоне.
+das Handgepäck auf dem Band durchleuchten | просвітити ручну поклажу на стрічці | просветить ручную кладь на ленте
+den großen Koffer am Schalter aufgeben | здати велику валізу на стійці | сдать большой чемодан на стойке
+einen Fensterplatz in der Sitzreihe 12 reservieren | забронювати місце біля вікна у 12-му ряду | забронировать место у окна в 12-м ряду
+für das Übergepäck extra bezahlen | доплатити за зайву вагу багажу | доплатить за лишний вес багажа
+genau 23 Kilo wiegen | важити рівно 23 кілограми | весить ровно 23 килограмма
+mit der Bordkarte am Gate boarden | пройти на посадку з посадковим талоном | пройти на посадку с посадочным талоном
+vor dem Abflug durch die Sicherheitskontrolle gehen | перед вильотом пройти контроль безпеки | перед вылетом пройти контроль безопасности
+das Guthaben aufladen | поповнити рахунок | пополнить счёт
+das Ladekabel in die Steckdose stecken | вставити зарядку в розетку | вставить зарядку в розетку
+den Flugmodus einschalten | увімкнути режим польоту | включить режим полёта
+die Grundgebühr jeden Monat zahlen | щомісяця платити абонплату | каждый месяц платить абонентскую плату
+die PIN eingeben | ввести PIN-код | ввести PIN-код
+einen kaputten Akku tauschen lassen | віддати замінити зламану батарею | отдать заменить сломанный аккумулятор
+mehr Datenvolumen nachbuchen | докупити більше інтернету | докупить больше интернета
+Sie blinkt nicht einmal. | Вона навіть не блимає. | Она даже не мигает.
+auf dem Bildschirm rot blinken | блимати на екрані червоним | мигать на экране красным
+das Kabel an den Laptop anschließen | під'єднати кабель до ноутбука | подключить кабель к ноутбуку
+das Signal per Repeater verbessern | покращити сигнал підсилювачем | улучшить сигнал усилителем
+den Router kurz neu starten | швидко перезавантажити роутер | быстро перезагрузить роутер
+den losen Stecker in die Steckdose stecken | вставити хитку вилку в розетку | вставить расшатанную вилку в розетку
+der Hotline eine Störung melden | повідомити на гарячу лінію про збій | сообщить на горячую линию о сбое
+ohne Strom gar nicht funktionieren | зовсім не працювати без струму | совсем не работать без тока
+sich mit Zugangsdaten einloggen | увійти зі своїми даними доступу | войти со своими данными доступа
+das Kabel in den Laptop stecken | вставити кабель у ноутбук | вставить кабель в ноутбук
+das Passwort ohne Fehler eingeben | ввести пароль без помилок | ввести пароль без ошибок
+dem Netzwerk zu Hause einen lustigen Namen geben | дати домашній мережі кумедну назву | дать домашней сети забавное название
+den Router einmal kurz neu starten | разок перезавантажити роутер | разок перезагрузить роутер
+die Datei unter einem neuen Namen speichern | зберегти файл під новою назвою | сохранить файл под новым названием
+einen Brief mit dem Drucker drucken | надрукувати лист на принтері | напечатать письмо на принтере
+sich mit dem WLAN verbinden | під'єднатися до вайфаю | подключиться к вайфаю
+dem frisch verlobten Paar herzlich gratulieren | щиро привітати щойно заручену пару | сердечно поздравить только что помолвленную пару
+einen Ring beim Juwelier aussuchen | вибрати обручку в ювеліра | выбрать кольцо у ювелира
+einen romantischen Antrag auf dem Balkon machen | романтично освідчитися на балконі | романтично сделать предложение на балконе
+im Sprachkurs nette Leute kennenlernen | познайомитися з приємними людьми на мовному курсі | познакомиться с приятными людьми на языковом курсе
+seine Gefühle offen zeigen | відкрито показувати свої почуття | открыто показывать свои чувства
+seit zwei Jahren zusammen sein | бути разом уже два роки | быть вместе уже два года
+sich in den neuen Nachbarn verlieben | закохатися в нового сусіда | влюбиться в нового соседа
+sich ohne Worte verstehen | розумітися без слів | понимать друг друга без слов
+den Ring am Finger tragen | носити обручку на пальці | носить кольцо на пальце
+einen romantischen Abend planen | планувати романтичний вечір | планировать романтический вечер
+ihrem Partner treu bleiben | зберігати вірність своєму партнерові | хранить верность своему партнёру
+im Formular »ledig« ankreuzen | поставити у формулярі позначку «неодружений» | отметить в анкете «не в браке»
+mit einer Ärztin verheiratet sein | бути одруженим з лікаркою | быть женатым на враче
+nach zwei Monaten ein Paar werden | через два місяці стати парою | через два месяца стать парой
+seinem Schatz einen Kuss geben | поцілувати свого коханого | поцеловать своего любимого
+sich auf den ersten Blick verlieben | закохатися з першого погляду | влюбиться с первого взгляда
+den Ring im Schwimmbad verlieren | загубити обручку в басейні | потерять кольцо в бассейне
+die Freundin auf einer langen Reise sehr vermissen | дуже скучати за подругою в довгій подорожі | очень скучать по подруге в долгой поездке
+ein romantisches Lied für sie singen | заспівати для неї романтичну пісню | спеть для неё романтическую песню
+eine neue Beziehung langsam anfangen | повільно починати нові стосунки | медленно начинать новые отношения
+einem verlobten Paar gratulieren | привітати заручену пару | поздравить помолвленную пару
+mein geschiedener Kollege will wieder heiraten | мій розлучений колега знову хоче одружитися | мой разведённый коллега снова хочет жениться
+mit vierzig noch ledig sein | у сорок років бути ще неодруженим | в сорок лет быть ещё холостым
+seiner Freundin einen Kuss zum Abschied geben | поцілувати свою дівчину на прощання | поцеловать свою девушку на прощание
+Auf die Braut würden wir gern alle anstoßen. | За наречену ми всі залюбки підняли б келихи. | За невесту мы все с радостью подняли бы бокалы.
+Geld in den Umschlag stecken | покласти гроші в конверт | положить деньги в конверт
+Heute heiratet meine Trainerin Nina, und ich habe mich schick gemacht. | Сьогодні виходить заміж моя тренерка Ніна, і я гарно вдягнувся. | Сегодня выходит замуж моя тренер Нина, и я нарядился.
+auf dem Standesamt heiraten | одружитися в РАЦСі | пожениться в загсе
+der Braut einen Blumenstrauß schenken | подарувати нареченій букет квітів | подарить невесте букет цветов
+eine Glückwunschkarte schreiben | написати вітальну листівку | написать поздравительную открытку
+im Laden ein elegantes Kleid anprobieren | приміряти в крамниці елегантну сукню | примерить в магазине элегантное платье
+mit Sekt auf das Paar anstoßen | випити ігристого за молодят | выпить игристого за молодожёнов
+zur Feier einen dunklen Anzug tragen | бути на святі в темному костюмі | быть на празднике в тёмном костюме
+zur Hochzeit am Samstag zusagen | підтвердити, що прийдеш на весілля в суботу | подтвердить, что придёшь на свадьбу в субботу
+Bei der Hochzeit möchte ich eine kurze Rede halten. | На весіллі я хочу виголосити коротку промову. | На свадьбе я хочу произнести короткую речь.
+Geld in einen Umschlag stecken | покласти гроші в конверт | положить деньги в конверт
+die Torte anschneiden | розрізати торт | разрезать торт
+eine Glückwunschkarte unterschreiben | підписати вітальну листівку | подписать поздравительную открытку
+für die Hochzeit zusagen | погодитися прийти на весілля | согласиться прийти на свадьбу
+im Anzug ganz feierlich aussehen | мати в костюмі дуже святковий вигляд | выглядеть в костюме очень празднично
+im Standesamt heiraten | одружитися в РАЦСі | пожениться в загсе
+Gut, und ich halte eine Rede! | Добре, а я виголошу промову! | Хорошо, а я произнесу речь!
+Opa würde sich gern für die Gäste schick machen. | Дідусь хотів би гарно вдягтися для гостей. | Дедушка хотел бы нарядиться для гостей.
+der Braut eine Torte backen | спекти нареченій торт | испечь невесте торт
+die Glückwunschkarte unterschreiben | підписати вітальну листівку | подписать поздравительную открытку
+eine feierliche Rede halten | виголосити урочисту промову | произнести торжественную речь
+einen dunklen Anzug anziehen | одягти темний костюм | надеть тёмный костюм
+im Standesamt die Ringe tauschen | обмінятися обручками в РАЦСі | обменяться кольцами в загсе
+Gestern sind wir am Nachmittag auf dem Campingplatz angekommen. | Учора вдень ми приїхали в кемпінг. | Вчера днём мы приехали в кемпинг.
+auf dem Campingplatz übernachten | ночувати в кемпінгу | ночевать в кемпинге
+das Zelt schnell aufbauen | швидко поставити намет | быстро поставить палатку
+den Müll richtig trennen | правильно сортувати сміття | правильно сортировать мусор
+den Schlüssel aus dem Schlüsselkasten nehmen | узяти ключ зі скриньки для ключів | взять ключ из ящика для ключей
+den Vermieter kurz anrufen | швидко зателефонувати орендодавцеві | быстро позвонить арендодателю
+die Endreinigung extra bezahlen | окремо заплатити за прибирання після виїзду | отдельно заплатить за уборку после выезда
+die Taschenlampe anmachen | увімкнути ліхтарик | включить фонарик
+eine Ferienwohnung für eine Woche buchen | забронювати квартиру для відпустки на тиждень | забронировать квартиру для отпуска на неделю
+den Code am Schlüsselkasten eingeben | ввести код на скриньці для ключів | ввести код на ящике для ключей
+den Müll trennen | сортувати сміття | сортировать мусор
+den Wohnwagen an den Stromanschluss anschließen | під'єднати автодім до електрики | подключить автодом к электричеству
+die Endreinigung selbst machen | самому прибрати перед виїздом | самому убраться перед выездом
+eine Ferienwohnung für drei Nächte mieten | зняти квартиру для відпустки на три ночі | снять квартиру для отпуска на три ночи
+im Zelt auf der Wiese übernachten | ночувати в наметі на лузі | ночевать в палатке на лугу
+sich an die Hausregeln halten | дотримуватися правил будинку | соблюдать правила дома
+Kinder unter sechs Jahren zahlen keinen Eintritt | Діти до шести років не платять за вхід | Дети до шести лет не платят за вход
+Opa hat sich gestern einen Film über Wien angesehen. | Дідусь учора подивився фільм про Відень. | Дедушка вчера посмотрел фильм о Вене.
+Tickets für die Ausstellung online buchen | забронювати онлайн квитки на виставку | забронировать онлайн билеты на выставку
+an einem Rundgang durch die Altstadt teilnehmen | узяти участь у прогулянці старим містом | принять участие в прогулке по старому городу
+das Schloss mit einer Führung besichtigen | оглянути замок з екскурсією | осмотреть замок с экскурсией
+den Dom vom Turm aus fotografieren | сфотографувати собор з вежі | сфотографировать собор с башни
+sich im Rathaus alte Stadtpläne ansehen | роздивлятися в ратуші старі карти міста | рассматривать в ратуше старые карты города
+Karten für die Ausstellung online buchen | забронювати онлайн квитки на виставку | забронировать онлайн билеты на выставку
+Opa hat sich gestern alte Fotos von unserer Stadt angesehen. | Дідусь учора роздивлявся старі фото нашого міста. | Дедушка вчера рассматривал старые фото нашего города.
+an einer Führung mit der ganzen Gruppe teilnehmen | піти на екскурсію всією групою | пойти на экскурсию всей группой
+das Schloss von innen besichtigen | оглянути замок зсередини | осмотреть замок изнутри
+die Sehenswürdigkeiten der Altstadt vom Turm aus fotografieren | фотографувати з вежі пам'ятки старого міста | фотографировать с башни достопримечательности старого города
+die Öffnungszeiten am Eingang lesen | прочитати на вході години роботи | прочитать на входе часы работы
+eine Ermäßigung mit dem Studentenausweis bekommen | отримати знижку за студентським квитком | получить скидку по студенческому билету
+in der Schlange eine halbe Stunde stehen | простояти в черзі пів години | простоять в очереди полчаса
+Bei wem soll ich mich melden? | До кого мені звернутися? | К кому мне обратиться?
+Habt ihr euch schon um die Geschenke gekümmert? | Ви вже подбали про подарунки? | Вы уже позаботились о подарках?
+den Schreibtisch am Fenster mit einer Kollegin teilen | ділити з колегою стіл біля вікна | делить с коллегой стол у окна
+den neuen Ausweis am Empfang abholen | забрати на рецепції нову перепустку | забрать на ресепшене новый пропуск
+die Mittagspause in der Kantine verbringen | провести обідню перерву в їдальні | провести обеденный перерыв в столовой
+durch das Großraumbüro einen Rundgang machen | пройтися відкритим офісом | пройтись по открытому офису
+in der Teeküche Tee kochen | заварити чай на офісній кухні | заварить чай на офисной кухне
+sich dem neuen Team vorstellen | познайомитися з новою командою | представиться новой команде
+sich mit allen Kollegen duzen | бути на «ти» з усіма колегами | быть на «ты» со всеми коллегами
+Der neue Kollege soll sich um neun bei Frau Kern melden. | Новий колега має о дев'ятій підійти до пані Керн. | Новый коллега должен в девять подойти к госпоже Керн.
+Die Frau vom Sekretariat ist nicht da. | Жінки із секретаріату немає на місці. | Женщины из секретариата нет на месте.
+Tassen in der Teeküche spülen | мити чашки на офісній кухні | мыть чашки на офисной кухне
+am Empfang den Ausweis bekommen | отримати перепустку на рецепції | получить пропуск на ресепшене
+am ersten Arbeitstag zu spät kommen | запізнитися першого робочого дня | опоздать в первый рабочий день
+das Team im Großraumbüro kennenlernen | познайомитися з командою у відкритому офісі | познакомиться с командой в открытом офисе
+einen kleinen Rundgang machen | зробити невеликий обхід | сделать небольшой обход
+freundlich um Hilfe bitten | ввічливо попросити про допомогу | вежливо попросить о помощи
+in der Mittagspause spazieren gehen | піти гуляти в обідню перерву | пойти гулять в обеденный перерыв
+mittags in der Kantine essen | опівдні їсти в їдальні | в полдень есть в столовой
+Am Mittwoch habe ich ihn nach dem neuen Zugang zum WLAN gefragt. | У середу я питав його про новий доступ до вайфаю. | В среду я спрашивал его о новом доступе к вайфаю.
+Das Betriebsklima, das wir hier haben, finde ich echt super. | Атмосфера в колективі в нас, як на мене, просто супер. | Атмосфера в коллективе у нас, по-моему, просто супер.
+Das Team ist nicht nur kollegial, sondern auch sehr hilfsbereit. | Команда не лише дружна, а й дуже готова допомогти. | Команда не только дружная, но и очень отзывчивая.
+Um zehn war dann die Einführung für alle Neuen. | О десятій був вступний інструктаж для всіх новеньких. | В десять был вводный инструктаж для всех новеньких.
+Wir melden uns morgen bei der Personalabteilung. | Ми завтра звернемося до відділу кадрів. | Мы завтра обратимся в отдел кадров.
+an der Einführung für neue Mitarbeiter teilnehmen | узяти участь в інструктажі для нових працівників | принять участие в инструктаже для новых сотрудников
+bei der IT einen Zugang zum Computer beantragen | подати запит в IT на доступ до комп'ютера | подать запрос в IT на доступ к компьютеру
+den Vorgesetzten nicht siezen, sondern duzen | звертатися до керівника не на «ви», а на «ти» | обращаться к начальнику не на «вы», а на «ты»
+in der Teeküche frischen Kaffee kochen | зварити на офісній кухні свіжу каву | сварить на офисной кухне свежий кофе
+mit Kuchen seinen Einstand geben | відзначити з колегами перший день на роботі пирогом | отметить с коллегами начало работы пирогом
+sich mit einem Plan im neuen Gebäude zurechtfinden | зорієнтуватися в новій будівлі за планом | сориентироваться в новом здании по плану
+Die Hausratversicherung deckt auch Schäden durch Wasser ab. | Страхування домашнього майна покриває й шкоду від води. | Страховка домашнего имущества покрывает и ущерб от воды.
+Für den Sportverein brauche ich eine Bescheinigung – muss ich sie per Post schicken? | Для спортивного клубу мені потрібна довідка: надіслати її поштою? | Для спортивного клуба мне нужна справка: отправить её почтой?
+Ich bin froh, dass mein Bruder familienversichert bleiben kann. | Я радію, що мій брат може лишитися в сімейній страховці. | Я рад, что мой брат может остаться в семейной страховке.
+Mitglied in einer Krankenkasse werden | стати клієнтом лікарняної каси | стать клиентом больничной кассы
+Seit Oktober mache ich beim Bonusprogramm meiner Krankenkasse mit. | З жовтня я беру участь у бонусній програмі моєї лікарняної каси. | С октября я участвую в бонусной программе моей больничной кассы.
+Vor dem Vertrag will sich mein Bruder beraten lassen. | Перед договором мій брат хоче отримати консультацію. | Перед договором мой брат хочет получить консультацию.
+das Geld für die Brille erstatten | відшкодувати гроші за окуляри | возместить деньги за очки
+den monatlichen Beitrag senken | зменшити щомісячний внесок | снизить ежемесячный взнос
+eine Zusatzversicherung abschließen | оформити додаткову страховку | оформить дополнительную страховку
+einen Antrag auf Zahnersatz stellen | подати заяву на протезування зубів | подать заявление на протезирование зубов
+einen Einbruch bei der Hausratversicherung melden | повідомити страховій про крадіжку зі зломом | сообщить в страховую о краже со взломом
+gesetzlich versichert sein | мати державну страховку | иметь государственную страховку
+Legen Sie Ihre Gesundheitskarte bitte hier auf das Gerät. | Покладіть, будь ласка, картку страхування сюди, на пристрій. | Положите, пожалуйста, карту страхования сюда, на прибор.
+den alten Vertrag kündigen | розірвати старий договір | расторгнуть старый договор
+der Beitrag ist sehr hoch | внесок дуже високий | взнос очень высокий
+die Gesundheitskarte zeigen | показати картку страхування | показать карту страхования
+die Kosten beim Arzt übernehmen | покрити витрати на лікаря | покрыть расходы на врача
+eine neue Haftpflichtversicherung abschließen | оформити нову страховку відповідальності | оформить новую страховку ответственности
+einen Schaden online melden | повідомити про збиток онлайн | сообщить об ущербе онлайн
+gesetzlich oder privat versichert sein | мати державну або приватну страховку | иметь государственную или частную страховку
+zwei Krankenkassen vergleichen | порівняти дві лікарняні каси | сравнить две больничные кассы
+Karten im Vorverkauf besorgen | роздобути квитки в попередньому продажу | достать билеты в предварительной продаже
+die Jacke an der Garderobe abgeben | здати куртку в гардероб | сдать куртку в гардероб
+eine Band auf der Bühne live erleben | побачити гурт на сцені наживо | увидеть группу на сцене вживую
+einen synchronisierten Film ohne Untertitel verstehen | розуміти дубльований фільм без субтитрів | понимать дублированный фильм без субтитров
+lieber im Rang als im Parkett sitzen | радше сидіти на балконі, ніж у партері | лучше сидеть на балконе, чем в партере
+sich an der Abendkasse anstellen | стати в чергу до вечірньої каси | встать в очередь в вечернюю кассу
+von der Vorstellung begeistert sein | бути в захваті від вистави | быть в восторге от спектакля
+vor dem Einlass lange warten | довго чекати перед входом | долго ждать перед входом
+am Telefon zwei Karten reservieren | замовити по телефону два квитки | заказать по телефону два билета
+auf einer großen Bühne auftreten | виступати на великій сцені | выступать на большой сцене
+den Schirm zur Garderobe bringen | віднести парасольку в гардероб | отнести зонт в гардероб
+ein Stück langweilig finden | вважати виставу нудною | считать спектакль скучным
+gern in der ersten Reihe sitzen | любити сидіти в першому ряду | любить сидеть в первом ряду
+nach dem Musical laut klatschen | гучно аплодувати після мюзиклу | громко хлопать после мюзикла
+das Buch mit Brille lesen | читати книжку в окулярах | читать книгу в очках
+die Flasche Wasser | пляшка води | бутылка воды
+suchen und finden | шукати й знаходити | искать и находить
+Ich habe sie bestimmt im Büro liegen lassen. | Я їх точно забув в офісі. | Я их точно забыл в офисе.
+Im Café gibt es keine Becher aus Plastik. | У кафе немає пластикових стаканчиків. | В кафе нет пластиковых стаканчиков.
+ein Buch mit Brille lesen | читати книжку в окулярах | читать книгу в очках
+eine Flasche Wasser | пляшка води | бутылка воды
+die Farbe Rot | червоний колір | красный цвет
+ein Schlüssel für die Wohnung | ключ від квартири | ключ от квартиры
+eine Tasche für Bücher | сумка для книжок | сумка для книг
+Also, das analytische Denken haben Sie schon. | Отже, аналітичне мислення у вас уже є. | Значит, аналитическое мышление у вас уже есть.
+Die Geschäftsanalyse hat gezeigt: Der Prozess dauert zu lange. | Бізнес-аналіз показав: процес триває задовго. | Бизнес-анализ показал: процесс длится слишком долго.
+Für die Stelle ist analytisches Denken gefragt | Для цієї посади потрібне аналітичне мислення | Для этой должности нужно аналитическое мышление
+Herr Brandt hat langjährige Erfahrung im Recruiting. | Пан Брандт має багаторічний досвід у підборі персоналу. | У господина Брандта многолетний опыт в подборе персонала.
+Ich mache eine Weiterbildung, um meine langjährige Berufserfahrung mit Python und SQL zu verbinden. | Я підвищую кваліфікацію, щоб поєднати багаторічний досвід роботи з Python і SQL. | Я повышаю квалификацию, чтобы соединить многолетний опыт работы с Python и SQL.
+Ihre Branchenkenntnisse helfen uns sehr. | Ваше знання галузі дуже нам допомагає. | Ваше знание отрасли очень нам помогает.
+Vor zwei Jahren hat Lena ihren Hochschulabschluss bekommen. | Два роки тому Лена здобула вищу освіту. | Два года назад Лена получила высшее образование.
+auf die Stellenausschreibung aufmerksam werden | звернути увагу на вакансію | обратить внимание на вакансию
+die eigenen Fähigkeiten einbringen | застосувати власні здібності | применить собственные способности
+eine Mathematikerin mit Hochschulabschluss | математикиня з вищою освітою | математик с высшим образованием
+eine Weiterbildung im Bereich Data Analytics | підвищення кваліфікації у сфері аналітики даних | повышение квалификации в области аналитики данных
+langjährige Berufserfahrung | багаторічний досвід роботи | многолетний опыт работы
+mathematische Kenntnisse mit Python verbinden | поєднати знання математики з Python | соединить знания математики с Python
+moderne Technologien | сучасні технології | современные технологии
+Für Kundendaten gibt es bei uns strenge Richtlinien. | Щодо даних клієнтів у нас суворі правила. | Насчёт данных клиентов у нас строгие правила.
+Für ein Interview ist gute Vorbereitung wichtig: Ich lese die Stellenausschreibung zweimal. | Для співбесіди важлива добра підготовка: я двічі читаю вакансію. | Для собеседования важна хорошая подготовка: я дважды читаю вакансию.
+Ich habe Unterlagen zu Sozialleistungen geprüft und bearbeitet. | Я перевіряв і опрацьовував документи щодо соціальних виплат. | Я проверял и обрабатывал документы по социальным выплатам.
+Ich habe Veranstaltungen für Mitarbeiter eigenständig vorbereitet und organisiert. | Я самостійно готував і організовував заходи для працівників. | Я самостоятельно готовил и организовывал мероприятия для сотрудников.
+Ich habe die Organisation des Sommerfests übernommen. | Я взяв на себе організацію літнього свята. | Я взял на себя организацию летнего праздника.
+Ich hatte viel Unterstützung von den Kollegen. | Колеги мене дуже підтримували. | Коллеги меня очень поддерживали.
+Wir wählen die Bewerber nach drei Kriterien aus. | Ми відбираємо кандидатів за трьома критеріями. | Мы отбираем кандидатов по трём критериям.
+Daten fürs Dashboard aufbereiten | підготувати дані для дашборда | подготовить данные для дашборда
+Für die Automatisierung gibt es doch Python! | Для автоматизації ж є Python! | Для автоматизации же есть Python!
+Immerhin wurde es in der Gesamtpräsentation gezeigt. | Принаймні його показали в загальній презентації. | По крайней мере, его показали в общей презентации.
+Kennzahlen ins Dashboard aufnehmen | додати показники в дашборд | добавить показатели в дашборд
+als Grundlage dienen | слугувати основою | служить основой
+beim Fachbereich nachfragen | уточнити у профільному відділі | уточнить в профильном отделе
+das Quartal abschließen | закрити квартал | закрыть квартал
+eine Gesamtpräsentation halten | провести загальну презентацію | провести общую презентацию
+eine Strategie umsetzen | втілити стратегію | воплотить стратегию
+über die Umsetzung berichten | розповісти про впровадження | рассказать о внедрении
+Gestern hat meine Freundin die letzte Folge der ersten Staffel gesehen. | Учора моя подруга подивилася останню серію першого сезону. | Вчера моя подруга посмотрела последнюю серию первого сезона.
+Wenn im Fernsehen nichts läuft, schaue ich die Serie weiter. | Коли по телевізору нічого немає, я дивлюся серіал далі. | Когда по телевизору ничего нет, я смотрю сериал дальше.
+Wenn man den Streamingdienst kündigt, sind die Profile weg. | Якщо скасувати підписку на стримінг, профілі зникнуть. | Если отменить подписку на стриминг, профили исчезнут.
+abends durch alle Sender zappen | увечері клацати всі канали | вечером щёлкать все каналы
+das Abo noch im Probemonat kündigen | скасувати підписку ще в пробний місяць | отменить подписку ещё в пробный месяц
+das Spiel heute Abend auf Festplatte aufnehmen | записати сьогоднішній матч на диск | записать сегодняшний матч на диск
+die Batterien der Fernbedienung wechseln | поміняти батарейки в пульті | поменять батарейки в пульте
+die lange Werbung überspringen | пропустити довгу рекламу | пропустить длинную рекламу
+die verpasste Folge in der Mediathek nachschauen | додивитися пропущену серію в медіатеці | досмотреть пропущенную серию в медиатеке
+einen neuen Streamingdienst ausprobieren | спробувати новий стримінговий сервіс | попробовать новый стриминговый сервис
+für jedes Kind ein eigenes Profil anlegen | створити кожній дитині власний профіль | создать каждому ребёнку собственный профиль
+Emre ist ein sehr rücksichtsvoller Mitbewohner: Nachts hört er Musik nur mit Kopfhörern. | Емре — дуже уважний сусід: уночі він слухає музику лише в навушниках. | Эмре — очень внимательный сосед: ночью он слушает музыку только в наушниках.
+Ole hat sich lange über die leere Klopapierrolle geärgert. | Оле довго злився через порожній рулон туалетного паперу. | Оле долго злился из-за пустого рулона туалетной бумаги.
+Die Nachbarin hat sich über den Lärm von unten beschwert. | Сусідка поскаржилася на шум знизу. | Соседка пожаловалась на шум снизу.
+Meine Schwester hat den Nachbarn schon Bescheid gesagt. | Моя сестра вже попередила сусідів. | Моя сестра уже предупредила соседей.
+dem Hausmeister rechtzeitig Bescheid sagen | вчасно повідомити двірника | вовремя сообщить дворнику
+die Musik um 22 Uhr runterdrehen | о 22-й годині зробити музику тихіше | в 22 часа сделать музыку тише
+die Nachbarin mit dem Baby nicht stören | не турбувати сусідку з немовлям | не беспокоить соседку с младенцем
+die Ruhezeiten im Haus einhalten | дотримуватися години тиші в будинку | соблюдать часы тишины в доме
+einen Zettel für die Nachbarn schreiben | написати записку сусідам | написать записку соседям
+für das Regal in die Wand bohren | просвердлити стіну для полиці | просверлить стену для полки
+in der Hausordnung stehen | бути записаним у правилах будинку | быть записанным в правилах дома
+mittags keinen Lärm machen | опівдні не шуміти | в полдень не шуметь
+Dabei halte ich mich immer an die Hausordnung. | При цьому я завжди дотримуюся правил будинку. | При этом я всегда соблюдаю правила дома.
+Ich habe eine Abmahnung bekommen. | Я отримав письмове попередження. | Я получил письменное предупреждение.
+Zwischen 13 und 15 Uhr darfst du die Bohrmaschine nicht benutzen. | З 13-ї до 15-ї не можна користуватися дрилем. | С 13 до 15 часов нельзя пользоваться дрелью.
+an der Tür der Nachbarin klingeln | подзвонити у двері сусідки | позвонить в дверь соседки
+auf die Nachbarn Rücksicht nehmen | зважати на сусідів | считаться с соседями
+den Kinderwagen im Fahrradkeller abstellen | поставити візочок у велосипедній | поставить коляску в велосипедной
+die Musik auf Zimmerlautstärke runterdrehen | зробити музику тихою | сделать музыку негромкой
+eine Abmahnung von der Hausverwaltung bekommen | отримати попередження від управителя будинку | получить предупреждение от управляющей домом
+einen neuen Aushang im Flur aufhängen | повісити в під'їзді нове оголошення | повесить в подъезде новое объявление
+Er ist selbst gemacht und schmeckt super. | Він домашній і дуже смачний. | Он домашний и очень вкусный.
+Marmelade nach Omas Rezept selbst machen | самому варити варення за бабусиним рецептом | самому варить варенье по бабушкиному рецепту
+Nudeln und Reis unverpackt in eigene Gläser füllen | насипати макарони й рис без упаковки у власні банки | насыпать макароны и рис без упаковки в свои банки
+am Stand kann man nur bar zahlen | біля прилавка можна заплатити лише готівкою | у прилавка можно заплатить только наличными
+dem Bauern auf dem Feld helfen | допомагати фермерові в полі | помогать фермеру в поле
+ein Stück Käse vor dem Kauf probieren | скуштувати шматочок сиру перед купівлею | попробовать кусочек сыра перед покупкой
+frische Eier direkt vom Bauernhof holen | узяти свіжі яйця просто на фермі | взять свежие яйца прямо на ферме
+keine Tüte, sondern den eigenen Korb benutzen | брати не пакет, а власний кошик | брать не пакет, а собственную корзину
+samstags auf den Wochenmarkt gehen | щосуботи ходити на ринок | по субботам ходить на рынок
+das Geschirr nach dem Essen spülen | мити посуд після їжі | мыть посуду после еды
+dem Verkäufer fünf Euro anbieten | запропонувати продавцеві п'ять євро | предложить продавцу пять евро
+einen Stand auf dem Flohmarkt aufbauen | поставити ятку на блошиному ринку | поставить прилавок на блошином рынке
+genug Kleingeld dabeihaben | мати при собі досить дрібних грошей | иметь при себе достаточно мелочи
+mit dem Preis runtergehen | скинути ціну | сбросить цену
+so ein tolles Schnäppchen sofort kaufen | одразу купити таку вигідну річ | сразу купить такую выгодную вещь
+um jeden Euro handeln | торгуватися за кожен євро | торговаться за каждый евро
+Für wie viel würden Sie mir dieses Einzelstück geben? | За скільки ви віддали б мені цю єдину у своєму роді річ? | За сколько вы отдали бы мне эту единственную в своём роде вещь?
+Sachen für die Kiste aussortieren | відібрати речі для коробки | отобрать вещи для коробки
+Und wenn Sie mit dem Preis ein bisschen runtergehen? | А якщо ви трохи скинете ціну? | А если вы немного сбросите цену?
+Was für ein toller Stand, hier kann ich stundenlang stöbern! | Яка чудова ятка, тут можна годинами ритися! | Какой чудесный прилавок, тут можно часами копаться!
+am Stand den Klapptisch aufbauen | розкласти складаний стіл біля ятки | разложить складной стол у прилавка
+das Radio vorher kurz ausprobieren | спершу швидко перевірити радіо | сначала быстро проверить радио
+den Kratzer erst daheim entdecken | помітити подряпину аж удома | заметить царапину только дома
+ein echtes Schnäppchen machen | зробити справді вигідну покупку | сделать действительно выгодную покупку
+um den Preis handeln | торгуватися за ціну | торговаться о цене
+Bei Familie Wagner ist wieder eine Sicherung rausgeflogen. | У родини Вагнерів знову вибило пробки. | У семьи Вагнер опять выбило пробки.
+Gib bitte dem Hausmeister Bescheid, dass die Klingel nicht geht. | Скажи, будь ласка, двірникові, що дзвінок не працює. | Скажи, пожалуйста, дворнику, что звонок не работает.
+dem Hausmeister rechtzeitig Bescheid geben | вчасно попередити двірника | вовремя предупредить дворника
+die Heizung ein bisschen höher drehen | трохи додати опалення | немного прибавить отопление
+die Miete an den Vermieter überweisen | переказати орендодавцеві плату за квартиру | перевести арендодателю плату за квартиру
+ganz dringend Hilfe brauchen | терміново потребувати допомоги | срочно нуждаться в помощи
+heute Abend auf einen Kaffee vorbeikommen | зайти сьогодні ввечері на каву | зайти сегодня вечером на кофе
+kurz unter dem Waschbecken nachsehen | швидко глянути під раковиною | быстро посмотреть под раковиной
+mit dem Handwerker einen Termin ausmachen | домовитися з майстром про час | договориться с мастером о времени
+Der Bademeister passt im Wasser auf die Kinder auf. | Рятувальник у басейні стежить за дітьми у воді. | Спасатель в бассейне следит за детьми в воде.
+Im Sportgeschäft gibt es Badehosen in allen Größen. | У спортивній крамниці є плавки всіх розмірів. | В спортивном магазине есть плавки всех размеров.
+Nach dem Regen sind alle Liegen im Freibad nass. | Після дощу всі шезлонги в басейні мокрі. | После дождя все шезлонги в бассейне мокрые.
+den Spind in der Umkleide abschließen | замкнути шафку в роздягальні | запереть шкафчик в раздевалке
+eine Tageskarte an der Kasse kaufen | купити на касі квиток на день | купить на кассе билет на день
+mittags unter dem Baum im Schatten liegen | опівдні лежати в затінку під деревом | в полдень лежать в тени под деревом
+sich an heißen Tagen im See abkühlen | у спекотні дні охолоджуватися в озері | в жаркие дни охлаждаться в озере
+sich in der Sonne gut mit Sonnencreme eincremen | добре намазатися кремом на сонці | хорошо намазаться кремом на солнце
+sich nach dem Schwimmen mit dem Handtuch abtrocknen | після плавання витертися рушником | после плавания вытереться полотенцем
+Ostereier im Gras suchen | шукати в траві великодні яйця | искать в траве пасхальные яйца
+am Feiertag geschlossen haben | бути зачиненим у свято | быть закрытым в праздник
+den Umzug im Fernsehen anschauen | дивитися ходу по телевізору | смотреть шествие по телевизору
+die Eier ganz bunt bemalen | яскраво розмалювати яйця | ярко раскрасить яйца
+eine Fahne ans Fenster hängen | повісити прапор на вікно | повесить флаг на окно
+eine lange Geschichte erzählen | розповісти довгу історію | рассказать длинную историю
+im Kostüm auf der Straße tanzen | танцювати на вулиці в костюмі | танцевать на улице в костюме
+sich als Osterhase verkleiden | перевдягтися великоднім зайцем | нарядиться пасхальным зайцем
+zum Geburtstag gratulieren | привітати з днем народження | поздравить с днём рождения
+Ich bin im Mai geboren | Мій день народження в травні | Мой день рождения в мае
+am Feiertag sind die Läden zu | у свято крамниці зачинені | в праздник магазины закрыты
+das Datum im Kalender markieren | позначити дату в календарі | отметить дату в календаре
+der Nachbarin zum Geburtstag gratulieren | привітати сусідку з днем народження | поздравить соседку с днём рождения
+eine Torte backen | спекти торт | испечь торт
+im Sommer im See baden | улітку купатися в озері | летом купаться в озере
+zwölf Monate sind ein Jahr | дванадцять місяців — це рік | двенадцать месяцев — это год
+Ende Mai Geburtstag haben | мати день народження наприкінці травня | отмечать день рождения в конце мая
+herzlich gratulieren | щиро привітати | сердечно поздравить
+Sie ist in Rente und hat morgens Zeit. | Вона на пенсії, і вранці в неї є час. | Она на пенсии, и утром у неё есть время.
+am Wochenende lange und in Ruhe frühstücken | на вихідних довго й спокійно снідати | на выходных долго и спокойно завтракать
+den Haushalt machen | поратися по дому | заниматься домашними делами
+die Kinder um sieben Uhr wecken | будити дітей о сьомій годині | будить детей в семь часов
+nach dem Feierabend vor dem Fernseher einschlafen | після роботи заснути перед телевізором | после работы заснуть перед телевизором
+seit zwei Jahren in Rente sein | бути два роки на пенсії | быть два года на пенсии
+sich morgens vor der Arbeit beeilen | уранці поспішати перед роботою | утром спешить перед работой
+sich um die Enkel kümmern | доглядати онуків | присматривать за внуками
+um halb acht von zu Hause losgehen | о пів на восьму вийти з дому | в половине восьмого выйти из дома
+70 Quadratmeter groß sein | мати площу 70 квадратних метрів | иметь площадь 70 квадратных метров
+den Vermieter sofort anrufen | одразу зателефонувати орендодавцеві | сразу позвонить арендодателю
+die Nebenkosten für Heizung und Wasser bezahlen | платити за опалення й воду | платить за отопление и воду
+die Warmmiete ist höher als die Kaltmiete | тепла оренда вища за холодну | тёплая аренда выше холодной
+eine Anzeige in der Zeitung lesen | прочитати оголошення в газеті | прочитать объявление в газете
+eine Einbauküche mit Herd und Kühlschrank | вбудована кухня з плитою й холодильником | встроенная кухня с плитой и холодильником
+eine ruhige Lage mit wenig Verkehr | тихе місце, де мало машин | тихое место, где мало машин
+im Erdgeschoss keinen Aufzug brauchen | на першому поверсі не потребувати ліфта | на первом этаже не нуждаться в лифте
+Am Samstag müssen sich alle an der Kasse lange anstellen. | У суботу всім доводиться довго стояти в черзі на касу. | В субботу всем приходится долго стоять в очереди на кассу.
+Danach hat sie im Frischmarkt zwei Dosen Tomaten genommen. | Потім вона взяла у «Фришмаркті» дві банки помідорів. | Потом она взяла во «Фришмаркте» две банки помидоров.
+Leider war sie zu eng. | На жаль, вона була затісна. | К сожалению, она была тесна.
+Die Ärztin hat seinen Blutdruck gemessen. | Лікарка поміряла йому тиск. | Врач измерила ему давление.
+Kannst du bitte dem Hausmeister Bescheid sagen? | Можеш, будь ласка, повідомити двірника? | Можешь, пожалуйста, сообщить дворнику?
+Unsere Fahrräder kann man im Keller abstellen. | Наші велосипеди можна поставити в підвалі. | Наши велосипеды можно поставить в подвале.
+abends bei der Nachbarin an der Tür klingeln | увечері подзвонити у двері сусідки | вечером позвонить в дверь соседки
+am Samstag die Treppe im Haus putzen | у суботу помити сходи в будинку | в субботу помыть лестницу в доме
+am Sonntag Besuch aus Polen haben | приймати в неділю гостей із Польщі | принимать в воскресенье гостей из Польши
+dem Hausmeister schnell Bescheid sagen | швидко повідомити двірника | быстро сообщить дворнику
+die Hausordnung an die Wand hängen | повісити на стіну правила будинку | повесить на стену правила дома
+einen Zettel in den Briefkasten werfen | кинути записку в поштову скриньку | бросить записку в почтовый ящик
+mit viel Lärm die Nachbarn stören | заважати сусідам гучним шумом | мешать соседям громким шумом
+In Österreich ist die Mülltrennung zwar selbstverständlich, doch Recycling allein löst das Problem nicht. | В Австрії сортування сміття — звична річ, але сама переробка проблеми не розв'яже. | В Австрии сортировка мусора — обычное дело, но одна переработка проблему не решит.
+Jeden Tag Essen wegzuwerfen ist reine Verschwendung. | Щодня викидати їжу — це чисте марнотратство. | Каждый день выбрасывать еду — это чистое расточительство.
+Kleidung gebraucht kaufen | купувати вживаний одяг | покупать подержанную одежду
+die Umwelt schonen | берегти довкілля | беречь окружающую среду
+im Trend liegen | бути в тренді | быть в тренде
+Can I help you? | Чим я можу вам допомогти? | Чем я могу вам помочь?
+Could you ask him to get back to me today? | Попросіть його, будь ласка, зв'язатися зі мною сьогодні. | Попросите его, пожалуйста, связаться со мной сегодня.
+It took almost two hours, and after I hung up I needed a coffee. | Це тривало майже дві години, і, поклавши слухавку, я захотіла кави. | Это длилось почти два часа, и, положив трубку, я захотела кофе.
+Our assistant usually passes on messages. | Наша асистентка зазвичай передає повідомлення. | Наша ассистентка обычно передаёт сообщения.
+Our manager always checks her voicemail after lunch. | Наша керівниця завжди перевіряє голосову пошту після обіду. | Наша начальница всегда проверяет голосовую почту после обеда.
+Sorry, the director is in a meeting until three. | Вибачте, директор на нараді до третьої. | Извините, директор на совещании до трёх.
+Thank you for calling. | Дякуємо за дзвінок. | Спасибо за звонок.
+The new assistant took a message for my colleague. | Нова асистентка записала повідомлення для мого колеги. | Новая ассистентка записала сообщение для моего коллеги.
+Is your assistant good at spreadsheets? | Ваш асистент добре працює з таблицями? | Ваш ассистент хорошо работает с таблицами?
+Please look at it and let me know. | Подивіться, будь ласка, і дайте мені знати. | Посмотрите, пожалуйста, и дайте мне знать.
+Thanks for your email. | Дякую за ваш лист. | Спасибо за ваше письмо.
+clean up my inbox before the holidays | розібрати пошту перед святами | разобрать почту перед праздниками
+All visitors must sign in at reception. | Усі відвідувачі мають записатися на рецепції. | Все посетители должны записаться на ресепшене.
+Please make yourself comfortable and have a coffee. | Влаштовуйтеся зручніше й випийте кави. | Располагайтесь поудобнее и выпейте кофе.
+Please take a seat. | Сідайте, будь ласка. | Садитесь, пожалуйста.
+Would you like a drink? | Хочете чогось випити? | Хотите чего-нибудь выпить?
+book the meeting room for two hours | забронювати переговорну на дві години | забронировать переговорную на два часа
+greet your visitors by name | вітати відвідувачів на ім'я | приветствовать посетителей по имени
+offer the guest a glass of water | запропонувати гостеві склянку води | предложить гостю стакан воды
+sign in at reception | записатися на рецепції | записаться на ресепшене
+How much is the bigger set in pharmacies? | Скільки коштує більший набір в аптеках? | Сколько стоит больший набор в аптеках?
+It's better value for money, and I still use it. | Він вигідніший за ціною, і я досі ним користуюся. | Он выгоднее по цене, и я до сих пор им пользуюсь.
+The travel size has a lower price. | Дорожній формат дешевший. | Дорожный формат дешевле.
+Which of these oils is better for home care? | Яка з цих олій краща для догляду вдома? | Какое из этих масел лучше для домашнего ухода?
+Who are your target customers: students or their parents? | Хто ваші цільові клієнти: студенти чи їхні батьки? | Кто ваши целевые клиенты: студенты или их родители?
+build a strong brand | створити сильний бренд | создать сильный бренд
+compare two product lines side by side | порівняти дві лінійки товарів поруч | сравнить две линейки товаров рядом
+glass is more expensive than plastic | скло дорожче за пластик | стекло дороже пластика
+sell perfume in department stores | продавати парфуми в універмагах | продавать духи в универмагах
+take a travel size on the plane | узяти в літак дорожній формат | взять в самолёт дорожный формат
+target customers | цільові клієнти | целевые клиенты
+check the temperature outside | дізнатися, скільки градусів надворі | узнать, сколько градусов на улице
+don't sit on the wet chair | не сідай на мокрий стілець | не садись на мокрый стул
+it's a very windy day | сьогодні дуже вітряно | сегодня очень ветрено
+it's hot and sunny in Phoenix | у Фініксі спекотно й сонячно | в Финиксе жарко и солнечно
+take an umbrella with you | узяти із собою парасольку | взять с собой зонт
+walk home in the rain | іти додому під дощем | идти домой под дождём
+wash your jacket in cold water | прати куртку в холодній воді | стирать куртку в холодной воде
+wear a coat in the snow | носити пальто в сніг | носить пальто в снег
+Is this the key to the front door? | Це ключ від вхідних дверей? | Это ключ от входной двери?
+Our cat runs up the stairs. | Наш кіт біжить сходами вгору. | Наш кот бежит вверх по лестнице.
+There's a big cabinet next to the front door. | Біля вхідних дверей стоїть велика шафа. | У входной двери стоит большой шкаф.
+We were in the living room, and the kids were in the yard. | Ми були у вітальні, а діти — у дворі. | Мы были в гостиной, а дети — во дворе.
+go to sleep in the bedroom | заснути в спальні | заснуть в спальне
+lock the front door | замкнути вхідні двері | запереть входную дверь
+look out the window | дивитися у вікно | смотреть в окно
+move into a new apartment | переїхати в нову квартиру | переехать в новую квартиру
+walk up the stairs | підійматися сходами | подниматься по лестнице
+wash your hands in the bathroom | мити руки у ванній | мыть руки в ванной
+My roommate and I are making a shopping list. | Ми із сусідом по кімнаті складаємо список покупок. | Мы с соседом по комнате составляем список покупок.
+cut the cheese into small pieces | порізати сир маленькими шматочками | порезать сыр маленькими кусочками
+drink a glass of cold milk | випити склянку холодного молока | выпить стакан холодного молока
+fry two eggs for breakfast | посмажити два яйця на сніданок | пожарить два яйца на завтрак
+look for the right aisle | шукати потрібний ряд у магазині | искать нужный ряд в магазине
+push a cart around the supermarket | возити візок супермаркетом | возить тележку по супермаркету
+put some butter on your bread | намастити хліб маслом | намазать хлеб маслом
+I don't have a shopping list today. | Сьогодні в мене немає списку покупок. | Сегодня у меня нет списка покупок.
+Could I see your ID? | Можна побачити ваш документ? | Можно посмотреть ваш документ?
+I usually pay by card, because I don't like carrying cash. | Я зазвичай плачу карткою, бо не люблю носити готівку. | Я обычно плачу картой, потому что не люблю носить наличные.
+This box has no barcode, so no price. | На цій коробці немає штрихкоду, тому й ціни немає. | На этой коробке нет штрихкода, поэтому и цены нет.
+ask the cashier for some help | попросити касира про допомогу | попросить кассира о помощи
+call the next customer | покликати наступного покупця | позвать следующего покупателя
+carry the bags to the car | віднести пакети до машини | отнести пакеты к машине
+hold the barcode under the light | тримати штрихкод під світлом | держать штрихкод под светом
+keep the receipt for a month | зберігати чек місяць | хранить чек месяц
+pay for your shopping by card | заплатити за покупки карткою | заплатить за покупки картой
+touch “Start” on the screen | натиснути «Старт» на екрані | нажать «Старт» на экране
+wait in a long line | чекати в довгій черзі | ждать в длинной очереди
+And your credit card from the bank? | А ваша кредитна картка з банку? | А ваша кредитная карта из банка?
+The scanner is slow. | Сканер працює повільно. | Сканер работает медленно.
+a bottle of water | пляшка води | бутылка воды
+ask the cashier | запитати касира | спросить кассира
+pay in cash | платити готівкою | платить наличными
+wait in line | стояти в черзі | стоять в очереди
+After that, I brush my teeth and sing. | Потім я чищу зуби й співаю. | Потом я чищу зубы и пою.
+I always set the alarm. | Я завжди ставлю будильник. | Я всегда ставлю будильник.
+set the alarm for every weekday | поставити будильник на кожен будній день | поставить будильник на каждый будний день
+shave in front of the mirror | голитися перед дзеркалом | бриться перед зеркалом
+skip breakfast and lunch | пропустити сніданок і обід | пропустить завтрак и обед
+take a five-minute shower | прийняти душ за п'ять хвилин | принять душ за пять минут
+wash up with soap | умитися з милом | умыться с мылом
+Can I get some fresher herbs and a bunch of dill? | Можна мені свіжішої зелені й пучок кропу? | Можно мне зелени посвежее и пучок укропа?
+Cherries are in season, so how much are the bigger ones? | Зараз сезон черешні, то скільки коштує більша? | Сейчас сезон черешни, так сколько стоит та, что крупнее?
+He buys a bag of onions every Friday. | Він щоп'ятниці купує пакет цибулі. | Он каждую пятницу покупает пакет лука.
+She weighed two pounds of them. | Вона зважила їх два фунти. | Она взвесила их два фунта.
+count your change | перелічити решту | пересчитать сдачу
+sell avocados two for a dollar | продавати авокадо два за долар | продавать авокадо два за доллар
+smell sweet and fresh | пахнути солодко й свіжо | пахнуть сладко и свежо
+stop at a stall with local apples | зупинитися біля прилавка з місцевими яблуками | остановиться у прилавка с местными яблоками
+try a free sample first | спершу взяти безкоштовну пробу | сначала взять бесплатную пробу
+wash ripe strawberries before you eat them | помити стиглу полуницю, перш ніж їсти | помыть спелую клубнику, прежде чем есть
+weigh a pound of cherries on the scale | зважити на вагах фунт черешні | взвесить на весах фунт черешни
+Jessica gives her a glass of orange juice. | Джессіка дає їй склянку апельсинового соку. | Джессика даёт ей стакан апельсинового сока.
+Last week I ordered three pancakes and a side order of hash browns. | Минулого тижня я замовляв три млинці й гарнір із деруників. | На прошлой неделе я заказывал три блинчика и гарнир из картофельных оладий.
+She adds some scrambled eggs and a little bacon. | Вона додає яєчню-бовтанку й трохи бекону. | Она добавляет яичницу-болтунью и немного бекона.
+She spreads peanut butter on her toast every morning. | Щоранку вона намащує тост арахісовою пастою. | Каждое утро она намазывает тост арахисовой пастой.
+The cook serves two fried eggs with soft yellow centers. | Кухар подає два смажені яйця з рідкими жовтками. | Повар подаёт два жареных яйца с жидкими желтками.
+The kids love eating bagels with cream cheese. | Діти обожнюють бейгли з вершковим сиром. | Дети обожают бейглы со сливочным сыром.
+You make hash browns from potatoes, and they're crispy. | Деруники хешбраун роблять із картоплі, і вони хрусткі. | Оладьи хешбраун делают из картофеля, и они хрустящие.
+fill a bowl with cereal and milk | насипати в миску пластівців і налити молока | насыпать в миску хлопьев и налить молока
+flip a fried egg in the pan | перевернути яєчню на сковорідці | перевернуть яичницу на сковороде
+fry bacon until it's crispy | смажити бекон до хрусткого | жарить бекон до хруста
+order scrambled eggs and hash browns for two | замовити яєчню й деруники на двох | заказать яичницу и картофельные оладьи на двоих
+pour syrup over the pancakes | полити млинці сиропом | полить блинчики сиропом
+spread peanut butter and jelly on bread | намастити хліб арахісовою пастою і джемом | намазать хлеб арахисовой пастой и джемом
+squeeze oranges for fresh orange juice | вичавити апельсини на свіжий сік | выжать апельсины для свежего сока
+warm up oatmeal in the microwave | розігріти вівсянку в мікрохвильовці | разогреть овсянку в микроволновке
+I usually catch up with my old school friends in a café or online. | Зі старими шкільними друзями я зазвичай спілкуюся в кафе або онлайн. | Со старыми школьными друзьями я обычно общаюсь в кафе или онлайн.
+Is your sister going to come over? | Твоя сестра зайде? | Твоя сестра зайдёт?
+On Saturday morning I'm going to go grocery shopping. | У суботу вранці я піду по продукти. | В субботу утром я пойду за продуктами.
+On Saturday morning I'm going to sleep in. | У суботу вранці я довго спатиму. | В субботу утром я буду долго спать.
+Our school has two day trips every spring. | У нашій школі щовесни дві одноденні поїздки. | В нашей школе каждую весну две однодневные поездки.
+We'd like to get away, so we're going to camp. | Ми хочемо вирватися з міста, тож їдемо з наметами. | Мы хотим вырваться из города, поэтому едем с палатками.
+We're both tired, and we just want to chill out at home. | Ми обоє втомлені й хочемо просто відпочити вдома. | Мы оба устали и хотим просто отдохнуть дома.
+When it snows, my sister stays in all day. | Коли йде сніг, моя сестра весь день сидить удома. | Когда идёт снег, моя сестра весь день сидит дома.
+When we have people over, my dad cooks, and I make the salads. | Коли до нас приходять гості, тато готує, а я роблю салати. | Когда к нам приходят гости, папа готовит, а я делаю салаты.
+Yes, sometimes we have lunch at a diner near our house. | Так, іноді ми обідаємо в кафе біля нашого дому. | Да, иногда мы обедаем в кафе возле нашего дома.
+catch up with an old classmate over coffee | поспілкуватися за кавою з давнім однокласником | пообщаться за кофе со старым одноклассником
+come over for Sunday dinner | прийти в гості на недільну вечерю | прийти в гости на воскресный ужин
+go for a drive along the coast | поїхати покататися вздовж узбережжя | поехать покататься вдоль побережья
+go on a day trip to the lake | поїхати на день до озера | съездить на день к озеру
+invite our neighbors to a barbecue | запросити сусідів на барбекю | пригласить соседей на барбекю
+stay in and sleep in all morning | лишитися вдома й спати весь ранок | остаться дома и спать всё утро
+After the gym, my uncle gets changed into a clean T-shirt. | Після спортзалу мій дядько перевдягається в чисту футболку. | После спортзала мой дядя переодевается в чистую футболку.
+How often do you go for a run? | Як часто ти бігаєш? | Как часто ты бегаешь?
+I love lying down on the sofa after work. | Я люблю полежати на дивані після роботи. | Я люблю полежать на диване после работы.
+My mom usually gets home at about six. | Моя мама зазвичай приходить додому близько шостої. | Моя мама обычно приходит домой около шести.
+She likes putting her feet up in the evening. | Увечері вона любить відпочити з піднятими ногами. | Вечером она любит отдохнуть, подняв ноги.
+The kids have school tomorrow, so they’re having an early night. | У дітей завтра школа, тому вони рано лягають спати. | У детей завтра школа, поэтому они рано ложатся спать.
+Why do you love taking baths? | Чому ти так любиш приймати ванну? | Почему ты так любишь принимать ванну?
+Yesterday my grandma called a friend, and they talked for an hour. | Учора бабуся подзвонила подрузі, і вони розмовляли годину. | Вчера бабушка позвонила подруге, и они разговаривали час.
+A guinea pig looks like a big hamster with no tail. | Морська свинка схожа на великого хом'яка без хвоста. | Морская свинка похожа на большого хомяка без хвоста.
+The cat goes to the bathroom in her litter box. | Кішка ходить у туалет у свій лоток. | Кошка ходит в туалет в свой лоток.
+There were two bowls and a huge bag of dry food. | Там були дві миски й величезний мішок сухого корму. | Там были две миски и огромный мешок сухого корма.
+buy a big bag of dry food | купити великий мішок сухого корму | купить большой мешок сухого корма
+clean out the cat’s litter box | почистити котячий лоток | почистить кошачий лоток
+give your dog a treat for sitting nicely | дати собаці ласощі за те, що гарно сидить | дать собаке лакомство за то, что хорошо сидит
+keep the dog on a short leash | тримати собаку на короткому повідку | держать собаку на коротком поводке
+look after a friend’s hamster for a week | тиждень доглядати хом'яка друзів | неделю присматривать за хомяком друзей
+pour fresh water into the bowl | налити в миску свіжої води | налить в миску свежей воды
+put a collar on the new puppy | одягти нашийник новому цуценяті | надеть ошейник новому щенку
+stroke the kitten’s soft fur | гладити м'яку шерсть кошеняти | гладить мягкую шерсть котёнка
+All my cousins are on my mom's side. | Усі мої двоюрідні — з маминого боку. | Все мои двоюродные — с маминой стороны.
+Can you stop by Grandma's after work? | Можеш заїхати до бабусі після роботи? | Можешь заехать к бабушке после работы?
+Last Sunday the whole family got together at Uncle Joe's. | Минулої неділі вся родина зібралася в дядька Джо. | В прошлое воскресенье вся семья собралась у дяди Джо.
+There weren't enough chairs for the whole family. | На всю родину не вистачило стільців. | На всю семью не хватило стульев.
+Where did your nephew stay the night? | Де ночував твій племінник? | Где ночевал твой племянник?
+bring a dish to share | принести страву на спільний стіл | принести блюдо на общий стол
+celebrate their fortieth anniversary | святкувати сорокову річницю | праздновать сороковую годовщину
+drive Grandpa home after lunch | відвезти дідуся додому після обіду | отвезти дедушку домой после обеда
+have Sunday lunch at Grandma's house | пообідати в неділю в бабусі | пообедать в воскресенье у бабушки
+hug my little niece goodbye | обійняти племінницю на прощання | обнять племянницу на прощание
+smile for a photo with the whole family | усміхнутися на фото з усією родиною | улыбнуться на фото со всей семьёй
+stay the night at my aunt's place | переночувати в тітки | переночевать у тёти
+I make plans with my friends a week before. | Я домовляюся з друзями за тиждень наперед. | Я договариваюсь с друзьями за неделю вперёд.
+I think this is the wrong entrance. | Здається, це не той вхід. | Кажется, это не тот вход.
+Let's meet up outside the station at half past eleven. | Зустріньмося біля станції о пів на дванадцяту. | Давай встретимся у станции в половине двенадцатого.
+We pick a time in our group chat. | Час ми обираємо в груповому чаті. | Время мы выбираем в групповом чате.
+be on my way across the bridge | бути в дорозі, саме на мосту | быть в пути, как раз на мосту
+cancel at the last minute | скасувати в останню хвилину | отменить в последнюю минуту
+go in through the wrong entrance | зайти не в той вхід | зайти не в тот вход
+meet up for a quick coffee | зустрітися на швидку каву | встретиться на быстрый кофе
+move the party to another time | перенести вечірку на інший час | перенести вечеринку на другое время
+reply to a group message | відповісти в груповому чаті | ответить в групповом чате
+run late for the last bus home | запізнюватися на останній автобус додому | опаздывать на последний автобус домой
+take a picture outside the station | сфотографуватися біля станції | сфотографироваться у станции
+What do you want in the subject line? | Що написати в темі листа? | Что написать в теме письма?
+apologize for the late reply | вибачитися за пізню відповідь | извиниться за поздний ответ
+download the attachment | завантажити вкладення | скачать вложение
+fix a typo in his last name | виправити помилку в його прізвищі | исправить опечатку в его фамилии
+leave the subject line empty | лишити тему листа порожньою | оставить тему письма пустой
+look forward to hearing from you soon | чекати на швидку відповідь | ждать скорого ответа
+sound too formal for a friend | звучати надто офіційно для друга | звучать слишком официально для друга
+spell your email address | продиктувати адресу пошти по літерах | продиктовать адрес почты по буквам
+start with a friendly greeting | почати з дружнього вітання | начать с дружеского приветствия
+Can I have an orange juice? | Можна мені апельсиновий сік? | Можно мне апельсиновый сок?
+My dad drinks hot chocolate at home. | Мій тато п'є вдома гарячий шоколад. | Мой папа пьёт дома горячий шоколад.
+add milk and sugar to my tea | додати в чай молока й цукру | добавить в чай молока и сахара
+fill a small cup with water | налити води в маленьку чашку | налить воды в маленькую чашку
+order an americano to go | замовити американо із собою | заказать американо с собой
+put the receipt in my bag | покласти чек у сумку | положить чек в сумку
+read the menu on the wall | читати меню на стіні | читать меню на стене
+sit at a large table | сидіти за великим столом | сидеть за большим столом
+stand in line at the counter | стояти в черзі до прилавка | стоять в очереди к прилавку
+charge your phone with a light green charger | заряджати телефон салатовою зарядкою | заряжать телефон салатовой зарядкой
+drink from a white bottle | пити з білої пляшки | пить из белой бутылки
+learn the colors in English | вивчити кольори англійською | выучить цвета по-английски
+listen to music with big black headphones | слухати музику у великих чорних навушниках | слушать музыку в больших чёрных наушниках
+see better with brown glasses | краще бачити в коричневих окулярах | лучше видеть в коричневых очках
+stand under a red umbrella | стояти під червоною парасолькою | стоять под красным зонтом
+wait for the yellow school bus | чекати на жовтий шкільний автобус | ждать жёлтый школьный автобус
+write in a gray notebook | писати в сірому зошиті | писать в серой тетради
+His keys are at home. | Його ключі вдома. | Его ключи дома.
+fill a plastic bottle | наповнити пластикову пляшку | наполнить пластиковую бутылку
+keep money in a small purple purse | тримати гроші в маленькому фіолетовому гаманці | держать деньги в маленьком фиолетовом кошельке
+lose your house keys | загубити ключі від дому | потерять ключи от дома
+plug in a phone charger | увімкнути зарядку в розетку | включить зарядку в розетку
+put up a dark brown umbrella | розкрити темно-коричневу парасольку | раскрыть тёмно-коричневый зонт
+wear pink glasses | носити рожеві окуляри | носить розовые очки
+write with an orange pen | писати помаранчевою ручкою | писать оранжевой ручкой
+The fall starts in September. | Осінь починається у вересні. | Осень начинается в сентябре.
+Write your date of birth here. | Напишіть тут свою дату народження. | Напишите здесь свою дату рождения.
+buy flowers for Mother's Day in May | купити квіти на День матері в травні | купить цветы на День матери в мае
+call your dad on Father's Day in June | подзвонити татові на День батька в червні | позвонить папе на День отца в июне
+have a birthday once a year | святкувати день народження раз на рік | праздновать день рождения раз в год
+know all four seasons | знати всі чотири пори року | знать все четыре времени года
+rest on Labor Day in September | відпочивати на День праці у вересні | отдыхать на День труда в сентябре
+say your date of birth | назвати свою дату народження | назвать свою дату рождения
+watch fireworks on the Fourth of July | дивитися феєрверк четвертого липня | смотреть салют четвёртого июля
+write birthdays on the calendar | записувати дні народження в календар | записывать дни рождения в календарь
+My aunt's vacation is in February. | Відпустка моєї тітки в лютому. | Отпуск моей тёти в феврале.
+The school year starts in September. | Навчальний рік починається у вересні. | Учебный год начинается в сентябре.
+What is your sister's date of birth? | Яка дата народження у твоєї сестри? | Какая дата рождения у твоей сестры?
+celebrate Mom's birthday in June | святкувати мамин день народження в червні | праздновать мамин день рождения в июне
+check the calendar | подивитися в календар | посмотреть в календарь
+make a snowman in January | ліпити сніговика в січні | лепить снеговика в январе
+name the seasons in English | назвати пори року англійською | назвать времена года по-английски
+pick pumpkins in October | збирати гарбузи в жовтні | собирать тыквы в октябре
+plant a small tree in April | посадити у квітні маленьке дерево | посадить в апреле маленькое дерево
+visit Grandma once a year | раз на рік їздити до бабусі | раз в год ездить к бабушке
+wait a month for a letter | чекати на лист місяць | ждать письма месяц
+das Arbeitszimmer: für zwei Schreibtische zu eng sein | - | -
+der Regen kalt sein | - | -
+die Sonne scheinen | - | -
+minus zwei Grad haben | - | -
+eine Wohnung mit Balkon hell | - | -
+das Sofa sehr bequem sein | - | -
+die Bücher im Regal stehen | - | -
+am Frühstücksbuffet sich ein Brötchen holen | - | -
+③ Im Weihnachtsstress habe ich ihm eine leere Karte geschickt. | - | -
+Mein Cousin Lukas hat letzten Sommer an einer Kölner Realschule die Mittlere Reife gemacht. | - | -
+in die Oberstufe mit 16 kommen | - | -
+nach einer schnelleren Verbindung sich im Reisezentrum erkundigen | - | -
+der Router ohne Stecker nicht funktionieren | - | -
+auf den Turm über 200 Stufen hinaufgehen | - | -
+der erste Arbeitstag gut laufen | - | -
+von einer Expertin sich beraten lassen | - | -
+das Handy klingeln | - | -
+Als ich ins Head Office gewechselt bin, habe ich im Bereich Strategic Development angefangen. | - | -
+Hier steht: „ Prüfung und Bearbeitung von Anträgen nach internen Richtlinien und Kriterien“. | - | -
+an die Hausordnung sich genau halten | - | -
+über den Lärm von oben sich beschweren | - | -
+ein Jahr zwölf Monate haben | - | -
+im Januar Winter haben | - | -
+im Juli Sommer haben | - | -
+der Winter kalt | - | -
+Sie war zu eng, und ich **habe** eine Nummer größer **bekommen**. | - | -
+Start your reply with “Thanks for your email.” | - | -
+ask: “Would you like a coffee?” | - | -
+the set includes | - | -
+happily answer “Sounds good, see you at four!” | - | -
+say no with “Maybe next time, thanks.” | - | -
+"I would like to leave my spare key with you," he wrote. | - | -
+"Sorry for the delay! | - | -

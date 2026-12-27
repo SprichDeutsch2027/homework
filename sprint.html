@@ -119,7 +119,7 @@ input[type=date]{height:38px;border:1px solid var(--line);border-radius:12px;pad
 </div>
 </main>
 <section id="run" hidden aria-live="polite" data-nobk><div class="rtop"><button class="x" id="rx" type="button" aria-label="×">✕</button><div class="rprog"><i id="rp"></i></div><div class="rcnt" id="rc"></div></div><div class="stage" id="stage"></div></section>
-<script src="site.js?v=109" defer></script>
+<script src="site.js?v=116" defer></script>
 <script src="say.js?v=8" defer></script>
 <script>/* 24.12: «Мой запас», «Корзинка» и кабинет — и здесь, а не только под значком ученика */
 document.addEventListener("DOMContentLoaded",()=>{const c=()=>{try{const n=(JSON.parse(localStorage.getItem("sd_saved")||"[]")||[]).length+(JSON.parse(localStorage.getItem("sd_basket")||"[]")||[]).length;document.getElementById("wlB").textContent=n||""}catch(e){}};c();addEventListener("sd-acc-data",c);
@@ -128,25 +128,25 @@ document.getElementById("wlC").onclick=()=>window.siteCab&&window.siteCab.open()
 <script src="thaw-games2.js?v=1" defer></script>
 <script src="thaw-games3.js?v=2" defer></script>
 <script src="glog.js?v=1" defer></script>
-<script src="thaw.js?v=6" defer></script>
+<script src="thaw.js?v=7" defer></script>
 <script src="levels.js?v=7" defer></script>
-<script src="brain.js?v=3" defer></script>
+<script src="brain.js?v=4" defer></script>
 <script src="mem.js?v=2" defer></script>
-<script src="groza.js?v=10" defer></script>
+<script src="groza.js?v=11" defer></script>
 <script src="forge.js?v=4" defer></script>
 <script src="garden-xmas.js?v=2" defer></script>
 <script src="garden.js?v=4" defer></script>
-<script src="markt.js?v=3" defer></script>
-<script src="puppet.js?v=1" defer></script>
-<script src="tafel.js?v=4" defer></script>
-<script src="post.js?v=3" defer></script>
+<script src="markt.js?v=4" defer></script>
+<script src="puppet.js?v=2" defer></script>
+<script src="tafel.js?v=5" defer></script>
+<script src="post.js?v=4" defer></script>
 <script src="prod.js?v=1" defer></script>
 <script src="used.js?v=1" defer></script>
-<script src="scene3.js?v=5" defer></script>
+<script src="scene3.js?v=6" defer></script>
 <script src="live.js?v=3" defer></script>
 <script src="live-stories.js?v=1" defer></script>
 <script src="today.js?v=3" defer></script>
-<script src="home.js?v=1" defer></script>
+<script src="home.js?v=2" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   "use strict";
@@ -272,14 +272,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const L = jp(LS("sd_lessons"), {}) || {}, LP = (jp(LS("sd_lp"), {}) || {}).L || {}; const slugs = [...new Set([slug].concat(Object.keys(LP).sort((a, b) => (LP[b].at || 0) - (LP[a].at || 0)), Object.keys(L).sort((a, b) => (L[b].at || 0) - (L[a].at || 0))).filter(Boolean))].slice(0, 30); LSN = [];
     await Promise.all(slugs.map(async s_ => { const stl = /^(en|be)\d|^en_/.test(s_) ? "en" : "de"; if (stl !== tl) return;
       const M = await fetch(`lessons/${encodeURIComponent(s_)}/meta.json`).then(r => r.ok ? r.json() : null).catch(() => null); if (!M || old()) return; const LX = { s: s_, t: M.title || s_, at: (LP[s_] || L[s_] || {}).at || 0, ks: [] }; LSN.push(LX);
+      const WS = (M.words || M.words2) ? fetch(`lessons/${encodeURIComponent(s_)}/ws.json`).then(r => r.ok ? r.json() : null).catch(() => null) : null;      // 27.12: предложения и сочетания урока (tools/lsn_ex.py)
       const cl = window.SdBrain ? SdBrain.clean : w => String(w).trim(), kc = x => keyOf(cl(x.w)), W1 = new Set((M.words || []).map(kc));      // 24.12: справка в скобках («mit + D», «hat …») — не часть слова
       const w2 = new Map((M.words2 || []).map(x => [kc(x), x]));
       (M.words || []).concat((M.words2 || []).filter(x => !W1.has(kc(x)))).forEach(x => {
         const t2 = w2.get(kc(x)) || {}, uk = t2.uk || (M.lang === "uk" ? x.tr : ""), ru_ = t2.ru || (M.lang === "ru" ? x.tr : "");
-        const w0 = String(x.w).replace(/\s*\((?:mit|von|für|auf|an|über|zu|in|um|aus|bei|nach|vor)?\s*\+?\s*[AD]\w*\.?\)\s*/g, " ").replace(/\s*\(Pl\.\)/, "").trim(), w = cl(x.w), k0 = keyOf(w0), k1 = keyOf(w);
-        if (k0 !== k1 && S.w[k0] && !S.w[k0].mv) { if (!S.w[k1] || (S.w[k0].b || 0) > (S.w[k1].b || 0)) S.w[k1] = Object.assign({}, S.w[k0]); S.w[k0] = { b: 0, due: 0, ok: 0, bad: 0, t: Date.now(), mv: 1 } }      // раньше учили вместе со скобкой — память слова переходит к чистому ключу
+        const w0 = String(x.w).replace(/\s*\((?:mit|von|für|auf|an|über|zu|in|um|aus|bei|nach|vor)?\s*\+?\s*[AD]\w*\.?\)\s*/g, " ").replace(/\s*\(Pl\.\)/, "").trim(), w = cl(x.w), k1 = keyOf(w), kd = keyOf(String(x.w || "").replace(/^\(sich\)\s*/i, "sich ").replace(/\s*\([^)]*\)?/g, " ").replace(/\s*\+\s*(?:D|A|G|Dat|Akk|Gen|Dativ|Akkusativ|Genitiv)\b\.?/g, " "));
+        for (const k0 of new Set([keyOf(w0), kd, keyOf(String(x.w))])) if (k0 !== k1 && S.w[k0] && !S.w[k0].mv) { if (!S.w[k1] || (S.w[k0].b || 0) > (S.w[k1].b || 0)) S.w[k1] = Object.assign({}, S.w[k0]); S.w[k0] = { b: 0, due: 0, ok: 0, bad: 0, t: Date.now(), mv: 1 } }      // раньше учили вместе со скобкой или транскрипцией — память слова переходит к чистому ключу
         if (!uk && !ru_) return; add(w, uk, ru_, s_ === slug ? "this" : "less", x.ex, M.lang === "uk" ? x.ext : "", M.lang === "ru" ? x.ext : "");
         push(s_ === slug ? "this" : "less", w); const kk = keyOf(w); if (!LX.ks.includes(kk)) LX.ks.push(kk) });
+      const D_ = await WS; if (old()) return; if (D_) for (const k of LX.ks) { const o = INFO.get(k); if (!o) continue; if (D_.w && D_.w[k]) o.lx = (o.lx || []).concat(D_.w[k].filter(e => !(o.lx || []).some(x => x[0] === e[0]))); if (D_.c && D_.c[k] && !o.co) o.co = D_.c[k] }
       /* «Читай далі» дочитан — его новые слова тоже в памяти (brain.js, пассивный запас) */
       if (Object.keys(jp(LS("sd_read_" + s_), {}) || {}).length > 9) { const RD = await fetch(`lessons/${encodeURIComponent(s_)}/read.json`).then(r => r.ok ? r.json() : null).catch(() => null); if (old()) return; (RD && RD.words || []).forEach(x => { const w = cl(x[0]); add(w, M.lang === "uk" ? x[1] : "", M.lang === "ru" ? x[1] : "", "less"); const o = INFO.get(keyOf(w)); if (o && S.w[keyOf(w)] && S.w[keyOf(w)].p) o.p = 1 }) } }));
     if (old()) return; bkLoad();
@@ -294,7 +296,7 @@ document.addEventListener("DOMContentLoaded", () => {
   async function loadLv(lv, pas, file) {
     const id = file || (pas ? "P" : "") + lv; if (LOADED.has(id + (pas ? "~p" : ""))) return; LOADED.add(id + (pas ? "~p" : ""));
     if (!file && IDX && IDX[tl] && !(IDX[tl][pas ? "p" : "a"] || {})[lv]) return;
-    const D = await fetch(`words/data/sprint/${tl}_${id}.json?v=6`).then(r => r.ok ? r.json() : null).catch(() => null);
+    const D = await fetch(`words/data/sprint/${tl}_${id}.json?v=7`).then(r => r.ok ? r.json() : null).catch(() => null);
     (D && D.w || []).forEach(r => { add(r[0], r[1], r[2], pas ? "pas" : "level", r[4], r[5], r[6]); const o = INFO.get(keyOf(r[0])); if (o && !o.lv) { o.lv = lv; if (pas) o.p = 1 } push(pas ? "pas" : "level", r[0]) });
   }
   const unseen = src => order[src].filter(k => !S.w[k] || (!S.w[k].b && !S.w[k].k)).length;
@@ -419,14 +421,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const stems = s => new Set((String(s || "").toLowerCase().replace(/ё/g, "е").match(/[а-яіїєґ'’]{3,}/g) || []).map(x => x.slice(0, 5))), sense = (o, uk, r) => { const a = stems(o.uk + " " + o.ru), b = stems(uk + " " + r); return [...b].some(x => a.has(x)) };
   const wkC = {}; const wkH = s => { let h = 0x811c9dc5; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0 } return h };
   /* банк примеров words/data/exs (tools/ex_build.py): авторские предложения сайта с проверенным переводом — [предложение, начало формы, длина, uk, ru, вид] */
-  const grab = (dir, f) => { const k = dir + tl + f; return wkC[k] || (wkC[k] = fetch(`words/data/${dir}/${tl}/${f}.json${dir === "exs" ? "?v=6" : ""}`).then(r => r.ok ? r.json() : {}).catch(() => { delete wkC[k]; return {} })) };
+  const grab = (dir, f) => { const k = dir + tl + f; return wkC[k] || (wkC[k] = fetch(`words/data/${dir}/${tl}/${f}.json${dir === "exs" ? "?v=7" : ""}`).then(r => r.ok ? r.json() : {}).catch(() => { delete wkC[k]; return {} })) };
   const exC = () => jp(LS("sd_thaw_ex"), {}) || {}, exId = o => tl + "|" + keyOf(o.w);      // примеры и правки ИИ: {a: [[предложение, uk, ru]…], f: {предложение: [uk, ru] | 0}}
   async function thawEx(o) {
     const b = o.w.replace(ART, "").trim(), low = b.toLowerCase(), c = (coreOf(b) || "").toLowerCase(), L = L1(), li = L === "uk" ? 3 : 4, out = [], seen = new Set(), AI = exC()[exId(o)] || {}, put = f => { const k = nrm(f.p + f.f + f.q); if (seen.has(k) || out.length > 8) return; seen.add(k); out.push(f) };
     const own = async (s, uk, r) => { if (!s) return; const x = (AI.f || {})[s.trim()]; if (x === 0) return; const f = await findForm(s, b); if (f) put(Object.assign(f, { uk: x && x[0] || uk || "", ru: x && x[1] || r || "", own: 1 })) };
     /* праздничный режим: сначала праздничные предложения с этим словом (в том же значении) */
     if (xmode) { const d = await xLoad(), k = o.w.replace(/\s*\(.*?\)/g, "").replace(ART, "").trim().toLowerCase(); (d.e[k] || []).filter(e => d.t.has(keyOf(o.w)) && S.xs === "x" || sense(o, e[3], e[4])).slice(0, 4).forEach(e => put({ p: e[0].slice(0, e[1]), f: e[0].substr(e[1], e[2]), q: e[0].slice(e[1] + e[2]), uk: e[3], ru: e[4] })) }
-    await own(o.ex, o.exUk, o.exRu); for (const e of AI.a || []) { const f = await findForm(e[0], b); if (f) put(Object.assign(f, { uk: e[1], ru: e[2] })) }
+    const lx = (o.lx || []).filter(e => (AI.f || {})[e[0]] !== 0).map(e => ({ p: e[0].slice(0, e[1]), f: e[0].substr(e[1], e[2]), q: e[0].slice(e[1] + e[2]), uk: e[3], ru: e[4], own: 1, ls: 1 }));
+    await own(o.ex, o.exUk, o.exRu); lx.filter(e => e.uk || e.ru).forEach(put); for (const e of AI.a || []) { const f = await findForm(e[0], b); if (f) put(Object.assign(f, { uk: e[1], ru: e[2] })) }
     const X = async k => ((await grab("exs", "x" + (wkH(k) % 128).toString(16).padStart(2, "0")))[k] || []); let E = await X(low); if (c && E.length < 3) E = E.concat((await X(c)).filter(e => /\b(mich|dich|sich|uns|euch|mir|dir)\b/i.test(e[0])));
     /* то же ли это значение слова: «umziehen — переезжать», но не «переодеться» */
     const same = E.filter(e => e[5] === "a" || sense(o, e[3], e[4])), G = same.length ? same : E.filter(e => e[5] === "s"); G.filter(e => e[li]).concat(G.filter(e => !e[li]).slice(0, 2)).forEach(e => put({ p: e[0].slice(0, e[1]), f: e[0].substr(e[1], e[2]), q: e[0].slice(e[1] + e[2]), uk: e[3], ru: e[4] }));
@@ -655,7 +658,8 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ---------- 🏔 вход (home.js), 🏮 фонари (prod.js, used.js) и ☎ разговор (live.js), 27.12.2026 ---------- */
   const go3 = () => Object.assign({ goal: 10000, per: 10, dpw: 6 }, S.go3), CAP3 = () => window.SdToday ? SdToday.CAP[SdToday.mins()] : { due: 30, neu: 10 };
   const rcl = (k, r) => window.SdMem && SdMem.recall ? SdMem.recall(S, r, Date.now(), Date.now()) : 1, lampSt = (k, r) => SdProd.state(r, Date.now(), rcl(k, r));
-  function st3() { const c = CAP3(), g = go3(); let act = 0, way = 0, fade = 0; if (window.SdProd) for (const k in S.w) { const r = S.w[k]; if (!r || !(r.b > 0)) continue; const n = SdProd.lamps(r); if (n === 3) { act++; if (lampSt(k, r) === "fade") fade++ } else if (n) way++ } return Object.assign({ known: learned(), act, way, fade, due: Math.min(c.due, dueList().filter(([k]) => okEx(k)).length), neu: Math.min(c.neu, g.per), min: window.SdToday ? SdToday.mins() : 10, talk: window.SdLive ? SdLive._.D[tl].length : 0, lv: S.goal.lv, run: window.SdToday && SdToday.info() }, g) }
+  function st3() { const c = CAP3(), g = go3(); let act = 0, way = 0, fade = 0; if (window.SdProd) for (const k in S.w) { const r = S.w[k]; if (!r || !(r.b > 0)) continue; const n = SdProd.lamps(r); if (n === 3) { act++; if (lampSt(k, r) === "fade") fade++ } else if (n) way++ } return Object.assign({ known: learned(), act, way, fade, due: Math.min(c.due, dueList().filter(([k]) => okEx(k)).length), neu: Math.min(c.neu, g.per), min: window.SdToday ? SdToday.mins() : 10, talk: window.SdLive ? SdLive._.D[tl].length : 0, lv: S.goal.lv, les: lsn3(), run: window.SdToday && SdToday.info() }, g) }
+  const lsn3 = () => LSN.filter(x => x.ks.some(k => okEx(k))).sort((a, b) => (b.s === slug) - (a.s === slug) || b.at - a.at).slice(0, 3).map(x => { const ks = x.ks.filter(k => okEx(k)); return { id: x.s, t: String(x.t).split(" · ")[0], n: ks.length, dn: ks.filter(isKn).length, due: ks.filter(k => isDue(S.w[k])).length, now: x.s === slug } });
   function draw3() { if (window.SdHome && S) SdHome.draw() }
   /* какие слова ждут фонаря: сначала те, что сегодня ещё не употреблялись; ближе к третьему фонарю — раньше; потом выученные без фонарей */
   function lampKeys(n) { if (!window.SdProd) return []; const d = SdProd.dayN(Date.now()), A = []; for (const k in S.w) { const r = S.w[k]; if (!r || !(r.b > 0) || r.p || !okEx(k)) continue; const l = SdProd.lamps(r), fd = l === 3 && lampSt(k, r) === "fade"; if (l === 3 && !fd) continue; const last = r.pr && r.pr.length ? r.pr[r.pr.length - 1][0] : r.ac ? SdProd.dayN(r.ac) : 0; if (last === d) continue; if (!l && (r.b < 4 || SVC.has(k))) continue; A.push([k, fd ? 2.5 : l, r.t || 0]) } return A.sort((a, b) => b[1] - a[1] || a[2] - b[2]).slice(0, n).map(x => x[0]) }
@@ -672,7 +676,7 @@ document.addEventListener("DOMContentLoaded", () => {
   $("ovb").onclick = () => one("");
   addEventListener("popstate", e => one(e.state && e.state.one, 1));
   const wait3 = async (b, f) => { if (b) b.classList.add("wt"); try { await f() } finally { if (b) b.classList.remove("wt") } };
-  function go(k, b) { audioOn(); const c = CAP3(); if (["today", "new"].includes(k) && window.SdToday && SdToday.fresh()) return SdHome.level(() => go(k));
+  function go(k, b) { audioOn(); if (/^ls:/.test(k)) return wait3(b, async () => { await sayRdy(); goLs(k.slice(3)) }); const c = CAP3(); if (["today", "new"].includes(k) && window.SdToday && SdToday.fresh()) return SdHome.level(() => go(k));
     if (k === "today") return wait3(b, () => SdToday.run());
     if (k === "due") { const D = dueList().map(x => x[0]).filter(k => okEx(k)).slice(0, c.due); if (D.length) return SdGroza.thunder(D, { back: goHome }); const f = ["v", "n", "r"].find(k => SdForge.due(k).length); if (f) return SdForge.start({ k: f, rev: 1 }); if (SdGarden.due().length) return SdGarden.start({ rev: 1 }); return lampGo() }
     if (k === "new") return wait3(b, async () => { await sayRdy(); await ensureLevel(); const own = [...new Set(LSN.slice().sort((a, b) => b.at - a.at).slice(0, 3).flatMap(x => x.ks).concat(order.board, order.basket))].filter(k => okEx(k) && !isKn(k)), n = Math.min(c.neu, go3().per), L = own.concat(newOnes(n + own.length + 60).filter(k => !own.includes(k) && !SVC.has(INFO.get(k).w.toLowerCase()))).slice(0, n); if (L.length) SdGroza.go(L, goHome) });

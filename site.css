@@ -231,21 +231,14 @@ html.sd-kid :is(.secs,ul#list){border-radius:28px 22px 30px 20px/22px 30px 20px 
 @media(max-width:420px){.sb-pad{width:32px;height:32px;margin-left:2px}.sb-pad svg{width:18px;height:18px}}
 /* 📌 Помітки на полях уроку (mn.js, HANDOFF §46): кнопка в шапці частин уроку */
 /* ⚡ 18.12: Слова-спринт — кнопка на панели / ободке; светится, пока слова ждут */
-.sb-wd{position:relative;flex:none;display:grid;place-items:center;width:36px;height:36px;margin-left:6px;padding:0;border-radius:999px 920px 999px 880px;border:1.6px solid #F3D39A;background:#FFF8EA;color:#B86A00;cursor:pointer;text-decoration:none;font-size:18px;line-height:1}
 /* 24.12: ⚡ «Слова» — главная вкладка; число — сколько слов ждут */
+/* 27.12: одна ⚡ вместо двух: вкладка «Слова» светится, пока есть что учить или повторить */
+.sb-tab.glow svg{animation:sbGl 2.4s ease-in-out infinite}@keyframes sbGl{0%,100%{filter:none;transform:none}50%{filter:drop-shadow(0 0 5px rgba(240,172,54,.95)) drop-shadow(0 0 11px rgba(240,172,54,.6));transform:scale(1.14)}}
+html.sd-orb .sitebar .sb-tab.glow[data-gs^="o"]{background:radial-gradient(circle at 50% 35%,#FFF8E8,#FBDFA6)!important;border-color:#E9B95A!important}html.sd-orb .sb-tab.glow::before{content:"";position:absolute;inset:-5px;border-radius:50%;pointer-events:none;animation:sbGlR 2.4s ease-out infinite}@keyframes sbGlR{0%{box-shadow:0 0 0 0 rgba(242,184,75,.55)}70%{box-shadow:0 0 0 12px rgba(242,184,75,0)}100%{box-shadow:0 0 0 0 rgba(242,184,75,0)}}
+@media(prefers-reduced-motion:reduce){.sb-tab.glow svg,.sb-tab.glow::before{animation:none!important}.sb-tab.glow svg{filter:drop-shadow(0 0 4px rgba(240,172,54,.9))}}
 .sb-tab .sb-n{min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#E08A00;color:#fff;font:700 11px/19px 'Onest',sans-serif;font-style:normal;text-align:center;margin-left:-2px}html.sd-orb .sb-tab .sb-n{position:absolute;top:-7px;right:-9px;margin:0}@media(max-width:700px){.sb-tab .sb-n{position:absolute;top:-2px;right:-2px;min-width:17px;height:17px;line-height:17px;font-size:10px;padding:0 4px}}
-.sb-wd:hover{border-color:#E08A00;background:#FFEFD0}
-.sb-wd i{position:absolute;top:-6px;right:-8px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#E08A00;color:#fff;font:700 11px/19px 'Onest',sans-serif;font-style:normal;border:2px solid #fff;text-align:center}
-.sb-wd.glow{animation:sbWd 2.4s ease-in-out infinite}
-@keyframes sbWd{0%,100%{box-shadow:0 0 0 0 rgba(242,184,75,.0),0 0 0 0 rgba(242,184,75,0)}50%{box-shadow:0 0 0 5px rgba(242,184,75,.28),0 0 18px 4px rgba(242,184,75,.45)}}
-@media(prefers-reduced-motion:reduce){.sb-wd.glow{animation:none;box-shadow:0 0 0 4px rgba(242,184,75,.35)}}
 
 /* ⚡ на ободке круга: своя «тёплая» кнопка и пульс-ореол (box-shadow кнопок ободка закреплён !important — ореол рисует ::before) */
-html.sd-orb .sitebar .sb-wd[data-gs^="o"]{background:radial-gradient(circle at 50% 35%,#FFF8E8,#FBDFA6)!important;border-color:#E9B95A!important;font-size:19px!important;color:#9A5A00!important}
-.sb-wd.glow::before{content:"";position:absolute;inset:-5px;border-radius:50%;pointer-events:none;box-shadow:0 0 0 0 rgba(242,184,75,.55);animation:sbWdR 2.4s ease-out infinite}
-@keyframes sbWdR{0%{box-shadow:0 0 0 0 rgba(242,184,75,.55)}70%{box-shadow:0 0 0 12px rgba(242,184,75,0)}100%{box-shadow:0 0 0 0 rgba(242,184,75,0)}}
-@media(prefers-reduced-motion:reduce){.sb-wd.glow::before{animation:none}}
-@media(max-width:420px){.sb-wd{width:32px;height:32px;margin-left:2px;font-size:16px}}
 .sb-mn{position:relative;flex:none;display:grid;place-items:center;width:36px;height:36px;margin-left:6px;padding:0;border-radius:920px 999px 880px 999px;border:1.6px solid #C3C8D6;background:#fff;color:#7357F6;cursor:pointer}
 .sb-mn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .sb-mn:hover{border-color:#7357F6;background:#F2EEFF}
@@ -1072,8 +1065,7 @@ html.sd-std .sitebar .sb-tab{height:36px;border-radius:10px;font-weight:600;font
 html.sd-std .sitebar .sb-tab span{display:inline!important}html.sd-std .sitebar .sb-tab>span::after{display:none!important}
 html.sd-std .sitebar .sb-tab svg{stroke:currentColor;stroke-width:1.9;width:20px;height:20px}
 html.sd-std .sitebar .sb-tab:hover{background:#EEF3F8}html.sd-std .sitebar .sb-tab.on{background:#34507A;color:#fff!important}
-html.sd-std .sitebar :is(.sb-acc,.sb-wd,.sb-mn,.sb-std){height:36px;border-radius:10px!important;border:1px solid #D5DEE9!important;margin-left:0}
-html.sd-std .sitebar .sb-wd{animation:none}html.sd-std .sitebar .sb-wd::before{display:none}
+html.sd-std .sitebar :is(.sb-acc,.sb-mn,.sb-std){height:36px;border-radius:10px!important;border:1px solid #D5DEE9!important;margin-left:0}
 html.sd-std.sd-inmeet .sitebar .sb-tab:not(.on) span{display:none!important}
 html.sd-std body{padding-left:0!important;padding-right:0!important}
 html.sd-std .sd-doodles,html.sd-std .sx-fir{display:none!important}
@@ -1105,7 +1097,7 @@ html.sd-orb .sitebar .sb-std[data-gs^="o"]:hover>b,html.sd-orb .sitebar .sb-std[
 .sb-tab svg{width:21px;height:21px}
 .sb-dock:has(.sb-tab[data-k=meet]) .sb-tab span{font-size:10.5px!important}
 .sb-brand{display:none}
-.sb-acc b{display:none}.sb-acc,.sb-wd,.sb-mn{height:40px!important;width:40px!important;padding:0!important;justify-content:center;margin-left:3px!important}
+.sb-acc b{display:none}.sb-acc,.sb-mn{height:40px!important;width:40px!important;padding:0!important;justify-content:center;margin-left:3px!important}
 }
 /* телефон: упражнение на всю ширину — без отступа слева под номером упражнения */
 @media screen and (max-width:639px){
