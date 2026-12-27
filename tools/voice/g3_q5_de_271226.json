@@ -1,0 +1,630 @@
+{
+"v5": {
+"n": 45,
+"rise_ge2": 36,
+"fall_lt0": 9,
+"whisper_q": 44,
+"wer": 0.009,
+"no_err": 43,
+"takes": 3.0,
+"synth_s": 81.5,
+"rise_med": 5.4,
+"rows": [
+{
+"id": "de_aq00",
+"text": "Gehört dir ein Laptop, oder teilt ihr einen?",
+"rise": -6.7,
+"q": true,
+"heard": "Gehört dir ein Laptop oder teilt ihr einen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 83.1,
+"rises": null
+},
+{
+"id": "de_aq01",
+"text": "Kaufst du Kleidung lieber im Laden oder online?",
+"rise": 9.0,
+"q": true,
+"heard": "Kaufst du Kleidung lieber im Laden oder online?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 88.6,
+"rises": null
+},
+{
+"id": "de_aq02",
+"text": "Sitzt du im Café lieber drinnen oder draußen?",
+"rise": 5.5,
+"q": true,
+"heard": "Sitzt du im Café lieber drinnen oder draußen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 72.3,
+"rises": null
+},
+{
+"id": "de_aq03",
+"text": "Und „Deutsch“ – groß oder klein?",
+"rise": 5.4,
+"q": true,
+"heard": "Und Deutsch? Groß oder klein?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 75.9,
+"rises": null
+},
+{
+"id": "de_aq04",
+"text": "Das ewige Dilemma aller Übersetzer: präzise oder schön übersetzen?",
+"rise": -9.1,
+"q": false,
+"heard": "Das ewige Dilemma aller Übersetzer. Präzise oder schön übersetzen.",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 102.0,
+"rises": null
+},
+{
+"id": "de_aq05",
+"text": "Bist du Vegetarierin oder Veganerin?",
+"rise": 8.1,
+"q": true,
+"heard": "Bist du Vegetarierin oder Veganerin?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 73.6,
+"rises": null
+},
+{
+"id": "de_aq06",
+"text": "Bezahlt ihr im Café mit Freunden zusammen oder getrennt, wenn die Rechnung kommt?",
+"rise": -3.7,
+"q": true,
+"heard": "Bezahlt ihr im Café mit Freunden zusammen oder getrennt, wenn die Rechnung kommt?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 91.8,
+"rises": null
+},
+{
+"id": "de_aq07",
+"text": "Kommt bei euch ein Weihnachtsmann, oder bringt jemand anderes die Geschenke?",
+"rise": -8.1,
+"q": true,
+"heard": "Kommt bei euch ein Weihnachtsmann oder bringt jemand anderes die Geschenke?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 98.2,
+"rises": null
+},
+{
+"id": "de_aq08",
+"text": "Was ist das? Grausamkeit oder Gedankenlosigkeit?",
+"rise": -9.8,
+"q": true,
+"heard": "Was ist das? Grausamkeit oder Gedankenlosigkeit?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 96.1,
+"rises": null
+},
+{
+"id": "de_aq09",
+"text": "Was ist sinnvoller: das Gerät im Stand-by zu lassen oder es ganz auszuschalten?",
+"rise": -8.1,
+"q": true,
+"heard": "Was ist sinnvoller? Das Gerät im Standbeizulassen oder es ganz auszuschalten?",
+"wer": 0.286,
+"takes": 3,
+"synth_s": 109.6,
+"rises": null
+},
+{
+"id": "de_aq10",
+"text": "Was tragen die Leute bei deiner Arbeit: Hemd, Bluse oder T-Shirt?",
+"rise": -6.4,
+"q": true,
+"heard": "Was tragen die Leute bei deiner Arbeit? Hemd, Bluse oder T-Shirt?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 101.3,
+"rises": null
+},
+{
+"id": "de_aq11",
+"text": "Hast du einen eigenen Laptop, oder musst du dir einen mit anderen teilen?",
+"rise": 7.6,
+"q": true,
+"heard": "Hast du einen eigenen Laptop oder musst du dir einen mit anderen teilen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 98.5,
+"rises": null
+},
+{
+"id": "de_aq12",
+"text": "Was ist wichtiger: wirtschaftliche Entwicklung oder Umweltschutz?",
+"rise": -7.7,
+"q": true,
+"heard": "Was ist wichtiger? Wirtschaftliche Entwicklung oder Umweltschutz?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 92.5,
+"rises": null
+},
+{
+"id": "de_aq13",
+"text": "Was kostet das Kilo Äpfel? Sind die süß oder sauer?",
+"rise": -19.5,
+"q": true,
+"heard": "Was kostet das Kilo Äpfel? Sind die süß oder sauer?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 102.1,
+"rises": null
+},
+{
+"id": "de_aq14",
+"text": "Ist das ein Süßwasser- oder ein Salzwasserfisch?",
+"rise": 6.9,
+"q": true,
+"heard": "Ist das ein Süßwasser- oder ein Salzwasserfisch?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 84.4,
+"rises": null
+},
+{
+"id": "de_yq00",
+"text": "Kannst du mir das bitte übersetzen?",
+"rise": 3.6,
+"q": true,
+"heard": "Kannst du mir das bitte übersetzen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 86.1,
+"rises": [
+3.6,
+0.1,
+3.0
+]
+},
+{
+"id": "de_yq01",
+"text": "Sind Sie allergisch auf irgendwelche Nahrungsmittel?",
+"rise": 7.2,
+"q": true,
+"heard": "Sind Sie allergisch auf irgendwelche Nahrungsmittel?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 88.2,
+"rises": [
+7.2,
+7.4,
+1.1
+]
+},
+{
+"id": "de_yq02",
+"text": "Braucht jemand von euch ärztliche Hilfe?",
+"rise": 6.1,
+"q": true,
+"heard": "Braucht jemand von euch ärztliche Hilfe?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 79.1,
+"rises": [
+1.9,
+6.1,
+5.1
+]
+},
+{
+"id": "de_yq03",
+"text": "Holen wir uns schnell etwas an der Theke?",
+"rise": 2.8,
+"q": true,
+"heard": "Holen wir uns schnell etwas an der Theke?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 73.2,
+"rises": [
+2.8,
+5.0,
+2.5
+]
+},
+{
+"id": "de_yq04",
+"text": "Können Sie mich an der Bibliothek absetzen?",
+"rise": 5.4,
+"q": true,
+"heard": "Können Sie mich an der Bibliothek absetzen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 81.2,
+"rises": [
+5.4,
+11.1,
+6.5
+]
+},
+{
+"id": "de_yq05",
+"text": "Sind Gnus schneller als Zebras?",
+"rise": 3.3,
+"q": true,
+"heard": "Sind Gnus schneller als Zebras?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 75.5,
+"rises": [
+6.9,
+3.3,
+4.4
+]
+},
+{
+"id": "de_yq06",
+"text": "Kannst du das Ladekabel geben?",
+"rise": 6.6,
+"q": true,
+"heard": "Kannst du das Ladekabel geben?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 69.6,
+"rises": [
+4.9,
+4.2,
+6.6
+]
+},
+{
+"id": "de_yq07",
+"text": "Hast du den Vertrag schon unterzeichnet?",
+"rise": 8.6,
+"q": true,
+"heard": "Hast du den Vertrag schon unterzeichnet?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 68.5,
+"rises": [
+8.6,
+6.2,
+1.4
+]
+},
+{
+"id": "de_yq08",
+"text": "Darf ich Ihnen Wasser einschenken?",
+"rise": 6.5,
+"q": true,
+"heard": "Darf ich Ihnen Wasser einschenken?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 55.8,
+"rises": [
+6.3,
+6.5,
+4.7
+]
+},
+{
+"id": "de_yq09",
+"text": "Mochtest du als Kind Spinat?",
+"rise": 2.2,
+"q": true,
+"heard": "Mochtest du als Kind Spinat?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 65.5,
+"rises": [
+2.2,
+1.2,
+-3.7
+]
+},
+{
+"id": "de_yq10",
+"text": "Wäre es möglich, den Termin auf nächste Woche zu verlegen?",
+"rise": 5.8,
+"q": true,
+"heard": "Wäre es möglich, den Termin auf nächste Woche zu verlegen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 88.4,
+"rises": [
+5.7,
+5.8,
+3.3
+]
+},
+{
+"id": "de_yq11",
+"text": "Glauben Sie denjenigen, die viel reden?",
+"rise": 4.4,
+"q": true,
+"heard": "Glauben Sie denjenigen, die viel reden?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 74.7,
+"rises": [
+4.4,
+3.2,
+0.3
+]
+},
+{
+"id": "de_yq12",
+"text": "Reichst du mir mal den Brotkorb?",
+"rise": 4.4,
+"q": true,
+"heard": "Reichst du mir mal den Brotkorb?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 64.2,
+"rises": [
+6.2,
+4.4,
+4.5
+]
+},
+{
+"id": "de_yq13",
+"text": "Ist der Tod die einzige Befreiung?",
+"rise": 5.4,
+"q": true,
+"heard": "Ist der Tod die einzige Befreiung?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 83.1,
+"rises": [
+4.9,
+5.4,
+4.4
+]
+},
+{
+"id": "de_yq14",
+"text": "Hat sich Tom den neuen Pass ausstellen lassen?",
+"rise": 5.6,
+"q": true,
+"heard": "Hat sich Tom den neuen Pass ausstellen lassen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 77.4,
+"rises": [
+4.0,
+3.7,
+5.6
+]
+},
+{
+"id": "de_yq15",
+"text": "Darf ich die Hose anprobieren?",
+"rise": 11.2,
+"q": true,
+"heard": "Darf ich die Hose anprobieren?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 68.4,
+"rises": [
+11.2,
+4.5,
+3.8
+]
+},
+{
+"id": "de_yq16",
+"text": "Gibt es ein anderes Wort für „Synonym“?",
+"rise": 8.8,
+"q": true,
+"heard": "Gibt es ein anderes Wort für Synonym?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 77.0,
+"rises": [
+5.0,
+8.8,
+4.6
+]
+},
+{
+"id": "de_yq17",
+"text": "Liest du regelmäßig in der Bibel?",
+"rise": 6.2,
+"q": true,
+"heard": "Liest du regelmäßig in der Bibel?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 74.5,
+"rises": [
+6.4,
+6.2,
+6.2
+]
+},
+{
+"id": "de_yq18",
+"text": "Ist Papa in der Küche?",
+"rise": 8.1,
+"q": true,
+"heard": "Ist Papa in der Küche?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 63.7,
+"rises": [
+5.4,
+7.9,
+8.1
+]
+},
+{
+"id": "de_yq19",
+"text": "Hast du Großvaters Rollstuhl gesehen?",
+"rise": 2.7,
+"q": true,
+"heard": "Hast du Großvaters Rollstuhl gesehen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 80.8,
+"rises": [
+2.7,
+6.1,
+4.8
+]
+},
+{
+"id": "de_yq20",
+"text": "Gibt es Insekten ohne Fühler?",
+"rise": 6.2,
+"q": true,
+"heard": "Gibt es Insekten ohne Fühler?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 85.2,
+"rises": [
+6.2,
+3.5,
+4.1
+]
+},
+{
+"id": "de_yq21",
+"text": "Ich mag den Namen „Bella“; er bedeutet „schön“, nicht wahr?",
+"rise": 3.5,
+"q": true,
+"heard": "Ich mag den Namen Bella. Er bedeutet schön, nicht wahr?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 82.7,
+"rises": [
+3.5,
+5.2,
+2.0
+]
+},
+{
+"id": "de_yq22",
+"text": "Sollte der Staat die Lebensmittelpreise regulieren?",
+"rise": 4.1,
+"q": true,
+"heard": "Sollte der Staat die Lebensmittelpreise regulieren?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 78.9,
+"rises": [
+2.9,
+4.1,
+6.4
+]
+},
+{
+"id": "de_yq23",
+"text": "Vielleicht muss man einfach achtsam sein?",
+"rise": 7.8,
+"q": true,
+"heard": "Vielleicht muss man einfach achtsam sein?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 78.6,
+"rises": [
+4.2,
+7.8,
+1.6
+]
+},
+{
+"id": "de_yq24",
+"text": "Wisst ihr etwas über das Singen in Gebärdensprache?",
+"rise": 8.1,
+"q": true,
+"heard": "Wisst ihr etwas über das Singen in Gebärdensprache?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 82.7,
+"rises": [
+2.7,
+8.1,
+5.7
+]
+},
+{
+"id": "de_yq25",
+"text": "Ist es besser als das Original?",
+"rise": 6.9,
+"q": true,
+"heard": "Ist es besser als das Original?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 77.0,
+"rises": [
+4.3,
+6.9,
+4.6
+]
+},
+{
+"id": "de_yq26",
+"text": "Glaubst du, das wird irgendetwas ändern?",
+"rise": 5.4,
+"q": true,
+"heard": "Glaubst du, das wird irgendetwas ändern?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 67.8,
+"rises": [
+1.8,
+5.4,
+-1.5
+]
+},
+{
+"id": "de_yq27",
+"text": "Willst du ein eigenes Restaurant eröffnen?",
+"rise": 7.0,
+"q": true,
+"heard": "Willst du ein eigenes Restaurant eröffnen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 73.7,
+"rises": [
+9.1,
+7.0,
+11.9
+]
+},
+{
+"id": "de_yq28",
+"text": "Hast du den Leitartikel in der heutigen Zeitung gelesen?",
+"rise": 2.6,
+"q": true,
+"heard": "Hast du den Leitartikel in der heutigen Zeitung gelesen?",
+"wer": 0.0,
+"takes": 3,
+"synth_s": 87.6,
+"rises": [
+3.3,
+4.8,
+2.6
+]
+},
+{
+"id": "de_yq29",
+"text": "Ist Tatoeba der richtige Ort für Proteste und politische Kampagnen?",
+"rise": 7.2,
+"q": true,
+"heard": "Ist Tatöber der richtige Ort für Proteste und politische Kampagnen?",
+"wer": 0.1,
+"takes": 3,
+"synth_s": 86.3,
+"rises": [
+7.9,
+5.6,
+7.2
+]
+}
+]
+}
+}
