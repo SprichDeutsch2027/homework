@@ -35,9 +35,11 @@ function flat(mesh, m4) {   /* копия сетки в обычных числ�
   const ix = g.index ? Array.from(g.index.array) : [...Array(n).keys()]; if (m4.determinant() < 0) for (let i = 0; i < ix.length; i += 3) [ix[i], ix[i + 1]] = [ix[i + 1], ix[i]];
   return { p, q, uv, ix, n };
 }
+/* модель: файл рядом или из window.SD_PACK (страница-образец, где модели лежат одним файлом) */
+export const glb = (base, n) => { const L = new T.GLTFLoader(), q = window.SD_PACK && window.SD_PACK[n]; return q ? L.parseAsync(q, "") : L.loadAsync(base + n + ".glb") };
 export async function loadPacks(base, names, on) {
-  const L = new T.GLTFLoader(); let k = 0;
-  await Promise.all(names.map(async n => { const g = await L.loadAsync(base + n + ".glb"); PK[n] = g; g.map = null; g.scene.updateMatrixWorld(true); g.scene.traverse(o => { if (o.isMesh && o.material.map) { g.map = o.material.map; g.map.colorSpace = T.SRGBColorSpace } }); on && on(++k / names.length) }));
+  let k = 0;
+  await Promise.all(names.map(async n => { const g = await glb(base, n); PK[n] = g; g.map = null; g.scene.updateMatrixWorld(true); g.scene.traverse(o => { if (o.isMesh && o.material.map) { g.map = o.material.map; g.map.colorSpace = T.SRGBColorSpace } }); on && on(++k / names.length) }));
 }
 /* модель в неподвижный мир; win — доля горящих окон */
 export function put(pack, name, x, y, z, ry = 0, s = 1, o = {}) {

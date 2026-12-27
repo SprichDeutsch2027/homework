@@ -3873,3 +3873,12 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
 - **Выложенные уроки:** слой и задание обновлены во всех 21 уроке с этой карточкой (только part1.html).
 - Проверка: `python3 tools/test/say_test.py chromium W H [mob] [flow] /tmp/папка [адрес части 1]`. Не проверено: Safari, живой телефон, настоящий звонок двух браузеров — только приём состояния (gm:recv).
 - Откатить: `git revert` этого коммита.
+
+
+## 27.12.2026 (ночь) — 🏙 «Winterstadt», 3D-городок (образец, НЕ выложен; ветка feat/game-2026-12-27)
+
+- `welt.html` + `welt/`: `bau.js` (строитель), `ort.js` (город), `welt.js` (ходьба, люди, ситуации, фонари), `de.json` (слова, реплики; собирает `tools/welt/dg.py` из `dinge.txt`, `szenen_de.txt`), `m/*.glb` — модели KayKit (CC0; сборка `tools/welt/pack.mjs`), `three.js` — сборка three 0.188 (`tools/welt/lib.js`, esbuild).
+- Ситуации — `Qs` в welt.js: lena (просьбы: лампа, окно, кастрюля, сыр, тарелка, подушка, книга), ober (кафе), otto + vera (рынок), paul (такси). Проверка без цикла: `welt.html?test=1`, `window.SdWeltT.step(сек, кадров)`.
+- Вход: «Ще» → «Місто 3D» (`home.js`, только немецкий). `weltGo()` в sprint.html кладёт 8 фонарей словами ученика в `sd_welt_l`, ответы возвращаются в `sd_welt_r` → `weltBack()`: верно — ok+1, ошибка — bad+1 и слово сразу к повторению.
+- Записи (98 новых): запуски 52140670510 и 52145613809, ещё НЕ в хранилище. До выкладки городка положить их в Cloudflare (tools/audio/push.py), дополнить ex.json и v5.json, поднять версию host.json. Прослушать: «der Herd», «Im Sack sind Kartoffeln.».
+- План: документ проекта `claude/ПЛАН_3D_мир.md`.
