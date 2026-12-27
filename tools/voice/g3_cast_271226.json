@@ -64,6 +64,24 @@
 "f0_max": 211,
 "spread_pt": 3.8,
 "words_ok": 4
+},
+"de|пожилой (2-я попытка)": {
+"n": 10,
+"f0_med": 115,
+"f0_min": 94,
+"f0_max": 152,
+"spread_pt": 8.3,
+"words_ok": 6,
+"run": 52145048703
+},
+"en|пожилой (2-я попытка)": {
+"n": 10,
+"f0_med": 114,
+"f0_min": 105,
+"f0_max": 129,
+"spread_pt": 3.6,
+"words_ok": 5,
+"run": 52145048703
 }
 },
 "rows": [
@@ -442,5 +460,167 @@
 "judge_ok": true
 }
 ],
-"note": "Whisper small; f0 — медиана, Гц; v5: DE ж ≈ 204, м 112–128; EN ж ≈ 180, м 114–136. Расхождения в цифрах (20 → «20») — запись, не голос."
+"note": "Whisper small; f0 — медиана, Гц; v5: DE ж ≈ 204, м 112–128; EN ж ≈ 180, м 114–136. Расхождения в цифрах (20 → «20») — запись, не голос.",
+"rows2": [
+{
+"set": "design-mo2",
+"id": "de_r4_02",
+"text": "Zwanzig Euro.",
+"heard": "20 Euro.",
+"wer": 0.5,
+"f0": 141
+},
+{
+"set": "design-mo2",
+"id": "de_r4_04",
+"text": "Die Lampe ist alt. Sie ist fünfzig Jahre alt.",
+"heard": "Die Lampe ist alt. Sie ist 50 Jahre alt.",
+"wer": 0.111,
+"f0": 117
+},
+{
+"set": "design-mo2",
+"id": "de_r4_06",
+"text": "Hm. Okay, fünfzehn Euro.",
+"heard": "Hm, okay, 15 Euro.",
+"wer": 0.25,
+"f0": 94
+},
+{
+"set": "design-mo2",
+"id": "de_r4_08",
+"text": "Zwölf. Das ist ein gutes Angebot.",
+"heard": "12. Das ist ein gutes Angebot.",
+"wer": 0.167,
+"f0": 125
+},
+{
+"set": "design-mo2",
+"id": "de_c70457m",
+"text": "Ist sie zu Hause?",
+"heard": "Ist sie zu Hause?",
+"wer": 0.0,
+"f0": 114
+},
+{
+"set": "design-mo2",
+"id": "de_c34736m",
+"text": "Wer ist dieser Mann?",
+"heard": "Wer ist dieser Mann?",
+"wer": 0.0,
+"f0": 138
+},
+{
+"set": "design-mo2",
+"id": "de_c746224m",
+"text": "Wo habe ich sie hingelegt?",
+"heard": "Wo habe ich sie hingelegt?",
+"wer": 0.0,
+"f0": 152
+},
+{
+"set": "design-mo2",
+"id": "de_c745280m",
+"text": "Wo kann ich es kaufen?",
+"heard": "Wo kann ich es kaufen?",
+"wer": 0.0,
+"f0": 103
+},
+{
+"set": "design-mo2",
+"id": "de_c745402m",
+"text": "Ziehe diese Schraube an!",
+"heard": "Ziehe diese Schraube an.",
+"wer": 0.0,
+"f0": 106
+},
+{
+"set": "design-mo2",
+"id": "de_c87277m",
+"text": "Tu das bitte nicht!",
+"heard": "Tu das bitte nicht.",
+"wer": 0.0,
+"f0": 108
+},
+{
+"set": "design-emo2",
+"id": "en_r4_02",
+"text": "Twenty euros.",
+"heard": "20 euros.",
+"wer": 0.5,
+"f0": 108
+},
+{
+"set": "design-emo2",
+"id": "en_r4_04",
+"text": "The lamp is old. It is fifty years old.",
+"heard": "The lamp is old. It is 50 years old.",
+"wer": 0.111,
+"f0": 111
+},
+{
+"set": "design-emo2",
+"id": "en_r4_06",
+"text": "Hmm. OK, fifteen euros.",
+"heard": "Hmm. Okay. 15 euros.",
+"wer": 0.5,
+"f0": 129
+},
+{
+"set": "design-emo2",
+"id": "en_r4_08",
+"text": "Twelve. That's a good offer.",
+"heard": "12.  That's a good offer.",
+"wer": 0.2,
+"f0": 110
+},
+{
+"set": "design-emo2",
+"id": "en_c1073648m",
+"text": "What do you think is the best film that you have seen this year?",
+"heard": "What do you think is the best film that you have seen this year?",
+"wer": 0.0,
+"f0": 114
+},
+{
+"set": "design-emo2",
+"id": "en_c1249378m",
+"text": "Should cats have salami?",
+"heard": "Should cats have salami?",
+"wer": 0.0,
+"f0": 126
+},
+{
+"set": "design-emo2",
+"id": "en_c1073660m",
+"text": "Can you name anyone that we know who is as talented as he is?",
+"heard": "Can you name anyone that we know who is as talented as he is?",
+"wer": 0.0,
+"f0": 115
+},
+{
+"set": "design-emo2",
+"id": "en_c1111803m",
+"text": "Have you seen my sibling?",
+"heard": "Have you seen my sibling?",
+"wer": 0.0,
+"f0": 118
+},
+{
+"set": "design-emo2",
+"id": "en_c1099776m",
+"text": "Queer all languages!",
+"heard": "Queer all languages.",
+"wer": 0.0,
+"f0": 126
+},
+{
+"set": "design-emo2",
+"id": "en_c1113422m",
+"text": "Happy Pride, Horus!",
+"heard": "Happy Pride, Horace!",
+"wer": 0.333,
+"f0": 105
+}
+]
 }
