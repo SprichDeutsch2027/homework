@@ -3203,6 +3203,12 @@ WordNet в `~/nltk_data`, `pip install lemminflect wordfreq nltk`). Для сб�
 - Проверка: Playwright (круг, файлы с диска) — en15_U7 part2 (A1) и de82_U15 part2 (B1), a2_6 part2 (A2), 1440x900 и 1366x768: обе таблицы открываются целиком, без прокрутки, язык один; число значков и пересечения рамок — те же, что до правки.
 - Откат: `git show HEAD~1:tools/tips_build.py > tools/tips_build.py` (или убрать `"freq"` из `EN_ROWS`, вернуть строку в `EN_ADD`, убрать последнюю строку `DE_ADD["reflexiv"]`), `python3 tools/tips_build.py`.
 
+### 27.12.2026 (21:50) — 📋 Таблицы-подсказки: + DE «Passiv» (B1)
+- `tools/tips_build.py` → `words/data/tips/de.json` (только данные; tips.js не менялся). DE 43 (B1 10), EN 28.
+- + **g-passiv** (DE B1, значок «Pass», g = passiv; тема Грамматики `passiv` в `DE_GRAM`, строки — `DE_ROWS["passiv"]`, 6 строк): wird / werden + Partizip II, wurde / wurden, Perfekt ist … worden (не geworden), кто делает → von + Dat. (Die IT prüft den Antrag. → Der Antrag wird von der IT geprüft.), с модальным — в конце Partizip II + werden (Das Dashboard musste jedes Quartal neu erstellt werden.), es — сразу после wurde (Am Ende wurde es vom Vorstandsvorsitzenden in der Sitzung gezeigt.). Доказательства: tips_need 27.12 — «тема урока без таблицы: passiv, уроков 2»; de903_U3_B1 (Interview 3, ключевая грамматика — passiv, 13 пунктов) шёл 27.12; промахи 2.5 «musste das Dashboard neu erstellt jedes Quartal werden», «wurde in der Sitzung vom Vorstandsvorsitzenden es gezeigt» (исправил преподаватель), зажигалась только g-wortstellung.
+- Проверка: Playwright — de903_U3 part2 и dtz7 part2 (B1) в круге 1440x900 и 1366x768: 43 значка, не налезают друг на друга и за экран; в видеоуроке (meet, учитель 1440x900 и 1366x768) значки не на окнах видео, таблица «Pass» открывается целиком (640x369, без прокрутки), язык один (uk).
+- Откат: убрать `"passiv"` из `DE_GRAM`, `DE_IC["passiv"]` и `DE_ROWS["passiv"]`, `python3 tools/tips_build.py`.
+
 ## 22.12.2026 (ночь) — ❄ «Розморозка» в ⚡ Слова-спринт (thaw.js?v=2, sprint.html, basket.html, bkx.js?v=3, sx.js?v=17; просьба преподавателя «реально крутой тренажёр»)
 
 - **Движок `thaw.js`** (`window.Thaw = {start, flake, syl, _cur}`), без зависимостей; страница отдаёт ему слова `{k, w, tr, sk, ex:[{p,f,q,t}]}` и колбэки (`play/say/onSkill/onWord/avaPool/story…`). Станции: іній · осколки · ліхтарик · магніт der/die/das · снігопад · нитки · відлуння · голос (SpeechRecognition; нет микрофона → «впиши») · капіж · історія; бонус — лавина 60 с (снеговик, половинки слов).

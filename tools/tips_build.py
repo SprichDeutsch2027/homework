@@ -74,11 +74,13 @@ DE_GRAM = ["fragen", "praesens", "plural", "akkusativ", "negation", "possessiv",
            # 22.12: B1 — темы уроков без таблицы (futur, zu_inf, genitiv, wenn_als) и ошибки/объяснения (verb_praep, indirekt, adj_der, relativ)
            "futur", "wenn_als", "zu_inf", "genitiv", "verb_praep", "indirekt", "adj_der", "relativ",
            # 25.12: Konjunktiv II — тема 2 уроков 25.12 без таблицы (de84_U8 A2 «Hochzeit», de94_U15 B1 «Flohmarkt»)
-           "konj2"]
+           "konj2",
+           # 27.12: Passiv — ключевая грамматика de903_U3_B1 (Interview 3, 13 пунктов), урок шёл 27.12 (AnnTyk), таблицы не было
+           "passiv"]
 DE_IC = {"fragen": "wer?", "praesens": "-st", "plural": "-en", "akkusativ": "den", "negation": "kein", "possessiv": "mein", "trennbar": "auf|", "zeit": "um",
          "imperativ": "!", "vokalwechsel": "ä", "zahlen": "21", "dativ": "dem", "perfekt": "ge-", "weil": "weil", "reflexiv": "sich", "wechselpraep": "in",
          "war_hatte": "war", "komparativ": "-er", "adj_ein": "gut-", "konnektoren": "denn", "wortstellung": "V2", "dieser": "dies", "hin_her": "hin", "indefinit": "man",
-         "futur": "wird", "wenn_als": "als", "zu_inf": "zu", "genitiv": "des", "verb_praep": "auf+", "indirekt": "ob", "adj_der": "-es", "relativ": ",der", "konj2": "wäre"}
+         "futur": "wird", "wenn_als": "als", "zu_inf": "zu", "genitiv": "des", "verb_praep": "auf+", "indirekt": "ob", "adj_der": "-es", "relativ": ",der", "konj2": "wäre", "passiv": "Pass"}
 
 # 18.12: дополнительные строки к шпаргалкам тем Грамматики (по ошибкам на уроках) — дописываются в конец таблицы темы
 # 24.12: Partizip II ×13 в 9 уроках A2–B1 (сам 0; dtz6 «reservieren → reserviert», «verpassen → verpasst»; объяснения «Там Perfekt — нужно verpasst», «Perfekt: hat untersucht») —
@@ -142,6 +144,14 @@ DE_ADD.update({
 })
 # 22.12: таблицы, которые лучше пересобрать целиком (строки шпаргалки темы заменяются)
 DE_ROWS = {
+    # 27.12: passiv — правило урока de903_U3_B1 (wird/werden, wurde/wurden, muss … werden, von + Dat.) и ошибки 27.12 в 2.5:
+    # «musste das Dashboard neu erstellt jedes Quartal werden», «wurde in der Sitzung vom Vorstandsvorsitzenden es gezeigt» (сам 0, исправил преподаватель)
+    "passiv": [["Präsens: wird / werden + Partizip II", "Der Bericht wird geprüft. · Die Berichte werden geprüft."],
+               ["Präteritum: wurde / wurden", "Die Seite wurde programmiert. · Die Kennzahlen wurden dargestellt."],
+               ["Perfekt: ist … worden", "Die Daten sind aufbereitet worden. ({не||не} geworden)"],
+               ["{кто делает → von + Dat.||хто робить → von + Dat.}", "Die IT prüft den Antrag. → Der Antrag wird von der IT geprüft."],
+               ["{с модальным: в конце Partizip II + werden||з модальним: у кінці Partizip II + werden}", "Das Dashboard musste jedes Quartal neu erstellt werden."],
+               ["es, ihn {— сразу после wurde||— одразу після wurde}", "Am Ende wurde es vom Vorstandsvorsitzenden in der Sitzung gezeigt."]],
     # 25.12: konj2 — примеры из уроков 25.12 (de84_U8: hätte gern, Könnten Sie … без nicht, würde Oma gern … tanzen; de94_U15: An Ihrer Stelle würde ich …),
     # ⚠ урока «ich hatte = у меня было, ich hätte gern = я бы хотел»
     "konj2": [["sein", "ich wäre · wir wären"], ["haben", "ich hätte ({не||не} hatte — {было||було})"], ["können", "ich könnte · Könnten Sie …?"],
