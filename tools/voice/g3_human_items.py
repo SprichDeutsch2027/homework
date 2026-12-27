@@ -16,7 +16,7 @@ def main():
             for k, v in json.load(open(mp)).items():
                 if k.startswith("_") or not isinstance(v, dict) or "text" not in v: continue
                 m = re.match(r"^[a-z]+_[a-z]+?(\d+)([mf])$", k); g = v.get("g") or (m.group(2) if m else k[-1])
-                base = {"tl": tl, "text": v["text"], "who": f"{label}_{g}", "pair": m.group(1) if m else k, "kind": label}
+                base = {"tl": tl, "text": v["text"], "said": v.get("said"), "who": f"{label}_{g}", "pair": m.group(1) if m else k, "kind": label}
                 if os.path.exists(os.path.join(d, k + ".wav")): I.append({**base, "id": f"{label}/{k}", "src": os.path.join(d, k + ".wav"), "take": "best"})
                 for t in sorted(glob.glob(os.path.join(os.path.dirname(d), "qwen_cl_all", k + "__*.wav"))):
                     I.append({**base, "id": f"{label}/{k}__{t.rsplit('__', 1)[1][:-4]}", "src": t, "take": t.rsplit("__", 1)[1][:-4]})

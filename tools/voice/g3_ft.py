@@ -28,7 +28,7 @@ def data(a):
             ok.append((dist(r["f"], r["text"], N[tl]), i)); st[1] += 1
         ok.sort()
         if not ok or ok[0][0] > 1.2: continue
-        out.append({"id": rec, "tl": tl, "g": g, "text": T[0][1]["text"], "good": I[ok[0][1]]["src"], "bad": I[ok[-1][1]]["src"] if len(ok) > 1 and ok[-1][0] - ok[0][0] > 0.25 else None, "d": [round(x[0], 3) for x in ok]})
+        out.append({"id": rec, "tl": tl, "g": g, "text": T[0][1]["text"], "said": I[ok[0][1]].get("said"), "good": I[ok[0][1]]["src"], "bad": I[ok[-1][1]]["src"] if len(ok) > 1 and ok[-1][0] - ok[0][0] > 0.25 else None, "d": [round(x[0], 3) for x in ok]})
     json.dump(out, open(a[0], "w"), ensure_ascii=False, indent=0)
     print("дублей", st[0], "годных", st[1], "| записей", len(out), "с парой", sum(1 for x in out if x["bad"]), "| расстояние лучших", round(float(np.median([x["d"][0] for x in out])), 2), "худших", round(float(np.median([x["d"][-1] for x in out if x["bad"]])), 2))
 
@@ -60,7 +60,7 @@ def merge(m, spec):
         print(f"LORA {os.path.basename(f)}: {n} слоёв, сила {sc:.3f}", flush=True)
 
 def train(a):
-    import torch, torch.nn.functional as TF, soundfile as sf
+    import torch, torch.nn.functional as TF
     from safetensors.torch import save_file
     from qwen_tts import Qwen3TTSModel
     from g3_synth import local, QWEN_LANG, hint
@@ -72,14 +72,13 @@ def train(a):
     m = Qwen3TTSModel.from_pretrained(local(os.environ.get("QWEN_BASE", "Qwen/Qwen3-TTS-12Hz-0.6B-Base")), device_map="cpu", dtype=torch.float32); T = m.model.talker; cfg = m.model.config.talker_config
     pr = {}; cap = {}; gen = T.generate
     def stop(**k): cap.update(k); raise StopIteration
-    def codes(p):
-        w, sr = sf.read(p, dtype="float32"); return m.model.speech_tokenizer.encode(w, sr=sr).audio_codes[0].long()
+    codes = lambda p: torch.from_numpy(np.load(p[:-4] + ".npy").astype("int64"))      # только исходные коды синтеза: перекодированная запись — «шум» (потери кода 0: 5,9 против 0,8)
     X = []
     for x in D:
         key = (x["tl"], x["g"])
         if key not in pr: pr[key] = m.create_voice_clone_prompt(ref_audio=os.path.join(a[1], "ref_%s_%s.wav" % key), ref_text=open(os.path.join(a[1], "ref_%s_%s.txt" % key)).read().strip())
         T.generate = stop
-        try: m.generate_voice_clone(text=hint(x["tl"], tts_text(x["text"])), language=QWEN_LANG[x["tl"]], voice_clone_prompt=pr[key], max_new_tokens=9)
+        try: m.generate_voice_clone(text=x.get("said") or hint(x["tl"], tts_text(x["text"])), language=QWEN_LANG[x["tl"]], voice_clone_prompt=pr[key], max_new_tokens=9)
         except (StopIteration, RuntimeError):
             if "inputs_embeds" not in cap: raise
         X.append({"pre": cap["inputs_embeds"].detach().clone(), "tr": cap["trailing_text_hidden"].detach().clone(), "pad": cap["tts_pad_embed"].detach().clone(), "good": codes(x["good"]), "bad": codes(x["bad"]) if mode == "dpo" else None}); cap.clear()

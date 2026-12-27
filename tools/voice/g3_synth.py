@@ -183,9 +183,10 @@ def take_batch(f, ver, tl, text, say, v, takes, extra, tries):
     nt = int(os.environ.get("TAKES_W", takes)) if word else takes
     asks = len(text.split()) > 2 and needs_rise(tl, text)
     def gen(n):
-        ws, sr = f.batch(say, v, n); out = []
-        for w in ws:
+        ws, sr = f.batch(say, v, n); out = []; cs_ = getattr(f, "codes", None)
+        for i_, w in enumerate(ws):
             a = norm(w); n_try, cut = 1, None
+            if not word and cs_ and len(cs_) == len(ws): take_batch.codes.append((a, cs_[i_]))      # сам массив записи — ключ (сравнение через is)
             out.append([a, sr, n_try, cut])
         if tries > 1 and word:
             for rnd in range(2, tries + 1):
@@ -199,7 +200,7 @@ def take_batch(f, ver, tl, text, say, v, takes, extra, tries):
                     from lex import cut_tail
                     o[0] = cut_tail(o[0], o[1], tl_); o[3] = tl_[0]
         return out
-    cands = gen(nt); pers, rises, best, allc, oks = [], [], None, [], []
+    take_batch.codes = []; cands = gen(nt); pers, rises, best, allc, oks = [], [], None, [], []
     def score(cs):
         nonlocal best
         for a, sr, n_try, cut in cs:
@@ -276,12 +277,15 @@ def engine(kind, tl, refs):
         if os.environ.get("LORA"): __import__("g3_ft").merge(m, os.environ["LORA"])      # 27.12 (Г4): наша надстройка поверх Qwen3-TTS
         pr = {v: m.create_voice_clone_prompt(ref_audio=os.path.join(refs, f"ref_{tl}_{v}.wav"),
                                              ref_text=open(os.path.join(refs, f"ref_{tl}_{v}.txt")).read().strip()) for v in ("f", "m")}
+        last = {}; gen0 = m.model.generate      # 27.12 (Г4): исходные коды звука каждого дубля — для дообучения (перекодирование готовой записи совпадает лишь на 42–55 %)
+        def gen1(*a_, **k_): r_ = gen0(*a_, **k_); last["c"] = [c.cpu().numpy().astype("int16") for c in r_[0]]; return r_
+        m.model.generate = gen1
         cur = {}      # 26.12 (вечер): CTX=1 — образец на одну запись (контекст диалога), см. ctx_prompt
         P = lambda v: cur.get(v) or pr[v]
         def f(t, v):
             w, sr = m.generate_voice_clone(text=t, language=QWEN_LANG[tl], voice_clone_prompt=P(v), max_new_tokens=qcap(t)); return w[0], sr
         def batch(t, v, n):      # 24.12 (запуск 09:20): n дублей одной пачкой — на 17–24 % быстрее на запись (Actions 51536904816)
-            w, sr = m.generate_voice_clone(text=[t] * n, language=[QWEN_LANG[tl]] * n, voice_clone_prompt=P(v) * n, max_new_tokens=qcap(t)); return list(w), sr
+            w, sr = m.generate_voice_clone(text=[t] * n, language=[QWEN_LANG[tl]] * n, voice_clone_prompt=P(v) * n, max_new_tokens=qcap(t)); f.codes = last.get("c"); return list(w), sr
         def ctx_prompt(v, ctx, cdir, ver=None):
             """26.12 (вечер, живость): реплика в диалоге отдельно от предыдущей звучит «сама по себе». CTX=1: предыдущая реплика собеседника озвучивается ТЕМ ЖЕ голосом
             (образец v5 → 2 дубля, лучший по распознавателю) и приклеивается к образцу: ref = образец + 0,35 с тишины + реплика, ref_text = текст образца + реплика.
@@ -382,7 +386,10 @@ def main():
         # 24.12 (чат, 14:50): ALLTAKES=1 — сохранить и все дубли (OUT/<модель>_all/<id>__<n>.wav): трудные слова потом выбирает «комиссия» нескольких независимых распознавателей (g3_jury.py)
         if os.environ.get("ALLTAKES") == "1" and getattr(take_batch, "last_all", None):
             os.makedirs(od + "_all", exist_ok=True)
-            for n_, c_ in enumerate(take_batch.last_all): sf.write(os.path.join(od + "_all", f"{iid}__{n_}.wav"), c_[1], c_[2])
+            for n_, c_ in enumerate(take_batch.last_all):
+                sf.write(os.path.join(od + "_all", f"{iid}__{n_}.wav"), c_[1], c_[2])
+                for a_, k_ in take_batch.codes:
+                    if a_ is c_[1]: np.save(os.path.join(od + "_all", f"{iid}__{n_}.npy"), k_)      # коды звука (кадры × 16) — g3_ft.py
             take_batch.last_all = None
         meta[iid] = {"text": text, "said": say, "voice": v, "synth_s": round(time.time() - t1, 1), "audio_s": round(len(a) / sr, 2), "tries": n_try}
         if cut is not None: meta[iid]["cut"] = cut
