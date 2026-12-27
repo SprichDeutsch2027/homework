@@ -381,5 +381,36 @@
 "v6": "40 из 40"
 }
 }
+},
+"fresh_m7": {
+"run_synth": 52153868414,
+"run_turbo": 52156135343,
+"summary": {
+"v6b|de|m": {
+"n": 20,
+"dist_best": 0.78,
+"dist_sel": 0.78,
+"dist_rand": 0.89,
+"closer": 2,
+"p": 0.285,
+"rest_best": 0.71,
+"rest_sel": 0.74,
+"end_best": -5.5,
+"end_sel": -5.5,
+"move_best": 35.1,
+"move_sel": 35.76,
+"words_ok_best": 17,
+"words_ok_sel": 18
+}
+},
+"same20": {
+"v5": 0.9,
+"v6": 0.88,
+"m7": 0.78,
+"end": "−6,8 → −5,5",
+"move": "42 → 35 (люди 32)",
+"turbo_no_errors": "18 = 18 = 18 из 20 (m7: «einen» → «ein» 1 раз)",
+"f0": 125
+}
 }
 }
