@@ -1,0 +1,46 @@
+# 3D-городок (27.12.2026): реплики. код | голос f/m | немецкий | українською | по-русски   (y — говорит ученик)
+r1 | f | Hallo! Schön, dass du da bist! | Привіт! Чудово, що ти тут! | Привет! Здорово, что ты здесь!
+r2 | f | Es ist so dunkel hier. Mach bitte die Lampe an. | Тут так темно. Увімкни, будь ласка, лампу. | Здесь так темно. Включи, пожалуйста, лампу.
+r3 | f | Danke, viel besser! | Дякую, набагато краще! | Спасибо, намного лучше!
+r4 | f | Mir ist kalt. Mach bitte das Fenster zu. | Мені холодно. Зачини, будь ласка, вікно. | Мне холодно. Закрой, пожалуйста, окно.
+r5 | f | Hilfst du mir in der Küche? | Допоможеш мені на кухні? | Поможешь мне на кухне?
+r6 | f | Stell bitte den Topf auf den Herd. | Постав, будь ласка, каструлю на плиту. | Поставь, пожалуйста, кастрюлю на плиту.
+r7 | f | Leg den Käse in den Kühlschrank. | Поклади сир у холодильник. | Положи сыр в холодильник.
+r8 | f | Stell den Teller auf den Tisch. | Постав тарілку на стіл. | Поставь тарелку на стол.
+r9 | f | Leg das Kissen auf das Sofa. | Поклади подушку на диван. | Положи подушку на диван.
+r10 | f | Das Buch liegt unter dem Tisch. Gib es mir bitte! | Книжка лежить під столом. Дай її мені, будь ласка! | Книга лежит под столом. Дай её мне, пожалуйста!
+r11 | f | Super, danke! Jetzt können die Gäste kommen. | Супер, дякую! Тепер можуть приходити гості. | Супер, спасибо! Теперь могут приходить гости.
+r12 | f | Nein, das meine ich nicht. | Ні, я не про це. | Нет, я не об этом.
+r13 | f | Fast! Aber nicht dort. | Майже! Але не туди. | Почти! Но не туда.
+b1 | m | Guten Abend! Setzen Sie sich bitte. | Добрий вечір! Сідайте, будь ласка. | Добрый вечер! Садитесь, пожалуйста.
+b2 | m | Hier ist die Speisekarte. Was möchten Sie? | Ось меню. Що бажаєте? | Вот меню. Что желаете?
+y1 | f | Ich hätte gern eine Suppe, bitte. | Мені, будь ласка, суп. | Мне, пожалуйста, суп.
+y2 | f | Ich nehme einen Burger, bitte. | Я візьму бургер, будь ласка. | Я возьму бургер, пожалуйста.
+b3 | m | Sehr gern! Einen Moment, bitte. | Залюбки! Одну хвилинку. | С удовольствием! Одну минутку.
+b4 | m | Hier ist Ihre Suppe. Guten Appetit! | Ось ваш суп. Смачного! | Вот ваш суп. Приятного аппетита!
+b5 | m | Hier ist Ihr Burger. Guten Appetit! | Ось ваш бургер. Смачного! | Вот ваш бургер. Приятного аппетита!
+b6 | m | Hat es Ihnen geschmeckt? | Вам смакувало? | Вам понравилось?
+y3 | f | Ja, es war sehr lecker. Ich möchte bitte zahlen. | Так, було дуже смачно. Я хочу розрахуватися. | Да, было очень вкусно. Я хочу расплатиться.
+b7 | m | Das macht acht Euro, bitte. | З вас вісім євро. | С вас восемь евро.
+y4 | f | Hier sind zehn Euro. Stimmt so. | Ось десять євро. Решти не треба. | Вот десять евро. Сдачи не надо.
+b8 | m | Vielen Dank! Einen schönen Abend noch! | Дуже дякую! Гарного вечора! | Большое спасибо! Хорошего вечера!
+o1 | m | Hallo! Ich koche heute Suppe, aber ich habe keine Zwiebeln mehr. | Привіт! Я сьогодні варю суп, але в мене закінчилася цибуля. | Привет! Я сегодня варю суп, но у меня закончился лук.
+o2 | m | Kannst du mir bitte Zwiebeln und Karotten vom Markt holen? | Можеш принести мені з ринку цибулю й моркву? | Можешь принести мне с рынка лук и морковь?
+y5 | f | Ja, klar! Wo ist der Markt? | Так, звісно! Де ринок? | Да, конечно! Где рынок?
+o3 | m | Geh am Weihnachtsbaum vorbei. Der Markt ist neben der Kirche. | Пройди повз ялинку. Ринок біля церкви. | Пройди мимо ёлки. Рынок рядом с церковью.
+v1 | f | Guten Abend! Was darf es sein? | Добрий вечір! Що вам запропонувати? | Добрый вечер! Что вам предложить?
+y6 | f | Ich brauche Zwiebeln und Karotten. | Мені потрібні цибуля й морква. | Мне нужны лук и морковь.
+v2 | f | Gern! Nehmen Sie sich bitte alles aus den Kisten. | Прошу! Беріть усе з ящиків. | Пожалуйста! Берите всё из ящиков.
+v3 | f | Das ist leider falsch. Schauen Sie noch mal. | На жаль, це не те. Подивіться ще раз. | К сожалению, это не то. Посмотрите ещё раз.
+v4 | f | Möchten Sie noch etwas? | Бажаєте ще щось? | Желаете что-нибудь ещё?
+y7 | f | Nein danke, das ist alles. | Ні, дякую, це все. | Нет, спасибо, это всё.
+v5 | f | Das macht drei Euro fünfzig. | З вас три євро п'ятдесят. | С вас три евро пятьдесят.
+y8 | f | Hier, bitte. Auf Wiedersehen! | Ось, прошу. До побачення! | Вот, пожалуйста. До свидания!
+o4 | m | Wunderbar, danke! Jetzt wird die Suppe gut. | Чудово, дякую! Тепер суп буде смачний. | Чудесно, спасибо! Теперь суп получится.
+p1 | m | Entschuldigung, ich suche ein Taxi. Können Sie mir helfen? | Вибачте, я шукаю таксі. Можете мені допомогти? | Извините, я ищу такси. Можете мне помочь?
+y9 | f | Gehen Sie geradeaus und dann links. | Ідіть прямо, а потім ліворуч. | Идите прямо, а потом налево.
+y10 | f | Gehen Sie geradeaus und dann rechts. | Ідіть прямо, а потім праворуч. | Идите прямо, а потом направо.
+y11 | f | Gehen Sie zurück zur Kirche. | Поверніться до церкви. | Вернитесь к церкви.
+p2 | m | Vielen Dank! | Дуже дякую! | Большое спасибо!
+p3 | m | Hier ist leider kein Taxi. | Тут, на жаль, немає таксі. | Здесь, к сожалению, нет такси.
+p4 | m | Ah, da steht es ja! Danke schön! | А, ось воно стоїть! Щиро дякую! | А, вот оно стоит! Спасибо большое!
