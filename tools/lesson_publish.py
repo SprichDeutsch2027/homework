@@ -57,6 +57,10 @@ def prep_page(src, repo):
         sys.exit(f"{src}: в странице есть комментарий с ключами — ключи на сайт не кладём; убери его")
     if 'name="robots"' not in page:
         page = re.sub(r"<head([^>]*)>", r'<head\1><meta name="robots" content="noindex, nofollow">', page, count=1)
+    # 27.12 (преподаватель: «Добавить»): без viewport телефон считает экран 980 px — урок мелкий и обрезан по бокам
+    if not re.search(r'name=["\']viewport', page):
+        page = re.sub(r"(<meta charset=[^>]*>)", r'\1<meta name="viewport" content="width=device-width, initial-scale=1">', page, count=1, flags=re.I) if re.search(r"<meta charset=", page, re.I) \
+            else re.sub(r"<head([^>]*)>", r'<head\1><meta name="viewport" content="width=device-width, initial-scale=1">', page, count=1)
     # 21.12 (преподаватель: «почему 1.1 не в круге», en29_U14): у коллажа не было ширины — шаблон English US 3.0 стилизует только .pic img,
     # картинка вставала в натуральную ширину 1344 px, ringFit считал блок «широким» и показывал 1.1 листом. Нет правила .collage — добавляем.
     if 'class="collage"' in page and not re.search(r"\.collage\s*\{", page):
