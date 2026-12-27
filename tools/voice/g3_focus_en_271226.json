@@ -1,0 +1,2454 @@
+{
+"P": {
+"en_t2x004": {
+"text": "And where do you live now?",
+"foc": "now",
+"takes": [
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t2x004__0.wav",
+"heard": "And where do you live now?",
+"ok": true,
+"k": 5,
+"z_foc": -2.8,
+"top": false,
+"pk_foc": -2.329621059022481
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t2x004__1.wav",
+"heard": "And where do you live now?",
+"ok": true,
+"k": 5,
+"z_foc": 1.52,
+"top": true,
+"pk_foc": 5.343771741429913
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t2x004__2.wav",
+"heard": "And where do you live now?",
+"ok": true,
+"k": 5,
+"z_foc": -1.01,
+"top": false,
+"pk_foc": 2.350084056851597
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t2x004__3.wav",
+"heard": "And where do you live now?",
+"ok": true,
+"k": 5,
+"z_foc": -1.1,
+"top": false,
+"pk_foc": -0.45989186387468534
+}
+],
+"chosen": {
+"f": "g3-focP_en_0/qwen_cl/en_t2x004.wav",
+"heard": "And where do you live now?",
+"ok": true,
+"k": 5,
+"z_foc": 1.52,
+"top": true,
+"pk_foc": 5.343771741429913
+}
+},
+"en_t2x008": {
+"text": "Cool! I only speak German. And a little English.",
+"foc": "only",
+"takes": [
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t2x008__0.wav",
+"heard": "Cool, I only speak German, and a little English.",
+"ok": true,
+"k": 2,
+"z_foc": -0.06,
+"top": false,
+"pk_foc": 1.6853364850143935
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t2x008__1.wav",
+"heard": "Cool, I only speak German and a little English.",
+"ok": true,
+"k": 2,
+"z_foc": 0.1,
+"top": false,
+"pk_foc": 3.2715659396288963
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t2x008__2.wav",
+"heard": "Cool. I only speak German. And a little English.",
+"ok": true,
+"k": 2,
+"z_foc": -0.98,
+"top": false,
+"pk_foc": 0.7382097809826189
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t2x008__3.wav",
+"heard": "Cool. I only speak German and a little English.",
+"ok": true,
+"k": 2,
+"z_foc": 0.43,
+"top": false,
+"pk_foc": 5.611384968456948
+}
+],
+"chosen": {
+"f": "g3-focP_en_1/qwen_cl/en_t2x008.wav",
+"heard": "Cool, I only speak German, and a little English.",
+"ok": true,
+"k": 2,
+"z_foc": -0.06,
+"top": false,
+"pk_foc": 1.6853364850143935
+}
+},
+"en_t2x010": {
+"text": "Thank you! I understand a lot already.",
+"foc": "lot",
+"takes": [
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t2x010__0.wav",
+"heard": "Thank you. I understand a lot already.",
+"ok": true,
+"k": 5,
+"z_foc": -1.46,
+"top": false,
+"pk_foc": -2.839536133568815
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t2x010__1.wav",
+"heard": "Thank you. I understand a lot already.",
+"ok": true,
+"k": 5,
+"z_foc": -0.39,
+"top": false,
+"pk_foc": 0.10430330035679258
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t2x010__2.wav",
+"heard": "Thank you. I understand a lot already.",
+"ok": true,
+"k": 5,
+"z_foc": 0.58,
+"top": false,
+"pk_foc": 0.5077280995146267
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t2x010__3.wav",
+"heard": "Thank you. I understand a lot already.",
+"ok": true,
+"k": 5,
+"z_foc": 0.44,
+"top": false,
+"pk_foc": 0.542596704088351
+}
+],
+"chosen": {
+"f": "g3-focP_en_0/qwen_cl/en_t2x010.wav",
+"heard": "Thank you. I understand a lot already.",
+"ok": true,
+"k": 5,
+"z_foc": -0.39,
+"top": false,
+"pk_foc": 0.10430330035679258
+}
+},
+"en_t3x011": {
+"text": "No, that's wrong! Four – five.",
+"foc": "wrong",
+"takes": [
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t3x011__0.wav",
+"heard": "No, that's wrong, 4 -5.",
+"ok": true,
+"k": 2,
+"z_foc": 1.38,
+"top": false,
+"pk_foc": 4.422688430192495
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t3x011__1.wav",
+"heard": "No, that's wrong. 4 -5.",
+"ok": true,
+"k": 2,
+"z_foc": -1.08,
+"top": false,
+"pk_foc": 4.464993556064867
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t3x011__2.wav",
+"heard": "No, that's wrong, 4 -5.",
+"ok": true,
+"k": 2,
+"z_foc": 1.14,
+"top": false,
+"pk_foc": 2.9513538326565403
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t3x011__3.wav",
+"heard": "No, that's wrong. Four, five.",
+"ok": true,
+"k": 2,
+"z_foc": 1.71,
+"top": false,
+"pk_foc": 2.881705795657244
+}
+],
+"chosen": {
+"f": "g3-focP_en_1/qwen_cl/en_t3x011.wav",
+"heard": "No, that's wrong, 4 -5.",
+"ok": true,
+"k": 2,
+"z_foc": 1.14,
+"top": false,
+"pk_foc": 2.9513538326565403
+}
+},
+"en_t4x003": {
+"text": "Twenty? That's expensive! I only have twelve euros.",
+"foc": "expensive",
+"takes": [
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t4x003__0.wav",
+"heard": "20? That's expensive. I only have 12 euros.",
+"ok": true,
+"k": 2,
+"z_foc": -2.73,
+"top": false,
+"pk_foc": -1.9725183040140317
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t4x003__1.wav",
+"heard": "Twenty? That's expensive. I only have 12 euros.",
+"ok": true,
+"k": 2,
+"z_foc": 1.23,
+"top": false,
+"pk_foc": 8.525815331585319
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t4x003__2.wav",
+"heard": "20? That's expensive. I only have 12 euros.",
+"ok": true,
+"k": 2,
+"z_foc": 1.46,
+"top": false,
+"pk_foc": 7.013965998800723
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t4x003__3.wav",
+"heard": "20? That's expensive. I only have 12 euros.",
+"ok": true,
+"k": 2,
+"z_foc": 1.02,
+"top": false,
+"pk_foc": 3.552206149613487
+}
+],
+"chosen": {
+"f": "g3-focP_en_0/qwen_cl/en_t4x003.wav",
+"heard": "Twenty? That's expensive. I only have 12 euros.",
+"ok": true,
+"k": 2,
+"z_foc": 1.23,
+"top": false,
+"pk_foc": 8.525815331585319
+}
+},
+"en_t4x005": {
+"text": "Old, yes. But it doesn't work!",
+"foc": "work",
+"takes": [
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t4x005__0.wav",
+"heard": "Old yes, but it doesn't work.",
+"ok": true,
+"k": 5,
+"z_foc": 0.39,
+"top": false,
+"pk_foc": 3.6429861973276267
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t4x005__1.wav",
+"heard": "Old yes, but it doesn't work",
+"ok": true,
+"k": 5,
+"z_foc": 0.44,
+"top": false,
+"pk_foc": 1.973579801685305
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t4x005__2.wav",
+"heard": "Old yes, but it doesn't work.",
+"ok": true,
+"k": 5,
+"z_foc": -2.08,
+"top": false,
+"pk_foc": 4.37172862800361
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t4x005__3.wav",
+"heard": "Old yes, but it doesn't work.",
+"ok": true,
+"k": 5,
+"z_foc": 1.67,
+"top": false,
+"pk_foc": 6.7139802070776415
+}
+],
+"chosen": {
+"f": "g3-focP_en_1/qwen_cl/en_t4x005.wav",
+"heard": "Old yes, but it doesn't work",
+"ok": true,
+"k": 5,
+"z_foc": 0.44,
+"top": false,
+"pk_foc": 1.973579801685305
+}
+},
+"en_t4x010": {
+"text": "But you have a cheap lamp!",
+"foc": "cheap",
+"takes": [
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t4x010__0.wav",
+"heard": "But you have a cheap lamp.",
+"ok": true,
+"k": 4,
+"z_foc": -3.44,
+"top": false,
+"pk_foc": 0.8939628767857919
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t4x010__1.wav",
+"heard": "But you have a cheap lamp.",
+"ok": true,
+"k": 4,
+"z_foc": -0.3,
+"top": false,
+"pk_foc": 3.1424930746579505
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t4x010__2.wav",
+"heard": "But you have a cheap lamp.",
+"ok": true,
+"k": 4,
+"z_foc": 1.52,
+"top": true,
+"pk_foc": 2.8451461991037625
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t4x010__3.wav",
+"heard": "But you have a cheap lamp.",
+"ok": true,
+"k": 4,
+"z_foc": -2.26,
+"top": false,
+"pk_foc": 0.2874361609471515
+}
+],
+"chosen": {
+"f": "g3-focP_en_0/qwen_cl/en_t4x010.wav",
+"heard": "But you have a cheap lamp.",
+"ok": true,
+"k": 4,
+"z_foc": 1.52,
+"top": true,
+"pk_foc": 2.8451461991037625
+}
+},
+"en_t5x003": {
+"text": "No, I work until five on Monday.",
+"foc": "five",
+"takes": [
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t5x003__0.wav",
+"heard": "No, I work until 5 on Monday.",
+"ok": true,
+"k": 4,
+"z_foc": 2.0,
+"top": false,
+"pk_foc": 6.539860386630592
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t5x003__1.wav",
+"heard": "No, I work until 5 on Monday.",
+"ok": true,
+"k": 4,
+"z_foc": 0.65,
+"top": false,
+"pk_foc": 2.580775430215873
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t5x003__2.wav",
+"heard": "No, I work until 5 on Monday.",
+"ok": true,
+"k": 4,
+"z_foc": 1.58,
+"top": false,
+"pk_foc": 3.9882470537626813
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t5x003__3.wav",
+"heard": "No, I work until 5 on Monday.",
+"ok": true,
+"k": 4,
+"z_foc": -0.07,
+"top": false,
+"pk_foc": 1.3919884510899312
+}
+],
+"chosen": {
+"f": "g3-focP_en_1/qwen_cl/en_t5x003.wav",
+"heard": "No, I work until 5 on Monday.",
+"ok": true,
+"k": 4,
+"z_foc": 2.0,
+"top": false,
+"pk_foc": 6.539860386630592
+}
+},
+"en_t5x004": {
+"text": "Hmm. Then I take her. But on Thursday you take her!",
+"foc": "Thursday",
+"takes": [
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t5x004__0.wav",
+"heard": "Hmm, then I take her? But on Thursday, you take her.",
+"ok": true,
+"k": 7,
+"z_foc": 0.95,
+"top": false,
+"pk_foc": 11.288037137795733
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t5x004__1.wav",
+"heard": "Hmm, then I take her. But on Thursday you take her.",
+"ok": true,
+"k": 7,
+"z_foc": 0.59,
+"top": false,
+"pk_foc": 3.9618798838327534
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t5x004__2.wav",
+"heard": "Hmm, then I take her. But on Thursday, you take her.",
+"ok": true,
+"k": 7,
+"z_foc": 0.49,
+"top": false,
+"pk_foc": 8.343306190713033
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t5x004__3.wav",
+"heard": "Hmm, then I take her, but on Thursday you take her.",
+"ok": true,
+"k": 7,
+"z_foc": 2.14,
+"top": false,
+"pk_foc": 10.365666104518017
+}
+],
+"chosen": {
+"f": "g3-focP_en_0/qwen_cl/en_t5x004.wav",
+"heard": "Hmm, then I take her? But on Thursday, you take her.",
+"ok": true,
+"k": 7,
+"z_foc": 0.95,
+"top": false,
+"pk_foc": 11.288037137795733
+}
+},
+"en_t5x005": {
+"text": "OK. And Ben? He always comes home too late for dinner.",
+"foc": "always",
+"takes": [
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t5x005__0.wav",
+"heard": "Ok, and Ben? He always comes home too late for dinner.",
+"ok": true,
+"k": 4,
+"z_foc": 2.27,
+"top": true,
+"pk_foc": 3.0709503438786587
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t5x005__1.wav",
+"heard": "Okay, and Ben? He always comes home too late for dinner.",
+"ok": false,
+"k": 4,
+"z_foc": 1.79,
+"top": false,
+"pk_foc": 2.558279650520569
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t5x005__2.wav",
+"heard": "Okay, and Ben, he always comes home too late for dinner.",
+"ok": false,
+"k": 4,
+"z_foc": 1.23,
+"top": false,
+"pk_foc": 4.046833887732518
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t5x005__3.wav",
+"heard": "Okay, and Ben? He always comes home too late for dinner.",
+"ok": false,
+"k": 4,
+"z_foc": 1.47,
+"top": false,
+"pk_foc": 3.638629364624406
+}
+],
+"chosen": {
+"f": "g3-focP_en_1/qwen_cl/en_t5x005.wav",
+"heard": "Okay, and Ben? He always comes home too late for dinner.",
+"ok": false,
+"k": 4,
+"z_foc": 1.47,
+"top": false,
+"pk_foc": 3.638629364624406
+}
+},
+"en_t5x006": {
+"text": "Ben! Dinner is at seven. On time!",
+"foc": "seven",
+"takes": [
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t5x006__0.wav",
+"heard": "Ben, dinner is at 7, on time.",
+"ok": true,
+"k": 4,
+"z_foc": -1.61,
+"top": false,
+"pk_foc": 0.8425859420865629
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t5x006__1.wav",
+"heard": "Ben, dinner is at 7, on time.",
+"ok": true,
+"k": 4,
+"z_foc": -1.72,
+"top": false,
+"pk_foc": 3.276592111973745
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t5x006__2.wav",
+"heard": "Ben, dinner is at 7, on time.",
+"ok": true,
+"k": 4,
+"z_foc": -1.71,
+"top": false,
+"pk_foc": 0.976675731002888
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t5x006__3.wav",
+"heard": "Then, dinner is at 7, on time.",
+"ok": false,
+"k": 4,
+"z_foc": -1.23,
+"top": false,
+"pk_foc": 0.793275829526427
+}
+],
+"chosen": {
+"f": "g3-focP_en_0/qwen_cl/en_t5x006.wav",
+"heard": "Ben, dinner is at 7, on time.",
+"ok": true,
+"k": 4,
+"z_foc": -1.72,
+"top": false,
+"pk_foc": 3.276592111973745
+}
+},
+"en_t5x008": {
+"text": "It's quarter past seven!",
+"foc": "past",
+"takes": [
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t5x008__0.wav",
+"heard": "It's quarter past seven.",
+"ok": true,
+"k": 2,
+"z_foc": 1.33,
+"top": true,
+"pk_foc": 1.9724868883491027
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t5x008__1.wav",
+"heard": "It's quarter past seven.",
+"ok": true,
+"k": 2,
+"z_foc": 1.23,
+"top": false,
+"pk_foc": 1.6908646616986744
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t5x008__2.wav",
+"heard": "It's quarter past seven.",
+"ok": true,
+"k": 2,
+"z_foc": 1.08,
+"top": false,
+"pk_foc": 2.527535260574316
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t5x008__3.wav",
+"heard": "It's quarter past seven.",
+"ok": true,
+"k": 2,
+"z_foc": 1.29,
+"top": false,
+"pk_foc": 8.561473817605819
+}
+],
+"chosen": {
+"f": "g3-focP_en_1/qwen_cl/en_t5x008.wav",
+"heard": "It's quarter past seven.",
+"ok": true,
+"k": 2,
+"z_foc": 1.08,
+"top": false,
+"pk_foc": 2.527535260574316
+}
+},
+"en_t6x001": {
+"text": "That's your mother! Jana as a baby.",
+"foc": "mother",
+"takes": [
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t6x001__0.wav",
+"heard": "That's your mother, Jana as a baby.",
+"ok": true,
+"k": 2,
+"z_foc": 2.35,
+"top": true,
+"pk_foc": 7.970612239546027
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t6x001__1.wav",
+"heard": "That's your mother, Jana as a baby.",
+"ok": true,
+"k": 2,
+"z_foc": 1.36,
+"top": true,
+"pk_foc": 8.52155063841261
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t6x001__2.wav",
+"heard": "That's your mother, Jana, as a baby?",
+"ok": true,
+"k": 2,
+"z_foc": 2.16,
+"top": true,
+"pk_foc": 3.9851764171202015
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t6x001__3.wav",
+"heard": "That's your mother, Jana, as a baby.",
+"ok": true,
+"k": 2,
+"z_foc": 2.78,
+"top": true,
+"pk_foc": 9.773452516743063
+}
+],
+"chosen": {
+"f": "g3-focP_en_0/qwen_cl/en_t6x001.wav",
+"heard": "That's your mother, Jana, as a baby.",
+"ok": true,
+"k": 2,
+"z_foc": 2.78,
+"top": true,
+"pk_foc": 9.773452516743063
+}
+},
+"en_t6x005": {
+"text": "No, she doesn't have children. She's single.",
+"foc": "doesn't",
+"takes": [
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t6x005__0.wav",
+"heard": "No, she doesn't have children, she's single.",
+"ok": true,
+"k": 2,
+"z_foc": 1.39,
+"top": false,
+"pk_foc": 5.309653111048153
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t6x005__1.wav",
+"heard": "No, she doesn't have children. She's single.",
+"ok": true,
+"k": 2,
+"z_foc": 0.65,
+"top": false,
+"pk_foc": 2.1005888782935633
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t6x005__2.wav",
+"heard": "No, she doesn't have children. She's single.",
+"ok": true,
+"k": 2,
+"z_foc": -0.16,
+"top": false,
+"pk_foc": 1.2939608934586908
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t6x005__3.wav",
+"heard": "No, she doesn't have children. She's single.",
+"ok": true,
+"k": 2,
+"z_foc": -0.02,
+"top": false,
+"pk_foc": 0.5052662240905885
+}
+],
+"chosen": {
+"f": "g3-focP_en_1/qwen_cl/en_t6x005.wav",
+"heard": "No, she doesn't have children. She's single.",
+"ok": true,
+"k": 2,
+"z_foc": -0.16,
+"top": false,
+"pk_foc": 1.2939608934586908
+}
+},
+"en_t6x008": {
+"text": "Cool! My family is big!",
+"foc": "big",
+"takes": [
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t6x008__0.wav",
+"heard": "Cool, my family is big.",
+"ok": true,
+"k": 4,
+"z_foc": -3.06,
+"top": false,
+"pk_foc": -3.5084249810266512
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t6x008__1.wav",
+"heard": "Cool! My family is big!",
+"ok": true,
+"k": 4,
+"z_foc": 1.89,
+"top": true,
+"pk_foc": 4.153629358673087
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t6x008__2.wav",
+"heard": "Cool. My family is big.",
+"ok": true,
+"k": 4,
+"z_foc": 2.27,
+"top": true,
+"pk_foc": 9.359758368655351
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t6x008__3.wav",
+"heard": "Cool, my family is big.",
+"ok": true,
+"k": 4,
+"z_foc": -1.32,
+"top": false,
+"pk_foc": 0.5059628155941994
+}
+],
+"chosen": {
+"f": "g3-focP_en_0/qwen_cl/en_t6x008.wav",
+"heard": "Cool, my family is big.",
+"ok": true,
+"k": 4,
+"z_foc": -3.06,
+"top": false,
+"pk_foc": -3.5084249810266512
+}
+},
+"en_t6x009": {
+"text": "Yes, and your poster is great!",
+"foc": "great",
+"takes": [
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t6x009__0.wav",
+"heard": "Yes, and your poster is great.",
+"ok": true,
+"k": 5,
+"z_foc": 2.09,
+"top": true,
+"pk_foc": 10.76867402796107
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t6x009__1.wav",
+"heard": "Yes, and your poster is great.",
+"ok": true,
+"k": 5,
+"z_foc": 0.48,
+"top": false,
+"pk_foc": 3.6792187648440184
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t6x009__2.wav",
+"heard": "Yes, and your poster is great!",
+"ok": true,
+"k": 5,
+"z_foc": -1.26,
+"top": false,
+"pk_foc": 1.6372424780006865
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t6x009__3.wav",
+"heard": "Yes, and your poster is great.",
+"ok": true,
+"k": 5,
+"z_foc": -3.18,
+"top": false,
+"pk_foc": 0.48405118625142557
+}
+],
+"chosen": {
+"f": "g3-focP_en_1/qwen_cl/en_t6x009.wav",
+"heard": "Yes, and your poster is great.",
+"ok": true,
+"k": 5,
+"z_foc": -3.18,
+"top": false,
+"pk_foc": 0.48405118625142557
+}
+},
+"en_t4x017": {
+"text": "Max counts his money: he has exactly ten euros!",
+"foc": "exactly",
+"takes": [
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t4x017__0.wav",
+"heard": "Max counts his money. He has exactly 10 euros.",
+"ok": true,
+"k": 6,
+"z_foc": 1.35,
+"top": false,
+"pk_foc": 5.8245893774348
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t4x017__1.wav",
+"heard": "Max counts his money, he has exactly 10 euros.",
+"ok": true,
+"k": 6,
+"z_foc": -0.9,
+"top": false,
+"pk_foc": 2.1888322699794034
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t4x017__2.wav",
+"heard": "Max counts his money, he has exactly 10 euros.",
+"ok": true,
+"k": 6,
+"z_foc": -1.76,
+"top": false,
+"pk_foc": 2.9260516001789356
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t4x017__3.wav",
+"heard": "Max counts his money. He has exactly 10 euros.",
+"ok": true,
+"k": 6,
+"z_foc": -1.56,
+"top": false,
+"pk_foc": 0.5194765411794472
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t4x017__4.wav",
+"heard": "Max counts his money, he has exactly 10 euros.",
+"ok": true,
+"k": 6,
+"z_foc": -0.44,
+"top": false,
+"pk_foc": 3.3897344710588415
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t4x017__5.wav",
+"heard": "Max counts his money, he has exactly 10 euros.",
+"ok": true,
+"k": 6,
+"z_foc": 0.14,
+"top": false,
+"pk_foc": 4.0419145347640475
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t4x017__6.wav",
+"heard": "Max counts his money. He has exactly 10 euros.",
+"ok": true,
+"k": 6,
+"z_foc": 0.31,
+"top": false,
+"pk_foc": 5.398120435422974
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t4x017__7.wav",
+"heard": "Max counts his money, he has exactly 10 euros.",
+"ok": true,
+"k": 6,
+"z_foc": -1.96,
+"top": false,
+"pk_foc": 0.8866027585146932
+}
+],
+"chosen": {
+"f": "g3-focP_en_0/qwen_cl/en_t4x017.wav",
+"heard": "Max counts his money, he has exactly 10 euros.",
+"ok": true,
+"k": 6,
+"z_foc": -0.44,
+"top": false,
+"pk_foc": 3.3897344710588415
+}
+},
+"en_t2x016": {
+"text": "English is still hard, but she learns every day.",
+"foc": "hard",
+"takes": [
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t2x016__0.wav",
+"heard": "English is still hard, but she learns every day.",
+"ok": true,
+"k": 3,
+"z_foc": 4.01,
+"top": true,
+"pk_foc": 7.654549271683248
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t2x016__1.wav",
+"heard": "English is still hard, but she learns every day.",
+"ok": true,
+"k": 3,
+"z_foc": 1.97,
+"top": true,
+"pk_foc": 2.5102268584972753
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t2x016__2.wav",
+"heard": "English is still hard, but she learns every day.",
+"ok": true,
+"k": 3,
+"z_foc": -0.31,
+"top": false,
+"pk_foc": -0.2890777492945106
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t2x016__3.wav",
+"heard": "English is still hard, but she learns every day.",
+"ok": true,
+"k": 3,
+"z_foc": 0.22,
+"top": false,
+"pk_foc": 0.7621046391790871
+}
+],
+"chosen": {
+"f": "g3-focP_en_1/qwen_cl/en_t2x016.wav",
+"heard": "English is still hard, but she learns every day.",
+"ok": true,
+"k": 3,
+"z_foc": 1.97,
+"top": true,
+"pk_foc": 2.5102268584972753
+}
+},
+"en_t4x012": {
+"text": "He never has a lot of money.",
+"foc": "never",
+"takes": [
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t4x012__0.wav",
+"heard": "He never has a lot of money.",
+"ok": true,
+"k": 1,
+"z_foc": 0.74,
+"top": false,
+"pk_foc": 4.639712264097777
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t4x012__1.wav",
+"heard": "He never has a lot of money.",
+"ok": true,
+"k": 1,
+"z_foc": 1.67,
+"top": false,
+"pk_foc": 6.494562652545551
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t4x012__2.wav",
+"heard": "He never has a lot of money.",
+"ok": true,
+"k": 1,
+"z_foc": 1.78,
+"top": false,
+"pk_foc": 5.930529453964861
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t4x012__3.wav",
+"heard": "He never has a lot of money.",
+"ok": true,
+"k": 1,
+"z_foc": 2.73,
+"top": false,
+"pk_foc": 7.278696914732466
+}
+],
+"chosen": {
+"f": "g3-focP_en_0/qwen_cl/en_t4x012.wav",
+"heard": "He never has a lot of money.",
+"ok": true,
+"k": 1,
+"z_foc": 1.78,
+"top": false,
+"pk_foc": 5.930529453964861
+}
+},
+"en_t5x015": {
+"text": "But every day he comes home too late for dinner.",
+"foc": "every",
+"takes": [
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t5x015__0.wav",
+"heard": "But every day, he comes home too late for dinner.",
+"ok": true,
+"k": 1,
+"z_foc": 1.81,
+"top": false,
+"pk_foc": 7.346912620772724
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t5x015__1.wav",
+"heard": "but every day he comes home too late for dinner.",
+"ok": true,
+"k": 1,
+"z_foc": 2.18,
+"top": false,
+"pk_foc": 11.06286575873915
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t5x015__2.wav",
+"heard": "but every day he comes home too late for dinner.",
+"ok": true,
+"k": 1,
+"z_foc": 2.28,
+"top": false,
+"pk_foc": 13.459042816423418
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t5x015__3.wav",
+"heard": "But every day he comes home too late for dinner.",
+"ok": true,
+"k": 1,
+"z_foc": 0.5,
+"top": false,
+"pk_foc": 2.9320536841011116
+}
+],
+"chosen": {
+"f": "g3-focP_en_1/qwen_cl/en_t5x015.wav",
+"heard": "But every day, he comes home too late for dinner.",
+"ok": true,
+"k": 1,
+"z_foc": 1.81,
+"top": false,
+"pk_foc": 7.346912620772724
+}
+},
+"en_t6x015": {
+"text": "Aunt Lisa lives with Stefan. They don't have children.",
+"foc": "don't",
+"takes": [
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t6x015__0.wav",
+"heard": "Aunt Lisa lives with Stefan. They don't have children.",
+"ok": true,
+"k": 6,
+"z_foc": 1.19,
+"top": false,
+"pk_foc": 4.09072211578378
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t6x015__1.wav",
+"heard": "Aunt Lisa lives with Stefan. They don't have children.",
+"ok": true,
+"k": 6,
+"z_foc": -0.96,
+"top": false,
+"pk_foc": 0.5458123997968851
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t6x015__2.wav",
+"heard": "Aunt Lisa lives with Stefan. They don't have children.",
+"ok": true,
+"k": 6,
+"z_foc": -1.15,
+"top": false,
+"pk_foc": 0.17454806294165695
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t6x015__3.wav",
+"heard": "Aunt Lisa lives with Stefan. They don't have children.",
+"ok": true,
+"k": 6,
+"z_foc": 0.19,
+"top": false,
+"pk_foc": 0.9185858974260338
+}
+],
+"chosen": {
+"f": "g3-focP_en_0/qwen_cl/en_t6x015.wav",
+"heard": "Aunt Lisa lives with Stefan. They don't have children.",
+"ok": true,
+"k": 6,
+"z_foc": 1.19,
+"top": false,
+"pk_foc": 4.09072211578378
+}
+},
+"en_t4x009": {
+"text": "OK, twelve! Lisa, now I don't have any money.",
+"foc": "any",
+"takes": [
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t4x009__0.wav",
+"heard": "Okay, twelve. Lisa, now I don't have any money.",
+"ok": false,
+"k": 7,
+"z_foc": -0.31,
+"top": false,
+"pk_foc": 2.709496518792921
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t4x009__1.wav",
+"heard": "Okay, 12. Lisa, now I don't have any money.",
+"ok": false,
+"k": 7,
+"z_foc": -1.23,
+"top": false,
+"pk_foc": 1.9940493165765658
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t4x009__2.wav",
+"heard": "Okay, twelve, Lisa. Now I don't have any money.",
+"ok": false,
+"k": 7,
+"z_foc": -0.37,
+"top": false,
+"pk_foc": 2.2693154272760805
+},
+{
+"f": "g3-focP_en_1/qwen_cl_all/en_t4x009__3.wav",
+"heard": "Okay, twelve, Lisa, now I don't have any money.",
+"ok": false,
+"k": 7,
+"z_foc": -1.96,
+"top": false,
+"pk_foc": -0.38936410148090256
+}
+],
+"chosen": {
+"f": "g3-focP_en_1/qwen_cl/en_t4x009.wav",
+"heard": "Okay, twelve, Lisa, now I don't have any money.",
+"ok": false,
+"k": 7,
+"z_foc": -1.96,
+"top": false,
+"pk_foc": -0.38936410148090256
+}
+},
+"en_t3x019": {
+"text": "Now everything is right.",
+"foc": "everything",
+"takes": [
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t3x019__0.wav",
+"heard": "Now, everything is right.",
+"ok": true,
+"k": 1,
+"z_foc": 0.21,
+"top": false,
+"pk_foc": 6.048117209282156
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t3x019__1.wav",
+"heard": "Now everything is right.",
+"ok": true,
+"k": 1,
+"z_foc": 1.07,
+"top": false,
+"pk_foc": 7.477877953750464
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t3x019__2.wav",
+"heard": "Now everything is right.",
+"ok": true,
+"k": 1,
+"z_foc": 0.86,
+"top": false,
+"pk_foc": 1.3589365115372987
+},
+{
+"f": "g3-focP_en_0/qwen_cl_all/en_t3x019__3.wav",
+"heard": "Now everything is right.",
+"ok": true,
+"k": 1,
+"z_foc": 0.98,
+"top": false,
+"pk_foc": 4.908424273394171
+}
+],
+"chosen": {
+"f": "g3-focP_en_0/qwen_cl/en_t3x019.wav",
+"heard": "Now everything is right.",
+"ok": true,
+"k": 1,
+"z_foc": 1.07,
+"top": false,
+"pk_foc": 7.477877953750464
+}
+}
+},
+"E": {
+"en_t2x004": {
+"text": "And where do you live NOW?",
+"foc": "now",
+"takes": [
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t2x004__0.wav",
+"heard": "And where do you live now?",
+"ok": true,
+"k": 5,
+"z_foc": -0.43,
+"top": false,
+"pk_foc": 3.41049171173235
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t2x004__1.wav",
+"heard": "And where do you live now?",
+"ok": true,
+"k": 5,
+"z_foc": 0.84,
+"top": false,
+"pk_foc": 3.997512834893417
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t2x004__2.wav",
+"heard": "And where do you live now?",
+"ok": true,
+"k": 5,
+"z_foc": 2.43,
+"top": true,
+"pk_foc": 6.589090891118216
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t2x004__3.wav",
+"heard": "And where do you live now?",
+"ok": true,
+"k": 5,
+"z_foc": -1.54,
+"top": false,
+"pk_foc": -5.749494334396499
+}
+],
+"chosen": {
+"f": "g3-focE_en_0/qwen_cl/en_t2x004.wav",
+"heard": "And where do you live now?",
+"ok": true,
+"k": 5,
+"z_foc": 2.43,
+"top": true,
+"pk_foc": 6.589090891118216
+}
+},
+"en_t2x008": {
+"text": "Cool! I ONLY speak German. And a little English.",
+"foc": "only",
+"takes": [
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t2x008__0.wav",
+"heard": "Cool. I only speak German and a little English.",
+"ok": true,
+"k": 2,
+"z_foc": 0.67,
+"top": false,
+"pk_foc": 10.511875976061551
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t2x008__1.wav",
+"heard": "Cool, I only speak German, and a little English.",
+"ok": true,
+"k": 2,
+"z_foc": 1.89,
+"top": false,
+"pk_foc": 7.056232866632802
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t2x008__2.wav",
+"heard": "Cool, I only speak German and a little English.",
+"ok": true,
+"k": 2,
+"z_foc": 0.68,
+"top": false,
+"pk_foc": 5.203696898357498
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t2x008__3.wav",
+"heard": "Cool, I only speak German and a little English.",
+"ok": true,
+"k": 2,
+"z_foc": 0.29,
+"top": false,
+"pk_foc": 3.4766910766872727
+}
+],
+"chosen": {
+"f": "g3-focE_en_1/qwen_cl/en_t2x008.wav",
+"heard": "Cool, I only speak German, and a little English.",
+"ok": true,
+"k": 2,
+"z_foc": 1.89,
+"top": false,
+"pk_foc": 7.056232866632802
+}
+},
+"en_t2x010": {
+"text": "Thank you! I understand a LOT already.",
+"foc": "lot",
+"takes": [
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t2x010__0.wav",
+"heard": "Thank you. I understand a lot already.",
+"ok": true,
+"k": 5,
+"z_foc": 0.6,
+"top": false,
+"pk_foc": 0.5015222886857754
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t2x010__1.wav",
+"heard": "Thank you. I understand a lot already.",
+"ok": true,
+"k": 5,
+"z_foc": 0.95,
+"top": true,
+"pk_foc": 2.5631942667242122
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t2x010__2.wav",
+"heard": "Thank you. I understand a lot already.",
+"ok": true,
+"k": 5,
+"z_foc": -0.3,
+"top": false,
+"pk_foc": 0.4375778191438402
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t2x010__3.wav",
+"heard": "Thank you. I understand a lot already.",
+"ok": true,
+"k": 5,
+"z_foc": 1.45,
+"top": false,
+"pk_foc": 3.718605569700543
+}
+],
+"chosen": {
+"f": "g3-focE_en_0/qwen_cl/en_t2x010.wav",
+"heard": "Thank you. I understand a lot already.",
+"ok": true,
+"k": 5,
+"z_foc": 0.6,
+"top": false,
+"pk_foc": 0.5015222886857754
+}
+},
+"en_t3x011": {
+"text": "No, that's WRONG! Four – five.",
+"foc": "wrong",
+"takes": [
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t3x011__0.wav",
+"heard": "No, that's wrong. Four, five.",
+"ok": true,
+"k": 2,
+"z_foc": 1.84,
+"top": true,
+"pk_foc": 7.894894479066905
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t3x011__1.wav",
+"heard": "No, that's wrong, 4 -5.",
+"ok": true,
+"k": 2,
+"z_foc": 0.77,
+"top": false,
+"pk_foc": 2.6909057507261207
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t3x011__2.wav",
+"heard": "No, that's wrong. Four, five...",
+"ok": true,
+"k": 2,
+"z_foc": -0.1,
+"top": false,
+"pk_foc": 3.719274645575145
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t3x011__3.wav",
+"heard": "No, that's wrong, four, five.",
+"ok": true,
+"k": 2,
+"z_foc": -2.32,
+"top": false,
+"pk_foc": 1.8187806695794153
+}
+],
+"chosen": {
+"f": "g3-focE_en_1/qwen_cl/en_t3x011.wav",
+"heard": "No, that's wrong. Four, five.",
+"ok": true,
+"k": 2,
+"z_foc": 1.84,
+"top": true,
+"pk_foc": 7.894894479066905
+}
+},
+"en_t4x003": {
+"text": "Twenty? That's EXPENSIVE! I only have twelve euros.",
+"foc": "expensive",
+"takes": [
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t4x003__0.wav",
+"heard": "20? That's expensive. I only have 12 euros.",
+"ok": true,
+"k": 2,
+"z_foc": 0.29,
+"top": false,
+"pk_foc": 2.8123365444061252
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t4x003__1.wav",
+"heard": "20. That's expensive. I only have 12 euros.",
+"ok": true,
+"k": 2,
+"z_foc": 0.47,
+"top": false,
+"pk_foc": 2.9337983555371876
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t4x003__2.wav",
+"heard": "20? That's expensive. I only have 12 euros.",
+"ok": true,
+"k": 2,
+"z_foc": -2.22,
+"top": false,
+"pk_foc": -1.3175251522589362
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t4x003__3.wav",
+"heard": "20? That's expensive. I only have 12 euros.",
+"ok": true,
+"k": 2,
+"z_foc": 0.44,
+"top": false,
+"pk_foc": 6.260257505495959
+}
+],
+"chosen": {
+"f": "g3-focE_en_0/qwen_cl/en_t4x003.wav",
+"heard": "20. That's expensive. I only have 12 euros.",
+"ok": true,
+"k": 2,
+"z_foc": 0.47,
+"top": false,
+"pk_foc": 2.9337983555371876
+}
+},
+"en_t4x005": {
+"text": "Old, yes. But it doesn't WORK!",
+"foc": "work",
+"takes": [
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t4x005__0.wav",
+"heard": "Old yes, but it doesn't work.",
+"ok": true,
+"k": 5,
+"z_foc": 0.64,
+"top": false,
+"pk_foc": 5.280037044810986
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t4x005__1.wav",
+"heard": "Old yes, but it doesn't work.",
+"ok": true,
+"k": 5,
+"z_foc": 0.49,
+"top": false,
+"pk_foc": 4.57764636419045
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t4x005__2.wav",
+"heard": "Old yes, but it doesn't work.",
+"ok": true,
+"k": 5,
+"z_foc": -0.37,
+"top": false,
+"pk_foc": 10.271158627327795
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t4x005__3.wav",
+"heard": "Old, yes, but it doesn't work.",
+"ok": true,
+"k": 5,
+"z_foc": 1.47,
+"top": false,
+"pk_foc": 2.956297680771325
+}
+],
+"chosen": {
+"f": "g3-focE_en_1/qwen_cl/en_t4x005.wav",
+"heard": "Old yes, but it doesn't work.",
+"ok": true,
+"k": 5,
+"z_foc": 0.64,
+"top": false,
+"pk_foc": 5.280037044810986
+}
+},
+"en_t4x010": {
+"text": "But you have a CHEAP lamp!",
+"foc": "cheap",
+"takes": [
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t4x010__0.wav",
+"heard": "But you have a cheap lamp.",
+"ok": true,
+"k": 4,
+"z_foc": -0.24,
+"top": false,
+"pk_foc": 5.6736975027287
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t4x010__1.wav",
+"heard": "But you have a cheap lamp.",
+"ok": true,
+"k": 4,
+"z_foc": 1.17,
+"top": true,
+"pk_foc": 5.886161271864691
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t4x010__2.wav",
+"heard": "But you have a cheap lamp.",
+"ok": true,
+"k": 4,
+"z_foc": 1.56,
+"top": true,
+"pk_foc": 7.119201077814726
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t4x010__3.wav",
+"heard": "But you have a cheap lamp?",
+"ok": true,
+"k": 4,
+"z_foc": -0.29,
+"top": false,
+"pk_foc": 0.9222261258106572
+}
+],
+"chosen": {
+"f": "g3-focE_en_0/qwen_cl/en_t4x010.wav",
+"heard": "But you have a cheap lamp.",
+"ok": true,
+"k": 4,
+"z_foc": -0.24,
+"top": false,
+"pk_foc": 5.6736975027287
+}
+},
+"en_t5x003": {
+"text": "No, I work until FIVE on Monday.",
+"foc": "five",
+"takes": [
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t5x003__0.wav",
+"heard": "No, I work until 5 on Monday.",
+"ok": true,
+"k": 4,
+"z_foc": 1.2,
+"top": false,
+"pk_foc": 3.7045193987880625
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t5x003__1.wav",
+"heard": "No, I work until 5 on Monday.",
+"ok": true,
+"k": 4,
+"z_foc": 0.07,
+"top": false,
+"pk_foc": 1.7583718205697936
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t5x003__2.wav",
+"heard": "No, I work until 5 on Monday.",
+"ok": true,
+"k": 4,
+"z_foc": -1.15,
+"top": false,
+"pk_foc": 1.425175144740956
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t5x003__3.wav",
+"heard": "No, I work until 5 on Monday.",
+"ok": true,
+"k": 4,
+"z_foc": 0.3,
+"top": false,
+"pk_foc": 3.539393065031174
+}
+],
+"chosen": {
+"f": "g3-focE_en_1/qwen_cl/en_t5x003.wav",
+"heard": "No, I work until 5 on Monday.",
+"ok": true,
+"k": 4,
+"z_foc": 0.3,
+"top": false,
+"pk_foc": 3.539393065031174
+}
+},
+"en_t5x004": {
+"text": "Hmm. Then I take her. But on THURSDAY you take her!",
+"foc": "Thursday",
+"takes": [
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t5x004__0.wav",
+"heard": "Hmm, then I take her. But on Thursday, you take her.",
+"ok": true,
+"k": 7,
+"z_foc": 1.61,
+"top": false,
+"pk_foc": 6.698564376291493
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t5x004__1.wav",
+"heard": "Hmm, then I take her, but on Thursday you take her.",
+"ok": true,
+"k": 7,
+"z_foc": 1.43,
+"top": false,
+"pk_foc": 4.967372500524958
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t5x004__2.wav",
+"heard": "Hmm, then I take her, but on Thursday you take her.",
+"ok": true,
+"k": 7,
+"z_foc": 0.85,
+"top": false,
+"pk_foc": 4.774311073238587
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t5x004__3.wav",
+"heard": "Hmm, then I take her, but on Thursday, you take her.",
+"ok": true,
+"k": 7,
+"z_foc": 1.24,
+"top": false,
+"pk_foc": 3.8162974417216526
+}
+],
+"chosen": {
+"f": "g3-focE_en_0/qwen_cl/en_t5x004.wav",
+"heard": "Hmm, then I take her, but on Thursday you take her.",
+"ok": true,
+"k": 7,
+"z_foc": 1.43,
+"top": false,
+"pk_foc": 4.967372500524958
+}
+},
+"en_t5x005": {
+"text": "OK. And Ben? He ALWAYS comes home too late for dinner.",
+"foc": "always",
+"takes": [
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t5x005__0.wav",
+"heard": "Okay, and Ben, he always comes home too late for dinner.",
+"ok": false,
+"k": 4,
+"z_foc": 1.22,
+"top": false,
+"pk_foc": 2.048368431337863
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t5x005__1.wav",
+"heard": "Okay, and Ben, he always comes home too late for dinner.",
+"ok": false,
+"k": 4,
+"z_foc": 2.51,
+"top": false,
+"pk_foc": 4.684341693679251
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t5x005__2.wav",
+"heard": "Okay? And Ben? He always comes home too late for dinner.",
+"ok": false,
+"k": 4,
+"z_foc": 0.67,
+"top": false,
+"pk_foc": 1.2603134960928177
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t5x005__3.wav",
+"heard": "Okay, and Ben, he always comes home too late for dinner.",
+"ok": false,
+"k": 4,
+"z_foc": 1.68,
+"top": false,
+"pk_foc": 2.8054162110207495
+}
+],
+"chosen": {
+"f": "g3-focE_en_1/qwen_cl/en_t5x005.wav",
+"heard": "Okay, and Ben, he always comes home too late for dinner.",
+"ok": false,
+"k": 4,
+"z_foc": 1.22,
+"top": false,
+"pk_foc": 2.048368431337863
+}
+},
+"en_t5x006": {
+"text": "Ben! Dinner is at SEVEN. On time!",
+"foc": "seven",
+"takes": [
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t5x006__0.wav",
+"heard": "Ben, dinner is at S -Evan. On time?",
+"ok": false,
+"k": 5,
+"z_foc": -3.03,
+"top": false,
+"pk_foc": -3.270308484370802
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t5x006__1.wav",
+"heard": "Ben, dinner is at 7 on time.",
+"ok": true,
+"k": 4,
+"z_foc": -2.01,
+"top": false,
+"pk_foc": 1.4119145956891062
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t5x006__2.wav",
+"heard": "Ben, dinner is at 7 on time.",
+"ok": true,
+"k": 4,
+"z_foc": -2.54,
+"top": false,
+"pk_foc": -0.8600467870118316
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t5x006__3.wav",
+"heard": "Ben, dinner is at Essevin. On time!",
+"ok": false,
+"k": 4,
+"z_foc": -3.81,
+"top": false,
+"pk_foc": -4.015255884590712
+}
+],
+"chosen": {
+"f": "g3-focE_en_0/qwen_cl/en_t5x006.wav",
+"heard": "Ben, dinner is at 7 on time.",
+"ok": true,
+"k": 4,
+"z_foc": -2.54,
+"top": false,
+"pk_foc": -0.8600467870118316
+}
+},
+"en_t5x008": {
+"text": "It's quarter PAST seven!",
+"foc": "past",
+"takes": [
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t5x008__0.wav",
+"heard": "It's quarter past seven.",
+"ok": true,
+"k": 2,
+"z_foc": 1.19,
+"top": true,
+"pk_foc": 3.2157790336277086
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t5x008__1.wav",
+"heard": "It's quarter past seven.",
+"ok": true,
+"k": 2,
+"z_foc": 1.64,
+"top": true,
+"pk_foc": 9.137175932083888
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t5x008__2.wav",
+"heard": "It's quarter past seven.",
+"ok": true,
+"k": 2,
+"z_foc": 1.82,
+"top": true,
+"pk_foc": 12.690378970479996
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t5x008__3.wav",
+"heard": "It's quarter past seven.",
+"ok": true,
+"k": 2,
+"z_foc": 1.09,
+"top": true,
+"pk_foc": 3.6499292398869314
+}
+],
+"chosen": {
+"f": "g3-focE_en_1/qwen_cl/en_t5x008.wav",
+"heard": "It's quarter past seven.",
+"ok": true,
+"k": 2,
+"z_foc": 1.64,
+"top": true,
+"pk_foc": 9.137175932083888
+}
+},
+"en_t6x001": {
+"text": "That's your MOTHER! Jana as a baby.",
+"foc": "mother",
+"takes": [
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t6x001__0.wav",
+"heard": "That's your mother, Jana as a baby.",
+"ok": true,
+"k": 2,
+"z_foc": 1.46,
+"top": true,
+"pk_foc": 3.9858366133349965
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t6x001__1.wav",
+"heard": "That's your mother, Janna as a baby.",
+"ok": false,
+"k": 2,
+"z_foc": 2.0,
+"top": true,
+"pk_foc": 3.52752182211238
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t6x001__2.wav",
+"heard": "That's your mother, Jana as a baby.",
+"ok": true,
+"k": 2,
+"z_foc": 2.53,
+"top": true,
+"pk_foc": 3.8241147938091578
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t6x001__3.wav",
+"heard": "That's your mother, Jana as a baby.",
+"ok": true,
+"k": 2,
+"z_foc": 1.59,
+"top": true,
+"pk_foc": 8.715440756894392
+}
+],
+"chosen": {
+"f": "g3-focE_en_0/qwen_cl/en_t6x001.wav",
+"heard": "That's your mother, Jana as a baby.",
+"ok": true,
+"k": 2,
+"z_foc": 1.46,
+"top": true,
+"pk_foc": 3.9858366133349965
+}
+},
+"en_t6x005": {
+"text": "No, she DOESN'T have children. She's single.",
+"foc": "doesn't",
+"takes": [
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t6x005__0.wav",
+"heard": "No, she doesn't have children. She's single.",
+"ok": true,
+"k": 2,
+"z_foc": 1.12,
+"top": false,
+"pk_foc": 1.2285700017374868
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t6x005__1.wav",
+"heard": "No, she doesn't have children. She's single.",
+"ok": true,
+"k": 2,
+"z_foc": 1.34,
+"top": false,
+"pk_foc": 3.216164975284614
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t6x005__2.wav",
+"heard": "No, she doesn't have children. She's single.",
+"ok": true,
+"k": 2,
+"z_foc": 1.05,
+"top": false,
+"pk_foc": 3.2060311964244317
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t6x005__3.wav",
+"heard": "No, she doesn't have children. She's single.",
+"ok": true,
+"k": 2,
+"z_foc": 1.44,
+"top": false,
+"pk_foc": 4.25925812863602
+}
+],
+"chosen": {
+"f": "g3-focE_en_1/qwen_cl/en_t6x005.wav",
+"heard": "No, she doesn't have children. She's single.",
+"ok": true,
+"k": 2,
+"z_foc": 1.05,
+"top": false,
+"pk_foc": 3.2060311964244317
+}
+},
+"en_t6x008": {
+"text": "Cool! My family is BIG!",
+"foc": "big",
+"takes": [
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t6x008__0.wav",
+"heard": "Cool. My family is big.",
+"ok": true,
+"k": 4,
+"z_foc": 0.31,
+"top": false,
+"pk_foc": 5.562860018630694
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t6x008__1.wav",
+"heard": "Cool! My family is big!",
+"ok": true,
+"k": 4,
+"z_foc": 1.85,
+"top": false,
+"pk_foc": 8.153584934948531
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t6x008__2.wav",
+"heard": "Cool. My family is big.",
+"ok": true,
+"k": 4,
+"z_foc": 0.21,
+"top": false,
+"pk_foc": 5.016990955452645
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t6x008__3.wav",
+"heard": "Cool. My family is big.",
+"ok": true,
+"k": 4,
+"z_foc": -1.13,
+"top": false,
+"pk_foc": -1.4533208799303354
+}
+],
+"chosen": {
+"f": "g3-focE_en_0/qwen_cl/en_t6x008.wav",
+"heard": "Cool. My family is big.",
+"ok": true,
+"k": 4,
+"z_foc": 0.31,
+"top": false,
+"pk_foc": 5.562860018630694
+}
+},
+"en_t6x009": {
+"text": "Yes, and your poster is GREAT!",
+"foc": "great",
+"takes": [
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t6x009__0.wav",
+"heard": "Yes, and your poster is great.",
+"ok": true,
+"k": 5,
+"z_foc": 1.85,
+"top": false,
+"pk_foc": 5.723573322059487
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t6x009__1.wav",
+"heard": "Yes, and your poster is great.",
+"ok": true,
+"k": 5,
+"z_foc": 1.09,
+"top": false,
+"pk_foc": 2.3960912356895756
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t6x009__2.wav",
+"heard": "Yes, and your poster is great.",
+"ok": true,
+"k": 5,
+"z_foc": -3.94,
+"top": false,
+"pk_foc": -3.4105400386149043
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t6x009__3.wav",
+"heard": "Yes, and your poster is great.",
+"ok": true,
+"k": 5,
+"z_foc": 1.07,
+"top": false,
+"pk_foc": 3.3006787693086492
+}
+],
+"chosen": {
+"f": "g3-focE_en_1/qwen_cl/en_t6x009.wav",
+"heard": "Yes, and your poster is great.",
+"ok": true,
+"k": 5,
+"z_foc": 1.85,
+"top": false,
+"pk_foc": 5.723573322059487
+}
+},
+"en_t4x017": {
+"text": "Max counts his money: he has EXACTLY ten euros!",
+"foc": "exactly",
+"takes": [
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t4x017__0.wav",
+"heard": "Max counts his money, he has exactly 10 euros.",
+"ok": true,
+"k": 6,
+"z_foc": 0.94,
+"top": false,
+"pk_foc": 5.459108352504988
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t4x017__1.wav",
+"heard": "Max counts his money. He has exactly 10 euros.",
+"ok": true,
+"k": 6,
+"z_foc": 2.47,
+"top": true,
+"pk_foc": 10.078179721503155
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t4x017__2.wav",
+"heard": "Max counts his money. He has exactly 10 euros.",
+"ok": true,
+"k": 6,
+"z_foc": 1.61,
+"top": false,
+"pk_foc": 9.697891316141014
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t4x017__3.wav",
+"heard": "Max counts his money. He has exactly 10 euros.",
+"ok": true,
+"k": 6,
+"z_foc": -0.18,
+"top": false,
+"pk_foc": 4.235126004063066
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t4x017__4.wav",
+"heard": "Max counts his money. He has exactly 10 euros.",
+"ok": true,
+"k": 6,
+"z_foc": 3.13,
+"top": true,
+"pk_foc": 9.43141165437205
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t4x017__5.wav",
+"heard": "Max counts his money, he has exactly 10 euros.",
+"ok": true,
+"k": 6,
+"z_foc": 1.12,
+"top": false,
+"pk_foc": 4.298204866789562
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t4x017__6.wav",
+"heard": "Max counts his money, he has exactly 10 euros.",
+"ok": true,
+"k": 6,
+"z_foc": 0.09,
+"top": false,
+"pk_foc": 3.4258809654952014
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t4x017__7.wav",
+"heard": "Max counts his money, he has exactly 10 euros.",
+"ok": true,
+"k": 6,
+"z_foc": 0.17,
+"top": false,
+"pk_foc": 4.795296442933401
+}
+],
+"chosen": {
+"f": "g3-focE_en_0/qwen_cl/en_t4x017.wav",
+"heard": "Max counts his money, he has exactly 10 euros.",
+"ok": true,
+"k": 6,
+"z_foc": 0.17,
+"top": false,
+"pk_foc": 4.795296442933401
+}
+},
+"en_t2x016": {
+"text": "English is still HARD, but she learns every day.",
+"foc": "hard",
+"takes": [
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t2x016__0.wav",
+"heard": "English is still hard, but she learns every day.",
+"ok": true,
+"k": 3,
+"z_foc": 4.34,
+"top": true,
+"pk_foc": 5.036739539277978
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t2x016__1.wav",
+"heard": "English is still hard but she learns every day.",
+"ok": true,
+"k": 3,
+"z_foc": 3.22,
+"top": false,
+"pk_foc": 4.933968215215488
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t2x016__2.wav",
+"heard": "English is still hard, but she learns every day.",
+"ok": true,
+"k": 3,
+"z_foc": 2.25,
+"top": true,
+"pk_foc": 4.240099419611662
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t2x016__3.wav",
+"heard": "English is still hard, but she learns every day.",
+"ok": true,
+"k": 3,
+"z_foc": 2.15,
+"top": true,
+"pk_foc": 6.0407964379778445
+}
+],
+"chosen": {
+"f": "g3-focE_en_1/qwen_cl/en_t2x016.wav",
+"heard": "English is still hard but she learns every day.",
+"ok": true,
+"k": 3,
+"z_foc": 3.22,
+"top": false,
+"pk_foc": 4.933968215215488
+}
+},
+"en_t4x012": {
+"text": "He NEVER has a lot of money.",
+"foc": "never",
+"takes": [
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t4x012__0.wav",
+"heard": "He never has a lot of money.",
+"ok": true,
+"k": 1,
+"z_foc": 2.62,
+"top": true,
+"pk_foc": 14.446488231653625
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t4x012__1.wav",
+"heard": "He never has a lot of money.",
+"ok": true,
+"k": 1,
+"z_foc": 0.19,
+"top": false,
+"pk_foc": 5.7418109525374765
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t4x012__2.wav",
+"heard": "He never has a lot of money.",
+"ok": true,
+"k": 1,
+"z_foc": 1.41,
+"top": false,
+"pk_foc": 8.012946026755017
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t4x012__3.wav",
+"heard": "He never has a lot of money.",
+"ok": true,
+"k": 1,
+"z_foc": 2.21,
+"top": true,
+"pk_foc": 4.7893237236639035
+}
+],
+"chosen": {
+"f": "g3-focE_en_0/qwen_cl/en_t4x012.wav",
+"heard": "He never has a lot of money.",
+"ok": true,
+"k": 1,
+"z_foc": 1.41,
+"top": false,
+"pk_foc": 8.012946026755017
+}
+},
+"en_t5x015": {
+"text": "But EVERY day he comes home too late for dinner.",
+"foc": "every",
+"takes": [
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t5x015__0.wav",
+"heard": "But every day he comes home too late for dinner.",
+"ok": true,
+"k": 1,
+"z_foc": 1.77,
+"top": false,
+"pk_foc": 6.360758836856805
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t5x015__1.wav",
+"heard": "But every day he comes home too late for dinner.",
+"ok": true,
+"k": 1,
+"z_foc": 2.27,
+"top": false,
+"pk_foc": 10.416326243204399
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t5x015__2.wav",
+"heard": "but every day he comes home too late for dinner.",
+"ok": true,
+"k": 1,
+"z_foc": 1.62,
+"top": false,
+"pk_foc": 7.723275391444906
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t5x015__3.wav",
+"heard": "But every day he comes home too late for dinner.",
+"ok": true,
+"k": 1,
+"z_foc": 1.54,
+"top": false,
+"pk_foc": 4.568109566150111
+}
+],
+"chosen": {
+"f": "g3-focE_en_1/qwen_cl/en_t5x015.wav",
+"heard": "But every day he comes home too late for dinner.",
+"ok": true,
+"k": 1,
+"z_foc": 1.77,
+"top": false,
+"pk_foc": 6.360758836856805
+}
+},
+"en_t6x015": {
+"text": "Aunt Lisa lives with Stefan. They DON'T have children.",
+"foc": "don't",
+"takes": [
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t6x015__0.wav",
+"heard": "Aunt Lisa lives with Stefan. They don't have children.",
+"ok": true,
+"k": 6,
+"z_foc": 0.95,
+"top": false,
+"pk_foc": 4.00733655729491
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t6x015__1.wav",
+"heard": "Aunt Lisa lives with Stefan. They don't have children.",
+"ok": true,
+"k": 6,
+"z_foc": 1.85,
+"top": false,
+"pk_foc": 6.246817572433203
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t6x015__2.wav",
+"heard": "Aunt Lisa lives with Stefan. They don't have children.",
+"ok": true,
+"k": 6,
+"z_foc": 1.04,
+"top": false,
+"pk_foc": 4.43873478800857
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t6x015__3.wav",
+"heard": "Aunt Lisa lives with Stefan. They don't have children.",
+"ok": true,
+"k": 6,
+"z_foc": -0.13,
+"top": false,
+"pk_foc": 1.6779816279577733
+}
+],
+"chosen": {
+"f": "g3-focE_en_0/qwen_cl/en_t6x015.wav",
+"heard": "Aunt Lisa lives with Stefan. They don't have children.",
+"ok": true,
+"k": 6,
+"z_foc": 0.95,
+"top": false,
+"pk_foc": 4.00733655729491
+}
+},
+"en_t4x009": {
+"text": "OK, twelve! Lisa, now I don't have ANY money.",
+"foc": "any",
+"takes": [
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t4x009__0.wav",
+"heard": "Okay, 12. Lisa, now I don't have any money.",
+"ok": false,
+"k": 7,
+"z_foc": -0.91,
+"top": false,
+"pk_foc": 0.4559615213585747
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t4x009__1.wav",
+"heard": "Okay, 12. Lisa, now I don't have any money.",
+"ok": false,
+"k": 7,
+"z_foc": -1.53,
+"top": false,
+"pk_foc": 0.8284059557503602
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t4x009__2.wav",
+"heard": "Okay, 12, Lisa. Now I don't have any money?",
+"ok": false,
+"k": 7,
+"z_foc": -1.6,
+"top": false,
+"pk_foc": 0.3704050000635219
+},
+{
+"f": "g3-focE_en_1/qwen_cl_all/en_t4x009__3.wav",
+"heard": "Okay, 12. Lisa, now I don't have any money.",
+"ok": false,
+"k": 7,
+"z_foc": -0.63,
+"top": false,
+"pk_foc": 1.058455857041659
+}
+],
+"chosen": {
+"f": "g3-focE_en_1/qwen_cl/en_t4x009.wav",
+"heard": "Okay, 12, Lisa. Now I don't have any money?",
+"ok": false,
+"k": 7,
+"z_foc": -1.6,
+"top": false,
+"pk_foc": 0.3704050000635219
+}
+},
+"en_t3x019": {
+"text": "Now EVERYTHING is right.",
+"foc": "everything",
+"takes": [
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t3x019__0.wav",
+"heard": "Now everything is right.",
+"ok": true,
+"k": 1,
+"z_foc": 1.59,
+"top": false,
+"pk_foc": 2.5242039072696594
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t3x019__1.wav",
+"heard": "Now everything is right.",
+"ok": true,
+"k": 1,
+"z_foc": 1.13,
+"top": false,
+"pk_foc": 8.070057437743884
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t3x019__2.wav",
+"heard": "Now everything is right.",
+"ok": true,
+"k": 1,
+"z_foc": 0.91,
+"top": false,
+"pk_foc": 1.2128377972395743
+},
+{
+"f": "g3-focE_en_0/qwen_cl_all/en_t3x019__3.wav",
+"heard": "Now, everything is right.",
+"ok": true,
+"k": 1,
+"z_foc": -0.3,
+"top": false,
+"pk_foc": 3.7877866830776203
+}
+],
+"chosen": {
+"f": "g3-focE_en_0/qwen_cl/en_t3x019.wav",
+"heard": "Now everything is right.",
+"ok": true,
+"k": 1,
+"z_foc": 1.13,
+"top": false,
+"pk_foc": 8.070057437743884
+}
+}
+},
+"sum": {
+"P": {
+"chosen": {
+"n": 23,
+"ok": 21,
+"top": 4,
+"z": 0.48
+},
+"all": {
+"n": 96,
+"ok": 88,
+"top": 13,
+"z": 0.32
+}
+},
+"E": {
+"chosen": {
+"n": 23,
+"ok": 21,
+"top": 4,
+"z": 0.93
+},
+"all": {
+"n": 96,
+"ok": 85,
+"top": 20,
+"z": 0.71
+}
+}
+}
+}

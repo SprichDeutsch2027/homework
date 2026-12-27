@@ -1,0 +1,810 @@
+{
+"de": {
+"tie0": {
+"n": 24,
+"ok": 21,
+"rng": 9.1,
+"far3": 2,
+"end_fall": "18 из 18",
+"rows": [
+{
+"id": "de_lv000",
+"ok": true,
+"heard": "Gibt es in der Nähe eine Bank?",
+"rng": 4.306943383592376,
+"shift": 2.8401330234049422,
+"end": null
+},
+{
+"id": "de_lv001",
+"ok": true,
+"heard": "Im Treppenhaus steht ein Mann mit Müll. Das ist Herr Becker, der Nachbar.",
+"rng": 8.08019335046379,
+"shift": 2.680502027511901,
+"end": -4.403817128839153
+},
+{
+"id": "de_lv002",
+"ok": true,
+"heard": "Am Tage ihrer Hochzeit sind alle Bräute schön.",
+"rng": 9.223021284160039,
+"shift": 1.3141734676011514,
+"end": -7.846554281014811
+},
+{
+"id": "de_lv003",
+"ok": true,
+"heard": "Sie brauchen eine deutsche Übersetzung ihres Schulzeugnisses, weil ein Amt das verlangt.",
+"rng": 10.285856297238878,
+"shift": -1.2389021640419033,
+"end": -4.201136858804011
+},
+{
+"id": "de_lv004",
+"ok": true,
+"heard": "Dieses Lied ist in Japan sehr beliebt.",
+"rng": 3.713725127419263,
+"shift": -0.2628956713039215,
+"end": -3.2408388196652678
+},
+{
+"id": "de_lv010",
+"ok": false,
+"heard": "01234567819",
+"rng": 8.692585968699339,
+"shift": -1.126172109674617,
+"end": -5.842648189866006
+},
+{
+"id": "de_lv011",
+"ok": true,
+"heard": "Muss unser Land in alternative Energien investieren?",
+"rng": 4.840960824704924,
+"shift": 5.252883968683519,
+"end": null
+},
+{
+"id": "de_lv012",
+"ok": true,
+"heard": "Der Frühstückstisch ist voll mit Brot, Käse und Eiern.",
+"rng": 10.2122981185605,
+"shift": 1.285432657101595,
+"end": -6.781676235132002
+},
+{
+"id": "de_lv013",
+"ok": true,
+"heard": "Nach dem Essen trinke ich gern einen Espresso.",
+"rng": 14.979954329657943,
+"shift": -0.5832659991129414,
+"end": -15.977062886202875
+},
+{
+"id": "de_lv014",
+"ok": false,
+"heard": "Am Tisch sitzt eine große Patchwork-Familie, seine, ihre und gemeinsame Kinder.",
+"rng": 7.303782549993255,
+"shift": 0.03617222421160386,
+"end": -5.505208989179467
+},
+{
+"id": "de_lv020",
+"ok": true,
+"heard": "In unserer Abteilung ist ein neuer Programmierer.",
+"rng": 8.071735123413614,
+"shift": 1.0163471684302714,
+"end": -6.2017538843886655
+},
+{
+"id": "de_lv021",
+"ok": true,
+"heard": "Ist das ein Vogel oder ein Drache?",
+"rng": 13.729680036218575,
+"shift": 1.4453804914138102,
+"end": null
+},
+{
+"id": "de_lv022",
+"ok": true,
+"heard": "Das ist eines der ältesten Häuser im Stadtviertel.",
+"rng": 4.538027922324228,
+"shift": -1.109857453521271,
+"end": -2.950735267339405
+},
+{
+"id": "de_lv023",
+"ok": true,
+"heard": "Ich glaube nicht, dass Tom an dem Skandal beteiligt war.",
+"rng": 11.64829935628233,
+"shift": 1.468632641757646,
+"end": -5.3999086687634446
+},
+{
+"id": "de_lv024",
+"ok": true,
+"heard": "Die meisten Figuren im Anime haben große Augen.",
+"rng": 5.021647738998772,
+"shift": -2.310070241228155,
+"end": -2.632470080323151
+},
+{
+"id": "de_lv030",
+"ok": false,
+"heard": "Herrn Günthers Schlüsselbund hat einen kleinen Elefanten.",
+"rng": 11.685079020667645,
+"shift": 1.9084380647259576,
+"end": -10.240059918395445
+},
+{
+"id": "de_lv031",
+"ok": true,
+"heard": "Nichts macht mich produktiver als die letzte Minute.",
+"rng": 8.99346671949812,
+"shift": 0.39656659038306313,
+"end": -18.333978508757234
+},
+{
+"id": "de_lv032",
+"ok": true,
+"heard": "Einigkeit und Recht und Freiheit für das deutsche Vaterland.",
+"rng": 11.256114925393234,
+"shift": 0.9609066587953619,
+"end": null
+},
+{
+"id": "de_lv033",
+"ok": true,
+"heard": "Ich schwöre, dass ich auf dich warten werde.",
+"rng": 11.03666827105568,
+"shift": 0.7165021499109944,
+"end": -7.887576871354634
+},
+{
+"id": "de_lv034",
+"ok": true,
+"heard": "Der Therapeut behandelt die Rückenverletzung des Patienten.",
+"rng": 4.111049485461857,
+"shift": -0.6174579528483438,
+"end": -5.272454747386956
+},
+{
+"id": "de_lv040i",
+"ok": true,
+"heard": "Oh, du bist krank? Gute Besserung.",
+"rng": 10.11344602952663,
+"shift": 1.993378487266603,
+"end": null
+},
+{
+"id": "de_lv041i",
+"ok": true,
+"heard": "Na gut, umso besser.",
+"rng": 9.30112765047259,
+"shift": -0.4414832231924637,
+"end": -5.5599244905713165
+},
+{
+"id": "de_lv042i",
+"ok": true,
+"heard": "Oh, das Obst ist schon schlecht geworden.",
+"rng": 13.392876952794104,
+"shift": 0.23229022957869205,
+"end": -7.8612446989805544
+},
+{
+"id": "de_lv043i",
+"ok": true,
+"heard": "Oh, unser Zug kommt jetzt.",
+"rng": 13.85334510574609,
+"shift": 3.5280135178102627,
+"end": null
+}
+]
+},
+"tie1": {
+"n": 24,
+"ok": 21,
+"rng": 10.01,
+"far3": 3,
+"end_fall": "18 из 18",
+"rows": [
+{
+"id": "de_lv000",
+"ok": true,
+"heard": "Gibt es in der Nähe eine Bank?",
+"rng": 4.842642963631226,
+"shift": 1.3157683177643316,
+"end": null
+},
+{
+"id": "de_lv001",
+"ok": true,
+"heard": "Im Treppenhaus steht ein Mann mit Müll. Das ist Herr Becker, der Nachbar.",
+"rng": 11.252370179933745,
+"shift": 1.5104951287279524,
+"end": -7.3366232088803365
+},
+{
+"id": "de_lv002",
+"ok": true,
+"heard": "Am Tage ihrer Hochzeit sind alle Bräute schön.",
+"rng": 11.545729229823321,
+"shift": -1.250565987128172,
+"end": -4.404550966736961
+},
+{
+"id": "de_lv003",
+"ok": true,
+"heard": "Sie brauchen eine deutsche Übersetzung Ihres Schulzeugnisses, weil ein Amt das verlangt.",
+"rng": 11.752043610964904,
+"shift": 2.06386386070345,
+"end": -8.287851813320334
+},
+{
+"id": "de_lv004",
+"ok": true,
+"heard": "Dieses Lied ist in Japan sehr beliebt.",
+"rng": 9.68585996816526,
+"shift": 1.7865323548131025,
+"end": -6.9022226090203604
+},
+{
+"id": "de_lv010",
+"ok": false,
+"heard": "01234567819",
+"rng": 10.251740216338673,
+"shift": 1.24943531857004,
+"end": -6.6915725877988965
+},
+{
+"id": "de_lv011",
+"ok": true,
+"heard": "Muss unser Land in alternative Energien investieren?",
+"rng": 7.856899872086316,
+"shift": 2.4213754146303,
+"end": null
+},
+{
+"id": "de_lv012",
+"ok": true,
+"heard": "Der Frühstückstisch ist voll mit Brot, Käse und Eiern.",
+"rng": 11.158762408543193,
+"shift": 2.3791747100875504,
+"end": -20.30783388850723
+},
+{
+"id": "de_lv013",
+"ok": true,
+"heard": "Nach dem Essen trinke ich gern einen Espresso.",
+"rng": 7.2864764626432414,
+"shift": 0.05964422169557268,
+"end": -5.431431308353145
+},
+{
+"id": "de_lv014",
+"ok": false,
+"heard": "Am Tisch sitzt eine große Patchwork-Familie. Seine, ihre und gemeinsame Kinder.",
+"rng": 8.937422225239459,
+"shift": 0.2419781442168423,
+"end": -5.366213668320926
+},
+{
+"id": "de_lv020",
+"ok": true,
+"heard": "In unserer Abteilung ist ein neuer Programmierer.",
+"rng": 13.496762763044892,
+"shift": 0.06516172571616333,
+"end": -18.14312384394326
+},
+{
+"id": "de_lv021",
+"ok": true,
+"heard": "Ist das ein Vogel oder ein Drache?",
+"rng": 10.066577771057457,
+"shift": 1.2920110471914508,
+"end": null
+},
+{
+"id": "de_lv022",
+"ok": true,
+"heard": "Das ist eines der ältesten Häuser im Stadtviertel.",
+"rng": 10.577002385319766,
+"shift": -1.154615199151965,
+"end": -16.343129393190342
+},
+{
+"id": "de_lv023",
+"ok": true,
+"heard": "Ich glaube nicht, dass Tom an dem Skandal beteiligt war.",
+"rng": 11.161257718034605,
+"shift": -0.7154922315048452,
+"end": -4.584778793586844
+},
+{
+"id": "de_lv024",
+"ok": true,
+"heard": "Die meisten Figuren im Anime haben große Augen.",
+"rng": 11.15083144289051,
+"shift": -1.9907256471537216,
+"end": -4.258745420139824
+},
+{
+"id": "de_lv030",
+"ok": false,
+"heard": "Herrn Günthers Schlüsselbund hat einen kleinen Elefanten.",
+"rng": 6.371828445845281,
+"shift": -1.6842065436236826,
+"end": -4.300404097970196
+},
+{
+"id": "de_lv031",
+"ok": true,
+"heard": "Nichts macht mich produktiver als die letzte Minute.",
+"rng": 6.580181239017433,
+"shift": 2.5690179493411036,
+"end": -7.748046061512958
+},
+{
+"id": "de_lv032",
+"ok": true,
+"heard": "Einigkeit und Recht und Freiheit für das deutsche Vaterland.",
+"rng": 10.561290206299699,
+"shift": -0.1474167754679513,
+"end": null
+},
+{
+"id": "de_lv033",
+"ok": true,
+"heard": "Ich schwöre, dass ich auf dich warten werde.",
+"rng": 10.654337163374569,
+"shift": -3.014631425490414,
+"end": -3.5408791873130667
+},
+{
+"id": "de_lv034",
+"ok": true,
+"heard": "Der Therapeut behandelt die Rückenverletzung des Patienten.",
+"rng": 11.44957610234879,
+"shift": 3.6191701274137644,
+"end": -19.204419320058093
+},
+{
+"id": "de_lv040i",
+"ok": true,
+"heard": "Oh, du bist krank? Gute Besserung.",
+"rng": 9.647214285078913,
+"shift": 1.8297371291952034,
+"end": null
+},
+{
+"id": "de_lv041i",
+"ok": true,
+"heard": "Na gut, umso besser.",
+"rng": 11.702682265223713,
+"shift": 3.700306163050861,
+"end": -8.569420650015209
+},
+{
+"id": "de_lv042i",
+"ok": true,
+"heard": "Oh, das Obst ist schon schlecht geworden.",
+"rng": 11.959511666154143,
+"shift": -2.1204830710033344,
+"end": -5.1592771518553135
+},
+{
+"id": "de_lv043i",
+"ok": true,
+"heard": "Oh, unser Zug kommt jetzt.",
+"rng": 10.215478412837102,
+"shift": 0.743869751193274,
+"end": null
+}
+]
+}
+},
+"en": {
+"tie0": {
+"n": 24,
+"ok": 21,
+"rng": 9.41,
+"far3": 4,
+"end_fall": "20 из 22",
+"rows": [
+{
+"id": "en_lv000",
+"ok": true,
+"heard": "I can make myself understood in English.",
+"rng": 5.446011329133242,
+"shift": -2.9583124218859846,
+"end": -5.136590102936573
+},
+{
+"id": "en_lv001",
+"ok": true,
+"heard": "I'll do it at the first opportunity.",
+"rng": 9.632765807410063,
+"shift": 1.8564501781599119,
+"end": -8.04702960958186
+},
+{
+"id": "en_lv002",
+"ok": true,
+"heard": "A noun can be singular or plural.",
+"rng": 16.45085504319441,
+"shift": 1.4552806264836926,
+"end": -19.711127828564997
+},
+{
+"id": "en_lv003",
+"ok": true,
+"heard": "Students here get their textbooks for free.",
+"rng": 12.320146815498632,
+"shift": 4.388607955604822,
+"end": -11.958607939351133
+},
+{
+"id": "en_lv004",
+"ok": true,
+"heard": "He is a member of my family.",
+"rng": 9.063774538606394,
+"shift": 0.22242805087220408,
+"end": -9.260043317607956
+},
+{
+"id": "en_lv010",
+"ok": true,
+"heard": "You may eat whenever you want to.",
+"rng": 9.59665528623887,
+"shift": 0.04848706577791609,
+"end": -7.608473005749042
+},
+{
+"id": "en_lv011",
+"ok": false,
+"heard": "Her glasses let her see with 20-20 vision.",
+"rng": 5.211344535876006,
+"shift": 4.010297993170557,
+"end": -9.34473394726708
+},
+{
+"id": "en_lv012",
+"ok": true,
+"heard": "Are there any French-speaking doctors working here?",
+"rng": 5.058234734167961,
+"shift": 1.9940542266483963,
+"end": null
+},
+{
+"id": "en_lv013",
+"ok": true,
+"heard": "The caller refused to give us his name.",
+"rng": 16.524154034648124,
+"shift": 1.797961162850187,
+"end": -10.085769027582161
+},
+{
+"id": "en_lv014",
+"ok": true,
+"heard": "Many English words are derived from Latin.",
+"rng": 5.66286276724704,
+"shift": -1.0626421056085666,
+"end": -4.8748828980075745
+},
+{
+"id": "en_lv020",
+"ok": false,
+"heard": "I really like decosyllabic verses in poetry.",
+"rng": 7.606151853978441,
+"shift": -3.5010525204445395,
+"end": -3.984840792198942
+},
+{
+"id": "en_lv021",
+"ok": true,
+"heard": "Alex found consolation in the words of his friend.",
+"rng": 12.052571701689693,
+"shift": -2.169109269324298,
+"end": -4.469632232334975
+},
+{
+"id": "en_lv022",
+"ok": true,
+"heard": "Even a glass eye can see its blindness.",
+"rng": 11.202750006974972,
+"shift": -2.4333110416926065,
+"end": -6.383280792414178
+},
+{
+"id": "en_lv023",
+"ok": true,
+"heard": "This book reflects the worldview of the author.",
+"rng": 6.135939818570753,
+"shift": -2.7066463858407115,
+"end": -4.151448572413058
+},
+{
+"id": "en_lv024",
+"ok": true,
+"heard": "the dense fog made the building invisible.",
+"rng": 7.258667733422801,
+"shift": -2.8860274491102214,
+"end": -4.625160543297253
+},
+{
+"id": "en_lv030",
+"ok": false,
+"heard": "India and China are two brick block countries.",
+"rng": 9.400048827190872,
+"shift": -0.8632242642646564,
+"end": -7.602021862551508
+},
+{
+"id": "en_lv031",
+"ok": true,
+"heard": "Cynicism is the weapon of the weak.",
+"rng": 7.805822610351492,
+"shift": -2.753822908399511,
+"end": 1.9502669708928684
+},
+{
+"id": "en_lv032",
+"ok": true,
+"heard": "Quantum theory describes the manifestation of things to each other.",
+"rng": 7.081728664730194,
+"shift": -1.4196464825963273,
+"end": 1.1335717082701717
+},
+{
+"id": "en_lv033",
+"ok": true,
+"heard": "Chess is a game that simulates the conflict between two armies.",
+"rng": 12.277313357476931,
+"shift": -3.4356608425971977,
+"end": -4.039692290205053
+},
+{
+"id": "en_lv034",
+"ok": true,
+"heard": "The nation whose land we're on was forcibly relocated to Oklahoma.",
+"rng": 9.763249543678175,
+"shift": 1.8755921429367755,
+"end": -9.728796600375043
+},
+{
+"id": "en_lv040i",
+"ok": true,
+"heard": "Hey, long time no see.",
+"rng": 4.35445470216599,
+"shift": -1.823354428079825,
+"end": null
+},
+{
+"id": "en_lv041i",
+"ok": true,
+"heard": "Alas, I was inattentive.",
+"rng": 7.89532044378549,
+"shift": -2.3241127558866133,
+"end": -5.742625569736841
+},
+{
+"id": "en_lv042i",
+"ok": true,
+"heard": "Well Cupid is a terrible sniper.",
+"rng": 12.389620503287425,
+"shift": 1.8688182162437748,
+"end": -8.759437847719003
+},
+{
+"id": "en_lv043i",
+"ok": true,
+"heard": "Oops, the number is wrong.",
+"rng": 15.760650596158213,
+"shift": 1.7341797692751513,
+"end": -7.679733669139321
+}
+]
+},
+"tie1": {
+"n": 24,
+"ok": 21,
+"rng": 9.43,
+"far3": 7,
+"end_fall": "19 из 22",
+"rows": [
+{
+"id": "en_lv000",
+"ok": true,
+"heard": "I can make myself understood in English.",
+"rng": 4.531331959481662,
+"shift": -3.0315624543055404,
+"end": -4.055661988137842
+},
+{
+"id": "en_lv001",
+"ok": true,
+"heard": "I'll do it at the first opportunity.",
+"rng": 13.354806639106929,
+"shift": -0.7048718668974046,
+"end": -8.155288950674603
+},
+{
+"id": "en_lv002",
+"ok": true,
+"heard": "A noun can be singular or plural.",
+"rng": 8.676221911514713,
+"shift": 0.9181242961702116,
+"end": -9.047336080818804
+},
+{
+"id": "en_lv003",
+"ok": true,
+"heard": "Students here get their textbooks for free.",
+"rng": 11.801708266339418,
+"shift": -1.7210791461996757,
+"end": -8.059157593808168
+},
+{
+"id": "en_lv004",
+"ok": true,
+"heard": "He is a member of my family.",
+"rng": 7.988520114910258,
+"shift": 1.0129077243840447,
+"end": -7.914978695438506
+},
+{
+"id": "en_lv010",
+"ok": true,
+"heard": "You may eat whenever you want to.",
+"rng": 6.5985893521881245,
+"shift": -0.43090797979682366,
+"end": 8.163584124132687
+},
+{
+"id": "en_lv011",
+"ok": false,
+"heard": "Her glasses let her see with 20-20 vision.",
+"rng": 5.660714438454528,
+"shift": -2.170875008967246,
+"end": -4.736255503987529
+},
+{
+"id": "en_lv012",
+"ok": true,
+"heard": "Are there any French-speaking doctors working here?",
+"rng": 8.580744102920587,
+"shift": -1.6239807340371137,
+"end": null
+},
+{
+"id": "en_lv013",
+"ok": true,
+"heard": "The caller refused to give us his name.",
+"rng": 4.8750311073373735,
+"shift": -2.65016346476615,
+"end": -3.3944138629655125
+},
+{
+"id": "en_lv014",
+"ok": true,
+"heard": "Many English words are derived from Latin.",
+"rng": 10.295609085288778,
+"shift": -3.3655585505415866,
+"end": -5.021773031263833
+},
+{
+"id": "en_lv020",
+"ok": false,
+"heard": "I really like dickosyllabic verses in poetry.",
+"rng": 9.510561540386703,
+"shift": -3.0174324612540966,
+"end": -5.091265427522957
+},
+{
+"id": "en_lv021",
+"ok": true,
+"heard": "Alex found consolation in the words of his friend.",
+"rng": 4.480426419784409,
+"shift": -3.25044173450485,
+"end": -3.9387313779429087
+},
+{
+"id": "en_lv022",
+"ok": true,
+"heard": "Even a glass eye can see its blindness.",
+"rng": 7.398248745004246,
+"shift": -3.619451960529804,
+"end": -4.331914958448707
+},
+{
+"id": "en_lv023",
+"ok": true,
+"heard": "This book reflects the worldview of the author.",
+"rng": 13.139957228670347,
+"shift": -1.7515650627854362,
+"end": -4.031632249421256
+},
+{
+"id": "en_lv024",
+"ok": true,
+"heard": "The dense fog made the building invisible.",
+"rng": 7.19146245835815,
+"shift": -2.2157410582528265,
+"end": 6.949806576482426
+},
+{
+"id": "en_lv030",
+"ok": false,
+"heard": "India and China are two brick block countries.",
+"rng": 11.328807668146961,
+"shift": -2.434850145839405,
+"end": -11.40971697381118
+},
+{
+"id": "en_lv031",
+"ok": true,
+"heard": "Cynicism is the weapon of the weak.",
+"rng": 11.62575809394228,
+"shift": -2.131806379489549,
+"end": -8.324096942420764
+},
+{
+"id": "en_lv032",
+"ok": true,
+"heard": "Quantum theory describes the manifestation of things to each other.",
+"rng": 8.612125640390616,
+"shift": -3.2048169118009944,
+"end": 5.4916708881638385
+},
+{
+"id": "en_lv033",
+"ok": true,
+"heard": "Chess is a game that simulates the conflict between two armies.",
+"rng": 12.972664402983082,
+"shift": -1.0839726046418767,
+"end": -7.126597784537086
+},
+{
+"id": "en_lv034",
+"ok": true,
+"heard": "The nation whose land we're on was forcibly relocated to Oklahoma.",
+"rng": 10.337693783171249,
+"shift": -0.895150354537251,
+"end": -5.725468968405323
+},
+{
+"id": "en_lv040i",
+"ok": true,
+"heard": "Hey, long time no see.",
+"rng": 11.317683625318693,
+"shift": 5.176379453415503,
+"end": null
+},
+{
+"id": "en_lv041i",
+"ok": true,
+"heard": "Alas, I was inattentive.",
+"rng": 12.40066687161702,
+"shift": 1.0073164716732448,
+"end": -8.163899246063465
+},
+{
+"id": "en_lv042i",
+"ok": true,
+"heard": "Well, Cupid is a terrible sniper.",
+"rng": 9.450770459231784,
+"shift": -1.2025294619105031,
+"end": -4.371983677653712
+},
+{
+"id": "en_lv043i",
+"ok": true,
+"heard": "Oops, the number is wrong.",
+"rng": 14.22443457842316,
+"shift": 0.27147028505455534,
+"end": -7.698724806061127
+}
+]
+}
+}
+}
