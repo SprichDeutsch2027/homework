@@ -203,6 +203,24 @@
    "text": "I usually ride my bike to work in the morning. It takes about twenty minutes. When it rains, I take the bus instead.",
    "list": "tools/voice/g3_lists/en_calm_m.json",
    "instruct": "An American man of about 35 with a medium-low, clear, unhurried voice. He answers a colleague's question calmly and matter-of-factly, like in a quiet everyday conversation at home: small, natural pitch movement, sentences end gently and softly without dropping deep, even relaxed rhythm, normal speed, not excited, not cheerful, not reading aloud, not an announcer. Native speaker of General American English without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise."
+  },
+  "mo2": {
+   "voice": "m",
+   "tl": "de",
+   "f0": 125,
+   "rng": 8.5,
+   "text": "Guten Tag, was kann ich für Sie tun? Die Lampe hier ist schon alt, aber sie funktioniert noch gut.",
+   "instruct": "A man of about 65 with a medium-low, clear, warm elderly voice (not husky, not creaky, steady pitch), friendly and unhurried. Speaks like in an ordinary everyday conversation, unforced, not reading aloud, not acting, no exaggeration. Native speaker of standard German (Hochdeutsch) without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise.",
+   "list": "tools/voice/g3_lists/de_cast_mo2.json"
+  },
+  "emo2": {
+   "voice": "m",
+   "tl": "en",
+   "f0": 125,
+   "rng": 8.5,
+   "text": "Hello, what can I do for you? This lamp is quite old, but it still works fine.",
+   "instruct": "A man of about 65 with a medium-low, clear, warm elderly voice (not husky, not creaky, steady pitch), friendly and unhurried. Speaks like in an ordinary everyday conversation, unforced, not reading aloud, not acting, no exaggeration. Native speaker of General American English without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise.",
+   "list": "tools/voice/g3_lists/en_cast_mo2.json"
   }
  },
  "ref_text_en": {
@@ -211,5 +229,6 @@
  },
  "_24_12_12": "f5 f6 m5 m6 ef5 em5 — спокойнее и ниже (24.12, 12:20): у первых голосов высота клона мужских 140–200 Гц (дикторы ≈ 122), женских 217–280 (≈ 205); образец выбирается ближе к дикторам по высоте и размаху",
  "_27_12": "fk mt fo mo (DE) / efk emt efo emo (EN) — роли диалогов: девочка, подросток, бабушка, пожилой мужчина; повод: в темах 1–6 у 60 из 125 смен говорящего голос тот же. text — свой текст образца, f0 / rng — цель выбора пробы",
- "_27_12_eve": "m7 m8 em8 em9 — спокойные мужские голоса (п. 11–12 «Критериев живого голоса»: v5 м «поёт» и глубоко роняет конец фразы); образец — утверждения, цель размаха 8 пт мерой g3_prosody (≈ 0,8 от v5: у людей Tatoeba размах в 0,8 раза меньше, чем у v5), не 10,5"
+ "_27_12_eve": "m7 m8 em8 em9 — спокойные мужские голоса (п. 11–12 «Критериев живого голоса»: v5 м «поёт» и глубоко роняет конец фразы); образец — утверждения, цель размаха 8 пт мерой g3_prosody (≈ 0,8 от v5: у людей Tatoeba размах в 0,8 раза меньше, чем у v5), не 10,5",
+ "_27_12_eve2": "mo2 emo2 — пожилой продавец заново: у mo / emo клон ушёл вниз до 72–83 Гц (DE) или прыгал 94–167 Гц (EN); описание без «husky», цель высоты образца 125 Гц"
 }
