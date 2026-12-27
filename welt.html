@@ -12,11 +12,12 @@
 <body>
 <canvas id="c"></canvas>
 <div id="lab"></div><div id="arr" hidden><b>➤</b></div>
-<div id="hud"></div><div id="bag" hidden></div>
+<a id="bk" href="sprint.html" aria-label="✕" hidden>✕</a><div id="hud"></div><div id="bag" hidden></div>
 <div id="task" hidden></div><div id="toast" hidden></div><div id="tip" hidden></div>
 <div id="card" hidden></div><div id="dlg" hidden></div><div id="joy" hidden><i></i></div>
 <div id="end" hidden></div>
 <div id="intro"><h1 lang="de">Winterstadt</h1><button id="go" disabled>…</button><div class="ba"><i id="bar"></i></div></div>
+<script src="say.js?v=9"></script><!-- сайт -->
 <script type="module">import{start}from"./welt/welt.js";start().catch(e=>{console.error(e);document.getElementById("go").textContent="⚠ "+e.message})</script>
 </body>
 </html>
