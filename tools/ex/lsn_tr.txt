@@ -861,3 +861,11 @@ run out of battery | розрядитися (про телефон) | разря
 call me back at this number | передзвони мені за цим номером | перезвони мне по этому номеру
 We got cut off, so I'm calling you again. | Зв'язок перервався, тому я дзвоню тобі знову. | Связь прервалась, поэтому я звоню тебе снова.
 Seit Samstag wohnt Jonas bei ihm – im Gemeindebau, eine Tür neben Mira. | Із суботи Йонас живе в нього – у муніципальному будинку, за сусідніми дверима з Мірою. | С субботы Йонас живёт у него – в муниципальном доме, через дверь от Миры.
+dem Gastgeber Getränke mitbringen | принести господарю напої | принести хозяину напитки
+lange eine Überraschung planen | довго готувати сюрприз | долго готовить сюрприз
+Kerzen auf der Torte ausblasen | задувати свічки на торті | задувать свечи на торте
+keinem das Geheimnis verraten | нікому не видавати таємницю | никому не выдавать тайну
+den Nachbarn vorher Bescheid sagen | заздалегідь попередити сусідів | заранее предупредить соседей
+nachts die Musik leiser machen | уночі робити музику тихіше | ночью делать музыку тише
+danach leere Flaschen wegbringen | потім віднести порожні пляшки | потом отнести пустые бутылки
+der Oma zum Geburtstag gratulieren | привітати бабусю з днем народження | поздравить бабушку с днём рождения
