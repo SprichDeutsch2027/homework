@@ -75,6 +75,7 @@ jobs:
           LR: ${{ matrix.lr }}
           RANK: ${{ matrix.rank || '16' }}
           BETA: ${{ matrix.beta || '0.1' }}
+          SFTW: ${{ matrix.sftw || '1.0' }}      # 28.12: было 0,2 — dpo чуть портил чистоту звука (DNSMOS 3,11 → 2,92)
           LIMIT: ${{ matrix.limit || '0' }}
           MAX_MIN: ${{ matrix.max_min || '240' }}
         run: |
