@@ -920,7 +920,7 @@ button.fx-en{background:rgba(115,87,246,.13);color:#5B43D6;cursor:pointer}button
   function sheetR(p, oi) {
     var R = p.__fx.r[oi], sh = el("span", "fx-sh"), ss = el("span", "fx-ss"); sh.appendChild(ss); sh.__oi = oi; sh.__r = R;
     R.forEach(function (x) { var s = el("span", "fx-st " + x.k + (x.k === "q" ? " r" : "") + (x.qa ? " qa" : "") + (x.h ? " tk" : "")); ss.appendChild(s);
-      if (x.k === "f") { var c = x.c.w ? askChip(x.c, 0) : brChip(x.c, true, 0); if (!x.c.w) { c.className = "fx-bc pl"; c.tabIndex = -1 } s.appendChild(talk(x, c)); if (x.qa) s.appendChild(el("span", "say", "🎤 " + LB.a)) }
+      if (x.k === "f") { var c = x.c.w ? askChip(x.c, 0) : brChip(x.c, true, 0); if (!x.c.w) { c.className = "fx-bc pl"; c.tabIndex = -1 } s.appendChild(talk(x, c)) }
       else if (x.k === "q") { var t = el("span", "qt", x.h ? null : x.t), qb = x.h ? el("span", "fx-qb", x.t) : t; if (x.h) t.appendChild(talk(x, qb)); qb.appendChild(el("span", "mic", "🎤")); s.appendChild(t); if (x.b > x.a) s.appendChild(el("span", "fp")) }
       else { var fs = el("span", "fs"); fs.appendChild(el("span")); fs.appendChild(el("span", "mic", "🎤")); s.appendChild(fs); s.appendChild(el("span", "fp")) } });
     var f = el("span", "fx-ft"), dt = el("span", "fx-dt"), lp = el("button", "fx-lp", "💡"), nx = el("button", "fx-nx"), bk = backB(); nx.type = lp.type = "button"; lp.title = LB.l; lp.setAttribute("aria-label", LB.l);

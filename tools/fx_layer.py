@@ -33,7 +33,7 @@
                                  Слово открыто → следующая фраза приходит сама; у вопроса 💡 — фразы этого круга; в конце — «🎤 всё вместе». Правила и образцы — REGELN.md, раздел 8.
                                  Состояние — FS["g<упр>:<пункт>"] (биты: вариант*8 + фраза) и FS["t<упр>:<пункт>"] (💡*256 + вариант*16 + шаг).
                                  28.12 (решение преподавателя, главнее порядка «фразы → вопрос»): внутри карточки СРАЗУ три вопроса ученику, в каждом пропущено ключевое слово: «👩 Lea: 📺 Wie {oft} schaust du Krimis?».
-                                 Вписал слово, Enter → под вопросом «🎤 Ответь вслух», следующий вопрос — кнопкой (сам не приходит). Отдельных фраз нет, карточек в упражнении 3. Фразы без «?» — только старая разметка.
+                                 Вписал слово, Enter → вопрос целиком, без надписи «🎤 Ответь вслух» (убрана 28.12, решение преподавателя: мешает), следующий вопрос — кнопкой (сам не приходит). Отдельных фраз нет, карточек в упражнении 3. Фразы без «?» — только старая разметка.
                                  Говорящий (25.12, решение преподавателя: «выражения — от лица собеседников, вопрос — от одного из них»): шаг начинается с «👩 Lea: …» — фразы говорят двое,
                                  вопрос задаёт один из них; первый в варианте — слева, второй — справа. Без имён (уроки до 25.12) — те же двое, 👩 и 👨 по очереди. «‹» — шаг назад (открытые слова остаются открытыми).
                                  Нет data-steps (1.9 или есть data-q) — порядок собирается из data-h / data-b / data-q сам (в фразах data-h прячется слово);
@@ -390,7 +390,7 @@ JS = r'''(function () {
   function sheetR(p, oi) {
     var R = p.__fx.r[oi], sh = el("span", "fx-sh"), ss = el("span", "fx-ss"); sh.appendChild(ss); sh.__oi = oi; sh.__r = R;
     R.forEach(function (x) { var s = el("span", "fx-st " + x.k + (x.k === "q" ? " r" : "") + (x.qa ? " qa" : "") + (x.h ? " tk" : "")); ss.appendChild(s);
-      if (x.k === "f") { var c = x.c.w ? askChip(x.c, 0) : brChip(x.c, true, 0); if (!x.c.w) { c.className = "fx-bc pl"; c.tabIndex = -1 } s.appendChild(talk(x, c)); if (x.qa) s.appendChild(el("span", "say", "🎤 " + LB.a)) }
+      if (x.k === "f") { var c = x.c.w ? askChip(x.c, 0) : brChip(x.c, true, 0); if (!x.c.w) { c.className = "fx-bc pl"; c.tabIndex = -1 } s.appendChild(talk(x, c)) }
       else if (x.k === "q") { var t = el("span", "qt", x.h ? null : x.t), qb = x.h ? el("span", "fx-qb", x.t) : t; if (x.h) t.appendChild(talk(x, qb)); qb.appendChild(el("span", "mic", "🎤")); s.appendChild(t); if (x.b > x.a) s.appendChild(el("span", "fp")) }
       else { var fs = el("span", "fs"); fs.appendChild(el("span")); fs.appendChild(el("span", "mic", "🎤")); s.appendChild(fs); s.appendChild(el("span", "fp")) } });
     var f = el("span", "fx-ft"), dt = el("span", "fx-dt"), lp = el("button", "fx-lp", "💡"), nx = el("button", "fx-nx"), bk = backB(); nx.type = lp.type = "button"; lp.title = LB.l; lp.setAttribute("aria-label", LB.l);
