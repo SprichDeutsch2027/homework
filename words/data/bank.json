@@ -810,6 +810,16 @@
 "s": "lesson"
 }
 ],
+"apotheke": [
+{
+"w": "die Apotheke",
+"t": [
+"аптек"
+],
+"i": "img/lx/de17_U15_Starter_2026-12-28/apotheke.webp",
+"s": "lesson"
+}
+],
 "arbeiten als": [
 {
 "w": "arbeiten als",
@@ -1280,6 +1290,16 @@
 "s": "lesson"
 }
 ],
+"bahnhof": [
+{
+"w": "der Bahnhof",
+"t": [
+"вокза"
+],
+"i": "img/lx/de17_U15_Starter_2026-12-28/bahnhof.webp",
+"s": "lesson"
+}
+],
 "balkon": [
 {
 "w": "der Balkon",
@@ -1300,6 +1320,16 @@
 "музык"
 ],
 "i": "img/lx/de89_U12_A2_2026-12-24/band.webp",
+"s": "lesson"
+}
+],
+"bank": [
+{
+"w": "die Bank",
+"t": [
+"банк"
+],
+"i": "img/lx/de17_U15_Starter_2026-12-28/bank.webp",
 "s": "lesson"
 }
 ],
@@ -6595,6 +6625,17 @@
 "s": "chalk"
 }
 ],
+"kino": [
+{
+"w": "das Kino",
+"t": [
+"кинот",
+"кінот"
+],
+"i": "img/lx/de17_U15_Starter_2026-12-28/kino.webp",
+"s": "lesson"
+}
+],
 "kirche": [
 {
 "w": "die Kirche",
@@ -6930,6 +6971,17 @@
 ],
 "i": "img/T004/a_kostenlos.webp",
 "s": "chalk"
+}
+],
+"krankenhaus": [
+{
+"w": "das Krankenhaus",
+"t": [
+"больн",
+"лікар"
+],
+"i": "img/lx/de17_U15_Starter_2026-12-28/krankenhaus.webp",
+"s": "lesson"
 }
 ],
 "krankenkasse": [
@@ -7566,6 +7618,17 @@
 "s": "lesson"
 }
 ],
+"markt": [
+{
+"w": "der Markt",
+"t": [
+"ринок",
+"рынок"
+],
+"i": "img/lx/de17_U15_Starter_2026-12-28/markt.webp",
+"s": "lesson"
+}
+],
 "massenbesichtigung": [
 {
 "w": "die Massenbesichtigung",
@@ -7999,6 +8062,16 @@
 ],
 "i": "img/T001/a_morgen.webp",
 "s": "chalk"
+}
+],
+"museum": [
+{
+"w": "das Museum",
+"t": [
+"музей"
+],
+"i": "img/lx/de17_U15_Starter_2026-12-28/museum.webp",
+"s": "lesson"
 }
 ],
 "musical": [
@@ -8669,6 +8742,16 @@
 ],
 "i": "img/bank/de/packen.webp",
 "s": "gemini"
+}
+],
+"park": [
+{
+"w": "der Park",
+"t": [
+"парк"
+],
+"i": "img/lx/de17_U15_Starter_2026-12-28/park.webp",
+"s": "lesson"
 }
 ],
 "parkett": [
@@ -9986,6 +10069,16 @@
 "істор"
 ],
 "i": "img/lx/de52_U6_B1_2026-12-02/schufa-auskunft.webp",
+"s": "lesson"
+}
+],
+"schule": [
+{
+"w": "die Schule",
+"t": [
+"школа"
+],
+"i": "img/lx/de17_U15_Starter_2026-12-28/schule.webp",
 "s": "lesson"
 }
 ],

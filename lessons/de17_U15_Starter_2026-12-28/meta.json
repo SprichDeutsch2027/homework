@@ -197,5 +197,16 @@
    "uk": "вежа",
    "ru": "башня"
   }
- ]
+ ],
+ "read": {
+  "t": "Wo ist die Bank?",
+  "a": 0,
+  "v": 1
+ },
+ "talk": {
+  "t": "Leonie ist da!",
+  "a": 0,
+  "v": 1
+ },
+ "hw": "https://sprichdeutsch2027.github.io/homework/de17_U15_Starter_2026-12-28.html"
 }
