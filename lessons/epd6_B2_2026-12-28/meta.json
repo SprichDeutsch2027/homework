@@ -1,0 +1,292 @@
+{
+ "slug": "epd6_B2_2026-12-28",
+ "date": "2026-12-28",
+ "date_h": "28.12.2026",
+ "id": "epd6",
+ "level": "B2",
+ "title": "Wohnen und Tourismus · ЕПД B2+ · урок 6",
+ "stufe": "ЕПД B2+ · VWU Wien",
+ "lang": "ru",
+ "sex": "f",
+ "part1": true,
+ "words": [
+  {
+   "w": "die Wohnungsnot",
+   "tr": "острая нехватка жилья",
+   "ex": "Die Wohnungsnot trifft vor allem Familien.",
+   "ext": "Нехватка жилья бьёт прежде всего по семьям.",
+   "k": "c"
+  },
+  {
+   "w": "der Altbau",
+   "f": "-ten",
+   "tr": "старый дом (до 1945), старый фонд",
+   "ex": "Im Altbau ist es im Sommer angenehm kühl.",
+   "ext": "В старом доме летом приятно прохладно.",
+   "k": "c"
+  },
+  {
+   "w": "der Gemeindebau",
+   "f": "-ten",
+   "tr": "муниципальный жилой дом (Вена)",
+   "ex": "Mein Onkel ist in einem Gemeindebau aufgewachsen.",
+   "ext": "Мой дядя вырос в муниципальном доме.",
+   "k": "c"
+  },
+  {
+   "w": "die Wohngemeinschaft",
+   "f": "-en",
+   "tr": "совместно снимаемая квартира (WG)",
+   "ex": "In unserer Wohngemeinschaft kocht jeden Tag jemand anders.",
+   "ext": "В нашей общей квартире каждый день готовит кто-то другой.",
+   "k": "c"
+  },
+  {
+   "w": "der Leerstand",
+   "f": "Leerstände",
+   "tr": "пустующее жильё, простой помещений",
+   "ex": "Der Leerstand in der Altstadt nimmt zu.",
+   "ext": "Пустующего жилья в старом городе всё больше.",
+   "k": "c"
+  },
+  {
+   "w": "die Kaution",
+   "f": "-en",
+   "tr": "залог за квартиру",
+   "ex": "Die Kaution bekommt man beim Auszug zurück.",
+   "ext": "Залог возвращают при выезде.",
+   "k": "c"
+  },
+  {
+   "w": "die Betriebskosten",
+   "f": "Pl.",
+   "tr": "коммунальные расходы по дому",
+   "ex": "Die Betriebskosten sind heuer stark gestiegen.",
+   "ext": "Коммунальные расходы в этом году сильно выросли.",
+   "k": "c"
+  },
+  {
+   "w": "die Kurzzeitvermietung",
+   "f": "-en",
+   "tr": "краткосрочная сдача жилья",
+   "ex": "Viele Städte wollen die Kurzzeitvermietung begrenzen.",
+   "ext": "Многие города хотят ограничить краткосрочную сдачу.",
+   "k": "c"
+  },
+  {
+   "w": "die Unterkunft",
+   "f": "-künfte",
+   "tr": "место для ночёвки, жильё в поездке",
+   "ex": "Wir haben eine günstige Unterkunft am See gefunden.",
+   "ext": "Мы нашли недорогое жильё у озера.",
+   "k": "c"
+  },
+  {
+   "w": "das Reiseziel",
+   "f": "-e",
+   "tr": "цель поездки, направление",
+   "ex": "Unser nächstes Reiseziel ist Slowenien.",
+   "ext": "Наша следующая поездка — в Словению.",
+   "k": "c"
+  },
+  {
+   "w": "der Städtetrip",
+   "f": "-s",
+   "tr": "короткая поездка в город",
+   "ex": "Für einen Städtetrip genügt ein kleiner Koffer.",
+   "ext": "Для короткой поездки в город хватит маленького чемодана.",
+   "k": "c"
+  },
+  {
+   "w": "die Sehenswürdigkeit",
+   "f": "-en",
+   "tr": "достопримечательность",
+   "ex": "Vor jeder Sehenswürdigkeit steht eine lange Schlange.",
+   "ext": "Перед каждой достопримечательностью длинная очередь.",
+   "k": "c"
+  },
+  {
+   "w": "der Massentourismus",
+   "tr": "массовый туризм",
+   "ex": "Der Massentourismus schadet der Umwelt.",
+   "ext": "Массовый туризм вредит природе.",
+   "k": "c"
+  },
+  {
+   "w": "die Einheimischen",
+   "f": "Pl.",
+   "tr": "местные жители",
+   "ex": "Die Einheimischen kennen die besten Lokale.",
+   "ext": "Местные знают лучшие заведения.",
+   "k": "c"
+  },
+  {
+   "w": "die Erholung",
+   "tr": "отдых, восстановление сил",
+   "ex": "Ein Wochenende im Wald ist echte Erholung.",
+   "ext": "Выходные в лесу — настоящий отдых.",
+   "k": "c"
+  },
+  {
+   "w": "Maßnahmen ergreifen",
+   "tr": "принимать меры",
+   "ex": "Die Firma ergreift Maßnahmen gegen Stress.",
+   "ext": "Фирма принимает меры против стресса.",
+   "k": "s"
+  },
+  {
+   "w": "zur Verfügung stellen",
+   "tr": "предоставлять в распоряжение",
+   "ex": "Das Hotel stellt den Gästen Räder zur Verfügung.",
+   "ext": "Отель предоставляет гостям велосипеды.",
+   "k": "s"
+  },
+  {
+   "w": "Kritik üben",
+   "tr": "критиковать (an + D)",
+   "ex": "Die Mieter üben Kritik an der Hausverwaltung.",
+   "ext": "Жильцы критикуют управляющую компанию.",
+   "k": "s"
+  },
+  {
+   "w": "sich leisten",
+   "tr": "позволить себе (финансово)",
+   "ex": "Diese Reise kann ich mir nicht leisten.",
+   "ext": "Эту поездку я не могу себе позволить.",
+   "k": "s"
+  },
+  {
+   "w": "verdrängen",
+   "tr": "вытеснять",
+   "ex": "Souvenirläden verdrängen die Bäckereien.",
+   "ext": "Сувенирные лавки вытесняют пекарни.",
+   "k": "s"
+  },
+  {
+   "w": "einschränken",
+   "tr": "ограничивать",
+   "ex": "Die Stadt will den Verkehr einschränken.",
+   "ext": "Город хочет ограничить движение.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 3,
+ "sec": "goethe",
+ "words2": [
+  {
+   "w": "die Wohnungsnot",
+   "uk": "гостра нестача житла",
+   "ru": "острая нехватка жилья"
+  },
+  {
+   "w": "der Altbau",
+   "uk": "старий будинок, старий фонд",
+   "ru": "старый дом (до 1945), старый фонд"
+  },
+  {
+   "w": "der Gemeindebau",
+   "uk": "муніципальний житловий будинок (Відень)",
+   "ru": "муниципальный жилой дом (Вена)"
+  },
+  {
+   "w": "die Wohngemeinschaft",
+   "uk": "спільно орендована квартира (WG)",
+   "ru": "совместно снимаемая квартира (WG)"
+  },
+  {
+   "w": "der Leerstand",
+   "uk": "порожнє житло, простій приміщень",
+   "ru": "пустующее жильё, простой помещений"
+  },
+  {
+   "w": "die Kaution",
+   "uk": "застава за квартиру",
+   "ru": "залог за квартиру"
+  },
+  {
+   "w": "die Betriebskosten",
+   "uk": "комунальні витрати на будинок",
+   "ru": "коммунальные расходы по дому"
+  },
+  {
+   "w": "die Kurzzeitvermietung",
+   "uk": "короткострокова оренда житла",
+   "ru": "краткосрочная сдача жилья"
+  },
+  {
+   "w": "die Unterkunft",
+   "uk": "місце для ночівлі, житло в подорожі",
+   "ru": "место для ночёвки, жильё в поездке"
+  },
+  {
+   "w": "das Reiseziel",
+   "uk": "мета подорожі, напрямок",
+   "ru": "цель поездки, направление"
+  },
+  {
+   "w": "der Städtetrip",
+   "uk": "коротка поїздка до міста",
+   "ru": "короткая поездка в город"
+  },
+  {
+   "w": "die Sehenswürdigkeit",
+   "uk": "визначна пам’ятка",
+   "ru": "достопримечательность"
+  },
+  {
+   "w": "der Massentourismus",
+   "uk": "масовий туризм",
+   "ru": "массовый туризм"
+  },
+  {
+   "w": "die Einheimischen",
+   "uk": "місцеві жителі",
+   "ru": "местные жители"
+  },
+  {
+   "w": "die Erholung",
+   "uk": "відпочинок, відновлення сил",
+   "ru": "отдых, восстановление сил"
+  },
+  {
+   "w": "Maßnahmen ergreifen",
+   "uk": "вживати заходів",
+   "ru": "принимать меры"
+  },
+  {
+   "w": "zur Verfügung stellen",
+   "uk": "надавати в розпорядження",
+   "ru": "предоставлять в распоряжение"
+  },
+  {
+   "w": "Kritik üben",
+   "uk": "критикувати (an + D)",
+   "ru": "критиковать (an + D)"
+  },
+  {
+   "w": "sich leisten",
+   "uk": "дозволити собі (фінансово)",
+   "ru": "позволить себе (финансово)"
+  },
+  {
+   "w": "verdrängen",
+   "uk": "витісняти",
+   "ru": "вытеснять"
+  },
+  {
+   "w": "einschränken",
+   "uk": "обмежувати",
+   "ru": "ограничивать"
+  }
+ ],
+ "part2": true,
+ "part3": true,
+ "talk": {
+  "t": "Jonas und das Gästezimmer",
+  "a": 12,
+  "v": 4,
+  "n": 1
+ },
+ "hw": "https://sprichdeutsch2027.github.io/homework/epd_U6_hw_B2.html"
+}

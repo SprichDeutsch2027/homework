@@ -832,3 +832,32 @@ happily answer “Sounds good, see you at four!” | - | -
 say no with “Maybe next time, thanks.” | - | -
 "I would like to leave my spare key with you," he wrote. | - | -
 "Sorry for the delay! | - | -
+leider die erste Folge verpassen | на жаль, пропустити першу серію | к сожалению, пропустить первую серию
+eine Staffel ohne Pause schauen | дивитися сезон без перерви | смотреть сезон без перерыва
+die Sendung für später aufnehmen | записати передачу на потім | записать передачу на потом
+auf einen anderen Kanal umschalten | перемкнути на інший канал | переключить на другой канал
+das Konto mit Freunden teilen | користуватися акаунтом разом із друзями | пользоваться аккаунтом вместе с друзьями
+das Abo online kündigen | скасувати підписку онлайн | отменить подписку онлайн
+meiner Freundin das Ende verraten | розкрити подрузі кінець | раскрыть подруге концовку
+in der Beziehung treu bleiben | залишатися вірним у стосунках | оставаться верным в отношениях
+sich in eine Kollegin verlieben | закохатися в колегу | влюбиться в коллегу
+den Freund in Rom sehr vermissen | дуже сумувати за хлопцем, який у Римі | очень скучать по парню, который в Риме
+seit drei Jahren zusammen sein | бути разом уже три роки | быть вместе уже три года
+sich mit der Freundin versöhnen | помиритися з подругою | помириться с подругой
+der Freundin im Urlaub einen Antrag machen | освідчитися дівчині у відпустці | сделать девушке предложение в отпуске
+schnell einen Kompromiss finden | швидко знайти компроміс | быстро найти компромисс
+mit Lukas per Nachricht Schluss machen | розійтися з Лукасом через повідомлення | расстаться с Лукасом через сообщение
+Übrigens sind Julia und Markus vor fünf Jahren in Wien zusammengekommen. | До речі, Юлія і Маркус почали зустрічатися п’ять років тому у Відні. | Кстати, Юлия и Маркус начали встречаться пять лет назад в Вене.
+Ich habe Schmetterlinge im Bauch. | У мене метелики в животі. | У меня бабочки в животе.
+turn off your cell phone for the night | вимкнути мобільний телефон на ніч | выключить сотовый телефон на ночь
+pick up on the first ring | взяти слухавку після першого гудка | взять трубку после первого гудка
+The signal is bad, or you hung up! | Зв'язок поганий, або ти поклала слухавку! | Связь плохая, или ты положила трубку!
+There were three missed calls from Carlos. | Там було три пропущені дзвінки від Карлоса. | Там было три пропущенных звонка от Карлоса.
+miss a call from your mom | пропустити дзвінок від мами | пропустить звонок от мамы
+leave a message after the beep | залишити повідомлення після сигналу | оставить сообщение после сигнала
+You have the wrong number. | Ви помилилися номером. | Вы ошиблись номером.
+send a text to the wrong number | надіслати повідомлення не на той номер | отправить сообщение не на тот номер
+run out of battery | розрядитися (про телефон) | разрядиться (о телефоне)
+call me back at this number | передзвони мені за цим номером | перезвони мне по этому номеру
+We got cut off, so I'm calling you again. | Зв'язок перервався, тому я дзвоню тобі знову. | Связь прервалась, поэтому я звоню тебе снова.
+Seit Samstag wohnt Jonas bei ihm – im Gemeindebau, eine Tür neben Mira. | Із суботи Йонас живе в нього – у муніципальному будинку, за сусідніми дверима з Мірою. | С субботы Йонас живёт у него – в муниципальном доме, через дверь от Миры.

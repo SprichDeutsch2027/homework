@@ -1,0 +1,332 @@
+{
+ "slug": "de83_U16_B1_2026-12-28",
+ "date": "2026-12-28",
+ "date_h": "28.12.2026",
+ "id": "de83_U16",
+ "level": "B1",
+ "title": "Beziehung: verliebt, verlobt, verheiratet · урок 16",
+ "stufe": "B1",
+ "lang": "ru",
+ "sex": "m",
+ "part1": true,
+ "part2": true,
+ "part3": true,
+ "words": [
+  {
+   "w": "die Beziehung",
+   "f": "die Beziehungen",
+   "tr": "отношения",
+   "ex": "Ihre Beziehung ist ruhig und schön.",
+   "ext": "У них спокойные и красивые отношения.",
+   "k": "c"
+  },
+  {
+   "w": "der Single",
+   "f": "die Singles",
+   "tr": "холостяк, человек без пары",
+   "ex": "Paul ist gern Single.",
+   "ext": "Паулю нравится быть одному.",
+   "k": "c"
+  },
+  {
+   "w": "sich verlieben (in + A)",
+   "f": "hat sich verliebt",
+   "tr": "влюбляться",
+   "ex": "Er hat sich in Lea verliebt.",
+   "ext": "Он влюбился в Лею.",
+   "k": "c"
+  },
+  {
+   "w": "der Kuss",
+   "f": "die Küsse",
+   "tr": "поцелуй",
+   "ex": "Sie gibt ihm einen Kuss.",
+   "ext": "Она целует его.",
+   "k": "c"
+  },
+  {
+   "w": "vermissen (+ A)",
+   "f": "hat vermisst",
+   "tr": "скучать (по кому-то)",
+   "ex": "Ich vermisse dich.",
+   "ext": "Я по тебе скучаю.",
+   "k": "c"
+  },
+  {
+   "w": "zusammen sein",
+   "f": "ist zusammen gewesen",
+   "tr": "быть вместе (парой)",
+   "ex": "Wir sind seit Mai zusammen.",
+   "ext": "Мы вместе с мая.",
+   "k": "c"
+  },
+  {
+   "w": "die Fernbeziehung",
+   "f": "die Fernbeziehungen",
+   "tr": "отношения на расстоянии",
+   "ex": "Eine Fernbeziehung ist nicht leicht.",
+   "ext": "Отношения на расстоянии — это нелегко.",
+   "k": "c"
+  },
+  {
+   "w": "der Streit",
+   "f": "meist Singular",
+   "tr": "ссора",
+   "ex": "Der Streit war schnell vorbei.",
+   "ext": "Ссора быстро закончилась.",
+   "k": "c"
+  },
+  {
+   "w": "sich versöhnen (mit + D)",
+   "f": "hat sich versöhnt",
+   "tr": "мириться",
+   "ex": "Sie haben sich wieder versöhnt.",
+   "ext": "Они снова помирились.",
+   "k": "c"
+  },
+  {
+   "w": "das Vertrauen (zu + D)",
+   "f": "nur Singular",
+   "tr": "доверие",
+   "ex": "Ich habe Vertrauen zu dir.",
+   "ext": "Я тебе доверяю.",
+   "k": "c"
+  },
+  {
+   "w": "einen Antrag machen (+ D)",
+   "f": "hat einen Antrag gemacht",
+   "tr": "сделать предложение (руки и сердца)",
+   "ex": "Sie hat ihm einen Antrag gemacht.",
+   "ext": "Она сделала ему предложение.",
+   "k": "c"
+  },
+  {
+   "w": "treu",
+   "f": "treu bleiben + D",
+   "tr": "верный",
+   "ex": "Er ist ihr immer treu geblieben.",
+   "ext": "Он всегда был ей верен.",
+   "k": "c"
+  },
+  {
+   "w": "der Kompromiss",
+   "f": "die Kompromisse",
+   "tr": "компромисс",
+   "ex": "Wir haben einen Kompromiss gefunden.",
+   "ext": "Мы нашли компромисс.",
+   "k": "c"
+  },
+  {
+   "w": "die Enttäuschung",
+   "f": "die Enttäuschungen",
+   "tr": "разочарование",
+   "ex": "Der Abend war eine Enttäuschung.",
+   "ext": "Вечер оказался разочарованием.",
+   "k": "c"
+  },
+  {
+   "w": "Schluss machen (mit + D)",
+   "f": "hat Schluss gemacht",
+   "tr": "расстаться, порвать (с кем-то)",
+   "ex": "Sie hat mit ihm Schluss gemacht.",
+   "ext": "Она с ним рассталась.",
+   "k": "c"
+  },
+  {
+   "w": "der Liebeskummer",
+   "f": "nur Singular",
+   "tr": "страдания из-за любви",
+   "ex": "Tom hat Liebeskummer.",
+   "ext": "Том страдает из-за любви.",
+   "k": "s"
+  },
+  {
+   "w": "zusammenkommen",
+   "f": "ist zusammengekommen",
+   "tr": "начать встречаться, стать парой",
+   "ex": "Sie sind im Sommer zusammengekommen.",
+   "ext": "Они начали встречаться летом.",
+   "k": "s"
+  },
+  {
+   "w": "Schmetterlinge im Bauch haben",
+   "f": "hatte Schmetterlinge im Bauch",
+   "tr": "чувствовать бабочек в животе",
+   "ex": "Ich habe Schmetterlinge im Bauch!",
+   "ext": "У меня бабочки в животе!",
+   "k": "s"
+  },
+  {
+   "w": "Hals über Kopf",
+   "f": "nach dem Verb",
+   "tr": "без памяти, сломя голову",
+   "ex": "Er hat sich Hals über Kopf verliebt.",
+   "ext": "Он влюбился без памяти.",
+   "k": "s"
+  },
+  {
+   "w": "die rosarote Brille",
+   "f": "nur Singular",
+   "tr": "розовые очки",
+   "ex": "Sie sieht alles durch die rosarote Brille.",
+   "ext": "Она видит всё сквозь розовые очки.",
+   "k": "s"
+  },
+  {
+   "w": "sich auseinanderleben",
+   "f": "hat sich auseinandergelebt",
+   "tr": "отдалиться друг от друга",
+   "ex": "Sie haben sich auseinandergelebt.",
+   "ext": "Они отдалились друг от друга.",
+   "k": "s"
+  },
+  {
+   "w": "geschieden",
+   "f": "sein + geschieden",
+   "tr": "разведён, разведена",
+   "ex": "Mein Chef ist geschieden.",
+   "ext": "Мой начальник разведён.",
+   "k": "s"
+  },
+  {
+   "w": "eifersüchtig (auf + A)",
+   "f": "sein + eifersüchtig",
+   "tr": "ревнивый",
+   "ex": "Er ist nie eifersüchtig.",
+   "ext": "Он никогда не ревнует.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 3,
+ "words2": [
+  {
+   "w": "die Beziehung",
+   "uk": "стосунки",
+   "ru": "отношения"
+  },
+  {
+   "w": "der Single",
+   "uk": "неодружений (вільна людина)",
+   "ru": "холостяк, человек без пары"
+  },
+  {
+   "w": "sich verlieben",
+   "uk": "закохуватися",
+   "ru": "влюбляться"
+  },
+  {
+   "w": "der Kuss",
+   "uk": "поцілунок",
+   "ru": "поцелуй"
+  },
+  {
+   "w": "vermissen",
+   "uk": "сумувати (за кимось)",
+   "ru": "скучать (по кому-то)"
+  },
+  {
+   "w": "zusammen sein",
+   "uk": "бути разом (парою)",
+   "ru": "быть вместе (парой)"
+  },
+  {
+   "w": "die Fernbeziehung",
+   "uk": "стосунки на відстані",
+   "ru": "отношения на расстоянии"
+  },
+  {
+   "w": "der Streit",
+   "uk": "сварка",
+   "ru": "ссора"
+  },
+  {
+   "w": "sich versöhnen",
+   "uk": "миритися",
+   "ru": "мириться"
+  },
+  {
+   "w": "das Vertrauen",
+   "uk": "довіра",
+   "ru": "доверие"
+  },
+  {
+   "w": "einen Antrag machen",
+   "uk": "освідчитися, запропонувати одружитися",
+   "ru": "сделать предложение (руки и сердца)"
+  },
+  {
+   "w": "treu",
+   "uk": "вірний",
+   "ru": "верный"
+  },
+  {
+   "w": "der Kompromiss",
+   "uk": "компроміс",
+   "ru": "компромисс"
+  },
+  {
+   "w": "die Enttäuschung",
+   "uk": "розчарування",
+   "ru": "разочарование"
+  },
+  {
+   "w": "Schluss machen",
+   "uk": "розійтися, порвати (з кимось)",
+   "ru": "расстаться, порвать (с кем-то)"
+  },
+  {
+   "w": "der Liebeskummer",
+   "uk": "душевний біль через кохання",
+   "ru": "страдания из-за любви"
+  },
+  {
+   "w": "zusammenkommen",
+   "uk": "почати зустрічатися",
+   "ru": "начать встречаться, стать парой"
+  },
+  {
+   "w": "Schmetterlinge im Bauch haben",
+   "uk": "мати метеликів у животі",
+   "ru": "чувствовать бабочек в животе"
+  },
+  {
+   "w": "Hals über Kopf",
+   "uk": "без пам’яті, стрімголов",
+   "ru": "без памяти, сломя голову"
+  },
+  {
+   "w": "die rosarote Brille",
+   "uk": "рожеві окуляри",
+   "ru": "розовые очки"
+  },
+  {
+   "w": "sich auseinanderleben",
+   "uk": "віддалитися одне від одного",
+   "ru": "отдалиться друг от друга"
+  },
+  {
+   "w": "geschieden",
+   "uk": "розлучений",
+   "ru": "разведён, разведена"
+  },
+  {
+   "w": "eifersüchtig",
+   "uk": "ревнивий",
+   "ru": "ревнивый"
+  }
+ ],
+ "read": {
+  "t": "Der falsche Strauß",
+  "a": 5,
+  "v": 3,
+  "n": 1
+ },
+ "talk": {
+  "t": "Bastian braucht Rat",
+  "a": 12,
+  "v": 3,
+  "n": 1
+ },
+ "hw": "https://sprichdeutsch2027.github.io/homework/de83_U16_B1_2026-12-28.html"
+}

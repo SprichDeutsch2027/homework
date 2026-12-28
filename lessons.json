@@ -1,5 +1,116 @@
 [
 {
+"slug": "epd6_B2_2026-12-28",
+"title": "Wohnen und Tourismus · ЕПД B2+ · урок 6",
+"stufe": "ЕПД B2+ · VWU Wien",
+"level": "B2",
+"date": "2026-12-28",
+"date_h": "28.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/epd_U6_hw_B2.html",
+"sec": "goethe",
+"talk": {
+"t": "Jonas und das Gästezimmer",
+"a": 0,
+"v": 1
+}
+},
+{
+"slug": "de83_U16_B1_2026-12-28",
+"title": "Beziehung: verliebt, verlobt, verheiratet · урок 16",
+"stufe": "B1",
+"level": "B1",
+"date": "2026-12-28",
+"date_h": "28.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/de83_U16_B1_2026-12-28.html",
+"read": {
+"t": "Der falsche Strauß",
+"a": 0,
+"v": 2
+},
+"talk": {
+"t": "Bastian braucht Rat",
+"a": 0,
+"v": 1
+}
+},
+{
+"slug": "en31_U16_A2_2026-12-28",
+"title": "Phone Calls & Texts · lesson 16",
+"stufe": "A2",
+"level": "A2",
+"date": "2026-12-28",
+"date_h": "28.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/en31_U16_A2_2026-12-28.html",
+"read": {
+"t": "The Phone in the Hat",
+"a": 0,
+"v": 1
+},
+"talk": {
+"t": "Carlos is calling",
+"a": 0,
+"v": 1
+}
+},
+{
+"slug": "de17_U15_Starter_2026-12-28",
+"title": "Orte in der Stadt · урок 15",
+"stufe": "Starter",
+"level": "Starter",
+"date": "2026-12-28",
+"date_h": "28.12.2026",
+"lang": "ru",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/de17_U15_Starter_2026-12-28.html",
+"read": {
+"t": "Wo ist die Bank?",
+"a": 0,
+"v": 1
+},
+"talk": {
+"t": "Leonie ist da!",
+"a": 0,
+"v": 1
+}
+},
+{
+"slug": "de90_U13_A2_2026-12-28",
+"title": "Fernsehen & Streaming · урок 13",
+"stufe": "A2",
+"level": "A2",
+"date": "2026-12-28",
+"date_h": "28.12.2026",
+"lang": "uk",
+"part1": true,
+"part2": true,
+"part3": true,
+"hw": "https://sprichdeutsch2027.github.io/homework/de90_U13_A2_2026-12-28.html",
+"read": {
+"t": "Dennis macht Pause",
+"a": 0,
+"v": 1
+},
+"talk": {
+"t": "Ein Tipp für Ali",
+"a": 0,
+"v": 1
+}
+},
+{
 "slug": "en11_U11_A1_2026-12-27",
 "title": "My Apartment: Rooms · lesson 11",
 "stufe": "A1",

@@ -1,0 +1,330 @@
+{
+ "slug": "de90_U13_A2_2026-12-28",
+ "date": "2026-12-28",
+ "date_h": "28.12.2026",
+ "id": "de90_U13",
+ "level": "A2",
+ "title": "Fernsehen & Streaming · урок 13",
+ "stufe": "A2",
+ "lang": "uk",
+ "sex": "f",
+ "part1": true,
+ "part2": true,
+ "part3": true,
+ "words": [
+  {
+   "w": "die Serie",
+   "f": "die Serien",
+   "tr": "серіал",
+   "ex": "Diese Serie ist sehr lustig.",
+   "ext": "Цей серіал дуже смішний.",
+   "k": "c"
+  },
+  {
+   "w": "die Folge",
+   "f": "die Folgen",
+   "tr": "серія, епізод",
+   "ex": "Eine Folge dauert vierzig Minuten.",
+   "ext": "Одна серія триває сорок хвилин.",
+   "k": "c"
+  },
+  {
+   "w": "die Staffel",
+   "f": "die Staffeln",
+   "tr": "сезон (серіалу)",
+   "ex": "Die dritte Staffel kommt im Mai.",
+   "ext": "Третій сезон вийде у травні.",
+   "k": "c"
+  },
+  {
+   "w": "die Sendung",
+   "f": "die Sendungen",
+   "tr": "передача, програма",
+   "ex": "Die Sendung beginnt um acht.",
+   "ext": "Передача починається о восьмій.",
+   "k": "c"
+  },
+  {
+   "w": "der Kanal",
+   "f": "die Kanäle",
+   "tr": "канал",
+   "ex": "Auf diesem Kanal läuft Fußball.",
+   "ext": "На цьому каналі йде футбол.",
+   "k": "c"
+  },
+  {
+   "w": "umschalten",
+   "f": "hat umgeschaltet",
+   "tr": "перемкнути (канал)",
+   "ex": "Papa schaltet immer um.",
+   "ext": "Тато завжди перемикає.",
+   "k": "c"
+  },
+  {
+   "w": "aufnehmen",
+   "f": "nimmt auf, hat aufgenommen (→ die Aufnahme)",
+   "tr": "записати (передачу)",
+   "ex": "Ich nehme die Kochshow auf.",
+   "ext": "Я записую кулінарне шоу.",
+   "k": "c"
+  },
+  {
+   "w": "verpassen",
+   "f": "hat verpasst",
+   "tr": "пропустити, проґавити",
+   "ex": "Oma verpasst keine Show.",
+   "ext": "Бабуся не пропускає жодного шоу.",
+   "k": "c"
+  },
+  {
+   "w": "streamen",
+   "f": "hat gestreamt",
+   "tr": "дивитися онлайн, стримити",
+   "ex": "Wir streamen am Wochenende.",
+   "ext": "На вихідних ми дивимося онлайн.",
+   "k": "c"
+  },
+  {
+   "w": "teilen",
+   "f": "hat geteilt",
+   "tr": "ділити, користуватися разом",
+   "ex": "Wir teilen die Pizza.",
+   "ext": "Ми ділимо піцу.",
+   "k": "c"
+  },
+  {
+   "w": "der Krimi",
+   "f": "die Krimis",
+   "tr": "детектив",
+   "ex": "Mein Bruder liebt Krimis.",
+   "ext": "Мій брат обожнює детективи.",
+   "k": "c"
+  },
+  {
+   "w": "die Nachrichten",
+   "f": "nur Plural",
+   "tr": "новини",
+   "ex": "Um sieben kommen die Nachrichten.",
+   "ext": "О сьомій будуть новини.",
+   "k": "c"
+  },
+  {
+   "w": "die Fernbedienung",
+   "f": "die Fernbedienungen",
+   "tr": "пульт",
+   "ex": "Die Fernbedienung braucht neue Batterien.",
+   "ext": "Пульту потрібні нові батарейки.",
+   "k": "c"
+  },
+  {
+   "w": "das Abo",
+   "f": "die Abos (→ abonnieren)",
+   "tr": "підписка",
+   "ex": "Das Abo kostet acht Euro.",
+   "ext": "Підписка коштує вісім євро.",
+   "k": "c"
+  },
+  {
+   "w": "kündigen",
+   "f": "hat gekündigt (→ die Kündigung)",
+   "tr": "скасувати, розірвати (договір)",
+   "ex": "Ich kündige den Handyvertrag.",
+   "ext": "Я розриваю договір на телефон.",
+   "k": "c"
+  },
+  {
+   "w": "einschalten",
+   "f": "hat eingeschaltet",
+   "tr": "увімкнути",
+   "ex": "Schalte bitte das Licht ein!",
+   "ext": "Увімкни, будь ласка, світло!",
+   "k": "s"
+  },
+  {
+   "w": "die Werbung",
+   "f": "nur Singular",
+   "tr": "реклама",
+   "ex": "Die Werbung ist zu laut.",
+   "ext": "Реклама занадто гучна.",
+   "k": "s"
+  },
+  {
+   "w": "verraten",
+   "f": "verrät, hat verraten",
+   "tr": "видати (таємницю), розкрити",
+   "ex": "Er verrät mein Geheimnis nicht.",
+   "ext": "Він не видасть моєї таємниці.",
+   "k": "s"
+  },
+  {
+   "w": "süchtig",
+   "tr": "залежний",
+   "ex": "Ich bin süchtig nach Schokolade.",
+   "ext": "Я залежна від шоколаду.",
+   "k": "s"
+  },
+  {
+   "w": "die Wiederholung",
+   "f": "die Wiederholungen",
+   "tr": "повтор",
+   "ex": "Am Sonntag kommt die Wiederholung.",
+   "ext": "У неділю буде повтор.",
+   "k": "s"
+  },
+  {
+   "w": "live",
+   "tr": "наживо, у прямому ефірі",
+   "ex": "Das Konzert läuft live.",
+   "ext": "Концерт іде наживо.",
+   "k": "s"
+  },
+  {
+   "w": "ausmachen",
+   "f": "hat ausgemacht",
+   "tr": "вимкнути",
+   "ex": "Mach bitte die Musik aus!",
+   "ext": "Вимкни, будь ласка, музику!",
+   "k": "s"
+  },
+  {
+   "w": "es geht um",
+   "f": "es ging um (+ Akk)",
+   "tr": "ідеться про",
+   "ex": "In dem Buch geht es um einen Hund.",
+   "ext": "У книжці йдеться про собаку.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 3,
+ "words2": [
+  {
+   "w": "die Serie",
+   "uk": "серіал",
+   "ru": "сериал"
+  },
+  {
+   "w": "die Folge",
+   "uk": "серія, епізод",
+   "ru": "серия, эпизод"
+  },
+  {
+   "w": "die Staffel",
+   "uk": "сезон (серіалу)",
+   "ru": "сезон (сериала)"
+  },
+  {
+   "w": "die Sendung",
+   "uk": "передача, програма",
+   "ru": "передача, программа"
+  },
+  {
+   "w": "der Kanal",
+   "uk": "канал",
+   "ru": "канал"
+  },
+  {
+   "w": "umschalten",
+   "uk": "перемкнути (канал)",
+   "ru": "переключить (канал)"
+  },
+  {
+   "w": "aufnehmen",
+   "uk": "записати (передачу)",
+   "ru": "записать (передачу)"
+  },
+  {
+   "w": "verpassen",
+   "uk": "пропустити, проґавити",
+   "ru": "пропустить, прозевать"
+  },
+  {
+   "w": "streamen",
+   "uk": "дивитися онлайн, стримити",
+   "ru": "смотреть онлайн, стримить"
+  },
+  {
+   "w": "teilen",
+   "uk": "ділити, користуватися разом",
+   "ru": "делить, пользоваться вместе"
+  },
+  {
+   "w": "der Krimi",
+   "uk": "детектив",
+   "ru": "детектив"
+  },
+  {
+   "w": "die Nachrichten",
+   "uk": "новини",
+   "ru": "новости"
+  },
+  {
+   "w": "die Fernbedienung",
+   "uk": "пульт",
+   "ru": "пульт"
+  },
+  {
+   "w": "das Abo",
+   "uk": "підписка",
+   "ru": "подписка"
+  },
+  {
+   "w": "kündigen",
+   "uk": "скасувати, розірвати (договір)",
+   "ru": "отменить, расторгнуть (договор)"
+  },
+  {
+   "w": "einschalten",
+   "uk": "увімкнути",
+   "ru": "включить"
+  },
+  {
+   "w": "die Werbung",
+   "uk": "реклама",
+   "ru": "реклама"
+  },
+  {
+   "w": "verraten",
+   "uk": "видати (таємницю), розкрити",
+   "ru": "выдать (тайну), раскрыть"
+  },
+  {
+   "w": "süchtig",
+   "uk": "залежний",
+   "ru": "зависимый"
+  },
+  {
+   "w": "die Wiederholung",
+   "uk": "повтор",
+   "ru": "повтор"
+  },
+  {
+   "w": "live",
+   "uk": "наживо, у прямому ефірі",
+   "ru": "в прямом эфире"
+  },
+  {
+   "w": "ausmachen",
+   "uk": "вимкнути",
+   "ru": "выключить"
+  },
+  {
+   "w": "es geht um",
+   "uk": "ідеться про",
+   "ru": "речь идёт о"
+  }
+ ],
+ "read": {
+  "t": "Dennis macht Pause",
+  "a": 5,
+  "v": 2,
+  "n": 1
+ },
+ "talk": {
+  "t": "Ein Tipp für Ali",
+  "a": 12,
+  "v": 2,
+  "n": 1
+ },
+ "hw": "https://sprichdeutsch2027.github.io/homework/de90_U13_A2_2026-12-28.html"
+}

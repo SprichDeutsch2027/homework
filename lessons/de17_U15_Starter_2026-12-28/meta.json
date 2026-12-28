@@ -1,0 +1,214 @@
+{
+ "slug": "de17_U15_Starter_2026-12-28",
+ "date": "2026-12-28",
+ "date_h": "28.12.2026",
+ "id": "de17_U15",
+ "level": "Starter",
+ "title": "Orte in der Stadt · урок 15",
+ "stufe": "Starter",
+ "lang": "ru",
+ "sex": "m",
+ "part1": true,
+ "part2": true,
+ "part3": true,
+ "words": [
+  {
+   "w": "der Park",
+   "f": "die Parks",
+   "tr": "парк",
+   "ex": "Der Park ist sehr schön.",
+   "ext": "Парк очень красивый.",
+   "k": "c"
+  },
+  {
+   "w": "die Bank",
+   "f": "die Banken",
+   "tr": "банк",
+   "ex": "Die Bank ist heute zu.",
+   "ext": "Банк сегодня закрыт.",
+   "k": "c"
+  },
+  {
+   "w": "die Schule",
+   "f": "die Schulen",
+   "tr": "школа",
+   "ex": "Die Schule ist nicht groß.",
+   "ext": "Школа небольшая.",
+   "k": "c"
+  },
+  {
+   "w": "das Krankenhaus",
+   "f": "die Krankenhäuser",
+   "tr": "больница",
+   "ex": "Er arbeitet im Krankenhaus.",
+   "ext": "Он работает в больнице.",
+   "k": "c"
+  },
+  {
+   "w": "die Apotheke",
+   "f": "die Apotheken",
+   "tr": "аптека",
+   "ex": "Ich suche eine Apotheke.",
+   "ext": "Я ищу аптеку.",
+   "k": "c"
+  },
+  {
+   "w": "das Kino",
+   "f": "die Kinos",
+   "tr": "кинотеатр",
+   "ex": "Das Kino ist neu.",
+   "ext": "Кинотеатр новый.",
+   "k": "c"
+  },
+  {
+   "w": "der Bahnhof",
+   "f": "die Bahnhöfe",
+   "tr": "вокзал",
+   "ex": "Der Bahnhof ist sehr alt.",
+   "ext": "Вокзал очень старый.",
+   "k": "c"
+  },
+  {
+   "w": "die Kirche",
+   "f": "die Kirchen",
+   "tr": "церковь",
+   "ex": "Die Kirche ist klein.",
+   "ext": "Церковь маленькая.",
+   "k": "c"
+  },
+  {
+   "w": "das Museum",
+   "f": "die Museen",
+   "tr": "музей",
+   "ex": "Das Museum kostet acht Euro.",
+   "ext": "Музей стоит восемь евро.",
+   "k": "c"
+  },
+  {
+   "w": "der Markt",
+   "f": "die Märkte",
+   "tr": "рынок",
+   "ex": "Der Markt ist am Samstag.",
+   "ext": "Рынок бывает в субботу.",
+   "k": "c"
+  },
+  {
+   "w": "weit",
+   "tr": "далеко",
+   "ex": "Der Park ist nicht weit.",
+   "ext": "Парк недалеко.",
+   "k": "s"
+  },
+  {
+   "w": "die Post",
+   "f": "nur Singular",
+   "tr": "почта",
+   "ex": "Die Post ist dort.",
+   "ext": "Почта там.",
+   "k": "s"
+  },
+  {
+   "w": "das Schwimmbad",
+   "f": "die Schwimmbäder",
+   "tr": "бассейн",
+   "ex": "Das Schwimmbad ist heute voll.",
+   "ext": "Бассейн сегодня переполнен.",
+   "k": "s"
+  },
+  {
+   "w": "der Turm",
+   "f": "die Türme",
+   "tr": "башня",
+   "ex": "Der Turm ist sehr alt.",
+   "ext": "Башня очень старая.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 3,
+ "words2": [
+  {
+   "w": "der Park",
+   "uk": "парк",
+   "ru": "парк"
+  },
+  {
+   "w": "die Bank",
+   "uk": "банк",
+   "ru": "банк"
+  },
+  {
+   "w": "die Schule",
+   "uk": "школа",
+   "ru": "школа"
+  },
+  {
+   "w": "das Krankenhaus",
+   "uk": "лікарня",
+   "ru": "больница"
+  },
+  {
+   "w": "die Apotheke",
+   "uk": "аптека",
+   "ru": "аптека"
+  },
+  {
+   "w": "das Kino",
+   "uk": "кінотеатр",
+   "ru": "кинотеатр"
+  },
+  {
+   "w": "der Bahnhof",
+   "uk": "вокзал",
+   "ru": "вокзал"
+  },
+  {
+   "w": "die Kirche",
+   "uk": "церква",
+   "ru": "церковь"
+  },
+  {
+   "w": "das Museum",
+   "uk": "музей",
+   "ru": "музей"
+  },
+  {
+   "w": "der Markt",
+   "uk": "ринок",
+   "ru": "рынок"
+  },
+  {
+   "w": "weit",
+   "uk": "далеко",
+   "ru": "далеко"
+  },
+  {
+   "w": "die Post",
+   "uk": "пошта",
+   "ru": "почта"
+  },
+  {
+   "w": "das Schwimmbad",
+   "uk": "басейн",
+   "ru": "бассейн"
+  },
+  {
+   "w": "der Turm",
+   "uk": "вежа",
+   "ru": "башня"
+  }
+ ],
+ "read": {
+  "t": "Wo ist die Bank?",
+  "a": 3,
+  "v": 2,
+  "n": 1
+ },
+ "talk": {
+  "t": "Leonie ist da!",
+  "a": 12,
+  "v": 2,
+  "n": 1
+ },
+ "hw": "https://sprichdeutsch2027.github.io/homework/de17_U15_Starter_2026-12-28.html"
+}
