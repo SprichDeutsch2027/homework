@@ -1,0 +1,298 @@
+{
+ "slug": "dtz8_B1_2026-12-28",
+ "date": "2026-12-28",
+ "date_h": "28.12.2026",
+ "id": "dtz8",
+ "level": "B1",
+ "title": "Arbeit & Berufe · DTZ урок 8",
+ "stufe": "DTZ B1 · S1",
+ "lang": "uk",
+ "sex": "f",
+ "part1": true,
+ "part2": true,
+ "words": [
+  {
+   "w": "der Koch",
+   "f": "die Köche; die Köchin, -nen",
+   "tr": "кухар, кухарка",
+   "ex": "Unser Koch macht heute Fischsuppe.",
+   "ext": "Наш кухар готує сьогодні рибний суп.",
+   "k": "c"
+  },
+  {
+   "w": "die Werkstatt",
+   "f": "die Werkstätten",
+   "tr": "майстерня",
+   "ex": "Das Auto steht noch in der Werkstatt.",
+   "ext": "Авто ще стоїть у майстерні.",
+   "k": "c"
+  },
+  {
+   "w": "die Baustelle",
+   "f": "die Baustellen",
+   "tr": "будівництво, будмайданчик",
+   "ex": "Auf der Baustelle ist es laut.",
+   "ext": "На будівництві шумно.",
+   "k": "c"
+  },
+  {
+   "w": "das Krankenhaus",
+   "f": "die Krankenhäuser",
+   "tr": "лікарня",
+   "ex": "Mein Vater liegt im Krankenhaus.",
+   "ext": "Мій батько лежить у лікарні.",
+   "k": "c"
+  },
+  {
+   "w": "die Ausbildung",
+   "f": "die Ausbildungen",
+   "tr": "професійне навчання",
+   "ex": "Die Ausbildung dauert drei Jahre.",
+   "ext": "Навчання триває три роки.",
+   "k": "c"
+  },
+  {
+   "w": "der Handwerker",
+   "f": "die Handwerker",
+   "tr": "майстер, ремісник",
+   "ex": "Der Handwerker kommt um acht.",
+   "ext": "Майстер прийде о восьмій.",
+   "k": "c"
+  },
+  {
+   "w": "das Team",
+   "f": "die Teams",
+   "tr": "команда, колектив",
+   "ex": "Ich arbeite gern in diesem Team.",
+   "ext": "Я охоче працюю в цій команді.",
+   "k": "c"
+  },
+  {
+   "w": "die Mittagspause",
+   "f": "die Mittagspausen",
+   "tr": "обідня перерва",
+   "ex": "Wir machen um zwölf Mittagspause.",
+   "ext": "О дванадцятій у нас обідня перерва.",
+   "k": "c"
+  },
+  {
+   "w": "der Dienstplan",
+   "f": "die Dienstpläne",
+   "tr": "графік змін",
+   "ex": "Der Dienstplan für Mai ist fertig.",
+   "ext": "Графік змін на травень готовий.",
+   "k": "c"
+  },
+  {
+   "w": "die Frühschicht",
+   "f": "die Frühschichten",
+   "tr": "рання зміна",
+   "ex": "Die Frühschicht beginnt um sechs.",
+   "ext": "Рання зміна починається о шостій.",
+   "k": "c"
+  },
+  {
+   "w": "tauschen",
+   "f": "hat getauscht (+ Akk.)",
+   "tr": "мінятися",
+   "ex": "Können wir die Plätze tauschen?",
+   "ext": "Можемо помінятися місцями?",
+   "k": "c"
+  },
+  {
+   "w": "verdienen",
+   "f": "hat verdient",
+   "tr": "заробляти",
+   "ex": "Sie verdient jetzt mehr als früher.",
+   "ext": "Вона заробляє тепер більше, ніж раніше.",
+   "k": "c"
+  },
+  {
+   "w": "kündigen",
+   "f": "hat gekündigt; die Kündigung",
+   "tr": "звільнятися",
+   "ex": "Meine Schwester hat gestern gekündigt.",
+   "ext": "Моя сестра вчора звільнилася.",
+   "k": "c"
+  },
+  {
+   "w": "eine Stelle suchen",
+   "f": "hat gesucht",
+   "tr": "шукати роботу",
+   "ex": "Mein Bruder sucht eine Stelle als Fahrer.",
+   "ext": "Мій брат шукає роботу водія.",
+   "k": "c"
+  },
+  {
+   "w": "Überstunden machen",
+   "f": "hat gemacht",
+   "tr": "працювати понаднормово",
+   "ex": "Vor Weihnachten machen alle Überstunden.",
+   "ext": "Перед Різдвом усі працюють понаднормово.",
+   "k": "c"
+  },
+  {
+   "w": "in Teilzeit",
+   "tr": "на пів ставки, неповний день",
+   "ex": "Sie arbeitet in Teilzeit.",
+   "ext": "Вона працює неповний день.",
+   "k": "s"
+  },
+  {
+   "w": "sich krankmelden",
+   "f": "hat sich krankgemeldet",
+   "tr": "повідомити, що захворів",
+   "ex": "Bitte melden Sie sich bis acht krank.",
+   "ext": "Будь ласка, повідомте про хворобу до восьмої.",
+   "k": "s"
+  },
+  {
+   "w": "flexibel",
+   "tr": "гнучкий",
+   "ex": "Meine Arbeitszeit ist flexibel.",
+   "ext": "Мій робочий час гнучкий.",
+   "k": "s"
+  },
+  {
+   "w": "bezahlt",
+   "tr": "оплачений",
+   "ex": "Der Urlaub ist bezahlt.",
+   "ext": "Відпустка оплачується.",
+   "k": "s"
+  },
+  {
+   "w": "frei haben",
+   "f": "hat frei gehabt",
+   "tr": "мати вихідний",
+   "ex": "Am Montag habe ich frei.",
+   "ext": "У понеділок у мене вихідний.",
+   "k": "s"
+  },
+  {
+   "w": "die Aufgabe",
+   "f": "die Aufgaben",
+   "tr": "завдання, обов’язок",
+   "ex": "Das ist eine wichtige Aufgabe.",
+   "ext": "Це важливе завдання.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 3,
+ "sec": "goethe",
+ "words2": [
+  {
+   "w": "der Koch",
+   "uk": "кухар",
+   "ru": "повар"
+  },
+  {
+   "w": "die Werkstatt",
+   "uk": "майстерня",
+   "ru": "мастерская"
+  },
+  {
+   "w": "die Baustelle",
+   "uk": "будівництво",
+   "ru": "стройка"
+  },
+  {
+   "w": "das Krankenhaus",
+   "uk": "лікарня",
+   "ru": "больница"
+  },
+  {
+   "w": "die Ausbildung",
+   "uk": "професійне навчання",
+   "ru": "профессиональное обучение"
+  },
+  {
+   "w": "der Handwerker",
+   "uk": "майстер, ремісник",
+   "ru": "мастер, ремесленник"
+  },
+  {
+   "w": "das Team",
+   "uk": "команда",
+   "ru": "команда"
+  },
+  {
+   "w": "die Mittagspause",
+   "uk": "обідня перерва",
+   "ru": "обеденный перерыв"
+  },
+  {
+   "w": "der Dienstplan",
+   "uk": "графік змін",
+   "ru": "график смен"
+  },
+  {
+   "w": "die Frühschicht",
+   "uk": "рання зміна",
+   "ru": "ранняя смена"
+  },
+  {
+   "w": "tauschen",
+   "uk": "мінятися",
+   "ru": "меняться"
+  },
+  {
+   "w": "verdienen",
+   "uk": "заробляти",
+   "ru": "зарабатывать"
+  },
+  {
+   "w": "kündigen",
+   "uk": "звільнятися",
+   "ru": "увольняться"
+  },
+  {
+   "w": "eine Stelle suchen",
+   "uk": "шукати роботу",
+   "ru": "искать работу"
+  },
+  {
+   "w": "Überstunden machen",
+   "uk": "працювати понаднормово",
+   "ru": "работать сверхурочно"
+  },
+  {
+   "w": "in Teilzeit",
+   "uk": "на неповний день",
+   "ru": "на неполный день"
+  },
+  {
+   "w": "sich krankmelden",
+   "uk": "повідомити, що захворів",
+   "ru": "сообщить, что заболел"
+  },
+  {
+   "w": "flexibel",
+   "uk": "гнучкий",
+   "ru": "гибкий"
+  },
+  {
+   "w": "bezahlt",
+   "uk": "оплачений",
+   "ru": "оплаченный"
+  },
+  {
+   "w": "frei haben",
+   "uk": "мати вихідний",
+   "ru": "иметь выходной"
+  },
+  {
+   "w": "die Aufgabe",
+   "uk": "завдання, обов’язок",
+   "ru": "задача, обязанность"
+  }
+ ],
+ "part3": true,
+ "hw": "https://sprichdeutsch2027.github.io/homework/dtz_U8_B1_2026-12-28.html",
+ "talk": {
+  "t": "Eine Feier für Marta",
+  "a": 12,
+  "v": 3,
+  "n": 1
+ }
+}
