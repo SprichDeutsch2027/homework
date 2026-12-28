@@ -275,6 +275,24 @@
    "text": "Ach ja, das ist lange her. Damals haben wir noch in Hamburg gewohnt, dein Opa und ich. Setz dich ruhig zu mir, dann zeige ich dir die alten Bilder.",
    "instruct": "A woman of about 68 with a low, slightly rough, mature voice of someone who has talked a lot in her life, warm, dry humour, unhurried. This is a real documentary interview recording, not a cartoon, not a voice actor: ordinary everyday speech, unforced, not reading aloud, no exaggeration. Native speaker of standard German (Hochdeutsch) without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise.",
    "list": "tools/voice/g3_lists/de_cast_oma2.json"
+  },
+  "fk5": {
+   "voice": "f",
+   "tl": "de",
+   "f0": 235,
+   "rng": 6.5,
+   "text": "Also, das ist mein Plakat für die Schule. Ich habe unsere ganze Familie gemalt. Hier ist meine Mama, und das ist mein Bruder Ben. Die Katze wollte ich auch noch malen.",
+   "instruct": "A thirteen-year-old girl with a natural, medium, already slightly mature voice, relaxed and friendly, speaking softly and evenly, low for her age. This is a real documentary interview recording, not a cartoon, not a voice actor: ordinary everyday speech, unforced, not reading aloud, no exaggeration. Native speaker of standard German (Hochdeutsch) without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise.",
+   "list": "tools/voice/g3_lists/de_cast_girl2.json"
+  },
+  "fk6": {
+   "voice": "f",
+   "tl": "de",
+   "f0": 240,
+   "rng": 6.5,
+   "text": "Also, das ist mein Plakat für die Schule. Ich habe unsere ganze Familie gemalt. Hier ist meine Mama, und das ist mein Bruder Ben. Die Katze wollte ich auch noch malen.",
+   "instruct": "A young woman of 19 with a very light, youthful, simple voice who sounds almost like a schoolgirl; soft, even, medium pitch, no squeaking, no excitement. This is a real documentary interview recording, not a cartoon, not a voice actor: ordinary everyday speech, unforced, not reading aloud, no exaggeration. Native speaker of standard German (Hochdeutsch) without any foreign accent. Clean, full, close studio microphone sound, no echo, no noise.",
+   "list": "tools/voice/g3_lists/de_cast_girl2.json"
   }
  },
  "ref_text_en": {
