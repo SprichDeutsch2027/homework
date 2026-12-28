@@ -1,0 +1,328 @@
+{
+ "slug": "de95_U16_B1_2026-12-28",
+ "date": "2026-12-28",
+ "date_h": "28.12.2026",
+ "id": "de95_U16",
+ "level": "B1",
+ "title": "Handwerker & Reparatur in der Wohnung · урок 16",
+ "stufe": "B1",
+ "lang": "uk",
+ "sex": "m",
+ "part1": true,
+ "part2": true,
+ "part3": true,
+ "words": [
+  {
+   "w": "der Strom",
+   "f": "nur Sg.",
+   "tr": "струм, електрика",
+   "ex": "In der Küche gibt es keinen Strom.",
+   "ext": "На кухні немає електрики.",
+   "k": "c"
+  },
+  {
+   "w": "die Sicherung",
+   "f": "die Sicherungen (der Sicherungskasten)",
+   "tr": "запобіжник, автомат",
+   "ex": "Die Sicherung ist im Flur.",
+   "ext": "Автомат у коридорі.",
+   "k": "c"
+  },
+  {
+   "w": "der Abfluss",
+   "f": "die Abflüsse (abfließen)",
+   "tr": "злив, стік",
+   "ex": "Im Abfluss sind Haare.",
+   "ext": "У зливі волосся.",
+   "k": "c"
+  },
+  {
+   "w": "verstopft",
+   "tr": "забитий, засмічений",
+   "ex": "Das Waschbecken ist verstopft.",
+   "ext": "Раковина забита.",
+   "k": "c"
+  },
+  {
+   "w": "nachsehen",
+   "f": "hat nachgesehen",
+   "tr": "подивитися, перевірити",
+   "ex": "Ich sehe im Keller nach.",
+   "ext": "Я подивлюся в підвалі.",
+   "k": "c"
+  },
+  {
+   "w": "beheben",
+   "f": "hat behoben",
+   "tr": "усунути (поломку, шкоду)",
+   "ex": "Der Mann behebt den Schaden.",
+   "ext": "Чоловік усуває пошкодження.",
+   "k": "c"
+  },
+  {
+   "w": "undicht",
+   "tr": "негерметичний, протікає",
+   "ex": "Das Rohr ist undicht.",
+   "ext": "Труба протікає.",
+   "k": "c"
+  },
+  {
+   "w": "ausfallen",
+   "f": "ist ausgefallen (der Ausfall)",
+   "tr": "вийти з ладу, відключитися",
+   "ex": "Die Heizung ist ausgefallen.",
+   "ext": "Опалення відключилося.",
+   "k": "c"
+  },
+  {
+   "w": "der Schaden",
+   "f": "die Schäden (beschädigen)",
+   "tr": "пошкодження, шкода",
+   "ex": "Der Schaden ist groß.",
+   "ext": "Пошкодження велике.",
+   "k": "c"
+  },
+  {
+   "w": "die Hausverwaltung",
+   "f": "die Hausverwaltungen",
+   "tr": "управитель будинку, керуюча компанія",
+   "ex": "Die Hausverwaltung schickt einen Brief.",
+   "ext": "Керуюча компанія надсилає лист.",
+   "k": "c"
+  },
+  {
+   "w": "der Notdienst",
+   "f": "die Notdienste",
+   "tr": "аварійна служба",
+   "ex": "Der Notdienst kommt auch nachts.",
+   "ext": "Аварійна служба приїздить і вночі.",
+   "k": "c"
+  },
+  {
+   "w": "der Kostenvoranschlag",
+   "f": "die Kostenvoranschläge",
+   "tr": "кошторис",
+   "ex": "Der Kostenvoranschlag ist kostenlos.",
+   "ext": "Кошторис безкоштовний.",
+   "k": "c"
+  },
+  {
+   "w": "der Klempner",
+   "f": "die Klempner",
+   "tr": "сантехнік",
+   "ex": "Der Klempner repariert das Rohr.",
+   "ext": "Сантехнік лагодить трубу.",
+   "k": "c"
+  },
+  {
+   "w": "klemmen",
+   "f": "hat geklemmt",
+   "tr": "заїдати, застрягати",
+   "ex": "Das Fenster klemmt.",
+   "ext": "Вікно заїдає.",
+   "k": "c"
+  },
+  {
+   "w": "abdichten",
+   "f": "hat abgedichtet (dicht, undicht)",
+   "tr": "загерметизувати, ущільнити",
+   "ex": "Sie dichtet das Fenster ab.",
+   "ext": "Вона ущільнює вікно.",
+   "k": "c"
+  },
+  {
+   "w": "das Wasser abstellen",
+   "f": "hat abgestellt",
+   "tr": "перекрити воду",
+   "ex": "Stell bitte das Wasser ab!",
+   "ext": "Перекрий, будь ласка, воду!",
+   "k": "s"
+  },
+  {
+   "w": "die Dichtung",
+   "f": "die Dichtungen",
+   "tr": "прокладка, ущільнювач",
+   "ex": "Die Dichtung ist alt.",
+   "ext": "Прокладка стара.",
+   "k": "s"
+  },
+  {
+   "w": "den Geist aufgeben",
+   "f": "hat den Geist aufgegeben",
+   "tr": "«померти» (про техніку), зламатися",
+   "ex": "Mein Toaster hat den Geist aufgegeben.",
+   "ext": "Мій тостер «помер».",
+   "k": "s"
+  },
+  {
+   "w": "zwei linke Hände haben",
+   "tr": "бути незграбним у майструванні",
+   "ex": "Mein Bruder hat zwei linke Hände.",
+   "ext": "У мого брата руки не з того місця.",
+   "k": "s"
+  },
+  {
+   "w": "die Anfahrtskosten",
+   "f": "nur Plural",
+   "tr": "плата за виїзд майстра",
+   "ex": "Die Anfahrtskosten sind hoch.",
+   "ext": "Плата за виїзд висока.",
+   "k": "s"
+  },
+  {
+   "w": "entlüften",
+   "f": "hat entlüftet",
+   "tr": "спустити повітря (з батареї)",
+   "ex": "Ich entlüfte die Heizung im Herbst.",
+   "ext": "Восени я спускаю повітря з батарей.",
+   "k": "s"
+  },
+  {
+   "w": "tropfen",
+   "f": "hat getropft",
+   "tr": "капати",
+   "ex": "Der Wasserhahn tropft.",
+   "ext": "Кран капає.",
+   "k": "s"
+  },
+  {
+   "w": "austauschen",
+   "f": "hat ausgetauscht",
+   "tr": "замінити",
+   "ex": "Er tauscht die Lampe aus.",
+   "ext": "Він замінює лампу.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 3,
+ "words2": [
+  {
+   "w": "der Strom",
+   "uk": "струм, електрика",
+   "ru": "ток, электричество"
+  },
+  {
+   "w": "die Sicherung",
+   "uk": "запобіжник, автомат",
+   "ru": "предохранитель, автомат"
+  },
+  {
+   "w": "der Abfluss",
+   "uk": "злив, стік",
+   "ru": "слив, сток"
+  },
+  {
+   "w": "verstopft",
+   "uk": "забитий, засмічений",
+   "ru": "засорённый"
+  },
+  {
+   "w": "nachsehen",
+   "uk": "подивитися, перевірити",
+   "ru": "посмотреть, проверить"
+  },
+  {
+   "w": "beheben",
+   "uk": "усунути (поломку, шкоду)",
+   "ru": "устранить (поломку, ущерб)"
+  },
+  {
+   "w": "undicht",
+   "uk": "негерметичний, протікає",
+   "ru": "негерметичный, протекает"
+  },
+  {
+   "w": "ausfallen",
+   "uk": "вийти з ладу, відключитися",
+   "ru": "выйти из строя, отключиться"
+  },
+  {
+   "w": "der Schaden",
+   "uk": "пошкодження, шкода",
+   "ru": "повреждение, ущерб"
+  },
+  {
+   "w": "die Hausverwaltung",
+   "uk": "управитель будинку, керуюча компанія",
+   "ru": "управляющая компания"
+  },
+  {
+   "w": "der Notdienst",
+   "uk": "аварійна служба",
+   "ru": "аварийная служба"
+  },
+  {
+   "w": "der Kostenvoranschlag",
+   "uk": "кошторис",
+   "ru": "смета"
+  },
+  {
+   "w": "der Klempner",
+   "uk": "сантехнік",
+   "ru": "сантехник"
+  },
+  {
+   "w": "klemmen",
+   "uk": "заїдати, застрягати",
+   "ru": "заедать, застревать"
+  },
+  {
+   "w": "abdichten",
+   "uk": "загерметизувати, ущільнити",
+   "ru": "загерметизировать, уплотнить"
+  },
+  {
+   "w": "das Wasser abstellen",
+   "uk": "перекрити воду",
+   "ru": "перекрыть воду"
+  },
+  {
+   "w": "die Dichtung",
+   "uk": "прокладка, ущільнювач",
+   "ru": "прокладка, уплотнитель"
+  },
+  {
+   "w": "den Geist aufgeben",
+   "uk": "«померти» (про техніку), зламатися",
+   "ru": "«умереть» (о технике), сломаться"
+  },
+  {
+   "w": "zwei linke Hände haben",
+   "uk": "бути незграбним у майструванні",
+   "ru": "иметь руки не из того места"
+  },
+  {
+   "w": "die Anfahrtskosten",
+   "uk": "плата за виїзд майстра",
+   "ru": "плата за выезд мастера"
+  },
+  {
+   "w": "entlüften",
+   "uk": "спустити повітря (з батареї)",
+   "ru": "спустить воздух (из батареи)"
+  },
+  {
+   "w": "tropfen",
+   "uk": "капати",
+   "ru": "капать"
+  },
+  {
+   "w": "austauschen",
+   "uk": "замінити",
+   "ru": "заменить"
+  }
+ ],
+ "read": {
+  "t": "Das Rauschen in der Wand",
+  "a": 1,
+  "v": 2,
+  "n": 0
+ },
+ "talk": {
+  "t": "Clara braucht Rat",
+  "a": 0,
+  "v": 1
+ },
+ "hw": "https://sprichdeutsch2027.github.io/homework/de95_U16_B1_2026-12-28.html"
+}

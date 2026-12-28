@@ -1,0 +1,330 @@
+{
+ "slug": "de98_U16_A2_2026-12-28",
+ "date": "2026-12-28",
+ "date_h": "28.12.2026",
+ "id": "de98_U16",
+ "level": "A2",
+ "title": "Geburtstag & Party · урок 16",
+ "stufe": "A2",
+ "lang": "uk",
+ "sex": "m",
+ "part1": true,
+ "part2": true,
+ "part3": true,
+ "words": [
+  {
+   "w": "die Einladung",
+   "f": "die Einladungen (→ einladen)",
+   "tr": "запрошення",
+   "ex": "Danke für deine Einladung!",
+   "ext": "Дякую за твоє запрошення!",
+   "k": "c"
+  },
+  {
+   "w": "einladen",
+   "f": "lädt ein, hat eingeladen",
+   "tr": "запрошувати",
+   "ex": "Ich lade dich zum Essen ein.",
+   "ext": "Я запрошую тебе на обід.",
+   "k": "c"
+  },
+  {
+   "w": "der Gastgeber",
+   "f": "die Gastgeber (→ der Gast)",
+   "tr": "господар свята",
+   "ex": "Der Gastgeber kocht selbst.",
+   "ext": "Господар готує сам.",
+   "k": "c"
+  },
+  {
+   "w": "absagen",
+   "f": "hat abgesagt",
+   "tr": "скасувати, відмовитися прийти",
+   "ex": "Leider muss ich absagen.",
+   "ext": "На жаль, мушу відмовитися.",
+   "k": "c"
+  },
+  {
+   "w": "die Überraschung",
+   "f": "die Überraschungen (→ überraschen)",
+   "tr": "сюрприз",
+   "ex": "Das ist ja eine Überraschung!",
+   "ext": "Оце так сюрприз!",
+   "k": "c"
+  },
+  {
+   "w": "die Torte",
+   "f": "die Torten",
+   "tr": "торт",
+   "ex": "Die Torte ist mit Erdbeeren.",
+   "ext": "Торт із полуницею.",
+   "k": "c"
+  },
+  {
+   "w": "backen",
+   "f": "bäckt / backt, hat gebacken (→ der Bäcker)",
+   "tr": "пекти",
+   "ex": "Mein Vater bäckt gern Brot.",
+   "ext": "Мій тато любить пекти хліб.",
+   "k": "c"
+  },
+  {
+   "w": "die Kerze",
+   "f": "die Kerzen",
+   "tr": "свічка",
+   "ex": "Die Kerze steht auf dem Tisch.",
+   "ext": "Свічка стоїть на столі.",
+   "k": "c"
+  },
+  {
+   "w": "schenken",
+   "f": "hat geschenkt (+ Dativ + Akkusativ)",
+   "tr": "дарувати",
+   "ex": "Was schenkst du deiner Mutter?",
+   "ext": "Що ти даруєш мамі?",
+   "k": "c"
+  },
+  {
+   "w": "die Stimmung",
+   "f": "nur Singular",
+   "tr": "настрій, атмосфера",
+   "ex": "Hier ist gute Stimmung!",
+   "ext": "Тут чудова атмосфера!",
+   "k": "c"
+  },
+  {
+   "w": "die Karte",
+   "f": "die Karten",
+   "tr": "листівка",
+   "ex": "Schreib Oma eine Karte!",
+   "ext": "Напиши бабусі листівку!",
+   "k": "c"
+  },
+  {
+   "w": "verraten",
+   "f": "verrät, hat verraten (+ Dativ + Akkusativ)",
+   "tr": "видати (таємницю)",
+   "ex": "Du verrätst mir immer alles.",
+   "ext": "Ти завжди мені все видаєш.",
+   "k": "c"
+  },
+  {
+   "w": "Bescheid sagen",
+   "f": "hat Bescheid gesagt (+ Dativ)",
+   "tr": "повідомити, попередити",
+   "ex": "Sag mir bitte bis Freitag Bescheid.",
+   "ext": "Повідом мене, будь ласка, до п’ятниці.",
+   "k": "c"
+  },
+  {
+   "w": "leiser machen",
+   "f": "hat leiser gemacht",
+   "tr": "зробити тихіше",
+   "ex": "Kannst du das Radio leiser machen?",
+   "ext": "Можеш зробити радіо тихіше?",
+   "k": "c"
+  },
+  {
+   "w": "wegbringen",
+   "f": "hat weggebracht",
+   "tr": "віднести, винести",
+   "ex": "Ich bringe den Müll weg.",
+   "ext": "Я виношу сміття.",
+   "k": "c"
+  },
+  {
+   "w": "dekorieren",
+   "f": "hat dekoriert",
+   "tr": "прикрашати",
+   "ex": "Wir dekorieren das Zimmer.",
+   "ext": "Ми прикрашаємо кімнату.",
+   "k": "s"
+  },
+  {
+   "w": "die Playlist",
+   "f": "die Playlists",
+   "tr": "плейлист",
+   "ex": "Deine Playlist ist super.",
+   "ext": "Твій плейлист супер.",
+   "k": "s"
+  },
+  {
+   "w": "das Geburtstagskind",
+   "f": "die Geburtstagskinder",
+   "tr": "іменинник, іменинниця",
+   "ex": "Wo ist das Geburtstagskind?",
+   "ext": "Де іменинник?",
+   "k": "s"
+  },
+  {
+   "w": "die Verspätung",
+   "f": "die Verspätungen (→ spät)",
+   "tr": "запізнення",
+   "ex": "Der Bus hat Verspätung.",
+   "ext": "Автобус запізнюється.",
+   "k": "s"
+  },
+  {
+   "w": "anstoßen",
+   "f": "stößt an, hat angestoßen (auf + Akkusativ)",
+   "tr": "цокатися келихами",
+   "ex": "Wir stoßen mit Saft an.",
+   "ext": "Ми цокаємося соком.",
+   "k": "s"
+  },
+  {
+   "w": "sich amüsieren",
+   "f": "hat sich amüsiert",
+   "tr": "веселитися",
+   "ex": "Die Gäste amüsieren sich.",
+   "ext": "Гості веселяться.",
+   "k": "s"
+  },
+  {
+   "w": "gratulieren",
+   "f": "hat gratuliert (+ Dativ, zu + Dativ)",
+   "tr": "вітати (зі святом)",
+   "ex": "Ich gratuliere dir!",
+   "ext": "Вітаю тебе!",
+   "k": "s"
+  },
+  {
+   "w": "die Getränke",
+   "f": "das Getränk",
+   "tr": "напої",
+   "ex": "Die Getränke sind kalt.",
+   "ext": "Напої холодні.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 3,
+ "words2": [
+  {
+   "w": "die Einladung",
+   "uk": "запрошення",
+   "ru": "приглашение"
+  },
+  {
+   "w": "einladen",
+   "uk": "запрошувати",
+   "ru": "приглашать"
+  },
+  {
+   "w": "der Gastgeber",
+   "uk": "господар свята",
+   "ru": "хозяин праздника"
+  },
+  {
+   "w": "absagen",
+   "uk": "скасувати, відмовитися прийти",
+   "ru": "отменить, отказаться прийти"
+  },
+  {
+   "w": "die Überraschung",
+   "uk": "сюрприз",
+   "ru": "сюрприз"
+  },
+  {
+   "w": "die Torte",
+   "uk": "торт",
+   "ru": "торт"
+  },
+  {
+   "w": "backen",
+   "uk": "пекти",
+   "ru": "печь"
+  },
+  {
+   "w": "die Kerze",
+   "uk": "свічка",
+   "ru": "свеча"
+  },
+  {
+   "w": "schenken",
+   "uk": "дарувати",
+   "ru": "дарить"
+  },
+  {
+   "w": "die Stimmung",
+   "uk": "настрій, атмосфера",
+   "ru": "настроение, атмосфера"
+  },
+  {
+   "w": "die Karte",
+   "uk": "листівка",
+   "ru": "открытка"
+  },
+  {
+   "w": "verraten",
+   "uk": "видати (таємницю)",
+   "ru": "выдать (тайну)"
+  },
+  {
+   "w": "Bescheid sagen",
+   "uk": "повідомити, попередити",
+   "ru": "сообщить, предупредить"
+  },
+  {
+   "w": "leiser machen",
+   "uk": "зробити тихіше",
+   "ru": "сделать тише"
+  },
+  {
+   "w": "wegbringen",
+   "uk": "віднести, винести",
+   "ru": "отнести, вынести"
+  },
+  {
+   "w": "dekorieren",
+   "uk": "прикрашати",
+   "ru": "украшать"
+  },
+  {
+   "w": "die Playlist",
+   "uk": "плейлист",
+   "ru": "плейлист"
+  },
+  {
+   "w": "das Geburtstagskind",
+   "uk": "іменинник, іменинниця",
+   "ru": "именинник, именинница"
+  },
+  {
+   "w": "die Verspätung",
+   "uk": "запізнення",
+   "ru": "опоздание"
+  },
+  {
+   "w": "anstoßen",
+   "uk": "цокатися келихами",
+   "ru": "чокаться"
+  },
+  {
+   "w": "sich amüsieren",
+   "uk": "веселитися",
+   "ru": "веселиться"
+  },
+  {
+   "w": "gratulieren",
+   "uk": "вітати (зі святом)",
+   "ru": "поздравлять"
+  },
+  {
+   "w": "die Getränke",
+   "uk": "напої",
+   "ru": "напитки"
+  }
+ ],
+ "read": {
+  "t": "Der erste Kurstag",
+  "a": 0,
+  "v": 1
+ },
+ "talk": {
+  "t": "Pst, ein Geheimnis!",
+  "a": 0,
+  "v": 1
+ },
+ "hw": "https://sprichdeutsch2027.github.io/homework/de98_U16_A2_2026-12-28.html"
+}

@@ -39,6 +39,18 @@
 "s": "lesson"
 }
 ],
+"abdichten": [
+{
+"w": "abdichten",
+"t": [
+"загер",
+"уплот",
+"ущіль"
+],
+"i": "img/lx/de95_U16_B1_2026-12-28/abdichten.webp",
+"s": "lesson"
+}
+],
 "abend": [
 {
 "w": "der Abend",
@@ -108,6 +120,19 @@
 ],
 "i": "img/bank/de/abfall.webp",
 "s": "gemini"
+}
+],
+"abfluss": [
+{
+"w": "der Abfluss",
+"t": [
+"злив",
+"слив",
+"сток",
+"стік"
+],
+"i": "img/lx/de95_U16_B1_2026-12-28/abfluss.webp",
+"s": "lesson"
 }
 ],
 "abfragen": [
@@ -2047,6 +2072,20 @@
 ],
 "i": "img/T001/a_begruessung.webp",
 "s": "chalk"
+}
+],
+"beheben": [
+{
+"w": "beheben",
+"t": [
+"полом",
+"устра",
+"усуну",
+"ущерб",
+"шкоду"
+],
+"i": "img/lx/de95_U16_B1_2026-12-28/beheben.webp",
+"s": "lesson"
 }
 ],
 "bei den eltern wohnen": [
@@ -6285,6 +6324,19 @@
 "s": "lesson"
 }
 ],
+"gastgeber": [
+{
+"w": "der Gastgeber",
+"t": [
+"госпо",
+"празд",
+"свята",
+"хозяи"
+],
+"i": "img/lx/de98_U16_A2_2026-12-28/gastgeber.webp",
+"s": "lesson"
+}
+],
 "geboren sein": [
 {
 "w": "geboren sein",
@@ -9230,6 +9282,28 @@
 "s": "chalk"
 }
 ],
+"klemmen": [
+{
+"w": "klemmen",
+"t": [
+"заеда",
+"застр",
+"заїда"
+],
+"i": "img/lx/de95_U16_B1_2026-12-28/klemmen.webp",
+"s": "lesson"
+}
+],
+"klempner": [
+{
+"w": "der Klempner",
+"t": [
+"санте"
+],
+"i": "img/lx/de95_U16_B1_2026-12-28/klempner.webp",
+"s": "lesson"
+}
+],
 "klettern": [
 {
 "w": "klettern",
@@ -9587,6 +9661,17 @@
 ],
 "i": "img/T004/a_kostenlos.webp",
 "s": "chalk"
+}
+],
+"kostenvoranschlag": [
+{
+"w": "der Kostenvoranschlag",
+"t": [
+"кошто",
+"смета"
+],
+"i": "img/lx/de95_U16_B1_2026-12-28/kostenvoranschlag.webp",
+"s": "lesson"
 }
 ],
 "krankenhaus": [
@@ -10240,6 +10325,19 @@
 "тихо"
 ],
 "i": "img/lx/de27_U10_A1_2026-12-04/leise.webp",
+"s": "lesson"
+}
+],
+"leiser machen": [
+{
+"w": "leiser machen",
+"t": [
+"зроби",
+"сдела",
+"тихіш",
+"тише"
+],
+"i": "img/lx/de98_U16_A2_2026-12-28/leiser_machen.webp",
 "s": "lesson"
 }
 ],
@@ -11662,6 +11760,18 @@
 ],
 "i": "img/T003/a_noch-einmal.webp",
 "s": "chalk"
+}
+],
+"notdienst": [
+{
+"w": "der Notdienst",
+"t": [
+"авари",
+"аварі",
+"служб"
+],
+"i": "img/lx/de95_U16_B1_2026-12-28/notdienst.webp",
+"s": "lesson"
 }
 ],
 "notfall": [
@@ -15121,6 +15231,17 @@
 "s": "chalk"
 }
 ],
+"stimmung": [
+{
+"w": "die Stimmung",
+"t": [
+"атмос",
+"настр"
+],
+"i": "img/lx/de98_U16_A2_2026-12-28/stimmung.webp",
+"s": "lesson"
+}
+],
 "stock": [
 {
 "w": "der Stock",
@@ -17173,6 +17294,18 @@
 "s": "gemini"
 }
 ],
+"verstopft": [
+{
+"w": "verstopft",
+"t": [
+"забит",
+"засмі",
+"засор"
+],
+"i": "img/lx/de95_U16_B1_2026-12-28/verstopft.webp",
+"s": "lesson"
+}
+],
 "verständigen": [
 {
 "w": "sich verständigen",
@@ -17942,6 +18075,19 @@
 ],
 "i": "img/bank/de/weg.webp",
 "s": "gemini"
+}
+],
+"wegbringen": [
+{
+"w": "wegbringen",
+"t": [
+"винес",
+"вынес",
+"відне",
+"отнес"
+],
+"i": "img/lx/de98_U16_A2_2026-12-28/wegbringen.webp",
+"s": "lesson"
 }
 ],
 "wegfahren": [

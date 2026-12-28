@@ -1,0 +1,405 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "de95_U16_part1_part2_part3_0",
+   "s": "Sonntagabend, kurz nach acht.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_1",
+   "s": "Clara sitzt im Dunkeln in der Küche und schreibt alles in ihr Heft: kein Licht, kein Radio, Wasser im Spülbecken.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_2",
+   "s": "Dann klingelt sie bei Frau Schmidt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_3",
+   "s": "Nicht so schnell!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_4",
+   "s": "Ist nur die Küche betroffen?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_5",
+   "s": "Frau Schmidt schaltet sie wieder ein, und das Radio spielt weiter.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_6",
+   "s": "Was war denn alles an?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_7",
+   "s": "Der Wasserkocher, der Toaster und der Backofen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_8",
+   "s": "Alle drei zusammen funktionieren hier nicht, weil das Haus alt ist.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_9",
+   "s": "Danach öffnet Frau Schmidt das Rohr unter dem Spülbecken.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_10",
+   "s": "Darin steckt kein Essen, sondern ein Kuli.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_11",
+   "s": "Gehört der Ihnen?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_12",
+   "s": "Ehrlich gesagt, ja.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_13",
+   "s": "Den suche ich seit Freitag!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_14",
+   "s": "Sie müssen für morgen auch keinen Termin ausmachen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_15",
+   "s": "Clara probiert den Kuli gleich aus.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_16",
+   "s": "Übrigens, er schreibt nicht mehr!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_17",
+   "s": "Dafür kommt heute niemand, — sagt Frau Schmidt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_18",
+   "s": "Bei mir es von der Decke, genau unter deinem Bad.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_19",
+   "s": "Hast du gerade geduscht?",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_20",
+   "s": "ClaraOh nein, ja!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_21",
+   "s": "Dann ist meine Dusche wohl .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_22",
+   "s": "Unten am Rand läuft Wasser raus.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_23",
+   "s": "LenaDann brauchst du einen .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_24",
+   "s": "Der kennt sich mit Rohren aus.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_25",
+   "s": "ClaraGut, aber zuerst will ich einen .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_26",
+   "s": "Ich muss wissen, wie teuer das wird.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_27",
+   "s": "Übrigens, seit heute früh ist unsere Heizung .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_28",
+   "s": "Ich habe sie schon entlüftet, aber sie bleibt kalt.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_29",
+   "s": "ClaraDann kommt zu mir, hier ist es warm!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_30",
+   "s": "Drückt aber fest, meine Tür .",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_31",
+   "s": "Von: Clara Berger · An: Herr Weber (Vermieter) · Betreff: Wasser im BadHeute habe ich schon dreimal zur Hausverwaltung angerufen.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_32",
+   "s": "Meine Dusche fließt, deshalb ist der Boden immer nass.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_33",
+   "s": "Das Wasser hat bei meiner Nachbarin einen Schaden gemacht.",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_34",
+   "s": "Und seit einer Stunde ist auch der Strom verschwunden!",
+   "src": "part1.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_35",
+   "s": "Er repariert Rohre, Duschen und Toiletten.Um zehn Uhr kommt mit seinem Werkzeug.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_36",
+   "s": "Darauf steht vorher, wie teuer die Reparatur wird.Zum Glück ist nicht so hoch.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_37",
+   "s": "Er hilft auch nachts und am Wochenende.Am Feiertag kommt nur ins Haus.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_38",
+   "s": "Bei zu vielen Geräten macht sie den Strom aus.Mixer und Föhn zusammen?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_39",
+   "s": "Da fliegt raus.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_40",
+   "s": "Er bleibt, wenn der Schlüssel das Handy berührt.Auf dem neuen Tisch ist leider gut zu sehen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_41",
+   "s": "Man macht ihn klein und nimmt ihn zum Camping mit.Im Keller steht hinter den Kisten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_42",
+   "s": "Ich sehe nichts.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_43",
+   "s": "Er raucht nicht mehr. · Ich habe keine Milch mehr.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_44",
+   "s": "Sie schläft noch nicht. · Wir haben noch keine Kinder.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_45",
+   "s": "Haben Sie schon einen Kostenvoranschlag?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_46",
+   "s": "Machen Sie mir bitte einen!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_47",
+   "s": "Und läuft das Wasser noch?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_48",
+   "s": "Frau Schmidt hat es im Keller abgestellt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_49",
+   "s": "Warum ist hier alles nass?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_50",
+   "s": "Ist hier denn keine Dichtung vorhanden?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_51",
+   "s": "Tauschen Sie sie bitte aus!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_52",
+   "s": "Der Rand muss trocknen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_53",
+   "s": "Bitte heute nicht duschen!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_54",
+   "s": "So, der Rand ist abgedichtet.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_55",
+   "s": "Das macht 80 Euro, zahlen Sie bar?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_56",
+   "s": "Hast du noch einen Termin ausgemacht?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_57",
+   "s": "Nein, ich brauche mehr.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_58",
+   "s": "Der Klempner war heute da.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_59",
+   "s": "Und tropft es bei deiner Nachbarin noch?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_60",
+   "s": "Nein, seit heute Mittag tropft es .",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_61",
+   "s": "Hattest du Ärger mit einem Nachbarn?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_62",
+   "s": "Nein, ich hatte mit Ärger.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_63",
+   "s": "Alle waren nett.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_64",
+   "s": "Hast du schon eine Rechnung bekommen?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_65",
+   "s": "Nein, ich habe noch bekommen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_66",
+   "s": "Soll ich dir Werkzeug schicken?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_67",
+   "s": "Nein, bitte schick mir !",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_68",
+   "s": "Ich bin für Reparaturen nicht geeignet.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_69",
+   "s": "Und hat der Klempner alles eingepackt?",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_70",
+   "s": "Leider nicht, er hat seinen Hammer gefunden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_71",
+   "s": "Aber der Schaden ist behoben!",
+   "src": "part2.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_72",
+   "s": "Mein Cousin ist Klempner und hat morgen um neun Zeit.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_73",
+   "s": "„Übrigens, hier ist plötzlich der Strom weg, und das Eis wird schon weich!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_74",
+   "s": "Werkzeug ist vorhanden.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_75",
+   "s": "„Jetzt hat auch mein Kühlschrank den Geist aufgegeben!",
+   "src": "part3.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_76",
+   "s": "Der Elektriker kann erst am Freitag, aber morgen früh kommt neue Ware.",
+   "src": "part3.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_77",
+   "s": "Erstes Argument: Wer behebt am Ende den Schaden, wenn etwas schiefgeht?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_78",
+   "s": "Zweites Argument: Wofür sind Videos geeignet und wofür nicht?",
+   "src": "part3.html"
+  },
+  {
+   "id": "de95_U16_part1_part2_part3_79",
+   "s": "Ein Beispiel aus deinem Leben: Was hast du schon selbst repariert?",
+   "src": "part3.html"
+  }
+ ]
+}
