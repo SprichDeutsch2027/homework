@@ -23,7 +23,7 @@ export class Buehne{
   sicht(){const o=this.ort;if(!o)return;const f=T.MathUtils.degToRad(o.d.fov),h=2*Math.tan(f/2),w=h*o.d.asp,a=this.c.aspect;   // кадр не шире фотографии
     const sv=this.versatz||0;let k=Math.min(h*.96/(1+Math.abs(sv)),w*.97/a);this.c.fov=T.MathUtils.radToDeg(2*Math.atan(k/this.cam.z/2));this.c.updateProjectionMatrix();const M=this.c.projectionMatrix,vs=(o.d.hor-.5)/o.f;M.elements[9]=M.elements[5]*vs-sv;this.c.projectionMatrixInverse.copy(M).invert();this.rand=Math.max(0,w*.49/(k*a/2/this.cam.z)-1);this.schau=cl(this.schau||0,-this.rand,this.rand)}
   // сдвиг кадра, чтобы голова стояла на нужной высоте над панелью (oben — доля полувысоты)
-  rahmen(kopf,z,oben){const o=this.ort,h=2*Math.tan(T.MathUtils.degToRad(o.d.fov)/2),w=h*o.d.asp,a=(kopf-o.d.H)/Math.abs(z),k0=h*.96,kw=w*.97/this.c.aspect;let sv=(oben-a/(k0/2))/(1+a/(k0/2));if(k0/(1+Math.abs(sv))>kw)sv=oben-a/(kw/2);this.versatz=cl(sv,-.1,.34);this.sicht()}
+  rahmen(kopf,z,oben){const o=this.ort,h=2*Math.tan(T.MathUtils.degToRad(o.d.fov)/2),w=h*o.d.asp,a=(kopf-o.d.H)/Math.abs(z)-(o.d.hor-.5)/o.f,k0=h*.96,kw=w*.97/this.c.aspect,A=a/(k0/2);let sv=oben>=A?(oben-A)/(1+A):(oben-A)/(1-Math.min(A,.8));if(k0/(1+Math.abs(sv))>kw)sv=oben-a/(kw/2);this.versatz=cl(sv,-.34,.34);this.sicht()}
   // ── локация
   async lade(id){
     this.orte??={};if(this.orte[id])return this.orte[id];
@@ -51,7 +51,8 @@ export class Buehne{
     o.tick=(d,tm)=>{for(const m of o.str)m.u.offset.x+=m.q*-1*d*o.tempo*9/26;this.ruck=o.tempo}}
   schnee(n=500){const g=new T.BufferGeometry,p=new Float32Array(n*3);for(let i=0;i<n;i++)p.set([(Math.random()-.5)*16,Math.random()*7,-1-Math.random()*15],i*3);g.setAttribute('position',new T.BufferAttribute(p,3));const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),r=x.createRadialGradient(16,16,0,16,16,15);r.addColorStop(0,'rgba(255,255,255,.95)');r.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=r;x.fillRect(0,0,32,32);
     const m=new T.Points(g,new T.PointsMaterial({map:new T.CanvasTexture(c),size:.055,transparent:true,depthWrite:false,opacity:.85}));m.frustumCulled=false;m.tick=(d,t)=>{for(let i=0;i<n;i++){let y=p[i*3+1]-d*(.55+(i%7)*.07);if(y<0)y+=7;p[i*3+1]=y;p[i*3]+=Math.sin(t*.7+i)*d*.12}g.attributes.position.needsUpdate=true};return m}
-  async zeig(id){const o=await this.lade(id);if(this.ort)this.s.remove(this.ort.g);this.ort=o;this.s.add(o.g);this.ruck=0;if(this.sn)this.s.remove(this.sn);this.sn=null;if(d0(o).schnee){this.sn=this.schnee(this.lite?260:600);this.s.add(this.sn)}this.s.environment=o.env;const d=o.d;
+  async zeig(id){const o=await this.lade(id);if(this.ort)this.s.remove(this.ort.g);this.ort=o;this.schau=0;o.zuletzt=++this.nr||(this.nr=1);
+    {const L=Object.values(this.orte).filter(x=>x!==o&&x.zuletzt&&x.id!=='gasse').sort((a,b)=>a.zuletzt-b.zuletzt);while(L.length>(this.lite?3:6)){const x=L.shift();x.m.geometry.dispose();x.m.material.map.dispose();x.m.material.dispose();x.sch.geometry.dispose();x.sch.material.dispose();x.env.dispose();for(const m of x.str||[]){m.geometry.dispose();m.material.map.dispose();m.material.dispose()}delete this.orte[x.id]}}this.s.add(o.g);this.ruck=0;if(this.sn)this.s.remove(this.sn);this.sn=null;if(d0(o).schnee){this.sn=this.schnee(this.lite?260:600);this.s.add(this.sn)}this.s.environment=o.env;const d=o.d;
     const ziel=1.12*(d.hell??cl(.30/Math.sqrt(o.L+.02)*o.L*3.2,.18,.62));                    // яркость людей под фото
     this.s.environmentIntensity=d.env??cl(ziel/(o.L+.03),.8,2.6);this.sun.color.set(d.sonne?.[3]||'#fff4e6');this.sun.intensity=d.sonne?.[4]??cl(ziel*3,.5,2);this.sd=V(...(d.sonne?.slice(0,3)||[-2.5,6,2.5]));this.fill.color.copy(o.ton).multiplyScalar(1/Math.max(o.ton.r,o.ton.g,o.ton.b));this.fill.intensity=d.fill??ziel*.9;
     this.kamera({p:[0,d.H,0],b:[0,d.H,-6],z:1},0);this.sicht();return o}
@@ -109,6 +110,7 @@ export class Mensch{
     q('AK_44_MouthSmileLeft',this.laune,3);q('AK_45_MouthSmileRight',this.laune*.92,3);q('AK_07_CheekSquintLeft',Math.max(0,this.laune-.3),3);q('AK_08_CheekSquintRight',Math.max(0,this.laune-.3),3);
     for(const m of this.mo||[])for(const k in m.morphTargetDictionary)m.morphTargetInfluences[m.morphTargetDictionary[k]]=this.mm[k]||0;
     ['L','R'].forEach((s,i)=>{const f=this.kn[`Bip01_${s}_Foot`],t=this.kn[`Bip01_${s}_Toe0`];if(!f)return;const a=f.getWorldPosition(V()),b=t.getWorldPosition(V());const m=this.fuss[i];m.position.set((a.x+b.x)/2,.012,(a.z+b.z)/2);m.material.opacity=1;m.scale.setScalar(cl(1.15-Math.max(0,b.y-.06)*3,.3,1.15));m.visible=o.visible})}
+  frei(){for(const m of this.fuss)this.b.s.remove(m);this.k.traverse(o=>{if(o.isMesh){o.geometry.dispose();for(const k of['map','normalMap','roughnessMap','metalnessMap','aoMap'])o.material[k]?.dispose();o.material.dispose()}o.skeleton?.dispose()})}
   gesicht(k){return k.getWorldQuaternion(new T.Quaternion).multiply(this.fq)}
   get hoehe(){return this.kopf.getWorldPosition(V()).y}
 }
