@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        voice: [mo2, emo2]
+        voice: [fk2, fk3, fk4, fo2, fo3, fo4]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,9 +38,9 @@ jobs:
           pip install -q qwen-tts soundfile scipy praat-parselmouth faster-whisper
       - name: Голос по описанию
         env: {THREADS: "4", TQDM_DISABLE: "1"}
-        run: timeout 2400 python3 tools/voice/g3_design.py ${{ matrix.voice }} /tmp/out/ref 5
+        run: timeout 4800 python3 tools/voice/g3_design.py ${{ matrix.voice }} /tmp/out/ref 8
       - name: Диалог и фразы
-        env: {THREADS: "4", TQDM_DISABLE: "1", TAKES: "3", JUDGE2: phrases, VOICE: "1", ALLTAKES: "1", BATCH: "1"}
+        env: {THREADS: "4", TQDM_DISABLE: "1", TAKES: "5", JUDGE2: phrases, VOICE: "0", ALLTAKES: "1", BATCH: "1"}
         run: |
           python3 -c "from huggingface_hub import snapshot_download as s; s('Qwen/Qwen3-TTS-12Hz-0.6B-Base'); s('facebook/wav2vec2-xlsr-53-espeak-cv-ft')"
           V=${{ matrix.voice }}; TL=de; [ "${V:0:1}" = e ] && TL=en && V=${V:1}; L=tools/voice/g3_lists/${TL}_live_${V:0:1}.json
