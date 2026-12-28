@@ -1,0 +1,11 @@
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+подготовлено 326 записей за 15 с; кадров 8945 начало 100
+sft параметров 4587520 шагов 588 проверка (1.716, 1.0)
+{'step': 147, 'train': 1.6958, 'val': (1.7052, 1.0), 'min': 5.1}
+{'step': 294, 'train': 1.6982, 'val': (1.69, 1.0), 'min': 9.6}
+{'step': 441, 'train': 1.6165, 'val': (1.6846, 1.0), 'min': 14.0}
+{'step': 588, 'train': 1.5865, 'val': (1.6863, 1.0), 'min': 18.4}
