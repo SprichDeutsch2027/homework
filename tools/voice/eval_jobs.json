@@ -1,1 +1,1 @@
-[{"name": "fw_de_m", "tl": "de", "sets": "base=52259633632:g3-fw_base_dem_* sft15=52259633632:g3-fw_sft15_dem_* sft20=52259633632:g3-fw_sft20_dem_*", "flags": "", "models": "base,sft15,sft20", "whisper": "large-v3-turbo"}]
+[{"name": "a1slow_de", "tl": "de", "sets": "base=52347787883:g3-a1_base_de_* rb80=52347787883:g3-a1_s80_de_* rb70=52347787883:g3-a1_s70_de_* at80=52356465189:g3-a1_at80_de_* at70=52356465189:g3-a1_at70_de_*", "flags": "", "models": "base,rb80,rb70,at80,at70", "whisper": "large-v3-turbo"}]
