@@ -191,7 +191,15 @@ DE_ROWS = {
                      ["Verb = 1", "Kommst du morgen? · Komm bitte!"],
                      ["TeKaMoLo: {когда → почему → как → где/куда||коли → чому → як → де/куди}", "Ich fahre morgen wegen der Arbeit mit dem Zug nach Berlin. ({«когда» — сразу после действия, «где/куда» — ближе к концу||«коли» — одразу після дії, «де/куди» — ближче до кінця})"],
                      ["Dat. + Akk.", "Ich gebe dem Kind den Ball. · Ich gebe ihn dem Kind. · Ich gebe ihn ihm."],
-                     ["Position 0", "und · aber · oder · denn · sondern + ich gehe"]],
+                     # 28.12: + «но deshalb, trotzdem, sonst + gehe ich» — V2 после sonst/trotzdem в 3 уроках (см. konnektoren ниже)
+                     ["Position 0", "und · aber · oder · denn · sondern + ich gehe ({но||але} deshalb · trotzdem · sonst + gehe ich)"]],
+    # 28.12: связки — ошибки порядка после sonst / trotzdem в 3 уроках, у 3 учеников (сам исправил 0): de82_U15 B1 2.5 «sonst zu schwach das Signal ist»,
+    # de89_U12 A2 2.5 «sonst verpasse das Konzert ich», de94_U15 B1 2.5 «der Sessel drei Flecken hat»; в таблице не было sonst, примеры были общие
+    "konnektoren": [["und, aber, oder, denn, sondern", "…, denn ich bin müde. ({порядок не меняется||порядок не змінюється})"],
+                    ["deshalb, trotzdem, sonst, dann {→ сразу глагол||→ одразу дієслово}", "…, deshalb bin ich müde."],
+                    ["sonst {— иначе||— інакше}", "Der Router muss ins Wohnzimmer, sonst ist das Signal zu schwach. · Bring mir bitte Geld, sonst verpasse ich das Konzert."],
+                    ["trotzdem {— всё равно||— все одно}", "Der Sessel hat drei Flecken, trotzdem nehme ich ihn."],
+                    ["weil, dass, obwohl, wenn {→ глагол в конец||→ дієслово в кінець}", "…, weil ich müde bin."]],
     # «ohne zu» читалось как конструкция ohne … zu — переписано
     "zu_inf": [["Lust haben · versuchen", "Ich habe Lust, ins Kino zu gehen."], ["trennbar", "anzurufen · einzukaufen · aufzustehen"],
                ["um … zu", "Ich spare, um ein Auto zu kaufen."], ["{без zu||без zu}", "können, müssen, möchten: Ich kann schwimmen."],
