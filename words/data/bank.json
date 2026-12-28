@@ -6285,6 +6285,19 @@
 "s": "lesson"
 }
 ],
+"gastgeber": [
+{
+"w": "der Gastgeber",
+"t": [
+"госпо",
+"празд",
+"свята",
+"хозяи"
+],
+"i": "img/lx/de98_U16_A2_2026-12-28/gastgeber.webp",
+"s": "lesson"
+}
+],
 "geboren sein": [
 {
 "w": "geboren sein",
@@ -10240,6 +10253,19 @@
 "тихо"
 ],
 "i": "img/lx/de27_U10_A1_2026-12-04/leise.webp",
+"s": "lesson"
+}
+],
+"leiser machen": [
+{
+"w": "leiser machen",
+"t": [
+"зроби",
+"сдела",
+"тихіш",
+"тише"
+],
+"i": "img/lx/de98_U16_A2_2026-12-28/leiser_machen.webp",
 "s": "lesson"
 }
 ],
@@ -15121,6 +15147,17 @@
 "s": "chalk"
 }
 ],
+"stimmung": [
+{
+"w": "die Stimmung",
+"t": [
+"атмос",
+"настр"
+],
+"i": "img/lx/de98_U16_A2_2026-12-28/stimmung.webp",
+"s": "lesson"
+}
+],
 "stock": [
 {
 "w": "der Stock",
@@ -17942,6 +17979,19 @@
 ],
 "i": "img/bank/de/weg.webp",
 "s": "gemini"
+}
+],
+"wegbringen": [
+{
+"w": "wegbringen",
+"t": [
+"винес",
+"вынес",
+"відне",
+"отнес"
+],
+"i": "img/lx/de98_U16_A2_2026-12-28/wegbringen.webp",
+"s": "lesson"
 }
 ],
 "wegfahren": [
