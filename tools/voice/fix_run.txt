@@ -1,2 +1,2 @@
-# 28.12: вторые разговоры жителей станций (tools/welt/bahn_szenen2.txt)
+# 28.12: примеры C1 под тему станции (tools/welt/sinn2.txt, вечер)
 de 3 jall
