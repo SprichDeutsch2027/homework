@@ -8,6 +8,7 @@ on:
     paths: [tools/voice/g3_run.txt]
 permissions:
   contents: read
+  actions: read      # 28.12: скачать надстройку LoRA (Г4) из артефакта ft-…
 concurrency:
   group: voice-g3-${{ github.run_id }}      # 24.12: запуски идут параллельно (раньше новый вытеснял ожидающий); предел GitHub — 20 машин на всё
   cancel-in-progress: false
@@ -52,8 +53,15 @@ jobs:
       - name: Набор
         run: |
           if [ -n "${{ matrix.list }}" ]; then cp "${{ matrix.list }}" /tmp/list.json; else python3 tools/voice/g3_bench.py list ${{ matrix.tl }} 40 8 /tmp/list.json; fi
+      - name: Надстройка (Г4)
+        if: matrix.lora
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          r="${{ matrix.lora }}"; gh run download "${r%%:*}" -R ${{ github.repository }} -n "${r#*:}" -D /tmp/lora && ls -la /tmp/lora/lora.safetensors
+          echo "LORA=/tmp/lora/lora.safetensors" >> "$GITHUB_ENV"
       - name: Озвучка клоном Qwen3
         env:
+          LORA_SCALE: ${{ matrix.lora_scale || '1.0' }}
           THREADS: "4"
           TQDM_DISABLE: "1"
           DOT: ${{ matrix.dot }}
