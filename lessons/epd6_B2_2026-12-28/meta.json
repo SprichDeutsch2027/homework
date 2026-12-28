@@ -171,7 +171,7 @@
   }
  ],
  "check": true,
- "nparts": 2,
+ "nparts": 3,
  "sec": "goethe",
  "words2": [
   {
@@ -280,5 +280,11 @@
    "ru": "ограничивать"
   }
  ],
- "part2": true
+ "part2": true,
+ "part3": true,
+ "talk": {
+  "t": "Jonas und das Gästezimmer",
+  "a": 0,
+  "v": 1
+ }
 }
