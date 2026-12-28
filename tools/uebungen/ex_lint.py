@@ -9,8 +9,8 @@
 import datetime, html, json, os, re, sys
 
 STORY = {"1.5", "1.6", "2.1", "2.3", "2.4", "2.5"}
-N = {"1.5": 6, "1.6": 4, "2.0": 3, "2.1": 6, "2.3": 6, "2.4": 6, "2.5": 6, "2.6": 6, "2.8": 4}
-NS = {"1.5": 4, "2.0": 3, "2.1": 4, "2.4": 4, "2.5": 4, "2.6": 4, "2.8": 4}
+N = {"1.0": 5, "1.5": 6, "1.6": 4, "2.0": 3, "2.1": 6, "2.3": 6, "2.4": 6, "2.5": 6, "2.6": 6, "2.8": 4}
+NS = {"1.0": 4, "1.5": 4, "2.0": 3, "2.1": 4, "2.4": 4, "2.5": 4, "2.6": 4, "2.8": 4}
 ART = set("der die das den dem des ein eine einen einem einer the a an my your his her our their this that mein meine meinen dein deine sein seine ihr ihre unser unsere".split())
 PREP = set("in im ins an am ans auf aus bei beim mit nach vor zu zum zur von vom für gegen über um unter neben at on for with to from of by into about".split())
 CONJ = set("und oder aber wenn weil dass ob als sonst trotzdem außerdem and or but because if when".split())
@@ -94,7 +94,7 @@ def robot(o):
             o[k[-1]] if len(o) > 2 and S[k[-2]] - S[k[-1]] > .3 else None)
 
 
-GRAM = {"2.0", "2.1", "2.12", "2.2"}
+GRAM = {"1.0", "2.0", "2.1", "2.12", "2.2"}
 def options(s): return [[z.strip() for z in q.split("/")] for q in re.findall(r"\[([^\[\]]*/[^\[\]]*)\]", s)]
 
 
@@ -223,7 +223,7 @@ def labels(t, out):
         for k, (at, x) in enumerate([z for z in items(b) if 'class="n"' in z[1]], 1):
             q = txt(re.sub(r'<span class="fx-src">.*?</span>|„[^“]*“|“[^”]*”', " ", x, flags=re.S))      # 25.12: правило, вопрос о форме и выводы правила — на языке ученика
             if num == "2.0" and "fx-src" in x and not CYR.search(re.sub(r"\[[^\[\]]*\]", " ", q)): out.append(("✗", num, f"п. {k}: вопрос о правиле — на языке ученика (REGELN, раздел 2, 2.0): «{q[:60].strip()}»")); continue
-            if num == "2.0": continue
+            if num in ("1.0", "2.0"): continue                                               # 1.0: что нужно сказать — на языке ученика
             if num[:1] == "2" and RULEQ.search(q) and not CYR.search(q): out.append(("✗", num, f"п. {k}: правило и вопрос о форме — на языке ученика: «{RULEQ.search(q).group(0)} …»"))
             if re.search(r"fx-(?:rolle|takes|aim|pre|own|ear)", at) or 'class="fx-tr"' in x or not re.search(r'data-au=|\[[^\[\]]*/[^\[\]]*\]', x): continue
             s = re.sub(r"<i>.*?</i>", " ", x, flags=re.S); s = txt(re.sub(r"«[^»]*»", " ", s)); s = re.sub(r"\[[^\[\]]*/[^\[\]]*\]", " ", s)
@@ -264,10 +264,26 @@ def main():
             P = [(at, x) for at, x in items(b) if 'class="n"' in x]
             if num in ("1.3", "1.2", "П", "1.9", "1.1", "1.4", "1.5"): source += " " + txt(b)
             if num in want and P and not exam and len(P) != want[num]: W(f"пунктов {len(P)}, по правилам {want[num]}")
+            if num == "1.0" and "fx-aim" in b and not exam: X("фразы с самооценкой: с 28.12 это тест — целые предложения в трёх вариантах (REGELN, раздел 5)")
+            if num == "1.0" and "fx-aim" not in b:                                       # 28.12: тест по новой теме
+                import difflib
+                for k, (at, x) in enumerate(P, 1):
+                    o = (options(txt(x)) or [[]])[0]; w = [[y.lower() for y in words(z)] for z in o]
+                    if len(o) != 3: X(f"п. {k}: вариантов {len(o)}, нужно 3"); continue
+                    if not CYR.search(re.sub(r"\[[^\[\]]*\]", " ", txt(x))): X(f"п. {k}: не сказано на языке ученика, что нужно сказать")
+                    if CYR.search(" ".join(o)): X(f"п. {k}: в вариантах — язык ученика")
+                    if len({tuple(z) for z in w}) < 3: X(f"п. {k}: варианты отличаются только знаком или большой буквой — сайт засчитает оба")
+                    if min(map(len, w)) < (2 if starter else 3) or any(not re.search(r"[.?!]$", z) for z in o): X(f"п. {k}: варианты — целые предложения, с точкой, «?» или «!»")
+                    if len({z[-1] for z in o}) > 1: X(f"п. {k}: разные знаки в конце выдают ответ")
+                    if max(map(len, o)) - min(map(len, o)) > 9: W(f"п. {k}: варианты разной длины: {[len(z) for z in o]} знаков")
+                    sure, maybe = fakes(o, lang)
+                    if sure: X(f"п. {k}: выдуманная форма — {', '.join(sure)}: ответ виден сразу")
+                    elif maybe: W(f"п. {k}: есть ли такое слово: {', '.join(maybe)}?")
+                    if min(difflib.SequenceMatcher(None, w[i], w[j]).ratio() for i, j in ((0, 1), (0, 2), (1, 2))) < .4: W(f"п. {k}: варианты слишком разные — лишний отбросят, не думая: отличие в одном-двух местах")
             chat = "fx-msg" in b or "fx-mail" in b
             asm = bool(re.search(r"(?: / [^<]*){2,}<br[^>]*><span class=\"gap l", b)); pair = 'class="match"' in b      # вид — по разметке: у курсов номера разные
-            story = (num in ({"1.5", "2.1"} if exam else STORY) and num != "1.6" or num == "1.6" and "fx-mail" not in b and "fx-odd" not in b and not exam or asm or 'class="slot"' in b) and not pair
-            if story and P and "data-scene=" not in b and not chat: X("нет истории: добавь data-scene (кто, где, что случилось) и свяжи пункты")
+            tale = (num in ({"1.5", "2.1"} if exam else STORY) and num != "1.6" or num == "1.6" and "fx-mail" not in b and "fx-odd" not in b and not exam or asm or 'class="slot"' in b) and not pair
+            if tale and P and "data-scene=" not in b and not chat: X("нет истории: добавь data-scene (кто, где, что случилось) и свяжи пункты")
             if chat and P and "data-scene=" not in b: X("чат или письмо без сцены: в круге видна одна реплика — добавь data-scene (кто, где, что случилось)")
             if re.search(r"Слово в нов", b) and P and not chat: X("отдельные фразы, а не разговор: нужны реплики p.fx-msg одного-двух героев (REGELN, раздел 2)")
             m = re.search(r'data-scene="([^"]*)"', b)
@@ -313,7 +329,7 @@ def main():
                     if any(re.search(r"[.!,]$", z) for z in parts): X(f"п. {k}: знак препинания у части выдаёт место")
                     if len(parts) > (9 if level[:1] in "BC" else 7): W(f"п. {k}: частей {len(parts)} — много")
                     continue
-                if (story or num == "2.0") and not chat:
+                if (tale or num == "2.0") and not chat:
                     s = txt(re.sub(r'<span class="fx-src">.*?</span>', " ", x, flags=re.S))      # цитата из Текста в длину пункта не входит
                     for rep in re.split(r"[■▲●]", s):
                         n = len(words(re.sub(r"\[[^\]]*\]", "x", rep)))
@@ -344,7 +360,7 @@ def main():
                     if num == "2.6" and not exam and G != want["2.6"]: W(f"начал {G}, по правилам {want['2.6']}")
                     if num == "2.6" and not exam and G == len(E): W("нет лишнего конца-близнеца (тот же смысл, неверная форма)")
         if not exam and rule >= 0 and '"num">2.0<' not in t: out.append(("⚠", "📌", "нет 2.0 «Найди в тексте»"))
-        if not exam and datetime.date.today() >= datetime.date(2026, 12, 26) and re.search(r"part1", f) and '"num">1.0<' not in t: out.append(("⚠", "1.0", "нет целей урока (REGELN, раздел 5)"))
+        if not exam and datetime.date.today() >= datetime.date(2026, 12, 26) and re.search(r"part1", f) and '"num">1.0<' not in t: out.append(("⚠", "1.0", "нет теста по новой теме (REGELN, раздел 5)"))
         print(f"{f}: " + ("чисто" if not out else ""))
         for s, n, m in out: print(f"  {s} {n}: {m}"); bad += s == "✗"; warn += s == "⚠"
     print(f"Итого: ✗ {bad} · ⚠ {warn}"); sys.exit(1 if bad else 0)

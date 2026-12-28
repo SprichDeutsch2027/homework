@@ -138,6 +138,7 @@ def parse_keys(texts):
                 num, title, tail = m.group(1), re.sub(r"\s+—\s+(ключ|ключі)\s*$", "", m.group(2)).strip(), m.group(3)
                 cur = ex[num] = {"title": title, "open": bool(OPEN.search(tail)) or sec_open or num.startswith("0."), "items": [], "fac": "", "text": [], "match": None, "see": "Словар" in tail or "Словник" in tail, "q": False}
                 continue
+            if re.match(r"▶\s*\*\*\s*П\b", s): cur = None; continue            # 28.12: «П» без номера — его предложения раньше приписывались к 1.0
             if s.startswith("**"):                                   # раздел ключей: разминка, «слова в речи», говорение — ответы свободные (образцы)
                 sec_open = bool(re.search(r"Разминк|Розминк|в речи|в мовленні|Говорени|Говоріння|Speaking", s)); cur = None; continue
             if not cur: continue

@@ -48,7 +48,8 @@
                                  с этим словом, потом нажимает — образец открывается по словам. Кнопок 1–2, подсказка — до двоеточия. Состояние — FS["r<упр>:<пункт>"].
   p.fx-own[data-tl="de|en"]   — «Мои слова» (1.12, 23.12): ученик вписал слово в пропуск → кнопка «🧺 В Кошик»; нажать может любой из двоих,
                                  слово попадает в Кошик УЧЕНИКА (site.js: siteBkAuto). Состояние — FS["w<упр>:<пункт>"].
-  p.fx-aim                    — цель урока (1.0 и 3.14, 23.12): крупные кнопки уверенности.
+  p.fx-aim                    — цель урока (3.14, до 28.12 и 1.0): крупные кнопки уверенности.
+  p.fx-three                  — 1.0 (28.12): три варианта целого предложения, один под другим; цвет ставит site.js (pkPaint).
   слова рамки (ia-chip) и слова с артиклем в .fx-g — цветная метка рода.
 Вместе (видеоурок, mn.js): состояние кнопок 🫥 и ручной переворот карточек идут каналом «gm:send» / «gm:recv» ({fx: {…}}).
 Пример: python3 fx_layer.py part1.html part2.html part3.html   (после interact.py, перед публикацией)
@@ -175,6 +176,10 @@ CSS = r'''.page .it>p.fx-say{width:470px;max-width:100%;box-sizing:border-box}
 .fx-ob{display:inline-flex;margin-left:8px;padding:5px 13px;border-radius:999px;border:1.5px solid #E39A2D;background:#FFF6E2;color:#8A5200;font:inherit;font-size:.84em;font-weight:700;line-height:1.3;cursor:pointer;vertical-align:middle;transition:box-shadow .25s,background .3s}
 .fx-ob:hover,.fx-ob:focus-visible{box-shadow:0 5px 14px rgba(227,154,45,.32);outline:none}.fx-ob.ok{border-color:#2BA57A;background:#DDF6EA;color:#16795A;cursor:default}
 .page .fx-aim .ia-opt{font-size:1.02em;padding:6px 14px!important;border-radius:999px!important}
+.page .ex p.fx-three .ia-pick{display:flex!important;flex-direction:column;align-items:stretch;gap:7px;width:fit-content;max-width:100%;margin:8px 0 4px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;white-space:normal!important}
+.page .ex p.fx-three .ia-pick>i{display:none!important}
+.page .ex p.fx-three .ia-pick .ia-opt{text-align:left;white-space:normal;padding:8px 15px!important;border:1.5px solid #C9D5E5!important;border-radius:14px!important;line-height:1.35}
+.page .ex p.fx-three .ia-pick:not(.sd-pk-solved) .ia-opt:not(.on){background:#fff!important}
 @media (prefers-reduced-motion:reduce){.fx-re,.fx-re .wd,.fx-re .mic{animation:none!important;opacity:1;transform:none}}
 @media print{.fx-re,.fx-ob{display:none!important}}
 .fx-bc{position:relative;display:inline-flex;align-items:center;gap:6px;padding:4px 11px 4px 9px;border-radius:999px;border:1.5px solid #E7C98B;background:#fff;color:#3A3326;font:inherit;font-size:.9em;font-weight:500;line-height:1.35;text-align:left;cursor:pointer;box-shadow:0 3px 10px rgba(185,130,30,.13);opacity:0;transform:translateY(10px) scale(.92);animation:fxBcIn .5s cubic-bezier(.2,.9,.3,1.25) forwards;animation-delay:var(--d,0s);transition:border-color .2s,box-shadow .25s,background .3s}
@@ -617,6 +622,7 @@ def report(path):
                 for v in z.split("|"):
                     if ":" not in v or len(v.split(":", 1)[1].split()) < 3: k.append(f"⚠ data-re без образца: «{v[:40]}»")
         if 'class="fx-own' in b: k.append("свои слова")
+        if 'class="fx-three' in b: k.append(f"тест по новой теме ({b.count('class=\"fx-three')})")
         if 'class="fx-aim' in b: k.append("цели урока")
         if 'class="fx-find' in b: k.append(f"находка в тексте ({b.count('class=\"fx-find')})")
         nq = len(re.findall(r'<p\b[^>]*\sdata-q="', b))
