@@ -11,17 +11,7 @@ concurrency:
   group: voice-fix-${{ github.run_id }}
   cancel-in-progress: false
 jobs:
-  later:
-    runs-on: ubuntu-latest
-    steps:
-      - run: sleep 20000      # своя очередь: сначала дописываются прежние
-  later2:
-    needs: later
-    runs-on: ubuntu-latest
-    steps:
-      - run: sleep 21000
   plan:
-    needs: later2
     runs-on: ubuntu-latest
     outputs:
       jobs: ${{ steps.p.outputs.jobs }}
@@ -30,7 +20,6 @@ jobs:
         with:
           sparse-checkout: tools/voice/fix_run.txt
           sparse-checkout-cone-mode: false
-      - run: sleep 21000      # после «Поставь» и «Дороги»
       - id: p
         run: echo "jobs=$(python3 -c "import json;L=[l.split() for l in open('tools/voice/fix_run.txt') if l.strip() and l[0]!='#'];J=[dict(tl=t,part=str(i),words=w) for t,n,w in L for i in range(int(n))];J.sort(key=lambda x:int(x['part']));print(json.dumps(J))")" >> "$GITHUB_OUTPUT"
   run:
@@ -39,7 +28,7 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 1
+      max-parallel: 3
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.jobs) }}
     env:
