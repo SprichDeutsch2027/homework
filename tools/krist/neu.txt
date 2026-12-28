@@ -1,0 +1,130 @@
+# 28.12.2026: новые ситуации для слов A1–A2, у которых был один контекст. слово | предложение | uk | ru
+der Vorname | Ich finde deinen Vornamen wirklich schön. | Мені дуже подобається твоє ім'я. | Мне очень нравится твоё имя.
+der Vorname | Schreiben Sie bitte zuerst den Vornamen. | Напишіть спершу ім'я, будь ласка. | Напишите сначала имя, пожалуйста.
+der Buchstabe | In diesem Wort fehlt ein Buchstabe. | У цьому слові бракує літери. | В этом слове не хватает буквы.
+der Buchstabe | Das Kind malt den ersten Buchstaben seines Namens. | Дитина малює першу літеру свого імені. | Ребёнок рисует первую букву своего имени.
+kosten | Das Ticket hat nur zwei Euro gekostet. | Квиток коштував лише два євро. | Билет стоил всего два евро.
+kosten | Wie viel darf das Geschenk kosten? | Скільки може коштувати подарунок? | Сколько может стоить подарок?
+der Samstag | Am Samstag schlafe ich bis zehn. | У суботу я сплю до десятої. | В субботу я сплю до десяти.
+der Samstag | Den ganzen Samstag hat es geregnet. | Цілу суботу йшов дощ. | Всю субботу шёл дождь.
+der Sonntag | Jeden Sonntag rufe ich meine Oma an. | Щонеділі я дзвоню бабусі. | Каждое воскресенье я звоню бабушке.
+der Wind | Bei diesem Wind brauchst du keinen Schirm. | За такого вітру парасолька тобі не потрібна. | При таком ветре зонт тебе не нужен.
+der Wind | Der kalte Wind kommt vom Meer. | Холодний вітер дме з моря. | Холодный ветер дует с моря.
+der Grad | Morgen wird es drei Grad kälter. | Завтра буде на три градуси холодніше. | Завтра будет на три градуса холоднее.
+die Toilette | Die Toiletten sind neben der Treppe. | Туалети біля сходів. | Туалеты рядом с лестницей.
+die Toilette | Er ist kurz auf die Toilette gegangen. | Він на хвилинку вийшов до туалету. | Он на минутку вышел в туалет.
+der Kassenbon | Ohne den Kassenbon können wir nichts machen. | Без чека ми нічого не можемо зробити. | Без чека мы ничего не можем сделать.
+der Kassenbon | Den Preis sehen Sie auf dem Kassenbon. | Ціну ви побачите на чеку. | Цену вы увидите на чеке.
+duschen | Nach dem Sport muss ich erst duschen. | Після спорту мені спершу треба в душ. | После спорта мне сначала надо в душ.
+duschen | Heute Morgen habe ich kalt geduscht. | Сьогодні вранці в мене був холодний душ. | Сегодня утром у меня был холодный душ.
+die Kleidung | In warmer Kleidung wird man nicht krank. | У теплому одязі не захворієш. | В тёплой одежде не заболеешь.
+die Kleidung | Die ganze Kleidung liegt auf dem Boden. | Увесь одяг лежить на підлозі. | Вся одежда лежит на полу.
+die Größe | Haben Sie die Schuhe in einer anderen Größe? | Є ці черевики іншого розміру? | Есть эти ботинки другого размера?
+die Größe | Die kleinen Größen sind schon weg. | Малі розміри вже розібрали. | Маленькие размеры уже разобрали.
+die Ärztin | Mit der neuen Ärztin bin ich sehr zufrieden. | Нова лікарка мені дуже подобається. | Новая врач мне очень нравится.
+die Ärztin | Ich warte schon eine Stunde auf die Ärztin. | Я вже годину чекаю на лікарку. | Я уже час жду врача.
+die Praxis | Die Praxis ist im zweiten Stock. | Кабінет лікаря на третьому поверсі. | Кабинет врача на третьем этаже.
+die Praxis | Ich rufe morgen in der Praxis an. | Завтра я подзвоню в кабінет лікаря. | Завтра я позвоню в кабинет врача.
+das Fieber | Mit hohem Fieber bleibt man im Bett. | З високою температурою лежать у ліжку. | С высокой температурой лежат в постели.
+das Fieber | Hast du das Fieber schon gemessen? | Температуру вже поміряно? | Температура уже измерена?
+das Medikament | Gegen Husten gibt es viele Medikamente. | Від кашлю є багато ліків. | От кашля есть много лекарств.
+das Medikament | Nehmen Sie das Medikament nach dem Essen. | Приймайте ці ліки після їди. | Принимайте это лекарство после еды.
+das Gleis | Der Zug fährt heute von einem anderen Gleis. | Сьогодні потяг відправляється з іншої колії. | Сегодня поезд отправляется с другого пути.
+das Gleis | Zwischen den Gleisen liegt eine Tasche. | Між коліями лежить сумка. | Между путями лежит сумка.
+die Ankunft | Nach der Ankunft rufe ich dich gleich an. | Після прибуття я тобі одразу подзвоню. | После прибытия я тебе сразу позвоню.
+das Gemüse | Das Gemüse vom Markt schmeckt besser. | Овочі з ринку смачніші. | Овощи с рынка вкуснее.
+das Gemüse | Zu jedem Essen gibt es frisches Gemüse. | До кожної страви є свіжі овочі. | К каждому блюду есть свежие овощи.
+die Kartoffel | Kannst du bitte die Kartoffeln schälen? | Можеш почистити картоплю? | Можешь почистить картошку?
+die Kartoffel | Aus einer Kartoffel wird keine Suppe. | З однієї картоплини супу не звариш. | Из одной картошки супа не сваришь.
+die Butter | Ohne Butter schmeckt mir das Brot nicht. | Без масла хліб мені не смакує. | Без масла хлеб мне не нравится.
+die Butter | Die Butter war zu lange in der Sonne. | Масло задовго лежало на сонці. | Масло слишком долго лежало на солнце.
+der Schinken | Ein Brötchen mit rohem Schinken, bitte! | Булочку із сиров'яленою шинкою, будь ласка! | Булочку с сырокопчёной ветчиной, пожалуйста!
+das Ei | Zum Frühstück esse ich zwei Eier. | На сніданок я їм два яйця. | На завтрак я ем два яйца.
+das Ei | Das Ei ist noch ganz weich. | Яйце ще зовсім м'яке. | Яйцо ещё совсем мягкое.
+der Feierabend | Nach dem Feierabend gehen wir noch ins Kino. | Після роботи ми ще йдемо в кіно. | После работы мы ещё идём в кино.
+der Feierabend | Freitags habe ich früher Feierabend. | Щоп'ятниці я закінчую роботу раніше. | По пятницам я заканчиваю работу раньше.
+das Futter | Die Katze will nur das teure Futter. | Кішка хоче тільки дорогий корм. | Кошка хочет только дорогой корм.
+gratulieren | Wir gratulieren dir herzlich zum Geburtstag! | Щиро вітаємо тебе з днем народження! | Сердечно поздравляем тебя с днём рождения!
+gratulieren | Hast du deinem Chef schon gratuliert? | Шефа вже привітали? | Начальника уже поздравили?
+die Großeltern | Bei den Großeltern gab es immer Kuchen. | У бабусі з дідусем завжди був пиріг. | У бабушки с дедушкой всегда был пирог.
+pünktlich | Der Bus ist heute pünktlicher als sonst. | Автобус сьогодні пунктуальніший, ніж зазвичай. | Автобус сегодня пунктуальнее, чем обычно.
+pünktlich | Ich mag pünktliche Leute. | Мені подобаються пунктуальні люди. | Мне нравятся пунктуальные люди.
+der Umschlag | Der Schlüssel liegt in einem weißen Umschlag. | Ключ лежить у білому конверті. | Ключ лежит в белом конверте.
+der Umschlag | Kleb die Marke bitte auf den Umschlag. | Наклей марку на конверт, будь ласка. | Наклей марку на конверт, пожалуйста.
+der Beruf | Meine Tochter lernt einen technischen Beruf. | Моя донька здобуває технічну професію. | Моя дочь осваивает техническую профессию.
+der Beruf | In diesem Beruf verdient man gut. | У цій професії добре заробляють. | В этой профессии хорошо зарабатывают.
+der Arbeitsplatz | Auf meinem Arbeitsplatz steht eine kleine Pflanze. | На моєму робочому місці стоїть маленька рослина. | На моём рабочем месте стоит маленькое растение.
+der Arbeitsplatz | Viele haben Angst um den Arbeitsplatz. | Багато хто боїться втратити роботу. | Многие боятся потерять работу.
+der Kollege | Mit den Kollegen verstehe ich mich gut. | З колегами в мене добрі стосунки. | С коллегами у меня хорошие отношения.
+der Kollege | Frag doch den neuen Kollegen! | Запитай нового колегу! | Спроси нового коллегу!
+das Konto | Auf dem Konto sind nur noch zehn Euro. | На рахунку лишилося тільки десять євро. | На счёте осталось только десять евро.
+das Konto | Ich möchte ein neues Konto eröffnen. | Я хочу відкрити новий рахунок. | Я хочу открыть новый счёт.
+das Öl | Der Salat braucht noch ein bisschen Öl. | До салату треба ще трохи олії. | В салат нужно ещё немного масла.
+das Salz | Mit dem Salz musst du vorsichtig sein. | Із сіллю треба обережно. | С солью надо осторожно.
+das Salz | Gibst du mir bitte mal das Salz? | Подаси мені сіль, будь ласка? | Передашь мне соль, пожалуйста?
+das Restaurant | Vor dem Restaurant warten schon viele Leute. | Перед рестораном уже чекає багато людей. | Перед рестораном уже ждёт много людей.
+das Restaurant | Wir gehen heute in ein kleines Restaurant. | Сьогодні ми йдемо в маленький ресторан. | Сегодня мы идём в маленький ресторан.
+das Glas | Vorsicht, die Gläser sind noch heiß! | Обережно, склянки ще гарячі! | Осторожно, стаканы ещё горячие!
+das Glas | Trinkst du ein Glas Wasser mit mir? | Вип'єш зі мною склянку води? | Выпьешь со мной стакан воды?
+der Müll | Kannst du bitte den Müll rausbringen? | Можеш винести сміття? | Можешь вынести мусор?
+der Müll | Im Müll liegt noch gutes Brot. | У смітті лежить іще добрий хліб. | В мусоре лежит ещё хороший хлеб.
+die Haustür | Vor der Haustür steht ein Paket. | Під вхідними дверима стоїть посилка. | У входной двери стоит посылка.
+die Haustür | Mach bitte die Haustür zu, es zieht. | Зачини вхідні двері, протяг. | Закрой входную дверь, сквозит.
+grüßen | Der neue Nachbar grüßt immer sehr freundlich. | Новий сусід завжди дуже привітно вітається. | Новый сосед всегда очень приветливо здоровается.
+grüßen | Ich soll dich von Anna grüßen. | Анна передає тобі вітання. | Анна передаёт тебе привет.
+schwimmen | Als Kind konnte ich nicht schwimmen. | У дитинстві плавати в мене не виходило. | В детстве плавать у меня не получалось.
+schwimmen | Wir sind bis zur Insel geschwommen. | Ми допливли до острова. | Мы доплыли до острова.
+der Kilometer | Bis zum Meer sind es noch fünf Kilometer. | До моря ще п'ять кілометрів. | До моря ещё пять километров.
+reisen | Mit dem Hund reist man langsamer. | Із собакою подорожують повільніше. | С собакой путешествуют медленнее.
+reisen | Im Sommer sind wir durch Polen gereist. | Улітку ми подорожували Польщею. | Летом мы путешествовали по Польше.
+das Einzelzimmer | Leider gibt es kein Einzelzimmer mehr. | На жаль, одномісних номерів уже немає. | К сожалению, одноместных номеров уже нет.
+das Doppelzimmer | Wir haben ein ruhiges Doppelzimmer gebucht. | Ми забронювали тихий двомісний номер. | Мы забронировали тихий двухместный номер.
+das Feuer | Am Feuer ist es schön warm. | Біля вогню дуже тепло. | У огня очень тепло.
+das Feuer | Papa hat im Garten ein kleines Feuer gemacht. | Тато розпалив у саду маленьке багаття. | Папа развёл в саду маленький костёр.
+glücklich | Mit dem alten Rad war er glücklicher. | Зі старим велосипедом він був щасливіший. | Со старым велосипедом он был счастливее.
+glücklich | Was für ein glücklicher Zufall! | Який щасливий збіг! | Какое счастливое совпадение!
+zufrieden | Der Chef ist mit dir sehr zufrieden. | Шеф дуже задоволений тобою. | Начальник очень доволен тобой.
+zufrieden | Zufriedene Kunden kommen gern wieder. | Задоволені клієнти охоче повертаються. | Довольные клиенты охотно возвращаются.
+lachen | Über diesen Witz habe ich lange gelacht. | Цей жарт довго мене смішив. | Эта шутка долго меня смешила.
+lachen | Warum lachst du denn so laut? | Чого ти так голосно смієшся? | Почему ты так громко смеёшься?
+die Liebe | Aus Liebe ist sie nach Bremen gezogen. | Через кохання вона переїхала до Бремена. | Из-за любви она переехала в Бремен.
+die Liebe | Er hat die Liebe seines Lebens gefunden. | Він знайшов кохання свого життя. | Он нашёл любовь своей жизни.
+der Moment | Warte bitte einen Moment, ich komme gleich. | Зачекай хвилинку, я зараз прийду. | Подожди минутку, я сейчас приду.
+der Moment | Im Moment habe ich keine Zeit. | Зараз у мене немає часу. | Сейчас у меня нет времени.
+die Haare | Mit kurzen Haaren siehst du jünger aus. | З коротким волоссям ти виглядаєш молодше. | С короткими волосами ты выглядишь моложе.
+das Gesicht | Das Kind hat Schokolade im Gesicht. | У дитини обличчя в шоколаді. | У ребёнка лицо в шоколаде.
+das Gesicht | Dieses Gesicht habe ich schon mal gesehen. | Це обличчя мені вже десь траплялося. | Это лицо мне уже где-то встречалось.
+nett | Danke, das ist ein nettes Angebot. | Дякую, це мила пропозиція. | Спасибо, это милое предложение.
+nett | Die Leute hier sind netter als in der Stadt. | Люди тут привітніші, ніж у місті. | Люди здесь приветливее, чем в городе.
+das Rezept | Für dieses Medikament brauchen Sie ein Rezept. | На ці ліки вам потрібен рецепт. | На это лекарство вам нужен рецепт.
+das Rezept | Mit dem Rezept gehen Sie in die Apotheke. | З рецептом ви йдете в аптеку. | С рецептом вы идёте в аптеку.
+überweisen | Ich habe das Geld gestern überwiesen. | Гроші переказано ще вчора. | Деньги переведены ещё вчера.
+überweisen | Können Sie die Miete bitte bis Freitag überweisen? | Можете переказати орендну плату до п'ятниці? | Можете перевести плату за квартиру до пятницы?
+bestätigen | Den Termin müssen Sie noch bestätigen. | Запис вам іще треба підтвердити. | Запись вам ещё надо подтвердить.
+bestätigen | Der Termin wurde per E-Mail bestätigt. | Запис підтвердили електронною поштою. | Запись подтвердили по электронной почте.
+die Stiefel | Bei Schnee trage ich warme Stiefel. | У сніг я ношу теплі чоботи. | В снег я ношу тёплые сапоги.
+die Mannschaft | Die andere Mannschaft war einfach schneller. | Інша команда була просто швидша. | Другая команда была просто быстрее.
+die Mannschaft | Er spielt seit Mai in der ersten Mannschaft. | З травня він грає в першій команді. | С мая он играет в первой команде.
+das Zeugnis | Mit diesem Zeugnis findest du sicher Arbeit. | З цим атестатом ти точно знайдеш роботу. | С этим аттестатом ты точно найдёшь работу.
+die Bestellung | Wo bleibt denn unsere Bestellung? | Де ж наше замовлення? | Где же наш заказ?
+die Bestellung | Zu Ihrer Bestellung bekommen Sie ein Geschenk. | До замовлення ви отримаєте подарунок. | К заказу вы получите подарок.
+liefern | Das Sofa wird erst im März geliefert. | Диван привезуть аж у березні. | Диван привезут только в марте.
+liefern | Können Sie auch am Abend liefern? | Можете привезти й увечері? | Можете привезти и вечером?
+die Portion | Für Kinder gibt es kleine Portionen. | Для дітей є маленькі порції. | Для детей есть маленькие порции.
+die Portion | Ich schaffe die große Portion nicht. | Я не подужаю велику порцію. | Я не осилю большую порцию.
+der Teller | Stell die Teller schon mal auf den Tisch. | Постав уже тарілки на стіл. | Поставь уже тарелки на стол.
+der Teller | Auf jedem Teller liegt ein Stück Kuchen. | На кожній тарілці лежить шматок пирога. | На каждой тарелке лежит кусок пирога.
+aufrufen | Gleich wird Ihre Nummer aufgerufen. | Зараз викличуть ваш номер. | Сейчас вызовут ваш номер.
+genau | Er macht immer sehr genaue Pläne. | Він завжди складає дуже точні плани. | Он всегда составляет очень точные планы.
+genau | Diese Uhr geht genauer als meine. | Цей годинник іде точніше, ніж мій. | Эти часы идут точнее моих.
+deutlich | Sprich bitte etwas deutlicher! | Говори трохи чіткіше, будь ласка! | Говори немного чётче, пожалуйста!
+die Werkstatt | Unser Auto ist seit Montag in der Werkstatt. | Наша машина з понеділка в майстерні. | Наша машина с понедельника в мастерской.
+die Werkstatt | Bring das Rad doch in die Werkstatt! | Віднеси велосипед у майстерню! | Отнеси велосипед в мастерскую!
+der Schlauch | Ich muss den Schlauch wechseln. | Мені треба замінити камеру. | Мне надо заменить камеру.
+auspacken | Am Abend dürfen die Kinder die Geschenke auspacken. | Увечері дітям можна розпакувати подарунки. | Вечером детям можно распаковать подарки.
+auspacken | Packst du bitte die Tüte aus? | Розпакуєш пакет, будь ласка? | Распакуешь пакет, пожалуйста?
+der Helfer | Ohne die vielen Helfer geht das Fest nicht. | Без багатьох помічників свято не відбудеться. | Без множества помощников праздник не состоится.
+zerbrechlich | In der Kiste sind zerbrechliche Sachen. | У ящику крихкі речі. | В ящике хрупкие вещи.
+die Verwandten | Zu Weihnachten kommen die Verwandten aus Köln. | На Різдво приїдуть родичі з Кельна. | На Рождество приедут родственники из Кёльна.
+rechts | Rechts sehen Sie das alte Rathaus. | Праворуч ви бачите стару ратушу. | Справа вы видите старую ратушу.
+scheinen | Gestern hat den ganzen Tag die Sonne geschienen. | Учора цілий день світило сонце. | Вчера весь день светило солнце.
