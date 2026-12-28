@@ -3295,6 +3295,17 @@
 "s": "lesson"
 }
 ],
+"enttäuschung": [
+{
+"w": "die Enttäuschung",
+"t": [
+"разоч",
+"розча"
+],
+"i": "img/lx/de83_U16_B1_2026-12-28/enttaeuschung.webp",
+"s": "lesson"
+}
+],
 "erdgeschoss": [
 {
 "w": "das Erdgeschoss",
@@ -6875,6 +6886,14 @@
 ],
 "i": "img/lx/de91_U13_B1_2026-12-17/kompromiss.webp",
 "s": "lesson"
+},
+{
+"w": "der Kompromiss",
+"t": [
+"компр"
+],
+"i": "img/lx/de83_U16_B1_2026-12-28/kompromiss.webp",
+"s": "lesson"
 }
 ],
 "konkurrenz": [
@@ -10430,6 +10449,22 @@
 "s": "gemini"
 }
 ],
+"single": [
+{
+"w": "der Single",
+"t": [
+"без",
+"вільн",
+"людин",
+"неодр",
+"пары",
+"холос",
+"челов"
+],
+"i": "img/lx/de83_U16_B1_2026-12-28/single.webp",
+"s": "lesson"
+}
+],
 "sinken": [
 {
 "w": "sinken",
@@ -12730,6 +12765,16 @@
 ],
 "i": "img/T003/a_verstaendlich.webp",
 "s": "chalk"
+}
+],
+"versöhnen": [
+{
+"w": "sich versöhnen",
+"t": [
+"мирит"
+],
+"i": "img/lx/de83_U16_B1_2026-12-28/sich_versoehnen.webp",
+"s": "lesson"
 }
 ],
 "vertrag": [

@@ -315,5 +315,16 @@
    "uk": "ревнивий",
    "ru": "ревнивый"
   }
- ]
+ ],
+ "read": {
+  "t": "Der falsche Strauß",
+  "a": 0,
+  "v": 1
+ },
+ "talk": {
+  "t": "Bastian braucht Rat",
+  "a": 0,
+  "v": 1
+ },
+ "hw": "https://sprichdeutsch2027.github.io/homework/de83_U16_B1_2026-12-28.html"
 }
