@@ -11,7 +11,12 @@ concurrency:
   group: voice-fix-${{ github.run_id }}
   cancel-in-progress: false
 jobs:
+  later:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 20000      # своя очередь: сначала дописываются прежние
   plan:
+    needs: later
     runs-on: ubuntu-latest
     outputs:
       jobs: ${{ steps.p.outputs.jobs }}

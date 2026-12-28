@@ -1,3 +1,2 @@
-# 28.12: примеры B2 к новым картинкам (tools/welt/ex_b2.txt)
-de 2 jall
-# без повторов очереди sinn
+# 28.12: вторые разговоры жителей станций (tools/welt/bahn_szenen2.txt)
+de 3 jall
