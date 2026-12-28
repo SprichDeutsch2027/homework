@@ -44,3 +44,102 @@ y11 | f | Gehen Sie zurück zur Kirche. | Поверніться до церкв
 p2 | m | Vielen Dank! | Дуже дякую! | Большое спасибо!
 p3 | m | Hier ist leider kein Taxi. | Тут, на жаль, немає таксі. | Здесь, к сожалению, нет такси.
 p4 | m | Ah, da steht es ja! Danke schön! | А, ось воно стоїть! Щиро дякую! | А, вот оно стоит! Спасибо большое!
+# 28.12: «не понял» — ученик переспрашивает; та же мысль коротко (код~1, код~2)
+zw | f | Wie bitte? | Перепрошую? | Простите?
+zl | f | Langsamer, bitte! | Повільніше, будь ласка! | Помедленнее, пожалуйста!
+qf | f | Natürlich! | Звісно! | Конечно!
+qm | m | Natürlich! | Звісно! | Конечно!
+r2~1 | f | Es ist dunkel. | Темно. | Темно.
+r2~2 | f | Bitte mach die Lampe an. | Будь ласка, увімкни лампу. | Пожалуйста, включи лампу.
+r4~1 | f | Mir ist kalt. | Мені холодно. | Мне холодно.
+r4~2 | f | Bitte mach das Fenster zu. | Будь ласка, зачини вікно. | Пожалуйста, закрой окно.
+r6~1 | f | Nimm den Topf. | Візьми каструлю. | Возьми кастрюлю.
+r6~2 | f | Stell ihn auf den Herd. | Постав її на плиту. | Поставь её на плиту.
+r7~1 | f | Nimm den Käse. | Візьми сир. | Возьми сыр.
+r7~2 | f | Leg ihn in den Kühlschrank. | Поклади його в холодильник. | Положи его в холодильник.
+r8~1 | f | Nimm den Teller. | Візьми тарілку. | Возьми тарелку.
+r8~2 | f | Stell ihn auf den Tisch. | Постав її на стіл. | Поставь её на стол.
+r9~1 | f | Nimm das Kissen. | Візьми подушку. | Возьми подушку.
+r9~2 | f | Leg es auf das Sofa. | Поклади її на диван. | Положи её на диван.
+r10~1 | f | Schau unter den Tisch. | Подивися під стіл. | Посмотри под стол.
+r10~2 | f | Dort liegt das Buch. | Там лежить книжка. | Там лежит книга.
+b1~1 | m | Hier, bitte. Nehmen Sie Platz. | Ось тут, прошу. Сідайте. | Вот здесь, пожалуйста. Садитесь.
+b2~1 | m | Das ist die Speisekarte. | Це меню. | Это меню.
+b2~2 | m | Was möchten Sie essen? | Що ви хочете з'їсти? | Что вы хотите съесть?
+b6~1 | m | War das Essen gut? | Страва була смачна? | Еда была вкусная?
+b7~1 | m | Acht Euro, bitte. | Вісім євро, будь ласка. | Восемь евро, пожалуйста.
+o1~1 | m | Ich koche Suppe. | Я варю суп. | Я варю суп.
+o1~2 | m | Aber ich habe keine Zwiebeln. | Але в мене немає цибулі. | Но у меня нет лука.
+o2~1 | m | Geh bitte zum Markt. | Піди, будь ласка, на ринок. | Сходи, пожалуйста, на рынок.
+o2~2 | m | Ich brauche Zwiebeln und Karotten. | Мені потрібні цибуля й морква. | Мне нужны лук и морковь.
+o3~1 | m | Zuerst gehst du zum Weihnachtsbaum. | Спочатку йдеш до ялинки. | Сначала идёшь к ёлке.
+o3~2 | m | Dann siehst du die Kirche. Dort ist der Markt. | Потім побачиш церкву. Там ринок. | Потом увидишь церковь. Там рынок.
+v1~1 | f | Was möchten Sie kaufen? | Що ви хочете купити? | Что вы хотите купить?
+v2~1 | f | Dort sind die Kisten. | Там ящики. | Там ящики.
+v2~2 | f | Nehmen Sie, was Sie brauchen. | Беріть, що вам потрібно. | Берите, что вам нужно.
+v4~1 | f | Ist das alles? | Це все? | Это всё?
+v5~1 | f | Drei Euro fünfzig, bitte. | Три євро п'ятдесят, будь ласка. | Три евро пятьдесят, пожалуйста.
+p1~1 | m | Ich brauche ein Taxi. | Мені потрібне таксі. | Мне нужно такси.
+p1~2 | m | Wo finde ich eins? | Де його знайти? | Где его найти?
+# 28.12: вторая встреча — жители помнят ученика и просят о другом
+l1 | f | Da bist du ja wieder! Komm rein! | О, ти знову тут! Заходь! | О, ты снова здесь! Заходи!
+l2 | f | Puh, mir ist warm. Mach bitte das Fenster auf. | Ух, мені жарко. Відчини, будь ласка, вікно. | Ух, мне жарко. Открой, пожалуйста, окно.
+l2~1 | f | Mir ist warm. | Мені жарко. | Мне жарко.
+l2~2 | f | Bitte mach das Fenster auf. | Будь ласка, відчини вікно. | Пожалуйста, открой окно.
+l3 | f | Es ist hell genug. Mach die Lampe wieder aus. | Уже досить світло. Вимкни лампу. | Уже достаточно светло. Выключи лампу.
+l3~1 | f | Wir brauchen kein Licht. | Нам не потрібне світло. | Нам не нужен свет.
+l3~2 | f | Bitte mach die Lampe aus. | Будь ласка, вимкни лампу. | Пожалуйста, выключи лампу.
+l4 | f | Die Suppe ist fertig. Stell den Topf auf den Tisch. | Суп готовий. Постав каструлю на стіл. | Суп готов. Поставь кастрюлю на стол.
+l5 | f | Leg das Buch auf das Sofa, da lese ich später. | Поклади книжку на диван, я там потім почитаю. | Положи книгу на диван, я там потом почитаю.
+l5~1 | f | Nimm das Buch. | Візьми книжку. | Возьми книгу.
+l6 | f | Mein Sessel ist so hart. Leg bitte das Kissen darauf. | Моє крісло таке тверде. Поклади на нього, будь ласка, подушку. | Моё кресло такое жёсткое. Положи на него, пожалуйста, подушку.
+l6~1 | f | Nimm das Kissen. | Візьми подушку. | Возьми подушку.
+l6~2 | f | Leg es auf den Sessel. | Поклади її на крісло. | Положи её на кресло.
+l7 | f | Ich brauche noch den Käse. Bringst du ihn mir? | Мені ще потрібен сир. Принесеш мені його? | Мне ещё нужен сыр. Принесёшь мне его?
+l7~1 | f | Wo ist der Käse? | Де сир? | Где сыр?
+l7~2 | f | Bring ihn mir, bitte. | Принеси мені його, будь ласка. | Принеси мне его, пожалуйста.
+l8 | f | Perfekt! Mit dir geht alles schneller. | Чудово! З тобою все йде швидше. | Отлично! С тобой всё идёт быстрее.
+c1 | m | Schön, Sie wiederzusehen! Ihr Tisch ist frei. | Радий бачити вас знову! Ваш столик вільний. | Рад видеть вас снова! Ваш столик свободен.
+c2s | m | Letztes Mal hatten Sie die Suppe. Nehmen Sie die wieder? | Минулого разу ви брали суп. Візьмете його знову? | В прошлый раз вы брали суп. Возьмёте его снова?
+c2b | m | Letztes Mal hatten Sie den Burger. Nehmen Sie den wieder? | Минулого разу ви брали бургер. Візьмете його знову? | В прошлый раз вы брали бургер. Возьмёте его снова?
+c2s~1 | m | Möchten Sie wieder eine Suppe? | Хочете знову суп? | Хотите снова суп?
+c2b~1 | m | Möchten Sie wieder einen Burger? | Хочете знову бургер? | Хотите снова бургер?
+d1 | f | Ja, gern. Die war so gut! | Так, залюбки. Він був такий смачний! | Да, с удовольствием. Он был такой вкусный!
+d2 | f | Nein, heute lieber einen Burger. | Ні, сьогодні краще бургер. | Нет, сегодня лучше бургер.
+d3 | f | Ja, gern. Der war so gut! | Так, залюбки. Він був такий смачний! | Да, с удовольствием. Он был такой вкусный!
+d4 | f | Nein, heute lieber eine Suppe. | Ні, сьогодні краще суп. | Нет, сегодня лучше суп.
+c3 | m | Möchten Sie noch einen Nachtisch? | Бажаєте ще десерт? | Желаете ещё десерт?
+c3~1 | m | Vielleicht noch etwas Süßes? | Може, ще щось солодке? | Может, ещё что-то сладкое?
+d5 | f | Nein danke, ich bin satt. | Ні, дякую, я вже не хочу їсти. | Нет, спасибо, я больше не хочу есть.
+c4 | m | Zahlen Sie bar oder mit Karte? | Ви платите готівкою чи карткою? | Вы платите наличными или картой?
+c4~1 | m | Bar oder mit Karte? | Готівкою чи карткою? | Наличными или картой?
+d6 | f | Mit Karte, bitte. | Карткою, будь ласка. | Картой, пожалуйста.
+c5 | m | Danke! Bis zum nächsten Mal! | Дякую! До наступного разу! | Спасибо! До следующего раза!
+k1 | m | Hallo! Die Suppe war super, danke noch mal. | Привіт! Суп вийшов супер, ще раз дякую. | Привет! Суп получился супер, ещё раз спасибо.
+k2 | m | Heute mache ich Auflauf. Bringst du mir Kartoffeln und Käse? | Сьогодні я роблю запіканку. Принесеш мені картоплю й сир? | Сегодня я делаю запеканку. Принесёшь мне картошку и сыр?
+k2~1 | m | Ich mache Auflauf. | Я роблю запіканку. | Я делаю запеканку.
+k2~2 | m | Ich brauche Kartoffeln und Käse. | Мені потрібні картопля й сир. | Мне нужны картошка и сыр.
+e1 | f | Klar, mache ich! | Звісно, зроблю! | Конечно, сделаю!
+x1 | f | Ach, Sie sind es! Was brauchen Sie heute? | О, це ви! Що вам потрібно сьогодні? | О, это вы! Что вам нужно сегодня?
+x1~1 | f | Was möchten Sie heute? | Що ви хочете сьогодні? | Что вы хотите сегодня?
+e2 | f | Heute brauche ich Kartoffeln und Käse. | Сьогодні мені потрібні картопля й сир. | Сегодня мне нужны картошка и сыр.
+x2 | f | Darf es sonst noch etwas sein? | Може, ще щось? | Может, ещё что-нибудь?
+e3 | f | Nein, das war's für heute. | Ні, на сьогодні все. | Нет, на сегодня всё.
+x3 | f | Das macht zusammen sechs Euro zwanzig. | Разом шість євро двадцять. | Вместе шесть евро двадцать.
+x3~1 | f | Sechs Euro zwanzig, bitte. | Шість євро двадцять, будь ласка. | Шесть евро двадцать, пожалуйста.
+e4 | f | Hier sind sieben Euro. Der Rest ist für Sie. | Ось сім євро. Решта вам. | Вот семь евро. Сдача вам.
+k4 | m | Perfekt! Der Auflauf reicht für uns beide. | Чудово! Запіканки вистачить на нас двох. | Отлично! Запеканки хватит на нас двоих.
+t1 | m | Ah, Sie kenne ich doch! Das mit dem Taxi hat super geklappt. | О, я ж вас знаю! З таксі все чудово вийшло. | О, я же вас знаю! С такси всё отлично получилось.
+t2 | m | Jetzt suche ich den Weihnachtsmarkt. Wie komme ich dahin? | Тепер я шукаю різдвяний ярмарок. Як мені туди дійти? | Теперь я ищу рождественскую ярмарку. Как мне туда дойти?
+t2~1 | m | Wo ist der Weihnachtsmarkt? | Де різдвяний ярмарок? | Где рождественская ярмарка?
+h1 | f | Am Weihnachtsbaum vorbei und dann bis zur Kirche. | Повз ялинку, а потім до церкви. | Мимо ёлки, а потом до церкви.
+t3 | m | Hier ist leider kein Markt. | Тут, на жаль, немає ярмарку. | Здесь, к сожалению, нет ярмарки.
+t4 | m | Da ist er ja! Es riecht nach Waffeln! | Ось він! Пахне вафлями! | Вот она! Пахнет вафлями!
+# итоги действий второй встречи
+= | f | Das Fenster ist offen. | Вікно відчинене. | Окно открыто.
+= | f | Die Lampe ist aus. | Лампа вимкнена. | Лампа выключена.
+= | f | Der Topf steht auf dem Tisch. | Каструля стоїть на столі. | Кастрюля стоит на столе.
+= | f | Das Buch liegt auf dem Sofa. | Книжка лежить на дивані. | Книга лежит на диване.
+= | f | Das Kissen liegt auf dem Sessel. | Подушка лежить на кріслі. | Подушка лежит на кресле.
+= | f | Ich habe die Kartoffeln. | Картопля в мене. | Картошка у меня.
+= | f | Ich habe den Käse. | Сир у мене. | Сыр у меня.

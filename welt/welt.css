@@ -44,3 +44,5 @@ body:not(.play) #arr,body:not(.play) #lab{visibility:hidden}
 .bn{display:block;width:100%;height:128px;object-fit:cover;object-position:50% 72%;border-radius:18px;margin:0 0 12px}#end .bn{height:120px;margin:-8px 0 14px}
 #ubahn .re button{background:linear-gradient(rgba(16,20,56,.05),rgba(16,20,56,.72)),var(--b) 50% 74%/cover;color:#fff;min-height:112px;align-content:space-between;text-shadow:0 1px 6px rgba(10,14,50,.7)}#ubahn .re button em{color:#fff}
 #card>div{min-width:0;overflow-wrap:anywhere}
+.wb{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.wb button{min-height:44px;padding:0 14px;border-radius:14px;border:0;background:#FFF1D6;color:#7A3E06;font:600 15px/1 Onest,sans-serif;cursor:pointer}.wb button:hover{background:#FFE6B8}.wb button:focus-visible{outline:3px solid #2F6FB5}.wb.off{opacity:.45;pointer-events:none}
+.sm{display:flex;flex-wrap:wrap;gap:6px 8px;margin:8px 0 0;font-weight:600;font-size:17px;line-height:1.25}.sm span{background:#EEF2FF;border-radius:12px;padding:7px 11px}.sm small{display:block;font-weight:500;font-size:14px;color:#4A5270}
