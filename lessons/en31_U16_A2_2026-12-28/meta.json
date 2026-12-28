@@ -1,0 +1,319 @@
+{
+ "slug": "en31_U16_A2_2026-12-28",
+ "date": "2026-12-28",
+ "date_h": "28.12.2026",
+ "id": "en31_U16",
+ "level": "A2",
+ "title": "Phone Calls & Texts · lesson 16",
+ "stufe": "A2",
+ "lang": "ru",
+ "sex": "f",
+ "part1": true,
+ "part2": true,
+ "part3": true,
+ "words": [
+  {
+   "w": "a cell phone",
+   "f": "/ˈsɛl foʊn/ (cell phones)",
+   "tr": "сотовый телефон",
+   "ex": "My cell phone is in my bag.",
+   "ext": "Мой телефон в сумке.",
+   "k": "c"
+  },
+  {
+   "w": "ring",
+   "f": "/rɪŋ/ (ring – rang – rung; a ring)",
+   "tr": "звонить (о телефоне)",
+   "ex": "The phone rings every morning.",
+   "ext": "Телефон звонит каждое утро.",
+   "k": "c"
+  },
+  {
+   "w": "pick up",
+   "f": "/pɪk ʌp/ (picked up; pick it up)",
+   "tr": "взять трубку, ответить",
+   "ex": "She never picks up at work.",
+   "ext": "На работе она никогда не берёт трубку.",
+   "k": "c"
+  },
+  {
+   "w": "hang up",
+   "f": "/hæŋ ʌp/ (hang – hung – hung)",
+   "tr": "положить трубку",
+   "ex": "Please don't hang up!",
+   "ext": "Пожалуйста, не кладите трубку!",
+   "k": "c"
+  },
+  {
+   "w": "a missed call",
+   "f": "/mɪst kɔl/ (missed calls; miss → missed)",
+   "tr": "пропущенный звонок",
+   "ex": "I have a missed call from the school.",
+   "ext": "У меня пропущенный звонок из школы.",
+   "k": "c"
+  },
+  {
+   "w": "leave a message",
+   "f": "/liv ə ˈmɛsɪdʒ/ (leave – left – left; a message → a messenger)",
+   "tr": "оставить сообщение",
+   "ex": "You can leave a message for the teacher.",
+   "ext": "Можешь оставить сообщение для учителя.",
+   "k": "c"
+  },
+  {
+   "w": "Hold on",
+   "f": "/hoʊld ɑn/ (hold – held – held)",
+   "tr": "подожди минутку, не клади трубку",
+   "ex": "Hold on, I need a pen.",
+   "ext": "Подожди минутку, мне нужна ручка.",
+   "k": "c"
+  },
+  {
+   "w": "Speak up",
+   "f": "/spik ʌp/ (speak – spoke – spoken)",
+   "tr": "говори громче",
+   "ex": "Speak up! Grandpa can't hear you.",
+   "ext": "Говори громче! Дедушка тебя не слышит.",
+   "k": "c"
+  },
+  {
+   "w": "the wrong number",
+   "f": "/ðə rɔŋ ˈnʌmbər/ (wrong numbers)",
+   "tr": "не тот номер",
+   "ex": "Sorry, you have the wrong number.",
+   "ext": "Извините, вы ошиблись номером.",
+   "k": "c"
+  },
+  {
+   "w": "a battery",
+   "f": "/ˈbætəri/ (batteries)",
+   "tr": "аккумулятор, батарея",
+   "ex": "This battery is very old.",
+   "ext": "Этот аккумулятор очень старый.",
+   "k": "c"
+  },
+  {
+   "w": "a conversation",
+   "f": "/ˌkɑnvərˈseɪʃən/ (conversations)",
+   "tr": "разговор",
+   "ex": "It was a short conversation.",
+   "ext": "Это был короткий разговор.",
+   "k": "c"
+  },
+  {
+   "w": "Who's calling?",
+   "f": "/huz ˈkɔlɪŋ/ (фраза; call → a caller)",
+   "tr": "Кто звонит?",
+   "ex": "Good morning! Who's calling, please?",
+   "ext": "Доброе утро! Скажите, пожалуйста, кто звонит?",
+   "k": "c"
+  },
+  {
+   "w": "Can I speak to …?",
+   "f": "/kæn aɪ spik tə/ (фраза)",
+   "tr": "Можно поговорить с …?",
+   "ex": "Can I speak to Dr. Lee?",
+   "ext": "Можно поговорить с доктором Ли?",
+   "k": "c"
+  },
+  {
+   "w": "send a text",
+   "f": "/sɛnd ə tɛkst/ (send – sent – sent; a text → texting)",
+   "tr": "отправить сообщение",
+   "ex": "He sends a text every night.",
+   "ext": "Он отправляет сообщение каждый вечер.",
+   "k": "c"
+  },
+  {
+   "w": "call back",
+   "f": "/kɔl bæk/ (called; call me back)",
+   "tr": "перезвонить",
+   "ex": "I called back, but nobody was there.",
+   "ext": "Я перезвонила, но там никого не было.",
+   "k": "c"
+  },
+  {
+   "w": "on the phone",
+   "f": "/ɑn ðə foʊn/",
+   "tr": "по телефону (разговаривать)",
+   "ex": "Mom is on the phone.",
+   "ext": "Мама разговаривает по телефону.",
+   "k": "s"
+  },
+  {
+   "w": "signal",
+   "f": "/ˈsɪgnəl/",
+   "tr": "сигнал, связь",
+   "ex": "The signal is bad in the elevator.",
+   "ext": "В лифте плохая связь.",
+   "k": "s"
+  },
+  {
+   "w": "get cut off",
+   "f": "/gɛt kʌt ɔf/ (got; We got cut off)",
+   "tr": "прервалось (о звонке)",
+   "ex": "We got cut off in the subway.",
+   "ext": "В метро у нас прервалась связь.",
+   "k": "s"
+  },
+  {
+   "w": "You're breaking up",
+   "f": "/jʊr ˈbreɪkɪŋ ʌp/ (фраза)",
+   "tr": "тебя плохо слышно, связь прерывается",
+   "ex": "Sorry, you're breaking up.",
+   "ext": "Извини, тебя плохо слышно.",
+   "k": "s"
+  },
+  {
+   "w": "on mute",
+   "f": "/ɑn mjut/",
+   "tr": "с выключенным микрофоном",
+   "ex": "You're on mute!",
+   "ext": "У тебя выключен микрофон!",
+   "k": "s"
+  },
+  {
+   "w": "keep in touch",
+   "f": "/kip ɪn tʌtʃ/ (keep – kept – kept)",
+   "tr": "оставаться на связи",
+   "ex": "We keep in touch by text.",
+   "ext": "Мы общаемся по переписке.",
+   "k": "s"
+  },
+  {
+   "w": "loud",
+   "f": "/laʊd/ (louder; loud → loudly)",
+   "tr": "громкий, шумно",
+   "ex": "The music is too loud.",
+   "ext": "Музыка слишком громкая.",
+   "k": "s"
+  },
+  {
+   "w": "a voice",
+   "f": "/vɔɪs/ (voices)",
+   "tr": "голос",
+   "ex": "She has a nice voice.",
+   "ext": "У неё приятный голос.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 3,
+ "words2": [
+  {
+   "w": "a cell phone",
+   "uk": "мобільний телефон",
+   "ru": "сотовый телефон"
+  },
+  {
+   "w": "ring",
+   "uk": "дзвонити (про телефон)",
+   "ru": "звонить (о телефоне)"
+  },
+  {
+   "w": "pick up",
+   "uk": "взяти слухавку, відповісти",
+   "ru": "взять трубку, ответить"
+  },
+  {
+   "w": "hang up",
+   "uk": "покласти слухавку",
+   "ru": "положить трубку"
+  },
+  {
+   "w": "a missed call",
+   "uk": "пропущений дзвінок",
+   "ru": "пропущенный звонок"
+  },
+  {
+   "w": "leave a message",
+   "uk": "залишити повідомлення",
+   "ru": "оставить сообщение"
+  },
+  {
+   "w": "Hold on",
+   "uk": "зачекай хвилинку, не клади слухавку",
+   "ru": "подожди минутку, не клади трубку"
+  },
+  {
+   "w": "Speak up",
+   "uk": "говори голосніше",
+   "ru": "говори громче"
+  },
+  {
+   "w": "the wrong number",
+   "uk": "не той номер",
+   "ru": "не тот номер"
+  },
+  {
+   "w": "a battery",
+   "uk": "акумулятор, батарея",
+   "ru": "аккумулятор, батарея"
+  },
+  {
+   "w": "a conversation",
+   "uk": "розмова",
+   "ru": "разговор"
+  },
+  {
+   "w": "Who's calling?",
+   "uk": "Хто телефонує?",
+   "ru": "Кто звонит?"
+  },
+  {
+   "w": "Can I speak to …?",
+   "uk": "Чи можу я поговорити з …?",
+   "ru": "Можно поговорить с …?"
+  },
+  {
+   "w": "send a text",
+   "uk": "надіслати повідомлення",
+   "ru": "отправить сообщение"
+  },
+  {
+   "w": "call back",
+   "uk": "передзвонити",
+   "ru": "перезвонить"
+  },
+  {
+   "w": "on the phone",
+   "uk": "(розмовляти) по телефону",
+   "ru": "по телефону (разговаривать)"
+  },
+  {
+   "w": "signal",
+   "uk": "сигнал, зв'язок",
+   "ru": "сигнал, связь"
+  },
+  {
+   "w": "get cut off",
+   "uk": "перервалося (про дзвінок)",
+   "ru": "прервалось (о звонке)"
+  },
+  {
+   "w": "You're breaking up",
+   "uk": "тебе погано чути, зв'язок переривається",
+   "ru": "тебя плохо слышно, связь прерывается"
+  },
+  {
+   "w": "on mute",
+   "uk": "з вимкненим мікрофоном",
+   "ru": "с выключенным микрофоном"
+  },
+  {
+   "w": "keep in touch",
+   "uk": "підтримувати зв'язок",
+   "ru": "оставаться на связи"
+  },
+  {
+   "w": "loud",
+   "uk": "гучний, голосно",
+   "ru": "громкий, шумно"
+  },
+  {
+   "w": "a voice",
+   "uk": "голос",
+   "ru": "голос"
+  }
+ ]
+}
