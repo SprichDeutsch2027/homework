@@ -8,7 +8,7 @@ A = {l.strip()[len("words/audio/de/"):-4] for l in open(sys.argv[1]) if l.starts
 v5 = set(json.load(open("words/audio/de/v5.json"))) | {"ex/" + h for h in ()}; ix = json.load(open("words/audio/de/index.json")); EX = {"ex/" + h for h in json.load(open("words/audio/de/ex.json"))}
 AE = A | EX; ART = re.compile(r"^(der|die|das)\s+", re.I); clean = lambda s: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s or "")).strip()
 def said(w):   # запись слова: сама, без артикля — тоже годится
-    k = vkey(w); b = ART.sub("", k); return ("ex/" + cyrb53(k)) in AE or ("lex/" + cyrb53(k)) in A or k in ix or b != k and (b in ix or ("lex/" + cyrb53(b)) in A)
+    k = vkey(w.replace(" (Pl.)", "")); b = ART.sub("", k); return ("ex/" + cyrb53(k)) in AE or ("lex/" + cyrb53(k)) in A or k in ix or b != k and (b in ix or ("lex/" + cyrb53(b)) in A)
 heard = lambda s: ("ex/" + cyrb53(vkey(s))) in v5 or vkey(s) in ix
 BAD = {clean(l.split("|")[-1].split("\t")[0]) for l in open("tools/ex/bad.txt")} if os.path.exists("tools/ex/bad.txt") else set()
 UK = json.load(open("tools/welt/ex_uk.json")) if os.path.exists("tools/welt/ex_uk.json") else {}; NOUK = {}
@@ -73,7 +73,7 @@ rk = lambda w: LV.get(PL.get(w.lower(), "C1"), 5) if PL.get(w.lower()) != "C2" e
 WANT = {}      # слова B2–C1, которым нужна запись: очередь озвучки
 import subprocess
 BK = json.load(open("words/data/bank.json"))["de"]; IM = set(subprocess.check_output(["git", "ls-files", "words/img"], text=True).split("\n")) | set(glob.glob("words/img/bank/de/*"))      # рисунки могут быть не выгружены на диск
-sys.path.insert(0, "tools"); import pic_bank as PB
+sys.path.insert(0, "tools"); import pic_bank as PB; sys.path.insert(0, "tools/welt"); import kompo
 def pic(w, u, r):     # картинка базы — только если совпало значение (начало перевода)
     k = ART.sub("", w).lower()
     for o in BK.get(k, []) + BK.get(w.lower(), []) + BK.get(PB.key(w), []):      # ключ базы — без sich и артикля
@@ -93,17 +93,18 @@ def S2(i, out):
         if heard(c): x[3:8] = [c, a, n, su, sr]
         elif u or pc and pc != "~": x[3:8] = [x[0], 0, len(x[0]), x[1], x[2]]      # прежний пример — про другое значение
         if pc and pc != "!": x[10] = "" if pc in "-~" else pc
-I = []; need = Counter(); C = Counter(); os.makedirs("welt/t", exist_ok=True)
+I = []; ALLW = set(); need = Counter(); C = Counter(); os.makedirs("welt/t", exist_ok=True)
 for p in sorted(glob.glob("words/data/topics/T*.json")):
-    t = json.load(open(p)); W = []; US = set(); order = []; cs = (t.get("sets") or {}).get("course") or {}
+    t = json.load(open(p)); W = []; SOLO = []; US = set(); order = []; cs = (t.get("sets") or {}).get("course") or {}
     pri = {n: i for i, n in enumerate((cs.get("core") or []) + (cs.get("chest") or []))}
     for i, w in enumerate(t["words"]):
         for q in ("ex", "me"):
             x = w.get(q)
             if isinstance(x, dict) and "<u>" in (x.get("de") or ""):
                 m = re.search(r"<u>(.*?)</u>", x["de"]); s = clean(x["de"]); a = s.find(clean(m[1]));  a >= 0 and x["de"].count("<u>") == 1 and add(w["w"], x["de"], a, len(clean(m[1])), x.get("uk"), x.get("ru"), -1)
-        tr, ps = TR.get("=" + w["w"]) or TR.get("k" + kk(w["w"])) or ({}, None); u, r = SI.get((t["id"], w["w"])) or UM.get(w["w"]) or (tr.get("uk") and tr.get("ru") and (tr["uk"], tr["ru"])) or SW.get(w["w"]) or (None, None); H = t["level"] in ("B2", "C1") and rk(w["w"]) >= 4 and "(Pl.)" not in w["w"]
+        tr, ps = TR.get("=" + w["w"]) or TR.get("k" + kk(w["w"])) or ({}, None); u, r = SI.get((t["id"], w["w"])) or UM.get(w["w"]) or (tr.get("uk") and tr.get("ru") and (tr["uk"], tr["ru"])) or SW.get(w["w"]) or (None, None); H = t["level"] in ("B2", "C1") and rk(w["w"]) >= 4 
         if not (u and r) or u == "-": continue
+        if said(w["w"]) and len(w["w"]) <= 40: kd = w.get("pos") or ps; SOLO.append([pri.get(w["n"], 99 + i), [w["w"], G2(u).split(";")[0].strip(), G2(r).split(";")[0].strip(), w["w"], 0, len(w["w"]), G2(u).split(";")[0].strip(), G2(r).split(";")[0].strip(), ("p" if " " in ART.sub("", re.sub(r"^sich ", "", w["w"])) else {"phr": "p", "adj": "a", "adv": "a"}.get(kd or ("n" if ART.match(w["w"]) else "v" if re.search(r"(en|ern|eln)$", w["w"]) and w["w"][0].islower() else "a"), (kd or "n")[0])), PL.get(w["w"].lower(), "")]])
         L = {**E.get(w["w"].lower(), {}), **E.get((w.get("k") or "").lower(), {})}; ok = [(q, abs(len(s.split()) - 6), s, a, n, U, R_) for s, (a, n, U, R_, q) in L.items() if heard(s) and not any(z[0] == w["w"] and s.startswith(z[1]) for z in WEG) and 3 <= len(s.split()) <= 11 and "{" not in U + R_ and n > 1 and s.count(s[a:a + n]) == 1 and (a < 2 or s[a - 1] in "„»«" or s[a - 2] in ".!?:–" or " " in ART.sub("", w["w"]) or s[a].isupper() == ART.sub("", w["w"])[0].isupper())]
         if not said(w["w"]): need["слово"] += 1; 
         if H and not said(w["w"]) and u and r: WANT.setdefault(t["id"], []).append(w["w"])
@@ -117,8 +118,17 @@ for p in sorted(glob.glob("words/data/topics/T*.json")):
     t["id"] in SHOW and print(t["id"], t["name"], len(W), [(o[1], o[3]) for o in sorted(order, key=lambda o: o[0])][:26]); W.sort(key=lambda x: (x[1], x[0])); t["level"] in ("B2", "C1") and W.sort(key=lambda x: (0 if rk(x[2][0]) >= 4 else 1 if rk(x[2][0]) == 3 else 2 if rk(x[2][0]) == 2 else 3, x[1], x[0])); GW = [x for x in W if x[3]]; L = [x[2] for x in GW] + [x[2] for x in W if not x[3]][:max(0, 8 - len(GW))]; t["level"] in ("B2", "C1") and (L := [x for x in L if rk(x[0]) >= 3] + [x for x in L if rk(x[0]) < 3][:max(2, 8 - sum(rk(x[0]) >= 3 for x in L))]); ph = [x for x in L if x[8] == "p"][:4]; seen = set(); out = []
     for x in L[:14 - len(ph)] + ph + L:      # одно предложение — одно слово: два слова с одной фразой рядом не ставим
         if x[0] not in seen and len(out) < 14 and x[3] not in {y[3] for y in out}: seen.add(x[0]); out.append(x); UG[x[3]] += 1; x[6] or NOUK.update({x[3]: x[7]})
-    PC = [x.append(pic(x[0], x[1], x[2])) for x in out]; S2(t["id"], out); C[len(out)] += 1; json.dump({"id": t["id"], "n": t["name"], "l": t["line"], "lv": t["level"], "w": out}, open(f"welt/t/{t['id']:03d}.json", "w"), ensure_ascii=False, separators=(",", ":")); I.append([t["id"], t["name"], t["line"], t["level"], len(out)])
-json.dump(I, open("welt/t/index.json", "w"), ensure_ascii=False, separators=(",", ":")); print(sorted(C.items())); print("меньше 8:", [(x[0], x[4]) for x in I if x[4] < 8])
+    # остальные слова темы: сначала с предложением в нужном значении, потом «соло»; в каждой восьмёрке поровну тех и других, пока хватает
+    sB = {y[3] for y in out}; A2 = []; B2_ = []
+    for _, _, x, sm in sorted(W, key=lambda x: x[0]):
+        if x[0] not in seen and sm and x[3] != x[0] and x[3] not in sB and UG[x[3]] < 6: seen.add(x[0]); sB.add(x[3]); A2.append(x); UG[x[3]] += 1; x[6] or NOUK.update({x[3]: x[7]})
+    for _, x in sorted(SOLO, key=lambda x: x[0]):
+        if x[0] not in seen: seen.add(x[0]); B2_.append(x)
+    rt = len(A2) / max(1, len(A2) + len(B2_)); ac = 0.0
+    while A2 or B2_:
+        ac += rt; ta = A2 and (ac >= 1 or not B2_); out.append((A2 if ta else B2_).pop(0)); ac -= 1 if ta else 0
+    PC = [x.append(pic(x[0], x[1], x[2])) for x in out]; S2(t["id"], out); [x.__setitem__(0, x[0].replace(" (Pl.)", "")) or x[3].endswith(" (Pl.)") and (x.__setitem__(3, x[0]) or x.__setitem__(5, len(x[0]))) for x in out if "(Pl.)" in x[0]]; KP = [x.append([z[0], z[1], z[4]]) for x in out for z in [kompo.split(x[0])] if z]; C[len(out)] += 1; ALLW.update(x[0] for x in out); json.dump({"id": t["id"], "n": t["name"], "l": t["line"], "lv": t["level"], "w": out}, open(f"welt/t/{t['id']:03d}.json", "w"), ensure_ascii=False, separators=(",", ":")); I.append([t["id"], t["name"], t["line"], t["level"], len(out)])
+json.dump({"n": len(ALLW)}, open("welt/t/n.json", "w")); json.dump(I, open("welt/t/index.json", "w"), ensure_ascii=False, separators=(",", ":")); print(sorted(C.items())); print("меньше 8:", [(x[0], x[4]) for x in I if x[4] < 8])
 json.dump(NOUK, open("/tmp/nouk.json", "w"), ensure_ascii=False); print("без украинского перевода:", len(NOUK))
 json.dump(FREMD, open("/tmp/fremd.json", "w"), ensure_ascii=False); print("другое значение или вольный перевод:", len(FREMD))
 print("нет примера в нужном значении:", MISS)

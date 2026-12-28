@@ -1,0 +1,21 @@
+# слова, которые складываются неверно или не подходят для игры с вагонами
+der Alleingang
+der Bahnsteig
+der Bürgersteig
+die Katastrophe
+die Preisspanne
+der Diebstahl
+die Redaktion
+der Blätterteig
+der Elfmeter
+der Heiligabend
+der Heilige Abend
+die Leinwand
+die Passform
+die Fehlgeburt
+das Konzentrationslager
+der Lebkuchen
+die Maultasche
+die Platzwunde
+die Platzwunden
+der Stillstand
