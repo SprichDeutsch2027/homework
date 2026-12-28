@@ -1,0 +1,715 @@
+{
+ "tl": "de",
+ "items": [
+  {
+   "id": "msa8_part2_0",
+   "s": "Bearbeitungszeit: 175 Minuten (Trainingszeit; in der Prüfung: 155 Minuten).",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_1",
+   "s": "Die mit * gekennzeichnete Aufgabe muss nicht bearbeitet werden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_2",
+   "s": "Sie ermöglicht zusätzliche Punkte; für die Note E 1 muss sie richtig gelöst werden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_3",
+   "s": "Im Bereich III fließt die sprachliche Gestaltung zu 50 % in die Bewertung ein.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_4",
+   "s": "Lies zuerst den Text genau.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_5",
+   "s": "Du darfst im Text markieren.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_6",
+   "s": "Mühlenkanal in Hamburg-Billstedt riecht es nach Curry.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_7",
+   "s": "Besteck in der Hand.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_8",
+   "s": "Kräuterquark, dazu Salat.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_9",
+   "s": "Noch vor zwei Jahren sah es hier ganz anders aus.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_10",
+   "s": "Fischstäbchen, wieder Nudeln.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_11",
+   "s": "Schulleiter Henning Voss.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_12",
+   "s": "Die Idee kam schließlich von zwei Schülerinnen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_13",
+   "s": "Woche auf den Tisch kommt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_14",
+   "s": "Bäckerei im Viertel.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_15",
+   "s": "Doch nicht alle sind begeistert.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_16",
+   "s": "Parallelklasse bringt sich dienstags ein Salamibrot mit.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_17",
+   "s": "Sache der Familie.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_18",
+   "s": "Hamburger Hochschule, hat solche Konflikte oft erlebt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_19",
+   "s": "Jugendliche äßen davon deutlich mehr, als Fachleute empfehlen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_20",
+   "s": "Von strengen Verboten hält sie trotzdem wenig.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_21",
+   "s": "Die Zahlen geben der Schule bisher recht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_22",
+   "s": "An einem Punkt hat die Gruppe aber nachgegeben.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_23",
+   "s": "Auswahl jetzt auch dienstags größer ist.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_24",
+   "s": "Um halb eins sind fast alle Tische besetzt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_25",
+   "s": "Kartoffeln, ein Stück Brot.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_26",
+   "s": "Zwei Achtklässler haben sich schon gemeldet.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_27",
+   "s": "Kräuter im Schulgarten anbauen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_28",
+   "s": "Nährstoffe (Z. 63): Stoffe im Essen, die der Körper braucht, z.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_29",
+   "s": "Originaltext für Übungszwecke.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_30",
+   "s": "Personen und Ereignisse sind frei erfunden, Zahlen fiktiv.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_31",
+   "s": "Das folgende Diagramm gehört zu einer Befragung, die ein Hamburger Schulverbund unter Schülerinnen und Schülern der 9. und 10.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_32",
+   "s": "Klassen durchgeführt hat.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_33",
+   "s": "Was essen Jugendliche mittags an einem Schultag?",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_34",
+   "s": "Befragt: 480 Schülerinnen und Schüler aus Hamburger 9. und 10.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_35",
+   "s": "Daten fiktiv, für Übungszwecke.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_36",
+   "s": "Überprüfe die folgenden Aussagen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_37",
+   "s": "Kreuze an, ob sie richtig oder falsch sind, und notiere jeweils einen passenden Textbeleg (Zitat).",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_38",
+   "s": "Zeilenangaben werden nicht verlangt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_39",
+   "s": "Vor zwei Jahren aßen die meisten Schülerinnen und Schüler mittags in der Mensa.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_40",
+   "s": "Der Koch setzt eine neue Suppe erst dann auf den Plan, wenn die Jugendlichen sie gekostet haben.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_41",
+   "s": "Die Schulkonferenz lehnte den Vorschlag von Defne und Lotta ab.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_42",
+   "s": "Jannik arbeitet inzwischen selbst am Speiseplan mit.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_43",
+   "s": "Der Text lässt sich in acht Abschnitte gliedern.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_44",
+   "s": "Ordne jedem Abschnitt die passende Überschrift zu und trage ihre Nummer in die Tabelle ein.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_45",
+   "s": "Jede Überschrift passt nur einmal.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_46",
+   "s": "Wer macht im Sommer weiter?",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_47",
+   "s": "In der Reportage werden verschiedene Tatsachen und Meinungen genannt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_48",
+   "s": "Kreuze an, ob die folgenden Aussagen nach dem Text zutreffen oder nicht zutreffen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_49",
+   "s": "An zwei Tagen pro Woche werden in der Mensa nur Gerichte ohne Fleisch gekocht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_50",
+   "s": "Das Essen kommt bis heute aus einer Großküche.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_51",
+   "s": "Ein Gericht darf höchstens vier Euro kosten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_52",
+   "s": "Osei meint, dass Fleisch immer ungesund ist.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_53",
+   "s": "Alle Eltern sind mit den vegetarischen Tagen einverstanden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_54",
+   "s": "Heute wird deutlich weniger Essen weggeworfen als früher.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_55",
+   "s": "Erläutere den fett gedruckten Teil im Zusammenhang des Textes.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_56",
+   "s": "Erläutere kurz, welches Problem im Abschnitt Z. 43–53 dargestellt wird.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_57",
+   "s": "Zitiere eine Textstelle aus der Reportage, die zu Levins Meinung passt, und gib die Zeilen an.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_58",
+   "s": "Hier findest du vier Zusammenfassungen der Reportage.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_59",
+   "s": "Die Reportage berichtet über den Koch Matteo Brandt, der früher in einem Hotel gearbeitet hat.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_60",
+   "s": "Er steht ab sieben Uhr am Herd und kauft Kartoffeln bei einem Hof in den Vierlanden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_61",
+   "s": "Das Rezept für den Rote-Bete-Burger hat er dreimal geändert.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_62",
+   "s": "Morgen gibt es Frikadellen mit Kartoffelsalat.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_63",
+   "s": "Die Reportage zeigt, wie Jugendliche an einer Hamburger Schule den Speiseplan der Mensa mitgestalten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_64",
+   "s": "Zwei Schülerinnen haben das Projekt angestoßen, seitdem wird frisch und an zwei Tagen vegetarisch gekocht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_65",
+   "s": "Einige Schüler und Eltern vermissen die freie Wahl.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_66",
+   "s": "Eine Ernährungswissenschaftlerin rät von strengen Verboten ab und setzt auf Mitbestimmung.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_67",
+   "s": "Die Schule hat inzwischen das Angebot erweitert, und es wird weniger Essen weggeworfen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_68",
+   "s": "In der Reportage geht es um ein tolles Mensa-Projekt in Hamburg.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_69",
+   "s": "Ich finde es richtig, dass es dienstags und donnerstags kein Fleisch gibt, denn davon essen wir sowieso zu viel.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_70",
+   "s": "Leider verstehen manche Eltern nicht, wie wichtig gesundes Essen ist.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_71",
+   "s": "Jede Schule sollte es genauso machen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_72",
+   "s": "Die Reportage erzählt, wie an einer Hamburger Schule das Fleisch ganz abgeschafft wurde.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_73",
+   "s": "Eine Ernährungswissenschaftlerin fordert strenge Verbote, weil Jugendliche sonst nur Pommes essen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_74",
+   "s": "Viele sind dagegen, deshalb bleibt die Mensa mittags immer häufiger leer.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_75",
+   "s": "Sieh dir das Diagramm im Material genau an.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_76",
+   "s": "Kreuze an, ob die Aussagen richtig oder falsch sind.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_77",
+   "s": "Bei den Jungen ist „Imbiss oder Bäcker“ die häufigste Antwort.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_78",
+   "s": "Mädchen bringen häufiger etwas von zu Hause mit als Jungen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_79",
+   "s": "Mehr als die Hälfte der Mädchen isst mittags warm in der Mensa.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_80",
+   "s": "„Süßes und Snacks“ wird von Mädchen doppelt so oft genannt wie von Jungen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_81",
+   "s": "Im Text sagt Dr.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_82",
+   "s": "Osei (Z. 59–60): „Viele Mädchen essen mittags gar nichts, und viele Jungen holen sich schnell etwas vom Imbiss“.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_83",
+   "s": "Überprüfe, ob das Diagramm diese Aussage verdeutlicht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_84",
+   "s": "Formuliere ein Urteil und begründe es mit Angaben aus dem Diagramm.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_85",
+   "s": "Hinweis: Diese Aufgabe muss nicht bearbeitet werden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_86",
+   "s": "Sie ermöglicht es jedoch, zusätzliche Punkte zu erhalten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_87",
+   "s": "Das Erreichen der Note E 1 erfordert, dass auch diese Aufgabe richtig gelöst wird.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_88",
+   "s": "Die sprachliche Gestaltung (Textaufbau, Ausdruck, Grammatik, Rechtschreibung, Zeichensetzung) fließt in die Bewertung mit ein.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_89",
+   "s": "Lies den folgenden Kommentar aus einer Hamburger Schülerzeitung.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_90",
+   "s": "Früher lernte man in der Schule Vokabeln.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_91",
+   "s": "Heute lernt man dort offenbar auch, dass man sich eine Frikadelle erst verdienen muss: dienstags und donnerstags bleibt sie im Kühlschrank.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_92",
+   "s": "Natürlich meinen es alle gut, die Schulleitung, die Fachleute und die Schülerinnen mit ihren Fragebögen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_93",
+   "s": "Aber seit wann ist gut gemeint dasselbe wie gut gemacht?",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_94",
+   "s": "Niemand bestreitet, dass weniger Fleisch dem Klima hilft.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_95",
+   "s": "Und niemand wünscht sich die lauwarmen Nudeln von früher zurück.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_96",
+   "s": "Wer Jugendlichen aber an bestimmten Tagen die Wahl nimmt, überzeugt sie nicht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_97",
+   "s": "Er schickt sie nur zum Imbiss an der Ecke.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_98",
+   "s": "Erwachsen wird man nicht, weil jemand den Teller vorsortiert.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_99",
+   "s": "Erwachsen wird man, weil man selbst vor zwei Gerichten steht, nachdenkt und sich entscheidet, manchmal auch falsch.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_100",
+   "s": "Stellt also jeden Tag beides hin, das Linsencurry und die Frikadelle, und schreibt ehrlich dazu, was drin ist und was es für die Umwelt bedeutet.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_101",
+   "s": "Eine Schule, die ihren Schülern das Denken zutraut, muss ihnen auch das Mittagessen zutrauen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_102",
+   "s": "Person frei erfunden.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_103",
+   "s": "Arbeite heraus, welche Haltung der Autor zu vegetarischen Pflichttagen in der Mensa einnimmt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_104",
+   "s": "Im Abschnitt Z. 54–66 stehen mehrere Fremdwörter.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_105",
+   "s": "Finde zu jeder Erklärung das passende Fremdwort aus diesem Abschnitt und schreibe es so auf, wie es im Text steht.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_106",
+   "s": "Der Schulleiter sagt: „Um halb eins war die Mensa eine Geisterstadt“ (Z. 15–16).",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_107",
+   "s": "Nenne den Fachbegriff für dieses sprachliche Mittel und erkläre, was der Schulleiter damit ausdrückt.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_108",
+   "s": "Erkläre den Ausdruck „die Nase rümpfen“ im Zusammenhang des Textes.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_109",
+   "s": "Untersuche Aktiv und Passiv in den folgenden Sätzen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_110",
+   "s": "Ordne den Sätzen aus dem Text die passenden Kommaregeln zu und kreuze an.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_111",
+   "s": "Mehrfachnennungen sind möglich.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_112",
+   "s": "Regel 1: Das Komma trennt gleichrangige Wörter oder Wortgruppen in einer Aufzählung.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_113",
+   "s": "Regel 2: Das Komma trennt Hauptsatz und Nebensatz (auch einen Relativsatz).",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_114",
+   "s": "Regel 3: Kommas schließen einen Einschub ein (z.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_115",
+   "s": "B. eine Apposition).",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_116",
+   "s": "Regel 4: Das Komma trennt eine Infinitivgruppe vom Hauptsatz.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_117",
+   "s": "Ein Schüler hat für den Schulblog eine Zusammenfassung der Reportage geschrieben.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_118",
+   "s": "Sein Text enthält 24 Fehler (Rechtschreibung, Zeichensetzung, Grammatik, Ausdruck).",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_119",
+   "s": "Überarbeite den Text: Markiere die Fehler und schreibe die richtige Form jeweils in die Zeile darunter.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_120",
+   "s": "Hamburg deren Schüler den Speiseplan selbst gestalten.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_121",
+   "s": "Jugendlichen beim planen mitbestimmen dürfen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_122",
+   "s": "Eltern haben der Schulleitung wiedersprochen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_123",
+   "s": "Gewonheiten nur langsam ändern.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_124",
+   "s": "Kompromiss gefunden: Es gibt jetzt eine Nudelbar.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_125",
+   "s": "Dann macht auch das Mitagessen mehr spaß.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_126",
+   "s": "Hinweis: Die sprachliche Gestaltung (Textaufbau, Ausdruck, Grammatik, Rechtschreibung, Zeichensetzung) fließt in diesem Bereich zu 50 % in die Bewertung ein.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_127",
+   "s": "Wähle eine der beiden Aufgaben aus.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_128",
+   "s": "Auch an deiner Schule soll es ein Mensa-Projekt wie an der Stadtteilschule Am Mühlenkanal geben.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_129",
+   "s": "Die Schulkonferenz entscheidet nächste Woche.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_130",
+   "s": "Du bist in der Schülervertretung und hältst dort eine Rede.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_131",
+   "s": "Schreibe diese Rede.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_132",
+   "s": "Begrüße die Zuhörerinnen und Zuhörer und nenne den Anlass deiner Rede.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_133",
+   "s": "Berichte kurz, was die Schule in der Reportage verändert hat und was dabei herausgekommen ist.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_134",
+   "s": "Nenne mindestens zwei Argumente für oder gegen ein solches Projekt an deiner Schule und stütze sie mit Beispielen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_135",
+   "s": "Gehe auf ein Gegenargument ein, zum Beispiel auf die Kritik von Jannik oder von den Eltern.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_136",
+   "s": "Schließe mit einer klaren Forderung und beachte die Form einer Rede.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_137",
+   "s": "In einem Hamburger Jugendparlament wird diskutiert: „Sollte Fleisch in Schulmensen verboten werden?“ Schreibe eine Stellungnahme zu dieser Frage.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_138",
+   "s": "Führe in das Thema ein und nenne deine Meinung.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_139",
+   "s": "Begründe deine Meinung mit mindestens zwei Argumenten und Beispielen.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_140",
+   "s": "Gehe auf die Gegenmeinung ein und entkräfte sie oder mache einen Kompromissvorschlag.",
+   "src": "part2.html"
+  },
+  {
+   "id": "msa8_part2_141",
+   "s": "Fasse dein Ergebnis am Ende in einem Fazit zusammen.",
+   "src": "part2.html"
+  }
+ ]
+}
