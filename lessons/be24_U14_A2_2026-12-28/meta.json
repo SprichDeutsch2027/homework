@@ -1,0 +1,337 @@
+{
+ "slug": "be24_U14_A2_2026-12-28",
+ "date": "2026-12-28",
+ "date_h": "28.12.2026",
+ "id": "be24_U14",
+ "level": "A2",
+ "title": "Our Biggest Customers & Best Markets · lesson 14",
+ "stufe": "Business English · A2",
+ "lang": "uk",
+ "sex": "m",
+ "part1": true,
+ "part2": true,
+ "part3": true,
+ "words": [
+  {
+   "w": "a chain",
+   "f": "/tʃeɪn/ (chains)",
+   "tr": "мережа магазинів",
+   "ex": "This chain has got twelve shops.",
+   "ext": "У цієї мережі дванадцять магазинів.",
+   "k": "c"
+  },
+  {
+   "w": "the biggest customer",
+   "f": "/ðə ˌbɪɡɪst ˈkʌstəmə/ (big – bigger – the biggest)",
+   "tr": "найбільший клієнт",
+   "ex": "Who is the biggest customer on your list?",
+   "ext": "Хто найбільший клієнт у вашому списку?",
+   "k": "c"
+  },
+  {
+   "w": "sales",
+   "f": "/seɪlz/ (plural; sell → sales → a seller)",
+   "tr": "продажі",
+   "ex": "Our sales are good this month.",
+   "ext": "Цього місяця в нас хороші продажі.",
+   "k": "c"
+  },
+  {
+   "w": "an order",
+   "f": "/ˈɔːdə/ (orders; to order)",
+   "tr": "замовлення",
+   "ex": "The order is ready.",
+   "ext": "Замовлення готове.",
+   "k": "c"
+  },
+  {
+   "w": "a region",
+   "f": "/ˈriːdʒən/ (regions)",
+   "tr": "регіон",
+   "ex": "This region has got a lot of hotels.",
+   "ext": "У цьому регіоні багато готелів.",
+   "k": "c"
+  },
+  {
+   "w": "the best market",
+   "f": "/ðə ˌbest ˈmɑːkɪt/ (good – better – the best)",
+   "tr": "найкращий ринок",
+   "ex": "Italy is the best market for soap.",
+   "ext": "Італія — найкращий ринок для мила.",
+   "k": "c"
+  },
+  {
+   "w": "per cent",
+   "f": "/pə ˈsent/ (%)",
+   "tr": "відсоток",
+   "ex": "Ten per cent of the boxes are empty.",
+   "ext": "Десять відсотків коробок порожні.",
+   "k": "c"
+  },
+  {
+   "w": "a total",
+   "f": "/ˈtəʊtl/ (totals)",
+   "tr": "загальна сума",
+   "ex": "The total is on the last page.",
+   "ext": "Загальна сума — на останній сторінці.",
+   "k": "c"
+  },
+  {
+   "w": "popular",
+   "f": "/ˈpɒpjələ/ (more popular – the most popular)",
+   "tr": "популярний",
+   "ex": "Green tea soap is popular in France.",
+   "ext": "Мило із зеленим чаєм популярне у Франції.",
+   "k": "c"
+  },
+  {
+   "w": "best-selling",
+   "f": "/ˌbest ˈselɪŋ/",
+   "tr": "який найкраще продається",
+   "ex": "This is our best-selling shampoo.",
+   "ext": "Це шампунь, який у нас найкраще продається.",
+   "k": "c"
+  },
+  {
+   "w": "main",
+   "f": "/meɪn/",
+   "tr": "головний",
+   "ex": "The main shop is in Prague.",
+   "ext": "Головний магазин — у Празі.",
+   "k": "c"
+  },
+  {
+   "w": "the most important",
+   "f": "/ðə ˌməʊst ɪmˈpɔːtnt/",
+   "tr": "найважливіший",
+   "ex": "This is the most important email today.",
+   "ext": "Це найважливіший лист сьогодні.",
+   "k": "c"
+  },
+  {
+   "w": "a central buyer",
+   "f": "/ˌsentrəl ˈbaɪə/ (buy → a buyer)",
+   "tr": "головний закупівельник",
+   "ex": "The central buyer works in Berlin.",
+   "ext": "Головний закупівельник працює в Берліні.",
+   "k": "c"
+  },
+  {
+   "w": "loyal",
+   "f": "/ˈlɔɪəl/ (loyal → loyalty)",
+   "tr": "вірний, відданий",
+   "ex": "Our customers are very loyal.",
+   "ext": "Наші клієнти дуже віддані.",
+   "k": "c"
+  },
+  {
+   "w": "the top ten",
+   "f": "/ðə ˌtɒp ˈten/",
+   "tr": "десятка найкращих",
+   "ex": "Our cream is in the top ten.",
+   "ext": "Наш крем — у десятці найкращих.",
+   "k": "c"
+  },
+  {
+   "w": "lead",
+   "f": "/liːd/ (lead – led – led; a leader)",
+   "tr": "очолювати, бути першим",
+   "ex": "Two salons from Spain lead the list.",
+   "ext": "Список очолюють два салони з Іспанії.",
+   "k": "s"
+  },
+  {
+   "w": "regular",
+   "f": "/ˈreɡjələ/",
+   "tr": "постійний, регулярний",
+   "ex": "He is a regular customer.",
+   "ext": "Він постійний клієнт.",
+   "k": "s"
+  },
+  {
+   "w": "a figure",
+   "f": "/ˈfɪɡə/ (figures)",
+   "tr": "показник, цифра",
+   "ex": "These figures are from May.",
+   "ext": "Це показники за травень.",
+   "k": "s"
+  },
+  {
+   "w": "profit",
+   "f": "/ˈprɒfɪt/ (profits)",
+   "tr": "прибуток",
+   "ex": "The profit is small this year.",
+   "ext": "Цього року прибуток невеликий.",
+   "k": "s"
+  },
+  {
+   "w": "growth",
+   "f": "/ɡrəʊθ/ (uncountable; grow → growth)",
+   "tr": "зростання",
+   "ex": "We are happy with the growth.",
+   "ext": "Ми задоволені зростанням.",
+   "k": "s"
+  },
+  {
+   "w": "an account",
+   "f": "/əˈkaʊnt/ (accounts)",
+   "tr": "клієнт компанії",
+   "ex": "She works with three big accounts.",
+   "ext": "Вона працює з трьома великими клієнтами.",
+   "k": "s"
+  },
+  {
+   "w": "a country",
+   "f": "/ˈkʌntri/ (countries)",
+   "tr": "країна",
+   "ex": "We work in six countries.",
+   "ext": "Ми працюємо в шести країнах.",
+   "k": "s"
+  },
+  {
+   "w": "sell",
+   "f": "/sel/ (sell – sold – sold)",
+   "tr": "продавати",
+   "ex": "They sell soap at the airport.",
+   "ext": "Вони продають мило в аеропорту.",
+   "k": "s"
+  }
+ ],
+ "check": true,
+ "nparts": 3,
+ "words2": [
+  {
+   "w": "a chain",
+   "uk": "мережа магазинів",
+   "ru": "сеть магазинов"
+  },
+  {
+   "w": "the biggest customer",
+   "uk": "найбільший клієнт",
+   "ru": "самый крупный клиент"
+  },
+  {
+   "w": "sales",
+   "uk": "продажі",
+   "ru": "продажи"
+  },
+  {
+   "w": "an order",
+   "uk": "замовлення",
+   "ru": "заказ"
+  },
+  {
+   "w": "a region",
+   "uk": "регіон",
+   "ru": "регион"
+  },
+  {
+   "w": "the best market",
+   "uk": "найкращий ринок",
+   "ru": "лучший рынок"
+  },
+  {
+   "w": "per cent",
+   "uk": "відсоток",
+   "ru": "процент"
+  },
+  {
+   "w": "a total",
+   "uk": "загальна сума",
+   "ru": "общая сумма"
+  },
+  {
+   "w": "popular",
+   "uk": "популярний",
+   "ru": "популярный"
+  },
+  {
+   "w": "best-selling",
+   "uk": "який найкраще продається",
+   "ru": "самый продаваемый"
+  },
+  {
+   "w": "main",
+   "uk": "головний",
+   "ru": "главный"
+  },
+  {
+   "w": "the most important",
+   "uk": "найважливіший",
+   "ru": "самый важный"
+  },
+  {
+   "w": "a central buyer",
+   "uk": "головний закупівельник",
+   "ru": "главный закупщик"
+  },
+  {
+   "w": "loyal",
+   "uk": "вірний, відданий",
+   "ru": "верный, преданный"
+  },
+  {
+   "w": "the top ten",
+   "uk": "десятка найкращих",
+   "ru": "десятка лучших"
+  },
+  {
+   "w": "lead",
+   "uk": "очолювати, бути першим",
+   "ru": "возглавлять, быть первым"
+  },
+  {
+   "w": "regular",
+   "uk": "постійний, регулярний",
+   "ru": "постоянный, регулярный"
+  },
+  {
+   "w": "a figure",
+   "uk": "показник, цифра",
+   "ru": "показатель, цифра"
+  },
+  {
+   "w": "profit",
+   "uk": "прибуток",
+   "ru": "прибыль"
+  },
+  {
+   "w": "growth",
+   "uk": "зростання",
+   "ru": "рост"
+  },
+  {
+   "w": "an account",
+   "uk": "клієнт компанії",
+   "ru": "клиент компании"
+  },
+  {
+   "w": "a country",
+   "uk": "країна",
+   "ru": "страна"
+  },
+  {
+   "w": "sell",
+   "uk": "продавати",
+   "ru": "продавать"
+  }
+ ],
+ "read": {
+  "t": "Sixty Cakes a Week",
+  "a": 1,
+  "v": 2,
+  "n": 0
+ },
+ "talk": {
+  "t": "Lunch with Rosa",
+  "a": 0,
+  "v": 1
+ },
+ "extra": [
+  {
+   "file": "extra1.html",
+   "title": "Our Biggest Customers & Best Markets · додаткові вправи"
+  }
+ ],
+ "hw": "https://sprichdeutsch2027.github.io/homework/be24_U14_A2_2026-12-28.html"
+}
