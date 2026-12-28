@@ -1,0 +1,24 @@
+# тема|слово|цена|полуширина вырезки (доля ширины картинки)|особое
+4|der Teddybär|8|.045
+4|die Schallplatte|6|.05
+4|die Teekanne|9|.045
+4|die Kamera|30|.035
+5|der Wecker|10|.05
+5|die Kuckucksuhr|35|.075
+12|der Spiegel|20|.075
+12|die Stehlampe|25|.07
+12|das Regal|35|.075
+12|der Teppich|40|.1
+12|der Sessel|45|.075
+12|das Sofa|80|.13
+12|das Bett|90|.14
+16|die Gitarre|50|.08
+19|der Hut|15|.05
+19|die Stiefel|28|.05
+28|der Fisch|6|.05
+28|das Kaninchen|45|.06
+28|die Katze|70|.09
+44|der Helm|15|.06
+44|das Fahrrad|60|.15|rad
+47|der Adventskranz|10|.05
+47|der Weihnachtsbaum|30|.16
